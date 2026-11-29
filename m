@@ -1,99 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.0
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795963036;
-	b=PJrjTPkOB8Q3qXuY2CA/13RbjgX5Oy3R79iimRgLyQVRqi3zqWDc6LHvCAy5xgx53axX
-	 NztcUgmBkjINsBSuHQIkL1Js73fyp9RhzT28AJJr2ZySnQvuwyNfJAh2nD+1h7AoMme7M
-	 GJ6sdhVb5wRlGvrFmnqf2+tu5IJ+Q/SoWSBI999+Hhlwo6zkk6hi4yEXKhmpK02+HVjhM
-	 STtRejLCSh5ZIep0amy/rPk1Jm+ywQV6l2YJl7UwB0wynHZn7ZnByzHIBDHDLiqUq7+WK
-	 /JdnhlQECmGQ01B/8oxixFqVhcUsjfHBMJpfG2saaFN7DuVX1fEr8YL5rskblRpWvdg==
+	t=1795969478;
+	b=2v25RQD5PgTO7XaXQgxx30O04a2PuJcpVwMrsxmY+k75ZcZGq6Xns/hPlRPkO0yQIIyM
+	 KEVWhE9ZxiRbqPPV/dfG2QY27AyYtRJGeOi2MJSprgqN3vzRigGIReOpBHdQw4iDeDVG7
+	 B/an7xTMpGPPycbQdsUGpmkm+rKRzRuKiNtrQXUTxcbEUq2j9LMzg6mCnzFlVlXrVWd9U
+	 5EKi08ewp/4vg/CQMWPy/Janc7kfxQrou616R9Ir0k0fNEBkXDPzGuAnaudwDq4YHaVPr
+	 LsiTNVcEBQw0Sc9bYTLrzPFOkQsEwbp3o4cj+B7oIWbRszZhaRabXONQHSpO3/99DlA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963036;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=q1FDswpNXeBVDh3Z5ey7J4Xp6IFpD/lIdiJNyCVUxm8=;
-	b=2SKCMB5TZ6pPLU+rgyV8cJNNwggftsUSWBAMJ4RecwoZw0+kaJtrxUK/+AzmjaX+S5kM
-	 FMYsg8BfJQxxBZ7SNkJDZZRX705B2vRXLs38yNbbe43mWBQa8vVfseUMrld2ZrUckEuy0
-	 v04OOJKHwZ9S+BU2a+w46+DPX47OMBTgtmafQX/khEkWjK6P89GjL5CsIxBHcrk8UE2Kt
-	 WhPxhVYFxQLkbA/Erz5kOnWNvIofSxtPqD5IFYyhwFZF7MWBhChKtaQif5S+NMcVWg6dE
-	 Fm4m8L86LWuOXs4OSUD4wFM2l2529+yHLZg49OGIC2ROzIi7IIqDACMA14y1odXlcTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969478;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=xQW64yE4VkO2FchQ3qK3dKMr9rGBEZvRrd8nQ6SkpHw=;
+	b=29Nd6b110G6auZzcxo2TdM02Tc59YNZwQHu5vYEkog6RSAEh8oPaxqmJ5iBwcLxCbY+r
+	 5ijM9Bdaetj18k0KcUvI0Im4i4+836YPkceLdCv8ccU7ggi7u8eVZJdAtmwM98njBUhgj
+	 nLhWgHwetMedXdORxjrSoWwlWQt6ns6FMlyVWXTBV7FWmLY9/QxTkU01oy71E/VTuI7fZ
+	 ALx4FriwqnpHz1H6AnXLMzl3Pj24L5HpVNj3oT8wJCh1Iere8A8/jBia72sQtliXg+Pfl
+	 o5lfy1FX6Q9Ic26TqCDJ462qA/7elsEauNq0xkoHRiNiKVKCD4gPCK/JlaS7/92P1nQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=northecho.dev;
-	spf=none smtp.mailfrom=northecho.dev;
-	dkim=pass header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fW0vB2HZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.41
-Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="TC/cBuaY";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.0
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011000.outbound.protection.outlook.com [52.101.52.0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D06D606A323
-	for <sashiko-reviews@lists.linux.dev>; Sun, 29 Nov 2026 14:37:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D06D606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=northecho.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=northecho.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15524606A325
+	for <sashiko-reviews@lists.linux.dev>; Sun, 29 Nov 2026 16:24:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15524606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fW0vB2HZ
-Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-4bdbc87e007so257824fac.1
-        for <sashiko-reviews@lists.linux.dev>; Sun, 29 Nov 2026 06:37:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795963035; cv=none;
-        d=google.com; s=arc-20260327;
-        b=c+lpgu0SUxAWa8LfYmfO4gg44UOciAZzNqfq58QNptqXnAZzZY4UxMKba7Zy0LJ0tw
-         re/Hid0EC39TCGszftxV3PBYp5w2JJnn/70C7pl7LcLKXiTokJCKRSDtCJTaSmjHU7Go
-         OKk1KgcNEOBun+CQIDa7M1ivgR2EG8Pc+H+hPgJAl/VBic3tXZ4PtLy4EF+6PHMkjQTL
-         bImuztuBtAZjP282D1NsMGBHJWEz1Q9X+C7zfmGsKP7nib6aKLfachFuP0B3THcGLwC/
-         rukqZoFG40DvqqxgDemOYUKiQtQ6LVIXgGSNZPj4+3YnY9a9zNvqdy5ynzPuFkx0SZyE
-         0t7w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=q1FDswpNXeBVDh3Z5ey7J4Xp6IFpD/lIdiJNyCVUxm8=;
-        fh=Necl0CGf8xSCpIZ6iv8+GAQKt6qZIvE/fv3YOKNU6o4=;
-        b=RFPHTZAljkfQWoxRObg8SR0exKRp8C4Ct17qWCXOw1zTZ766kXmzNyeIpbN8WP00Gg
-         0D7l3Qc+0X25oYInOuYLeulju+FEww5i4CWTbyTRjEX2faVzAqaJcZTyAvYjhEAL0Lae
-         rmk2zJW69/N5U76fRGLqzKwz6M6sIThOKI4S9G1/gC5jR6VeuZhG4aguwhz770qYo0k/
-         Ca+arruZ06vC6ULbG8pxrU8N34OKU4kh2HyTYWo8/83K+ICKtOgMwLAtFQyYYBLH+fA6
-         jQlt5hfAipTC8vXcNAncXz3zJQUK3er8raKHbhqWsagwni/G2njIwblTJuYaY6O5o08v
-         1y3g==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=northecho-dev.20260707.gappssmtp.com; s=20260707; t=1795963035; x=1796567835; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=q1FDswpNXeBVDh3Z5ey7J4Xp6IFpD/lIdiJNyCVUxm8=;
-        b=fW0vB2HZ+9JLxtea6fTqj+ysh57rjViCrNSfb0nCiTdNN6p/Ph8/ugJmSz3FVw81ks
-         P2MtLsk7Vge6tjpPZx+ZzStmIbCp4ncrh0MuL8PjtbD+wPOz46tsLEDHT/UT5wRrPgNF
-         x5vI3+Wm9G8eRSzDZLLDlBVLnnCOEz7+yAYujytkXOG4Nd/mReKdlZr8JYc9kcKdLRZ7
-         TASA5w0Y2wzWaZRFLHMjwgC1kt58CNXTx2xTc/N5LHRfkRiuy5z9zWtlnVjU0PT0ORV8
-         HfgruZ/PAOb4jYOoxpjaZHbSqA+vC8Xuw/5oXqMB3kDjQR8gpoJYj3TYvS15hcepTMo/
-         3KZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795963035; x=1796567835;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=q1FDswpNXeBVDh3Z5ey7J4Xp6IFpD/lIdiJNyCVUxm8=;
-        b=eQsOx5Qali6gimUNyDZA9puSqrSTegigN5vA52GUBGNV0AfzUmxiicv4UnbPgaPLt5
-         +3o0Wjk1AUtf+CGnu3J8Nl39Ql758ijJqeJW8yrUwMvGmB0MOtkzbkE/xldFsVtvgYuc
-         f3SJPDnxryK1VQNzIZcZuX3pclSPPPf8684umAJHNuO2zzRZ6TatELm9GBbyz9qjOv9i
-         +4ylZ0quzN3IzPqHrfW0JUxQ73QJrvxrH8caEivh0ERYh01uLIUsCwcVkWPsfQMd/8ob
-         83de94uJ6s6ZBcGJH6Ao/cLc32J/RQ8LDa7B75PPZZZX+bHBy4Yvic5EblVxVk2YNac9
-         03Hw==
-X-Gm-Message-State: APuU4Z9amZ+VVAQTfDTS9LRef0zue6Nz8X83diDntrGcD+lGjpsOeuoL
-	iMYr9N7/OUbu6TpGmb8ANurYZveX8AGaFgoVFovBw0eHP/gDwVVu9Uk79cYHyT9DwkTeoQd8xIB
-	aVDJzgqah6HD9mPhKRBsTE4DAlNi1zI6USaiIFs0iHUC/aqoIXLfonSHSs7hoCw==
-X-Gm-Gg: AZFdTZdzc7zgn8HoIHouqAepou8zrLOsmfJXvuRZO7pRS4nf0OD5wMWJQfZ/x5KDDqz
-	l9Jt8yU77jnmzHgfeF3SpicztIDbX77Rb9bHNC438On9RMyTAtkrQhziBdKaraA1x82vrQth8SF
-	FRXvK2gID45CqHFZx2tNcppSA7z2Tygs751FalYpi4C8cj4g0n2/H7mioQ/IjFFP3oyI/V/FPbX
-	wqfrGbjB+WjJ5kl8XSYQNAsCarN9l0zi/lp5Hpo3CkrxKLqL7mGZ8A3DsdzryXjSrMkW4ohXRFq
-	TWGFVutQG7d0+9sTmkffl7+X3X7MA0sIPlWgy3mnf9F/0lygy40Vdc8Hr7MdA6bgfXWf/OOwOjN
-	DMdzE0eEUimEJC3g1QPZtujCeZ64N5NEuY4o=
-X-Received: by 2002:a05:6870:390c:b0:4ad:2118:4adb with SMTP id
- 586e51a60fabf-4bc82489bbdmr43319958fac.4.1795963034845; Sun, 29 Nov 2026
- 06:37:14 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=TC/cBuaY
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=i/YFz5/XnXo3Lyhjk0FHJfrhrFsI/hYkRLDt3ZH/kCMK+l4tDldbtPs/Tfd7Y64etNQv6jmLkyvj0IZfh9Jw+Y2sVTk73kGHn2W+c2JkfHPCmK1DBH55yyA/modlmjOZGBxto07FkPML4sNFxzIwxpoU4v9qeAH5dOtuuYomijuthe19uPu2soRi3FgB6PpR+wv4m4hKX6X3fuSKY3G31EdzPE3KqJ0LO+55Rks2TeqBI58HzgXcRuWBoD2d5ZrBisB4UbjocsSbfRZ3vLobmw7/VkLmmU79C1JSi4Is9j5vmdlH76JEykdmvJyUYHnUEaYdLzLXWXygtxzY4skazw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xQW64yE4VkO2FchQ3qK3dKMr9rGBEZvRrd8nQ6SkpHw=;
+ b=BFxzRH9GFdxyIUvUpR6veS2CB/ALkNoQ0v/3RrXEDratQbAAvmGboREozkiaki+5lw2TO5JfNmJWZ6CEFlhRpCOboDXaO+Unh63G979xQnXb+TX88VeQFsPiJv1wUjHLTQVvEIJdiM9hRcoHV0+3BcyKCPuWKGieiUgYp5JWGSsHrURViJmNJVb9b8f3C200KUMd2PrijTlmGFDRO+96yGPAlL0MCdig1qLKJwNvEjy/gaZgnLwShNb0PMc2O2preu/kncQOkUFQg5KFksfKjjVmbB+jW3SCw26OHa836wFS9YsMabIR7NolioiueSZkcUx30JqEjnq2QM9sl+yzUw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xQW64yE4VkO2FchQ3qK3dKMr9rGBEZvRrd8nQ6SkpHw=;
+ b=TC/cBuaYPDQM66uAMhKxbGBuvnm5jPKeLzC8/sEjY7lTryZK4DsPjsGcNdDbxOx7KLe2qWoDjUrd2DnJLapx3RnkPjCNS48+LrSuozmsIyTmpsXtbJcCO6GW7/4PIInWeHeMogcw9vWlvS+OT5Hn1lIOIyD1CxSrv9qzleL1x0u4cCvpXTTHXf0WBW/Vf93F6admuTuu+/BQ2UWK8P5M73R9fMSqr3xsKnYkz4Jj3t1NecoHseW9L2/7nxAMoU5uSU2eyOFzscNBAg05BbI61j7grANFn25zuI7Jdw/0EfvGBAPrE2u+l5aWWB0BwTjfDzznqzjbF5l08f8GLB9hzg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL3PR12MB6473.namprd12.prod.outlook.com (2603:10b6:208:3b9::16)
+ by DS0PR12MB8414.namprd12.prod.outlook.com (2603:10b6:8:fb::7) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.11; Sun, 29 Nov 2026 16:24:34 +0000
+Received: from BL3PR12MB6473.namprd12.prod.outlook.com
+ ([fe80::778:72e1:e792:df81]) by BL3PR12MB6473.namprd12.prod.outlook.com
+ ([fe80::778:72e1:e792:df81%6]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
+ 16:24:34 +0000
+Message-ID: <bd632d18-41ca-4dd4-8694-e31e91df53fb@nvidia.com>
+Date: Sun, 29 Nov 2026 18:24:30 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-next v2 3/3] RDMA/mlx5: Try pinned revocable dmabuf
+ import by default
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-rdma@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ media-ci@linuxtv.org
+References: <20261129-mlx5-pinned-revocable-dmabuf-v2-0-830a412a3369@nvidia.com>
+ <20261129-mlx5-pinned-revocable-dmabuf-v2-3-830a412a3369@nvidia.com>
+ <sashiko-outbox-239770@kernel.org>
+Content-Language: en-US
+From: Edward Srouji <edwards@nvidia.com>
+In-Reply-To: <sashiko-outbox-239770@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL0P290CA0012.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::12) To BL3PR12MB6473.namprd12.prod.outlook.com
+ (2603:10b6:208:3b9::16)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,193 +99,124 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128-b4-ext4-eintr-v1-1-dc38ab39d1e7@northecho.dev>
- <sashiko-outbox-239322@kernel.org> <CALgo1C9+s+g35HRv2krQaM8LO7-1Yo15d0nAVoze7ncfn31E2w@mail.gmail.com>
-In-Reply-To: <CALgo1C9+s+g35HRv2krQaM8LO7-1Yo15d0nAVoze7ncfn31E2w@mail.gmail.com>
-From: Christopher Lusk <clusk@northecho.dev>
-Date: Sun, 29 Nov 2026 09:37:03 -0500
-X-Gm-Features: Aa3M54pyL0GxzDA3_LFtOpAgQ7ybkSoosc2sqYgeNuS4Nhya27egGOlCLJA1Wxw
-Message-ID: <CALgo1C_Yc59vzJax_t1rwAVbkUM0z4ynjUXMMetUX=E7BBOHag@mail.gmail.com>
-Subject: Re: [PATCH] ext4: do not report interrupted truncate as filesystem error
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu, adilger.kernel@dilger.ca, 
-	libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, 
-	ritesh.list@gmail.com, yi.zhang@huawei.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL3PR12MB6473:EE_|DS0PR12MB8414:EE_
+X-MS-Office365-Filtering-Correlation-Id: c11ddc59-9e6c-4398-dec9-08df4e3540f0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|376014|23010399003|1800799024|11063799006|4143699003|261009223027099003|18002099003|22082099003|6133799003|56012099006|10067099003|261102130727099003|261102123227099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	fmTVbzsqXPKOj6bSdFkN8p4+SkzW6Be5k2gruPA1SyVeeh9olgWkRY7JHmmmPqFxHT/x+8zc5eexXqkhkHw/plTo2PyVx89ndxsCfZfSpM96qYKQchy9D0Br70tgmXXJQq4le3xD6qBFixlSfv9D2COicTNPealqYu2BE4aXinEUX0KSgfN16oYC521am9WULFqMkXt1BRGD4y5t//OZ2KMv9Q3D8BnJHLhtW6tqDnchrisi3WiMrMTkp1NAp6QXl36584vwBODHaBl3dpzRAbprrAAJDMuw2JToZvOahhYJlaA1l6mMjr8aJ5jhvJiQcNJ/4O9TBAVR8A+vvQipYGd366YRZyMpNGzlo9I81U23bBFv4AdXP59ZmFA7VeM0uWs30aQXZE899yPVqqaWGDN8bVxSqrNn2WNU2EBLSU079+48rqd850Y2iXF34h6Nis5+ojNM1823JC8T2yqsPF1xMtkfs6GFviOUOyjZfy/e8AkDowsbChmvRYGDYTi8mrXsu0tVRD0UDkehelaD5xhIR1+GOBQI8dhz/ni4oYQ0/CzAuwGD3qV3Ns6rxTbLYjxNNwToAeNa7rgzx+v6QhI1+AWBtNyfijhhvJZ4dUpJ+nksMC7DKKvNyBPJlkra//qjkZ+N1TI05Rk1Dj7uZ8TlYOP1x2vJzegRM2YUJrg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL3PR12MB6473.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(6133799003)(56012099006)(10067099003)(261102130727099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?b3FNWno0NnEyWEpna3JyWXNBY3FrSVdkZmJsRG40MCtrbmh6TGxCQVErQXli?=
+ =?utf-8?B?TFhYOG9IUWtlNzdCaHh2Qkt6d3ljbGFYM2ZsdE1Ka2cveXFPekNHY0l4M1V5?=
+ =?utf-8?B?ajg3K0daVHl3UGtwNlhzdFNGdG5WNGw3V3RiOG5ucEJEeHM1YlpaY2Jpbm51?=
+ =?utf-8?B?Wk1Ra3FhbnlxVHRsSkRjUFEyaVBJeHNKQ1hxN0ZxaWNzamIxdHVpb1VGSFN6?=
+ =?utf-8?B?WCtTM1NHeHhvTTN2T2FFNE0vbWNseGlvU1RtMDRyV2JqTFdDQU5oMnpHYlFW?=
+ =?utf-8?B?dE5oVUpnUjN1aVQ2QkM4SXd2ME16cWRoUTlUQnZKc0xJcy9HcHlqdVBWVG9C?=
+ =?utf-8?B?MCsvTHM4azBURzZjWkpUb216N25tRnpQOHlwbVRwcU9QRGw2ZVJ3N2h3K0hn?=
+ =?utf-8?B?M3N0VkhZTXU2K2dKRDl4TnZjSlRwSDNKUTFxYWR0VndRZFN4TVFzYklOaXIv?=
+ =?utf-8?B?MUJndG9jWUcxc2l3cktRY2ZmTzJUZnhsN1JmamNDMzZiWUxNV1d1Y3VKM2lB?=
+ =?utf-8?B?dlFSZURqdDRRci9QWlY5S20yMU5WNVhwWVVQZmFuQmVzRHlJcmVLWEc0bWhG?=
+ =?utf-8?B?UGhDM2FPUUI1SHdzRXo0WUxvRkVXdGF1RUlHM0lWdGhuNi81bmpzaEJpbG1K?=
+ =?utf-8?B?Wk04OHI0QXprUnBRN01aWnlZYWtYZGNmeUxmT0tDMFVrRUFQVHRiTVphTDVz?=
+ =?utf-8?B?Sm0rVXhUT3dXOCsxejIxM2duREFtcFFXK0RTRjYvemZZVVFubHF4TEpWR0Zn?=
+ =?utf-8?B?RzZjVFNDNGRVbXk5VTZtM1hoay9lYWVhVlN6M3d5Zyt4WXA3SnhHNHhXWXNQ?=
+ =?utf-8?B?ZDVBTVJVU2RLRTM1c0hmR0VqOVFFa3dBbUo1Y0Q0TFBNekpScHhSYXVxNjN5?=
+ =?utf-8?B?ZW9RQUJHSng4V3BlVmtsRlNGRWowZTZXOCtuQTZOYThOc0gwSU9IbnNxZlcx?=
+ =?utf-8?B?RWREVnBLRVF0cnNiWnVJVUJ4OU1LM05yUWhwZHRZa29IRE1nRnRtcklnZ1Zr?=
+ =?utf-8?B?elZtN0UreXhKYnFPbVFyUkZ0SE1LREpqV0pKd0ViWVhUOEJUWWpoWnVQT3JG?=
+ =?utf-8?B?VTgrQy9mYkJnbU1vNzhuUnhXQ09NZVNnY01SZWJCdUFpRFBZb3NRNWlObm0z?=
+ =?utf-8?B?L01jK090UURzWEQ4Z0hXSWIxUDhaUmVjaHhwMWRpNDc5S3VMWjdiUmxYOFZK?=
+ =?utf-8?B?dHZYS2ZIZG82YWJIZHRCczhqeGhEQUkrc2RSYnJIVTZwSkRTdHlJejczbHNu?=
+ =?utf-8?B?eEJRMlprdGZZSzQzOXkxRkpidk00MktKUDVCZXkyZkszb0pVQTllRnkxZW9X?=
+ =?utf-8?B?SSsrYlZBWXJBdzBVeFc3bkk0bzRIdmhHbDBDWFNaanhDc1pJZXdoVGJsN2Rq?=
+ =?utf-8?B?NzNJRHVzb2swN1lzclpGODFEYXVYWmU1anlFMmtBdEFUNFNVWUdXNlBmRUgy?=
+ =?utf-8?B?RXA4RVJ4cHZ0K3M5bDNRT0NvdVJDTEhmSnlPMTVha2xiU3ZkcENBYVA0UmZQ?=
+ =?utf-8?B?ZEYrbnVIZDg1Q1hXQ3FTNzlnSWlVMW5maCtVZ2MybU52VXBTb1QyR0JJN0Q2?=
+ =?utf-8?B?RHI2YnEzd1ZnS1lBVjVTeW11OVBBVWFFb3F3YlB0SC9tS1p6Uy8xSnJLTy9Y?=
+ =?utf-8?B?UXIzbnVCWE1EYjJpZi9IeTRSOG5XcFl2M0hxMzVwdzliQU1qWU1PZmhMWVZv?=
+ =?utf-8?B?QUwreFhRc0xwbUd2SFpRRWVmQ1c1bTlNMjlmL25iNDV1Uk0wTDVBWXYveTlx?=
+ =?utf-8?B?NkFRS2RYMWhJKzlDRzNJV3JPRlJnVldHSXJSbnUwN3Fuc0srVm5pMm81elNk?=
+ =?utf-8?B?aW1nTktsamtwRHF5T09SRDNSRDRUTG9UOGkzUXVUVDBUbGQ2Y01MTytvdEhy?=
+ =?utf-8?B?OS9ucTFsZTltcDVvWTRhRmE3TkVkc01rQzF0TUhZN2FMQjU4Ty9Ha3RqNFg0?=
+ =?utf-8?B?R0ZDdkdmV01NcUpaeEVoZmZ1Zkl6NDU3SHp6ZTVXM3FCN2RhU2ZMQ0lmTkh6?=
+ =?utf-8?B?Z3JFZ1BqVW50OGR4bE9kMzdpQUxrWHBRV3JjSnNpM3h3TTJRT3FLWlN0R1lG?=
+ =?utf-8?B?MlkwUlVNd3dPbHQ5cW94OUtRc3RvYkQvK05nRkhuZStDYnN4ejJkNnRxbnJJ?=
+ =?utf-8?B?Sk5PeUZ1ZEpEQTFXVmNKbGxqcUxodXh4TUZGVDIzNmQzUWN0Z3YxN3V0RUNm?=
+ =?utf-8?B?Vit4VitrbjkyN0ZMVmdsc0VWL3lyMVBNU0lqMENnMEo0RmE5R3VKUW12WWhC?=
+ =?utf-8?B?bVptYnBmM3VNcFVWRnJpVThqekgrZW8xKzdpL0J4a1orS0pyVEY2WXZHMS9E?=
+ =?utf-8?B?QVR2UnJ6QmdFSFEyaHZ4LzBEaFFPcFI5YStmVkFQY1VKZU5UTExTdz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c11ddc59-9e6c-4398-dec9-08df4e3540f0
+X-MS-Exchange-CrossTenant-AuthSource: BL3PR12MB6473.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 16:24:34.1117
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fow+tjx0c33t6LS+PzXMvnZDLfIQXbmm7nihdxJ7JP2SbUqrXlqpsvizHCzucEu5lqwmFWuBD3ScWQZDtNeKEw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8414
 
-On Sun, Nov 29, 2026 at 8:48 AM Christopher Lusk wrote:
-> I think the zeroing should move before that point, as
-> ext4_truncate_up() already does. Zhang Yi, does that match what you
-> intended for the iomap path, or would you prefer a different approach?
 
-Some lab data on the two options. Each result is three runs in which a
-kernel probe confirmed that ext4_block_zero_eof() returned -EINTR. Every
-hit was a truncate-down, not the truncate-up that v1 described. The base
-was the ext4 dev tree at aceadbccd428, mounted with buffered_iomap.
 
-Returning -EINTR from ext4_setattr() without ext4_std_error(), leaving
-the orphan record for the next mount:
-- orphan_file: a later remount,ro logs "Orphan file not empty on
-  read-only fs"; deleting the file and remounting logs "bad orphan
-  inode". Both leave the filesystem read-only.
-- ^orphan_file: remount,rw after a remount,ro is refused ("unprocessed
-  orphan inode list"); deleting the file and remounting fails the mount
-  with "bad orphan inode", although e2fsck -fn reports the filesystem
-  clean.
+On 11/29/2026 5:45 PM, sashiko-bot@kernel.org wrote:
+> External email: Use caution opening links or attachments
+> 
+> 
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] RDMA/mlx5: user-triggerable WARN_ON(!page_size) in
+>    alloc_cacheable_mr()
+> --
+> 
+> commit 3a4c35010e9f8b10e62196ece5aade6e6065212c
+> Author: Yishai Hadas <yishaih@nvidia.com>
+> 
+> RDMA/mlx5: Try pinned revocable dmabuf import by default
+> 
+> This commit attempts a pinned, revocable dma-buf attachment by default
+> when registering a dma-buf MR so that the mkey can be sized exactly,
+> falling back to a movable ODP import only when the exporter does not
+> grant it.
+> 
+>> diff --git a/drivers/infiniband/hw/mlx5/mr.c b/drivers/infiniband/hw/mlx5/mr.c
+>> index 3c59cfbbbd19f..0ba82356963dd 100644
+>> --- a/drivers/infiniband/hw/mlx5/mr.c
+>> +++ b/drivers/infiniband/hw/mlx5/mr.c
+>> @@ -443,7 +443,7 @@ static struct mlx5_ib_mr *alloc_cacheable_mr(struct ib_pd *pd,
+>>        struct mlx5_ib_mr *mr;
+>>        unsigned long page_size;
+>>
+>> -     if (umem->is_dmabuf)
+>> +     if (umem->is_dmabuf && !to_ib_umem_dmabuf(umem)->pinned)
+>>                page_size = mlx5_umem_dmabuf_default_pgsz(umem, iova);
+>>        else
+>>                page_size = mlx5_umem_mkc_find_best_pgsz(pd_to_mdev(pd), umem,
+> 
+> [Severity: Medium]
+> Can userspace trigger WARN_ON(!page_size) right below this when
+> registering a pinned dma-buf MR?
+> 
+> Previously all dma-buf MRs took the mlx5_umem_dmabuf_default_pgsz()
+> branch here and checked mlx5_umem_dmabuf_find_best_pgsz() later in
+> mlx5_ib_dmabuf_mr_update_pas(), which returns -EINVAL without a warning
+> when page_size is 0.  Now pinned dma-buf MRs call
+> mlx5_umem_mkc_find_best_pgsz() -> ib_umem_find_best_pgsz() in
+> alloc_cacheable_mr().  Because UVERBS_METHOD_REG_DMABUF_MR only checks
+> that offset and iova share the same sub-page alignment, a user-supplied
+> iova where iova + umem->length - 1 overflows u64 causes
+> ib_umem_find_best_pgsz() to return 0 and hit WARN_ON(!page_size).
+> 
 
-Zeroing the new EOF block in ext4_truncate_down() before the orphan
-record and the new size are committed, and skipping the second zeroing
-in ext4_truncate() for that caller: the interrupted shrink leaves the
-file unchanged, with no errors, clean remounts and a clean e2fsck, for
-both orphan formats.
+Already addressed in v1: 
+https://lore.kernel.org/linux-rdma/sashiko-outbox-238738@kernel.org/T/#mf3002ed7cdefdc2b7f21dd9511debb84ff6bc0e7
 
-That change also affects the non-iomap path, so I'll run xfstests on it
-before sending anything. I can post it as an RFC if the direction looks
-right.
+> --
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261129-mlx5-pinned-revocable-dmabuf-v2-0-830a412a3369@nvidia.com?part=3
 
-Thanks,
-Christopher
-
-On Sun, Nov 29, 2026 at 8:48=E2=80=AFAM Christopher Lusk <clusk@northecho.d=
-ev> wrote:
->
-> Subject: Re: [PATCH] ext4: do not report interrupted truncate as
-> filesystem error
->
-> On Sun, Nov 29, 2026 at 04:54 UTC, sashiko-bot wrote:
-> > - [High] ext4: incomplete truncate-down and orphan corruption in
-> > __ext4_std_error()
-> > - [High] ext4: infinite loop in ext4_orphan_cleanup() on -EINTR in
-> > __ext4_std_error()
->
-> Both points are correct, so please don't apply this patch.
->
-> Suppressing the error in __ext4_std_error() hides it from callers that
-> rely on EXT4_ERROR_FS. ext4_orphan_cleanup() can then loop forever, and
-> an interrupted truncate-down leaves the filesystem writable with its
-> orphan entry leaked.
->
-> The test claim in the notes was also too strong. The validator stopped
-> after the first kill without confirming that iomap_write_begin()
-> returned -EINTR, so "clean in 3/3 runs" does not show the path was
-> exercised.
->
-> v2 will handle the error at the caller. Truncate-up fails before
-> anything is committed, so ext4_setattr() can simply return -EINTR
-> there. Truncate-down zeroes the tail only after the new size and the
-> orphan entry are committed. I think the zeroing should move before
-> that point, as ext4_truncate_up() already does. Zhang Yi, does that
-> match what you intended for the iomap path, or would you prefer a
-> different approach?
->
-> Thanks,
-> Christopher
->
-> On Sat, Nov 28, 2026 at 11:54=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
-> >
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issues to consider:
-> > - [High] ext4: incomplete truncate-down and orphan corruption in
-> >   __ext4_std_error()
-> > - [High] ext4: infinite loop in ext4_orphan_cleanup() on -EINTR in
-> >   __ext4_std_error()
-> > --
-> >
-> > commit 58e5e8252974ec4aca8d6342e1b1e890589567bb
-> > Author: Christopher Lusk <clusk@northecho.dev>
-> >
-> > ext4: do not report interrupted truncate as filesystem error
-> >
-> > This commit ignores -EINTR in __ext4_std_error() when a fatal signal is
-> > pending on current.
-> >
-> > > diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-> > > index 880f664d6c04b..112dfae7a7386 100644
-> > > --- a/fs/ext4/super.c
-> > > +++ b/fs/ext4/super.c
-> >
-> > [ ... ]
-> >
-> > > @@ -1022,6 +1023,9 @@ void __ext4_std_error(struct super_block *sb, c=
-onst char *function,
-> > >       if (errno =3D=3D -EROFS && journal_current_handle() =3D=3D NULL=
- && sb_rdonly(sb))
-> > >               return;
-> > >
-> > > +     if (errno =3D=3D -EINTR && fatal_signal_pending(current))
-> > > +             return;
-> >
-> > [Severity: High]
-> > Can ignoring -EINTR here leave a file half-truncated and leak its on-di=
-sk
-> > orphan entry when a shrinking truncate is interrupted?
-> >
-> > Unlike ext4_truncate_up(), ext4_truncate_down() first commits a transac=
-tion
-> > that adds the inode to the on-disk orphan list and shrinks i_size and
-> > i_disksize, and only then calls ext4_truncate().  On buffered_iomap, wh=
-en
-> > the new size is not block-aligned, ext4_truncate() calls
-> > ext4_block_zero_eof() -> ... -> iomap_write_begin(), which returns -EIN=
-TR
-> > if a fatal signal is pending, aborting before freeing blocks past EOF o=
-r
-> > removing the on-disk orphan entry:
-> >
-> > fs/ext4/inode.c:ext4_truncate_down() {
-> >     ...
-> >         if (ext4_handle_valid(handle)) {
-> >                 ret =3D ext4_orphan_add(handle, inode);
-> >                 *orphan =3D 1;
-> >     ...
-> >         i_size_write(inode, newsize);
-> >         __ext4_set_i_disksize(inode, newsize);
-> >         up_write(&EXT4_I(inode)->i_data_sem);
-> >
-> >         ret =3D ext4_mark_inode_dirty(handle, inode);
-> >         ext4_journal_stop(handle);
-> >     ...
-> >         truncate_pagecache(inode, newsize);
-> >         return ext4_truncate(inode);
-> > }
-> >
-> > ext4_setattr() then runs ext4_orphan_del(NULL, inode), which clears onl=
-y
-> > the in-memory orphan state and relies on ext4_std_error() to mark the
-> > filesystem in error.  Returning early from __ext4_std_error() leaves th=
-e
-> > filesystem read-write with blocks still allocated past i_disksize, an
-> > unzeroed tail block, and a leaked on-disk orphan slot (causing a later
-> > read-only remount or freeze to fail with EFSCORRUPTED in
-> > ext4_mark_recovery_complete()).
-> >
-> > [Severity: High]
-> > Could returning early here also cause an infinite loop in
-> > ext4_orphan_cleanup() if the mount or remount task has a fatal signal
-> > pending?
-> >
-> > When recovering a linked orphan (inode->i_nlink > 0) with a
-> > non-block-aligned i_size on the superblock orphan list,
-> > ext4_process_orphan() calls ext4_truncate(), which fails with -EINTR in
-> > ext4_block_zero_eof() before updating es->s_last_orphan:
-> >
-> > fs/ext4/orphan.c:ext4_process_orphan() {
-> >     ...
-> >                 ret =3D ext4_truncate(inode);
-> >                 if (ret) {
-> >                         ext4_orphan_del(NULL, inode);
-> >                         ext4_std_error(inode->i_sb, ret);
-> >                 }
-> >     ...
-> > }
-> >
-> > ext4_orphan_del(NULL, inode) only unlinks the in-memory list entry, and
-> > the while (es->s_last_orphan) loop in ext4_orphan_cleanup() relies on
-> > EXT4_ERROR_FS being set by ext4_std_error() to break out.  Without
-> > EXT4_ERROR_FS, es->s_last_orphan never advances and the loop spins
-> > forever on the same inode.
-> >
-> > --
-> > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261128-b4-ext=
-4-eintr-v1-1-dc38ab39d1e7@northecho.dev?part=3D1
