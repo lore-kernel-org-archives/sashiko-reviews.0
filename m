@@ -1,66 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795976405;
-	b=3ZfYfwsU6ctC2QvRcOcBISz0tp6El3OBIs5BmgKwgHPBqr9B3pLCiN5HHvv73EW/MR9R
-	 K0AgWxfyJN25U3jz/sXpHCxHQvw5DVBdYOv9BTdvrrVlUbGXtoBabIHRYRfuGms5NfKiK
-	 sduENdjeyWCBX30EwbAruYw2ymqKI4kbsIRrb5Nodhj+sJrTF27hi8B8jqtopU3Ein4RY
-	 AE7BVlAcWm74y+kIPcVTL3vRKA0yymvKessMWMYzpR2a9eR0EC2Q9hMX4vMFZVYnVtS43
-	 +Wn160SJSPdC2nZfbSyXAZ81CzooIh13HdNpKTbhzufX6d/yabz2L58EhxtZfsMjs9g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795976405;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=FPKOC0KK/vbekEWnPjMa9JE69RBn48wBjECrgrjDlCw=;
-	b=nWnoMHk72X3XremGeJSYsGZbCf3QU7RzjQxDX8sg2OXKOCEF+6lzQKxYfDi50aFPJ6YG
-	 +/oAg/0se31KmcYlgQhVg57q3DfoOrtZfpvG6uEMmQQg/MwOGA9VNusJRSAbvQWnqCEgm
-	 7dKCDoIeLrKeNAKVEc7UyyMLNgsb22LzIEGY64ExY20xujp1E4SDZpdDyfS2C/PvoT8J3
-	 bmDt/xtF/x1s7Ch/ZJIgmM2oRUjqVOzTllmJB7WGaAGEetf4yQGvJdi44QDN4NP6F/9Iq
-	 hHSYVt15uDw+cGquT9pQtDETPJ2IJVqWzDWMGOH022E8cZ7bPZYZxKzD7y45Miq2JOg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=NCVITKbR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795980342;
+	b=Fj46+rJtBhLF8RQtStJXGnLmifzg4L2QfneJoyZt5rH+MVhbnyfriOjz5GFErhS1pdnw
+	 nq4yaJUSaKGyKpyWOx4+F6x2KRes6zeEmVjZT6isdW04vmKqrp3xRgNG+wG/5+IUWbUO9
+	 QkFG4RN9oxbS0C8ES/bvED43Nnt2QSTbw2OgYGg/SEO5JuJlFoFxhEN8wITIICYrTBhMQ
+	 EFHd2HPS0eob2zHCsmPCyJUBRjpvSy9PSZxXrRl1dDfocyjBVvy31YpiOF8Ew3XOt7FE2
+	 AFvQGV/GwJ1Li1hReRd0aR4aXUI0rkFgFdSfriyB1ssTLgdo16AkF8uf839cXtAfyPw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980342;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=Q/F62fXMsrZIKbRoMzo4/Misajalfe2N6EwF9EjAXmo=;
+	b=atIiC4X2rHFt4IGsOdn+tJF9jFlHKM4yOFm6huRc8+e+9QlybVAsLhpVYq5ALiUgHE30
+	 N0qVfhjYiGKsPsXEm2C5h6L+YsXSOew6DnSEIJ+B2zwTtuU7o+P+V4xEBLgDs4Nmiy/X1
+	 lf8I2rVuWcEC6c1brHfskdJhaoi2j//rbrisOIHDEXS1LAxkfu5ZwawSWBFK11cBzFX1g
+	 1Mhdz3l1Iw04ICBv/yfrFIuZIiRkvG4PJdnqjecmvE80MjABFadcIDV+2eq+tMe5EH6+i
+	 3S028ot/lh7MxFcjVR98M240D1EfAYgodI4SMPopXMDRje5+HVcOtBjKLCl14ORZdxw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=CbKELyqa;
+	arc=none smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDAE8606A327
-	for <sashiko-reviews@lists.linux.dev>; Sun, 29 Nov 2026 18:20:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDAE8606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B21606A33B
+	for <sashiko-reviews@lists.linux.dev>; Sun, 29 Nov 2026 19:25:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B21606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=NCVITKbR
-ARC-Seal: i=1; a=rsa-sha256; t=1795976403; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=b6hkYeQ+TRT2D0ZbaNOTQozBannM3OcgmP3TklsOXLvGlRBdvh4cZffUVb43Z7eBqvbQXhUlmPZlC6vVDIbl2iGHVDMmiGwJXXG+WiabzRyiU0jiQHMwVWC/hSJVm2r7N0BWzCHNRaTYJtogvARQN9QJfIeJdcTqpqJvMmGkMBI=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1795976403; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=FPKOC0KK/vbekEWnPjMa9JE69RBn48wBjECrgrjDlCw=; 
-	b=g2kxBf7RI8lNiaQYr6gXDpG8zMU+3QS+E/qMuS1Hm7KToccd0bwQKF4YZo6UA/tr4B3rt0MGIhgNSqtB7fGYP/MeVyWdsnl0UXVih8QydGxjP0uJEFCFubSv2Qbp9d2NqUiAg9dJCyokW4vc9ULklG740TXmCCa12QKlJIlHTxw=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=NCVITKbRmdjtLPv4dEGp+H5q/MXY2d7yA7J3zSIMc/TNZcnx/ITP88ydhiUn+eneiUzwoHwIZ0maRu2SPz89k6LPMWG0F+Ul4S4tnQNOcdb6r4LXgVT1ZpDiImZ5PvySOlBOPCVINJGEXO2nhE9ZWcxyh+haew+d1EanjOgyH1sPapsZ5xADY5kd1T1YFUfHXwk6/AssoKNFNDhWj0SuXOVqgExLEvFTLGAENcRjh5PtvzCfC3gY2+bn8nHW1xI9foCAdpqU33lcwal4fY1+KOqZ3/n2wFfFGumcXa3K/pTXC9GRHrkxOAfShxCsn3EVJUE4f2VHhXXNT/UNJToctQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=FPKOC0KK/vbekEWnPjMa9JE69RBn48wBjECrgrjDlCw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1795976402234343.48049207350596;
-	Sun, 29 Nov 2026 10:20:02 -0800 (PST)
-Message-ID: <68da3f3e731d4c4d48ef4752836c90bf348e8844.camel@rong.moe>
-Subject: Re: [PATCH v5 03/13] HID: haptic, multitouch: Check haptic
- prerequisite properly
-From: Rong Zhang <i@rong.moe>
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=CbKELyqa
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4d86f5328so63094837b3.0
+        for <sashiko-reviews@lists.linux.dev>; Sun, 29 Nov 2026 11:25:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1795980341; x=1796585141; darn=lists.linux.dev;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Q/F62fXMsrZIKbRoMzo4/Misajalfe2N6EwF9EjAXmo=;
+        b=CbKELyqa9In+PLAZDfBeOVUuNzmlxuyRq60qljkLpW9ptT5zV/Ku5CMUEM6ZRQuckH
+         /ihlieMRS8ylqFwaemEbGKPP5EE4vHKmYhdeaKMPxnj0dQUf8FrNWFgE75dFq+PO5EDn
+         Ypmre/5TGNjOjaHshRnkkRC3oa3AWpUQfjDww=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795980341; x=1796585141;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Q/F62fXMsrZIKbRoMzo4/Misajalfe2N6EwF9EjAXmo=;
+        b=xieGwPv8KQ3Aoone4X8ESkIk9tCWrDK8aYfKe9ZE7iJgStl/ev0SOizuR4dtuirN1Z
+         ZkgCvws/v8VZXRYw7n4/ggAVpt1BnYu7/yMLLBQ9ooIpuKG3Y0q0ZCWUotyqkHD0+ONR
+         h+7uktHbqsNhVk9f4LGHdOVCk9pIqb+T3SQ35Ye4hiHCb6jtXXVkJG+axWpU7tAgV2pZ
+         3dQGwXK1ThUBQuEpijbS+/2J7wJv05TGQl/Oj+EW9Uh/QfBb2NvK9ax+PJMV4RTOuJly
+         EzcWFFIODmlMpY7YPUpZwsPIWsUYRkdMNoU+lij+di8hV3Hs5pM2DLCKl5xUKj3kr0Pa
+         Laow==
+X-Gm-Message-State: APuU4Z9tP1Gb9cTNonqJ/dR5xrIj306KoNBNQBBIb23Do3JQJLpgkUS0
+	YUHJ9zbyrovsSesH6q8pF4fZ/3okLOu240Ye0i39XD0a95VTVmDopdO6q6yo9Nw4KxYu59T9KsI
+	ZfL5lDteSeKCVYvS6ng==
+X-Gm-Gg: AZFdTZdCLmoU/4KCCXSdfAd3aQqL+/NeOReSJBIMErM3PEKNlzTowufRbB30kmH/hHX
+	qoitZyULRr22Lb3T2r5kXVAVjXAgl1f3Tzk032vNUbBqUJFM/WLwhTE/Gn+ECWWYg/aO76d1S9Z
+	m2K0CmKCaUhE4+BHLJDUO1Xm8ydcUBWBcIANRsNSBj7Ofxg9bhyLHdAEXc6MObhpX2naAh64RbJ
+	ECM3mnLmdf9o8LdgrEWH70cacJpPimDiW4gJO/9dAIxkpjKYK8caLhznOqVFOcH03DfSuPEjW26
+	Iw80NHDkzZlIJFhbTM9HbOnEVPBz5UU4DYT68d9OCH/o2J+PA3AbU4nA099bZ8kGQqX+tA/z5in
+	a6IsRFXWgbeeOe/3yALlqoMaIgTi0Q/WdDqH9OUtiN2Vquoj7ZrhlhvY5keuaXmnWv0PIrHnRHq
+	Qf06bLfDBL2mtKHZN8Gh23Zr1XyiGy+J6gy2ldRSwDVuDehBDXrDA9C4MRqhYciheKeGXIoNdRa
+	UPFnvjJ1cNvvsy3/6GaAtzjXl9eskKqzxnOBFsZQgpD4mR1ZQ7kKjWxxJ7k2hM544f8ETjk5bLL
+	EoKI3yqDIp/15vqfuIkffHuMzyF4ex1v3ZN+9Y7awlJ9PbWxNGbt5fWjHj8BfR/5L5ax1ChBlDE
+	7I0QOjZxqTtIeRJ2wVOAJZFzAHP1WCjhGZ//KiozUCgPhfon15rb1jKgVAseNfEjsQExs0I+Bzo
+	VzgI4w10+7LKwbRjIbG6AWCxoX7I4+U/WQzFHa3GeD3NBXaztDbXxlzEnEe35XXRhngskU2nS52
+	vSQCmHfGBUI59hzBh15zmA=
+X-Received: by 2002:a05:690c:6b81:b0:8b4:c71b:e4e5 with SMTP id 00721157ae682-8b52047231bmr141096947b3.25.1795980340735;
+        Sun, 29 Nov 2026 11:25:40 -0800 (PST)
+Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52033c2d4sm118519497b3.36.2026.11.29.11.25.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 11:25:40 -0800 (PST)
+Date: Sun, 29 Nov 2026 11:25:39 -0800
+From: Chris Down <chris@chrisdown.name>
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <6154c6be928a0af6c39cad363f933549dd6c15c0.camel@rong.moe>
-References: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
-		 <20261130-hid-haptic-kmod-v5-3-4903f73d8cac@rong.moe>
-		 <sashiko-outbox-239880@kernel.org>
-	 <6154c6be928a0af6c39cad363f933549dd6c15c0.camel@rong.moe>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 02:19:45 +0800
+Cc: linux-scsi@vger.kernel.org, Christoph Hellwig <hch@lst.de>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>
+Subject: Re: [PATCH v2 4/5] scsi: sd: Fix WRITE SAME(10) count truncation when
+	the mode changes
+In-Reply-To: <sashiko-outbox-238601@kernel.org>
+References: <cover.1795842371.git.chris@chrisdown.name>
+	<a1acc1de43d8ee89d64e345da817f7ac3585e86d.1795842371.git.chris@chrisdown.name>
+	<sashiko-outbox-238601@kernel.org>
+Message-ID: <awx8M6bldUhmQ2wm@chrisdown.name>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -70,109 +101,34 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.1-4 
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Hi All,
+sashiko-bot@kernel.org writes:
+>Can calling set_capacity_and_notify() in the grown path after
+>queue_limits_commit_update() unlocks q->limits_lock race with a
+>concurrent sd_revalidate_disk() or update the capacity after a failed
+>limits commit?
 
-On Mon, 2026-11-30 at 02:14 +0800, Rong Zhang wrote:
-> Hi All,
->=20
-> On Sun, 2026-11-29 at 18:10 +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [High] HID: multitouch: inverted guard in mt_input_configured() skips
-> >   haptic init
-> > --
-> >=20
-> > commit 9de6cdc8393811c21adee3b9cba77ef4b2490c87
-> > Author: Rong Zhang <i@rong.moe>
-> >=20
-> > HID: haptic, multitouch: Check haptic prerequisite properly
-> >=20
-> > This commit tightens haptic touchpad prerequisite checks by validating =
-that
-> > all HID_DG_TIPPRESSURE usages share matching force units and annotation=
-s on a
-> > single HID_DG_TOUCHPAD input device, and gates runtime haptic calls on =
-the
-> > matched input device.
-> >=20
-> > > diff --git a/drivers/hid/hid-multitouch.c b/drivers/hid/hid-multitouc=
-h.c
-> > > index f63d6f6550bd8..e017eff9b784f 100644
-> > > --- a/drivers/hid/hid-multitouch.c
-> > > +++ b/drivers/hid/hid-multitouch.c
-> > [ ... ]
-> > > @@ -1954,14 +1954,8 @@ static int mt_input_configured(struct hid_devi=
-ce *hdev, struct hid_input *hi)
-> > >  =09struct hid_report *report;
-> > >  =09int ret;
-> > > =20
-> > > -=09if (td->is_haptic_touchpad && (td->mtclass.name =3D=3D MT_CLS_WIN=
-_8 ||
-> > > -=09    td->mtclass.name =3D=3D MT_CLS_WIN_8_FORCE_MULTI_INPUT ||
-> > > -=09    td->mtclass.name =3D=3D MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE)) =
-{
-> > > -=09=09if (hid_haptic_input_configured(hdev, td->haptic, hi) =3D=3D 0=
-)
-> > > -=09=09=09td->is_haptic_touchpad =3D false;
-> > > -=09} else {
-> > > -=09=09td->is_haptic_touchpad =3D false;
-> > > -=09}
-> > > +=09if (!td->is_haptic_touchpad)
-> > > +=09=09td->is_haptic_touchpad =3D !hid_haptic_input_configured(hdev, =
-td->haptic, hi);
-> >=20
-> > [Severity: High]
-> > Does the !td->is_haptic_touchpad check invert the condition and prevent
-> > hid_haptic_input_configured() from initializing haptic touchpads?
->=20
-> Whoops, missed this when I was restoring is_haptic_touchpad in the code
-> path below. I will fix it in the next revision.
+Yes, that race is there. The disk has to shrink back while the first
+revalidate is still running, and the first one then has to be held up
+between dropping the lock and setting the capacity for as long as the
+second one takes. I only hit it with a sleep added there, but it does
+leave a disk with more than 2^32 blocks in writesame_10 mode until the
+next revalidate, and a discard to the new blocks is sent with its LBA
+truncated again.
 
-Err, I meant "above". I must be too tired...
+In v3 I'll set a grown capacity under the limits lock, so that it's
+always the one the current modes were picked for.
 
-Sorry for the confusion,
-Rong
+>In addition, because err is checked after set_capacity_and_notify(), a
+>failed queue_limits_commit_update() still publishes the new capacity while
+>leaving the old queue limits in place and skipping
+>sd_zbc_revalidate_zones().
 
->=20
-> Thanks,
-> Rong
->=20
-> >=20
-> > During input mapping, mt_touch_input_mapping() already sets
-> > td->is_haptic_touchpad from hid_haptic_check_pressure_unit():
-> >=20
-> > drivers/hid/hid-multitouch.c:mt_touch_input_mapping() {
-> >     ...
-> > =09=09case HID_DG_TIPPRESSURE:
-> > =09=09=09set_abs(hi->input, ABS_MT_PRESSURE, field,
-> > =09=09=09=09cls->sn_pressure);
-> > =09=09=09td->is_haptic_touchpad =3D
-> > =09=09=09=09hid_haptic_check_pressure_unit(td->haptic,
-> > =09=09=09=09=09=09=09       hi, field);
-> >     ...
-> > }
-> >=20
-> > When hid_haptic_check_pressure_unit() succeeds and caches haptic->input=
-_dev,
-> > td->is_haptic_touchpad is already true on entry to mt_input_configured(=
-), so
-> > hid_haptic_input_configured() and hid_haptic_init() are skipped.  Conve=
-rsely,
-> > when td->is_haptic_touchpad is false on entry, haptic->input_dev is NUL=
-L or
-> > ERR_PTR(-EPROTO), so hid_haptic_check_prerequisites() fails and
-> > hid_haptic_init() is unreachable.  In addition, non-haptic touchpads th=
-at
-> > report HID_DG_TIPPRESSURE in grams or newtons without haptic trigger re=
-ports
-> > are never cleared by hid_haptic_check_prerequisites(), leaving
-> > td->is_haptic_touchpad true on an uninitialized haptic device.
-> >=20
-> > This call is later removed in commit "HID: haptic: Convert to a loadabl=
-e
-> > plugin module", but it breaks haptic initialization at this point in th=
-e
-> > series and in stable backports of this commit.
+That isn't new. sd_revalidate_disk() already called
+set_capacity_and_notify() before the commit and only looked at err
+afterwards, so I'll leave that as it is in this series.
+
+Chris
