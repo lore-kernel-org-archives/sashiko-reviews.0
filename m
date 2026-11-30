@@ -1,99 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.60
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796035221;
-	b=qT8AtgWD5tuLAnVzOun+fH+Db3M2To5G2XHFhaqal7UnvHYeBgkvWmfzYhUq1D4FK4mY
-	 zikan1qmsms39z7IE4zBb5N+iMoE9U0j2zvGov6dIMarfdhTDlQ2nCwpygZZc22lQVRri
-	 FGN6TolC4NM1DinDuoxVsl8pFlXSan86QEF65gLZk9ile5PDbQs3RzNGjZNHlleswWq5n
-	 FI52SQEEL3ktA/Hs7Lx5BWKFxWebqwBh8GSYiwLzAY9WiDNgK8IAaQEGnwsH4sKrU4f5O
-	 4Ed0ZPGRty6zVPAo0xLCJMljxKbsiyDcWw+PbollNPQ2ntBDKVkUcxvwFXAR+729tIQ==
+	b=0moNrpHKurrN0eLnpnAn3+B3+C1aYQz0TA2k43eGqYIBto4fqlRf9XNiMpxAyjF3a1ZU
+	 YpqJ1jqPkH1KszZ63oK+d9PV9ufMauxhSdOV4c6RKNZzODJCMznZXEzpv8KSsuXooc1Xb
+	 w/hfvaQvQ3+xEK9l68ytIDU8MZ4gnSBB6PDdyvNIkSA3jJm0dAi+8NFfAxLXxw3tgOPUr
+	 pWP9Lot4bZIp8dt6kQM8AcXuOyuPHgQKovOhu7OpgCu/abON2bGBnshv+EpgqPH6CW0H8
+	 bShg0eEVF3gsCPuwIaAdpFNgs1BQayYFBLifsJB1lxscsBQA2sQMHJQ/+tSnZah52Iw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796035221;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RwYRMTPpQhyZZQbfELAW9t1Fcr6qvT9wdurdfr8X+gA=;
-	b=sZchc+VDsi3RpXNJzDikZpa9xxKAZyxlvWhyoFhzjhGncVtPkGol8hv/zBW4eg5rktXw
-	 6BIaTiYbvb+JGaeKpc23Ic+y2DG/IScQGyQFinrF+1hW+cKJ0xfusSvc2syLZXPkwqzRy
-	 y6FAfnYduSnpcnA87O0v9qaw1Uuasp3D+4do9+orX2afgQBSUKWrJ9PVUXKf3Wfp9kisN
-	 9YNQy4ppx81BgoXM531FNmicfj+Dh2guhZl92uv+N6TjND6ztqEiJhngB6CPtgS0gr3wY
-	 IzouTU+SVD0pP4fCeyxFmmI9d5+DZXdXP+vETfLRqOgnRxL4jQXYEK4A/RkPeC4EZ5w==
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZLTsSKJTUsEnTRlcimtsAQzYedhLPqH1T/YUTAYggYM=;
+	b=kINDE5MIsbLOy/gzAn70CJxE51UffCfebpwRf+QY39SIbF/iRxf4fMoSxRF70zMtPLBH
+	 nr3dd6YBAer1S/ip0TK9wBjTFBOB3Kxdk2w+XNxog9VW7SQkSaQOQKBoQ0+qaLhWbCl+p
+	 MC2JHRNtAKk6LkAUYU2TH8zGUmqA/3hCLWqf77KHymWn6CyJGprmrq/4G97odaUJY5mDc
+	 4CUBIzs+6WvsNBQ0JQ1v75JHJLfWbcqQEnKQy2BF+El69zELBnSJphoV/e4Xbo6w9PvA5
+	 fYMufWCZ2g1VjknLxXNuYov/AJ6d3vsTyQaPenEw1q2XzlsyVI/HZISa+sfU8jdLOhw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=dpz1PJcW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=chMNoWe7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.60
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013060.outbound.protection.outlook.com [40.107.162.60])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB86C606A31C
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 10:40:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB86C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D3C606A325;
+	Mon, 30 Nov 2026 10:40:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9D3C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=dpz1PJcW
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so1824053766b.2
-        for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 02:40:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796035219; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gZ89thGhEi+g/D7o70QPX2DiVf4goYC1f2aNm8cvDMk4EtFGjtUVZyWFCY+I2uESv0
-         yjHgLBvnFUtDljROdretQ+p+GYuf/5qW2qg0ibl1V4aXPGJGotmnSkk7563mHaul170j
-         pB2ZUzAltYSQWK+ENT1pm+0d+QX93M4XCsZ0R605AdVBcqJxPkmExMCqtKGH6i/kNAhP
-         lTONfy6oDO+eI9sjwk1/IfQMeIhny4ZKwbgrNWhKJcPikta/TjL1Y5ZvF5yLdpPWifWh
-         YRQ96T7UbQnZWEzsWlBU0dVj790v3PlAvVuZnqqsQOXLUE5KMvrqs8aMrCUa9O1h2byF
-         Ss0A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=RwYRMTPpQhyZZQbfELAW9t1Fcr6qvT9wdurdfr8X+gA=;
-        fh=8s/m3WFbgYWSrFq8O6qnuwJh8MouRhxqinKYkPkfiw0=;
-        b=ZoVVkVLW3iXJZPSxc+cEQxZ52yFMFVKNBliiuCYzZEsi5nO6xKKNK1i16ATakkaDf1
-         zjhPX4Uu4njQHGJEQisCudpUJIR3V98noDARGRpGsGaS65OOt2Wb/A1I/kmzpH8R/hqn
-         i+ZipAF79qRv5FdqqjFzN8TnDamLobJpAIVkcGrtkdil9V3QulJq3gOJhrZL2AeL4H03
-         t2wmSMBkwb1vkqg5gN//vGPmophkb8WpgOzyP8DXJK+8vhlDRUl1StdAXkA0CwZ+70Sv
-         qKCKI4q0mjHr4iuPf9JDwfQ4W7Bgw+2L5dpfBf5V/BYppZrYG8YUQRVcekEOgol3hxKD
-         q1nw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796035219; x=1796640019; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RwYRMTPpQhyZZQbfELAW9t1Fcr6qvT9wdurdfr8X+gA=;
-        b=dpz1PJcWUP8A+uMao+8UWtKpI85rpBSCI6hU41MG5qZnmVEa3y41vulk/Bu9enN7aJ
-         AtzOOPRHBCIqYbDc72P6IXykgFA4pySiLqnMBMt9ae7YneD0L2AFLx5BOHAZ3C3Riv0f
-         1dj9Zh73oBSRnrCQyuOfVkhrOTRzk23BAw+zOMho5Y1NPcvtcUTKVGVe+B+z9gpMchwY
-         4Fw64UGwYAsLdFN8IAEWnIEhe8ji7CZrige+zwCVN+vIRAtW7zvq84Xma8zinfkq+A3i
-         HVyAlh9wXXpBc0je3WlAWpEBR5upwFHHPqhPwiON3XjUyjn7atztmJaxOuO9FmwxgoEq
-         X+tg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796035219; x=1796640019;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RwYRMTPpQhyZZQbfELAW9t1Fcr6qvT9wdurdfr8X+gA=;
-        b=aytLIvgoOaQiTvtov241frgvSvHtYcxBWoL5pu/wrqp9ojvIbTRtLMRkOoAkT/o131
-         pOV+iWPhRSFWljP7/Cw7dkvQiTjWZm+Ljc2W5x0tG0oSARSQbb81DnWTgP03SZ4zeEom
-         DpGHay9/q8WLvUIlB7NZjFkYER1o4j/NQ8NV439srRLZ8xkpWOSL/6RZoB4Y4twHL+WJ
-         HNTj5nqjzFMwYYIs2UFeoV1aA1jPIfRmQixT95I/5GAXAMaSaWJfo397O4Eqll0h/6nv
-         wqX4R1osY87Ul2MnVGqSW6XRzysbFzSv21O/DRwUQOx8LMFU1+XnIXr2XW85tTtlGn7A
-         yaBA==
-X-Gm-Message-State: APuU4Z/VnRbJRvmaDbGuZa4O3ph/keXZsyYpkSstQvvySq9xoRP4Xmww
-	RuZXF7ixJsZ7Spbv6LV4Bn5P+elXFeqWd2GJDckR6FlOKod9d0azyEECtodfJlqdp9tst5fGbCo
-	NPWBHcfh5mIIVHKsQjFAi/+gIhE2caj9OsErLy5ZuIpWI/kB0VQVNOYc=
-X-Gm-Gg: AZFdTZeys2l8nj4666GAN+L8eGxkTrfAZfA7J0HWHCxIVUHhXDccgWok8yplAh3s0/V
-	iBcF7XMQ4tLtMxtSudHeaIqsyJTmaKVBxuvfUioz0XHT5hxgMsVaFTrCX09TDfHCR4fbahsyv37
-	659Y3ylAjO9tzUOoO0Mo2MQVZnDg6u3Hb2xZoqnNGX5N0Uc2aZQUva+j6qzCKBegb4Cl8HiHUWm
-	z5un5+u7zWUNv74HCLqZt/twJHAOH/v8NR2ZvdjvvlMS9A/zlgvB2ewdrcXZ2MywxKruXZd9Qpf
-	Q+eWTvackTsuSUuW5b7xkmbaYmQ6lE86ac2CsxTBML7fiNv707K0Qow5yMhkJVu/Ya3O5CL3Spw
-	rkKtGPi7iJiGyqQuPdVwRtj+KtUBEEYMK8nySsM0PhWAVPl+pG5k+EXKbXtBCUgPRayFlVQ==
-X-Received: by 2002:a17:906:b758:b0:c2d:bd87:7fa7 with SMTP id
- a640c23a62f3a-c513ab0c35fmr1803842166b.24.1796035219027; Mon, 30 Nov 2026
- 02:40:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=chMNoWe7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=XfN5g7v9LtuHdRj+owjW/hypAR1LhJBVBTU7Y1UITYgP23zbv5XPDYgLIaGvfu8kTaU+DDawg34/vWrIWqLgC6jg/jjhMlFTmmwmnp55ISaq4ApHjOLbBC10tr5gZubvfgTERQdN5ttlisqHnBjZgigmFM0JqyMFPAD+A/9gQAe6YyrtVRfK8pHXsp3KokzTcjWPCU1tShmA8org50Vx6I9Z2sXAQTZV4c/ov1Rgl7axHjK8+GBU+6jj1nP221+Ldvx42W8eSynpdZf7MkKHxejOnRBw/dRyApcOnwLti9TdhwdNE76tKH2iy4wFNLkN3BEZdAF2O2ekP/6ogsdHMA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZLTsSKJTUsEnTRlcimtsAQzYedhLPqH1T/YUTAYggYM=;
+ b=aaP4QpzhFqeNB5N34lIDk7lSC6SWTNBAgichBuZerLX6PBvU2JAxbGy1H6/sAExIVHHMy7qGiOF/8a6gwW7mrCS5t/sx4OnUxH6GwTwluGxwTfVqMY7SW/q5MyF7JId/DAvObNHAhGAEDRUKkurMsc42JnKpwjbk+IzvqGGVVqyqq0y5l6qPavcLovW+Ph0s2k/9x5W7xY/9HN/tbbxH6XMnNnTduCdUTveoTCBqWt3Up4/k6DHPlVWurJ6JVtvjjaoKYbyo3ZQRIQ2NIckc2AmYNj3ugpZ3S8jFAt3Qw1LL5DWVTPF7DsNkIuJH7nYgOclcoqinQvzhGQb4n6sTHw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZLTsSKJTUsEnTRlcimtsAQzYedhLPqH1T/YUTAYggYM=;
+ b=chMNoWe7wLG/Rh9m9gcY3M3v3E5XbqGBCTXkHy53x/frNV7qUUj3yx/6QNIZcneCnd6oYI5YGqnP2L8RLTRrIGCQjK3xamQuZsQdsX4DS4hXsAM3oN+FqjyOyyFyR34sxzN6J/F8akr0KYu4HZUxLCXbYaJa/IdvV+GY/kLYfpPSNRfpiXFBe7N8rpvi1gaioUNv8dTjfgJyVil190U+uudoEFbxSNZS9Per8ehkjmFan3evv5WQa4YH4qITgwCSCfsoA7XWvbKBBX2QCJ4mE+c/jRyJwkMdn0X7ANdFcyGPJipYIA/AFog2cwy5zEZyyclIBzJwIkEe9QKiZXmlEg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
+ (2603:10a6:102:51c::22) by PAXPR04MB8864.eurprd04.prod.outlook.com
+ (2603:10a6:102:20f::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 10:40:15 +0000
+Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
+ ([fe80::a4b:fa4e:7fe7:e6a2]) by PA6PR04MB11909.eurprd04.prod.outlook.com
+ ([fe80::a4b:fa4e:7fe7:e6a2%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 10:40:15 +0000
+Date: Mon, 30 Nov 2026 18:45:24 +0800
+From: Bough Chen <haibo.chen@oss.nxp.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Mark Brown <broonie@kernel.org>,
+	Liang Yang <liang.yang@amlogic.com>,
+	Feng Chen <feng.chen@amlogic.com>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
+	Daire McNamara <daire.mcnamara@microchip.com>,
+	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
+	Yu-Chun Lin <eleanor.lin@realtek.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Yogesh Gaur <yogeshgaur.83@gmail.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Jonathan =?utf-8?Q?Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
+	Michal Simek <michal.simek@amd.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Alvin Zhou <alvinzhou@mxic.com.tw>,
+	Cheng Ming Lin <chengminglin@mxic.com.tw>,
+	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-mtd@lists.infradead.org, linux-trace-kernel@vger.kernel.org,
+	Frank.Li@kernel.org, neil.armstrong@linaro.org
+Subject: Re: [PATCH RFC v2 06/35] spi: spi-mem: Add support for dummy cycles
+Message-ID: <20261130104524.i57i4bceokdcmoys@shlinux89>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+ <20261127-macronix-upstreaming-spi-mem-cycles-v2-6-5c93f5e5d630@bootlin.com>
+ <sashiko-outbox-237589@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-237589@kernel.org>
+X-ClientProxiedBy: SI3PR01CA0001.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:296::17) To PA6PR04MB11909.eurprd04.prod.outlook.com
+ (2603:10a6:102:51c::22)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,173 +133,187 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-pca953x-level-reenable-v1-1-a989d2505da4@flipper.net> <sashiko-outbox-240860@kernel.org>
-In-Reply-To: <sashiko-outbox-240860@kernel.org>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Mon, 30 Nov 2026 14:40:10 +0400
-X-Gm-Features: Aa3M54pxvkyvRbfoSjyA1vOLKcWBgZhHsKCocfRtJD5SrJrdWcuMrgthVfe98qI
-Message-ID: <CAKTNdwEnh17gsrj=wLX87iKTbdj1FRjY0XPDpX8jQNHYQB1pQw@mail.gmail.com>
-Subject: Re: [PATCH] gpio: pca953x: Re-check level-triggered lines that stay active
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PA6PR04MB11909:EE_|PAXPR04MB8864:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9c6280a3-df10-4b26-6de0-08df4ece516e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|19092799006|7416014|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261021121427099003|261102130727099003|261022105027099003|261022075727099003|261009223027099003|18002099003|22082099003|5023799004|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	KsyurE4WxzOiOoazqyKy05kT1JHozrCm/gLNJhSvHw041SSmxgE1xb8/as0U9ZEaHuhWGXEBAgB2VG3ujHwh2etWL1g+JNqiYjj3GCwHMeevLwgPiUGMyLrEWDrFsgLaJamHLq+NNUowVKjCm3MSpRG2oyCC+UIastwyMzhH9xZpvnEMCjPFwtz5B8mmSvtZ/wNbTcw9klpsVf4QO8UBG/V+QbrHFY0i2PbFqQ9G7S6RVlOfbQtJE3RvFAf25M4G2oU+GSv1L1zMxkn9e8MI9ovrYI87xIsprHd2II3qQDueOnfPhQuZLK33ZqeoI/sCv17asX/zsv0Pgl7DHyfUd1bcPtBuaV6SKkJ88hL1SkJ74pVykLvAX/+LFclDdtwRavFA0WT3vzXPJ/nAJn/XsPh0DBe3VKn3n3T9F7W2CgrOehA09yvy0KSQNbJJleOutVbM7TFodCENL+a2Fww27T8caDsoNPiKc+u+cRZu1wWVit0LPZfTKUu8fChdlUAxaMTW/SwYc596WsnjjidqKsoVq5tOAoBkUFYoY0o69kykuFVMfoFZqgFGUC2aE9zJC6eoS0/GNO6vJnpCbom8BNWYqtEd6etyaJzrORYRV5k=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PA6PR04MB11909.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(19092799006)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261021121427099003)(261102130727099003)(261022105027099003)(261022075727099003)(261009223027099003)(18002099003)(22082099003)(5023799004)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NVlMMDZrWHBMM1YrelpOOE1FenM5MXlodUUrQlBDY0w4M0RTUWpNdHF2RGtj?=
+ =?utf-8?B?RzkvaW1DSDdQUXpyWE9seUk4cGRZaS85U09IVmRUcEtNNDYvdmpBQ0V0ZGh6?=
+ =?utf-8?B?N1VtSVgxT3ErQ3BpK0hXY1RGci82di9TZXY0ajVpNnp2NHIvbTBJaVRpdkxE?=
+ =?utf-8?B?QlNCZndWaHI1QzdldThFK3NWcDNhdkh3SU9NZUZkd0lQc2JaRTlPMjZWUFJT?=
+ =?utf-8?B?ekx2a0psLzAySVA2VlVUYU91ZG5mdGsxODhNanp3R1FsdmhtRElnVmxCb3Bv?=
+ =?utf-8?B?ZjEyRGwwbkRsd283d0FCY1ZFamR2ZVV5Q0FPSjlOOWI1TkllbXgzd2x5RDJv?=
+ =?utf-8?B?UjB1NzRnbk15bkU5TzltUXQzdXZVOHZyMllHM3RZVnFMM0xpK0phMkxxaElz?=
+ =?utf-8?B?YVdhSFhyeXg3MHRTOUlBU05ydnlhMGxIcjFQa2Vaczg5U1F4NnpEWG5EWnpk?=
+ =?utf-8?B?WHF3eUFJU2lMVURIQTR2NERsUURtQzlRNUw1MHUraUQzVXBtbTFPTFpNTjVz?=
+ =?utf-8?B?L0kxWnFjQ29nTUdiSmwrVms0VWN1SjUwaUYvSmxRWGFmS3pPOWswMlA4VEJm?=
+ =?utf-8?B?RnNHVkdxdUdWWmNIVHBVVlVRTmd3U0pUd2Rnb2lOalB5c08vbEU1OHdQWFhS?=
+ =?utf-8?B?akVkdGZDeXdiOThCR3p5OC94ZThDRVVEL1c4b3lWZFJQNlBOaTUrbVJYSEV1?=
+ =?utf-8?B?a216RUpqUEQ5WjZSWDVtc1RnaXBTbFo1KytOY1hLN1c1MG1PZnpGVHVoL2Ex?=
+ =?utf-8?B?cy9kUTJhdWpSd1JkQ2REeEUxbVhNZkFOVjYyeWZSazlDSEhoUHVCWTQxMHg1?=
+ =?utf-8?B?VkZ6S3BTTlB4bS81dVQycDVqOUJhdUJkdGNDMHFDY21DTlFUcWNqdGRpQW1Z?=
+ =?utf-8?B?YUY4Nmh4OVJMbkJWTDhzT0JsRHJLU29icnhxNHZndTY4M1FMUTd3Z0dwdk9j?=
+ =?utf-8?B?bUtVdnRMZldYRnlsNDk5OVdtNXZibGdObE41NDF6QVczQWlVTXVkdm9LV0k2?=
+ =?utf-8?B?RGdtVGQ4NlNDd0ZWRXMxajUzMExOYlZoSE84eUY4VnVTSmhUdWtXb1UzRlJo?=
+ =?utf-8?B?MTNUR2tRN1BQcE5lUUNKR0ZFeVpQdnBmdUhyWnFURUlZTVpsTlFoc0pPNTA4?=
+ =?utf-8?B?ekFDVGhZeUVYRSsrS1IzMm92MlgyUmRYcFhuRUxkTVljUlc4b3pWQ0pIdlBl?=
+ =?utf-8?B?czN5aDVTMWRTK3FaLzNTUCsrbjVNTzA4MGo0Y0V3akhLNUJKLzMvU25DSU4w?=
+ =?utf-8?B?V0lzaUo5T2RLMkZYZW9yZE5IWlBHcUx5SHhMb0J3bWRvb3pWdjljczlpNHI0?=
+ =?utf-8?B?NkZ1YVFvUVpqL1JoTHc1UGFFRWwrdzM5ZTd0Q2JlVlE5OXg2bkovWmd3eGNS?=
+ =?utf-8?B?SjJoUjY1OWdSODFNeEkzTW5pN1ZwK01YVmVrVDVERk5vb0o1RXFHWXVQSkNy?=
+ =?utf-8?B?azlyRUh2bm9aNkhKb21UeFMzbjd5Sk1DRjhWZVhSdDRkd21JNmVuRGM1ZmVY?=
+ =?utf-8?B?dCtMaHdWc0g5cW9BTXBseWJNR1Vqcm9XdS83RmNtUHBzVGRIM1Myb3RHeW5k?=
+ =?utf-8?B?dTZyR0N0SnJBaElIRFA4cjBpTjNTZzNBUlNnSFlKYTRCR3FrZCtLZVRTZGNQ?=
+ =?utf-8?B?SWFLU3FqWW1zTHVMN0d4YXg0Tmd3Mm1xRStoemZFRjhFVWJGdHN1cnNXOXlv?=
+ =?utf-8?B?TThFUXhONXp0YjJMK0pzOXZ3UWh4V2J0WnJ5OG40VS9CaXZhYTF5dXVKVFdR?=
+ =?utf-8?B?TGNCRGkwYlBqcVowMmptSnlLSGZWZ2FVSnBqSGJraEQzeVdpU29ZaHY1bTgv?=
+ =?utf-8?B?bDhWWVBBemNtekpHSU1hYnBvdTZ1M0JjNWtoM2xhbVhXSmFpdVRMQXVDMEpF?=
+ =?utf-8?B?V3UyaGQ0VEMwYVkwUDBhbTZZUXFOQjhSNEFvZDlMU0pIa1N4c2tqNm9INDB3?=
+ =?utf-8?B?cy8reVZ2TGY3K0JkT2dYTG9RaHJWQzVENEJTUStrZnpWTURrdVB3SlZrZUtM?=
+ =?utf-8?B?b0dqZTAzeVVSNnpqWFlVOGFMMmRIbEZEbm1aRGFnUys0VjFvMXFYa2o3YUJx?=
+ =?utf-8?B?TFhPSEtsN29LVHJna2s3dmJOUzlNZjJNYVpPUnFJU1B6Z0xVWUVMNTdZeGhV?=
+ =?utf-8?B?dnQ2Ny8vcGoxMWhNVytDbWloazJBc2pLc21pVXV0aDBEU2Z1VXNsRmZCQndv?=
+ =?utf-8?B?L2lBQkNDNHF1SHhjeWppK25xdlRFUlcxbnQ5WmRtRXdWUXhraUdxVEN0Umpl?=
+ =?utf-8?B?RzZETnFnd2JWTGV3RTZJdVJWUXQ3alJ6aEp5ekhlWEZrKzAvMEZQb0VBQWhQ?=
+ =?utf-8?B?NkE2WSt5VE8rZjIyNGdET3RaM3AvUGEybFQ5UDQxR2I2VFRIakVDR0JIZGdH?=
+ =?utf-8?Q?5sT+zsDWKF0oTN1800uP6h8bcIcI/YUO86KmS?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9c6280a3-df10-4b26-6de0-08df4ece516e
+X-MS-Exchange-CrossTenant-AuthSource: PA6PR04MB11909.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:40:15.0395
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1xg2IGg8dq6hdqKapBu+KDTVkAV6mIjZIJD65AcqfrOB9xApbm4WOnJjC1xmCyF7Y09xr7PwuP06Fq9aY10XP2FVHrBrE5FgqVHJgUPs5LOwb5gJ3VQBI6P8SHV4xZMJ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8864
 
-On Mon, Nov 30, 2026 at 2:29=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] gpio: pca953x: deadlock with disable_irq() on irq_wake_thread()
-> - [Medium] gpio: pca953x: spurious recheck in pca953x_irq_set_type()
->   when disabled
+On Fri, Nov 27, 2026 at 02:43:03PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] spi: spi-mem: missing dummy.ncycles checks in
+>   spi_mem_default_supports_op()
 > --
->
-> commit 8dd2b0c1488595f3c519717f339414a171ce7d99
-> Author: Alexey Charkov <alchark@flipper.net>
->
-> gpio: pca953x: Re-check level-triggered lines that stay active
->
-> This commit wakes the expander's IRQ thread to re-scan input registers
-> after handling a level-triggered interrupt, enabling one, or switching an
-> enabled interrupt to level triggering.
->
-> > diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
-> > index 270cea8b4b492..e8ff948f392ca 100644
-> > --- a/drivers/gpio/gpio-pca953x.c
-> > +++ b/drivers/gpio/gpio-pca953x.c
+> 
+> commit 5399654721195bff49303bc619a04db290c22c52
+> Author: Miquel Raynal <miquel.raynal@bootlin.com>
+> 
+> spi: spi-mem: Add support for dummy cycles
+> 
+> This commit adds a dummy.ncycles field to struct spi_mem_op and a
+> dummy_cycles capability to struct spi_controller_mem_caps, converting
+> between dummy bytes and dummy clock cycles depending on controller
+> capabilities.
+> 
+> Link: https://lore.kernel.org/all/20220911174551.653599-1-sergiu.moga@microchip.com/
+> Link: https://lore.kernel.org/all/20250115134158.19908-1-pratyush@kernel.org/
+> 
+> > diff --git a/drivers/spi/spi-mem.c b/drivers/spi/spi-mem.c
+> > index a1f129c476984..1642388b70048 100644
+> > --- a/drivers/spi/spi-mem.c
+> > +++ b/drivers/spi/spi-mem.c
+> 
 > [ ... ]
-> > @@ -899,6 +913,15 @@ static void pca953x_irq_bus_sync_unlock(struct irq=
-_data *d)
-> >               pca953x_gpio_direction_input_unlocked(&chip->gpio_chip, l=
-evel);
-> >
-> >  out:
-> > +     /*
-> > +      * The chip only interrupts on input changes, so a level-triggere=
-d line
-> > +      * that is already active when enabled would go unnoticed.
-> > +      */
-> > +     if (chip->irq_level_recheck) {
-> > +             chip->irq_level_recheck =3D false;
-> > +             irq_wake_thread(chip->client->irq, chip);
-> > +     }
+> 
+> > +/*
+> > + * Controllers either program the dummy phase in clock cycles or in whole
+> > + * bytes. Convert the representation used by the operation to the one the
+> > + * controller expects.
+> > + *
+> > + * Return: 0 if the operation is lossless, -EOPNOTSUPP otherwise.
+> > + */
+> > +static int spi_mem_convert_dummy(struct spi_mem *mem, struct spi_mem_op *op)
+> > +{
+> > +	struct spi_controller *ctlr = mem->spi->controller;
+> > +	int n;
 > > +
-> >       mutex_unlock(&chip->irq_lock);
-> >  }
-> >
-> > @@ -919,6 +942,9 @@ static int pca953x_irq_set_type(struct irq_data *d,=
- unsigned int type)
-> >       assign_bit(hwirq, chip->irq_trig_level_low, type & IRQ_TYPE_LEVEL=
-_LOW);
-> >       assign_bit(hwirq, chip->irq_trig_level_high, type & IRQ_TYPE_LEVE=
-L_HIGH);
-> >
-> > +     if ((type & IRQ_TYPE_LEVEL_MASK) && test_bit(hwirq, chip->irq_mas=
-k))
-> > +             chip->irq_level_recheck =3D true;
+> > +	if (op->dummy.ncycles) {
+> > +		if (spi_mem_controller_is_capable(ctlr, dummy_cycles))
+> > +			return 0;
 > > +
-> >       return 0;
+> > +		n = spi_mem_dummy_cycles_to_bytes(op);
+> > +		if (n < 0)
+> > +			return n;
+> > +
+> > +		op->dummy.nbytes = n;
+> > +		op->dummy.ncycles = 0;
+> > +	} else if (op->dummy.nbytes) {
+> > +		if (!spi_mem_controller_is_capable(ctlr, dummy_cycles))
+> > +			return 0;
+> > +
+> > +		n = spi_mem_dummy_bytes_to_cycles(op);
+> > +		if (n < 0)
+> > +			return n;
+> > +
+> > +		op->dummy.ncycles = n;
+> > +		op->dummy.nbytes = 0;
+> > +
+> > +		return 0;
+> > +	}
+> > +
+> > +	return 0;
+> > +}
+> 
+> [ ... ]
+> 
+> > @@ -321,6 +448,9 @@ bool spi_mem_supports_op(struct spi_mem *mem, const struct spi_mem_op *op)
+> >  	if (spi_mem_check_op(&eval_op))
+> >  		return false;
+> >  
+> > +	if (spi_mem_convert_dummy(mem, &eval_op))
+> > +		return false;
+> > +
+> >  	return spi_mem_internal_supports_op(mem, &eval_op);
 > >  }
->
+> >  EXPORT_SYMBOL_GPL(spi_mem_supports_op);
+> 
 > [Severity: Medium]
-> Does checking test_bit(hwirq, chip->irq_mask) here wake the IRQ thread
-> even when the interrupt is disabled?
->
-> Because pca953x_irq_chip does not implement .irq_disable, disable_irq()
-> disables the line lazily without calling pca953x_irq_mask(), leaving
-> hwirq set in chip->irq_mask.  Calling irq_set_irq_type() on a lazily
-> disabled line therefore sets chip->irq_level_recheck and triggers an I2C
-> input scan (clearing the hardware interrupt condition on the expander and
-> updating chip->irq_stat) while the consumer still has the interrupt
-> disabled.  Should this check !irqd_irq_disabled(d) instead?
-
-Valid, albeit minor IMO. Just another I2C transaction. I can switch to
-!irqd_irq_disabled(d) in v2, though.
-
-> [ ... ]
->
-> > @@ -1055,9 +1083,25 @@ static irqreturn_t pca953x_irq_handler(int irq, =
-void *devid)
-> >
-> >                       handle_nested_irq(nested_irq);
-> >                       ret =3D 1;
-> > +
-> > +                     /*
-> > +                      * The chip interrupts again only once an input c=
-hanges,
-> > +                      * so a level still active after its handler, as =
-when a
-> > +                      * new event came in while the handler cleared th=
-e last
-> > +                      * one, would go unnoticed: read the inputs again=
-. Not
-> > +                      * while the consumer keeps the interrupt disable=
-d, which
-> > +                      * would only spin, as enabling it re-checks anyw=
-ay.
-> > +                      */
-> > +                     if ((test_bit(level, chip->irq_trig_level_low) ||
-> > +                          test_bit(level, chip->irq_trig_level_high)) =
-&&
-> > +                         !irqd_irq_disabled(irq_get_irq_data(nested_ir=
-q)))
-> > +                             recheck =3D true;
-> >               }
-> >       }
-> >
-> > +     if (recheck)
-> > +             irq_wake_thread(chip->client->irq, chip);
-> > +
-> >       return IRQ_RETVAL(ret);
-> >  }
->
-> [Severity: High]
-> Can calling irq_wake_thread(chip->client->irq, chip) deadlock with
-> pca953x_save_context() during suspend?
->
-> pca953x_save_context() holds chip->i2c_lock while calling
-> disable_irq(chip->client->irq):
->
-> drivers/gpio/gpio-pca953x.c:pca953x_save_context() {
->         guard(mutex)(&chip->i2c_lock);
->
->         /* Disable IRQ to prevent early triggering while regmap "cache on=
-ly" is on */
->         if (chip->client->irq > 0)
->                 disable_irq(chip->client->irq);
->         regcache_cache_only(chip->regmap, true);
+> Should spi_mem_default_supports_op() also check op->dummy.ncycles in its
+> dummy-phase DTR and buswidth checks?
+> 
+> When a controller advertises dummy_cycles, spi_mem_convert_dummy() leaves
+> the dummy duration in op->dummy.ncycles with op->dummy.nbytes set to 0
+> before spi_mem_supports_op() and spi_mem_exec_op() call
+> spi_mem_internal_supports_op().  Because spi_mem_default_supports_op() only
+> tests op->dummy.nbytes:
+> 
+> drivers/spi/spi-mem.c:spi_mem_default_supports_op() {
+> 	...
+> 	/* xS-xS-xD-xS is not allowed */
+> 	if (op->dummy.nbytes && op->dummy.dtr) {
+> 		if (op->data.nbytes && !op->data.dtr)
+> 			return false;
+> 	}
+> 
+> 	/* Bus width can only grow across phases, ie. 1-4-1, or 1-8-4 are not allowed */
+> 	if ((op->addr.nbytes && op->addr.buswidth < op->cmd.buswidth) ||
+> 	    (op->dummy.nbytes && op->dummy.buswidth < op->cmd.buswidth) ||
+> 	    (op->data.nbytes && op->data.buswidth < op->cmd.buswidth) ||
+> 	    (op->addr.nbytes && op->dummy.nbytes && op->dummy.buswidth < op->addr.buswidth) ||
+> 	    (op->addr.nbytes && op->data.nbytes && op->data.buswidth < op->addr.buswidth) ||
+> 	    (op->dummy.nbytes && op->data.nbytes && op->data.buswidth < op->dummy.buswidth))
+> 		return false;
+> 	...
 > }
->
-> Neither irq_wake_thread() nor __irq_wake_thread() checks whether
-> chip->client->irq has IRQD_IRQ_DISABLED set, so waking the parent IRQ
-> thread increments desc->threads_active and schedules another run of
-> pca953x_irq_handler():
->
-> CPU0                              CPU1 (irq/client->irq)
-> pca953x_irq_handler()
->   pca953x_irq_pending()
->     lock(&chip->i2c_lock)
->     unlock(&chip->i2c_lock)
->                                   pca953x_save_context()
->                                     lock(&chip->i2c_lock)
->                                     disable_irq(chip->client->irq)
->                                       __disable_irq_nosync()
->                                       synchronize_irq()
->                                         /* waits for threads_active =3D=
-=3D 0 */
->   handle_nested_irq(nested_irq)
->   irq_wake_thread(client->irq, chip)
->     /* sets IRQTF_RUNTHREAD,
->        increments threads_active */
-> pca953x_irq_handler()
->   pca953x_irq_pending()
->     lock(&chip->i2c_lock)         <-- deadlock
->
-> In addition, pca953x_irq_bus_sync_unlock() can call
-> irq_wake_thread(chip->client->irq, chip) after pca953x_save_context() has
-> disabled chip->client->irq and placed regmap into cache-only mode.
+> 
+> those checks are skipped whenever op->dummy.ncycles is used, allowing
+> operations with invalid DTR transitions or decreasing buswidth across the
+> dummy phase to pass spi_mem_supports_op() and reach controller execution.
 
-Valid, I'll fix in v2.
+I think this is a false alarm.
 
-Best regards,
-Alexey
+Regards
+Haibo Chen
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com?part=6
