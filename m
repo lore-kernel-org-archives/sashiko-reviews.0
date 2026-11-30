@@ -1,59 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.194
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001084;
-	b=mRtnmi8CWQv8D1h0D7VTeod18pV2q4bCdyXSz3Gl7GtspadwBQ90VmqdoH5rtGuEhcbX
-	 l55oNRje8Sb/gVmP76A47BxNpueO5TR0I0dGUPn3LPnD/R89JFY07y99awoTodhVc0Xuq
-	 t78vmgohQPNo2hJMB4rTBElX6dc8cL95Ows3a6JLubD6yw4Ry+T/W9/eH+HReCU2YgVDB
-	 l398YRLJFl8mhZc4yYtKPEZUEJTjxHKhLFfexdkn77S4PVuAqkGT75ZVZPCC5CUYdoegH
-	 1hEJeBSxIpTEkvePtdlNGqdyrduj+SzZhwBP/SSfbyFdAEVNC5d6gjuUsRpWtYuxgyg==
+	t=1796002143;
+	b=RPphAzYveR+eQGYk9N0u7iE54rweAtIfgea0zfp03gqCS5yAosQix3NLZlgexqoCM7CR
+	 oy9m5Mw7mwFeJELOMmOi89ENmQ+lDDrv8OmRL+g5eZVC05b8cZLhL8iamcNVqUsqqSIG1
+	 n5H5iidhcgpt4ojjXDpun2z+dVofXvsk7l0k9eCmEM082TJ4Uzcw06+QpW6RvNpY4dG+4
+	 fZ/D70omemYeCOoGfdd4xHzYEJuUaQctY4EAuxJjk6A+dq+HrEO7tt10/0SXjLpJ3MldK
+	 L74Zs2xBfzwMWXKnpKktRhoVV8dXNKE2V3XvnvBqxPRb+x+Vopyt7szFXmsykm5Bttw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001084;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5FXtJ7jQGQD/QHBeF5GOMk0yAfHR9fsyQefDXq48ACI=;
-	b=Nb/SaXlNV3pJrGOrut+3vAXJ4eZxFrmvM8VYbunDBq8lp7zK+0jt307ClvHqj+4AYlEe
-	 +gh8NukSEpxV403nliVZWHgjIAmQlFmudCeEXXN3TbUNES6V79bGA+csW+lLgROksl36X
-	 iQB0nxU9tK+cEEtxOui9ZQknIuTboPULliden9zmmoL+juTl9WN2WVEPFn6XbmEYUgzYx
-	 aTaEZk8lxCu3y7/met2xOdSZ4YSoMWpvZZv/qBI6jiJLji9tDKIvMLdBQNP4p6hOYzd+A
-	 J5bTIC4DgJJyOjQgBNiGiZEgUfcX/+GN3WnUaRLysxSk9+mkGjvP6OO55hsa/ksW8uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002143;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Content-Type:Message-Id:Cc:
+	 Subject:From:X-Lms-Return-Path:Content-Transfer-Encoding:Date:To:
+	 Mime-Version:In-Reply-To:References;
+	bh=KJNck3LvGpxNPVzCzo7Z14roP0LKq1TA3aIn7f9jMeA=;
+	b=F8eNKH+i8+WauSptJALBHzlaF2Q6ZPa1GX1BUxlegu/D3QbYxNtBLVRno+UCOoTxHiD3
+	 OVz/fK/3XFQ2yAPZ54fk6JP3k9YDKn8j5nEaIXVSQpIB+EX+2jLnJ85q5S2g/nwvs3A2/
+	 zdHkrPk4sV9R8SNH7DE4J9mFgMVlkuA5fWuFNxCzdTsM2wwexqx2pwe80NS6jpAOF4mP2
+	 Zd2v8uFbMraSJAqrP7quQnm7k6+1yDJt/kEZOgByJZrgC0dPwrkMFNcbsPFI0t2fzWW9T
+	 F/nbefd6y7dMZkW1DS3AFaSUZ/iOEKMux7O3ddBgjnPeWPzJPZLTKvBUxLgoRr6NMlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=Ssj4l2GO;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=PUnyff2N;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=none header.from=kaihong.com;
+	spf=pass smtp.mailfrom=kaihong.com;
+	arc=none smtp.remote-ip=115.124.28.194
+Received: from out28-194.mail.aliyun.com (out28-194.mail.aliyun.com [115.124.28.194])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F3A9606A31C
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 01:11:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F3A9606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=Ssj4l2GO;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=PUnyff2N
-DKIM-Signature: a=rsa-sha256; b=Ssj4l2GO+/Es5sxiG+R6D5rWUlNNliKzsuC/Q8M2aPdLu2d1vaPN9nFgKCzE5BSdhJmRbE5nbHH4tyVbksgex2dv/RLTKJ+ompUhvRZpMoDts8jA1fVojOOX7PhMIgujVwwaYyVkQbabZ3XGlrwZEoIZNpWWdQDkWvwtX1NwhgLb2OVgx1KEi28Iym+X43aU/v203jQ7F0msxuxf/MnRKTr/Mv4Pl7QBvnGydpASMqxosql5ivAwhLr16sPOTkPeIirbwhZ+gFjUTm6Nt58dpRE+3nzJk4EVNWLrXeBKi61MUtzoo18jz2KnTeTDQb4a8NIm8aWnDOC5hxtLQAyPVg==; s=purelymail3; d=atomlin.com; v=1; bh=ARJgmlzTZPJjmffxK5VS1DjTWAphn+zm/Pbvikk3Zt4=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=PUnyff2NcOFKVPudNlDxlx3VQ6Bs9+08vfpQTqKwKd0TWmTjVRF6U5fv7sBE1baXs6qarfsh+YE4JtKKpOaJjG50MdxqCWZYEGMmPsgJh1Nqo/mTzmznI+voYEEkneChFWAIDQrmwIw/+qFqB9TQXKc7FDPP5cxE9g/NdOC6HRf6nY2+99JFDAi/mqaT0lecEBQntcHm7Hm2rNlafpHD8+tQpsmAxffYYJX8629iEbQYvKzU5nwdgsTs7w3nNPzC4QcZdrLESx8G5wdvpPaa3Hpxd2OsFNxZe+Bb9G66lFFT29VlRI9BSd9BpCE/NhtDhKYCkNmzpUCnetrSAvgF1A==; s=purelymail3; d=purelymail.com; v=1; bh=ARJgmlzTZPJjmffxK5VS1DjTWAphn+zm/Pbvikk3Zt4=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: sashiko-reviews@lists.linux.dev
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 2060818983;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 01:11:19 +0000 (UTC)
-Date: Sun, 29 Nov 2026 20:11:19 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-scsi@vger.kernel.org, virtualization@lists.linux.dev, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [PATCH v17 06/10] blk-mq: prevent offlining hk CPUs with
- associated online isolated CPUs
-Message-ID: <muh6xtjxo7vx2kjkdnyzzln4xfhoqcy6pcfh3yucq27quwzkam@5idzubkwcxar>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
- <20261129072612.257915-1-atomlin@atomlin.com>
- <sashiko-outbox-239399@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367C0606A33C
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 01:29:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 367C0606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1404464|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00156472-0.000309474-0.998126;FP=5578541903999952802|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=2;RT=2;SR=0;TI=SMTPD_---.kCt.wjJ_1796002131;
+Received: from localhost(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kCt.wjJ_1796002131 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 30 Nov 2026 09:28:51 +0800
+Content-Type: text/plain; charset=UTF-8
+Message-Id: <e457d7c64cc913174affb10b272225cc3cbe88a3.e8382578.253e.4a60.8b71.c6dcd2f9e561@feishu.cn>
+Cc: <linux-gpio@vger.kernel.org>
+Subject: Re: [PATCH 2/2] pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
+From: =?utf-8?q?=E7=8E=8B=E5=AD=9D=E9=9B=B7?= <wangxiaolei01@kaihong.com>
+X-Lms-Return-Path: <lba+16b0cd151+a55aac+lists.linux.dev+wangxiaolei01@kaihong.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 09:28:48 +0800
+To: <sashiko-reviews@lists.linux.dev>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -62,111 +51,55 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-239399@kernel.org>
+Mime-Version: 1.0
+In-Reply-To: <sashiko-outbox-234717@kernel.org>
+References: <20261126035420.1836760-1-wangxiaolei01@kaihong.com> <20261126035420.1836760-3-wangxiaolei01@kaihong.com>
+	<sashiko-outbox-234717@kernel.org>
 
-On Sun, Nov 29, 2026 at 07:46:16AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] blk-mq: missing kexec shutdown exemption in
->   blk_mq_hctx_can_offline_hk_cpu()
-> - [Medium] blk-mq: blk_mq_hctx_notify_online() activates hctx without
->   online hk CPU
+
+> From: sashiko-bot@kernel.org
+> Date:=C2=A0 Thu, Nov 26, 2026, 12:02
+> Subject:=C2=A0 Re: [PATCH 2/2] pinctrl: rp1: use pinctrl_utils_free_map()=
+ for map cleanup
+> To: "Xiaolei Wang"<wangxiaolei01@kaihong.com>
+> Cc: <linux-gpio@vger.kernel.org>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] pinctrl: rp1: missing Fixes trailer for CONFIGS_GROUP map config
+> =C2=A0 leak
 > --
-> 
-> commit b727ebd4323e3c57fb0bd576c67e6c3d028b7b3e
-> Author: Daniel Wagner <wagi@kernel.org>
-> 
-> blk-mq: prevent offlining hk CPUs with associated online isolated CPUs
-> 
-> This commit adds blk_mq_hctx_can_offline_hk_cpu() to prevent offlining
-> the last online housekeeping CPU mapped to an hctx while any isolated CPU
-> mapped to that hctx remains online.
-> 
-> > diff --git a/block/blk-mq.c b/block/blk-mq.c
-> > index d9ab295be4d92..94a5ef154e5ab 100644
-> > --- a/block/blk-mq.c
-> > +++ b/block/blk-mq.c
-> > @@ -3718,6 +3718,76 @@ static bool blk_mq_hctx_has_requests(struct blk_mq_hw_ctx *hctx)
-> >  	return data.has_rq;
-> >  }
-> >  
-> > +/**
-> > + * blk_mq_hctx_can_offline_hk_cpu - Check if a housekeeping CPU may go offline
-> > + * @hctx:	Hardware queue context being evaluated
-> > + * @this_cpu:	CPU going offline
-> > + *
-> > + * Prevent offlining the last online housekeeping CPU mapped to @hctx while
-> > + * any isolated CPU mapped to @hctx remains online, avoiding stranded I/O
-> > + * submissions. System suspend and hibernation are exempted via
-> > + * cpuhp_tasks_frozen.
-> > + *
-> > + * Return: true if @this_cpu may go offline, false otherwise.
-> > + */
-> > +static bool blk_mq_hctx_can_offline_hk_cpu(struct blk_mq_hw_ctx *hctx,
-> > +					   unsigned int this_cpu)
-> > +{
-> > +	const struct cpumask *hk_mask = housekeeping_cpumask(HK_TYPE_MANAGED_IRQ);
-> > +	int cpu, fallback_isolated_cpu = -1;
-> > +
-> > +	/*
-> > +	 * During system suspend or hibernation, tasks are frozen and all
-> > +	 * CPUs are being taken offline. Allow offlining to proceed so
-> > +	 * suspend is not aborted.
-> > +	 */
-> > +	if (cpuhp_tasks_frozen)
-> > +		return true;
-> 
-> [Severity: High]
-> Can this trigger BUG_ON(num_online_cpus() > 1) in
-> smp_shutdown_nonboot_cpus() during a kexec reboot?
-
-
-Good find.
-
-Unlike suspend and hibernation, smp_shutdown_nonboot_cpus() during kexec or
-system shutdown offlines non-boot CPUs in ascending CPU ID order with
-cpuhp_tasks_frozen == false after system_state has transitioned past
-SYSTEM_RUNNING.
-I will extend the check in blk_mq_hctx_can_offline_hk_cpu() to:
-  
-        if (cpuhp_tasks_frozen || system_state > SYSTEM_RUNNING)
-            return true;
-
-> [Severity: Medium]
-> Can an hctx still end up active with an online isolated CPU and no online
-> housekeeping CPU if the isolated CPU is offlined first, the housekeeping
-> CPU is offlined next, and the isolated CPU is then brought back online?
-> 
-> Once all isolated CPUs mapped to an hctx are offline,
-> blk_mq_hctx_can_offline_hk_cpu() allows the last housekeeping CPU to go
-> offline, setting BLK_MQ_S_INACTIVE and shutting down the hctx's managed
-> IRQ.  When an isolated CPU mapped to that hctx is brought back online
-> before any housekeeping CPU, blk_mq_hctx_notify_online() clears
-> BLK_MQ_S_INACTIVE without checking whether a housekeeping CPU is online:
-> 
-> block/blk-mq.c:blk_mq_hctx_notify_online() {
->     ...
-> 	if (blk_mq_cpu_mapped_to_hctx(cpu, hctx))
-> 		clear_bit(BLK_MQ_S_INACTIVE, &hctx->state);
-> 	return 0;
-> }
-> 
-> Because the isolated CPU is excluded from the managed IRQ affinity mask
-> and hctx->cpumask, the hctx becomes active for I/O from the isolated CPU
-> with its managed IRQ still shut down and no online housekeeping CPU to
-> run its block kworkers, causing I/O stalls.
-
-I see. When isolcpus=managed_irq is enabled, an inactive hctx whose
-housekeeping CPUs are all offline still has its managed IRQ in
-IRQD_MANAGED_SHUTDOWN until a housekeeping CPU mapped to that hctx comes
-online.
-
-I will update blk_mq_hctx_notify_online() to only clear BLK_MQ_S_INACTIVE
-when the CPU coming online is a housekeeping CPU in the next iteration.
-
-
--- 
-Aaron Tomlin
+>=C2=A0
+> commit 1a3cbb21b3f3fd0731c811def787e2db607e8aeb
+> Author: Xiaolei Wang <wangxiaolei01@kaihong.com>
+>=C2=A0
+> > pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
+> >
+> > The rp1 driver open-codes a dt_free_map callback that frees the config
+> > arrays of pinctrl maps and the map array itself. =C2=A0This duplicates
+> > pinctrl_utils_free_map(), which the pinctrl core already provides for
+> > exactly this purpose.
+> >
+> > The local copy only handles CONFIGS_PIN maps. =C2=A0Because the driver =
+can
+> > delegate map creation to the generic pinconf DT parser, CONFIGS_GROUP
+> > maps may also be produced, and their config arrays would be leaked by
+> > the open-coded version. =C2=A0The core helper handles both types, so us=
+ing
+> > it removes the duplicate code and closes that leak at the same time.
+> >
+> > Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
+>=C2=A0
+> [Severity: Low]
+> Since this fixes a memory leak of PIN_MAP_TYPE_CONFIGS_GROUP config
+> arrays, should it include a Fixes tag?
+>=C2=A0
+> =C2=A0 Fixes: e3ce7b897388 ("pinctrl: rp1: Implement RaspberryPi RP1 pinm=
+ux/pinconf support")
+Agreed, it will be fixed in v2.
+Thanks
+Xiaolei
+>=C2=A0
+> --=C2=A0
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261126035420.18=
+36760-1-wangxiaolei01@kaihong.com?part=3D2
+>=C2=A0
