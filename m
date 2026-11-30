@@ -1,72 +1,185 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079755;
-	b=xntH8hVHP9cfYMnqsT7MvXWCGypVjxa7+AWzTzzY7xZx2Cd2CCE406E3G6Pu4rBS2eUo
-	 uW0QLXINwGn3dFPoBIexZ+aIQwqL+/39NZtY0I9J9sNPN5dovg+VF7FxFFckWImMYb0mB
-	 iPrTDXzG8bEaTpydfYjKWD1PKEqCQ//+0Ueydia+yOYh62hnLB6zv6MSHXnVmhVuTOcgW
-	 gASyxX8mA0YBhfaduz5WEER1Ec90hRzazLWhN/jAD6+vSPolmBp7debIOHgvCdCtUEfEd
-	 eMclGAZzg+HwHJ8T3QcSbQo6e8yO9yE5augayTe3aItAz1xHVVJmlogyjtel7Yoa+1w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079755;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=8SfuD/Q4HI52noWji/mG1iC9B9NCz8ZR5uvM6AfD+as=;
-	b=CRxfOHDyAmSfh9SL1YXwICiDAhVUdhuhhSn8UoJV8A4T4Ka8SIIeFLYUNb4HcqU9DxCI
-	 w0/kWNtU/4ZhdvXD7svIGWVkHgpGwpY9A6CbNfwR/st+lN4skdToQ/3Nnj6R21wpYT3+r
-	 7OPikYE/f825+4RnK3Z9NMwC9tpHLjM0ED0bp0lEueoqWMVzN21y1BjRbQhfzM49CwvQE
-	 HvzpFL8ULf1KewKL+OfelGaeVKtr7tpvOu429MDxiVfjWiSu7A4bfFAAecb8i3LI4bgwm
-	 He3x5mJA7hJpGvHiBfTMLZ+kGP6ptEzRmINi6k2JoOmwyKtW0T7wRYv4icArb7tqCJQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=MxPVQP+7;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796080622;
+	b=Q6fKJ9tfoyFLddFh1P7zg1cC133aEcCIMlMBjn5v6OcFO5YUMzmUfors6AlAovfkJ+x1
+	 I1/OVZeAYDq4vMYUSVKB1SrvcytmZB4GK5/kG34DJXvPGxkF57hHoDO7ZYG1ql1A6l2do
+	 B2sMh+l7YY1TL2d3AXKmvVqyHMOdEPLeWwCpL3APaK+cf0072nvoDDXc6GVhwK5uNhciY
+	 ZNFdyXtyMVvHrDPDF4K38g3jshJho2Wd3CZbCD1FOP/ISSuDxPwd5t6xItwQwWR1DWzuE
+	 KvruDvgpbNWSTZ07P3DJmatPEded3RsHSc8vDKERJ+zUhCl4SgUjrMbhrkYzlwUybvw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796080622;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:user-agent:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=7v67/tAzG4lAr51cVcL9OmEaDU0AX4z3N5nJFfe7iYo=;
+	b=Ew0zTlpM+fxEvq0fgxS+lkbNNYOJMxVms7qOXR7lz8BwUY6QsXhYPQO6Gf8BDohzv6D+
+	 z4dncd81dli2jSFsvZxBfhn1XjQMJwO2JW8xFwmFyGsJyTqfLKIox2qn4vREKrPPyITWt
+	 DS1kpcYF4M/EA38923ohEAOiJq+y/GpKLhdyORKdTaIDjZXJ5GCHylUdIkn+iLO94By9h
+	 vajsggz8VyVf9UxJBjuthBMG04BtJFi/sRcpqeh1TsSZ99eondlHwkkusLHkQNKfrj+Sy
+	 jFd/bx1Shf0YC/Lm16m3fwG+aXhq1X2L379tFDW9WDBmdRywuEyjGoPEzmDxoJ81szQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VZLODrLA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC2B606A31A
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 23:02:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AC2B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 473D9606A31A
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 23:17:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 473D9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=MxPVQP+7
-Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
-	by cmsmtp with ESMTPS
-	id Y6LkxrvHmyb4YYAODxrJNU; Mon, 30 Nov 2026 23:02:29 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id YAO8xXAEt0288YAO8xNS8m; Mon, 30 Nov 2026 23:02:24 +0000
-X-Authority-Analysis: v=2.4 cv=a5Iw9VSF c=1 sm=1 tr=0 ts=6b0e0084
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=Q-fNiiVtAAAA:8 a=foHYmlcQPbDFzrdKnFMA:9 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=8SfuD/Q4HI52noWji/mG1iC9B9NCz8ZR5uvM6AfD+as=; b=MxPVQP+7bIk6
-	Abt7Hz+cHsQtzDmeH2I/w0tQLf0ykdmj5p0ZKVWHFBdI/e0W1vWaxRsFQudOq63QAVgrlUEyK6Pmd
-	aKheP4xncu8/sedSXz0uIisFfvm3VFrB159h3lH8s4RsJT178NHOoP8VC5JJud6tZKmhfGofAc7Nw
-	ggaKUFnUiauzF/rdkVhlmOr2y/i9jMbX/CpuZ4+TalaZXa/k+Zd1JknS7+Myk4n1B7ztHjqWzs/Bd
-	1M74gmjdQ/j+bXzMK1R7j6kAg63ZVzJLsH6JnJnPqHVd5m8XbJ5BOaVbLHGU0vzBtvoy9J1Ej+Re2
-	Qt4w10tnnxVd+rwrt6uVRA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53376)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xYAO8-00000000wX6-0oiz;
-	Tue, 01 Dec 2026 04:32:24 +0530
-Message-ID: <af67fee5-4506-4163-8276-8488635817cf@roeck-us.net>
-Date: Mon, 30 Nov 2026 15:02:23 -0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VZLODrLA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796080623; x=1827616623;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-id:content-transfer-encoding:
+   mime-version;
+  bh=7v67/tAzG4lAr51cVcL9OmEaDU0AX4z3N5nJFfe7iYo=;
+  b=VZLODrLAZHUcsQ/MM8Wrv2EkvzijVG8bc3zOPOx7S3NQ+o1szMbm+ZTd
+   dIgN4/5/abKkK4h0IlDFvAmntC7ScSc+C9omw+6nwk7tq0pbyCqBRjPRN
+   Wd5I3suuqXnqPdF5aUnsu5yZYcRKqbjQEFVOwsgACrI8k8Tq2CHsKkMH0
+   iURkihow0MiZ2pv5LrLYjgYkHYTAuRusNSKtIC/eO7py8XS62rJnNappz
+   5xlPJALrT4d+rECwd+vGTSul56MB1SulsEAmKX/Vl6Lgc+0xpGd1BWekB
+   cGIAOLWYfGinURCiWKa0qlos/H3DGbfHVyOSUZ2L1wY9SxqdpHRgpIaC4
+   A==;
+X-CSE-ConnectionGUID: OqEJcFKoTbKltg33xzZAMw==
+X-CSE-MsgGUID: NprF0bxsQmytV7aRPYt3Zw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4952774"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4952774"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:17:02 -0800
+X-CSE-ConnectionGUID: sG8tM7JlSxmQrukk91ZATQ==
+X-CSE-MsgGUID: kj3zLE6USz2KqwG796slvg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13070111"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:16:59 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 15:16:58 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 15:16:58 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.49) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 15:16:58 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZwlyYs66SOCmnfGiYqbEHmwlEQumY+kpI6zxjEiLnsunby58coxowSBD2X69T1wkvcmT6Dj0lmC0d1NPTRzwI6z5usR4m5who1SoSL5gNn90J4p5Azmh54pL80tmzUc59M3NbDynb8MVKWgHExUkvSb0I4CLywspsNTm6kP78N1OftY2GDevgiHlmK9mq0o428T02RRBgYqjOnvdi12qVLheIYIHfJrRVcqlCZK5PVnx8w+4C3BMmzhvYC51oSsrZTwKPIvP8mLtCf9l+lSGPeFTyTu698cssgh6geVPmUBRheqJFClVe9KCgB9nYo9ls4TATYh/a862rbG//qlzMA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7v67/tAzG4lAr51cVcL9OmEaDU0AX4z3N5nJFfe7iYo=;
+ b=zBhwsDT4JRtcfrLjBiNOVoGDYjI8ToZLhm7IezrQbAdUx6QC9253WR0+4MCE7icc5O5MWG/hKdU34w58QtEEiQEHplJChVaSB+Y+6GzcYo8296KnuX1m5U0qllUbSUNfYEoSsen7feS4fonhQ+0eDPGpwwr5kQebx76LR8iZbaEjos66EP2HRpfvtgr2WanaGkYLMxwM6YlJCnA6TM6UvzgKd0p4OP9lWfdm/aBgpsMu0P3Rtsirx/NjwRIs7F1PY11YAZLCP58QFOp21b3YEByl+QjwP13QEQLwPIhZ5eULHuqRX3pENcLeQXwa+m+10zqeYuhDbMKhxyhKyBg7Ig==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from AT6PR11MB072844.namprd11.prod.outlook.com
+ (2603:10b6:170:10a::16) by SA2PR11MB4940.namprd11.prod.outlook.com
+ (2603:10b6:806:fa::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 23:16:56 +0000
+Received: from AT6PR11MB072844.namprd11.prod.outlook.com
+ ([fe80::520a:561:ace1:e64b]) by AT6PR11MB072844.namprd11.prod.outlook.com
+ ([fe80::520a:561:ace1:e64b%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 23:16:56 +0000
+From: "Summers, Stuart" <stuart.summers@intel.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
+CC: "intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
+Subject: Re: [PATCH 8/8] drm/xe: Add a new debug focused configfs group
+Thread-Topic: [PATCH 8/8] drm/xe: Add a new debug focused configfs group
+Thread-Index: AQHdgR4iHT6VhtsjU0+Xk9ez+6spibdHPSwAgAACX4A=
+Date: Mon, 30 Nov 2026 23:16:56 +0000
+Message-ID: <903b1b6722d4c47115fea4516b91d402ab029aba.camel@intel.com>
+References: <20261130225655.402159-10-stuart.summers@intel.com>
+	 <20261130225655.402159-18-stuart.summers@intel.com>
+	 <sashiko-outbox-242199@kernel.org>
+In-Reply-To: <sashiko-outbox-242199@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+user-agent: Evolution 3.44.4-0ubuntu2 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AT6PR11MB072844:EE_|SA2PR11MB4940:EE_
+x-ms-office365-filtering-correlation-id: 7c2d6c33-67fe-4968-c62a-08df4f3806c9
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|4143699003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261028144727099003|261022105027099003|261026121527099003|261026140227099003|38070700021;
+x-microsoft-antispam-message-info: jRwrzp7OqU12X4i/gt8sBiLB28w54LUR29b63lJHG9Vu1gmju1F3MxbIBgBAm+P50iR0/+cmR1u2Vw6mq+XzMl/VYh3ukAe/HoIZd9hlCJXEWlqgE9ya4B4P9Eq20iEIdQOiNF94Usm5ElhY4W0H5fn1KWRiskmvIGQ+c4PyoVLQGNR3oHsEuHnExda9c8BC4s8BydNMk5gD05j35LmmJksJFVhpG90uNIKLVe1UUkyEJaYwIKnLVTOfPxk4lljD9ipgKTJ3lx0miJHK1+71AHNcNBunkfKllSH6Xu7Qjt6YTUkXB+J0WRsSpw8QAPaSd2Bcf3qGH1ob7ljPDQpD6vK5rv/+XY0PMxPTq6800LxRR4K8ncLru0YILUhS+BiUPmPS31uXFSgYZydF0ERZVP1L449HcyUNGjsEZHoYBwBjCv7Ncu45mubxmFh5ZNmMT8kx2PV91doCup10VCHAtCoBQXUlI84ctJv7sXjgAkvlAH8xPIa4dD95bVWbb1KxKm+7/q9iqryv0ZDz5zTjHBtNfBCUdKQpaLKXa9Z788a+9huWFknpPCHWQis62+m88epAJjVkRG/tK38+YOFd2U0QnamR+3LFVUU6W3QFy6lD+YmRjlfyfNxvD4ISELmAV3AvFDVqaLObKBoJNw6KHxA3U2Hbm524gXjkMSu1YOeYPeGzi8Er5iM6syyiEInqpR1gY0JO12LEuUzhfK7hfQ==
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AT6PR11MB072844.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?T2h6bEsyYURiRXdyTDhBaG5XZFB5RmZUcHo4aVArWDRRdFQrTmhLVjRTa1o0?=
+ =?utf-8?B?YlNWdlE5NW11aUI3aE1udHFza0xvRzRXUU4yZko3NEhMN2FmQXdOdFhMT0F6?=
+ =?utf-8?B?cnM3aWFJM2VXYUhwZ2tCNVdjMERxMFlPdm5TbjhhWWV6dm40UGs0Ym95bmNL?=
+ =?utf-8?B?V1ZHNit3VkN4RE0wS0EzUEhRMUs4UU9GM0ZTTEpybTJ3dHExQjRqa2MzK0Jo?=
+ =?utf-8?B?cDlpejJYQzZQQ0Q3WXpWWHg4QTNuU1h3c1JyOTAwZzJkZDNYaUJycE5tdTRa?=
+ =?utf-8?B?MWRrUFJlTldZaDF4ZHJFMEd5eWlJajV2dEdqQnF3QlFqUGFIdUFobmNLdnZn?=
+ =?utf-8?B?bzVUTm1UK0JCbVQyclNiY3VOQ0pkSjlManpoeXpOZElpNForMXNmQ0NVaXBF?=
+ =?utf-8?B?RkdibUk0cHV3cFFVS00rbDVRUGd6dXJBaTU5YisxMzRzV1hwb1ZLMnRUbEpU?=
+ =?utf-8?B?WitsL3J0SFVGK0JMTk0ra3FXZHlYVnAwT2pLZlJFM2NlanlyZTgvenJ6S0FD?=
+ =?utf-8?B?cUlnVWRJTjJYSXhFUnhqYmJJcmdlaTZqN29WZzR1K3k2cjlmZ1MvUE11c21l?=
+ =?utf-8?B?dkgvMGU0UE9XZXJpdWx1c0hDbmFlR01Hd1dIRk1hQjU0dUZCN0xVMVlndExQ?=
+ =?utf-8?B?MTRPQ1l2UDlkckdpRms5aEs0aXpnem12aHJwUjgrTTZSNDExRVRUQ05yQ1l4?=
+ =?utf-8?B?NTRCa045TFBZWm5XSzZwNk5EUW4vcVRYTnpJbFFMK2YxTUVzK3AzMkVldEh0?=
+ =?utf-8?B?N1VaNG9hc2RrU053VFV5ZXJMTlhuZVBIOVBpcWw3ek8rWXk0VTNCemJZUlhz?=
+ =?utf-8?B?V2pGd3hnZ3ZrOG5LOVpRbGNzM2ljZUlzTURSeXVZMUc0OHUybnh0TE8xSHJH?=
+ =?utf-8?B?S3A0QjVWd1Y3Ty9hWnFqdi9vRzJGSVBaNFlFbjg2WGFTL3pHYUxQa0pHVWhj?=
+ =?utf-8?B?VGxwZk5Gc1JLRmNCYnI2L3JXZlEvOS9xQWtDU2xnQlNXRVpEcC9LUkRnMnla?=
+ =?utf-8?B?UTRiUUVzWEo0OVp2R2RYc1RUK3N0WktLQ1NTQUkyQjdKVFc4WmFwZEExbkZP?=
+ =?utf-8?B?WVQ2WUs1eHd2d2NqaG9DWlZLWHVGYk5NN0RKVS81VXZLcytEWUxsRzV1MndY?=
+ =?utf-8?B?MzErNnkwdXNBQk0yTUR3ZU5wRFd0c0YxTEZieXArcWJJY2labUJIRmRzYXo2?=
+ =?utf-8?B?QzRIUlg1SDVBTG1oN29QSXRYdGN3TVU1d0o1MC9wVGRMaHNjdVFaQWJYK2Fr?=
+ =?utf-8?B?eHZLYzU0blM4dlVGaWpmRVlHYnFCdFMrcXJrWVJCd2VMSlNMUlNWcTA5N3Fs?=
+ =?utf-8?B?eG5tQ2dNdk41c0xzRDRMVVpKWUVOQVNGOHpOTm1DT24wT1VnazNsdXU4Wmtq?=
+ =?utf-8?B?WFhicXdtaEVadnJKU3RrY0tSdk1BOXRQNkhMamZSR1Q5SlVPUDhkZHdiOXls?=
+ =?utf-8?B?bzY0K2ZIallCS29Qdk5wNTVScUROWmxINUY4cVdHSkNkYnRXMWcxVVlkN3Bh?=
+ =?utf-8?B?T2JUS29FVVAxN0VJbFBvRG55eGI5QWVuREhWd0F6THY2QlBJNTZZdzJOQnph?=
+ =?utf-8?B?azRqeFl2bEtzREhSRFp6THZXdkNmRDcxTG5odE1zWHhaOC9VNGNNMWhVVEdX?=
+ =?utf-8?B?UkNGdnp1Tnd2eGZ4bjZ2OG1YdWM4YVIwRElvb3VwT1U2bWxCOWlzaDBOYVJ5?=
+ =?utf-8?B?RVVNdWkrWUdTQXZWRUhZcE5LOTVGTnl2andaWEJBR2FObzg2TVF2cGdmUWN2?=
+ =?utf-8?B?bXBybENuV1BjOFd6ZVJLSXdKK1BRL3UzRE1YN2FoY01zY2diZkNaZzZmTy9I?=
+ =?utf-8?B?RVp6Lzg0TFBSRWVxTFMwZElTcGpIeUJVQ1g0bndxNDNMZktxbjRvM2tIVkto?=
+ =?utf-8?B?WUNRSzNpbHhLQVc5cUxlMWJVL1c1U09qaHNLUW9vMFgxaFpnNkMvRjhDYjJI?=
+ =?utf-8?B?NlY5cDZCY2J5TXZLNU9VUVA1dnVLdGFqempDT3pjTEJEdVIrNXUwWHZaYTBE?=
+ =?utf-8?B?UHBucCtFOG1jM1BUMzVRT2MyRnBqOFBtWVJiM1Y5RHZHUngwK1hkWDBCWjNh?=
+ =?utf-8?B?SWR5Y2pjSVdtVU45OVJyV3A0eDBpeFZsdzdTMWVOaDZ0N0o4NjFsVmRMVDlX?=
+ =?utf-8?B?Z2h2bEdFOFVtb0N0MGhsL0FOR0Fpbk1UajVYYU1RRWVhc2JZaDQ0UnBjeGR4?=
+ =?utf-8?B?bXZNSEFNa1VsRWxhU0ZqMXNmd1Axc2Y2d01qbXZwSGRPQ01PdkRpaUVlUXFq?=
+ =?utf-8?B?WEloUzFsSXJvZVJCcFI4cjRYRm1zYUljS3FmazVxbjcyTkEwNEV0MFVQeUE2?=
+ =?utf-8?B?bllVTTlxa2E0TFhLQ3k0ZDFXM1RYeDVLVmtxck5KWDZlL2g1YmZwOTFhR2Ix?=
+ =?utf-8?Q?6R1GaUZ6np2Az8uc=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <4CC44C058A01CF46B32AC930A1CFB218@namprd11.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,166 +189,48 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] hwmon: ina2xx: add support for TI INA236 power
- monitor
-To: sashiko-reviews@lists.linux.dev,
- Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: "open list:HARDWARE MONITORING" <linux-hwmon@vger.kernel.org>,
- "open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS"
- <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-References: <20261130223310.2979752-1-florian.fainelli@broadcom.com>
- <20261130223310.2979752-3-florian.fainelli@broadcom.com>
- <sashiko-outbox-242124@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-242124@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xYAO8-00000000wX6-0oiz
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:53376
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 6
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfISVDR6fGpyTvFse+zzgk0a8ghZtlL1MYntySr8FXwNsB6ImYytJLwOz3VqjgAeOw5E7fFgmDQOxsN+Z0DHlYrbnapgn2FTJ6byx5VYBinORsOLYiFSa
- o9LfxzioM9WRW2kRII2b4i719n/h1ixN/NwmryYnGNPvXYX/KoRGrbR0ej8jorKarAtfHivTNn2im3P06na1rUqbFLAqIPkHTlO6MnIHoeMG+wP5a8Q2OLFx
+X-Exchange-RoutingPolicyChecked: DgyfrapOamfjTkdRDLr1yruY8H59LYIxuMMIXdTGQhwuGk5+Nd2nweIfVcvIU5EXrnnalq9SotqELsvrR1I1qjbipV+mWFPCJygHhxiAZq9EkqjC7N/ZLOYqic2GfapuJAdu+OTiLyIpqPoxA+HBMLgdwgwOzQeKyrKPVHA8HmQtXAV6r+JebARNE7Ri+a+o5c8uR40X4PPcdZm2MNefbZ4n/NXHaADs2QgH2vmdlC/DBfDtfYAzeB/adJTLTFH0CavnOn23jiPX4Ugqy8Coi4YzNQPvAHq96LWjVKAe4FgjHwcXWHirqcCH2+9DqEr3t+sG1B1QbP8SKtrK01sSGA==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AT6PR11MB072844.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7c2d6c33-67fe-4968-c62a-08df4f3806c9
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 23:16:56.0210
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: ZYQEkt9+pyqZiW7XbkDHCf336PZUdDiTTgSpfAWDluYZijmhX5iYBUNGZXQyV/f1/sHzmgKHcxnR4/HinvbZeZHhzh7tCqAFB6PAFd0kVRs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA2PR11MB4940
+X-OriginatorOrg: intel.com
 
-On 11/30/26 14:38, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] hwmon: ina2xx: redundant ina236 enum and duplicate ina2xx_config
->    entry
-> - [Low] hwmon: ina2xx: missing INA236 in Documentation/hwmon/ina2xx.rst
->    and Kconfig
-> --
-> 
-> commit 351424d3ad21da9a6be43b706bb618d413e818b0
-> Author: Yuval Raviv <yuval.raviv@broadcom.com>
-> 
-> hwmon: ina2xx: add support for TI INA236 power monitor
-> 
-> This commit adds support for the Texas Instruments INA236 power monitor to
-> the ina2xx driver by adding an enum value, configuration table entry, and
-> I2C and OF match table entries.
-> 
->> diff --git a/drivers/hwmon/ina2xx.c b/drivers/hwmon/ina2xx.c
->> index 19b35f3bf3a3c..3cacf07f805d5 100644
->> --- a/drivers/hwmon/ina2xx.c
->> +++ b/drivers/hwmon/ina2xx.c
->> @@ -126,6 +126,7 @@ enum ina2xx_ids {
->>   	ina226,
->>   	ina232,
->>   	ina234,
->> +	ina236,
->>   	ina260,
->>   	sy24655
->>   };
->> @@ -225,6 +226,21 @@ static const struct ina2xx_config ina2xx_config[] = {
->>   		.current_shift = 0,
->>   		.has_update_interval = true,
->>   	},
->> +	[ina236] = {
->> +		/* same electrical characteristics as ina232 */
->> +		.config_default = INA226_CONFIG_DEFAULT,
->> +		.calibration_value = 2048,
->> +		.shunt_div = 400,
->> +		.shunt_voltage_shift = 0,
->> +		.bus_voltage_shift = 0,
->> +		.bus_voltage_lsb = 1600,
->> +		.power_lsb_factor = 32,
->> +		.has_alerts = true,
->> +		.has_ishunt = false,
->> +		.has_power_average = false,
->> +		.current_shift = 0,
->> +		.has_update_interval = true,
->> +	},
->>   	[ina260] = {
->>   		.config_default = INA260_CONFIG_DEFAULT,
->>   		.shunt_div = 400,
-> 
-> [Severity: Low]
-> Since INA236 uses the exact same configuration as INA232 and no code path
-> in the driver distinguishes between them, could the ina236 entries in
-> ina2xx_id[] and ina2xx_of_match[] point directly to ina232 instead of
-> adding a separate enum value and duplicating ina2xx_config[ina232]?  Other
-> compatible chips in this driver (ina220 using ina219, and ina230/ina231
-> using ina226) share the existing enum ID directly.
-> 
-
-I agree.
-
->> @@ -1140,6 +1156,7 @@ static const struct i2c_device_id ina2xx_id[] = {
->>   	{ .name = "ina231", .driver_data = ina226 },
->>   	{ .name = "ina232", .driver_data = ina232 },
->>   	{ .name = "ina234", .driver_data = ina234 },
->> +	{ .name = "ina236", .driver_data = ina236 },
->>   	{ .name = "ina260", .driver_data = ina260 },
->>   	{ .name = "sy24655", .driver_data = sy24655 },
->>   	{ }
-> 
-> [Severity: Low]
-> Should Documentation/hwmon/ina2xx.rst and the SENSORS_INA2XX help text in
-> drivers/hwmon/Kconfig also be updated to list INA236 among the supported
-> chips, per Documentation/hwmon/submitting-patches.rst?
-> 
-Same here.
-
-Thanks,
-Guenter
-
+T24gTW9uLCAyMDI2LTExLTMwIGF0IDIzOjA4ICswMDAwLCBzYXNoaWtvLWJvdEBrZXJuZWwub3Jn
+IHdyb3RlOg0KPiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJl
+dmlldyBmb3VuZCAxIHBvdGVudGlhbA0KPiBpc3N1ZSB0byBjb25zaWRlcjoNCj4gLSBbTWVkaXVt
+XSBkcm0veGU6IHVuZGVmaW5lZCB4ZV9jb25maWdmc19kZWJ1Z190eXBlIHdoZW4NCj4gwqAgQ09O
+RklHX0NPTkZJR0ZTX0ZTPW0NCj4gLS0NCj4gDQo+IGNvbW1pdCAwNzVkZmNhZGFhZTk5OTZmNDU0
+MTUzNTU2ZjJlMDEwZTQzODI2NzZhDQo+IEF1dGhvcjogU3R1YXJ0IFN1bW1lcnMgPHN0dWFydC5z
+dW1tZXJzQGludGVsLmNvbT4NCj4gDQo+IGRybS94ZTogQWRkIGEgbmV3IGRlYnVnIGZvY3VzZWQg
+Y29uZmlnZnMgZ3JvdXANCj4gDQo+IFRoaXMgY29tbWl0IGFkZHMgYSBza2VsZXRvbiBkZWJ1ZyBj
+b25maWdmcyBkZWZhdWx0IGdyb3VwIHVuZGVyIGVhY2gNCj4gWGUNCj4gZGV2aWNlIGNvbmZpZ2Zz
+IGRpcmVjdG9yeSB3aGVuIENPTkZJR19EUk1fWEVfREVCVUcgaXMgZW5hYmxlZC4NCj4gDQo+ID4g
+ZGlmZiAtLWdpdCBhL2RyaXZlcnMvZ3B1L2RybS94ZS9NYWtlZmlsZQ0KPiA+IGIvZHJpdmVycy9n
+cHUvZHJtL3hlL01ha2VmaWxlDQo+ID4gaW5kZXggMzE5NTVjOTI3N2IyYi4uNDFhOTFmNDhmZTJm
+NSAxMDA2NDQNCj4gPiAtLS0gYS9kcml2ZXJzL2dwdS9kcm0veGUvTWFrZWZpbGUNCj4gPiArKysg
+Yi9kcml2ZXJzL2dwdS9kcm0veGUvTWFrZWZpbGUNCj4gPiBAQCAtMTY3LDYgKzE2Nyw5IEBAIHhl
+LSQoQ09ORklHX0hXTU9OKSArPSB4ZV9od21vbi5vDQo+ID4gwqANCj4gPiDCoHhlLSQoQ09ORklH
+X1BFUkZfRVZFTlRTKSArPSB4ZV9wbXUubw0KPiA+IMKgeGUtJChDT05GSUdfQ09ORklHRlNfRlMp
+ICs9IHhlX2NvbmZpZ2ZzLm8NCj4gPiAraWZlcSAoJChDT05GSUdfQ09ORklHRlNfRlMpLHkpDQo+
+ID4gK3hlLSQoQ09ORklHX0RSTV9YRV9ERUJVRykgKz0geGVfY29uZmlnZnNfZGVidWcubw0KPiA+
+ICtlbmRpZg0KPiA+IMKgDQo+ID4gwqB4ZS0kKENPTkZJR19VRUZJX0NQRVIpICs9IHhlX2NwZXIu
+byBcDQo+ID4gwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
+wqAgeGVfdHJhY2VfY3Blci5vDQo+IA0KPiBbU2V2ZXJpdHk6IE1lZGl1bV0NCj4gRG9lcyB0aGlz
+IGZhaWwgdG8gbGluayB3aXRoIGFuIHVuZGVmaW5lZCByZWZlcmVuY2UgdG8NCj4geGVfY29uZmln
+ZnNfZGVidWdfdHlwZSB3aGVuIENPTkZJR19EUk1fWEU9bSwgQ09ORklHX0NPTkZJR0ZTX0ZTPW0s
+DQo+IGFuZA0KPiBDT05GSUdfRFJNX1hFX0RFQlVHPXk/DQoNClllYWggdGhpcyBpcyBhIHJlYWwg
+aXNzdWUuIE5vdCBzdXJlIHdoeSB0aGlzIGRpZG4ndCBwb3AgdXAgdGhlIGZpcnN0DQp0aW1lLi4g
+bGV0IG1lIGNsZWFuIHRoaXMgdXAgYW5kIHJlc2VuZC4NCg0KVGhhbmtzLA0KU3R1YXJ0DQoNCj4g
+DQo+IFdoZW4gQ09ORklHX0NPTkZJR0ZTX0ZTPW0sIHhlX2NvbmZpZ2ZzLm8gaXMgYnVpbHQgaW50
+byB4ZS5vIGFuZA0KPiB4ZV9jb25maWdfbWFrZV9kZXZpY2VfZ3JvdXAoKSByZWZlcmVuY2VzIHhl
+X2NvbmZpZ2ZzX2RlYnVnX3R5cGUsIGJ1dA0KPiB0aGUNCj4gaWZlcSAoJChDT05GSUdfQ09ORklH
+RlNfRlMpLHkpIGNoZWNrIHNraXBzIGJ1aWxkaW5nDQo+IHhlX2NvbmZpZ2ZzX2RlYnVnLm8uDQo+
+IENoZWNraW5nIGlmZGVmIENPTkZJR19DT05GSUdGU19GUyBpbnN0ZWFkIHdvdWxkIGluY2x1ZGUN
+Cj4geGVfY29uZmlnZnNfZGVidWcubw0KPiBmb3IgYm90aCB5IGFuZCBtLg0KPiANCg0K
