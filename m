@@ -1,97 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.70.19
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796070078;
-	b=s7EqD/9ieqSVnLY9p+ZX6ZBEGbM5BOJ0Z1716HTBbImQ5qoT3iWKZvkjtnd2XjzrlI+S
-	 euvc+olMZ8WZZZqHScUapGFVon79jnCpQXgk7zJc58tqJt4mhZot63eAaS7TXNbOIiOU+
-	 b4bkdVbuI/3aTmACWyLa2E2fVBiKn+DSsjRoM7tVJer7F3Adq/MwRaGDjzVmDaIkJxF1v
-	 NSUAQnoyguf7L5vUJKnRe+pzCEBQA7UbAaFFyaNxdP5fdUmLNff8+UZzXL1OFY66W2q4U
-	 RzZKWzD+h/VwNv2UrIJefC59mwfunFmUVFDL4Ivs1qH1D3mpeNAqydnejIyqhpP25cQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070078;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=j9o+N+ullSRWARAKUQv/ow02F7eIUulgRbDWLbOwmkM=;
-	b=Z0jj/wqA87+lf3NXAwqLiVVsUU3fyO4DZ50ToVtIWCzinlxUxZ+guy97MIu5JulRQrBA
-	 ux3xZUdiZ4kWRpupBgzkpe5VLPeufCkamJoGfv6lKCSgeNy4vN94jst5s320VSTkVGsh5
-	 DWOXDP56EZyL3IYqDAJ4795vSXzrijqMiOv2u2imv7i9+NWnJw6CJ1v6JjRn4wmjsBp1r
-	 nTOz/p0k3zraaFJ8+ODg8M5r1tzZ3ZSiwVyFF1RznsPaJtiDCAO5mAdYrG2/rp4gZwKyA
-	 mOAFL+jUB/EZNWs2p9JGKERQEENJVXhh6BYk/Ndvi4oU6U/gqMMWVofZK6ULVqlESrw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=fail reason="signature verification failed" header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=tOzVJoG+;
-	arc=fail smtp.remote-ip=52.101.70.19
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011019.outbound.protection.outlook.com [52.101.70.19])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796070155;
+	b=g5LXr14b18IXCa5yqsIL9mTmgzP1i7WbxQqsEX1s/Yu1HXFO3kPx5jGistRbRE09/PfY
+	 eIYk9FhkFNCHMrWqtyb4u+GD/ONHe3th5Ro7ydPt9sIcDNX90Chhhn/n6/Bsa8C5LY+8M
+	 YZct95pNVvY9MDcg9EnoEvJbhzQEuVPAKlcOP1rd/5rjY2A9RCEYC6kwGySAuetX4CJZB
+	 nSafqNGOP3BKAuup/39x6UNI6D3Uly2w/Iy8mD6lRHp6Omw5WoIm7hY0Ee8ecIDIuJ4Kn
+	 cIn9hVhOZ7ZNflJ7LCBlRYMHw06CviPSpCMrTxB434CzX6EhSPHR+cHBQ3X52cWP15Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070155;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 X-TM-AS-GCONF:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=mLwx76LfsSZ4z2nxtMIvUWH5dfFPBkeVpH1SVXPHX9c=;
+	b=C8pvddoy07pGk9HsS5kKCK5xwLfhCY9Zd3hxEkWrCbfoFQeY41yOlgRUmmCtueuACkPD
+	 IdxOrZqJTC6Wu1etIOvTB2tMc8sMDparPon228Fi2/78opgFL6M4xwdtOpR9zyOGKI7iJ
+	 MJYmObkFdr+OelCzXPD6JDTVMyZ3rkX7+ko1c6sAiN3lrZn9aM260Uygwr0P7UbcelkvN
+	 9B/bkEWP+8jKFYiWmNlogtuCkK387jU8f6bS3IZhG/C4IY6mHuclG33JQ4THcllLVRn6c
+	 F480pJZXsJPJj27bvoDHKmmO5D/GLkrJxLmspc9+DMd/Jafwm+kw5Xg1IUMx9Xe5vcw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=N0Kd9Qkx;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 349A9606A320;
-	Mon, 30 Nov 2026 20:21:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 349A9606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52F7E606A31A;
+	Mon, 30 Nov 2026 20:22:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52F7E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=tOzVJoG+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dtBqSYG0C7jwteTlnt71SS55Tpbqqveqs8lXMaV4Y+jLGIiLRWHWxpzELpHIbx3+IFESt7SET0vgEcxRQO3SDsXbDbZIF8kvltyyjv8C3S5w07+oWM6E8Q/T7dIkc6kXDQbeUTXKS1chXqJpcVpAqQgpWkYEOOq24rfRGV1KfOpLjaiYPSbMI7fnYOdT4qlaV/sLzNK+aAeZCtveJhqM3X5U7QdpnaOYGLyOMLgGRFp1fBmIHt2AS5Aoki4pC0OE5G7jcrmOLe4jSUz5p9qHaZseKc2N0D0eFGS1pc+tftJGeymfKYDsYtKO6HT8SCE5xRDiug84xR1NWjVrvYJWjg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=C2cBUncvO+7q6oZ7jsPDMaBrLLFcZYdGEymOfjZr9qA=;
- b=x4rkFTBJn7BtqNnHXraSfYkrOEX9CitQtDFcc/2P6J79eQ3r0OREr/FgKksNWdZrlWAjnP4SUCLB0AY1mu7dfE7rtVbhxkRd/mfUywWciEfN/ji85MofbeMBonjeSDCmXeqQVjbu/eIS5IrX63McGpTH/UbxITqo4e1m+fOHEiQMcmat8VtaIQ2J/r4q73mfuXPijXaccNaFytxsg+xV6RKpNmYdqFV8357JqIwAjKI/yL4HvK4Ra6GvF1PgXWPgDEC8y3udcbUvci4r3tJ6fcmPrSNJO+01tQDdkg2snOqU7akuaZMX4WiR/s5CsDldbLOFHPglztYUO+yTV8SMKg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=C2cBUncvO+7q6oZ7jsPDMaBrLLFcZYdGEymOfjZr9qA=;
- b=tOzVJoG+pQSZPoT6M7gk7MHLwR1ad59PxboeKGtIPOE/nF9X2gRQWyOXZ12WT/ckoS194oE5IQwDwWovesRjTVUs4jk29LISsDvdV30BvJiiJYMx16fJlpLC+XiHLR0wNjSusL4MAOHgvnpSVlJMuMrNTnB9vVyCiXkZigbdxdxsUhQcR+znJQ+Ga5uU/TV1gikG6pJzSda9BxAYzsljDW6o06sotB57qCVqrxhSvuJWgaCcSHy3mzK9PnDJAXPHgVkCnawqsbkOyFoby66ubHc1OLscDFSK1R+ylVWV7HfNp3Re4ATrzLBdVOWe/OxmZOUXoLVi/X8Jo73jOQpoxg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GVXPR04MB9832.eurprd04.prod.outlook.com (2603:10a6:150:119::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 20:21:14 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 20:21:14 +0000
-Date: Mon, 30 Nov 2026 14:21:06 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=N0Kd9Qkx
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUI4fZD3833916;
+	Mon, 30 Nov 2026 20:22:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=mLwx76LfsSZ4z2nxtMIvUWH5dfFPBk
+	eVpH1SVXPHX9c=; b=N0Kd9Qkx0QOHHUpwNhtcaa+5TO0V8d3MPvFGyZ3kEUeRbD
+	t9DrHYx4PIULsUlshhysU5uDYEXZBpcHk+sPhnB1jN0XPQHRVMf12JVSZEUvwNYZ
+	PUyswa9jR8OvIdrqVpEeYxl5mONfRlfou+mGfX6P4cF+Epa5Lp7yETat9BV1/c1v
+	w4ZEuiQMVuen11iofWtQjGkSQ0nPvR0m3AYO1tZGUzR7vjlIKw9F6o7rZW2UXvLe
+	wBgJSf7HjLmG28It+3VDYDakBiWLeOljbGiGgxvwQx/VRAtY4sx39+8cu2WWHqkW
+	NdYdRBMiwJA+AdbBpcbRdgPT2IvUSXawEFvOMb8w==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku18d5-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 20:22:33 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUHog7H3825961;
+	Mon, 30 Nov 2026 20:22:33 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nveg6f-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 20:22:33 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUKMWmi66847152
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 20:22:32 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B2AB458056;
+	Mon, 30 Nov 2026 20:22:32 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9962658064;
+	Mon, 30 Nov 2026 20:22:32 +0000 (GMT)
+Received: from e (unknown [9.16.46.225])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon, 30 Nov 2026 20:22:32 +0000 (GMT)
+From: Dave Marquardt <davemarq@linux.ibm.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: Andreas Kemnade <andreas@kemnade.info>, dri-devel@lists.freedesktop.org,
-	linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
-	imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org,
-	Frank.Li@kernel.org, lee@kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: leds: backlight: Add Awinic AW99703
- backlight
-Message-ID: <aw3asj_cXdySFCet@SMW015318>
-References: <20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info>
- <20261130-bl-aw99703-upstr-v1-1-986a15505ad7@kemnade.info>
- <sashiko-outbox-241903@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-241903@kernel.org>
-X-ClientProxiedBy: PH8P223CA0025.NAMP223.PROD.OUTLOOK.COM
- (2603:10b6:510:2db::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+Cc: linux-scsi@vger.kernel.org
+Subject: Re: [PATCH v19 02/13] scsi: ibmvfc: fix potential clobbering of rc
+ after failed irq setup
+In-Reply-To: <sashiko-outbox-231560@kernel.org>
+References: <20261124-ibmvfc-fpin-support-v19-0-2aaffe5fe7d2@linux.ibm.com>
+	<20261124-ibmvfc-fpin-support-v19-2-2aaffe5fe7d2@linux.ibm.com>
+	<sashiko-outbox-231560@kernel.org>
+Date: Mon, 30 Nov 2026 14:22:32 -0600
+Message-ID: <87wlpuax2v.fsf@linux.ibm.com>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -101,116 +93,66 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GVXPR04MB9832:EE_
-X-MS-Office365-Filtering-Correlation-Id: aef6ada7-ebc4-4953-64e8-08df4f1f7b62
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261021135927099003|10067099003|261009223027099003|22082099003|18002099003|4143699003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	FIWd2Fc4+atHW+q6glf501kRiznaBWJIfMUGBwJVeaNW6B4goulCFGuBmIcYcvyfLhGvvV0goxphmXMvSix4BZ65JqSnGl8xCHJx5SOBLViYxPOub3MFFgayuBbtpi03/wUTAJ3mT7ErcLD3obhft0r1f+0wpGRNcRZ/h1mzj0jmFuLxUvYDfrVwQHuw4/CfsCXJOfO7jSYz0JqzhK24zcAKvPKf/i61QLiOYZIClYjEW0GZoz3ZYwn7ftBjSQO29lmbESGLDNGr6kDVIljJEPvoqEu/4LcZrM7usZiMSdkCtKWJ1hgQP/cF8xGwMomzQePhn1Op3BwztrqofEjbzkpO9ZtjQOj6Zl/1pO0ss5LCtJagb4ZU0qP9eZo7sUXOxRsU6qXTWCEVAiYf5TIyA8XIqPRheMUAcn2syVcxhKc+9yjdnOmfCPyJoCnFyqiMh8+z84RbcjgLgFimEJC8vdSiuCx1SUy8cY8rdRMlk3rPrkk3r50nSWknNEvaCw9w80O0fg+ymtXUuruLI1hRn3rF6MCMGvIM4wyEosCFoOfZ005WlOGKom/dZuB2DjeW4QYz0gcnZ1ygRbK5jEuBEV6YXdjc/0z/s9jvvonih/4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021135927099003)(10067099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?iso-8859-1?Q?ZFXnKuX1GytBpgmuoV8WISMOPmAT4CbaQ2p7hygMzSfu3aEDYObQQHYnYP?=
- =?iso-8859-1?Q?4htg6lPYb+wfOoYYZXut7ul5XsBh2nyV/IgWzUEU5DrqEwj8M9cfhaNo4P?=
- =?iso-8859-1?Q?IY0KK3+VlShjyz1RawTzeZ/T/v2kr5g7Lyvkd5PU6feM0rtDqhRXdEV6FK?=
- =?iso-8859-1?Q?M34ns4oTzc4sj05QPw9BNoeyET4e9aUdsBpU3VWJ6TQ+8UDaRjfXH+DtuQ?=
- =?iso-8859-1?Q?CssNtMc/nCyRC+mOwWi9j0RxFBDrrovo1SRKgEvWZX1OKKFk8YON/ZHQCn?=
- =?iso-8859-1?Q?DcbgivPLj65fuW5WBqoMHVQCyXxC1F527QbvhXftJNcr9c5Fd56mKzkesG?=
- =?iso-8859-1?Q?yl+Bqfaq3aKWL3VA9ZiQmgKu6H0iSYdwkGh+HJyb6PjaAqfusXQB77h/5m?=
- =?iso-8859-1?Q?Av+0G5/skJ4QeqtmqulGn8CE6VMd9xAo0wn1M5NMoD2Souv+eQr/ZF7K/6?=
- =?iso-8859-1?Q?CAsfMIQAnEFZ1rC273/y2sZ1gMerFaaaEoU8X6/Rev97wIcLO7mxFRJWZF?=
- =?iso-8859-1?Q?SrIWgnGA7aSYsxv9zCXKZPrG4/dTUhy2Ahu0/x3aJjbwDMuiAEFCMha6DD?=
- =?iso-8859-1?Q?2Hl20Pn10dCWgllG118RCltfPlSghVUdNIymIfsnY6j8EDHWgN0hjqlhQH?=
- =?iso-8859-1?Q?NMUjEUm+3gmprTCbxQ1olJRdoukJF8Bs8qP1yKzbZ0LAbIfRf2YFwJYtqk?=
- =?iso-8859-1?Q?oRYQ1z3cw6ewgz3SRdRi965SzJ2tR7yOIFbyjPPzhiQ1VlEbx4cV9JzqpM?=
- =?iso-8859-1?Q?YIWrrhXQnf72g5qByu7dzT5lH8PbGpKMyl7IFaD8BFRhaWclc+xaeDxWRn?=
- =?iso-8859-1?Q?5Rhgv+fU401jNJOs36hJndIXKPDPAltXGjXetAJa8B6CSIHeuP0D4tCQmg?=
- =?iso-8859-1?Q?EAB5vGtObMW+6EqRsQrirtA4ZeSX8E6oYqRaxYvd4WiORtRDRT+BP7xlol?=
- =?iso-8859-1?Q?vbfLYUmsqm/HuiUy1Lmlnl6z/MpY4h6QGnSL/S7C0nIqPTcFACm2u2Z7p4?=
- =?iso-8859-1?Q?SwDMo5SnavvXIjtAAgwYvpbsOiUxi6Dnqn4BJPO7amZKdbRhxv2Fh+IzBy?=
- =?iso-8859-1?Q?4H7EJNdhHQUTT0/5aJHFiJdMyk9TT1unSjiR6nIsUr4EF1YblrXYSIFo6A?=
- =?iso-8859-1?Q?QeJ8hCZnmc3S1AwvxMVPNyRJjiOgJTJSM8N2kF07KY3VLCTJAE99tmrZAY?=
- =?iso-8859-1?Q?QPtTWdQJC0Fx1e69ac+hmChXT7B2cxqTwNuzQgRH3pFgsxHmYjhiTbhFqE?=
- =?iso-8859-1?Q?inZ/l6FtpU9jPUA573l6ChlD8iqmJZJMjJRNAPQwkHHSD/EYAhZTvQQ9gA?=
- =?iso-8859-1?Q?jBqOoY46HsYsstz8FKH6xAYrHkz371+g33bMEwAn0kN+DVKojWfHKXMSop?=
- =?iso-8859-1?Q?6cOGR7KhfyJAtHT3uSF5bfEELAyg5m+IQ0Raasf09ammS3tpTTenDehQ4q?=
- =?iso-8859-1?Q?pe0Knp9Q+tPsiSulOIuA5kLUE8eJaXUuL0PNpEYDeavv5DzhXpiCiZdn83?=
- =?iso-8859-1?Q?BhiogN8KEluPPRVvG7IAIdnh8Zhzlmaj4JPnpdDaHCeX6FtD1wiBbI8LoX?=
- =?iso-8859-1?Q?Ki3ZR8/9LrLQ0N8W32xlYMNiQuqCWrnbHie0qbQCvMZbEw0/c2ouWeYhMX?=
- =?iso-8859-1?Q?XRTWOlfy06trqloSt0A+6vx7b+Zxv0/ESHI/BAmMGlOBJv3X+tfozj+XgI?=
- =?iso-8859-1?Q?gdjpWc/ItkedHgEbipbi7kDPtVGcs+t9ihqLglEulh/d1eyqoLEHjPpoi4?=
- =?iso-8859-1?Q?86nDzWUP4SQl5ONDUk6AJWor6nR4EBQ6gTjwizaEmFG0fahDhR6QPWCNjO?=
- =?iso-8859-1?Q?R1V5bY+GbmpTwVW5DpzMWEwgEybT4GD7kPuxE1gwexQ7s5BgqMx0?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: aef6ada7-ebc4-4953-64e8-08df4f1f7b62
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 20:21:14.4409
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: tromfITi0tgaRnPYzr7pvbhwGVhEsSM06gjViR8p5kBxKmxupUs5e7IgDbzy7YEjLJcxXB/tgf0ckKe1LvyRTcE/FYxgJaBKwDB2OwlkmGr6lh3Uw6NHJ9pfH3fvWAts
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB9832
+Content-Type: text/plain
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b0ddb09 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=wT9FdQQ6UgA8dMcG-ZUA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4MCBTYWx0ZWRfX18lhbM4l7WFM
+ qv8jr6o7OzQRgHpXky356BE8GU4E6I3KOWAt4rBdzPoqLY7N6qIe0XLIyYnepzoRywlsw3Vp+oy
+ QOUJQFlp9Ph1HmUF75TnLi1ShnXTzZfRuAw4mC10vxInqpqZXSOkVKxI7xpuQQVzE+rEODC2aYV
+ yWijDgK9fNlBGzNvqO2/g9qrEHgoU7Fl8f0m+limUYBkqGvcEIPWIbKhyRh5xTityAm7JghHV8V
+ 49WJ10z2n6kjzAumj+SVIUl+lPWWZ4i1dk7oLr6zSnY2dr5pio2e/uvMMOD8eDhndXW+7gRaiRG
+ YbuR74NXCafjSPXOC25HZif8L95iL790Qmd0lzdQb4RsutCNQ6HYmX3LjZeztB1XX4pF/+R+H5e
+ IMKMzFhdrcfNfduCwUp42OjHt74bwAvy2xnpGf4gzLCNQI1PkKYAZHfX+oISQF3F2KYMZ2x8WY3
+ JqWXMHkb2CIKtVlrjCA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4MCBTYWx0ZWRfXwqkQyxWATDoq
+ RLUnnQyiW3KFuXbK0OZxg1EvM1Ckmg/lIgaYfb5xrjZU8BODeFSSWtk7OFRTJi6xRD174+26dvQ
+ VnBQJB3e2xkNzJImKPs2r3ci3i7pATk=
+X-Proofpoint-ORIG-GUID: n10ZpFzFjRtMNL5MHfRPUEDHQQ8C0wAO
+X-Proofpoint-GUID: n10ZpFzFjRtMNL5MHfRPUEDHQQ8C0wAO
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
+ suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300080
 
-On Mon, Nov 30, 2026 at 07:16:06PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] dt-bindings: leds: backlight: aw99703: invalid default for
->   awinic,ovp-microvolt
-> - [Medium] dt-bindings: leds: backlight: aw99703: typo 34000000 in
->   awinic,ocp-microamp enum
+sashiko-bot@kernel.org writes:
+
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] scsi: ibmvfc: missing Fixes trailer for
+>   ibmvfc_register_channel() rc fix
 > --
 >
-> commit 58bb4029f54ecea50b107838df2d9b077b16d4f3
-> Author: Andreas Kemnade <andreas@kemnade.info>
+> commit 4f416ecd247fc5424d48d287f580eabfe039f889
+> Author: Tyrel Datwyler <tyreld@linux.ibm.com>
 >
-> dt-bindings: leds: backlight: Add Awinic AW99703 backlight
+>> scsi: ibmvfc: fix potential clobbering of rc after failed irq setup
+>>
+>> Fix a variable-shadowing bug in ibmvfc_register_channel() where the
+>> irq_failed cleanup loop reused rc for the H_FREE_SUB_CRQ hcall result,
+>> clobbering the error code returned to the caller.
+>>
+>> Introduce hcall_rc for the cleanup loop instead.
+>>
+>> Signed-off-by: Dave Marquardt <davemarq@linux.ibm.com>
+>> Signed-off-by: Tyrel Datwyler <tyreld@linux.ibm.com>
 >
-> This commit adds the Device Tree binding schema for the Awinic AW99703
-> 3-channel WLED backlight driver.
+> [Severity: Low]
+> Since this fixes the H_FREE_SUB_CRQ cleanup assignment in
+> ibmvfc_register_channel() that overwrote rc on error, should the commit
+> message include:
 >
-> > diff --git a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
-> > new file mode 100644
-> > index 0000000000000..74214a1760622
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
-> > @@ -0,0 +1,96 @@
->
-> [ ... ]
->
-> > +  awinic,ovp-microvolt:
-> > +    enum: [ 17500000, 24000000, 31000000, 38000000, 41500000 ]
-> > +    default: 38000
->
-> [Severity: Medium]
-> Should the default for awinic,ovp-microvolt be 38000000 instead of 38000?
-> 38000 is not in the enum list and causes dt_binding_check to fail.  This
-> vendor property is also missing a description field.
+>   Fixes: 0217a272fe13 ("scsi: ibmvfc: Store return code of H_FREE_SUB_CRQ during cleanup")
 
-Make sense. please fix it.
+I agree. I will add this for the v20 series.
 
->
-> > +
-> > +  awinic,ocp-microamp:
-> > +    enum: [ 900000, 1800000, 2700000, 34000000 ]
-> > +    default: 2700000
->
-> [Severity: Medium]
-> Should the fourth enum value for awinic,ocp-microamp be 3400000 (3.4 A)
-> instead of 34000000 (34 A)?  The driver expects 3400000, so a board DT
+-Dave
 
-make sense
-
-Frank
-
-> using 3.4 A will either fail dtbs_check with 3400000 or fail to probe
-> with -EINVAL if set to 34000000.  This vendor property is also missing a
-> description field.
->
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261130-bl-aw99703-upstr-v1-0-986a15505ad7@kemnade.info?part=1
