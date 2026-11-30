@@ -1,48 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796002143;
-	b=RPphAzYveR+eQGYk9N0u7iE54rweAtIfgea0zfp03gqCS5yAosQix3NLZlgexqoCM7CR
-	 oy9m5Mw7mwFeJELOMmOi89ENmQ+lDDrv8OmRL+g5eZVC05b8cZLhL8iamcNVqUsqqSIG1
-	 n5H5iidhcgpt4ojjXDpun2z+dVofXvsk7l0k9eCmEM082TJ4Uzcw06+QpW6RvNpY4dG+4
-	 fZ/D70omemYeCOoGfdd4xHzYEJuUaQctY4EAuxJjk6A+dq+HrEO7tt10/0SXjLpJ3MldK
-	 L74Zs2xBfzwMWXKnpKktRhoVV8dXNKE2V3XvnvBqxPRb+x+Vopyt7szFXmsykm5Bttw==
+	t=1796002875;
+	b=tkDHwp2qCGT7EstID4VMvnGCFXvburyjiMATtrdAIO1EU/DpDsOwcTeJgqgGjGD0r2fa
+	 WuFawURenD4B1+CMqzWgMuQnZb4H/o8iuAGMjq9U3fQqrexutxTCSaGdNlCbTDAPDvm9T
+	 ELUS3307MxEJnGqJ7fBNTimogSL+peG2U29E2K1bTrxk/bIguC6eemit0wzOVuNC8yKyo
+	 gaP1bjB8MtJ7hjOXle0z2IepJwBlP1velx9nqmZcx8XxoYnznRly7KenZlSPB81ufZBlq
+	 qXINEpYZzxUxcGmjM5nQzhSdM4lbUCuHXTkVFdffDJs6vYa2sjllE+3oSHqwAWwHCAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796002143;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Content-Type:Message-Id:Cc:
-	 Subject:From:X-Lms-Return-Path:Content-Transfer-Encoding:Date:To:
-	 Mime-Version:In-Reply-To:References;
-	bh=KJNck3LvGpxNPVzCzo7Z14roP0LKq1TA3aIn7f9jMeA=;
-	b=F8eNKH+i8+WauSptJALBHzlaF2Q6ZPa1GX1BUxlegu/D3QbYxNtBLVRno+UCOoTxHiD3
-	 OVz/fK/3XFQ2yAPZ54fk6JP3k9YDKn8j5nEaIXVSQpIB+EX+2jLnJ85q5S2g/nwvs3A2/
-	 zdHkrPk4sV9R8SNH7DE4J9mFgMVlkuA5fWuFNxCzdTsM2wwexqx2pwe80NS6jpAOF4mP2
-	 Zd2v8uFbMraSJAqrP7quQnm7k6+1yDJt/kEZOgByJZrgC0dPwrkMFNcbsPFI0t2fzWW9T
-	 F/nbefd6y7dMZkW1DS3AFaSUZ/iOEKMux7O3ddBgjnPeWPzJPZLTKvBUxLgoRr6NMlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002875;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=5p++3BbZOLiKFbBt2uiAD5N5qNjI2HzPqHxBDD9tzVM=;
+	b=olRY13onqQZK6EU+PioQYZaXzgx0N2jXA3y6REPRv0OpBCGwWDH1m2lGm2J5oQhGHrf/
+	 IiqO4P2reeWXTAxY/n0YUKjLazFReiHDh7WTSKdPClFCylNlggYrKXJqsGr47NDMXDiqI
+	 XgXyVJjxa5rQCdewrg34cPZYy/qsDY6RicR1bsMhVq63G6CwzIYm8XoE+dQnMxYMFDc7y
+	 hkAk1FrFJE4Gnz9w88Ldn/ei0k1gO00OfPzzC2J8v3E+a30ASlHW5I0lYVPYK27ZsjHBV
+	 DzZZ/tkNLbnKy1rC+MWsDTPm9d99rZ69dfolqpY6ip0AzRPv/ty+yKW+8U70ycH3eyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.194
-Received: from out28-194.mail.aliyun.com (out28-194.mail.aliyun.com [115.124.28.194])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=VkZWYolL;
+	arc=none smtp.remote-ip=113.46.200.227
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367C0606A33C
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 01:29:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 367C0606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1404464|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00156472-0.000309474-0.998126;FP=5578541903999952802|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=2;RT=2;SR=0;TI=SMTPD_---.kCt.wjJ_1796002131;
-Received: from localhost(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kCt.wjJ_1796002131 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 09:28:51 +0800
-Content-Type: text/plain; charset=UTF-8
-Message-Id: <e457d7c64cc913174affb10b272225cc3cbe88a3.e8382578.253e.4a60.8b71.c6dcd2f9e561@feishu.cn>
-Cc: <linux-gpio@vger.kernel.org>
-Subject: Re: [PATCH 2/2] pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
-From: =?utf-8?q?=E7=8E=8B=E5=AD=9D=E9=9B=B7?= <wangxiaolei01@kaihong.com>
-X-Lms-Return-Path: <lba+16b0cd151+a55aac+lists.linux.dev+wangxiaolei01@kaihong.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 09:28:48 +0800
-To: <sashiko-reviews@lists.linux.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B8DF606A31C
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 01:41:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B8DF606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=VkZWYolL
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=5p++3BbZOLiKFbBt2uiAD5N5qNjI2HzPqHxBDD9tzVM=;
+	b=VkZWYolL02ByufeWnvE9r7iABd+JU4XlDkQhLHOSTErLZpTvjq8z2wnPI3elMHn1D+HXM/pvT
+	701zkhz8mqS+DenX3TWIQ/GXiHi7ga3ihpWbDn3llWT/eKXitPj2d+L4iBegbU+Tp4hCgB9R2bv
+	aIEcStDHTnUGpD34crCAm8A=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jd6Cj4XWsznTZb;
+	Mon, 30 Nov 2026 09:40:17 +0800 (CST)
+Received: from kwepemo200009.china.huawei.com (unknown [7.202.195.26])
+	by mail.maildlp.com (Postfix) with ESMTPS id EA88D4057A;
+	Mon, 30 Nov 2026 09:41:03 +0800 (CST)
+Received: from [10.174.185.4] (10.174.185.4) by kwepemo200009.china.huawei.com
+ (7.202.195.26) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 30 Nov
+ 2026 09:41:03 +0800
+Message-ID: <f1a2bae7-eacf-47d2-928f-a801fd7374f6@huawei.com>
+Date: Mon, 30 Nov 2026 09:41:02 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -51,55 +61,77 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-In-Reply-To: <sashiko-outbox-234717@kernel.org>
-References: <20261126035420.1836760-1-wangxiaolei01@kaihong.com> <20261126035420.1836760-3-wangxiaolei01@kaihong.com>
-	<sashiko-outbox-234717@kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] selftests/liveupdate: add seal-after-preserve kexec
+ test
+To: <sashiko-reviews@lists.linux.dev>, <rppt@kernel.org>,
+	<pasha.tatashin@soleen.com>, <pratyush@kernel.org>
+CC: <shuah@kernel.org>, <akpm@linux-foundation.org>, <linux-mm@kvack.org>,
+	<kexec@lists.infradead.org>, <hewenliang4@huawei.com>
+References: <20261128072444.1114964-1-longwei27@huawei.com>
+ <20261128072444.1114964-3-longwei27@huawei.com>
+ <sashiko-outbox-239362@kernel.org>
+From: "longwei (I)" <longwei27@huawei.com>
+In-Reply-To: <sashiko-outbox-239362@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ kwepemo200009.china.huawei.com (7.202.195.26)
 
+Thanks for the review. This is a valid point =E2=80=94 32-bit architectur=
+es
+using the generic syscall table (riscv32, csky, nios2, ...) only define
+__NR_fcntl64, not __NR_fcntl. I'll send a v2 of this selftest patch with
+the fcntl64 fallback added.
 
-> From: sashiko-bot@kernel.org
-> Date:=C2=A0 Thu, Nov 26, 2026, 12:02
-> Subject:=C2=A0 Re: [PATCH 2/2] pinctrl: rp1: use pinctrl_utils_free_map()=
- for map cleanup
-> To: "Xiaolei Wang"<wangxiaolei01@kaihong.com>
-> Cc: <linux-gpio@vger.kernel.org>
+=E5=9C=A8 2026/11/29 15:27, sashiko-bot@kernel.org =E5=86=99=E9=81=93:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] pinctrl: rp1: missing Fixes trailer for CONFIGS_GROUP map config
-> =C2=A0 leak
+> - [Medium] selftests/liveupdate: missing __NR_fcntl64 fallback in
+>   LUO_FCNTL_NR
 > --
->=C2=A0
-> commit 1a3cbb21b3f3fd0731c811def787e2db607e8aeb
-> Author: Xiaolei Wang <wangxiaolei01@kaihong.com>
->=C2=A0
-> > pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
-> >
-> > The rp1 driver open-codes a dt_free_map callback that frees the config
-> > arrays of pinctrl maps and the map array itself. =C2=A0This duplicates
-> > pinctrl_utils_free_map(), which the pinctrl core already provides for
-> > exactly this purpose.
-> >
-> > The local copy only handles CONFIGS_PIN maps. =C2=A0Because the driver =
-can
-> > delegate map creation to the generic pinconf DT parser, CONFIGS_GROUP
-> > maps may also be produced, and their config arrays would be leaked by
-> > the open-coded version. =C2=A0The core helper handles both types, so us=
-ing
-> > it removes the duplicate code and closes that leak at the same time.
-> >
-> > Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
->=C2=A0
-> [Severity: Low]
-> Since this fixes a memory leak of PIN_MAP_TYPE_CONFIGS_GROUP config
-> arrays, should it include a Fixes tag?
->=C2=A0
-> =C2=A0 Fixes: e3ce7b897388 ("pinctrl: rp1: Implement RaspberryPi RP1 pinm=
-ux/pinconf support")
-Agreed, it will be fixed in v2.
-Thanks
-Xiaolei
->=C2=A0
-> --=C2=A0
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261126035420.18=
-36760-1-wangxiaolei01@kaihong.com?part=3D2
->=C2=A0
+>=20
+> commit b099e7f10e3cdd248ce57bd488ae708e0afbe3d7
+> Author: Long Wei <longwei27@huawei.com>
+>=20
+> selftests/liveupdate: add seal-after-preserve kexec test
+>=20
+> This commit adds a kexec selftest that preserves an unsealed memfd, add=
+s
+> F_SEAL_GROW after preservation, and verifies that both the memfd conten=
+ts
+> and the seal survive across a kexec reboot.
+>=20
+>> diff --git a/tools/testing/selftests/liveupdate/luo_seal_after_preserv=
+e.c b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
+>> new file mode 100644
+>> index 0000000000000..12e6731c9235a
+>> --- /dev/null
+>> +++ b/tools/testing/selftests/liveupdate/luo_seal_after_preserve.c
+>> @@ -0,0 +1,170 @@
+> [ ... ]
+>> +/*
+>> + * Prefer SYS_fcntl when the libc defines it (glibc, musl); fall back=
+ to
+>> + * __NR_fcntl which is the only name nolibc provides.
+>> + */
+>> +#ifdef SYS_fcntl
+>> +#define LUO_FCNTL_NR SYS_fcntl
+>> +#else
+>> +#define LUO_FCNTL_NR __NR_fcntl
+>> +#endif
+>=20
+> [Severity: Medium]
+> Does LUO_FCNTL_NR fail to compile on 32-bit architectures that use the
+> generic syscall table?
+>=20
+> In include/uapi/asm-generic/unistd.h, __NR_fcntl is only defined when
+> __BITS_PER_LONG =3D=3D 64; 32-bit targets such as riscv32 only define
+> __NR_fcntl64 (and SYS_fcntl64 in libc), as seen in
+> tools/include/nolibc/sys.h:_sys_dup2().  Without falling back to
+> SYS_fcntl64 or __NR_fcntl64, building kselftests on those architectures=
+
+> fails with an undeclared __NR_fcntl identifier.
+>=20
+
