@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796065412;
-	b=zOZYLeFqVdqFYRQcvfhGNnIdY/7dpLzMQK4FUjzgnIjdlkMOLJpQ8AX3wrid6QfIpjWS
-	 OcyhBJfq2Vxiso7q6+4rAHH+Rt2qhrWxtZ4F8Q4FDyFVKmwnAF0Nf0PgVt4JI+KRpu02b
-	 2afYypc3vBGqMkOE71GGjogkn0NEqyPN2Ni6J13VNS8POL4vUZwps72vScKMISegPtc8n
-	 oUauDtuhOa0IzahliVcUD+Lke5pOwhmaC3HMpQi6Vet7ZQpAVwDr95J+Suq+5tiCbEHmE
-	 7nGgW30q4VKCa5M094Jsnmm68LMOBX5gUSjl41B2mKYRYZpRM1BwY4yipEhh1a3IPlg==
+	t=1796066016;
+	b=uTYMCdemA5ahMCAWd0pQN/OyqsBrD68yX9f/GS3KxTTH3dXBBIs/YdI+d2N/Gw4FL2ST
+	 KqGMpfNzgJOAODbiKmluF87RVoa8siD/8HXqefbnI5TqHS4S/b6P/14VSPa6y2bL8fZRs
+	 W8PyTMvfxLUNY0zTeY/03167fzNucpWPjywXDXcqBEq4BAHbBUoWEr6bJVrjCWf6wow9w
+	 NuYwoSexlHMXb0z+25ZpUvapmkmGlBjx8070pS9LLFLaPeRgdfrBeKlCUj9Vs3nRDEPCq
+	 e/zY6/OCPmUl/lprbGTf1ZlTucqgSzIiAcIT9HW2YG1Zyenw7uCowwqKxkNBW+w1vkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796065412;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Status:
-	 X-Rspamd-Server:X-Stat-Signature:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=2hg2ptcKxP6eUOCFlKZ+QnzpjduKMq4SeN0XSOSgJP4=;
-	b=tkYyoQGOZCaNU4u68lc5ymNGdjgK4qK/cnO2VK/xLvgsdOmzUDK5ZiUNZHNClLmX3bmE
-	 yot3D9QOt/12TlGeR85s+oxQ9DKPzlYRNCMhY/C2+Oxfi1yfd3CB1QUwVRDEHckT9NqOQ
-	 ELh/4lR43sUK/0oF09PACcslTYvlNbFwdp5k1XUUZqR7TobNQ3euZwh9vQtYV4Y4MMppq
-	 Pba4OBUyRo8UQ7Lki9MKQ4dmj9Q2dTqOJIcN7/+dTJpuxBjtzAKzXLUBg8/PxsXh3hb6p
-	 OB3LrkVCN5DBdffUZ1CplGUKwpmNRL0o0cB5zHZcM5fJ0cTusWyM6T2dOE8WY5GtmJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796066016;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=349LDUJ+MK3bB+4UZnV0/eCc3RXxK7qXU2vem1XHtSc=;
+	b=nMMLhgNvGc6VKbbRyxAxa+1YmkOfrmkDyVd3OjiYsxK8Rxw0uowuOWVOhfnaHH55VXkB
+	 80WOhjrzHA23kNAcolUt3ek0/k2m5CJnXyDLxmY/EQ17+x/xMlrZ8Xh6X6NKTqIkzrWc2
+	 ICRNjfSuxNXzkfI29leTjQxcmN9ZIzw+O/qjDIdSN3sZ+VPpKvFZd7IX7ZGWu1VEazkBU
+	 2h6ysrPoQSC5aA/UC2E+rKg7MFEs+SkZrmN7gEYU7XqwszvjbqN7elcvl05cqbM7MUs/s
+	 5QJmocKyGWxAcWrtSGFcakOmh5IEbXxLu+yK43Ale/EVEtR7Ir+GXDB6YaG1xhRQJMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=wPVbNsaW;
-	arc=none smtp.remote-ip=216.40.44.17
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pWZGrRrC;
+	arc=none smtp.remote-ip=95.215.58.226
+Received: from mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6379D606A320
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 19:03:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6379D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C159606A31C
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 19:13:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C159606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=wPVbNsaW
-Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 0B524A89DD;
-	Mon, 30 Nov 2026 19:03:28 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id 3A31233;
-	Mon, 30 Nov 2026 19:03:27 +0000 (UTC)
-Date: Mon, 30 Nov 2026 14:03:25 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: sashiko-bot@kernel.org
-Cc: sashiko-reviews@lists.linux.dev, "Dominik Maier" <dmnk@google.com>,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] tracing/synthetic: bound dynamic string and stack
- stores to reserved size
-Message-ID: <20261130140325.30a7b6e0@gandalf.local.home>
-In-Reply-To: <sashiko-outbox-241572@kernel.org>
-References: <20261130160412.2637358-1-dmnk@google.com>
-	<sashiko-outbox-241572@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pWZGrRrC
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=qLRj+g9Dbw7pyRD35chMvg7WQJUk4uXEgG6Ou6y1wBY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796066013; v=1; x=1796670813;
+ b=pWZGrRrC0HocDl58Dd6Wd01ToMwdlWxMlGUPhQXDsbU2LmPU4elizstKpPBE1VbZjm3ZDqm+
+ KTp9FfB8FnDtsaGG//Q5qlatqm0aEnOtiSkufNZxOwMHoh51aIq1oQ6HYJhvwFn2ALqnW5Bs7UN
+ Ws8NVHALToZ70uCLa9p0NAMI=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 528e3bb1c82a66f6;
+	Mon, 30 Nov 2026 19:13:33 +0000
+X-Mizu-Trace-ID: 528e3bb1c82a66f6
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 30 Nov 2026 11:13:28 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>, Usama Arif <usama.arif@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, Meta kernel team <kernel-team@meta.com>, linux-mm@kvack.org
+Subject: Re: [PATCH 4/4] mm/vmscan: don't give swap to an anon folio that
+ nothing maps
+Message-ID: <aw3KE5dDAz1lkMcx@linux.dev>
+References: <20261130182755.666042-1-shakeel.butt@linux.dev>
+ <20261130182755.666042-5-shakeel.butt@linux.dev>
+ <sashiko-outbox-241883@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -61,121 +71,69 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 3A31233
-X-Rspamd-Server: rspamout08
-X-Stat-Signature: mcr1epe7q54s1qp3jrdwgphzm75r9qwe
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+mQbY8+GnoB987iVDxKUanAZI+5fOv2Vo=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=2hg2ptcKxP6eUOCFlKZ+QnzpjduKMq4SeN0XSOSgJP4=; b=wPVbNsaW6Yy+V97gMrDfG7v/v+NNBpZiqmrSD2YoObwRiB/eSpyNgtWGwaFE/cLeWn+IxQb1A1nTXCrqq4S/VpsTYK6NBLtgi39+/fhA9EcAkuVvwvJqdTnMRJEcc8Unwx9vufNKRu/xsLtfcXTEPNmTlxbXftRd1GdH+yHHfj8=
-X-HE-Tag: 1796065407-824323
-X-HE-Meta: U2FsdGVkX1+/4+vaCtQ72lpTzcx/VP1r38C6sURdVTCYXGLiI9oPwoDJGDjk2qM2qmF8QUWKItwLubSkvnswpO8dVWzlHY1BJLcBS9zRj+WNeH/zw5/70nsBjWQw3pH35uHm8w3QAUnf8Z4KhC4OTsNDgf+8kr3ocjiR2WpJvLQAx3dm6R3r6ZwfyPALhKAjCIVnbqaxB2dQmiHDRhOxt5WNAkRck8ckpLYuHTtKungNfOmJiHNHZtaPwJxyfIMi5jgnXATn4ZHPlwvCx1Q53tOpyTnRZwXYIE9URJWHrIP3HBEruhpLHkf0ApHlMT8xVQK9fOsxuBT31skrKr+dqGToFj3A72Ru+JWa4QV/5GGPR+0gpDEYkQ==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-241883@kernel.org>
 
-On Mon, 30 Nov 2026 16:22:30 +0000
-sashiko-bot@kernel.org wrote:
-
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] tracing/synthetic: out-of-bounds read on empty dynstring in
->   print_synth_event()
+On Mon, Nov 30, 2026 at 06:54:30PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] mm/vmscan: unadjusted sc->nr_scanned in shrink_folio_list()
+>   after folio split
+> - [Medium] mm/vmscan: redundant shrink_folio_list() retry in MGLRU
+>   evict_folios()
 > --
 > 
-> commit fd194d819ad6073b2273ec9552d1b33827c2073f
-> Author: Dominik Maier <dmnk@google.com>
+> commit adf73a464f11b1c23175eec0f7510cddfa8d6dc1
+> Author: Shakeel Butt <shakeel.butt@linux.dev>
 > 
-> tracing/synthetic: bound dynamic string and stack stores to reserved size
-
-FYI, the tracing subsystem has the subject start with a capital letter, and
-also doesn't split up sub-subsystems like synthetic:
-
-  tracing: Bound synthetic event dynamic string and stack stores to reserved size
-
-
+> mm/vmscan: don't give swap to an anon folio that nothing maps
 > 
-> This commit bounds synthetic event dynamic string and stack trace stores
-> to the remaining reserved ring buffer budget and adds length and depth
-> guards to downstream histogram readers.
+> This commit skips swap allocation in shrink_folio_list() for unmapped
+> anonymous folios that are not in the swap cache, and frees newly allocated
+> swap slots if the folio becomes an orphan during the unmap step.
 > 
-> > diff --git a/kernel/trace/trace_events_synth.c b/kernel/trace/trace_events_synth.c
-> > index e2870212e58d4..4989b59473667 100644
-> > --- a/kernel/trace/trace_events_synth.c
-> > +++ b/kernel/trace/trace_events_synth.c
-> > @@ -424,11 +424,25 @@ static struct trace_event_functions synth_event_funcs = {
-> >  	.trace		= print_synth_event
-> >  };
-> >  
-> > +static __always_inline unsigned int synth_stack_size(const long *stack)
-> > +{
-> > +	unsigned long n_entries;
-> > +
-> > +	if (!stack)
-> > +		return 0;
-> > +
-> > +	n_entries = min_t(unsigned long,
-> > +			  READ_ONCE(*(const unsigned long *)stack),
-> > +			  HIST_STACKTRACE_DEPTH);
-> > +	return (n_entries + 1) * sizeof(unsigned long);
-> > +}
-> > +
-> >  static unsigned int trace_string(struct synth_trace_event *entry,
-> >  				 struct synth_event *event,
-> >  				 char *str_val,
-> >  				 bool is_dynamic,
-> >  				 unsigned int data_size,
-> > +				 unsigned int maxlen,
-> >  				 unsigned int *n_u64)
-> >  {
-> >  	unsigned int len = 0;
-> > @@ -438,11 +452,12 @@ static unsigned int trace_string(struct synth_trace_event *entry,
-> >  	if (is_dynamic) {
-> >  		union trace_synth_field *data = &entry->fields[*n_u64];
-> >  
-> > -		len = fetch_store_strlen((unsigned long)str_val);
-> >  		data->as_dynamic.offset = struct_size(entry, fields, event->n_u64) + data_size;
-> > -		data->as_dynamic.len = len;
-> > +		data->as_dynamic.len = min_t(unsigned int, maxlen, MAX_STRING_SIZE);
-> >  
-> >  		ret = fetch_store_string((unsigned long)str_val, &entry->fields[*n_u64], entry);
-> > +		if (ret > 0)
-> > +			len = ret;
-> >  
-> >  		(*n_u64)++;
-> >  	} else {  
+> > diff --git a/mm/vmscan.c b/mm/vmscan.c
+> > index 99cb209797b4b..ddc1584d06eda 100644
+> > --- a/mm/vmscan.c
+> > +++ b/mm/vmscan.c
+> 
+> [ ... ]
+> 
+> > @@ -1331,6 +1332,19 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+> >  				    split_folio_to_list(folio, folio_list))
+> >  					goto activate_locked;
+> >  			}
+> > +			/*
+> > +			 * If nothing maps the folio, its last mapping went
+> > +			 * away, usually because its process exited, and no page
+> > +			 * table or shmem entry refers to it. It is freed when
+> > +			 * the last reference goes away. Giving it swap would
+> > +			 * only leave it in the swap cache if something else
+> > +			 * still holds a reference. KSM can map a KSM folio
+> > +			 * again; a later pass swaps it out then. This comes
+> > +			 * after the split above, so it also skips an unmapped
+> > +			 * first page of a partially mapped folio.
+> > +			 */
+> > +			if (!folio_mapped(folio))
+> > +				goto keep_locked;
 > 
 > [Severity: Medium]
-> Can print_synth_event() read out of bounds when formatting a dynamic
-> string with data->as_dynamic.len == 0?
-> 
-> If an earlier dynamic field grows between sizing and copying and consumes
-> the reserved budget, maxlen becomes 0 for a subsequent dynamic string.
-> trace_string() then sets data->as_dynamic.offset to the end of the
-> reserved entry and data->as_dynamic.len to 0, and fetch_store_string()
-> returns -ENOMEM without writing a NUL terminator.  Unlike
-> hist_field_dynstring(), print_synth_event() passes
-> (char *)entry + data->as_dynamic.offset directly to trace_seq_printf()
-> without checking data->as_dynamic.len:
-> 
-> kernel/trace/trace_events_synth.c:print_synth_event() {
->     ...
-> 		if (se->fields[i]->is_string) {
-> 			if (se->fields[i]->is_dynamic) {
-> 				union trace_synth_field *data = &entry->fields[n_u64];
-> 
-> 				trace_seq_printf(s, print_fmt, se->fields[i]->name,
-> 						 (char *)entry + data->as_dynamic.offset,
-> 						 i == se->n_fields - 1 ? "" : " ");
->     ...
-> }
-> 
-> Reading the trace output (or formatting via tracepoint_printk) will then
-> read past the end of the reserved ring buffer entry.  Checking
-> data->as_dynamic.len in print_synth_event() and falling back to "" when it
-> is 0 (matching hist_field_dynstring()) would avoid this.
-> 
+> When split_folio_to_list() splits a partially mapped large folio and its
+> first page is unmapped, does jumping to keep_locked overcount
+> sc->nr_scanned by nr_pages - 1?
 
-Yes, the string added must always be NULL terminated.
+Yes, thanks. The new check runs after the partial-map split, but it
+jumps over the fixup that every other exit after a split goes through,
+so the tail pages get counted twice. Will fix in v2 (after additional reviews
+are in).
 
--- Steve
+[...]
 
+> 
+> [Severity: Medium]
+> Under MGLRU, does jumping to keep_locked before folio_mark_dirty() cause
+> evict_folios() to run a second shrink_folio_list() pass on every unmapped
+> non-swapcache anonymous folio?
 
+Yeah this need to be handled better. Will do something about in v2.
