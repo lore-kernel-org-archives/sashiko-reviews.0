@@ -1,86 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796064870;
-	b=WM7uM1wSk2kowmxzalMDpP1Etf9NVZX4u7w69bXGXltkyLIeUyyL4fnVS5GxSuXSL+g/
-	 8pHzoheirMhb/72xz68uSvsBkN9xLLR6SLhJhPoWV7SSU9Qpn3/TIwXjKqrJ1Z+7YXsje
-	 usvFduTb3kfngHF83E3ytWRaiMf33d+Loxl2eY7bqBTC5VBIimfmk96+xb6j4a4zmEfbd
-	 56QRs9d0wbrGd9NRf6jA5bo/xjaD9N3fyV3YO9Gc0CMGOGT6Lb6TW3AtbkSfCQKXYCzd/
-	 xPxeV7BYHhVRKnOJlZici2NGZm+Fw5vA4Dng5xkro9dEoAoSROJMSKGWJb0bT4tEi7Q==
+	t=1796065412;
+	b=zOZYLeFqVdqFYRQcvfhGNnIdY/7dpLzMQK4FUjzgnIjdlkMOLJpQ8AX3wrid6QfIpjWS
+	 OcyhBJfq2Vxiso7q6+4rAHH+Rt2qhrWxtZ4F8Q4FDyFVKmwnAF0Nf0PgVt4JI+KRpu02b
+	 2afYypc3vBGqMkOE71GGjogkn0NEqyPN2Ni6J13VNS8POL4vUZwps72vScKMISegPtc8n
+	 oUauDtuhOa0IzahliVcUD+Lke5pOwhmaC3HMpQi6Vet7ZQpAVwDr95J+Suq+5tiCbEHmE
+	 7nGgW30q4VKCa5M094Jsnmm68LMOBX5gUSjl41B2mKYRYZpRM1BwY4yipEhh1a3IPlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796064870;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=+rd3RU2NI/RmpWgLqTMhD7010BvPBfdJkpznQDHU2QA=;
-	b=g/YNANR4Me/5a/Q8Eww7dXnObI/OCwaqIWgWG6koa4ahRaT3jlnqxCkW9UI/ICHSrrMf
-	 rCjS/ZxydWn0rZXB8LgMX4qxve88+AD1h2GLPCJgjSRZvYHdb566cLunjx7N1Ty8RqxfD
-	 B6c0al1PvwJ1/tij6oYMUjJvLM4X69AVh3ift4M/YTsPCmYKrvSiBItalc0Ot6EiNS38G
-	 RBoKO12sk14fgVbsk5aATA0cewPf8XF95/7kxYgg1axAU/3bhD3Pcj57pjrHErDiRZRVC
-	 s5Y0qEzU6lP/ER9D4cleQudLaHzd70yKGEGpl5ZbPV3BctFCUhPGR3sRnqzvGpU8D/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796065412;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Status:
+	 X-Rspamd-Server:X-Stat-Signature:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=2hg2ptcKxP6eUOCFlKZ+QnzpjduKMq4SeN0XSOSgJP4=;
+	b=tkYyoQGOZCaNU4u68lc5ymNGdjgK4qK/cnO2VK/xLvgsdOmzUDK5ZiUNZHNClLmX3bmE
+	 yot3D9QOt/12TlGeR85s+oxQ9DKPzlYRNCMhY/C2+Oxfi1yfd3CB1QUwVRDEHckT9NqOQ
+	 ELh/4lR43sUK/0oF09PACcslTYvlNbFwdp5k1XUUZqR7TobNQ3euZwh9vQtYV4Y4MMppq
+	 Pba4OBUyRo8UQ7Lki9MKQ4dmj9Q2dTqOJIcN7/+dTJpuxBjtzAKzXLUBg8/PxsXh3hb6p
+	 OB3LrkVCN5DBdffUZ1CplGUKwpmNRL0o0cB5zHZcM5fJ0cTusWyM6T2dOE8WY5GtmJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=MX4CyEFQ;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=wPVbNsaW;
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A490F606A325
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 18:54:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A490F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6379D606A320
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 19:03:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6379D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=MX4CyEFQ
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so88943665e9.3
-        for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 10:54:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1796064868; x=1796669668; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+rd3RU2NI/RmpWgLqTMhD7010BvPBfdJkpznQDHU2QA=;
-        b=MX4CyEFQai6Dhi1r62Zt46FjWTTs+raNRLK5xN6ARw9ZbRz+MiHrZO0hbQdnWXhb0H
-         BoFaXzLMh4dhdelVUHr72Qssed8rtci8anWm0UbPtXMgeCyLMnA3yvsnUMKd0Fqj7G/+
-         7oJcQPTSTIlTg3LxrtXxivJW9Vc9yVZjcJCChPYET7Fip4ntNeRyMCWX/ezMAP5N+Umg
-         jw0tnqiVrr/JrcP9S7hBL+7hN9+QcrsBor6mVVohFiz1pfzkBFG/iMmL10U2yMORNGQQ
-         FkMzDH/v1Ysb+2t+OCjIwwR1eIUWZA+5Zi1AWntdSYPWK58UbQRG1BMHbje+CXrbJt2z
-         6x5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796064868; x=1796669668;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+rd3RU2NI/RmpWgLqTMhD7010BvPBfdJkpznQDHU2QA=;
-        b=KZGlAGN4owYqbu1CJW/iMwWEKbpTbteO+mEDQxCJtIg3APs5GRfX+qxIYEsX4RTtV9
-         WkY/xlRvfMPasZdyi4F2CtqyUzxIffuEEP7JmQ/ENMEe3aUGuClY+rwlurv8ilijCRqV
-         Mj/w6AOswa7EO7wkYLOvGHHNL/TMRwr/5VjDuMPqeoZ2DoJK02f6/iE8lONEOYGvB/Fk
-         JjsUvAuWP7RfBLNU9uzYccA4KF1a0U/sK/GLcdJb95Hq/3XMK2Ou/A6omfLU6BOU4nNC
-         Yi0+QocEbKLPJzSrRy9wIhQ8awyrOnYPf1YGq510GhNl59y5mad83hTXiTOMlU7kUkDb
-         ejmg==
-X-Gm-Message-State: APuU4Z+F7Vme2fYvAFteZczAFENIf2ZM+BH5SIWvCQCQZtrG5THI8RBo
-	Kzd1Rfj6qVZZD0c0ulOMHyh9t+DubYstckNv9AQCTsQBrVpbv8kOgHWxzxwGlYvhhaHai6QrUo+
-	6JFUQFTNdZQ==
-X-Gm-Gg: AZFdTZe6BU9o2z9cTcrM3whWznTDd4e3ktV9jV1Ti+m8Hdd9bzkRPZmupLDn+D3nZ/k
-	HiCkIn4TfKsv4n6VrN6xVsxJAp0hC5Frt9hQaKmfj4SX8Q/yfXp6jcrBlBt2Z7Z55Ozrnda0FSe
-	6j2zG3PdLAHiA9eva4jsHjQ4Z8EG9fgUlGTDOuUQaUqH+TwclQXEsKJB0owX7Y2texF7O8pFOP9
-	cUv5CeGn23UhXx+EieVHxgV1Uyb9CqK4ddkWTcLjX/Hqs1tgPx1iTcE1Ml6FfTjiya5GxXUqGr8
-	BS2Tfatb4oe/sxgHkdgdZru5CxnHhH3al5C0iyAczasCqr7WmSaN45K5Ts3A+hHUJJF7BcG/pMJ
-	tbf+rvJJk/nmyZZ6LDiQZoBy01q6VyR4m9D8GTxBKIgTWcovFRxOSsfo3GbiBJ18UGAf7czI+CH
-	qri4yPmSCsfKLtX5idgmpqV/i4bqx5lL/3iZYl+jdTR48BCZDPpPNBvsFe1RcjJEogCuigqjtuy
-	FYrUToJd7psmSXYasDyH5Sd7vquJbEtLOs9bA764BIY73+mcXJYyhO0Jy8Ff1Y9pbWXcD0/NSmT
-	8lZ3Am5ns1HPpaY4L/nCyLM+lv9DeP633akAgmYRm8KPFFlckgta5VWtaYI=
-X-Received: by 2002:a05:600c:4504:b0:4a1:9078:911 with SMTP id 5b1f17b1804b1-4bb888284d7mr716391355e9.31.1796064868133;
-        Mon, 30 Nov 2026 10:54:28 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbbaeb1e4csm238372415e9.13.2026.11.30.10.54.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 10:54:27 -0800 (PST)
-Message-ID: <3ec7a0b7-a10e-44e2-b862-13bce06e0264@blackwall.org>
-Date: Mon, 30 Nov 2026 20:54:27 +0200
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=wPVbNsaW
+Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 0B524A89DD;
+	Mon, 30 Nov 2026 19:03:28 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id 3A31233;
+	Mon, 30 Nov 2026 19:03:27 +0000 (UTC)
+Date: Mon, 30 Nov 2026 14:03:25 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, "Dominik Maier" <dmnk@google.com>,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] tracing/synthetic: bound dynamic string and stack
+ stores to reserved size
+Message-ID: <20261130140325.30a7b6e0@gandalf.local.home>
+In-Reply-To: <sashiko-outbox-241572@kernel.org>
+References: <20261130160412.2637358-1-dmnk@google.com>
+	<sashiko-outbox-241572@kernel.org>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -90,28 +61,121 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf] bpf: orphan unsafe prefetched sockets in
- skb_do_redirect
-To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
-References: <20261130182424.2879469-1-razor@blackwall.org>
- <sashiko-outbox-241865@kernel.org>
-Content-Language: en-US, bg
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <sashiko-outbox-241865@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 3A31233
+X-Rspamd-Server: rspamout08
+X-Stat-Signature: mcr1epe7q54s1qp3jrdwgphzm75r9qwe
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+mQbY8+GnoB987iVDxKUanAZI+5fOv2Vo=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=2hg2ptcKxP6eUOCFlKZ+QnzpjduKMq4SeN0XSOSgJP4=; b=wPVbNsaW6Yy+V97gMrDfG7v/v+NNBpZiqmrSD2YoObwRiB/eSpyNgtWGwaFE/cLeWn+IxQb1A1nTXCrqq4S/VpsTYK6NBLtgi39+/fhA9EcAkuVvwvJqdTnMRJEcc8Unwx9vufNKRu/xsLtfcXTEPNmTlxbXftRd1GdH+yHHfj8=
+X-HE-Tag: 1796065407-824323
+X-HE-Meta: U2FsdGVkX1+/4+vaCtQ72lpTzcx/VP1r38C6sURdVTCYXGLiI9oPwoDJGDjk2qM2qmF8QUWKItwLubSkvnswpO8dVWzlHY1BJLcBS9zRj+WNeH/zw5/70nsBjWQw3pH35uHm8w3QAUnf8Z4KhC4OTsNDgf+8kr3ocjiR2WpJvLQAx3dm6R3r6ZwfyPALhKAjCIVnbqaxB2dQmiHDRhOxt5WNAkRck8ckpLYuHTtKungNfOmJiHNHZtaPwJxyfIMi5jgnXATn4ZHPlwvCx1Q53tOpyTnRZwXYIE9URJWHrIP3HBEruhpLHkf0ApHlMT8xVQK9fOsxuBT31skrKr+dqGToFj3A72Ru+JWa4QV/5GGPR+0gpDEYkQ==
 
-On 30/11/2026 20:45, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found no new issues
-> in this patch, but noticed 1 related pre-existing issue it does not
-> introduce:
-> - [High] netfilter: nf_queue: use-after-free of syncookie reqsk listener
->    in __nf_queue() [1]
+On Mon, 30 Nov 2026 16:22:30 +0000
+sashiko-bot@kernel.org wrote:
 
-this is a pre-existing different problem that will be fixed in a different way
-(already discussed in a separate thread)
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] tracing/synthetic: out-of-bounds read on empty dynstring in
+>   print_synth_event()
+> --
+> 
+> commit fd194d819ad6073b2273ec9552d1b33827c2073f
+> Author: Dominik Maier <dmnk@google.com>
+> 
+> tracing/synthetic: bound dynamic string and stack stores to reserved size
 
-Cheers,
-  Nik
+FYI, the tracing subsystem has the subject start with a capital letter, and
+also doesn't split up sub-subsystems like synthetic:
+
+  tracing: Bound synthetic event dynamic string and stack stores to reserved size
+
+
+> 
+> This commit bounds synthetic event dynamic string and stack trace stores
+> to the remaining reserved ring buffer budget and adds length and depth
+> guards to downstream histogram readers.
+> 
+> > diff --git a/kernel/trace/trace_events_synth.c b/kernel/trace/trace_events_synth.c
+> > index e2870212e58d4..4989b59473667 100644
+> > --- a/kernel/trace/trace_events_synth.c
+> > +++ b/kernel/trace/trace_events_synth.c
+> > @@ -424,11 +424,25 @@ static struct trace_event_functions synth_event_funcs = {
+> >  	.trace		= print_synth_event
+> >  };
+> >  
+> > +static __always_inline unsigned int synth_stack_size(const long *stack)
+> > +{
+> > +	unsigned long n_entries;
+> > +
+> > +	if (!stack)
+> > +		return 0;
+> > +
+> > +	n_entries = min_t(unsigned long,
+> > +			  READ_ONCE(*(const unsigned long *)stack),
+> > +			  HIST_STACKTRACE_DEPTH);
+> > +	return (n_entries + 1) * sizeof(unsigned long);
+> > +}
+> > +
+> >  static unsigned int trace_string(struct synth_trace_event *entry,
+> >  				 struct synth_event *event,
+> >  				 char *str_val,
+> >  				 bool is_dynamic,
+> >  				 unsigned int data_size,
+> > +				 unsigned int maxlen,
+> >  				 unsigned int *n_u64)
+> >  {
+> >  	unsigned int len = 0;
+> > @@ -438,11 +452,12 @@ static unsigned int trace_string(struct synth_trace_event *entry,
+> >  	if (is_dynamic) {
+> >  		union trace_synth_field *data = &entry->fields[*n_u64];
+> >  
+> > -		len = fetch_store_strlen((unsigned long)str_val);
+> >  		data->as_dynamic.offset = struct_size(entry, fields, event->n_u64) + data_size;
+> > -		data->as_dynamic.len = len;
+> > +		data->as_dynamic.len = min_t(unsigned int, maxlen, MAX_STRING_SIZE);
+> >  
+> >  		ret = fetch_store_string((unsigned long)str_val, &entry->fields[*n_u64], entry);
+> > +		if (ret > 0)
+> > +			len = ret;
+> >  
+> >  		(*n_u64)++;
+> >  	} else {  
+> 
+> [Severity: Medium]
+> Can print_synth_event() read out of bounds when formatting a dynamic
+> string with data->as_dynamic.len == 0?
+> 
+> If an earlier dynamic field grows between sizing and copying and consumes
+> the reserved budget, maxlen becomes 0 for a subsequent dynamic string.
+> trace_string() then sets data->as_dynamic.offset to the end of the
+> reserved entry and data->as_dynamic.len to 0, and fetch_store_string()
+> returns -ENOMEM without writing a NUL terminator.  Unlike
+> hist_field_dynstring(), print_synth_event() passes
+> (char *)entry + data->as_dynamic.offset directly to trace_seq_printf()
+> without checking data->as_dynamic.len:
+> 
+> kernel/trace/trace_events_synth.c:print_synth_event() {
+>     ...
+> 		if (se->fields[i]->is_string) {
+> 			if (se->fields[i]->is_dynamic) {
+> 				union trace_synth_field *data = &entry->fields[n_u64];
+> 
+> 				trace_seq_printf(s, print_fmt, se->fields[i]->name,
+> 						 (char *)entry + data->as_dynamic.offset,
+> 						 i == se->n_fields - 1 ? "" : " ");
+>     ...
+> }
+> 
+> Reading the trace output (or formatting via tracepoint_printk) will then
+> read past the end of the reserved ring buffer entry.  Checking
+> data->as_dynamic.len in print_synth_event() and falling back to "" when it
+> is 0 (matching hist_field_dynstring()) would avoid this.
+> 
+
+Yes, the string added must always be NULL terminated.
+
+-- Steve
+
 
