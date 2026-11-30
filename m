@@ -1,79 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036743;
-	b=dRkjzkuenCu6rm2M+vPwly+K9Jr7mSL/q9+Y49dtbVI/yQ2FuGTj8pvBCfxxggj4LvTk
-	 PrDTiGpOtLhm8K/KLPEOyDRerecTpcPjgNEPZswRuB77+/KvBZhYzq74sfqAicpSjrVp2
-	 NpdgWIyb0bQauz2UZ49Jlqd9btSu9Fxj9/vMJbzbJelmD4k667KOGshzL671wVLo+JMgT
-	 LyDXrt4daiomTai7Qnc0FxX8Rr7e8tDZPA1SkeljW0y3Z8fOCMVmc6qgZiPNh7e82efWe
-	 7FajG+M3hdJKMP+cbGKATDdgG6u8KgkX57hoJ8kqlcm0nbY10XMlNGMdsYVmQ+qxcHg==
+	t=1796037559;
+	b=XfmYtWGNB9ZVhvLJrbExFUb/dQJftJigh2lcXYC++gckZziG+C++AbMNORnlxaQlP1+j
+	 vkNzICVXopDBPhrftd3y97xWfXuZD1HNE2TS6iWuDMXJSxm72KVOeXwGCKEY5HaqzCo8i
+	 0EnT+CrrRGl2Rtsg7l6ECTd3UdVZh6bNvM4mlsFfMhzOi5V+SVuWUeS0OCkth4obTnx9t
+	 g3S5bj0AFWetjEEDsGW/MI6TjvgV8ZRXXdwaqx8bKbYxuqVtCmhKRMP7hZ36bbVnljeta
+	 +GeheO4dZPTVxB0KsUw9zpDdwFBRMh9cNlqp1lBjhMPlnAFRuialcVOn0LohCpX4ZFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036743;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=bxpM2rfXqeU7j69cRr7rgHdoREAb+ECu6cm3xJlS15c=;
-	b=RWLXbWDsq5I73MK6yq38vcaa0bj7odYEGR+sdEPsK1gNjEsZixnq/eT1p3c8AjyFi3Y2
-	 R+J0KH8pmfuVBPlg6CqWyZFknTnwRJWlOZzcW3hIP4THREdn2Y4ayN20nhcwZPhl+aupC
-	 ocKWTe+jjsmJ/3lpYmcm8G6yDjaTAnyuQvDpDtWTGCHNjDZXWJIpkqrEueNb5LzoGaDWc
-	 0nWuDOKloqGeXa6CF2wZWU5gqUC7D3JkfyBe8CZeNIo9sKxSulOT1GNvxtLjg2PMw+Qjx
-	 fndBwzAW5pvADG8plcd+liN7AgKGEqt0FHPJqPsRg1wd049OFXtAKQmshnHoWn+TYfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037559;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=nqgwZWKZlnBr2WbGbARsDyMPMSCSYTM2NwGv2CIC1sc=;
+	b=envjfvod/6IlOyf/kn+Kcc5iCDqW9YyIrcfOnCVAX9WYO7uDcVm0O8y63OcmYnY820oF
+	 VC3+eZsPKfuNCCDRVt5ihyl5LtkS7kttG9ezje+QqSoMGCnDIfe+h5Y9VK7Xs5Y8McOeU
+	 6nAFfB8uAqNzeaabDzW5ydwqDxhqhZM0RUB6vujCylZ5TpqD+6TRkNI7aeYcr5Oakfgje
+	 2xuPXLCZuiw0TaCT+zKzzS40c4CzsgmgLZ0B2p1ShxIb+KG/OZ6lYpn4X1pValILI1zsJ
+	 VtxOdvlsUutgoR2YqA4XpFtmh6pE1G2yndeg5f+iItYyVTbtDaUk4g3J9FaPxsVCVxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=i5RNFrTt;
-	arc=none smtp.remote-ip=202.12.124.137
-Received: from flow-b2-smtp.messagingengine.com (flow-b2-smtp.messagingengine.com [202.12.124.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=obxArDEq;
+	arc=none smtp.remote-ip=209.85.128.71
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B60D606A32C
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 11:05:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B60D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E0AD606A6A3
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 11:19:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E0AD606A6A3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=i5RNFrTt
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 845FB13032AE;
-	Mon, 30 Nov 2026 06:05:41 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 06:05:42 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796036740; x=
-	1796040340; bh=bxpM2rfXqeU7j69cRr7rgHdoREAb+ECu6cm3xJlS15c=; b=i
-	5RNFrTtIQTkkMAUHvLY3VxUVcRx/PTgSugytMn2l/Z+h8uz5CnbULSEAiajBkFc8
-	kyB8hee3kY8W4y36v6KMLBa6TwqPt3ZxnJqDx20jNUDyLUT0yRM3fR75FmOg+OZY
-	gdFovt+9h6GT94PddVSZ2OU/F02q+4Lrr1K9/ERVyb11Ecm2i/69ZVEtkQLiaWC4
-	eWaX6v+uWrX7DJTsjOwoh4R0cUQDqo+fpyrXEJGqLWyuHMSo4cOMKNsS/bRKu+SD
-	f34/pTxNXoIt0gSWXxSpuWczidGBhIoE1HSDMdzhXvf+TiNc3sM78/6nOo7NShCX
-	lUbqO7azCh93pa5ncaqdw==
-X-ME-Sender: <xms:glgNa8ueSMYEG44pr-8wwLrrA69vnwfVuISY2dKLyEPELS5_nXjrjg>
-    <xme:glgNa0TSSPQl3A9i6JVJ0kDvhSvN48N65oc7znRY8oOn_t7EknvIrnBCcr60kO4e5
-    rR1aBqsUYljc9R1hSGEVB-bOIzIHO-G51gkFjsXpLz7Gly0rsIMWqM>
-X-ME-Proxy-Cause: dmFkZTFuASNmWSY8mQgIOdkPZ/lccAEE4HR/56nfUhCwxih8AGeyLw1QnOgcwQbo7RUUuj
-    N0WAqxGwy1Jc4XFxXGZH5TS8QTt0MGBpYrHv62kbh98NCv8ddCo2ykri64BwPPDlyyXSVJ
-    QXE51wF8xdoE1k8D+yYM5zsaHG2mpblb77Cx/jskgZg2F3ct+2+UMmhDM4Rg9es7dZmcV3
-    S36kNh2d0VIURoyIGrR7oHcmBJdeN+/dfCcV3U0eBjZz10abk1kehNm7fNcgsjGNvnidT1
-    MskYsviOovgJ/0fCVxS8Qw4fY8FuY4dYQ8kOCBjSi/jtawlF2ABrtAN64YUZg7xPTXU2D4
-    lNQcyjooXp3Hq7X+smvm8bZvlKDYvLq0G+y+SYjvr3qPlaNpwe8XAd/c9oORZn5H1KYo3V
-    hWGVfKqa6V3zw44AakZWrrpaUYEerIrpjuQDH81mQFP2dK+L/J7uLHcp4zB9IXMfX6K6IA
-    MWxF2tHpteZ4m+LOilOkj/AsEE8cvMw1gEsVK8PXh1QNzIHOO9fVdJX21szecVrT7b5Qak
-    fFPTEQFpfturYRHzJgL/0jziTXzvFwbCdwHHplVvRCOGbh+10meuCuH3eHqwhFyOJbFFbE
-    wXIHRxSDUKmsEPLJzdOg4KccVyHWb+vrXMgXGDzkpJ6ZhV2ewVvsDt8wLAWg
-X-ME-Proxy: <xmx:g1gNa6SY1jagvwuK2GWyyj4Es0IXUDsvJMluOTk3DkzyqGbt8IxYmw>
-    <xmx:g1gNa-1QG6SdfrSzrCwYrtoIMC9fdzkAItidpV9MZb7J5sE9Mgo8FA>
-    <xmx:g1gNa-AgXx77cf2AqF-olsXM_1JymzgSYicwOnp8qsiaAbz8BzI2SA>
-    <xmx:g1gNayhdc2mpWFQWcLWMs1OSwiWjdeNWuapp3FS41kT5Z-jg3H3nqA>
-    <xmx:hFgNa5kjOluOI2jjl7cGnHpyWSWH8TNQuB_a1nlHjbbTW4TLDuGQaT3c>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id F22F6F8009E; Mon, 30 Nov 2026 06:05:37 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=obxArDEq
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a1fdde384cso74898795e9.3
+        for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 03:19:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796037558; x=1796642358; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nqgwZWKZlnBr2WbGbARsDyMPMSCSYTM2NwGv2CIC1sc=;
+        b=obxArDEqbFNQGTllC3g7iTu5U3jkBa4SBq9iY6UsOnxZpAJhSHVeu3lniRwn66mbsa
+         GfyBW6R4x6R3OHnXvLtp93xTsdSaqQsx8ISA4DcyR8Y5Tp1M53Gz1ESxZDCkss5YeGtc
+         SxMF8dv/ZfjlcSzloT9F0wyOwdcObCcXQkpqCaN2ov9XRTlKKMpGRNLOw+iwi1IRn/L+
+         tDfacfS5Yng8oVhNtPW6SIg1pMC1TQt/MqAZW29oSQ1JlElj7EW/mn/4v1eXlf35XZPv
+         W8tv21YuaMXScuPn1BJi3V5Zy2+cLNksvsbR5jJ35k+Mu8KlFNKCXPKuQF0dPyJPfD+0
+         eHkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796037558; x=1796642358;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nqgwZWKZlnBr2WbGbARsDyMPMSCSYTM2NwGv2CIC1sc=;
+        b=sWF3xR6hCyyECf+OHSURVagPqWgjgn1d2lGM/gqzQNd8YpSrtyZHEmbWISoc4D3YPQ
+         kr3+1B87N0HQb5ecGlu5WNTVrlK/7cBbuE99tFD/++N8zQwdD8DikDfIo27z4pU5kZEO
+         pcK/rY2Y8RPk4yKgN3Yr7SpwyjJ+05tfGWc/aXePrpOUQuLImvaFRhg07uF0zKTSKFbg
+         /ikxWQPOx+jgICZ6mwcKu/iALPmAgHoRu2H873GUV37K+2wgkRPZkjBHCOZyVBQIN0R3
+         pmlNlAD25yUWDMo1+eXNnoZKXScpB2yww5a2zXclBSDYTLjMY8wYIn4i77LcMbniMAg1
+         L8hg==
+X-Gm-Message-State: APuU4Z+fQWMB3gQ53myi/A71cQuykjOgvsxRf8AMm2JWGWpxit+KqOfW
+	WOe45JZaZO9IqgjOQm+Qn0hsBJRX31zQVjy6lRjCq85GGLP1WhYxEPiKxuqpJB3uqVWbZ4+R1ud
+	lebl0xO9VZ4g2Zg/eEyicyCxpGaXh3v3i8mKLXT1/NRz3GWM5c8h0/rGRuIK+S+WFoldI+tGTUt
+	JDBZoZkz2puJ+rf+0xivq06v/aaiZE35KRelguqwqf+qekSd1zscncdq5dlDQ=
+X-Received: from wmcn6.prod.google.com ([2002:a05:600c:c0c6:b0:4a2:853:1e95])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:5395:b0:4a3:5a98:c279 with SMTP id 5b1f17b1804b1-4bb8880e599mr658151065e9.8.1796037557342;
+ Mon, 30 Nov 2026 03:19:17 -0800 (PST)
+Date: Mon, 30 Nov 2026 11:19:15 +0000
+In-Reply-To: <sashiko-outbox-233340@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -82,133 +77,45 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: ArEMh7pwmuuN
-Date: Mon, 30 Nov 2026 12:05:17 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: sashiko-reviews@lists.linux.dev, "Geert Uytterhoeven" <geert@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
- "Rob Herring" <robh@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Wolfram Sang" <wsa+renesas@sang-engineering.com>
-Message-Id: <f672043a-0d54-4514-9723-dfd85ba51b3e@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-237909@kernel.org>
-References: <cover.1795796064.git.geert+renesas@glider.be>
- <21bac4cbc704669700d62351ec8aefe1165b90ce.1795796064.git.geert+renesas@glider.be>
- <sashiko-outbox-237909@kernel.org>
-Subject: Re: [PATCH v6 13/14] pmdomain: renesas: r8a78000: Add SCMI remapping support
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261125114932.3198836-1-jpiecuch@google.com> <20261125114932.3198836-2-jpiecuch@google.com>
+ <sashiko-outbox-233340@kernel.org>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130111711.2673199-2-jpiecuch@google.com>
+Subject: Re: [RFC PATCH 1/2] sched_ext: Reenqueue IMMED tasks when a higher
+ class wins the pick
+From: Kuba Piecuch <jpiecuch@google.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: sched-ext@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Sashiko,
+On Wed, 25 Nov 2026 12:16, sashiko-bot@kernel.org wrote:
+> With CONFIG_SCHED_CORE, can a sibling CPU miss scx_settle_pick() and leave
+> SCX_ENQ_IMMED tasks stranded on its local DSQ when cookie matching falls
+> back to its currently running higher-class task?
 
-On Fri, Nov 27, 2026, at 17:40, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] pmdomain: renesas: NULL deref in r8a78000_mdlc_put_rstcs() on
->   error
-> - [Medium] pmdomain: renesas: device_node leak of scmi_clk_np in
->   r8a78000_mdlc_probe()
-> --
->
-> commit 8f10b43c90068feddde62d11d56b7f918de1b8e1
-> Author: Geert Uytterhoeven <geert+renesas@glider.be>
->
-> pmdomain: renesas: r8a78000: Add SCMI remapping support
->
-> This commit extends the R-Car X5H Module Controller driver to remap
-> hardware power domain, module clock, and reset IDs to SCMI firmware
-> abstractions when SCMI is available.
->
->> diff --git a/drivers/pmdomain/renesas/r8a78000-mdlc.c b/drivers/pmdomain/renesas/r8a78000-mdlc.c
->> index 733bf68dab2ce..654c46f581478 100644
->> --- a/drivers/pmdomain/renesas/r8a78000-mdlc.c
->> +++ b/drivers/pmdomain/renesas/r8a78000-mdlc.c
-> [ ... ]
->> @@ -178,8 +280,165 @@ static int r8a78000_mdlc_attach_dev(struct generic_pm_domain *domain,
-> [ ... ]
->> +static void r8a78000_mdlc_put_rstcs(void *data)
->> +{
->> +	struct r8a78000_mdlc_priv *priv = data;
->> +
->> +	for (unsigned int i = priv->mod_map->size; i--; )
->> +		reset_control_put(priv->rstcs[i]);
->> +}
->> +
->> +static struct reset_control **r8a78000_mdlc_get_rstcs(
->> +					struct r8a78000_mdlc_priv *priv,
->> +					struct fwnode_handle *scmi_reset_fwnode)
->> +{
+[...]
 
->> +	ret = devm_add_action_or_reset(dev, r8a78000_mdlc_put_rstcs, priv);
->> +	if (ret)
->> +		return dev_err_ptr_probe(dev, ret,
->> +					 "Failed to add reset put action\n");
->> +
->> +	return rstcs;
->>  }
->
-> [Severity: Medium]
-> Can r8a78000_mdlc_put_rstcs() dereference a NULL priv->rstcs pointer if
-> devm_add_action_or_reset() fails?
->
-> r8a78000_mdlc_probe() only assigns priv->rstcs after
-> r8a78000_mdlc_get_rstcs() returns, so calling devm_add_action_or_reset()
-> before priv->rstcs is set causes the failure path to index priv->rstcs[i]
-> while priv->rstcs is still NULL and leak the reset controls in rstcs.
+> Because rq_i never enters __schedule(), rq_i->next_class is not restored to
+> rq_i->curr->sched_class and scx_settle_pick(rq_i) never runs, leaving the
+> IMMED task on rq_i->scx.local_dsq while the higher-class task continues
+> running and causing subsequent rq_is_open(rq_i, ...) checks to see
+> rq_i->next_class == &ext_sched_class.
 
-Yep. silly mistake, will fix in v7.
+This looks real, although narrow. With a higher class task current on
+rq_i, the core-wide pick only gets to do_pick_task_scx() on rq_i through
+the ext dl_server, so the IMMED task competes with deadline priority.
+Another sibling's task only wins max if it's a stop or deadline task, or
+a dl_server pick with an earlier deadline.
 
->> @@ -249,6 +517,47 @@ static int r8a78000_mdlc_probe(struct platform_device *pdev)
+It also predates this patch, since nothing reenqueued the task before
+either. Still, the patch says core-sched siblings are covered, and they
+aren't when the core pick for the sibling is its current task and it never
+goes through __schedule(). The stale next_class is a problem on its own
+too: rq_is_open() would accept a PREEMPT|IMMED insertion on rq_i while
+the RT task keeps running.
 
->> +	scmi_clk_np = scmi_find_proto(scmi, SCMI_PROTOCOL_CLOCK);
->> +	if (!scmi_clk_np) {
->> +		dev_dbg(dev, "Cannot find SCMI clock management protocol\n");
->> +		goto fallback;
->> +	}
->> +
->> +	scmi_reset_np = scmi_find_proto(scmi, SCMI_PROTOCOL_RESET);
->> +	if (!scmi_reset_np) {
->> +		dev_dbg(dev, "Cannot find SCMI reset management protocol\n");
->> +		goto fallback;
->> +	}
->> +
->> +	priv->scmi_clk_np = scmi_clk_np;
->> +	info = mdlc_data->fw_info;
->> +
->> +fallback:
-> [ ... ]
->> @@ -295,11 +622,14 @@ static int r8a78000_mdlc_probe(struct platform_device *pdev)
->>  		return dev_err_probe(dev, ret,
->>  				     "Failed to register reset controller\n");
->>  
->> +	/* Retained in priv->scmi_clk_np */
->> +	retain_and_null_ptr(scmi_clk_np);
->> +
->>  	return 0;
->>  }
->
-> [Severity: Medium]
-> Does this leak the scmi_clk_np device_node reference when SCMI_PROTOCOL_RESET
-> is missing?
->
-> If scmi_find_proto(scmi, SCMI_PROTOCOL_CLOCK) succeeds but
-> scmi_find_proto(scmi, SCMI_PROTOCOL_RESET) returns NULL, probe jumps to
-> fallback without setting priv->scmi_clk_np, and the unconditional
-> retain_and_null_ptr(scmi_clk_np) at the end of probe prevents the __free()
-> cleanup from releasing scmi_clk_np. Using no_free_ptr(scmi_clk_np) when
-> assigning priv->scmi_clk_np would avoid retaining it on the fallback path.
-
-That won't help, as it won't be released on later failures.
-It should only be retained when everything succeeds, and the pointer
-was actually transferred to priv->scmi_clk_np.  Will fix in v7.
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+One way to fix it is to have pick_next_task() restore rq_i->next_class
+from the core pick when it skips resched_curr() for rq_i because
+rq_i->curr == rq_i->core_pick, and run the same check as
+scx_settle_pick() there. I'll look into it for v2.
