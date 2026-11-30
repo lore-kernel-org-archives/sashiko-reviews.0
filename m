@@ -1,90 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079291;
-	b=H8YyXomLkYqHNyC/rzzJLgwYGiBPNa0a+khqfy4ZY40fbYOn/HUvRRUyWGZemWHbsTUt
-	 VmjeW/WPCXPLr0MTW6/BRMpFq2W2IHx8Vls0mdiUxJCgfeO0r92LIawnVf8UIlkvtZFWi
-	 3+c8777zu1iM84u7+A6LRUYvQdDJRm3TSzoiMy/xohrRfSpZCBoWWQ7+4FzEsqYg0k9jf
-	 e0BJc23dRbsvbcTH8QGPXB+l7uN9P+UjepJy8wuTmIUNyVdiSpqdb3Xxfi3vdh035JX84
-	 /+AoqpuUYbUHD+Jz/p1/yR6Tk5HI7aOiCaVSO2QqVVtFVw0hjRJSIZk7fpipgmqgMwQ==
+	t=1796079675;
+	b=rcGzSkIzFs8W3n8kmL5bHaiiPcMW7nfN+W/fDxeoNUk+jq5FwbUGu5P4R61I7evkL9tl
+	 bwfVMiA7nCyg8/7aTeFN6oJJpyYh1JYbWjieC7BuHwASDp8cgvGKZqPvwU2GUf9HyKBno
+	 Y20CWpN8vZgnC1NZUNx/aacZQD/ifmiU4Zwd0gX1Sd4phUoQjSwRZQW38c+NPheVSb3QO
+	 Byu0cAk4GwE/OmpbZ3+rqaJDnwhOwqhhjFZy/mbSXbnvFMdklS2Vp6qF4yZuqFoUG4cxm
+	 lLeYXqQ6dH+XfJjm2B+sYEkRuh5xSJ683i175C0Z5FK8WQ55Mmwu+uSwmP5f13PCu/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079291;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
-	 X-TM-AS-GCONF:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=/BuFklTz2KxJWSOc9Q9aPDX5FT52cvDU40EfIl4bmIM=;
-	b=2UWVo4t4YCm7PGrk3zvJMC9C1o9M57fMKoLbvp/+JMhKQ9TZFygMVTh5D1ugqNb6c5r9
-	 xfKO5em+RiV2eZg3EJ9Vtr0T91DcEOf/JKSwk0F+dC94W4Gu55Q3tt08abfx4hI2iH2Bm
-	 DZRr4tKwU/wogee7EPEtY5ZYnPzEflxEmllvkNnRTmnd8phRaay9e1w3DVEQ8qehsSKnt
-	 u6UPidPD9npL8LgTq96VbzG78sTYsOjO/28tM99cLAehKfBpzAJpLoe5KXbHd+fdKDcyX
-	 S6ac83qh/5c9lKJrD3HfqjTrNZu0bt7zftkB/leuguK7dNyBAtA/t7zkiLVqmcMwwyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079675;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=AAR5hK6B5EIB15UuDh4hYc03sUAYwY+SjJaw7VHN/Uc=;
+	b=qHTePolTszEOCsWMIIhtZIzyYpWyEgTgZARZJDHG8keF/GVLjWqzARh1UW6G/7B9qSh4
+	 G41PlM5XCSICRRsDmrNXxRFVE7/fpMFeKJIX1spR4HHq88pcBnZCBP7BUpcCbT4aUYoF8
+	 xst9v8j+p8wIYUNLhsu7aV6nsbNiBTHy52G64wi0L7EJms2u0BWPHzm/eTtdt2iHAKD7U
+	 q3vXodkiour5jCSFg8MVEAQZtfgHUC8mkwS3/+xuDTnNXsfsOYsONdoGyhx2HaL86HRZP
+	 HHymBaMXW8W+MlK7fPkyE1nu/b5R18cA65++0y1unS9NaUUetVn6gR8wka21nVxtq9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tWM3LHGE;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=VmTsJg1Q;
+	arc=none smtp.remote-ip=74.125.82.226
+Received: from mail-dy1-f226.google.com (mail-dy1-f226.google.com [74.125.82.226])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D0E606A31A;
-	Mon, 30 Nov 2026 22:54:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49D0E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E687606A31A
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 23:01:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E687606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tWM3LHGE
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUI4gO63837197;
-	Mon, 30 Nov 2026 22:54:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=/BuFklTz2KxJWSOc9Q9aPDX5FT52cv
-	DU40EfIl4bmIM=; b=tWM3LHGEfNISgbpaPXTnR1hVMeelzkdETdkq8CW1wZFPh4
-	yvrFtbt60nbIOddyjy5DevsQWW6q2zRH4ZC2D14VxZeXFi4z7JvzakmIsUptS3Fp
-	d9E8n//mCAuvDtEJIVnUOacXh/LTBWC5F21YFEz5BbTp31c1yyXZsQ/TgKpOJm8c
-	DRgySAU+sjkehKsnE4uDyy6dRyeJlIU7YxNQ/o3Frwc5xalma0dyPqFN6/Fwz89Y
-	eTdkFQ6Xkljt5JTKRaW9brLOM4RPN1ETXSiymSM6cAiRImCB9yi+uii64AWxxZEy
-	vf650ekqzzAQfpDyTtbfM0YucXzevG6cII7nPI6A==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp5t60f-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 22:54:50 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUMNQZI3826185;
-	Mon, 30 Nov 2026 22:54:49 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvew3t-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 22:54:49 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUMsmoI31195652
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 22:54:48 GMT
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 572355805D;
-	Mon, 30 Nov 2026 22:54:48 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 343F458056;
-	Mon, 30 Nov 2026 22:54:48 +0000 (GMT)
-Received: from e (unknown [9.61.86.58])
-	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon, 30 Nov 2026 22:54:48 +0000 (GMT)
-From: Dave Marquardt <davemarq@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-scsi@vger.kernel.org
-Subject: Re: [PATCH v20 03/13] scsi: ibmvfc: fix potential NULL pointer
- dereference on failed queue allocation
-In-Reply-To: <sashiko-outbox-241974@kernel.org>
-References: <20261130-ibmvfc-fpin-support-v20-0-50beb6e4b62a@linux.ibm.com>
-	<20261130-ibmvfc-fpin-support-v20-3-50beb6e4b62a@linux.ibm.com>
-	<sashiko-outbox-241974@kernel.org>
-Date: Mon, 30 Nov 2026 16:54:47 -0600
-Message-ID: <87ld6a9bgo.fsf@linux.ibm.com>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=VmTsJg1Q
+Received: by mail-dy1-f226.google.com with SMTP id 5a478bee46e88-3866a784546so15618593eec.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 15:01:14 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796079674; x=1796684474;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=AAR5hK6B5EIB15UuDh4hYc03sUAYwY+SjJaw7VHN/Uc=;
+        b=hCzdeZJMTSRskj8wh1DxMcp2GNRlm7HVQzadhavOPBaBcKrLh85SgHeFXaSxJ6KTEn
+         JbnEmdQ8mrBMOJIGf9TNQLsGq+BoN3JN9EX5MLdC3aoFeKoGYksYNVDYaNsa8uCsMeIJ
+         rLjBvNrao+QZuf2pSWS3j1+QfUE0Xt9EAjeCBsn0vFGKY4CtYJSZS3tFS0DRZIrrA4IZ
+         XwQbqkK3uOB9XI3E/fqlhVVqke9BfMUVJHbZ5Wt7cm635OFGA0W5Qq1ARz6RAUxvToGB
+         w4m5LYHsenUSkRyWux2BosXCpLrvG/H1gLZRPRxIU5FFrju0lTLQ0HQbNBJ8CCm+R5qa
+         b4Pw==
+X-Gm-Message-State: APuU4Z81npYdgtlJbu5TjIxozXmUvESkDqf3Zjbdb+arowpq0cHVRM2k
+	eloxVtmmnk3m7DvvrbvekBHsib7zLfxF3xi9LnmUUWZsDVVYbJ1vpiONpzGrmiaR2uJlH04khjx
+	DvFT/F2uMyqUPF+CDqpUXavfsHGhWCp9Eyhn07g5mzAIze9F3yJy8LQGcdudWOBY2+bX95GimqK
+	EqW5DrVsQ1GvHMrbsJeZYIbfGLrPbY4gut8vRItQn/ajPmKwikdGOIFkjXzKSTJgguMyI2FZ5lL
+	E4DytYK5mpEZ0e1KRdCTt5PtxT3
+X-Gm-Gg: AZFdTZdpmW7yBO9CKdeF/l126xyYQILtg05N8tHgcn2o7A/Tad/2I+ZwSb/vD8DOtIw
+	tu3Ou3i1z2y2C7FUhtLsOqGs94NVGxTCPzyCuqoadKlrD3jupOzyfu004whzVpHzcWoKhfuNgrA
+	Q7tKeRg2rBA8cp1yqmr6tUkn2T34pCNwpAcpwNpKS4lH9CZQWGspSeFYCCamtXQnn+wDANtqEH8
+	0n63nNpQCDrU6wevZ616FtcijjjeIYht0qlrfRZc2dSyaqD9A0OVm4YBiW4DNvG1EDBOXmn+OEn
+	sS2LAfxqIJzy5WSRh7lYC6sOqB4jjsGiHeQtqRLDP8eQp+cjwcN9MZLp/soYASoXmutKQhLN3DD
+	zpljDzJtcEo+HgUudOHu0jTkufkiejECzaTAtOIuk4kOuoLwQGygIe6c9b5Ndn9CoUIwPgZMLML
+	2kuKGxscKNW4W3W0D9KcHfMoOiL77w+utms8nfl4aE0Mw=
+X-Received: by 2002:a05:7301:787:b0:386:c6f9:b56d with SMTP id 5a478bee46e88-386c6f9b68cmr19354600eec.16.1796079673677;
+        Mon, 30 Nov 2026 15:01:13 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-100.dlp.protect.broadcom.com. [144.49.247.100])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-3856466a037sm5658587eec.1.2026.11.30.15.01.12
+        for <sashiko-reviews@lists.linux.dev>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 30 Nov 2026 15:01:13 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5ece5510b79so7197047e0c.1
+        for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 15:01:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796079672; x=1796684472; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AAR5hK6B5EIB15UuDh4hYc03sUAYwY+SjJaw7VHN/Uc=;
+        b=VmTsJg1QHudyqK87PyyWTkN3wxzGdoJriP2LYjlYs5DsF3u3Dr59CKUo2c6BoztRyu
+         Yq8Cd1O61KSaaPc5VhbmyWu9B//MMKsMT/CkJxtqVpoW0uX6WdHJawDi/nKjCqSxixGi
+         PNOGmm2NvW5MXiGTxyHp9wRQsWENZnD69p4gY=
+X-Received: by 2002:a05:6122:e1aa:b0:5ea:e052:2ef0 with SMTP id 71dfb90a1353d-5ee8af38c92mr22582178e0c.9.1796079671739;
+        Mon, 30 Nov 2026 15:01:11 -0800 (PST)
+X-Received: by 2002:a05:6122:e1aa:b0:5ea:e052:2ef0 with SMTP id 71dfb90a1353d-5ee8af38c92mr22582048e0c.9.1796079670793;
+        Mon, 30 Nov 2026 15:01:10 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134796288sm304600666d6.6.2026.11.30.15.01.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 15:01:09 -0800 (PST)
+Message-ID: <d3cdec66-1275-4cac-b494-20186de100cf@broadcom.com>
+Date: Mon, 30 Nov 2026 15:01:07 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -94,100 +103,159 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: I-mF8pgVEtBKuU1T9kdq3jcSXCicKj9P
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX/zBF/rkBK7gh
- 5Xdir3mZxD81LycWmmo6ZELXbSfN0qbsyl/vVQsO+ixjISEbQE/TEatFYvXJrjZ96zB4SSs4Yqc
- nEoJlFQss/KOzfjSREQnX00xfWw0chw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX7I5NRSU9AaZ0
- OXqcdpjrHvU82xNJuGcrwnotbG7BQROAZh8YKb89nkTivcA5Lh3PYpsQva9KOab67d1GinA24r9
- UtwuUKm9OvC6Vx0dvWbx071r6K6EwHfxcsAkC5V40XQD4+GDTOL1uetYy40aNOOzqGKyBcb+7LS
- MPNnww8fZQvgo5uN9xYRHgdHdkpIvqeTdiWMyc335Yedw8GEQJb0fuqSNEbCeTYdtD8XPblTYDq
- ITSF8U4Fa8oMHjGARxSXlmQOrWa/jCqHuupHnfHPZAcHuL3Rp8c2UfQMc5Mb9hiUx91Sdw104YK
- KrZhER/+5qwCfnv+l5pQe7SVp1QXHEc7pbkpA2Z7CuwT9Y0YthiDK9YDWt7rJ54p9VbEHMkqrhN
- ygv6jRInOo3H66vKZ/R+D0I7w+Ro4BrPaGo6WBdaqfERyZ3NOAN4fwKNCJSjOd21BjgAOSNJMJP
- YaHuZbKb6hVhz+FicVw==
-X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0dfeba cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=f3WuMqOMEYtoiA1X3J4A:9
-X-Proofpoint-ORIG-GUID: I-mF8pgVEtBKuU1T9kdq3jcSXCicKj9P
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300091
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mtd: nand: spi: fmsh: add FM25S01 support
+To: sashiko-reviews@lists.linux.dev, linux-mtd@lists.infradead.org
+Cc: bcm-kernel-feedback-list@broadcom.com,
+ David Regan <david.regan@broadcom.com>,
+ Miquel Raynal <miquel.raynal@bootlin.com>,
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>,
+ Aleksandr Mineev <sanderrrs@gmail.com>, Ziyang Huang <hzyitc@outlook.com>
+References: <20261130224944.1690846-1-florian.fainelli@broadcom.com>
+ <sashiko-outbox-242151@kernel.org>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <sashiko-outbox-242151@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-sashiko-bot@kernel.org writes:
-
+On 11/30/26 14:56, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] scsi: ibmvfc: missing Fixes trailer on channel deregistration
->   fix
+> - [Low] mtd: spinand: fmsh: fm25s01_ooblayout duplicates
+>    fm25g01b_ooblayout
 > --
->
-> commit 6a6a081a8ea79753e2cb80ab983eaa4a2d12332a
-> Author: Tyrel Datwyler <tyreld@linux.ibm.com>
->
->> scsi: ibmvfc: fix potential NULL pointer dereference on failed queue allocation
->>
->> Guard ibmvfc_deregister_channel() against calling H_FREE_SUB_CRQ on a
->> queue that was never registered and against memsetting a buffer that was
->> never allocated.
->>
->> Add an scrq->cookie guard around the H_FREE_SUB_CRQ hypercall so it is
->> only issued when the cookie is non-zero; clear scrq->cookie to zero on
->> success to prevent double-free if the function is called again during
->> reset or teardown. Add scrq->cookie = 0 in the ibmvfc_register_channel()
->> irq_failed: cleanup path for the same reason. Guard the memset() of the
->> queue message buffer behind a check of scrq->msgs.handle to prevent a
->> NULL dereference when the function is called on a queue that was never
->> allocated, such as async_sub_crq when multi-queue is disabled or
->> initialization failed before ibmvfc_alloc_queue() was reached. Update the
->> error message to include channels->protocol so failures can be
->> distinguished across SCSI, NVMe, and async sub-CRQ channels.
->>
->> Expose ibmvfc_deregister_channel() via VISIBLE_IF_KUNIT and
->> EXPORT_SYMBOL_IF_KUNIT and add a kernel-doc header to support KUnit
->> testing.
->>
->> Add ibmvfc_get_first_vhost() to retrieve the first registered ibmvfc
->> adapter with a reference held; expose it via VISIBLE_IF_KUNIT and
->> EXPORT_SYMBOL_IF_KUNIT for use by KUnit tests.
->>
->> Add SCSI_IBMVFC_KUNIT_TEST Kconfig entry and Makefile line, and create
->> ibmvfc_kunit.c with an ibmvfc-channel-test suite containing
->> ibmvfc_deregister_channel_guard_test(). The test verifies that calling
->> ibmvfc_deregister_channel() on a queue with cookie == 0 and
->> msgs.handle == NULL issues no hypercall, performs no memset, and leaves
->> the queue state unchanged.
->>
->> Signed-off-by: Dave Marquardt <davemarq@linux.ibm.com>
->> Signed-off-by: Tyrel Datwyler <tyreld@linux.ibm.com>
->
+> 
+> commit 01eac4352ba75888872f9ede79d4df0245a7723e
+> Author: David Regan <david.regan@broadcom.com>
+> 
+> mtd: nand: spi: fmsh: add FM25S01 support
+> 
+> This commit adds SPI NAND support for the FudanMicro FM25S01 flash chip,
+> including its OOB layout callbacks and device table entry.
+> 
+>> diff --git a/drivers/mtd/nand/spi/fmsh.c b/drivers/mtd/nand/spi/fmsh.c
+>> index 6352e9c9e502f..2bf73e6dfb7a6 100644
+>> --- a/drivers/mtd/nand/spi/fmsh.c
+>> +++ b/drivers/mtd/nand/spi/fmsh.c
+>> @@ -112,6 +112,31 @@ static int fm25g01b_ecc_get_status(struct spinand_device *spinand,
+>>   	return -EINVAL;
+>>   }
+>>   
+>> +static int fm25s01_ooblayout_ecc(struct mtd_info *mtd, int section,
+>> +				 struct mtd_oob_region *region)
+>> +{
+>> +	if (section)
+>> +		return -ERANGE;
+>> +
+>> +	region->offset = 64;
+>> +	region->length = 64;
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static int fm25s01_ooblayout_free(struct mtd_info *mtd, int section,
+>> +				  struct mtd_oob_region *region)
+>> +{
+>> +	if (section)
+>> +		return -ERANGE;
+>> +
+>> +	/* reserve 2 bytes for the BBM */
+>> +	region->offset = 2;
+>> +	region->length = 62;
+>> +
+>> +	return 0;
+>> +}
+>> +
+>>   static int fm25s01a_ooblayout_ecc(struct mtd_info *mtd, int section,
+>>   				  struct mtd_oob_region *region)
+>>   {
+>> @@ -185,6 +210,11 @@ static const struct mtd_ooblayout_ops fm25g01b_ooblayout = {
+>>   	.free = fm25g01b_ooblayout_free,
+>>   };
+>>   
+>> +static const struct mtd_ooblayout_ops fm25s01_ooblayout = {
+>> +	.ecc = fm25s01_ooblayout_ecc,
+>> +	.free = fm25s01_ooblayout_free,
+>> +};
+>> +
+>>   static const struct mtd_ooblayout_ops fm25s01a_ooblayout = {
+>>   	.ecc = fm25s01a_ooblayout_ecc,
+>>   	.free = fm25s01a_ooblayout_free,
+>> @@ -216,6 +246,15 @@ static const struct spinand_info fmsh_spinand_table[] = {
+>>   		     SPINAND_HAS_QE_BIT,
+>>   		     SPINAND_ECCINFO(&fm25g01b_ooblayout,
+>>   				     fm25g01b_ecc_get_status)),
+>> +	SPINAND_INFO("FM25S01",
+>> +		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0xa1),
+>> +		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
+>> +		     NAND_ECCREQ(1, 512),
+>> +		     SPINAND_INFO_OP_VARIANTS(&read_cache_variants,
+>> +					      &write_cache_variants,
+>> +					      &update_cache_variants),
+>> +		     0,
+>> +		     SPINAND_ECCINFO(&fm25s01_ooblayout, NULL)),
+>>   	SPINAND_INFO("FM25S01A",
+>>   		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0xE4),
+>>   		     NAND_MEMORG(1, 2048, 64, 64, 1024, 20, 1, 1, 1),
+> 
 > [Severity: Low]
-> This fixes the unguarded H_FREE_SUB_CRQ hypercall and queue buffer
-> memset() in ibmvfc_deregister_channel().  Should the commit message
-> include Fixes tags for the commits that introduced them:
->
->   Fixes: 3034ebe26389 ("scsi: ibmvfc: Add alloc/dealloc routines for SCSI Sub-CRQ Channels")
->   Fixes: 72ea7fe0db73 ("scsi: ibmvfc: Allocate/free queue resource only during probe/remove")
+> Can FM25S01 reuse fm25g01b_ooblayout instead of defining
+> fm25s01_ooblayout_ecc(), fm25s01_ooblayout_free(), and fm25s01_ooblayout?
+> fm25g01b_ooblayout_ecc() and fm25g01b_ooblayout_free() in this file
+> already implement the same 64/64 OOB split with 2 bytes reserved for the
+> BBM, and FM25G02B already shares fm25g01b_ooblayout.
+> 
+> Also, the commit message describes FM25S01 as a lower-density sibling of
+> FM25S01A with the same memory geometry, whereas both parts have the same
+> 1 Gbit (128 MiB) main array capacity and FM25S01 has a larger 128-byte OOB
+> size per page in NAND_MEMORG than FM25S01A's 64 bytes.
+> 
 
-Thanks. I traced both. The unguarded H_FREE_SUB_CRQ was written in
-3034ebe26389, but there allocation and registration were coupled, so
-only registered queues were deregistered. It became reachable with
-cookie == 0, and as a double free of already-deregistered queues, once
-72ea7fe0db73 split allocation from registration: a registration failure
-leaves allocated-but-unregistered queues that teardown then
-deregisters. I'll add Fixes: 72ea7fe0db73 for v21. The unguarded memset
-was also added by 72ea7fe0db73 , but I couldn't find a path in the base
-where msgs.crq is NULL there, so the msgs.handle check is hardening for
-the async channel set added later in this series.
+Both points are valid and will be addressed in the next revision:
 
--Dave
+- FM25S01 now uses fm25g01b_ooblayout directly. The 64/64 OOB split with 
+2 bytes reserved for the BBM is identical, so the new 
+fm25s01_ooblayout_ecc(), fm25s01_ooblayout_free() and fm25s01_ooblayout 
+definitions are dropped.
+
+- The commit message no longer describes FM25S01 as a "lower-density" 
+sibling with the "same memory geometry". It now says the array 
+organization (1 Gbit), cache variants and ECC requirement match 
+FM25S01A, that the OOB is 128 bytes per page instead of 64, and that the 
+ECC layout is the same as FM25G01B.
+-- 
+Florian
