@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051560;
-	b=avRE8bPROzspBVfGVf7+oDOizeUWIFf5mnH3QMrKQYDp8Y8P9NT6FEq7Cx8E0rhV+74G
-	 yx6TD+TpwIO84kZI0xRzN26QF1I8W096PPbZNBym0KrE5booW2uM1QniQ/yeRIWItElMP
-	 /GjBVKRovAzbi3w7tuz8PMYW1Qy35F+tcWaiQTlrhuZI4g/b1ERyrro4Ed/1xe4Iv53sI
-	 TfYLW8dkQ0bZCeytMuzjQA11SSugA5kGnKcrqhjCYpn4qnk1oUH9rqXNGQoL6qvXezRIC
-	 0rudnZPOJ0w9a0J7GkRUbfoAyxu0VH3H6852jjtZgcOxGOEOe5Dc7bVxAgSX8xyA2Vw==
+	t=1796052691;
+	b=YVHNe5m9P17zB9YCnuST+HyVs7Uzbyej1TTpyKszHlvBc19GtBx59GcKk8s4MoXDWQY6
+	 dE51ryTVcnfmi6Ub9c1AEMpMuUNzjA6A3pBGn9ckPthZTjawiqXexKkyTdXy3ux8WOWkn
+	 rylcbaOM1YSxydO2eRPQhV2GmdqGy2w3YGpRaBJ71awdlI5k8+yqRrutVuYWYYRzSXHMy
+	 sbH0iSCrlsQLqDjCixOb400yA/WZa8BQ9lX+Fh2EPnKJDZTJasupn1v5chh7Fxz3OH91T
+	 dF41UN3yrNcgm10QAqLRBnd2Hrz8dHXj0i9yl2+ErzxI8QJ/EtkBGj1JOVw2l+B4TVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051560;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=+V8reW+OEuWcMqeaeRPxdfch6bBVF7C4P2UEcL+gUuA=;
-	b=roEACHfigI4JRv4AxM+54w2fYi62kpxc/Txll/EgqcHyqmvxFZA7Qjb5Tic7yysaCpWy
-	 TDHZigmItR9Uk5PuF67aDtamFLraFgPVVa943KoOledbhVJcGmHd4s6TCij8+DWA23Y7p
-	 PlMOSPFQds/gJiPBjRK0gkRzGphLlqqjs6Q2DYCSFj520KnnRH9zeqLJuIZQWERdDIWtA
-	 o5VeTXUOTafu5VZmFXzkZcYPJSBAnZbhM4G2bHyMmLzie30vgnvsd6TkW3spC+gewECn4
-	 IzvYHE+xiIgmG99s0x7eiq8Ivt3kAPEZZuR+d3NLBW1fYv3sdgYtaXIjl2COprQNtUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052691;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wz9lOtFC8dKwhFObUGqQrGXXzKXNF7cq9KS3o2rO6MI=;
+	b=Ljt3cAkbwm+XxEC3jKso71aChOvjTpol+TeoUP2IK7F8leQ+KMzB+OzBh6ddUqIlWaZD
+	 0/hyIKbYZU25/rbEwxk8uMb88ZeDemDuPuD4uCbjYwB3OS2yLwFK/R21WjEC7vZXgEV6S
+	 zYX1gpJ89vzmwyJDQ3fEh17KKutbiLeh9Vzdi49Rbqdhvzl4xQIqnxfI5JwxoXxn4qL0L
+	 j12COD6BvFRj876B6YG8jpoZIYsWf+RJ7177rrvJoki6jLT8Z03T46JQNd2XEHfypZ1QF
+	 Ui2DsUIZn3mgCcHnRAotTK1iweNjE4vk+Nmo6TofOR5CP3U8fuku3aaN4Lh26DeqL/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LkrZmWor;
-	arc=none smtp.remote-ip=95.215.58.135
-Received: from mta1.migadu.com (out-135.mta1.migadu.com [95.215.58.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3O28DJm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 790CC606A325
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 15:12:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 790CC606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64641606A325
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 15:31:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LkrZmWor
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=QGDumdZUQrKXiqatCJni0owYAx7N1Y0Gh5y19E2vxTA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796051557; v=1; x=1796656357;
- b=LkrZmWorKhhMfaI5JG5nqpf7reeMlQ8EWb8wHajrfRgVFuOs0gOyjLRRjKgOopb7ffq5ZsWD
- bxiWaWD3jPmUrhKmVUAiNY6f4gOXpFzQZCcCS/5xoZtgl3wAqOwTM9JSnLesn2ETnfNVgiUZXGN
- n6TakOhCXhfPpy9CMr4XwB1I=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id b9dadb7eaf33b6fb;
-	Mon, 30 Nov 2026 15:12:37 +0000
-X-Mizu-Trace-ID: b9dadb7eaf33b6fb
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c35549daeaso6689e87.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 07:12:33 -0800 (PST)
-X-Gm-Message-State: APuU4Z+ZKglOsUUI98Xzdn73nTWNgmNPi0ZVi1aU+1YXzvH1zwFi73LE
-	ZXkN5mVN/BEI0B3mMHPiG7+7xDpdNpAXFlqnZhRu+ai8xWhwOPvUtPvTXadQEtmLSNREJr/ESsd
-	YuJFowPDdlORBHXhdsu/eoLXe5wgpLKjUoYKMpi4L
-X-Received: by 2002:a05:6512:3502:b0:5c1:488e:a067 with SMTP id
- 2adb3069b0e04-5c200ba538amr913409e87.16.1796051552216; Mon, 30 Nov 2026
- 07:12:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C3O28DJm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 337EB1F0089A;
+	Mon, 30 Nov 2026 15:31:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796052690;
+	bh=wz9lOtFC8dKwhFObUGqQrGXXzKXNF7cq9KS3o2rO6MI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=C3O28DJmHBZbtE/pWbL85N6IhP6FV+U0ep11R1kDYf/5isr7yT78gFF5LA1mGkUGB
+	 SAPCg7aYtw/NjCMn5H9QiA7g3xf8+l8+AaGQESh3Rv7DL5uvGEWh6TKwG/nEktW4O3
+	 PZaJ9ioMSNLQ8VtxDjJ35/zBAWHo/JaxsApWCn6HU0QA8gSOGGSIM/5tyugKIdGUfM
+	 CeVia7rZpU/UjqV4iklEk/mWPAYWrDCLccceCLkD3e2Un5QG8hjbeSseOEvJOXzg4C
+	 B1bldm2EsFFMSS9QdZyXOW/FpGaZGfTH1AnJxD77WqAV7xZgY8dyR2hgpxY1gkcaDg
+	 cA40xuwLF3W8Q==
+Date: Mon, 30 Nov 2026 15:31:28 +0000
+From: Harry Yoo <harry@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	"David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH 4/4] mm/slab: clear stale layout values in
+ calculate_sizes()
+Message-ID: <aw2VqU98l6TQoQIC@thinkstation>
+References: <20261127-slab-ai-fixes-v1-0-cf13b6be6692@kernel.org>
+ <20261127-slab-ai-fixes-v1-4-cf13b6be6692@kernel.org>
+ <sashiko-outbox-238287@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -65,31 +61,73 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130144438.3176276-1-fuad.tabba@linux.dev>
- <20261130144438.3176276-3-fuad.tabba@linux.dev> <sashiko-outbox-241445@kernel.org>
-In-Reply-To: <sashiko-outbox-241445@kernel.org>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Mon, 30 Nov 2026 15:11:56 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTxh1bvJn+GVcDOMCUwFdqG8KA3et8LnD78tTM9ACKc70w@mail.gmail.com>
-X-Gm-Features: Aa3M54qQ88NKoF8fTSQSuyqVmFhGFOFtBLltDFBp7gmoHoVfguwOe-3ASo6V_vY
-Message-ID: <CA+EHjTxh1bvJn+GVcDOMCUwFdqG8KA3et8LnD78tTM9ACKc70w@mail.gmail.com>
-Subject: Re: [PATCH 2/3] KVM: arm64: Reject KVM_RUN on a vCPU that's no longer initialized
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>, 
-	Marc Zyngier <maz@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-238287@kernel.org>
 
-On Mon, 30 Nov 2026 at 14:55, <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found no new issues
-> in this patch, but noticed 1 related pre-existing issue it does not
-> introduce:
-> - [High] KVM: arm64: stolen time underflow in kvm_update_stolen_time()
->   [1]
+On Fri, Nov 27, 2026 at 09:16:00PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mm/slab: late SLAB_NO_MERGE in do_kmem_cache_create() skips
+>   obj_ext in object
+> --
+> 
+> commit e36d70bf4b2fe1e8cc089823e91c1a5b0b9817ea
+> Author: Chris Mason <mason@kernel.org>
+> 
+> mm/slab: clear stale layout values in calculate_sizes()
+> 
+> This commit resets SLAB_OBJ_EXT_IN_OBJ and s->red_left_pad in
+> do_kmem_cache_create() before recalculating cache sizes when debug metadata
+> flags are dropped due to an increased minimum slab order.
+> 
+> > diff --git a/mm/slub.c b/mm/slub.c
+> > index 9bb031f9a41fd..003023b6f8dc6 100644
+> > --- a/mm/slub.c
+> > +++ b/mm/slub.c
+> > @@ -8860,8 +8860,16 @@ int do_kmem_cache_create(struct kmem_cache *s, const char *name,
+> >  		 * order increased.
+> >  		 */
+> >  		if (get_order(s->size) > get_order(s->object_size)) {
+> > +
+> >  			s->flags &= ~DEBUG_METADATA_FLAGS;
+> > +			/*
+> > +			 * Reset fields that the previous run may have set and
+> > +			 * now might be different.
+> > +			 */
+> > +			s->flags &= ~SLAB_OBJ_EXT_IN_OBJ;
+> >  			s->offset = 0;
+> > +			s->red_left_pad = 0;
+> > +
+> >  			if (!calculate_sizes(args, s))
+> >  				goto out;
+> >  			/* Created as unmergeable, so it has to stay so */
+> 
+> [Severity: Low]
+> Should SLAB_NO_MERGE be set on s->flags before the second calculate_sizes()
+> call rather than after it?
+> 
+> calculate_sizes() only sets SLAB_OBJ_EXT_IN_OBJ when the cache is
+> unmergeable:
+> 
+> mm/slub.c:calculate_sizes() {
+>     ...
+> 	if (slab_args_unmergeable(args, s->flags) &&
+> 			(aligned_size - size >= cache_obj_ext_size(s)))
+> 		s->flags |= SLAB_OBJ_EXT_IN_OBJ;
+>     ...
+> }
+> 
+> For a cache that was only unmergeable because of DEBUG_METADATA_FLAGS,
+> clearing DEBUG_METADATA_FLAGS and SLAB_OBJ_EXT_IN_OBJ before setting
+> SLAB_NO_MERGE makes slab_args_unmergeable(args, s->flags) return false
+> during the second calculate_sizes() call.  Even when the non-debug object
+> layout still has enough alignment padding, SLAB_OBJ_EXT_IN_OBJ is not
+> re-enabled and slab allocations fall back to separate slabobj_ext arrays.
 
-Known issue, Dongli Zhang's series fixes it [1].
+True but I don't really care TBH :)
+It's fine either way (to me).
 
+-- 
 Cheers,
-/fuad
-
-[1] https://lore.kernel.org/all/20260904175550.430266-1-dongli.zhang@oracle.com/
+Harry / Hyeonggon
