@@ -1,96 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796034709;
-	b=HrnK9t8pg/PBj73iH5tPOmwIKGj/J7sXcl2atKHUApfXa+P2VswlOpzxEF/NVR+ILFCS
-	 b+FqZWyc5bBtha7123UAwBS8GaxE1r6pu9YuTRS9IugDqw6wREn/JvyE8+GOSs4o3FQla
-	 l+l49NUoiqFes18DnFURCAJ3qRkxrnW/7aJQ5mf8sUQUrcKw5oaDDgfCW/mKVgsJ7icFh
-	 L8RUEv3Bq2KcvltXA9n3ja3BDFsSJIO47tCuD4BNjfZd1b92KyJNORPOpAtstB8zJxEQ0
-	 sxL7XcsXfcET2SQDC1pgUP6yNTtgXxrhadioJbNWWXo8Opol28U4Baj9CQ8PBaoci8A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034709;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796035221;
+	b=qT8AtgWD5tuLAnVzOun+fH+Db3M2To5G2XHFhaqal7UnvHYeBgkvWmfzYhUq1D4FK4mY
+	 zikan1qmsms39z7IE4zBb5N+iMoE9U0j2zvGov6dIMarfdhTDlQ2nCwpygZZc22lQVRri
+	 FGN6TolC4NM1DinDuoxVsl8pFlXSan86QEF65gLZk9ile5PDbQs3RzNGjZNHlleswWq5n
+	 FI52SQEEL3ktA/Hs7Lx5BWKFxWebqwBh8GSYiwLzAY9WiDNgK8IAaQEGnwsH4sKrU4f5O
+	 4Ed0ZPGRty6zVPAo0xLCJMljxKbsiyDcWw+PbollNPQ2ntBDKVkUcxvwFXAR+729tIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035221;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=b+qKZCRz9UpNg0RjJVmXvKzXjGo6KAppN+gfjA0Cmzw=;
-	b=WuqNLxhk1H3mCR4qd9TCDo9hDPZl/V9BQ0OYxL2tQq6HPInYS4wnAaxap4XCRXtN3ikx
-	 cQImNnNE235JnlG6MgdT8LyneeBHoeQP8lr09iG/hf1s2Ikr2wKrTbmebCA5tydqftpD2
-	 JWR1AF3Icm9Ipz+se7elYLwHRYavOK4qY4tD6shRF3/5rbcJ4Rr9Wt08fZYf9YQXne0bE
-	 8sYBvVFwaUnWycAxYz+f9MlO+Rp0veXQkgrFyhGrJuh1NT2oX+2Stzb5LNVjKq6+0cIWU
-	 89NwV5naXkck18ZTiS5/r8wLqG6L229YfzTGN6PPH+9kUGgS3TUlnPnlGMsj4pqg81g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IG3d2+7z;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=RwYRMTPpQhyZZQbfELAW9t1Fcr6qvT9wdurdfr8X+gA=;
+	b=sZchc+VDsi3RpXNJzDikZpa9xxKAZyxlvWhyoFhzjhGncVtPkGol8hv/zBW4eg5rktXw
+	 6BIaTiYbvb+JGaeKpc23Ic+y2DG/IScQGyQFinrF+1hW+cKJ0xfusSvc2syLZXPkwqzRy
+	 y6FAfnYduSnpcnA87O0v9qaw1Uuasp3D+4do9+orX2afgQBSUKWrJ9PVUXKf3Wfp9kisN
+	 9YNQy4ppx81BgoXM531FNmicfj+Dh2guhZl92uv+N6TjND6ztqEiJhngB6CPtgS0gr3wY
+	 IzouTU+SVD0pP4fCeyxFmmI9d5+DZXdXP+vETfLRqOgnRxL4jQXYEK4A/RkPeC4EZ5w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=dpz1PJcW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB939606A320
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 10:31:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB939606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB86C606A31C
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 10:40:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB86C606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IG3d2+7z
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso127041045e9.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 02:31:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=dpz1PJcW
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so1824053766b.2
+        for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 02:40:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796035219; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gZ89thGhEi+g/D7o70QPX2DiVf4goYC1f2aNm8cvDMk4EtFGjtUVZyWFCY+I2uESv0
+         yjHgLBvnFUtDljROdretQ+p+GYuf/5qW2qg0ibl1V4aXPGJGotmnSkk7563mHaul170j
+         pB2ZUzAltYSQWK+ENT1pm+0d+QX93M4XCsZ0R605AdVBcqJxPkmExMCqtKGH6i/kNAhP
+         lTONfy6oDO+eI9sjwk1/IfQMeIhny4ZKwbgrNWhKJcPikta/TjL1Y5ZvF5yLdpPWifWh
+         YRQ96T7UbQnZWEzsWlBU0dVj790v3PlAvVuZnqqsQOXLUE5KMvrqs8aMrCUa9O1h2byF
+         Ss0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=RwYRMTPpQhyZZQbfELAW9t1Fcr6qvT9wdurdfr8X+gA=;
+        fh=8s/m3WFbgYWSrFq8O6qnuwJh8MouRhxqinKYkPkfiw0=;
+        b=ZoVVkVLW3iXJZPSxc+cEQxZ52yFMFVKNBliiuCYzZEsi5nO6xKKNK1i16ATakkaDf1
+         zjhPX4Uu4njQHGJEQisCudpUJIR3V98noDARGRpGsGaS65OOt2Wb/A1I/kmzpH8R/hqn
+         i+ZipAF79qRv5FdqqjFzN8TnDamLobJpAIVkcGrtkdil9V3QulJq3gOJhrZL2AeL4H03
+         t2wmSMBkwb1vkqg5gN//vGPmophkb8WpgOzyP8DXJK+8vhlDRUl1StdAXkA0CwZ+70Sv
+         qKCKI4q0mjHr4iuPf9JDwfQ4W7Bgw+2L5dpfBf5V/BYppZrYG8YUQRVcekEOgol3hxKD
+         q1nw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796034707; x=1796639507; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b+qKZCRz9UpNg0RjJVmXvKzXjGo6KAppN+gfjA0Cmzw=;
-        b=IG3d2+7zgmzv40BnQ3D9RF1bZvzvuDxdz6bmyijoOZ2kn2pGPC4B91q5WtpigT0j6f
-         ugow0Qc9eYUgU/ghKoPS5NHUQmPYU2goAlpmxp9keJDfWGpRoesb1Z6QQDxNSRlDFiD9
-         plphBMoSL3/xjtYn7+0ZA906hSEOIstOjoqRhlOgWBfT4aspGhBQQjYUh1/5Upcbr4fc
-         dNNNyRwlOx6jLwz+PrjGO7+FhOCI75xPsOXidu1Ex15uh1b+a+tLihqcVjaDqiD4sIeF
-         xD208oKt8PgTmfuQ7HXATPp33ciYyg+8zUp+aPqoxztYmArfX9cdTTFISEqP3FA2Cusa
-         msUw==
+        d=flipper.net; s=google; t=1796035219; x=1796640019; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RwYRMTPpQhyZZQbfELAW9t1Fcr6qvT9wdurdfr8X+gA=;
+        b=dpz1PJcWUP8A+uMao+8UWtKpI85rpBSCI6hU41MG5qZnmVEa3y41vulk/Bu9enN7aJ
+         AtzOOPRHBCIqYbDc72P6IXykgFA4pySiLqnMBMt9ae7YneD0L2AFLx5BOHAZ3C3Riv0f
+         1dj9Zh73oBSRnrCQyuOfVkhrOTRzk23BAw+zOMho5Y1NPcvtcUTKVGVe+B+z9gpMchwY
+         4Fw64UGwYAsLdFN8IAEWnIEhe8ji7CZrige+zwCVN+vIRAtW7zvq84Xma8zinfkq+A3i
+         HVyAlh9wXXpBc0je3WlAWpEBR5upwFHHPqhPwiON3XjUyjn7atztmJaxOuO9FmwxgoEq
+         X+tg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796034707; x=1796639507;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=b+qKZCRz9UpNg0RjJVmXvKzXjGo6KAppN+gfjA0Cmzw=;
-        b=J60KPe1MqeliRspy17EGKsoOCoxog3udmzYGzgPMB1SQuDyr0yiQkeOhdlNFwweq8J
-         YG5eBkNzdKFQTO4uaVt/Sxlc62IXHelpvt3BbDBxDng0XbEDNnQEhCpBYMVx9saVn2FV
-         LuXwCiTxcrNI5ktXNFqLP7w6PdzRvlTtrEdqB84lYJRoBRGjMK/KSx3RoL2k982jbGzW
-         U8gMl5L2Cfm/GDGQKQycUORmmbBd+HUXNCpUjd2O3WXPLEvu6WaFkxS4z+Pb/Blhyisq
-         TY2+jX3j6xIoI9y+vZ8gxUD6m2n55AMBFU8nZosD+0Xqjx6XxAslV4HhnLp1QEh54jsT
-         JdwA==
-X-Gm-Message-State: APuU4Z+55Hh4JiH1J6Vz493g/jc1yWKGERQwluX9WXvUP9CVhUdPVYTv
-	r1WdpchUMjfMrpCpL7DHGH8rNtguqd9sb3cqBK+PPwYVvD1gfJwa43dDTsUcPfiqe+2GZw==
-X-Gm-Gg: AZFdTZfo/Hs2nXS9CebbnwfXsckz/hw6FgGSqAVFBKmhPezyTVPqRYI/VCdyvJFkxHp
-	Swh20WxuTcjAzZAXQIOeoADOTt0j05D82+mYKf43wFpk9gzYb+Vhn6ZvRHoMnDRkuENdRKL2M2z
-	3vPNqUZp517NFOrhkV9qL/T3r5XAvSUTvPQOoovdPpyfTsrFq7t2YDs8wvQ+Zm2aCfKSWbqDlKf
-	02jS/hW3ju38bi2oUt79ChFkHL39HiwLyW5Vr5tR/+3kKCVw1KgKW08MB2AR3xXRiJywvmkpXJj
-	PsyMy6RQ7dBOIKfV2nvz0TWtWKYpYXxSFyruDMhRjVa3s0RQ4DSv3to/4GmlH3R3+dOwhfIKPNB
-	PYgV88UD/eOHD0UzhLFcxwplpTt8evQJ0TDD4RU+a9/3N8h2PZU3xWSD2upquCk1U+O9kxA/1mZ
-	Pb2JnTIaYhiJ/k7jPHDD1OzaaZH6dNSq9PSpGAs0DW8nrOcuN3fy0DrNcHqDy6naDEYBhupP1rQ
-	sVwnQqPQhOvBazmwXMBYtf78Xg+cJa6LnZoKZKvR0mNwP9OSDVwR4tnJqAlEsOI5GpsmTny/SWB
-	dj87U36hb85Zc4m7G+uGOO+SEk7e+co3bUdOTxHTooqi0Z+Iyx6z8MoLJ6BH5EQV6xzaLupxEo6
-	t
-X-Received: by 2002:a05:600c:6219:b0:4a1:d087:f6ab with SMTP id 5b1f17b1804b1-4bb8880badfmr634609975e9.18.1796034706659;
-        Mon, 30 Nov 2026 02:31:46 -0800 (PST)
-Received: from dom0 (bl20-90-91.dsl.telepac.pt. [2.81.90.91])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm1026759855e9.3.2026.11.30.02.31.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:31:46 -0800 (PST)
-Date: Mon, 30 Nov 2026 10:31:43 +0000
-From: =?utf-8?B?VsOtdG9y?= Hugo Silva <vitorhg20080@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-mm@kvack.org, pjw@kernel.org, palmer@dabbelt.com, 
-	aou@eecs.berkeley.edu, alex@ghiti.fr, viro@zeniv.linux.org.uk, brauner@kernel.org, 
-	jack@suse.cz, kees@kernel.org, david@kernel.org
-Subject: Re: [PATCH RFC v2] riscv: Synchronize instructions written to
- ESP32-P4 PSRAM
-Message-ID: <aw1P3YCtUN13aiRy@dom0>
-References: <20261125233020.1380594-15-vitorhg20080@gmail.com>
- <20261127221346.197911-1-vitorhg20080@gmail.com>
- <sashiko-outbox-239081@kernel.org>
+        d=1e100.net; s=20260707; t=1796035219; x=1796640019;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RwYRMTPpQhyZZQbfELAW9t1Fcr6qvT9wdurdfr8X+gA=;
+        b=aytLIvgoOaQiTvtov241frgvSvHtYcxBWoL5pu/wrqp9ojvIbTRtLMRkOoAkT/o131
+         pOV+iWPhRSFWljP7/Cw7dkvQiTjWZm+Ljc2W5x0tG0oSARSQbb81DnWTgP03SZ4zeEom
+         DpGHay9/q8WLvUIlB7NZjFkYER1o4j/NQ8NV439srRLZ8xkpWOSL/6RZoB4Y4twHL+WJ
+         HNTj5nqjzFMwYYIs2UFeoV1aA1jPIfRmQixT95I/5GAXAMaSaWJfo397O4Eqll0h/6nv
+         wqX4R1osY87Ul2MnVGqSW6XRzysbFzSv21O/DRwUQOx8LMFU1+XnIXr2XW85tTtlGn7A
+         yaBA==
+X-Gm-Message-State: APuU4Z/VnRbJRvmaDbGuZa4O3ph/keXZsyYpkSstQvvySq9xoRP4Xmww
+	RuZXF7ixJsZ7Spbv6LV4Bn5P+elXFeqWd2GJDckR6FlOKod9d0azyEECtodfJlqdp9tst5fGbCo
+	NPWBHcfh5mIIVHKsQjFAi/+gIhE2caj9OsErLy5ZuIpWI/kB0VQVNOYc=
+X-Gm-Gg: AZFdTZeys2l8nj4666GAN+L8eGxkTrfAZfA7J0HWHCxIVUHhXDccgWok8yplAh3s0/V
+	iBcF7XMQ4tLtMxtSudHeaIqsyJTmaKVBxuvfUioz0XHT5hxgMsVaFTrCX09TDfHCR4fbahsyv37
+	659Y3ylAjO9tzUOoO0Mo2MQVZnDg6u3Hb2xZoqnNGX5N0Uc2aZQUva+j6qzCKBegb4Cl8HiHUWm
+	z5un5+u7zWUNv74HCLqZt/twJHAOH/v8NR2ZvdjvvlMS9A/zlgvB2ewdrcXZ2MywxKruXZd9Qpf
+	Q+eWTvackTsuSUuW5b7xkmbaYmQ6lE86ac2CsxTBML7fiNv707K0Qow5yMhkJVu/Ya3O5CL3Spw
+	rkKtGPi7iJiGyqQuPdVwRtj+KtUBEEYMK8nySsM0PhWAVPl+pG5k+EXKbXtBCUgPRayFlVQ==
+X-Received: by 2002:a17:906:b758:b0:c2d:bd87:7fa7 with SMTP id
+ a640c23a62f3a-c513ab0c35fmr1803842166b.24.1796035219027; Mon, 30 Nov 2026
+ 02:40:19 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -100,177 +103,173 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-239081@kernel.org>
+References: <20261130-pca953x-level-reenable-v1-1-a989d2505da4@flipper.net> <sashiko-outbox-240860@kernel.org>
+In-Reply-To: <sashiko-outbox-240860@kernel.org>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Mon, 30 Nov 2026 14:40:10 +0400
+X-Gm-Features: Aa3M54pxvkyvRbfoSjyA1vOLKcWBgZhHsKCocfRtJD5SrJrdWcuMrgthVfe98qI
+Message-ID: <CAKTNdwEnh17gsrj=wLX87iKTbdj1FRjY0XPDpX8jQNHYQB1pQw@mail.gmail.com>
+Subject: Re: [PATCH] gpio: pca953x: Re-check level-triggered lines that stay active
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-gpio@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Nov 28, 2026 at 10:16:31PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
+On Mon, Nov 30, 2026 at 2:29=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [High] riscv: unconditional compile-time ESP32-P4 MMIO access in
->   esp32p4_sync_text()
-> - [High] riscv: missing ESP32-P4 PSRAM cache sync in
->   flush_icache_range()
-Preparing a v3 of 14/19.
-> - [Medium] riscv: CONFIG_MMU guard mismatch for esp32p4_sync_text() in
->   patch.c
-Nope. bot got this wrong. Patch 1 of the RFC defines
-CONFIG_RISCV_ESP32P4_CLIC. This depends on RISCV_M_MODE on which in
-turn depends on !MMU. I have checked this with olddefconfig on the full series.
-When CONFIG_MMU=y is set, the Kconfig drops both RISCV_M_MODE and
-RISCV_ESP32P4_CLIC, so the reported combination cannot happen.
+> - [High] gpio: pca953x: deadlock with disable_irq() on irq_wake_thread()
+> - [Medium] gpio: pca953x: spurious recheck in pca953x_irq_set_type()
+>   when disabled
 > --
-> 
-> commit e405e543af82d7fb854ccf2765af90d8953d2261
-> Author: Vítor Hugo Silva <vitorhg20080@gmail.com>
-> 
-> riscv: Synchronize instructions written to ESP32-P4 PSRAM
-> 
-> This commit adds ESP32-P4 PSRAM L1D/L2 writeback and L1I invalidation
-> helpers for patched kernel text, executable loading, signal trampolines,
-> NOMMU mappings, and the riscv_flush_icache() syscall.
-> 
-> Link: https://docs.espressif.com/projects/esp-idf/en/stable/esp32p4/api-reference/system/mm_sync.html
-> 
-> > diff --git a/arch/riscv/include/asm/cacheflush.h b/arch/riscv/include/asm/cacheflush.h
-> > index c2b0a2928f067..a5c20d7d1c9d8 100644
-> > --- a/arch/riscv/include/asm/cacheflush.h
-> > +++ b/arch/riscv/include/asm/cacheflush.h
-> > @@ -85,6 +85,12 @@ static inline void flush_icache_range(unsigned long start, unsigned long end)
-> >  	flush_icache_all();
-> >  }
-> >  
-> > +#ifdef CONFIG_RISCV_ESP32P4_CLIC
-> > +int esp32p4_sync_user_text(unsigned long start, unsigned long end);
-> > +
-> > +#define flush_icache_user_range_checked esp32p4_sync_user_text
-> > +#endif
-> > +
-> 
-> [Severity: High]
-> Does leaving flush_icache_range() as a fence.i-only operation miss kernel
-> paths that write executable text to PSRAM without going through
-> __patch_insn_write() or flush_icache_user_range_checked()?
-> 
-> For example, loadable kernel modules copy and relocate text directly in
-> memory and rely on flush_module_icache() -> flush_icache_range(), and kgdb
-> single-step breakpoints write opcodes via copy_to_kernel_nofault() followed
-> by flush_icache_range().  On ESP32-P4, those paths will not write back
-> L1D/L2 or invalidate L1I, leaving stale instructions in the instruction
-> cache.  Conversely, __runtime_fixup_32() calls patch_insn_write() twice on
-> adjacent 4-byte instructions before calling flush_icache_range(), so
-> hooking __patch_insn_write() runs the five-command MMIO cache sync sequence
-> twice on the same 128-byte cache line for every 32-bit runtime constant.
-> 
-> > diff --git a/arch/riscv/kernel/patch.c b/arch/riscv/kernel/patch.c
-> > index 2b5adf01c5502..7ef5565765e63 100644
-> > --- a/arch/riscv/kernel/patch.c
-> > +++ b/arch/riscv/kernel/patch.c
+>
+> commit 8dd2b0c1488595f3c519717f339414a171ce7d99
+> Author: Alexey Charkov <alchark@flipper.net>
+>
+> gpio: pca953x: Re-check level-triggered lines that stay active
+>
+> This commit wakes the expander's IRQ thread to re-scan input registers
+> after handling a level-triggered interrupt, enabling one, or switching an
+> enabled interrupt to level triggering.
+>
+> > diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
+> > index 270cea8b4b492..e8ff948f392ca 100644
+> > --- a/drivers/gpio/gpio-pca953x.c
+> > +++ b/drivers/gpio/gpio-pca953x.c
 > [ ... ]
-> > @@ -173,9 +180,136 @@ static int __patch_insn_set(void *addr, u8 c, size_t len)
+> > @@ -899,6 +913,15 @@ static void pca953x_irq_bus_sync_unlock(struct irq=
+_data *d)
+> >               pca953x_gpio_direction_input_unlocked(&chip->gpio_chip, l=
+evel);
+> >
+> >  out:
+> > +     /*
+> > +      * The chip only interrupts on input changes, so a level-triggere=
+d line
+> > +      * that is already active when enabled would go unnoticed.
+> > +      */
+> > +     if (chip->irq_level_recheck) {
+> > +             chip->irq_level_recheck =3D false;
+> > +             irq_wake_thread(chip->client->irq, chip);
+> > +     }
+> > +
+> >       mutex_unlock(&chip->irq_lock);
 > >  }
-> >  NOKPROBE_SYMBOL(__patch_insn_set);
-> >  
-> > +#ifdef CONFIG_RISCV_ESP32P4_CLIC
-> > +#define ESP32P4_CACHE_BASE		0x3ff10000
-> > +#define ESP32P4_CACHE_SYNC_CTRL		0x98
-> > +#define ESP32P4_CACHE_SYNC_MAP		0x9c
-> > +#define ESP32P4_CACHE_SYNC_ADDR		0xa0
-> > +#define ESP32P4_CACHE_SYNC_SIZE		0xa4
+> >
+> > @@ -919,6 +942,9 @@ static int pca953x_irq_set_type(struct irq_data *d,=
+ unsigned int type)
+> >       assign_bit(hwirq, chip->irq_trig_level_low, type & IRQ_TYPE_LEVEL=
+_LOW);
+> >       assign_bit(hwirq, chip->irq_trig_level_high, type & IRQ_TYPE_LEVE=
+L_HIGH);
+> >
+> > +     if ((type & IRQ_TYPE_LEVEL_MASK) && test_bit(hwirq, chip->irq_mas=
+k))
+> > +             chip->irq_level_recheck =3D true;
 > > +
-> > +#define ESP32P4_CACHE_INVALIDATE	BIT(0)
-> > +#define ESP32P4_CACHE_WRITEBACK		BIT(2)
-> > +#define ESP32P4_CACHE_SYNC_DONE		BIT(4)
-> > +#define ESP32P4_CACHE_SYNC_MAX_POLLS	1000000
-> > +
-> > +#define ESP32P4_CACHE_L1_I0		BIT(0)
-> > +#define ESP32P4_CACHE_L1_D		BIT(4)
-> > +#define ESP32P4_CACHE_L2		BIT(5)
-> > +
-> > +#define ESP32P4_PSRAM_START		0x48000000UL
-> > +#define ESP32P4_PSRAM_END		0x4c000000UL
-> > +#define ESP32P4_CACHE_MAX_LINE		128
-> [ ... ]
-> > +static int esp32p4_sync_text(void *addr, size_t len, bool fatal)
-> > +{
-> > +	unsigned long start = (unsigned long)addr;
-> > +	unsigned long first, end, flags;
-> > +
-> > +	if (start < ESP32P4_PSRAM_START || start >= ESP32P4_PSRAM_END ||
-> > +	    !len || len > ESP32P4_PSRAM_END - start)
-> > +		return 0;
-> > +
-> > +	first = ALIGN_DOWN(start, ESP32P4_CACHE_MAX_LINE);
-> > +	end = ALIGN(start + len, ESP32P4_CACHE_MAX_LINE);
-> > +
-> > +	/* Allow interrupts between chunks if they were enabled on entry. */
-> > +	while (first < end) {
-> > +		u32 size = min_t(u32, end - first, SZ_32K);
-> > +		int ret;
-> > +
-> > +		local_irq_save(flags);
-> > +		ret = esp32p4_cache_writeback(first, size);
-> > +		if (!ret)
-> > +			ret = esp32p4_cache_sync(ESP32P4_CACHE_L1_I0, first, size,
-> > +						 ESP32P4_CACHE_INVALIDATE, 1);
-> > +		if (ret) {
-> > +			if (fatal)
-> > +				panic("ESP32-P4 text cache sync failed: %d\n", ret);
-> > +			local_irq_restore(flags);
-> > +			return ret;
-> > +		}
-> 
-> [Severity: High]
-> Will a kernel built with CONFIG_RISCV_ESP32P4_CLIC=y poke hardcoded MMIO
-> address 0x3ff10000 when booted on any other RISC-V machine whose memory
-> overlaps 0x48000000..0x4c000000?
-> 
-> esp32p4_sync_text() only checks whether the target address falls within
-> ESP32P4_PSRAM_START..ESP32P4_PSRAM_END before accessing
-> ESP32P4_CACHE_BASE, without verifying at runtime that the running platform
-> is an ESP32-P4.  On any other platform or QEMU machine with RAM in that
-> range, boot-time text patching will fault on 0x3ff10000 or time out and
-> panic().  SYSCALL_DEFINE3(riscv_flush_icache) in
-> arch/riscv/kernel/sys_riscv.c also changes its behavior at compile time
-> under CONFIG_RISCV_ESP32P4_CLIC rather than gating on the running platform,
-> and flush_icache_user_range_checked() adds SoC-specific hooks across
-> generic fs/ and mm/ code instead of using standard architectural cacheflush
-> callbacks.
-> 
-> [ ... ]
-> 
-> > @@ -208,10 +342,14 @@ int patch_text_set_nosync(void *addr, u8 c, size_t len)
-> >  	int ret;
-> >  
-> >  	ret = patch_insn_set(addr, c, len);
-> > -	if (!ret)
-> > -		flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
-> > +	if (ret)
-> > +		return ret;
-> >  
-> > -	return ret;
-> > +#ifdef CONFIG_RISCV_ESP32P4_CLIC
-> > +	esp32p4_sync_text(addr, len, true);
-> > +#endif
-> > +	flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
-> > +	return 0;
+> >       return 0;
 > >  }
-> >  NOKPROBE_SYMBOL(patch_text_set_nosync);
-> 
+>
 > [Severity: Medium]
-> Does this fail to build if CONFIG_RISCV_ESP32P4_CLIC is enabled alongside
-> CONFIG_MMU=y?
-> 
-> esp32p4_sync_text() and esp32p4_sync_user_text() are defined inside the
-> #else (!CONFIG_MMU) branch of #ifdef CONFIG_MMU in
-> arch/riscv/kernel/patch.c, whereas patch_text_set_nosync(),
-> arch/riscv/include/asm/cacheflush.h, and arch/riscv/kernel/sys_riscv.c
-> reference them outside #ifndef CONFIG_MMU.  In addition,
-> CONFIG_RISCV_ESP32P4_CLIC is not defined in any Kconfig file in the tree.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261127221346.197911-1-vitorhg20080@gmail.com?part=1
+> Does checking test_bit(hwirq, chip->irq_mask) here wake the IRQ thread
+> even when the interrupt is disabled?
+>
+> Because pca953x_irq_chip does not implement .irq_disable, disable_irq()
+> disables the line lazily without calling pca953x_irq_mask(), leaving
+> hwirq set in chip->irq_mask.  Calling irq_set_irq_type() on a lazily
+> disabled line therefore sets chip->irq_level_recheck and triggers an I2C
+> input scan (clearing the hardware interrupt condition on the expander and
+> updating chip->irq_stat) while the consumer still has the interrupt
+> disabled.  Should this check !irqd_irq_disabled(d) instead?
 
-Thanks,
-Vítor
+Valid, albeit minor IMO. Just another I2C transaction. I can switch to
+!irqd_irq_disabled(d) in v2, though.
+
+> [ ... ]
+>
+> > @@ -1055,9 +1083,25 @@ static irqreturn_t pca953x_irq_handler(int irq, =
+void *devid)
+> >
+> >                       handle_nested_irq(nested_irq);
+> >                       ret =3D 1;
+> > +
+> > +                     /*
+> > +                      * The chip interrupts again only once an input c=
+hanges,
+> > +                      * so a level still active after its handler, as =
+when a
+> > +                      * new event came in while the handler cleared th=
+e last
+> > +                      * one, would go unnoticed: read the inputs again=
+. Not
+> > +                      * while the consumer keeps the interrupt disable=
+d, which
+> > +                      * would only spin, as enabling it re-checks anyw=
+ay.
+> > +                      */
+> > +                     if ((test_bit(level, chip->irq_trig_level_low) ||
+> > +                          test_bit(level, chip->irq_trig_level_high)) =
+&&
+> > +                         !irqd_irq_disabled(irq_get_irq_data(nested_ir=
+q)))
+> > +                             recheck =3D true;
+> >               }
+> >       }
+> >
+> > +     if (recheck)
+> > +             irq_wake_thread(chip->client->irq, chip);
+> > +
+> >       return IRQ_RETVAL(ret);
+> >  }
+>
+> [Severity: High]
+> Can calling irq_wake_thread(chip->client->irq, chip) deadlock with
+> pca953x_save_context() during suspend?
+>
+> pca953x_save_context() holds chip->i2c_lock while calling
+> disable_irq(chip->client->irq):
+>
+> drivers/gpio/gpio-pca953x.c:pca953x_save_context() {
+>         guard(mutex)(&chip->i2c_lock);
+>
+>         /* Disable IRQ to prevent early triggering while regmap "cache on=
+ly" is on */
+>         if (chip->client->irq > 0)
+>                 disable_irq(chip->client->irq);
+>         regcache_cache_only(chip->regmap, true);
+> }
+>
+> Neither irq_wake_thread() nor __irq_wake_thread() checks whether
+> chip->client->irq has IRQD_IRQ_DISABLED set, so waking the parent IRQ
+> thread increments desc->threads_active and schedules another run of
+> pca953x_irq_handler():
+>
+> CPU0                              CPU1 (irq/client->irq)
+> pca953x_irq_handler()
+>   pca953x_irq_pending()
+>     lock(&chip->i2c_lock)
+>     unlock(&chip->i2c_lock)
+>                                   pca953x_save_context()
+>                                     lock(&chip->i2c_lock)
+>                                     disable_irq(chip->client->irq)
+>                                       __disable_irq_nosync()
+>                                       synchronize_irq()
+>                                         /* waits for threads_active =3D=
+=3D 0 */
+>   handle_nested_irq(nested_irq)
+>   irq_wake_thread(client->irq, chip)
+>     /* sets IRQTF_RUNTHREAD,
+>        increments threads_active */
+> pca953x_irq_handler()
+>   pca953x_irq_pending()
+>     lock(&chip->i2c_lock)         <-- deadlock
+>
+> In addition, pca953x_irq_bus_sync_unlock() can call
+> irq_wake_thread(chip->client->irq, chip) after pca953x_save_context() has
+> disabled chip->client->irq and placed regmap into cache-only mode.
+
+Valid, I'll fix in v2.
+
+Best regards,
+Alexey
