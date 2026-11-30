@@ -1,129 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.8
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796037985;
-	b=TGWAsEkbnL0GsHuMz+A5T5zoNb11lB9ydAU3gOPf1A6V20jQfyGPcOq/97LlnXNL2zf1
-	 WUUg6FjDcJd/ckguzvAvN8/yI36STTs7m2o5o8Bnh1q0ACrwMhONjB1GyiOC3+4Sl71ym
-	 AQMF6bMUhrnRJvohmlfGAIB2q3BN2lse3crkhL+qz0wSxS22ZpdfDJXcVBJRYMKqFfL2Y
-	 ivBMY8DhlmPS90Zsamx4vIvqcygLunVXyWn+OQx6jewjUisZyLFlsQcX3RVk52CoTuuiC
-	 0RRRu0qEYJy0BM13OdKfk4k+9Cote546QDOThDzFFki8ufyklV30Kbnlaw0SWR9wpVg==
+	t=1796038065;
+	b=DWaa1QJfZtMSgNNyJNsi/tQusEtwdD2ETvGNpy7jWezbRf0wkeK/MHbjMVPs8c8aoye4
+	 iSII5FjrUA+Spr+4BSWN7e9gtD4BmIDg0ZpoXnXuTYCBd6+ufBsG6D3pvhsWg+biQ1G5M
+	 nUBsl4nYzyjiNE5sL+RLHE0NbAFHQWfPPjldlc6binRbXEV9V5XyPlwJx5RRyVrNYF4i2
+	 8MOqIMl5orpLnhtNHL0WmSmNjbOPymue54IhjUmwzgz167UEROp3Zzq1pxspQCVUWeCJu
+	 tjxrq9kYD4JWBbeJyDx/i4G8yFyE7zq7hwgxgQJP6TlrsQNoxx4DSxbdHdJFgqm+myw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037985;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796038065;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=84uwDdqjjAZvls9uENQhUEzOpZsV8XIWU+1KsboIqDU=;
-	b=pCScsQxsWhOZ0z0o57PSMWEteRzdMbTbB8mshb0bpNRKKLCPV0qMP43eQCA91xBzdtp8
-	 yYpFpEWVWEsCJY5U176s19NNF6uotsXP7fKjHQ/u8oVr2mXZ73ApUsC2Ldf9sVNPBCw2V
-	 6eix8Wa1SmzxoX74PAC3rYOoNA4xBotzFgZhFnZZELrKfxJTiqKkzT5DPse1wtn7YcdE/
-	 5N8bi5VIqAuaKZARx5+3ijC+ry4mYlZg8rTih0G2FFZKMmkciup+N0HgLUa0SqQcnidGf
-	 AN0zXtcW8k4drzvvVcVAt1CpC+GcrMDHH/wa7pbnfWZjdhGIPtlpuxxsvHeHZ676fOQ==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=/D+qfWDPzN2EB7bMsvwGdl6X5Gpssy6h3AzbQvDhl8U=;
+	b=Na9jp6rcVRYLR9ddm9oWjYTLOs7Ip1pFmH1DS5G7SWJ57Y7pxpK9I/Ryss+4L3yRUn1h
+	 Oubpr74e11GVpSVU3+DTCkiTqMZBuC9Q9gZ/SnxmN/u5yx3+VPzMQ0LdX2H/V1xz4iDYb
+	 mM7C95SAgg52gYQeBdLJotlVNdBH/xCA/OlmKY/d96V7aD559KL05LmErqMKm+7u2rBig
+	 AVvOlPZjqQr09/Qp8cdKlRbfFAz4ugFci4Gp9JZ9wuBfhJb2f2mzpB9oH4w+IpJBlAgBJ
+	 Xs6LYYCzW6ZxybUwitDy3fwL4qjFsE5JEA5dtjeWMUliYDEj3OfgopUm5Fu1ekHrlMw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gu4DdwTH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.50
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013050.outbound.protection.outlook.com [52.101.72.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EpAOU7yu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A20D606A31C;
-	Mon, 30 Nov 2026 11:26:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A20D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCAB7606A31C
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 11:27:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCAB7606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=gu4DdwTH
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EpAOU7yu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796038065; x=1827574065;
+  h=message-id:date:subject:to:references:from:in-reply-to:
+   content-transfer-encoding:mime-version;
+  bh=/D+qfWDPzN2EB7bMsvwGdl6X5Gpssy6h3AzbQvDhl8U=;
+  b=EpAOU7yu399jF3dsnoi9ZUYUQFxD9E9AjRHL/E5W+YTfdNbqr4NFSInS
+   Hy8JRzOQCWeXrT839vaB4EzklE7/zz/5/GRYpEHbACF1s9Ley89gmRmpq
+   Mfipyn/nRzQjQLRXI0EIbx9blh6on5OiEOHzfAGb0qgTrMlwM/38xXDLB
+   Umt/IHuAnia5hWtxEu1qYvveXizQTwNzqSCxJEI30ZQyKoIc/p85uVopg
+   la10a+nhfzRU50A0EVjZnihZDpnEZayOQV7EKb0E8N2qe0i2Z3vrYbkCk
+   Z+Lw9vsQx6g7RqAuHvG8JpcYOYD7GAVt2LVxrkTfHBnYUI2TxNxxcbrEt
+   Q==;
+X-CSE-ConnectionGUID: m0d1r1zfRwGKfpE69uBRQg==
+X-CSE-MsgGUID: JHvgTBOmSguxHBp7NruCeA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4744385"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4744385"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:27:38 -0800
+X-CSE-ConnectionGUID: 0EEyi616QwSwYYZZX9AxwA==
+X-CSE-MsgGUID: hLhFxTHXTh2jTczo7LBK6A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13258352"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 03:27:37 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 03:27:35 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Mon, 30 Nov 2026 03:27:35 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.27)
+ by edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 30 Nov 2026 03:27:35 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YoZFYOPa6l5OhOMo7/UGS3bQTzoCu3TsNAsRiODvdzYIVzUEO380fVU8IAt/5UMywpd2FrPLjodMmmXI4VfpKq9FY1dANYRhslOGro4RiJOEuU0BJfMW1p6vj07VGsI2x3qQdxwrgMebBQTPUZ9nAuevkr28fhL83Fes7Ee1QuTN5HRmHSSJpb2CNYn1g14MlDZ4MVCggFZ3cScaE5wL//6PtRU1iZwndeiJeg86Vl9UHCTd6mPy8RN4z3PKHkyXTIYvfXqY8TD+qQm1skxEm0VCsgTs5W8Md5dOnaUSHa+r4vFgQxXn3962faalWrHJjM4bIVSdnlEcSQk6DsULhg==
+ b=go8g4Dj2nXQy4q9Y8794Mm7b6OBtZc3nhUwAtJ2IhCG3CiJh+FeecHoSR4AMrxVlTrnUsXdSXCWyPj4edDd2Y34n7Z5bFFENlEWM2w65aiztrJYdUDIJTMUuYLHThOJtR7RmjtZZ+gAEPLyNv15mPPQXiav/bhd5YRuvCNInNv8y+BlbzRJSH5lpYIS8lOHF+jnLQs6kQ+gXjk4xvWNh9sJbUv9jxEJ8hHwpv82p4ccaXIm/qKi20/7P/3zWxFOCA8YzD5Y9HKiqt3EQ07Sejis7nhBy0KQA4sFVWKqPYqvUsVhvWLHUrz5hVLczDV7ktzUaZIstETWqLNkZjFJ6RQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=84uwDdqjjAZvls9uENQhUEzOpZsV8XIWU+1KsboIqDU=;
- b=a4ATAppRFaq6ohAKliZFTM97qMQ5oE9yMcM96nl0hG1MkywH7MnWpNEGxrHpNLaU0XRyLGX9HgUjE84jRr17+RuPubzFReUNXC6JqS1yREdauMXlLrYIoQJLFR1JzIGgxxXDdkzPpn3yphCCN42y4ud2lZGyzh82W6XzVkmJMCQ6xC6bmhe3MEN1bjK9UGnfxAeAWs+fQ0jQQYsMSxF8Eq6CW+1msYwbhGlKbmOtTevoRcwSxsP7Qfs6IjeRx/4NhanzkhsjjK1Htm2inAMzoL7a+UHW+cRUalxT9uQHD5BkYmiQ4+PZ9+px/6+VcLxPE+1jnt77HM83rQrtQsMy2g==
+ bh=/D+qfWDPzN2EB7bMsvwGdl6X5Gpssy6h3AzbQvDhl8U=;
+ b=RQX4YRAivxh7c4gfFTe3BIywG/A2KA1bVH0CgiaijVTBvDF1XuDByzDLkHViKdGzhkwh6V46gb23/CxG9vbRVCn/YLCj0hBmxHGK1d5ceIRHpCz/leavyzwrBjSgY4xH+n1V+EdiUDn74tSE/t9kX0FJHlvaIhrqacdufO82yn/rzAgySEwUUio2lOA/P1SH4vHu6prE5BpP9Oyfu0HabcyYvWX/QK6qgx0Df4PAeE144G+wknFK/pw5v9VQ/WdBEJytVJQNTHFJsQBdxWlH7yyYGRZywr5MTr3fxKhcrMZsc+yxQ9aL625FAUObmaTaDWX9otgBql/pUJXKb/JEMQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=84uwDdqjjAZvls9uENQhUEzOpZsV8XIWU+1KsboIqDU=;
- b=gu4DdwTHvOm/bkn7iN0/lR1oB5p8DtNPl8OThOvOzTltb2RW3OJgSzv4BACBjk0gTgYy5Fc86CBR0Rz3tD/m3c1gXk0jcvf4udrxOJz/18+Y8lNBnUPnlu2U+1kOUViP+fT048lJSIcSAtT2ED30N/TmUNit0WPIikB1Va8T86xEvKm8+f0UZSBlX2ANKvephPDB0pS43pO+p4fCQA/m5TGgtcHei8Qj4jxsUUN4ZhrM2AsYnjqtVXbUX9NhA/rmPepfE/n0wHcGdMmd8p3g/LrfmWSH5CHit53NqIqGYIV5Ev0qyutMIaIfAtP3Gr7A8Rk4kZxVB0DP2HbBPkIfGA==
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22) by VI2PR04MB10189.eurprd04.prod.outlook.com
- (2603:10a6:800:22b::13) with Microsoft SMTP Server (version=TLS1_2,
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23) by LVWPR11MB9884.namprd11.prod.outlook.com
+ (2603:10b6:408:3c2::20) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 11:26:16 +0000
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2]) by PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 11:26:16 +0000
-Date: Mon, 30 Nov 2026 19:31:25 +0800
-From: Bough Chen <haibo.chen@oss.nxp.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Mark Brown <broonie@kernel.org>,
-	Liang Yang <liang.yang@amlogic.com>,
-	Feng Chen <feng.chen@amlogic.com>,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
-	Daire McNamara <daire.mcnamara@microchip.com>,
-	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
-	Yu-Chun Lin <eleanor.lin@realtek.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Yogesh Gaur <yogeshgaur.83@gmail.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Jonathan =?utf-8?Q?Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
-	Michal Simek <michal.simek@amd.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Alvin Zhou <alvinzhou@mxic.com.tw>,
-	Cheng Ming Lin <chengminglin@mxic.com.tw>,
-	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-mtd@lists.infradead.org, linux-trace-kernel@vger.kernel.org,
-	Frank.Li@kernel.org, neil.armstrong@linaro.org
-Subject: Re: [PATCH RFC v2 18/35] spi: nxp-fspi: Consume dummy cycles directly
-Message-ID: <20261130113125.v73uwhnmr2p65crc@shlinux89>
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
- <20261127-macronix-upstreaming-spi-mem-cycles-v2-18-5c93f5e5d630@bootlin.com>
- <sashiko-outbox-237610@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-237610@kernel.org>
-X-ClientProxiedBy: SI2PR02CA0034.apcprd02.prod.outlook.com
- (2603:1096:4:195::9) To PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22)
+ 2026 11:27:28 +0000
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65]) by FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65%5]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 11:27:27 +0000
+Message-ID: <c21666b8-b685-4e78-9208-3e4fee602b0f@intel.com>
+Date: Mon, 30 Nov 2026 16:57:21 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 05/10] drm/xe/hwmon: Expose pwm[1-3]_enable
+To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
+References: <20261128055923.3316956-1-karthik.poosa@intel.com>
+ <20261128055923.3316956-6-karthik.poosa@intel.com>
+ <sashiko-outbox-238488@kernel.org>
+Content-Language: en-US
+From: "Poosa, Karthik" <karthik.poosa@intel.com>
+In-Reply-To: <sashiko-outbox-238488@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5P287CA0054.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1d3::19) To FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -134,147 +134,234 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PA6PR04MB11909:EE_|VI2PR04MB10189:EE_
-X-MS-Office365-Filtering-Correlation-Id: 234d2585-5703-4993-6049-08df4ed4bf93
+X-MS-TrafficTypeDiagnostic: FT1PR11MB960200:EE_|LVWPR11MB9884:EE_
+X-MS-Office365-Filtering-Correlation-Id: f3a564e2-699d-465b-b0fb-08df4ed4e9ef
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|19092799006|7416014|376014|1800799024|366016|4143699003|11063799006|6133799003|261009223027099003|22082099003|18002099003|260925022911599003|260925021911599003|260925021311599003|10067099003|56012099006|261102123227099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	5zc0AdjiZx1lyqKb3hvA1sA2LqjXDmZCng3kDr41HXJ2eA8zTG/xsQaR0OxIS1Xl6e/RulAiUMvAqXFQg1LinoI7KkUgLsemn2jgf9QYoAuLS2Chh1FjWCOUjCjUJuNbK8nHRTslDGTL5jSV52nfzoXSZ26oLh7uoGrAO8X4SlqlfJZWEaYuPBcpk1yHVkiv+Lh6C0rWp16i8XCOL97a229XrS8wDbB0ivsmSHy4ZYas535NfRP1cYVk/7FUfS5FAeh6OelbCaHdPEJGC+yU1nzoc4pGdb5pekjODeOsarO+vSmLOvVsfd8b7lzcIVmrpgZN4xcT85D2jiu7XCTGCQt4aZsE/e6bUb9BLznyR9Hlihzwgbj4XOEKmtzCTzVApD4MyX+98NT5bddm/ytUUUlBbv/NamBi2ruvcUd2gReOFWdl1oH3tZ0U42D1hN704aP3Fc/VAMCh769IQMbcce23c4Gid3Rcg6TLtUTJ0xGOhiVlXeKWawnj4Yc1jL9Ng4BPYqmm/jsJlrEoV9B1IsNc27z6NLwHrQcUwWEDt+qx1eMyChm/HETuzTvBvX53Sl5LUOYu805ShqeSCBGctenByNKhpnh2yywNQKTIT5c=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PA6PR04MB11909.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(7416014)(376014)(1800799024)(366016)(4143699003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(260925022911599003)(260925021911599003)(260925021311599003)(10067099003)(56012099006)(261102123227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022115727099003|261021121427099003|261102123227099003|261022105027099003|261022075727099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: YllpNPUj6yv1JHGwy+fOyQehX9X3/1VWMUxNK2aByuI3dASuPz8nk3lDKSN6QQjSIAi/FVso5tlgxmGpYVoiDy3u/wRf9jZjZXORhe0L09j5JkhwXRy5GINn2LadtgCleoakGGNidIkNVyANscQfjFknMfvcsVuMdfdjbV4lgeTMpRhOZeELxIn9zcGlkGfU5v9GdFT0mMkeiJRyiSnFGUNa2MBlK2Rkji/GKJ4GmdotMZC+TpY24nlbDD1SdiksRclyM8g8LO9BiWzcN20gxhB1HrOtZyEezUksyxTDz2O6txL2CEH+pfJBB7cMmrPv9Ul7AsCbVTa7lbA+aJaoc+WEmgevllWl5FR+Tqrf1v98jbo+YdNJjxO0x28zHw5LIY1MnuigFcscV00u9Hr6KiKKve4gWSkU0+xwRs0E0CtbLEMqVi3uJzkmujis8DFzB4VFIYC8unGICl78I2xFoHuM2zTATQ5Ctk5KkTDEBLhpnmT7blXjoR97R4aUhPj1OjMWnPwkhrMg27LQEuhqc/LkIjt9zanJyxU9M3k9ZczulnhTY9YdfyJWswax6Ny3RfuGNn1+gmb1nZMHLzP/G448nv2v90Em1bG/iK4JMQMrBfCPpog07uOHGQ+g1oMwXNcXR5gtxSzw+Xv9JSekIBN60Ep1JorQpkieNoi58O4=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:FT1PR11MB960200.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022115727099003)(261021121427099003)(261102123227099003)(261022105027099003)(261022075727099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Yk9SK3RnelpucWZhbEVFZTk2YlFvdDl2QkRuMk45dm5relMxNy9nTnFLZ1F4?=
- =?utf-8?B?SjhoY3RPcW0vSHNsWVB4WUY2LzR1R2lxcHBKZVUyVjlOalhlS1NYU3kweGtL?=
- =?utf-8?B?cEVsQiszdGpUNHdMMndnRjNBdTlkMnNLTmZ0Z0tEbkVobXlvM0VjNDBvczZS?=
- =?utf-8?B?YW90bGVIUitvY25Wd0RwOVVqVHc3V3BGNHZxblZMQkdlcUNCVUhaaUdTMEdp?=
- =?utf-8?B?b3h6OVBZeEFOM0tRNlp2UXc0MVQzaXJTK2lkVEo3WEhyVmFZZGh0RGlPckZa?=
- =?utf-8?B?Ykxoc1pRRzBwUVZ1NGg3WVowNG01QVh1T1F0MnhyMFQ1TzRqRk5TUFE4T2xv?=
- =?utf-8?B?aGp6djErNDdzNUhabnRUY0g2aFRlNHQ5ZTRaZTAzcmFyVlRDMmJrODA4TVVE?=
- =?utf-8?B?RG5PYndsTmxDdlNvZm9TSkdmazR5b1VyeGFxMHRsb0J3TlVMZ0M2aUpPMW43?=
- =?utf-8?B?NVFBVWFXdUdMd1VHQWRhMVNDdEc4bjhsSGNTMFZFblo3ZGhzcmtYTE5oSUhK?=
- =?utf-8?B?WHp6dXRWTDFUaG9CaTF1ak1kdVZyN0orcHMrR0RUTlhoYnJTT1dFeHBxZFUr?=
- =?utf-8?B?SVlCdnl2bXVuUlRIUXJTTEdQVTVuMWZudGdTSnZHOWI0bVJ1RmhTZHd5ZzZx?=
- =?utf-8?B?MWlYK05sYVFhMGhFaHFPUFREd2wvUTFZNmZiREQ4N0hKNkJlakMvUUU5cS9M?=
- =?utf-8?B?Z3JsaGt6VFZFWm5SR08rUFRWVTNxam52c0xnTmQrSzNJd0haQitNc2s4ZUN4?=
- =?utf-8?B?N1h2N1NXc0VVRHVZbDQvYTQ2QVJZRHJnZTZPNkVBbDY5R1JwN3JxNWxOdHIw?=
- =?utf-8?B?TlZEeHltZnhYR3JVUEw4V1BKdDZpNDZNVXZHam5JNVcvWkdBdUxFYURDRHhL?=
- =?utf-8?B?amFaOHlkN0gxMjBWM1UxSDBNbHh5YVhaTkgxZzN5RVg1WW13cWNZV25UOWw4?=
- =?utf-8?B?aTdBTnRSL015UytKZ2F3UllkQjAxVlFBNWFaUzgzSWxLOVNZWktGbTgwU2Ft?=
- =?utf-8?B?NTltWitzb3FqS1FBcUFwdVh4b21sWWU3dTREUGJkZ2NGa1ZxNm9MUXNic2Ni?=
- =?utf-8?B?cXliN1Z1bEhCOEdoUExlQy9SRnU4QlRZNGFiRWJLNFZybk5VWE9EYi9lN1p6?=
- =?utf-8?B?QWMvbFdiS2l3NTE3bEJGR2lYWnZGWWFRK0xMckwrWWlQek9IZHhSeW5JL0FF?=
- =?utf-8?B?ZEgrbjh1dGdHQkszcEh1aG80YmhUUlZqcUNrTzhVbTl2VHdsN1djUnM1SFBL?=
- =?utf-8?B?QUlqbDFFMk5DYWZYL29ERTZVcFdHVXdmTDZTS1QvMWR0bElpa1VMQWxFRVBH?=
- =?utf-8?B?RG11N0ZYZ1lpSGVIc3R3MkJROExzLzJ2WjZ3dTNuVEZqbDd4cDVzb0VMWUZK?=
- =?utf-8?B?RHU2Z2RKMzVjSE1mbzNtaDBpL1Vzbm9OQUo3ZVJYNTFDaTV2ajVkaFdxeWd3?=
- =?utf-8?B?NzBwamRPd0VpRGVIZWpweWRGaVBwbzUyU3orVFB4RFJqNmhjL2w1WFNtS1Fy?=
- =?utf-8?B?c09RUkJLNzE3RTNyT0hhUGxzLytFWFNlN1MxWFdMR2Z2Y3A0ejRTQytLR3FS?=
- =?utf-8?B?ZWVvVU9Ybi9EM0NnSTdvMitpYktvZG4xM1JpaVcvRHNQUXA2RjBNZ2hyMU1s?=
- =?utf-8?B?TjluKy9Oa3pqQ3ZlRHk5WGdpbWthanF0MzBGaDFhZXNGZ1VpYlV5WFNnYXUz?=
- =?utf-8?B?TW42cld5WVV4QllLb1F4dFZvWEZxWTRzb2hIeTE2dVdXYWlDeWJYS0FOVnR4?=
- =?utf-8?B?cmFRaUtXUDFZL2szZHFxUTVObG5aZ3g2U2V6OXhhQWVYUklERk1PTjBRYTEz?=
- =?utf-8?B?bmkwSFo3V3lyTEJ2dmNTOUxoandma2N5U2VieSs1M2N5RGRSejhuOFVBdmxM?=
- =?utf-8?B?bGlpNmxpU2NoNXQ4NnlzNTQ4c0Q0MzlRei9UVXlrUmN5TUN5eEZLdGdkVmlU?=
- =?utf-8?B?Wk9TSk5ZR2JSeFB2Rks5WG9EUVhRVnF6ZDI2MGx0UGViWmt6YUpNemNDL0ti?=
- =?utf-8?B?OVpzbVkrZHBMbWdQc1VHejQwNGJydHo0LzFFYjJpcWo3QW1oQTZ2MnBKQm9l?=
- =?utf-8?B?OStBMzQzUE4zMEgwQVA4aU5BNGw3Z21Dam80T0tFbnRmL1dGdmxPemNlMSs4?=
- =?utf-8?B?MFF0UFFoZWhyaEh4Tk95cG15R01WTzk5c3pCaFJYUGFMSE1DUFRoOWhaQlFM?=
- =?utf-8?B?blhyN29lYm85bXZ2YVYxSTZ6SXh5aWs2L25uZy9LQ3V1MHFtenJmYVBSZTdt?=
- =?utf-8?B?Qk8rZzRiUzRDWWFKWGFVVVhNYURxRjEwTlVFQlozaXIzczY1N2tsMzUxNmI0?=
- =?utf-8?B?c280L0g2Yk0rSjlTWTgzVFgrYmhhSXZCcFNTUlFlMm5UaWpKc0hZOWFMbGtZ?=
- =?utf-8?Q?J98qEKDZeanpFOuKb09+aO2uyMy7+RMxgMX+a?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 234d2585-5703-4993-6049-08df4ed4bf93
-X-MS-Exchange-CrossTenant-AuthSource: PA6PR04MB11909.eurprd04.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dU5ET0pYVFlSYnRyQWIreDQ4MW5ZRDZlc3doK04vc3Bpc1dYNlhEQVJYRUJF?=
+ =?utf-8?B?RHdLNStwQVVHWDB3djMyS1VST0IwRVEwTzBBdTZrZUlkaVFLRGJuWWdzVXAy?=
+ =?utf-8?B?Z2dmdWpOcm4zUzkwNXQwb25uWVU1Vk9UUlRqNFlNRExkeVRWS0VuREtnMy9Z?=
+ =?utf-8?B?emFwcE0vdGt6NHR1Ukwvb3V5RmRlWU5HTmVyMStsTS9qempyVWg0bTdsOW0w?=
+ =?utf-8?B?WWFrYnQyUzFRU1IvMGp3all2ZlZzdlFvdmc1RmhqRWd1ckt0a2V4KzZtNWNo?=
+ =?utf-8?B?VVlMcGNWa1lzUkQ5NHJmSWFUSGhEdHRnNnZqQkl5a215SkV3bWNCcTVINE1S?=
+ =?utf-8?B?V3dNMjhtTUpIQ0NDTVdxOVYwY1ZzeE5PN2lDYmErVCtFQitoWHV1V21NclIx?=
+ =?utf-8?B?emFmbWJxOUxvbU5CLzU0V21Ub1dyZENhTEF4TkZoNk1iMHAvaU4wM25ydU0w?=
+ =?utf-8?B?MTNFWFMvWFpkVS9vcWVBTVd2REVkL2EyYUtybFdnL0N1OXBZdkd6VmpsUTBo?=
+ =?utf-8?B?Z3pNWVlDUkw4MGQvMU1zcXZCMmdvSFJwOEJ0ODdMNkN1VjdvSlgrWUtERGRF?=
+ =?utf-8?B?SU1xOWRieXREeGhWdWdFVXV4OUVrZnBRVzhTd0hRbklBdmt3Y3VDVUZjdUY0?=
+ =?utf-8?B?S0M0aDRYSXNQczhLNmszay9xSXU4V2UzQ0p4K200ZWVMMU44QnZiWWxIUXVS?=
+ =?utf-8?B?TkNEOTQwQ1RIMldhM1htaGFPbEJOYkZmZE5vUUhHYjhGVCtNK25RSDNyZE9V?=
+ =?utf-8?B?cEFvTGJrTktIVms4WlVldG5tS3F2S3RwVWJaZ29CZk0wOFdaUWQvWldMUFdV?=
+ =?utf-8?B?elJ1ZDFQN01YeDE2cWJ5NEpiblJkQWR2RGtod3dzY3o0eUsxRUswcWoyYnFM?=
+ =?utf-8?B?UlBwM3ZJczJXdFV1cVJKUUZHMGt6M1BNVHRZS3RrV0xLWkZWVWVPSnV4ZUdL?=
+ =?utf-8?B?c2V3ZG05MXR1dHJqUElTU0FKRnd5Sjk3UVlWUUxSMEdjRlFCZktyZUdGaHZW?=
+ =?utf-8?B?bFZob00xRjlQbSt0ODRuN1p2YytQRW11TVJKT0JJZHJIOU1IYTg5YmVldHNP?=
+ =?utf-8?B?blRCV052VDBMQVpZbU1VQjFDUDlvcW9RNCtwdU9GK0l4M1JZTlJad1ZEallE?=
+ =?utf-8?B?eU1BMmI5eVI1QTd0M2FEdHV6ZVllZ0tLVHAvS0tjc1l3amlMcEplRFBoK1JZ?=
+ =?utf-8?B?WnM0c0RwcDJqem4rcnBnWkg5QnJoZ0kxOWdpcExWRFFzMUJManRJT0wzY0Iz?=
+ =?utf-8?B?aklHeS9aZFFjNDdVaWtIVXZSOGtCdkEwc0RHeFVVeVl2M3psRmFmR2lFNU5n?=
+ =?utf-8?B?Z0tMMFoxcEhLTFUvSEZ6S2dMdVBZbGFnUzJTNmlqZDRTNUh6bGYwZzBvb0ZV?=
+ =?utf-8?B?ZVhlWCtZZDlyV24xczUyaHJXQi9YWGpDdlJGMDZMR2RjYndPQjVmUzJlbG4r?=
+ =?utf-8?B?U3FNYmtEZ0pmLzR3ZmFoNFpRY2hpRlVHV2drTTI0OE1xWHUxWDMydTZEY1dG?=
+ =?utf-8?B?amlUT0V2QzVzSlVnREVhL280eHZhZEhJdEU5SmNrYjRNYXR1emNSSzc3QWRJ?=
+ =?utf-8?B?TVJ3WS9HL0F5SE02ZHJ1aWlpNmFWTDBYWkxoUVNnT2VEMWtHTndLbWRsczRy?=
+ =?utf-8?B?OG1CV0QwN1dkbUFvQU8xbUpkL05Zak5FdDRYYzUvVkJPb1dYNm8zQ3ova1g1?=
+ =?utf-8?B?Qkc3Wm9QZEJadjdKLzZyZ0Mwbk9FTkNKYzYrdXpRdGpVOHpmdUpHc1hMc3ZU?=
+ =?utf-8?B?ZWxCZnZHQk8zTnBqTGJzMDMrYTl0QjlQSXRHRkxwZzN5QzlBL21Gck1UNXg2?=
+ =?utf-8?B?TndiYzVPS2xINTJBL21tLzJrZllwRHI4cXpkbVBqQ0NUbTVtVEFma2ttMlFi?=
+ =?utf-8?B?Wko4TGFMaFg4K2kvQUY2UWRkWWU3RXRqSnJocjg3aGczcnNTeFhoaGhxK3Zn?=
+ =?utf-8?B?VjYwckdzd3FyZXh6MHRiaGxpSmpEaXJ3c21SbFMraEZkUEtYeTlhcmtqNk9V?=
+ =?utf-8?B?cjBPYkp2L3g2SHd5SVlEVkgzdjJqVU9wNU40NDhUQzZRdEE1V3pzRm5LaVBJ?=
+ =?utf-8?B?ZUJBcHREV0VYUXdDMVdvQVgwZjR0QkhTTW85RFNNT2J1QUZKYUZEMzRMaGFL?=
+ =?utf-8?B?dVNMZXYzdG9wK3dLbFNjdGcvWEQxQk1iT3V2UU44MjZwS3A2czNjUkFIQWpy?=
+ =?utf-8?B?d29zYTM2TGovL3Z2OXFzYnhqdjlsRTRyV0QvZ3N6R21FQXNwTVZDRjdEUUcz?=
+ =?utf-8?B?NHJBRXJ3Z2twRW40WDQvWWhydFh4RGw0TklEMnpXcW01Y1czR21tckl0SWZk?=
+ =?utf-8?B?OFdqWE1GQ3pyYWNLYmlkMjZLZTJyK3hMU1ZNTFFOZTJkbkxqcXNTQT09?=
+X-Exchange-RoutingPolicyChecked: XnsjpQzRMzP7/450huOj1NldlhgsqypQ0i1TLfVtpp+7PnnnbIPHWDcmj1oULnNqd8b17JemqD2ygHphC4/LYld9uEqbbZCrYo0VdIwqFLPrer1xoysVPoOQKnWLT2TbRJWyM8uvVW3pudVX2+cGRsZWISSsvCCu8rO38DVcqxxll6MNPnkcrXQRzrL66C8Oh+uNPTnrgXY1IC3PCIA6XAG5ndkc9bQJZpyh9jdpnlQD1rE/FmqjyYtnXyDqZeV9aWXe+i8D1z1YOPtscxvebxGnYU5NNx6Fkb2UenkFhzM12kwWyrBTnokFkW1MxGBIHq0G7SxWg8kmhwdjsOoS9g==
+X-MS-Exchange-CrossTenant-Network-Message-Id: f3a564e2-699d-465b-b0fb-08df4ed4e9ef
+X-MS-Exchange-CrossTenant-AuthSource: FT1PR11MB960200.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 11:26:16.7532
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 11:27:27.7876
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7gNNXVqv6fxgJn0Bnxt3yqViudv3I4XFOsTfmpTTj0/OIZQ8BS66nrcb1Zfs+6u1BBKKTsjtu9iz0xbEukwZLbxynbVRhWMIDe9PdzXpIABuo6/BgN69uKZJKrKWk8/2
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI2PR04MB10189
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0aFAx3W+Ut+QhvgVi7UTkNFZx/8K7/dL8YegRqKJlmzLqOgEh1pk6HSFDSr80gldIQiWdrPYpeULIROukrIBGQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LVWPR11MB9884
+X-OriginatorOrg: intel.com
 
-On Fri, Nov 27, 2026 at 02:50:31PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] spi: nxp-fspi: LUT_DUMMY_DDR operand halved in
->   nxp_fspi_prepare_lut()
+
+On 28-11-2026 11:43, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] drm/xe/hwmon: wrong pwm readback in xe_hwmon_pwm_read() for
+>    non-stock modes
+> - [Medium] drm/xe/hwmon: xe_hwmon_set_user_fan_pwm() clobbers user table
+>    in mode 0
+> - [Low] drm/xe/hwmon: missing point count check in
+>    xe_hwmon_fan_set_auto()
 > --
-> 
-> commit 1599225157c651da7c372805ec30cf72cfe8b69c
-> Author: Miquel Raynal <miquel.raynal@bootlin.com>
-> 
-> spi: nxp-fspi: Consume dummy cycles directly
-> 
-> This commit enables the dummy_cycles capability in the NXP FlexSPI driver
-> and replaces the dummy byte-to-cycle conversions with op->dummy.ncycles.
-> 
-> > diff --git a/drivers/spi/spi-nxp-fspi.c b/drivers/spi/spi-nxp-fspi.c
-> > index 66cb58f95fdb1..e6fdded67a00e 100644
-> > --- a/drivers/spi/spi-nxp-fspi.c
-> > +++ b/drivers/spi/spi-nxp-fspi.c
+>
+> commit 562936f0b505f7da573995f262799f779e7aab25
+> Author: Karthik Poosa <karthik.poosa@intel.com>
+>
+> drm/xe/hwmon: Expose pwm[1-3]_enable
+>
+> This commit exposes the pwm[1-3]_enable hwmon sysfs attributes to select
+> between full-speed, manual user-table, and automatic firmware fan control
+> modes, and documents them in the Xe hwmon ABI.
+>
+>> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
+>> index 78ef926feffcb..b6214ef933165 100644
+>> --- a/drivers/gpu/drm/xe/xe_hwmon.c
+>> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
 > [ ... ]
-> > @@ -567,8 +567,7 @@ static bool nxp_fspi_supports_op(struct spi_mem *mem,
-> >  		return false;
-> >  
-> >  	/* Max 64 dummy clock cycles supported */
-> > -	if (op->dummy.buswidth &&
-> > -	    (op->dummy.nbytes * 8 / op->dummy.buswidth > 64))
-> > +	if (op->dummy.ncycles > 64)
-> >  		return false;
-> >  
-> >  	/* Max data length, check controller limits and alignment */
-> > @@ -652,16 +651,15 @@ static void nxp_fspi_prepare_lut(struct nxp_fspi *f,
-> >  		lutidx++;
-> >  	}
-> >  
-> > -	/* dummy bytes, if needed */
-> > -	if (op->dummy.nbytes) {
-> > +	/* dummy cycles, if needed */
-> > +	if (op->dummy.ncycles) {
-> >  		lutval[lutidx / 2] |= LUT_DEF(lutidx, op->dummy.dtr ? LUT_DUMMY_DDR : LUT_DUMMY,
-> >  		/*
-> >  		 * Due to FlexSPI controller limitation number of PAD for dummy
-> >  		 * buswidth needs to be programmed as equal to data buswidth.
-> >  		 */
-> >  					      LUT_PAD(op->data.buswidth),
-> > -					      op->dummy.nbytes * 8 /
-> > -					      op->dummy.buswidth);
-> > +					      op->dummy.ncycles);
-> >  		lutidx++;
-> >  	}
-> 
-> [Severity: High]
-> Does passing op->dummy.ncycles directly to LUT_DUMMY_DDR halve the dummy
-> cycles programmed in DTR mode?
-> 
-> In DTR mode, FlexSPI runs the serial root clock at 2x the flash SCLK rate
-> and LUT_DUMMY_DDR counts DDR half-cycles (2 * ncycles).  Previously, DTR
-> callers doubled op->dummy.nbytes to account for two transfers per clock,
-> and op->dummy.nbytes * 8 / op->dummy.buswidth intentionally did not divide
-> by 2, yielding 2 * ncycles.  With .dummy_cycles set,
-> spi_mem_dummy_bytes_to_cycles() divides by 2 * op->dummy.buswidth when
-> op->dummy.dtr is true (and direct ncycles callers pass full SCLK cycles),
-> so nxp_fspi_prepare_lut() now programs half the required LUT_DUMMY_DDR
-> operand and breaks DTR flash reads.
+>
+>> @@ -1209,9 +1230,88 @@ static int xe_hwmon_fan_set_auto(struct xe_hwmon *hwmon, u8 fan)
+>>   			     PCODE_MBOX(FAN_SPEED_CONTROL, FSC_WRITE_NUM_FAN_CONTROL_POINTS, fan),
+>>   			     0);
+>>   	if (ret)
+>> -		return ret;
+>> +		goto fail;
+>>   
+>>   	fi->fan_table[USER_FAN_TABLE].point_count = 0;
+>> +	fi->pwm_enable_mode = XE_FAN_PWM_AUTO_STOCK_TABLE;
+>> +	fi->is_full_speed = false;
+>> +	return 0;
+> [Severity: Low]
+> Should xe_hwmon_fan_set_auto() call xe_hwmon_get_fan_point_count() to verify
+> that firmware cleared the user point count to 0 before marking
+> XE_FAN_PWM_AUTO_STOCK_TABLE active?  The v5 changelog notes that user point
+> counts are verified after auto-mode writes as well as table activation, and
+> both xe_hwmon_activate_user_fan_table() and xe_hwmon_set_user_fan_pwm() do
+> this check.
+>
+> [ ... ]
 
-Correct, I double check the RM, the value here in LUT should be 2 * op->dummy.ncycles.
+Changed will be updated, I've initally added then removed as
 
-But the value here do not impact the sample result, because current flexspi use external
-DQS to sample the data for OCT DTR mode.
+it was not necessary, A successful return of setting user point to 0 is 
+enough.
 
-I test on imx8ulp with one OCT DTR spi-nor device(ID=0xC2, 0x84, 0x3a), no issue find.
-
-Regards
-Haibo Chen
-
-> 
-> For the same reason, the > 64 check in nxp_fspi_supports_op() no longer
-> accounts for the 2x factor when op->dummy.dtr is set.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com?part=18
+>
+>> @@ -2054,12 +2168,20 @@ static int xe_hwmon_get_pwm_from_pmt(struct xe_hwmon *hwmon, int channel, long *
+>>   		return -EOPNOTSUPP;
+>>   	}
+>>   
+>> -	xe_dbg(hwmon->xe, "fan %d PMT active PWM value: %u\n", channel, pwm);
+>> +	xe_dbg(hwmon->xe, "fan %d: active pwm from PMT: %u\n", channel, pwm);
+>>   
+>>   	*val = pwm;
+>>   	return 0;
+>>   }
+>>   
+>> +static enum fan_table_type xe_hwmon_get_active_fan_table(struct xe_hwmon *hwmon, u8 fan)
+>> +{
+>> +	if (hwmon->fi[fan].pwm_enable_mode == XE_FAN_PWM_AUTO_STOCK_TABLE)
+>> +		return STOCK_FAN_TABLE;
+>> +	else
+>> +		return USER_FAN_TABLE;
+>> +}
+>> +
+>>   static int
+>>   xe_hwmon_pwm_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
+>>   {
+>> @@ -2074,8 +2196,9 @@ xe_hwmon_pwm_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
+>>   	switch (attr) {
+>>   	case hwmon_pwm_input:
+>>   		/* If the user fan table is not populated, get active stock pwm */
+>> -		if (!fi->fan_table[USER_FAN_TABLE].point_count) {
+>> -			xe_dbg(hwmon->xe, "user fan table not active for fan %d\n", channel);
+>> +		if (xe_hwmon_get_active_fan_table(hwmon, channel) == STOCK_FAN_TABLE) {
+>> +			xe_dbg(hwmon->xe, "getting active pwm for fan %d from stock table\n",
+>> +			       channel);
+>>   			switch (hwmon->xe->info.platform) {
+>>   			case XE_BATTLEMAGE:
+>>   				ret = xe_hwmon_get_pwm_from_pmt(hwmon, channel, &pwm);
+>> @@ -2084,13 +2207,18 @@ xe_hwmon_pwm_read(struct xe_hwmon *hwmon, u32 attr, int channel, long *val)
+>>   				ret = xe_hwmon_get_stock_table_pwm(hwmon, channel, &pwm);
+>>   				break;
+>>   			}
+>> -			if (ret)
+>> +			if (ret) {
+>> +				xe_err(hwmon->xe, "failed to get active pwm for fan %d, ret=%d\n",
+>> +				       channel, ret);
+>>   				goto unlock;
+>> +			}
+>>   		} else {
+>>   			/*
+>>   			 * pwmN writes set every user-table point to the same speed,
+>>   			 * so the first point gives the cached manual PWM percentage.
+>>   			 */
+>> +			xe_dbg(hwmon->xe, "getting active pwm for fan %d from user table cache\n",
+>> +			       channel);
+>>   			pwm = fi->fan_table[USER_FAN_TABLE].fcp[0].speed;
+>>   		}
+> [Severity: Medium]
+> Can reading hwmon_pwm_input return the wrong PWM duty value when
+> pwm_enable_mode is not XE_FAN_PWM_AUTO_STOCK_TABLE?
+>
+> When pwm[1-3]_enable is switched from 2 to 1 before any flat write to
+> pwm[1-3], xe_hwmon_activate_user_fan_table() populates USER_FAN_TABLE from
+> STOCK_FAN_TABLE with a multi-point temperature curve.  In that state the
+> points in USER_FAN_TABLE do not share a single speed, so reading
+> fi->fan_table[USER_FAN_TABLE].fcp[0].speed always reports the lowest
+> temperature breakpoint speed instead of reading PMT on Battlemage or
+> interpolating the active table against package temperature.
+okay, we can return active pwm, that fan curve is not flat.
+>
+> In addition, xe_hwmon_get_active_fan_table() returns USER_FAN_TABLE when
+> fi->pwm_enable_mode is XE_FAN_PWM_UNINITIALIZED.  If a mode transition and
+> its xe_hwmon_fan_set_auto() fallback fail after clearing
+> fi->fan_table[USER_FAN_TABLE].point_count to 0, reading pwm[1-3] returns
+> stale or zero fcp[0].speed instead of -ENODATA.
+>
+> [ ... ]
+okay, XE_FAN_PWM_UNINITIALIZED state shall be added.
+>> @@ -2125,7 +2263,48 @@ xe_hwmon_pwm_write(struct xe_hwmon *hwmon, u32 attr, int channel, long val)
+>>   			ret = -EINVAL;
+>>   			break;
+>>   		}
+>> -		ret = xe_hwmon_set_user_fan_pwm(hwmon, channel, (u8)val);
+>> +		ret = xe_hwmon_set_user_fan_pwm(hwmon, channel, (u8)val, false);
+>> +		break;
+>> +	case hwmon_pwm_enable:
+>> +		if (val == XE_FAN_PWM_FULL_SPEED) {
+>> +			ret = xe_hwmon_set_user_fan_pwm(hwmon, channel, U8_MAX, true);
+>> +			if (ret) {
+>> +				xe_warn(hwmon->xe,
+>> +					"full speed enable for fan %d failed, ret=%d\n",
+>> +					channel, ret);
+>> +				break;
+>> +			}
+>> +		} else if (val == XE_FAN_PWM_MANUAL_USER_TABLE) {
+>> +			enum fan_table_type source = fi->fan_table[USER_FAN_TABLE].point_count ?
+>> +				USER_FAN_TABLE : STOCK_FAN_TABLE;
+>> +
+>> +			/*
+>> +			 * Manual fan speed control using user fan table.
+>> +			 * If user fan table is not programmed, it would be initialized with
+>> +			 * clamped stock points which allows manual control with some
+>> +			 * default points.
+>> +			 */
+>> +			ret = xe_hwmon_activate_user_fan_table(hwmon, channel, false, source);
+> [Severity: Medium]
+> Does setting pwm[1-3]_enable to 0 (XE_FAN_PWM_FULL_SPEED) overwrite
+> fi->fan_table[USER_FAN_TABLE] and leave the fan pinned at 100% when
+> subsequently switching to mode 1 (XE_FAN_PWM_MANUAL_USER_TABLE)?
+yes, after switching to mode 1, user is expected to set the fan curve 
+through fixed pwm ie. using pwmF or through fan curve points ie. 
+pwmF_auto_pointX_temp or pwmF_auto_pointX_pwm
+> Calling xe_hwmon_set_user_fan_pwm(hwmon, channel, U8_MAX, true) replaces
+> fi->fan_table[USER_FAN_TABLE].fcp[0..1] with 100% speed points and sets
+> fi->fan_table[USER_FAN_TABLE].point_count to MIN_FAN_CONTROL_POINTS.  When
+> userspace later writes 1 to pwm[1-3]_enable, point_count is non-zero, so
+> source becomes USER_FAN_TABLE instead of STOCK_FAN_TABLE (or any previously
+> configured user table) and xe_hwmon_activate_user_fan_table() re-applies the
+> 100% full-speed table.
+yes. Xe is not storing the table between the pwm1_enable mode switches.
+It shall be done by the UMD above it.
