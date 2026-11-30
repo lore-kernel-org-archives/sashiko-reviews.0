@@ -1,99 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796069420;
-	b=yeyP1eD0djB0eJkdayzvqYdEpylR9Hg4w0AqFoKINYeBqtKNdotG36q/KEQry3JAZCeW
-	 utjfz2NVbAsg8RVr4jXDPsRgFhil3wQXMVrJzznMsk4LAAn6/92EwYOZkE0EdsUM0m4ls
-	 zm80wlPijzMYWGRijlzkMXAc4QVLct7a5pNJvBaxUN1qffGLTOZUNvk0MlBnvmrMYUlJ6
-	 /ZG6upf4JwjcLlziUdXMPQ7N6jIxZfn9K7gYSmU0ghod32tlcedJXx58/qzAr45FjJFUA
-	 H48mai057JNDS7gXQVX2LdhXVrmUJaG5lHIuPJWJ4H5wlFwUrL82FJb8jHBzGZYMX1g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069420;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Hlj2bD1pu80CnPqVDf7YuxxFuayDdGju6L1NBypYbs8=;
-	b=J3UDH+kJHdg4gduJ+fG93Heii2WBeaVHpKKPrQwJFCP/optK++sdIfYs73fZ7ynkb37Q
-	 LPl2fNE+ls9sxC3/VJ6Ap8mP0qN0OIJJkyEarLWyyPLZ++2Z5gvOthrSA9N5pHo8u7AG7
-	 QZKkNq//Ytxz8IOekyZR/USp8nBxnDV/56vHKJwo9MT3APTRJMSM+6irJxcMNuW2blnED
-	 x9EehtixPo1lsUd/+r66ppeevxObA2H2GFS6fW35sp4On+BbgNhvg7mBpTN+VxpEt186o
-	 LQK0Cu+yjlHvMZliA/in4KPZ8dSGVGiMUZ/+gmPQ/jwmPed9b/z+EyDRFCN2PzlH94Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zqf0xRuX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
-Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796069714;
+	b=wVsbcuULaVfUv3y6Vz+LN0yA5YKEjvaHxkpyCwiMJRFFLD6XE7tp+a7Z9nbSNjkR0qQ8
+	 ih7ZGNNOlFJMME7HG/BxRt7j2/X01n2bmqftHpPF3qTAYMFBjEThVgJXGlj/RGXFOlNUf
+	 6O0yHtNBwJvNAake2EvfA3aJwwFum/6oQMH+GAzOfHYqzevsz6cN+pLg3cWv+fy2dnbW/
+	 RSHz3Ur/oAwbb/KpmSGWI8ah8LoB2wX4Loa6P+SsRZ9MifTDc+PkRpzdGHMTwZjnfohzV
+	 Jf7DNnDkvoghdpaEhUSo1sv7TTR/SRep+2NHtl/rToNAiWDKaZnYXquU8bg25+wuAVQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069714;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=klZdiPSxoJq+1EYyKvLmOoSGHvcNMRT5YzEq0AUwtX0=;
+	b=iI+xvZ5XtsAEVq7PnPwAECoSqShnhFSBXkZn9JKD8LuNcOOpNp8wNDBSwX0lERG0OOlW
+	 KEqK45FSIlvPwmRDF3NglqgcXvmiwMCUA6AY0bzyK2Pykof0zcIS2XGvtM8X8P5YlGEJ5
+	 D0fVeafGVCmqIzD0UUn/jlV9J4p86Zm1YHNKhZZ/wWSqKQyzCxXCDZHwEGdO8F+hGVeZD
+	 KqXY+o2hIPDy82lhZ7rbcaUuVLhiI9ngV3w2YoV+Z82gDRmSMNkC1Hrfk4mznXHGEPlE/
+	 X34lju59LEa74M21rF6J0gXHV4m21WWxGcXChVQQYTTuKMDh9bxZfl2Sp1YPvj/FU7A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UKTEuMSz;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38E65606A320
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 20:10:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38E65606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08506606A325;
+	Mon, 30 Nov 2026 20:15:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08506606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zqf0xRuX
-Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67db35e7953so10916002d50.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 12:10:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796069419; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NVsShwzobZSqHT+3ZWznxvYMz/03SLMD2GjbrUbUfz2z5WYCiGan1mG1xpqweUcSWD
-         hvE8M1tO1uMxzHyV5U021r3TsyJy3+jqWa2QYNghOhXkhw0JpkEcX90CR5sGRuDl/cPm
-         FGFyZMUCrnDqKuXIHW86WQj6xLtV+fgZmcybz33DPMTYxNDC6QMLFgrDr4lHgepllIBc
-         l8qzPhXUlpfz47fOlAsj9EGjcw6cxV+LA8enC7cDYJ72Ag71UKQyL8vVBCXJCBWhPG9o
-         6zhdlM3OdfGsm6jvNe+NY8OPuPbHTlaSTJ+v8h/x5UYb4SK3eJrahrbEGZ7+J2c3pU93
-         C8rA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Hlj2bD1pu80CnPqVDf7YuxxFuayDdGju6L1NBypYbs8=;
-        fh=uA360uvxR9S0K/Y4Lovo7aIaGlBwzVBnnb2BKWupr/4=;
-        b=M3hakNNHrLOJYdJJjVr5SbMrcrfJWB/aipsfe1BeZxZd4B2YbGr4ndXPnkcrNnFHmG
-         ZZAT+NYW++P0iEm9aqWniPJTw3/rDwhtcozFEy0twQydcWmgAl6HeKaulawZi6Z/hAiJ
-         7cjBNWxN/8iOqDICeWsR+IBtr0nvH/mqaNCzFy8P8sgq38iDCedc/6+Xwd022FT4aRmF
-         Jk8pTKZV8IyxKeNnVIkXiIFB0FVM0AmaAXQQNmuOH0rPp+Mf5BelMqZRfhZFYHB3rY4w
-         iubx+M6bGk8rzhnGY3FluAs/Ybla5KtqhB9jsR8aFw/b51C9HYvfYH2oFFj96qhMv8BH
-         E88g==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796069419; x=1796674219; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Hlj2bD1pu80CnPqVDf7YuxxFuayDdGju6L1NBypYbs8=;
-        b=zqf0xRuXEtwUKPhTf6nylPf7PYXID+0Vvl2zNW2Pgz7BBA/VdiOpGpooiiNP50bxXu
-         vFfj8yhlPR6HjfCNUNz6adxTPH8gVHYOTUNzJ3CBz0tzC7DTdoYX3cl3GgJTD0/d8Um5
-         DakJs7NduaM2grsrWYVkoTRN7dLq0Xq3qLwcGOOtHysdr0gA/39zPcgUd3xG/YYg3K1d
-         BkAbaHrbr4iFMZv1F+Tig9e6BdyRjVaKnYf+3TP83IxQf2RbYXDLJqLyYgl08M/eEc0Z
-         GhDB2gmxJpQOHIY59vCxI5Cp9YC9GfS/YwzX4MGmGs1bB2OMv2V3gSTWfMtlv/QOlBPy
-         1aJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796069419; x=1796674219;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Hlj2bD1pu80CnPqVDf7YuxxFuayDdGju6L1NBypYbs8=;
-        b=bYi9Bh4PvDgMLVPR1DOxpJXcYo4mqap3WD+YI2Tjqd7npvOKRbslxWJE94GDhyBMBv
-         5fwSEuGKm70xPjZf5vhPscgXJHp7hT1RpG2mc3/iiQnzoKgGwHXsBKPBbAdrL8hGlKg9
-         Gkb2xCO7Tzas67G625EehegkGs84Kx5qMfNaemLUpAQSFrfxbrBpF45GXGp+7WaVAr6i
-         bwHS9z6g1fjtFGrM1R6emhXcA1udKHSg1lAfeOismlUkGvhz1rPcOPScRGsISOvzNF4S
-         avmq9Hl+A4C/XT+1X4OALH8a+m+AWsZ5yeihc/gnx/ItKNCKoYXAbtjucjYNSQ7QVeQc
-         hfYg==
-X-Gm-Message-State: APuU4Z9ohyhyd5hMsY8eThy07qX1SB5i+Fr/QahK3aTr+dIfo2qHTukH
-	JX+unOXJDcQ9Wzot2FWS+GLKi942XG0qa+JfFxsePQzWEAbppD5L0HJ1y+2geReJ91nAG22V65/
-	KVTIDBswxmH081YIEpoNBErDw4a82fJS9L9gT
-X-Gm-Gg: AZFdTZejL32gc/NNttd0CvoIrDtWcerUxiK+5+s2tvxutqCKi4TbazQ2ILThMj1Dvgy
-	fNQPO5U5w9QxV0352ULYx9AyE5BAva3ubMoDZWPbUi20RHBWNMBo/z23/XSgg/KcWeKmip914xt
-	pjGXoaSTmMJMjkAoRAq1haIUJXdJOf9+Z+6Z8GxAEujJqVVOOELEOL4K/08Wib1L1GgOL/pRO4Q
-	vyvf70UxreUGI1H0EqrBDbpjUBJgY6zR3Aw8Mk3E80FhPP7kqj8UDR9J7BMWEPRTOj6CLa5LTF1
-	3WDAzXnxyru5VJxXbpJjuvdjT6f/Nv6esdnqLrbfnZ4c3LZHH2Y/W7w21BifB8uKrgtQv1V9GpL
-	K3yCsT6ERGPBSx9umT9heDXA0RnpUkQpAfOIma4lO6LPCVmqFFj6qrdUmn6cFZMZhZAM=
-X-Received: by 2002:a05:690e:1209:b0:67d:c588:e55c with SMTP id
- 956f58d0204a3-67df42cdb00mr12511889d50.5.1796069419078; Mon, 30 Nov 2026
- 12:10:19 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UKTEuMSz
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUI4cMM2201166;
+	Mon, 30 Nov 2026 20:15:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=klZdiPSxoJq+1EYyKvLmOoSGHvcNMR
+	T5YzEq0AUwtX0=; b=UKTEuMSzC1uweRlSmUxtZIRy2USv8GsK1diyDFsjYnDkh6
+	r7D1dWob9TaXgRGDLZr2gybYB/3tQyZzC1kz8Ya/2N3NvLUs4kq5ekQZqRb0fswN
+	hqZ7gU5viluGbZVacxiWn6IbSsq1h6Kqd2mK9FqW0bLHfd3Jsu8MVEmnULrmTcE8
+	WhsxIw3u2XJYhQ8UGlcivmOU1toRE3lJVX/Uy9CS5bH8SwssHdvF1e/luoy783RX
+	k8v1Qz/DNJANhrBHLLdOn3Iemh5xqY8foj9PSDNc1/5VlaATN+GFULM8QmTsTnj7
+	HhAi9S2JtBOi8EjBKRTZ9MQB+3D+ibri89g5rqQg==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmt1ny0-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 20:15:06 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUHoh0Y1755005;
+	Mon, 30 Nov 2026 20:15:05 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j8a9jxc4b-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 20:15:05 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUKF4W867043838
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 20:15:04 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7F9EF58054;
+	Mon, 30 Nov 2026 20:15:04 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4DA015805C;
+	Mon, 30 Nov 2026 20:15:04 +0000 (GMT)
+Received: from e (unknown [9.16.46.225])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon, 30 Nov 2026 20:15:04 +0000 (GMT)
+From: Dave Marquardt <davemarq@linux.ibm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-scsi@vger.kernel.org
+Subject: Re: [PATCH v19 01/13] scsi: ibmvfc: fix IRQ leak and guard
+ deregister on channel reg failure
+In-Reply-To: <sashiko-outbox-231566@kernel.org>
+References: <20261124-ibmvfc-fpin-support-v19-0-2aaffe5fe7d2@linux.ibm.com>
+	<20261124-ibmvfc-fpin-support-v19-1-2aaffe5fe7d2@linux.ibm.com>
+	<sashiko-outbox-231566@kernel.org>
+Date: Mon, 30 Nov 2026 14:15:03 -0600
+Message-ID: <871p82cbzs.fsf@linux.ibm.com>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,69 +93,70 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130180425.150703-1-a.s.protopopov@gmail.com>
- <20261130180425.150703-5-a.s.protopopov@gmail.com> <sashiko-outbox-241768@kernel.org>
-In-Reply-To: <sashiko-outbox-241768@kernel.org>
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Mon, 30 Nov 2026 21:10:07 +0100
-X-Gm-Features: Aa3M54qaUscRNI0jT9Q8E-HIf8NIejRSre3QtpLMqDZZdLrPjaoPFDh0t3fneik
-Message-ID: <CAGn_itxngd3NsWqLK4Q8gWoacdCmOgfqbrr836AtAVRZ4piu0g@mail.gmail.com>
-Subject: Re: [PATCH v2 bpf-next 4/5] resolve_btfids: Do not tag functions
- whose callers break on a skip
-To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: 2zo1D-OfEftR3x7itwjblb0UORukEkFk
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA4MCBTYWx0ZWRfX9CWTCs+0wOsr
+ cRbDXakknibXfvpKfdBoEd0S55xlYq7SGjSdFiN/gPSBo26M6CfOG38z/uN2BXg0unYxGo3yfKh
+ lcBYw7qF3VsoJj0y0QJIPpokJlhWxuRHopTknSl++KcXn6tIwOdW4Lbeo9ZmvL9oktGUPqNahXC
+ 4fQ56YUtbSRpTdq/F2yYLqwKZdhHCij0we07RRKN/9ylr20YWfxRYJViZxLY1Zozv5QMA6XlPf8
+ jvpK0db4kVcT3wSM0gLZyeJoelnshEVtIolOgS8PYVWBP9RHtV9EJK5YfGo5z/qKYLvNJWeTKpe
+ XnNL3p5yRZDo8D2a93qUcfrwLzfUJ8nL8RZU9nayrADygbzQis4H/e+xrggMx2YFnUNl/YiPi3n
+ 9V9mUGj6ipjFsWmF/ApD8gEx/csyN68NWYujBo5aNWD+Q970/JKZTQESON/XExm/aFiJens/wgl
+ CSohAXPC2txSUE08v2w==
+X-Proofpoint-GUID: 2zo1D-OfEftR3x7itwjblb0UORukEkFk
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA4MCBTYWx0ZWRfX69VffLqPvu9j
+ DB5fTBT4E3Pp+w1QM8g8OBaARrnbiCOttPD1ktSYDGtLArQRcAZbUcjLvY9GuUOFraHnyJI2Z8s
+ cHC339+dnmZ2o1wZKy6sJkKnNc0qvtw=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0dd94a cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=EoMI8XKPw0RigoZnCbIA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300080
 
-On Mon, Nov 30, 2026 at 7:02=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
+sashiko-bot@kernel.org writes:
+
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] resolve_btfids: excluded_by_name() omits d_obtain_alias() and
->   d_obtain_root()
+> - [Low] scsi: ibmvfc: missing Fixes trailer for commit 39e461fddff0
 > --
 >
-> commit 479ac467ac3a9800596af92b0a8c1b53839d7fc5
-> Author: Anton Protopopov <a.s.protopopov@gmail.com>
+> commit c52f4fb1ca94991b548f671385702800578be375
+> Author: Dave Marquardt <davemarq@linux.ibm.com>
 >
-> resolve_btfids: Do not tag functions whose callers break on a skip
+>> scsi: ibmvfc: fix IRQ leak and guard deregister on channel reg failure
+>>
+>> If request_irq() fails during ibmvfc_register_channel(), the error path
+>> disposes of the IRQ mapping via irq_dispose_mapping() but leaves scrq->irq
+>> populated with the stale virq number. A subsequent call to
+>> ibmvfc_deregister_channel() during teardown or reset cleanup then
+>> unconditionally invokes free_irq() and irq_dispose_mapping() on the stale
+>> IRQ descriptor, triggering kernel warnings.
+>>
+>> Fix this by:
+>> 1. Explicitly setting scrq->irq to 0 after irq_dispose_mapping() in the
+>>    ibmvfc_register_channel() error path.
+>> 2. Guarding free_irq() and irq_dispose_mapping() with a check for scrq->irq
+>>    in ibmvfc_deregister_channel() so unmapped or unregistered queues are
+>>    safely skipped.
+>>
+>> Signed-off-by: Dave Marquardt <davemarq@linux.ibm.com>
+>> Acked-by: Tyrel Datwyler <tyreld@linux.ibm.com>
 >
-> This commit adds functions to excluded_by_name() in resolve_btfids so the=
-y
-> are not tagged for fmod_ret when skipping them breaks their callers.
+> [Severity: Low]
+> Should this include a Fixes: tag for the commit that introduced the
+> sub-CRQ IRQ mapping and cleanup paths?
 >
-> > diff --git a/tools/bpf/resolve_btfids/fmodret.c b/tools/bpf/resolve_btf=
-ids/fmodret.c
-> > index 8fa63cbfd3037..401c9b7d3d80c 100644
-> > --- a/tools/bpf/resolve_btfids/fmodret.c
-> > +++ b/tools/bpf/resolve_btfids/fmodret.c
-> > @@ -122,6 +122,15 @@ static bool excluded_by_name(const char *name)
-> >               "aarch64_insn_write",
-> >               "aarch64_insn_patch_text_nosync",
-> >               "tracepoint_probe_unregister",
-> > +             /* The error is right, but a skip breaks the caller */
-> > +             "vfs_mkdir",
-> > +             "lock_two_directories",
-> > +             "btrfs_lookup_csum",
-> > +             "ipc_obtain_object_idr",
-> > +             "idle_thread_get",
-> > +             "pidfd_pid",
-> > +             "ksm_get_folio",
-> > +             "__d_obtain_alias",
->
-> [Severity: Medium]
-> Should d_obtain_alias() and d_obtain_root() also be excluded here?
->
-> __d_obtain_alias() is a static helper in fs/dcache.c whose only callers
-> are the exported one-line wrappers d_obtain_alias() and d_obtain_root(),
-> both of which consume the caller's struct inode reference on entry.  When
-> the compiler inlines __d_obtain_alias() into d_obtain_alias() and
-> d_obtain_root(), its clean ERR_PTR(-ESTALE) return for a NULL inode is
-> emitted directly in the wrappers, causing resolve_btfids to tag them and
-> allowing an fmod_ret skip to leak the caller's inode reference.
+>   Fixes: 39e461fddff0 ("scsi: ibmvfc: Map/request irq and register Sub-CRQ interrupt handler")
 
-This doesn't look realistic that it will be inlined... I would ignore this.
+Yes, this will be added for v20.
 
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130180425.15=
-0703-1-a.s.protopopov@gmail.com?part=3D4
+-Dave
