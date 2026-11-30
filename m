@@ -1,95 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796013327;
-	b=n+wT+F+eQypn2hSaXpdIGPLQ1S/In9bXbjUi63IdgzDiuwmtt6rvdO0T9xZoAKinpNUx
-	 bnQrL38G48ZOn+NjNIBoV68BunF7jT7mQwBwqXwsOjYPjsGzp+b5K96aKWIQ8xmu2nksO
-	 N+WTOa0YGmvb92Q5FQ4CTt92H7+3gK+Seth1w/ihZElZebQX1Al978qkXa8DjUXJfPVI3
-	 IL7YlJMlffGD9k0fTR24TMzBE4hO8Qhvt/oiOj15xGqa4lfQu2jBURtw499b7i7C6w6tv
-	 5CciAeaSNyAZyAHygC8gaXJZG8yKKTGzjrom881+jghu7AkN0KmJaSxFUt7Jg+Oi8UA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796013327;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Content-Disposition;
-	bh=ovbAOfpVFXZnRXwxFy0DqA1kU3gURuYJa+QlbNZQr58=;
-	b=0rlETgbmSmW06ds1U+1uxHqkLjK8P5+AP9Y7TwMN3guYsS1y/tpMsbWxuBvJ6eokYs45
-	 aRt0BhyreGI3g6DFXHvIW7NK9wlpmhGtXiU9CdrPlVTf1henRX3QInilfVr3p5XJ34eir
-	 Mu8dMOpZt7lVg18OgN6q2Ijj4fNp6aBdMLNWlr/8TGDtNU6455Cfv8xkAzjAQB4ZKb6ll
-	 V3UXGgoUEajpJz9/9zDeVmAVjunQFGThM9bV76rKyM5BEVX6x5Zjh0tgBvzxRo1r7ICYm
-	 NUJAbywKN+CTu/itzLwEqe/+t2KLgWlXSOftT8b4i6C78mKA4OFoIHY3EKVfFCUa6Yg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AxJxab1s;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796020611;
+	b=PwPV3mv1aRFhuisWu67u8vqcgsbVhkbbB2nIibXO9ciilwONRzudNsNlM9Km3YuWKul0
+	 Uye3zzel/H6ovFZVX9pfLEMh/jP8YVYvgrpPcL/120YenpwUQAURujkqbjljNBFvuXLNH
+	 1tQlT40oupOcEGagCxVXNLJ/mr/18Ssjpdcc1jOJdHAY1qh/UpNUu42DkBvZoT+FtmfM7
+	 L91T3HQzwgVWb95CXjRo1AMhajcPHrL1iA0JLZAPMQPDZGywP4S2W2RRXO1E2179ddeSG
+	 xat/RpPwDxuBgyB7E/14quSz1aZBjnmI8mqd+IetYXbUKm397w9n6PScRA0F/XpYnBQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020611;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=jqLgMlxVIbtZuk/UGQ5T3gB7J0875gZ2PL2hNnkiOAs=;
+	b=pZq0B6pYvExUJvUgyYW221Cum/bvksRT0FL2iabB7AepOZSKeB1jIil/+7O/jHlF1ONd
+	 7XUvpi6qs76D7jMopSENKtM1edVo5VsrDN04P9ORuFuFXgSGGtgDS/Tbv45Z02k0kkrfz
+	 E0PCfWiY37V2kbC51vCVDJQsYcWiPrDC7kKIXALC9Kw4F6YopRkNMuR6gx/9/NskWQk8Y
+	 gy9BqqZ7OXzbbfxVLovvASqF3nzAUGq+TiDcajGj8w6+zeWeQeOIwQTM9rjca7sL/9uUe
+	 nF2PGWLDHy8jsBZAS8aJtSdIFh1YAljlC+gKS4NcSIRNLuxii8f8HKyyUANx1oNIcKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="AoAm/hCR";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.43
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010043.outbound.protection.outlook.com [52.101.193.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C06606A31C
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 04:35:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84C06606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C093E606A330
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 06:36:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C093E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AxJxab1s
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b563e32936so5526510c88.1
-        for <sashiko-reviews@lists.linux.dev>; Sun, 29 Nov 2026 20:35:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796013327; x=1796618127; darn=lists.linux.dev;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ovbAOfpVFXZnRXwxFy0DqA1kU3gURuYJa+QlbNZQr58=;
-        b=AxJxab1swFbkzThgwn3Rb5vxi5KXRN5Z5CznG62lHMHJ/+/8utlTfD6VRw7Ky34DJe
-         U4m/4s13N7+y8RV4u79MR8JvvV+FoF3nKvOBEDMitFJSFANBmjvrDh3vDqjLctmvWf0Y
-         cJSUYGdRV4Q+y0uAETTRyV1vgQRRMUNqmjoEHGk60gwDYlwaQwOO7AAKRCPma6Z6wCSm
-         EXT4c15XDtpWif9P+xCiTJ0jS4FqUYpONNED+6BwPT8rl8vAI0ocdf+VKEd7VUUzVJix
-         +ld65HIzArl1OSEsocffcNknQ6+V0ZDDjgf4Mn5rm+usfloA9JFh3LO/qJQ20Cg5vyLz
-         dCZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796013327; x=1796618127;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ovbAOfpVFXZnRXwxFy0DqA1kU3gURuYJa+QlbNZQr58=;
-        b=vCcQ6vusTR9qwn9jnB8Do2lLLkZ8r9aZRJayR9bvMjpUzmwGAEYDi1Y/RX9GJXbY8H
-         eZRW1rl3JKyXIxN9HVM5R9t65IY9b5PALSzEFMlqS5NsjpmLMMgu+gkL6ArRPJ5bFdZQ
-         bZHBb+FbYG0Aw9UmeqXNJcYADMOt950OSuZ0dSXYhpE6bJigha45bUoBvB40qqWYGkp/
-         av3R5lFkzNpSnMLnrRcaCqMospJv03lsVnRyHrEEM41thc/pydeP0b33qHJyHHGVkiEO
-         L/hqcqo/d7xEMa3urOdVQIzMWlPTsSCpqcGzj0GN9qL1iK5vega7FjbihSdQcJIu7Oys
-         fUoQ==
-X-Gm-Message-State: APuU4Z9ile/La/mHlo7Utq8/g0BrvFeVvj4yBOZzFEQoVIvHuOMTjQG5
-	H9eAcRlWwyCCXU3z0SEG8e7C4IdTBLUtZZ7+WO21fJY8JjaFZgsZWVWy
-X-Gm-Gg: AZFdTZdW3bUjWBIVeqzW338acxcGO+iGmqlubqBZcd3647XVN9CWt8921hPVH81wrFz
-	pmJplmcxkFGKOWttKUQz/EHw+25JzSx4mxvd9dktEeFTDSa9aRm/eO15Kly3m+K7gTz+EjIegHh
-	e47/NC2rUbh1QJEPFNIWrfNzOE8xgKKcx/SppFl5e9iRzM4xL1ddGaqezNUkfQKe6nsdFAYylLR
-	pPHiSBKe1Rm43IFGL/Y67NmU+isnXW//CpfoOcx2zcRTAwyOvSN6AOsLyGxkJd1j6wD1jUN2Wth
-	5gXAhCmHUYDKNh8W2SpHWjZjpnTE2oRIpE8yla48K5IqU2m2hRhZ+EcVhKZCEr85aonrMCqjCfA
-	Y30kwx8aNwXLoXsl6QF0llgbSVvJbIFwd4es8uVTKSGj7UugYlL+0fGdHePi364bHP7EtudNeCw
-	KDyYlW+AiDKk//gafwYAZ9J+IYEk+rz+09RQJ7SSeCTWYWpP+dXSZ+gcEZkKiZC4YOOaoRQ1/Qt
-	3WRfPbeXAy6tF3GqMaTtU7D+1pAZlJaTq7496vNfiFIcACXRYp+JBrAt7DzZvpDlLYqiBUIaUql
-	2Le++ZtE6rD2O1Kt+etovCWUiyPdiOZRDbnBcjmAoVfLbUig3MD99NrIh9+YA5y8iIDY
-X-Received: by 2002:a05:701a:cc96:20b0:1b5:8265:33a7 with SMTP id a92af1059eb24-1b5826535c1mr17564786c88.17.1796013326517;
-        Sun, 29 Nov 2026 20:35:26 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:ba7e:5b43:81b2:edf])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm86612454c88.6.2026.11.29.20.35.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 20:35:26 -0800 (PST)
-Date: Sun, 29 Nov 2026 20:35:25 -0800
-Message-ID: <aad705560d3d562f7ad7703092433a88@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Linus Walleij <linusw@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev,
-	Michael Zaidman <michael.zaidman@gmail.com>,
-	linux-input@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v4 03/16] HID: ft260: add GPIO support
-In-Reply-To: <CAD++jLkYkuCLgA27gQwzv4YW3Js5F4njJwDqCeG=5as1u_=KSQ@mail.gmail.com>
-References: <20261117200423.19561-1-michael.zaidman@gmail.com> <20261117200423.19561-4-michael.zaidman@gmail.com> <sashiko-outbox-219595@kernel.org> <CAD++jLkYkuCLgA27gQwzv4YW3Js5F4njJwDqCeG=5as1u_=KSQ@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=AoAm/hCR
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=r/NsDm2zeB523wBdOkn6biI9TlisNPVAJp7Gp6a6eM4vQZ3pVIZ5K1icmOLVdyimp4oibcLvHL/YZhPDxvo6VtW5exuWsrXIc62GX9aaZgVXcRZ9FqKIKHDMYAKGIeMxj1ieyzMxKk6qm7SbqA7JfX98t9dtJ0kxfI1Di4X6KlaKoTWTnnL+6nb9A8zYe/xOE0f0jzZ5/h5OWuhBoJ3chxzmP4GNA90sOFQyF78r69/83hhvMkQVp3QK8I9uJcjtdKTF6H1mA7fCFqnaNLk3ckNX+hykhFDcAzAd43ATfyhbSgxnj+9m+RbgskaHg2IwztQXdtHM00TGR5sB0obUWw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jqLgMlxVIbtZuk/UGQ5T3gB7J0875gZ2PL2hNnkiOAs=;
+ b=advhA+85kCTZQPf0DLPYJG3quDpseeyftwBRhPPmIirVIW+TVb3mGeCn3ROyea3QYcI10npDlBKlKtHnzCH/w0jyM2kX8sCpZic4cbxPf/0+u7vDgPz86x9gn/cialL8WRWEBBVAx4WlQsLv2upl/++/2pnA4J3dVOZnsgallp5vzIzrHgq4VrO3i8F2oBeDvpp7+qVnIVPA+YhmbcHoLlLm+NfEzNoNqIDbig1NIkKtCHntBCtGMx0zDU5Qju5L+q5kCn667+uXODXZ4JnbWn7nZxdVkgiGTrD5i4lNb652+mWL0i59b4Lz2cGKmRi2WtzYGOxCM5EDnCvIo9W4hw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jqLgMlxVIbtZuk/UGQ5T3gB7J0875gZ2PL2hNnkiOAs=;
+ b=AoAm/hCRkdGz5b5w+8rlPWMZAvaHQYmaLS4bBcYg42AGM+B2BpXb+xZH3IpDaZvCU46R5PNLZdhfJdv4MgaUK7m7+JPKp83k0Yf69ZndmS3PHhOQEGUY8aqPW7RK50gqs28rZbIVOL09P744Km6kvD5TWhHsvbd7SNnPKPeF73U=
+Received: from PH2PEPF00003857.namprd17.prod.outlook.com (2603:10b6:518:1::79)
+ by MN2PR12MB4391.namprd12.prod.outlook.com (2603:10b6:208:269::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 06:36:45 +0000
+Received: from PH5PEPF0000002E.namprd04.prod.outlook.com
+ (2a01:111:f403:c95d::b) by PH2PEPF00003857.outlook.office365.com
+ (2603:1036:903:48::3) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
+ 30 Nov 2026 06:36:45 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ PH5PEPF0000002E.mail.protection.outlook.com (10.167.243.8) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 06:36:45 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
+ 2026 00:36:45 -0600
+Received: from [10.136.44.188] (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 30 Nov 2026 00:36:44 -0600
+Message-ID: <5a8d8763-346e-4e38-b707-c91f67e0bcb2@amd.com>
+Date: Mon, 30 Nov 2026 12:06:43 +0530
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,92 +101,113 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 04/12] KVM: SVM: Enable hardware-assisted LBRv2
+ virtualization
+To: <sashiko-reviews@lists.linux.dev>
+CC: <kvm@vger.kernel.org>, Shivansh Dhiman <shivansh.dhiman@amd.com>
+References: <20261019210532.378628-1-shivansh.dhiman@amd.com>
+ <20261019210532.378628-5-shivansh.dhiman@amd.com>
+ <sashiko-outbox-178262@kernel.org>
+Content-Language: en-US
+From: Shivansh Dhiman <shivansh.dhiman@amd.com>
+In-Reply-To: <sashiko-outbox-178262@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH5PEPF0000002E:EE_|MN2PR12MB4391:EE_
+X-MS-Office365-Filtering-Correlation-Id: c0db5dd5-ede7-4270-5085-08df4eac4dc5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|4143699003|18002099003|22082099003|10067099003|11063799006|56012099006|261102123227099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261021121427099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	mhEfNcSwff8RMkwcwcBJ+FxydkCiUO0ASGUWNQoPY68MYKZeQbkEAlHs3+lx85oaFVm7gaQRPCZNUqxdy58vOt5Ju4R6I4WdH3jHFvpMDquoDGEc4uc6Uyw4bQChF/hexpKLVjzlQYBxgpR1nq74+iPXWmUgfazP0KAZcZIOBCf/4lHAQysDoDn+JEH5haljaods9uld3T0MlPwJ0gkIppUUS3iato6LqSkXega8fJ8mvowi2cTC9prU7IQ8uzwPr3IQmv+4HTmrHwoN/igzR7B/JZK9oUq2Vfkic/iOg5mjPvghem4OAlLSwFT+n7US9YMKjOsvCC9qktFkZYgQ7WWcNe1aWiq9Vrl7O/1wgJVUvZBqbN1rK4q3qDWREkMn+PhP+Oaz2GT599x8rvlqr+F2Fvr72eDkBKPDua/qJCUy49vkTeM/ybC6HKL0Bbt0eR4oa07qafKoCPeqfRvgtuZ0TPYQ3O4el4UJi8EJuy8pzU+HyDsipbeS1ys/5Wj3SSXRhXR/tFbeczkgecB/YzF1t62tfWnkmOGsWxhr0UKrQkYyO7ES7C+sjRk1L8M/dyV7tMrF7Vf0JqrbC02R6a+Pvdnjf5n0+Tn6Y1g52wY3g9s450wjwaFO5spQEyH7r4l+Fqgna93Uhhtlp41J/nus9MozkcTAL6Ri940HJegtowBdNfvVScleAp0wWtoLk4dBlGHMHxY4uyjbrIjXXw==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(4143699003)(18002099003)(22082099003)(10067099003)(11063799006)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	lzv/V52PFB1z6ha5xvuELbQ3DZ3TTXMUE93Mgj/kxFsuqf7ryi2M9tQi48TcxaM2pISiqdPNFC3uYIHZzq2J+ygRD2CH4abyIMeAXTeBm/fU4aNt55J/XTIEWmNcGSQZUtTz5PDcxAEaW4kwTIFuq9EnC0nP/OCZJ7TF1XQUF+qgKA5BWFXVF0BSdx+Eb968q/Kd5KUur2O36i/zdhYf6STJxlDLNSDuoAB4PPqACuIFM2JwYhsrBbkvN/s//TEzVdM8S6w9uN+z/T+bLdyyTe0C7KMZb12j0KNSRb+jawObL+qAbXJYp8jl9ozWpJ/yNp9yo9ZTa7+2P5Zlqvry2IErZzfLOrPSE40lV7469lfxuosv9TorQON6IgoenE07iHOBam7elD3fELJ0l2dR9NTE3hJ/pbFTDQdqbVp0mfGFnN8tGIYOt+kOzGWAygZX
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 06:36:45.5268
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c0db5dd5-ede7-4270-5085-08df4eac4dc5
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	PH5PEPF0000002E.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4391
 
-Hi Linus,
 
-On Mon, Nov 30, 2026 at 12:17:47AM +0100, Linus Walleij wrote:
-> And yet your LLM inference fails to see what kind of architectural
-> violation this is. And this should be [Severity: Critical]
 
-Thank God LLMs still cannot figure out architectural direction on their
-own, otherwise we would all be out of a job...
+On 20-10-26 03:03, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential issue(s) to consider:
+> - [High] KVM: SVM: Missing VMCB_LBR dirty mark when toggling V_LBR in svm_update_lbrv()
+> --
+> 
+> commit 46b5fce40fe2fd2edafbeb3ed6f81f7158c27cba
+> Author: Shivansh Dhiman <shivansh.dhiman@amd.com>
+> 
+> KVM: SVM: Enable hardware-assisted LBRv2 virtualization
+> 
+> This commit enables V_LBR when LBRv2 is active in the guest and passes
+> the LBRv2 MSRs through to the guest by disabling their intercepts while
+> branch recording is enabled.
+> 
+>> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+>> index 428c95d7ef21b..69f9ea746bb6f 100644
+>> --- a/arch/x86/kvm/svm/svm.c
+>> +++ b/arch/x86/kvm/svm/svm.c
+> 
+> [ ... ]
+> 
+>> @@ -897,6 +935,9 @@ static bool svm_need_lbr_virtualization(struct kvm_vcpu *vcpu)
+>>  	if (svm->vmcb->save.dbgctl & (DEBUGCTLMSR_LBR | DEBUGCTLMSR_BUS_LOCK_DETECT))
+>>  		return true;
+>>  
+>> +	if (svm_lbrv2_active(vcpu))
+>> +		return true;
+>> +
+>>  	return is_guest_mode(vcpu) &&
+>>  	       (svm->nested.ctl.misc_ctl2 & SVM_MISC2_ENABLE_V_LBR);
+>>  }
+>> @@ -919,6 +960,7 @@ void svm_update_lbrv(struct kvm_vcpu *vcpu)
+>>  	 * do, so always recalculate the intercepts here.
+>>  	 */
+>>  	svm_recalc_lbr_msr_intercepts(vcpu);
+>> +	svm_recalc_lbrv2_msr_intercepts(vcpu);
+>>  }
+> 
 
-...
-> I wonder if I can add something to review-prompts to make it
-> detect things like this better?
+[...]
 
-Yes, kernel/subsystem/gpio.md in review-prompts would be the place for
-it. It already triggers on gpio_chip usage anywhere in the tree, whereas
-a separate pinctrl guide would not load when a driver avoids pinctrl
-altogether.
+> Per the AMD APM, VMCB clean bit 10 (VMCB_LBR) covers the LBR virtualization
+> enable bit (SVM_MISC2_ENABLE_V_LBR) in addition to DBGCTL and the legacy LBR
+> MSRs. Unlike the MSR_IA32_DEBUGCTLMSR path in svm_set_msr(), neither the
+> MSR_AMD_DBG_EXTN_CFG handler nor __svm_enable_lbrv() / __svm_disable_lbrv()
+> marks VMCB_LBR dirty.
 
-That said, this rule is not really documented in the kernel tree either,
-so neither humans nor LLMs have much to go on. If the diff below matches
-what you have in mind, I am happy to send it as a proper patch.
+The VMCB clean bit 10 (LBR) doesn't cover V_LBR bit, as per APM.
 
-Thanks.
+> 
+> After a previous VMRUN has marked VMCB_LBR clean via vmcb_mark_all_clean()
+> in svm_vcpu_run(), can toggling DBG_EXTN_CFG_LBRV2EN leave VMCB_LBR clean in
+> svm->vmcb->control.clean, causing the CPU to use a stale cached value for
+> SVM_MISC2_ENABLE_V_LBR and DBGCTL on VMRUN while KVM stops manually
+> switching DEBUGCTL and disables the LBR MSR intercepts?
 
-diff --git a/Documentation/driver-api/gpio/driver.rst b/Documentation/driver-api/gpio/driver.rst
-index 3e53374c7e9f..7cd34b3d1672 100644
---- a/Documentation/driver-api/gpio/driver.rst
-+++ b/Documentation/driver-api/gpio/driver.rst
-@@ -284,6 +284,20 @@ supports more versatile control over electrical properties and can handle
- different pull-up or pull-down resistance values.
- 
- 
-+Multiplexed GPIO pins
-+---------------------
-+
-+If pins handled by a GPIO controller can be multiplexed between GPIO and
-+other hardware functions (such as UART, I2C, SPI, clock, or LED signals),
-+do not implement ad-hoc pin-function selection in the GPIO driver or expose
-+custom sysfs attributes to change pin modes. Implement a combined pin
-+control and GPIO driver under ``drivers/pinctrl/`` instead. When the pins
-+are part of a multi-function or bridge device handled in another subsystem
-+(such as USB or HID), spawn a child device (for example, a platform device)
-+for the combined driver. See Documentation/driver-api/pin-control.rst for
-+details.
-+
-+
- GPIO drivers providing IRQs
- ===========================
- 
-diff --git a/Documentation/driver-api/pin-control.rst b/Documentation/driver-api/pin-control.rst
-index 80106e44a368..27d5e3b1fc49 100644
---- a/Documentation/driver-api/pin-control.rst
-+++ b/Documentation/driver-api/pin-control.rst
-@@ -1470,6 +1470,28 @@ will be done when the state is activated, so in effect one specific pin
- can be used by different functions at different times on a running system.
- 
- 
-+Userspace pin multiplexing
-+==========================
-+
-+Drivers must not expose custom per-driver userspace interfaces (such as
-+driver-specific sysfs attributes) for inspecting or changing pin multiplexing
-+and pin function selection. Pin multiplexing must be implemented through the
-+pin control subsystem in ``drivers/pinctrl/``.
-+
-+When a multi-function or bridge device lives in another subsystem (for example,
-+a USB or HID adapter combining I2C, serial, and multiplexed GPIO pins), spawn a
-+child device such as a platform device and implement a combined pin control and
-+GPIO driver under ``drivers/pinctrl/`` rather than adding ad-hoc mux controls
-+to the parent driver.
-+
-+If hotpluggable or otherwise non-firmware-described hardware genuinely needs
-+userspace control over pin groups and functions (because Device Tree, ACPI, or
-+board mappings cannot describe the wiring), that support must be designed as a
-+standardized interface in the pin control core rather than per-driver sysfs
-+files. The ``pinmux-select`` debugfs file described below is for debugging only
-+and is not a stable userspace ABI.
-+
-+
- Debugfs files
- =============
- 
+Good point, the stale DBGCTL maybe possible. VMRUN loads DBGCTL from the
+VMCB only while V_LBR is set. A DBG_EXTN_CFG write can set V_LBR without a
+DEBUGCTL write, so VMCB_LBR can stay clean and VMRUN can use a stale cached
+DBGCTL.
 
--- 
-Dmitry
+> 
+> Should __svm_enable_lbrv() and __svm_disable_lbrv() call
+> vmcb_mark_dirty(svm->vmcb, VMCB_LBR)?
+I think it is better to mark VMCB_LBR dirty in the MSR_AMD_DBG_EXTN_CFG
+case of svm_set_msr(), the same as commit dc55b3c3f612 ("KVM: SVM: Mark
+VMCB_LBR dirty when MSR_IA32_DEBUGCTLMSR is updated").
+
