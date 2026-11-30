@@ -1,120 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.0
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796056215;
-	b=X8HZv18aznQGtkskKbd4R3co8sZe8SXQGfYUTq9kMd3NnnVi6i44NL6Aw1o8ya9Ygl5I
-	 12Ja7YMBWrChCxaYuoGg0QXokxO2lb48WDo83oBGVp+CUdH+gfcCMfLxdaZPK9uxeotmY
-	 pX9T8rVPHjzDzdLlTaxVpM+MHUe1rj/HJNsQuI+lgx1/e9iwIvN90LYVFZ109hZG4Nz6z
-	 Ro3kxwTc+Lb5jICyMw7XYQvSkYgI74VJcN8xykAq9+kygg3KzOZqLedc7jU8ShnyOd2DR
-	 QErxTZknzG2HlnURCriB/1dSldKvTdNsvAHmhJMX5o0DGKxrYZ1UZcjHUgXefx1psWg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056215;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0EiAFpQbif0CcsBgoXle2tBqSqHfsEdycCj33NqUiDs=;
-	b=03XM2g3qTNjUmc+MukWiSHFfRmjnI5wn1Oq8b95ppJ7oVg8/GIB7vYwP1r5afwsLo2bM
-	 vg1/oPIrPT4iR8A+xrG+OBY/QFIpe02pCRbLJTslcMQFYOn0xLDdY3+T7zt+IxpGJPfwB
-	 /DBuw/1gdVt5M5OyPj4+mj1z/QDdpqjlxnjkRgVKnYALdjV+1QXcCrBL477jm8w4UvXZO
-	 zfNMOy9/JnKWlamV6fPwfYHglaINOq7luCzzIzN7UCCc5w5QCVCHS5Hgv9OwS6Hw5xfP5
-	 vihemR77tezmyqo5nwYOEGvl8EDRqAhfhdR9D6ia/aS3cODSQpU4aYhh6rDukmADDow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YyRpPwKh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.0
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012000.outbound.protection.outlook.com [52.101.53.0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796057462;
+	b=u0K15b08w1avsFuLdOPcGZJwJ6vVPx3mY0y1qUjim/9kW2/KwOIU6o2Xwf1p5T1BAfOL
+	 JMrxkH3rB2kTOTrV/r1IROqOWfesu5sF4NP1PSwuVfoDNKXg6/cFOSWL9xlO8KVXctJus
+	 JsUfgTAKDg3cILrqUxsMB2N+4j7pp9uxyXsKPKTSLeNofZ04TnWLKsG+6VwB4wyEqeXmN
+	 jFtyZLhLQQVbEdLJkXl8x3vK1eBdlgQgkkmr+a5H8NTxmVhXJ5JIdQ8hPqpkUlqCGLPAM
+	 sa8k0p9ksaI5Mye7E8j2gZHDghh25V6cwGGNkBPBe0IOeUJvPlRbGkXXTpZclNoT1YA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057462;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
+	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zkw5tOxflYwZkHQrjSG3RhKuvoMOHQzh9gF8+j4NM+w=;
+	b=c9dwIRtoq/9KIvLnaqLeeYgAA6J1SryVJTQWf91mdyVRh80w6pdA/onszWphg+2PcO82
+	 Qb4ZiLHlTHQN8WlnIOg04x2VLh5kP3SdVjXaGnGzphlSq0FVHRgyt3ssJFLw4WpBrqPJf
+	 5FVWPaBhrw/+5NP6unxos7cQVR6eiglKAUhMDEIoxjQOtHukUyivvzdJQysb3UbhX1+yc
+	 fUWMvMBTd8w7azuRCEp34UcJvrDxbhmjdyKCjvRXo8moPtahooYOy966315rQkFCwKSQX
+	 phb4czyNva434wUlm6npugpPiuj2JaeH1nQq/HYtBofw1fk7yTh23ewhfyG+rex7TCQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zsDVWTog;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9206606A327
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 16:30:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9206606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A3A606A325
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 16:51:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52A3A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YyRpPwKh
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jVZ2+UAcjVhupSB3uhlvXf22FI21NZTMrBmP+BqLTWVf0ewH8EJC8bdKzsWKOClBgWnaM9XhnpbguhYlmVRjfGM95u5/JnF74JJDNRaHt90ZfN8gfeYmGJa2fY3HqEHFajl8m2gqPFFNnjouCYi/MlWuWSZouCj3x7e3akZ9r/3Wzo2+f4r/8KTB+bPopHWiM0UY3RdbOoBm3g/+03LZaDcSFD9Gq9Mv3U8a399hlTu/roK3a29VeHrVZRdvdCiLja4Sn5jubVxR126v0aNGR2yM/QUbZeOc+c5V+XWhWGyYhhOwSmoVL4+FAEZH7BszI4nLvpnHNJKEo9H6HW70pA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0EiAFpQbif0CcsBgoXle2tBqSqHfsEdycCj33NqUiDs=;
- b=bMKGga6BrwgsMIEDrcYB8uy3KdDVB0kKhC21B0dPNZHim2IWmTeboFT9T/WK0GtDg3/ao4vahbcqBu4s0RhLTy/Q6wrxkWBybXlVX7CKKxh7hb39sCmMIjtr64cOD6SkNAjE4W0rD7N3HrB2VMRa81nRRYUUjYO3ZkrqKn2MB53ThDzj+KSZ3PtpT0w0n+aFarGjwsM9GkgorFllwOGwsBbpzniw0xqWbQQezV8+SYBVJiqaUmS7fR/mvjO0VkyMck4rffY1GlaiAIiTuYZsp1m/fTYQAmnW4BIGE/s2t4Gau/rKOzElUw5WZE6oVzWnV2xeMz0datmoasFvx+w3ww==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0EiAFpQbif0CcsBgoXle2tBqSqHfsEdycCj33NqUiDs=;
- b=YyRpPwKhKnf5Vf5NJDGR/rs/pRFYjwrbPhGfrfmFsy7RwBXAeDGqDar8urm+cayQcc7p/2CjKfe8ME1IZery7I8skUKJqORNUPuqA8z0QSf96TSb6cxvl3qBEWijH334wwHDM9YYWRFCZvlx1BvVZ4B98dCS6rR7Da5mKKZu4DeVGCdHC9Xr+NAg6foFX76QUnWfmnjFejjYUT4DyAm5rv7cGl8c9wgZDCexbuhrFQAIPRlqdCtkgbrHdBKu3HqWf5sxm2rVm2YTgF7g9nmY6LrwBINEaCiqAQ1eNFrN9DkRFwfN002opcDblgAFpuf/5ogdK0FGK73XK5WpBYXjAQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
- by SJ2PR12MB8805.namprd12.prod.outlook.com (2603:10b6:a03:4d0::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 16:30:06 +0000
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 16:30:05 +0000
-Date: Mon, 30 Nov 2026 11:30:02 -0500
-From: Yury Norov <ynorov@nvidia.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	David Hildenbrand <david@kernel.org>,
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Kairui Song <kasong@tencent.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 10/11] sched/numa: bound cpuset trace masks by nr_node_ids
-Message-ID: <aw2kivt32qCDRpof@yury>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <20261127230128.111933-11-ynorov@nvidia.com>
- <sashiko-outbox-239132@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-239132@kernel.org>
-X-ClientProxiedBy: SJ0PR03CA0023.namprd03.prod.outlook.com
- (2603:10b6:a03:33a::28) To SN6PR12MB2814.namprd12.prod.outlook.com
- (2603:10b6:805:72::33)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zsDVWTog
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4aa5833c263so10387531f8f.2
+        for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 08:51:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796057461; x=1796662261; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zkw5tOxflYwZkHQrjSG3RhKuvoMOHQzh9gF8+j4NM+w=;
+        b=zsDVWTog1dW2B1tJBujJiTgQK6Wvrvx0mT6AFvlSW+tUdSZfc297D75jE0oRd9yEil
+         tlWJP7JVo3/QVg1DtjytMkBUB7dMUzoUaPDAyyM66HGP+NaMVWnecHXv1CKVzNnDgsnq
+         oP/Mv1YcJs3bnDChovMmByawSA0AHxCjWc2np+9s0sA2MHo1Xw41I6s50cUUMQMppeBP
+         K5BRTN4FFrwGXDqsdmv9J3oOyfaJxH8HjuMMdnd05ARk2NnMRx2ClzV2xzj43cw34F2f
+         3mpnFHLFGWEsdn+L6HgJ4OPCwNKLabULU74kZzg2MWhOChHJLaDxjWDlMSaBvs5c5iIm
+         Rnyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796057461; x=1796662261;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zkw5tOxflYwZkHQrjSG3RhKuvoMOHQzh9gF8+j4NM+w=;
+        b=WhDDrv4y6PMmFdqGPAVRPBg/XimR9PJnHueFJk/oeE38lppd0l1AZRS72vlLwLfdao
+         r2i5VwQs8Yjomvry6pmPShQVOH0Q8Q5bPjT92aGGGLF2yBGld7ejQ84vDl6H+kmRI7+u
+         RMGrv+tyEYxrGquopbM07xW21EwdJQ6DltZynKBHij5q2Gf3tFDNzb6of9BCAF8d2Q0h
+         L64WP0pSObyzg/0I44fctDPKvjDCdsKMYLotkme5QNiDTCBeBPllpgY8tzrXPIdzeFBb
+         inl5/TP85eBs/8TPVb7BrJkRCOxSmoJ/6SrsNXA4Ll8g85udGQgJ5KYbsgppxWzH1bL9
+         u58w==
+X-Gm-Message-State: APuU4Z/K7g6npLFqda1kCZ21ejU7fB9jLroJqC6yhiz+1EUuJxqAjUjG
+	OfJZ3JVqN90OlvXcvdGHmEFz8TWFNeSwbXu0P8/T3fNYHsrflHVaGFkW0Bf5o52uo0jKFwV/NXy
+	9T7z7VUo=
+X-Gm-Gg: AZFdTZdXWym8b7EKO+hpQqKp/7bfTwUZOaTOXVnVWJ2AhzD4J2BUFcVLcbu+HgfgkY+
+	iD9BTDpZiws0vnRfo1juQEG0slupWjlq7pH2rtI5SV3ojzQoMkVbW0n8NM3Ggxy/vBaR9Xt1U+b
+	59Phw+5i7WmIyGdBbBFFisB3bv6o8g7lxSUYWJRWNhyWKSawT0oWsvERdM3g7joW2CFZCZVR3wo
+	zq+nrC8OVo3zu03zaJ4a0KvvHkhPwiwkauZPA3t1y7/UV/SO6LkfhBDLniDIfHyuPROA0euyZT6
+	2qw84oBKIFBHD3EsKDmZmISWU1Vf8LvL8bb7JPGSYEOMEqvX1xnFO0kbs/uo0YJtcbG9eITImqb
+	9cpEpBId8awHSxcpEzywGK6+52EHJzV7EYoDc6HpYGOFyOmedaQ3wg3EKj9DsORBRcp5hzhgKNE
+	+5A0O611w0yuxvfunsZCFBi9QwsiidF9M6H+G3fQExI85UiJgUSVR8W93eaV7MYt/hnCObPXCn6
+	1BaCtRQi2VtxzC97EsPskMBAOFUdmLS6TdbT6B5h2ZirTfQlXYPt8H3N5oUmTwal2TObl7ywPEe
+	bm5I2DGKw4W+e9LV0EJNV3bnwlRXhJH0LigkkMtORZcW1ht5Ff2R1C0022ekR5InV+HsQOU2Cag
+	O3GY4h4w=
+X-Received: by 2002:a05:6000:18a6:b0:48d:fd4d:7fbf with SMTP id ffacd0b85a97d-4abab5ea3a8mr70603899f8f.4.1796057460308;
+        Mon, 30 Nov 2026 08:51:00 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:f889:c93:19f8:886d? ([2a01:e0a:106d:1080:f889:c93:19f8:886d])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6ae2dd55sm64272633f8f.30.2026.11.30.08.50.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 08:51:00 -0800 (PST)
+Message-ID: <f96e2c90-34b6-4273-9e6f-fe2f92b9cad4@linaro.org>
+Date: Mon, 30 Nov 2026 17:50:58 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -124,85 +93,175 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|SJ2PR12MB8805:EE_
-X-MS-Office365-Filtering-Correlation-Id: f3ec09b6-491f-4ec9-b066-08df4eff30d0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|10070799003|4143699003|6133799003|18002099003|22082099003|11063799006|10067099003|56012099006|261026121527099003|261021121427099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	Yp2jolGYzBiyfILuAPOsyVEoSL9DIRV/Juq/Bce8lOa64Thqk08Niin17B+kJBALfAGXnUP+GSAopMap1WEM9UdKINqPGPLJujNrGLi4Qa+905427D3ANIM9PORrZSbmqM+oKR+RmI4P9sGjKBhubzXdBBsN6bVgoMc1/xZvu/brZ+CmKvt1DPKw06dyuowo6ecSKTPJF4p2/qgESuzt7rWgZz6RQlBg3hQzWF7qXwYdPaNd0+joBtASjP93f7Ci9IIECcfLrfeynzyreDF07Aen8FHuMIBFLxGhDKwJU/wdQH5w/udZKZT7JujvuJ/qrlfqp7iNKMzz3oXhn+VoWRi2vVEQCARuamrRvjPD/uHjdl840a1dQU6rUqZSBCqr+E5N+ChutyfEehH6jVlVjQcB6cfVAgJjvpQQuQ+tMGSiiWB7Oy5aTZ4oo51EWrL7ZMg+qVhUVMNeNGIqeY+H9zzTMq9JdeksZA2h9dCGTZXfZXDDOOPsVVFd8UfhoJQpe8u53SKlfg/JeWVYXs4wBolfB1g00Cj1YaNTVkQQxm21zEGPlBewtyxR8Fcqs8pwkpgN72s84N+jl+zCEziRCyPWGv1/Z8jNXUrkCxhjmoJ5ZaArAGpXQ7h3cGStcRzORkwDGw9Ywe+d8CtdfVazqhPksr3f/sfUkfcBToV8T64=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(10070799003)(4143699003)(6133799003)(18002099003)(22082099003)(11063799006)(10067099003)(56012099006)(261026121527099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?n9kNnaohO7CSG9DOdwV1x6YwEZxt8xEt/rdwEHZW22Ifiepa8hI7eeTHR79r?=
- =?us-ascii?Q?TczZAw4avADXJUdXSe9SuIQ4ZbhX233Ahx1h/LJeOWHTk+A5xOu9Ezjuihha?=
- =?us-ascii?Q?E2B62K69gwoib9cRefJIYIkEZEyuqLaWkovZhE6Xby39wL2/PdN2lX6mMQqy?=
- =?us-ascii?Q?Zq6O/G+PZj667G8cWbZwWapy+OjC0DETTa+bvUMT3nAw3jlnZlpY1y0N9Ygy?=
- =?us-ascii?Q?cj+VieAXnHvcowjuiaIrG6bvMdgBfHmJRruq8jJVcPcrYkINkKQaCkzcmAp/?=
- =?us-ascii?Q?0AKLDD4Z1PF6JEBzrUYiHzvAZH/rRJHSB09Qx87C71m/Omj79asIc5Z2PAx0?=
- =?us-ascii?Q?kvpHEBPst7pgZ4QOpscvhL0aV1accmi82WV4uy78tQUfXTpMIC/6U8iW4D7K?=
- =?us-ascii?Q?Vcv3sDeUyHwb1l5tPDcEypqYF/1OhizQ7cE5G2M9hHCBv/UNfZpldJ+8Dh6L?=
- =?us-ascii?Q?b+3C5IAQYN1C3iDFYeCO2CBh7G/jmo3Hl1VuZbHblm7Ro3Ew8D6T64Q3rqil?=
- =?us-ascii?Q?bY/HcGAgcMygR/s5cAs+oTsoy+lkChwtucZjvyo99f2zmt6dpMDp49DqgAmK?=
- =?us-ascii?Q?S5kqSgAYEOBfSsnyC1vbFy6FhQwPv1IhOgfwK/2VFESs+KvLfR5flMxZQXzR?=
- =?us-ascii?Q?4lgKn1awe+Ke2FPCj7OqPZ65j+hQqes49yA3TEhr5TFohSah4vu9A66cKeTy?=
- =?us-ascii?Q?PYp+7tF9uiubldoEqr2hoYpdB+aYH1ZE/evROp1LQt0UF/TFGMJhpaJVi0Ag?=
- =?us-ascii?Q?iBFvgcelAfulWn5XEufsxBjgZYROZlU0WyITxOeTgTSYWoE8gTkv4YAP0+0i?=
- =?us-ascii?Q?loqzqR1xB2Da0ygjkXNCPNO5q3SrdDWzMxM4NXSVIrQVb56Xa0d8WUHw901/?=
- =?us-ascii?Q?RLuV5iyTVTaNNx7XcGW03LrlkrNu1u6nNT1PbM1U+J+qKFA1drHfjTgt9Qxp?=
- =?us-ascii?Q?GAr7LeYg5+MtmTbIM3nGpQeika083VN8+J8kzkDuFjc1VecjETCb0Dy2Gz+C?=
- =?us-ascii?Q?U5s8yNHK1b5cXkXTtBAZ57uUBNPThA9qBLy9akPS7ImOUnSAt/2JIlf4i1YV?=
- =?us-ascii?Q?3pIVIoD5mJCeV/e1qQz/bxKQVGEqMBS5dH6jKtCmhWDZd04LFf3AEa50LFGB?=
- =?us-ascii?Q?ofYNZ3ET5+pJtrE3rkgJZePNMssMs/qFZ6WqrO9vNZMnJK7MxYNm1HYP8EF0?=
- =?us-ascii?Q?rhCXNu+6FkNITPFEQ4x4GB6pHEzG9wYlK03KmpDjKmRu/E3iXQwXxqHqesWv?=
- =?us-ascii?Q?2tj+HQwYxYgyDL6zV4FyqizyMcViadJNOB60ZM9QaDEgKeGFyontptNs2C22?=
- =?us-ascii?Q?+F1LJFu9XtEnpBowB5ER7xfjIZvvITZ25jH0JCkEs6hnYGUtiUQqBcNfIwIz?=
- =?us-ascii?Q?/bafeqOSYhCu1svTK6ZbscB/HprAQMt6d2GTBkxUgVvmG6lIYsxsJJJ818Ay?=
- =?us-ascii?Q?/oWH8Ap1SnBcaI6JfNGrG1s1Xzy7dZ1TdoKqgOkgE0wDFZhrTLgPg4kCcW/C?=
- =?us-ascii?Q?Mj66cXoiahv9Gvjo4BpvMs7cY8poHPSRj/IFA3znUjqPWqJHt5E+oL36mPun?=
- =?us-ascii?Q?2tHZuzLMTLqRBrEjhy5rxwpqMyiOyEQQjoYMw1llMXFgy49PJhbhQsub7uEO?=
- =?us-ascii?Q?CUWjiHEqQqKbXQ6ljzl+mNXePnS/koq8qn0XazXWuQqqdmiIENkTLiy/s+g5?=
- =?us-ascii?Q?j/TlDYwB1cQeTjbzGeMAlvFuZc+J6jytIG6fNu96At4ASTRcMic9Q+or/9AR?=
- =?us-ascii?Q?UVcKSTwiE+d7uM648UEusqkFoBkzCBhQ0AZL+zoXyryCZVZrXkM6?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f3ec09b6-491f-4ec9-b066-08df4eff30d0
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 16:30:05.8282
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +paGoYRb6KqNYXza3cCQ2Sl6VLHvVZJ2RyHppGHZuUEaJyI4XmbTBC8t8xO/Y/5BQ54U3zRCVm0Z+j5HV4IDDw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8805
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v8 4/5] iio: adc: add driver for the MAX34417 Four-Channel
+ High Dynamic Range Power Accumulator
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261130-topic-sm8x50-iio-max34417-adc-v8-0-6efef2782816@linaro.org>
+ <20261130-topic-sm8x50-iio-max34417-adc-v8-4-6efef2782816@linaro.org>
+ <sashiko-outbox-241604@kernel.org>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <sashiko-outbox-241604@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sat, Nov 28, 2026 at 11:02:56PM +0000, sashiko-bot@kernel.org wrote:
+On 11/30/26 17:43, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] iio: adc: max34417: missing hardware OVF recovery in
+>    max34417_read_voltage()
+> - [Low] iio: adc: max34417: integer truncation in
+>    max34417_calc_input_correction()
+> --
+> 
+> commit 9ace5564b012f4fd085ba7d50f6b5c2ae73e3e15
+> Author: Neil Armstrong <neil.armstrong@linaro.org>
+> 
+> iio: adc: add driver for the MAX34417 Four-Channel High Dynamic Range Power Accumulator
+> 
+> This commit adds an IIO ADC driver for the Analog Devices MAX34417
+> four-channel current and voltage monitor, supporting voltage, power, and
+> continuous energy accumulation over I2C/SMBus.
+> 
+>> diff --git a/drivers/iio/adc/max34417.c b/drivers/iio/adc/max34417.c
+>> new file mode 100644
+>> index 0000000000000..71a24d62c59c1
+>> --- /dev/null
+>> +++ b/drivers/iio/adc/max34417.c
+> 
+> [ ... ]
+> 
+>> +static int max34417_read_voltage(struct max34417_data *max34417,
+>> +				 const struct iio_chan_spec *chan, int *val)
+>> +{
+>> +	struct regmap *map = max34417->regmap;
+>> +	u8 buf[MAX34417_VOLTAGE_READ_LENGTH];
+>> +	s64 delta_us;
+>> +	int rc;
+> 
+> [ ... ]
+> 
+>> +	/*
+>> +	 * Move the new UPDATE data into the SMBus read registers.
+>> +	 * This will also reset the accumulators, returning the power accumulated
+>> +	 * since the last UPDATE.
+>> +	 */
+>> +	rc = regmap_write(map, MAX34417_UPDATE_REG, 1);
+>> +	if (rc)
+>> +		return rc;
+>> +
+>> +	/* Save the timestamp for the next read */
+>> +	max34417->last_update = ktime_get();
+>> +
+>> +	/* Continue reading voltage even if local accumulation overflows */
+>> +	if (max34417->cam_mode && !max34417->overflow) {
+>> +		/* Retrieve all channels to avoid missing data for other channels */
+>> +		rc = max34417_save_accumulators(max34417);
+>> +		if (rc && rc != -EOVERFLOW)
+>> +			return rc;
+>> +	}
+> 
+> [Severity: Low]
+> Does skipping max34417_save_accumulators() when max34417->overflow is set
+> also skip max34417_check_ovf()?
+> 
+> If a hardware accumulator later saturates while in Continuous Accumulation
+> Mode, MAX34417_CONTROL_OVF is never cleared and the device stops measuring,
+> so subsequent voltage reads return stale values.  Calling
+> max34417_check_ovf() when max34417->overflow is true would keep voltage
+> measurements running.
 
-> >  	TP_printk("comm=%s pid=%d tgid=%d ngid=%d mem_nodes_allowed=%*pbl",
-> > @@ -802,7 +803,7 @@ TRACE_EVENT(sched_skip_cpuset_numa,
-> >  		  __entry->pid,
-> >  		  __entry->tgid,
-> >  		  __entry->ngid,
-> > -		  MAX_NUMNODES, __entry->mem_allowed)
-> > +		  nr_node_ids, __entry->mem_allowed)
-> 
-> [Severity: Medium]
-> Does passing nr_node_ids to TP_printk() break userspace trace parsers reading
-> the sched_skip_cpuset_numa format file?
-> 
-> When MAX_NUMNODES > 1, nr_node_ids is a runtime C variable rather than a
-> preprocessor constant.  Stage 7 stringifies TP_printk() arguments directly into
-> the tracefs format file, emitting the literal identifier nr_node_ids into
-> print fmt where tools like libtraceevent, perf, and trace-cmd cannot resolve
-> it when decoding raw trace records.
-> 
-> Since nodes_copy_and_extend() already zeroes all bits from nr_node_ids up to
-> MAX_NUMNODES in __entry->mem_allowed, keeping MAX_NUMNODES in TP_printk() will
-> still format only the active runtime bit range via %*pbl while keeping the
-> tracefs format file valid.
+Overflow is a software overflow, and the last max34417_save_accumulators
+call already checked OVF, but yes if someone enabled the CAM mode, left it
+run for 4 days to reach software overflow and then suddenly stopped reading
+energy (which would return -EOVERFLOW) but only Voltage, it would probably
+return stale voltage data. But according the the datasheet the OVF bit only
+stops the accumulation modes, so the voltage would probably still be valid.
 
-That's correct. The fix is simply dropping this chunk. I'll do it in
-v2, or inplace when merging in bitmap-for-next.
+> 
+> [ ... ]
+> 
+>> +	case IIO_CHAN_INFO_SCALE:
+>> +		switch (chan->type) {
+>> +		case IIO_VOLTAGE:
+>> +			/* Scale to mV */
+>> +			*val = MAX34417_VOLTAGE_CORRECTION_SCALE * MILLI;
+>> +			*val2 = MAX34417_VOLTAGE_FULL_SCALE_BITS;
+>> +
+>> +			return IIO_VAL_FRACTIONAL_LOG2;
+>> +		case IIO_POWER:
+>> +			/*
+>> +			 * Scale to mW
+>> +			 * (1000 * (Power Accumulation / Counter) * Correction) / 2^30
+>> +			 */
+>> +			*val = max34417->input_correction[chan->channel] * MILLIWATT_PER_WATT;
+>> +			*val2 = MAX34417_PWR_AVG_FULL_SCALE_BITS;
+>> +
+>> +			return IIO_VAL_FRACTIONAL_LOG2;
+>> +		case IIO_ENERGY:
+>> +			/*
+>> +			 * Scale to Joules
+>> +			 * P=((Power Accumulation / Counter) * Correction) / 2^30
+>> +			 * t=(Counter / Samples per Second)
+>> +			 * E=(P * t)
+>> +			 * Can be simplified to:
+>> +			 * (Power Accumulation * Correction) / (2^30 * SPS)
+>> +			 * And scale expressed in Femto (10^-15 precision):
+>> +			 * S=(Correction * 10^15) / (2^30 * SPS)
+>> +			 * With the maximum input_correction of 2400, it fits in 64bits
+>> +			 */
+>> +			num = (u64)max34417->input_correction[chan->channel] * FEMTO;
+>> +			den = (u64)MAX34417_FAST_SPS_CAM << MAX34417_PWR_AVG_FULL_SCALE_BITS;
+>> +			scale = div64_u64(num, den);
+>> +			iio_val_s64_decompose(scale, val, val2);
+>> +
+>> +			return IIO_VAL_DECIMAL64_FEMTO;
+> 
+> [ ... ]
+> 
+>> +static u32 max34417_calc_input_correction(u32 rsense_uOhm)
+>> +{
+>> +	/* Derived from Table 14. Correction Factors for Various Current-Sense Resistor Values */
+>> +	return (MAX34417_MAX_RSENSE_uOhm * MAX34417_PWR_CORRECTION_SCALE) / rsense_uOhm;
+>> +}
+> 
+> [Severity: Low]
+> Does integer division in max34417_calc_input_correction() truncate the
+> correction factor to whole Watts before max34417_read_raw() scales it to
+> mW or femtoJoules?
+> 
+> For a shunt-resistor-micro-ohms value that does not evenly divide 2400000,
+> such as 33000 uOhm, 2400000 / 33000 truncates 72.727 to 72, giving a power
+> scale numerator of 72000 mW instead of 72727 mW.
+> 
+
+The precision could be enhanced for low shunt values, it could be a follow-up patch.
+
