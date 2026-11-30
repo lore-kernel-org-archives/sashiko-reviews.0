@@ -1,101 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.20
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796021213;
-	b=UeZE36O90BGLEjYNXQww7p16fMZTL0iERPJFOJIoUVZrzjmXKI92GG3+lB9NEoM1hmhU
-	 rUekZ03M6wo1WTbh/EVccgFgJpmJVmeUDzc1ORTGoDWn6L4lyrSrpNek7C+yt1XLnUev1
-	 2vii7CEeYDEDqRtMeQ0TxT2hsiCiyCMFWRyYzQ14gNTMJnZ9fbJaTme+kHFlM/YD5/aLl
-	 3lbMISG9SstcqIuqNGWNI2QeBPt8ZL8AY7nqMnBVD0WJls/pdKcGtJgQmHLyXH56sKbKh
-	 b8DTkKJpgpwzIdxbXjiJK0hMZoU50aYixQsjbnYlSRGzvHPZJF69632gEPWDWTOiHvQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796021213;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
-	 CC:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=T9fIgQ++iwrUu64lAGA8VQHCXr7hzEMZlqqA0VBFAI4=;
-	b=3CbHbBqarAoaj/3mrg+SpShC/midh+mx/jA1G0LyrFM6lQkIg9gJDtcGnLR7wj/3dJIh
-	 D7vAl5iD7Sv7UmNR59GfckIhTtxyZ5P27PR43v+2ceh6Yfv4YDIWYK5pnnm2D2LEEWXgx
-	 cgDJyN4MvtXHq83YVzdBSvHc4Y7ZR3nTiKzdZ/BV1LMWt7GhdHv1yT5EXPwi/kJxCOtDR
-	 2UGhNXShDY7+uGSYLHskEmjgrcoArc6xItCYusxv2Vv5nx97CFrd4oryVwCrnWFQBflxq
-	 W8CHyUqtQVKel7w119kIK5lmwJ84jcIXaL35IBaKXkaKPOER8eduS6mks58NQhL1A2A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="WX/ONtFZ";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.20
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012020.outbound.protection.outlook.com [52.101.48.20])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796021666;
+	b=hpTEiTpswpi9+Uq85pHRE3564nqYRgzZ9cpDNc3s4/TcsUqKQisOsxYeP7c+2p7ywS8i
+	 lSMOS5lmNE8AtjYSJ7lQRbKFu/rBHETuD33+D9NSIYqGavyV99nIlnSXQ/dEvr58UNwJo
+	 kL90UEq94KGm/hRzx1K39g9NgULCb0NH3PLu5hbUZkRqLxt+BkuT165vffd0vyMIUpFiI
+	 qFl1YPXhHp1gN70hXU7n3f83U17TOxK4gOxGCvHojydtgPG6TkYqu3CtwnWGiyR1ECY59
+	 LjB6Xx1QWfDVsyD/7TQVqun5xDMFdakXQ5F2zhOm2NLBOmYPaU0OERKm6pPWNYzX5Fw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796021666;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=TX7Nii9x5yTysf9/AmcLYyyr6SmHK8dLBkxO2v0O1E0=;
+	b=kLWXtpThxg46NTa7+HZd06TRL2UvhOLswBdHhXssE5OLBLxHMYw9DLm2hD4lB5KPnufN
+	 HytmPK/hyS/4H5MY26Bhta00CAEPNX1Fvf7WyEwE3yUa8UgiVEpuK+hLyeBZoQZfFXgCz
+	 7tWjdIhS1bW/mRoLhQ7kDpj+9QxyBzSLQ7R3v3kglNomnNV96rS9rKqqD9cScTs6MHkct
+	 6Al10WIa3SlhDlSgKDRuZXHROhQTf/Ifgc2iyoknVKKO2Kfrx5V5kyMxnaS2m0cgO5VVw
+	 0T8jh7E9eUiX2ymJxErtDvtFm3puMpKxnD7SFcUAt9guNGGMb5skByYA5h+mYDaj1iA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=N3b+5kGN;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04448606A320
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 06:46:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04448606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77FFC606A31C;
+	Mon, 30 Nov 2026 06:54:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77FFC606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=WX/ONtFZ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ep/TwGMA2pEHZFslO3BI3gXFZeAC6yelDlhROajJBzGr9ze6jnYd3LFkqiRA2U8vovGt0k/dw1kP70cpby86LfACB8YBBTOoDUHccYb07UK0I9QLzn8UkmMvjVTudo5RlSqWaHvs1dFKlsbuD4NJQFaotnm44mPqJuVQZAt4seN7ZMTwKdSXUghEB9BOQgXdiqUVrf+I0xw1Sb0SCYnIiSyya57a7dtB0MJH/mIv3hpoqGZSmXLRO2Nkl1rySOzc2ObccWPa63VlfF3c+I71GFYd25nyJk4BKJgyKfTWkK5PL99Pr0KPec/xd/JnTiT+wbQMtwvX6V+mDZHmFEFlBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=T9fIgQ++iwrUu64lAGA8VQHCXr7hzEMZlqqA0VBFAI4=;
- b=OvBuwrMNSlV74XVF1zQYaSJ6JPSt3VlxrPZs0ynQMAtGr8CDhc0v3weOfmNTbJkNEouGoYrjsMW+hB18zN5mNs8riQIY7auiMni+nH1VvxPSi17IqyxgAHuJ6ddnXXcnnW8k8ExCmRkfol1ggAf9mUJ38VyjVatylZPv6jaPkLaA7oXXnqMiIXB+pgFhJl2krPXbdemN9Vg2cvTwwfmq+7PNwySVZ+65QdT+XDsIgD/jX7F1e8agVeeubJFsGK2K4LttMxMJH24qBScxibF5KBbqG2FnC8Olc2UWPJCMJVbu+eGnZDXmooiX6OZPsWcbDIZV3DxnCbgmfYDedZXJ0g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=T9fIgQ++iwrUu64lAGA8VQHCXr7hzEMZlqqA0VBFAI4=;
- b=WX/ONtFZ24VnVcgKAb5GnIVRnzGPykr+5yOpCunDu+xenArl35BLQzrZmFVAhGu9/JedkV6vrFt1RLfM5yT1feaMBNVUjMnFUX/+/binlPO14w4/VGjqtzYBrdBQb5RZpcEiJTRZz+LtAUcB2sJJyqlpVxqVf435QZtpnBfouhs=
-Received: from PH7P223CA0018.NAMP223.PROD.OUTLOOK.COM (2603:10b6:510:338::35)
- by SA1PR12MB8723.namprd12.prod.outlook.com (2603:10b6:806:385::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 06:46:49 +0000
-Received: from SJ5PEPF000001D5.namprd05.prod.outlook.com
- (2603:10b6:510:338:cafe::28) by PH7P223CA0018.outlook.office365.com
- (2603:10b6:510:338::35) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 06:46:48 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ5PEPF000001D5.mail.protection.outlook.com (10.167.242.57) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 06:46:48 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 00:46:47 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 30 Nov
- 2026 00:46:47 -0600
-Received: from [10.136.44.188] (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 30 Nov 2026 00:46:46 -0600
-Message-ID: <1f65d421-c510-43ed-b4e1-e6a0568149cb@amd.com>
-Date: Mon, 30 Nov 2026 12:16:40 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=N3b+5kGN
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5Z7CH691334;
+	Mon, 30 Nov 2026 06:54:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=TX7Nii9x5yTysf9/AmcLYyyr6SmHK8dLBkxO2v0O1
+	E0=; b=N3b+5kGNSSfT/tqhZSVQsFeA3jUjf5YTvcW7dP7mAQxt5pKXspFZP4aQm
+	bG91hWDXab7r8gUBYjwLrFUTvtsr2zUpgpMOrZeEEQrK9iHznmVIo3R/TGAG8OuE
+	2z7afpaygGVQ7rbkpbn354RWDKfKCEJi0lUGK7ykFAkO015OiLlvDQYVJdIiDYMt
+	kj8UOTzpquFVEYxV3oH3ITlqUoxtqMsFrKCqkJaxcYgu6tOf/20bbPbPUFUAvRho
+	3t9hZ1u+HaCKAHNtheRygaxihidHbxPmCc+HVk8eC2eLrl7IZcT7ZBhquaGaT77R
+	DKi3o3lnfWzFXlIpSWVanGafKaq2A==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmsxja4-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 06:54:25 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU5JIBY634083;
+	Mon, 30 Nov 2026 06:54:24 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j8asgksyb-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 06:54:24 +0000 (GMT)
+Received: from smtpav01.fra02v.mail.ibm.com (smtpav01.fra02v.mail.ibm.com [10.20.54.100])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AU6sKHf39715258
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 06:54:20 GMT
+Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 38DA020043;
+	Mon, 30 Nov 2026 06:54:20 +0000 (GMT)
+Received: from smtpav01.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E97E920040;
+	Mon, 30 Nov 2026 06:54:18 +0000 (GMT)
+Received: from dhcp-9-123-9-11.bl1-in.ibm.com (unknown [9.123.9.11])
+	by smtpav01.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 30 Nov 2026 06:54:18 +0000 (GMT)
+From: M Nikhil <nikh1092@linux.ibm.com>
+To: sashiko-reviews@lists.linux.dev, linux-s390@vger.kernel.org,
+        linux-scsi@vger.kernel.org
+Cc: niharp@linux.ibm.com, pasic@linux.ibm.com, bblock@linux.ibm.com
+Subject: [PATCH v15 0/2] zfcp: Use DMA streaming API to map I/O
+Date: Mon, 30 Nov 2026 12:24:14 +0530
+Message-Id: <20261130065416.64595-1-nikh1092@linux.ibm.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -105,178 +89,85 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 07/12] KVM: SVM: Advertise LbrExtV2 to userspace
-To: <sashiko-reviews@lists.linux.dev>
-CC: <kvm@vger.kernel.org>, Shivansh Dhiman <shivansh.dhiman@amd.com>
-References: <20261019210532.378628-1-shivansh.dhiman@amd.com>
- <20261019210532.378628-8-shivansh.dhiman@amd.com>
- <sashiko-outbox-178255@kernel.org>
-Content-Language: en-US
-From: Shivansh Dhiman <shivansh.dhiman@amd.com>
-In-Reply-To: <sashiko-outbox-178255@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001D5:EE_|SA1PR12MB8723:EE_
-X-MS-Office365-Filtering-Correlation-Id: baaaee54-2114-47ce-7096-08df4eadb52b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|5023799004|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|3023799007|10067099003|56012099006|261026130827099003|261028144727099003|261026140227099003|261026121527099003|261026135527099003|261022113327099003|261022105027099003|261102123227099003|261022075727099003|261022115727099003|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	oozdgmLTPDFFbvbjAdfibizSKjZSwX54df21yRQgFfxPs1hWs1NL7eFBxyJLZ6IHvWu19YKTbJo3vEfTHTFNV59P1mlKE4+gzSOFxJI5Sf2Wch10pNMfhFmu4eujWfkviQwke/nfH1P3Dmn7Y/p4pJV3OCy+12Co4QRerkmyZZoFwTQt47fColDu8vnBuqRMCSL+MTlOldjWiId61/NdbNc/Dzw+QRCz8FRciJzQ2jTwfUZ7S1cWS8DgQJEbsluBjyTAFrs34zi860FuIFHIornreibE+p8v4bPWzJKm/ZGH6iSno2Fi71snrd4+PjBXFVgYCh3I6bk8+QGT1WBRXhPehuct498lrQabXun4OXKO/lxScQ68UVY5B1r73JZCz1+Zd8hE7t4DEVrCK1UAFCdnLm3yjHjhz9/XWDgMqQqhtGNsXCLFRbUOe65BnTNulMwuqTpL39FOW1PFJX+T4iMzDjRL3XEwleqJKxPa4B64FVMt2KTvEzGZacVL2KME4isySlZfyGbAkr4/k8uM9ULgrmivsqJoU7GWZumnTayxsGz7chnzHh59BdTFuZBCfX5mGRwMAfkNxKtfvBi4Be0ahHUODAn0HKJg8kJxxyr83MbiWn5crTyiud/rA3uNl0SB7kOLM3MEZ5NxpDBjCpms/rg4YGOeduNhhmm+xBOeVU9vibko0htiBgbQJMots23reXuu/DATyt4i1PgrsQ==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(5023799004)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261026130827099003)(261028144727099003)(261026140227099003)(261026121527099003)(261026135527099003)(261022113327099003)(261022105027099003)(261102123227099003)(261022075727099003)(261022115727099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	9eyG/zKYf2M8qbfCd22X5tzAM+p3Vs+xDwm1MOA9K71g/DBNN5Ut4xYUq3+nacgCOc2O2ggq5K/jyrW3MXakrgcFzCoBkog+kQsyMGwbnOtjGKZZUbvSYz4kxRgh/cJt7JsLmJQkCrA80IsA8A4Fmt6ayorfcJDDSP77PsN+2/kwJK5zwMg/e3FiaoPuWQQ0BKxLQSecbX7K/Ddwp8Wmv7QDvXe/uFtX668PzyLyMw0XvEacVSkr2MO6FsuWVOAwgW3jui13Ei7WBKjZE8QxI0XJkOWiBcPf94jfq+7H3UMGH2EHCTiFB6cphKmA0y2OhAS6Ez7zTYkPWSpwjwdjukBAn+VDhbmjiKYDITmjpFVa68D6Xr7ia17mjGdL0QfnEh935YrfzjcGPbtkQ8Xcfujk43CtPEI4hzWLuO13Km8jbBx34a61WyhNQSG47oJ5
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 06:46:48.4279
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: baaaee54-2114-47ce-7096-08df4eadb52b
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ5PEPF000001D5.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8723
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: Cw4fl4ldSvxEIXPFKfGbQ8So0gJlZ4Kq
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAyNiBTYWx0ZWRfX0xJNtScDGvyH
+ +WPsgRP8WwJ9xJzho+hEJu4CJEsqmvTZcBxd8gZHj6Kc9Ad1YqyQD7mPvJymOxFM/nUnZZe6cPZ
+ 65vVBG2EGivY5KBruVD8ksx61lhqJrlfVhol4ZHQpowzIc6eKARgXQZqGqPr5v7TYNWEg8ujVq9
+ diiX8grTc+Wv+zKrietrq8/KPXC2BTay0C2+U2i8IKFzxOj2lqqVABw0ZRlEN2cx+CD9/xPhY36
+ MU4RBoVei9gVWuH2K4bdKUsOl4i3LSrCs4hbDuOLJpZ9MM4IkrrWUqIAC1GVLTY0iqHacJPqX7u
+ t9pntVZku2X/mCLGepT6uZjIabWUn3QQBZMB9aWUAkU7slrxlMpCgLoCRH/oiGMJ3/VxwPyU2tb
+ xgM6jodgZK+MKDyqdV4L/NO0OmiXUjSLB63AGK4r/3r96mA/C18gqfF3p+9stUii7xrHqTdfvh8
+ cZbb2I73N0EkHYQry4w==
+X-Proofpoint-GUID: Cw4fl4ldSvxEIXPFKfGbQ8So0gJlZ4Kq
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAyNiBTYWx0ZWRfX5hPd8p5AGNm6
+ docihi7todyHOeHgJwH7ztYBTvLTny9ZN+TUYHTIgbke9ybeXJODHKHWEJBx5CBBHKw35k2A1Jz
+ FaxVhlo1vaRypctUmRNr97lwS7A7Oe0=
+X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b0d1da1 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=Wd4ccqAm3J3WqkYLFQkA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_02,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
+ lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300026
 
+In the existing zFCP driver, virtual addresses are translated directly
+into bus (physical addresses) for DMA operations on all I/O buffers
+passing from zFCP driver to the device.
 
+Need for using DMA-API in zFCP driver:
 
-On 20-10-26 02:57, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential issue(s) to consider:
-> - [Medium] KVM: x86: __do_cpuid_func() reports lbr_v2_stack_sz when LBRv2 is disabled
-> - [Medium] KVM: SVM: AMD_LBR_V2 not cleared in svm_set_cpu_caps() when !enable_pmu
-> --
-> 
-> commit 7e80a77e67ad5de914e6e6583e6c7b559aacbce2
-> Author: Shivansh Dhiman <shivansh.dhiman@amd.com>
-> 
-> KVM: SVM: Advertise LbrExtV2 to userspace
-> 
-> This commit advertises X86_FEATURE_AMD_LBR_V2 and reports the LBRv2 stack
-> depth in CPUID leaf 0x80000022 when LBR virtualization, the mediated PMU,
-> PerfMonV2, and a 16-entry host LBR stack are available.
-> 
->> diff --git a/arch/x86/kvm/cpuid.c b/arch/x86/kvm/cpuid.c
->> index adafd6fa2c542..bb24d83621328 100644
->> --- a/arch/x86/kvm/cpuid.c
->> +++ b/arch/x86/kvm/cpuid.c
->> @@ -1258,6 +1258,7 @@ void kvm_initialize_cpu_caps(void)
->>  
->>  	kvm_cpu_cap_init(CPUID_8000_0022_EAX,
->>  		F(PERFMON_V2),
->> +		SCATTERED_F(AMD_LBR_V2),
->>  	);
->>  
->>  	if (!static_cpu_has_bug(X86_BUG_NULL_SEG))
->> @@ -1904,6 +1905,8 @@ static inline int __do_cpuid_func(struct kvm_cpuid_array *array, u32 function)
->>  		cpuid_entry_override(entry, CPUID_8000_0022_EAX);
->>  
->>  		ebx.split.num_core_pmc = kvm_pmu_cap.num_counters_gp;
->> +		ebx.split.lbr_v2_stack_sz = kvm_pmu_cap.num_branches_lbr;
-> 
-> [Severity: Medium]
-> Should __do_cpuid_func() in arch/x86/kvm/cpuid.c check
-> kvm_cpu_cap_has(X86_FEATURE_AMD_LBR_V2) before populating
-> ebx.split.lbr_v2_stack_sz?
-> 
-> When enable_pmu is true on an LBRv2-capable host, kvm_init_pmu_capability()
-> copies kvm_host_pmu into kvm_pmu_cap:
-> 
-> arch/x86/kvm/pmu.c:kvm_init_pmu_capability() {
->     ...
->     memcpy(&kvm_pmu_cap, &kvm_host_pmu, sizeof(kvm_host_pmu));
->     ...
-> }
-> 
-> In svm_set_cpu_caps(), if lbrv is false, enable_mediated_pmu is false, or
-> kvm_pmu_cap.num_branches_lbr is not SVM_LBR_V2_STACK_SIZE, KVM clears
-> X86_FEATURE_AMD_LBR_V2 while X86_FEATURE_PERFMON_V2 remains set and
-> kvm_pmu_cap.num_branches_lbr remains non-zero.
-> 
-> When userspace invokes KVM_GET_SUPPORTED_CPUID, __do_cpuid_func() for leaf
-> 0x80000022 only checks enable_pmu and
-> kvm_cpu_cap_has(X86_FEATURE_PERFMON_V2). Wouldn't this cause
-> KVM_GET_SUPPORTED_CPUID to report a non-zero lbr_v2_stack_sz in EBX even
-> when X86_FEATURE_AMD_LBR_V2 is cleared in EAX?
+In a Secure Execution environment, the host must ensure that device DMA
+accesses are restricted to non-guest-private, page-sized memory blocks.
+This prevents I/O failures that can occur when a device attempts to
+access guest-private memory. Therefore, guest memory pages must be
+prepared by the hypervisor before they become accessible to an I/O
+device.
 
-Yes, thanks. I'll set lbr_v2_stack_sz only if kvm_cpu_cap_has(X86_FEATURE_AMD_LBR_V2).
+To support this requirement, the host Linux kernel must be reliably
+informed whenever a memory region becomes eligible for device DMA access
+and when that access must be revoked. This information must be
+maintained correctly at least at page size granularity. To satisfy these
+requirements, all I/O buffers used by the zFCP driver should be mapped
+through the DMA API.
 
-> 
->> +
->>  		entry->ebx = ebx.full;
->>  		break;
->>  	}
->> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
->> index 69f9ea746bb6f..ea7535ccc3fe6 100644
->> --- a/arch/x86/kvm/svm/svm.c
->> +++ b/arch/x86/kvm/svm/svm.c
->> @@ -5843,6 +5843,18 @@ static __init void svm_set_cpu_caps(void)
->>  		if (kvm_pmu_cap.version != 2 ||
->>  		    !kvm_cpu_cap_has(X86_FEATURE_PERFCTR_CORE))
->>  			kvm_cpu_cap_clear(X86_FEATURE_PERFMON_V2);
->> +
->> +		/*
->> +		 * LBRv2 requires LBR virtualization and the mediated PMU to
->> +		 * let the guest own the LBR stack, and is enumerated through
->> +		 * PerfMonV2's CPUID leaf.  KVM also can't faithfully virtualize
->> +		 * a stack depth other than the architectural 16 entries, as the
->> +		 * VMCB save area provides exactly that many entries.
->> +		 */
->> +		if (!lbrv || !enable_mediated_pmu ||
->> +		    !kvm_cpu_cap_has(X86_FEATURE_PERFMON_V2) ||
->> +		    kvm_pmu_cap.num_branches_lbr != SVM_LBR_V2_STACK_SIZE)
->> +			kvm_cpu_cap_clear(X86_FEATURE_AMD_LBR_V2);
->>  	}
-> 
-> [Severity: Medium]
-> In svm_set_cpu_caps() in arch/x86/kvm/svm/svm.c, both
-> kvm_cpu_cap_clear(X86_FEATURE_PERFMON_V2) and
-> kvm_cpu_cap_clear(X86_FEATURE_AMD_LBR_V2) are inside the if (enable_pmu)
-> block:
-> 
-> arch/x86/kvm/svm/svm.c:svm_set_cpu_caps() {
->     ...
->     if (enable_pmu) {
->         ...
->         if (kvm_pmu_cap.version != 2 ||
->             !kvm_cpu_cap_has(X86_FEATURE_PERFCTR_CORE))
->             kvm_cpu_cap_clear(X86_FEATURE_PERFMON_V2);
-> 
->         if (!lbrv || !enable_mediated_pmu ||
->             !kvm_cpu_cap_has(X86_FEATURE_PERFMON_V2) ||
->             kvm_pmu_cap.num_branches_lbr != SVM_LBR_V2_STACK_SIZE)
->             kvm_cpu_cap_clear(X86_FEATURE_AMD_LBR_V2);
->     }
->     ...
-> }
-> 
-> When enable_pmu is false on an LBRv2-capable host, kvm_initialize_cpu_caps()
-> still initializes CPUID_8000_0022_EAX with F(PERFMON_V2) and
-> SCATTERED_F(AMD_LBR_V2), and svm_set_cpu_caps() skips clearing them.
-> 
-> Because kvm_vcpu_after_set_cpuid() populates vcpu->arch.cpu_caps from
-> kvm_cpu_caps, doesn't this leave kvm_cpu_cap_has(X86_FEATURE_AMD_LBR_V2)
-> true globally and allow guest_cpu_cap_has(vcpu, X86_FEATURE_AMD_LBR_V2) to
-> be set if userspace passes leaf 0x80000022 in KVM_SET_CPUID2 when enable_pmu
-> is false?
+DMA API Integration in zFCP:
 
-Makes sense. I'll restructure the logic here.
+The zFCP driver is updated to use the DMA streaming API's to map all the
+I/O buffers which will be passed to the device.
+All zFCP I/O buffers (QTCB, SRB, CT/ELS and SCSI I/O) are represented as
+scatter-gather lists and mapped through DMA API using dma_map_sgtable().
+Once the DMA transfer is complete, the corresponding mappings are
+released using dma_unmap_sgtable().
 
-> 
-> With the earlier commit ("KVM: nSVM: Propagate LBRv2 state across nested
-> transitions") in this series, svm_copy_vmrun_state() and
-> __nested_copy_vmcb_save_to_cache() check
-> kvm_cpu_cap_has(X86_FEATURE_AMD_LBR_V2), while nested_vmcb02_prepare_save(),
-> nested_svm_vmexit_update_vmcb12(), and nested_svm_vmexit() check
-> guest_cpu_cap_has(vcpu, X86_FEATURE_AMD_LBR_V2). Wouldn't leaving
-> X86_FEATURE_AMD_LBR_V2 set when enable_pmu is false cause KVM to copy LBRv2
-> state into the L1 MSR_VM_HSAVE_PA area during SMM transitions and propagate
-> DBG_EXTN_CFG_LBRV2EN across nested transitions without mediated PMU support?
-Ack.
+By routing all device-visible memory through the DMA mapping layer, the
+driver ensures that:
+1. DMA access is properly authorized before use.
+2. DMA is revoked after use.
+3. Secure Execution memory restrictions are honored.
 
+M Nikhil (2):
+  zfcp: Replace sg-list with sg_table in zfcp_fsf_ct_els structure
+  zfcp: Use DMA streaming API to map I/O
+
+ drivers/s390/scsi/zfcp_aux.c  |  15 ++
+ drivers/s390/scsi/zfcp_dbf.c  |  16 +-
+ drivers/s390/scsi/zfcp_def.h  |  17 ++
+ drivers/s390/scsi/zfcp_ext.h  |  14 +-
+ drivers/s390/scsi/zfcp_fc.c   |  46 +++--
+ drivers/s390/scsi/zfcp_fsf.c  | 338 +++++++++++++++++++++++++++++-----
+ drivers/s390/scsi/zfcp_fsf.h  |   9 +-
+ drivers/s390/scsi/zfcp_qdio.c |  45 +++--
+ drivers/s390/scsi/zfcp_qdio.h |  27 +--
+ drivers/s390/scsi/zfcp_scsi.c | 146 +++++++++++++--
+ 10 files changed, 561 insertions(+), 112 deletions(-)
+
+-- 
+2.39.5 (Apple Git-154)
 
