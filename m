@@ -1,99 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079249;
-	b=CrfUFerFdGwSg+ZkP1Lk2kFVcXTcSvHiwscG5Jb/JoNk/kKouLFkBEpW6MFDRdvJRuav
-	 xBHW66RV6m0Tml1NOf+bvvTC0pOWrjgErYN+HNYyoVrVHoAf7fFjtb5ST1p+Qfxey5f2J
-	 9+dFJxeGqbVhJvsIEULsY17YIaJhD5si/0c05duUii+195P7eyieQcTwsvteot03mNLSv
-	 jY1PL59bxjTDEA+BZYWcFs25sr5AHPtxojYGYCl8Rr/hvCG3fdf3SD/vQwxPBvpHh3cuI
-	 TqJ2/d05iZxYWjbABJBaBqaaKhvWS9O87JBJ+leBd0AVPzEpPWd/+gpRX7QBDO/6Qpg==
+	t=1796079291;
+	b=H8YyXomLkYqHNyC/rzzJLgwYGiBPNa0a+khqfy4ZY40fbYOn/HUvRRUyWGZemWHbsTUt
+	 VmjeW/WPCXPLr0MTW6/BRMpFq2W2IHx8Vls0mdiUxJCgfeO0r92LIawnVf8UIlkvtZFWi
+	 3+c8777zu1iM84u7+A6LRUYvQdDJRm3TSzoiMy/xohrRfSpZCBoWWQ7+4FzEsqYg0k9jf
+	 e0BJc23dRbsvbcTH8QGPXB+l7uN9P+UjepJy8wuTmIUNyVdiSpqdb3Xxfi3vdh035JX84
+	 /+AoqpuUYbUHD+Jz/p1/yR6Tk5HI7aOiCaVSO2QqVVtFVw0hjRJSIZk7fpipgmqgMwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079249;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=g6GqYDaE6RO/skwrV8xvs8LxGE6HUx5y+EpCUpdZ+hI=;
-	b=2A+IXAWE0nC4DvbjSpE68MWuxLBYbhS8Vaj/KzInOR/Xzn1tnd+bTmGbtS4q42ow9SAi
-	 BGuQcEqN9VxW1R8pkT6YcAoVUnVvA+Ah+9oIWIGeL/nAohnQpcvykQj072lRvS7FzZh+C
-	 ucCOnoQj9GvNqf+FiRlQ+xDIn0L0CjIobEtO7qV41+mZI3EgTUC3zz2dizPLbjZOl7+By
-	 JE8lTZykg4mMnkauIB1fkaP7ooHBvmp60L8zAxe3glx/iJdWrUGujCJXy72Thzt0eNevS
-	 LMRdvU5aP53YoSOZI3SiGncGSQUX/kf3RgS8LJwjFn6JflMTtzfihX7V5EiRnUK+IKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079291;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 X-TM-AS-GCONF:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=/BuFklTz2KxJWSOc9Q9aPDX5FT52cvDU40EfIl4bmIM=;
+	b=2UWVo4t4YCm7PGrk3zvJMC9C1o9M57fMKoLbvp/+JMhKQ9TZFygMVTh5D1ugqNb6c5r9
+	 xfKO5em+RiV2eZg3EJ9Vtr0T91DcEOf/JKSwk0F+dC94W4Gu55Q3tt08abfx4hI2iH2Bm
+	 DZRr4tKwU/wogee7EPEtY5ZYnPzEflxEmllvkNnRTmnd8phRaay9e1w3DVEQ8qehsSKnt
+	 u6UPidPD9npL8LgTq96VbzG78sTYsOjO/28tM99cLAehKfBpzAJpLoe5KXbHd+fdKDcyX
+	 S6ac83qh/5c9lKJrD3HfqjTrNZu0bt7zftkB/leuguK7dNyBAtA/t7zkiLVqmcMwwyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=FVcm5laK;
-	arc=none smtp.remote-ip=74.125.82.97
-Received: from mail-dl1-f97.google.com (mail-dl1-f97.google.com [74.125.82.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tWM3LHGE;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1087A606A32C
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 22:54:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1087A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D0E606A31A;
+	Mon, 30 Nov 2026 22:54:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49D0E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=FVcm5laK
-Received: by mail-dl1-f97.google.com with SMTP id a92af1059eb24-1a2af4c8d00so3332458c88.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 14:54:08 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079248; x=1796684048;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=g6GqYDaE6RO/skwrV8xvs8LxGE6HUx5y+EpCUpdZ+hI=;
-        b=a8SmQA2UaKz3Cwl2dULczLdPZIvSnvaZBb97DWfnuBayEE85mjImtp2jMxXiaskdVw
-         8DA+OR3QKu6DzV0tbsUa3gDxDN0BpzBH2LDFfJBq+9YvuoxPQlnu6nwJixv81IkYuC4k
-         V4SqO3sguv6mNGsxg5d5ZWNYmWIJUtZRAhOnjdy5qlyLlp4ORfKmnSojfgOt6GmOjXmm
-         OLXUJCOhn//cVVXzucA5bWod7uaUEnEvR+wObhJGiHIcqb677L07EOVusSLV3DgwTW8f
-         LbjYEPNWfE++J9+4/PBF6A39C9+DCH4caj3yb80CuauA0JRo59rhUOTGPP/ibsS84aoA
-         N2IA==
-X-Gm-Message-State: APuU4Z/c94KNzD6RwBIEm0OBUEmmNA33iXxf5o5yhkmgKWTymLeCpDqF
-	Yr0F/CHoavJXRYJsLpyiXxpUsRN+Qvc/ceGE4kEVnUnuzxw1469Ky6EV0QNv88UD4U5TA1fY6m3
-	bMykf4idc9KLT/BZLDKYk04DtzYTRI4sIC3MLhH2D3AdYR8o0TRRKHAiUOVLpFwjW7lhevAtbib
-	IhshhwXe1aomd1Umy2NlOKYTuatmEe10ciCxtk3tuBxociSvf6pCFRg5+rI3v0OKq/SoIya0f0Z
-	p9FLs4Jf3BUB+9Q9KTgmwL41O6u
-X-Gm-Gg: AZFdTZezg5VvPhMUjkjoR6XHxBNYFVdmc177n7GFv2ESoGqmgeDMDNfn5z4NM5vm1Hk
-	41FEBDBQbSAuawzWrFylY4bK5ZfV4Uq7tsegaFk/Mx4x8i1NNqc9fb8qTe0yr+NdfhJ+UNcpkYG
-	9v+lE9JYmx/GEuTX9vpXGrPJbJG77IS/6fEvtQd5UjYGdBl3RTT37wlqtsOfbK7YCzGnSuFyMJ0
-	yiCnEpsovTfl9JwO9OMcZHeN1ndiRtU30fJ1Mto/jjGjn0+qHaImLjJk67kVHaM1OmQz8/Y7fuw
-	cS7Oc2LbOix6PObPc17bkjZwupsiO7j5UuG9pfsMSzxXs3TcBypb3+AGYypPdHv7D2J6kHRQ0kK
-	MJi0/V8OB93EW6WE25LmN22LSGne2eChPEnL+1hB3UitSpbMRi8d8o5QWRCkSpEIJWlsyGnjjAR
-	+AhKBUCd5sSua/LlpoBN4TQZbd5rW6iTKVkMHksRi9
-X-Received: by 2002:a05:701b:4555:20b0:1a2:2da2:b278 with SMTP id a92af1059eb24-1b556894b6emr37369682c88.14.1796079247788;
-        Mon, 30 Nov 2026 14:54:07 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-386d2f538besm3194439eec.14.2026.11.30.14.54.07
-        for <sashiko-reviews@lists.linux.dev>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 30 Nov 2026 14:54:07 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55cc3c32e15so129321601cf.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 14:54:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796079246; x=1796684046; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=g6GqYDaE6RO/skwrV8xvs8LxGE6HUx5y+EpCUpdZ+hI=;
-        b=FVcm5laKAyrLM10FK2+E78jVs462m73exxkNgWV4hbvP/9sUB7QldNRHmwKKzZJYqA
-         JrvVJgrdmhFCWUh2/IcHGsnRySeUXA5UyPszGZTFwjeuXeJ6zFTZX6uJUeOEpy/djNcP
-         tsUeNCrVoHjP2gjkXdQOPAp2ws2fhZTxBPlLU=
-X-Received: by 2002:ac8:5753:0:b0:533:2ef6:d981 with SMTP id d75a77b69052e-55d769ea762mr713516241cf.31.1796079246163;
-        Mon, 30 Nov 2026 14:54:06 -0800 (PST)
-X-Received: by 2002:ac8:5753:0:b0:533:2ef6:d981 with SMTP id d75a77b69052e-55d769ea762mr713515601cf.31.1796079245525;
-        Mon, 30 Nov 2026 14:54:05 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b0827sm307159896d6.8.2026.11.30.14.54.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 14:54:05 -0800 (PST)
-Message-ID: <92df1cda-a63c-41d2-b98a-a6b2ee170fc1@broadcom.com>
-Date: Mon, 30 Nov 2026 14:54:03 -0800
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tWM3LHGE
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUI4gO63837197;
+	Mon, 30 Nov 2026 22:54:50 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=/BuFklTz2KxJWSOc9Q9aPDX5FT52cv
+	DU40EfIl4bmIM=; b=tWM3LHGEfNISgbpaPXTnR1hVMeelzkdETdkq8CW1wZFPh4
+	yvrFtbt60nbIOddyjy5DevsQWW6q2zRH4ZC2D14VxZeXFi4z7JvzakmIsUptS3Fp
+	d9E8n//mCAuvDtEJIVnUOacXh/LTBWC5F21YFEz5BbTp31c1yyXZsQ/TgKpOJm8c
+	DRgySAU+sjkehKsnE4uDyy6dRyeJlIU7YxNQ/o3Frwc5xalma0dyPqFN6/Fwz89Y
+	eTdkFQ6Xkljt5JTKRaW9brLOM4RPN1ETXSiymSM6cAiRImCB9yi+uii64AWxxZEy
+	vf650ekqzzAQfpDyTtbfM0YucXzevG6cII7nPI6A==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pp5t60f-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 22:54:50 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUMNQZI3826185;
+	Mon, 30 Nov 2026 22:54:49 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvew3t-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 22:54:49 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUMsmoI31195652
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 22:54:48 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 572355805D;
+	Mon, 30 Nov 2026 22:54:48 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 343F458056;
+	Mon, 30 Nov 2026 22:54:48 +0000 (GMT)
+Received: from e (unknown [9.61.86.58])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon, 30 Nov 2026 22:54:48 +0000 (GMT)
+From: Dave Marquardt <davemarq@linux.ibm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-scsi@vger.kernel.org
+Subject: Re: [PATCH v20 03/13] scsi: ibmvfc: fix potential NULL pointer
+ dereference on failed queue allocation
+In-Reply-To: <sashiko-outbox-241974@kernel.org>
+References: <20261130-ibmvfc-fpin-support-v20-0-50beb6e4b62a@linux.ibm.com>
+	<20261130-ibmvfc-fpin-support-v20-3-50beb6e4b62a@linux.ibm.com>
+	<sashiko-outbox-241974@kernel.org>
+Date: Mon, 30 Nov 2026 16:54:47 -0600
+Message-ID: <87ld6a9bgo.fsf@linux.ibm.com>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,136 +94,100 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] hwmon: ina2xx: add support for TI INA236 power
- monitor
-To: sashiko-reviews@lists.linux.dev
-Cc: "open list:HARDWARE MONITORING" <linux-hwmon@vger.kernel.org>,
- "open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS"
- <devicetree@vger.kernel.org>, robh@kernel.org, conor+dt@kernel.org
-References: <20261130223310.2979752-1-florian.fainelli@broadcom.com>
- <20261130223310.2979752-3-florian.fainelli@broadcom.com>
- <sashiko-outbox-242124@kernel.org>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <sashiko-outbox-242124@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: I-mF8pgVEtBKuU1T9kdq3jcSXCicKj9P
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX/zBF/rkBK7gh
+ 5Xdir3mZxD81LycWmmo6ZELXbSfN0qbsyl/vVQsO+ixjISEbQE/TEatFYvXJrjZ96zB4SSs4Yqc
+ nEoJlFQss/KOzfjSREQnX00xfWw0chw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA5MSBTYWx0ZWRfX7I5NRSU9AaZ0
+ OXqcdpjrHvU82xNJuGcrwnotbG7BQROAZh8YKb89nkTivcA5Lh3PYpsQva9KOab67d1GinA24r9
+ UtwuUKm9OvC6Vx0dvWbx071r6K6EwHfxcsAkC5V40XQD4+GDTOL1uetYy40aNOOzqGKyBcb+7LS
+ MPNnww8fZQvgo5uN9xYRHgdHdkpIvqeTdiWMyc335Yedw8GEQJb0fuqSNEbCeTYdtD8XPblTYDq
+ ITSF8U4Fa8oMHjGARxSXlmQOrWa/jCqHuupHnfHPZAcHuL3Rp8c2UfQMc5Mb9hiUx91Sdw104YK
+ KrZhER/+5qwCfnv+l5pQe7SVp1QXHEc7pbkpA2Z7CuwT9Y0YthiDK9YDWt7rJ54p9VbEHMkqrhN
+ ygv6jRInOo3H66vKZ/R+D0I7w+Ro4BrPaGo6WBdaqfERyZ3NOAN4fwKNCJSjOd21BjgAOSNJMJP
+ YaHuZbKb6hVhz+FicVw==
+X-Authority-Analysis: v=2.4 cv=Ae8kjHXG c=1 sm=1 tr=0 ts=6b0dfeba cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=f3WuMqOMEYtoiA1X3J4A:9
+X-Proofpoint-ORIG-GUID: I-mF8pgVEtBKuU1T9kdq3jcSXCicKj9P
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 adultscore=0 spamscore=0 malwarescore=0 phishscore=0
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300091
 
-On 11/30/26 14:38, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] hwmon: ina2xx: redundant ina236 enum and duplicate ina2xx_config
->    entry
-> - [Low] hwmon: ina2xx: missing INA236 in Documentation/hwmon/ina2xx.rst
->    and Kconfig
+sashiko-bot@kernel.org writes:
+
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] scsi: ibmvfc: missing Fixes trailer on channel deregistration
+>   fix
 > --
-> 
-> commit 351424d3ad21da9a6be43b706bb618d413e818b0
-> Author: Yuval Raviv <yuval.raviv@broadcom.com>
-> 
-> hwmon: ina2xx: add support for TI INA236 power monitor
-> 
-> This commit adds support for the Texas Instruments INA236 power monitor to
-> the ina2xx driver by adding an enum value, configuration table entry, and
-> I2C and OF match table entries.
-> 
->> diff --git a/drivers/hwmon/ina2xx.c b/drivers/hwmon/ina2xx.c
->> index 19b35f3bf3a3c..3cacf07f805d5 100644
->> --- a/drivers/hwmon/ina2xx.c
->> +++ b/drivers/hwmon/ina2xx.c
->> @@ -126,6 +126,7 @@ enum ina2xx_ids {
->>   	ina226,
->>   	ina232,
->>   	ina234,
->> +	ina236,
->>   	ina260,
->>   	sy24655
->>   };
->> @@ -225,6 +226,21 @@ static const struct ina2xx_config ina2xx_config[] = {
->>   		.current_shift = 0,
->>   		.has_update_interval = true,
->>   	},
->> +	[ina236] = {
->> +		/* same electrical characteristics as ina232 */
->> +		.config_default = INA226_CONFIG_DEFAULT,
->> +		.calibration_value = 2048,
->> +		.shunt_div = 400,
->> +		.shunt_voltage_shift = 0,
->> +		.bus_voltage_shift = 0,
->> +		.bus_voltage_lsb = 1600,
->> +		.power_lsb_factor = 32,
->> +		.has_alerts = true,
->> +		.has_ishunt = false,
->> +		.has_power_average = false,
->> +		.current_shift = 0,
->> +		.has_update_interval = true,
->> +	},
->>   	[ina260] = {
->>   		.config_default = INA260_CONFIG_DEFAULT,
->>   		.shunt_div = 400,
-> 
+>
+> commit 6a6a081a8ea79753e2cb80ab983eaa4a2d12332a
+> Author: Tyrel Datwyler <tyreld@linux.ibm.com>
+>
+>> scsi: ibmvfc: fix potential NULL pointer dereference on failed queue allocation
+>>
+>> Guard ibmvfc_deregister_channel() against calling H_FREE_SUB_CRQ on a
+>> queue that was never registered and against memsetting a buffer that was
+>> never allocated.
+>>
+>> Add an scrq->cookie guard around the H_FREE_SUB_CRQ hypercall so it is
+>> only issued when the cookie is non-zero; clear scrq->cookie to zero on
+>> success to prevent double-free if the function is called again during
+>> reset or teardown. Add scrq->cookie = 0 in the ibmvfc_register_channel()
+>> irq_failed: cleanup path for the same reason. Guard the memset() of the
+>> queue message buffer behind a check of scrq->msgs.handle to prevent a
+>> NULL dereference when the function is called on a queue that was never
+>> allocated, such as async_sub_crq when multi-queue is disabled or
+>> initialization failed before ibmvfc_alloc_queue() was reached. Update the
+>> error message to include channels->protocol so failures can be
+>> distinguished across SCSI, NVMe, and async sub-CRQ channels.
+>>
+>> Expose ibmvfc_deregister_channel() via VISIBLE_IF_KUNIT and
+>> EXPORT_SYMBOL_IF_KUNIT and add a kernel-doc header to support KUnit
+>> testing.
+>>
+>> Add ibmvfc_get_first_vhost() to retrieve the first registered ibmvfc
+>> adapter with a reference held; expose it via VISIBLE_IF_KUNIT and
+>> EXPORT_SYMBOL_IF_KUNIT for use by KUnit tests.
+>>
+>> Add SCSI_IBMVFC_KUNIT_TEST Kconfig entry and Makefile line, and create
+>> ibmvfc_kunit.c with an ibmvfc-channel-test suite containing
+>> ibmvfc_deregister_channel_guard_test(). The test verifies that calling
+>> ibmvfc_deregister_channel() on a queue with cookie == 0 and
+>> msgs.handle == NULL issues no hypercall, performs no memset, and leaves
+>> the queue state unchanged.
+>>
+>> Signed-off-by: Dave Marquardt <davemarq@linux.ibm.com>
+>> Signed-off-by: Tyrel Datwyler <tyreld@linux.ibm.com>
+>
 > [Severity: Low]
-> Since INA236 uses the exact same configuration as INA232 and no code path
-> in the driver distinguishes between them, could the ina236 entries in
-> ina2xx_id[] and ina2xx_of_match[] point directly to ina232 instead of
-> adding a separate enum value and duplicating ina2xx_config[ina232]?  Other
-> compatible chips in this driver (ina220 using ina219, and ina230/ina231
-> using ina226) share the existing enum ID directly.
+> This fixes the unguarded H_FREE_SUB_CRQ hypercall and queue buffer
+> memset() in ibmvfc_deregister_channel().  Should the commit message
+> include Fixes tags for the commits that introduced them:
+>
+>   Fixes: 3034ebe26389 ("scsi: ibmvfc: Add alloc/dealloc routines for SCSI Sub-CRQ Channels")
+>   Fixes: 72ea7fe0db73 ("scsi: ibmvfc: Allocate/free queue resource only during probe/remove")
 
-Yes, will do.
+Thanks. I traced both. The unguarded H_FREE_SUB_CRQ was written in
+3034ebe26389, but there allocation and registration were coupled, so
+only registered queues were deregistered. It became reachable with
+cookie == 0, and as a double free of already-deregistered queues, once
+72ea7fe0db73 split allocation from registration: a registration failure
+leaves allocated-but-unregistered queues that teardown then
+deregisters. I'll add Fixes: 72ea7fe0db73 for v21. The unguarded memset
+was also added by 72ea7fe0db73 , but I couldn't find a path in the base
+where msgs.crq is NULL there, so the msgs.handle check is hardening for
+the async channel set added later in this series.
 
-> 
->> @@ -1140,6 +1156,7 @@ static const struct i2c_device_id ina2xx_id[] = {
->>   	{ .name = "ina231", .driver_data = ina226 },
->>   	{ .name = "ina232", .driver_data = ina232 },
->>   	{ .name = "ina234", .driver_data = ina234 },
->> +	{ .name = "ina236", .driver_data = ina236 },
->>   	{ .name = "ina260", .driver_data = ina260 },
->>   	{ .name = "sy24655", .driver_data = sy24655 },
->>   	{ }
-> 
-> [Severity: Low]
-> Should Documentation/hwmon/ina2xx.rst and the SENSORS_INA2XX help text in
-> drivers/hwmon/Kconfig also be updated to list INA236 among the supported
-> chips, per Documentation/hwmon/submitting-patches.rst?
-
-Yes both ina2xx.rst and Kconfig should be amended to include support for 
-the INA236. In fact, INA232 is not documented consistently everywhere so 
-I will start with a patch adding the missing entry and then add INA236 
-on top.
--- 
-Florian
+-Dave
