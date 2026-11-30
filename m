@@ -1,104 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.201
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.33
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796045061;
-	b=J7W4EBBLJVMbqE94H8XXIyKnwK0m/LCUc1OWRi14eQDLC5jrT0hzuCxi/I/9br7G0Bng
-	 rnfc2S8ClS7SF80bsR7vNVSfVpatQ81jTAgXwch2PwNc5AmZ4xJjw9ukocYEqKbJ7PSM3
-	 3kBvgDrBKEJ2MFDHRmsyWMC6VxVpx7afX2SilNUF1gwjMGowLN/QIgDxWy2Re9NwSh9xQ
-	 qiPiYTOO5R1DCMBKnqJYaHSujMiOhkePb+iRY8fn8CWLKT8LZzHXGsghpk0Rx+u28C2LK
-	 syaaN1GjwQlin1SjGmTcGUDEoVr21w5x5hx4nXSc0NR3D06pYbLCBpcQS6btJQ8O/rw==
+	t=1796045335;
+	b=TAzTuElbMd2b4TmJpReWFCyRwxNv2QTYtVRXvE0t6lcWYHMKHoBu6Sado+HtMlgFt2Q1
+	 8N8LvkNFS0gsjilQrlNREJm3GINFXBiXvRJcRjhWRClTCpleJSwJJsE9vjCQws8h4x3yg
+	 PEG5QBHDRxZRy424HevbdV+aSmjTagE0CLOsFH6B7fqwUp5OvUiHh8ZaAtLNWmK8vaENz
+	 HiYtn0Hx5LB2Je67h7QwXzxo77KoYmbJbeg5jmYrtvoZgHFLTkvEEdld2155e7QZWg5P6
+	 pynmB9D85UrHvjj6AyvEq4aVGghJcVz6Tbj58kUxTUOpWZIHK2GIgYpENBkhf9QCOpQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045061;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:In-Reply-To:References:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=dVLv3WLnSmiGh1o9KTM5PLH4Q/1u6/uHPem0PcOiD0Y=;
-	b=zXVtkPOkHhBuoZ9YyC5QtKXAkGy+Dx0P3QDuZBR8oQQI4mBlR15UuagKZMLcWwrb8pgO
-	 rcfZUh6xZZFymGhg3Z46wMNT3Ide4eF0SaB+YIrlPsgc3bVMVc1GGJUDnIPRXVRZ2koa2
-	 XSgbCMV4mU1clMTUdPyo3hT8B4kWbInuB2D1XAMwVx8Zf04Ijn8+hHI6NRyOACd29Mz87
-	 SsxPLHNJDvgWmduuX6qjuieLUboWkcequ/LjoHLG6IVc+VggAIx+xUBKJ7Kvi94U41fGj
-	 eAqB1BDOhRyX1v8NHIe+9/rZCGwd7MVvU00F1cIz3YbV9MStTrjAzQQ1mSz3X/3UvFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045335;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cdB52VdLnz3VQx1MVvj7Xda7G7vkmA1BTeulAVVoFP4=;
+	b=PZbVIA2vvWuI+9VTYiSW9Dw+lZFA+MPAdpgB4r8NbuPrGT3tZn0MCE6IMqbQ33Ac8GqR
+	 7qol+lu4w2zjbQ1hmiw6EQTX6+vXo0ww51kow/fvFysgLteLC4/mNhjBq6MkwIJeCwEb4
+	 YDTj4a1RdqpSQ2aPc6sK+2o3Zyv0B6CteGz99eVplH6iBH66a7PlLw3CrCA22aty1YJ4w
+	 5w/mg0m5u3qitmg1eo3sxGiViCgmP6Xp2ya1DVPIsma9k//FHpYpXG4DsKfzX5ZbC0uGG
+	 lR9F/dUBkIjBrQTbMbqYpx4eDzybLQwnDUixDHY7Zw4TIiGd4JTOOi1DWukov6dCqgQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9Xl9A0H;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.201
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=mobileye.com;
+	spf=pass smtp.mailfrom=mobileye.com;
+	dkim=pass header.d=mobileye.com header.i=@mobileye.com header.a=rsa-sha256 header.s=selector1 header.b=nxlS3UWv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.33
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011033.outbound.protection.outlook.com [40.107.130.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DA31606A327
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 13:24:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DA31606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB0BD606A325
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 13:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB0BD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mobileye.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mobileye.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9Xl9A0H
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-57ec8937737so262577b6e.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 05:24:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796045060; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RTh/lG2Z+9mT0gH5F+dVmtAJd0ijiQ2TLe5VoWIgUcf6vuTCBAE7fz+Nc9039ZDiuZ
-         u40oetJGG5xyttaLjo4rHXNCmXtalRtebUcmw6Pm9vtnub5z+/AzY+jgY/+OXlVYLivV
-         hKvahsRVnkwV/yorDOza97Ol4zj+oiW5Ds7Qy8BO7Ql2XzWB6poaxcq9BaLOnmvN6ry3
-         rbJ9G62lrP/57vduzhEtn1AYnTe/YHFZ+bUhSWKBdiR+PRZLvQFtf2j4DjI1pZ4ugdpr
-         RsMiwhxUY6entfLSaqq9Fb33c8mBKIckjnnocvCm2MUwH1yTvAB4ftXqo9Y7IfRL6QEG
-         uJEw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:references:in-reply-to:dkim-signature;
-        bh=dVLv3WLnSmiGh1o9KTM5PLH4Q/1u6/uHPem0PcOiD0Y=;
-        fh=VGgHcxSuvu5fGNbkBT12mmsb5jNQBfLWJ+NYQrGOS7Y=;
-        b=JMtmu92GBDNMFi0Z1e1uEFvdQ3jNU/Xa2kqLDhAeh1K1VD2E4ZaJsC7mYnsjADoyi0
-         AyX208o3EboE3SgRHYDBx8oydw9K49hhWWbhBgohQj9YpzBosOAauiC6J778no4mmb2a
-         5tmwOPGryvF/zjgF913WlaJO2ai+Ley3s2lywSaMlgRhxpeItb3DKgX4f7he62Jt8KYP
-         hnSB4UcIJRd8ZbPI0C5GMHBRnwVJbJrQo4ngWe9ngeB9FnnVMlG/VktoKk0O1JqqwUre
-         ghc0do8eAaLfRpdYa0O0HpFIdaFWMqaCziAjDNYh32DjTBYnR9NaXAAoM9Ie1ye4jvuE
-         ZgCw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796045060; x=1796649860; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:references:in-reply-to:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dVLv3WLnSmiGh1o9KTM5PLH4Q/1u6/uHPem0PcOiD0Y=;
-        b=K9Xl9A0H7oQQ/Ttlnfkhkanti7oRA5j0M8A1og8mdnfUIrjEi5hex6Mbi4utCmGC68
-         6+VORfI/083GBG0wAZ3Hw7X9ziA3XUS9Y0sQC6E6dkrinTB4pkF4l22EmTDcpOeMB32L
-         GgBfSO6W2rlYE+RssN+HIeE5adUSAKQZYDRak5Q54RPVek6gMd+pxme0q85hCUfW4WS2
-         AT6vjl58rmO0XcZe+Nd13AsEgX+7UP9KLbz/4DGBCaDYeVh7WFh9lU3guwkgl4lW7yud
-         3IRBc90t5UPfrMFMwIKYj5dBGf0oDT4F2/JFrIl/Ix5OiK0gMsHhOlleVS4MxwpYEhQ4
-         dszQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796045060; x=1796649860;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:references:in-reply-to:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dVLv3WLnSmiGh1o9KTM5PLH4Q/1u6/uHPem0PcOiD0Y=;
-        b=dAXoLOlolZw46qU904KhVsiXyo+qwBqtrLVSy889bbrUjv0Zq9erKtD4BgN1jDf1FD
-         8PHKPNMbKx38iJOeKbAii0K5/fIfrjtDX8LILzvoic1lkILFGu6f+cLephNCinwbRij4
-         ZyU2sHc2QaSYy32raci10kU7dpE1sIJJdQ9W21GzTv7dP46Ih586vMcqEG90l8AJ7uqU
-         52a0JB1m94KQMxVaxJ+6pv2Mr0H/Tg3J2TsLoPO+m+IqLTa70X1FM6Hr//HzzLELZrkq
-         3Co/qimtPDNMDG51JvSqnGNWmpx/mr15nYjKIss6ncHbSPXwz4iqM232KRFrQwO5DrSU
-         lYaw==
-X-Gm-Message-State: APuU4Z/XO9q/F9CETYih1ryjuxW0ju9Hx13t/VM8uojBjV49OxT3MLMS
-	cokZh1aTF8szo/vyvuVZKZdJ0EUQMMSPAK+DXmkEBnzW7vONqr4gIUciGUEkXGXKefFThYz1U5G
-	BJW78+8y9cAkdoCFBDNjjkv6cOUJCcO3kN2ckJ457JA==
-X-Gm-Gg: AZFdTZcBe20KMFOJs8YeRZoo1aT5WgRqCuXsHcLTXsZPXtYnz8LiSLAX1+ZqI+/fINL
-	+rA9+APjyFjO+21SoiEpEK1t0n5N9xYcPzQn/SirimQjljvn+RvOxCuBmysWilzuVyLzil1aUyk
-	VwEbecxG0PFDIhtMqgI63H4JlJURIB7b+Y6ZE72lnwX1ECfNgIgVjDm9JJCB8ENla7MENeeKGDM
-	A5UuXS21L/THgZGFCBzEKUzLDqfg8ywNqwayPzyf5EDfOxE9SJlUVzon52tu0DMMmYwt5LZC/Zc
-	pSXWvbEzHOru3OtH1JJH8Uv4wzJsrMOB613N5DeIXBDy7LZ/Y69vASV/9LDvfVugx63nrMwt9N0
-	HrmjyVF7E+NHFR0AhFFcjgmzP8R1Ff2JuDJIXyTl+TT+6M0TAbOT3qpcfji6UfA/ICWvRkSBjC5
-	5LMW7ZJtBlLmrKtsvJiB8gH9p1keY=
-X-Received: by 2002:a05:6808:1985:b0:576:68e:26f8 with SMTP id
- 5614622812f47-57a06c1b11dmr35520778b6e.8.1796045060489; Mon, 30 Nov 2026
- 05:24:20 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 30 Nov 2026 08:24:19 -0500
-In-Reply-To: <sashiko-outbox-241159@kernel.org>
-References: <20261130-damon-preserve-region-age-v1-1-8701093ad356@gmail.com> <sashiko-outbox-241159@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=mobileye.com header.i=@mobileye.com header.a=rsa-sha256 header.s=selector1 header.b=nxlS3UWv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=AbhoIfiN1FDiSX0QdW/PaCsMmnTo4cJ1TFNv7ImLxvFeBdK8CnxGgzSJy5MYUD3XucNLX3UGXXquYAs2LUJAaWjCzJTKgwcL+EeFCZGhwcaZ5uQjhlRqt2nM167nN+N4hpPMKX0XB1ksskUJLSEabd7urjJV7uL52CS/ao1uj/1RViCnIIFUkGu+ly5DHAimsgZLkILa1zFaChRck3UDbBKoRjZA91jtE4yMZdh5WjVxkHjfBm2a+GuKMAlYTgOWKP1l2U6lGvqWFUNrLksd+sMiYiPTenGX9xqsmgbIKc4MDDrKyYRQv/jQMQXocmltahtbyef4o3F4GsylmbF5CQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cdB52VdLnz3VQx1MVvj7Xda7G7vkmA1BTeulAVVoFP4=;
+ b=Dhswf4ebgROhI0V1+ntmhaV8vdhAGLObHzDlOBGA/lFCuMT8557KzQlbyPvsjqModvZLhVDw0bYJ9DNpiDCotZE4hlmyO5Rva15EzrpngAyX541FcfNDLTBW/scKjBBu0E+S1LJOBFbz620IBSHfhpuOfufXpLenlziaTEwpiDrfjUT7w0oHIWN4O6q8Yslx/gJuE39hI7W1g6/YSAJ58OxfxW9A1kTx3Rb5rs2zot92rjBjK/qcTRJDpqdpdzLUgTR/2Am6wxo1Ihp1YTEYKo3DkCONsN/M4DliV4khgbj52QHWii1LXi41Jke2/d/XLct4MFV4S5MD1ulNf3YnYQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mobileye.com; dmarc=pass action=none header.from=mobileye.com;
+ dkim=pass header.d=mobileye.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mobileye.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cdB52VdLnz3VQx1MVvj7Xda7G7vkmA1BTeulAVVoFP4=;
+ b=nxlS3UWva0ztHKDRo3oAymLkxoAgiRE+Gc6vJtyKZICOiANsc95Sv2+OMBYRi2LOU7crDsgNdPMbQQhhy79QwVn/K7+j6l5DTTbdKkM66hi2ggmBjvQ4cxJvVmFiEySo2xszpJVw+ziRCh4hzz/Rr20iO7tPYE28ymzarJSg+Io=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=mobileye.com;
+Received: from ZR6PR09MB889505.eurprd09.prod.outlook.com
+ (2603:10a6:910:e0::22) by MI9PR09MB877366.eurprd09.prod.outlook.com
+ (2603:10a6:290:cc::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 13:28:49 +0000
+Received: from ZR6PR09MB889505.eurprd09.prod.outlook.com
+ ([fe80::9006:1164:b51f:23a2]) by ZR6PR09MB889505.eurprd09.prod.outlook.com
+ ([fe80::9006:1164:b51f:23a2%4]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 13:28:49 +0000
+Message-ID: <89f731ba-9215-424b-b8ac-2ee4f011e273@mobileye.com>
+Date: Mon, 30 Nov 2026 15:28:45 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/6] perf: Add Arteris FlexNoC packet probe PMU driver
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+References: <20261130-flexnoc-pmu-v1-0-76c1ecf6f188@mobileye.com>
+ <20261130-flexnoc-pmu-v1-3-76c1ecf6f188@mobileye.com>
+ <sashiko-outbox-241160@kernel.org>
+Content-Language: en-US
+From: Vladimir Kondratiev <Vladimir.Kondratiev@mobileye.com>
+In-Reply-To: <sashiko-outbox-241160@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TLZP290CA0003.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:9::17) To ZR6PR09MB889505.eurprd09.prod.outlook.com
+ (2603:10a6:910:e0::22)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -108,68 +99,127 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Mon, 30 Nov 2026 08:24:19 -0500
-X-Gm-Features: Aa3M54p_XtwkgLws9kGiOllUKp-SU8kw1iDUSt8_aPzcNHiky6gZsUSHwtR4V2M
-Message-ID: <CANOyQmE=9sksbrGi+Mtv-f0yS=Wm-nuYt2XqYXvf=EFhvDrsUg@mail.gmail.com>
-Subject: Re: [PATCH RFC] mm/damon/core: preserve region age differences during merging
-To: sashiko-reviews@lists.linux.dev, sj@kernel.org, akpm@linux-foundation.org
-Cc: damon@lists.linux.dev, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZR6PR09MB889505:EE_|MI9PR09MB877366:EE_
+X-MS-Office365-Filtering-Correlation-Id: 514dbe25-54af-4c27-64c5-08df4ee5de04
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261009223027099003|18002099003|22082099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	jq6bCyELLBsOW87rZxSzJxPMLBwfcGF8NxmGDgsxSAvJ53ihO8D4rbsr28Kv8VOCjr7MSXia50Fv015OEjHsTGAMdabceEYO44NvSxS95CogtA8+N7VA9M+1ck6nMiFeATEVpou+xW81OlksecpVLojwb7xFTgH1IAVra5iwdx6H6btzS/KC+Bl1SomYxRdc8jX4WY3G9efxNvs4H5dM7kc3pCyOPogQlybyKq4lbVjeDYIPcdrMDjbS1yjeuR8l4CQXxO0TTF1MSlJ8B+rb/bsz0LNgeCWxVBzNLhnD6yttb/bJt99182ciC8UuobcXGVZ2e22VwXqm3X4CA3shttvgxBDxoM1uyr3EjAGXzBL9mhg/4mA/Z0tEq8gL8E+YxQ4HgZTMTiXDmPYWjSF54Bk/QHNV+lgSicZimCJg9n/qYDdvYcEcQvvuSBBEUJeJEWL1nMW7elW42wZDcuBoMAtms/P4LgDFzmcXL+qwJaOlRUOfn8EkYEmK6dYkerS5tfNK0fen2F9l0ipECJf09B/w8L936XUDAvNlxBHPGUUEYlWhl/wCRMHMcTJF2nyjT5bmX+wI/2jksqg3Y6KZ7am+06XcX658/A2/XObeRe2c5V0RnKjT+vjF3MyZNcO2VZJTDE2QvIc4kQ5Kn4tioHdho5IjukcGTN8X0Hs6tSw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZR6PR09MB889505.eurprd09.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Vi9aemozamFacm51QTZNNVo1SERQNFd0WUVKRHdTY3gzUWtvL1NvZVJYTjFm?=
+ =?utf-8?B?VElWVTJnZDVMQnNFa0JLcHhYR24zT1pPSFNUK2ZkQldiMUxZQ0tZKzYvS21J?=
+ =?utf-8?B?TUJTRzgrdWhSS2lURHRHQ0MvblhyUmdTWUMwQ2dibkM1MW84WUE1ZHRHMjYy?=
+ =?utf-8?B?TXdla093SUZoNmlIcWVHYWQ3SlltTnFZazE2Z1BCSFhoN3F5aTg5TjFWdDJl?=
+ =?utf-8?B?RlhwdVZQTmNVUlZvQlJodjhiOVhzOWZMcVZXK2p1d0dFb2ZteHFCV2pqWnVF?=
+ =?utf-8?B?YW1ETzNjdEx4cFFrQnlzVUQrVy9vakdKSXBla2YwOXFuTlZjTlJOb3dsdm9G?=
+ =?utf-8?B?d21KaytlRmZwZ1M0cGpoOUZHSjkvYm5HVmVVR1g1QU5ILzB1azJWbzlSNmhp?=
+ =?utf-8?B?VU9WeWtBdHprTzkrMWllVlNPZWNOQlM3N2piZHF2WGRJOXAzQ3d0bnJZeS9x?=
+ =?utf-8?B?YVNlV1dzOFVPVHY3L1hwNTFxYThxK0M1SkRJY0hRZTl6djQ1NldEN25PTlNM?=
+ =?utf-8?B?blErRkVsekR3eVB1ZHBiR2llOHVxOUVtZXE4NjVhZUVGVi9CM3hQMW1DL1hq?=
+ =?utf-8?B?dlJsNThkQjlPV3J3cUJSOHRMN2pEd3JBMkNOS0wrN0RWZUZsTjYxZGg3RU5O?=
+ =?utf-8?B?VERtaXpJV1NkbTVBZXRvKyt5eVVZV1VKUDJQUUVUNHJ6ZE9Na012Z2VlQTY2?=
+ =?utf-8?B?bDR2U05heGZwZmRmdkNnaWwxd1plZXlzeDcyaUlyV1hsTGVpd1NIdmJGaWJp?=
+ =?utf-8?B?YTRHdXRLUnUvOFBsUkxCT0xnYkRjQVRWU2UwWWg5QnJxZWt5bVdPS1dCUGxr?=
+ =?utf-8?B?c24va1VOK2FFeVNiNWpmMXZJVHpTUVl4bm1INFFrbXBvV2JlR2hPakY4YW9K?=
+ =?utf-8?B?WFJBT2R0cDNYWUw2TW9lU0phVmxxdzJhQXdORXlvNG0yWXk1MlIwZVVYc1Ax?=
+ =?utf-8?B?T1g1V0Y2Tm1jYmRPeGoxbGZ3QW9icTcxZ3F3TVRHYVpRWHE5RCs3Wkk0N1Vn?=
+ =?utf-8?B?RWRPMFc3ajFiMCtUOHhvU0FNU3BISmI0dTdnRFh1eFN5YmU0YWs0Z1Vpd0sv?=
+ =?utf-8?B?Q3V3bTVjb3FTeTBTeG1lNTk2U2UyMlRSd2Z5THhIa2VXL1E3RDBSYithWFBp?=
+ =?utf-8?B?ZzhqcFRETU9lQnBSSFdNbEZFYlVhRUtLRFc4Nlk3VG9kTzkrajRUeGprTlZE?=
+ =?utf-8?B?WGw1Qlc3Ykd0QUNaRXdtbnl5R3JOYm9HWnVEcGxVMzVpOUNZS3VudjFnMUhB?=
+ =?utf-8?B?R3gzODB1OXFBMERzOUUvajVHWjJXQTI1TGw0RkdjL3VDVitma2hyR0t4Wk1B?=
+ =?utf-8?B?K1ZLbWh1ODljb2xweUppSmg2K0NvNElpdjBMUWZMQ2xQVEk5KzZUNG9OQitk?=
+ =?utf-8?B?OGFtMGtBcDlzcExaT3lLUTFjamNFQWFNUStWZm5DTEtMQzBrTjJLSUpVeGt5?=
+ =?utf-8?B?VDV0a2JMT1U2dVBDdURqOFBXWmc5dnkzdkNHZGZOWFdPTFJOVmt0Q0J3ajlE?=
+ =?utf-8?B?dUQwREJZcS95Y0FicHJveExNeWpucVRCUG5Rc2tzcW9aeHlpaHorVkl1WEZK?=
+ =?utf-8?B?T2srUkZ5RGFGUUp1V3ZEV1pLUHN2dTB3UStwK2tCMy9PQzVzNi9ZKzdUelVI?=
+ =?utf-8?B?Yy9jU0ZoVExxOGR2VklCcnhEbW1EWmVEaG0yOEx2YkFxc1NFYlhoQm9nOWMx?=
+ =?utf-8?B?VVVoS0RhVDZmTXZ3MkVFZytka3JyR3ZtUFlZVjZaNXQxV1lndE5nWi9iNXBu?=
+ =?utf-8?B?M2h6MTdkM1RuRHBIOUNnVFVuNWQ3Sk9lcUpCYkJObndnSHBZUHJYUTlaYndt?=
+ =?utf-8?B?KzRZYSt1elp1T0cvOVlsUmZxR09oUi83NmJGQkMzSVowQkowSzFOZ0V2OER1?=
+ =?utf-8?B?OWVIZUc1YlhpVEN3UGJTOHM1R0VRK1lPV1NndUxiTHhOVGZ0SkNIQmw5ZHFR?=
+ =?utf-8?B?MHdxUVIxNFBuYitwTVpoR24rYlQ4SmplanpiMGpmV0VYSFJNS2JWZyt1MTA2?=
+ =?utf-8?B?cU90MGRSUjNLZzQvMHppbzhUMkFzcmk5bHFrK0c0NEhJd3lINWx3cmhzK2NT?=
+ =?utf-8?B?Tmp3MURmSnBwREl2MDJML2dsbStZYVM3SzZkN0owcXF4MDlOemZtZTIvbzNq?=
+ =?utf-8?B?dWRMTksrak4yYnF6U2xYVU9ldU9xNExOKzNySE1TeVFrUTY2eHVqdVM3TDBM?=
+ =?utf-8?B?dnZaQW9QRGJFRmhCdkVaa3NySzJOVWxSUUd2Sy95eE1BRkFHU1NwelZYQzdU?=
+ =?utf-8?B?WXNMZDRLTWZ5cTc4MGlyakM3WWlicXRiV1p1bWZhcm51cXBLNFc0Q29aa0R0?=
+ =?utf-8?B?SGF3eW5WTlN4ajA4cUpsbkkrYS9CclFTR0QxcTRDVmRsajFCOXhFQT09?=
+X-OriginatorOrg: mobileye.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 514dbe25-54af-4c27-64c5-08df4ee5de04
+X-MS-Exchange-CrossTenant-AuthSource: ZR6PR09MB889505.eurprd09.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 13:28:49.0060
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f85ba13-6953-46a6-9c5b-7599fd80e9aa
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +7L3joonl8W2rqrTr9+y2uyXh8hGHi9ZXBG5FIOU4VjzqjI+MkiarEwIB3wHUK2DQ4RVrd1eE6BhFwIlfes/zQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9PR09MB877366
 
-On Mon, Nov 30, 2026 at 01:08:37PM +0000, sashiko-bot@kernel.org wrote:
-> Should this check score and damon_merge_score(prev, false, ctx,
-> use_probe_hits) instead of r->nr_accesses and prev->nr_accesses?
-
-Makes sense. I'll address this in the next revision.
-
-Thanks,
-Aveline
-
-On Mon, 30 Nov 2026 13:08:37 +0000, sashiko-bot@kernel.org wrote:
+On 11/30/26 15:08, sashiko-bot@kernel.org wrote:
+> EXTERNAL EMAIL: Do not click any links or open any attachments unless you trust the sender and know the content is safe.
+> 
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] mm/damon/core: raw nr_accesses check in
-> damon_merge_regions_of()
+> - [High] perf: arteris_flexnoc: filter 0 status..usermask offsets point
+>   to filter 1
 > --
->
-> commit 31ad98d8e8cfd0d1ff1566fceab291b4a0aa0418
-> Author: Aveline Noir <jm5905938@gmail.com>
->
-> mm/damon/core: preserve region age differences during merging
->
-> This commit skips merging adjacent regions on the first merge pass in
-> damon_merge_regions_of() if either region has no accesses and their age
-> difference exceeds both 10 aggregation intervals and the younger region's
-> age.
->
-> > diff --git a/mm/damon/core.c b/mm/damon/core.c
-> > index b791a2621bd62..70545b3e16ff3 100644
-> > --- a/mm/damon/core.c
-> > +++ b/mm/damon/core.c
-> > @@ -3745,6 +3745,11 @@ static void damon_merge_regions_of(struct damon_=
-target *t, unsigned int thres,
-> > goto set_prev_continue;
-> > if (damon_sz_region(prev) + damon_sz_region(r) > sz_limit)
-> > goto set_prev_continue;
-> > + /* Preserve age differences for DAMOS on the first pass. */
-> > + if (count_age && (!r->nr_accesses || !prev->nr_accesses) &&
-> > + abs_diff(prev->age, r->age) >
-> > + max(10U, min(prev->age, r->age)))
-> > + goto set_prev_continue;
->
-> [Severity: Medium]
-> Should this check score and damon_merge_score(prev, false, ctx,
-> use_probe_hits) instead of r->nr_accesses and prev->nr_accesses?
->
-> When damon_has_probe_weights(ctx) is true, kdamond_fn() skips
-> ctx->ops.check_accesses(ctx) and leaves nr_accesses at 0 for all regions.
-> As a result, (!r->nr_accesses || !prev->nr_accesses) is always true when
-> probe weights are configured, preventing adjacent actively accessed
-> regions with non-zero probe-hit scores from merging whenever their ages
-> differ.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130-damon-pr=
-eserve-region-age-v1-1-8701093ad356@gmail.com?part=3D1
+> 
+> commit 03ed30d92a28fb0df83cc016959b4cc197b0d59f
+> Author: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+> 
+> perf: Add Arteris FlexNoC packet probe PMU driver
+> 
+> This commit adds a perf PMU driver and documentation for packet probe
+> statistics counters and packet filters in Arteris FlexNoC interconnects.
+> 
+>> diff --git a/drivers/perf/arteris_flexnoc_pmu.c b/drivers/perf/arteris_flexnoc_pmu.c
+>> new file mode 100644
+>> index 0000000000000..0d2a3268079ae
+>> --- /dev/null
+>> +++ b/drivers/perf/arteris_flexnoc_pmu.c
+> [ ... ]
+>> +/*
+>> + * Registers of packet filter 0. The registers of filter N are 0x60 * N
+>> + * further, but only filter 0 is used.
+>> + * Mind the gap between the OPCODE (0x09c) and STATUS (0x100)
+>> + */
+>> +#define FLEXNOC_F0_ROUTEIDBASE		0x080
+>> +#define FLEXNOC_F0_ROUTEIDMASK		0x084
+>> +#define FLEXNOC_F0_ADDRBASE_LOW		0x088
+>> +#define FLEXNOC_F0_ADDRBASE_HIGH	0x08c
+>> +#define FLEXNOC_F0_WINDOWSIZE		0x090
+>> +#define FLEXNOC_F0_SECURITYBASE		0x094
+>> +#define FLEXNOC_F0_SECURITYMASK		0x098
+>> +#define FLEXNOC_F0_OPCODE		0x09c
+>> +#define  FLEXNOC_OPCODE_RD		BIT(0)
+>> +#define  FLEXNOC_OPCODE_WR		BIT(1)
+>> +#define  FLEXNOC_OPCODE_LOCK		BIT(2)
+>> +#define  FLEXNOC_OPCODE_URG		BIT(3)
+>> +#define FLEXNOC_F0_STATUS		0x100
+>> +#define  FLEXNOC_STATUS_REQ		BIT(0)
+>> +#define  FLEXNOC_STATUS_RSP		BIT(1)
+>> +#define FLEXNOC_F0_LENGTH		0x104
+>> +#define FLEXNOC_F0_URGENCY		0x108
+>> +#define FLEXNOC_F0_USERBASE		0x10c
+>> +#define FLEXNOC_F0_USERMASK		0x110
+>> +#define FLEXNOC_F0_USERBASE_HIGH	0x114
+>> +#define FLEXNOC_F0_USERMASK_HIGH	0x118
+> 
+> [Severity: High]
+> Are FLEXNOC_F0_STATUS through FLEXNOC_F0_USERMASK_HIGH at 0x0a0..0x0b8
+> rather than 0x100..0x118?
+> 
+
+No, they are not. Registers are at exact addresses as defined in the code.
+
+Thanks, Vladimir
+
+
