@@ -1,49 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047376;
-	b=GHYY4b6q42/TLNmKNk1nAyzv/wrUAlSRgsMiJFkMTls12Kg4hq2LEfmJ/PnZh1vgTVIF
-	 0BomU1Gw4k1FT8idK08i9WEzHXM4f3VdTYDzYC9Q5yWCnaKYXErcE5DwKXhVX3Y/u56o5
-	 hHID3Ih5oGy718zUiC7sV7S7uv90GFS3Iju2PdD4EdKC+c/Tzy4g1a6gTgdiHt0pL+kDQ
-	 WKOJ5NnJGUtbcjPw7MQk7tb/HpXHpU78lYyVNyi0VPcFoUZEDO6djtL25brIDLEbH9mgv
-	 jxQCPtE0asgFG4q/pmm+PyVDWpIvBi3ZDVFM2S3+jXmyW29hwEgoC0+a5aUnKe60jTw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047376;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=i86rxTEMaKbpfNlOp7YM+V/m0TNKMWzZy6Oo2toRlqo=;
-	b=omL20lxyfiU1rjPWq3QPEkhtN87j7XF8l6Q4Zewn9Dhqo3unf9UWDwuL11Tgbuq6NyRa
-	 xTnzzdOOX/FBrWVwqyRwzMsQJ/rCWIE6HFT8W2SyakGCFjo6+KwxMsDMs8y0TldHMOMfC
-	 LdbpyxkWNrzMKjtrg+ez3Y3E8h9A+lK8eokOCESCxl9c9IQb5/pxYwLJ4q9UIjEXfwcQf
-	 qOcfK01H4i+z7Gq2NUBbkDesGlELAAdhox6jVo0+ZCmJ0eoY1G8Yb8YsuBiXDfB4SzTPi
-	 Z1rrpWqEA/Npxc1Xn/K1FjzjlRLHpeoMF+9lwytni7AUnw/jKke6HNVN6B5n6Z0SPDw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=plPutfMZ;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796048774;
+	b=KqPKMpSytMjINEZlh2iO+5KJL0lSWsW4b0Fp1aah9vBSW2jIi87HxjTCruo2TxAdXupm
+	 Oc0UbGIvP6ruQ5KET3dVX0bukSf9mT+zNSl4UfcOnIQMEW9pCLCtZ7jc1ZVb7IFDA9/yw
+	 scf0Yfy9bhQSR7QROVkbz206cG83d7d6BIuO6/9X+fiLKno/0i7WHVjnrQCjVhx25CmMV
+	 GaF8RZieCossD/lJPpS4EF10g0f1CMiVyvv1Bng+ub0X0w7esGmYRtAzMwEVyKfFutI0o
+	 rQFRMiujg16dBcKiaVwB7oMdqB/Z5Dyf4Cr7jXZJSsXPf5kSFQWDWNDAfSeOhHws94Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048774;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=pHYhLA3pI5rjgOEsgAJxJ7a35UoIhdPSSmdXGoKaj0Y=;
+	b=Y+5KpRcEHol0Z1TMncENVAGXOggp4s5FuQLLp6HNOiJ88Bcc1KbvRjq8mRPHxCJSS78V
+	 DylKDn54Ew0dovvhTAiRMhJhv0OIgAMGlncxCVwje0gSdij2EZGkn/FcfUiiCSNTnKUEp
+	 Ea+SThRR3kE9uilqXL6MctyDbOXMPd6drd53KVcJtO1M3UC+t7jNTzB8/OyAzOwrKuBiz
+	 dLQzcLppASolBgOkclA3GvjxEh7jg+6Ck/KibOuIH5PvaWBQ6Qpbt2cekd5imQ5U6PwXw
+	 uM1rDVo7kKTY8fHRIajM0f76KZJoSs2XEpcwDVnWP2qVryiCZ2CqsvF3NBx0aiDGpjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=HZ9br7Li;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72560606A320;
-	Mon, 30 Nov 2026 14:02:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72560606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8444606A32E
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 14:26:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8444606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=plPutfMZ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796047365; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=i86rxTEMaKbpfNlOp7YM+V/m0TNKMWzZy6Oo2toRlqo=;
-	b=plPutfMZg3PdihM3NatuAtpsQ/T+dYia+lPmqVmhy5MGiXXJ9rGYS6LDhgBb9Wmyli2gZQA83p7sY9pvYnRPi2j915MAsQbLTDJLQNEI/A/hiM1fjrFMmyoFSWG5qUAoXzmVSV3cuv6KxrqbyhLEtBkkKud0VyWKS7Af4WQGqDQ=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R251e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XFmtVIF_1796047363;
-Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XFmtVIF_1796047363 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 30 Nov 2026 22:02:44 +0800
-Message-ID: <7d4e982f-1196-4f50-be5d-f3e215d6e297@linux.alibaba.com>
-Date: Mon, 30 Nov 2026 22:02:42 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=HZ9br7Li
+ARC-Seal: i=1; a=rsa-sha256; t=1796048771; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Smg98ckvZKtJ3FjhqOwmLj11AJG3/dwtonyrnp7DvE0r/uW60oXQCe9koU5+lfgqKLVdYyFduxgW+4aFz56zfVS+1IIHHZAORYC8Jf8HgJUwCp3j2tebjeLxT5cz3Xx0v2oeKqumJ4w50sqcVTbkojDPWIB3usBpNJMoeFhFBKI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796048771; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=pHYhLA3pI5rjgOEsgAJxJ7a35UoIhdPSSmdXGoKaj0Y=; 
+	b=VS7B77QkHJUbM5N7B7ygxcPDb1LKqddcEYvQyjTUJi7IK/4zzjzmvAbKCM2PZOr7Xdj1CKt1ew/Z3/FWvjFhe80CZNtVBCJqtIobhvQayr/fcSz2IhPy824YlRSFUlIxmJGu49SjiHP1aeH/PmKWM0bguS7CpyPrrxb+dMPJs7c=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=HZ9br7Li+NfBMjIkch3bIZ6ZNZkKPC/4tzKAeom8Rn5BwSf6rcroMtlt1Uejpd8nKxUtr4RqZlTtgBjzv4AWMlrpBfvCHHR7yuQ8L5bvkca+1Bm1tYsJIOdBRDCb1BK+0wZGPchOnpwF1L2DNUJxDWFvLPlO1h6kGz78Xk85wKgYW8JQY+KmbVABLiZAJpirvHwu+sULIjk5YVuI8hZaTSALqUglSL/LmW6U5ttQ1sdhenaeJgo9sc1BUDl7avmy+KxK8EIQhrG31wcrMqcru5JGK22FfFjC0+yk6h+RrStfaK9lRSYuW+vPsfc5+ABf50KQZHDlyDWMkBBXrTr7cg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=pHYhLA3pI5rjgOEsgAJxJ7a35UoIhdPSSmdXGoKaj0Y=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179604876686630.964090293949766;
+	Mon, 30 Nov 2026 06:26:06 -0800 (PST)
+Message-ID: <e3302057fb7e7ac41159ef214bfb322aa8167a71.camel@rong.moe>
+Subject: Re: [PATCH v5 10/13] HID: haptic: Decouple from hid-multitouch and
+ support other devices
+From: Rong Zhang <i@rong.moe>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <sashiko-outbox-239912@kernel.org>
+References: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
+	 <20261130-hid-haptic-kmod-v5-10-4903f73d8cac@rong.moe>
+	 <sashiko-outbox-239912@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 22:20:00 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -53,340 +69,190 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v13 07/10] ocfs2: switch dio write path from
- buffer_head to iomap
-To: sashiko-reviews@lists.linux.dev, Heming Zhao <heming.zhao@suse.com>,
- Christoph Hellwig <hch@lst.de>
-Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- "ocfs2-devel@lists.linux.dev" <ocfs2-devel@lists.linux.dev>,
- "ocfs2-devel@lists.linux.dev" <ocfs2-devel@lists.linux.dev>
-References: <20261130100203.383093-1-joseph.qi@linux.alibaba.com>
- <20261130100203.383093-8-joseph.qi@linux.alibaba.com>
- <sashiko-outbox-240865@kernel.org>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <sashiko-outbox-240865@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Evolution 3.62.1-4 
+X-ZohoMailClient: External
 
+Hi All,
 
-
-On 11/30/26 6:33 PM, sashiko-bot@kernel.org wrote:
+On Sun, 2026-11-29 at 18:29 +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Critical] ocfs2: bio errors ignored and short writes corrupted in
->   ocfs2_dio_end_io()
-> - [High] ocfs2: orphan entry and blocks leaked on error in
->   ocfs2_file_write_iter()
+> - [High] HID: haptic: hid_haptic_check_prerequisites() attaches FF to
+>   unpopulated input
+> - [Medium] HID: haptic: broken stylus matching on composite
+>   hid-multitouch devices
 > --
-> 
-> commit 899b48a1b8a6daa237c8f0415e63a2d83b81e29c
-> Author: Heming Zhao <heming.zhao@suse.com>
-> 
-> ocfs2: switch dio write path from buffer_head to iomap
-> 
-> This commit converts the OCFS2 direct I/O write path from the legacy
-> buffer_head direct I/O implementation to iomap and drops
-> LEGACY_DIRECT_IO.
-> 
->> diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
->> index e3e28584e7410..66be8ae74b6f6 100644
->> --- a/fs/ocfs2/aops.c
->> +++ b/fs/ocfs2/aops.c
-> [ ... ]
->> @@ -3296,10 +3598,141 @@ int ocfs2_iomap_next(const struct iomap_iter *iter, struct iomap *iomap,
->>  	}
->>  
->>  	ret = ocfs2_iomap_begin(iter->inode, iter->pos, iter->len, iter->flags,
->> -				iomap, srcmap);
->> +				iomap, srcmap, iter->private);
->>  	return ret < 0 ? ret : 1;
->>  }
->>  
->> +/*
->> + * Clean up the head/tail folios which the recording mappings of a direct
->> + * write have zeroed.  Each record covers a run of clusters whose folios
->> + * were prepared; the zeroed folios are the ones in its first and its last
->> + * cluster, and only those two are cleaned, see
->> + * ocfs2_dio_cleanup_clusters().  The records are still on
->> + * ip_unwritten_list, so no other direct write can take these clusters over
->> + * while they are cleaned up.
->> + *
->> + * @write_zeroes is true when some of the clusters may have been converted
->> + * to written and the zeroes have to reach the disk; otherwise the pages
->> + * are dropped.
->> + *
->> + * Must be called before ocfs2_free_unwritten_list(), which wakes up the
->> + * writes waiting for the clusters, and without the inode lock or
->> + * ip_alloc_sem.
->> + */
->> +static void ocfs2_dio_cleanup_pages(struct inode *inode,
->> +				    struct list_head *head, bool write_zeroes)
->> +{
->> +	struct ocfs2_unwritten_extent *ue;
->> +
->> +	list_for_each_entry(ue, head, ue_node)
->> +		ocfs2_dio_cleanup_clusters(inode, ue->ue_cpos, ue->ue_clusters,
->> +					   write_zeroes);
->> +}
->> +
-> [ ... ]
->> +static int ocfs2_dio_end_io(struct kiocb *iocb, ssize_t size,
->> +			int error, unsigned int flags, int level)
->> +{
->> +	struct inode *inode = file_inode(iocb->ki_filp);
->> +	loff_t offset = iocb->ki_pos;
->> +	bool recorded = error || (flags & IOMAP_DIO_UNWRITTEN);
->> +	LIST_HEAD(unwritten);
->> +	int ret = 0;
->> +
->> +	if (recorded)
->> +		ocfs2_dio_collect_unwritten(inode, iocb, &unwritten);
->> +
->> +	if (error)
->> +		mlog_ratelimited(ML_ERROR, "Direct IO failed, bytes = %lld errno:%d",
->> +				 (long long)size, error);
->> +
->> +	/* bounced back to buffered I/O, leave the rw_lock held */
->> +	if (size == 0 && error == 0) {
->> +		ocfs2_free_unwritten_list(inode, &unwritten);
->> +		return 0;
->> +	}
->> +
->> +	if (size &&
->> +	    (!list_empty(&unwritten) ||
->> +	     (offset + size > i_size_read(inode)))) {
->> +		/*
->> +		 * A write that hit an error can still have a prefix on disk.
->> +		 * Convert it and report the byte count, as the buffer_head
->> +		 * path did, instead of leaving it to read back as zeroes.
->> +		 */
->> +		ret = ocfs2_dio_end_io_write(inode, offset, size, &unwritten);
->> +		if (ret < 0) {
->> +			mlog_errno(ret);
->> +			/*
->> +			 * The conversion failed part way, some of the
->> +			 * clusters may already be written.
->> +			 */
->> +			ocfs2_dio_cleanup_pages(inode, &unwritten, true);
->> +		}
->> +	} else if (error) {
->> +		/* Nothing is converted, the zeroes are not needed. */
->> +		ocfs2_dio_cleanup_pages(inode, &unwritten, false);
->> +	}
->> +
->> +	ocfs2_free_unwritten_list(inode, &unwritten);
->> +
->> +	/*
->> +	 * A failed extending write keeps its orphan entry, and the clusters it
->> +	 * allocated beyond i_size, for the recovery in
->> +	 * ocfs2_add_inode_to_orphan() (or the one at mount time), see
->> +	 * ocfs2_file_write_iter(). Do not call ocfs2_dio_clear_orphan() here:
->> +	 * a plain successful overwrite can be completed in interrupt context,
->> +	 * where the inode lock must not be taken.
->> +	 */
->> +	ocfs2_rw_unlock(inode, level);
->> +
->> +	/*
->> +	 * Returning 0 makes iomap report dio->size, so a write that hit an
->> +	 * error after completing a prefix still returns the bytes it wrote.
->> +	 */
->> +	return ret ? ret : (size ? 0 : error);
->> +}
-> 
-> [Severity: Critical]
-> Does ocfs2_dio_end_io() silently drop bio I/O errors and corrupt partial
-> unwritten clusters whenever size > 0 and error < 0?
-> 
-> In iomap, iomap_dio_bio_iter() increments dio->size as each bio is
-> submitted, and iomap_dio_bio_end_io() records any block layer failure in
-> dio->error without reducing dio->size.  When a write bio fails with -EIO,
-> iomap_dio_complete() calls ocfs2_dio_end_io() with size == dio->size and
-> error == -EIO:
-> 
-> fs/iomap/direct-io.c:iomap_dio_complete() {
+>=20
+> commit 5e7c8d80793026eea1a44d7350febde68e4e4d18
+> Author: Rong Zhang <i@rong.moe>
+>=20
+> HID: haptic: Decouple from hid-multitouch and support other devices
+>=20
+> This commit allows hid-haptic to fall back to selecting an input device
+> based on collection type or multi-input quirks when the HID driver has
+> not chosen one, enabling haptic support on devices other than multitouch
+> touchpads.
+>=20
+> Link: https://usb.org/sites/default/files/hutrr63b_-_haptics_page_redline=
+_0.pdf [1]
+> Link: https://learn.microsoft.com/en-us/windows-hardware/design/component=
+-guidelines/input-haptics-implementation-guide [2]
+> Link: https://learn.microsoft.com/en-us/windows-hardware/design/component=
+-guidelines/haptic-pen-implementation-guide [3]
+>=20
+> > diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
+> > index 84b35ec8365a3..eab7bbaaf504a 100644
+> > --- a/drivers/hid/hid-haptic.c
+> > +++ b/drivers/hid/hid-haptic.c
+> > @@ -566,19 +566,55 @@ static int hid_haptic_init(struct hid_device *hde=
+v, struct hid_haptic_device *ha
+> >  static int hid_haptic_check_prerequisites(struct hid_device *hdev,
+> >  =09=09=09=09=09  struct hid_haptic_device *haptic, struct hid_input *h=
+i)
+> >  {
+> > +=09struct hid_report *report;
+> > +
+> >  =09if (!haptic->waveform_list_report || !haptic->duration_list_report =
+||
+> >  =09    !haptic->manual_trigger_report)
+> >  =09=09return -ENOENT;
+> > =20
+> > -=09if (IS_ERR_OR_NULL(haptic->input_dev))
+> > -=09=09return PTR_ERR(haptic->input_dev) ?: -EXDEV;
+> > -
+> >  =09/* Check the prerequisites only. */
+> >  =09if (!hi)
+> >  =09=09return 1;
+> > =20
+> > -=09if (haptic->input_dev =3D=3D hi->input)
+> > -=09=09return 0;
+> > +=09/*
+> > +=09 * Honor the HID driver's choice.
+> > +=09 *
+> > +=09 * If the driver didn't choose an input device or failed its
+> > +=09 * prerequisites check, initialize the haptic device without the
+> > +=09 * integration with the driver.
+> > +=09 */
+> > +=09if (IS_ERR_OR_NULL(haptic->input_dev))
+> > +=09=09haptic->input_dev =3D NULL;
+> > +=09else
+> > +=09=09return haptic->input_dev !=3D hi->input;
+> > +
+> > +=09/*
+> > +=09 * A Simple Haptic Controller may be either a Collection Applicatio=
+n
+> > +=09 * (CA) or a Collection Logical (CL):
+> > +=09 *
+> > +=09 * A CA is a dedicated HID application, i.e., not associated with o=
+ther
+> > +=09 * HID applications. Choose the first HID input device to attach th=
+e FF
+> > +=09 * device, as other FF drivers do. Haptic Mouse usually falls into =
+this
+> > +=09 * category.
+> > +=09 *
+> > +=09 * A CL is contained within another HID application. The HID input
+> > +=09 * device handling the manual trigger report must be the one handli=
+ng
+> > +=09 * the associated HID application. Haptic Touchpad and Stylus usual=
+ly
+> > +=09 * fall into this category.
+> > +=09 *
+> > +=09 * When HID_QUIRK_MULTI_INPUT is set, the quirky collection hierarc=
+hy
+> > +=09 * makes no sense anyway, so the first input device is chosen inste=
+ad.
+> > +=09 */
+> > +=09if (haptic->manual_trigger_report->application =3D=3D HID_HP_SIMPLE=
+CONTROLLER ||
+> > +=09    hdev->quirks & HID_QUIRK_MULTI_INPUT) {
+> > +=09=09if (list_is_first(&hi->list, &hdev->inputs))
+> > +=09=09=09return 0;
+>=20
+> [Severity: High]
+> Can this attach the force-feedback device to an unpopulated hid_input?
+>=20
+> In hidinput_connect(), hid_haptic_input_configured() runs before
+> hidinput_has_been_populated() removes and frees empty hid_input entries
+> from hdev->inputs:
+>=20
+> drivers/hid/hid-input.c:hidinput_connect() {
 >     ...
-> 	if (dops && dops->end_io)
-> 		ret = dops->end_io(iocb, dio->size, ret, dio->flags);
->     ...
-> 	if (likely(!ret)) {
-> 		ret = dio->size;
+> =09=09if (haptic_ff)
+> =09=09=09haptic_ff =3D hid_haptic_input_configured(hid, hidinput) >=3D 0;
+>=20
+> =09=09if (!hidinput_has_been_populated(hidinput)) {
+> =09=09=09/* no need to register an input device not populated */
+> =09=09=09hidinput_cleanup_hidinput(hid, hidinput);
+> =09=09=09continue;
+> =09=09}
 >     ...
 > }
-> 
-> Because ocfs2_dio_end_io() does not check for !error, it runs
-> ocfs2_dio_end_io_write() over the failed range—marking unwritten extents
-> written on disk (exposing uninitialized blocks), advancing i_size, and
-> clearing the orphan entry—and then returns 0, causing
-> iomap_dio_complete() to discard -EIO and report full success to
-> userspace.
-> 
-> Even when size > 0 reflects a valid submitted prefix before a submission
-> error (such as -EFAULT on a later iovec inside an unwritten cluster),
-> converting [offset, offset + size) has several additional regressions:
-> 
-> 1. ocfs2_grab_folios_direct() skipped zeroing folios across the full
->    mapped range [user_pos, user_pos + user_len), and iomap_dio_zero()
->    only pads up to i_blocksize(inode).  ocfs2_dio_end_io_write() rounds
->    last_cpos = ocfs2_clusters_for_bytes(inode->i_sb, offset + size) up to
->    the next cluster boundary and marks the whole cluster written,
->    exposing stale on-disk data in [offset + size, cluster_end).
-> 2. When ocfs2_dio_end_io_write() succeeds (ret == 0), any recorded
->    unwritten clusters at or beyond last_cpos are left unconverted, yet
->    ocfs2_dio_cleanup_pages() is skipped so their dirty zeroed folios are
->    never cleaned up before ocfs2_free_unwritten_list() drops the records.
-> 3. If a write spanning eof_blk is split mid-cluster and the second
->    mapping in that cluster fails after touched_end > pos,
->    ocfs2_dio_wr_map_blocks() runs ocfs2_dio_cleanup_clusters(..., false)
->    on that cluster, truncating the zeroed head folios prepared by the
->    first mapping before ocfs2_dio_end_io_write() converts the cluster.
-> 
+>=20
+> If the first hid_input in hdev->inputs has no mapped input usages (such
+> as an unmapped vendor collection or battery report), matching it here
+> causes hid_haptic_init() to set EV_FF and FF_HAPTIC on hi->input.
+> hidinput_has_been_populated() then sees EV_FF set and registers an empty,
+> EV_FF-only input device while leaving the actual input device without
+> haptic support.  Checking hidinput_has_been_populated(hi) before running
+> hid_haptic_input_configured() (or inside hid_haptic_check_prerequisites()=
+)
+> would avoid selecting unpopulated hid_input instances.
+>=20
+> > +=09} else {
+> > +=09=09list_for_each_entry(report, &hi->reports, hidinput_list) {
+> > +=09=09=09if (report =3D=3D haptic->manual_trigger_report)
+> > +=09=09=09=09return 0;
+> > +=09=09}
+> > +=09}
 
-Looks real, will fix in next version.
+Well, makes sense. I will follow the same semantics of pidff in the next
+revision.
 
->> diff --git a/fs/ocfs2/file.c b/fs/ocfs2/file.c
->> index 3d717200d53a4..2e4973db105f3 100644
->> --- a/fs/ocfs2/file.c
->> +++ b/fs/ocfs2/file.c
-> [ ... ]
->> @@ -2527,31 +2594,150 @@ static ssize_t ocfs2_file_write_iter(struct kiocb *iocb,
-> [ ... ]
->> +		if ((iocb->ki_pos + count) > i_size_read(inode)) {
->> +			/*
->> +			 * Complete before i_rwsem is dropped: i_size is only
->> +			 * updated by ->end_io(), and the next writer would
->> +			 * zero the gap between the size it still sees and its
->> +			 * own write, over the data this one has just written.
->> +			 */
->> +			dio_flags |= IOMAP_DIO_FORCE_WAIT;
->> +
->> +			if (ocfs2_clusters_for_bytes(inode->i_sb,
->> +						     iocb->ki_pos + count) >
->> +			    ocfs2_clusters_for_bytes(inode->i_sb,
->> +						     i_size_read(inode))) {
->> +				/*
->> +				 * when we are going to alloc extents beyond file
->> +				 * size, add the inode to orphan dir, so we can
->> +				 * recall those spaces when system crashed during
->> +				 * write.
->> +				 */
->> +				ret = ocfs2_add_inode_to_orphan(osb, inode);
->> +				if (ret < 0) {
->> +					mlog_errno(ret);
->> +					goto out;
->> +				}
->> +				WRITE_ONCE(OCFS2_I(inode)->ip_dio_orphan_pid,
->> +					   task_pid_nr(current));
->> +			}
->> +		}
->> +
->> +		ret = ocfs2_dio_zero_eof(inode, iocb->ki_pos, count);
->> +		if (ret < 0)
->> +			goto out;
->> +
->> +		const struct iomap_dio_ops *dops = rw_level ?
->> +			&ocfs2_iomap_dio_ops_w_ex : &ocfs2_iomap_dio_ops_w_pr;
->> +		struct iomap_dio *dio;
->> +
->> +		/*
->> +		 * The kiocb is the owner of the unwritten clusters which
->> +		 * ->iomap_begin() records for ->end_io() to convert, see
->> +		 * ocfs2_iomap_next().
->> +		 */
->> +		dio = __iomap_dio_rw(iocb, from, ocfs2_iomap_next,
->> +				     dops, dio_flags, iocb, 0);
->> +		if (dio == NULL) {
->> +			/* No I/O issued; rw_lock still held. */
->> +			written = 0;
->> +		} else if (IS_ERR(dio)) {
->> +			written = PTR_ERR(dio);
->> +			/*
->> +			 * -EIOCBQUEUED: async I/O; end_io will drop the lock on
->> +			 * completion. Any other error means no I/O started and
->> +			 * end_io was not called, so the cleanup path below drops
->> +			 * the lock.
->> +			 */
->> +			if (written == -EIOCBQUEUED)
->> +				rw_level = -1;
->> +		} else {
->> +			/*
->> +			 * Synchronous completion. iomap_dio_complete() runs
->> +			 * end_io, which drops the lock unless the mapping
->> +			 * bounced us back to buffered I/O (returns 0, lock
->> +			 * retained).
->> +			 */
->> +			written = iomap_dio_complete(dio);
->> +			if (written != 0)
->> +				rw_level = -1;
->> +		}
-> [ ... ]
->> @@ -2571,11 +2757,39 @@ static ssize_t ocfs2_file_write_iter(struct kiocb *iocb,
->>  	}
->>  
->>  out:
->> +	/*
->> +	 * IOMAP_DIO_FORCE_WAIT made an extending dio complete synchronously,
->> +	 * so its end_io has already updated i_size.
->> +	 */
->>  	if (saved_ki_complete)
->>  		xchg(&iocb->ki_complete, saved_ki_complete);
->>  
->> -	if (rw_level != -1)
->> +	if (rw_level != -1) {
->> +		/*
->> +		 * The orphan entry this write added is still there when no io
->> +		 * was issued at all, or when the write bailed out before
->> +		 * submitting it. The conversion in ocfs2_dio_end_io_write()
->> +		 * has removed it on the success path; a failed io is left to
->> +		 * the recovery. Remove it here for the former, while the
->> +		 * rw_lock is still held.
->> +		 *
->> +		 * Clearing it takes the inode cluster lock, which blocks, so
->> +		 * IOCB_NOWAIT must not go there.  The marker stays for a later
->> +		 * write or for the recovery.
->> +		 */
->> +		if (!nowait)
->> +			ocfs2_dio_clear_orphan(inode);
->>  		ocfs2_rw_unlock(inode, rw_level);
->> +	}
-> 
-> [Severity: High]
-> Can a failed extending direct write leave OCFS2_DIO_ORPHANED_FL and
-> ip_dio_orphan_pid set, either leaking allocated clusters beyond i_size or
-> preventing the inode from being wiped on unlink?
-> 
-> When an extending write fails inside __iomap_dio_rw() after
-> inode_dio_begin() with 0 bytes written (for example, an unmapped buffer at
-> iocb->ki_pos == i_size_read(inode) hitting -EFAULT after
-> ocfs2_dio_wr_map_blocks() allocated clusters, or hitting -ENOSPC),
-> __iomap_dio_rw() returns a valid dio pointer because IOMAP_DIO_FORCE_WAIT
-> is set.  iomap_dio_complete() runs ocfs2_dio_end_io(), which unlocks
-> rw_lock without clearing the orphan entry and returns a negative error, so
-> ocfs2_file_write_iter() sets rw_level = -1 and skips
-> ocfs2_dio_clear_orphan() at out:.
-> 
-> This leaves OCFS2_DIO_ORPHANED_FL on disk and ip_dio_orphan_pid set to
-> current's PID:
-> 
-> 1. If the same task next does a non-extending write that reaches
->    ocfs2_dio_end_io_write() or out: with rw_level != -1,
->    ip_dio_orphan_pid matches current's PID and
->    ocfs2_dio_clear_orphan_locked() deletes the orphan entry without
->    truncating the excess clusters allocated beyond i_size.  (The same
->    happens immediately at out: if ocfs2_dio_zero_eof() on a non-sparse
->    volume or direct_write_fallback() fails after allocating clusters.)
+With some more reconsideration, I think my choice to prefer haptic over
+pidff should also be flipped, as pidff provides more functionalities.
+Though the two usage pages are very unlikely to coexist on the same
+device, at least flipping it should make the code cleaner. We will see...
 
-Looks real, will fix in next version.
+>=20
+> [Severity: Medium]
+> Does matching hi->reports against haptic->manual_trigger_report work for =
+a
+> haptic stylus on a composite hid-multitouch device?
+>=20
+> On composite touchscreen and pen devices bound to hid-multitouch
+> (HID_QUIRK_INPUT_PER_APP with maxapplication > 1), the pen top-level
+> collection has application HID_DG_PEN, while its stylus input fields have
+> physical usage HID_DG_STYLUS.  When hidinput_connect() processes
+> HID_INPUT_REPORT first, mt_input_mapping() changes hi->application on the
+> pen hid_input from HID_DG_PEN to HID_DG_STYLUS:
+>=20
+> drivers/hid/hid-multitouch.c:mt_input_mapping() {
+>     ...
+> =09if (field->physical =3D=3D HID_DG_STYLUS)
+> =09=09hi->application =3D HID_DG_STYLUS;
+>     ...
+> }
+>=20
+> When hidinput_connect() then processes HID_OUTPUT_REPORT,
+> manual_trigger_report still has report->application =3D=3D HID_DG_PEN, so
+> hidinput_match_application() does not match the stylus hid_input (now
+> HID_DG_STYLUS) and instead allocates a second, unpopulated hid_input for
+> manual_trigger_report.  Searching hi->reports here then matches that
+> second hid_input rather than the stylus hid_input, registering a separate
+> EV_FF-only input device and leaving the stylus input device without hapti=
+c
+> support.
 
-> 2. If the file is instead unlinked without another write clearing
->    OCFS2_DIO_ORPHANED_FL, ocfs2_delete_inode() bails out when it sees
->    OCFS2_DIO_ORPHANED_FL and background orphan scans skip dio- orphan
->    entries, stranding the unlinked inode on disk until remount.
-> 
+I believe this is out of the scope of the series, as devices with this
+quirk are very unlikely to support HID haptic. After all, haptic
+styli/pens are rare, and most (if not all) of them are Surface Pens,
+which do not have this quirk.
 
-This is pre-existing design, not a regression.
+If a device with both this quirk and a haptic collection were to emerge,
+we could workaround it then. For now it's hard to design a workaround for
+a non-existent device. As long as we adopt the same semantics as pdiff,
+the behavior should be at least harmless.
 
 Thanks,
-Joseph
-
+Rong
