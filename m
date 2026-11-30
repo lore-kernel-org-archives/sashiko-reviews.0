@@ -1,59 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796005987;
-	b=oJ+KQk0SOkYxCUxzbVZaPeixsm285eRdA+u25cTqZES56txwyIvq+UdX/Prgp75oA704
-	 hqJNEV7bRvXNr4YxJLXFj+EN8vulJjgNRY2DNbF6OwHzXlG9gCujT+LnJ3xO8Vuh1qWxp
-	 KqD9Ck0Zt28wkPQn43SN+7gcSHS8f3CEdVE8D0ecQfCe9lQIG4f8l7pDmMkjUabrSGfMj
-	 8Bi/pWY6Zx6QMC/vb5aseQLWAcJlxVdK8hREXZAuMMAGMsn486emmk4Vk2OV/m4X7Dr1L
-	 m8TWGWQ9ewXI3OC8/IjwWYBJ+U0khiUDaTqJ/B5t//oYG2jstkRUcGYVTBCSFVmMAhw==
+	t=1796006721;
+	b=YaTRWZtCChq42wjebMS4tusbzDDuAMoO9lUzbkaq9nU0v5QIMueGWyzMNh7Jr9RYzi+Z
+	 N2jXeB6K1le3WwzAMHNHMypoeXghodyn7rLqzjXJOPmKEwUsDUtFYnl7M0ofY9qj0z9ik
+	 5PyJQcaaBVFpleD6PVyXZQCXwHueOxNDRiWbKdJ2p2G5a1VMJpLa0G833onvg3EyVxOk8
+	 Y8qvlT40X0M46UgfVN8s/nE5en+aLp2bnpgYj688T97EtywTJNk7+VPqEux4yrUhDu/cE
+	 2XlDPtSCJgui6mEWIiusgYsBurvG1/GBTGFBWiQJ0vn4JPg7iZtkY5vBPGc8cryX17Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796005987;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=htTgesRDt1OmYKq8AORSuG24xQUkLGAuI1L8BIxSKjQ=;
-	b=2yAKSbQUFS137yE/j4PrPnj01dGVQBRz0foU/vA9ZFUqaHzc+yd7Q6m7/XlDbA0ZFHwD
-	 S3/eVU7HmU8SJ+7HAsWUAuF2pFbougBYLxqAN6jRW04iLZVEPFWsizDywK6xxlidNViUi
-	 kveihWNE34ehPLiW/qn0RrELGYpWa1qLSTz31J09tm+y1YeOGM8fx9ACRrWKzhYhCgSOs
-	 mUwSJGM9I/zW3HqXx7KhXm+ti38vXw7WYcfEdDGyilenCFBnEJCX623DnYRsVekihQP1a
-	 fsPc+3HVvuBxvCz2916CNKGvKnj9ZBqm/ZrDt2O9KKEGNZuVHs0KM8lNAZ02/1/+D2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006721;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=LSYm5n8LZcSDnr8V3iI+UT4Xi0GlvYqmOCH0awYboqk=;
+	b=e79nnR6VEgfOjzdvjGNEM5CckFCbvLqjXTK2A5E0HE6TOPSdR01stnbXs1qVqZ6W/6uZ
+	 lXcUq+DPt7wyfIN9jUkn8nQj2RpkgXLDbJhFrJHb4KZTfoMoz8OKTIZZLL3yhsshqEIQk
+	 dq9J2+xAHzpebpl/Muye6cNpgb7bDwDfICIebwSgDXdYPmYWwMqinuR7+K6dMFCCBM2Xp
+	 vM6MHPqLeupACnX/WU+de4CGen7dLKqhSn/8agRv23hmY1U5pZKuBcqNFLYaZul2L1gWg
+	 Vj/ZzCdXZd5mXhHApELnaedJDnHA+ycjKYx4K40GPw+cFyZ/XEGVKgOk3IRuZkCRCqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=wTRCAwHs;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=CJyGdqTT;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=Dhh69QTj;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C68EC606A31C
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 02:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C68EC606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5665606A327;
+	Mon, 30 Nov 2026 02:45:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5665606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail3 header.b=wTRCAwHs;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=CJyGdqTT
-DKIM-Signature: a=rsa-sha256; b=wTRCAwHsJJMTG1+EJrt16NLQW7d+5JS1z1A0b0jwOwV2tGdHz4cRPU5JizCva1ZRH/sj1SiYwUhqynq05jm+owCSc6z7HrkK7MD5BEVyC4SPGBMKs5T7ZByTWiwFdG0e2ELVzVTW4ClF/wCQNnzLdBbFOn2Idgj0T+iJGAOaIGt9NKqTuQqnV4NX6q84+Ad6rM3vJzzWg8PUimPY5mF71JBz9DA6x2bimAhT9ZSYM9PZcCh6n/oxZnLMEMGHVC8lBI0jzyHH28KayE8L+h8a+1dEPVhiLA2mX0oewtUeGmTdVBt+9GaocSBNPcMMXhxLXRaCzPAvggi1wFUSQcVp0w==; s=purelymail3; d=atomlin.com; v=1; bh=Cro7m/jU/5KbZJeeXZfLgYMsZ7Dp/zOtm+wZyUhEHJY=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=CJyGdqTTDV0RMq8SEZPUHn0wz3gh4uWXPtArvokUX2AoTD7LLZTs3ME5mSpYHpMRip/xEULl25L2QKfZlfgzQCCbITjmLxreuiBGpcCTXS4ewAVb9ZWPJIFyiTdGs3SaCSY6/KeuAwM5PTPkUxZyZHJq7DdGf62FVVvyIPH/1nVZdM/Q8PuF5bDOLz/NuYNBseXeGU/D5Pid9KqHOXq1ROIc+AvcT1DqOBZ0obyzgYJ0FLUl2dEMxRNjNF9ajXaD9yAXFIJhoCvCcgJYUX61WRah7WKQp2qmzXIaZANhOQDfLe8oGHhR0wYbwRdWEVIBzITwOtVOuRaH9X4ul8FF2A==; s=purelymail3; d=purelymail.com; v=1; bh=Cro7m/jU/5KbZJeeXZfLgYMsZ7Dp/zOtm+wZyUhEHJY=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: sashiko-reviews@lists.linux.dev
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 364831066;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Mon, 30 Nov 2026 02:33:03 +0000 (UTC)
-Date: Sun, 29 Nov 2026 21:33:02 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-scsi@vger.kernel.org, virtualization@lists.linux.dev, 
-	"Michael S. Tsirkin" <mst@redhat.com>, Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [PATCH v17 10/10] genirq/affinity: Confine pre and post vectors
- to housekeeping CPUs
-Message-ID: <dexsu6eufvcys7cx426je2626iannbyuzs6gfcopgoxvrce7iw@rdvrwcv4yric>
-References: <20261129045436.255364-1-atomlin@atomlin.com>
- <20261129072612.257915-5-atomlin@atomlin.com>
- <sashiko-outbox-239397@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=Dhh69QTj
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=LSYm5n8LZcSDnr8V3iI+UT4Xi0GlvYqmOCH0awYboqk=; 
+	b=Dhh69QTjUnMFpvNRtOljcfYSD2hl8fkmtMiSrpd3e1Yw9XybeAJcFVjbj8XMuTxhEL4iwmD8+Dq
+	5D0gz+fNn3sQYFpgCTono74YGYu8fA+06heHO4nzi9u1Pe1DPL/UsFg0YEVOfjK1UCbq4AOOMcx81
+	u5Ejd2X3izyS4zh1Qen/ZqkVjRZJfifWir4ZtK2dBFB7u1jPYz3RBWHbX6FOf33U/uUBG6zEXoXl6
+	+rzP59YlwdzG3n4kYxU12tzMX42t4Em13KDJior1Ne494xPtigy9E6K+p5yYG8QERtqkbCXH3d80T
+	W1jmKzu9biwUi7my/7tV17xg8985kcqWnSrw==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xXrOC-00000003Lxz-2Y0U;
+	Mon, 30 Nov 2026 10:45:13 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Mon, 30 Nov 2026 10:45:12 +0800
+Date: Mon, 30 Nov 2026 10:45:12 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Cc: sashiko-reviews@lists.linux.dev, hannes@cmpxchg.org, yosry@kernel.org,
+	nphamcs@gmail.com, chengming.zhou@linux.dev,
+	akpm@linux-foundation.org, linux-mm@kvack.org, davem@davemloft.net,
+	linux-crypto@vger.kernel.org, rientjes@google.com,
+	willy@infradead.org, senozhatsky@chromium.org
+Subject: Re: [PATCH v3 3/8] crypto: acomp - Add trivial segmentation wrapper.
+Message-ID: <awzjOAKZ1-6w4Hdk@gondor.apana.org.au>
+References: <20261106072412.7909-1-kanchanapsridhar2026@gmail.com>
+ <20261106072412.7909-4-kanchanapsridhar2026@gmail.com>
+ <sashiko-outbox-202709@kernel.org>
+ <CACpmpodxjJ3ZQt4xOsWfWQNjgMtPzKx0oGMy+mJTU1wxVWdMUw@mail.gmail.com>
+ <awQCFZSSng2LLGnX@gondor.apana.org.au>
+ <CACpmpocCqenTNv62dGoeSLP2zs-AXJYhXM-tj2cytm4zQTj1cA@mail.gmail.com>
+ <awafBxDtUoIQW9iR@gondor.apana.org.au>
+ <CACpmpocWW7pWGYiF==DupmZDB0-jETu32C3-9NYY8nssKcDm-g@mail.gmail.com>
+ <awfGfqMK8FfrMNvz@gondor.apana.org.au>
+ <CACpmpod012iO48=dMSKOBXACwYVgiWw4A+2pjARG1qYSz=7ZJA@mail.gmail.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -63,114 +76,29 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-239397@kernel.org>
+In-Reply-To: <CACpmpod012iO48=dMSKOBXACwYVgiWw4A+2pjARG1qYSz=7ZJA@mail.gmail.com>
 
-On Sun, Nov 29, 2026 at 07:41:21AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] genirq/affinity: pre/post vector masks lost in
->   irq_update_affinity_desc()
-> --
+On Sat, Nov 28, 2026 at 12:41:17PM -0800, Kanchana P. Sridhar wrote:
+>
+> > Also how about moving these API guards into the top-level compression
+> > and decompression functions instead of in the shared path.
 > 
-> commit e45cd1796d752098cee854c7f5d5fc65f6221300
-> Author: Ionut Nechita <ionut.nechita@windriver.com>
-> 
-> genirq/affinity: Confine pre and post vectors to housekeeping CPUs
-> 
-> When HK_TYPE_MANAGED_IRQ is enabled, this commit confines unmanaged
-> pre_vectors and post_vectors in irq_create_affinity_masks() to the
-> housekeeping cpumask (intersected with irq_default_affinity) instead of
-> copying irq_default_affinity directly.
-> 
-> > diff --git a/kernel/irq/affinity.c b/kernel/irq/affinity.c
-> > index a4bbcaafbe366..e1d64657a3c3d 100644
-> > --- a/kernel/irq/affinity.c
-> > +++ b/kernel/irq/affinity.c
-> > @@ -16,6 +16,30 @@ static void default_calc_sets(struct irq_affinity *affd, unsigned int affvecs)
-> >  	affd->set_size[0] = affvecs;
-> >  }
-> >  
-> > +/**
-> > + * irq_set_reserved_mask - Populate affinity mask for reserved pre/post vectors
-> > + * @dst:	Destination cpumask to populate
-> > + * @hk_mask:	Housekeeping cpumask for HK_TYPE_MANAGED_IRQ
-> > + * @hk_enabled:	True when HK_TYPE_MANAGED_IRQ isolation is active
-> > + *
-> > + * Confine unmanaged pre/post vectors (e.g. the NVMe admin queue) to
-> > + * housekeeping CPUs while still honouring irq_default_affinity when the
-> > + * intersection contains at least one online CPU.
-> > + */
-> > +static void irq_set_reserved_mask(struct cpumask *dst,
-> > +				  const struct cpumask *hk_mask,
-> > +				  bool hk_enabled)
-> > +{
-> > +	if (!hk_enabled) {
-> > +		cpumask_copy(dst, irq_default_affinity);
-> > +		return;
-> > +	}
-> > +
-> > +	if (!cpumask_and(dst, irq_default_affinity, hk_mask) ||
-> > +	    !cpumask_intersects(dst, cpu_online_mask))
-> > +		cpumask_copy(dst, hk_mask);
-> > +}
-> > +
-> >  /**
-> >   * irq_create_affinity_masks - Create affinity masks for multiqueue spreading
-> >   * @nvecs:	The total number of vectors
-> > @@ -65,7 +89,7 @@ irq_create_affinity_masks(unsigned int nvecs, struct irq_affinity *affd)
-> >  
-> >  	/* Fill out vectors at the beginning that don't need affinity */
-> >  	for (curvec = 0; curvec < affd->pre_vectors; curvec++)
-> > -		cpumask_copy(&masks[curvec].mask, irq_default_affinity);
-> > +		irq_set_reserved_mask(&masks[curvec].mask, hk_mask, hk_enabled);
-> >  
-> >  	/*
-> >  	 * Spread on present CPUs starting from affd->pre_vectors. If we
-> > @@ -104,7 +128,7 @@ irq_create_affinity_masks(unsigned int nvecs, struct irq_affinity *affd)
-> >  	else
-> >  		curvec = affd->pre_vectors + usedvecs;
-> >  	for (; curvec < nvecs; curvec++)
-> > -		cpumask_copy(&masks[curvec].mask, irq_default_affinity);
-> > +		irq_set_reserved_mask(&masks[curvec].mask, hk_mask, hk_enabled);
-> 
-> [Severity: Medium]
-> Are the housekeeping-confined masks for pre_vectors and post_vectors
-> discarded on the platform IRQ path?
-> 
-> Unlike alloc_descs(), which sets IRQD_AFFINITY_SET on every descriptor
-> initialized from a struct irq_affinity_desc,
-> devm_platform_get_irqs_affinity() applies the masks via
-> irq_update_affinity_desc(), which does not set IRQD_AFFINITY_SET when
-> affinity->is_managed is false:
-> 
-> kernel/irq/manage.c:irq_update_affinity_desc() {
->     ...
-> 		if (affinity->is_managed) {
-> 			irqd_set(&desc->irq_data, IRQD_AFFINITY_MANAGED);
-> 			irqd_set(&desc->irq_data, IRQD_MANAGED_SHUTDOWN);
-> 		}
-> 
-> 		cpumask_copy(desc->irq_common_data.affinity, &affinity->mask);
->     ...
-> }
-> 
-> When a platform driver requests and starts an unmanaged pre/post vector,
-> irq_startup() -> irq_setup_affinity() sees neither IRQD_AFFINITY_MANAGED
-> nor IRQD_AFFINITY_SET and overwrites desc->irq_common_data.affinity with
-> irq_default_affinity, allowing the interrupt to target isolated CPUs.
-> Setting IRQD_AFFINITY_SET in irq_update_affinity_desc() to match
-> alloc_descs() would preserve the confined mask on startup.
+> That is a good question. I think it is a matter of balancing between
+> code complexity of the top-level compress/decompress API, and
+> encapsulating some of that complexity in acomp_do_req_chain(). Would
+> it be Ok to address this after the patch-series is merged?
 
-Thank you.
+I think we should do it in the patch rather than as a follow-on
+because the same problem will affect the driver-side too.
 
-I will set IRQD_AFFINITY_SET in irq_update_affinity_desc() alongside
-cpumask_copy(desc->irq_common_data.affinity, &affinity->mask) to match
-alloc_descs(), ensuring irq_setup_affinity() preserves the
-housekeeping-confined mask for unmanaged pre/post vectors on the platform
-IRQ path.
+Either the driver will have to do its own check or it will run
+into the same issue if someone decides to call it with an illegal
+combination like virtual dst + unit_size != 0.
 
-
+Thanks,
 -- 
-Aaron Tomlin
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
