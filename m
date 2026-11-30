@@ -1,129 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.60
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796035221;
-	b=0moNrpHKurrN0eLnpnAn3+B3+C1aYQz0TA2k43eGqYIBto4fqlRf9XNiMpxAyjF3a1ZU
-	 YpqJ1jqPkH1KszZ63oK+d9PV9ufMauxhSdOV4c6RKNZzODJCMznZXEzpv8KSsuXooc1Xb
-	 w/hfvaQvQ3+xEK9l68ytIDU8MZ4gnSBB6PDdyvNIkSA3jJm0dAi+8NFfAxLXxw3tgOPUr
-	 pWP9Lot4bZIp8dt6kQM8AcXuOyuPHgQKovOhu7OpgCu/abON2bGBnshv+EpgqPH6CW0H8
-	 bShg0eEVF3gsCPuwIaAdpFNgs1BQayYFBLifsJB1lxscsBQA2sQMHJQ/+tSnZah52Iw==
+	t=1796036472;
+	b=v01SaJ7b+ShRAE0vPIryxl0ihRkN2A5cTWP8oqGbiJ09HEUnkkrufY+T4/2gSxeYraGX
+	 65UE1/ZAcTFUVyHIUL1hqmUwsc2vME59Mt0yTPFgOP02rMZh73etxE2TjKuC/DSzoO9BI
+	 Ts6TM4HAigjMIB1KdMLhRYnN/R95FsfdobXS9669QRehQXpWcQGQCIk6Ap207nvxRJFL8
+	 loz046kKXrB7ENh9flC5GaK35BvNDO7v9uZ7DNYb2V4I80iv0Q0VkqHR/m4cqHNTurt/5
+	 bywExvpYXxftI0kYLizAsiGNlQMHEce/O7ooQd/u7nxqegRWJknLuJ+486kfPYbi5KQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035221;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZLTsSKJTUsEnTRlcimtsAQzYedhLPqH1T/YUTAYggYM=;
-	b=kINDE5MIsbLOy/gzAn70CJxE51UffCfebpwRf+QY39SIbF/iRxf4fMoSxRF70zMtPLBH
-	 nr3dd6YBAer1S/ip0TK9wBjTFBOB3Kxdk2w+XNxog9VW7SQkSaQOQKBoQ0+qaLhWbCl+p
-	 MC2JHRNtAKk6LkAUYU2TH8zGUmqA/3hCLWqf77KHymWn6CyJGprmrq/4G97odaUJY5mDc
-	 4CUBIzs+6WvsNBQ0JQ1v75JHJLfWbcqQEnKQy2BF+El69zELBnSJphoV/e4Xbo6w9PvA5
-	 fYMufWCZ2g1VjknLxXNuYov/AJ6d3vsTyQaPenEw1q2XzlsyVI/HZISa+sfU8jdLOhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036472;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=XtFg0qmWHk+X8As9K7BK80ZbfzRARXFDYSwdL8MiRlI=;
+	b=NO9b/+mEFyKz6MvYnt7m2bWJpwNm6s9OL4ut8G+ySV34tp2do0jotyP+Piv43bMlHy0T
+	 sW3J+zTyuzt8CaKyWSHWPJPsxdP4b82w3OPsdSfhZu16FuQWRt6n76tdGHeI2xfdVR5QB
+	 dIlohgJp8eG59fl6jOCF0g43gY5M+OF8S18jg5bVHwSKyrjQjHi7Kf3TKZydXGMiGF9zs
+	 d+nU9LMsqUPvxUoZsJ/s6imoW16rOAlD3be1Ev1UVChfx641JbPHDm5aVvpc5H3ej1dn8
+	 escLwCmXJAkiWaMRiwECtIM72HWERBPdb9+z50MClKCjL8Q38RIXe+OQIJNC+INlsXQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=chMNoWe7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.60
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013060.outbound.protection.outlook.com [40.107.162.60])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=hrEIjSL1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D3C606A325;
-	Mon, 30 Nov 2026 10:40:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9D3C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4270E606A335
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 11:01:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4270E606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=chMNoWe7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XfN5g7v9LtuHdRj+owjW/hypAR1LhJBVBTU7Y1UITYgP23zbv5XPDYgLIaGvfu8kTaU+DDawg34/vWrIWqLgC6jg/jjhMlFTmmwmnp55ISaq4ApHjOLbBC10tr5gZubvfgTERQdN5ttlisqHnBjZgigmFM0JqyMFPAD+A/9gQAe6YyrtVRfK8pHXsp3KokzTcjWPCU1tShmA8org50Vx6I9Z2sXAQTZV4c/ov1Rgl7axHjK8+GBU+6jj1nP221+Ldvx42W8eSynpdZf7MkKHxejOnRBw/dRyApcOnwLti9TdhwdNE76tKH2iy4wFNLkN3BEZdAF2O2ekP/6ogsdHMA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZLTsSKJTUsEnTRlcimtsAQzYedhLPqH1T/YUTAYggYM=;
- b=aaP4QpzhFqeNB5N34lIDk7lSC6SWTNBAgichBuZerLX6PBvU2JAxbGy1H6/sAExIVHHMy7qGiOF/8a6gwW7mrCS5t/sx4OnUxH6GwTwluGxwTfVqMY7SW/q5MyF7JId/DAvObNHAhGAEDRUKkurMsc42JnKpwjbk+IzvqGGVVqyqq0y5l6qPavcLovW+Ph0s2k/9x5W7xY/9HN/tbbxH6XMnNnTduCdUTveoTCBqWt3Up4/k6DHPlVWurJ6JVtvjjaoKYbyo3ZQRIQ2NIckc2AmYNj3ugpZ3S8jFAt3Qw1LL5DWVTPF7DsNkIuJH7nYgOclcoqinQvzhGQb4n6sTHw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZLTsSKJTUsEnTRlcimtsAQzYedhLPqH1T/YUTAYggYM=;
- b=chMNoWe7wLG/Rh9m9gcY3M3v3E5XbqGBCTXkHy53x/frNV7qUUj3yx/6QNIZcneCnd6oYI5YGqnP2L8RLTRrIGCQjK3xamQuZsQdsX4DS4hXsAM3oN+FqjyOyyFyR34sxzN6J/F8akr0KYu4HZUxLCXbYaJa/IdvV+GY/kLYfpPSNRfpiXFBe7N8rpvi1gaioUNv8dTjfgJyVil190U+uudoEFbxSNZS9Per8ehkjmFan3evv5WQa4YH4qITgwCSCfsoA7XWvbKBBX2QCJ4mE+c/jRyJwkMdn0X7ANdFcyGPJipYIA/AFog2cwy5zEZyyclIBzJwIkEe9QKiZXmlEg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22) by PAXPR04MB8864.eurprd04.prod.outlook.com
- (2603:10a6:102:20f::6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 10:40:15 +0000
-Received: from PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2]) by PA6PR04MB11909.eurprd04.prod.outlook.com
- ([fe80::a4b:fa4e:7fe7:e6a2%7]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 10:40:15 +0000
-Date: Mon, 30 Nov 2026 18:45:24 +0800
-From: Bough Chen <haibo.chen@oss.nxp.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Mark Brown <broonie@kernel.org>,
-	Liang Yang <liang.yang@amlogic.com>,
-	Feng Chen <feng.chen@amlogic.com>,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
-	Daire McNamara <daire.mcnamara@microchip.com>,
-	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
-	Yu-Chun Lin <eleanor.lin@realtek.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Yogesh Gaur <yogeshgaur.83@gmail.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Jonathan =?utf-8?Q?Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>,
-	Michal Simek <michal.simek@amd.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Alvin Zhou <alvinzhou@mxic.com.tw>,
-	Cheng Ming Lin <chengminglin@mxic.com.tw>,
-	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-mtd@lists.infradead.org, linux-trace-kernel@vger.kernel.org,
-	Frank.Li@kernel.org, neil.armstrong@linaro.org
-Subject: Re: [PATCH RFC v2 06/35] spi: spi-mem: Add support for dummy cycles
-Message-ID: <20261130104524.i57i4bceokdcmoys@shlinux89>
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
- <20261127-macronix-upstreaming-spi-mem-cycles-v2-6-5c93f5e5d630@bootlin.com>
- <sashiko-outbox-237589@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-237589@kernel.org>
-X-ClientProxiedBy: SI3PR01CA0001.apcprd01.prod.exchangelabs.com
- (2603:1096:4:296::17) To PA6PR04MB11909.eurprd04.prod.outlook.com
- (2603:10a6:102:51c::22)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=hrEIjSL1
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so15581491a12.1
+        for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 03:01:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796036470; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Vp8yVbdA4ooioULIdJebtKdNN2F1ElKBU3ZliFH4ZxIEI9SfmuC7UEw78JNVMOon1A
+         D4eIg2IcgDD8NdZ8bVt62RNxw0/ThM9zuta1FDJOlmSxVe4Nw+XwwhyU/NRUOyKkZ5sU
+         JI+CAHdUKc/B2fvvhyEaewZdVi5rTImTI4HXLNI+tDZ9LQ7Td2my1d7Nnme9UTz5YXzi
+         Ae8y7DxB2I6HXQAbzOjOs+ZB/jwS1aJpNZ/PPftXokDPym7IsAk+B0P6uL6sti6z32+C
+         hQivUuLS77clhQ6coxDrUJnFqFhWhs3jdXXqVwWEfUuLlLLA/uKJN+PVkzC08V36gsWP
+         BDBg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=XtFg0qmWHk+X8As9K7BK80ZbfzRARXFDYSwdL8MiRlI=;
+        fh=EYppPWqt0ve+8FrjsPNSlr404kKNTZB/OLr5frGKqEQ=;
+        b=omBHiZdOUso3IleENDsgl6NU/wu03Cxb04WuCg8Es51a+qWMk4tjtAHwIyRztG2hJe
+         O4/eYz2r/9jIuhHtwzKYHJpLuI48icgU/BAqTXep/FyXY157s5g3cv91fph060SICgjI
+         p1yetsf+KuHK82v9RU0rQNuxxW2S6bW4QkSBF0A4iD2voBPSr9NL6OfjsJEzfegh213+
+         75MLvg2x5r14Jmf/4p7AUpAu8mglvpEi78Gop9sY6cHnSQPTsaZ47O/Jga/f1AlKW3Xw
+         ZC8tJNgomm4PeQABy5mS2iZPvQ4Dw85TSQaoPDGmcXWSZ5fmx/ToRqpVzlEWabXbZAn6
+         jOGQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796036470; x=1796641270; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XtFg0qmWHk+X8As9K7BK80ZbfzRARXFDYSwdL8MiRlI=;
+        b=hrEIjSL1pZ5KqVGe1gb3DupMBnvi7xepLvK8/VRR0C/Bqdx+kbpYAiJ0Z8/+GQNccb
+         ZhJtm9+4fqahny1VKjRlFsoH6+f9oAhccZXN8lJeHdHl3fQ9Vad46VT25tGSjer9RlWQ
+         OW70VHVCrq/J2KWkkFyfDbsYJab7BOUZltKps=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796036470; x=1796641270;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XtFg0qmWHk+X8As9K7BK80ZbfzRARXFDYSwdL8MiRlI=;
+        b=S7bFZbZqRMhRDuDK4reKTmez0WsVU2nOIW3ZDmTCCxy7iD3kB5Xu6OxNhCcHwzNd9p
+         VaHijLfJ2gLYQJi2WNkZdplcAmjcx/1gh6r1LR5aTtF/UNauizb3b2b15o6Oiguz1td2
+         sAj7zGH5Hb9L5gdCqF3U72yTl6LWCqkve0tcX2ZNxwkPup9aMAMRJnwMn9QK1Mu8gtwZ
+         SV+rk7HRaXt6G482Tagv3soJoRhXn5QbSo/PWK45/9ztkMyj+jBjs5XhjtonY/QN/Q5I
+         +2tVutD5vuC2wcRswz8CUMWSNntnj+m6EMys+kYFXr4vsUK4iX7bOBVgTuHJxXtMZbl0
+         s2fw==
+X-Gm-Message-State: APuU4Z8yXApSwgKna3Ydesgp0hfaL2f1a1ACgYK2Gwllwt+If80WO3XH
+	t88yCSMRgD/C6k2Xw7lf6QWFBDQfSw9rtseagPULrpJg4SP15gEE/rDUMJpLZb0fZlsBlmvoMq9
+	SAUp/KZOqGFZhpX2ciZ9hZcOXNc4PN/USxyTJ2pSQtoXGytY1FcIjzB6qj4b/
+X-Gm-Gg: AZFdTZfSCFQtcJjjAMtwW5iEes1Njuf9F+oopOzutKGmoGmNVA8jZQKJH6XWUoEXMk7
+	VgMBSLF/crERS5Ey3NRVYzsMWnGN0l9ueWMPNGyOSxSVMzdcpCAE67Py190ud4PEmO6hvgg4wuY
+	AnG/ARIaxpIxngPnwUMArLLWrDd8NBXao64i8gQzS+MQPElvcewgJmSi03r8n+gjqkKJDAW9EnS
+	MbajEbrbPEMDti7Mu5hWDC/PjEfYKBGZOxUSy2bL0AwwLaTsiwoQhT1EgcQw8aFbaBB040+RZQc
+	S9qv0D07clElBTU5zG/5OH15MjqZYUo1s1E+pU2pCR7ZXE3hGeYhpnu2L6/odqWDt7dGd95rUrR
+	3DTS8XjNThRWlOnV6bgIzFJa8YwAsqmb8tvxpouCn8popS9CT/QePmBfDlITKOQ1xTDHJjm+TI5
+	FCi5pNJS10LbrX3X794xCRZ001P4AwNMVRwlMCKwCjoVOk5IzB3aQ3l4g=
+X-Received: by 2002:a05:6402:795:b0:6b8:b0d6:53e4 with SMTP id
+ 4fb4d7f45d1cf-6ba37d3e0e2mr16913944a12.3.1796036469059; Mon, 30 Nov 2026
+ 03:01:09 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -133,187 +101,201 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PA6PR04MB11909:EE_|PAXPR04MB8864:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9c6280a3-df10-4b26-6de0-08df4ece516e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|19092799006|7416014|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261021121427099003|261102130727099003|261022105027099003|261022075727099003|261009223027099003|18002099003|22082099003|5023799004|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	KsyurE4WxzOiOoazqyKy05kT1JHozrCm/gLNJhSvHw041SSmxgE1xb8/as0U9ZEaHuhWGXEBAgB2VG3ujHwh2etWL1g+JNqiYjj3GCwHMeevLwgPiUGMyLrEWDrFsgLaJamHLq+NNUowVKjCm3MSpRG2oyCC+UIastwyMzhH9xZpvnEMCjPFwtz5B8mmSvtZ/wNbTcw9klpsVf4QO8UBG/V+QbrHFY0i2PbFqQ9G7S6RVlOfbQtJE3RvFAf25M4G2oU+GSv1L1zMxkn9e8MI9ovrYI87xIsprHd2II3qQDueOnfPhQuZLK33ZqeoI/sCv17asX/zsv0Pgl7DHyfUd1bcPtBuaV6SKkJ88hL1SkJ74pVykLvAX/+LFclDdtwRavFA0WT3vzXPJ/nAJn/XsPh0DBe3VKn3n3T9F7W2CgrOehA09yvy0KSQNbJJleOutVbM7TFodCENL+a2Fww27T8caDsoNPiKc+u+cRZu1wWVit0LPZfTKUu8fChdlUAxaMTW/SwYc596WsnjjidqKsoVq5tOAoBkUFYoY0o69kykuFVMfoFZqgFGUC2aE9zJC6eoS0/GNO6vJnpCbom8BNWYqtEd6etyaJzrORYRV5k=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PA6PR04MB11909.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(19092799006)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261021121427099003)(261102130727099003)(261022105027099003)(261022075727099003)(261009223027099003)(18002099003)(22082099003)(5023799004)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NVlMMDZrWHBMM1YrelpOOE1FenM5MXlodUUrQlBDY0w4M0RTUWpNdHF2RGtj?=
- =?utf-8?B?RzkvaW1DSDdQUXpyWE9seUk4cGRZaS85U09IVmRUcEtNNDYvdmpBQ0V0ZGh6?=
- =?utf-8?B?N1VtSVgxT3ErQ3BpK0hXY1RGci82di9TZXY0ajVpNnp2NHIvbTBJaVRpdkxE?=
- =?utf-8?B?QlNCZndWaHI1QzdldThFK3NWcDNhdkh3SU9NZUZkd0lQc2JaRTlPMjZWUFJT?=
- =?utf-8?B?ekx2a0psLzAySVA2VlVUYU91ZG5mdGsxODhNanp3R1FsdmhtRElnVmxCb3Bv?=
- =?utf-8?B?ZjEyRGwwbkRsd283d0FCY1ZFamR2ZVV5Q0FPSjlOOWI1TkllbXgzd2x5RDJv?=
- =?utf-8?B?UjB1NzRnbk15bkU5TzltUXQzdXZVOHZyMllHM3RZVnFMM0xpK0phMkxxaElz?=
- =?utf-8?B?YVdhSFhyeXg3MHRTOUlBU05ydnlhMGxIcjFQa2Vaczg5U1F4NnpEWG5EWnpk?=
- =?utf-8?B?WHF3eUFJU2lMVURIQTR2NERsUURtQzlRNUw1MHUraUQzVXBtbTFPTFpNTjVz?=
- =?utf-8?B?L0kxWnFjQ29nTUdiSmwrVms0VWN1SjUwaUYvSmxRWGFmS3pPOWswMlA4VEJm?=
- =?utf-8?B?RnNHVkdxdUdWWmNIVHBVVlVRTmd3U0pUd2Rnb2lOalB5c08vbEU1OHdQWFhS?=
- =?utf-8?B?akVkdGZDeXdiOThCR3p5OC94ZThDRVVEL1c4b3lWZFJQNlBOaTUrbVJYSEV1?=
- =?utf-8?B?a216RUpqUEQ5WjZSWDVtc1RnaXBTbFo1KytOY1hLN1c1MG1PZnpGVHVoL2Ex?=
- =?utf-8?B?cy9kUTJhdWpSd1JkQ2REeEUxbVhNZkFOVjYyeWZSazlDSEhoUHVCWTQxMHg1?=
- =?utf-8?B?VkZ6S3BTTlB4bS81dVQycDVqOUJhdUJkdGNDMHFDY21DTlFUcWNqdGRpQW1Z?=
- =?utf-8?B?YUY4Nmh4OVJMbkJWTDhzT0JsRHJLU29icnhxNHZndTY4M1FMUTd3Z0dwdk9j?=
- =?utf-8?B?bUtVdnRMZldYRnlsNDk5OVdtNXZibGdObE41NDF6QVczQWlVTXVkdm9LV0k2?=
- =?utf-8?B?RGdtVGQ4NlNDd0ZWRXMxajUzMExOYlZoSE84eUY4VnVTSmhUdWtXb1UzRlJo?=
- =?utf-8?B?MTNUR2tRN1BQcE5lUUNKR0ZFeVpQdnBmdUhyWnFURUlZTVpsTlFoc0pPNTA4?=
- =?utf-8?B?ekFDVGhZeUVYRSsrS1IzMm92MlgyUmRYcFhuRUxkTVljUlc4b3pWQ0pIdlBl?=
- =?utf-8?B?czN5aDVTMWRTK3FaLzNTUCsrbjVNTzA4MGo0Y0V3akhLNUJKLzMvU25DSU4w?=
- =?utf-8?B?V0lzaUo5T2RLMkZYZW9yZE5IWlBHcUx5SHhMb0J3bWRvb3pWdjljczlpNHI0?=
- =?utf-8?B?NkZ1YVFvUVpqL1JoTHc1UGFFRWwrdzM5ZTd0Q2JlVlE5OXg2bkovWmd3eGNS?=
- =?utf-8?B?SjJoUjY1OWdSODFNeEkzTW5pN1ZwK01YVmVrVDVERk5vb0o1RXFHWXVQSkNy?=
- =?utf-8?B?azlyRUh2bm9aNkhKb21UeFMzbjd5Sk1DRjhWZVhSdDRkd21JNmVuRGM1ZmVY?=
- =?utf-8?B?dCtMaHdWc0g5cW9BTXBseWJNR1Vqcm9XdS83RmNtUHBzVGRIM1Myb3RHeW5k?=
- =?utf-8?B?dTZyR0N0SnJBaElIRFA4cjBpTjNTZzNBUlNnSFlKYTRCR3FrZCtLZVRTZGNQ?=
- =?utf-8?B?SWFLU3FqWW1zTHVMN0d4YXg0Tmd3Mm1xRStoemZFRjhFVWJGdHN1cnNXOXlv?=
- =?utf-8?B?TThFUXhONXp0YjJMK0pzOXZ3UWh4V2J0WnJ5OG40VS9CaXZhYTF5dXVKVFdR?=
- =?utf-8?B?TGNCRGkwYlBqcVowMmptSnlLSGZWZ2FVSnBqSGJraEQzeVdpU29ZaHY1bTgv?=
- =?utf-8?B?bDhWWVBBemNtekpHSU1hYnBvdTZ1M0JjNWtoM2xhbVhXSmFpdVRMQXVDMEpF?=
- =?utf-8?B?V3UyaGQ0VEMwYVkwUDBhbTZZUXFOQjhSNEFvZDlMU0pIa1N4c2tqNm9INDB3?=
- =?utf-8?B?cy8reVZ2TGY3K0JkT2dYTG9RaHJWQzVENEJTUStrZnpWTURrdVB3SlZrZUtM?=
- =?utf-8?B?b0dqZTAzeVVSNnpqWFlVOGFMMmRIbEZEbm1aRGFnUys0VjFvMXFYa2o3YUJx?=
- =?utf-8?B?TFhPSEtsN29LVHJna2s3dmJOUzlNZjJNYVpPUnFJU1B6Z0xVWUVMNTdZeGhV?=
- =?utf-8?B?dnQ2Ny8vcGoxMWhNVytDbWloazJBc2pLc21pVXV0aDBEU2Z1VXNsRmZCQndv?=
- =?utf-8?B?L2lBQkNDNHF1SHhjeWppK25xdlRFUlcxbnQ5WmRtRXdWUXhraUdxVEN0Umpl?=
- =?utf-8?B?RzZETnFnd2JWTGV3RTZJdVJWUXQ3alJ6aEp5ekhlWEZrKzAvMEZQb0VBQWhQ?=
- =?utf-8?B?NkE2WSt5VE8rZjIyNGdET3RaM3AvUGEybFQ5UDQxR2I2VFRIakVDR0JIZGdH?=
- =?utf-8?Q?5sT+zsDWKF0oTN1800uP6h8bcIcI/YUO86KmS?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9c6280a3-df10-4b26-6de0-08df4ece516e
-X-MS-Exchange-CrossTenant-AuthSource: PA6PR04MB11909.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 10:40:15.0395
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 1xg2IGg8dq6hdqKapBu+KDTVkAV6mIjZIJD65AcqfrOB9xApbm4WOnJjC1xmCyF7Y09xr7PwuP06Fq9aY10XP2FVHrBrE5FgqVHJgUPs5LOwb5gJ3VQBI6P8SHV4xZMJ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8864
+References: <20261130033422.2143435-1-piyus@iiitd.ac.in> <20261130033422.2143435-3-piyus@iiitd.ac.in>
+ <sashiko-outbox-240339@kernel.org>
+In-Reply-To: <sashiko-outbox-240339@kernel.org>
+From: Piyus Kedia <piyus@iiitd.ac.in>
+Date: Mon, 30 Nov 2026 16:30:55 +0530
+X-Gm-Features: Aa3M54rPZg7eS9ciK8Hg92LBM7pVdmFmzadJmcqjfHqRJuf6DdeaMWSEIOBOZsI
+Message-ID: <CADq=QSwGCYq+B7XTG_F1Ne3RCFbaEKLznAc5c17nhxdeNBQT6Q@mail.gmail.com>
+Subject: Re: [PATCH net v4 2/2] can: j1939: reject an out-of-range data packet offset
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-can@vger.kernel.org, Marc Kleine-Budde <mkl@pengutronix.de>, 
+	Oliver Hartkopp <socketcan@hartkopp.net>, Vincent Mailhol <mailhol@kernel.org>, 
+	Oleksij Rempel <o.rempel@pengutronix.de>, Kapil Vaswani <kapil@presceralabs.ai>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 27, 2026 at 02:43:03PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] spi: spi-mem: missing dummy.ncycles checks in
->   spi_mem_default_supports_op()
+Hello,
+
+Thanks for the review! We tried to fix these issues in another
+version: https://lore.kernel.org/all/20261130105233.2512536-1-piyus@iiitd.a=
+c.in/
+
+Best,
+Piyus Kedia
+Kapil Vaswani
+
+On Mon, Nov 30, 2026 at 9:21=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] can: j1939: session and netdev leak in j1939_xtp_rx_dat_one()
+>   after bad DPO
+> - [Medium] can: j1939: j1939_xtp_rx_dpo_one() processes DPO on
+>   WAITING_ABORT session
+> - [Medium] can: j1939: TOCTOU race on was_dying in
+>   j1939_xtp_rx_dpo_one() leaks session
+> - [Medium] can: j1939: wrong abort code used for bad DPO in
+>   j1939_xtp_rx_dpo_one()
 > --
-> 
-> commit 5399654721195bff49303bc619a04db290c22c52
-> Author: Miquel Raynal <miquel.raynal@bootlin.com>
-> 
-> spi: spi-mem: Add support for dummy cycles
-> 
-> This commit adds a dummy.ncycles field to struct spi_mem_op and a
-> dummy_cycles capability to struct spi_controller_mem_caps, converting
-> between dummy bytes and dummy clock cycles depending on controller
-> capabilities.
-> 
-> Link: https://lore.kernel.org/all/20220911174551.653599-1-sergiu.moga@microchip.com/
-> Link: https://lore.kernel.org/all/20250115134158.19908-1-pratyush@kernel.org/
-> 
-> > diff --git a/drivers/spi/spi-mem.c b/drivers/spi/spi-mem.c
-> > index a1f129c476984..1642388b70048 100644
-> > --- a/drivers/spi/spi-mem.c
-> > +++ b/drivers/spi/spi-mem.c
-> 
+>
+> commit 133f5c5fbbb6cfa752a4d3f573aecb398ca549b9
+> Author: Piyus Kedia <piyus@iiitd.ac.in>
+>
+> can: j1939: reject an out-of-range data packet offset
+>
+> This commit validates the ETP data packet offset against
+> session->pkt.total in j1939_xtp_rx_dpo_one(), ignores EOMA frames on
+> cancelled sessions, and fetches the completed receive skb from offset 0.
+>
+> > diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+> > index fa30273df3263..187a7e6849eb6 100644
+> > --- a/net/can/j1939/transport.c
+> > +++ b/net/can/j1939/transport.c
+>
 > [ ... ]
-> 
-> > +/*
-> > + * Controllers either program the dummy phase in clock cycles or in whole
-> > + * bytes. Convert the representation used by the operation to the one the
-> > + * controller expects.
-> > + *
-> > + * Return: 0 if the operation is lossless, -EOPNOTSUPP otherwise.
-> > + */
-> > +static int spi_mem_convert_dummy(struct spi_mem *mem, struct spi_mem_op *op)
-> > +{
-> > +	struct spi_controller *ctlr = mem->spi->controller;
-> > +	int n;
+>
+> > @@ -1831,14 +1846,36 @@ static void j1939_xtp_rx_dpo_one(struct j1939_s=
+ession *session,
+> >                                struct sk_buff *skb)
+> >  {
+> >       const u8 *dat =3D skb->data;
+> > +     unsigned int dpo;
+> >
+> >       if (j1939_xtp_rx_cmd_bad_pgn(session, skb))
+> >               return;
+> >
+> >       netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
+> >
+> > +     dpo =3D j1939_etp_ctl_to_packet(dat);
+> > +     if (dpo >=3D session->pkt.total) {
+> > +             bool was_dying =3D session->state >=3D J1939_SESSION_WAIT=
+ING_ABORT;
 > > +
-> > +	if (op->dummy.ncycles) {
-> > +		if (spi_mem_controller_is_capable(ctlr, dummy_cycles))
-> > +			return 0;
-> > +
-> > +		n = spi_mem_dummy_cycles_to_bytes(op);
-> > +		if (n < 0)
-> > +			return n;
-> > +
-> > +		op->dummy.nbytes = n;
-> > +		op->dummy.ncycles = 0;
-> > +	} else if (op->dummy.nbytes) {
-> > +		if (!spi_mem_controller_is_capable(ctlr, dummy_cycles))
-> > +			return 0;
-> > +
-> > +		n = spi_mem_dummy_bytes_to_cycles(op);
-> > +		if (n < 0)
-> > +			return n;
-> > +
-> > +		op->dummy.ncycles = n;
-> > +		op->dummy.nbytes = 0;
-> > +
-> > +		return 0;
-> > +	}
-> > +
-> > +	return 0;
-> > +}
-> 
-> [ ... ]
-> 
-> > @@ -321,6 +448,9 @@ bool spi_mem_supports_op(struct spi_mem *mem, const struct spi_mem_op *op)
-> >  	if (spi_mem_check_op(&eval_op))
-> >  		return false;
-> >  
-> > +	if (spi_mem_convert_dummy(mem, &eval_op))
-> > +		return false;
-> > +
-> >  	return spi_mem_internal_supports_op(mem, &eval_op);
-> >  }
-> >  EXPORT_SYMBOL_GPL(spi_mem_supports_op);
-> 
+> > +             netdev_info(session->priv->ndev,
+> > +                         "%s: 0x%p: data packet offset %u is not below=
+ the %u packet(s) of this session\n",
+> > +                         __func__, session, dpo, session->pkt.total);
+> > +             j1939_session_timers_cancel(session);
+>
 > [Severity: Medium]
-> Should spi_mem_default_supports_op() also check op->dummy.ncycles in its
-> dummy-phase DTR and buswidth checks?
-> 
-> When a controller advertises dummy_cycles, spi_mem_convert_dummy() leaves
-> the dummy duration in op->dummy.ncycles with op->dummy.nbytes set to 0
-> before spi_mem_supports_op() and spi_mem_exec_op() call
-> spi_mem_internal_supports_op().  Because spi_mem_default_supports_op() only
-> tests op->dummy.nbytes:
-> 
-> drivers/spi/spi-mem.c:spi_mem_default_supports_op() {
-> 	...
-> 	/* xS-xS-xD-xS is not allowed */
-> 	if (op->dummy.nbytes && op->dummy.dtr) {
-> 		if (op->data.nbytes && !op->data.dtr)
-> 			return false;
-> 	}
-> 
-> 	/* Bus width can only grow across phases, ie. 1-4-1, or 1-8-4 are not allowed */
-> 	if ((op->addr.nbytes && op->addr.buswidth < op->cmd.buswidth) ||
-> 	    (op->dummy.nbytes && op->dummy.buswidth < op->cmd.buswidth) ||
-> 	    (op->data.nbytes && op->data.buswidth < op->cmd.buswidth) ||
-> 	    (op->addr.nbytes && op->dummy.nbytes && op->dummy.buswidth < op->addr.buswidth) ||
-> 	    (op->addr.nbytes && op->data.nbytes && op->data.buswidth < op->addr.buswidth) ||
-> 	    (op->dummy.nbytes && op->data.nbytes && op->data.buswidth < op->dummy.buswidth))
-> 		return false;
-> 	...
+> Can reading session->state into was_dying before cancelling the timers ra=
+ce
+> with j1939_tp_rxtimer() and leak the session?
+>
+> CPU0                                  CPU1
+> j1939_xtp_rx_dpo_one()
+>   was_dying =3D session->state >=3D ...
+>     (false)
+>   netdev_info(...)
+>                                       j1939_tp_rxtimer()
+>                                         j1939_session_list_lock()
+>                                         hrtimer_start(&session->rxtimer, =
+...)
+>                                         __j1939_session_cancel()
+>                                           session->state =3D
+>                                             J1939_SESSION_WAITING_ABORT
+>                                         j1939_session_list_unlock()
+>   j1939_session_timers_cancel()
+>   j1939_session_cancel() (no-op)
+>   if (was_dying) (false)              <-- session stranded with no timers
+>
+> j1939_session_timers_cancel() cancels the abort rxtimer started by CPU1,
+> j1939_session_cancel() sees J1939_SESSION_WAITING_ABORT and does not
+> restart it, and was_dying is stale so
+> j1939_session_deactivate_activate_next() is skipped, leaving the session =
+on
+> active_session_list with its skb and netdev references held forever.
+>
+> > +             j1939_session_cancel(session, J1939_XTP_ABORT_FAULT);
+>
+> [Severity: Medium]
+> Should this pass J1939_XTP_ABORT_BAD_EDPO_OFFSET instead of
+> J1939_XTP_ABORT_FAULT?
+>
+> transport.c defines J1939_XTP_ABORT_BAD_EDPO_OFFSET (reason 12, mapped to
+> EPROTO) specifically for a bad EDPO offset, whereas J1939_XTP_ABORT_FAULT
+> sends SAE J1939-21 abort reason 5 (retransmit limit reached) on the bus a=
+nd
+> reports ENOTRECOVERABLE to local sockets.
+>
+> > +             if (was_dying)
+> > +                     /* j1939_session_cancel() is a no-op once the sta=
+te is
+> > +                      * WAITING_ABORT, so it does not restart the time=
+out
+> > +                      * cancelled just above.  Deactivate instead, as
+> > +                      * j1939_xtp_rx_rts_session_active() does, or the=
+ session
+> > +                      * stays on the active list with no timers and ho=
+lds its
+> > +                      * skb and netdev references for good.
+> > +                      */
+> > +                     j1939_session_deactivate_activate_next(session);
+> > +             return;
+> > +     }
+>
+> [Severity: High]
+> Does rejecting an out-of-range DPO still leak the session and its netdev
+> reference when the ETP.DT data packet that follows it arrives?
+>
+> In ETP, the sender transmits ETP.DT frames right after ETP.CM_DPO without
+> waiting for an acknowledgment.  When the first out-of-range DPO is reject=
+ed
+> here, session->state becomes J1939_SESSION_WAITING_ABORT with a 500 ms
+> abort rxtimer and session->last_cmd remains at RTS or CTS.  When the
+> following ETP.DT frame reaches j1939_xtp_rx_dat_one(), the last_cmd check
+> fails and jumps to out_session_cancel:
+>
+> net/can/j1939/transport.c:j1939_xtp_rx_dat_one() {
+>         ...
+>  out_session_cancel:
+>         kfree_skb(se_skb);
+>         j1939_session_timers_cancel(session);
+>         j1939_session_cancel(session, abort);
+>         j1939_session_put(session);
 > }
-> 
-> those checks are skipped whenever op->dummy.ncycles is used, allowing
-> operations with invalid DTR transitions or decreasing buswidth across the
-> dummy phase to pass spi_mem_supports_op() and reach controller execution.
-
-I think this is a false alarm.
-
-Regards
-Haibo Chen
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com?part=6
+>
+> j1939_session_timers_cancel() cancels the 500 ms abort rxtimer and
+> j1939_session_cancel() is a no-op because session->state is already
+> J1939_SESSION_WAITING_ABORT, stranding the session on active_session_list
+> with no timers and leaking its queued skb and netdev reference.  Also, if=
+ a
+> prior block had left session->last_cmd at 0xff, j1939_xtp_rx_dat_one() do=
+es
+> not check for J1939_SESSION_WAITING_ABORT and continues copying ETP.DT
+> payload into the previous DPO window and rearming txtimer on the cancelle=
+d
+> session.
+>
+> > +
+> >       /* transmitted without problems */
+> > -     session->pkt.dpo =3D j1939_etp_ctl_to_packet(skb->data);
+> > +     session->pkt.dpo =3D dpo;
+> >       session->last_cmd =3D dat[0];
+> >       j1939_tp_set_rxtimeout(session, 750);
+>
+> [Severity: Medium]
+> Does j1939_xtp_rx_dpo_one() still accept in-range DPOs and queue duplicat=
+e
+> abort notifications when session->state is already
+> J1939_SESSION_WAITING_ABORT?
+>
+> Because session->state >=3D J1939_SESSION_WAITING_ABORT is only checked
+> inside the dpo >=3D session->pkt.total branch, an in-range DPO on a cance=
+lled
+> session still updates session->pkt.dpo and session->last_cmd, resets
+> rxtimer to 750 ms, queues J1939_ERRQUEUE_RX_DPO after
+> J1939_ERRQUEUE_RX_ABORT, and lets subsequent ETP.DT frames write into the
+> session skb and schedule txtimer.  Even when dpo >=3D session->pkt.total =
+on
+> an already-cancelled session, calling j1939_session_cancel() still reache=
+s
+> j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT) outside the state gua=
+rd
+> and queues a duplicate RX_ABORT on the socket error queue.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130033422.21=
+43435-1-piyus@iiitd.ac.in?part=3D2
