@@ -1,89 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057462;
-	b=u0K15b08w1avsFuLdOPcGZJwJ6vVPx3mY0y1qUjim/9kW2/KwOIU6o2Xwf1p5T1BAfOL
-	 JMrxkH3rB2kTOTrV/r1IROqOWfesu5sF4NP1PSwuVfoDNKXg6/cFOSWL9xlO8KVXctJus
-	 JsUfgTAKDg3cILrqUxsMB2N+4j7pp9uxyXsKPKTSLeNofZ04TnWLKsG+6VwB4wyEqeXmN
-	 jFtyZLhLQQVbEdLJkXl8x3vK1eBdlgQgkkmr+a5H8NTxmVhXJ5JIdQ8hPqpkUlqCGLPAM
-	 sa8k0p9ksaI5Mye7E8j2gZHDghh25V6cwGGNkBPBe0IOeUJvPlRbGkXXTpZclNoT1YA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057462;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
-	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zkw5tOxflYwZkHQrjSG3RhKuvoMOHQzh9gF8+j4NM+w=;
-	b=c9dwIRtoq/9KIvLnaqLeeYgAA6J1SryVJTQWf91mdyVRh80w6pdA/onszWphg+2PcO82
-	 Qb4ZiLHlTHQN8WlnIOg04x2VLh5kP3SdVjXaGnGzphlSq0FVHRgyt3ssJFLw4WpBrqPJf
-	 5FVWPaBhrw/+5NP6unxos7cQVR6eiglKAUhMDEIoxjQOtHukUyivvzdJQysb3UbhX1+yc
-	 fUWMvMBTd8w7azuRCEp34UcJvrDxbhmjdyKCjvRXo8moPtahooYOy966315rQkFCwKSQX
-	 phb4czyNva434wUlm6npugpPiuj2JaeH1nQq/HYtBofw1fk7yTh23ewhfyG+rex7TCQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zsDVWTog;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.62
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796057829;
+	b=HUck8+rntcu1qvNoZxwX18V4fyu2t1VAe57hxc0sSa5oqyX474PzwRcTiNmFcbgfx/3h
+	 Bp1UFHvYwmdlwDFBvY/xsXpEI9A+jw60XqQeDESSX2DfNUCTRgeG9dSRAmRe8UfSG5D8P
+	 0giM1A85AEvxPVho4q4psrtQirTfqzdm9MYpbydU+sB5hr/ZWB1Am3IuuY7UnEnvVQYGe
+	 lqrn/RYs1wfsxNwVL446qbEJONOi1tHXpCaMGBYILA9NT44p7M8keQwF/KO8Vdqde9nZA
+	 tbSLPHzWX8uUSAANV5WwUnX7Nt3zzh9K65EdaDW8M8qcUxNIsryzBtiowy5RXXIGMmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057829;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Vig44YdQVyZSLlLiEenwDLcz2tbphdGmFAe3TRSUMGg=;
+	b=Q1gmzbaeoDfgUKZhNs2FHVrXFnqXsQeD6H1tEpjQWzH8xfp9tS2OpIvGbAnWgSWj812k
+	 CMYw3fqfjkyKjr3H5coDF0Gq3AfxDUsMNoNBjcxnYxmzCMDYhG8tYAI0gVQKavHue9b4g
+	 FDuv5yq4nvAOggkCVeABq27U+04QbMxW2xW5JUvWS7V8RRcDjNigcoem9QQxWAhc2alXB
+	 xT/kF0ej2IvGbRY75yuUq+2zqDWfk2jI52mlSwM+jQfy/7kDs/bg/b0PhlvI99xDCb35Q
+	 WVRj/HDUL8pjStvmeIJhLoXkt4qzB9a5Spt7sXLA2KO3Gryb0xxpuaiwWonqK8Hqoww==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DcTbjEHK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.62
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011062.outbound.protection.outlook.com [52.101.52.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A3A606A325
-	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 16:51:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52A3A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FE7606A31C
+	for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 16:57:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8FE7606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zsDVWTog
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4aa5833c263so10387531f8f.2
-        for <sashiko-reviews@lists.linux.dev>; Mon, 30 Nov 2026 08:51:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796057461; x=1796662261; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zkw5tOxflYwZkHQrjSG3RhKuvoMOHQzh9gF8+j4NM+w=;
-        b=zsDVWTog1dW2B1tJBujJiTgQK6Wvrvx0mT6AFvlSW+tUdSZfc297D75jE0oRd9yEil
-         tlWJP7JVo3/QVg1DtjytMkBUB7dMUzoUaPDAyyM66HGP+NaMVWnecHXv1CKVzNnDgsnq
-         oP/Mv1YcJs3bnDChovMmByawSA0AHxCjWc2np+9s0sA2MHo1Xw41I6s50cUUMQMppeBP
-         K5BRTN4FFrwGXDqsdmv9J3oOyfaJxH8HjuMMdnd05ARk2NnMRx2ClzV2xzj43cw34F2f
-         3mpnFHLFGWEsdn+L6HgJ4OPCwNKLabULU74kZzg2MWhOChHJLaDxjWDlMSaBvs5c5iIm
-         Rnyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796057461; x=1796662261;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zkw5tOxflYwZkHQrjSG3RhKuvoMOHQzh9gF8+j4NM+w=;
-        b=WhDDrv4y6PMmFdqGPAVRPBg/XimR9PJnHueFJk/oeE38lppd0l1AZRS72vlLwLfdao
-         r2i5VwQs8Yjomvry6pmPShQVOH0Q8Q5bPjT92aGGGLF2yBGld7ejQ84vDl6H+kmRI7+u
-         RMGrv+tyEYxrGquopbM07xW21EwdJQ6DltZynKBHij5q2Gf3tFDNzb6of9BCAF8d2Q0h
-         L64WP0pSObyzg/0I44fctDPKvjDCdsKMYLotkme5QNiDTCBeBPllpgY8tzrXPIdzeFBb
-         inl5/TP85eBs/8TPVb7BrJkRCOxSmoJ/6SrsNXA4Ll8g85udGQgJ5KYbsgppxWzH1bL9
-         u58w==
-X-Gm-Message-State: APuU4Z/K7g6npLFqda1kCZ21ejU7fB9jLroJqC6yhiz+1EUuJxqAjUjG
-	OfJZ3JVqN90OlvXcvdGHmEFz8TWFNeSwbXu0P8/T3fNYHsrflHVaGFkW0Bf5o52uo0jKFwV/NXy
-	9T7z7VUo=
-X-Gm-Gg: AZFdTZdXWym8b7EKO+hpQqKp/7bfTwUZOaTOXVnVWJ2AhzD4J2BUFcVLcbu+HgfgkY+
-	iD9BTDpZiws0vnRfo1juQEG0slupWjlq7pH2rtI5SV3ojzQoMkVbW0n8NM3Ggxy/vBaR9Xt1U+b
-	59Phw+5i7WmIyGdBbBFFisB3bv6o8g7lxSUYWJRWNhyWKSawT0oWsvERdM3g7joW2CFZCZVR3wo
-	zq+nrC8OVo3zu03zaJ4a0KvvHkhPwiwkauZPA3t1y7/UV/SO6LkfhBDLniDIfHyuPROA0euyZT6
-	2qw84oBKIFBHD3EsKDmZmISWU1Vf8LvL8bb7JPGSYEOMEqvX1xnFO0kbs/uo0YJtcbG9eITImqb
-	9cpEpBId8awHSxcpEzywGK6+52EHJzV7EYoDc6HpYGOFyOmedaQ3wg3EKj9DsORBRcp5hzhgKNE
-	+5A0O611w0yuxvfunsZCFBi9QwsiidF9M6H+G3fQExI85UiJgUSVR8W93eaV7MYt/hnCObPXCn6
-	1BaCtRQi2VtxzC97EsPskMBAOFUdmLS6TdbT6B5h2ZirTfQlXYPt8H3N5oUmTwal2TObl7ywPEe
-	bm5I2DGKw4W+e9LV0EJNV3bnwlRXhJH0LigkkMtORZcW1ht5Ff2R1C0022ekR5InV+HsQOU2Cag
-	O3GY4h4w=
-X-Received: by 2002:a05:6000:18a6:b0:48d:fd4d:7fbf with SMTP id ffacd0b85a97d-4abab5ea3a8mr70603899f8f.4.1796057460308;
-        Mon, 30 Nov 2026 08:51:00 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:f889:c93:19f8:886d? ([2a01:e0a:106d:1080:f889:c93:19f8:886d])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6ae2dd55sm64272633f8f.30.2026.11.30.08.50.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 08:51:00 -0800 (PST)
-Message-ID: <f96e2c90-34b6-4273-9e6f-fe2f92b9cad4@linaro.org>
-Date: Mon, 30 Nov 2026 17:50:58 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DcTbjEHK
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=US0cff5t+tzH7noUrG8SIuLNMO5kXhQew1RNLZtpnKNk3NqVuUSBs5BpVE6NsCpkja8U9ODICX5mdUxzWE7Yyb+DkVMQEaxeTh0VgZTvpNJsWU3bjEOrFLqDz8AG1ZlKLfMtRB8oXfMcVESAeBsDIiioRBDdM7mreGA57MMZp7pENAFwN/BeRacWxgdvj+1VZDnv5335gOD0L3PNJyxWYbR0QW+hUR6LlZ4SpJqNhghGT4IgBE3iLjnjJO935Q02bgt8ADig+/534Dm9tnKPzAO4pTFUICVIGmoCumG1tD+Gb/jRF0xuAmJ7/90bUDwMUsFqVrRUObzhEeOxS77BSA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Vig44YdQVyZSLlLiEenwDLcz2tbphdGmFAe3TRSUMGg=;
+ b=SRDEm3054e4hX1pMjhX/m8uaXBJhBH1Kt3Xl9i+FCtcEQqMQTfuvzrCO8593kueFC4Hi7XM2cl9zJVH7uQgHz/uZM3DaSvSdAGnIktq2eXYARHYby2eZvMD9U1Wb860XqEi+7d5VjJaB1iiTREwFEM0j3hZfHZioDfBIumK8E3r9sasSkQvgx0QcE93hw3O8K4+5LOtUrxxc4FJp6K0V418xRnLNwvf3hcbf8WUBIXMNgYhd5EbWIOWIykds6Fzi2Suk1xWeTxz+d96Kmu2zywPeTpVPfRIGKtynwYwTq2dZSw+F7qhTeC0CaO9nC6zEg3hhP2Aqoq+gj5+ZZMJ0ug==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Vig44YdQVyZSLlLiEenwDLcz2tbphdGmFAe3TRSUMGg=;
+ b=DcTbjEHKNBoEqctlTOthecibrmnxhWy11J5r3jM7FIfVmGMms+YFdCjLKAy0ZeSFv0PVq2PHuEvOOR7XZ5oEr24d9skk346saqgcElOi/eMHODXvEFrgc2k7ntJdDff+5ZQJCmsFAjYE5+5uuAnZEp9kB1NaP8cbK4+l7xCpVEs=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BN8PR12MB3441.namprd12.prod.outlook.com (2603:10b6:408:49::16)
+ by DS4PR12MB999077.namprd12.prod.outlook.com (2603:10b6:8:2f9::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 16:55:22 +0000
+Received: from BN8PR12MB3441.namprd12.prod.outlook.com
+ ([fe80::3daa:c1f7:ba70:1121]) by BN8PR12MB3441.namprd12.prod.outlook.com
+ ([fe80::3daa:c1f7:ba70:1121%5]) with mapi id 15.21.0615.009; Mon, 30 Nov 2026
+ 16:55:22 +0000
+Message-ID: <cf1285c5-771a-43ea-9195-1cb1ca69f9e2@amd.com>
+Date: Mon, 30 Nov 2026 22:25:16 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/vmwgfx: Fix UAF race between dumb buffer creation
+ and surface unref
+To: sashiko-reviews@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ zack.rusin@broadcom.com
+References: <20261119190705.11305-1-jayapalashwin.nair@amd.com>
+ <sashiko-outbox-223878@kernel.org>
+Content-Language: en-US
+From: Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>
+In-Reply-To: <sashiko-outbox-223878@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5PR01CA0104.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:1d1::13) To BN8PR12MB3441.namprd12.prod.outlook.com
+ (2603:10b6:408:49::16)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,175 +97,180 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v8 4/5] iio: adc: add driver for the MAX34417 Four-Channel
- High Dynamic Range Power Accumulator
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261130-topic-sm8x50-iio-max34417-adc-v8-0-6efef2782816@linaro.org>
- <20261130-topic-sm8x50-iio-max34417-adc-v8-4-6efef2782816@linaro.org>
- <sashiko-outbox-241604@kernel.org>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <sashiko-outbox-241604@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN8PR12MB3441:EE_|DS4PR12MB999077:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9fdf687d-1806-4034-20b9-08df4f02b8fd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003|261102123227099003|261022075727099003|261009223027099003|22082099003|18002099003|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	wICO+uGmivaRIHMpw3T0nzNfz+uM2rcDkgiPLTs1geeXRGW9YGi8bdq6CXotcjMvRcArDQW8e0VTwRL4hvq4pR6UOCDqdwgCGHbQvKd4PMpyK4nhjikKTU9l+er+v//X7cyfAyCsakdSw7NobU7FLfqvr0N/CXXkA515XdHVMjxo49uqbPmshqjRSKmPyEVMRH+mUPttwe0AWchnek24UUrQhMhtfZ3RCKQ6/q2jqmFcBHdSLzhcO9n6t8RSb9Oy5orVgVL1T8Bj46N9cjOFmnjtyxPeWLoF//zFcAemAe+Ew/hxz97NQ50ZgohVhSWA8XvlhFSdk/QlzXbp7jJBqIvFjKWSjWNtxEGUoq3YBKxr/nz0FxVDeJs/4ahWVf9/bmoP16MbeRJZskhaZ1/7qQk92ko4aj9ASJgD6y40xQz8dsNJDHRsMtH3dCv7T/El7uRfSeZCo4RWKN8xb8mo50hPu7VB3bqEb/dMQwfLDrPRZUixd+6z50dZDmwZsL5KMJq1nm+vKE2PcAio6SfoptoyKzYR59cU/6ZUJVWpqhZ3FLHT/RWTdNfmhvIOwfP7OMmOVxo/aM+kmJhEhrdwuFOnAYQkjSWb/vaPzT3A65loJKu+/MYL86hyCGXSdbClIagbYbPMIOrJpubNWJaWqSf7WJXVPg/eU3ZaPmDa9lc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN8PR12MB3441.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003)(261102123227099003)(261022075727099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?R05KTHQvVGwySXZiVkY1NHY5RDF5NTZlUTUrWmhQS0ROSGFIMk5MVzh3dTRM?=
+ =?utf-8?B?MDhkbGlCOHVOU2VhWjRobTZFSVZGYXFFaXdjZjh1dDgyWXR3Y2ZjWnBhdUVH?=
+ =?utf-8?B?Q3BoMTRWZ1dBcGVIcXhNaTM0L2J4VDR6aHRockNIQ0l0T2NiNWVaSzZSU3VP?=
+ =?utf-8?B?ZnlLYng1eWtzS3U4UUlsTmhYMk5QS3piTlRZZlQrRi9LM0JMcTYrRWVnbEVs?=
+ =?utf-8?B?SXdmMDdGZ3laQWMyNlR2UTM1bGQ5cTc1ekYxTlJOZ2kyTzRTTFFIMk5sZkZR?=
+ =?utf-8?B?S1lia09zVXRlR3p2UG92dFhwNEFzRmx0YVpOb1BSM1U4S1ArZ1EzbCtrblBp?=
+ =?utf-8?B?cVpnNnBuc2NiRFJGTlhjOWRGSEVmeE5DNUkvNzBwNGJGd0NtZHkrb3EwVi9C?=
+ =?utf-8?B?aW5YY0ZydHQ2MkEwank4bDY1TVU1b0ozN0FCT01CKzJXM1BteWluVEtDYUI3?=
+ =?utf-8?B?VzBReDM1UlE5Tnh1OUhiMjNNbGZFOHdKOTNFYWNkRko2SlRGS1FCc0RtZ0dL?=
+ =?utf-8?B?eGE4MU9kS0tsL2ZsdWRzb0lQTnZBT2dleDZXTGE0VEs4dStqWnk4RGQ0ZzJ0?=
+ =?utf-8?B?Wjg5RERxdUkwdUg2d1ZKdU16d1VHbUxsT2JnUVA4ZUlJV3pWU1lZa3BSaklv?=
+ =?utf-8?B?ZE5DejFDM1NqS1kxcDJLZlVIYlAvWjV6VlJKN3BFaVBDWXY0bElrTERSdExT?=
+ =?utf-8?B?bjgvRDBLQ3cyS29sb1ZSclZZbmpNc1djYWZ0RW02VUdtelJ2UDB4ZERHTC9n?=
+ =?utf-8?B?WjE3NWd0OW5OVkl2d0p3Nk54MlFOSWZZZEZ2bVIrNXhVMDdIYWJZNnU0MFRt?=
+ =?utf-8?B?TFBQWGRXRTNaL3NSVWZkRFhLVTNTYkYvZ1E3ZkltQUVMSWZQZlR0OU5FUXhE?=
+ =?utf-8?B?c0F2djN5a2ZIeVV5Y0FIREV2Vkw4TVNYdUxibC9INlRxR1ByaFRQT0lBRThB?=
+ =?utf-8?B?VTh5cG15cFVVcHJJcGRNLzErcHJTcGhoYVhoSTRqSi9UYVVhWW9lK0hpam1V?=
+ =?utf-8?B?YS9iYVdxVEYrc3pHL3pHZGZJTHBnejFtSFF3bE9hbUg1eER2ZENoRndUdVBM?=
+ =?utf-8?B?aCtldmZDN0tFVXYzM1FGenNBbnhlMU9OZW1NTFV0UERNKy9NV1cycjdOcmdQ?=
+ =?utf-8?B?OG1rNmNsTnoyQ3ppZGZQRVN0RFVSd1FSZFpnLzc2YmN1dTBGRlMvRHNNWWcx?=
+ =?utf-8?B?WnY2VzFLZVBXbEM1Qk1UamMyN1FtcjZPaUtVU2dsa0twNTVpdW5UNEVmaE5M?=
+ =?utf-8?B?K1VzY3FtcVdWTGlmWU5UNmg0NEl1d2NubjZ6NHdvVmRINlFMVFhHdmh1UlVl?=
+ =?utf-8?B?ZEhoVld5akczbXJEQmFOd2RhekdXZTdOMzUvcm9aWUpPYzhvTVlyenhqenkv?=
+ =?utf-8?B?a2pJMVZyL1ZnVktHYWFpKytBb3loTk9yaThzTWpGMm9scktVcFpLeVc5NTJG?=
+ =?utf-8?B?c0J4N05YelEzNVIzQ2hjZ1c2L0hVL0p3QXFIK1dIVFpENDJDRGJBQXFic0xh?=
+ =?utf-8?B?VndMMDIrSGFLcnhsb1YxYml2bkxFUTg2T2FjR3FET1lLNmlxV3ltSmI0OFdN?=
+ =?utf-8?B?K1RKZkpZM1RkZmNJUzc0V091QllxcnZRNG11UnlaM3hPZTBuTTJ4aDZyOENi?=
+ =?utf-8?B?d1g0U0VGdGxHVy9sV0pRbVlvV1dUdVpITS84UmpIWUtmK3ZCY2Y0QjA5UW9u?=
+ =?utf-8?B?TngyamtVK1VHTXF0RG1qMWRQbEtlVXU0UzBQaVRmSjliTFVxYmNPckY3aGgw?=
+ =?utf-8?B?R2hWZytTSTFHQ2VQNThjSUJySnU5N0ZZaUVmUVBVNmxCMHNIaElwVXhrYzNJ?=
+ =?utf-8?B?NFU2OElxK0NLeisxdzh1OEp2UFU4enFHeEdiNUNKenJjVzZRc0VsODhocE04?=
+ =?utf-8?B?LzZLaUR1WjhnNXdLelh1dUFpUUhCM0Z5M0FuMFlEcUkwT0xDcUFoMnF0Sk10?=
+ =?utf-8?B?dm5jMTBWRE1PeERhbnU4eWxMT3dwMS9SN1NMVTQ2V1dIcFpWcHY1RU9BazY5?=
+ =?utf-8?B?cjg4SE1HM2ZDKzhJeXU1SncwQ1lwY1JEMkVBQ2lqR0NRTTNKTGl0b2hlMFll?=
+ =?utf-8?B?bDhyYmErSzhrcVdwemV4OHVvR3JrWkV0R2txMDViOG1lNFY0aUFEK0drUVhN?=
+ =?utf-8?B?cS80U0lKOEV3aXFJOURZMzdEQWdXZDg4TENJZEVweGVWWGhWZXY5eDhpTFpS?=
+ =?utf-8?B?a0J2TXFkR2ZIQ2lWQXpOYVV1MzdWYmh0OERscHp4amI3TnVoUkppL05JZ2lG?=
+ =?utf-8?B?QzFXZ2dVdHNSRjJudzJud2d3Q0JmZ1ZZRzFFU2hCZE5NVDN6UWkzbmhvNFNi?=
+ =?utf-8?Q?YRdVn9oEaCqnP/6Ndz?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9fdf687d-1806-4034-20b9-08df4f02b8fd
+X-MS-Exchange-CrossTenant-AuthSource: BN8PR12MB3441.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 16:55:22.4031
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: RuFU+ccAbLc4qto51axajDZgZ6YTTKoZ3/sxZ7j1SEpHhU7A2NVFIR03/Hs/kwRN
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB999077
 
-On 11/30/26 17:43, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] iio: adc: max34417: missing hardware OVF recovery in
->    max34417_read_voltage()
-> - [Low] iio: adc: max34417: integer truncation in
->    max34417_calc_input_correction()
-> --
-> 
-> commit 9ace5564b012f4fd085ba7d50f6b5c2ae73e3e15
-> Author: Neil Armstrong <neil.armstrong@linaro.org>
-> 
-> iio: adc: add driver for the MAX34417 Four-Channel High Dynamic Range Power Accumulator
-> 
-> This commit adds an IIO ADC driver for the Analog Devices MAX34417
-> four-channel current and voltage monitor, supporting voltage, power, and
-> continuous energy accumulation over I2C/SMBus.
-> 
->> diff --git a/drivers/iio/adc/max34417.c b/drivers/iio/adc/max34417.c
->> new file mode 100644
->> index 0000000000000..71a24d62c59c1
->> --- /dev/null
->> +++ b/drivers/iio/adc/max34417.c
-> 
-> [ ... ]
-> 
->> +static int max34417_read_voltage(struct max34417_data *max34417,
->> +				 const struct iio_chan_spec *chan, int *val)
->> +{
->> +	struct regmap *map = max34417->regmap;
->> +	u8 buf[MAX34417_VOLTAGE_READ_LENGTH];
->> +	s64 delta_us;
->> +	int rc;
-> 
-> [ ... ]
-> 
->> +	/*
->> +	 * Move the new UPDATE data into the SMBus read registers.
->> +	 * This will also reset the accumulators, returning the power accumulated
->> +	 * since the last UPDATE.
->> +	 */
->> +	rc = regmap_write(map, MAX34417_UPDATE_REG, 1);
->> +	if (rc)
->> +		return rc;
->> +
->> +	/* Save the timestamp for the next read */
->> +	max34417->last_update = ktime_get();
->> +
->> +	/* Continue reading voltage even if local accumulation overflows */
->> +	if (max34417->cam_mode && !max34417->overflow) {
->> +		/* Retrieve all channels to avoid missing data for other channels */
->> +		rc = max34417_save_accumulators(max34417);
->> +		if (rc && rc != -EOVERFLOW)
->> +			return rc;
->> +	}
-> 
-> [Severity: Low]
-> Does skipping max34417_save_accumulators() when max34417->overflow is set
-> also skip max34417_check_ovf()?
-> 
-> If a hardware accumulator later saturates while in Continuous Accumulation
-> Mode, MAX34417_CONTROL_OVF is never cleared and the device stops measuring,
-> so subsequent voltage reads return stale values.  Calling
-> max34417_check_ovf() when max34417->overflow is true would keep voltage
-> measurements running.
-
-Overflow is a software overflow, and the last max34417_save_accumulators
-call already checked OVF, but yes if someone enabled the CAM mode, left it
-run for 4 days to reach software overflow and then suddenly stopped reading
-energy (which would return -EOVERFLOW) but only Voltage, it would probably
-return stale voltage data. But according the the datasheet the OVF bit only
-stops the accumulation modes, so the voltage would probably still be valid.
+On 20-11-2026 00:56, sashiko-bot@kernel.org wrote:
 
 > 
-> [ ... ]
+>> @@ -2331,15 +2324,9 @@ int vmw_dumb_create(struct drm_file *file_priv,
+>>
+>>       vbo = res->guest_memory_bo;
+>>       vbo->is_dumb = true;
+>> -     vbo->dumb_surface = vmw_res_to_srf(res);
+>> +     /* Owned by the GEM handle, dropped in vmw_bo_free() */
+>> +     vbo->dumb_surface = vmw_surface_reference(vmw_res_to_srf(res));
 > 
->> +	case IIO_CHAN_INFO_SCALE:
->> +		switch (chan->type) {
->> +		case IIO_VOLTAGE:
->> +			/* Scale to mV */
->> +			*val = MAX34417_VOLTAGE_CORRECTION_SCALE * MILLI;
->> +			*val2 = MAX34417_VOLTAGE_FULL_SCALE_BITS;
->> +
->> +			return IIO_VAL_FRACTIONAL_LOG2;
->> +		case IIO_POWER:
->> +			/*
->> +			 * Scale to mW
->> +			 * (1000 * (Power Accumulation / Counter) * Correction) / 2^30
->> +			 */
->> +			*val = max34417->input_correction[chan->channel] * MILLIWATT_PER_WATT;
->> +			*val2 = MAX34417_PWR_AVG_FULL_SCALE_BITS;
->> +
->> +			return IIO_VAL_FRACTIONAL_LOG2;
->> +		case IIO_ENERGY:
->> +			/*
->> +			 * Scale to Joules
->> +			 * P=((Power Accumulation / Counter) * Correction) / 2^30
->> +			 * t=(Counter / Samples per Second)
->> +			 * E=(P * t)
->> +			 * Can be simplified to:
->> +			 * (Power Accumulation * Correction) / (2^30 * SPS)
->> +			 * And scale expressed in Femto (10^-15 precision):
->> +			 * S=(Correction * 10^15) / (2^30 * SPS)
->> +			 * With the maximum input_correction of 2400, it fits in 64bits
->> +			 */
->> +			num = (u64)max34417->input_correction[chan->channel] * FEMTO;
->> +			den = (u64)MAX34417_FAST_SPS_CAM << MAX34417_PWR_AVG_FULL_SCALE_BITS;
->> +			scale = div64_u64(num, den);
->> +			iio_val_s64_decompose(scale, val, val2);
->> +
->> +			return IIO_VAL_DECIMAL64_FEMTO;
+> [Severity: Medium]
+> Can concurrent ioctls observe vbo before vbo->is_dumb and vbo->dumb_surface
+> are initialized?
 > 
-> [ ... ]
+> vmw_gb_surface_define_ext_ioctl() publishes both arg.rep.buffer_handle and
+> arg.rep.handle before returning to vmw_dumb_create().  A concurrent
+> DRM_IOCTL_MODE_ADDFB2 on arg.rep.buffer_handle can enter
+> vmw_user_object_lookup() while vbo->is_dumb is still false (converting the
+> lookup to a surface and dropping uo->buffer) or after vbo->is_dumb is set
+> to true while vbo->dumb_surface is still NULL.
 > 
->> +static u32 max34417_calc_input_correction(u32 rsense_uOhm)
->> +{
->> +	/* Derived from Table 14. Correction Factors for Various Current-Sense Resistor Values */
->> +	return (MAX34417_MAX_RSENSE_uOhm * MAX34417_PWR_CORRECTION_SCALE) / rsense_uOhm;
->> +}
+> Similarly, if another thread retains arg.rep.handle via
+> DRM_IOCTL_VMW_GB_SURFACE_REF_EXT and the GEM handle is later closed while
+> vbo is busy, ttm_bo_release() queues vbo for delayed deletion with refcount
+> 0 before vmw_bo_free() clears res->guest_memory_bo.  A concurrent
+> vmw_gb_surface_reference_internal() can then pass
+> &srf->res.guest_memory_bo->tbo.base to drm_gem_handle_create() after its
+> refcount has reached 0.
 > 
-> [Severity: Low]
-> Does integer division in max34417_calc_input_correction() truncate the
-> correction factor to whole Watts before max34417_read_raw() scales it to
-> mW or femtoJoules?
+>>       drm_gem_object_put(&vbo->tbo.base);
 > 
-> For a shunt-resistor-micro-ohms value that does not evenly divide 2400000,
-> such as 33000 uOhm, 2400000 / 33000 truncates 72.727 to 72, giving a power
-> scale numerator of 72000 mW instead of 72727 mW.
+> [Severity: High]
+> Does dropping res->guest_memory_bo's GEM reference here allow a
+> use-after-free on vbo if userspace retains the surface handle and switches
+> its backup buffer?
 > 
+> Because arg.rep.handle is published as a shareable surface before
+> ttm_ref_object_base_unref() removes it below, another thread can retain the
+> surface handle and submit SVGA_3D_CMD_BIND_GB_SURFACE:
+> 
+> CPU0                              CPU1
+> vmw_dumb_create()
+>   vmw_gb_surface_define_ext_ioctl()
+>                                   vmw_surface_handle_reference()
+>                                     ttm_ref_object_add(tfile, ...)
+>   drm_gem_object_put(&vbo->tbo.base)
+>   ...
+>   ttm_ref_object_base_unref(...)
+>                                   vmw_execbuf_process()
+>                                     vmw_cmd_bind_gb_surface()
+>                                       ...
+>                                       vmw_resource_unreserve()
+>                                         vmw_user_bo_unref(
+>                                           &res->guest_memory_bo)
+>                                           <-- drops GEM handle's ref,
+>                                               freeing vbo
+> 
+> res->guest_memory_bo still points to vbo without a counted reference after
+> drm_gem_object_put(), so switching the surface backup drops the last
+> reference belonging to args->handle while the GEM handle remains installed
+> in file_priv->object_idr.
+> 
+>> -     /*
+>> -      * Unset the user surface dtor since this in not actually exposed
+>> -      * to userspace. The suface is owned via the dumb_buffer's GEM handle
+>> -      */
+>> -     struct vmw_user_surface *usurf = container_of(vbo->dumb_surface,
+>> -                                             struct vmw_user_surface, srf);
+>> -     usurf->prime.base.refcount_release = NULL;
+>>  err:
+>>       if (res)
+>>               vmw_resource_unreference(&res);
+> 
+> [Severity: High]
+> What happens if DRM_IOCTL_VMW_UNREF_SURFACE destroys arg.rep.handle before
+> vmw_user_resource_lookup_handle() runs in vmw_dumb_create()?
+> 
+> CPU0                              CPU1
+> vmw_dumb_create()
+>   vmw_gb_surface_define_ext_ioctl()
+>     ...
+>     vmw_bo_add_detached_resource(vbo, res)
+>     ttm_prime_object_init(...)
+>     vmw_resource_unreference(&res)
+>                                   ttm_ref_object_base_unref()
+>                                     vmw_user_surface_base_release()
+>                                       vmw_resource_unreference(&res)
+>                                         vmw_resource_release()
+>                                           vmw_user_bo_unref(...)
+>                                           vmw_user_surface_free()
+>                                             kfree(user_srf)
+>   vmw_user_resource_lookup_handle()
+>     /* returns -EINVAL, jumps to err */
+>                                   vmw_kms_fb_create()
+>                                     ...
+>                                     vmw_bo_surface(vbo)
+>                                       res->func->res_type
+>                                         <-- use-after-free
+> 
+> When vmw_user_resource_lookup_handle() fails, the err path does not call
+> drm_gem_handle_delete(file_priv, arg.rep.buffer_handle).
 
-The precision could be enhanced for low shunt values, it could be a follow-up patch.
+It would only narrow the race with unref, as unref can still be called earlier and needs to be
+paired with other ioctl calls before we call drm_gem_handle_delete().
+But it doesn't harm to have the deletion.
+
+These races seem to come up due to handles being installed before the object being fully initialized,
+especially the ttm handle is causing unref ioctl race.
+
+- Ashwin
+
 
