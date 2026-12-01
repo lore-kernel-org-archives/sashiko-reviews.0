@@ -1,91 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796162372;
-	b=mQfa+Q1iEnzf+jbbkqO1CPy4wLLlIOmMAVV/UgwnUo9bEVwofGABMyRWrkjYpcjRVcAV
-	 ythRb0bT6OcNMNHO9aULJPBUfjulBnlCii/bL0vJ/ILUsZmpgtzOCfvPKwOkxqUgFTbGO
-	 nkTnwfuyJ1whUE9g6bfqPiy9bcvFhvmmEZdmInlIWIOeS/h9W0QmrHdGTlNM2DpYoV+kV
-	 TWI1Lp9XffM9260sO07Q7yjwuR7hEC+JGjQeRcYASINdnPN4tq3jCBIj/+TevA/0EVHwI
-	 KhxDsIZiPaqnRHbSccTjZe+ZjBsQ9I7WUyH0HrYLGbfWkxPZ/npUA+GwtxrGOdH/Q9A==
+	t=1796166443;
+	b=v5fgyDcfnUFNeIlpkO+z1aApt7HmWdbfd2qw3DVFDQgxrz6C6d0YfyLmPC1Qevief6Xp
+	 Sb8HUC4oRKzTLl9zhxlLy8QoLTdMNTBVGn2hN58a/E0vhRUCNTIVONyIrngS3Nqf3oad0
+	 9M1fxvnT24cPkHwndjT5C6lDf2gyRLbdbDHxC5WzQ2/w9JgbB5NhgA2EXniVr639j6DTv
+	 CKRi1rszWs+eRFrZPEHNxttHeWtPRC98oSDrKBKERok0HYp4MpL0ZVPgx37vN7ONY1oJa
+	 b2sQkt7wTbT6wRsxNapYjWWNIp0S9cFenWVypmpdyJbDif2l+W/B1QNf+g4qEDgjREA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796162372;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=panrMafn8Cdg8SFonq9CP0iEUKfmuidHV3kDI73UxNU=;
-	b=JQf74An7x6T26KWlgUIPavEZz5A6zo03ymNVelrwoeHNfrgFhaup4TC/ot/yRBgphASl
-	 pG39Hjoqij6N+S8CC9f9f+uktk1peFtoP5/itc0YFLzEUboDbAWL6OA9TjZ31JZfFG0K8
-	 6gJ4u3oTGDo0X3IrGQ/lSY5gV8KQkIyXvuffUD2S8u4oYHd0QRxge7fzkncoViE1yauaS
-	 ZHETnNWlSlnaGsKr5YLPYYvDh4lzrl6+4UvVZc5a1Ne9tTNfsPE00CP4pamxiMolwTEK2
-	 aZj89KvEQNUgVmn1JJOQOKlEo/Maj77fDAnd2XV2aW7vhL39rsGShqNhG5wiDMWjF2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166443;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=MnvlNOHbD2AO7kwfe4Rqm39gxxX17Zt1n30VzOrcVK4=;
+	b=OBWBmRwsmSEE8bHz7RZuiOHAzekXRmKTzMhYB7hdg4gQVnifiCVd2DzoGgkQG1d7ByV7
+	 U/gKIJ3fFZ33pCARXMbkrqr5FyEyVat5JC4V14S8t4yIh6TlZh3hTcO5yZyzEsipZmDJq
+	 VUIh6ia5A6WiFkg/VetpnvkdBEUOsCxL7/s//vJTV8ccruafKThmuE5BcN4h1gBKXjmJS
+	 jjuhYdkaodpw3Xvify+gVnsO10+MJJy8N4LPtvPK/IVmhuCTfm5QrLTfVI0sTRr60G8Jk
+	 8S/hJ7yLkcE0l/w3wG6G9rMptMoSwogT7sO7ZpyG7ZbNTenPufVcLCVxrHEu0GLmaOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="Apy98OV/";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 475CF606A31A
-	for <sashiko-reviews@lists.linux.dev>; Tue,  1 Dec 2026 21:59:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 475CF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=YCXylk75;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CEE3606A31A
+	for <sashiko-reviews@lists.linux.dev>; Tue,  1 Dec 2026 23:07:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CEE3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Apy98OV/
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3FF6A152B;
-	Tue,  1 Dec 2026 13:59:20 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 727C23F632;
-	Tue,  1 Dec 2026 13:59:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796162363; bh=fyoT/5IBRGQI5VKcqvjQ83Snu+IC6epu+eSswu8SPSI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Apy98OV/awz34IEqqtTvRnavbEKAb8UCSDvx1JUcZvAnGF8Zkhq6RNchtD6IrOnvF
-	 isBkwVpwf5wSHjHtSrmvNSJa8IiyRIc/Ncq5K2ZQ9E0mzQiaUQqOz+n66FdJTiwn6C
-	 oaCQ9HHUCKs4//Y6IxXs+X9K7F49o6DjxgbCi+lU=
-Date: Tue, 1 Dec 2026 21:59:13 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, Yeoreum Yun <yeoreum.yun@arm.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org,
-	kvm@vger.kernel.org, Sohil Mehta <sohil.mehta@intel.com>
-Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct
- map 1G page support
-Message-ID: <aw9DMRzXjaJmTGQQ@e129823.arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
- <20261201-dummy_ptxp3-v4-12-9dec1da6a49a@arm.com>
- <sashiko-outbox-243896@kernel.org>
- <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=YCXylk75
+Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
+	by cmsmtp with ESMTPS
+	id YSXbxxeMfyb4YYWwOx20X2; Tue, 01 Dec 2026 23:07:16 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id YWwNxhgKXpcaYYWwNxUfSo; Tue, 01 Dec 2026 23:07:15 +0000
+X-Authority-Analysis: v=2.4 cv=N7IpF39B c=1 sm=1 tr=0 ts=6b0f5324
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=OUXY8nFuAAAA:8 a=B9TvHbllr_r4vSuxd4MA:9 a=QEXdDO2ut3YA:10
+ a=cAcMbU7R10T-QSRYIcO_:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=MnvlNOHbD2AO7kwfe4Rqm39gxxX17Zt1n30VzOrcVK4=; b=YCXylk757EcF
+	oUp1+ToSXD6w+oNTVIK4kdrJYe/k/9rqpS97kB+z9b6ecEjefOTBbjw1JuKhw8fL5ZcMdXaOBvcyy
+	PYszsTo1oClkH52KIT0z/W131MRZFGdTILUjXCT4vScijD0CopX8Xl51BxxoWuPVqiCN9IAm3OsrN
+	pBI2OciAKGkw3fJKbPQhXU/9rGzDgP8M41bNG443YIOV9JHH0Fv31mEYus5jQUrb6MlleUjQqAX8p
+	2/Y6/OleSkGh7LP80Q0Py+WwRLDVMmK7JHN8jTSzrK5gs+pLjl61oDCE5Xbwuz5sTBJEYpM/2E27s
+	ashvKnRzCXlldaKIung9yw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:56306)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xYWwM-00000002rSN-3vfF;
+	Wed, 02 Dec 2026 04:37:14 +0530
+Message-ID: <bd7be2cd-3fdd-42fe-a682-4fb2490de285@roeck-us.net>
+Date: Tue, 1 Dec 2026 15:07:13 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -95,117 +76,189 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] hwmon: (max20751): Add support for MAX20754
+To: sashiko-reviews@lists.linux.dev, Debjit Ghosh <dghosh@juniper.net>,
+ linux-hwmon@vger.kernel.org
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261201183859.2704824-1-dghosh@juniper.net>
+ <20261201183859.2704824-2-dghosh@juniper.net>
+ <sashiko-outbox-243998@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-243998@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xYWwM-00000002rSN-3vfF
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:56306
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 6
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfKWs+wgVyhHdb+TpT5Ee53mrx+MypePMsFyKt4q4pAC7vWjIrcxbGRjNf6FR7T0N4zij6Bj5Fk9VEh1GD1RuhcJsAGcaguauXDZ9gB7rF1ptsjEnwxXn
+ F613atH2x+37vHKtHOzIG4xVxFaHa9a9/7OrG6hTsU8LZqDGQui7QSFr37OEN1DFimExxiNiHtMiOsK0ze3bv9/7WYEfR5qDcPS6Y+5NAqq+MrWx1vTsQoif
 
-On Tue, Dec 01, 2026 at 06:52:08PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/1/26 18:49, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [High] x86/mm: broken >1G fallback in populate_pud() with
-> >   direct_gbpages_enabled()
-> > --
-> > 
-> > commit e848aa5278a55a110f7b37832d4d11e02e068633
-> > Author: Dave Hansen <dave.hansen@linux.intel.com>
-> > 
-> > x86/mm: Introduce helper for checking direct map 1G page support
-> > 
-> > This commit introduces direct_gbpages_enabled() to check
-> > CONFIG_X86_DIRECT_GBPAGES, X86_FEATURE_GBPAGES, and direct_gbpages, and
-> > replaces existing direct_gbpages and feature checks with the new helper.
-> > 
-> > Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
-> > Link: [2] https://lore.kernel.org/all/20260902-dummy_ptxp3-v3-15-5d8f5b17c25c@arm.com/
-> > 
-> >> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-> >> index b1d5c5a0ffb41..f27811e6e00bd 100644
-> >> --- a/arch/x86/mm/pat/set_memory.c
-> >> +++ b/arch/x86/mm/pat/set_memory.c
-> > 
-> > [ ... ]
-> > 
-> >> @@ -1737,7 +1737,7 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
-> >>  	/*
-> >>  	 * Map everything starting from the Gb boundary, possibly with 1G pages
-> >>  	 */
-> >> -	while (boot_cpu_has(X86_FEATURE_GBPAGES) && end - start >= PUD_SIZE) {
-> >> +	while (direct_gbpages_enabled() && end - start >= PUD_SIZE) {
-> >>  		set_pud(pud, pud_mkhuge(pfn_pud(cpa->pfn,
-> >>  				   canon_pgprot(pud_pgprot))));
-> >>  
-> > 
-> > [Severity: High]
-> > Can this corrupt page tables in populate_pud() when direct_gbpages is 0
-> > (for example with nogbpages or debug_pagealloc=on) and a mapping spans
-> > more than PUD_SIZE past a 1G boundary, such as when
-> > kernel_map_pages_in_pgd() populates efi_mm.pgd?
-> > 
-> > When direct_gbpages_enabled() returns false, the 1G loop is skipped while
-> > end - start >= PUD_SIZE.  The trailing leftover block then resolves only a
-> > single pud_t entry and passes the entire remaining range to
-> > populate_pmd():
-> > 
-> > arch/x86/mm/pat/set_memory.c:populate_pud() {
-> > 	...
-> > 	/* Map trailing leftover */
-> > 	if (start < end) {
-> > 		long tmp;
-> > 
-> > 		pud = pud_offset(p4d, start);
-> > 		if (pud_none(*pud))
-> > 			if (alloc_pmd_page(pud))
-> > 				return -1;
-> > 
-> > 		tmp = populate_pmd(cpa, start, end, cpa->numpages - cur_pages,
-> > 				   pud, pgprot);
-> > 	...
-> > }
-> > 
-> > Because populate_pmd() never advances pud across PUD_SIZE boundaries,
-> > pmd_offset(pud, start) wraps pmd_index(start) modulo PTRS_PER_PMD within
-> > the first PUD's PMD page, overwriting earlier PMD entries and leaving
-> > subsequent PUD entries unmapped.  If the wrapped range also has a sub-2M
-> > tail, pmd_none(*pmd) sees the 2M leaf PMD installed earlier in that same
-> > PMD table and populate_pte() writes 4K PTEs directly into the mapped
-> > physical data page.
-> > 
+On 12/1/26 10:48, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] docs: hwmon: broken max20754 toctree entry in
+>    Documentation/hwmon/index.rst
+> - [Low] hwmon: (max20751) Kconfig and sysfs doc not updated for MAX20754
+> --
 > 
-> @Dave is that safe our do we need some changes?
+> commit f8c1a12d192b45df3e5f2a2b4fe1c6ed4c75f02e
+> Author: Georgi Vlaev <gvlaev@juniper.net>
+> 
+> hwmon: (max20751): Add support for MAX20754
+> 
+> This commit adds support and documentation for the Maxim MAX20754 PMBus power
+> controller to the max20751 driver.
+> 
+>> diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
+>> index ddfcd077d96e7..f6b489260b30c 100644
+>> --- a/Documentation/hwmon/index.rst
+>> +++ b/Documentation/hwmon/index.rst
+>> @@ -173,6 +173,7 @@ Hardware Monitoring Kernel Drivers
+>>      max17616
+>>      max20730
+>>      max20751
+>> +   max20754
+>>      max20826
+>>      max20830
+>>      max20860a
+> 
+> [Severity: Low]
+> Does adding max20754 to the toctree in Documentation/hwmon/index.rst break
+> make htmldocs?  MAX20754 is documented in Documentation/hwmon/max20751.rst
+> rather than in a separate Documentation/hwmon/max20754.rst file.
+> 
+> [ ... ]
+> 
+Yes, this is wrong.
 
-With direct_gbpages_enabled(), specifying nogbpages can seem to expose an
-issue in populate_pud().
+>> diff --git a/drivers/hwmon/pmbus/max20751.c b/drivers/hwmon/pmbus/max20751.c
+>> index e85676433dca1..92103ca5b5758 100644
+>> --- a/drivers/hwmon/pmbus/max20751.c
+>> +++ b/drivers/hwmon/pmbus/max20751.c
+>> @@ -1,6 +1,6 @@
+>>   // SPDX-License-Identifier: GPL-2.0-or-later
+>>   /*
+>> - * Hardware monitoring driver for Maxim MAX20751
+>> + * Hardware monitoring driver for Maxim MAX20751, MAX20754
+>>    *
+>>    * Copyright (c) 2015 Guenter Roeck
+>>    */
+>> @@ -12,27 +12,47 @@
+>>   #include <linux/i2c.h>
+>>   #include "pmbus.h"
+>>   
+>> -static struct pmbus_driver_info max20751_info = {
+>> -	.pages = 1,
+>> -	.format[PSC_VOLTAGE_IN] = linear,
+>> -	.format[PSC_VOLTAGE_OUT] = vid,
+>> -	.vrm_version[0] = vr12,
+>> -	.format[PSC_TEMPERATURE] = linear,
+>> -	.format[PSC_CURRENT_OUT] = linear,
+>> -	.format[PSC_POWER] = linear,
+>> -	.func[0] = PMBUS_HAVE_VIN | PMBUS_HAVE_VOUT | PMBUS_HAVE_STATUS_VOUT |
+>> -		PMBUS_HAVE_IOUT | PMBUS_HAVE_STATUS_IOUT |
+>> -		PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_TEMP |
+>> -		PMBUS_HAVE_POUT,
+>> +enum chips { max20751, max20754 };
+>> +
+>> +static struct pmbus_driver_info max20751_info[] = {
+>> +	[max20751] = {
+>> +		.pages = 1,
+>> +		.format[PSC_VOLTAGE_IN] = linear,
+>> +		.format[PSC_VOLTAGE_OUT] = vid,
+>> +		.vrm_version[0] = vr12,
+>> +		.format[PSC_TEMPERATURE] = linear,
+>> +		.format[PSC_CURRENT_OUT] = linear,
+>> +		.format[PSC_POWER] = linear,
+>> +		.func[0] = PMBUS_HAVE_VIN | PMBUS_HAVE_VOUT |
+>> +			PMBUS_HAVE_STATUS_VOUT |
+>> +			PMBUS_HAVE_IOUT | PMBUS_HAVE_STATUS_IOUT |
+>> +			PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_TEMP |
+>> +			PMBUS_HAVE_POUT,
+>> +	},
+>> +	[max20754] = {
+>> +		.pages = 1,
+>> +		.format[PSC_VOLTAGE_IN] = linear,
+>> +		.format[PSC_VOLTAGE_OUT] = linear,
+>> +		.format[PSC_TEMPERATURE] = linear,
+>> +		.format[PSC_CURRENT_OUT] = linear,
+>> +		.func[0] = PMBUS_HAVE_VIN | PMBUS_HAVE_STATUS_INPUT |
+>> +			PMBUS_HAVE_VOUT | PMBUS_HAVE_STATUS_VOUT |
+>> +			PMBUS_HAVE_IOUT | PMBUS_HAVE_STATUS_IOUT |
+>> +			PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_TEMP |
+>> +			PMBUS_HAVE_TEMP2,
+>> +	},
+>>   };
+> 
+> [Severity: Low]
+> Should SENSORS_MAX20751 in drivers/hwmon/pmbus/Kconfig and the Sysfs entries
+> table in Documentation/hwmon/max20751.rst also be updated for MAX20754?
+> Kconfig only mentions MAX20751, and Documentation/hwmon/max20751.rst does not
+> document the temp2 attributes enabled by PMBUS_HAVE_TEMP2 or note that the
+> power1 attributes apply only to MAX20751.
+> 
+Please make these changes.
 
-However, this appears to be a pre-existing issue dating back to commit
-d367cef0a7f0 ("x86/mm/pat: Fix boot crash when 1GB pages are not supported
-by the CPU"). it seem to be able to occur on CPUs without X86_FEATURE_GBPAGES.
+Thanks,
+Guenter
 
-Might below fix above issue?
-
-@@ -1750,14 +1750,19 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
-        /* Map trailing leftover */
-        if (start < end) {
-                long tmp;
-+               unsigned long tail_end;
-+               unsigned long nr_pages;
-
-                pud = pud_offset(p4d, start);
-                if (pud_none(*pud))
-                        if (alloc_pmd_page(pud))
-                                return -1;
-
--               tmp = populate_pmd(cpa, start, end, cpa->numpages - cur_pages,
--                                  pud, pgprot);
-+               tail_end = min_t(unsigned long, end, start + PUD_SIZE);
-+               nr_pages = min_t(unsigned long, PUD_SIZE >> PAGE_SHIFT,
-+                                  cpa->numpages - cur_pages);
-+
-+               tmp = populate_pmd(cpa, start, tail_end, nr_pages, pud, pgprot);
-                if (tmp < 0)
-                        return cur_pages;
-
-@Dave, am i missing something?
--- 
-Sincerely,
-Yeoreum Yun
