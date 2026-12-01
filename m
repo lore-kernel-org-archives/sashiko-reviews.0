@@ -1,47 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148325;
-	b=0sdMDvUJzw34V3nMlrOWvDFU1RF5qMfYoYe5r8NIyfAuEJH6ihsLiZeTpB8piZC0a4fk
-	 NxragxgJ1VM+S9P2ZIKoXJnqVvq0nKA4pFyJIFvQVK/E93NMffHylBP9BXORdsxebppl3
-	 tGGqcMTonGf2ITNIIICQuBHn0VHiWYbaWYNT337bvljuZI6ODy0cUDXF1NsG2LlpO0GoB
-	 FmD0VVc3IadjxSebu3PJOYLS+TSlR8TIvFA4R9cnaSSR0NZQrQc4FiTRPRmUt2j5x4i2H
-	 DfPQz8NrumifIHvbIa9F3mm5D9D3WyQPfvHIS6j+UBcQpfQNbFx49MgRiWzeMynAD8Q==
+	t=1796149370;
+	b=0kTrZNSUQuk3dk6sSry+/tpymyo11jV+WAC7j1o/aN59GcM5MSEg8z1N9cb7+OlGzgNA
+	 hDeNTYS2ldewwyCjgW3M/deVR8WiwKHGxh0/cJ+yW4ief1nm+tOrpAajeFkF1EZqz4rA0
+	 OL1PuimwdO3H/PNZ5/YwppIEwNCrP2IYV1tOmza4zXC6HO6ts31F5yvtRiEoFS5PBSoLa
+	 3TA3+udVuWdOjIb/XRRzPecEkzUZPNR/7HrTjpSSQISXCn9GlEraJxkmIkXRxXxmVkhwc
+	 0sjyKBImsanhee+yEufkkruv7/kTWzgNUXakQBKSRFW6/74U5qdFqljxdCzgCLn9tsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148325;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=95WciFYBkN1dzlQSIRTm5FYWzZZUX5tPGncKNNxxMHQ=;
-	b=NxwR4nvQuVl0GipLMPBcaQEPtdFSxAej1GDIXtvwhPp7UYtV+w9zHCqXmlyUHZNFislX
-	 uoA5vElfx61miyxzST2yzITnct1a/r2zpyMdodq/rxdWXrfFggLeNqgZDoTd7ky/SHYjB
-	 Cb+9NWtnUs2JMPTVaI844vq4nSQtEqajPPgnx/Q7BYJu55B5w4D9mx3/GkZAxWF6am7iF
-	 jeBw6oTyINRj18xeUs2+UxGLxhs0SLf3GLwomShPTVjOBJziPZLg6Kis8eC+ODsw3GLkn
-	 z3GsoRiqEFWNLV1W60xCez14sBhceoFOLGwMjmk3XlXqQYMxIF9jU4QCNMVlcchzA8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149370;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=+Ar8Y2hhH7n6TRogEZFqw0Whr4Y0maRHj6WteCnd0tk=;
+	b=UT6VThSD7oo1uhI4HyZ4Fzd7yY+jcmUHsLV2Tr7wjYYNuCEzJwf3AgaQQqJJhkU0o0fn
+	 YZ1oy3FC6fiMFDRFaMOgXZzV+8c/pujDxTA9m0QE9dkfP0FwK96J0O0oRrhzsh1oHjPL/
+	 O09Mj06Rg/pw6F2mT0oFSOp6u1tW7hxunJPfobU0yoGfDRMi04euv0KADKlSvuGaoIqQe
+	 DRLqAt0YJadFJiNqJkItFDqTIRDgWdnr46bSzy2mZA3jti67HOSxu7z0C3ZdN86C9uA6Y
+	 FQfukN5WjFAUalIKdI4CR0O0yQogsVKg6aI9NdhbmcF+jPp9pINeIUHjpzpaV6yVFrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Urh3CxeK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=fS8SRFxQ;
+	arc=none smtp.remote-ip=209.85.160.45
+Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com [209.85.160.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 560CC606A31A
-	for <sashiko-reviews@lists.linux.dev>; Tue,  1 Dec 2026 18:05:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E6F606A322
+	for <sashiko-reviews@lists.linux.dev>; Tue,  1 Dec 2026 18:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E6F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Urh3CxeK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F27FF1F00898;
-	Tue,  1 Dec 2026 18:05:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796148324;
-	bh=95WciFYBkN1dzlQSIRTm5FYWzZZUX5tPGncKNNxxMHQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Urh3CxeK8iefhOaj8bASpyoCP43WmnAexd9dAdpv3QtrbYnc6xLzXl7IjnK0knVjd
-	 wdmiFtSOVLsEcfLnk+P8y4MmgPXSK8ZXqi2MtTkvzP+UV8QrUcLWio/nGBiVGxEMgK
-	 DBG/yNiwMTadp5VSzjxZBhpfPCUKFskXpZ/MIT/ZSYugd5mmyYsJuSlnkMXbld7P7e
-	 PFmpvFGBMpznQun9K3nDcpnx/D4/292M8cs5AqltLofpdECo0Ur6IzuyZHoU0BQ4fZ
-	 voJeYyKCpp6z4NWxxunrlwGRWa3doLZEgTq8ZwmPaTf3zWXVdI6vHoy5l7FlKGjMgw
-	 HYYEfCdCVTASw==
-Message-ID: <5961f1ee-78c7-4780-bb1e-5cefc067f39a@kernel.org>
-Date: Tue, 1 Dec 2026 19:05:21 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=fS8SRFxQ
+Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-4a76f63b243so9521110fac.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 01 Dec 2026 10:22:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1796149368; x=1796754168; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+Ar8Y2hhH7n6TRogEZFqw0Whr4Y0maRHj6WteCnd0tk=;
+        b=fS8SRFxQScJa/vDFZrl7RkY/PlHm2UPb72zuApond+QzLgLbERE91WG9CB0OWZu0io
+         Tza0WhyFDPogOksvXAItWDchFK2BRKHIaxYoannfYBHdNw06YpqnqeVR9vb4TqpJ5tTl
+         Tta/2Pe9ON9vnRtmOWrTzJjtEhMJRzzjeYFq8LVr+RvALrW5OiQ9aixTVe5bIjsWAIGn
+         yKaNqfvlzu2dchHgRYHsMGaLagSDk+DQIamyU1MAFxqVLm+Yp/XZIP0oXEe7V+JzO1V0
+         Wa4oKHFiDplpyeocRqn5rxCynxAezIS/Tpi2D3VG9/Vkyt10T6VycpLARTL91B3GUIjJ
+         88ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796149368; x=1796754168;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+Ar8Y2hhH7n6TRogEZFqw0Whr4Y0maRHj6WteCnd0tk=;
+        b=EZqlkcl4JlqBJ+iSI56BB2Gp4wkxbYodg1BKNKikKGU+nxqDR3+wj4piheWiKMtDKb
+         7r8Fq4qFRQR8mgNanfmebl2XKdxe/d7cdkG0qgF3c/s3ZIu0xLunl1d29d0qeiIdnloK
+         i98Z3uiLFDDpgfnRyIYTuJlaHpSj2uQndWGfudWIDIRUw6kgHqXA1gtlXeHXc+7z2WzV
+         Udq+zKnrXhrWQvqXN1WRT3cuURqbJMwozvdbQhuy8qQqcxtnjJnWHXnkW84+gXw/xyvM
+         4V+oO6veWdM1OhyvCWsx/OUdsRCUS7atHVLpUVdYYKCKQAjtYY8gT+JLMQ2bIdsbocM+
+         sRfA==
+X-Gm-Message-State: APuU4Z+R1Pn53fMflYooj53Gh1ZmEiWP3cgYBDJhto/TvmjZLxtdoGbP
+	Vhj8E8tHZZXoaVvE1IiLjXnxMtP2CoX7DLRvi5vYoMfrahCmAaEOQ8Q0uwboKoIf5sd4P+zzrKT
+	3lqRGLo157w==
+X-Gm-Gg: AZFdTZe1MVLM0MkiqVg7iZCl0awqIApxGNNJy0Ent1ta1K0cltKFQ0jpTzpnnUpM1ZW
+	CBWAEhCLDVHEjWm7+QiQShUIwfeiDiF8DX/ovvhg3zwptFPdLjz+zSStbc2j6RAwUbWieHjxmg9
+	KOmOMKJFqTNtzYrQYKGHi98lP+tFtCjg9kluI3QrnlhxMWDnf4QedcaRxILGr4DIp9kYYLgEjsV
+	yH6HUMoEErRPawsajEUpxZpf8ZuX+3u9Vk+fUC830HPKujh8kOk40uq92GMStbJef36ZqYzPFy3
+	cc9HBLvoWXeV2TlV2+KoAq3o6ISIfpXCHzvkko2+sagDOuvWIWzfvv7uOB0Xco/qymDS/IKKjJC
+	s67D3G7P3GsIzOu1K8aNKBpuqwNMx2FaoUn5k/st6aoPEz9hRMz116bosKABWXpcP1zpYRJZ5yW
+	Qp+R5AIUkvTbev4wAcyk3lprM5MgjtJ7aB5fbKMX0WsgWCGFgvF5CuChj/OT+64PisgH078QW6d
+	JPCsoUTd4lQF44gd03+CDfk4XDDtOW5ZiiHwGqUg9/yU7qJBM1NDo+QeUt5vEmGuWmfS8B7BBrH
+	QFZyOxIkpAs1pI75x1VgpezQVUa4GHE=
+X-Received: by 2002:a05:6808:250f:b0:564:57c3:2b28 with SMTP id 5614622812f47-57a095fcf70mr28618633b6e.8.1796149368549;
+        Tue, 01 Dec 2026 10:22:48 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a35655a5bsm28434673b6e.13.2026.12.01.10.22.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 10:22:48 -0800 (PST)
+Message-ID: <872327a9-1c37-4af0-aab7-2e6707c5766f@riscstar.com>
+Date: Tue, 1 Dec 2026 12:22:47 -0600
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -52,90 +92,294 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] mm/slab: clear stale layout values in
- calculate_sizes()
+Subject: Re: [PATCH v4 2/4] clk: toshiba: introduce a TC9564 clock driver
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+References: <20261201160810.2422466-1-elder@riscstar.com>
+ <20261201160810.2422466-3-elder@riscstar.com>
+ <sashiko-outbox-243673@kernel.org>
 Content-Language: en-US
-To: Harry Yoo <harry@kernel.org>, sashiko-reviews@lists.linux.dev
-Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
- David Rientjes <rientjes@google.com>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- "David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org,
- Chris Mason <mason@kernel.org>
-References: <20261127-slab-ai-fixes-v1-0-cf13b6be6692@kernel.org>
- <20261127-slab-ai-fixes-v1-4-cf13b6be6692@kernel.org>
- <sashiko-outbox-238287@kernel.org> <aw2VqU98l6TQoQIC@thinkstation>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <aw2VqU98l6TQoQIC@thinkstation>
-Content-Type: text/plain; charset=UTF-8
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <sashiko-outbox-243673@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 16:31, Harry Yoo wrote:
-> On Fri, Nov 27, 2026 at 09:16:00PM +0000, sashiko-bot@kernel.org wrote:
->> 
->> [Severity: Low]
->> Should SLAB_NO_MERGE be set on s->flags before the second calculate_sizes()
->> call rather than after it?
->> 
->> calculate_sizes() only sets SLAB_OBJ_EXT_IN_OBJ when the cache is
->> unmergeable:
->> 
->> mm/slub.c:calculate_sizes() {
->>     ...
->> 	if (slab_args_unmergeable(args, s->flags) &&
->> 			(aligned_size - size >= cache_obj_ext_size(s)))
->> 		s->flags |= SLAB_OBJ_EXT_IN_OBJ;
->>     ...
->> }
->> 
->> For a cache that was only unmergeable because of DEBUG_METADATA_FLAGS,
->> clearing DEBUG_METADATA_FLAGS and SLAB_OBJ_EXT_IN_OBJ before setting
->> SLAB_NO_MERGE makes slab_args_unmergeable(args, s->flags) return false
->> during the second calculate_sizes() call.  Even when the non-debug object
->> layout still has enough alignment padding, SLAB_OBJ_EXT_IN_OBJ is not
->> re-enabled and slab allocations fall back to separate slabobj_ext arrays.
+On 12/1/26 10:21 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issues to consider:
+> - [Medium] clk: tc9564: conflicting OF clock providers registered on
+>    same DT node
+> - [Medium] clk: tc9564: premature kfree() of reset_aux outside
+>    reset_dev_release()
+> - [Medium] clk: tc9564: missing select AUXILIARY_BUS in Kconfig for
+>    COMMON_CLK_TC9564
+> - [Low] clk: tc9564: hardcoded adev->id in devm_reset_setup() breaks
+>    multi-instance
+> - [Low] clk: tc9564: unused lock field, write-only gate_data, and reset
+>    header
+> --
+
+Summary of what's explained further below is that all of
+these are legitimate issues that I will address in the
+next version of the series.  The first one will take a
+little more work to resolve.
+
+					-Alex
+
+> commit 36b5909afe8d085c12caff8d18e2b1828c4c5a70
+> Author: Alex Elder <elder@kernel.org>
 > 
-> True but I don't really care TBH :)
-> It's fine either way (to me).
+> clk: toshiba: introduce a TC9564 clock driver
+> 
+> This commit adds a platform driver for the Toshiba TC9564 SoC clock
+> controller and registers an auxiliary device for the SoC reset controller.
+> 
+>> diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
+>> index 6bfa2c8fffe1b..a3d89c55f17a5 100644
+>> --- a/drivers/clk/Kconfig
+>> +++ b/drivers/clk/Kconfig
+>> @@ -185,6 +185,14 @@ config COMMON_CLK_CDCE706
+>>   	help
+>>   	  This driver supports TI CDCE706 programmable 3-PLL clock synthesizer.
+>>   
+>> +config COMMON_CLK_TC9564
+>> +	tristate "Toshiba TC9564 clock support"
+>> +	help
+>> +	  This enables support for the clock controller embedded in the
+>> +	  Toshiba TC9564 SoC.  It is also required to support the embedded
+>> +	  reset device, which is represented as an auxiliary device created
+>> +	  by the clock controller driver.
+> 
+> [Severity: Medium]
+> Should COMMON_CLK_TC9564 select AUXILIARY_BUS?  devm_reset_setup() calls
+> auxiliary_device_init() and auxiliary_device_add(), which are only built
+> when CONFIG_AUXILIARY_BUS is enabled, so linking fails with undefined
+> references when no other enabled driver selects AUXILIARY_BUS.
 
-It will be cleaner to do as suggested, and I'm gonna respin anyway. Thanks!
+This is correct.  COMMON_CLK_TC9564 needs to select AUXILIARY_BUS
+for exactly this reason.
 
+I ran COMPILE_TEST builds on a bunch of architectures, but never
+saw this problem.  It looks like this already gets enabled on all
+the architectures that allow this to build (arm64, arm, riscv,
+loongarch, arc, mips).
 
+Anyway, I will add this select statement for version 5.
+
+>> diff --git a/drivers/clk/clk-tc9564.c b/drivers/clk/clk-tc9564.c
+>> new file mode 100644
+>> index 0000000000000..ec72a0207fd87
+>> --- /dev/null
+>> +++ b/drivers/clk/clk-tc9564.c
+>> @@ -0,0 +1,401 @@
+> [ ... ]
+>> +#include <linux/platform_device.h>
+>> +#include <linux/reset-controller.h>
+>> +#include <linux/slab.h>
+> [ ... ]
+>> +struct tc9564_clock {
+>> +	void __iomem *ioaddr;	/* Mapped clock/reset registers */
+>> +	spinlock_t lock;	/* Protects reset register updates */
+>> +	struct clk_hw *pll_hw;
+>> +	struct clk_hw_onecell_data *fixed_data;
+>> +	struct clk_hw_onecell_data *gate_data;
+>> +};
+> 
+> [Severity: Low]
+> This isn't a bug, but <linux/reset-controller.h> and clock->lock appear to
+> be unused leftovers from splitting out the reset driver, and
+> clock->gate_data is only written in gate_clock_setup() and never read.
+
+Yes the lock and reset-controller include were detritus that
+should have been removed when the reset driver was separated
+into its own file.  I'll fix this.
+
+It's also true that there's no need to store the gate_data
+pointer.  It gets cleaned up by devm_of_clk_release_provider()
+and we don't need it once the provider is added.  I will drop
+this field from this structure.
+
+> 
+> [ ... ]
+> 
+>> +/* Initialize the PLL (parent is the input oscillator); called from probe */
+>> +static int pll_setup(struct device *dev)
+>> +{
+>> +	const char *name __free(kfree) = clock_name_alloc(dev, "pll");
+>> +	struct tc9564_clock *clock = dev_get_drvdata(dev);
+>> +	struct clk_hw *hw;
+>> +	int ret;
+>> +
+>> +	if (!name)
+>> +		return -ENOMEM;
+>> +
+>> +	hw = devm_clk_hw_register_fixed_factor_index(dev, name, 0, 0, 50, 1);
+>> +	if (IS_ERR(hw))
+>> +		return dev_err_probe(dev, PTR_ERR(hw),
+>> +				     "failed to register pll\n");
+>> +
+>> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, hw);
+>> +	if (ret)
+>> +		return dev_err_probe(dev, ret, "failed to add pll provider\n");
+>> +
+>> +	clock->pll_hw = hw;
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +/* Initialize the fixed rate clocks (PLL is parent); called from probe */
+>> +static int fixed_clock_setup(struct device *dev)
+>> +{
+> [ ... ]
+>> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
+>> +					  fixed_data);
+>> +	if (ret)
+>> +		return dev_err_probe(dev, ret,
+>> +				     "failed to add fixed clock provider\n");
+>> +
+>> +	clock->fixed_data = fixed_data;
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +/* Initialize the gate clocks; called from probe */
+>> +static int gate_clock_setup(struct device *dev)
+>> +{
+> [ ... ]
+>> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
+>> +					  gate_data);
+>> +	if (ret)
+>> +		return dev_err_probe(dev, ret,
+>> +				     "failed to add gate clock provider\n");
+>> +
+>> +	clock->gate_data = gate_data;
+>> +
+>> +	return 0;
+>> +}
+> 
+> [Severity: Medium]
+> Should only gate_clock_setup() call devm_of_clk_add_hw_provider()?
+> 
+> Calling devm_of_clk_add_hw_provider() in pll_setup(), fixed_clock_setup(),
+> and gate_clock_setup() registers three OF clock providers on the same
+> dev->of_node.  Because the PLL and fixed-factor clocks are wired as
+> internal parents via clk_hw pointers and the DT binding only exports the
+> gate clocks, the extra providers mark the DT node initialized and run
+> of_clk_set_defaults() before the gate clocks exist.  Also, in
+> of_clk_get_hw_from_clkspec(), any out-of-range clock index falls through
+> gate_data and fixed_data to of_clk_hw_simple_get(), returning pll_hw
+> instead of -EINVAL.
+
+OK this was something I obviously didn't understand.  I followed
+the suggestion of setting up multiple hardware providers on the
+same device, and now Jerome's "That would means have a 2 cells
+controller" makes a little more sense to me.
+
+I'm going to have to look further into this and reconsider how
+to implement these different types of clocks.
+
+>> +
+>> +
+>> +static void reset_dev_release(struct device *dev)
+>> +{
+>> +	of_node_put(dev->of_node);
+>> +}
+>> +
+>> +static struct reset_aux *adev_to_reset_aux(struct auxiliary_device *adev)
+>> +{
+>> +	return container_of(adev, struct reset_aux, adev);
+>> +}
+>> +
+>> +static void reset_adev_remove(void *data)
+>> +{
+>> +	struct auxiliary_device *adev = data;
+>> +
+>> +	auxiliary_device_delete(adev);
+>> +	auxiliary_device_uninit(adev);
+>> +	kfree(adev_to_reset_aux(adev));
+>> +}
+>> +
+>> +/* Create the TC9564 reset auxiliary device */
+>> +static int devm_reset_setup(struct device *dev)
+>> +{
+>> +	struct tc9564_clock *clock = dev_get_drvdata(dev);
+>> +	struct tc9564_aux_data *aux_data;
+>> +	struct auxiliary_device *adev;
+>> +	struct reset_aux *reset_aux;
+>> +	int ret;
+>> +
+>> +	reset_aux = kzalloc_obj(*reset_aux);
+>> +	if (!reset_aux)
+>> +		return -ENOMEM;
+>> +	adev = &reset_aux->adev;
+>> +
+>> +	aux_data = &reset_aux->aux_data;
+>> +	aux_data->reg = clock->ioaddr;
+>> +
+>> +	adev->id = 0;
+>> +	adev->name = TC9564_RESET_DEV_NAME;
+> 
+> [Severity: Low]
+> Will hardcoding adev->id = 0 fail when a system has more than one TC9564
+> instance?  A second instance registers the same
+> "clk_tc9564.tc9564-reset.0" name on the auxiliary bus and fails in
+> auxiliary_device_add() with -EEXIST.
+
+I mistakenly thought that this would be unique, because
+each TC9564 instance would have a distinct clock device.
+
+I'll add an IDA to assign a unique ID value for each
+created reset device.
+
+> 
+>> +	adev->dev.parent = dev;
+>> +	adev->dev.platform_data = aux_data;
+>> +	adev->dev.release = reset_dev_release;
+>> +	device_set_of_node_from_dev(&adev->dev, dev);
+>> +
+>> +	ret = auxiliary_device_init(adev);
+>> +	if (ret) {
+>> +		of_node_put(adev->dev.of_node);
+>> +		kfree(reset_aux);
+>> +		return ret;
+>> +	}
+>> +
+>> +	ret = auxiliary_device_add(adev);
+>> +	if (ret) {
+>> +		auxiliary_device_uninit(adev);
+>> +		kfree(reset_aux);
+>> +
+>> +		return ret;
+>> +	}
+> 
+> [Severity: Medium]
+> Can freeing reset_aux right after auxiliary_device_uninit(adev) in
+> devm_reset_setup() and reset_adev_remove() cause a use-after-free on
+> adev->dev?
+> 
+> Once auxiliary_device_init() succeeds, adev->dev is a reference-counted
+> device whose memory must be freed in its release callback.  If another
+> reference to adev->dev is still held when auxiliary_device_uninit() calls
+> put_device() (or when CONFIG_DEBUG_KOBJECT_RELEASE delays release),
+> kfree() frees reset_aux before reset_dev_release() runs.  Moving
+> kfree(adev_to_reset_aux(to_auxiliary_dev(dev))) into reset_dev_release()
+> and dropping the kfree() calls after auxiliary_device_uninit() avoids this.
+The adev pointer refers to a part of the reset_aux structure
+(which also contains data not touched after the auxiliary driver
+probes).  The lifetime of the reset_aux structure is therefore
+the same as the lifetime of the auxiliary device.
+
+The auxiliary device structure won't be touched again once
+its release callback has been called, so the device lifetime
+ends after that.  That means the reset_aux lifetime should
+end at that point as well.
+
+The comments above auxiliary_device_init() explain that
+memory cleanup is expected to be handled in the release
+callback.
+
+So this is a correct observation, and the fix will be:
+- Do not call kfree(reset_aux) here.
+- Do not call that kfree() in reset_adev_remove()
+- Instead have reset_dev_release() call that kfree().
