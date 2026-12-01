@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.169
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796150064;
-	b=xyqGGtTzTn/GJtEMNStxJHtroQqPLqswTOcgYNC6BLaKdE52KvWweS3VFJ0FvAAIEzFs
-	 /6RiITXGLbmAA3Uv46l8e4wACH865B1BCjF8TJYMOw053nLGFUB4X/HD7/NZQ/iR6+J+I
-	 g95qRu14sXb3Zf8PQ77Cu1QsWY1EQJZGw27QvxQ3A/iV/1bznrv+HUYGLo6RUsjAt8M8k
-	 eg36+uVsqA9gs8M1RIEWHI6UwE8DthcMwUqAiO/VkgAwHYn07t1qS7LsWb0Xvj3/C9gqF
-	 PfbztIqg8Kh1mlLKNVZXSUFw8ddH0tdbE0P9RbpvD4d4XJVET5ghLcdP5tUSAyNigyg==
+	t=1796150241;
+	b=W+j1z4dNPJr0FRHarZArrvtdJgDQ+SvVj+8zdzXH4IWJN7tA1D0kGl1m6V50XD1uJJ6I
+	 jNCz5WJUlkwOxhqSLcBzFlRtYNA0UJ/ZEd7Y83LyWExt+r1Q3f25s5LBoy47rEU/0+CRv
+	 THRo0R/NmL9Y1cBxXdH+SaooEJUitoXVMn2r1GS3Ry7IXV8p13OVUCMu9hekrshu6b7t7
+	 1Ll2GSFMVVhmYaqmKgktlkGJnwdva7KpgUlRBCEo3iciGuqPT6WDiCHvQH6+WF6HERKgb
+	 2MTK+acpS9eFNbk5t1OcfXcK7KJeV1J6WHJaDznO8gUmGvKhwKb58eWelgcme6UjOng==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796150064;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150241;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=7/qWYtHxYcIkKz0uVZ/ZK7bXO9ofvyVQ3OGNa4Sq4Yk=;
-	b=CD2eCxFbNzqjC2zgDelOjaS5JBq8TrUFDbcx7wXIHwTbVgnwkn55XP5UMrYYXypQdJph
-	 ODtGH3QhMPzTa1k29Zg4ivp4NWKYNKjj1G9Y8uaQF4zGg0KSGxGVu73x0Z2yi1Zcm40cR
-	 dvLf2ujyyADu5792hDRLQmcDbV7/CRQ0QzQVrFyeJWdbqOF5YQj5Xg8izfSMhPzCDcd51
-	 5xGmNOX2aezVpGXzXYsPdJSkX5fbDzSXTU6kh2/e3rS2NI57NK7K8cybjWMYo2W0YjEmv
-	 1B5KoJAk8DDRIrjgLruf5io2csAxW/GmGW8vvz588tZcYOuGGmUu9vtx63/WCSIdlYw==
+	bh=SoBRF4Rql2VyKPHSeNXV9FXSZUDsCUJBT+YBdIb345s=;
+	b=FBhjLnV9S4Z38SwkunsGNXyx348Z9dWo+eOT2HeEDb6aG7Pn2jVNxuSWkqAMLt9MgtVL
+	 KYrDhOwbIlr6iUJS53EYLZDW82vtSQoE3ZSRFuOqlKQ0EoQpxT6/X11FXgsv8ghwSUyKc
+	 XZoGcr+qdmQc/zKS4+yWzFLi4vcy0awolRpKVxus6RWFHeI7ohrsLNoKNlELi897vfv2+
+	 ROO0kC0/79MaO2QCI+MvpX95w+l2bIbtUTLVMrgY62dGuAvYbHrwTM/W3j5LqcD9arjF9
+	 FgYiHJvQJC4CA+lbC7mERPlo6zUr44guH3jD62lnm12yDqdnei4cQbd09BYt1uYWHHQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hSX8k5pI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
+	dmarc=pass header.from=modal.com;
+	spf=pass smtp.mailfrom=modal.com;
+	dkim=pass header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=FrXEl1qm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1753A606A322
-	for <sashiko-reviews@lists.linux.dev>; Tue,  1 Dec 2026 18:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1753A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0296C606A339
+	for <sashiko-reviews@lists.linux.dev>; Tue,  1 Dec 2026 18:37:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0296C606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=modal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=modal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hSX8k5pI
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-55c7445cf85so2851cf.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 01 Dec 2026 10:34:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796150063; cv=none;
+	dkim=pass (2048-bit key) header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=FrXEl1qm
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso6919488eec.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 01 Dec 2026 10:37:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796150240; cv=none;
         d=google.com; s=arc-20260327;
-        b=aQzK11XsRtSvp1TytFsk8Qqz5RPvV8NScpaf+L0+WjJ7hPULiIuSci7csrJ0EL7tEX
-         EOr6ZJ+7lJoCvJ6Hj7OFOLMkvjhx+k0W2YVbhIOreYHN4cWhQyAuEzAxfEg8fWCjpTEh
-         NzYu0DQOZXppru6xDzmAgJwkiVpDskutKqhQNzylMZDAwfwkktgCPM/dRu9MQAZ2gtKW
-         +bOsiIhh/CV7mPWcfWFJ2OIJ2RNSCMmWBFKdbqX1blIs5E6tMfQADVpR/HURPsnUMo0Q
-         84P529ew4tjS/7DcgOBI5TGusigBOxz5bt29wR2wbAtH8WnZHjdAskEhT1FyiDmNCld9
-         wWWQ==
+        b=TtJkMCWlJbx8VqKnpFTlvd94Q+pyAQaew3rueFTQ2mqZmjQUljsHBvD1A4gNr9v5g/
+         xEQWckFMJhWa5THHAOU+yV/CTf1NZE7BR8iBdvIspNasHlISnlrEE4+evo5E9SvnwSl3
+         YIgzxuER+o94VTS0UBDCde6Cy/YEjocLzjyzxwgWDLYsGQhbo+mdNIS1W8lqmYJNdG41
+         MUsxqIGXPLChD53TRnvHQOYa1TdpQYI9hrHhU+pKFl10ri0paopmkUA630ZJxBuicBCF
+         JhZ86nUYaO8TY8V9gsE3eocUvs2nEP456Vw8vGrdy6OFmZG8Eg4YttdqXZnSP9W3Gwmk
+         8lWQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=7/qWYtHxYcIkKz0uVZ/ZK7bXO9ofvyVQ3OGNa4Sq4Yk=;
-        fh=jdJfVoS70Pvhmu+rXVWKGF4gxu/QBETTKJsBQ+f4+8Y=;
-        b=eKoXRApesnC7g9zwSNuKSt81nRPDdWrgq4QGprm7wWL2wY1A8bN+zwgVfKQkWuCIvB
-         5wJIPzgpkRJTNhV0p1XmRuYbCYwkXwQJK/mL56r01XBGyxaFbJ0ilzDaruuYPej04tvm
-         8fMUDu0112DILiL2v9nYCQyrZhMWEB5gEhJ/RynyyCCRZH27zm8jZnwZQHgrxepz4Yiu
-         iDFJdNH4IuO6JcU+JAEWKu73345V/+D/TZjj///445PYBsm1NQ1/NmVivtwWbrX5Kymh
-         r9XvEdRiNsVR0iQAXKaJfYjKGcjC6J/4T5l+CysSyZzEJutSCl8AgRfh2/JY+vIDwgwm
-         bnyQ==;
+        bh=SoBRF4Rql2VyKPHSeNXV9FXSZUDsCUJBT+YBdIb345s=;
+        fh=m74ElSqHazzSng+Mltoi5J3j8qED2+GBqGz/HsIcJkA=;
+        b=h5r5180nfCji50pA9BUidIvs0p1KQj+y+KNBgVwquSAdgcPtlfn6woYEqC/QSl/MAQ
+         vDKI2Tn4bGrOfOiy3s8wLWFARktWrgv/28Hzn7gwawLDDid66Wz1X2yJBUBD4SgsiBKU
+         wh8/ogHKo4z/xRIU7B4ZCFGDAXlZkoF3BBkwpkpn22SROD6C5YIGacQ5FQdgS1JbeCvu
+         Ez5j2VEpMj4kZS448264IjTeL4hYgUmc542D8U1r46Tq1xi4Rhydd8CP+i1dC/CU1V5q
+         lVvWQ6jaP1hVL8Yy6m4hapW+J37BaV7mXSGNrSWkzPrrIumi8IIe+XofqXFmiIedxbVz
+         HP+A==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796150063; x=1796754863; darn=lists.linux.dev;
+        d=modal.com; s=google; t=1796150240; x=1796755040; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=7/qWYtHxYcIkKz0uVZ/ZK7bXO9ofvyVQ3OGNa4Sq4Yk=;
-        b=hSX8k5pIA8RtkT21HMQiq7sW2+vOD+au5T5Fu5aLTs2hIbKwKWGIvWU63yWtsEA2G7
-         HfQcyrHedjlU7EU/g/7Lla5HfgoiHm+4NabarxjYvQvlReGTTv+mPdRLY43Wz1yzsByJ
-         lzcB9Nl/7SCzC24kmq+Cy0H5j9097GZ8sw5S6ZmbCcRX0ld4G7eB3TUpGA6cwFRAZFN9
-         lxLw0J2xsydQrtauECE2bgOx7XzaPnk46z0nWc9t2tB2ZJH7jm3aIptNzUH10CiZTuYF
-         KOC2mWeTUriz4Cf5ajXoNQHcW6LV4xssEfzi0gco/pji9bGtk4TncSbgAOXl0Oa7/qhn
-         ArKw==
+        bh=SoBRF4Rql2VyKPHSeNXV9FXSZUDsCUJBT+YBdIb345s=;
+        b=FrXEl1qmzffP0u9PUKoshO7Q4oknKj3ncW4ML58x0gs2pPwKzBrn5LhDXOQ33HRBr+
+         SciIiFJm4Vw1yVVhIefDBMQQgYRe4/QGe461Q77AP6WNDgqw33jHfVtXB4LL/xYZWWop
+         +5T/OG2D/oEsG3knlZLgzF+AOshjbxb2gkBW1V2FWpR6P7t0chMFJODYxuNtjXEte6te
+         SsB/u5Lt1U/+qwIDMQrP5LWEJ6Z5NMPGynPSdWWVf9Hm/0mAxmqXLpc614F2SdygjeiZ
+         Za/2DZzL7r+s9jtdySN32GrJk3r44xcbjwjNbs4p1LpE7bM+rudNU74ZN3wv0Devqbv2
+         MKog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796150063; x=1796754863;
+        d=1e100.net; s=20260707; t=1796150240; x=1796755040;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7/qWYtHxYcIkKz0uVZ/ZK7bXO9ofvyVQ3OGNa4Sq4Yk=;
-        b=FMsvLQPDbWkZ/3doCc9XTah83zTCMdd3xfxNvY438I9HVnmvyLcUhb8I1z+OWp9BMw
-         CRvDA5rt0fe8ByTOwgbtAoHfWjX0wuHWfMVubRHUWLpuic+eD0P4SN+U/fcPiKbGZEF2
-         m7ofgEUywexEoek3cCyFtP7z2rmzXw8FYHlx52/keg5KzW1r4bBBais7vQNkLJYo5piF
-         AqlenAZnBNlpiXocg5j9CBwZETsKu87aCMdIYg/gjJTnG4wC+kjM7xyPyP+OPikarV+/
-         Awy7AUw/6dGU0F8QacurLLguX3zGnqT/Sw8M0ri+mBJYEUhcYYoDyR7leauRjMxPiF77
-         YkAA==
-X-Gm-Message-State: APuU4Z/hRcWDk8byQqZF4aDzDRENSSw/I7ciEMgI/vr09Umb1AQUl5GW
-	3KsrD7mirmEdL+awBeTMxtujjw/6jC92iZnU9ife0bOA3TnyU1Z+GycGzU10On9J5BoB0PffnHY
-	8GlK/uNaC36gWIlkCrmaBI6d4qQM5Udum015EltOkUoXylzw21UmAHZPNQbU=
-X-Gm-Gg: AZFdTZePcc/+Ug4ZrrIY72s6HekjAfO/WBLj0iCF/6kWGpYOVjGGEisux+yzz7oxhS5
-	fOpIKwUGRDEeSDEqesWwvXAp8iLSs5UukyTywJyBAsJt/RwfyBZ/oGu9p+8XWgGAWmPEXjKi6vh
-	nIpghn70A2OhAeHYk17cVGcSBG94PcJlF/HDxrOtjssLFqp/vtBkLI7ii9hQHHXb1DwRYr06ciq
-	fj2u5flkn2G/SpFRLwOegj+HvVp1sZQ44CvZuLJzRAbK6cg16j1J2lU1zLW0c0DrO6KcUeQmVYT
-	IKJRFY9PR1XiB2kU8piUwUgznj27DzHDAFw2y2FOdVg5EG1pt/C8h0xoE72hsHERcIU9SHVxNAR
-	sFfzgbomm18o+qTbFAmTEfhB3vecBF44WsLwksJz15UaEoHDgP4p+Ccym+sdVt5tT4B+ZXbOLMl
-	0lxf44NWjtjSoYYPz5ArNk0RVooA==
-X-Received: by 2002:a05:622a:2303:b0:535:84ef:2e26 with SMTP id
- d75a77b69052e-55d88ff9f2emr104377501cf.7.1796150062069; Tue, 01 Dec 2026
- 10:34:22 -0800 (PST)
+        bh=SoBRF4Rql2VyKPHSeNXV9FXSZUDsCUJBT+YBdIb345s=;
+        b=NCc9Y+rkr48iOrYt8MX/3OSaN/GCmpbmYUKdwyEeTEz5ofKNfKeLHXKuEwbUdRe7yp
+         e1JvRhjkKWBHmS0ufth4GP9v45YQxAM895+9UZg48RGwArSCru4IvrYFLGxmxhTVm53w
+         OtOUmXWNwu8YZB6bk8v+xnrCxPSiVOXPJOsbBIUq72qvQ1NJmGnkkKfUw/gLByouW0ss
+         h6PLKFiIpDX2pf07oNuBWF3cL/l27qeZ7sWJ/MX3XpwGL+XYqpmqn3vJmZDR4kCo3zbx
+         tlATq0wFr+trJkB0eTsoMqRt3If555tOaLsGpFjKCMvBRKAeFY3hNhtimyFJWndlPGuY
+         5Hlw==
+X-Gm-Message-State: APuU4Z+XFdZXiMFmcHNBnzNkFkKosZ0Dejkt5cO1e1A0grj//ntL4gvh
+	iIqn/hprW02J0B6J66iOgtt/mvp+Pu8m8t+INprOra0QjpTOFENQ8KtPVwK5dh410Wgi1epXq+s
+	mKGsRadUaFfb3HkIshd962Y8jS/nHKiBhW5gFiZha7HHaYaZSiXg1v8anVB00
+X-Gm-Gg: AZFdTZdczMOLCc2hZ88lhv5zGllkPu5vSR0JX6glwCi0GMA6h1MLOAfB2ZOhFlcYfyD
+	Tk1Gd3dQgt9uJX24y7SVt77EC3zPA+rZU0hyD1MFdyeZLFnWYr4v1txwj5ZAvEBxnFeoVK6r5Qh
+	8kszHasg5q+J8X+yydpw7PqVAvZ8MfOPZVKWeF5IY0ldOnhovbk7v75kh2MjLbegDM5B37cQHrm
+	/3e/u4atwXmPUkDvNPtp3OLvkOcj7rb6aL3+pkDH4NjRDNQMBQPdrnreGECah7FrovCySJpHDot
+	ggesQ1YsrhqLlFhNgXEOczWLYt2mCiqSz13IpyYrc8Zen7+HMVKHArhDjU6vN/6fcMKJ5xrA3c7
+	UvJ8tk4b0NBqZwxZRLzZFljbbgjF8NCBVWqBybHQ=
+X-Received: by 2002:a05:7301:c005:b0:386:a0c0:5e59 with SMTP id
+ 5a478bee46e88-386a0c0757fmr35278245eec.20.1796150239826; Tue, 01 Dec 2026
+ 10:37:19 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,79 +103,31 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130012354.1894611-1-souravpanda@google.com>
- <20261130012354.1894611-6-souravpanda@google.com> <sashiko-outbox-242330@kernel.org>
-In-Reply-To: <sashiko-outbox-242330@kernel.org>
-From: Sourav Panda <souravpanda@google.com>
-Date: Tue, 1 Dec 2026 10:34:10 -0800
-X-Gm-Features: Aa3M54qO2AtIw6rEKcvMoNp24_6HcLpRR_li3LNeB9vV3iDi8fiq7D62MFs8naY
-Message-ID: <CANruzcQyDhNbeKoWigY9yTJWFzDJhSHmwbb_hffQu-Azhw3Dhg@mail.gmail.com>
-Subject: Re: [RFC PATCH 5/5] selftests/dax: add devdax_discard tests
+References: <20261201174324.5991-1-amit@modal.com> <20261201174324.5991-3-amit@modal.com>
+ <sashiko-outbox-243923@kernel.org>
+In-Reply-To: <sashiko-outbox-243923@kernel.org>
+From: Amit Prasad <amit@modal.com>
+Date: Tue, 1 Dec 2026 13:37:08 -0500
+X-Gm-Features: Aa3M54qex7WZP1wjFO2kxWMuF5A3L57O3V6ysYLd-Kuirtugjs5avCnqUAV5IJg
+Message-ID: <CAOZ=hg5DFhiVPL7PUoq0rPWG3XaHO7WdZJoaFLfGATybgza7ig@mail.gmail.com>
+Subject: Re: [PATCH 2/2] fsdax: iterate over short dax_direct_access() ranges
 To: sashiko-reviews@lists.linux.dev
-Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
-	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
-	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org, iweiny@kernel.org, jack@suse.cz, 
-	xuanzhuo@linux.alibaba.com, shuah@kernel.org, david@kernel.org, 
-	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-mm@kvack.org
+Cc: nvdimm@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 5:24=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] selftests/dax: daxdev() defaults to /dev/dax0.0 without
->   operator opt-in
-> --
->
-> commit 1e1297c97ec7f971120dea46ce76c41dea821f58
-> Author: Sourav Panda <souravpanda@google.com>
->
-> selftests/dax: add devdax_discard tests
->
-> This commit adds a kselftest for fallocate() hole punching and
-> madvise(MADV_REMOVE) discard on device-dax instances.
->
-> > diff --git a/tools/testing/selftests/dax/devdax_discard.c b/tools/testi=
-ng/selftests/dax/devdax_discard.c
-> > new file mode 100644
-> > index 0000000000000..4fae31b186d8d
-> > --- /dev/null
-> > +++ b/tools/testing/selftests/dax/devdax_discard.c
-> > @@ -0,0 +1,250 @@
->
-> [ ... ]
->
-> > +#define DEFAULT_DAXDEV       "/dev/dax0.0"
-> > +#define DISCARD              (FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SI=
-ZE)
-> > +
-> > +static const char *daxdev(void)
-> > +{
-> > +     const char *p =3D getenv("DAXDEV");
-> > +
-> > +     return p && *p ? p : DEFAULT_DAXDEV;
-> > +}
->
-> [Severity: Medium]
-> Should daxdev() skip when DAXDEV is unset instead of defaulting to
-> /dev/dax0.0?
->
-> Because devdax_discard is registered in TEST_GEN_PROGS, a default kselfte=
-st
-> run executes it automatically, and discard_reads_zero and
-> close_preserves_data overwrite and punch holes at offset 0 of /dev/dax0.0
-> without saving or restoring existing persistent memory contents.  The sib=
-ling
-> test tools/testing/selftests/dax/dax-kmem-hotplug.sh skips unless the ope=
-rator
-> explicitly opts in via DAX_KMEM_TEST_DEV for this reason.
->
+On Tue, Dec 1, 2026 at 1:00=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+> [Severity: Critical]
+> This problem wasn't introduced by this patch, but can [1] clamping
+> len to min(smap->length, dmap->length) instead of the remaining bytes in
+> each extent cause memcmp() to read past the end of the extent?
 
-v1 will have this fixed
+My understanding is that pos1/2 never starts partway into an extent
+as every iomap_iter() call asks the filesystem for a new mapping at the
+current position, the offset is block-aligned, and XFS (the only caller)
+trims mappings to start at the block that holds pos. In other words,
+smap->offset =3D=3D pos1 and dmap->offset =3D=3D pos2 on every call.
 
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130012354.18=
-94611-1-souravpanda@google.com?part=3D5
+This is probably best addressed in a separate patch.
+
+Amit
