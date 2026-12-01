@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796105553;
-	b=4qLuRZKlmh/A3NeD1SVAE21rs6cXnY5zhMx8JrMefSvRtcAxZ5XNH04tCzxXhoe7Gn0E
-	 hrOmzPiXDAWdZrBauxUaa1+KxTVMPo/9/AS+9ZJg1ATTKGNP2KdF5ReeLojvC7C5y5Slh
-	 E5so/oC0K9i4BkTk2nqL1NQixT6n3kRtax4YKT3NvgU+r03vxbgVH6LZ1sTaNBzxZ1FmG
-	 N2VfbH+Iq8nXPSRXOXiZkUgkqOzat1gwSbD2UOnwsnvFtUiY2WB2dOWsJRNx3hnnMJMaX
-	 ctLN/m4DSa/xIa9Fq/t7bW1PN/WP4LzL+5blUySZQf1uyu5KfeJzQPyNokMxjRi1f6Q==
+	t=1796109746;
+	b=oZwsw3ZngyohBgZiOhNrI1xvoMUsreOJOQii+YGvYVE6xFZW5MPIfj8B2MveS55OCqeq
+	 iYCx3/TZrA58Em+KKxFTfi5xil+ZNDCzUp13J0TdacMGCUTS0mQ2ta5mL3ukew/707KAu
+	 MrRyayTu38Ie23Uiz1+7WcAlQx2IwzCfUWsH0WktzSSyCqETp0zgTM41r4l5h91zITBWQ
+	 Cvj4nAM5DWIUHRP4oPiFgBYKE9wPBAPSnEuZBryUIZQ2SL4jUWsgz4jMEzWNQGCHxTM1N
+	 XdaXAEk7WLcCsZ8uBkMZ6KudIghSI2pnhGSy8NIWRcS6z9cCUw4MSUev3kqWi+YnHXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796105553;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=1/GqYoqZfP5w/xXoa6sHdvIoo33sfryyWnaYJcojWIM=;
-	b=aUlb8nHEbhLTteS27HTz3N0KextSYFkmtY2l6lVZSX4n0zbc/ouXvz4b0FRQ45yAO27H
-	 DBGJmZrTRN8o8lA7Q1kcmNO8QbBn6srcFyVW6LmaAsqzgKijlPlO+YuygzOTe0hoLwf60
-	 NbfcyWb1wTlF/9DHZbCJOYHrRj2yZ2JPwDlaSkASSuMWmCI/1QXbaJcxTJIQD5Y0/sHF5
-	 dvD4mRLT095OGe7y3r0a8BDc/tWzQfJ/tPzK0mAMXlmL4k+MkEW3vdw+lhicgEv9xByC0
-	 5LWT4dE8RUMyfIfd3bzGVHXZOA3Sac6OCbXdvhOA0yLEgEeIDpLLl/sKAeU3CT8GV+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109746;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Virus-Scanned;
+	bh=uTROE2cPYyhVnjstIBVtjrJoSv35dnq/G6MZpBYb0Ig=;
+	b=WlndUJWo/R68+rhrROmi85Nt4/swxBzY4O/0NUl7KbhUHKtECBZv9MAW39xZ6yMWYxPD
+	 gmlxgwLAWEtgd7z/vYG2V+LDUyAPMyNx5+73CpftWui195bFVsQEtSdPlna1q70+lsyuC
+	 EVftiiOBPiGNMTmi4FC/qp1fmPZFuETIpUq0tNrnZMAV71q05lsImSMOVwJO+ZcCa6oMU
+	 QiGfXccVVfV9V4w6VHBiITb2I0hZ/o6K+k5NG4yEQwNO18m8e9tZqRF7jDzzaKNWvm9BL
+	 8q7CLlLe9ibrB+TIqHvmJZFsMkfPjjdZbtdrsAeyLeKqs5uQ4SHvcz4XNczAglkcnqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pr8fSjAJ;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dmarc=pass header.from=ew.tq-group.com;
+	spf=pass smtp.mailfrom=ew.tq-group.com;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=oKKrMb5x;
+	arc=none smtp.remote-ip=188.40.3.216
+Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 802EB606A31A
-	for <sashiko-reviews@lists.linux.dev>; Tue,  1 Dec 2026 06:12:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 802EB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C091D606A33B;
+	Tue,  1 Dec 2026 07:22:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C091D606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pr8fSjAJ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796105543; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=1/GqYoqZfP5w/xXoa6sHdvIoo33sfryyWnaYJcojWIM=;
-	b=pr8fSjAJGYUAQjEax8zgo1pcTRaiNBLuMHkg3Utg1hzYwSkjtJ6UiAmyIv1vPWVOUHYHxAZin4CXq9jlfZYlIKV169i9aQUC/13Zdt6ME2PqryZLBLGKmwTd56cwcmcZZo+G2Eq3JKNlduqTeZ8gOjXuPrMcapBeb9MegrU6i4g=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=3;SR=0;TI=SMTPD_---0XFugVtY_1796105542;
-Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XFugVtY_1796105542 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 14:12:23 +0800
-Date: Tue, 1 Dec 2026 14:12:22 +0800
-From: Feng Tang <feng.tang@linux.alibaba.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-pci@vger.kernel.org
-Subject: Re: [PATCH v2] PCI: Quirk devices with broken MRRS function under
- PCIE_BUS_PERFORMANCE mode
-Message-ID: <aw5lRmuYWe_7Lqvd@U-2FWC9VHC-2323.local>
-References: <20261130154317.69012-1-feng.tang@linux.alibaba.com>
- <sashiko-outbox-241520@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=oKKrMb5x
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=ew.tq-group.com; s=default2602; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
+	bh=uTROE2cPYyhVnjstIBVtjrJoSv35dnq/G6MZpBYb0Ig=; b=oKKrMb5xok1JY8FKk/kzPtJhBx
+	G+iJypZXLWUaoYok25jIyo+tfofBrVAe3dTEl5xfFKUUL5R7VEV/YvDQ63SD6GOKlkYpJxKVq5khO
+	g48SAj2B/kmw1fG2/lwoLlahwM1MTe+GnvY+QibME9nXgLqlcHbBYtnKmRM3zyCpeTrsbxJMjZrMf
+	XcO7siArRe0ICIu8wZX0RQx6l8pii5+zP3fQGuZrFNTHskphIMsjqlyjgRkkDgemje88c5UyFzVtu
+	Ex54t3l7guGMBCdDsSeoEzWfWFObtbCkQupMk0tma+dCxPhJjWQ3fvKUunyOTckRDZJyK9dC3g5sm
+	NrPlNIsA==;
+Received: from sslproxy04.your-server.de ([78.46.152.42])
+	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <max.merchel@ew.tq-group.com>)
+	id 1xYIBr-000NsK-2q;
+	Tue, 01 Dec 2026 08:22:15 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy04.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <max.merchel@ew.tq-group.com>)
+	id 1xYIBr-0005YT-1Z;
+	Tue, 01 Dec 2026 08:22:15 +0100
+Message-ID: <dda9054b-95c5-4979-a6f2-8b4df6bcef5d@ew.tq-group.com>
+Date: Tue, 1 Dec 2026 08:22:14 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -60,94 +68,118 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ARM: dts: imx6qdl-mba6: Add EEPROM nvmem cell for all
+ board information
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org,
+ imx@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org,
+ Frank.Li@kernel.org, linux@ew.tq-group.com
+References: <20261119102531.2995127-1-Max.Merchel@ew.tq-group.com>
+ <sashiko-outbox-222965@kernel.org>
+ <327196f2-9063-4164-a556-3093a649b5e0@ew.tq-group.com>
+ <awSrS1rX359EgDZu@lizhi-Precision-Tower-5810>
+Content-Language: en-US
+From: Max Merchel <max.merchel@ew.tq-group.com>
+In-Reply-To: <awSrS1rX359EgDZu@lizhi-Precision-Tower-5810>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-241520@kernel.org>
+X-Virus-Scanned: Clear (ClamAV 1.4.6/28198/Tue Dec  1 07:26:42 2026)
 
-On Mon, Nov 30, 2026 at 03:54:40PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] PCI: pcie_find_sbmps() ignores smaller MPSS on intermediate
->   bridges
-> --
-> 
-> commit 71fbc43c3b824c6971cd3594dc63449905c21a34
-> Author: Feng Tang <feng.tang@linux.alibaba.com>
-> 
-> PCI: Quirk devices with broken MRRS function under PCIE_BUS_PERFORMANCE mode
-> 
-> This commit adds a quirk flag for PCIe devices that issue read requests
-> exceeding their configured MRRS, and clamps the upstream Root Port's MPS
-> and MRRS to the smallest MPSS among broken devices under it when running
-> in PCIE_BUS_PERFORMANCE mode.
-[...]
-> > @@ -3065,13 +3083,39 @@ void pcie_bus_configure_settings(struct pci_bus *bus)
-> >  		smpss = 0;
-> >  
-> >  	if (pcie_bus_config == PCIE_BUS_SAFE) {
-> > -		smpss = bus->self->pcie_mpss;
-> > +		smpss = bridge->pcie_mpss;
-> >  
-> > -		pcie_find_smpss(bus->self, &smpss);
-> > +		pcie_find_smpss(bridge, &smpss);
-> >  		pci_walk_bus(bus, pcie_find_smpss, &smpss);
-> >  	}
-> >  
-> > -	pcie_bus_configure_set(bus->self, &smpss);
-> > +	if (pcie_bus_config == PCIE_BUS_PERFORMANCE &&
-> > +	    pci_pcie_type(bridge) == PCI_EXP_TYPE_ROOT_PORT) {
-> > +		u8 sbmps = bridge->pcie_mpss;
-> > +
-> > +		/*
-> > +		 * There are devices with broken MRRS function, that they issue
-> > +		 * Memory Read Requests with length larger than their MRRS, and
-> > +		 * the corresponding Root Port may return CplD packet with
-> > +		 * length larger than device's MPS, triggering "Malformed TLP"
-> > +		 * AER error.
-> > +		 *
-> > +		 * Limit Root Port's MPS/MRRS down to the smallest mps of all
-> > +		 * broken devices under it to avoid such issue.
-> > +		 */
-> > +		pci_walk_bus(bus, pcie_find_sbmps, &sbmps);
-> 
-> [Severity: Medium]
-> Does pcie_find_sbmps() leave the Root Port's MPS larger than the
-> endpoint's effective MPS when a broken_mrrs device sits behind an
-> intermediate switch or bridge with a smaller pcie_mpss?
-> 
-> pcie_find_sbmps() only checks dev->pcie_mpss on the broken_mrrs endpoint
-> itself, whereas the subsequent top-down walk in pcie_write_mps() clamps
-> each device's MPS to min(mps, pcie_get_mps(dev->bus->self)).  If a Root
-> Port supports 512B, an intermediate switch supports 128B, and the
-> broken_mrrs endpoint supports 256B, the Root Port is set to 256B while
-> the switch and endpoint are clamped to 128B, so the Root Port can still
-> return 256B CplD packets that trigger Malformed TLP errors.
 
-Thanks for the review, I think its possible, but it's fine. In the case
-you mentioned, the device with broken MRRS does have the capability to
-handle 256B CplD packet, and it may not trigger error, as it is capable
-to handle 256B packet, and it already doesn't follow PCIe MPS/MRRS
-strictly.
+On 11/23/26 22:08, Frank Li wrote:
+> On Thu, Nov 19, 2026 at 01:13:05PM +0100, Max Merchel wrote:
+>> On 11/19/26 11:37, sashiko-bot@kernel.org wrote:
+>>> Thank you for your contribution! Sashiko AI review found 1 potential
+>>> issue to consider:
+>>> - [Low] ARM: dts: imx6qdl-mba6: duplicate @20 unit-address in
+>>>     nvmem-layout
+>>> --
+>>>
+>>> commit b5a0ac272fe3356ca3f0ff5cbf739f7f5d760dab
+>>> Author: Max Merchel <Max.Merchel@ew.tq-group.com>
+>>>
+>>> ARM: dts: imx6qdl-mba6: Add EEPROM nvmem cell for all board information
+>>>
+>>> This commit adds an EEPROM fixed-layout nvmem cell at offset 0x20 covering
+>>> board information on MBa6a and MBa6b carrier boards.
+>>>
+>>>> diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6a.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6a.dtsi
+>>>> index aca320ee8f476..9b199b277c220 100644
+>>>> --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6a.dtsi
+>>>> +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6a.dtsi
+>>>> @@ -29,6 +29,10 @@ nvmem-layout {
+>>>>    			#address-cells = <1>;
+>>>>    			#size-cells = <1>;
+>>>> +			board_info: board-info@20 {
+>>>> +				reg = <0x20 0x60>;
+>>>> +			};
+>>>> +
+>>>>    			mba_mac_address: mac-address@20 {
+>>>>    				reg = <0x20 0x6>;
+>>>>    			};
+>>>> diff --git a/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6b.dtsi b/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6b.dtsi
+>>>> index c7bbd6195fef1..517913abbc66d 100644
+>>>> --- a/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6b.dtsi
+>>>> +++ b/arch/arm/boot/dts/nxp/imx/imx6qdl-mba6b.dtsi
+>>>> @@ -39,6 +39,10 @@ nvmem-layout {
+>>>>    			#address-cells = <1>;
+>>>>    			#size-cells = <1>;
+>>>> +			board_info: board-info@20 {
+>>>> +				reg = <0x20 0x60>;
+>>>> +			};
+>>>> +
+>>>>    			mba_mac_address: mac-address@20 {
+>>>>    				reg = <0x20 0x6>;
+>>>>    			};
+>>> [Severity: Low]
+>>> Does adding board-info@20 alongside mac-address@20 under the same
+>>> nvmem-layout parent in both dtsi files cause duplicate unit-address dtc
+>>> warnings?
+>>>
+>>> Because both enabled sibling nodes share the @20 unit-address and overlap
+>>> at offset 0x20, building the MBa6x DTBs with W=1 or W=2 triggers
+>>> unique_unit_address_if_enabled and unique_unit_address warnings.  Could the
+>>> fields be defined as non-overlapping cells at their respective offsets, or
+>>> exposed through a dedicated nvmem layout?
+>>>
+>> Hello,
+>>
+>> the MAC address is the first part of the TQ-EEPROM structure for
+>> module/board data (MAC, serial number, type).
+>>
+>> The function “nvmem_get_mac_address” in “net/ethernet/eth.c” retrieves an
+>> nvmem cell containing the MAC address and compares its length to ETH_ALEN.
+> Can you create patch to >= ETH_ALEN? Adding new warning is not good. and it
+> also doesn't make sense to use overlap range.
+>
+> Frank
+We have discussed this internally. In our view, weakening the length 
+check in "net/ethernet/eth.c" is the wrong approach.
+>> Therefore, it is not possible to use the same nvmem layout.
+>>
+>> Consequently, two nvmem layouts are required, both starting at the same
+>> offset.
+>>
+>> I have not found a way to use only the first part of an “nvmem layout” or to
+>> create sub layouts for sections of an existing layout.
+>>
+>>
+>> --
+>> Best regards,
+>> Max
+>>
+>> TQ-Systems GmbH | Mühlstraße 2, Gut Delling | 82229 Seefeld, Germany
+>> Amtsgericht München, HRB 105018
+>> Geschäftsführer: Detlef Schneider, Rüdiger Stahl, Stefan Schneider
+>> http://www.tq-group.com/
+>>
+-- 
+Best regards,
+Max
 
-During the rework I thought about turning the whole Root Port's hierarchy
-into SAFE mode once it finds a child with broken MRRS, which will
-use the smallest mps under it. The shortcoming is if there is one 128B
-mps device, the whole hierarchy will be set to 128B, causing unnecessary
-performance decrease. It kinds of turns the pci_bus_config into a per-RP
-settings. Is SAFE mode a good option here?
+TQ-Systems GmbH | Mühlstraße 2, Gut Delling | 82229 Seefeld, Germany
+Amtsgericht München, HRB 105018
+Geschäftsführer: Detlef Schneider, Rüdiger Stahl, Stefan Schneider
+http://www.tq-group.com/
 
-> Also, gating this block on pci_pcie_type(bridge) == PCI_EXP_TYPE_ROOT_PORT
-> skips the clamp completely when pcie_bus_configure_settings() is called
-> during hotplug below a switch downstream port.
-
-As for high speed PCIe device like NVMe, there may be some PCIe switch
-with minimum 128B mps, but it surely will hurt the system performance,
-given this quirk only affects 'performance' mode, so practically this
-is only a rare corner case?
-
-Thanks,
-Feng
-
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261130154317.69012-1-feng.tang@linux.alibaba.com?part=1
