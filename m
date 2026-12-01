@@ -1,47 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147544;
-	b=AtG2kBys36ZEaEKCRLkzf6N6sFudywI/6Ov+fW69buwfGqjeUeThmTV9S/dwvYxcZ4CL
-	 xNShxqDB89h4Xha2ekW9z78hl+R2k4s6TCVo0di4qzoO9O+MRsW6H9pjJPin1oACGOrGt
-	 hX747MSQ5sFlR2fsZuoQ3Yi9bXnGqyik5tALje6Z3CH0os/WW9e8BYOCfbB6CablAhdg9
-	 TI270mNr32Jbb41kdf9Kt5mHXfICZbrwoY2fSZHrCKzKxsm5Ly8VRxcmEyjlfe4DAWxPY
-	 p+zePcfeZ2hd8zQpmi78sGaTdsaKpdhjNiGIwriMa+gLuAoZXZXrkuxKz/a2nZMvnMg==
+	t=1796147815;
+	b=4GlQ4ch2MtJ8Mn01dqrx/UXfMeIG62+JboC33XOjOFe+iYfX6odfiRQhbDwWgUQd7Xc9
+	 aZOKbc+uWcAYHJ/oz8AU2wwsKNtwMzTk5D9ouDLV5HeDsQCfW7IPL2+KvTmFscQ0nEdnD
+	 WP9yCCY4XlVt6ZofsGmIF/dFJ2+zmYROLeroUePYg+T1u6+VXQu5fr3gUdIzx5/Qp8MTo
+	 pqYTuMRUoxPOYEyL37BBnPXgG5eoOwt/jRsAg7EL3sOXG1986iGjoosl+YfT/x9Sm9xA5
+	 ol9rVPIGHPBaZ92I8QBmIPilG8ZxLmwyO5aCQwnsFlEdDKsqEeYkL/JNy60PpYH0Sdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147544;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=F+/XLW8HA67miHmfR8HhJ3pYGqPXh5wtvvHxI7mLmmA=;
-	b=U03oQ8BlN67InhVl9Qty5fSIgE67y+M6rHmYyw6Vb0X97fgdk7R8mA+uQVtaSpF2R52A
-	 JJbqliyMBYkbUhXyZnUN9RmH47aQ8SxGBFj1eI6tDQQtbGV3eROthDrcE406FI0kzuMXR
-	 Wd2zKxBb0j2XAg/IeEpTf2aGuA0pqvJbMc2RUeJHVt16gPYg4+bAyW0tWp4hEcVbVvz11
-	 5kz5dlzjV2sVthwAhjboc+vzgdTsoIPHh0wzsFIn2/Urez+e4cLeNsqY7waWODHFjFSIM
-	 sGA+unawHULh9GeY77vcBK1MYNje59Ai+BuCDgIPVbZrjbzZPgJvw2cVE+ZSgMc+vhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147815;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=rn5X4junqhT96mGopn3xpWcELUkSFnBrrmHLJiWsWr4=;
+	b=fFEiGRSZeX01CBbUpIyMCjE5gFz7c/XQr2AZSB3dy34argd8yR49KIa08K2FVN8WRFcp
+	 GJfZtcBBkJU08m5HSM3uoQSezb+1GoxWx5VbUArBYavIlg8O8qK4C6cKTnOL5R9Ua22x9
+	 SjAu8zqeL7L01K6AuYxD97lW915b97OrAiWUkIaEqjTXgiWEhJinZNc+s5yNn3afVdbh5
+	 nkMpyFoCzMjZQkXe2wftQnP2KvkKSSf9n7fDalgMXvUmEOnOjwWwCQKHFH+Jj1H50iOCo
+	 J4d4RHDw+kH/G8qKGLLba/yBpN7G3pKZ5/urJejgCEO/pV7Bkd+IUFJuFlmusapidPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNkeehbt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="o/tKRsdm";
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB654606A31A;
-	Tue,  1 Dec 2026 17:52:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 303CC606A31A;
+	Tue,  1 Dec 2026 17:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 303CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNkeehbt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A788D1F00893;
-	Tue,  1 Dec 2026 17:52:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796147544;
-	bh=F+/XLW8HA67miHmfR8HhJ3pYGqPXh5wtvvHxI7mLmmA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=lNkeehbtHPI+j9LOSCbaUW9Qu6Uv+Z6fcOdI00NK/2muRKYhuXCfjr9iTN66W+FVN
-	 iDl71r6setvqAuxbq1ub6C+CpusNaO1SbVoonk9RcvoSAyqbPqtOQHy0zQ9LpmObCT
-	 7NWLqlyZjwFaDe/68mVZoW5tW/ZRxmcf/PPFNkeV7YcnJ0beuTUVnEtJxFFMxY9pMw
-	 va9hLCbsaTcFkIr65WS3WZ/+8wptT008nm4i+WtJ4QLKkd+lwyrT0SRzjhL0ZoZ0L7
-	 zpY5uv/EH/zSKU5oIybfktMi7W+WnCLu+pKsjsa8eJPALX9zn6kBDeexMwcKdYTXcR
-	 hYfxyvqAA9JEg==
-Message-ID: <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
-Date: Tue, 1 Dec 2026 18:52:08 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=o/tKRsdm
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1F5vQ62082445;
+	Tue, 1 Dec 2026 17:56:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=rn5X4j
+	unqhT96mGopn3xpWcELUkSFnBrrmHLJiWsWr4=; b=o/tKRsdm2SVULCxft7ICuA
+	xGBoNA6Y5tWdn3oFFb5Yz7TYLyc+iwHNMYVY5xFMHR+gY/HBx6/VW+Hf3jng0/g0
+	Q0HksHz76sEcAGZI8c5T+DLcwBkSR/V7Tzm54llyENFFqor6Sg0o6O5R8SAnxrlq
+	oSFJO3A9cTGpKqsXruNhIcWfUR7Ija+Aif9w/kdZ6XlVfH74WSLLSoEMl1G1MJ2J
+	hgCFWIfWcLVXKvoW99y4nd5/NUQiLFcpOK9DqaLjEXew1ESESUJvtu33khtSLppL
+	ySFxgOdB1HBV8uX5MhQ/h663awYwTWSYphUAZZE3fmDndYBUM91MdeOnqm2PEPiQ
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7mckdqcv-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 17:56:53 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1Hf8MI3003907;
+	Tue, 1 Dec 2026 17:56:53 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv026t-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 17:56:53 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B1Huq0119399226
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 1 Dec 2026 17:56:52 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B940E58069;
+	Tue,  1 Dec 2026 17:56:52 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 97C9258063;
+	Tue,  1 Dec 2026 17:56:52 +0000 (GMT)
+Received: from e (unknown [9.16.46.225])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTPS;
+	Tue,  1 Dec 2026 17:56:52 +0000 (GMT)
+From: Dave Marquardt <davemarq@linux.ibm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-scsi@vger.kernel.org
+Subject: Re: [PATCH v20 12/13] scsi: ibmvfc: register and use asynchronous
+ sub CRQ for events
+In-Reply-To: <sashiko-outbox-241983@kernel.org>
+References: <20261130-ibmvfc-fpin-support-v20-0-50beb6e4b62a@linux.ibm.com>
+	<20261130-ibmvfc-fpin-support-v20-12-50beb6e4b62a@linux.ibm.com>
+	<sashiko-outbox-241983@kernel.org>
+Date: Tue, 01 Dec 2026 11:56:52 -0600
+Message-ID: <87jyls995n.fsf@linux.ibm.com>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -51,164 +95,214 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct map
- 1G page support
-To: sashiko-reviews@lists.linux.dev, Yeoreum Yun <yeoreum.yun@arm.com>,
- Russell King <linux@armlinux.org.uk>, Huacai Chen <chenhuacai@kernel.org>,
- WANG Xuerui <kernel@xen0n.name>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Jonas Bonn <jonas@southpole.se>,
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
- Stafford Horne <shorne@gmail.com>
-Cc: linux-mm@kvack.org, kvm@vger.kernel.org,
- Sohil Mehta <sohil.mehta@intel.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
- <20261201-dummy_ptxp3-v4-12-9dec1da6a49a@arm.com>
- <sashiko-outbox-243896@kernel.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <sashiko-outbox-243896@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfXwLPsACwMJ8DG
+ Z22Z08tCyCQeXPFggFzVHm4DM/sJo8yDujFrfjAZbNsDPdSXOVMgStY/Uvr8Gwhr8yrufCyLoJc
+ EYbJg2WBEbZJwXD302bUtESsMKG1G4A=
+X-Authority-Analysis: v=2.4 cv=MtfHeGae c=1 sm=1 tr=0 ts=6b0f0a65 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=s1q6AjveH8Oajvicn8MA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3MCBTYWx0ZWRfX86JUAt3wjZrZ
+ +/g9VU45OXi/tie5RoeK9NO/m4BKplX0KhOE71VrvNeAWzMKrGfvr1ywn9ofog+dtZKhgIjyqAI
+ 4Q6zQkKJzrQeBnojC7XQykSS3Nkz+2OJjGEXGh6i6iCmTUvzdzFYNEoGrTb40pEHhzcXgG1Nj0i
+ 2nN47Tm2s9uCbaeQxZqkMrg48q4CUUgswBoVp28Y4M9QbHfxsDUkDxtk6FgFU8QyUOgD+SToJ77
+ x8IzXBN0MxIgMQFp9A3z/VcG2fjxlOccmGVEyuOD9hKV2rCJOvqdSOTjqtuJzpR0OwSsNEKr5mA
+ SjYxYScOsq+DtHRyGnHeiNSkzX+YXY2ewyMYB0clnRvbkloD2vbD6XI6DUAFxPv/m08ow/IEb0O
+ F6S8tcoNy+TM1zcITCT33fCUBMPBYDIol6cPmwzqFQzaVoEtQdlrH3+FB1rIuDGi2/rSApCRSPm
+ gz0GxSHzmNWBZF9idYA==
+X-Proofpoint-GUID: nC_IuUESCP6oc8XVh4TA-eZrqVQyy4EN
+X-Proofpoint-ORIG-GUID: nC_IuUESCP6oc8XVh4TA-eZrqVQyy4EN
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_03,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
+ clxscore=1015 priorityscore=1501 lowpriorityscore=0 suspectscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010070
 
-On 12/1/26 18:49, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] x86/mm: broken >1G fallback in populate_pud() with
->   direct_gbpages_enabled()
+sashiko-bot@kernel.org writes:
+
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] scsi: ibmvfc: NULL dereference on scsi->scrqs in
+>   ibmvfc_channel_setup()
+> - [Medium] scsi: ibmvfc: stale active_queues and do_enquiry on CRQ reset
+>   and re-enable
 > --
-> 
-> commit e848aa5278a55a110f7b37832d4d11e02e068633
-> Author: Dave Hansen <dave.hansen@linux.intel.com>
-> 
-> x86/mm: Introduce helper for checking direct map 1G page support
-> 
-> This commit introduces direct_gbpages_enabled() to check
-> CONFIG_X86_DIRECT_GBPAGES, X86_FEATURE_GBPAGES, and direct_gbpages, and
-> replaces existing direct_gbpages and feature checks with the new helper.
-> 
-> Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
-> Link: [2] https://lore.kernel.org/all/20260902-dummy_ptxp3-v3-15-5d8f5b17c25c@arm.com/
-> 
->> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
->> index b1d5c5a0ffb41..f27811e6e00bd 100644
->> --- a/arch/x86/mm/pat/set_memory.c
->> +++ b/arch/x86/mm/pat/set_memory.c
-> 
+>
+> commit 4e91118011515253d54521b6e51230ef63114d4c
+> Author: Dave Marquardt <davemarq@linux.ibm.com>
+>
+> scsi: ibmvfc: register and use asynchronous sub CRQ for events
+>
+> This commit wires the asynchronous sub-CRQ into the ibmvfc sub-CRQ
+> allocation, registration, channel setup, and teardown lifecycle alongside
+> the SCSI and NVMe channel queues.
+>
+>> diff --git a/drivers/scsi/ibmvscsi/ibmvfc-core.c b/drivers/scsi/ibmvscsi=
+/ibmvfc-core.c
+>> index 5e8b25673ff5d..4a67a1a472f22 100644
+>> --- a/drivers/scsi/ibmvscsi/ibmvfc-core.c
+>> +++ b/drivers/scsi/ibmvscsi/ibmvfc-core.c
 > [ ... ]
-> 
->> @@ -1737,7 +1737,7 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
->>  	/*
->>  	 * Map everything starting from the Gb boundary, possibly with 1G pages
->>  	 */
->> -	while (boot_cpu_has(X86_FEATURE_GBPAGES) && end - start >= PUD_SIZE) {
->> +	while (direct_gbpages_enabled() && end - start >= PUD_SIZE) {
->>  		set_pud(pud, pud_mkhuge(pfn_pud(cpa->pfn,
->>  				   canon_pgprot(pud_pgprot))));
->>  
-> 
+>> @@ -988,8 +989,20 @@ static int ibmvfc_reenable_crq_queue(struct ibmvfc_=
+host *vhost)
+>>  	spin_unlock(vhost->crq.q_lock);
+>>  	spin_unlock_irqrestore(&vhost->host->host_lock, flags);
+>>=20=20
+>> -	ibmvfc_reg_sub_crqs(vhost, &vhost->scsi_scrqs);
+>> -	ibmvfc_reg_sub_crqs(vhost, &vhost->nvme_scrqs);
+>> +	if (ibmvfc_reg_sub_crqs(vhost, &vhost->async_scrqs) ||
+>> +	    ibmvfc_reg_sub_crqs(vhost, &vhost->scsi_scrqs) ||
+>> +	    ibmvfc_reg_sub_crqs(vhost, &vhost->nvme_scrqs)) {
+>> +		ibmvfc_dereg_sub_crqs(vhost, &vhost->async_scrqs);
+>> +		ibmvfc_dereg_sub_crqs(vhost, &vhost->scsi_scrqs);
+>> +		ibmvfc_dereg_sub_crqs(vhost, &vhost->nvme_scrqs);
+>> +		spin_lock_irqsave(&vhost->host->host_lock, flags);
+>> +		vhost->do_enquiry =3D 0;
+>> +		vhost->mq_enabled =3D 0;
+>> +		vhost->async_scrqs.active_queues =3D 0;
+>> +		vhost->scsi_scrqs.active_queues =3D 0;
+>> +		vhost->nvme_scrqs.active_queues =3D 0;
+>> +		spin_unlock_irqrestore(&vhost->host->host_lock, flags);
+>> +	}
+>>=20=20
+>>  	return rc;
+>>  }
+>
+> [Severity: Medium]
+> Does ibmvfc_reenable_crq_queue() (and ibmvfc_reset_crq() below) leave
+> active_queues stale when ibmvfc_reg_sub_crqs() succeeds, and re-enable
+> vhost->do_enquiry even when vhost->mq_enabled is already 0?
+>
+> Both functions deregister all sub-CRQs and clear vhost->using_channels =
+=3D 0
+> under host_lock, but only zero active_queues if ibmvfc_reg_sub_crqs()
+> fails.  While vhost->using_channels is 0=E2=80=94or permanently after mig=
+ration to
+> a VIOS that does not advertise IBMVFC_CAN_SUPPORT_CHANNELS=E2=80=94caller=
+s that
+> test only active_queues (such as ibmvfc_nvme_active() and
+> ibmvfc_nvme_create_queue()) will see non-zero active_queues with stale
+> vios_cookie handles.
+>
+> In addition, both functions set vhost->do_enquiry =3D 1 unconditionally
+> before calling ibmvfc_reg_sub_crqs().  Because ibmvfc_reg_sub_crqs()
+> returns 0 immediately when vhost->mq_enabled is 0, a prior registration
+> failure that cleared vhost->mq_enabled =3D 0 causes the error block to be
+> skipped, leaving vhost->do_enquiry =3D 1 with no sub-CRQs allocated or
+> registered.
+>
+> Resetting active_queues alongside vhost->using_channels =3D 0 and setting
+> vhost->do_enquiry =3D vhost->mq_enabled under host_lock in both functions
+> would avoid both issues.
+
+Agreed on the first point. After a successful re-register, active_queues
+keeps its old value until the next channel setup, and
+ibmvfc_nvme_create_queue() tests only that field. v21 zeroes the async,
+SCS I and NVMe counts under host_lock next to using_channels =3D 0 in both
+ibmvfc_reenable_crq_queue() and i bmvfc_reset_crq(). The other readers
+are already guarded by using_channels, and queuecommand holds hos
+t_lock, so there's no race with the new zeroing.
+
+I'm not changing do_enquiry. With mq_enabled =3D=3D 0 the login doesn't
+advertise CAN_USE_CHANNELS, so the VIOS doesn't return SUPPORT_CHANNELS,
+and ibmvfc_npiv_login_done() takes the non-channel branch and clears
+do_enquiry itself. Probe leaves the same state when the mq module
+parameter is 0. Gating it on mq_enabled would behave the same.
+
+> [ ... ]
+>
+>> @@ -5925,12 +5954,19 @@ static void ibmvfc_channel_setup_done(struct ibm=
+vfc_event *evt)
+>>  		ibmvfc_dbg(vhost, "Channel Setup succeeded\n");
+>>  		flags =3D be32_to_cpu(setup->flags);
+>>  		vhost->do_enquiry =3D 0;
+>> -		scsi->active_queues =3D be32_to_cpu(setup->num_scsi_subq_channels);
+>> -		nvme->active_queues =3D be32_to_cpu(setup->num_nvme_subq_channels);
+>> +		scsi->active_queues =3D min(be32_to_cpu(setup->num_scsi_subq_channels=
+),
+>> +					  scsi->max_queues);
+>> +		nvme->active_queues =3D nvme->scrqs ?
+>> +			min(be32_to_cpu(setup->num_nvme_subq_channels),
+>> +			    nvme->max_queues) : 0;
+>> +		async->active_queues =3D (async->scrqs && setup->async_sub_crq_handle=
+) ? 1 : 0;
+>>=20=20
+>>  		if (flags & IBMVFC_CHANNELS_CANCELED) {
+>>  			ibmvfc_dbg(vhost, "Channels Canceled\n");
+>>  			vhost->using_channels =3D 0;
+>> +			scsi->active_queues =3D 0;
+>> +			nvme->active_queues =3D 0;
+>> +			async->active_queues =3D 0;
+>>  			break;
+>>  		}
+>>=20=20
+>> @@ -5942,6 +5978,8 @@ static void ibmvfc_channel_setup_done(struct ibmvf=
+c_event *evt)
+>>  		for (i =3D 0; i < nvme->active_queues; i++)
+>>  			nvme->scrqs[i].vios_cookie =3D
+>>  				be64_to_cpu(setup->channel_handles[scsi->active_queues + i]);
+>> +		for (i =3D 0; i < async->active_queues; i++)
+>> +			async->scrqs[i].vios_cookie =3D be64_to_cpu(setup->async_sub_crq_han=
+dle);
+>>=20=20
+>>  		ibmvfc_dbg(vhost, "Using %u SCSI channels\n",
+>>  			   scsi->active_queues);
+>> @@ -5976,10 +6014,11 @@ static void ibmvfc_channel_setup(struct ibmvfc_h=
+ost *vhost)
+>>  	struct ibmvfc_event *evt =3D ibmvfc_get_reserved_event(&vhost->crq);
+>>  	struct ibmvfc_channels *scsi =3D &vhost->scsi_scrqs;
+>>  	struct ibmvfc_channels *nvme =3D &vhost->nvme_scrqs;
+>> +	struct ibmvfc_channels *async =3D &vhost->async_scrqs;
+>>  	unsigned int scsi_channels =3D
+>>  		min(scsi->desired_queues, vhost->max_vios_scsi_channels);
+>> -	unsigned int nvme_channels =3D
+>> -		min(nvme->desired_queues, vhost->max_vios_nvme_channels);
+>> +	unsigned int nvme_channels =3D nvme->scrqs ?
+>> +		min(nvme->desired_queues, vhost->max_vios_nvme_channels) : 0;
+>>  	int level =3D IBMVFC_DEFAULT_LOG_LEVEL;
+>>  	int i;
+>>=20=20
+>> @@ -6003,6 +6042,9 @@ static void ibmvfc_channel_setup(struct ibmvfc_hos=
+t *vhost)
+>>  				cpu_to_be64(nvme->scrqs[i].cookie);
+>>  	}
+>>=20=20
+>> +	if (async->scrqs)
+>> +		setup_buf->async_sub_crq_handle =3D cpu_to_be64(async->scrqs[0].cooki=
+e);
+>
 > [Severity: High]
-> Can this corrupt page tables in populate_pud() when direct_gbpages is 0
-> (for example with nogbpages or debug_pagealloc=on) and a mapping spans
-> more than PUD_SIZE past a 1G boundary, such as when
-> kernel_map_pages_in_pgd() populates efi_mm.pgd?
-> 
-> When direct_gbpages_enabled() returns false, the 1G loop is skipped while
-> end - start >= PUD_SIZE.  The trailing leftover block then resolves only a
-> single pud_t entry and passes the entire remaining range to
-> populate_pmd():
-> 
-> arch/x86/mm/pat/set_memory.c:populate_pud() {
-> 	...
-> 	/* Map trailing leftover */
-> 	if (start < end) {
-> 		long tmp;
-> 
-> 		pud = pud_offset(p4d, start);
-> 		if (pud_none(*pud))
-> 			if (alloc_pmd_page(pud))
-> 				return -1;
-> 
-> 		tmp = populate_pmd(cpa, start, end, cpa->numpages - cur_pages,
-> 				   pud, pgprot);
-> 	...
-> }
-> 
-> Because populate_pmd() never advances pud across PUD_SIZE boundaries,
-> pmd_offset(pud, start) wraps pmd_index(start) modulo PTRS_PER_PMD within
-> the first PUD's PMD page, overwriting earlier PMD entries and leaving
-> subsequent PUD entries unmapped.  If the wrapped range also has a sub-2M
-> tail, pmd_none(*pmd) sees the 2M leaf PMD installed earlier in that same
-> PMD table and populate_pte() writes 4K PTEs directly into the mapped
-> physical data page.
-> 
+> Can ibmvfc_channel_setup() and ibmvfc_channel_setup_done() dereference a
+> NULL scsi->scrqs pointer when mq_enabled is 0?
+>
+> In ibmvfc_probe(), scsi->desired_queues and scsi->max_queues are
+> initialized to at least 1 and vhost->do_enquiry is set to 1 even when
+> mq_enabled is 0, while ibmvfc_init_sub_crqs() returns early without
+> allocating scsi->scrqs.  When ibmvfc_channel_setup() and
+> ibmvfc_channel_setup_done() run, nvme->scrqs and async->scrqs are checked
+> for NULL, but scsi_channels and scsi->active_queues are computed without
+> checking scsi->scrqs, leading to a NULL pointer dereference on
+> scsi->scrqs[i].cookie and scsi->scrqs[i].vios_cookie.
 
-@Dave is that safe our do we need some changes?
+ibmvfc_channel_setup() is only reached from
+ibmvfc_channel_enquiry_done(), which is only started from
+ibmvfc_npiv_login_done() when the login response has
+IBMVFC_CAN_SUPPORT_CHANNELS. The VIOS sets that only if the client
+advertised IBMVFC_CAN_USE_CHANNELS, and ibmvfc_set_login_info() does
+that only when mq_enabled (or using_channels) is set. Every path that
+leaves scsi->scrqs NULL also clears mq_enabled, so with mq_enabled =3D=3D 0
+the login doesn't request channels and ibmvfc_npiv_login_done() takes
+the n on-channel branch, which clears do_enquiry. That is why the NVMe
+and async sets need the NULL checks (they can be absent while channels
+are granted) and the SCSI set doesn't. The unguarded scsi->scrqs[i]
+loops are unchanged from the base.
 
--- 
-Cheers,
-
-David
+-Dave
