@@ -1,98 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796145580;
-	b=Q6KiFXEsRrFVF/84Lnefs17HKgD8zZQ+NC9gFs1X9b39lbH9FGRWHpqRiPkpcZOKvJo3
-	 odHQXo1or2fUeKLKGq9xHCgH6rza5TwTY4zrd1/hJ2Bj6YqhwLqA5pjxRMRr5RXjP+Du9
-	 S3NDUHWhxjpCXJ5momXcGU2b+LVu2PSVHSOCNMVvNQxr5CNF9/flOW5hXTDIfkxNnr3dD
-	 9flhPY9FA6AZPjJ4+mrYMY59JRHtmG16wZdSYFCOl38fqL6py8EeUAbimCkB2GJ0yYAk0
-	 pBTNNyvFuuOiSEmSXu0gCqxFoXq5yBZQBzvLTHNRQdY7gb29wk5eXk5hlLQm1XRCusw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145580;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=xadZJmU8shr1zcbi5GSJRtiBjWhgLitKctyCZCjexhQ=;
-	b=nuoEK/oiyVVIgrUXhGX0tA5kcmectFtT+GkYW0oL3/2SHezCHbgCjts93OU5w+NO3hyb
-	 5PJbGNNCa28lHjsP9q28K8xSmRpqjNpMI8HcmzUR/rYPx+5/qg+/mTw/lh6XL4sVpzA4T
-	 ySlLqGy3+RRqBOlths5W92XzgZDlkA0dcwoC+t0YSQc815jLapCEwLYPsL0i4/kacnP2e
-	 +yNa8L6tR/5vRRcb6ni/jAJ/V6dzEFzwvdeM17CFwjTXoDA9BtHzrfo/2UpdIR2xWy76i
-	 SreDC8hV5jwJvOXcIhkjpRImpxT3SYdCT/Z/PyCA5aA1/9QRsLInIW1dB69s22xUQrQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sentinelone.com;
-	spf=pass smtp.mailfrom=sentinelone.com;
-	dkim=pass header.d=sentinelone.com header.i=@sentinelone.com header.a=rsa-sha256 header.s=google header.b=UKXqt37O;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796147509;
+	b=CNoACgAP/3yLnTfrPhR8F1S6ko2hJ8p14WsNvUjmJ+2/R8LqE8oJesngudE+Y3VpEXxl
+	 l5fygasIbnM1tMK1AaUXELJ0Rw0hsvCLyW2SmuN/0cBqHSDA6UrIwrkR+2K4I8SV02H5x
+	 +BP/cub6NGSpE8oYk8GsxA7Gx0Rc1bRcPS5UVqlVNMNjaQ+XtNT44sta2T9qPoG8gMXvV
+	 76/dAChBsUVNVWhgwZTlc2qqVtpdnyM8qaFUUbEjf8VOH0dLQ9GxqMMV8LHUiBqZvnosm
+	 X4ZyOpWtP4GdS4yj3yoritXOcByw3eClLL6Jy1TRwv7issAMjvu3So34aGVgAWe5o6A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147509;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Dw1mRUqJgU8jNFnBYVP5+9uHzditVuASncyt4KCbCYE=;
+	b=1y5jSWNCkQL93NP8dnCON4WagcblQ0nlyDO2OBiIaxYRhgA47NON36KoIBuJJYtC5H62
+	 1s/ygEMbpqiuxo/OvCQKKQYHdAl+0/Vz4YtG5uTfPjRyoMTGg2c90MhdglU2xH3iTVvpl
+	 fIuY4opUEF5EdlZi7tagLcoKm+hno9S38LGQ3D6p6KvoCdBXvHGQiXdaS5dbjMJUJl6u4
+	 8ia+bxl0nJ6fW2zqrYD3aMM6MuCW8oZO4hVx6md3JO0vd0opmggIlQKLQPMqxPf9W223o
+	 eDq3FPqOzVKWS6d+jmzA3vCM5i7vvPTjwHy2ukdimxI9u9kt3rh9bhaXHFC7iiNdjOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBR+oly+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E5C606A33B
-	for <sashiko-reviews@lists.linux.dev>; Tue,  1 Dec 2026 17:19:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1E5C606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sentinelone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sentinelone.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D345C606A31A;
+	Tue,  1 Dec 2026 17:51:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sentinelone.com header.i=@sentinelone.com header.a=rsa-sha256 header.s=google header.b=UKXqt37O
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cdec7d572bdso357447a12.0
-        for <sashiko-reviews@lists.linux.dev>; Tue, 01 Dec 2026 09:19:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796145579; cv=none;
-        d=google.com; s=arc-20260327;
-        b=je6pn/iLYYFH1uXWtkCA/TcL6VX9mvxWvJ8xRbPBes+GeSVVArRnj8xaNw8muIh8Kb
-         VsQZbFMBoGzgeNHapew8G27kA+uwpKMYVvG3rap0ZzThgwkh9bJdCmdj9J6H7ENprsGQ
-         ZSkrSgzcz1S8/uazmkt5yDmRGtNiODdHlmAV4NKjJnW0DzVKx2f9Q1JmEkjEZP4U8w/T
-         JOAl/lecyYtxB24BHtp+Q5iB2XlwuqyvfyK9ExuOW/ZyJHox39vWxP+SiOGnXMtr/av4
-         2hCPssMpDJdVnXxeiony1YiYECywxMGU833jaDuXKwbX6GqHhblnwvsDU4k4IyYkXGPY
-         Cz5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=xadZJmU8shr1zcbi5GSJRtiBjWhgLitKctyCZCjexhQ=;
-        fh=BL7lPV8yXaGWDkMNwiI+SLZRqh4KLFVwwed/PLfyrZs=;
-        b=l4nr7COrkieNXrTJWzmQWDqClq0sxV0s1RlAhNacgMI2SDM39ftX6sXUISPqVGRh6i
-         nwHC8TdhWPlx6Be3iS4aYEC1K5SfcT1ucnrQyeeyKYVseT2b5z9d61KnsLS2S/h0txhN
-         5pXKkdiPZi9kbD188xTITUmX7TM8vlgb4nyozdwRPfC0RzSiRv1lfLCZjT5FCh6ESM0l
-         L7LuIBkSnv1euKOjec9bJjLuQF8Zq3qqoAMqWknyn5P9Sj+0ReNkxs3B/buAhiX1gUm0
-         y0PGBWeLRkHSK56C2Ww7Ug5Vh+gbGu2AyUWilkQSSk6deHMjqoOlD3zJR/NshRf8Fd7S
-         DFqg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sentinelone.com; s=google; t=1796145579; x=1796750379; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xadZJmU8shr1zcbi5GSJRtiBjWhgLitKctyCZCjexhQ=;
-        b=UKXqt37Oi9KdMqHwd4I6JEUrNKb5Jb8iCu0StNZDwvr1+beYb88IpAF/Ud1V0DvWIo
-         vqou3aMwDgU1VDyFJJ7idHu09XYu8NHL9vKYlHJ8rnTfcnJy8pCzf4jDUVkDwlatsOEI
-         zndXftEWVfZDBhZd0D7t/03uZ+kXYI3x47gTgfP+hy61OKsg5pQtPBxblB+O+HBxet7p
-         sOP0/62zUgoQXyAa+ZgS+knB03VgOm6ggAcydWFvjCbm9OMdDP/CfjI+GStn3DqjvFf3
-         SA1HaGU8brZPfjz8oo0wiRQ1aqE6w6Imp79S+Xv9Z6+MFewEeiybhT5L0zmQUTqbN9W4
-         Ys/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796145579; x=1796750379;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=xadZJmU8shr1zcbi5GSJRtiBjWhgLitKctyCZCjexhQ=;
-        b=klHM56vFZGfOLHZysE8GZi3QikLIshws5IfrMede+jI6s6ks5ExPpY6FrIvQAg5ux9
-         X6ObiSlUMhKw08sxT80T2ZT1eIAKM+lm4XXZsHWh5jozHRfbD1jsS15aL9cSvsq6PC9p
-         ROdeM0KqnACgM0piq5Vk029aJLYW1E01oVNblaqLX98vlQqKo3vZ/9JbHqtHlilLFOgL
-         H7KW3HMC2S4v27Pp8d+odwEfpVRWO+BwAYuKPuc6mtffiLVyAAwst9ct0yKiRVqDxepI
-         VC8AUahGr/nX1cz/ElhxIaLUDrFsp4nYDTRfMk8C7mK/vBX60RLKVVI/y4khx+qZubA6
-         VLFA==
-X-Gm-Message-State: APuU4Z8b+eMJNRPr1Y/BWVy0Iktl6t1uZZoCPBBGzEahNIHT4JQHn04i
-	2GUYknbmOzWXk9C0TwhTdDTSHGlCP/e3FpK0zXabDgk7vIl951isDIfbw/rIwD+MHbzv5juVKpo
-	3Jahc3KsAM1FEjYyQ1a93s/r6ptwREpfq3l8neLRRKADtz/H3r18sFJ4=
-X-Gm-Gg: AZFdTZdHi1iE9oWN7iAmlqvNPWomlQfJH8GAK0BAnzkp8C9HQl69mwEa0eBV2K7daRz
-	YPi1c6U4dO1BBOgLREPUqdENIHHNxnlDrhh2IgFFyPu+4fRKkORJ6gI4/NDv+v28dV2qha3yGaf
-	MVL4MP702y/YT3rAJ51M+fakxC5T8T8AJsDPEmdb9oUa1tpYrr1vcxccKBxBvmpWKKUcCaV5pQh
-	348Wj/LupPZ5DkEsg4GcF8dno48KTjJuJ/ypMNPTWLeLLzCH7upzowAuU48njjcofvz6r/ZLozi
-	16SLfhEO/0DoMIFazIRzztC1Yt5Epk4BbugCXSJS6fK6rriJkj5tqlqm7vvZN/2AVLYrQsPpu6C
-	PzM8NfQp13wc0jkw+LURutCOZsHu4uxNfzGQ=
-X-Received: by 2002:a17:90b:2ecb:b0:3b0:9a3e:bf8b with SMTP id
- 98e67ed59e1d1-3b41c98a1f8mr59450990a91.6.1796145578984; Tue, 01 Dec 2026
- 09:19:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBR+oly+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F41D1F000C1;
+	Tue,  1 Dec 2026 17:51:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796147509;
+	bh=Dw1mRUqJgU8jNFnBYVP5+9uHzditVuASncyt4KCbCYE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=JBR+oly+cDCirvCJnP5/rZThXortL6peZSfO2USuZbwrADUWkkbGaXrWIPHdQe+3J
+	 bgkC2fIu4sdLOQI0+VRM7MRgF4pFd6shRKkjGsgMX1m0p8xSII8sEyKJrshZp3lDlK
+	 i1BslhRjQZYpaiyC1OiaxpRMBRGBo0U5jD1MNqdaMhHeX+8R/wrR93DWdgzSXsx6dV
+	 ZRiSMZfZq+2bc5+GGRO/ckagREnZXNlNGHF8hdFZt04ilP5Kotpe2BzQ065GIcRe/+
+	 sYwktxmAR5mmeF/ERRG5QX66UnuKQPGLdnoUAyfP05A6BfJOYYSmnIxle9ihNmhKrm
+	 JlC9nx80Vfttw==
+Message-ID: <fb2de06f-67d5-44c3-8a6c-c9af571765c3@kernel.org>
+Date: Tue, 1 Dec 2026 18:51:33 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -102,31 +51,103 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-bpf-preempt-v2-r2-v5-0-a6bb30daae35@sentinelone.com>
- <20261201-bpf-preempt-v2-r2-v5-3-a6bb30daae35@sentinelone.com> <sashiko-outbox-243640@kernel.org>
-In-Reply-To: <sashiko-outbox-243640@kernel.org>
-From: Mike Bazov <mikeba@sentinelone.com>
-Date: Tue, 1 Dec 2026 19:19:40 +0200
-X-Gm-Features: Aa3M54rQafCWps7WV7_dZaOCrH9LJ6kZewxw03mjzFpE9dKCkAeQwdZLlj0bmnU
-Message-ID: <CAPnbwjo6i7UTtUW1txAT=4ZVcUvOfP-kO0bYgHY7Vp5SEDWTkQ@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v5 3/5] bpf: Check program recursion per task via bpf_ctx
-To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 01/20] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+To: sashiko-reviews@lists.linux.dev, Yeoreum Yun <yeoreum.yun@arm.com>,
+ Russell King <linux@armlinux.org.uk>, Huacai Chen <chenhuacai@kernel.org>,
+ WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>
+Cc: linux-mm@kvack.org, kvm@vger.kernel.org,
+ Muhammad Usama Anjum <usama.anjum@arm.com>
+References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+ <20261201-dummy_ptxp3-v4-1-9dec1da6a49a@arm.com>
+ <sashiko-outbox-243885@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <sashiko-outbox-243885@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> Can a tail-called struct_ops program run on its per-CPU private stack
-> without preemption disabled or recursion tracking, allowing two runs on
-> the same CPU to overwrite prog->aux->priv_stack_ptr?
+On 12/1/26 18:49, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] mm/pgtable: malformed Fixes trailer and invalid SHA in commit
+>   message
 
-This is the case in bpf-next, and wasn't introduced by this series.
+Yes, that needs a fixup.
 
-A struct_ops prog that tail-calls gets no private stack
-(check_max_stack_depth() sets NO_PRIV_STACK for the whole prog when
-any subprog has a tail call), so bpf_prog_check_recur() is false for
-it and it runs through __bpf_prog_enter(), which has no recursion
-check: no prog->active in bpf-next, no per-task check with the series.
-A tail call jumps into the target's body without going through a
-trampoline, so the target's own check never covered this case either.
-The mark only disables preemption in bpf_prog_enter_run_ctx(), which
-this prog's runner doesn't call, so the path is unchanged by the
-series.
+> - [Low] mm/pgtable: commit subject names pgd instead of pmd in
+>   offset_lockless list
+
+That as well, I fixed that up on the patches I picked earlier.
+
+-- 
+Cheers,
+
+David
