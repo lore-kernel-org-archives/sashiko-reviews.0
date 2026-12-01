@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796114062;
-	b=QyyEmuwasL8uCLdeGbC4LWxrZUvv19ETeThPc2d8214K6axTcQuUYTYEN/gi8B/fbNZK
-	 XzMvBzQ4dLYbyaHAttRu/OzgzC7ZlGP3T8BXwSRgIzxFQUJEB+cwN8T1Tpax1Sq54Py06
-	 owYs0ovn0aVYn7eknpjU7Az6/LdrvVUt38MpbOpZnDkxse5aPOQvgxFm7hoMl2glSUA+r
-	 W18B6TE9gOJXLHWsPUQ/FdVI8yPoskqNwv3WPDP6tVWZqzPY1KSV12jj2Rx0t9I1VQ6OL
-	 s37Lk0HzZTbPMB5/gPpHCqnSkoG2GZDal0+VWToBIcQZfI2g1b9/yQhXdDp1JM7HZ/Q==
+	t=1796114574;
+	b=wCVwCoS+H41rEHyif1KHaEMqyb3iDNQFx7AOiYf8Nps9HbkU9RwmzN1r+oHb+qTOKYd9
+	 JOr7Asl4QjQEYcoJm31mKP3LZ1akFSNFY3QqVqhRfZWC/0RAZy0SzAgRhQO414kkbEawY
+	 +IsaeK3rli3mL/Na/RHhttjDq/uI9mp611o/4z6GcHDbGS9CIbQ4nNn745rXRMpUP05B8
+	 AR9ruzfzpu9SOnyaqqGyXufQf4soApWteBhyIc3UKDX/Pp80770+nZPxF1PWWHUUbX0qm
+	 ZI7WlERqLxZGaqwckROnrF5CZXPDHo5MoKWm4udl1KymCpeBU3MX3t0an6iVpNcxL5Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114062;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eIZ6OM6yhuJHKBKyukT6JuVBjjmd1Yw27ykUOh6cOug=;
-	b=0XWQaekWpz3wKgYzGcYyBKtnqNAv/wbBuNmbC/TBuiql86/7x4o59fe1X+pa9IRvc3cG
-	 kqKqRw92WuizmtEqJNzpRf29MOdZ7L0nGHh1oLduAMar6lOVMNQ6G2XlNQNAJBsMKrsM1
-	 Cjsc2GmZ6UZcMb374ZTjpBBiUnuawSVa7C1v7X+/xm9HFxthqsk8B62PiM5CStPumMHh7
-	 ZjCjxljpH81MKZ2U5vvB5NgJe4NqPED7uOQNoIn5RP5Rge7nc/fQfsc4bUXPHCevUBAFn
-	 NlwRVEXDsmrMbpTyBG51/Swi0saZhaR5N39u6l29WBDR3Y1dsHplbm6gokgCyJLNMwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114574;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=BIMjvjnpMQwB54GydYm2zhzl6iwLdqxsuko1tU2qNMo=;
+	b=T/h0C4V2ihF+CxA7+3qh9rOz/y66P8mmHfzBRXikt4Kzg8EGxL21miHmYLUjLbvpxwBy
+	 19zZ/M5Wdrs6vMk532TBZmju6qMR2YqTDBh3/9DL0vMiivpDOtyJgxI8cFKkC2DJVCe69
+	 nRBC7ItqUfBBvism9OWw4Fb2Q+rql5utQJkHl+39yScI8eMRsCwFTxsV8Cn1Q79atcPFy
+	 vd5J4mI8LyZDs6+kYnGrrc5ScJfa3O6tVxFtNULqVMwPWtwE39QKZmKX3i21D7eH75Sqz
+	 FN3V7kSbLjCzCKGwRoI0J5ukwzKQZTXhQVXGq5WuMP2A7xXfL4doUduPnSqMHxpMf/A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DVAmrGD6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.50
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012050.outbound.protection.outlook.com [52.101.43.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=poVxDkfa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9CC9606A331
-	for <sashiko-reviews@lists.linux.dev>; Tue,  1 Dec 2026 08:34:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9CC9606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F5E606A320
+	for <sashiko-reviews@lists.linux.dev>; Tue,  1 Dec 2026 08:42:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76F5E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DVAmrGD6
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=E9n12b4Y7Mg8ZCT08xQzgebW1WGzn3hooU2kgOMSBpMg856PAMg0CDUCpLYIkYTMdVBMbSgM8qKCN/a/VVsBhaRaBolvh+PwmGMZuCNSrc5Dxspyzzh/Q1bqPIQVteuUxtJXYvge4p0XXjWzq+OFaliUDJG0qP7EBkh8ry5mebSGyHRgWwWiXVsvChJHB95JF10CoLoXThlDC030dXkK2uR97FgU9DQlo0uwX9KfoBmSdwYbVdRzzwazqU0SySXHrUtC8SAskQUi7/Y4EcvcDD18pdSc+vIRqOMaoE+EEGZJ6lRvKNMpk7S5u2ayvIDYYhGkNPrQ149IpiDcNET6kA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eIZ6OM6yhuJHKBKyukT6JuVBjjmd1Yw27ykUOh6cOug=;
- b=qPxdkpbJdurCxjmCAJP4kodHMXrNt/0JadkNXsA2B8Nzh/mVY3ohYKh0yEQrdU5c42J9D/JMw0ygZgKqoM6rAJUjWw4pf7K+HXhcefXYBqMuXYDuCSXTfWYGHee84JTnBZE4r5ELpRqi23JDOk3e3HSWZLsbpdfZOKzg2BK/nw4enY2V2n8PLIB7is8zUpmgWdSGsFitX42uHQetj+QyMCPsm5jb9ty+6lVava6plIP/6A4p+rlkaD3CUgii7o8cHsckKKgaVLB3LR87+RcWPIV5WqEVDp+rnTum2Ikq42bRLemSYYiUNKPKBztyi+ltCLrYUMBh+lFpz5T/7iZQxg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eIZ6OM6yhuJHKBKyukT6JuVBjjmd1Yw27ykUOh6cOug=;
- b=DVAmrGD6LdZqrAyj/5aVyNVhO3HXqJTQpZ/kEpRi3sZX7Boh2rfibHIEtJrIhfYlrScomWwYAw2YZmyZeUZoIsIF4nfisXWHxvJbWrF9PH4LSxbN3Hk/52wwSGxHfTLnF2BIUUy1dnSyxH3XCEMj4GGAf7Jxil0o/03VFCMtoy55zdXTWRHYHTJRH0V72MzP944XiIyRJQQV+c0QHh1QfK911Lhj1kfTnR+jociTDP1XknjWyzW+VrWIRbLoOnqSEqfh+SK58D9nMGZ4OYoAM+g0Fiueyk0T3JDIDyP8EMKs7exm0p/A/mcT/m3ygOkiPpU91QDI07Z3ty+sfIKkGw==
-Received: from CH2PR07CA0065.namprd07.prod.outlook.com (2603:10b6:610:5b::39)
- by CH2PR12MB4261.namprd12.prod.outlook.com (2603:10b6:610:a9::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 08:34:18 +0000
-Received: from MN1PEPF000793FC.namprd05.prod.outlook.com
- (2603:10b6:610:5b:cafe::1b) by CH2PR07CA0065.outlook.office365.com
- (2603:10b6:610:5b::39) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Tue, 1
- Dec 2026 08:34:17 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- MN1PEPF000793FC.mail.protection.outlook.com (10.167.249.199) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 08:34:17 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 00:33:52 -0800
-Received: from [10.221.197.139] (10.126.230.37) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 00:33:50 -0800
-Message-ID: <41ca8af1-1050-4141-b67c-1ee85da4d900@nvidia.com>
-Date: Tue, 1 Dec 2026 10:33:43 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=poVxDkfa
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c521de65d01so199854366b.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 01 Dec 2026 00:42:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796114573; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KDKwsE/Su8GUJlA9wmIiYtCkvfS3Nz74qIKKhyFp30OYht+qtx5pGx22sC1Zy7vBHp
+         9aCwQBlbDWjxodOTtfYRip4xpdpmv4eOIaTXrdbZGKkH06jy/qMj0El21iFcycnkIO7M
+         wPqUapEIOHB1H+JA1vY5CHBWfdT/sCGIVgNF9fHXJFZ1zcZ3pcwaPO7RBRtlRQVfSfGi
+         dly7I5MqXD6qMi1dFANqyy0AybA+5WNYkuP0YUZQFEZq4UUzz19mmCldDB/CgtbY1SvF
+         iQ/R9HKNZD0fkJCxPzQ8Wv8TRwS0fdpKDNvXBHCOKcqL82/dgRW7tbY+uXvzvA6JgqGY
+         qMOw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=BIMjvjnpMQwB54GydYm2zhzl6iwLdqxsuko1tU2qNMo=;
+        fh=j7qE0RlvzNR5Qm6xA4ehUDBqPqcz09gsE3Wa6zaxdUU=;
+        b=Z79oO2fCvmopYbxt5z6wCK5rKgWs6HPPkmmF7QheT+6kbLGvU5ZSpvhCaSNpzsuUL/
+         QAM6WdY0UhUaHCFTlM0bI7F6fg6+i8FOTbWYtX+Z6U1CQcGLV53mWp67LRkj6OFgzcKp
+         KqVLJ12/2gp7GygqjItCeem6wWi6prnlZyNTzRmwbJcvlQH2ertVogPHq1I/PysNNbyE
+         PE2pBVSWRaXWrLyUfCFuY9MF5r8enIIVORSWf3LNiE18V0DIoRIJZvkNv26zWNobBWhj
+         xoDg753VI/sjd2v1ju8533rkO8lsyUGduWnb3ABDUMW3/KaaQlKYV5PPTf/lqW5tp0+9
+         FAyA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1796114573; x=1796719373; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BIMjvjnpMQwB54GydYm2zhzl6iwLdqxsuko1tU2qNMo=;
+        b=poVxDkfaLmWzTI1peWcDTIrWdoMwL8GtwIlTFVBNbSJIgcPrd03/F1jbCfGinUhQqM
+         9AjiciZS2EDI4jjSxQ//EpXLetA2t2Tid8xFaeSWiIDFWiAbQUmXR+/FZFYyjySH6aN8
+         /hMVVpvjGjM8UpOwP/Etjk7JZRSCmzu30fWpGmkdKixitHb4EWGqIqQE1HJrn+Olr2Dy
+         1IGzETyTnVeqaR3nm+qW0xKc8m/oF9l5UdwJV7jJA4ZHh6sPrzWmK2DBKEQAh/OTLtjb
+         g3Sj/mdYxalccTLee8isx6mK4pd8dyo8S8XIPq5b0IqJYtx0SwF5vIXMDDbiOWFzZ9X5
+         IbMQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796114573; x=1796719373;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BIMjvjnpMQwB54GydYm2zhzl6iwLdqxsuko1tU2qNMo=;
+        b=uDJa/OPXJAsTHBEk1e8Q3o8+kPcg9m8wwlh+YCXKIA6ICcva4y8eUMTtq19owbjULb
+         vGtPc0vMjC3byTFHl6MecfkNpC9iLM+ElVcg6NV4C/uAmfiAfoggfNfrepDJW+hUMXUb
+         rwQsbFK285sbcPgBRK0AdeJsL2dQI8P37OvhEVSGQ/0qx0gdla+bydlbWx/TQrwXH8ao
+         X2znhgwWwgSlW99mVuAJCTZjt82sCzFYJLgp7Peotin5V7tMG5fYw7wj8pi4h03vwCyi
+         DOYnTS02MPrzbA2uMjWuRJ0Lw49fKBkdmUIfCA76UAeHlYSJ1EPmL/ZrSHjncTdQTMUc
+         kOFA==
+X-Gm-Message-State: APuU4Z9x1/swXbiz4/KZcEQH+pWv1BF4Yie8aNJdDqlVvPBM67vepEVQ
+	Uil8G9X7ucAJciJ93gM9G78/cgB/P8HGoh4qKIhYh+9Y8ub6EMFDn1aRVCBF9c+z2JtgxRcw32j
+	mMJqbAHFp1XY+N6J3o7YvAURgyAN7xka33bkQCZJCMshKzqUWyaXaquA=
+X-Gm-Gg: AZFdTZcQVpz5dRf6fWOjqD0pmWGaviKX6wO+x4d/SjqAlG4oyyd/EvEQBDoy8sd0rOk
+	6revqjOcjrJ4fG7CrIQg6H0P4ECzCKUM4paMUNJ/e6h/I4jj5pPjIsCV42pnyFB4DregXGyIH8l
+	ZMcd54osk9A2J3gHT7OkbeDYFCxPOEFwJGUWpAZcaTqI19+jVcT3Shi2pS8gUdPfRSAa1PLA6sQ
+	9oA5Z+T1C4jq9nPQti2bf76lQatoB/Q73CZy5t6mmrNepHtjykl8vbLW3TK4eOZmJMshly45AyL
+	m3CbUjMPd7gn3+ES0jqRi9BzSUuI870hX+bLSxjZn+RMNXIjHp640gJghLGhN19YoMxEqsvVPjv
+	sO8FQCS+S678A4RTM/QINSmQdgONiJf6vfySzYyzcESa9vnDGPJyDmLRGEI34S4sTsYGOlzJPwg
+	ZTbsrG289S7Laq4Uk=
+X-Received: by 2002:a17:906:579a:b0:c4d:5820:325e with SMTP id
+ a640c23a62f3a-c513a5ecfc2mr2262173966b.13.1796114572833; Tue, 01 Dec 2026
+ 00:42:52 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,95 +104,132 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH V3 rdma-next 04/21] net/mlx5: Catch too low max number of
- EQs
-To: <sashiko-reviews@lists.linux.dev>
-CC: <linux-rdma@vger.kernel.org>
-References: <20261129174146.34295-1-yishaih@nvidia.com>
- <20261129174146.34295-5-yishaih@nvidia.com>
- <sashiko-outbox-241712@kernel.org>
-Content-Language: en-US
-From: Yishai Hadas <yishaih@nvidia.com>
-In-Reply-To: <sashiko-outbox-241712@kernel.org>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MN1PEPF000793FC:EE_|CH2PR12MB4261:EE_
-X-MS-Office365-Filtering-Correlation-Id: 17ad6c66-5b92-4572-b15c-08df4f85e38d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|1800799024|36860700016|376014|261028144727099003|261026140227099003|261102123227099003|261022105027099003|261021121427099003|4143699003|11063799006|56012099006|10067099003|261009223027099003|22082099003|18002099003|6133799003|13003099007;
-X-Microsoft-Antispam-Message-Info:
-	dGq158H9m1sdNoepP9A6aB8z7FrVLYMgPxq7KJojhD1w1ja/pa3OiySdhFItU0rFFe52I3yfZ0N7VifEFylKMGeVP2R+wuknLhxYvuPaNJxVmzzhtszzFlGsKczLbPucaGjPWsX5Y78AxGafMNQRR/2SAu/djHutr13rcw5TZHra16AY9OelT9VxgztBmSbQT7Gs94Rmwf873qSuPd3To9i1J/xtXaWDWaHrHxEPoKj48CNCjiv0tFWhdRCW4hgSRhBq916hothANqlibtA2H951mDVsdcerqC+VeWGIWabhXb2ydZINuQqFWV8z0XV8sYKHJJXA4KupBIbHUWWx6rhm0ttTyq6ubrTC0VdBei6412Rm+h2fnMyBW3zShKr9pzv63jZ2Ukefir+k+8Ix/EeJQS8grRgLQodLQig4pdnE5PGkgwcPWA9UOjBhlAsvqVi6nSioHAuxXkiI2scXCXQvL3bqPp78JCNgEzw7I2l8jrwtcc/mDpV6bE+kkTcy9IUBaYPiZ0922AvZ8FvPmI2+k1t7Fk5tU7SmP7e54mOy1kvwTlbtXl+X3DdhWKMcW3TJse+fhckG79r/I53Dc4KSGsByQo1uXIptVY1sYZU4F7C7lS7dJqfLrIeZFwxKQuwCqUTS28nhUg+7sUAuMu3He1G1hKaa3Fr0qc1xiB5xm7WkDO7VZfLMMOQDc7dy6tgXPeVmr40R1nn0BsCFgQ==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(36860700016)(376014)(261028144727099003)(261026140227099003)(261102123227099003)(261022105027099003)(261021121427099003)(4143699003)(11063799006)(56012099006)(10067099003)(261009223027099003)(22082099003)(18002099003)(6133799003)(13003099007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	UHJulliz0TRstQ3eroU5OgM7hgU28TdGm4up0gTlDm3Rv2sEW3yRN27H8g+ZUqbqny28MGF0LC8wo450+jL8e0PKFMg7wlt3x74FvXu5A9QceuL6Kfeq9IXtk4egO7hgcnfaoCdbMLtzqhygkUqZKHF5TlbXPf+0iJ0UxF4tJD9t40jwttw8kfSnic6sE7rDzrcKR+W8v2i22ZBi+C1I3C2Ch6c/wwQBIfEZiJT172Va6Rmj/i1axgwGFKnEejCESPmIWLsvXfBqZNYvFe5QSfCi+kDh/E2nrQbWTzzuad+RSw1voWwjBoB4JHibvX9I+JHdZ0v25ohY07/sFgVWwuwXRldZe2iBlxW8vKjQs1NiYubN2jyWbNd66CI3/pbXmFLAyELtSd8A2nxUPYGl//ETTLkdMnFIKzxjyQK4rpe1drqQ2DlFb9Ys4kXsDvz2
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:34:17.5087
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 17ad6c66-5b92-4572-b15c-08df4f85e38d
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MN1PEPF000793FC.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4261
+References: <20261201-nau8822-gain-boost-v1-1-963846584511@flipper.net> <sashiko-outbox-242842@kernel.org>
+In-Reply-To: <sashiko-outbox-242842@kernel.org>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Tue, 1 Dec 2026 12:42:44 +0400
+X-Gm-Features: Aa3M54p9ydCbrOVYeMGNn1RaFNr76i9HkvaQCy1dtjV2f0lZauEJQHbc49T1Mqw
+Message-ID: <CAKTNdwEjXZPxWCeGh7xwpxK0sRstdY6mauU71HDd90J67Bttdg@mail.gmail.com>
+Subject: Re: [PATCH] ASoC: codecs: nau8822: add support for speaker gain boost setting
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 30/11/2026 19:44, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] net/mlx5: divide-by-zero in alloc_rmap() when get_num_eqs()
->    returns 0
+On Tue, Dec 1, 2026 at 12:31=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] ASoC: nau8822: unshifted value 0x7 in nau8822_i2c_probe() boost
+>   update
+> - [High] ASoC: nau8822: probe failure in nau8822_i2c_probe() on dummy
+>   VDDSPK supply
+> - [Medium] ASoC: nau8822: unbalanced regulator enable in
+>   nau8822_i2c_probe() error path
+> - [Low] ASoC: nau8822: duplicate linux/regulator/consumer.h include in
+>   nau8822.c
 > --
-> 
-> commit e8727098c000c47151229e65962383ae8dc418d2
-> Author: Dragos Tatulea <dtatulea@nvidia.com>
-> 
-> net/mlx5: Catch too low max number of EQs
-> 
-> This commit checks for a negative return value from get_num_eqs() in
-> mlx5_eq_table_create() and returns -EINVAL before setting
-> eq_table->max_comp_eqs.
-> 
->> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eq.c b/drivers/net/ethernet/mellanox/mlx5/core/eq.c
->> index d11ec263d53c9..b34670eb037cf 100644
->> --- a/drivers/net/ethernet/mellanox/mlx5/core/eq.c
->> +++ b/drivers/net/ethernet/mellanox/mlx5/core/eq.c
->> @@ -1195,9 +1195,13 @@ static int get_num_eqs(struct mlx5_core_dev *dev)
->>   int mlx5_eq_table_create(struct mlx5_core_dev *dev)
->>   {
->>   	struct mlx5_eq_table *eq_table = dev->priv.eq_table;
->> -	int err;
->> +	int err, num_eqs;
->> +
->> +	num_eqs = get_num_eqs(dev);
->> +	if (num_eqs < 0)
->> +		return -EINVAL;
->>   
->> -	eq_table->max_comp_eqs = get_num_eqs(dev);
->> +	eq_table->max_comp_eqs = num_eqs;
->>   	err = create_async_eqs(dev);
->>   	if (err) {
->>   		mlx5_core_err(dev, "Failed to create async EQs\n");
-> 
+>
+> commit 7be433b1cfde07c405213d2c8857611f51145778
+> Author: Alexey Charkov <alchark@flipper.net>
+>
+> ASoC: codecs: nau8822: add support for speaker gain boost setting
+>
+> This commit queries the VDDSPK regulator voltage during probe and enables
+> the speaker and AUX gain boost bits when the supply exceeds 3.6V.
+>
+> > diff --git a/sound/soc/codecs/nau8822.c b/sound/soc/codecs/nau8822.c
+> > index 17b8ee0ab22c3..1e90e00c99f22 100644
+> > --- a/sound/soc/codecs/nau8822.c
+> > +++ b/sound/soc/codecs/nau8822.c
+> > @@ -10,6 +10,7 @@
+> >  //
+> >  // Based on WM8974.c
+> >
+> > +#include "linux/regulator/consumer.h"
+> >  #include <linux/module.h>
+> >  #include <linux/moduleparam.h>
+> >  #include <linux/kernel.h>
+>
+> [Severity: Low]
+> <linux/regulator/consumer.h> is already included a few lines below, so th=
+is
+> duplicate include can be dropped.
+
+Indeed. It's my IDE playing games, will fix in v2.
+
+> > @@ -1189,7 +1190,7 @@ static int nau8822_i2c_probe(struct i2c_client *i=
+2c)
+> >  {
+> >       struct device *dev =3D &i2c->dev;
+> >       struct nau8822 *nau8822 =3D dev_get_platdata(dev);
+> > -     int ret, i;
+> > +     int ret, i, vddspk;
+> >
+> >       if (!nau8822) {
+> >               nau8822 =3D devm_kzalloc_obj(dev, *nau8822);
+> > @@ -1210,6 +1211,11 @@ static int nau8822_i2c_probe(struct i2c_client *=
+i2c)
+> >       if (ret)
+> >               return dev_err_probe(dev, ret, "Failed to get regulators\=
+n");
+> >
+> > +     vddspk =3D regulator_get_voltage(nau8822->supplies[SUPPLY_VDDSPK]=
+.consumer);
+> > +     if (vddspk < 0 && vddspk !=3D -ENODEV)
+> > +             return dev_err_probe(dev, vddspk,
+> > +                                  "Failed to get VDDSPK voltage\n");
+>
 > [Severity: High]
-> Can allowing num_eqs == 0 here trigger a divide-by-zero in alloc_rmap() on
-> non-SF devices?
+> Does this cause nau8822_i2c_probe() to fail with -EINVAL when vddspk-supp=
+ly
+> is omitted from the device tree?
+>
+> devm_regulator_bulk_get() substitutes the dummy regulator when an optiona=
+l
+> supply is absent, and regulator_get_voltage() returns -EINVAL (not -ENODE=
+V)
+> for regulators without voltage query operations or a fixed voltage.
 
-It's a bug fix for net with a Fixes tag, not part of this hardening 
-series. We may send it separately.
+Valid, will fix in v2.
 
-See previous answer on V2 here [1].
+> >       nau8822->regmap =3D devm_regmap_init_i2c(i2c, &nau8822_regmap_con=
+fig);
+> >       if (IS_ERR(nau8822->regmap)) {
+> >               ret =3D PTR_ERR(nau8822->regmap);
+> > @@ -1231,6 +1237,17 @@ static int nau8822_i2c_probe(struct i2c_client *=
+i2c)
+> >               goto err_reg;
+> >       }
+> >
+> > +     if (vddspk > 3600000) {
+> > +             ret =3D regmap_update_bits(nau8822->regmap,
+> > +                                      NAU8822_REG_OUTPUT_CONTROL,
+> > +                                      NAU8822_SPKBST |
+> > +                                      NAU8822_AUX2BST |
+> > +                                      NAU8822_AUX1BST, 0x7);
+>
+> [Severity: High]
+> Does passing 0x7 to regmap_update_bits() leave NAU8822_AUX2BST and
+> NAU8822_AUX1BST cleared?
+>
+> NAU8822_SPKBST, NAU8822_AUX2BST, and NAU8822_AUX1BST are defined at bits
+> 2..4 (mask 0x1c), and regmap_update_bits() does not shift val to the mask
+> position, so (0x7 & 0x1c) only sets bit 2 (NAU8822_SPKBST).  Passing the
+> combined bitmask as val (or using regmap_set_bits()) would set all three
+> bits.
 
-[1] 
-https://sashiko.dev/#/message/b244b29c-8a42-47a8-9fcb-e741a4f232ab%40nvidia.com
+Valid, will fix in v2.
 
-Yishai
+> > +             if (ret !=3D 0)
+> > +                     return dev_err_probe(dev, ret,
+> > +                             "Failed to update gain boost control\n");
+> > +     }
+>
+> [Severity: Medium]
+> Does this error return leak the regulator enable reference counts from
+> regulator_bulk_enable() earlier in nau8822_i2c_probe()?  Jumping to err_r=
+eg
+> would disable the bulk supplies on failure.
+
+Valid, will fix in v2.
