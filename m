@@ -1,74 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138149;
-	b=1ZkrYzd4Jz+BKme8jns5YFML38osCwdDAT1/q8NWjpr0QzYrbBDWQbw2Z9ataVhPlwib
-	 +eaQr73xg7B0zP0Bhl412jScnNz5bcr7vvJrWvErcfTdrKvJyFRkOCrNCoE/BBNl89lDX
-	 qsN1+jcMQ9EEozUPkFf8ledYc+9qWLAP/SHAv1bAfvF7f2y8QvAk7SkPskIZW1KQZugzk
-	 U+vJY/gmANUkvK+9OqSYH6K3BtDhymtADIN267U8drZMLpYv9WD2m+A3obBRcVEq/VjsN
-	 9yQlBFkO/ZUcSd7LKJArqTwoUENM5UUCFCgyriid1+Gp378EekP3yd5Z6YPUiG1uBWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138149;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=KTLUbHc/3mmOHdkdhDjlGWR4/1pmEyjSVyRPOQHHHuw=;
-	b=mfgaIbmUT5nIa0SkPn7T4h0E1FRR9kMqzeUDPnQ9kdSej/S9Y06eDeMPNYa8LNLfPTxW
-	 XDjzCrs46DJ+SJzYhKyqgeZobu+oDnSuh4T6izSrNuV8IGvyjesVmn5NltrHhwl2BpgsA
-	 aJAN6pbGG7EMAvUuZj/EmS6B1+/HI5fSnWeFDk8j+V2WUdoBqHeRliD0olg0Vw5zqvFm/
-	 LHCkp+Nn3TKKZ6hASL2t3q15MUdx0ajd/ZyUYsSJVU6lvbxbRkxkyLpbdzr7KKhLqzBc5
-	 KAw4/4uLDJMU5Z3za3r9kAMM5FGLzVtalNEEtUAdNkCbCqv4iHhLASDcy/lOPdNpU3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="k1diMF1/";
-	arc=none smtp.remote-ip=209.85.128.72
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.91
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796138350;
+	b=G/gJF9aIESCy5S0NQFBjMnEpO54arZSi0FCJC3zN5ENetyc0PPkYiI+h0MrJjkWpXQZG
+	 HffShwENweS53oRE/6A6X3X429HYggAmkC46aqjJHkZpwZ0PQ4pvE69nYMYXXyzwHS+yI
+	 h/7NuDx8QhUcSJLTHrdZtEX5urzBk59NPHmmlzLwZj9/WJYFQ33azuc3diX/wX4JlliRb
+	 88iaCqaNsKda/iSeqlT7DM0uzrY91oBrGiL8fIMCefu0hW/wx39HVZHfuccqIHafy8r76
+	 gD537aJTeqRigQS6ctW0Z37WJ5mGTHe/uXaj6RlRI4L7XGyhKjPRTb4Fku9WnHSTnKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138350;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=TPY28oB7GFms16obZj1l43+tUTA3iY3ygEICLC6I8vc=;
+	b=NQI8dtHApAzbWz1Ll75x/F2EhVVPUHgywUZxcFwvww2OAUovK9ZjicboIhjkt6rB5X3i
+	 N6luNjPk8FXFqAVzskabeHrM1ojSWMh+a0MwRxVMAyTJXs6+qMVEyDYxCSeeJ9XX9j/th
+	 A0GnxsE+Ui/p8dzlSO+Nsc88+znwrBuiubk+MWSR2j2LaaaMtyOJUzVIrhCwedCXzZBGa
+	 +IG5nODeM7BWOC4/9ByE9cryk7/U5uzPKipMAKJ6dW2p0oTTXTm64IVK2kSSNWxHc/fh8
+	 FAHZ8NRCfDEzVHn+HvJgTmV+ebzU6bXoy4E8hy3Fthogr2kSgCFGCDDNAeLV/2CSqVA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=fkHSKOTJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.91
+Received: from CWXP265CU009.outbound.protection.outlook.com (mail-ukwestazon11021091.outbound.protection.outlook.com [52.101.100.91])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 519C9606A322
-	for <sashiko-reviews@lists.linux.dev>; Tue,  1 Dec 2026 15:15:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 519C9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2EB3606A31A
+	for <sashiko-reviews@lists.linux.dev>; Tue,  1 Dec 2026 15:19:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2EB3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k1diMF1/
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a1f03f2e8aso106284275e9.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 01 Dec 2026 07:15:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796138148; x=1796742948; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KTLUbHc/3mmOHdkdhDjlGWR4/1pmEyjSVyRPOQHHHuw=;
-        b=k1diMF1/e3t/q3hXQk3WdO9wwvkqTILg47OzFkhst12mq7XSuPxfsGFjCb7nk2TsuI
-         lh1SUzNgfDIyEZfyz1VhAs9sfB/cMzctOWOnBokpyWUR07NzGT18Z2naJGDfNyI9VP00
-         rok1UnU1lokXChn+KpXejfQhdgslRACGLpnYg8h3JalleTbf1vrOWXI5SBrZ+8TuqfZx
-         BKvPFu6QTrQkISc014NhXMxQY1u5EJh8vJABbG6cjWE69K46iyLBaXz/CvinTPERD9J1
-         kECKU+M9akYC1sNhVbFmnh8pgphrWn8x7TXGfODdiJbWAUHIfysZj/aTxPhQhsOL/xN+
-         oOig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796138148; x=1796742948;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KTLUbHc/3mmOHdkdhDjlGWR4/1pmEyjSVyRPOQHHHuw=;
-        b=yowLwdEm8y2VX0C5hfF12So/BEkSgPFaKNofjDahAaDYTp3Wv+n7w5d+gX5v0ukrWu
-         MwFHBVQQJqDCXMApCFwam8ibgFmhC9KK5P4/Gh/B0wsBX5iYtoixANNxb75zBDdWLBat
-         FHXh0bi6MZche+iE14/Adz13A5cvYnLeOx+mzLUpFSCHgQeuihzdp35BJ6sFbLih30gX
-         9Q8ccq7KjEgcxGTtHEVU1apJ/7rnsXlhNaDlSGwrunVOPeEfA7mP5QsD9bG/nVKfN6qU
-         Ptjyv2rRs9xoECno+7IeoTTivppD+1yLsDJskYRzT2CNbUi3FvAPlC8rsoxcYkDa75ox
-         VPzg==
-X-Gm-Message-State: APuU4Z89hvmOJhDppM4J28E+NWJ63cEPr6BJd1w26mPZisSSIdBGNP+w
-	3XbS99W9HJbUQ0tdLv1gEyOST0+wKETRQYSKDx5RGhIuj+ZijdXnBkAtxiQsUBlHAn9bwA+VVcq
-	nDd2Iek2nK0VE+k5ELW4lGbhGzKgE0j/PF/STdw5atssgST5vKhoN1FHVkWE2ZejbjaNr+MxTGe
-	j54FkkZSsgcRptW4NbmjlHD+i2pIwdRBrqCVBtq7K67uWmF+GGrZ4fwhVErPo=
-X-Received: from wmco9.prod.google.com ([2002:a05:600c:a309:b0:4a3:9bdc:d7e4])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:1d29:b0:4a9:2a92:231f with SMTP id 5b1f17b1804b1-4bb88804d4dmr773435325e9.7.1796138147510;
- Tue, 01 Dec 2026 07:15:47 -0800 (PST)
-Date: Tue,  1 Dec 2026 15:15:46 +0000
-In-Reply-To: <sashiko-outbox-243256@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=fkHSKOTJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HLysGe+fSZwXMRGIFzFyXM9uHa5wPhrVDieMW/UmBUrGO+CmEbAZZfyelyCrN4HqtzeFW1FgHjMKisfiCHhulP+ghssCN90CbUwcA8yALAQec9YS1zLBUTByn0brb2IPxvq/JpBwPh+ujMM+7SWCpEzvfGFcXkXomy+/67Yla4ZB74OxsF7qK6t1JklhWXXidduoU/soZTGRj48tv3qHOmgaH6CdzWahXbTwoBys2+fqeUruHH2GLDxCTxK+xokjTxgHoU+mkJDONo2seYdKkkTSKyHS3WIsRnQV5KDClBSCHwXClWFfJ7KdAETevG38T1gPtZOkrxGar7YCfI7GPw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TPY28oB7GFms16obZj1l43+tUTA3iY3ygEICLC6I8vc=;
+ b=auFG6GHtl8MvlFpyBj3HVu8AqT26zfVxTTkOsWGbjE5ZhteCGdvVPj37CpYik+ViL/sZCHBbu6zpjCgXSgzQpUiDqz3m74FS7vsdwQB0GKKI40lS77z+EkaM8Q4zSszsWVoBAxkrVYP+xBkvyV1ZTDJ8iPTsqzxjjSafmbYTbtDDUs9azn7v60AsxbJixpUJbdlDek5zWmtvqkw6kV+rhf8I1qZUfrHmKZsSO9pteiOjdgbg/kqDbqBzULEgCoByl87ZNEo+a9l6WVv8S8FinDAZ4EadIkm1zMJ34HG/SSaD+FEiXzY3Mq+y5IxMIPhAXNp/qVDtehDDch+0exmtdA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=TPY28oB7GFms16obZj1l43+tUTA3iY3ygEICLC6I8vc=;
+ b=fkHSKOTJsWwkILINtPF87TxT8/5u2+tbS4HCgnMIhycW5ZdL3wWd2u1T+6mOxJ+klqIfjeD5wH5Xcds0a9OWpwuYSTopWTj9vD2zHx0ksuu9IJ53IUa6mb8yMzy+D9En2IY+Wbre5Ls9bkgjYNZ2S5nWSv37x9ZOPSqWxD+RE+k=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LOVP265MB8630.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:4a7::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 15:19:05 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 15:19:05 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 01 Dec 2026 15:19:04 +0000
+Message-Id: <DN9HWKFH73XE.2QBO5RYJ8IQSO@garyguo.net>
+Cc: <ojeda@kernel.org>, <rust-for-linux@vger.kernel.org>
+Subject: Re: [PATCH] rust: pin-init: remove `pin_init_internal` from rustdoc
+From: "Gary Guo" <gary@garyguo.net>
+To: <sashiko-reviews@lists.linux.dev>, "Benno Lossin" <lossin@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261201-dev-init-doc-v1-1-ae25195f7880@garyguo.net>
+ <sashiko-outbox-243543@kernel.org>
+In-Reply-To: <sashiko-outbox-243543@kernel.org>
+X-ClientProxiedBy: LN2PEPF00020274.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:608:1::558) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,46 +95,139 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261201120123.3678974-1-jpiecuch@google.com> <20261201120123.3678974-3-jpiecuch@google.com>
- <sashiko-outbox-243256@kernel.org>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201151535.2379180-1-jpiecuch@google.com>
-Subject: Re: [PATCH 2/2] selftests/sched_ext: Add core_forceidle test for
- voluntary idle picks
-From: Kuba Piecuch <jpiecuch@google.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: sched-ext@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LOVP265MB8630:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8ed873bc-2f70-4582-8ef5-08df4fbe7000
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|10070799003|376014|56012099006|10067099003|261026140227099003|261026121527099003|261028144727099003|261102123227099003|261021121427099003|261022105027099003|261102130727099003|261009223027099003|18002099003|22082099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	lBg+JyR+toyuQ8xy49NF7N9sNFWSv5fk4a3E8SRXjlse1sW0/4lFXXvKaz7umchBSoFugniZHGOyPdbp+vqTYvmN1NruxF9UVQrCrj9OeKe05KQR32WhiTM3Vo33OqrynGlsixBGMCPqaiH7xhkWY9Zov/D2qVH0PF7JI3U24zNY6EebLz1BdxSX/6ewtP7XX/3H1Gm3MFbtFFU64gcKwpItiw9pjiEJPomyiP+ppCIAd39bch0VjKl4aZQ//z+uOA6hTDEKjBD7KG1PzmX4GR9aVV1LO7ZfHw4gU78R3tLuzsLJf8eeBJ9ut4D5m+g+2oxdJ/VGAOLZdD52Y78z2z/dKDaSudkBAYWwVp06ZWUl8JP6xWGnEhxLd7kpw5ABViFpHNZQyFk25covoEBkW6ePr7/DF+uEy6GI2jjxbvIC+tnirqpEQ8wCZYWlgnCyn2RdQwYNZprCD5fduAMD2fjjNuSFT3V+sKNTjIeEBU4HdlaP76lToFFWo7+ZqdjCLitjWxzytik2QWtSNC4tZPrRtj0ZarRUgI6vjzz3eLyQITlUB8WfwzwjLqqTCtvi3a1diVBwidJPP1y+kVeL/VT6fOAI5RqbvCW4979/EovmPkcHYoEl8Rc7eHGhPlC3yT7v6Rl7wNv6emgm1YwsRhyjjTxibJHX0Rmwqe8SQ18=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(10070799003)(376014)(56012099006)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022105027099003)(261102130727099003)(261009223027099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ejNJSDM2QnFraHNBZExwMGdLZjhGeFF2OTRxUDEzNStYazJZQUhwaW1pR2Nn?=
+ =?utf-8?B?dlVoZkd1Sm55NC9mbXVSckdQYnVWVUZzeThMbXNsd2JaTTVaV1VXQmYrU25L?=
+ =?utf-8?B?b0Z5eDVYbFQ5SEE1bjZsazJYS1BiVXVEM3FQd1crdVY2NkJtTU95bHozbkNK?=
+ =?utf-8?B?dnRvQ3EzQzg2MHpxUGVDLzRIL2xvRHN2eFNnT09iemRteHNEOGY2aGxWOFhU?=
+ =?utf-8?B?VlVnUXFPeWgxemR3dXhSZ1N0aXRXdmRrZnBMeWVtMCtxVVFJTWdyZFp6Wmtk?=
+ =?utf-8?B?aHQ4WGlZdUpNU0R1RTRlMytXTHlzSzlhemFGempVQkNKKytEdUZ3ZVRsZEdX?=
+ =?utf-8?B?TEZlYXYrbUQ4Z1JBZUVJUzZSMVAxK1g0eWdjckFNQ2xYNHpJWHF3RFd3NnZr?=
+ =?utf-8?B?UTc0YVY5MER3OWgwT01Va0hkUVFiSHg0bXFqb2czMFVkNmNPTk9lUTJZZzdQ?=
+ =?utf-8?B?TjdxRWxsWG1LN250dXlvTnVDeHFDei9oemlYckxQQXVQdVU2YnFKNkc3Sk05?=
+ =?utf-8?B?RDk0YnExM3RwUVFteFphWGY2WnlIM01CNVE3SlBkRGRqbUR4QmF5Y1Y3T3dE?=
+ =?utf-8?B?L1NnVGpqWGd3alE0TFZPUUQzOUc4RGpOVzNrdUdzMVp0RGlHaXRLSjQwR1Nr?=
+ =?utf-8?B?bFFBeW1qeDlVUkRzbFlVYmtHd3FubHY1OGJSRjArUmx4ZVFHaVJ0Z1VtL3Jt?=
+ =?utf-8?B?QTF6dFg1cGh4enJmOVhyUTdDSVZ0ZjlOSjRISnFaeXBXdk5hSi96blZDS0tL?=
+ =?utf-8?B?MlRreVorT1FNUnBLQTFCTlFSRlF5MWtPajFIMDJFQXlsV0xtYjJkOXQ4TmQx?=
+ =?utf-8?B?eXVGOTQ1SmJnSzkwWUNiMG5YVU4xdFhnVTA1V1NmeWZCVU9paHNpU3RmdDda?=
+ =?utf-8?B?cW1yeFdNcm9jK0FadE82YVk5RkVpTlliZEJzdnE2UHFJaVQ1d09OSmh4aEtY?=
+ =?utf-8?B?enZEQkw2YmpGME1PZDdCS1B3Y0tNRnVkbXZnZjRuMUh3WWx4clUwa0sreEhS?=
+ =?utf-8?B?YzdMRzdmQTJiaTc2L1g4clBNZURrcHpncjh6bjU5M01uVjZ5K09wYm51ZXdU?=
+ =?utf-8?B?S05uWEl4amJ0dnMrMnRjTnZWeU9EUWZnL01qT3VpVVVqdEFvRmNvaUJGZ284?=
+ =?utf-8?B?RWRTRVh5YzBucklwcVRWSXE1dTRjN3FvdkVDcjI1T2xjSWpNZHUwbi9qV2hQ?=
+ =?utf-8?B?Y1JoQXhaZFR3R3k3Y1J0WVJ3cGpwaVVnSGhadlBWMWRRdUx2SXl3OC9rVmll?=
+ =?utf-8?B?c2VUU0RWL1dDa09GZzJncGYwVXZ3aTBVK1Fub21jenZoTHZLWUxOYlVjclBO?=
+ =?utf-8?B?SmVnTHY0Z1VLVDAwUTFIRFIyMy9tTVc5blBTcUZ1dXRma210TmRtaUIySUor?=
+ =?utf-8?B?d0EzN1hBckVtRituLzNFbEN4ODlpQjlYTTlwR3NvWEdaVDl3enJmMWlsL3Fv?=
+ =?utf-8?B?cE81ZlA1bnhtZkVid1IrVDB6aDBOLzlEQmV3dXlTcmlPS290UlVUY1ZlcWFr?=
+ =?utf-8?B?YzVHWWVwMTNVSmJNUEUxQUxuVUhLVHJMdTdQUUkwZFloNkwxTTQzeFJJcVcv?=
+ =?utf-8?B?WVdSMHV4TDVBTGNnL2VQcncxQkFoekFIMXIzYWRDVHNDb0RnajZwbzRCTGpn?=
+ =?utf-8?B?NjV1TXhXczBXU1VUZFVtWEtpa2VPVVNNdXBHeitPdE5TNkJwTmFiSlhBcGRP?=
+ =?utf-8?B?ZGx5MGZXVnRGNlN4bW16MWsrNERnOGwzSDBsbmNvVFlrenh1a1NueWtPZkQ4?=
+ =?utf-8?B?TEtBMGZrWVRVYlgzU2VCekRIOWVxZWk1NXArMVduZE9Lblk1bWZiTHhYUzI4?=
+ =?utf-8?B?T2ZNZUxIa0NkUkR1YWwvKzhtM1BZNnp6Q0E5cGlRdzYyRVI3VDFmMmUzTCsw?=
+ =?utf-8?B?UmJ1OU8rQmxWaE9sc2sxUklYYTBOS3c1VitmMUVJS0V3TXpoYkNvSmw2WE9n?=
+ =?utf-8?B?cXdnb0hFbSs3NjREOXB3MEhvbnVLNFVKZVlKbkNTV214Q3hYTFdrNVNadzNN?=
+ =?utf-8?B?SDk5cDFncWVLdHdkZFNCQ2pwLy93MVMweWV4cWFXUWltQzJxRm9PMUxNY2Vs?=
+ =?utf-8?B?c3JsbHNqVzdIOHp1aS9yN1lSdUZtSyt6UzcwcU9oWXZiNXRNQjhqcnNrdUQ3?=
+ =?utf-8?B?bWVFUEVzYjVINDE1RlFEL3UyK0pIUTI5T3F4MndJOWFwSXpMbFpOYlBQNzlK?=
+ =?utf-8?B?RmliMnFOWWgyNjEwNkFna1c3bWgzNS93aXJ0azUyUGg5WGlKdk82WVcwOEhl?=
+ =?utf-8?B?ck1yQ0pETitUcnJLY1lvMERLNS9tMHVycGw3TFVqOFJSc0JsaVdzZzRGZFRP?=
+ =?utf-8?B?VnJRaHNNQlZlalhHSG1DZkx3UkYwNFI1b1ovMHB1QlpDOHc4OE1RUT09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8ed873bc-2f70-4582-8ef5-08df4fbe7000
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:19:05.2980
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: bhbOQpDXge6tivdSj7Njm5AcDzQun2BcDjWzCo7tgrxnA2AORCQRXWXuMp2eKiUkB/HXHxTZiKvIzhINUU/W8w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LOVP265MB8630
 
-On Tue, 01 Dec 2026 12:26, sashiko-bot@kernel.org wrote:
-> When Phase 1 parks parked_st in PARK_DSQ and both siblings pick idle,
-> pick_next_task() resets rq->core->core_cookie to 0 while
-> rq->core->core_forceidle_count remains 0.  Because
-> core_forceidle_dispatch() keeps PARK_DSQ parked when phase is 2,
-> parked_st never runs on sib0 between Phase 1 and Phase 2, and the
-> ph == 2 branch in core_forceidle_enqueue() is never reached.
+On Tue Dec 1, 2026 at 3:01 PM GMT, sashiko-bot wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] rust: unupdated pin_init::pin_init intra-doc links in
+>   rust/kernel/sync/
+> --
 >
-> When Phase 2 wakes untagged busy_st (core_cookie == 0) on sib1,
-> pick_next_task() sees !need_sync && !next->core_cookie and takes the
-> single-rq fast path to out_set_next, bypassing the core-wide sibling loop
-> where occ == 1 and core_forceidle_count are evaluated.  Also, busy_running
-> in core_forceidle.bpf.c is updated in running/stopping but never read.
+> commit f9d343231a3cdd9ae9202fa683bedfb32478a878
+> Author: Gary Guo <gary@garyguo.net>
 >
-> Should parked_st be unparked once busy_st is running on sib1 so that
-> sib0 enters Phase 2 with a non-zero core_cookie before re-parking on
-> SCX_ENQ_LAST?
+> rust: pin-init: remove `pin_init_internal` from rustdoc
+>
+> This commit removes the rustdoc target for pin_init_internal from
+> rust/Makefile and updates intra-doc links to pin_init macros in
+> rust/kernel/init.rs to use relative HTML paths to the pin_init crate.
+>
+>> diff --git a/rust/kernel/init.rs b/rust/kernel/init.rs
+>> index a8df7b6a27493..fcd4270542e33 100644
+>> --- a/rust/kernel/init.rs
+>> +++ b/rust/kernel/init.rs
+>> @@ -23,7 +23,7 @@
+>>  //!
+>>  //! [`Opaque<T>`]: crate::types::Opaque
+>>  //! [`Opaque::ffi_init`]: crate::types::Opaque::ffi_init
+>> -//! [`pin_init!`]: pin_init::pin_init
+>> +//! [`pin_init!`]: ../../pin_init/macro.pin_init.html
+>>  //!
+>>  //! # Examples
+>>  //!
+>> @@ -218,7 +218,7 @@ fn init<E>(init: impl Init<T, E>, flags: Flags) -> e=
+rror::Result<Self>
+>>  /// ```
+>>  ///
+>>  /// [`Infallible`]: core::convert::Infallible
+>> -/// [`init!`]: pin_init::init
+>> +/// [`init!`]: ../pin_init/macro.init.html
+>>  /// [`try_pin_init!`]: crate::try_pin_init!
+>>  /// [`Error`]: crate::error::Error
+>>  #[macro_export]
+>> @@ -271,7 +271,7 @@ macro_rules! try_init {
+>>  /// ```
+>>  ///
+>>  /// [`Infallible`]: core::convert::Infallible
+>> -/// [`pin_init!`]: pin_init::pin_init
+>> +/// [`pin_init!`]: ../pin_init/macro.pin_init.html
+>>  /// [`Error`]: crate::error::Error
+>>  #[macro_export]
+>>  macro_rules! try_pin_init {
+>
+> [Severity: Low]
+> Should the intra-doc links to pin_init::pin_init in CondVar
+> (rust/kernel/sync/condvar.rs), Mutex (rust/kernel/sync/lock/mutex.rs),
+> and SpinLock (rust/kernel/sync/lock/spinlock.rs) also be updated to
+> relative HTML paths?  Without that, rustdoc still resolves those links to
+> the unrendered pin_init_internal crate instead of
+> pin_init/macro.pin_init.html.
 
-Good catch, that is right. With patch 1 applied, Phase 1 leaves both
-rq->core->core_cookie and rq->core->core_forceidle_count at 0, so waking
-untagged busy_st in Phase 2 takes the !need_sync fast path and skips the
-core-wide sibling loop.
+Hmm, probably better to do something like
 
-Keeping busy_st untagged avoids unrelated untagged kernel threads on sib0
-causing genuine forced idle, so unparking parked_st once busy_st is running
-and letting it expire and re-park on SCX_ENQ_LAST is the right fix: the
-pick that parks parked_st then enters the core-wide loop with need_sync set
-and selects busy_st on sib1 (occ == 1) alongside voluntary idle on sib0.
+    /// Proper doc-comments
+    #[macro_export]
+    macro_rules! pin_init {
+        ($($args:tt)*) =3D> {
+            $crate::__internal::pin_init!($($args)*)
+        };
+    }
 
-I will update Phase 2 accordingly (and drop the unused busy_running field
-and stopping callback) in v2.
+then. Really hope that this could be solved by rustdoc...
+
+Best,
+Gary
