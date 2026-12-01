@@ -1,72 +1,158 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796166443;
-	b=v5fgyDcfnUFNeIlpkO+z1aApt7HmWdbfd2qw3DVFDQgxrz6C6d0YfyLmPC1Qevief6Xp
-	 Sb8HUC4oRKzTLl9zhxlLy8QoLTdMNTBVGn2hN58a/E0vhRUCNTIVONyIrngS3Nqf3oad0
-	 9M1fxvnT24cPkHwndjT5C6lDf2gyRLbdbDHxC5WzQ2/w9JgbB5NhgA2EXniVr639j6DTv
-	 CKRi1rszWs+eRFrZPEHNxttHeWtPRC98oSDrKBKERok0HYp4MpL0ZVPgx37vN7ONY1oJa
-	 b2sQkt7wTbT6wRsxNapYjWWNIp0S9cFenWVypmpdyJbDif2l+W/B1QNf+g4qEDgjREA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796166443;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=MnvlNOHbD2AO7kwfe4Rqm39gxxX17Zt1n30VzOrcVK4=;
-	b=OBWBmRwsmSEE8bHz7RZuiOHAzekXRmKTzMhYB7hdg4gQVnifiCVd2DzoGgkQG1d7ByV7
-	 U/gKIJ3fFZ33pCARXMbkrqr5FyEyVat5JC4V14S8t4yIh6TlZh3hTcO5yZyzEsipZmDJq
-	 VUIh6ia5A6WiFkg/VetpnvkdBEUOsCxL7/s//vJTV8ccruafKThmuE5BcN4h1gBKXjmJS
-	 jjuhYdkaodpw3Xvify+gVnsO10+MJJy8N4LPtvPK/IVmhuCTfm5QrLTfVI0sTRr60G8Jk
-	 8S/hJ7yLkcE0l/w3wG6G9rMptMoSwogT7sO7ZpyG7ZbNTenPufVcLCVxrHEu0GLmaOA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=YCXylk75;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796169121;
+	b=tPcxtDK0ZabQJtjDTwNHbE9+cZGsCHUatIBqvAkErUSOk8i900E+2lzfxKE6pIEfU4vW
+	 tWlqyfqioQ1HoFKpCi79outVHUcKlNqakQXdRSgKrCaQAnN1VYJ6Ogi6Ju4pscwbGu1Lf
+	 l3+yuU3EBcQHeh4YrIVsbfKRDx9DOWknpWvGPQ+i8MjZYyDxh17Elbix+NCr79AROO2zf
+	 nfAArevJd8PPGSTu7dAKetI//PitMXgzB2Ax/nK7S/c8FNETanMooBcY1mWDlpybCsYCD
+	 nE6OLgwB8b93JrJVgPiS1rQIIjXMRq7h+nSoUQOo31YrP9gfv2pEDemO6k/UhbyqjWg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796169121;
+	h=DMARC-Filter:DKIM-Signature:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MDID:X-PPE-STACK:
+	 X-MDID-O:X-PPE-TRUSTED;
+	bh=1+/1nyReSdumfuLSWywTOd049sQ9TWoVIOIF9xbJkt0=;
+	b=fxJ8tpeRE2CliEWQ3YCt5PY57JTD0byoTndW944uX9KDpF/tp1biL/DWAhBx+Wak16yL
+	 TlcbmukOI6GuNk0dD4rexD9YmucxAlqy3Y45V7foyt8XsoicRnkJhUWUWA9nahraseteF
+	 R/8r3IwyEXO8tYtWypcTDBl9NyHQ7AXfWyxhq1RzFR/gMcmntRwTFZc4s5BnVD6DV1NZF
+	 sIjX5FWdwOKZgcom/Q9/gSXD6xGXq0sVwbSQC9gjhU/4Mh15CA2S+9RSqi6RxN754A1wX
+	 vI+qrANpDXPJOIZZUQPFrvYor96j1OlfoFXoC/bg72W/HnZEDetIhwIm4O5Jn59DqwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sitime.com;
+	spf=pass smtp.mailfrom=sitime.com;
+	dkim=pass header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=GyPEJWvw;
+	dkim=pass header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=vSAUKfaM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.129.48
+Received: from dispatch1-us1.ppe-hosted.com (dispatch1-us1.ppe-hosted.com [148.163.129.48])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CEE3606A31A
-	for <sashiko-reviews@lists.linux.dev>; Tue,  1 Dec 2026 23:07:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CEE3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D08606A32A
+	for <sashiko-reviews@lists.linux.dev>; Tue,  1 Dec 2026 23:52:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66D08606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sitime.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sitime.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=YCXylk75
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
-	by cmsmtp with ESMTPS
-	id YSXbxxeMfyb4YYWwOx20X2; Tue, 01 Dec 2026 23:07:16 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id YWwNxhgKXpcaYYWwNxUfSo; Tue, 01 Dec 2026 23:07:15 +0000
-X-Authority-Analysis: v=2.4 cv=N7IpF39B c=1 sm=1 tr=0 ts=6b0f5324
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=OUXY8nFuAAAA:8 a=B9TvHbllr_r4vSuxd4MA:9 a=QEXdDO2ut3YA:10
- a=cAcMbU7R10T-QSRYIcO_:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=MnvlNOHbD2AO7kwfe4Rqm39gxxX17Zt1n30VzOrcVK4=; b=YCXylk757EcF
-	oUp1+ToSXD6w+oNTVIK4kdrJYe/k/9rqpS97kB+z9b6ecEjefOTBbjw1JuKhw8fL5ZcMdXaOBvcyy
-	PYszsTo1oClkH52KIT0z/W131MRZFGdTILUjXCT4vScijD0CopX8Xl51BxxoWuPVqiCN9IAm3OsrN
-	pBI2OciAKGkw3fJKbPQhXU/9rGzDgP8M41bNG443YIOV9JHH0Fv31mEYus5jQUrb6MlleUjQqAX8p
-	2/Y6/OleSkGh7LP80Q0Py+WwRLDVMmK7JHN8jTSzrK5gs+pLjl61oDCE5Xbwuz5sTBJEYpM/2E27s
-	ashvKnRzCXlldaKIung9yw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:56306)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xYWwM-00000002rSN-3vfF;
-	Wed, 02 Dec 2026 04:37:14 +0530
-Message-ID: <bd7be2cd-3fdd-42fe-a682-4fb2490de285@roeck-us.net>
-Date: Tue, 1 Dec 2026 15:07:13 -0800
+	dkim=pass (2048-bit key) header.d=sitime.com header.i=@sitime.com header.a=rsa-sha256 header.s=mail header.b=GyPEJWvw;
+	dkim=pass (2048-bit key) header.d=Sitime.onmicrosoft.com header.i=@Sitime.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-Sitime-onmicrosoft-com header.b=vSAUKfaM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sitime.com;
+ h=cc:cc:content-transfer-encoding:content-transfer-encoding:content-type:content-type:date:date:from:from:in-reply-to:in-reply-to:message-id:message-id:mime-version:mime-version:references:references:subject:subject:to:to;
+ s=mail; bh=1+/1nyReSdumfuLSWywTOd049sQ9TWoVIOIF9xbJkt0=;
+ b=GyPEJWvwY/DugJe+9LGQufCo/Iz1NH8TFLdNeS+ELIjeQ1/LedbcL9UdmAdOl1XAr1GG8qG8x+6R/XXITdJhqlE/7qbnb2thVwohleI96Cadb8ltYkFQMPWAn8k2VRHOXKUWYQUkxJshOk7ipvcqZPTbfN4T/Do37PpkwnpeOx7HiAMYkjnWZ6MS+zizq6vLlRoAOxXZnnqgyozJfRcacUPZ4O8JBOILo8y+qKAuzEU020shCb1M4ee6rshJpvQ2Z+9aUsyaOk43tWIUI7DzhGZq5Cty73PNVjd/evLPpHZt1RWGOfefnHq852iL9AMvOGRo5u9D83EvOQq+0nxyYg==
+X-Virus-Scanned: Proofpoint Essentials engine
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11020128.outbound.protection.outlook.com [52.101.201.128])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx1-us1.ppe-hosted.com (PPE Hosted ESMTP Server) with ESMTPS id DE02E1C0075
+	for <sashiko-reviews@lists.linux.dev>; Tue,  1 Dec 2026 23:51:53 +0000 (UTC)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WPb+Qq9peG5zwO+1f7CA1Bgk8i+lkV8qh5SgA837OQP0cvUROwdXC1tZ8KjCCAy5+OFMa3bKbIm1pHCx+tWDwdAX687FQDetdAXt4+OAroJgeo9AfCeTaLjC80p0okAPKZAw+PU9kQRchmYTC6YzZHGJLCYut6JFRzX9zYUzicPUxY971RxnIDV0AAQsINE5cor4N9HrpgQy4LZBU28wg376UaoO9ETosZUmXKoRRQaHwbm2Le478CktTaSv94giV6Cs7KFq+akWxMPkYNmzNMsPd2svUhHsxfaTIyZFS9zzctCNiBAWCCNCGOl8nRqaPoBLRkwUXXtfUq79rbBURA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1+/1nyReSdumfuLSWywTOd049sQ9TWoVIOIF9xbJkt0=;
+ b=wp7bsCf8X0NZ0DByu62Rgy6Lgxb2BE0k77geBdJB2q7Mxmbq/AhWfNQHullY4aD2n+jcuXzgpxnpMQqOrtyzMBvsuerXheS+tL31Dl1upBaC6FY9JfD2agyDQNtZVmnWn3Kk5GalTmQGRhuWtml2GVWOAYAkfDEJ/SlYr7ExVsQtG/JbANyzuM7NIVSiv+5ADzq0wEXThzWilcHVfptRtO0UnY4NELFC0JiosgEb19p6h4CroGIvqqmiQVqKDGfNveaLGhkcCiNfrF7WVio6DmzPbtUwzur/5ghvvJcFyr+hilQIXwMnXXeGfpLBdpNtSFFbNBGmeLSlhyJz/c5z0Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=sitime.com; dmarc=pass action=none header.from=sitime.com;
+ dkim=pass header.d=sitime.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=Sitime.onmicrosoft.com; s=selector1-Sitime-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1+/1nyReSdumfuLSWywTOd049sQ9TWoVIOIF9xbJkt0=;
+ b=vSAUKfaM0pZ18S/oPZDFPR34/QsUKooDoRqhoKJ74uqCXCV4iweomTTg4AF7wp84kgVnhLVuhGmVHiHyPGVVrrE5BFhmTi5ladOfjbZFHgh+JHRcHHZciWJ2O7tq4mRzYj3Ac39tRiSMrBhBQrUKCgaOhqxanzpRd7imCFwjxrL3u6gdLX4n5LXn7hA7mC0RWfvduXxjos8VJlqhteEHuhE7cj3wZKqttffKFLXn5C8lSXU6ek4LvUBQK3BGTUOF79F7z1iLRFqx9r+RTWSopSErXLcndJKvFIX+nytuCpy9B3F/u4Yf9jgdj/5OVsm1s5qcRKWrqmP9nDj27VMpZQ==
+Received: from LVWPR20MB994915.namprd20.prod.outlook.com
+ (2603:10b6:408:3bf::16) by SJ2PR20MB6330.namprd20.prod.outlook.com
+ (2603:10b6:a03:502::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 23:51:51 +0000
+Received: from LVWPR20MB994915.namprd20.prod.outlook.com
+ ([fe80::9551:3864:128b:8c01]) by LVWPR20MB994915.namprd20.prod.outlook.com
+ ([fe80::9551:3864:128b:8c01%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 23:51:51 +0000
+From: Ali Rouhi <arouhi@sitime.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
+CC: "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"robh@kernel.org" <robh@kernel.org>, "conor+dt@kernel.org"
+	<conor+dt@kernel.org>
+Subject: Re: [PATCH net-next v16 06/13] dpll: sit9531x: register DPLL devices
+ and pins
+Thread-Topic: [PATCH net-next v16 06/13] dpll: sit9531x: register DPLL devices
+ and pins
+Thread-Index: AQHdeHlr3Ba+l0kzNk2KIePxs/B97bc3lFwAgBFYiIA=
+Date: Tue, 1 Dec 2026 23:51:51 +0000
+Message-ID: <20261201235150.96443-2-arouhi@sitime.com>
+References: <20261119225752.41846-1-arouhi@sitime.com>
+ <20261119225752.41846-7-arouhi@sitime.com> <sashiko-outbox-226322@kernel.org>
+In-Reply-To: <sashiko-outbox-226322@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=sitime.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: LVWPR20MB994915:EE_|SJ2PR20MB6330:EE_
+x-ms-office365-filtering-correlation-id: b0770da5-5ece-49a2-38f4-08df5006123b
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|38070700021|10067099003|56012099006|261026121527099003|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261028144727099003|261102123227099003|261009223027099003|22082099003|18002099003|6133799003|4143699003;
+x-microsoft-antispam-message-info:
+ lfhZCzyuycQWTwr3ATYHz+quGwGMRQEMr/zeVIU17DYutbLq/t5Z7/x4wIH5Bsv6w0AQSqMXmM79LyBwOkr/SfvwHhZ8MDs2HWH0L7u3kXtpx4PRYxrzq8ZGx9wBxPHfc8DGtoEPQheRnsJQVgCt/P780STYfPuEQK/vraguloP9u+edNuKvp8kvt/59X/JDHD+QrEjEydkj6jtVG1FA/KVmkoNDDu+od6vj+rdOA6YXqU7/NKfkR3RY/my2BplvvOR9f9/flHQhu/oyaigUSgUNtCx9QHbMqXKbmjWLCwiaQ5ff46v2NCqtOCxJyYAzEy6qmjG3P2Ld5J10t/TMmF0FwTnE/1StyfFvaJlOZVEAeXAP+J2Hci7NP/vBXilK4nr6RASdIHxHvLNH4FbVJiygAZW/dq7TKCr8q7z81QJdz97pZ71c0rh+LmPDSJaPJjQyPckci36RaR/DzXbTdQRm/AKRD3s6f7NibI6AoBbD5WwAqVo4uplOcW4E5CEe9gedEePuJX/04p0v5ynz0d9ZORpbuxCSu1Q5Ztzir4p4pPvBEl8hDlgfRZrQk6rsmCk4o9VbMAKVQ62gJZx6tfzUazL63GVprS3zdIY/luDj2pHhsPfUG83XFU4nQ4h/xkHMDxg5znpbSv7pU5m/3djlJ1o9WfkdtI6y05ehzH8=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LVWPR20MB994915.namprd20.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(38070700021)(10067099003)(56012099006)(261026121527099003)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261028144727099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(6133799003)(4143699003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?2IJEr+HMd8P0z7FymMWon8PYMwhNXkQN5VgNJfFXkZUJSHJeHUpL7LYdy5?=
+ =?iso-8859-1?Q?dYB6Fl/EoiDguKhAcdWS0h+3e3CIh8xCIIusE9kX6R5RzUb0WD8hMrvu98?=
+ =?iso-8859-1?Q?IYn+HDCSG5yxeiSZX87eIj92DAG+X6EMckOK3vbcdcty8MR2P7/lcOKuAh?=
+ =?iso-8859-1?Q?uWml4zuWBpISQZFUj4fLAr5N+ZlBuq1Wzk4FH/XAR90/JZkdl9FVnSigNH?=
+ =?iso-8859-1?Q?J3gEnMYTiuOzC2t8l/WDxiXcQHBSu601kukzYQoPgc/lxzTucWP0ojJqRC?=
+ =?iso-8859-1?Q?3wdAIEkqa0nLLSULNtJjd9fj6dprDWWYwMpsA56p4lZ2kITBRzJqemA/nJ?=
+ =?iso-8859-1?Q?E4Hsuh7CXoQuWczQs9XEZ568JorOLviqJ2yGjc4dTIhTGcdJNBmJ/xUdrd?=
+ =?iso-8859-1?Q?LzS7juXEvpSusJ0LQ/NH2f+FIxYI/JRHtG0C+9kHY8Jsj8aa50Xucrr/7g?=
+ =?iso-8859-1?Q?axAV/tEoWZG5zOJA6+3cexuUJDg5B6wLU6LcUahdF2j18dWoOgYuiGxF3Y?=
+ =?iso-8859-1?Q?mNA6NHDrT4wa6fs6DATnSqVCz6H/fOVwKH0daB7EpycefRJ4LHrVpVD/Iw?=
+ =?iso-8859-1?Q?8bMbK0f7uNy+cdzJr6zFMnYc35MGDMVYgn/7khaUSorZfp701cqLQHg95n?=
+ =?iso-8859-1?Q?hGGrRoVz+L8+pPe0/yj3XtQG/QInjpL8Cq84DzO17QP/U1mIdSba2iwxGw?=
+ =?iso-8859-1?Q?zgS3HM4U3u9Xz6ddbd9nCwUXIzn6uznmiQ/WtZKk2SjFtC1ypYCwzJ8OTR?=
+ =?iso-8859-1?Q?WR9mT6Qd+LW76kokzcS/qf+OspeNAWuDL6cz7/gVhYjuHl2Bkq6WaCKmyB?=
+ =?iso-8859-1?Q?JViWDFxlKNJEBA6GgZGo8R5Hj+q0mwjFDOhqt7xro6l++1Qf/Artn3wzpm?=
+ =?iso-8859-1?Q?uheg9ocNqkkSDLudIKwHf5lDmv+uzbmAhI5PXCSuKsYCe1sosWxrlHY5Fr?=
+ =?iso-8859-1?Q?egwJcrwXho57rSH1V8PAqsSoqdDfQu9dufS2wWTbkHELOW5IADCxdT9iY4?=
+ =?iso-8859-1?Q?3QCtnANcBjjRzBkqQecA0RCmgMmE5f01aJnoihOdT/gyEezK57rv49Aa6T?=
+ =?iso-8859-1?Q?cPgw2JvC+9cRSjZr2VZOD5TVSEUIgtBJQCjx0XRMYOIJnHOuiW9dkDa4FN?=
+ =?iso-8859-1?Q?tKeIi/clAbSrp1vPvLXwNFMulb91OhsJNLQjYOYDUdU/ZQaT+QeDkKYCXw?=
+ =?iso-8859-1?Q?ChnRWHLFJr6/aiXXWeUvEpcAXyEY+ccb8e25TmasTdswmFR0u9ZoEyHTvB?=
+ =?iso-8859-1?Q?ZUjy6i++ycOAszm4YNlX154tp/LX89fcKfPTcRrBgtMXOSgnm0cyKoNJPl?=
+ =?iso-8859-1?Q?lI9E8iwdmhMA7y9a+D17W8jAhRBoEs+AfwmxvU3uUUWcVZ05VMTPIilHNe?=
+ =?iso-8859-1?Q?f+ksl8tx2jE8V5WY9QSVQLW5cR+65yhf7A9iTc5ek2WE0emV5vYpzdqlEc?=
+ =?iso-8859-1?Q?WbC/IoswRQpvqvRMnuVftR40iRRI/8405tgL3ELAt168bseKfgVOd5lvLy?=
+ =?iso-8859-1?Q?CCNjc6wr1G7V1SfSN+f/OsSoyKxoOSgBhdihd0XmW4mUMzE9WZPBPSdI3s?=
+ =?iso-8859-1?Q?vEiWJhHr06ux+V6UNpVF8io3YNNHpOT4tmHp55OpvgBf+5PpnVivKyhySn?=
+ =?iso-8859-1?Q?LQSiwuHWwL889ewMXgx5qPZuvWbveHI5fZucp1yyGWHyCaSLCXafAC3EGl?=
+ =?iso-8859-1?Q?BoEgWE7qnv1BBQ2Q+hoifgG247Xhf381zVl6xdG/Bl9to627T0rtMGGh5b?=
+ =?iso-8859-1?Q?s+ofiNWsyf6sve6P3c0CFGwDi7F3LzrAmhRj9w2J0nNhUx?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,189 +162,85 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] hwmon: (max20751): Add support for MAX20754
-To: sashiko-reviews@lists.linux.dev, Debjit Ghosh <dghosh@juniper.net>,
- linux-hwmon@vger.kernel.org
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261201183859.2704824-1-dghosh@juniper.net>
- <20261201183859.2704824-2-dghosh@juniper.net>
- <sashiko-outbox-243998@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-243998@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xYWwM-00000002rSN-3vfF
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:56306
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 6
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfKWs+wgVyhHdb+TpT5Ee53mrx+MypePMsFyKt4q4pAC7vWjIrcxbGRjNf6FR7T0N4zij6Bj5Fk9VEh1GD1RuhcJsAGcaguauXDZ9gB7rF1ptsjEnwxXn
- F613atH2x+37vHKtHOzIG4xVxFaHa9a9/7OrG6hTsU8LZqDGQui7QSFr37OEN1DFimExxiNiHtMiOsK0ze3bv9/7WYEfR5qDcPS6Y+5NAqq+MrWx1vTsQoif
+X-Exchange-RoutingPolicyChecked:
+	F3XoAGpH234Ef2IjoVvTyUoikiIjJLclZAyeOZF7HJu6I0D8I5sCblY1B5lymmGEmAj+eZp3OzO+cmc6PWYm8VcVUq2D2AX4FFVCUj5m2IyVlZLUAi2IeZQvcic8570lZkCrRFRCxnnMIGHKjdfWEnYzqnAv2X3XtkfIK2GdXduUpyOqlppV8j/P6ySK9BuQcItEDUVYnncVKWTlZgZVw+1winMQURF0BoDKmYsR2a7Z+PbXx9zoM7OGL5rTJqVbRZkwBySyAwL+JVANAAxKBxjqz3oUQypQA3mL5Fd12vlv5LMo3GL3k0WnGZBGyu9d+MgtHRnXVuEHGaEy0rAT2A==
+X-OriginatorOrg: sitime.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: LVWPR20MB994915.namprd20.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b0770da5-5ece-49a2-38f4-08df5006123b
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 23:51:51.5008
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 8fb55916-cf10-4b0d-96f4-cf3952657263
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: aXXxQCrYpO2AeLsgaRvnnMDi4lvtcT5soy8671majY4UboYWTcurdV3Qe1RjMv2p/I5sE50vfeKXZlTL7zOfpw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR20MB6330
+X-MDID: 1796169114-QfrCzNK_0PNA
+X-PPE-STACK: {"stack":"us1"}
+X-MDID-O:
+ us1;ut7;1796169114;QfrCzNK_0PNA;<arouhi@sitime.com>;b6d280da377955a6858babcfcf82cc25
+X-PPE-TRUSTED: V=1;DIR=OUT;
 
-On 12/1/26 10:48, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] docs: hwmon: broken max20754 toctree entry in
->    Documentation/hwmon/index.rst
-> - [Low] hwmon: (max20751) Kconfig and sysfs doc not updated for MAX20754
-> --
-> 
-> commit f8c1a12d192b45df3e5f2a2b4fe1c6ed4c75f02e
-> Author: Georgi Vlaev <gvlaev@juniper.net>
-> 
-> hwmon: (max20751): Add support for MAX20754
-> 
-> This commit adds support and documentation for the Maxim MAX20754 PMBus power
-> controller to the max20751 driver.
-> 
->> diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
->> index ddfcd077d96e7..f6b489260b30c 100644
->> --- a/Documentation/hwmon/index.rst
->> +++ b/Documentation/hwmon/index.rst
->> @@ -173,6 +173,7 @@ Hardware Monitoring Kernel Drivers
->>      max17616
->>      max20730
->>      max20751
->> +   max20754
->>      max20826
->>      max20830
->>      max20860a
-> 
-> [Severity: Low]
-> Does adding max20754 to the toctree in Documentation/hwmon/index.rst break
-> make htmldocs?  MAX20754 is documented in Documentation/hwmon/max20751.rst
-> rather than in a separate Documentation/hwmon/max20754.rst file.
-> 
-> [ ... ]
-> 
-Yes, this is wrong.
+On Fri, 20 Nov 2026 22:58:28 +0000, sashiko-bot@kernel.org wrote:
 
->> diff --git a/drivers/hwmon/pmbus/max20751.c b/drivers/hwmon/pmbus/max20751.c
->> index e85676433dca1..92103ca5b5758 100644
->> --- a/drivers/hwmon/pmbus/max20751.c
->> +++ b/drivers/hwmon/pmbus/max20751.c
->> @@ -1,6 +1,6 @@
->>   // SPDX-License-Identifier: GPL-2.0-or-later
->>   /*
->> - * Hardware monitoring driver for Maxim MAX20751
->> + * Hardware monitoring driver for Maxim MAX20751, MAX20754
->>    *
->>    * Copyright (c) 2015 Guenter Roeck
->>    */
->> @@ -12,27 +12,47 @@
->>   #include <linux/i2c.h>
->>   #include "pmbus.h"
->>   
->> -static struct pmbus_driver_info max20751_info = {
->> -	.pages = 1,
->> -	.format[PSC_VOLTAGE_IN] = linear,
->> -	.format[PSC_VOLTAGE_OUT] = vid,
->> -	.vrm_version[0] = vr12,
->> -	.format[PSC_TEMPERATURE] = linear,
->> -	.format[PSC_CURRENT_OUT] = linear,
->> -	.format[PSC_POWER] = linear,
->> -	.func[0] = PMBUS_HAVE_VIN | PMBUS_HAVE_VOUT | PMBUS_HAVE_STATUS_VOUT |
->> -		PMBUS_HAVE_IOUT | PMBUS_HAVE_STATUS_IOUT |
->> -		PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_TEMP |
->> -		PMBUS_HAVE_POUT,
->> +enum chips { max20751, max20754 };
->> +
->> +static struct pmbus_driver_info max20751_info[] = {
->> +	[max20751] = {
->> +		.pages = 1,
->> +		.format[PSC_VOLTAGE_IN] = linear,
->> +		.format[PSC_VOLTAGE_OUT] = vid,
->> +		.vrm_version[0] = vr12,
->> +		.format[PSC_TEMPERATURE] = linear,
->> +		.format[PSC_CURRENT_OUT] = linear,
->> +		.format[PSC_POWER] = linear,
->> +		.func[0] = PMBUS_HAVE_VIN | PMBUS_HAVE_VOUT |
->> +			PMBUS_HAVE_STATUS_VOUT |
->> +			PMBUS_HAVE_IOUT | PMBUS_HAVE_STATUS_IOUT |
->> +			PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_TEMP |
->> +			PMBUS_HAVE_POUT,
->> +	},
->> +	[max20754] = {
->> +		.pages = 1,
->> +		.format[PSC_VOLTAGE_IN] = linear,
->> +		.format[PSC_VOLTAGE_OUT] = linear,
->> +		.format[PSC_TEMPERATURE] = linear,
->> +		.format[PSC_CURRENT_OUT] = linear,
->> +		.func[0] = PMBUS_HAVE_VIN | PMBUS_HAVE_STATUS_INPUT |
->> +			PMBUS_HAVE_VOUT | PMBUS_HAVE_STATUS_VOUT |
->> +			PMBUS_HAVE_IOUT | PMBUS_HAVE_STATUS_IOUT |
->> +			PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_TEMP |
->> +			PMBUS_HAVE_TEMP2,
->> +	},
->>   };
-> 
-> [Severity: Low]
-> Should SENSORS_MAX20751 in drivers/hwmon/pmbus/Kconfig and the Sysfs entries
-> table in Documentation/hwmon/max20751.rst also be updated for MAX20754?
-> Kconfig only mentions MAX20751, and Documentation/hwmon/max20751.rst does not
-> document the temp2 attributes enabled by PMBUS_HAVE_TEMP2 or note that the
-> power1 attributes apply only to MAX20751.
-> 
-Please make these changes.
+> > +
+> > +   sitdev->irq_ack_fails =3D 0;
+> > +
+> > +   kthread_mod_delayed_work(sitdev->kworker, &sitdev->work, 0);
+> > +   return IRQ_HANDLED;
+> > +}
+>
+> [Severity: Medium]
+> As reported by Jakub Kicinski on v15 [1], can sit9531x_irq_thread_fn()
+> trigger a level-triggered interrupt storm if the device profile routes a
+> sticky latch outside the eight registers cleared by
+> sit9531x_clear_notifications() to INTRB?
+>
+> The driver does not program the INTRB mask registers, and
+> sit9531x_eeprom_state_report() reads the sticky SIT9531X_REG_EEPROM_NOTIF
+> register at probe and leaves its bits set.  If an unmonitored latch like
+> SIT9531X_REG_EEPROM_NOTIF drives INTRB low, sit9531x_clear_notifications(=
+)
+> succeeds without deasserting the line and sit9531x_irq_thread_fn() return=
+s
+> IRQ_HANDLED on every pass, preventing the spurious-IRQ detector from step=
+ing
+> in while firing continuous I2C transactions.
 
-Thanks,
-Guenter
+In v17 the handler and the poll read every documented notification
+latch, EEPROM_NOTIF and NOTIFY_5 included, and write back only the bits
+found set. An interrupt with no latch set returns IRQ_NONE, so the
+core's spurious-interrupt detection can disable a line another source
+holds low.
 
+> > +   } else {
+> > +           *status =3D DPLL_LOCK_STATUS_UNLOCKED;
+> > +   }
+> > +
+> > +   if (status_error && chan->inner_lol)
+> > +           *status_error =3D DPLL_LOCK_STATUS_ERROR_UNDEFINED;
+>
+> [Severity: Medium]
+> Should setting *status_error =3D DPLL_LOCK_STATUS_ERROR_UNDEFINED for
+> chan->inner_lol move inside the else if (chan->inner_lol) branch?
+>
+> Because it sits after the if/else-if chain, an unused PLL (!chan->active)
+> whose inner_lol bit is set still reports DPLL_LOCK_STATUS_ERROR_UNDEFINED
+> alongside DPLL_LOCK_STATUS_UNLOCKED, and sit9531x_dpll_changes_check() wi=
+ll
+> emit change notifications if inner_lol toggles on an inactive PLL.
+>
+> [1] https://lore.kernel.org/r/20261117021814.2220156-1-kuba@kernel.org
+
+Agreed. In v17 the lock error is set only for an active PLL with inner
+loss of lock; an unused PLL reports UNLOCKED with no error and sends no
+notification.
+This email message and any attachments are for the sole use of the intended=
+ recipient and contain proprietary and/or confidential information that may=
+ be privileged or otherwise protected from disclosure. Any unauthorized rev=
+iew, use, disclosure, copying or distribution of the information included i=
+n this message and any attachment is prohibited and may be unlawful. If you=
+ are not an intended recipient, please contact the sender by reply email an=
+d permanently delete and destroy the original message and any attachments, =
+and any printouts or copies of the message and attachments to the original =
+message. Thank you.
