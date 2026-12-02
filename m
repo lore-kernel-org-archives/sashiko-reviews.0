@@ -1,100 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796229886;
-	b=ep2Yu6QvghBEHXdAN2qFNNgL+hE94Qd32YrPsnFWIzL1a0kqG8gscNDV7rU+6fwXgZRa
-	 ZbrNoN/VJFD5Pg12JMIhR9jRi+T00ct2tudZABJacQTowKuBh99Z1Lek8V9P7nCtH0sTi
-	 nyucnnNE+BbyLGyys08e4/3qL3e98kh3Wa/EywR6e8ysBZ4A3ENS/3ChekYr2lp55eqbr
-	 j2Qrx0hpXhPh1oe95BqnTWEf0c1DvzIXDVWQXFfcfc7TWxU7Tl15F2yFLh5gM8AsOssWa
-	 gVz5646ysLEGVCu9I/kqA0HU5R0iKfzbGr3yGjAdLR5Hre8648guLAck//6uRdkDlHw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229886;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=REl+8Rr2sfruQzsw8jG2CM0rqIERwEhw7FO1zJoTI0s=;
-	b=5DjBniTgJUcPXCBjgHYPhHxBEh2fRU5ehRHlE6DJEfg4x586uBrHxUTdcGTcKEHti/eu
-	 XAdiWKAEbR6unKqyMN6Q8wX6P+LqPkVdanCa8VWK4JdtCoEdeCMCl/ddS81OY70DATgoQ
-	 nc8Yg1NrHNZZ/nTsBZf0jusOZ+zOwPATDq+DgvrmRTRWGTJE5ahzyR7CfjrBHkD/FWRy4
-	 hlOWP6ffBLf/6hhKTxEAyAEGdk/FNIRLwHTnsYyoJAEWYjEdnScvC/puaNc+QjVPd0eRK
-	 cQgtxNxrtjnPrhIrIQQrPIbtliIDPcIbslFonL9FOUiyGOwiEEJBKrHhjMOX/YChVtw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cqvlUl8V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.245.196.96
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796230303;
+	b=x/QDa++dPg5R0iTPZzPyPsv4XVwTqh9Uy5DXwIkOHVuENZaZ+eO45w0Qm0rJFSeAMSiy
+	 JY3PkQ2UiNlVcMvyFeKpFU+iSm+N1LWtethSKewZZcjsZwdjv4REPGQ3xNBncXeuQ4KVs
+	 lirKKJMiDeTUUlxQUefd4CFy89aM9WMnEULfzkc82qF8PO20rFvTtVvMXDinJ8KMI6CFI
+	 vtWzzzh7HKxvnexjpA9JQFuH8BjfeJCY6ThIZX4zSY/PK8mSW1G5oykPw1p/0DGJ26qwh
+	 GnHNZdV8Bk5FAhCVH0nLPRbaPcE81oA9AWRWA6bZ0Z8g0UMd6FZuKSyiRkP4dldEbKA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230303;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ymzazevqnRXnD2MrFYnkbrCEd4y2xFp78x+KZHsE0v4=;
+	b=HFXexfLBkM1gjwzHHrdepjImgWPYwrXOynfr7ayI/MSMwYHlRVhr0IxvtzkwqA90Qj7I
+	 29AWJsqcTQ4V5UqLh4KERFrH0Tu5dmtogECPHTSUzPH0/BkSR8my6PJgIojlde+eB3t8b
+	 K9s0vkyrNY0kr0r2gpLD1n+xiwZcZCi6uoAt4gDrqayUXZSfLHcT49NStqNIhI8QYT0E8
+	 TK6prC5u+VxkPk1nBGNlXqdxgk198lKNTBEZv2sCM6ByzMa4XCLeGrH4vH92BZ3r+Uf0Z
+	 m4GGsrFPXW/PwFoI6Zv1SP8IQ9TbrUI6hCsG2Fu7p+MkLzmCRY5FBEUvWtFKExpHZqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nod.at;
+	spf=fail smtp.mailfrom=nod.at;
+	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=xS4b1Gy2;
+	dkim=pass header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=NW0bFNgX;
+	arc=none smtp.remote-ip=188.245.196.96
+Received: from calculus.sigma-star.at (calculus.sigma-star.at [188.245.196.96])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F4F1606A323
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 16:44:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F4F1606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37289606A323
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 16:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37289606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nod.at
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nod.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cqvlUl8V
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38644aedba1so22374674eec.0
-        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 08:44:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796229885; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UksdFSzhr2HCpWqLmnRwRTREz6Y5O184DzMiSBLXwkmJ1DcSOCs0xuHdVnrz5s89Hg
-         jf8Zq1xMfmt0EIef1drfH6ePp5bG2HVcQw+Cqb2wQkuIesbGg3n8RL8imcTe41g5zdQx
-         BDvIjlHZCG1hwqJpp0PyJ6NAVTRJ4TDEoM9Gz/yJ3z9aY7HuV7FALQaOTdiDCpEPLJKg
-         CLyFcZHMuIaGLLlxkpfnJIWD2KHX6uckPss+P08QLxSfavvcx2/gstqhEi6wK2OvIYpS
-         wjJIxe905itB3fIyE46SI15WtU1H8ONU7TC1S1VH1wR9QOGMdG0Vo7y2YFe/4bzXCx6W
-         g1OA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=REl+8Rr2sfruQzsw8jG2CM0rqIERwEhw7FO1zJoTI0s=;
-        fh=EtSRKTdzBJlCJWD/dsrLRrD1Ar7bBWD8vS87NoUxsRc=;
-        b=oWseDQwv7lZJ6BSb4j6xa5lCWy1g2x+Xzx83jmanS++OnHMrZt/tWsIKfkwlDj6fWq
-         3YxH/ftEd3th61GRw79QENikQDFXfK34IMT7mb8sOZRrA0akoK8XgAF9eQWl3P+hI4OU
-         Ll7aUvX6N/smyPcPszh2kGBPIId+FOwhUpYdhJeak9SEPE3/2HXbzmxwqTiGZA1I6zKy
-         A+hweaI9V0tsjnjMW78vdYRJ3T2IHr2dbld82zxpKrlKKsrJL1jW8lM7vppUjPWhRk8C
-         uKW3eoM/95KCsjtjj2jgWuXs+ADJis9ZUsCRReB/IzhzNMrUc1M8xkBIkI5lu5PVPynY
-         W9Ew==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796229885; x=1796834685; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=REl+8Rr2sfruQzsw8jG2CM0rqIERwEhw7FO1zJoTI0s=;
-        b=cqvlUl8VHAKPHQ8bR0TKEF3y3Ry3PN15vKtnUn2Utau0rS9qnkWBwDdBHlU96dcKh/
-         VxeFHanTo5LcTOD+Z1TuJhKhzR+mDcQz6FtdhBTZGMciGxh9yTnBLrF0MuT5jFCTH9gj
-         lT8bQanqjdhLWURvdmIFgvIEUoUUJqzid7L2Glsjs+CYPsmyDutVYiuvxl2hIimLdRmt
-         qTBQWgAg8qrVCkSFmxId0Tf/jRn1YVtCL2NwcDygF+C843BxFaM7/4vtCoVDpt1TH9ag
-         Ilfu0prh4GshJJimuBZWnzv8lufNHyoqiy7SobsrSLaZ10cUwzLBfCuIWSHZT7OguSbD
-         mmTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796229885; x=1796834685;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=REl+8Rr2sfruQzsw8jG2CM0rqIERwEhw7FO1zJoTI0s=;
-        b=STXEBSrAZyrHd7M50WhqkFxSRLU96A6ou7Wg2IOVEIT3Xd+kkFj9fYrNR+IExie1EQ
-         QOCqVD+99k/bgWBVoxB0DEiHHUxsWIlx5MSzNi0R+nQs0Eyydv+thqv1Fw3VLIez/rFG
-         VKO3wFqhVefyZfyDb7QcOztmQPiIyd210DJye3/qpbAdM23RNq5Y00PcAMbQaQr88ip9
-         RsWkU44vBX7LDQbGAoJB7D4mjrt0fV39i1NUUzmSRJHJbW/n9D5o+mDiM1LJ3gMIDQYz
-         GWmOlmK+ZEAVUV7bwDlr66QA6qOMPxVJTs90IOIeDaamgGxuu8rlAltCqPu+dOyHpYrm
-         MIaA==
-X-Gm-Message-State: APuU4Z8JfPRiYV95RM+KWP0stOL2DMvGgk2N1m/X+CZFzqS5JwemQ4ic
-	6V8/uGSQ8AgOdKdPy3XOEfa7g+0WxWdsmVhBUeIiagd3FUCvbM1/sCJRDIMKct6UnYYDXfyCMRb
-	W0jvv+bzLUMzy9NTE8Di/t6gRu5MP/ys=
-X-Gm-Gg: AZFdTZewPTq54ynl/C2Uj6eGoGMw20J5bit7DyBtRrbkrKDfjHrFdQzhZcme9Vu5dEC
-	/e+9wGgAp0xsnwPyu+4Yk3HViMYsFLVsMfnIzgFENc3Kc7hTGTgCumavN+mrx8FxHH0gGMUyzm5
-	bSnAdN7hJVhvugs7AjsZoDu5oRuth/ffQVTqni5BzxCKU9B6AaQ2r9zCfCuLasIXmqHHZpPbyHz
-	VulljqYoFhKKKOuTmWqU5a3D2ZHD0l1gUedMmmGcjxiVYMNL/y9Ya2g2TAgIz3nn5aNPySOhwO+
-	qGUSuAVSm9N0SfvsiZcQTYVFKTgkRUkSkZ117snoofPhEBQBEFFDGajS48YtR6zGuPfnYFMxSBW
-	45Y1uiNDWqg0vLMfNXSIFvWJ/T6bjvDrz24BI4waNnN3u0XzevPJylhNGb4Ykp6EJ5MPX2CYgP+
-	P3SF0lp9EVvmDkRY4ao6nYrpGO2BlS/g==
-X-Received: by 2002:a05:7300:fb97:b0:381:6ac8:ef2e with SMTP id
- 5a478bee46e88-3856ff5db0bmr55859574eec.25.1796229885332; Wed, 02 Dec 2026
- 08:44:45 -0800 (PST)
+	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=xS4b1Gy2;
+	dkim=pass (2048-bit key, unprotected) header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=NW0bFNgX
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260901; d=nod.at; c=relaxed/relaxed; r=y;
+	h=Date:Message-ID:Subject:To:From; t=1796230278; bh=ymzazevqnRXnD2MrFYnkbrC
+	Ed4y2xFp78x+KZHsE0v4=; b=xS4b1Gy2Rwg/p45EQQFS8MJAui1qMIyGVhFqEbzAazQm1CVPtN
+	S1+aqgk/oHqveI3b6ynPNSyEpZ4liBnRI2CA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260901; d=nod.at; c=relaxed/relaxed; r=y;
+	h=Date:Message-ID:Subject:To:From; t=1796230278; bh=ymzazevqnRXnD2MrFYnkbrC
+	Ed4y2xFp78x+KZHsE0v4=; b=NW0bFNgXilsD/EBf+a7JzJOTbkBDnTzlHB1mdWw8vmnwNTiXE0
+	fRVQ/8UtqE2ARtWFnvt+wB13jw/p4Yvn09uwvAj/LlStWVaLIAhSdeoJzkX3tSYBtNOPonD8G0U
+	McgncD/BakcVmIFqGe9l3FUOWgt0R7kh9km2uyNHkTcNfmeiZqMsAZ1goU8GLzkVxCp74lfZ3PB
+	R6CnUkhtaRspq8dXLJy6jO7yad1TTh4Jqbmj8/K4JCDY/IvyC6rg9z8xmVhsG6cpApaDitTp5Vl
+	BfNVPUuzthc1mO4PCObmbwM1UYrQmDApXh0pp8dd3/2XOWL3gGvzDiQVhUBHFIR3OFw==;
+From: "Richard Weinberger" <richard@nod.at>
+To: <sashiko-reviews@lists.linux.dev>, "Tristan Madani" <tristmd@gmail.com>,
+ "David Woodhouse" <dwmw2@infradead.org>
+Cc: "Haris Iqbal" <haris.iqbal@linux.dev>, "KaiGai Kohei"
+ <kaigai@ak.jp.nec.com>, <linux-mtd@lists.infradead.org>, "Tristan Madani"
+ <tristan@talencesecurity.com>,
+ <syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com>
+Subject: =?us-ascii?Q?AW:_[PATCH_v4]_jffs2:_free_xattr_refs_before_deletin?=
+ =?us-ascii?Q?g_inode_cache_in_jffs2=5Fdo=5Fclear=5Finode?=
+Message-ID: <mx6d4p9q.05e3190c-c914-4031-85d1-52c00da9a2c6@nod.at>
+In-Reply-To: <sashiko-outbox-246013@kernel.org>
+References: <20261202142230.2786265-1-tristmd@gmail.com>
+ <sashiko-outbox-246013@kernel.org>
+Date: Wed, 2 Dec 2026 16:51:18 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,110 +69,159 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123150224.199601-1-clamor95@gmail.com> <20261123150224.199601-5-clamor95@gmail.com>
- <sashiko-outbox-229503@kernel.org> <20261202164246.GN43081@kernel.org>
-In-Reply-To: <20261202164246.GN43081@kernel.org>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Wed, 2 Dec 2026 18:44:33 +0200
-X-Gm-Features: Aa3M54r-stY9--vJmOy4zup4uBrpQj0HVB53PFw80UOERiM-W0Hb3tt6SrRJxxw
-Message-ID: <CAPVz0n0xfz56ok_5qZFCa8MSK=zf89_ZiPFZWh7m3Z78CJeL6Q@mail.gmail.com>
-Subject: Re: [PATCH v6 4/5] mfd: max8907: Convert to use device managed
- poweroff handler
-To: Lee Jones <lee@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org, 
-	mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-=D1=81=D1=80, 2 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 18:42=
- Lee Jones <lee@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> On Mon, 23 Nov 2026, sashiko-bot@kernel.org wrote:
->
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Medium] mfd: max8907: max8907_i2c_probe() drops
-> >   maxim,system-power-controller check
-> > --
-> >
-> > commit b8bc64d186feb8ec318721e193d4a0bf70c6eebf
-> > Author: Svyatoslav Ryhel <clamor95@gmail.com>
-> >
-> > mfd: max8907: Convert to use device managed poweroff handler
-> >
-> > This commit replaces devm_register_sys_off_handler() with
-> > devm_register_power_off_handler() and switches the DT check from
-> > maxim,system-power-controller to of_device_is_system_power_controller()=
-.
-> >
-> > > diff --git a/drivers/mfd/max8907.c b/drivers/mfd/max8907.c
-> > > index f1cabb666d8ed..5d17971a8e9ab 100644
-> > > --- a/drivers/mfd/max8907.c
-> > > +++ b/drivers/mfd/max8907.c
-> > > @@ -189,8 +189,6 @@ static int max8907_i2c_probe(struct i2c_client *i=
-2c)
-> > >     struct device *dev =3D &i2c->dev;
-> > >     struct max8907 *max8907;
-> > >     int ret;
-> > > -   bool pm_off =3D of_property_read_bool(dev->of_node,
-> > > -                                   "maxim,system-power-controller");
-> > >
-> > >     max8907 =3D devm_kzalloc_obj(dev, struct max8907);
-> > >     if (!max8907)
-> > > @@ -241,12 +239,10 @@ static int max8907_i2c_probe(struct i2c_client =
-*i2c)
-> > >     if (ret)
-> > >             return dev_err_probe(dev, ret, "Failed to add MFD devices=
-\n");
-> > >
-> > > -   if (pm_off) {
-> > > -           ret =3D devm_register_sys_off_handler(dev, SYS_OFF_MODE_P=
-OWER_OFF,
-> > > -                                               SYS_OFF_PRIO_DEFAULT,
-> > > -                                               max8907_power_off, ma=
-x8907);
-> > > +   if (of_device_is_system_power_controller(dev->of_node)) {
-> > > +           ret =3D devm_register_power_off_handler(dev, max8907_powe=
-r_off, max8907);
-> > >             if (ret)
-> > > -                   return dev_err_probe(dev, ret, "failed to registe=
-r sys-off handler\n");
-> > > +                   return dev_err_probe(dev, ret, "failed to registe=
-r power-off handler\n");
-> > >     }
-> > >
-> > >     return 0;
-> >
-> > [Severity: Medium]
-> > Should max8907_i2c_probe() continue checking the legacy
-> > maxim,system-power-controller property as a fallback alongside
-> > of_device_is_system_power_controller()?
-> >
-> > of_device_is_system_power_controller() only checks the standard
-> > system-power-controller property.  In commit "regulator: dt-bindings:
-> > maxim,max8907: Convert to DT schema" earlier in this series,
-> > Documentation/devicetree/bindings/regulator/maxim,max8907.yaml keeps
-> > maxim,system-power-controller as a deprecated property rather than
-> > removing it, and commit "mfd: max8907: Remove platform_data based probi=
-ng"
-> > notes that external DTBs may exist.  On a board booting with an existin=
-g
-> > DTB that uses maxim,system-power-controller, max8907_i2c_probe() will n=
-ow
-> > skip registering the power-off handler, leaving the system unable to po=
-wer
-> > off via the PMIC.
->
-> Do I assume that your silence means that you do not agree?
->
-> I usually like submitters to at least acknowledge the warning.
->
-
-Literally in the commit message:
-
-"There are no in-kernel users of maxim,system-power-controller property and
-all new users will use generic system-power-controller so check for the
-legacy property can be removed."
-
+Am Wed, Dec 2, 2026, 15:54 schrieb sashiko-bot@kernel.org:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] jffs2: slab use-after-free and double-free via
+>   jffs2_xattr_free_inode()
+> - [Medium] jffs2: race in jffs2_do_clear_inode() sleeping before
+>   jffs2_del_ino_cache()
 > --
-> Lee Jones
+>=20
+> commit f0babf6847b43591c83eb9e29c15e43ea415f4c6
+> Author: Tristan Madani <tristan@talencesecurity.com>
+>=20
+> jffs2: free xattr refs before deleting inode cache in jffs2_do_clear_inod=
+e
+>=20
+> This commit calls jffs2_xattr_free_inode() before jffs2_del_ino_cache() i=
+n
+> jffs2_do_clear_inode() to clear any remaining xattr references on the
+> inode cache entry before deleting it.
+>=20
+> > diff --git a/fs/jffs2/readinode.c b/fs/jffs2/readinode.c
+> > index 1caabff9dc910..9ff780e5f65f1 100644
+> > --- a/fs/jffs2/readinode.c
+> > +++ b/fs/jffs2/readinode.c
+> > @@ -1439,8 +1439,10 @@ void jffs2_do_clear_inode(struct jffs2_sb_info *=
+c, struct jffs2_inode_info *f)
+> > =20
+> >  	if (f->inocache && f->inocache->state !=3D INO_STATE_CHECKING) {
+> >  		jffs2_set_inocache_state(c, f->inocache, INO_STATE_CHECKEDABSENT);
+> > -		if (f->inocache->nodes =3D=3D (void *)f->inocache)
+> > +		if (f->inocache->nodes =3D=3D (void *)f->inocache) {
+> > +			jffs2_xattr_free_inode(c, f->inocache);
+> >  			jffs2_del_ino_cache(c, f->inocache);
+> > +		}
+> >  	}
+> > =20
+> >  	mutex_unlock(&f->sem);
+>=20
+> [Severity: High]
+> Does calling jffs2_xattr_free_inode() here cause a use-after-free and
+> double free of struct jffs2_xattr_ref and struct jffs2_xattr_datum?
+>=20
+> Each on-flash xattr node is tracked by a physical jffs2_raw_node_ref in
+> c->blocks whose next_in_ino list terminates directly at the
+> jffs2_xattr_ref or jffs2_xattr_datum object:
+>=20
+> fs/jffs2/nodelist.h:jffs2_raw_ref_to_ic() {
+> 	while(raw->next_in_ino)
+> 		raw =3D raw->next_in_ino;
+>=20
+> 	/* NB. This can be a jffs2_xattr_datum or jffs2_xattr_ref and
+> 	   not actually a jffs2_inode_cache. Check ->class */
+> 	return ((struct jffs2_inode_cache *)raw);
+> }
+>=20
+> jffs2_xattr_free_inode() is an unmount teardown helper that immediately
+> frees ref and xd back to their slab caches without unlinking or obsoletin=
+g
+> their raw_node_ref chains in c->blocks.  In the normal unmount path,
+> jffs2_free_ino_caches() runs right before jffs2_free_raw_node_refs()
+> bulk-frees the raw_node_ref arrays.
+>=20
+> When jffs2_do_clear_inode() runs earlier (for example during runtime
+> eviction after jffs2_iget() fails and obsoletes an inode's dnodes while
+> pino_nlink > 0, or during unmount before jffs2_put_super() flushes the
+> write buffer), the physical raw_node_ref entries for the xattrs remain
+> live in c->blocks.  Later calls to jffs2_raw_ref_to_ic() during garbage
+> collection (jffs2_garbage_collect_pass()), eraseblock cleanup
+> (jffs2_remove_node_refs_from_ino_list()), or write-buffer recovery will
+> follow raw->next_in_ino into the freed xattr_ref and xattr_datum objects
+> (and dereference the freed inocache via ref->ic) and free them a second
+> time via jffs2_release_xattr_ref() and jffs2_release_xattr_datum().
+>=20
+> [Severity: Medium]
+> Can sleeping in jffs2_xattr_free_inode() after setting the inocache state
+> to INO_STATE_CHECKEDABSENT also allow a concurrent reader to claim the
+> same f->inocache before jffs2_del_ino_cache() unlinks it?
+>=20
+> jffs2_set_inocache_state() sets f->inocache->state to
+> INO_STATE_CHECKEDABSENT, wakes c->inocache_wq, and drops c->inocache_lock
+> while f->inocache is still linked in c->inocache_list.  When
+> jffs2_do_clear_inode() is reached via iget_failed(), the VFS inode has
+> already been unhashed, so another thread calling jffs2_iget() for the sam=
+e
+> inode number is not serialized by the VFS inode cache:
+>=20
+> CPU0                              CPU1
+> jffs2_do_clear_inode()
+>   jffs2_set_inocache_state(...,
+>     INO_STATE_CHECKEDABSENT)
+>   jffs2_xattr_free_inode()
+>     down_write(&c->xattr_sem)
+>       [blocks]
+>                                   jffs2_iget()
+>                                     jffs2_do_read_inode()
+>                                       f->inocache =3D jffs2_get_ino_cache=
+()
+>                                       /* sees INO_STATE_CHECKEDABSENT */
+>                                       f->inocache->state =3D INO_STATE_RE=
+ADING
+>                                     /* fails as nodes =3D=3D inocache */
+>                                     iget_failed()
+>                                       ...
+>                                         jffs2_do_clear_inode()
+>                                           jffs2_xattr_free_inode()
+>                                           jffs2_del_ino_cache()
+>                                             jffs2_free_inode_cache()
+>   jffs2_del_ino_cache()
+>     jffs2_free_inode_cache()  <-- use-after-free / double free
+>=20
+> Both threads end up running jffs2_xattr_free_inode() and
+> jffs2_del_ino_cache() on the same inocache entry.
+
+I fear sashiko is right.
+
+How about something like that?
+diff --git a/fs/jffs2/readinode.c b/fs/jffs2/readinode.c
+index 1caabff9dc91..551677927025 100644
+--- a/fs/jffs2/readinode.c
++++ b/fs/jffs2/readinode.c
+@@ -1410,6 +1410,20 @@ int jffs2_do_crccheck_inode(struct jffs2_sb_info *c,=
+ struct jffs2_inode_cache *i
+ 	return ret;
+ }
+=20
++/*
++ * xrefs point to their inode cache and GC reaches them via the raw node
++ * refs, so an inode cache with xrefs has to stay until
++ * jffs2_free_ino_caches() tears down both.
++ */
++static bool jffs2_ic_has_xrefs(struct jffs2_inode_cache *ic)
++{
++#ifdef CONFIG_JFFS2_FS_XATTR
++	return ic->xref;
++#else
++	return false;
++#endif
++}
++
+ void jffs2_do_clear_inode(struct jffs2_sb_info *c, struct jffs2_inode_info=
+ *f)
+ {
+ 	struct jffs2_full_dirent *fd, *fds;
+@@ -1439,7 +1453,8 @@ void jffs2_do_clear_inode(struct jffs2_sb_info *c, st=
+ruct jffs2_inode_info *f)
+=20
+ 	if (f->inocache && f->inocache->state !=3D INO_STATE_CHECKING) {
+ 		jffs2_set_inocache_state(c, f->inocache, INO_STATE_CHECKEDABSENT);
+-		if (f->inocache->nodes =3D=3D (void *)f->inocache)
++		if (f->inocache->nodes =3D=3D (void *)f->inocache &&
++		    !jffs2_ic_has_xrefs(f->inocache))
+ 			jffs2_del_ino_cache(c, f->inocache);
+ 	}
