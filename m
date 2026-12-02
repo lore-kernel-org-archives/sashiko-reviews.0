@@ -1,44 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181298;
-	b=PT3d0J5tRvXTpwPaYJBAnWc84WBwl84NTjss6w10XJKlAzrv0t3G85gFAMfhfqWUKpzS
-	 DKjZK+sikRNH3CSAw4c4TcIpHAJJeDsZExq01W7G5eYKkl8qJ9Z8fizNGDtJY5x4LGcLT
-	 R9Fl+EnKJjIfVFlk7ny6jjPEAlF3AZD4RtYlEemxX+kisL8zdfYrFDVZlNwUQXUBQLe9+
-	 +WKplbYjXv1FncxdjCDYdI5oXC4zi8rnOr5/YPasUvGMublAZmSKn8r55z7C9KyrTGUc6
-	 R8oye3cGpIG3LFB3md8L4Lg/VsHbROSWFbpjG/TtZUL3JEqjAShCJmSKMLjVDm41V6Q==
+	t=1796190320;
+	b=bzZFVxoNbqDAWxhDrUb/aMDrXkgr2cIWjdDxsY10kCN7AOXwpXsFHXeeIDrNYSlzFsMa
+	 Gr4ToawKEEEVqWINKnUufLXHKd7rLSyCLTng+YGmajJjUdpKD3MAZzYkPUXwpVnqpba+m
+	 OCWlBptYXnREGpiZ2oGYpjRFhJdxz+iyLTfFLeVJQQGXZ8fY76dQ4Jrjs1oDSUEs24NEJ
+	 Ugq6Lc/xic6Obma/WWNKTa8WSluTw/cHEQ3e2//i5srDZG2hQU2smFmXvJMT7ruF2lHMC
+	 5yg31RFUyTDncHg80MC5evPbjxAEuHUyMEWflBjei4vF39zYUSdPTU5F30CHR6xvQpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181298;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=zhPksHL8dUZ1MQaluq+vrWtQ/viEZdJBbyt/AU6Xsj8=;
-	b=zlf4P4gJO+eZzK645BR0RTQONV6ufGwQ92GpvuaoLnxfgjKwLAFHjxiqQ52Rz0xCxyTu
-	 uSkNrjJbyjXKyTLkGkaRt3q50D2wgq8fKH1xQyKIE3qSEJMu5tw1zCAQfhTCPJkcjrl6k
-	 8Qt38KeHRZS7ppUqOtOyVf7UbNZjvAFixouVZQ1un/DfDgJBmu1ThQHEiq4jvmJg2gnSk
-	 07hASeHUBi7gQnJcJLy0cllOUISfEAP14uISjt4qtmFiZMaH1XqhJIf2nO9JeOgmasW2j
-	 8pJY7pWZmiMwBF+uP4cY671bFuecNtcVzoOPrta+ukUU23vsFg7z/6hM5ktAlMjYm5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796190320;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=hN2OluNVj5vASK7hGZCaSnV9TSKQnDhFd0/tPA0KAPw=;
+	b=nANSncVORkqDfLaWGg+bfn1H5OcWpU1QVzqtRst5L79s+iKlDkrxGTbQ/lXKlsVbohi0
+	 UqgDTkUgcPa7rVdZTWBBpqAIgY9YkCaycUPNwuASdFgaU7tEC9wz9xGQNeUIZUgfAL/wF
+	 E6pRyJdiG7mDHPrgahUD4rLvMm1CwnSKSXaXN1BugGamPQVtcwS7ZqmEiPojHPaCY6acV
+	 nvjnLh7iWGJBgH3H5ZoVDM7OXDRYACGyzH5HrdlPcD0K36YAU8cBQ5aRoqd+Q5yQZMmwr
+	 WiCPVBjnE4nQhDxB/+hMjcfObgsWncq8lfTPFd5AK6vEKC1kpwkq4207EO6NDaDYCng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=GlOG6mYk;
-	arc=none smtp.remote-ip=160.236.53.72
-Received: from mail-m1602365372.xmail.ntesmail.com (mail-m1602365372.xmail.ntesmail.com [160.236.53.72])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=RvZKy1T+;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EEE1606A322
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 03:14:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EEE1606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF286606A339
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 05:45:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF286606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=GlOG6mYk
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56c2ce0a6;
-	Wed, 2 Dec 2026 11:14:46 +0800 (GMT+08:00)
-Message-ID: <65a8a4e2-060e-47df-91a0-215ca9b82815@rock-chips.com>
-Date: Wed, 2 Dec 2026 11:14:46 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=RvZKy1T+
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796190316; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=hN2OluNVj5vASK7hGZCaSnV9TSKQnDhFd0/tPA0KAPw=;
+	b=RvZKy1T+VN0V2Z4On+3tiCOvRSYcrFWTBOVqY+QvhjIoH/ohcO+2olEmiGLXLLyp4Aav5NmZVvh1eLYMOUwTSj/003fL6ZL6hW/3LWVt6l9bRQe6cam0xYh45lTzlx5yCdtPpDoMV2jRBiAp0tRCfVCt15vlVznq77uPEbbqW2Y=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=2;SR=0;TI=SMTPD_---0XG6zg.K_1796190315;
+Received: from 30.178.67.223(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XG6zg.K_1796190315 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 13:45:15 +0800
+Message-ID: <a8369117-975b-496a-834a-5a6e919ebce6@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 13:45:14 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -49,77 +54,99 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 01/20] drm/bridge: Select VIDEOMODE_HELPERS for
- DRM_OF_DISPLAY_MODE_BRIDGE
-From: Damon Ding <damon.ding@rock-chips.com>
+Subject: Re: [PATCH 3/4] nvmet: snapshot the passthru command before
+ completing the request
 To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org
-References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
- <20261130115152.1797928-2-damon.ding@rock-chips.com>
- <sashiko-outbox-241003@kernel.org>
- <eb64c425-0708-4d12-89f0-b59a1978deca@rock-chips.com>
-Content-Language: en-US
-In-Reply-To: <eb64c425-0708-4d12-89f0-b59a1978deca@rock-chips.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Cc: linux-nvme@lists.infradead.org
+References: <20261202034707.3844378-1-kanie@linux.alibaba.com>
+ <20261202034707.3844378-4-kanie@linux.alibaba.com>
+ <sashiko-outbox-244819@kernel.org>
+From: Guixin Liu <kanie@linux.alibaba.com>
+In-Reply-To: <sashiko-outbox-244819@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa234bf5d3d03a8kunm47f4f117b55281
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHkpNVh1MT09OGh1IGkNCGVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSU
-	9PT0hVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=GlOG6mYkhpc2z7MmIcG19YWG/jORaZA+dJpf9wArgITlAXqHi9yjxxhgaSlYsf23UZcjSLRSWjFlyEuXh3gDmvmUe1PjfdW3eTYoy/CvmwzsS3U3EYI0hJmwTOFhw1JSLoDZyrdDpvnyJH1Oixc9UpZg126udg4M3KvyyTRgzRY=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=zhPksHL8dUZ1MQaluq+vrWtQ/viEZdJBbyt/AU6Xsj8=;
-	h=date:mime-version:subject:message-id:from;
 
-On 12/2/2026 11:01 AM, Damon Ding wrote:
-> On 11/30/2026 7:59 PM, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 1 potential
->> issue to consider:
->> - [Low] drm/bridge: missing Fixes trailer for DRM_OF_DISPLAY_MODE_BRIDGE
->>    Kconfig fix
->> -- 
->>
->> commit 20f3aa93e75cba6636f19349ca39a796365e22bc
->> Author: Damon Ding <damon.ding@rock-chips.com>
->>
->>> drm/bridge: Select VIDEOMODE_HELPERS for DRM_OF_DISPLAY_MODE_BRIDGE
->>>
->>> The of-display-mode-bridge driver calls of_get_drm_display_mode(),
->>> which is provided when VIDEOMODE_HELPERS is selected.  So far the
->>> dependency has been satisfied by the users selecting
->>> VIDEOMODE_HELPERS themselves (e.g. the Exynos and i.MX DRM drivers),
->>> which breaks as soon as a user does not, resulting in undefined
->>> references to of_get_drm_display_mode() at link time.
->>>
->>> Select VIDEOMODE_HELPERS from DRM_OF_DISPLAY_MODE_BRIDGE, so that the
->>> dependency is always satisfied.
->>>
->>> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
->>
->> [Severity: Low]
->> Since DRM_OF_DISPLAY_MODE_BRIDGE was introduced without selecting
->> VIDEOMODE_HELPERS in ba2db93cf3d5 ("drm/bridge: Move legacy bridge driver
->> out of imx directory for multi-platform use"), should this commit include
->> a Fixes: tag:
->>
->>    Fixes: ba2db93cf3d5 ("drm/bridge: Move legacy bridge driver out of 
->> imx directory for multi-platform use")
->>
-> 
-> Hmm, I don't think the Fixes tag is needed: ba2db93cf3d5 is part of this
-> series.
-> 
 
-A typo: it should be 20f3aa93e75c instead of ba2db93cf3d5. ;-)
 
-I mean this patch is a prerequisite of this series, so the issue only
-exists within the series itself.
-
-> Best regards,
-> Damon
-> 
-> 
-> 
+在 2026/12/2 11:59, sashiko-bot@kernel.org 写道:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] nvmet: premature nvmet_req_complete() in
+>   nvmet_passthru_execute_cmd_work()
+> --
+>
+> commit 188f07fd6a69f723caceb270fb65872dac163f43
+> Author: Guixin Liu <kanie@linux.alibaba.com>
+>
+> nvmet: snapshot the passthru command before completing the request
+>
+> This commit copies req->cmd onto the stack before nvmet_req_complete() in
+> nvmet_passthru_execute_cmd_work() so nvme_passthru_end() does not read
+> req->cmd after the target request may have been freed.
+>
+>> diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthru.c
+>> index 32ae4b6b59bf0..791540bc8fce0 100644
+>> --- a/drivers/nvme/target/passthru.c
+>> +++ b/drivers/nvme/target/passthru.c
+>> @@ -226,6 +226,7 @@ static void nvmet_passthru_execute_cmd_work(struct work_struct *w)
+>>  	struct request *rq = req->p.rq;
+>>  	struct nvme_ctrl *ctrl = nvme_req(rq)->ctrl;
+>>  	struct nvme_ns *ns = rq->q->queuedata;
+>> +	struct nvme_command cmd;
+>>  	u32 effects;
+>>  	int status;
+>>  
+>> @@ -247,12 +248,19 @@ static void nvmet_passthru_execute_cmd_work(struct work_struct *w)
+>>  	} else if (status < 0)
+>>  		status = NVME_SC_INTERNAL;
+>>  
+>> +	/*
+>> +	 * nvmet_req_complete() may free req synchronously (e.g. the loop
+>> +	 * transport), so snapshot the command for nvme_passthru_end(),
+>> +	 * which must run after completion to avoid deadlocking against a
+>> +	 * concurrent reset.
+>> +	 */
+>> +	cmd = *req->cmd;
+>>  	req->cqe->result = nvme_req(rq)->result;
+>>  	nvmet_req_complete(req, status);
+>>  	blk_mq_free_request(rq);
+>>  
+>>  	if (effects)
+>> -		nvme_passthru_end(ctrl, ns, effects, req->cmd, status);
+>> +		nvme_passthru_end(ctrl, ns, effects, &cmd, status);
+>>  }
+> [Severity: Medium]
+> Should nvmet_req_complete(req, status) be moved after
+> nvme_passthru_end() instead of copying req->cmd?
+>
+> Commit bc8fb906b0ff ("nvme: handle effects after freeing the request")
+> required nvme_passthru_end() to run after blk_mq_free_request(rq) so the
+> host request rq transitions to MQ_RQ_IDLE before flush_work(&ctrl->scan_work)
+> waits on a quiesced admin queue during a reset of ctrl.  It did not require
+> nvmet_req_complete() to run before nvme_passthru_end().
+>
+> Calling nvmet_req_complete() early drops passthru->ref via
+> __nvmet_req_complete() -> nvmet_put_passthru_ref() while ctrl is still in
+> use, and signals completion to the initiator while ctrl is still frozen or
+> before ctrl->scan_work has finished updating namespaces:
+>
+> CPU0 (nvmet_wq)                   CPU1
+> nvmet_passthru_execute_cmd_work()
+>   nvmet_req_complete(req, status)
+>     ...
+>       nvmet_put_passthru_ref()
+>                                   __nvmet_passthru_ctrl_disable()
+>                                     wait_for_completion(&passthru->disable_done)
+>                                     ...
+>                                     nvme_put_ctrl(passthru->ctrl)
+>   blk_mq_free_request(rq)
+>                                   /* host ctrl removal frees ctrl */
+>   nvme_passthru_end(ctrl, ...)    <-- use-after-free on ctrl
+>
+> Moving nvmet_req_complete(req, status) after blk_mq_free_request(rq) and
+> nvme_passthru_end() avoids the reset deadlock on rq, keeps req->cmd and
+> passthru->ref alive across nvme_passthru_end(), and completes the target
+> request only after command effects have been applied.
+This is better than mine, changed in v2.
+>
 
