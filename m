@@ -1,111 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227437;
-	b=Jb5hW0FbfIljEe5Fwp1XMZM8+nmyfloRSE7eAE2xzcesX9C94R98yTFb8ueoZXyA0UHG
-	 +GnVjcFHtdGwT/DYnEnfLZ0Wm8t03J0FnXGcM8zk+VsTD/Id8p9xQrUWcs6yO5itKOC6D
-	 iWot3T8r/muF/gSgH3aTn+ntoD+kiFkMTZyCPtu1bZOkFAxLvV+8gT56NYNQ+0PXrH3vC
-	 87VGXOQ3MK703PnNENhYvVHKnS0o61JmIHao8Bl7SvS/ObEs7yHuMVquIthzhoLbaq+c4
-	 J0ehCPPGou+mOA17P6Ep14xtTgVf3oj6LlZyK8wbhl7W7VXGDs3RG0FmYk1lP1TXjDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227437;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=B93tZhtC7y2t1dvCBRu0jzUIVIrPKxio8D/Ban6tGB0=;
-	b=fI7xHNxZD9wOYiwGa9bmHvDZJaZQqIJpO714WjK09xe7IwKnQhUV375dsJqMRH1ctiKP
-	 y4jJQKi7k0BFGn5+9XefPmXhQMLVEptFx8kqTHfk9o9ax2eXCL44H0jCk9xOd/WOXID5c
-	 NNFiNwXSAmKiuPgHln0TSzFz09+pSTj98sdwrITe4o0ZelsEhmFPxhGcGLk0s7qA/NtY+
-	 xEstCh4VMg2mWIx+6eIz1J1BYWV/EFNdqC2lTtliLMgYwlKm2x+XVjCqDwnMldUZKAP3j
-	 8ZOU5W6+TlnCLp/Hy2Gfgn10NP0/QxOStJLlX04CFm6zOPGrYsWyYPIEPlcK5VOKCow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=tqvN1cU6;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Nxws0ZAQ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DYILEr78;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AqQOrYyI;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796227713;
+	b=zIxrKucuaoULrcirauGXAVyQyIO+nED0qgtz/WjOvtZ9ijYa82yuoY+JDGmg3bD/nkzp
+	 h2DEwjP8MoJII03is53fKHXx/l2vf4Ox1a8qJyPgEsKN6KpZpUang+rcf2bus49UscvmX
+	 9sxK9UbZMotxsokp1egUAS6BmDIDHBkCJAbnQn4Bvw6T35plxtwgRXCWxV2Tyo0KTmIoL
+	 pOGw6No0peQXhKG7LxHOwkJx+NEZrw4lWmbYFtZXpgUFO0MOLZZ2Vf/ecwqaialR6qale
+	 y0/p2ACpfFU1ZO5FWZou6rjpVSRbDLU/SiSx5u1thgZGc74DEpIrBm0u30uFmu5KClg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796227713;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=3Q1mHRHkM8YIrZZiKrWUQC3sjfK724kTT72usmo4t8A=;
+	b=qOhNEM03ZQyT7Wgz1inHnITkw7opgA5/VE57OvssiXB3SfTOEIPb/Xe9whfWClWOwDl5
+	 S3/xff1cPS4YyM5BHi9NJYNgMhNYPHL7QdEC5whifXUlrKT89iLdrCI10NmWpz80oBZKK
+	 AvKMr/nTaDOXlMfLTGMqNb3I2MNWNNxLxTxatqQCdwT/AfCG3GsDAbB3XIByGhXftcjie
+	 //qanofLYXunp9MlR2mpaVBKQCDIzThb2GefilrxytzxlPvrdFwCUiJ9jN419+qj3JdHi
+	 HY6MRpNFm4IqvM8UGKhpc4IWtIO12ZfmBwovIoK0fOWnast8RLkY+ihgDu/9jNFzgGw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DmB5YHtW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A34606A331
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 16:03:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6A34606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F58D606A31A
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 16:08:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F58D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=tqvN1cU6;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Nxws0ZAQ;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DYILEr78;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AqQOrYyI
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 6B9E5202C4;
-	Wed,  2 Dec 2026 16:03:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796227434; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B93tZhtC7y2t1dvCBRu0jzUIVIrPKxio8D/Ban6tGB0=;
-	b=tqvN1cU64X0EH+VZ9fqC0sxbLNz3XyM8mLkn1g7xrf4weR4mESWmjAYJys2urGvvmekEOe
-	zH/6H4vBjpsQ+u9xypJketKgX/CTseh7MkCEHwZtbH/XHTC1EzMt4jGQfJF98+KG+87oXj
-	j0iaoy1Uwcgz+kf11rtYWWGGEl1y2N8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796227434;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B93tZhtC7y2t1dvCBRu0jzUIVIrPKxio8D/Ban6tGB0=;
-	b=Nxws0ZAQ5MgayzBnjROHOuNNfMP9RR7V6qdCrtVLh2mi9Pj5OPrvy9GDY5dz65qrYX+J/o
-	bIw57Ud9t3UjkZDw==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=DYILEr78;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=AqQOrYyI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796227433; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B93tZhtC7y2t1dvCBRu0jzUIVIrPKxio8D/Ban6tGB0=;
-	b=DYILEr78pzTBH7U1IBilGONEce2L1VfYHdvGXel2DOUhBk2R9kcIpStNUxml9Q33Gtimlm
-	Wtqu+mic54ffPd1krGwHOZaYQIGcnB/ArlOoaqQt2u6Bt0wcYbGg3HIHZ0eR8mNfzOhDab
-	fQQo2+3gxnIHqVt1l2kjax6LNuoJZQc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796227433;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B93tZhtC7y2t1dvCBRu0jzUIVIrPKxio8D/Ban6tGB0=;
-	b=AqQOrYyIT7FwJgURWWDgaS7ZME2ZiT3oNjyEgn04Fe4YQDeC4yCUB/25s3Jzi+S95cSXIi
-	cgeFh5Jp2ase7aCQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 20A741348F;
-	Wed,  2 Dec 2026 16:03:53 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id uuk3OmhBEGvZRQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 16:03:53 +0000
-Date: Wed, 02 Dec 2026 17:03:52 +0100
-Message-ID: <87fqwfwtxz.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Hao Ge <hao.ge@linux.dev>
-Cc: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH] ALSA: pcm: derive the audio timestamp for the DEFAULT type
-In-Reply-To: <213256a2-fc43-454d-9f8d-aad65fbe4235@linux.dev>
-References: <20261130074144.120573-1-hao.ge@linux.dev>
-	<sashiko-outbox-240629@kernel.org>
-	<213256a2-fc43-454d-9f8d-aad65fbe4235@linux.dev>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DmB5YHtW
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so8469159f8f.2
+        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 08:08:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796227712; cv=none;
+        d=google.com; s=arc-20260327;
+        b=axGCE8TFDavsAeiYZ8zs0B8xC9mqRIwg4XAA2UpzDwdmdvWLixIA+erWZFiSJWi3Cb
+         izZKRNSmuqPQf8jB4epVQQgiqjse8OntKeVOEmi/ghtrLv0UempTjavH+HEQW1iRtgt8
+         xMa6T1SpFbIXPTbtV1ll/HKLHbi5xPoRC5z0V4irQr/YPon6MTvPiD21OvxkPxyPoToH
+         SfzHxg7KrR+L7MCNdEsuUCx3Ud7cs/ZuBn6A7EQLXqFdlydw8xa4ahDd8FhV81mcvECH
+         nZ3n6cZbsPiY0fxlT0VUAIrPcDIJ8EnER5a3FeCXImKn8pSLQototwzwq2QH27IRnd8N
+         r7aA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=3Q1mHRHkM8YIrZZiKrWUQC3sjfK724kTT72usmo4t8A=;
+        fh=xZZS7BdmdzV32Nns7oPyv6Qu0SCWGydMrtDSc6gKJbQ=;
+        b=q+6f3q1DDrrK2aPLf1OSZCicFCam8MT0qP6UAxEpxHRm8tWcM60J77VYee4Hy4pz13
+         YadizroBOqAa8oXojOMLgv83c1UF52TFlB2w/zZMpLSSJAQlwpDoyR6t0ZSF6s4nukbN
+         w/OS47khNmTZmSA4n/M27U2BEv2tJuQIJphvCbRVPCJEr61yXJxGFNy2qV1otaS96fxj
+         YEBJM11spPq9N1g/VnEnIJJv50ax4sQyfcu+iji6gsk/BTqnXivickvnf5yguS+L5f6V
+         gu3GhliVerkzycdo1iEOkDcUAdQgNnLFqCUgjoIOw6lduIefUHe9sztahIndpuiZajHm
+         yUlQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796227712; x=1796832512; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3Q1mHRHkM8YIrZZiKrWUQC3sjfK724kTT72usmo4t8A=;
+        b=DmB5YHtWVmfE63+L6YgiUHUdn7ZTRiUT8/uU0Ci810hIQm0SrGC7x2HJLzqEFBU3v2
+         aCetX4X7k47F06+ugqJDjlGlsleJIW6MEqPsbyiSblyZ8b+A9nhwm2c1s6yhr9g7hsin
+         u0hfdj610H4/gFsVz/wqAp6SEBty/lq/Kns4Sr/VL/nHJv8RVbmQgeRXIBulf5j/pe3b
+         xgGzB+eMmso6brh7eGNqK4NOFtFncoRbhO2CdiATl+NiL9FPnZEoFauP4HXbvh1kNuRa
+         NRL8vZnHtmMCTbwCUICfY6CJmGWzuW1c4GeDNZ8C1ms5ik1oG4o1OgaHXHrr2kagFSj+
+         uTmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796227712; x=1796832512;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3Q1mHRHkM8YIrZZiKrWUQC3sjfK724kTT72usmo4t8A=;
+        b=QZlHfPmGoNdUIGnA8MN/zfsRNzpkFeRZZhd8hx6L6B7tKGh5k3u1mJn2wOLafZLQml
+         /6c153V2uQa/AIp2hRrbRTFuBOUUOTydzRtUOzq1zvcixLOVPq0hS0CZBgolxlKs1k9R
+         0CKFI90YmzbqmDE5oe82LxI0iLg3pi+psXycpkiPacQQiW/qai6E5YNcjlxvwVG63nT9
+         6afJAOriYugivNbJzy/1AktrOiWT78jv/x3BZ4FUD3OsZEfGyS6tfL4f9rlfFT19vqQM
+         vSqEroovCSXVvLglhIqgfYtqvH+TDduhI+dfyrQhW5n7tuNZ6qVwO/b2cNJpD3epsxai
+         Pp7g==
+X-Gm-Message-State: APuU4Z9mUfEE8S80w1IFUjvFTYENxl4I6mNhuAm/DcT43XVbzEpe5uhA
+	faQ8vX307Nh1ksSAss1lQRC/8jcn/HtwgVJAtn7XiChfvyjeKp2VGad7rHj684ipcPYzViYOmWW
+	1pk+KoKaQCtkEObYS7qlKg6lPi7ECPSHje7RZJZ/abA==
+X-Gm-Gg: AZFdTZeyQfn6wUkD/g9CENRNQ7SyXEehf4A9SyFS61b5mqBRAYqK8HZY6PA2T8YrJBj
+	e+uYgvss0LHxe76bukNFNVbUacTaFBedacM/YDR7pRp2kU3+jvwvH6epNcaQxrLwMnYUFnAFsyM
+	BGsizYVxXCeFnnIYC6vZaV5xmiLfsFH7xnOLn09KvRHv6twAWndBHE3hCVCQaFEt8KoMZLIc0Dq
+	YJc1/rAZBZmlKAkRrG2ywCG6vOFjH8S2emkT2hPrGpH5c2CuA4JDFE39Y1j1gQU9JuLfGhvvDbH
+	PEei1TEwoZ58fXCuP3Y8idL3rnGyTHivg25ULjCQH+6IZ1HnQJQvHrnqjL4yZDjEiAKZcYemrtS
+	y48m+aT2nDDYP65SkOsf2rEdGNmH/DPbPbP1XCah4W2P2Vbs0VG3/PGtfCHA=
+X-Received: by 2002:a05:6000:2997:10b0:4a4:d03b:ef34 with SMTP id
+ ffacd0b85a97d-4abb0e46a3bmr63361877f8f.17.1796227711749; Wed, 02 Dec 2026
+ 08:08:31 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -114,110 +101,39 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.de:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim,linux.dev:email]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -12.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 6B9E5202C4
+MIME-Version: 1.0
+References: <20261202153345.165581-1-loreferro01@gmail.com> <sashiko-outbox-246151@kernel.org>
+In-Reply-To: <sashiko-outbox-246151@kernel.org>
+From: lorenzo ferrari <loreferro01@gmail.com>
+Date: Wed, 2 Dec 2026 17:08:20 +0100
+X-Gm-Features: Aa3M54pEnEll_h50dd4Mg7kNiihgvhvV-F-PSsuqUGvfQkintzRnn2zx4_WRVus
+Message-ID: <CABA5Sf4Ur6gj35k-N3rs=uB0kay8O+yyXZBAqLNjktbsorVYNA@mail.gmail.com>
+Subject: Re: [PATCH] usb: phy: Link consumers to the PHY device in the devm helpers
+To: sashiko-reviews@lists.linux.dev, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 30 Nov 2026 09:16:21 +0100,
-Hao Ge wrote:
-> 
-> 
-> 
-> On 2026/11/30 15:56, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Low] ALSA: pcm: Fixes trailer cites 4eeaaeaea1ce instead of
-> >   3179f6200188
-> > --
-> > 
-> > commit 22b28b123f8965cc05b0606befd025969a4f6aef
-> > Author: Hao Ge <hao.ge@linux.dev>
-> > 
-> >> ALSA: pcm: derive the audio timestamp for the DEFAULT type
-> >>
-> >> snd_pcm_update_hw_ptr0() calls ->get_time_info() only when
-> >> audio_tstamp_config.type_requested is not DEFAULT, while
-> >> update_audio_tstamp() derives the timestamp from the buffer position
-> >> only when audio_tstamp_report.actual_type is DEFAULT. The two
-> >> conditions do not line up for a stream that requests the DEFAULT
-> >> type. The callback is never called for such a stream, so actual_type
-> >> stays at SNDRV_PCM_AUDIO_TSTAMP_TYPE_COMPAT, the zero value a
-> >> kzalloc'ed runtime starts with, and update_audio_tstamp() reads the
-> >> local audio_tstamp that was never written. This path never reaches a
-> >> driver, so it cannot be fixed driver-side.
-> >>
-> >>   BUG: KMSAN: uninit-value in update_audio_tstamp+0x728/0x880 [snd_pcm]
-> >>    update_audio_tstamp+0x728/0x880 [snd_pcm]
-> >>    snd_pcm_update_hw_ptr0+0x189c/0x1c50 [snd_pcm]
-> >>    snd_pcm_delay+0x258/0x890 [snd_pcm]
-> >>    snd_pcm_common_ioctl+0x2ef/0xbc0 [snd_pcm]
-> >>    snd_pcm_ioctl+0x72/0xd0 [snd_pcm]
-> >>    __se_sys_ioctl+0x1be/0x340
-> >>    do_syscall_64+0x138/0x4b0
-> >>    entry_SYSCALL_64_after_hwframe+0x76/0x7e
-> >>   Local variable audio_tstamp created at:
-> >>    snd_pcm_update_hw_ptr0+0x9f/0x1c50 [snd_pcm]
-> >>
-> >> The reports come from a PipeWire stream querying
-> >> SNDRV_PCM_IOCTL_DELAY and SNDRV_PCM_IOCTL_STATUS64, and from the
-> >> period elapsed interrupt.
-> >>
-> >> Also take the requested type into account in
-> >> update_audio_tstamp(), and derive the timestamp from the buffer
-> >> position when the caller asked for DEFAULT, which is what the type
-> >> means.
-> >>
-> >> Fixes: 4eeaaeaea1ce ("ALSA: core: add hooks for audio timestamps")
-> >> Cc: stable@vger.kernel.org
-> >> Signed-off-by: Hao Ge <hao.ge@linux.dev>
-> > 
-> > [Severity: Low]
-> > Should the Fixes tag reference 3179f6200188 ("ALSA: core: add
-> > .get_time_info") instead of 4eeaaeaea1ce ("ALSA: core: add hooks for
-> > audio timestamps")?
-> > 
-> > Commit 4eeaaeaea1ce ("ALSA: core: add hooks for audio timestamps") only
-> > added the legacy .wall_clock hook.  Commit 3179f6200188 ("ALSA: core: add
-> > .get_time_info") introduced update_audio_tstamp(), the type_requested !=
-> > SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT guard around ->get_time_info(), and
-> > the mismatched actual_type == SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT check.
-> > 
-> 
-> Thanks. I'll wait for the review comments from Takashi and Jaroslav,
-> and fold them together with the Fixes tag correction into v2.
+On Wed, 2 Dec 2026, sashiko-bot@kernel.org wrote:
+> - [High] usb: phy: self-deadlock on unbind or probe error via
+>   usb_phy_link_consumer()
 
-LGTM, please submit v2.
+Confirmed. I reproduced it in QEMU with a consumer that registers its
+own usb_phy_generic in probe() and unregisters it in remove(), as
+mtk_musb_probe() and sunxi_musb_probe() do: unbinding the consumer now
+hangs in device_links_unbind_consumers(), waiting for its own device
+lock.
 
+> - [High] usb: phy: broken managed link to phy_class device in
+>   usb_phy_link_consumer()
 
-thanks,
+Right as far as I can tell from the code: on Tegra the usb_phy device
+is a generic PHY class device that is never bound through the driver
+core, so the managed link starts DORMANT.
 
-Takashi
+Greg, please drop this patch. A managed device link in the generic devm
+helpers is not safe for consumers that own their PHY device. I will
+rework the fix and send a v2.
+
+Thanks,
+Lorenzo
