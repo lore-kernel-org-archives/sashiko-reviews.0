@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796190320;
-	b=bzZFVxoNbqDAWxhDrUb/aMDrXkgr2cIWjdDxsY10kCN7AOXwpXsFHXeeIDrNYSlzFsMa
-	 Gr4ToawKEEEVqWINKnUufLXHKd7rLSyCLTng+YGmajJjUdpKD3MAZzYkPUXwpVnqpba+m
-	 OCWlBptYXnREGpiZ2oGYpjRFhJdxz+iyLTfFLeVJQQGXZ8fY76dQ4Jrjs1oDSUEs24NEJ
-	 Ugq6Lc/xic6Obma/WWNKTa8WSluTw/cHEQ3e2//i5srDZG2hQU2smFmXvJMT7ruF2lHMC
-	 5yg31RFUyTDncHg80MC5evPbjxAEuHUyMEWflBjei4vF39zYUSdPTU5F30CHR6xvQpg==
+	t=1796190567;
+	b=rBlp6EkPyvHTDRdNC/opEcQjlsrDuj+0fqzyHxYM0f9RcW/Us5FREU79x+3TO9GSmlt3
+	 Zgz55Fd4FZgrABCTRyKnIzilrJCJtE3OMsmAqKlKRoC/2ehOh0ZIqmKUOj8ImgfeFM67m
+	 hCX3vJg8nP3ab6P4AXqPOU7zSnCFzmrNYT4eG87hixG4ueNZ2JUOvs6w8xuUCQ1gprWRd
+	 7AgIerNp+L3fP/h4YedCuSoXurmy3YvXREZziKUjXfe+qCNS4szkJsNX7zHqeXwZNO+ZZ
+	 LkbivpUBCUoGFobY4dU+f37vndX5occ10lZWz1KcM2YWMEEmx4xoeNGSD8mVoAg/njw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796190320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796190567;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=hN2OluNVj5vASK7hGZCaSnV9TSKQnDhFd0/tPA0KAPw=;
-	b=nANSncVORkqDfLaWGg+bfn1H5OcWpU1QVzqtRst5L79s+iKlDkrxGTbQ/lXKlsVbohi0
-	 UqgDTkUgcPa7rVdZTWBBpqAIgY9YkCaycUPNwuASdFgaU7tEC9wz9xGQNeUIZUgfAL/wF
-	 E6pRyJdiG7mDHPrgahUD4rLvMm1CwnSKSXaXN1BugGamPQVtcwS7ZqmEiPojHPaCY6acV
-	 nvjnLh7iWGJBgH3H5ZoVDM7OXDRYACGyzH5HrdlPcD0K36YAU8cBQ5aRoqd+Q5yQZMmwr
-	 WiCPVBjnE4nQhDxB/+hMjcfObgsWncq8lfTPFd5AK6vEKC1kpwkq4207EO6NDaDYCng==
+	bh=k5ekHge1YCNCZdx2lGLslEwVoI/+iBdHsVfnuALSKw8=;
+	b=cCSAZjqqNxFa04ms4DSqHfr8TzEgTE8IkGV/nAGq2HO8xD67MSB7Somldi9CXWR0kytd
+	 EkRzn7GadcuYtIbcuVwvxOpc8bJt0iboPZg/0i1fACWTcmLlxbA330IXFtOlCsLrz+nju
+	 +CsgAtkenmVwmSiiSsBMeMHyyAqqDNUjb/r3tlXZMREV/jCIffS/vLCt4R6SGGBa54JAX
+	 aItvxwV4dyCFEmlJanawPm2YvhwOEEfbMaGAfGy8fhB7mhGS93YCWTHIu3aYnJfrICG8o
+	 4Ss2kElMn+hqnnSXo6b+QYzduEvnnf3n7mG0deAyaWL3AwdEtprLYzubhpNuyGcVvSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=RvZKy1T+;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=gndtH7hV;
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF286606A339
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 05:45:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF286606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD572606A333
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 05:49:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD572606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=RvZKy1T+
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=gndtH7hV
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796190316; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=hN2OluNVj5vASK7hGZCaSnV9TSKQnDhFd0/tPA0KAPw=;
-	b=RvZKy1T+VN0V2Z4On+3tiCOvRSYcrFWTBOVqY+QvhjIoH/ohcO+2olEmiGLXLLyp4Aav5NmZVvh1eLYMOUwTSj/003fL6ZL6hW/3LWVt6l9bRQe6cam0xYh45lTzlx5yCdtPpDoMV2jRBiAp0tRCfVCt15vlVznq77uPEbbqW2Y=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=2;SR=0;TI=SMTPD_---0XG6zg.K_1796190315;
-Received: from 30.178.67.223(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XG6zg.K_1796190315 cluster:ay36)
+	t=1796190560; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=k5ekHge1YCNCZdx2lGLslEwVoI/+iBdHsVfnuALSKw8=;
+	b=gndtH7hVtrPt5qPTXq9CQZOKkVuk09cLV/y56cE1iFYaNFPRHRLuWeW7wXjlVm/5X39BbmlfHURaqGbXaxNP0Jc1IS6OchTadNpECiREIakhraSnO9ucY8sYqKK1h1ZKmkG8fRgaF/UZbFBUU3BBMk5vr91d/yz66QDwAFtUQvw=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045133197;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=2;SR=0;TI=SMTPD_---0XG7Ggz5_1796190559;
+Received: from 30.178.67.223(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XG7Ggz5_1796190559 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 13:45:15 +0800
-Message-ID: <a8369117-975b-496a-834a-5a6e919ebce6@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 13:45:14 +0800
+          Wed, 02 Dec 2026 13:49:19 +0800
+Message-ID: <6ac63045-5d8c-45e0-9754-d6336673844c@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 13:49:18 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -54,99 +54,168 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] nvmet: snapshot the passthru command before
- completing the request
+Subject: Re: [PATCH 4/4] nvmet-auth: select the configured DH group from the
+ host's list
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-nvme@lists.infradead.org
 References: <20261202034707.3844378-1-kanie@linux.alibaba.com>
- <20261202034707.3844378-4-kanie@linux.alibaba.com>
- <sashiko-outbox-244819@kernel.org>
+ <20261202034707.3844378-5-kanie@linux.alibaba.com>
+ <sashiko-outbox-244823@kernel.org>
 From: Guixin Liu <kanie@linux.alibaba.com>
-In-Reply-To: <sashiko-outbox-244819@kernel.org>
+In-Reply-To: <sashiko-outbox-244823@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
 
-在 2026/12/2 11:59, sashiko-bot@kernel.org 写道:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] nvmet: premature nvmet_req_complete() in
->   nvmet_passthru_execute_cmd_work()
+在 2026/12/2 12:01, sashiko-bot@kernel.org 写道:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Critical] nvmet-auth: race and UAF in nvmet_auth_negotiate() via
+>   nvmet_setup_dhgroup()
+Sashiko is right.
+> - [High] nvmet-auth: NULL DH fallback in nvmet_auth_negotiate()
+>   downgrades FFDHE
+Right, changed in v2.
+> It also noticed 1 related pre-existing issue this patch does not
+> introduce:
+> - [Critical] nvmet-auth: missing dhvlen check in nvmet_auth_reply()
+>   bypasses DH exchange [1]
+This is a pre-existing issue, I will take a look.
 > --
 >
-> commit 188f07fd6a69f723caceb270fb65872dac163f43
+> commit 9ae2d361be0af29223daffafb91f03e1b18c83ea
 > Author: Guixin Liu <kanie@linux.alibaba.com>
 >
-> nvmet: snapshot the passthru command before completing the request
+> nvmet-auth: select the configured DH group from the host's list
 >
-> This commit copies req->cmd onto the stack before nvmet_req_complete() in
-> nvmet_passthru_execute_cmd_work() so nvme_passthru_end() does not read
-> req->cmd after the target request may have been freed.
+> This commit updates DH group negotiation in nvmet_auth_negotiate() to match
+> the configured DH group from the host's offered list or fall back to the
+> first usable offered group and regenerate the DH context via
+> nvmet_setup_dhgroup().
 >
->> diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthru.c
->> index 32ae4b6b59bf0..791540bc8fce0 100644
->> --- a/drivers/nvme/target/passthru.c
->> +++ b/drivers/nvme/target/passthru.c
->> @@ -226,6 +226,7 @@ static void nvmet_passthru_execute_cmd_work(struct work_struct *w)
->>  	struct request *rq = req->p.rq;
->>  	struct nvme_ctrl *ctrl = nvme_req(rq)->ctrl;
->>  	struct nvme_ns *ns = rq->q->queuedata;
->> +	struct nvme_command cmd;
->>  	u32 effects;
->>  	int status;
+>> diff --git a/drivers/nvme/target/fabrics-cmd-auth.c b/drivers/nvme/target/fabrics-cmd-auth.c
+>> index 34c2e14d0bd92..96765add5e4de 100644
+>> --- a/drivers/nvme/target/fabrics-cmd-auth.c
+>> +++ b/drivers/nvme/target/fabrics-cmd-auth.c
+>> @@ -118,17 +118,21 @@ static u8 nvmet_auth_negotiate(struct nvmet_req *req, void *d, u32 tl)
+>>  	fallback_dhgid = -1;
+>>  	for (i = 0; i < data->auth_protocol[0].dhchap.dhlen; i++) {
+>>  		int tmp_dhgid = data->auth_protocol[0].dhchap.idlist[i + 30];
+>> +		const char *kpp;
 >>  
->> @@ -247,12 +248,19 @@ static void nvmet_passthru_execute_cmd_work(struct work_struct *w)
->>  	} else if (status < 0)
->>  		status = NVME_SC_INTERNAL;
->>  
->> +	/*
->> +	 * nvmet_req_complete() may free req synchronously (e.g. the loop
->> +	 * transport), so snapshot the command for nvme_passthru_end(),
->> +	 * which must run after completion to avoid deadlocking against a
->> +	 * concurrent reset.
->> +	 */
->> +	cmd = *req->cmd;
->>  	req->cqe->result = nvme_req(rq)->result;
->>  	nvmet_req_complete(req, status);
->>  	blk_mq_free_request(rq);
->>  
->>  	if (effects)
->> -		nvme_passthru_end(ctrl, ns, effects, req->cmd, status);
->> +		nvme_passthru_end(ctrl, ns, effects, &cmd, status);
->>  }
-> [Severity: Medium]
-> Should nvmet_req_complete(req, status) be moved after
-> nvme_passthru_end() instead of copying req->cmd?
+>> -		if (tmp_dhgid != ctrl->dh_gid) {
+>> -			dhgid = tmp_dhgid;
+>> -			break;
+>> -		}
+>>  		if (fallback_dhgid < 0) {
+>> -			const char *kpp = nvme_auth_dhgroup_kpp(tmp_dhgid);
+>> -
+>> -			if (crypto_has_kpp(kpp, 0, 0))
+>> +			if (tmp_dhgid == NVME_AUTH_DHGROUP_NULL) {
+>>  				fallback_dhgid = tmp_dhgid;
+>> +			} else {
+>> +				kpp = nvme_auth_dhgroup_kpp(tmp_dhgid);
+>> +				if (kpp && crypto_has_kpp(kpp, 0, 0))
+>> +					fallback_dhgid = tmp_dhgid;
+>> +			}
+>>  		}
+> [Severity: High]
+> Does accepting NVME_AUTH_DHGROUP_NULL as fallback_dhgid downgrade FFDHE
+> negotiation to NULL DH?
 >
-> Commit bc8fb906b0ff ("nvme: handle effects after freeing the request")
-> required nvme_passthru_end() to run after blk_mq_free_request(rq) so the
-> host request rq transitions to MQ_RQ_IDLE before flush_work(&ctrl->scan_work)
-> waits on a quiesced admin queue during a reset of ctrl.  It did not require
-> nvmet_req_complete() to run before nvme_passthru_end().
+> Fallback selection is only used when ctrl->dh_gid is a non-null FFDHE
+> group that the host did not offer.  Standard hosts such as the Linux
+> NVMe host (nvme_auth_set_dhchap_negotiate_data()) put
+> NVME_AUTH_DHGROUP_NULL in the first DH slot ahead of all FFDHE groups.
+> Because fallback_dhgid latches onto 0 on the first entry, none of the
+> subsequent FFDHE groups offered by the host are considered, and
+> nvmet_setup_dhgroup(ctrl, NVME_AUTH_DHGROUP_NULL) tears down
+> ctrl->dh_tfm and ctrl->dh_key.  When ctrl->concat is enabled, latching
+> onto NVME_AUTH_DHGROUP_NULL also causes negotiation to fail with
+> NVME_AUTH_DHCHAP_FAILURE_CONCAT_MISMATCH even if valid FFDHE groups
+> follow in idlist.
 >
-> Calling nvmet_req_complete() early drops passthru->ref via
-> __nvmet_req_complete() -> nvmet_put_passthru_ref() while ctrl is still in
-> use, and signals completion to the initiator while ctrl is still frozen or
-> before ctrl->scan_work has finished updating namespaces:
+>> +		if (tmp_dhgid != ctrl->dh_gid)
+>> +			continue;
+>> +		dhgid = tmp_dhgid;
+>> +		break;
+>>  	}
+>>  	if (dhgid < 0) {
+>>  		if (fallback_dhgid < 0) {
+>> @@ -139,7 +143,8 @@ static u8 nvmet_auth_negotiate(struct nvmet_req *req, void *d, u32 tl)
+>>  		pr_debug("%s: ctrl %d qid %d: configured DH group %s not found\n",
+>>  			 __func__, ctrl->cntlid, req->sq->qid,
+>>  			 nvme_auth_dhgroup_name(fallback_dhgid));
+>> -		ctrl->dh_gid = fallback_dhgid;
+>> +		if (nvmet_setup_dhgroup(ctrl, fallback_dhgid) < 0)
+>> +			return NVME_AUTH_DHCHAP_FAILURE_DHGROUP_UNUSABLE;
+>>  	}
+>>  	if (ctrl->dh_gid == NVME_AUTH_DHGROUP_NULL && ctrl->concat) {
+>>  		pr_debug("%s: ctrl %d qid %d: NULL DH group invalid "
+> [Severity: Critical]
+> Can calling nvmet_setup_dhgroup() here race across submission queues and
+> corrupt ctrl->dh_tfm and ctrl->dh_key?
 >
-> CPU0 (nvmet_wq)                   CPU1
-> nvmet_passthru_execute_cmd_work()
->   nvmet_req_complete(req, status)
->     ...
->       nvmet_put_passthru_ref()
->                                   __nvmet_passthru_ctrl_disable()
->                                     wait_for_completion(&passthru->disable_done)
->                                     ...
->                                     nvme_put_ctrl(passthru->ctrl)
->   blk_mq_free_request(rq)
->                                   /* host ctrl removal frees ctrl */
->   nvme_passthru_end(ctrl, ...)    <-- use-after-free on ctrl
+> nvmet_execute_auth_send() and nvmet_execute_auth_receive() can run
+> concurrently on the admin queue and I/O queues while holding only the
+> per-queue req->sq->auth_lock, whereas ctrl->dh_tfm, ctrl->dh_key,
+> ctrl->dh_keysize and ctrl->dh_gid are shared across the controller:
 >
-> Moving nvmet_req_complete(req, status) after blk_mq_free_request(rq) and
-> nvme_passthru_end() avoids the reset deadlock on rq, keeps req->cmd and
-> passthru->ref alive across nvme_passthru_end(), and completes the target
-> request only after command effects have been applied.
-This is better than mine, changed in v2.
+> CPU0 (queue A)                    CPU1 (queue B)
+> nvmet_execute_auth_receive()
+>   mutex_lock(&sqA->auth_lock)
+>   d = kzalloc(al, GFP_KERNEL)
+>   nvmet_auth_challenge()
+>     if (ctrl->dh_tfm)
+>       data_size += ctrl->dh_keysize;
+>     if (al < data_size) ...
+>                                   nvmet_execute_auth_send()
+>                                     mutex_lock(&sqB->auth_lock)
+>                                     nvmet_auth_negotiate()
+>                                       nvmet_setup_dhgroup(ctrl, ...)
+>                                         crypto_free_kpp(ctrl->dh_tfm)
+>                                         kfree_sensitive(ctrl->dh_key)
+>                                         ...
+>                                         ctrl->dh_keysize = 1024
+>     nvmet_auth_ctrl_exponential(...,
+>       ctrl->dh_keysize)
+>       memcpy(..., ctrl->dh_key, 1024)  <-- heap buffer overflow / UAF
+>
+> Two queues can also call nvmet_setup_dhgroup() concurrently and double
+> free ctrl->dh_tfm and ctrl->dh_key, or free ctrl->dh_tfm while another
+> queue is using it in nvmet_auth_reply() -> nvmet_auth_ctrl_sesskey().
+> In addition, because nvmet_execute_auth_send() only restores the
+> controller's configured DH group via nvmet_setup_auth() when
+> !req->sq->qid, a fallback on an I/O queue permanently changes or clears
+> ctrl->dh_gid for the whole controller.
+>
+> [Severity: Critical]
+> This problem wasn't introduced by this patch, but in nvmet_auth_reply()
+> immediately below, can a reply with dhvlen == 0 bypass the negotiated
+> Diffie-Hellman key exchange [1]?
+>
+> drivers/nvme/target/fabrics-cmd-auth.c:nvmet_auth_reply() {
+> 	...
+> 	if (dhvlen) {
+> 		if (!ctrl->dh_tfm)
+> 			return NVME_AUTH_DHCHAP_FAILURE_INCORRECT_PAYLOAD;
+> 		if (nvmet_auth_ctrl_sesskey(req, data->rval + 2 * data->hl,
+> 					    dhvlen) < 0)
+> 			return NVME_AUTH_DHCHAP_FAILURE_DHGROUP_UNUSABLE;
+> 	}
+> 	...
+> }
+>
+> When a non-null DH group was negotiated (ctrl->dh_gid !=
+> NVME_AUTH_DHGROUP_NULL and ctrl->dh_tfm != NULL), sending data->dhvlen
+> set to 0 skips nvmet_auth_ctrl_sesskey(), leaving req->sq->dhchap_skey
+> as NULL and req->sq->dhchap_skey_len as 0.  nvmet_auth_host_hash() and
+> nvmet_auth_ctrl_hash() then pass the empty session key to
+> nvme_auth_augmented_challenge(), and when ctrl->concat is enabled,
+> nvmet_auth_insert_psk() derives the TLS PSK with zero Diffie-Hellman
+> entropy.
+>
+> [1] https://sashiko.dev/#/bug/linux-7531dbf0-44f0-49fe-9d48-917996e69355
 >
 
