@@ -1,96 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213187;
-	b=lRhFYnxJ0qsAmTIJ6NwilyMrlC8J22+CMtt1HQF6N0FZPuTEM0lvO4NZC2pyP6A1jmH4
-	 MLu5bQt2O+7zq1SgjrClwh2hlw0Ug8f/lIAJU6kAy3m7NuVKCKV/YBzo58IvMuIoSF0xs
-	 8u6gTlANrH1wJjpvkDjzuZ/qYF/Wmig/zeDHPHkYMIGCZbSK1q0ZKDLmnAJr5fe5ngImu
-	 Q70TgrOyTdBG5OyM4xbRcehGmPAs0lb/iRQcKjFtcIMO2ZKWdmn2mPo1JyBJVA27zQuYg
-	 +ykgOUF41aGOzIURnVtoMPJpE01fvK0zuzLI+AwOcxFes0XKl/SXSlfBlgM5dQYbb+g==
+	t=1796213948;
+	b=cdPiThgf93Sf/BWAHszkIaN8ilbkaxX1QQssrc29Fm2k7BQQhASffLaOyYGh2VqnEAje
+	 PFNID+EzMfIvbVkU1pedJfU66mhcF/1cA7HYYzHlX1KjIYuP5BuTfDNmz49cbRC/xD9fa
+	 rxUX7Q45nxECeitCATDqBmahw/lu0MloM6L6P3Ua2xIeb50/JNF1i9fExs2OxXQrcjb69
+	 zlloNgUGnNHcHVGn1oB0SYPq0xSNk6t424fXPYSB92mB3U+y6r7G2BqQ3Vk9ZsXMlbnUT
+	 dJWznW7M8VgddvLAPy9Em9L/GDA6UoMgiA5rFe/XT/Krh9hcJ2Hq0srUDYPCBHT7PJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213187;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=Ao2xVS3ur3mCwTkavXXyz/+1/qPySnjrq8ZgI/L+G3g=;
-	b=fTzziVanZAlaWoAbo4qcZYFohM/M7QCXmW8lTbp4/p7FXNwssGBlYnbyIQSjB5jlwGYa
-	 dCzVoPOZ7RF3rEEG/wjyl8Ilbmx8OIanfZN7uWoIIAA93yRQXRCdrUAOQB373f/57dttc
-	 qvzNrlfLRPoVQgHZlLF9Xyl4K4bQbGqFzL1nnUYP+XAC8Z0GhVNLracW5vtHjtYLR79aw
-	 j66YBj2PV9lnosaiGKNkAE8TbTzsFjRgMn3F0RFbz5pYckyiUPIFZ2XfsYm84F7BEe6pQ
-	 QmVjyuxUVZ2uX+PzF/vhCl79p46FYE+7XE5wG0igMKAKE3/N2PLGJ1QudZN1v3maZCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213948;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
+	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:X-purgate:
+	 X-purgate-ID:X-purgate-type;
+	bh=5uLCSylQmi4vxh6ysl+DQRfXuWy/BhKSLniRWesafsg=;
+	b=sz7XMkqudGvRtDqZ5LgGcwMUFj8Jt2S3lxPQh/n7jEv6G1dKfblpbK6MeI302I77DtmF
+	 h3X3OQbeNizyKFriY7bSMFxhHCq5TXjsTM0rh8BeZrtMOG9ghpD/9Rn8wl4jjrJJ9hTSB
+	 oqYXlx1j/jhNsph49l2brcOrXnj/N9c5P2RUmPFo1KqqkH9ihVTz9jmZHNIx9WIXCS0DP
+	 WMQHu7TbyFODm1UZV4aEVPPXBheM6wHl739Nz/wW3Qo6Rqt1GUSpk8e9nxIeFddJQ6NUi
+	 wnTpVTDdgodWUKEQM1UHLZi/y7y2ImY2Vvl1vssRA6MV3cwWxs/Lzt5qOGYr0nPgr5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="Uq9Sy6/x";
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=dev.tdt.de;
+	spf=pass smtp.mailfrom=dev.tdt.de;
+	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=cpuD33yX;
+	arc=none smtp.remote-ip=194.37.255.70
+Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04B6D606A337
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 12:06:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04B6D606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DD7606A31A;
+	Wed,  2 Dec 2026 12:19:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36DD7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Uq9Sy6/x
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id E95F04E41841;
-	Wed,  2 Dec 2026 12:06:23 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B0A4D6075F;
-	Wed,  2 Dec 2026 12:06:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 977F411EA0F0C;
-	Wed, 02 Dec 2026 13:05:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796213176; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Ao2xVS3ur3mCwTkavXXyz/+1/qPySnjrq8ZgI/L+G3g=;
-	b=Uq9Sy6/xxagTmrxtXuvPfAaka8IUPUAuIjDHWeO77Qit1tfDXvBQ/rNlJxBZNgpN5SSx+u
-	rgLqnRJoNWOKrb8WlJWfUmAspEELhnGKqpkurASwKNtIi0FLLas+TOFqxsfqAdtmedw4eS
-	Cen/0OC0jVkjOwaTLzTMO9dayVIzyLccfQt9MTFOI9yBMLDjJmxpgT1UwlJI0ainFfUkAn
-	/E4jG9Fp3UuwgW925KVZxGGPNVgoPlL0CO0GZELJ9MJcuiSd1f55mp8886BjhiLm0TzZ1l
-	K38yTY5kIYB6KIy8/BsJRgXkzGtpIgvbsDnaoK+WMWCg0BGt0FgupmluS264Ng==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Bough Chen <haibo.chen@oss.nxp.com>
-Cc: sashiko-reviews@lists.linux.dev,  Mark Brown <broonie@kernel.org>,
-  Liang Yang <liang.yang@amlogic.com>,  Feng Chen <feng.chen@amlogic.com>,
-  Xianwei Zhao <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor
- Dooley <conor.dooley@microchip.com>,  Valentina Fernandez
- <valentina.fernandezalanis@microchip.com>,  Daire McNamara
- <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
- Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
-  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
- <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
-  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
- <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
-  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
- <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
- Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
- <nicolas.ferre@microchip.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
- Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
- <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
-  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
-  linux-stm32@st-md-mailman.stormreply.com,  linux-mtd@lists.infradead.org,
-  linux-trace-kernel@vger.kernel.org,  Frank.Li@kernel.org,
-  neil.armstrong@linaro.org
-Subject: Re: [PATCH RFC v2 22/35] spi: nxp-xspi: Reject mixed DTR modes
-In-Reply-To: <20261130132047.igchvhjuku6hp3bq@shlinux89> (Bough Chen's message
-	of "Mon, 30 Nov 2026 21:20:47 +0800")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<20261127-macronix-upstreaming-spi-mem-cycles-v2-22-5c93f5e5d630@bootlin.com>
-	<sashiko-outbox-237651@kernel.org>
-	<20261130132047.igchvhjuku6hp3bq@shlinux89>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 02 Dec 2026 13:05:58 +0100
-Message-ID: <87jylrnazd.fsf@bootlin.com>
+	dkim=pass (2048-bit key, unprotected) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=cpuD33yX
+Received: from [194.37.255.9] (helo=mxout.expurgate.net)
+	by relay.expurgate.net with smtp (Exim 4.92)
+	(envelope-from <prvs=681027888b=ms@dev.tdt.de>)
+	id 1xYjIZ-003dT7-Mh; Wed, 02 Dec 2026 13:18:59 +0100
+Received: from [195.243.126.94] (helo=securemail.tdt.de)
+	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.92)
+	(envelope-from <ms@dev.tdt.de>)
+	id 1xYjIY-00EyaT-Hz; Wed, 02 Dec 2026 13:18:58 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
+	s=z1-selector1; t=1796213938;
+	bh=5uLCSylQmi4vxh6ysl+DQRfXuWy/BhKSLniRWesafsg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=cpuD33yXpPxo+rZg3c/moowBfq8KP+FT2YRNeh04X8yVg+LrO6Zdc3Hz4r/uX/nWP
+	 nN3z/P1GLhXRwbZ+Bo/+NmgGaHCjR39ANta7fHcpXEIRflTksTdjJHs0lWQi7CzjrO
+	 9QoiKpRuLM9kL4GddZyGPurVtzZeTOqSZahd52/XqTtN1lfUgDvELGDms0rjRP8NAV
+	 l9UjQybS+P0jL5fMSam0oA4OYe+7N3zJ57FKDa8Pu3ffL2lGD5dFPu4k7pKaTpTelU
+	 p5QVpfjpf3OCqqqRhyodkOFmpjFdlHN2qSIn+7IDv3Bgsw4eU77yebNaQZSWh/jrO3
+	 Ftl+0KWtb28MA==
+Received: from securemail.tdt.de (localhost [127.0.0.1])
+	by securemail.tdt.de (Postfix) with ESMTP id F4178240040;
+	Wed,  2 Dec 2026 13:18:57 +0100 (CET)
+Received: from mail.dev.tdt.de (unknown [10.2.4.42])
+	by securemail.tdt.de (Postfix) with ESMTP id EE2C2240036;
+	Wed,  2 Dec 2026 13:18:57 +0100 (CET)
+Received: from mail.dev.tdt.de (localhost [IPv6:::1])
+	by mail.dev.tdt.de (Postfix) with ESMTP id 882502A88C;
+	Wed,  2 Dec 2026 13:18:57 +0100 (CET)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -100,88 +71,45 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Date: Wed, 2 Dec 2026 13:18:57 +0100 (CET)
+From: Martin Schiller <ms@dev.tdt.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org, linux-x25@vger.kernel.org
+Subject: Re: [PATCH net v3 1/2] net/x25: don't call lock_sock() from softirq
+ in x25_kill_by_neigh()
+Organization: TDT AG
+In-Reply-To: <sashiko-outbox-245652@kernel.org>
+References: <20261201-x25-kill-by-neigh-v3-0-7f05bdff15b1@dev.tdt.de>
+ <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
+ <sashiko-outbox-245652@kernel.org>
+Message-ID: <ab6bf3bd801fbd620494a454e7bc28a5@dev.tdt.de>
+X-Sender: ms@dev.tdt.de
+User-Agent: Roundcube Webmail/1.3.17
+X-purgate: clean
+X-purgate-ID: 151534::1796213939-514B612C-0E4BB0C2/0/0
+X-purgate-type: clean
 
-On 30/11/2026 at 21:20:47 +08, Bough Chen <haibo.chen@oss.nxp.com> wrote:
+On Wed, 02 Dec 2026 13:02:09 +0100, sashiko-bot@kernel.org wrote:
+> Should x25_process_rx_frame() also bail out when X25_KILL_FLAG is set?
 
-> On Fri, Nov 27, 2026 at 02:58:51PM +0000, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 1 potential
->> issue to consider:
->> - [Medium] spi: nxp-xspi: inconsistent DTR detection in
->>   nxp_xspi_supports_op()
->> --
->>=20
->> commit ce8d7a3ff5fbe9ec51a6d3a172d4b7891aaf62c1
->> Author: Miquel Raynal <miquel.raynal@bootlin.com>
->>=20
->> spi: nxp-xspi: Reject mixed DTR modes
->>=20
->> This commit updates nxp_xspi_supports_op() to reject SPI memory operatio=
-ns
->> that mix DTR and SDR phases.
->>=20
->> > diff --git a/drivers/spi/spi-nxp-xspi.c b/drivers/spi/spi-nxp-xspi.c
->> > index ccd00c744d186..f2a847b5fd27d 100644
->> > --- a/drivers/spi/spi-nxp-xspi.c
->> > +++ b/drivers/spi/spi-nxp-xspi.c
->> > @@ -385,8 +385,18 @@ static bool nxp_xspi_supports_op(struct spi_mem *=
-mem,
->> >  				 const struct spi_mem_op *op)
->> >  {
->> >  	struct nxp_xspi *xspi =3D spi_controller_get_devdata(mem->spi->contr=
-oller);
->> > +	bool all_true, all_false;
->> >  	int ret;
->> >=20=20
->> > +	all_true =3D op->cmd.dtr &&
->> > +		   (!op->addr.nbytes || op->addr.dtr) &&
->> > +		   (!op->data.nbytes || op->data.dtr);
->> > +
->> > +	all_false =3D !op->cmd.dtr && !op->addr.dtr && !op->data.dtr;
->> > +
->> > +	if (!all_true && !all_false)
->> > +		return false;
->>=20
->> [Severity: Medium]
->> Does this DTR check match how nxp_xspi_select_mem() detects DTR operatio=
-ns
->> and how the dummy phase is validated?
->>=20
->> In nxp_xspi_select_mem(), op_is_dtr requires dtr to be set on all four
->> phases unconditionally:
->>=20
->> drivers/spi/spi-nxp-xspi.c:nxp_xspi_select_mem() {
->>     ...
->> 	/* xspi only support one DTR mode: 8D-8D-8D */
->> 	bool op_is_dtr =3D op->cmd.dtr && op->addr.dtr && op->dummy.dtr && op->=
-data.dtr;
->>     ...
->> }
->>=20
->> Standard Octal DTR templates that omit an address, dummy, or data phase
->> (such as SPINAND_PROG_LOAD_8D_8D_8D_OP or SPINAND_WR_EN_8D_0_0_OP) leave
->> dtr as false on the unused phase via SPI_MEM_OP_NO_DUMMY,
->> SPI_MEM_OP_NO_ADDR, or SPI_MEM_OP_NO_DATA.  Those operations pass
->> all_true here, and nxp_xspi_prepare_lut() emits DDR LUT instructions for
->> the active phases, but nxp_xspi_select_mem() evaluates op_is_dtr as false
->> and calls nxp_xspi_disable_ddr().
->
-> This is a really good catch. I double check the spi nor, for spi nor WR_E=
-N,
-> it is 8D-0D-0D-0D, add.dtr, dummy.dtr and data.dtr are all true.
-> xspi and fspi do not run any OCT DTR spi-nand before, so the bool op_is_d=
-tr
-> maybe not correct.
-> Can we just change the spi nand to align with spi nor?
+No. Frames on the backlog arrived before the link event and belong to
+the call, so they are still handled: data is delivered to the user, and
+a CLEAR REQUEST from the peer clears the call. Anything they would make
+the socket send is suppressed by X25_KILL_FLAG.
 
-While I agree there is a problem, I don't really like this proposal. If
-there is (for exemple) no address phase, I do not expect any settings to
-be set for this phase. Forcing DTR=3Dtrue there seems the wrong way to
-tackle the problem. Either the driver shall be fixed (for not evaluating
-op_is_dtr as false) or supports_op() shall return false in some well
-crafted conditions.
+> For example, a backlogged
+> X25_CLEAR_REQUEST or X25_CLEAR_CONFIRMATION frame calls
+> x25_disconnect(sk, 0, ...), clearing x25->neighbour and setting
+> sk->sk_err = 0, so x25_release_cb() then skips
+> x25_disconnect(sk, ENETUNREACH, 0, 0) and clears X25_KILL_FLAG, losing
+> ENETUNREACH
 
-Thanks,
-Miqu=C3=A8l
+That matches the current behaviour: x25_kill_by_neigh() takes
+lock_sock(), so release_sock() runs the backlog first, and it then
+only disconnects the socket if x25->neighbour is still the neighbour.
+If the peer cleared the call before the link went away, the socket
+reports that clear, with its cause and diagnostic, in both cases. The
+NULL pointer dereference in x25_recvmsg() is what patch 2 fixes.
