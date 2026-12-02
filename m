@@ -1,86 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200688;
-	b=owWezzYcx3v1+jFRH8ErxWwb/B7o38CMh38HJJHN/bO8tQNVElYh2xpYc5bect2D2diX
-	 XjMCEZVgBxX68jG+2tgxvDZiRfuqfTE6G7TA/1kVJgmL6/FRDxyn2dvLBpmdPwWdRCZBF
-	 kCZAs7KmVfJqMQ/Rj9kZXFfGzFtRFMvB25WKe+Gu7yeahC+MZrP/PvQHOQydjFUnG7GT2
-	 Yy3UFS3yNv1Mfjne9eNsgkcerc6XoxXalz6RZG8labvZjbsyBPvDrBLa3aHfNHVlAay2k
-	 Y2cJScmwm/23SGP0C/22gCPqQJFXP59eIyfn/o+5vyGA4u9xK9uFXGj+9TKQVAboYKQ==
+	t=1796200693;
+	b=QH10W7s/0ph0IWXOUNi/IXuoiqPIJApzYEePJJxpORExH0wOR0wL1MwgClYuljs2CWmf
+	 ENZhH6vqkDw0m6yH2fhQSQRd9YtyqcvBJCc+iaGjdW7JD6h5U4noHHp1bgsoK4GVHZNIu
+	 o2JQOjFsVr1x/aHOJJqqfANqpQkPhdkDHTVawY7JUIbQHIvUJuZk/G21RBgYjFYCnCRta
+	 SZUywZQwibpWCsQHd9GV5eAgaDi4Lzol4g9pe9afA1lFRSEhlDtYw+Hqjxaf3CJt9R3ZC
+	 f0UTDE8t5nTfeYfjIsM8o0guVS8/GYZLnscZ8iTSqsbIMSw65/mfAEcEIRbFXuHygfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200688;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ADQU6WpLWYeVwbnAtRU7/0Lc7zMBSPSQpSlSDEoSvvg=;
-	b=iD8qV5dtPdY79NYS3m5xjjyjzBxOQTZafxsjyC0ITvpufyQrXawHefEP2tdek8cfvWAG
-	 Ev7GPpkSc/8/IUvtwtnmbX1AHD+PnCCFXLNrUDHxaoTt4MyZJNZaFd84TCxu9yDE5dDyE
-	 HNrHG0LA4jM8UtClEFmkTgvXhD0h/5KIw9UkvbrmeqyCb8DNInT3BBGZYtZU0ETlTf0J5
-	 ANlbP6RJl/QzsfW5NcVt52UQ9NarmuSI8qiYndpkHCWWsjnbgrD9HI+7ZesMn0zdzgehv
-	 wX134joo/3DSvwb0ETA3d0LmW7XiWFuVbbwnuDobUPhjf/pWGr863iSVbsnih1T01YA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200693;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1xNcE+g9x99IhAF0hARaI56n0JtmPvK5MMZLaiKoHOA=;
+	b=embCH0oUPYJ34KwucKuTV2RrZqVU1Du6Sxd0FDc6jq1sw6wml7GXmAsYKxPyV0Xux+xW
+	 pfNysWfCA3LlVz/hzOYt9B27kqaCxpt6Qdg6TwXHgMNDKJbMJ8j4Lx8MUv+IC0dm0BjMU
+	 P3elwXw1zKILOObqjAsCFTeEI32qapmjs7H9a+6LZYxZ2cVp9O90CdnBCvz4uSdLf1F6W
+	 fQo/NGM3lxOJBwv7eAdtQoezpm9rjRaJdWW9vtGLh5Hi/JEvPEUhmiYRWT8YhmMXRQt+E
+	 MaTnuQyAm1Sj7D7Oswvrcq0Jq94iREroobESy6x8UEl/9zBwHJsNDAuu70gypVBY+eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="t3gH2e/S";
-	arc=none smtp.remote-ip=74.125.227.133
-Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=EnB9WLXP;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B5B606A322
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 08:38:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3B5B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF2F606A331
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 08:38:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AF2F606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t3gH2e/S
-Received: by mail-pj2-f5.google.com with SMTP id 98e67ed59e1d1-3b41c8d9767so6344299a91.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 00:38:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796200687; x=1796805487; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ADQU6WpLWYeVwbnAtRU7/0Lc7zMBSPSQpSlSDEoSvvg=;
-        b=t3gH2e/SexDfxLh6Vxn37vRc6evXYMDNWuq4E4F6t98ZOsVYPoPPNrGYz+txWHPkRt
-         9o0Q+wM22hlL0/iwatczHbBjm0fyDHxAUCLk7oApu7dxLjtKL5we9QQyq7AKCFMF5ilN
-         j6Dnj43lZmcOkq1FLxtO5p1VU9UDzPPxZwfad4nlVCOVUg7/SeW5DwqMJZxprnzTjvuy
-         HnmxbK4xCPrIHr8LepXUoJyKHs8CYhra0Q1VAS88rqYaBTSZYRUv4lHXrjX9agOmJhgx
-         Cl68wuhgziQTAlk2IzTNEoXQPcEu/WK3iti3MSPSwCeBmaWdrHXvqPZ3SijNvdEUsXcS
-         ojVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796200687; x=1796805487;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ADQU6WpLWYeVwbnAtRU7/0Lc7zMBSPSQpSlSDEoSvvg=;
-        b=AND3Nm19WzYVyfgWzQAJi3ZymDbfTShgFW3ukM0uiIovoDZoCf4qLwhwM9z8+QsaYd
-         7mWbl9iojAKd/+fKP5z+5eve66kMMteqFJ287Y+FYh2Zcr5Eq1fxIc2od0rG9kTthwWJ
-         l8P7Y9NuBURGmNxROCRfw2Gsk+tGo8fmLxOJOHep+eStiIUPXPoIBD0Gy9HZwJndzTAL
-         sh5zDvqmC30qlixQl09lozaN84gv6RelbCYO0c8ZH18nRU8PnUsWV+UIdvYFcTYW7grh
-         D9A1pQuPzpzv6DlEc/yXx9WQb3CMMVaqsIn3qxgQBW6robF1C0e6AiPXtTt8RD/ULw/g
-         GmxQ==
-X-Gm-Message-State: APuU4Z93i+DnnoL/Gi0oKaMV6LdNbLDc8ohIf8zVQV0luyaAFrfPrwci
-	fY2uEyicukcozPecgfsMjUbWsFYGf0d3V4zSawwxmjSVAPkMuPPJdzg0yVK6SZq/bTLGLw==
-X-Gm-Gg: AZFdTZdeoIhYwOWeLPuOZ7l89VGcSLE2QBNllB907LKXYj0dqSG9Bovhs69ooOLcYJq
-	CV6dEJbmSrh9A8Ctcl8WRMDG2cTYzQ9r69ZJhvMj8rSEejPc7cK4ASEh5gBFS0xTvV86m/QjN8w
-	pO6DLsXuELIDgKAZ6EcHUpoMNHpS0m9B6v5RhCZyi3I0jk3HQRayv4Q+sn/CbZ+yGqoiYen5RU6
-	IgCZUfCmMpDd3WLKjUh/goimAaPl/yq8wVs6eTmnccBl+5E/MyCEJTQu6fjFYmfngCOEwPXNavZ
-	VkKLjeedQNHQdcJBEpOXDbOedsvpc7GydlKL4W/ujMCH7jU+pzqjkd7MLyp7cD9JXN2JAj0VXzQ
-	LA+aZBoLtsK9kby7oZpRwIGpFUgfdo1BO9D87gnMD1Sc4iMI+pFd9i12bz9VdCcDLLqNGcxKvDb
-	5knUoNEx8J3vDMKBWFsrirmc/A9p61MeqJzVwjQN/5uUf80ZTON5fLbF8lo3H6Gv+tlHa7KzOlR
-	olf10fz+meERaECR9x6M84fyCKalQdWw0/lzfppeJo/awIF8Kkz6w+tHhbJDSscMsTBlLJL4uSr
-	bknw3inA25VN5z4uHWvjf51+AtEyznyW30FS
-X-Received: by 2002:a17:90b:1d03:b0:3b1:96fe:f5d2 with SMTP id 98e67ed59e1d1-3b41c9bacc7mr42272844a91.65.1796200687104;
-        Wed, 02 Dec 2026 00:38:07 -0800 (PST)
-Received: from [10.125.112.22] ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b56bb13205sm18196763a91.14.2026.12.02.00.37.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 00:38:06 -0800 (PST)
-Message-ID: <1231c02c-a771-4e8d-a3f2-43d100baadda@gmail.com>
-Date: Wed, 2 Dec 2026 16:37:54 +0800
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=EnB9WLXP
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796200688; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=1xNcE+g9x99IhAF0hARaI56n0JtmPvK5MMZLaiKoHOA=;
+	b=EnB9WLXPfsPHs4IpmPCxklMwSZJbSpUkHMCaYIrEgXq129PYwix6ezyzsUMLSbmqJ1h7Zsf5AREI1bUkQc41g3jYrt+xNFXGV3sx6jDqgy+YO+szLorYFaj0KUv3kzXNJwHHFi9SlXSc8v+DW92NmTyqau/uHgNdibwxW1IDffA=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=33;SR=0;TI=SMTPD_---0XG8XGW1_1796200683;
+Received: from 30.246.164.13(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XG8XGW1_1796200683 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 16:38:05 +0800
+Message-ID: <470e032e-5e3b-4759-becd-1dc8630e7f34@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 16:38:03 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,41 +54,262 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 0/8] kdump: reduce vmcore size and capture time
-To: sashiko-reviews@lists.linux.dev, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, robh@kernel.org, baoquan.he@linux.dev,
- rppt@kernel.org, m.szyprowski@samsung.com
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
- chenhuacai@kernel.org, kernel@xen0n.name, tglx@kernel.org, mingo@redhat.com,
- bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
- saravanak@kernel.org, akpm@linux-foundation.org, pasha.tatashin@soleen.com,
- pratyush@kernel.org, ruirui.yang@linux.dev, robin.murphy@arm.com,
- ruanjinjie@huawei.com, kexec@lists.infradead.org
-References: <20261127090723.741253-1-chenwandun1@gmail.com>
- <sashiko-outbox-238580@kernel.org>
-Content-Language: en-US
-From: Wandun <chenwandun1@gmail.com>
-In-Reply-To: <sashiko-outbox-238580@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v7 08/10] riscv: stacktrace: switch to frame-pointer based
+ unwinder
+To: sashiko-reviews@lists.linux.dev, palmer@dabbelt.com, pjw@kernel.org,
+ aou@eecs.berkeley.edu
+Cc: alex@ghiti.fr, oleg@redhat.com, rostedt@goodmis.org, mhiramat@kernel.org,
+ mark.rutland@arm.com, peterz@infradead.org, mingo@redhat.com,
+ acme@kernel.org, namhyung@kernel.org, alexander.shishkin@linux.intel.com,
+ jolsa@kernel.org, irogers@google.com, adrian.hunter@intel.com,
+ james.clark@linaro.org, jpoimboe@kernel.org, jikos@kernel.org,
+ mbenes@suse.cz, pmladek@suse.com, joe.lawrence@redhat.com, shuah@kernel.org,
+ mpdesouza@suse.com, martin@kaiser.cx, kmehltretter@gmail.com,
+ oliver.yang@linux.alibaba.com, zhuo.song@linux.alibaba.com,
+ jkchen@linux.alibaba.com, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, live-patching@vger.kernel.org
+References: <20260914092648.51254-1-xueshuai@linux.alibaba.com>
+ <20261110013750.36800-1-xueshuai@linux.alibaba.com>
+ <20261110013750.36800-9-xueshuai@linux.alibaba.com>
+ <sashiko-outbox-206040@kernel.org>
+From: Shuai Xue <xueshuai@linux.alibaba.com>
+In-Reply-To: <sashiko-outbox-206040@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 11/28/26 17:15, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 8-patch series:
+On 11/10/26 10:20 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] riscv: stacktrace: broken leaf-function unwind in
+>    kunwind_next_frame_record()
+> - [High] riscv: stacktrace: broken unwind across ftrace_caller and
+>    return_to_handler
+> - [Medium] riscv: stacktrace: bogus walk_stackframe entry in
+>    __walk_stackframe()
+> - [Low] riscv: stacktrace: inaccurate metadata type offset comment
+> --
 > 
-> - Patches 1-6 and 8: no issues found.
-> - Patch 7 ("of: reserved_mem: mark /reserved-memory entries with..."): 2
->   potential issues (1 High, 1 Medium)
+> commit 263985113a916e8cd08cc4485092812e49e28303
+> Author: Wang Han <wanghan@linux.alibaba.com>
 > 
-> A detailed review has been sent as a separate reply to patch 7.
+> riscv: stacktrace: switch to frame-pointer based unwinder
+> 
+> This commit replaces the open-coded frame-pointer stack walker with a
+> kunwind state machine, adds arch_stack_walk_reliable(), and routes
+> perf_callchain_kernel(), dump_backtrace(), and __get_wchan() through
+> arch_stack_walk().
+> 
+>> diff --git a/arch/riscv/kernel/stacktrace.c b/arch/riscv/kernel/stacktrace.c
+>> index a5abb705d43ba..490092c28d612 100644
+>> --- a/arch/riscv/kernel/stacktrace.c
+>> +++ b/arch/riscv/kernel/stacktrace.c
+> 
+> [ ... ]
+> 
+>> +/*
+>> + * Unwind from one frame record to the next.
+>> + *
+>> + * On RISC-V, the frame record sits at fp - sizeof(struct frame_record),
+>> + * immediately below the address pointed to by fp/s0. This applies to both
+>> + * normal frame records and metadata frame records (embedded in pt_regs).
+>> + *
+>> + * A metadata record is identified by both fp and ra being zero in the
+>> + * frame_record portion, with a type value following at fp + 16.
+>> + */
+> 
+> [Severity: Low]
+> This isn't a bug, but since fp points immediately above struct
+> frame_record on RISC-V (meta_base = fp - sizeof(struct frame_record)),
+> meta->type is located at fp rather than fp + 16.
 
-I've replied to Sashiko's findings in the patch 7 email thread.
-
-I'll send next version in a few days.
-
-Thanks,
-Wandun
+Will fix it.
 
 > 
+>> +static __always_inline int
+>> +kunwind_next_frame_record(struct kunwind_state *state)
+>> +{
+>> +	unsigned long fp = state->common.fp;
+>> +	struct frame_record *record;
+>> +	struct stack_info *info;
+>> +	unsigned long new_fp, new_pc;
+>> +	unsigned long record_base;
+>> +
+>> +	if (fp & 0x7)
+>> +		return -EINVAL;
+>> +
+>> +	record_base = fp - sizeof(*record);
+>> +
+>> +	info = unwind_find_stack(&state->common, record_base, sizeof(*record));
+>> +	if (!info)
+>> +		return -EINVAL;
+>> +
+>> +	record = (struct frame_record *)record_base;
+>> +	new_fp = READ_ONCE(record->fp);
+>> +	new_pc = READ_ONCE(record->ra);
+>> +
+>> +	if (!new_fp && !new_pc)
+>> +		return kunwind_next_frame_record_meta(state);
+>> +
+>> +	unwind_consume_stack(&state->common, info, record_base,
+>> +			     sizeof(*record));
+>> +
+>> +	state->common.fp = new_fp;
+>> +	state->common.pc = new_pc;
+>> +	state->source = KUNWIND_SOURCE_FRAME;
+>> +
+>> +	return 0;
+>> +}
+> 
+> [Severity: High]
+> Does unwinding from KUNWIND_SOURCE_REGS_PC corrupt the unwind and leak
+> kernel stack addresses when an exception or interrupt hits a leaf
+> function?
+> 
+> On RISC-V with CONFIG_FRAME_POINTER=y, leaf functions do not push ra onto
+> the stack: they save only the caller's s0 at fp - sizeof(unsigned long)
+> (which aliases record->ra), leave the return address in regs->ra, and
+> leave fp - 2 * sizeof(unsigned long) (record->fp) as uninitialized stack
+> padding or local storage.
+> 
+> The previous unwinder checked for this case, whereas kunwind_init_from_regs()
+> and kunwind_next_regs_pc() store regs in state->regs without ever reading
+> it back, and kunwind_next_frame_record() unconditionally reads record->ra
+> as new_pc and record->fp as new_fp.  Because __kernel_text_address()
+> filtering is also removed and perf_callchain_kernel() now calls
+> arch_stack_walk(), a PMU sample in a leaf function passes the caller's
+> saved kernel stack pointer in record->ra to fill_callchain() ->
+> perf_callchain_store(), exposing it to userspace, while regs->ra is lost
+> and the uninitialized word in record->fp is used as the next frame
+> pointer.
+
+
+Yes. For v8 we will reinstate
+the leaf special case in kunwind_next_frame_record() (when source ==
+KUNWIND_SOURCE_REGS_PC and regs->epc == pc, take the next fp from
+record->ra and the next pc from regs->ra) and restore the
+__kernel_text_address() check in arch_kunwind_consume_entry().
+
+> 
+> [ ... ]
+> 
+>> +static __always_inline bool
+>> +arch_reliable_kunwind_consume_entry(const struct kunwind_state *state, void *cookie)
+>> +{
+>> +	/*
+>> +	 * At an exception boundary we can reliably consume the saved PC. We do
+>> +	 * not know whether ra was live when the exception was taken, and
+>> +	 * so we cannot perform the next unwind step reliably.
+>> +	 *
+>> +	 * All that matters is whether the *entire* unwind is reliable, so give
+>> +	 * up as soon as we hit an exception boundary.
+>> +	 */
+>> +	if (state->source == KUNWIND_SOURCE_REGS_PC)
+>> +		return false;
+>> +
+>> +	return arch_kunwind_consume_entry(state, cookie);
+>> +}
+> 
+> [Severity: High]
+> Can kunwind_next_frame_record() and arch_stack_walk_reliable() unwind
+> across ftrace_caller and return_to_handler?
+> 
+> Unlike arm64, RISC-V's ftrace trampolines do not maintain a valid struct
+> frame_record chain at s0 - sizeof(struct frame_record):
+> 
+> arch/riscv/kernel/mcount-dyn.S:SAVE_ABI_REGS {
+> 	addi	sp, sp, -FREGS_SIZE_ON_STACK
+> 	REG_S	t0,  FREGS_EPC(sp)
+> 	REG_S	x1,  FREGS_RA(sp)
+> 	REG_S	x8,  FREGS_S0(sp)
+>      ...
+> }
+> 
+> arch/riscv/kernel/mcount.S:SAVE_RET_ABI_STATE {
+> 	addi	sp, sp, -FREGS_SIZE_ON_STACK
+> 	REG_S	ra, FREGS_RA(sp)
+> 	REG_S	s0, FREGS_S0(sp)
+> 	REG_S	a0, FREGS_A0(sp)
+> 	REG_S	a1, FREGS_A1(sp)
+> 	addi	s0, sp, FREGS_SIZE_ON_STACK
+> }
+> 
+> In ftrace_caller, SAVE_ABI_REGS saves ftrace_regs without updating s0 or
+> creating a frame record, so a C tracer callback saves the traced
+> function's caller s0 alongside a return address in ftrace_caller.  Walking
+> past the callback jumps straight from ftrace_caller to the caller of the
+> traced function, silently skipping both the traced function and its
+> immediate caller while arch_stack_walk_reliable() still succeeds.  (Commit
+> "riscv: ftrace: always preserve s0 in dynamic ftrace register frame" noted
+> that the reliable unwinder would read ftrace_regs_get_frame_pointer(fregs)
+> directly, but kunwind has no ftrace_regs handling.)
+> 
+> In return_to_handler, SAVE_RET_ABI_STATE sets s0 to sp +
+> FREGS_SIZE_ON_STACK after saving only ra, s0, a0, and a1.  When unwinding
+> past ftrace_return_to_handler(), kunwind_next_frame_record() reads
+> s0 - sizeof(struct frame_record), which sits in the uninitialized upper
+> words of the __arch_ftrace_regs allocation rather than at FREGS_S0(sp).
+
+Yes, a walk crossing ftrace_caller skips the traced function and its
+immediate caller while arch_stack_walk_reliable() still returns success. >
+> [ ... ]
+> 
+>> +/*
+>>    * The generic code expects the first entry for the current task to be the
+>>    * return address of arch_stack_walk() itself, the way x86 and arm64 report
+>> - * it, and stack_trace_save() sizes its skip count accordingly.  Walking from
+>> - * inside a called walk_stackframe() adds that function's own frame on top,
+>> - * so inline the walker here and start from this frame instead.
+>> + * it, and stack_trace_save() sizes its skip count accordingly.  Walking
+>> + * from inside a called walk_stackframe() adds that function's own frame
+>> + * on top, so call the always-inlined walker here and start from this
+>> + * frame instead.
+>>    */
+>> -noinline noinstr void arch_stack_walk(stack_trace_consume_fn consume_entry, void *cookie,
+>> -		     struct task_struct *task, struct pt_regs *regs)
+>> +noinline noinstr void arch_stack_walk(stack_trace_consume_fn consume_entry,
+>> +				      void *cookie, struct task_struct *task,
+>> +				      struct pt_regs *regs)
+>>   {
+>>   	__walk_stackframe(task, regs, consume_entry, cookie);
+>>   }
+> 
+> [Severity: Medium]
+> On !CONFIG_FRAME_POINTER builds, doesn't __walk_stackframe() still report
+> walk_stackframe as the first entry when unwinding the current task?
+> 
+> arch/riscv/kernel/stacktrace.c:__walk_stackframe() {
+>      ...
+> 	} else if (task == NULL || task == current) {
+> 		sp = current_stack_pointer;
+> 		pc = (unsigned long)walk_stackframe;
+> 	} else {
+>      ...
+> 	ksp = (unsigned long *)sp;
+> 	while (!kstack_end(ksp)) {
+> 		if (__kernel_text_address(pc) && unlikely(!fn(arg, pc)))
+> 			break;
+> 		pc = READ_ONCE_NOCHECK(*ksp++);
+> 	}
+> }
+> 
+> Unlike the removed CONFIG_FRAME_POINTER version (which started at
+> level = -1 to skip the placeholder pc), the !CONFIG_FRAME_POINTER loop
+> calls fn(arg, pc) before reading *ksp++.  As a result, arch_stack_walk()
+> reports walk_stackframe before scanning its own stack frame, shifting
+> stack_trace_save() and return_address() off by one and printing a bogus
+> walk_stackframe entry in dump_backtrace().
+> 
+> Also, since all callers of walk_stackframe() are converted to
+> arch_stack_walk() by this patch, walk_stackframe() has no remaining
+> callers and its extern declaration in arch/riscv/include/asm/stacktrace.h
+> is left without a definition when CONFIG_FRAME_POINTER=y.
+> 
+
+
+Same issue like patch 01/10, will fix it.
+
+Thanks.
+Shuai
 
