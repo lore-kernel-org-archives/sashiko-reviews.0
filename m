@@ -1,111 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205262;
-	b=Qjbma511QW25h4EgbCgig8ViWq1J42KPNQw+pAr+tB6TGSY3/FrmR18c9T1jT0vB1nfE
-	 bw2U7R5AOjebgMzL1nMTT4fGdtTp8KKVyOTgBpouoqFy2lv6KX7H6XDCEbXmPK7outprm
-	 pST9vWSGzzkry5bIpwlWj9eSOcL5ZYoJMTYWLdYQRnxdHvXFqLbGvmqPPrgY1vkLDcjs0
-	 mNBH1kkAFc7HUtsY2htqvUaW2W8N0caDFplbLKXCDleY7guOfa75p+gw/DGey/ov/qnq/
-	 GpuVMxIv7NwYPylKJzCWNyA/+zMV+WMvQ2uYODZOmScr7cn4ClfE/YFvrcDz7B/MXNQ==
+	t=1796207182;
+	b=42m4uwTwRblRAalhivlbZj/bMGy9vZ9Qtgo9Bga6M7qB57bkJAqwg5Y2T8i6lAyh2zcM
+	 0NMN2a8EMTuJiyWsJ8XwijAUjf7GM081SZy4yxnsdWDH0B+vvYnlxxmbiKKim3RMfYmzU
+	 024ATnsOA45T93uSKkekbiasnC3HluUYZSIVV2ErJXop3ExVQefjQMqd/HN0pYZAgrPHn
+	 4KzG9kKULCaBfintOCs5xG7+OASyQsVCRPHdUy+crLT+L/5681C2AYJU9jOoQGe2/aSmh
+	 /GLQJnxYX4E3JQpiU440XT2p8FrlVNNL6sPtbveV1ke0TltpvsEkc+OHqYkAuB5wprA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205262;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=bk27O1Hm346as56dv9k5do0ULEMhdIXYKjE/P2Uu/8w=;
-	b=bgF7bo60PN/9A+z7wfNkU3HCCWPA9tZQEoFiwyvucl/bAHvuCRn7Z3GnN+mkj5SoFFuZ
-	 Y1iw22viFIGf4gf7Br+VUZFMGGzt0ZgvXD6nO8MBlupzRv8LjTVnNo9iH4ruXkvJU1LH7
-	 vSDyiZwok+YrgnhQm2BdJiOZpvF5zWKFF1+EqNf2C2//uMQGgMxGsh0r/hTghuhHovnMg
-	 G/i8KAwQ+cm+7jZDl4udx/U/Hn299Znkc1lMb2v8XxiMdPlH3T8XWykGFPOUUSZ+E4uoJ
-	 67+erCD6Ehvt+UiodbQ+fQf8Yte/aYZTgjZPhTrJGyynqZO4S7rkosqdhcCBfQyfU9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207182;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=Zx7ZLtwvUFzt0lO6fICBgbE9aX6Fb7a1/R101HO3TDE=;
+	b=3h76xhoaJrjSfVQ8Qa/GbYaJWAjKtNfAM7EnqCcD/R1+c6SmaylmJG5dcvD3D6JoGbci
+	 OL6fdDm5tbqqvvU6Xjeej9yawlY/bIn1GWy5+tUUyNK4j2DL3GvrXdgyaCA56aADJ8whd
+	 sMKI4CMBwwyApHqYYBrvFbbNGRzgUHZP55ENfCyC4OblAJR1eo/eSvWaLvz4EO42PB1ft
+	 rwQNFsDdwwgVMbi6uWW5YJL8fj88KDEQ9rjkcb1GPAucNfOSyAXw/G23ZwEGSubiuJx5+
+	 /Mid+NOmtsd6HhPVLBQczfnme0CFX1SiGXc3oxDXrFnHeFfFIEkQV1sxQMaadJakyAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=U7i5jGZ3;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=juwV7VEV;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Rd/ZF0eY";
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14E5606A331
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 09:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D14E5606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23529606A31A
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 10:26:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23529606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=U7i5jGZ3;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=juwV7VEV
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p5iY3576222
-	for <sashiko-reviews@lists.linux.dev>; Wed, 2 Dec 2026 09:54:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	bk27O1Hm346as56dv9k5do0ULEMhdIXYKjE/P2Uu/8w=; b=U7i5jGZ3x8QawSPa
-	f3mLJbBIS6qhN7NikDokTZtykGGCkBG9mOH3RZOMCQj3cFvqcFUZ/wBWAX347xp0
-	lmQqRSEFbw8UfgvPqw6F1M+nO+WguakwmTUzH4P/PQW6U2MuV7fkMS//ZAA82rlI
-	pevL/SLTtQoDXpqsE5Q3de+0A/cC7lq4CTmn7OGsCAT2fPqj8pw47vCGzheWsXCk
-	jIdmtWL0DfgCkwGMhaOkTGgEGHIumOBN+G0PE3s6eVVmkVs2zOuQY6/TVgOom2wy
-	s6fLpgdqS568KwFJu9IcdsIhI3s98kl1U7al/pXZxFvSC9nlFdZMreSr/933UBmg
-	vp6Ldw==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja3aj39ug-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 09:54:20 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b42ebf632cso9932308a91.2
-        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 01:54:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Rd/ZF0eY
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so7726065f8f.0
+        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 02:26:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796205260; x=1796810060; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bk27O1Hm346as56dv9k5do0ULEMhdIXYKjE/P2Uu/8w=;
-        b=juwV7VEV4vycf0rDx22IVWsupSEEHqgr/UPYp0oupmdUUaRBKlJdRUtHEr4Oq/z5Zq
-         0M8clfYnozG/qoJBZfu7ZlW1g8AJrXbCuDzbtMfGdl55JC829DLYGNI5rvG1UZtwRand
-         ptN2QsKU+T5xawLhAMhAnGnwRtbmPnHuRnNH2e4Z9W+wTm97sFdaGBSHkFkDUaoyVvP4
-         zqAHa4VwT/OC6BTdfT45GU5K96T9iU1qBbXg/tqW1V6Yi4s6C90muQqGuovP8XwdlPAh
-         yMioZMSh3kJXWb6m2FTQHV/xv66/kVxI3ngHi1UXPqsOP4zcpIQIHQjcyrQ5V3nqawuc
-         zUQA==
+        d=google.com; s=20260707; t=1796207180; x=1796811980; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Zx7ZLtwvUFzt0lO6fICBgbE9aX6Fb7a1/R101HO3TDE=;
+        b=Rd/ZF0eYipsNi3SkF31IpKOUxVJxH2AyLhef9CnqD+ywv20xT/tGUNfnYx3aaUIIFo
+         RjcVGxbFThb5Ya8fpGCei3Sxx7+cbsvosx3QQgbXRTAUlwz+Nm4X+rxn/AQE05RZuce1
+         MHUiJXmfBlXv3BUnbZ7xUb5LPwsgQRH5wZhnhGppGoHyk3Nc/bMlRoRNM0jV9mXwgeyu
+         db8OCtnZnPeThg8EufUsENY5WrcRzXQ5Djy1BWEm7w0IjasgwxQkV4hb+f74Srsc3PvN
+         hKQOK/AIMxNjD3CfhZJ5fIGHy7KLwAwVDm1lMhRfXL5riAGJcTxo5e5uP7kw4z0M3la8
+         wM9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205260; x=1796810060;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bk27O1Hm346as56dv9k5do0ULEMhdIXYKjE/P2Uu/8w=;
-        b=pg/8HGrqf8VOSIXbnc6Luy5jaPzA7M6gt6ToZvMLMawttF/V/c+5I8Fw/gzLVf7Vgy
-         wdXkEvF0zYGKOrjOKXDnwKNFB7t4Pkf0N7ZfDBkJ4WhNkWNS4BH8siolxKUzgWrPkQ39
-         teYseWtHk8EsHUFn7HbryMpFpSlAcPoksVZJTwxXK3518ES9gm/7sALvPE4Ed3OGbH+y
-         pfpeQaVPqhk3+Ky84i/0eO7712KtHmR9C/SwAdc+Ue/+8eZMR4r8/EnmEWGgXj8vCGjR
-         vbXth5sXpRbVNcvMEJl1h1DqLmi5d5gnqcSvofQAbpPk5u36BKn+RiU181IyMejjoQLN
-         xhTA==
-X-Gm-Message-State: APuU4Z/yPJ/ek2F5LNjBAuj7nd4oLt1eLa/1n87BtQgZ17jY/fa2DSIT
-	A9Pryl5wrYxAQ8XnRi45sKfUqdYswqJ7bjvYkBwt3uWZMccByIGQaMt62QVtsz0QjtLcF11v0Pp
-	dTQYQrmhjbjXoEJDA3S4g8oN6UwsJg3U5sfOCxGnZ0i1n+xz+0W7A6NbPb5+Gr8FXLXEOpvCoun
-	Qjwhc=
-X-Gm-Gg: AZFdTZdl825Ig628MifHlnPHkVVG/BCYPuWoGmOmj2XPkTii5UHkpcX3Wx5FtAjRLTI
-	XF9VI2NZXPqLGq2xDC5vhB/J5vq8RgqZBPy3ViHLO1v8Tss6bg697+vRxXwx/2lI2GGb8OX2Wn8
-	Cb1Kc4POE0qw03Uadg/w6KMYDPU68/CXGnahKM3ZNVedtAMV0OH5HBZTP8ffTxlNDBIFhIYDHRa
-	l8Hx3Jo/dqu5VK2W2ThOQyFBLIQInNdWcQu5rRe96FuLs1H3rv16mXxej1D9eS7lwtx70wTOYe2
-	22c0b9hT/Y/XsmIlbd6QEvweeuHnJmwv/RFxf7KGFbXZXbC2U/nr71acDx28DhXpXsU3DObSLC/
-	AsKLR0BaThszarCZOxI84FI9OV6PN+BL73vNdAIbPxmi2RKRH+ELqEy0oXjtF3QjbbI2v3jG1yj
-	6M
-X-Received: by 2002:a17:90b:5407:b0:3a4:ba6e:65c9 with SMTP id 98e67ed59e1d1-3b41cb3e5e0mr33237115a91.59.1796205260226;
-        Wed, 02 Dec 2026 01:54:20 -0800 (PST)
-X-Received: by 2002:a17:90b:5407:b0:3a4:ba6e:65c9 with SMTP id 98e67ed59e1d1-3b41cb3e5e0mr33237096a91.59.1796205259694;
-        Wed, 02 Dec 2026 01:54:19 -0800 (PST)
-Received: from [10.218.21.218] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b6fc28asm30978799a91.1.2026.12.02.01.54.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 01:54:19 -0800 (PST)
-Message-ID: <da034018-57f7-439d-ba5a-9ee352a7a962@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 15:24:16 +0530
+        d=1e100.net; s=20260707; t=1796207180; x=1796811980;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Zx7ZLtwvUFzt0lO6fICBgbE9aX6Fb7a1/R101HO3TDE=;
+        b=Rsv2hCwOHRpGK5mr9lTCwkIA8J1CQt2hNohTCLks1Pxu9ChTN5aop/2VSviaaVcWm3
+         6EwWiL+eguuCzTBI+2oXxxz4VZR18LsoFOWNvBVWB7Grrr1oAzOcK2pKomfdUx0XVDyl
+         ae1qUgfyToSPEPk/rAsgLhepbKQ/Q1Dt+2AEew8Qogx0bhfZsNWY10W2IPKVsTAkn9lR
+         uI1d0OjCuXByeydhBiD/VIKCn45zj0FzYktIoc+e6r/b3crAG6qyaAt/dqh6VVrJxRXJ
+         ROJAFG4c89Bz6lNrGKPR7mMeEkfE/dDIwLDxQpj/he0qyEDkIyjIdmFFgexU0S2z0VNU
+         i6Rg==
+X-Gm-Message-State: APuU4Z8hidFBow41ijicGrn6gPe/5FHSLPfXss2pLXP0fzqqa5sGoYkH
+	wEnzMqxjg4XrUpGaK8SeFpWFAE1mzgM647U/6R6kdSskAExyfb9LGeLk4fZgkcDlS5DRY6IHwG/
+	k95xXDg==
+X-Gm-Gg: AZFdTZfUYBXe50WqeuBPIE/PUQ6eWDQcHYeKllVwzDBs9D6yxAX0+wg92DTjnUFsaFL
+	7GM6WGtz43vDTRbSi7T100tSloWb4/LzHshJOlErYQ3d4vWBA7KTJ5fx1/2v8RyJreFw50sc0W5
+	vaa0JCZeAxSM0832NRm5i32Cx+M3IffmlEAgaIjl3DcxOfKrFmPuV6cMURltSeb1kpN46JKmeEe
+	awIvK88w4nK7YK6QCqnxvocpSEKrM6pAAJgnjHfR8iKZyJxDSnPufj/V5soPGXD3/jcuTnkXKaB
+	RNW8T+nfDSSunNIpWEczKOgDa/lGkFczsM51X6Yi+Fqt8BguA5d3RAbzl2CxL0cEOogufZRkLjY
+	mLtp0HTiNCM4WTqWONnwlp6hcAsTW2gXblpENlS4NHYuu5LMlISbhe+6vIT6Z6jiVBbsYicVGG5
+	jHWpt7+e+ii82QJmKAt6TMAw4g9BCYPeUuHXmFgvtvse9/9q//tz5V3ZgnVn/dhW0tkte0/5mLk
+	jgOucetzBhj+LhHM/IMqaP8yfdqNOEDtnfn+mibfsOwNk/LPawr+DZYRj9bLx0vg0erV14fcWNA
+	OIcFdzRvFBWLt6g5hsGSjy9mhFF3vtLNc+qczF4/XdkJo0wGbh3xWYii2ZNXSaZniTHathI+sSv
+	Ludocis4RDTexnq1UWfGq
+X-Received: by 2002:a05:6000:2681:b0:4a7:dcc2:a36f with SMTP id ffacd0b85a97d-4aa5a2dc7bfmr103920696f8f.26.1796207179997;
+        Wed, 02 Dec 2026 02:26:19 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61f558sm78429891f8f.58.2026.12.02.02.26.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:26:19 -0800 (PST)
+Date: Wed, 2 Dec 2026 10:26:16 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
+	Marc Zyngier <maz@kernel.org>
+Subject: Re: [PATCH v5 25/25] KVM: arm64: Stage-2 huge mappings for protected
+ VMs
+Message-ID: <aw_ySIAMK9X04Cf7@google.com>
+References: <20261130155710.2371874-1-vdonnefort@google.com>
+ <20261130155710.2371874-26-vdonnefort@google.com>
+ <sashiko-outbox-241597@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -115,147 +100,120 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soundwire: qcom: re-arm the controller interrupt after
- gating the clock
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org
-References: <20261128-sdw-qcom-irq-v1-1-d053ac530faa@oss.qualcomm.com>
- <sashiko-outbox-238531@kernel.org>
-Content-Language: en-US
-From: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
-In-Reply-To: <sashiko-outbox-238531@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=Y7xtIReN c=1 sm=1 tr=0 ts=6b0feacc cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=HexjhIYQqAW9S7oNM-sA:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-GUID: nCst50lSfD2e4nAXTObzg1vqSb4Ms57B
-X-Proofpoint-ORIG-GUID: nCst50lSfD2e4nAXTObzg1vqSb4Ms57B
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfX/It5+sXx8yKi
- IsQpnfd2dwleKlZB9DBPLPg+4wJIVoDD2ad0rPvxotTYUf5GAIgyRcInq4Vvl1JFv/5woKm6lpu
- KXfT4kjDNOURPEra3+jnbZxb7g0+6Kc=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfX6XtD4wkZNRDq
- WouysunT2Qy/sf+NUJHRs/Mo8/6edNjE+fedXcYLX1ZAZKpp3pZdWw3ZIP6Wuk2teGx5n8o70C+
- f9XSVEL+SzI2+Sp3Z2CqZqy6JCxjXGoCORK8QdzJrWsbGd1pV/tbpJJwRrf3LK1qtGExAo/Wory
- //eGDk4BzjZZAWEJNyhLRgO9HuJqUuwxPNelPGYyVPNHn1CTJMtIWnEXhNc6gtyebCMIXbZy37O
- MXC2B0QB+d3h6c7DY5IOyUx5uHhroHGNY4E53fg8aXBRfqiixTls+QNkAu/UMukkNUX/I8EHu8R
- f7LdB39EoIg+3zb3TQZ422NtP2FLLmc3IziwDpG2kqAVCVskQV9LJD3Dl7QGuQPpiusUrDBtAYL
- OlDU5QNdkLgnWRWxIvmIRZF9eYWaHq36i+0lwSKLjs88NUdOvIB684EHznRNLNmuztJHr7qiWlV
- fbjrUAorPqyKgaAe6ug==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 suspectscore=0 malwarescore=0 clxscore=1011 spamscore=0
- phishscore=0 priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020039
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-241597@kernel.org>
 
-
-
-On 28-11-2026 13:39, sashiko-bot@kernel.org wrote:
+On Mon, Nov 30, 2026 at 04:38:59PM +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [High] soundwire: qcom: pending CLK_STOP_FINISHED_V2 replay in
->    swrm_runtime_suspend()
+> - [Medium] KVM: arm64: repeated PMD locked_vm over-charge in
+>   protected_pkvm_mem_abort()
 > --
 > 
-> commit 650a30f5b562334bca4f136e5ca1ea065589e930
-> Author: Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>
+> commit 941a975a4322f6921d62e29967a4f68fd50e4378
+> Author: Vincent Donnefort <vdonnefort@google.com>
 > 
-> soundwire: qcom: re-arm the controller interrupt after gating the clock
+> KVM: arm64: Stage-2 huge mappings for protected VMs
 > 
-> This commit re-enables the SoundWire controller IRQ at the end of
-> swrm_runtime_suspend() after gating hclk and removes the corresponding
-> enable_irq() from swrm_runtime_resume() so that peripheral alerts can
-> wake the controller while the clock is stopped.
+> This commit enables PMD-sized stage-2 block mappings for protected VMs
+> when the backing host stage-1 mapping is a THP, falling back to a
+> PAGE_SIZE donation if the PMD range overlaps an existing smaller mapping.
 > 
->> diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
->> index a4cb62897192e..05ef7bb2c5f7f 100644
->> --- a/drivers/soundwire/qcom.c
->> +++ b/drivers/soundwire/qcom.c
+> > diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> > index 1db10d8d6db73..df8ec7c798ddc 100644
+> > --- a/arch/arm64/kvm/mmu.c
+> > +++ b/arch/arm64/kvm/mmu.c
 > [ ... ]
->> @@ -1893,6 +1892,8 @@ static int __maybe_unused swrm_runtime_suspend(struct device *dev)
->>   
->>   	usleep_range(300, 305);
->>   
->> +	enable_irq(ctrl->irq);
->> +
->>   	if (ctrl->wake_irq > 0) {
->>   		if (irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
->>   			enable_irq(ctrl->wake_irq);
+> > @@ -1893,26 +1872,83 @@ static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
+> [ ... ]
+> > +static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
+> > +{
+> > +	struct kvm_s2_fault_vma_info s2vi = {};
+> > +	struct kvm_vcpu *vcpu = s2fd->vcpu;
+> > +	struct kvm_pgtable *pgt = s2fd->mmu->pgt;
+> > +	struct mm_struct *mm = current->mm;
+> > +	struct kvm *kvm = vcpu->kvm;
+> > +	unsigned long unaccount;
+> > +	void *hyp_memcache;
+> > +	u64 size;
+> > +	int ret;
+> > +
+> > +	hyp_memcache = get_mmu_memcache(vcpu);
+> > +	ret = topup_mmu_memcache(s2fd->mmu, hyp_memcache);
+> > +	if (ret)
+> > +		return -ENOMEM;
+> > +
+> > +	ret = pkvm_pin_user_pages(s2fd, &s2vi);
+> > +	if (ret == -EHWPOISON || ret == -EAGAIN)
+> > +		return 0;
+> > +	else if (ret)
+> > +		return ret;
+> > +
+> > +	size = s2vi.vma_pagesize;
+> > +
+> > +	ret = account_locked_vm(mm, size / PAGE_SIZE, true);
+> > +	if (ret)
+> >  		goto unpin;
+> > +
+> > +	kvm_fault_lock(kvm);
+> > +	if (mmu_invalidate_retry(kvm, s2vi.mmu_seq)) {
+> > +		ret = -EAGAIN;
+> > +	} else {
+> > +		ret = pkvm_pgtable_stage2_map(pgt, gfn_to_gpa(s2vi.gfn), size,
+> > +					      __pfn_to_phys(s2vi.pfn), KVM_PGTABLE_PROT_RWX,
+> > +					      hyp_memcache, 0);
+> > +
+> > +		/* undo transparent_hugepage_adjust() and try again */
+> > +		if (ret == -E2BIG) {
+> > +			u64 ipa = ALIGN_DOWN(s2fd->fault_ipa, PAGE_SIZE);
+> > +
+> > +			size = PAGE_SIZE;
+> > +			ret = pkvm_pgtable_stage2_map(pgt, ipa, size,
+> > +						      page_to_phys(s2vi.page),
+> > +						      KVM_PGTABLE_PROT_RWX,
+> > +						      hyp_memcache, 0);
+> > +		}
+> >  	}
+> > +	kvm_fault_unlock(kvm);
+> >  
+> > -	write_lock(&kvm->mmu_lock);
+> > -	ret = pkvm_pgtable_stage2_map(pgt, gfn_to_gpa(s2vi.gfn), PAGE_SIZE,
+> > -				      page_to_phys(s2vi.page), KVM_PGTABLE_PROT_RWX,
+> > -				      hyp_memcache, 0);
+> > -	write_unlock(&kvm->mmu_lock);
+> > +	unaccount = (ret ? s2vi.vma_pagesize : s2vi.vma_pagesize - size) / PAGE_SIZE;
+> > +	account_locked_vm(mm, unaccount, false);
 > 
-> [Severity: High]
-> Can calling enable_irq(ctrl->irq) here replay a pending
-> SWRM_INTERRUPT_STATUS_CLK_STOP_FINISHED_V2 interrupt and pulse ctrl->hclk
-> while the bus is in Clock Stop Mode 0?
+> [Severity: Medium]
+> Does charging s2vi.vma_pagesize before checking for overlapping stage-2
+> mappings cause repeated PMD over-accounting and double mmap_write_lock(mm)
+> acquisitions across a partially mapped THP range?
 > 
-> swrm_runtime_suspend() only masks SWRM_INTERRUPT_STATUS_MASTER_CLASH_DET
-> in SWRM_REG_INTERRUPT_CPU_EN, leaving
-> SWRM_INTERRUPT_STATUS_CLK_STOP_FINISHED_V2 enabled, and ctrl->irq is
-> requested with IRQF_TRIGGER_RISING.  When sdw_bus_clk_stop() broadcasts
-> ClockStopNow, SWRM_INTERRUPT_STATUS_SPECIAL_CMD_ID_FINISHED wakes
-> qcom_swrm_irq_handler() and completes ctrl->broadcast, while
-> CLK_STOP_FINISHED_V2 can assert at the frame boundary after
-> disable_irq(ctrl->irq) and before clk_disable_unprepare(ctrl->hclk)
-> finishes gating the clock:
+> When a 2MB guest IPA range already has at least one 4KB mapping in
+> pgt->pkvm_mappings while the host stage-1 mapping is a PMD THP,
+> get_user_mapping_size() still returns PMD_SIZE because donating a 4KB page
+> leaves the host stage-1 PMD intact.  Each subsequent 4KB fault in that 2MB
+> range charges 512 pages under mmap_write_lock(mm), hits -E2BIG in
+> pkvm_pgtable_stage2_map(), falls back to PAGE_SIZE, and then takes
+> mmap_write_lock(mm) a second time to uncharge 511 pages.
 > 
-> CPU0                              CPU1
-> swrm_runtime_suspend()            qcom_swrm_irq_handler()
->    sdw_bus_clk_stop()
->                                      complete(&ctrl->broadcast)
->                                      ...
->    disable_irq(ctrl->irq)
->                                    <hardirq: CLK_STOP_FINISHED_V2>
->                                      handle_fasteoi_irq()
->                                        /* sets IRQS_PENDING, masks line */
->    clk_disable_unprepare(ctrl->hclk)
->    usleep_range(300, 305)
->    enable_irq(ctrl->irq)
->      check_irq_resend()
->                                    qcom_swrm_irq_handler()
->                                      clk_prepare_enable(ctrl->hclk)
->                                      /* CLK_STOP_FINISHED_V2 is a no-op */
->                                      clk_disable_unprepare(ctrl->hclk)
->                                        <-- pulses bus clock while stopped
+> Across the remaining faults in that 2MB range, mm->locked_vm is temporarily
+> charged up to 511 + 512 = 1023 pages for a 512-page region, which can cause
+> spurious -ENOMEM fault failures when RLIMIT_MEMLOCK is sized to the VM memory.
 > 
-> Because SWRM_INTERRUPT_STATUS_CLK_STOP_FINISHED_V2 is a no-op in
-> qcom_swrm_irq_handler() and does not resume the controller, the replayed
-> handler toggles ctrl->hclk on and off without a clock-stop exit or entry
-> sequence.  On platforms such as x1e80100 and glymur where hclk is the
-> SoundWire bus clock itself, pulsing the clock while peripherals are in
-> clock stop corrupts peripheral state and causes subsequent clock-stop
-> exit failures (bus clash, parity errors, AUTO_ENUM_FAILED).
-> 
-> Masking SWRM_INTERRUPT_STATUS_CLK_STOP_FINISHED_V2 alongside
-> SWRM_INTERRUPT_STATUS_MASTER_CLASH_DET in SWRM_REG_INTERRUPT_CPU_EN
-> before issuing sdw_bus_clk_stop() (or leaving only SLAVE_PEND_IRQ
-> enabled during clock stop) would prevent CLK_STOP_FINISHED_V2 from being
-> latched while ctrl->irq is disabled.
-> 
+> -- Sashiko AI review ·
+> https://sashiko.dev/#/patchset/20261130155710.2371874-1-vdonnefort@google.com?part=25
 
-Thanks for the review. The resend path itself is valid, but it still 
-requires an interrupt to remain pending across the disable_irq() / 
-enable_irq() window.
+No accounting would leak.
 
-I don't see CLK_STOP_FINISHED_V2 as that interrupt. Nothing in the 
-driver requests a controller clock stop. The only clock-control writes 
-are SWRM_MCP_BUS_CLK_START and SWRM_V2_0_CLK_CTRL_CLK_START, and every 
-call site writes them to start the clock, so I don't see where a 
-CLK_STOP_FINISHED_V2 completion would be generated.
+For anonymous memory if a THP overlaps an existing PTE-level mapping, then the
+VMM has played games with the mappings and I believe it is alright to punish it.
 
-The one interrupt the clock-stop flow does raise, 
-SPECIAL_CMD_ID_FINISHED, is already serviced and cleared before 
-disable_irq() is reached, since sdw_bus_clk_stop() waits for that 
-completion before continuing.
+What could be slightly improve is to fallback to PAGE_SIZE if
+account_locked_vm() fails with PMD_SIZE... but that would make unaccount more
+complex.
 
-This also matches what I observed in testing and debug logs. Across six 
-clock-stop transitions on three controllers, I only saw 
-SPECIAL_CMD_ID_FINISHED immediately before clock gating and did not 
-observe any CLK_STOP_FINISHED_V2 occurrences. Based on that, I don't see 
-a pending interrupt source that would trigger the replay sequence described.
-
+-- 
+Vincent
