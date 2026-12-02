@@ -1,81 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219412;
-	b=0b7QxfEuqsDP34qd2XEXfYUnO4iCzdkyChilQ3Log1kqOsVh8AUXTm4FPvhJRQ+GpAtQ
-	 PR793HjZZYeDNH5ILtfFt0VzwEaqQ4946t9VCxe10Ok383G7lXjLR9tzVFcqMSi68EzeJ
-	 wVy+hd9lAXVggDxiF9I5DmFXeXzzDHwpoZ+Bv1T2+WT7LK50QGpciJLm9GoUs0dS8jJB6
-	 JCIDpn00Dg9bP8r9sTANpb0qt4W7klQyPLrV9pXqbzutnffc+nfXsnJ+huFP53KX4QCas
-	 YRAzapst/BIA/EZY6y01pY+O5PZ8UwPv37tN1WHJrhTkl1OUu1czyA3YLmITN/OwVmA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219412;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=0ullj2awZPB2xhF4EzkBPNLjnHMYA2mJ4CVsbSYR61w=;
-	b=vy8gVo4V2BVTgK+TU93dCB36Y5FhPkXn0SOCITOqA4CwVTbiKukBynezzhY+VQeJ+ub/
-	 1UAJJhTR+7GVXvfMxOAhl3NIDSP7XRHp5r9qIcMOvmxqictVSL+MTRccAuepxY4DS5vTN
-	 DmU9SIRAD7Zfa2xZVG6xhqOf8UjqYcUxF81jWenjgC0cmsfzTNuFiWE0CFWiil3O/SE49
-	 cnMDT6PifrNhugw40bh/wHcVkZUf19X9vL8ZVmSLLGcloqeWSGYTipMPYv8gJYJAnZ4gT
-	 u/vF0Ilyv0qaXvWWsNSa10rbVHCcVaULa2rkZaLVDHHyHW4wwcICN688fREmoP2UVwA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qOPAYVaj;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796221996;
+	b=dUfICU3/yytUbXCpmBay264KVapInpnRBG0TKm/HgaWGN6x80FMeiN6HlzxRua+tQ9HF
+	 hXZ8dALl9UnUjYxEtILKzl4+fuDouQVbQXRd8mN3bMTdmDve9+albaMM6GJmbqldxIf3j
+	 Vxi0kCAowVWM9EbsmsvhfN4jT+13G72a4utJXDjwk1cMqiWoRU5v7fz/TW6GJpnYtAjCz
+	 4c9EclHrsT4+Sdz00tMXDkd4+8fW0CCGHLX93qxePGLBh8tdqufXlit/90SJkXWfPS/tr
+	 xWiugsIpNwRj4mE2i4iPxolMcm6C+xnQZgcnChx+yH/Pspy6r8U0ekKfJTzEi80mV/g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221996;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=l+jGfo6X7Yfg+fywJCPuLjLG3v2TlA4fHSMGcgSKPV4=;
+	b=tkw66yDJm+hbicfe4gdX4daCHDfHsaxYWzIcFCsZOtiuDXb0Ah9ajXb2pqxzv1IPARVC
+	 L4+KPV20H7prUR+tpR/0XKD2dw4GvizMTTaDINaM2Q8vllZej4a7xh0NUxycTnlpOwDnS
+	 eIZfYyMwG3efEgSF/ZMdd7t+l7p9Obe43221jX15WDBEdHB+h4v87+pTbeaXcpTF/etnc
+	 7Qwizegwvy859ESziGxoTC4AQzsYrlmaDnTrh8eNwlbuFIc3ifHJaJsgJ1tfbTZgg8EyW
+	 sBMrwiLqVLv2Iqbcb5TAEBkqoVqDwlbvSpVLV8rAS1LxjLqphfbHLHHaosFdjpWsPUw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZN33dORM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF6F606A32C
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 13:50:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBF6F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DD3D606A338
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 14:33:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DD3D606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qOPAYVaj
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AM8ti233479;
-	Wed, 2 Dec 2026 13:49:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=0ullj2
-	awZPB2xhF4EzkBPNLjnHMYA2mJ4CVsbSYR61w=; b=qOPAYVajyrNHd9VXaoS50B
-	lY+l4nlBHcI2UpL74V5aDlRRQfI048g1VLcd0g54vbn+PoqvlKcnQb7iQEX14XBs
-	molv0aNgevi8z3tOvraO74ORL0XFHo3b6lkQI2RnBNQHYpWV6Bg1UTH6M5H+2d4V
-	Q1Kg37B27PL/VeVN4X8v96zahmH5UOA7HzB/X0xxnhKd5rlMMY/Scsdss7tLskVJ
-	xYqoBguXzUyNzkzDKF9V3vtDx3QHk/KekO5CwTDf3jXDMX96OklkQ315k1JNfHr0
-	AwdGsF2Ob/U8J7Ni86VzM0Ng3D/tTRHxNPjcbQu3GKLGJpwXMgeWwFMgxa3BArIg
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku9u97-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 13:49:50 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BdTRs3858579;
-	Wed, 2 Dec 2026 13:49:49 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv3pe3-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 13:49:49 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2DnmkX8585932
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 13:49:49 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C9B3458054;
-	Wed,  2 Dec 2026 13:49:48 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0C1F15804E;
-	Wed,  2 Dec 2026 13:49:40 +0000 (GMT)
-Received: from [9.61.73.68] (unknown [9.61.73.68])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 13:49:39 +0000 (GMT)
-Message-ID: <c2b9073d-8c01-4adb-86f8-0bc72fab9bab@linux.ibm.com>
-Date: Wed, 2 Dec 2026 19:19:38 +0530
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZN33dORM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796221997; x=1827757997;
+  h=message-id:date:subject:to:references:from:in-reply-to:
+   content-transfer-encoding:mime-version;
+  bh=l+jGfo6X7Yfg+fywJCPuLjLG3v2TlA4fHSMGcgSKPV4=;
+  b=ZN33dORMHz+FlXmXn5BSYis/RrQAPSIjIh3YHZE9Kwka8eMo3vPdfJOK
+   OmLCZo8ImPSpEHGx0NjCW05BtT7Rb/KwriQ9OwWSB4a0dsELAH0XCRgOO
+   MEvgn59fdM+MYQead5v0bTYUoWTlPE2DS5XFXKSfJ5L377wM+SXz8T0Ag
+   +jpBpFIc1AehAyRfO0rH080Esy0E1gZH68WIzcML4ZvHWCEF+hiPbNubH
+   uvpnz96Z3Z8Q005tLnCv4VXqrxyIC8Yq/jpS/eDmnHSO7SmcCJMsTK9QJ
+   Sdv7K1Q7f8yq01Cs+6B22gRAMYOHSLDmWZlZQMKU0Y+q0rQkOw7LKc1Ms
+   A==;
+X-CSE-ConnectionGUID: H3DxMr3zT8esieTU9aaWWw==
+X-CSE-MsgGUID: VpLYD8YaTXWvPQtbBN2azQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5006717"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5006717"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 06:33:16 -0800
+X-CSE-ConnectionGUID: 6r0azCX/SM+JcZvWNJVq4g==
+X-CSE-MsgGUID: Rful/nVsR4+Gn4/vcPEwnQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5005189"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 06:33:15 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 06:33:15 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 06:33:15 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.1) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 06:33:14 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=gqpId+Q2jRzB74tq/jNktSccvO8igTCOMipHYdKrDBuPyHVw8s41F6bNFqz2jC+2nZXudA6EYI2FVqUw5AYqXEMfFrBg/ID9kwdfcC4pYQNBGKYob1Yg9PHxIs8vckmUwggReWWZs53qLFXQJiu5tufe0uTAspR5pes7ktcqUcfkqEtio0YxGp5BS+HYNKF8LCADXfw+XekkVBDjdtVLbUBpsJOUbEQclDPV7AcMiN3oa7ZYoo1t3Y4YsAmspbbASUYOmLL1KwHKtWTS402BNWC6rP6VspfD8sCe+pghV3ROGsjaaJ+N0+PfQvTOy8B3reeSz2tIng1GeLruTArw3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=l+jGfo6X7Yfg+fywJCPuLjLG3v2TlA4fHSMGcgSKPV4=;
+ b=hZaGGszMhK44Ux6ctIURWoxrKswz4xtV68sN9Dw1+nfDndRMpYnS1ado9Q5lPgiS73IGiWiphs2V89YnGX/1qAbsg6B38XAhKE1jDavT9k1fPQ5FBH4j5sRAKxdi9L5VRB0S34Bqb213VgmRGuQqRgNj75sM/YauK0flt6DoK72zQFMjz7HGy3NVGh0Oeek6uMeJl0IJtdvqvWzghZI3xnZyr03SWF9BIuRyvJMnKkYMxtr8CiRjNmHRzQPFYqBu8K5zhkR8bWBIYJefVuH3TFU04zSExEb/I4ib58gCtlYDYDBuv+wWYDsG2849pug0u96JI59UDH04KszTkbg9DQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23) by CY5PR11MB6536.namprd11.prod.outlook.com
+ (2603:10b6:930:40::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 14:33:11 +0000
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65]) by FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65%5]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
+ 14:33:11 +0000
+Message-ID: <08a64e38-6b4a-42b0-bdbd-eab9c26a3903@intel.com>
+Date: Wed, 2 Dec 2026 20:03:02 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 08/10] drm/xe/hwmon: Restore fan user tables after
+ resume
+To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
+References: <20261202125637.1581881-1-karthik.poosa@intel.com>
+ <20261202125637.1581881-9-karthik.poosa@intel.com>
+ <sashiko-outbox-245851@kernel.org>
+Content-Language: en-US
+From: "Poosa, Karthik" <karthik.poosa@intel.com>
+In-Reply-To: <sashiko-outbox-245851@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA0PR01CA0010.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:80::19) To FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -85,163 +134,180 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/1] nvme-tcp: expose per-queue socket addresses via
- sysfs
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-nvme@lists.infradead.org, Christoph Hellwig <hch@lst.de>,
-        Hannes Reinecke <hare@suse.de>, Keith Busch <kbusch@kernel.org>,
-        Daniel Wagner <dwagner@suse.de>, Sagi Grimberg <sagi@grimberg.me>,
-        Chaitanya Kulkarni <chaitanyak@nvidia.com>,
-        Greg Joyce <gjoyce@ibm.com>
-References: <20261201095146.510810-3-nilay@linux.ibm.com>
- <20261201095146.510810-4-nilay@linux.ibm.com>
- <sashiko-outbox-243032@kernel.org>
-Content-Language: en-US
-From: Nilay Shroff <nilay@linux.ibm.com>
-In-Reply-To: <sashiko-outbox-243032@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b1021fe cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=3cGW3RretmfWb0h6BfsA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1NCBTYWx0ZWRfX8OpbEMjxoDx8
- 7GvE/rxELKTu21+Gu3yARfsUeJzY9Q+TggZjKbe8TMNkbfBl9gK+j1NXFqy0QXCMzVoeaz4Kbap
- K2OEgTfTpBVhAbV1jY1yPZPyU8Qs+uFWJa5yp+aNqUL3RymoiH/LtucJwIXzzrA9vAXnPG2NxQH
- 9zRE76J9NpFmDtnN+xH7ZE8Xmrqcrpk5gFkXKg4gcqoTts99b3IszkHUDTEr2L/wFTB1n49PTVr
- xlvSc3r+D7UNy2EkvFSWLDMF0VbFz+cpha8LGSG4yhGyDyp4iW75m0b5lQNeQxFeoq4smSA4hKR
- NAS+Jh3gMWoH+JPaGz8CHMXw3HJJJpVEqKc7NUwsdTSQJ3w37lWHF0Y6byxMUDXOeOlTxSGKwfB
- e7rIW5DVHOnFvr3nVUDwWzfxr4BZCjgKPOUcNUVw8eSlw9mkrxnrWAxuqSvk1tLx5O6V+1uytTt
- 0USpe7ltNH2byCexMOA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1NCBTYWx0ZWRfXyU1I+iyUZTFO
- vHFD6EELetEvsvqcau/6SjmYg/SS4dwNe7Qrr8Uz5jsZSkZ37SiKjHqwHdgrLgvTEN1iQ+6rejM
- szilnUXptXeh3MPPrZTTlu2L7rrcO5A=
-X-Proofpoint-ORIG-GUID: PPidyIe1LGnTczfPaAIPXW7tKanEdCrF
-X-Proofpoint-GUID: PPidyIe1LGnTczfPaAIPXW7tKanEdCrF
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
- suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1011
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020054
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: FT1PR11MB960200:EE_|CY5PR11MB6536:EE_
+X-MS-Office365-Filtering-Correlation-Id: d9f773fd-db2c-40ec-2b17-08df5081311c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info: 57j5GR/bKFQNP1PcEB0p4Fp1cXPr3I9IVIgvRlRiW0xE6clEbD7ApKjb3Sc1g2urpMSwsvSyljmvtols/X5D+68jfNUKJbHrDuHI0tqNNNJKB9D6PN1OfNWSz95EaOGIt6JlLu488FKkWct8FGf8qlQP94jzbyZCJD7B0SFz+j6nKcI+ralKlHKhaUMEGIfRFdKjxL7eD6YJ9Im1Hz6uZtzMikFAGmDaqIeukD54EYKCeEe8EdUbgB2K4a3flYAVxY73A3WpPRzrwd4U7FUcWmxMM3gnU3hx7OCNbo2VAHWherdqfOoYidam7EK1nizojsjAcvHn7LtQO/S6UhdzqH3i2I2PBkds6DXsgyvy2WWqCRvDzNL9hFNcLIFKGpjJniQ8FdLo0y3SvNY+temTmFPKi4Pd0FUEJC0mRX4VJ7dCBPQEFPEACNihPbSxjig/MhyPzVgqa2pkGC/HWSuHc/JPIKaaG7SB1V42zcx4m6bRA40c4fjXTYPmRFb6WJdS9aZXhR9U6EHQeSFnOjeB4st/pauIEA04g1210rp7dn71RkEx+eJDcqfXufWM5DZLptgOZRwzkAS3jve39naUNs4zPcVk8VDFeqH9a2PaSoBtkpBYMYPeQD5AfKbU+Y+kWTl73BfKRCe8GWiadkJTovBVE6y3oKUtLyfOtz6Fh4Q=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:FT1PR11MB960200.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?STA5V1BQNGh5Q3Q2eVp3ZTlVZXFhZkdvN3c2RUlnQUhsRDhFWXNiUFNGNVRB?=
+ =?utf-8?B?SVVQeHdVRGRiVTFYdjNvZkJJazJFaFZWSm50a3VHRFNQRFlqVFZueGkxN0ta?=
+ =?utf-8?B?OE9oWlpIQWgvdSt6aVpzTVdTeGlmM05Zb3ZnYnVsYjdqcW51WjRIUEFQZ0Ns?=
+ =?utf-8?B?anBuMjVnUy9UUy9kVC8vMm9leDhnTEtEdytQZFE1Y2ZzaVlxbkYvTXNUNEhI?=
+ =?utf-8?B?K0dzOUgxN09POFpKaGc5Q1ZtL3VGVWh0N0hKWEsrVmhUQlBTNzBWSTlIcXI2?=
+ =?utf-8?B?V08zZGx3TWd2WXM5cWJzSG9UMUNGN0o2KzNPM0JpeXAydmxVUWVLU3daYVpF?=
+ =?utf-8?B?S3JJbFA4bVp3dEhCU2NRLzBtVzNkU2VuU2tCMWR5c0Z2N0hNVFNEUGxzNGdi?=
+ =?utf-8?B?NE9RRFB3UHIvSmFNb0llcy9tQzMrSmJyWlhUTmNVd3F0R2RwYU1IRHJFYkx3?=
+ =?utf-8?B?Yy9wSk9lWFpaSWZCaytaakw0RkxJRFJWaXYwcWNkWWxWT1N1cnE0RVY2MUpr?=
+ =?utf-8?B?UlVkTVdBanF2MDg3RDV1OVRINUFzZHJFL25ZRUZOM3VFUE5FRVprd2l5SENh?=
+ =?utf-8?B?ekZOOUNXYzBiNGpBRHNoRGZQOU9rWm1KUHlmVzhVNmh4U3NKTmRldTdYMGR2?=
+ =?utf-8?B?d0huMGFiUjAwREdHM1ppdnhVblhsbnlxUUF2dWc2VmQvUzlWR1JyR2wwZzBV?=
+ =?utf-8?B?Z1kwWjg2Mnd5MVJUdVBaQWtBN2dwV2xSUmVCbml5VTdTelpCeG1wYWovYWVy?=
+ =?utf-8?B?dGxlR2M5cHE2elJlTUI4OHdRd0ZWcHpQYjB4UG5sNW5NbUZhekxEWGkwS3Ar?=
+ =?utf-8?B?Sk1aZzdkSjZwSy9GSTFsbHRsVEZPenFKZGhONUJxRUZyWUhsY1ZPVjZaNDVB?=
+ =?utf-8?B?ejN4NTlucXBRNlMxV01tM2xlYUord3UyQkU4T2tWVjFBVVQyTTBnRS9SMGJU?=
+ =?utf-8?B?eWFTem5kV1IrV2JYekNQaVczY0NJMy9HVGEyb0w4WVc1d0ZFTnkvbWpyKzVC?=
+ =?utf-8?B?VFpNdndvWXBoNFc0djNya29nMVIzWk1uYnVwV3BnM0kzd3k5d0dVSGZ3dERP?=
+ =?utf-8?B?T3RyaDlxRWxGS1U5M3RaUmJ1VkplUU1BZlduTm4vN2kwbkdJM3g2RjNiN1pC?=
+ =?utf-8?B?dW1xZjY0bnYwVUNMSjAyVi9ybEYrZkhMOFJnaWZHeW5zaEE4MmQvWW9VbTBt?=
+ =?utf-8?B?VFAxbnJ1M1lseHFTNWVPcDR4SDBQbXM3TGhIYkdPRGdPNlMyakkxVGtDZGsw?=
+ =?utf-8?B?YTVMaitOdWR6YjJuQisrOUZVMEwxaEVQZCtlYisvRkZCVHBZS3lrNjBRdjYv?=
+ =?utf-8?B?TUhaSkJTdkxmQ2dyeE5RZStOSWVSUWJLekJkVE50QkR6YTVVWjJVNXdBd3lV?=
+ =?utf-8?B?WUlOUDFiU1dKRzhESXh0dy9kL25NZ0hVUWZ1TjRCbTZvc3dCV1pOY1p4cEVI?=
+ =?utf-8?B?cDRtUmpoNWVvMUhoV1VER0NkbEpTbFFMVlpab3FHOENMNXBSaDdaMVBKN0N4?=
+ =?utf-8?B?TjVGME9wMXEyWnlKWHA1akIvU0JYRjhlZm9zb0pqS2pnZVVSS0Q3ZFJJZzdy?=
+ =?utf-8?B?NEoxdCtYV0pWbGZ1ejU2Y1hGTDFxYVJUY3Q3NVhIRjlZSFpnaXJVWmZsQk10?=
+ =?utf-8?B?NENwYmthNUl3SklFOVRiTVJmWGJ0QzhDQnMwK3d1K2lzYzlvanhMOHlkUEdW?=
+ =?utf-8?B?TjFDaVRkNnlwbnk4eThLVHl5UFBmcHdHL0RpRXFJdmtiYmxJN3lNSkI1aU54?=
+ =?utf-8?B?Z1hPeUorakVsRE5Rd1NoMFZjWStHZVNicHd5dnZHSDI5VzJNcXBGd0JiYS91?=
+ =?utf-8?B?NWNyb25MbHNscFUzRSt5cWZFWWRnYmFEV3JWd3gya2ZyOTc2dlVwKzFNUkRO?=
+ =?utf-8?B?UXMveFg4VktoYTdlSWtkUE9aMjZ1alBQTDBpZWZRRUFsNjh1WkVDSi9MMkdM?=
+ =?utf-8?B?d1MrdHFhUjAwdjJDbGFIUUVlalNYZ3h4dWlmRDVuN1prT1k3RmdhZTRwU1dw?=
+ =?utf-8?B?NzRPU21STDMxSlBvaUN5UXR6QnNwUFViZDdXRXJPenZ3aW1tN2YvWXdTODhT?=
+ =?utf-8?B?Vkt5d3dNRkExYzJYbW9HTVpOT21Gd1BPUHRoSUxDd3FzSTZlSWk5TG1aalJq?=
+ =?utf-8?B?R2Jrc2ZtZXlWU0xmVlYxRjBCeEV1SE9rMzk4bEx3eFQwNzg2QkhXYjIyMk9k?=
+ =?utf-8?B?dUVCMm91MmVOL3pjbkVBZEVHUGhDZ0JKQmFFQXN0ZlliUzZFNnVIUHdmeGVt?=
+ =?utf-8?B?UDFMbXNnbnBlNGxad2dOakYwL1J0aStXZWYvSTdGSVFwNUJsdTRQaU51UlRj?=
+ =?utf-8?B?UTRPQy84bk1pMTd5MnZabDhnNXZhd0lpYmxHdE1aNWxDTERBdWZ6Zz09?=
+X-Exchange-RoutingPolicyChecked: j6+ZoH+yFiJ5nRQdHEfOdXPYw3cQY0redNgjfG9Q0sGp6vLEGec1I252A5uNunrFz/KkkFawpsFJkV5/ktY446DqyZz+NFwyXxCimLO4y2mNp671wWPdsMz5IeaQ/zLEVBxRkv7OiCNfZdkPSMJvs72A7BdYeqMVv5gNVkDg8yYbLxO9sfHpZCuPEnqJrPrdxLegx5a1Gww1Jq0YpblasFaBtEREvkv92H+JIyeh7VjxsmAftVuVyFpupb7qFFTeRI/7iQjiLOzTPhMF+nPrqYu4Ps767qFNDev+L97nnRYRVGidxvkt3FlN2A9inoRpwvSuv+F88HO/fXrKdc8fuQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: d9f773fd-db2c-40ec-2b17-08df5081311c
+X-MS-Exchange-CrossTenant-AuthSource: FT1PR11MB960200.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:33:11.6445
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 635iX6n7h88Ar1Ij/EmjdhIjZSFg3nOJ+Jz63A5JVFTrPFNxR8UR8lFOe/Nlfi5ndkilH79/cDatPW30pZcB9Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR11MB6536
+X-OriginatorOrg: intel.com
 
-On 12/1/26 3:34 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] nvme-tcp: address_show() emits %0 scope ID when one IPv6
->    endpoint is unscoped
+
+On 02-12-2026 18:49, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] drm/xe/hwmon: unsupported TjMax PCODE read in
+>    xe_hwmon_suspend()
+> - [Low] drm/xe/hwmon: tjmax_fan_control_enable lost when !CONFIG_HWMON
 > --
-> 
-> commit cef888fe89d146daf5915c1274fff0343c037eb2
-> Author: Nilay Shroff <nilay@linux.ibm.com>
-> 
-> nvme-tcp: expose per-queue socket addresses via sysfs
-> 
-> This commit adds a read-only per-queue sysfs attribute named "address" to
-> expose the local and peer socket endpoint addresses for each NVMe/TCP I/O
-> queue, and documents it in Documentation/ABI/stable/sysfs-nvme.
-> 
->> diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
->> index cf3c98b188bd1..05cf7000ef678 100644
->> --- a/drivers/nvme/host/tcp.c
->> +++ b/drivers/nvme/host/tcp.c
->> @@ -2127,14 +2127,73 @@ static ssize_t managed_show(struct kobject *kobj, struct kobj_attribute *attr,
->>   			  !test_bit(NVME_TCP_Q_IO_CPU_USER, &queue->flags));
+>
+> commit 240231fa4007880cdb7d39faae47263adccfe2fa
+> Author: Karthik Poosa <karthik.poosa@intel.com>
+>
+> drm/xe/hwmon: Restore fan user tables after resume
+>
+> This commit saves and restores active manual and full-speed fan user tables
+> and the TjMax fan control state across system suspend, runtime D3cold, and
+> FLR.
+>
+> [ ... ]
+>
+>> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
+>> index 7cb7fefae1b8f..2fd6c2c50f2c1 100644
+>> --- a/drivers/gpu/drm/xe/xe_hwmon.c
+>> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
+> [ ... ]
+>
+>> @@ -2931,4 +2949,131 @@ void xe_hwmon_unregister(struct xe_device *xe)
+>>   	hwmon_device_unregister(xe->hwmon->hwmon_dev);
+>>   	xe->hwmon = NULL;
 >>   }
->>   
->> +static ssize_t address_show(struct kobject *kobj, struct kobj_attribute *attr,
->> +			    char *buf)
+>> +
+>> +/**
+>> + * xe_hwmon_suspend - Save hwmon state before suspend
+>> + * @xe: xe device instance
+>> + * @runtime: true for runtime suspend, false for system suspend or FLR prepare
+>> + *
+>> + * Save any hwmon runtime state that must survive PM suspend transitions.
+>> + */
+>> +void xe_hwmon_suspend(struct xe_device *xe, bool runtime)
 >> +{
->> +	struct nvme_tcp_queue *queue = nvme_queue_info_data(kobj);
->> +	struct sockaddr_storage src, dst;
->> +	int ret = 0;
+>> +	struct xe_hwmon *hwmon = READ_ONCE(xe->hwmon);
+>> +	int fan;
 >> +
->> +	mutex_lock(&queue->queue_lock);
+>> +	if (!hwmon || !xe->info.has_fan_control)
+>> +		return;
 >> +
->> +	if (!test_bit(NVME_TCP_Q_LIVE, &queue->flags))
->> +		goto out;
->> +
->> +	ret = kernel_getsockname(queue->sock, (struct sockaddr *)&src);
->> +	if (ret <= 0)
->> +		goto out;
->> +
->> +	ret = kernel_getpeername(queue->sock, (struct sockaddr *)&dst);
->> +	if (ret <= 0)
->> +		goto out;
->> +
->> +	if (src.ss_family != dst.ss_family) {
->> +		ret = -EAFNOSUPPORT;
->> +		goto out;
+>> +	/* Runtime suspend keeps the fan tables unless the device enters d3cold. */
+>> +	if (runtime && !xe->d3cold.allowed) {
+>> +		xe_dbg(xe, "d3cold not allowed, skipping fan state snapshot\n");
+>> +		return;
 >> +	}
 >> +
->> +	if (src.ss_family == AF_INET) {
->> +		struct sockaddr_in *sip = (struct sockaddr_in *)&src;
->> +		struct sockaddr_in *dip = (struct sockaddr_in *)&dst;
+>> +	guard(mutex)(&hwmon->hwmon_lock);
 >> +
->> +		ret = sysfs_emit(buf, "sip=%pI4,sport=%hu,dip=%pI4,dport=%hu\n",
->> +				 &sip->sin_addr.s_addr, ntohs(sip->sin_port),
->> +				 &dip->sin_addr.s_addr, ntohs(dip->sin_port));
->> +	} else if (src.ss_family == AF_INET6) {
->> +		struct sockaddr_in6 *sip6 = (struct sockaddr_in6 *)&src;
->> +		struct sockaddr_in6 *dip6 = (struct sockaddr_in6 *)&dst;
+>> +	if (!runtime || xe->d3cold.allowed) {
+>> +		u32 val = 0;
+>> +		int ret;
 >> +
->> +		if (sip6->sin6_scope_id || dip6->sin6_scope_id)
->> +			ret = sysfs_emit(buf, "sip=%pI6c%%%u,sport=%hu,dip=%pI6c%%%u,dport=%hu\n",
->> +					 &sip6->sin6_addr, sip6->sin6_scope_id,
->> +					 ntohs(sip6->sin6_port),
->> +					 &dip6->sin6_addr, dip6->sin6_scope_id,
->> +					 ntohs(dip6->sin6_port));
-> 
+>> +		hwmon->tjmax_fan_control_state = XE_TJMAX_FAN_CONTROL_UNKNOWN;
+>> +
+>> +		ret = xe_pcode_read(xe_device_get_root_tile(xe),
+>> +				    PCODE_MBOX(FAN_SPEED_CONTROL,
+>> +					       FSC_READ_TJMAX_FAN_CONTROL_MODE, 0),
+>> +				    &val, NULL);
+>> +		if (ret) {
+>> +			xe_warn(xe, "failed to save fan tjmax control, ret=%d\n", ret);
 > [Severity: Medium]
-> Does this emit a "%0" suffix on the unscoped endpoint when only one of
-> sip6->sin6_scope_id or dip6->sin6_scope_id is non-zero?
-> 
-> inet6_getname() sets sin6_scope_id via ipv6_iface_scope_id(), which only
-> returns sk->sk_bound_dev_if for addresses that need a scope ID (such as
-> link-local addresses) and returns 0 for global or unique-local addresses.
-> If one side of the connection uses a link-local address and the other uses
-> a global or unique-local address, formatting both with "%%%u" appends "%0"
-> to the unscoped address.
-> 
+> Does xe_hwmon_suspend() issue an unsupported FSC_READ_TJMAX_FAN_CONTROL_MODE
+> PCODE read on XE_DG2 and on devices without late-bound TjMax fan-control
+> firmware?
 
-Yes, that's correct. However, IMO, emitting %0 as the scope ID for the
-unscoped IPv6 address should be acceptable.
+Yes, it will be reported as Illegal command on that.
+We could add check for this.
 
-First, I doubt there are many use cases where a host connects to a
-link-local target address using a non-link-local source address. Even
-if such a configuration exists, a parser consuming this sysfs attribute
-can simply treat a scope-id of 0 as no scope-id.
+FSC_READ_TJMAX_FAN_CONTROL_MODE is not supported in late binding firmware.
 
-On another note, the kernel also supports the %pISsc printk format specifier
-to print an IPv6 address along with its scope ID. This would similarly print
-%0 when the scope ID is zero.
-
-That said, it is possible to avoid printing the scope-id for an endpoint
-when it is zero. However, doing so would require additional conditional
-formatting logic, making the code slightly more complicated.
-
-If others feel that we should omit the scope-id when it is zero, I'm happy
-to make that change.
-
-Thanks,
---Nilay
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+>
+> dg2_desc sets has_fan_control = true for MMIO fan speed reads, while the
+> other FAN_SPEED_CONTROL PCODE helpers in xe_hwmon.c
+> (xe_hwmon_get_fan_enable_mask() and xe_hwmon_read_fan_control_info())
+> explicitly skip XE_DG2.  In addition, fan_control_attr_group in
+> drivers/gpu/drm/xe/xe_device_sysfs.c notes that
+> FSC_READ_TJMAX_FAN_CONTROL_MODE may only be supported after fan-control
+> late binding.  Issuing this command unconditionally on every system
+> suspend, runtime D3cold suspend, and FLR logs a PCODE mailbox error and an
+> xe_warn() whenever the platform or firmware does not support it.
+>
+> [ ... ]
+>
+>> diff --git a/drivers/gpu/drm/xe/xe_hwmon.h b/drivers/gpu/drm/xe/xe_hwmon.h
+>> index e67e0134f02a5..50874b6b6527a 100644
+>> --- a/drivers/gpu/drm/xe/xe_hwmon.h
+>> +++ b/drivers/gpu/drm/xe/xe_hwmon.h
+>> @@ -13,9 +13,13 @@ struct xe_device;
+>>   #if IS_REACHABLE(CONFIG_HWMON)
+>>   int xe_hwmon_register(struct xe_device *xe);
+>>   void xe_hwmon_unregister(struct xe_device *xe);
+>> +void xe_hwmon_suspend(struct xe_device *xe, bool runtime);
+>> +void xe_hwmon_resume(struct xe_device *xe, bool runtime);
+>>   #else
+>>   static inline int xe_hwmon_register(struct xe_device *xe) { return 0; };
+>>   static inline void xe_hwmon_unregister(struct xe_device *xe) { }
+>> +static inline void xe_hwmon_suspend(struct xe_device *xe, bool runtime) {}
+>> +static inline void xe_hwmon_resume(struct xe_device *xe, bool runtime) {}
+>>   #endif
+> [Severity: Low]
+> Will tjmax_fan_control_enable lose its state across suspend, runtime
+> D3cold, and FLR when !IS_REACHABLE(CONFIG_HWMON)?
+>
+> xe_device_sysfs_init() registers fan_control_attr_group on the PCI device
+> regardless of CONFIG_HWMON, but the save and restore logic for
+> tjmax_fan_control_enable lives in xe_hwmon_suspend() and
+> xe_hwmon_resume(), which compile to no-ops when CONFIG_HWMON is not
+> reachable.
+We can enable the attribute it only if IS_REACHABLE(CONFIG_HWMON)
+>
