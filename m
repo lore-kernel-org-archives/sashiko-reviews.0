@@ -1,99 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240327;
-	b=peZF4fl3iN3tC057zy/6FTjTYrhEHnniYuQJkE+tylvPCxitDAzx9n6fdE89iYw8QZzF
-	 40lAH4QBhEs5gz4xkd1GtrTfy0iQCPP49iLSvM6laUkzQWh1KoAlm3fEmd/8y8mQ+4DTf
-	 H3VuyiG6Z6PffrM/Ei3+aXm3BCRUfFIXQRnFUDZcUbqjJy2FuP1lYHbs/9G/NVjjqigrs
-	 XW/weanyRw+jJWpexQyaD2R6RLGp4K1hiIxd3/+tKI2OYGSO37bYgHedejRRRpq69b6g3
-	 qVZ+Rwt9mOaKXF17iuFPK2b+ynKqDYIqVfqT8BrcoflxkjDYZef9LnfEAWxEuPEU6sA==
+	t=1796240677;
+	b=cgYONp7p8UkPGr9rG1dUP8jptZITADLn5PvrwTvIb9s2H4rZSi0WNFjMu/3pqGlwdI0a
+	 Y+M8fXNEDflO6lINTFcNn8tnTpo4Tf0H5/TDig51T+u7ZPbtEtk6yL7Sa2lBWWHJkaeJg
+	 LCG3QkqjgM1zU6XHNFifwbNqdo0flh+dW8aBT9z+cHiJ2F5VrDly7l02Dnj+9PgmTSdzJ
+	 TjKX9YTCiY1yRHeXLPxUgBlnSeEnkLu7TWPY9TwyAXCwZLxGNGG4H5mmcWR8UTRbwkSUV
+	 sXg4lHlZ0niPNJzfa/DPNmnF0sLXvFi67o8tPFen0kpH5fOvacfaMW1ieiTbjXXTPLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240677;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=9ro9pjsxfyCih70OvlUoUPBc3TPtP2aQQ9b/MQ26NDw=;
-	b=ZcilCdANyun9AVTEgDzPB3Mxto7HgG+OzZa5vSnpm/DlgUKzT297smeyXwmDKTkTdHdF
-	 iYq4b5fAGbjM+U6mjzawN7WQZSh7PT3VvWSDCpeEbhkON4mLRiUMBvvSCn1HXjsvuxPUk
-	 Z6SWL9WWy4v9HpzMt+hdLAluhB5H9r6TO58MqU+7UznxcVttQZeOv3AfKIWj+MxQ7ZfzQ
-	 e9syqRjKUTYmgs/JLtDbUPcjPMgGWajyffRMNv0NxubjVwx75veSwN4g3+kgD7QigW9+2
-	 HESuZiAP2Z4uciREpd/dZfyU3rE4h8ECYN/IDLqjCyNMSgbKPhlPzVnmQ8EwTchuoRg==
+	bh=rWzlPPagHpZO1oxyVx3L7006CLiusBbH9aDOKiatIZI=;
+	b=w/022KwSi/p80ZJ625xdgmPNjC9Jzp9w+6YER8T7hOxbFaZOMmZg1HAamsqEDNp87yRS
+	 ODhNrDIoS0Eh6Ig8M+oCXJPnVUzQuUapHmM93UX34/lQe804Rj4BIDa3nejKS+Q9rw7XS
+	 NgU4wrlrEABLA85DSTUXu4V5sTKJKeGZJ3MO2FaGxBPIZcJInvYrSv4T6JG1w9qwQ1w0F
+	 avO9sETMpk7YlwTYbA+PAhig6h+umYav0gZQIGcmvC0T+EUNDyR6PeLjvCAmoCcRIRi3L
+	 6lbIU9PCWvw8eFr6JdS048J0t9maRCtLzCiLPOnMcQyVKBmJhDgLvCrKq6xVxYgEVzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MjGD6+v4;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YlLOvlBE;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA14C606A32F
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 19:38:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA14C606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62CF6606A32C
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 19:44:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62CF6606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MjGD6+v4
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so139306505e9.3
-        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 11:38:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YlLOvlBE
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so70004845e9.2
+        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 11:44:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796240325; x=1796845125; darn=lists.linux.dev;
+        d=suse.com; s=google; t=1796240676; x=1796845476; darn=lists.linux.dev;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9ro9pjsxfyCih70OvlUoUPBc3TPtP2aQQ9b/MQ26NDw=;
-        b=MjGD6+v4qR5KYK5OQocVF527rKyUpaQuxzsk5irG3oir1boReikjnSMrfbjYYj/DxO
-         +8LDYp4qElgT8ksKp0qhtagdCpgchvVy49qwj4/VQ/X0g0MyDfqzzcuedrLK126yLn6f
-         tl/g53ZEajXlOOtamem7YCHU47pUe9RVzerF/VF+Ak+vR0RWTLLc7nekuEdY3rqhucIW
-         ycWtmNtRE/CADtOA1gPdRAVjub5lXDu7LGS+r/T4DI23WhTdLQzO3eJCknaUb3SWO+52
-         bC21qSfYxTfty4TGy1mGjR3x8iwwb4eb7HLsf3xO4/0QZLrTqYZL3KVkKXlWRPHzkPA5
-         oj2A==
+        bh=rWzlPPagHpZO1oxyVx3L7006CLiusBbH9aDOKiatIZI=;
+        b=YlLOvlBE2vHHp/6MFFCvj95EOHuSWAKNru/w/LRidXc/b6CsW5GFNdxLjlXbW8qQYz
+         xit3TOfhBSHYTOUhjl4KyGFN9kkIXWT5u4C2I/LGpvcE5L+o3MksdXxCb0VRR2oe3lZL
+         vU9YsJeUh8I4jR427x90dr6csH1cx9P7llXtAweScW4u/9NAyd3tAtxQrDHxV32ruNn+
+         +tUt0BOSpGe/sij/wIkZRoyy8ntzZXQtYQM7yTkI6BrRnmUkjHFDDxgMiOuj52BwdaVn
+         +iZ/lBzy+xE9wNkBMIzQrFBRIUOSaxSXUJeR0X4DnYkpcHXeOqXWOZVGXsq+X6XOB22d
+         iy2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796240325; x=1796845125;
+        d=1e100.net; s=20260707; t=1796240676; x=1796845476;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=9ro9pjsxfyCih70OvlUoUPBc3TPtP2aQQ9b/MQ26NDw=;
-        b=NJaaPvlldLLHjOfSx2erv/d/5hm630GF8M5scCVCHmV1VpsNb5GnSWdjvMZ2rGf7lW
-         /kstWV6lLnN0iq53BoB4XCDn0Nsi4NVHDzFQnzmuL3izlFJGXtW4kjnHwcRcXEPErQX5
-         Q8cW38NjdPAmBrj+ElfoEa0toE2iFWQxiAm8qnfXLddX2PzvNocx969UdvUm9P0rP85Q
-         0AjYfrUoV8haDVA+m2cd+Zq09FEyhBHVFRXCoCdRBoNfPQgexKAHq+3rA5UOD7RU94tb
-         R9xEQFrfz+3gaitsCzUIN7tNV5ZqCwzHHDr0glSKVHdYFnnKbbRFlLb/RXT2eKQHRNeo
-         ri9g==
-X-Gm-Message-State: APuU4Z/yQSc+IQpAmCAH1Vn8bjQyVfM49VIW74IZ54jmCG8iUMrli73e
-	GiITANEq4KSSzoNt17di4RHm6LHfB797vo9gmNuGscDbE6FANDv9Y/X4WJnJW4YwEEr2Xtuz0Ln
-	4q20qqn8=
-X-Gm-Gg: AZFdTZfAJTtqFf2s9zy45NC2ZJdv89JB0WWDcNqyXKxXuxpwZGB7vcxAmASZfzkE31X
-	mXi4U3Ol1giC5lIAd8SQfzqLJ+OZxywleGbrLchC8BZPtyAb7zetX6PfDxuU3M79vUpsDXfSJbN
-	6ZNRm+EgIb4PRf3Pb7BbtSmJX5917p+iflgl+pzbE1OkVrTddEXnN0g0YTzbEGkxycfZvHQKeQn
-	yl456pfMT2pgO3XYnVyOrgnm6/GkZVvCzQcqyDgt0YHrQmPmJRe+an+MEJcqxUzqHjqYbECdRW0
-	muq9A52tbLLJHj5BgaGbW0n96LD/8lyvOQeUMkHQOpK/1I9V85GKLLUDD/CArWIOB/Ia+GRBAi2
-	hyB8FR9psHIf2Ii+8brsJohVCD83WOpwomcQUatHCEiCE04xvzioDdgV4BByMZdnY4NVA4gcfVG
-	3UMe3//cNPeC8LHfQofAH80aPmWr8RfnHnY524YSvPaLBZX07br54gzmdiiF856txlZ8DVhFxxo
-	NFxlc5O8MkvENHYww/4uMgyrpIX2gTU5AS/BagjMfHnJn889zvtIpktv1SPojPXrajXmXnHJnQ+
-	duEe7vG7wr1B68TG1vMe9JfTpKh1MYoE5N6JpR8=
-X-Received: by 2002:a05:600c:4f0d:b0:4bb:5c97:f4b1 with SMTP id 5b1f17b1804b1-4bb8881941bmr887202295e9.24.1796240325122;
-        Wed, 02 Dec 2026 11:38:45 -0800 (PST)
+        bh=rWzlPPagHpZO1oxyVx3L7006CLiusBbH9aDOKiatIZI=;
+        b=iOKpcm/Or6g2C9R34NBGbnFrN3tJpWU3+cZMXWl02dYYjSXfgLy7tn/UrsrgmbbC5F
+         fSUw4f8Vb6ovdR/kOM8hwgNn9m8QOZnw7LwXYvZldyAC9jCfpH1CvLaL2Te01+k/gadb
+         k9Ir1TZM2DC/waw2/nvBqrin3BgLi7kW19nXDzdUSqFw0bccqe+ErBZuY+aRhhdOMIzx
+         Or05x77vlo//weFAttaPU+71PpOeyv6+/D9p4r4oz+PGCrme6AOqOMCX5/5qHi1l+m5+
+         sKaA8kfqygxfKVJ1NmzfRmMomYN/Qx863Mp8ZVeWxVMF27LNTC5sm+vHQ4vKkCXuoUc6
+         034A==
+X-Gm-Message-State: APuU4Z+FfkHEQG2jxQf7FuaBBjruiRrwvNTQm4V9B3aQzFeC9VULb+Dv
+	HbTbGUU0nLsDqMQWFdvF6IiksqORAHO5KgcIchf6ihpEUGjd1yoESf5LyfIdPqvYhkoU5/sSC9W
+	B600NFBM=
+X-Gm-Gg: AZFdTZeOiQRIupdwinjGaCmfEJG87luurCPhZ3Awj23/D5gE7FXB+xl9x5RizRb1PnU
+	qiHtZ/mWv1ogUnKwinEo4IESnORv99cJ9ReT5lckxNpvNWJXmuS56Pknt4AXNP37M9g3iuk88JM
+	0Ey7Z9QZJ+Sq/Pz/BVcPA4dMrAN7rMtXieF8vuIiS3zmMePg73d3aUGdG3LSepF/xA7E/y/Pg0c
+	7aoIC3zg8+XxmZ/MmgkMaSpK7bMmIeDHzoY0nPjeZioZpVoUygPT7/L7CaJlIJvnTSwzac9foJm
+	9CWR1SYU0bK/Y0X0NOEuce8MVE8wL9qpEAlu7psb9QAulJC7UBhCcRxh+jDOJaSH1m5rthr4tXh
+	jQEL5S1oDmtHTZLp/0duGubv60E4L0noy7TDrhdWHziSgbG0UmHF/lpeKHTVla0kUUTNxBk/1nS
+	DabLIjGsQDRLIjKUHMUOxP6Dv1+sLv9O13QDDPDeUqbRN13qAgqa+LQA5ObObjCpQEMZ5W5Zkla
+	reCxgvZ6OmonhKRUvuf09MlXfc8RSiUhywnnZ3B5OWAfH6bxBIWYfgN+ZMvrouCZGMrv+e+kywQ
+	7kE7chVU5d5GGQJ3+vzUw1PQqZax2XdPDwmGFZs=
+X-Received: by 2002:a05:600c:3508:b0:4b2:3c81:d1 with SMTP id 5b1f17b1804b1-4bb88826921mr838768345e9.5.1796240675813;
+        Wed, 02 Dec 2026 11:44:35 -0800 (PST)
 Received: from localhost (109-81-21-11.rct.o2.cz. [109.81.21.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a30absm10400465e9.10.2026.12.02.11.38.44
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90660cb4sm1124499325e9.2.2026.12.02.11.44.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 11:38:44 -0800 (PST)
-Date: Wed, 2 Dec 2026 20:38:43 +0100
+        Wed, 02 Dec 2026 11:44:35 -0800 (PST)
+Date: Wed, 2 Dec 2026 20:44:34 +0100
 From: Michal Hocko <mhocko@suse.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: David Hildenbrand <david@kernel.org>,
 	David Rientjes <rientjes@google.com>,
 	Ben Gardon <bgardon@google.com>,
 	Johannes Weiner <hannes@cmpxchg.org>,
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 07/10] memcg, oom: wait for rcu_call callbacks before
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org
+Subject: Re: [PATCH 08/10] mm, oom: wait for rcu_call callbacks before
  retrying reclaim
-Message-ID: <axBzwwZJe-A8IOd9@tiehlicka>
+Message-ID: <axB1ItfYo8kyyO_i@tiehlicka>
 References: <20261202095450.296675-1-mhocko@kernel.org>
- <20261202095450.296675-8-mhocko@kernel.org>
- <sashiko-outbox-246217@kernel.org>
+ <20261202095450.296675-9-mhocko@kernel.org>
+ <sashiko-outbox-246218@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -106,50 +105,70 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-246217@kernel.org>
+In-Reply-To: <sashiko-outbox-246218@kernel.org>
 
-On Wed 02-12-26 16:31:01, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can the charges freed by RCU callbacks during rcu_barrier() remain trapped in
-> per-CPU stocks without drain_all_stock() running again?
+On Wed 02-12-26 16:31:02, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] mm: rcu_barrier() in should_reclaim_retry() runs after zone
+>   watermark check
+> - [High] mm: should_reclaim_retry() calls rcu_barrier() even when
+>   reclaim progresses
+> --
 > 
-> On the first failed reclaim pass, drain_all_stock(mem_over_limit) runs and
-> sets drained = true before jumping to retry, so rcu_barrier() is only reached
-> on a later pass after drained is already set:
+> commit 80d44083709f0dc6896c3ee8f1c5829f534bd7fa
+> Author: Michal Hocko <mhocko@suse.com>
 > 
-> mm/memcontrol.c:try_charge_memcg() {
-> 	...
-> 	if (!drained) {
-> 		drain_all_stock(mem_over_limit);
-> 		drained = true;
-> 		goto retry;
-> 	}
-> 	...
-> 	if (nr_retries--) {
-> 		/* Wait for any potential call_rcu memory freers */
-> 		rcu_barrier();
-> 		goto retry;
-> 	}
-> }
+> mm, oom: wait for rcu_call callbacks before retrying reclaim
+> 
+> This commit adds an rcu_barrier() call in should_reclaim_retry() to wait
+> for in-flight RCU callbacks to free memory before retrying reclaim.
+> 
+> > diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> > index aa1ed599c7c6b..c4dc421e7edf1 100644
+> > --- a/mm/page_alloc.c
+> > +++ b/mm/page_alloc.c
+> > @@ -4713,6 +4713,9 @@ should_reclaim_retry(gfp_t gfp_mask, unsigned order,
+> >  		schedule_timeout_uninterruptible(1);
+> >  	else
+> >  		cond_resched();
+> > +
+> > +	/* Wait for any potential call_rcu memory freers */
+> > +	rcu_barrier();
+> >  out:
+> >  	/* Before OOM, exhaust highatomic_reserve */
+> >  	if (!ret)
+> 
+> [Severity: High]
+> Does running rcu_barrier() after the zone watermark loop cause
+> should_reclaim_retry() to return false without re-checking the memory just
+> freed by the RCU callbacks?
+>
+> Pages waiting on call_rcu() are not counted in zone_reclaimable_pages() or
+> NR_FREE_PAGES until their callbacks run.  When remaining LRU and free
+> pages are below min_wmark, the loop leaves ret as false before
+> rcu_barrier() drains the pending callbacks, so should_reclaim_retry()
+> still returns false and __alloc_pages_slowpath() proceeds straight to
+> __alloc_pages_may_oom() instead of retrying the allocation.
+> 
+> [Severity: High]
+> Should rcu_barrier() be skipped when direct reclaim made progress
+> (did_some_progress is true and *no_progress_loops is reset to 0), similar
+> to how commit "memcg, oom: wait for rcu_call callbacks before retrying
+> reclaim" only calls rcu_barrier() in try_charge_memcg() when nr_reclaimed
+> is zero?
+> 
+> Calling rcu_barrier() unconditionally on every should_reclaim_retry() pass
+> serializes all multi-pass direct-reclaim threads on
+> rcu_state.barrier_mutex, sends cross-CPU IPIs, and waits for a full RCU
+> grace period even while normal reclaim is actively freeing pages.
 
-Right and I do not see this to be a problem.
-
-> When RCU callbacks such as delayed_put_task_struct() or tlb_remove_table_rcu()
-> free slab objects and page tables during rcu_barrier(), they uncharge via
-> obj_cgroup_uncharge_pages() -> refill_stock(), which caches up to
-> MEMCG_STOCK_HIGH (64 pages) in the callback CPU's memcg_stock (plus up to a
-> page in obj_stock).  Because drained is never reset after rcu_barrier(),
-> consume_stock() on retry only sees the charging CPU's local stock, leaving
-> charges freed on other CPUs cached in remote stocks and still triggering
-> mem_cgroup_oom() in small cgroups.
-
-Right, maybe something worth looking into but in a separate patch. I
-believe we can manage caches more efficiently in general rather than
-chasing for few cpus. If anything I would base that on top of Joshua's
-work (that I still owe a review).
+Fair point. I will think about some more. I have to admit I am not
+entirely convinced about this patch. I should have probably marked it
+RFC.
  
 > -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261202095450.296675-1-mhocko@kernel.org?part=7
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261202095450.296675-1-mhocko@kernel.org?part=8
 
 -- 
 Michal Hocko
