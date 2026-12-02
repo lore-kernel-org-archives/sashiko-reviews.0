@@ -1,104 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796211467;
-	b=uNb4vaqyN0KFHjkV2TGyaFCGiHYbMjEgwWyePZ5y8tz/MQ6TO49yud90aVn546jfEs+N
-	 P7M2c99A4Oue7XPETJZYsI1zDhYooG9j5ewaUYee1I3MxEFSIIzP20QW4ePp0F7Md2QiD
-	 NEKsvwZ/YaQFWba2ib6gZy2zy07BtCdHNrpNam9xjxReyphQRKxx7Uzz6yPNUejDcI5t+
-	 Z9eiR8xph38Knb5Ykwoo0B/rX1gaY4GPKj7TZfyRYIZ1zrUSYg69OdMXx1gEkwmev1sKz
-	 zCl9p7KUaQFtrP98Qh7UAs21vbmrnrXgyCSzUWQWLuVcytRJJzae89dSk/0gRMxt9Ow==
+	t=1796211485;
+	b=XsVk5yi7TWHIfQLF5SB1jWuoJUzyCeW1cY37Jaf5p3D78wM/ce+LSYr5CimGlZ19bcO+
+	 5gxET1LSN2VdQj0XZRv7JeZV7PEZ/IIbXYx7661dQtj6LO4h8/g2fzh43Lfsju7UmE53e
+	 P72nZ7lqyV4JihOvyesZ4DQjH7I/bX3A1RyUWppi/RStbjRYTFZ9pmFgKnDWN5SBWCNbz
+	 jP/PgHmADdJmvq/R3XpMkSqy9p22gFETeyeD6feldPf++PT3G3LJ//jHweY+QLX2dFigh
+	 bpVRuf06XQ52ELQ84GRddt1cmjnenT9a3qKfsfwP5biAxZyOhbg3P8NdCnYlKCsCi9Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211485;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
-	 In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
-	b=TUALv44N9/1KbR2yFCUMqJeOi4gvPPj611IWs7TVcSTrC3IA07gRK9QZ7/8voYfF3RDM
-	 kAKIPmK8Smbm6vd4IcUCsb+CFq7vskTrtWAsqAA6mkrbYatN5A72TWw1HuYFu4AhfwQHG
-	 ySp4Ue43eCwiQRjX+vHFnug4ZQDMxMOtoK+S1VcuBoeqfLUroweJ61z4elkWCr7XFxoO2
-	 d0vGUAqbB/2KDRuwdyoTUU0IrGC/njaw3EJMMED+W17ynTy6yt8yHqm79AwEQY/3quUoV
-	 2cPRoPDv9zHM7fLLUDhWV9pZj2F0yya2Q29+rvLRR27FxAgKU7birrJtk82Y/ym7YXg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=8WHkJSqJQ8Ai5XK6wR36eWvfF/l3J9YjeS7cCRXYlu8=;
+	b=p0eW9cegY92JO4I6xc+aZJkxKZ+HhXodIKiiArVTCi9poULNMayFAUpIk01kCVdmGJ2g
+	 wGUeXUikBkC2mWbFlzSJmapKvCNArVQswoMG7/oU3WTxlHTJKstkRhgD79sRlH0T5/1JG
+	 zW3WQRQPhC0//uXXxePBnc91rL+NGeAgveh7JnYJiPbDRGXVzeFWeYWKGz0Ndy2SHJWUG
+	 FRz8bQjLpb7mYccsE/dEnSBDFMdCyOp/nv41dRgsm3w/opNHRdeAAd55by3+c1kdwiKCK
+	 Fg2c+YjmcfCh6GatN+ubGIMfJENY7FxDgvxUTK573MOfqlBi+AyimLHeaMxc5TAhW3A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q6r7Ol3K;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=io5hWwG6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F611606A322
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 11:37:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F611606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D4E4606A31A
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 11:38:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D4E4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q6r7Ol3K
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c1465bbbdaso10553348e87.3
-        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 03:37:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796211465; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=io5hWwG6
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67db6d4054eso14284181d50.1
+        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 03:38:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796211484; cv=none;
         d=google.com; s=arc-20260327;
-        b=fZfzA5uaqrNiBCA8Jvjp4R52TSkD8n900X2mlSewB9wNxPORuUxvwKGwZyak20g2x8
-         qJ53imBF813VYc3fuziGSdp/cEWotHpS6ORqLptVzXbbO6HiFIJxFOXTNLQiQ3BPgs3L
-         aj8u7Zqewvy49vB06hcd1s7Pj2OQJFL3ggtyaDaj1bwB3N0umfMONTsINSIx8unHjYbU
-         PTbNqKKUWfoqQzgExaLepjw2aZoeIfC4SVAQeiu5WGHBCFVQKkcUUczOBfkPdEAmC01h
-         eMNpBa5wQ9Oau8vvUQ+GO492lUsDzFwj8hy+3jSpbUFNk+o4PcRJ/cXC99x/QeJGjHtu
-         YJ4A==
+        b=Sb5VwPYWfpRBFh6/6JBg48GjxtNSOYAjl9LcQf+SDqmezbik6mRstcqvZ4RHaXRvwT
+         je87Tz6d5A3k2ZLJ+pOOL2FRze3ZjK0toBqdatqhOQ4mK7Q2LatJ+HbhEnj4wM4TvT9y
+         dPy70gvqhW/E/hR4WNoVe6hroARKuNPghtYTSyAWV+IlQiFyZLzPWLeugGanfifQaY4d
+         4n/EYNt8//52ZFuM5YW9A6rnPcmPBOWhSujAQsGzIWP7IgE6rWWRNmmAQk4eSSsiOOJY
+         9dYiw2d9m4Ee9XFmgKTk+YQGteocyLEWmzvWMNephYYenQUeaGA8dCECHefRhBL1vOqM
+         avvA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :references:in-reply-to:mime-version:dkim-signature;
-        bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
-        fh=Ie4Y0NmEhs5xtFRkSjDz8b+3SFLWlIPUUgca5oyWkEA=;
-        b=bsgaAEwc3EmHlkM65hXfQtw+fFE0Fujcu45T7obvpCzh07e4yTUsFD7sMYHY5piUSq
-         avynADg5Y+R7yeYXo//8+ZtqpJfrRDnoUHuT95uh4XEuqePXRBOOugq+//puql10Xv+y
-         Yu4r4mfxgE8NemQ3rd8icptUpmer0AwFTVv4CDdb74Ld/Sd3EUQMSVszX7VpU5WkKiNg
-         9KLiS4c8VtBqylXSt19TaR+CY3IJ9U+ORG4qQbJaOYB+7RxUjdKFcbiLXiILJetijyLa
-         3vdW4CiwQJuf25HCmWsC8t3W2VuWuhknD3eMMWLozhWY198ZBd1bdWET5tArSkj/jA8g
-         57Kw==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=8WHkJSqJQ8Ai5XK6wR36eWvfF/l3J9YjeS7cCRXYlu8=;
+        fh=/QP+n2O4Hyc4wPS4zFFRlhIZQ4uvqm/l12+HjjpmfsY=;
+        b=QV3dqR+lMV4hfEGhpehNdvIF3BByRita11EI8zJNIfmV6bDf9GihNl0cPAyaoILAcc
+         YGzBSa+7kEUEgsnYwga6jrWBkT5qR9GBz5F+yljorP7BWOQjw/3idD7rz1YcvJfxjn2+
+         sR1UqNjpBDmu0NW9lH9qVqGhheAbwCKFunG1erj/5OYSe+cDp5VOzZ/txC4nvRi6M349
+         /cAa5aBVeoj09dnyYyJdw4B5zctWhBvjicgsLNxxRAcij4YQSUQbWC/VLSYHzy6ehRHF
+         kYQEIyBa3+Mo4gx0ik432pz3lpo7QZf1yOtjT2YSjqSL6uudGISBaSMfZAAKBK3i7Xcp
+         QxVg==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796211465; x=1796816265; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:references:in-reply-to:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
-        b=q6r7Ol3KLFht9+cmBQEMejOc5Udsyr1zU+ibj9ouuW2v7jgrYJf8b25pIXiMYpbDUh
-         E7hT159lEhziTNZxJMZ5/QhEEHp9NDln5wqR5bQTpD17iGfs+/1ujjit4cT8JoOk5fL0
-         4B9hvGrYTltZkW2k+/8GFnYESn8/A6jfepxBE566EPR+DbBMvfi+Nthnc35G3sogAjO5
-         hpLZys2ySASWXm/lp+V8fImSbe0cFIAQtYhkZNBf4E2uxK2xLlHCZXuOf0oN6almAqWs
-         hoC5O5MYquDeqZLHBuwmLiTN99GZm6HlJHAEhoxQewdD7D5BvUL2iuZG7eXIu+E7sn+6
-         SLmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796211465; x=1796816265;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:references:in-reply-to:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796211484; x=1796816284; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
-        b=pGIBlW3ehR5XAUx0HgCgoaDait0FytITXH6tcRPi1xFIK/5PuOZqydFnnEsowa+3C5
-         kEgM/Q6qKoaV7ykLqkqC0vHXusWTmuPKx+pgsxMUS25bKpuOluzRVQER7vcbncAIirHJ
-         BqY4SJkDdQH4sSRAAobLa8ibVqm8z1Ab/pZbslNh+iU5Xw1LMMQxw5pPUGGgcHvXFuL/
-         apsVL7VvNwjslDF7DWDHv2DPoS2GUWyB7SFtUOuw/p44k7wOPD0L4DGMLLB1H+hDnVF5
-         Kt/zeV+88HyUPYw5w+PBYlKCL2rz8nZjWSTwyrLicVCK+OnlzBaQR3xEH5cm4AwgO+Pz
-         rWXg==
-X-Gm-Message-State: APuU4Z/wbEVnZD3p4VjK4HoI6ZJGgLDFk0hTfYU7ZghIARnbsf66DgVN
-	WIsLtsG+2U8mb6T+wxPSRFPDp65p9pjbVGMa3jiiTu9lVY3IqQVOIJdoMSYdjU7btW2oiuVxDVj
-	0PkCZ4KMCKWMlKgOmKekF9glPRZO8/e8eQIHu
-X-Gm-Gg: AZFdTZdXMU8CKPWxJIMsK8EW93GgVoh+L3BZmSfKRvGqXaH+kte31Vl5ykNnd8NKzBW
-	6bNKsklsbxXwNHsNwqQ5iSI3Z/nuG/Thf6S+LSn2yShEHjgPQAw4RRKhRQAd4vIAvGoMM/d5YCf
-	tMKDehLFKRXkG4YtfuvG2PG+1FwXsOJgFpKtsgj4q09+94bENGdXE4N9ZuKDr8ZxtPJ2jG2czmx
-	lRxQzswfR4/lBTPiVTTzIXvPE4LNYSo02HCRX1d8MLH7WERBiooU/NhY2ZKg6O7jMJWlkULYwL7
-	57VnooLFXaTFyGPSVtcumJlhrZyXE1mskRok52fWC/xnj/QaqVlleWSOkx7HrjnfLc1/lOoCBUK
-	SATJ4L787SCOkjVBv5LcuFk5Cd+ei9NXJ5dA0ryZ00eJ/Vlb15WvdsWj/PgXvBGg+deeTFyoGz4
-	to0spjYnzuhY+5rnv/i4De2QBEd8ECmkaMRLbRmJIh+cRsjLz5gcbyPls/SD9/aii4/bKKSHyrP
-	9HiOjX+quEeMvncI39mVUguquzLo+/auUatgY/TKr0kiqtJ9vcj+V7epBOmaSR9nZ2qWKuZw25D
-	DFeu3Bl1
-X-Received: by 2002:a05:6512:318d:b0:5c1:4e30:7632 with SMTP id
- 2adb3069b0e04-5c1bc864f53mr12210988e87.26.1796211465135; Wed, 02 Dec 2026
- 03:37:45 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 2 Dec 2026 06:37:44 -0500
+        bh=8WHkJSqJQ8Ai5XK6wR36eWvfF/l3J9YjeS7cCRXYlu8=;
+        b=io5hWwG6ccHicJ57INog2dD91T6wBLFLqxMGATuKnFespDCOYCgb1vLjiQ0LKkFnFp
+         Zq2eB9kT4rY2E8l+NTOuKzaO7Vzedn0fFIDalhjwMU5Jt34I3ERfNB30jfsiWLTYt5HE
+         cPUe7xQmhPJvJ3Zc21+rhXW8+rFvTyFjLEZRvEUAKXglVTseYBg62YN1tuLyEfNKaxqF
+         nAgcRcYNKAsGtEcSAhdpcgLicHO6X4rrYOb+y86jIsISxq8E93Kad5lAXAZO3UYXXVD6
+         HplaXIJ1N2EU4l/8bXyNk7onZfVph/+/8bmtAH0Dxw1qqI8AvYO024j8ihKDgwmxhsQk
+         0cPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796211484; x=1796816284;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8WHkJSqJQ8Ai5XK6wR36eWvfF/l3J9YjeS7cCRXYlu8=;
+        b=FF9iZZTUN4UaUS0QuK+unfPUrZfB6VDM1oPEtQDQtjucYpw8otZndmbF/fCUxHN0Yw
+         duU5zR4Dt7vhHa4PXnbnN8uFUFC0VWbG/NXCa5B3HkKfJwLnywmaQOsEg9xXmBvrbpgw
+         vYmXsKOjnVSFI2tP0XN3/BpRxMCGakYU0mRiqtd0zWcRKaDHOPuiDroBAawTXhHs+Zsc
+         kGbRi98JLepAVSe9pae1QA53wuAEgDAF5x0go3U9sDLPNQjRP1gJmxqoC3En/Kg2wNHV
+         0pLuzOFwVxL9C9kKd+/SLbtNOELStvQhgp8bj0akBYJIPj9mHzMH8uIBKWUbAq7m/2My
+         HdJw==
+X-Gm-Message-State: APuU4Z80GNlAMWqviLOMhUEiCGePtEp0/F9wCi93Xxa31soMOXWEPpwy
+	aj0ZXd94YB1crlt4TGCRr1K/VNJ76ztXLekgDDnnWTDKJeqi4LjCohFZqptNFH2nfvebatu8xUM
+	nhca1u/bbpsZ+jk371IAJuOr5nfG/RbTEHXFPKNvUUxGG
+X-Gm-Gg: AZFdTZfesjDBrY3yZAscMpqfpfriiJn2B7Ah0eFHcstfmxi5UQqQJGrb8KUT5plv/L9
+	ghyTFKwVh081OnguP8SCSv201QTYybX0sqySZWX18Q8B2o+e/3uQf4ZkZSrq5MupLkk7xuc31Jx
+	Yhh1F9ff0ziStYithaOjtiliadhVgO5QOtRLAqqFLWzWGgh/iOpvKgOqW75Dr1ZMa4N/S4+tsJB
+	FlohGIZZdLxXOXniMsp9eaW+xXZcghsxWrXPrNN/YAIaA6GPwDfpHIQ7bLquZSXjdkcgJUz0KCD
+	BHCYG2Kl50V/KiqIY7igCLoEWusNtpd+pKLDj5OOh98UvtMPDC8ASkR/VRPSIlJvqQIMUCHrhqD
+	UIKy4Rp6nwl9c84uDGJqj/70PoD6My6nXTuAAlTR1D7qKpgkRZhnaKPvvbLp8EJ+Ypne94D5DSL
+	sqd4wdRyXXu7EPzA==
+X-Received: by 2002:a05:690e:140e:b0:67d:a253:ec51 with SMTP id
+ 956f58d0204a3-67df43ce1f4mr17468411d50.31.1796211484200; Wed, 02 Dec 2026
+ 03:38:04 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -108,104 +103,22 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <sashiko-outbox-215433@kernel.org>
-References: <cover.1794739041.git.danjwade95@gmail.com> <35c3a401f78f153f5f36cec7072c83da11902664.1794739041.git.danjwade95@gmail.com>
- <sashiko-outbox-215433@kernel.org>
-From: Daniel Wade <danjwade95@gmail.com>
-Date: Wed, 2 Dec 2026 06:37:44 -0500
-X-Gm-Features: Aa3M54pse25CwexZGUQPQdMQ_mmvVdDgv3ieOAo94VFpNyjbQCRThgf6W3cdvUk
-Message-ID: <CAMn7ay9TYHNhxOoGHSYS5dJwXiMZ7zhgx10g+ozv+Ocff2neJg@mail.gmail.com>
-Subject: Re: [PATCH v2 2/3] scsi: target: iscsi: don't attach a connection to
- a closing session
+References: <20261202111032.981532-1-nithibert@gmail.com> <sashiko-outbox-245597@kernel.org>
+In-Reply-To: <sashiko-outbox-245597@kernel.org>
+From: Nicolas Thibert <nithibert@gmail.com>
+Date: Wed, 2 Dec 2026 12:37:53 +0100
+X-Gm-Features: Aa3M54oTLPc53s0jOsNq-mUMNi5atOFMIeR1_VpZml3_QSuNJCyrSWM8328Oa1U
+Message-ID: <CAKA8V_8cGdSDz=GFRrwNjDhttiv4U95sJzehBD=EO7HnLwuhLQ@mail.gmail.com>
+Subject: Re: [PATCH v2] serial: 8250_of: set UART_CAP_NOTEMT for ports with rts-gpios
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
+Cc: linux-serial@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Ended up checking this. Both leak the session. I was wrong about the
-timer, it doesn't re-arm in this case.
-
-On Sun, 15 Nov 2026 10:59:24 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] scsi: target: iscsi: session leak when login fails on
->   ISCSI_TF_EXPIRED
-> --
->
-> commit 2ec69a848adc6f1dace5f53e352fe2730d42d6f2
-> Author: Daniel Wade <danjwade95@gmail.com>
->
-> scsi: target: iscsi: don't attach a connection to a closing session
->
-> This commit prevents a non-leading iSCSI login from attaching a connectio=
-n
-> to a session that began closing while the login was negotiating.
->
-> > diff --git a/drivers/target/iscsi/iscsi_target_login.c b/drivers/target=
-/iscsi/iscsi_target_login.c
-> > index f4df551817116..556ae5d2d501b 100644
-> > --- a/drivers/target/iscsi/iscsi_target_login.c
-> > +++ b/drivers/target/iscsi/iscsi_target_login.c
->
-> [ ... ]
->
-> > @@ -689,7 +713,28 @@ void iscsi_post_login_handler(
-> >  		iscsi_release_param_list(conn->param_list);
-> >  		conn->param_list =3D NULL;
-> >
-> > +		spin_lock_bh(&se_tpg->session_lock);
-> >  		spin_lock_bh(&sess->conn_lock);
-> > +		/*
-> > +		 * iscsi_login_non_zero_tsih_s2() sampled these before the
-> > +		 * negotiation and never looked again.  Re-test all of them under
-> > +		 * the lock that serialises against the ->nconn test in
-> > +		 * iscsit_close_connection(), and before this connection reaches
-> > +		 * sess_conn_list or TARG_CONN_STATE_LOGGED_IN.
-> > +		 */
-> > +		if (atomic_read(&sess->session_close) ||
-> > +		    atomic_read(&sess->session_fall_back_to_erl0) ||
-> > +		    atomic_read(&sess->session_logout) ||
-> > +		    (sess->time2retain_timer_flags & ISCSI_TF_EXPIRED)) {
-> > +			spin_unlock_bh(&sess->conn_lock);
-> > +			spin_unlock_bh(&se_tpg->session_lock);
-> > +			pr_err("iSCSI session is closing, failing login on CID: %u\n",
-> > +			       conn->cid);
-> > +			iscsi_post_login_fail_conn(conn);
-> > +			/* Last access to @sess: this lets close_session() free it. */
-> > +			iscsit_dec_session_usage_count(sess);
-> > +			return;
-> > +		}
->
-> [Severity: Medium]
-> Does this leak sess when the login is refused because ISCSI_TF_EXPIRED is
-> set?
->
-> When the Time2Retain timer expires while the negotiating login holds
-> sess->session_usage_count, iscsit_handle_time2retain_timeout() sets
-> ISCSI_TF_EXPIRED without clearing ISCSI_TF_RUNNING and calls
-> iscsit_close_session(sess, false) in timer context.  Because can_sleep is
-> false, iscsit_check_session_usage_count() does not wait for the login to
-> drop its reference:
->
-> drivers/target/iscsi/iscsi_target.c:iscsit_close_session() {
->     ...
-> 	if (iscsit_check_session_usage_count(sess, can_sleep)) {
-> 		atomic_set(&sess->session_logout, 0);
-> 		iscsit_start_time2retain_handler(sess);
-> 		return 0;
-> 	}
->     ...
-> }
->
-> iscsit_start_time2retain_handler() then returns early without re-arming
-> the timer because ISCSI_TF_RUNNING is still set
-> (iscsit_stop_time2retain_timer() bails out when ISCSI_TF_EXPIRED is set),
-> and sess->session_reinstatement also remains set.  When
-> iscsi_post_login_handler() later sees ISCSI_TF_EXPIRED and drops
-> sess->session_usage_count, iscsit_close_session() has already returned an=
-d
-> nothing ever closes or frees sess.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1794739041.=
-git.danjwade95@gmail.com?part=3D2
+> - [High] serial: 8250_of: setting UART_CAP_NOTEMT skips uart_config
+>   default flags
+> - [Medium] serial: 8250_of: gating UART_CAP_NOTEMT on rts-gpios misses
+>   native RTS em485
+Thanks, both points are right: setting the capability before
+registration drops UART_CAP_FIFO when there is no fifo-size property,
+and em485 also drives the native RTS. I will send a v3 that sets
+UART_CAP_NOTEMT after serial8250_register_8250_port() for all ports.
