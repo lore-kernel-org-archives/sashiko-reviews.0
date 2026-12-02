@@ -1,130 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796245683;
-	b=TawMeVHGw8ZkGZg8g360jdyuguOsctH3ei5bupsuUDBPZfV1DuHMRCHQvuIDc/zV/A4W
-	 VuWQ4SDrWH7IurLQ8CZ31aqyeZw1Tw5GK1tL9qKghmTwiB0UIrgIMRo78qdKRTTlX3m0J
-	 i3kLuJbyMNSHndA+zRlHy+xHRsNSHJ15XqKtJCpbHRhZkXWm+5K8e6JCX9RSLY1ayOCV4
-	 ZYNyK7gLon+L5dMYVdRJ9WqG4lNiYIJxc/ZumJILqyTpPs12lRF0s9f6sWKTYaviQeziB
-	 DvXhS6EZkk3JXx947dIM1J5JT9RCXc1s0PK2Yydgyq7tLzNONOxI4We4WlKPhd0K4lA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245683;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=1mLr/etvKDfPeCEBWDhqwvNJaQwCM8rmeGvdjgdeXXk=;
-	b=MDv3Fzv1SUNgeFEoeLLgjRJ/9Z7ncf+y93iiy/8qtJ60X1EpCDvssGxesMoP3ZkkunMb
-	 hAMqdn/GXvZpkerFL0CtY7VG9gBdX7Ly6rXkYFzzk2l/iSBh7SNSnJTD0Jr08dtSLcMfi
-	 2BhuRbB4Q//otX8FobFJEG3piAr9enOpIoiQW/6ba9TYgbRSgja9krjq9NorabC9SCrBw
-	 HO6jGdHLWWIY9GevkqikPthKDAvVlDS2IKEHdyEYLjVk/+XL2tmRcJHq7b+xpIAs6D7oV
-	 KyIXgByoQHIHxrGK+blCzT/8GvfdWshAvRJm+tXmgPTBkSPe4Z/zuH49LjjBpI8apcw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WEurAVt3;
-	arc=fail smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796245957;
+	b=NlL56HKO0C1ectTcerVwml+M+07zk0AN0f5c1YxEchvLATlWi9gLsTh/iOorc2bsxBEC
+	 uQgqenLfHyf90+8ssZgju08w/QpkZQtVCVjT/oExCLuCNJcUzQ/qF2vAlKTQ8Oo4HIIUn
+	 6k6v3FJLGqIvcIovg3x6Z68kK3f09Vg2b14V+kr0MS2qymrhS0tRCg6znvcOzVMT5cO3v
+	 +zlozZH71c/7wogZbp6R5GPWkDP/LIg9OACgKlOxVLFaj8rgoAEnQ+K4wCeqznz7Uh8lh
+	 GSOjecIRqGckigTjS+BGduD+PrjZjhUvrXtoCQiNSCHDAD5un4I8NIi96fUzcMajsTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245957;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+Xkk/Z06SQfDk2kbPhj/FxVgq9+r3h9DwCadZe6/zRs=;
+	b=qJcrGzkHfg5PNDVzMcR1kXQBDili79N/d5nzpQfRrwcCMwyKagSaQl1V6LoEHRIVdm1c
+	 4+s4ZwgX+N0JcTgK0TrI6R3wMGFT9hSe/vjHtRtQOFz7cM0Hxh+ULiJZgn5pzVvyp8oZ+
+	 jCUsJiwtk41VGOqT2hzS6CkXwT9MTeYVzpmCB7knb0YKRZ/OZlPNE8PzL05iLmk14oPCx
+	 k3P5O/bnlIRHKC5BZekaIj4xk3sz4GlgA69jJ+JjMM5AXqlKtLJhu6pTjo13a+eLfned6
+	 CbKBH5LcuK2Ofd7hBQg5Qj0Jz0OPfpFx0+KSLWEx8Jr86HceEy7dJ84iT8L8m+8MjEA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JK22W7dK;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF63606A322
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 21:08:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFF63606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED12B606A32C
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 21:12:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED12B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WEurAVt3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JK22W7dK
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso14210f8f.2
+        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 13:12:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796245683; x=1827781683;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=1mLr/etvKDfPeCEBWDhqwvNJaQwCM8rmeGvdjgdeXXk=;
-  b=WEurAVt36E1+huBjx5RkV/t1V4baJHWtZRArhjZfzs7k2tTPwQAxhd/1
-   QQVjNJ3Q46aET8vnbOF5avb4uXIVc1FW0ybjYg9YKdCASCA6yPVkGth98
-   ncGX5fmqmoniPgD7SLxVZgGquPhzJAyTNI4OVYq8Uo1HGgjtcmRZxCLqF
-   dlAvXenzo72Vexdbzs+RxKHYuvn6TDw9Mu814p8Ym/EyERvowoVGOZR7w
-   /P8kxHJ+DRRftMHN6VcZ1vv2FsWYYn0Z7/xc+bomVy7reRMAd3Na4RhmV
-   CUvptsf/8nLBs7oaJBrRa+q965crNokLUSv2mBsHi5qNWC9U9L1odE0/p
-   Q==;
-X-CSE-ConnectionGUID: pYW4UO41RnK8kYk2BwEs/w==
-X-CSE-MsgGUID: LpMQVkTMRr+hKzmJDLpAnQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5086576"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5086576"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 13:08:03 -0800
-X-CSE-ConnectionGUID: QrgXZT7cQBmQcXaOAzxkLw==
-X-CSE-MsgGUID: y17Onn+fQ4aupXKd4sfixA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13558865"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 13:08:02 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 13:08:01 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 13:08:01 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.33)
- by edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 13:08:01 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pQwsxFrPPBVIiHYdYLVuAxujms1Gk+yy1CLWu9TZsZgazZLsaX4z5qcJMtpvkCCL98VUmsqVxGII7Fsl2KthnBH9TG5IKfAmP5n1pFZMV/feYHNrerV5S/0w969y+A8b7UnOFRS8qpbIviz5scTpYsBCGCUiAFvuuCNRwrcZo9Yy8wU8B+QGoRiG8qfY3OZuv4v7rS9cGwMtFFecF1f8M3w75T+Hv3/bPl/5mzymQpt0dwKCEMQzXW+hxgxJZZ5I1Y2wischdNShAJZ7s7ecE6pAeNCCT5G9pZBa3G2HjVKGgajOLyX2zbegtTdJSnhw2xwgqiqbREIamaykKOoBPw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2bI96PEokJZIGnHy6HdUlOISrMSw78QDBexYN4GG118=;
- b=LST1FlStMB45OHlh98LQ/1K0nNv/CRf2bAn+nMBvUmNrQddZPVzA96I/QQUhR7sHlZCRMHMKvZvAWDw5XmpGKemuKlJ4b+AKCNADvh8mW5EsxsdKD6cwQQquB16sPlZBvqGCVxgkCu4kkbuOF50AoHqZpjumGhatIH4Y4SSm+1Gt+vEDktCOUbOAOAI7IWLdY3GqMse9rzUHpeXuO02VJW2em4DxeYe66PZxiqQCH5sVv7oYxd5203aGrL7vs1qg/O4iDqlhIONIH5g4Lhpkb9093sxDm1+7Xm/9yKcD+p51vX5ZedoW4VKCgl/3uvJwcJG1X05CSXrFWkddnm/k3A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by IA1PR11MB6442.namprd11.prod.outlook.com (2603:10b6:208:3a9::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 21:07:50 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 21:07:49 +0000
-Date: Wed, 2 Dec 2026 13:07:47 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v4 17/33] drm/xe: Skip self-copies for borrowed pages on
- defrag moves
-Message-ID: <axCIoxt/kRPWLuix@gsse-cloud1.jf.intel.com>
-References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-18-matthew.brost@intel.com>
- <sashiko-outbox-244476@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-244476@kernel.org>
-X-ClientProxiedBy: MW4PR03CA0007.namprd03.prod.outlook.com
- (2603:10b6:303:8f::12) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+        d=gmail.com; s=20260707; t=1796245955; x=1796850755; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+Xkk/Z06SQfDk2kbPhj/FxVgq9+r3h9DwCadZe6/zRs=;
+        b=JK22W7dKeOWLPnIrInKxcjGwGqMEebtUWE+4zNA68j2zRkK6ONhvnT6aKB6+97dM3O
+         vQe4AShmqk8r+EXu+2hR7wOeEFTbTByA4kwILN3hFH4tj93RgJmJqMyVTEoUWrERENT5
+         OH4W+MOzJEj/KBWE77vReKoRgtmssaHC6p6vMsweDKJDVscKqatWzFP1JV5ajumIur0B
+         gjhqN0ikvFD8Psoijwe4HAMQRfJbVgzUF7TV+wo55NvFUSv5XPDP+c3jYmuT0DoI+JPe
+         AJzQZ5t94J3QufesyUmQvyWwe6qJpWMYI1FWavlQXQkWinZBBpE3biVZh6Fv8WNlpS64
+         Oxog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796245955; x=1796850755;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+Xkk/Z06SQfDk2kbPhj/FxVgq9+r3h9DwCadZe6/zRs=;
+        b=oZjKJOgzAWPo6JQW2mu7p0CT9jEY0Wn6NPtx4kQ356/75SORYVIVsswu4GC5LLYIH9
+         FfKEzPzuOYO+TP/+vuY2MMzoIgoustRN8ziMPYC9EP1XbPJOlzXgiqAOL7NFH4OzamrO
+         M8a6HhYB41z7MBf+U8AI4j33K+u0N3u9fi25uuF8SalIditTA8d66WcfT+d9isz1xWji
+         I3XcTeZHH7MEtF74iZm6J2UpaH7NG1JiiGPlbX19SXd0gKDKH7zdWKjzmZwplhmvdyAI
+         Z797ljUkmsXbelj8+NpkMxcZJyQm8ukA3e/ejg3rU8wgyl212vU+B+Fc19dL3NtuXh1p
+         c1fQ==
+X-Forwarded-Encrypted: i=1; AL+hErErKa0cNgpsNWOfEJ1SrLXPEAuH2/BrRhkqx4nwu1ShfqgNO/pc3QFxiR84h3otfQLb/2swlgmCstVoTNT7xgM=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9LjwMnQZqWXMyjqcZTdYpXO70EFhZSCC6PiVfs5KQwXCVEP6Ej
+	9+FIkWTPOo0v8dw3km6NRs+N9Ph8tS1zupJ9KnciUKgGQ59fUGfjd03C
+X-Gm-Gg: AZFdTZftd/3zFZeIguLCsByy31r4znSghJXsoQtNaLBU5y/AHu2RGKWqntDnug1B2Un
+	jpbzh5vZEs6LX9ltEcGiCv5sFMsvMjXPX2Vi1XvZ4rb2NMaWv7qE00sgu0838uxLkvfB+9HrWvn
+	FlwTJbzENUzLx3yujMTQeZ80+xu8d8xM7+K7N+dLrta+XjhbVPvy8rLMtoVFK5g8rsBt8jfp0XR
+	LHnl9FMp/oMoeWldXu+FxBfP/7+10DPBVy3qygRvhRLcu2FR+icVwxHQq5spgJbmkXg2zPxfZdW
+	umEUupXoKPDn08sIHXsEZW6unTO8+bU6E56G8kXYbSfxlkjzNpVDHQNmbXSx028gRSj7yUiHJ5Z
+	NkwsujvqY+hZIQ9e8u7Jkr0seJHF6oob4VTuQui7/FA1K7i/F/hHb/CfJrWTj62noehVgjpbo5D
+	9R1kiKA0FbhMhYBJQHhXTHaXCRcKUFVP/wcWgkJmoZA00Y3zfaxVocS6oXYfUpSZjNUzcjJrh78
+	IxQsGNxrG6CNgddmfnFjxVNNe0SO1Z+sWvhFNofb2ziV9ahpCZHtdA8cvyR5RsHtKbPFh74MAuE
+	a/W8kOeJPsqjKYcbZTV5+VjMMqbD9PcCzF6Or3ILwRfhJYzovaInkNoV4Y+CanAmth5DLJO9SLq
+	ybon+lCDF+waw7opG7ZvF+sZd1g40Sz63vt36BdWdE3wz9UlWqbCoH71Nvt5n4g7YgqopAo9/tD
+	Lz8Ioa/KomRKQO
+X-Received: by 2002:a05:600c:638f:b0:4bb:6752:8400 with SMTP id 5b1f17b1804b1-4bb8881a2bbmr766483795e9.17.1796245955200;
+        Wed, 02 Dec 2026 13:12:35 -0800 (PST)
+Received: from romain-ThinkPad-P14s-Gen-5-AMD.tail433d9c.ts.net (lfbn-ncy-1-251-132.w83-194.abo.wanadoo.fr. [83.194.94.132])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00704ebsm15576725e9.13.2026.12.02.13.12.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 13:12:34 -0800 (PST)
+From: Romain TISSERAND <romain.tisserand@gmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Pierre-Hugues Husson <phh@phh.me>,
+	Icenowy Zheng <zhengxingda@iscas.ac.cn>,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev
+Subject: [PATCH 0/3] drm/panel: ilitek-ili9881c: Add the GPD XD panel
+Date: Wed,  2 Dec 2026 22:12:30 +0100
+Message-ID: <20261202211233.3024959-1-romain.tisserand@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -134,124 +109,53 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|IA1PR11MB6442:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2e9f4f86-c026-4441-cd2e-08df50b8520f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|22082099003|18002099003|56012099006|261028144727099003|261021121427099003|261022075727099003|261026121527099003|261022105027099003|261102123227099003|261026140227099003|10067099003|261009223027099003|5023799004|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: OiElfQFrA+jV6hRgxNOCFUC6MUgC7B/BK7T/hw7f3JAtwXLPm3+kxszaMKPRQlD5gd7aEywzwsT9By9QbHqbOdtDhR+ZfMXfSn7TK2ztwmlNKNg6G25cLeE6OqgfkURA+xWEzxX1hpQKagmfZfsLW32tNm/Y0DY9KJ5bDWYXKHVkXVhwlJMrha2N215JeT5AlyBq4TEWw4IicpjRaK1YbH8HbwmvEd/gC18eGBFFd8xW8SMJcTSop5e1cwTMNwmL3ahTIse0ELrMaB3qgPmceJ7tetX+7Ef/Qs9cJTNAlXkgDtNmr1lSNnVOQqmKn4Sk16KoLFuzEG/hx5kU8Ij6DelJCsCZR3XAyA2pDFDL97g69xrBYqLyFL56JKzh7JF2osceEE+yFxN0YLF97SFmbZOES4VRzG2kUN3QodUyN7KhZRNN9oXorezKlV3dG0WGunQCN8cmbh/C16PXpHGHDHX9JqS0Zqlq5hUaNobe7nRqEeVYqb8ZwtoGUOdlXfcj+BNi2XMEpPGvf59U4QuBMFYE9qg5rQ64fG3c/WFf+Zfvy5uo5KqocYI0qwobDVQYh/7BLkSfgAKmBB+OzOVa+WtTdiUNVts4c5t6q4BIWoU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(22082099003)(18002099003)(56012099006)(261028144727099003)(261021121427099003)(261022075727099003)(261026121527099003)(261022105027099003)(261102123227099003)(261026140227099003)(10067099003)(261009223027099003)(5023799004)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?QwHWFCB3foTb+aEQrVh3Juv0gfZhhzZwb8nfq5pAphEMh5Ir9WQIx+VfwI?=
- =?iso-8859-1?Q?h/l/pEp/t0nkQgDjnpkcI5rwurEZ0iLbyXIEZ+pwaEzqwm0j9QfQ2g3/jX?=
- =?iso-8859-1?Q?hgbIwxSg2x/3rlaA0R7IwRXOsgoPFIJpaqeQPUhs38pxliQBFMszDMW0gD?=
- =?iso-8859-1?Q?0bXHLR0lzkIwdUZBlaTILjWCS4kPgOSDfRgm9h5tU25+mAG5o0SxLQUtlz?=
- =?iso-8859-1?Q?0Um+lW3ZVJ4vbrz1E07ZesvnNmTqKuMiQvxaaVh8wf5fGLD/enpOCssNWQ?=
- =?iso-8859-1?Q?ZQMPjo2XvvVhtC15xL2CfDxKasmq41dExNMT29Kcd4gGm1uzNTk2BgZCpC?=
- =?iso-8859-1?Q?67Tec5u1rZuZsNHN94TVOndOZbDD4PE3ELlysTVcCuTIXZk19jBaH3yDeX?=
- =?iso-8859-1?Q?a4CnTdIOspl4Qdqut0QRia+6lYb1LErxGmCaqj+vgRC+ULm1Gsz726zyfa?=
- =?iso-8859-1?Q?MN+Wmfq7Z5TUpkmeeEAW//O8obKOD1l8gBLq3HLj7NQXSEk19IK6LZENYp?=
- =?iso-8859-1?Q?tvwarJmcLDAPrih8jnJ3af33FMTjcEX/Nfu3ilTCpdfVDCcILdRyjbinjg?=
- =?iso-8859-1?Q?qtRE0pzDw5oShqzw1aA5/iC9CCpAh6BalxUfsyy7tuYY1lFos/bXoork8H?=
- =?iso-8859-1?Q?VIHaa5gSaEdTLyqYWZ/DK7Lm8C6VgEMWGMzMVqdWFCvAivqtpLf0PmzBXd?=
- =?iso-8859-1?Q?BW3N6eqhJmQMvLEn9/oQLCrOhbzpVucTZhfvTV53NG09FrWN/Zta1rai4c?=
- =?iso-8859-1?Q?HJ0ax++8nxOANWKbgAdxkGzpjtT0Ub6uAeHGo30AWemCE7i+NGI9P3jCrI?=
- =?iso-8859-1?Q?Ti8WyUmLmaqiMltzlAr8N79jjh49hHJsrpa2ngCUiraA6aWHmiadYiglfa?=
- =?iso-8859-1?Q?8rzyvTwQ5MsABafGPt2r8mYQag+wSxPm+JtTScgGE2wKis6TdDpo3lEdcC?=
- =?iso-8859-1?Q?9OKlzNI/wtzZrbDyXB+3984OZC0v+FVxI4E/J++uvJAn4vJ623G6xnsPWq?=
- =?iso-8859-1?Q?W+BpknAYx6dHVlslH+5b0xvCzplpMuwKuRy8aj298FNgkco/jjMT9B72Yb?=
- =?iso-8859-1?Q?OcBo1oHHBc+H3nHJ2Jv0lxCX6sedsXzHNDCyVlEZ7nT4o5/18T0EgR3xYX?=
- =?iso-8859-1?Q?/+li4xOPg7+yLAe23yJNBp+wCfH1dydyyMVoasXuWBS8sycpYRaOUGYWLe?=
- =?iso-8859-1?Q?ZrOMU6RxtS830BOT1HTp+WwbhUUADw+X9ugUqC6CzXRjJ+Z3PxVugXxoyj?=
- =?iso-8859-1?Q?hJxengn/kDHDCXG4T5o6U3Sr24KKER/XncR9BecNkHiAa7x4EY6E5YbVQ5?=
- =?iso-8859-1?Q?100PY/zTU7Z2JlA/+hzMp/thoCOFnE2wk+tC/+KdkQeBoHQlmQfToYZYvB?=
- =?iso-8859-1?Q?gALnUfO0lzixQCyoAmlJgf8QsdRARpZijF2goMHCa6iESp3UiOZDl6UD0t?=
- =?iso-8859-1?Q?z9nioQ28JUvHIzdA+xb6kCa8tQZkSKedCpeo4XtRN0l7wnZa2Wz+q8uaJB?=
- =?iso-8859-1?Q?aScBuk6m1m3P6BXOTWWy+iZUoh+hdBSuX1bq4PDzBXiXeguDcCbpr0S+jS?=
- =?iso-8859-1?Q?qJ3dZ0gkzyiHuDjuk9ZVE0ZFmw++TivdEupV+4V/o549IdPgiT4Cyxnia3?=
- =?iso-8859-1?Q?TWDg1j1V91w3/gODsIDoSXiDVuK0TN7iy8+jcr2XwYgzSbWkGRiwPUP2Tz?=
- =?iso-8859-1?Q?sm2Gy8zp03kfvVBNwyPfmzgRDFkKQ8D9XoERWa4pR6ePQUEF2ibvnL6z2N?=
- =?iso-8859-1?Q?ZQkUVEjmwmtoObRDA0ukxjN+FV6qNfJJftIhIZuZj/e3m8b6Mxqu1TrSFQ?=
- =?iso-8859-1?Q?rDE6DaQYsQ=3D=3D?=
-X-Exchange-RoutingPolicyChecked: P4rU3840MiEw2j0Ltm3wPdC52EB0G7x9LMNA+hbon7h5pISC/9DVDB5yWqrDuZHIPa4S1f3lg6nADefwjDz7tM6Ev61+BeCLli0zMlebbJZQ8R6UFHl+zU3gOLNnHaqz5UCwd+z+FpO5PfFYosy5pvaFQtthcE+ytcR3CFYJqFhoxv+4dW1GFfp8LbwrnscuRk5xILenCP+F4WQM95HGYTT+6QMzsTV7qmcvRS1IzbI9Ui5BQD1tP4lDiSKa4CmzRSzteuPNxMW0edvaYngL3f0l69KM2givqpcWL/EaorIU05FOfJbzwyiwSVeiU18829Hvk7JzrbDT5km7q8Mw3w==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2e9f4f86-c026-4441-cd2e-08df50b8520f
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 21:07:49.2307
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: srKT9DDipM0DBAcG3VYWDbbFE50LZiVFKUEr6yIxdtfWhueUsYgndHhUqX3cIeQ2mMSkvvfcQho99QoS+8JYDw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB6442
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 12:16:50AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] drm/xe: premature DMA unmap of defrag_old_tt in
->   __xe_migrate_copy()
+The GPD XD is an RK3288 handheld from 2015 with a 5.0" 720x1280 MIPI
+DSI panel driven by an ILI9881C. This series adds the gpd vendor
+prefix, the panel compatible to the ilitek,ili9881c binding, and the
+panel entry to the driver.
 
-This is probably right for the current code but I'm making some other
-chnages based on Sashiko feedback in other patches where it is
-impossible to reach __xe_migrate_copy if every chunk has been borrowed,
-thus this is going to turn into an invarient of not possible.
+The initialization sequence and the timings are the ones of the stock
+Android firmware's device tree. Pierre-Hugues Husson first used this
+sequence in his RK3288 tree; he is co-author of patch 3.
 
-Matt 
+The board device tree is not upstream yet; it will follow in its own
+series. On RK3288 the panel needs "drm/bridge: dw-mipi-dsi: let the
+glue compute the hcomponent lbcc" (v2, under review):
+https://lore.kernel.org/all/20261101143031.880389-1-romain.tisserand@gmail.com/
+Without it the DSI line timing is too short in non-burst mode and the
+picture breaks up. That is not a build dependency.
 
-> --
-> 
-> commit 79dbefec79082a8241c1d487779c045062f2a820
-> Author: Matthew Brost <matthew.brost@intel.com>
-> 
-> drm/xe: Skip self-copies for borrowed pages on defrag moves
-> 
-> This commit passes the old ttm_tt into __xe_migrate_copy() on defrag moves
-> so that pages borrowed from the old tt can be skipped instead of blitted to
-> themselves, returning a signaled stub fence when every chunk is borrowed.
-> 
-> > diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
-> > index 0f469942ae6e0..03e9164e28957 100644
-> > --- a/drivers/gpu/drm/xe/xe_migrate.c
-> > +++ b/drivers/gpu/drm/xe/xe_migrate.c
-> [ ... ]
-> > @@ -1529,6 +1624,14 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
-> >  		return ERR_PTR(err);
-> >  	}
-> >  
-> > +	/*
-> > +	 * Every chunk of a defrag data pass may have been borrowed (nothing
-> > +	 * copied), leaving no job and a NULL fence. Hand back a signaled stub
-> > +	 * so callers always get a valid fence to wait on.
-> > +	 */
-> > +	if (!fence)
-> > +		return dma_fence_get_stub();
-> > +
-> >  	return fence;
-> >  }
-> 
-> [Severity: High]
-> Can returning an already-signaled stub fence here cause ttm_bo_move_to_ghost()
-> to unmap defrag_old_tt's scatter-gather table while GPU work is still in
-> flight?
-> 
-> When at least one migration job is emitted, __xe_migrate_copy() chains the
-> first job behind src_bo->ttm.base.resv (DMA_RESV_USAGE_BOOKKEEP), so the
-> returned fence does not signal until pre-existing GPU jobs and any async
-> TLB/L2 flushes queued by xe_bo_trigger_rebind() have completed.  When every
-> chunk is borrowed (for example, if the preallocation bag is already empty at
-> the start of the move so the pool allocator harvests the whole tt) and
-> need_ccs is false, no job is emitted and this stub fence is passed straight
-> to ttm_bo_move_accel_cleanup() -> ttm_bo_move_to_ghost().
-> 
-> Because ghost_obj->base._resv is initialized empty and only receives the
-> passed-in fence, ttm_bo_put(ghost_obj) sees an already-signaled reservation
-> and immediately destroys defrag_old_tt, calling xe_tt_unmap_sg() while user
-> GPU jobs or async TLB flushes on non-fault-mode VMs are still accessing the
-> old DMA mappings.  Should the !fence path capture src_bo->ttm.base.resv
-> (DMA_RESV_USAGE_BOOKKEEP) via dma_resv_get_singleton() before falling back to
-> dma_fence_get_stub()?
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=17
+Testing: dt_binding_check for both bindings; W=1 builds for arm
+(multi_v7, =y and =m) and arm64 (defconfig, =m), no warnings. Tested
+live on the GPD XD on 6.18.60 with the same entry backported and the
+lbcc v2 patch above: the panel initializes, runs at the 448 Mbps lane
+rate the Rockchip glue picks, shows a clean and stable picture in the
+UI, and comes back after suspend to RAM. Burst mode was tried again on
+the same kernel and gives a striped picture, so the entry stays
+non-burst.
+
+Tool disclosure: this series was prepared with Claude Opus 5.5
+(Anthropic) as a coding assistant, in an interactive session where I
+asked it to prepare the panel for upstream. It regenerated the
+initialization table from the stock device tree with a script and
+checked it against the table running on the device, and drafted the
+patches and the messages. I reviewed and understand them, and tested
+them on the GPD XD as described above.
+
+Romain TISSERAND (3):
+  dt-bindings: vendor-prefixes: Add Shenzhen GPD Technology
+  dt-bindings: display: panel: ilitek,ili9881c: Add GPD XD panel
+  drm/panel: ilitek-ili9881c: Add GPD XD panel
+
+ .../display/panel/ilitek,ili9881c.yaml        |   1 +
+ .../devicetree/bindings/vendor-prefixes.yaml  |   2 +
+ drivers/gpu/drm/panel/panel-ilitek-ili9881c.c | 216 ++++++++++++++++++
+ 3 files changed, 219 insertions(+)
+
+
+base-commit: d7248c50b2b09f2680071b0b6d02ce9c2a569f5f
+-- 
+2.43.0
+
