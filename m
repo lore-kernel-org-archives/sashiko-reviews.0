@@ -1,58 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242472;
-	b=T2CtvllPcqFTpk/xiGA06YZrXk/OwhKPB81kwqOVyR+qGz4zFvOI4YS0KRozARJWj9fT
-	 gsWKRlzf4VtZPGSwqczDE7r/F1U2gN10fO2LdGwr0z2NHlVl9pX9TXsKUJDtoq0AWkNQA
-	 Svc58CPrIiPZ+BWf6SZWjFSCWytxeGyzRaYFiqoqulGkZjgwYa8rD6LGdoYkZmAJ2Sutn
-	 p819rXpFCRDXUIdMHQKX4RsVwpBQUynteIE2sZYrq8FFHWLns7sn5YbGtt0evSv57rA2O
-	 Av+fYfkuT72rYs4q1Kd0uPhvmda8k6MP6JPX4azDDFT7wzOBAedFGTpO0pvGhGUijDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242472;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=UfLaBT81GcLHkh0eV6eFbPTz5c53gzxni1oBMlhZRh4=;
-	b=BCyfh1Vxo6hJ4dCWCqXmJ1yq2ag6Ihr+9Eh2JoWVrrM+RAgP2Qk8bpjTS9tUZVDC2ibl
-	 T52T15w2fgnhHqbKD5Wy4tfliBffsM94n7elIdcFwsUFfy7LnjbEfatO2CsB9jR/8upUO
-	 C3Hqo1uOwyiWfuFnJa6A6ynlKg+rP6mERXV0sKrc51KrEkyQ8mPAO0+7zE/7TVQYoIE1U
-	 sI1mBlHS+SN9XyDljhOont6Gvw+24nDpFV/XH1k9xtARbMzx/N/E/evcja1lCKxbH998+
-	 +hCDwWW7KATAaPkbJ+PxD8BlIe8Dv8bpHVDLSnijdXGXi4qb/Z11xiMJgIlZxnZPZSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsDBQOAc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=198.175.65.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796242595;
+	b=fcCFT26QOa3wpzdU0enr7EFFKDaAZ9HOfwAIzFvkG7CJfqOpHB3dmCBlH6ZhC2frToPD
+	 A6Jamf7j3PCmmfVGy2mAPdv49O8frAElrWw5AxkAlknJ2JybfB96ReV65TRvf8DTZWbld
+	 zbrfw1JEtoYXISnlBFuG7sl8vxTptYCZRoS/X96D0pDmMXfcZoC4Y7BWCOjmj0plTo4rG
+	 1aW1yT6oAOASlvNF1zMwLWGfk7V0fgsgf5OUAdplQKyuN3MwLvL8NOMqRc3hbvDdlBWFG
+	 z3PsZoxQ5vxR5rQiOuZECFe/W93/MvuRF1Kz1/mT1QKTWu+OEg1PqKkinVA/hyd3IpQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242595;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=CG+k9F7kuNecDI3ouO/ycdlaQWqikIWOMg8IKfCBJC8=;
+	b=HMLgIewIDb5QOzJKmopSA6Cc6GZQcFL2VxDrShV8TqnA0c7Sv5Hapqy0xlFOODWzBuDW
+	 lk95h3HfQz9HZvmVHqeAGEV/ODnaBHtHXRg7EybthBiej6EW2XovkdosP9i500BR6rqYE
+	 Q8x7D5FZ+1xXq7xOYwKvcVvUBbvpB/riqMS8KJ+6IQt0B8/cJSA/upeRoThqP+aDoVO+l
+	 OZLdmCb+Y/5+6PhiGpn5S6ryvcEOcAW77TudR1PsCLGcqIPSZSD7YZNLq18VuP/rVhA+e
+	 4uEZtKU/cdIDt8gRcDhUip/QMl8FIjievueleyH3OgaPT3j+CQ5wsVRVNE8tccftSow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=REHtabeG;
+	arc=fail smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810E4606A322;
-	Wed,  2 Dec 2026 20:14:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A588C60A260A
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 20:16:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A588C60A260A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsDBQOAc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A472F1F00893;
-	Wed,  2 Dec 2026 20:14:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242472;
-	bh=UfLaBT81GcLHkh0eV6eFbPTz5c53gzxni1oBMlhZRh4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GsDBQOAcTruqaONz+MvfKKW7DFvtVbJUALbsgn3txaFl3IbqTsA7+vwLAoVhPOn+P
-	 lRDibmOMoBDaXRQGBNde1uFwenEtr0MiVR1Z2MLCfLHv//1LMN5J2X6nrMVIa5C3Kw
-	 Gmgk9l5VoCt7G2p36SCSQv3C8QsnpV6e8kjse19JSNZU5+xTc00EQE4lN3NLBsvjHC
-	 wksQhV5MYRD0kzStWNrfOWqabIBu+JVjfk0xZbEr72IdjvcBQA6V1dGHQOIpB8Kq4G
-	 ISg0W0p3yAHGWpcrQ6ZGsPUNn1cGNWrHusGpxqX9+asg0xSOwSRB+7aFbDMFLbVmRu
-	 MF/xiBfnR5fwA==
-Date: Wed, 2 Dec 2026 20:14:27 +0000
-From: Lee Jones <lee@kernel.org>
-To: Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org,
-	mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v6 4/5] mfd: max8907: Convert to use device managed
- poweroff handler
-Message-ID: <20261202201427.GG98551@kernel.org>
-References: <20261123150224.199601-1-clamor95@gmail.com>
- <20261123150224.199601-5-clamor95@gmail.com>
- <sashiko-outbox-229503@kernel.org>
- <20261202164246.GN43081@kernel.org>
- <CAPVz0n0xfz56ok_5qZFCa8MSK=zf89_ZiPFZWh7m3Z78CJeL6Q@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=REHtabeG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796242595; x=1827778595;
+  h=date:from:to:cc:subject:message-id:references:
+   content-transfer-encoding:in-reply-to:mime-version;
+  bh=CG+k9F7kuNecDI3ouO/ycdlaQWqikIWOMg8IKfCBJC8=;
+  b=REHtabeG96ECNO6h7LvyAjIM3WFqa2zx9bW1ajIXUL1VUHGCHJKvcR2h
+   6zkdKipf2GLWW5hdAdu/Cj4zLlbj8Uik8OziQ/WY4GFTy4TlxdDIushj+
+   /KHaMibSI1bXUfwkEkfjCa/3Y1bg/kWKQs22DjIYDClRT5NswEGID6zkG
+   kuiNc96OKwr7vL921zZQ04KUUUlIJwoQLAw9CpC1FnVfyDW+LxSRnz3/h
+   TxCNvzL2N5GnciCHrbUDi4x6PQn9iO+fxZB5x1DfdCrzYdI8c2ncV6zTe
+   9fSxi1vQdUes6KaiHOIvLiPElCUjAeq1ggGeB/48bb7eSsCALG5IjLyv5
+   Q==;
+X-CSE-ConnectionGUID: puHHOvsKRnOXVgLYuVz1YA==
+X-CSE-MsgGUID: Qgw8w4VcQgqnRsx24icU1Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5196596"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5196596"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 12:16:34 -0800
+X-CSE-ConnectionGUID: QG5nNB3FSf646Aur+suxZQ==
+X-CSE-MsgGUID: faj4rf9uQQG4Rz8EAF3keQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="14001420"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by orviesa009.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 12:16:34 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 12:16:33 -0800
+Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 12:16:33 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.24) by
+ edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 12:16:32 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bF6ywHNjIz8lDul9qwtYmiNCCBFjTF+BLgUr490qvz7xR5SOrbtLK4OMGt2h1SbmmMs1M2f1Qxqul/A2/ScsVgm3LRoGOVTTVSGBVmBJ0X5Xb5ax/MUYn9dH2x+mh6I5MfjqMUUL1iqc+IV98gtodAZSh3OqMf+oQ/CG2anRrT6fXiq/OIxmtlSFk2o4gnyhvstLY7LuGHAo3N2pSnsKnJoRMTQjYCQO4i9c2i/BNQ5jw5FUDxibCYWokDgSIjlsgOhP+MnPvBGsWC+I1amJd3DlCcUpW7akRx2ptQIcDzKCiVpkxzGjiBKXZMxCxooRkoOUuxm7alj0hGd3WRPUMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kHAUir0ngr6O8vUbJCQyR7JXHAlkMF4VELC+orr4N7s=;
+ b=TBh2fkw/0DpDNPblDkmnwTvkf8H74mZ/HlVECDiY4MFQl+bKxH/yHws0AFZ1pB5sdtLIntG9BQ/Stm8z6eHIRsiLbz5J8bQMWIRGCQjJQiOgg/PVRxCjXEEjeVdVx1Xa0TrLUfOBHc9rUXslvIPUB59zGf1mJxBCpkoD3z9VijN8Jccj/O9WFB9VTMGTFc4iNpTmUzbcUgkeGv8cQArnv9mMEz5mEe2eHfepfrCNBks50JyWEGDrcOK6yyk4HcMOJS6I5ZNRWKX8Lmz7MzgN+uqPFIhiOMl0yudlHh8Jgk/5YaocHLhvhcbgXLeDVfoQd3qjLrgqIibYrvsjtjnidg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by SJ5PPFF6F855567.namprd11.prod.outlook.com (2603:10b6:a0f:fc02::861) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 20:16:30 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 20:16:30 +0000
+Date: Wed, 2 Dec 2026 12:16:27 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH v4 13/33] drm/xe: Flush L2 asynchronously in
+ xe_bo_trigger_rebind()
+Message-ID: <axB8m8WmdyHMgW3x@gsse-cloud1.jf.intel.com>
+References: <20261201234915.3305331-1-matthew.brost@intel.com>
+ <20261201234915.3305331-14-matthew.brost@intel.com>
+ <sashiko-outbox-244486@kernel.org>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-244486@kernel.org>
+X-ClientProxiedBy: PH8PR02CA0040.namprd02.prod.outlook.com
+ (2603:10b6:510:2da::17) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -62,90 +134,261 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPVz0n0xfz56ok_5qZFCa8MSK=zf89_ZiPFZWh7m3Z78CJeL6Q@mail.gmail.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|SJ5PPFF6F855567:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1432ff3c-6244-4c52-7399-08df50b12702
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|261028144727099003|10067099003|56012099006|261021121427099003|261022105027099003|261026140227099003|261022075727099003|261026121527099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info: /fU/8KNJEa8pmVdWnkOLtT3bOQv/z/o6/Yle29gm9GQms9MYgyDJ0FZwO68XJiCZBKqkA9IyBQXE6DwB4vx7Yp15Z97X3CoFTQN1wwcW6xOlybTk4HMqIpveeM9RFp+GSUr+J4R9fpntvhDo7SEhSYZ6jz7KY+wSSKSXLcq317N4j9FB8By/gr2sxx4YeqIxUSKawSpksHup918rCndnqi4OM/Ec1INDhhojQQvx9cAERrUPNgB/A9WxdjFmVAv11Iy+VELPz1DS4VtnWRGS46RipBOXX/fLPUU9y/6BgtNmGyCbfxQoOYdPqVqq70rkXnhcHBBPTSVlFdk7RzpLqqGc56oDUyZk0BEXneJZEc+CXSR4y2r6zga5htmd8janwZo7zBXb8f9k2fMmO1Nte/JBFpSEreKp2Y2Ou5dlVvu7pPCDNx/2UpOkzsPBIU6i8z26bFIC82xkm/6ojn2mXxH47BCw7/yq7YA2dcQDIrlGv7IeLYw3vW6OBzQ+qR8EFLmiPC3i20iXQyQ7/r78+ogwDiONQTcHk8FFKAHqqKZ7CQ0LpbDqSxWeaaf43AWCz33IOBNN8w+wXNTsgVVJJOdy/nhnBKGfRWbLcCNbA9c=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(261028144727099003)(10067099003)(56012099006)(261021121427099003)(261022105027099003)(261026140227099003)(261022075727099003)(261026121527099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?zPimUxaGa6+2NB9n9fCb0GadB8mJHrn17Z4CaVI1WrolhmgSnOo7+E8CGx?=
+ =?iso-8859-1?Q?npzsmiilKy52T8DRh5MR+an9GsRAcFWtM4oW3QX4fCaDj5Gt/9jOHqQlK2?=
+ =?iso-8859-1?Q?6S8AArrhT9o6pUcJAEkq/rtrRmcPGzAdP/akHGcpMUPwpYTVhV1hasTCUK?=
+ =?iso-8859-1?Q?0BW9p76OGhNeA5T3rDGzBdelYw52uNmWqy2RacIFMye/BtSOGG1dF/9tcN?=
+ =?iso-8859-1?Q?i66tUOsOz+VotQcY62146K2Et2PY9uC250W8swjDBssZ7CZaTbPvFrAJDm?=
+ =?iso-8859-1?Q?TjlUAeWAhujkgj1X+bF9EwjVWPL6sIIPeizd9gwU43pX5lrrV0urK06oHS?=
+ =?iso-8859-1?Q?g8i2eZxdv2pjGvWeucD8DMs706bPBaaqBSeZ7fEjQy2VUpWa2Kg5ciGTrl?=
+ =?iso-8859-1?Q?UI7vnJxsQEW0E/ARieZthXg9Q4/UEt2LYeffKLNKA/i+W446RCW5PO9EDC?=
+ =?iso-8859-1?Q?5EurYXujk4m5aey/7YsNGzVkuPxU5aIplxpZhOcL6hcWnE4D8WRIhxPr+f?=
+ =?iso-8859-1?Q?xWmkF5CZ22gEz+csPNqt341vB2oEdYQei4osCy4M74qCJ5b3n4WoqZIZZt?=
+ =?iso-8859-1?Q?SbKuhmTJQqbZiqNmypGDV+aBs/ev1FWKx9iJk6/YwEd+uTi2gy5caqxr2G?=
+ =?iso-8859-1?Q?7pHPlhW31LTcsiXbo1lcR5tt7LqZ3aK/9+z5MGVLRqQDU5RbtKvIMgzbVx?=
+ =?iso-8859-1?Q?UKUOGt6oqB/3Q1S+VEBZOCJtLIGfT0YL2CSaV6sNsSvBJimQomzpWgF4Wm?=
+ =?iso-8859-1?Q?L29zuEvOI8z0Yc3vWbOCOAdNw6oqKoHVfgXl8Voy9dFcA423S3yvf83e7q?=
+ =?iso-8859-1?Q?O2jOPtbYsB71waSvRCbxD1cr9Gj1ugmQhGD0qez6TMlOoaC+Rug195Yyng?=
+ =?iso-8859-1?Q?0zWSX4aNgWhyqj1CnwcCAHUnWiqzv4bXpO+2y9ptO8OF3+L375kk/0Oq62?=
+ =?iso-8859-1?Q?lF34iH6N5sdeFd17CjLSN/+UGuR9SjGMDn/J8D5kw7k9vwQKvVCc5SBtUw?=
+ =?iso-8859-1?Q?eGR6R+EdEsexgLTm7Hd1Z8wCQRS0+eLQ0QI9AwzrxM9+1FrIXyPsinzgdB?=
+ =?iso-8859-1?Q?x0x9OSbkE40mrVL4PP8LrvetKqvIJYpKM5scVR/OgyqiRNusnnEKp5ucuT?=
+ =?iso-8859-1?Q?nfWo6XccjC5WZ04BOVW4kAkz29YX1fT1L2ERuxcl5vN7roltWkJf1X7Kn8?=
+ =?iso-8859-1?Q?CV4Fgnbynoqxr+ftri8Frm5MSAdfADRemK359JRQiCFGObc8A+NTf0Uzz7?=
+ =?iso-8859-1?Q?MPmqPz84bCzPvKmusjTaycB4NNpWfPYI5EAuKliN2ak53IYEVHWG5Nld6z?=
+ =?iso-8859-1?Q?VQRekCpj/OSm5ZrPUFTcfAQ7B4qivrQcWeiFsRLghDfcBCtnZgcfQEis/S?=
+ =?iso-8859-1?Q?626u2Zf3KNL5gLNaX7ktvn+DGZRtHUPe6jL5M45hvCl0OCpo7NeSVHXPEA?=
+ =?iso-8859-1?Q?6ZBAVvx2Zam2KR+fB9QAMSdOO/esdsI1HEADm2XXegDwZutLupT+XH7eAF?=
+ =?iso-8859-1?Q?cHJp6ga9MbGdl/EdKEfnBDmmKZqGDxXE6KWyC/fMIzKoHbEVIYk+UK5HvC?=
+ =?iso-8859-1?Q?UlQ/IN01uUsGRrwRKI/WF1sNNuD8yQ7rGfn+8zScaD9Bk2s7RZHQ4i9t3p?=
+ =?iso-8859-1?Q?qpAYIBO8PND37cVi7DoU++zyNyBpXTbnPGQDTKOvs9qGSmsaoKuNfkhLxL?=
+ =?iso-8859-1?Q?2fZ2EtAL4/OUFkLpZWnDcY4axxIkQodJNzdsr9YJ633Vn8y7C46bK2nCZa?=
+ =?iso-8859-1?Q?fmYUnQv5ntpvs+Z44Q3AC7IaC2tEbYI0oip+WYL641vuKSlVRzeSM9v598?=
+ =?iso-8859-1?Q?g6VvJR0Iiw=3D=3D?=
+X-Exchange-RoutingPolicyChecked: IAghbGQ2qAM5f0u3Ocrqz7P/0u91mUdaFiO1RSaOhlrsQg0XsuZMikrOogTCzMdanSaFpYH+GAY9XVjo3X5Y9VC1gukusMe4xMXcEiSPO3tgXbSdpW1+RniwkGYb4xiyYLbzOiNsQO4+Dk6iqgKDbvDtCAlzLlIt8rSNogT/ELEn960wVN3C65yan3LEGYU02eLWbarmfXAMT937AwNEEw5XC1UmoXlCCGWdoy90uRRxUIk11IjtMbYu52VkoVL69GpT3zl1vwKzASELJ2Gn0wUrH3+wylKUiB8zEs4TUh5BGQNc6/IyvyMFRrgIRzr/3i9mrUrPJFZwfe5cs6cKFQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1432ff3c-6244-4c52-7399-08df50b12702
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:16:30.4837
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: r01989x8wZXElLgR/6L1LWcV6gbuwF1gCeWwz/jz3mxbFKmeQcyvyilF7VPRR1+mJHDJt61uxQqeRXRuDpjO2Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPFF6F855567
+X-OriginatorOrg: intel.com
 
-On Wed, 02 Dec 2026, Svyatoslav Ryhel wrote:
+On Wed, Dec 02, 2026 at 12:19:37AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] drm/xe: wrong exec queue in xe_vma_tlb_flush_client() causes
+>   crash and race
+> - [High] drm/xe: GFP_KERNEL allocation under fs_reclaim in
+>   xe_bo_trigger_rebind()
+> - [Medium] drm/xe: missing tile offset when indexing tlb_inval[] in
+>   async TLB flush
+> - [Medium] drm/xe: sync waits in xe_bo_move() defeat async flush and
+>   drop intr flag
+> --
 
-> ср, 2 груд. 2026 р. о 18:42 Lee Jones <lee@kernel.org> пише:
-> >
-> > On Mon, 23 Nov 2026, sashiko-bot@kernel.org wrote:
-> >
-> > > Thank you for your contribution! Sashiko AI review found 1 potential
-> > > issue to consider:
-> > > - [Medium] mfd: max8907: max8907_i2c_probe() drops
-> > >   maxim,system-power-controller check
-> > > --
-> > >
-> > > commit b8bc64d186feb8ec318721e193d4a0bf70c6eebf
-> > > Author: Svyatoslav Ryhel <clamor95@gmail.com>
-> > >
-> > > mfd: max8907: Convert to use device managed poweroff handler
-> > >
-> > > This commit replaces devm_register_sys_off_handler() with
-> > > devm_register_power_off_handler() and switches the DT check from
-> > > maxim,system-power-controller to of_device_is_system_power_controller().
-> > >
-> > > > diff --git a/drivers/mfd/max8907.c b/drivers/mfd/max8907.c
-> > > > index f1cabb666d8ed..5d17971a8e9ab 100644
-> > > > --- a/drivers/mfd/max8907.c
-> > > > +++ b/drivers/mfd/max8907.c
-> > > > @@ -189,8 +189,6 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
-> > > >     struct device *dev = &i2c->dev;
-> > > >     struct max8907 *max8907;
-> > > >     int ret;
-> > > > -   bool pm_off = of_property_read_bool(dev->of_node,
-> > > > -                                   "maxim,system-power-controller");
-> > > >
-> > > >     max8907 = devm_kzalloc_obj(dev, struct max8907);
-> > > >     if (!max8907)
-> > > > @@ -241,12 +239,10 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
-> > > >     if (ret)
-> > > >             return dev_err_probe(dev, ret, "Failed to add MFD devices\n");
-> > > >
-> > > > -   if (pm_off) {
-> > > > -           ret = devm_register_sys_off_handler(dev, SYS_OFF_MODE_POWER_OFF,
-> > > > -                                               SYS_OFF_PRIO_DEFAULT,
-> > > > -                                               max8907_power_off, max8907);
-> > > > +   if (of_device_is_system_power_controller(dev->of_node)) {
-> > > > +           ret = devm_register_power_off_handler(dev, max8907_power_off, max8907);
-> > > >             if (ret)
-> > > > -                   return dev_err_probe(dev, ret, "failed to register sys-off handler\n");
-> > > > +                   return dev_err_probe(dev, ret, "failed to register power-off handler\n");
-> > > >     }
-> > > >
-> > > >     return 0;
-> > >
-> > > [Severity: Medium]
-> > > Should max8907_i2c_probe() continue checking the legacy
-> > > maxim,system-power-controller property as a fallback alongside
-> > > of_device_is_system_power_controller()?
-> > >
-> > > of_device_is_system_power_controller() only checks the standard
-> > > system-power-controller property.  In commit "regulator: dt-bindings:
-> > > maxim,max8907: Convert to DT schema" earlier in this series,
-> > > Documentation/devicetree/bindings/regulator/maxim,max8907.yaml keeps
-> > > maxim,system-power-controller as a deprecated property rather than
-> > > removing it, and commit "mfd: max8907: Remove platform_data based probing"
-> > > notes that external DTBs may exist.  On a board booting with an existing
-> > > DTB that uses maxim,system-power-controller, max8907_i2c_probe() will now
-> > > skip registering the power-off handler, leaving the system unable to power
-> > > off via the PMIC.
-> >
-> > Do I assume that your silence means that you do not agree?
-> >
-> > I usually like submitters to at least acknowledge the warning.
-> >
+I'm going to drop this patch and this can landed independently and
+Sashiko is making question if this patch is correct. Also code path
+isn't execerised on any release HW yet, so I'll add this one to the
+backlog...
+
+Matt 
+
 > 
-> Literally in the commit message:
+> commit 84c2ac189fd19c72925ce925ba1b909c879cc4a2
+> Author: Matthew Brost <matthew.brost@intel.com>
 > 
-> "There are no in-kernel users of maxim,system-power-controller property and
-> all new users will use generic system-power-controller so check for the
-> legacy property can be removed."
-
-Interesting that Sashiko didn't pick that up.
-
--- 
-Lee Jones
+> drm/xe: Flush L2 asynchronously in xe_bo_trigger_rebind()
+> 
+> This commit replaces the synchronous idle wait and TLB invalidation in
+> xe_bo_trigger_rebind() on L2-flush-optimized hardware with asynchronous TLB
+> invalidation jobs installed into the BO's dma-resv as kernel fences.
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> > index ff5610ba4b740..920b7b6094582 100644
+> > --- a/drivers/gpu/drm/xe/xe_bo.c
+> > +++ b/drivers/gpu/drm/xe/xe_bo.c
+> > @@ -857,6 +857,19 @@ static int xe_bo_trigger_rebind(struct xe_device *xe, struct xe_bo *bo,
+> >  			 */
+> >  			if (!xe_device_is_l2_flush_optimized(xe))
+> >  				continue;
+> > +
+> > +			/*
+> > +			 * Attempt to flush L2 async, fallback to sync flush on
+> > +			 * failure. Skip the async attempt under no_wait_gpu
+> > +			 * (e.g. the shrinker's reclaim pass): job creation
+> > +			 * allocates with GFP_KERNEL, which must not run while
+> > +			 * holding the dma-resv lock under fs_reclaim. The sync
+> > +			 * fallback below honors no_wait_gpu (returns -EBUSY if
+> > +			 * the BO is not idle).
+> > +			 */
+> > +			if (!ctx->no_wait_gpu &&
+> > +			    !xe_vm_flush_vm_bo_tlb_async(vm, bo, vm_bo))
+> > +				continue;
+> >  		}
+> 
+> [Severity: High]
+> Is checking !ctx->no_wait_gpu enough to prevent GFP_KERNEL allocations in
+> xe_vm_flush_vm_bo_tlb_async() under fs_reclaim while holding the BO dma-resv
+> lock?
+> 
+> When kswapd runs xe_shrinker_scan(), ttm_bo_shrink_avoid_wait() returns false
+> (!current_is_kswapd()), so passes 2 and 3 in xe_shrinker_walk() call
+> __xe_shrinker_walk() -> xe_bo_shrink() -> xe_bo_move_notify() ->
+> xe_bo_trigger_rebind() with ctx->no_wait_gpu == false inside fs_reclaim.
+> Similarly, xe_ttm_bo_swap_notify() calls xe_ttm_bo_purge() with
+> ctx.no_wait_gpu == false during swapout.  Both paths hit the GFP_KERNEL
+> allocations and might_alloc(GFP_KERNEL) in xe_tlb_inval_job_alloc_dep(),
+> inverting the fs_reclaim -> dma_resv lock order and risking reclaim deadlock.
+> 
+> [Severity: Medium]
+> Does xe_bo_move() still block synchronously on the new flush fence right
+> after xe_bo_move_notify() returns?
+> 
+> xe_device_is_l2_flush_optimized() is only true on !IS_DGFX(xe), where BO
+> eviction moves from XE_PL_TT to XE_PL_SYSTEM.  Immediately after
+> xe_bo_move_notify(), xe_bo_move() waits uninterruptibly on
+> DMA_RESV_USAGE_BOOKKEEP before reaching xe_migrate_copy():
+> 
+> drivers/gpu/drm/xe/xe_bo.c:xe_bo_move() {
+>     ...
+> 	if (old_mem_type == XE_PL_TT &&
+> 	    new_mem->mem_type == XE_PL_SYSTEM) {
+> 		long timeout = dma_resv_wait_timeout(ttm_bo->base.resv,
+> 						     DMA_RESV_USAGE_BOOKKEEP,
+> 						     false,
+> 						     MAX_SCHEDULE_TIMEOUT);
+>     ...
+> }
+> 
+> Because DMA_RESV_USAGE_BOOKKEEP includes the DMA_RESV_USAGE_KERNEL fence
+> installed by xe_vm_flush_vm_bo_tlb_async(), the calling thread still stalls
+> under the BO dma-resv lock for all in-flight GPU work plus the extra
+> dep_scheduler and job_wq hop, and the wait is no longer interruptible when
+> ctx->interruptible is true.
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+> > index c774804ca5567..842d99a6ae1a3 100644
+> > --- a/drivers/gpu/drm/xe/xe_vm.c
+> > +++ b/drivers/gpu/drm/xe/xe_vm.c
+> [ ... ]
+> > @@ -4668,6 +4669,130 @@ int xe_vm_invalidate_vma(struct xe_vma *vma)
+> >  	return ret;
+> >  }
+> >  
+> > +/*
+> > + * xe_vma_tlb_flush_client - Queue an async TLB flush for one VMA on one client
+> > + *
+> > + * Create and push a TLB invalidation job on the tile migrate (kernel) exec
+> > + * queue covering @vma's range, depending on @dep (the BO's in-flight GPU work)
+> > + * so the flush only fires once the GPU is done with the current mapping. The
+> > + * job's completion fence is installed into @resv as a KERNEL fence so the
+> > + * subsequent migration waits on the flush. No PTEs are zapped; this only
+> > + * flushes L2 via the TLB invalidation.
+> > + */
+> > +static int xe_vma_tlb_flush_client(struct xe_vm *vm, struct xe_vma *vma,
+> > +				   struct xe_tile *tile, struct xe_gt *gt,
+> > +				   struct dma_resv *resv, struct dma_fence *dep,
+> > +				   int type)
+> > +{
+> > +	struct xe_exec_queue *q = xe_migrate_exec_queue(tile->migrate);
+> > +	struct xe_tlb_inval_job *job;
+> > +	struct dma_fence *fence;
+> > +	int err;
+> > +
+> > +	job = xe_tlb_inval_job_create(q, &gt->tlb_inval,
+> > +				      q->tlb_inval[type].dep_scheduler, vm,
+> > +				      xe_vma_start(vma), xe_vma_end(vma), type);
+> > +	if (IS_ERR(job))
+> > +		return PTR_ERR(job);
+> > +
+> > +	err = xe_tlb_inval_job_alloc_dep(job);
+> > +	if (err)
+> > +		goto out_put;
+> > +
+> > +	err = dma_resv_reserve_fences(resv, 1);
+> > +	if (err)
+> > +		goto out_put;
+> > +
+> > +	/* Cannot fail; takes its own ref on @dep and returns a referenced fence. */
+> > +	fence = xe_tlb_inval_job_push(job, dep);
+> 
+> [Severity: High]
+> Should xe_vma_tlb_flush_client() use xe_cpu_bind_queue(vm->xe->cpu_bind)
+> instead of xe_migrate_exec_queue(tile->migrate)?
+> 
+> Since commit f5708e761ed6 ("drm/xe: Add CPU bind layer"),
+> xe_tlb_inval_job_push() serializes kernel TLB invalidation jobs via
+> xe_cpu_bind_job_lock(cpu_bind, job->q):
+> 
+> drivers/gpu/drm/xe/xe_cpu_bind.c:xe_cpu_bind_job_lock() {
+> 	bool is_cpu_bind = is_cpu_bind_queue(cpu_bind, q);
+> 
+> 	if (is_cpu_bind)
+> 		mutex_lock(&cpu_bind->job_mutex);
+> 	else
+> 		xe_vm_assert_held(q->user_vm);	/* User queues VM's should be locked */
+> }
+> 
+> Because tile->migrate->q is not cpu_bind->q and has q->user_vm == NULL,
+> xe_cpu_bind_job_lock() skips cpu_bind->job_mutex and dereferences a NULL
+> q->user_vm in xe_vm_assert_held() when CONFIG_LOCKDEP is enabled, followed by
+> failing xe_assert(xe, q == cpu_bind->q) in xe_cpu_bind_job_lock_assert().
+> With lockdep and debug assertions disabled, no lock is taken at all, so
+> concurrent BO evictions race on the shared dep_scheduler entity and on
+> q->tlb_inval[idx].last_fence in xe_exec_queue_tlb_inval_last_fence_set().
+> 
+> > +	dma_resv_add_fence(resv, fence, DMA_RESV_USAGE_KERNEL);
+> > +	dma_fence_put(fence);
+> > +
+> > +out_put:
+> > +	/* Drop the creation reference (destroys the job if it was not pushed). */
+> > +	xe_tlb_inval_job_put(job);
+> > +	return err;
+> > +}
+> [ ... ]
+> > +		for_each_tile(tile, xe, id) {
+> > +			if (!(vma->tile_present & BIT(id)))
+> > +				continue;
+> > +
+> > +			err = xe_vma_tlb_flush_client(vm, vma, tile,
+> > +						      tile->primary_gt, resv, dep,
+> > +						      XE_EXEC_QUEUE_TLB_INVAL_PRIMARY_GT);
+> > +			if (err)
+> > +				goto out;
+> > +
+> > +			if (tile->media_gt) {
+> > +				err = xe_vma_tlb_flush_client(vm, vma, tile,
+> > +							      tile->media_gt, resv, dep,
+> > +							      XE_EXEC_QUEUE_TLB_INVAL_MEDIA_GT);
+> > +				if (err)
+> > +					goto out;
+> > +			}
+> > +		}
+> 
+> [Severity: Medium]
+> Does indexing q->tlb_inval[type] without a tile offset use tile 0's slots for
+> every tile?
+> 
+> Since commit 366365b7489f ("drm/xe: Make bind queues operate cross-tile"),
+> alloc_dep_schedulers() populates q->tlb_inval[] across all tiles at
+> id * (XE_EXEC_QUEUE_TLB_INVAL_MEDIA_GT + 1) + type.  Passing the unshifted
+> type (0 or 1) for tile->id > 0 selects tile 0's dep_scheduler and last_fence
+> slot, which gives fences from different tiles the same dma_fence context so
+> dma_resv_add_fence() overwrites tile 0's unsignaled flush fence in resv.
+> 
+> -- 
+> Sashiko AI review � https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=13
