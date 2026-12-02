@@ -1,79 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199153;
-	b=KzvEhb0z3iGgDmmZj2kcQ8lMOBgIWM3gJ9nTGbSsUp2pSSBGK+8NYgwjOFNz+SfhAA4h
-	 UcHLIpQZTSsLhRlNyg/VPYd1dkaXtvf0E5SEnZL0TY/rD01avkXCvGbtALCObfM4htRgf
-	 SgMu6+olkyq5uheeRGFvNES89qkXy70CjVxjexivZrFKRTvlQdrs25iaxqwTORuTP5lZN
-	 3BIDkrYocS5oyY5QEE5jErNB3fW1273KQ42uiWm1Jt+APkZ0nXo2iHqZK16yvZcZkbdhd
-	 U1ofjrgvqv0T2J+QYUATwd4OLcVCuaYmbNM3vWgJsn0yfW7D3y9peXLCtZd35uGY57g==
+	t=1796199327;
+	b=JIccvNI83JahtIVxIwuzi4EeZODOABSEbMc/uXjVQI5vT9dOVj5QjNSbuhH3hr8YBTII
+	 7Un0+Vsft43JyheLYoQJsq6rWqbfH4YRjdYREvMgZe/tscGexIrTxkiSZdlbZXWYjjBI0
+	 eLAVkkg/DWei6TW31+TqdYmqnVQzt9TqY2tYSTmqDRWi8XgblU7XvIeUXD2dKBg5Mfvgo
+	 ECGn6U8wpdHmoUP9LVkf8NsoBqPjzjqoZgH30rsCQ3Kk1G2A84IJufki9KJAXSTIhxhjr
+	 4Ly0XdWSoQvi9uq/ITg5uxtUnuQLQOWegrVhD5P+EEBmVHTEHDSw+7+xtPhwAM9mf2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199153;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=As3DIjt2hUUmeowpYvYCKEf2gS+wntq/heT232Gkf1E=;
-	b=ysFZRSJjwyV2BHitDDhxynmC607DBXfD9bt2OkI/dufYgql4GolcmYIyy+Bidg5Euzll
-	 I3vNjN0Iw/rL1yeuCvuO18Br5cipVeTA6fGwWKz9If1Z4jVTGZXBtrJeQ07BTzz8KhJm6
-	 /JWkJJnuVBY7Yn19+9QF00TJuz9iErGUKcDqFzoLq4rFQtFAG4uEiIEm6LT52NhEtD95K
-	 0A/4orIjwPf/TwHe96ZOwaAEx1MKBbPCTqwoBa0HjH7i0CZ/K3swq3aOOr4/Wr5AcszuE
-	 CmVI8pidjRYA9yPDRuUqbGSzBIT4EvMsWZJ8+5eBIM4bgl3oFDaKXcoVhw72SSJE2wQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199327;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=jaZXeo9YPfvVWWw/y2tCtP/Gxkbwv8NinUZhcm61ehU=;
+	b=AP5UeDXKDbvc09QZWuXiEhNpP0X5hWUAzQyy2sG2CWoTzGxJ29oRsdnmMmT2/Xpoxl5n
+	 4ouaHPyvmbghugYe00oJt+twpMo6XnqfTSSEzUKgWzNwsCYlzY9GvBJyWlNkQ1AOAaMqA
+	 Q1I9UMwBdPY1+l5V1VKwjhmTSSXOpYGS83y7fh28MzpPwd41NP5LYHKjeqA2IYh/68wCD
+	 fl+XEtfejnw0/F8TX1r+98JexzZ6rSPqlZ/LOjap/XSf+h38GQTTZ26OAI/QsNXn7IFl+
+	 1El3xLffw+jdTV7ifF3YKBtHOoLyrYVx3E8M6i7TSouZbyJCX3sQKcuWdGh1T1O6pdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=telaak.dev;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="MiLCR/c2";
+	arc=none smtp.remote-ip=115.124.30.97
+Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7211D606A31A
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 08:12:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7211D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-677d35fd1d2so13222244d50.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 00:12:33 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796199152; x=1796803952;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=As3DIjt2hUUmeowpYvYCKEf2gS+wntq/heT232Gkf1E=;
-        b=kNG01NUv/v8Oy+imEA7bSaOEHlUJ8ULnL+WrT6xFYElEoRj4oyRoiglx+4CIv90J1l
-         uQA/UGserAg4V7jUB2u6+W/LOvzUTgmtbY5l6hwqeo1TTmBZf1mP3I+ytVYp8giOGRFO
-         vtBF4FsaomZQGTcLSbGK0EAr3tcC3SAME5KKaDBZDtEAbOQnyBRmBf9NKdb0hXa/+4Bw
-         Kl283tOMYkVGWf0BezhGLvbYZdnfwB58wpRccKjDZIKiyRexMCAql9kybQe+JR0gUAwJ
-         MWd1pusCYcHG1RVnmkSnQL+2iODy/HgrMrH+BzwfCogC36RfThDLQjdj3xneGW47H8JX
-         XgWA==
-X-Gm-Message-State: APuU4Z9Yt06/qsCTyV13mCRrXjVxVn9sg3Mq5Nt+1P8iEwvqPkWj5xMV
-	U3vOKwR95ObSfj85xO3/Z4n7zrtt5KLcPDr26NX/b1WdydXbz6COlthuZ7ak5p/Hawg=
-X-Gm-Gg: AZFdTZdrcekqxMeaOzgVbKhBJ/UQ2wkuI+9LW049iQOZXwHEkbI2RWo0H9McYsySyHy
-	bg7Py33IyVlTso0NdSRNRQ5/8wMbuBKuEWyuvXDhMo5fRuqoleLu9XEmeFgp7sVSjRTfWy0en3l
-	hGUyGLAhHm5HFfi59Sc+LiVB4bXqiWqOtTt9bJdZ1r1+pz/U5DFujffGLQoZy83vFUDSkKRSZjZ
-	CGsFfoB45HfYpDaiISv8KdTkjcVsFOIGxGEbv17wC3VzhFA31l9RRnbs0QxCn9eQKjam+Y8nuri
-	bR1Mb4n1ciTl1zy/FNKi8JDvtyog4kLrayLzHJxPxo10yi7KrivLbkofn/r7iO6cndLpT2C9Qwr
-	djHtQQp3jUl9tx8Oa5vjMWLS2fsKdxKrsq1OQrwS8Zd5KiwbSnlfiPbFYR34q96BSlBhmjYwaPz
-	zsZHTjmp4aQMw3eDKicT2ng0463FfRPBNvuw2yABpsMwIWc1FwSnglozik+5A6/7dnIoGI+jsC6
-	OKERMEGGQx0vNm9CWXHQq5kreUvVsWAgaDO+c3DVokZSryp6TKaCj06EMnGd3/HsoG+r7SkXSEo
-	bnJOcEKAMMyfG3Dck7EamR3SJt64uZHzR4iqzODZ7j8TE/4kW3/P0ebtTYkWs28WmdCy/v9utRH
-	ewxJfjvPnWxz4tvgVxQCIBd+JWeKUduM=
-X-Received: by 2002:a53:ac90:0:b0:679:a4a5:10c1 with SMTP id 956f58d0204a3-67df44234a8mr13446570d50.22.1796199152532;
-        Wed, 02 Dec 2026 00:12:32 -0800 (PST)
-Received: from localhost.localdomain ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df330d552sm17711429d50.5.2026.12.02.00.12.31
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 00:12:31 -0800 (PST)
-From: Joseph Telaak <joseph@telaak.dev>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net-next v2 3/3] net: stmmac: Add Siflower SF19A2890 glue
-Date: Wed,  2 Dec 2026 03:12:30 -0500
-Message-ID: <20261202081230.6455-1-joseph@telaak.dev>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <sashiko-outbox-245015@kernel.org>
-References: <sashiko-outbox-245015@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4070606A696
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 08:15:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4070606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MiLCR/c2
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796199323; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=jaZXeo9YPfvVWWw/y2tCtP/Gxkbwv8NinUZhcm61ehU=;
+	b=MiLCR/c23kfsgVAEe9/arNmTl3hHSGotcnrXBZgzTn1iBZGS7XR2jiYvxrlalK1Z9DUbfkgbbZ/sCinZ3LX/rFM1tbgyzzyEZaohtv6geH5s93FXoP/gijFhBJaXJflJZFAC49UIMit4wEnZ8nl7LP5hy3kRH3MlktXY8pHRK58=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=33;SR=0;TI=SMTPD_---0XG8NjDw_1796199319;
+Received: from 30.246.164.13(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XG8NjDw_1796199319 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 16:15:21 +0800
+Message-ID: <5e58068b-3af7-4eee-858f-e8b1e0a82ee9@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 16:15:19 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -83,26 +53,80 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 02/10] riscv: Add KUnit test for stack trace start
+ frames
+To: sashiko-reviews@lists.linux.dev, palmer@dabbelt.com, pjw@kernel.org,
+ aou@eecs.berkeley.edu
+Cc: alex@ghiti.fr, oleg@redhat.com, rostedt@goodmis.org, mhiramat@kernel.org,
+ mark.rutland@arm.com, peterz@infradead.org, mingo@redhat.com,
+ acme@kernel.org, namhyung@kernel.org, alexander.shishkin@linux.intel.com,
+ jolsa@kernel.org, irogers@google.com, adrian.hunter@intel.com,
+ james.clark@linaro.org, jpoimboe@kernel.org, jikos@kernel.org,
+ mbenes@suse.cz, pmladek@suse.com, joe.lawrence@redhat.com, shuah@kernel.org,
+ mpdesouza@suse.com, martin@kaiser.cx, kmehltretter@gmail.com,
+ oliver.yang@linux.alibaba.com, zhuo.song@linux.alibaba.com,
+ jkchen@linux.alibaba.com, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, live-patching@vger.kernel.org
+References: <20260914092648.51254-1-xueshuai@linux.alibaba.com>
+ <20261110013750.36800-1-xueshuai@linux.alibaba.com>
+ <20261110013750.36800-3-xueshuai@linux.alibaba.com>
+ <sashiko-outbox-205995@kernel.org>
+From: Shuai Xue <xueshuai@linux.alibaba.com>
+In-Reply-To: <sashiko-outbox-205995@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> Is MACH_SIFLOWER_MIPS defined in the tree?  Because that Kconfig symbol
-> does not exist, it evaluates to n and prevents DWMAC_SF19A2890 from being
-> enabled unless COMPILE_TEST is set.
 
-It comes with the MIPS series [1]; until that lands, the glue builds
-only with COMPILE_TEST, as the cover letter says.
 
-> Does sf19a2890_gmac_set_delays() fail probe when CONFIG_NVMEM is disabled?
+On 11/10/26 9:50 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] riscv: vmlinux link failure when CONFIG_KUNIT=m with
+>    RISCV_STACKTRACE_KUNIT_TEST
+> --
+> 
+> commit 88e1ac2e959d970cabee9d276d02925cc3d44f40
+> Author: Karl Mehltretter <kmehltretter@gmail.com>
+> 
+> riscv: Add KUnit test for stack trace start frames
+> 
+> This commit adds a KUnit test suite to verify the starting frame and skip
+> counts of stack_trace_save() and ftrace_return_address() on RISC-V.
+> 
+> Link: https://lore.kernel.org/r/20261010132712.46931-2-kmehltretter@gmail.com
+> 
+>> diff --git a/arch/riscv/kernel/tests/Kconfig.debug b/arch/riscv/kernel/tests/Kconfig.debug
+>> index 40f8dafffa0ab..eb79df5b2c5a4 100644
+>> --- a/arch/riscv/kernel/tests/Kconfig.debug
+>> +++ b/arch/riscv/kernel/tests/Kconfig.debug
+>> @@ -42,6 +42,18 @@ config RISCV_KPROBES_KUNIT
+>>   
+>>            If unsure, say N.
+>>   
+>> +config RISCV_STACKTRACE_KUNIT_TEST
+>> +	bool "KUnit tests for RISC-V stack trace start frames"
+>> +	depends on KUNIT && STACKTRACE && FRAME_POINTER && KALLSYMS
+> 
+> [Severity: Medium]
+> Does declaring RISCV_STACKTRACE_KUNIT_TEST as bool while depending on
+> tristate KUNIT break the vmlinux link when CONFIG_KUNIT=m and
+> CONFIG_RISCV_STACKTRACE_KUNIT_TEST=y (such as under allmodconfig)?
+> 
+> In that configuration, stacktrace_test.o is built into vmlinux while the
+> KUnit core symbols it calls (__kunit_do_failed_assertion, kunit_log_append,
+> etc.) live in kunit.ko, similar to the issue fixed for RISCV_KPROBES_KUNIT
+> in 5fada1605733 ("riscv: tests: Make RISCV_KPROBES_KUNIT tristate").
+> 
+> Should this depend on KUNIT=y instead (since building stacktrace_test as a
+> module would also cause sprint_symbol_no_offset() in
+> riscv_stacktrace_check_skip() and riscv_return_address_check() to append
+> " [stacktrace_test]" to the symbol names)?
+> 
 
-It does. v3 will treat -EOPNOTSUPP like a missing cell and keep the
-bootloader's delays.
 
-> Should plat_dat->has_internal_tx_delay and plat_dat->has_internal_rx_delay
-> also be set when falling back to the bootloader's delay settings on an
-> uncalibrated unit?
+Yes. Will fix in next version.
 
-Yes. The TX delay line has no bypass, so v3 will always set
-has_internal_tx_delay, and will set has_internal_rx_delay from
-RX_DELAY_EN as the bootloader left it.
+Thanks.
+Shuai
 
-[1] https://patch.msgid.link/20261126-sf19a2890-mips-v3-1-1f808d38ab37@telaak.dev
