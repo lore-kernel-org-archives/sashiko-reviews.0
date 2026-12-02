@@ -1,44 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181179;
-	b=dcOob4T8xQXuOeJHYJ+KXks5YyxJ9babjAtQopX98ooTty8NW+ocsBSX0fFiuyLMRnvL
-	 kPeh5vcoLoK9erbWQ0LSMM5UaSzsfD626oguUj+FSk1YXb1h8Ul5QgVsaxVqbHL3lY1UU
-	 37B0vf9VFFPQyJRJcujvB3Fsk0nN3HqO0FUREtP6RTEDDz5RynbL0Is9XKYqxI8mCgLcB
-	 DpfS3XjDUw/q/VoAYiJQnnnJ078JUUb0LRpDahVikeSBTQTE0dQERmp35R9uZ6eA1I4Kq
-	 nJMTT0wh+ZPpu8HSI2gn71WBfdra8NGbHUEhZaVUBXyQ40glXegam/WFbEdAbMGGO8Q==
+	t=1796181298;
+	b=PT3d0J5tRvXTpwPaYJBAnWc84WBwl84NTjss6w10XJKlAzrv0t3G85gFAMfhfqWUKpzS
+	 DKjZK+sikRNH3CSAw4c4TcIpHAJJeDsZExq01W7G5eYKkl8qJ9Z8fizNGDtJY5x4LGcLT
+	 R9Fl+EnKJjIfVFlk7ny6jjPEAlF3AZD4RtYlEemxX+kisL8zdfYrFDVZlNwUQXUBQLe9+
+	 +WKplbYjXv1FncxdjCDYdI5oXC4zi8rnOr5/YPasUvGMublAZmSKn8r55z7C9KyrTGUc6
+	 R8oye3cGpIG3LFB3md8L4Lg/VsHbROSWFbpjG/TtZUL3JEqjAShCJmSKMLjVDm41V6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181298;
 	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=n4vQK13raKJVk6zbobEJEutgtNHj9IQKC8m7r7c8gd4=;
-	b=OoQ2CfxBB1uPbK3S0Cixf4pMFuu4KXubcYdOZhfrFAfdv711DcNAU39c10PRzoeSvndY
-	 9o3ub2SJbEUEVQrQQbqTugZ6RrgM4dkziTB2Q1JBPTGztGLJyWC28ssPB8Jc/wwFlj++K
-	 KqXIwGtBoeczTb64nm7tCIcub/UV4N3RCV8/sjWBWdmGpXDYATRqghVJw6PyT/UYf0mKS
-	 nAWWZw/tlyzCf50Tjq8m1xPeirogWEx/zvcPZZoSMIJPytHkERS8GJvhMeUSYwIl/VaFv
-	 kIPavv3r+UEHTCrOlvTVs/Sewj4rGrVlw/mnluu8CPdkamgmqi8O9gui3BcmJWOD4Hw==
+	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=zhPksHL8dUZ1MQaluq+vrWtQ/viEZdJBbyt/AU6Xsj8=;
+	b=zlf4P4gJO+eZzK645BR0RTQONV6ufGwQ92GpvuaoLnxfgjKwLAFHjxiqQ52Rz0xCxyTu
+	 uSkNrjJbyjXKyTLkGkaRt3q50D2wgq8fKH1xQyKIE3qSEJMu5tw1zCAQfhTCPJkcjrl6k
+	 8Qt38KeHRZS7ppUqOtOyVf7UbNZjvAFixouVZQ1un/DfDgJBmu1ThQHEiq4jvmJg2gnSk
+	 07hASeHUBi7gQnJcJLy0cllOUISfEAP14uISjt4qtmFiZMaH1XqhJIf2nO9JeOgmasW2j
+	 8pJY7pWZmiMwBF+uP4cY671bFuecNtcVzoOPrta+ukUU23vsFg7z/6hM5ktAlMjYm5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rock-chips.com;
 	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=inKEPaIr;
-	arc=none smtp.remote-ip=160.236.52.242
-Received: from mail-m16023652242.xmail.ntesmail.com (mail-m16023652242.xmail.ntesmail.com [160.236.52.242])
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=GlOG6mYk;
+	arc=none smtp.remote-ip=160.236.53.72
+Received: from mail-m1602365372.xmail.ntesmail.com (mail-m1602365372.xmail.ntesmail.com [160.236.53.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D7F9606A31A
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 03:12:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D7F9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EEE1606A322
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 03:14:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EEE1606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=inKEPaIr
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=GlOG6mYk
 Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56c2cdda8
-	for <sashiko-reviews@lists.linux.dev>; Wed, 2 Dec 2026 11:12:47 +0800 (GMT+08:00)
-Message-ID: <e582688b-8e05-4b77-adbd-4da2cb8f3695@rock-chips.com>
-Date: Wed, 2 Dec 2026 11:12:47 +0800
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56c2ce0a6;
+	Wed, 2 Dec 2026 11:14:46 +0800 (GMT+08:00)
+Message-ID: <65a8a4e2-060e-47df-91a0-215ca9b82815@rock-chips.com>
+Date: Wed, 2 Dec 2026 11:14:46 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -53,6 +53,7 @@ Subject: Re: [PATCH v8 01/20] drm/bridge: Select VIDEOMODE_HELPERS for
  DRM_OF_DISPLAY_MODE_BRIDGE
 From: Damon Ding <damon.ding@rock-chips.com>
 To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org
 References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
  <20261130115152.1797928-2-damon.ding@rock-chips.com>
  <sashiko-outbox-241003@kernel.org>
@@ -61,15 +62,15 @@ Content-Language: en-US
 In-Reply-To: <eb64c425-0708-4d12-89f0-b59a1978deca@rock-chips.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa234bd8c9003a8kunm1708c2bab54df3
+X-HM-Tid: 0aa234bf5d3d03a8kunm47f4f117b55281
 X-HM-MType: 1
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHh4eVktOH0JDHR5PHU5MT1YVFA
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHkpNVh1MT09OGh1IGkNCGVYVFA
 	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSU
 	9PT0hVSktLVUpCS0tZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=inKEPaIrySySg1FDHl3/f6fezQPFAI8pov7Yg3ln57z73KV3Y8YDpH2sWibtIlaO/q2/zd4LUdyy8rk5Dq8ys59Q2a16dz1JYSsCe6g/H1rfL6/3Cd3FsUktUl1Rgmu7aGJc1TK92b7BWOKPr9QjLyl+rA58bhmCof8hNk1ZNLk=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=n4vQK13raKJVk6zbobEJEutgtNHj9IQKC8m7r7c8gd4=;
+	b=GlOG6mYkhpc2z7MmIcG19YWG/jORaZA+dJpf9wArgITlAXqHi9yjxxhgaSlYsf23UZcjSLRSWjFlyEuXh3gDmvmUe1PjfdW3eTYoy/CvmwzsS3U3EYI0hJmwTOFhw1JSLoDZyrdDpvnyJH1Oixc9UpZg126udg4M3KvyyTRgzRY=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=zhPksHL8dUZ1MQaluq+vrWtQ/viEZdJBbyt/AU6Xsj8=;
 	h=date:mime-version:subject:message-id:from;
 
 On 12/2/2026 11:01 AM, Damon Ding wrote:
@@ -115,3 +116,10 @@ A typo: it should be 20f3aa93e75c instead of ba2db93cf3d5. ;-)
 
 I mean this patch is a prerequisite of this series, so the issue only
 exists within the series itself.
+
+> Best regards,
+> Damon
+> 
+> 
+> 
+
