@@ -1,130 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=198.175.65.20
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796250333;
-	b=0qq8NcCqBDQplu+lH83YN6xD5Gnine3otEI5Z++a7txM/aqsm0VGL3QkXthICshymRnF
-	 Rp2pQVE7fqP4Adus3LqsnpmmgsfpVwGTpwlzpoAcxlNUy704FWoOjYHNkn5pC+aQ9hWBL
-	 AxdCnfXqJG8MEUdT4xuR/p2r3LLypAeqJ8l3aiz6CTPVPZdaVxRkPihWNPj9xjjiGVrXo
-	 or8G/TVU7dyOrzY1Y62Y5VlrBZZQZYFuLvxEY/fQbMSeDkSIooBvj8WfWO09DuDFV3CJX
-	 QWzY5K/RHhvuikLZzV7rrP0INK9RCrcOh3iKMoMgjFvFsovT6eHYghn5thNAC0XzxWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796250333;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=tTDVBPu0HUFI7Ltcm4KutkrfUhpT2eJivV1KIjVSea0=;
-	b=2HC+dS7DvdfuYp6o+7okKStueiifg8c+DWsneEEnSngaZfhMLdMKUu1eMMCiPh7Sq56M
-	 trGfMNEkorzjoZZpkBxeoHTGiBOjMZyppA9t9NZdDmIMqMNxwJBAgxY7GH+UxRcnursV8
-	 Ph+VkTkjx9BLKgYifSiL47uDbIu5hN9M4tKVjoQ3gbH5rAmPGqcv/FdSekWwobRYtrvH1
-	 IxSksTMCIV3z4BHxDDDDtplyohm/8rfuKZipx5O7nAgD9jnZKk6Yn4/S8dyG6PM89jA/q
-	 kL2GDrwxnTe+cio9P3ydEYnIino5P4AW3+QX16XL3OVvpdiOTHx71m187H0wDL98QwA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HVL6SCq5;
-	arc=fail smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796250456;
+	b=ZhyKC94patRQjHBmaWcSTHGo5oxJsdm69hxxzdO7hAsZvAQ32fMUcCzHnJ/hp2BB9gz0
+	 SNNa8R2WR0w35IOd23cAPE0AjgSQ1VX8OFnqdBrqoy5s7DHMiRxU461fboeh+00NVVfzz
+	 RYRp1nPp5c/IB74O7BkUU9ZPvsMvB1sI5LahxDyqHS2OSIQ3L/VujD19JRZ7/u+LVVCto
+	 UuwLrrJT+GDGjY4XwlzSO4UZowFvEGLxqNa+3pjNVlPBisdSX9Uwbp4BjSskRUaLD2WeY
+	 9xxLjaB/UqSQJ/ye7W+Sbo4L4+A+NbJ5hKxzpKDwR1Gr7Zzzi6KwoYKQK2+/GlLlqDg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796250456;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mU9ThZkuzOUsPISAZi7fBm1thRHtHCagSQVI4nV75Wg=;
+	b=sur5lnzWMmaBtZanF+Loen6c02G33I1VA+HMC+8tOUdrveh7wZ4cxIfFFfHxufoSlyer
+	 62l5dbGljBtsYkB+ganL+b0jbUwz+2PSPn1EUi/rn+To3iuMlEjeRgV5i7OsBQZbWBIr2
+	 zlaBApBKcuPrU1VhW/+LGLEI22sV0NHPl9RS6TjlDuZPj31pjuPpmbeamKNtAMUnzV0c+
+	 7qF4FhNJRSRR+9/09fcNzLdRJbMM0zF/6HIsJ7A/lXTa3skzi/J/0P5rWcSrHZGJ6pyz+
+	 8IjmgkBx91Svtev5hW9QWJWywCEjg+IYBxGDuagx05wX8ll7LFFxkDmXVE9JOFaZs/w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqLEoFK7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7AD606A322
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 22:25:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B7AD606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFEF6606A322;
+	Wed,  2 Dec 2026 22:27:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HVL6SCq5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796250333; x=1827786333;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=tTDVBPu0HUFI7Ltcm4KutkrfUhpT2eJivV1KIjVSea0=;
-  b=HVL6SCq5My8AAyqkEXgXRy/XHoNuk73Jk/8QttVifY1tgNHcKxvsZ3kg
-   Yz647mDHxStCn9fCdL0MUTptFvDYKOo+FIzu3UK9Yp8dCcbXzpUCph5g9
-   DkIEV7Gz2NGLiBiT+FSAfRVU5KYiBuoxEn8IWVL9C0/SMHw5g59nmJqqm
-   /YjRuXzkUu/cfzIwc3hQLHkQUvCF+Bn3+pKyPO1IFT9oYOJxuPD3WWkfC
-   M1fUlVuNdoGdmxLbzDkpVlrWFNhwdPgzbEOTa1P5NQsTtOZBC/fgR0TYB
-   NK5MMov61LNQKGdO0K43U7Oax3Hr30cpa1UHDCJZgxoGPvpLs2JKyrpgU
-   A==;
-X-CSE-ConnectionGUID: 4pxKwfUCSZKMHzsCnp9Ysw==
-X-CSE-MsgGUID: 5BVbZr+CSlyswWdmkdjaxw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5236021"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5236021"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 14:25:32 -0800
-X-CSE-ConnectionGUID: S3xZ4ZQwTsiOLS9p/anokw==
-X-CSE-MsgGUID: 975vzCcqR3GT/OMgebRW9A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="14160861"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by fmviesa001.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 14:25:32 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 14:25:31 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 14:25:31 -0800
-Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.43) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 14:25:30 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bNqoaTSRT2bejJv+vBRztA1P1muIA0dsVR/VHk6YVbagcYI+9zZICi5bVwOp5qfHQbed0xcqdZBC0umwBosB2mXP3LbOXE4T1aLI6Vb2HE9tFW6ASs4i1uLxpFlWxlEOCC0HYbWnzeNLaP4ucv/2jcMjR30Dpll1WAcFF9TS4BvkMCpSwuRE1wsVUMWtHNzx1YyMTFmpcuAzxQf1XxXVVduXTtr6RPR5zaigrSNJ1GOU890jBAZF+2wLOQdHRwuoEQQNg9qsQ0ndWwZ6Jg/lLAy5BMa0gJ4DBZyzad1UEAdjsoW56wjvNCud1B85Dbvz4PoPDHCd3+T4Ud5J98+lBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=V49s5nYdoABDA98yoSfB0fWM6WauAPNVmf5+DeiCMLU=;
- b=QWk6jWGkZfWwOe1xrqQPlCadtGsYGT9nCYUKrXYRezrw+VZ/W+Fo0VdXYgJ68KzctEWLpRz29SfugoZ/cdqQ+07cWNOPNi0VysBLx9iV8ud3M5phW8xq8zZKTgrQaPziHQzpy3isZZH2xdoHnPMvV02F6e7hNObBJVl3RXILz7RrurzKuNOYHzgml4HC2m2o/UEFikDsvYu6fRUzNelWCL5emqPqDzt45+fBE8h//7BcQ4FwzWmuxKMBsd68RQFTG2X9VlSLkznSpLFQ5yt/EgmV/aZpNGf74hdY7tML1o3kTUI5Vn1VSK3zn9t4VMI0DX2MU89hDnonqBT6zQ+pdA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by SJ2PR11MB7473.namprd11.prod.outlook.com (2603:10b6:a03:4d2::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 22:25:21 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 22:25:21 +0000
-Date: Wed, 2 Dec 2026 14:25:19 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v4 26/33] drm/xe: Use IOVA-based DMA mapping for eligible
- tt BOs
-Message-ID: <axCaz0sApCnC1hXf@gsse-cloud1.jf.intel.com>
-References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-27-matthew.brost@intel.com>
- <sashiko-outbox-244563@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-244563@kernel.org>
-X-ClientProxiedBy: MW4PR04CA0042.namprd04.prod.outlook.com
- (2603:10b6:303:6a::17) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqLEoFK7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC0D91F000C1;
+	Wed,  2 Dec 2026 22:27:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796250456;
+	bh=mU9ThZkuzOUsPISAZi7fBm1thRHtHCagSQVI4nV75Wg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ZqLEoFK7UDRQxp/wfVZlrWUYXEamwqT1pgCZQH94jtsRhXOF2nchxFI/dbLAoVmUl
+	 lxWDuTetKk7RmcPxhvJebI7kUcmG54sQDkVNnn06GNNjUwo1Y0S5mFyWU7XQ0ehipT
+	 zkGuxuizsFkvgVmIIQQ5dZz7dbeGstcNxhZ+UmDBCUGystj1GUTbrZ2m7qaXIK2v7l
+	 qewAkm83W0MjzuT6HwefixkSuhB304Gbu/4J++FjLOlk//b3gUudbr1pDvGqhHUU36
+	 K7Nkun+pwYyiSDWxfP+Ffn/nRiYhc1UxbWM4mfz0KdBiX2n36PmvtXyD9kM5G8lI3Q
+	 ZRiUReL4slmZQ==
+Message-ID: <9854d654-b076-4627-81f0-1c594f140a4c@kernel.org>
+Date: Wed, 2 Dec 2026 23:27:22 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -134,300 +51,111 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|SJ2PR11MB7473:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5bd2019e-2df2-46cd-e0df-08df50c32717
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|261102130727099003|10067099003|56012099006|261022105027099003|261026140227099003|261026121527099003|261022113327099003|261022075727099003|261021121427099003|261102123227099003|261028144727099003|261009223027099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: 97pylCeKFZCM94IoTofDtyMQfkKYnn7b5H67IPgWEqHXCx/ahEjUW5PUEIQ+L5Olmdo+SBjWLmo+bnsNm+cE/aF4fXXBq7mY3C2rF0F5s0GOW36Y6xsFNW1Uz2sd001AfDZKG/rUp6ENXIZs+vKoIZwyl1UceWMIyLNAcK7t4YI5zNl+13gGM5oKvpEZXPozy61yG6Uji9xwVh1Y2hrZW8+kbp2wAMJw52nPDnfcY0aK/ZnywsgYPCbN2NwCqRfVegFiFpObIghtlKt1zG/4ltjQFQQgisxFFZx2jcFDlvNWaNhnQWZfQkI8HeI4eusBT1cr0YddVx9Jwli0s2uUDS6HmU/oiMZ5mJ3TEB4lISA2pCBeKE1WO0nVUyKO1YyeGh1PMrMO86XAa7rihe7Qc+2sRHa9/t9U3AIM+toNLIIeKn7VqZXPUvR6KLXSuI9RqTq5D8g3R1Z1LJ0Fzp6Xwp4/8K7D0mLR/6yxW5JJ7v/MtdKJ3GkoM9UyZTeJAylH65FMy51nBEnFqwVUgp6Tmcrz1E27TYMvYrL7vWgEfUss1FbyGeJPORhiylITfpPcVq2AvkUOycHFOyARIXUc9IZuMSxl3TsUMvMJBfTLcRw=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(261102130727099003)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261022113327099003)(261022075727099003)(261021121427099003)(261102123227099003)(261028144727099003)(261009223027099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?C800MBbE/c8HhsGDV73ljheWtfMatIjXethYABqIxFt6JmGtd+NsycVgyV?=
- =?iso-8859-1?Q?1a5prOa8+hnuVQbVasUrXNn2u+Gq6WVhgqYeAhs48O4uWxlZ0UFb1ITxf5?=
- =?iso-8859-1?Q?v3otAOimS0CYei2FdhZ7u/kK0C7nUzuW3s0LZ0IB1qgBVcYmYWqawCNYNr?=
- =?iso-8859-1?Q?ss3V8WBYQiDGCFn6FQjEoPksn4bz5lpuwDANjxlL31sN8U+9GUrCN3JwfP?=
- =?iso-8859-1?Q?7iWKMD8S4agiT4LG41c/cFHPuNH4Etk9RZP0PMW5Je6TG1H7MwRO7FIV9p?=
- =?iso-8859-1?Q?eM0F46BIhl2z0mM6+6rps8yaaqZIN0senudx4Ve2RFY+cyjhpleXiOCAqS?=
- =?iso-8859-1?Q?sp7NmQGO9WAg40Wr0YzqaMSiU/M0Iz+uPXkAEbRaJNbBUysqR58rTugumm?=
- =?iso-8859-1?Q?JpkHK2YkHx7tZEg5O+8GflEJDrLZC7RO2XfygtUUvtMiznJ9Zow+knixY9?=
- =?iso-8859-1?Q?fShMreBkwn6cuwJotyMw68lb57UMAKNyhVlMd7OOvByxJN7idiU3sP8bep?=
- =?iso-8859-1?Q?UE3GHeI9ZH5QENA+z++XJGL/wmQYHXnldGtusz3nf+Co2htOyvUm8j+FYh?=
- =?iso-8859-1?Q?iFnfrZOK6ipKx1wpRyxyrPFcOlDmyOjq7GH06OtDwzRlUBeO3OZMUpBMm6?=
- =?iso-8859-1?Q?ZgvbOZ4F1OeaZ+mR673Ig682VRetRa2bW03xxMJ11yADbRMbgKvrFsvl5r?=
- =?iso-8859-1?Q?vH+T3pM3rpI+gQrQZZYN4nsIBhX+TVcA2Rkl3CR7/cqRHnD1HGvM6MAi3T?=
- =?iso-8859-1?Q?KXQVSF4hIOm5fPgkFXMqgTcvVoV0d4cCUhZhkOSMER96eFdXzFOT4i7CIJ?=
- =?iso-8859-1?Q?5ps61QcjBpKSu/wdWX4Km17zzkjkeqylz6rcSjzT1EUzYLEFMVlfzEsEjn?=
- =?iso-8859-1?Q?Z1sfy01OfdvvdW7McO9kAAmE76sdmejdw+83/sLCKNVEDJAID/DXrLAb4+?=
- =?iso-8859-1?Q?YUiySiRQv6yivwn6Afd21y1KcHU/Nguru6Hm5XswdM28fK6g4QNsmUp0rO?=
- =?iso-8859-1?Q?itAm2dXQhxM/BCR0Moc5y7StrGiF2nMRyFp+g22pDSK2ILoRVrDTkILR/V?=
- =?iso-8859-1?Q?/6ZZ4lqBV5ni+oHQOq7PduvgSmvVhfZ/ROqde1seKiCdxwEw+HsR4rqHqp?=
- =?iso-8859-1?Q?KTxeOrIqEhRuCgOzkfI+dwp7qBd/xy+L/KLteyfgyUOSFx2hJ9rRqU2kqj?=
- =?iso-8859-1?Q?LhFW5siFAPJSI23f/KSpBugm/vCl1WXl6RjcoqXLbS9gOIN78zW/y5j3OU?=
- =?iso-8859-1?Q?YrgcWturbqUvC/1Le1Yni+F9WAG7F8684g7nRCnKrw7c5HvdpKN1gJVFN8?=
- =?iso-8859-1?Q?sFnNvE5849XNjshjcxq4FQIjE0dYhvZkNwBnDMT5YIG+QkAlQw0a2sVCfQ?=
- =?iso-8859-1?Q?gSKVUOmEEes6/5cUSX7DwCKLsCHfyYMS1ZnrEzwMcjZJOkWSdwS6cdXuJB?=
- =?iso-8859-1?Q?3C92XPsWU6iXWsI1G4m+4osGUOpJqnt1/uNSFAONElPoknzhXQaFMM/Hsx?=
- =?iso-8859-1?Q?DlRpL0mF7hRO3NMcPxysrLPjjHb5nQFP5Gt9Zw3pdQqM1gGObiKCljWoR6?=
- =?iso-8859-1?Q?Dt7fVb4vcecET3BFm2ZLsTr9UzIKSjtip0i424vZ+220iwPgmRlUoMggd9?=
- =?iso-8859-1?Q?MWhhKsqWgdDYnwQM7a55oWDFaNs4hHpCbafFX6tK+iH05Co29ZxgjBxGGq?=
- =?iso-8859-1?Q?fx4Rq0Y7CGWEbCDxHLG9Hrk8xT4uBNiymobKjQzDSabZgkdi6rexzqabuH?=
- =?iso-8859-1?Q?rMmAnB2tWXNZRdvjJ+4q9K8BXoh+oKQkUh3fIQWW/b+/UghAz5MNtDWsg2?=
- =?iso-8859-1?Q?fie+FSrx5IYPG75UFDtBxhAVSOCzhmA=3D?=
-X-Exchange-RoutingPolicyChecked: jSnZ6JHoFSPlxUv2igoiqEIFwohIpbVosBlFtlFuBOC4V+spPSP3xnp23eRtv5FLj/nGlZP87bH+gBqBnNMqCgl7uxevyrmlHIro/FUgFdE+f6NJoFHflEq99FEbqbxgg85NqFpBc2ttg5/3kpqD/6bYnS6zZN9UZVRUDoA2YCWyIBkEKaZC+/lAJu8gkaX/kvJ26Q52sAQ2g6Q/vEyk5AKU3W+s5V8bl0/LuCBTIjabLATD8rVZed73mYuu6uFG9znCh4r8h1pDEjKGDi2qb75utPCPe7WYFuye0TaI3JWEPRllZ9E/hftwdYzrnx4U0PnDO34rs7QQxg37kB85ag==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5bd2019e-2df2-46cd-e0df-08df50c32717
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 22:25:21.5820
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lCT5qgmAx4IvsnwAt9rzwrMBMNtuYeed+mfbzYW2RacGLPluwrTspsbI5gC97NXGg83xtAP2vzQ3/eGC0gr5UQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR11MB7473
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct map
+ 1G page support
+To: Dave Hansen <dave.hansen@intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: sashiko-reviews@lists.linux.dev, Russell King <linux@armlinux.org.uk>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org, kvm@vger.kernel.org,
+ Sohil Mehta <sohil.mehta@intel.com>
+References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+ <20261201-dummy_ptxp3-v4-12-9dec1da6a49a@arm.com>
+ <sashiko-outbox-243896@kernel.org>
+ <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
+ <aw9DMRzXjaJmTGQQ@e129823.arm.com>
+ <36d2dc8f-0bba-40e3-9d69-d0d3feb9e77e@intel.com>
+ <axB5fhoV2W9lZmZy@e129823.arm.com>
+ <23c24c39-0fc9-4d56-a762-29fe3421552f@intel.com>
+ <axCX__5GSm1nGo5t@e129823.arm.com>
+ <737e6641-12fa-41b8-a87a-e64032483ced@intel.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <737e6641-12fa-41b8-a87a-e64032483ced@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 01:03:36AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [High] drm/xe: missing unplug check in xe_tt_iova_reserve() strands
->   IOVA mappings
-> - [High] drm/xe: unlocked xe_tt_unmap_iova() call in
->   xe_bo_dma_unmap_pinned()
-> - [High] drm/xe: NULL iommu_group deref on unplug for scanout BOs using
->   IOVA mapping
-> - [Low] drm/xe: stale IOVA lifecycle and GGTT sg description in commit
->   message
+On 12/2/26 23:19, Dave Hansen wrote:
+> On 12/2/26 14:13, Yeoreum Yun wrote:
+>> Well, The problem is as we use direct_gbpages_enabled(), the
+>> nogbpages options can affect this situation where sashiko complains.
+> 
+> Sashiko is a tool. It spews irrelevant noise. Just like checkpatch.pl.
+> 
+> We humans need to be on the lookout for that noise, and filter it out.
+> 
+> Given that, I'll ask my question again: Does anyone *need* a fix for
+> this? Can't it just be ignored for the purposes of this set?
 
-Aside from commit message, one these valid but not specific to the IOVA
-changes rather existing hotplug issues with dma-mappings.
+I thought the original patch we had in was to make the compiler happy. Levi, do
+I remember correctly?
 
-My plan 3 standlone fixes in the next rev prior to this patch.
+-- 
+Cheers,
 
-Also ofc I'll fix the commit message.
-
-Matt
-
-> --
-> 
-> commit 15b77bea89609de9937bc608810c99df9047f5f4
-> Author: Matthew Brost <matthew.brost@intel.com>
-> 
-> drm/xe: Use IOVA-based DMA mapping for eligible tt BOs
-> 
-> This commit adds support for mapping eligible ttm_tt pages into a single
-> contiguous IOVA range using the IOVA-based DMA API instead of a
-> scatter-gather list.
-> 
-> >     Whether the IOVA API can be used depends on the IOMMU mode, so the
-> >     decision is made once per tt at xe_ttm_tt_create() time and recorded in
-> >     struct xe_ttm_tt::use_iova. To keep the scope limited, only device BOs
-> >     that are not GGTT-mapped are eligible: dma-buf imports manage their own
-> >     mapping and GGTT bindings are programmed directly from the sg list.
-> >     dma_iova_try_alloc() may still fail, in which case the tt transparently
-> >     falls back to the sg list, which remains the default.
-> >     
-> >     The IOVA reservation is allocated at tt creation and freed at tt
-> >     destroy. xe_tt_map_iova() links the tt pages (coalescing physically
-> >     contiguous runs) and syncs the IOTLB; xe_tt_unmap_iova() unlinks them
-> >     but keeps the reservation so the tt can be remapped without
-> >     re-allocating IOVA space. xe_tt_map()/xe_tt_unmap() dispatch between the
-> >     IOVA and sg backends, and xe_bo_dma_unmap_pinned() learns about the IOVA
-> >     case.
-> 
-> [Severity: Low]
-> Does the commit message still describe the pre-v4 IOVA reservation
-> lifecycle?
-> 
-> In the v4 code, eligibility is recorded in xe_ttm_tt::iova_eligible (and
-> excludes XE_BO_FLAG_PINNED), xe_tt_iova_reserve() allocates the
-> reservation at map time and sets use_iova, and xe_tt_unmap_iova() frees
-> both the mapping and the reservation.  Also, both here and in the
-> xe_ttm_tt_create() comment, it says GGTT bindings are programmed directly
-> from the sg list, whereas this patch converts xe_ggtt_map_bo() to use
-> xe_res_first_tt().
-> 
-> > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> > index a3f5d204cd9de..f1cacef7064d2 100644
-> > --- a/drivers/gpu/drm/xe/xe_bo.c
-> > +++ b/drivers/gpu/drm/xe/xe_bo.c
-> 
-> [ ... ]
-> 
-> > @@ -533,28 +616,197 @@ static void xe_tt_unmap_sg(struct xe_device *xe, struct ttm_tt *tt)
-> >  	}
-> >  }
-> >  
-> > -struct sg_table *xe_bo_sg(struct xe_bo *bo)
-> > +/*
-> > + * xe_tt_iova_reserve - Reserve the IOVA range backing a tt's DMA mapping.
-> > + *
-> > + * The reservation is taken when the tt is DMA mapped rather than when it is
-> > + * created, so that it is always released by xe_tt_unmap_iova() while the
-> > + * device's IOMMU domain is still alive. A tt whose reservation outlived
-> > + * pci device removal would hit a NULL iommu group in dma_iova_free().
-> > + *
-> > + * Return: true if @xe_tt holds a reservation on return, false if the caller
-> > + * should fall back to the scatter-gather path.
-> > + */
-> > +static bool xe_tt_iova_reserve(struct xe_device *xe, struct ttm_tt *tt)
-> >  {
-> > -	struct ttm_tt *tt = bo->ttm.ttm;
-> >  	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-> >  
-> > -	return xe_tt->sg;
-> > +	if (xe_tt->use_iova)
-> > +		return true;
-> > +
-> > +	if (!xe_tt->iova_eligible)
-> > +		return false;
-> > +
-> > +	if (!dma_iova_try_alloc(xe->drm.dev, &xe_tt->iova, 0,
-> > +				(size_t)tt->num_pages << PAGE_SHIFT))
-> > +		return false;
-> > +
-> > +	xe_tt->use_iova = true;
-> > +	return true;
-> > +}
-> 
-> [Severity: High]
-> Can xe_tt_iova_reserve() take a new IOVA reservation after
-> xe_bo_pci_dev_remove_all() has already run, stranding the mapping until
-> after the PCI device is detached from its IOMMU group?
-> 
-> During xe_device_remove(), drm_dev_unplug() runs followed by
-> xe_bo_pci_dev_remove_all().  For exported dma-buf BOs, xe_evict_flags()
-> moves them to XE_PL_SYSTEM rather than purging them, which unmaps their
-> initial IOVA reservation while keeping ttm_bo->ttm alive with
-> iova_eligible set:
-> 
-> drivers/gpu/drm/xe/xe_bo.c:xe_evict_flags() {
->     ...
-> 	if (device_unplugged && !tbo->base.dma_buf) {
-> 		*placement = purge_placement;
-> 		return;
-> 	}
->     ...
-> }
-> 
-> After xe_bo_pci_dev_remove_all() returns, dev->iommu_group remains valid
-> until PCI bus removal completes (or indefinitely after a sysfs driver
-> unbind).  If an importer or userspace triggers DMA_BUF_IOCTL_SYNC
-> (xe_dma_buf_begin_cpu_access() -> xe_bo_migrate(bo, XE_PL_TT, ...)),
-> neither xe_dma_buf_begin_cpu_access() nor xe_tt_iova_reserve() checks
-> drm_dev_is_unplugged().  Moving from XE_PL_SYSTEM to XE_PL_TT performs a
-> CPU-only null move that calls xe_tt_map() -> xe_tt_iova_reserve(),
-> allocating a fresh IOVA reservation after xe_bo_pci_dev_remove_all() has
-> finished.
-> 
-> Once PCI removal sets dev->iommu_group to NULL, closing the dma-buf calls
-> xe_ttm_tt_unpopulate() -> xe_tt_unmap_iova() -> dma_iova_destroy(), which
-> unconditionally dereferences iommu_get_dma_domain(dev) and causes a NULL
-> pointer dereference.
-> 
-> [ ... ]
-> 
-> > @@ -764,6 +1016,30 @@ static struct ttm_tt *xe_ttm_tt_create(struct ttm_buffer_object *ttm_bo,
-> >  		}
-> >  	}
-> >  
-> > +	/*
-> > +	 * Eligible BOs are DMA mapped using the IOVA-based DMA API, which
-> > +	 * yields a single contiguous IOVA range instead of a scatter-gather
-> > +	 * list. Only evictable device BOs that are not GGTT-mapped qualify:
-> > +	 * dma-buf imports manage their own mapping and GGTT bindings are
-> > +	 * programmed directly from the sg list.
-> > +	 *
-> > +	 * Pinned BOs are excluded because they are invisible to the eviction
-> > +	 * done by xe_bo_pci_dev_remove_all(): a BO pinned in XE_PL_TT (e.g. a
-> > +	 * page table on integrated) keeps its mapping until the BO is
-> > +	 * destroyed, which may happen long after the pci device was removed
-> > +	 * (an open drm file outliving a hot-unplug). Releasing IOVA state at
-> > +	 * that point would dereference a NULL iommu group.
-> > +	 *
-> > +	 * The IOVA range itself is reserved when the tt is DMA mapped and
-> > +	 * released when it is unmapped, so it never outlives the device;
-> > +	 * dma_iova_try_alloc() may still fail there, in which case we
-> > +	 * transparently fall back to the sg list.
-> > +	 */
-> > +	xe_tt->iova_eligible = ttm_bo->type != ttm_bo_type_sg &&
-> > +		!(bo->flags & (XE_BO_FLAG_GGTT | XE_BO_FLAG_GGTT_ALL |
-> > +			       XE_BO_FLAG_PINNED)) &&
-> > +		use_dma_iommu(xe->drm.dev);
-> > +
-> >  	return tt;
-> >  }
-> 
-> [Severity: High]
-> Can a user scanout BO on an integrated GPU bypass
-> xe_bo_pci_dev_remove_all() with an active IOVA reservation and cause a
-> NULL pointer dereference in dma_iova_destroy() after hot-unplug?
-> 
-> User scanout BOs created via xe_gem_create_ioctl() or xe_bo_dumb_create()
-> do not have XE_BO_FLAG_GGTT, XE_BO_FLAG_GGTT_ALL or XE_BO_FLAG_PINNED at
-> creation time, so iova_eligible is true and they are mapped in XE_PL_TT
-> with use_iova set.  When pinned to a display plane, __xe_pin_fb_vma()
-> calls xe_bo_pin_account() -> ttm_bo_pin(), which moves the BO to
-> xe->ttm.unevictable without adding it to xe->pinned.late.external.
-> 
-> During xe_device_remove(), xe_display_unregister() calls
-> drm_atomic_helper_shutdown(), which queues plane unpinning
-> (intel_atomic_cleanup_work -> __xe_unpin_fb_vma()) asynchronously on
-> display->wq.cleanup.  Because display->wq.cleanup is not flushed until
-> the devm callback xe_display_fini() -> intel_display_driver_remove() runs
-> after xe_device_remove(), xe_bo_pci_dev_remove_all() can run while the
-> scanout BO is still pinned on xe->ttm.unevictable (skipped by
-> ttm_resource_manager_evict_all()) and absent from
-> xe->pinned.late.external (skipped by xe_bo_pci_dev_remove_pinned()).
-> 
-> When cleanup_work later unpins the BO and userspace closes the DRM fd
-> after PCI removal has cleared dev->iommu_group, xe_ttm_tt_unpopulate() ->
-> xe_tt_unmap_iova() -> dma_iova_destroy() dereferences a NULL
-> dev->iommu_group.
-> 
-> [ ... ]
-> 
-> > @@ -2524,6 +2813,8 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
-> >  					  DMA_BIDIRECTIONAL);
-> >  			ttm_bo->sg = NULL;
-> >  			xe_tt->sg = NULL;
-> > +		} else if (xe_tt->use_iova) {
-> > +			xe_tt_unmap_iova(ttm_to_xe_device(ttm_bo->bdev), tt);
-> >  		} else if (xe_tt->sg) {
-> >  			xe_tt_unmap_sg(ttm_to_xe_device(ttm_bo->bdev),
-> >  				       &xe_tt->ttm);
-> 
-> [Severity: High]
-> Can calling xe_tt_unmap_iova() here without holding the BO reservation
-> lock race with a concurrent unpin and eviction or destruction of an
-> exported dma-buf BO?
-> 
-> Exported user BOs pinned via xe_dma_buf_pin() -> xe_bo_pin_external() are
-> iova_eligible and sit on xe->pinned.late.external.
-> xe_bo_apply_to_pinned() drops xe->pinned.lock before invoking
-> xe_bo_dma_unmap_pinned(bo) with only a GEM reference held, and unlike the
-> other xe_pinned_fn callbacks in xe_bo.c, xe_bo_dma_unmap_pinned() does
-> not call xe_bo_lock(bo):
-> 
-> CPU0                                  CPU1
-> xe_bo_pci_dev_remove_pinned()
->   xe_bo_apply_to_pinned()
->     spin_unlock(&xe->pinned.lock)
->     xe_bo_dma_unmap_pinned(bo)
->                                       dma_buf_unpin()
->                                         xe_bo_unpin_external(bo)
->                                       ...
->                                       xe_ttm_tt_unpopulate()
->                                         xe_tt_unmap_iova()
->       xe_tt_unmap_iova()
->         dma_iova_destroy(...)             dma_iova_destroy(...)
->                                         ...
->                                         kfree(tt)  <-- use-after-free
-> 
-> Because xe_tt_unmap_iova() clears iova_linked and use_iova only after
-> dma_iova_destroy() and xe_tt_unaccount_iova(), concurrent execution can
-> call dma_iova_destroy() twice on the same IOVA state, underflow
-> xe->mem.dma_mapped_pages[], or access tt after it is freed.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=26
+David
