@@ -1,87 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209147;
-	b=WnDL8tvzereZ2RiHLPYcaVvTqcm1+++dfK1I3IH+lLAlNEepXWSlewht+TtqRbvKty8L
-	 Kql86CDkah8qdaaJjCi2Ng/d9WQlGlWIPhY8TrPtUrS3bW4ijOTFTzMz3mZShaNLrVskh
-	 LFFNpLzC2YiIsuCtp1zZaprfG693ZF/K/fs0dAnjEBpL49H1zaXm7wkMeGNqHLuXDb3NC
-	 D+msZ9sd3blu9eF+CSWNmVvEm/8rtw41/xYIpaiZ4N5ly09dKv/I7wnzCrgr4yeh5+k1J
-	 FVY/5qX0+ftfpvQ6eBoqWD1Btm5ONymmhy73Ngk0MTr0govEcjKxQGiER2Lo6sRUF3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209147;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796211467;
+	b=uNb4vaqyN0KFHjkV2TGyaFCGiHYbMjEgwWyePZ5y8tz/MQ6TO49yud90aVn546jfEs+N
+	 P7M2c99A4Oue7XPETJZYsI1zDhYooG9j5ewaUYee1I3MxEFSIIzP20QW4ePp0F7Md2QiD
+	 NEKsvwZ/YaQFWba2ib6gZy2zy07BtCdHNrpNam9xjxReyphQRKxx7Uzz6yPNUejDcI5t+
+	 Z9eiR8xph38Knb5Ykwoo0B/rX1gaY4GPKj7TZfyRYIZ1zrUSYg69OdMXx1gEkwmev1sKz
+	 zCl9p7KUaQFtrP98Qh7UAs21vbmrnrXgyCSzUWQWLuVcytRJJzae89dSk/0gRMxt9Ow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211467;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cgQeqw65Kn5S9IgIaDgYxHtcPvV+67RLXYlUY7LAYRc=;
-	b=DjrBQsTm21cCaQsjGEHwTN+tSv79SAcrPpOiQrxhu1Kw/JeovtoCEsiRtCi2hvOGwHV/
-	 eOgOVWlBYBVXm2PY/sMTDZwAQoVBtX4SwrDcCpn8bYNTptAJN03oyXCnG8vqnjkS/gjdN
-	 f8iM93qQFz+qepZObAQdlWEZEkcggxDI2J6ikUhwpWPjqNdozAPuWbF2jizF8HaRpx4WO
-	 JeA+GU+rV6XB7jBmpwoEwWsG8IfQ4EFo63Z95rQBVBTwLW4aZm/aRB/GJ1CC4h7GpFEok
-	 OkSQYbAW93R++MNODx0ukWn2AH/x1OtlPEIj1NQdGh1nscunnAb8ets2K3n6drZoLLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KbmVDzf7;
-	arc=none smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
+	 In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding;
+	bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
+	b=TUALv44N9/1KbR2yFCUMqJeOi4gvPPj611IWs7TVcSTrC3IA07gRK9QZ7/8voYfF3RDM
+	 kAKIPmK8Smbm6vd4IcUCsb+CFq7vskTrtWAsqAA6mkrbYatN5A72TWw1HuYFu4AhfwQHG
+	 ySp4Ue43eCwiQRjX+vHFnug4ZQDMxMOtoK+S1VcuBoeqfLUroweJ61z4elkWCr7XFxoO2
+	 d0vGUAqbB/2KDRuwdyoTUU0IrGC/njaw3EJMMED+W17ynTy6yt8yHqm79AwEQY/3quUoV
+	 2cPRoPDv9zHM7fLLUDhWV9pZj2F0yya2Q29+rvLRR27FxAgKU7birrJtk82Y/ym7YXg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q6r7Ol3K;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.48
+Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51A6C606A31A
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 10:59:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51A6C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F611606A322
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 11:37:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F611606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KbmVDzf7
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3adf222704dso13566211fa.0
-        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 02:59:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q6r7Ol3K
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c1465bbbdaso10553348e87.3
+        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 03:37:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796211465; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fZfzA5uaqrNiBCA8Jvjp4R52TSkD8n900X2mlSewB9wNxPORuUxvwKGwZyak20g2x8
+         qJ53imBF813VYc3fuziGSdp/cEWotHpS6ORqLptVzXbbO6HiFIJxFOXTNLQiQ3BPgs3L
+         aj8u7Zqewvy49vB06hcd1s7Pj2OQJFL3ggtyaDaj1bwB3N0umfMONTsINSIx8unHjYbU
+         PTbNqKKUWfoqQzgExaLepjw2aZoeIfC4SVAQeiu5WGHBCFVQKkcUUczOBfkPdEAmC01h
+         eMNpBa5wQ9Oau8vvUQ+GO492lUsDzFwj8hy+3jSpbUFNk+o4PcRJ/cXC99x/QeJGjHtu
+         YJ4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :references:in-reply-to:mime-version:dkim-signature;
+        bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
+        fh=Ie4Y0NmEhs5xtFRkSjDz8b+3SFLWlIPUUgca5oyWkEA=;
+        b=bsgaAEwc3EmHlkM65hXfQtw+fFE0Fujcu45T7obvpCzh07e4yTUsFD7sMYHY5piUSq
+         avynADg5Y+R7yeYXo//8+ZtqpJfrRDnoUHuT95uh4XEuqePXRBOOugq+//puql10Xv+y
+         Yu4r4mfxgE8NemQ3rd8icptUpmer0AwFTVv4CDdb74Ld/Sd3EUQMSVszX7VpU5WkKiNg
+         9KLiS4c8VtBqylXSt19TaR+CY3IJ9U+ORG4qQbJaOYB+7RxUjdKFcbiLXiILJetijyLa
+         3vdW4CiwQJuf25HCmWsC8t3W2VuWuhknD3eMMWLozhWY198ZBd1bdWET5tArSkj/jA8g
+         57Kw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796209146; x=1796813946; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=cgQeqw65Kn5S9IgIaDgYxHtcPvV+67RLXYlUY7LAYRc=;
-        b=KbmVDzf7rj37WmYwkH4Qq6jL191cS71Q776Qp0BeUnSYh/pLlgKRKu8E2xowAH60zB
-         DDCRfrFe9xiuH9AxrbbLqj8jAEC8Rrhql+jXToQ9wryGmRqN/xMjTBFmwcj5Do7eM2x7
-         2nCGb5ZQDF45Pa4+EbTl+NvYcwt/yd6wIxj5Ti6z3WvwmVPxxZDkjfmQoNgdo42DhiAH
-         mUa9nhUh0/TtP/E00wqJrtewd6QdZ5RAXw7G6VcrV7Y4mkYCGF6aaixYjuL8yzO3Aq8A
-         RoCL+/YpW5YI388ta5Y+knpHxR2FohnpJi+HmskRakgSAcVUdQj26JrAGBLLxpZDWiQB
-         BaxA==
+        d=gmail.com; s=20260707; t=1796211465; x=1796816265; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:references:in-reply-to:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
+        b=q6r7Ol3KLFht9+cmBQEMejOc5Udsyr1zU+ibj9ouuW2v7jgrYJf8b25pIXiMYpbDUh
+         E7hT159lEhziTNZxJMZ5/QhEEHp9NDln5wqR5bQTpD17iGfs+/1ujjit4cT8JoOk5fL0
+         4B9hvGrYTltZkW2k+/8GFnYESn8/A6jfepxBE566EPR+DbBMvfi+Nthnc35G3sogAjO5
+         hpLZys2ySASWXm/lp+V8fImSbe0cFIAQtYhkZNBf4E2uxK2xLlHCZXuOf0oN6almAqWs
+         hoC5O5MYquDeqZLHBuwmLiTN99GZm6HlJHAEhoxQewdD7D5BvUL2iuZG7eXIu+E7sn+6
+         SLmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796209146; x=1796813946;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1796211465; x=1796816265;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:references:in-reply-to:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cgQeqw65Kn5S9IgIaDgYxHtcPvV+67RLXYlUY7LAYRc=;
-        b=ywTdNmsJBDOl38etmzGiOmSkDgK1oZgl5xmwFK3Od0sCV9Zky62G4ly2pZyjHRxnT/
-         iYwkY9lOZ+NMlRNxweUmw1IYv8gChfA0QiFE032xMKSAVILPgJ47bM4BRGYQvE7YplUW
-         u+857Kp5BRnTMnkFpg5Lwq79StnlliheksflyMoAznStwAI5psUEdVmbIMYkdsvbz6Hg
-         7yBs5gbRGdTrh8typHk1vmIWi4/ec1mfF1tJqX90zDXXziNLUijQs7nnnCwRfQ3LZ0ax
-         8KkRE78dk91e+k7T+QDJXDQm/dLOQ/VEBiZP8WFIMOZUF/8W03pdFUp4cltgXUGJGUIk
-         FFoQ==
-X-Gm-Message-State: APuU4Z9Vb/ykLj1XhpbQCgdaVdMtFwVEZVDLazzG7IYsfjG4E0RiDWC7
-	xCtVHxh+QLr2IS8o0nWgp3B3QIKrCPLMmNNeJyJIajLbPF66u0ogMg+aa1GgbDSrWZBv8VKM+fK
-	vszA83cA=
-X-Gm-Gg: AZFdTZf2FiU7OTO629hsT2RepNlCLagEQjD83UMQYNHFPxSwFdeM+fRrGlx5hvbR/Ie
-	BMgA1MVeAXAX/YVCimWoTQhDZvUhv01dc6PaUQsHtktp1QLog9aRR8G6jcgx1WpaNCDgkMeOrJz
-	pQluQ0nRrQXcgjwGNMQkqZJJOGS2pFyPaQsQSe58QkR4vYz7QsuZkF5iHNGn7ulfsayVRXnztOd
-	+WAMux1dNgkHiEjlur0aVeaWWsyprDgAwqPtGTv7dX7fSLdcjyCxG2Snf6XOMrEKXS+8wBAaki0
-	NpoGCAsH+aAGtA91+/vWkW5bVCO9X38rv8+9hwcSbcgb6vQS0wfuh81PSqor3WURb8KdSGVPUfh
-	kbUIMXLIWTHxFEuXcf3mSdE/ru4EnzVTm5HdQi08Iq52YeGJrKC9at6CLQa1MgE1NLVOSBWkFk9
-	RdtQyZwHG+bhQk5P9bYjaNCngOpMme8SHd/brOc9MAvk3vsYcZDFuOtcshxbppUA/FDbbFjlkKo
-	LtEAb3INYh0GNfTxIiiVxhwiXV4jvIcViyL3BrmUohskPJtqtgm3AFfh0F1bpLvj7BqLvOg4nZD
-	OIGaY38jbyTLJfhRdK9VEsUHU42bNA1QQWHIdnqkdLrZcI9cR56WQxwPPWiwIYboXUh3yVAeSpg
-	3xYoidw==
-X-Received: by 2002:a2e:965a:0:b0:3af:c9e3:4cd7 with SMTP id 38308e7fff4ca-3afc9e34f53mr30928591fa.2.1796209145476;
-        Wed, 02 Dec 2026 02:59:05 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae805215ccsm94406451fa.21.2026.12.02.02.59.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 02:59:05 -0800 (PST)
-Message-ID: <7c929a2c-a094-427b-b845-a7fd7c51bbb9@linaro.org>
-Date: Wed, 2 Dec 2026 12:59:04 +0200
+        bh=/+qt4TQuRk5mNNWePNiK6MwGTDdTkYsH2Hn11cyRK/8=;
+        b=pGIBlW3ehR5XAUx0HgCgoaDait0FytITXH6tcRPi1xFIK/5PuOZqydFnnEsowa+3C5
+         kEgM/Q6qKoaV7ykLqkqC0vHXusWTmuPKx+pgsxMUS25bKpuOluzRVQER7vcbncAIirHJ
+         BqY4SJkDdQH4sSRAAobLa8ibVqm8z1Ab/pZbslNh+iU5Xw1LMMQxw5pPUGGgcHvXFuL/
+         apsVL7VvNwjslDF7DWDHv2DPoS2GUWyB7SFtUOuw/p44k7wOPD0L4DGMLLB1H+hDnVF5
+         Kt/zeV+88HyUPYw5w+PBYlKCL2rz8nZjWSTwyrLicVCK+OnlzBaQR3xEH5cm4AwgO+Pz
+         rWXg==
+X-Gm-Message-State: APuU4Z/wbEVnZD3p4VjK4HoI6ZJGgLDFk0hTfYU7ZghIARnbsf66DgVN
+	WIsLtsG+2U8mb6T+wxPSRFPDp65p9pjbVGMa3jiiTu9lVY3IqQVOIJdoMSYdjU7btW2oiuVxDVj
+	0PkCZ4KMCKWMlKgOmKekF9glPRZO8/e8eQIHu
+X-Gm-Gg: AZFdTZdXMU8CKPWxJIMsK8EW93GgVoh+L3BZmSfKRvGqXaH+kte31Vl5ykNnd8NKzBW
+	6bNKsklsbxXwNHsNwqQ5iSI3Z/nuG/Thf6S+LSn2yShEHjgPQAw4RRKhRQAd4vIAvGoMM/d5YCf
+	tMKDehLFKRXkG4YtfuvG2PG+1FwXsOJgFpKtsgj4q09+94bENGdXE4N9ZuKDr8ZxtPJ2jG2czmx
+	lRxQzswfR4/lBTPiVTTzIXvPE4LNYSo02HCRX1d8MLH7WERBiooU/NhY2ZKg6O7jMJWlkULYwL7
+	57VnooLFXaTFyGPSVtcumJlhrZyXE1mskRok52fWC/xnj/QaqVlleWSOkx7HrjnfLc1/lOoCBUK
+	SATJ4L787SCOkjVBv5LcuFk5Cd+ei9NXJ5dA0ryZ00eJ/Vlb15WvdsWj/PgXvBGg+deeTFyoGz4
+	to0spjYnzuhY+5rnv/i4De2QBEd8ECmkaMRLbRmJIh+cRsjLz5gcbyPls/SD9/aii4/bKKSHyrP
+	9HiOjX+quEeMvncI39mVUguquzLo+/auUatgY/TKr0kiqtJ9vcj+V7epBOmaSR9nZ2qWKuZw25D
+	DFeu3Bl1
+X-Received: by 2002:a05:6512:318d:b0:5c1:4e30:7632 with SMTP id
+ 2adb3069b0e04-5c1bc864f53mr12210988e87.26.1796211465135; Wed, 02 Dec 2026
+ 03:37:45 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 2 Dec 2026 06:37:44 -0500
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,73 +108,104 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 10/23] media: qcom: camss: vfe: Add support for VFE 980
-To: sashiko-reviews@lists.linux.dev,
- Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
- <20261202-add-support-for-camss-on-sm8750-v8-10-a07210023c55@oss.qualcomm.com>
- <sashiko-outbox-245405@kernel.org>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <sashiko-outbox-245405@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+In-Reply-To: <sashiko-outbox-215433@kernel.org>
+References: <cover.1794739041.git.danjwade95@gmail.com> <35c3a401f78f153f5f36cec7072c83da11902664.1794739041.git.danjwade95@gmail.com>
+ <sashiko-outbox-215433@kernel.org>
+From: Daniel Wade <danjwade95@gmail.com>
+Date: Wed, 2 Dec 2026 06:37:44 -0500
+X-Gm-Features: Aa3M54pse25CwexZGUQPQdMQ_mmvVdDgv3ieOAo94VFpNyjbQCRThgf6W3cdvUk
+Message-ID: <CAMn7ay9TYHNhxOoGHSYS5dJwXiMZ7zhgx10g+ozv+Ocff2neJg@mail.gmail.com>
+Subject: Re: [PATCH v2 2/3] scsi: target: iscsi: don't attach a connection to
+ a closing session
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/2/26 12:14, sashiko-bot@kernel.org wrote:
+Ended up checking this. Both leak the session. I was wrong about the
+timer, it doesn't re-arm in this case.
+
+On Sun, 15 Nov 2026 10:59:24 +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] media: qcom: camss: camss-vfe-980.c duplicates camss-vfe-1080.c
+> - [Medium] scsi: target: iscsi: session leak when login fails on
+>   ISCSI_TF_EXPIRED
 > --
-> 
-> commit e20213dde33031da1100287d82f158904f28c1da
-> Author: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
-> 
-> media: qcom: camss: vfe: Add support for VFE 980
-> 
-> This commit adds VFE 980 hardware operations and attaches the VFE
-> resources for the SM8750 SoC.
-> 
->> diff --git a/drivers/media/platform/qcom/camss/camss-vfe-980.c b/drivers/media/platform/qcom/camss/camss-vfe-980.c
->> new file mode 100644
->> index 0000000000000..47f6c18190acf
->> --- /dev/null
->> +++ b/drivers/media/platform/qcom/camss/camss-vfe-980.c
->> @@ -0,0 +1,213 @@
->> +// SPDX-License-Identifier: GPL-2.0
->> +/*
->> + * camss-vfe-980.c
->> + *
->> + * Qualcomm MSM Camera Subsystem - VFE (Video Front End) Module 980
->> + *
->> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
->> + */
->> +#include <linux/interrupt.h>
->> +#include <linux/io.h>
->> +#include <linux/iopoll.h>
->> +
->> +#include "camss.h"
->> +#include "camss-vfe.h"
->> +
->> +/* VFE-980 Bus Register Base Addresses */
->> +#define BUS_REG_BASE				(vfe_is_lite(vfe) ? 0x200 : 0x800)
-> 
-> [Severity: Low]
-> Could VFE 980 share drivers/media/platform/qcom/camss/camss-vfe-1080.c
-> instead of duplicating it into a new file?
-> 
-> Every register offset, client index macro, and callback in camss-vfe-980.c
-> is identical to camss-vfe-1080.c except for the BUS_REG_BASE addresses
-> (0x200 / 0x800 here vs 0x800 / 0x1000 in camss-vfe-1080.c).  Parameterizing
-> BUS_REG_BASE on vfe->camss->res->version, the same way camss-vfe-gen3.c
-> shares a single implementation across VFE generations, would avoid
-> maintaining two copies of the same code.
-> 
-
-If so, then this new file shall be removed.
-
--- 
-Best wishes,
-Vladimir
+>
+> commit 2ec69a848adc6f1dace5f53e352fe2730d42d6f2
+> Author: Daniel Wade <danjwade95@gmail.com>
+>
+> scsi: target: iscsi: don't attach a connection to a closing session
+>
+> This commit prevents a non-leading iSCSI login from attaching a connectio=
+n
+> to a session that began closing while the login was negotiating.
+>
+> > diff --git a/drivers/target/iscsi/iscsi_target_login.c b/drivers/target=
+/iscsi/iscsi_target_login.c
+> > index f4df551817116..556ae5d2d501b 100644
+> > --- a/drivers/target/iscsi/iscsi_target_login.c
+> > +++ b/drivers/target/iscsi/iscsi_target_login.c
+>
+> [ ... ]
+>
+> > @@ -689,7 +713,28 @@ void iscsi_post_login_handler(
+> >  		iscsi_release_param_list(conn->param_list);
+> >  		conn->param_list =3D NULL;
+> >
+> > +		spin_lock_bh(&se_tpg->session_lock);
+> >  		spin_lock_bh(&sess->conn_lock);
+> > +		/*
+> > +		 * iscsi_login_non_zero_tsih_s2() sampled these before the
+> > +		 * negotiation and never looked again.  Re-test all of them under
+> > +		 * the lock that serialises against the ->nconn test in
+> > +		 * iscsit_close_connection(), and before this connection reaches
+> > +		 * sess_conn_list or TARG_CONN_STATE_LOGGED_IN.
+> > +		 */
+> > +		if (atomic_read(&sess->session_close) ||
+> > +		    atomic_read(&sess->session_fall_back_to_erl0) ||
+> > +		    atomic_read(&sess->session_logout) ||
+> > +		    (sess->time2retain_timer_flags & ISCSI_TF_EXPIRED)) {
+> > +			spin_unlock_bh(&sess->conn_lock);
+> > +			spin_unlock_bh(&se_tpg->session_lock);
+> > +			pr_err("iSCSI session is closing, failing login on CID: %u\n",
+> > +			       conn->cid);
+> > +			iscsi_post_login_fail_conn(conn);
+> > +			/* Last access to @sess: this lets close_session() free it. */
+> > +			iscsit_dec_session_usage_count(sess);
+> > +			return;
+> > +		}
+>
+> [Severity: Medium]
+> Does this leak sess when the login is refused because ISCSI_TF_EXPIRED is
+> set?
+>
+> When the Time2Retain timer expires while the negotiating login holds
+> sess->session_usage_count, iscsit_handle_time2retain_timeout() sets
+> ISCSI_TF_EXPIRED without clearing ISCSI_TF_RUNNING and calls
+> iscsit_close_session(sess, false) in timer context.  Because can_sleep is
+> false, iscsit_check_session_usage_count() does not wait for the login to
+> drop its reference:
+>
+> drivers/target/iscsi/iscsi_target.c:iscsit_close_session() {
+>     ...
+> 	if (iscsit_check_session_usage_count(sess, can_sleep)) {
+> 		atomic_set(&sess->session_logout, 0);
+> 		iscsit_start_time2retain_handler(sess);
+> 		return 0;
+> 	}
+>     ...
+> }
+>
+> iscsit_start_time2retain_handler() then returns early without re-arming
+> the timer because ISCSI_TF_RUNNING is still set
+> (iscsit_stop_time2retain_timer() bails out when ISCSI_TF_EXPIRED is set),
+> and sess->session_reinstatement also remains set.  When
+> iscsi_post_login_handler() later sees ISCSI_TF_EXPIRED and drops
+> sess->session_usage_count, iscsit_close_session() has already returned an=
+d
+> nothing ever closes or frees sess.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1794739041.=
+git.danjwade95@gmail.com?part=3D2
