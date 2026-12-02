@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245958;
-	b=KNgJ2HieFJVvKDTInf+WwatT4iM0xWIXeA9nkpBJf62YOj+ICjHLYobbKLKljrouUmQ2
-	 hj2llT4qUEbNn3FPT+walKIH3e+6ix4UiDT7ARZfDCf3udywwokxOH59htYkKrQi3qyBz
-	 JtxYM6XnZcQL46s0xcaLKNsp+Xqt0oRQg4rXUNzxFXl9qAu7sfwREeVVlVen/LZ8mDF73
-	 9n7WoulXJ7fc9H0+zIOS+UXFVQeHRQ+oIuOe51sttyBFnenvVFrDxbhh9PzSdbap9kTha
-	 NL+MoQkiTqofIjsXMoZ5JkY7xNJ23S18r/zFjYIxP30640a1vA5EEU/S3eej07bkHkQ==
+	t=1796245959;
+	b=SeOgCKSpY5qn6zYFPkr92ad3xIydGp5liVmHDgUcpTlhVRMAp11koCxEo03xlVzInBL3
+	 rg85MmwR+1swosb8V06PTM/fBEmGEV67G7TmriUiHXp6nFSYyRBA2N7tURjdgVkzw/r6a
+	 s3dVbx5OnahGYFGZ0JJ/ZrwWDD/MQbdjSwuT5a2LBT+r6UxucaaEfC9wUd4JzCsHnWg85
+	 8ePIz2BxdVaxv2moVoKzcl37RZWKb4PJ514f+8ryyopX/oiACzgHZwz5183QxzmkUCHEC
+	 ksh89VSrxV0m30PrGEXWt8jL7/YF62Dp+eRWdB+xzuhReYIdZF6/Ix0J3p9sSm8hafg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245959;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=t58WP09Tlz4mBXGlvClXA/QZyULDSbmUuJipiAF876w=;
-	b=BXLl44QdOcDsAZSmudth92HSv5vyE+68O/D2NADvGqSzMqW2XudVOPjmM/DRj5eXj9mM
-	 8RQk9juMMOso9whsMRUeQT82yq7/+DHLpcUp6t2bdBu6gDIYCN/1+Rbj+MrlJZ0Dht3OZ
-	 OdiYszvBDULfr3idd/I4PYVAKPXIkEO/Zmk8R86mLP/+UB+vsLCqnsdduwzcTDH5Bd+k1
-	 RmmiB9CC7JRQmF3Rk8fpPKd/ghdtPbCuYzSDKiXVEO0zXDBJpbbPr1pQgxwH9SW0zb/mt
-	 DokUYPfeb75J2qycVN4TuWHgMqEpdBPZSwOfh5DUEZu0YHkzdgcqdt9KsVEDfQjYk+A==
+	bh=nnSUc6VmTwBwezS5MsBPlxP6J9hg0MKC/P5xQPsIc/o=;
+	b=2BqaRMrxuKU+rkzxaQDcM535gfOto0H+IzYZh9Ff8Mo+m54D93OcKzuekNaO87VFvcus
+	 KrLUVTg4JrB77Tx9Vb/9MfGEg2mb4j8NR+FLNHxIOuGZRqNceAM0Iqn0SMr7MZ6iFbfhe
+	 Pah6RRJHGAwTflBExwektXRLKb+vv8uUfW0yICTLrqWoFntmiutLAbVSElHNOAzV3V465
+	 SG2MiLYGIMqZMzWHTRISKfrDz/fPjw3RhwmO9KEKGpqOZnpNRykxWxpPEZRxSR0DGOVJt
+	 NlModbmLpNSrtiSb3xz3uj81q2Y8HHuWUeg3M+8pK4pmgi1WhZp1lkhkXTuKKOFcVew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CU31PQyt;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j2C6buWd;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE069606A334
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 21:12:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE069606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFCC2606A684
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 21:12:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFCC2606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CU31PQyt
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-49412eb1474so9120893f8f.3
-        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 13:12:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j2C6buWd
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so69662775e9.3
+        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 13:12:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796245956; x=1796850756; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796245957; x=1796850757; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=t58WP09Tlz4mBXGlvClXA/QZyULDSbmUuJipiAF876w=;
-        b=CU31PQyt8IY0qFkmS63L22tPud3vAoWJYCvWlZNk1VIp503RYI/sOi5gdNsnjLprG0
-         nZY48S3WX659lo226C+Q6utVB3wAphtIynrZ0oZSkui4GnvfMut3o1Zyypi9rNhIL3KC
-         2MBDmKC/jpXL1QotmtrI4Y3HKyqudfIKXaj0ikPE41Cx9WFExIqbIPakNFiO6o7lTB/C
-         4cFFmdNB/xN+TdXry0h/Rgh6inG6w+vfIJs/4hCL/YYY4AJsGakR8YeJJWOUWf19SRl4
-         tfozsORgi9Pv8DB+kJwyzC40yJ7/g8UNFR8ARUAmRwcFJiLur3yOGQ3hNfXJcIzx6GGy
-         PTsg==
+        bh=nnSUc6VmTwBwezS5MsBPlxP6J9hg0MKC/P5xQPsIc/o=;
+        b=j2C6buWdon5VN2XSf1i3yuN1pLt4r3ioBZZ5V12gzAbTYS5KasCvpEJ5AZ0F4cMKdr
+         Gn61ewsvy0BDW9sxuDyrHH+Hp4wm30KRn64RrA4eZuyNb1h1Rtdj/sPfrEp4Q2vUtnPl
+         0YEsmhi6jfeVmmz2RJFlQnFHt4U1fZ98b/K28wsYyLN/BFLsxOTVpLazuF0CgbJtGdBb
+         utxxVe5FTWZigJKnEOCG5CpnSZCaZRXS3yOsN3FyaWpkEhhSZOclfYwXzNHLWF4Hor0G
+         L+J9+CJalmW9FOsAM8g45ybtQmwjtObpNXwcWIOH48kYqlKthG0zcMqeXozO+5jmLEDt
+         COTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796245956; x=1796850756;
+        d=1e100.net; s=20260707; t=1796245957; x=1796850757;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t58WP09Tlz4mBXGlvClXA/QZyULDSbmUuJipiAF876w=;
-        b=U4/XRAmRSZ2zyQqmGefxKx82gwUrYpzJqdT3ApnhQx8nIzlKK65KC6gwRNbHZl//pf
-         T472ZNS0SsFa7keW9Jr5TDRYVTyVr2l9P+wCSysIU8e4x4ef4jpY/I12tl3fYeAWKk99
-         hs8hKqMxt+KCay62wS083b4N5cVce3J0SgBMm6v/4mygHjnMbKC4uI/UeVHzIAoGbHjf
-         7cyS8dzftXMPP76IR0pW62PHYnGMXLMmpWDB8SklIKD/elHxfNak7EEUNEm8cfXXvWb5
-         fUjdvI0AzojsHNIeL+9dNtTPO9T5msIS6qlGh+zBiyglZbfPYJz3gACrAbhYstp2cuMb
-         hJgw==
-X-Forwarded-Encrypted: i=1; AL+hErFszqTXdede+8YkZ8U5AXAaSiWlVrGTzuDAFQkJsmUVEX5Qm6e6pxlUftpLeMsg7ALuEtKWpdWqpMM6GbHHcE8=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+aYlZPBIYNnNS8qcotmbHkiKVeY/DJRQktd3zffvFbLLa/WNt1
-	oGYZNfU8QRpTJtVXEWJB9Nl3KthTBTBHKPObusbUANxz6ssNXZBXOfWM
-X-Gm-Gg: AZFdTZcpBMSkQ4S5He+bEGd0lu3xrM06Ge+7S2EtrkteR+RMP9d5cdWZGP1y/Y6xgRN
-	3wucbhN5edm3XzwcHxX5OuX8a4PwG84DhtL+Sju5XyeAoxcN99a0oKQReDE/TWzi5SgMCd223IP
-	z2SkJlB9TMrgb79q6imC+4J+NZ+fYk1j49OhPjIAXNhyiMS2cvABHTl+19zyBZkFNY+cQVl5EXd
-	NS9myLaJqx7TSeytD9KhBe81FDc3F4dczJ7FuZsiIO7Bi5AoOayafh92hXZgAh+Mp1sDmklWKcp
-	5epot22rQ5bMr2aoqcebEgsOKYUgLjMghB1PyQFq9nRkpIdIMuuoBJbDg9yejBVe96Jg8kxAa+X
-	8Nry/aKaxqa1JJaXPQEWo37FVP36bJ9SJSPyKJ2RVySSRCXjz1YQXgw1+Ey/JGK8bY8gSenOAhN
-	j0RhLptlflgrhXrddEaD/JiQIuQ7iod3JvzHtYH0SwHirIkwRQreltWzTI63a103+ADh8mjl7s+
-	i3EZhjXg33P2v1q6dnd8/0mCUOERoedBA6RlOhfRoz+ljI1bJ2i0r6/h+xYPKA7aZlS66Ndvfko
-	JydHA6oD4TggOm8AmjAxOi0czFQKh7Al9gznSe53f6hjqojJ3SofR5KPmkAExzyUb926Q1CpSfy
-	dHnlw4XsNGaOW9CliT/YdEKafdUj1SWVf/1r2snPwHfII/+uUzdGMSrgU2tZBkc9Hd1gMjBMgrO
-	HKZv/c4pcGVVih
-X-Received: by 2002:a05:600c:8709:b0:4bb:d24b:91da with SMTP id 5b1f17b1804b1-4bbd24b94dbmr107202405e9.33.1796245956145;
-        Wed, 02 Dec 2026 13:12:36 -0800 (PST)
+        bh=nnSUc6VmTwBwezS5MsBPlxP6J9hg0MKC/P5xQPsIc/o=;
+        b=05+30gpaQARRMhRu8kXRQzTZ1pcXsJWOSIf4ml7OAM8CK9s1yW9/6/FZlhONNtDpDw
+         3SDGrZiOEtKE6pCtuIuavuJUbJQHu6ykY63aUMYlJ0xzDXW+GGH2ha6j/z6TFqcJ8QYn
+         inHSBv/waJb68jtb8JWW/W6thfSFTy/8Ep2ATMwkopmNAYZ74jxk7MqMteIo36jFPTb3
+         fBeZfJYPK3pevcRbX0mCsDw3AUjz9CLSe9T8rirqOZXHZrOEM9sE/n6F53qfcNcUjt5a
+         hewuk5JeM5phEA4KZ+nDXrnXbi40n4g+qsBVpvrfpowgNWLncpfwguhKLjLdD5jLva9e
+         E5mQ==
+X-Forwarded-Encrypted: i=1; AL+hErGhUWH/WoTKNQfC+UO80TLyzcYQ+oFFJ0p3iar2Nm9g2KkAuuK3FIPHFylm8Cd/KthiP0BZz1W+Tey7PAii18k=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/PxyKUluyj8UpxUA7U51DR4QdWXI20bwzWs7ZGZRH14CkpOZDH
+	/KY+8NuOULgPFC4obF7yLnQOjf6+jRV/01WuZJI40jM7WtKQRbJOQg0B83y+Ciwt
+X-Gm-Gg: AZFdTZexXctzWL/OlRIofLZwUxHCwUewy2NDFq/S7FblHmzm9pJmPa+2qfBQQxCNEuO
+	B7McQhOEPQgTDsAeilkBwBYttThRaeYmx9uE6Wx3Zj32kSzPzU7PfgBms6bZcN/xg7CDSFWhahn
+	wcNAmqBpVMV//YYjEOLI2pMCHQvmbRv93vdyNWsGEQsWREqPbaEEEBiNbA5Y/xpd1FOIMpq16UM
+	9zLY/VO+bioxF421efhFvxhelS75e+fYKATJcYMOFmA5ZRM4NNo6KeYUHpWCHp1ZAacw58yy2jj
+	bJ/fOOBbIF6zelu7O3XKNRcmN0PVGx+q5l0s9JWJyXMBlWcsTMH6Q4CT/Ulapv+qnvSrMG2HHqo
+	1wNRGSOXOPBsrOpJN7btpB4+WnRwXIG2IDo9+pim6uK6zHxPRt5AmbYaxeqLFA13NKrR/nqaSZf
+	tphbhcM1gjnh7x2pRKeEQA9ni7ap1FdWPHUQ/sVJkQXiFSJUHr8T9OYUovSW9zyhG2rkfj0BNI3
+	Okv1OWNqfAZuaiMoVOMLXE3fwwOmXp97zpB9LI2bRH5NwdYBku3KxSB1DCDSPT8tYy4PicDrJqy
+	oM95sSDSbEByERHifA+qx1NAxCh5akOtM+pSIxMt+TwniVJ5+/Hrk0mFf6go3bRX0sEe9/JXzmh
+	czDeGHDNy3Q/iDxS5TxkHUSQpqXy70ygg0+nJ8uhF3yQs9Ja7v7xzIZ6eHMODSoPsljUiLNXAs7
+	Sphnxnik4GYhGy
+X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bb8882358dmr816202805e9.31.1796245957139;
+        Wed, 02 Dec 2026 13:12:37 -0800 (PST)
 Received: from romain-ThinkPad-P14s-Gen-5-AMD.tail433d9c.ts.net (lfbn-ncy-1-251-132.w83-194.abo.wanadoo.fr. [83.194.94.132])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00704ebsm15576725e9.13.2026.12.02.13.12.35
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00704ebsm15576725e9.13.2026.12.02.13.12.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:12:35 -0800 (PST)
+        Wed, 02 Dec 2026 13:12:36 -0800 (PST)
 From: Romain TISSERAND <romain.tisserand@gmail.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jessica Zhang <jesszhan0024@gmail.com>
@@ -97,9 +97,9 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	sashiko-reviews@lists.linux.dev
-Subject: [PATCH 1/3] dt-bindings: vendor-prefixes: Add Shenzhen GPD Technology
-Date: Wed,  2 Dec 2026 22:12:31 +0100
-Message-ID: <20261202211233.3024959-2-romain.tisserand@gmail.com>
+Subject: [PATCH 2/3] dt-bindings: display: panel: ilitek,ili9881c: Add GPD XD panel
+Date: Wed,  2 Dec 2026 22:12:32 +0100
+Message-ID: <20261202211233.3024959-3-romain.tisserand@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202211233.3024959-1-romain.tisserand@gmail.com>
 References: <20261202211233.3024959-1-romain.tisserand@gmail.com>
@@ -114,27 +114,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-GPD (Shenzhen GPD Technology Co., Ltd.) makes handheld game consoles and
-small laptops, such as the RK3288-based GPD XD.
+The GPD XD handheld has a 5.0" 720x1280 MIPI DSI panel driven by an
+ILI9881C. The panel module part number is not known; name it after the
+device, as other handheld panels are.
 
 Signed-off-by: Romain TISSERAND <romain.tisserand@gmail.com>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ .../devicetree/bindings/display/panel/ilitek,ili9881c.yaml       | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 0c94832f4f47..821071c54fd0 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -702,6 +702,8 @@ patternProperties:
-     description: Google, Inc.
-   "^goramo,.*":
-     description: Goramo Gorecki
-+  "^gpd,.*":
-+    description: Shenzhen GPD Technology Co., Ltd.
-   "^gplus,.*":
-     description: GPLUS
-   "^graperain,.*":
+diff --git a/Documentation/devicetree/bindings/display/panel/ilitek,ili9881c.yaml b/Documentation/devicetree/bindings/display/panel/ilitek,ili9881c.yaml
+index 616cf988efa1..2f4f462433d8 100644
+--- a/Documentation/devicetree/bindings/display/panel/ilitek,ili9881c.yaml
++++ b/Documentation/devicetree/bindings/display/panel/ilitek,ili9881c.yaml
+@@ -21,6 +21,7 @@ properties:
+           - bestar,bsd1218-a101kl68
+           - dcltek,dt300249
+           - feixin,k101-im2byl02
++          - gpd,xd-panel
+           - mingjun,mj070bi30ia2
+           - raspberrypi,dsi-5inch
+           - raspberrypi,dsi-7inch
 -- 
 2.43.0
 
