@@ -1,130 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=198.175.65.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796249491;
-	b=s7esN0+N6R68QS9OJ+0b7t5bRryxrrhk7byi+ACRr5M/4D+WjwbWgheITXbH6a5DceB5
-	 gW+o+5r05522ZSD475GWym29a4F3/4Q0pjJE6FU4Z5gRc7wpgiz97Cfo4YHwToAe3vSeE
-	 ZYVKU85MnjJPAMGCEvRCdiLY311biwytnFIoD7HfC8vR0cxP+mcXZqyWjq0pP+s+3IJry
-	 /t1sFdi/4oTXJbCTPaxLvZ0179MUL/n+Qc//0v5BmNhtNUsWgFl6xQ7ePyig9GqYKzBB5
-	 O6EuZdlp3y5aYjCjLWNmbeH9MvxXq/rCxgNex8J/syP+XcqHORvMz1KgtSkkNbAqxMQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796249491;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=UxNGJ1j5YQnT7dBxdKfEqDFTGr8kAGpOVa9dRCa/B7M=;
-	b=fVk0pZhojzr6VQkaPxHeu99CU5RVzzfn3sz6Po15OzBh4Qn0zd7JFdbfkzwxB3JbrjXb
-	 ooq+Ol7qWnSvl/5knpDte+LHDf+uF1zlOKtp0FiSs2b72H55Vuxz2qs+A1C2X9Sqrn+6b
-	 KAnGxvAkYG/Z8uAn/nD/kZIpSxzW0GWoWoSAgvjhgzPv9MoIBpLbUWvoWIiXqVbMoyNP2
-	 UxJBu9UyLCF7k7D3uTpdE21O/TNEG74oVsb8ocZHeJbDfefhFB8DyazLsr6Nw/H0F77a9
-	 Rw6LFoNzuMyWIYXKK0GnXfYNNVpc1uuhKFw+EpCmtAXw3hW0tKxeVp4h1EPdiLIHeCg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mWw0mOHf;
-	arc=fail smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C231606A32C
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 22:11:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C231606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796249615;
+	b=MqJ6zNQTO9vDweBnb2l8qw7mEZjHEA4OM7XvII66jsebTuZ9oX6iAUjgMIgS9w9kuXaA
+	 BawRtXyVFC/HGUD4hy1h5HT+EJPjZYgPhqoovlRDHxf4ohg6fc5erZVUBWBPEg9BAiYm/
+	 Cwy20cLV4Hev1gGtuShqY9KQS2N0dUTTUI4RTKCCie7VB6U6YBkws6LvkllMCJKUnPwQH
+	 8aJCIN1m2vrlNpOuWqpqgFxmox4YJtn2otTimZqWwBWn4qMtapqMumok+kf0VGCy3VufW
+	 AIzntF3PH/Oxhgnl8sFWLF3zRzsj9cKMilu42KGz96wT8IRShOOk6+grn2l3hmwAgfQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249615;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=bX6f3BeIeJkA8vVszeyUT4Fs2G778vyvSUv88mEPC8M=;
+	b=VddQyYpEJWStToXajMEsQXxWntLWbI9m+M8CQxL6dsfLx6QXNCME9rXa7dMxUFgzlnN9
+	 mi5bfVKTs3kK2Juc0jchddNiPuEge/T6HgT1mvtirHAj6VUQwz8A/4ghURnBz/8cRj24v
+	 w4j5QGRwGYlWcw2OjxCvyYM2s3RsbGBJSmAq+yZL1xvSgWx/VXQh3DOsDvK8pc+JsFhb7
+	 PGQiONZiwNL2WFfTKpgpLLn+Inudo0xFdfave9OaOohMNKhoC41Sr4Oe67x2I1orFNd1h
+	 +l1n/K816Lwl7O2E9wRlt48qLOvgu0JXfSu42Sr9r7YGbwWdoOQkn0ImNILI4ImmhJw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YCmEjYSs;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B43F0606A322
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 22:13:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B43F0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mWw0mOHf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796249490; x=1827785490;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=UxNGJ1j5YQnT7dBxdKfEqDFTGr8kAGpOVa9dRCa/B7M=;
-  b=mWw0mOHf9a3YGKr1oK3zRL5K1oyQq34e1LvdFeeXdr3rmnF9+GrjI/Kw
-   AHFV1xkHJPZcl1f92zO/u9ir/+7qzv+Or2NF31igIvcJRC+dVBkiAUyAq
-   iQjq9Cf7bYU5q5JffcrV6x84+oO4yDRo24arCnOyf+r2SL26F5voSreoP
-   l/tQz+JqbbbhNgdDh3OI0PF79jNRuGB/nhXzifcSLBNu/hOLgcqbCcuUb
-   y5qWRZyidX7JRQ/QeQDUXvHiFNyOuMCi4xVMXuoFG+awGGDhCsgxwYrQy
-   +QTOh4S+v3QaP5PxhH88sHJlRFUFpIUCAJsiP0sXhhgDCnfotGEBMkEq5
-   Q==;
-X-CSE-ConnectionGUID: xS5Zk1tDQwejLCBGAp76lQ==
-X-CSE-MsgGUID: HRJCLhAKRim7csF5Nuj1dQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5105153"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5105153"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 14:11:29 -0800
-X-CSE-ConnectionGUID: 3bDOlHGQSZOVaN4UN7eSLQ==
-X-CSE-MsgGUID: AhXirf+ASSW3MwePNGRCbA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="14210485"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 14:11:30 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 14:11:28 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 14:11:28 -0800
-Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.45) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 14:11:28 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=W+VXZSYGMBB8IpBkJ7oI5OWv9C2KDUbWpTqyOD6T3Y83aAYAk7Wl1dZuUl2+Rm6ZGJirSy4Qf/5qvDdSAczeL0/XEKaR2ioGCkYa9Sou2Ucd3rTAWph7bV9JDdXE+6WnVT6oPykWxfQYiaUvIGb1Y6x+FuEqV1Fu5bYkN9to0IddoangGdut4PI49F1xU5yyw4ThrDoqehbHTliWg3FJXWtMbLQc2pnlKOJXJEnySG1hx3pEEaE7dgvj0kcDKgEhSr1DXfjuq9ZrNbgUuiKfwZVyjg9g6MZrPp/m5BMT+j33TWYBWC6KianST3k2qZO66Q+N0TCcRRiohn28WMTQCA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dq1aAk7jkz2EILgRSscWiTkWU9Mai1f4m4tBnwqB5CA=;
- b=fWY1Vo/KPVqGM4e+FBxvyMMxr20O2x5l0PFuykfR3TrpHg2qnVlW4Ar9izADUU6qZM2yAlMQZeC4BhvbXGO2cnV+FrIQbMZBKwcxY9BZfMosEeaaooCDyQ8VjSwfmIpk0oUlpLkB+oWgNapGYxGaXvJ4VGrikyeyfBZ6Bl3k9cf/9Z7OwMGb4fk9DrzHvz7naDDK4rHnms5h8aOKhVM35Yaxcm3ckOF3za2MazIhyOuWbailYw3/F5zsirgcEEL9uZQGxSBOKrMNAR3JKmNI9kaAXPB1IcRxFcIQOsQPY/CFVrhRh0jknoDoVXldBp5krGNebsL8h8q5YOVJB8DmBw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by PH0PR11MB5191.namprd11.prod.outlook.com (2603:10b6:510:3e::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 22:11:26 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 22:11:26 +0000
-Date: Wed, 2 Dec 2026 14:11:23 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v4 23/33] drm/xe: Preallocate system BO backing outside
- the dma-resv lock
-Message-ID: <axCXi3UTGlwZi+5a@gsse-cloud1.jf.intel.com>
-References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-24-matthew.brost@intel.com>
- <sashiko-outbox-244475@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-244475@kernel.org>
-X-ClientProxiedBy: MW4PR04CA0281.namprd04.prod.outlook.com
- (2603:10b6:303:89::16) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YCmEjYSs
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5C5C81570;
+	Wed,  2 Dec 2026 14:13:25 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E31953F86F;
+	Wed,  2 Dec 2026 14:13:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796249608; bh=uOYwpiypXlFoekf+bg1aJ7x7BNnBGsbjAsoc+93a9Bk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=YCmEjYSsk2FLsDkDsdEMo9+8NVm+YvR/eD5IxrPg9XKcM9Jcj3EysxuS74D+Cxx4g
+	 13N+29j9A7yW4Ls4NWMqKd0tN+bFHEmErofilz+P2oeB2961/7Vf2dmpNp9Ev9+ZVT
+	 X8V7DheptmGqarWKPOkf8tEL22sjeARpIuvyy8co=
+Date: Wed, 2 Dec 2026 22:13:19 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	sashiko-reviews@lists.linux.dev,
+	Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org,
+	kvm@vger.kernel.org, Sohil Mehta <sohil.mehta@intel.com>
+Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct
+ map 1G page support
+Message-ID: <axCX__5GSm1nGo5t@e129823.arm.com>
+References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+ <20261201-dummy_ptxp3-v4-12-9dec1da6a49a@arm.com>
+ <sashiko-outbox-243896@kernel.org>
+ <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
+ <aw9DMRzXjaJmTGQQ@e129823.arm.com>
+ <36d2dc8f-0bba-40e3-9d69-d0d3feb9e77e@intel.com>
+ <axB5fhoV2W9lZmZy@e129823.arm.com>
+ <23c24c39-0fc9-4d56-a762-29fe3421552f@intel.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -134,220 +101,38 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|PH0PR11MB5191:EE_
-X-MS-Office365-Filtering-Correlation-Id: c9cbe2c2-666a-4b34-ef8c-08df50c13523
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|376014|23010399003|1800799024|11063799006|4143699003|261009223027099003|18002099003|22082099003|56012099006|10067099003|261021121427099003|261102124527099003|261022105027099003|261028144727099003|261102123227099003|261022075727099003|261026140227099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: WeE7OS3IQSNwtWLKD6pKkEQC2NJlxKGvkA9MalbeQE1HjocC0gyPJ+qGDNZVRyPLDXX1bHlUrRG09C7IA6e8WtoPl+dbaSa49IbOFqsJVrLoBcZvnKJ30F8yHBCxoeW+JLbLF2v4SYe8/ajXhlbO3iUUYCld9VQAYfYRJ/euCRopWRkQpD8tog/j4JT3qpiWXbLSIgr9OZxmKcg4VU+fEfN7WSBPHye/O1nehL8dVMXs/8RDdjsKGjGOY2uUpvvXpLFNAjYwgZDUDHlhnW/RnZ0hu0sxRs4KeaaAYO+FD5xaz0gzVPAuRfHadCrjXt9/qNPFr75B0XTgW5pwZ+vuTF0mZ2J9YKjhjdo4CIpC3O9Rc8ORat5VJ6FL6k/zNzzPXjXAiQBkvsSFdoFqmpM8BH+mniaDFIeT1OrEhXxtOFR+eBIoxdYKXI3ubQb8wrWddx5qHwfVLMfTI3NpbrNNPr1QSCP2FaJPJLg7X3x+Vs+BltZUTAzT9ABSA3+dUJ3gWQ3wKUeI8LmGdnyO9E6VuF3+Qa70xHhLndx22Z38/4iI4VUg0Jv5E8Oe8LaMx5mpeOLMUJneLID5s89AkV+qGOMsIqCMi2+Ga7kcR3d7uxA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261021121427099003)(261102124527099003)(261022105027099003)(261028144727099003)(261102123227099003)(261022075727099003)(261026140227099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?3rmsk143TczI3i2YKhtNoWnuQe8w9Ex1r1F9tXJLLapMIQ+d9GfhkQ3e6R?=
- =?iso-8859-1?Q?ViRFudfb7ayKklXMq/xFLx0KtDWGDb4XopdT0Cqwzqrrfo1kH2T3yMskmz?=
- =?iso-8859-1?Q?Tn+KnSVcnRKIh/BGHseuVcjbcJlks/yok5UO/+IQ3eIbNx6Slz61wLhuCe?=
- =?iso-8859-1?Q?P/Bp/bFJU1CnKiZpxA2YqesgFyoDa6y/gPfTXlEWjq61sgBlcer2wjGu07?=
- =?iso-8859-1?Q?m6zkO/0NGImA3FTM57Uni1RwQ6WjB+xgXo7572BkIsL+WKk30Az3psb7f/?=
- =?iso-8859-1?Q?mYDD3fturoix69f8FS9ykGaPhKDUtbk7DA5YKm33I+bSkFZSfYhbeRg3+V?=
- =?iso-8859-1?Q?RvvHrvvDTziCaNKnvoRnFY2CYHCr11Lz4ZSTdh9k4+LbNI704/30dPcrTP?=
- =?iso-8859-1?Q?uL8tBMV6yhF2TG5MVKVz7jPvmdUrsb7qjPRW76KaFUPMH6vRBBEfacMHXm?=
- =?iso-8859-1?Q?GSm6KqE2vhhwOlosiqkU7fYAXCu9zutwLOlxgfYBQvg1BYO/p6hb4wyIke?=
- =?iso-8859-1?Q?qyw1o8vVjmk8GvqN3W5DsjiMUKX9psmZ6PB6vJUe0vmq6rRoCKGSEELes+?=
- =?iso-8859-1?Q?eEN7y5sAiWYBF0F5uxaiHPlavG9NhaRmF6DNfNL715xHPLFC22u8nznI8w?=
- =?iso-8859-1?Q?CqqeJsR+wZFz047QYu+nsq0PmtG0tEr2pz+1n/A+GAlHx+2UvdZ1Ob3N0r?=
- =?iso-8859-1?Q?5jjNaf+JWMgmr5azv8ecl4ZOdkoKIztpH8qIU6NuVhflzgIWsY+ezNz1Ax?=
- =?iso-8859-1?Q?260JV5vEm1m7I0+Dnee3A6347dC3N2aFPthDmJ6fH82tiau0Ciyl5A1bv7?=
- =?iso-8859-1?Q?1gG8haJBPi9yMTwMlNPXk0qr/syF5TKSeVuY1ATY/uqn1SSVj53nTIXBEh?=
- =?iso-8859-1?Q?6h2euEyrtbfeXkSYngRXnZ7cNillCcQkZfn+lhQoCDdTNlfOeLuBSR1VJ5?=
- =?iso-8859-1?Q?lZ7Fe4HkLAdOl4+SmVak6ckPBEbdAKnr0BlkCZxOWL+s7v1mfB6klP5o5e?=
- =?iso-8859-1?Q?FrqXZWN9/fvnqn6gQa5inzSE3Z1PkqXH2lr3J4GdGr/EKPYxTHaBwP7j9I?=
- =?iso-8859-1?Q?pFX9G/K2gCkrv4HgxtZ9wcmv8xmQZ94C4c+9wPzfjiwSMePcfhkCzQBiJr?=
- =?iso-8859-1?Q?o7+qsQmBWAZplYNrL9bfSyD8oi+yz7d7+MgVO5eW7Zs5FIUeI9KpN7e/Az?=
- =?iso-8859-1?Q?azLDYdCyyxHwcct/y88IprfaHgVENICY8uy/qkWm+SmJpdHQf9Q22n22ki?=
- =?iso-8859-1?Q?HMIZO3Jc10JdUbfEPkdI3EwIMuCOBwWvxfAhSmMJfKLDjx0BIVe6yd4WG9?=
- =?iso-8859-1?Q?6bbXVwHJgh4NuZFGa+D82dJeHaXC33OJLBTgNkYeuZGLS8x4pL3msu0XiJ?=
- =?iso-8859-1?Q?P86S+IDlmW9Yf5DlhqK6YkhcIHKEtMgoy+96cdhjjEypC8gLQFj/K5OyCT?=
- =?iso-8859-1?Q?eMbf4QX8qghQdUU4z6eoldTc9u1uzdS3t1y0w3ujY8ocSRv8cUl+7xYnzY?=
- =?iso-8859-1?Q?oPB73HFcJsf82Re+w66a8s0CjEnQAwff2m3niS1nF29TguzeLRGF4I/2PG?=
- =?iso-8859-1?Q?+Wl53HMWRtVBP8Qz11m3hDwXyOkj5ljVO47rMa7lbRpbKrFXxT56l3PZil?=
- =?iso-8859-1?Q?yatqnQ/XbD/6UwpOHlUlzGJPvnUZRxXLsqbc7ha9VqBf13c4z0JQRscsW/?=
- =?iso-8859-1?Q?6QOYkGum9vlO5MCkFNAlHRTRaRixkWfXu3onR8liD7c5Qd76WGV2irPs8U?=
- =?iso-8859-1?Q?LgazBjTjVbp4NPhB6CWsEEULTmgvsEGjXE6zGoHzKpAA8kFACEeeC1Dpa3?=
- =?iso-8859-1?Q?n7iEz7PrXG/a3h+ujLjQt1GGCn71e5I=3D?=
-X-Exchange-RoutingPolicyChecked: C/ZKcPk3p8ZZUYiDzfFpsW8up2+8p0npUerU6Wl6emcA777iYWa6GqJMyEGJW9sZlUCP1OqGgP19SWwiePYI/DyDY3vzZSLQVYO4U74SXHtP9rW2lQOUPZ13JWmeyyrKRqEH1vNGWx2REduH/PBRqRN4Fs+HvVgc1jfJaBbGUX+zOZBdCsaNmzGlUU0o4JK0ICHwR8ThuCvWgnRwxsZ1tHFGqhPuQJpNJyMv2XYjKkPcVDcC/GnN1i5N2rV09pG53NZGouPfzUCIIP429GQ2Qo6U0/Llk1SodSS6hRn9SXsbDUdny12aKTUjhgLcYeZYjMQUdrEbvhPwEPJfaWRerQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: c9cbe2c2-666a-4b34-ef8c-08df50c13523
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 22:11:26.1809
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8Q78b97QiJG0AR1MLaBxQTxH7+E1mplIRgAFdggjwal/HqKXzQY57wiDwuB/4tgpukCJ+wKQacOUbq+I3kCj4A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB5191
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <23c24c39-0fc9-4d56-a762-29fe3421552f@intel.com>
 
-On Wed, Dec 02, 2026 at 12:15:38AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] drm/xe: unupdated xe_bo_create_user() callers break
->   DEBUG_PAGE_SIZE build
-> - [Medium] drm/xe: 64-bit shift overflow and truncation in
->   xe_gem_create_prealloc()
-> --
+On Wed, Dec 02, 2026 at 02:01:33PM -0800, Dave Hansen wrote:
+> On 12/2/26 12:03, Yeoreum Yun wrote:
+> > +               tail_end = min_t(unsigned long, end, start + PUD_SIZE);
+> > +               nr_pages = min_t(unsigned long, PUD_SIZE >> PAGE_SHIFT,
+> > +                               cpa->numpages - cur_pages);
+> > +
+> > +               tmp = populate_pmd(cpa, start, tail_end, nr_pages, pud, pgprot);
+> 
+> My LLM generated that too. It's a bit overly complicated for my taste
+> and doesn't use pud_addr_end(). I'm also not sure about the double
+> min_t()'s. Once the tail_end is calculated, can't the nr_pages just be
+> derived from _that_?
 
-Both of these look valid and worth fixing.
-
-Matt
+whatever, just quick describes out from brain to explain _concept_ to
+resolve.
 
 > 
-> commit f38bc20f3d380a4e01e97e0870f13b9fcff4a845
-> Author: Matthew Brost <matthew.brost@intel.com>
+> Does anyone *need* a fix for this? Can't it just be ignored for the
+> purposes of this set?
 > 
-> drm/xe: Preallocate system BO backing outside the dma-resv lock
-> 
-> This commit preallocates backing pages for system-only user buffer objects
-> outside the dma-resv lock in xe_gem_create_ioctl() and threads an optional
-> struct ttm_pool_prealloc through xe_bo_create_user(), __xe_bo_create_locked(),
-> and xe_bo_init_locked().
-> 
-> > diff --git a/drivers/gpu/drm/xe/tests/xe_bo.c b/drivers/gpu/drm/xe/tests/xe_bo.c
-> > index 22a2e8f8143ad..2368c803af98f 100644
-> > --- a/drivers/gpu/drm/xe/tests/xe_bo.c
-> > +++ b/drivers/gpu/drm/xe/tests/xe_bo.c
-> > @@ -366,7 +366,7 @@ static void ccs_test_run_tile(struct xe_device *xe, struct xe_tile *tile,
-> >  		kunit_info(test, "Testing system memory\n");
-> >  
-> >  	bo = xe_bo_create_user(xe, NULL, SZ_1M, DRM_XE_GEM_CPU_CACHING_WC,
-> > -			       bo_flags, exec);
-> > +			       bo_flags, NULL, exec);
-> 
-> [Severity: Medium]
-> Does this break the build when CONFIG_DRM_XE_KUNIT_TEST and
-> CONFIG_DRM_XE_DEBUG_PAGE_SIZE are both enabled?
-> 
-> Two callers inside the #ifdef CONFIG_DRM_XE_DEBUG_PAGE_SIZE block in
-> drivers/gpu/drm/xe/tests/xe_bo.c, run_only_leaf() and
-> xe_bo_page_size_alloc_mixed_bos(), still pass 6 arguments to
-> xe_bo_create_user() instead of 7:
-> 
-> drivers/gpu/drm/xe/tests/xe_bo.c:run_only_leaf() {
->     ...
-> 	bo = xe_bo_create_user(xe, NULL, li->alloc_size,
-> 			       DRM_XE_GEM_CPU_CACHING_WC,
-> 			       XE_BO_FLAG_VRAM0, NULL);
->     ...
-> }
-> 
-> drivers/gpu/drm/xe/tests/xe_bo.c:xe_bo_page_size_alloc_mixed_bos() {
->     ...
-> 		bo = xe_bo_create_user(xe, NULL, SZ_1G,
-> 				       DRM_XE_GEM_CPU_CACHING_WC,
-> 				       XE_BO_FLAG_VRAM0, NULL);
->     ...
-> }
-> 
-> Because drivers/gpu/drm/xe/xe_bo.c includes tests/xe_bo.c directly under
-> CONFIG_DRM_XE_KUNIT_TEST, compiling with CONFIG_DRM_XE_DEBUG_PAGE_SIZE=y
-> fails with a "too few arguments to function 'xe_bo_create_user'" error.
-> 
-> [ ... ]
-> 
-> > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> > index 0697d395d2ba3..ed34ab5aeb1e8 100644
-> > --- a/drivers/gpu/drm/xe/xe_bo.c
-> > +++ b/drivers/gpu/drm/xe/xe_bo.c
-> 
-> [ ... ]
-> 
-> > @@ -4398,6 +4407,78 @@ static int gem_create_user_extensions(struct xe_device *xe, struct xe_bo *bo,
-> >  	return 0;
-> >  }
-> >  
-> > +static bool __xe_bo_needs_ccs_pages(struct xe_device *xe,
-> > +				    enum ttm_bo_type type, u32 flags,
-> > +				    u16 cpu_caching);
-> > +
-> > +/*
-> > + * For system-only BOs, preallocate the whole backing outside the dma-resv lock
-> > + * so the populate under the validation guard does not stall in
-> > + * reclaim/compaction. The caching mirrors the system-BO path in
-> > + * xe_ttm_tt_create(); the pool falls back to in-line allocation for any
-> > + * shortfall, so a failed fill is harmless.
-> > + *
-> > + * Return: true if @prealloc was filled (possibly partially) and must be
-> > + * released with ttm_pool_prealloc_fini(), false if preallocation was skipped.
-> > + */
-> > +static bool xe_gem_create_prealloc(struct xe_device *xe,
-> > +				   const struct drm_xe_gem_create *args,
-> > +				   u32 bo_flags,
-> > +				   struct ttm_pool_prealloc *prealloc)
-> > +{
-> > +	struct ttm_resource_manager *tt_man =
-> > +		ttm_manager_type(&xe->ttm, XE_PL_TT);
-> > +	enum ttm_caching caching = ttm_cached;
-> > +	unsigned long num_pages = args->size >> PAGE_SHIFT;
-> > +	u64 used, shift_size, avail;
-> > +
-> > +	if (!(bo_flags & XE_BO_FLAG_SYSTEM) ||
-> > +	    (bo_flags & (XE_BO_FLAG_DEFER_BACKING | XE_BO_FLAG_VRAM_MASK |
-> > +			 XE_BO_FLAG_STOLEN)))
-> > +		return false;
-> > +
-> > +	if (!tt_man)
-> > +		return false;
-> > +
-> > +	if (!IS_DGFX(xe) && args->cpu_caching == DRM_XE_GEM_CPU_CACHING_WC)
-> > +		caching = ttm_write_combined;
-> > +
-> > +	/*
-> > +	 * Cover the CCS backup pages appended to the tt (see
-> > +	 * xe_ttm_tt_create()) so the whole tt is preallocated.
-> > +	 */
-> > +	if (__xe_bo_needs_ccs_pages(xe, ttm_bo_type_device, bo_flags,
-> > +				    args->cpu_caching))
-> > +		num_pages += DIV_ROUND_UP(xe_device_ccs_bytes(xe, args->size),
-> > +					  PAGE_SIZE);
-> > +
-> > +	/*
-> > +	 * Only prealloc when the backing fits the currently-available TT space
-> > +	 * (manager size minus current usage). This skips the up-front
-> > +	 * reclaim/compaction both for over-large, user-controlled sizes and
-> > +	 * when TT is already near full; the populate under the validation
-> > +	 * guard handles those cases.
-> > +	 */
-> > +	used = ttm_resource_manager_usage(tt_man);
-> > +	shift_size = tt_man->size << PAGE_SHIFT;
-> > +	avail = shift_size > used ? shift_size - used : 0;
-> > +	if ((u64)num_pages << PAGE_SHIFT > avail)
-> > +		return false;
-> > +
-> > +	/*
-> > +	 * Back off aggressive reclaim/compaction for higher-order chunks here:
-> > +	 * Xe runs a background defragmenter that upgrades suboptimal pages to
-> > +	 * beneficial order in place later, so there is no need to stall this
-> > +	 * user context reclaiming for contiguity. When defrag is disabled there
-> > +	 * is no such later upgrade, so do not back off reclaim here: take
-> > +	 * beneficial-order pages up front.
-> > +	 */
-> > +	ttm_pool_prealloc_fill_full(&xe->ttm.pool, caching, prealloc,
-> > +				    num_pages, xe_bo_defrag_supported(xe));
-> 
-> [Severity: Medium]
-> Can ((u64)num_pages << PAGE_SHIFT) overflow 64 bits and bypass the available
-> TT space check when CCS backup pages are added?
-> 
-> On 64-bit systems, xe_gem_create_ioctl() allows any page-aligned args->size
-> up to SIZE_MAX (U64_MAX).  On an integrated GPU with FlatCCS, adding the
-> CCS backup pages to args->size >> PAGE_SHIFT can push num_pages to or above
-> 1UL << 52 (for example, when args->size >= 0xfffffffffff00000ULL).  Shifting
-> num_pages left by PAGE_SHIFT then wraps around modulo 2^64 to a small byte
-> count, passing the "> avail" check and truncating num_pages to unsigned int
-> in ttm_pool_prealloc_fill_full(), which preallocates up to ~4 GiB of pages
-> for a request that immediately fails in ttm_bo_init_reserved().
-> 
-> Comparing in page units (e.g. num_pages > (avail >> PAGE_SHIFT)) avoids
-> both the 64-bit shift overflow and the 32-bit truncation.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=23
+> Aside: It's insane that this is only used by efi. <grumble> <grumble>
+
+Well, The problem is as we use direct_gbpages_enabled(),
+the nogbpages options can affect this situation where sashiko complains.
+
+But if this is only used by efi, I don't think this makes practical
+problem since efi runtime  doesn't seems to use more than 1GB memory...
+
+-- 
+Sincerely,
+Yeoreum Yun
