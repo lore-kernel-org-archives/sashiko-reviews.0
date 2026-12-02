@@ -1,114 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235249;
-	b=Nfpu/FCBGZudvuoRz65uCQBBwZUVYCWhonjNdVu8hqopabchgxSkvoHBVS1H5gTae+nP
-	 M1/uwuc5FM5kfxFxAdQnRakVlPmfpVjanC9gOK1TQbsVvPxfX5LrnIwTdcknsLvgewDYr
-	 KM5xGYs3bM6bhOaVypIq3xzKuhSVSUEyAFIFi/3crx5q/F0yEedX0PdnJ3a5x9VsvDawz
-	 JC8Y1AcWND28oLWrWmlZrdrIvJUjlq56A2ClPeZIoz+wask0UUy6DQkvtj3GXDZVz74sF
-	 UzqhbBuPpiW+Y6E+BoySUg8NX59NBJc8VkqksOrvf8a0o6K5w2LhWSGVlJGj1En47aw==
+	t=1796236227;
+	b=0aCmdpU9/n2rozBgwuo8XN0yEKmnkEsonbPkPZGXziy/jMTaTrfylcxS3Bv3uqcWGDQQ
+	 q16nWXuXGYJ9Gg43ksLA9gkDs4e+sdLFp/egD+M8R9O33xnxUF9SNAmcGBJBJo7pRvRKr
+	 QWMqg8YcUphXsdlCIyQH0xC1PvI938OHaClTPFcP1hA4+1jobot0oZXRNDLF1fh4R3Exp
+	 fRLTSR5lMW2XbBJUIu+H8mEwaxPY8kp2lLl1bTYiRtwQOQpFFSnGisYktE3EizEoShsgs
+	 PnW4qO3UhrOi2JfaYgZZpMlWmnsx0bUJu5mgJSN0x/j1sKrqBzgjxIP/wtGnYr0+oVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235249;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=NorFQgkTV5u7CXrdpBQ/58KLJzh+XTgDBs7pawBMabQ=;
-	b=hHC0OzdGN6KnKu/OUMtz/kOg70lCp+PY4FTz9bGE6yMuZ6qnWQQ988ORsV8ED9z9NCts
-	 gx0gmC5h/JHP4GeNodFmV72jo8dvgEoBLMLSC5DoBzBx6XRmg/YfcnQmetxNnlT4Wrv8W
-	 yHoCmb6v3WRuSINaJubD1W2z8O0brF7ZPTvy5Y6is+RRnglUcCPxTlJ1H/7axWv8VW1Ca
-	 0KCCk/FeILANYSqVEO3pCpoRcOkBPrTajd5RYS+3m6kND9019lkBFvz+K3HTUkbOm90eN
-	 tNhh33uqOk543KavSAt0vRkc8c6yHisR8ITwL9+J5Vs9YIKOvSBLxLQ+ljd23WlQUuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236227;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0G/pRCJuM1bZP2UFrEoipnTO41yJOCFBE3nOqpsbjgY=;
+	b=SElALTCPZLVw+7HJhai3ImfMfi1rHNiX2cIga+KRUG3loNNzGRInrKjPnGYfP539ENJC
+	 5ROxbDv7tGaPlyZmWMUxC5hPu8f6JsyQMie+nD/ysOFweKU9Z8SGrEbs8QRiSh5VmQYCI
+	 CsT6AtR8ZtPpCERUY0EZFvNoLURBJvepN4b87If1MAYm4PyA+zpoj/rci0L6DJChbosy1
+	 zDX4EW+KMk54MNRiK3uieZHIeVg1qaUsWmL4TqRFbo9H0XMawHXdQAI2OkS64xnnVOYDr
+	 GjEHDRwIQH2eIwtvSCS+ozuOO4IzqYFR0vV+zzHBAOMOCtG+1YQRcbDnR5K42iuGWiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NmVuPBLk;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=Igalia.com;
+	spf=pass smtp.mailfrom=Igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=SSZjlyr6;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A34A5606A32D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 18:14:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A34A5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 163ED606A688
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 18:30:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 163ED606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=Igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NmVuPBLk
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8a0880a46e7so68995b3a.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 10:14:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796235248; x=1796840048; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NorFQgkTV5u7CXrdpBQ/58KLJzh+XTgDBs7pawBMabQ=;
-        b=NmVuPBLkIA7QJDnA/bvADQT9QMvNqQ4SHpg0LbZlWZmcWFNHOtpTY8aOu4rQYJMoz0
-         SdjNkdB2paWHpjsgQjNWWAL24iRwIsZzDCRraJZ7VlPvTM+O95CR/oeuUCNId2hMQbeV
-         jDsGRksanH/ff8N+cYJFeopfpTESO+BV26BLrmN0hhdFY2LVvojQc+rJtyhOycaXhNaK
-         CyTlg5iddFiyueZRY7eFcigZuX1HA6vtQbL1pxidWpuYkCeYrRYSlQ8JaYjTsHpVNnpN
-         a9OnOqaOEH6cvoY5MiS9kC4QGpm3h1SWdIf7N2PwuBqnYrBrfn9ZmSJlDl6GAAe2Rga7
-         sNNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796235248; x=1796840048;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NorFQgkTV5u7CXrdpBQ/58KLJzh+XTgDBs7pawBMabQ=;
-        b=pfr7D9ilARNedFUQhljqQ+rIQcGhciE1uzC1kHS+ZCXLvLT2OyuUrsUKEQrC3Y+M3w
-         ua3C2zLuHL8aXQyn+h2M8hEGyBhr0if5MJFCDbsdaTXYJJLSY+9HZh2mW0qCNh9ztaqy
-         6jJPlqpDYMnMYsI9bnU1mI4GMJB9M9bHcoJ42YK0LxOECuiuxlBC0pAPz8VY49gcox3i
-         yBOLZzmkkD4e8V9x1XCKCON5+MbACbe5T3XhoGTvriChpioCR9BPYO5Qxmw5A0xrf4zq
-         gU+LIFHXU5Th1Hh0BrloojGwQtE/uUUOWm7E9cnEsfcJBy1Fkwrtye4C0cV9W21sp41l
-         1gPw==
-X-Gm-Message-State: APuU4Z+mgIki/sI/J3Mw/wjpZPQDRr2aUgaWf4aBrtD9WDodi6h2Jphn
-	PKTBKH5+jQaCfthBAKxDhzOp3mY1K2j2OPk+GFmL01DpNq/aKqTC5H82S/WRmFwU1f8=
-X-Gm-Gg: AZFdTZdD5qMNa4Ked+I3g9Ln56nDXHgKlifP1V7IKY5a7BF/nQ6acFjxbVK8BVPOBRq
-	l1zSiSH7nvCPkPVTimmDcsCU5F8SWKYp27zJ3pxcKjpD3BxTmNl1onh2HV2Iq6WctNg1DcNeP5B
-	oRQiqQ2c6ECEYUtn6RnXNYUWd4DQWD7NWffepObUJLv9Ap08isU4Z0mEhky9U8tUAtjjP6REQPQ
-	WBiO+JS47de4xy9sWY2/QMdSCQK6JHNd9yIrri0aXUetUc8XwAQqM6TJSedzCq7/sNTutVvJaF7
-	0V8s6TXrAlJr6NoNKw4zGuziglO4HHarj32ro7uSK31RZv/z0VkqJeTHfOaA55YEV8r74DmMkoe
-	ddH0Xra+PJb8PZAnpxvt909iIqxRG9/SPceWsOJ+lmjEG3Kd3WhnXhzgXJDJqe3gzTNRX3BwMlX
-	h5v+HjGYblZGDB9vc61pkMn0tXjhqUHcXcCnIouf56xqYraWD8CbuiU42K1FaZZz+T8itwHyU24
-	2skZtB5/+84mXQnXYYFTJtdZ/KnVbPuvgyynV8I2ywXHBx6n79PQnfETQoKnA6ZNhxjvAm5KOa+
-	nq0gqeqjEKV4pyWI/SkVUV+J1gsrgZVNzfdv3fM0OohapU+SfWLFpF8UWCO2bzZ6iKrp
-X-Received: by 2002:a05:6a00:3d04:b0:8a0:adf:cc11 with SMTP id d2e1a72fcca58-8c7de586f85mr30589899b3a.41.1796235247748;
-        Wed, 02 Dec 2026 10:14:07 -0800 (PST)
-Received: from KASONG-MC4 ([101.32.222.185])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45756sm22490336b3a.27.2026.12.02.10.13.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:14:07 -0800 (PST)
-Date: Thu, 3 Dec 2026 02:13:51 +0800
-From: Kairui Song <ryncsn@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
-	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, damon@lists.linux.dev, 
-	Ridong Chen <ridong.chen@linux.dev>, tj@kernel.org, mkoutny@suse.com
-Subject: Re: [PATCH v7 17/19] mm/mglru: make PG_workingset helpers work based
- on folio LRU refs
-Message-ID: <axBUhDdR2T99ILo5@KASONG-MC4>
-References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
- <20261202-mglru-fg-v7-17-5965a96d86d0@tencent.com>
- <sashiko-outbox-244214@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=SSZjlyr6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=0G/pRCJuM1bZP2UFrEoipnTO41yJOCFBE3nOqpsbjgY=; t=1796236224; x=2111596224; 
+	b=SSZjlyr65j6TtJZVEKTCiw8tngbaKOBmoEchtgBy4ElnXP0qBSb3zrCeNBBfIULlp+UMT53hvKm
+	gUZWNa4kUMyDLWkH3OMZDAFHtNGSwDVyaS0PsfWFCAkB8aCtSms1zyqaF2LQFgPk473VMORQ6WLpS
+	uofITD2/t7+d6G5u9dIBolXBWQCVSRzTxuLenHcnDEyxAALaYGxqofaX9Gmv5baJBWwqMErRMFTY8
+	4uX6n3T5d4Yc9b0im9ABusgjUguQIyMDajziJTMi1aE6HWfZZIXJzyVtwnINuB/0IWrZiOFzV0TI6
+	2cFAILzViaZmalimJXF+p3lK0sl1fC7ES4bQ==;
+Received: from c-73-157-168-91.hsd1.or.comcast.net ([73.157.168.91] helo=[192.168.1.133])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <John.Harrison@Igalia.com>)
+	id 1xYp5r-00000001IEh-3IF4;
+	Wed, 02 Dec 2026 19:30:15 +0100
+Message-ID: <bdb8b103-55ff-43df-adc7-4f035ea7e8c5@Igalia.com>
+Date: Wed, 2 Dec 2026 10:30:10 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -118,140 +59,97 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-244214@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 1/7] drm: writeback: Refactor drm_writeback_connector
+ structure
+To: sashiko-reviews@lists.linux.dev, Suraj Kandpal <suraj.kandpal@intel.com>,
+ dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Cc: wsa+renesas@sang-engineering.com
+References: <20261126042835.436307-1-suraj.kandpal@intel.com>
+ <20261126042835.436307-2-suraj.kandpal@intel.com>
+ <sashiko-outbox-234745@kernel.org>
+Content-Language: en-GB
+From: John Harrison <John.Harrison@Igalia.com>
+In-Reply-To: <sashiko-outbox-234745@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 08:35:26PM +0800, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm/mglru: race in madvise_cold_prep_folio() calling
->   folio_set_workingset()
-> --
-> 
-> commit e2fb2c7a825775390cc63d4b84ea016b798c9ab7
-> Author: Kairui Song <kasong@tencent.com>
-> 
-> mm/mglru: make PG_workingset helpers work based on folio LRU refs
-> 
-> This commit replaces the page-flag generated workingset helpers with inline
-> helpers in mm_inline.h so folio_test_workingset() checks the folio LRU refs
-> count and folio_set_workingset() warns if called on a folio on an MGLRU
-> generation list.
-> 
-> > diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> > index 65bf16503b8bd..4dac237f5f57a 100644
-> > --- a/include/linux/mm_inline.h
-> > +++ b/include/linux/mm_inline.h
+On 11/25/26 20:47, sashiko-bot@kernel.org wrote:
 > [ ... ]
-> > @@ -559,6 +574,21 @@ static inline void folio_clear_lru_refs(struct folio *folio)
-> >  		folio_clear_referenced(folio);
-> >  }
-> >  
-> > +/*
-> > + * For the classical LRU or isolated folios only: with MGLRU the PG_workingset
-> > + * bit is part of the folio refs count maintained by folio_inc_lru_refs(),
-> > + * a raw set would corrupt it.  The warning below catches folios still on a
-> > + * gen list, the classical paths in the switching window only see off-list ones.
-> > + */
-> > +static __always_inline void folio_set_workingset(struct folio *folio)
-> > +{
-> > +	unsigned long flags;
-> > +
-> > +	flags = set_mask_bits(folio_flags(folio, 0), BIT(PG_workingset),
-> > +			      BIT(PG_workingset));
-> > +	VM_WARN_ON_ONCE(lru_get_gen_flags(flags) != -1);
-> > +}
-> > +
-> >  static __always_inline
-> >  void lruvec_add_folio(struct lruvec *lruvec, struct folio *folio)
-> >  {
-> 
-> [Severity: Medium]
-> Can folio_set_workingset() race with lru_gen_change_state(true) when called
-> from madvise_cold_prep_folio(), corrupting the MGLRU refs count and
-> triggering this warning?
-> 
-> Unlike shrink_active_list() and workingset_refault(), which operate on
-> isolated folios, madvise_cold_or_pageout_pte_range() calls
-> madvise_cold_prep_folio() on a mapped on-LRU folio while holding only the
-> page table lock:
-> 
-> mm/madvise.c:madvise_cold_prep_folio() {
-> 	if (!lru_gen_enabled()) {
-> 		folio_clear_lru_refs(folio);
-> 		if (folio_test_active(folio))
-> 			folio_set_workingset(folio);
-> 	} else {
-> ...
+>
+>> @@ -2691,19 +2746,24 @@ struct drm_connector {
+>>   	/**
+>>   	 * @wb_initialized:
+>>   	 *
+>> -	 * Set when the connector is embedded in a &struct
+>> -	 * drm_writeback_connector that has been initialized through
+>> +	 * Set when @writeback has been initialized through
+>>   	 * __drm_writeback_connector_init(). A plain &struct drm_connector may
+>>   	 * be created with DRM_MODE_CONNECTOR_WRITEBACK without being a
+>>   	 * writeback connector, so drm_connector_cleanup() keys the writeback
+>>   	 * teardown off this flag rather than the connector type.
+>>   	 */
+>>   	bool wb_initialized;
+>>   
+>> -	/**
+>> -	 * @hdmi: HDMI-related variable and properties.
+>> -	 */
+>> -	struct drm_connector_hdmi hdmi;
+>> +	union {
+>> +		/**
+>> +		 * @hdmi: HDMI-related variable and properties.
+>> +		 */
+>> +		struct drm_connector_hdmi hdmi;
+>> +		/**
+>> +		 * @writeback: Writeback related valriables.
+>> +		 */
+>> +		struct drm_writeback_connector writeback;
+>> +	};
+> [Severity: High]
+> Can placing connector->hdmi and connector->writeback in a union corrupt
+> memory during writeback connector teardown in drm_connector_cleanup()?
+>
+> drm_connector_init_only() unconditionally initializes
+> connector->hdmi.infoframes.lock for all connectors, after which
+> __drm_writeback_connector_init() initializes connector->writeback in the
+> same union storage. When the writeback connector is later cleaned up,
+> drm_connector_cleanup() unconditionally touches connector->hdmi fields
+> before and after drm_writeback_connector_cleanup():
+>
+> drivers/gpu/drm/drm_connector.c:drm_connector_cleanup() {
+>      ...
+> 	if (connector->hdmi.scdc_work_initialized)
+> 		cancel_delayed_work_sync(&connector->hdmi.scdc_work);
+>
+> 	if (connector->wb_initialized)
+> 		drm_writeback_connector_cleanup(connector);
+>      ...
+> 	mutex_destroy(&connector->hdmi_audio.lock);
+> 	mutex_destroy(&connector->hdmi.infoframes.lock);
+> 	mutex_destroy(&connector->mutex);
+>      ...
 > }
-> 
-> If MGLRU is enabled concurrently via /sys/kernel/mm/lru_gen/enabled,
-> fill_evictable() can move the folio onto a generation list between
-> folio_test_active() and folio_set_workingset():
-> 
-> CPU0                                  CPU1
-> madvise_cold_prep_folio(folio)
->   !lru_gen_enabled() -> true
->   folio_clear_lru_refs(folio)
->   folio_test_active(folio) -> true
->                                       lru_gen_change_state(true)
->                                         static_branch_enable(&lru_gen_caps[...])
->                                         fill_evictable(lruvec)
->                                           lru_gen_add_folio(lruvec, folio, ...)
->                                             /* clears PG_active, sets gen */
->   folio_set_workingset(folio)
->     set_mask_bits(..., BIT(PG_workingset))
->     VM_WARN_ON_ONCE(gen != -1)  <-- warns and mutates MGLRU refs on-list
-> 
-> Because set_mask_bits() unconditionally sets BIT(PG_workingset), it
-> modifies bit 1 of the MGLRU refs encoding while the folio is on a
-> generation list.  With the per-folio active/inactive accounting in commit
-> "mm/mglru: folio LRU refs based active/inactive number accounting", if the
-> folio reached refs == 1 before folio_set_workingset() ran, setting
-> BIT(PG_workingset) bumps refs to 3 (LRU_REFS_ACTIVATED) without updating
-> the active/inactive LRU size counters, causing permanent NR_ACTIVE and
-> NR_INACTIVE counter drift.
+>
+> When spinlock_t is enlarged (for example with CONFIG_DEBUG_SPINLOCK or
+> CONFIG_PREEMPT_RT), the fields of struct drm_writeback_connector
+> (including job_lock, job_queue, fence_lock, and timeline_name) overlap
+> connector->hdmi.scdc_work, connector->hdmi.scdc_work_initialized, and
+> connector->hdmi.infoframes.lock. Populating connector->writeback can set
+> connector->hdmi.scdc_work_initialized to a non-zero byte and overwrite the
+> work and mutex structures, causing drm_connector_cleanup() to pass
+> writeback fields to cancel_delayed_work_sync() and mutex_destroy().
+>
+This seems like a valid concern.
 
-My bad, sorry about this. I got it right from v1 - v6, but while doing
-rebase in v7 I missed it. We just need to squash this here:
+Simple option is obviously to just drop the union. More complicated 
+option would be to gate all accesses to each branch of the union with 
+test against the connector type.
 
-diff --git a/mm/madvise.c b/mm/madvise.c
-index c6c2e8189f4b..7603d56a94fc 100644
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -371,7 +371,7 @@ static void madvise_cold_prep_folio(struct folio *folio)
-        if (!lru_gen_enabled()) {
-                folio_clear_lru_refs(folio);
-                if (folio_test_active(folio))
--                       folio_set_workingset(folio);
-+                       folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
-        } else {
-                folio_test_clear_young(folio);
-        }
+Does the union really save a significant amount of memory? I get 
+sizeof(hdmi) to be 432 and sizeof(writeback) to be 200. So saving 200 
+bytes. Is that really worth the extra code complication and associated 
+risk of future bugs?
 
-> 
-> -- 
+John.
 
-In the next commit there will be a conflict, isn't hard to solve, the
-diff in next commit for this part will be (just rename folio_set_lru_refs
-to __folio_set_lru_refs):
-
-diff --git a/mm/madvise.c b/mm/madvise.c
-index 7603d56a94fc..a4a4df9f627c 100644
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -371,7 +371,7 @@ static void madvise_cold_prep_folio(struct folio *folio)
-        if (!lru_gen_enabled()) {
-                folio_clear_lru_refs(folio);
-                if (folio_test_active(folio))
--                       folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
-+                       __folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
-        } else {
-                folio_test_clear_young(folio);
-        }
-
----
-
-Hi Andrew, do you think you can help update this part? Or I can send a v8
-later to cover this.
