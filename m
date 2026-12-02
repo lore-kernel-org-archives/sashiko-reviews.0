@@ -1,58 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796241461;
-	b=WcMJszX5EaYxL/zT1GEEcqs4BzC3PHVpLTahUQrhlBtZYz3G1FFNbBzPhsmIqXqh5sic
-	 ++eYnYrT2AVxUneYKXE0YF9SQj90flPYmW4VqzQIlIwhUca7OMM+Kr7GX2pPeJP3HVi5D
-	 IVjN0KbDilpU1piC7yblNORXPR02xNgDBFEAHZO+amx7PO9CSx7R0XbYljsOswoXeL+yY
-	 qODUcOCy1NaMeYDNiKMRrmdL66SiTbsIzxRi5Khm09A4aAohOUAQuZZFyUj2MCa2/RNaM
-	 JNlDSSiGgj4UoE8M0vp/zRyosdO9VfQk+VjHXR+1YittkI3WGyKXe6eyjoY3bQNGW6g==
+	t=1796241802;
+	b=gy/3UIuI24l5agujT11fH8vQnMlT5S09XdCdYabivXxUIJ4y2vUtUHO9ZqST+8AuxftJ
+	 JV2Uk32tKa3NufTo1FPMYpexQi5jA9CfHdFfgk/j4plMjpnhLYgbTs80XEVH9BPjq9Yrl
+	 8lTxh1pGUiTC002yfh/4V/vCFbHAJfxFlneSadVsbUlFWH24Y2AbDy9Ws63KsePiNjHw1
+	 QHyIUP8aVAjN4OdsdU/bBC0Am0/U0XsbwbJK9Q6xqPv6oiedhuXXUpNxk6LfvLPu3mmsH
+	 SRhz3o2g8ZXU/DMWar8oblOI68wloxUO6xUXySInPro9WotkbsFF7YLTuBpIAsz7PMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241461;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+LSkKTC8WrS9+ym6glwWp0UMi0IxYXL/19zSV3UkgHA=;
-	b=xmabnrSWXjN1TefVgLtaKU2hj/y7kFBEi2NPRLcSlsjOqMOavYIgostEv/Nr1jywKyzH
-	 axbIBN9pXvLLxRT8cj5Nqhhi9UxGY7KYc1aLVcXK77QV5tqg7RKKnnx5vtgdz6xRMTnF7
-	 B1kK+ivK6TK4I4ohfnQccUbQmlpkXucVHKTcwJcpYcrNaOPa9DTUtUrGrIvvjY9YgJ8hs
-	 wmwWKbEX63BmikSzqf89A2IIfQzZI1hpFTc/ZbZRa8O7NygbYlgKQmR6S7obcAlgO6fGT
-	 NaLuoOg2LK6AAX4m6bVtkCS02Vfbd4enjfJwfOg5xUdWJiTRYkmBTbNnzZVlPnJQvew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241802;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=FJrEO+e96QjMgcM/233cOVSDs23LcEUk+BGYLSeLPB4=;
+	b=dt4kDXRFExNx05djVx6h+Bvh9XGmjk2MZDGIc74gMDRT3KiQivLEjoIkkFehPt2x6uIS
+	 wfhEXqvPnlVsiWJWS+H4pDMpeTfPywbBrxZzmzIOtMV2loeeDmZ+jO+H36RQW4ac9lCXh
+	 bcCh2nluuECXmBxL3bloYXG8PIlEMBtI6DW02HuvAFiF067YDiTYETvJIMRnaj7cPKpNE
+	 fEMslaF3Wr/mchiUEBtxaBFXJMYKDOxlVns3AZh65kLpltSJV/LlE4JFqBX8BYWYVuAQc
+	 i2xBZGd598a7Xlk5KhMgtYh0AH9e65jlEUoPXCjEVR2HEqL248qDO8e9W71LEVUqvwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lWvnu1BE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64362606A336
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 19:57:41 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SSdqa7Zn;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E27D606A685
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 20:03:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E27D606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lWvnu1BE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC471F00897;
-	Wed,  2 Dec 2026 19:57:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796241461;
-	bh=+LSkKTC8WrS9+ym6glwWp0UMi0IxYXL/19zSV3UkgHA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lWvnu1BEi/FoyM+PSYomLZfpSInzmgWm3FORb3AB0mwzcB8P/XXyl8RHSYKEwSXkT
-	 ctXQu88pZ2QKMu40vpE51syisJdO49k74tSe4DOMSA66c702PEE92O7TCnrwzLddS4
-	 pZfdy3szpynVy/AhXE1k18+jyiPgoq8DYMmLaKw/mlxcZ4KOdrApOsGPARQ3nXIW/B
-	 LD6Khw1G1GluoFhwtM9mL6TcQZpPtGjhTLt0JvhcZmeXOB8mFeE3fRZvnR5ouEN2Ze
-	 kFWZfljZo6pT1SsnhqnouWbaCCpNxTlqKkHifMQS6mL9dfPpAOqFBN6i5Nc3SE3RUm
-	 rqCUEMKpM2oPQ==
-Date: Wed, 2 Dec 2026 19:57:36 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Michal Hocko <mhocko@suse.com>
-Cc: sashiko-reviews@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
-	David Rientjes <rientjes@google.com>, Ben Gardon <bgardon@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 09/10] mm, oom: add rcu_barrier before hiding victim from
- the oom killer
-Message-ID: <axB38vHgKASeJ3G4@gremlin>
-References: <20261202095450.296675-1-mhocko@kernel.org>
- <20261202095450.296675-10-mhocko@kernel.org>
- <sashiko-outbox-246219@kernel.org>
- <axB3NJ9PXVomY081@tiehlicka>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SSdqa7Zn
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3CFCB1570;
+	Wed,  2 Dec 2026 12:03:16 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C253D3F86F;
+	Wed,  2 Dec 2026 12:03:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796241799; bh=UiQhi1q58eD+W38/V353gs9hIKPjygdb9qjHoa1ndTI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=SSdqa7ZnNFPbNp/fyRTY8vYyrxe5EE89nTJgTdk3AY30+ZQHioYOpFzRsiBZ80J1a
+	 MX0vhrotBMOoAjmo3zxRhEaAKrpCXGXRyznKlzvsWelhpmwiFOyyPjd/lShLVr2tB+
+	 Ckm8D4WRsgZXOGuYvMvxaxdpMRyKQuAimED0KkqY=
+Date: Wed, 2 Dec 2026 20:03:10 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	sashiko-reviews@lists.linux.dev,
+	Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org,
+	kvm@vger.kernel.org, Sohil Mehta <sohil.mehta@intel.com>
+Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct
+ map 1G page support
+Message-ID: <axB5fhoV2W9lZmZy@e129823.arm.com>
+References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+ <20261201-dummy_ptxp3-v4-12-9dec1da6a49a@arm.com>
+ <sashiko-outbox-243896@kernel.org>
+ <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
+ <aw9DMRzXjaJmTGQQ@e129823.arm.com>
+ <36d2dc8f-0bba-40e3-9d69-d0d3feb9e77e@intel.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -64,120 +101,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axB3NJ9PXVomY081@tiehlicka>
+In-Reply-To: <36d2dc8f-0bba-40e3-9d69-d0d3feb9e77e@intel.com>
 
-On Wed, Dec 02, 2026 at 08:53:24PM +0100, Michal Hocko wrote:
-> Forgot to CC Lorenzo, sorry about that.
+On Wed, Dec 02, 2026 at 11:18:12AM -0800, Dave Hansen wrote:
+> On 12/1/26 13:59, Yeoreum Yun wrote:
+> > Might below fix above issue?
+> > 
+> > @@ -1750,14 +1750,19 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
+> >         /* Map trailing leftover */
+> >         if (start < end) {
+> >                 long tmp;
+> > +               unsigned long tail_end;
+> > +               unsigned long nr_pages;
+> > 
+> >                 pud = pud_offset(p4d, start);
+> >                 if (pud_none(*pud))
+> >                         if (alloc_pmd_page(pud))
+> >                                 return -1;
+> > 
+> > -               tmp = populate_pmd(cpa, start, end, cpa->numpages - cur_pages,
+> > -                                  pud, pgprot);
+> > +               tail_end = min_t(unsigned long, end, start + PUD_SIZE);
+> > +               nr_pages = min_t(unsigned long, PUD_SIZE >> PAGE_SHIFT,
+> > +                                  cpa->numpages - cur_pages);
+> > +
+> > +               tmp = populate_pmd(cpa, start, tail_end, nr_pages, pud, pgprot);
+> >                 if (tmp < 0)
+> >                         return cur_pages;
+> 
+> I don't think that's the right fix.
+> 
+> This will stop populate_pmd() from crashing. But it still leaves a chunk
+> of the mapping empty. The logical error here is that this if() assumes a
+> <1GB area needs to be mapped. With no 1GB pages, it can be >1GB and
+> needs to be a loop, not an if().
+> 
+> I think populate_pmd() probably also needs some better sanity checking.
 
-Apology should be mine, sorry did mean to take a look at this off-list
-previously, just snowed under!
+Sorry. just for a making a while but not change the if() to while().
+and yes I think it seems enough like:
 
-I guess you'll respin given the below? I can wait for that I guess?
+@@ -1748,20 +1748,26 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
+        }
 
->
-> On Wed 02-12-26 16:31:03, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [High] mm: exit_mmap() delays tlb flush and MMF_OOM_SKIP across
-> >   free_pgtables()
-> > --
-> >
-> > commit 1c8250a513b4c920254c3d354feba98a795ac23c
-> > Author: Michal Hocko <mhocko@suse.com>
-> >
-> > mm, oom: add rcu_barrier before hiding victim from the oom killer
-> >
-> > This commit adds rcu_barrier() before setting MMF_OOM_SKIP in
-> > oom_reap_task() and exit_mmap(), and moves the MMF_OOM_SKIP update in
-> > exit_mmap() after free_pgtables() and tlb_finish_mmu().
-> >
-> > > diff --git a/mm/mmap.c b/mm/mmap.c
-> > > index ec55ccbb88055..8974405faf490 100644
-> > > --- a/mm/mmap.c
-> > > +++ b/mm/mmap.c
-> > > @@ -1317,20 +1317,8 @@ void exit_mmap(struct mm_struct *mm)
-> > >  	/* update_hiwater_rss(mm) here? but nobody should be looking */
-> > >  	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
-> > >  	unmap_vmas(&tlb, &unmap);
-> > > -
-> > > -	/*
-> > > -	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
-> > > -	 * killer will only skip this mm if it's already freed all it can.
-> > > -	 */
-> > > -	if (mm_is_oom_victim(mm))
-> > > -		tlb_flush_mmu(&tlb);
-> > >  	mmap_read_unlock(mm);
-> > >
-> > > -	/*
-> > > -	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
-> > > -	 * because the memory has been already unmapped.
-> > > -	 */
-> > > -	mm_flags_set(MMF_OOM_SKIP, mm);
-> > >  	mmap_write_lock(mm);
-> > >  	unmap.mm_wr_locked = true;
-> > >  	mt_clear_in_rcu(&mm->mm_mt);
-> > > @@ -1338,6 +1326,15 @@ void exit_mmap(struct mm_struct *mm)
-> > >  	free_pgtables(&tlb, &unmap);
-> > >  	tlb_finish_mmu(&tlb);
-> > >
-> > > +	/*
-> > > +	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
-> > > +	 * killer will only skip this mm if it's already freed all it can.
-> > > +	 */
-> > > +	if (mm_is_oom_victim(mm)) {
-> > > +		rcu_barrier();
-> > > +		mm_flags_set(MMF_OOM_SKIP, mm);
-> > > +	}
-> >
-> > [Severity: High]
-> > Does removing tlb_flush_mmu(&tlb) after unmap_vmas() and delaying
-> > MMF_OOM_SKIP across free_pgtables() leave gathered data folios unfreed
-> > while blocking the OOM reaper on mmap_write_lock(mm)?
-> >
-> > unmap_vmas() clears the PTEs and leaves up to MAX_GATHER_BATCH_COUNT
-> > batches of unmapped data pages queued in exit_mmap()'s on-stack
-> > struct mmu_gather tlb until tlb_finish_mmu().  Once the PTEs are cleared,
-> > a concurrent oom_reap_task_mm() cannot reclaim those pages from the page
-> > tables either.
-> >
-> > free_pgtables() then runs under mmap_write_lock(mm) and takes sleeping VMA
-> > and rmap locks (vma_start_write(), anon_vma->root->rwsem in
-> > unlink_anon_vmas(), and mapping->i_mmap_rwsem in
-> > unlink_file_vma_batch_final()), followed by rcu_barrier() still under
-> > mmap_write_lock(mm).
-> >
-> > While exit_mmap() is blocked in free_pgtables() or rcu_barrier() holding
-> > mmap_write_lock(mm), oom_reap_task_mm() fails mmap_read_trylock(mm).  After
-> > MAX_OOM_REAP_RETRIES, oom_reap_task() sees MMF_OOM_SKIP still clear, emits
-> > false "oom_reaper: unable to reap pid" warnings and lock dumps (regressing
-> > 97b1255cb27c ("mm,oom_reaper: check for MMF_OOM_SKIP before complaining")),
-> > and sets MMF_OOM_SKIP while the gathered data pages in tlb are still
-> > unfreed (regressing a35b6312255d ("mm/mmap: free gathered pages before
-> > MMF_OOM_SKIP")).
->
-> OK, my primary intention was to delay MMF_OOM_SKIP primarily. But
-> dropping tlb_flush_mmu seems just pointless (well, just to save one
-> branch in the exit hot path) and it can actually do more bad than good.
-> I will fold this in
->
-> diff --git a/mm/mmap.c b/mm/mmap.c
-> index 87b081f85370..0b19c720473a 100644
-> --- a/mm/mmap.c
-> +++ b/mm/mmap.c
-> @@ -1313,6 +1313,10 @@ void exit_mmap(struct mm_struct *mm)
->  	/* update_hiwater_rss(mm) here? but nobody should be looking */
->  	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
->  	unmap_vmas(&tlb, &unmap);
-> +
-> +	/* Free batched pages during unmap_vmas ASAP for oom victims */
-> +	if (mm_is_oom_victim(mm))
-> +		tlb_flush_mmu(&tlb);
->  	mmap_read_unlock(mm);
->
->  	mmap_write_lock(mm);
-> --
-> Michal Hocko
-> SUSE Labs
+        /* Map trailing leftover */
+-       if (start < end) {
++       while (start < end) {
+                long tmp;
++               unsigned long tail_end;
++               unsigned long nr_pages;
 
---
-Cheers, Lorenzo
+                pud = pud_offset(p4d, start);
+                if (pud_none(*pud))
+                        if (alloc_pmd_page(pud))
+                                return -1;
+
+-               tmp = populate_pmd(cpa, start, end, cpa->numpages - cur_pages,
+-                                  pud, pgprot);
++               tail_end = min_t(unsigned long, end, start + PUD_SIZE);
++               nr_pages = min_t(unsigned long, PUD_SIZE >> PAGE_SHIFT,
++                               cpa->numpages - cur_pages);
++
++               tmp = populate_pmd(cpa, start, tail_end, nr_pages, pud, pgprot);
+                if (tmp < 0)
+                        return cur_pages;
+
+                cur_pages += tmp;
++               start = tail_end;
+        }
+        return cur_pages;
+ }
+-- 
+Sincerely,
+Yeoreum Yun
