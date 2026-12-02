@@ -1,130 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796226472;
-	b=WzrJwdITdPtWJV7BIH2MELkX+JfLypY1/HwZ5l7KNTMQqFrBNppD+7IGQswGg9mfpi5f
-	 eo+i94gmES/OQoPvfFDKDfwNB+7sxuxFkCDMvbacznOVidVQkPz4RlhBVfnLsgRCX4HUq
-	 cQjIcbSt9pY3SZ7LeRkMFEqVWRKFv1d4LSKXFzhNcW5EeIE1rG6NzS1KQgg3M40LbM4fa
-	 cHlZTZQ+pGAOYVK9Xk1AjNHIAZ8iCQr4yZDWFcqHunIUYTLf3A2c2U206XoLsp05d8mcI
-	 NzyVUS5syBwAQhUryzhojdK+MWWfjt5gmZmWQfHuUgduW/i8i7dsMO/HYXTaOmmRxIQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226472;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=7rkpsbPvyXnCi9aNJU+L6AXlg9PKa+ARLRY8CNUuZVs=;
-	b=pkM0dstF/Ryb9OEbG3bWMW6KJyD+m8+JlKQ1y82ewswq3cYU0gKqzTBGFKDxjHf/55ux
-	 aPGyCYYW/14YcsIrbuhJmQB3WTPg8BMoI8CBHMO4NgTNMNIpyWIPDwfveh3mKgQHf+EOC
-	 uJXk7PgNQboiTKdONGLwp1JV6O4OGgA5ULxYI5XJ28mHY/bsEakCkIAvlxmTZfOoI1Hjm
-	 LUBKo1b1LJOULOjWJz8S2nidP3FGLWClJ5tr3K7h65GYcDg9/3+l/xScnPEoaZ5WVRrUi
-	 VLuviPif6DDdXAQhd0TvZJqdFHERDVudxUlvqVVkq6jklXao60HYryIEnZJDU2NFPZQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mi7LhZYo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796226838;
+	b=U2/0M4wFUu4geeFA9xv1XFFb5yVhZ10gKqNH2nMa0IMq3LjPp0gFfoCzYYEGDfSahvd9
+	 L9VFKZGJH8ujw6PNjLqBD+87sn6cbscbJIv146N7K/jBiyDi4vLYy9lHDenXJapBoaVD0
+	 OX8b4vl9PrQQZpfV4XiPITukGROfiIecFuImStaNUV7mEUVd1uhgeKvG0090VSnAtckCC
+	 NlP8vEpAVjsNBwfmwdPYrp8f1sC/SzZnJugAuzWW7oaLkO/8GaJiwf+y0+ScpqX1hRWMB
+	 ylRjCzGlCufm5m8lG30lbYK1pI/B8iKzTd0CsM18WmFZk5OcU4swmFK2BkkzkZ+D6Xg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226838;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gmail-Original-Message-ID:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ip+xMat2sl8ArattsXeH9mqTYAZaV0MyGK4qwbEKIlU=;
+	b=h7bJWYmH24vSHnNtdJU3R8GDz2kRCyBM/H8g81wNUfnriFAatDM3cqDCjc/ZXfqCYRn2
+	 8YgrQNWDGxtixEnkk31Oay0Bdc88yYA5CpMiV+iAgI3sSOP48pFN/bD4iWPESZ7Ey8Jph
+	 cu8+0CVsVJzZid86JouPgKpSoo6lVtgMy32MrBKDzrIxN9GM9KuG/2f1juhNFHedCiWRL
+	 TSDVzAHnBkYp99c/+NQjdcG7rPoj7P3GaH9z+iKRsfrPzAtr0GzaZ8Obmgyg55w43Dr/8
+	 Xr8YCbFpCxUxTX0dgRhtDfPxHYbC+V1ZT2Kihi2JVHON7Z0Nhe7rz3W7yLwlVsppBPw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=debian.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8EF606A31A
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 15:47:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A8EF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mi7LhZYo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796226472; x=1827762472;
-  h=message-id:date:subject:to:references:from:in-reply-to:
-   content-transfer-encoding:mime-version;
-  bh=7rkpsbPvyXnCi9aNJU+L6AXlg9PKa+ARLRY8CNUuZVs=;
-  b=Mi7LhZYoBdUvaTFzSMg6uHEohlLhpurZRBu1Rnt/fJWSWpOdEp/8wMsJ
-   ovPBzajKtpmteiAWpZbhU51qPZHxLVT/77jMb7H/fascrLdp3r68Uth+n
-   H+Rb2a6AFzxWoC7P2SFabPwkZwia6eC+qrz7l75xO9h6FyQAjHOFsIgY3
-   lmBlQbloM/4HGM4ZYrKdBRh/mUhsaw3+k605DgPRFtMD6GHZuuVil6SxN
-   QrfWD5GFYPA1tWutpI6F/J7AAu+nfwdQcaX7zPBgOxS0uOw16fTU07EB2
-   QEVZNzWwhDhT/0Yv0Un22uVtb6mPZEk+Wj3KUAn52RmBZ+UQjtzzpT5NN
-   g==;
-X-CSE-ConnectionGUID: QXFtUBUXSZKu/fNszU7Bqg==
-X-CSE-MsgGUID: dwMl0wAfRfiyYVOrrGmUVw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5158915"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5158915"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:47:52 -0800
-X-CSE-ConnectionGUID: u//2RjcBSO2WQv8++lW0EA==
-X-CSE-MsgGUID: xWLVMnoyT0mx7EI3g88XHg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13386949"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:47:52 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 07:47:51 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 07:47:51 -0800
-Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.27) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 07:47:51 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tVSUVS7EslDTAa1yJeu6561LL8mpL9w1F4Fs4KeIZ6PCsg0HOvhSB6xcElEWo5KMI6+UKo6XxkBrtfeSGBM/6N7wBHjjfqlCRBLzikvsgzS1tubB/2H8WtelJcZ4k6sKtrbWxI+ECT1YpsvdU8jxHiF2dViUSeKswYDLBDr62H0BnZrDn8zifOhfawwVlBYjsVNby4FD4jYA9CTSWGTr4yrdX29Fv+Dx+pi7V1kYuk1ZUplSKBmdF0VW8cNKV80s92O3nqWS4mWtcuB28HdQv2Yrd2DlysKFyVVrq7to94IR31+upghl42w1XOG1ZOHwHY+gnOAMs1iyqWzuUY10Lw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7rkpsbPvyXnCi9aNJU+L6AXlg9PKa+ARLRY8CNUuZVs=;
- b=aOBlSQbE6Qof+clxstN0EOFRNH9JGX4NHGOeEpmEjfO/BiY7lNMbdsi+1kbq2dI+qZ3xIILP4tY0UKdFEUXs5nIGuhmjEHUphTBmMS/m8BOc6j+JFlHqHqpGmxefk6YmSAWYyjkua/2Jr69N1doZTnFIAWBW2vLfROUS28WjL57KU4cGeBui84+QJs8Cf7PPrvy5LANSsM1mUE13t+U7/yHNHsVxXWIFp87ilwCyyXfTy76E5OygJUGFgVCnf8wHYUwf6Wug1RT1L7ggqm3K5UcY/pKWEWQO1sE4oRsnOYAxJCLtuqeTpyajvTX3JgfNRI/gBUGn9brZwKCQkUhijQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from FT1PR11MB960200.namprd11.prod.outlook.com
- (2603:10b6:170:25::23) by DS6PR11MB816619.namprd11.prod.outlook.com
- (2603:10b6:8:528::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 15:47:47 +0000
-Received: from FT1PR11MB960200.namprd11.prod.outlook.com
- ([fe80::cfb1:f811:62bb:fa65]) by FT1PR11MB960200.namprd11.prod.outlook.com
- ([fe80::cfb1:f811:62bb:fa65%5]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 15:47:47 +0000
-Message-ID: <d0aec2b0-34af-4d37-b11b-f8c1a0582d39@intel.com>
-Date: Wed, 2 Dec 2026 21:17:38 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 01/10] drm/xe/hwmon: Initialize fan-control backend and
- table cache
-To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
-References: <20261202125637.1581881-1-karthik.poosa@intel.com>
- <20261202125637.1581881-2-karthik.poosa@intel.com>
- <sashiko-outbox-245840@kernel.org>
-Content-Language: en-US
-From: "Poosa, Karthik" <karthik.poosa@intel.com>
-In-Reply-To: <sashiko-outbox-245840@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0014.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:179::7) To FT1PR11MB960200.namprd11.prod.outlook.com
- (2603:10b6:170:25::23)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B01606A31A
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 15:53:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67B01606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-862d919fb1cso6495330a34.0
+        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 07:53:58 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796226837; x=1796831637;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ip+xMat2sl8ArattsXeH9mqTYAZaV0MyGK4qwbEKIlU=;
+        b=LiEQ2zXFsUCC1WijIVBCpkYgGzq9YH2WZ/mlLEUtLg0tey9IVg4udSXkuEpByG6xRq
+         NQ49PPX6pF2hF+fidqcgy8OwH3lpc8eE4aGvWe13axpVLGVpesxwyZnBCovwsK3z+qyW
+         zUwCvBvn6+wq2SfcgTefr4O02olb5VjZR5TtRfLI6MrlP8PfavuxHBrzq0PvyiQfygjn
+         h1YXcIuFqWpjrqQsN349SekF1OggC3wAeFFFIlvWBodJSPgO9ubOC7puc4u65z1Pvbcj
+         W4ESM2iHitcLBHdVTFr8r9Ino+DRoZHUHc4fEGh72C+uiWdEe8/NBT4b5oLFhEuVQxnP
+         DNww==
+X-Gm-Message-State: APuU4Z+HnV7CZ4gP+MiM6sAtWu2iYHbCYQQ1b+Zuz8pfvqi37qY8sf+I
+	jUStWBlRvPiDjSwaf+SLsB7VijsfAC1wVgC4v3ZWMmPr/x7memal9EF9qtE7b8g=
+X-Gm-Gg: AZFdTZcV6yL3C5V7sPPOE5OGKFTA+NWZTW/sa0tWVW3bMfa1u0uhbgJZR/BAvEUP2Mc
+	oWgSnLnYku3fPAdzh8dGfpLCY2vX5M3hlIreCjHA4pxP/tG12SBfQQ/mlCC6NiZ156+hNArF4gN
+	yKE0JPweu0qHbflTGhGlfmHn0qrhdkWYD1DOIOXlgwfZzhbziswfx6UhGHDuqIGtfRzfjV9zbUx
+	uvFJBUJnN7E4Fj3B+ANnZoEvX8Rj+ucBmEdqpW2tpq3Cx3AZSbTSpT3MtI7ATsOKHkbxQMYZmXn
+	fbUiYWyExLSBh0K3xt2PLMyZZQdbX8zyPV0Dsmw9uSVju77RGNcJjZBjqPl31j1KRdpbDkavkXj
+	FdiNt/SShfE6YVYINR185AYvwe1+4JcGZOWdmbJBSNEyNy5mxCPCdyPOZFjOeok4y/JJyga1D4v
+	VXIJwiZSuBc+SjNq8XjlNAAYftp8eFACDNQTGnb4TcoWhswOO/kGTPKD2sf7ZG+Y9Ny5p+Qzrdy
+	OQWzzI+PiZIA0CHC9zoZBZdjiNYy9bZvARApKWVo41QVO2eIayMGSprxwqKqttftZwR01JLHLhd
+	adNrKWx2FzjRwowEx23Y9ZyjeuHt5wfJ2FSdOLeUVz4r5nKTxotD7QFqQNg/Ms9La6EdnM+uRYK
+	yZlNl9XYDNnakMyBNhsFMZ3nF
+X-Received: by 2002:a05:6830:2b21:b0:862:a48e:24d0 with SMTP id 46e09a7af769-86315963916mr42568116a34.24.1796226837301;
+        Wed, 02 Dec 2026 07:53:57 -0800 (PST)
+Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com. [209.85.160.49])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86316822ad4sm28168885a34.3.2026.12.02.07.53.56
+        for <sashiko-reviews@lists.linux.dev>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 07:53:57 -0800 (PST)
+Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-451a49abd8aso12309441fac.3
+        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 07:53:56 -0800 (PST)
+X-Received: by 2002:a05:6870:b0d6:b0:4ad:8667:442f with SMTP id
+ 586e51a60fabf-4bc8289cfebmr37306178fac.25.1796226836614; Wed, 02 Dec 2026
+ 07:53:56 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -134,190 +80,150 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: FT1PR11MB960200:EE_|DS6PR11MB816619:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6e933fc4-64d6-45c0-c959-08df508b9ce0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|10067099003|56012099006|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261009223027099003|261028144727099003|261102123227099003|18002099003|22082099003|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: clgZspJUp+QrWnAJ4KWzlE1MFgDU6469aVI1+zKcoy085A9X4/cIPUEUFmbB1zZzeS8Eeu1ry9Trh7W7igYK1vztnAZAeYPHvYjoECjssDuKATBpowAXfR/YXHUgE5JyTA6yWQV36k0XQo/0KhvnjvrzJdaO7UGvnQc12ipibH7TPvrEbQ3jeGMGXMaHhEv4nWt8qcPmVh5BOPCq24mqZFXaYTbG+TXR7cszIiNWKwWicAPBDwmkhjVFK8i1rh7Hxv46RHG4QtVLp9VhiKUGsqzXaGxDXVqTODEXemrUqg1xo8l0fbLzDLkSwuQgnkPfny4dUa8O9TvY42e9C763mGsXLyjvhr6ZMoOet7RdG+uqGEplXIRDcvAfgsZ0muy5OUvim3uiWNrPpCQAST5LfcXd6M46QMl9GY8NBwKeeW51Mnjq207nVsODZ3COfrbLQrRfSl/xYX2m9ikmYHYml+BcB/bu4WMNFp6UlTHvpGOKB2DKHIAc4g0Jhm9pz7B6Bv+q9L9+bmcR2Tk/tKS9jFKOGr537vsamQAG+xrjcpRp/dZiPczmo+fI3Bv8Q+xn6PqL1aYZS1Sptlh5Ma5qsvz+eb3NKax/mFifJjycOydmBVVWQACwc5Eou8W/WMyMcDY5PfpwWf22ASr6xGVw3CHbMVaX41K+j//uzDG2D2U=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:FT1PR11MB960200.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(10067099003)(56012099006)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261009223027099003)(261028144727099003)(261102123227099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WjZIaitTQ1Q3bFBWSTdUTCtyZExkMGdVSjZnUnVXM3lkNnNKejFCMXdqZnZB?=
- =?utf-8?B?a2pCNEdHekdtckFoWGdxcEZJUk1zSmswcnVyOEl4eTAyUlQ5WnhISEJ6ODlu?=
- =?utf-8?B?VWlTcWZ5djFEd2dudXFsTnZxZ2NDak4zTjIxTFV3Rlp0UDRIWGdIM2FOK29B?=
- =?utf-8?B?Z1ZQMlp6Q3ZNMVpwdHhySWNIZjVPb0hEaWJHU0ZQaEswZGRqZjRrUzBoc2lp?=
- =?utf-8?B?L1J6djFYa3Vpenp0RXkyQW9nUWdsb2hkQzV4eFFNcFEzdWFQQWlIcVg1VTcz?=
- =?utf-8?B?bUhWaW1IeTA5RE5SOUlUcHp2RzNxYW5IaE1vQ3Nxd29UZkRCdnlrU0xZZmp6?=
- =?utf-8?B?cnhCVDFOR2lOK2twYnJ1d2xXYTgwK2ZlUkd2Mk1tNTI1eGtsWnR4UTU3UHQv?=
- =?utf-8?B?bzVueHNYOXlUb0hEd2EwYWdrbkVuZjNJOXBCZFNJQ1dKOTFSOFZJVDFtci9a?=
- =?utf-8?B?cDJTWndzQ1djQ28zK3BJRTUrTjR0SmoxM3JHYnBrYnhBUERuYzVoa1hoQkpP?=
- =?utf-8?B?MXlOd0orTlplczA3MGt5U1EzZlZpcHNES20wWTN6amNwOEtIOFpBUEdNTDRP?=
- =?utf-8?B?WDdpWXNzUElEREZ0TU4zNGNZUERTbVdIY2NSL1hEZE5HZFgzL3VQQnpjeUlD?=
- =?utf-8?B?cDRuN2IzOVJtUVNWbXdCSDBuT3ZVQU0zZk54MUxraFVWaWJxUGJSU0VOemZR?=
- =?utf-8?B?WWpBVHlTK0IwNlZ0bVRPOTZmd3FJa1NxTW9MU0NrRmR0dWtBZHJtQnZnZjVH?=
- =?utf-8?B?Q0dLMDJEN2NYZHBnNTNrRElBUHZrdnZ3cjJ0UmVUMGRJNXVuQUx3TjE2K0FX?=
- =?utf-8?B?VG8rRmZLaFd3NHBTdzUxTWErWjlhNzZDWlhZekMrSVVGRjhid3B0UFdaVG4r?=
- =?utf-8?B?bHVxbzRVSDB6WGZyRU4wSzRPeTM0VHNzWDJ2V3VZYUJ1QnlKbVQ5N3REYUlG?=
- =?utf-8?B?UnVCNlVMYWJlSUhzR280QlU1SFpHM2RYTkxHUFNXTG1PUDlEMjd2MWh1ajZQ?=
- =?utf-8?B?TVEyVXBzcEhOemtqWDZWVTkrcDRKZWw3MVZxZVo2cmdvSnNndHIrQ2p6L2tI?=
- =?utf-8?B?K2d1eU13YURQSnhOemF2Nzk3Q0hmbFRoaWRxMWFuYnovYWZlcU5Fdzg2RVFN?=
- =?utf-8?B?MVVtOG93Z1RrSTlHVXhpa2dtMTNZUm5IQTZNZ3lnY2loUzB3M1pUMjR3Y0ZQ?=
- =?utf-8?B?N3BGQkRsdjhPQ2p6dGJPZ1dZaHZENXJSM1ZTazVSMENzckY4eldaR0ppbnNy?=
- =?utf-8?B?VTJUVys0VzFiZmZkbTJYdlE2UG16R0dLZ2ZNcDFzR0dqT2xWQitsbzUwbTVV?=
- =?utf-8?B?dXp4ekJBYlB1L2UyMzJWRnErKzJCSmZMNVJpVFBmZk1jd2hmaWpwMHpDRFdN?=
- =?utf-8?B?dW1CYnMxTFRHR0l0dENaL004K0kvOXAvZUpneHA4SnNSLzdqWTJKOG0wY2dH?=
- =?utf-8?B?M2pNOFdVVTNFNXA1SlBsY3BNSHQ1SWZudC90OEVIU2hjZTJEZWNuZUlGT0Mw?=
- =?utf-8?B?ak8vTitwZXp6MXFYMmhCSGp1cExmWVQwQXlDUDMvdE5BcG45QnFGeU5ZdWdX?=
- =?utf-8?B?azBVSnpNc0RlSUIwcERwNnVtNHcvYzdzRVQydGlTYTlxYXVWNFJvTHpTQlIy?=
- =?utf-8?B?Q1MwVEt6ZUEySEs3OGxRZktDYUV0cU0xcXZSZTQ3UWN0TER0cjhZYnkwM1BR?=
- =?utf-8?B?YVA5OGNqMFdZVjE1R0p1RUMzcDdZWHBOUysyZGhwTHo2R3krWG1VV0p2UkFl?=
- =?utf-8?B?dEg0dENEQzFWcjNQaldIWHJlQkJGcTA0RWpCTEovaHNQTnV0TlZ4SFlIYTVp?=
- =?utf-8?B?Y2Y1WHoyRzhGVlZlb3loejZtSWVFTG9GM1dHOFNtS1FPdy80aWFXUDVVQStZ?=
- =?utf-8?B?MlZzV20zMFc4Y1lZeTV6QXdjZnVUd0h6MXY3T3kzK2JJR21XdDJJTWx0QUJ4?=
- =?utf-8?B?WW1MN1NSN1d4ZDllNjZOYmV4a3hUSVh6ZVJNM3BNeDRYZ0pHSzFqVURzSm1X?=
- =?utf-8?B?MlV5YmtJWHFWOHF3Uk12MWtzYVZucnJiZERxakx5dkJGRmEvU3gyZ3BLdTdZ?=
- =?utf-8?B?US9xMk1HUFVaYi9ERmswelNYcjhGK1Arb3hsZUFYQjJiU2U4Qmo1WWpuclZK?=
- =?utf-8?B?b2l2eHkvcXFJSXE3cUJDOUw2SUZ3RURuSUVpQ2ZiV2pNVVdZNnlrODlYR0ZZ?=
- =?utf-8?B?SDVhM1FueDZOWW5PeDhxdmhsUEJvcmdzUDcrNWl2YU5Nbnc1UTZMVkk0Ymlm?=
- =?utf-8?B?V3ZHZk5VTC9qUG5FVitqT0NCaFVMU05waWtrNU53cXplNGJ4T2VFNkRSYUN3?=
- =?utf-8?B?MERxTWlCR0hDaUpBYmQwQ1RVOGJZd2w5OXdVejdkQzh1YXRLVmhWUT09?=
-X-Exchange-RoutingPolicyChecked: dliyncGfFAXDK1a5OA3FCTk44roT2GZOEB+HcGe/OJ2BTnWxDtlhucmLDmToov6zu1Epqo56yPG3oXC8RVTNC9gl7ZemtbHQ7mZ+fBy+D9UbPX/NgH0fRno6bXqqWEgKfQy/k18yG4XCJs1VlHPvzxOTyZUXfz6EbFzXDZP19FbnILgrWiutFdlBc5Th5gs+WZAgVmbsSWwLFY2tbdKMBjIHblGuFVK3bwmZQ86tsxBZE0tiU87lTQwjD7mLhaozv1ZfcqS6ZWOdtPXWRaTrv+DAweShfUe5X3qKjfQwouj09z2j+EJNX/twrzVmDqc6aRqRo+fkTl16eQ1sOGp62g==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6e933fc4-64d6-45c0-c959-08df508b9ce0
-X-MS-Exchange-CrossTenant-AuthSource: FT1PR11MB960200.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:47:47.5634
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: DZsFy6AuqsoX2qvRxzjG9nCddEfQqbsC4caBn/4h6NYCPb5CSDCC7YJYQe4Yklfw4ir6bHK6SIiXN9fM2rGQwA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB816619
-X-OriginatorOrg: intel.com
+References: <20261201153214.25157-1-fourdollars@debian.org>
+ <20261201153214.25157-2-fourdollars@debian.org> <sashiko-outbox-243637@kernel.org>
+In-Reply-To: <sashiko-outbox-243637@kernel.org>
+From: "Shih-Yuan Lee (FourDollars)" <fourdollars@debian.org>
+Date: Wed, 2 Dec 2026 23:53:44 +0800
+X-Gmail-Original-Message-ID: <CAAT15mPCm=b5g-yYOELTzfAq08n2xoZQWf=28BsCzisoynYMMA@mail.gmail.com>
+X-Gm-Features: Aa3M54p__Vggx3igGiVPYqciYFSTWNKNlmSWVOjN6x_tJwXofKdKCHoh7PTFTfs
+Message-ID: <CAAT15mPCm=b5g-yYOELTzfAq08n2xoZQWf=28BsCzisoynYMMA@mail.gmail.com>
+Subject: Re: [PATCH v1 1/2] ALSA: hda/cs420x: Add CS4208 TDM speaker fixup for MacBook8,1
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-On 02-12-2026 18:35, sashiko-bot@kernel.org wrote:
+On Wed, Dec 2, 2026 at 12:05=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] drm/xe/hwmon: spurious warning on DG2 in
->    xe_hwmon_get_preregistration_info()
+> - [Medium] ALSA: hda/cs420x: lock inversion between gpio_mutex and
+>   runtime PM
 > --
 >
-> commit 038329fd7e943a8ca271fe720ffbfae8ffd4a54f
-> Author: Karthik Poosa <karthik.poosa@intel.com>
+> commit fa5307267e50e6ff89619572855f03b4f32adc6e
+> Author: Shih-Yuan Lee <fourdollars@debian.org>
 >
-> drm/xe/hwmon: Initialize fan-control backend and table cache
+> ALSA: hda/cs420x: Add CS4208 TDM speaker fixup for MacBook8,1
 >
-> This commit initializes Xe hwmon fan-control support by detecting enabled
-> fans through a bitmask and caching firmware stock fan control points.
+> This commit adds a CS4208 fixup for the 12-inch MacBook (MacBook8,1) to
+> configure its 4-channel TDM digital speaker link, pin defaults, vendor
+> coefficients, and GPIO0 speaker amplifier control.
 >
->> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
->> index 171990602f537..af74f96ade517 100644
->> --- a/drivers/gpu/drm/xe/xe_hwmon.c
->> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D110561
+>
+> > diff --git a/sound/hda/codecs/cirrus/cs420x.c b/sound/hda/codecs/cirrus=
+/cs420x.c
+> > index 6cba01228c271..d389fd8961d60 100644
+> > --- a/sound/hda/codecs/cirrus/cs420x.c
+> > +++ b/sound/hda/codecs/cirrus/cs420x.c
 > [ ... ]
+> > @@ -118,12 +126,55 @@ static inline void cs_vendor_coef_set(struct hda_=
+codec *codec, unsigned int idx,
+> >   * HP/SPK/SPDIF
+> >   */
+> >
+> > +static hda_nid_t cs4208_mb81_hp_pin(struct hda_codec *codec)
+> > +{
+> > +     struct cs_spec *spec =3D codec->spec;
+> > +     const struct auto_pin_cfg *cfg =3D &spec->gen.autocfg;
+> > +
+> > +     if (cfg->hp_outs)
+> > +             return cfg->hp_pins[0];
+> > +     if (cfg->line_outs && cfg->line_out_type =3D=3D AUTO_PIN_HP_OUT)
+> > +             return cfg->line_out_pins[0];
+> > +     return 0;
+> > +}
+> > +
+> > +static bool cs4208_mb81_hp_present(struct hda_codec *codec)
+> > +{
+> > +     hda_nid_t hp_pin =3D cs4208_mb81_hp_pin(codec);
+> > +
+> > +     return hp_pin && snd_hda_jack_detect(codec, hp_pin);
+> > +}
+> > +
+> > +static void cs4208_mb81_update_gpio(struct hda_codec *codec, bool writ=
+e_mask)
+> > +{
+> > +     struct cs_spec *spec =3D codec->spec;
+> > +     struct cs4208_mb81_data *mb81 =3D spec->mb81;
+> > +     bool hp_present;
+> > +
+> > +     mutex_lock(&mb81->gpio_mutex);
+> > +     hp_present =3D cs4208_mb81_hp_present(codec);
+> > +     spec->gpio_data =3D hp_present ?
+> > +             spec->gpio_eapd_hp : spec->gpio_eapd_speaker;
+> > +     if (write_mask)
+> > +             snd_hda_codec_set_gpio(codec, spec->gpio_mask, spec->gpio=
+_dir,
+> > +                                    spec->gpio_data, 0);
+> > +     else
+> > +             snd_hda_codec_write(codec, 0x01, 0,
+> > +                                 AC_VERB_SET_GPIO_DATA, spec->gpio_dat=
+a);
+> > +     mutex_unlock(&mb81->gpio_mutex);
+> > +}
 >
->> @@ -1082,17 +1123,112 @@ static int xe_hwmon_pcode_write_i1(const struct xe_hwmon *hwmon, u32 uval)
->>   			      (uval & POWER_SETUP_I1_DATA_MASK));
->>   }
->>   
->> -static int xe_hwmon_pcode_read_fan_control(const struct xe_hwmon *hwmon, u32 subcmd, u32 *uval)
->> +static int xe_hwmon_pcode_read_fan_control(const struct xe_hwmon *hwmon, u32 subcmd, u8 fan_num,
->> +					   u32 *uval)
->>   {
->>   	struct xe_tile *root_tile = xe_device_get_root_tile(hwmon->xe);
->>   
->> +	return xe_pcode_read(root_tile, PCODE_MBOX(FAN_SPEED_CONTROL, subcmd, fan_num), uval, NULL);
->> +}
->> +
->> +static int xe_hwmon_get_fan_enable_mask(struct xe_hwmon *hwmon)
->> +{
->> +	int ret;
->> +
->>   	/* Platforms that don't return correct value */
->> -	if (hwmon->xe->info.platform == XE_DG2 && subcmd == FSC_READ_NUM_FANS) {
->> -		*uval = 2;
->> +	if (hwmon->xe->info.platform == XE_DG2) {
->> +		hwmon->fan_enable_mask = GENMASK(1, 0);
->>   		return 0;
->>   	}
->>   
->> -	return xe_pcode_read(root_tile, PCODE_MBOX(FAN_SPEED_CONTROL, subcmd, 0), uval, NULL);
->> +	ret = xe_hwmon_pcode_read_fan_control(hwmon, FSC_READ_NUM_FANS, 0,
->> +					      &hwmon->fan_enable_mask);
->> +	if (ret) {
->> +		hwmon->fan_enable_mask = 0;
->> +		xe_warn(hwmon->xe, "failed to read number of fans, ret=%d\n", ret);
->> +		return ret;
->> +	}
->> +
->> +	/* Check if fan mask exceeds FAN_MAX and log a warning if it does */
->> +	if (hwmon->fan_enable_mask & ~GENMASK(FAN_MAX - 1, 0)) {
->> +		xe_warn(hwmon->xe, "Fan enable mask exceeds %d supported fans, clamping\n",
->> +			FAN_MAX);
->> +		hwmon->fan_enable_mask &= GENMASK(FAN_MAX - 1, 0);
->> +	}
->> +
->> +	xe_info(hwmon->xe, "Number of fans detected: %u\n", hweight32(hwmon->fan_enable_mask));
->> +
->> +	return 0;
->> +}
->> +
->> +static int xe_hwmon_read_fan_control_info(struct xe_hwmon *hwmon)
->> +{
->> +	bool found = false;
->> +	int point;
->> +	int ret;
->> +	int fan;
->> +
->> +	if (hwmon->xe->info.platform == XE_DG2)
->> +		return -ENODATA;
-> [ ... ]
+> [Severity: Medium]
+> Can cs4208_mb81_update_gpio() deadlock between mb81->gpio_mutex and codec
+> runtime PM?
 >
->> @@ -1865,11 +1996,18 @@ xe_hwmon_get_preregistration_info(struct xe_hwmon *hwmon)
->>   		if (xe_hwmon_is_visible(hwmon, hwmon_energy, hwmon_energy_input, channel))
->>   			xe_hwmon_energy_get(hwmon, channel, &energy);
->>   
->> -	/* Initialize 'struct xe_hwmon_fan_info' with initial fan register reading. */
->> -	for (channel = 0; channel < FAN_MAX; channel++)
->> -		if (xe_hwmon_is_visible(hwmon, hwmon_fan, hwmon_fan_input, channel))
->> -			xe_hwmon_fan_input_read(hwmon, channel, &fan_speed);
->> +	if (hwmon->xe->info.has_fan_control) {
->> +		xe_hwmon_get_fan_enable_mask(hwmon);
->> +
->> +		/* Initialize 'struct xe_hwmon_fan_info' with initial fan register reading. */
->> +		for (channel = 0; channel < FAN_MAX; channel++)
->> +			if (IS_FAN_ENABLED(hwmon, channel))
->> +				xe_hwmon_fan_input_read(hwmon, channel, &fan_speed);
->>   
->> +		/* Fan control tables initialization */
->> +		if (xe_hwmon_read_fan_control_info(hwmon))
->> +			xe_warn(hwmon->xe, "Fan control tables are not available\n");
->> +	}
-> [Severity: Low]
-> Will xe_hwmon_get_preregistration_info() emit a spurious xe_warn() on
-> every XE_DG2 probe?
-yes as fan control not supported on DG2.
+> During runtime resume, hda_codec_runtime_resume() calls cs_init() ->
+> cs4208_mb81_update_gpio(codec, true), acquiring mb81->gpio_mutex inside
+> the runtime resume callback.  However, cs4208_mb81_update_gpio() also
+> issues HDA verbs while holding mb81->gpio_mutex, and each verb in
+> call_exec_verb() calls snd_hda_power_up_pm(codec) ->
+> pm_runtime_get_sync():
 >
-> dg2_desc in drivers/gpu/drm/xe/xe_pci.c sets has_fan_control = true, and
-> xe_hwmon_read_fan_control_info() returns -ENODATA on XE_DG2, causing
-> every probe on DG2 to log "Fan control tables are not available".
-I shall create new .has_fan flag, and has_fan_control to separate this
-
-.has_fan -> fan support
-
-.has_fan_control -> fan tables, tjmax control support
-
+> cs_automute()
+>   cs4208_mb81_update_gpio(codec, false)
+>     mutex_lock(&mb81->gpio_mutex)
+>     snd_hda_codec_write()
+>       ...
+>         call_exec_verb()
+>           snd_hda_power_up_pm()
+>             pm_runtime_get_sync()
+>               hda_codec_runtime_resume()
+>                 ...
+>                   cs_init()
+>                     cs4208_mb81_update_gpio(codec, true)
+>                       mutex_lock(&mb81->gpio_mutex)  <-- deadlocks
 >
-> The same warning is also logged when xe_hwmon_get_fan_enable_mask() fails
-> or reports 0 enabled fans, because its return value and fan_enable_mask
-> are not checked before calling xe_hwmon_read_fan_control_info().
-
-warnings are expected if FSC_READ_NUM_FANS fails in this case.
-
-we shall call xe_hwmon_read_fan_control_info(), under has_fan_control 
-flag, and
-
-xe_hwmon_get_fan_enable_mask under has_fan flag.
-
+> When cs_automute() runs without the caller pinning runtime PM (such as
+> from snd_hda_jack_unsol_event(), or from mixer control callbacks like
+> automute_mode_put() even after commit "ALSA: hda/cs420x: Support headset
+> mic type detection on MacBook8,1" wraps unsol_event in
+> snd_hda_power_up()), snd_hda_gen_update_outputs() releases any temporary
+> per-verb runtime PM reference before returning.  If the codec is runtime
+> suspended or concurrently resuming when cs4208_mb81_update_gpio() enters
+> snd_hda_codec_write(), pm_runtime_get_sync() will run or wait for
+> hda_codec_runtime_resume() and deadlock on mb81->gpio_mutex.
 >
+> Calling snd_hda_power_up_pm(codec) before mutex_lock(&mb81->gpio_mutex)
+> and snd_hda_power_down_pm(codec) after mutex_unlock(&mb81->gpio_mutex)
+> would keep the lock ordering consistent across all paths.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201153214.25=
+157-1-fourdollars@debian.org?part=3D1
+
+Good catch =E2=80=94 this is a real lock ordering inversion between
+mb81->gpio_mutex and codec runtime PM, both when patch 1/2 is applied
+standalone (via snd_hda_jack_unsol_event()) and with patch 2/2 applied
+(for mixer control paths invoking spec->gen.automute_hook without
+holding a runtime PM reference).
+
+I have reproduced both the self-deadlock and AB-BA deadlock sequences in
+our SPIN model and verified the fix locally on MacBook8,1: adding
+CLASS(snd_hda_power_pm, pm)(codec) before mutex_lock(&mb81->gpio_mutex)
+in cs4208_mb81_update_gpio() keeps all paths strictly ordered as
+runtime PM -> gpio_mutex (matching coef_mutex_lock() in
+sound/hda/codecs/realtek/realtek.h).
+
+I will include this fix in v2 (rebased onto tiwai/sound) once
+maintainers have had a chance to look at v1 and the design questions in
+the cover letter.
+
+Best regards,
+Shih-Yuan Lee
