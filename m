@@ -1,112 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226448;
-	b=DvmlrzE0lFHKY1op8eI8kvGeJrmLHaEweyGrnFaRksQjpVmFCVjWYvkSVlG6miufamTo
-	 4Keaadt+/AHBjdWl3aBPhONNZmy5L0sM7QmptndkhVnQQC6XYYCJsD4yxamRaHO+4hXfN
-	 gvH0H1HKrhD6GKosMIrhPlSRG1Ig3AFyRHL90a/6txj6yX/I7ODctxm6FRzHpPTlYrwD4
-	 IZ5tFT1ocUf4SXVlnoXB0PjIWwsjTSay3CH8dkXgVZ0YnqjeJZ61cn9t+fVi6y6IAJj1B
-	 WoErwARX1H0k2q+qG7DfbUlc/3heeVoclX+ghgXK8Kpg/B7FiUVcP88ETp9x7UjnIYw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226448;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP;
-	bh=N3ZbycpkbbtmZPHoo+AydphicAZL1BJHU/p93eB8Z4w=;
-	b=ZKofn7/0hSUVnWVM3WvY5PvkTHWISX8gLVdxc2E7AMk5bWXW1ixqVLvXLHO7KkOHXBsX
-	 buD0mKpuBXgJmhvxJA+u8UqCJtb86uqjylOkPu5yZCphr3m0MoWkV6nDDeH9q+rIHwYGo
-	 ZR78GW5SVaffbzQAdD7M5hgso6ZJZmhrw7RrJuptGulBXRpOb7ee/+vja94lBSH2qXwCB
-	 sK2H2rKVJa1VLOvpF1CGcOs+mWkr1fT7N69nt1xUu1YKHGgB057q5bySRJLAKZvtInub1
-	 mcKB1jkb8d2LmC4Y0A9smi/xBknlC8kk6iOp4zLJKQFluh9qM5EonIqdGAlqShaLtIQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=TSvqfjEv;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796226472;
+	b=WzrJwdITdPtWJV7BIH2MELkX+JfLypY1/HwZ5l7KNTMQqFrBNppD+7IGQswGg9mfpi5f
+	 eo+i94gmES/OQoPvfFDKDfwNB+7sxuxFkCDMvbacznOVidVQkPz4RlhBVfnLsgRCX4HUq
+	 cQjIcbSt9pY3SZ7LeRkMFEqVWRKFv1d4LSKXFzhNcW5EeIE1rG6NzS1KQgg3M40LbM4fa
+	 cHlZTZQ+pGAOYVK9Xk1AjNHIAZ8iCQr4yZDWFcqHunIUYTLf3A2c2U206XoLsp05d8mcI
+	 NzyVUS5syBwAQhUryzhojdK+MWWfjt5gmZmWQfHuUgduW/i8i7dsMO/HYXTaOmmRxIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226472;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=7rkpsbPvyXnCi9aNJU+L6AXlg9PKa+ARLRY8CNUuZVs=;
+	b=pkM0dstF/Ryb9OEbG3bWMW6KJyD+m8+JlKQ1y82ewswq3cYU0gKqzTBGFKDxjHf/55ux
+	 aPGyCYYW/14YcsIrbuhJmQB3WTPg8BMoI8CBHMO4NgTNMNIpyWIPDwfveh3mKgQHf+EOC
+	 uJXk7PgNQboiTKdONGLwp1JV6O4OGgA5ULxYI5XJ28mHY/bsEakCkIAvlxmTZfOoI1Hjm
+	 LUBKo1b1LJOULOjWJz8S2nidP3FGLWClJ5tr3K7h65GYcDg9/3+l/xScnPEoaZ5WVRrUi
+	 VLuviPif6DDdXAQhd0TvZJqdFHERDVudxUlvqVVkq6jklXao60HYryIEnZJDU2NFPZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mi7LhZYo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7A5606A31A
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 15:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C7A5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8EF606A31A
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 15:47:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A8EF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=TSvqfjEv
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 1737F240101
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 16:47:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796226445;
-	bh=N3ZbycpkbbtmZPHoo+AydphicAZL1BJHU/p93eB8Z4w=;
-	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP:From;
-	b=TSvqfjEvpF4Ea5QOLR/tKljoOjNi9Es5OLC7Ri7cmNjuvL3auaup/tyMMGYsF5BEW
-	 paZKowgFWJitbV/6DonZT/l9qK8gU7+IJ2y7QcqzR34MrSN9PnDdRq+Y5imkJrbdgl
-	 M7QooqV5nNexYRANrJdt9Zu1Oe45/K/Np5UWbsiTtzpnWX2FO20MiWf8JxF4A8Raaj
-	 2pwOZA1V38OL2S8My9qfQ46IWhycfpM/yvc7Qbz/7xJiGwS3suOdILltcVhYcwSNbr
-	 1j7AP6z8+AUVMm6yz6RvaUL/bpIoD0Rpjai7KKBz/cldgFI9hCfJJb/ocftOygb8hn
-	 SooX0Y5LZnQMQ==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jfhwC1yGqz9rxR;
-	Wed,  2 Dec 2026 16:47:23 +0100 (CET)
-Message-ID: <01445de680692f42c7ad5a4603dfd5d4f379ae45.camel@posteo.de>
-Subject: Re: [PATCH 2/2] leds: add driver for disk leds in synology devices
-From: Markus Probst <markus.probst@posteo.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- 	conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
-Date: Wed, 02 Dec 2026 15:47:24 +0000
-In-Reply-To: <sashiko-outbox-246118@kernel.org>
-References: <20261202-synology_disk_leds-v1-0-53249fd3a2ad@posteo.de>
-	 <20261202-synology_disk_leds-v1-2-53249fd3a2ad@posteo.de>
-	 <sashiko-outbox-246118@kernel.org>
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
- keydata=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
- jfGillcaQOqFZ3WwVqyzG1BUfTow==
-Content-Type: multipart/signed; micalg="pgp-sha256";
-	protocol="application/pgp-signature"; boundary="=-8+idQLsxJR3o1POfXv4i"
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mi7LhZYo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796226472; x=1827762472;
+  h=message-id:date:subject:to:references:from:in-reply-to:
+   content-transfer-encoding:mime-version;
+  bh=7rkpsbPvyXnCi9aNJU+L6AXlg9PKa+ARLRY8CNUuZVs=;
+  b=Mi7LhZYoBdUvaTFzSMg6uHEohlLhpurZRBu1Rnt/fJWSWpOdEp/8wMsJ
+   ovPBzajKtpmteiAWpZbhU51qPZHxLVT/77jMb7H/fascrLdp3r68Uth+n
+   H+Rb2a6AFzxWoC7P2SFabPwkZwia6eC+qrz7l75xO9h6FyQAjHOFsIgY3
+   lmBlQbloM/4HGM4ZYrKdBRh/mUhsaw3+k605DgPRFtMD6GHZuuVil6SxN
+   QrfWD5GFYPA1tWutpI6F/J7AAu+nfwdQcaX7zPBgOxS0uOw16fTU07EB2
+   QEVZNzWwhDhT/0Yv0Un22uVtb6mPZEk+Wj3KUAn52RmBZ+UQjtzzpT5NN
+   g==;
+X-CSE-ConnectionGUID: QXFtUBUXSZKu/fNszU7Bqg==
+X-CSE-MsgGUID: dwMl0wAfRfiyYVOrrGmUVw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5158915"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5158915"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:47:52 -0800
+X-CSE-ConnectionGUID: u//2RjcBSO2WQv8++lW0EA==
+X-CSE-MsgGUID: xWLVMnoyT0mx7EI3g88XHg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13386949"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:47:52 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 07:47:51 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 07:47:51 -0800
+Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.27) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 07:47:51 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tVSUVS7EslDTAa1yJeu6561LL8mpL9w1F4Fs4KeIZ6PCsg0HOvhSB6xcElEWo5KMI6+UKo6XxkBrtfeSGBM/6N7wBHjjfqlCRBLzikvsgzS1tubB/2H8WtelJcZ4k6sKtrbWxI+ECT1YpsvdU8jxHiF2dViUSeKswYDLBDr62H0BnZrDn8zifOhfawwVlBYjsVNby4FD4jYA9CTSWGTr4yrdX29Fv+Dx+pi7V1kYuk1ZUplSKBmdF0VW8cNKV80s92O3nqWS4mWtcuB28HdQv2Yrd2DlysKFyVVrq7to94IR31+upghl42w1XOG1ZOHwHY+gnOAMs1iyqWzuUY10Lw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7rkpsbPvyXnCi9aNJU+L6AXlg9PKa+ARLRY8CNUuZVs=;
+ b=aOBlSQbE6Qof+clxstN0EOFRNH9JGX4NHGOeEpmEjfO/BiY7lNMbdsi+1kbq2dI+qZ3xIILP4tY0UKdFEUXs5nIGuhmjEHUphTBmMS/m8BOc6j+JFlHqHqpGmxefk6YmSAWYyjkua/2Jr69N1doZTnFIAWBW2vLfROUS28WjL57KU4cGeBui84+QJs8Cf7PPrvy5LANSsM1mUE13t+U7/yHNHsVxXWIFp87ilwCyyXfTy76E5OygJUGFgVCnf8wHYUwf6Wug1RT1L7ggqm3K5UcY/pKWEWQO1sE4oRsnOYAxJCLtuqeTpyajvTX3JgfNRI/gBUGn9brZwKCQkUhijQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23) by DS6PR11MB816619.namprd11.prod.outlook.com
+ (2603:10b6:8:528::14) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 15:47:47 +0000
+Received: from FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65]) by FT1PR11MB960200.namprd11.prod.outlook.com
+ ([fe80::cfb1:f811:62bb:fa65%5]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
+ 15:47:47 +0000
+Message-ID: <d0aec2b0-34af-4d37-b11b-f8c1a0582d39@intel.com>
+Date: Wed, 2 Dec 2026 21:17:38 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 01/10] drm/xe/hwmon: Initialize fan-control backend and
+ table cache
+To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
+References: <20261202125637.1581881-1-karthik.poosa@intel.com>
+ <20261202125637.1581881-2-karthik.poosa@intel.com>
+ <sashiko-outbox-245840@kernel.org>
+Content-Language: en-US
+From: "Poosa, Karthik" <karthik.poosa@intel.com>
+In-Reply-To: <sashiko-outbox-245840@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5P287CA0014.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:179::7) To FT1PR11MB960200.namprd11.prod.outlook.com
+ (2603:10b6:170:25::23)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -116,286 +134,190 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: FT1PR11MB960200:EE_|DS6PR11MB816619:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6e933fc4-64d6-45c0-c959-08df508b9ce0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|10067099003|56012099006|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261009223027099003|261028144727099003|261102123227099003|18002099003|22082099003|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info: clgZspJUp+QrWnAJ4KWzlE1MFgDU6469aVI1+zKcoy085A9X4/cIPUEUFmbB1zZzeS8Eeu1ry9Trh7W7igYK1vztnAZAeYPHvYjoECjssDuKATBpowAXfR/YXHUgE5JyTA6yWQV36k0XQo/0KhvnjvrzJdaO7UGvnQc12ipibH7TPvrEbQ3jeGMGXMaHhEv4nWt8qcPmVh5BOPCq24mqZFXaYTbG+TXR7cszIiNWKwWicAPBDwmkhjVFK8i1rh7Hxv46RHG4QtVLp9VhiKUGsqzXaGxDXVqTODEXemrUqg1xo8l0fbLzDLkSwuQgnkPfny4dUa8O9TvY42e9C763mGsXLyjvhr6ZMoOet7RdG+uqGEplXIRDcvAfgsZ0muy5OUvim3uiWNrPpCQAST5LfcXd6M46QMl9GY8NBwKeeW51Mnjq207nVsODZ3COfrbLQrRfSl/xYX2m9ikmYHYml+BcB/bu4WMNFp6UlTHvpGOKB2DKHIAc4g0Jhm9pz7B6Bv+q9L9+bmcR2Tk/tKS9jFKOGr537vsamQAG+xrjcpRp/dZiPczmo+fI3Bv8Q+xn6PqL1aYZS1Sptlh5Ma5qsvz+eb3NKax/mFifJjycOydmBVVWQACwc5Eou8W/WMyMcDY5PfpwWf22ASr6xGVw3CHbMVaX41K+j//uzDG2D2U=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:FT1PR11MB960200.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(10067099003)(56012099006)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261009223027099003)(261028144727099003)(261102123227099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WjZIaitTQ1Q3bFBWSTdUTCtyZExkMGdVSjZnUnVXM3lkNnNKejFCMXdqZnZB?=
+ =?utf-8?B?a2pCNEdHekdtckFoWGdxcEZJUk1zSmswcnVyOEl4eTAyUlQ5WnhISEJ6ODlu?=
+ =?utf-8?B?VWlTcWZ5djFEd2dudXFsTnZxZ2NDak4zTjIxTFV3Rlp0UDRIWGdIM2FOK29B?=
+ =?utf-8?B?Z1ZQMlp6Q3ZNMVpwdHhySWNIZjVPb0hEaWJHU0ZQaEswZGRqZjRrUzBoc2lp?=
+ =?utf-8?B?L1J6djFYa3Vpenp0RXkyQW9nUWdsb2hkQzV4eFFNcFEzdWFQQWlIcVg1VTcz?=
+ =?utf-8?B?bUhWaW1IeTA5RE5SOUlUcHp2RzNxYW5IaE1vQ3Nxd29UZkRCdnlrU0xZZmp6?=
+ =?utf-8?B?cnhCVDFOR2lOK2twYnJ1d2xXYTgwK2ZlUkd2Mk1tNTI1eGtsWnR4UTU3UHQv?=
+ =?utf-8?B?bzVueHNYOXlUb0hEd2EwYWdrbkVuZjNJOXBCZFNJQ1dKOTFSOFZJVDFtci9a?=
+ =?utf-8?B?cDJTWndzQ1djQ28zK3BJRTUrTjR0SmoxM3JHYnBrYnhBUERuYzVoa1hoQkpP?=
+ =?utf-8?B?MXlOd0orTlplczA3MGt5U1EzZlZpcHNES20wWTN6amNwOEtIOFpBUEdNTDRP?=
+ =?utf-8?B?WDdpWXNzUElEREZ0TU4zNGNZUERTbVdIY2NSL1hEZE5HZFgzL3VQQnpjeUlD?=
+ =?utf-8?B?cDRuN2IzOVJtUVNWbXdCSDBuT3ZVQU0zZk54MUxraFVWaWJxUGJSU0VOemZR?=
+ =?utf-8?B?WWpBVHlTK0IwNlZ0bVRPOTZmd3FJa1NxTW9MU0NrRmR0dWtBZHJtQnZnZjVH?=
+ =?utf-8?B?Q0dLMDJEN2NYZHBnNTNrRElBUHZrdnZ3cjJ0UmVUMGRJNXVuQUx3TjE2K0FX?=
+ =?utf-8?B?VG8rRmZLaFd3NHBTdzUxTWErWjlhNzZDWlhZekMrSVVGRjhid3B0UFdaVG4r?=
+ =?utf-8?B?bHVxbzRVSDB6WGZyRU4wSzRPeTM0VHNzWDJ2V3VZYUJ1QnlKbVQ5N3REYUlG?=
+ =?utf-8?B?UnVCNlVMYWJlSUhzR280QlU1SFpHM2RYTkxHUFNXTG1PUDlEMjd2MWh1ajZQ?=
+ =?utf-8?B?TVEyVXBzcEhOemtqWDZWVTkrcDRKZWw3MVZxZVo2cmdvSnNndHIrQ2p6L2tI?=
+ =?utf-8?B?K2d1eU13YURQSnhOemF2Nzk3Q0hmbFRoaWRxMWFuYnovYWZlcU5Fdzg2RVFN?=
+ =?utf-8?B?MVVtOG93Z1RrSTlHVXhpa2dtMTNZUm5IQTZNZ3lnY2loUzB3M1pUMjR3Y0ZQ?=
+ =?utf-8?B?N3BGQkRsdjhPQ2p6dGJPZ1dZaHZENXJSM1ZTazVSMENzckY4eldaR0ppbnNy?=
+ =?utf-8?B?VTJUVys0VzFiZmZkbTJYdlE2UG16R0dLZ2ZNcDFzR0dqT2xWQitsbzUwbTVV?=
+ =?utf-8?B?dXp4ekJBYlB1L2UyMzJWRnErKzJCSmZMNVJpVFBmZk1jd2hmaWpwMHpDRFdN?=
+ =?utf-8?B?dW1CYnMxTFRHR0l0dENaL004K0kvOXAvZUpneHA4SnNSLzdqWTJKOG0wY2dH?=
+ =?utf-8?B?M2pNOFdVVTNFNXA1SlBsY3BNSHQ1SWZudC90OEVIU2hjZTJEZWNuZUlGT0Mw?=
+ =?utf-8?B?ak8vTitwZXp6MXFYMmhCSGp1cExmWVQwQXlDUDMvdE5BcG45QnFGeU5ZdWdX?=
+ =?utf-8?B?azBVSnpNc0RlSUIwcERwNnVtNHcvYzdzRVQydGlTYTlxYXVWNFJvTHpTQlIy?=
+ =?utf-8?B?Q1MwVEt6ZUEySEs3OGxRZktDYUV0cU0xcXZSZTQ3UWN0TER0cjhZYnkwM1BR?=
+ =?utf-8?B?YVA5OGNqMFdZVjE1R0p1RUMzcDdZWHBOUysyZGhwTHo2R3krWG1VV0p2UkFl?=
+ =?utf-8?B?dEg0dENEQzFWcjNQaldIWHJlQkJGcTA0RWpCTEovaHNQTnV0TlZ4SFlIYTVp?=
+ =?utf-8?B?Y2Y1WHoyRzhGVlZlb3loejZtSWVFTG9GM1dHOFNtS1FPdy80aWFXUDVVQStZ?=
+ =?utf-8?B?MlZzV20zMFc4Y1lZeTV6QXdjZnVUd0h6MXY3T3kzK2JJR21XdDJJTWx0QUJ4?=
+ =?utf-8?B?WW1MN1NSN1d4ZDllNjZOYmV4a3hUSVh6ZVJNM3BNeDRYZ0pHSzFqVURzSm1X?=
+ =?utf-8?B?MlV5YmtJWHFWOHF3Uk12MWtzYVZucnJiZERxakx5dkJGRmEvU3gyZ3BLdTdZ?=
+ =?utf-8?B?US9xMk1HUFVaYi9ERmswelNYcjhGK1Arb3hsZUFYQjJiU2U4Qmo1WWpuclZK?=
+ =?utf-8?B?b2l2eHkvcXFJSXE3cUJDOUw2SUZ3RURuSUVpQ2ZiV2pNVVdZNnlrODlYR0ZZ?=
+ =?utf-8?B?SDVhM1FueDZOWW5PeDhxdmhsUEJvcmdzUDcrNWl2YU5Nbnc1UTZMVkk0Ymlm?=
+ =?utf-8?B?V3ZHZk5VTC9qUG5FVitqT0NCaFVMU05waWtrNU53cXplNGJ4T2VFNkRSYUN3?=
+ =?utf-8?B?MERxTWlCR0hDaUpBYmQwQ1RVOGJZd2w5OXdVejdkQzh1YXRLVmhWUT09?=
+X-Exchange-RoutingPolicyChecked: dliyncGfFAXDK1a5OA3FCTk44roT2GZOEB+HcGe/OJ2BTnWxDtlhucmLDmToov6zu1Epqo56yPG3oXC8RVTNC9gl7ZemtbHQ7mZ+fBy+D9UbPX/NgH0fRno6bXqqWEgKfQy/k18yG4XCJs1VlHPvzxOTyZUXfz6EbFzXDZP19FbnILgrWiutFdlBc5Th5gs+WZAgVmbsSWwLFY2tbdKMBjIHblGuFVK3bwmZQ86tsxBZE0tiU87lTQwjD7mLhaozv1ZfcqS6ZWOdtPXWRaTrv+DAweShfUe5X3qKjfQwouj09z2j+EJNX/twrzVmDqc6aRqRo+fkTl16eQ1sOGp62g==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6e933fc4-64d6-45c0-c959-08df508b9ce0
+X-MS-Exchange-CrossTenant-AuthSource: FT1PR11MB960200.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:47:47.5634
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: DZsFy6AuqsoX2qvRxzjG9nCddEfQqbsC4caBn/4h6NYCPb5CSDCC7YJYQe4Yklfw4ir6bHK6SIiXN9fM2rGQwA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB816619
+X-OriginatorOrg: intel.com
 
 
---=-8+idQLsxJR3o1POfXv4i
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Wed, 2026-12-02 at 15:38 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [Medium] leds: synology_disk: missing I2C=3Dy Kconfig dependency breaks
->   modular I2C build
-> - [Medium] leds: synology_disk: uninitialized mode registers desync
->   cache in probe()
-> - [Medium] leds: synology_disk: premature register clear in unbind()
->   before LED drop
-> - [Medium] leds: synology_disk: multi_intensity write cancels hardware
->   blink_set()
-> - [Low] leds: synology_disk: unsorted Makefile entry and non-standard
->   commit subject
+On 02-12-2026 18:35, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] drm/xe/hwmon: spurious warning on DG2 in
+>    xe_hwmon_get_preregistration_info()
 > --
->=20
-> commit 89384e625f4f23cc76bff85dcf0243a699d6bc61
-> Author: Markus Probst <markus.probst@posteo.de>
->=20
-> leds: add driver for disk leds in synology devices
->=20
-> This commit adds a Rust I2C LED driver for the Atmega1608 disk LED
-> controller used in Synology NAS devices.
->=20
-> > diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
-> > index 7ec2c8d785426..34cf2a3f0baca 100644
-> > --- a/drivers/leds/Kconfig
-> > +++ b/drivers/leds/Kconfig
-> > @@ -332,6 +332,15 @@ config LEDS_WRAP
-> >  	help
-> >  	  This option enables support for the PCEngines WRAP programmable LED=
-s.
-> > =20
-> > +config LEDS_SYNOLOGY_DISK
-> > +	tristate "LED Support for disk leds used in Synology devices"
-> > +	depends on LEDS_CLASS && LEDS_CLASS_MULTICOLOR
-> > +	depends on I2C
->=20
-> [Severity: Medium]
-> Should this depend on I2C=3Dy rather than I2C?
->=20
-> The Rust I2C abstractions in rust/kernel/lib.rs are only built when
-> CONFIG_I2C=3Dy:
->=20
-> rust/kernel/lib.rs {
->     ...
-> #[cfg(CONFIG_I2C =3D "y")]
-> pub mod i2c;
->     ...
-> }
->=20
-> When CONFIG_I2C=3Dm and CONFIG_LEDS_SYNOLOGY_DISK=3Dm, compiling this dri=
-ver
-> fails with unresolved imports for kernel::i2c and
-> kernel::module_i2c_driver!.
->=20
-> > diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
-> > index 4d4b089156e24..466549f65f9ca 100644
-> > --- a/drivers/leds/Makefile
-> > +++ b/drivers/leds/Makefile
-> > @@ -101,6 +101,7 @@ obj-$(CONFIG_LEDS_UPBOARD)		+=3D leds-upboard.o
-> >  obj-$(CONFIG_LEDS_WM831X_STATUS)	+=3D leds-wm831x-status.o
-> >  obj-$(CONFIG_LEDS_WM8350)		+=3D leds-wm8350.o
-> >  obj-$(CONFIG_LEDS_WRAP)			+=3D leds-wrap.o
-> > +obj-$(CONFIG_LEDS_SYNOLOGY_DISK)	+=3D leds_synology_disk.o
->=20
+>
+> commit 038329fd7e943a8ca271fe720ffbfae8ffd4a54f
+> Author: Karthik Poosa <karthik.poosa@intel.com>
+>
+> drm/xe/hwmon: Initialize fan-control backend and table cache
+>
+> This commit initializes Xe hwmon fan-control support by detecting enabled
+> fans through a bitmask and caching firmware stock fan control points.
+>
+>> diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
+>> index 171990602f537..af74f96ade517 100644
+>> --- a/drivers/gpu/drm/xe/xe_hwmon.c
+>> +++ b/drivers/gpu/drm/xe/xe_hwmon.c
+> [ ... ]
+>
+>> @@ -1082,17 +1123,112 @@ static int xe_hwmon_pcode_write_i1(const struct xe_hwmon *hwmon, u32 uval)
+>>   			      (uval & POWER_SETUP_I1_DATA_MASK));
+>>   }
+>>   
+>> -static int xe_hwmon_pcode_read_fan_control(const struct xe_hwmon *hwmon, u32 subcmd, u32 *uval)
+>> +static int xe_hwmon_pcode_read_fan_control(const struct xe_hwmon *hwmon, u32 subcmd, u8 fan_num,
+>> +					   u32 *uval)
+>>   {
+>>   	struct xe_tile *root_tile = xe_device_get_root_tile(hwmon->xe);
+>>   
+>> +	return xe_pcode_read(root_tile, PCODE_MBOX(FAN_SPEED_CONTROL, subcmd, fan_num), uval, NULL);
+>> +}
+>> +
+>> +static int xe_hwmon_get_fan_enable_mask(struct xe_hwmon *hwmon)
+>> +{
+>> +	int ret;
+>> +
+>>   	/* Platforms that don't return correct value */
+>> -	if (hwmon->xe->info.platform == XE_DG2 && subcmd == FSC_READ_NUM_FANS) {
+>> -		*uval = 2;
+>> +	if (hwmon->xe->info.platform == XE_DG2) {
+>> +		hwmon->fan_enable_mask = GENMASK(1, 0);
+>>   		return 0;
+>>   	}
+>>   
+>> -	return xe_pcode_read(root_tile, PCODE_MBOX(FAN_SPEED_CONTROL, subcmd, 0), uval, NULL);
+>> +	ret = xe_hwmon_pcode_read_fan_control(hwmon, FSC_READ_NUM_FANS, 0,
+>> +					      &hwmon->fan_enable_mask);
+>> +	if (ret) {
+>> +		hwmon->fan_enable_mask = 0;
+>> +		xe_warn(hwmon->xe, "failed to read number of fans, ret=%d\n", ret);
+>> +		return ret;
+>> +	}
+>> +
+>> +	/* Check if fan mask exceeds FAN_MAX and log a warning if it does */
+>> +	if (hwmon->fan_enable_mask & ~GENMASK(FAN_MAX - 1, 0)) {
+>> +		xe_warn(hwmon->xe, "Fan enable mask exceeds %d supported fans, clamping\n",
+>> +			FAN_MAX);
+>> +		hwmon->fan_enable_mask &= GENMASK(FAN_MAX - 1, 0);
+>> +	}
+>> +
+>> +	xe_info(hwmon->xe, "Number of fans detected: %u\n", hweight32(hwmon->fan_enable_mask));
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static int xe_hwmon_read_fan_control_info(struct xe_hwmon *hwmon)
+>> +{
+>> +	bool found = false;
+>> +	int point;
+>> +	int ret;
+>> +	int fan;
+>> +
+>> +	if (hwmon->xe->info.platform == XE_DG2)
+>> +		return -ENODATA;
+> [ ... ]
+>
+>> @@ -1865,11 +1996,18 @@ xe_hwmon_get_preregistration_info(struct xe_hwmon *hwmon)
+>>   		if (xe_hwmon_is_visible(hwmon, hwmon_energy, hwmon_energy_input, channel))
+>>   			xe_hwmon_energy_get(hwmon, channel, &energy);
+>>   
+>> -	/* Initialize 'struct xe_hwmon_fan_info' with initial fan register reading. */
+>> -	for (channel = 0; channel < FAN_MAX; channel++)
+>> -		if (xe_hwmon_is_visible(hwmon, hwmon_fan, hwmon_fan_input, channel))
+>> -			xe_hwmon_fan_input_read(hwmon, channel, &fan_speed);
+>> +	if (hwmon->xe->info.has_fan_control) {
+>> +		xe_hwmon_get_fan_enable_mask(hwmon);
+>> +
+>> +		/* Initialize 'struct xe_hwmon_fan_info' with initial fan register reading. */
+>> +		for (channel = 0; channel < FAN_MAX; channel++)
+>> +			if (IS_FAN_ENABLED(hwmon, channel))
+>> +				xe_hwmon_fan_input_read(hwmon, channel, &fan_speed);
+>>   
+>> +		/* Fan control tables initialization */
+>> +		if (xe_hwmon_read_fan_control_info(hwmon))
+>> +			xe_warn(hwmon->xe, "Fan control tables are not available\n");
+>> +	}
 > [Severity: Low]
-> This isn't a bug, but the LED Platform Drivers section of
-> drivers/leds/Makefile asks to be kept sorted alphabetically (between
-> CONFIG_LEDS_SUNFIRE and CONFIG_LEDS_SYSCON).  Also, LED subsystem commit
-> subjects normally follow the "leds: <driver>: <Capitalized description>"
-> convention.
->=20
-> > diff --git a/drivers/leds/leds_synology_disk.rs b/drivers/leds/leds_syn=
-ology_disk.rs
-> > new file mode 100644
-> > index 0000000000000..1f339e2e429e5
-> > --- /dev/null
-> > +++ b/drivers/leds/leds_synology_disk.rs
-> [ ... ]
-> > +    fn probe<'bound>(
-> > +        idev: &'bound I2cClient<Core<'_>>,
-> > +        _id_info: Option<&'bound Self::IdInfo>,
-> > +    ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
-> [ ... ]
-> > +        let addr =3D Arc::new(
-> > +            KBox::pin_slice::<_, _, Error, Error>(
-> > +                |index| {
-> > +                    try_pin_init!(LedAddressData {
-> > +                        addr: LedAddress::VALUES[index],
-> > +                        data <- new_mutex!(0u8),
-> > +                    })
-> > +                },
-> > +                LedAddress::VALUES.len(),
-> > +                GFP_KERNEL,
-> > +            )?,
-> > +            GFP_KERNEL,
-> > +        )?;
-> [ ... ]
-> > +        idev.smbus_io()
-> > +            .try_write8(0, 0x01)
-> > +            .inspect_err(|err| dev_err!(dev, "unable to remove led mas=
-k: {err:?}\n"))?;
-> > +
-> > +        Ok(SynologyDiskLedDriver { _leds: leds })
-> > +    }
->=20
-> [Severity: Medium]
-> Can LedAddressData::data start out of sync with the hardware mode
-> registers 0x06..=3D0x0B in probe()?
->=20
-> LedAddressData::data is initialized to 0u8, and probe() unmasks register
-> 0x01 without clearing or reading registers 0x06..=3D0x0B.  If the
-> bootloader or a previous boot left non-zero mode bits in 0x06..=3D0x0B,
-> those physical LEDs turn on or blink as soon as 0x01 is unmasked while
-> their LED class devices report brightness 0.  Calling brightness_set(0)
-> then cannot turn them off because update_modes() skips the SMBus write
-> when goal =3D=3D *current (0 =3D=3D 0).
->=20
-> > +
-> > +    fn unbind<'bound>(dev: &'bound I2cClient<Core<'_>>, _this: Pin<&Se=
-lf::Data<'bound>>) {
-> > +        let _ =3D dev
-> > +            .smbus_io()
-> > +            .try_write8(1, 0x01)
-> > +            .inspect_err(|err| dev_err!(dev.as_ref(), "unable to set l=
-ed mask: {err:?}\n"));
-> > +
-> > +        for addr in LedAddress::VALUES {
-> > +            let _ =3D dev
-> > +                .smbus_io()
-> > +                .try_write8(0, addr as usize)
-> > +                .inspect_err(|err| {
-> > +                    dev_err!(
-> > +                        dev.as_ref(),
-> > +                        "Unable to turn off leds at address {:#2x}: {e=
-rr:?}\n",
-> > +                        (addr as u8)
-> > +                    )
-> > +                });
-> > +        }
-> > +    }
-> > +}
->=20
-> [Severity: Medium]
-> Does unbind() clear hardware registers before _leds are unregistered?
->=20
-> In the Rust driver lifecycle, i2c::Adapter::remove_callback() runs
-> unbind() before Registration::post_unbind_callback() drops
-> SynologyDiskLedDriver and its _leds vector.  While unbind() writes
-> registers 0x01 and 0x06..=3D0x0B without locking or updating
-> LedAddressData::data, active triggers or sysfs writes can still call
-> update_modes() concurrently.  Then, when post_unbind_callback() drops
-> each MultiColorDevice, led_classdev_unregister() calls brightness_set(0)
-> -> update_modes(), which compares against the stale pre-unbind cache in
-> LedAddressData::data and writes stale non-zero bits of sibling LEDs
-> sharing a register back to hardware.
->=20
-> [ ... ]
->=20
-> > +#[vtable]
-> > +impl led::LedOps for Led<'_> {
-> > +    type Mode =3D led::MultiColor;
-> > +    const BLOCKING: bool =3D true;
-> > +    const MAX_BRIGHTNESS: u32 =3D 1;
-> > +
-> > +    fn brightness_set<'bound>(
-> > +        self: &led::MultiColorDevice<'bound, Self>,
-> > +        brightness: u32,
-> > +    ) -> Result<()> {
-> > +        let mut blink =3D self.blink.lock();
-> > +
-> > +        if brightness =3D=3D 0 {
-> > +            *blink =3D false;
-> > +        }
-> > +
-> > +        self.update_modes(|subled_info| {
-> > +            if subled_info.brightness() =3D=3D 0 {
-> > +                LedMode::Off
-> > +            } else if *blink {
-> > +                LedMode::Dim0
-> > +            } else {
-> > +                LedMode::On
-> > +            }
-> > +        })?;
-> > +
-> > +        Ok(())
-> > +    }
-> > +
-> > +    fn blink_set<'bound>(
-> > +        self: &led::MultiColorDevice<'bound, Self>,
-> > +        delay_on: &mut usize,
-> > +        delay_off: &mut usize,
-> > +    ) -> Result<()> {
-> > +        let mut blink =3D self.blink.lock();
-> > +        if *delay_on =3D=3D 0 && *delay_off !=3D 0 {
-> > +            *blink =3D false;
-> > +            self.update_modes(|_subled_info| LedMode::Off)?;
-> > +            return Ok(());
-> > +        }
-> > +        if *delay_off =3D=3D 0 && *delay_on !=3D 0 {
-> > +            *blink =3D false;
-> > +            self.update_modes(|subled_info| {
-> > +                if subled_info.intensity() =3D=3D 0 {
-> > +                    LedMode::Off
-> > +                } else {
-> > +                    LedMode::On
-> > +                }
-> > +            })?;
-> > +            return Ok(());
-> > +        }
-> > +
-> > +        *delay_on =3D 90;
-> > +        *delay_off =3D 90;
-> > +
-> > +        self.update_modes(|subled_info| {
-> > +            if subled_info.intensity() =3D=3D 0 {
-> > +                LedMode::Off
-> > +            } else {
-> > +                LedMode::Dim0
-> > +            }
-> > +        })?;
-> > +        *blink =3D true;
-> > +
-> > +        Ok(())
-> > +    }
-> > +}
->=20
-> [Severity: Medium]
-> Does writing to multi_intensity while hardware blinking is active turn
-> the LED off instead of changing its color?
->=20
-> When blink_set() enables hardware blinking (for example when the timer
-> trigger is attached), led_blink_setup() does not set LED_BLINK_SW and
-> leaves led_cdev->brightness at 0.  A later write to multi_intensity runs:
->=20
-> drivers/leds/led-class-multicolor.c:multi_intensity_store() {
->     ...
-> 	if (!test_bit(LED_BLINK_SW, &led_cdev->work_flags))
-> 		led_set_brightness(led_cdev, led_cdev->brightness);
->     ...
-> }
->=20
-> Because led_cdev->brightness is 0, this calls Led::brightness_set(0),
-> which sets *blink =3D false and turns all sub-LEDs off.  Likewise, handli=
-ng
-> *delay_on =3D=3D 0 or *delay_off =3D=3D 0 directly in blink_set() instead=
- of
-> letting led_set_software_blink() update led_cdev->brightness leaves
-> led_cdev->brightness stale when multi_intensity is written later.
+> Will xe_hwmon_get_preregistration_info() emit a spurious xe_warn() on
+> every XE_DG2 probe?
+yes as fan control not supported on DG2.
+>
+> dg2_desc in drivers/gpu/drm/xe/xe_pci.c sets has_fan_control = true, and
+> xe_hwmon_read_fan_control_info() returns -ENODATA on XE_DG2, causing
+> every probe on DG2 to log "Fan control tables are not available".
+I shall create new .has_fan flag, and has_fan_control to separate this
 
-Everything except the last is a true positive.
+.has_fan -> fan support
 
+.has_fan_control -> fan tables, tjmax control support
 
---=-8+idQLsxJR3o1POfXv4i
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
+>
+> The same warning is also logged when xe_hwmon_get_fan_enable_mask() fails
+> or reports 0 enabled fans, because its return value and fan_enable_mask
+> are not checked before calling xe_hwmon_read_fan_control_info().
 
------BEGIN PGP SIGNATURE-----
+warnings are expected if FSC_READ_NUM_FANS fails in this case.
 
-iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsQPYobFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSRS8P/24mmFDTs5Jy2h9a1tNS
-8hliEo0DYJ79JFwtW1eMZpa1ibgiAsQhU097U6ShZVfcazYKcJd15aAMFkvhvf2Y
-Dvufr595zldmCtCE9MmWpfIkf1S/74ZQFGOjYP9RgjtL/mKfXjrWxZheg67bQFo9
-5Yp5p2Dv5OUUKS6eAzd/hMdKp0Q+IQ31UYM659FT549wc0ZqGT5ZMDOJtIyUSmhz
-wXCcROPIJQX8bvRsVkIAziFHuXYv0aczjNcl76Ohty8ffJKhkAyqUyY43BjkPmUc
-kvw2BYiEWmtv9FSTVJ/30/pTlX41hpxq97D5jdPhBZ3dm3POsqGLnwtRWtJIusEc
-7bl7hsl5cVag/nW047JgZIM1+DIyyIemUsdqL973Iot/A2JeOtNBwjMVnpHivIGk
-3VdFmI5yu0uIhl4IVPKzZOyNEDJDnuGKyoyMyXmpTOO01OtYlUEFOpVSZpoJ5CX1
-rRD9zh1mKb4TZpo1/OBLnFioqjFwun5kWIKPfBxjwS6iYRuCzkjwTP+QNOuefF2R
-HBAvEFCn8AmgFnqv24dsfbJxubHL1BL6UbAoCl1HYZ38/QzdW11MY1JMmAfWDqT0
-sfobkVpda5+hbAOjY55UyIJSCkQHye38fEjCoZJXzLibPeckror4Q5q5/FlmoN9S
-2GkvJhxHdVVzoMYlzmqyT9D2
-=jQdK
------END PGP SIGNATURE-----
+we shall call xe_hwmon_read_fan_control_info(), under has_fan_control 
+flag, and
 
---=-8+idQLsxJR3o1POfXv4i--
+xe_hwmon_get_fan_enable_mask under has_fan flag.
+
+>
