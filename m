@@ -1,130 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796241319;
-	b=eRZ6uQd1Y6PuziSsDEJgVT8/0cXJ5ShsrJnAjjqoVNmEZBT8yDzV6mX7FjH51QLQ89L8
-	 cyIQV76pVBzeSJOA9I56uLBaS2CG9LksDdNY/oBk5wtCWL6aaX+G4dMuPCBOLg879xZSL
-	 Df46oz4p4LV+Rl4XbbiRjiI3oS2nFDch3eKKLMT6E00wyHynq55a19YrRlVjYC1VeDIwC
-	 hgUKffCZE1KX1eWWKdl0b0kSNMRg1BphgTgREw9s1ML5YIMzPgAcJtUPGwNWNhrVZfzQ6
-	 2PSMvUcqcLOOBw9+K66c9iLV2CNLkzkoluYIa7jP2A2ZpG015iXqAAtoNHNN6Te+RQQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241319;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=PYAujzR28U2wGn+9Y6gKKEx7GLhrW8jlo+A8fivndo4=;
-	b=woe1t8PLKU9EdQnMfJn/m4KbQjLaF1csshsR8oS9KZAKiWu4Ku66gULdjAZGSJW2pwXJ
-	 O4WpvNGA8HVM8WvykixcHjUIko4oQoKMY0T9IfNAAjFsoYF6YPZwZD+onYpgJyRqf32We
-	 4HAJP34yhifSnrhpDTVQg5+F5ZNpxo4YhTnu5sPFH4cxO4ZYzsnVR/x9Jy8QAQ5sYkPPm
-	 R3ibJuncT+8pRamLanW9BjKTnLOn+h/D8B25K7vby5pzI1Ib1gHm5uhxraw2S4rSoYehY
-	 rlbU0qNz3CPb7s9+1YCw3jMZNsMtE15chA8hO8qTZYEElKa+uxtK3fLRch4sGVdPWlw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UsSo9us9;
-	arc=fail smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796241461;
+	b=WcMJszX5EaYxL/zT1GEEcqs4BzC3PHVpLTahUQrhlBtZYz3G1FFNbBzPhsmIqXqh5sic
+	 ++eYnYrT2AVxUneYKXE0YF9SQj90flPYmW4VqzQIlIwhUca7OMM+Kr7GX2pPeJP3HVi5D
+	 IVjN0KbDilpU1piC7yblNORXPR02xNgDBFEAHZO+amx7PO9CSx7R0XbYljsOswoXeL+yY
+	 qODUcOCy1NaMeYDNiKMRrmdL66SiTbsIzxRi5Khm09A4aAohOUAQuZZFyUj2MCa2/RNaM
+	 JNlDSSiGgj4UoE8M0vp/zRyosdO9VfQk+VjHXR+1YittkI3WGyKXe6eyjoY3bQNGW6g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241461;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+LSkKTC8WrS9+ym6glwWp0UMi0IxYXL/19zSV3UkgHA=;
+	b=xmabnrSWXjN1TefVgLtaKU2hj/y7kFBEi2NPRLcSlsjOqMOavYIgostEv/Nr1jywKyzH
+	 axbIBN9pXvLLxRT8cj5Nqhhi9UxGY7KYc1aLVcXK77QV5tqg7RKKnnx5vtgdz6xRMTnF7
+	 B1kK+ivK6TK4I4ohfnQccUbQmlpkXucVHKTcwJcpYcrNaOPa9DTUtUrGrIvvjY9YgJ8hs
+	 wmwWKbEX63BmikSzqf89A2IIfQzZI1hpFTc/ZbZRa8O7NygbYlgKQmR6S7obcAlgO6fGT
+	 NaLuoOg2LK6AAX4m6bVtkCS02Vfbd4enjfJwfOg5xUdWJiTRYkmBTbNnzZVlPnJQvew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lWvnu1BE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA26606A322
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 19:55:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBA26606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64362606A336
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 19:57:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UsSo9us9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796241319; x=1827777319;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=PYAujzR28U2wGn+9Y6gKKEx7GLhrW8jlo+A8fivndo4=;
-  b=UsSo9us9wZnXIJBrn9TYa+PKWaYfJKeUmBgOtpiDH5rMrEmP8XBosJtV
-   KmpxfVC6q1ebtqFpLEko8NNpUX2/WLkVXEqcUgrXeHVI5tRS84HPOHxrk
-   6VZXQwb8F9zYa1JVYuO+nWJ8dfteEexbo5l/5Y1CO4hVDVjdSmeOUoMt1
-   ZjvKWfz0rjdVvdY9YxeBGCn4vGUP7adi8WFQ8bv3gmc1jHfOAzfCt0k3j
-   WGLitTKLn7v3Az8P08kUb153lmRnukhgLK0a/GCNHQUsg6kZmKs0yBg9V
-   kWFj4pMjIqpyioyjtSyqka142DVTIlXmuf2UvKItmxpUl3NdrSSUpMLtF
-   A==;
-X-CSE-ConnectionGUID: IgVFrfDAS32LeBOwFfMHqQ==
-X-CSE-MsgGUID: 0Tpvff8jRF+CLP9S1N+NRg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5145311"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5145311"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:55:19 -0800
-X-CSE-ConnectionGUID: qrnxJ4jRSAq/XXRweN4kvA==
-X-CSE-MsgGUID: DVqEiCsBTWqvzEdnK15cRw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="14182131"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:55:18 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 11:55:17 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 11:55:17 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.38) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 11:55:17 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=T006Nn5X476ptJ9mREli4RZfnOQeZaHk4xQvw1cmOJ+ZYqdZ2Tgn7P0vmlKV+rluq1MJG0aMXFeSPCgZpTTMekU/L1mf9UGjhbllhT6iBPAiZt4P8hjkgVC13/Yc5rTG/SHy/ClJEfPXmuGZ0Kl3d0Rz+A9RXElZWmsDCvwtAfu2Z7pGKX6Nf//U9rbugt0pSgZbPpALBrour4N8nzt+KIU7eLVx793IAfGDVeqMDul/zEgHxByFrCXgz9rWrSNjc1EEVM6bQSBMJTRjoV5sAtnzyjwv9uujux+yp2In71YgJg0dPyf1hfJHVUiWrw+6vQHodjkDWunpfkPOMhs+vQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=irtGnRFSBkp6tlJi7HUrgEItz9ouxy0zutZQ14NEIpw=;
- b=IxWIRmBdpkPyScCWABpR+b6eeJfAh4qQnapI6gKZRe4erRgNL8fQuvp2A9WLLTMFuUP0X2G60a5kmZLeVPka07y5v0W500wtWhgWpqHh2X0hcaINZIevZljU7Vjlo2//dgkb6jl0IMr/god9XjE9oSFub8FJbk+/rhtLYtP/18MM8MvqvWLWmOoKpRCwWAbUgspE6/5JRKgYrcKAKS5xHNLkVZaOCEHqkJB8sYVaYcGZEvEmu/qyLRdkMYPBOqSAznblhQmyUmc6Y2M7+dt/y5OXVfstHXTwk0uhcXoztbID2jDiVL6DNoBpd0flvvskqlgIxmubYxjVOWUSoh0asQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by BL1PR11MB5318.namprd11.prod.outlook.com (2603:10b6:208:312::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 19:55:15 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 19:55:15 +0000
-Date: Wed, 2 Dec 2026 11:55:12 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v4 09/33] drm/ttm: Preallocate beneficial-order defrag
- pages outside the lock
-Message-ID: <axB3oOcqUviq6jcm@gsse-cloud1.jf.intel.com>
-References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-10-matthew.brost@intel.com>
- <sashiko-outbox-244495@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-244495@kernel.org>
-X-ClientProxiedBy: PH8P221CA0062.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:510:349::14) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lWvnu1BE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC471F00897;
+	Wed,  2 Dec 2026 19:57:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796241461;
+	bh=+LSkKTC8WrS9+ym6glwWp0UMi0IxYXL/19zSV3UkgHA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lWvnu1BEi/FoyM+PSYomLZfpSInzmgWm3FORb3AB0mwzcB8P/XXyl8RHSYKEwSXkT
+	 ctXQu88pZ2QKMu40vpE51syisJdO49k74tSe4DOMSA66c702PEE92O7TCnrwzLddS4
+	 pZfdy3szpynVy/AhXE1k18+jyiPgoq8DYMmLaKw/mlxcZ4KOdrApOsGPARQ3nXIW/B
+	 LD6Khw1G1GluoFhwtM9mL6TcQZpPtGjhTLt0JvhcZmeXOB8mFeE3fRZvnR5ouEN2Ze
+	 kFWZfljZo6pT1SsnhqnouWbaCCpNxTlqKkHifMQS6mL9dfPpAOqFBN6i5Nc3SE3RUm
+	 rqCUEMKpM2oPQ==
+Date: Wed, 2 Dec 2026 19:57:36 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Michal Hocko <mhocko@suse.com>
+Cc: sashiko-reviews@lists.linux.dev, David Hildenbrand <david@kernel.org>, 
+	David Rientjes <rientjes@google.com>, Ben Gardon <bgardon@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH 09/10] mm, oom: add rcu_barrier before hiding victim from
+ the oom killer
+Message-ID: <axB38vHgKASeJ3G4@gremlin>
+References: <20261202095450.296675-1-mhocko@kernel.org>
+ <20261202095450.296675-10-mhocko@kernel.org>
+ <sashiko-outbox-246219@kernel.org>
+ <axB3NJ9PXVomY081@tiehlicka>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -134,313 +62,122 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|BL1PR11MB5318:EE_
-X-MS-Office365-Filtering-Correlation-Id: 20f0b605-6904-410f-121e-08df50ae2ecd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|4143699003|6133799003|261009223327099003|261009220027099003|261009221727099003|261009221227099003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102130727099003|261102123227099003|261026140227099003|261022075727099003|261021121427099003|261026121527099003|261022105027099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info: tLNWAjZ280LhJRELEHV4pis+frJg9IxjJLFZHp/gLG6K29O7Ud0ouQspUv5DEJIGa8qDPsUnAnewrgvv10s/sDxt4yAezAy4tYIjrstHLFSlLe7dpiwoQ1UgFCKijxT2n02xb+NtS837xLSzUMK+Funfr4zba7+S/AZUaX4uqOK3nR+bkyp75lpHd76UABkeTafsCimXpq5Jw9XUjuZw3cRjBhErmlyIHothidCmApyvhkoECbr3Psdg6ymYFANqs41NZ/BOAyRNEhjysAJhA9SWoT36ZtogIo6js+PY6QPFf8zxlnCyRa1mOKQUen7M1zpUGHD4s5Ei6lJiG1wnRvHAcdOnu5SiOlhZgd4sa3mudxP0uw7HvIhBfvjlgkNf+etxLxXtOmnJvtK2H3ueWGVWI2tw2li4kzhS1H1ZYtp1+nFP7a+P6TXw0brXB5aDONrkcbdhRgF0GZ+I5Wlsq0t4F2tRdOoBpMayvdfV+oh6AH1DIcjXyIu/SlOKcGwnfPo+6RSd7YyvaCdNhbxeDzp7vdttnvO8KXkTRoEDITatc1xEgCGK4sYYs6+yGKLL8RgOsPn2CFTKrnbZx/dDCL5sVJ9ntTn8hMzH02chfZQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(6133799003)(261009223327099003)(261009220027099003)(261009221727099003)(261009221227099003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102130727099003)(261102123227099003)(261026140227099003)(261022075727099003)(261021121427099003)(261026121527099003)(261022105027099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?Kq5Vk7exuT55G3BchvLHMc/zGa59Pr6Ncf97SJRQovPcK/+Pj638VuhCTi?=
- =?iso-8859-1?Q?IG5Qo5kYAGToB9BwhGGkj1bLuKNl5G9doSi+BaQwaUw1jlayaBJOmSku/K?=
- =?iso-8859-1?Q?+rtNPaHcxkgLfrsx8T7GbRMKJyfk+rgAoByeMWcBJD1vJ78EAWGHGTihO6?=
- =?iso-8859-1?Q?Bn22jdiVvRnNu/GenHdddz/IgDTaqT/tysGE2u+NwIb8cPMprommdfb7ww?=
- =?iso-8859-1?Q?hJRt2U654LP/ty36X8v8WJ4RIpLWnXSDUyIlZPmhm9lPqFS9mvQWFX7pnH?=
- =?iso-8859-1?Q?OVvCEvkK/r+8wxXMI7xlc9hJOO3kHFSfX26hWM7EdjqnVLQ13tdYwy8ctX?=
- =?iso-8859-1?Q?W/NmZC5PiyYe8hJf3Q/dJM074d5NjTXAHrgAUKxNEvRVnRLSQdii/mCB/w?=
- =?iso-8859-1?Q?svEIpI7pZv0jpPnI8KoUEBwVF+839sPw3ZkX6u9ZE9RuJs59BbL6qcJABg?=
- =?iso-8859-1?Q?3LD/t9RUl5uHLgM6MQkPk47YxrkmW+tSABaGBxVgWFy4wTmeqemuTE1yUR?=
- =?iso-8859-1?Q?SkH/MfYSSP/mwS2p+K5/3643DhKEteMI/twD280uv96INJ/qsaEKMICtmG?=
- =?iso-8859-1?Q?A/thhNRyDrJkslryqAU9QLiM6Nqh5Uhfk/codw991RiA9k7h21iE1ntmEN?=
- =?iso-8859-1?Q?6RcPu5EFlqMXZIvp1z9VnZq/RQ6xCcdq+swLZpkzFEFt2c3K0jOGrrGPwe?=
- =?iso-8859-1?Q?GcNPwZQgvGGbvQyo/J/4uO1brkTmIKNu3JSfjIqeJIegthlYPmQGmV6ZDC?=
- =?iso-8859-1?Q?lYuTtmkME+15OYoP/SuAjeC9wbXe/dW5vMnfcq0kfiCDdC2a3qaXl0rDT5?=
- =?iso-8859-1?Q?CY51727/GfrD1dHZDKJlr2gDo7JSocLqhEn9rBZTBZFE4PKa9an+smusY3?=
- =?iso-8859-1?Q?AR/qb/FG9xG11Mi939L0UQ2ATDsZNfevdFOAeY3N+o6JcOamkBSxzn+jmn?=
- =?iso-8859-1?Q?EssPH13Ztx1VTTYH8Gt/F0UW1Hb57O0oBcSDuxJ9NEFPFa6FbJ0y6ky95k?=
- =?iso-8859-1?Q?ErUMrDN8HCt+7ZTsQn3R4TJHxMuz4S4ymxw401pNL37Bm9emOsP7jnt0zB?=
- =?iso-8859-1?Q?6KHDrBK3rpvTooipGgCoqbYLyD1aYIoAX4ERBLszKyxke3cG/6Z7qRMyrj?=
- =?iso-8859-1?Q?FaoY5G/TPXMsrlWeq7oyxAlBxCyeNX1n8p5PtphmPFnkD62LN5Y64cLKSv?=
- =?iso-8859-1?Q?+4NwkdcGdWX9dp59oNAZ3U8UrAo2+hY4wJ0OkIYGhXWpmyPVY3w2VWOMhA?=
- =?iso-8859-1?Q?gJZvOum4knbGuwoYm3IlK6xZq+W8zsqUG10jeNLGJkCCq+EDxHKd3ob0cd?=
- =?iso-8859-1?Q?RhTAlr4iZ7KC0SvDwJq0PPyWAy8e5RD7k2SVoBU0MzHEXeYsogwlVHQnkb?=
- =?iso-8859-1?Q?dG3zlgWj7d0oVgIzRNkjApiiEVcTqBm6HUqMtBQP7tEdkZ5sx1tAuWAuJ9?=
- =?iso-8859-1?Q?57EoDIz+VIavelY2La0g4SnywohED9noF7tmRC5kGgwJHc92uKuH15+FgF?=
- =?iso-8859-1?Q?zG3rwN3xC/PkqwMDzdmY1RV58OZk8R1GitLf5DbahBEQy+YrKi1c5mGlKN?=
- =?iso-8859-1?Q?9i06AN3JaYXTkSmxXY1m0Iuf+5XazRUxNRm+bGd0mhTRNZkaT1G4zLeupZ?=
- =?iso-8859-1?Q?lfBdGyn7rMARQgd0xlmOHI1zu3r7YMsebwfCf50rKximcjvna86ghqjCj7?=
- =?iso-8859-1?Q?sKsT+O6a/+bvDLyNoOvFT6Db1VlGifK4FuZxTzkh2qquvSDKbh2h9x1gEH?=
- =?iso-8859-1?Q?1xalZeIlfq+LKa5x+isLidFG/fIbJKhhK72H8/ifxYlTDan3zygjvUGW6f?=
- =?iso-8859-1?Q?oWEkdMJ+4A=3D=3D?=
-X-Exchange-RoutingPolicyChecked: WcAuK0Xzfuq1j9MWK4UrII9Xb3nzEY1tq24qhXIb/uJqIzVAIO4Ut5nOGAgmULBs3sq5BtzVP4nN9a7i3AS8z99Xz2aqx7xnnrRxSKHSm7XmJqDW5IaRuGffduRhoF1odH8f4fAltumtEW/Zx33v/rxDAg9J6cJljDWH7/ZHgBILZm4Bu2anX65kCp5uVfjC1+DdAbyp+8vkGlwZb9Twx3r8xsRHLaGaLJwQ1fiZK0/sfUPkI40oxqcreD0pmP+xMCkpMSthxzwMIfA/pC0TKXiIM2VzI6CQZA4eWOpCK8zu/ZTjGAnN5fXk/PJF6nVqLEhomApf/quzLvnDfBRO/Q==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 20f0b605-6904-410f-121e-08df50ae2ecd
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:55:15.0952
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ktb9cvRd6laOLFMUNon5oVVgnJ0waZH/EPrYmWVaO5ohTYanmtoxc8m9ilGOUwcnryNXpusNY2r6GYTfVL7WWA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR11MB5318
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axB3NJ9PXVomY081@tiehlicka>
 
-On Wed, Dec 02, 2026 at 12:23:07AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] drm/ttm: lost nr_suboptimal_pages in restore->snapshot_alloc
->   on restore retry
-> - [Medium] drm/ttm: nr_suboptimal_pages counts unupgradable unaligned
->   tail chunks
-> - [Medium] drm/ttm: ttm_pool_iter_harvest_rest() succeeds with zero
->   allocated pages
-> - [Medium] drm/ttm: ttm_pool_prealloc_fill() and fini() bypass WC/UC
->   page pools
-> --
-> 
-> commit 9332f88fafed52e6cb7db307cefb6601ea48bda1
-> Author: Matthew Brost <matthew.brost@intel.com>
-> 
-> drm/ttm: Preallocate beneficial-order defrag pages outside the lock
-> 
-> This commit adds out-of-lock preallocation of beneficial-order pages with
-> bulk CPU caching updates for TTM defragmentation moves, and tracks the
-> number of sub-optimal pages on each ttm_tt to size the preallocation.
-> 
-> > diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-> > index 9e95e368ff829..7dcc79458b5ee 100644
-> > --- a/drivers/gpu/drm/ttm/ttm_pool.c
-> > +++ b/drivers/gpu/drm/ttm/ttm_pool.c
-> 
-> [ ... ]
-> 
-> > @@ -903,6 +909,9 @@ static int ttm_pool_harvest_page(struct ttm_tt *old_tt, unsigned int order,
-> >  
-> >  	alloc->caching_divide = alloc->pages;
-> >  
-> > +	if (order < beneficial_order)
-> > +		alloc->nr_suboptimal_pages += 0x1 << order;
-> > +
-> >  	return 0;
-> >  }
-> 
-> [Severity: Medium]
-> Does counting every chunk with order < beneficial_order here (and in
-> __ttm_pool_alloc() and ttm_pool_restore_and_alloc()) include the trailing
-> unaligned tail of a BO whose size is not a multiple of
-> 1 << beneficial_order?
-> 
-> Chunks in the final partial region beyond
-> round_down(tt->num_pages, 1UL << beneficial_order) can never be upgraded to
-> beneficial_order because ttm_pool_alloc_find_order() caps the order to
-> __fls(alloc->remaining_pages).  Including those tail pages in
-> tt->nr_suboptimal_pages causes callers that round
-> ttm_tt_suboptimal_pages() up to beneficial-order chunks to preallocate,
-> remap caching on, and then tear down one extra beneficial-order chunk on
-> every defrag pass that __ttm_pool_alloc() can never consume.
-> 
+On Wed, Dec 02, 2026 at 08:53:24PM +0100, Michal Hocko wrote:
+> Forgot to CC Lorenzo, sorry about that.
 
-I think will cause an 1 page over-alloc on the Xe side of things, so we
-should probably not count unaligned tail pages. It also makes debugfs
-entries look a bit odd too.
+Apology should be mine, sorry did mean to take a look at this off-list
+previously, just snowed under!
 
-> [ ... ]
-> 
-> > @@ -961,6 +971,173 @@ static int ttm_pool_harvest_remaining(struct ttm_pool *pool,
-> >  	return 0;
-> >  }
-> >  
-> 
-> [ ... ]
-> 
-> > +	while (pp->count < count) {
-> > +		struct page *p = ttm_pool_alloc_page(pool, gfp, order, false);
-> > +
-> > +		if (!p)
-> > +			break;
-> > +
-> > +		pp->pages[pp->count++] = p;
-> > +		if (cpages)
-> > +			ttm_pool_prealloc_stage_caching(cpages, &ncpages, p,
-> > +							order);
-> > +	}
-> > +
-> > +	/*
-> > +	 * Apply the requested caching to every collected page in one shot. On
-> > +	 * failure the pages' caching is indeterminate, so drop the whole bag
-> > +	 * (freeing restores write-back) and let the consumer allocate in-line.
-> > +	 */
-> > +	r = ttm_pool_prealloc_apply_caching(tt_caching, cpages, ncpages);
-> > +	kvfree(cpages);
-> > +	if (r) {
-> > +		unsigned int i;
-> > +
-> > +		for (i = 0; i < pp->count; i++)
-> > +			ttm_pool_free_page(pool, tt_caching, order,
-> > +					   pp->pages[i], false);
-> > +		pp->count = 0;
-> > +	}
-> > +
-> > +	return 0;
-> > +}
-> > +EXPORT_SYMBOL(ttm_pool_prealloc_fill);
-> > +
-> > +/**
-> > + * ttm_pool_prealloc_fini() - Release unconsumed preallocated pages
-> > + * @pool: The pool the pages came from.
-> > + * @pp: Prealloc bag to drain. Consumed pages (< @used) are now owned by the tt.
-> > + */
-> > +void ttm_pool_prealloc_fini(struct ttm_pool *pool, struct ttm_pool_prealloc *pp)
-> > +{
-> > +	unsigned int i;
-> > +
-> > +	for (i = pp->used; i < pp->count; ++i)
-> > +		ttm_pool_free_page(pool, pp->caching, pp->order, pp->pages[i],
-> > +				   false);
-> > +	kvfree(pp->pages);
-> > +	pp->pages = NULL;
-> > +	pp->count = 0;
-> > +	pp->used = 0;
-> > +}
-> > +EXPORT_SYMBOL(ttm_pool_prealloc_fini);
-> 
-> [Severity: Medium]
-> Do ttm_pool_prealloc_fill() and ttm_pool_prealloc_fini() intentionally
-> bypass the TTM page pools for write-combined and uncached allocations?
-> 
-> Unlike ttm_pool_iter_acquire_page(), ttm_pool_prealloc_fill() allocates
-> fresh write-back pages from the buddy allocator via ttm_pool_alloc_page()
-> and runs set_pages_array_wc() or set_pages_array_uc() instead of first
-> taking already-cached beneficial-order pages from ttm_pool_select_type() /
-> ttm_pool_type_take().  In addition, when the prealloc bag is short or
-> exhausted, ttm_pool_iter_defrag_exhausted() stops the loop before
-> __ttm_pool_alloc() can take available beneficial-order pages from the pool.
-> On teardown, ttm_pool_prealloc_fini() frees unconsumed chunks through
-> ttm_pool_free_page(), which calls set_pages_wb() individually per chunk on
-> x86 rather than returning them to the pool via ttm_pool_type_give().
-> 
+I guess you'll respin given the below? I can wait for that I guess?
 
-This is intentional, once we miss on higher order page I think we really
-want to trigger aggresive reclaim to attempt to restore core MM health,
-thus I believe bypassing the pool is the right move. Since this runs in
-the background if this takes long than going to the pool, it really
-isn't a huge deal.
-
-> [ ... ]
-> 
-> > @@ -1006,16 +1184,20 @@ struct ttm_pool_alloc_iter {
-> >  };
-> >  
-> >  /*
-> > - * Defrag move budget exhausted: the upgrade can make no further progress this
-> > - * pass. Snapshot @defrag_capped is set only when a byte budget was in force at
-> > - * entry.
-> > + * Defrag move budget exhausted, or the out-of-lock prealloc bag ran dry: the
-> > + * upgrade can make no further progress this pass. Snapshot @defrag_capped is
-> > + * set only when a byte budget was in force at entry.
-> >   */
-> >  static bool ttm_pool_iter_defrag_exhausted(const struct ttm_pool_alloc_iter *it)
-> >  {
-> > +	const struct ttm_pool_prealloc *pp = it->prealloc;
-> > +
-> >  	if (!it->defrag_old_tt)
-> >  		return false;
-> > +	if (it->defrag_capped && it->alloc->defrag_bytes_remaining <= 0)
-> > +		return true;
-> >  
-> > -	return it->defrag_capped && it->alloc->defrag_bytes_remaining <= 0;
-> > +	return pp && pp->used >= pp->count;
-> >  }
-> 
-> [Severity: Medium]
-> If ctx->prealloc is passed with pp->count == 0 (or is exhausted before any
-> new chunk is allocated, so it.alloc_count == 0), does
-> ttm_pool_iter_defrag_exhausted() cause __ttm_pool_alloc() to succeed after
-> borrowing 100% of defrag_old_tt?
 >
-> When ttm_pool_iter_defrag_exhausted() returns true on the first iteration,
-> __ttm_pool_alloc() calls ttm_pool_iter_harvest_rest() and returns 0 with
-> it.alloc_count == 0, unlike ttm_pool_iter_lower_order() which returns
-> -ENOMEM when it->alloc_count == 0.  Committing a zero-progress defrag move
-> still unmaps userspace mappings, runs driver move/rebind callbacks, and
-> re-flags TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED.  This also contradicts the
-> ttm_pool_prealloc_fill() and ctx->prealloc comments stating that the pool
-> falls back to in-line allocation when a fill falls short.
-> 
+> On Wed 02-12-26 16:31:03, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [High] mm: exit_mmap() delays tlb flush and MMF_OOM_SKIP across
+> >   free_pgtables()
+> > --
+> >
+> > commit 1c8250a513b4c920254c3d354feba98a795ac23c
+> > Author: Michal Hocko <mhocko@suse.com>
+> >
+> > mm, oom: add rcu_barrier before hiding victim from the oom killer
+> >
+> > This commit adds rcu_barrier() before setting MMF_OOM_SKIP in
+> > oom_reap_task() and exit_mmap(), and moves the MMF_OOM_SKIP update in
+> > exit_mmap() after free_pgtables() and tlb_finish_mmu().
+> >
+> > > diff --git a/mm/mmap.c b/mm/mmap.c
+> > > index ec55ccbb88055..8974405faf490 100644
+> > > --- a/mm/mmap.c
+> > > +++ b/mm/mmap.c
+> > > @@ -1317,20 +1317,8 @@ void exit_mmap(struct mm_struct *mm)
+> > >  	/* update_hiwater_rss(mm) here? but nobody should be looking */
+> > >  	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
+> > >  	unmap_vmas(&tlb, &unmap);
+> > > -
+> > > -	/*
+> > > -	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+> > > -	 * killer will only skip this mm if it's already freed all it can.
+> > > -	 */
+> > > -	if (mm_is_oom_victim(mm))
+> > > -		tlb_flush_mmu(&tlb);
+> > >  	mmap_read_unlock(mm);
+> > >
+> > > -	/*
+> > > -	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
+> > > -	 * because the memory has been already unmapped.
+> > > -	 */
+> > > -	mm_flags_set(MMF_OOM_SKIP, mm);
+> > >  	mmap_write_lock(mm);
+> > >  	unmap.mm_wr_locked = true;
+> > >  	mt_clear_in_rcu(&mm->mm_mt);
+> > > @@ -1338,6 +1326,15 @@ void exit_mmap(struct mm_struct *mm)
+> > >  	free_pgtables(&tlb, &unmap);
+> > >  	tlb_finish_mmu(&tlb);
+> > >
+> > > +	/*
+> > > +	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+> > > +	 * killer will only skip this mm if it's already freed all it can.
+> > > +	 */
+> > > +	if (mm_is_oom_victim(mm)) {
+> > > +		rcu_barrier();
+> > > +		mm_flags_set(MMF_OOM_SKIP, mm);
+> > > +	}
+> >
+> > [Severity: High]
+> > Does removing tlb_flush_mmu(&tlb) after unmap_vmas() and delaying
+> > MMF_OOM_SKIP across free_pgtables() leave gathered data folios unfreed
+> > while blocking the OOM reaper on mmap_write_lock(mm)?
+> >
+> > unmap_vmas() clears the PTEs and leaves up to MAX_GATHER_BATCH_COUNT
+> > batches of unmapped data pages queued in exit_mmap()'s on-stack
+> > struct mmu_gather tlb until tlb_finish_mmu().  Once the PTEs are cleared,
+> > a concurrent oom_reap_task_mm() cannot reclaim those pages from the page
+> > tables either.
+> >
+> > free_pgtables() then runs under mmap_write_lock(mm) and takes sleeping VMA
+> > and rmap locks (vma_start_write(), anon_vma->root->rwsem in
+> > unlink_anon_vmas(), and mapping->i_mmap_rwsem in
+> > unlink_file_vma_batch_final()), followed by rcu_barrier() still under
+> > mmap_write_lock(mm).
+> >
+> > While exit_mmap() is blocked in free_pgtables() or rcu_barrier() holding
+> > mmap_write_lock(mm), oom_reap_task_mm() fails mmap_read_trylock(mm).  After
+> > MAX_OOM_REAP_RETRIES, oom_reap_task() sees MMF_OOM_SKIP still clear, emits
+> > false "oom_reaper: unable to reap pid" warnings and lock dumps (regressing
+> > 97b1255cb27c ("mm,oom_reaper: check for MMF_OOM_SKIP before complaining")),
+> > and sets MMF_OOM_SKIP while the gathered data pages in tlb are still
+> > unfreed (regressing a35b6312255d ("mm/mmap: free gathered pages before
+> > MMF_OOM_SKIP")).
+>
+> OK, my primary intention was to delay MMF_OOM_SKIP primarily. But
+> dropping tlb_flush_mmu seems just pointless (well, just to save one
+> branch in the exit hot path) and it can actually do more bad than good.
+> I will fold this in
+>
+> diff --git a/mm/mmap.c b/mm/mmap.c
+> index 87b081f85370..0b19c720473a 100644
+> --- a/mm/mmap.c
+> +++ b/mm/mmap.c
+> @@ -1313,6 +1313,10 @@ void exit_mmap(struct mm_struct *mm)
+>  	/* update_hiwater_rss(mm) here? but nobody should be looking */
+>  	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
+>  	unmap_vmas(&tlb, &unmap);
+> +
+> +	/* Free batched pages during unmap_vmas ASAP for oom victims */
+> +	if (mm_is_oom_victim(mm))
+> +		tlb_flush_mmu(&tlb);
+>  	mmap_read_unlock(mm);
+>
+>  	mmap_write_lock(mm);
+> --
+> Michal Hocko
+> SUSE Labs
 
-This one should be fixed.
-
-> [ ... ]
-> 
-> > @@ -1262,6 +1459,8 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> >  			alloc->defrag_bytes_remaining -=
-> >  				(s64)(1UL << it.order) << PAGE_SHIFT;
-> >  
-> > +		if (it.order < it.beneficial_order)
-> > +			alloc->nr_suboptimal_pages += 0x1 << it.order;
-> >  		it.alloc_count++;
-> >  	}
-> >  
-> > @@ -1326,6 +1525,9 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> >  	/* Report the unused defrag budget back to the caller. */
-> >  	ctx->defrag_bytes_remaining = alloc.defrag_bytes_remaining;
-> >  
-> > +	if (!ret)
-> > +		tt->nr_suboptimal_pages = alloc.nr_suboptimal_pages;
-> > +
-> >  	return ret;
-> >  }
-> >  EXPORT_SYMBOL(ttm_pool_alloc);
-> > @@ -1378,6 +1580,15 @@ int ttm_pool_restore_and_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
-> >  
-> >  			if (ret)
-> >  				return ret;
-> > +
-> > +			/*
-> > +			 * __ttm_pool_alloc() counts each freshly (re)allocated
-> > +			 * chunk against nr_suboptimal_pages, but a chunk whose
-> > +			 * backup copy was interrupted and is finished here
-> > +			 * resumes past that loop, so account for it directly.
-> > +			 */
-> > +			if (restore->order < ttm_pool_beneficial_order(pool))
-> > +				alloc.nr_suboptimal_pages += 1U << restore->order;
-> >  		}
-> >  		if (!alloc.remaining_pages) {
-> >  			ret = ttm_pool_apply_caching(&alloc);
-> 
-> [Severity: Medium]
-> Does updating alloc.nr_suboptimal_pages after ttm_pool_restore_commit() in
-> __ttm_pool_alloc() and ttm_pool_restore_and_alloc() lose that count from
-> restore->snapshot_alloc if a later step in the restore fails?
-> 
-
-This is real and fairly simple fix.
-
-Matt
-
-> ttm_pool_restore_commit() saves the post-commit state before returning:
-> 
-> drivers/gpu/drm/ttm/ttm_pool.c:ttm_pool_restore_commit() {
-> 	...
-> 	ttm_pool_allocated_page_commit(restore->alloced_page, restore->first_dma,
-> 				       alloc, nr);
-> 	if (restore->page_caching == alloc->tt_caching || PageHighMem(restore->alloced_page))
-> 		alloc->caching_divide = alloc->pages;
-> 	restore->snapshot_alloc = *alloc;
-> 	restore->alloced_pages += nr;
-> 	...
-> }
-> 
-> Because both callers increment alloc.nr_suboptimal_pages only after
-> ttm_pool_restore_commit() returns, restore->snapshot_alloc retains the old
-> nr_suboptimal_pages value.  If a subsequent chunk fails allocation (or is
-> interrupted on its first page in ttm_pool_restore_commit()), retrying
-> ttm_pool_restore_and_alloc() reloads alloc = restore->snapshot_alloc and
-> drops the committed chunk's suboptimal page count, which can leave
-> tt->nr_suboptimal_pages undercounted or 0 even when
-> TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED is set.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=9
+--
+Cheers, Lorenzo
