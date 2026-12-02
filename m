@@ -1,76 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196798;
-	b=Ei3EKTQPCUqKpJ/DsimnaA3Fe8wxGVz75QE5x1KLEZmkoi3ugxs3iIl96pGDZS7Izi2J
-	 aio0a4IDL/4Hg/7Av5HnLiT618t9LAtwgWQDc3IVo2wtm5aXYtR8m1fKRQP8sixOVhgLU
-	 mnqEjvi31OS12jKHumaGWOhzZpfrqv5GyCLl7gbQ0fLFSeW0RDupz2fXhHvSyhBfukY27
-	 UlYehLGbvTpbdCDERhmQ3Prs7Wzg8+5pBAPZg7sjmM74CrdAf1P9BP3uedqVSAkOHSaMD
-	 PHujYCEFHlQ06zM9wO7BttfGJjB4kFl7j1dm1u8dtEIdpwFOwazU4cAJiay6XoEzqIg==
+	t=1796198597;
+	b=qBr1yk371pZJ41HuctdkhVt6cyZWfs921yc41GBEqFhFcMt8v2rlzxH5/BxJP4e/z/VJ
+	 9wK2q/63mJL9MZwQ91GzDnJK2vod2IMVlUssUmXnM6U9wmQonCAKRF7nWd+EMPIrobKa3
+	 BC90dGaD8cukrSy2s8mp/l8ecbZEFIJB+BmjM7x0xV3LmfBPpIvWVNUyVetj4JY+MyYEK
+	 Zg4lq/Y8IhJumYHb59PENzppvWEya8G1FZ9w7R6Jzo4Xjm9e4nCkHD9JTnKSTTHVhcF87
+	 FcYW2sjJtQLK3UNnxeyfUqcfNlzXmPArLjfd9zXoz6TbhNiN8lyFakAt7DScs+Q5tMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196798;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=SrC4DLoBEkBSPQgS8AqhutzeiZFKhoWJPl2HfW+lwTw=;
-	b=0nmhWEM+JlE9yhCYp052mfIQWayEwrQ7VSuCs2Z64cFPxYtvUjA67r5dHEaZOfsms7Ye
-	 0jV21EcBLSKM3Fm46KXiKYOHOs9wqpdMXBo8f1oI3CPs3jfIQpV8CBd1tC5A+poudTeSS
-	 o/laWivWE4hVKeKEIiKAzg25796fDZFKuBftSA+w140tw7PC5A6BrAMBwfUbOON4AabYj
-	 4CQS2+HzvIwHClMlmWsvHmQ4q6Dx3agAHPzVmDYmMFpl3aKtqYm7bETXB6hN3vENRo+pb
-	 OmTtYtt42DfXgdwfP36vin4lESfFLNeW1CJqHjs+VO82/MLQS0P+6QtB0iQSWmmic2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198597;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gmail-Original-Message-ID:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=2RHl7843wY7DWqQhSGuz7ypAo8GgYXCWtgufopXJ1PM=;
+	b=eVt1UC+FpBYoVH11fu+oLAMXa0OAR7oxebccpmi8tNQhmnVgMKY4J4abv0TpMpmPcNCu
+	 OYZrEfcbjUZKZWoaYr08FjZJPoTl2C+iKT5m8EdUXsJOPErBWVuRR23agr2YLY9Ia7NtM
+	 gSHrjxJYb23VOokvfUYavtu9dawsVVj4ogY20cvgvPSb4EMdPSV11E/VFQORsDVwiCOCz
+	 A6rlFJQKmfTkgG0ypp3kW+jSMQC0ivgIwKZF8HA8oprdqTsH4WW29MSIRbkpcarB+I8J1
+	 vdbXBt3MsdYA9fv6gkSaIJCvdx8MeboIMxgFuDz1RrO4sNmcwINPOBt8l9AZlKIyB0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FPwPdYgY;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	dmarc=none header.from=telaak.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA36606A31A
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 07:33:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEA36606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FPwPdYgY
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3ae19907a31so12730839a91.0
-        for <sashiko-reviews@lists.linux.dev>; Tue, 01 Dec 2026 23:33:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796196797; x=1796801597; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SrC4DLoBEkBSPQgS8AqhutzeiZFKhoWJPl2HfW+lwTw=;
-        b=FPwPdYgYCrCBkNt0bzVKx83s4Mpp1a+ML/Hg+vU2GXwgITerODurh5+9GFhGdYW5Pd
-         xihFPmCu2wIcT4tkbkjpmkTfU3yCDyEzwsP/vpPLjvgPp2gAENSw22rWrvA/3+tiD7Hu
-         2zECCQa2hwPnxAmKId5AU+oivbewqF7Wr2KDMpdL1QvwYF0HuOovJEEANqZGWJ7E4Cfb
-         6hJy+fbdZfeF81i8/EZsjWNm1stXUlCt+J9B2kvbvJbYw/SATWEiC+JwLYB11rCQINP+
-         B67iSjfYfCQHN6iSFMLjKCl4fuhlDA65eQSgDjIRhXThj1LRlY9IuBc2pdTid1FdQYyu
-         NUmQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB50606A322
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 08:03:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CB50606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cdb2dfcca94so5487987a12.1
+        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 00:03:17 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796196797; x=1796801597;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SrC4DLoBEkBSPQgS8AqhutzeiZFKhoWJPl2HfW+lwTw=;
-        b=xbobs0c6d25zTALW46c28IGRskM+BjqT1+n2AYgHHlEOGlc9WTAAVkzZdeeuUO2FFz
-         p3s2hQMEJs1oHf6BAZxgdDyqC3g3Uqm16Fww2UKGSdPNiIZuhi5I+jD8XLHUgglB6Gzy
-         9WI0O5/drZXK38oBux4cyTgIM0oSeGAhP+SlEfsNwWxaoJFByxM5YHxZO9EPBLWgzX6Q
-         UM1GKPApTYfh3D+KEDpCRjTypF1HmkDtAv1nOHmchiedLq2xhcTQmYzhoLm3TDtL7tL6
-         By5epywI/LtGlWDyF0JJguintGxCFqOiuWfLJUD+3NgktPbZ/d9SmeLTyn7xiXE6Fr+w
-         n8fw==
-X-Gm-Message-State: APuU4Z9ogqjZO4xk3RC4hS6hdZ3jbin8WyTmJ336NDFq57M6gphWi2yg
-	9dMOizE/rz6kiheNCZZAOlDd8MZ+xf4B9xnDFX0t9sdLWpKf2Xsil8U2pVeSKRZsLRJeErZnya/
-	UFDIIbjqUkpFvr25rgttquYdRynuel0E6i9sk4+qbjCIA4hytysbhcQ4tNocKJp6kOKeKJMAGSN
-	Vx9nlrbIlxrQqxWSh/BcP1wNsoi6UYPB/6GVRKe32hXVp1EJs9
-X-Received: from pjkk11.prod.google.com ([2002:a17:90b:57eb:b0:3ac:75d5:7398])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:5407:b0:3ac:9ad9:6afe
- with SMTP id 98e67ed59e1d1-3b41c961ed9mr26405029a91.39.1796196796523; Tue, 01
- Dec 2026 23:33:16 -0800 (PST)
-Date: Wed, 2 Dec 2026 16:33:16 +0900
-In-Reply-To: <sashiko-outbox-245048@kernel.org>
+        d=1e100.net; s=20260707; t=1796198597; x=1796803397;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2RHl7843wY7DWqQhSGuz7ypAo8GgYXCWtgufopXJ1PM=;
+        b=lyqS6Zv9bEKn5wRX4zB5O7URVV6UmRhBWLqCHx6E04JvTIa1GhDERValCWggQZgxH7
+         0JUVrwFZszTwJd1Fk+kW/0sf22AvyYkwnjuw8pTqFR2HEtSYqgyh5+7WY0Ic7+fMYkWY
+         hrn4Od4FzyWVLC7P2SznzAQpu4s9hnVce9UGV3MPnZKdEPdFGJEs3u/EvHFEFzJmlfvA
+         wUVh7E7OnR05DZzIs5bZYE0fI++wZHY5u3LFIMnQe3yrvxFUgco9Jbb1Wz4nIPSASPvM
+         kW/N/3jYAuj4wz+3pzRva3W/uxqc5a/dZ4/gXx2N+CPkacfuv3Fdy/BzhYjm+Xa5P/Oj
+         GQ5g==
+X-Gm-Message-State: APuU4Z9JtdczML1PJvLrWGBRr7mnM9IhME/maWqo4bYcWOwHNsnNQfXs
+	Ujzl//g87bTJgUOaEpLsTdkUnF+1q2GIWXSbXkJY+78W7Ah37hcqVPOixFS4N79N
+X-Gm-Gg: AZFdTZfJ34Twc773G8yROE8Tc+hTGrwiFqwddB3RBsZoxTz6xzCFuvd0qVxIYCxIBnf
+	qkB7HGRQdFLCmwNH/6ButZZdldldqKCZgguItdfi13ju4eXzTmKDLBQ5qE7Car34bLUXbya0+P4
+	nV5xtMlv8wzXI94uCB2gVGSZ/sqgzx5Y2w9Yl/Ojy/o12ozOV3b+a8ktrKqZt/Z58D+0asyBO/Z
+	C3UEANzxuo7oVsWocx78pN0f0avE4gNfwOckxLv+yEhawW0CRiVD0aFUCK/XYkgPzIZuVv/oza2
+	lJMvsJ0F5NSQqqgigkD2QhqLY/Fn0f4RDmywm4GecdSELFaFtU0Vc4ctDMMj1nVfGInMMaIUOUa
+	Xwx1sRtQSW9h/uuHQUxOJyTopgG6LfFiey6QximoBpf9EkID+WWX0ET9LJZmcuZ/pI9lEvMQJPD
+	BFJzxy20Vj11rM7Jfs74s9hTQS6+GY6a5xkKMjDlSCWRHKannD8HECPWoCanVnbUN3Do0r2+afd
+	xw9asUIAS26+0IXWTNFb9tkyfC0KwYdldnApIUC+shmgqzrRNg1D582pTSJg0INGBU6wTijGAL4
+	V00i1Xo1e3nu4Nw0H9DQOA+ccyoRCf6YcgTlWucB+w4GpYwVy3/bAUP+3SLkZbUPZnM0FR0rJoX
+	B6rWC149/F996aG1EMGl80osKv4nj7ZSnon9PEBtCyzs=
+X-Received: by 2002:a05:6a20:3ca5:b0:3de:46cc:b641 with SMTP id adf61e73a8af0-401493a6d0emr51027404637.8.1796198596473;
+        Wed, 02 Dec 2026 00:03:16 -0800 (PST)
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com. [74.125.82.171])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cff4c1asm21371790a12.15.2026.12.02.00.03.16
+        for <sashiko-reviews@lists.linux.dev>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 00:03:16 -0800 (PST)
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso8344333eec.0
+        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 00:03:16 -0800 (PST)
+X-Received: by 2002:a05:7301:4284:b0:382:1aea:c21d with SMTP id
+ 5a478bee46e88-3857191bcf7mr39746189eec.41.1796198595483; Wed, 02 Dec 2026
+ 00:03:15 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -79,88 +77,40 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202065737.207610-1-kuniyu@google.com> <20261202065737.207610-3-kuniyu@google.com>
- <sashiko-outbox-245048@kernel.org>
-Message-ID: <aw_JpMq63riQGR85@google.com>
-Subject: Re: [PATCH v1 iwl-next 2/5] idpf: Use coherent DMA buffer for Rx
- header split without XDP.
-From: Kuniyuki Iwashima <kuniyu@google.com>
+MIME-Version: 1.0
+References: <20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev>
+ <20261201-e1000-phylink-v1-2-21e6f1c816a0@telaak.dev> <sashiko-outbox-245054@kernel.org>
+In-Reply-To: <sashiko-outbox-245054@kernel.org>
+From: Joseph Telaak <joseph@telaak.dev>
+Date: Wed, 2 Dec 2026 03:03:04 -0500
+X-Gmail-Original-Message-ID: <CAPY4CJ4aYotbbuKPP8h=fS89oNryx14e2fK_9DLd7vhN9SHTrA@mail.gmail.com>
+X-Gm-Features: Aa3M54rEZqhtSOuUKWDPsxQXMnu2MgNydtWo5g9HTPNrtKCIpSP330WqhSCnbN4
+Message-ID: <CAPY4CJ4aYotbbuKPP8h=fS89oNryx14e2fK_9DLd7vhN9SHTrA@mail.gmail.com>
+Subject: Re: [PATCH iwl-next 2/4] e1000: use phylink for a CE4100 fixed link
 To: sashiko-reviews@lists.linux.dev
-Cc: intel-wired-lan@lists.osuosl.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Cc: intel-wired-lan@lists.osuosl.org, devicetree@vger.kernel.org, 
+	robh@kernel.org, conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 02 Dec 2026 07:19:15 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] idpf: wrong RSC segment count in idpf_rx_rsc() on header
->   buffer overflow
-> --
->=20
-> commit 3759b354320e7c5e9977e8bab71b077ad23bfb55
-> Author: Kuniyuki Iwashima <kuniyu@google.com>
->=20
-> idpf: Use coherent DMA buffer for Rx header split without XDP.
->=20
-> This commit allocates a coherent DMA buffer array per buffer queue for Rx
-> header split on DMA-coherent devices under an IOMMU DMA domain without XD=
-P,
-> copying Rx headers into napi_alloc_skb() to avoid pinning page_pool heade=
-r
-> pages.
->=20
-> > diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/=
-ethernet/intel/idpf/idpf_txrx.c
-> > index 7a33ab9130693..78558c16412f3 100644
-> > --- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-> > +++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
->=20
-> [ ... ]
->=20
-> > @@ -3450,14 +3540,20 @@ static int idpf_rx_rsc(struct idpf_rx_queue *rx=
-q, struct sk_buff *skb,
-> >  	if (unlikely(!(ipv4 ^ ipv6)))
-> >  		return -EINVAL;
-> > =20
-> > +	if (unlikely(eth_type_vlan(skb->protocol)))
-> > +		l3_start =3D VLAN_HLEN;
-> > +
-> > +	if (unlikely(!pskb_may_pull(skb, l3_start +
-> > +					 (ipv4 ? sizeof(struct iphdr) :
-> > +						 sizeof(struct ipv6hdr)) +
-> > +					 sizeof(struct tcphdr))))
-> > +		return -EINVAL;
-> > +
-> >  	rsc_segments =3D DIV_ROUND_UP(skb->data_len, rsc_seg_len);
->=20
-> [Severity: Medium]
-> Does idpf_rx_rsc() miscalculate rsc_segments on header buffer overflow wh=
-en
-> TCP options are present?
+On Wed, Dec 02, 2026 at 07:21:51AM +0000, sashiko-bot@kernel.org wrote:
+> Can e1000_mac_link_up() race with e1000_down() and re-enable E1000_TCTL_EN
+> while the adapter is being brought down?
 
-Oops, will fix it in v2.
+Yes. The MAC reset later in e1000_down() takes phylink_lock and clears
+TCTL again before the rings are cleaned, but frames already on the ring
+can still go out during teardown. v2 will clear TCTL_EN under
+phylink_lock in e1000_down(), and link-up will enable TX only while a
+flag that e1000_down() clears in the same section is set. It no longer
+tests __E1000_DOWN, which e1000_down() sets only after the IRQs are off.
 
+> This problem wasn't introduced by this patch, but skipping
+> cancel_work_sync(&adapter->reset_task) when __E1000_RESETTING is set
+> [1] allows e1000_remove() to call free_netdev() while
+> adapter->reset_task is still running or pending, causing a use-after-free in
+> e1000_reset_task().
 
->=20
-> When hdr_len is 0 and pkt_len > L1_CACHE_BYTES, idpf_rx_splitq_clean_skb(=
-)
-> copies only ETH_HLEN bytes into the linear skb area and leaves the L3/L4
-> headers and payload in frags[0].  pskb_may_pull() here only pulls the fix=
-ed
-> L3 header and the 20-byte base struct tcphdr, leaving any TCP options (su=
-ch
-> as the 12-byte TCP timestamp option) in skb->data_len when
-> DIV_ROUND_UP(skb->data_len, rsc_seg_len) runs.  For an RSC packet with N
-> full segments of rsc_seg_len bytes plus TCP options, rsc_segments and
-> skb_shinfo(skb)->gso_segs become N + 1 instead of N, causing
-> tcp_gro_receive() to flush the packet without aggregation (or
-> tcp_gso_segment() to drop a 1-MSS RSC packet with -EINVAL).  Also, if
-> hdr_len is 0 and pkt_len <=3D L1_CACHE_BYTES, the entire frame is copied =
-into
-> linear data so skb->data_len is 0, setting rsc_segments and gso_segs to 0=
-.
->=20
-> --=20
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202065737.20=
-7610-1-kuniyu@google.com?part=3D2
+That one predates this series and is not specific to the CE4100, so I
+will keep it out of this series.
+
+Thanks,
+Joseph
