@@ -1,130 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=198.175.65.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796244260;
-	b=GqQwgfQlvPUjMzkPq+sF11oNYI5bftNsd1JCmWb70CAk6pwTpXuI1yZSDvpY0boSzdRu
-	 unHjjZqDjNhsQmNMh6qQ9InV6PiTVTy680zHy+89cm9JvWDLdOwukoi2i8QvIbGrrTfFM
-	 WOsm5mBFzCYQR2YP+7AVd81IMbi5VGThSxao9DHNoo/cxG3YVvUAADEJK1nGjMoTMF8+G
-	 RrHBB9N5N3lYp2ftmbznTIx7oIvHZjria41FOW9VKmBUN3Yz0WHfIt/xZzVmW6vVYuIa+
-	 s2He1Wi95vhhok/MpzTQq88wTb1FU7sXDDbt/mXX815YfdwJZCznkBORgcg0IKctmyg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244260;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=b9d9F7Gn3L/j4nZK5quGhCtSjIlAf8osF5lWiJyF2z8=;
-	b=pzE35ze+WytQEPOHBAo/wsM8r6s5UrW3YL2EZw9sj0oqfAKtFX/4INSvNTErrNytqHzq
-	 pmLCaTdk1QOIqHxcoCJZmvmBkKTUortCXpAuV5ggSVZBXaJ6/qsj0+z1bFOWVFVPEZY66
-	 vaeJ4XjAC0Ou2ugnWWmgGrSb7cieBMfDDgHvrAk2GN3d5rlO0x4ysEkrgbGslQWbaLB/M
-	 v0WIYvR1W8xqCOFS9f3SkjdnVF1xaPRWY/ecZDEmp2ljWdh6NCyDwxIQB2l9klbvUcfcb
-	 YDwIWQBOXFLdrZxUmM/r3gBJ1RX5+T1E81Uaxc+KJ/KaudIMPJ7Bu7v1iGwX9KeVJxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=amWkYMzY;
-	arc=fail smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796245098;
+	b=Dk8UA+O7v5q68RI/3cP+xb+9Foxo+fVDGuumjsZTe5wWP9fC815/IO8IAYgNx9+BX0HR
+	 RRMjNY2RRIZa2oUA8t6be/ebO25wi36csXiYxuYZVkxw6qtzkfeouSRr2gbcJVvdh2M1I
+	 mJ/GQJdI1cPRHas6nc29VEd5DYlZLBu1lGvRASJWKHHacfOzkQeUtx7wfN/Q8B9Jbc7YJ
+	 vqFko35AIc7PZJgzU7/KbkJEcoLHhcMR3NXqW6R8qcsS8UmSliKoqYXxfczE+K4PDSqjh
+	 EK2Eb20JDdT6UylEOv1M3jt7OTrRqXxy4+L6TekafkWCSo8miKowLzQB1h9wz1aHW9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245098;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=S3O+Hh26qnCTcO7bSf3f+7yLXOxppkMqeUCauX6HeEQ=;
+	b=IKASWJLsydyIvP5I5GDcgYFC9Ta54dr6FwScCQt5BzSyvOfBsxvviTn1nCxTdTaYyhHC
+	 TfknWOUhX/XZXDAFEamffW6mUs8O1Hz1wDhWAXN61xkVhzSosWl4gi2Ds1z+k5OOzBpWo
+	 iStrX8XsyLOuK1ZIx/jW8Lee0tZkJDHHdheRuqwn7s6Q8ZyASLFDMwxhlHzKuh065kE55
+	 F7AHMYMj4N2QybRHjZarlHhUBDSNQ8l6Nk659qOt2vFQvA5EoEh9KqhrCqH1uQmNvy/a2
+	 fqu3hdwfPIdTk8rzAD9rANUi1LOPZhyKUpYUYhgsZ67PiJXkiejzAjEY/0kcrpVaV4Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=khQFdBLR;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 686CC606A681
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 20:44:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 686CC606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06901606A32C
+	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 20:58:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06901606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=amWkYMzY
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=khQFdBLR
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so73277285e9.2
+        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 12:58:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796244259; x=1827780259;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=b9d9F7Gn3L/j4nZK5quGhCtSjIlAf8osF5lWiJyF2z8=;
-  b=amWkYMzYOQQSUrwC6Isjp8LC8PvH5jJ40n0xS9ZSLRCCVcRXHNWFBUjv
-   to0HpZAQJ7Qsre/sbCeVqa+eRDLlSJvQ5AvqtwE42hlxX8AcSCQOvj6+z
-   s/NBlUJ1NSBgEqk+PJECGoR8fxIp6tiba4qKV1Gm+39GOZnX7qBFdo96c
-   LFEtxVT+5rOOhGIG8WbkfvzyRkaYerOXRalW/wLTx+4KKxIMw6xDfv0UN
-   Gq/NbeuZmGxWIrLbk+a6rhUgWfIqClU/xeoyjQz1NVYYMtlBTOGmzWgAP
-   QkA7r6ATCQc/iXEJyYOLPSgY6lfBA2C7jJyoyH5j8kD90kU//x7FMSqM5
-   g==;
-X-CSE-ConnectionGUID: hOQVPcVNTRK5plIjMUeUvQ==
-X-CSE-MsgGUID: 0w88QcgWTQibx87yxgrAfQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5079848"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5079848"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 12:44:18 -0800
-X-CSE-ConnectionGUID: O/XJkXXKSQyG3gBkRe+wig==
-X-CSE-MsgGUID: yQzMbUQEQ42O/4Hqg+HMhg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13642489"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 12:44:18 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 12:44:17 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 12:44:17 -0800
-Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.54) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 12:44:17 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HSapRw7M47Q4+JGhM0hgNO/RUcGSxrz2zco/8YzrK0v9/kvMzYaL7KXy2lPfjltKu9ZL5+ndXVvzSFv4Vgwqy+mkDBaXGph1QnJ/zUbyeCC+rF6lTj+Oty3u98SQdsIkFWtCPU3zasw2aq9AVfLGwWBSOZg8+dUreoipG+HmRo5fxhsIiCTbu7YM2m+vxT7gRfP4T71+JvU2oYTIZisZe6QgpHquVkLet3wO+OJjMc8wQHdjxoIiPuX3MbRb7c+JXHgpb5U6G4kYRrpKSXjmGHALYYI3hTh6gWuMdaiTFRNzyd2ZB2T8UHylMVkVd7Qstoo5JVE57VEOaWCLm0b4Gg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=M/DZ/efi1ZMc4FpFpwjzyTa1P6AkEuL0luBHjstUPc8=;
- b=tdHwHzSl4mpnbimKxvmC3nnKaaApBgAuQW3Ddg4s1AvjUL0iM6eiBR8LDAJV5xLYfg/azihTpvprteFnk7tI7CcVj9d4vS/RcB6LyGbRKATV+9CQcSJ47GWk74olOOxkeA7yQPO86RSgNN1Yu0cNpVCFYkDrj9SSknwB+gETY1X1ffUXRNoFMkxQzq54OOdzpMVF3XWGNx2xbzOPT1/0/i4dUHIldXCFw5nY8vGRnicHuW6Prmv7RpnjeokH4LcjZfahh9YuXh87PYFVDGtVBOQM43/uEXW8nYf03OGxsthzdKQvllnVg5Dqr/giOXSpGMlDt5jc2FqtYSdCpS12Dg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by PH0PR11MB4853.namprd11.prod.outlook.com (2603:10b6:510:40::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 20:44:15 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 20:44:14 +0000
-Date: Wed, 2 Dec 2026 12:44:12 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v4 14/33] drm/xe: Track BOs backed at a sub-optimal page
- order
-Message-ID: <axCDHAQCXDALNVes@gsse-cloud1.jf.intel.com>
-References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-15-matthew.brost@intel.com>
- <sashiko-outbox-244478@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-244478@kernel.org>
-X-ClientProxiedBy: MW4PR04CA0265.namprd04.prod.outlook.com
- (2603:10b6:303:88::30) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+        d=gmail.com; s=20260707; t=1796245095; x=1796849895; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=S3O+Hh26qnCTcO7bSf3f+7yLXOxppkMqeUCauX6HeEQ=;
+        b=khQFdBLRYLt7y92qGsPtB5z51vtFfYNbmwfIIeqrdnVLaAP2VR+JLBkp4Z89QqUucE
+         oq5PCM+BNPhkRXvwRvuT3PoR3r8lvfTJ3m2vkvi64ayFJr5dXky24PyEc27YA4W6kLMx
+         BNPd+VGlQKqhFps7pdBDSqweY/0Fut1x9slSS+Fw6L/RIT7YxRd0Wl/5UA/MnAqZpRa5
+         pSzwMfxw3pXp/yYLYycfluXT0XxOfQhlrdaMLto7/Y2Pvc7SEFdt5PrGfdZCJX5WoqLr
+         hi4Ue5OHk6LCf4fJTEUrAWIvKWA5FG721akOOyWupjwm0Mr9gJvK8ZMUGNhyLlNJmVxW
+         sf6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796245095; x=1796849895;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=S3O+Hh26qnCTcO7bSf3f+7yLXOxppkMqeUCauX6HeEQ=;
+        b=MS0XrMcOq20IBFibG0/x5d0/XzYL6hL8ink3KFWvFyXR8svdgA8UG1/z8L6R1kfr2t
+         ubTpxvhk9vkJQ7FIQngQniG0m8y+vY5MBG7/gZONBlWFm1OY5DVQoF+GPF/cxidcCGDp
+         kmsmd+JN3xRGT79+XUZoB4NYWSbhNsMQ5QaLHRKWS0ZcQqpQO94HM7AZJaB5EwU6GmYq
+         BbDzlsHUsVY/n1cKEMx45gT9tKgzJS56AYguFhLsN847MJ/OT7zDpXFH0yR6WXWdY3o8
+         obeVsYtWA7ky+gqqvETjKUUZRcYf06zf5lLX/r9x6M+iOjZcjnN3YFxpVRajNXcSQhdK
+         u/yQ==
+X-Forwarded-Encrypted: i=1; AL+hErFcBCucTrg9AvnxiTK9n36ymeULxvoAbeJmPFcdUU6pI4gFtbz8fSCwcl6b744eXloUKXjLrVYK+7HIdo+mpVk=@lists.linux.dev
+X-Gm-Message-State: APuU4Z/pCYuN1yEkvz4GbP302bKOWV+VflvGYpOaRDCCt3xt/79QzjIJ
+	bTFpkxmNDwWxfEkEvKLg2dbqfgsX0xcZ7FxOTfEdwnQmiUWtq7cXtBmY
+X-Gm-Gg: AZFdTZduEvwzK24miOzKzrcjPKnVlhHXOAZJHjYsDaGlXC50WpmGjM3locoVe/0Ds6K
+	wCWN3YxqXtvt/j4f6sEcrTvisYl7hwjY1uijvCEhkDK3MtHAGbpDL+93qjcHd4jnTLaPiF5fyeR
+	gZg0qkXHAu9L3ppTBJcaHVwSoY9+RYNAHoyDU0D9rFnwYTcdQfhwMeJfIgcfgjTp36OdJWUFv74
+	MOZdBPNS892IxOLL5GxCXQBLfgNfRxhtytJrRu1zydh5v+ClvB6P5UnCRvtsbtohyadGhyH97q3
+	8QyMsskNZuxrpJO8lXcWQS6eJf3okReC/MqhkdPNxo3YNUtADb89uK3X07M0LXUFQcF9o5R/y2i
+	qRw5VZe+MAVKU85VGvWcSlosluY3eMz5ztrlnAPT+4StztCBjd06CPw+H4x5oPIAnoPyw921I0M
+	R+OCHZm8l1UWZ/zGwEKwMTVh2n7/qEa9Nnh2hY2DbVDj1akl/p4sZArNerPGz7oJ3bWxIKnTNMF
+	VaV3RHXOzN2QFMlTNFskRBIXnRWwLZNBGLS/iWrwGdsMpMtkWrS+sidmmxpOQ06MMGBNnmqjxse
+	8ZQSFjv+DGkrLpfTNR0F/CLLJuH0Vqu0daQw2WwUxUUVRulbZGp7XWAnD13TBeG9utjypLJaFJl
+	UXPlpCWU=
+X-Received: by 2002:adf:e19e:0:b0:4a2:dae8:ca5f with SMTP id ffacd0b85a97d-4abb2ece9cbmr76705596f8f.36.1796245095104;
+        Wed, 02 Dec 2026 12:58:15 -0800 (PST)
+Received: from localhost (bl20-90-91.dsl.telepac.pt. [2.81.90.91])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf630esm81720856f8f.16.2026.12.02.12.58.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 12:58:14 -0800 (PST)
+From: =?UTF-8?q?V=C3=ADtor=20Hugo=20Silva?= <vitorhg20080@gmail.com>
+To: linux-riscv@lists.infradead.org
+Cc: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	kees@kernel.org,
+	david@kernel.org,
+	akpm@linux-foundation.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	=?UTF-8?q?V=C3=ADtor=20Hugo=20Silva?= <vitorhg20080@gmail.com>
+Subject: [PATCH RFC v4] riscv: Synchronize instructions written to ESP32-P4 PSRAM
+Date: Wed,  2 Dec 2026 20:58:04 +0000
+Message-ID: <20261202205804.435026-1-vitorhg20080@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130122328.280061-1-vitorhg20080@gmail.com>
+References: <20261130122328.280061-1-vitorhg20080@gmail.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -134,247 +112,685 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|PH0PR11MB4853:EE_
-X-MS-Office365-Filtering-Correlation-Id: 65756013-46f4-4da3-ab7a-08df50b50701
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|56012099006|261026140227099003|261026121527099003|261021121427099003|261102123227099003|261028144727099003|261022075727099003|261022105027099003|261009223027099003|261009221227099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: PfByR+su9PgFCfK5qBl/+ezIBlaheRWek1BT7yBQZWH4Gva0WnD6fk4lCNPtDaN6uJ2/yoybgPWdQ/dqKnqE4tZKUH/lV/sRxSr1WcraepSNSp10LuRAat8N+I+oVQltjMMNAEenM7ESTXdGXU4Xk66RmfXyW3wIMGq9t3RTD0hICcG14CBiIuuXx+A6Qb1uUiTzKNljwaQwZOIIvSC/IVlbJbsv5+pMu00/nU6lEnEX42pW7tlVrIMObTMeeWsgz7KAKbLvQJaT5DLuG4Dka9+xSBVyGfOQFCYKyR1l8VFggGn/TsfCN6IrxdIW88SycToXSNooYLczgu6g1vW99+1Q6MbZRkmZchWqy6of6+6CmZnvjJdeqW8fxb2dyBWN/qq76Q6XzgyDqzHf0mj05S0pL2l889jcpOPB9I+ZrtmjTPQ6zQewr31Tad3Gr6b2ElkpPd2nmuQJYz+E5zNhzMe51+cShhgNvHQNPR3KDjpq5e6FEtGr0TTnX6eMAkE7jTPi7dqcgixVznnAjxb2zxrNLsdt9xFDWKAhOyh5GXwIJR2w9DShpyJy4jkT4hhbv4CCsQ6mvpsOQnz7KAI10Fehwmk2fGwWsKHy+nk0uQw=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261021121427099003)(261102123227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261009223027099003)(261009221227099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?DOamaPLvp0hvTXOwAETyxhd8CXTUEPfBdmzfcMlozoz7/z7DUFPLsqrQpV?=
- =?iso-8859-1?Q?dfUKcqsfhqIbY/t0rTlVOnkGOAKGftfsWZHjdtbdm1O+Rtm+KPUo7y2JOa?=
- =?iso-8859-1?Q?DloLpdfvvO/kGl6b+0lyU13s/k1lgkR/JuuRFUH28c+0PLzeZuF63mULd5?=
- =?iso-8859-1?Q?t+IVy63lizVJ9NtG6MlGlF0ETOWzUWDPlxUB7Y45JVMBneiwRO4VqFAyy/?=
- =?iso-8859-1?Q?uZsygBsOAZ75pZPa2KgLIHmnpAdmyePw52nrS2d0UksaqzupSoEYda2qW9?=
- =?iso-8859-1?Q?3zCZ9NaLpJ+Op5AtJPcX1weHxdFlId60QQIVkawzkaOZ7Wn0Ww66PZqnEl?=
- =?iso-8859-1?Q?5dEojjC5en6k077NtSe07A9iQolYUQl2Ya2nQrrSDz4qTUAdldW9LCMX+f?=
- =?iso-8859-1?Q?SSHI4MVWgYX2UvUVy+VZJ2tMBAohmphORCFhIZQAlEFcla1nwGH+55Myiy?=
- =?iso-8859-1?Q?0ja5ijR5Xdy8Y2xNnL08Gl0YOQwlZtX5hYHnC3Hw84YshxFdu2pkAeaioW?=
- =?iso-8859-1?Q?QozPTuKShtFbPpMpZFgvFh09H/PK8P4c5Oyz10DUA7qiZa0n+LycomyC3s?=
- =?iso-8859-1?Q?q4KHpEfoFvNi+dv2fWGPXfm3GITEYPYzXmZ7N9AJFCt83xedYqz3OFrQ+p?=
- =?iso-8859-1?Q?3wnnwx341P4lE4hwJLRKM8DvNm5Kq/7gWpKRPzUcvYGZBsu0L60wb1kzyz?=
- =?iso-8859-1?Q?HgFXtPXCZ13aqYIP9mxZqBCDkL4kVYLisfGo2dDNj4eZqDgxrffnId4MEh?=
- =?iso-8859-1?Q?SqD3gyqLADtdVTJpqIiGG54OE9pvUyP91IrrMG6LM0o93kQh3xvfWczv14?=
- =?iso-8859-1?Q?Bl7d96i+mxtPpQIt4L3Fq2QZC2Yw8K/cKgTDpfQHFdqT0eg4/zyfwxk5RO?=
- =?iso-8859-1?Q?UIcVC1luiNhneupk7fvgHYW2+Z2l9UbSsui4EK2HhHrOlJG9L2Odq3D7/8?=
- =?iso-8859-1?Q?LEOlq3rh8aLsLW5nsdNbU0yc9dV4J7OJouFEPWdXHotGc+GIP/8zX/lC6g?=
- =?iso-8859-1?Q?5M8PtJcN88tz8vCjz9GEcxUk6ydn6G6z3IdMzSmJL3k8p5tXI+6Pr7vkGt?=
- =?iso-8859-1?Q?33Q3IkcXGxOxcP5zEa7N2GOQG5Qc9Q3ceeHXpwqZXDqfyNu8WVrxwm4M23?=
- =?iso-8859-1?Q?myqs6wdgRrCI+w04FOLCTVbe//7bzZzNdec3uX/JzpeG2rMO8vuVR50OjF?=
- =?iso-8859-1?Q?2xM0sPGOmrjWB3/8Fq+BqjnLnlDOkr5t8FyHlUi0Rb9U3cEirWFQp/jXV+?=
- =?iso-8859-1?Q?9gfThQoacANk+QM6JWCtFr+0eX+E/ZFU8IIJhTxfdliFsvPFQyHzxwcA4I?=
- =?iso-8859-1?Q?EnJAjWkMH+osdG96t362smvR4ZXsb40aXQSO2iACOrXsVJyKTiKBsnyMPM?=
- =?iso-8859-1?Q?ReIcjdYPUf7m0mEReNwlIQJIIsaKcslSPVIokBgCyc1/JiLthLc2QfSq5K?=
- =?iso-8859-1?Q?+ffZ0FKtNELobhaj+HVdBOd6QyOkILyV3mlPsBcV7rWrz4ZqaHmKyZmTKp?=
- =?iso-8859-1?Q?ss9KVVyWsHzXa7FqnK2ArY0wfE7sI/HOZAC+9E2qEPKj2cQJ65cMY9bqWw?=
- =?iso-8859-1?Q?kU+GL4bsLq3K44s0s9bhmqgxDTd6Fdh1AZVh+SE6mMz56UU0JE9RoTl7Io?=
- =?iso-8859-1?Q?qaBxBUk/zqRylF9LLDmlXbqAF0QYcxYYxNLT0pkQxMDyTdQIksFAgczheF?=
- =?iso-8859-1?Q?D8yPi+oQrK0ANrSGe+dZseNrGzXe/bpILtkbjXZfGctan4e6qBqeyYhcUA?=
- =?iso-8859-1?Q?OCelnKLdNuV46+p7DCoYVWojrL1naCo4fVP12IZnQtbiUB6LbBwBmcgld4?=
- =?iso-8859-1?Q?/cR4cBKFiA=3D=3D?=
-X-Exchange-RoutingPolicyChecked: AdV2sfqrpTihe2CO00jDL/1kpNHxFEFII1kZ3i+pYDlwOGQ1VtEd3jgo7G72Sg6cPBEZ+yvTvC4Lwnx73On2OkiotoT8PQTBI/urSHK4Y3cbAAc3+r4YcCW8zIJrv0q+DORDsCkwIv8cq5LMMcv8QgwfztQ7++SYKIkpXC0kjK3AKCeCl1bMQQ0KtI5Z5rY4gHsoiWyZtpCgUzMZegrwAsTZpbMVR6fEPPs5AreUrkuGZtR0CxYlOeYCHFODzjEEOCoatHrG1pAuTKpMfvw4gRusD9EfaYh13XfKuUXJtrkO/oW4iL9cqLcr7Fb3goqtKHkGRyetwCX0b/1eK8d+3A==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 65756013-46f4-4da3-ab7a-08df50b50701
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:44:14.8393
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5F+IDwWbfNiWDK+XH55Y7pMHtDwjuMmz64WZ3CQAmaTUNIpaVtBI1/arkeoLVLDEajBL2+hENfT4ryj3HT4ZHQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB4853
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 12:17:07AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] drm/xe: display fb pin/unpin in xe_bo_pin_account() bypasses
->   defrag tracking
-> - [Medium] drm/xe: unconditional xe_bo_defrag_update() in xe_bo_move()
->   drops failed BO
-> - [Medium] drm/xe: xe_bo_fault_migrate() contends on defrag lock and
->   misses SYSTEM BOs
-> - [Low] drm/xe: redundant xe_bo_defrag_remove() in xe_ttm_bo_purge() and
->   stale docs
+On ESP32-P4, loads can observe updated instruction bytes in the data
+cache while instruction fetch still sees stale bytes. During boot,
+runtime constant patching can then use an invalid address.
 
-These are all valid aside from SYSTEM comment. Will fix.
+Write back L1D and L2 for the affected PSRAM range, invalidate L1I
+and issue fence.i. Use 32 KiB chunks so interrupts can run between
+chunks. Bound polling per command and stop issuing commands after a
+timeout. Treat failure to synchronize patched kernel text as fatal
+and exclude the synchronization helpers from kprobes.
 
-Matt 
+Use checked synchronization for executable loading, signal return
+trampolines, the first executable NOMMU mapping of a region and
+growth of the NOMMU program break. A failed mmap synchronization
+discards the new mapping. A failed brk synchronization returns the
+current break.
 
-> --
-> 
-> commit cb4a8fed0f656c3f34b03b2d3b239e7886b9b49f
-> Author: Matthew Brost <matthew.brost@intel.com>
-> 
-> drm/xe: Track BOs backed at a sub-optimal page order
-> 
-> This commit adds per-device tracking for buffer objects whose backing TT
-> pages were allocated below the pool's beneficial order, maintaining them on
-> a device defrag list across moves, faults, pin/unpin, and purge transitions.
-> 
-> > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> > index 920b7b6094582..0351079eae64e 100644
-> > --- a/drivers/gpu/drm/xe/xe_bo.c
-> > +++ b/drivers/gpu/drm/xe/xe_bo.c
-> [ ... ]
-> > @@ -1171,9 +1175,116 @@ int xe_ttm_bo_purge(struct ttm_buffer_object *ttm_bo, struct ttm_operation_ctx *
-> >  	/* Commit the state transition only once invalidation was queued */
-> >  	xe_bo_set_purgeable_state(bo, XE_MADV_PURGEABLE_PURGED);
-> >  
-> > +	/*
-> > +	 * The backing store is gone, so the BO no longer needs defrag. Drop it
-> > +	 * from the defrag list here so the count stays accurate even for purge
-> > +	 * paths that don't pass through xe_bo_move() (e.g. swap_notify).
-> > +	 */
-> > +	xe_bo_defrag_remove(bo);
-> > +
-> >  	return 0;
-> >  }
-> >  
-> > +/**
-> > + * xe_bo_defrag_init_early() - Initialize the device defrag BO tracking
-> > + * @xe: The xe device
-> > + *
-> > + * Initialize the list, lock and count used to track BOs whose backing TT
-> > + * pages were allocated at a sub-optimal order.
-> > + */
-> > +void xe_bo_defrag_init_early(struct xe_device *xe)
-> > +{
-> > +	spin_lock_init(&xe->mem.defrag.lock);
-> > +	INIT_LIST_HEAD(&xe->mem.defrag.list);
-> > +}
-> 
-> [Severity: Low]
-> This isn't a bug, but xe_bo_set_purgeable_state() right above already calls
-> xe_bo_defrag_update(bo), which removes the purged BO from the defrag list,
-> making the explicit xe_bo_defrag_remove(bo) here redundant.  Also, the
-> comment here, the kernel-doc on xe_bo_defrag_init_early(), and the commit
-> message still mention a defrag count that was dropped in v4.
-> 
-> [ ... ]
-> 
-> > @@ -1426,6 +1537,8 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
-> >  	if (!ret && ttm_bo->resource && ttm_bo->resource->mem_type == XE_PL_TT)
-> >  		bo->lru_stamp = jiffies;
-> >  
-> > +	xe_bo_defrag_update(bo);
-> > +
-> >  	return ret;
-> >  }
-> 
-> [Severity: Medium]
-> Can an error in xe_bo_move() during a defrag move drop a still-fragmented
-> BO from xe->mem.defrag.list?
-> 
-> During a defrag move, ttm_bo_handle_move_mem() stashes the sub-optimal TT
-> in bo->defrag_old_tt and sets bo->ttm to the newly allocated TT before
-> calling xe_bo_move(), only rolling bo->ttm back to bo->defrag_old_tt after
-> xe_bo_move() returns an error:
-> 
-> drivers/gpu/drm/ttm/ttm_bo.c:ttm_bo_handle_move_mem() {
->     ...
-> out_err:
-> 	if (bo->defrag_old_tt) {
-> 		ttm_tt_defrag_disown_borrowed(bo->ttm, bo->defrag_old_tt);
-> 		ttm_bo_tt_destroy(bo);
-> 		bo->ttm = bo->defrag_old_tt;
-> 		bo->defrag_old_tt = NULL;
-> 	}
->     ...
-> }
-> 
-> Because xe_bo_defrag_update(bo) runs even when ret != 0, it inspects the
-> new bo->ttm (which lacks TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED) and removes
-> the BO from xe->mem.defrag.list before TTM restores the sub-optimal
-> defrag_old_tt.
-> 
-> [ ... ]
-> 
-> > @@ -2259,8 +2383,11 @@ static int xe_bo_fault_migrate(struct xe_bo *bo, struct ttm_operation_ctx *ctx,
-> >  
-> >  	if (ttm_manager_type(tbo->bdev, tbo->resource->mem_type)->use_tt) {
-> >  		err = xe_bo_wait_usage_kernel(bo, ctx);
-> > -		if (!err)
-> > +		if (!err) {
-> >  			err = ttm_bo_populate(&bo->ttm, ctx);
-> > +			if (!err)
-> > +				xe_bo_defrag_update(bo);
-> > +		}
-> >  	} else if (should_migrate_to_smem(bo)) {
-> 
-> [Severity: Medium]
-> Does calling xe_bo_defrag_update(bo) here contend on xe->mem.defrag.lock on
-> every CPU fault for XE_PL_TT BOs while still missing BOs populated in
-> XE_PL_SYSTEM?
-> 
-> For a sub-optimal BO already in XE_PL_TT, ttm_bo_populate() is a no-op and
-> the BO is already on xe->mem.defrag.list, yet every CPU page fault calls
-> xe_bo_defrag_add(bo), which unconditionally takes the device-wide
-> xe->mem.defrag.lock spinlock before checking list_empty(&bo->defrag_link).
-> Conversely, when ttm_bo_populate() actually populates an unpopulated BO on
-> a CPU fault (such as a XE_BO_FLAG_DEFER_BACKING or swapped-out BO),
-> tbo->resource->mem_type is XE_PL_SYSTEM, so xe_bo_needs_defrag(bo) returns
-> false and does not track it.
-> 
-> [ ... ]
-> 
-> > @@ -3464,6 +3592,8 @@ int xe_bo_pin_external(struct xe_bo *bo, bool in_place, struct drm_exec *exec)
-> >  
-> >  	xe_bo_pin_account(bo);
-> >  
-> > +	xe_bo_defrag_remove(bo);
-> > +
-> >  	/*
-> >  	 * FIXME: If we always use the reserve / unreserve functions for locking
-> >  	 * we do not need this.
-> > @@ -3520,6 +3650,8 @@ int xe_bo_pin(struct xe_bo *bo, struct drm_exec *exec)
-> >  
-> >  	xe_bo_pin_account(bo);
-> >  
-> > +	xe_bo_defrag_remove(bo);
-> > +
-> >  	/*
-> >  	 * FIXME: If we always use the reserve / unreserve functions for locking
-> >  	 * we do not need this.
-> > @@ -3548,6 +3680,7 @@ void xe_bo_unpin_external(struct xe_bo *bo)
-> >  	xe_assert(xe, xe_bo_is_user(bo));
-> >  
-> >  	xe_bo_unpin_account(bo);
-> > +	xe_bo_defrag_update(bo);
-> >  
-> >  	/*
-> >  	 * FIXME: If we always use the reserve / unreserve functions for locking
-> > @@ -3578,6 +3711,7 @@ void xe_bo_unpin(struct xe_bo *bo)
-> >  		}
-> >  	}
-> >  	xe_bo_unpin_account(bo);
-> > +	xe_bo_defrag_update(bo);
-> >  }
-> 
-> [Severity: Medium]
-> Should xe_bo_defrag_remove() and xe_bo_defrag_update() live inside
-> xe_bo_pin_account() and xe_bo_unpin_account() rather than their callers?
-> 
-> Display framebuffer pinning in __xe_pin_fb_vma() and __xe_unpin_fb_vma()
-> pins and unpins user ttm_bo_type_device scanout BOs by calling
-> xe_bo_pin_account() and xe_bo_unpin_account() directly:
-> 
-> drivers/gpu/drm/xe/display/xe_fb_pin.c:__xe_pin_fb_vma() {
->     ...
-> 			ret = xe_bo_validate(bo, NULL, true, &exec);
-> 		drm_exec_retry_on_contention(&exec);
-> 		xe_validation_retry_on_oom(&ctx, &ret);
-> 		if (!ret)
-> 			xe_bo_pin_account(bo);
->     ...
-> }
-> 
-> On integrated GPUs where scanout BOs reside in XE_PL_TT, validating and
-> pinning a sub-optimal framebuffer BO leaves it on xe->mem.defrag.list while
-> pinned, and unpinning it via __xe_unpin_fb_vma() never calls
-> xe_bo_defrag_update() to re-add it once the last pin is dropped.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261201234915.3305331-1-matthew.brost@intel.com?part=14
+Synchronize remote writes to executable NOMMU mappings as well.
+This covers ptrace and /proc/pid/mem, whose writes previously used
+copy_to_user_page() and only issued fence.i. Report synchronization
+failure through their byte-count interface. Keep the existing copy
+operation for other platforms.
+
+On ESP32-P4, honor nonempty intervals in riscv_flush_icache(). Check
+that the requested interval is covered by the calling process's
+mappings under mmap_lock. Return -EINVAL for reversed intervals and
+-EFAULT for gaps. Propagate cache synchronization errors. Keep the
+existing whole-cache flush for empty intervals.
+
+An earlier board test reproduced stale instructions after fence.i
+alone. On the Waveshare ESP32-P4-Module-DEV-KIT, a userspace probe
+received SIGILL at the first instruction written to an executable
+mapping with the published v1 patch. With v2, the same probe executes
+modified instructions after riscv_flush_icache() with flags 0 and
+LOCAL. It also checks return values for unmapped, reversed and empty
+ranges and invalid flags. The board boots to a shell, runs bFLT
+programs and delivers SIGUSR1 to the shell.
+
+On the Waveshare board, a ptrace probe changed an instruction in an
+executable NOMMU mapping after the traced process had executed it once.
+The data readback confirmed the new instruction in both builds. Without
+remote-write synchronization the process executed the old instruction;
+with it, the process executed the replacement.
+
+The syscall also builds with ESP32-P4 support disabled in an RV32
+NOMMU configuration.
+
+Detect the ESP32-P4 from the root Device Tree compatible before jump
+label initialization. Use that result to gate access to the cache
+controller and ESP32-P4 range handling in riscv_flush_icache().
+
+Perform PSRAM synchronization in flush_icache_range() so callers such
+as KGDB and the module loader get the required cache maintenance.
+Synchronize the two instructions of an RV32 runtime constant together.
+Keep checked error handling for userspace.
+
+AI assisted with the cache paths and the test preparation.
+
+Link: https://docs.espressif.com/projects/esp-idf/en/stable/esp32p4/api-reference/system/mm_sync.html
+Signed-off-by: VÃ­tor Hugo Silva <vitorhg20080@gmail.com>
+---
+Changes in v4:
+- Synchronize ptrace and /proc/pid/mem writes to executable NOMMU
+  mappings with the checked ESP32-P4 PSRAM cache helper.
+- Preserve the remote-write byte-count contract if synchronization fails.
+- On the Waveshare ESP32-P4-Module-DEV-KIT, the same ptrace probe
+  executed an old instruction with v3 and the replacement with v4,
+  although the data readback saw the replacement in both builds.
+
+v3: https://lore.kernel.org/r/20261130122328.280061-1-vitorhg20080@gmail.com
+ arch/riscv/include/asm/cacheflush.h    |  17 ++-
+ arch/riscv/include/asm/runtime-const.h |  17 ++-
+ arch/riscv/kernel/patch.c              |  22 +++-
+ arch/riscv/kernel/setup.c              |   5 +
+ arch/riscv/kernel/signal.c             |   6 +-
+ arch/riscv/kernel/sys_riscv.c          |  43 ++++++-
+ arch/riscv/mm/cacheflush.c             | 149 +++++++++++++++++++++++++
+ fs/binfmt_flat.c                       |   6 +-
+ fs/exec.c                              |  10 +-
+ include/linux/cacheflush.h             |  14 +++
+ mm/nommu.c                             |  44 +++++---
+ 11 files changed, 296 insertions(+), 37 deletions(-)
+
+diff --git a/arch/riscv/include/asm/cacheflush.h b/arch/riscv/include/asm/cacheflush.h
+index c2b0a2928f06..10cf0a105fe1 100644
+--- a/arch/riscv/include/asm/cacheflush.h
++++ b/arch/riscv/include/asm/cacheflush.h
+@@ -75,15 +75,30 @@ void flush_icache_mm(struct mm_struct *mm, bool local);
+ 
+ #endif /* CONFIG_SMP */
+ 
++#define flush_icache_range flush_icache_range
++#ifdef CONFIG_RISCV_ESP32P4_CLIC
++extern bool riscv_esp32p4_cache_enabled;
++
++void flush_icache_range(unsigned long start, unsigned long end);
++int esp32p4_sync_user_text(unsigned long start, unsigned long end);
++int copy_to_user_page_checked(struct vm_area_struct *vma, struct page *page,
++			      unsigned long addr, void *dst,
++			      const void *src, int len);
++
++#define flush_icache_user_range_checked esp32p4_sync_user_text
++#define copy_to_user_page_checked copy_to_user_page_checked
++#else
++#define riscv_esp32p4_cache_enabled false
++
+ /*
+  * RISC-V doesn't have an instruction to flush parts of the instruction cache,
+  * so instead we just flush the whole thing.
+  */
+-#define flush_icache_range flush_icache_range
+ static inline void flush_icache_range(unsigned long start, unsigned long end)
+ {
+ 	flush_icache_all();
+ }
++#endif
+ 
+ extern unsigned int riscv_cbom_block_size;
+ extern unsigned int riscv_cboz_block_size;
+diff --git a/arch/riscv/include/asm/runtime-const.h b/arch/riscv/include/asm/runtime-const.h
+index ce2008bb5227..7000ced5d758 100644
+--- a/arch/riscv/include/asm/runtime-const.h
++++ b/arch/riscv/include/asm/runtime-const.h
+@@ -190,8 +190,7 @@
+ 
+ static inline void __runtime_fixup_caches(void *where, unsigned int insns)
+ {
+-	/* On riscv there are currently only cache-wide flushes so va is ignored. */
+-	__always_unused uintptr_t va = (uintptr_t)where;
++	uintptr_t va = (uintptr_t)where;
+ 
+ 	flush_icache_range(va, va + 4 * insns);
+ }
+@@ -243,8 +242,15 @@ static inline void __runtime_fixup_32(__le16 *lui_parcel, __le16 *addi_parcel, u
+ 	addi_res = cpu_to_le32(addi_insn);
+ 	lui_res = cpu_to_le32(lui_insn);
+ 	mutex_lock(&text_mutex);
+-	patch_insn_write(addi_parcel, &addi_res, sizeof(addi_res));
+-	patch_insn_write(lui_parcel, &lui_res, sizeof(lui_res));
++	if (IS_ENABLED(CONFIG_32BIT) && riscv_esp32p4_cache_enabled) {
++		/* The RV32 pair is contiguous and can share one cache sync. */
++		__le32 insns[] = { lui_res, addi_res };
++
++		patch_text_nosync(lui_parcel, insns, sizeof(insns));
++	} else {
++		patch_insn_write(addi_parcel, &addi_res, sizeof(addi_res));
++		patch_insn_write(lui_parcel, &lui_res, sizeof(lui_res));
++	}
+ 	mutex_unlock(&text_mutex);
+ }
+ 
+@@ -252,7 +258,8 @@ static inline void __runtime_fixup_ptr(void *where, unsigned long val)
+ {
+ #ifdef CONFIG_32BIT
+ 		__runtime_fixup_32(where, where + 4, val);
+-		__runtime_fixup_caches(where, 2);
++			if (!riscv_esp32p4_cache_enabled)
++				__runtime_fixup_caches(where, 2);
+ #else
+ 		__runtime_fixup_32(where, where + 8, val);
+ 		__runtime_fixup_32(where + 4, where + 12, val >> 32);
+diff --git a/arch/riscv/kernel/patch.c b/arch/riscv/kernel/patch.c
+index 2b5adf01c550..a10b91a445c9 100644
+--- a/arch/riscv/kernel/patch.c
++++ b/arch/riscv/kernel/patch.c
+@@ -208,14 +208,15 @@ int patch_text_set_nosync(void *addr, u8 c, size_t len)
+ 	int ret;
+ 
+ 	ret = patch_insn_set(addr, c, len);
+-	if (!ret)
+-		flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
++	if (ret)
++		return ret;
+ 
+-	return ret;
++	flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
++	return 0;
+ }
+ NOKPROBE_SYMBOL(patch_text_set_nosync);
+ 
+-int patch_insn_write(void *addr, const void *insn, size_t len)
++static int patch_insn_copy(void *addr, const void *insn, size_t len)
+ {
+ 	size_t size;
+ 	int ret;
+@@ -237,13 +238,24 @@ int patch_insn_write(void *addr, const void *insn, size_t len)
+ 
+ 	return 0;
+ }
++NOKPROBE_SYMBOL(patch_insn_copy);
++
++int patch_insn_write(void *addr, const void *insn, size_t len)
++{
++	int ret = patch_insn_copy(addr, insn, len);
++
++	if (!ret && riscv_esp32p4_cache_enabled)
++		flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
++
++	return ret;
++}
+ NOKPROBE_SYMBOL(patch_insn_write);
+ 
+ int patch_text_nosync(void *addr, const void *insns, size_t len)
+ {
+ 	int ret;
+ 
+-	ret = patch_insn_write(addr, insns, len);
++	ret = patch_insn_copy(addr, insns, len);
+ 	if (!ret)
+ 		flush_icache_range((uintptr_t)addr, (uintptr_t)addr + len);
+ 
+diff --git a/arch/riscv/kernel/setup.c b/arch/riscv/kernel/setup.c
+index d79f99b86033..f99c8dc33601 100644
+--- a/arch/riscv/kernel/setup.c
++++ b/arch/riscv/kernel/setup.c
+@@ -258,6 +258,11 @@ static void __init parse_dtb(void)
+ 	if (early_init_dt_scan(dtb_early_va, dtb_early_pa)) {
+ 		const char *name = of_flat_dt_get_machine_name();
+ 
++#ifdef CONFIG_RISCV_ESP32P4_CLIC
++		/* Identify the cache hardware before jump label patching. */
++		riscv_esp32p4_cache_enabled =
++			of_flat_dt_is_compatible(of_get_flat_dt_root(), "esp,esp32p4");
++#endif
+ 		if (name) {
+ 			pr_info("Machine model: %s\n", name);
+ 			dump_stack_set_arch_desc("%s (DT)", name);
+diff --git a/arch/riscv/kernel/signal.c b/arch/riscv/kernel/signal.c
+index 59784dc117e4..05266d7c1466 100644
+--- a/arch/riscv/kernel/signal.c
++++ b/arch/riscv/kernel/signal.c
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include <linux/compat.h>
++#include <linux/cacheflush.h>
+ #include <linux/signal.h>
+ #include <linux/uaccess.h>
+ #include <linux/syscalls.h>
+@@ -21,7 +22,6 @@
+ #include <asm/switch_to.h>
+ #include <asm/vector.h>
+ #include <asm/csr.h>
+-#include <asm/cacheflush.h>
+ #include <asm/usercfi.h>
+ 
+ unsigned long signal_minsigstksz __ro_after_init;
+@@ -453,7 +453,9 @@ static int setup_rt_frame(struct ksignal *ksig, sigset_t *set,
+ 
+ 	addr = (unsigned long)&frame->sigreturn_code;
+ 	/* Make sure the two instructions are pushed to icache. */
+-	flush_icache_range(addr, addr + sizeof(frame->sigreturn_code));
++	err = flush_icache_user_range_checked(addr, addr + sizeof(frame->sigreturn_code));
++	if (err)
++		return err;
+ 
+ 	regs->ra = addr;
+ #endif /* CONFIG_MMU */
+diff --git a/arch/riscv/kernel/sys_riscv.c b/arch/riscv/kernel/sys_riscv.c
+index 22fc9b3268be..36bdfdedf116 100644
+--- a/arch/riscv/kernel/sys_riscv.c
++++ b/arch/riscv/kernel/sys_riscv.c
+@@ -5,8 +5,9 @@
+  * Copyright (C) 2017 SiFive
+  */
+ 
++#include <linux/cacheflush.h>
++#include <linux/mm.h>
+ #include <linux/syscalls.h>
+-#include <asm/cacheflush.h>
+ #include <asm-generic/mman-common.h>
+ 
+ static long riscv_sys_mmap(unsigned long addr, unsigned long len,
+@@ -52,6 +53,33 @@ SYSCALL_DEFINE6(mmap2, unsigned long, addr, unsigned long, len,
+ }
+ #endif
+ 
++#ifdef CONFIG_RISCV_ESP32P4_CLIC
++static int esp32p4_flush_icache_mapped_range(unsigned long start,
++					   unsigned long end)
++{
++	struct mm_struct *mm = current->mm;
++	struct vm_area_struct *vma;
++	unsigned long covered = start;
++	int ret = -EFAULT;
++
++	VMA_ITERATOR(vmi, mm, start);
++
++	mmap_read_lock(mm);
++	for_each_vma_range(vmi, vma, end) {
++		if (vma->vm_start > covered)
++			break;
++		covered = vma->vm_end;
++		if (covered >= end) {
++			ret = flush_icache_user_range_checked(start, end);
++			break;
++		}
++	}
++	mmap_read_unlock(mm);
++
++	return ret;
++}
++#endif
++
+ /*
+  * Allows the instruction cache to be flushed from userspace.  Despite RISC-V
+  * having a direct 'fence.i' instruction available to userspace (which we
+@@ -63,8 +91,8 @@ SYSCALL_DEFINE6(mmap2, unsigned long, addr, unsigned long, len,
+  *
+  * sys_riscv_flush_icache() is defined to flush the instruction cache over an
+  * address range, with the flush applying to either all threads or just the
+- * caller.  We don't currently do anything with the address range, that's just
+- * in there for forwards compatibility.
++ * caller. The generic implementation uses a whole-cache flush. ESP32-P4
++ * also synchronizes mapped PSRAM in the requested range.
+  */
+ SYSCALL_DEFINE3(riscv_flush_icache, uintptr_t, start, uintptr_t, end,
+ 	uintptr_t, flags)
+@@ -73,6 +101,15 @@ SYSCALL_DEFINE3(riscv_flush_icache, uintptr_t, start, uintptr_t, end,
+ 	if (unlikely(flags & ~SYS_RISCV_FLUSH_ICACHE_ALL))
+ 		return -EINVAL;
+ 
++#ifdef CONFIG_RISCV_ESP32P4_CLIC
++	if (riscv_esp32p4_cache_enabled) {
++		if (end < start)
++			return -EINVAL;
++		if (end > start)
++			return esp32p4_flush_icache_mapped_range(start, end);
++	}
++#endif
++
+ 	flush_icache_mm(current->mm, flags & SYS_RISCV_FLUSH_ICACHE_LOCAL);
+ 
+ 	return 0;
+diff --git a/arch/riscv/mm/cacheflush.c b/arch/riscv/mm/cacheflush.c
+index f8ead7cb7c7d..52a1e02684c4 100644
+--- a/arch/riscv/mm/cacheflush.c
++++ b/arch/riscv/mm/cacheflush.c
+@@ -4,10 +4,159 @@
+  */
+ 
+ #include <linux/acpi.h>
++#include <linux/align.h>
++#include <linux/export.h>
++#include <linux/io.h>
++#include <linux/irqflags.h>
+ #include <linux/of.h>
++#include <linux/panic.h>
+ #include <linux/prctl.h>
++#include <linux/sizes.h>
+ #include <asm/acpi.h>
+ #include <asm/cacheflush.h>
++#include <asm/kprobes.h>
++
++#ifdef CONFIG_RISCV_ESP32P4_CLIC
++bool riscv_esp32p4_cache_enabled __ro_after_init;
++
++#define ESP32P4_CACHE_BASE		0x3ff10000
++#define ESP32P4_CACHE_SYNC_CTRL		0x98
++#define ESP32P4_CACHE_SYNC_MAP		0x9c
++#define ESP32P4_CACHE_SYNC_ADDR		0xa0
++#define ESP32P4_CACHE_SYNC_SIZE		0xa4
++
++#define ESP32P4_CACHE_INVALIDATE	BIT(0)
++#define ESP32P4_CACHE_WRITEBACK		BIT(2)
++#define ESP32P4_CACHE_SYNC_DONE		BIT(4)
++#define ESP32P4_CACHE_SYNC_MAX_POLLS	1000000
++
++#define ESP32P4_CACHE_L1_I0		BIT(0)
++#define ESP32P4_CACHE_L1_D		BIT(4)
++#define ESP32P4_CACHE_L2		BIT(5)
++
++#define ESP32P4_PSRAM_START		0x48000000UL
++#define ESP32P4_PSRAM_END		0x4c000000UL
++#define ESP32P4_CACHE_MAX_LINE		128
++
++static int esp32p4_cache_sync(u32 map, u32 start, u32 size, u32 op,
++			       unsigned int count)
++{
++	/* The caller holds local IRQs disabled on the single supported hart. */
++	static bool sync_failed;
++	void __iomem *base = (void __iomem *)ESP32P4_CACHE_BASE;
++	unsigned int polls;
++
++	if (sync_failed)
++		return -EIO;
++
++	writel(map, base + ESP32P4_CACHE_SYNC_MAP);
++	writel(start, base + ESP32P4_CACHE_SYNC_ADDR);
++	writel(size, base + ESP32P4_CACHE_SYNC_SIZE);
++
++	while (count--) {
++		writel(op, base + ESP32P4_CACHE_SYNC_CTRL);
++		/* Order the sync command before reading its completion status. */
++		mb();
++		for (polls = 0; polls < ESP32P4_CACHE_SYNC_MAX_POLLS; polls++) {
++			if (readl(base + ESP32P4_CACHE_SYNC_CTRL) & ESP32P4_CACHE_SYNC_DONE)
++				break;
++			cpu_relax();
++		}
++		if (polls == ESP32P4_CACHE_SYNC_MAX_POLLS) {
++			sync_failed = true;
++			return -ETIMEDOUT;
++		}
++	}
++
++	return 0;
++}
++NOKPROBE_SYMBOL(esp32p4_cache_sync);
++
++static int esp32p4_cache_writeback(u32 start, u32 size)
++{
++	int ret;
++
++	/* Repeat writeback to avoid losing a sync with conflicting writes. */
++	ret = esp32p4_cache_sync(ESP32P4_CACHE_L1_D, start, size, ESP32P4_CACHE_WRITEBACK, 2);
++	if (ret)
++		return ret;
++
++	return esp32p4_cache_sync(ESP32P4_CACHE_L2, start, size, ESP32P4_CACHE_WRITEBACK, 2);
++}
++NOKPROBE_SYMBOL(esp32p4_cache_writeback);
++
++static int esp32p4_sync_text(unsigned long start, unsigned long end, bool fatal)
++{
++	unsigned long flags;
++
++	if (!riscv_esp32p4_cache_enabled)
++		return 0;
++
++	start = max(start, ESP32P4_PSRAM_START);
++	end = min(end, ESP32P4_PSRAM_END);
++	if (start >= end)
++		return 0;
++
++	start = ALIGN_DOWN(start, ESP32P4_CACHE_MAX_LINE);
++	end = ALIGN(end, ESP32P4_CACHE_MAX_LINE);
++
++	/* Allow interrupts between chunks if they were enabled on entry. */
++	while (start < end) {
++		u32 size = min_t(u32, end - start, SZ_32K);
++		int ret;
++
++		local_irq_save(flags);
++		ret = esp32p4_cache_writeback(start, size);
++		if (!ret)
++			ret = esp32p4_cache_sync(ESP32P4_CACHE_L1_I0, start, size,
++						 ESP32P4_CACHE_INVALIDATE, 1);
++		if (ret) {
++			if (fatal)
++				panic("ESP32-P4 text cache sync failed: %d\n", ret);
++			local_irq_restore(flags);
++			return ret;
++		}
++
++		local_flush_icache_all();
++		local_irq_restore(flags);
++		start += size;
++	}
++
++	return 0;
++}
++NOKPROBE_SYMBOL(esp32p4_sync_text);
++
++void flush_icache_range(unsigned long start, unsigned long end)
++{
++	esp32p4_sync_text(start, end, true);
++	flush_icache_all();
++}
++EXPORT_SYMBOL(flush_icache_range);
++NOKPROBE_SYMBOL(flush_icache_range);
++
++int esp32p4_sync_user_text(unsigned long start, unsigned long end)
++{
++	int ret = esp32p4_sync_text(start, end, false);
++
++	if (!ret)
++		flush_icache_all();
++
++	return ret;
++}
++NOKPROBE_SYMBOL(esp32p4_sync_user_text);
++
++int copy_to_user_page_checked(struct vm_area_struct *vma, struct page *page,
++			      unsigned long addr, void *dst,
++			      const void *src, int len)
++{
++	instrument_copy_to_user((void __user *)dst, src, len);
++	memcpy(dst, src, len);
++	if (vma->vm_flags & VM_EXEC)
++		return esp32p4_sync_user_text(addr, addr + len);
++
++	return 0;
++}
++#endif
+ 
+ #ifdef CONFIG_SMP
+ 
+diff --git a/fs/binfmt_flat.c b/fs/binfmt_flat.c
+index b5b5ca1a44f7..890a81d805dc 100644
+--- a/fs/binfmt_flat.c
++++ b/fs/binfmt_flat.c
+@@ -32,6 +32,7 @@
+ #include <linux/user.h>
+ #include <linux/slab.h>
+ #include <linux/binfmts.h>
++#include <linux/cacheflush.h>
+ #include <linux/personality.h>
+ #include <linux/init.h>
+ #include <linux/flat.h>
+@@ -40,7 +41,6 @@
+ 
+ #include <asm/byteorder.h>
+ #include <linux/unaligned.h>
+-#include <asm/cacheflush.h>
+ #include <asm/page.h>
+ #include <asm/flat.h>
+ 
+@@ -830,7 +830,9 @@ static int load_flat_file(struct linux_binprm *bprm,
+ #endif /* CONFIG_BINFMT_FLAT_OLD */
+ 	}
+ 
+-	flush_icache_user_range(start_code, end_code);
++	ret = flush_icache_user_range_checked(start_code, end_code);
++	if (ret)
++		return ret;
+ 
+ 	/* zero the BSS,  BRK and stack areas */
+ 	if (clear_user((void __user *)(datapos + data_len), bss_len +
+diff --git a/fs/exec.c b/fs/exec.c
+index 8d2b14e1d455..9066d2bebd1a 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -23,6 +23,7 @@
+  * formats.
+  */
+ 
++#include <linux/cacheflush.h>
+ #include <linux/kernel_read_file.h>
+ #include <linux/slab.h>
+ #include <linux/file.h>
+@@ -827,8 +828,13 @@ EXPORT_SYMBOL(open_exec);
+ ssize_t read_code(struct file *file, unsigned long addr, loff_t pos, size_t len)
+ {
+ 	ssize_t res = vfs_read(file, (void __user *)addr, len, &pos);
+-	if (res > 0)
+-		flush_icache_user_range(addr, addr + len);
++
++	if (res > 0) {
++		int ret = flush_icache_user_range_checked(addr, addr + len);
++
++		if (ret)
++			return ret;
++	}
+ 	return res;
+ }
+ EXPORT_SYMBOL(read_code);
+diff --git a/include/linux/cacheflush.h b/include/linux/cacheflush.h
+index 55f297b2c23f..162dbded896b 100644
+--- a/include/linux/cacheflush.h
++++ b/include/linux/cacheflush.h
+@@ -26,4 +26,18 @@ static inline void flush_icache_pages(struct vm_area_struct *vma,
+ 
+ #define flush_icache_page(vma, page)	flush_icache_pages(vma, page, 1)
+ 
++#ifndef flush_icache_user_range_checked
++#define flush_icache_user_range_checked(start, end) ({	\
++	flush_icache_user_range((start), (end));		\
++	0;						\
++})
++#endif
++
++#ifndef copy_to_user_page_checked
++#define copy_to_user_page_checked(vma, page, addr, dst, src, len) ({	\
++	copy_to_user_page((vma), (page), (addr), (dst), (src), (len));	\
++	0;								\
++})
++#endif
++
+ #endif /* _LINUX_CACHEFLUSH_H */
+diff --git a/mm/nommu.c b/mm/nommu.c
+index 6c6f95329674..d438a856f1f3 100644
+--- a/mm/nommu.c
++++ b/mm/nommu.c
+@@ -16,6 +16,7 @@
+ 
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
++#include <linux/cacheflush.h>
+ #include <linux/export.h>
+ #include <linux/mm.h>
+ #include <linux/sched/mm.h>
+@@ -395,10 +396,9 @@ SYSCALL_DEFINE1(brk, unsigned long, brk)
+ 		return brk;
+ 	}
+ 
+-	/*
+-	 * Ok, looks good - let it rip.
+-	 */
+-	flush_icache_user_range(mm->brk, brk);
++	if (flush_icache_user_range_checked(mm->brk, brk))
++		return mm->brk;
++
+ 	return mm->brk = brk;
+ }
+ 
+@@ -1193,7 +1193,7 @@ unsigned long do_mmap(struct file *file,
+ 	/* okay... we have a mapping; now we have to register it */
+ 	result = vma->vm_start;
+ 
+-	current->mm->total_vm += len >> PAGE_SHIFT;
++
+ 
+ share:
+ 	BUG_ON(!vma->vm_region);
+@@ -1201,6 +1201,19 @@ unsigned long do_mmap(struct file *file,
+ 	if (vma_iter_prealloc(&vmi, vma))
+ 		goto error_vma_iter_prealloc;
+ 
++	/* Flush the region before publishing its first executable mapping. */
++	if (vma->vm_flags & VM_EXEC && !region->vm_icache_flushed) {
++		ret = flush_icache_user_range_checked(region->vm_start,
++						      region->vm_end);
++		if (ret)
++			goto error_free_mapped;
++
++		region->vm_icache_flushed = true;
++	}
++
++	if (region->vm_usage == 1)
++		current->mm->total_vm += len >> PAGE_SHIFT;
++
+ 	add_nommu_region(region);
+ 
+ 	setup_vma_to_mm(vma, current->mm);
+@@ -1208,13 +1221,6 @@ unsigned long do_mmap(struct file *file,
+ 	/* add the VMA to the tree */
+ 	vma_iter_store_new(&vmi, vma);
+ 
+-	/* we flush the region from the icache only when the first executable
+-	 * mapping of it is made  */
+-	if (vma->vm_flags & VM_EXEC && !region->vm_icache_flushed) {
+-		flush_icache_user_range(region->vm_start, region->vm_end);
+-		region->vm_icache_flushed = true;
+-	}
+-
+ 	up_write(&nommu_region_sem);
+ 
+ 	return result;
+@@ -1250,6 +1256,7 @@ unsigned long do_mmap(struct file *file,
+ 	show_mem();
+ 	ret = -ENOMEM;
+ 
++error_free_mapped:
+ 	/* in case that the region is allocated via do_mmap_private() */
+ 	if ((region->vm_usage == 1) && (region->vm_flags & VM_MAPPED_COPY))
+ 		free_page_series(region->vm_start, region->vm_top);
+@@ -1688,14 +1695,17 @@ static int __access_remote_vm(struct mm_struct *mm, unsigned long addr,
+ 			len = vma->vm_end - addr;
+ 
+ 		/* only read or write mappings where it is permitted */
+-		if (write && vma->vm_flags & VM_MAYWRITE)
+-			copy_to_user_page(vma, NULL, addr,
+-					 (void *) addr, buf, len);
+-		else if (!write && vma->vm_flags & VM_MAYREAD)
++		if (write && vma->vm_flags & VM_MAYWRITE) {
++			/* Report cache sync failures through the bytes copied API. */
++			if (copy_to_user_page_checked(vma, NULL, addr, (void *)addr,
++						      buf, len))
++				len = 0;
++		} else if (!write && vma->vm_flags & VM_MAYREAD) {
+ 			copy_from_user_page(vma, NULL, addr,
+ 					    buf, (void *) addr, len);
+-		else
++		} else {
+ 			len = 0;
++		}
+ 	} else {
+ 		len = 0;
+ 	}
