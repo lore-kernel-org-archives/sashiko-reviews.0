@@ -1,86 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200461;
-	b=zLwN2O10zJCvRZ+u1zFO7BFQ4AoCdVzfSN5KbovDyvO9eXhCH4UNAUV9tDmfdhRrmobv
-	 f8SFLbGQBjdUnMXcKp87nfUbotvAz9JBJcE1ht3VvQx97ZdAuVmIOqiVxWv3FGnnQIluf
-	 q97udJ2euQVwRuwBdjUk8FiYt8Y+yeXCywqbi1VGIO3UVgOQkKzWJivg+NAbo57mgJoEr
-	 kYdn2WZZzOQOrOMbTcVF/SrTbDdyJkmCNImcI+4PlB61NSsN3uLbfrZMbLDWnrp1h4ves
-	 2Fhz3WgSNiKwwIC3rdswWZJpYTBEyEI8U+shJcXBlOdtjzEhuki83lrjdkA66TBkGVg==
+	t=1796200585;
+	b=IQ9kD7Th28m7Dmy4Jh3YYCtdN2ho9Xva0/CCL7g3j9F0gg8wg5oG1M9m2dr2gpP7od4R
+	 1HMP1hlLKP0/IS1sR1INDdhAiJ0PIooL4pUdC1iiFQwvynZpDdoHPyRHgz93sPAca/nAb
+	 LRAs75y27LV8bLZpG82c17NnCnrqbNGwtOw0QR8KyoDwQFXCkZtTBiofYTUbGN2/+XLs+
+	 NsvQkUIvhJKAttZ9RdM+WxXe/z8d4cFkrsKIVbLre/bCTQnTPSUblOcqfmeP45gxz3Tj/
+	 3QxWJGlQ5Zpyg88NFe5bvK9/gJxsFiYcDTKYQ0XH77R2Tn6pMTf8Yi+a+2n3L1FI70A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200461;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1IpYluGAPNKH+NZrwWEbTgwstlqUmj2L/Ys67fAlJjg=;
-	b=ou67bNmwy0tdP0hQwnRqYL/BOHjykh6tottKbsiv8anLBAbpzLNcwcZlXk8imp3MMm6y
-	 RQZrjNiI0uVBWZzdwznJZPiUj1U+HGsrv7eG6VA9MXIwr2zqWRm5EXnWk9JHzqJNwctUf
-	 EhnFI190ZS8q3u+g6FL0sQKSpT4hI1McK9bnKdUBq0hLptBbytAkS3FAv9AI6GHNcIbXq
-	 oy9ZvkzmPuNwCjUk6MECMo7zVavQimkfn8o02i+ORug2akIPbN4YwFiTVPreEdfskTFtm
-	 XUJabYlF6EWyIbEZlpWs/v2r3xLqV+mJeeeT/gjllyRrGFtbqvlkl8W0qudHitrrhmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200585;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lfTyhHQ4M8RdQSYMnzWMg0iVi2PHO637eLRzi4xiRGM=;
+	b=eWXjdWH6wxK1D+myEfD4KSBkObbAijC0dOFKe8v20sxJNqXiWGpgYOoUuhEjAmQhbCPa
+	 Pn7z6ZRMxDFQnYSSf3nK48nN+nYTKctN1Z/q1P8/UnVl2kw8XWNomol3esAoKY7eNbpBC
+	 Uu2D2EDoE5EQ3JxDcDWM8KrHYtplFhulPEnhG6erN41zRkKIyad81Dvzb6n4zzu7Qhrqe
+	 4pVdwg2XeRTZoYNYG0+r9fiXaWZX24WIB/83c4Mw89sdQiCFpk4gTu/mjiAuQhLP3+bdp
+	 jaeUEbVTgVTy5rqy7R7aLxUKYrKvq59wNCaIIRa4/GQzD2CvfhXEx5gb7y1diq9+92Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=heXoBYXA;
-	arc=none smtp.remote-ip=74.125.227.203
-Received: from mail-pi2-f11.google.com (mail-pi2-f11.google.com [74.125.227.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HH+08ELx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5AA606A337
-	for <sashiko-reviews@lists.linux.dev>; Wed,  2 Dec 2026 08:34:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D5AA606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 067CF606A31A;
+	Wed,  2 Dec 2026 08:36:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=heXoBYXA
-Received: by mail-pi2-f11.google.com with SMTP id 41be03b00d2f7-cde795fea95so3549100a12.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 00:34:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796200459; x=1796805259; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1IpYluGAPNKH+NZrwWEbTgwstlqUmj2L/Ys67fAlJjg=;
-        b=heXoBYXAT+fFng+hDeZMInrf8edm7Ft/xOzQ5Ig/w6kspDv10GVoV311UX+4u4lLhV
-         trSrc7Ut1HDTE+TXPxjj3V31A3BJa5z69euUtzhxf2GYwUzaZq2LknFl61WhCBXraAdr
-         gU9IxFhD6LYpElQ9pd+AdjgPyiKyw3ZWZbgbft0s91qaouZEWiC8e+UHqkI2fbAhzpfR
-         M2lyrWcgUaSivWD3Q0AYb5pGvvKZbCkA3330e33lgL7ZQzz13s4xZeWFF0a+GsSTv0ZP
-         a3mwSg/MNZyPwllUmibk5gF0qMG5XkilUxXsh7+vmEMHpspWLtAia1bx2AgWdICHYIUb
-         GH2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796200459; x=1796805259;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1IpYluGAPNKH+NZrwWEbTgwstlqUmj2L/Ys67fAlJjg=;
-        b=2oWUKU0FsrQi64hNVt26w9rLDEETnmSTP+0TdGLV04KuFbGxqQOxEEc5MIEUT0at8N
-         huKTllojn13MlzQXtHqcsG4j23Q0Z25Lh19hUcs62F+N2gFke9Rpw6FwcXQi5k078HuN
-         1l8vapESwtSnrYjaDs8LrU+mxX8SpNZHV4u3Nv93GpERfU0wH4qa3P85Y0kindVw5oi4
-         x2nbxjcltzpX6rSCTl4I7NSxYxmcH1xuzxYPRJI22da2pmBgjh50YxoJF+JZ68TMTJLm
-         PywQ5WMW8QWzqz+4OmEAI4dadCHv5jNLbmtyzF5IBznbPPsDypygyR1OsywHg0OZZE8e
-         vqSA==
-X-Gm-Message-State: APuU4Z+IjtNqGP7sLRkhGQsO326ZA15X9SfUboj0tLrkXMWbCQiSSMMz
-	dZLqwTDm2roIQ0A1Tx324ycpr2xvIcff8KD2FmR56WV/9bJBThSHrmiTV93eNnEZgm/wgA==
-X-Gm-Gg: AZFdTZebkK6RzrvGVMBucA6oZcUp0d2wMZj157V3awfqnYCO5v080MR0UnvBVBlA8Ug
-	1cos6lPKSEmMm+0OutCEr0ZmwXv4cA1+zv69BXi/tEVId+TXSNiTcy/ugGcgCdTj62WFG1TYuMe
-	46Ko1+MGtU8ZDITgCxUkDjqwbM4mvUNUkf51uHSgmrJ6Isl8ZDCvTJgJytFC8PmLpKFH3fpq6/Y
-	AjYm7hHpyO+yguCP/oQ++Zomwm5RDrEGX4tTaysMd6QDckg5+KJoo12ZOWDZaj+67dl20382t/Q
-	3Qx9bLS/6Znv0DG7PfcOYff/milnfiVcrdlWdkUrOWAYpa0FeUbrKVcc9jRDcOYfin/Fp7N4vWn
-	VCU4veH+bMED96CF5rjQalVxoDpGVykEdYV7+le+bIF0ROc6d3KgDj9mD2H4gmnp6UlQ/tgB7L5
-	2sCqvJf4jb8dHOARxig22n6BeqLTaWQd4MhYh2bUnMinplCvW6ONtBGkF6Q/FQzyY/C61o2fxdJ
-	q1GU5QgARKLe/kArzZNmmmx7f95S7X+EWlVfSU+KnOvT1xPMnx5tEBbNl2OsoegBIUeheGnZRus
-	EbkIRJvQlbpc1nTe2KYgQ++NRA/3jaTnfEc=
-X-Received: by 2002:a05:6a00:4518:b0:89e:f2d2:1eab with SMTP id d2e1a72fcca58-8c87cf2a12amr34923018b3a.42.1796200459233;
-        Wed, 02 Dec 2026 00:34:19 -0800 (PST)
-Received: from [10.125.112.22] ([122.11.210.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c219sm21458569b3a.18.2026.12.02.00.34.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 00:34:18 -0800 (PST)
-Message-ID: <fb9d1bde-a3a1-4479-b296-5a2dafc45669@gmail.com>
-Date: Wed, 2 Dec 2026 16:34:06 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HH+08ELx
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5A8C71F0089F;
+	Wed,  2 Dec 2026 08:36:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796200584;
+	bh=lfTyhHQ4M8RdQSYMnzWMg0iVi2PHO637eLRzi4xiRGM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HH+08ELx1OeN0H4xoSQyXoyGqkGYpNhmNNLHeWcsCB25utQiG77/CxGN5cSTCWcNx
+	 RqVGWX1b/OMw8MifVdAj1k2Oj+vW3NEDuSJh0CkjM7m9qmOrLTkXrXIyBAYQFkivSv
+	 y86U4OJBvZ3UlDEuu6YisKmLM49NUGOWA2zcDwr5BigrLLyDuefD58Waa5X0I55lex
+	 sDHWTpw52AmegKDGxhakiBk6J1AXQbaSWxEnA29XEpV1Kp33/6bdwVUvyCcvGUH0s9
+	 ZBRbmwr5vgD8DiuUaOE2nlO/TDDbjBpUGeCSHaGC68bGGBVSNrYf3B/19C/pBLmVmh
+	 b2svV+Mbm1tzg==
+Date: Wed, 2 Dec 2026 09:36:20 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Thara Gopinath <thara.gopinath@gmail.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	"David S. Miller" <davem@davemloft.net>, Stanimir Varbanov <svarbanov@mm-sol.com>, 
+	Eneas U de Queiroz <cotequeiroz@gmail.com>, Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, 
+	Eric Biggers <ebiggers@kernel.org>, Demi Marie Obenour <demiobenour@gmail.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Russell King <linux@armlinux.org.uk>, Abel Vesa <abelvesa@kernel.org>, 
+	Udit Tiwari <udit.tiwari@oss.qualcomm.com>, linux-crypto@vger.kernel.org, 
+	Jesse Casco <jesse.casco@gmail.com>, Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+Subject: Re: [PATCH v14 2/2] crypto: qce - split the crypto driver into core
+ and crypto parts
+Message-ID: <ymnzpzb7ckkjyv522krgcy5kzdczmqp663cofglock237hugjh@e6vl7o7x33ps>
+References: <20261201-qce-fix-self-tests-v14-0-7323f051aa50@oss.qualcomm.com>
+ <20261201-qce-fix-self-tests-v14-2-7323f051aa50@oss.qualcomm.com>
+ <sashiko-outbox-243705@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -90,242 +66,52 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 7/8] of: reserved_mem: mark /reserved-memory entries
- with MEMBLOCK_NODUMP
-To: sashiko-reviews@lists.linux.dev, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, robh@kernel.org, baoquan.he@linux.dev,
- rppt@kernel.org, m.szyprowski@samsung.com
-Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
- chenhuacai@kernel.org, kernel@xen0n.name, tglx@kernel.org, mingo@redhat.com,
- bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
- saravanak@kernel.org, akpm@linux-foundation.org, pasha.tatashin@soleen.com,
- pratyush@kernel.org, ruirui.yang@linux.dev, robin.murphy@arm.com,
- ruanjinjie@huawei.com, devicetree@vger.kernel.org,
- kexec@lists.infradead.org, linux-mm@kvack.org, conor+dt@kernel.org
-References: <20261127090723.741253-1-chenwandun1@gmail.com>
- <20261127090723.741253-8-chenwandun1@gmail.com>
- <sashiko-outbox-238578@kernel.org>
-Content-Language: en-US
-From: Wandun <chenwandun1@gmail.com>
-In-Reply-To: <sashiko-outbox-238578@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-243705@kernel.org>
 
-
-
-On 11/28/26 17:15, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] of: reserved_mem: sub-page memblock split in
->   fdt_mark_reserve_mem_nodump()
-> - [Medium] of: reserved_mem: early nodump split in
->   unflatten_device_tree() before kasan
+On Tue, Dec 01, 2026 at 04:27:06PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] crypto: qce: missing QCOM_CRYPTO_CORE dependency and stale
+>   Kconfig help
 > --
 > 
-> commit 47a5a6000f1f57782ed8a71e5ff4a13ee231c6bd
-> Author: Wandun Chen <chenwandun@lixiang.com>
+> commit b37984a6ef85715b408c0ae31d1de0c37570e2ec
+> Author: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 > 
-> of: reserved_mem: mark /reserved-memory entries with MEMBLOCK_NODUMP
+> crypto: qce - split the crypto driver into core and crypto parts
 > 
-> This commit adds fdt_mark_reserve_mem_nodump() and calls it from
-> unflatten_device_tree() to mark page-clamped non-dumpable
-> /reserved-memory regions with MEMBLOCK_NODUMP.
+> This commit splits the Qualcomm Crypto Engine driver into a core platform
+> driver in drivers/soc/qcom/qce-core.c that manages interconnect bandwidth
+> voting via runtime PM and creates the "qce.crypto" auxiliary device, and
+> converts drivers/crypto/qce to an auxiliary driver.
 > 
-> Link: https://sashiko.dev/#/message/sashiko-outbox-181183@kernel.org [1]
+> > diff --git a/drivers/crypto/Kconfig b/drivers/crypto/Kconfig
+> > index f6b083ed284e5..e2bbdc60ee7a5 100644
+> > --- a/drivers/crypto/Kconfig
+> > +++ b/drivers/crypto/Kconfig
+> > @@ -513,6 +513,8 @@ config CRYPTO_DEV_QCE
+> >  	tristate "Qualcomm crypto engine offloader"
+> >  	depends on ARCH_QCOM || COMPILE_TEST
+> >  	depends on HAS_IOMEM
+> > +	depends on PM
+> > +	select AUXILIARY_BUS
+> >  	help
+> >  	  This driver supports Qualcomm crypto engine offloader hardware. To
+> >  	  compile this driver as a module, choose M here. The module will be
 > 
->> diff --git a/drivers/of/fdt.c b/drivers/of/fdt.c
->> index a58efdcbac7f1..f3a766310d119 100644
->> --- a/drivers/of/fdt.c
->> +++ b/drivers/of/fdt.c
->> @@ -1283,6 +1283,8 @@ void __init unflatten_device_tree(void)
->>  {
->>  	void *fdt = initial_boot_params;
->>  
->> +	fdt_mark_reserve_mem_nodump();
->> +
->>  	/* Populate an empty root node when bootloader doesn't provide one */
->>  	if (!fdt) {
->>  		fdt = (void *) __dtb_empty_root_begin;
+> [Severity: Low]
+> Should CRYPTO_DEV_QCE depend on QCOM_CRYPTO_CORE (or QCOM_CRYPTO_CORE ||
+> COMPILE_TEST)?  Without QCOM_CRYPTO_CORE enabled, nothing binds to the QCE
+> devicetree node or creates the "qce.crypto" auxiliary device, so qcrypto
+> loads but can never bind to any device.
 > 
-> [Severity: Medium]
-> Does calling fdt_mark_reserve_mem_nodump() in unflatten_device_tree()
-> split memblock.memory too early for kasan_init() and kvm_hyp_reserve()?
-> 
-> Mapped (!no-map) reserved-memory regions were previously only recorded in
-> memblock.reserved, keeping memblock.memory contiguous.  Splitting
-> memblock.memory with MEMBLOCK_NODUMP at PAGE_SIZE boundaries before the
-> rest of setup_arch() causes for_each_mem_range() and
-> for_each_mem_region() to iterate over the split ranges separately.
-> 
-> On arm64 and loongarch, when a mapped non-dumpable region boundary is
-> PAGE_SIZE-aligned but not aligned to PAGE_SIZE << KASAN_SHADOW_SCALE_SHIFT
-> (e.g. 32 KiB or 64 KiB on 4 KiB pages), the two adjacent regions share a
-> KASAN shadow page.  Because kasan_pte_populate() checks pte_none() only in
-> its do-while loop condition after the first iteration, the second region
-> allocates a duplicate shadow page, overwrites the PTE, and leaks the first
-> page:
+> Also, the help text below still says that by default qcrypto will "scale
+> down the interconnect bandwidth", which is now handled by qce-core.c
+> instead.
+>
 
-This leak is pre-existing: nomap markings already split memblock.memory
-the same way and trigger this today. This patch only adds one more source
-of split points.
+Ah, damn you Sashiko! But yes, it does make sense.
 
-> 
-> arch/arm64/mm/kasan_init.c:kasan_pte_populate() {
->     ...
-> 	do {
-> 		phys_addr_t page_phys = early ?
-> 				__pa_symbol(kasan_early_shadow_page)
-> 					: kasan_alloc_raw_page(node);
-> 		if (!early)
-> 			memset(__va(page_phys), KASAN_SHADOW_INIT, PAGE_SIZE);
-> 		next = addr + PAGE_SIZE;
-> 		__set_pte(ptep, pfn_pte(__phys_to_pfn(page_phys), PAGE_KERNEL));
-> 	} while (ptep++, addr = next, addr != end && pte_none(__ptep_get(ptep)));
-> }
-> 
-> On riscv, splitting 16 MiB physical ranges before kasan_init() prevents
-> kasan_populate_pmd() from mapping a full 2 MiB shadow PMD, falling back to
-> 4 KiB PTEs. 
-
-Same here: nomap regions already cause this today.
-
- On arm64 with pKVM, splitting memblock.memory before
-> bootmem_init() -> kvm_hyp_reserve() consumes extra slots in the fixed
-> 128-entry hyp_memory[] array and increases per-region hypervisor
-> page-table and vmemmap reservations.
-
-Agreed, and to me this is the most serious of the three points.
-
-
-All three points introduced by this patch will be fixed in v11 by
-moving the call to an early_initcall.
-
-The marking is done from an early_initcall instead of from
-unflatten_device_tree(), so the boot-time memblock walkers (KASAN,
-pKVM on arm64) use the unsplit memblock ranges.
-
-The main reason to use early_initcall() instead of any other initcalls
-is that some driver initcalls can trigger updates to memblock.memory
-that may race with fdt_mark_reserve_mem_nodump(), which does not take
-a lock. For example, virtio_mem can queue work during probe to add guest
-memory to memblock.memory. Therefore, run fdt_mark_reserve_mem_nodump()
-as early as possible in the initcall sequence.
-
-> 
-> [ ... ]
-> 
->> diff --git a/drivers/of/of_reserved_mem.c b/drivers/of/of_reserved_mem.c
->> index a5cd8c2fffc35..cef444d4c1a38 100644
->> --- a/drivers/of/of_reserved_mem.c
->> +++ b/drivers/of/of_reserved_mem.c
->> @@ -610,6 +610,36 @@ static void __init fdt_init_reserved_mem_node(unsigned long node, const char *un
->>  	reserved_mem_count++;
->>  }
->>  
->> +void __init fdt_mark_reserve_mem_nodump(void)
->> +{
->> +	struct reserved_mem *rmem;
->> +	int i;
->> +
->> +	if (!IS_ENABLED(CONFIG_CRASH_DUMP))
->> +		return;
->> +
->> +	if (!IS_ENABLED(CONFIG_KEXEC_FILE) && !IS_ENABLED(CONFIG_CRASH_HOTPLUG))
->> +		return;
->> +
->> +	if (reserved_mem_reserve_failed)
->> +		return;
->> +
->> +	for (i = 0; i < reserved_mem_count; i++) {
->> +		phys_addr_t base, end;
->> +
->> +		rmem = &reserved_mem[i];
->> +		if (!rmem->size || rmem->dumpable)
->> +			continue;
->> +
->> +		base = round_up(rmem->base, PAGE_SIZE);
->> +		end = round_down(rmem->base + rmem->size, PAGE_SIZE);
->> +		if (base >= end)
->> +			continue;
->> +
->> +		memblock_mark_nodump(base, end - base);
->> +	}
->> +}
-> 
-> [Severity: High]
-> Can clamping each region to PAGE_SIZE here leave sub-page fragments in
-> memblock.memory when a no-map region or an adjacent region is not
-> page-aligned?
-> 
-> During fdt_scan_reserved_mem(), no-map regions are marked with
-> MEMBLOCK_NOMAP in memblock.memory at byte granularity (for example,
-> cont_splash_mem in arch/arm64/boot/dts/exynos/exynos2200-g0s.dts has size
-> 0x9a3f80, and 4 KiB-aligned no-map regions are unaligned under 16 KiB or
-> 64 KiB PAGE_SIZE).  Because fdt_mark_reserve_mem_nodump() does not skip
-> MEMBLOCK_NOMAP regions, calling memblock_mark_nodump(base, end - base) on
-> the page-clamped interior range gives [base, end) flags
-> MEMBLOCK_NOMAP | MEMBLOCK_NODUMP while leaving the unaligned head
-> [rmem->base, base) and tail [end, rmem->base + rmem->size) as sub-page
-> regions with only MEMBLOCK_NOMAP.
-> 
-> Similarly, if a mapped non-dumpable region abuts an unaligned no-map
-> region, clamping inward to PAGE_SIZE leaves a sub-page MEMBLOCK_NONE
-> fragment between the two regions; and if two adjacent non-dumpable regions
-> meet at a sub-page boundary, clamping each entry before coalescing leaves
-> their shared page unmarked.
-> 
-> On riscv, init_resources() converts every memblock.memory region
-> (including MEMBLOCK_NOMAP) using PFN_UP for start and PFN_DOWN - 1 for
-> end:
-> 
-> arch/riscv/kernel/setup.c:init_resources() {
->     ...
-> 	for_each_mem_region(region) {
-> 		res = &mem_res[res_idx--];
-> 		non_resv_res++;
-> 
-> 		if (unlikely(memblock_is_nomap(region))) {
-> 			res->name = "Reserved";
-> 			res->flags = IORESOURCE_MEM | IORESOURCE_EXCLUSIVE;
-> 		} else {
-> 			res->name = "System RAM";
-> 			res->flags = IORESOURCE_SYSTEM_RAM | IORESOURCE_BUSY;
-> 		}
-> 
-> 		res->start = __pfn_to_phys(memblock_region_memory_base_pfn(region));
-> 		res->end = __pfn_to_phys(memblock_region_memory_end_pfn(region)) - 1;
-> 
-> 		ret = add_resource(&iomem_resource, res);
-> 		if (ret < 0)
-> 			goto error;
-> 	}
->     ...
-> }
-> 
-> Any sub-page fragment produces res->start > res->end, which fails
-> add_resource() and tears down iomem_resource.  On arm64 and loongarch, a
-> sub-page MEMBLOCK_NONE fragment likewise produces res->start > res->end in
-> request_standard_resources() / resource_init(), and an unaligned no-map
-> region split by MEMBLOCK_NODUMP is broken into multiple reserved entries
-> in /proc/iomem.
-> 
-
-Same here, also a pre existing issue, and will also be fixed by moving
-fdt_mark_reserve_mem_nodump to early_initcall.
-
-For riscv, I have already sent a separate patch to fix it.
-
-https://lore.kernel.org/linux-riscv/20261130124221.2500317-1-chenwandun1@gmail.com/
-
-
-Thanks,
-Wandun
-
-
-> Since crash_should_skip_region() already skips MEMBLOCK_NOMAP regions,
-> skipping no-map entries and coalescing adjacent non-dumpable ranges before
-> clamping to page boundaries would avoid creating sub-page MEMBLOCK_NOMAP
-> splits and unmarked shared pages.
-> 
-
+Bartosz
