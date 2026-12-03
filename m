@@ -1,92 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303216;
-	b=z1L9r+GP7lWIzskO+TRbSPlh7cPnoVI3dr+jFN9rDtaHlGj60ZY3YtkV2o2gdOiVlyAh
-	 dIfnPh7WP2H/xNP1Vg+n8CTTDyJBh9uAKHylQ3iJPznV3hdKpYa0VpLDIVzVXE9oPBUaI
-	 or2c9CEfDP3mpxlqk3iR0soyR/kgqbL8P0+CkWFLKS4fh71I8b1Y3sC2SAu0hGIo5nZSL
-	 h+OLNJYIbITvAR/xSpZRcewbDbsTlHI8UWG27dSpm4VJ6yoTZtZeeSeJkJPpSU8xJaaf7
-	 qbcE5GF/xRF3/R3HZbfxTxePqoy6SFLwo6pNIdwhukMeqm3GuInAqb7Qyzxyg6xWWIA==
+	t=1796303531;
+	b=MNqkbeepudPscghICW75e7SlGMxb9nQE57VxV0mTtQEsQFd0BIS4WMNF0/9jItDcIZyY
+	 oUC2vtdiR5bzvsxZ00ow5H2Z0G6DwnqxOXuBmtt0o8t3xfs2QuBfMIz27hTVITaZnurSD
+	 56qYuAedVmHhzHoIOl8NBijeVOTWFOzh8lGN199g4ajI6tbAcZPO51V2H41cXnTatkwdp
+	 k0bSZt0cH9tkw0MFXUhJehdEtUx68qBZTbYEcWiA8QVLK7In0D0oEEt1v3mTywGTGGfjm
+	 1YWAoPtHaUjK+L/HIDcKx0TdqBr6jVmc96Z1iLSryQrZQpoT0ihJ7lCjJxi5l9z6PHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303216;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=SZlCXqeNGWTfrAK8hXmJO8teqLNglhwE7R8tktu7Y+A=;
-	b=o1piNAyQMYK8ipJsB03K94aJ5XqRy/YNu0nWQ2cfm3DLVak8RZ0BDQ4aHra6j3lRGal8
-	 LzN5Bwdz+8Ku+YryF1Zu9WRKKD62RRIMuvmItZjQZUqkDMwIdX/n7QSfprEbV88SCjnBz
-	 i8oXhzwhumo/EUk11bF+HEkDmtlNl/J1E2sUSe7OLIEwrCXUFq9fpCCJ92bkk5PYOouMs
-	 m/rcdLjy0ntp5JsGkkxQeo9TgNKxBFFLQPsAF54RESjrYZgb51kqO2UcFbDmYWdRWqvWD
-	 1vRnEPmBCd6nVxLLhQWGb85nxWgKb2CvNlP0YuW4kNpHgTqgGJpxFjWKhTZFxrJ00Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303531;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=IA0469XouXP7eF9QtOdCk/AmgBDcJ3Bomn+8ZhQTqwM=;
+	b=jmMISpFa1j2+/22eV8FoNaF7zZWugI2oA4HTCuNajX7fEv1rvz4dh8fvBjMwsPBjvPcU
+	 rxyRi4DndMrlrg7Otn9VSFO6eleqvOSRTMYiKNyCCScJHRjhjc5S2i4OxmuJbuJTaRewj
+	 19Jtp1rc5OLj+hgfa1x6C7LxkcK9zXyiMxdmEfFeRhWxHatmyLjtGRYIFXCWx0jpoEOJV
+	 xP/1HnNdXjGlDtl8Bs7bkkqr2+ZzOygi/qE9adNLnbB6Jnq4uLzLb05vK5V0a+OrBA/1L
+	 jEN4I/t2lHxFhacbmun3FwMU1LHRtcBbAJC9qvzy/C0eD9TYb/TD2s9SpjE1RCuffBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DjVBsy7C;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="HEAfe/yJ";
+	arc=none smtp.remote-ip=216.40.44.16
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E4BE606A32C;
-	Thu,  3 Dec 2026 13:06:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E4BE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08739606A330
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 13:12:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08739606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=DjVBsy7C
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AYviT3132126;
-	Thu, 3 Dec 2026 13:06:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=SZlCXq
-	eNGWTfrAK8hXmJO8teqLNglhwE7R8tktu7Y+A=; b=DjVBsy7CnT++cFMNVS3tm6
-	DwhmT2vosTmyaGNQjeqIeAe5s4xzbWfMq8weFpONsExFAg6PvzUx70rFz44lFrvi
-	LamtkUlGHLSvwZPxby7krI1KpNqWkR8sFaeB1jkcBtZWnrih/iQdPN8VnapdGtef
-	Ix9beEKgKAoXG9KUwDUdLl1IzBlnV87NCjDr8NammsP5vLhyBbebyyT0GiU5hJ6R
-	63ZZ0H7j8WNZqGEMVr3m9aFW+n954wwRf/b4SPl+buyuXQ6wVdEYs3Zx2ZdqZekh
-	ABNDjhJ3qlNzIcPRPgTTea/3Cx2G2W7KV+jzdbK/qlFFK2MoIjUx3SVjoPmmtsBw
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jan7uvyqe-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 13:06:50 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJKJj289311;
-	Thu, 3 Dec 2026 13:06:50 GMT
-Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb5a1gux5-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 13:06:50 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
-	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3D6kmD56295914
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 13:06:46 GMT
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4D2832004B;
-	Thu,  3 Dec 2026 13:06:46 +0000 (GMT)
-Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 22D7F20040;
-	Thu,  3 Dec 2026 13:06:46 +0000 (GMT)
-Received: from osiris (unknown [9.68.29.29])
-	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTPS;
-	Thu,  3 Dec 2026 13:06:46 +0000 (GMT)
-Date: Thu, 3 Dec 2026 14:06:44 +0100
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-s390@vger.kernel.org,
-        Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>
-Subject: Re: [PATCH v4 10/25] KVM: arm64: Share system register code with s390
-Message-ID: <20261203130644.97472-A-seiden@linux.ibm.com>
-References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
- <20261127-sysreg-v4-10-a6318d18aab5@linux.ibm.com>
- <sashiko-outbox-237571@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=HEAfe/yJ
+Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id CE401C06C8;
+	Thu,  3 Dec 2026 13:12:03 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id 1326620025;
+	Thu,  3 Dec 2026 13:12:01 +0000 (UTC)
+Date: Thu, 3 Dec 2026 08:11:57 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev, "Antoine
+ Tenart" <atenart@kernel.org>, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] tracing/probes: fix race between probe execution and
+ event file removal
+Message-ID: <20261203081157.4150cbf3@gandalf.local.home>
+In-Reply-To: <undine-1796263434843269538-24408f00819fcaf0@undined.local>
+References: <20261202162333.168965-1-atenart@kernel.org>
+	<sashiko-outbox-246248@kernel.org>
+	<20261202134534.45108fef@gandalf.local.home>
+	<undine-1796263434843269538-24408f00819fcaf0@undined.local>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -96,91 +63,25 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-237571@kernel.org>
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=Vvy2kO2n c=1 sm=1 tr=0 ts=6b11696b cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=c92rfblmAAAA:8 a=VnNF1IyMAAAA:8 a=eeWqwkmxeoLAeJay37IA:9 a=3ZKOabzyN94A:10
- a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-GUID: K2gRX-WFqfYum8EvwOvm5JgG2TwMJlwE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1MiBTYWx0ZWRfX5j2AaNM88cL5
- 2YYyzCIqAloyZGWkcD6kPdZ0OGYfwVY4YW9i4SLHNd3O0yQEHnC87wVfEnkoiIWvsLqcVC28PxS
- cywJ39cpXFwt6Ac8ZKD7MubqQWUBYMg=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1MiBTYWx0ZWRfX4yJtIdMAdf+o
- 535QlSQRD+ZZWYH1qA2wZSrVYswyTmDYhsQnajeO6721jsNSvz5QO7TfKk3EtSBVbsTsqYZg8HB
- lOs/5GdGmBdUYgGKFHL65RKi8ggvswZwg1t+mpfAhgL5cGVTDPL4dYB8PiK//tclJydY0FqyC1v
- ysI+S70CQJ9wMrgzQWdTLCI/fagiLp+nuGj8giLgwvmnTZuMkn8AOrrjjzXC3FGiVkNPuJc1fez
- ymgzg2nKC0TL97Dnt5zV+pS5UgaTFoxRkwl8tpCWnMUVzvkfCL88/4SHGqgbpV8UCvZ6jBrfrjn
- S8/WyRFYvd7ZMOiLwkv3YyG4Aj4N++WXShsiTajKvyDRH/nQshdOT1BeCmZjaxZOwhdveda0hLr
- CHkCnV9HaFumHVGjqVu11UghZuBD/S97cSONlpdHoxdqazc3cjvP9cGsT9jdt0PMWj+RcsvR6Wn
- DHvuii2YPK4FIu6EvEA==
-X-Proofpoint-ORIG-GUID: K2gRX-WFqfYum8EvwOvm5JgG2TwMJlwE
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 adultscore=0 priorityscore=1501 spamscore=0 impostorscore=0
- phishscore=0 clxscore=1015 lowpriorityscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030052
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: mmen5pyadg8ysr3y1u3aefsmgxcu3fbx
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: 1326620025
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/8xKXnMyXhe9e3lKZzzTnCrwukFHrI9ng=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=IA0469XouXP7eF9QtOdCk/AmgBDcJ3Bomn+8ZhQTqwM=; b=HEAfe/yJ0GqARMRmpHIHQErVYWwyU3lOgGWzljcEaeCXClnkzHESksjcbCTOCq3ncrusyOgU09tmj0OaXhTNL9db2CoG8eVH+o3COAMqqhqzSUShtwPDlfq1Lkf3NS/5qgMT2w2gx3WXnwTnAYAh5/UqYUjbL2ZAyuhb6uHeqq0=
+X-HE-Tag: 1796303521-420229
+X-HE-Meta: U2FsdGVkX1/i2+1NXFdvzALo9QGZs18KkJ0eoFaapIN3UJeKqeWzxwSulRe9g9Aoe5qQzsG487359JeAbeYLZuIl10mfBhC4l6OZLgjW55Z41NS8JpZUThZHeqHdIvt8ZKGodXo787kjwsQlE2naBSN5OzXejIFuDy6nsWcdBwgzHSJlvtMVR+XYu+67lfi2WV+/eXRYdjW3SIYrUVXHRhPuXNrHGZlOUL1EMdj/U0G937idDP6CwtMArA+/VCisUvZZaw32AF4Tmys07jHFj1M7h46I6nyUtUXlDvDWjtgwEoKeUdmOMU2Bft5UEKCVjGGTlDHu6sbtWnU9pZBEHDvbC29B/URJ
 
-On Fri, Nov 27, 2026 at 02:36:02PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] KVM: arm64: piecemeal sys_regs.c sharing and mixed PAuth/SVE
->   changes
-> --
-> 
-> commit 674857ecf2e2398c1a40ecd629858a2ef61bc1be
-> Author: Steffen Eiden <seiden@linux.ibm.com>
-> 
-> KVM: arm64: Share system register code with s390
-> 
-> This commit wraps selected system register helpers, pointer authentication
-> checks, and SVE register definitions in ARM64_S390_COMMON guards so they
-> can be compiled into the s390 KVM implementation for arm64 guests.
-> 
+On Thu, 03 Dec 2026 11:03:54 +0900
+"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
 
-...
+> Yes, we need to solve this. Hmm, to solve this issue we can take 
+> guard(srcu_fast_notrace)(&tracepoint_srcu) in all probe event handlers?
 
-> 
-> [Severity: Medium]
-> As reported by Marc Zyngier on v2 [1], why does this patch slice
-> arch/arm64/kvm/sys_regs.c into nine scattered ARM64_S390_COMMON blocks
-> instead of sharing the file and sys_reg_descs as a whole through state
-> access indirection?
->
+I'm actually looking at removing tracepoint_srcu and using
+guard(rcu_tasks_trace)() everywhere. It looks like that is basically the
+equivalent to tracepoint_srcu.
 
-Sharing the table is not possible at this point in time. s390 does not
-have all the required infrastructure available. But we will be able to
-share this in the future. 
-
-
-> Leaving sys_reg_descs, kvm_reset_sys_regs(), kvm_handle_sys_reg(),
-> arm64_check_features(), and finalize_sys_regs() outside the shared sections
-> causes commit "KVM: s390: arm64: Implement arm system register managing
-> infrastructure" to duplicate the architectural system register table and
-> core handling logic in arch/s390/kvm/arm64/sys_regs.c.
->
-
-Some of this core handling logic needs to refer to s390 logic or we do
-not have the proper infrastructure in place.
-
-> In addition, bundling kvm_has_full_ptr_auth() in arch/arm64/kvm/arm.c and
-> SVE helpers in arch/arm64/kvm/guest.c into this commit mixes unrelated
-> pointer authentication and SVE changes (including moving ARM64_S390_COMMON
-> markers added earlier in commit "KVM: arm64: Share arm64 code with s390")
-> with system register sharing.
-
-This would add more sharing commit churn than required.
-
-> 
-> [1] https://lore.kernel.org/r/87o6ehmkzz.wl-maz@kernel.org
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com?part=10
+-- Steve
