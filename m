@@ -1,70 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317508;
-	b=fXnFF1XYu7Gmp1yPa+dw1P/GqKNK/958PtcI/vK3IX0sJM1btNmy048Ioy7P/5Kbj92r
-	 fGCcJp0xgWKS/Z3xXKtsVEW8YjYO2/hLums3QSbSWPMUYeEeUfF4Wecs4jo07dC/lOQSV
-	 VFVmNlGY5amzeHkRWzzIiqbbNvfgrfNNI2kJ6FyIT+4W5JS7kR2WbXWICwEFss3XFiq39
-	 KV7nQrur2u+e0l1Hh+nKwGU0QZ2cFEnjMPScgYJfZlW3s3U4INaKybRVZ27vhGA7O6agb
-	 WKUaLqojH8OzneQYYeu7HBtMR84bhKk4rqC5aocIQmajiekJkBXbrVD3amCstF0qznQ==
+	t=1796317636;
+	b=AXl+4ZwpP2oCqYz3YglMN/iqidocFpEFUlx+IJOt2Kc7xTu1yRnBcP0dQosji1i3WbgA
+	 BeUhgh0b7DNlv4NohcElfBNYgkGwMux9fkMV7tolM4UC4T2x82yKH0CNMSTF6pP7SEADS
+	 x+nSmsbC7tzECogHkrXepDxduYutUsOOk8MVWHpsDRlROlm0T1nGgi0hXQNfNJLcdYPp/
+	 6DpfDmatbw/MP8cCsrQ86n/1v1UnaaIGR/RFvDqBMFSSXz1ybSSktTOJguhzq4RelTb6p
+	 kOc6TBp/1Ba6IxfTzqZ6HfdI+QmHSFJZk+vD09kL4HZtMaNiGNFcAJg3ff9Bh6ewTNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317508;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=Goj5V9EaYWSaVppV0EGDlHja4StUBieZ2LJ/TgpmNPU=;
-	b=0K1kzHYR9u0jTikqj/IcCYFgwbZ9llwpIhFtu/jSSbY0XbznIiysStf/IxkMqftm8Uth
-	 dMjEneR63Z3Bd9P33V+x9LchYjyCGTTig6o96O8PIfFTHB+o7939I4aBA9VtqM/YdQ0c2
-	 e6S8YMHTa4/E1+aGCVUyN+mXemPAgIy8gsDHHJ6OSJYgM6xbgFQapDA0pLz7QkgY2hcv3
-	 RtRW5/wFg3u9lY9fK1lJJmxJG1gNKx+gofho/x5tKGnGr9Rb3oO6CM23s4qFTWxM8ihpD
-	 hIxT8O/ntgk8bDKSl5d/9C6C/VvYcyV5+nwPTF1PBHktzRJZy3vmdLg0hn5qGiTOXhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317636;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=596hK28DmbBls523ydZWgrstwXbDi9GrjnOYfZvYyNU=;
+	b=RTp9qtYpSNPwRUOzyw8X6AgPJX0wTtgjd6/cPS+VCsrudTZvWTqvoN55hi5oRYUMbXd4
+	 u6BJKPEcFKDn4ZTkHrmkvg+ktXYVr5qgWUjU1Cua+OAKx/acmR7TYFX6CZktVnklA+nVt
+	 b+/CXRPtrflqJorq3NoK1M0NrUMQBAKzL4drhSyvKA7sEyUMaAb43Yk7D1j2WuDWYGtY0
+	 YxJlmei3jNDCUi+j1ilY3B+rG0T+yhS0bag06+7PppfXbHeTymo6wlRuITb1ew94Y8plF
+	 nMUiPLAB0aX9hfELwVjtHU633FRc7kCpXdBCjUyN/NhnF/a0uSNufMsZ3/KBvKSqeng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FwBJNeoz;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f8Tbvjjn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1874606A322
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 17:05:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1874606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A283A606A33A;
+	Thu,  3 Dec 2026 17:07:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FwBJNeoz
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E3F8DC0133F;
-	Thu,  3 Dec 2026 17:05:14 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5D8C4604C0;
-	Thu,  3 Dec 2026 17:05:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6BA7C11EA18F5;
-	Thu, 03 Dec 2026 18:05:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796317502; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Goj5V9EaYWSaVppV0EGDlHja4StUBieZ2LJ/TgpmNPU=;
-	b=FwBJNeozl2QfGiicw+uzWUGgjN0ug/pIZOjkPOgk7y8gLw5/3OEzG8KwTeaPSdF0PTL3PR
-	7736c4szOY+nwqRhX3qFrtrM0BuNJ6iqf7o6pLjwonsYAQQe/5zOSJXSsxopD/KWupd+/9
-	bU8+OnQ2dXNrnIEqpqr9ZaaFLAfBODtHu3BkOjfUt//3dhrEf7MjJu5dwfWHzxeJMKvAhi
-	bNruW5niZGLss6Ibhm6CYOW7u6cQDRHvSWCVZ+wdThfmMejaUpXAqGyTvxeJdu9NDhZPOJ
-	AfwFCsvEY1n6WyF8Sge2pCfNnGokNT6K+ttNUhPRggo5tKAHOHID8nLhpn5Lig==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v2 20/22] phy: cadence-torrent: rework suspend/resume to restore
- link config
-Date: Thu, 03 Dec 2026 18:04:59 +0100
-Message-ID: <LOe-Ji7lQYOB1SJj4z1VMQ@bootlin.com>
-In-Reply-To: <sashiko-outbox-246111@kernel.org>
-References:
- <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-20-0b493387347b@bootlin.com>
- <sashiko-outbox-246111@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f8Tbvjjn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B21FB1F00898;
+	Thu,  3 Dec 2026 17:07:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796317635;
+	bh=596hK28DmbBls523ydZWgrstwXbDi9GrjnOYfZvYyNU=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=f8TbvjjnsA+wEKpVXmDE21lGSaTo0Dvc+AgloAiM9dfHT9Kj2+ou01DVjvC1n8JOl
+	 lRkr7a7FC+a4capRGIa9kEmJbO3k4qB69u3FolnGqDSncSXLBllikOiO0eN4XWAw7b
+	 P+wP8iKpBCOmc9PcgqLTGrVRYCaFFDUuYXtfotVLQUl8L7GgkuqPlYKNBKjWrUBltV
+	 sssceLK3k7/5713HdIJ7G4D3r/ijNuADyqTj5Pjjv5eAVqrCUoFFY4j7T6gH+yb0L8
+	 qq6bS/0RpLZk3mh6SaKOsEdhwaaRebFz9InXUHc9ld83pZfD5anq4U518RJrUvT8A9
+	 189VpadIpEmpw==
+Message-ID: <7dd16b92-612e-4d90-a705-f2b5e918845c@kernel.org>
+Date: Thu, 3 Dec 2026 18:07:01 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -74,196 +51,139 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct map
+ 1G page support
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+To: Dave Hansen <dave.hansen@intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: sashiko-reviews@lists.linux.dev, Russell King <linux@armlinux.org.uk>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org, kvm@vger.kernel.org,
+ Sohil Mehta <sohil.mehta@intel.com>
+References: <sashiko-outbox-243896@kernel.org>
+ <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
+ <aw9DMRzXjaJmTGQQ@e129823.arm.com>
+ <36d2dc8f-0bba-40e3-9d69-d0d3feb9e77e@intel.com>
+ <axB5fhoV2W9lZmZy@e129823.arm.com>
+ <23c24c39-0fc9-4d56-a762-29fe3421552f@intel.com>
+ <axCX__5GSm1nGo5t@e129823.arm.com>
+ <737e6641-12fa-41b8-a87a-e64032483ced@intel.com>
+ <9854d654-b076-4627-81f0-1c594f140a4c@kernel.org>
+ <e571530b-afe0-4706-b94c-ca9e64c70c74@kernel.org>
+ <axEzokrHgG-UP5Qi@e129823.arm.com>
+ <97de3320-c9ef-4658-a358-d330ee6909d7@intel.com>
+ <58e73673-d5f8-4eec-ac5a-3b8f0b562073@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <58e73673-d5f8-4eec-ac5a-3b8f0b562073@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wednesday, December 2, 2026 at 4:34=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] phy: cadence-torrent: uninitialized rst_asserted breaks
->   resume reset state
-> - [Medium] phy: cadence-torrent: incomplete reset and link restoration
->   in tp_resume_noirq()
-> --
->=20
-> commit a2bcc09aba1dcb8fcf52a6ca3d4a6b96ba68afa6
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: rework suspend/resume to restore link config
->=20
-> This commit reworks suspend and resume to track per-link reset state, keep
-> reference clocks enabled across suspend when links remain powered on, and
-> re-program the PHY on resume when its configuration was lost.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 02e3c91316d56..7c4c20b005a95 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > @@ -348,6 +348,7 @@ struct tp_link {
-> >  	u8 num_lanes;
-> >  	u8 max_lanes;
-> >  	u16 bit_rate; /* in Mb/s */
-> > +	bool rst_asserted;
-> >  	enum cdns_torrent_ssc_mode ssc_mode;
-> >  };
->=20
-> [Severity: Medium]
-> Should link->rst_asserted be initialized when each link is set up at probe
-> time?
->=20
-> cdns_torrent_phy_probe() zero-allocates tp_data via devm_kzalloc_obj(), so
-> link->rst_asserted starts as false for all links even though unpowered
-> links remain in reset until tp_phy_on() is called.  In a multi-link setup
-> where one link is powered on (nb_phy_on > 0) and another link has never
-> been powered on, a state-losing suspend and resume takes the
-> restore_resets path in tp_resume_noirq() and sees !link->rst_asserted on
-> the never-powered link, deasserting link->lnk_rst on an unpowered link.
+On 12/3/26 18:04, David Hildenbrand (Arm) wrote:
+> On 12/3/26 17:56, Dave Hansen wrote:
+>> On 12/3/26 01:17, Yeoreum Yun wrote:
+>>> So for the Dave's question whether we *need* this fix. I think yes we
+>>> need it since commit d367cef0a7f0, seems only handle for first 1GB not
+>>> later 1GB area.
+>>
+>> Hi.
+>>
+>> So, Sashiko is good at finding bugs in code that's _around_ the patches
+>> that it is reviewing. I think that's what's going on here. It found a
+>> real x86 bug that we should fix.
+>>
+>> But the thing I'm asking is if that bug fix should be a part of *this*
+>> 20-patch series. Does the bug that Sashiko found actually stop this
+>> series from working in some way? If so, the fix should be a part of this
+>> series.
+>>
+>> If it doesn't actually impair this series, then I was thinking we should
+>> just take the bug, fix it in a separate patch, and send it upstream
+>> separately. Then you can just ignore it.
+>>
+>> It's looking to me like you should just ignore it, and let us fix it
+>> over on the x86 side.
+>>
+>> What do you think?
+> 
+> From what I udnerstand, it's a preexisting issue, but we now make it easier to
+> trigger to the point that we likely do care about fixing it first.
+> 
 
-In v3 when already_configured is false, all reset lines are asserted before
-configuring the torrent PHY. So it should initialize this variable in this
-case.
+To be precise, it did trigger on CPUs without support for 1G pages. Now it would
+trigger for:
 
-When already_configured is true, we should assume that the reset lines
-are deasserted. So the default value should be OK.
+* nogbpages,
+* debug_pagealloc=on
+* CONFIG_X86_DIRECT_GBPAGES=n
 
-> Also, if link->rst_asserted is initialized to true at probe time when
-> !tp_data->already_configured, note that the tp_data->already_configured
-> early return in tp_phy_on() increments nb_phy_on without calling
-> tp_control_link_reset(link, false), so rst_asserted needs to reflect
-> whether the link was already out of reset.
+Your call as an x86 maintainer whether that's acceptable :)
 
-In v3 the reset lines are deasserted unconditionally in tp_phy_on(),
-so even if already_configured is true.
+-- 
+Cheers,
 
->=20
-> [ ... ]
->=20
-> > @@ -2994,51 +3010,80 @@ static int tp_refclk_driver_resume(struct tp_da=
-ta *tp_data)
-> > =20
-> >  static int tp_suspend_noirq(struct device *dev)
-> >  {
-> > +	int ret =3D 0;
-> >  	struct tp_data *tp_data =3D dev_get_drvdata(dev);
-> > -	int i;
-> > =20
-> >  	tp_refclk_driver_suspend(tp_data);
-> > =20
-> > -	reset_control_assert(tp_data->phy_rst);
-> > -	reset_control_assert(tp_data->apb_rst);
-> > -	for (i =3D 0; i < tp_data->nb_links; i++)
-> > -		reset_control_assert(tp_data->links[i].lnk_rst);
-> > -
-> >  	tp_data->already_configured =3D false;
-> > -	tp_ref_clks_uninit(tp_data);
-> > +	if (!tp_data->nb_phy_on) {
-> > +		tp_ref_clks_uninit(tp_data);
-> > +		ret =3D reset_control_assert(tp_data->apb_rst);
-> > +	}
-> > =20
-> > -	return 0;
-> > +	return ret;
-> >  }
-> > =20
-> >  static int tp_resume_noirq(struct device *dev)
-> >  {
-> > +	int ret;
-> > +	bool config_needed =3D false;
-> > +	bool restore_resets =3D false;
-> >  	struct tp_data *tp_data =3D dev_get_drvdata(dev);
-> > -	int node =3D tp_data->nb_links;
-> > -	int ret, i;
-> > =20
-> > -	ret =3D tp_refclk_driver_resume(tp_data);
-> > +	/* Enable APB unconditionally */
-> > +	ret =3D reset_control_deassert(tp_data->apb_rst);
-> >  	if (ret)
-> >  		return ret;
-> > =20
-> > +	ret =3D tp_refclk_driver_resume(tp_data);
-> > +	if (ret)
-> > +		goto failed;
-> > +
-> >  	ret =3D tp_ref_clks_init(tp_data);
-> >  	if (ret)
-> > -		return ret;
-> > +		goto failed;
-> > =20
-> > -	/* Enable APB */
-> > -	reset_control_deassert(tp_data->apb_rst);
-> > +	/* Check if we have lost the configuration */
-> > +	if (!tp_data->nb_phy_on) {
-> > +		/* All the links are in reset, and the torrent PHY is in reset */
-> > +		config_needed =3D true;
-> > =20
-> > -	ret =3D tp_configure_links(tp_data);
-> > -	if (ret)
-> > -		goto put_lnk_rst;
-> > +	} else if (!tp_is_already_configured(tp_data)) {
-> > +		/* First put all the links in reset, and the PHY in reset */
-> > +		for (u8 i =3D 0; i < tp_data->nb_links; ++i)
-> > +			reset_control_assert(tp_data->links[i].lnk_rst);
-> > +
-> > +		reset_control_assert(tp_data->phy_rst);
-> > +		config_needed =3D true;
-> > +		restore_resets =3D true;
-> > +	}
-> > +
-> > +	if (config_needed) {
-> > +		ret =3D tp_configure_links(tp_data);
-> > +		if (ret)
-> > +			goto failed;
-> > +	}
-> > +
-> > +	if (restore_resets) {
-> > +		/* Restore resets in previous state */
-> > +		reset_control_deassert(tp_data->phy_rst);
-> > +
-> > +		for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
-> > +			struct tp_link *link =3D &tp_data->links[i];
-> > +
-> > +			if (!link->rst_asserted)
-> > +				reset_control_deassert(link->lnk_rst);
-> > +		}
-> > +	}
->=20
-> [Severity: Medium]
-> Does the restore_resets path in tp_resume_noirq() leave active links
-> uninitialized after deasserting phy_rst and lnk_rst?
->=20
-> When nb_phy_on > 0 and the PHY lost its configuration during suspend,
-> restore_resets only deasserts phy_rst and link->lnk_rst.  Unlike
-> tp_phy_init() and tp_phy_on(), it does not wait for PHY_PMA_CMN_CTRL1[0]
-> (CMN ready), re-run tp_dp_phy_init() and tp_dp_run() for active TYPE_DP
-> links, or poll PHY_PCS_ISO_LINK_CTRL for active TYPE_PCIE and TYPE_USB
-> links, leaving consumers that keep the PHY powered across suspend (such as
-> cdns-mhdp8546) with an unstarted link.
-
-This might be an issue. In v3, for each link that has a power count and
-which is not in reset, will wait for the link to be "started".
-=20
-> In addition, when the PHY was pre-configured by the bootloader at probe
-> time (tp_data->already_configured =3D=3D true) and nb_phy_on =3D=3D 0 at =
-suspend,
-> tp_suspend_noirq() clears already_configured without asserting phy_rst or
-> lnk_rst.  On resume, the !tp_data->nb_phy_on branch assumes all links and
-> the PHY are already in reset and runs tp_configure_links() while the
-> resets are still deasserted.
-
-This might be an issue. This will be addressed in v3. The resume logic
-will be reworked to reconfigure the registers when the torrent PHY was
-in reset, or if all PHY are OFF, or if the configuration was lost.
-Before writing the register config, the reset will be asserted, then
-the reset state will be restored.
-
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
-
+David
