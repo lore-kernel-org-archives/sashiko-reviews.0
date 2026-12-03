@@ -1,110 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796304351;
-	b=DmKDWWgWVThQGU8mqNHbf3g03pSSy4FB3IF5Kdy2g0MRz2xlZfPMKR2yn+Tqq/IVsAB+
-	 u0aBoBXGCEymN0tD9Qpm3tYxO9/E8ISjC1S47Trq8jmAIkxr6QTvNlHUPq3c7yVP4PZ4v
-	 R2z5GrzJ5X2R843kR3jMJm2iPwcOSbxZI2wBoKlqXZAiNK2uOUjuLbUiRV5bGvuN/A0xT
-	 pcAyMy0hAoz/JC3Yz+CMkCs1JOZ021Q9JBXpmhKS926mrg4aCSNn4bwdpt7KS99p7HSG0
-	 31EDQJ9r3MFg7dZnfTyXEGyre12ShRVNVqQnA4I0Xif5Jbp+ZzzUJJ1xHg7TpywpYaw==
+	t=1796304556;
+	b=CBKykhxFnbDMKoPBIgNPxBZZUuvtcgm9LXW5X9VkT9gf+QU60gaKE/BP/dXdQr4OkARs
+	 OJrPe3engLeLIKnvmEWl6+QY4W7PIr0/Ioa52ZwRr8sjZckYIY1yynl7tecPJQL4LQmkr
+	 AAiqUi8TctCDAe1gVUWTOwg6T4XnSmV7aIyY8JREHYL8iOv1wcs0gdJAxOE119G//rBLB
+	 GgyypOlKuKkTwnqgycivkK+jcgnQkjBKzjg3u2kVciAdH4eDN8iWFtzQ812AbZpsAY5cF
+	 CW9XIDUd2AnG4e4Rcyav9raq4j6eQr5+FPpiZOgRKTjtT8eKny0Ia0YfWNeYnLCTPnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796304351;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=0EOiP6u1UQ1/RD5MV24BTiK3hh5o1t4MKDHM7rhpI8M=;
-	b=LY6iDCXEAKxzIKSLpOIyJILEAF75aBf1jwG3vEYP6O9Lwu0XyobRgaG3GPToX2dqz0T1
-	 8IUqHlKYRaMwbtEUCJ7wG3tV2a25WFp843+pK/K5/oQLwCcQ6/gvsBFLTNCX4bTURaDDJ
-	 aFIXn+dNQRXzncOTJz1cMq3mtPTYKUFqPaeFcoxui9avtTd1eSW+19yplwEjGgWT9OeMP
-	 YYv8DCxOJm5ujraveNq1us5jBj3e9iOS3QvIt9YkHfnZPayRlU3Y0GRDGsVy6VKMGvZVp
-	 cgpJ/yW+YZ28ioMRBqPxKwSPzfUA8SgwcPFzHvYcc7Av9+d//31Ju/80BjDG5DP++Gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796304556;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=fcMSNJQuqcELuK8hZvigyH/TihrJ5YI1GqKXftZi3kg=;
+	b=Wt5ywF/8QWM/3j0o9EeW6FT9GBMVbHjnSXQORj5FtvHYCiMtKLDRLGvRbDbfR+CCS8hk
+	 +J1/d/iQOhV6B9HcW2tBsYzqaNd1XG7zHeVyep8i788bXBKad60z15lUH5R8xVA9s06vY
+	 0KqlNqZpsFlL8TprzR0DmRJ80d487mBjxUaKzcZVxrk5dMqGLoeXVXGLoVFYX8xuL7iH/
+	 qYbzz0KImfBg1CnK1HfdhUtd8fnpVLND7TSz81Y0Di60EngzZ9CBexxWdmV3eNGBbmVM1
+	 y3KXgaNxYHE9UJ9pAHw/OTrDw5WYCDEdDoZoNq1lzV9yFsku5oVVnhkVgfLxKUtDCpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Jcrgov12;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=V+D3F9kR;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=KNCPK1Jc;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA2A2606A33A
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 13:25:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA2A2606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BDE606A32D
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 13:29:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80BDE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Jcrgov12;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=V+D3F9kR
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3DGQTc757027
-	for <sashiko-reviews@lists.linux.dev>; Thu, 3 Dec 2026 13:25:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	0EOiP6u1UQ1/RD5MV24BTiK3hh5o1t4MKDHM7rhpI8M=; b=Jcrgov12fZ4A9tcu
-	vrG/M8V3asP3cmUc7Fi4ZdG0PSuF7Jb39ZACIZnZB+zI7/leQPU6bmgbxneUtBco
-	QvAuWfHlt7uejkblTwjV3kbn74dWYD8pOBfV5VJAgyrmXFrIlHybQKcGN8NIBzoh
-	KSBh7beIx3G1HfRZa20AD4vTMXSGu6vdp5n9mlqUKme6klx983ztADkcDUixnJMB
-	7Ju5JDK7tluIdpIZGukFwwZuPyaw8NvIb1sRPmEXcUXB5AsvnTLMBTtzlnLrqrN+
-	W/h5x8lxnC1HzxiJxlir2H0nhVTiWWyKitFiTrrrUKQ/woZYgAgNg+fwRac+2aEH
-	jKAYOA==
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb2sqhudj-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 13:25:49 +0000 (GMT)
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-92135a58c91so31589246d6.1
-        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 05:25:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=KNCPK1Jc
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so2415650f8f.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 05:29:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796304349; x=1796909149; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0EOiP6u1UQ1/RD5MV24BTiK3hh5o1t4MKDHM7rhpI8M=;
-        b=V+D3F9kRjArn82VDnQxGMtU2KEn21F/oNxSFwC8QjNaETfRFd+X0lmsESML7KBynZX
-         33XDRU3jb6mJbLI3zcaCt8cD52VqMuKwydKmCuaRK9Xma5i8pVw4XK/wiP9OM44s7H8I
-         6rTeMhnUmw3q4VbwdpxT2pdwoUNk1bl2DupYLmJc50W9mMiDWyi9XqBZln1SAdFrKgYG
-         v+UJIjXCDov3DtsOhR7okIA7XXqAxOR6j57rXNxFYd81+Y4a5rbcOMvBYaiT6oFz1QWq
-         TI9tGURicrDwmVVdkp7MR+/RHAmiSHAY5spqeNGKX10KaBILG9BcZriwtyXaYAJ6o+Fl
-         jiow==
+        d=baylibre.com; s=google; t=1796304554; x=1796909354; darn=lists.linux.dev;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=fcMSNJQuqcELuK8hZvigyH/TihrJ5YI1GqKXftZi3kg=;
+        b=KNCPK1Jc9fe22q1jQAYepAiAdtq7GGRZSOwCiJE5eM11joHXM8Ag9CUyw6xSEBx2V5
+         gEw4hohZO1w78mWJdZBFBy0kjSlQ48a3Wu33167q7Hdg8bd70LqhD4kQoyqc5FV05MkI
+         zIIS3h06tU7nAtfIAy32ok/CmFrkSrq5r4yJW/MM9or7a2lrYqQQRTiDDbj1Ba6tLg+A
+         MY89nc29mL0dqUUWa/OYV9N7geLn60LYCDhTL9FJku4SgMejtKYJAj5dnF9GVrxb7aAG
+         64zdzCqQNSqvCjrCJJ9HpA2uAmEsbryBDv02WL1uSrBThOSWYqORbrfCR4GzZFlRTHFg
+         iNdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796304349; x=1796909149;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0EOiP6u1UQ1/RD5MV24BTiK3hh5o1t4MKDHM7rhpI8M=;
-        b=nnq2CL0enTjx7lq/O6Ou9iOvqiA3UCjKBl9HqWhuTsz6v1potdpGGY56i6RnZu5b0k
-         sB1rk/3rCYCwxdsbNBelAU606kOc1Eq++qGWkBKWxsWt5vdzh5By3jmMcoYOu5eP2Z6Q
-         845Ka7d5JuKl25WCLB7hNhQAap+l12ddrcP2AZ68i6g/0sOlRPSdBWGBn1WWzIy6covu
-         1mNpFUMXvx5i4lS9zDKnrC4GkVUQAi2EJq9hSqxWLPJWHuXAJduKUc/ArC/uGdPdYnbk
-         OdkhuuYcOWkgaFzOxoIP+mbqJIL7Uytng+EFswHeN9s3Tf03cqxblq5qRvuO2k7kd5t/
-         AjUw==
-X-Gm-Message-State: APuU4Z90mHsqi4iKranVYHxB+lIprhTaKAfUCSLFRIdU8+zNY64JFrO3
-	n6spEfdY8waO85OEUsTtPk91VqpOo6af0wCQaWT9qmbaUhr6gz6ThcEgfh4CrNwJnbN71/IWcuX
-	JV/NA1EQRc77aRQsY9OuOkyUKSMZI5MofbGKaz5F5w2aEU1mC7mq2AooLGb0U6gtoyf4q70c+ox
-	ICIM8=
-X-Gm-Gg: AZFdTZfr5gSH/CbrBO9xx/TQHbbz+76mFMc4eqAAZPqPC2Aj9hZyLF+GcxewYMKANDq
-	fo6YylHdbWiEqOczqmGMAi+4/D5SXCDroV5RoeREDYkvPX7m7SsOaqI2I1l4ijj4B91FjRF9dSc
-	ED58C74Ax1V7iuH3J9Y8avMFilqwTzQfKemq0QWIszr+ZY5/i4FWbd2OUOwTfcThf1lPtwzxOKl
-	YRooROMc4fG2ZNsv17iHNsiM9XpVINHMWJzFqSdWFLgtu+svJ0w/KTLegR671so93bDDB/jGP4J
-	jyRUdYdNKdd6kXsyxPxhYy84awMqK9KBdSeCpbZJMasbaP02E0HQaCUvC3k01/5wpln6Ng4vHj9
-	pxpkSiWvrF+BGwTnbY1Clb++GMWVsoyYh7NksJ99RNmB+LYfrs7LUx8cTilUC0f2kjHisjMsgDU
-	G/
-X-Received: by 2002:a05:620a:700e:b0:93b:db80:e0cf with SMTP id af79cd13be357-949bab5101emr7603557485a.60.1796304348695;
-        Thu, 03 Dec 2026 05:25:48 -0800 (PST)
-X-Received: by 2002:a05:620a:700e:b0:93b:db80:e0cf with SMTP id af79cd13be357-949bab5101emr7603551985a.60.1796304348037;
-        Thu, 03 Dec 2026 05:25:48 -0800 (PST)
-Received: from [192.168.68.120] ([5.133.47.210])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb905f1489sm825160515e9.0.2026.12.03.05.25.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 05:25:47 -0800 (PST)
-Message-ID: <dfd8612d-fb96-4f8f-9d62-a35a97f72b84@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 13:25:46 +0000
+        d=1e100.net; s=20260707; t=1796304554; x=1796909354;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fcMSNJQuqcELuK8hZvigyH/TihrJ5YI1GqKXftZi3kg=;
+        b=wYGrM50YJN2FheBQyJvq54q36LHFrHVBP9X4b2XfoMJOG4AbllX6nEhN5t2DK+na6L
+         3rNFLtJ5uER6D/FlnYp9zSBHuTAStZRxsnqFhQzxzj7ETCqxY+H7kANI9hHX8tEUYQ2p
+         50OCvgydiHJbvyOhfSO/ssXjr5TxHvJkRfsd222f9qTtjJg4lGvjiDAWojuzdLi57LrV
+         PqFutcanrHfGkS1EU6SZWEExWrIUZ43gS2A/9yh7vfwjZiwwmFuDtuvUF/+9kcfnlN8q
+         Fpjtvy6O9b6F+XVUs8KIcqoEnyaRUYt7zz40abYfBBbowsfDc4zGei9zBLAD4T1uUVBe
+         PdkQ==
+X-Gm-Message-State: APuU4Z9dMPDjSqCjE02GMwtbHizVVW5fUPETBGrCK8viqA4UYaoetEQx
+	fom8H7eAqCv+88EGtQ3t5jDeHDkSUSEtFTuE85YXr1eD7Y/57I0EG85+2PYz8Ftl7P0=
+X-Gm-Gg: AZFdTZepVXqVj9Uul3qHWTsRCTevBbdtUf7KVe2/6mQgBkM1zLMDHZhHtTBbXlL2XmZ
+	O1bz9xfdJtVQC82GC+z5gGhuqBaD9lOE5gG9yqlnLjZ38iBgM1FpZCI0/2KWYzaQUrAUxv3Ix0X
+	lusw1V2fsYYbBVk9FcjuwQCCt83t11ubx/kpK+oDOW1MKlVZcNdhPZInLExEgn+e/IcuqMwBXpb
+	GnN7NJXl3ZpwIqlRpnUwsQz8WGM30PvyRx9BIF/yTbUMTACeFTK0qUUgKJ21wnwuLzyVKaQRzI2
+	+XrXN3LECyQolYv6YwQFQoEF7QXIoN1BqwNB2/QMggo4wgpLanh/r64S/SzBjuNa/M0WNNKp6zQ
+	w4wJP87146/usGs7vTHYPQfxqNaDwy6OdnVtn/XOml4LtUujmfKiwSNf0bPVV//zsCp0MqHixed
+	yY0bbc/4k44HbeCNHnYr3BcM/37U1z+57gXmqYMWw+I3M9kgfrUZ+tQjaNJEglwQBVECZg3jHea
+	JKdITM4sDOxAfbTNHlppdxQS3c7NXbto50I4lRCF1EQ/UA3f7HDagrVXgZ3XgVmSIvH5yBECHVt
+	I4Ke1VAX70q2LzUFZAQG9aYbBB5TTH5N5OztzhTfqM029eBp
+X-Received: by 2002:a05:6000:2003:b0:4c7:d3ec:39a2 with SMTP id ffacd0b85a97d-4c7d3ec3d4dmr21543481f8f.7.1796304553834;
+        Thu, 03 Dec 2026 05:29:13 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ceabeb4c7esm6368635f8f.18.2026.12.03.05.29.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 05:29:13 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -114,192 +88,182 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/7] arm64: dts: qcom: glymur: add LPASS macros and
- RX/TX SoundWire
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org,
-        conor+dt@kernel.org
-References: <20261127155520.358909-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261127155520.358909-2-srinivas.kandagatla@oss.qualcomm.com>
- <sashiko-outbox-237869@kernel.org>
-From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <sashiko-outbox-237869@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA1MyBTYWx0ZWRfXx4IZmGssL/I1
- haybVpL1uH0ggHoGS8I6LA8/vWtEwo54Pdw12sAeih+I/e8xuF7e+MNhAgpSWoEeWgTdw/bsr62
- VMocpOwxp6rfhOCveJBy0kzBcg2fU5HQcNaIjgcnXxe4kpe4oVBWUqMjvd5E4TVspfElJykaZLI
- k+1DZpgtXauuOQ8hVABghQCOcC1jR3J4pN8X8R9j/pfW+4M0CasYri+YhHK1PSXFZzKcqzBwUjL
- i/6ltH8KOLNu7cGAGZQqZig2jWT1qUC2X1sKI6iN2GM6QBPMeZ6B0bcJRRCU7yVp0Q9lE5X+TEI
- Wos7ie8EZ3xFgpyUYJaszn5G4+RgpmZk/3Sng6R1KnZ3Qco8nN/mkY8uY32qTkheYPqjAhyDDpd
- RFb9Md1lc/qKjPAdvxMuq69ADj59O+ap1MH1d5uNwEOq+B1aVMrN9vVUStUirMpSw96rSgqsY0G
- 9KCRCcsFPcZuTahg7Xg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA1MyBTYWx0ZWRfX8Rx+qGqJ5H9M
- FVYyEAXrttvSMKXRyIiUMUINnv3wSmwr1Uj0nMsiqiOuvihqv2F0NlzoImUHByG/sMTbfqmZco7
- cee7+0CuXmvlP1T7NStQzQ4blvw0+kE=
-X-Proofpoint-GUID: bQVNQnTEeCNGEEPjJ1pCPnVn6rbN6y4c
-X-Authority-Analysis: v=2.4 cv=B4IsQ+tM c=1 sm=1 tr=0 ts=6b116ddd cx=c_pps
- a=wEM5vcRIz55oU/E2lInRtA==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=MEsHMnc-0Csdqs2Sx3AA:9 a=QEXdDO2ut3YA:10
- a=OIgjcC2v60KrkQgK7BGD:22
-X-Proofpoint-ORIG-GUID: bQVNQnTEeCNGEEPjJ1pCPnVn6rbN6y4c
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-03_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- impostorscore=0 malwarescore=0 spamscore=0 phishscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030053
+Subject: Re: [PATCH v4 2/4] clk: toshiba: introduce a TC9564 clock driver
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Alex Elder <elder@riscstar.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
+ Jerome Brunet <jbrunet@baylibre.com>
+In-Reply-To: <872327a9-1c37-4af0-aab7-2e6707c5766f@riscstar.com>
+References: <20261201160810.2422466-1-elder@riscstar.com>
+ <20261201160810.2422466-3-elder@riscstar.com>
+ <sashiko-outbox-243673@kernel.org>
+ <872327a9-1c37-4af0-aab7-2e6707c5766f@riscstar.com>
+Date: Thu, 03 Dec 2026 14:29:11 +0100
+Message-Id: <179630455194.3767986.11607648073194181268.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6440; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=c/Aji0G5kmpbfPvcYemDsBumQrjY1D81mN/IPYFjVL8=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCeSv0O79kbWqrv3flyR6bF0FaQjdPJ8zbqvyDRY619
+ G7trx2tHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZhI/0NGhuWFn66J3zWYL9yY
+ +rPI9PyXUivblp+JCwJSmGvefVQ5upPhJ6PB/duXzj8W8b//Re/dwyt/WF/VHWqes1Nl7p49Gbu
+ 53zIDAA==
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-On 11/27/26 4:20 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] arm64: dts: qcom: glymur: unmatched lpasscc compatibles defer
->   swr1 and swr2
+On 2026-12-01 12:22:47-06:00, Alex Elder wrote:
+> On 12/1/26 10:21 AM, sashiko-bot@kernel.org wrote:
+> 
+> > Thank you for your contribution! Sashiko AI review found 5 potential
+> > issues to consider:
+> > - [Medium] clk: tc9564: conflicting OF clock providers registered on
+> >    same DT node
+> > - [Medium] clk: tc9564: premature kfree() of reset_aux outside
+> >    reset_dev_release()
+> > - [Medium] clk: tc9564: missing select AUXILIARY_BUS in Kconfig for
+> >    COMMON_CLK_TC9564
+> > - [Low] clk: tc9564: hardcoded adev->id in devm_reset_setup() breaks
+> >    multi-instance
+> > - [Low] clk: tc9564: unused lock field, write-only gate_data, and reset
+> >    header
+> > --
+> 
+> Summary of what's explained further below is that all of
+> these are legitimate issues that I will address in the
+> next version of the series.  The first one will take a
+> little more work to resolve.
+> 
+> 					-Alex
+> 
+> > commit 36b5909afe8d085c12caff8d18e2b1828c4c5a70
+> > Author: Alex Elder <elder@kernel.org>
+> > 
+> > clk: toshiba: introduce a TC9564 clock driver
+> > 
+> > This commit adds a platform driver for the Toshiba TC9564 SoC clock
+> > controller and registers an auxiliary device for the SoC reset controller.
+> > 
+> > 
+> > [Severity: Medium]
+> > Should COMMON_CLK_TC9564 select AUXILIARY_BUS?  devm_reset_setup() calls
+> > auxiliary_device_init() and auxiliary_device_add(), which are only built
+> > when CONFIG_AUXILIARY_BUS is enabled, so linking fails with undefined
+> > references when no other enabled driver selects AUXILIARY_BUS.
+> 
+> This is correct.  COMMON_CLK_TC9564 needs to select AUXILIARY_BUS
+> for exactly this reason.
+> 
+> I ran COMPILE_TEST builds on a bunch of architectures, but never
+> saw this problem.  It looks like this already gets enabled on all
+> the architectures that allow this to build (arm64, arm, riscv,
+> loongarch, arc, mips).
+> 
+> Anyway, I will add this select statement for version 5.
+> 
+> >> diff --git a/drivers/clk/clk-tc9564.c b/drivers/clk/clk-tc9564.c
+> > [ ... ]
+> > [ ... ]
+> > 
+> > [Severity: Low]
+> > This isn't a bug, but <linux/reset-controller.h> and clock->lock appear to
+> > be unused leftovers from splitting out the reset driver, and
+> > clock->gate_data is only written in gate_clock_setup() and never read.
+> 
+> Yes the lock and reset-controller include were detritus that
+> should have been removed when the reset driver was separated
+> into its own file.  I'll fix this.
+> 
+> It's also true that there's no need to store the gate_data
+> pointer.  It gets cleaned up by devm_of_clk_release_provider()
+> and we don't need it once the provider is added.  I will drop
+> this field from this structure.
+> 
+> > [ ... ]
+> > 
+> > [ ... ]
+> > [ ... ]
+> > 
+> > [Severity: Medium]
+> > Should only gate_clock_setup() call devm_of_clk_add_hw_provider()?
+> > 
+> > Calling devm_of_clk_add_hw_provider() in pll_setup(), fixed_clock_setup(),
+> > and gate_clock_setup() registers three OF clock providers on the same
+> > dev->of_node.  Because the PLL and fixed-factor clocks are wired as
+> > internal parents via clk_hw pointers and the DT binding only exports the
+> > gate clocks, the extra providers mark the DT node initialized and run
+> > of_clk_set_defaults() before the gate clocks exist.  Also, in
+> > of_clk_get_hw_from_clkspec(), any out-of-range clock index falls through
+> > gate_data and fixed_data to of_clk_hw_simple_get(), returning pll_hw
+> > instead of -EINVAL.
+> 
+> OK this was something I obviously didn't understand.  I followed
+> the suggestion of setting up multiple hardware providers on the
+> same device, and now Jerome's "That would means have a 2 cells
+> controller" makes a little more sense to me.
+> 
+> I'm going to have to look further into this and reconsider how
+> to implement these different types of clocks.
 
-https://lore.kernel.org/all/179626972540.564856.9724686092948959567.b4-ty@b4/
-already applied
-> - [High] arm64: dts: qcom: glymur: lpass_rxmacro fails probe due to
->   unhandled codec version 2.9
-this is false positive
-> - [Low] arm64: dts: qcom: glymur: undocumented lpass-rx-macro and
->   lpass-tx-macro compatibles
-https://lore.kernel.org/all/179571303906.142532.12603531757351486618.b4-ty@b4/
-already applied.
+You've registered 3 providers here on a single node but all you
+can do in dt is <&clk N> and this will basically return a clock from the
+first provider that does not error out.
 
---srini
+Even 2 cells is way too complex for the job as I previously pointed out.
+1 cell is more that enough. If you don't want the provider to expose
+all the clocks, you are free do to so (though this is type
+of filtering is rarely correct in the long run)
 
-> --
 > 
-> commit 8d403c82a4073e4e3d1e793a05a1ce2568c6a1a7
-> Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+> >> +
+> > 
+> > [Severity: Low]
+> > Will hardcoding adev->id = 0 fail when a system has more than one TC9564
+> > instance?  A second instance registers the same
+> > "clk_tc9564.tc9564-reset.0" name on the auxiliary bus and fails in
+> > auxiliary_device_add() with -EEXIST.
 > 
-> arm64: dts: qcom: glymur: add LPASS macros and RX/TX SoundWire
+> I mistakenly thought that this would be unique, because
+> each TC9564 instance would have a distinct clock device.
 > 
-> This commit adds the LPASS RX/TX macro codecs, the LPASS audio and reset
-> clock controllers, and the swr1 and swr2 SoundWire controller nodes to
-> glymur.dtsi.
+> I'll add an IDA to assign a unique ID value for each
+> created reset device.
 > 
->> diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
->> index 165dfa11f17f5..9cb7506656fba 100644
->> --- a/arch/arm64/boot/dts/qcom/glymur.dtsi
->> +++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
->> @@ -4669,6 +4669,66 @@ q6prmcc: clock-controller {
->>  			};
->>  		};
->>  
->> +		lpass_rxmacro: codec@6a70000 {
->> +			compatible = "qcom,glymur-lpass-rx-macro", "qcom,sm8550-lpass-rx-macro";
->> +			reg = <0 0x06a70000 0 0x1000>;
->> +			clocks = <&q6prmcc LPASS_CLK_ID_RX_CORE_TX_MCLK LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
->> +				 <&q6prmcc LPASS_HW_MACRO_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
->> +				 <&q6prmcc LPASS_HW_DCODEC_VOTE LPASS_CLK_ATTRIBUTE_COUPLE_NO>,
->> +				 <&lpass_vamacro>;
->> +			clock-names = "mclk",
->> +				      "macro",
->> +				      "dcodec",
->> +				      "fsgen";
->> +
->> +			#clock-cells = <0>;
->> +			clock-output-names = "mclk";
->> +			#sound-dai-cells = <1>;
->> +		};
+> > [Severity: Medium]
+> > Can freeing reset_aux right after auxiliary_device_uninit(adev) in
+> > devm_reset_setup() and reset_adev_remove() cause a use-after-free on
+> > adev->dev?
+> > 
+> > Once auxiliary_device_init() succeeds, adev->dev is a reference-counted
+> > device whose memory must be freed in its release callback.  If another
+> > reference to adev->dev is still held when auxiliary_device_uninit() calls
+> > put_device() (or when CONFIG_DEBUG_KOBJECT_RELEASE delays release),
+> > kfree() frees reset_aux before reset_dev_release() runs.  Moving
+> > kfree(adev_to_reset_aux(to_auxiliary_dev(dev))) into reset_dev_release()
+> > and dropping the kfree() calls after auxiliary_device_uninit() avoids this.
 > 
-> [Severity: High]
-> Will lpass_rxmacro fail to probe with -EINVAL on Glymur?
+> The adev pointer refers to a part of the reset_aux structure
+> (which also contains data not touched after the auxiliary driver
+> probes).  The lifetime of the reset_aux structure is therefore
+> the same as the lifetime of the auxiliary device.
 > 
-> When lpass_vamacro probes first as the fsgen clock provider,
-> va_macro_set_lpass_codec_version() sets the global LPASS codec version to
-> LPASS_CODEC_VERSION_2_9.  Unlike the VA and WSA macro drivers,
-> rx_macro_probe() in sound/soc/codecs/lpass-rx-macro.c does not handle
-> LPASS_CODEC_VERSION_2_9 in its switch (rx->codec_version) statement and
-> falls into the default branch, returning -EINVAL before registering the
-> lpass_rxmacro DAI or the iface clock needed by swr1.
+> The auxiliary device structure won't be touched again once
+> its release callback has been called, so the device lifetime
+> ends after that.  That means the reset_aux lifetime should
+> end at that point as well.
 > 
->> +
->> +		swr1: soundwire@6a80000 {
->> +			compatible = "qcom,soundwire-v3.1.0";
->> +			reg = <0 0x06a80000 0 0x10000>;
->> +			clocks = <&lpass_rxmacro>;
->> +			clock-names = "iface";
->> +			interrupts = <GIC_SPI 155 IRQ_TYPE_LEVEL_HIGH>;
->> +			label = "RX";
->> +
->> +			pinctrl-0 = <&rx_swr_active>;
->> +			pinctrl-names = "default";
->> +
->> +			resets = <&lpass_audiocc 0>;
->> +			reset-names = "swr_audio_cgcr";
->> +
->> +			#address-cells = <2>;
->> +			#size-cells = <0>;
->> +			status = "disabled";
->> +		};
->> +
->> +		lpass_txmacro: codec@6a90000 {
->> +			compatible = "qcom,glymur-lpass-tx-macro", "qcom,sm8550-lpass-tx-macro";
+> The comments above auxiliary_device_init() explain that
+> memory cleanup is expected to be handled in the release
+> callback.
 > 
-> [Severity: Low]
-> Are "qcom,glymur-lpass-rx-macro" and "qcom,glymur-lpass-tx-macro"
-> documented in the Devicetree bindings?  Neither compatible appears in
-> Documentation/devicetree/bindings/sound/qcom,lpass-rx-macro.yaml or
-> Documentation/devicetree/bindings/sound/qcom,lpass-tx-macro.yaml, which
-> will cause dtbs_check warnings.
-> 
-> [ ... ]
-> 
->> +		lpass_audiocc: clock-controller@6a94000 {
->> +			compatible = "qcom,glymur-lpassaudiocc";
->> +			reg = <0 0x06a94000 0 0x1000>;
->> +			#clock-cells = <1>;
->> +			#reset-cells = <1>;
->> +		};
-> 
-> [ ... ]
-> 
->> @@ -4772,6 +4832,37 @@ lpass_lpicx_noc: interconnect@7420000 {
->>  			#interconnect-cells = <2>;
->>  		};
->>  
->> +		swr2: soundwire@7630000 {
->> +			compatible = "qcom,soundwire-v3.1.0";
->> +			reg = <0 0x07630000 0 0x10000>;
->> +			interrupts = <GIC_SPI 761 IRQ_TYPE_LEVEL_HIGH>;
->> +			clocks = <&lpass_txmacro>;
->> +			clock-names = "iface";
->> +			label = "TX";
->> +
->> +			resets = <&lpasscc 0>;
->> +			reset-names = "swr_audio_cgcr";
-> 
-> [ ... ]
-> 
->> @@ -4787,6 +4878,13 @@ lpass_vamacro: codec@7660000 {
->>  			#sound-dai-cells = <1>;
->>  		};
->>  
->> +		lpasscc: clock-controller@7680000 {
->> +			compatible = "qcom,glymur-lpasscc";
->> +			reg = <0 0x07680000 0 0x10000>;
->> +			#clock-cells = <1>;
->> +			#reset-cells = <1>;
->> +		};
-> 
-> [Severity: High]
-> Should lpass_audiocc and lpasscc include "qcom,sc8280xp-lpassaudiocc" and
-> "qcom,sc8280xp-lpasscc" fallback compatibles (and be documented in
-> Documentation/devicetree/bindings/clock/qcom,sc8280xp-lpasscc.yaml)?
-> 
-> No driver matches "qcom,glymur-lpassaudiocc" or "qcom,glymur-lpasscc"
-> (drivers/clk/qcom/lpasscc-sc8280xp.c only matches the sc8280xp compatibles).
-> When a board enables swr1 and swr2, qcom_swrm_probe() requests the
-> "swr_audio_cgcr" reset from lpass_audiocc and lpasscc, and
-> __fwnode_reset_control_get() will return -EPROBE_DEFER indefinitely because
-> neither reset provider ever binds.
-> 
+> So this is a correct observation, and the fix will be:
+> - Do not call kfree(reset_aux) here.
+> - Do not call that kfree() in reset_adev_remove()
+> - Instead have reset_dev_release() call that kfree().
+
+IDA or not, please use the helpers provided by the aux bus.
+
+-- 
+Jerome
 
