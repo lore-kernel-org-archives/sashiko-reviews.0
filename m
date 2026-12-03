@@ -1,99 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796323596;
-	b=FdRRSJsx4Y4vjCwzNR12ivnnfIRZJL7kTrS6NOcgmwDE8kFrhrGi+4VV07LMGn2gzMBE
-	 oIFh96Me5qzNKL20Fq9pjtxgOx1jD6Xb+5qJuYX/52wyyZrzC/gi28nIIP7B6Ts9MtbID
-	 I7aUTONoShJY5m7AHTtZw7tlP17cRzNh5rXDHFXI9J839/iU+7YrHvuTZXEheZaMNcixp
-	 Wua5uj6vY4ZlenDWppaG54KPbZ0P0WYui3RZSk30sJVuMvv/DDvMsZT1/5qoVZXoncDRk
-	 EpkH3d2haaU6VClaVtoHhhw7UnMn0xs0tyR1nGXkT4xvy8/pBWjHwmfncwSnBs1/BKA==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=198.175.65.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796323603;
+	b=AaITS+Qwa0VN3rk1jj1R46lXaClWh+7Lvl06YZA0mGmx4RUrcIq/bs4NNb5iZ/BCChZ+
+	 Y4fHztazuHnJJYPMjtAT3EnUTUpEXRYrWjoW7L5h9FNq7hUvaMso5ZO1CRAd8aJ7U6hWu
+	 9jsnWaoXI5uKbA7h+wnj+/AI0THkMWvQk9k0KxjA0H8nsLNE2iq2hOzv5251hqykvhg5W
+	 OnTzW+sif+iKJWTnwthg82zbUpt7Ca8tjDzWGmMnB1QMaNotUGxfVyW8eoSNREozgX9W0
+	 k8jjcY4d5jRxILvs9XwVL0knalhJxMfFE44AYJ+bHS6zWrEQ7yIMfE0o8epTvQu55fQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323596;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2/pBZCsMydxMeNiQnaz4aRWpE1Lqer5teYIAcAoKI+g=;
-	b=h8PKVnQGkkxaMggaCUwUb8Prjw7AKmy8m93Pg8TUJ9mbjTy5pGdUK7d5iMkD+k3t5Y9z
-	 p+Xn2i4sdsLODFkl3yCaw+UdkJoeXqE3xhNMPQBqiwzALX0oBVeI88BybVyDdYR8csF1G
-	 DmblQ8bwC6pi8HtXeVuJs1GKfYVKZEqHqJNuicKMSnEeINyEpoeSDPPGnEDbxy0c4o0ou
-	 tiNrfODO5t2rdUzaMvwDdjd4FN//nlgumi2qwwRiwJBW5xxEoFubGx+dMehj6pEHxu4/B
-	 xYZkIDQht5xBwUpwcSwb7mglXjQnlcfMnQsKekkIbP0kG1HroDaSyWE6IpvWB3oJxZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323603;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=O5dhHL1EybB4bbvvSN9AkwmODWYf+f2oF5/bRCn3fOg=;
+	b=ZrH8FvnXEeR0BJxd34FHSZbCffbHSytbSdWn5RQUD/x4FHNI2D2mcTSunHkwrxGVa79P
+	 Ur3tj7eH3XPqM6XPvNeEPP3o1DF3vKx2OLM7HNnw04xf88BsiTSUBB8OxJyuKT5495AJZ
+	 d8s1zfGYPq7sc/oZLlUsHhhJRRYF/RdTZ8MKLM4l1XNeu3b3pWBcxJfCyMMduZNoFnnxu
+	 bwYjfGygywDhM1OYytX/8391gA4nEtf0GmbmvNH/h6TFSr6fpPGGp5yBesI2RV9ffEQgO
+	 D0YD6YZh1DIKY7I5gin+MPLnTjXaTYCRLAVMtHOeu3WXSCrUxQ45BMF5Pz1KtKvkiAw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BUyhDx4y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="aJ7cmpE/";
+	arc=fail smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC3CD606A32C
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 18:46:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC3CD606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CAD9606A32C
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 18:46:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CAD9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BUyhDx4y
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4efdc8c20so642137b3.1
-        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 10:46:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796323595; cv=none;
-        d=google.com; s=arc-20260327;
-        b=adPoFYTaVc2j7JGKCKGRZ6QMcJw87Tco4/+/Dwexr8HBgkKR9tiHIZmuqTdA5MPi/l
-         SpYxPuy9S1jm5wNoQDfgAj53XIUuYY6LoJIKrgPIGwI72javT0fQoRUeLzndI33wUhZI
-         JQmcVM84bUlPq7CYreyrXx3+MN6F3SJWPcdg5h3HxeR6lf4Mvv/b7Dh00tl2UUOkeweM
-         wT1zEaegZzVmWY8NTURp+cQQfQ+M+DUAL/FrA48F0KUKpO7PrVHq1OB1WUi0TYIOlSkS
-         ZjZ6XhYniG3NbGv5IUrfdfrk4CB4C7FRQ+gmMedpVS34l44xWod9OjExVMD7G5+OYq7v
-         NeVw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=2/pBZCsMydxMeNiQnaz4aRWpE1Lqer5teYIAcAoKI+g=;
-        fh=uA360uvxR9S0K/Y4Lovo7aIaGlBwzVBnnb2BKWupr/4=;
-        b=jUWwq/r1+mTp88Dzm+JfUh8TDX1KedrG+BiOs8tDIpovARmn5xbUZgvy7tNi8yZySR
-         bmOVG8+CaDZ6IZH8CQyv3166LziEe50Mc82DmI/QyJQJ2a46KzDH8IbcAOLnJbBJpuDk
-         K7D4v9zXEE8yqnzYzRw6M3BMpFrB+R+TDPV77Mc57oCmMpmdI9YwJBq0Kjy9639E441R
-         QopvIOP/Pi0QpM+SVbfuv4kZ4ef37xQbpUWxo0DgzCtGFMKjG/oRHHBurOMIQOR8MaN+
-         4KSCuUI0fA/sYCvPWTO7hgFZ7YqVzWVxRhCoiwVuMUGvtWegaNRjBkRWf/NqLk4U7ISc
-         rCiQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aJ7cmpE/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796323595; x=1796928395; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2/pBZCsMydxMeNiQnaz4aRWpE1Lqer5teYIAcAoKI+g=;
-        b=BUyhDx4yxa6w9KBO9jWFeq1XnXKoA3g4y4xgL3vSnB7h4n54VGfZZNNaM7C9bi7Gdr
-         EoFNVxE8+gB4rI9sjjnBxyHDOLZ5OvVDP4j0shEhzLx/+HBHCfhvp87AfMdCgqwiqyen
-         0Ia6K9HlFbyM1+aO4Ze2ksN9FG2eIk1IAWnWXoSOz+egyTGEfxdhdi3JNUbDH0RJSl0U
-         ZVjxGoKlABUggXVxx/IrRp7nNoM5LR7nI7ICCbpLmBlYbYcYCvodLxPmJZ0jSE3qBfc/
-         Sf4Pcb7dXklKTHTsWafS3m+lWp8szQwoygcFAWSPcbmBE1rA54B0TWWatDc5o98I9SPd
-         4/Fw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796323595; x=1796928395;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2/pBZCsMydxMeNiQnaz4aRWpE1Lqer5teYIAcAoKI+g=;
-        b=2JxRa8qDvBHx3IcE0W+eX3FElAqQXHK2pVx6Ma4B3mgmrknVnBP6Feg8KNoMS61cvj
-         iNtWoQ3swcIWX5uvHpXw15ekDLfRAH261oAcT+PVaXyt7T5kqPf9Js7DTH0UZ8/RGnSt
-         J84CjlPAopWmn/LjHAcTRMIxrzDxGo4D/km7yQE4Rs0PJU0IK33QSa2QxqigqSHSbxF3
-         TOEhdR3VHDyBOnF0iQpZihfeTHQSsrb7wBIg1uu79dofdyzEnzd8FzObyvI7ExwSekGO
-         B1+xdefON7agZQ5mxEAJjOu1+1Xatq9ZJgq2ZhUzwHPxaWd3YMi3x6WNGIbF5P5w1W0W
-         rPhg==
-X-Gm-Message-State: APuU4Z97WykhVxiOvKTWDqMFYL1SEau7Fvhrm6JtCwhe6fHPfzhhc/fQ
-	R5/+XE+xC9o5nEfgsSBesywWw8ewXRbaZQW4KvP3P9gK+5pHdJIoKvyZ133WFzXjCTsKP3Y3oKj
-	6zbFwHotFW6DxcKPFgxl3riYe/UtKh/nUfgkWTJRnDw==
-X-Gm-Gg: AZFdTZd40mZAS1QNSWzoCRNjN5jOq7NvLdkA2MQumn8Ba2vXoBsPAk42leYwBJBRcMb
-	Gl5sf6BxU4xPkzm0Gbl3by/GGFu5ML00ZZqnzUJ7p1YnrH7/IjdwHdXpszPyBBMWDqi2igC1u2j
-	PGDjgDnUWeOY0oePCnbrXviLs/NSAzH6ypNhz6KBySzxqLCle8JWduI5PHKtJjp/+d1Tta3+1WR
-	4gsCbZK6BwhaRKo19oTJ4VyhZEefGNY8WS76K1CsRs2z7hvTHi5JSgv8rR2hUIS/kaNEmJr72X7
-	v3oJwN/tT9MtC95+CikEQmiPVDVnvkAcHtdCfYub3tVYpaf1p++B5wBED3VbxEahyniSbaiz7/+
-	PEmmH9vrteUN7dSvl8T6Bo0mZNh1m93Juumn4hg==
-X-Received: by 2002:a05:690c:e194:20b0:8b5:7ebc:f814 with SMTP id
- 00721157ae682-8b57ebcf8cemr89500087b3.9.1796323594409; Thu, 03 Dec 2026
- 10:46:34 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796323603; x=1827859603;
+  h=date:from:to:cc:subject:message-id:references:
+   content-transfer-encoding:in-reply-to:mime-version;
+  bh=O5dhHL1EybB4bbvvSN9AkwmODWYf+f2oF5/bRCn3fOg=;
+  b=aJ7cmpE/SBrk0OGf5SHeyxSpUqeSOLuHpaezbA6+CVp9ZWiavHq2XKOq
+   +heToQ7c4If8fhEwH/PbCeZPpGimnAUU46z2QmuTyVMYcdsUN3dtLkrBq
+   XBFj+YCTNHIcFXVUJUIeqFil3FLlO5k3ulAtMXIK8zdD0WPg4xq6cyqvI
+   oqe0/uCQKQUvWQeqKj8kovcOfHcYz/2Mw++m70M9lE1g4xPjcOyw76eh5
+   0obmitkC9QH6U5xa2XxcmE+oK84xlENde+ojTUM6M+2va4WixXjzUTHJH
+   yl7RNlvCn4xyK/+x2Qd1j0AeeQNxusryi/r1fPeYds8Doe2WbppK7B/Ta
+   Q==;
+X-CSE-ConnectionGUID: FhfvwyicQo6K6akitbCwZQ==
+X-CSE-MsgGUID: Cg0zJC2VTG+bO2mu4bghCw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5293014"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5293014"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 10:46:42 -0800
+X-CSE-ConnectionGUID: purI8djZT0+WJfTNcxWULQ==
+X-CSE-MsgGUID: oBnYEbvSR6ib4pZGN80b4g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="15539000"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 10:46:42 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 10:46:41 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 10:46:41 -0800
+Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.69) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 3 Dec 2026 10:46:40 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nBdG79/9b+zC7bljgSP8dWgLYwdIa3355Vo3qFlTZBLePlCmTcges8SIpran0pmm4bA4S9lEomsDA4m5BKQMBfduSTYyXbibsVOS2EX20/K6O5lYtDN+ai5zGIrS1CgcwxtpN1JNZKra0WfmxsOwdM1JA0tX4T5YBmsky4GDtCyMcitdD0hCSqS0cHUpsszNMAKzXgh0/Zw4dJTMjNbxQSC0MpvGNUhf3mkCzWj6jvE7x6YK8nn/95vGaIJXIXNycGZOnqsjbVLDSAerd51vGJNY+erQAprv/fgEyyRqxfR7wyNPan0IJwEERQUox1zr6IHEnmH6Y7DYJyiqwiK+0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8QHjrncjGUqeSNCJkpYYZ4CxLKJekMSanaqbU9Myw0o=;
+ b=Rbwwh/3Ehgz4mecEWD6FhKqSkexbfi4C5EbhNLoEhS9r8OrL7oDXZUI9IgDCjOXp0/I4qfo30QRJBGKFVntOh4M9rnh8eo/BPs7pfLzFbM0pgPk/JSVPXFqdEgMtYy8c6ipEC5woLJCexaX+u+FqVY7xaOcb9BYh8OsuvN+NJww1YjuXOi80P6VY91Reo/tmJIYLlpHjjzeUnjyUZDgdYumy29wkrYiKOzitvAL+09OHrwXEqa75WVHX2uBkqIpSTun8yDTl6Win8mYVkxhA1ozcnHayweL5krKHvwFL06850LCgQsS7SiKE0gcPhz4hzF+Ro5KC11ah7ibGL7Iadw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by IA3PR11MB9111.namprd11.prod.outlook.com (2603:10b6:208:57d::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 18:46:36 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 18:46:36 +0000
+Date: Thu, 3 Dec 2026 10:46:33 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH v5 21/36] drm/xe: Defrag using out-of-lock page
+ preallocation
+Message-ID: <axG5CUOpGaZ/v/Fi@gsse-cloud1.jf.intel.com>
+References: <20261202233323.3743190-1-matthew.brost@intel.com>
+ <20261202233323.3743190-22-matthew.brost@intel.com>
+ <sashiko-outbox-246786@kernel.org>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-246786@kernel.org>
+X-ClientProxiedBy: PH7P223CA0024.NAMP223.PROD.OUTLOOK.COM
+ (2603:10b6:510:338::26) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,149 +134,192 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203134411.1092433-1-a.s.protopopov@gmail.com>
- <20261203134411.1092433-2-a.s.protopopov@gmail.com> <sashiko-outbox-247902@kernel.org>
- <axGL-mKOujj7q7_t@mail.gmail.com>
-In-Reply-To: <axGL-mKOujj7q7_t@mail.gmail.com>
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Thu, 3 Dec 2026 19:46:23 +0100
-X-Gm-Features: Aa3M54rFtBXpTr6DDvEjl1_DP9yzLL7LAOBCgXC_HqOsQXwDxk6mY0rh0MrH7RA
-Message-ID: <CAGn_ity7K6XwwSbiFk-80pKKKmBsiwGUWBKn-uqa76kSthj9XQ@mail.gmail.com>
-Subject: Re: [PATCH v1 bpf-next 1/3] bpf: Let sleepable LSM programs attach to
- six more inode hooks
-To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|IA3PR11MB9111:EE_
+X-MS-Office365-Filtering-Correlation-Id: 05d3a5a1-87fe-4c7c-27ed-08df516dc220
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|22082099003|18002099003|10067099003|56012099006|261102123227099003|261028144727099003|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|4143699003|11063799006|5023799004|6133799003;
+X-Microsoft-Antispam-Message-Info: w+gZI3Fip1HR4ZSYQFPZudDcn6wMuFQ7i3j+FG6mehov5buxdbigMHi4lH6XEzvTUfFWbqdWRQKP1kMdkKi1TPkCcsIUR1azBeWj5sf/pXhuyClUxikRcwEdjh/KLWPfI0fE+DXICcyBqAf8lpghsEXG2CxUhy5Clt9KMNpLBJgZ/6sZRQgyLsQI9WSYLDUJknoa36MVALbuPQEOe7+jodaVyv4AvNQ0ZWB8kvs7WY6qZrYd/tmEy4+uMwqOhuZ46YilZc42gG9pvu+BYrKBpfFr+dwlIVQoSQAQVmCdbbZ9RnGp2JJeh9n4cy36366HBKCu+kpa9um3/qzjc0awBJd7mmFbBn0kQ+eWPfSBaCLJ8DsrLagXBSb2Ai1NPC8Av0o6X1eJXAnG4EmWgIGsWfbpzTFelXWz4Y80Chq4+OC2fF3wq9w6/YdgJka0o4Oen9nsg1kWRk81ufbVfpjXH+x8I0N1q637gR/zsxrluMTXrViuBLaVE3d5x+3EFVEJ8STOH46qVhjT6ZAwfoepedM0rgcjwcA7tgS0njRBPXAfM+aj+dQfcN1ayBPr9w7QdEbYiFhJD1AAbnsZlDppvaU6E7o8Z06Hl4wAJyhIHnU=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(4143699003)(11063799006)(5023799004)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?22pbDlGUGc9ikGngOff0x+hHn1/oCh5RIsj4IMTntbecHkZYyKCBn/lyTn?=
+ =?iso-8859-1?Q?EXOZNMbALzSn1+F/DLe0NHf6c2Fzy3aiUadYzhSRh80DgbDNMhzEcStfLH?=
+ =?iso-8859-1?Q?weolLFvZdR193cpVErKxTo1cm3gnFBZjpb9raF4XAUSlP28Crkz1pqZzBF?=
+ =?iso-8859-1?Q?34+EN2rxWhY36Jn2M202p+usCKA7iQuRpS2Mu548IxGtNYDywF6fks2W01?=
+ =?iso-8859-1?Q?sAIkvL6YIHjYKxkEHexFLZvorC/x2+EQmx7j3eDSQu1w4HpiiDqdJiOL2r?=
+ =?iso-8859-1?Q?e3oZtE7IwWU1ErQgnftlLXXHbij4d6/IQFG/xKYu0BFst6Y0UvuE/IKdK6?=
+ =?iso-8859-1?Q?xS9PTbjxfX/JmYNG2T6lK27U0a7zC/90GMLVCANaS3j22pBz230oS+cd6h?=
+ =?iso-8859-1?Q?SmMQCgXktE6yp1TXCxka9vdHRisluJe+Y0todGNE2OtehOIq2Fu6kYyB4c?=
+ =?iso-8859-1?Q?K4rdIddZwIA4EORJzvlxucbCk+RBTSj7zDxhlob4y7QYXB4x3LRUsgMC3Y?=
+ =?iso-8859-1?Q?10GoBnZa8tOmgkljTmkRzourzNVO/sn3dRyfGq+vKpmhdxtfbIN36AMcGj?=
+ =?iso-8859-1?Q?MWq2NlPq1C+xmcjgpErFk2CfOpyFOzCwJpbU+qtliHZ94bfhz2dYpDxFaH?=
+ =?iso-8859-1?Q?0jWJDOC2NXXWovP+JAcpglrMydupq9n0m43lCxVJx5QFSidPAluIwoZIen?=
+ =?iso-8859-1?Q?/qfo8y1Gn4tV5JD4Ww7Ok8mzzBpMJp5BdwV/455zDzDxYy+fcS9NoX5t+D?=
+ =?iso-8859-1?Q?8LhaMKDQot8ldMk+aJqJjuAETYxDruzPKEe6bnKRCrj1NGIroCDHtonMQ6?=
+ =?iso-8859-1?Q?cZSKG5G2GbEqSlcWAozjB7EjnhEgGNGqvbzme0EyYP3Z1m36Ea8y8JBHgY?=
+ =?iso-8859-1?Q?fYEtX3z9QV7e7wU7DN84mg/nNTiPCjqnrDu38We35wI4uGPuRHsxnVUD+l?=
+ =?iso-8859-1?Q?QRN3AXZNq0230Ufv0FqR9eJ2t4GObI+Fz09B0XUlafO4qOexmYIMLGODGo?=
+ =?iso-8859-1?Q?s3/IbskT0VJ1h03XLPh6mmgCzLDikuQoGGs/BVYdfDX6neLF4OJK9cemZK?=
+ =?iso-8859-1?Q?EUv9FhoC0LjyPtE6+Cs5wd272X77P6sL+ENnmFCUUhdH4DFVfsA3yA25Yh?=
+ =?iso-8859-1?Q?YupVbmA9v1ZKWAUl0Z13fn/E8x3TMxnxpm+rA+vW36EwKi8TrLbFR2qeUM?=
+ =?iso-8859-1?Q?Na4V58HLSUAFrok791POXMEMdfp/d+5nRQ2GngwiVdUy5rboWOKgWNA8zD?=
+ =?iso-8859-1?Q?pOiDsjchBMdRhgpBKcO4xLXEK/eWzeBvyUvugLQhiqfqmlAWDszVr6jP9R?=
+ =?iso-8859-1?Q?07eTK8VXHtaphZ+5i0N70BnIfH318BRHcOsy+j9x7dKI3ZiXj1RGa7mg7c?=
+ =?iso-8859-1?Q?7Ur1LAzL73J5okwiO8Jc5JIXiwaXFi1/blTepDcuDMVrPtE6LFIJAqXY5c?=
+ =?iso-8859-1?Q?RU2omUcwJvsck3HLldaK4pU1qJUTh0uZSw/rn23CGcX+ah7bq/BKvt7mvy?=
+ =?iso-8859-1?Q?L+1OZW4gWRQefd1HqxvNWoh7fD4JAiCc+ndxz2WGG5d60XJpUst/osoSrc?=
+ =?iso-8859-1?Q?w2B7yaWz6G99Xg7ndBtuMo5GoGJ9ZLFYIUADG3klzI5B+tK+YsI314uzPg?=
+ =?iso-8859-1?Q?LdDIBlnQ/WBpNS2dOBlqrvMBRdAlXLFZLDbK/UN7+B8KQQcIBOojZ/F0oR?=
+ =?iso-8859-1?Q?jUm/GdMdf+i37QboJFqCkjii6oT5D71mvgWeoQGPzkny192jAh0psw2FXC?=
+ =?iso-8859-1?Q?zirpQQoEWKeJ5gsb6S7QMTh423APVtGjXkzeCAAENpzYgAUA3y46pusUZ9?=
+ =?iso-8859-1?Q?tZ/4yhb24jF/SJtNEdOEJAS7gy7gTjw=3D?=
+X-Exchange-RoutingPolicyChecked: fsY4qEo7gxj4V5l2cmgSGv0QhpOFeDfCHiZRgBG1a5vAuj8uBBKspLOx51iGR9nCqRogDQMT1sg4kccuMVCun882fsAxfMFnBYCsp60kj1BcYpXzhZdrLGLlYjCzYHfPOQExPB8FSk22rSGhNTB+w+q6VjGLzCcCU5esyaNFbKdL5jXEiwZSnMyy9U0DB+W/FEtHUOc+G7P7dT0gickZKrF0hur1oX+fJxtlO6WfUv5Sn20V0am3BrQc2FSQhOPC7e9nJeP/XaIJ8q6/HHUUMUUrQVkZ9XpFspqVUJmf71fozC9BphR7DlSgCP1yIKLe3hCKE6OU+OU0mx9NldLRPQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 05d3a5a1-87fe-4c7c-27ed-08df516dc220
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 18:46:36.1850
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: XLo+qgZ+ehlXOPC17hiUsJl5t4tQQqGv0bxapcraXE1ZaubsxgojAEUc2dcVdjyCLutFT9oRmpq3cGnPh0YLBQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR11MB9111
+X-OriginatorOrg: intel.com
 
-On Thu, Dec 3, 2026 at 4:22=E2=80=AFPM Anton Protopopov
-<a.s.protopopov@gmail.com> wrote:
->
-> On 26/12/03 01:54PM, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [High] bpf: deadlocks on iint->mutex via bpf_ima_inode_hash() on new
-> >   sleepable hooks
-> > --
-> >
-> > commit c74a8d22d2a0ea129adadaaf835239097c8412ae
-> > Author: Anton Protopopov <a.s.protopopov@gmail.com>
-> >
-> > bpf: Let sleepable LSM programs attach to six more inode hooks
-> >
-> > This commit adds six inode LSM hooks to sleepable_lsm_hooks, adds three=
- of
-> > them to d_inode_locked_hooks for xattr setters, and blocks xattr setter=
-s on
-> > inode_copy_up.
-> >
-> > > diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-> > > index 1e2acb7581e70..62303210dde91 100644
-> > > --- a/kernel/bpf/bpf_lsm.c
-> > > +++ b/kernel/bpf/bpf_lsm.c
-> > > @@ -340,18 +340,24 @@ BTF_ID(func, bpf_lsm_file_open)
-> > >  BTF_ID(func, bpf_lsm_file_post_open)
-> > >  BTF_ID(func, bpf_lsm_file_receive)
-> > >
-> > > +BTF_ID(func, bpf_lsm_inode_copy_up)
-> > >  BTF_ID(func, bpf_lsm_inode_create)
-> > > +BTF_ID(func, bpf_lsm_inode_file_setattr)
-> > >  BTF_ID(func, bpf_lsm_inode_free_security)
-> > >  BTF_ID(func, bpf_lsm_inode_getattr)
-> > >  BTF_ID(func, bpf_lsm_inode_getxattr)
-> > > +BTF_ID(func, bpf_lsm_inode_link)
-> > > +BTF_ID(func, bpf_lsm_inode_mkdir)
-> > >  BTF_ID(func, bpf_lsm_inode_mknod)
-> > >  BTF_ID(func, bpf_lsm_inode_need_killpriv)
-> > >  BTF_ID(func, bpf_lsm_inode_post_setxattr)
-> > >  BTF_ID(func, bpf_lsm_inode_post_removexattr)
-> > >  BTF_ID(func, bpf_lsm_inode_readlink)
-> > > +BTF_ID(func, bpf_lsm_inode_remove_acl)
-> > >  BTF_ID(func, bpf_lsm_inode_removexattr)
-> > >  BTF_ID(func, bpf_lsm_inode_rename)
-> > >  BTF_ID(func, bpf_lsm_inode_rmdir)
-> > > +BTF_ID(func, bpf_lsm_inode_set_acl)
-> > >  BTF_ID(func, bpf_lsm_inode_setattr)
-> > >  BTF_ID(func, bpf_lsm_inode_setxattr)
-> > >  BTF_ID(func, bpf_lsm_inode_symlink)
-> >
-> > [Severity: High]
-> > Can adding these hooks to sleepable_lsm_hooks deadlock on iint->mutex v=
-ia
-> > bpf_ima_inode_hash()?
-> >
-> > bpf_ima_inode_hash_allowed() only checks bpf_lsm_is_sleepable_hook(), s=
-o
-> > sleepable LSM programs on inode_set_acl, inode_remove_acl,
-> > inode_file_setattr, and inode_copy_up can now call bpf_ima_inode_hash()=
- on
-> > dentry->d_inode, which locks iint->mutex in __ima_inode_hash().
-> >
-> > vfs_set_acl(), vfs_remove_acl(), and vfs_fileattr_set() hold inode->i_r=
-wsem
-> > across their hooks, inverting IMA's iint->mutex -> inode->i_rwsem lock =
-order
-> > and causing an ABBA deadlock:
-> >
-> > CPU0                              CPU1
-> > ----                              ----
-> > lock(&iint->mutex)
-> >                                   lock(&inode->i_rwsem)
-> > lock(&inode->i_rwsem)
-> >                                   lock(&iint->mutex)
-> >
-> >  *** DEADLOCK ***
-> >
-> > CPU0: process_measurement() -> inode_lock() -> ima_appraise_measurement=
-()
-> > CPU1: vfs_set_acl() -> security_inode_set_acl() -> bpf_ima_inode_hash()
-> >
-> > On overlayfs under IMA or EVM fix mode, security_inode_copy_up() can al=
-so run
-> > while iint->mutex is already held, causing a single-thread AA deadlock =
-(and
-> > normal copy-up inverts OVL_I(inode)->lock against iint->mutex across CP=
-Us):
-> >
-> > process_measurement()
-> >   mutex_lock(&iint->mutex)
-> >   inode_lock(inode)
-> >   ima_appraise_measurement()
-> >     ima_fix_xattr()
-> >       __vfs_setxattr_noperm()
-> >         ovl_xattr_set()
-> >           ovl_copy_up()
-> >             ovl_copy_up_start()  /* locks OVL_I(inode)->lock */
-> >             ...
-> >               security_inode_copy_up()
-> >                 bpf_ima_inode_hash()
-> >                   mutex_lock(&iint->mutex)  <-- deadlocks
-> >
-> > Should bpf_ima_inode_hash_allowed() exclude hooks called with inode->i_=
-rwsem
-> > or OVL_I(inode)->lock held, or reachable under iint->mutex?
->
-> Yeah. I think I will add another patch with
->
->  static bool bpf_ima_inode_hash_allowed(const struct bpf_prog *prog)
->  {
-> -       return bpf_lsm_is_sleepable_hook(prog->aux->attach_btf_id);
-> +       return bpf_lsm_is_sleepable_hook(prog->aux->attach_btf_id) &&
-> +              !bpf_lsm_has_d_inode_locked(prog);
->  }
->
-> as it might affect older hooks as well, not only those added by
-> the series.
+On Wed, Dec 02, 2026 at 11:56:10PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] drm/xe: FlatCCS extra_pages size mismatch in
+>   xe_bo_defrag_one()
 
-(A small update: looks like path_chmod and path_chown should be put
-into the locked list, and maybe more hooks. I will also add this
-change to v2.)
+This one is valid and fixed in another patch.
 
->
-> And then add the security_inode_copy_up as an exception (because it
-> doesn't look to fit into the d_inode_locked list).
->
-> > --
-> > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203134411.=
-1092433-1-a.s.protopopov@gmail.com?part=3D1
->
+> - [Medium] drm/xe: TTM WC/UC page pool bypass in xe_bo_defrag_one()
+>   preallocation
+
+This is intentional choice, IMO if we fail on higher order allocation we
+really would like aggresive reclaim / compaction to run in the core MM
+to hopefully restore some health to the core MM, thus we are bypassing
+pools here. Also as this occurs in the background, if the allocation
+take a bit longer there is little downside as it done outside of any
+shared locks which could interfere with page flips, etc..
+
+Matt 
+
+> --
+> 
+> commit 27539e0916948f7e33871d52a57501de9005f821
+> Author: Matthew Brost <matthew.brost@intel.com>
+> 
+> drm/xe: Defrag using out-of-lock page preallocation
+> 
+> This commit converts xe_bo_defrag_one() to preallocate beneficial-order
+> pages via ttm_pool_prealloc_fill() outside the BO dma-resv lock before
+> validating the BO with the preallocated page bag.
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+> > index af9bdb7f05ef4..f3ce4e7ed98d1 100644
+> > --- a/drivers/gpu/drm/xe/xe_bo.c
+> > +++ b/drivers/gpu/drm/xe/xe_bo.c
+> > @@ -1510,16 +1510,65 @@ static int xe_bo_defrag_one(struct xe_device *xe, struct xe_bo *bo,
+> >  		.defrag_bytes_remaining = budget,
+> >  	};
+> >  	struct ttm_buffer_object *ttm_bo = &bo->ttm;
+> > +	struct ttm_pool *pool = &ttm_bo->bdev->pool;
+> > +	struct ttm_pool_prealloc pp = {};
+> >  	struct ttm_placement placement;
+> >  	struct ttm_place place;
+> > +	enum ttm_caching tt_caching;
+> > +	unsigned int order, want = 0;
+> >  	int ret = 0;
+> >  
+> >  	*consumed = 0;
+> >  	*needs_more = false;
+> >  
+> > +	/*
+> > +	 * Phase 1: under the BO lock, re-check eligibility and estimate how
+> > +	 * many beneficial-order chunks the move will (re)allocate, bounded by
+> > +	 * the run's byte budget. Then drop the lock so the high-order, possibly
+> > +	 * reclaim/compaction stalling allocations happen unlocked.
+> > +	 */
+> > +	xe_bo_lock(bo, false);
+> > +	if (!xe_bo_needs_defrag(bo)) {
+> > +		xe_bo_defrag_remove(bo);
+> > +		xe_bo_unlock(bo);
+> > +		goto out;
+> > +	}
+> > +	tt_caching = bo->ttm.ttm->caching;
+> > +	order = ttm_pool_prealloc_order(pool);
+> > +	if (order && ttm_bo->ttm) {
+> > +		u32 suboptimal = ttm_tt_suboptimal_pages(ttm_bo->ttm);
+> > +		u64 cap = min_t(u64, budget, xe_bo_size(bo)) >> PAGE_SHIFT;
+> > +
+> > +		/* Prealloc only the beneficial-order chunks the move replaces. */
+> > +		want = DIV_ROUND_UP_ULL(min_t(u64, suboptimal, cap), 1UL << order);
+> > +	}
+> 
+> [Severity: Medium]
+> Can capping want by xe_bo_size(bo) while reading suboptimal from
+> ttm_tt_suboptimal_pages() trigger XE_WARN_ON(!fence) in
+> __xe_migrate_copy() on integrated GPUs with FlatCCS?
+> 
+> For compressible system-memory BOs, xe_ttm_tt_create() appends FlatCCS
+> extra_pages beyond xe_bo_size(bo), and ttm_pool accounts sub-optimal
+> chunks across the full tt->num_pages range.  On a 1 GiB compressible BO
+> (512 order-9 data chunks plus one order-9 extra_pages chunk), cap limits
+> want to 512 even with a 1 GiB budget, so the first pass upgrades the 512
+> data chunks and harvests the extra_pages chunk as sub-optimal.
+> 
+> On the next pass (or whenever all data chunks are already at order 9 and
+> only the trailing extra_pages chunk is sub-optimal), want is 1.
+> ttm_bo_validate() borrows all data pages and reallocates only the
+> extra_pages chunk, but __xe_migrate_copy() only iterates over
+> xe_bo_size(src_bo), finds no non-borrowed pages to copy, hits
+> XE_WARN_ON(!fence), and fails with -EINVAL while leaving the BO on the
+> defrag list to repeat on later runs.
+> 
+> > +
+> > +	/*
+> > +	 * Nothing the move could upgrade: TTM would fail a defrag move that
+> > +	 * allocates no chunk, so drop the BO rather than retry it forever. It
+> > +	 * is re-added if a later populate backs it sub-optimally again.
+> > +	 */
+> > +	if (!want) {
+> > +		xe_bo_defrag_remove(bo);
+> > +		xe_bo_unlock(bo);
+> > +		goto out;
+> > +	}
+> > +	xe_bo_unlock(bo);
+> > +
+> > +	/* Phase 2: preallocate outside the lock; */
+> > +	ret = ttm_pool_prealloc_fill(pool, tt_caching, &pp, want);
+> > +	if (ret || !pp.count) {
+> > +		ret = ret ?: -ENOMEM;
+> > +		xe_gt_stats_incr(xe_root_mmio_gt(xe),
+> > +				 XE_GT_STATS_ID_DEFRAG_FAILED_COUNT, 1);
+> > +		goto out_err;
+> > +	}
+> 
+> [Severity: Medium]
+> Does switching to ttm_pool_prealloc_fill() and ttm_pool_prealloc_fini()
+> bypass the TTM WC/UC page pools during defragmentation?
+> 
+> Before this change, in-line allocation via ttm_pool_iter_acquire_page()
+> checked ttm_pool_select_type() and ttm_pool_type_take() first to reuse
+> already cache-converted order-9 pages from the TTM pool.  Unlike
+> ttm_pool_prealloc_fill_full(), ttm_pool_prealloc_fill() never consults
+> the TTM pool: it unconditionally calls ttm_pool_alloc_page() for fresh
+> write-back pages from the buddy allocator and converts their PAT caching
+> via ttm_pool_prealloc_apply_caching().  Similarly,
+> ttm_pool_prealloc_fini() frees unconsumed chunks via
+> ttm_pool_free_page() (converting each chunk back to write-back) instead
+> of returning WC/UC chunks to the TTM pool.
+> 
+> For WC and UC system-memory BOs on x86, this forces order-9 buddy
+> allocations, direct reclaim/compaction, and cross-CPU PAT/TLB shootdown
+> IPIs (or -ENOMEM defrag failures) even when pre-converted order-9 pages
+> are sitting idle in the TTM pool.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261202233323.3743190-1-matthew.brost@intel.com?part=21
