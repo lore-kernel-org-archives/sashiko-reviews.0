@@ -1,70 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796306386;
-	b=o0gPPVrCex3V9zkULAnq1/s6cu4My7CnnhjFNbFIAZ87Z/zAEVZiYwEUkLptaSGGeAb7
-	 2xW7bQms78KpyFYYRJZSR3R496x56qR7J703GpRVAM1mqTG3NOboJnX7bJ6TvPgMuuWaU
-	 fqgluf8DQMubp533LgH6bntpBDrgPeFW0EOHhCa14fdLo+Ry9JoaYVGzGebhj2GAggPmJ
-	 IBxim1QZRCJRxQoEVgCRjuWfw9KI7EuJuBTgmubkj1QLGjD334hdY/TTnPur2Mgmmy5P3
-	 GLdinfagocXvyNsE7hSkcf3c+DG4guXyslj1NYIHZFAeEzCBYAeY+UMMTmyLNWTm2tQ==
+	t=1796307470;
+	b=ecERBMTx+RI2lMSHFI684kWh961ASyOJ1FE4Pbsf/R6i+LyusYHtRRRROUTKkGGU/+V/
+	 rFVTSef2F4OuXxttZbQ3wKeFnHyLvu6OM+K2xn3dc7vAFi2D5jMDRBcree7nJy4J12xba
+	 M1VU6ZLXFGB9I/wuMZgLOtwOA99WhRnKE41jCBtfw5cu7FCF/DX1dXgm67QH8BvGVQI7E
+	 IZvKAxKTqmGGUxKjFHbgiM29lWEiXvDk//Dkpu8xBQ7kE0Kv4tdcYiQJ0pTKVws7LpY4U
+	 ++A5oBAGtVfG0ew7TTEy0J+izPws7aU/WKAI9l0NdyQA5CuoPBYVa+lyW/LAeFScpcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796306386;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=VeyqKw3jKmCvvtbDPqhbtfIOpRIAj2U4Gn7JlpomjFY=;
-	b=XHLo/E40wuJIlQ8q4cieMBQpUwEQAVim1nP18IFlixswZLyoWdZnYjS4BZ0opWDxCyv5
-	 QWVnhuyaP70gnqzvi+4zs4dAaPS8++ihlcSjLl3QnV69RMtOaNCdsztBPnztAvVnh9ZX4
-	 phO/nE2PoG0OXTXDME6IQwwGQEkN8lOnPdSPI+G06RW40qSIdUhufF36jdK7x8P600u+0
-	 U9xt9hDHFbc3NjEBGmBioqhTaUuG/L62Je90sYOIXId1SMOrnbQUs031McwsqVctEep60
-	 qNy9YHJHGKZLfcGaIOCdKJR1DDJUuEGG5J6ymEr5/STisUdRzttcLHgk9N208i2ZOkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307470;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=g1JzTWVsOm5xkg5gaemBxk/enGQwy+ndNZKFzXhkVSw=;
+	b=3uT3Ih8m0V/ULMfWOFslaTRdWfa0X1JGPWSpXEf/J+MG90DC2MoZ4iTaSQQNzhFMvVus
+	 pfOzJVRUtAWC6rYl2MISIpdWyl2VwhYJvrOyZ/KVXvq55H6NAwA5YTsJntjLPCs+82nMH
+	 sbVjwWbe6DoKqAJC1H2ti8wX8cBs1G/hQHI5Jtt9MXDfCJVXpHVBnSi2GVNt7KbZx3wX4
+	 IdBXiAFZmckXY2VK49KDM2zHbWj6n+RF/lCjU7PW3vUNhtSeuACGrz0eoi8lKVeYDs/BB
+	 GLoR54pOte3sAAJ3WQu0F2OHbg2PQvRY6j3O3mAxzwKKg5kp0U0TLbOXEM39ElQO7Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JMNzdtfL;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlq2GB71;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 546CB606A32C
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 13:59:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 546CB606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B0FF606A322;
+	Thu,  3 Dec 2026 14:17:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JMNzdtfL
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 5D030C0133F;
-	Thu,  3 Dec 2026 13:59:54 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E2252604ED;
-	Thu,  3 Dec 2026 13:59:42 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2117411EA0CD5;
-	Thu, 03 Dec 2026 14:59:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796306382; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=VeyqKw3jKmCvvtbDPqhbtfIOpRIAj2U4Gn7JlpomjFY=;
-	b=JMNzdtfLZuUA46KyGHH0Bqzxe2vl19nF42mnwXe++gd8A42wlHIXh+jQD5TqIxtIs0K3Lj
-	ztMZVoX8pa2jSdlvAFGCElvjOedgIXXtw8+GqKCXiQLtvQMmbKFidtGJ9aV6l+rwqG3QDX
-	lKHH81oYIgN2dLH9G798VLFGQSZeCemgOilIgd73dc9hRojjLgLx83ZbPVXPgq7vuPLke7
-	fw5hZpP/iGPM/flJTbxu85kvGP0Gmo+gBtWhaEHzNPI94vpWBREpXJ7TN2pGQyKcF0+o58
-	L36wD3EM4ToqtxAyGoHvf3+GlVP62EFQT21EnRq5eZTUG9ZU9RZXY5bwXwqLxA==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlq2GB71
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B8F1F00896;
+	Thu,  3 Dec 2026 14:17:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796307469;
+	bh=g1JzTWVsOm5xkg5gaemBxk/enGQwy+ndNZKFzXhkVSw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mlq2GB71nhjNcxe/A0DTQ48fPAcIFvdxvBmJ2ShLI43iq9cKwl5nrrnhpy8E/2eLz
+	 ywbV4pJJ8fDwO8rCE3ZgnHvhI3TercKq4QAkPn5GP9ImzXRR7gmta43OPPTFosdsTk
+	 FpEWbNVkZpunGizNvvmvwN6MgP3vzh+0FEYFIqgKLODT+YqpEWmHOBth8245hlmItc
+	 M1f+kjCk8aR8kW5gyeB/mj0pBvy0RyL7PIVj89M/fMsYQv5dTPyJOHwS1yoKoBF2Z8
+	 CXbeKVdYYviynml5STByEkNQf+qesjIup8pwvj/4SF5ENAZNIatShvBjnp3Q2RUqv8
+	 kR+pr1Z7ZyfGw==
+Date: Thu, 3 Dec 2026 15:17:44 +0100
+From: Andrey Albershteyn <aalbersh@kernel.org>
 To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v2 01/22] arm64: dts: ti: k3-j7200: Fix QSGMII overlay by adding
- SERDES PHY
-Date: Thu, 03 Dec 2026 14:59:39 +0100
-Message-ID: <Kco9_Vv-QRmL0LJaArVdXA@bootlin.com>
-In-Reply-To: <sashiko-outbox-246086@kernel.org>
-References:
- <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-1-0b493387347b@bootlin.com>
- <sashiko-outbox-246086@kernel.org>
+Cc: Andrey Albershteyn via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>, 
+	linux-ext4 <linux-ext4@vger.kernel.org>, Eric Biggers <ebiggers@kernel.org>, 
+	Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>, 
+	fsverity <fsverity@lists.linux.dev>, david@fromorbit.com, Christian Brauner <brauner@kernel.org>, 
+	dsterba@suse.cz, tytso@mit.edu
+Subject: Re: [f2fs-dev] [PATCH v20 17/23] xfs: add fs-verity support
+Message-ID: <axF5hmP32D5lXD28@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+References: <20261202165653.767961-1-aalbersh@kernel.org>
+ <20261202165653.767961-18-aalbersh@kernel.org>
+ <sashiko-outbox-246390@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -74,60 +61,47 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-246390@kernel.org>
 
-On Wednesday, December 2, 2026 at 4:24=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] arm64: dts: ti: missing SERDES PHY on cpsw0_port2..4 in J7200
->   QSGMII overlay
-> --
->=20
-> commit 9308aaccf0ec64c66667e093bd8f8f0c3d7d8571
-> Author: Chintan Vankar <c-vankar@ti.com>
->=20
-> arm64: dts: ti: k3-j7200: Fix QSGMII overlay by adding SERDES PHY
->=20
-> This commit adds the serdes0_qsgmii_link PHY phandle and phy-names to
-> cpsw0_port1 in the J7200 QSGMII quad-port Ethernet expansion overlay.
->=20
-> > diff --git a/arch/arm64/boot/dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso=
- b/arch/arm64/boot/dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso
-> > index 6432ca08ee8e4..4824d53c95bb3 100644
-> > --- a/arch/arm64/boot/dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso
-> > +++ b/arch/arm64/boot/dts/ti/k3-j7200-evm-quad-port-eth-exp.dtso
-> > @@ -32,7 +32,8 @@ &cpsw0_port1 {
-> >  	phy-handle =3D <&cpsw5g_phy0>;
-> >  	phy-mode =3D "qsgmii";
-> >  	mac-address =3D [00 00 00 00 00 00];
-> > -	phys =3D <&cpsw0_phy_gmii_sel 1>;
-> > +	phys =3D <&cpsw0_phy_gmii_sel 1>, <&serdes0_qsgmii_link>;
-> > +	phy-names =3D "mac", "serdes";
-> >  };
-> > =20
-> >  &cpsw0_port2 {
->=20
-> [Severity: Medium]
-> Should cpsw0_port2, cpsw0_port3, and cpsw0_port4 also reference
-> <&serdes0_qsgmii_link> with phy-names =3D "mac", "serdes"?
->=20
-> am65_cpsw_nuss_init_slave_ports() skips disabled ports and calls
-> am65_cpsw_init_serdes_phy() on each enabled port.  If cpsw0_port1 is
-> disabled while any of cpsw0_port2..4 remain enabled, serdes0_qsgmii_link
-> is never initialized or powered on and QSGMII link fails on the remaining
-> ports.  In k3-j784s4-evm-quad-port-eth-exp1.dtso, all four QSGMII ports
-> specify both the gmii_sel PHY and the shared QSGMII SERDES link PHY.
+On 2026-12-02 17:49:12, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Is it safe to call iomap_fsverity_write() here without holding
+> XFS_IOLOCK_EXCL?
+> 
+> enable_verity() drops inode_lock() across build_merkle_tree(), and
+> deny_write_access() only blocks FMODE_WRITE opens.  Other XFS paths rely
+> on XFS_IOLOCK_EXCL | XFS_MMAPLOCK_EXCL to serialize against buffered writes
+> and do not check fsverity_is_building(), including background blockgc
+> (xfs_inode_free_cowblocks()), O_RDONLY ioctls (FS_IOC_FSSETXATTR, FICLONE,
+> FIDEDUPERANGE), and path-based file_setattr():
+> 
+> CPU0                                  CPU1
+> enable_verity()
+>   build_merkle_tree()
+>     xfs_fsverity_write_merkle()
+>       iomap_fsverity_write()
+>         xfs_buffered_write_iomap_begin()
+>           /* allocates COW delalloc */
+>         iomap_write_begin()
+>           xfs_iomap_valid()
+>                                       xfs_inode_free_cowblocks()
+>                                         xfs_ilock(ip, XFS_IOLOCK_EXCL |
+>                                                       XFS_MMAPLOCK_EXCL)
+>                                         xfs_reflink_cancel_cow_range()
+>                                           /* cancels COW delalloc */
+>                                         xfs_iunlock(...)
+>         iomap_write_end()
+>           /* dirties folio over canceled reservation;
+>              writeback maps a hole and drops the Merkle block */
+> 
+> Acquiring XFS_IOLOCK_EXCL around iomap_fsverity_write() (or checking
+> fsverity_is_building() in the racing paths) would prevent concurrent COW
+> block freeing, reflink remapping, and fileattr changes from racing with
+> Merkle tree writes.
 
-Indeed this could be an issue if the first port is disabled, this will
-be fixed in v3.
+I will add fsverity_is_building() guards for these cases.
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
-
+-- 
+- Andrey
