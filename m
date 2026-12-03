@@ -1,82 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317804;
-	b=k01cQtZN0o7srlECUUPDUCrmls//Gd7A28Tl83tJYvK1WsU2GPJrGg6QRYl6Ntqa+dBV
-	 NgcVWRfzeQhzRMKYaO5sTrjG0e+qDB6eWXv0qtrb0tW25hs4FQyMkj7vas3cSRLp/35tc
-	 h6oMULYgDz7qodnjR3gBxsJ2UMdy5A/bptoNQH/0lWURh8SKt8JjrBZWjEbvHQDZEUxAy
-	 a6kRee+5i+uD1lcevQgWUSTJzM44VzqIxdzLvQjdVoQcsiAQDCRc2NlDtufv/qDXS4i8t
-	 16/c4sea1BsgSHx2BxGYoLu6KocXjYyWYGuRvLuI13KtB/fhieYEPNkLzQCOgkoJf5A==
+	t=1796318213;
+	b=hN6e/3rUobFLetLP1g4xmwGbBaBov39ZPEXDPbPa4eKOt2XINC6BuFgFOXQtL7xOEmKF
+	 FXbAh++NmnOTiPSAW4nUevPV8ABkT9tXzA8YK6pxbooMkQOnvhH5mKgp2wGN9fJv9hzz9
+	 UBWMfrkV0rkTrkPejDoUweIGCF33Ibm/9RblgYF84OiX9WkgBihKJcEDEroUcpn5iY/07
+	 fGamKqIzuRBvmbmgSMMlxKRq/YUs9sMBss+DjfLdYpKRYv+Z7Ffsr/nxHhBhuvRM67ip2
+	 H4Sk8UtptK4rokARBTY2ErFODxjwtiAYRYiWWQoRM6/+D7mvkHuQMRNQ+hJFc1I1NTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317804;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Patchwork-Hint:Organization;
-	bh=IvCZ7RMrqkp9FXzSBNm5d7e1DduLylDVoQ0m0dnndWM=;
-	b=UHEUlfkW7LWO/8JqYXVnZrs/ZZEav2SYnMNFOU7wVFViW0HMUn17plXmqpnElPyJtnbo
-	 AsaNQWD9zy+PRGjvC9kZ62Mg8VvHoHoA6bPBhiMgaAfUb6SU53r9e3hwh1ctJmOHsx/TR
-	 +hjyH2b4tqZm4Hm6kKhWKX9qFrzkJRWaPClj/bphPeFpmlkTYSwcLu8negeCiZFWPws3A
-	 vBgh9kANzADZ2ArqhDmTiupNoCgP4u7u9Jg+QN9Kfexy24S2g6cymAOwdKEBquppx92IK
-	 fEGswxRO/dvXDhVj3SuUJPElxM6JugKsarKwpWIJRH7VcOTXMDC8NEiVy0qbMXfwAwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318213;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
+	bh=pOFZUuFZ7tqRkN+cnlEh4/D7wrRPAQowXzQAFg7SHtI=;
+	b=Yk2XruZGLkIBmc0Peza4fXeVdOKNKaoO+wXNnqEE/YUGxnVgFvyBRXRSeXGnaHdE2RpS
+	 FpcJKqm4fM1LEc7ysfpGxcym3sUSG4oQ5s4bV22Eufc+yeMQXle+lPYCxGUV4G0DfMJTt
+	 2VZHgGfj80GTckRPFBllO2UvNL3lPkgEIrEkUe+mbgTWAkkM6xxQV07Mo3kBvMQK12GxE
+	 VBbcfx2yeDUDc/X3f0Td41+aYfrlDCqsGqZjdp5azYEt2Ea53ZvFvgz7MIzBuZGHbT5Lq
+	 gVsdjFDCjvUEtx8OyUhSEnjczz5edwzlqSUmBWNpr3d/sj6Dnq82PGHzmueag1Y1V0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B+Ef9aEH;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=i3iI2pCz;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20F27606A32F
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 17:10:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20F27606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0723606A32C
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 17:16:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0723606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B+Ef9aEH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796317804; x=1827853804;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=IvCZ7RMrqkp9FXzSBNm5d7e1DduLylDVoQ0m0dnndWM=;
-  b=B+Ef9aEHH6pGZMayKGMFXGkkLSTkf5ixWHp6Mbg6p2pwj5dAftgECqfK
-   E0pXgtBFqCCy6FBPS+1gELfb74Y2wQi43IOP4rOZsvwAk5Sq5hbo0L/mJ
-   r9+T9n6MshMGu0xHPTwFBgEpGjM6p26eHCcieLoHDJ+C3dPJJsN4A1vsl
-   jwZmqA7p78neq/DilL6ImaFqMZetupvX54UmQHCCfd1/TPZ/136ubxEzG
-   Pkq2Ft6Y6cm+xeHVN477vOZmWRm9Ew/eP8k+iOEBcjHXNFoKltGNxETzQ
-   9dJ/9q5DWBttwcfkX7jrq6xV/w/sezdB7xN+dPOAUtPDEKocyCghypd2F
-   w==;
-X-CSE-ConnectionGUID: Kw72noduROKQ0E4WKSDjag==
-X-CSE-MsgGUID: 4ETz6UAmQOKrp/7OPYTB4g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5148592"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5148592"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:10:01 -0800
-X-CSE-ConnectionGUID: OC655rmSQRuD8K+fetbsXA==
-X-CSE-MsgGUID: c9H+oBUDTlKb8vPT+eNcTQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13653228"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:09:58 -0800
-Date: Thu, 3 Dec 2026 19:09:53 +0200
-From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: ville.syrjala@intel.com, rodrigo.vivi@intel.com,
-	jani.nikula@linux.intel.com, joonas.lahtinen@linux.intel.com,
-	tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
-	intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org, sashiko-reviews@lists.linux.dev,
-	Javier Martinez Canillas <javierm@redhat.com>
-Subject: Re: [PATCH RESEND v3] drm/i915/display: Handle struct
- drm_plane_state.ignore_damage_clips
-Message-ID: <axGiYfUocY3jjzAP@intel.com>
-References: <20261124084108.528317-1-tzimmermann@suse.de>
- <axGPkHDdBjGRyfjK@intel.com>
- <6ff6d43b-fa7e-475b-b15c-6854f7da189d@suse.de>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=i3iI2pCz
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 4A33A1A1920;
+	Thu,  3 Dec 2026 17:16:51 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1C34A604C0;
+	Thu,  3 Dec 2026 17:16:51 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1A82E11EA18F4;
+	Thu, 03 Dec 2026 18:16:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796318206; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=pOFZUuFZ7tqRkN+cnlEh4/D7wrRPAQowXzQAFg7SHtI=;
+	b=i3iI2pCz+jql6ONv/1x63NilVv9/CoZjDghMd0G+XnRn+eVc+OnsxgxpihQcUKyjMZHXqD
+	ElB6Zq2cekTjNWuqJMZ52Na6ZQsVnoTTnHspGEQLVv2G6fCT8+C52zE83C0bQVkMaov7Mq
+	4SFJFPwEYuTiHf7jjP7wgWmdjbb3H38MGH2WBT32s0I6xw/8rTOe9agUqfH1O03hUbAfKd
+	44U/pkAyIRC0TUlQXw4tvWSOyrHfLvbk2AFfhs9OeuWDZ1b5wdieE6VwdOEnlcQ0QYbL6E
+	qYZmFy4DPHqPg0AVUl6vGjrehLb0ZbtgJPXUlB2r77BMt4bU/d4Atgq97muYiw==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+Subject:
+ Re: [PATCH v2 17/22] phy: cadence-torrent: unify link configuration in the
+ probe
+Date: Thu, 03 Dec 2026 18:16:43 +0100
+Message-ID: <GukyMRbsS5ebFwRWnOaVhA@bootlin.com>
+In-Reply-To: <sashiko-outbox-246115@kernel.org>
+References:
+ <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+ <20261202-phy-cadence-torrent-ng-v2-17-0b493387347b@bootlin.com>
+ <sashiko-outbox-246115@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -86,124 +74,197 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <6ff6d43b-fa7e-475b-b15c-6854f7da189d@suse.de>
-X-Patchwork-Hint: comment
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, Dec 03, 2026 at 05:44:19PM +0100, Thomas Zimmermann wrote:
-> Hi
-> 
-> Am 03.12.26 um 16:49 schrieb Ville Syrjälä:
-> > On Tue, Nov 24, 2026 at 09:40:01AM +0100, Thomas Zimmermann wrote:
-> >> Call drm_atomic_helper_check_plane_damage() in plane_atomic_check()
-> >> before copying the damage information to guarantees that ignore_damage_clips
-> >> from struct drm_plane_state has the correct value. Although i915 does not
-> >> directly modify or use the flag, DRM's damage iterator will soon rely on
-> >> it.
-> >>
-> >> As a side effect, if the CRTC has been marked for a full modeset before
-> >> the call to drm_atomic_helper_check_plane_damage() happens, the plane now
-> >> ignores all damage clips and does a full update.
-> >>
-> >> Git commit 35ed38d58257 ("drm: Allow drivers to indicate the damage
-> >> helpers to ignore damage clips") introduced ignore_damage_clips to
-> >> selectively ignore damage clipping for certain framebuffer changes. The
-> >> mode-setting pipeline can disabled damage clippings for an atomic commit
-> >> by setting ignore_damage_clips in struct drm_plane_state. The atomic
-> >> commit will then do a full display update.
-> >>
-> >> Future directions: there's currently a multitude of options that affect
-> >> damage clipping; with different places seeing different state. In order
-> >> to unify this, drm_atomic_helper_check_plane_state() will soon evaluate
-> >> all options in a single place and set ignore_damage_clips accordingly. All
-> >> later stages of the mode-setting pipeline will only look at this field.
-> >>
-> >> v3:
-> >> - fix the call to drm_atomic_helper_check_plane_state()
-> >> - use primary-CRTC's plane state (Sashiko)
-> >> - note full-plane updates in commit description
-> >> v2:
-> >> - move _check_plane_damage() before reading damage first time (Sashiko)
-> >> - expand commit description
-> >>
-> >> Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
-> >> Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
-> >> ---
-> >>   drivers/gpu/drm/i915/display/intel_plane.c | 10 +++++++++-
-> >>   1 file changed, 9 insertions(+), 1 deletion(-)
-> >>
-> >> diff --git a/drivers/gpu/drm/i915/display/intel_plane.c b/drivers/gpu/drm/i915/display/intel_plane.c
-> >> index d23de0f34e4b..058e92f383e4 100644
-> >> --- a/drivers/gpu/drm/i915/display/intel_plane.c
-> >> +++ b/drivers/gpu/drm/i915/display/intel_plane.c
-> >> @@ -955,7 +955,7 @@ static int plane_atomic_check(struct intel_atomic_state *state,
-> >>   		intel_atomic_get_new_plane_state(state, plane);
-> >>   	const struct intel_plane_state *old_plane_state =
-> >>   		intel_atomic_get_old_plane_state(state, plane);
-> >> -	const struct intel_plane_state *new_primary_crtc_plane_state;
-> >> +	struct intel_plane_state *new_primary_crtc_plane_state;
-> >>   	const struct intel_plane_state *old_primary_crtc_plane_state;
-> >>   	struct intel_crtc *crtc = intel_crtc_for_pipe(display, plane->pipe);
-> >>   	const struct intel_crtc_state *old_crtc_state =
-> >> @@ -978,6 +978,14 @@ static int plane_atomic_check(struct intel_atomic_state *state,
-> >>   		old_primary_crtc_plane_state = old_plane_state;
-> >>   	}
-> >>   
-> >> +	/*
-> >> +	 * Prepare plane-damage state before using it; do this on all
-> >> +	 * display versions to keep the underlying DRM plane state in
-> >> +	 * good shape.
-> >> +	 */
-> >> +	drm_atomic_helper_check_plane_damage(&state->base,
-> >> +					     &new_primary_crtc_plane_state->uapi);
-> > This seems to be making assumptions about what the
-> > hardware/driver aims to do with the damage. And we don't
-> > even know yet whether a full modeset is going to happen
-> > or not, so this more or less just adding checks that we
-> > anyway have to repeat later.
-> >
-> > I also really dislike the fact that the helper is now messing
-> > with the actual uapi provided blob. IMO nothing but the
-> > direct uapi facing code should ever mutate the uapi state.
-> >
-> > In general I think the entire damage helper is rather
-> > overengineered. All we really want is a trivial
-> >
-> > for_each_damage_rect
-> > 	drm_rect_union()
-> >
-> > to get the full uapi damage, and then we can do with it as
-> > we wish. I have a local branch where I'm rewriting our PSR
-> > selective fetch stuff and there I used just such a simple
-> > approach.
-> >
-> > So, I suspect this wouldn't actually break anything, but
-> > it's not really doing anything useful either. And as
-> > mentioned I think the "mutate the uapi state in the helper"
-> > approach is very wrong.
-> 
-> That's not working now and it never will. The damage is nothing more 
-> than a hint from userspace. We already have plenty of exceptions, as you 
-> know. And the worst part is that state is currently inconsistent across 
-> different steps of the modeset.  Specifically when we commit a state, we 
-> should already know what to do. Instead the damage-handling code keeps 
-> on evaluating the old plane state to detect damage. The current 
-> situation is quite a mess.
-> 
-> If you really want something special for i915, maybe fork the damage 
-> logic. All the other drivers would be better off with a refactored approach.
+On Wednesday, December 2, 2026 at 4:37=E2=80=AFPM, sashiko-bot@kernel.org w=
+rote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] phy: cadence-torrent: missing return statement in
+>   tp_configure_links()
+> - [High] phy: cadence-torrent: A3 power-state timeout in
+>   tp_dp_set_rate()
+> - [Medium] phy: cadence-torrent: tp_phy_off() leaves PHY in reset when
+>   already_configured
+> --
+>=20
+> commit d9682d304dc8f77ceb7780c5aacc3465f1589265
+> Author: Benjamin Robin <benjamin.robin@bootlin.com>
+>=20
+> phy: cadence-torrent: unify link configuration in the probe
+>=20
+> This commit moves PHY register configuration for both single-link and
+> multi-link setups into probe and resume, and moves reset and DisplayPort
+> link startup handling into the PHY power_on and power_off callbacks.
+>=20
+> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
+dence/phy-cadence-torrent.c
+> > index 9a2621fb3ac74..3b4d52ee7a531 100644
+> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+> [ ... ]
+> > @@ -1065,6 +1089,13 @@ static int tp_dptx_set_power_state(const struct =
+tp_data *tp_data, u32 mlane, u32
+> >  		mask |=3D PMA_XCVR_POWER_STATE_REQ_LN_MASK << PHY_POWER_STATE_LN(mla=
+ne + i);
+> >  	}
+> > =20
+> > +	/* Do not got to power state A3 if already off */
+> > +	if (powerstate =3D=3D POWERSTATE_A3) {
+> > +		read_val =3D tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_POWER_STATE_ACK);
+> > +		if ((read_val & mask) =3D=3D 0)
+> > +			return 0;
+> > +	}
+> > +
+> >  	/* Set power state A<n>. */
+> >  	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_POWER_STATE_REQ, value);
+> [ ... ]
+> > @@ -1353,55 +1368,29 @@ static int tp_dp_set_lanes(struct tp_data *tp_d=
+ata, struct tp_link *link, u32 nu
+> >  	/* update the number of used lanes */
+> >  	link->num_lanes =3D num_lanes;
+> [ ... ]
+> >  }
+> > =20
+> >  /* Configure link rate as required. */
+> >  static int tp_dp_set_rate(struct tp_data *tp_data, struct tp_link *lin=
+k,
+> > -			  struct phy_configure_opts_dp *dp)
+> > +			  const struct phy_configure_opts_dp *dp)
+> >  {
+> >  	int ret;
+> > =20
+> > -	ret =3D tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes=
+, POWERSTATE_A3);
+> > +	ret =3D tp_dptx_set_power_state(tp_data, link->mlane, link->max_lanes=
+, POWERSTATE_A3);
+> >  	if (ret)
+> >  		return ret;
+>=20
+> [Severity: High]
+> Will tp_dptx_set_power_state() time out waiting for POWERSTATE_A3 when a
+> running DisplayPort link uses fewer than link->max_lanes lanes?
+>=20
+> tp_dp_set_lanes() holds unused lanes (link->num_lanes .. link->max_lanes =
+=2D 1)
+> in reset with PHY_PMA_XCVR_PLLCLK_EN cleared, and tp_dp_run() only brings
+> up link->num_lanes lanes to POWERSTATE_A0.  When tp_dp_set_rate() passes
+> link->max_lanes on an active link, the active lanes have non-zero bits in
+> PHY_PMA_XCVR_POWER_STATE_ACK, so the early return in
+> tp_dptx_set_power_state() is not taken.  readl_poll_timeout() then waits
+> for all link->max_lanes lanes to acknowledge POWERSTATE_A3 (0x08), which
+> unused lanes held in reset never do, failing link rate changes for 1-lane
+> or 2-lane configs on a 4-lane PHY with -ETIMEDOUT.
 
-I think what you want is just the usual derived vs. uapi state
-approach where you move the unionized damage drm_rect into 
-drm_plane_state. Have the helper fill that and have the drivers
-just use it. Then you can adjust that via some helpers during
-atomic_check() if you need to, without having to mess with the
-uapi state.
+This is the same issue that was reported in patch 21/22.
+This might be an issue. In v3 for the lanes in reset, do not try to go to
+POWERSTATE_A3 (ask 0), so it should fix the issue.
+=20
+> Also, when tp_phy_configure() is called on a running link with both
+> set_lanes and set_rate set, tp_dp_set_lanes() runs first and clears
+> PHY_PMA_XCVR_PLLCLK_EN on all lanes and puts newly disabled lanes into
+> reset before tp_dp_set_rate() requests POWERSTATE_A3.
 
--- 
-Ville Syrjälä
-Intel
+Yes indeed, same issue as above.
+
+>=20
+> [ ... ]
+>=20
+> > @@ -1479,46 +1476,65 @@ static int tp_phy_on(struct phy *phy)
+> >  	u16 val;
+> >  	int ret;
+> > =20
+> > +	guard(mutex)(&tp_data->lock);
+> > +
+> >  	if (tp_data->already_configured) {
+> >  		/* Give 5ms to 10ms delay for the PIPE clock to be stable */
+> >  		usleep_range(5000, 10000);
+> > +		tp_data->nb_phy_on++;
+> >  		return 0;
+> >  	}
+> [ ... ]
+> >  static int tp_phy_off(struct phy *phy)
+> > @@ -1527,112 +1543,79 @@ static int tp_phy_off(struct phy *phy)
+> >  	struct tp_data *tp_data =3D dev_get_drvdata(phy->dev.parent);
+> >  	int ret;
+> > =20
+> > -	if (tp_data->nb_links !=3D 1)
+> > -		return 0;
+> > +	guard(mutex)(&tp_data->lock);
+> > =20
+> > -	ret =3D reset_control_assert(tp_data->phy_rst);
+> > +	ret =3D reset_control_assert(link->lnk_rst);
+> >  	if (ret)
+> >  		return ret;
+> > =20
+> > -	return reset_control_assert(link->lnk_rst);
+> > +	if (tp_data->nb_phy_on =3D=3D 1) {
+> > +		ret =3D reset_control_assert(tp_data->phy_rst);
+> > +		if (ret)
+> > +			return ret;
+> > +	}
+> > +
+> > +	tp_data->nb_phy_on--;
+> > +	return 0;
+> >  }
+>=20
+> [Severity: Medium]
+> If tp_data->already_configured is true, does a runtime phy_power_off()
+> followed by phy_power_on() leave the PHY held in reset?
+>=20
+> tp_phy_off() unconditionally asserts link->lnk_rst and tp_data->phy_rst,
+> but tp_phy_on() returns early when tp_data->already_configured is set
+> without deasserting either reset (and probe skipped tp_ref_clks_init() and
+> tp_configure_links()).
+
+This might be an issue. In v3 that part will be updated.
+
+>=20
+> [ ... ]
+>=20
+> > +static int tp_configure_links(struct tp_data *tp_data)
+> > +{
+> > +	int ret;
+> > +
+> > +	if (tp_data->nb_links > 1)
+> > +		ret =3D cdns_torrent_phy_configure_multilink(tp_data);
+> > +	else
+> > +		ret =3D tp_configure_single_link(tp_data, &tp_data->links[0]);
+> > +
+> >  	if (ret)
+> >  		return ret;
+> > =20
+> > -	return 0;
+> > +	/*
+> > +	 * PHY PMA registers configuration functions
+> > +	 * Initialize PHY with max supported link rate, without SSC.
+> > +	 */
+> > +	for (u8 i =3D 0; i < tp_data->nb_links; ++i) {
+> > +		struct tp_link *link =3D &tp_data->links[i];
+> > +
+> > +		if (link->phy_type =3D=3D TYPE_DP)
+> > +			tp_dp_update_pll_freq(tp_data, link, link->max_bit_rate, false);
+> > +	}
+> >  }
+>=20
+> [Severity: High]
+> Does tp_configure_links() fall off the end without returning 0 on the
+> success path?
+>=20
+> This breaks bisection by failing the build with -Werror=3Dreturn-type unt=
+il
+> commit "phy: cadence-torrent: rewrite Torrent PHY driver" later in the
+> series adds the return statement.
+
+This is indeed quite an issue... Sorry about that.
+
+
+=2D-=20
+Benjamin Robin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
+
+
