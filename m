@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301908;
-	b=kLVu7SSe/kv5DcsgloetEIBQl597fJ1dnyRvgh7Pi4KBaXXTSbvuq8lSirjD1j+iwdb5
-	 fY1l7qrukgQNZjw+vqVzXu9Gy2rzUFHKJf+WEWRQXMBe6FOlHPbG/fteWXfGWQQkRj1BL
-	 b+gDkxUFuJf/hO4C621MAz4+wE9Z/oD42uJqW2er2dcZ64UT8r9o/0FiJsjs/P53vm+wh
-	 gwu1Q2HbVVk0W7BzTrjn7wdeDapIMk5+De5JBQzfe98GL5Gt1sjCg9J9M576Ef9LqzvEA
-	 WTeZUjyVW2VnUTeeyCemWV/g8gdYJZQnKdB8NKyxzrL7MTno6cHBI3fhe7gls57Rvlw==
+	t=1796301949;
+	b=M24vCvMhqptnk8x3QeSghct/eQaxp9hnOzI7eDo73rpGxTcnzQ2RPlzT8dF2uIsOGMw3
+	 6VTPqRbEcsf9w5ydKWNWMotNK076qh4jQTdBJuo1yZGRLwmESFevRm2L5oQcnys1RJVx/
+	 vNYJX6faN9a6wzQDao1dGylLLj1FA7iRMCguqOtBfiJyVNPMf6nYc2Z3VyLlu9/NAbqQL
+	 8UwDxjAGuSNf2iO8MAAiYHEOt1FdSWyvZnbRtoZ9Z1RO+3NON+Hh88wvEYPtlXVWnm7Hh
+	 ppbn3x9TRvH2B0l7s35Q2QGVLHD6NRZ7J6z7DCdohZWzEiWO0iWLNTBDH0/R2tL/Q0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301949;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=GyOcGI5LcUHgA/mKqqaVH/W0KbQWqUWkgzp6EV7+BX0=;
-	b=D2DafsBPpUulXVn5N9YaAqG5PGiC2/RxOTQz95c4IUJxDM6nvXu+Ppz0BI/8ISpAeH1r
-	 y0xVGB5frOCrSzPwjfyRWvtn2OJ49SPqE9l9545Ep/4EAp6wGkKtsLIjsLiLd1gYffvrt
-	 vcfRnatospo082i15GzHx8LvQwPrppIhwcZ9Yn9YU5JSpxCGA8KOxnId6a07X66K953BH
-	 Ogs3w32rWal+yTrA22XpWwvgXcAfIMHkxzHkz0hNXAsA0TqBTlpNJ4J9HQzFsTKPsDx1b
-	 y/BT/JvNb3M429elbXepIhkioHkwoI5wahZfpnVS5oR1iaVtPHChSz3gZXSfiv4HC3g==
+	bh=xyrp/ZaKTohv44b8McKlOFApSRqYWw8R37OZBQcvFSE=;
+	b=FUWJmbWDXqTpuvJpxmTpNOPQHyHHfbnbq4iBvCtBfRL4BUeZiBlBLfTiYzldhvWKBiH6
+	 bdv4ad3rZtBXHROfMHwOsgM5pgajSMlZWBESMapMtIW3rHQRdks/2/u/rtYQs9cak7Soz
+	 BXgJCXVyhVaEdlp15CDEg3Bzo6rWEEFuF1LU1XgoY4CgCu53gHRUT+TsYNXrNR8g9ie+l
+	 BedSRCO7qW3Nk9P3z5N55rITYPNNLGOt6mi6ThZjd5HbirZMSV41LPfOLlSQnFpc97ecg
+	 50FJsaT2ebhvzq907eM7jZrQObJo079bRKf38HSgWNJy5RX4hmMy1ca2h3y00BULO8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXvvJL4p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OacaWWgs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACC6606A330
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 12:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8599606A330
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 12:45:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXvvJL4p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 735171F000C1;
-	Thu,  3 Dec 2026 12:44:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OacaWWgs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F7291F000C1;
+	Thu,  3 Dec 2026 12:45:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796301908;
-	bh=GyOcGI5LcUHgA/mKqqaVH/W0KbQWqUWkgzp6EV7+BX0=;
+	s=k20260515; t=1796301949;
+	bh=xyrp/ZaKTohv44b8McKlOFApSRqYWw8R37OZBQcvFSE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=UXvvJL4pRb6uIHHI//bAafJM+JHXMoA6DNenA1XGgR74cmfYF8Sedi1MgD9JdOJO1
-	 faDAdCswvVpWT/DC4MjduhTAW6ca+qR0m/HwG/KtAoHxR50eihYmOy3k2iDX1UO0F9
-	 FhaLQk/ms0NdfcgFmyV6d3GApONabqV1nzF85wcFDpThP+2vw0oqFKgzETk1JVmn5R
-	 /skKK1Hh6IV1fy5FQjx08/WUuCZxZkUrviz5i8DnkiS9WjnBWUgZidixTQspocPAhB
-	 dDq98Lam0ExK0nPTlTMrSoRv1/pYR7QWnrzgFVL5w5u8bmNHzRAeeAJ3yw/GUW6r/w
-	 QGOeO4RWgCXgw==
-Message-ID: <c566838f-418c-4322-b033-19ae21ddaad4@kernel.org>
-Date: Thu, 3 Dec 2026 13:44:48 +0100
+	b=OacaWWgs/F+BplONvTkaw5cW2uUfs7gRpPX8SsRXqZhlyX67ypLbT5oyae4/FQrZM
+	 u/2GntG+RN9rADqp/sRO8pEyQ9oCIM0jNDHh+U3NO7Sae3Fr04I789iaBcv+e0omxm
+	 nszylWAshjLQ2qgwL9GVWCRxK1ZDI09n3tagHNlRAAQrcXzKLxTqHNRP01o76o37Va
+	 ZedI9MYeTdvcsLmcEioyNwJ1I6G5EVknrEaPyxXmPQVBpge8ZmGhX2Y2SCqB2HC8P5
+	 8N/mKUr3AXBR4L7+HEgH6SISf/k8oVZMU0QiuNcjs2gcFClmtzz/32qjjX+QG5K4AW
+	 wy0hd/LX9h1fA==
+Message-ID: <3a29ad44-4397-4d0b-be7e-75da53f2e7d7@kernel.org>
+Date: Thu, 3 Dec 2026 13:45:31 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -52,8 +52,8 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 29/35] mm/hugetlb: don't share page tables of a VMA
- during mprotect()
+Subject: Re: [PATCH v2 27/35] mm/hugetlb: only check PMD table sharing for
+ PMD-sized folios
 To: sashiko-reviews@lists.linux.dev, Muchun Song <muchun.song@linux.dev>,
  Oscar Salvador <osalvador@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
@@ -91,8 +91,8 @@ Cc: linux-mm@kvack.org, Gerd Hoffmann <kraxel@redhat.com>,
  Johannes Weiner <hannes@cmpxchg.org>, Chris Mason <mason@kernel.org>,
  Jiaqi Yan <jiaqiyan@google.com>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-29-9bbeabb555d2@kernel.org>
- <sashiko-outbox-247752@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-27-9bbeabb555d2@kernel.org>
+ <sashiko-outbox-247750@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -139,17 +139,49 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-247752@kernel.org>
+In-Reply-To: <sashiko-outbox-247750@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/3/26 13:29, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] mm/hugetlb: unconditional mmap_read_trylock() per VMA in
->   huge_pmd_share()
+> - [Low] mm: update folio_maybe_mapped_shared() kernel-doc for
+>   hugetlb_pmd_shared()
+> --
+> 
+> commit bede3b675b31c20070ddfc902b25a666f7cf92fc
+> Author: David Hildenbrand (Arm) <david@kernel.org>
+> 
+> mm/hugetlb: only check PMD table sharing for PMD-sized folios
+> 
+> This commit adds hugetlb_folio_maybe_mapped_shared() to restrict the
+> hugetlb_pmd_shared() check to PMD-sized folios, and switches the smaps,
+> pagemap, and mempolicy callers to use it.
+> 
+>> diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
+>> index 0d5414392d870..49dad5ae57512 100644
+>> --- a/include/linux/hugetlb.h
+>> +++ b/include/linux/hugetlb.h
+>> @@ -1386,6 +1386,22 @@ static inline bool hugetlb_pmd_shared(pte_t *pte)
+>>  }
+>>  #endif
+>>  
+>> +#ifdef CONFIG_HUGETLB_PAGE
+>> +static inline bool hugetlb_folio_maybe_mapped_shared(struct folio *folio,
+>> +		pte_t *ptep)
+>> +{
+>> +	if (folio_maybe_mapped_shared(folio))
+>> +		return true;
+>> +	return folio_size(folio) == PMD_SIZE && hugetlb_pmd_shared(ptep);
+>> +}
+> 
+> [Severity: Low]
+> Should the kernel-doc for folio_maybe_mapped_shared() in
+> include/linux/mm.h be updated to point callers to
+> hugetlb_folio_maybe_mapped_shared()?
 
-Shocking news; almost as if this is what this fix intends to do. lol.
+Not required. If I have to resend I might consider it.
 
 -- 
 Cheers,
