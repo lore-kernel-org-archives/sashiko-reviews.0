@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.94
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308582;
-	b=PYVn/BarE1GHgYd5FhpfBv2/d02sEmOjiiGtTBLPkoBe8Prim3g45ZEUOMM81sjukPD1
-	 gGbcukPpxfaO4Xkr5pX9fchWUE+wuoB1t/9iBF3uSoGn/b5obpLnoIzufOuVOI8osiR0c
-	 YNQJa7raphB4n96WifQ0eQxnCULxVioj1xDbbmpHTy3LUvi5c+Nto0o/VCBfm/oBnxmsm
-	 GVf429bOFshVq3+WyXDAWpL/l9nceH3wjvIgNAVhZu9lBMqX6cd/khKQZQuJ22+eREXL8
-	 bkaNWfjIPGScuJ5YcjTR4rBpJXZN2OeOrDphdmfA1GJ1ZJTlQ6BhpKVDOjX8m4tB4sQ==
+	t=1796308888;
+	b=f4DkkSJQgaZ1ffgU3XSZ+5/zGLUR5XFIXJzCDT74Wcpx1mTB/toHsRx3lr5rz2rOSoiA
+	 WFwNkXvk8FzrY0yCYb6d/WAQWh0zDxx+3s33tMEo2PiuiJSvyLa+8bv+jSE6XXR9+rFs8
+	 EjVENIAItPk86v/GduaCuJHbU5Na7UOew7IQxOXMDUDC9T/cSm+o5nlc4W2q8nwjjaj77
+	 F4Y4Hy1mHQ0cIHoBRg7PwW5nQrUB1hf+D4/NNn64Vfbadag/cLPk40gOsrcWEsGW6klOp
+	 CjJCroyDUlbMuIHa1SQlFpb+LtSbNhHk11+UDQkmAivB6QjH53EkpoeZSPE+z199zyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308582;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qsrMbBC+1te8ScuH3n7GiyC+61zvmhcQSmlrzmkWkME=;
-	b=4YYNvxt5BsxDOODx/IyEwDLwK+oT6fbfPM3v6/oDmeWFGRsId7zATdtWs4B8NkuL2+Ub
-	 7nhOnBkvXF9VVdePDt58BsEYcQsCEJYaPAbFhopHHVsnfZXyp3KpH2lqTBQriR5rP5pRy
-	 WMyIh16mXxQWN1jO96DCxjIZnN+vCwJ+9sjW64uS46Ztn70J0Zl0TlLV4e0tq1Aeh7UGj
-	 znjxOIUwXQIhSQzUaOGxEH4+bJ2uCEDCdQPGE3l6RPvgql4PAr5B9BsP437axD69aQEM+
-	 8kCbAY9eH/JlYw/m3nViyaZ2k41c8FoaugA0zyqgFzqMdUZU8/5bW3jY/ubWXbriDGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308888;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=itfRMHoUOw/jz/FDyLalRdS/T8SqUfo1tEmeuO8+mMs=;
+	b=JZGjTOCPBL/MdGwYwkZL5mMHsBIQz/TA4g48tCWpSOLAEsuQNhmHl+81YKPArEmZ9amZ
+	 E3/HGkg4YcFamHqKqaaZX+yl56tPfZ5e35eaEsA1fEpA9susugHliahxB0+UFlWEK/ira
+	 4vzX3zb+hIVSlK2BYx6h5Tz/7jXOwSiDmr9gNGVXiKzDnsRxRn0oMZ7/Au7zK5mCn+M86
+	 3wycz9gPgRo9XY+DraIa6+deZqYSTTkFIKtCA9qdAnkdpF1QI5BPnNKuOocmFAlHDoJLt
+	 UErPZJSmQSw9W6q/t4BjIR8jTTvGL+XLFE4DmOPRJUrWCsGh2QSR7BluCqGkag7ZfEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VyA86UEm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DYyjqu1x;
+	arc=none smtp.remote-ip=95.215.58.94
+Received: from mta1.migadu.com (out-94.mta1.migadu.com [95.215.58.94])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1EB1606A322;
-	Thu,  3 Dec 2026 14:36:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F37606A32C
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 14:41:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04F37606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VyA86UEm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 806A61F000C1;
-	Thu,  3 Dec 2026 14:36:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796308582;
-	bh=qsrMbBC+1te8ScuH3n7GiyC+61zvmhcQSmlrzmkWkME=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VyA86UEm1czyK/HCDkarkMBaJs0JMroFRQjXMXtebDRUKSGnQPnUECtOiQJ8lFWr9
-	 6M+a2/q3qB7SGSR6tceZJbgs9gfRL5w0USKC6tdhNXIpioQSBmPxGZ6AAegn91EBov
-	 tDQStIwtyiIuof3EFX7Ppa5EGKYKhx17O3H7XneZNDNfQnqJQXUSAl4phyynbCBz4K
-	 yao9/duzKHW4znnlqSQC36ryQAYXPOtXUqFnToQ3CnanbYYrbzoGXW8DUptqBAskEk
-	 JKZhtRzmKWgx+2maN4+xhe3DePuaR5yQb+XJFbZnAjCFB5LZvIsufcGPVMy+REKlhY
-	 ZTRnjzQp35Fcw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev, "Antoine Tenart" <atenart@kernel.org>, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] tracing/probes: fix race between probe execution and event file removal
-Date: Thu, 03 Dec 2026 23:36:19 +0900
-Message-ID: <undine-1796308579583228907-e62aa3015b202709@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261203081157.4150cbf3@gandalf.local.home>
-References: <20261202162333.168965-1-atenart@kernel.org> <sashiko-outbox-246248@kernel.org> <20261202134534.45108fef@gandalf.local.home> <undine-1796263434843269538-24408f00819fcaf0@undined.local> <20261203081157.4150cbf3@gandalf.local.home>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DYyjqu1x
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=bT0e4GPlI85/AvtV4PexXVuQvAj/k6XrbnhUZOceLZU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796308886; v=1; x=1796913686;
+ b=DYyjqu1x/iFJn/GkKduTv4G4v2DhrC8nlrX5yfE6DF/iSA580pGFxq8ygM5tEqwwW6KDjR83
+ s1xuaRqU+bF4qykZ9SH8VjxVrew2SEDwVPrDB0+IdUpN3MqUE+xoPzq3DMmJmFqP0wuVEjmpian
+ raDibzIr8yeu1ECR+nJMsAJ8=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 4e54e8b2dd3f838e;
+	Thu, 03 Dec 2026 14:41:26 +0000
+X-Mizu-Trace-ID: 4e54e8b2dd3f838e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <e56bdf12-c37f-4876-b902-7810278393c1@linux.dev>
+Date: Thu, 3 Dec 2026 15:32:35 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,27 +58,74 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] soundwire: bus: use pm_runtime_get_if_active() in
+ sdw_handle_slave_alerts()
+To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>,
+ sashiko-reviews@lists.linux.dev, Bard Liao
+ <yung-chuan.liao@linux.intel.com>, "Liao, Bard" <bard.liao@intel.com>,
+ Vinod Koul <vkoul@kernel.org>, srini@kernel.org
+Cc: linux-sound@vger.kernel.org,
+ "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
+ Mario Limonciello <Mario.Limonciello@amd.com>
+References: <20261203114833.3096517-1-Vijendar.Mukunda@amd.com>
+ <sashiko-outbox-247702@kernel.org>
+ <3cdb895d-bb14-4925-92b8-0f267eb124cf@linux.dev>
+ <47b75028-5574-4a26-aee2-080a653760fc@amd.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <47b75028-5574-4a26-aee2-080a653760fc@amd.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Thu, 3 Dec 2026 08:11:57 -0500, Steven Rostedt <rostedt@goodmis.org> wrote:
-> On Thu, 03 Dec 2026 11:03:54 +0900
-> "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+
+>>> Can returning 0 here drop peripheral alerts during runtime resume and
+>>> clock-stop suspend?
+>>>
+>>> pm_runtime_get_if_active(mgr_dev) returns 0 whenever mgr_dev is not
+>>> RPM_ACTIVE, which includes RPM_RESUMING.  In rpm_resume(), mgr_dev stays
+>>> in RPM_RESUMING until the manager's runtime_resume callback returns, and
+>>> calling pm_request_resume(mgr_dev) in that state is a no-op returning
+>>> -EINPROGRESS.
+>>>
+>>> All three in-tree managers (AMD, Intel/Cadence, and Qualcomm) restart
+>>> the
+>>> SoundWire clock and have interrupts enabled while mgr_dev is still in
+>>> RPM_RESUMING.  On AMD, amd_resume_runtime() exits clock stop via
+>>> amd_sdw_clock_stop_exit() while RPM_RESUMING; if a waking peripheral
+>>> reports ALERT, amd_sdw_irq_thread() schedules amd_sdw_work and clears
+>>> ACP_SW_STATE_CHANGE_STATUS_0TO7 and ACP_SW_STATE_CHANGE_STATUS_8TO11.
+>>>
+>>> Returning 0 without clearing SDW_SCP_INT1 drops the alert, and because
+>>> AMD performs no post-resume status re-poll, the peripheral remains
+>>> latched
+>>> in SDW_SLAVE_ALERT with future state-change alerts suppressed.  The same
+>>> loss occurs on clock-stop-mode-0 managers when mgr_dev is RPM_SUSPENDING
+>>> or RPM_SUSPENDED, as pm_request_resume() triggers a deferred resume
+>>> without a wake pulse or post-resume alert re-dispatch.
+>> I didn't realize that this seemingly harmless return 0 could get in the
+>> way of interrupt handling... Ugh.
+>>
+>> It's possible the same problem reported above occurs on Intel hardware.
+>> I vaguely remember that the Cadence IP will only throw an interrupt when
+>> the peripheral status changes from ATTACHED to ALERT. If we return
+>> without dealing with the interrupt registers, it's possible that the
+>> alert is not handled a second time.
+>>
+>> Bard, do you happen to remember the details of the interrupt handling? I
+>> no longer have access to the documentation.
+>> Adding Vinod as well since the bot seems to drop people in To: and CC:
+> ++
 > 
-> > Yes, we need to solve this. Hmm, to solve this issue we can take 
-> > guard(srcu_fast_notrace)(&tracepoint_srcu) in all probe event handlers?
+> The concern is valid. The circular dependency only arises when the
+> manager is in RPM_SUSPENDING: runtime_suspend blocks in cancel_work_sync()
+> waiting for the alert work, while the alert work blocks in
+> pm_runtime_resume_and_get() waiting for the manager's suspend to complete.
 > 
-> I'm actually looking at removing tracepoint_srcu and using
-> guard(rcu_tasks_trace)() everywhere. It looks like that is basically the
-> equivalent to tracepoint_srcu.
+> For RPM_RESUMING no cancel_work_sync() is in flight, so there is no
+> deadlock risk. The early return for RPM_RESUMING is therefore unnecessary.
+> 
+> @Pierre-Louis :Would restricting the early return to RPM_SUSPENDING only be
+> the right fix in your opinion?
 
-Hmm, but it seems `guard(rcu_tasks_trace)()` can kick a lockdep and may be
-fragile to NMI. Isn't it better to use (unify to) 
-`guard(srcu_fast_notrace)(&tracepoint_srcu)` or introduce an new
-`guard(rcu_tasks_trace_notrace)()` which based on local variable (T)
-and avoid calling lockdep?
-
-Thank you,
-
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+possibly, but I can't think of a race-proof way to do this?
