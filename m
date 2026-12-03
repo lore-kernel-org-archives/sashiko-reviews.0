@@ -1,98 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289458;
-	b=OmIyC64Wgg83jzLcSQiusw29o3KAAB9OKcckf50CeM6A4C7WeseICii2zK6HLzouwJKS
-	 nyQ5RX/etlQlkLGT2j8MM9jGRe9DXGaDrFm8ecBMLfGsjuZgbfaWUK0M9PbjMxA2/gUTc
-	 svsCnfuDeCP+VqZwkrmRtPSIEwoXNtzsBmSIN5Uw1SnSbAbucTtSXxqRqmLWSyFjySnUc
-	 oV0pl3eIFtKaZzKlAPesN6Cly7NF4/JeRGPqxkwCkSQl+b+VDZE05T+Nk/tmP4Tm+CA3S
-	 DeYgpktn0+kAw8YGiQhid1MG6U+9IFbOOJzy9ELYmPfVonZYzFWWue/IKAVQ21CPW7w==
+	t=1796290566;
+	b=rzekcimK+FRhktyJpTv8o0rGqcMshhBG9VfKXVic9hUT4nvmDaqooXEecuhU4kztp1gr
+	 hDRxBGux23wVlqhKiH99UN5rnK5ghtp5N6I61BcZXTQFk63pzvD7MUqFLUhyeEr9hzyNS
+	 +/eggS0OvzlF9oeX3COnJoQ6EhCtQr3shDMbvSpLL9BSKnEmlhnKEbzWPgznei14UCwx5
+	 Hc6u90zUsla2iQQxuMPHbY0EQuF5BomvF/bAyS/8mi+Jq4qa3cRHdzobDRMT3CXjD05FL
+	 bjEfGJyayujgmg1X2BRdPW577MrYcY6niUCHU2iCho6TwWuAsYVNHyU0TWadJ4TsphQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289458;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=w7A6fR7/nNIbq+UyjK+SX1/c7MhzJqQABQ4UkZtt4c4=;
-	b=a5X8Lh/iJYC4Tn+MgAZcS4ufTpDB62ifPrWT953AZnViodk9+76FpfxevIY4wNjjB5mu
-	 UKSjiWns4nXsMtkXMP5RXUZs0rIoKJzqbe7Mq6T3cnjGRYdMmNsIViBYpm3UqDcSYEd8S
-	 c5YOSrIt1R/y0FjTb5U9UVHKZ5QOisU7TihZG8W7YmgVke4iT+FCQPo58gCIl52sTBXwN
-	 KMWArQpi3N4U7F6UgdEzYMwcFcyQCMa7/Dac7xqX027o7RpGNg8iK9XICQd+gfgKpLKM8
-	 SwlclZqZQSuWhJsUfEZ7aQosPCmC/DIuBjpdIkqQnLH4unufJVTb37jUHq2Ej9ckolQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290566;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=L66Fe0WHiHa7QR5gMz3B1ZQMDN4OTGgU+stWV53c1D4=;
+	b=ax+MQ/ITt/2AsDATQDKDHeGooQId2DVH1XnnmbhRNsx8YglT7BNtPpbm5avHf9NJEHgG
+	 81L/aKkaSHWOU1sBBZyahctAP6oOnKFSAuxWs/ZJE9XR/KFb+LRuRVla8AaR31GI8BWwX
+	 k47zr0AedwRISQ5F9w0PXwnl1nZGDeuFSLK42v00OOYkImE9SA76r+iHSv65plXPcV57G
+	 tIDvGzDDzc4ynXDZnaNnyFpVcgyYdDUr6sY3BditKUzBqwCuPuE1DgHoUkflp1MvnXZAw
+	 29W2tEEIo0Cov6697J0cE3KIhhbDO2Kr6u4yTfIlszWmbfL3lrv/3c+MXm8NPhHxELw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="mggPK/J5";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Rv4cUHQG;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39390606A697
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 09:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39390606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B75C8606A322;
+	Thu,  3 Dec 2026 09:36:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B75C8606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mggPK/J5
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Rv4cUHQG
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1F7BF1516;
-	Thu,  3 Dec 2026 01:17:32 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 98D873F7D8;
-	Thu,  3 Dec 2026 01:17:25 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C5B5B1516;
+	Thu,  3 Dec 2026 01:36:01 -0800 (PST)
+Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 60AD83F7D8;
+	Thu,  3 Dec 2026 01:36:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796289454; bh=wn0QPp5e2FDfU+52FzAnqCdr1Evhp2Wrdv71ictr4KM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=mggPK/J5V5JoMJrm+18aO25CDS880B0aFPLOrSwMUH3JTBK94PV4VgWftspaXEfjF
-	 5e3ZJ4Smjqw088meeo5E9yCIRmqWV2V3rx/yjPlRuVIcM2PFcPE4gf+QeqZCJtO7Ox
-	 DEkm8JdX/bVtyLNKMxxu3IwHX9L3MvwH3gdP8GhQ=
-Date: Thu, 3 Dec 2026 09:17:22 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Dave Hansen <dave.hansen@intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>,
-	sashiko-reviews@lists.linux.dev,
-	Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org,
-	kvm@vger.kernel.org, Sohil Mehta <sohil.mehta@intel.com>
-Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct
- map 1G page support
-Message-ID: <axEzokrHgG-UP5Qi@e129823.arm.com>
-References: <sashiko-outbox-243896@kernel.org>
- <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
- <aw9DMRzXjaJmTGQQ@e129823.arm.com>
- <36d2dc8f-0bba-40e3-9d69-d0d3feb9e77e@intel.com>
- <axB5fhoV2W9lZmZy@e129823.arm.com>
- <23c24c39-0fc9-4d56-a762-29fe3421552f@intel.com>
- <axCX__5GSm1nGo5t@e129823.arm.com>
- <737e6641-12fa-41b8-a87a-e64032483ced@intel.com>
- <9854d654-b076-4627-81f0-1c594f140a4c@kernel.org>
- <e571530b-afe0-4706-b94c-ca9e64c70c74@kernel.org>
+	t=1796290564; bh=TJxqXTl7QvEDJ+zr+OtqVx1Pnnrr4zCfgOUElnPC6Kc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Rv4cUHQGFK7wIDqVVWuxUVg+4qrRJXqpDyAhf/uMF0acmUeYiTvLbmhWfSYuS7asU
+	 e5JTYT4HNsx+JQR2sVp90bet4/YPq8dPeApS9QRUrfSCnVLzeynGxHReayB+MuS12I
+	 DhDaPtzOALLFMxz6dVmDvciaBcpkbRIREZ8SoqsE=
+Message-ID: <eccd164c-ebd8-4667-b56c-ab3f40485557@arm.com>
+Date: Thu, 3 Dec 2026 09:35:57 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -102,96 +53,135 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e571530b-afe0-4706-b94c-ca9e64c70c74@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory
+To: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261130142534.219108-1-steven.price@arm.com>
+ <20261130142534.219108-11-steven.price@arm.com>
+ <sashiko-outbox-241452@kernel.org>
+Content-Language: en-GB
+From: Steven Price <steven.price@arm.com>
+In-Reply-To: <sashiko-outbox-241452@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 11:28:19PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/2/26 23:27, David Hildenbrand (Arm) wrote:
-> > On 12/2/26 23:19, Dave Hansen wrote:
-> >> On 12/2/26 14:13, Yeoreum Yun wrote:
-> >>> Well, The problem is as we use direct_gbpages_enabled(), the
-> >>> nogbpages options can affect this situation where sashiko complains.
-> >>
-> >> Sashiko is a tool. It spews irrelevant noise. Just like checkpatch.pl.
-> >>
-> >> We humans need to be on the lookout for that noise, and filter it out.
-> >>
-> >> Given that, I'll ask my question again: Does anyone *need* a fix for
-> >> this? Can't it just be ignored for the purposes of this set?
-> > 
-> > I thought the original patch we had in was to make the compiler happy. Levi, do
-> > I remember correctly?
+On 30/11/2026 14:58, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] KVM: arm64: block mapping over child RTT fails in
+>   realm_map_unprotected()
+> --
 > 
-> Ah, or are we only talking about Sashiko's finding and not the entire patch #12?
+> commit 23c673437d9940025385704ad240e79450d0dcaa
+> Author: Steven Price <steven.price@arm.com>
+> 
+> KVM: arm64: CCA: Support runtime faulting of memory
+> 
+> This commit adds runtime stage-2 fault handling for Realm VMs, mapping
+> private guest_memfd pages into the protected IPA range via the RMM and
+> shared guest_memfd or userspace-backed memslot pages into the unprotected
+> IPA range.
+> 
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index 4690df0a5d29a..ce1e7f9a8011c 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+>> @@ -478,6 +478,273 @@ void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
+>>  	}
+>>  }
+>>  
+>> +static unsigned long addr_range_desc(struct realm *realm,
+>> +				     unsigned long ipa, unsigned long phys,
+>> +				     unsigned long size, unsigned long state)
+>> +{
+>> +	unsigned long count = 1;
+>> +	unsigned long out;
+>> +	int rmi_size;
+>> +
+>> +	for (rmi_size = KVM_PGTABLE_LAST_LEVEL - realm->start_level;
+>> +	     rmi_size >= 0; rmi_size--) {
+>> +		unsigned long entry_size = rmi_addr_block_size_to_bytes(rmi_size);
+>> +
+>> +		if (size >= entry_size && IS_ALIGNED(ipa, entry_size) &&
+>> +		    IS_ALIGNED(phys, entry_size))
+>> +			break;
+>> +	}
+> 
+> [ ... ]
+> 
+>> +static int realm_map_unprotected(struct kvm *kvm,
+>> +				 unsigned long ipa,
+>> +				 kvm_pfn_t pfn,
+>> +				 unsigned long size,
+>> +				 enum kvm_pgtable_prot prot,
+>> +				 struct kvm_mmu_memory_cache *memcache,
+>> +				 phys_addr_t *mapped_top)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	while (ipa < ipa_top) {
+>> +		unsigned long range_desc = addr_range_desc(realm, ipa, phys,
+>> +							   ipa_top - ipa,
+>> +							   RMI_OP_MEM_UNDELEGATED);
+>> +		unsigned long call_top = ipa + RMI_ADDR_RANGE_COUNT(range_desc) *
+>> +			rmi_addr_block_size_to_bytes(RMI_ADDR_RANGE_BLOCK_SIZE(range_desc));
+>> +		unsigned long out_top;
+>> +
+>> +		ret = rmi_rtt_unprot_map(rd, ipa, call_top, flags, range_desc,
+>> +					 &out_top);
+>> +		if (ret < 0)
+>> +			return ret;
+>> +
+>> +		if (ret) {
+>> +			/* Create missing RTTs and retry */
+>> +			int level = RMI_RESULT_DATA_LEVEL(ret);
+>> +			int req_level = KVM_PGTABLE_LAST_LEVEL -
+>> +				RMI_ADDR_RANGE_BLOCK_SIZE(range_desc);
+>> +
+>> +			if (RMI_RESULT_STATUS(ret) == RMI_BLOCKED)
+>> +				return -EAGAIN;
+>> +			if (RMI_RESULT_STATUS(ret) != RMI_ERROR_RTT ||
+>> +			    ++retries > KVM_PGTABLE_LAST_LEVEL + 2 ||
+>> +			    level < realm->start_level)
+>> +				return -ENXIO;
+>> +
+>> +			/* Replace an existing mapping to update its permissions. */
+>> +			if (level >= req_level) {
+>> +				realm_unmap_shared_range(kvm, ipa, ipa_top, false,
+>> +							 memcache);
+>> +				continue;
+>> +			}
+> 
+> [Severity: High]
+> Can realm_map_unprotected() fail with -ENXIO when installing a block
+> mapping over an IPA range that already has a deeper child RTT table?
+> 
+> When realm_s2_fault_map() promotes mapping_size to PMD_SIZE for a THP
+> (for example, on a write fault or after khugepaged collapse in a 2MB
+> range where a 4KB page was previously faulted in), addr_range_desc()
+> selects a block mapping at req_level = 2.  Because a level 3 RTT table
+> already exists, rmi_rtt_unprot_map() fails with RMI_ERROR_RTT and returns
+> level >= req_level.
+> 
+> realm_unmap_shared_range() only calls rmi_rtt_unprot_unmap() to clear
+> leaf entries and does not destroy or fold the empty child RTT table.
+> Each retry therefore attempts the same level 2 block mapping over the
+> still-present table entry until retries exceeds KVM_PGTABLE_LAST_LEVEL + 2
+> and KVM_RUN fails with -ENXIO.
+> 
 
-We're talking about Sashiko's finding whether it's ignorable in
-this patchset. Also I think orignal patch for #12 [1]
-still has the same problem in case of boot_cpu doesn't have X86_FEATURE_GBPAGES.
+This has been raised internally to get some clarification on. The
+intention is that rmi_rtt_unprot_map() would not fail in this case (it
+would instead map the entries at level 3). There's an RMM patch to align
+with this behaviour here:
 
-while I'm investigating commit d367cef0a7f0 ("x86/mm/apt: Fix boot crash
-when 1GB pages are not supported by the CPU"),
-I can find his efi memory map[2] which triggers above problem:
+https://review.trustedfirmware.org/c/TF-RMM/tf-rmm/+/57412
 
-  ...
-  [    0.000000] efi:  ACPI 2.0=0x7924c014  ESRT=0x787b4218  SMBIOS=0x78859000
-  ...
-  [    0.000000] efi: mem30: [Boot Data          |   |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x000000007924d000-0x000000007a000000) (13MB)
-  [    0.000000] efi: mem31: [Conventional Memory|   |  |  |  |  |  |   |WB|WT|WC|UC] range=[0x0000000100000000-0x0000000180000000) (2048MB)
-  [    0.000000] efi: mem32: [Memory Mapped I/O  |RUN|  |  |  |  |  |   |  |  |  |UC] range=[0x00000000e00f8000-0x00000000e00f9000) (0MB)
-  [    0.000000] efi: mem33: [Memory Mapped I/O  |RUN|  |  |  |  |  |   |  |  |  |  ] range=[0x00000000fed01000-0x00000000fed02000) (0MB)
-  ...
-
-Since one area of *Conventional Memory* is 2GB, I think this problem could
-be triggered when efi is mixed even in the latest one with the same
-platform (Scotts' Intel Celeron N2820).
-
-So for the Dave's question whether we *need* this fix. I think yes we
-need it since commit d367cef0a7f0, seems only handle for first 1GB not
-later 1GB area.
-
-IOW, in the latest kernel using efi_is_mixed, this problem could happen
-and the fix commit d367cef0a7f0 is not enough but I think it should
-include with:
-
-diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
-index b1d5c5a0ffb41..0470fa4bc97c8 100644
---- a/arch/x86/mm/pat/set_memory.c
-+++ b/arch/x86/mm/pat/set_memory.c
-@@ -1692,7 +1692,7 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
-                        pgprot_t pgprot)
- {
-        pud_t *pud;
--       unsigned long end;
-+       unsigned long end, nend;
-        long cur_pages = 0;
-        pgprot_t pud_pgprot;
-
-@@ -1748,7 +1748,7 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
-        }
-
-        /* Map trailing leftover */
--       if (start < end) {
-+       for (; start < end; start = nend) {
-                long tmp;
-
-                pud = pud_offset(p4d, start);
-@@ -1756,7 +1756,8 @@ static int populate_pud(struct cpa_data *cpa, unsigned long start, p4d_t *p4d,
-                        if (alloc_pmd_page(pud))
-                                return -1;
-
--               tmp = populate_pmd(cpa, start, end, cpa->numpages - cur_pages,
-+               nend = pud_addr_end(start, end);
-+               tmp = populate_pmd(cpa, start, nend, (nend - start) >> PAGE_SHIFT,
-                                   pud, pgprot);
-                if (tmp < 0)
-                        return cur_pages;
-
-Link: [1] https://lore.kernel.org/all/20260722-dummy_ptxp3-v2-14-d9e4bad31e0a@arm.com/
-Link: [2] https://lore.kernel.org/all/1457888975.3884.9.camel@talk21.com/
+Thanks,
+Steve
 
 
-
--- 
-Sincerely,
-Yeoreum Yun
