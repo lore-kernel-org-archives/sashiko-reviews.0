@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305598;
-	b=Q7jgSf7ph1G45waJgS8SIqqSvWyY9aa/+BsNRofrzEu0xq78OFaYaFC//e39UUHyxIJ/
-	 UweL/is1CHE4GOfOYSTlVXeGwnIwOOcRiw+EQ0C7Wj1IkWiOuJ5Qzr2pVAC+riqCqKRj7
-	 LvwlxXgRQKX+VDr39DvCiQsNHID9IOKNJe16lnzuBu4jZx87IBucDkq2smboR+wuDu9aD
-	 BFm7EF0CIVVLHBp3WnMwoBM8uy7rmScREOsIV/CESk61hHABAk69VPajUJcRdzUlue//f
-	 ZFP3eFqgYEhmetrh6AMW6lFd28MIYJPNeAEBIyoAEcH9GruXoh5kuTlw7MKBxC+Vchg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305598;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=i4uBBMCzCnHJ749qR6adVXgcvOZyMTvIG+1PqCBY/XM=;
-	b=oOn1moKvDNTfxWwXUQ/MKgtAteLGk8CdZNdskehABsy6Q8y4kWgGT2zoZVhkhZgksYWZ
-	 ZfJ3AjUwp7M9z2mT2omG6Tz0HbxIZmwCcOFxxbRBJV6IBW905zQgNiW8Frs1QCSZCFwNi
-	 WcPZ3a5BpC6jqrwYMs4f4B0KIuKDW5N2NwjMl5mPMyaekKg3nqq+qZlUxL/ShMxIJLhI8
-	 OEmatL7MLpIueXvFfBk9oH24k0qVD4jFMWYxv9n+JPuuRo4C85V2obuEib2qma8oLsYnQ
-	 XKiMh7sNDSWpcAjeSUwid2r5jB9QqLl5A2y6l4G/KU2TVSwUILtH0KYJBPu//oc2uxg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=UBRW4RyM;
-	arc=none smtp.remote-ip=216.40.44.14
-Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.35
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796305927;
+	b=1J8K0eW5gc803ep/8CSoKiF0lNYWkPtIxUVMUw6U3/v0rVZh5aTukBs+UuflJW/DYaQ7
+	 iG7/rkV1e/NlHWHNJNnFzCtFNRQ4CkpocT789ruvWlg9qD1fjLxaCOpRO1YgY6PNo7kPz
+	 Ht97Qi96M6k9mApt5l2QyDRPmhTAkZSRZXhTrPEiPuOsnypkHI0dPCwjurIzGdon4gfEL
+	 n4cPI/CsBZ+GocEvhfUj2TDg2KmOx1h1j8OT2Uw5rGloF32bAQWDEkGQm2QphkPcB13O1
+	 KEhzvPSrjq/RbZYSolx15rrzkqgr8S17+x9UhQvqhRlleM9VQdlz1+c6B4SfpLaDsmQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305927;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dDotVdZUhrurmABWUaPWmarozdn47wqyiZIP1RtqGm0=;
+	b=UxmHwPLMxu8IbZKaFLOpZQK+v63erXLSPpqpuTnU4L0g2GzVEbv7SCcqS/uooPAICfa3
+	 ogwLd18/g6nkXXPdtmUQgmmfW4VW1T8OrN4yzOEN7VWIKmRXconfrCLYDnzz/bgD/awOX
+	 L+CYNk5IkgErT/H9oqwrtZ8scg0dO8fDhQsH+Zixeie04UM5Zm4eTEKtVMn58QeJlwbRw
+	 zAJA4jSsw41lXUR5KQWk5vSNZ9vjuaZ6Mkshjyy8nr9j1S0LkN2Cpg2tb5wLjMicUQDxN
+	 cx7+8CZ0gy4cSMje4FYZLFuqs8Qe1080rxRNYOoy2uE9/pa+oLQ/FBOY+KdfnxMBj3g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PHwWVjnk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.35
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012035.outbound.protection.outlook.com [52.101.48.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2395606A322
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 13:46:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2395606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51169606A32D
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 13:52:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51169606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=UBRW4RyM
-Received: from omf01.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay08.hostedemail.com (Postfix) with ESMTP id 325BC140682;
-	Thu,  3 Dec 2026 13:46:36 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf01.hostedemail.com (Postfix) with ESMTPA id 7B3EF6000F;
-	Thu,  3 Dec 2026 13:46:34 +0000 (UTC)
-Date: Thu, 3 Dec 2026 08:46:33 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: sashiko-bot@kernel.org
-Cc: sashiko-reviews@lists.linux.dev, "Weiming Shi" <bestswngs@gmail.com>,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] ftrace: Finish removing subops after a hash update
- failure
-Message-ID: <20261203084633.6dc34150@gandalf.local.home>
-In-Reply-To: <sashiko-outbox-247643@kernel.org>
-References: <20261203103722.3018885-3-bestswngs@gmail.com>
-	<sashiko-outbox-247643@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PHwWVjnk
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KHHsu6sQJ3cEglEzlc/OSrc7RA7Im5ROGcMrooXTbzwNkQZbxnOhX4cAoq+LH28zafeW27UPYe6UjbkRgnae7y+7aBUcpvaGUduzkB+G/dBIYi1Y8Uvtccyk/2IInqADcjpZrJs49dGzEeX2XJ3GSnqcUI8WFr5j8ckTvUhMYyL8IzxX5vnW3UMo7MRJyZmhXO9EejgMLYWQqrcHZBYC58EGsexDc9fyu7kOrOOmDy9O4PHfepEMoY+cVdUWXa6t3jF+3jU2/4WbN3JGPVIpxWQWF5cDqCIjzv62BrCQ6QxD8SOewwAcxWEvmA8QHIQLR2Csl2LRcjebxDc9CNTDQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dDotVdZUhrurmABWUaPWmarozdn47wqyiZIP1RtqGm0=;
+ b=qFTmQTjmhlC7OzyYRSNEcDoFXQPDXhw/g74hKqw/6E+gjsSus0PAyqERK27qhignsdCkOUdoRqE6EMhVN1m4LS2IywUJigeZVWzegdbuzy5T1ACQKRFu5jI7nC6dlceyRwKm1x9U4QnXwHuGgQb4fpAIC2vo2TNh5FLOw2E4Sm3f66+lxLlivPj4R/H8TSxt1OF20YinPyMECEb7n/jauoX/2UBi7p4pmZ/z6ujJXbqy8azE0U6dxoG19g+TOquQZea+RVQnA7/Jwtcze4fj0hMlyk54wYXJVioIVGtbQwRejIXL4iCx2LtgcJ8aoqd+c/x5/SwnB5ileJ11x0smCw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dDotVdZUhrurmABWUaPWmarozdn47wqyiZIP1RtqGm0=;
+ b=PHwWVjnkWxomjDmVkY6qlwxQ4fBkX9UmB1mvg3jVexa6zkPMNtf+TNtC0iYuPSV1ZsryucYlPA9Wf6sWwpefVbzp+GTggHTdarJpHFetTFODQropjRkFMLlfH+X2n6UHOW3irWYU2HuogS2mT8upstl4WQ6qYUTFmdXzEFrVH5k=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
+ by PH7PR12MB7235.namprd12.prod.outlook.com (2603:10b6:510:206::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 13:52:02 +0000
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 13:52:01 +0000
+Message-ID: <47b75028-5574-4a26-aee2-080a653760fc@amd.com>
+Date: Thu, 3 Dec 2026 19:20:46 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] soundwire: bus: use pm_runtime_get_if_active() in
+ sdw_handle_slave_alerts()
+To: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+ sashiko-reviews@lists.linux.dev, Bard Liao
+ <yung-chuan.liao@linux.intel.com>, "Liao, Bard" <bard.liao@intel.com>,
+ Vinod Koul <vkoul@kernel.org>, srini@kernel.org
+Cc: linux-sound@vger.kernel.org,
+ "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
+ Mario Limonciello <Mario.Limonciello@amd.com>
+References: <20261203114833.3096517-1-Vijendar.Mukunda@amd.com>
+ <sashiko-outbox-247702@kernel.org>
+ <3cdb895d-bb14-4925-92b8-0f267eb124cf@linux.dev>
+Content-Language: en-US
+From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
+In-Reply-To: <3cdb895d-bb14-4925-92b8-0f267eb124cf@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5PR01CA0264.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:21c::12) To CY5PR12MB6252.namprd12.prod.outlook.com
+ (2603:10b6:930:20::17)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -61,154 +103,215 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: obnqwfnafoqgmiw19uaq8jjaemsraa1i
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: 7B3EF6000F
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/6VjkpbXAga2vw5zg+lqhDZHZboU9JuOs=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=i4uBBMCzCnHJ749qR6adVXgcvOZyMTvIG+1PqCBY/XM=; b=UBRW4RyMFrFMRpEbkbxwvr4nv7EsxO/SWKDONhmJHeZF+nNzKOmT5LEWKU+wCr81OkXXAZlG8T+HPAujgBBncrMNSIGUgczdFRCQOtDhxJ5rM+oExvsKAou5Qylt9B5u4S07Xb9cyzZP7hYK2dohdyLUZI4TKvJNs8uqtWNau8c=
-X-HE-Tag: 1796305594-318870
-X-HE-Meta: U2FsdGVkX1/zfGSifg15zI4TbdXfOacF/0qVci655cvxh7oL3qTX3VIaYG5dqP8v1WAxIiWjTBgCx7GhK6rw4/8tvpYwjK/kGkXW7BqF1MV3TeGnV/+YZbULwqxD8Q/k5p2oyvmlwiKtKVFdx+lLW8s9GCeojtFCqmgZEuZ4esV+4cyg2zFG/2E5c4YePk+WPiIV0pIdI4BnMSHjdIzaQOpRhsghNmfI7AVY18rlrIf0P/f0B23K254VGBkFSTkIgBgcGvO5F0d+ZHQc7+mikRBG4o+lEQluNx8RjezJBF9QD/2gtHBI8ERZEBSc4DwevUIn9CJsDe1OJXmDuIe/URVVaVyBrw7S
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|PH7PR12MB7235:EE_
+X-MS-Office365-Filtering-Correlation-Id: 67093282-1e2d-4234-a2a4-08df51449b3c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|11063799006|5023799004|4143699003|6133799003|18002099003|22082099003|10067099003|56012099006|261102123227099003|261022113327099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261028144727099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	iypScwHXMiUylIJc44hidmphEI6EgL+uNs1lp1NwiWdTyyi+HKtVgYeUUss+PE5/KJ1AQaZOPcQqoAr6t/774+2OwMX35jXglIVpHaWbFENnomIH0IF7Su7qMhHbskKfa/Dymui1SL3zoicqUvtdR9XN8raDMcRVYKtz6GUS/UgXJ/mYIMQeZlgMH8+52/LxgtQLMMLEAtcFtLCRaGaz1Bty31Z73+youIUPvuFJ17eUdBjwB71FVwPR26PkdcbeJcKCnr7Zd0HeodB1rCCI/imHyM/N3DZKl+vpoqO/8x5JurufIZ51jspzmQv7Cjtq7omC+tmlAeqSaxwe/VSHJqJIRub0F/7GS7AlQedfpFqSsQ3VYBQt+qKt8iEI6HqP8uJTYcAKsVwKC5ZfoCHskGJ0D3V7naAouPobGdq7OojqvYVjJk3WTCmKKVUo4J4hoY2SLLhSYE8bIObw1/ZzKTDVd1vUBHjZxf1Oo7kfVioEeA50Q5vRlcnvtetyWa3L8PPBV2767CDqzlOl4+gDyfFjvGIk3brUH+zHfh8mve3ScAmFn8FMartPYWpUqf11F0BotKKUlKklUIfpe02qp8p9apDcSSckcJ47ygumRKKX69SLV5PDiz4VrmeBH35tCRtqpkfoPzYRrA/+Ya9OMcVsg4W5bE/HYmgOBt8QIBE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(11063799006)(5023799004)(4143699003)(6133799003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261022113327099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261028144727099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bXhkVzJJMEVmN25QaW84QU5zdEtPQW9ONDZPUlR6YWQvd01mSEZXMHEzbGNN?=
+ =?utf-8?B?VStmdHlxb25RTXdJdW1ETTdEZVRQdWRKZHBGVjBraENER0xsdDM3cFBkMklq?=
+ =?utf-8?B?c0Q5cStqUzR0MThCUnAzVWliUlFReW9DWWJXMTgrWlRIUDZZNjBrbDRIN21m?=
+ =?utf-8?B?NjRPL2dqNzNOczhJanVxU3IvK2dka3Zld25LaXV5T0ZRTURINWYxRTJ1OFdk?=
+ =?utf-8?B?ZjdkblZuYzcxMFZkbjU4ZEkzZytzbHVONFFhR2pUblhmK2ExY3VZQklna0xU?=
+ =?utf-8?B?NHdVVVdhYlhZVy9wWGpXOXIzcG1qTjJFNWFsRmp6UXJyMVROQThUNUswUGJu?=
+ =?utf-8?B?VkRKRVlaRlY0SjQveWgyV29DVlJnSXFRdEkwemRHRGdBUjJ6K2hnVmNxdXhw?=
+ =?utf-8?B?M25uL3d0SWIrVUNxMktDU2FWMmhObzg3bUJ4Y1FBNFhxcXJIY0dyZ3RKTFM4?=
+ =?utf-8?B?Ky8zWW8zNTVrZUlIVS9Fc0NFWEJXMCt3YkhFY1pEQnU4d1JpL216RVlSS25o?=
+ =?utf-8?B?MjBjSUVza1FCaTR2aEh2MktyTTZmNE8yeStMTWZOellKTk9NN3NFSjdKUmgz?=
+ =?utf-8?B?YWhpeFJzSjlybW5FNTh6cFhXMU04SElLZzM5SG5pVEQ4MjFDYmZGaUZReHRQ?=
+ =?utf-8?B?RTBUTGZkSDl0UktaTDNIRU5LZlcxRWVhUVVkdTlRUHhqOVZiUW5ONHNKa0Vq?=
+ =?utf-8?B?RHBqNndvTFhvekc2YUE2dEREdkVvY2xsL0p2T1lrTFBCcUlZMjViV28zNkQw?=
+ =?utf-8?B?djRIK3h4VnNpK3UvS09mQlNlVkwvVEYyRzJVak0zSWYxOEk5ZEl0cVliWHph?=
+ =?utf-8?B?cEwrZC9kZzVEbUtFZW9LSWExK01FT3BGaHZ1ZHFtQ2lCQVYyNTRaN3hrYmNZ?=
+ =?utf-8?B?cXI2SmtCcmV0aWNhWkZEYlFwTFhXZlRDZ3VMVDJGWUMybC91c05oaTFFaHRx?=
+ =?utf-8?B?aHc3K1VEaUgxMlRSc3NMZzN3SER6R2laQ3Y5bVJ6UHhvWXhwc0Z5bU5tWU5O?=
+ =?utf-8?B?clRZcnBwK0xtQ0ppWDRnSkZ1akJzMlI2c0xxaHVBSndDT0NHdEI5ZnZKVi9N?=
+ =?utf-8?B?OERIOGc3Yys0NnFtdlhNaGtKRld6YTF1dUtTZVE0eE51WmhPMjF0MGpqaGVi?=
+ =?utf-8?B?WVlkd1VjUHhOZzdMTmRmOWdJR1pxenAwblNsc0MwaExJaTlhUUhYMWVNeHhj?=
+ =?utf-8?B?M1pOMEVQWnYwemFFV0gzY24zdzR6czBvQWlNNVA3dmIxOHIwTkxzeE1yNm9D?=
+ =?utf-8?B?Qjl6bENBNFI2bkZ1L3dYbVA4SUhCQ2paNVh2LzExUmR1NFI5a1ZlU2FJTVor?=
+ =?utf-8?B?RkdNQUN6U0tnd0ZoS3d6WGlyak1XODkyeXAzN2k1VWR4YUF2RUJnNEJ6Z2NZ?=
+ =?utf-8?B?NFNnTVkyZnRHRHlzT1kzNjNwTzJiQjVUb3E2biswaHZLbWNNNHA3Q2dJWEJr?=
+ =?utf-8?B?TnFyWU9SMVEySzVqbU5OYlBIRU4xalBGRjNlQU5sQzM2U1N1azc4ZTZNQ3pB?=
+ =?utf-8?B?dXpkUlVLS01vS3Y0Um1vWFRJMVhsU2N0aWdvOWxidjBWMUhBNVFJYTZ5Y1ly?=
+ =?utf-8?B?K2F2dXBhQWhSRldmMFRPNmhYblVhMFhVZVdsTFBDTnhOSDdIK0hCaStiUHlT?=
+ =?utf-8?B?OTI4TUh1NjV4SlIyR0RWaDVvVVhoa2UrdmROSUdIalVpaGZlNElBQnhaWjhB?=
+ =?utf-8?B?S1BQQkxwODNBU1oxUE9kWVUwU2xGcWFyQ3ZaQnB0YmJwQjZSSnV1TmtVWHJw?=
+ =?utf-8?B?bVlWWFdQRmFKUGpVUG9rYzMrUG5kL2I1eHVIeHVmMUhUWE5DVyttNGp4eDRz?=
+ =?utf-8?B?QnNBRUdxV29sYTc2NjMzZzM5bGxPL24rTWdXYmZLTzRUamRtMFBKUnN0aEQz?=
+ =?utf-8?B?Vk1xK3RXVmFMem9CZHlRQmN1UXhQQlhLU1FKN3hEbVdTOUo0ZkVoU2NnZjll?=
+ =?utf-8?B?WUFTRmVXODh5Q2k3UWJNMDVidnQ5bjZSdVlvOWRubEhKb0RPU0dNNWZ2MHd5?=
+ =?utf-8?B?eDB6SHVMSjlZUjByUERVTnQ5dkRSbHlMS1M2dFhLQjJhQi81T25Qb0dMSnJG?=
+ =?utf-8?B?UHZXNWtsZXJYeTlnY2NsTEE5UUFDYzdWOUtiNDVLa0VqSXp3QUFHVFdubXFy?=
+ =?utf-8?B?MUprdDc2WkpzSFdZbE9PTXZ1a1VlWEdQN0kyU0YzUG9hWFlxRGJKYTdOSmxu?=
+ =?utf-8?B?dVFVaTFSOFNpT3lJSC9DRDlVdWpyZ3phZnhPOXcwMUlST05TYmZOTnZiczZa?=
+ =?utf-8?B?YjUzL3FpNzBBMmZWRnQ3OWp3azIyT3NGcWxRcjRHTFM2UFlpREczWWRpRGdS?=
+ =?utf-8?B?bStqMG1JSGRtS09QWTc0clpuNWhwSmszZVBlVGRjK0V6cm11TEZWZz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 67093282-1e2d-4234-a2a4-08df51449b3c
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 13:52:01.7529
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: EthXh1jsQegekRL0FK56SsyRx6PpQj+SNzymkGJ/qoOHYqwTlHZp6UnnCkRPqgLRyzYVgibj7NLDaOEqa3f6qA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7235
 
-On Thu, 03 Dec 2026 11:04:58 +0000
-sashiko-bot@kernel.org wrote:
 
-> [Severity: Medium]
-> Is synchronize_rcu() alone sufficient to wait for in-flight graph
-> callbacks before clearing gops->saved_func and freeing the filter?
-> 
-> On architectures without CONFIG_ARCH_WANTS_NO_INSTR (such as PowerPC),
-> traceable functions like arch_cpu_idle() run after ct_cpuidle_enter()
-> while !rcu_is_watching().  function_graph_enter_regs() only holds
-> preempt_disable_notrace() and does not check rcu_is_watching().
 
-It's considered a bug if ftrace is called without RCU watching on any
-architecture. So we do not use the RCU rude variant anymore.
+On 12/3/26 18:32, Pierre-Louis Bossart wrote:
+> On 12/3/26 13:11, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 2 potential
+>> issues to consider:
+>> - [High] soundwire: bus: early return in sdw_handle_slave_alerts() drops
+>>    alerts
+>> - [High] soundwire: bus: early return in sdw_handle_slave_alerts() hangs
+>>    qcom IRQ
+>> --
+>>
+>> commit 1fc0f1d3eacfdbaa69b03883111cd2662e12323a
+>> Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+>>
+>> soundwire: bus: use pm_runtime_get_if_active() in sdw_handle_slave_alerts()
+>>
+>> This commit checks the manager device with pm_runtime_get_if_active()
+>> before calling pm_runtime_resume_and_get() on the slave in
+>> sdw_handle_slave_alerts(), requesting an async resume and returning 0
+>> early when the manager is not RPM_ACTIVE.
+>>
+>>> diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
+>>> index 15c66effbf4f4..82d4902be0c9e 100644
+>>> --- a/drivers/soundwire/bus.c
+>>> +++ b/drivers/soundwire/bus.c
+>>> @@ -1667,15 +1667,55 @@ static int sdw_handle_slave_alerts(struct sdw_slave *slave)
+>>>   	u8 buf, buf2[2];
+>>>   	bool parity_check;
+>>>   	bool parity_quirk;
+>>> +	bool have_pm_ref = false;
+>>> +	bool have_mgr_ref = false;
+>>> +	struct device *mgr_dev = slave->bus->dev->parent;
+>>>   
+>>>   	sdw_modify_slave_status(slave, SDW_SLAVE_ALERT);
+>>>   
+>>> -	ret = pm_runtime_get_sync(&slave->dev);
+>>> +	ret = pm_runtime_get_if_active(mgr_dev);
+>>> +	if (ret == 0) {
+>>> +		/*
+>>> +		 * Paranoia check based on code analysis: this path is only
+>>> +		 * functionally significant when the manager is in RPM_SUSPENDING.
+>>> +		 * In that state, runtime_suspend() may be blocked in
+>>> +		 * cancel_work_sync() waiting for this work to finish, while this
+>>> +		 * work would block in pm_runtime_resume_and_get() waiting for the
+>>> +		 * manager to complete its suspend - a circular dependency that
+>>> +		 * neither side can break. Returning early breaks the deadlock.
+>>> +		 *
+>>> +		 * In RPM_RESUMING or RPM_SUSPENDED the early return is harmless.
+>>> +		 * This issue has not been observed in practice; it is identified
+>>> +		 * through code analysis.
+>>> +		 *
+>>> +		 * Request an async resume as a best-effort recovery: for
+>>> +		 * wake-capable CLK_STOP_MODE peripherals the clock-stop wake
+>>> +		 * mechanism re-asserts the alert after manager resumes; for other
+>>> +		 * peripherals pm_request_resume() ensures the manager does not
+>>> +		 * remain suspended after completing the ongoing suspend.
+>>> +		 */
+>>> +		pm_request_resume(mgr_dev);
+>>> +		dev_warn(&slave->dev, "Alert deferred: manager not RPM_ACTIVE\n");
+>>> +		return 0;
+>>> +	}
+>> [Severity: High]
+>> Can returning 0 here drop peripheral alerts during runtime resume and
+>> clock-stop suspend?
+>>
+>> pm_runtime_get_if_active(mgr_dev) returns 0 whenever mgr_dev is not
+>> RPM_ACTIVE, which includes RPM_RESUMING.  In rpm_resume(), mgr_dev stays
+>> in RPM_RESUMING until the manager's runtime_resume callback returns, and
+>> calling pm_request_resume(mgr_dev) in that state is a no-op returning
+>> -EINPROGRESS.
+>>
+>> All three in-tree managers (AMD, Intel/Cadence, and Qualcomm) restart the
+>> SoundWire clock and have interrupts enabled while mgr_dev is still in
+>> RPM_RESUMING.  On AMD, amd_resume_runtime() exits clock stop via
+>> amd_sdw_clock_stop_exit() while RPM_RESUMING; if a waking peripheral
+>> reports ALERT, amd_sdw_irq_thread() schedules amd_sdw_work and clears
+>> ACP_SW_STATE_CHANGE_STATUS_0TO7 and ACP_SW_STATE_CHANGE_STATUS_8TO11.
+>>
+>> Returning 0 without clearing SDW_SCP_INT1 drops the alert, and because
+>> AMD performs no post-resume status re-poll, the peripheral remains latched
+>> in SDW_SLAVE_ALERT with future state-change alerts suppressed.  The same
+>> loss occurs on clock-stop-mode-0 managers when mgr_dev is RPM_SUSPENDING
+>> or RPM_SUSPENDED, as pm_request_resume() triggers a deferred resume
+>> without a wake pulse or post-resume alert re-dispatch.
+> I didn't realize that this seemingly harmless return 0 could get in the
+> way of interrupt handling... Ugh.
+>
+> It's possible the same problem reported above occurs on Intel hardware.
+> I vaguely remember that the Cadence IP will only throw an interrupt when
+> the peripheral status changes from ATTACHED to ALERT. If we return
+> without dealing with the interrupt registers, it's possible that the
+> alert is not handled a second time.
+>
+> Bard, do you happen to remember the details of the interrupt handling? I
+> no longer have access to the documentation.
+> Adding Vinod as well since the bot seems to drop people in To: and CC:
+++
 
-> 
-> CPU0 (!rcu_is_watching())         CPU1
-> arch_cpu_idle()
->   function_graph_enter_regs()
->     ftrace_test_recursion_trylock()
->     gops = READ_ONCE(...)
->                                   unregister_ftrace_graph_start(gops)
->                                   unregister_ftrace_graph_finish(gops)
->                                     synchronize_rcu()
->                                     gops->saved_func = NULL
->                                   ftrace_free_filter(&gops->ops)
->     ftrace_ops_test(...)  <-- use-after-free
-> 
-> Because CPU0 is in an RCU extended quiescent state, synchronize_rcu()
-> returns without waiting for it.  CPU0 can then dereference a freed
-> filter hash in ftrace_ops_test() or a NULL gops->saved_func in
-> fgraph_pid_func().
-> 
-> Calling synchronize_rcu_tasks_rude() alongside synchronize_rcu(), as
-> ftrace_shutdown() and ftrace_graph_release() do, waits for these readers
-> on non-noinstr architectures while remaining a no-op when
-> CONFIG_ARCH_WANTS_NO_INSTR is enabled.
+The concern is valid. The circular dependency only arises when the
+manager is in RPM_SUSPENDING: runtime_suspend blocks in cancel_work_sync()
+waiting for the alert work, while the alert work blocks in
+pm_runtime_resume_and_get() waiting for the manager's suspend to complete.
 
-Those archs need to add notrace to anything that is called outside RCU now.
+For RPM_RESUMING no cancel_work_sync() is in flight, so there is no
+deadlock risk. The early return for RPM_RESUMING is therefore unnecessary.
 
-> 
-> > diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-> > index 47d565a1e2c56..5bd14c2e738f6 100644
-> > --- a/kernel/trace/fprobe.c
-> > +++ b/kernel/trace/fprobe.c  
-> 
-> [ ... ]
-> 
-> > @@ -279,6 +281,14 @@ static struct fgraph_ops fprobe_graph_ops = {
-> >  static int nr_fgraph_fprobes;
-> >  /* Is fprobe_graph_ops registered? */
-> >  static bool fprobe_graph_registered;
-> > +static void fprobe_graph_cleanup_workfn(struct work_struct *work);
-> > +static DECLARE_WORK(fprobe_graph_cleanup_work, fprobe_graph_cleanup_workfn);
-> > +
-> > +static void fprobe_graph_cleanup_workfn(struct work_struct *work)
-> > +{
-> > +	unregister_ftrace_graph_finish(&fprobe_graph_ops);
-> > +	ftrace_free_filter(&fprobe_graph_ops.ops);
-> > +}
-> >  
-> >  /* Add @addrs to the ftrace filter and register fgraph if needed. */
-> >  static int fprobe_graph_add_ips(unsigned long *addrs, int num)
-> > @@ -286,6 +296,7 @@ static int fprobe_graph_add_ips(unsigned long *addrs, int num)
-> >  	int ret;
-> >  
-> >  	lockdep_assert_held(&fprobe_mutex);
-> > +	flush_work(&fprobe_graph_cleanup_work);  
-> 
-> [Severity: Medium]
-> Does flushing fprobe_graph_cleanup_work here hold fprobe_mutex across a
-> full RCU grace period?
-> 
-> When the last graph-backed fprobe unregisters via
-> unregister_fprobe_async() and a new one registers before
-> fprobe_graph_cleanup_workfn() finishes synchronize_rcu(),
-> register_fprobe_ips() sleeps in flush_work() while holding fprobe_mutex.
-> 
-> This stalls concurrent unregister_fprobe_async() calls (such as
-> bpf_kprobe_multi_link_release(), which avoids waiting on an RCU grace
-> period), unrelated fprobe registrations, and module unloads in
-> fprobe_module_callback() for the entire grace period.
-> 
-> Since fprobe_graph_cleanup_workfn() does not acquire fprobe_mutex,
-> flushing pending cleanup outside fprobe_mutex (or dropping and
-> re-acquiring it when cleanup is pending) would avoid the stall.
+@Pierre-Louis :Would restricting the early return to RPM_SUSPENDING only be
+the right fix in your opinion?
+>
+>> [Severity: High]
+>> Does this early return deadlock swrm_runtime_suspend() and hang
+>> qcom_swrm_irq_handler() on Qualcomm managers?
+Adding Srinivas from Qualcomm to this thread for confirmation.
 
-Hmm, this looks like it needs to be addressed. Doing the flush while
-holding the fprobe_mutex is not a good idea.
+Based on our code walkthrough of swrm_runtime_suspend(), when
+clock_stop_not_supported is set, we do not see a disable_irq(ctrl->irq)
+call. Instead the function calls clk_disable_unprepare(ctrl->hclk)
+followed by enable_irq(ctrl->wake_irq). Our understanding is that once
+clk_disable_unprepare() stops the hardware clock, register reads in
+qcom_swrm_irq_handler() return 0, intr_sts_masked becomes 0, and the
+do-while loop exits — so the hang and spin described above would not
+occur. This looks like a false positive. Srinivas, please correct us if
+our understanding of the Qualcomm code path is wrong.
 
-> 
-> [ ... ]
-> 
-> > @@ -305,8 +316,8 @@ static int fprobe_graph_add_ips(unsigned long *addrs, int num)
-> >  static void __fprobe_graph_unregister(void)
-> >  {
-> >  	if (fprobe_graph_registered) {
-> > -		unregister_ftrace_graph(&fprobe_graph_ops);
-> > -		ftrace_free_filter(&fprobe_graph_ops.ops);
-> > +		if (unregister_ftrace_graph_start(&fprobe_graph_ops))
-> > +			schedule_work(&fprobe_graph_cleanup_work);
-> >  		fprobe_graph_registered = false;
-> >  	}
-> >  }  
-> 
-> [Severity: Medium]
-> Can scheduling fprobe_graph_cleanup_work on system_percpu_wq deadlock
-> with fprobe_graph_add_ips() calling flush_work() under fprobe_mutex?
-> 
-> bpf_link_put() also queues bpf_link_put_deferred() on system_percpu_wq,
-> and for kprobe_multi links that worker acquires fprobe_mutex via
-> unregister_fprobe_async().  If 1024 such works fill a CPU's
-> percpu_max_active limit, fprobe_graph_cleanup_work stays inactive:
-> 
-> CPU1                              CPU0 (system_percpu_wq)
-> ----                              ----
->                                   1024x bpf_link_put_deferred() active
->                                   fprobe_graph_cleanup_work inactive
-> register_fprobe_ips()
->   mutex_lock(&fprobe_mutex)
->   fprobe_graph_add_ips()
->     flush_work(...)  /* waits for inactive work */
->                                   bpf_link_put_deferred()
->                                     bpf_kprobe_multi_link_release()
->                                       unregister_fprobe_async()
->                                         mutex_lock(&fprobe_mutex)
->                                           <-- deadlock
-> 
-> None of the active bpf_link_put_deferred() workers can finish until
-> fprobe_mutex is released, so fprobe_graph_cleanup_work is never
-> activated and fprobe_mutex deadlocks permanently.
-> 
-> Using a dedicated workqueue for fprobe_graph_cleanup_work (or flushing
-> outside fprobe_mutex) would break the shared-workqueue dependency.
-> 
-
-Looks like another reason not to call the flush under the fprobe_mutex.
-
--- Steve
+The unratelimited dev_warn() flooding concern raised above is valid
+regardless, and will be addressed in the next revision.
+>>
+>> kworker / PM                            qcom_swrm_irq_handler()
+>> swrm_runtime_suspend()                  [SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ]
+>>    /* ctrl->dev is RPM_SUSPENDING */     do {
+>>    /* clock_stop_not_supported: */         sdw_handle_slave_status()
+>>    /*   skips sdw_bus_clk_stop() */          sdw_handle_slave_alerts()
+>>    disable_irq(ctrl->irq)                      pm_runtime_get_if_active() == 0
+>>      <-- blocks forever                        dev_warn(...); return 0;
+>>                                            /* SDW_SCP_INT1 never cleared */
+>>                                            clear & re-read INTERRUPT_STATUS
+>>                                          } while (intr_sts_masked);
+>>                                            <-- spins forever
+>>
+>> swrm_runtime_suspend() never masks SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ
+>> and skips sdw_bus_clk_stop() when ctrl->clock_stop_not_supported is set
+>> (for any peripheral with clk_stop_mode1).  With PING frames still running
+>> and SDW_SCP_INT1 left uncleared, SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ
+>> stays asserted on every loop iteration, flooding unratelimited dev_warn()
+>> messages while disable_irq() blocks forever waiting for the IRQ thread.
+>>
 
