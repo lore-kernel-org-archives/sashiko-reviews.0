@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307470;
-	b=ecERBMTx+RI2lMSHFI684kWh961ASyOJ1FE4Pbsf/R6i+LyusYHtRRRROUTKkGGU/+V/
-	 rFVTSef2F4OuXxttZbQ3wKeFnHyLvu6OM+K2xn3dc7vAFi2D5jMDRBcree7nJy4J12xba
-	 M1VU6ZLXFGB9I/wuMZgLOtwOA99WhRnKE41jCBtfw5cu7FCF/DX1dXgm67QH8BvGVQI7E
-	 IZvKAxKTqmGGUxKjFHbgiM29lWEiXvDk//Dkpu8xBQ7kE0Kv4tdcYiQJ0pTKVws7LpY4U
-	 ++A5oBAGtVfG0ew7TTEy0J+izPws7aU/WKAI9l0NdyQA5CuoPBYVa+lyW/LAeFScpcw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307470;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=g1JzTWVsOm5xkg5gaemBxk/enGQwy+ndNZKFzXhkVSw=;
-	b=3uT3Ih8m0V/ULMfWOFslaTRdWfa0X1JGPWSpXEf/J+MG90DC2MoZ4iTaSQQNzhFMvVus
-	 pfOzJVRUtAWC6rYl2MISIpdWyl2VwhYJvrOyZ/KVXvq55H6NAwA5YTsJntjLPCs+82nMH
-	 sbVjwWbe6DoKqAJC1H2ti8wX8cBs1G/hQHI5Jtt9MXDfCJVXpHVBnSi2GVNt7KbZx3wX4
-	 IdBXiAFZmckXY2VK49KDM2zHbWj6n+RF/lCjU7PW3vUNhtSeuACGrz0eoi8lKVeYDs/BB
-	 GLoR54pOte3sAAJ3WQu0F2OHbg2PQvRY6j3O3mAxzwKKg5kp0U0TLbOXEM39ElQO7Nw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlq2GB71;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796307953;
+	b=IjsKmU8C3uWvjkUtOxNtT2Eu+pxyRtyRO99AKuccYS1iLtCGpERRbFLyKcr/nFds5iyB
+	 3/owtzR7B7fUhoyyYTuVlKrP6gUPaqyoavKSzTtyyQ+uo6N9uHHO9iyaDfD5NQ07Wlu21
+	 qlHB1jywfxIOgYd/JgzHLaVZloJlF9BnSOTCoRlC0amiwhgejG0yvHOOMUQorwfutOlIP
+	 LiULd71yk679aqNvZDVKLYChYFEQ1IDYohjrJkfmmmYIdMA/FGzeDYRovW/kq8320SKm0
+	 1XykGaOOMbJV9U4VsBitsI3TXYP4hY1UkCSdMsoXSwIN/xpL5Bsb84Cwr+Frdy+15Yg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307953;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=cKCeYuZVqmekpsZ6DKbXTtCk42rrllg0hhId41dV/3c=;
+	b=u18mk94OKMpZnJAZPiIFdg32ZvQ9TQCOnEyivduz836Kf3LEy5LmJ/GvyHWTLN5jUZkH
+	 nimKhJzWy6aChfvFrHR5SVlSMZyxrEMCJ9dXCx8CxtvKDiSK5RJoNnzrrO5iMGImIZ3Z6
+	 7P/mIMmRHKfO8E7t3tTgC/lT6nm/IXlv45nJsh4KNDT3AAUp9/qNr/l6PtmrWoRlUDQaK
+	 YCsdrGQsDdIjl/81o+c7LXRUxc+z+/BqkXpH52CUuxo1dwoOHWM52jGYecCecTLEyd7my
+	 bYWQpxeO1RgAXHRqMKd4DGPLpwA/wX8pFxParf/JsMr4rGxEWD2OFf+Boaz3XY3gLBw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B5IMLPdo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B0FF606A322;
-	Thu,  3 Dec 2026 14:17:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2BFB606A32C
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 14:25:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2BFB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mlq2GB71
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B8F1F00896;
-	Thu,  3 Dec 2026 14:17:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307469;
-	bh=g1JzTWVsOm5xkg5gaemBxk/enGQwy+ndNZKFzXhkVSw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mlq2GB71nhjNcxe/A0DTQ48fPAcIFvdxvBmJ2ShLI43iq9cKwl5nrrnhpy8E/2eLz
-	 ywbV4pJJ8fDwO8rCE3ZgnHvhI3TercKq4QAkPn5GP9ImzXRR7gmta43OPPTFosdsTk
-	 FpEWbNVkZpunGizNvvmvwN6MgP3vzh+0FEYFIqgKLODT+YqpEWmHOBth8245hlmItc
-	 M1f+kjCk8aR8kW5gyeB/mj0pBvy0RyL7PIVj89M/fMsYQv5dTPyJOHwS1yoKoBF2Z8
-	 CXbeKVdYYviynml5STByEkNQf+qesjIup8pwvj/4SF5ENAZNIatShvBjnp3Q2RUqv8
-	 kR+pr1Z7ZyfGw==
-Date: Thu, 3 Dec 2026 15:17:44 +0100
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrey Albershteyn via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>, 
-	linux-ext4 <linux-ext4@vger.kernel.org>, Eric Biggers <ebiggers@kernel.org>, 
-	Christoph Hellwig <hch@lst.de>, Carlos Maiolino <cem@kernel.org>, 
-	fsverity <fsverity@lists.linux.dev>, david@fromorbit.com, Christian Brauner <brauner@kernel.org>, 
-	dsterba@suse.cz, tytso@mit.edu
-Subject: Re: [f2fs-dev] [PATCH v20 17/23] xfs: add fs-verity support
-Message-ID: <axF5hmP32D5lXD28@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261202165653.767961-1-aalbersh@kernel.org>
- <20261202165653.767961-18-aalbersh@kernel.org>
- <sashiko-outbox-246390@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B5IMLPdo
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b4efdc8c20so87490597b3.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 06:25:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796307952; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dD817jKL3sH1hJWNMwrn6CapefiA1wnVaew/R2BWnlvseJokX373Ngd1apDJXKNBmE
+         Xz3MJH+5Mst9C/kO9wXp8qd+W1LoiO/CY6cLLvRdGne4TCzFHBihlOROSLNO/N8b/cHH
+         BWXOa8nFrLvyrmwb5DhkTurO7HSwMpV8kJBhb0YfBO7HxIcaRU7hu5ehZOHQ20dIFUkx
+         LLlDHKtxeiZeSOheb+tM1P8d3vD+sFBuNE3n59EHUrhcNJWB1NAJFVk92aadIgGGA59V
+         OqnLgQXD34lPZA2MGGDKDgXO5chsV38NXPBCq70g8DrnpdM9iIut+qhi4i/wrN1uhKrl
+         l9zA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cKCeYuZVqmekpsZ6DKbXTtCk42rrllg0hhId41dV/3c=;
+        fh=uA360uvxR9S0K/Y4Lovo7aIaGlBwzVBnnb2BKWupr/4=;
+        b=InXvnCaB4qzCKmryTYV4nazFSSLSrg9V56vNOIdNf1/ijRpzvHg6CGnyRfDzhf1PM7
+         /eVD6ys8/iQxCQaMT5fqL4hP9frOqnYr515kUBjNi3oQa0KQWmd4/dW15sXBFwPu++oJ
+         9mwEQFAuFfIPCYO9TmvZ4azI93Es4thufHTWcGmPkb9i+igGiGkn2WeUf36L9ClVYRyC
+         6W15srajpAe7mO+N1uZTNl3M5aRB7OZsavfZ6EO8DVh1OIm3t4t5ZiH2+BvBCmsLTsSb
+         +vvaqpJffZ1tNTbTud7W9m5cvCtWZNWhShjNfHfWKWRu8RGXdBrsoodowinJ5GtJlNw5
+         hYEA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796307952; x=1796912752; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cKCeYuZVqmekpsZ6DKbXTtCk42rrllg0hhId41dV/3c=;
+        b=B5IMLPdo64feAuSYK7Lhj8fnIY/GL/NCqiblcb9+w+cDghnV6gvs+3ZNhgetADrhRZ
+         kH3W3bvuPI7myZFkcfaX1UrDb5FpA9pzKYhJVvaTZ3DJ1xPMM61nsYEfFYXekETK6GHT
+         D9UWPwTfZPlQs1mvzEqBGXLErZ5GlxpBgOk3dDZmfh0IrOpv5n9wPQrncu6pgUPDwO3+
+         OtKv7Q81QMrla2PeZZ7vFXP3yX1ijlmcYCMkucaXCHEfhq4sM1UmExoBtZjlutyCCnvT
+         /9BW+QtCMG1LfYE4IfTj+pBQfmaZSC754wJ2utgnZyRiDvs75EZ9IzwJgLPqFxy5tFAU
+         g73g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796307952; x=1796912752;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cKCeYuZVqmekpsZ6DKbXTtCk42rrllg0hhId41dV/3c=;
+        b=23X0QGyxFUVtbR+DW0GFaJgByynpIWDBxlwOErFvtRtE3BUv8pWjIETWXXaVUwZGl0
+         YG7EDO03rnErkkuJoKn8d91c3WIitwZSkkS36/SrTbxllcAv9s3s7T2QZjpPTF2pUoBH
+         O9kfs33lrTu6CPZt5fqqx+j/iyQsguaUu/840xCYPpkruxNxX6ebOIyYUfhAuriUzmdp
+         ce+oyZhdSbCeELR96rop7kkr7Du+oCFVYczsY6mdr4hZ1rD9rbWvJVpMXpdPvnwORK0G
+         x2WDktBA1FihcGkhX4ygNRiA63JnUXWgGkuMfVd5+28H2i8TmFJZoyMPp6en1/HbIAcH
+         VfrA==
+X-Gm-Message-State: APuU4Z+9d4TqSuky/+6ncdak6kT+9nE3Eu2d23FBk0SHecvcTJScQcZ9
+	R1GFoUmvrlMs6oxnZhU/XmMC1pPViB9WB5IAWf62KpdLKH5sgA+921vgujeGWn/RlTJvXhluhZQ
+	/YmGUYlJ0tsN24rRazS5TDIjUEbUMo/5P96hByyA=
+X-Gm-Gg: AZFdTZe6n5w87f8jIKC+e9fGNyILmmGBgU7OWRbcRhLv/h8R2FVoVOvCmdvc1yRdHrk
+	SiT+H9SzdZoo/XjF5NOSTCuRmyryUgXnbt7B/j6dMinB2GsO7ZxQiujamuevmyUAhsjlwqHIdjI
+	4fn2z2EFD2rSgaBF0sun4ylspQIHyrJGtZutRXBLX+HWTuikbXMNHBi1a+O1HRMbUu3m2qtLOG0
+	fFDnFU7KOsiGR7y07zfFkxqTKZdbaFTxTAGeaJszpZgD2zXLMXkPE3IAVf0WveU3T+9Vf5opvWB
+	MV4ytzGcCgAnF62Xvw6VxaaUYriiW1WKRxnDMwEEf9sRWFVkT3xp9hh4XivWDsUq7wzeUNCg5GE
+	QxBSg37GQq9ZGZsRlUN+kLiA6hTLNvm0V92+hVMk=
+X-Received: by 2002:a05:690c:c15:b0:8b3:27b8:2bd2 with SMTP id
+ 00721157ae682-8b52042f569mr205429797b3.10.1796307951755; Thu, 03 Dec 2026
+ 06:25:51 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -61,47 +103,98 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-246390@kernel.org>
+References: <20261203134411.1092433-1-a.s.protopopov@gmail.com>
+ <20261203134411.1092433-4-a.s.protopopov@gmail.com> <sashiko-outbox-247879@kernel.org>
+In-Reply-To: <sashiko-outbox-247879@kernel.org>
+From: Anton Protopopov <a.s.protopopov@gmail.com>
+Date: Thu, 3 Dec 2026 15:25:40 +0100
+X-Gm-Features: Aa3M54p3wg6uQJVgcSK9Cv-NDxkollMxGiBOuH3zHOZMljCRy7CvUqG8Ll0hkmg
+Message-ID: <CAGn_itz2LN6GZk0gO5CpeZv9tSD912MeqZ_7ttxAeKsJWNyQAQ@mail.gmail.com>
+Subject: Re: [PATCH v1 bpf-next 3/3] selftests/bpf: Test xattr kfuncs on the
+ new sleepable inode hooks
+To: sashiko-reviews@lists.linux.dev
+Cc: bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-12-02 17:49:12, sashiko-bot@kernel.org wrote:
-> [Severity: High]
-> Is it safe to call iomap_fsverity_write() here without holding
-> XFS_IOLOCK_EXCL?
-> 
-> enable_verity() drops inode_lock() across build_merkle_tree(), and
-> deny_write_access() only blocks FMODE_WRITE opens.  Other XFS paths rely
-> on XFS_IOLOCK_EXCL | XFS_MMAPLOCK_EXCL to serialize against buffered writes
-> and do not check fsverity_is_building(), including background blockgc
-> (xfs_inode_free_cowblocks()), O_RDONLY ioctls (FS_IOC_FSSETXATTR, FICLONE,
-> FIDEDUPERANGE), and path-based file_setattr():
-> 
-> CPU0                                  CPU1
-> enable_verity()
->   build_merkle_tree()
->     xfs_fsverity_write_merkle()
->       iomap_fsverity_write()
->         xfs_buffered_write_iomap_begin()
->           /* allocates COW delalloc */
->         iomap_write_begin()
->           xfs_iomap_valid()
->                                       xfs_inode_free_cowblocks()
->                                         xfs_ilock(ip, XFS_IOLOCK_EXCL |
->                                                       XFS_MMAPLOCK_EXCL)
->                                         xfs_reflink_cancel_cow_range()
->                                           /* cancels COW delalloc */
->                                         xfs_iunlock(...)
->         iomap_write_end()
->           /* dirties folio over canceled reservation;
->              writeback maps a hole and drops the Merkle block */
-> 
-> Acquiring XFS_IOLOCK_EXCL around iomap_fsverity_write() (or checking
-> fsverity_is_building() in the racing paths) would prevent concurrent COW
-> block freeing, reflink remapping, and fileattr changes from racing with
-> Merkle tree writes.
+On Thu, Dec 3, 2026 at 2:45=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] selftests/bpf: test_inode_xattr() fails on missing ACL or
+>   fileattr support
+> --
+>
+> commit 4210eebb6e4c6f13c9f673ce6c5fcebebb0b66cb
+> Author: Anton Protopopov <a.s.protopopov@gmail.com>
+>
+> selftests/bpf: Test xattr kfuncs on the new sleepable inode hooks
+>
+> This commit adds the inode_xattr subtest to fs_kfuncs to exercise
+> bpf_get_inode_xattr(), bpf_set_dentry_xattr(), and
+> bpf_remove_dentry_xattr() on the new sleepable inode LSM hooks, along
+> with verifier accept and reject tests for inode_copy_up.
+>
+> > diff --git a/tools/testing/selftests/bpf/prog_tests/fs_kfuncs.c b/tools=
+/testing/selftests/bpf/prog_tests/fs_kfuncs.c
+> > index 43a26ec69a8e3..ad467c7663808 100644
+> > --- a/tools/testing/selftests/bpf/prog_tests/fs_kfuncs.c
+> > +++ b/tools/testing/selftests/bpf/prog_tests/fs_kfuncs.c
+> > @@ -194,6 +202,102 @@ static void test_set_remove_xattr(void)
+> >       remove(testfile);
+> >  }
+>
+> [ ... ]
+>
+> > +     /* inode_set_acl, inode_remove_acl and inode_file_setattr change =
+xattrs */
+> > +     err =3D setxattr(file, "system.posix_acl_access", &acl, sizeof(ac=
+l), 0);
+> > +     if (ASSERT_OK(err, "set acl")) {
+> > +             ASSERT_EQ(skel->data->set_acl_ret, 0, "set_acl_ret");
+> > +             ASSERT_TRUE(has_bar(skel, file), "bar after set acl");
+> > +
+> > +             ASSERT_OK(removexattr(file, "system.posix_acl_access"), "=
+remove acl");
+> > +             ASSERT_EQ(skel->data->remove_acl_ret, 0, "remove_acl_ret"=
+);
+> > +             err =3D getxattr(file, skel->rodata->xattr_bar, NULL, 0);
+> > +             ASSERT_TRUE(err =3D=3D -1 && errno =3D=3D ENODATA, "bar a=
+fter remove acl");
+> > +     }
+> > +
+> > +     if (ASSERT_OK(ioctl(fd, FS_IOC_GETFLAGS, &flags), "FS_IOC_GETFLAG=
+S") &&
+> > +         ASSERT_OK(ioctl(fd, FS_IOC_SETFLAGS, &flags), "FS_IOC_SETFLAG=
+S")) {
+> > +             ASSERT_EQ(skel->data->file_setattr_ret, 0, "file_setattr_=
+ret");
+> > +             ASSERT_TRUE(has_bar(skel, file), "bar after file setattr"=
+);
+> > +     }
+>
+> [Severity: Medium]
+> Should test_inode_xattr() skip when POSIX ACLs or
+> FS_IOC_GETFLAGS/FS_IOC_SETFLAGS are not supported on /tmp, instead of
+> failing?
+>
+> tools/testing/selftests/bpf/config enables CONFIG_TMPFS and
+> CONFIG_TMPFS_XATTR without CONFIG_TMPFS_POSIX_ACL, so on a tmpfs /tmp
+> the initial xattr probe passes and setting system.posix_acl_access
+> fails with EOPNOTSUPP.
+>
+> With CONFIG_FS_POSIX_ACL=3Dy on a filesystem without POSIX ACL support,
+> vfs_set_acl() calls security_inode_set_acl() before set_posix_acl()
+> returns -EOPNOTSUPP. That leaves security.bpf.bar set on file when the
+> if block is skipped, leaking into the FS_IOC_SETFLAGS has_bar() check.
+>
+> Similarly, xattr-capable filesystems without fileattr_get/fileattr_set
+> (such as 9p) return ENOTTY or EOPNOTSUPP from FS_IOC_GETFLAGS, failing
+> ASSERT_OK() instead of calling test__skip().
 
-I will add fsverity_is_building() guards for these cases.
+NO, CI enables CONFIG_TMPFS_XATTR and CONFIG_TMPFS_POSIX_ACL for every arch=
+.
 
--- 
-- Andrey
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203134411.10=
+92433-1-a.s.protopopov@gmail.com?part=3D3
