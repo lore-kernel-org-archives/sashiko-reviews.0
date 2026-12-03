@@ -1,68 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297789;
-	b=2PXW2lWjQDCo9PI+7uWmtbm5Xq45qWpQX+GV1LcLaQyg/+2IFp5Hjcz+KeQJRso+e+ly
-	 oba/ufDf5VitMLv5UTBFJ3ZN4yus1oBVC7xP1+CeFOuU7i6kfAO9Ug0E/EPcgBsI7N6EM
-	 uUY7Z2km/HWXdkb73VivQ3XbaPne7vSfYJ+6IiC6eH/2Gp4ngPVAegRWf04wrhtBJEpqa
-	 PmO0DYLG4IV4Bw47i4Q5EHjid400EAT6CqiCiK5qDb8pe3h92IjXoN72LVybLp/921Rr1
-	 eAGlba7LLJBGsxVcNolfb64EnDYNxVCJRvbSwhYZ+2xbYYxxhSYvmargeoeMB7PAz0A==
+	t=1796299601;
+	b=ot/v6xNbnHMLzuGOwsU2tCa4kjAIP9xvDEjCfeHKffb401Id3M3vYQhb3MMCsyYm2+rU
+	 UeB6a38ninNs0w7jq9o7EIv8WkSwUMMEN7HD3j5chhSRjFB7H3ipGA7RgVjrDFDJ3MpwE
+	 mQw+zyiRrf5Ogy2SJjwq9eu2RrmwE/jb9kGryOZcKYirXukeJg3TkswlkQGUBQ5hbh2g9
+	 tiNqNabhzhabM4Ci5jeVAunucYOwABZL8tcg+g4Gx9JldaHc2z/qsS0IhZAVmwcISX2fO
+	 jNtAlWN0/PEheQ4qB7APwW+p18mNylpCJOzct29yDEclieOgFWYfDBnLo1Zo04lT5cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297789;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=dYwIBCEncQrDfTTlUzWGoie4xOvXtVZbkg5ttPiKjNI=;
-	b=kvyKCSOgsq1ImYVt261WhOq1zrCAGXiOVi7ZEOJnuQ/E7nr3QCpO7emw60T08hbIvIBO
-	 XzZiFTZoVwBRe0DNQVj/Dap9GhK13NpsFj2EgnUIHcfnQqYgYxJ0gIT/ZuieWSCZhLu3r
-	 izMxLx2FcnwHlI3mc1Kto8h81laf3becNhNSwRXup6BUuGoDP0ZnvVKm6AR/sO3CDnZcV
-	 SqFPAu+gkHTXEG5FjY6ResIXDvvkfA2Gaunv7WM6WY2L/AK+o0wqul1p36pRE0WYFeStq
-	 1NQfJeQOOq8X1DNbc+ifNH0UwoZSP+fQuTO3ZflKbBpRr5LeSMmcXTebKYBKoHMKAXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299601;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Patchwork-Hint:Organization;
+	bh=jyb0JY7YccFBc3y+tmNO9WkFCw1Dl4VN8U+xcColFY4=;
+	b=Vk8i7yh0kgQbnTo6UWQIbS4B4YlaPlnKEIaNw7W0hb9HHKUG07uPJcRyazsmszQsLj6N
+	 lrpaxa/CK8EUyHZpfB9PRAvnyjc9qxw/pubXftuA4CUCQQmGRNxVyxircYGEN+hpw9nTh
+	 hHg6YSLq8LRfwctIkGG7TRY7caup0fkL2ns1LH6yWrCtYbLgM2wYizxVt7PrLcO3/Ffvo
+	 hkZTeckcGSY1v3UZbVzeWzs5idvxKQho8U3QPl66caqISyr6r93XoGovxjxoSVfNLAGSt
+	 ufLX07A9tt19mLz4kICBxqQLheFNRkvgQLqYKvS4QCZ/1AIusuX0pnIHoLjw/3KHQiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RkeDnRsY;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KcrsuB6P;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50794606A32F
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 11:36:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50794606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8795F606A334
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 12:06:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8795F606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=RkeDnRsY
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 780B34E41840;
-	Thu,  3 Dec 2026 11:36:27 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 435E8604ED;
-	Thu,  3 Dec 2026 11:36:27 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 783FE11EA18F7;
-	Thu, 03 Dec 2026 12:36:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796297782; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=dYwIBCEncQrDfTTlUzWGoie4xOvXtVZbkg5ttPiKjNI=;
-	b=RkeDnRsY8ztvGj5KzGFb2g5yfQD1QZtfRaB4AROxgX3Wg1wW/Akmv1WYNWwf7Aczvy9H78
-	R1LdNe11zFarQJppp/4UR2KhAnmLlUAMRfJO/TM8xYS7BJS/eWr2CiPN4hc4LdgDNeUJz3
-	kMfZ/Xv2qOMnCYx1pT6hnJ3tSm5UmVLP0EYGhFt5cMecyRIOUVizVkimxTXGxNigQgG6Wd
-	eOjSGWDJo9To9AsWE74+gqMZEac/ByyiPXIf8v/fwIsS9cw/dpr0tDC+qf08Y5p3t0YIU+
-	oY72XC31NusYKDatSJA6OHsVurHe9hDTmqYtw515++jJ+XUbptGxbxXGc9IrkA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: sashiko-bot@kernel.org
-Cc: "Pengji Li" <wjjsn@qq.com>,  linux-mtd@lists.infradead.org,
-  sashiko-reviews@lists.linux.dev,  "Richard Weinberger" <richard@nod.at>,
-  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Daniel Palmer"
- <daniel@0x0f.com>
-Subject: Re: [RFC PATCH] mtd: spinand: support FS35ND01G-S1Y2 with external ECC
-In-Reply-To: <sashiko-outbox-242390@kernel.org> (sashiko-bot@kernel.org's
-	message of "Tue, 01 Dec 2026 02:44:35 +0000")
-References: <tencent_3C5C30A7964DFBBF3EA5CD0136AB5ECDB20A@qq.com>
-	<sashiko-outbox-242390@kernel.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 03 Dec 2026 12:36:17 +0100
-Message-ID: <87ld66iojy.fsf@bootlin.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KcrsuB6P
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796299600; x=1827835600;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=9Nc9VSnL9tMwV0QhmH5Yv/jK77eBGAa6C9vPnknEZvY=;
+  b=KcrsuB6P8IAzixnIpbUUtv8KN2SWOo5Zm3qOjUGSLcKiF1gR3rwtMJ7f
+   BsA4VoUMUm0RAuzelPOvCOXOTM9fokn9RxTq6n3r15e2LaHA35/wXKBct
+   GDw10wGyMuKr8JVEiS7+0QlKS7/iJ6XBVm80RwC9z8Ce4QiGN+vwxenT2
+   trqXBobxQoWfnPtRcn7RARJy85w1kMEx4d/1bWZmvdmak/Dq1dx0MNV4e
+   +KJJ0tsGTSS/xPtjzByJYQOZ62bLoTe6cbGDZpVu6Lj9TTfNUBwDI+I9F
+   intMrrMXqNU/lln+tE3ogr+6YVSTMrLBu8JFmS5ZmIdGWhj7hr5pdJ7iU
+   g==;
+X-CSE-ConnectionGUID: Oj5mDw4+QrGpqkQLKM7ZMg==
+X-CSE-MsgGUID: I2pEpGBjReCyR/YwIuXkUQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="10884"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="10884"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:06:40 -0800
+X-CSE-ConnectionGUID: ItwIv950TlOUpmBijrz9tQ==
+X-CSE-MsgGUID: fjPbG1WnSbutwx45cyivSA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="14065187"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:06:39 -0800
+Date: Thu, 3 Dec 2026 14:06:34 +0200
+From: Ville =?iso-8859-1?Q?Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH v2 4/7] drm/i915/de: Use raw readl()/writel()/etc for
+ register access in display
+Message-ID: <axFbSu202RQ9CKFA@intel.com>
+References: <20261201192737.13451-1-ville.syrjala@linux.intel.com>
+ <20261201192737.13451-5-ville.syrjala@linux.intel.com>
+ <sashiko-outbox-244100@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -72,56 +81,171 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-244100@kernel.org>
+X-Patchwork-Hint: comment
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 
-On 01/12/2026 at 02:44:35 GMT, sashiko-bot@kernel.org wrote:
+On Tue, Dec 01, 2026 at 07:43:25PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] drm/i915/de: missing Wa_15015404425 flush in ptl_mmio_funcs
+>   on PTL A-step
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] mtd: spinand: foresee: duplicate write/update cache variants for
->   FS35ND01G
+That's pre-production hw. Don't care.
+
+> - [Low] drm/i915/de: missing assert_display_rpm_held() in 8-bit and
+>   16-bit MMIO helpers
+
+Could throw those in as a followup I suppose.
+
 > --
->
-> commit e64d1c9825a2af5d412fa5cb7462af483e0672e1
-> Author: Pengji Li <wjjsn@qq.com>
->
-> mtd: spinand: support FS35ND01G-S1Y2 with external ECC
->
-> This commit adds a SPINAND_NO_ON_DIE_ECC flag to reject on-die ECC
-> initialization when unsupported and adds support for the FORESEE
-> FS35ND01G-S1Y2 SPI NAND flash using external ECC.
->
-> Link: https://lore.kernel.org/linux-mtd/20210811084924.52293-1-daniel@0x0f.com/
->
->> diff --git a/drivers/mtd/nand/spi/foresee.c b/drivers/mtd/nand/spi/foresee.c
->> index 5ff18316092cd..90eddade6b47a 100644
->> --- a/drivers/mtd/nand/spi/foresee.c
->> +++ b/drivers/mtd/nand/spi/foresee.c
->> @@ -94,6 +94,21 @@ static int f35sqb002g_ecc_get_status(struct spinand_device *spinand, u8 status)
->>  	return -EINVAL;
->>  }
->>  
->> +static SPINAND_OP_VARIANTS(fs35nd01g_read_cache_variants,
->> +		SPINAND_PAGE_READ_FROM_CACHE_1S_4S_4S_OP(0, 2, NULL, 0, 0),
->> +		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_4S_OP(0, 1, NULL, 0, 0),
->> +		SPINAND_PAGE_READ_FROM_CACHE_1S_2S_2S_OP(0, 1, NULL, 0, 0),
->> +		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_2S_OP(0, 1, NULL, 0, 0),
->> +		SPINAND_PAGE_READ_FROM_CACHE_1S_1S_1S_OP(0, 1, NULL, 0, 0));
->> +
->> +static SPINAND_OP_VARIANTS(fs35nd01g_write_cache_variants,
->> +		SPINAND_PROG_LOAD_1S_1S_4S_OP(true, 0, NULL, 0),
->> +		SPINAND_PROG_LOAD_1S_1S_1S_OP(true, 0, NULL, 0));
->> +
->> +static SPINAND_OP_VARIANTS(fs35nd01g_update_cache_variants,
->> +		SPINAND_PROG_LOAD_1S_1S_4S_OP(false, 0, NULL, 0),
->> +		SPINAND_PROG_LOAD_1S_1S_1S_OP(false, 0, NULL, 0));
->
+> 
+> commit e8135e4c35609a69906e1d35188298d3836a144f
+> Author: Ville Syrjälä <ville.syrjala@linux.intel.com>
+> 
+> drm/i915/de: Use raw readl()/writel()/etc for register access in display
+> 
+> This commit replaces the remaining intel_uncore_{read,write}*() calls in
+> the display MMIO helpers with direct readb()/writeb()/readw()/readl()/
+> writel() accesses and implements Wa_15015404425 in intel_de.c for Lunar
+> Lake.
+> 
+> > diff --git a/drivers/gpu/drm/i915/display/intel_de.c b/drivers/gpu/drm/i915/display/intel_de.c
+> > index 658380cb8973b..d65f68b649d1d 100644
+> > --- a/drivers/gpu/drm/i915/display/intel_de.c
+> > +++ b/drivers/gpu/drm/i915/display/intel_de.c
+> [ ... ]
+> > @@ -149,6 +144,12 @@ int intel_de_wait_for_clear_ms(struct intel_display *display, intel_reg_t reg,
+> >  	return intel_de_wait_ms(display, reg, mask, 0, timeout_ms, NULL);
+> >  }
+> >  
+> > +static __always_inline void __iomem *
+> > +__intel_de_mmio_for_reg(struct intel_display *display, intel_reg_t reg)
+> > +{
+> > +	return display->mmio.regs + intel_reg_offset(reg);
+> > +}
+> > +
+> >  u8 intel_de_read8(struct intel_display *display, intel_reg_t reg)
+> >  {
+> >  	u8 val;
+> > @@ -156,7 +157,7 @@ u8 intel_de_read8(struct intel_display *display, intel_reg_t reg)
+> >  	/* this is only used on VGA registers (possible on pre-g4x) */
+> >  	drm_WARN_ON(display->drm, DISPLAY_VER(display) >= 5 || display->platform.g4x);
+> >  
+> > -	val = intel_uncore_read8(__to_uncore(display), reg);
+> > +	val = readb(__intel_de_mmio_for_reg(display, reg));
+> >  	trace_intel_reg_rw(false, reg, val, sizeof(val));
+> >  
+> >  	return val;
+> > @@ -167,7 +168,7 @@ void intel_de_write8(struct intel_display *display, intel_reg_t reg, u8 val)
+> >  	drm_WARN_ON(display->drm, DISPLAY_VER(display) >= 5 || display->platform.g4x);
+> >  
+> >  	trace_intel_reg_rw(true, reg, val, sizeof(val));
+> > -	intel_uncore_write8(__to_uncore(display), reg, val);
+> > +	writeb(val, __intel_de_mmio_for_reg(display, reg));
+> >  }
+> >  
+> >  u16 intel_de_read16(struct intel_display *display, intel_reg_t reg)
+> > @@ -177,7 +178,7 @@ u16 intel_de_read16(struct intel_display *display, intel_reg_t reg)
+> >  	/* this is only used on MCHBAR registers on pre-SNB */
+> >  	drm_WARN_ON(display->drm, DISPLAY_VER(display) >= 6);
+> >  
+> > -	val = intel_uncore_read16(__to_uncore(display), reg);
+> > +	val = readw(__intel_de_mmio_for_reg(display, reg));
+> >  	trace_intel_reg_rw(false, reg, val, sizeof(val));
+> >  
+> >  	return val;
+> 
 > [Severity: Low]
-> This isn't a bug, but fs35nd01g_write_cache_variants and
-> fs35nd01g_update_cache_variants are identical to write_cache_variants and
-> update_cache_variants already defined at the top of this file.  Could the
-> FS35ND01G-S1Y2 entry reuse write_cache_variants and update_cache_variants
-> directly?
+> Should intel_de_read8(), intel_de_write8(), and intel_de_read16() call
+> assert_display_rpm_held(display) like __intel_de_read() and
+> __intel_de_write() do?
+> 
+> Previously, intel_uncore_read8(), intel_uncore_write8(), and
+> intel_uncore_read16() checked assert_rpm_wakelock_held() via
+> GEN2_READ_HEADER and GEN2_WRITE_HEADER, so replacing them directly with
+> readb(), writeb(), and readw() drops the runtime PM wakelock assertion for
+> 8-bit VGA and 16-bit MCHBAR accesses.
+> 
+> [ ... ]
+> 
+> > @@ -533,11 +568,31 @@ static void lnl_mmio_write(struct intel_display *display, intel_reg_t reg, u32 v
+> >  #undef LNL_MMIO_FLAGS
+> >  
+> >  static const struct intel_mmio_funcs lnl_mmio_funcs = {
+> > -	.read_fw = i9xx_mmio_read_fw,
+> > +	.read_fw = lnl_mmio_read_fw,
+> >  	.read = lnl_mmio_read,
+> >  	.write = lnl_mmio_write,
+> >  };
+> >  
+> > +#define PTL_MMIO_FLAGS __MMIO_WAKELOCK
+> > +
+> > +static u32 ptl_mmio_read(struct intel_display *display, intel_reg_t reg)
+> > +{
+> > +	return __intel_de_read(display, reg, PTL_MMIO_FLAGS);
+> > +}
+> > +
+> > +static void ptl_mmio_write(struct intel_display *display, intel_reg_t reg, u32 val)
+> > +{
+> > +	__intel_de_write(display, reg, val, PTL_MMIO_FLAGS);
+> > +}
+> > +
+> > +#undef PTL_MMIO_FLAGS
+> > +
+> > +static const struct intel_mmio_funcs ptl_mmio_funcs = {
+> > +	.read_fw = i9xx_mmio_read_fw,
+> > +	.read = ptl_mmio_read,
+> > +	.write = ptl_mmio_write,
+> > +};
+> > +
+> [ ... ]
+> > @@ -571,7 +630,9 @@ void intel_de_init(struct intel_display *display)
+> >  		else
+> >  			display->mmio.funcs = &i9xx_mmio_funcs;
+> >  	} else {
+> > -		if (DISPLAY_VER(display) >= 20)
+> > +		if (DISPLAY_VER(display) >= 30)
+> > +			display->mmio.funcs = &ptl_mmio_funcs;
+> > +		else if (DISPLAY_VER(display) >= 20)
+> >  			display->mmio.funcs = &lnl_mmio_funcs;
+> >  		else
+> >  			display->mmio.funcs = &i9xx_mmio_funcs;
+> 
+> [Severity: Medium]
+> Does selecting ptl_mmio_funcs unconditionally for DISPLAY_VER(display) >= 30
+> drop Wa_15015404425 on Panther Lake systems where XE_DEVICE_WA(xe,
+> 15015404425) is active?
+> 
+> In xe_device_wa_oob.rules and xe_wa_oob.rules, 15015404425 is enabled for
+> PLATFORM(PANTHERLAKE) and only disabled once media_gt is at least stepping
+> B0 (and after xe_display_init_early() runs during probe):
+> 
+> drivers/gpu/drm/xe/xe_device.c:xe_device_probe() {
+> 	...
+> 	err = xe_display_init_early(xe);
+> 	if (err)
+> 		return err;
+> 	...
+> 	if (xe->tiles->media_gt &&
+> 	    XE_GT_WA(xe->tiles->media_gt, 15015404425_disable))
+> 		XE_DEVICE_WA_DISABLE(xe, 15015404425);
+> }
+> 
+> Before this change, display reads went through xe_mmio_read32() ->
+> mmio_flush_pending_writes(), which checked XE_DEVICE_WA(mmio->tile->xe,
+> 15015404425).  With ptl_mmio_funcs omitting __MMIO_READ_AFTER_WRITE_WA,
+> non-posted display reads on Panther Lake with an A-step media/compute die
+> (or during early display init) can overtake pending posted writes and
+> return stale register values.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261201192737.13451-1-ville.syrjala@linux.intel.com?part=4
 
-Yes, please.
+-- 
+Ville Syrjälä
+Intel
