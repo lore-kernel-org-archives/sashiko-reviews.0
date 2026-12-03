@@ -1,66 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.89
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262117;
-	b=w3r9v1QQpABG1bxkhZSFGnezu7nyjRGSt9g9/GT5oq4s7hInrKiLfQplEBxZQLJ28m6f
-	 YyXWVpcActWPjUeh/vL8V19Du5cKW+hyRHcw8qgKtD3ex8C2V5GZMLvI9TA00KM6Rt3Y5
-	 zKfkVDiMeYzyi/cRMvURd6DzvZo6XAauiGZ9Tb029G1EVfITTWWMIjyjKpP2xugU5HyaN
-	 U6wiJZ5NAelh6d76c6mJWPLewhPzrUi0HLH7BLq8z82H6d+Tb8afxKKXJxkAbs+3Bcs4K
-	 DNZemZgEs0CiQhVaAUxsI/l+NvgOqycJYYNTzoSfPOj0NgxUKYuMdm5PeK2KwuDo2gw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262117;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MRpw0TlJdr6fubQmJVDereROd9uF/mjbjZayf406qLE=;
-	b=1KRQ/0TbAn03tgnMx6Rhm96TpblJapymKuar/VYzw7KAOLAv9LuBlFCDdc3sajB3IQpF
-	 5YRDXIO/cWcjFWZFQ79yxFBzDiiWrY6kQdMyZMZmkwVsRGTfhoiKhADrS1tC7NrM8Fejx
-	 1wyxBEZ20jPTjxNGEhJjZ2lf/V8Zx1FmwuIJTRKu5UK0m+uXoXGGBIX7V6mgWtWNevRVq
-	 Q0yxLH6qx+yDLdS+nn6a1Tb9IovF9MFFP9e2BSYjJZrELorxyQ7w3gdmpeKv1VntUrw1n
-	 61nW4hhZSiksbryf8hrl8ERO5x4TyQsYs/o5npPqbu+CjDv8LTqB82cKqL3RYf7yNhQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U7A0QFm0;
-	arc=none smtp.remote-ip=95.215.58.89
-Received: from mta1.migadu.com (out-89.mta1.migadu.com [95.215.58.89])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796262142;
+	b=GmpFXNjUPNvb6jY1mSQUPjdc0OjIHgPu5XEPlmSCwd/KlON6W9FX9LIYmEdmY7jjbbLm
+	 q/IK2twi+geKoV5yme1bn7RtlNX+yUHZNxILBY2KqGhZP8hZiSoaKAV7R3tnwg8rEP4cJ
+	 tjZyDAsnGFW5WPdCqMarFpMqdsUfFBI2keBjZKHJkDMVqIcp77z2DVX/lNrIb8Z73xDLe
+	 qs1XJSnAfNLqqijoFovWjFZmTGfDgefYYifHBMh2GxwVTpEJWhMKe+s7yQmiwTCte0VAr
+	 eUlOdstPd1TaCWQOYJa8b9rGmV4dWgl7SQiZZtT6UDaBzcjpLjbBMC+tAFyhMiYMVNA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796262142;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Importance:User-Agent:X-Mailer;
+	bh=orw5I/1LOWgBs/DPhDx2HXT+sg+lpipm3cwI8g/plLY=;
+	b=T4S6m19BOld+HJYoFOyAcb7yY9/OBgbLUXFHQtajb4JCO7z/zIY7x0VCJUwY+aeNfnBY
+	 9g5OAOFZ6igV/JEf1Gn1BcXx2Grr273zL5U0dEITiW0TMkd7u8meytg4YoXjCzDRjPrO/
+	 7Msmxf0UkUDd7vMnAZ2gY4BpTNaovn5rESst5gcBwYlL35gEUodNGI4IztoIc7j0gSRZM
+	 Uzi8Zh4rJjg/J2MDix++MsWqDzBPQOC+UJvnxsGJh7MRoQb8qH+Qd91FoLBxaamPPwNVu
+	 /R/vO6scOKd1qi9tL5FMKuRxK3cJJQEG41YtMMNoBJX2YvPgEntGf1E6iNsRyp2nDMQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=asgari.net;
+	spf=pass smtp.mailfrom=asgari.net;
+	dkim=pass header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=IIW58Ixa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.50
+Received: from sender-of-o50.zoho.eu (sender-of-o50.zoho.eu [136.143.169.50])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B155E606A32F
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 01:41:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B155E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE63606A322
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 01:42:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FE63606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=asgari.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asgari.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U7A0QFm0
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=cVWuZQNVIBnD+LRak2dljK+D7PSJonynZ3N86Tmb+gc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796262114; v=1; x=1796866914;
- b=U7A0QFm0SSr6Z17otSKUbIFGIGWrVYF7nyWGuDMtpOnmYZQrk0XMzTtPMKJywdtOVUSbRfxA
- JUmyO40Cuw1e5SyKKqmqCXxthdH0N6swRLCSNZf0n2nhIxrkbiUvRNnskGlRL1qTrGBVZOueQCp
- SqJ/32d+TNjtXSCXEq5GtXxU=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 3245349a441b6b35;
-	Thu, 03 Dec 2026 01:41:54 +0000
-X-Mizu-Trace-ID: 3245349a441b6b35
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: chenhuacai@kernel.org,
-	yangtiezhu@loongson.cn
-Cc: sashiko-reviews@lists.linux.dev,
-	hengqi.chen@gmail.com,
-	loongarch@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 6/6] LoongArch: BPF: Add support for arena atomics
-Date: Wed,  2 Dec 2026 17:41:39 -0800
-Message-ID: <20261203014139.7077-1-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-243049@kernel.org>
-References: <sashiko-outbox-243049@kernel.org>
+	dkim=pass (1024-bit key) header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=IIW58Ixa
+ARC-Seal: i=1; a=rsa-sha256; t=1796262116; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=K4IvAWs/aXVPu3HUhLBSA+hD4r2/F6+FrnWUHekbUkyFV67FGGPsET1MTCo0CqoicLggsgsdyBsadeg8H7jJjdTMrVg2U4tkLXRqQe/UCJq+NGxq1Y5Jlu+T6KvsadSyg9BxeWTJUaPp+qkqg/J6kXnuDgsIlOiZZdlIHNZXqKY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1796262116; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=orw5I/1LOWgBs/DPhDx2HXT+sg+lpipm3cwI8g/plLY=; 
+	b=hW/DF3FPDGFdph93dG02+zIWnj7ilnqa3KOlip0etj5T2swPAiBwDrZFsBREMAVzAYnCIoTAed4vAcx78DnozgIepYvvHYj8AGoETprwiEjGCkAQ3ocnujUJzNIuhYhWIhnGSbm0w8aD3FCrknHELl7DNqM51fC7VtsztJrh/eA=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=asgari.net;
+	spf=pass  smtp.mailfrom=alireza@asgari.net;
+	dmarc=pass header.from=<alireza@asgari.net>
+DKIM-Signature: a=rsa-sha256; b=IIW58IxaVdfR6V9TWFpUSQN0HEd3wthc/0BfEAqi3Ga7EzRNmJRX7z91GYJtTX87lXFiE6ixWIMdWR20tvL2/FLPAO9LQE3HqpvIVPOLM2AW0LT9stHsSeOwaVI7impFAfaXxik4HwS5a8K2mNPdlbVdM3T5uD7zOFY09lRUTvc=; c=relaxed/relaxed; s=zmail; d=asgari.net; v=1; bh=orw5I/1LOWgBs/DPhDx2HXT+sg+lpipm3cwI8g/plLY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: from mail.zoho.eu by mx.zoho.eu
+	with SMTP id 1796262114126476.69659064350776; Thu, 3 Dec 2026 02:41:54 +0100 (CET)
+Date: Thu, 03 Dec 2026 02:41:54 +0100
+From: Alireza Asgari <alireza@asgari.net>
+To: "sashiko-reviews" <sashiko-reviews@lists.linux.dev>
+Cc: "linux-mm" <linux-mm@kvack.org>, "Johannes Weiner" <hannes@cmpxchg.org>,
+	"Michal Hocko" <mhocko@kernel.org>,
+	"Roman Gushchin" <roman.gushchin@linux.dev>,
+	"Shakeel Butt" <shakeel.butt@linux.dev>,
+	"Muchun Song" <muchun.song@linux.dev>,
+	"Andrew Morton" <akpm@linux-foundation.org>,
+	"David Hildenbrand" <david@kernel.org>,
+	"Pablo Neira Ayuso" <pablo@netfilter.org>,
+	"Florian Westphal" <fw@strlen.de>, "Phil Sutter" <phil@nwl.cc>,
+	"Shuah Khan" <shuah@kernel.org>, "Tejun Heo" <tj@kernel.org>,
+	"Vladimir Davydov" <vdavydov.dev@gmail.com>,
+	"Chris Down" <chris@chrisdown.name>,
+	"Zhang Jiao" <zhangjiao2@cmss.chinamobile.com>,
+	"Song Hu" <husong@kylinos.cn>, "mkoutny" <mkoutny@suse.com>
+Message-ID: <1a23990b341.538cb63d694246.6721988007107514205@asgari.net>
+In-Reply-To: <sashiko-outbox-217804@kernel.org>
+References: <20261115-b4-nfqueue-memory-accounting-v1-0-b9cc30819997@asgari.net> <20261115-b4-nfqueue-memory-accounting-v1-9-b9cc30819997@asgari.net> <sashiko-outbox-217804@kernel.org>
+Subject: Re: [PATCH RFC nf-next 9/9] selftests: netfilter: exercise nfqueue
+ memory accounting
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -70,54 +78,289 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Importance: Medium
+User-Agent: Zoho Mail
+X-Mailer: Zoho Mail
 
-On 2026/12/1 10:11, sashiko-bot@kernel.org wrote:
-> Can an unaligned BPF_PROBE_ATOMIC read-modify-write access trigger a kernel
-> Oops in do_ale() instead of recovering through ex_handler_bpf()?
->
-> check_ptr_alignment() returns 0 unconditionally for PTR_TO_ARENA, so the
-> verifier allows unaligned arena addresses to reach the atomic instructions
-> emitted by emit_atomic_rmw().  On LoongArch, AM* atomic instructions require
-> natural alignment and raise EXCCODE_ALE when unaligned.
->
-> However, neither do_ale() nor emulate_load_store_insn() consults
-> fixup_exception(regs) on kernel alignment faults:
+Thanks for the review.
 
-Yes, this is a real issue. I reproduced it with an atomic one byte off
-an aligned arena address, the kernel panics at the first amadd_db.w:
+> Does queue.configure() fail with EOPNOTSUPP instead of skipping on 32-bit
+> kernels?
 
-  Kernel ale access[#1]:
-  ...
-    ERA: ffff8000020136f4 bpf_prog_53d40cccca5faaf3_unaligned+0x10c/0x284
-  ESTAT: 00090000 [ALE] (IS= ECode=9 EsubCode=0)
-   BADV: ffff80008d600001
-  ...
-  Kernel panic - not syncing: Fatal exception
+Yes. On 32-bit, v1 returns EOPNOTSUPP for growth charged to a cgroup,
+but the userspace test expects ENOMEM. My 32-bit run only exercised
+KUnit. I'll update the userspace test to cover the behavior we settle
+on for v2.
 
-The exception table entry added by this patch is fine, the problem is
-that the trap code never looks it up for ALE. This is fixed by Tiezhu's
-patch "LoongArch: Call fixup_exception() for unaligned accesses", which
-calls fixup_exception() on the failure paths of do_ale() and
-emulate_load_store_insn():
+I'll also make the test skip when the kernel lacks the required
+NFQUEUE or nftables support. For the cgroup cases, I'll check for a
+usable delegated cgroup v2 subtree and share the setup and cleanup
+between the two tests. I'll look at the existing Python netns and
+kselftest helpers for that rewrite.
 
-https://lore.kernel.org/loongarch/20261203012908.27076-1-yangtiezhu@loongson.cn/
-
-With that patch, a new arena_atomics/unaligned subtest (32-bit fetch
-add and fetch or, 64-bit xchg and cmpxchg, all one byte off) passed on
-Loongson-3C6000, with both CONFIG_ARCH_STRICT_ALIGN=y and
-CONFIG_ARCH_STRICT_ALIGN=n:
-
-  $ sudo ./test_progs -a arena_atomics/unaligned
-  #3/10    arena_atomics/unaligned:OK
-  #3       arena_atomics:OK
-  Summary: 1/1 PASSED, 0 SKIPPED, 0/0 FAILED
-
-The test is archived in the v1 thread of that patch:
-
-https://lore.kernel.org/loongarch/20261202134056.40836-1-dongtai.guo@linux.dev/
-
-I will send it formally after the LoongArch BPF JIT support is merged.
+The reparenting case currently reuses the aggregate-limit case's
+cgroup immediately after closing its queues. Queue destruction is
+asynchronous, so that assumes the previous charges have gone away.
+I'll give the two cases separate budgets.
 
 Thanks,
-George
+Alireza
+
+
+
+
+From:  <sashiko-bot@kernel.org>
+To: "Alireza Asgari"<alireza@asgari.net>, <linux-mm@kvack.org>
+Cc: "Johannes Weiner"<hannes@cmpxchg.org>, "Michal Hocko"<mhocko@kernel.org=
+>, "Roman Gushchin"<roman.gushchin@linux.dev>, "Shakeel Butt"<shakeel.butt@=
+linux.dev>, "Muchun Song"<muchun.song@linux.dev>, "Andrew Morton"<akpm@linu=
+x-foundation.org>, "David Hildenbrand"<david@kernel.org>, "Pablo Neira Ayus=
+o"<pablo@netfilter.org>, "Florian Westphal"<fw@strlen.de>, "Phil Sutter"<ph=
+il@nwl.cc>, "Shuah Khan"<shuah@kernel.org>, "Tejun Heo"<tj@kernel.org>, "Vl=
+adimir Davydov"<vdavydov.dev@gmail.com>, "Chris Down"<chris@chrisdown.name>=
+, "Zhang Jiao"<zhangjiao2@cmss.chinamobile.com>, "Song Hu"<husong@kylinos.c=
+n>, <mkoutny@suse.com>
+Date: Mon, 16 Nov 2026 23:34:57 +0100
+Subject: Re: [PATCH RFC nf-next 9/9] selftests: netfilter: exercise nfqueue=
+ memory accounting
+
+ > Thank you for your contribution! Sashiko AI review found 5 potential=20
+ > issues to consider:=20
+ > - [Medium] selftests: netfilter: missing kernel config skip checks in=20
+ >  Traffic.__init__()=20
+ > - [Medium] selftests: netfilter: broken cgroup v2 discovery and=20
+ >  migration in reservation()=20
+ > - [Medium] selftests: netfilter: unhandled EOPNOTSUPP on 32-bit kernels=
+=20
+ >  in reservation()=20
+ > - [Low] selftests: netfilter: hand-rolled TAP runner and netns setup in=
+=20
+ >  main()=20
+ > - [Low] selftests: netfilter: unrefunded queues before cgroup reuse in=
+=20
+ >  reservation()=20
+ > --=20
+ > =20
+ > commit 4752a896acbd3189476bf1437e148eaf01569f85=20
+ > Author: Alireza Asgari <alireza@asgari.net>=20
+ > =20
+ > selftests: netfilter: exercise nfqueue memory accounting=20
+ > =20
+ > This commit adds a raw-Netlink NFQUEUE selftest exercising packet memory=
+=20
+ > retention, resizing, payload replacement, segmentation, and cgroup v2 me=
+mory=20
+ > reservation accounting.=20
+ > =20
+ > > diff --git a/tools/testing/selftests/net/netfilter/nft_queue_memory.py=
+ b/tools/testing/selftests/net/netfilter/nft_queue_memory.py=20
+ > > new file mode 100755=20
+ > > index 0000000000000..35ae4db09a484=20
+ > > --- /dev/null=20
+ > > +++ b/tools/testing/selftests/net/netfilter/nft_queue_memory.py=20
+ > =20
+ > [ ... ]=20
+ > =20
+ > > +    def stats(self):=20
+ > > +        path =3D Path("/proc/self/net/netfilter/nfnetlink_queue")=20
+ > > +        for line in path.read_text().splitlines():=20
+ > > +            values =3D [int(value) for value in line.split()]=20
+ > > +            if values[0] =3D=3D self.number:=20
+ > > +                return values=20
+ > > +        raise AssertionError("bound queue missing from procfs")=20
+ > > +=20
+ > > +=20
+ > > +class Traffic:=20
+ > > +    def __init__(self):=20
+ > > +        self.rx =3D socket.socket(socket.AF_INET, socket.SOCK_DGRAM)=
+=20
+ > > +        self.rx.bind(("127.0.0.1", 0))=20
+ > > +        self.destination =3D self.rx.getsockname()=20
+ > > +        rules =3D f"""table ip nfq_memory {{=20
+ > > + chain output {{=20
+ > > +  type filter hook output priority 0; policy accept;=20
+ > > +  udp dport {self.destination[1]} queue num 1=20
+ > > + }}=20
+ > > +}}=20
+ > > +"""=20
+ > > +        subprocess.run(["nft", "-f", "-"], input=3Drules, text=3DTrue=
+, check=3DTrue)=20
+ > =20
+ > [Severity: Medium]=20
+ > Does Traffic.__init__() fail with an unhandled CalledProcessError instea=
+d of=20
+ > skipping when the kernel lacks nftables or nft_queue support?=20
+ > =20
+ > main() instantiates Traffic() before the test loop without catching=20
+ > subprocess.CalledProcessError, so a missing CONFIG_NF_TABLES,=20
+ > CONFIG_NF_TABLES_IPV4, or CONFIG_NFT_QUEUE aborts the script with exit c=
+ode 1=20
+ > (and leaks self.rx because contextlib.closing() is never entered) rather=
+ than=20
+ > returning the kselftest skip code 4.  Likewise, if=20
+ > CONFIG_NETFILTER_NETLINK_QUEUE or CONFIG_PROC_FS is disabled, Queue.__in=
+it__(),=20
+ > Queue.request(), or Queue.stats() raises OSError or TimeoutError, which =
+main()=20
+ > reports as test failures rather than skips.=20
+ > =20
+ > [ ... ]=20
+ > =20
+ > > +def reservation(traffic, parent):=20
+ > > +    if not parent:=20
+ > > +        return "supply --cgroup with a delegated cgroup v2 parent in =
+a test guest"=20
+ > > +    parent =3D Path(parent).resolve()=20
+ > > +    check("memory" in (parent / "cgroup.subtree_control").read_text()=
+.split(),=20
+ > > +          "parent must already delegate the memory controller")=20
+ > > +    membership =3D next(line[3:] for line in Path("/proc/self/cgroup"=
+).read_text().splitlines()=20
+ > > +                      if line.startswith("0::"))=20
+ > > +    original =3D Path("/sys/fs/cgroup") / membership.lstrip("/")=20
+ > > +    group =3D parent / f"nfq-memory-{os.getpid()}"=20
+ > > +    group.mkdir()=20
+ > > +    try:=20
+ > > +        (group / "memory.max").write_text(str(64 << 20))=20
+ > > +        (group / "cgroup.procs").write_text(str(os.getpid()))=20
+ > =20
+ > [Severity: Medium]=20
+ > Can reservation() and reservation_startup() fail with EBUSY or StopItera=
+tion,=20
+ > and are they ever exercised by default kselftest runs?=20
+ > =20
+ > Standard kselftest runs do not pass --cgroup, and main() never probes=20
+ > /sys/fs/cgroup by default, so both cgroup tests are unconditionally skip=
+ped.=20
+ > When --cgroup is passed and the test process starts inside that non-root=
+=20
+ > delegated parent cgroup (original =3D=3D parent), parent has memory enab=
+led in=20
+ > cgroup.subtree_control and a child directory (group), so migrating the p=
+rocess=20
+ > back to original / "cgroup.procs" while group still exists violates the =
+cgroup=20
+ > v2 no-internal-processes rule and fails with OSError(EBUSY), including i=
+n the=20
+ > finally block where it prevents group.rmdir() from running.=20
+ > =20
+ > In addition, check("memory" in ...) fails the test with AssertionError i=
+nstead=20
+ > of enabling +memory or skipping when the controller is not delegated,=20
+ > next(... if line.startswith("0::")) raises an uncaught StopIteration if =
+cgroup=20
+ > v2 is not mounted, and original hardcodes /sys/fs/cgroup even when --cgr=
+oup=20
+ > points to a different mount point.=20
+ > =20
+ > > +        with contextlib.closing(Queue()) as queue:=20
+ > > +            try:=20
+ > > +                queue.configure(1 << 20, bind=3DTrue)=20
+ > > +            except OSError as error:=20
+ > > +                check(error.errno =3D=3D errno.ENOMEM, f"unexpected B=
+IND refusal: {error}")=20
+ > =20
+ > [Severity: Medium]=20
+ > Does queue.configure() fail with EOPNOTSUPP instead of skipping on 32-bi=
+t=20
+ > kernels?=20
+ > =20
+ > In mm/memcontrol.c, mem_cgroup_reservation_resize() returns -EOPNOTSUPP =
+when=20
+ > !IS_ENABLED(CONFIG_64BIT) and res->objcg is non-NULL during positive=20
+ > reservation growth.  Because the script runs in an unshared network name=
+space,=20
+ > instance_create() initializes inst->memcg via mem_cgroup_reservation_ini=
+t(),=20
+ > causing reservation(), reservation_startup(), and any test started insid=
+e a=20
+ > non-root cgroup (such as a systemd slice) to raise OSError(EOPNOTSUPP) o=
+n=20
+ > 32-bit kernels and fail instead of skipping.=20
+ > =20
+ > [ ... ]=20
+ > =20
+ > > +            check(queues and refused is not None,=20
+ > > +                  "expected successful queues followed by aggregate r=
+efusal")=20
+ > > +            queues[0].configure(0)=20
+ > > +            refused.configure(4096, bind=3DTrue)=20
+ > > +        # Reparent an occupied reservation, then grow and refund it i=
+n its parent.=20
+ > > +        (group / "cgroup.procs").write_text(str(os.getpid()))=20
+ > > +        with contextlib.closing(Queue()) as queue:=20
+ > > +            queue.configure(32, bind=3DTrue)=20
+ > > +            (original / "cgroup.procs").write_text(str(os.getpid()))=
+=20
+ > > +            group.rmdir()=20
+ > > +            queue.configure(64)=20
+ > > +            queue.configure(0)=20
+ > =20
+ > [Severity: Low]=20
+ > Does leaving the ExitStack block without calling configure(0) on queues[=
+1:]=20
+ > and refused leave 63 MiB charged to group when the reparenting test star=
+ts?=20
+ > =20
+ > Closing a queue socket without shrinking its limit to 0 first defers=20
+ > mem_cgroup_reservation_destroy() to instance_destroy_work() via=20
+ > queue_rcu_work().  Until the RCU grace period and workqueue finish, 63 M=
+iB of=20
+ > the 64 MiB memory.max limit remains charged, which can cause the subsequ=
+ent=20
+ > queue.configure(32, bind=3DTrue) call (which uses GFP_NOWAIT try_charge(=
+) without=20
+ > draining remote per-CPU stock caches, especially on 64K-page kernels whe=
+re=20
+ > MEMCG_CHARGE_BATCH is 4 MiB) to fail with ENOMEM and causes group.rmdir(=
+) to=20
+ > reparent the dying queues alongside the 32-slot queue.  Calling configur=
+e(0) on=20
+ > each open queue before closing makes the refund synchronous.=20
+ > =20
+ > [ ... ]=20
+ > =20
+ > > +def main():=20
+ > > +    parser =3D argparse.ArgumentParser(description=3D__doc__)=20
+ > > +    parser.add_argument("--cgroup")=20
+ > > +    parser.add_argument("--inside-netns", action=3D"store_true", help=
+=3Dargparse.SUPPRESS)=20
+ > > +    args =3D parser.parse_args()=20
+ > > +    if not all(shutil.which(tool) for tool in ("nft", "ip", "unshare"=
+)):=20
+ > > +        print("1..0 # SKIP nft, ip and unshare are required")=20
+ > > +        return 4=20
+ > > +    if not args.inside_netns:=20
+ > > +        probe =3D subprocess.run(["unshare", "-n", "true"], capture_o=
+utput=3DTrue)=20
+ > > +        if probe.returncode:=20
+ > > +            print("1..0 # SKIP cannot create a network namespace")=20
+ > > +            return 4=20
+ > > +        return subprocess.call(["unshare", "-n", sys.executable,=20
+ > > +                                str(Path(__file__).resolve()), "--ins=
+ide-netns",=20
+ > > +                                *(["--cgroup", args.cgroup] if args.c=
+group else [])])=20
+ > =20
+ > [Severity: Low]=20
+ > Could this test use the shared Python kselftest helpers in=20
+ > tools/testing/selftests/net/lib/py/ (ksft.py and netns.py) and factor th=
+e=20
+ > duplicated cgroup setup in reservation() and reservation_startup() into =
+a=20
+ > shared helper?=20
+ > =20
+ > Using the shared harness avoids hand-rolling namespace creation and KTAP=
+=20
+ > formatting (where early skips omit the "TAP version 13" header and multi=
+line=20
+ > exception messages print without a "#" prefix).=20
+ > =20
+ > --=20
+ > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261115-b4-nfqu=
+eue-memory-accounting-v1-0-b9cc30819997@asgari.net?part=3D9=20
+ >=20
+
+
