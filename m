@@ -1,145 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.181
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796286338;
-	b=GmTy0fu14Dk3Yj0aXYFRaTbWgd+6Snxu6LPQ6YImxvNmI8v2iAHnrnfxFeloNmfZflm1
-	 7m1i/6s6s549fOomROqHX0+y75jb7jgByAUQHHv5vlk9RTyNhYJ4iOcOlry2k99lqGoQJ
-	 Onu3KSH7pqZ3hKK2ksgCrkILm6CC8PJ4Xl3o4nGFrGYI+GkEEkMxhNopqRzu19xC32Vgy
-	 K6J75A7EvgdGfv0xQSgRonRqadcEBHbiAbUBtbYaV7lVls47I+Sgcp75qJx5P+UaZm8vP
-	 BHrBtes2hBXGirU8a/RK6WycDJKIwhPqYfCGhTJwTJ+JEA1pBht9vRVi4MzeptWaIAA==
+	t=1796286690;
+	b=GlJPZQ3C2zhLFlI4ZDNkPNmv54Ov+BIjsJxxzZ3INBX64SKuoKyLU3XkmrfC1Zki/CXo
+	 2EgR968pVJ2HvXQHRnZDqehic2JZYZDufMmQBKQ44PPI8MIVnUIUc/9p80TR1GLMCIN8T
+	 m9/OPNIfDsm4wOSqvuHH7d9xweyiXW+F1h+dk+LQ9dl5wmZRhshyejy4bosLDxh2WWuTd
+	 X0UYh3UIEK6Ny8BL+t1eNaH3rNu0El6EaWE6r4nM85BzWC8GZBApUSkgGUPrjuhnkKuSp
+	 d+fExAmhG+XT+91+44OdI3+XTOi3DYrn5OJO6jfZLQ1Mg/wmmu7t4z2Y/Rq7zbhEsqg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286338;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:
-	 Content-Language:To:References:CC:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=FUTQlrRhe2zWWjpRDHaozIo71/PNiuY6MMxUg/Cxwjo=;
-	b=VJFPE+t+av6kYMFOFfpdaRxrHfBGbqgKC8vUcKNPCjWA+XpEvr22R4JS5rYB6bDnyhJ8
-	 5LUxk6ue5M4v5dUlSFKXWPkTuz3u2kJ+lNvkgsb/mejZwRGtKD8pUe7FaAcovT8tcyvMG
-	 017PE9CPXIlJHD13jwKll8sQ287W6lzw/jV+gaj65fSBYCR9OiTMw7/rFv12ktPslQ8zT
-	 XwV1jGpnsiZmY10MVIneq9Xvri8eDXLKct4gSMltssmblt0sov+jXdeZoVFqkvPxoTYGI
-	 fxL9cy+4uRJ0hNAkt0Hj/WhWcKF1vcrVrK5boRF1bNSqsIlZixvVYPNUkKrD6NEhD8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286690;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=E18YeH9j5pYDm0S+51zixdSnTUuNjQAEkE/DfSY2CHs=;
+	b=0Hq+MhHvGl626sVMxpZM0rLwmCl10cm1G2jDpkbCexk9nco/y2Phg70T1chgbkiXPbfO
+	 Q4pnqJw07FLgWnAAr8MFq0862s0M3wtTtVdNFjOSxEeEFiWKLaQ5oepydvGk9HQLFchOd
+	 HWU+OL2FZGYXFhFgmIHGcj2+fAVg7QWC4SgS6nVIciqciVSyFRyCLXm2S1RK+a7hgN17T
+	 nwZaQQsqsu9hk/6L37zGAiS1p9BkhpglQfeIuARkoactm8LcwJJOTqO9HRreKPz7ZECOu
+	 1QZg2ezsSP8v0X50p1QH14aIKRYTaJ3lHtjTnMC99eub8zETdc2PZPPcv9oC0UyoTXQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ioLNiSU3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lVxbCb/0";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB2A606A322
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 08:25:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEB2A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93AC9606A32C
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 08:31:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93AC9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ioLNiSU3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lVxbCb/0
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3282db206d3so2327560eec.0
+        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 00:31:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796286689; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IPaN0AtdzoiGSBQEFrk3PHCKjqzlDugTHreCkq7kR+iw4DMDDDxojz2k7RjKDi646a
+         MFpS9ivZXl+mwHdJTuuqGIpW7QzjcgqeCF0C8Fn8r7juuBA9YCcFlyG9dXzpkPZJMDZA
+         b9mK4mIXyyR4fIUWjPUnYLMcRqHGYSDfgNEMugEgcLLgP8GDBmunemBQgEuMVWsSJv+J
+         dj9iaMr+8LhQHlbzTdnQ96yEu+73bLwDq2wN3Wq4ZPVNPbY0orB7dKCcykNHVpS481g0
+         Roj4uvDSFq3Xni8taxuyTohhm4rXS5oDb6TdGk6ba42qA02jbaOhdQGhtNcDFS+kV47Q
+         YaHg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=E18YeH9j5pYDm0S+51zixdSnTUuNjQAEkE/DfSY2CHs=;
+        fh=EtSRKTdzBJlCJWD/dsrLRrD1Ar7bBWD8vS87NoUxsRc=;
+        b=q+o2utEKDk9BbpKWzecKrcTwnARn7+rM4Or6CX60DxuakfFnaakyQqEXrF04zsGPeI
+         kHhSNOTL59IzmOV+hDDLo1dfhZlM6X9eBFfptmoGGcnEbwLH6T9E13pjABHPbrYfVHS2
+         Xc5PCejWjJUnkraFIt2gNKGkt1H7qImVZalClBQ1hZfTk/THQhQuLh07go3/tnIewoMP
+         0z/cqmATi/sH2gluGyUkTHVQ0guZgrSARj+ASD1dJgVytNDWiuFx0DMX1uXRNywe70BW
+         eHPpV7M+5euEJG6E44B6UDjPf4febygyx8MSu1cKLtWaW3dD+BGGqkG2DG/bQK9eZ8dO
+         DepA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796286338; x=1827822338;
-  h=message-id:date:subject:to:references:cc:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=FUTQlrRhe2zWWjpRDHaozIo71/PNiuY6MMxUg/Cxwjo=;
-  b=ioLNiSU3E6vHu27ejz3azQVFPPKWs+nBERKnlGeH8Fd//r9VSWeekbje
-   RwQKWZix2+3NNqAd8Z6drUM9Z62WlC9+P0LMDifSbRd59Lq5VY9EI7Xeb
-   8nwAavaJiH5luIfbjoyBhs95N9stdg7vDiV990pR2EUahhpErj4zq9uco
-   WQaFsA9e5V6qlURWcWiZV7uEq9ZjhVBj0FycK3UK1/rGk73rQHLtKRchu
-   w7FoP5ADlCozmKCwoo7g8GOF+zj0QZy6Fjtmw2ZNvdwsWsSQPlldHfOp7
-   mCBKESmeK4w+KczY73GcGLzxAsBILQcG4/xvwuCDdxdFhBoJy3uyenn5x
-   g==;
-X-CSE-ConnectionGUID: lOYXGVaMSJOalZr1TSmNDA==
-X-CSE-MsgGUID: OoanprlQQyyjqvG5P6MakQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5123561"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5123561"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 00:25:36 -0800
-X-CSE-ConnectionGUID: UORmhOzBT32kfTajd/VdCQ==
-X-CSE-MsgGUID: LHVGK8CyTYei0g6DTJCTXA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="15395943"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 00:25:35 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 00:25:34 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 3 Dec 2026 00:25:34 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.17)
- by edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 3 Dec 2026 00:25:33 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sY5+evnnaKiIeD5Ta3bfhFqtOS4KPi/TFVFHQGdeyA+mG0s11n1oAP/fFXEFIkPpkXeK6GVqi3cMzsYAFANN6kQUnSqjsvabMatfEmEYVkzfygFMBslxqalcyhhLFFpEUH5P/v4xSwyzt+IaBO0rg230Dq4uyklxLUfBE9aZE6jHbPjnZ9Sh/jDwuAB/sVnOGyILAI6Pk6tEFaL5B3RWw0WXOnQUVJOinfPTU2P+qcK03P7CsEe3bZmBKg67iebR5irHAlzx/JEfjD0FHcX2OHwgadqU47wONi4g8oQNRA1n4aN3D5d/CwhrKgFb4St9kWl8B0tmIwQfqBb8/ylMIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FUTQlrRhe2zWWjpRDHaozIo71/PNiuY6MMxUg/Cxwjo=;
- b=uHq9abnAm5T3YMI3oMgAfiTew05+wU6UslhXuHesWtrWH0A29RSOiWkZhiyBNvChyRif8RrqBShObyfJggTSoh4/iqeodqdTTSnb7mKmEi2oq8qa4u0BUTk5vrWzRsv5wKsZw2II2pruAF/ZEE9PNIY/YPppqXYTbOoE0rOYvfevuz+3hW3tD6RNrohIRw+fh34VR7sWh5T7pcWCZMGj2UD6Ltx7i/urkwlBV9FFFE1Wtk5A4nR8SfXHkPDRxHu4l8UDfIF8vTbKzko6V95Ug+29Z09oRt1KJNf7X/2RqFW7ZPyWrQhrd3iZ+cHzmh0oTCwWddda6q+apTVq7zKdTw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CY8PR11MB7846.namprd11.prod.outlook.com (2603:10b6:930:79::14)
- by CYYPR11MB8432.namprd11.prod.outlook.com (2603:10b6:930:be::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 08:25:25 +0000
-Received: from CY8PR11MB7846.namprd11.prod.outlook.com
- ([fe80::cae0:d05c:b2fc:c395]) by CY8PR11MB7846.namprd11.prod.outlook.com
- ([fe80::cae0:d05c:b2fc:c395%7]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
- 08:25:25 +0000
-Message-ID: <6294e225-2479-4bfc-b4d5-60d290f74009@intel.com>
-Date: Thu, 3 Dec 2026 00:25:21 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] KVM: VMX: Re-inject an ICEBP #DB as a privileged
- software exception
-Content-Language: en-US
-To: <sashiko-reviews@lists.linux.dev>, <kvm@vger.kernel.org>
-References: <20261202080224.4165883-1-sohil.mehta@intel.com>
- <20261202080224.4165883-4-sohil.mehta@intel.com>
- <sashiko-outbox-245215@kernel.org>
-CC: Paolo Bonzini <pbonzini@redhat.com>, Sean Christopherson
-	<seanjc@google.com>, Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner
-	<tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin"
-	<hpa@zytor.com>, Xin Li <xin@zytor.com>, Peter Zijlstra
-	<peterz@infradead.org>, Andrew Cooper <andrew.cooper3@citrix.com>, "Tom
- Lendacky" <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
-	Shivansh Dhiman <shivansh.dhiman@amd.com>, David Woodhouse
-	<dwmw@amazon.co.uk>, Chao Gao <chao.gao@intel.com>, Binbin Wu
-	<binbin.wu@linux.intel.com>, Maciej Wieczor-Retman
-	<maciej.wieczor-retman@intel.com>, "Chang S . Bae"
-	<chang.seok.bae@intel.com>, Yosry Ahmed <yosry@kernel.org>, David Matlack
-	<dmatlack@google.com>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>
-From: Sohil Mehta <sohil.mehta@intel.com>
-In-Reply-To: <sashiko-outbox-245215@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR03CA0054.namprd03.prod.outlook.com
- (2603:10b6:a03:33e::29) To CY8PR11MB7846.namprd11.prod.outlook.com
- (2603:10b6:930:79::14)
+        d=gmail.com; s=20260707; t=1796286689; x=1796891489; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=E18YeH9j5pYDm0S+51zixdSnTUuNjQAEkE/DfSY2CHs=;
+        b=lVxbCb/089g0yFYW3PjxEJygq6HTXsWvw9uA4i40sFM7deXLyrLlPR9QbSBDtuFsaN
+         +IqJQrmvsaoAA80XxfcuKJi7ArrNf5oJPe/wmoQo92pntTjO8kcviP1nMHkJyO1Q6Y5r
+         l4ftWE5x08CcBNu07c46v9MHaEidZjk8nZd+osx415qoWu958/ISHTf9vzqBkTU0kVtJ
+         V8QFGPNOu6csgFmhIoyq8VLypUEPXHkFIT6lcjsH5yYi9avjcwufQkpTgUkifJ7RBwa+
+         MrNcQ+hcXBfyzFEgZdkpmIt+EHeTOwLXP/tHYoKcmXMSkvZQiDFEd2Fzhq7unY12ZmTE
+         3SGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796286689; x=1796891489;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=E18YeH9j5pYDm0S+51zixdSnTUuNjQAEkE/DfSY2CHs=;
+        b=iwin54dab7VniO5i8iFyPhincy22i3JYtD2fCOStzTBag2Re4/qUkAQPG0WVNeADdh
+         KJTxSz5Wwd37g5qGWN5mAGUXhmz/Wr46F8waXUzPGLO79JVSI+NgeM7k5X0axZ8XaOPP
+         hd885d05uWLhgU7SH2jVH09gJY2vsHB2WksaZtOXfRS0KiMdcMmmYebygDI5JOc4wARW
+         RzkBEerKGQqihOQ9VZVdICkALVM+d+WfQWUVtyXQO8APL5mj6Bpdi+0+1o0jAeaA0l1Q
+         7ljmFVdyHzMk9MpF9FEpvg2nILWJTghTaOe1s8jP2Qu5S0/HVHcdVXYN2VcgXftEtybR
+         qi1g==
+X-Gm-Message-State: APuU4Z89e9uhxXetzS43qvZya7rl1Ut+JS3qwAFvkpNugop3pQvD14nK
+	YADZd67iwTdQbV1+ENa+sj7sCkSRBHHD7pqZKL0ScNput9rksZlvOqEububzZnUja1bV9Fyt3nI
+	mifY2dmeFxri7oScvwbBk54jZ1MX33qAzg7OZ
+X-Gm-Gg: AZFdTZdbT8cQ5Je9DhH11bKSay0DuKBPkANoyhbVrQrkIoQ7Tl4XqNdUDEZL6M/il4d
+	ljIRqENbmmNH33WviZjxg+OmVIhoK4YLBj/q4Lur7byYwwdLLsb1Fl/ritaNVBzZwxGX6sFpRCX
+	ejb/9Byv6B2R4+Zmm3UyadK0wrbyb/GjQU4tkEvxlzs6QQGFTXWZAg+s0wKU1jRR3uekxg+iQjq
+	kHhuYzPEzm+BbB310Qi5OzpsQ6jzYkviG7t5aET7xf71LAkwOb89/+lFxmORmvLpogE1UglD6jc
+	yTYDdjxMR+Lxr51vbaX1KMoKD472FnFFuQK5sdEvr9UKqnrbWv74ihuaKEFqtoOoWeyZ2s+DiJu
+	c3NTtzzpyqmnu/mfr0B4TSNt3LBbOLVLar0LIDkcDZyO9CcE7RdcngktOEUivD0wENxrfQ43hmf
+	xOT0LUwQAN5UusB2VKKvFbK0+3xECTow==
+X-Received: by 2002:a05:693c:8951:10b0:386:b4a1:d92a with SMTP id
+ 5a478bee46e88-386b4a1daa3mr32888656eec.1.1796286688623; Thu, 03 Dec 2026
+ 00:31:28 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -149,174 +104,133 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY8PR11MB7846:EE_|CYYPR11MB8432:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2ad08e2e-2426-4867-6ce5-08df5116fb02
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261009223027099003|4143699003|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: /vAdEA0mUL7UmBjYBM4j+EEk7UjVS+4oiOI74IyXEu9/NddXoSO0A7lCk81pDCQUz3xg/4S1yanRKtrFvJc92A4Ds10otitVwAE72guH62NJKgEL5maskgctaEuyJi3eAPUhC/vwtrFU786xtySSV/VV/l6LeogKPRsl+sANuY1KPGHnjRgik4u+7odKrUz/PPM/Yk2bigQ8kL48Na4oyeUTvv6wbEUCU598XvUBr4k0z7qzKWHI+A1xFe/L8TceKDlX6ttXuQkWCU2tIpUOqqDLMTFc6n7p+2sDHAmGXyT8a/+LRQEbyc/1KD/eIius5SPB32FInAe0/v+YdpknsKSPfFSNqbY73aw+q/EqzWU2GZ7QAKuTWb4zinFjKKb4byOvmwqjnq3TxhlE66eWPKEwxyi9QLiLYQExO2GeWxftNdtIS0CptqIEiWjmFyUttK5ebK6D7xNOuYH/b4HPt58heJW8vbW5aApaYxQJ6T3/SS7oAphtVo4fIui4tsz/hw/9kOWSJ/PsgCD3WBloVsPPIts9vjP9Lqzrr33E4bmiIQ9aIxbu271/FVKAL5/SHjmWp/VC+UQZhFc2fzSdqmAa9mnd6s6b2ZYw0ZrO/Ft6N/WYJGA8IHWJe2Y3VgMXETvy9NBntKVrTfL2Or+VfW/l+nEny/R0NLHITYf5dwE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY8PR11MB7846.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YWFMaXlzaTlvZUpyREF3NmU0Y0t3aU50cmpIVWxRODUrcjRkdUdubjlWUk4w?=
- =?utf-8?B?M2JqeGJya2I4dm5KU3JIUUpveU5KanlISE93MW53VGxkYkFqQTlRUFdacGFk?=
- =?utf-8?B?anByS0k1QTk1enpPYlF2N3p4TkpTbEZjNTlsYzJKWVhQOHArQlU1eTJJSDZS?=
- =?utf-8?B?ZWhJTzEzQjN3NGZJZmJCNFlRYk1qMHFqOWRqTEMvZDNFd3BsQ1FBSStndmdI?=
- =?utf-8?B?blJPa2MwVXdXNlMrUFVScHBva2JKK0VMYkJ3QkRzYm5EQnJuQUdtVlEwSlZZ?=
- =?utf-8?B?TmNOU0dRL3FweTdxVjhBNmJNTGxmZjZScXQ0QXRndDB6TVhTenh3THE0S2Uz?=
- =?utf-8?B?dDJJZWF4LzhqY0hYQ1o4SWF0Vjl1VDgyZ0QzVlRZVWF5cnl1Y2dpZFZOOTB4?=
- =?utf-8?B?bnNoRTZiV0ZMcTB1OUd0aGkyeG5HVGRodmhJVTlEUk41YVUxV3BDWlVjejc1?=
- =?utf-8?B?UDFUWm9ybndINElGNzVodU9QVGNycXBXdHNWSG52RFREWjl2VGd6b2RKUmNx?=
- =?utf-8?B?blBVdGNpRHBKZk51THRVUGVDRkkwVjFMYmZ5WDhFK0IrMGhEY3R5d0JpVzl2?=
- =?utf-8?B?bVVWUG54b2RpSmFWWE96RkxuN2V2V1JndVpLZ1BtVkV3UlZEdUVNakVCdTNm?=
- =?utf-8?B?ajZuSWdiWWN2RU5hR2lqNnpQRzVuT3IyVExOMjg1TVFISnR6dmkrWXZZblFw?=
- =?utf-8?B?c1ZQWHMrOVJJZ3Y2SnBCZmMxMDBVZHp3UGIrVEFBVFgzTVMxQk5iTS9KSlpY?=
- =?utf-8?B?QXpVdHpaMnBGbEdnOExiWE9IeDR0VFVBZmFJcm5lV1pYSG1tdVdoNUF2WVJQ?=
- =?utf-8?B?aUJ4SktzUVBmK25OUkZHdVdTU0NvajF3cTRzbXd2TUs0L1BldmZJMndRSGU0?=
- =?utf-8?B?SjA0QzErRUtCMXBUTXpsc2dmMXdScWEyUU1ZMXQrTjd6a3FnckIvRndPNldQ?=
- =?utf-8?B?SVRGYlNuZmJGWlkycWVscHNvK2VNaGU1K3ljV2E2TEhwSUYra3FLeHduNVYr?=
- =?utf-8?B?Vjg1T3MvemRVT3VaZno2bG0wbUlTY1gzeFBCNDBOZDJPOUdra0dIMTRocHNv?=
- =?utf-8?B?UjJ2Vm52ZDdlZmhTZjVlS2FSdzBQVjVhRTNrQ1dNemlLTlFadnBkcEg4aFdZ?=
- =?utf-8?B?TEk2LysyZEtNb1BBK1F3UEtiaGhhOEJ4Uzd3cUtvTUdLOGlIQ1ZSS0tRdW5L?=
- =?utf-8?B?MXZmV1RUSUo2UjhTS3htT0UzQTE0ajhzRGJTazMyZUNnRC82VGhkRUF0cnUz?=
- =?utf-8?B?c3VpOEpkMVpwV2R5dWNFaWg0aWMwaFBicE1qcU54cFVCOVF4aHJ1aVhmeVpO?=
- =?utf-8?B?MEhrZnBGblMxYm9CbCsxTTd3TTNaWjhYMjh6WVFXcE9yNkZLT3MxRGVNNzE4?=
- =?utf-8?B?alpXNEZuelpsVWxXdlNPSEpuRUNvMkU5VEhlS3FrcFp4aitIazFDNWFxc3pM?=
- =?utf-8?B?R3V5Ukx6anY4ZlBFT0d0OXVZbDIyY0szUDdpNWhhVmk1clpuaW1lbUFPK1dm?=
- =?utf-8?B?eEZWZzQvcEhqUVJPMmNkVEhXcW9Ec3hUWUdocW5iSmVuejVDNjY1UlNJbVZQ?=
- =?utf-8?B?VEk1WHc5aHlyTkJvUGEyMDdRSVNKaVExNkpkMUp4MUFPOUtFZi9qRmJRcjNp?=
- =?utf-8?B?R3RpVFNRanhBT1ZVRzFqMmVIQVB3V0VWYTJUcDFIbWxyVVV4NHNYVHFiS3dj?=
- =?utf-8?B?SExVVVFBd2phbm4zT3VaMW5qOEhtelRnN0p6b3RnRHBMTkw0cnZ5cXg0ejN3?=
- =?utf-8?B?Y0ZrMmE0VElqdG5hc05QekU5RE12OGFMbFRSZGNpRlFaU09Qb1NqbnNJcG9H?=
- =?utf-8?B?VGNESUJOMEUzQWtyYS9CUFVWN0FLa0RMcG4wOHB1V3VSU0UwSE53NmdEbWNK?=
- =?utf-8?B?MVVjV0libWJkMk93VGZDK29QK1JidHpYaXhtLzRSOWtWZ3dmL01XM1BzbkUr?=
- =?utf-8?B?R2xMZEp6K1dXU1NsM2QxN1FGSmZaeWpoKzBISVh6Y0luYS9jVzlxTjFJRTlN?=
- =?utf-8?B?dEZSbWNxclhsY0JYQnMxVThwdlN2aDMxUG1Xc2NIWTU2MnNDQ1k0U3V1aW5T?=
- =?utf-8?B?eE8wenU3RGV3VkgwWGpZYjc1T0JMN0RiOXorN3lMWTdLMHNFaXl1UTFtRnht?=
- =?utf-8?B?bXQ0UjJZRHB5K3lVY2lIcFl6T1ROV3hmcEF5Q0dERmp4cytGMEhJK21DU0kz?=
- =?utf-8?B?TmgyNllKc0E3Q2cyUVo4b2ZCK3Z0bXBrY0NzRm5hd1hqbTdobUNjYTQ5Mi9R?=
- =?utf-8?B?U0Z2dHJBOWtyTXFudFpMR3IrNGtsY2R3ekNCQ3lsajNpNWpWL2p1K0VMYllq?=
- =?utf-8?B?d0RiTm9rUUxGN2t0UFc5d1VrQUlwV3grV0c5b3dTUVdvM3hKUG9nZz09?=
-X-Exchange-RoutingPolicyChecked: Hi1qwBEQKHiN0ZyLpmJ9RrJDvmsC+uUWXcu6U/Hwzx3dCjhSq1RF7pjc4ltSntwjixeEc+PH6N7Ea0PiCLkPU4+Aq67FrGp79cx9wjdr5i0mIhOsGHsblVqc8acUOqBuSbB3VHX7DEA3XrTlMhq7u0duRphagpDqtEw+o7NSeSqMw2NVSzkKpmUpgXAj9wO2Wl1LdMJZo9HKWXX1tRbWcYH3w4Mncdsc5PSDMDGpROxXqO6AQbjRYm/eGyc4r6or6q+GCRmib9FQCwUv/8vYd2ohPy71CMlxX12QTvGrNoMi9xJ4dLUB0kED7OvXo4Ftv9PkQyJrfgeIRefAxCnIAQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2ad08e2e-2426-4867-6ce5-08df5116fb02
-X-MS-Exchange-CrossTenant-AuthSource: CY8PR11MB7846.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 08:25:25.4063
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 539BXgOpT7MWWIfaPOMNr5q5J8sXTwMfascMZLhyaalVAwh9+kb3fZLJs9t1MOs+9W4CQaG5/6wVWW1oYhdnEg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR11MB8432
-X-OriginatorOrg: intel.com
+References: <20261123150224.199601-1-clamor95@gmail.com> <20261123150224.199601-5-clamor95@gmail.com>
+ <sashiko-outbox-229503@kernel.org> <20261202164246.GN43081@kernel.org>
+ <CAPVz0n0xfz56ok_5qZFCa8MSK=zf89_ZiPFZWh7m3Z78CJeL6Q@mail.gmail.com> <20261202201427.GG98551@kernel.org>
+In-Reply-To: <20261202201427.GG98551@kernel.org>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Thu, 3 Dec 2026 10:31:16 +0200
+X-Gm-Features: Aa3M54pyjCnjgqTtHQXCWYUQYw2AJrOnNZ75URj9tC5AVEVRTW1snRlu-vzl2m8
+Message-ID: <CAPVz0n3wKOYJXT08LxTtr-8+hXEzwZJss_NPUie5m279+95_Rg@mail.gmail.com>
+Subject: Re: [PATCH v6 4/5] mfd: max8907: Convert to use device managed
+ poweroff handler
+To: Lee Jones <lee@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org, 
+	mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-+ Everyone from the main thread (because I am not sure how to dispose this)
+=D1=81=D1=80, 2 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 22:14=
+ Lee Jones <lee@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> On Wed, 02 Dec 2026, Svyatoslav Ryhel wrote:
+>
+> > =D1=81=D1=80, 2 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 1=
+8:42 Lee Jones <lee@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+> > >
+> > > On Mon, 23 Nov 2026, sashiko-bot@kernel.org wrote:
+> > >
+> > > > Thank you for your contribution! Sashiko AI review found 1 potentia=
+l
+> > > > issue to consider:
+> > > > - [Medium] mfd: max8907: max8907_i2c_probe() drops
+> > > >   maxim,system-power-controller check
+> > > > --
+> > > >
+> > > > commit b8bc64d186feb8ec318721e193d4a0bf70c6eebf
+> > > > Author: Svyatoslav Ryhel <clamor95@gmail.com>
+> > > >
+> > > > mfd: max8907: Convert to use device managed poweroff handler
+> > > >
+> > > > This commit replaces devm_register_sys_off_handler() with
+> > > > devm_register_power_off_handler() and switches the DT check from
+> > > > maxim,system-power-controller to of_device_is_system_power_controll=
+er().
+> > > >
+> > > > > diff --git a/drivers/mfd/max8907.c b/drivers/mfd/max8907.c
+> > > > > index f1cabb666d8ed..5d17971a8e9ab 100644
+> > > > > --- a/drivers/mfd/max8907.c
+> > > > > +++ b/drivers/mfd/max8907.c
+> > > > > @@ -189,8 +189,6 @@ static int max8907_i2c_probe(struct i2c_clien=
+t *i2c)
+> > > > >     struct device *dev =3D &i2c->dev;
+> > > > >     struct max8907 *max8907;
+> > > > >     int ret;
+> > > > > -   bool pm_off =3D of_property_read_bool(dev->of_node,
+> > > > > -                                   "maxim,system-power-controlle=
+r");
+> > > > >
+> > > > >     max8907 =3D devm_kzalloc_obj(dev, struct max8907);
+> > > > >     if (!max8907)
+> > > > > @@ -241,12 +239,10 @@ static int max8907_i2c_probe(struct i2c_cli=
+ent *i2c)
+> > > > >     if (ret)
+> > > > >             return dev_err_probe(dev, ret, "Failed to add MFD dev=
+ices\n");
+> > > > >
+> > > > > -   if (pm_off) {
+> > > > > -           ret =3D devm_register_sys_off_handler(dev, SYS_OFF_MO=
+DE_POWER_OFF,
+> > > > > -                                               SYS_OFF_PRIO_DEFA=
+ULT,
+> > > > > -                                               max8907_power_off=
+, max8907);
+> > > > > +   if (of_device_is_system_power_controller(dev->of_node)) {
+> > > > > +           ret =3D devm_register_power_off_handler(dev, max8907_=
+power_off, max8907);
+> > > > >             if (ret)
+> > > > > -                   return dev_err_probe(dev, ret, "failed to reg=
+ister sys-off handler\n");
+> > > > > +                   return dev_err_probe(dev, ret, "failed to reg=
+ister power-off handler\n");
+> > > > >     }
+> > > > >
+> > > > >     return 0;
+> > > >
+> > > > [Severity: Medium]
+> > > > Should max8907_i2c_probe() continue checking the legacy
+> > > > maxim,system-power-controller property as a fallback alongside
+> > > > of_device_is_system_power_controller()?
+> > > >
+> > > > of_device_is_system_power_controller() only checks the standard
+> > > > system-power-controller property.  In commit "regulator: dt-binding=
+s:
+> > > > maxim,max8907: Convert to DT schema" earlier in this series,
+> > > > Documentation/devicetree/bindings/regulator/maxim,max8907.yaml keep=
+s
+> > > > maxim,system-power-controller as a deprecated property rather than
+> > > > removing it, and commit "mfd: max8907: Remove platform_data based p=
+robing"
+> > > > notes that external DTBs may exist.  On a board booting with an exi=
+sting
+> > > > DTB that uses maxim,system-power-controller, max8907_i2c_probe() wi=
+ll now
+> > > > skip registering the power-off handler, leaving the system unable t=
+o power
+> > > > off via the PMIC.
+> > >
+> > > Do I assume that your silence means that you do not agree?
+> > >
+> > > I usually like submitters to at least acknowledge the warning.
+> > >
+> >
+> > Literally in the commit message:
+> >
+> > "There are no in-kernel users of maxim,system-power-controller property=
+ and
+> > all new users will use generic system-power-controller so check for the
+> > legacy property can be removed."
+>
+> Interesting that Sashiko didn't pick that up.
+>
 
-On 12/2/2026 12:35 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] KVM: x86: unhandled ICEBP payload in
->   kvm_vcpu_ioctl_x86_get_vcpu_events()
+"Based on manual sampling of Linux kernel reviews, the false-positive
+rate is under 20% (mostly gray-area concerns). As with any LLM-based
+tool, Sashiko's output is probabilistic and may vary across runs on
+the same input."
+
+Even being quite useful, everyone using Sashiko still should take its
+reviews with a grain of dubiety.
+
 > --
-
-
-> [Severity: Medium]
-> Can queueing an ICEBP #DB with a payload and EVENT_TYPE_PRIV_SWEXC corrupt
-> guest state if KVM exits to userspace (for example on a pending signal)
-> before injecting the exception?
-> 
-
-
-The window seems real. It happens because patch 2 leaves a queued INT1
-out of the vCPU events like INT3 and INTO, but those don't carry a
-payload. So the payload of a #DB that isn't saved still leaks out, to
-userspace or into DR6. However, I don't see how the guest state can be
-corrupted.
-
-My LLM says:
- - Without KVM_CAP_EXCEPTION_PAYLOAD, KVM writes the payload to DR6 when
-   userspace saves the vCPU state. After a restore, the guest
-   re-executes the ICEBP, and the new #DB writes the same DR6 bits
-   again.
-
- - With KVM_CAP_EXCEPTION_PAYLOAD, KVM_GET_VCPU_EVENTS reports the
-   payload without a pending or injected exception, and
-   KVM_SET_VCPU_EVENTS drops it.
-
-IIUC, the fix would be to leave the payload of a queued INT1 out of the
-vCPU events too, and not deliver it early when userspace saves the vCPU
-state. Maybe something like this (tested with a throwaway selftest),
-folded into patch 2:
-
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -2978,6 +2978,17 @@ static struct kvm_queued_exception *kvm_
- 	return &vcpu->arch.exception;
- }
-
-+/*
-+ * The vCPU events API doesn't provide the instruction length that software
-+ * exceptions and INT1 need, so KVM doesn't report them. As long as the
-guest
-+ * RIP isn't advanced, the guest encounters the exception again.
-+ */
-+static bool kvm_exception_is_reportable(struct kvm_queued_exception *ex)
-+{
-+	return !kvm_exception_is_soft(ex->vector) &&
-+	       ex->event_type != EVENT_TYPE_PRIV_SWEXC;
-+}
-+
- void kvm_handle_exception_payload_quirk(struct kvm_vcpu *vcpu)
- {
- 	struct kvm_queued_exception *ex = kvm_get_exception_to_save(vcpu);
-@@ -2996,7 +3007,7 @@ void kvm_handle_exception_payload_quirk(
- 	 * safely defer delivery of the payload.
- 	 */
- 	if (!vcpu->kvm->arch.exception_payload_enabled &&
--	    ex->pending && ex->has_payload)
-+	    ex->pending && ex->has_payload && kvm_exception_is_reportable(ex))
- 		kvm_deliver_exception_payload(vcpu, ex);
- }
-
-@@ -3016,14 +3027,7 @@ static void kvm_vcpu_ioctl_x86_get_vcpu_
-
- 	memset(events, 0, sizeof(*events));
-
--	/*
--	 * The API doesn't provide the instruction length that software
--	 * exceptions and INT1 need, so don't report them. As long as the
--	 * guest RIP isn't advanced, we should expect to encounter the
--	 * exception again.
--	 */
--	if (!kvm_exception_is_soft(ex->vector) &&
--	    ex->event_type != EVENT_TYPE_PRIV_SWEXC) {
-+	if (kvm_exception_is_reportable(ex)) {
- 		events->exception.injected = ex->injected;
- 		events->exception.pending = ex->pending;
- 		/*
-@@ -3033,12 +3037,12 @@ static void kvm_vcpu_ioctl_x86_get_vcpu_
- 		 */
- 		if (!vcpu->kvm->arch.exception_payload_enabled)
- 			events->exception.injected |= ex->pending;
-+		events->exception_has_payload = ex->has_payload;
-+		events->exception_payload = ex->payload;
- 	}
- 	events->exception.nr = ex->vector;
- 	events->exception.has_error_code = ex->has_error_code;
- 	events->exception.error_code = ex->error_code;
--	events->exception_has_payload = ex->has_payload;
--	events->exception_payload = ex->payload;
-
- 	events->interrupt.injected =
- 		vcpu->arch.interrupt.injected && !vcpu->arch.interrupt.soft;
-
-I think even though it doesn't fix a guest-visible problem, it does make
-the handling of exception payloads more consistent with the API's
-limitations. KVM_GET_VCPU_EVENTS stops reporting a payload without an
-exception, and saving the vCPU state no longer writes DR6 for a #DB that
-isn't saved.
-
-This isn't really my area of expertise, so I would appreciate feedback
-on this. Does this seem worth fixing?
-
+> Lee Jones
