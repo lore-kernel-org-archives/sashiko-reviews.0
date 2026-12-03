@@ -1,69 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311021;
-	b=jHPIMz1Ww/BV3DaZKT1i7adkXrr+AZgK3IoW+9o0hkv2Tf2YcvFq88bptpWK9jeLaw67
-	 IT7p087jkXldOBuRaUnRxeor1Apa32TOlzh0OZli8BliA2/rQ0mJdKJYZ7NST+jhW/8vo
-	 jBjogBEbBxSI9LDelT6lhwBKsMD0G1SDps8wcUcfFof57s3UQQJ5Y920GrBQWLQOZo/R1
-	 JGg+76J8FS9wo5QJpzxikp8yzGtstjQk8E8XWhuYCcfKi0IKYoISnuFSF8R3j/Fr/W6ni
-	 nVSF3SLVI8eZUL25ep54tCachFWRaRxd163OkkZN6de6K6kIx/PEYdQ7eTJQISNB5Pg==
+	t=1796311359;
+	b=QQVKFDG3Iawzjhl1MdxfL9mvvj6ct2l/qjMZDuy8JwZjJPjZf4g039OY3jpu9YgCPu7P
+	 tosY+AtJlg9EESweIriA4Yx3Ocdln8kEDN3Y/sMekHqhxdjsWJBXy3Pvglue5a0/DOqqs
+	 ZG3skUtxgpNDPklRArTLlK/MuvirbyJzYrV4qfH77hCmgheMZUbVZgE5Bj+MwnVLaZk1x
+	 xg8vQN9n5N5xe8QVxV9Dtr//c99Wf9RyNH2gnjDGQwMfntFv4rIbvbG0LNjaKWYAgd5or
+	 X+83DcNUEmFx4PHOM5W6XELF7X9RHlJWUIAgiDshB2DwpSYixLm8Vbd3FKMlk52hgeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311021;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=pBANsWrHiFs90wuQB33+W4Ao3us5rj+Yk9zML3BJYW4=;
-	b=wiPfXWP0JhBKDzWNGjQIVjZ2wVgMbGkVtA2g6aBzBtL7zGWIX9pIldu1Pi1olyAUPKpm
-	 bJ31DFlUWoF/qoBBqyUxGzK5WVhAhXzwdch3mXT5+LcR2orhsLc2SeJdih2XkIa/pNLV6
-	 XTzJ42QbJp4ns4rsYkVl1UlZeqWKBADv5DXXpUw/70pwlMRHblMTkQXjZzGxVOV+k10VH
-	 qoEN93uP55LqcadlqkRNwxU688H4rMnBG0uwwP04gfQ4Gq62ZNX/dzTi7PrVUo7QlJarO
-	 bRbR6jKfTf34svtX8/IkKz/2It91HNd59c2/WVxSg0VDdL9faFs451eIbbiOe5v6+0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311359;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=k0j8poGhhO+cB3HCDhUkwZdf4PqyUjGMvwyk5XBinG0=;
+	b=ltY+x9zUnwrDw+SGHjQ/GH4NSbGEEt02Bk4QGaDIYc5WgDEZ6s7VRGDeIrdPPhyNUcPa
+	 QtV2O3/+sdOaHfw26j0Wisog4xUwSZlr50dTOmfXsraKeK0xORaUYeaUBv+EwPhba6EqX
+	 s75XKSC1r7GzZb67Wd6dmSA6qqwoLNGcM+iVAvUiTvLn0rfYm7JiKkx+yDAlWh1BkvV/b
+	 6RcB9JAGgOW3gMgtsXRQiVi1yi9Ji5Z6SdGKDFTiBw9X0XX1sl0giLq8iKXAFjbTCX33d
+	 u6b8e9HWoxkwAnK7WppaeNnOy/sOzdhplZr7923CrzaD39CFagT3Q+IDDGmz74T6WiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="AC2P/0Vv";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L5F1Ttc0;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189CC606A336
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 15:17:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 189CC606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECB6606A339
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 15:22:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DECB6606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=AC2P/0Vv
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id CE14DC0133F;
-	Thu,  3 Dec 2026 15:17:09 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 33922604ED;
-	Thu,  3 Dec 2026 15:16:58 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9D64711EA174D;
-	Thu, 03 Dec 2026 16:16:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796311013; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=pBANsWrHiFs90wuQB33+W4Ao3us5rj+Yk9zML3BJYW4=;
-	b=AC2P/0Vvm80WrA7eK7geGHaYTUIiUONZccFG/LX3Yda5enQyuz61cangjdV28cfDILOGcH
-	VpYxyQ14N0/5Z+/Bg0VeatnEj1eWGlTely1Qb9wb5eFv38DIUraGL5CfOKiBHdaTien87T
-	rfhVpkzKO/SwnWMOqPnbJEczJ7CkYsV3Q/DF83sUADqkw5uHlfCtwCvRivYy6RoXskDcHc
-	2Sk1bqni4ClNnehhSKMFRlvRTdRy4jXwJDRIHw55jQcrrGAM+2uHANAD8DFw0SbuWwZCet
-	66D/35L7CveW62K8/QFJ6p58k1y9YK7NYZoF9XgyVznFWqrnbKyhmHnxaf06/A==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L5F1Ttc0
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso137782325e9.3
+        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 07:22:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796311357; x=1796916157; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=k0j8poGhhO+cB3HCDhUkwZdf4PqyUjGMvwyk5XBinG0=;
+        b=L5F1Ttc0JoXiDe01J8HfuWfyl5+qum5R2w4vQYb4L7NCq7Tkq8NrHHxEJ+WbgSfcTV
+         FgbocIUGv/uiDGdmdEKoeRu6QKvUWEYUbdFRaRwrHsb73T8/SkFDmL/CSov1ovn/+usx
+         hR0RdYPHP5JFCqhmFHDhJu1m4CUhZi/bhIN7HXuoQJsGPWqbXrGS6Xg7zFc02VlxzRAG
+         xkUnzwcJ7wCpdeSUpoFGpn6xkWTU+pUehWLgCNsBKL5jqKcDL5FNNJrldGH3D6Sw3772
+         Cfx+44hw/A7jkr/9HFDp6QjpKyoeiJ/IL6Uo3mk+WGfRBgcNVb7u/hZAFrhaCk2aRcm8
+         mc0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796311357; x=1796916157;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=k0j8poGhhO+cB3HCDhUkwZdf4PqyUjGMvwyk5XBinG0=;
+        b=ppYBHWdQbd2ZadNH4Y/hCsxEaGAexefU5m9pfY6GhuP1U5AYekIjA4qKgn8ajh1bif
+         xg60mT09APsHrIlkzlmolSiHeG1jSDVxSdPVFE34CtqUP4GrxtM7lfmCuraacrwv0EsE
+         Dbhb2mAy7q6v5ExJROqzmUyZ4RjnecU3mg/nkkB2s2wlE6fBA9iCqSquEXh6XMOuWWGv
+         h/9PiWQGEMmG9uKpLVzAWqSXYhzD9l9siLn9/luAZsKnXnEo8caHXs1L1D2C6PErXf6N
+         Cgsa0BOVK5UKGrzHCiXnlwMH/YjpBdBRnjdgo+QH3X9iwbf4dVJ3+fDZBaZn+g7EgHx8
+         YnzA==
+X-Gm-Message-State: APuU4Z9ioCZmTkCYBeBdl87ffkZJ8WgNAv9Q3WiFbMaoZbBtOuFCSMpt
+	Tw3o86K2Hf428oocRRuB1jxJs4/CvU2cPAZmr1aZesPtJMs9ECujx4rQoT/yqZN0
+X-Gm-Gg: AZFdTZdJ3/C+vMCSzYTiXIVvXarXdUB272jdU71lLaYNXYZ5RaB0HE5oCkEurrnN8U+
+	OsmFNF+TP5N9+Lt/m4KcMSlaTjcyZjlKUy1bNKWx40GGV1OSdaKSP9Hyf9v5hLUipKwhFUJucQd
+	XMy0f6+H/Yoyqfrcx8meS6b7pPeCBr1rT7C+lwvDZz76ZMZlApKajKVAJoVHGGyuDjkFA0FYlui
+	7zZyNjtGA/6K0HYEpaEXWxxFDFYdthpjDgI23F8TpJBR7mQ0w9CpWbNc5VNhHasI+EkA5bAQ1Rv
+	SXuYTahLw/1a9c9eHpwyBwpwDScxdiQ0zpR2Ev4M3CSafZ4GHZgiegP2baK3LcftQ0mShFqffou
+	TXUdMl3BxPvMxPaJMlidHCO8f0lsqvdem/U8UVhz23CODB2T/6jgBbPbvzoYKiy8pN3zxEzVVix
+	aX5/Ay8uqaDLF6jBO48+fZFPGP8Y102QqlGTjWhRaPasOinyRu5UbrIimt2wvba4YnSX6jac3a7
+	9KhQUBKWx5ZHnFPsmV4xM38N2g2hkpTERABizRU3PLMGz+tqne/Ec8J8RKnUwA2u/VVio789YhL
+	Gn1h0EaXHG7+kqSNc+r94h73y1pqcu34DJ4I
+X-Received: by 2002:a05:600c:848d:b0:4bb:694e:496c with SMTP id 5b1f17b1804b1-4bb88810b39mr910171365e9.22.1796311357281;
+        Thu, 03 Dec 2026 07:22:37 -0800 (PST)
+Received: from mail.gmail.com ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a680355sm70820909f8f.27.2026.12.03.07.22.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 07:22:36 -0800 (PST)
+Date: Thu, 3 Dec 2026 15:34:18 +0000
+From: Anton Protopopov <a.s.protopopov@gmail.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v2 22/22] phy: cadence-torrent: support 8 lanes on the sd0801 PHY
-Date: Thu, 03 Dec 2026 16:16:50 +0100
-Message-ID: <HLRI7mRBSmytOHg5raECzw@bootlin.com>
-In-Reply-To: <sashiko-outbox-246107@kernel.org>
-References:
- <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-22-0b493387347b@bootlin.com>
- <sashiko-outbox-246107@kernel.org>
+Cc: bpf@vger.kernel.org
+Subject: Re: [PATCH v1 bpf-next 1/3] bpf: Let sleepable LSM programs attach
+ to six more inode hooks
+Message-ID: <axGL-mKOujj7q7_t@mail.gmail.com>
+References: <20261203134411.1092433-1-a.s.protopopov@gmail.com>
+ <20261203134411.1092433-2-a.s.protopopov@gmail.com>
+ <sashiko-outbox-247902@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -73,58 +97,117 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-247902@kernel.org>
 
-On Wednesday, December 2, 2026 at 4:30=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
+On 26/12/03 01:54PM, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [High] phy: cadence-torrent: mask_available_lanes 0x0F blocks 8-lane
->   support
+> - [High] bpf: deadlocks on iint->mutex via bpf_ima_inode_hash() on new
+>   sleepable hooks
 > --
->=20
-> commit 4cd07b2392984febe0d7ed29322fdd4014b9aee3
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: support 8 lanes on the sd0801 PHY
->=20
-> This commit raises MAX_NUM_LANES from 4 to 8 to support up to 8 lanes on
-> the Cadence Torrent SD0801 PHY.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 21ad6c30a3f20..5a3e307f6c969 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > @@ -22,7 +22,7 @@
-> >  #include <linux/reset.h>
-> > =20
-> >  #define DEFAULT_NUM_LANES	4
-> > -#define MAX_NUM_LANES		4
-> > +#define MAX_NUM_LANES		8
->=20
+> 
+> commit c74a8d22d2a0ea129adadaaf835239097c8412ae
+> Author: Anton Protopopov <a.s.protopopov@gmail.com>
+> 
+> bpf: Let sleepable LSM programs attach to six more inode hooks
+> 
+> This commit adds six inode LSM hooks to sleepable_lsm_hooks, adds three of
+> them to d_inode_locked_hooks for xattr setters, and blocks xattr setters on
+> inode_copy_up.
+> 
+> > diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+> > index 1e2acb7581e70..62303210dde91 100644
+> > --- a/kernel/bpf/bpf_lsm.c
+> > +++ b/kernel/bpf/bpf_lsm.c
+> > @@ -340,18 +340,24 @@ BTF_ID(func, bpf_lsm_file_open)
+> >  BTF_ID(func, bpf_lsm_file_post_open)
+> >  BTF_ID(func, bpf_lsm_file_receive)
+> >  
+> > +BTF_ID(func, bpf_lsm_inode_copy_up)
+> >  BTF_ID(func, bpf_lsm_inode_create)
+> > +BTF_ID(func, bpf_lsm_inode_file_setattr)
+> >  BTF_ID(func, bpf_lsm_inode_free_security)
+> >  BTF_ID(func, bpf_lsm_inode_getattr)
+> >  BTF_ID(func, bpf_lsm_inode_getxattr)
+> > +BTF_ID(func, bpf_lsm_inode_link)
+> > +BTF_ID(func, bpf_lsm_inode_mkdir)
+> >  BTF_ID(func, bpf_lsm_inode_mknod)
+> >  BTF_ID(func, bpf_lsm_inode_need_killpriv)
+> >  BTF_ID(func, bpf_lsm_inode_post_setxattr)
+> >  BTF_ID(func, bpf_lsm_inode_post_removexattr)
+> >  BTF_ID(func, bpf_lsm_inode_readlink)
+> > +BTF_ID(func, bpf_lsm_inode_remove_acl)
+> >  BTF_ID(func, bpf_lsm_inode_removexattr)
+> >  BTF_ID(func, bpf_lsm_inode_rename)
+> >  BTF_ID(func, bpf_lsm_inode_rmdir)
+> > +BTF_ID(func, bpf_lsm_inode_set_acl)
+> >  BTF_ID(func, bpf_lsm_inode_setattr)
+> >  BTF_ID(func, bpf_lsm_inode_setxattr)
+> >  BTF_ID(func, bpf_lsm_inode_symlink)
+> 
 > [Severity: High]
-> Does cdns_map_torrent.mask_available_lanes also need to be updated from
-> 0x0F to 0xFF?
+> Can adding these hooks to sleepable_lsm_hooks deadlock on iint->mutex via
+> bpf_ima_inode_hash()?
+> 
+> bpf_ima_inode_hash_allowed() only checks bpf_lsm_is_sleepable_hook(), so
+> sleepable LSM programs on inode_set_acl, inode_remove_acl,
+> inode_file_setattr, and inode_copy_up can now call bpf_ima_inode_hash() on
+> dentry->d_inode, which locks iint->mutex in __ima_inode_hash().
+> 
+> vfs_set_acl(), vfs_remove_acl(), and vfs_fileattr_set() hold inode->i_rwsem
+> across their hooks, inverting IMA's iint->mutex -> inode->i_rwsem lock order
+> and causing an ABBA deadlock:
+> 
+> CPU0                              CPU1
+> ----                              ----
+> lock(&iint->mutex)
+>                                   lock(&inode->i_rwsem)
+> lock(&inode->i_rwsem)
+>                                   lock(&iint->mutex)
+> 
+>  *** DEADLOCK ***
+> 
+> CPU0: process_measurement() -> inode_lock() -> ima_appraise_measurement()
+> CPU1: vfs_set_acl() -> security_inode_set_acl() -> bpf_ima_inode_hash()
+> 
+> On overlayfs under IMA or EVM fix mode, security_inode_copy_up() can also run
+> while iint->mutex is already held, causing a single-thread AA deadlock (and
+> normal copy-up inverts OVL_I(inode)->lock against iint->mutex across CPUs):
+> 
+> process_measurement()
+>   mutex_lock(&iint->mutex)
+>   inode_lock(inode)
+>   ima_appraise_measurement()
+>     ima_fix_xattr()
+>       __vfs_setxattr_noperm()
+>         ovl_xattr_set()
+>           ovl_copy_up()
+>             ovl_copy_up_start()  /* locks OVL_I(inode)->lock */
+>             ...
+>               security_inode_copy_up()
+>                 bpf_ima_inode_hash()
+>                   mutex_lock(&iint->mutex)  <-- deadlocks
+> 
+> Should bpf_ima_inode_hash_allowed() exclude hooks called with inode->i_rwsem
+> or OVL_I(inode)->lock held, or reachable under iint->mutex?
 
-No, it should not be updated to 0xFF, since the hardware associated with
-these compatibles only has 4 lanes. This commit could be dropped for now,
-since there is no hardware I'm aware of that has 8 lanes.
-=20
-> tp_set_used_lanes() checks mask_lanes against
-> tp_data->init_data->mask_available_lanes, which is still 0x0F in
-> cdns_map_torrent, so probing any subnode that uses lanes 4..7 will fail
-> with -EINVAL.
->=20
->=20
+Yeah. I think I will add another patch with
 
+ static bool bpf_ima_inode_hash_allowed(const struct bpf_prog *prog)
+ {
+-       return bpf_lsm_is_sleepable_hook(prog->aux->attach_btf_id);
++       return bpf_lsm_is_sleepable_hook(prog->aux->attach_btf_id) &&
++              !bpf_lsm_has_d_inode_locked(prog);
+ }
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+as it might affect older hooks as well, not only those added by
+the series.
 
+And then add the security_inode_copy_up as an exception (because it
+doesn't look to fit into the d_inode_locked list).
 
-
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261203134411.1092433-1-a.s.protopopov@gmail.com?part=1
