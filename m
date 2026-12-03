@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314825;
-	b=3qaYDIhK3NQUjPcDchAJbFqvc+g1sq8RJmUa8NnRC5cmJhZwS1NSonNmJOUZOnwFr68i
-	 OdOatM4nvl+l3LvCH42y3Wj7W2mCy/c6qH0Wo+k1X+cSsi+wwG/LzA7NoDG9uupPeoYJ3
-	 STdvlm9syDyjSmMtKe3SV9ZVMF8j7oovEeaLlA/wNXQ/iMBTjjRa6eFZxnhrkPHe3v1m/
-	 6ZWb2oISEsX6r6G7hF//lYlEPiLvHqB2yXV6J/2pgiSYgUYzVJHdZCserNEu7cbz+XQxb
-	 Aghu276Lc/fu0gJrtpDaSmT8gH+mZFMFudW+91i9zANOjQUKjSCxzfawdG7c8ri5x7A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314825;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ER32a0GjtapdNEBVhK0jqBeE92tcnk4R1Egw6SPKqlk=;
-	b=MP5fYQBN6upy6gyCLcM+yAJ+QlP32Xjk3YHCfsVMZ68+n06gglKRAZZ7FyQ4xvY3eqfC
-	 TVPBxgIPvoNjZ0Qzcz+fZolOZMxwZ4PFOrcw2+DDHRvrmRGKGBEPudeVLC6wqqOMAFOb7
-	 z7g9D8LXjhFdPxuSvW+73B8bzK2+99UEDnU96o3B6CzO9pXXS0pWqPhlNySfEDB1p+s9c
-	 lXGCkuON/uiiDRGOocZTvCsTyxat+qfQ98KBEc4YK1CdpPCmA02Kwyk/NOvicr7f5v8Y3
-	 ++aR6i9g4Yt6DsX927CKV7yob9/opvEc6d19+cgRn4kHCQt0y3Y8zkKpAb3JGciqcEA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJkbBAZl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796315266;
+	b=Sa4qNW+P5FmrMUDgssDBUs8WkZNCQgzJvfmJB8Lv7hk1J4Tcr76aSD468EIx5YV7TeJW
+	 q6SwWKUfaHwe9CZkn1wkpKlQKDSkK6Rs5GOAPzqdMTFKGWEnpiob+uWFN7tqz71BoSUES
+	 iEAuCrHgrIjGriIdp+p3kvCgG+D3ygpmKeQFK/bBZeCvFFb3NTAuOuIBK4Sjc+oAhviQ0
+	 ZhmfLMNTGpSS/Qc5SEMVz3xWbuikiYL7wXGj248svHp3CvDJpGb+sgaGg5uKcLmXyapCR
+	 llaRkwtcXVEbmFKjjFNpwUNd3YC+lfB8sVu52YeouFsMDWnmCeGlMJQb7xXosxNMICg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315266;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
+	b=z8JkxaX7JxqlkqMUo9IjzrteaooADY91jcaLbQCI0VSoIsQB9AxooayDbvvG220H2DL1
+	 3OvzzckZpL55gakYEIyk9Chw2jrM9J0PTUEuoCod1OaE8cH8omy3CzoxmgCTn1aEJf5t+
+	 u4wVzHmMHQRJmN9JJDWErt1C0ytlSvea5hz3/DcqVZE2wxRltR4tD7hP/V1mX+0jGPcBn
+	 eHKSrH0mlphZtXKGbRHRoVwImJt8B5tilaLlJYcNnQhdYWPN4MhhPwQNGV8Jft8hn87li
+	 KheURjw+sqAiHcUWbTCXcs5FfqzjqwPya89RY4uaqBfTAGefKQbWsPXJVnhR50jtUeg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="ghT/hko4";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B13606A322;
-	Thu,  3 Dec 2026 16:20:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A90606A336
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 16:27:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77A90606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJkbBAZl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ECA71F00893;
-	Thu,  3 Dec 2026 16:20:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314825;
-	bh=ER32a0GjtapdNEBVhK0jqBeE92tcnk4R1Egw6SPKqlk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lJkbBAZlMS0Q3q8yWIuH1SsVsCFj/XQkmPD6QWI0SWzFLSdgnawUoysJ/pigtgOsw
-	 x/NrYFmYlgzTRqBKUFiZYdwnXL9UbMiNqSxvxlHQfMJT4WcsiwlAsH039zwuzocDvs
-	 iUTX9rzmOqtHzqwjNgfrxsx52+cymX7NnrQUB1at3eRw3/MR4dAMLcgt74QNhJpgjh
-	 Xexx5f667s3+AgqLT/+0wytkAX0XRciQCwAKMec9oWK7mVV+RLCdiYsXwTx3kzffM8
-	 zw7OIkSCrCcCGFqx3ngekFXIdDuHhiHVIfztR9LZW6jdx8mfg5OoE639RM5OW8GWoA
-	 GMY5MMd5P0Edg==
-Date: Thu, 3 Dec 2026 16:20:21 +0000
-From: Lee Jones <lee@kernel.org>
-To: Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org,
-	mfd@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v6 4/5] mfd: max8907: Convert to use device managed
- poweroff handler
-Message-ID: <20261203162021.GM98551@kernel.org>
-References: <20261123150224.199601-1-clamor95@gmail.com>
- <20261123150224.199601-5-clamor95@gmail.com>
- <sashiko-outbox-229503@kernel.org>
- <20261202164246.GN43081@kernel.org>
- <CAPVz0n0xfz56ok_5qZFCa8MSK=zf89_ZiPFZWh7m3Z78CJeL6Q@mail.gmail.com>
- <20261202201427.GG98551@kernel.org>
- <CAPVz0n3wKOYJXT08LxTtr-8+hXEzwZJss_NPUie5m279+95_Rg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ghT/hko4
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c521de65d01so7948866b.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 08:27:46 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796315265; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZkoulB7aUZdhl4t634PSO1s00hrYweM3MbDA9f+ava7/WeKxr5znSxXHO9E0UTgYjJ
+         Du/d67RRmP3cSYgFkhZjJcwbq850gSucoHZbfR1ir7wjV2P2Zzv/eT800leXw019k+zm
+         VCAnd0ATouBQ2fu9/7qXeVh36SII0yZ/lyTV40zoBmhNrE43mHZlq5vil9wPdo5LzqDD
+         nQXRwILzeRPXdL9rsKVsUU8WRs1KbWccjlB6IqmH3b5teEfY12kap7xtCSlcoYryQVJI
+         sYGO17dK3RJP6pcRpdB3OPOuRxUFt1mQ90E1IGVYo54N0qi+o3ROsMi2InrxNXCFmzut
+         aEOg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
+        fh=3h3yWqDgKJ1KKwUxr0MYfJ+dgJPdKgZ0YgNCOCtyPAk=;
+        b=gND2Qp75k6l9qsl8HGgi3lUATa2XeEKvLYcQEuija+OVf3NTehr7vpc0VkRAEr9irQ
+         9v3GIAzRpXcCb6vGBGRg59hUn3q8SzujHHtzVWLmSWnHddsbZ7L0fJ0VwF3qpFbd9CA9
+         3H3hFpsBBJMpLsJPQH/BVDO5zHEEf4qVKiFPyA8njgWFZ1i5SiViTcb+qknMoVVjDmcg
+         TVXq3J253zd9Gb85pl8x4n9yxkPUk1/ho7Vo0kH2QzDmvDj0pgp64SL6xJviHXy/TnvJ
+         16Rvp0pUd8+hZGs2vBY9jd+d5gmi+rx19JIJafpqAxfD2Ge6CuPgMsA2l7GoaiqKyVgT
+         8Hgg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796315265; x=1796920065; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
+        b=ghT/hko4pHnokQ77bEwUJdiF9UYb89vHsGs7RmYvAUeuyo2xyhDt19rePbUjUxzDlR
+         4Kc8MSkOm2aXvu9AYP6g3ihVazvydr/Vn3zhsZ9pGl9cH/2fNkb3hQfeMRWG/hSWakyR
+         wY7hsQwA9Pi4iqTvOLmPQYeMhuCWjVhee2SAG9E8MjtrtxmDwUU9dwQUHS+c0r0P8AKb
+         g8Ur7Rst06nKJL6oSIWVYhgDWTsV8riukIpl5kQGc5xBKLskdSARh3bI7+qJ4BQ6Kz2d
+         tAkBxh47xvyWCHyGeSL12vPiDnNgHKdLLYY65d/ViPHJcNbQg4jBymM+jF7X4SrjR/+2
+         yfSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796315265; x=1796920065;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nyDpMW08dY8QgMmQ0R3quDb0MxYYIWaf4yGACtEC4C8=;
+        b=ltMp84ZhYL1x73fZmOQAge2Dpox9+dIvWoRDuLz71p/JJ0JCLIuAOwgpHE/NKM+AlE
+         g1Qc71ZtS6Dv4oZ/TuFLXjxo2pJYcywtYQikfuk8VoaOQrkENOOLNZuYNLmHhmtkL8Su
+         DPk7nFRebBe+8Bzni13BMAKAoNtn26ucLcnS7PCRB/nZJTw7kD54Nqrgq241u5MGShOW
+         abho4HuYbIGd4MBAAHKAztauotv6ecJQg0hYYOWiJ+9oAP70uLNGYLUOs96rf/hiTudT
+         rp0ob6l91W7DFuNd1VFVKWqozbG0tkqn+Mhw/csRx4qp+ETQH+dKHRZANJAqMRWMlUUI
+         iboQ==
+X-Gm-Message-State: APuU4Z83fLgnvJ8gCFHVwRQLpYmZ98Sc1uISz2F3IVOt8TpHkdkPMWbW
+	emBONyXB2ZCoyX141DJQTYmulFHOB6C/kzM9QVGj5fti172Ees5TtTXEv51jNEEMJK5Y5T56BmX
+	l+77xk9UpyLMqNBB6S5TWSRG6j+vtm7dP0Nm0ZoXWHwXQsx4ahECjcomUB+o=
+X-Gm-Gg: AZFdTZfizTLM5yCpdyLNlJdK+JPymn06Xfg4uD7v2z0+F6bbYgj41TlfS5SUwCLQvcw
+	lkOtF4S+Q2RuxS69y/lgoKfp6ZpM6RC8aZ5pwYou+pLOXh8s4p2kblkDUz3aOqBzV+ZIXaEnLGS
+	b+WxNnkKFBgkXsHzdF+lSK6EKdtCt/in2bsQHe7SdCFMoq8s3m2HIX/cSvaZ8lN1Wm6GodauWq0
+	Mv0K/egUBx+xMRJeLQh1GfwzjXz1UjQozkunX99q68Mg4LYo6H+urd5NhuG76L6R7liGs97CEzl
+	B2/kE08EqQ7GeJbCAG1egRAhUVvcq88kziYyMTI7/CQxZH5BbjTmts/PkMk/Pzpf6mhzzLBwSsO
+	jctln3NRHL+vbXeq2L3Nh4Gy/MXlW43CJ1qG4gM5VEdzXTHlMY2Tr/iMMg2CUteOruf65k7wEZf
+	waL7U2xNsXsJKx7Kti78++7MY7CyewPWQys+ck3NWGmSCqyZ/Nyp6JzkpZokn40aNX/afECjtPv
+	ESjP6DOVjY=
+X-Received: by 2002:a17:907:1c9c:b0:c49:df95:fd0 with SMTP id
+ a640c23a62f3a-c519ac70721mr2620749566b.48.1796315264219; Thu, 03 Dec 2026
+ 08:27:44 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -64,107 +105,79 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPVz0n3wKOYJXT08LxTtr-8+hXEzwZJss_NPUie5m279+95_Rg@mail.gmail.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <20261202023920.595207-11-jthoughton@google.com> <sashiko-outbox-244732@kernel.org>
+In-Reply-To: <sashiko-outbox-244732@kernel.org>
+From: James Houghton <jthoughton@google.com>
+Date: Thu, 3 Dec 2026 11:27:07 -0500
+X-Gm-Features: Aa3M54q5v25iyqE6HGG_Z5FXsu61Sks3hdjSG-mR1ZsGJbbu9E94uOG1_ZtVkVg
+Message-ID: <CADrL8HVa6Xiae3+qgJ2qQ-m-JrEwY36RPzqiVMngtSpQjZxsDg@mail.gmail.com>
+Subject: Re: [PATCH v2 10/12] uaccess: Refuse and warn in access_ok() when
+ current->mm is NULL
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
+	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
+	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, dsterba@suse.cz
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 03 Dec 2026, Svyatoslav Ryhel wrote:
+On Tue, Dec 1, 2026 at 9:53=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] perf: arm_brbe: false WARN and broken filtering in
+>   filter_branch_privilege()
+> --
+>
+> commit c51cfe7734b475135fde7076d5f8a8f55775551a
+> Author: James Houghton <jthoughton@google.com>
+>
+> uaccess: Refuse and warn in access_ok() when current->mm is NULL
+>
+> This commit adds uaccess_without_mm() and updates access_ok() (and x86's
+> clear_user()) to warn and fail when current->mm is NULL.
+>
+> > diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/=
+uaccess.h
+> > index 9f5bd9c69c249..6ce7d0fe3bf9c 100644
+> > --- a/arch/arm64/include/asm/uaccess.h
+> > +++ b/arch/arm64/include/asm/uaccess.h
+> > @@ -17,6 +17,7 @@
+> >  #include <linux/bitops.h>
+> >  #include <linux/kasan-checks.h>
+> >  #include <linux/string.h>
+> > +#include <linux/uaccess_mm.h>
+> >
+> >  #include <asm/asm-extable.h>
+> >  #include <asm/cpufeature.h>
+> > @@ -37,6 +38,9 @@ static inline int __access_ok(const void __user *ptr,=
+ unsigned long size);
+> >   */
+> >  static inline int access_ok(const void __user *addr, unsigned long siz=
+e)
+> >  {
+> > +     if (uaccess_without_mm())
+> > +             return 0;
+>
+> [Severity: Medium]
+> Does this cause a false WARN_ON_ONCE(!current->mm) and break branch
+> privilege filtering in arm_brbe's filter_branch_privilege() when a PMU
+> interrupt fires while current->mm is NULL?
 
-> ср, 2 груд. 2026 р. о 22:14 Lee Jones <lee@kernel.org> пише:
-> >
-> > On Wed, 02 Dec 2026, Svyatoslav Ryhel wrote:
-> >
-> > > ср, 2 груд. 2026 р. о 18:42 Lee Jones <lee@kernel.org> пише:
-> > > >
-> > > > On Mon, 23 Nov 2026, sashiko-bot@kernel.org wrote:
-> > > >
-> > > > > Thank you for your contribution! Sashiko AI review found 1 potential
-> > > > > issue to consider:
-> > > > > - [Medium] mfd: max8907: max8907_i2c_probe() drops
-> > > > >   maxim,system-power-controller check
-> > > > > --
-> > > > >
-> > > > > commit b8bc64d186feb8ec318721e193d4a0bf70c6eebf
-> > > > > Author: Svyatoslav Ryhel <clamor95@gmail.com>
-> > > > >
-> > > > > mfd: max8907: Convert to use device managed poweroff handler
-> > > > >
-> > > > > This commit replaces devm_register_sys_off_handler() with
-> > > > > devm_register_power_off_handler() and switches the DT check from
-> > > > > maxim,system-power-controller to of_device_is_system_power_controller().
-> > > > >
-> > > > > > diff --git a/drivers/mfd/max8907.c b/drivers/mfd/max8907.c
-> > > > > > index f1cabb666d8ed..5d17971a8e9ab 100644
-> > > > > > --- a/drivers/mfd/max8907.c
-> > > > > > +++ b/drivers/mfd/max8907.c
-> > > > > > @@ -189,8 +189,6 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
-> > > > > >     struct device *dev = &i2c->dev;
-> > > > > >     struct max8907 *max8907;
-> > > > > >     int ret;
-> > > > > > -   bool pm_off = of_property_read_bool(dev->of_node,
-> > > > > > -                                   "maxim,system-power-controller");
-> > > > > >
-> > > > > >     max8907 = devm_kzalloc_obj(dev, struct max8907);
-> > > > > >     if (!max8907)
-> > > > > > @@ -241,12 +239,10 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
-> > > > > >     if (ret)
-> > > > > >             return dev_err_probe(dev, ret, "Failed to add MFD devices\n");
-> > > > > >
-> > > > > > -   if (pm_off) {
-> > > > > > -           ret = devm_register_sys_off_handler(dev, SYS_OFF_MODE_POWER_OFF,
-> > > > > > -                                               SYS_OFF_PRIO_DEFAULT,
-> > > > > > -                                               max8907_power_off, max8907);
-> > > > > > +   if (of_device_is_system_power_controller(dev->of_node)) {
-> > > > > > +           ret = devm_register_power_off_handler(dev, max8907_power_off, max8907);
-> > > > > >             if (ret)
-> > > > > > -                   return dev_err_probe(dev, ret, "failed to register sys-off handler\n");
-> > > > > > +                   return dev_err_probe(dev, ret, "failed to register power-off handler\n");
-> > > > > >     }
-> > > > > >
-> > > > > >     return 0;
-> > > > >
-> > > > > [Severity: Medium]
-> > > > > Should max8907_i2c_probe() continue checking the legacy
-> > > > > maxim,system-power-controller property as a fallback alongside
-> > > > > of_device_is_system_power_controller()?
-> > > > >
-> > > > > of_device_is_system_power_controller() only checks the standard
-> > > > > system-power-controller property.  In commit "regulator: dt-bindings:
-> > > > > maxim,max8907: Convert to DT schema" earlier in this series,
-> > > > > Documentation/devicetree/bindings/regulator/maxim,max8907.yaml keeps
-> > > > > maxim,system-power-controller as a deprecated property rather than
-> > > > > removing it, and commit "mfd: max8907: Remove platform_data based probing"
-> > > > > notes that external DTBs may exist.  On a board booting with an existing
-> > > > > DTB that uses maxim,system-power-controller, max8907_i2c_probe() will now
-> > > > > skip registering the power-off handler, leaving the system unable to power
-> > > > > off via the PMIC.
-> > > >
-> > > > Do I assume that your silence means that you do not agree?
-> > > >
-> > > > I usually like submitters to at least acknowledge the warning.
-> > > >
-> > >
-> > > Literally in the commit message:
-> > >
-> > > "There are no in-kernel users of maxim,system-power-controller property and
-> > > all new users will use generic system-power-controller so check for the
-> > > legacy property can be removed."
-> >
-> > Interesting that Sashiko didn't pick that up.
-> >
-> 
-> "Based on manual sampling of Linux kernel reviews, the false-positive
-> rate is under 20% (mostly gray-area concerns). As with any LLM-based
-> tool, Sashiko's output is probabilistic and may vary across runs on
-> the same input."
-> 
-> Even being quite useful, everyone using Sashiko still should take its
-> reviews with a grain of dubiety.
-
-Agree.  However, with the torrent of new patches coming through for
-maintainers to wade through, defending patches must remain with the
-contributor.
-
--- 
-Lee Jones
+This is right. I'll most likely go back to the v1 approach for this
+series, so this won't be an issue. :)
