@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.94
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308888;
-	b=f4DkkSJQgaZ1ffgU3XSZ+5/zGLUR5XFIXJzCDT74Wcpx1mTB/toHsRx3lr5rz2rOSoiA
-	 WFwNkXvk8FzrY0yCYb6d/WAQWh0zDxx+3s33tMEo2PiuiJSvyLa+8bv+jSE6XXR9+rFs8
-	 EjVENIAItPk86v/GduaCuJHbU5Na7UOew7IQxOXMDUDC9T/cSm+o5nlc4W2q8nwjjaj77
-	 F4Y4Hy1mHQ0cIHoBRg7PwW5nQrUB1hf+D4/NNn64Vfbadag/cLPk40gOsrcWEsGW6klOp
-	 CjJCroyDUlbMuIHa1SQlFpb+LtSbNhHk11+UDQkmAivB6QjH53EkpoeZSPE+z199zyA==
+	t=1796309793;
+	b=fwEZ0Z3Shs8146HCvu6EWzuL7TxcrYhUngnfXXkHdUY60dMJ/3VLvYmh2v8iRdKf2Vlg
+	 s/sg7mLQEZo0GANYZeBvpfhCbTM1qFReRoU4E5A8Gu45thSe5Fw2EWBu5+nkqS2ed4Ueb
+	 8UNaljQnH2moSKArlAVoQULHhLdBZRCzfvbvXR5Zkb1vVCUpU8XjsfNswpYw53H6/GiAm
+	 tDn1r/ec8klj3BcrfQ1yzWfCdqTbjk06fQumJZVTfWCUjtIIapd+ES+Ip1ilR6rwZDMDL
+	 l0WQuHxwCvrHM5Wt+aIbo+ByUNKB4lxUrxIh6EPxUBxA80DJcO7Sy6+p9YcoMDdkohA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308888;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=itfRMHoUOw/jz/FDyLalRdS/T8SqUfo1tEmeuO8+mMs=;
-	b=JZGjTOCPBL/MdGwYwkZL5mMHsBIQz/TA4g48tCWpSOLAEsuQNhmHl+81YKPArEmZ9amZ
-	 E3/HGkg4YcFamHqKqaaZX+yl56tPfZ5e35eaEsA1fEpA9susugHliahxB0+UFlWEK/ira
-	 4vzX3zb+hIVSlK2BYx6h5Tz/7jXOwSiDmr9gNGVXiKzDnsRxRn0oMZ7/Au7zK5mCn+M86
-	 3wycz9gPgRo9XY+DraIa6+deZqYSTTkFIKtCA9qdAnkdpF1QI5BPnNKuOocmFAlHDoJLt
-	 UErPZJSmQSw9W6q/t4BjIR8jTTvGL+XLFE4DmOPRJUrWCsGh2QSR7BluCqGkag7ZfEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309793;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=h9wbPq4IMIb1559nNSuYlpN5IzyYepZa82V0Q1hkiDk=;
+	b=E0z4GJB8WWfXemWIERa6hI9Iad/WeKnEweWwO1i8+LELqy5xY2qXHZ2Ae0T+IpHojHBk
+	 i9FqgPRemzAUGj8TI19L7KOhpjg1QbWDplHBSkED1+yRMpTiQ4CTpkD9AM8Lag8ZBOevc
+	 opoMpQyHz7M9X9ADtF+pgAar8RwbO76yLsdbYgCPAmcFvbSqJqATyLDzTpK2iX9v9EUCF
+	 pS0o3GwfO5xvaIRmCkn7AODfo+8MWPq8oyz5sZEXSg0ZTBKBd+Sps/Ey3oILDKetlcx64
+	 WPn4hFZTNm4m8ITNP8YC0V/wtzF+JRlQCuM2BEk+J6/xDG13hRwEO56XXPYQSYYztiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DYyjqu1x;
-	arc=none smtp.remote-ip=95.215.58.94
-Received: from mta1.migadu.com (out-94.mta1.migadu.com [95.215.58.94])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jSl+IMj5;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F37606A32C
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 14:41:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04F37606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B299606A32C
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 14:56:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B299606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DYyjqu1x
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=bT0e4GPlI85/AvtV4PexXVuQvAj/k6XrbnhUZOceLZU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796308886; v=1; x=1796913686;
- b=DYyjqu1x/iFJn/GkKduTv4G4v2DhrC8nlrX5yfE6DF/iSA580pGFxq8ygM5tEqwwW6KDjR83
- s1xuaRqU+bF4qykZ9SH8VjxVrew2SEDwVPrDB0+IdUpN3MqUE+xoPzq3DMmJmFqP0wuVEjmpian
- raDibzIr8yeu1ECR+nJMsAJ8=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 4e54e8b2dd3f838e;
-	Thu, 03 Dec 2026 14:41:26 +0000
-X-Mizu-Trace-ID: 4e54e8b2dd3f838e
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e56bdf12-c37f-4876-b902-7810278393c1@linux.dev>
-Date: Thu, 3 Dec 2026 15:32:35 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jSl+IMj5
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id F280F1A191C
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 14:56:31 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C985A604ED;
+	Thu,  3 Dec 2026 14:56:31 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9944911EA171A;
+	Thu, 03 Dec 2026 15:56:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796309791; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=h9wbPq4IMIb1559nNSuYlpN5IzyYepZa82V0Q1hkiDk=;
+	b=jSl+IMj5WKXjz35Gl0sZWho/o3laXEftOPMmMPn8dwYPywEi0JyLFkDaUu18q3Z1tqAn78
+	r66umirI3FKMsNstFYhv1gbPO4qMVwJeTjPKT1i77ACMU8eFLgaF1DlSS4/9Maw4OdRFd3
+	ndBL9X+As7ieRL7D83DMhgG3+dT0cSBWs8HQqM0tZpNL64dt/wwXyEhTrynx6BptT6R/Rr
+	nqfeqRjViayE6m0sH7rGMrfxhcGKHTM4vN1sy+rvNyuCKbPh08CY1x9BExrz/jisOFCa36
+	mmA2/R2lmlGw/YQJMRMAJtjGlbeOG8Tp78eVdrWYo7svETV83e0J5hONO0Bq9A==
+Message-ID: <c7798151-9774-48c9-ae2b-e1ae572ea372@bootlin.com>
+Date: Thu, 3 Dec 2026 15:56:30 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,74 +62,68 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] soundwire: bus: use pm_runtime_get_if_active() in
- sdw_handle_slave_alerts()
-To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>,
- sashiko-reviews@lists.linux.dev, Bard Liao
- <yung-chuan.liao@linux.intel.com>, "Liao, Bard" <bard.liao@intel.com>,
- Vinod Koul <vkoul@kernel.org>, srini@kernel.org
-Cc: linux-sound@vger.kernel.org,
- "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
- Mario Limonciello <Mario.Limonciello@amd.com>
-References: <20261203114833.3096517-1-Vijendar.Mukunda@amd.com>
- <sashiko-outbox-247702@kernel.org>
- <3cdb895d-bb14-4925-92b8-0f267eb124cf@linux.dev>
- <47b75028-5574-4a26-aee2-080a653760fc@amd.com>
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next 6/8] net: pse-pd: tps23881: Factor out power
+ policy configuration
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com>
+ <20261202-feat_tps23861-v1-6-7d8320369817@bootlin.com>
+ <sashiko-outbox-247929@kernel.org>
+From: Kory Maincent <kory.maincent@bootlin.com>
 Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <47b75028-5574-4a26-aee2-080a653760fc@amd.com>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <sashiko-outbox-247929@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
 
->>> Can returning 0 here drop peripheral alerts during runtime resume and
->>> clock-stop suspend?
->>>
->>> pm_runtime_get_if_active(mgr_dev) returns 0 whenever mgr_dev is not
->>> RPM_ACTIVE, which includes RPM_RESUMING.  In rpm_resume(), mgr_dev stays
->>> in RPM_RESUMING until the manager's runtime_resume callback returns, and
->>> calling pm_request_resume(mgr_dev) in that state is a no-op returning
->>> -EINPROGRESS.
->>>
->>> All three in-tree managers (AMD, Intel/Cadence, and Qualcomm) restart
->>> the
->>> SoundWire clock and have interrupts enabled while mgr_dev is still in
->>> RPM_RESUMING.  On AMD, amd_resume_runtime() exits clock stop via
->>> amd_sdw_clock_stop_exit() while RPM_RESUMING; if a waking peripheral
->>> reports ALERT, amd_sdw_irq_thread() schedules amd_sdw_work and clears
->>> ACP_SW_STATE_CHANGE_STATUS_0TO7 and ACP_SW_STATE_CHANGE_STATUS_8TO11.
->>>
->>> Returning 0 without clearing SDW_SCP_INT1 drops the alert, and because
->>> AMD performs no post-resume status re-poll, the peripheral remains
->>> latched
->>> in SDW_SLAVE_ALERT with future state-change alerts suppressed.  The same
->>> loss occurs on clock-stop-mode-0 managers when mgr_dev is RPM_SUSPENDING
->>> or RPM_SUSPENDED, as pm_request_resume() triggers a deferred resume
->>> without a wake pulse or post-resume alert re-dispatch.
->> I didn't realize that this seemingly harmless return 0 could get in the
->> way of interrupt handling... Ugh.
->>
->> It's possible the same problem reported above occurs on Intel hardware.
->> I vaguely remember that the Cadence IP will only throw an interrupt when
->> the peripheral status changes from ATTACHED to ALERT. If we return
->> without dealing with the interrupt registers, it's possible that the
->> alert is not handled a second time.
->>
->> Bard, do you happen to remember the details of the interrupt handling? I
->> no longer have access to the documentation.
->> Adding Vinod as well since the bot seems to drop people in To: and CC:
-> ++
-> 
-> The concern is valid. The circular dependency only arises when the
-> manager is in RPM_SUSPENDING: runtime_suspend blocks in cancel_work_sync()
-> waiting for the alert work, while the alert work blocks in
-> pm_runtime_resume_and_get() waiting for the manager's suspend to complete.
-> 
-> For RPM_RESUMING no cancel_work_sync() is in flight, so there is no
-> deadlock risk. The early return for RPM_RESUMING is therefore unnecessary.
-> 
-> @Pierre-Louis :Would restricting the early return to RPM_SUSPENDING only be
-> the right fix in your opinion?
 
-possibly, but I can't think of a race-proof way to do this?
+On 12/3/26 15:11, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found no new issues
+> in this patch, but noticed 1 related pre-existing issue it does not
+> introduce:
+> - [High] net: pse-pd: tps23881: 16-bit foldback value truncated in
+>    tps23881_pi_enable_manual_pol() [1]
+> --
+> 
+> commit a24d988872c37423e41bab88b1a60b38aaeef9aa
+> Author: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+> 
+> net: pse-pd: tps23881: Factor out power policy configuration
+> 
+> This commit factors out the sequence that enables manual power policy and
+> configures the power policy limit into a new tps23881_pi_conf_pw_pol_limit()
+> helper.
+> 
+>> diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
+>> index 04ee7f8f3e18a..a7ff69e2561b4 100644
+>> --- a/drivers/net/pse-pd/tps23881.c
+>> +++ b/drivers/net/pse-pd/tps23881.c
+>> @@ -215,6 +215,23 @@ static int tps23881_pi_enable(struct pse_controller_dev *pcdev, int id)
+>>   	return 0;
+>>   }
+>>   
+>> +static int tps23881_pi_conf_pw_pol_limit(struct tps23881_priv *priv, int id)
+>> +{
+>> +	int ret;
+>> +
+>> +	/* No power policy */
+>> +	if (priv->port[id].pw_pol < 0)
+>> +		return 0;
+>> +
+>> +	ret = tps23881_pi_enable_manual_pol(priv, id);
+> 
+> [Severity: High]
+> This problem wasn't introduced by this patch, but does
+> tps23881_pi_enable_manual_pol() truncate the 16-bit TPS23881_REG_FOLDBACK
+> value [1] on channels 4 through 7?
+
+This is right.
+I have sent a fix accordingly.
+
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
+
