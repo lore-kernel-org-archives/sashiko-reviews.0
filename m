@@ -1,129 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796258746;
-	b=wisEBCq4qoH2/54uxZVdYeuSMYZoktqdKGb1xMbGzT0vv6waY5L1idf9cZH9cwSWOGgD
-	 xTT9T9rgJ626c4xG3FzBTBzQV3QHSWR6EW8GLLM4QoSNDtSrS+StKgPiNXZFN5xOv7y0z
-	 hs5JcO3aeqCepM7Nyf9gcJrWQqyoIk+xtArvqKK3Xx5yUybC7CiFRI9yqZLCujNSxEq3e
-	 AWrjv+bcSoP9K1j3wpICwAlWS46UfFknjISaD7eEQzRFieFCsBOVj/wLwcD1tYKX7fBSP
-	 ob3ypBF+sSk3OTJjts9IVruzgVAf0igL1QAp6qCSmwfRQ/yY8L4rhbGyYIhBZzVLJ8A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258746;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=phq5i9Hd7cSV2I4blPjxRNDlrb5YileYeobV+rIGgHE=;
-	b=qRXAYLCn/0XIj89MdGmUPpZtNOSxJoJLCaxLrATAtPRczyDmfETC0Arleh+3m/C57Cwx
-	 yI4UoQ9aZpCIMzYd25LeYSFR8DyVzd4Mx1iPo3TSBPxTCjRY2cLPqQN/Xhl8li9QwWs29
-	 SA1yNRP5KBeRQv2HQBYo4BdVLTDZXSM3Pfia6KBTH6IIArdM/CovTXChbFqGd2WiB2FEX
-	 vuKP6Kxr+Qe//vXw0/ShbBp6DAXvmYObm+2Su5+Tv/PJAAKKKHxlxs1dzX3dUQLno01Ex
-	 aKdzG38QM21m127fFMI6uOzBxM5ONPCwPZHqyYHan/HiTQ7eQhQMPfZAVProJ67XDKA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JXQX4ssk;
-	arc=fail smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796258890;
+	b=nREONkvvDKavu5G3sLlQv4chFKrqDks692/9YxNe1Wo9oMhqKjYST3md797S9U6Gt7jX
+	 DOmC+jR7QVfBx0Fvt2+ZWboyOPl6aL7iWsvrPKGlGvSClqCMDil9oHSGv4x5hhh/+VJXw
+	 ps6cLZMlbjF0HyxIGh2kjBmwH4wdxIABPtbhodgjKOM0gobOPPodW8DNhR4LizE0IR2Tq
+	 xHeNVfadbM3THJUFgErVZIquor5BhH9kye8wNw4Thkub/jANIDY61XiQuTad0c3E97+DG
+	 YhDQXOK3gKRLSwZa5xFhVji8MmdpFLizJ6Y2Nmfj3NHNJOkRmPNfJPxPbZ6xqp2VBvg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258890;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=nMGLdgvY7ft+qBCPJu7Tv814XGFkdIsbYO7bx5o5g0k=;
+	b=mYE/DJ5Yt37QsFT6/zQxw6tyVSBuz+M0JWaQ/6ml4cJzHKTtVBXaQygegRflqR/ndvyy
+	 99/uByCyLexn/5ActvHel5mNveLDu+l62tLUcjfl9sLflJs2bvjEXAYH+wmZtcXr4NnFK
+	 mStgZIQ4BsMvOmFZdE8vxti49FCiwO67M2kywUZ8r2YjzR8DfeLl/HkBGnuxctxIZQoeC
+	 RQ6r5j/iNV5ZdExedMD+3dkhhUtI0K0zaEQZfZsPuPNrm6+usMx7y+4Bj0RzDFjQTSsBY
+	 AIvqOXIRxyk42sIxsBjtETgd4ITGeGH39gNzkMk0dxUtJH22OKjgCILUJ94cLXA4J7Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hflYfPdt;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E7B3606A322
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 00:45:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E7B3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 748C9606A32C
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 00:48:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 748C9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JXQX4ssk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hflYfPdt
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-15dd124bbe7so4343065c88.1
+        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 16:48:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796258746; x=1827794746;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=phq5i9Hd7cSV2I4blPjxRNDlrb5YileYeobV+rIGgHE=;
-  b=JXQX4sskdB3n4oPs6xjs6NTDozSH4LT4hcJgXxWMjo/tLzgEaw5X0egW
-   bjHnCSepZQGTIBRyJ4/5Ch2BxrpryZykqBGm3qseaPBzG2vjHLfIudra8
-   AaMnejo8WI2ctiOL5yx2H4pNDBZQLPupUNX8Qq/CQeHULth6lKS9Wj+oY
-   YbNt/M26wHGgyAK6iQx7XJ4///se1E4YjC4wvZ/yB4UL/lMmstvaMfhkW
-   ZZLZvRrisWVKEOtjGSFQyqLUVfZpX/RWqjukn+IDw9jm+Be35TrzUmwFJ
-   zRUX5Jp0cV7vR6m+sMId/Io1ULfagO5ifei7ivTq97RyRQBUYAQbsU1Lj
-   g==;
-X-CSE-ConnectionGUID: Iq7KZ7ReT7OfcvMH2hGxSA==
-X-CSE-MsgGUID: bvpBFuzTRNW7+aGkN6IemA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5083131"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5083131"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 16:45:45 -0800
-X-CSE-ConnectionGUID: FO4i+c58RhWsR7xdLciNWQ==
-X-CSE-MsgGUID: 9qH95ZCiQHOBE+RthVRuow==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13485740"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 16:45:46 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 16:45:44 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 16:45:44 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.2) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 16:45:43 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Se1kkNBlg9lN12xn6dWA/4yDqet0XJAchjoI+UDTVWYKjjFBwhO7AblUZEcl+4TL6N3etdPz0Zgr0bJTvrJ33QLbNAY1TM1SPsPAiA2qInRrmr8Zo+5qPVTpCcHPWwpTwO+YhcYKc/vzIKTMk6jQwq8CXpOVEKEzTOBnEKNm/9oIA7Lkp6jICXW8XRv8pL3iuNmT2duswRcneFJ113lxxhuegJAVaXqkCpqJp0i02yFJdRKu3IbhvCLNATGF+ZPgDe2ea2uemGyrdRi5ZxMUvYRD9D7fFVCQrcZIuC+EEp2QS8mukvpNj3ESeZSgHXq2SMa7t+cbDsKzDvJkshQfXg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HZxx22vRXJtu+LHvhtRd8+QWp9Yb4RbOeXDSWCD2x6M=;
- b=XBfbpQQZjMD8eA3LmvB8N9nUjPpfNto0rlEusVcVvZRwgEAa2PnciqHmY2WeqpsbI0bQSljW9bzmlmzycNjI3OFF+xCgQwA/SWvuhI1uLoJckukfiYzOlup203Zf/Lm1eWtlA1m5louFiG642pvAK4CSrAwOs9Do66V8qnCIw8e2C7AXzh87scDh8RTujH9eUBb7WO5UI0xEN8lBPEzQlbpnCc4hz7IGFvsRqGo6FR7yK3d9pvdkzgvG1Hu+aZLWD3KVX0USLmnMnmq4WEDK5BVAAHF+Hho1T64/x79XT7uZxv1jLhHK7W3WKQIDU5dU3RAVzvu4lA4viVpA8bYdXA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from PH0PR11MB4792.namprd11.prod.outlook.com (2603:10b6:510:32::11)
- by LV8PR11MB8608.namprd11.prod.outlook.com (2603:10b6:408:1f0::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 00:45:41 +0000
-Received: from PH0PR11MB4792.namprd11.prod.outlook.com
- ([fe80::fec9:8db4:c768:8289]) by PH0PR11MB4792.namprd11.prod.outlook.com
- ([fe80::fec9:8db4:c768:8289%6]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 00:45:41 +0000
-Date: Wed, 2 Dec 2026 16:45:38 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v5 16/36] drm/xe: Handle defrag moves in xe_bo_move()
-Message-ID: <axC7sm7AJB6f6BCW@gsse-cloud1.jf.intel.com>
-References: <20261202233323.3743190-1-matthew.brost@intel.com>
- <20261202233323.3743190-17-matthew.brost@intel.com>
- <sashiko-outbox-246784@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-246784@kernel.org>
-X-ClientProxiedBy: MW3PR06CA0004.namprd06.prod.outlook.com
- (2603:10b6:303:2a::9) To PH0PR11MB4792.namprd11.prod.outlook.com
- (2603:10b6:510:32::11)
+        d=gmail.com; s=20260707; t=1796258889; x=1796863689; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nMGLdgvY7ft+qBCPJu7Tv814XGFkdIsbYO7bx5o5g0k=;
+        b=hflYfPdtT+TzgeP8+0Peeo964Dkr5+KJKCz8bMgfrAM9RatKQszaifkkSqBTTWDYsU
+         An98AYzF+IZrKqw2KDU6+ufWrLiKtqrK0ruinTJnoII/dlzi0Rvh9KTw+FAlhXc/L055
+         wqSuPB23EUhwtpk3alc/HJ8T7EDGzzOaFG+mvPoXrR3Rz/vBj7lyMxuxCY/mcOgVEse3
+         RSkc+jq7lRDMCmML/RdTWPWU5OChQkUOxdza85x+7NbozODvAfO8niidwwXtkBD5XG/Y
+         DWoMXBaqx3zDeqSJBQ/dvXdspW5phMqjQZLTkfoUHFIqdFWRebkTSlOmKjZQ+3nW+NEM
+         ThQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796258889; x=1796863689;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nMGLdgvY7ft+qBCPJu7Tv814XGFkdIsbYO7bx5o5g0k=;
+        b=WBMC2XgU2eTEm+6LIUIec/iEbXl29fCAwzak/hQRNVX4GFANZ9aiuRWAxjP5rFIqyj
+         dPX1GKktC1iuZXlk4uJbMp7OkbnTFKnf/mmFFe+c0CZgEwGTusAwN1zUALkZzoniKYlr
+         Diyjvu6enb6MKucH6f+ZOLLSm2es9vWQZfwxTs+3vhqTHz82gA/Cem7a3eljnZIfeKG7
+         DX7x59KvYb7XzmOcW2t+Ezzgn7ZONjBZWsh1bfvZwnmzVRGUVRsBMm417iU1Wu/T/Jc4
+         I+/D//aiNY/LxAZ72YNLA6fpK8HnHBw+suOMxVMrbsDqp7GgMvz4N0NmS+6KZx5F0VEU
+         L99Q==
+X-Gm-Message-State: APuU4Z9dCMEK3E2V5L3xwpdCWCEnrQ//cj6/7HXZs4vweczWSbqUyRdL
+	nYrn1Zoq/YcMdPGkq9KES2jI0eHX6dSIoE/NUIIjO+yk6gncK5NUdADWfuSTtQ==
+X-Gm-Gg: AZFdTZf4O9SCrhiN96WUSVdlDfCbAuPelZTYvmoF9CExqCDmXfFjOLHoAFz7kZv2FQI
+	cYtOHL+O7hLXSYaKgqgpLcNtaQaZhT81z9Te49PlFAgPqunxrRqqx8LDJVx/gkRE+2Y0Mp7o7m3
+	GWCN0ssEUTNURR9C6Ss6iy1cNva5tKDlfeX14Aep+RAWqLQmBgcQBBnITjHHXsg+9u1+bBUELJr
+	WnO4Xaj2re6uKuavpANg5qpogfxOsd1DzPpENhyhfnueKtwgrVdPbIJ+HNgCKoU8oR3uWvQIz9H
+	ZAGerPVQQCOJMAyiHT4mfZtumeU4fW4Nlyw1lWoIK93JA9+7Q2Dv68pjuVzeRwusmNyWms4mDcg
+	BReDxtOywlt8ioLcPYX2mlSm3Bj6Z0opHNJxhdcFwDBrgGdS/aFoTneoeWf2bmtyvd6q5/p5V+F
+	kvB3f0mUQSEeX5mMzyOl1ggsukbC+m9KftbXBVKzc9E7cF0M8g0+L7zwBdKpJKD0x53VRDqMJ+T
+	GBs2rb8H3sWH2oi9h4akBi53p4+7yjP5bBLZ23A90Vc42VyKlaYugTnRZadT1lbR409ekn0PFER
+	+y26/wDyQpmC7FLMKK6rHSHqkK/seNz45HDWI56H0hDu3xevbIXwCatKPOodIi/5O3sVWwrsLaU
+	0rzA3i9k=
+X-Received: by 2002:a05:7301:4718:b0:380:9c6f:ad0a with SMTP id 5a478bee46e88-3856e63b224mr41285217eec.10.1796258889442;
+        Wed, 02 Dec 2026 16:48:09 -0800 (PST)
+Received: from ?IPV6:2a03:83e0:1151:15:18db:c1e7:4974:be38? ([2620:10d:c090:500::5:c9f5])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672c6f31sm120258052eec.15.2026.12.02.16.48.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 16:48:09 -0800 (PST)
+Message-ID: <0c045138-6598-4781-9cae-74ce855c3936@gmail.com>
+Date: Wed, 2 Dec 2026 16:48:08 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -133,124 +91,140 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH0PR11MB4792:EE_|LV8PR11MB8608:EE_
-X-MS-Office365-Filtering-Correlation-Id: 840194cc-5e95-4b27-262c-08df50d6c194
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|10067099003|56012099006|11063799006|261102123227099003|261021121427099003|261026140227099003|261009223027099003|261028144727099003|261022105027099003|261026121527099003|261022075727099003|18002099003|22082099003|4143699003;
-X-Microsoft-Antispam-Message-Info: WRx+6n44M79Sl6eDc3PnfbC0iqzToWKN1Vn6NZTrzCRO4RIPrcMAxGrx0WvLrATUfAlwdhcLVq0MnduQKH3Tr58+IM4IOuB1FmvIFNLJF5milsWAwS41pCw+vvilsBfBEDcAmrharyEDgmkRW7gr/rs7ilInVDEFrmiLz7un5zkR8NUwO7KNqRUwLxk0zC3I1xctuCFOyvPmGRljjzv7A53AQrfR/gvQROoZ3RWVg0doZJw2C7+0bkcE03blMtfGU4ozz1kcJlTwc+chQDNhF6/CL9k3mVZ2uzUS6PdQgdUoE2NNisBcSCi+7Anyp31qv1pjsQdIZCLUIekZkEGewnuJk55EXCL4f5pJRpdKw7EdLhUURMKk1MPHMBDRK2WjyLslprlMvUbyc71wi/E3apU4nJcLMZAuM396dThTzbSnf8aI5Tn/Guz9OYpJ137PFLa6MLETdDtxTR8SzpUGZxwzquh+WiWklL/QV3IE/hThrO2W6LA3F/qXpTdbiJLazcwc/e/4AD4Bz3c2DK/CChjfgiC4QFGh9dEzKdc5woD6XX+r47cdnpWHWSEv8l2qtbwj7jKcBVqpYRo1dZht2yYWuNN54dO8kGvWiLrWleQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR11MB4792.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(10067099003)(56012099006)(11063799006)(261102123227099003)(261021121427099003)(261026140227099003)(261009223027099003)(261028144727099003)(261022105027099003)(261026121527099003)(261022075727099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?vCX54sVJomEV7PAIuERxM0fYMRynVD8AImuq2OhRRAo6ytcHSuMRj7Udmn?=
- =?iso-8859-1?Q?+PoBWvlhFgt7qyBD7VBq4j0hse7hkgoKB3vMBq/rnGEZD60z67Xiy5Xy3b?=
- =?iso-8859-1?Q?sY03DT/7fliDPg2Dg8wY/2fi1XlUtVsU6RE06kPBMw0Y+Kz58RJvK4R2on?=
- =?iso-8859-1?Q?0IXRNcjhlSJCAD3rzsIuADk/zUUeLLh8fac2TUBZi/Jkj3Fg5jcyDKwkCP?=
- =?iso-8859-1?Q?BoAlyQbcwzXmgm81Zkw6BOThjC/QmR38QOzCpP3CQzq6S9hVK85OUmuahI?=
- =?iso-8859-1?Q?NNz6aThYVbSOPOGkUJ1YXuM+W04GsKjRwm38rKPpvrhXQtLJuReDcWy5N3?=
- =?iso-8859-1?Q?+2uzREhrgulpzJdoc65wRjwrFiyXsoV8dcpF781Lv6cnWstLK+qpj0ERdc?=
- =?iso-8859-1?Q?JkKo2UxRQfo39dgR+FJXxCjYWIsXxsFfN2echJwvKBa02FrwT3ZsPLW3an?=
- =?iso-8859-1?Q?T3tjiPRcT/4C60teSRcFWy6uz2Z5jSsQu1qw6NFRiebm6nOFEhUlWFlbeT?=
- =?iso-8859-1?Q?t6YqDiFQf7UWVNslRNNLIh3Cdhwmdv+ceAbu0qoWG4i9X6Fm4ReDT21cXC?=
- =?iso-8859-1?Q?TAMPxIseaLxw9tn6v4TsXpwkoLZHdpI82aNfi8gmtPbYHNbI0AEDbRMCCh?=
- =?iso-8859-1?Q?JyFHyTcqtlhoPiTtfwAjTjPFtRV16mBZ2a5rHGf9DH+x3rOzE6OO80ge4l?=
- =?iso-8859-1?Q?fFbzek9m+dinAdEcU1ump9iXA6lkPOCcnMFhn0fZVLJVzxdnwmdRnyTJDb?=
- =?iso-8859-1?Q?KcikI0HSXmqn7jnziKE+YHyYT6mouBpM1PhZeRsJe1jFqyoNC+VIaEWfcE?=
- =?iso-8859-1?Q?GzJg2C5+/7ULkPdTVVjjmT+JDyCCZGER/KMsAUF5rBJMVCZTgNZNhjA829?=
- =?iso-8859-1?Q?m9k5GOutJRBDvkBbAObja6YKl/7sZBRXbiVucI9y6rgT3Sc+m59Ts27ZqH?=
- =?iso-8859-1?Q?9sl0qflEiQlf3516BVJ+Qhun8m4XSBUjUuNUGu9/iVMuoCtdwEsZyN+w3P?=
- =?iso-8859-1?Q?dZkAY8YZJ6P13+A1XMFZXXKjKsJBUvb4bZ1F1kB5KVRXlkBI4yGM/CeRaP?=
- =?iso-8859-1?Q?Smywh2nX27VqJxIQEtbrb0391DDbG4vi4iAh35k55mFnDo27Iuv2CLCUD+?=
- =?iso-8859-1?Q?L5+B1AwlL/pOeSOs2wZXP8Ko6AYkiqIAAX1W683FyezRdGEUbNzcJdIqhv?=
- =?iso-8859-1?Q?0TNvHp6bg7G2n+fXcrDjN3ghkvuAUe953Jeg2AkjUTme0KG05Ojq7yqwhm?=
- =?iso-8859-1?Q?/RHM5UuljWDLCQ3Jz0h9xF+6LkHd5xkFCNwBkZVUX7G8b8VZQPaJJe1rV3?=
- =?iso-8859-1?Q?QDqK2XeiSiS3U6yVuj+KH31VPbX6RJO2vbkBTbd9FlWlPZYx1Shk6EGhmw?=
- =?iso-8859-1?Q?A/vxMhOykgJfXqsl0Q29CjQVt7AZdrJ0DMRZ73821iqVyb7vBuR1zTOmH0?=
- =?iso-8859-1?Q?cevqgQ2m7Pxg4CsiV6l3vczQdJzBeFADvh7y7HBXFVBmRerbOGt68THsFs?=
- =?iso-8859-1?Q?/ygoA5wQqV/tiBaVFbQ2J4ANdr706KUHiwbU2PHOS8Xgh0PIw0S5HCdAhP?=
- =?iso-8859-1?Q?gLDVXLBjwZxwEuQzxmDCzAzhyk3l+LK/GStCVfji7TWnE8r/264ZtUEM0s?=
- =?iso-8859-1?Q?Sgp4dwXIzbbAW1Kq9zQSqjcydIZY/if76Wtasu7sKk3S9w+nsjK1DKcpBq?=
- =?iso-8859-1?Q?2ybqNCK6AQTrkxoLj/NRY/B5DvqE/bDnaza34BeBU38YL24ZbvN4ApNe1J?=
- =?iso-8859-1?Q?UmzPmz+ZgoR7a3+BHyGZ0Sm2JX0j3NI9bf1BiDp9vdT4vZLdYaoywtbu4S?=
- =?iso-8859-1?Q?tsbwgvgAgqDCwuylgjkXGe3EDDHD+aw=3D?=
-X-Exchange-RoutingPolicyChecked: h7cNywjKiNd29JNcSHvzCUnkauY899tV3EC8u+dwUmNJJ0jASCekcnZ98dtp6fdfL2Z2Bt4q+NkaF7rlJ0MtJnZ5EvZ2UtdTZyFAiBKbP+k3ZXOE5k/C+/wGq7R9TTgWO3Lb9X/sZ6cUgjMoyyXxvn9EZJuYpbmYIBOOHdkvzlYOzKwp/XJRJoaM4esrsal37WTYgpq8a1KYVUF+ImUZ+/GLsTNsnlaZCmZwPkGQtC3Gc39gyvte/+z8TGpTzJDU7fTi5jv6kz0wmseI1oJ5lZdi+bO18vbw6MAw6QKLKe3gELI2O0T08ZxgGDYsTB0Me2CAyz6u/zJZTg6YwmyJmg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 840194cc-5e95-4b27-262c-08df50d6c194
-X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB4792.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 00:45:41.1754
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 5fR0RyaX/pA87p1dYYHgZpQIcfinxTBp/hP5jUw/l1viFjd3H8H8VgtLRtVHg0HJXPuHSV5xSlfVLxUnTEjzGA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR11MB8608
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v4] net: mlx5: Allow police as the last action of
+ a TC rule
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-rdma@vger.kernel.org
+References: <20261201212455.2836814-1-mohsin.bashr@gmail.com>
+ <sashiko-outbox-246641@kernel.org>
+Content-Language: en-US
+From: Mohsin Bashir <mohsin.bashr@gmail.com>
+In-Reply-To: <sashiko-outbox-246641@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 11:55:44PM +0000, sashiko-bot@kernel.org wrote:
+
+
+On 12/2/26 1:25 PM, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [High] drm/xe: loss of FlatCCS extra TT pages on DGFX defrag in
->   xe_bo_move()
+> - [Medium] net/mlx5e: miscompiled skipped actions in
+>    police_act_can_offload_jump()
 > --
 > 
-> commit fb1ace888ac8c6157078a250c431da6e90c2457a
-> Author: Matthew Brost <matthew.brost@intel.com>
+> commit ca98fcfa7fb19e6a3e27e9587d032f9f75c3bf2b
+> Author: Mohsin Bashir <hmohsin@meta.com>
 > 
-> drm/xe: Handle defrag moves in xe_bo_move()
+> net: mlx5: Allow police as the last action of a TC rule
 > 
-> This commit updates xe_bo_move() to handle defragmentation moves by
-> copying data from the BO's stashed defrag_old_tt to the newly allocated
-> backing via xe_migrate_copy_defrag().
+> This commit updates mlx5 TC police action offloading to allow police as the
+> last action in a flow, handle ok and terminal pipe branch controls as
+> accept, and validate police jump targets.
 > 
-> > diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-> > index 98c0b32e95439..4c735ec8754ea 100644
-> > --- a/drivers/gpu/drm/xe/xe_bo.c
-> > +++ b/drivers/gpu/drm/xe/xe_bo.c
-> > @@ -1291,6 +1291,7 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
-> >  	bool move_lacks_source;
-> >  	bool tt_has_data;
-> >  	bool needs_clear;
-> > +	bool has_defrag_old_tt = !!ttm_bo->defrag_old_tt;
-> >  	bool handle_system_ccs = (!IS_DGFX(xe) && xe_bo_needs_ccs_pages(bo) &&
-> >  				  ttm && ttm_tt_is_populated(ttm)) ? true : false;
-> >  	int ret = 0;
+>> diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/police.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/police.c
+>> index 1bd1c94fb9776..1e6babff8b2b7 100644
+>> --- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/police.c
+>> +++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc/act/police.c
+>> @@ -37,6 +37,52 @@ static int police_act_validate(const struct flow_action_entry *act,
+>>   	return 0;
+>>   }
+>>   
+>> +static bool
+>> +police_act_can_offload_jump(struct mlx5e_tc_act_parse_state *parse_state,
+>> +			    const struct flow_action_entry *act,
+>> +			    int act_index, u32 target)
+>> +{
+>> +	const struct flow_action *flow_action = parse_state->flow_action;
+>> +	struct netlink_ext_ack *extack = parse_state->extack;
+>> +	const struct flow_action_entry *prev, *entry;
+>> +	u32 i;
+>> +
+>> +	if (act_index) {
+>> +		NL_SET_ERR_MSG_MOD(extack,
+>> +				   "Jump is only supported when police is the first action");
+>> +		return false;
+>> +	}
+>> +
+>> +	if (!target || target >= flow_action->num_entries) {
+>> +		NL_SET_ERR_MSG_MOD(extack, "Jump target must be a later action");
+>> +		return false;
+>> +	}
+>> +
+>> +	prev = act;
+>> +	for (i = 1; i <= target; i++) {
+>> +		entry = &flow_action->entries[i];
+>> +
+>> +		if (i < target &&
+>> +		    (entry->id == FLOW_ACTION_MANGLE ||
+>> +		     entry->id == FLOW_ACTION_ADD ||
+>> +		     entry->id == FLOW_ACTION_POLICE)) {
+>> +			NL_SET_ERR_MSG_MOD(extack,
+>> +					   "Jump over a pedit or police action is not supported");
+>> +			return false;
+>> +		}
 > 
-> [ ... ]
+> [Severity: Medium]
+> Can police_act_can_offload_jump() allow skipped action sequences that
+> dec_jump_count() and parse_tc_actions() miscompile into hardware rules?
 > 
-> > @@ -1463,6 +1474,12 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
-> >  
-> >  		fence = xe_migrate_clear(migrate, bo, new_mem, flags,
-> >  					 ctx->interruptible);
-> > +	} else if (has_defrag_old_tt) {
-> > +		struct xe_ttm_tt *old_xe_tt =
-> > +			container_of(ttm_bo->defrag_old_tt, struct xe_ttm_tt, ttm);
-> > +
-> > +		fence = xe_migrate_copy_defrag(migrate, bo, old_mem, new_mem,
-> > +					       old_xe_tt->sg, handle_system_ccs);
-> >  	} else {
-> >  		fence = xe_migrate_copy(migrate, bo, bo, old_mem, new_mem,
-> >  					handle_system_ccs, ctx->interruptible);
+> dec_jump_count() only sets jump_state->jump_target and checks
+> tc_act->is_terminating_action when --jump_state->jump_count == 1:
 > 
-> [Severity: High]
-> Does this lose the saved FlatCCS pages when defragmenting an evicted
-> VRAM BO on DG2?
+> drivers/net/ethernet/mellanox/mlx5/core/en_tc.c:dec_jump_count() {
+> 	...
+> 	/* nothing to do for intermediate actions */
+> 	if (--jump_state->jump_count > 1)
+> 		return;
 > 
-> On discrete GPUs with FlatCCS and GRAPHICS_VER(xe) < 20 (DG2), a
-> compressible VRAM-only BO evicted to XE_PL_TT stores its saved FlatCCS
-> state in extra TT pages starting at xe_bo_ccs_pages_start(bo), and
-> xe_bo_needs_defrag() admits that evicted BO for defragmentation when
+> 	if (jump_state->jump_count == 1) { /* last action in the jump action list */
+> 
+> 		/* create a new attribute after this action */
+> 		jump_state->jump_target = true;
+> 
+> 		if (tc_act->is_terminating_action) { /* the branch ends here */
+> 			attr->flags |= MLX5_ATTR_FLAG_TERMINATING;
+> 			attr->action |= MLX5_FLOW_CONTEXT_ACTION_COUNT;
+> 		} else { /* the branch continues executing the rest of the actions */
+> 			struct mlx5e_post_act *post_act;
+> 
+> 			attr->action |= MLX5_FLOW_CONTEXT_ACTION_FWD_DEST;
+> 			post_act = get_post_action(priv);
+> 			attr->dest_ft = mlx5e_tc_post_act_get_ft(post_act);
+> 		}
+> 	...
+> }
+> 
+> When target >= 3, parse_tc_actions() merges all non-multi-table skipped
+> actions in 1 <= i < target into a single mlx5_flow_attr.  If an earlier
+> skipped action is terminating (for example, conform-exceed pipe / jump 3
+> followed by redirect eth1 and ok), TC software stops at entries[1], whereas
+> merging entries[2] into the same attr sets MLX5_ATTR_FLAG_ACCEPT or
+> combines incompatible actions (such as drop and ok) that fail in
+> verify_attr_actions().
+> 
+> Even when target == 2, several allowed skipped actions do not work with
+> the jump split in parse_tc_actions():
+> - FLOW_ACTION_TRAP has is_terminating_action == false on mlx5e_tc_act_trap,
+>    so dec_jump_count() overwrites attr->dest_ft (slow_fdb) with post_act->ft
+>    and chains the trap rule into the jump target instead of trapping to the
+>    CPU.
+> - Actions that only record state in parse_state (such as
+>    FLOW_ACTION_TUNNEL_ENCAP, FLOW_ACTION_TUNNEL_DECAP, FLOW_ACTION_MPLS_PUSH,
+>    FLOW_ACTION_PTYPE, FLOW_ACTION_VLAN_PUSH_ETH and FLOW_ACTION_VLAN_POP_ETH)
+>    leave their parse_state flags set across the jump_target split because
+>    parse_tc_actions() only resets parse_state->if_count = 0, applying the
+>    skipped action to the jump target attribute.
+> - Any skipped action with is_terminating_action == false does not get
+>    MLX5_FLOW_CONTEXT_ACTION_COUNT in dec_jump_count(), so
+>    mlx5e_tc_act_stats_add_flow() attaches the jump target's counter to the
+>    skipped action's cookie and counts packets that jumped over it.
+> 
 
-We shouldn't be defraging VRAM-only BOs which are evicted, this is real
-issue and a one line fix in patch 14. Will fix.
+These rules are offloaded the same way today. This patch only rejects 
+more of them. The skipped actions also only run when the other police 
+result is pipe.
 
-Matt
-
-> ttm_tt_is_beneficial_order_failed(tt) is set.  During the defrag move,
-> handle_system_ccs is false because IS_DGFX(xe) is true, and
-> xe_migrate_copy_defrag() only copies [0, xe_bo_size(bo)), leaving any
-> newly reallocated 2 MB chunk overlapping the trailing extra CCS pages in
-> bo->ttm uninitialized.  When the BO is later validated back to VRAM,
-> corrupted FlatCCS metadata is restored.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261202233323.3743190-1-matthew.brost@intel.com?part=16
+v3 limited the skipped actions to all drop or all ok, and I dropped that 
+in v4 based on feedback on v3: 
+https://lore.kernel.org/all/20261124220251.776944-1-mohsin.bashr@gmail.com/
