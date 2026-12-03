@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319643;
-	b=lr4RIFZAu6cMH55RFVf2xyzIcEjbfk1FMSDRNVmOdiF8c5MwcI633k/d1nydqvl1ZQcE
-	 l1V8nBkTID7oxZFqeBsviG21RQ1mvbe+O+GlhljeETvcnnvKquOWJSFmixr/OUtxDweuK
-	 2lRsndK8/A73Olk3TJGNqyyyHdLn8lKDgxFP8KlT8pOqJxJi5Y0bY5p2ArOSiXhVMrbel
-	 gQIPSfwTacMeH+9W4hmImaSwgA+sCC6PWbqrOQZ8wAegoKRnMthtIrEP6uFsJwdQOCP9q
-	 sQiEisk6IDE1pIU3RNvmle1/rr4pGpBT9HC47/BoYlQ30NFElst0rWjC4MpigTK8P7A==
+	t=1796322822;
+	b=18SGV4WBNPnzM5hok8AdSxGBQmTWpzxnsrhbjCDE0zwAAUuUYJvgORhWE7XHvxR+WSmP
+	 tglBVKpvUmf6FQD5jlqe3JxxUqoS3vLa6EYjvw4/e/xQtX5ApVry9ONjpUS9eqlCczlWk
+	 oHjhekEXfRmKX+nvGe0qTJ+kBnThFrkvChgh9akUaYl4uRkKShlMlux4ZZA0GeMJw+f86
+	 EiF0dv0boI4An7HlVKmxa9dkmLAKku+LIEQCroqZv2x/7A3fphh7XG4Kr4ratrikIHJyO
+	 +ceYzJp/RsAsslWkY/PxSBUb/L7E9zUeSohnEXj6uPU3lswM7TUmQZ6l+4GTxOF5VBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319643;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
-	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=PYybLmgGkrVKv+5ZzoN1XAbZrJXNzLxN/GGoqvBc/rg=;
-	b=kzjGMxTqoVe+I//xsuxxFtUWGvibyjvzDrOSi3/PljtsrLD1a7uXKbR6PARIPMl2cusl
-	 xyRXjnexrilK5rSaUuMtvmYtbk6X1r7HynBkyAmRUUA/pGZgiK/54sm1Uu74oWKPh/zvh
-	 e6f2tJvy1RphUgviUGemL+PfaoD5/+QaVr4V8ZrqvsCMMucguyvMX87M6dhovleZPMPwm
-	 k2/QZTD01RELw1J0OpR59YQfX2o2ycvT7G9wFLg2Sg95udH1p6RlYpYtkrdOb4raJB/mq
-	 NVFfbRkich+fkQhEl8THheQbFByrV8XDKaA6If2K8jd4MbUCZmY2lbYdDmGrfl7inbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322822;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=J5cqOjyP/vqGnbKVtn7LqFjVukrufOAMwDDT1sp5gzc=;
+	b=HJ/VJuYhWv1EQdzyTOTn1dCBJLE1JiGeCjy7z3FN0Miwlp9LpnqN18ZR9tmv7Nu6V50p
+	 pv2MJYLfdrTRaIXdjQnpPzCCVE2DTQUGl/NZ98L0t15lTpQGmYDCpYUSfAq6155g0otkY
+	 Ijfn0FOeEfXMn0p6hT8S6fH9UzOqIg/VSCrlHNSd283TMe1P3d5e4yhFuS6n/5Eae9IyL
+	 wqBU9CBfgjyURjdjGTz/xmDuToiAMkTkrtDQR6NzF4206ddO8Sw9iTmgYxZp7qPY4jEV6
+	 b3HONBaGuSeGsEyr7KjeWYPmZkrtl53gTqxI55pt6e1WXya0lHylcvoR35zJPdrjjbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oEMPzDoM;
-	arc=none smtp.remote-ip=74.125.227.132
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROwYJHZJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A65606A322
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 17:40:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83A65606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC00606A32C;
+	Thu,  3 Dec 2026 18:33:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oEMPzDoM
-Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f066a193bbso1303135ad.0
-        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 09:40:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796319643; x=1796924443; darn=lists.linux.dev;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=PYybLmgGkrVKv+5ZzoN1XAbZrJXNzLxN/GGoqvBc/rg=;
-        b=oEMPzDoMQ6wZiHC/usFdQdFi7KtAbJPevQvfkZGD6yppRQSQ5cv4p9PXTrlY1uo/Bn
-         BGdubSBMXj5GAkWIIVOwn5WZ/JgG8AvbQNBk/2pAURuOZ0QLbJycDEdO3lmfO7x8YmEz
-         jXUNcvplCtGt2QS3Ca9f2xKqJs7VUJ0vwVGWPYIYO90w/SnYMiI0A8tcqpMeyo4Ul1MK
-         ynfwbFPTXhyO98rikzrtKsqsPWc/F0n7RrJ94Mk0evLQHvtEGNTDIWcEX+A4nPGbzMZd
-         yH2ZFeH5zL08aueH1El8bCCKqocOL/grfJ3RlNdyS6lN2h8FVTEEZ6dcczRgm8oj1Tdm
-         hj/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796319643; x=1796924443;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PYybLmgGkrVKv+5ZzoN1XAbZrJXNzLxN/GGoqvBc/rg=;
-        b=jCLfGLUNvDo0ZN326azvVsJR1lV/WGdks53WEWaJm7ssqDpnoQMT5PLdmZlLGzzB8l
-         3lbfFOXXLSFJVy1flhuODGfSgbDnYZfjyLYRDM8KCXFre9YNa+BgR9hfPB1vYL2EF1QH
-         +8bLkHiA7alm3UciG/paa/T56uUsCAeFvn+6tpY7Xe9jEcj/btlkOE53piNPd6U/0sjM
-         v6IoySgblRScXZvo+rChsbN5W0RrTcOmFKbDYA7kLdeDm1jfOxYnLFi6d1lX714e4to+
-         7PRliOO6k1gwmVzjNSFq4ip8JfhGPOORTKryttPknYkXDHEffT1n2QJWeW+14l/6lKLn
-         fGMA==
-X-Forwarded-Encrypted: i=1; AL+hErFlO/k58P6d/IFowL7pUGbBWs9izfT4g1GRCMLYJqRqgbgtyK7eR5vSdakeiWLOpuiuV1Ea8xl+CR9Nah/202M=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+pNqd9wYDF68sOS0Oksa3TaK5qzdhGIXfPU+Ia5yDq6egC+HQg
-	Y2YI8kkqUZLVLekhf399SJEyNP0jP7ajo0k1Lrw6JJYGwgzJ0elTzrlX
-X-Gm-Gg: AZFdTZc4jTuh1j7muuyWDZDWj0S1JZSM/O4/NTO2oip+3Ww+jdHCSh5+gAqR8V/rnAM
-	dCei6XEvbxR4mAd0LEUMKLQjcsp8bzT4OZK4RW+l2q0HXh1nG1ta1ukJ4q1wqujULEHcE+um0tT
-	G7cvDLgOWc8ZeELTJAd8nacXgB+c/4wEs/RJ9blYHvKfU4Wsb0fbBioQjGp6cuhd4ozQGMevVem
-	5elCVtwtbeAMt2c80T1hZE9AJebmS/Qz2zQQKeTC/1vGTtB0CrGWUCklMfIyvZXbvgoKGXdBYhx
-	eNJzTtD7jtvWxeL3BQppSfmmvy1J8XY9VK2AIGh/YGLo95kzS0jgb0UU8HRfyxQrZtDKryGmwYD
-	zyY9KDbhAn6NSfCxoefDjOBVo0gQP+/yY0B2Gk28m/A9OGPGH4KjkmomfMAj2rtiwhfFjBbDVzU
-	H5KmRuL+E0dB1LBolm0kbgnV8y0YGxmjcBJFNTsQh1B22go0UqQ9uoJPiqU99Y/IyqAudBRc+49
-	g85jRqyV6qKA5BNyP4bZ4LFc+q9GEmnmSqGKE2t1LGgZxAq6b1f9rrXA7JyZlJWgHGG3JWahZqh
-	4SOiOEM8vV+d4wg41nyMs9t/VQw+OO+D7LiFvC5ETkTNnfGuTP/I/PKi4ZCp9lTFsvNGUipBsI0
-	02SjqkS1KpF0H0tZsU02rgKfPIh11cqrvOjyBDj+8yTSxWYq/88wwUo97rsCzyE8=
-X-Received: by 2002:a05:6a20:244d:b0:40c:7504:b73 with SMTP id adf61e73a8af0-40c7504a1a7mr25478180637.66.1796319642631;
-        Thu, 03 Dec 2026 09:40:42 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e456a7sm24258420b3a.29.2026.12.03.09.40.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:40:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROwYJHZJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0A101F00898;
+	Thu,  3 Dec 2026 18:33:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796322822;
+	bh=J5cqOjyP/vqGnbKVtn7LqFjVukrufOAMwDDT1sp5gzc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ROwYJHZJRI1le2cEo7vC3yRKdffjI/ejFpfE5DE0e/CWHKHg3MdeiYPZraIMrHN+8
+	 vyOS8f3Rc+E7hK2YNLxf192vk970XgVCIzvKqxgzU5eGcDwJJddtgi3+eFyAhkal3g
+	 FuxlKgaLBil7+F2aD7pY3Q3rXj1uhq9MEk74yEtCjrkezMfIgbSTlXsTW2PXwKZ7B9
+	 e05n7rjy3C0txJLLG1P8FoiCq2RNxHMZgRcbDivrzcXBp44X0jsB5E8hhfWvztOgFf
+	 IV/NAfoqaOZsrnC+P6XIv1/0TFevUIKIVP6YSkQyA4udBH97VejIBpSHatrJ/fbJQk
+	 3ZW28cDZbNLlg==
+Date: Thu, 3 Dec 2026 10:33:40 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Laveesh Bansal <laveeshb@laveeshbansal.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org
+Subject: Re: [PATCH] crypto: chacha - Consolidate XChaCha initialization
+Message-ID: <20261203183340.GB2267@sol>
+References: <20261203161849.85971-1-laveeshb@laveeshbansal.com>
+ <sashiko-outbox-248206@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -89,30 +61,47 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] mm/damon/paddr: prevent address wrap in action walks
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Fri, 04 Dec 2026 04:38:23 +1100
-Message-Id: <179631950347.120748.13154279814127682244.b4-reply@b4>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, 
- linux-mm@kvack.org, sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev, 
- SJ Park <sj@kernel.org>, Quanmin Yan <yanquanmin1@huawei.com>
-In-Reply-To: <179614474316.1073623.13833808548597202010@skku.edu>
-References: <179614474316.1073623.13833808548597202010@skku.edu>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-248206@kernel.org>
 
-Hi Kyuwon,
+On Thu, Dec 03, 2026 at 04:36:56PM +0000, sashiko-bot@kernel.org wrote:
+> > +static inline void xchacha_init(struct chacha_state *state,
+> > +				const u32 key[at_least CHACHA_KEY_WORDS],
+> > +				const u8 nonce[at_least XCHACHA_NONCE_SIZE],
+> > +				int nrounds)
+> > +{
+> > +	u32 subkey[HCHACHA_OUT_WORDS];
+> > +	u8 iv[CHACHA_IV_SIZE] = {};
+> > +
+> > +	/* Compute the subkey given the original key and first 128 nonce bits */
+> > +	chacha_init(state, key, nonce);
+> > +	hchacha_block(state, subkey, nrounds);
+> > +
+> > +	memcpy(&iv[8], nonce + 16, 8);
+> > +	chacha_init(state, subkey, iv);
+> > +
+> > +	memzero_explicit(subkey, sizeof(subkey));
+> > +}
+> 
+> [Severity: Low]
+> Should xchacha_init() also zeroize iv with memzero_explicit() before
+> returning?
+> 
+> Previously, xchacha_init() in lib/crypto/chacha20poly1305.c cleared its
+> stack iv buffer with memzero_explicit(iv, sizeof(iv)).  Leaving iv
+> uncleared here leaves the upper 8 nonce bytes on the stack on every
+> xchacha20poly1305_encrypt() or xchacha20poly1305_decrypt() call.
 
-On Fri, 04 Dec 2026 01:43:55 +0900 Kyuwon Cho wrote:
+We can avoid the 'iv' buffer by replacing the second chacha_init() with
+the following instead:
 
-> A region whose converted end is near the maximum physical address can
-> make that addition wrap to zero.
+        memcpy(&state->x[4], subkey, sizeof(subkey));
+        state->x[12] = 0;
+        state->x[13] = 0;
+        state->x[14] = get_unaligned_le32(nonce + 16);
+        state->x[15] = get_unaligned_le32(nonce + 20);
 
-This looks hard to trigger, but the consequences could be pretty serious.
-The code change itself looks good to me, and overall I think this fix is
-worth having. SJ, what do you think?
+state->x[0..3] still contain the constants from the first init.
 
-Thanks,
-Aveline Noir
+- Eric
