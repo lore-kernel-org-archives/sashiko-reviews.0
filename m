@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796328737;
-	b=mbgL7KiCGU23Z0tCETKUfkTBzO7ERHHEl6vF+Cci7bleDXccvtbF9lfJIeaHOKC6M0km
-	 apEDnWXFowUCaGcJDgPuuhe5kQ94HyQzESuWMII9qm+mdBEmTwJHIgVtyreAVI3SxhbNB
-	 xTqOwyyMlL3PnmXHEPO5Cgp+svFOZmdcfNf9r1XCOy/CMJh/uRKpqo3cttCzuCrW9IuLM
-	 2loRvVTdnf+j7QxO3GDesqr9Fyc859nvzxT/Jfe1gzGRvwqubLb4IRWI45U86r8LSNJ+y
-	 1htwOMZ3wY/wKHewHgymG65hrxgQpCAt1H95j5v533jzzF6by8kY9TmQpEC7FKyB/Xw==
+	t=1796328882;
+	b=MZItJmex57EDPj7gr2SX10yfi4us70bYV9zVAlbt0dXFtATkl6NCcJMtmz6cfSZ0qj+d
+	 Pe9odcsPrjcqobF7Yp83E6t7/ZPDkXvP0KSFGncpm/BdnNaFsmQNob9Nfju6M9ORWyaOS
+	 m3dHofHnTEgVlIR507O+6NBceP0M+ysPP2BgctQyqV8lKGVV9aqpZFRprARY5//uJxGAG
+	 ekdVreyVx/+5+FCSLW13avhbZGE8tiU3BMir6sxo5qGJlAyxRIFeEymAW0BLcTcMk3BPO
+	 tyDdOUBizPNHh/pGmhsqBoR940vxSMhmuymIpCSxv8XDAI5rV0u/iWfzeWelRVskfGQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328737;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328882;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=agI+6gKmt6iF2b3HKG0Loc3eQ3s930MH5sTnfADahZs=;
-	b=5JcIGrw5vhcLJ4lkpzXmlfl0HEf634XNU3c1aLIOEIwz6tKEOLpyFpWAOtkOE490Cmi0
-	 UTajxGn7thy8isu8yzMPGwmLJQ8ACl72WVelC3l0my/Ogcb+7y+k2JgPeXQ+RcL2Tnn7D
-	 5B1D3ownrbyvvrjOFy0HISONWoIjuopkNa14245zRepAcfeF8YpJBBc+7nnrP6m3yt2Mk
-	 tZ3Ca49ZKjYgvawmMugTpr17QxhZK1IUWuCEYnf6m5DiEpCoJrtExMSNNASBSMgtH0kah
-	 vcpqYsArwm/ENHxRM0eilVbEhULl+vGquQIoulq2QHCWgjcWWc88/rLxI5Sx86tRUNA==
+	bh=rCBkAPJmlcJbqQZtOmM/TxZu8euoMBW2pvdsgZmZOLY=;
+	b=OXOh1vcdZJwThYvbU2a7ap7oNKz0u9535HQnDiAjw5lXf/SjKcV40qqb4UW8KZthF935
+	 V9zXMlJ9dTZUtFsQ7A8t6tcayT7md/WN1xpXIk1Ewq0WXkzmG79sA0qFPKOurLXIZxJYy
+	 r+bDT23+KReYBfr/OuuBcR7+YM43TQY5fFYxnMemXrFpxHI+IXbMWWNa3c4h2ctxFD0c3
+	 kHTpqhTNz5nM6Hk8jK9b5pNceNuVv6G8U4ooemSYhvwQfmQKQuP7u+4N5ACugN3Vz9S/p
+	 vWmi4zkHvnZxDu2+QjrVKJJoPqYZA50Ug5nHDHH0VZ9wnSkw2gjec2NWYG3ylLek9Hg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Mn01nrKH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bLxyX3zn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A25606A322
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 20:12:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83A25606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB47606A32C
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 20:14:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AB47606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Mn01nrKH
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8786bb305so202251a12.0
-        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 12:12:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796328736; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bLxyX3zn
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c4322d310e7so54405466b.0
+        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 12:14:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796328880; cv=none;
         d=google.com; s=arc-20260327;
-        b=bB/Lek1K8bhZXYQNuFi1jlhjz5CvTyK3NwVOi+GifUlQHRos/SN9KRpJTFaYJR1ZSw
-         xxWSUaPBq9fzFS/e27ZovYdHlKjx06MNVNoR0v9KJzTd/Aml80xUIRf/RzBV7nkMVMBO
-         nUHP4sVBQgHRlH1DnC0vJEfiNwkk6cS3woOvaZ0XN77tW6YkxG4ucG5YS1ZfqkpjKbxi
-         PFfu7nSDIqvioySnU2cV3IZs8SciXlRAkiYJJ3hxg5hDYZn2xctXhD0H0ycvFayd0/9h
-         lqAMKOPJnj0bhX8TPDxWTqb9KIFFHB5fmoys9qLXhlYPad5Si9SjNwLAkNVvwAekH0q3
-         zkNQ==
+        b=VlKkus6hry+AKsUeJTkSlo2M4U2TudRLabCpJkpESq1Tc3AgnMLa7V9pm6JI42ZieF
+         9GDJAufd2YNBULwKEaNB8FP5j5lJwFQ+mwNjW2gRTCYB25zjctTGYEF8ILqNKfRovqk5
+         F5FHBhrbbKkTUhpbZOHEuNc7xJOpW6XO+cr1UvIuedhG3Pd5GMCgsb697RdICuiD6/IY
+         qYFh64vJQluXwyHcYZpwxCazEtqCk7f9kYjVS+Hpfk0LTSxOKVuEcE7LO9L+9Z0oKDvl
+         d3QDtRUhYXfZI2HCBUliAqZalEyq4ydExy8XEFgriWmg4lME/BCe9C0DP3GfDj5gKiiP
+         qHiw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=agI+6gKmt6iF2b3HKG0Loc3eQ3s930MH5sTnfADahZs=;
+        bh=rCBkAPJmlcJbqQZtOmM/TxZu8euoMBW2pvdsgZmZOLY=;
         fh=yG0GPR0QiT6n4FwClexevtHuIFSRQ+sxjflZXF2i7Wc=;
-        b=EpQdfGM7Q1UUmErGRB84RimPn7HQsjF2RSXoGHAu8brP2oe4yjs5Z05LaGO51U+sqH
-         hrW8oQdMKts4H+PoNblT6wgVN8fNVjDuucI32Fhdb/0kgClJlbEj6iTEAs/aJ1KwAarn
-         MJ9IT0S3mD0rFQ/sIEUYNGvUxYz3Xhz+Qp0O74VatzerFWE/ppyZMTnuoaCKbv9xnoVZ
-         HvMcE5YehTf4YStuZzvK4M7pyfwBfxlRa/MW4RnfbQnRvo8NqAN/LJ8rw0pN4wMK+EEh
-         2lwwv4AcdTxVlqZzSMEJqnPYxp+PUyQ93y6DwMdVbvxJ0m5PKIVuwaWarx2mtih8n5hD
-         i+TA==;
+        b=YVX0RDV76LeC+PhpkWxyNenTbfYUnilZDYDmXt+IsDxxLsL+mJ25cwa6IQYx/ie9j+
+         OlSZWqX7B5RMAlCBqaqjE3hLrYfppchkdAn2hNjLkP7R1YpGEQzrRya0OS4hHi0R4fCl
+         /khVjtIUsyBWhIAqGnW3TAg5G+NfjiLxJ/WEILeJz4X/KkaLb+REnOF74BeKgtGFMWjO
+         YtSMvbJ27tkbyTHvT1OsZNBEBDDdbdzNNSmVxBVdq2b6GrxunZpX3qLu9frCu9XP0UGZ
+         Z8OTjva/UK++hTMov5KvRDyJGi5f8XtoAnSuwUzFhjJ0XSRQFXtkrNeMc09517N8lTG0
+         /hYQ==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796328736; x=1796933536; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796328880; x=1796933680; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=agI+6gKmt6iF2b3HKG0Loc3eQ3s930MH5sTnfADahZs=;
-        b=Mn01nrKHeP36MRUISqNdD7f/jMnAgNxBXtS7m1apJgFNC9HIAvplehdZKnlFunQPVu
-         nuy4d1yHGLADDQFhwXGTZBtiR5hAAvdIx6ARPOSa7DnG1FsO5QtH/EdidKw0YVFkOen/
-         G5jCHs1LrZeO/aCIvvJV2PlmNE8oJqTxsT32Nw0eKusqVJ0LNrkWH0tWTHyLEOT/PhkC
-         YsRSSbujNX7MSj4MrSnOMl0fFvnrNKRzoyPuhbMXgKuQbPrD4KemhBTFfxB47N+Hh5B/
-         B0F+Uk2dX26U1iXI3qoOfnxhQPhr2vFUP5WnIstkAEshBOgv+0s7YDNEbHwWzFGm6Wxv
-         3aSQ==
+        bh=rCBkAPJmlcJbqQZtOmM/TxZu8euoMBW2pvdsgZmZOLY=;
+        b=bLxyX3znE67oN+HabW/unAWp4YrOcW26lirqc4b+HgaTLzWNWrIE3l58/rR04HnP7Y
+         acADiQZPekL1f2Ym6YuOjnayzfMX6YymuVAY0SNwEa/nWIVBg7Qh50DTiVIuVdElyGhJ
+         3dctX5Jdfh6/8xj/btZD8Z332RafW5cGSzyGZndcHCG06Tv1poqy1Hrw+4DOm6h0xi8X
+         VDTonOtnNZCOEb8JqqUaP57QHtKS789pmZqWnd6xaFjJGl/g/xO91VHAM3uZDJIRZlzD
+         O3lXvqsEtEfAWLWB7whGGQ33MRwFwtgITsoXhvKBTjPSgFhdzTBjLrsqVyCYnO5xkYMj
+         inxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796328736; x=1796933536;
+        d=1e100.net; s=20260707; t=1796328880; x=1796933680;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=agI+6gKmt6iF2b3HKG0Loc3eQ3s930MH5sTnfADahZs=;
-        b=nFhJmZ1Vwiq8ED+YpYAqiY/ez4JF6VRRg0/KrMZ0VP+kTbH9f4NS+Q6LSGhqHf4Jg7
-         L72OPTOiaYosYWuIJVN7NuwK1W9hyxnA1BmcWpg/qPWZqLaQwBYTrfZ2WYl/hZ7RxmOd
-         EjwEtg+A3YRUf3ru3BAXsTJrWeQDgiZM0elSRaB2x/tJKa4TzorO6E2Ac4OvPV9FXKJt
-         C9XHfJbaGNqPC4dLRZ2Rnzj+/UPOv+JIvwNs4KEKEqbxVXPefcJcN72soOPOTNX4Mc19
-         nUUZDGVI5DePPfCZGuvaBSAAkWiLXY6GrulNDrEVBP+517RkLmFQ1YLDK/S5ZbiWiZkB
-         ElsQ==
-X-Gm-Message-State: APuU4Z+jsv7SeSB0SnNnRHBdJwrAe5J5oeYPpDCyy+P2gftN9E8uCO64
-	Byhp6TH7DargUlUr4UP4szuPB3zbK61I1jVJyaom1WvjKe1TGPitWHdqIcm489RKrw1EQAoq2+8
-	KJYiun/7k4YcVhxbF/bDJ1gaIsNHHLnHWXTMWH5UFkDoMCfOmoZm9327Hxac=
-X-Gm-Gg: AZFdTZfQJMNqgwP99qSSeMUJjmMMxA3Oom6GFodBVEGEm5rgmXfVsmeR2b5FyQSbyuN
-	Mrj9Z0jV5teI6v6eoXEnjAwQJzdVYo1cNIoSgsJNSCReHvuNLoreN1dDFLuxnTIXmaYVQDRy/Wr
-	dapWbismbB3SzHAJ9fdfca2hEk6yXQcFMNi5l3OwjtJxc6JFTeL1ocJ8KTtDEcvMw/08gteAHv2
-	f4yJaqsCFnTRC9kV3fTBE20EbyNdb1e9DOT09B1F6rDW417ORevSTF2/1YdpYWilFLjyWDxG5ZG
-	iXgkVft15IyzWrNimZQKnCjCYQXDfSrXa8tSlXbpgn4pTxJIwTCawtaONRjwxUeblr4LOYmHMcE
-	FUK3nR0tUPUXg92DLgmhm9X0ipQxBbXZQAPDDVZzXDMZaaiAB7yVSNgK5DCEGyfT2nQyBtR+fu/
-	UMqaabsrCkzQeqIrRlCr10ZhTMpLRA/m0xAuZtdVHLuWvW0UGEhPofdC29YV9Bf26swp/bgX2Te
-	XujUMs46PoB
-X-Received: by 2002:a17:907:72c3:b0:c52:4ab5:f6b6 with SMTP id
- a640c23a62f3a-c524ab6091cmr265562766b.44.1796328735644; Thu, 03 Dec 2026
- 12:12:15 -0800 (PST)
+        bh=rCBkAPJmlcJbqQZtOmM/TxZu8euoMBW2pvdsgZmZOLY=;
+        b=0RktZZ93Esri03q2RZKrdPaI31g2nodPNrFVV+OtEe7ly5gTxyGiFoTP4BJ3nzYD6z
+         VHG4fB0wHNLIR24++JCDaskRtfQmgsAt+wEdIyQgVrbsoq8cw92pEhI3SPjxcOYTfXd4
+         TIe6gp4EWV/WWf3WlbxZ2drNs0nEtA02MuJWiquD8+aIHbUm4Jpn/NQwiGD997FCpxJO
+         8ILDDPzPWj69LuQztFEoDKpRpmZj/8HOALiCvSqD5AMEOmu353caQfn/RUEjazW5pSSD
+         rpyd07j2b3dGuXK8e7GRTdOWfu8mGPh9+63kr2Oei4rFhFM4iT8XTtJXyq2XkNShDSbA
+         01ZA==
+X-Gm-Message-State: APuU4Z85ezKnTUDcy8AH26toLab/IIoWSGTbFopQUATaUgGHMqF6O20b
+	2aFUE7L5wf6f4o2McoJnMCXIKHEhnHdYlvV9kmvT+hbv9fNSvoSNpHxGKQvcUsiK4z4DIcWfAtg
+	dpWwbhiIYzQnhnYo30HG8qk9WtR/PGxj1FGaeIuQ+QCut/mzq8dp6S4PwFRqaDw==
+X-Gm-Gg: AZFdTZe/g4vYm+HBcCN0GWuU+zfdw6nJkSAWG+OLcAOgwUFEh5aTayn1NrMfUls6uEn
+	Wl8ZyvtT6+UvfJ+qN0Z0L4S/ES7GKRdqiq/xw+LRzCudyThawByhLG5ByqMCMCP0okgOYVklHHF
+	r5+q5P3S7gzXFlCMnSx3YFDoblp1J48LvBHVoCUtiQMlwidyf8aqkpsLJk5xpB+wtnWKvOPrp6t
+	nH4Ho75c/w6ib3vmrIqUWQApf1ehG93zvkGwawYsUDDmtz9kTbY6Kr+nbmDi8ca2hGblJC8Ewi3
+	YDsEh45ERHsPPIfsJSrdwDSIA8jxV8yYvs8sMGVlm72fMI1LDFx0ftdNnRxBfgSbFvzwry8ghYr
+	VZlrLRUnfHgIAcGrrUtr+YCRuXssyTyqFahRg7o0IuG6xCpLyQyfmTs2p5Xpaqw6GPXPn/qfABS
+	hFtnPM2QK1FGGVbIZkr6yIwz+9724hq/ymdSf9ijJpGBTHQcTPBOziWFDB4jZxf8EKl8UMap0Y6
+	mzV2N93T1iqhNFT5O2/rXzzMhLVY8ClFQ==
+X-Received: by 2002:a17:906:1310:b0:c31:8984:7fad with SMTP id
+ a640c23a62f3a-c513a999e32mr2897779766b.15.1796328880081; Thu, 03 Dec 2026
+ 12:14:40 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -106,13 +106,14 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 References: <20261201150801.2239894-1-jthoughton@google.com>
- <20261201150801.2239894-7-jthoughton@google.com> <sashiko-outbox-245274@kernel.org>
-In-Reply-To: <sashiko-outbox-245274@kernel.org>
+ <20261201150801.2239894-15-jthoughton@google.com> <sashiko-outbox-245282@kernel.org>
+In-Reply-To: <sashiko-outbox-245282@kernel.org>
 From: James Houghton <jthoughton@google.com>
-Date: Thu, 3 Dec 2026 15:11:38 -0500
-X-Gm-Features: Aa3M54qiYALM3bzWKMxC_Z_HKeeSX8kz7UGr2zACi23XuuUuLrdCzKNKqfvS594
-Message-ID: <CADrL8HWFdHGz-Ug_fnOaLoLkGip5fK96WL_B1BBU9ajPH85O3Q@mail.gmail.com>
-Subject: Re: [PATCH v4 06/18] hugetlb: Optimize bootmem folios that were not pre-HVOed
+Date: Thu, 3 Dec 2026 15:14:03 -0500
+X-Gm-Features: Aa3M54pvUpI5wrOKKRuYBplUiy4-dxQK-mo5BlfVOOWuecThRQOzYY_mGMI7U20
+Message-ID: <CADrL8HXXE7TA8TWc7-qyB4ukzoLi4mbe5VXgh5yydqd+_F26Zw@mail.gmail.com>
+Subject: Re: [RFC PATCH v4 14/18] hugetlb_vmemmap: Use vmemmap_update_pmd for
+ replacing in-use PMDs
 To: sashiko-reviews@lists.linux.dev
 Cc: Will Deacon <will@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
 	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
@@ -129,89 +130,73 @@ On Wed, Dec 2, 2026 at 4:20=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
 >
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] mm: hugetlb_vmemmap_optimize_folios() locks rwsem when no
->   folio is optimized
+> - [High] mm: pgalloc: unguarded vmemmap_update_pmd() breaks !CONFIG_MMU
+>   builds
 > --
 >
-> commit 871677a9222b058989a147e4c2acde5f983b9645
+> commit a3d7576c0c3addc7b2e755448281986800bebe5a
 > Author: James Houghton <jthoughton@google.com>
 >
-> hugetlb: Optimize bootmem folios that were not pre-HVOed
+> hugetlb_vmemmap: Use vmemmap_update_pmd for replacing in-use PMDs
 >
-> This commit calls hugetlb_vmemmap_optimize_folios() in
-> prep_and_add_bootmem_folios() so bootmem folios that were not pre-HVOed b=
-y
-> section-based vmemmap optimization get optimized, and adds an early retur=
-n
-> when no folio in the list needs optimization.
+> This commit introduces vmemmap_update_pmd() to replace in-use vmemmap lea=
+f
+> PMDs with page tables in vmemmap_split_pmd() without faulting, and moves
+> split_page() after the PMD update.
 >
-> > diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-> > index 8ec80f4501234..df145776aa6b8 100644
-> > --- a/mm/hugetlb_vmemmap.c
-> > +++ b/mm/hugetlb_vmemmap.c
-> > @@ -610,6 +610,7 @@ static int hugetlb_vmemmap_pteify_folio(const struc=
-t hstate *h, struct folio *fo
-> >  void hugetlb_vmemmap_optimize_folios(struct hstate *h, struct list_hea=
-d *folio_list)
-> >  {
-> >       struct folio *folio;
-> > +     unsigned long nr_to_optimize =3D 0;
-> >       LIST_HEAD(vmemmap_pages);
-> >       unsigned long flags =3D VMEMMAP_DEFER_TLB_FLUSH;
+> > diff --git a/include/linux/pgalloc.h b/include/linux/pgalloc.h
+> > index 9174fa59bbc54..37f930bec1dcf 100644
+> > --- a/include/linux/pgalloc.h
+> > +++ b/include/linux/pgalloc.h
+> > @@ -26,4 +26,27 @@
+> >                       arch_sync_kernel_mappings(addr, addr);          \
+> >       } while (0)
 > >
-> > @@ -618,7 +619,14 @@ void hugetlb_vmemmap_optimize_folios(struct hstate=
- *h, struct list_head *folio_l
-> >
-> >       down_write(&vmemmap_remap_rwsem);
-> >       list_for_each_entry(folio, folio_list, lru) {
-> > -             int ret =3D hugetlb_vmemmap_pteify_folio(h, folio, flags)=
-;
-> > +             int ret;
+> > +#ifndef vmemmap_update_pmd
+> > +/*
+> > + * vmemmap_update_pmd - Populate a PMD that is in use by the vmemmap.
+> > + * @addr: Base address of the remapped PMD.
+> > + * @pmdp: Page table pointer to be overwritten.
+> > + * @pgtable: Pointer to the page table that the new PMD will point to.
+> > + *
+> > + * This function is only to be used to update PMDs that map the vmemma=
+p to
+> > + * point to a page of already-populated PTEs that map the same pages.
+> > + *
+> > + * Implementations of this function must ensure that, while the update=
+ is taking
+> > + * place, CPUs will not fault on the remapped virtual address range.
+> > + * Architectures on which pmd_populate_kernel() does not guarantee thi=
+s must
+> > + * override this function.
+> > + */
+> > +static inline int vmemmap_update_pmd(unsigned long addr, pmd_t *pmdp,
+> > +                                  pte_t *pgtable)
+> > +{
+> > +     pmd_populate_kernel(&init_mm, pmdp, pgtable);
+> > +     return 0;
+> > +}
+> > +#endif
 > > +
-> > +             if (!vmemmap_should_optimize_folio(h, folio))
-> > +                     continue;
-> > +
-> > +             nr_to_optimize++;
-> > +
-> > +             ret =3D hugetlb_vmemmap_pteify_folio(h, folio, flags);
-> >
-> >               /*
-> >                * Splitting the PMD requires allocating a page, thus let=
-'s fail
-> > @@ -630,6 +638,11 @@ void hugetlb_vmemmap_optimize_folios(struct hstate=
- *h, struct list_head *folio_l
-> >                       break;
-> >       }
-> >
-> > +     if (!nr_to_optimize) {
-> > +             up_write(&vmemmap_remap_rwsem);
-> > +             return;
-> > +     }
+> >  #endif /* _LINUX_PGALLOC_H */
 >
-> [Severity: Medium]
-> Does hugetlb_vmemmap_optimize_folios() still take vmemmap_remap_rwsem for
-> write when no folio needs to be optimized?
+> [Severity: High]
+> Does defining vmemmap_update_pmd() without an #ifdef CONFIG_MMU guard bre=
+ak
+> CONFIG_MMU=3Dn builds?
 >
-> The commit message notes that this early return avoids taking
-> vmemmap_remap_rwsem for write when all bootmem folios are already
-> pre-HVOed or when HVO is disabled.  Because down_write() happens before
-> the loop, the per-node padata threads in hugetlb_bootmem_struct_page_init=
-()
-> still serialize on vmemmap_remap_rwsem while walking folio_list.  Checkin=
-g
-> vmemmap_optimize_enabled and hugetlb_vmemmap_optimizable(h) upfront (or
-> taking vmemmap_remap_rwsem lazily on the first optimizable folio) would
-> avoid the lock acquisition.
+> Files compiled unconditionally even when CONFIG_MMU is disabled, such as
+> mm/filemap.c and kernel/fork.c, include <linux/pgalloc.h>, whereas
+> architectures supporting nommu (including arm, riscv, m68k and xtensa) an=
+d
+> include/asm-generic/pgalloc.h only declare pmd_populate_kernel() under
+> #ifdef CONFIG_MMU. Guarding vmemmap_update_pmd() with #ifdef CONFIG_MMU
+> (matching vmemmap_update_pte() in include/linux/pgtable.h) would avoid an
+> undeclared function error on nommu builds.
 
-Yeah, this is a mistake in the changelog. I'll return early from
-hugetlb_vmemmap_optimize_folios() if !vmemmap_optimize_enabled or
-!hugetlb_vmemmap_optimizable(h); that will make the changelog
-accurate.
+I will fix this as suggested, like:
 
-> Also, hugetlb_vmemmap_pteify_folio() checks vmemmap_should_optimize_folio=
-()
-> again after the loop has already checked it.
+ -#ifndef vmemmap_update_pmd
+ +#if defined(CONFIG_MMU) && !defined(vmemmap_update_pmd)
 
-Dealing with this involves a decent amount of churn, so I'll leave it.
-
-Thanks
+Thanks.
