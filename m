@@ -1,93 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311359;
-	b=QQVKFDG3Iawzjhl1MdxfL9mvvj6ct2l/qjMZDuy8JwZjJPjZf4g039OY3jpu9YgCPu7P
-	 tosY+AtJlg9EESweIriA4Yx3Ocdln8kEDN3Y/sMekHqhxdjsWJBXy3Pvglue5a0/DOqqs
-	 ZG3skUtxgpNDPklRArTLlK/MuvirbyJzYrV4qfH77hCmgheMZUbVZgE5Bj+MwnVLaZk1x
-	 xg8vQN9n5N5xe8QVxV9Dtr//c99Wf9RyNH2gnjDGQwMfntFv4rIbvbG0LNjaKWYAgd5or
-	 X+83DcNUEmFx4PHOM5W6XELF7X9RHlJWUIAgiDshB2DwpSYixLm8Vbd3FKMlk52hgeg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311359;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=k0j8poGhhO+cB3HCDhUkwZdf4PqyUjGMvwyk5XBinG0=;
-	b=ltY+x9zUnwrDw+SGHjQ/GH4NSbGEEt02Bk4QGaDIYc5WgDEZ6s7VRGDeIrdPPhyNUcPa
-	 QtV2O3/+sdOaHfw26j0Wisog4xUwSZlr50dTOmfXsraKeK0xORaUYeaUBv+EwPhba6EqX
-	 s75XKSC1r7GzZb67Wd6dmSA6qqwoLNGcM+iVAvUiTvLn0rfYm7JiKkx+yDAlWh1BkvV/b
-	 6RcB9JAGgOW3gMgtsXRQiVi1yi9Ji5Z6SdGKDFTiBw9X0XX1sl0giLq8iKXAFjbTCX33d
-	 u6b8e9HWoxkwAnK7WppaeNnOy/sOzdhplZr7923CrzaD39CFagT3Q+IDDGmz74T6WiQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L5F1Ttc0;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.134
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796312047;
+	b=tWs6j66KmK/Y7+YIbzCMKEgIs/2L2bOtgf8nR/cLd8CQyzwDhIAtnOA4NT+0k7AjP1Hy
+	 6odYpCrJPSFbaWRf/xnjvaR9A+1HqB9ej0NZQViSwdQW6Tvu4uiOOzgKMmnmD3aN3duRX
+	 XAwrwDBEkqWcjTAQhBtzlIF+5Zy683kQXhPZS5gbGGVHr+QMejRT8YeVS4DBFMjejTP0+
+	 R6tY8ykx0rFeB8BJNPHTHpEHdLcn5dQynJSYYlEtA18SgAqMwpp7VglxBLquYj1D0rgaT
+	 jXnhUiS6mLZ2EyctaNE0XCnzlBm/TplP/hpiYcT9IMIdfCI/ALG0JUWL1lVMswzuGPw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312047;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZvkHwMfrI8RSBTf7pz72fIje4odUQ5SQBI0noXgQ7gA=;
+	b=enkkiTowPMGyMrVIIc24Fe8XIHbj5oqmmbf4x204kEg6gWkrmfVo92Pl1T+BUqXP+MEv
+	 Fk1PoitLIZX249WVjE8OFPsDHDCQD3Jr5M6PM4iKPpdrrucW/cy4tUXEo32oIbOgKL5M8
+	 oDcf16BNeZfwpMEo+s9yvxw4sEXKY3+puL5yx6VLSKIEXy2MbajfPA/75CKwE+6lHLn7L
+	 ptRNDSLSDL6nbCwUDFKzJK00bp4eVf9S+c21i7w+UyLBS/eIaRC81Bzask4lEb0UidGRY
+	 ZnvR4kHV4+seVM7bfOHIr4pDPZrOiFt/DPRNNYTv5ZlUkQTtkyR0CDeHUe0u74oMA0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=phytec.de;
+	spf=pass smtp.mailfrom=phytec.de;
+	dkim=pass header.d=phytec.de header.i=@phytec.de header.a=rsa-sha256 header.s=selector2 header.b=JFthkmll;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.134
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11023134.outbound.protection.outlook.com [52.101.83.134])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECB6606A339
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 15:22:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DECB6606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B97D606A32C;
+	Thu,  3 Dec 2026 15:34:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B97D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=phytec.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phytec.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L5F1Ttc0
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso137782325e9.3
-        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 07:22:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796311357; x=1796916157; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k0j8poGhhO+cB3HCDhUkwZdf4PqyUjGMvwyk5XBinG0=;
-        b=L5F1Ttc0JoXiDe01J8HfuWfyl5+qum5R2w4vQYb4L7NCq7Tkq8NrHHxEJ+WbgSfcTV
-         FgbocIUGv/uiDGdmdEKoeRu6QKvUWEYUbdFRaRwrHsb73T8/SkFDmL/CSov1ovn/+usx
-         hR0RdYPHP5JFCqhmFHDhJu1m4CUhZi/bhIN7HXuoQJsGPWqbXrGS6Xg7zFc02VlxzRAG
-         xkUnzwcJ7wCpdeSUpoFGpn6xkWTU+pUehWLgCNsBKL5jqKcDL5FNNJrldGH3D6Sw3772
-         Cfx+44hw/A7jkr/9HFDp6QjpKyoeiJ/IL6Uo3mk+WGfRBgcNVb7u/hZAFrhaCk2aRcm8
-         mc0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796311357; x=1796916157;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=k0j8poGhhO+cB3HCDhUkwZdf4PqyUjGMvwyk5XBinG0=;
-        b=ppYBHWdQbd2ZadNH4Y/hCsxEaGAexefU5m9pfY6GhuP1U5AYekIjA4qKgn8ajh1bif
-         xg60mT09APsHrIlkzlmolSiHeG1jSDVxSdPVFE34CtqUP4GrxtM7lfmCuraacrwv0EsE
-         Dbhb2mAy7q6v5ExJROqzmUyZ4RjnecU3mg/nkkB2s2wlE6fBA9iCqSquEXh6XMOuWWGv
-         h/9PiWQGEMmG9uKpLVzAWqSXYhzD9l9siLn9/luAZsKnXnEo8caHXs1L1D2C6PErXf6N
-         Cgsa0BOVK5UKGrzHCiXnlwMH/YjpBdBRnjdgo+QH3X9iwbf4dVJ3+fDZBaZn+g7EgHx8
-         YnzA==
-X-Gm-Message-State: APuU4Z9ioCZmTkCYBeBdl87ffkZJ8WgNAv9Q3WiFbMaoZbBtOuFCSMpt
-	Tw3o86K2Hf428oocRRuB1jxJs4/CvU2cPAZmr1aZesPtJMs9ECujx4rQoT/yqZN0
-X-Gm-Gg: AZFdTZdJ3/C+vMCSzYTiXIVvXarXdUB272jdU71lLaYNXYZ5RaB0HE5oCkEurrnN8U+
-	OsmFNF+TP5N9+Lt/m4KcMSlaTjcyZjlKUy1bNKWx40GGV1OSdaKSP9Hyf9v5hLUipKwhFUJucQd
-	XMy0f6+H/Yoyqfrcx8meS6b7pPeCBr1rT7C+lwvDZz76ZMZlApKajKVAJoVHGGyuDjkFA0FYlui
-	7zZyNjtGA/6K0HYEpaEXWxxFDFYdthpjDgI23F8TpJBR7mQ0w9CpWbNc5VNhHasI+EkA5bAQ1Rv
-	SXuYTahLw/1a9c9eHpwyBwpwDScxdiQ0zpR2Ev4M3CSafZ4GHZgiegP2baK3LcftQ0mShFqffou
-	TXUdMl3BxPvMxPaJMlidHCO8f0lsqvdem/U8UVhz23CODB2T/6jgBbPbvzoYKiy8pN3zxEzVVix
-	aX5/Ay8uqaDLF6jBO48+fZFPGP8Y102QqlGTjWhRaPasOinyRu5UbrIimt2wvba4YnSX6jac3a7
-	9KhQUBKWx5ZHnFPsmV4xM38N2g2hkpTERABizRU3PLMGz+tqne/Ec8J8RKnUwA2u/VVio789YhL
-	Gn1h0EaXHG7+kqSNc+r94h73y1pqcu34DJ4I
-X-Received: by 2002:a05:600c:848d:b0:4bb:694e:496c with SMTP id 5b1f17b1804b1-4bb88810b39mr910171365e9.22.1796311357281;
-        Thu, 03 Dec 2026 07:22:37 -0800 (PST)
-Received: from mail.gmail.com ([2a04:ee41:4:b2de:1ac0:4dff:fe0f:3782])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a680355sm70820909f8f.27.2026.12.03.07.22.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:22:36 -0800 (PST)
-Date: Thu, 3 Dec 2026 15:34:18 +0000
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org
-Subject: Re: [PATCH v1 bpf-next 1/3] bpf: Let sleepable LSM programs attach
- to six more inode hooks
-Message-ID: <axGL-mKOujj7q7_t@mail.gmail.com>
-References: <20261203134411.1092433-1-a.s.protopopov@gmail.com>
- <20261203134411.1092433-2-a.s.protopopov@gmail.com>
- <sashiko-outbox-247902@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=phytec.de header.i=@phytec.de header.a=rsa-sha256 header.s=selector2 header.b=JFthkmll
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wY8jJs0KP1Xkd99JMcnztECiUwr/kiQFTfjo0VrnwmmAvkl9fwQlN6eG0uffz9cdSOkudGG4XyBJeByBOIeepjP6nC7WI7U40cMgPq0NqEdSPSlhm/XaxK78A7tAyWieVTZMIZaoUn0pIHVny836snsYr8oHBgInRdf8Lyd8YQ8yx0a0MWhh2nZdwCHJ1os8fukaFgkWav4Lfin7kMaHFaEUC95O8BcR6qTWR/uhyqglDqm8JMN8vLW+49F4ALArPo7x4YjKvrzJCbg6vHdtJ2Do1iwixvOzo0lGXE0Jr2EJVWY6JlMd21i7BTd4yi2BRsiqPmG0zW4+Jegzz2yUPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZvkHwMfrI8RSBTf7pz72fIje4odUQ5SQBI0noXgQ7gA=;
+ b=IcEVwbrrfNt7ttrc+s2xYWHXW6AxDupAz+/pGM4RUM36fNLJfsOSUoerOP7OPKuBXOApmnPv8GU3fJvtjEK5JXjj/vz+p98QNhmzqKfF7S8Eq0ZmToo+1nsuzJNwaU7YvKAUB0/1LK2Re2WUrsj6IingkjCruDtvXcoifXJHdpNIu/8FRYG/9TZk01n+82zMchcSvoK9rHrDu9+b2m7az+jiiFVBLfeXxvV4xqQx9TBgl4OjBsFv4epDYJrX2dtCemkEOMx3ZXxCiZ+83v44JcGaA1LFQHVNBotT0Oudx/RPUFJsxIsrBLlbgcEAIYE9f6Wt6kl6ypoFI86X3148IA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=phytec.de; dmarc=pass action=none header.from=phytec.de;
+ dkim=pass header.d=phytec.de; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=phytec.de;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZvkHwMfrI8RSBTf7pz72fIje4odUQ5SQBI0noXgQ7gA=;
+ b=JFthkmll1NaqUJmKzJ0d+Sd7mMTywO+fK21v9j2qGBeKDdsBXYT1TDtV7kY4Srlri5xMDDV1tiJdFnKpGfR2OG5jynEVvfkLBvOr8PkFHMOB5b454JE8TVOpSowva04wQMwr7JlCJzMPYvAQD7ZSMOIgxtzbq3WEpBXgDtbkovmuUfrTtz7y4PYRuQ3J8h4OpAr/hpSVqcKU7dSjnbPq7iNHTeFY2Rcy6tlzS2FOpcwMDQ9Tr16Rr4AATa+KZkaWgVRF+aKzLjTKCobSbxz3UWuXbxmUWelomt8RlNHyDcJrINpWX797X1k4tZJ/qHdfENDowdaVh8QcbMEMbu2Eow==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=phytec.de;
+Received: from VI1P195MB0623.EURP195.PROD.OUTLOOK.COM (2603:10a6:800:159::10)
+ by AM9P195MB0855.EURP195.PROD.OUTLOOK.COM with HTTP via P2P; Thu, 3 Dec 2026
+ 15:34:01 +0000
+Received: from VI1P195MB0623.EURP195.PROD.OUTLOOK.COM
+ ([fe80::2f8:67bc:a785:6894]) by VI1P195MB0623.EURP195.PROD.OUTLOOK.COM
+ ([fe80::2f8:67bc:a785:6894%7]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 15:34:01 +0000
+Message-ID: <b62f71cb-678a-4455-aea2-ec9a2e558f38@phytec.de>
+Date: Thu, 3 Dec 2026 16:34:00 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/6] arm64: dts: imx95-phyflex-libra-rdk: Add
+ phyFLEX-i.MX 95 Libra RDK
+To: Frank Li <Frank.li@oss.nxp.com>, sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org,
+ conor+dt@kernel.org, Frank.Li@kernel.org
+References: <20261126-wip-bhahn-imx95_upstreaming-v3-0-a2bda009bac8@phytec.de>
+ <20261126-wip-bhahn-imx95_upstreaming-v3-2-a2bda009bac8@phytec.de>
+ <sashiko-outbox-235805@kernel.org>
+ <aw3UIQKHOASh-qcX@lizhi-Precision-Tower-5810>
+Content-Language: en-US
+From: Benjamin Hahn <B.Hahn@phytec.de>
+In-Reply-To: <aw3UIQKHOASh-qcX@lizhi-Precision-Tower-5810>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: FR0P281CA0206.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:ad::15) To VI1P195MB0623.EURP195.PROD.OUTLOOK.COM
+ (2603:10a6:800:159::10)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -97,117 +100,293 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-247902@kernel.org>
+X-MS-TrafficTypeDiagnostic: VI1P195MB0623:EE_|AM9P195MB0855:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 147728ec-98b9-4588-a5f5-30765addc6d4
+request-id: f7312e4a-dde2-413c-0c6d-08df5152dafa
+X-MS-Office365-Filtering-Correlation-Id: f7312e4a-dde2-413c-0c6d-08df5152dafa
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261021121427099003|261022105027099003|261102123227099003|261009223027099003|11063799006|4143699003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	P/RT54PCyJifNVOA9z+RdCtQJITMfJocCjekTwMyeidxoOKPRhafUqNCV1/g8EJDa9akqDLt9TZvQaJz+4LAImHYKI/w8/xHYEfqGJRhg+HDhE1VcmFzEBobMnk+9j32Z8m2YhBzXQjuSP+DHFB7RXaTBFLKPWgue2iRu/mUUMiCO+e8VbyDI8KuGIW8Jw4VlzeZClXIga46ueFeFB6Bqp0XPURguv86Pk1bfXvCE8PzZJxd8GVcSUxek/3FcjCpGPxLcq7asKe5Cwr4IpcHi35SgMdtgllwkvlUQBGDEIsCxRPGQByrqp4y3LiUYV1FBXzihd3oPXqTGYA/xRaoCInMufMMMTImCTnagYraFOqdDTrIZNVhYhy9zEpqBG2i09YavNTybv9rhbzzXHy/aYO+0NPkRiONfMN2ETfaWDy42nEhiXzkyllT8vzO2vv7abIvqxD1EenZbs1ec7bWB/0ZuW4RkS2JgR9pirjim10JZbQXRBcKvUOGJxsJfry6hpeZ+DgrpYMWwPX6oCflDihcwscULiiUF3FcGnloy9AD5mI4jfDAOKQxK7EOH0Ic5gGBcrdnTNED0IAPHc2zdjRZB2YjAHHlMhtWjlRYlRs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261021121427099003)(261022105027099003)(261102123227099003)(261009223027099003)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?d09nY3NDbmQ5RklLNk1peFJmLytYVW5hckFzVVMxRTd2YnVIRno4cWVMVWxS?=
+ =?utf-8?B?ZTdDbWdVS0VYSmltZkhqeTVlc20zMWRPajR4ZGxSSUoxbDh3NGxCRFVXQW5l?=
+ =?utf-8?B?VWRJM1ZSUWI4WVhxSXJZcnpnbEVsUDQzckhhZHVkc01PMzU1YTJOWjNUK0ky?=
+ =?utf-8?B?aFBaUHQ0SndwY1ZNZ2V4bm1nYnp6ZkthNjlacGlPUS9OU0U1cWJBSEk5enNz?=
+ =?utf-8?B?NjBLVENtOWZUalRMeTdWWGY2a2tQdGE0M1RacDFIWjh3UDdjUjdOT3B5eUgr?=
+ =?utf-8?B?a1k2WENwRFpuRDhlSG1Md3BFdzRsdUcreUlOVGtNNlJNSmhXaExKdHo5WTVX?=
+ =?utf-8?B?dklvVm5aN1FNYjZ6bFZSb0dZZm9vNnNCcGNzcDZVZjQyK2hTZUM3WUNObng0?=
+ =?utf-8?B?cFZtT0FRczk3NUNSQzMxbXVuUTRuQTRUQjVWa2NQOEdmcCsxN0ZOd0hIN090?=
+ =?utf-8?B?NWVaK3BEYnpKN0h4Z2hTRWNxSlNFNkZ5UUlVQkRPMHhOeDV6WUxtcjV0RzR6?=
+ =?utf-8?B?a3VMdE9kNUxDSjVkK09Dc0RFSmVHR3hYcGsycTA5Vk1Wa1NXM0NtTmgzYmlK?=
+ =?utf-8?B?cjBOVWd3T0l5ZTJaNjBXZHY3enhOZjM3a3JQbzRscHNGNFhtSW42N0VVemJU?=
+ =?utf-8?B?TTh4ajJHQjVqOHNqSVpmQ2pXRklqTUVKZnFwWk9JN1hyTDROK0lucktVeU9m?=
+ =?utf-8?B?WnlpcXlQcHErTzNHVkZsUkhxeG5DQWRpSWkxYWZaL2xSdlZyLzJCNjcrS3FM?=
+ =?utf-8?B?RndsK2tPN3BwWFRwVkFFSStYbTdSM1NyV2VNcDMwcUh4NWU1b2xTKytFSk9a?=
+ =?utf-8?B?d1A1QUxXemp1Vmc5dEdBOUN2dTI0R1lTb0RCbWhyMEFBQVkvSjh4cm1FVnl1?=
+ =?utf-8?B?aFZrTnh5S0NQczhTc0JHTEhIMmtFTnFUTC9iNk5xS1hSVUhvQlk5aGlhN2lj?=
+ =?utf-8?B?QUZqWE0vUDF5QW5zNjdiZkJRaTZYYVdyVnJYRlRXaDQzWVpXeThrcHdHbUlz?=
+ =?utf-8?B?bHh6c01UQUFQVi9vbkNOdHVaQk0yUEM5Zjc2MHVBdDg2Z1FHL2MvNE1NeUVR?=
+ =?utf-8?B?TDV2bldUdkExQzVlZ1RGL0l4bXRQd3NYWUYyL3I5bFk2ZXhCVDhhUTlCaFZR?=
+ =?utf-8?B?UDNmZHFJTURqbGM3TzgvanMzcXNnOEdaSXpuRnV3cmlyYzVLQTA1WkVaelY4?=
+ =?utf-8?B?bm5XbXAxUGVXQ0J4M2NkdnNzQk5wb2hkTEM0bGFadzhHWjE0dHdLNStJc0Jo?=
+ =?utf-8?B?dVhYYWpNd3RydHNTVFFldmFxMEdoZk1YeHVZM3RFblRsSEUrekZJMGljS1pP?=
+ =?utf-8?B?bFV0TzNjU3ZjeFlRdDA4UVpzUitiM1ROc2U0YzVXck5WUmcrYnh2d0FvcU54?=
+ =?utf-8?B?TDlxaS9pQ0RRWGk5c0NobThLb3JaK1M0YllzSFdBdW1xODBUQzQ5RzNEZnYv?=
+ =?utf-8?B?VHBrS0MzVW00WG54VVFIejZjOU1RbWdvTU9udEFCbHJpV0xpOFQ0TWQyZVNa?=
+ =?utf-8?B?Rnh0WWo1bjg4cXlhK1B4R3FCSlB3WXh2SUlrZ1VJYmVic3dYeEhsb1YzTFNN?=
+ =?utf-8?B?WkdlUTg4aXpHekNId25Ob2FmcGtLZ1RYN2hGcGJNY3Q5a2ZCZThITVFIRUxw?=
+ =?utf-8?B?V3FwV3BGUHVqaHozUlROQWR1NkF5aGZTRWdiaEFlUWxPSFhGSE5ZbHBXRHo4?=
+ =?utf-8?B?UVRYVW12S0cyTHFZTFpJQ05Ha1htdmhaelFLVHhnSjhvM25pcHM0NS9qUVZR?=
+ =?utf-8?B?RlJueXBhSXluTXdRMStVRlRLOEVRNFBQd0w3VFpSeHlhSklPUHZHUklHNG1l?=
+ =?utf-8?B?bjJqMHpmaTA2d0w5cXFRYXRqdmlkNWZpdlJEczRZMDFHNUhKREd6bWtNZ1pC?=
+ =?utf-8?B?N2N3T3JzU0lDQ2hhS2JUcVJoRlEwRnVSSnBPMFhIZ2pvbGdQWDJFODNPb1gw?=
+ =?utf-8?B?R2NmVDNZT1RSMlA5bTkrU2ZjeWZKYVNuUk9QYWFHeWplaXJzVi9ESHlDUzFE?=
+ =?utf-8?B?STBEK3FieHVhaklWb1RkaWIxdEZ0d0U1SUp2amZ0eThJSnVkSm1TVU1MbFZK?=
+ =?utf-8?B?d0Z2cFpONktKWFpEN2lud3M3ZytFZmg4cFVTVFAxZ21zY1RPQ2RJc3U0dGdz?=
+ =?utf-8?B?SG9aNURyOWpwWXNxNlJtUFFPbkwvcVRad2lYS2diRjlYRFFwWmMzRXN0ajRY?=
+ =?utf-8?B?enRqTVlvZHMxS3VGdGx5bUxmS1dJYVJDMlk2WjF4REp5cy9Vd2NsWFJrUjlE?=
+ =?utf-8?B?WkM1SHRJd1BtWVZDdXlLOHNaandZMUpkeUh5RW4rQ3hUeDdTeFJ6S2RodWpp?=
+ =?utf-8?Q?N10Qx58xvvxd7am4e/?=
+X-OriginatorOrg: phytec.de
+X-MS-Exchange-CrossTenant-Network-Message-Id: f7312e4a-dde2-413c-0c6d-08df5152dafa
+X-MS-Exchange-CrossTenant-AuthSource: VI1P195MB0623.EURP195.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 15:34:01.4467
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: e609157c-80e2-446d-9be3-9c99c2399d29
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: UrQoVupzkeUXJ1YUeVhDGbjYBlr5wbZf0zXI9zk/ozbqJ6Udwa4G6aWInXqkmJffLqOYXOKd56kDlKL+vpPt7w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9P195MB0855
 
-On 26/12/03 01:54PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] bpf: deadlocks on iint->mutex via bpf_ima_inode_hash() on new
->   sleepable hooks
-> --
-> 
-> commit c74a8d22d2a0ea129adadaaf835239097c8412ae
-> Author: Anton Protopopov <a.s.protopopov@gmail.com>
-> 
-> bpf: Let sleepable LSM programs attach to six more inode hooks
-> 
-> This commit adds six inode LSM hooks to sleepable_lsm_hooks, adds three of
-> them to d_inode_locked_hooks for xattr setters, and blocks xattr setters on
-> inode_copy_up.
-> 
-> > diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-> > index 1e2acb7581e70..62303210dde91 100644
-> > --- a/kernel/bpf/bpf_lsm.c
-> > +++ b/kernel/bpf/bpf_lsm.c
-> > @@ -340,18 +340,24 @@ BTF_ID(func, bpf_lsm_file_open)
-> >  BTF_ID(func, bpf_lsm_file_post_open)
-> >  BTF_ID(func, bpf_lsm_file_receive)
-> >  
-> > +BTF_ID(func, bpf_lsm_inode_copy_up)
-> >  BTF_ID(func, bpf_lsm_inode_create)
-> > +BTF_ID(func, bpf_lsm_inode_file_setattr)
-> >  BTF_ID(func, bpf_lsm_inode_free_security)
-> >  BTF_ID(func, bpf_lsm_inode_getattr)
-> >  BTF_ID(func, bpf_lsm_inode_getxattr)
-> > +BTF_ID(func, bpf_lsm_inode_link)
-> > +BTF_ID(func, bpf_lsm_inode_mkdir)
-> >  BTF_ID(func, bpf_lsm_inode_mknod)
-> >  BTF_ID(func, bpf_lsm_inode_need_killpriv)
-> >  BTF_ID(func, bpf_lsm_inode_post_setxattr)
-> >  BTF_ID(func, bpf_lsm_inode_post_removexattr)
-> >  BTF_ID(func, bpf_lsm_inode_readlink)
-> > +BTF_ID(func, bpf_lsm_inode_remove_acl)
-> >  BTF_ID(func, bpf_lsm_inode_removexattr)
-> >  BTF_ID(func, bpf_lsm_inode_rename)
-> >  BTF_ID(func, bpf_lsm_inode_rmdir)
-> > +BTF_ID(func, bpf_lsm_inode_set_acl)
-> >  BTF_ID(func, bpf_lsm_inode_setattr)
-> >  BTF_ID(func, bpf_lsm_inode_setxattr)
-> >  BTF_ID(func, bpf_lsm_inode_symlink)
-> 
-> [Severity: High]
-> Can adding these hooks to sleepable_lsm_hooks deadlock on iint->mutex via
-> bpf_ima_inode_hash()?
-> 
-> bpf_ima_inode_hash_allowed() only checks bpf_lsm_is_sleepable_hook(), so
-> sleepable LSM programs on inode_set_acl, inode_remove_acl,
-> inode_file_setattr, and inode_copy_up can now call bpf_ima_inode_hash() on
-> dentry->d_inode, which locks iint->mutex in __ima_inode_hash().
-> 
-> vfs_set_acl(), vfs_remove_acl(), and vfs_fileattr_set() hold inode->i_rwsem
-> across their hooks, inverting IMA's iint->mutex -> inode->i_rwsem lock order
-> and causing an ABBA deadlock:
-> 
-> CPU0                              CPU1
-> ----                              ----
-> lock(&iint->mutex)
->                                   lock(&inode->i_rwsem)
-> lock(&inode->i_rwsem)
->                                   lock(&iint->mutex)
-> 
->  *** DEADLOCK ***
-> 
-> CPU0: process_measurement() -> inode_lock() -> ima_appraise_measurement()
-> CPU1: vfs_set_acl() -> security_inode_set_acl() -> bpf_ima_inode_hash()
-> 
-> On overlayfs under IMA or EVM fix mode, security_inode_copy_up() can also run
-> while iint->mutex is already held, causing a single-thread AA deadlock (and
-> normal copy-up inverts OVL_I(inode)->lock against iint->mutex across CPUs):
-> 
-> process_measurement()
->   mutex_lock(&iint->mutex)
->   inode_lock(inode)
->   ima_appraise_measurement()
->     ima_fix_xattr()
->       __vfs_setxattr_noperm()
->         ovl_xattr_set()
->           ovl_copy_up()
->             ovl_copy_up_start()  /* locks OVL_I(inode)->lock */
->             ...
->               security_inode_copy_up()
->                 bpf_ima_inode_hash()
->                   mutex_lock(&iint->mutex)  <-- deadlocks
-> 
-> Should bpf_ima_inode_hash_allowed() exclude hooks called with inode->i_rwsem
-> or OVL_I(inode)->lock held, or reachable under iint->mutex?
+Am 30.11.26 um 20:53 schrieb Frank Li:
+> On Thu, Nov 26, 2026 at 03:33:12PM +0000, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 4 potential
+>> issues to consider:
+>> - [High] arm64: dts: freescale: missing OF graph ports on M.2 connectors
+>>    disable radios
+>> - [Medium] arm64: dts: imx95-phyflex-libra-rdk: descending
+>>    cooling-levels breaks pwm-fan
+>> - [Low] arm64: dts: freescale: custom aliases in
+>>    imx95-phyflex-fpsc-g-som.dtsi
+>> - [Low] arm64: dts: imx95-phyflex-libra-rdk: deprecated clock name and
+>>    dummy regulator
+>> --
+>>
+>> commit 344d2e7761b7f7fe50aadecc9f7055eddf8720b0
+>> Author: Benjamin Hahn <B.Hahn@phytec.de>
+>>
+>> arm64: dts: imx95-phyflex-libra-rdk: Add phyFLEX-i.MX 95 Libra RDK
+>>
+>> This commit adds devicetree support for the PHYTEC phyFLEX-i.MX 95 FPSC
+>> Gamma SoM and the phyFLEX Libra RDK baseboard.
+>>
+>>> diff --git a/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi b/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi
+>>> new file mode 100644
+>>> index 0000000000000..2611f6ee5a1b7
+>>> --- /dev/null
+>>> +++ b/arch/arm64/boot/dts/freescale/imx95-phyflex-fpsc-g-som.dtsi
+>>> @@ -0,0 +1,746 @@
+>> [ ... ]
+>>> +	aliases {
+>>> +		/* FPSC alias definitions */
+>>> +		ethernet1 = &enetc_port1;
+>>> +		ethernet2 = &enetc_port0;
+>>> +		gpio0 = &gpio1;
+>>> +		gpio1 = &gpio2;
+>>> +		gpio2 = &gpio3;
+>>> +		gpio3 = &gpio4;
+>>> +		gpio4 = &gpio5;
+>>> +		i2c1 = &lpi2c2;
+>>> +		i2c2 = &lpi2c5;
+>>> +		i2c3 = &lpi2c3;
+>>> +		i2c4 = &lpi2c4;
+>>> +		i2c5 = &lpi2c1;
+>>> +		pcie1 = &pcie0;
+>>> +		pcie2 = &pcie1;
+>>> +		pwm1 = &tpm3;
+>>> +		pwm2 = &tpm5;
+>>> +		sai1 = &sai5;
+>>> +		serial1 = &lpuart8;
+>>> +		serial2 = &lpuart5;
+>>> +		serial3 = &lpuart7;
+>>> +		spi1 = &lpspi7;
+>>> +		spi2 = &lpspi3;
+>>> +		spi3 = &lpspi4;
+>>> +		usb1 = &usb3;
+>>> +	};
+>> [Severity: Low]
+>> Should custom non-standard aliases such as pcie1, pcie2, pwm1, pwm2,
+>> sai1, and usb1 be dropped from /aliases?
+>>
+>> Devicetree sources only allow established subsystem-generic aliases, and
+>> pcie1 = &pcie0 / pcie2 = &pcie1 also conflict with the 0-based
+>> linux,pci-domain values (<0> and <1>) defined on pcie0 and pcie1 in
+>> imx95.dtsi.
+> Please remove all unproved aliase. Krzk is cleaning up these.
+Will do.
+>
+>
+>>> diff --git a/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts b/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts
+>>> new file mode 100644
+>>> index 0000000000000..0f44d7f99707d
+>>> --- /dev/null
+>>> +++ b/arch/arm64/boot/dts/freescale/imx95-phyflex-libra-rdk.dts
+>>> @@ -0,0 +1,576 @@
+>> [ ... ]
+>>> +	m2-key-m-connector {
+>>> +		compatible = "pcie-m2-m-connector";
+>>> +		clocks = <&rv3028>;
+>>> +		i2c-parent = <&lpi2c5>;
+>>> +		vpcie3v3-supply = <&reg_vdd_3v3>;
+>>> +	};
+>>> +
+>>> +	m2-key-e-connector {
+>>> +		compatible = "pcie-m2-e-connector";
+>>> +		clocks = <&rv3028>;
+>>> +		i2c-parent = <&lpi2c3>;
+>>> +		sdio-reset-gpios = <&gpio_expander2 6 GPIO_ACTIVE_LOW>;
+>>> +		sdio-wake-gpios = <&gpio_expander2 5 GPIO_ACTIVE_LOW>;
+>>> +		uart-wake-gpios = <&gpio_expander1 13 GPIO_ACTIVE_LOW>;
+>>> +		vpcie3v3-supply = <&reg_vdd_3v3>;
+>>> +		w-disable1-gpios = <&gpio_expander1 9 GPIO_ACTIVE_LOW>;
+>>> +		w-disable2-gpios = <&gpio_expander1 10 GPIO_ACTIVE_LOW>;
+>>> +	};
+>> [Severity: High]
+>> Without OF graph ports linking m2-key-e-connector and m2-key-m-connector
+>> to their host interfaces, does pwrseq_pcie_m2_probe() leave the M.2 Key-E
+>> radios permanently disabled?
+>>
+>> When pwrseq_pcie_m2_probe() binds to m2-key-e-connector, it requests
+>> w-disable1-gpios and w-disable2-gpios with GPIOD_OUT_HIGH, asserting both
+>> active-low disable lines.  Because neither the connectors nor pcie0_port0
+>> and pcie1_port0 define OF graph endpoints, slot_pwrctrl_probe() sees
+>> of_graph_is_present() as false and pwrseq_pcie_m2_match() never matches a
+>> consumer to deassert w-disable1-gpios or w-disable2-gpios.
+>>
+>> Connecting port@0 (PCIe) between the M.2 connectors and
+>> pcie0_port0/pcie1_port0 in the base DTS does not claim lpuart8 as a
+>> serdev (which only happens when port@3 is linked), while connecting
+>> port@3 to lpuart8 in the Bluetooth overlay allows btnxpuart and the power
+>> sequencer to deassert w-disable2-gpios when Bluetooth is enabled.
+> Please check this one.
 
-Yeah. I think I will add another patch with
+LPUART8 is also used for RS232/RS485 on  the Libra board and can be
+switched with UART1_BT_RS_SEL. When the port is specified here, it will
+not be exposed as /dev/ttyLP1, which will lead to RS232 and RS485 not
+beeing usable anymore. That is why the ports are not specified.
+And for pcie, the imx pcie driver seems to not support this properly. There are a lot of error messages appearing when adding the ports:
 
- static bool bpf_ima_inode_hash_allowed(const struct bpf_prog *prog)
- {
--       return bpf_lsm_is_sleepable_hook(prog->aux->attach_btf_id);
-+       return bpf_lsm_is_sleepable_hook(prog->aux->attach_btf_id) &&
-+              !bpf_lsm_has_d_inode_locked(prog);
- }
+imx6q-pcie 4c300000.pcie: failed to power on pwrctrl devices
+platform 4c300000.pcie:pcie@0: deferred probe pending: pci-pwrctrl-slot: Failed to get the power sequencer
 
-as it might affect older hooks as well, not only those added by
-the series.
+It seems to me that I am not the only one with that problem, as in imx95-tqma9596la-mba95xxca.dts there is also no ports given.
 
-And then add the security_inode_copy_up as an exception (because it
-doesn't look to fit into the d_inode_locked list).
+>
+>>> +
+>>> +	uart1_bt_rs_mux: mux-controller-uart1 {
+>>> +		compatible = "gpio-mux";
+>>> +		#mux-control-cells = <0>;
+>>> +		mux-gpios = <&gpio_expander1 14 GPIO_ACTIVE_HIGH>;
+>>> +		idle-state = <0>;
+>>> +	};
+>>> +
+>>> +	osc_mclk: oscillator-mclk {
+> clock-mclk
+>
+>>> +		compatible = "fixed-clock";
+>>> +		#clock-cells = <0>;
+>>> +		clock-frequency = <19200000>;
+>>> +
+>>> +		status = "disabled";
+>>> +	};
+>>> +
+>>> +	osc_mclk_gated: oscillator-mclk-gated {
+> clock-mclk-gated
+>
+>>> +		compatible = "gpio-gate-clock";
+>>> +		#clock-cells = <0>;
+>>> +		clocks = <&osc_mclk>;
+>>> +		enable-gpios = <&gpio_expander1 8 GPIO_ACTIVE_HIGH>;
+>>> +
+>>> +		status = "disabled";
+>>> +	};
+>>> +
+>>> +	fan: pwm-fan {
+>>> +		compatible = "pwm-fan";
+>>> +		interrupt-parent = <&gpio1>;
+>>> +		interrupts = <4 IRQ_TYPE_EDGE_RISING>;
+>>> +		#cooling-cells = <2>;
+>>> +		/* startup 35%, duty cycle 30%-100%;
+>>> +		 * polarity inversion does not appear to work
+>>> +		 */
+>>> +		cooling-levels = <255 166 96 0>;
+>>> +		fan-supply = <&reg_vdd_5v0>;
+>>> +		pwms = <&tpm5 3 86958 0>;
+>>> +		pulses-per-revolution = <2>;
+>>> +	};
+>> [Severity: Medium]
+>> Does configuring pwm-fan with descending cooling-levels = <255 166 96 0>
+>> and a pull-down (0x51e) on IMX95_PAD_GPIO_IO26__TPM5_CH3 cause the fan to
+>> run at 100% speed during system suspend and after shutdown?
+>>
+>> At cooling state 3 (level 0), set_pwm() calls pwm_fan_power_off(), which
+>> disables the TPM5_CH3 output driver so the pad pull-down pulls the
+>> inverted fan input low (full speed).  Because reg_vdd_5v0 is always on,
+>> pwm_fan_suspend() and pwm_fan_cleanup() enter that same disabled PWM
+>> state on suspend, shutdown, or unbind and spin the fan at 100% speed.
+>>
+>> In addition, pwm_fan_probe() starts at initial_pwm = 0 and skips enabling
+>> the PWM and fan-supply, and pwm_fan_update_state() assumes cooling-levels
+>> is in ascending order (`if (pwm < ctx->pwm_fan_cooling_levels[i + 1])
+>> break;`), so writing to pwm1 or pwm1_enable corrupts ctx->pwm_fan_state
+>> and causes pwm_fan_set_cur_state() to skip thermal state transitions.
+>> Configuring IMX95_PAD_GPIO_IO26__TPM5_CH3 with a pull-up (0x31e),
+>> PWM_POLARITY_INVERTED, and ascending cooling-levels with a non-zero
+>> minimum (such as <1 89 159 255>, as on imx95-19x19-evk.dts) keeps the fan
+>> off when disabled and preserves ascending state order.
+> Please check this one also
 
-> -- 
-> Sashiko AI review � https://sashiko.dev/#/patchset/20261203134411.1092433-1-a.s.protopopov@gmail.com?part=1
+The pwm-fan is tested and works as expected. The levels are inverted on
+our hardware. 255 is fan off (if the hardware is cold enough). 0 is fan
+on full speed.
+
+Benjamin
+
+>
+> Frank
+>>> +
+>>> +	reg_usb3_phy: regulator-usb-vbus {
+>>> +		compatible = "regulator-fixed";
+>>> +		regulator-min-microvolt = <5000000>;
+>>> +		regulator-max-microvolt = <5000000>;
+>>> +		regulator-name = "usb3-phy-dummy";
+>>> +	};
+>> [Severity: Low]
+>> This isn't a runtime bug, but there are a few devicetree binding and
+>> cleanup issues in this file:
+>>
+>> 1. reg_usb3_phy defines a dummy regulator ("usb3-phy-dummy") only to
+>> populate vbus-supply on &usb3_phy; vbus-supply is optional in
+>> fsl,imx8mq-usb-phy.yaml and VBUS is already supplied by reg_vdd_vbus on
+>> the usb-c-connector node, so reg_usb3_phy and vbus-supply on &usb3_phy
+>> can be dropped.
+>>
+>> 2. fixed-clock.yaml deprecates node names not matching
+>> ^clock-([0-9]+|[a-z0-9-]+)$, so oscillator-mclk above should be named
+>> clock-mclk.
+>>
+>> 3. &flexspi1 below repeats pinctrl-0 and pinctrl-names already defined in
+>> imx95-phyflex-fpsc-g-som.dtsi, and the dt-bindings/mux/mux.h and
+>> dt-bindings/pwm/pwm.h includes at the top of this file are unused
+>> (unless PWM_POLARITY_INVERTED from pwm.h is used for the fan node).
+>>
+>> --
+>> Sashiko AI review · https://sashiko.dev/#/patchset/20261126-wip-bhahn-imx95_upstreaming-v3-0-a2bda009bac8@phytec.de?part=2
