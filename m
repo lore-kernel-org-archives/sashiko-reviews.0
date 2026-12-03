@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796265535;
-	b=wIvw7OnaX4uFRdTQgtIVVUIzBV8EWyye5+qs7vfWDG3VpbV0TZNl8RB3I6KXf0r/ufhG
-	 eoE37afp9kDEYrHCx8hiIuso9tYDYldRimHaSzdpaosvldwxubKKbVOi7XlrWqr1p+pnE
-	 zPT/bFsmN3b0knzl9qWA3NAFtu8CEdGbMjoMcU+cFMQgLgInLuqWb71TkVjuK/7qbZzoG
-	 6exbKEzpYCDCvoWACrtCApHiikfVLMSxT/xhkJU1FQD5bepXNKj2jJuArevh0wwOm8WnM
-	 eVWhOYFtDX/MJ6mJFHC+mm+DlMoY5Ico2J3ppo848pTubTYLB2uogJ1HIhNUuXF8sWg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265535;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rqCEcwARz+iELWpjUi0YqLk39O9ZS4GHUZKpvRMpjBo=;
-	b=iDp9rY5MmndrCDb0py8GKD30nNxK04Nj26ZEbr0rlUM2NjlsGap9MajoKFis5TNbei6e
-	 hxa/BlH3EVgBpdeIF+DA9UzRyKuEEBZybMkusdoSUkIjg+44dbYCmYh93MHYv9PMjCetM
-	 b8a5HodQ1UrxaBxJZ0EVVyVzltPzW7TbC7Gva/mBKwz1cIa6A3zsrov0PT/LKXJknyczk
-	 gyxy1BiLKkup/3mw+7WsRTDdxdjLS0WcpYt0b8E7CvOQI1PIbsFTRxsnasGDa4WoyV46q
-	 kFeJvguSJpAG7hmB8yVSk1U+floeUNydy9GLLxYhVfEnMK9L+CVXOs8310sMr/z3xGg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=bHdbr+7k;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796269753;
+	b=OmaDNgkgfrEoXTsAqLOLF6SLaeIIQqO2D6SSuRD/lDQZmIlAMJE6zezBM8Revu03ZPR2
+	 LcBCGQibb+0j3MAZwPoLKVCVH6+sQuDQOFGFwKVAXSyVlsUL84601mGHlm9kzpQiZmitX
+	 a00SIaO+6Jz//O/D7cjsv2+ZMGsyrsnocrUje19W7AiuxWV51OGfaB9dvAdozQ/Bh+XxO
+	 CSHBqX4Q/JvIlQi0vMX3gh/brZf1GS7+6P7Eaj5D+MtHHpvpSGFVthUJ7EwwOl4GO8cIX
+	 SywEpdlAar5jc96JB4/HZ5LBCzWU7TSXrLGbalQJN9M1yPsknU2zZLlQ7f6I23eugCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269753;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=sZEyLo+qZKTN3l+SJFDoxqs57i3kfe1oRcprfwutCE8=;
+	b=fSKECvtKI9GF6EZoli2YriiFrph4udYtLKuB1iunj84RN4Ku2J31qHYXC5aidDijONad
+	 KoZy+oAoeghqgqWbGQ7/dLNmo+CZ+9pc9woIb44esEbamWOyNE1iDyc35pC9slG6w+KG3
+	 RYwHsv5abljxBh53einXzkjNpqIxnXh9ErMoo7oGpKmjRd6M7qB8NZfLFuNMqKgXWOWqR
+	 IkU4fb8frfASiYX+fjP+6YoMNxktdfQGLj1aSlEXs1RYWBUysBQ/NG5cGeVlBwW+qzxRu
+	 uuCd8xTtaY0vzT3v/Kz6/yjEWcBLgzkJohiarkwK8QKrpgfDe1bUY7VQ/+IWoMR5boA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B0BF606A322
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 02:38:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B0BF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=bHdbr+7k
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so193436b3a.0
-        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 18:38:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796265534; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FZM1hVYhqHIdCfVksvtxw4gOSAUm7JqWY2kLVSRgZkYCnH3uvKJjf7fnwaiUglivBf
-         EdDmrthiFWxiI5Q6ADuolpDn2o05zlNY3HXboyDuCIhIMyj/2LC5aCPbinic2t1PdJVi
-         JjSLEH6CgKJdHM7hyGnG1G6dhcvhOAEpR82MmNRztKmpO47+iceMymtF0x6tpCuMr6nV
-         yq4v30GuYaZTm+mfDleT2pF1Q7XrgvCEqoodNn6mhGVltQAIxpB+nU92NqWKYGtWkMQQ
-         nRv+5Cmq4rs1LwvBsaZQ2lYbudqJWsat7fNpTXnXrFjFa8buFyLRJYXfWDA7CcUiA/XK
-         Yl9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rqCEcwARz+iELWpjUi0YqLk39O9ZS4GHUZKpvRMpjBo=;
-        fh=P6GFKZYqBY0vUePYUQy4qQoXh7sYpHn7cBQUjfGCMm0=;
-        b=WqpPX0jGZ4XR5ZBybMqK5d6puJtz5o3+9H7CskmRRpQiVRxhgPRj7g/BGwDJG2CePL
-         5xAuCG3IE62Hway9uyoZgOeetIrUZ8HCSoL3YOwNiRKmvGmQJ/H/qzQt7hyegO1tBfLK
-         lfZow3Zhkb+gNPKY/n1W8qTLzqzXTYDjFP/fMk7BXwQALGQP9mQSOms7utmv2H8WexKW
-         WErVR3BZDmYGlQ/tpnk18J39AHGXf7bXntvT5WlrxPnhwP9kRR39pnqvVNSGYy9bGlAe
-         GsYVuny3xYDU7/ejF/wguLDIxob/qcLAOKGZHrOWYSoUTdbDLTmejH5Kxw8Hqs/iRWF3
-         nLew==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796265534; x=1796870334; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rqCEcwARz+iELWpjUi0YqLk39O9ZS4GHUZKpvRMpjBo=;
-        b=bHdbr+7kzXK/6rye0DrNmOYmXQCunqWPvTkkYUBmVLoe5Ciy53D/6xaK27/CJAVUXV
-         hZb/Iw2bBfeaJT9RBYq3YI3WyRQwM0abo9xEXBX/XKjOlOYNgOfahIFZ7MOmFiRd59N6
-         aGElOT6P+0Ff9quE21XS0icdX5cP52eXMrVCdsFAPKl+IId/a5uivoqtHRtZAKWIU3QP
-         Nk/NUQMaHGrZOB1k5OjU5JILNw8GXbirY8bXI8M3V0Rsy9Ag6q/xtzIMuWLtN6DnN831
-         7tv31qQF5xtlTxb5EBYtpxzvAFnwESJNCUrgrje7644vmSgUtO+RrlhXPRLQlKVC4sym
-         db0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796265534; x=1796870334;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rqCEcwARz+iELWpjUi0YqLk39O9ZS4GHUZKpvRMpjBo=;
-        b=pIOVsJ5WwdHk5X6f2MGSk4lD+5bQBvXmxJbROAIkevupMFPboyz5kavS888+QpO+xZ
-         70cHLjFOsi9KtqY8IIi1RuKEvioCiCgrqD+npQAQyt2iV8xbsAMeDJHbd201J+dRc6Uz
-         HjB0TgbAUKO0rZqCFMUNIGooUytrDTXKpsd0Kwnq9VfMH2eiwLm516Bcy754ZIkHpd6E
-         ZjJVbi8EGcR6c10sYF2RekqQvu1XXHtgqVpsoR/PnKtTUqY8u9y5loA+/JfyitZKCcR6
-         cmiNjOr0cnB3o1mcNE7u8j31fCxRyqQIIwOZsKXz0SAD2Wt2PuW5hwo3aEbs7LwF+OrG
-         x9Hg==
-X-Gm-Message-State: APuU4Z8ELE4CT3DBdMlqfb9fZ29JlDSIFMooug2LvE/1XGqa3YB+6Fdo
-	ONp4x4ese2iHuQrQ7hFIAehTiD+VISaYz9SQo7DuRgNeLdwgssWlgSArTdRKAh9GW0aRYGcuAQg
-	A8TS951oX3brqcasjL6FHHvui+ur/PQmKpHOgLZ3fjnzQubt9Ge/hhsYub54=
-X-Gm-Gg: AZFdTZdbWsarauFL5YDw+fNUQoZ+fni4aHShAsfmfdfY11vX31qgGz8glZfprND4893
-	ihmtLzH68tr3GBOD6/M8ZoON3hDATJre3iHrIz7f55wxwBes4MQ//sSKwu/Vq2H/ZfFM9uz/f0V
-	QzMarI8KFrXOOsxpMFk4ukfkBEthOEobrPW2N/E2xbRVehtm+w/7vFaNniuDhSt9DxghZijZzVU
-	K07QhNN20HX6zd0rNsKnslUR+V9OXSBaomnmVABvx80eomrD93xyEH57VwYIRsGUPckE4gIjTp/
-	E3/osW7ns1Nja/63V3c1YqVAqaAYK5diC61Gek1SxrmXHVG9gZT8SlCz9OUXKxEk8Dn7nH8PpNa
-	86R7ow6CgO7H6h4QZwLb+GCIPmGj91BOY/Vz8xcsyZGT52gDwugiYzSMr3YOwwjRCntMVawDrRF
-	IAmteYJQYDjz85ew==
-X-Received: by 2002:a05:6a21:920d:b0:3fa:c1f3:5406 with SMTP id
- adf61e73a8af0-4014b56428emr43516113637.12.1796265534287; Wed, 02 Dec 2026
- 18:38:54 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23DAD606A6B3
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 03:49:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23DAD606A6B3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.177])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jg0wf6VC5z1rqv7
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 11:48:50 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.128])
+	by mail.maildlp.com (Postfix) with ESMTP id EE89540888
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 11:49:07 +0800 (CST)
+Received: from [10.174.179.19] (unknown [10.174.179.19])
+	by APP4 (Coremail) with UTF8SMTPSA id gCh0CgD3L++y5hBr3pP6Gg--.44036S3;
+	Thu, 03 Dec 2026 11:49:07 +0800 (CST)
+Message-ID: <2c0a6aaa-fb7d-489e-8dee-f50b93ab2a19@huaweicloud.com>
+Date: Thu, 3 Dec 2026 11:49:06 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,66 +51,141 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20260921133145.17768-2-stephen.smalley.work@gmail.com> <20260921134830.ADFE41F000FF@smtp.kernel.org>
-In-Reply-To: <20260921134830.ADFE41F000FF@smtp.kernel.org>
-From: Paul Moore <paul@paul-moore.com>
-Date: Wed, 2 Dec 2026 21:38:42 -0500
-X-Gm-Features: Aa3M54pm-wRk1Tiw9z7sE_zAwg54HhhyARoKiZ_Xlfq-tknliCPpVg3-PzmimBk
-Message-ID: <CAHC9VhRKkqfZNPyti3zryYN75=+hYxyp=QetqJH0vmTFmbSz3w@mail.gmail.com>
-Subject: Re: [PATCH v5] selinux: implement namespace_init and
- namespace_install hooks
-To: sashiko-reviews@lists.linux.dev
-Cc: selinux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 07/13] ext4: add tracking for unwritten to-be-converted
+ ranges in non iomap buffered path
+To: sashiko-reviews@lists.linux.dev, Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
+ <20261127-ext4-endio-zero-bug-v2-7-4106968e4d15@linux.ibm.com>
+ <sashiko-outbox-238060@kernel.org>
+Content-Language: en-US
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+In-Reply-To: <sashiko-outbox-238060@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:gCh0CgD3L++y5hBr3pP6Gg--.44036S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxurWUuFWDCw48Jw43Zr1kXwb_yoW5tw1fpF
+	yqkas8CF4DGa4ay397Ca1UAr1xtw1UKrW5WFnxKayYvasIgFykKF17KFyY9rWjyr4fu3W2
+	qF4rJ34kXFyxArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUglb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7
+	CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8C
+	rVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4
+	IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkE
+	bVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67
+	AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI
+	42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMI
+	IF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVF
+	xhVjvjDU0xZFpf9x07UWHqcUUUUU=
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-On Mon, Sep 21, 2026 at 9:59=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential issu=
-e(s) to consider:
-> - [Medium] selinux: audit log records ns_id=3D0 for all namespace creatio=
-ns
+On 11/28/2026 2:17 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] ext4: unsubmitted unwritten blocks converted on partial-folio
+>   map error
+> - [Medium] ext4: unlocked extent status removal in
+>   ext4_io_end_clear_convert_pending()
 > --
->
-> commit ee58aea3229beb02443b58cad2bfbb58dd22830b
-> Author: Daniel Durning <danieldurning.work@gmail.com>
->
-> selinux: implement namespace_init and namespace_install hooks
->
-> Add implementations of the namespace_init and namespace_install
-> hooks for SELinux. Corresponding permissions are defined for each
-> hook (create and setns, respectively).
->
-> > diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-> > index f2394cf6646e5..cd7ec2c90d1d0 100644
-> > --- a/security/selinux/hooks.c
-> > +++ b/security/selinux/hooks.c
-> [ ... ]
-> > @@ -7184,6 +7211,41 @@ static int selinux_inode_getsecctx(struct inode =
-*inode, struct lsm_context *cp)
-> >       cp->id =3D LSM_ID_SELINUX;
-> >       return 0;
-> >  }
-> > +
-> > +static int selinux_namespace_init(struct ns_common *ns)
-> > +{
-> > +     struct common_audit_data ad;
-> > +     struct ns_security_struct *nssec =3D selinux_ns(ns);
-> > +     u16 sclass =3D ns_type_to_security_class(ns);
-> > +     u32 sid =3D current_sid();
-> > +
-> > +     ad.type =3D LSM_AUDIT_DATA_NS;
-> > +     ad.u.ns.ns_type =3D ns->ns_type;
-> > +     ad.u.ns.ns_id =3D ns->ns_id;
->
-> [Severity: Medium]
-> Will this regression result in the audit log systematically recording an
-> ns_id of 0 for every namespace creation?
+> 
+> commit 4137f0503e7bd7e81a4925f339faf96cecacac77
+> Author: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+> 
+> ext4: add tracking for unwritten to-be-converted ranges in non iomap buffered path
+> 
+> This commit passes EXT4_GET_BLOCKS_CONVERT_PENDING in
+> mpage_map_one_extent() when dioread_nolock is enabled, and clears the
+> convert-pending status in ext4_end_io_end() if unwritten extent I/O or
+> conversion fails.
+> 
+>> diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+>> index 4aafd0aaea699..2031b1dd70694 100644
+>> --- a/fs/ext4/inode.c
+>> +++ b/fs/ext4/inode.c
+>> @@ -2633,7 +2633,8 @@ static int mpage_map_one_extent(handle_t *handle, struct mpage_da_data *mpd)
+>>  
+>>  	dioread_nolock = ext4_should_dioread_nolock(inode);
+>>  	if (dioread_nolock)
+>> -		get_blocks_flags |= EXT4_GET_BLOCKS_UNWRIT_EXT;
+>> +		get_blocks_flags |= EXT4_GET_BLOCKS_UNWRIT_EXT |
+>> +				    EXT4_GET_BLOCKS_CONVERT_PENDING;
+>>  
+>>  	err = ext4_map_blocks(handle, inode, map, get_blocks_flags);
+>>  	if (err < 0)
+> 
+> [Severity: High]
+> Can a multi-extent folio failure after the first extent is mapped leave
+> EXTENT_STATUS_CONVERT_PENDING set on an unlocked folio or convert
+> unsubmitted unwritten blocks to written?
+> 
+> When blocksize < folio_size(folio), mpage_map_and_submit_extent() loops
+> across the extents within a single folio before submitting it:
+> 
+> fs/ext4/inode.c:mpage_process_folio() {
+>     ...
+> 		if (lblk >= mpd->map.m_lblk + mpd->map.m_len) {
+> 			mpd->map.m_len = 0;
+> 			mpd->map.m_flags = 0;
+> 			io_end_vec->size += io_end_size;
+> 
+> 			err = mpage_process_page_bufs(mpd, head, bh, lblk);
+> 			if (err > 0)
+> 				err = 0;
+> 			if (!err && mpd->map.m_len && mpd->map.m_lblk > lblk) {
+> 				io_end_vec = ext4_alloc_io_end_vec(io_end);
+> 				if (IS_ERR(io_end_vec)) {
+> 					err = PTR_ERR(io_end_vec);
+> 					goto out;
+> 				}
+>     ...
+> }
+> 
+> After the first unwritten extent in the folio is mapped with
+> EXT4_GET_BLOCKS_CONVERT_PENDING and EXT4_IO_END_UNWRITTEN is set on
+> io_end, mpage_process_folio() clears BH_Delay and BH_Unwritten on those
+> buffers and adds their length to io_end_vec->size before looking for the
+> next extent in the folio.
+> 
+> If ext4_alloc_io_end_vec() fails with -ENOMEM,
+> mpage_map_and_submit_extent() jumps to update_disksize without submitting
+> the folio, and mpage_release_unused_pages(mpd, false) unlocks the folio
+> without starting writeback or clearing the extent status cache.  Similarly,
+> if mapping the second extent in the folio hits a non-retryable error and
+> jumps to invalidate_dirty_pages, the folio is never submitted for I/O while
+> the first extent remains recorded in io_end_vec->size.
+> 
+> When ext4_do_writepages() then drops io_end, EXT4_IO_END_FAILED is not set,
+> so ext4_end_io_end() runs ext4_convert_unwritten_io_end_vec() on the
+> unsubmitted range, exposing stale on-disk data and marking it
+> EXTENT_STATUS_WRITTEN.
+> 
 
-This will be fixed with the patch below:
+I suppose this issue has been covered by Julian's series "ext4: fix
+buffered writeback error handling".
 
-https://lore.kernel.org/linux-security-module/20261029-work-security-namesp=
-ace_free-v2-4-65591dbba7b3@kernel.org/
+https://lore.kernel.org/linux-ext4/20261130073139.4183184-1-sunjunchao@bytedance.com/
 
---=20
-paul-moore.com
+Best Regards
+Yi.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
