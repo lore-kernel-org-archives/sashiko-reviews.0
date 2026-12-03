@@ -1,95 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796337167;
-	b=W/0+d4MWTVgSc37ztZ6XBx4ytzpMqYsBnNxjn8eEaYEp5Ak7ykCm19yuTmzhZ9R8p4B4
-	 VXifBN1YI4XMJFUi2EuC1V3+7hZf1hcRx6ptDwdyjSOgyqZ7kGIxEe0SFvwtRhSyZkoCB
-	 7GY0GCHd+O2LUWger9hLjD/Ug0n3D6hq3NqzkgKBIonDqCChTWkIRhyLTTBt8/CM9OJ6W
-	 m1J20diSiCTEb9BsElPNLB5FFHQ/Dtss1k+GoNg2O6LIjCy9oWI4mMKkO3//ZyzjyDw/e
-	 sqSlS8IAv+awsrF6PqN8k0HtAivJMaxD2vMhhf0TKFkRkk+8VxWj2jhaAeqjw+x8+5g==
+	t=1796338287;
+	b=qfBbgz2fNfoJsPPv7w6IeW3JNttd9RXIilf+taLmvhWziOR5BRhFG7VaTnSUZ6y8sqRC
+	 ov/rquwRTMdvCMg30Z/TB763AT56m3qLoU7+jOLGygPiVyqIpbTyUslSZHq3SgxhjCnWD
+	 B71SuAFwsuDEP+fxTGAZdRyvOhSQCqgnWgd7Ni6zca9sPJFjs5dntp9+64w1uj41Cm7hT
+	 VrEHTk6Zq3t694ZAzyCLR5zaa5Jtw+7EmFmBm0JmZIQDrRp7nvIf9vlSfLHaEgQTHWOBk
+	 fdSVz9u6acm+oApLnJl5KXZIgrrMxE0/jeS9wzBjOHg+2jv1oNXbep8y/moIhWX3Mnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796337167;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=oPEEO2SMmxgc4ejiQS6wgqo/fKd1s5wCsl1sa0A8kio=;
-	b=wP7FlxpZNT+/sYluodCki9CyxNgc5K9cFs4721Fy30Xc8wHX89dX2wWFfBX2OTJSF6W3
-	 5mTgjkSiXxzWBLbOStTG27PGBrH7XGiHMqZ4PNZPRz/QLKLz56zw9S9njiKhTcHre/sFF
-	 6g7JDrH5ymxJQ3/I7O93iduDmbFOnsR3sW0H0PWsSv9X62QdE4QrrxnpgVTVqkpTmHmcy
-	 V7RC5wQJKlwtQy0mQECjT3YKWyf8Nxw9ynm9E3tp54obVe2m3DFEswOdJAYtjdNjtPhlK
-	 4q8g5ahBmcEgOFCeMh1nj/BgcQvCZpKnaJ8krv2F7vv1BIkiyZgkY2UcwtcXvfejxQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338287;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=EMHHjxhnkjCc0c4Zqu6sQMCxHzZoGIMY5rDt4ubTSks=;
+	b=WhBTBkoN20iMLUv0InUDob4ChAb/MTpK/q9wY3g265T0GE1ZKb97IOOgq9shpCkMnsaS
+	 /f9Av9wg5Of2MBWVNvKs/PBFOGYAx7qZJcJ/tiq4i6anhJAybqr1fD2nTXPwF75+74cCT
+	 4j2yQawlDM7kvF52DTaBrqO3ZSj8cRywoz+qiaPD0Ib99NuyBf/MMfITsm4ZABH83d3wO
+	 9kwXpS1DfZd7vAk9xBhjGcjKKcEGLf+5Jpb65y7B31Aa0rXTrsg0A0kz+dvP2pGL5D7Ft
+	 htIKygQJIIVTzj4Ac6IExczk/1+mjGcTP0KhZEh6LExirJalOGle4zPY+uhjJZMCpDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ApDuXruU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEAF5606A322
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 22:32:47 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HqPlfEvp;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA7EE606A32C;
+	Thu,  3 Dec 2026 22:51:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA7EE606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ApDuXruU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8DB01F0092B;
-	Thu,  3 Dec 2026 22:32:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796337167;
-	bh=oPEEO2SMmxgc4ejiQS6wgqo/fKd1s5wCsl1sa0A8kio=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ApDuXruUVkBFaar1yhR/4PRP2r8Ens1cScxWgLZqobDwanrhzH21HgUzwBqrTwPiD
-	 KMnW+zNWVHCdaYFL0P2IxL3aIL1FxCd8/xTr8ZuOextf/CvDgM57O0tkYKhofYS5Wk
-	 6c4hq+z7Es1akfJp5hcocjYEX0g0CR4Cd8HoGh47bUggJD3bqA/fxhsHshkYMks84v
-	 Mqs+4nyd6/mZ9ePEHWWY0+mv6C8xrec+NpTjiF5SKOKc1HreykUam460oF5XZSr2vB
-	 fpuygN6jWBKCPqMFa8xjpbCONiE+iOuCn5QUkYPzrElf1s1SBV711qQkv75wVNwHt9
-	 uK3nDhyLC3FDw==
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfauth.ams.internal (Postfix) with ESMTP id EB36C198003A;
-	Thu,  3 Dec 2026 17:32:38 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 17:32:43 -0500
-X-ME-Sender: <xms:Bu4RayVPn_H3mJj1lrZxOlaORRYjMZUUZlFRkcUEQSZJCQI0TXOCNw>
-    <xme:Bu4Ra9ABfWDzIrsdrmjBu49_uaDJ9_Ud_0nRXbtgiUJwprZJhrJAuXBenLYRbflj9
-    08FfEoNuXUXyNYlCGReApgwTC03id_5VB5S1KmV7dsCsRp1Nnd-nzY3>
-X-ME-Received: <xmr:Bu4Ra9gsB3DqnvjQKlwgAXmn9qWdHfLw1BRsX_h8wDUMo8T53XnLPki3BxQ>
-X-ME-Proxy-Cause: dmFkZTGqLs8mAEv0xxh1mx8rgqxF7XxYxBEDrAei/x5K+DoyDTCXl2LazGw/aE0cZIBDxh
-    igD57H/rcwQ66cRjkrVB9Tq3jOZSjjvYR4TTEDE6BP1v+LWGOL2H8HkIZLZWrhOeFxt2ia
-    mDjO8u6NntnlKGza7Ku5GwCFK5bfm+qoO3ijaCCIE51A4Y6yIofGlkz7nZOVq7Z1wX+YgT
-    Y1ZpfI2fq0IUx/NdIoAcbTaZWeSm2qAzZ0crcsAH+fVhQrbYfNhPWbQ/04rxPcO70S2xLj
-    8Lqt12dg2PxfcCT8A3PKCaAzNzeQSOMbIBVOflMwsrma2kfDTHQVs3ONpbu84degiYhpGC
-    1LTISGxer1z18+j6KYJ0poWJA2NnDw4osTAS1TwBFsYzWz73DGJiO8s8qAgKcr1e6w58do
-    YVvXLTHcA8lYTRKZUMsveCltbWoDKDX43TGszXWJCQLhm59+p+cbSvNi+gZh3CUP6zh9wx
-    mBFG2D7SAmbbMgVRWbEq2rJtgt15to9USHcpx80toGdXFFmtLmw0ABxkFU+ve8tGjSMEBd
-    GZ0j0xzsLSdKzk71d9qWWdCUL69PWev6+AalZ3svycL/y2bwj/05jvQt8bbbZkgzvI7w8F
-    t93QhoOTJJa0cESm5CydllK/zVsZ80wX+cOoVihRY7sa/kpObJN+dpHUKusw
-X-ME-Proxy: <xmx:Bu4Ra87csn5iW-rfefKxnJRj_Tj9wxp_7cFi-LukAmXhByoarv3Fjg>
-    <xmx:Bu4Ra_8zVfh_jnRypbRB1aLyewWc2g25V6icUMDL8w3GGZBW_zbHFA>
-    <xmx:Bu4Ra7_ysySCw31d6MGC2VAUkG4koM4aHKrFB0RdeGd1kjEycBImbw>
-    <xmx:Bu4Ra16o-DCMrKxNNSmb25LWjafvVcubjp_C-qeUUnFhKtrvC4MwMg>
-    <xmx:Bu4Ra_UIOi6lqc3jUKov5_H8DiGF7azP28HXbCB1EJ4tFfrhi5Inl5FD>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 17:32:36 -0500 (EST)
-Date: Thu, 3 Dec 2026 14:32:35 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Harry Yoo <harry@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, 
-	Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Dev Jain <dev.jain@arm.com>, Usama Arif <usama.arif@linux.dev>, linux-mm@kvack.org, 
-	kernel-team@meta.com
-Subject: Re: [PATCH v3 2/3] mm: page_alloc: make the high-order watermark
- check honour ALLOC_NOFRAGMENT
-Message-ID: <axHtJTlj0WDyXYf_@shutemov.name>
-References: <20261116125103.2894162-1-kas@kernel.org>
- <20261116125103.2894162-3-kas@kernel.org>
- <sashiko-outbox-218808@kernel.org>
- <av8GvDahjRIKXUIa@shutemov.name>
- <awh3A3CIwxL5v-1K@thinkstation>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HqPlfEvp
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B27501477;
+	Thu,  3 Dec 2026 14:51:15 -0800 (PST)
+Received: from [10.57.33.131] (unknown [10.57.33.131])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DF7253F7D8;
+	Thu,  3 Dec 2026 14:51:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796338278; bh=EhyAAXq6dB5nS+jseEPtIrjljqqU7/VT2A0QRghZVWQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=HqPlfEvpsdoV3aGMZd2vv9PvIQy83brpS59WQynT8ZRMJSxxq7yvWs/E2FF95NhcR
+	 /8wk+hd5kKClXztm9MqFwSjv/ju/zCuN6Fe0JvYM5UvRUQ7RIhFCpqJ3y7At2SGtRL
+	 27RlHrpQqZjlvNDlh6ptAmP43LVz9c4jaLM37Vp0=
+Message-ID: <b58dd64c-58fa-47e8-b9f5-649b806e890c@arm.com>
+Date: Thu, 3 Dec 2026 22:51:14 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,43 +53,219 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awh3A3CIwxL5v-1K@thinkstation>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
+Content-Language: en-GB
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
+ Marc Zyngier <maz@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Will Deacon <will@kernel.org>, Gavin Shan <gshan@redhat.com>
+References: <20261203190500.429721-1-suzuki.poulose@arm.com>
+ <20261203190500.429721-2-suzuki.poulose@arm.com>
+ <sashiko-outbox-248492@kernel.org>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <sashiko-outbox-248492@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Nov 26, 2026 at 06:39:42PM +0000, Harry Yoo wrote:
-> On Thu, Nov 19, 2026 at 02:25:10PM +0000, Kiryl Shutsemau (Meta) wrote:
-> > On Tue, Nov 17, 2026 at 12:51:34PM +0000, sashiko-bot@kernel.org wrote:
-> > > Thank you for your contribution! Sashiko AI review found 1 potential
-> > > issue to consider:
-> > > - [Medium] mm: page_alloc: should_reclaim_retry() counts unusable
-> > >   migratetype pages
-> > 
-> > Not a regression. should_reclaim_retry() never filtered by migratetype.
-> 
-> ... actually I had the same question as Sashiko. It's not a regression
-> introduced by this patch, but we might still need to fix it?
-> 
-> Looking at the hunk I was going to ask "what guarantees that
-> should_reclaim_retry() doesn't keep returning true when it should not",
-> otherwise seems like a similiar issue fixed by commit 4cd78a2dcfb ("mm:
-> page_alloc: make defrag_mode retries follow the promoted order")?
+On 03/12/2026 19:23, sashiko-bot@kernel.org wrote:
+ > Thank you for your contribution! Sashiko AI review found 4 potential
+ > issues to consider:
+ > - [High] firmware: arm_rmm: rmm_activate() bypasses kexec and kdump RMM
+ >    guard
+ > - [High] firmware: arm_rmm: rmm_activate() races with hibernation and
+ >    /dev/snapshot
+ > - [Medium] firmware: arm_rmm: rmi_init_memory() lacks mem_hotplug_lock
+ >    at runtime
+ > - [Medium] firmware: arm_rmm: rmi_init_metadata() fails on hotplugged
+ >    movable/offline RAM
+ > --
+ >
+ > commit 3e173959956ecb18d9c76645df94a185af047180
+ > Author: Suzuki K Poulose <suzuki.poulose@arm.com>
+ >
+ > firmware: arm_rmm: Delay RMM activation
+ >
+ > This commit delays RMM activation from subsys_initcall(arm64_init_rmi) to
+ > an on-demand rmm_activate() call serialized by rmm_mutex, leaving 
+boot-time
+ > initialization to version negotiation, feature reading, and 
+configuration.
+ >
+ >> diff --git a/drivers/firmware/arm_rmm/rmi.c 
+b/drivers/firmware/arm_rmm/rmi.c
+ >> index 77255a90e0a65..8e53d4ff9ade7 100644
+ >> --- a/drivers/firmware/arm_rmm/rmi.c
+ >> +++ b/drivers/firmware/arm_rmm/rmi.c
+ >
+ > [ ... ]
+ >
+ >> @@ -1081,23 +1084,10 @@ static int rmi_init_memory(void)
+ >>   	return register_memory_notifier(&rmi_memory_nb);
+ >>   }
+ >>
+ >> -static int __init arm64_init_rmi(void)
+ >> +static int rmm_do_activate(void)
+ >>   {
+ >>   	int ret;
+ >>
+ >> -	/* If we can't agree on the RMI ABI version, don't proceed further */
+ >> -	ret = rmi_check_version();
+ >> -	if (ret)
+ >> -		return ret;
+ >> -
+ >> -	ret = rmi_read_features();
+ >> -	if (ret)
+ >> -		return ret;
+ >> -
+ >> -	ret = rmi_configure();
+ >> -	if (ret)
+ >> -		return ret;
+ >> -
+ >>   	/* Activate the RMM */
+ >>   	struct rmi_sro_state *sro __free(kfree) = kmalloc_obj(*sro);
+ >>   	if (!sro)
+ >
+ > [Severity: Medium]
+ > Can rmi_init_memory() race with memory hotplug now that rmm_do_activate()
+ > runs it at runtime?
+ >
+ > On arm64 (CONFIG_ARCH_KEEP_MEMBLOCK=y), __add_memory_resource() updates
+ > memblock.memory under mem_hotplug_lock, while rmi_init_metadata() 
+walks it
+ > with for_each_mem_region() without holding get_online_mems():
+ >
+ > CPU0                                CPU1
+ > rmm_do_activate()
+ >    rmi_init_memory()
+ >      rmi_init_metadata()
+ >        for_each_mem_region(r)
+ >          rmi_prepare_memory(...)
+ >                                      __add_memory_resource()
+ >                                        mem_hotplug_begin()
+ >                                        memblock_add_node(...)
+ >                                          memblock_double_array()
+ >                                            kfree(old_array)
+ >        r++ / dereference r           <-- use-after-free
+ >
+ > Because for_each_mem_region() also re-reads memblock.memory.regions on
+ > each iteration, comparing the old pointer against the new array bounds
+ > results in an out-of-bounds walk.
+ > > Separately, memory hot-added and onlined via online_pages() between
+ > rmi_init_metadata() and register_memory_notifier(&rmi_memory_nb) misses
+ > MEM_GOING_ONLINE and bypasses rmi_prepare_memory().  Holding
+ > get_online_mems() / put_online_mems() across both calls in
+ > rmi_init_memory() would close both races.
+ >
 
-It keeps returning true only while reclaim frees something, as for any
-non-costly request.
+Ack
 
-At order 1-3 that is real progress: reclaim backs off for
-compaction_ready() only above PAGE_ALLOC_COSTLY_ORDER, and that back-off
-is what reported progress with nothing freed before 4cd78a2dcfb. These
-requests are movable, so what reclaim frees is in blocks they can use.
+ > [Severity: Medium]
+ > Does running rmi_init_metadata() at runtime regress systems with memory
+ > hot-added before rmm_activate() is called?
+ >
+ > On arm64, __add_memory_resource() inserts hotplugged and driver-managed
+ > memory (such as CXL or DAX kmem) into memblock.memory even when it stays
+ > offline or is onlined into ZONE_MOVABLE.  Commit 06898e5320b5 ("firmware:
+ > arm_rmm: hotplug: Skip memory added to ZONE_MOVABLE") exempted
+ > ZONE_MOVABLE ranges in rmi_memory_notifier(), but rmi_init_metadata()
+ > only skips memblock_is_nomap(r) and calls rmi_prepare_memory() on every
+ > other memblock.memory region.
+ >
+ > If any pre-activation offline or ZONE_MOVABLE region lacks RMM fine
+ > granule tracking or firmware-managed L1 GPTs, rmi_prepare_memory() fails
+ > and rmm_activate() clears rmm_ready_for_activation, permanently disabling
+ > RMM for the rest of the boot.
+ >
+ >> @@ -1123,6 +1113,54 @@ static int __init arm64_init_rmi(void)
+ >>   	/* Mark the RMM is usable */
+ >>   	WRITE_ONCE(arm64_rmi_is_available, true);
+ >>   	pr_info("RMI configured\n");
+ >> +	return 0;
+ >> +}
+ >> +
+ >> +
+ >> +/*
+ >> + * rmm_activate - Activate the RMM if it is usable.
+ >> + *
+ >> + * Returns 0 on success. i.e., when the RMM has been activated (or 
+is already
+ >> + * ACTIVE).
+ >> + */
+ >> +int rmm_activate(void)
+ >> +{
+ >> +	int ret;
+ >> +
+ >> +	guard(mutex)(&rmm_mutex);
+ >> +
+ >> +	if (!READ_ONCE(rmm_ready_for_activation))
+ >> +		return -ENXIO;
+ >> +	if (READ_ONCE(arm64_rmi_is_available))
+ >> +		return 0;
+ >> +	if (READ_ONCE(arm64_rmm_active))
+ >> +		return -ENXIO;
+ >> +	ret = rmm_do_activate();
+ >> +	if (ret)
+ >> +		rmm_ready_for_activation = false;
+ >> +	return ret;
+ >> +}
+ >> +EXPORT_SYMBOL_GPL(rmm_activate);
+ >
+ > [Severity: High]
+ > Can rmm_activate() bypass the kexec and kdump guard when an image is
+ > preloaded before RMM activation?
 
-What they miss is compaction priority escalation: should_compact_retry()
-is not reached while should_reclaim_retry() says yes. That is the same
-without defrag_mode.
+  We expect the users, KVM to activate at boot. On arm64,
+KVM is always builtin. The PCI TSM IDE driver, not sure if that can
+be built as a module and can be used without KVM. Anyways, I can
+make this safe by using something like a refcount on RMM activation
+"blockers"
 
-Filtering by migratetype there would make them fall back while reclaim
-still makes progress. defrag_mode is meant to run reclaim and compaction
-in full before falling back, and to fall back only to avoid OOM.
 
--- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+Suzuki
+
+
+ >
+ > Commit fe4a24613bc2 ("arm64: Block hibernate and kexec while RMM is
+ > active") only checks is_rmm_active() in machine_kexec_prepare() at image
+ > load time.  With activation delayed past boot, kdump.service (or 
+kexec -l)
+ > can load kexec_crash_image or kexec_image while arm64_rmm_active is still
+ > false.  Because rmm_activate() neither synchronizes with kexec_trylock()
+ > nor checks for loaded images, and kernel_kexec() / __crash_kexec() /
+ > machine_kexec() never re-check is_rmm_active(), entering the preloaded
+ > kernel with active RMM and delegated Realm PAS pages will cause fatal
+ > Granule Protection Faults.
+ >
+ > There is also a concurrent race between unlocked is_rmm_active() in
+ > machine_kexec_prepare() and rmm_do_activate(), which donates granules in
+ > SMC_RMI_RMM_ACTIVATE before setting arm64_rmm_active to true.
+ >
+ > [Severity: High]
+ > Does rmm_activate() race with hibernation and /dev/snapshot now that
+ > arm64_rmm_active can transition to true at runtime?
+ >
+ > arch_hibernation_available() returns !is_rmm_active(), but hibernate()
+ > checks hibernation_available() once before lock_system_sleep(),
+ > pm_sleep_fs_sync(), and freeze_processes(), and never re-checks it before
+ > hibernation_snapshot():
+ >
+ > CPU0                                CPU1
+ > hibernate()
+ >    hibernation_available() -> true
+ >    lock_system_sleep()
+ >    pm_sleep_fs_sync()
+ >                                      rmm_activate()
+ >                                        SMC_RMI_RMM_ACTIVATE
+ >                                        arm64_rmm_active = true
+ >    hibernation_snapshot()            <-- fatal GPF on Realm PAS pages
+ >
+ > Similarly, snapshot_open() checks hibernation_available() only when
+ > /dev/snapshot is opened, so a subsequent SNAPSHOT_CREATE_IMAGE or
+ > SNAPSHOT_ATOMIC_RESTORE ioctl proceeds after rmm_activate() has already
+ > donated or delegated pages.  Synchronizing rmm_activate() with
+ > lock_system_sleep() / hibernation_in_progress() (or a PM notifier for
+ > PM_HIBERNATION_PREPARE and PM_RESTORE_PREPARE) would prevent RMM
+ > activation from overlapping hibernation.
+ >
