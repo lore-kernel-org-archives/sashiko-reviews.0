@@ -1,99 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796282128;
-	b=V6bCBYWN+7gnC6P4rO3vwQ4enG8HSb4XfaDxYauFrcSJJWDyqZjObgdlcudrlO4bMXmD
-	 +XIztHVsbwC3UEw+cz/EmL3LDQiPvtlZmc8P+WxrySX8+wsrGf8e47g3k1Ut/XFDd9xmC
-	 93tYSvweFsnALOFok+lKfEbBGWAjU/5buAm1thjN4kBpNQZL8TjS5huk1/OIlFvpDi0hu
-	 Id0rPgZyBeRoGyF7igH14FQmWHequYc2K5t2VSw9EFHZ4IEgGc9NTZlgP7KmxXOv7qAoe
-	 rSAvwV7Q9qIICdITyNNIDyJIK9UbPivaPrgoQ7wyfAz8Baqh+CP64yGfwhnyTZS+GzA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282128;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=l2whHV41YjJrCI0nLs6ETHFjCMF83O6fMBof9j5PLCI=;
-	b=5Ew45y4pKwGR6tEFei6xpyaaOFn/Am3/vkJo0QKExsJSeHWAoU9FJZiPTpYYwRl+Lfez
-	 7v3ASIEzwhoeUX+/loEo4HDzZcK+DL7MaBQvZdV/s0Zm1SgcjQTAI4hMbKnAddDElLuby
-	 ywpcfOmfNDnE5UvSYU0D1QbxVJEigMWUknK+rS1M5j/Je/BB4HHh5em5na7ChHgi1l2rv
-	 +cBVRR5iHpldbOHl9B9C50VsH7mACdnCXvmizhhXK6Pu85F7zRRA3zhyefU16+bIXOjM/
-	 fouVpT+aic/ZRGz2nNuvEE0aWJlc2uYGB15H7NCYSnj8KT0RTxvqvGA44xafgjDBVkQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iDyeXLQJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796282482;
+	b=1vCwGF/p4UowejLXYJH9MJbxYyfXE3v5dWx8hwuim9qJtmjsqhwEA8g/UhexAv1mY+GQ
+	 xSkz3lnxAGHyEYOTItylysxDg9qYXzNPKPScdS0WWiTHXsy25rd0MttkSBmIzR+JuY6sk
+	 VOww5G/1FGEIOU9M/PHBbLXMlO6oAy2hqlo7zAknoQHxoCKmpeFZYC7StUBMK8QrHm2CS
+	 zIZ07mGGDjHbVtr02v91DJsYqtJtZA7R48q/o0ePiTAMWqz7THaZzncPcvSje71auMQ/z
+	 bVziKKHeb+HRyFl8jJmTVJSoK8UMyu9yNauaFB5fsRYrhMjlc+vvC66afOr8tlXUqJg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796282482;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:Content-Language:To:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=tDfit79IhHXZd/+6/48UQHpzIYHk3qm2qegSKCVq82w=;
+	b=gqoKBwODOnbjPS1c70VJJXpqqT8BbqhC6Fh0oOywao79sIxBOJqedZFeTPqISLgMS589
+	 oBGydPg33EP/eRIYS0CccilXFt9P7BBcTQpYDKWxETUL53S5FvryA1m5/00qWDgLdg/aO
+	 vQkDA3YGEtW96GqrelTrpw/hPLq6WeQCkrKlEVMQ1NFLpfcJJeD66t0E2oTRsZCaxuHge
+	 Hd/G/FDd6yDq+MvX8yxGNaK2Bs9Z1ji1qAgvrTE4GvpUzxhdYHRi8lUJbDJz2cX7eDHv7
+	 rhLQLNmGQZzy0fmt3rXNB3/iCOOv7ZWlm7pIVSA238F2VA9Yzf7daSDFNAOiA1/YVgw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.112
+Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D635606A336
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 07:15:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D635606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iDyeXLQJ
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b439e37813so7669369a91.3
-        for <sashiko-reviews@lists.linux.dev>; Wed, 02 Dec 2026 23:15:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796282127; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DZEzwYHtZoEBTJXqDHce3U+ynedxabuaB0/Tpmq+3jkT+DGcWeWsQA7F4vc4sgB+wn
-         L/vwBHFs5rG3TIK8fGFCFJZFMBigWiHSf2M+iEKjm6oO3YnAxkxe7CtsPxejs2Wuu+Tk
-         woZUZjI0p05uE/Izp0PIi1zMTE1lBm34dtLMGDmmZdxw8TRtp3anxNxkIOjlTp79dNtT
-         uRFGWJsxwC78IIaEg/tsgrjJYZ5/S4xQW+9CmwpKBGeJZx8TF+IISMbXmBuhHDRuYUxp
-         3JCiKkasCLMDs3FxbbVWQ67dApi1P/Y2jx5TFNWc18XbWVZ0M9wiON475jqfvTUaNaM3
-         Z8Bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=l2whHV41YjJrCI0nLs6ETHFjCMF83O6fMBof9j5PLCI=;
-        fh=j7qE0RlvzNR5Qm6xA4ehUDBqPqcz09gsE3Wa6zaxdUU=;
-        b=AfLoh1D83ICCj1hjGOsns26kxgIsmNbDqKbPHo2MfuHFdQBIYfiu/0lQ1j6rfxirCh
-         zlNsn6RMaxTJ43zTONS8ajvpQ9aQkdHQ4rO+Bq3f1YpguCPuW8njJM71CySxXvSpzuL2
-         Jwt6FvSggsDDsNmOpsIEZqKHkf0jLjb8r9HMmL93iSY8JGa9Xl2GzKYwRxxISQaIPIDl
-         zhOXj5TLdWgfogTAcKzoz/pwiPOqwbPGwJFj/leVfkkphmwaMJfirmetyDWbwNUGmk+Y
-         syoMmZJL7MCvkXz4F6OlJPLmjlJXJtLpognimvk07ZU9h67J1TY6hb18+89HxLX7gbou
-         MBfw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796282127; x=1796886927; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=l2whHV41YjJrCI0nLs6ETHFjCMF83O6fMBof9j5PLCI=;
-        b=iDyeXLQJp4gUapP8nkiLd6TbJWwdeXvE/1iH16PpHL8bQwXaXROl3/uHu0WQwlChAI
-         iooc5ZaP2QSFT6aAoyxaAS6TfuO0WptR0dW3A3N+7W1hYzQ3PCBQMoEezVJwDh1ok/Md
-         S2CcrJSkjrczzZ5mJ1mCUpFeKJK63FG3NTmY9xlZNzaYnBzuT5XamP6fmsgMbzvNnXzv
-         en2ozymMAHOODMx1yHZVY2bYjGLBkUF+TwpLKeOh3EXd2dXYZgZSiam8oH8iBFkwXSyf
-         8uKwc7BnMXdVdT2Q594h4zzLjT2u2KTZ+KTfAigDNH+RveNR2/TtoipbziVrxbTi5IGJ
-         kRhg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796282127; x=1796886927;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=l2whHV41YjJrCI0nLs6ETHFjCMF83O6fMBof9j5PLCI=;
-        b=qwFJbBV8Zfp4+El93t4bIka8C3DLhJYPbqrQl6LXRXcjW+668Nlz+XrJQZ4D+/ghUt
-         Lb1WQwBJWsfJZsfOFdCaiLrUSDsJolyDinGj1Kq14tGZmMNDbaxHMIhas0HGwjEYhWwP
-         X6uYqGOVOrj+LeTcMMch8zUMO507LRwVs9lJCoAY5qBrFWn0lJsuKOoM0aDrQCMLLkJl
-         09gVfLTIapZlTLkxB/EK5VMJwLWGc5BGB+2X8/qqpp+Bd2RND+9h8Cl5+I4t9qKXBiE+
-         yjuqkPLAIUJGY5MnYvXF2Q0c1IKtPe2X6Ko9nutufiL+rWZN8/smlA7xrofekNJ6X/T9
-         LxGg==
-X-Gm-Message-State: APuU4Z+dsRXXrifDwE5glropTv4fOBr6MWmEZyYfhcyDwiqAhaD1ofRW
-	RBdCdtUGdGG3x0hoUBfLSyUAlMveFCPPU7jmtkD+EDesgIBVioklfscob/Mq3bL1dlvuCRCHZxF
-	0x8Ic9N0kEQSzuNH+wOVGHlioHIVz92fHLHje
-X-Gm-Gg: AZFdTZeUK95vExAdKH/2gdhs6udo1x3YCZrm07ZYGafb+sHdHRBu0xnCJ4/gUCy3Jr0
-	3OjEHT0yJqIq1SRaZHxO6x1qK5GKFrrsfdbstztUdReSN+gfuSX803VtOa9pCiXBtZfL+XcC1QO
-	LAP8cHC04MP+45+RomXpjjvJRd22yFqcpb3jXXY1gv/OMhGysGsjEHDTkiR6t3EViSpn6pVybHq
-	GhY8vCdH4trXoAJrMDKmxmHK1UIdQCTAfn2MokgdcmZ71gQXi7+GHhZrKTnE7hn4uUmYsaQKvCp
-	98sBa6XR65G0rXxMJQIA9IgxqhTLxTv62k7vkqLpgx33h0dWyoK3qtrMjLZWcW7kbAorarwqY8/
-	X3EHuXJe7wtmKBsxHc5jceFOXE83sFutvN7QN2jZw+ttI22QX8p5A0ttuIGDmyT1cP9sy7hBDaJ
-	Kv+5R2urrymu2xlmnAr9YJ408dlbqjYJQt4a1dxB6DP6Sk5fMJ
-X-Received: by 2002:a17:90b:2792:b0:3ac:4e18:238c with SMTP id
- 98e67ed59e1d1-3b41cb0c476mr38090277a91.49.1796282127111; Wed, 02 Dec 2026
- 23:15:27 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46AB3606A32C
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 07:21:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46AB3606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.177])
+	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jg5dN3sLqz1yJW
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 15:20:56 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id 27E0240590
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 15:21:14 +0800 (CST)
+Received: from [10.67.111.192] (unknown [10.67.111.192])
+	by APP1 (Coremail) with UTF8SMTPA id cCh0CgBnvdJpGBFrDDKqGg--.21490S2;
+	Thu, 03 Dec 2026 15:21:14 +0800 (CST)
+Message-ID: <8f550b03-b8d6-4e0a-b9f4-d8b497373f8c@huaweicloud.com>
+Date: Thu, 3 Dec 2026 15:21:13 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,35 +51,111 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203063435.13517-1-phucduc.bui@gmail.com> <20261203063435.13517-3-phucduc.bui@gmail.com>
- <sashiko-outbox-247250@kernel.org>
-In-Reply-To: <sashiko-outbox-247250@kernel.org>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Thu, 3 Dec 2026 14:15:15 +0700
-X-Gm-Features: Aa3M54pqMI1yb-jBSmnI8aR4yxzpEuDN9b6KARijvKTOj5yBDrivvBoe-wE8fUw
-Message-ID: <CAABR9nGrkggpBGn+3tFbHdQaHv8hMv4JPa-xNJD1t2pR9+4bxQ@mail.gmail.com>
-Subject: Re: [PATCH 2/2] ASoC: bcm2835-i2s: Check clock enable return value
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 2/3] bpf: Change dirty tracking from packs to
+ chunks
+Content-Language: en-US
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <cover.1796223449.git.xukuohai@huawei.com>
+ <f827fa79d579e2eec234a0ae031ba917f8539f69.1796223449.git.xukuohai@huawei.com>
+ <sashiko-outbox-246162@kernel.org>
+From: Xu Kuohai <xukuohai@huaweicloud.com>
+In-Reply-To: <sashiko-outbox-246162@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:cCh0CgBnvdJpGBFrDDKqGg--.21490S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxuryDurW7Cr4DXw1rCw4kWFg_yoW5AFWDpF
+	s0kw4UCa18tasIkrn3W3yUWrWIqws3JF4UuF15Ga40vF1a9ryUKrykKFWFq3Wj9r1ayw4F
+	krWDWr9FvayUGrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUgvb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
+	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_
+	Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1V
+	AY17CE14v26r1Y6r17MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAI
+	cVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
+	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIev
+	Ja73UjIFyTuYvjxUrNtxDUUUU
+X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
 
->
-> [Severity: Low]
-> This fixes a clock-imbalance bug introduced by commit 517e7a1537ae
-> ("ASoC: bcm2835: move to use the clock framework").  Should this
-> include:
->
->   Fixes: 517e7a1537ae ("ASoC: bcm2835: move to use the clock framework")
+On 12/2/2026 11:55 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] bpf: stale dirty_map read when !arch_flush_needed in
+>    bpf_prog_pack_alloc()
+> --
+> 
+> commit 811051fe76077420fa826110b71c4df5c0c494fd
+> Author: Xu Kuohai <xukuohai@huawei.com>
+> 
+> bpf: Change dirty tracking from packs to chunks
+> 
+> This commit switches predictor dirty tracking in the BPF prog pack
+> allocator from per-pack to per-chunk using a dirty_map bitmap on each
+> pack.
+> 
+>> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+>> index 63bc7e7b95409..920c8cdaf2679 100644
+>> --- a/kernel/bpf/core.c
+>> +++ b/kernel/bpf/core.c
+> 
+> [ ... ]
+> 
+>> @@ -1304,16 +1345,23 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
+>>   		if (!static_branch_unlikely(&bpf_pred_flush_enabled))
+>>   			goto found_free_area;
+>>   		/*
+>> -		 * cBPF reuse of a dirty pack triggers a flush, so prefer a
+>> -		 * clean pack for cBPF. eBPF never flushes, so steer it to a
+>> -		 * dirty pack and keep clean packs free for cBPF.
+>> +		 * cBPF reuse of a dirty chunk triggers a flush, so prefer
+>> +		 * clean chunks for cBPF. eBPF never flushes, so steer it to
+>> +		 * dirty chunks and keep clean chunks free for cBPF.
+>>   		 */
+>> -		if (was_classic ^ pack->arch_flush_needed)
+>> +		dirty_pos = find_next_bit(pack->dirty_map, pos + nbits, pos);
+>> +		if (was_classic ^ (dirty_pos < pos + nbits))
+>>   			goto found_free_area;
+>> +
+>>   		if (!fallback_pack) {
+>>   			fallback_pack = pack;
+>>   			fallback_pos = pos;
+>>   		}
+>> +
+>> +		/* Find clean chunks for cBPF or dirty chunks for eBPF */
+>> +		pos = bpf_pack_find_area(pack, dirty_pos, nbits, was_classic);
+>> +		if (pos < BPF_PROG_CHUNK_COUNT)
+>> +			goto found_free_area;
+>>   	}
+> 
+> [Severity: Medium]
+> Does consulting pack->dirty_map here without checking
+> pack->arch_flush_needed misclassify clean packs that still hold stale
+> dirty bits?
+> 
+> When a flush runs, it sets p->arch_flush_needed = false across pack_list
+> without clearing p->dirty_map, deferring bitmap_zero() until the next
+> bpf_prog_pack_free() on each pack.  Until a free happens in that pack,
+> pack->dirty_map retains stale 1 bits (including all bits set to 1 from
+> alloc_new_pack()).
+> 
+> If an earlier pack in pack_list has only dirty free chunks and becomes
+> fallback_pack, while a later pack has arch_flush_needed == false with
+> stale bits in dirty_map, a cBPF allocation treats the clean pack as
+> dirty, skips it, falls back to the dirty fallback_pack, and triggers an
+> unnecessary bpf_arch_pred_flush().  For eBPF, the stale bits make the
+> clean pack look dirty, steering eBPF allocations into clean packs instead
+> of saving them for cBPF.
+
+That is true.
+
+> Checking pack->arch_flush_needed before
+> inspecting pack->dirty_map (treating all chunks in the pack as clean when
+> !pack->arch_flush_needed) would avoid acting on the stale bitmap.
 >
 
-I don't consider this a major issue, so I don't think a Fixes tag is strictly
-necessary. However, since I'm preparing v2 anyway, I'll add it.
+Makes sense. I will add this check in the next version.
 
->
-> Both callers (bcm2835_i2s_hw_params() and bcm2835_i2s_prepare()) already
-> return int, so bcm2835_i2s_clear_fifos() could return int and propagate
-> the error.
->
-
-Good point. I'll change bcm2835_i2s_clear_fifos() to return int and propagate
-the error to its callers.
