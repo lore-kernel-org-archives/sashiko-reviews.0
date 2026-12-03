@@ -1,85 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327429;
-	b=uOsil3VVEaQxnt93HZVBcp52BBDH/lYBiMLJ59KsguE9GYxpckzrRhTaXFAa2plCUwke
-	 HNfxE7h8IWsbVsuJlDYN6K+lNwB7pttS1LfaEx072VqPrtb/oTDcXACC5GqjYXR6X6gF5
-	 3K0QKOtmrjshzMZPHOJHq5c6akWP3HkwYMBpOKaHoh32TdZtzS6cEEeg96EUhfSzgPAu7
-	 +6cN840Py6u9XThwZYa4ij4dNzkEGTHhG7DFNpIdNPP6hDxuSEHer1dLhE2xuAM3wL5F5
-	 Oq82QQH7X9HWrUip21rsogTjhjjH9tN4mBTHVFuI5AKwVmbGE/x+sLJfVQqGvZsMFCQ==
+	t=1796327472;
+	b=k5w2Wqz9oXV8QiNnMxn0+imewEs8uNaq8qe05AnpcqelFgM+fzD+KzY8MSq1lcoXJZrV
+	 2EnRBtA909IXNW4cQkokfEdh1GEJ4rQbKZoeJjvhyox+oNDDTcEzrz2JZL01JO6P9xGeI
+	 fKenTuCL/+gb9Dlg/m1JIOY8tc6wlQTqEOWG7oIzxNdUuIuVAw+Aflb86SK++r0wl81Lv
+	 PS/lVrfn2JKsslCXwb6L9/+x9USNjIdRW990ranblJG5Rkd+te5U01Y+TnF5hxoWgZS37
+	 AXJwljRgGOqJ16R20XeLvdtxf4r1WxqQEG3AkvQUR0TG3chNrRBStymR1EuCdhUGVUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327472;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
 	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pTpQ97e7yEt4CjtOetMYR+RQ333EIVghDrr7lGOpHjo=;
-	b=qb25J2mWNuLEQ5aPJkK0WJV1ikx0BmyCsLeqHIQHe6+R80H+JSsl0gVaJftL0Bz1Lj3I
-	 PqY+w1T/nGA9yk3IDeSTRCty3k6SVjNWfDpsvrwsEeq93w+EGncMrJdo79WLxz83sa36O
-	 Va4X6XkQz6Vkubis7XZZL7BICn0N14rC6ay8abiTtbdSC73NUdFq9+x2dxJN3LaWVjDNX
-	 beKC+vMLCZiAeNlC8yKc2WQqAJbI+JzHbgkORUt8LOjncXSn45IziltL6eq7o+lGxE3U+
-	 osYqnsKyRH6ZqLb1UNzcPB344DN5UtQODk80FceU8jjHHQw45yrVUY59n8nshumW2jA==
+	bh=EMqdzzjL8Bb5KVMTYZzdy2EEL07mDhFV2upb0gW59qM=;
+	b=gLKkRS0oIrznJPQ4IFyn0QszvjiMY9TvP0wB6IgKRUKkVCovJ6F8Q6pIY+jCzlqAoCrH
+	 jpAhiHaKB/Ycrj0ZT3/07hHtjLewYmuogB0SKUxTUfFF7jiBobJQLLJZxCrRtSstKiw9t
+	 HE8R0tr8skjJU6AVYGPCo4CkO2ZNqIdlIIHL21v0PfKNO7EPWTd/HSSZBwXWgoJldZYdy
+	 lqEXLWY89HpS73Pn5dg0e+DCtGkinDW9slGqCtQcwug00GTRVief3VgjATqHkbmKB1aig
+	 VhzpUmPhTA1UuwhVk/nXylAR5rRAK4cxq5ag4qYn+LaR/l9yAZIalrYKspSY75FxNbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=cJqE5xg9;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=MkPMzEKz;
-	arc=none smtp.remote-ip=125.209.209.46
-Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.46])
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="pRm/Xqmj";
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=vp0d4JkX;
+	arc=none smtp.remote-ip=125.209.209.21
+Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08DC4606A330
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 19:50:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08DC4606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6144D606A32F
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 19:51:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6144D606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=cJqE5xg9;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=MkPMzEKz
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=pRm/Xqmj;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=vp0d4JkX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796327427;
-	bh=22AQvFvq8yUb+v19xiWnZen005JzgYUQj7Ub0eVDJGE=;
+	s=s20171120; t=1796327469;
+	bh=0UuAbmt+bUbdojnyJygWeSD2HRjx4XLRkUkA1CiEZwU=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=cJqE5xg9GQQwyBaqGujzlo16mWc3OlPlISsETQikhvekASGf5HKQD4PH0Jjmcdyg3
-	 I1ueBQDJHnmI3te+Zfg+QdB06biberSdtWoapkOIPHXjjgRT6uvOQQnmiZfDrPsW9K
-	 2XOF5J+JQM7cIc8djTA4oIQlSCLjQMbiJR8EqDuM5E3lRplqN/YZpvQy+i2XuxblWj
-	 UpIk8x7eObzLVCzez+A181NW/mU9vfqNtM6yFRS5flTfIQT2CWqqhkU07RoYvW+89N
-	 NkZIVK9LZsneKRT1cmmLx/15ncWjq3DngYyJuNV5PaclhriEVCL9923C0OIWCehZBN
-	 LDzb5/fmIf6Bg==
-Received: from kr1-hmac-real-2 ([10.174.201.129])
-  by cvsmtppost102.wmail.worksmobile.com with ESMTP id U8iAF+S0SD2tm1v8v2Ip+A
+	b=pRm/XqmjhTJvHx09xo40o6ujm4LOBFOcfw3bRwRCd/G65XOFQLiKmMb44f1VsAZ8D
+	 ANCJDuvsCYcli9d36eKGu8NAqw2xlZoZPDtjY7CrpTZvElUO+0PZ08wwPRXW5ftbeO
+	 GH3bYxRx8bDkaqyKSdhRvCsPxOqi0tfsmZPzKsJiCUXx7+vpteiWCAAt5v53vfD2s6
+	 +aGoiB+Fw53lBqva4ocQ8iXNGvgUF7shd3+misju6DCbd/JTrBwJmpEqvCx3alvGjz
+	 LvYp26p556nti4kPmpOLA3KlNnFjkYPfnGDxneBr8DyMsPEYXe9ikzZlh7iZF6S2gD
+	 9QBgXsE2sDdBA==
+Received: from kr1-hmac-real-6 ([10.174.201.129])
+  by cvsmtppost103.wmail.worksmobile.com with ESMTP id 2yLFxfrVSiiPIEI5-nvttw
   for <sashiko-reviews@lists.linux.dev>;
-  Thu, 03 Dec 2026 19:50:27 -0000
+  Thu, 03 Dec 2026 19:51:09 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796327427; bh=22AQvFvq8yUb+v19xiWnZen005JzgYUQj7Ub0eVDJGE=;
+	t=1796327469; bh=0UuAbmt+bUbdojnyJygWeSD2HRjx4XLRkUkA1CiEZwU=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=MkPMzEKzBGFwCBcfwSRCta4RrWWJyhKWtjRcNn6+U8KkLSiGnakK1qn0FNENfx6Za
-	 WOYiq/El1nEglPCKc95wThLWq1LPlJxXk/ubB8f9sogzwahxB4bGuhDr1TlZ0EnlN/
-	 U9AYhu9IpV43bdIHmMx/xhZ0Qgfccez49gJ0ZGJ/hq/DoVHD4ngeX/JJWk5AvP6Eew
-	 ywQNJThP+G0jbYo1wVvPWQLWNDjmQV7e5uBPfKIqE5NtsBNKQYubxhZKdsSnXTiJjT
-	 Y5s68d/fYblXbFkkssRjNo2GfsNYpJIr7VswlE4gaN1eqwFm6Iy9yPapX2UPxClDj3
-	 T1PsPV0WR35pw==
-X-Session-ID: 048kmF3PTcatRietRvzBOg
-X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: VZblKoMlFqJZ+HmrKog9+6E=
+	b=vp0d4JkX8SaCGYTYDfztvWo4NSmNoEipZOg1f5l+DNJzh4ZlgWBg/hc8e5rXeaT+n
+	 uMHURQ/9Dz/WXFHyTytPg882/x7Ntsz+dyOD+q+n5v3oorXIm+/ZjoJo6+CZpZwu7n
+	 KvRfnExuGdNpfTSsqt2yJLs+luLqSxtAq+ZWGLrxmwMe0LE4x/p3PUwK9IrCE5wu+N
+	 xzfrw6fcjHyREhzwoV8d1YpIGa2egXny5X9R5PCWy1jzeSukm9tsgwf8gz0bxwTovC
+	 ky8brlxJ3ktyUM4/xohucU1hAgGm4uxTEq8lfW1vKO38cuB5udmqRRP0ojikRyRDa1
+	 zbFYNoH6tEB0w==
+X-Session-ID: nYsU8sPlTpePsL8Hd9q-hA
+X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: VdKlKoMlFqJZ+HmlFog9+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp104.wmail.worksmobile.com with ESMTP id 048kmF3PTcatRietRvzBOg
+  by cvnsmtp103.wmail.worksmobile.com with ESMTP id nYsU8sPlTpePsL8Hd9q-hA
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 19:50:26 -0000
+  Thu, 03 Dec 2026 19:51:09 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Song Liu <song@kernel.org>
-Cc: Yu Kuai <yukuai@fygo.io>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Xiao Ni <xiao@kernel.org>,
+To: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
 	sashiko-reviews@lists.linux.dev,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] md: validate v1 dev_number while loading superblock
-Date: Fri,  4 Dec 2026 04:50:26 +0900
-Message-ID: <179632352675.3850376.17102584105921885328@skku.edu>
+	selinux@vger.kernel.org
+Subject: [PATCH v2] selinux: validate primary symbol count when loading policy
+Date: Fri,  4 Dec 2026 04:51:09 +0900
+Message-ID: <179632334562.3849443.7476539692307740906@skku.edu>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,49 +89,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-super_1_load() copies the v1 dev_number into rdev->desc_nr without checking
-that the descriptor exists in dev_roles. A sysfs-configured array can reach
-super_1_sync() without super_1_validate() and index beyond the role array.
+policydb_index() sizes multiple arrays from each symbol table primary
+count. A malformed policy can provide a count large enough to trigger an
+allocator warning while containing almost no symbol data.
 
-Reject an out-of-range descriptor before publishing it in the rdev. This
-also avoids treating a normalized negative descriptor as a spare and later
-indexing dev_roles[-1].
+The primary count can legitimately exceed the serialized entry count,
+particularly for type attributes in policy versions before 24. Bound the
+count by the remaining policy image instead of assuming a dense symbol
+table. This rejects the malformed input without excluding valid legacy
+policies.
 
-Fixes: 31b65a0d3894 ("[PATCH] md: set desc_nr correctly for version-1 superblocks")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
 Changes in v2:
-- Reject an invalid dev_number before assigning rdev->desc_nr instead of
-  normalizing it after publication, as suggested by the Sashiko review.
-- Correct the Fixes tag to the commit that moved desc_nr assignment into
-  super_1_load().
+- Bound nprim by the remaining policy image instead of comparing it with
+  nel, as suggested by the Sashiko review.
+- Loaded versions 15, 20, 23, 24, 30, and 35 generated by both checkpolicy
+  and secilc, as requested by Stephen Smalley.
 
-v1: https://lore.kernel.org/all/179621082761.2397410.3913367575512805215@skku.edu/
+v1: https://lore.kernel.org/all/179621430413.2669974.16944159499886043558@skku.edu/
 
 The issue was found by an LLM-guided test generator that we are
 developing as a research prototype.
 
 A reproducer is available on request.
 
- drivers/md/md.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ security/selinux/ss/policydb.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index c71c3b043496..fe97ae811bc8 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -1902,8 +1902,10 @@ static int super_1_load(struct md_rdev *rdev, struct md_rdev *refdev, int minor_
- 	    && rdev->new_data_offset < sb_start + (rdev->sb_size/512))
- 		return -EINVAL;
+diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
+index fe0c0792583f..9e96d8e69474 100644
+--- a/security/selinux/ss/policydb.c
++++ b/security/selinux/ss/policydb.c
+@@ -3015,6 +3015,12 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
+ 			goto bad;
+ 		nprim = le32_to_cpu(buf[0]);
+ 		nel = le32_to_cpu(buf[1]);
++		rc = size_check(sizeof(u32), nprim, fp);
++		if (rc) {
++			pr_err("SELinux:  symbol table %u has an invalid primary symbol count %u\n",
++			       i, nprim);
++			goto bad;
++		}
  
--	rdev->desc_nr = le32_to_cpu(sb->dev_number);
-+	if (le32_to_cpu(sb->dev_number) >= le32_to_cpu(sb->max_dev))
-+		return -EINVAL;
- 
-+	rdev->desc_nr = le32_to_cpu(sb->dev_number);
- 	if (!rdev->bb_page) {
- 		rdev->bb_page = alloc_page(GFP_KERNEL);
- 		if (!rdev->bb_page)
+ 		/* every read_f() implementation reads at least 128 bytes
+ 		 * for any valid entry
 -- 
 2.43.0
 
