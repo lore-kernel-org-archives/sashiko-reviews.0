@@ -1,99 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796326627;
-	b=QicP6J72XPTWWt+6DuQhsIDDNMKCkclit3GTdzC5SXfIHxAvWmCvlgToedbClsJiOI/H
-	 us1jj2yiUvnxrrOYSPxhyFuT15XP1PitRs/HKgJwGxqFo6kM405wOpIX1/KQqtaF/eL18
-	 vvt0Vnd22HkIoteSge9FhICezNQ8rF0Ffy3o4FObxLzY3Lzq1CBq/grOoQFjeO5BMlddZ
-	 8L0GI6Gl6ze9lJNdDAvCUZyHzJDOZ6AN0/O6Hhb4TS5lWxYi7zrQXzCPsvxTp2OgstRps
-	 Q9TFFsDJMEqxEBL98yXLGZIRZbvAhetMR9AnvXC55WSq8SNXa0S7DpsgvoveoVRxsaw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326627;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TQRXLUQQ7EDo1aaQxHOsWlUZXfqQ3okUceMpccUTbiQ=;
-	b=PbOwERPHA/rLZkhFWLaxv2n4BY6shteahwPuG5OEmLap0c0fDPzibgaHoWB0RD9NuaYA
-	 SPPV+aPBwJ/rbAsoHiJ153tutrVhqYGAavoNrbsZt3puzVZbI8v4TN8Q4Z5hoEz8inbc5
-	 N+RJCmthCabgsdkMNdBMKsWZc5oayxonRYEVlvFkaikxvTVp8j8nqfqU4HP6w+3BdWnsd
-	 lvDUchp7qNBK0lrSPyLIV2IvZz+LMi7IFMVKBNKoASmVHjpRCj+Tf4uX3Ud3WQG/HreNI
-	 Emyba4PlIXon+Cf/GjL/zIMFWlK9a6mYUB/i6VoUlX5j3wX88doycCRgEyVJpOD9Nhw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zDhhzpcV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796326722;
+	b=leSatweqyq5yBTQ2mYEQG9JyN4541EsJhoxdcuwxHADLvt1cJ9k64BwaLde/89/orQAK
+	 b6DkIZAyw4kCV2ufphfXCnnHqvnZCNIwYgkzbebwxN2GMctNly/uPlyxnxtqh+2UBvVMH
+	 102jVBgj6nIyHv4SSCS3kidktmL9ZSsnze64DBBQdasqz4GMq5ifjSsGM7IOSbDfVvkiK
+	 kmveiCLMwmFDqwBevpnxwc1IcpGt+6rDDX2G+Kbnq1mVOhNXE6iR2MIzInoxXhlgraLf1
+	 my92tw6v3BBZdOGH02PDTS4dp7cJ2m+p9rxm9diJEsyeTpGyuSz/+emezSnNjp3/rXA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326722;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zv257IPbkYR1npbl2Me+/aomY/ltM+uewjNlpTgscQI=;
+	b=yJm/5mCip5lCBV/WjHSNQvH/tluoi5zxW1HXZ2phwmjdrzNZQg2f4MwFfeQBQw6lDtuD
+	 QNpq+1nP6NF91B2DjheDLiG7v9ey/4Ru93+V8GVwQyL7ng8G97X+BZAiIs8uUH+yHMrMu
+	 IPHOxFxk/Nv4acRNx6+Im0uUe96UeFR5gOrN1QATxTgmInYL3450cfBpA4A+PSs4TThsb
+	 eRTbrQu7DqXUBUGH3WchKVuX1ME1bwv0h9rQ0QTb5CGcpa42AJRopOtFcfTSDQjOl+ddl
+	 vFgTgfHk0b/NQcxoR6hdG3HAOELE9EMsphVgTFLhYTjB5AeaYwXL4/Nozid2qYFbyNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Be0CX6t1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6139760A3804
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 19:37:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6139760A3804
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B4EF60A3808;
+	Thu,  3 Dec 2026 19:38:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zDhhzpcV
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67db35e7953so187109d50.0
-        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 11:37:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796326626; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kg4uU0VykyQmjXwmI1kOXNatiKuXKLIMLi/ZCXFDSE1OyzPDc8TA0lXuJoL3ttBpCW
-         5HqsxFC41tzx0NemkvcbPHUoi3Cc1KOg1QI0A2aZ/9vqIWKffF/GhwOh7MVoORPZgppc
-         Xs1vlq3zlKOtoDvE92RAUHyVIW++WwbqkWnMpPX/AVNRwtoVB17ne3hnvXLQhvia7M3+
-         qXGGsU/VZPlJ9U9dxMPyAdqSBHKGY1SYKN+/QAWDgTd5bY4Q+S0pEGrHk/ObCeP/vD32
-         +sNSLUk2O+ydgqr0bprdo+npPRWIMWdSe2WTr6C8Rkqo1jTwwrMHqxuzseixus4CEIpv
-         +0Ow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=TQRXLUQQ7EDo1aaQxHOsWlUZXfqQ3okUceMpccUTbiQ=;
-        fh=DoXbYTWaOqjaldetiwQACbPe/Go2qgC92kfbDpVbJHc=;
-        b=ZBcqR6lQYzXEBOKJHeZ3UuMFEILyUinkgnk1DkNoayLwCayBoSKoA2f7MT00HRmG1L
-         ysxypaonv1c72h/lc4+4FHyhfNsKZNMbp2xp5fjPtEbSHbikJGYdHrIzUwumXEOW2bJG
-         n2jqw9aBkwu2pPkCc3M9CXvZMpQOclF8sf49YbCFolb8VFBoNG/nhjg43JWMeCDco3A8
-         GgZ+g4jy/ZoRhFZogs+EvYToL+WQwoDsmfMOIVLkFEEGLWKSxBCATzbEKa0kFd0x9l59
-         q6StLaugWhzFcCgnXAuKfrE3wufunhKK8bPuyAu6ZGSlHpUaTYtt0txyI6uRKefFD7GB
-         Ooqw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796326626; x=1796931426; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TQRXLUQQ7EDo1aaQxHOsWlUZXfqQ3okUceMpccUTbiQ=;
-        b=zDhhzpcVDni+MY2480RvLIs5FLclV3YGfvoP6pcpl0k+QpTUkKdFYO5CMnlK9/Sg0r
-         /PvwOgH1G46/ljsjM3Yo0l34BsHjje0gdN89dEnazenfmXH7q0ysZ5HARFM1X7WlPV/1
-         /AEvl61tCLJqpSZu5+FPJvRG1n+XPkfYCniq847IlNW2aE4uS4AoVLKO06oo55AhsJ8Z
-         xbuepzjMYqEefLCEnIbv21/dpDSZUdOZqx8WIT7QOk4bnWN6YlTBCLIIGB5pbNEgWrr9
-         so75IRaqM3d4MkqYzrpkHswnIa6du383nfOwrgQkGgpv7RbuzkPF/FTtZThadyoJqhWl
-         2iWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796326626; x=1796931426;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TQRXLUQQ7EDo1aaQxHOsWlUZXfqQ3okUceMpccUTbiQ=;
-        b=PIcpCRl8FB1a7J5Z7qpBLk74uxr2Iqf+JslhECrVvFGGb4r2gMUe+RMPfvReoGzJtR
-         cMi6fkZmWvbDrEFvBEvkbI6ot0vAefghamE4tsH5DCdLcKnp2+PpB1XHWcOspOx0W3cx
-         8VuE7u5HxZ8eZu8mPhkvZPk8z/HNzJLEhpWEyM4z7oOwHoTLff31UVXB3OpRezz3MbC8
-         PKvOMKO/AaQ2jNinZhPU2EuJGvof2wYnEp3KjWNBbhDg2DcCf8uBBCxfzB1fhPU28dZ5
-         0NjMfk7Q9tC7gPnpPM3pbAX+VXYkdOeU2lZ3OaC1Mo97IeoAkcRpTdWWHzOP4uo41v4z
-         asXg==
-X-Gm-Message-State: APuU4Z/S+9TAbieoVZHAXE0i5ZNJMsTJYqT2jsu/U4YYtm6mtXYVaSwA
-	qPYq5KvckXPzZlkKUVD0cLg2PXvoJzYpxuR5fGxuyT405qfaWhVZHj0pNNcLAxx0HHqJBVv4RCc
-	HiDnYnA9lPVTQeeBLGhfmwdxrvnrB9CZ3o6EFiWs=
-X-Gm-Gg: AZFdTZc6cnlBNe1CMDgJE+4AeFwSHizVI409ptqD0pcjDlRk8w/Jvxwbk8nXHDypKUl
-	SSCBZ6eVFwDowLP+P5Mh7ZWyGy5YsYB9NZkSYfVDZErWv9TQ/iUSOloVzIQ8ZE+uQhNkQqw0Uue
-	o+bpDo4r95QLu7b40UBgqI72nU9if/WtvvHhjBbfzJFGxKmedS8l52tO/Yfd9c8vj2eyDx3yHmV
-	zW3Xl6cEluPyp56BkevlVZ5CpuBdhGxmqPIfxBmNS0N00uxnrl8gWjMjQf9Ce5/OtGen7nRVVTw
-	8bbf2gDxQy5ZtUwjGtcVZU5pNmIb+GyAQbLzb/+Lu66etbDlt6SyV/wVreYUY1H0EyrQ/IsNlsC
-	kG7AKIQf5NztFJaskoZo5G7pD1DZhwnm/kkeXnUPHSPq3TuCBArb5tpEZF3iWi1FcnVOo
-X-Received: by 2002:a05:690e:1905:b0:67b:e67a:da38 with SMTP id
- 956f58d0204a3-67df4423620mr19431198d50.21.1796326626475; Thu, 03 Dec 2026
- 11:37:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Be0CX6t1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C87F41F000C2;
+	Thu,  3 Dec 2026 19:38:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796326721;
+	bh=zv257IPbkYR1npbl2Me+/aomY/ltM+uewjNlpTgscQI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Be0CX6t1cLn6GcNXp1M/EmnBuRWDY1c6PnRnf5sx4zXb//r4ZEcHrrdWV5XqGF796
+	 5XWIk6exxNth+Njy8gnirzgdrlKfg6n2LmNIksgtwRFQbpellQpHS4CnoMmGlBm0Se
+	 3GGUsnzvaA8yPsPYGzqmnMYkkSRlX3PlAM6cbc/5RDMAA6iVwQ5g3iScYWLW9G0BhA
+	 f6YjL5yTpQoWDkTR/f3Yhc/q1ZQ4kC5/2u7VpsAMPDJmkIMNuEdxYgA2PNFLD6E8GS
+	 RhngwKQvUpStdgjpw1nhRDDWuqd8UWVFOGgKUHbi+bmNA/y61Elv2jCY8GL21LYvLS
+	 q3o+RaLeatjYg==
+Date: Thu, 3 Dec 2026 11:38:40 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
+Subject: Re: [PATCH v13 1/5] riscv_cbqri: Add capacity controller core
+Message-ID: <axHFQP0br3RLk8-2@thelio>
+References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
+ <20261203-dfustini-atl-sc-cbqri-dt-v13-1-eaa688b1624c@kernel.org>
+ <sashiko-outbox-247531@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,33 +57,113 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202-max17135-v1-0-beae6b70d575@gmail.com>
- <20261202-max17135-v1-2-beae6b70d575@gmail.com> <sashiko-outbox-246267@kernel.org>
-In-Reply-To: <sashiko-outbox-246267@kernel.org>
-From: Michiel van Beers <michielvanbeers@gmail.com>
-Date: Thu, 3 Dec 2026 20:36:55 +0100
-X-Gm-Features: Aa3M54r-Y7QzU7faXA2Vt6gLfdoKfBNtyLjIQd_bJS5YKnTjHEd6dm5TkrnVfaw
-Message-ID: <CALcvxfELVjWeUDeCL0mWQCAwb652nYf5GAwSQtsGZCXnubC_=Q@mail.gmail.com>
-Subject: Re: [PATCH 2/3] regulator: Add Maxim MAX17135 driver
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, robh@kernel.org, 
-	conor+dt@kernel.org, Mark Brown <broonie@kernel.org>, 
-	Liam Girdwood <lgirdwood@gmail.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-247531@kernel.org>
 
-On Wed, Dec 2, 2026 at 5:54=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
-> Can constraint clamping during devm_regulator_register() prematurely mark
-> ddata->vcom_programmed true when the device tree defines a voltage range
-> (min < max)?
+On Thu, Dec 03, 2026 at 10:14:14AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] riscv_cbqri: incomplete AT-mirror verification in
+>   cbqri_apply_cache_config()
+> --
+> 
+> commit a00d96c0d30cb11391c930e3a47a96f149912607
+> Author: Drew Fustini <fustini@kernel.org>
+> 
+> riscv_cbqri: Add capacity controller core
+> 
+> This commit adds the core driver for RISC-V CBQRI capacity controllers,
+> including capability probing and MMIO operations to program and read back
+> per-RCID capacity block masks.
+> 
+> > diff --git a/drivers/resctrl/cbqri_devices.c b/drivers/resctrl/cbqri_devices.c
+> > new file mode 100644
+> > index 0000000000000..d6c2e08a5546d
+> > --- /dev/null
+> > +++ b/drivers/resctrl/cbqri_devices.c
+> 
+> [ ... ]
+> 
+> > +int cbqri_apply_cache_config(struct cbqri_controller *ctrl, u32 closid,
+> > +			     const struct cbqri_cc_config *cfg)
+> > +{
+> 
+> [ ... ]
+> 
+> > +	/* Capacity config limit operation for the AT half implied by cfg->at */
+> > +	err = cbqri_cc_alloc_op(ctrl, CBQRI_CC_ALLOC_CTL_OP_CONFIG_LIMIT,
+> > +				closid, cfg->at, cfg->cbm);
+> > +	if (err < 0)
+> > +		return err;
+> > +
+> > +	/*
+> > +	 * CDP-off mirror: on AT-capable controllers, also program the
+> > +	 * other AT half with the same mask so the two halves stay in sync.
+> > +	 */
+> > +	if (need_at_mirror) {
+> > +		u32 other = (cfg->at == CBQRI_CONTROL_REGISTERS_AT_CODE) ?
+> > +			    CBQRI_CONTROL_REGISTERS_AT_DATA :
+> > +			    CBQRI_CONTROL_REGISTERS_AT_CODE;
+> > +
+> > +		err = cbqri_cc_alloc_op(ctrl,
+> > +					CBQRI_CC_ALLOC_CTL_OP_CONFIG_LIMIT,
+> > +					closid, other, cfg->cbm);
+> > +		if (err < 0) {
+> > +			int rerr;
+> > +
+> > +			/*
+> > +			 * Best-effort revert of the cfg->at half so the two
+> > +			 * halves stay in sync. A schemata read sees only one
+> > +			 * half, so silent divergence would otherwise report
+> > +			 * the new value as if the write had succeeded.
+> > +			 */
+> > +			rerr = cbqri_cc_alloc_op(ctrl,
+> > +						 CBQRI_CC_ALLOC_CTL_OP_CONFIG_LIMIT,
+> > +						 closid, cfg->at, saved_cbm);
+> > +			if (rerr < 0)
+> > +				pr_err_ratelimited("AT-mirror revert failed (err=%d), AT halves diverged\n",
+> > +						   rerr);
+> > +			return err;
+> > +		}
+> > +	}
+> > +
+> > +	/* Read the limit back to verify the block mask landed */
+> > +	err = cbqri_cc_alloc_op(ctrl, CBQRI_CC_ALLOC_CTL_OP_READ_LIMIT,
+> > +				closid, cfg->at, 0);
+> > +	if (err < 0)
+> > +		return err;
+> > +
+> > +	/*
+> > +	 * Read the capacity block mask and narrow to u32 to match resctrl's CBM
+> > +	 * width. cbqri_probe_cc() rejects ncblks > 32 so the upper bits are
+> > +	 * reserved zero.
+> > +	 */
+> > +	reg = cbqri_readq(ctrl->base + CBQRI_CC_BLOCK_MASK_OFF);
+> > +	if (lower_32_bits(reg) != cfg->cbm) {
+> > +		pr_err_ratelimited("CBM verify mismatch (reg=%llx != cbm=%llx)\n",
+> > +				   reg, cfg->cbm);
+> > +		err = -EIO;
+> > +	}
+> 
+> [Severity: Low]
+> Can the two AT halves still diverge when need_at_mirror is true?
+> 
+> The post-write CBQRI_CC_ALLOC_CTL_OP_READ_LIMIT check only reads back
+> cfg->at, so a silent failure to apply cfg->cbm on the mirrored other
+> half goes undetected and cbqri_apply_cache_config() returns 0.
+> 
+> In addition, because cfg->at is verified after other has already been
+> written, a readback error or mismatch on cfg->at returns -EIO without
+> reverting other to saved_cbm.
+> 
+> Verifying cfg->at before programming other, and then verifying other
+> while reverting cfg->at to saved_cbm on either error or mismatch, would
+> keep both halves checked and consistent.
 
-I have a fix ready for this and will include it in v2, together with any
-other feedback. The driver then reads DVR once in probe, before the VCOM
-regulator is registered, and remembers whether the chip is calibrated. A
-voltage that the core applies during registration no longer sets
-vcom_programmed, so an uncalibrated chip keeps VCOM off until a consumer
-sets a voltage.
+This is not a problem. Both CONFIG_LIMIT operations check the status
+that the controller reports, and a failed mirror write already puts the
+first half back. The read back only catches a controller that reports
+success without applying the mask.
 
-Warm regards,
-
-Michiel
+Drew
