@@ -1,107 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316363;
-	b=lnoDSgbHut/uRZTWVpIoriVtPUdkjXazPltLmI3sv09oZ6jt/Vh9PbVsqcMLQeBcCRca
-	 KwE5S5qgZB/6Ti/aNmWYLzWygcHx9IYCPTsuCusz2HvGkWgZBh4OXN1FI7vBhrNLpAeef
-	 oEoUJxl01Tvg90grYHYw4gvV6pvXKkDBqsZCwdA8cdReD2vbgV4VaTw5YuSCqkgZDCL6H
-	 kFYQg9Ly1hE9MuZAnUNTwlrvvINqTltjIJmQel9Y2rgZR6uOyB0QtHHjxdUSPmpyGRgjd
-	 W2mRLT19uL9PDYXfYkFQdbcGiWRy7OVSMWM/wvR34A3tyPmvHV4wNSUSMJ6gp/Kvv2w==
+	t=1796317024;
+	b=N1emwYJ/hEDqzoWFtSiioxIJw/vDfWYVdH3EQAHzBkGa5g1nHIy5Er8KkGotgNwSkfqk
+	 qcssxUQ58OCd7sc3DTGMM5/SMizce8Yd96DTh35H72Qn5+Ixa5Jq696JW6Yl3Y8oPe837
+	 YqQoTXp1chQZKV2f1+ZnD2pVRVstTxMBSLs7YBAVxlhzfiWtSTLewRLDsCdVwo3n+oWYW
+	 ca+rz/eb6galm0y6lgqWAaFDz1YOJCLFEuLEOOah2UH5/gK5uZ1ldXGlKh7/0tg7Q721B
+	 N2/Mtv5GyztY8v3YVNjhoFW2eRfLl0YTGVm1/shDqfizIwaGK7lsFTUN44U6n4DvJtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316363;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=1Ac20fTX4mWkOt1NNWv8LInYaGWqqirFSOIzCl+B9mE=;
-	b=csJBBU0/ItcTAUImqSz36qQMa2eYWh1ooQf5ThAfxDkHrfdrTQDjw4YpmG3OXrvhh4Op
-	 YsoVY/CZvgmOlJkA3xm7IGG5tv5mzLmLz3QUHDMXGIw5XT1/nZLRi8vWxu2EKlZ5vFy5U
-	 4ytE+1xjRpxi7UH5Ir3EsEQ89MTxAyc3bVAHOzkGU8wMIYjX7i868Dw77vt6564Y2NW/7
-	 pycJKME7oKiqPcBHNYY/hRTJxWD6XI+4J9x952BEVCaLgNHHQNAnYyV4FMxRo10oGAw7H
-	 cdaJL+rWm0361sn0qAN1ndAOQuI/QtWcP/bFYG7TtrZpdF2u/bFh5VBxSuvVSLufy6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317024;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/jZWmag5CMNXfBDNdT02d4wZXqdvSUFQlx/sy3S/VEA=;
+	b=l6Q8JbXPxkQM25UKU7qo8NzE9sdS0eg8XaODpIhQpm1RY6ldS7/DhHTQM0v3R2dfPDaa
+	 KEWhmZNZs9+twmPs9SsrJVQnjvaBvZkss10AgX6mUtjmR4LETsd0APk5v8AO0Qkz0ftle
+	 W+UFwr/ff5/ZhGpbb4kxpgzLK3MFPtqR5XMn/bzybfWcwTXhIYnU4KibUTshEYBXlB5GT
+	 Oy/x7JMc8paLrxYITsu8wU7SOFG3405yVQavuNI4S7Ci83ZW52A37idPRr/JgRlk5Y6Bw
+	 /RlRw8ZMWtksRHEc+QhCDM1h68C9LUgjYLuaK1i3m64juhjjBZYtEtBd7ujGzo1Erzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sigma-star.at;
-	spf=pass smtp.mailfrom=sigma-star.at;
-	dkim=pass header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=vtBbXHBp;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VZIwVsLc;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F1D7606A322
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 16:46:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F1D7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sigma-star.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sigma-star.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A17606A69D
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 16:57:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28A17606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=vtBbXHBp
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso83660f8f.0
-        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 08:46:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VZIwVsLc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sigma-star.at; s=google; t=1796316360; x=1796921160; darn=lists.linux.dev;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1Ac20fTX4mWkOt1NNWv8LInYaGWqqirFSOIzCl+B9mE=;
-        b=vtBbXHBpY4oNtXPWQVMxrVuMcCAH3anLMox/e1ZAJpDXMaM6JUwywCOJIxRm1J3M90
-         1aFCCKCw1o/3PqiSDo2AycZKIQ3HdEZS6KElCJa0pFGpDSLK2WLK4ICuYCNnPyh2UkN2
-         imm72LXth4y+HopW6ggWURxFiBXrDSvClwvC46xDBswBeuEvq+qDdudTFuK3La4FUkn8
-         hq0Z1OEdRox6GZ1Qud+U0Dkbntmo1IoNcsMQQPmDRMrIbUnUaxJaLVkuFwP3+owtzBMU
-         IG5e/176L+YneiF7J5sTOJP9Ki052lZAFbSlpafQ83v7A7nQSLQdIK+KU/Su4MunYEtF
-         mPmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796316360; x=1796921160;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1Ac20fTX4mWkOt1NNWv8LInYaGWqqirFSOIzCl+B9mE=;
-        b=Uwh3l+BLtBX+jGkTRLZPZrfVAmjjg7+pZNOM/5ZrC3wqKp15fTzqR06Y/qie06B1V/
-         OJaUuCjRcAukIrtJmkbyY4+PvfkDgTDimmdcOEKDz12I3A6XdI76kP4ZXyYAIK8/5L4W
-         xWm37eV1O7hTrs8o/NODp8yUQXhGn531fgNfzig6URB7v65Md+txDU/Pe1iGCUcZgZ3K
-         lWo7VaNm70ak1VEcs1Fbdxht9h+sGdrUDvHlZPBPvwY7HKAfMthlJPSe5Wt28rgVDtc/
-         4O+FDFreJcLf2MIC71og6L1BsRxl2KF1n/HRGJc2XBInmLd/NUb5+xhi/F2CkKcgD0iZ
-         sh0Q==
-X-Forwarded-Encrypted: i=1; AL+hErGT1F5HrGtiiSqakCebqrGB8t3hHcR0AXtYT0xBN62NL0ejKzD+sDZ3O9yvGwgSMCfn8t9R+ReTVikSbSy6o94=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9zBYWwjppnI9tTbIluMmEc4gnVndwQxGI0sNdGSv0yR/CtONnL
-	G477mo19cYike9f8pv9mwKQpaeodZqrFKv6wCIMhW0BPcHBxNTbwTI3jd6jv8McP7EY=
-X-Gm-Gg: AZFdTZd9B6rKvniyicJ0MFiekLh1pVv1XoCi22v7D7y9jOg0/ENDhhNNdba6Cwx73YK
-	/0ukCEvMau9dAd/1rS0Tt1bvNEVTHlZ/g4Tw8c8xHDYcw+hDjFj9/8MLIpiU7iXtqSORXn94Xc1
-	7C4YwkQYH30tlTvmwblBwQ6LnZbyKPEB55Ll7YzfytuUwLDg79i+YCGacJHjLXZYir1KETAu/i/
-	iA09AOKC+9NlPisDoc98SfqixyXX/HaZW8aSfHpDe53h4PbgY0do+qmtQwsXudYmNIhziXR7gUS
-	lgHJrgNjFbFIAr16spxG2QMKMzyM8Ga4NAa9gg+sJqNfj005Oy6DENkdzNILbW9PyRBY8d2Tzuz
-	cBaIBqhdcsFzfjXLYYJmV+j36cMoSng5mu9Tld8l5xr3h9Ai4t0xHUtnBp9BbF4qthH3ayw/gMI
-	b1EUa/coFhx443UjldGut4H6M4ZwJWGGituydQgw9gMI3vEs9+GWmG42fsHuD+Gp6MSnM0kW2qj
-	G/Vk7edOjmvZa8pUEJrj8RRwOrYPyeeqGfQHMk6YOq7lNn7TJwjzopfhSDQMlAqLOaIcXXI8SeL
-	ky6wmvyceDnoHvv3qMehvT+JniGt7IHnd86g5Q==
-X-Received: by 2002:a05:6000:18a6:b0:48d:fd4d:7fbf with SMTP id ffacd0b85a97d-4abab5ea3a8mr90298117f8f.4.1796316359921;
-        Thu, 03 Dec 2026 08:45:59 -0800 (PST)
-Received: from somecomputer ([2001:4bb8:12c:218f:664f:ae72:378a:3e49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad349sm166154f8f.16.2026.12.03.08.45.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 08:45:59 -0800 (PST)
-From: Richard Weinberger <richard@sigma-star.at>
-To: "Usyskin, Alexander" <alexander.usyskin@intel.com>,
- Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>,
- "linux-mtd@lists.infradead.org" <linux-mtd@lists.infradead.org>,
- "NG, TZE YEE (Altera Corp)" <tze.yee.ng@altera.com>,
- "horms@kernel.org" <horms@kernel.org>,
- "pabeni@redhat.com" <pabeni@redhat.com>, "kuba@kernel.org" <kuba@kernel.org>,
- "edumazet@google.com" <edumazet@google.com>,
- "davem@davemloft.net" <davem@davemloft.net>,
- "miklos@szeredi.hu" <miklos@szeredi.hu>, "vigneshr@ti.com" <vigneshr@ti.com>,
- "david.oberhollenzer@sigma-star.at" <david.oberhollenzer@sigma-star.at>,
- "upstream+linux@sigma-star.at" <upstream+linux@sigma-star.at>,
- Richard Weinberger <richard@nod.at>,
- "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
-Subject: Re: [PATCH 09/10] mtd: Implement MUSE - MTD in userspace
-Date: Thu, 03 Dec 2026 17:45:52 +0100
-Message-ID: <KNRUN1wmQ06DjuLs7C7D3w@sigma-star.at>
-In-Reply-To: <87wlpqiqh2.fsf@bootlin.com>
-References:
- <20261130082634.2750846-1-rw@kernel.org>
- <DM3PPF2B3CC4BE4E890F30D7A4FFF26467FED4B2@DM3PPF2B3CC4BE4.namprd11.prod.outlook.com>
- <87wlpqiqh2.fsf@bootlin.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796317024; x=1827853024;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=/jZWmag5CMNXfBDNdT02d4wZXqdvSUFQlx/sy3S/VEA=;
+  b=VZIwVsLcltFkPTfY5JTSfo/9IvInnpSytU9KKbaKypWBUVkRn4bWsywI
+   833wLrL0wsnW2AlbalfwIzJ/bqvS3xuGregKYRsr8Tpo2u+SxjccYUg3Y
+   pM+08qIIqOaWTi4dkiTINJ+mM+5aofPxKJGMF9ejOdu1KGcClNe2Hql0j
+   1EUF7Q+MImryu5StzJQ0D0jbVpbbnCUf853CD8mqzcTX+4QfMeiPrCEa2
+   nYVTHSMfPEh2rYEXAQU9oDKVrL2iN2n1PzKnaxoDERLU2zmt9K5JHWT8i
+   tvlBY9OyRI3SakAnrnNgem9FRnQr4gPwusgWqJDTIx1NKZaFs1c+fy4BL
+   Q==;
+X-CSE-ConnectionGUID: qzLOo2cVQ2OxlA2nkWzKzQ==
+X-CSE-MsgGUID: Qo1DcPzjT2mJMg4jrWj1XA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5140685"
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="5140685"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:57:03 -0800
+X-CSE-ConnectionGUID: CFp2JZ+fR9SrO+yS/dIZLQ==
+X-CSE-MsgGUID: L4Mzf4WpS5CwMrnIUwxVEw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
+   d="scan'208";a="15817991"
+Received: from iherna2-mobl4.amr.corp.intel.com (HELO [10.125.108.39]) ([10.125.108.39])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:57:01 -0800
+Message-ID: <97de3320-c9ef-4658-a358-d330ee6909d7@intel.com>
+Date: Thu, 3 Dec 2026 08:56:59 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -111,44 +73,117 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 12/20] x86/mm: Introduce helper for checking direct map
+ 1G page support
+To: Yeoreum Yun <yeoreum.yun@arm.com>,
+ "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, Russell King <linux@armlinux.org.uk>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>, linux-mm@kvack.org, kvm@vger.kernel.org,
+ Sohil Mehta <sohil.mehta@intel.com>
+References: <sashiko-outbox-243896@kernel.org>
+ <a47b228b-f908-4dc6-b658-c1c7864d5e3e@kernel.org>
+ <aw9DMRzXjaJmTGQQ@e129823.arm.com>
+ <36d2dc8f-0bba-40e3-9d69-d0d3feb9e77e@intel.com>
+ <axB5fhoV2W9lZmZy@e129823.arm.com>
+ <23c24c39-0fc9-4d56-a762-29fe3421552f@intel.com>
+ <axCX__5GSm1nGo5t@e129823.arm.com>
+ <737e6641-12fa-41b8-a87a-e64032483ced@intel.com>
+ <9854d654-b076-4627-81f0-1c594f140a4c@kernel.org>
+ <e571530b-afe0-4706-b94c-ca9e64c70c74@kernel.org>
+ <axEzokrHgG-UP5Qi@e129823.arm.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <axEzokrHgG-UP5Qi@e129823.arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Donnerstag, 3. Dezember 2026 11:54 Miquel Raynal wrote:
-> >> I wondered why this can happen, then I found that mtdcore calls
-> >> module_put()
-> >> before ->_put_device().
-> >> This was introduced by commit 79c4a5625021 ("mtd: call external _get a=
-nd
-> >> _put in right order").
-> >>=20
-> >> How can this be correct?
-> >>=20
-> >
-> > I suppose that was oversight in my patch - I've missed that
-> > module_put().
->=20
-> Same.
->=20
-> > There is a patch from Tze Yee Ng that fixes this:
-> > "[PATCH v3 1/2] mtd: core: drop the module reference after ->_put_devic=
-e()"
-> > https://lore.kernel.org/all/20261022035352.52129-2-tze.yee.ng@altera.co=
-m/
->=20
-> I will take it through mtd/next (not fixes, I haven't sent the PR yet,
-> because I'm late, and introducing this kind of change at the last minute
-> is too risky).
+On 12/3/26 01:17, Yeoreum Yun wrote:
+> So for the Dave's question whether we *need* this fix. I think yes we
+> need it since commit d367cef0a7f0, seems only handle for first 1GB not
+> later 1GB area.
 
-Thank you both for the quick clarification!
-Good to see that there is already fix available.
+Hi.
 
-Thanks,
-//richard
+So, Sashiko is good at finding bugs in code that's _around_ the patches
+that it is reviewing. I think that's what's going on here. It found a
+real x86 bug that we should fix.
 
-=2D-=20
-=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8Bsigma star gmbh | Eduard-Bodem=
-=2DGasse 6, 6020 Innsbruck, AUT UID/VAT Nr:
-ATU 66964118 | FN: 374287y
+But the thing I'm asking is if that bug fix should be a part of *this*
+20-patch series. Does the bug that Sashiko found actually stop this
+series from working in some way? If so, the fix should be a part of this
+series.
 
+If it doesn't actually impair this series, then I was thinking we should
+just take the bug, fix it in a separate patch, and send it upstream
+separately. Then you can just ignore it.
 
+It's looking to me like you should just ignore it, and let us fix it
+over on the x86 side.
+
+What do you think?
