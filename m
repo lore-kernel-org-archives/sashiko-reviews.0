@@ -1,86 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315348;
-	b=D2z+6k11GWz1zHLRADio17F+2DEXsESpQRXy+ePz0jseq9LEhg7OMeSYcB/WH9X8RTrw
-	 9GX5swO3BIm3uSrajImVKkDw1BlDBLsdVlEsOKHlMb58TlAVplislAS+b34Sv8wirHAPK
-	 oKn72ZiwYPDx4feYQG3AqEg2NpJoyyjqsXCZqHxf91mkd9e4nwg7fsMutc5exmf37SnJ8
-	 ysIxvNzfkODaHH5QKhsC8cSGki1jLM/8i7EjZMfLS31/siWod2eMSGe9uxoO4QEfoWULU
-	 48kVmt50amRToJi8bPzbOmUCvJTrvTaAjHQFmMbritMGu/I+MwdchUajTua+f6QGIdQ==
+	t=1796316264;
+	b=TSKsiujGZx3bg5fEuGDL3aML4tVy0PW+OF2IlCaRpyJHhrDQam9dh6zwXQGRdzFmBMmn
+	 zSUBxb0Ii/BkoFn8KsEzgmBfmPU3P5ATkaDC1sy2SALpqkYwUal4V3SsrEestlGC4Gw5d
+	 imMiewDmwMtKtXUjNKiZYaTPNXPuD3KSFWZsnhwYvego7vcZXiWgOtS4cHbvltJ0chPBf
+	 emtwKrVWg22rGw1btBLToNugJHDRJYneyKGgOtl/5rVj9zgn1/94DBVQnuaBDHdt3Rd/J
+	 XTNFQE2+CG7HYb/8iyaIdwzVRBhMjNLEptl225O0ZFKtSOXGvApVeq2GMJERtbMcKhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315348;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Nzls/3s2qzjGbZqPdF9ADR8/FHhMI9yu+me2doaDW9I=;
-	b=ft3V9a3yewC/wJfS8DqHldLGbfkFhEkuz7o1BHxWrHpBOk3l4GyjTRSsdEjM66630eMY
-	 z0CR5vArAFY424FP4Wa041QBpqF3QRk+kmrY2CMnjEyF/xkwX16zl8NBxHdG7hjfwzMkM
-	 bxSQ/FhBP28dreu046bIBFs8sxJbjqjfiQkvIkPhpy7ZFpvDI3YPOSR8tHwkvGwdDMIut
-	 Bwq6XJAUynEDCAgibRw6Fki4K5VgooiZy6ZIiKBHSvb8FOEvKx7NancNzsURSvi/X7V7L
-	 aH8Sxr890XERM3IjtxbUhpU2WpbYHSXpi4Onfu70W8dWlkHDuxWiynT1k+igBsahyvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316264;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spamd-Result:
+	 X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=mqfNrX4GObdaY2VZ2zVhY5BoGT/84227/Wr3+CuNhM0=;
+	b=ERi+AhzpKcbHVzu5EFEXFDcvhU6bxK8p/U3Ox/VKlzFxVRZVWIhF1tu5uxgSf/9CPold
+	 bPUcaLMeBejR1XyreDsGW3F9OgoJ6caW3VSKrzOocEy0TLCOdOL08MYqOGFLSzybyG0Uq
+	 L+OKgEvupZUYJdqEjQ+fHv+SgdjfKSZlmD3Upa22r0eaEO3Nv46+T4rRwFZfdRaNoVQ5Q
+	 0cBlunpMyIkjjNSLGV1BoqpOh76Dg8mjelmvmZ9qvPdpFK/Wp8fhfS3mAQARVYvpnoJtY
+	 kFqj2YGXuwCNlxxXJtQMov3bgp98LQ4veDfZG/FiuA7E55ZRhaefN1LamLBzJxhMH9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=H1t+QjU0;
-	arc=none smtp.remote-ip=209.85.210.51
-Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DIPimtv9;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Q1veRI14;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="BxC/w4mb";
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=uAplqeys;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F7D606A68A
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 16:29:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6F7D606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED67606A32C
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 16:44:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BED67606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=H1t+QjU0
-Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-843cf077f10so62584a34.1
-        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 08:29:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796315346; x=1796920146; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Nzls/3s2qzjGbZqPdF9ADR8/FHhMI9yu+me2doaDW9I=;
-        b=H1t+QjU0gTudgVdMv2MIIi3MTQIcXZl21IiqMlnTFXu/Z11IIBciGmUyApMG0e4jVG
-         W7IN2993HV0bd0S/bb2j92wccidfCafhSMTb+Cy/sXZ+T3YubgcZSPLkSjbJTNIOLRIZ
-         HIn+ZndqReY7Kj78cnC7jBV24kJojtBzdbJSLxYidugmlyx+y43pvhIQ4GXMK1Ia3wzv
-         4HpDkmhqyEEM3/LUrbM86k2LzINpLP9tdo3GHvoR80ssBLNQOLCEu7/MARS0MPnLkhAf
-         ichdwLD2qOBCkiLsrMcJuYWLhV8Mhyr6gFiY620dJBcT2itP8f22V6cnb5+qktgCzvGs
-         sl4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796315346; x=1796920146;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Nzls/3s2qzjGbZqPdF9ADR8/FHhMI9yu+me2doaDW9I=;
-        b=R7zbRqz25pU8agbL040l9obWaXt0waoHTrQOVDakFW9w2z0F+s7DAp1wYpK6AnpUlJ
-         2vqRi4VDhMuZfUPFWADswHu1tURwnFZHZpXUFY8m5A8j097szPZ+wd/X1fI0Gc8QPi07
-         yJpuoLpUYBWA9/hwGI+E9X8WfiYLoBUPE0QmUe56Oh4SVOvGM/n/EpGPK0eR31todtuI
-         b4ngTZ94kmcZ/vzlUhzsenkdWukYJ2G3OLbE1EaexisltPOslsGqaBC+qGuJXAQAMAoD
-         nmW6K013vjTN08Da7uke9ail2zdA9iyt3QkudvJsQxP+Psy5SixGygAU4GS3JoK/gXLz
-         MEFw==
-X-Gm-Message-State: APuU4Z/rSNLw1U2O2yn5N/iKxpDhF4rMrz0vsdvocXcslBs13/dxeJ36
-	9vxZHMBsDQj3pn/PfyoZha+uJn/cHUirgZfksZl3srPOvUgz6UmV936oRiXbjAoBaTY=
-X-Gm-Gg: AZFdTZduYL6/Nt2+k1Oc5ns4nN8S4Dn4IMDpPmsI0YLbuqBGgzIBhQQxj74VzHExnrb
-	hWdxKOkGxsakcR0MtOOtXffougmQAU63sVSyhzVoCrxItRZV7OL4fauy7ugIgIX+AwIKkEStmLL
-	bsdECalXk/pa2Mwmh5l/HXgGNc2loj7hAUMrvfrYLQW4kysH25zDNjiGcK5Eg8biOTu/KGZ0qYc
-	BHXLv5ymkywGE9SKexW0axRj4hi8tz6sOPUPa29wAS0eDXutcgc62liR649jCtGMe7K2CU4wvIc
-	eZ++dGAPSE9llsQOdANa+GLPkFYK4ZCYaitpV1zwtNVLTPeeq+gHEmDWPqo/6fKKlwz5FDwWh4v
-	I8g2zEylhuoWNaC8LOUsXXhzzYLFl8Ym/KAYQZW5h8jLgw0loz5aNnorjj2qLhJ5ifv6yrrbA9M
-	mNgB/VW/1LE9sn+6hiZa87p6ainExbJUa5GGqqO6EKbgaUtGziUYJnpikW4tktexaHzf5kbiy/J
-	v/ZwjRXogHUobVBPAHsyjvYVUfrhljVZz7dOMPaQohRm+PIyiVdycZ3kd6PTwi1pIjBmAfNdpyT
-	slM6eQljxZiHuSk1Js9022lZMhxw97k=
-X-Received: by 2002:a05:6820:162b:b0:71b:c1a8:b814 with SMTP id 006d021491bc7-71bc1a8c310mr10239478eaf.35.1796315346610;
-        Thu, 03 Dec 2026 08:29:06 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71bef0ce888sm37222eaf.4.2026.12.03.08.29.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 08:29:06 -0800 (PST)
-Message-ID: <d7db2bbe-058c-43b2-8ae7-8dafd12093d0@riscstar.com>
-Date: Thu, 3 Dec 2026 10:29:05 -0600
+	dkim=pass (1024-bit key, unprotected) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DIPimtv9;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Q1veRI14;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=BxC/w4mb;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=uAplqeys
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id BAA6C5BD40;
+	Thu,  3 Dec 2026 16:44:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796316262; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=mqfNrX4GObdaY2VZ2zVhY5BoGT/84227/Wr3+CuNhM0=;
+	b=DIPimtv9zJGx+H0SCY+A8sGSFQkoJfsdEzMLYULAKTAB6Lh3HJTVox0KpaoW0OS/I2oOuo
+	4ClLcHXVZ3KN1JhmBcj/G3UPuD/mjq53qVh9Zm+3vtIt2TdPKU5k9dlqysqy/qHOBJO51i
+	cGXsdXvydGNdvb5Sk7qQvRn84Gma0zY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796316262;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=mqfNrX4GObdaY2VZ2zVhY5BoGT/84227/Wr3+CuNhM0=;
+	b=Q1veRI14vyHXfTBTouuqIUoRWN4Yy48Ywiqf1DfxFgcxbZh/fO5EuItaEAjy5QzqM0aehB
+	dkOXSUXfvLhbdNAA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796316260; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=mqfNrX4GObdaY2VZ2zVhY5BoGT/84227/Wr3+CuNhM0=;
+	b=BxC/w4mbA6j6/A+PIBEOhMhOqcWUWv2IvDMlN+gzBV6njJGX/jLiyLrkSATOQglRvRBSFL
+	GnkOyHZEZL/8zcvips0fLZCMZiVVnL+gdeX2Ghr7Nhks/OPLNL84Ov9z6qHZwrovE/i6QP
+	Plfo6HNfxlnUZ0ktI5Z8UMkKi3BN49E=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796316260;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=mqfNrX4GObdaY2VZ2zVhY5BoGT/84227/Wr3+CuNhM0=;
+	b=uAplqeys5rE30ezO9bnwPbZn/EUVeZwiBwAUTsoENT5FBG2DZRiUp7JSNRxGNZkLFyvybi
+	cRvgR9Zr5V8rIBDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3F5491348F;
+	Thu,  3 Dec 2026 16:44:20 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id YYaENmOcEWuCKwAAD6G6ig
+	(envelope-from <tzimmermann@suse.de>); Thu, 03 Dec 2026 16:44:20 +0000
+Message-ID: <6ff6d43b-fa7e-475b-b15c-6854f7da189d@suse.de>
+Date: Thu, 3 Dec 2026 17:44:19 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,39 +107,194 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/4] clk: toshiba: introduce a TC9564 clock driver
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-clk@vger.kernel.org,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261201160810.2422466-1-elder@riscstar.com>
- <20261201160810.2422466-3-elder@riscstar.com>
- <sashiko-outbox-243673@kernel.org>
- <872327a9-1c37-4af0-aab7-2e6707c5766f@riscstar.com>
- <179630455194.3767986.11607648073194181268.b4-reply@b4>
- <c827b20f-081d-496d-859b-bf9c6a4f5b83@riscstar.com>
- <179631464066.3767986.13287406761565723851.b4-reply@b4>
+Subject: Re: [PATCH RESEND v3] drm/i915/display: Handle struct
+ drm_plane_state.ignore_damage_clips
+To: =?UTF-8?B?VmlsbGUgU3lyasOkbMOk?= <ville.syrjala@linux.intel.com>
+Cc: ville.syrjala@intel.com, rodrigo.vivi@intel.com,
+ jani.nikula@linux.intel.com, joonas.lahtinen@linux.intel.com,
+ tursulin@ursulin.net, airlied@gmail.com, simona@ffwll.ch,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, sashiko-reviews@lists.linux.dev,
+ Javier Martinez Canillas <javierm@redhat.com>
+References: <20261124084108.528317-1-tzimmermann@suse.de>
+ <axGPkHDdBjGRyfjK@intel.com>
 Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <179631464066.3767986.13287406761565723851.b4-reply@b4>
+From: Thomas Zimmermann <tzimmermann@suse.de>
+Autocrypt: addr=tzimmermann@suse.de; keydata=
+ xsBNBFs50uABCADEHPidWt974CaxBVbrIBwqcq/WURinJ3+2WlIrKWspiP83vfZKaXhFYsdg
+ XH47fDVbPPj+d6tQrw5lPQCyqjwrCPYnq3WlIBnGPJ4/jreTL6V+qfKRDlGLWFjZcsrPJGE0
+ BeB5BbqP5erN1qylK9i3gPoQjXGhpBpQYwRrEyQyjuvk+Ev0K1Jc5tVDeJAuau3TGNgah4Yc
+ hdHm3bkPjz9EErV85RwvImQ1dptvx6s7xzwXTgGAsaYZsL8WCwDaTuqFa1d1jjlaxg6+tZsB
+ 9GluwvIhSezPgnEmimZDkGnZRRSFiGP8yjqTjjWuf0bSj5rUnTGiyLyRZRNGcXmu6hjlABEB
+ AAHNJ1Rob21hcyBaaW1tZXJtYW5uIDx0emltbWVybWFubkBzdXNlLmRlPsLAjgQTAQgAOAIb
+ AwULCQgHAgYVCgkICwIEFgIDAQIeAQIXgBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftODH
+ AAoJEGgNwR1TC3ojx1wH/0hKGWugiqDgLNXLRD/4TfHBEKmxIrmfu9Z5t7vwUKfwhFL6hqvo
+ lXPJJKQpQ2z8+X2vZm/slsLn7J1yjrOsoJhKABDi+3QWWSGkaGwRJAdPVVyJMfJRNNNIKwVb
+ U6B1BkX2XDKDGffF4TxlOpSQzdtNI/9gleOoUA8+jy8knnDYzjBNOZqLG2FuTdicBXblz0Mf
+ vg41gd9kCwYXDnD91rJU8tzylXv03E75NCaTxTM+FBXPmsAVYQ4GYhhgFt8S2UWMoaaABLDe
+ 7l5FdnLdDEcbmd8uLU2CaG4W2cLrUaI4jz2XbkcPQkqTQ3EB67hYkjiEE6Zy3ggOitiQGcqp
+ j//OwE0EWznS4AEIAMYmP4M/V+T5RY5at/g7rUdNsLhWv1APYrh9RQefODYHrNRHUE9eosYb
+ T6XMryR9hT8XlGOYRwKWwiQBoWSDiTMo/Xi29jUnn4BXfI2px2DTXwc22LKtLAgTRjP+qbU6
+ 3Y0xnQN29UGDbYgyyK51DW3H0If2a3JNsheAAK+Xc9baj0LGIc8T9uiEWHBnCH+RdhgATnWW
+ GKdDegUR5BkDfDg5O/FISymJBHx2Dyoklv5g4BzkgqTqwmaYzsl8UxZKvbaxq0zbehDda8lv
+ hFXodNFMAgTLJlLuDYOGLK2AwbrS3Sp0AEbkpdJBb44qVlGm5bApZouHeJ/+n+7r12+lqdsA
+ EQEAAcLAdgQYAQgAIAIbDBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftOH6AAoJEGgNwR1T
+ C3ojVSkIALpAPkIJPQoURPb1VWjh34l0HlglmYHvZszJWTXYwavHR8+k6Baa6H7ufXNQtThR
+ yIxJrQLW6rV5lm7TjhffEhxVCn37+cg0zZ3j7zIsSS0rx/aMwi6VhFJA5hfn3T0TtrijKP4A
+ SAQO9xD1Zk9/61JWk8OysuIh7MXkl0fxbRKWE93XeQBhIJHQfnc+YBLprdnxR446Sh8Wn/2D
+ Ya8cavuWf2zrB6cZurs048xe0UbSW5AOSo4V9M0jzYI4nZqTmPxYyXbm30Kvmz0rYVRaitYJ
+ 4kyYYMhuULvrJDMjZRvaNe52tkKAvMevcGdt38H4KSVXAylqyQOW5zvPc4/sq9c=
+In-Reply-To: <axGPkHDdBjGRyfjK@intel.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-13.29 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	RCPT_COUNT_TWELVE(0.00)[13];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[intel.com,linux.intel.com,ursulin.net,gmail.com,ffwll.ch,lists.freedesktop.org,lists.linux.dev,redhat.com];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo,suse.com:url]
+X-Spam-Score: -13.29
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-On 12/3/26 10:17 AM, Jerome Brunet wrote:
->> The next version registers a single provider for all clocks.
->> That means there's just one clk_hw_onecell_data structure
->> with a hws[] array covering all clocks.
+Hi
+
+Am 03.12.26 um 16:49 schrieb Ville Syrjälä:
+> On Tue, Nov 24, 2026 at 09:40:01AM +0100, Thomas Zimmermann wrote:
+>> Call drm_atomic_helper_check_plane_damage() in plane_atomic_check()
+>> before copying the damage information to guarantees that ignore_damage_clips
+>> from struct drm_plane_state has the correct value. Although i915 does not
+>> directly modify or use the flag, DRM's damage iterator will soon rely on
+>> it.
 >>
->> The provider only exposes the gate clocks, and a custom "get"
->> function passes back the clk_hw pointer found within a subset
->> of the hws[] array that's associated with a (public) gate
->> clock ID.
+>> As a side effect, if the CRTC has been marked for a full modeset before
+>> the call to drm_atomic_helper_check_plane_damage() happens, the plane now
+>> ignores all damage clips and does a full update.
 >>
-> Well I think you don't anything "custom". There is nothing fancy about
-> your device. Just keep it simple
+>> Git commit 35ed38d58257 ("drm: Allow drivers to indicate the damage
+>> helpers to ignore damage clips") introduced ignore_damage_clips to
+>> selectively ignore damage clipping for certain framebuffer changes. The
+>> mode-setting pipeline can disabled damage clippings for an atomic commit
+>> by setting ignore_damage_clips in struct drm_plane_state. The atomic
+>> commit will then do a full display update.
+>>
+>> Future directions: there's currently a multitude of options that affect
+>> damage clipping; with different places seeing different state. In order
+>> to unify this, drm_atomic_helper_check_plane_state() will soon evaluate
+>> all options in a single place and set ignore_damage_clips accordingly. All
+>> later stages of the mode-setting pipeline will only look at this field.
+>>
+>> v3:
+>> - fix the call to drm_atomic_helper_check_plane_state()
+>> - use primary-CRTC's plane state (Sashiko)
+>> - note full-plane updates in commit description
+>> v2:
+>> - move _check_plane_damage() before reading damage first time (Sashiko)
+>> - expand commit description
+>>
+>> Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+>> Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
+>> ---
+>>   drivers/gpu/drm/i915/display/intel_plane.c | 10 +++++++++-
+>>   1 file changed, 9 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/drivers/gpu/drm/i915/display/intel_plane.c b/drivers/gpu/drm/i915/display/intel_plane.c
+>> index d23de0f34e4b..058e92f383e4 100644
+>> --- a/drivers/gpu/drm/i915/display/intel_plane.c
+>> +++ b/drivers/gpu/drm/i915/display/intel_plane.c
+>> @@ -955,7 +955,7 @@ static int plane_atomic_check(struct intel_atomic_state *state,
+>>   		intel_atomic_get_new_plane_state(state, plane);
+>>   	const struct intel_plane_state *old_plane_state =
+>>   		intel_atomic_get_old_plane_state(state, plane);
+>> -	const struct intel_plane_state *new_primary_crtc_plane_state;
+>> +	struct intel_plane_state *new_primary_crtc_plane_state;
+>>   	const struct intel_plane_state *old_primary_crtc_plane_state;
+>>   	struct intel_crtc *crtc = intel_crtc_for_pipe(display, plane->pipe);
+>>   	const struct intel_crtc_state *old_crtc_state =
+>> @@ -978,6 +978,14 @@ static int plane_atomic_check(struct intel_atomic_state *state,
+>>   		old_primary_crtc_plane_state = old_plane_state;
+>>   	}
+>>   
+>> +	/*
+>> +	 * Prepare plane-damage state before using it; do this on all
+>> +	 * display versions to keep the underlying DRM plane state in
+>> +	 * good shape.
+>> +	 */
+>> +	drm_atomic_helper_check_plane_damage(&state->base,
+>> +					     &new_primary_crtc_plane_state->uapi);
+> This seems to be making assumptions about what the
+> hardware/driver aims to do with the damage. And we don't
+> even know yet whether a full modeset is going to happen
+> or not, so this more or less just adding checks that we
+> anyway have to repeat later.
+>
+> I also really dislike the fact that the helper is now messing
+> with the actual uapi provided blob. IMO nothing but the
+> direct uapi facing code should ever mutate the uapi state.
+>
+> In general I think the entire damage helper is rather
+> overengineered. All we really want is a trivial
+>
+> for_each_damage_rect
+> 	drm_rect_union()
+>
+> to get the full uapi damage, and then we can do with it as
+> we wish. I have a local branch where I'm rewriting our PSR
+> selective fetch stuff and there I used just such a simple
+> approach.
+>
+> So, I suspect this wouldn't actually break anything, but
+> it's not really doing anything useful either. And as
+> mentioned I think the "mutate the uapi state in the helper"
+> approach is very wrong.
 
-What I have now is simple, but rather than try to explain it,
-I'll just send the v5 code and let you comment in that context.
+That's not working now and it never will. The damage is nothing more 
+than a hint from userspace. We already have plenty of exceptions, as you 
+know. And the worst part is that state is currently inconsistent across 
+different steps of the modeset.  Specifically when we commit a state, we 
+should already know what to do. Instead the damage-handling code keeps 
+on evaluating the old plane state to detect damage. The current 
+situation is quite a mess.
 
-Thanks.
+If you really want something special for i915, maybe fork the damage 
+logic. All the other drivers would be better off with a refactored approach.
 
-					-Alex
+Best regards
+Thomas
+
+
+>
+>> +
+>>   	intel_plane_copy_uapi_plane_damage(new_plane_state,
+>>   					   old_primary_crtc_plane_state,
+>>   					   new_primary_crtc_plane_state);
+>>
+>> base-commit: 401a3e7b64d174c4f2b256b035de716c7b79bdc1
+>> -- 
+>> 2.56.1
+
+-- 
+--
+Thomas Zimmermann
+Graphics Driver Developer
+SUSE Software Solutions Germany GmbH
+Frankenstr. 146, 90461 Nürnberg, Germany, www.suse.com
+GF: Stefan Gaiser, Jochen Jaser, Abhinav Puri, (HRB 36809, AG Nürnberg)
+
+
