@@ -1,83 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327472;
-	b=k5w2Wqz9oXV8QiNnMxn0+imewEs8uNaq8qe05AnpcqelFgM+fzD+KzY8MSq1lcoXJZrV
-	 2EnRBtA909IXNW4cQkokfEdh1GEJ4rQbKZoeJjvhyox+oNDDTcEzrz2JZL01JO6P9xGeI
-	 fKenTuCL/+gb9Dlg/m1JIOY8tc6wlQTqEOWG7oIzxNdUuIuVAw+Aflb86SK++r0wl81Lv
-	 PS/lVrfn2JKsslCXwb6L9/+x9USNjIdRW990ranblJG5Rkd+te5U01Y+TnF5hxoWgZS37
-	 AXJwljRgGOqJ16R20XeLvdtxf4r1WxqQEG3AkvQUR0TG3chNrRBStymR1EuCdhUGVUQ==
+	t=1796327515;
+	b=43KPrAAlEGOxEmPfDts+CLxNDfn+cCfIBrLuVsGnKWJ7AkibRZeM/eAb400gSGZ13O+y
+	 P9j8+01oZjEd+jP1qEpMTZWF9zAmVGRSQnF7oJD9FUPQ8hp+XXe+0+awZYwNyq3UtDoaY
+	 W8LgaFzx92o+GRT+Xi1wfmvQiTBdYyAjrDFYghhZFa/9Z6S+n7DPdWzY1FENKg7YKO0Zz
+	 kEiqh4XdnM1pK/bmruYUKdaGTWHgYffc/rm7WbqioULa4Gg+LOPJm9mfxhUrGKveFV8Nq
+	 qp8uDkBYyeFo0BFkSqQAE+VvYgRM08J0hG7IlaHfkTyHuY09moS+zp+w7V/q1GHPHFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327515;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
 	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=EMqdzzjL8Bb5KVMTYZzdy2EEL07mDhFV2upb0gW59qM=;
-	b=gLKkRS0oIrznJPQ4IFyn0QszvjiMY9TvP0wB6IgKRUKkVCovJ6F8Q6pIY+jCzlqAoCrH
-	 jpAhiHaKB/Ycrj0ZT3/07hHtjLewYmuogB0SKUxTUfFF7jiBobJQLLJZxCrRtSstKiw9t
-	 HE8R0tr8skjJU6AVYGPCo4CkO2ZNqIdlIIHL21v0PfKNO7EPWTd/HSSZBwXWgoJldZYdy
-	 lqEXLWY89HpS73Pn5dg0e+DCtGkinDW9slGqCtQcwug00GTRVief3VgjATqHkbmKB1aig
-	 VhzpUmPhTA1UuwhVk/nXylAR5rRAK4cxq5ag4qYn+LaR/l9yAZIalrYKspSY75FxNbw==
+	bh=+WSlg9DrcrzGa27/kUI1bT/G78v19bZwgCtISyLjWz0=;
+	b=mWFRWu56IY64t5XohLAWLgt+XtA8ZDvxUwlTmgYDiq1Uq2b3J6WKRXEhWo5W9LeLGa66
+	 tAkdwu6GJakzQ+y0UlennYVVcqgEDuJ9UhRj52neBONaUpFuJwihfraJq/RQkLLd+mQCv
+	 ezBTxScmpvwxK5Z18xi6NLensfjhc0l4jj7Ozm0IbC+Iiys+mkAQ3XSOFGjfSdK3JLaR9
+	 up8zN4DMCruMw2WArQOJC+stFTGdzyJ93ta4jChwf2jR+3l90lQMrx84bJEikp+bj5j00
+	 A1Z9iKTc0W6hZn+xlin15/H2PYOMfuEAPIqvfKtBRgPI1ch/uCdtEaGjABqXTv9SKYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="pRm/Xqmj";
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=vp0d4JkX;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=xaif4gkp;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=vasS2Itt;
 	arc=none smtp.remote-ip=125.209.209.21
 Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6144D606A32F
-	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 19:51:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6144D606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4CB606A32D
+	for <sashiko-reviews@lists.linux.dev>; Thu,  3 Dec 2026 19:51:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E4CB606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=pRm/Xqmj;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=vp0d4JkX
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=xaif4gkp;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=vasS2Itt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796327469;
-	bh=0UuAbmt+bUbdojnyJygWeSD2HRjx4XLRkUkA1CiEZwU=;
+	s=s20171120; t=1796327512;
+	bh=cvwO0x+evwy8DkrDw5i5u/UnY28uBktjlayWdEh+lZM=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=pRm/XqmjhTJvHx09xo40o6ujm4LOBFOcfw3bRwRCd/G65XOFQLiKmMb44f1VsAZ8D
-	 ANCJDuvsCYcli9d36eKGu8NAqw2xlZoZPDtjY7CrpTZvElUO+0PZ08wwPRXW5ftbeO
-	 GH3bYxRx8bDkaqyKSdhRvCsPxOqi0tfsmZPzKsJiCUXx7+vpteiWCAAt5v53vfD2s6
-	 +aGoiB+Fw53lBqva4ocQ8iXNGvgUF7shd3+misju6DCbd/JTrBwJmpEqvCx3alvGjz
-	 LvYp26p556nti4kPmpOLA3KlNnFjkYPfnGDxneBr8DyMsPEYXe9ikzZlh7iZF6S2gD
-	 9QBgXsE2sDdBA==
-Received: from kr1-hmac-real-6 ([10.174.201.129])
-  by cvsmtppost103.wmail.worksmobile.com with ESMTP id 2yLFxfrVSiiPIEI5-nvttw
+	b=xaif4gkpTpgNMUUxdFn2w0JmgRsRQh8qor7XWTUxYW4vAUowaLviSlrxGDSTgJNax
+	 ExuGgaDiI405N7waGIXaEBzq7cESoIjC+wKM8uQ89BRDIX0XZ9K3y1tsg/CAd/mTij
+	 5AeqFc8AMeXu43A7sB7LwoOsgz7okvxLqeYopKbLCXDZ28Ff1NKgJCHRz3D4aiLJUo
+	 BdJNtuW7+UcmMjrD4bx/ebpMTiH/mFZobvvR42GNbgK1Ohad8/kmmXypEO5bsLYAo5
+	 8g9LAtBAfbe8Uv5nLggT1236m/F2TYCVTnFCuI85NM6c/QiS/Tww1lhfGBrN31d+cR
+	 wA+reZBsRpKHA==
+Received: from kr1-hmac-real-8 ([10.174.201.129])
+  by cvsmtppost103.wmail.worksmobile.com with ESMTP id WnXZJejuSq2W3OT0o-fUWg
   for <sashiko-reviews@lists.linux.dev>;
-  Thu, 03 Dec 2026 19:51:09 -0000
+  Thu, 03 Dec 2026 19:51:52 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796327469; bh=0UuAbmt+bUbdojnyJygWeSD2HRjx4XLRkUkA1CiEZwU=;
+	t=1796327512; bh=cvwO0x+evwy8DkrDw5i5u/UnY28uBktjlayWdEh+lZM=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=vp0d4JkX8SaCGYTYDfztvWo4NSmNoEipZOg1f5l+DNJzh4ZlgWBg/hc8e5rXeaT+n
-	 uMHURQ/9Dz/WXFHyTytPg882/x7Ntsz+dyOD+q+n5v3oorXIm+/ZjoJo6+CZpZwu7n
-	 KvRfnExuGdNpfTSsqt2yJLs+luLqSxtAq+ZWGLrxmwMe0LE4x/p3PUwK9IrCE5wu+N
-	 xzfrw6fcjHyREhzwoV8d1YpIGa2egXny5X9R5PCWy1jzeSukm9tsgwf8gz0bxwTovC
-	 ky8brlxJ3ktyUM4/xohucU1hAgGm4uxTEq8lfW1vKO38cuB5udmqRRP0ojikRyRDa1
-	 zbFYNoH6tEB0w==
-X-Session-ID: nYsU8sPlTpePsL8Hd9q-hA
-X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: VdKlKoMlFqJZ+HmlFog9+6E=
+	b=vasS2IttkBnr2BBSk6K/tNfr0pRkX0ecMQHC5PncVuZKHBe6toNNfu6Rx/K009XBZ
+	 HyYppaYevIrOwAQl7nkq0v3YN0gZSXkOZGAdg2OTu1WbgJrMvmjUgBSNmUY36teuYG
+	 GMaO1pnW1KkhHkXK7MvPFi2PLFROsHnoqzjvVMVm0SOY9SqrvJMbdqb7WOoOTnnwRH
+	 IHstHviIeFUFSzqdgK61ekn5++M7XS5QgL+EaKcCekYGyagLdQQ93EIzsIcwHMek+l
+	 I8bkv6jzGbHEPKzPtG0GGC757txNKVewNrE6CGoLW2G8noyuRSpHiXkKsGdzGAPo0Q
+	 eVefE0pl432zQ==
+X-Session-ID: 0HaP6TvbRHy17IrfdpQ1ZA
+X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: VwblKoMlFqJZ+HmZKxu9+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id nYsU8sPlTpePsL8Hd9q-hA
+  by cvnsmtp103.wmail.worksmobile.com with ESMTP id 0HaP6TvbRHy17IrfdpQ1ZA
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 19:51:09 -0000
+  Thu, 03 Dec 2026 19:51:52 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Paul Moore <paul@paul-moore.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Daniel Bristot de Oliveira <bristot@redhat.com>,
 	sashiko-reviews@lists.linux.dev,
-	selinux@vger.kernel.org
-Subject: [PATCH v2] selinux: validate primary symbol count when loading policy
-Date: Fri,  4 Dec 2026 04:51:09 +0900
-Message-ID: <179632334562.3849443.7476539692307740906@skku.edu>
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH v2] tracing/osnoise: validate and safely print sample runtime
+Date: Fri,  4 Dec 2026 04:51:51 +0900
+Message-ID: <179632406628.3855633.16468487680690267787@skku.edu>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -89,52 +91,117 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-policydb_index() sizes multiple arrays from each symbol table primary
-count. A malformed policy can provide a count large enough to trigger an
-allocator warning while containing almost no symbol data.
+The osnoise runtime parameter accepts zero, allowing
+trace_osnoise_print() to divide by a zero sample runtime. A
+sub-microsecond sample produced while stopping the tracer can also be
+truncated to zero.
 
-The primary count can legitimately exceed the serialized entry count,
-particularly for type attributes in policy versions before 24. Bound the
-count by the remaining policy image instead of assuming a dense symbol
-table. This rejects the malformed input without excluding valid legacy
-policies.
+The period is unbounded as well, so converting it to nanoseconds can
+overflow. In addition, do_div() truncates its divisor to 32 bits, making
+some nonzero runtimes act as zero while printing a sample.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Require a nonzero runtime, bound the period before its nanosecond
+conversion, and discard zero-duration samples. Use
+mul_u64_u64_div_u64() for the availability ratio and keep the trace
+printer guarded against a zero record.
+
+Fixes: bce29ac9ce0b ("trace: Add osnoise tracer")
 Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
 Changes in v2:
-- Bound nprim by the remaining policy image instead of comparing it with
-  nel, as suggested by the Sashiko review.
-- Loaded versions 15, 20, 23, 24, 30, and 35 generated by both checkpolicy
-  and secilc, as requested by Stephen Smalley.
+- Bound the period before its nanosecond conversion and replace the
+  truncated do_div() divisor, as suggested by the Sashiko review.
+- Drop zero-duration samples produced while stopping a tracer and guard
+  trace output against an existing zero record.
 
-v1: https://lore.kernel.org/all/179621430413.2669974.16944159499886043558@skku.edu/
+v1: https://lore.kernel.org/all/179620722295.2187910.14090340832228644346@skku.edu/
 
 The issue was found by an LLM-guided test generator that we are
 developing as a research prototype.
 
 A reproducer is available on request.
 
- security/selinux/ss/policydb.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ kernel/trace/trace_osnoise.c | 10 ++++++++--
+ kernel/trace/trace_output.c  | 13 +++++++++----
+ 2 files changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
-index fe0c0792583f..9e96d8e69474 100644
---- a/security/selinux/ss/policydb.c
-+++ b/security/selinux/ss/policydb.c
-@@ -3015,6 +3015,12 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
- 			goto bad;
- 		nprim = le32_to_cpu(buf[0]);
- 		nel = le32_to_cpu(buf[1]);
-+		rc = size_check(sizeof(u32), nprim, fp);
-+		if (rc) {
-+			pr_err("SELinux:  symbol table %u has an invalid primary symbol count %u\n",
-+			       i, nprim);
-+			goto bad;
-+		}
+diff --git a/kernel/trace/trace_osnoise.c b/kernel/trace/trace_osnoise.c
+index fbba42286747..7f8cbca7b9a7 100644
+--- a/kernel/trace/trace_osnoise.c
++++ b/kernel/trace/trace_osnoise.c
+@@ -17,6 +17,7 @@
+  */
  
- 		/* every read_f() implementation reads at least 128 bytes
- 		 * for any valid entry
+ #include <linux/kthread.h>
++#include <linux/limits.h>
+ #include <linux/tracefs.h>
+ #include <linux/uaccess.h>
+ #include <linux/cpumask.h>
+@@ -1608,6 +1609,8 @@ static int run_osnoise(void)
+ 	s.runtime = time_to_us(total);
+ 	s.max_sample = time_to_us(max_noise);
+ 	s.hw_count = hw_count;
++	if (!s.runtime)
++		return 0;
+ 
+ 	/* Save interference stats info */
+ 	diff_osn_sample_stats(osn_var, &s);
+@@ -2648,11 +2651,14 @@ static int timerlat_fd_release(struct inode *inode, struct file *file)
+ /*
+  * osnoise/runtime_us: cannot be greater than the period.
+  */
++static u64 osnoise_min_runtime = 1;
++static u64 osnoise_max_period = S64_MAX / NSEC_PER_USEC;
++
+ static struct trace_min_max_param osnoise_runtime = {
+ 	.lock	= &interface_lock,
+ 	.val	= &osnoise_data.sample_runtime,
+ 	.max	= &osnoise_data.sample_period,
+-	.min	= NULL,
++	.min	= &osnoise_min_runtime,
+ };
+ 
+ /*
+@@ -2661,7 +2667,7 @@ static struct trace_min_max_param osnoise_runtime = {
+ static struct trace_min_max_param osnoise_period = {
+ 	.lock	= &interface_lock,
+ 	.val	= &osnoise_data.sample_period,
+-	.max	= NULL,
++	.max	= &osnoise_max_period,
+ 	.min	= &osnoise_data.sample_runtime,
+ };
+ 
+diff --git a/kernel/trace/trace_output.c b/kernel/trace/trace_output.c
+index 0850b3ad5707..afc89f235a30 100644
+--- a/kernel/trace/trace_output.c
++++ b/kernel/trace/trace_output.c
+@@ -10,6 +10,7 @@
+ #include <linux/mutex.h>
+ #include <linux/ftrace.h>
+ #include <linux/kprobes.h>
++#include <linux/math64.h>
+ #include <linux/sched/clock.h>
+ #include <linux/sched/mm.h>
+ #include <linux/idr.h>
+@@ -1642,10 +1643,14 @@ trace_osnoise_print(struct trace_iterator *iter, int flags,
+ 	/*
+ 	 * compute the available % of cpu time.
+ 	 */
+-	net_runtime = field->runtime - field->noise;
+-	ratio = net_runtime * 10000000;
+-	do_div(ratio, field->runtime);
+-	ratio_dec = do_div(ratio, 100000);
++	ratio = 0;
++	ratio_dec = 0;
++	if (field->runtime) {
++		net_runtime = field->runtime - field->noise;
++		ratio = mul_u64_u64_div_u64(net_runtime, 10000000,
++					    field->runtime);
++		ratio_dec = do_div(ratio, 100000);
++	}
+ 
+ 	trace_seq_printf(s, "%llu %10llu %3llu.%05llu %7llu",
+ 			 field->runtime,
 -- 
 2.43.0
 
