@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409863;
-	b=N7i4Mq81WnmsQVOybUcxji4CRWDINJWDYMfd+OVhusL1lzVaVbxMcl/XmaaN4l0VS/Ji
-	 YIsXlVThfRTWTO/YnnjS84zJxdF26wwimgTDEWRBCL6cwVikiV8vXA83s+YsskZd9FO2u
-	 H1E+98pD9X4AaTt5MPHPwwHZfzH6Rqyc2nz95fTLuRVKFhezRtKoHVs7Sj09qBsEwRR+J
-	 VLS8fU4bk1VTg/uoAk6hIQ3pAt6dxtNWTY2BjnELoOgZhKKNzWt26QkPkbEzBvvc2k5Uk
-	 PCovT62Q3sz+UMOkKxPou6M2Vg3ttuyKDOJ1o/YIeUP7DZuQePS+ZBsMK9jZhrHS++Q==
+	t=1796409909;
+	b=wg5LigDlAnWm+GVYBLUgT7qWBNroCNztdz6pjNV9vf+wXRj6LClgSYra7ZIJjyKIp/uF
+	 LMXS5ihKNISNU5VoZ8Ysudii7HGHgTROjL09oDxKq2DaGslJzbac10KtIaKyCV1aUqhrj
+	 DIeeDj1RhW/J6o4O4vpQBOJPs8RewRgcYZzt7/SWxFp3EbDk17Z5Oc3xn/N+CRJICrd8T
+	 gOUppIVbf7wcAYg8prY7ZXXSQi3Md6YP/KJOL5d1bMv7YLtY5nL/k1UDjU9yd4+6FcLYS
+	 rSIMFiZsYcP7ecIhh2GoaqDhlJ1+8PLEf3I6XX9KOahvkF02G2O55rkZdh8HGFWtsGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409909;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,57 +15,57 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=a8Cnx65Vp+joBdF7kWcPff9O1RzU+pA5GNk33u4aEp4=;
-	b=wX/ab/g/V6U8IsLFe8CIQSjFqdOT3Kx/H93QI2iBcHEaU+zcY2tsS2FLZqvpgBpaxRbH
-	 ye+KX4pG2GQ8ISZsmztj9pVMmC/P25e/gBrbK6sH3IKAtgTa3T4ukBwMm6aYYuN2GvORS
-	 jHEhxZiZi6H6H6HA8Xf4P7lbVmv6jqwF4ey+QRt66PKCoWTzIYEV6w96nd/ebDMhyhnRh
-	 UpLaZacMb7PlSnGkztB4kJTuX1/9PnRUnq7gOI0qPLmQGgGQ6/pdkRPgEQ5kx3wvjGy5B
-	 CEABIAiHwrM2DqD3EEMjSxMHb6yY4NrgPCl0uv8Zvhyp2e4Cw9sMWwmdDZZ5GX/40vA==
+	bh=hlScasTdeI6RlNorGHfK7osb4HqZWBvsAyl6qmF4GgY=;
+	b=0aMjqE43AOTVlebzUeEm7nYHtgHiBhP1nhWlPwcpL0fsZgtcjvcw16OKPci1gls7K11r
+	 hVbLKT+KjYZjqWEkeHUIl4y9hPEgQaabVxgw6X6UUGYTvMiwFbtC7PjgiLiqvijnFrAxQ
+	 Mcx/BeQzrd+ins1LJINjGbkCDVqxRWDa4MaZrR+lZ7Gak0FFUBTDgq4c6X+D3mgCi54f9
+	 D4VJuc+aBrvV49VR7IxNQTv9GsOAdyD9zZ+zmm0ACqOFJDH0IcN9cPEslYEVWuOKm00NF
+	 MymOpj6REkS/9MLZpi9XSxZT7wp59zJyk3026lYzx5c5Wb1WFJ6YdHRg7b4OfSMVLpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=gGd6qb0X;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=M+4ugp4d;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 352A5606A332
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 18:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 352A5606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDD8606A682
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 18:45:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DDD8606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=gGd6qb0X
-Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=M+4ugp4d
+Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
 	by cmsmtp with ESMTPS
-	id ZTnNxraUo4vCDZYGcxnu3s; Fri, 04 Dec 2026 18:44:22 +0000
+	id ZVtbxqf1nRiNxZYHMxzhDc; Fri, 04 Dec 2026 18:45:08 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id ZYGaxhFwwZHbuZYGbx9YGp; Fri, 04 Dec 2026 18:44:21 +0000
-X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b130a06
+	id ZYHMxpsdDI1BWZYHMx80WB; Fri, 04 Dec 2026 18:45:08 +0000
+X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b130a34
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=Tyiqv8tWu3tzZt3Fp5UA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=bff5apkjzB8MOEjZUDcA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=a8Cnx65Vp+joBdF7kWcPff9O1RzU+pA5GNk33u4aEp4=; b=gGd6qb0XrVSt
-	5jojBjbnqe8SgYV36eRCDYf03z16TrrX+uorYuwkR9m6TyoZM4Yy9Rq3SoLJbLG4Su4vGhSxKcIhq
-	TgwBUAyTC0H+EIOhtk7+03f+wHApdaF9CxaIynrMJ8BKK2cwj0lorRXzaeURRxhMaS1o4JmXTtxiX
-	wt1r8Q2rOl9zmCVkcMyIVK3NJaw1yYsFYz/XB9gmR0Zur2q/gbSIHnk0jRxKK67gDsuXgsLXy2Bz9
-	IgpI2FkTgA9CeaMiwZUIwzOJ2NoQA6szYra12ZK+SAjkloya4QaBn8XgespYwYhcPKedMUWM0dp7e
-	Xlvd4+mllZLUNL7owJezvw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60248)
+	List-Archive; bh=hlScasTdeI6RlNorGHfK7osb4HqZWBvsAyl6qmF4GgY=; b=M+4ugp4dMrln
+	R8tIZfOKynXRE3Q+JiSM+omLQjWQ8AQ1+pDxoIN24xJwY4g8k0Bf1AHLiRLEOSfwb+mIG5KKHmdug
+	qcFGPznjfS1jRrXst5xJSez8wsdlPqjo/KqXQV5nGzdJYQgL7f3pvSe5rKWUfXpPbrmPCjWXz2F7V
+	c52rSokosIRWPOmJFsdbh18nLlDC80UJJms/h0Yrbg+c9qrjuefqS90iyqXbLutiyOiaGh87sDUDF
+	mjGdPVT++92/9xR0kKpcJXj6VdmGv/vI0Lzogk3An+4iMTM/yE1sH+2gRVy5yxP3sw7fgoaHgmNnh
+	aWqQXh1hX3HC5aUghs3f7w==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:48776)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xZYGZ-00000002q5T-2BJr;
-	Sat, 05 Dec 2026 00:14:19 +0530
-Message-ID: <277fc59a-51ab-422e-ac41-b2c430e525d4@roeck-us.net>
-Date: Fri, 4 Dec 2026 10:44:15 -0800
+	id 1xZYHK-00000002qlj-437a;
+	Sat, 05 Dec 2026 00:15:07 +0530
+Message-ID: <ca889e3f-107c-4c19-9705-1ca786236c27@roeck-us.net>
+Date: Fri, 4 Dec 2026 10:45:03 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,22 +76,23 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 12/14] hwmon/macsmc: add more types
+Subject: Re: [PATCH 13/14] hwmon: add support for x86 macs in macsmc-hwmon
 To: sashiko-reviews@lists.linux.dev,
  Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Aditya Garg <aditya.garg@linux.dev>, Bjorn Helgaas <bhelgaas@google.com>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
- Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
- Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>,
- Neal Gompa <neal@gompa.dev>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ Aditya Garg <aditya.garg@linux.dev>, Andre Eikmeyer <dev@deq.rocks>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Hans de Goede <hansg@kernel.org>,
  =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
  Sebastian Reichel <sre@kernel.org>,
  Alexandre Belloni <alexandre.belloni@bootlin.com>,
@@ -107,8 +108,8 @@ Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
  linux-watchdog@vger.kernel.org, keyrings@vger.kernel.org,
  linux-security-module@vger.kernel.org
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-13-atharvatiwarilinuxdev@gmail.com>
- <sashiko-outbox-249988@kernel.org>
+ <20261204131619.5059-14-atharvatiwarilinuxdev@gmail.com>
+ <sashiko-outbox-250014@kernel.org>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -154,7 +155,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-249988@kernel.org>
+In-Reply-To: <sashiko-outbox-250014@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -165,34 +166,45 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xZYGZ-00000002q5T-2BJr
+X-Exim-ID: 1xZYHK-00000002qlj-437a
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:60248
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:48776
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 52
+X-Email-Count: 102
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfO+zxXDGUCF3eE2DtdjYD+vjLMFT+ZmhXa5UPFO3SvxwYYgCwlIBmMuKhnfcLM7NEvyGOm0EkRyy8SGxl+KBCkFH+R8rpOB1afp+/LGwe1sYl6//RK4B
- U/vRz5sy3PuCjEj+YA5L+bUQUQ1SxcqSzetyQvEVGlVfMZBQ4HO7Fo+RDaiwIpYx2AFhJN3MQQWgHwexaY5qDioiTCpNECV4v7UiX9AI9OJG+7D0/leup33U
+X-CMAE-Envelope: MS4xfLLr1SkVCprzinnIoUHqXUfK2+zluf5w3kndBcoU0AazHsZ4VcT9Dy1VtoodVQtbQKo6f3tpqzO9IZ9/jWaVx06Y0Yu+USHaI1NlRwGR8NsbhVOb6Tpx
+ FFC8fpd5iqYWGZ0CeGGzb9eK7hXZgxNfOGYJoZMj5Zv06kV/6rbs5I5QGuyK5Iy4FY6W6F/bCvlCVx5KQL+IMs6CCREMu2ykPn3+FKVpCBOThgiN/+WGJsv0
 
-On 12/4/26 06:37, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
+On 12/4/26 06:48, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 11 potential
 > issues to consider:
-> - [High] hwmon: (macsmc) missing endian conversion in
->    macsmc_hwmon_read_key()
-> - [Medium] hwmon: (macsmc) unclamped s64 to long truncation in
->    macsmc_hwmon_read_key()
-> - [Low] hwmon: macsmc: sparse __be16 type mismatches on SMC fixed-point
->    I/O
-> - [Low] hwmon: macsmc: duplicate fixed-point decoding in
->    macsmc_hwmon_read_key()
-> - [Low] hwmon: missing range check for fpe2 write in
->    macsmc_hwmon_write_key()
+> - [High] hwmon: macsmc: NULL pointer dereference in DT sensor label
+>    handling
+> - [High] hwmon: macsmc: redundant SMC probes cause multi-minute PIO
+>    probe stalls
+> - [Medium] hwmon: macsmc: uninitialized count read in
+>    macsmc_hwmon_populate_sensors_acpi()
+> - [Medium] hwmon: macsmc: heap OOB write in
+>    macsmc_hwmon_register_sensors_acpi()
+> - [Medium] hwmon: macsmc: invalid sensor keys and missing key validation
+>    on ACPI
+> - [Medium] hwmon: macsmc: unvalidated F%dID read and fatal optional fan
+>    key errors
+> - [Medium] hwmon: macsmc: missing big-endian conversion for integer keys
+>    on ACPI
+> - [Medium] hwmon: macsmc_hwmon_resume() skips FS! and target restore,
+>    uses legacy PM
+> - [Low] hwmon: macsmc: outdated docs, MODULE_DESCRIPTION, and whitespace
+>    changes
+> - [Low] hwmon: macsmc: u16/__be16 mismatch in
+>    macsmc_hwmon_write_old_fan_manual()
+> - [Low] hwmon: macsmc-hwmon uses deprecated legacy
+>    platform_driver.resume callback
 > --
-> 
 
 Too much for me to even look at. Please fix.
 
