@@ -1,49 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796338287;
-	b=qfBbgz2fNfoJsPPv7w6IeW3JNttd9RXIilf+taLmvhWziOR5BRhFG7VaTnSUZ6y8sqRC
-	 ov/rquwRTMdvCMg30Z/TB763AT56m3qLoU7+jOLGygPiVyqIpbTyUslSZHq3SgxhjCnWD
-	 B71SuAFwsuDEP+fxTGAZdRyvOhSQCqgnWgd7Ni6zca9sPJFjs5dntp9+64w1uj41Cm7hT
-	 VrEHTk6Zq3t694ZAzyCLR5zaa5Jtw+7EmFmBm0JmZIQDrRp7nvIf9vlSfLHaEgQTHWOBk
-	 fdSVz9u6acm+oApLnJl5KXZIgrrMxE0/jeS9wzBjOHg+2jv1oNXbep8y/moIhWX3Mnw==
+	t=1796342701;
+	b=ds37CTP6r8fsHW7k1gJ53gHkFBeMOwp2DZbz9Uzv6E9j9alMVfsPdSSCpOVEgG95LJFT
+	 8mn1JA7sE45BgLPNJSgYzy07jDWgu9LwG8ooPA17ENHkAqL5Kqij2TNdtstYMxuRxg2SE
+	 mR3srPAF/MibB1mgYQzhfXahozmty1TInmOOfWOyuf/aa+VMyn0E0FKmvfj2C8Ssc/Xzr
+	 yKBzY9pWmh7cg1EmUGvaw+EcAGvG6AwgrSu29Lrp3nhWVxKki/tYiV9qn5XSy8+Y1GeJR
+	 xSSQ761Exiylj37uKFRx8IlHWmS+h7UcjbdM4o7McwHn+lAHEO5MshtRsNfwmPKGMTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796338287;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=EMHHjxhnkjCc0c4Zqu6sQMCxHzZoGIMY5rDt4ubTSks=;
-	b=WhBTBkoN20iMLUv0InUDob4ChAb/MTpK/q9wY3g265T0GE1ZKb97IOOgq9shpCkMnsaS
-	 /f9Av9wg5Of2MBWVNvKs/PBFOGYAx7qZJcJ/tiq4i6anhJAybqr1fD2nTXPwF75+74cCT
-	 4j2yQawlDM7kvF52DTaBrqO3ZSj8cRywoz+qiaPD0Ib99NuyBf/MMfITsm4ZABH83d3wO
-	 9kwXpS1DfZd7vAk9xBhjGcjKKcEGLf+5Jpb65y7B31Aa0rXTrsg0A0kz+dvP2pGL5D7Ft
-	 htIKygQJIIVTzj4Ac6IExczk/1+mjGcTP0KhZEh6LExirJalOGle4zPY+uhjJZMCpDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342701;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type;
+	bh=BVhLFxYxZTG26CxDUcUOf6tI0b3ZiPA9l69sbjVHRr0=;
+	b=T6qHtI8U9MB03pgPxpZUoAM2V+txDi++GI39C04XGQ5b1AzR15Bi1eFVCMY4L44jv7u5
+	 0No0icOuO1AIVb3g+QLNIop1f4q28Q+Mip/ZD0S4aUgVE74QUhASEgq1JUbh7przPecAA
+	 l1PUvGojISoh92IPX0Q1RxndBHoTKTFguJMmCJb1iYca7nGeYFJ1ekC4ibAmIR7dGZ3aQ
+	 Wdcr3vm2xDMwEl8s4BPaIMkh5HAZVWHfp8kqtT5nNig1AdjVqLp1z+A3PskArLZJ+aZss
+	 2zsg9GB9s/2SXAJR+K3NW9mypBcso6G3oNCD1tUaL23nLPz+aIEECz87LfziSX1Q7mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HqPlfEvp;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AA7EE606A32C;
-	Thu,  3 Dec 2026 22:51:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA7EE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eksWCMW2;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF77F606A32C
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 00:05:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF77F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HqPlfEvp
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B27501477;
-	Thu,  3 Dec 2026 14:51:15 -0800 (PST)
-Received: from [10.57.33.131] (unknown [10.57.33.131])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DF7253F7D8;
-	Thu,  3 Dec 2026 14:51:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796338278; bh=EhyAAXq6dB5nS+jseEPtIrjljqqU7/VT2A0QRghZVWQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=HqPlfEvpsdoV3aGMZd2vv9PvIQy83brpS59WQynT8ZRMJSxxq7yvWs/E2FF95NhcR
-	 /8wk+hd5kKClXztm9MqFwSjv/ju/zCuN6Fe0JvYM5UvRUQ7RIhFCpqJ3y7At2SGtRL
-	 27RlHrpQqZjlvNDlh6ptAmP43LVz9c4jaLM37Vp0=
-Message-ID: <b58dd64c-58fa-47e8-b9f5-649b806e890c@arm.com>
-Date: Thu, 3 Dec 2026 22:51:14 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=eksWCMW2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796342699;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BVhLFxYxZTG26CxDUcUOf6tI0b3ZiPA9l69sbjVHRr0=;
+	b=eksWCMW29x0ufetEnaNrGszNTgeCvqHOPTjy4HtKlndBEVVgmzFcbOeU1NJyun7WlyQji5
+	L7SdDYQ0w8TmIYLutW14VZ1F3XUO2PKian6c2YWIsNG2zzEONrx9okjVEbJPoqIW8+r8mk
+	JxI1t7Q+t7QRDtgIhIhd6/qPxer/HCk=
+X-MC-Rep: binary re single
+Received: from mail-yx1-f69.google.com (mail-yx1-f69.google.com
+ [74.125.224.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-152-0KBt8r9pO2G7iBVBIXhwLA-1; Fri, 4 Dec 2026 00:04:57 +0000
+X-MC-Unique: 0KBt8r9pO2G7iBVBIXhwLA-1
+X-Mimecast-MFC-AGG-ID: 0KBt8r9pO2G7iBVBIXhwLA_1796342697
+Received: by mail-yx1-f69.google.com with SMTP id 956f58d0204a3-679b648598bso713594d50.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 16:04:57 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796342697; x=1796947497;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=BVhLFxYxZTG26CxDUcUOf6tI0b3ZiPA9l69sbjVHRr0=;
+        b=pg69oz7lt3okHgdb65rUW9d6KN7uCYzkB4WeD11m4D/O/029D6tEP6Pvb4uAI0TMjJ
+         0UetBiEtSdS96lp+LkEreceg4rcaUjcxE2FzUosltny2nerXYhLm1/T0K1y2nIhPTFNV
+         Izn0smASbomL5z8/rcklSBLcCJJ/FtoyROzvXLXPhF0f+ggITJnRVBHoPOF+HA5dR8tj
+         gkeI1mdh9MPrL5Jv7xogEo7JZWGFZRiSgHxxEdtcPNdzSu+eScgW4JU28yVyDavQYrIL
+         nffADSY5sCH4b/DOk/Wg8QYX+CIYVwU7N0WN4GRH9jaZvDdq3OIylR9M1fN5DAetzAPl
+         Pd3w==
+X-Forwarded-Encrypted: i=1; AL+hErH/Nr78AI8kyIGLkItZJv3EIQe6V0XK7TYx7rhu1MWwD+TF4cOR6khHYuSHXd9VkX6wCCuPALxAjDapN5bxgnM=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+JgE6NOfb0FAt1iGt7c8llP+3i1iy4uXvc93A6ajNXnWJU5qUs
+	6yDynRf3R8SB3pleDXXbn/dwzayPjfnIz4s5lCLN/K1jJ/06+2NMOv/75bZTc+wpC7r+0fdPAm9
+	mEPc3e+gHCi/p6yF6/rgCcQzSB59lw+xkS+Ykk6jn4eSuRAjO9vjzD5ZeSpb3OK1VXPsisqkGAO
+	+n6wCtNuVSMO1P7sOOkwl1n2BXnAJp6p/xKAL5Tv1q8VuP
+X-Gm-Gg: AZFdTZcdMoUuztUvBq5IL5AZFmVkodSNTHchoqi8mc3giXCsE8KS9T5sV/YYBVxJeTR
+	s6xfVNpGyQnmFx96vTnEQ0moqP1B76sWwqTLrqg73ZLAW+auUqq2+b3vf+Rov1RuNd5VpHIqKcf
+	jWHENJCtHRWBJoixaG9rmn/mdxdJ4upStxv7DYnEm2Kpr806zuAsshkkV0PRmjZGJIwzLknCWou
+	/zlOXWyMTIXBY3+uajhngMrEnSVXultx0xRYZxvL1wnhg==
+X-Received: by 2002:a05:690e:169f:b0:67d:b6d4:444 with SMTP id 956f58d0204a3-67f7242cecbmr263840d50.34.1796342697172;
+        Thu, 03 Dec 2026 16:04:57 -0800 (PST)
+X-Received: by 2002:a05:690e:169f:b0:67d:b6d4:444 with SMTP id
+ 956f58d0204a3-67f7242cecbmr263816d50.34.1796342696625; Thu, 03 Dec 2026
+ 16:04:56 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -53,219 +89,98 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
-Content-Language: en-GB
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
- Marc Zyngier <maz@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Will Deacon <will@kernel.org>, Gavin Shan <gshan@redhat.com>
-References: <20261203190500.429721-1-suzuki.poulose@arm.com>
- <20261203190500.429721-2-suzuki.poulose@arm.com>
- <sashiko-outbox-248492@kernel.org>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <sashiko-outbox-248492@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <179632380570.3852104.9882872917590234700@skku.edu>
+In-Reply-To: <179632380570.3852104.9882872917590234700@skku.edu>
+From: Andreas Gruenbacher <agruenba@redhat.com>
+Date: Fri, 4 Dec 2026 01:04:45 +0100
+X-Gm-Features: Aa3M54qsmAq1HHodAOcGklhTZy5VlhCFCPgqSp9FfF5VG30_oEcxF42iFA7SZ2s
+Message-ID: <CAHc6FU5Oqp5daz5FamOJ=MiCAX2n65FgTXJLid9W03SAa=20TQ@mail.gmail.com>
+Subject: Re: [PATCH v2] gfs2: validate log descriptor tag counts during replay
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: David Teigland <teigland@redhat.com>, Steven Whitehouse <swhiteho@redhat.com>, 
+	sashiko-reviews@lists.linux.dev, gfs2@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: RU5nWh0GNtuSrVblh1jVzss9VXdX9NZpW5Iu1yurNBQ_1796342697
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
 
-On 03/12/2026 19:23, sashiko-bot@kernel.org wrote:
- > Thank you for your contribution! Sashiko AI review found 4 potential
- > issues to consider:
- > - [High] firmware: arm_rmm: rmm_activate() bypasses kexec and kdump RMM
- >    guard
- > - [High] firmware: arm_rmm: rmm_activate() races with hibernation and
- >    /dev/snapshot
- > - [Medium] firmware: arm_rmm: rmi_init_memory() lacks mem_hotplug_lock
- >    at runtime
- > - [Medium] firmware: arm_rmm: rmi_init_metadata() fails on hotplugged
- >    movable/offline RAM
- > --
- >
- > commit 3e173959956ecb18d9c76645df94a185af047180
- > Author: Suzuki K Poulose <suzuki.poulose@arm.com>
- >
- > firmware: arm_rmm: Delay RMM activation
- >
- > This commit delays RMM activation from subsys_initcall(arm64_init_rmi) to
- > an on-demand rmm_activate() call serialized by rmm_mutex, leaving 
-boot-time
- > initialization to version negotiation, feature reading, and 
-configuration.
- >
- >> diff --git a/drivers/firmware/arm_rmm/rmi.c 
-b/drivers/firmware/arm_rmm/rmi.c
- >> index 77255a90e0a65..8e53d4ff9ade7 100644
- >> --- a/drivers/firmware/arm_rmm/rmi.c
- >> +++ b/drivers/firmware/arm_rmm/rmi.c
- >
- > [ ... ]
- >
- >> @@ -1081,23 +1084,10 @@ static int rmi_init_memory(void)
- >>   	return register_memory_notifier(&rmi_memory_nb);
- >>   }
- >>
- >> -static int __init arm64_init_rmi(void)
- >> +static int rmm_do_activate(void)
- >>   {
- >>   	int ret;
- >>
- >> -	/* If we can't agree on the RMI ABI version, don't proceed further */
- >> -	ret = rmi_check_version();
- >> -	if (ret)
- >> -		return ret;
- >> -
- >> -	ret = rmi_read_features();
- >> -	if (ret)
- >> -		return ret;
- >> -
- >> -	ret = rmi_configure();
- >> -	if (ret)
- >> -		return ret;
- >> -
- >>   	/* Activate the RMM */
- >>   	struct rmi_sro_state *sro __free(kfree) = kmalloc_obj(*sro);
- >>   	if (!sro)
- >
- > [Severity: Medium]
- > Can rmi_init_memory() race with memory hotplug now that rmm_do_activate()
- > runs it at runtime?
- >
- > On arm64 (CONFIG_ARCH_KEEP_MEMBLOCK=y), __add_memory_resource() updates
- > memblock.memory under mem_hotplug_lock, while rmi_init_metadata() 
-walks it
- > with for_each_mem_region() without holding get_online_mems():
- >
- > CPU0                                CPU1
- > rmm_do_activate()
- >    rmi_init_memory()
- >      rmi_init_metadata()
- >        for_each_mem_region(r)
- >          rmi_prepare_memory(...)
- >                                      __add_memory_resource()
- >                                        mem_hotplug_begin()
- >                                        memblock_add_node(...)
- >                                          memblock_double_array()
- >                                            kfree(old_array)
- >        r++ / dereference r           <-- use-after-free
- >
- > Because for_each_mem_region() also re-reads memblock.memory.regions on
- > each iteration, comparing the old pointer against the new array bounds
- > results in an out-of-bounds walk.
- > > Separately, memory hot-added and onlined via online_pages() between
- > rmi_init_metadata() and register_memory_notifier(&rmi_memory_nb) misses
- > MEM_GOING_ONLINE and bypasses rmi_prepare_memory().  Holding
- > get_online_mems() / put_online_mems() across both calls in
- > rmi_init_memory() would close both races.
- >
+Hello,
 
-Ack
+On Thu, 3 Dec 2026 at 20:52, Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
+> Journal replay trusts ld_data1 as the number of metadata or journaled-data
+> tags stored after a log descriptor. A corrupt journal can advertise more
+> tags than fit in the descriptor block, making the replay scanners read
+> beyond the buffer.
+>
+> Validate the format-specific tag capacity and the exact descriptor length
+> before the replay-pass check. Besides protecting the tag scan in pass 1,
+> this prevents pass 0 from advancing with an invalid or zero ld_length.
 
- > [Severity: Medium]
- > Does running rmi_init_metadata() at runtime regress systems with memory
- > hot-added before rmm_activate() is called?
- >
- > On arm64, __add_memory_resource() inserts hotplugged and driver-managed
- > memory (such as CXL or DAX kmem) into memblock.memory even when it stays
- > offline or is onlined into ZONE_MOVABLE.  Commit 06898e5320b5 ("firmware:
- > arm_rmm: hotplug: Skip memory added to ZONE_MOVABLE") exempted
- > ZONE_MOVABLE ranges in rmi_memory_notifier(), but rmi_init_metadata()
- > only skips memblock_is_nomap(r) and calls rmi_prepare_memory() on every
- > other memblock.memory region.
- >
- > If any pre-activation offline or ZONE_MOVABLE region lacks RMM fine
- > granule tracking or firmware-managed L1 GPTs, rmi_prepare_memory() fails
- > and rmm_activate() clears rmm_ready_for_activation, permanently disabling
- > RMM for the rest of the boot.
- >
- >> @@ -1123,6 +1113,54 @@ static int __init arm64_init_rmi(void)
- >>   	/* Mark the RMM is usable */
- >>   	WRITE_ONCE(arm64_rmi_is_available, true);
- >>   	pr_info("RMI configured\n");
- >> +	return 0;
- >> +}
- >> +
- >> +
- >> +/*
- >> + * rmm_activate - Activate the RMM if it is usable.
- >> + *
- >> + * Returns 0 on success. i.e., when the RMM has been activated (or 
-is already
- >> + * ACTIVE).
- >> + */
- >> +int rmm_activate(void)
- >> +{
- >> +	int ret;
- >> +
- >> +	guard(mutex)(&rmm_mutex);
- >> +
- >> +	if (!READ_ONCE(rmm_ready_for_activation))
- >> +		return -ENXIO;
- >> +	if (READ_ONCE(arm64_rmi_is_available))
- >> +		return 0;
- >> +	if (READ_ONCE(arm64_rmm_active))
- >> +		return -ENXIO;
- >> +	ret = rmm_do_activate();
- >> +	if (ret)
- >> +		rmm_ready_for_activation = false;
- >> +	return ret;
- >> +}
- >> +EXPORT_SYMBOL_GPL(rmm_activate);
- >
- > [Severity: High]
- > Can rmm_activate() bypass the kexec and kdump guard when an image is
- > preloaded before RMM activation?
+I see where you're going. Shouldn't revoke_lo_scan_elements() receive
+similar consistency checks even if it doesn't overrun any buffers?
 
-  We expect the users, KVM to activate at boot. On arm64,
-KVM is always builtin. The PCI TSM IDE driver, not sure if that can
-be built as a module and can be used without KVM. Anyways, I can
-make this safe by using something like a refcount on RMM activation
-"blockers"
+Thanks,
+Andreas
 
-
-Suzuki
-
-
- >
- > Commit fe4a24613bc2 ("arm64: Block hibernate and kexec while RMM is
- > active") only checks is_rmm_active() in machine_kexec_prepare() at image
- > load time.  With activation delayed past boot, kdump.service (or 
-kexec -l)
- > can load kexec_crash_image or kexec_image while arm64_rmm_active is still
- > false.  Because rmm_activate() neither synchronizes with kexec_trylock()
- > nor checks for loaded images, and kernel_kexec() / __crash_kexec() /
- > machine_kexec() never re-check is_rmm_active(), entering the preloaded
- > kernel with active RMM and delegated Realm PAS pages will cause fatal
- > Granule Protection Faults.
- >
- > There is also a concurrent race between unlocked is_rmm_active() in
- > machine_kexec_prepare() and rmm_do_activate(), which donates granules in
- > SMC_RMI_RMM_ACTIVATE before setting arm64_rmm_active to true.
- >
- > [Severity: High]
- > Does rmm_activate() race with hibernation and /dev/snapshot now that
- > arm64_rmm_active can transition to true at runtime?
- >
- > arch_hibernation_available() returns !is_rmm_active(), but hibernate()
- > checks hibernation_available() once before lock_system_sleep(),
- > pm_sleep_fs_sync(), and freeze_processes(), and never re-checks it before
- > hibernation_snapshot():
- >
- > CPU0                                CPU1
- > hibernate()
- >    hibernation_available() -> true
- >    lock_system_sleep()
- >    pm_sleep_fs_sync()
- >                                      rmm_activate()
- >                                        SMC_RMI_RMM_ACTIVATE
- >                                        arm64_rmm_active = true
- >    hibernation_snapshot()            <-- fatal GPF on Realm PAS pages
- >
- > Similarly, snapshot_open() checks hibernation_available() only when
- > /dev/snapshot is opened, so a subsequent SNAPSHOT_CREATE_IMAGE or
- > SNAPSHOT_ATOMIC_RESTORE ioctl proceeds after rmm_activate() has already
- > donated or delegated pages.  Synchronizing rmm_activate() with
- > lock_system_sleep() / hibernation_in_progress() (or a PM notifier for
- > PM_HIBERNATION_PREPARE and PM_RESTORE_PREPARE) would prevent RMM
- > activation from overlapping hibernation.
- >
+> Fixes: b3b94faa5fe5 ("[GFS2] The core of GFS2")
+> Fixes: 18ec7d5c3f43 ("[GFS2] Make journaled data files identical to normal files on disk")
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> ---
+> Changes in v2:
+> - Perform the length checks in pass 0 as well as pass 1, as suggested by
+>   the Sashiko review.
+> - Add the introducing commit for databuf_lo_scan_elements() to Fixes.
+>
+> v1: https://lore.kernel.org/all/179620509057.2012504.1338760759852960966@skku.edu/
+>
+> The issue was found by an LLM-guided test generator that we are
+> developing as a research prototype.
+>
+> A reproducer is available on request.
+>
+>  fs/gfs2/lops.c | 15 +++++++++++++--
+>  1 file changed, 13 insertions(+), 2 deletions(-)
+>
+> diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
+> index 657edd406dd1..61cc39db4437 100644
+> --- a/fs/gfs2/lops.c
+> +++ b/fs/gfs2/lops.c
+> @@ -790,7 +790,12 @@ static int buf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+>         u64 blkno;
+>         int error = 0;
+>
+> -       if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
+> +       if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
+> +               return 0;
+> +       if (blks > buf_limit(sdp) ||
+> +           be32_to_cpu(ld->ld_length) != blks + 1)
+> +               return -EIO;
+> +       if (pass != 1)
+>                 return 0;
+>
+>         gfs2_replay_incr_blk(jd, &start);
+> @@ -1000,13 +1005,19 @@ static int databuf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+>                                     __be64 *ptr, int pass)
+>  {
+>         struct gfs2_glock *gl = gfs2_inode_glock(jd->jd_inode);
+> +       struct gfs2_sbd *sdp = GFS2_SB(jd->jd_inode);
+>         unsigned int blks = be32_to_cpu(ld->ld_data1);
+>         struct buffer_head *bh_log, *bh_ip;
+>         u64 blkno;
+>         u64 esc;
+>         int error = 0;
+>
+> -       if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
+> +       if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
+> +               return 0;
+> +       if (blks > databuf_limit(sdp) ||
+> +           be32_to_cpu(ld->ld_length) != blks + 1)
+> +               return -EIO;
+> +       if (pass != 1)
+>                 return 0;
+>
+>         gfs2_replay_incr_blk(jd, &start);
+> --
+> 2.43.0
+>
