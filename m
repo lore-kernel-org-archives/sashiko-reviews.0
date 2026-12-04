@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342918;
-	b=DFkaWtQGTR+v6m9V2nAxuYjvYClO3QuXxNufS5aQgzw4OeAw5+YiPRAlxlvW7Uncsb34
-	 OiX2kdCkzChMZjVI8HwkJ/A3fL94S7FGcKyQNloZsJZjG9Et3XUcqMQvJlGekkCw+Yg64
-	 s9RqQI+U91x5tO1GFnYKGZ5bxRWNF/B6gv3PqtOXXApCwEzMoUD0waVm6SKjFKJMkt5zb
-	 wXWADzWx75u4+Q485S2+vaPniG4ASK4PVkD21Bhx2Lg+ATdYF2bw/Jy29L7IgxzUzJERs
-	 hcpsd1AM8SuJiVYFktpaYa/EyJlZRmoAGtFypTRCoavciBNQfddnzxNl6gditZx4NMw==
+	t=1796343784;
+	b=4qIFNAc7lsFOy5pPh/Bv+GucvSbzD/+vb6zYZJ8f3hbaU2ir2Jw+r2s8Y1PIWBjLOTqa
+	 wJC4Pt/y41CzZAywvx8+FHU1uxZFj7ypcfoK0U1YsHLazytDU0X3X16StygzQobmMFUQw
+	 s+lHFYFiw/LDWp6jZTKpeuYo0aMtA9s8FzoeW+UVQrISQLeDZAyRmhKGFTg1jjpbojh2B
+	 85Qsvtlqai6/0Q96aS7uuTwOrKvbGCbh1nZR2n6gsnSBTjhR3WOAHr3SApMz3ynCAdbgn
+	 HJUB6SxSlp9BKrTa8QRP66J8zASqfEI6OMkzWMGjsrD/mXoiw3t91TJPnVcWYZuQJ1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796343784;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=y3b3D+8e+BoIl41Og4yHqGRG2/pQWuuOxWsII8m4Kyo=;
-	b=NMzrk09d0xYlpsa3UN+PgrKkkpV5gnlhZUF5MUwnQvQjlKfBp70nEs6vpCwUhybGK5rO
-	 VQ9nhv3gmo6iFdj4uBmWytLIskj0QosUWePJu8nMIySmyHGbhGTJvWS9HceFEGUro69UE
-	 jVvCATvpCh3kk4vVcO6bdzHVuqT7YR73E1lGASEzBPtibW7aIO4C4W7RWscz6ZWaOw4vT
-	 013a78Pf1NORfTExi/0V87j78ah9gqPBHSJsKjNLinDvrb9Y0h0optyaZ2oNXoZuH+xph
-	 Mzb6OAtg+9xIWr9SjzRdKYaQx/GGQntNwAdZaixIdPBMpWs95efqzfAYewrAAhPyt2Q==
+	bh=7uzK0jRNos2bph9a8D/CnOztjtp94FaUlL1BiWXxnf4=;
+	b=xQ96mRhMJ/CxlLsuzmw1MG0X78hnvaBqKtdjmkSBfhIIcUhiMcZWM5KtYSE8Ande2mtO
+	 lu9DQ5LVWr9HklkFsbnbMB96qCF6IZfRf/yr64kWKcsFSO1QsmO0xL+Vmk1EmujAGv5/p
+	 szBKAn3wNXwpnooa0HYs37GoPNbmDXZsNUIt27AFtO9bjHPMP6bWu5CJwp1YNP5roPvdK
+	 nrteIrfnJOUwYBkWGaQeEerXiZQ/lVjINe1WPYDxx6vDvn5rAwVRb3q9uHVhlZ1xFRYW5
+	 o2UnFmV1kFMVHrbyhu8q+p0lHSuu3EJyOBnzr8sdcSJcibrXUTRp1fp4DRbNQBWdb/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNNnDfgI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNwfhltl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC290606A322
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 00:08:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E829606A322
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 00:23:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNNnDfgI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4543E1F000CE;
-	Fri,  4 Dec 2026 00:08:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNwfhltl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D72991F000C2;
+	Fri,  4 Dec 2026 00:23:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796342917;
-	bh=y3b3D+8e+BoIl41Og4yHqGRG2/pQWuuOxWsII8m4Kyo=;
+	s=k20260515; t=1796343784;
+	bh=7uzK0jRNos2bph9a8D/CnOztjtp94FaUlL1BiWXxnf4=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=nNNnDfgIrPsII9FrCHx1DPF7m7sQpFLJLzHtP8PBZ9kiJ4yLEHKkkzKFxTbf7EFvf
-	 Oo8P6ijxuSl4nVL2XJVlBvUf6j7F5s3Yi5QZ1TRxEkQFGRPdKBU8477SELYK+ldg31
-	 LDvcPTHdXdeb1lGcG4s0ajFadoox4+W9rJY4lU/5sjwldgriJGk79fYlPC6c4MxXrs
-	 Tr5HAi6FeJoMsJXfcHvyUlFL1IHwEqkgtAnbpx6oD6hP4OuA7mQ3TAAnN4/HV7cJGy
-	 XHaIKn4a1h8XT9EfUhlY8h9G6+dbI4qIhEVNddeg8ZoH8B+p0ztntymZm0ak4SbmP2
-	 AelucsryItgMg==
+	b=ZNwfhltlXzx7zXpnqkQSDkB7F6/Yh/zdf7xfBhWvUkSbveIkYUT7264dNvhclQxwf
+	 IB3GshAOYkzSw2vIii/OIebaLOMN0ATuvbCpBqzc10/3uGP8rNyjrw3ByeTQQOa7jr
+	 lddpqBHQrwLOCc36Y6iEiql9nRN8g+XdAe/ux0oHCQR/pEyTkJQ92QBm8x01WTBsXZ
+	 C7CEQAdCzrC98/WuEnKgmiW4ZWJaAyJv3cPDC1JqgF+xD0bbv/tW5q9JYZpEIOYdwP
+	 Avp2+M0xDRN4UywGboGHP8hIoZtFTQqaeE1uARZnxwHocVpJvTGa3+WRInTWnX9QxU
+	 WSKUS/yXpqsRw==
 Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id AE687780043;
-	Thu,  3 Dec 2026 19:08:36 -0500 (EST)
+	by mailfauth.stl.internal (Postfix) with ESMTP id 253E7780043;
+	Thu,  3 Dec 2026 19:23:03 -0500 (EST)
 Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 19:08:36 -0500
-X-ME-Sender: <xms:hAQSa0aiZ0myIgEqhy9vIsNnYNvZ_2jcPEFqPocp9jk5QDIremWP0w>
-    <xme:hAQSa6PPAYURdQws9bPZ99LJMp4PfDas9nNKCi1tiPvpmcO9IF-wxGRI9t6dIPRYU
-    evjDByFCT1eovJMCLDNOwbOGi0UpTxWmre53T04_hLNP4e_ctWxio7YHQ>
-X-ME-Proxy-Cause: dmFkZTFMyhe/l28pPjPmZygHbvwux7Igqs9mJhxxNmxZ5srm6bzoRgkirWJ/bnIJu1UrHN
-    sMws7qaMMbI0P6xql3GxCK9o4TAcmYD6wg9KwtP5A4CLqur+Nk7NCbESLErdTuEwi6B0V8
-    Hq064X8D7oNI8TkE67IvMtdJmnypqgcGxVCPldKIFaYMsdHF0uFEqIX4E05fSnnLOM9JAD
-    xm2+DbeSckYWLqnLHcLo0czFtcGcGDq8HoJydb9wvIa9e2tAGPFwn5dJDG2+fIzqTAug2X
-    ZuKu4Kav9VW3jhNKv2XUIGEXhgd2COnmbnZMl316ESncA9TN3AZ/8aGlL4b3aN/jgM9/XA
-    d/JaFRaqrl01lOCzg8UlPzys/MQEFQuLCGcjVPKvAFhYpPlFpTGWLVon+8n3FpU6VI2BPy
-    Sc0lBqeCTbG1KQWlY1nFlkTTECtpgJD2whT9QNnE6i16dJCMP0TLPXEdODxq0SrZz0NqPa
-    fZJsYdRlFc4fA0iwA9mFEhEIMWB4UdMg6fUcJ8xIzaJR6altTXCK22yKpnplHcbf17zRt7
-    JtB0PBHCQVRjcKBhy46ftlSrgodoFj/5niO/863CbCjsElfkzKENWD/JVLklu9XqgZffzC
-    tGi8cPGOXNEEsqCUBGLmzNxgYptbJONzgKuypCDsFTozvpEj+5HAfj8mh3vQ
-X-ME-Proxy: <xmx:hAQSa8EEhJr6Avcix3Pe1BXRLghKNtfYo4-nSX7-DzuGjUBfWM5urg>
-    <xmx:hAQSa-rbVApw-6Tzkw-tllYzcYQxao0qYdxITzOvFtqufzaV98tUWA>
-    <xmx:hAQSa9at47F9_opA4ndL_vD9v7lfpbyAtcvnOP3AS85TwsN2zsbk-Q>
-    <xmx:hAQSa_Vml7CSwyfZkRA8GrKyggTAji4Of43wHFdo5_nOFzqABxJ6oQ>
-    <xmx:hAQSa-9q26Rh0t-_k9MA4LnPsrEEG1DBDtqznpHTEPExtnlrc8_ZNvuY>
+  by stl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 19:23:03 -0500
+X-ME-Sender: <xms:5gcSa2pDmnHb9pS-Y_8Eec6GX1Y7J7omr5GybU2iRod_8Avt3BfkfQ>
+    <xme:5gcSa_fDhuT1MyyPnyBw1da_1KFSt919bTjsEX-p7KaO50fJv3J2dsguJ8k98kg3B
+    Fq2IFCiG0_SxDegfsOmkHsDwqtEgF-YmSDn8msyn6MICi0q9ki5VM2Y>
+X-ME-Proxy-Cause: dmFkZTGQ+vHtzDaBWeuBdgQY2lWcl/3C/FrpGmZgNSghM7f9dtClFnU83AMhqy5XzEdRhb
+    BtgqR1pngAUB4cBvpGbi08x5tMX4ZYJNOjBrac6HNaT70uc/2cG0pyEvdR0u2N2YdT8bhH
+    CE/QoQceFEwOUnhO0GPX9Ymk+fa+tfAS0PywglTZynUwyVIALRLtKFhiar/LAa+wEjHI4R
+    9J56Mcs36ZyTbhelkFuC1YqgcGL1bAofnn26hRd6yIR+WOZ0GDbzqhl6LR4EARfeXDpjUx
+    uCAQ9n4zGk4TX3fV9vWZ8BUXbjWVioNgD/BQGSBEucVqBQ9vtlK61o8ipW302+bucNHDn2
+    pSWiUKagvXzrKe0687yeKtJmnUXZn5Fsz8AIRhFtjMLzZxQKR9DSlQrYw3Ur08vsnseXYU
+    0nmdJwyH+UBcOnLE0UUzcogFPcIj3UWJWhAg7xR5M9ed1YTInP8wIKEaPhmut/4JPvnS6t
+    83qGT7GAkmcJHnI9hNp0reHNlRaOdlE7Mvkr5ezUw66XK9OU+09JsjPauLFTUBjw/oI4AJ
+    5np4QUs1ch3q5a7Gs6ouRVh+Pz3pq2jalvf5OMFgF5PACNDlt69i+OsWXgrmgZt/xFMQDz
+    zcFFIlZGPjpUZT8rIcnAafU2b0K1ltyJp8prElqoGg4mxLy73OV0jRaoI9YQ
+X-ME-Proxy: <xmx:5wcSa6_lkkFxboh_49maMQ7UHxfS3_8S7DCwo866DR6bm2BBbGXmOA>
+    <xmx:5wcSa0sjJNqIlesNqZ_hvQ-XauU1UwU33cNLt50C18uXlUfwdleiPg>
+    <xmx:5wcSa2r3ehRtQCQWaqXAOF0DOyEBLZLxmpOiSZJAuDpdZ5huOCrvZw>
+    <xmx:5wcSawqSFBWja23kWURBp87bQSYPxLUjnIoMkNhKaiDmijRB00f2kQ>
+    <xmx:5wcSa9Z68kRDwL1nNmVJP-HVGL6QZLvveq2UBRFFk1JNiaJQ5O7qQjNn>
 Feedback-ID: iccae4b50:Fastmail
 Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 71363F60088; Thu,  3 Dec 2026 19:08:36 -0500 (EST)
+	id BD556F6008B; Thu,  3 Dec 2026 19:23:02 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
@@ -77,58 +77,86 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A19rPudyI6mZ
-Date: Thu, 03 Dec 2026 19:08:16 -0500
+X-ThreadId: AQxvcQjYGZiB
+Date: Thu, 03 Dec 2026 19:22:42 -0500
 From: "Chris Mason" <mason@kernel.org>
 To: "David Hildenbrand" <david@kernel.org>
 Cc: sashiko-reviews@lists.linux.dev, "Muchun Song" <muchun.song@linux.dev>,
  "Oscar Salvador" <osalvador@kernel.org>,
- "Andrew Morton" <akpm@linux-foundation.org>, linux-mm@kvack.org
-Message-Id: <1796334497.1.21.35@kernel.org>
-In-Reply-To: <c4f430d9-fd66-4206-91ea-40cc5ad3640c@kernel.org>
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "Hongfu Li" <lihongfu@kylinos.cn>,
+ "Naoya Horiguchi" <nao.horiguchi@gmail.com>, linux-mm@kvack.org
+Message-Id: <1796337278.1.9.35@kernel.org>
+In-Reply-To: <sashiko-outbox-247732@kernel.org>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-21-9bbeabb555d2@kernel.org>
- <sashiko-outbox-247744@kernel.org>
- <c4f430d9-fd66-4206-91ea-40cc5ad3640c@kernel.org>
-Subject: Re: [PATCH v2 21/35] hugetlbfs: don't skip private VMAs when unmapping on
- truncation
+ <20261203-hugetlb_fixes_2-v2-9-9bbeabb555d2@kernel.org>
+ <sashiko-outbox-247732@kernel.org>
+Subject: Re: [PATCH v2 09/35] mm/hugetlb: free surplus folios of other nodes on free
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On Thu, 3 Dec 2026 13:48:46 +0100, David Hildenbrand (Arm) wrote:
-> When I had claude check exactly that it said it would be fine. Let me dig again.
+On Thu, 03 Dec 2026 12:29:20 +0000, sashiko-bot@kernel.org wrote:
+> Can this free a healthy surplus folio on another node when folio is
+> hwpoisoned?
 
-claude here setup one thread that touches a private mapping that reserved
-the only huge page, and another punches holes there. With v2 applied, that gets
-hundreds of SIGBUS a minute.
+With this patch, memory_failure() no longer recovers from the error in
+the program below.  One more check fixes that:
+
+-	if (h->surplus_huge_pages &&
++	if (h->surplus_huge_pages && !folio_test_hwpoison(folio) &&
+ 	    h->free_huge_pages > h->resv_huge_pages)
 
 -chris
 
-// Does a private hugetlb mapping keep the page it reserved while another thread punches a hole there?
+// Is the healthy part of a broken huge page still saved while another page is
+// reserved?  Needs root, two NUMA nodes (numa=fake=2), nr_hugepages=1 on node 0,
+// and nr_overcommit_hugepages=1.
 #define _GNU_SOURCE
-#include <fcntl.h>
-#include <pthread.h>
-#include <setjmp.h>
+#include <errno.h>
 #include <signal.h>
 #include <stdio.h>
-#include <stdlib.h>
+#include <string.h>
 #include <sys/mman.h>
-#include <time.h>
+#include <sys/syscall.h>
 #include <unistd.h>
+#ifndef MADV_HWPOISON
+#define MADV_HWPOISON 100
+#endif
 #define SZ (2UL << 20)
-static int fd; static volatile int stop; static long punched; static __thread sigjmp_buf jb;
-static void bus(int s) { siglongjmp(jb, 1); }
-static void *punch(void *a) { while (!stop) { if (fallocate(fd, FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE, 0, SZ)) { perror("punch"); exit(2); } punched++; } return NULL; }
-int main(int argc, char **argv)
+static void bus(int s) { }
+static void bind_to(int node)
 {
-	int secs = argc > 1 ? atoi(argv[1]) : 60; static volatile long touched, emptied, faults; pthread_t t;
-	fd = memfd_create("hp", MFD_HUGETLB); if (fd < 0 || ftruncate(fd, SZ)) { perror("memfd"); return 2; }
-	volatile char *p = mmap(NULL, SZ, PROT_READ | PROT_WRITE, MAP_PRIVATE, fd, 0);
-	if (p == MAP_FAILED) { perror("mmap"); return 2; }
-	struct sigaction sa = { .sa_handler = bus, .sa_flags = SA_NODEFER }; sigaction(SIGBUS, &sa, NULL);
-	time_t end = time(NULL) + secs; pthread_create(&t, NULL, punch, NULL);
-	while (time(NULL) < end) { if (sigsetjmp(jb, 1)) { faults++; continue; } if (p[0] == 0) emptied++; p[0] = 1; touched++; }
-	stop = 1; pthread_join(t, NULL);
-	printf("touched %ld, page was gone %ld times, holes %ld, SIGBUS %ld\n%s\n", touched, emptied, punched, faults, faults ? "FAIL: SIGBUS although the mapping reserved its page" : "PASS");
-	return faults != 0;
+	unsigned long mask = 1UL << node;
+
+	if (syscall(SYS_set_mempolicy, 2 /* MPOL_BIND */, &mask, 8 * sizeof(mask)))
+		perror("set_mempolicy");
+}
+static void pool(const char *when)
+{
+	char l[200]; FILE *f = fopen("/proc/meminfo", "r");
+
+	printf("%s", when);
+	while (fgets(l, sizeof(l), f))
+		if (!strncmp(l, "HugePages_", 10)) { l[strcspn(l, "\n")] = 0; printf(" %s", l + 10); }
+	printf("\n"); fclose(f);
+}
+int main(void)
+{
+	char *a, *b; int fd, r;
+
+	signal(SIGBUS, bus);
+	bind_to(0);	/* a uses the page of the pool */
+	a = mmap(NULL, SZ, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_HUGETLB, -1, 0);
+	if (a == MAP_FAILED) { perror("a"); return 2; }
+	a[0] = 1;
+	bind_to(1);	/* b reserves a page, which adds a surplus page on node 1 */
+	fd = memfd_create("b", MFD_HUGETLB);
+	if (fd < 0 || ftruncate(fd, SZ)) { perror("memfd"); return 2; }
+	b = mmap(NULL, SZ, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+	if (b == MAP_FAILED) { perror("b"); return 2; }
+	pool("before:");
+	r = madvise(a, SZ, MADV_HWPOISON);
+	printf("memory error in a: %s\n", r ? strerror(errno) : "recovered");
+	pool("after: ");
+	return r != 0;
 }
