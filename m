@@ -1,72 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403087;
-	b=Md/ZNdDVzNQgPAGMT6ucfRSGE5gnPu/tD2UzUp1Q6WPQxTS0KvOKO47NXkS8gv1ejCRB
-	 LQz9/SSczr9MF2wsIjDcHqxeRYeuJEzBJzm1rR+kLS19s1HwzGATRt9ry7RtWK4q55eZ4
-	 iUerQtSdHb7QOGKCWRJXEuboPfiBATN5hTtH32xR0MtssHL17llbmHn9a6jE5wVx2NfEZ
-	 dpv9K3LVKyXKr2lbUlmXQHyhUaPOYBRzJ3wtV+aIPlsUJ67WpgJBQsXDQnBW9kJhPXEfC
-	 QAUb4FK7I0bTpVwKFiNN/hnnQVkRP4neiGmsaMQNXUDGg1ojFfXIE8B80zkMqoLPuKw==
+	t=1796403246;
+	b=406lfQCUm1DuaSk8DQJLLBehlxgTvf3xoIP4066oW/SUjr9GNQ1a8pstxYQMkgXnzavO
+	 7zxzpx+PRPVzrVRaxvDy2OEY7QFtOyh16WgQ8xSRbZ7GE+fdnf2LhB3apffxetIe/fgbH
+	 pVMQvKwbYVPPDePVrQAxesbebFnLJzhH3hBth3KoXMR0IN5rzkbmsg2or205tl9D9i9/U
+	 0vKwleqEs/xjHxZZW17AStLlCsQCNcUhW3jc5BUPRw3FlK/WQ+wXUiZ/xLXAi6DkQ+kGU
+	 EiSZgtY0Z7YcArgISM40WK8HJAzpoYxuMKT/Lr8M1bWetTaj+TQVFycYEFGrfkqqAmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403087;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hyffopWi/aqy1whbtNvmMoQ7PHZKvzq9QzboFlSLRH8=;
-	b=YhN8dv76om187lAOFfYmLjCOm+gRfzU0iMztQwCQ7Cx+7RKJknlMGXjVIOotC6ny7AHY
-	 XeVHJ8XVebyVU3XCLpp6A7jWDdBE6DZGJMKswN5eGesa63AsgmaPCJFOcztayTV8XuFzl
-	 xtf+xhD9OvdYFcQdj9la211RT+U/VGDfKpI0lb1Uk9SogbyUdWqv1UibQ6Lme/UqaOZH5
-	 tnk+AP+ZBYlFzLlxC4TW4BbUef3UWkX6gIdLb4flle0yO2pswsTX+nXufFseVlyXzylXS
-	 ZQVF+SudP3ogaxh9AmYDuVGK73dL5+upnrzsYKWCMvG41CKshtAhuhx33FuyDAkhAuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403246;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP;
+	bh=3Bk+klaim8nvMLRJmeCK2ecIuB3woAUNK2OxBYfoeV4=;
+	b=MXG1VOPZSzI5+7/k+SBTs0Ry4qEnJkxQof2J7pYDAGAmVjMjIn1KnmrQWaFreOW6K/x1
+	 F4ourtc5sKTmXG6RRxZwpwUB7kkcVxjwp7y07pvWopjGmx0H9zjHr/zy4TK2KoAhYVXNq
+	 2ym+SJj6wSrvATg1VwGLqKgCVa774Ch+BMfRqPfpUN+N1KR9kd10shJl+5fxEMPx65Ie0
+	 9BYXkCigiiglauuHjmRcjHnSIQ0EYAkQ6plsTUbTLIVkzaFvj338ogI6BTPnrGpHPLKGl
+	 L35WnEC6zWdFOg7uXCgv4rJKDYgWNczgt42D6HlzoTeL3/6s7ce3wn+mgE1rS/nwgCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=COXe0xG3;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=DnXih03t;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C160C606A32C;
-	Fri,  4 Dec 2026 16:51:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C160C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D6EC606A32D
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 16:54:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D6EC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=COXe0xG3
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=hyffopWi/aqy1whbtNvmMoQ7PHZKvzq9QzboFlSLRH8=; b=COXe0xG38PXJ1DeCuyCjP0rs0E
-	BCLaL/X/XRKftnRGHZubK5ygIqgwxg0rwFz+r0q4xI5McYa+SUYmzt7DlLbRZHHDub4Jdm5ayG0vM
-	nnh0kmRWNCCi60uXfrXztBL4m1MqU0OV2FIPPlBKjTSI5TAc3DAUG95ex5D84VIjUpFnOuJc57/L6
-	v2whqGWMUW8yeRcJ7WnjoWLFWI8tJ7q2XjURSYh4cJxwg2TP3pXHSpb0XlMXbUIZxG7+o9zy/8QIY
-	pfHPJu1HsiwoofUV4whDJpElUpqViIOXuINdir9UiWaR75afhIv7SGV2xgaiAznR8BATqvPRL/per
-	zK1Rx3mA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZWVB-0000000EbV7-0F3l;
-	Fri, 04 Dec 2026 16:51:17 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 3ACD3300673; Fri, 04 Dec 2026 17:51:15 +0100 (CET)
-Date: Fri, 4 Dec 2026 17:51:15 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Zicheng Qu <quzicheng@huawei.com>
-Cc: sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev,
-	arighi@nvidia.com, brho@google.com, bsegall@google.com,
-	changwoo@igalia.com, dietmar.eggemann@arm.com, haoluo@google.com,
-	joshdon@google.com, juri.lelli@redhat.co, kprateek.nayak@amd.com,
-	mgorman@suse.de, mingo@redhat.com, rostedt@goodmis.org,
-	tj@kernel.org, vincent.guittot@linaro.org, void@manifault.com,
-	vschneid@redhat.com, tanghui20@huawei.com, zhangqiao22@huawei.com,
-	quzicheng315@gmail.com
-Subject: Re: [PATCH v4 2/2] sched/fair: Keep load_avg in sync after
- reweighting
-Message-ID: <20261204165115.GV2668804@noisy.programming.kicks-ass.net>
-References: <20260530050609.0D0FB1F00893@smtp.kernel.org>
- <20260624091648.271891-1-quzicheng@huawei.com>
- <20260624091648.271891-3-quzicheng@huawei.com>
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=DnXih03t
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 68551240104
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 17:54:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796403243;
+	bh=3Bk+klaim8nvMLRJmeCK2ecIuB3woAUNK2OxBYfoeV4=;
+	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP:From;
+	b=DnXih03t3+eQrEPyC8oa7C8Baja47VRibQE4oApzj69MUFyEvmIDoWddVT5fZN9F3
+	 8pwXQc6Z2vH13mEkGurRNy+CzHZh/mM7Ti4N5g0U8MCfP3AVYpwG0yL6d6X+577BJ4
+	 YlH9AHSUggD9Lh9Z62jj2bp8uzpTwHKNqlD5jlKu52DJT2ClrX1kWaQBN9eA46waSS
+	 +5XdLZgZIrCiSSKa9oXowrAlWOGBup1lQS+1Ab4Gwt9m2dF64qXJ1fR/wqoo744BmC
+	 ZV+7dQtk49Zo/VhdNSinJWRb/3yozcS0QyJM60ibP/a2nv/nZZsuxX2D9+ADQd/Fzv
+	 rXg45IJildWYA==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jgyJB4DZbz9rxB;
+	Fri,  4 Dec 2026 17:54:02 +0100 (CET)
+Message-ID: <f8a7320433227d58450eb4e960e6ca424da1536c.camel@posteo.de>
+Subject: Re: [PATCH v2 4/4] leds: Add driver for disk leds in synology
+ devices
+From: Markus Probst <markus.probst@posteo.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ 	conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
+Date: Fri, 04 Dec 2026 16:54:03 +0000
+In-Reply-To: <sashiko-outbox-249876@kernel.org>
+References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
+	 <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
+	 <sashiko-outbox-249876@kernel.org>
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+ keydata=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
+ jfGillcaQOqFZ3WwVqyzG1BUfTow==
+Content-Type: multipart/signed; micalg="pgp-sha256";
+	protocol="application/pgp-signature"; boundary="=-vUx7XAWhJhzbN/CaPMx2"
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,128 +117,288 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260624091648.271891-3-quzicheng@huawei.com>
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
-On Wed, Jun 24, 2026 at 09:16:48AM +0000, Zicheng Qu wrote:
-> se->avg.load_avg is derived from se->avg.load_sum and se_weight().
-> When the fair load weight is rebuilt while switching back to fair,
-> load_avg must be rebuilt too before the entity is attached.
-> 
-> Factor the existing reweight_entity() calculation into a helper and use
-> it from switching_to_fair() as well.
-> 
-> Link: https://lore.kernel.org/all/20260530050609.0D0FB1F00893@smtp.kernel.org/
-> Signed-off-by: Zicheng Qu <quzicheng@huawei.com>
-> ---
-> Changes in v4:
-> - New patch.
-> 
->  kernel/sched/fair.c | 14 +++++++++-----
->  1 file changed, 9 insertions(+), 5 deletions(-)
-> 
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index edb11065a9fc..19270132a506 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -4663,6 +4663,13 @@ rescale_entity(struct sched_entity *se, unsigned long weight, bool rel_vprot)
->  		se->vprot = div64_long(se->vprot * old_weight, weight);
->  }
->  
-> +static inline void update_load_avg_after_reweight(struct sched_entity *se)
-> +{
-> +	u32 divider = get_pelt_divider(&se->avg);
-> +
-> +	se->avg.load_avg = div_u64(se_weight(se) * se->avg.load_sum, divider);
-> +}
-> +
->  static void reweight_entity(struct cfs_rq *cfs_rq, struct sched_entity *se,
->  			    unsigned long weight)
->  {
-> @@ -4692,11 +4699,7 @@ static void reweight_entity(struct cfs_rq *cfs_rq, struct sched_entity *se,
->  	rescale_entity(se, weight, rel_vprot);
->  
->  	update_load_set(&se->load, weight);
-> -
-> -	do {
-> -		u32 divider = get_pelt_divider(&se->avg);
-> -		se->avg.load_avg = div_u64(se_weight(se) * se->avg.load_sum, divider);
-> -	} while (0);
-> +	update_load_avg_after_reweight(se);
->  
->  	enqueue_load_avg(cfs_rq, se);
->  	if (se->on_rq) {
-> @@ -15005,6 +15008,7 @@ static void switching_to_fair(struct rq *rq, struct task_struct *p)
->  	 * Rebuild it before the task is enqueued.
->  	 */
->  	set_load_weight(p, false);
-> +	update_load_avg_after_reweight(&p->se);
->  }
->  
->  static void switched_from_fair(struct rq *rq, struct task_struct *p)
 
-This being an old patch it no long applies; but while doing the rebase,
-I noticed that there is only one other update_load_set() user
-(init_tg_cfs_entry). Calling it there should be a no-op, since load_sum
-will be 0 at init.
+--=-vUx7XAWhJhzbN/CaPMx2
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Does it make sense to do something like so?
+On Fri, 2026-12-04 at 13:32 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issues to consider:
+> - [High] leds: synology_disk: AB-BA deadlock and lockdep violation in
+>   update_modes()
+> - [Medium] leds: synology_disk: unused DIM1 register constants fail
+>   CONFIG_WERROR builds
+> - [Medium] leds: synology_disk: stale brightness after blink_set()
+>   breaks multi_intensity
+> - [Medium] leds: synology_disk: premature delay and blink state mutation
+>   on SMBus error
+> - [Low] leds: synology_disk: broken rustdoc link to nonexistent
+>   LedAddress symbol
+> --
+>=20
+> commit 060d1125420b5346ac2845d99faa8ee654c4996c
+> Author: Markus Probst <markus.probst@posteo.de>
+>=20
+> leds: Add driver for disk leds in synology devices
+>=20
+> This commit adds a Rust I2C multicolor LED driver for the ATmega1608 disk
+> LED controller used in Synology NAS devices, along with Kconfig, Makefile=
+,
+> and MAINTAINERS entries.
+>=20
+> > diff --git a/drivers/leds/leds_synology_disk.rs b/drivers/leds/leds_syn=
+ology_disk.rs
+> > new file mode 100644
+> > index 0000000000000..6ae60bc89cac8
+> > --- /dev/null
+> > +++ b/drivers/leds/leds_synology_disk.rs
+>=20
+> [ ... ]
+>=20
+> > +//! The controller has 6 8-bit i2c registers for led modes. See [`LedA=
+ddress`].
+>=20
+> [Severity: Low]
+> This rustdoc link points to LedAddress, which does not exist in this
+> module and triggers a broken_intra_doc_links warning.  Should this
+> reference Modes or LedAddressData instead?
+true positive.
 
----
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -4766,6 +4766,13 @@ dequeue_load_avg(struct cfs_rq *cfs_rq,
- 		    se_weight(se) * -se->avg.load_sum);
- }
- 
-+static inline void update_load(struct sched_entity *se, unsigned long load)
-+{
-+	u32 divider = get_pelt_divider(&se->avg);
-+	update_load_set(&se->load, load);
-+	se->avg.load_avg = div_u64(se_weight(se) * se->avg.load_sum, divider);
-+}
-+
- static void
- rescale_entity(struct sched_entity *se, unsigned long weight, bool rel_vprot)
- {
-@@ -4896,7 +4903,7 @@ static void reweight_eevdf(struct cfs_rq
- 
- 	rescale_entity(se, weight, rel_vprot);
- 
--	update_load_set(&se->h_load, weight);
-+	update_load(se, weight);
- 
- 	if (on_rq) {
- 		if (rel_vprot)
-@@ -4923,12 +4930,7 @@ static void reweight_entity(struct cfs_r
- 	}
- 	dequeue_load_avg(cfs_rq, se);
- 
--	update_load_set(&se->load, weight);
--
--	do {
--		u32 divider = get_pelt_divider(&se->avg);
--		se->avg.load_avg = div_u64(se_weight(se) * se->avg.load_sum, divider);
--	} while (0);
-+	update_load(se, weight);
- 
- 	enqueue_load_avg(cfs_rq, se);
- 
-@@ -15514,6 +15516,7 @@ static void switching_to_fair(struct rq
- 	 * Rebuild it before the task is enqueued.
- 	 */
- 	set_load_weight(p, false);
-+	update_load(&p->se, p->se.load.weight);
- }
- 
- static void switched_from_fair(struct rq *rq, struct task_struct *p)
-@@ -15742,7 +15745,7 @@ void init_tg_cfs_entry(struct task_group
- 
- 	se->my_q = cfs_rq;
- 	/* guarantee group entities always have weight */
--	update_load_set(&se->load, NICE_0_LOAD);
-+	update_load(se, NICE_0_LOAD);
- 	se->parent = parent;
- }
- 
+>=20
+> [ ... ]
+>=20
+> > +    DIM0_DELAY: u8 @ 0x02;
+> > +    DIM0_BRIGHTNESS: u8 @ 0x03;
+> > +    DIM1_DELAY: u8 @ 0x04;
+> > +    DIM1_BRIGHTNESS: u8 @ 0x05;
+>=20
+> [Severity: Medium]
+> Will DIM1_DELAY and DIM1_BRIGHTNESS break builds with CONFIG_WERROR=3Dy o=
+r
+> W=3De?
+>=20
+> The register! macro expands these into private const items without
+> #[allow(dead_code)], and neither constant is referenced in the driver.
+> Adding #[expect(dead_code)] (as done on LedMode::Dim1) or removing them
+> would avoid dead_code warnings becoming build errors.
+It doesn't, but I removed it anyway now.
+
+>=20
+> [ ... ]
+>=20
+> > +    fn brightness_set<'bound>(
+> > +        self: &led::MultiColorDevice<'bound, Self>,
+> > +        brightness: u32,
+> > +    ) -> Result<()> {
+> > +        let mut blink =3D self.blink.lock();
+> > +
+> > +        if brightness =3D=3D 0 {
+> > +            *blink =3D false;
+> > +        }
+> > +
+> > +        self.update_modes(|subled_info| {
+> > +            if subled_info.brightness() =3D=3D 0 {
+> > +                LedMode::Off
+> > +            } else if *blink {
+> > +                LedMode::Dim0
+> > +            } else {
+> > +                LedMode::On
+> > +            }
+> > +        })?;
+> > +
+> > +        Ok(())
+> > +    }
+> > +
+> > +    fn blink_set<'bound>(
+> > +        self: &led::MultiColorDevice<'bound, Self>,
+> > +        delay_on: &mut usize,
+> > +        delay_off: &mut usize,
+> > +    ) -> Result<()> {
+> > +        let mut blink =3D self.blink.lock();
+> > +        if *delay_on =3D=3D 0 && *delay_off !=3D 0 {
+> > +            *blink =3D false;
+> > +            self.update_modes(|_subled_info| LedMode::Off)?;
+> > +            return Ok(());
+> > +        }
+> > +        if *delay_off =3D=3D 0 && *delay_on !=3D 0 {
+> > +            *blink =3D false;
+> > +            self.update_modes(|subled_info| {
+> > +                if subled_info.intensity() =3D=3D 0 {
+> > +                    LedMode::Off
+> > +                } else {
+> > +                    LedMode::On
+> > +                }
+> > +            })?;
+> > +            return Ok(());
+> > +        }
+> > +
+> > +        *delay_on =3D 90;
+> > +        *delay_off =3D 90;
+> > +
+> > +        self.update_modes(|subled_info| {
+> > +            if subled_info.intensity() =3D=3D 0 {
+> > +                LedMode::Off
+> > +            } else {
+> > +                LedMode::Dim0
+> > +            }
+> > +        })?;
+> > +        *blink =3D true;
+> > +
+> > +        Ok(())
+> > +    }
+>=20
+> [Severity: Medium]
+> Can writing multi_intensity cancel hardware blinking and turn the LED off
+> when blinking starts from brightness 0?
+>=20
+> After probe (or after switching triggers in __led_trigger_set()),
+> led_cdev->brightness is 0.  When blink_set() enables hardware blinking an=
+d
+> returns Ok(()), led_blink_setup() leaves LED_BLINK_SW clear and does not
+> update led_cdev->brightness.  A later sysfs write to multi_intensity then
+> re-applies that stale brightness:
+>=20
+> drivers/leds/led-class-multicolor.c:multi_intensity_store() {
+>     ...
+> 	if (!test_bit(LED_BLINK_SW, &led_cdev->work_flags))
+> 		led_set_brightness(led_cdev, led_cdev->brightness);
+>     ...
+> }
+>=20
+> That calls brightness_set(0), which clears *blink and turns all subleds
+> off.  The same desynchronization happens in the delay_on =3D=3D 0 and
+> delay_off =3D=3D 0 branches above, since returning Ok(()) without updatin=
+g
+> led_cdev->brightness leaves subsequent multi_intensity writes replaying
+> the old on/off state.
+The described behaviour is not an issue specific to this driver.
+
+False positive.
+
+>=20
+> [Severity: Medium]
+> Should *delay_on and *delay_off in blink_set() only be overwritten after
+> update_modes() succeeds?
+>=20
+> When blink_set() returns an error, led_blink_setup() falls back to
+> led_set_software_blink(led_cdev, *delay_on, *delay_off).  Setting both to
+> 90 before the fallible SMBus write discards the caller's requested delays
+> (and the 500 ms default when both were 0), driving a 90 ms software blink
+> timer onto an already failing I2C bus.
+>=20
+> Similarly, clearing *blink =3D false before update_modes()? in
+> brightness_set() and the two zero-delay branches of blink_set() leaves th=
+e
+> cached blink flag out of sync with the hardware registers if the SMBus
+> write fails.
+Edge case, but true positive.
+
+>=20
+> [ ... ]
+>=20
+> > +    fn update_modes<F: FnMut(&led::MultiColorSubLed) -> LedMode>(
+> > +        self: &led::MultiColorDevice<'_, Self>,
+> > +        mut func: F,
+> > +    ) -> Result<()> {
+> > +        let mut guards =3D core::array::from_fn::<_, LED_ADDRESSES, _>=
+(|_| None);
+> > +
+> > +        for (subled, subled_info) in self.subleds.iter().zip(self.subl=
+eds()) {
+> > +            let (_, goal, _) =3D guards[subled.addr.addr.index()].get_=
+or_insert_with(|| {
+> > +                let guard =3D subled.addr.data.lock();
+> > +                (subled.addr.addr, *guard, guard)
+> > +            });
+> > +            let mode =3D (func)(subled_info);
+> > +
+> > +            *goal =3D match *subled.id {
+> > +                0 =3D> goal.with_led1(mode),
+> > +                1 =3D> goal.with_led2(mode),
+> > +                2 =3D> goal.with_led3(mode),
+> > +                3 =3D> goal.with_led4(mode),
+> > +                _ =3D> unreachable!(),
+> > +            };
+> > +        }
+> > +
+> > +        let io =3D self.client.smbus_io();
+> > +        for (addr, goal, mut current) in guards.into_iter().flatten() =
+{
+> > +            if goal !=3D *current {
+> > +                io.try_write(addr, goal).inspect_err(|err| {
+> > +                    dev_err!(
+> > +                        self.client.as_ref(),
+> > +                        "failed to write {:#2x}: {err:?}\n",
+> > +                        addr.offset()
+> > +                    );
+> > +                })?;
+> > +                *current =3D goal;
+> > +            }
+> > +        }
+> > +        Ok(())
+> > +    }
+>=20
+> [Severity: High]
+> Can update_modes() cause an ABBA deadlock and trigger a lockdep recursive
+> locking splat when a multicolor LED spans two mode registers?
+>=20
+> probe() stores subleds in raw DT child order without sorting by register
+> index, and update_modes() holds every acquired LedAddressData::data mutex
+> simultaneously across the blocking SMBus writes.  Because LED callbacks c=
+an
+> run concurrently (for example led_delay_on_store() calling led_blink_set(=
+)
+> synchronously in sysfs context while leds_wq runs set_brightness_delayed(=
+)),
+> two LEDs referencing the same two registers in opposite DT order deadlock=
+:
+>=20
+> CPU0                              CPU1
+> ----                              ----
+> lock(&addrs[0].data)
+>                                   lock(&addrs[1].data)
+> lock(&addrs[1].data)
+>                                   lock(&addrs[0].data)
+>=20
+>  *** DEADLOCK ***
+>=20
+> CPU0: led_delay_on_store() -> led_blink_set() -> update_modes()
+> CPU1: set_brightness_delayed() -> brightness_set() -> update_modes()
+>=20
+> In addition, init() creates all six mutexes with a single new_mutex!()
+> call in a loop, so they share one static lockdep class; even a single
+> multicolor LED spanning two registers will trigger a lockdep recursive
+> locking warning on the second lock().
+>=20
+> Since each register is written in an independent SMBus transfer, using a
+> single shared Mutex<[Modes; LED_ADDRESSES]> (or locking and writing one
+> register at a time) avoids the deadlock, the lockdep warning, and holding
+> multiple register locks across blocking I/O.
+true positive.
+
+--=-vUx7XAWhJhzbN/CaPMx2
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsS8CobFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPS7UgP/j/F27+eExSPeM/lHnQi
+RNrO53UqsFjLt4vcYy5maHu+nLQXgF36Y/7QhGB4jmdbnL9JcAMaLqz35EhUkc7x
+fvf4CRgzWLg47BJOkFHlJKsg/7+GIazhuRQvm1bqhqtV61s7cEOQCzbZNWm/O3AK
+aJMlbGMoMGW9gs85duJb9ygqzybGQ/lkirJVepsovrJI88hIhXUTv9vV3ug9Sknv
+wdhEoU768NZU7CzDbNVPjj0y93tGwjc7AZkkajBBw+othg9eNK9a76eOOjkmiRRg
+gKQptepjGB8IjszpzKpiT68t1xz+a2aYGcglYW4IZAUOD+OvoXCQp9AvDoTjKDPC
+rAxdKa9T15Mci14ks6ker77MOL8iQUltVwzcxB0khXQo2QGbyjiYEsvVZUKwBLSq
+xIbIik+m71PoZgjVGF4qWltFUbMDu/df3p2p2isvdosRZFM4BV0EeF6gv59VI7g4
+idRxXcSsdJWX/nsruUBQAzTwnUrRRX0+xDgVLWukvV/DuiUNL260mAvXUY12DH2Y
+EL+5RhBYGtqHSgEaaOyplUAhKFVR362QXR4iQajXHOhn8PDkRwdd+gkUVJeZKI8w
+bHu01lchGGqJvLvppnb/nAPBVKyQj+YNUZq97PWtWe7xU9P+Xtnj4GtDP7mTJsLN
+bjap9zcIxFYRWorwa4AhKUC5
+=XfzG
+-----END PGP SIGNATURE-----
+
+--=-vUx7XAWhJhzbN/CaPMx2--
