@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401191;
-	b=zJWi5rDAPRTppRLmzAs9ZPh7oMMdYjcrGgmDkOxtzSqW8+hdzFeXdYJZHV8zPHXxHr8/
-	 cM/L6RlpYx32ec5mRldkXFXLg5Hg18vQ46cEOufWuOkYNU40ewJlEkaxSvfIadsPujbMX
-	 U6DOpTF0eRdgcn9CR3CK2bV6Xf2Wg4MRMLUuI8YlhbwWtlX5XoqfBOT1qVGlDS4JymsgQ
-	 ELLCUjDVSu76WU/hJZm5IIzvga6JBrZraDObMXiSXXPpf/IbH66/QkuohsfBPdgMw0mtD
-	 K04J6Oh/H7gKwI4zoPyWVWcajccdTv2YgWIt92KQqt6/wnpwh1Cs8x53koxzJ+lLZAw==
+	t=1796401238;
+	b=oyIZOY4n0IITyIwkjhUg9Ph2BzwNMwZkrBYIRjs3UmpCAegrOirUoS7tMb6Ke//JRl8s
+	 /MxTyGYK/eGU1ZbWx+HoEtzvNDrKJzqa5wRwHUO2BcFc+Aw+vx3lXG1Eo8Rf2OiwQnFXU
+	 zWmhxl/VjeIU9bOZQ4Ez6hKG4pxPQ0mU0mpeiahM68056EaA71N9AC6bZPejQOi2fiHHq
+	 p655ESpmlxZywlfdHPcGc4qbLCvfVtNC3SKFVcNoKPkLeKStdkJZDyIAxmCL/5jnLI9mz
+	 rgWqwptTaiWRn7jg+pvvBU5NgyvCZ7xCOC9rWC167ZhkcGknDJyCt7EN7S+Pat9+opg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401238;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:Date:
 	 X-Works-Smtp-Source:Received:From:To:Cc:Subject:In-Reply-To:
 	 References:Message-ID:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version;
-	bh=IbQHwFmr5535OS28agbfVTNoJSNj25qZfvobtkOX/Eo=;
-	b=zWuJajFBU81H/snVIw7mzP//N4L+1RJ7E7QdcBTrSOkpaYpc/RIB77+1swLcWkWgHfCe
-	 Qre9Qi2p7PzLj3CaMvNa796cydw3/RPaMr870yoecHv3ovKNftNy/OQl01x8Q72rL9iRH
-	 taqi+VCH9jWYw94w+SGcXW+DRU+3XM7w2IONTLDz/vYGXuAfVtnLRTzrhjbXq5QRjgNHp
-	 0b9dw3WWZRKQ/cqdZ3AzDljgUKQRjzZbXHR4Gt+ptA+SSafUnuuowYsiQrjH1dvA4Lh/y
-	 dXTrGZEB3moJI9xk7p1DjaIClrUZHdoPGqOLzBD3WR1GSFapeLTHdY6xJVEZdAqA97w==
+	bh=MHltp9qeAKbKYGBGJt5L9LgMZbiVX4ahKPjwFsT8Agk=;
+	b=wv6HBEfJ0vQAMcJd50AKeJBXFilI/7mfdVw7mq7wORC8G/7MDlJvUpvGBWjCEs7EYrPw
+	 AVOif23lX4L6sF3J6KKqoDxuBofPEDVBIOBw6cfj0u4tcgoxkmBL4y9l3G0QdD3uW444A
+	 IU8EOyam53Ra/+x56/6hywvP3jrqw3l1ari17lGUEBYvDHYTB7K9GA/roAdGHWqNh6uYx
+	 Pu2yvI9vdDGRUF6CzMj/MlOMuG8DGGwNZAgeUNXMY1JMtiV+rDMYJc1bqscZB/EN1u1Dt
+	 58BoAH+uK/sir8q006C5XN5OMYcG0YpWeWuyxG7P0eScGQf61t0O/U3GJ9su3O4n3Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="O/9qWOpZ";
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=DniQjmux;
-	arc=none smtp.remote-ip=125.209.209.75
-Received: from cvsmtppost105.wmail.worksmobile.com (cvsmtppost105.wmail.worksmobile.com [125.209.209.75])
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=dYHqSSwv;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=EEwhdJr8;
+	arc=none smtp.remote-ip=125.209.209.17
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38DD606A32C
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 16:19:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F38DD606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3389606A32D
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 16:20:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3389606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=O/9qWOpZ;
-	dkim=pass (2048-bit key, unprotected) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=DniQjmux
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=dYHqSSwv;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=EEwhdJr8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796401187;
-	bh=rDabPJ1MVdg7e/D9kL2Y+sooe6gXBtK+dh5F0DAAyYA=;
+	s=s20171120; t=1796401235;
+	bh=ZDt5w3wovnXYroxERdxRJaxuklngCXDN9JSat4S67gU=;
 	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=O/9qWOpZmxJ8pefgKKcsXdLO3yoR0sWEXXo8eBdrP9bxE/XiqYGbsktzn6FVLx9qX
-	 nGLloYf7KUT3EzbJzwIULzFOQRdSBRUy3kQx2xPgC3FzLV/VjypT5LzS4GMiybVXpE
-	 YPzLOSROerxbwVCxfySeokIUYX6QRSzxz0Tme50WBZPGo/Vh8zThzs8xz1wW4B2aL1
-	 tkyv9lvUk/j3pBi3gKOjUO/qhVaq8n4xFc5yrtJh0UNKClTYsy/ZMWYTOjQQioMQF8
-	 cC2qyAmHgVr5BLR5d/nF4pZ6MGMV4qJAzAt1D2yYXaGxw3m9CURFQkwfOP1HdkuNn+
-	 64oPuZvTUt29g==
-Received: from kr1-hmac-real-1 ([10.174.201.129])
-  by cvsmtppost105.wmail.worksmobile.com with ESMTP id F5LfV-xTQAuTrC+COVmiYA
+	b=dYHqSSwv8ssSFAmdeF35tcd/cBpWw8sJSgTX0HOBsqU88GqSXlcd7pWCh4xlJZ3ue
+	 8Y7AwWrEMfM5+l+jYuItgfA+EMK02hGVMb9QPxuFBQF1cjJUGp6tYlirK1LRjDphdf
+	 7s3+PiWrnmZIxbD74i0/SDc1N50BRNYB96ue9218kxUiaCenz1fgy5LjPMl4gOGsW5
+	 5NZhuHz6efCOCiB3PSLUMuIFX29kKkXUeG2mIk9swwKZUxHL+ewTyQhqjixYDSsg2r
+	 5EgaVa+vYnyu1tVYu1tbcUHPBKOrXqxHip5GP/nnPI5xbcuPd5JYSS8J9NlXo0BSW5
+	 K15tRQ/KG3j1g==
+Received: from kr1-hmac-real-8 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id k9wbI9RQR0WkpOl7zDRkvA
   for <sashiko-reviews@lists.linux.dev>;
-  Fri, 04 Dec 2026 16:19:47 -0000
+  Fri, 04 Dec 2026 16:20:35 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796401187; bh=rDabPJ1MVdg7e/D9kL2Y+sooe6gXBtK+dh5F0DAAyYA=;
+	t=1796401235; bh=ZDt5w3wovnXYroxERdxRJaxuklngCXDN9JSat4S67gU=;
 	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=DniQjmuxs8u2mFngNrmPREhzFOkygoN1yhZdDCTD7rgW0ZlKcXcH+kGz9GL0DrBHa
-	 GjS/S9fVfYgQ35Y5/9lExrdhGH0IdQ4qivw5+casxcik0EdrtflPalELJL4Jxc5QYl
-	 MUNHA0Ne0eB6Bi590no+y9bg3Guq6O8WLADYXucecAXgayr47mxoi6gv33nUb+zV0o
-	 LysGuyat60SipBlvlb+HAffS20CuZCigQZdfNPHx7A4MBWKHylkt8W4cG82fqNTDcX
-	 bKE2xltCty7sWhsFpqCh31EgKRmFJ2BGb3IU3n1xu8xDLnrWOwkf3rhTlT4PoR0/4D
-	 7AjXZbP9BhTAg==
-X-Session-ID: NZnd3k4TQgmiBNH7R4-ECQ
+	b=EEwhdJr8pNxT8mmmzVmlW5L6OT9GTAkbYFot4yTwLHR24Zs0lX3rWi8KsoGzNwj3e
+	 tWwua3U9DFuH13Y0S2f611Nf2tRqBbKKH8vyuupUZWNOOYsKefVQW7xPB3D4kQLdZ7
+	 u/Z2MEgGq5fPJs1Ol28RH4KAodivCmfpK/e1H3aNeE0kXupmtCFcslvAVhw7rXg68R
+	 7HrQy2/Z58dqcjHur6nJ65Osjjx5JSuztuFw0lxZt37f+76yT/IxTPdoqRS4PM+yYg
+	 k2Da/u6VZYorX7OEYb3EZ2lcT8LA+xpLXSKMTidecKwkfcBmT1TuRWaaS2E4yEDS32
+	 UpNktjvRqv+mA==
+X-Session-ID: wIqUhKx7TH24-HkbZPma1A
 X-Works-Send-Opt: wlbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjACYKxM/axKmKo2rFBwYjAg=
-Date: Sat, 05 Dec 2026 01:19:47 +0900
-X-Works-Smtp-Source: grnrKqMlFqJZ+HmXaAb/+6E=
+Date: Sat, 05 Dec 2026 01:20:35 +0900
+X-Works-Smtp-Source: g9KrKqMlFqJZ+Hm9Kq2/+6E=
 Received: from [172.21.0.2] ([115.145.173.180])
-  by cvnsmtp104.wmail.worksmobile.com with ESMTP id NZnd3k4TQgmiBNH7R4-ECQ
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id wIqUhKx7TH24-HkbZPma1A
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Fri, 04 Dec 2026 16:19:47 -0000
+  Fri, 04 Dec 2026 16:20:35 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: SJ Park <sj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Quanmin Yan <yanquanmin1@huawei.com>, Aveline Noir <jm5905938@gmail.com>,
- sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev,
- damon@lists.linux.dev, linux-mm@kvack.org
+To: Aveline Noir <jm5905938@gmail.com>
+Cc: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
+ damon@lists.linux.dev, linux-mm@kvack.org, sashiko-bot@kernel.org,
+ sashiko-reviews@lists.linux.dev, Quanmin Yan <yanquanmin1@huawei.com>
 Subject:
  Re: [PATCH v2 1/4] mm/damon/paddr: prevent address wrap in pageout walks
-In-Reply-To: <20261204144750.581395-1-sj@kernel.org>
-References: <20261204144750.581395-1-sj@kernel.org>
-Message-ID: <179640027309.1616249.12163670586345074790@skku.edu>
+In-Reply-To: <179639861328.2.7469336170758098705.b4-reply@b4>
+References: <179639861328.2.7469336170758098705.b4-reply@b4>
+Message-ID: <179640027316.1616251.1957224361713597076@skku.edu>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: sashiko-reviews@lists.linux.dev
@@ -94,58 +93,28 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Hi SJ,
+Hi Aveline,
 
-> Please add a user impact description.  Also, walking the almost the
-> entire physical address space is already bad.  But I think the worst
-> scenario is that this could be even an infinite loop.  Am I correct?
+> Fixes: 57223ac29584 ("mm/damon/paddr: support the pageout scheme")
+>
+> The original pageout loop already advanced an unsigned long cursor by
+> PAGE_SIZE. v5.16's debugfs init_regions kept the supplied end address
+> as is, so the cursor could wrap even before addr_unit support.
 
-Yes.  With addr_unit=65535, for example, the region units convert as
-follows:
+Agreed.  Thank you for checking this.  SJ is right that the previous tag
+was too new, and 57223ac29584 matches what we found for patch 1/4.
 
-  281479271743488 * 65535 = 0xffffffffffff0000
-  281479271743489 * 65535 = 0xffffffffffffffff
+For the other patches, the origins are:
 
-The cursor starts page-aligned and remains page-aligned because both
-PAGE_SIZE and folio-size advances are page multiples.  It can never
-reach the end in the final partial page.  The final-page advance wraps
-to zero, so the same walk repeats indefinitely.  Other wrapping ends
-cause one additional near-full walk and then stop.
+- 8cdcc532268d ("mm/damon/schemes: add 'LRU_PRIO' DAMOS action")
+  introduced the earliest affected LRU loop in the shared walk's
+  lineage.
+- b51820ebea65 ("mm/damon/paddr: introduce DAMOS_MIGRATE_COLD action for
+  demotion") introduced the migration loop with a PAGE_SIZE advance.
+- c0cb9d91bf29 ("mm/damon/paddr: report filter-passed bytes back for
+  DAMOS_STAT action") introduced the stat loop with a PAGE_SIZE advance.
 
-This keeps kdamond busy, and a state=off write blocks in damon_stop().
-I will restore your impact wording with the indefinite case included.
-
-Here is a minimal root-only test.  It needs a kernel with DAMON sysfs,
-paddr, pageout, and addr_unit support.
-
-cd /sys/kernel/mm/damon/admin/kdamonds
-echo 1 > nr_kdamonds
-echo 1 > 0/contexts/nr_contexts
-cd 0/contexts/0
-echo paddr > operations
-echo 65535 > addr_unit
-echo 1 > targets/nr_targets
-echo 1 > targets/0/regions/nr_regions
-# one unit: [0xffffffffffff0000, 0xffffffffffffffff) in bytes
-echo 281479271743488 > targets/0/regions/0/start
-echo 281479271743489 > targets/0/regions/0/end
-echo 1 > schemes/nr_schemes
-echo pageout > schemes/0/action
-echo 18446744073709551615 > schemes/0/access_pattern/sz/max
-echo 4294967295 > schemes/0/access_pattern/nr_accesses/max
-echo 4294967295 > schemes/0/access_pattern/age/max
-echo on > ../../state
-sleep 2
-echo off > ../../state  # never returns
-
-Without the fix, the last write never returns.  With the change I
-describe below applied, it returns right away.
-
-> In this case, calculatiing 'end' before the loop and reusing makes
-> more sense.  Let's do that as a part of this patch.
-
-Agreed.  I will calculate end once before each loop and reuse it for the
-loop condition and the saturated advances.
+I will use those four origins in v3.
 
 Thanks,
 Kyuwon
