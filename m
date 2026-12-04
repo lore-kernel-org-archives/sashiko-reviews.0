@@ -1,54 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424795;
-	b=kv1wjqHbSZBxEBd5l6/ZW22MoKEloWss3vxi2/0ij8BawQ2jfxO58RCS/PKnOpmCBpeN
-	 YmJ4exvSQ2/aoIumDdSABGwePNNDG43Xz8ix6vcN9/RjNltTl19rHX1zVMOzdUaJaaUuF
-	 pjsMiIzpO10cix3kwIeyVD/OAejjLwlEZal5Vy+XLcp87n33wfshmt/sfBqQFwd+TULsj
-	 KEqeS+Jayx7wHG/yR/Vz529coKFD5ElVM2F4ptEQcVUMK5jTuG1A5JUtijoDoqBvhf2mE
-	 plT4N1UP7LWSQdV55oUl7umABkf2z7ktFfWtRJqkFzbxyPKhxiaJs0xYP+8Sfk5PJDg==
+	t=1796425605;
+	b=gq2WKUiXaqIoOVnK+ebUOd9phP/6vGugzN+Dqmkr/IlYqW3qbGC7mtCPAqegQPtbif/B
+	 bq+aOf+R1lKY5vcltp8fBLhgU8GBn/u+3R5jQXbMnmLdrTKzXFAQZNe8V/rfWgDR0I+sL
+	 drO6DdsZQZ2EnlTM/BWshpiScQS0UNgx269lP893yR28Ms98ewR5diZ2aneir79y26evN
+	 5lputVpr79CsRRRyISXzxjpnbIMARl68FWkZhBcbxJovClOPtk2kUL6zHAJf3IOHV9oJS
+	 EhPymcPF7AmhrbKc/1xgHpyfRdg5qIcn2tnbcH3YTRPCqxpeGS3XxvcT5X2H1kFqkaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424795;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qPHZXbJmFWL/pV35CfAja0iGUosxroi71ghuE7lR1gM=;
-	b=1keL8zjrZciXmXzlF6CoL3UGU1Xm6Yba5cSmjJvx1iCix1qqQCMEHUCTGmsZccCTTnIB
-	 h3xMHOPV1dbuC7qsFr3JjdCownc7jxQLF4ONB0zj56079elNWiAtaQGj7AyE92aYp9LRf
-	 11Vh1MuhWnJjGh2ORqD4qFASHvBVQbjgfDr91TDSYHgf+ipFXxn6jd8MZ0vHoYnvjaURD
-	 2h9XYEh5pObAGuWxKLYA77EvcXpAcEx3PxADftqHbSB3WSDAALyI7+4vMQei5GB4lk6e4
-	 iU0SThK45EsqkzHAq03teZiJuRgkuGZooOLHnXH3ViSK9oOtUni54V3c8OHjOqZ4iPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796425605;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tJ1hvXtDylsvGbPuoEEY2Seq73FNWGyDYPWXTngMcXs=;
+	b=mVOPEIWrgUO5AUaI0xYF9mgXIsFEpYYz43iw+SPfl1+DJYTCrCx9x7fb632LTbo78mR9
+	 V2RmuJkQ6RV/lwAV2mWHkBOX1RpQFG/95JTJ9x+BgCMAUEC/buXCqcCmVEyBibis2sziw
+	 cX3QTKssef3vwDIYyeT4cR/tyGToGMkiK/COZiClOPE2JXhYs9OZXw8rkz1FaNNCQ7liW
+	 HOnU0z2AyJdlo68Q3VtmYwYCc8XZB0GEZnS2rP9t2ABEvh4DrYJJ/vTx71hhQDtcriaD/
+	 MF9u6zkJMy2LI6cnns+TquoRa6TeH8C3joFvpIXyX9EDvLeNTpLUZU7px/ryzaPJjQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIYRtvZ4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbUnNV0U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B763D606A332
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 22:53:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06FB5606A322;
+	Fri,  4 Dec 2026 23:06:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIYRtvZ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57E4A1F00A15
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 22:53:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XbUnNV0U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F06F1F00936;
+	Fri,  4 Dec 2026 23:06:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796424795;
-	bh=qPHZXbJmFWL/pV35CfAja0iGUosxroi71ghuE7lR1gM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=dIYRtvZ49w69uCvllxA1T/AcYgsgszCzRQqV0R3XOFtE5NsmtPiYPiAh4Odd9Q6lO
-	 j0ePNxJP5aAiC2oIJov9Hv8VwI73q/qKPNuKOAPKkZWzT5CsLivz4xjtWVi8jkGYor
-	 i2zeFqTwIzd/ejIJYxNl5JShVACqmeszOupY7XhNNeJxh2YWGEboXyWMnH7Hvg9t5C
-	 m/BGUC7fO2GTDHH7u2hKb6ECLUN+Fg/IUPL1d6rHhQpfHEM23YoCq+1h7rk6ulMJYS
-	 l52uSpImMBtdeuvlocjU5OKElhFq662UWyQWc/a9Jl5+bON7fn3b4DFWdHTD5/nioE
-	 GCvfUxByHQpTQ==
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9213eb1f3a7so14424846d6.0
-        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 14:53:15 -0800 (PST)
-X-Gm-Message-State: AB4q+uE+WtJ9TC9xImUNNKAll10ms8S8alg7/PDpWHvTKBMV0xkvZ8d1
-	s/7BZdVAt3cNFaXanqnWa+MIk7H0WHUTixGU2mYA27/4UoWAIJFEUi9xynPakM2ZS1dEFGCw9kV
-	WgxQmJ1Xk+vyJet0WiW96U95jxyT+UvE=
-X-Received: by 2002:a05:6214:3d9b:b0:921:3a0b:673f with SMTP id
- 6a1803df08f44-921e23b0874mr53884406d6.7.1796424794491; Fri, 04 Dec 2026
- 14:53:14 -0800 (PST)
+	s=k20260515; t=1796425604;
+	bh=tJ1hvXtDylsvGbPuoEEY2Seq73FNWGyDYPWXTngMcXs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XbUnNV0Ujchq8jqE34ZkEavZcmxcethUevXRF4iB2yKo+nYmPIKeAWYMZ5VSQOp88
+	 KME2apv3Y68napbC6WJpaxMfhpoBoYe/ms6KGTvpSDaQcXmE6DJpj5XdkGHJj6LmnV
+	 s1+FMNjGMaJNeWd+nTlwRrT+cJ1Ble8eNFcA4o1C1XmPJu7X3ZBMCd9ERrfh9iitVB
+	 JWUY9z3JOvosHtiyE0hC9pc//+ze0cGQxvgSRo+iJsVGN5PE9ZmLUgIp1g0uRLAGRE
+	 29VSSeM4o5x3tebauZ6qdAF9cLk8Zoqh5iCyngRrpX368XRV2OfXIey8sQkXNCsCLg
+	 dlgNNG4X4z9tQ==
+Message-ID: <546e379705e93844278290439f245b94e3190470.camel@kernel.org>
+Subject: Re: [PATCH mptcp-next mptcp-net v7 6/6] mptcp: count the DATA_FIN
+ in mptcp_inq_hint
+From: Geliang Tang <geliang@kernel.org>
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, MPTCP Linux <mptcp@lists.linux.dev>
+Date: Sat, 05 Dec 2026 07:06:42 +0800
+In-Reply-To: <b178238f-f013-4f9a-83e1-d38c42eb1c98@kernel.org>
+References: <20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org>
+	 <20261203-mptcp-fixes-for-siocinq-v7-6-e6d589de9cf8@kernel.org>
+	 <sashiko-outbox-248428@kernel.org>
+	 <0ac04e420bb265f1f57e8ecf0961a309ace105ff.camel@kernel.org>
+	 <b178238f-f013-4f9a-83e1-d38c42eb1c98@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+User-Agent: Evolution 3.56.2-10build1 
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,179 +64,98 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-1-64f81c876c15@tencent.com> <sashiko-outbox-248361@kernel.org>
- <axIMH9p09G3jZPSr@KASONG-MC4>
-In-Reply-To: <axIMH9p09G3jZPSr@KASONG-MC4>
-From: Barry Song <baohua@kernel.org>
-Date: Sat, 5 Dec 2026 06:53:02 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4xn1kB8K72VNsNjVuXpLWLU1oucS=A2-n2zKawgjN=ZrA@mail.gmail.com>
-X-Gm-Features: Aa3M54obX_VUjX18pY9jAxWofk8jFuZwxhqlbQbbnHFaS7UET2-SXl2CqHzysdc
-Message-ID: <CAGsJ_4xn1kB8K72VNsNjVuXpLWLU1oucS=A2-n2zKawgjN=ZrA@mail.gmail.com>
-Subject: Re: [PATCH v8 01/19] mm/memcontrol: allow update of LRU statistic
- without holding LRU lock
-To: Kairui Song <ryncsn@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, 
-	Baoquan He <baoquan.he@linux.dev>, Nico Pache <nico.pache@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
-	Gregory Price <gourry@gourry.net>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, 
-	Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
-	SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, 
-	Vernon Yang <vernon2gm@gmail.com>, Zicheng Wang <wangzicheng@honor.com>, 
-	Tal Zussman <tz2294@columbia.edu>, Xiang Liu <liuxiang.277@bytedance.com>, 
-	Ehab Ababneh <ehab.ababneh@intel.com>, Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, 
-	Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
-	Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	damon@lists.linux.dev, Ridong Chen <ridong.chen@linux.dev>, tj@kernel.org, 
-	mkoutny@suse.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 4, 2026 at 2:27=E2=80=AFPM Kairui Song <ryncsn@gmail.com> wrote=
-:
->
-> On Thu, Dec 03, 2026 at 06:16:32PM +0800, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 3 potential
-> > issues to consider:
-> > - [Medium] mm: lockless LRU counter underflow wraps to ULONG_MAX on
-> >   !CONFIG_SMP
-> > - [Low] mm/vmstat: vmstat_refresh() warns on transient negative LRU
-> >   stats
-> > - [Low] mm: commit subject prefix mm/memcontrol: mismatches mm_inline.h
-> >   diff
-> > --
-> >
-> > commit a24f6a4c56faf2531e82abb1319104f85ad71220
-> > Author: Kairui Song <kasong@tencent.com>
-> >
-> > mm/memcontrol: allow update of LRU statistic without holding LRU lock
-> >
-> > This commit adds __update_lru_size_lockless() in include/linux/mm_inlin=
-e.h
-> > so callers that do not hold lruvec->lru_lock can update LRU statistics
-> > without relying on the lock disabling IRQs.
-> >
-> > Link: https://lore.kernel.org/20261029204157.117879-1-joannelkoong@gmai=
-l.com [1]
-> > Link: https://lore.kernel.org/linux-mm/387237c3-c2f8-4782-9ba6-481f459c=
-f7f2@linux.dev/
-> >
-> > > mm/memcontrol: allow update of LRU statistic without holding LRU lock
-> >
-> > [Severity: Low]
-> > Should the subject use an mm: or mm/mglru: prefix instead of
-> > mm/memcontrol:?  This patch only adds __update_lru_size_lockless() in
-> > include/linux/mm_inline.h and does not touch memcontrol or make
-> > mem_cgroup_update_lru_size() lockless.
->
-> It's not touching MGLRU code yet, and I think this is really trivial.
+Hi Matt,
 
-I guess we can ignore these kinds of annoying comments that are
-driving people crazy :-)
+On Fri, 2026-12-04 at 13:12 +0100, Matthieu Baerts wrote:
+> Hi Geliang,
+> 
+> On 04/12/2026 11:55, Geliang Tang wrote:
+> 
+> > Thank you very much for helping me send this v7.
+> 
+> You're welcome!
+> 
+> > On Thu, 2026-12-03 at 18:50 +0000, sashiko-bot@kernel.org wrote:
+> > > Thank you for your contribution! Sashiko AI review found 3 potential
+> > > issues to consider:
+> > > - [Medium] mptcp: mptcp_inq_hint() omits pending FIN byte on fallback
+> > >   sockets
+> > > - [Medium] mptcp: race in mptcp_inq_hint() counts spurious FIN on
+> > >   fallback RST
+> > > - [Low] mptcp: mptcp_inq_hint() omits TCP_CLOSE check for rcv_data_fin
+> > > --
+> > 
+> > I plan to address all three points by replacing the open-coded check in
+> > mptcp_inq_hint() with a new helper:
+> > 
+> >         static bool mptcp_pending_eof(const struct sock *sk, u64 *seq)
+> >         {
+> >                 const struct mptcp_sock *msk = mptcp_sk(sk);
+> > 
+> >                 if (!mptcp_pending_data_fin(sk, seq))
+> >                         return false;
+> > 
+> >                 return !__mptcp_check_fallback(msk) ||
+> >                        (msk->first && sock_flag(msk->first, SOCK_DONE));
+> >         }
+> > 
+> > and calling it from mptcp_inq_hint():
+> > 
+> >         if (sock_flag(sk, SOCK_DONE) || mptcp_pending_eof(sk, NULL))
+> >                 hint_val += 1;
+> > 
+> > Also, the mptcp_rcv_data_fin_in_seq helper can be deleted.
+> 
+> Good idea, thank you: the DATA_FIN is then counted in the conditions
+> where mptcp_check_data_fin() will set SOCK_DONE. That fixes the three
+> points, and the series gets shorter!
+> 
+> Some small details:
+> 
+> - mptcp_pending_data_fin() takes a non-const 'sk': it needs to be
+>   constified, with its 'msk', otherwise the compiler will complain.
+> 
+> - The 'seq' parameter can be dropped: it is always NULL, no?
 
->
-> > > diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> > > index 27c7bba542bce..02a09a2aaf6cd 100644
-> > > --- a/include/linux/mm_inline.h
-> > > +++ b/include/linux/mm_inline.h
-> > > @@ -55,6 +55,23 @@ static __always_inline void __update_lru_size(stru=
-ct lruvec *lruvec,
-> > >                             NR_ZONE_LRU_BASE + lru, nr_pages);
-> > >  }
-> > >
-> > > +/*
-> > > + * __update_lru_size() for callers that don't hold lru_lock, so can'=
-t rely
-> > > + * on it disabling IRQs.
-> > > + */
-> > > +static __always_inline void __update_lru_size_lockless(struct lruvec=
- *lruvec,
-> > > +                           enum lru_list lru, enum zone_type zid,
-> > > +                           long nr_pages)
-> > > +{
-> > > +   struct pglist_data *pgdat =3D lruvec_pgdat(lruvec);
-> > > +
-> > > +   WARN_ON_ONCE(nr_pages !=3D (int)nr_pages);
-> > > +
-> > > +   mod_lruvec_state(lruvec, NR_LRU_BASE + lru, nr_pages);
-> > > +   mod_zone_page_state(&pgdat->node_zones[zid],
-> > > +                       NR_ZONE_LRU_BASE + lru, nr_pages);
-> > > +}
-> >
-> > [Severity: Medium]
-> > Can temporary LRU counter underflow wrap to values near ULONG_MAX on
-> > !CONFIG_SMP kernels?
-> >
-> > CONFIG_LRU_GEN does not depend on CONFIG_SMP.  On a preemptible UP kern=
-el,
-> > a task preempted between updating folio flags and calling
-> > __update_lru_size_lockless() can race with lru_gen_del_folio() and leav=
-e an
-> > LRU counter transiently negative.
-> >
-> > The vmstat and memcg stat readers only clamp negative values under
-> > CONFIG_SMP:
-> >
-> > include/linux/vmstat.h:global_node_page_state_pages() {
-> >       long x =3D atomic_long_read(&vm_node_stat[item]);
-> > #ifdef CONFIG_SMP
-> >       if (x < 0)
-> >               x =3D 0;
-> > #endif
-> >       return x;
-> > }
-> >
-> > zone_page_state(), node_page_state_pages(), and lruvec_page_state() hav=
-e
-> > the same CONFIG_SMP guard.  Besides corrupting reclaim heuristics and
-> > /proc/meminfo, an unclamped negative file LRU count in
-> > global_dirtyable_memory() can make x equal ULONG_MAX so x + 1 wraps to =
-0.
-> >
-> > That triggers a divide-by-zero in node_dirty_limit() or
-> > domain_dirty_limits() when vm.dirty_bytes or vm.dirty_background_bytes =
-is
-> > non-zero.  Should the negative-to-zero clamps in these readers be made
-> > unconditional?
->
-> Actually, look at it again, this is a pre-existing problem: MGLRU's
-> walk_update_folio() already defers __update_lru_size() until
-> reset_batch_size(), which is a much wider window than folio_inc_lru_refs(=
-).
-> Reparenting may also cause temporary underflow.
+I'll keep this 'seq' parameter since it will be used in subsequent patches.
 
-That's true. These days, UP systems are hard to come by. On arm64,
-for example, you can't even disable CONFIG_SMP.
+> 
+> - (Optional) The fallback condition duplicates the one from
+>   mptcp_check_data_fin(): a small helper used by both would keep them in
+>   sync? (I didn't check in details)
+> 
+> Also, it might be good to add a short note in the commit (under '---')
+> for the 3 notes from Clashiko (or improving the commit message?)
+> 
+> > If you think this is okay, I'll send a v8.
+> 
+> Yes please, but I think it is always best to wait for Clashiko review
+> before sending a new version:
+> 
+> https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org
+> 
+> Also, if there are no complain about the 2 first patches, I could
+> already apply them. (But if you are ready before I applied then, feel
 
-I suspect that even if there is a race between walk_update_folio()
-and reset_batch_size() involving lru_gen_del_folio(), an actual
-negative counter would still be very difficult to observe in
-practice. It would typically take a large number of
-lru_gen_del_folio() calls within that window to drive the counter
-below zero, which seems highly unlikely.
+There have been no complaints about the first 5 patches for Clashiko. So patches
+1, 2, 4, and 5 can all be applied if you want.
 
-I tried disabling CONFIG_SMP on my x86_64 machine to reproduce
-the issue, but unfortunately, my desktop fails to boot and gets
-stuck at:
+> free to send them in a v8)
 
-"clocksource: Switched to clocksource tsc"
-
->
-> I'll post a separate fix for this, as it's orthogonal to this series.
-
-A separate fix seems sensible to me, but I don't think there's
-any urgency at the moment.
+I'll wait until they are applied before sending a v8.
 
 Thanks,
-Barry
+-Geliang
+
+> 
+> One last point, if you want to easily take over, you can launch these
+> commands:
+> 
+>   $ git switch t/upstream && git pull     # or export or for-review
+>   $ b4 prep -n mptcp-fixes-for-SIOCINQ \
+>        -F 20261203-mptcp-fixes-for-siocinq-v7-0-e6d589de9cf8@kernel.org
+> 
+> Cheers,
+> Matt
