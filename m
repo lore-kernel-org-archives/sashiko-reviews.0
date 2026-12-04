@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796367510;
-	b=GcP4JpjnlXm7TB9ddYoEz6JQob+JpWgGtf4/YqsZpNMAQKc451iBMiU3hvE4/N6fUGyd
-	 LVGG5BAMAGOvqaRUpw8j6mW/w6eFVNC1+vh09ocTRbhgWW+8n0y00/FngI8X/6u41Gx0K
-	 V00JgLLyHIot/rTvilUSJmPRUdMCB3nt+fDiuz1Q9ypKpVeIRtWAc3VIb8IP+zqEf43NI
-	 0yJO9ecXK8Ov0HRsMW0zqckYvYVxL1Wnm7VD8a0geKx1YDhGJBS+Sr0meWFK/jpe9ZFVw
-	 eqQZZQoZZbLlRyQh0Xq2hOzVpFJIZPsO0nEWtlxzDJjMvIOUb4litPb4SzJxuPOKJzw==
+	t=1796369943;
+	b=EOtJwTLR5EU6wU8ruUHEL43upvcuGVR4R9ZJ+vLiEA3K/wyP/9XIVT2No0xvakRI18wJ
+	 m2ToULq/nwUnNlj6dRcYf3Yro5LqXthyzsFi6Fz9C2x/tOxm6LaBJbmoV75S3WoCqOUg7
+	 A40paJaahXLFfUtlZcbvz4bHuSFAlv3L50tfAijjyx8I5ujDPL+zOqSLu3GNRs0P7OB22
+	 z4zOi8EkaagNtkpGnHhWnc7rB3Hs2PjcdmMIgp1LEhLTt2rm9hIMCYFLl2ZLSnQpeCc1M
+	 olTLBHWBEhiHEg1eghmhCy/1XE8NPBIHJb1cOmKDj+GnCMS239lwE6rd4Ndmz1Q5M/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796367510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369943;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=CXprd4M7mBHQZle1AR5C69YkV08bCUk4oO8oC8MY5AY=;
-	b=cVupmSaSP8OTqhHwgC0/FOfi5seUzGXgLS61o3mXckWVq3TQ+7znLOxdbGRnNYvcZxZY
-	 stV+g/96Fpz8SqzIkpcBGuKFKTdLRT79VDbU61DRCYOoYDVOFQ/qlM/BtNjbgy5zb1yQo
-	 mOuRYJ1Et3DRQtJUUwLtEX86ZKshEZG9sF/kUjP23Avhg7fpBzOS6gudAffj3tZw96cVf
-	 CorgFFVzEEz41HtB2uD91pNGkGXe+DupfJRXWWtsy4u+U/6qIf+OHdRC5Zg1raK4Aklcb
-	 HMlgeUFZnIODTN46n3Sk1bl5KU9sMIUZz6T5QxbnUr+fNKPgQUY4dqrfielAtHqId0g==
+	bh=4j26wPIvplY5NZFAibfGUdl83zvA1X8YJofTGPj2Ic0=;
+	b=yPdL+KjMoDywWRAQ0K6Z16S6qFLxeZ0uZTGA/Yfj5quOwUYCwycKOIhBcZZZNaT0mhqd
+	 o6Z7k5RrGZcgCpVGedDaFLXskor/e78jdRltDDMiyy/2NlUYWaRlyLszTnLAcwESq9s2r
+	 707q1TINnDGwW3wjZZ1b2cp3KKO6kqwu9RpEcP8E6l2HYgQZcIZmtO5dasjb0nPXlxa5q
+	 j83TiIBfgzO7L6mQJLhNQD6r2nARfbydiq4hQ0FDO21Y4k6ANkTu0+nx3+pW5+oU2SurH
+	 Jmz1Fx1mTAxJN4t/LajWVvlYCvYEOhvTXT1/joLCSDmhpQKZi8bt9idiiGNHz4x1gZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=motor-comm.com;
 	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.53
-Received: from out28-53.mail.aliyun.com (out28-53.mail.aliyun.com [115.124.28.53])
+	arc=none smtp.remote-ip=115.124.28.50
+Received: from out28-50.mail.aliyun.com (out28-50.mail.aliyun.com [115.124.28.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E00AF606A334
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 06:58:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E00AF606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF035606A335
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 07:39:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF035606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07559776|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00374891-0.000600122-0.995651;FP=16492525596354348273|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037026024;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kGU5jWK_1796367496;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kGU5jWK_1796367496 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07941131|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00564348-0.000892558-0.993464;FP=3707899935362518710|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kGV.iPP_1796369929;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kGV.iPP_1796369929 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 04 Dec 2026 14:58:18 +0800
-Message-ID: <e34780c8-a461-45a3-bc28-ed6c756653ab@motor-comm.com>
-Date: Fri, 4 Dec 2026 14:58:15 +0800
+          Fri, 04 Dec 2026 15:38:51 +0800
+Message-ID: <248157bf-ccb9-401e-a1a8-fdc8da511966@motor-comm.com>
+Date: Fri, 4 Dec 2026 15:38:49 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -46,125 +46,84 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v29 RESEND 1/3] dt-bindings: net: Document
- Motorcomm YT8824 PHY package
-To: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org
-Cc: robh@kernel.org, conor+dt@kernel.org
-References: <20261202105259.3767612-1-kyle.switch@motor-comm.com>
- <20261202105259.3767612-2-kyle.switch@motor-comm.com>
- <sashiko-outbox-247617@kernel.org>
+Subject: Re: [PATCH net-next v18 1/6] net: dsa: motorcomm: initialize
+ dsa_switch based on chipid
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261202084022.3716891-1-kyle.switch@motor-comm.com>
+ <20261202084022.3716891-2-kyle.switch@motor-comm.com>
+ <sashiko-outbox-247369@kernel.org>
 Content-Language: en-US
 From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <sashiko-outbox-247617@kernel.org>
+In-Reply-To: <sashiko-outbox-247369@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
-On 12/3/26 18:53, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] dt-bindings: net: motorcomm,yt8824 hardcodes reg to 4 in
->    10g-qxgmii mode
-> - [Low] dt-bindings: net: non-canonical property ordering in
->    motorcomm,yt8824.yaml
+On 12/3/26 16:40, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] net: dsa: motorcomm: chip ID read before SMI reset in
+>    yt92xx_register_switch()
 > --
 >
-> commit a6fe4858104e023d2f9d8f0b8962a9e062f5996e
+> commit 4dd56147d8289334bbc07f03f99e9d097c16b21b
 > Author: Kyle Switch <kyle.switch@motor-comm.com>
 >
-> dt-bindings: net: Document Motorcomm YT8824 PHY package
+> net: dsa: motorcomm: initialize dsa_switch based on chipid
 >
-> This commit adds the Device Tree binding schema for the Motorcomm YT8824
-> quad Ethernet PHY package and updates MAINTAINERS.
+> This commit replaces the hardcoded dsa_switch initialization in
+> yt921x_mdio_probe() with a lookup table indexed by the chip's major ID
+> read from YT921X_CHIP_ID.
 >
->> diff --git a/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
->> new file mode 100644
->> index 0000000000000..1065e5382670f
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
->> @@ -0,0 +1,100 @@
+>> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
+>> index 82f364986aebd..197dadb1046a4 100644
+>> --- a/drivers/net/dsa/motorcomm/chip.c
+>> +++ b/drivers/net/dsa/motorcomm/chip.c
+>> @@ -2699,6 +2699,68 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
 > [ ... ]
 >
->> +properties:
->> +  compatible:
->> +    enum:
->> +      - motorcomm,yt8824-package
+>> +static int yt92xx_register_switch(struct dsa_switch *ds)
+>> +{
+>> +	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
+>> +	struct device *dev = yt921x_priv_to_device(priv);
+>> +	const struct yt92xx_series *series;
+>> +	u32 chipid;
+>> +	u32 major;
+>> +	int res;
 >> +
->> +  motorcomm,package-mode:
->> +    description: |
->> +      PHY package can be configured in 2 modes:
->> +      - internal: YT8824 is embedded in the switch, using
->> +        an internal interface to the MAC. The member PHYs are
->> +        fixed at MDIO addresses 4..7 and the shared top
->> +        extended register block is at address 9.
->> +      - 10g-qxgmii: YT8824 is a standalone external PHY,
->> +        connected via 10G QXGMII. The member PHYs start at
->> +        the base MDIO address and the shared top extended
->> +        register block is at base + 4.
->> +    $ref: /schemas/types.yaml#/definitions/string
->> +    enum: [ internal, 10g-qxgmii ]
+>> +	mutex_lock(&priv->reg_lock);
+>> +	res = yt921x_reg_read(priv, YT921X_CHIP_ID, &chipid);
+>> +	mutex_unlock(&priv->reg_lock);
+>> +	if (res) {
+>> +		dev_err(dev, "Failed to read Chip ID with errcode: %d\n", res);
+>> +		return res;
+>> +	}
 >> +
->> +  reg:
->> +    description:
->> +      The absolute MDIO address of the YT8824 shared top extended
->> +      register block.
->> +      For internal mode, this is fixed at 9;
->> +      For external mode, it is the base MDIO address of the four
->> +      member PHYs plus 4, where base is typically 0x0.
->> +      Note that this is NOT the reg of the first member PHY.
->> +
->> +required:
->> +  - compatible
->> +  - motorcomm,package-mode
->> +  - reg
->> +
->> +allOf:
->> +  - if:
->> +      properties:
->> +        motorcomm,package-mode:
->> +          const: internal
->> +    then:
->> +      properties:
->> +        reg:
->> +          const: 9
->> +  - if:
->> +      properties:
->> +        motorcomm,package-mode:
->> +          const: 10g-qxgmii
->> +    then:
->> +      properties:
->> +        reg:
->> +          const: 4
+>> +	major = FIELD_GET(YT921X_CHIP_ID_MAJOR, chipid);
+>> +	series = yt92xx_series_lookup(major);
+>> +	if (!series) {
+>> +		dev_err(dev, "Unknown Chip ID: 0x%x, or unknown Major: 0x%x\n",
+>> +			chipid, major);
+>> +		return -ENODEV;
+>> +	}
 > [Severity: Medium]
-> Does constraining reg to const: 4 when motorcomm,package-mode is 10g-qxgmii
-> reject valid non-zero base MDIO addresses during dtbs_check?
+> Does reading YT921X_CHIP_ID here before yt921x_reg_mdio_reset() break
+> recovery when the 4-frame SMI slave state machine is out of phase at probe
+> time?
 >
-> The descriptions of motorcomm,package-mode and reg state that in external
-> 10g-qxgmii mode, reg is the base MDIO address plus 4 and that a base of 0x0
-> is only typical rather than fixed.
-thanks for review, will be fixed in next patch.
->> +
->> +unevaluatedProperties: false
->> +
->> +examples:
->> +  - |
->> +    mdio {
->> +        #address-cells = <1>;
->> +        #size-cells = <0>;
->> +
->> +        ethernet-phy-package@9 {
->> +            #address-cells = <1>;
->> +            #size-cells = <0>;
->> +            compatible = "motorcomm,yt8824-package";
->> +            reg = <9>;
->> +
->> +            motorcomm,package-mode = "internal";
-> [Severity: Low]
-> As reported by Conor Dooley on v21 [1], the property ordering here does not
-> follow canonical DT schema conventions: reg should precede the
-> vendor-specific motorcomm,package-mode property in both properties and
-> required, and compatible and reg should come before #address-cells and
-> #size-cells in the ethernet-phy-package@9 example node.
->
-> [1] https://lore.kernel.org/r/20260924-vowed-roulette-abda42cec444@spud
-will be fixed in next patch.
+> Previously, the first register access happened in yt921x_dsa_setup() ->
+> yt921x_chip_reset(), right after yt921x_reg_mdio_reset() realigned the SMI
+> state machine (added in bc686737f555 ("net: dsa: motorcomm: Resync SMI
+> slave before register access")).  With yt92xx_register_switch() running in
+> yt921x_mdio_probe() before dsa_register_switch(), a misaligned SMI bus
+> causes yt921x_reg_read() to return the 0xdeaddead sentinel (or a stale
+> address), so yt92xx_series_lookup() fails with -ENODEV before
+> yt921x_chip_reset() is ever reached.
+
+will be fixed, the next version will move the MDIO reset to before
+
+obtaining the chip ID.
+
+
+
