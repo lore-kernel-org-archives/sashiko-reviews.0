@@ -1,86 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360867;
-	b=E7vK8kVPScolVRsGf1nA75gBM2SCp9dEHH21qRYCY9tgcTA7ENx9n9BMZ42oZltcx3yQ
-	 oGdORDuJuRuCJ7gWb7ZBU6Q6Y7+hW6HtNvuvNJVKK2KoGmEjrgLmVlwPa5kLafetDJbix
-	 VhHvKm0WasIfE5k0fuTjv72vSg3PHiKuC7YBLH39OA4nGMSWlvBe6Aq7WQ73NdS8evNtR
-	 hmybfdQ9d4/it0m4kL+dwLRDs1NQkd/uBA6f77N5KJCUaHxfg5rpQ7KIFgM6tqGCOAoJP
-	 7N3WG7egb6bEgBI/ZPqRoo2ghvr32zBElPIeZ8mHjcZvQHPljL076J+FNNNW89Kz33A==
+	t=1796365665;
+	b=pAcCfKiD5bfZQ4jguWn+jeP7+ewjVr0YubwhiY0uskBAtBLPXKsefjpbQ/c5fWj/Szd7
+	 1Ir7/2Xecuksw9ev4vX1khK0vat+i8jKJ6BUf36h4G7GKh8iLXr5agvv6tf7vB492fqxw
+	 u+Y+lzf+3JYfUsgn8gJN2LlqzfuP1ELM91BwNXgWP8mQLWUvKghu9iodhE9NCOSkHFll/
+	 qMJKSIhgCtyWm+0I58VWezHNISi1Z/ngHE61rZrVbZI3tnJ99Qjl7lEuBR5iMqF78Oied
+	 pNCazcjRRU+UAZG55WSr1bktCOvun8FS4tlcKy16ZjpFiNGt53+7j4LvZDK1yEqol+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360867;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PUVahAtFpmeqAfmDeuiifRHmef70xHCWiczlBw9Vw4g=;
-	b=L7LtN0HFqJfLxrtxz37hTnrMPpUvdZfHCGqLu47Ua2EZSFlv2oPXqrFg9Xhb+EKzvRhq
-	 3m/eIXlXWRDFwiy7cDMu6d0lJkiuu7p0UDJNAa1qwJspusDVHre3BKjJPQzYgpVMlu461
-	 i+iAXGrUUpux4pi3GPAY7T6vojjeKhXQYyQXJkFRfxzgurUD4gngON85piAhtyk9tk0rQ
-	 gdjtXRXK+dolhe5cCjaFFmHeRMmYMMB6s+42l1KeAoZyicLgwOMgp2nhGYBd6H7mkjiFC
-	 izCs/4tqvSTCjPMyrOLihDqQfvXhOTLVpX5SO/hwZKPXO7rjTckWp4gVSjcSYPEsJoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365665;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=8qFNqcJTwEHkylJIn7rUqGyT9CKDi1ggqY4s24xVcBE=;
+	b=scPLi6NTKnupPvEza1HTsIZY05yIsBqKzYrjvGdOXFTXWf068VcoXV4ybb6aDAJszVes
+	 xpnAuQJkh4Q0GzRytcIJSDA8IsfGXMNoR6gn226lWrUvIeUWG728dZtpI8UXAc3yy9Z3I
+	 5gqNAJGC72hxtJnrzbLNQlNRI/kw8gUecxsHwE7yzKHIxQccK0cgNBcXnAnrvxOWGiK5M
+	 LjPB2j+PfFKJqX0bgbHikoIFu2L7Ky8fUNAyPr2WSqg3h0ronGIlg8vw8wduol4VPft0Z
+	 C21TkZ6VYTIJIvGi7BieJbJavzxdPQbiONzfPkR+u0Kwzz2Fb4MIDtU+ka8d1C5kFMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=qL09x7Es;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Of+KsBTs;
-	arc=none smtp.remote-ip=125.209.209.74
-Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.74])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y2kShN6J;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D973606A32C
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 05:07:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D973606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 380B2606A32C
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 06:27:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 380B2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=qL09x7Es;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Of+KsBTs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796360864;
-	bh=bXZ0ZgXYktDMP4AYpDhftJtx7RKOI0pi1L4UOz0IjDU=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=qL09x7EspKaqQYpOLR0hM+EQC3jPdxYrWDiff/UjqrKzm3FyOxl8Q1Re1tuFO5hrU
-	 v/wdThtFY2VMB6Q/kG/3eUxUprq3qMMNUug4yjZYK/RgCiBC5UuZkfbcTm0dusfD1i
-	 7tioZ6XOcFfnBp4agJx1/27yTR3uv4vHNeHOmICdp7wkAeS/8cyS3wIdj06EOe+deO
-	 25maPxcfUnDhvOB3SQoHce1Bp+PzZZZ8i7cJRBM9hqCMIzvTz48D1YfQJM9pCgLt7B
-	 GKKlfapnZz9YEILgUh/Y+119RxOhzWcMLbIpuwmGqHuuKkMi72q3c2zdJxYtr1t9Zt
-	 44TgeogOzl2FQ==
-Received: from kr1-hmac-real-3 ([10.174.201.129])
-  by cvsmtppost106.wmail.worksmobile.com with ESMTP id XpFZndxPQg6g2xAwxwDCKg
-  for <sashiko-reviews@lists.linux.dev>;
-  Fri, 04 Dec 2026 05:07:44 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796360864; bh=bXZ0ZgXYktDMP4AYpDhftJtx7RKOI0pi1L4UOz0IjDU=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=Of+KsBTsGj61uJlSiLURy02R15NB2h1W97z3CQ+HeqvdzKwcHXarWavuyUW3TBmvn
-	 LG8/JoMNoXG3zkFuBNyeMlUvJLZhuuisZmBsUMPnlK21D+pDpAlR9TKk+6rMVE+Fbh
-	 6+7sEPTBnHlapOJ86Az94DwYCXmOXcmfFMNQo/vjXU8zH+P9Nkv7QZEoUqd37JFE9x
-	 TGctfIGr0kA3bnj8CXWhokxkK8uLF6VP+HkhkpykHh2+1Tpo/1nMT6hkNAxseGaJcp
-	 v7z8Y0KG7cfcr2fZ2oBIMgwgkw9SuynUqV23tKCQhZ2SEDJaqRwwafqpv+kXD5XNZX
-	 EX51NsFV4kSLQ==
-X-Session-ID: Lh4+kntmQbecCtu1ARjurg
-X-Works-Send-Opt: wlbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjACYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: YdbZKqMlFqJZ+HmqFot/+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp102.wmail.worksmobile.com with ESMTP id Lh4+kntmQbecCtu1ARjurg
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Fri, 04 Dec 2026 05:07:43 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Tom Zanussi <zanussi@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH v3] tracing: compare named histogram expressions recursively
-Date: Fri,  4 Dec 2026 14:07:43 +0900
-Message-ID: <179633347054.69950.8886355849048927258@skku.edu>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y2kShN6J
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a070781f63so324581b3a.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 22:27:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796365664; x=1796970464; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8qFNqcJTwEHkylJIn7rUqGyT9CKDi1ggqY4s24xVcBE=;
+        b=y2kShN6JOiN8bIsLemAHvPfJDxlnse1MgRT8Rvfs4GNXsjySKPWaADtdWyuG4DAGmh
+         6BVvgTst1kkVG/BeNQy2g8pVfhSo/fpva1MroL51k0aqAAWcxM2N7eupTDiilFtwyx9l
+         SGRAP1EaN7EiDbsH9eXcvSy9/Cwap0KrjSuaDfP/QAbyiSwYb44PznhEyFMKIZUo9yH+
+         NKhoB6r/obCNS/S7FW0nPEw7zTvfTo22knQhngXHcAQ0ZGIqFU7AlyZQ1c9qtvTZa6we
+         piFsxaf6JlHnLTfK4IDfyFx9MmsvHdtUBKTbrWcz93uPimHOegee48l545goim/FE7DV
+         I0eQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796365664; x=1796970464;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8qFNqcJTwEHkylJIn7rUqGyT9CKDi1ggqY4s24xVcBE=;
+        b=YUTWzvKgd8Gx/ZLSvbJnsbrJMfl5agR7KAZd/PM1B5mOUDkZmWMx63bOM4BncDY4Y6
+         pjco76U8xEcvCBJBeNteZDJFd79UF5Wvq2a2kwR43COINh4uBmBiKIJlJjKd3uKktoBx
+         8YC3W2YORas43hSl36fGM23d35At5ghOalx6LYdAHPmFivlLjd+8LE0DUaT1U1OOQdJL
+         T/AJiZ24BvBnQLre7mpMx2m6jZKsZzJG8Fi7/uVHobkLTxNzZZJEmIwFbVkq0xjkQa+e
+         5CQtAISyYol3b9m/3di2fLnXox/X1pDepE0EaqJN5OV3YflXcmEhANiSws+0PLwN3xuY
+         B0Rw==
+X-Gm-Message-State: APuU4Z/J0JJjlvpEpkQP4O1Dq/dMXUPTrKuo6HHYPnR30D9lvCyux5Ct
+	4ruPKO9kTjlaT+znQsCb5oJjG8SVUDFt6kp70iw4159dcucN6Z7wzDPdEdwriJQs0fA=
+X-Gm-Gg: AZFdTZft8I/P0Yn6/2FUbQ+T0CCcSMZMs/it3bIeNKl7SzK/vGouTh5TIfko4siK1uU
+	VBSEzsndvvvXciTpujvmbMj0fTiYxmrYRxKFpZDpdDi7GRdHFzXcLy8KNaWI8M/unJqseBMAG7X
+	WiHN5f8Qlkj/X6PI0GP5h3YGLANHZQqEXok/QPLHKXQs8gTnsOEw714DHmKRq3IfN65rxRVLvly
+	tWg/MRv622Km7rEfmeTUdptYoBq7ZTYyYOtSoRIt7MAIG+Ftt3G+3BD0iXfma8PJCTtGoHZLKYq
+	iG2KswnpTgBANwh94VNHPA6JK1IFeGiD9SjG3z1KhDXrdQbElMfoGHvY6QQqBKFax3nBUFBI5Py
+	857Ey3XyVELT2Jys2JP2TgUcpN0djlhBXbhuySkkHV6PydbyJlyEKH7BlazSZW+f4stGtBzj9Rk
+	ZPxdRi76ug82WE6Lk9V2/gOC+/1jP6WcDFLl0/7LCXoAeTIWeFyhZcp1Efd7U/OTV01GIebw/QG
+	7hGkPIS1tkUDFP4TPxIQ8JUr9aT+0ruWmxIA6gP7KWja0ZQ5KzR/HIzp548KMSxmncY5SIYjOoX
+	2AbCc+x7dI80HUW+d3QmQ5WRHEHQJ9g3njVnQ7bCE0JuuZl0/kmdJa4QNUPdfEOoqCV4u1Lsbg=
+	=
+X-Received: by 2002:a17:90b:5628:b0:3a8:59d3:530f with SMTP id 98e67ed59e1d1-3b5e067649bmr884090a91.57.1796365664144;
+        Thu, 03 Dec 2026 22:27:44 -0800 (PST)
+Received: from KASONG-MC4 ([43.132.141.21])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d486efsm7672736a91.9.2026.12.03.22.27.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 22:27:43 -0800 (PST)
+Date: Fri, 4 Dec 2026 14:27:31 +0800
+From: Kairui Song <ryncsn@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
+	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
+	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
+	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
+	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
+	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
+	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
+	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
+	damon@lists.linux.dev, Ridong Chen <ridong.chen@linux.dev>, tj@kernel.org, 
+	mkoutny@suse.com
+Subject: Re: [PATCH v8 01/19] mm/memcontrol: allow update of LRU statistic
+ without holding LRU lock
+Message-ID: <axIMH9p09G3jZPSr@KASONG-MC4>
+References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-1-64f81c876c15@tencent.com>
+ <sashiko-outbox-248361@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -90,126 +120,121 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-248361@kernel.org>
 
-Named histogram matching checks only the outer hist_field properties.
-Different expressions with compatible wrapper fields can therefore share
-the first trigger expression tree, which can read beyond records of the
-second event.
+On Thu, Dec 03, 2026 at 06:16:32PM +0800, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] mm: lockless LRU counter underflow wraps to ULONG_MAX on
+>   !CONFIG_SMP
+> - [Low] mm/vmstat: vmstat_refresh() warns on transient negative LRU
+>   stats
+> - [Low] mm: commit subject prefix mm/memcontrol: mismatches mm_inline.h
+>   diff
+> --
+> 
+> commit a24f6a4c56faf2531e82abb1319104f85ad71220
+> Author: Kairui Song <kasong@tencent.com>
+> 
+> mm/memcontrol: allow update of LRU statistic without holding LRU lock
+> 
+> This commit adds __update_lru_size_lockless() in include/linux/mm_inline.h
+> so callers that do not hold lruvec->lru_lock can update LRU statistics
+> without relying on the lock disabling IRQs.
+> 
+> Link: https://lore.kernel.org/20261029204157.117879-1-joannelkoong@gmail.com [1]
+> Link: https://lore.kernel.org/linux-mm/387237c3-c2f8-4782-9ba6-481f459cf7f2@linux.dev/
+> 
+> > mm/memcontrol: allow update of LRU statistic without holding LRU lock
+> 
+> [Severity: Low]
+> Should the subject use an mm: or mm/mglru: prefix instead of
+> mm/memcontrol:?  This patch only adds __update_lru_size_lockless() in
+> include/linux/mm_inline.h and does not touch memcontrol or make
+> mem_cgroup_update_lru_size() lockless.
 
-Compare the complete operand trees before sharing named histogram data.
+It's not touching MGLRU code yet, and I think this is really trivial.
 
-Fixes: 100719dcef44 ("tracing: Add simple expression support to hist triggers")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-Changes in v3:
-- Ignore the presentation-only field name when comparing constant fields,
-  as identified by the Sashiko review. A folded constant is printed as a
-  literal and reparsed without a name.
-- Rebase onto trace/for-next.
+> > diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+> > index 27c7bba542bce..02a09a2aaf6cd 100644
+> > --- a/include/linux/mm_inline.h
+> > +++ b/include/linux/mm_inline.h
+> > @@ -55,6 +55,23 @@ static __always_inline void __update_lru_size(struct lruvec *lruvec,
+> >  				NR_ZONE_LRU_BASE + lru, nr_pages);
+> >  }
+> >  
+> > +/*
+> > + * __update_lru_size() for callers that don't hold lru_lock, so can't rely
+> > + * on it disabling IRQs.
+> > + */
+> > +static __always_inline void __update_lru_size_lockless(struct lruvec *lruvec,
+> > +				enum lru_list lru, enum zone_type zid,
+> > +				long nr_pages)
+> > +{
+> > +	struct pglist_data *pgdat = lruvec_pgdat(lruvec);
+> > +
+> > +	WARN_ON_ONCE(nr_pages != (int)nr_pages);
+> > +
+> > +	mod_lruvec_state(lruvec, NR_LRU_BASE + lru, nr_pages);
+> > +	mod_zone_page_state(&pgdat->node_zones[zid],
+> > +			    NR_ZONE_LRU_BASE + lru, nr_pages);
+> > +}
+> 
+> [Severity: Medium]
+> Can temporary LRU counter underflow wrap to values near ULONG_MAX on
+> !CONFIG_SMP kernels?
+> 
+> CONFIG_LRU_GEN does not depend on CONFIG_SMP.  On a preemptible UP kernel,
+> a task preempted between updating folio flags and calling
+> __update_lru_size_lockless() can race with lru_gen_del_folio() and leave an
+> LRU counter transiently negative.
+> 
+> The vmstat and memcg stat readers only clamp negative values under
+> CONFIG_SMP:
+> 
+> include/linux/vmstat.h:global_node_page_state_pages() {
+> 	long x = atomic_long_read(&vm_node_stat[item]);
+> #ifdef CONFIG_SMP
+> 	if (x < 0)
+> 		x = 0;
+> #endif
+> 	return x;
+> }
+> 
+> zone_page_state(), node_page_state_pages(), and lruvec_page_state() have
+> the same CONFIG_SMP guard.  Besides corrupting reclaim heuristics and
+> /proc/meminfo, an unclamped negative file LRU count in
+> global_dirtyable_memory() can make x equal ULONG_MAX so x + 1 wraps to 0.
+> 
+> That triggers a divide-by-zero in node_dirty_limit() or
+> domain_dirty_limits() when vm.dirty_bytes or vm.dirty_background_bytes is
+> non-zero.  Should the negative-to-zero clamps in these readers be made
+> unconditional?
 
-v2: https://lore.kernel.org/all/179632407670.3855722.5777623149223641405@skku.edu/
-v1: https://lore.kernel.org/all/179620737571.2194197.15463715908322121429@skku.edu/
+Actually, look at it again, this is a pre-existing problem: MGLRU's
+walk_update_folio() already defers __update_lru_size() until
+reset_batch_size(), which is a much wider window than folio_inc_lru_refs().
+Reparenting may also cause temporary underflow.
 
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
+I'll post a separate fix for this, as it's orthogonal to this series.
 
-A reproducer is available on request.
+> 
+> [Severity: Low]
+> Will transient negative LRU counts trigger spurious pr_warn() messages from
+> vmstat_refresh()?
+> 
+> When /proc/sys/vm/stat_refresh is accessed while a lockless LRU update
+> leaves a global vm_zone_stat[] or vm_node_stat[] entry negative,
+> vmstat_refresh() logs a warning because it only skips
+> NR_ZONE_WRITE_PENDING, NR_FREE_CMA_PAGES, and NR_WRITEBACK.
+> 
+> This can also cause false failures in mm test suites that use stat_refresh
+> to check for vmstat imbalances.  Should the LRU zone and node stat items be
+> added to vmstat_refresh()'s skip lists?
 
- kernel/trace/trace_events_hist.c | 66 +++++++++++++++++++++++---------
- 1 file changed, 48 insertions(+), 18 deletions(-)
-
-diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-index d4702ad4e003..67cdf64f06c2 100644
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -6474,6 +6474,52 @@ static bool compatible_field(struct ftrace_event_field *field,
- 	return true;
- }
- 
-+static bool compatible_optional_string(const char *str, const char *test_str)
-+{
-+	if (!str || !test_str)
-+		return str == test_str;
-+
-+	return strcmp(str, test_str) == 0;
-+}
-+
-+static bool compatible_hist_field(struct hist_field *field,
-+				  struct hist_field *test_field)
-+{
-+	unsigned int i;
-+
-+	if (field->flags != test_field->flags ||
-+	    field->fn_num != test_field->fn_num ||
-+	    !compatible_field(field->field, test_field->field) ||
-+	    field->offset != test_field->offset ||
-+	    field->size != test_field->size ||
-+	    field->is_signed != test_field->is_signed ||
-+	    field->buckets != test_field->buckets ||
-+	    field->operator != test_field->operator ||
-+	    field->constant != test_field->constant ||
-+	    !compatible_optional_string(field->type, test_field->type) ||
-+	    (!(field->flags & HIST_FIELD_FL_CONST) &&
-+	     !compatible_optional_string(field->name, test_field->name)) ||
-+	    !compatible_optional_string(field->var.name,
-+					test_field->var.name) ||
-+	    !compatible_optional_string(field->system, test_field->system) ||
-+	    !compatible_optional_string(field->event_name,
-+					test_field->event_name))
-+		return false;
-+
-+	for (i = 0; i < HIST_FIELD_OPERANDS_MAX; i++) {
-+		if (!field->operands[i] || !test_field->operands[i]) {
-+			if (field->operands[i] != test_field->operands[i])
-+				return false;
-+			continue;
-+		}
-+		if (!compatible_hist_field(field->operands[i],
-+					   test_field->operands[i]))
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
- static bool hist_trigger_match(struct event_trigger_data *data,
- 			       struct event_trigger_data *data_test,
- 			       struct event_trigger_data *named_data,
-@@ -6481,7 +6527,6 @@ static bool hist_trigger_match(struct event_trigger_data *data,
- {
- 	struct tracing_map_sort_key *sort_key, *sort_key_test;
- 	struct hist_trigger_data *hist_data, *hist_data_test;
--	struct hist_field *key_field, *key_field_test;
- 	unsigned int i;
- 
- 	if (named_data && (named_data != data_test) &&
-@@ -6506,23 +6551,8 @@ static bool hist_trigger_match(struct event_trigger_data *data,
- 	}
- 
- 	for_each_hist_field(i, hist_data) {
--		key_field = hist_data->fields[i];
--		key_field_test = hist_data_test->fields[i];
--
--		if (key_field->flags != key_field_test->flags)
--			return false;
--		if (!compatible_field(key_field->field, key_field_test->field))
--			return false;
--		if (key_field->offset != key_field_test->offset)
--			return false;
--		if (key_field->size != key_field_test->size)
--			return false;
--		if (key_field->is_signed != key_field_test->is_signed)
--			return false;
--		if (!!key_field->var.name != !!key_field_test->var.name)
--			return false;
--		if (key_field->var.name &&
--		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
-+		if (!compatible_hist_field(hist_data->fields[i],
-+					   hist_data_test->fields[i]))
- 			return false;
- 	}
- 
--- 
-2.43.0
-
+This is really trivial, all mm tests tolerates some degree of delayed
+counter update, and still we are hardly adding more latency.
+And same as above, reset_batch_size() already defers __update_lru_size()
+over a much longer window. A separate fix may help.
