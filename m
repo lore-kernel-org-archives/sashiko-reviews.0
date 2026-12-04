@@ -1,54 +1,165 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.35
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376815;
-	b=iD/6319AIDO68/xaxff3gwJvYBc6Gd9Kz3neFHAqlSOOKjdcAyWU9Pdg9D7im9t68Whw
-	 JAXNSRzpbXgTziUO8ucfgLvO1XuAUPe2K88JWPSM+YS6HbqGzvCbNw2njumsXaFQ2cEka
-	 V4c100noRDCYWoqx+1jYiIkqumEUTY0JoDL37+37XgOmNmr4gkGSUGn6DZFEywR6fgu1o
-	 3HqRiBLxhwULgXVmSrX4zkLHhg+fyBSrmZuO0HxdzjZ8AaH3XRmxh1YSmTyrx2a/3mT7o
-	 DcY2LGc4qYH8J5BW3SdUhA7dNjVwW5t4YjWeMrIUOIciKLZgghvijS1PfLmDD79vkwQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376815;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=O1spIKdghPYXgPJyMZmC9Nk6ACbmRM6zoeZWFWfel3U=;
-	b=y24g7U7NwVkUBMmlrOWslowmvMxJ8kttTYUZbtsKwzAwd6S3y3xnU0cULcFy7iQLY08U
-	 onnjL+M3YR96JhVfLHGED/YK7349Mi+BKKKJdTepgLn3x9FplopXFO0WS7e4jHRdPC83I
-	 5dD4Uy9ZGDUIgn5rfZ4logmXzorGgWQT6TdnuerxF6D/sFnGsXRTnUKL5w8muSF6NMkOb
-	 ymcG0mQNgr6DCaykzFvIpULxkTn/fSasDde66uXrf1irhQnDE791owOdoFno1xpioaMWT
-	 fLJ3gLiv4qtHLjUj8Ed7gWedBILlleMLCvyDvAES8mwzbFtGiNh5566V3QTOlyGe23g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aoumjWiR;
-	arc=none smtp.remote-ip=95.215.58.35
-Received: from mta1.migadu.com (out-35.mta1.migadu.com [95.215.58.35])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.84.62
+ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796377934;
+	b=YVXzq92lYW1eaei+FWA/Z4hR3bTHgA1nRSKdxOo3mucvHkoEaIwl1rVJY/GaRvOOTwiX
+	 115rBhZIWFp/nOtxqEuFivki1gSKoO7t493Akyj6RYEEHNdZ+PdiwvxvP7t7KrFdA8NeT
+	 Fa6A6Wu03VdKdjxmmcXaewmGkk98Mep0TQtpjIL8jScwCQIUNPZLvuvyiDmwWdJZCsNGE
+	 byp7lmiskNecHq60nBVukp1ScfEiYgY+M7u3+0Yw7MGU7qR/HP2d557ceERSWcde09g3e
+	 bV2sQgwr2Rimb/D/JNZOhE7e2jCuKX6b+30SJQqzhdzCI+fmRtc2OWwXmbSo8RAyDkg==
+ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796377934;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 Authentication-Results-Original:x-ms-traffictypediagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:x-checkrecipientrouted:
+	 nodisclaimer:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-EOPAttributedMessage:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=yyBotoSJjGZK3aWAR47qPOJPTtzTQyGKfKCpV+GcJkg=;
+	b=NhK1W5MXgG4MSmjUmcCgilZkAYdE1+39r/Xy4jRxEBscHImeDzkQErigez5lXokOH8nD
+	 aAYRq2VWYUBLvz3dfRQ88Pu+NbLnLFewHYs1+4iQYYaTRzzZ1iiKJlXgp/1q3hwUt/mP4
+	 Xt1pg/cjk2bF14ceeoX19pg3TgKKH7FDyyM4tSaL3TUBdGR2Bj8SdGeGGCqNyqT07ZG7o
+	 i4FArh9u3OKnr9kKb2y6bxDzyzjAoFmIpbpMKh95nj3gt88X2HQtHJXPwoJJRtC8impyT
+	 mr3QUCz6nlz6GsG6keIDqHxxkDc2zTQr3XmyfJU1ChKGMbkDslGEObOzHd32f83BttQ==
+ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=WdPy41wV;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=WdPy41wV;
+	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.84.62
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010062.outbound.protection.outlook.com [52.101.84.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E68A4606A32C
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 09:33:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E68A4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD72606A322;
+	Fri,  4 Dec 2026 09:52:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BD72606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aoumjWiR
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=fwd95IOo1HJbNvHzeXPvPQh83lPsetY7tW4f9+jBZXE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796376813; v=1; x=1796981613;
- b=aoumjWiRPFQOaDlSg1RT1rqkD7zKlg6dexBqgL84GYkUC7SHpsVpzZAMrWAKZsScYLTfgs1C
- B+5NnZTd3pSNtlPgX6Ny9Zsx1643DyBjxGvLoxhofHpIIH2LNGyhs3Hu5H6s/QmtViDNUDBpLyf
- B4RX34UWwePiSYsycoPUWOG4=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 4e1b013c7c55a17f;
-	Fri, 04 Dec 2026 09:33:32 +0000
-X-Mizu-Trace-ID: 4e1b013c7c55a17f
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <0bdd6d37-5c63-43c7-a6f4-9b31ea01eb1e@linux.dev>
-Date: Fri, 4 Dec 2026 17:33:25 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=WdPy41wV;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=WdPy41wV
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=L/UZbCy8yye2o2DoGSHRTMDe2LV8Ix87KyMDtoa4guODeWIp8eUCix0fhgAkpXJW1ivgTZZL0m6Xi6nhngbAD8rqp+aSb9HlvCUzJxUU7M+jl+C5Sv+hoMe90Ck3+Nf+3leUmxTCtsRbnC/zTePh1hDpSHvhRlI1RPGWJe29dLov8Wc9BQYk2Y1wOiSj3hmFVVhrJY2MepzYb8ntec1IXieTzfdoFcvwEmFQWPDES8AHyOwUnunzvnwXFUB1asoBKOmaiMkKej1UTj9N8brMMn/zWCFqFinsuo/w5VbGXdrDNGSdGTi4yxJnT4ZzfJjtjXDrQ4ODd2+2aULIPG9jig==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yyBotoSJjGZK3aWAR47qPOJPTtzTQyGKfKCpV+GcJkg=;
+ b=Ai9P3utEEgUXw/CoQ369F/bAGARLI6eHAU34xIT6BvUwTy2Td5nPH1MCZIGaMpHacKnpco1xqBTM8CHFaUQT/1bIZFft/k4q8ZRjFk2vlZ6Ktyfe195mi/d+x6k5OrNGRtbZhHoT6yKh8u0pPxGo8UmrSCeNVn4F7bE4FJ9VuEnlgvNaS7OO1HU0H4heC9F0DZUktxm8eA8fVaMYgNchY+d9EwkdQ0bX8lwrEGz8pJJypS3WzGjHh4zIQgJDiJeko3CUKjjhR2P7wgZX8KZdMnftDeixxK/sc7OO6BqyTgV1OsJM1tKQZAxtziwpW4Qfps4AxHgeA5tWTPIaX2Qixw==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
+ 4.158.2.129) smtp.rcpttodomain=kernel.org smtp.mailfrom=arm.com; dmarc=pass
+ (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
+ (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
+ spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
+ dmarc=[1,1,header.from=arm.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yyBotoSJjGZK3aWAR47qPOJPTtzTQyGKfKCpV+GcJkg=;
+ b=WdPy41wVDZY89NoMvJCfnaG3DW5W3ByW/hgN/0Yz8F3x33fQhuU6mfbWFQMVT5Fy8S8JNSa2O3dOlw4w9lbKmUuSaR1xsA2JbTXELHytPiJRSNAqy6edchTO1WIHOsD/qdMN20wPt8ho2ANHedwDiB/uKuwDfDbTbDwLE4W0a4M=
+Received: from CPAP307CA0006.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:3::14) by
+ PAWPR08MB9470.eurprd08.prod.outlook.com (2603:10a6:102:2e9::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
+ 2026 09:52:06 +0000
+Received: from CPH1EPF0000052A.eurprd05.prod.outlook.com
+ (2603:10a6:380:3:cafe::2d) by CPAP307CA0006.outlook.office365.com
+ (2603:10a6:380:3::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 09:52:06 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ CPH1EPF0000052A.mail.protection.outlook.com (10.167.241.165) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Fri, 4 Dec 2026 09:52:06 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FuS9DgLv9SCozBA8EhB4rnBXzsR+uol0ahLxTvAzeZJd67T0a56wgPam5UOMWZcO1ygYB04ZNTdXWXezPICs9jrIoe0rLzncqRDqC1LWxv7QbRKFqmyIHgOP9qphVrSwhbJL2wqLO1BdjzWsOBg/LQUGHe8m1sd/AGd1wwCtjV0Q/LrAV88C78iwV1R+9eNKMgCq5h20dzlCjAO3GEv8AuswmGOIpNvmHZE9kgAHTz9qPO+kV+a6pNdxIsd6qyyTakg/N1RcU7wkSmEJbmh4D9PnCefBPkHxgSlsLTpRdlVq+UVHsWmVIGqV4qaDXbtLWEOgyMbGAxkNE3xC8OTFEw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=yyBotoSJjGZK3aWAR47qPOJPTtzTQyGKfKCpV+GcJkg=;
+ b=l08X6MTm1NJH8paE4qxX45VHMiYj+DSIC6MK1IBZbqo4V87gOUYdHvjYpXCQM1OnFZ29ca/9UPxT4xpBU/1sJkCej3cK56avGXcTH2FRBCI9/J0/S9gPbD7sgQ083mc8s3H/rkf4XOyB90VtvHaacqSUyZ9K50f7A+NABq4cbEI9qBggkAVDRY1Z/SMntZHGLGFHaaw1mkRLH9y7DLAJdu7jAHPhvHagQz/CE+HSKWemy9SKRGaJmN5o7FwwxOmS2uqkr8Z7lx/Qs8kLrpLD62//kMaM3eJ3CgpAG+zZeE0UCiatCDFYhD6qfNAeg2UZydEE3+PaIza0oMHbtWysrg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
+ header.d=arm.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=yyBotoSJjGZK3aWAR47qPOJPTtzTQyGKfKCpV+GcJkg=;
+ b=WdPy41wVDZY89NoMvJCfnaG3DW5W3ByW/hgN/0Yz8F3x33fQhuU6mfbWFQMVT5Fy8S8JNSa2O3dOlw4w9lbKmUuSaR1xsA2JbTXELHytPiJRSNAqy6edchTO1WIHOsD/qdMN20wPt8ho2ANHedwDiB/uKuwDfDbTbDwLE4W0a4M=
+Received: from AS2PR08MB9786.eurprd08.prod.outlook.com (2603:10a6:20b:605::22)
+ by WA4PR08MB600330.eurprd08.prod.outlook.com (2603:10a6:1d0:33::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 09:51:31 +0000
+Received: from AS2PR08MB9786.eurprd08.prod.outlook.com
+ ([fe80::d721:dfdb:2f83:155]) by AS2PR08MB9786.eurprd08.prod.outlook.com
+ ([fe80::d721:dfdb:2f83:155%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 09:51:31 +0000
+From: Justin He <Justin.He@arm.com>
+To: Marc Zyngier <maz@kernel.org>
+CC: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>, "kvm@vger.kernel.org"
+	<kvm@vger.kernel.org>, Oliver Upton <oupton@kernel.org>
+Subject: RE: [PATCH v4 3/4] KVM: arm64: selftests: Add a test for VNCR_EL2
+ translation faults
+Thread-Topic: [PATCH v4 3/4] KVM: arm64: selftests: Add a test for VNCR_EL2
+ translation faults
+Thread-Index: AQHdgxVFVhV1dxjzg0asty0ObsYyR7dLKWYAgADyLdCAAH2SgIAACqPQ
+Date: Fri, 4 Dec 2026 09:51:31 +0000
+Message-ID:
+ <AS2PR08MB9786A23A4D2BCBB647795D74F74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261203105805.165749-1-justin.he@arm.com>
+	<20261203105805.165749-4-justin.he@arm.com>
+	<sashiko-outbox-247660@kernel.org>
+	<AS2PR08MB9786DCE4869ADC9C8A88AAADF74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+ <861p7xxvc4.wl-maz@kernel.org>
+In-Reply-To: <861p7xxvc4.wl-maz@kernel.org>
+Accept-Language: en-US, zh-CN
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+x-ms-traffictypediagnostic:
+	AS2PR08MB9786:EE_|WA4PR08MB600330:EE_|CPH1EPF0000052A:EE_|PAWPR08MB9470:EE_
+X-MS-Office365-Filtering-Correlation-Id: d914b30e-15d4-4c4a-a025-08df51ec4191
+x-checkrecipientrouted: true
+nodisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|38070700021|10067099003|56012099006|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261022105027099003|261026121527099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info-Original:
+ wMUFMKLBdyRp3Zyb1Gl/gw13knt5jB5Pmq0VTh9fFOlIaPaaACUNEsGIcpEvlpH+XvF+zxfou7ppw0h7hUmey2f+FBBRtYLio/+czvtNWPAHaOLOMooVC8oQI0MkPvf1nK3fjtUTqeKaE0YrLJJBw3bvFw47Cl30YILlMchzbBI+XcxMhjtYeblTTqBrRJTPqxKV8BK46HoUJDCuyoDGGN8ceqjAN77jv70jpTB9TC1mR1h3A08NjNq2GkS+1Fti+l/qLfzb/Txtr16J8U4RPNlMMX2SxiJClepZc0WL1UhD7IHeoxEC3i42Jq8MJ5VtdiBE6D+W9wOqdxPeKSI62ghzksL+HDsFKRZslfxnl5Xu+KTI89p3cnrd9XjMlH79Czpdnany1uSd2Gs4IfRHs2JgmDeJu+KtUvZWyjlxP2uFqXnYULvFOefd7j7zKOSnbjGvcEzWOujWsJmOCmYnKKAWRzbqTNkMGC9E4knqejqgCMjJ6Unm1xoJkDodUvdMUCzLiqrrIWq5fKhku37AjsOdERhZBkEyKr0XbXoo0Nwl90iGBF5r6UzGH9vCsgfuffqxh5UT6VL+egerFi3EkHxyeB55m5KC532XgGjZQLnctVI7sTSc5hhIkLIjkWkhqHT8kd0UjRRE0Tbnwv6wT9hLacXFqwtIwJJVza2h2Tv+Hf08SI4SgKI8CIWT+7hOzbh220WLG5XnlQKSDi7UIEc+NXZOmcD7fggAQztuohc=
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AS2PR08MB9786.eurprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(38070700021)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261022105027099003)(261026121527099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,477 +169,96 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: cui.tao@linux.dev, bpf@vger.kernel.org, tj@kernel.org,
- hannes@cmpxchg.org, mkoutny@suse.com
-Subject: Re: [PATCH v15 1/4] blk-iocost: add BPF struct_ops cost model support
-To: sashiko-reviews@lists.linux.dev
-References: <20261203150338.2625598-1-cui.tao@linux.dev>
- <20261203150338.2625598-2-cui.tao@linux.dev>
- <sashiko-outbox-248144@kernel.org>
-From: Tao Cui <cui.tao@linux.dev>
-In-Reply-To: <sashiko-outbox-248144@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked:
+ oUy0u40TlO4Yhzs3nRnw79j46MRfRYKKdKyd7p5TcWDgmL/FYUAPojes9rVziCmeNv38qkJFyoBZugzP8Ys3x6xKJRGVEpUtZ/dBZUmEkywYW8D1Jh2FGt/5WkN52lbFc4vPu1iu5tz2g3/3INR5yutOr3M6kobiPVGKqjVX5JXwCAhd0nN3MhlcI6KTQK+InDRZp+s2YsHjJoPRAUd06y12bmtBFJjpGWyQdfEazX6VK7utOc29dCI/Hw7QkDNmS5sOcr/yBid4QaUIbWLUXBPUwoMg2jUU5HF+Js3iJ71Z4I8h3d0l2FqzsszTyk8sTok5FGyE74iPDKm+IGn8jA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: WA4PR08MB600330
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ CPH1EPF0000052A.eurprd05.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	b3f738ae-8312-4b56-f7a5-08df51ec2cb5
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|35042699022|36860700016|1800799024|23010399003|14060799003|11063799006|4143699003|6133799003|18002099003|22082099003|261026121527099003|56012099006|261028144727099003|10067099003|261102123227099003|261026140227099003|261022105027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	1qtmQcSsWjkUMyB4x31d6hYo3LL6smaHqpFEaOwHLEjIvBG9fpc9urCOI8AOTV8LEJMxMnw7c2zIKKkunL1p1PUCRmnhHXLQ0Yy0hw0d1mnLdHsYoRivPJXccgcMGpSYwrnowNHY4zuhLbfhNKzb43QNW/fhrkzRsJdTlk3gnkjty60hfSeUu0lvZuz2esGmhmF5BbqApG3ZffZ0FkJd8T4frhen1wcGWpT0IOAMXeFthZxzqRbOvX/M28UZii6Pzs5yHjU6fspd1XmR0TbOw+PzVgHUWnhH1setCXDo9Ya0bpz3Iag4cgG6Vkof1un8CPfPvCYKOZeSSsyxe+KabLf1cW4tm0S3cFCyoYZ63bOgT9lmIaVlt+o+WNaca3GX49nWCYumvBt4q7A94srN+pSpCkok1RlNXk6qGCcXFjHRCsQakFmA1JOIAvdgiok0mfmdqVuj5UvZ5Mr9A6vcakqSpZjbHvNzatnAIYiI3VK3SOoJ8oGM24BUSAdn5MEhX/Ow8O1ufidDQ+XjQ2t8dTb+EBpIn3b02NhgACSStm9nP+2IphGhWgMEA8zPUqSkqeS6lhMvII/fefcqO0b2ameTZ0c7Iwubvk1boT2XvAW22RlKXqoqtRDuV0271Il7CgFVBmp52qZm8gV0Mp10bcE0dR4wJcMVQ6VlHuNeGIVpkjogbSrOuSXj0xb6DVFDvQpn398H6JBpuL2Sc7vdJQ==
+X-Forefront-Antispam-Report:
+	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(35042699022)(36860700016)(1800799024)(23010399003)(14060799003)(11063799006)(4143699003)(6133799003)(18002099003)(22082099003)(261026121527099003)(56012099006)(261028144727099003)(10067099003)(261102123227099003)(261026140227099003)(261022105027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	LINgMuaIjtywXEo/J6zfrujtmDtBfV1okJR2sDk5IMiSFutL4ulK3x4SqR5MHSNf5WU2mFq3lKbFdsNK1+IlqPxMKPD+AKS4wClqCQQunzmlbbaBvARsh/r/kj1OC4HgH/EpYpD6eplYbKA4aojGmey+yy8juhGDDOKZ0qBfZ6uTfc99ptL8q+q/wWdrFe9tNENFWl0mizbIk6NfifgxLBojKe+nid6bGnhqv2hWMPM3/a5SYhdNMtYKokL1XjDVxl7x0Aibuk5ixuJ1l3/sBs9u3HMXYtJ3TQ/0APSXvURKdZH2RWHI2J9eoIiNQ8KjiUxI51B5VQAVRub1kwGgMlzVko974gPIgWGznIUMUGgepmYdg+4AKmP1H52g60Om6kQUZB4VspO4gNVxC6JjzHXniCinfSNGSU2r5ZgrQuvoFDnEd92CqCagf69i0EXF
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:52:06.2607
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d914b30e-15d4-4c4a-a025-08df51ec4191
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CPH1EPF0000052A.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR08MB9470
 
-Thanks for the review, all confirmed.
 
-在 2026/12/3 23:46, sashiko-bot@kernel.org 写道:
-> Thank you for your contribution! Sashiko AI review found 12 potential
-> issues to consider:
-> - [High] blk-iocost: ioc_bpf_reg() drops bdev before unlocking mutex and
->   unfreezing q
-v16 will release rq_qos_mutex before the put, and drop the freeze from
-.reg() entirely.
 
-> - [High] blk-iocost: missing single-attach guard on ops->bdev causes
->   leak and UAF
-v16 will reject a second attachment with -EINVAL when ops->bdev is
-already set, same shape as the RFC v7 report.
+> -----Original Message-----
+> From: Marc Zyngier <maz@kernel.org>
+> Sent: Friday, December 4, 2026 5:13 PM
+> To: Justin He <Justin.He@arm.com>
+> Cc: sashiko-reviews@lists.linux.dev; kvmarm@lists.linux.dev;
+> kvm@vger.kernel.org; Oliver Upton <oupton@kernel.org>
+> Subject: Re: [PATCH v4 3/4] KVM: arm64: selftests: Add a test for VNCR_EL=
+2
+> translation faults
+>
+> On Fri, 04 Dec 2026 01:46:35 +0000,
+> Justin He <Justin.He@arm.com> wrote:
+> >
+> >
+> >
+> > > -----Original Message-----
+> > > From: sashiko-bot@kernel.org <sashiko-bot@kernel.org>
+> > > Sent: Thursday, December 3, 2026 7:17 PM
+> > > To: Justin He <Justin.He@arm.com>
+> > > Cc: kvmarm@lists.linux.dev; kvm@vger.kernel.org; Oliver Upton
+> > > <oupton@kernel.org>; Marc Zyngier <maz@kernel.org>
+> > > Subject: Re: [PATCH v4 3/4] KVM: arm64: selftests: Add a test for VNC=
+R_EL2
+> > > translation faults
+> > >
+> > > Thank you for your contribution! Sashiko AI review found 4 potential
+> > > issues to consider:
+> > > - [Medium] KVM: arm64: selftests: missing vGICv3 and NV=3D0 check via
+> > >   test_supports_el2()
+> > > - [Low] KVM: arm64: selftests: vcpu_get_stat() in TEST_ASSERT() can
+> > >   clobber errno
+> > > - [Low] KVM: arm64: selftests: nv_vncr_abort omits kselftest TAP
+> > >   reporting wrappers
+> > > - [Low] KVM: arm64: selftests: empty sigalrm_handler() mishandles EIN=
+TR
+> > >   and timeout
+> > > --
+> >
+> > All four points make sense to me. I will address them
+> > in v5 by switching to test_supports_el2(), saving errno before reading
+> > vcpu_get_stat(), tracking SIGALRM with a flag and setitimer() while
+> > retrying on unrelated EINTR, and reporting results with the kselftest
+> > TAP helpers.
+>
+> Whilst you're revisiting this, please move tests at the end of the
+> series.
+>
 
-> - [High] blk-iocost: ioc_rqos_done_bio() clamp breaks wraparound and
->   races with resets
-v16 will revert ioc_rqos_done_bio() to the unconditional add.  The
-premise does not hold: a payoff is recorded against vtime at commit
-before it is paid into done_vtime, and every shift moves both counters
-by the same delta.
+Sure, I'll swap patches 3 and 4 in v5 to move the selftest to the end of th=
+e series.
 
-> - [Medium] blk-iocost: iocg_model_switch_reset() collapses non-debtor
->   inuse via last_inuse
-v16 will restore last_inuse only when abs_vdebt was non-zero.
-> - [Medium] blk-iocost: ioc_cost_model_write() resets before freeze and
->   model update
-will run the reset a second time after the freeze under ioc->lock.
 
-> - [Medium] blk-iocost: unvalidated ops->name and ignored uops->bdev in
->   ioc_bpf_init_member()
-The name will go through bpf_obj_name_cpy() with an empty string
-rejected.  bdev is kernel-owned and the BPF side has no business
-setting it, so clearing it there is deliberate; I can return 0 instead
-and let the core reject a non-NULL value with -EINVAL if that is
-cleaner.
-> - [Medium] blk-iocost: kzalloc() failure in ioc_rqos_exit() skips BPF
->   link detach
-I would rather keep this one: hitting the fallback needs a GFP_NOIO
-failure and a link nobody closes, and by then the ioc is torn down and
-only the bdev reference stays pinned until link close drops it through
-the usual .unreg(). 
+___
+Best Regards,
+Jia He (Justin)
 
-> - [Medium] blk-iocost: ioc_cost_model_prfill() still prints ctrl= for
->   BPF models
-will print only "model=bpf name=<name>".
-
-> - [Medium] blk-iocost: ioc_bpf_reg() freezes queue before waiter reset
->   and checks
-will remove the freeze from .reg() entirely: rq_qos_mutex first,
-and blk_iocost_init() brings its own freeze through rq_qos_add() and
-blkcg_activate_policy() when needed.
-> - [Low] blk-iocost: commit message inaccurately claims -EOPNOTSUPP on
->   model removal
-will be dropped in v16.
-> - [Low] blk-iocost: sparse __rcu mismatches and redundant ifdef in
->   prfill/detach
-The prfill will go through ioc_bpf_model() and the #ifdef block goes
-away with the duplicated seq_printf(); the detach comment will be
-rewritten to the actual teardown order.
-> - [Low] blk-iocost: commit message claims bogus -EOPNOTSUPP rejection on
->   removal
-Same fix as above, the message will not claim any -EOPNOTSUPP on
-removal; the only one left is the documented NULL-link and partition
-rejection at attach.
-
-> It also noticed 1 related pre-existing issue this patch does not
-> introduce:
-> - [High] blk-iocost: torn 64-bit reads of ioc->params in
->   calc_vtime_cost_builtin() [4]
-I'll take it up
-separately.
-
-Thanks,
-Tao
-
-> --
-> 
-> commit 8a71f60b071c249d3ca5b8b9aaa88e3dcad5402e
-> Author: Tao Cui <cuitao@kylinos.cn>
-> 
-> blk-iocost: add BPF struct_ops cost model support
-> 
-> This commit adds BPF struct_ops support (iocost_model_ops) so a BPF
-> program can price IOs for a block device under blk-iocost and switch
-> between the attached BPF model and the builtin linear model via
-> io.cost.model.
-> 
->> and the model steps down when
->> the struct_ops link is deleted or the device is removed, at
->> which point the device reverts to the builtin model; a device
->> with no attached model rejects removal with -EOPNOTSUPP.
-> 
-> [Severity: Low]
-> Is the last clause accurate?  Both ioc_rqos_exit() and ioc_bpf_unreg()
-> return void, and writing "model=bpf" to io.cost.model without an
-> attached model returns -EINVAL rather than -EOPNOTSUPP.  -EOPNOTSUPP is
-> only returned by ioc_bpf_reg() for non-link registration, partitions,
-> or non-mq queues, and by ioc_cost_model_write() for non-mq queues.
-> 
->> diff --git a/block/blk-iocost.c b/block/blk-iocost.c
->> index 0ffe34bd95b73..49622bf69fe35 100644
->> --- a/block/blk-iocost.c
->> +++ b/block/blk-iocost.c
-> 
-> [ ... ]
-> 
->> @@ -2599,7 +2725,7 @@ static u64 adjust_inuse_and_calc_cost(struct ioc_gq *iocg, u64 vtime,
->>  }
->>  
->>  static void calc_vtime_cost_builtin(struct bio *bio, struct ioc_gq *iocg,
->> -				    bool is_merge, u64 *costp)
->> +				    u64 calc_flags, u64 *costp)
->>  {
->>  	struct ioc *ioc = iocg->ioc;
->>  	u64 coef_seqio, coef_randio, coef_page;
-> 
-> [Severity: High]
-> This problem wasn't introduced by this patch, but on 32-bit
-> architectures can calc_vtime_cost_builtin() and
-> calc_size_vtime_cost_builtin() suffer torn 64-bit reads of
-> ioc->params.lcoefs[] [4]?
-> 
-> Both functions read the u64 coefficients locklessly while a concurrent
-> io.cost.model write updates them.  On 32-bit systems that split u64
-> loads into two 32-bit reads, combining halves from old and new values
-> can produce a huge corrupted cost and stall cgroup I/O.
-> 
-> [ ... ]
-> 
->> @@ -2923,8 +3139,24 @@ static void ioc_rqos_done_bio(struct rq_qos *rqos, struct bio *bio)
->>  {
->>  	struct ioc_gq *iocg = blkg_to_iocg(bio->bi_blkg);
->>  
->> -	if (iocg && bio->bi_iocost_cost)
->> -		atomic64_add(bio->bi_iocost_cost, &iocg->done_vtime);
->> +	if (iocg && bio->bi_iocost_cost) {
->> +		/*
->> +		 * A model switch reset re-anchors vtime and done_vtime
->> +		 * while bios priced by the old model are still in flight.
->> +		 * Their completion would pay the stale cost into done_vtime
->> +		 * and can push it past vtime, breaking the (vtime -
->> +		 * done_vtime) invariant the accounting relies on until new
->> +		 * IO advances vtime again. Clamp the payoff to vtime; the
->> +		 * excess is priced by a model that no longer exists and is
->> +		 * what the reset drops.
->> +		 */
->> +		u64 vtime = atomic64_read(&iocg->vtime);
->> +		u64 vdone = atomic64_read(&iocg->done_vtime);
->> +
->> +		atomic64_add(min(bio->bi_iocost_cost,
->> +				 vtime - min(vtime, vdone)),
->> +			     &iocg->done_vtime);
->> +	}
->>  }
-> 
-> [Severity: High]
-> Does this clamp break wraparound and race with
-> iocg_model_switch_reset()?
-> 
-> Every vtime shift in blk-iocost (including iocg_model_switch_reset())
-> adds the same delta to both iocg->vtime and iocg->done_vtime, so an
-> unconditional atomic64_add() already preserves (vtime - done_vtime) mod
-> 2^64 and cannot push done_vtime past vtime.
-> 
-> With unsigned min(vtime, vdone), when vtarget = now.vnow -
-> ioc->margins.target wraps below 0 near boot (or on 64-bit wraparound),
-> done_vtime sits near U64_MAX while committed bios advance vtime past 0.
-> min(vtime, vdone) then returns vtime, making the clamp 0 and dropping
-> every completion payoff so iocg_is_idle() never returns true and the
-> cgroup can never deactivate.
-> 
-> It also races with iocg_model_switch_reset() while the queue is
-> unfrozen:
-> 
-> CPU0                              CPU1
-> iocg_model_switch_reset()
->   atomic64_add(vtarget - vtime,
->                &iocg->vtime)
->                                   ioc_rqos_done_bio()
->                                     reads vtime < vdone
->                                     adds 0  <-- payoff dropped
->   atomic64_add(vtarget - vtime,
->                &iocg->done_vtime)
-> 
-> Two concurrent completions can also observe the same headroom and push
-> done_vtime past vtime (underflowing vtime - vdone in ioc_timer_fn()),
-> and the two extra atomic64_read() calls add cacheline traffic to every
-> bio completion even without BPF.  Dropping the clamp fixes all of
-> these.
-> 
-> [ ... ]
-> 
->> @@ -2980,10 +3212,105 @@ static void ioc_rqos_queue_depth_changed(struct rq_qos *rqos)
-> 
-> [ ... ]
-> 
->> +	if (ioc->attached_link) {
->> +		struct bpf_link *link = bpf_link_inc_not_zero(ioc->attached_link);
->> +		struct ioc_bpf_detach *d;
->> +
->> +		/* the closing link detaches through its own path */
->> +		if (!IS_ERR_OR_NULL(link)) {
->> +			d = kzalloc(sizeof(*d), GFP_NOIO);
->> +			if (d) {
->> +				d->link = link;
->> +				INIT_WORK(&d->work, ioc_bpf_detach_workfn);
->> +				queue_work(system_wq, &d->work);
->> +			} else {
->> +				/*
->> +				 * allocation failed: the eject is deferred
->> +				 * to the link's close path, which drops
->> +				 * the references through .unreg
->> +				 */
->> +				bpf_link_put(link);
->> +			}
->> +		}
->> +	}
-> 
-> [Severity: Medium]
-> If kzalloc() fails here, does skipping link->ops->detach() leave a
-> pinned or polled link stuck indefinitely?
-> 
-> Userspace waiting on poll() for EPOLLHUP or keeping the link pinned in
-> bpffs will never observe device removal, and ops->bdev will keep the
-> deleted gendisk and request_queue pinned until the link is manually
-> destroyed.  Pre-allocating struct ioc_bpf_detach in ioc_bpf_reg() would
-> make teardown infallible.
-> 
-> [ ... ]
-> 
->> @@ -3535,14 +3862,37 @@ static u64 ioc_cost_model_prfill(struct seq_file *sf,
->>  		return 0;
->>  
->>  	spin_lock_irq(&ioc->lock);
->> -	seq_printf(sf, "%s ctrl=%s model=linear "
->> +	seq_printf(sf, "%s ctrl=%s ", dname,
->> +		   ioc->user_cost_model ? "user" : "auto");
-> 
-> [Severity: Medium]
-> As reported by Tejun Heo on RFC v14 [1], should ctrl= be omitted when a
-> BPF model is selected?  Printing it unconditionally emits "<dev>
-> ctrl=auto model=bpf name=<name>", which contradicts the documented
-> format showing only model=bpf and name=.
-> 
->> +#ifdef CONFIG_BLK_CGROUP_IOCOST_BPF
->> +	{
->> +		const struct iocost_model_ops __rcu *ops;
->> +
->> +		rcu_read_lock();
->> +		ops = rcu_dereference(ioc->bpf_model);
->> +		if (ops)
->> +			seq_printf(sf, "model=bpf name=%.*s\n",
->> +				   (int)sizeof(ops->name), ops->name);
->> +		else
->> +			seq_printf(sf, "model=linear "
-> 
-> [Severity: Low]
-> As reported by Tejun Heo on RFC v7 [2], can this use ioc_bpf_model(ioc)
-> directly instead of the #ifdef block and duplicated linear
-> seq_printf()?  Declaring local ops as __rcu and dereferencing ops->name
-> also triggers sparse address-space and noderef warnings; similarly,
-> ioc_detach_model() compares ioc->bpf_model == ops directly without
-> rcu_access_pointer() or ioc_bpf_model().
-> 
-> [ ... ]
-> 
->> @@ -3573,15 +3923,68 @@ static const match_table_t i_lcoef_tokens = {
-> 
-> [ ... ]
-> 
->> +		/*
->> +		 * The payoff paths normally restore inuse when the debt
->> +		 * drains; restore it here since the state is dropped
->> +		 * wholesale.
->> +		 */
->> +		propagate_weights(iocg, iocg->active,
->> +				  iocg->last_inuse ?: iocg->weight, true, &now);
-> 
-> [Severity: Medium]
-> Does this collapse inuse to 1 for healthy, debt-free cgroups that
-> previously paid off debt?
-> 
-> When iocg_pay_debt() restores normal weight after debt drains,
-> __propagate_weights() saves the pre-update inuse (1) into
-> iocg->last_inuse.  Unconditionally passing iocg->last_inuse here drops
-> a non-debtor's inuse back to 1 and starves its I/O share; restoring
-> from last_inuse should only run when abs_vdebt was non-zero.
-> 
-> [ ... ]
-> 
->> @@ -3632,35 +4034,72 @@ static ssize_t ioc_cost_model_write(struct kernfs_open_file *of, char *input,
-> 
-> [ ... ]
-> 
->> +	/*
->> +	 * Reset before freezing: the waiters queued with the old prices
->> +	 * are released here, so freezing the queue below no longer waits
->> +	 * on them.
->> +	 */
->> +	if (switch_model) {
->> +		spin_lock_irq(&ioc->lock);
->> +		iocg_model_switch_reset(ioc);
->> +		spin_unlock_irq(&ioc->lock);
->> +	}
->> +
->> +	memflags = blk_mq_freeze_queue(q);
->> +	blk_mq_quiesce_queue(q);
->> +
->> +	spin_lock_irq(&ioc->lock);
->>  	if (user) {
->>  		memcpy(ioc->params.i_lcoefs, u, sizeof(u));
->>  		ioc->user_cost_model = true;
->>  	} else {
->>  		ioc->user_cost_model = false;
->>  	}
->> +	if (!(switch_model && old_model))
->> +		ioc_bpf_model_set(ioc, model);
->>  	ioc_refresh_params(ioc, true);
->>  	spin_unlock_irq(&ioc->lock);
-> 
-> [Severity: Medium]
-> Can old-model debt, delays, and waiters re-accumulate between
-> iocg_model_switch_reset() and blk_mq_freeze_queue(q)?
-> 
-> On a linear-to-bpf switch, ioc->bpf_model is still NULL during that
-> gap, so concurrent bio submissions and merges keep pricing under the
-> linear model, can re-queue waiters (stalling the queue freeze), and
-> leave linear-priced abs_vdebt and delay intact after the BPF model is
-> installed.  The same window applies when switching from bpf to linear
-> with new coefficients before ioc->params.i_lcoefs is updated.  Running
-> iocg_model_switch_reset() again under ioc->lock after freezing and
-> updating the model would close this gap.
-> 
-> [ ... ]
-> 
->> @@ -3703,6 +4142,205 @@ static struct blkcg_policy blkcg_policy_iocost = {
-> 
-> [ ... ]
-> 
->> +	/* the order of ioc_qos_write() */
->> +	memflags = blk_mq_freeze_queue(q);
->> +	mutex_lock(&q->rq_qos_mutex);
->> +
->> +	ret = -ENODEV;
->> +	if (!disk_live(bdev->bd_disk))
->> +		goto out;
->> +
->> +	ioc = q_to_ioc(q);
->> +	if (!ioc) {
->> +		ret = blk_iocost_init(bdev->bd_disk);
->> +		if (ret)
->> +			goto out;
->> +		ioc = q_to_ioc(q);
->> +	}
->> +
->> +	if (ioc->attached) {
->> +		ret = -EBUSY;
->> +		goto out;
->> +	}
-> 
-> [Severity: Medium]
-> Does freezing the queue here stall both the disk and global BPF
-> struct_ops operations on old-model waiters?
-> 
-> bpf_struct_ops_link_create() holds the kernel-wide update_mutex across
-> st_ops->reg(), and bio submitters sleeping on iocg->waitq in
-> ioc_rqos_throttle() hold q->q_usage_counter.  Calling
-> blk_mq_freeze_queue(q) before checking disk_live() or ioc->attached and
-> before releasing waiters via iocg_model_switch_reset() forces the
-> freeze (and all unrelated struct_ops operations) to wait until
-> throttled cgroups drain their old-model debt.  Taking q->rq_qos_mutex
-> first and only freezing when !ioc needs one-time blk_iocost_init()
-> would avoid this.
-> 
-> [ ... ]
-> 
->> +	ops->bdev = bdev;
->> +	ret = 0;
->> +	goto done;
-> 
-> [Severity: High]
-> As reported by bot+bpf-ci@kernel.org on RFC v7 [3], does overwriting
-> ops->bdev without guarding against multiple links on the same
-> struct_ops map leak bdev references and cause a use-after-free?
-> 
-> BPF_F_LINK struct_ops maps remain in BPF_STRUCT_OPS_STATE_READY after
-> link creation, so userspace can create multiple links sharing the same
-> kvalue.data (ops).  When a removed disk's dev_t is reused before
-> ioc_bpf_detach_workfn() runs .unreg():
-> 
-> CPU0 (link1 / disk1)              CPU1 (link2 / disk2, same dev_t)
-> del_gendisk(disk1)
->   ioc_rqos_exit()
->     queue_work(detach_workfn)
->                                   ioc_bpf_reg(ops, link2)
->                                     ioc2->attached = ops
->                                     ops->bdev = bdev2  <-- leaks bdev1
-> ioc_bpf_unreg(ops, link1)
->   bdev = ops->bdev (bdev2)
->   ioc2->attached_link != link1
->   ops->bdev = NULL
->   blkdev_put_no_open(bdev2)
->                                   ioc_bpf_unreg(ops, link2)
->                                     if (!bdev) return  <-- skips detach
->                                   frees ops & link2
->                                   I/O on disk2 -> ops->calc_cost()
->                                     <-- use-after-free
-> 
-> Because bpf_struct_ops_map_link_dealloc() also calls .unreg() without
-> update_mutex, concurrent link1 close and link2 registration on
-> different queues race directly on ops->bdev.
-> 
->> +out:
->> +	blkdev_put_no_open(bdev);
->> +done:
->> +	mutex_unlock(&q->rq_qos_mutex);
->> +	blk_mq_unfreeze_queue(q, memflags);
->> +	return ret;
->> +}
-> 
-> [Severity: High]
-> Can jumping to out: cause a use-after-free on q by dropping bdev before
-> unlocking q->rq_qos_mutex and unfreezing the queue?
-> 
-> When a concurrent del_gendisk() and put_disk() trigger the !disk_live()
-> check, ioc_bpf_reg() can hold the final reference to bdev.
-> blkdev_put_no_open(bdev) then synchronously runs put_device() ->
-> disk_release() -> blk_put_queue() -> blk_free_queue(q), which calls
-> blk_mq_release(q), unregisters the still-held freeze lockdep keys, and
-> schedules RCU freeing of q while ioc_bpf_reg() is in sleepable context
-> before mutex_unlock() and blk_mq_unfreeze_queue() touch q.  Unlocking
-> and unfreezing should happen before blkdev_put_no_open(bdev).
-> 
-> [ ... ]
-> 
->> +	case offsetof(struct iocost_model_ops, name):
->> +		memcpy(ops->name, uops->name, sizeof(ops->name));
->> +		return 1;
->> +	case offsetof(struct iocost_model_ops, bdev):
->> +		/* kernel-owned; the BPF program cannot set it */
->> +		ops->bdev = NULL;
->> +		return 1;
-> 
-> [Severity: Medium]
-> Should ops->name be validated before copying it into the key=value
-> io.cost.model output?
-> 
-> Raw memcpy() allows spaces, newlines, '=', control characters, or an
-> empty string to be printed verbatim by ioc_cost_model_prfill(),
-> breaking userspace parsers; other struct_ops users use
-> bpf_obj_name_cpy() and reject empty names.  Also, returning 1 for bdev
-> bypasses bpf_struct_ops's non-zero check and silently ignores non-NULL
-> userspace pointers instead of returning 0 to reject them with -EINVAL.
-> 
-> [1] https://lore.kernel.org/r/e7400e9857d370843a5e9f099ca470fb@kernel.org
-> [2] https://lore.kernel.org/r/4412563645504aa9a87d3cafd544c97c@kernel.org
-> [3] https://lore.kernel.org/r/708eecd95cb24c85757f7f217915bfbb2bbd855b8f963a4cc32aa61ad6031034@mail.kernel.org
-> [4] https://sashiko.dev/#/bug/linux-4c7e36ef-fced-4307-b8b1-5e5dd7a97a5f
-> 
-
+IMPORTANT NOTICE: The contents of this email and any attachments are confid=
+ential and may also be privileged. If you are not the intended recipient, p=
+lease notify the sender immediately and do not disclose the contents to any=
+ other person, use it for any purpose, or store or copy the information in =
+any medium. Thank you.
