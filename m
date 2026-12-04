@@ -1,115 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400968;
-	b=3MnzE8sKic0kywbOaBQ21/KDFKFeWDmoZup4uCuVwTIyAfULVQGiWAtAtbkWaKPvNrBi
-	 vbAznBnyogWMiBTLwt23aYZgupSk1CBgdMhpZ6zlXXhpQ5H2BBtMSo7VoVQsTnUtaF3/k
-	 Hi5I5Ox6uyiVeuFckK/Um4w79a8WX8m9ngx9G5CbkQLIko2VVI0a1/eFPINL8pDmN8O8N
-	 lFRGWoVRSTrioz84ixXCsRdRlRpqVXOkJ4eZtiW5NTmLHh7Z4SDlOFTW/zhMxehtVWz9Q
-	 KYFjQ7zZnKYJLASLIfzU9YXPq0hFzv9kAxpt8HhpKDkxIcouL3dDRmqC1Vh2yFUwO1A==
+	t=1796401191;
+	b=zJWi5rDAPRTppRLmzAs9ZPh7oMMdYjcrGgmDkOxtzSqW8+hdzFeXdYJZHV8zPHXxHr8/
+	 cM/L6RlpYx32ec5mRldkXFXLg5Hg18vQ46cEOufWuOkYNU40ewJlEkaxSvfIadsPujbMX
+	 U6DOpTF0eRdgcn9CR3CK2bV6Xf2Wg4MRMLUuI8YlhbwWtlX5XoqfBOT1qVGlDS4JymsgQ
+	 ELLCUjDVSu76WU/hJZm5IIzvga6JBrZraDObMXiSXXPpf/IbH66/QkuohsfBPdgMw0mtD
+	 K04J6Oh/H7gKwI4zoPyWVWcajccdTv2YgWIt92KQqt6/wnpwh1Cs8x53koxzJ+lLZAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400968;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=kYnwTnzqCNGUpSC93ZsXPiMmrFIXNdLlvNjXB4qV1MM=;
-	b=TICLs/LjoP1qVbahZGXEZShudfCUzbZZ8EbTc5Ad+YNcInCz9gHOYcXaz9xBjzM/Ht27
-	 xxCGJ2hvDergjXg8FQxfo88D0yq46L0WDj6L/X2Lyp/lEvI6R6j7RNPaoJrsU2+vyyij9
-	 M6oSHs81imJwuQUTsyFYBJvO++cjQnSH2SIj/IQkibXTjL6axTgKiZ9grzvQ4PWW9zifM
-	 WtMW6YpHza1tx9t9rnqGx3bPJCReUFvv+E/9HF7XU5C9QPRficS6UR8SMMewXt6qSjfw3
-	 LUM0kIfGso+/uLYoKEZK0mO5x/jZ1320l56d+HEOtmlfVnK9GnAppRNWoXgd85FFfig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401191;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:Date:
+	 X-Works-Smtp-Source:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Message-ID:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=IbQHwFmr5535OS28agbfVTNoJSNj25qZfvobtkOX/Eo=;
+	b=zWuJajFBU81H/snVIw7mzP//N4L+1RJ7E7QdcBTrSOkpaYpc/RIB77+1swLcWkWgHfCe
+	 Qre9Qi2p7PzLj3CaMvNa796cydw3/RPaMr870yoecHv3ovKNftNy/OQl01x8Q72rL9iRH
+	 taqi+VCH9jWYw94w+SGcXW+DRU+3XM7w2IONTLDz/vYGXuAfVtnLRTzrhjbXq5QRjgNHp
+	 0b9dw3WWZRKQ/cqdZ3AzDljgUKQRjzZbXHR4Gt+ptA+SSafUnuuowYsiQrjH1dvA4Lh/y
+	 dXTrGZEB3moJI9xk7p1DjaIClrUZHdoPGqOLzBD3WR1GSFapeLTHdY6xJVEZdAqA97w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNYobYDQ;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b="O/9qWOpZ";
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=DniQjmux;
+	arc=none smtp.remote-ip=125.209.209.75
+Received: from cvsmtppost105.wmail.worksmobile.com (cvsmtppost105.wmail.worksmobile.com [125.209.209.75])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 181D260A2600
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 16:16:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 181D260A2600
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38DD606A32C
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 16:19:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F38DD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNYobYDQ
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so579229a91.0
-        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 08:16:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796400967; x=1797005767; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kYnwTnzqCNGUpSC93ZsXPiMmrFIXNdLlvNjXB4qV1MM=;
-        b=VNYobYDQGeGCTyq+H3n1Sibap+1U8405zg1HonraxdbYBio678HDkakFdj/0twKiqG
-         R4q0YoiX7Jsk4MrK0UT/CEcWD8HNaOOH3u7YJiezTwZUi8eueeZHpV9vDrudL8G2Ff6h
-         Y+ka3yEp6ffBv3shlTpBqywGuWujgGPLlaJh3Q73aWUPS08IiS4edY2R/wNDKGZF8zlq
-         jBBR+HxQNluh2to7zQM92zbEFU2iWZ4eOh3OmoM6U4bbuULlba8jOJAPQvICmJCi9Y4m
-         nYbD3IuYn269V5OJsfOFnUK4G2s0B8tymyQBQ0Inm3zV5kO1JfbCx8IX/ESIzoc0nRWl
-         yPQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796400967; x=1797005767;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kYnwTnzqCNGUpSC93ZsXPiMmrFIXNdLlvNjXB4qV1MM=;
-        b=sW1TOU98TRbTkqEdthMpngjt56hSY0B+SBQAWwkYzvx+LfMM9n4DBhM3Izr7I48rv+
-         mcHJNIrxZ1Vib6lEFm/N1yJbxQa9tJDpBNskec7Y2X4+SHvyTWu5M9JAHqNviprQJXoH
-         KAb6662FRs5YPPx1m/C3xABmgSuBtrC063ICi9zQSyCKH8MtgTAeLNgO4wMphNfeQXuW
-         VlmcM0Y8pA780o/q9InEdmiA5BpRXsD5E7jOSuIA9+HmuS2ca61kVIEprJwB63ium3n0
-         eoQC5HsEL23iLYZyyDrP6Lv0d8H1EwvllCL54at7akdXX1qbAtb83NVF3m/V3lNPx/HJ
-         2RUQ==
-X-Gm-Message-State: AB4q+uHuv4U8KBOcu7z4fl1L0V1Zo8suR1rqO489cASnVZYQtLPkPcfx
-	bZwE5G4NPRfCTrR4G0TNu87atWi+8LhBoxqtdhLoKXVS1uxsgEHH2xoU1BUr/1sXZp8=
-X-Gm-Gg: AZFdTZdP6pnRG+7bSovXRMuaWVC9OK3pdgOk3g97609Df12FulPLF64XofqWXi4JLPE
-	V82A9TJMGiLxKPyi72j6/iFOnAv9DFN0FZy4DMOhVEs31tlLDD9cs86ofdjqNqWrvN1nryc7Wka
-	IBs/mhUw/mBcgE7gNs/0xUl5Ko9UQWouSYWm/lavIrYbJlnDnzxuPv85cBAKjTFz4qKP57c8Fhr
-	CDEZ+v78KAlnVVYR+3P8Hqtb+kNmsz60Oc4adkih2Ue3IjbvqJCF1sogb5mVhvqLg+at6pcjtxQ
-	ZOM+hQsV81Rpl1hN4KKicS2zEyJ4niDXhwjBsHFg4Wc4+bfqWf97mC17vTw14kyFTSH5KZhrMOL
-	53tpxlwuha+RbOdffi561Sxfng4UlxIWlO43+I4PdPX0MEIzGSn6v0vx/B46NOVHo0jvJqyaWH0
-	l+z2NQNrM9uOchi3PY4n7zLOx+1zI/1rMMKJczlW5UP6e6cxacXboNWSpO3tTK9LHpJZgehJwhS
-	qwxYE1Iuvj38zSFZ+3kDJjJIbP2hoq+uVXHsbVEXeEI4GRJLmmx1Fg9y2adu6cW+ibkj9hzbdto
-	geZWLBb62mm1NFKvCXjetEtibSysihizvTqMivFlk7NnHXtTNXkKdXsuEMagKytld6Q0
-X-Received: by 2002:a17:90b:4d09:b0:3b5:d3fc:20ef with SMTP id 98e67ed59e1d1-3b5e0537631mr2148688a91.6.1796400967217;
-        Fri, 04 Dec 2026 08:16:07 -0800 (PST)
-Received: from KASONG-MC4 ([115.171.41.91])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d47c4fsm10575433a91.8.2026.12.04.08.15.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:16:04 -0800 (PST)
-Date: Sat, 5 Dec 2026 00:15:43 +0800
-From: Kairui Song <ryncsn@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
-	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	damon@lists.linux.dev, Ridong Chen <ridong.chen@linux.dev>, tj@kernel.org, 
-	mkoutny@suse.com
-Subject: Re: [PATCH v8 09/19] mm/mglru: move add/del LRU size accounting out
- of lru_gen_update_size()
-Message-ID: <axLmuOpz0tq3eZHP@KASONG-MC4>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-9-64f81c876c15@tencent.com>
- <sashiko-outbox-248630@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=O/9qWOpZ;
+	dkim=pass (2048-bit key, unprotected) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=DniQjmux
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796401187;
+	bh=rDabPJ1MVdg7e/D9kL2Y+sooe6gXBtK+dh5F0DAAyYA=;
+	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=O/9qWOpZmxJ8pefgKKcsXdLO3yoR0sWEXXo8eBdrP9bxE/XiqYGbsktzn6FVLx9qX
+	 nGLloYf7KUT3EzbJzwIULzFOQRdSBRUy3kQx2xPgC3FzLV/VjypT5LzS4GMiybVXpE
+	 YPzLOSROerxbwVCxfySeokIUYX6QRSzxz0Tme50WBZPGo/Vh8zThzs8xz1wW4B2aL1
+	 tkyv9lvUk/j3pBi3gKOjUO/qhVaq8n4xFc5yrtJh0UNKClTYsy/ZMWYTOjQQioMQF8
+	 cC2qyAmHgVr5BLR5d/nF4pZ6MGMV4qJAzAt1D2yYXaGxw3m9CURFQkwfOP1HdkuNn+
+	 64oPuZvTUt29g==
+Received: from kr1-hmac-real-1 ([10.174.201.129])
+  by cvsmtppost105.wmail.worksmobile.com with ESMTP id F5LfV-xTQAuTrC+COVmiYA
+  for <sashiko-reviews@lists.linux.dev>;
+  Fri, 04 Dec 2026 16:19:47 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796401187; bh=rDabPJ1MVdg7e/D9kL2Y+sooe6gXBtK+dh5F0DAAyYA=;
+	h=Date:From:To:Subject:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=DniQjmuxs8u2mFngNrmPREhzFOkygoN1yhZdDCTD7rgW0ZlKcXcH+kGz9GL0DrBHa
+	 GjS/S9fVfYgQ35Y5/9lExrdhGH0IdQ4qivw5+casxcik0EdrtflPalELJL4Jxc5QYl
+	 MUNHA0Ne0eB6Bi590no+y9bg3Guq6O8WLADYXucecAXgayr47mxoi6gv33nUb+zV0o
+	 LysGuyat60SipBlvlb+HAffS20CuZCigQZdfNPHx7A4MBWKHylkt8W4cG82fqNTDcX
+	 bKE2xltCty7sWhsFpqCh31EgKRmFJ2BGb3IU3n1xu8xDLnrWOwkf3rhTlT4PoR0/4D
+	 7AjXZbP9BhTAg==
+X-Session-ID: NZnd3k4TQgmiBNH7R4-ECQ
+X-Works-Send-Opt: wlbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjACYKxM/axKmKo2rFBwYjAg=
+Date: Sat, 05 Dec 2026 01:19:47 +0900
+X-Works-Smtp-Source: grnrKqMlFqJZ+HmXaAb/+6E=
+Received: from [172.21.0.2] ([115.145.173.180])
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id NZnd3k4TQgmiBNH7R4-ECQ
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Fri, 04 Dec 2026 16:19:47 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: SJ Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Quanmin Yan <yanquanmin1@huawei.com>, Aveline Noir <jm5905938@gmail.com>,
+ sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev,
+ damon@lists.linux.dev, linux-mm@kvack.org
+Subject:
+ Re: [PATCH v2 1/4] mm/damon/paddr: prevent address wrap in pageout walks
+In-Reply-To: <20261204144750.581395-1-sj@kernel.org>
+References: <20261204144750.581395-1-sj@kernel.org>
+Message-ID: <179640027309.1616249.12163670586345074790@skku.edu>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -119,50 +93,59 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-248630@kernel.org>
 
-On Thu, Dec 03, 2026 at 08:26:34PM +0800, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] mm/mglru: commit message omits motivation for
->   lru_gen_update_size() split
-> --
-> 
-> commit da4881038784ea625ea8045aa76a7eaaebdc650b
-> Author: Kairui Song <kasong@tencent.com>
-> 
-> > mm/mglru: move add/del LRU size accounting out of lru_gen_update_size()
-> >
-> > Pure code shuffle, no behavior change.  lru_gen_update_size() now only
-> > updates the per-generation counters plus the promotion move; the
-> > addition and deletion active/inactive accounting move to
-> > lru_gen_add_folio() and lru_gen_del_folio(), which know the generation
-> > and can apply the active-window test directly.
-> >
-> > The unevictable case is untouched: unevictable folios never enter
-> > lru_gen_add_folio() and keep being accounted by lruvec_add_folio() as
-> > before.
-> >
-> > Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-> > Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> > Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> > Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
-> > Tested-by: Tianyi Chen <hi@tychen.cc>
-> > Signed-off-by: Kairui Song <kasong@tencent.com>
-> 
-> [Severity: Low]
-> Could the commit message explain why this split is needed?
-> 
-> On its own, moving the active/inactive accounting out of
-> lru_gen_update_size() duplicates the delta, lru, lru_gen_is_active(), and
-> __update_lru_size() logic across lru_gen_add_folio() and
-> lru_gen_del_folio() while still passing -1 to lru_gen_update_size().
-> 
-> Adding a sentence noting that this prepares for folio LRU refs based
-> active/inactive accounting and making folio_inc_lru_refs() lockless would
-> give reviewers and git-blame readers the missing rationale.
+Hi SJ,
 
-Hmm, OK, I can mention it's preparing commit, but really, I don't think
-this should be reported as an issue at all :/
+> Please add a user impact description.  Also, walking the almost the
+> entire physical address space is already bad.  But I think the worst
+> scenario is that this could be even an infinite loop.  Am I correct?
+
+Yes.  With addr_unit=65535, for example, the region units convert as
+follows:
+
+  281479271743488 * 65535 = 0xffffffffffff0000
+  281479271743489 * 65535 = 0xffffffffffffffff
+
+The cursor starts page-aligned and remains page-aligned because both
+PAGE_SIZE and folio-size advances are page multiples.  It can never
+reach the end in the final partial page.  The final-page advance wraps
+to zero, so the same walk repeats indefinitely.  Other wrapping ends
+cause one additional near-full walk and then stop.
+
+This keeps kdamond busy, and a state=off write blocks in damon_stop().
+I will restore your impact wording with the indefinite case included.
+
+Here is a minimal root-only test.  It needs a kernel with DAMON sysfs,
+paddr, pageout, and addr_unit support.
+
+cd /sys/kernel/mm/damon/admin/kdamonds
+echo 1 > nr_kdamonds
+echo 1 > 0/contexts/nr_contexts
+cd 0/contexts/0
+echo paddr > operations
+echo 65535 > addr_unit
+echo 1 > targets/nr_targets
+echo 1 > targets/0/regions/nr_regions
+# one unit: [0xffffffffffff0000, 0xffffffffffffffff) in bytes
+echo 281479271743488 > targets/0/regions/0/start
+echo 281479271743489 > targets/0/regions/0/end
+echo 1 > schemes/nr_schemes
+echo pageout > schemes/0/action
+echo 18446744073709551615 > schemes/0/access_pattern/sz/max
+echo 4294967295 > schemes/0/access_pattern/nr_accesses/max
+echo 4294967295 > schemes/0/access_pattern/age/max
+echo on > ../../state
+sleep 2
+echo off > ../../state  # never returns
+
+Without the fix, the last write never returns.  With the change I
+describe below applied, it returns right away.
+
+> In this case, calculatiing 'end' before the loop and reusing makes
+> more sense.  Let's do that as a part of this patch.
+
+Agreed.  I will calculate end once before each loop and reuse it for the
+loop condition and the saturated advances.
+
+Thanks,
+Kyuwon
