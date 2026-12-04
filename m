@@ -1,115 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402818;
-	b=u0E3MqWlV8hZFkT8pDvTU6BCods0Mnn8C/ZagsYKdRrOCrE0CWCQohpdpdnTfzpfASfE
-	 UOQJc/ZEK5sy4wc/ynfCsFKqH+BnTl0fDiSCN1VdCE/C80I9eRWrI7I9T4OKj2FsZ2Zlq
-	 zo2S+5R2PN3yPH7aNe3RhlPEhlMRQBu9EyM4LGQYiPtXHekvmcaAafMezqEiHHt5orY8c
-	 QeCbd7L+7MnLmxZVHiRVWibDZFL0rBqngUqm42McXE8+j69Gf/qi66v5sX+3GTgwZZFdw
-	 WioLkN/EWlkNX/GatTlQDwYR9JMSLJJpatenFeOPLSmiId6BJk+XtuSx6e2oSJfq9Uw==
+	t=1796403087;
+	b=Md/ZNdDVzNQgPAGMT6ucfRSGE5gnPu/tD2UzUp1Q6WPQxTS0KvOKO47NXkS8gv1ejCRB
+	 LQz9/SSczr9MF2wsIjDcHqxeRYeuJEzBJzm1rR+kLS19s1HwzGATRt9ry7RtWK4q55eZ4
+	 iUerQtSdHb7QOGKCWRJXEuboPfiBATN5hTtH32xR0MtssHL17llbmHn9a6jE5wVx2NfEZ
+	 dpv9K3LVKyXKr2lbUlmXQHyhUaPOYBRzJ3wtV+aIPlsUJ67WpgJBQsXDQnBW9kJhPXEfC
+	 QAUb4FK7I0bTpVwKFiNN/hnnQVkRP4neiGmsaMQNXUDGg1ojFfXIE8B80zkMqoLPuKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402818;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403087;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=y0iOpfDBwV49ciM7uSHt0gvJLAEdMuTW+CoaK+amzBM=;
-	b=0OlfHmZI35GTd0e1PuCILsNAzLOEZazcrH5fQnWs/jtbkKWBJrs4z1PGzryDmG7+38hm
-	 MMe//vqI8VJeVyljnCoSdZN1e5NNSnDmMg1lQQNp+wvMNAO9jsQj5k7nr3wqhMhTok143
-	 WeD02pr7DnWRFlz6yJVR17DMY6tPH40c1uKwJcCDhfmA14SJzTzsrSckcgFSe4D2+CSS/
-	 vcz6R+JhlZ//hkLu1qCDq6akUxhYcnLYwokOKl69UOSE/cPaaIyzGgkdpVEx9Ax0HLf9S
-	 +kkrv5lBnj+kqadcm1h3DXPgcBGtM415eHE1guR+N0/EydqM7CvEesAENViNmI5+GQw==
+	bh=hyffopWi/aqy1whbtNvmMoQ7PHZKvzq9QzboFlSLRH8=;
+	b=YhN8dv76om187lAOFfYmLjCOm+gRfzU0iMztQwCQ7Cx+7RKJknlMGXjVIOotC6ny7AHY
+	 XeVHJ8XVebyVU3XCLpp6A7jWDdBE6DZGJMKswN5eGesa63AsgmaPCJFOcztayTV8XuFzl
+	 xtf+xhD9OvdYFcQdj9la211RT+U/VGDfKpI0lb1Uk9SogbyUdWqv1UibQ6Lme/UqaOZH5
+	 tnk+AP+ZBYlFzLlxC4TW4BbUef3UWkX6gIdLb4flle0yO2pswsTX+nXufFseVlyXzylXS
+	 ZQVF+SudP3ogaxh9AmYDuVGK73dL5+upnrzsYKWCMvG41CKshtAhuhx33FuyDAkhAuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUOOHJSD;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=COXe0xG3;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCE0606A332
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 16:46:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCCE0606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C160C606A32C;
+	Fri,  4 Dec 2026 16:51:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C160C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUOOHJSD
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b59dfe466bso1740364c88.1
-        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 08:46:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796402817; x=1797007617; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=y0iOpfDBwV49ciM7uSHt0gvJLAEdMuTW+CoaK+amzBM=;
-        b=oUOOHJSD56hRk4opyxVrXoKrMkBu2ZgfTIY30fuWCmF0DJg4+sn7GIIn4ft9FjM7av
-         1jSr/rSKEApbvxxLrVv5JRsol9q+FekCDx/aTUCNbP7S0NYP0cCKZ9xAdHgX6YyHsZAt
-         iz5N6nBlkJkgzct2U2mT7pv1p2Fuyy2mW9AmXKAfiHtlkHhBtL5VJMeF1oZw/LvGyyIC
-         w1eZyZgJXVtOpWeOh623XYuyb1nLviO4lQIAFVvYEH5ZsxbEp3+hPvd2Aecmn8n3Kszo
-         UzKwJYGBDNY7e0w5FgUXb4f0flwsDidSNWITW9ZbfMILTs3ACP4mNrBSvk3yq2D/SO79
-         2fsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796402817; x=1797007617;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=y0iOpfDBwV49ciM7uSHt0gvJLAEdMuTW+CoaK+amzBM=;
-        b=Tvz3QPBBB0kzK9oLaz90uPSTHx10JPRCfFxvY9JLuV5tMuP4nL+Kvvq57iRKL7SRmu
-         O+bD0NBR7BYYzLQylceFTp7NCvwA7uUL6vzDN8+lZGnGwS6FROJBkU8CT1SHaQ7nKOOY
-         zmWiJjwFHm1dLSepiKa1QSVYAM77ZyPf/nbE642s8Dp1OAeiiXzGDBW+3j5HZzA7g3Ge
-         yCARHRTDGkmEG8+dbeLwQa/O9iGqB0ql/11m8hE/gPyoYyCNx5l75kWDmF29FZ+JQ+df
-         /M2suOHiium3pl6HqMne2ASu1aTeYp6He7YYgTJ+1I8z230cQxuNOXQKI7OyJK+OjRuH
-         /bWg==
-X-Gm-Message-State: APuU4Z+UXVjx3VGiSus/+tbxAIKzLQABgPjhy7QHDOElluASyUAKdcmE
-	AA8xx+dwAQFuWrUWx2TgjRidp/1ArBqpPyXAVgki0+AFLFEKePHfrtanXWd2sPU64pA=
-X-Gm-Gg: AZFdTZc97Ex/nuRWedc90Fp85X9XmT9adrdZi74x7h7xz400eTfWDes1N8k18w2jJzm
-	KPvxopbzKBDicusnjYBzweHNPkDVsoeptfsTjfI7fa3DRomreqm6G7Osl13eFowsIB5T1Zs1wM2
-	fih4v2DIQQT/BAYcAhXL3998nyc6fQcwkeC8eeIAsg396/B4kEcxTVK/GgH5HH8UYolpV6D43Wj
-	A6fLGCI2NLHYFPVlB66OxKoNLNEBZE5VhmQzZ7aHtGWM9hG4qpdUMRgUs9dsDRfk8YSK8tLky6W
-	0Yt+Wcx9yHwoed4PZOHtd/OancNWe3Oce5RFU3S+wMv5aRnJ6LCMN6JIb1VS3SduWO9Liv01Sd5
-	9uiFUwNLFmV4RFtoCv/DpZd7jAUxwSsj4lyAQMpnGOz4FMjHOJ3SNzZ+maQdN/8MM4ymy3nVY2K
-	tkdsfJ1yONbbTxNqIzcdlHwqoXlAFZ7ZVCDzFsLeVcpGebTca0LVtmE8uW35VH4tsKU8sNNMWhQ
-	YgtPs4zRt3RKrWReMBU5cwWeaIAol7XFnC+L8rLkSADqstCX51i08NxtkA3Ba8pI/tHb47U021q
-	x8kxLEVyxiMn6Rm+gbQ0VJqCp8SnBEynCeLr+1LtaqXIgF3NDUNx/LjT4SRIK82K146p5w==
-X-Received: by 2002:a05:7022:438d:b0:199:e38c:29a0 with SMTP id a92af1059eb24-1b5d7108db7mr3770860c88.31.1796402816786;
-        Fri, 04 Dec 2026 08:46:56 -0800 (PST)
-Received: from KASONG-MC4 ([101.32.222.185])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6487115sm8211723c88.15.2026.12.04.08.46.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:46:56 -0800 (PST)
-Date: Sat, 5 Dec 2026 00:46:40 +0800
-From: Kairui Song <ryncsn@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
-	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	damon@lists.linux.dev, Ridong Chen <ridong.chen@linux.dev>, tj@kernel.org, 
-	mkoutny@suse.com
-Subject: Re: [PATCH v8 14/19] mm/madvise: adapt for LRU refs based operations
- for MGLRU
-Message-ID: <axLnpSLkjpuFBPzA@KASONG-MC4>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com>
- <sashiko-outbox-248681@kernel.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=COXe0xG3
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=hyffopWi/aqy1whbtNvmMoQ7PHZKvzq9QzboFlSLRH8=; b=COXe0xG38PXJ1DeCuyCjP0rs0E
+	BCLaL/X/XRKftnRGHZubK5ygIqgwxg0rwFz+r0q4xI5McYa+SUYmzt7DlLbRZHHDub4Jdm5ayG0vM
+	nnh0kmRWNCCi60uXfrXztBL4m1MqU0OV2FIPPlBKjTSI5TAc3DAUG95ex5D84VIjUpFnOuJc57/L6
+	v2whqGWMUW8yeRcJ7WnjoWLFWI8tJ7q2XjURSYh4cJxwg2TP3pXHSpb0XlMXbUIZxG7+o9zy/8QIY
+	pfHPJu1HsiwoofUV4whDJpElUpqViIOXuINdir9UiWaR75afhIv7SGV2xgaiAznR8BATqvPRL/per
+	zK1Rx3mA==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xZWVB-0000000EbV7-0F3l;
+	Fri, 04 Dec 2026 16:51:17 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 3ACD3300673; Fri, 04 Dec 2026 17:51:15 +0100 (CET)
+Date: Fri, 4 Dec 2026 17:51:15 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Zicheng Qu <quzicheng@huawei.com>
+Cc: sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev,
+	linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev,
+	arighi@nvidia.com, brho@google.com, bsegall@google.com,
+	changwoo@igalia.com, dietmar.eggemann@arm.com, haoluo@google.com,
+	joshdon@google.com, juri.lelli@redhat.co, kprateek.nayak@amd.com,
+	mgorman@suse.de, mingo@redhat.com, rostedt@goodmis.org,
+	tj@kernel.org, vincent.guittot@linaro.org, void@manifault.com,
+	vschneid@redhat.com, tanghui20@huawei.com, zhangqiao22@huawei.com,
+	quzicheng315@gmail.com
+Subject: Re: [PATCH v4 2/2] sched/fair: Keep load_avg in sync after
+ reweighting
+Message-ID: <20261204165115.GV2668804@noisy.programming.kicks-ass.net>
+References: <20260530050609.0D0FB1F00893@smtp.kernel.org>
+ <20260624091648.271891-1-quzicheng@huawei.com>
+ <20260624091648.271891-3-quzicheng@huawei.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -121,74 +78,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-248681@kernel.org>
+In-Reply-To: <20260624091648.271891-3-quzicheng@huawei.com>
 
-On Thu, Dec 03, 2026 at 09:20:52PM +0800, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] mm/madvise: open-coded LRU and MGLRU ref manipulation in
->   mm/madvise.c
-> --
+On Wed, Jun 24, 2026 at 09:16:48AM +0000, Zicheng Qu wrote:
+> se->avg.load_avg is derived from se->avg.load_sum and se_weight().
+> When the fair load weight is rebuilt while switching back to fair,
+> load_avg must be rebuilt too before the entity is attached.
 > 
-> commit fc7c744a30464213e9e1a5e43f610a1bb8e8a4d7
-> Author: Kairui Song <kasong@tencent.com>
+> Factor the existing reweight_entity() calculation into a helper and use
+> it from switching_to_fair() as well.
 > 
-> mm/madvise: adapt for LRU refs based operations for MGLRU
+> Link: https://lore.kernel.org/all/20260530050609.0D0FB1F00893@smtp.kernel.org/
+> Signed-off-by: Zicheng Qu <quzicheng@huawei.com>
+> ---
+> Changes in v4:
+> - New patch.
 > 
-> This commit adds madvise_cold_prep_folio() and madvise_pageout_prep_folio()
-> to update folio young, workingset, and LRU reference state for both the
-> active/inactive LRU and MGLRU during MADV_COLD and MADV_PAGEOUT.
+>  kernel/sched/fair.c | 14 +++++++++-----
+>  1 file changed, 9 insertions(+), 5 deletions(-)
 > 
-> > diff --git a/mm/madvise.c b/mm/madvise.c
-> > index 227f1c759668c..28ffaf921e9f0 100644
-> > --- a/mm/madvise.c
-> > +++ b/mm/madvise.c
-> > @@ -368,6 +368,38 @@ static inline int madvise_folio_pte_batch(unsigned long addr, unsigned long end,
-> >  				     FPB_MERGE_YOUNG_DIRTY);
-> >  }
-> >  
-> > +static void madvise_cold_prep_folio(struct folio *folio)
-> > +{
-> > +	/*
-> > +	 * For the active/inactive LRU, a folio demoted out of the active
-> > +	 * list should have PG_workingset so its refault is still accounted
-> > +	 * as a workingset refault, and the referenced bit always needs to
-> > +	 * be cleared even for inactive folios. For MGLRU, MADV_COLD clears
-> > +	 * refs in folio_deactivate(); MADV_PAGEOUT handles refs after isolation.
-> > +	 */
-> > +	if (!lru_gen_enabled()) {
-> > +		folio_clear_lru_refs(folio);
-> > +		if (folio_test_active(folio))
-> > +			folio_set_workingset(folio);
-> > +	} else {
-> > +		folio_test_clear_young(folio);
-> > +	}
-> > +}
-> > +
-> > +static void madvise_pageout_prep_folio(struct folio *folio)
-> > +{
-> > +	unsigned int refs = folio_lru_refs(folio);
-> > +
-> > +	/*
-> > +	 * For MGLRU, clear refs below LRU_REFS_WORKINGSET and cap
-> > +	 * the rest at it: MADV suggests the folio is cold, so the eviction shadow
-> > +	 * should not record its hotness in the high tier counters, but
-> > +	 * the workingset classification is preserved for PSI.
-> > +	 */
-> > +	if (lru_gen_enabled())
-> > +		folio_set_lru_refs(folio, refs >= LRU_REFS_WORKINGSET ? LRU_REFS_WORKINGSET : 0);
-> > +}
-> 
-> [Severity: Low]
-> As reported by David Hildenbrand (Arm) on v6 [1], can the LRU and MGLRU
-> reference, workingset, and young state updates in
-> madvise_cold_prep_folio() and madvise_pageout_prep_folio() be moved into
-> folio or reclaim helpers?
-> 
-> Branching on lru_gen_enabled() and manipulating folio_lru_refs(),
-> folio_set_lru_refs(), and LRU_REFS_WORKINGSET directly couples
-> mm/madvise.c to MGLRU internals that otherwise stay inside LRU and
-> reclaim code.
+> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> index edb11065a9fc..19270132a506 100644
+> --- a/kernel/sched/fair.c
+> +++ b/kernel/sched/fair.c
+> @@ -4663,6 +4663,13 @@ rescale_entity(struct sched_entity *se, unsigned long weight, bool rel_vprot)
+>  		se->vprot = div64_long(se->vprot * old_weight, weight);
+>  }
+>  
+> +static inline void update_load_avg_after_reweight(struct sched_entity *se)
+> +{
+> +	u32 divider = get_pelt_divider(&se->avg);
+> +
+> +	se->avg.load_avg = div_u64(se_weight(se) * se->avg.load_sum, divider);
+> +}
+> +
+>  static void reweight_entity(struct cfs_rq *cfs_rq, struct sched_entity *se,
+>  			    unsigned long weight)
+>  {
+> @@ -4692,11 +4699,7 @@ static void reweight_entity(struct cfs_rq *cfs_rq, struct sched_entity *se,
+>  	rescale_entity(se, weight, rel_vprot);
+>  
+>  	update_load_set(&se->load, weight);
+> -
+> -	do {
+> -		u32 divider = get_pelt_divider(&se->avg);
+> -		se->avg.load_avg = div_u64(se_weight(se) * se->avg.load_sum, divider);
+> -	} while (0);
+> +	update_load_avg_after_reweight(se);
+>  
+>  	enqueue_load_avg(cfs_rq, se);
+>  	if (se->on_rq) {
+> @@ -15005,6 +15008,7 @@ static void switching_to_fair(struct rq *rq, struct task_struct *p)
+>  	 * Rebuild it before the task is enqueued.
+>  	 */
+>  	set_load_weight(p, false);
+> +	update_load_avg_after_reweight(&p->se);
+>  }
+>  
+>  static void switched_from_fair(struct rq *rq, struct task_struct *p)
 
-I already explained this part before twice, things will get cleaner
-with further cleanup which need to touch more things later.
+This being an old patch it no long applies; but while doing the rebase,
+I noticed that there is only one other update_load_set() user
+(init_tg_cfs_entry). Calling it there should be a no-op, since load_sum
+will be 0 at init.
+
+Does it make sense to do something like so?
+
+---
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -4766,6 +4766,13 @@ dequeue_load_avg(struct cfs_rq *cfs_rq,
+ 		    se_weight(se) * -se->avg.load_sum);
+ }
+ 
++static inline void update_load(struct sched_entity *se, unsigned long load)
++{
++	u32 divider = get_pelt_divider(&se->avg);
++	update_load_set(&se->load, load);
++	se->avg.load_avg = div_u64(se_weight(se) * se->avg.load_sum, divider);
++}
++
+ static void
+ rescale_entity(struct sched_entity *se, unsigned long weight, bool rel_vprot)
+ {
+@@ -4896,7 +4903,7 @@ static void reweight_eevdf(struct cfs_rq
+ 
+ 	rescale_entity(se, weight, rel_vprot);
+ 
+-	update_load_set(&se->h_load, weight);
++	update_load(se, weight);
+ 
+ 	if (on_rq) {
+ 		if (rel_vprot)
+@@ -4923,12 +4930,7 @@ static void reweight_entity(struct cfs_r
+ 	}
+ 	dequeue_load_avg(cfs_rq, se);
+ 
+-	update_load_set(&se->load, weight);
+-
+-	do {
+-		u32 divider = get_pelt_divider(&se->avg);
+-		se->avg.load_avg = div_u64(se_weight(se) * se->avg.load_sum, divider);
+-	} while (0);
++	update_load(se, weight);
+ 
+ 	enqueue_load_avg(cfs_rq, se);
+ 
+@@ -15514,6 +15516,7 @@ static void switching_to_fair(struct rq
+ 	 * Rebuild it before the task is enqueued.
+ 	 */
+ 	set_load_weight(p, false);
++	update_load(&p->se, p->se.load.weight);
+ }
+ 
+ static void switched_from_fair(struct rq *rq, struct task_struct *p)
+@@ -15742,7 +15745,7 @@ void init_tg_cfs_entry(struct task_group
+ 
+ 	se->my_q = cfs_rq;
+ 	/* guarantee group entities always have weight */
+-	update_load_set(&se->load, NICE_0_LOAD);
++	update_load(se, NICE_0_LOAD);
+ 	se->parent = parent;
+ }
+ 
