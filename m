@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400812;
-	b=sT5ad4IRrmGKqtntywGhLIIKRNz2MBtsMGDiUjAHUiQTFu80TFuYVwKtLmbbajyzNGX7
-	 If9P7emVa0iG00CInl5/1jyPCjCIgPoJBCeLuOSbVYPaqEPgkwX8UDcE1QNMLg7Im3EyN
-	 gAV+quTaFlxhjUM+rGz7CU7d07i5Nja2RNyU0GMleEsepz1jYPf21HDoDXTnvyYhdzo/l
-	 ZQN8qEsZexnkL7309LwCClIcVdMICtZFA/QYKZZrJ+j4yW/zx0NrZvhZjWAvQVg+pDkUc
-	 QMMLj5mDigzwJWjG6CzL2Eji319a8FLWSK5vIg+bjFzs922f6ukLF2vJqPU6HdHfr6A==
+	t=1796400968;
+	b=3MnzE8sKic0kywbOaBQ21/KDFKFeWDmoZup4uCuVwTIyAfULVQGiWAtAtbkWaKPvNrBi
+	 vbAznBnyogWMiBTLwt23aYZgupSk1CBgdMhpZ6zlXXhpQ5H2BBtMSo7VoVQsTnUtaF3/k
+	 Hi5I5Ox6uyiVeuFckK/Um4w79a8WX8m9ngx9G5CbkQLIko2VVI0a1/eFPINL8pDmN8O8N
+	 lFRGWoVRSTrioz84ixXCsRdRlRpqVXOkJ4eZtiW5NTmLHh7Z4SDlOFTW/zhMxehtVWz9Q
+	 KYFjQ7zZnKYJLASLIfzU9YXPq0hFzv9kAxpt8HhpKDkxIcouL3dDRmqC1Vh2yFUwO1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400968;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=9ua6fwJ47fOKogabvIv9AllBzm/KgF3KZ5fyyeUxj84=;
-	b=ULw9FstxIqa/s69TcT3b0/7T5Yb5rDWt7BWJczZ2ADwDzoGaP6P2fzTBAmwtvnE1TPNP
-	 2yBrqdzEFtI7U8x0m9thkJ5q/p8vAr3V1ppOjJkZRxEb2HQdnYdaZqKvChGqTw7aiw0KD
-	 WfeLvqqugA/IzMLBNgdQlPdG+FGBnRz6llcXy3M1hplEv9eSUObGyovgSV7mK5yV4Heuo
-	 n0wIjHFerBh8DQf2RSAWDpt3lU49IyaSqP6noFisZJqS2KT5pvs5vQ5IGnXJLhyPmOU2k
-	 xq1X9J0XxE9XVY39E4SsRQZ7jfi/naPlvJsZqqVub2vTHdMD12cUkSuabteX6s/rEKQ==
+	bh=kYnwTnzqCNGUpSC93ZsXPiMmrFIXNdLlvNjXB4qV1MM=;
+	b=TICLs/LjoP1qVbahZGXEZShudfCUzbZZ8EbTc5Ad+YNcInCz9gHOYcXaz9xBjzM/Ht27
+	 xxCGJ2hvDergjXg8FQxfo88D0yq46L0WDj6L/X2Lyp/lEvI6R6j7RNPaoJrsU2+vyyij9
+	 M6oSHs81imJwuQUTsyFYBJvO++cjQnSH2SIj/IQkibXTjL6axTgKiZ9grzvQ4PWW9zifM
+	 WtMW6YpHza1tx9t9rnqGx3bPJCReUFvv+E/9HF7XU5C9QPRficS6UR8SMMewXt6qSjfw3
+	 LUM0kIfGso+/uLYoKEZK0mO5x/jZ1320l56d+HEOtmlfVnK9GnAppRNWoXgd85FFfig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=max+X5dE;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNYobYDQ;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90133606A32D
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 16:13:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90133606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 181D260A2600
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 16:16:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 181D260A2600
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=max+X5dE
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f04ad2c46dso6610725ad.2
-        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 08:13:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VNYobYDQ
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so579229a91.0
+        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 08:16:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796400811; x=1797005611; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796400967; x=1797005767; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=9ua6fwJ47fOKogabvIv9AllBzm/KgF3KZ5fyyeUxj84=;
-        b=max+X5dEHMYL4U2Wsn3FYH8L+9d1wmI3Vc3nvfFWrwVLW+uwCjanCMJ4ywGZhtKdl0
-         JCTq+g60yJQoi4FZyKPU8yZEtBimJCtKGHQ41pFTl70dusWMwNvUelOqUAtAKKMl8GhY
-         9Ekx1w/xAo387tXL3iLX8FVHDhcbvz7DjeYnS9pe3f6HqVYnV6/o2nvBZlCCkbMIvzyJ
-         b64SQqZb/lI9JnW0ZcEB1NnLkGJdtxddX849oyVOQxtZ0rZBdO6Tb/aVRt6bYDn87VRC
-         1R5casn/lA6HLK4Lnx7N5jYzdmhRxwi/TDcXk/11bqwWKAXoILiQzPKd2/NmFaN/VSJd
-         cEkg==
+        bh=kYnwTnzqCNGUpSC93ZsXPiMmrFIXNdLlvNjXB4qV1MM=;
+        b=VNYobYDQGeGCTyq+H3n1Sibap+1U8405zg1HonraxdbYBio678HDkakFdj/0twKiqG
+         R4q0YoiX7Jsk4MrK0UT/CEcWD8HNaOOH3u7YJiezTwZUi8eueeZHpV9vDrudL8G2Ff6h
+         Y+ka3yEp6ffBv3shlTpBqywGuWujgGPLlaJh3Q73aWUPS08IiS4edY2R/wNDKGZF8zlq
+         jBBR+HxQNluh2to7zQM92zbEFU2iWZ4eOh3OmoM6U4bbuULlba8jOJAPQvICmJCi9Y4m
+         nYbD3IuYn269V5OJsfOFnUK4G2s0B8tymyQBQ0Inm3zV5kO1JfbCx8IX/ESIzoc0nRWl
+         yPQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796400811; x=1797005611;
+        d=1e100.net; s=20260707; t=1796400967; x=1797005767;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9ua6fwJ47fOKogabvIv9AllBzm/KgF3KZ5fyyeUxj84=;
-        b=fDvX2oXLGIQO/HLXCWwzceuAl+7qzaOpLS0sWResI5+22avte8i1aZMK68I+ahBQ3w
-         edg+5j+4OxPAt5aFxK1EQAljl4INZjG57YggsehZtD41+ZCMH2TrDbOX1oKYz+8+siVY
-         C1NJbhKj+q2m3OTcqjNn1vL+CihhZ26qbisvd8lT3wKEaf2/R9tihvKWz4A5HdMKz56t
-         VNNaFFKg8HxBtusGrcm+gLISDx9ELuaieiUJKNJvwt7kvLcFxIMfWf28xo5XWtarhQ1r
-         q/e1pjlAuBwGR8g7D+k1+hZ4Sb0Myr2i9zQaY5xl49yd2Y8ozA4V3llF9K0pMEkFWzQH
-         AV9Q==
-X-Gm-Message-State: AB4q+uHeRgOjnYWSFm0ZnvqcmO6X5K3+R+PVViqbdbR4BHDnVLv68Cz1
-	4aQhXd5H6eXOYM4+DSl0vrK8gl9S2avj1DJVzbsCGKNgoWF50FoaaGPMvJqufvvTpM0=
-X-Gm-Gg: AZFdTZcaJvRQZzlgX3WdkGfH0q0DlUWVtEZC/LA3UVJHBR0bgYgWLw60b783cKfH2ic
-	8g6kRTh66prjwD5jgj328o/18JLC5m8P/v54bGp/khYxmDVgQEytdHTgeHD8YS2F8rl1iAa0yzV
-	cKCrPsuPH74ZhoqPe8KTj2cpjvUD8T2dzUw1Kj4y9aHPSsRaSnjBWfRSJTWPXMpdTj7ujJQni5N
-	Zc9V1SvOA3PrlqYhox0Zqk4hPXbHpZFvhc1FVc5NCL9sQWDkJUDnRlsqyzh+Aa9ljVH3b0yDDIi
-	l64dJa/1RWuy/+tjmAlgfrBMhzBKdviuJVFsmD1/DQGcjNAMDnkhqI9shzchnqyqmsCYhRdPpQN
-	vmU/uQ2AhizRmNAHyG29sfd1tLROtGq1PPKkJ9CLIXLdEvkENtLm68DmxRDhuHUbNfVkKRVU47Y
-	Ciad6S1ymazkBtwvv6MrxKVvg7uASIjTDUctdyaiV7z+zR+5s41VUO1ITBHRsYda2EJBb9HI0cm
-	/zCxDYCP4tgTV1F4Qf7B3NB0fG2SillyHMtFsn5oVRPM5oX7YmNkoFA3CxdUxNjfGDYIfVWHFL+
-	M4At8/el3zWp1yDPa9GDwTgM8eAzh/5+IcynqoAdMubK7avFQF3VyQwRIKHwXYOUtfpt
-X-Received: by 2002:a17:902:ce07:b0:2ed:e22b:77a2 with SMTP id d9443c01a7336-2f1ba225c8cmr21350855ad.55.1796400810664;
-        Fri, 04 Dec 2026 08:13:30 -0800 (PST)
+        bh=kYnwTnzqCNGUpSC93ZsXPiMmrFIXNdLlvNjXB4qV1MM=;
+        b=sW1TOU98TRbTkqEdthMpngjt56hSY0B+SBQAWwkYzvx+LfMM9n4DBhM3Izr7I48rv+
+         mcHJNIrxZ1Vib6lEFm/N1yJbxQa9tJDpBNskec7Y2X4+SHvyTWu5M9JAHqNviprQJXoH
+         KAb6662FRs5YPPx1m/C3xABmgSuBtrC063ICi9zQSyCKH8MtgTAeLNgO4wMphNfeQXuW
+         VlmcM0Y8pA780o/q9InEdmiA5BpRXsD5E7jOSuIA9+HmuS2ca61kVIEprJwB63ium3n0
+         eoQC5HsEL23iLYZyyDrP6Lv0d8H1EwvllCL54at7akdXX1qbAtb83NVF3m/V3lNPx/HJ
+         2RUQ==
+X-Gm-Message-State: AB4q+uHuv4U8KBOcu7z4fl1L0V1Zo8suR1rqO489cASnVZYQtLPkPcfx
+	bZwE5G4NPRfCTrR4G0TNu87atWi+8LhBoxqtdhLoKXVS1uxsgEHH2xoU1BUr/1sXZp8=
+X-Gm-Gg: AZFdTZdP6pnRG+7bSovXRMuaWVC9OK3pdgOk3g97609Df12FulPLF64XofqWXi4JLPE
+	V82A9TJMGiLxKPyi72j6/iFOnAv9DFN0FZy4DMOhVEs31tlLDD9cs86ofdjqNqWrvN1nryc7Wka
+	IBs/mhUw/mBcgE7gNs/0xUl5Ko9UQWouSYWm/lavIrYbJlnDnzxuPv85cBAKjTFz4qKP57c8Fhr
+	CDEZ+v78KAlnVVYR+3P8Hqtb+kNmsz60Oc4adkih2Ue3IjbvqJCF1sogb5mVhvqLg+at6pcjtxQ
+	ZOM+hQsV81Rpl1hN4KKicS2zEyJ4niDXhwjBsHFg4Wc4+bfqWf97mC17vTw14kyFTSH5KZhrMOL
+	53tpxlwuha+RbOdffi561Sxfng4UlxIWlO43+I4PdPX0MEIzGSn6v0vx/B46NOVHo0jvJqyaWH0
+	l+z2NQNrM9uOchi3PY4n7zLOx+1zI/1rMMKJczlW5UP6e6cxacXboNWSpO3tTK9LHpJZgehJwhS
+	qwxYE1Iuvj38zSFZ+3kDJjJIbP2hoq+uVXHsbVEXeEI4GRJLmmx1Fg9y2adu6cW+ibkj9hzbdto
+	geZWLBb62mm1NFKvCXjetEtibSysihizvTqMivFlk7NnHXtTNXkKdXsuEMagKytld6Q0
+X-Received: by 2002:a17:90b:4d09:b0:3b5:d3fc:20ef with SMTP id 98e67ed59e1d1-3b5e0537631mr2148688a91.6.1796400967217;
+        Fri, 04 Dec 2026 08:16:07 -0800 (PST)
 Received: from KASONG-MC4 ([115.171.41.91])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78faa54sm15082075ad.24.2026.12.04.08.13.11
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d47c4fsm10575433a91.8.2026.12.04.08.15.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:13:29 -0800 (PST)
-Date: Sat, 5 Dec 2026 00:13:07 +0800
+        Fri, 04 Dec 2026 08:16:04 -0800 (PST)
+Date: Sat, 5 Dec 2026 00:15:43 +0800
 From: Kairui Song <ryncsn@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
@@ -104,12 +104,12 @@ Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org,
 	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
 	damon@lists.linux.dev, Ridong Chen <ridong.chen@linux.dev>, tj@kernel.org, 
 	mkoutny@suse.com
-Subject: Re: [PATCH v8 08/19] mm/mglru: make folio lru referenced times count
- a generic API
-Message-ID: <axLiiKjdlWT7k17a@KASONG-MC4>
+Subject: Re: [PATCH v8 09/19] mm/mglru: move add/del LRU size accounting out
+ of lru_gen_update_size()
+Message-ID: <axLmuOpz0tq3eZHP@KASONG-MC4>
 References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-8-64f81c876c15@tencent.com>
- <sashiko-outbox-248613@kernel.org>
+ <20261204-mglru-fg-v8-9-64f81c876c15@tencent.com>
+ <sashiko-outbox-248630@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -121,140 +121,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-248613@kernel.org>
+In-Reply-To: <sashiko-outbox-248630@kernel.org>
 
-On Thu, Dec 03, 2026 at 08:17:01PM +0800, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] mm: PG_workingset set before PG_uptodate in
->   folio_migrate_flags()
-> - [Medium] mm: /proc/kpageflags KPF_REFERENCED reports MGLRU refs parity
-> - [Low] mm: unaddressed maintainer request to split MGLRU helpers out of
->   mm_inline.h
+On Thu, Dec 03, 2026 at 08:26:34PM +0800, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mm/mglru: commit message omits motivation for
+>   lru_gen_update_size() split
 > --
 > 
-> commit 1ce1bf59d4884a8811452eef49a607c737b4800b
+> commit da4881038784ea625ea8045aa76a7eaaebdc650b
 > Author: Kairui Song <kasong@tencent.com>
 > 
-> mm/mglru: make folio lru referenced times count a generic API
-> 
-> This commit makes the folio LRU refs helpers available regardless of
-> CONFIG_LRU_GEN, moves the lru_gen_* helpers under CONFIG_LRU_GEN, and
-> drops the separate PG_workingset copy from folio_migrate_flags() now that
-> folio_migrate_lru_refs() copies it.
-> 
-> > diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> > index 3cdad5765b58d..1749cbddf1258 100644
-> > --- a/include/linux/mm_inline.h
-> > +++ b/include/linux/mm_inline.h
-> 
-> [ ... ]
-> 
-> > @@ -228,7 +234,8 @@ static inline void lru_set_refs_flags(unsigned long *flags, unsigned int refs)
-> >  		*flags |= BIT(PG_referenced);
-> >  	if (refs & BIT(1))
-> >  		*flags |= BIT(PG_workingset);
-> > -	*flags |= ((unsigned long)refs >> 2) << LRU_REFS_PGOFF;
-> > +	if (LRU_REFS_WIDTH)
-> > +		*flags |= ((unsigned long)refs >> 2) << LRU_REFS_PGOFF;
-> >  }
-> 
-> [Severity: Medium]
-> As reported by Lian Wang on RFC [1], does this leave /proc/kpageflags
-> reporting the parity of the MGLRU refs count in KPF_REFERENCED instead of
-> whether the folio was referenced?
-> 
-> lru_set_refs_flags() encodes PG_referenced strictly as bit 0 of refs, so
-> PG_referenced is clear whenever an MGLRU folio has refs equal to 2, 4, or
-> 6.  stable_page_flags() in fs/proc/page.c still copies raw PG_referenced
-> directly to KPF_REFERENCED, misreporting those referenced folios as
-> unreferenced to userspace tools such as page-types.  Checking whether
-> lru_get_refs_flags(k) is nonzero under CONFIG_LRU_GEN would preserve
-> KPF_REFERENCED semantics.
-
-/proc/kpageflags just dumps raw PG_* flags, I think I already described
-this in cover letter, MGLRU's PG_referenced usage is already very broken
-(smaps, active / inactive readings), we are fixing it, and this is one
-step of that, not a problem introduced here but a problem being solved.
-
-> > +/**
-> > + * folio_migrate_lru_refs - copy the reference state to a new folio
-> > + * @new: the destination folio
-> > + * @old: the source folio
-> > + *
-> > + * Transfer the reference state to @new during migration: the MGLRU
-> > + * refs count, or PG_referenced and PG_workingset (bits 0-1 of the
-> > + * encoding) for the active/inactive LRU.
-> > + */
-> > +static inline void folio_migrate_lru_refs(struct folio *new, const struct folio *old)
-> >  {
-> > -	return lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0)));
-> > +	folio_set_lru_refs(new, folio_lru_refs(old));
-> >  }
+> > mm/mglru: move add/del LRU size accounting out of lru_gen_update_size()
+> >
+> > Pure code shuffle, no behavior change.  lru_gen_update_size() now only
+> > updates the per-generation counters plus the promotion move; the
+> > addition and deletion active/inactive accounting move to
+> > lru_gen_add_folio() and lru_gen_del_folio(), which know the generation
+> > and can apply the active-window test directly.
+> >
+> > The unevictable case is untouched: unevictable folios never enter
+> > lru_gen_add_folio() and keep being accounted by lruvec_add_folio() as
+> > before.
+> >
+> > Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
+> > Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+> > Tested-by: Andrew Morton <akpm@linux-foundation.org>
+> > Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
+> > Tested-by: Tianyi Chen <hi@tychen.cc>
+> > Signed-off-by: Kairui Song <kasong@tencent.com>
 > 
 > [Severity: Low]
-> As reported by David Hildenbrand (Arm) on v6 [2], this patch and the rest
-> of the series still keep and expand the MGLRU and LRU-refs helpers in
-> include/linux/mm_inline.h rather than splitting them out into a dedicated
-> header as a prerequisite cleanup.
+> Could the commit message explain why this split is needed?
 > 
-> mm/vmscan.h already has a CONFIG_LRU_GEN section, and all callers of
-> folio_lru_gen(), lru_set_refs_flags(), lru_get_refs_flags(),
-> folio_lru_refs(), folio_inc_lru_refs(), and folio_migrate_lru_refs() live
-> under mm/.  Should these helpers move out of include/linux/mm_inline.h
-> before the later patches modify them, or is there maintainer agreement to
-> defer the split to a follow-up series?
+> On its own, moving the active/inactive accounting out of
+> lru_gen_update_size() duplicates the delta, lru, lru_gen_is_active(), and
+> __update_lru_size() logic across lru_gen_add_folio() and
+> lru_gen_del_folio() while still passing -1 to lru_gen_update_size().
+> 
+> Adding a sentence noting that this prepares for folio LRU refs based
+> active/inactive accounting and making folio_inc_lru_refs() lockless would
+> give reviewers and git-blame readers the missing rationale.
 
-This was already discussed on v6 and multiple people suggested to be done
-later after FG lands.
-
-> > diff --git a/mm/migrate.c b/mm/migrate.c
-> > index 96b66a272379f..f59dd50b3f229 100644
-> > --- a/mm/migrate.c
-> > +++ b/mm/migrate.c
-> > @@ -807,8 +807,6 @@ void folio_migrate_flags(struct folio *newfolio, struct folio *folio)
-> >  		folio_set_active(newfolio);
-> >  	} else if (folio_test_clear_unevictable(folio))
-> >  		folio_set_unevictable(newfolio);
-> > -	if (folio_test_workingset(folio))
-> > -		folio_set_workingset(newfolio);
-> >  	if (folio_test_checked(folio))
-> >  		folio_set_checked(newfolio);
-> >  	/*
-> 
-> [Severity: Medium]
-> Can moving the PG_workingset copy into folio_migrate_lru_refs() cause
-> concurrent waiters on newfolio to falsely account migration as workingset
-> thrashing and PSI memory stall?
-> 
-> CPU0 (migration)                  CPU1 (reader / fault)
-> __migrate_folio()
->   __folio_migrate_mapping()
->     xas_store(&xas, newfolio)
->     local_irq_enable()
->   folio_migrate_flags()
->     folio_migrate_lru_refs()
->       sets PG_workingset
->                                   folio_wait_bit_common_timeout()
->                                     !uptodate && workingset
->                                     psi_memstall_enter()  <-- false stall
->     folio_mark_uptodate(newfolio)
-> 
-> __folio_migrate_mapping() publishes newfolio into mapping->i_pages with
-> PG_locked held and PG_uptodate clear, then re-enables interrupts before
-> folio_migrate_flags() runs with preemption enabled.  Previously
-> PG_workingset was copied after folio_mark_uptodate(newfolio), whereas
-> folio_migrate_lru_refs() now runs before it.
-> 
-> A task blocking on PG_locked in folio_wait_bit_common_timeout() during
-> that window sees !folio_test_uptodate(folio) && folio_test_workingset(folio)
-> and charges delayacct_thrashing_start() and psi_memstall_enter() until
-> migration unlocks newfolio.  Calling folio_migrate_lru_refs() after
-> folio_mark_uptodate(newfolio) would preserve the previous ordering.
-> 
-> The comment above folio_migrate_lru_refs() in folio_migrate_flags() also
-> still mentions only PG_referenced.
-
-It could, though it hardly matters and it's not really wrong to consider
-it memory pressure I think? Anyway, moving folio_migrate_lru_refs()
-after folio_mark_uptodate() is trivial. I can change that.
+Hmm, OK, I can mention it's preparing commit, but really, I don't think
+this should be reported as an issue at all :/
