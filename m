@@ -1,54 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796396768;
-	b=LNJV0BCEYHrT3ZycFTnEn8ogX8cFtyQ3LWsD+QVeGcZWE00Q6hKO1+jcaReA9RmYKgXw
-	 un4wEdx8d0g+jWzPXbPA/4d9PKqA0pmFB6H4+YhSgH4zN3ZqBa6WQYMXpzeH21di26N8L
-	 eQu3i2pCKaqj85L2cAeTIhBl9P/KMKws5BnapAUvxt1KoX66D+arz55D0MhqWMTVmQZ+9
-	 WYLj305EzAOCJ8FRBvb9OELq2xe3OM7+ZpxpBDvc0uPNFPIuh83VDYL5ZWi/hr1i9KpoV
-	 RbxPJweb94zQNR1LWJfoYRxGi3p5Bl4HFlrwVsJDI621fYelXTXMBX7gLShGDJv15pg==
+	t=1796397277;
+	b=0O28zwRfspkGKDGddeAN5FIp5ltwVXgN3vL+XBhLwnUMn9nbomVGQpGa2ec90kqtut+L
+	 FEYTyBBH/aQZkeg6knrcMOoH+/qPtDEnywBf+vzxulA4inwDCHczOIHVZ2frelcLdJEGl
+	 Su3YdxdSdaoHp8nLyQE4N+rHtcMPxgA4Uem8rU+99WW3+LLWb4AY8w+NLsCSSOVH57jOd
+	 P5PZfTnW7ILaqVZNkD0Mx49iDoDlQiC5rxcKsBbq247uYA2TXV63h1bmcstxUySbVlkkI
+	 HITFT/pjT3RigpcTCNOfNkaSNQvTLjqr3rYuVxgYpvg8fEy8jxus7Gu71E/ec9WxGOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796396768;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=nEC8EjmgKUZJQ7p4UP8xGq0tCbLdZynDBqTJBSPxK+k=;
-	b=20RWEFqTnE/8G8mH1A7QYCYPSWh9nTzyV/gXeKYNekF7WEZ+mMHa+oInv7CVE5cU+D5E
-	 dqlTH5LPVMr2qapdLHH62OdtVzAQumGrgjJ9oCdZ0E8krM5zIR+bV9zLFCjzJTky637+V
-	 8D7tXu7SYkID7C1EU2VcULg3i5pXTBI1BaZwunD18wOZCuaJshoet5M2gGazhF5H0PuW0
-	 lN80Vlqtc4s7bM2/AaZGmbHcpAdwhE5xYfRgXisu/OJlh6n1F3OSzWT3ebZh8C+r5bP+u
-	 gcqg7ziPMkq+P8B/jvCSwFSzrMVM91Sp4I5OyfTMKCRnq+Q/zYr0x0LnB+aOWzDVNLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397277;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:Date:Message-Id:
+	 To:Cc:In-Reply-To:References:X-Mailer;
+	bh=PGbMC7z0jn8x6259xbqZjmqozDp7Y2S9o/1mWl9WV4A=;
+	b=WN2D0NAoZK+Bjvlg5R4PfOCd6MLV9xNIgtORK7DU+c5EMV/IZEPkeJxGT5eNYwrFfbRI
+	 P4/tqeunVoPTx92pDLVU16SjXYz9/GuhxaRsNJSjofePMuT7gLjhjPbym8cAS1hEn10Bd
+	 1e7ciAymX6IvjBuMOVWL/LiKCVrBJFX90OnOM+YlLWCatSjXo9xCVdlktvCi5Px3UT5fr
+	 uQMpcZ2ILyw4bwyRkQMq5+5KOrAewD0UwwYzD3gKDKE4vu5vtCbE5YC8h97UK70x9TPUI
+	 +qB/YDR/fThhfBDPzG9eKEgvzQUw90qH6TdaT/UklgtUqf8DcYzH07u+YhmB1KucwIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h2LU8OEV;
-	arc=none smtp.remote-ip=91.218.175.1
-Received: from mta0.migadu.com (out-1.mta0.migadu.com [91.218.175.1])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C82Kd+79;
+	arc=none smtp.remote-ip=74.125.231.198
+Received: from mail-oi2-f6.google.com (mail-oi2-f6.google.com [74.125.231.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A46A606A322
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 15:06:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A46A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B32BE606A336
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 15:14:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B32BE606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h2LU8OEV
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=OchZQP4T4YX9jK7xbfQcAFdOanRxNGWTxOoY9oHnJOw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796396766; v=1; x=1797001566;
- b=h2LU8OEVBjyiaeQCx8j8DLcewMYdHeia5CQPxJfv/ZXzo1U0TiabObMqf95AB5r6IV5Et7q3
- CoPHCQlO5SvNqP8yR4H87i6KGRM6AMIJSaZMfTIq+02DsXqdi0GInHLbFHpOdilf0eE1Vn6OOG+
- +Py6tCxLffJQ12mh6P50dfUQ=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 85d70a2a86b2c7d7;
-	Fri, 04 Dec 2026 15:06:06 +0000
-X-Mizu-Trace-ID: 85d70a2a86b2c7d7
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C82Kd+79
+Received: by mail-oi2-f6.google.com with SMTP id 5614622812f47-550f311b527so456101b6e.1
+        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 07:14:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796397276; x=1797002076; darn=lists.linux.dev;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PGbMC7z0jn8x6259xbqZjmqozDp7Y2S9o/1mWl9WV4A=;
+        b=C82Kd+79bfjRCmn1D20t7dmsVZq8BDq/N2xdUg30DWVb3wn7mMpLLIi+vMRgpKvM0r
+         JEWMDi65P85VOKQ+JbRLGShmSAoMmFbmWZS635plGsnSrMeu1cBd29+Nm29qy8zuq1xv
+         OFr2Dvtp4tTRCK1F8KzGnwlamWGSgkxKrXK4TyyGmiweZaYO+MR4AXKt9j1PshzTnB8T
+         gJ40IAfSyO1Wxto6xMIcC/tw1iIn2EuibVapWfqfg7yhXz4t67ZOJlAhz2di5cVzZPYt
+         a9oEWjG3NP9N9IW1zr4aMpEKtD9UfWXMYc8fbDOgC1SR3cxSuej1rSROxIA3XOrZ5DXP
+         KSug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796397276; x=1797002076;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PGbMC7z0jn8x6259xbqZjmqozDp7Y2S9o/1mWl9WV4A=;
+        b=ogPvk7GnLTJmGMOdlAtiE82zPsxWkXIWeSq50ZplHy2t6+HWX0q8jyX/O2GoTFTvKO
+         AKc6BHQOAHypperHUYN2Dmn4Nnl2dcqb3mcYNVLPOW9bPIYkrvfAtmP0/nViBleXLyzq
+         2ljeoxSQgeXIPNoli3O0JPmaiD/hmtqOM+aoo5/SnwNBfDGEA5J63qrTldqQgIpMTlb5
+         t+H9db4+KfwiHQZnonzGwzLY5Kxy3v4ayxF9jdyo2wly5KRerZtpdTRAVoZLkNPv5Duu
+         SddpNuC3m9t/7fVKHlxeGjIeZvT9SfqzUYUUrBLh7XLA9rNY4GKduqBjZQVcwCMHuNwp
+         h0Bw==
+X-Gm-Message-State: APuU4Z/PVXjm8gMZViOfYRxZpaFo3m3Pr4875FmKl6I1roPXOdKZo3uu
+	G33fRMkuedRelWhGxgoqO5rFBp6wQ2mbjtEvWdidkgV6vmm4h4+Kd0sYe+8ZmMtRges=
+X-Gm-Gg: AZFdTZca6GFBY86jhCAjg00DCYQcqFSiLONVN+TCrFGjEx+QInlyQ89lxTtiwie2+I3
+	q7L1CP7vdOQosPxUpJlGCkCPSEiAf+9mJAdOPCvvfwEccLgDV/llbKWRH7OmIkpZ6bfYaLpvGul
+	kTV7DJeOv0vQmOSNSMN8Y2RZn3CildInm2IYzogat1uyha/6Xlp0UD8zLjUz9UxJFVZqNsBTSXS
+	229jLaF32yQ0N+OjpoLvsUNMTJOWjadrbnqe2VfcElWKAUyViKYB738OwBosoPiM9BbAL7sikii
+	9VwDRX1w50i11OpksEaJgvOH+ZYFzt9pfsusap0zS9OHleNujYEXgjwhuyaYZANuh71oF7hG9yh
+	M7TKfbFbPHLOCBG/KLsyaeu7OvV+4ZagdX3rrNdYI4yw1sXn7R5MXxhH/7tVgsjZq82G+T7ptt5
+	QXI69AvcYDNjHDOtVQpGAcZah2tVUoWsFax5I2fNlXKyZ+QDRgH7auPx0IAnsQg3/m9QTvf3lsh
+	zbZ6Q15YxYYqIoLQfIibDj5IJ2eMmHnDhscKfNmRzlGzx1P4P1yqLqoy1KiU1sERdqXzJnPSM/J
+	7jcVi+iz7LBsXRC9QgxgT2plv3bNkX/nUnxh40d9pQTdZcBU0mEeVG7bmeRfXEn1XX2oGhy8wAP
+	uo35y1/WRXQG2TJEP9KP1TiXAz4XmQ37OBDDWEhrTMxTGfhzUZwl2HqADnjEmqg+nCvPKxK0KCw
+	A6e4bXeAp8
+X-Received: by 2002:a05:6808:5396:b0:575:39f9:df77 with SMTP id 5614622812f47-57f20892013mr1887539b6e.55.1796397275668;
+        Fri, 04 Dec 2026 07:14:35 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4e3bea3f0edsm1730972fac.5.2026.12.04.07.14.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 07:14:35 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -57,283 +88,34 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] mm/hugetlb_vmemmap: fix HWPoison race during vmemmap
- restore
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <sashiko-outbox-249866@kernel.org>
-Date: Fri, 4 Dec 2026 23:05:48 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Muchun Song <songmuchun@bytedance.com>,
- Oscar Salvador <osalvador@suse.de>,
- Andrew Morton <akpm@linux-foundation.org>,
- Miaohe Lin <linmiaohe@huawei.com>,
- Mike Rapoport <rppt@kernel.org>,
- David Hildenbrand <david@kernel.org>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- Joao Martins <joao.m.martins@oracle.com>,
- linux-mm@kvack.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <7F77C8BE-E5AE-494E-AE36-D3905C8C283C@linux.dev>
-References: <20261204122056.85384-1-songmuchun@bytedance.com>
- <sashiko-outbox-249866@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] hwmon: (coretemp) Fix missing sensors with uneven core
+ counts
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Sat, 05 Dec 2026 02:13:58 +1100
+Message-Id: <179639723863.189176.13371373187896915542.b4-reply@b4>
 To: sashiko-reviews@lists.linux.dev
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+Cc: bakshansky.lists@gmail.com, linux-hwmon@vger.kernel.org, 
+ linux@roeck-us.net, sashiko-bot@kernel.org
+In-Reply-To: <sashiko-outbox-250056@kernel.org>
+References: <20261205-coretemp-core-limit-v1-1-a7020e0e4208@gmail.com>
+ <sashiko-outbox-250056@kernel.org>
+X-Mailer: b4 0.16.0
 
+Hi Sashiko,
 
+On Fri, 04 Dec 2026 15:04:36 +0000 sashiko-bot@kernel.org wrote:
 
-> On Dec 4, 2026, at 21:28, sashiko-bot@kernel.org wrote:
->=20
-> Thank you for your contribution! Sashiko AI review found 5 potential
+> Can sizing pdata->core_data to num_possible_cpus() cause high-order
+> allocation failures and excessive per-zone memory use?
 
-That's really awkward.
+The order-4 allocation needs more than 4096 possible CPUs. With up to
+512, it's at most 4 KiB per die, no more than the fixed array before
+b89e1255c92b.
 
-> issues to consider:
-> - [High] mm/hugetlb: fs_reclaim deadlock on vmemmap_remap_rwsem via
->  shrinkers
-> - [High] mm/memory-failure: folio_clear_hugetlb_hwpoison() sleeps in
->  atomic context
-> - [High] mm/memory-failure: recursive vmemmap_remap_rwsem deadlock in
->  hwpoison path
+Guenter, I can switch to kvzalloc_objs() in v2 if you prefer.
 
-I'll fix those 3 high issues with following diff:
-
-diff --git a/mm/memory-failure.c b/mm/memory-failure.c
-index 32d13d216543..4f313881e65c 100644
---- a/mm/memory-failure.c
-+++ b/mm/memory-failure.c
-@@ -2023,8 +2023,6 @@ static unsigned long folio_free_raw_hwp(struct =
-folio *folio, bool move_flag)
-
- void folio_clear_hugetlb_hwpoison(struct folio *folio)
- {
--       guard(vmemmap_remap)();
--
-        if (folio_test_hugetlb_raw_hwp_unreliable(folio))
-                return;
-        if (folio_test_hugetlb_vmemmap_optimized(folio))
-@@ -2140,7 +2138,8 @@ static int try_memory_failure_hugetlb(unsigned =
-long pfn, int flags)
-        folio_lock(folio);
-
-        if (hwpoison_filter(p)) {
--               folio_clear_hugetlb_hwpoison(folio);
-+               scoped_guard(vmemmap_remap)
-+                       folio_clear_hugetlb_hwpoison(folio);
-                if (migratable_cleared)
-                        folio_set_hugetlb_migratable(folio);
-                folio_unlock(folio);
-
-> - [Medium] mm/hugetlb_vmemmap: vmemmap_remap_rwsem held across batched
->  GFP_KERNEL allocs
-> - [Medium] mm/hugetlb_vmemmap: unconditional vmemmap_remap_rwsem lock =
-on
->  empty restores
-> --
->=20
-> commit a61abe88805bf09f0b488bd7991e61609b7ee6c4
-> Author: Muchun Song <muchun.song@linux.dev>
->=20
-> mm/hugetlb_vmemmap: fix HWPoison race during vmemmap restore
->=20
-> This commit hoists the vmemmap_remap_rwsem read lock out of
-> vmemmap_restore_folio() into hugetlb_vmemmap_restore_folio() and
-> hugetlb_vmemmap_restore_folios() so it stays held through the final =
-TLB
-> flush, and takes the write side in folio_clear_hugetlb_hwpoison().
->=20
->> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
->> index 336b1405cd6a3..66bfd46de2891 100644
->> --- a/mm/hugetlb_vmemmap.c
->> +++ b/mm/hugetlb_vmemmap.c
->=20
-> [ ... ]
->=20
->> @@ -391,13 +394,14 @@ static int vmemmap_restore_folio(const struct =
-folio *folio, unsigned long flags)
->> int ret, nid =3D folio_nid(folio);
->> LIST_HEAD(vmemmap_pages);
->>=20
->> +	rwsem_assert_held(&vmemmap_remap_rwsem);
->> +
->> 	start +=3D VMEMMAP_OPTIMIZATION_SIZE;
->> 	ret =3D alloc_vmemmap_page_list(&vmemmap_pages, (end - start) / =
-PAGE_SIZE,
->>     					 nid, GFP_KERNEL);
->> 	if (ret)
->> 		return ret;
->>=20
->> - 	guard(rwsem_read)(&vmemmap_remap_rwsem);
->> 	return vmemmap_restore_range(start, end, &vmemmap_pages, flags);
->> }
->=20
-> [Severity: High]
-> Can holding vmemmap_remap_rwsem across alloc_vmemmap_page_list() =
-deadlock in
-> direct reclaim?
->=20
-> Moving the lock above alloc_vmemmap_page_list(..., GFP_KERNEL) =
-establishes a
-> vmemmap_remap_rwsem -> fs_reclaim dependency, while
-> folio_clear_hugetlb_hwpoison() now takes vmemmap_remap_rwsem for =
-write.
-> Under direct reclaim, a shrinker that unpins user-pinned hugetlb =
-folios can
-> drop the final reference to a poisoned non-HVO folio and synchronously =
-take
-> the write lock:
->=20
-> hugetlb_vmemmap_restore_folio()
->  down_read(&vmemmap_remap_rwsem)
->  vmemmap_restore_folio()
->    alloc_vmemmap_page_list(..., GFP_KERNEL)
->      <direct reclaim>
->        i915_gem_shrinker_scan()
->          ...
->            unpin_user_pages()
->              folio_put()
->                free_huge_folio()
->                  __update_and_free_hugetlb_folio()
->                    folio_clear_hugetlb_hwpoison()
->                      down_write(&vmemmap_remap_rwsem)  <-- deadlock
->=20
-> This hangs the reclaiming task on vmemmap_remap_rwsem and triggers a =
-lockdep
-> fs_reclaim circular dependency splat even across separate tasks.
->=20
->> @@ -435,6 +439,7 @@ static int __hugetlb_vmemmap_restore_folio(struct =
-folio *folio, unsigned long fl
->>  */
->> int hugetlb_vmemmap_restore_folio(struct folio *folio)
->> {
->> + 	guard(rwsem_read)(&vmemmap_remap_rwsem);
->> 	return __hugetlb_vmemmap_restore_folio(folio, 0);
->> }
->>=20
->> @@ -458,6 +463,7 @@ long hugetlb_vmemmap_restore_folios(struct =
-list_head *folio_list,
->> 	long ret =3D 0;
->> 	unsigned long flags =3D VMEMMAP_DEFER_TLB_FLUSH;
->>=20
->> + 	guard(rwsem_read)(&vmemmap_remap_rwsem);
->> 	list_for_each_entry_safe(folio, t_folio, folio_list, lru) {
->> 		if (folio_test_hugetlb_vmemmap_optimized(folio)) {
->> 			ret =3D __hugetlb_vmemmap_restore_folio(folio, =
-flags);
->=20
-> [Severity: Medium]
-> Will holding vmemmap_remap_rwsem across the entire batch loop stall =
-writers
-> and cause a reader convoy under memory pressure?
->=20
-> alloc_vmemmap_page_list() allocates up to 4,095 pages per 1GB folio =
-with
-> GFP_KERNEL | __GFP_RETRY_MAYFAIL, so bulk callers such as
-> set_max_huge_pages() can hold the global rwsem across prolonged =
-reclaim and
-> writeback stalls.  While held, any queued writer such as =
-memory_failure() ->
-> try_memory_failure_hugetlb() -> get_huge_page_for_hwpoison() blocks =
-and, due
-> to rwsem fairness, stalls all subsequent readers system-wide.
-
-memory failure path is not latency-critical and rare. So I don't think =
-this
-needs to be addressed.
-
->=20
-> Since vmemmap_restore_folio() skips the head page where
-> HPG_vmemmap_optimized lives, deferring
-> folio_clear_hugetlb_vmemmap_optimized() until after flush_tlb_all() =
-with
-> appropriate memory ordering would close the race without holding
-> vmemmap_remap_rwsem across allocations or locking
-> folio_clear_hugetlb_hwpoison().
-
-It is not an elegant approach, because it requires traversing the list =
-again.
-
->=20
-> [Severity: Medium]
-> Does this acquire the global vmemmap_remap_rwsem on empty or non-HVO
-> restores?
-
-Will fix it.
-
->=20
-> Hot paths like hugetlb_vm_op_close() and hugetlb_unreserve_pages() =
-reach
-> hugetlb_vmemmap_restore_folios() via return_unused_surplus_pages() ->
-> update_and_free_pages_bulk() without checking list_empty().  In =
-persistent
-> pool setups with no surplus pages, every hugetlb unmap or unreserve =
-now
-> bounces the global vmemmap_remap_rwsem cacheline and sleeps behind any
-> queued writer.
->=20
->> diff --git a/mm/memory-failure.c b/mm/memory-failure.c
->> index 227148d116dd9..32d13d216543c 100644
->> --- a/mm/memory-failure.c
->> +++ b/mm/memory-failure.c
->> @@ -2023,6 +2023,8 @@ static unsigned long folio_free_raw_hwp(struct =
-folio *folio, bool move_flag)
->>=20
->> void folio_clear_hugetlb_hwpoison(struct folio *folio)
->> {
->> + 	guard(vmemmap_remap)();
->> +
->> 	if (folio_test_hugetlb_raw_hwp_unreliable(folio))
->> 		return;
->> 	if (folio_test_hugetlb_vmemmap_optimized(folio))
->=20
-> [Severity: High]
-> Can folio_clear_hugetlb_hwpoison() now sleep in atomic context?
->=20
-> guard(vmemmap_remap)() calls down_write(&vmemmap_remap_rwsem), but
-> folio_clear_hugetlb_hwpoison() is called from free_huge_folio() via
-> update_and_free_hugetlb_folio(h, free_folio, true) ->
-> __update_and_free_hugetlb_folio().  When a poisoned folio is not
-> vmemmap-optimized, update_and_free_hugetlb_folio() bypasses =
-free_hpage_work
-> and runs inline even from atomic callers such as hugetlb_fault() under
-> vmf.ptl or bio completion in blkdev_bio_end_io_async() ->
-> bio_release_pages() -> folio_put().
->=20
-> This triggers a sleep-in-atomic bug, or a hard lockup if the =
-interrupted CPU
-> already holds vmemmap_remap_rwsem.  At =
-__update_and_free_hugetlb_folio(),
-> the folio is already removed from the pool and restored, so the lock =
-is only
-> needed for the try_memory_failure_hugetlb() caller.
->=20
-> [Severity: High]
-> Is there a recursive write-lock deadlock on vmemmap_remap_rwsem when
-> get_huge_page_for_hwpoison() drops the last reference to a folio?
->=20
-> get_huge_page_for_hwpoison() holds guard(vmemmap_remap)() across its
-> out_unlock path, where it calls folio_put(folio) when count_increased =
-is
-> true (for example, on concurrent madvise(MADV_HWPOISON) calls against =
-an
-> already-poisoned non-HVO surplus folio):
->=20
-> get_huge_page_for_hwpoison()
->  guard(vmemmap_remap)()                  /* down_write */
->  hugetlb_update_hwpoison()               /* PRE_POISONED -> out_unlock =
-*/
->  folio_put(folio)
->    free_huge_folio()
->      __update_and_free_hugetlb_folio()
->        folio_clear_hugetlb_hwpoison()
->          guard(vmemmap_remap)()          <-- self-deadlock
->=20
-> This permanently deadlocks the task while holding mf_mutex, stalling =
-all
-> subsequent memory-failure handling and hugetlb vmemmap operations.
->=20
-> --=20
-> Sashiko AI review =C2=B7 =
-https://sashiko.dev/#/patchset/20261204122056.85384-1-songmuchun@bytedance=
-.com?part=3D1
-
+Thanks,
+Aveline Noir
