@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379393;
-	b=XFD0c5vJK+zxt4GVv+ZPNjyCcHMANd432FQ+/g4UXFbwZjwvjM66C/AAlWdlc/fbWa/p
-	 o/cODcOf6o1PkRcRONiVBIQpCuIOiTPAtxxsLzvBxPSkOGuUiACsifh6Oa2Cbrey8VcJf
-	 cFzw6Zvq8w4ET7Bq1IYv2ltYtBzp5AZtwAvegoHSSPfetN+2QJt/P5l+pCpsyM+nE+crY
-	 uaBTSjaz0DCnEgY1fJmXmNYqAIvR1QRd0eLbTriO4q7sRH9OpkPs78247I1JsztDSpg0N
-	 EQRSEk7EDR9k/0WhhEbByqY2Sfj8k3ril/8xluIyW0DkD+kA/uj97HB+ZuU1mB+YSWA==
+	t=1796379666;
+	b=vn6E8+7WBY38fbAdvV/JnxhyzZf7/VzPaj6Ud7hJoWpduHJmsEh/UTQ+0Ub9ruVwaN1b
+	 21Gsit0JzjxRKSyK8rNTVfTGKo+WImwkIpsgqcA2Ku2TLVrcFPMI+PwHGLjb6Th1Ml8cV
+	 v7rWsytlmn3EgfopAsnol/Qup+VTCQprxHfZhTnSOPljkEn01MDZeFRApcjRsp2bkHR81
+	 14Jc5J2JVqZ5wwUWyoGchasgSrmj9FsD4dHJbunKl6Y2HrFwauSDDRl3+n3eFTCW350Xp
+	 Rf/IoCyUKdBdNvciz6Ib97TCYYv9WwoxEkHpDSgS/oOCMc1iyDpmsi8B8FTTeZ30j6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379393;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fU0Z8jf4eZNOJyl2oSa5ubOPUmWJf+jfeWkqojeRgto=;
-	b=qAyelbxxdAIvDuGl1ZSlidh1p0ZYRXbjk/vaE7XOx0ErkW1FuQ2x2LpssQkjMvMHdy+2
-	 6IN9V8ddJSj0wcOi4SltNTVBXtep7NmQGuhxUtczc/hVFuYROsdLYf7qPSVC85kzdC4E/
-	 uboNhjSyJV8EYURgY9jRfAkOccvqrTPRAgQG9u+UlYNuqZDpdQDMU+QR69uH8UtlIe2FL
-	 YYJZdthlivw/AitQgwxh+rjCrB8d3XAOex0+mIMut51FFkA17ufqkOS8eZaeC6ulT1VEw
-	 qRFuEmCBTyp8GooRJ9ev7lOmDVck57AWHwk89vVMQQbfZW5pbbUd47Z17nmx9HEEVEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379666;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=CWzt2tGFtJoWs7yQokrPEzgq4OSWatTowrAUHdCJgNE=;
+	b=ttgkr7C2GhWe73m0Ff/PeFwEnfRdvgakbFsctKHNTKa+oWQmVmSAvgbjLi6cFnSyRsHs
+	 Ci80a4iATXOpkxUQyNior0NQzT6roFAMAX09FikYvmNUgIZFgW2zOCxnuRY5utOH+Oyg6
+	 VYykjwgr+itbyOghocBz38iqO8SDJx1elfypHvsWNXip6M/WlSyL99Nu6h3LVjtlZkRLN
+	 Pfu+eeKobveCczM1TTbYQEH1812DNf0rdjXMSLofIdaiy3UeCET3W/g+QAyeHnOyiEGdY
+	 +sOqr/7KLyyOTeH2gldM1T/3ZQs9Eyz9lGZ9JbW/8NE/W0n5BI8WNBFVl3vJBFBEgeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=etoNHD4P;
-	arc=none smtp.remote-ip=91.218.175.117
-Received: from mta0.migadu.com (out-117.mta0.migadu.com [91.218.175.117])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4C9E606A322
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 10:16:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4C9E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="ZVrg/Nnt";
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2082E606A332
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 10:21:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2082E606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=etoNHD4P
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=73LL5/KS/GU8SnzADJRkyvMRuDJgrZWJ4lsz2EBUVWY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796379390; v=1; x=1796984190;
- b=etoNHD4PIcuEKnla7Id9CFgKQOiIjBKjU6+XsUC6Qy3IpQMBhDB2cBdyobcvOOK2zWxk2Fw4
- V9RDAWpmgCm8O+uEZDwNUtO+agwtP1SUZWKrt7gJHxsRMoMnwlQ3xPJhUFUDD8c0XeD3BkUbzKQ
- ys8O5x9WQYTy8pHLAT++LYyA=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 8182b6a715d1fdb4;
-	Fri, 04 Dec 2026 10:16:30 +0000
-X-Mizu-Trace-ID: 8182b6a715d1fdb4
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f68eab5f-a8a7-4c2a-9b34-4b5649d66750@linux.dev>
-Date: Fri, 4 Dec 2026 18:15:58 +0800
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ZVrg/Nnt
+Received: from [192.168.1.70] (unknown [52.172.102.222])
+	by linux.microsoft.com (Postfix) with ESMTPSA id B8F8220B7175;
+	Fri,  4 Dec 2026 02:21:01 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com B8F8220B7175
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796379665;
+	bh=CWzt2tGFtJoWs7yQokrPEzgq4OSWatTowrAUHdCJgNE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ZVrg/NntbkSRfNypmo4JIIgwf9dWds8hkP+dZiuhGN5sIG8iCYP1TZtHnB5wi0hnR
+	 Og8zLFIk9C/STFq2qBnY0iTd0y5phzzP3mpdgP/JFBDBA1Lj+yg8EIRVVinV9gTHCi
+	 yHTndT8S1VIz6TnwBOCnjibG9DrgRHXQmLBwPHNo=
+Message-ID: <dcefde13-1df5-4bfa-a879-805716e41b33@linux.microsoft.com>
+Date: Fri, 4 Dec 2026 15:50:58 +0530
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,88 +54,86 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 05/19] mm/mglru: make generation page counters atomic
-To: Kairui Song <ryncsn@gmail.com>, sashiko-reviews@lists.linux.dev
-Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org,
- Andrew Morton <akpm@linux-foundation.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>,
- Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>,
- Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>,
- Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>,
- Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>,
- SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>,
- Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>,
- Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>,
- Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh
- <ehab.ababneh@intel.com>, Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>,
- Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>,
- Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>,
- Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>,
- Aveline Noir <jm5905938@gmail.com>, damon@lists.linux.dev, tj@kernel.org,
- mkoutny@suse.com
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-5-64f81c876c15@tencent.com>
- <sashiko-outbox-248471@kernel.org> <axJdeK035BMK2hE_@KASONG-MC4>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <axJdeK035BMK2hE_@KASONG-MC4>
+Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
+ extraction
+To: sashiko-reviews@lists.linux.dev, hch@lst.de, david@kernel.org,
+ axboe@kernel.dk, akpm@linux-foundation.org, viro@zeniv.linux.org.uk
+Cc: osalvador@suse.de, logang@deltatee.com, leon@kernel.org,
+ kbusch@kernel.org, ssengar@linux.microsoft.com, linux-mm@kvack.org,
+ linux-cxl@vger.kernel.org
+References: <20261203084315.3776182-1-namjain@linux.microsoft.com>
+ <sashiko-outbox-249422@kernel.org>
+Content-Language: en-US
+From: Naman Jain <namjain@linux.microsoft.com>
+In-Reply-To: <sashiko-outbox-249422@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 12/4/2026 3:49 PM, Kairui Song wrote:
-> On Thu, Dec 03, 2026 at 07:11:35PM +0800, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 1 potential
->> issue to consider:
->> - [Low] mm/mglru: commit message omits prep context and upcoming
->>    lockless caller
->> --
->>
->> commit a2034c75d6befdcd48b6458cbf4699dbb663c968
->> Author: Kairui Song <kasong@tencent.com>
->>
->>> mm/mglru: make generation page counters atomic
->>>
->>> No feature change, convert them to atomic so we can update them without
->>> holding the LRU lock. A temporary underflow is fine: readers clamp a
->>> negative value to zero, and the counters only need to be eventually
->>> consistent.
->>>
->>> Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
->>> Reviewed-by: Barry Song <baohua@kernel.org>
->>> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
->>> Tested-by: Andrew Morton <akpm@linux-foundation.org>
->>> Reviewed-by: Lian Wang <lianux.mm@gmail.com>
->>> Reviewed-by: SJ Park <sj@kernel.org>
->>> Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
->>> Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
->>> Tested-by: Tianyi Chen <hi@tychen.cc>
->>> Signed-off-by: Kairui Song <kasong@tencent.com>
->>
->> [Severity: Low]
->> As reported by Baoquan He on RFC [1], should this commit message state that
->> this is a preparation patch and name the upcoming lockless caller
->> (folio_inc_lru_refs())?
+On 12/4/2026 2:13 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] iov_iter: inaccurate Fixes trailer cites 38446014648c instead of
+>    12da89e8844a
+> --
 > 
-> OK, I can update the commit message by a bit.
+> commit 41e8c0f2dd22c3f923973ea161eb22f302ba5525
+> Author: Naman Jain <namjain@linux.microsoft.com>
 > 
-> And BTW isn't it a bit too noisy for sashiko to keep reporting on really
-> trivial issues like this?
+>> iov_iter: Allow DMA-compatible device pages in bvec extraction
+>>
+>> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+>> in a single bio") made bio_add_page() reject pages from different
+>> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
+>> with compatible DMA mapping requirements.
+>>
+>> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
+>> compatible zone device pages") allows these pages in separate bvecs.
+>> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
+>> prevents physically contiguous bvecs from different pgmaps from being
+>> merged into one segment.
+>>
+>> But iov_iter_extract_bvecs() still rejects pages from different pgmaps
+>> without checking their DMA compatibility. Direct I/O uses this helper,
+>> so a non-atomic request submitted as a single bio transfers only the
+>> data before the pgmap boundary and returns fewer bytes than requested.
+>>
+>> Fix this by moving zone_device_pages_compatible() from blk.h to
+>> memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
+>> zone_device_pages_dma_compatible() to make its purpose clear.
+>>
+>> Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+> 
+> [Severity: Low]
+> Should the Fixes tag cite 12da89e8844a ("block: open code bio_add_page
+> and fix handling of mismatching P2P ranges") instead?
+> 
+> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
+> in a single bio") only touched bio_add_page() and
+> bio_integrity_add_page(), which 41c665aae2b5 ("block: relax pgmap check
+> in bio_add_page for compatible zone device pages") already fixed.
+> 
+> The separate check in the page-extraction loop came from 12da89e8844a
+> ("block: open code bio_add_page and fix handling of mismatching P2P
+> ranges") and was moved to iov_iter_extract_bvecs() by 91b73c458182
+> ("iov_iter: extract a iov_iter_extract_bvecs helper from bio code").
+> 
+> With Cc: stable@vger.kernel.org, the current Fixes tag targets older
+> stable trees that do not have iov_iter_extract_bvecs() and already carry
+> the bio_add_page() fix.
+> 
 
-+1
+I think this is correct, we should use the Fix tag suggested here:
 
--- 
-Best regards
-Ridong
+Fixes: 12da89e8844a ("block: open code bio_add_page and fix handling of 
+mismatching P2P ranges")
+
+Please correct this if possible, while picking the patch, or let me know 
+if I should spin v3 for this change.
+
+Regards,
+Naman
 
