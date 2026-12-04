@@ -1,49 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379666;
-	b=vn6E8+7WBY38fbAdvV/JnxhyzZf7/VzPaj6Ud7hJoWpduHJmsEh/UTQ+0Ub9ruVwaN1b
-	 21Gsit0JzjxRKSyK8rNTVfTGKo+WImwkIpsgqcA2Ku2TLVrcFPMI+PwHGLjb6Th1Ml8cV
-	 v7rWsytlmn3EgfopAsnol/Qup+VTCQprxHfZhTnSOPljkEn01MDZeFRApcjRsp2bkHR81
-	 14Jc5J2JVqZ5wwUWyoGchasgSrmj9FsD4dHJbunKl6Y2HrFwauSDDRl3+n3eFTCW350Xp
-	 Rf/IoCyUKdBdNvciz6Ib97TCYYv9WwoxEkHpDSgS/oOCMc1iyDpmsi8B8FTTeZ30j6Q==
+	t=1796379867;
+	b=f5Ur570iNZtg/gSTsRcjGBw+34MDyU/JdDFVYgPn5+PYYjijzkacPp/3P/owas9hDjlN
+	 MUbPMyy/41aBloirpO40PMekhrFE+7J2IgcK6SxUs6LfFkkyv8cpWIQ3MAxv1G8rVsUY5
+	 jwQ1UTZaTFNd6sRabNH4fTB/MPSh8iDSmfhF/qKRQ7h3a3BCS7oiJNG7ayEwIwfUeoHuT
+	 tur8PdY2UBr5ALxJx77rWA0vCSQR+i+NfBTSRZzfoJPbVJPiLTJwnXdeaYyVt9OQ1iuJR
+	 HXp795hVQdFy/4Wf4jhXLswlgbFWAm+Meiz4oOVo/3jthqYxnhwWmlDQdjcusH0XcFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379666;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=CWzt2tGFtJoWs7yQokrPEzgq4OSWatTowrAUHdCJgNE=;
-	b=ttgkr7C2GhWe73m0Ff/PeFwEnfRdvgakbFsctKHNTKa+oWQmVmSAvgbjLi6cFnSyRsHs
-	 Ci80a4iATXOpkxUQyNior0NQzT6roFAMAX09FikYvmNUgIZFgW2zOCxnuRY5utOH+Oyg6
-	 VYykjwgr+itbyOghocBz38iqO8SDJx1elfypHvsWNXip6M/WlSyL99Nu6h3LVjtlZkRLN
-	 Pfu+eeKobveCczM1TTbYQEH1812DNf0rdjXMSLofIdaiy3UeCET3W/g+QAyeHnOyiEGdY
-	 +sOqr/7KLyyOTeH2gldM1T/3ZQs9Eyz9lGZ9JbW/8NE/W0n5BI8WNBFVl3vJBFBEgeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379867;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=Lr1oJzBq0FS82G2KMSQPMCj9Up4MbeXfdtKx3Y0O4XY=;
+	b=btvXEIFV+LmGIDPuYcF1LFWhNtC04h2z4afLybi91x2RlX3BVFLf0r3QMP1v8TMdDFmM
+	 4HOc9B//dSmBsxSLYcvShu5LnMuMyBqFxO7EzDdAU+CKHjPOEV+Ku5vaN2B6gFqyZgXzh
+	 L2rFzOJ4DGAw96Ja1wnWxnJg11xXOogY4MEhFm2IP60o41qVf8ySakrC/8sEqkJsIxMUj
+	 6G4ImsELJiXWMsBocAM97IArWpaehnTLHzZo32WO6oXI1FnJuwc5pNLpBZJ1NUHlUy9dl
+	 AZ3uz9HWvc+jDA5Bo+Ng4OSOHDfsFdYJj0AWW4sTu+lUMnn3RrSrFaOfzF2nQqmtsQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="ZVrg/Nnt";
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2082E606A332
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 10:21:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2082E606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n9fqYR//";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF34F606A32F;
+	Fri,  4 Dec 2026 10:24:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ZVrg/Nnt
-Received: from [192.168.1.70] (unknown [52.172.102.222])
-	by linux.microsoft.com (Postfix) with ESMTPSA id B8F8220B7175;
-	Fri,  4 Dec 2026 02:21:01 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com B8F8220B7175
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796379665;
-	bh=CWzt2tGFtJoWs7yQokrPEzgq4OSWatTowrAUHdCJgNE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ZVrg/NntbkSRfNypmo4JIIgwf9dWds8hkP+dZiuhGN5sIG8iCYP1TZtHnB5wi0hnR
-	 Og8zLFIk9C/STFq2qBnY0iTd0y5phzzP3mpdgP/JFBDBA1Lj+yg8EIRVVinV9gTHCi
-	 yHTndT8S1VIz6TnwBOCnjibG9DrgRHXQmLBwPHNo=
-Message-ID: <dcefde13-1df5-4bfa-a879-805716e41b33@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 15:50:58 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9fqYR//
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC32F1F000C2;
+	Fri,  4 Dec 2026 10:24:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796379866;
+	bh=Lr1oJzBq0FS82G2KMSQPMCj9Up4MbeXfdtKx3Y0O4XY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=n9fqYR//BZOeFrEuPPpraLBcSiUIyBdY/eTdqkN6tOS8rbHOQJ+0ugKetFnWd1SLB
+	 X8p9sS0Do7BTAi68awTaqpIUgcyeeP7+7nqr4p1PbmvcnkP3Aow4f3XXGiL6b/yHyY
+	 CYFfISA8FsQXdTEIK5zph0Vz1/H9dvxZuNWktn8ZIoZPJgFnD7BS9e3nB1L2gNirw2
+	 jKAKpJ9nE1Tx/Upn6nYVy2qd++8AkpAEEl/7EQuziqdWL3lL/kYd/M9oJ88SR/75TG
+	 qEcUwg0b4YoaT9yGHFjgGPDhgrPzqFzHUfhOsi8+RjztIpVguT9GLQ/d8nquk4yqn2
+	 nNnckArQIHuzQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xZQSm-000000072nb-3Q0V;
+	Fri, 04 Dec 2026 10:24:24 +0000
+Date: Fri, 04 Dec 2026 10:24:24 +0000
+Message-ID: <86zeulwdgn.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
+	"kvm@vger.kernel.org"
+	<kvm@vger.kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Subject: Re: [PATCH v4 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
+In-Reply-To: <AS2PR08MB97869313823395285097E872F74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261203105805.165749-1-justin.he@arm.com>
+	<20261203105805.165749-5-justin.he@arm.com>
+	<sashiko-outbox-247659@kernel.org>
+	<AS2PR08MB97869313823395285097E872F74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -52,88 +73,49 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] iov_iter: Allow DMA-compatible device pages in bvec
- extraction
-To: sashiko-reviews@lists.linux.dev, hch@lst.de, david@kernel.org,
- axboe@kernel.dk, akpm@linux-foundation.org, viro@zeniv.linux.org.uk
-Cc: osalvador@suse.de, logang@deltatee.com, leon@kernel.org,
- kbusch@kernel.org, ssengar@linux.microsoft.com, linux-mm@kvack.org,
- linux-cxl@vger.kernel.org
-References: <20261203084315.3776182-1-namjain@linux.microsoft.com>
- <sashiko-outbox-249422@kernel.org>
-Content-Language: en-US
-From: Naman Jain <namjain@linux.microsoft.com>
-In-Reply-To: <sashiko-outbox-249422@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: Justin.He@arm.com, sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev, kvm@vger.kernel.org, oupton@kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-
-
-On 12/4/2026 2:13 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] iov_iter: inaccurate Fixes trailer cites 38446014648c instead of
->    12da89e8844a
-> --
+On Fri, 04 Dec 2026 02:59:07 +0000,
+Justin He <Justin.He@arm.com> wrote:
 > 
-> commit 41e8c0f2dd22c3f923973ea161eb22f302ba5525
-> Author: Naman Jain <namjain@linux.microsoft.com>
 > 
->> iov_iter: Allow DMA-compatible device pages in bvec extraction
->>
->> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
->> in a single bio") made bio_add_page() reject pages from different
->> dev_pagemaps. This was needed for PCI P2PDMA, but also rejected pages
->> with compatible DMA mapping requirements.
->>
->> Commit 41c665aae2b5 ("block: relax pgmap check in bio_add_page for
->> compatible zone device pages") allows these pages in separate bvecs.
->> Commit 13920e4b7b784 ("block: add pgmap check to biovec_phys_mergeable")
->> prevents physically contiguous bvecs from different pgmaps from being
->> merged into one segment.
->>
->> But iov_iter_extract_bvecs() still rejects pages from different pgmaps
->> without checking their DMA compatibility. Direct I/O uses this helper,
->> so a non-atomic request submitted as a single bio transfers only the
->> data before the pgmap boundary and returns fewer bytes than requested.
->>
->> Fix this by moving zone_device_pages_compatible() from blk.h to
->> memremap.h and using it in iov_iter_extract_bvecs(). Rename the helper to
->> zone_device_pages_dma_compatible() to make its purpose clear.
->>
->> Fixes: 38446014648c ("block: don't merge different kinds of P2P transfers in a single bio")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
 > 
-> [Severity: Low]
-> Should the Fixes tag cite 12da89e8844a ("block: open code bio_add_page
-> and fix handling of mismatching P2P ranges") instead?
+> > -----Original Message-----
+> > From: sashiko-bot@kernel.org <sashiko-bot@kernel.org>
+> > Sent: Thursday, December 3, 2026 7:16 PM
+> > To: Justin He <Justin.He@arm.com>
+> > Cc: kvmarm@lists.linux.dev; kvm@vger.kernel.org; Oliver Upton
+> > <oupton@kernel.org>; Marc Zyngier <maz@kernel.org>
+> > Subject: Re: [PATCH v4 4/4] KVM: arm64: nv: Allow the L1 VNCR page in
+> > cacheable PFNMAP memory
+> >
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [High] KVM: arm64: vncr_pfn_is_cacheable() checks VMA prot instead of
+> >   PTE prot
+> > --
 > 
-> Commit 38446014648c ("block: don't merge different kinds of P2P transfers
-> in a single bio") only touched bio_add_page() and
-> bio_integrity_add_page(), which 41c665aae2b5 ("block: relax pgmap check
-> in bio_add_page for compatible zone device pages") already fixed.
+> Make sense to me. Inspecting vma->vm_page_prot can indeed misclassify a
+> VM_PFNMAP mapping whose per-PTE attributes were overridden with
+> vmf_insert_pfn_prot().
 > 
-> The separate check in the page-extraction loop came from 12da89e8844a
-> ("block: open code bio_add_page and fix handling of mismatching P2P
-> ranges") and was moved to iov_iter_extract_bvecs() by 91b73c458182
-> ("iov_iter: extract a iov_iter_extract_bvecs helper from bio code").
+> vncr_pfn_is_cacheable() will resolve the actual host PTE pgprot
+> via follow_pfnmap_start() and check it with kvm_pgprot_is_cacheable()
+> instead of relying on vma->vm_page_prot.
 > 
-> With Cc: stable@vger.kernel.org, the current Fixes tag targets older
-> stable trees that do not have iov_iter_extract_bvecs() and already carry
-> the bio_add_page() fix.
-> 
+> I'll give it another day for any further comments before sending v5.
 
-I think this is correct, we should use the Fix tag suggested here:
+Honestly, I'm starting to question whether this is worth the
+complexity. I can see the appeal for memory that lives outside of the
+kernel's view, but having to deal with devices on the VNCR path is
+absolutely deadly.
 
-Fixes: 12da89e8844a ("block: open code bio_add_page and fix handling of 
-mismatching P2P ranges")
+	M.
 
-Please correct this if possible, while picking the patch, or let me know 
-if I should spin v3 for this change.
-
-Regards,
-Naman
-
+-- 
+Without deviation from the norm, progress is not possible.
