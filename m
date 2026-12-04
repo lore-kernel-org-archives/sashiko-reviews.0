@@ -1,112 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796405828;
-	b=ZP57QpE3zc940zNqRmKVRwfC1Dg7w33aHfYh9XCxftNH615HPBXACyoCOiycMkTgnUfc
-	 teJjptBFRukEgvG2EuJtUsJ0riFm0MUB+wMX+i+XQS2Yc3ZmFSTBLU8nD5/TYQtkS9IIO
-	 dCOFqjyYk10VHG88oyRdhM7sfbE/UaGpTBYz0TT9V1Jsx+T6nFfm8vz5F/hQfncLoYADG
-	 y6nq7LDvPT3/yjdOgbND5wLCAGSRn+VG4394jW2qsVorXXMcFq/BGngkjX1wb2S/wJo6p
-	 yfTQi3EQj/k+EghpJJ2kIIAOqvQvgwYbKLaBpo7OTePgUZsXu0BDu2+I4HoyDPBVtYA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796405828;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP;
-	bh=9Y6UC75FK1/Co7PCTyuDHMa6epa4dWZWycYlZvyCqaM=;
-	b=RtdIIJralxDQtOWbPnNWhSd1BIkT+2QcNin5OngYcNFmmyXjMmdldy3uCfKHAYtmGX2K
-	 5jSc+wkQKA6IfabVQ9Fxmy1fOP35OGhRSrzjJJxqKw1HVZMJ2x2HoZlTGaNheGV9EaQZW
-	 WJvXQ5KZVoozbLu97URdzYjSuiL2ujAfXUBX/ZNzpS6oiBQ55TbILSkQu6cdbgppdEvOp
-	 gC9yLdcFLbGwVyTZWnmraT/GzKp9Ar7iPqhqaPK7bYVxVbQ01YgDHlBHVo2h3dDjX84xG
-	 t56GBaCBKhCJJA4109Pzr96Wudq6ekQpjtBRNOZNh9/0dT3Y1roPDZsYA4rJGoN3KOg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=CB60JmOT;
-	arc=none smtp.remote-ip=185.67.36.65
-Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796405895;
+	b=LjJzQBIxKDI3NtjNQTcD8UWLeBFeAfYThHy7Z4FC2EgQu20Ohd8PF2kFsXAhOL6rqf8Y
+	 VV1EeprdFhd81LAhHTRgIAEkydTPKPv0/MIGZ08YsXkAjGaJIjJUHL4iwWvcTW/p/+iDv
+	 begrQaDPcYv/3vdFHZc+0K7mgcuTA6iHCrI3y8BaDku1BeDycEXkuUrCNnBLwt84rkexd
+	 jHlwq6SSA7UUU2egrVkx5rbuGPLs3gpPIvbNSVQy5KtDLSl7u70MnxFnkSrgVqLKhXrPN
+	 iDspa1Eu6wX28pSaQejHrhwW+kXb63zAgV6KFDDeh/+NQRYMjCaA6/11Xpt5PHCxedw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796405895;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ysgiDwrJmc78ehqWeWZg6HKTfpeBkGSMkOhd/niRv9Y=;
+	b=VbBEqUwwbQsHOVc+Au7NPxjNnH9vHVR3HMylYL8wCkVC9HKPdDh6S3rErOmHMh0S6BtM
+	 VsRRkU3w43npgZpdnwrTDtFy6js1S5vF0fi5BqyCqJORgtkzopHLDYz2X5qs/v979mQIG
+	 pInxPx9ZWSVs0i7wlaQXklFV8/s+/ea7YHgfkPXtzv0X02RBbh2CGHxvGVa1rwBhCt6Qw
+	 hHfP5t+tKcrhJQLIzHfNJy3tifLb3xy1No2Pb5FCttIX4PpEDrHlZQyamzdNtPcpBIPdo
+	 9BW7bHXVpLvkt7K6q7OeJ77dLfGeTrKPB1G1TfJF+P4yi2JxF/PIA5PLeBu7JpLCeUg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n02kIhqK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78795606A32D
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 17:37:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78795606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A4A606A334
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 17:38:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9A4A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=CB60JmOT
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout01.posteo.de (Postfix) with ESMTPS id 29B30240029
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 18:37:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796405824;
-	bh=9Y6UC75FK1/Co7PCTyuDHMa6epa4dWZWycYlZvyCqaM=;
-	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP:From;
-	b=CB60JmOTP5Awr7OKzOP4hrnS5rxfow/xSw3Xu92TYNjJU6rYc/LRAbcUoA7qPT/1u
-	 XPw9VTULGKjsuos6KXmMm6h6FQfzMt5HyvytNG4ugrRteuN7mdA7x1yCIZlegzyOui
-	 EyPOCJ5utPMshVXFTc7t8KdTll7ZSywNg/p6AIORrTsKlotkzphZj3c5sJ5hYiiWKb
-	 vFP3giAYWWzAdsZYIDMeIrXFeH3HxWI93ZuAYsppw8hndJnWa4wDmyFxrg36UcABGI
-	 SCxwv6vtm7HBPzGdepX8cel45IsS5OxUz16f1stmI5tXVWcSrmuaGHVgW8daodfcnc
-	 FCjs0rpGAP5Ag==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgzFp0CKDz6v2j;
-	Fri,  4 Dec 2026 18:37:01 +0100 (CET)
-Message-ID: <b0685fb828a3a6f1649645304469e5125d3625a8.camel@posteo.de>
-Subject: Re: [PATCH RESEND v6 4/4] rust: serdev: Simplify callbacks
-From: Markus Probst <markus.probst@posteo.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-serial@vger.kernel.org, ojeda@kernel.org, gary@garyguo.net
-Date: Fri, 04 Dec 2026 17:37:02 +0000
-In-Reply-To: <sashiko-outbox-250283@kernel.org>
-References: 
-	<20261204-rust_serdev_probe_refactor-v6-0-0e12b6e6853b@posteo.de>
-	 <20261204-rust_serdev_probe_refactor-v6-4-0e12b6e6853b@posteo.de>
-	 <sashiko-outbox-250283@kernel.org>
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
- keydata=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
- jfGillcaQOqFZ3WwVqyzG1BUfTow==
-Content-Type: multipart/signed; micalg="pgp-sha256";
-	protocol="application/pgp-signature"; boundary="=-oOC22xLxjX2BGpaUnA6J"
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n02kIhqK
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55c7445cf85so312391cf.1
+        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 09:38:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796405894; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dUfpp+gVSHptW+EnOZcF+SKkE7sIxX0c5w4avfDwPKYhZborUBUq/1umMA1uNjy8OT
+         i3XGW6QLAPChIRIHal1Ciiz97oUMPjyU6e5shIY1oXIbjHc2Z6XLVjncn/Xc5iqqgizj
+         Ckst/LCqaGjSzaD8ANsGod9QccJUq2DMfoz4WkQ/QL0KUXb0RRNrSRpBG0f48Vex2Vmo
+         xSC9bVfQ+7BjS5bsMpJlY9FLdGVedby+xvAKGm2691BG1t1sMXRXun7ChXTH98N3WrsI
+         vncULfyxICoRogSo/RBIfYmK91pHCWR2h05TcM8gO+QxDC2ZxC8dqa7A+KKptCVMULvy
+         h3Hw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ysgiDwrJmc78ehqWeWZg6HKTfpeBkGSMkOhd/niRv9Y=;
+        fh=A+ihVufBwRPYE+vTKgbAZOdgKZVz2niaxun60PctiOY=;
+        b=dijWnHl32AR+zvcg9LZcQub0cKBafx2mzCaeW49woeb2T29PCpva8wq6PsGpsgT/Cb
+         Jlc/t/A8JHVI+GKWEZbw9SK1xBOWE8AJeFuLKDI+3Kv/4CcUvqAGy/69Rttb1uljZhLV
+         0HUL9wGKY7011VzpzPoj2DksC3VkNdk73JtRSqjYQeqD+BkOJ7OeYfcHlyOQESQ5520l
+         zsCn5ThGcsfSaWi9uStichCH8XrNtNNV/HHLCvY2/Akq93UDuXBwGWNp7fIWEBr39asy
+         +lfg5LMzKBcNHgb64IgpqdBaDmsg0um7CrETppcDLsy6PiemAc1hL765UQuUGmgtH4fe
+         zrVg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796405894; x=1797010694; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ysgiDwrJmc78ehqWeWZg6HKTfpeBkGSMkOhd/niRv9Y=;
+        b=n02kIhqKTSdyHC8Cek5+MRfNgwdDAA7+lbQs/HJBg7R8FyZT7cuGVT7pfKXOVN3SFf
+         oMaUg5TdmSATSa5oTKtxx3SkUaYt3VEnW/z2JVNquHoTcmSouD/6cB9qHFCgA2GtcWUh
+         Mkq5XLtk4gO4oAc8gpfBIT4ucmQSzL85GxgVAeFDGJY7cOsAaV36X0wQB7b6g34CbQ1C
+         5n5GQOPggRMlv6IDkzTJLjllG0M5Te5+79TrqL0MsTIWEVJbG1SDtvnlxxiqb3J+gzfO
+         Kd0XO3Na5yRPtiXdYGPpv/4s0nS8n6fRKHlCMbVo+SLpowyQa0IJuVaVbB2xA+9/rla4
+         /SBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796405894; x=1797010694;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ysgiDwrJmc78ehqWeWZg6HKTfpeBkGSMkOhd/niRv9Y=;
+        b=vRNGnkd67tClft6pKkSnEW2nxswibIjsiedJJKIHFoFH6eBfMJtEEJjhU27aPnO/ed
+         RZ78iQJlSKHqiiZa9pfVbxRxJxAUUaZKkEDChMHjflm/70oU9AOv2B5DopqZq6r38ASe
+         Ym/3q21L4dVRE+vCT4q2r2ja860jnK397DcX1w7tKH1bWArvyOLozLnshX65IEdjxxS1
+         lZrgY1ffa8/44XJUmzLuQqTz2nkT+lqDY7r6PaY03Zt2w7Sm4ggmFJhBsm/kyRHZn9uw
+         GPDy7ERYKDw5s4ZKR1CIukmlywdGE0ZVCTXHNq9yZlJrinoqXLr1Zt58H8Qf8qEZrb8w
+         73lQ==
+X-Gm-Message-State: APuU4Z81dkjE0OHrwhC8Vzfh2rWSYcLGyAxZ2995/82CcT0alBlptCnv
+	BnQCkLyM7+TlQxWjAn9+iXSjKUzFsiAi3shGudlJZWjp0JFAkkhqzUXbTgpKHOHKr/uvcbWf3yr
+	pjrwwZoBWHsxg5HsCl7ogtqkuC4CQHJT8I8LkvLIZ
+X-Gm-Gg: AZFdTZeJAFito5plNeyXq+YLuexfLe3OBxwuelJHcDxgL1KeNyEue10//+AOwNsRsWX
+	klOTwPfBn8vCMtGl4DqMgQm7gDdNjdjeb03kYIlQV4UhImsLoXW8544G3zrs9o7LY2VBZPa9C7o
+	/u1TlttaPrrzRr02MSfEWvUuuHr7tYxnBiIiY3l0tbnuHBZhOLNYR9fwblK7MwaqTl5oCl7EAHk
+	e+BfuyXArHZlaqZluEameYeZSEN7f7TT1NQ3+GdhOFpLE1/Ftex6IyxcjE7fd4WT0PPjHzyd5qX
+	YA+aK2l7ORVeou+AEw8eKe0V1bUNHaM2OZ6RPyM5Bi9ZdxYwKUgTKUtwlbm102aVisBt2MnRD3U
+	b0j86BK7mfQj+WZQpheLKlGcENARV1CLcV6e8djQ/qwU6l0Cihz1bPlyVs//eLAS1KIU=
+X-Received: by 2002:a05:622a:1b0e:b0:55e:36e0:29e3 with SMTP id
+ d75a77b69052e-55e471dbd3dmr337001cf.20.1796405893194; Fri, 04 Dec 2026
+ 09:38:13 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -116,141 +103,127 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
-
-
---=-oOC22xLxjX2BGpaUnA6J
+References: <ed76be2c2d97d398770d742df8028634925da3e4.1796365469.git.irogers@google.com>
+ <sashiko-outbox-249279@kernel.org> <CAP-5=fWpeLP4Cm3NKi_NKjhvE+6bmhd2XChTd=cj_6iud+n9fw@mail.gmail.com>
+ <CAP-5=fWU=Mhm6ntqGCW=qKa0N2gCpv4Qa1qmY94EvmSguFDJ_A@mail.gmail.com> <20261204171435.GX2668804@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261204171435.GX2668804@noisy.programming.kicks-ass.net>
+From: Ian Rogers <irogers@google.com>
+Date: Fri, 4 Dec 2026 09:38:02 -0800
+X-Gm-Features: Aa3M54qfl3g_UALU8qCyNNP0-9e2Am1WEkSXT4QucRiECrBKLXwQHKMUqNzXSYM
+Message-ID: <CAP-5=fXakvF7=m9pm7RoA5TCzNfKg=CRNtjDVRZThQYpegehoA@mail.gmail.com>
+Subject: Re: [PATCH v6 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix filtered
+ event enabled time
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: sashiko-reviews@lists.linux.dev, linux-perf-users@vger.kernel.org, 
+	bpf@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, 2026-12-04 at 17:13 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] rust: serdev: missing safety comments on PrivateData drop order
->   and OpenGuard
-> - [Low] rust: serdev: unnecessary unsafe blocks in
->   PrivateData::driver_data()
-> --
->=20
-> commit 291367d86a907a67ebd9525dcf9dbb55c3c6c67c
-> Author: Markus Probst <markus.probst@posteo.de>
->=20
-> rust: serdev: Simplify callbacks
->=20
-> This commit initializes the driver's private data directly on PrivateData
-> via pin-init and introduces OpenGuard to close the serdev device on drop.
->=20
-> > diff --git a/rust/kernel/serdev.rs b/rust/kernel/serdev.rs
-> > index 559d142ce5573..3f9165e167764 100644
-> > --- a/rust/kernel/serdev.rs
-> > +++ b/rust/kernel/serdev.rs
->=20
-> [ ... ]
->=20
-> > @@ -92,24 +88,36 @@ unsafe fn unregister(sdrv: &Opaque<Self::DriverType=
->) {
-> >      }
-> >  }
-> > =20
-> > +struct OpenGuard<'bound> {
-> > +    sdev: &'bound Device<device::Bound>,
-> > +}
-> > +
-> > +impl Drop for OpenGuard<'_> {
-> > +    fn drop(&mut self) {
-> > +        // SAFETY:
-> > +        // - `self.sdev.as_raw()` is guaranteed to be a pointer to a v=
-alid
-> > +        //   `struct serdev_device`.
-> > +        // - The existence of self proves that the device is open.
-> > +        unsafe { bindings::serdev_device_close(self.sdev.as_raw()) };
-> > +    }
-> > +}
-> > +
-> >  #[doc(hidden)]
-> > -#[pin_data(PinnedDrop)]
-> > +#[pin_data]
-> >  pub struct PrivateData<'bound, T: Driver> {
-> > -    sdev: &'bound Device<device::Bound>,
-> >      #[pin]
-> > -    driver: UnsafeCell<MaybeUninit<T::Data<'bound>>>,
-> > -    open: UnsafeCell<bool>,
-> > +    driver: T::Data<'bound>,
-> > +    open: OpenGuard<'bound>,
-> >  }
->=20
-> [Severity: Low]
-> Should PrivateData document that driver must be declared before open for
-> drop-order safety?
->=20
-> Adapter::probe_callback() initializes open before driver in try_pin_init!=
-(),
-> the reverse of PrivateData's field order.  Reordering the fields to match
-> would close the device before T::Data drops, causing a NULL pointer
-> dereference of serport->tty if T::Data's Drop calls Device<Bound> methods=
-.
->=20
-> Also, OpenGuard::drop() relies on the device being open whenever an OpenG=
-uard
-> exists, so OpenGuard could use an # Invariants doc section and a matching
-> INVARIANT comment where it is constructed in probe_callback().
->=20
-> > =20
-> > -#[pinned_drop]
-> > -impl<T: Driver> PinnedDrop for PrivateData<'_, T> {
-> > -    fn drop(self: Pin<&mut Self>) {
-> > -        // SAFETY: We have exclusive access to `self.open`.
-> > -        if unsafe { *self.open.get() } {
-> > -            // SAFETY: `self.sdev.as_raw()` is guaranteed to be a poin=
-ter to a valid
-> > -            // `struct serdev_device`.
-> > -            unsafe { bindings::serdev_device_close(self.sdev.as_raw())=
- };
-> > -        }
-> > +impl<'bound, T: Driver> PrivateData<'bound, T> {
-> > +    #[inline]
-> > +    fn driver_data(self: Pin<&Self>) -> Pin<&T::Data<'bound>> {
-> > +        // SAFETY: We treat the result as pinned.
-> > +        let inner =3D unsafe { Pin::into_inner_unchecked(self) };
-> > +
-> > +        // SAFETY: `self.driver` is pinned.
-> > +        unsafe { Pin::new_unchecked(&inner.driver) }
-> >      }
-> >  }
-True positive.
+On Fri, Dec 4, 2026 at 9:14=E2=80=AFAM Peter Zijlstra <peterz@infradead.org=
+> wrote:
+>
+> On Fri, Dec 04, 2026 at 08:39:14AM -0800, Ian Rogers wrote:
+> > On Fri, Dec 4, 2026 at 8:38=E2=80=AFAM Ian Rogers <irogers@google.com> =
+wrote:
+> > >
+> > > On Thu, Dec 3, 2026 at 11:00=E2=80=AFPM <sashiko-bot@kernel.org> wrot=
+e:
+> > > >
+> > > > Thank you for your contribution! Sashiko AI review found 2 potentia=
+l
+> > > > issues to consider:
+> > > > - [Medium] perf/core: O(N) INACTIVE scan per tick in
+> > > >   perf_adjust_freq_unthr_context()
+> > > > - [Medium] perf/core: O(N*S) sched mutations and double userpage up=
+dates
+> > > >   on rotation
+> > > > --
+> > > >
+> > > > commit 7f7c05c1a50554767d36de028fe90262549caf18
+> > > > Author: Ian Rogers <irogers@google.com>
+> > > >
+> > > > perf/core: Add PERF_EVENT_STATE_ON to fix filtered event enabled ti=
+me
+> > > >
+> > > > This commit introduces PERF_EVENT_STATE_ON for enabled events that =
+are
+> > > > filtered out during sched_in and reserves PERF_EVENT_STATE_INACTIVE=
+ for
+> > > > flexible groups that cannot be scheduled due to counter or exclusiv=
+ity
+> > > > constraints, linking them onto epc->flexible_active after the activ=
+e groups.
+> > > >
+> > > > > diff --git a/kernel/events/core.c b/kernel/events/core.c
+> > > > > index 614f9f0e65005..fc312d3e309fd 100644
+> > > > > --- a/kernel/events/core.c
+> > > > > +++ b/kernel/events/core.c
+> > > >
+> > > > [ ... ]
+> > > >
+> > > > > @@ -2505,16 +2509,23 @@ event_sched_out(struct perf_event *event,=
+ struct perf_event_context *ctx)
+> > > > >
+> > > > >       perf_event_set_state(event, state);
+> > > > >
+> > > > > -     if (!is_software_event(event))
+> > > > > -             cpc->active_oncpu--;
+> > > > > -     if (is_event_in_freq_mode(event)) {
+> > > > > -             ctx->nr_freq--;
+> > > > > -             epc->nr_freq--;
+> > > > > -     }
+> > > > > -     if (event->attr.exclusive || !cpc->active_oncpu)
+> > > > > -             cpc->exclusive =3D 0;
+> > > > > +     if (active) {
+> > > > > +             if (!is_software_event(event))
+> > > > > +                     cpc->active_oncpu--;
+> > > > > +             if (is_event_in_freq_mode(event)) {
+> > > > > +                     ctx->nr_freq--;
+> > > > > +                     epc->nr_freq--;
+> > > > > +             }
+> > > > > +             if (event->attr.exclusive || !cpc->active_oncpu)
+> > > > > +                     cpc->exclusive =3D 0;
+> > > > >
+> > > > > -     perf_pmu_enable(event->pmu);
+> > > > > +             perf_pmu_enable(event->pmu);
+> > > > > +     } else if (refcount_read(&event->mmap_count)) {
+> > > > > +             /*
+> > > > > +              * active events get this through ->del().
+> > > > > +              */
+> > > > > +             perf_event_update_userpage(event);
+> > > > > +     }
+> > > > >  }
+> > > >
+> > > > [Severity: Medium]
+> > > > Does transitioning every inactive flexible group and its siblings t=
+hrough
+> > > > event_sched_out() and group_set_inactive() regress multiplexing rot=
+ation
+> > > > latency and double userpage updates?
+> > > >
+> > > > In perf_rotate_context() (every 4ms in hardirq context), __pmu_ctx_=
+sched_out()
+> > > > now walks all groups on flexible_active, including unscheduled inac=
+tive groups
+> > > > and all enabled siblings, moving them to PERF_EVENT_STATE_ON and up=
+dating
+> > > > mmapped userpages here.
+> > > >
+> > > > __pmu_ctx_sched_in() -> merge_sched_in() then calls group_set_inact=
+ive() on
+> > > > those same unscheduled groups and siblings, mutating them back to
+> > > > PERF_EVENT_STATE_INACTIVE and updating mmapped userpages a second t=
+ime under
+> > > > ctx->lock with IRQs and the PMU disabled, even though neither the C=
+PU, task,
+> > > > cgroup, nor EVENT_TIME changed between the two calls.
+> >
+> > +Peter Zijlstra
+>
+> Just ignore the thing if its wrong?
 
->=20
-> [Severity: Low]
-> Can driver_data() avoid both unsafe blocks by using pin-init's generated
-> with_project_ref() projection?
->=20
-> Because PrivateData is #[pin_data] with #[pin] on driver,
-> self.with_project_ref(|this| this.driver) projects Pin<&Self> to
-> Pin<&T::Data<'bound>> safely without Pin::into_inner_unchecked() or
-> Pin::new_unchecked().
+:-) I know a number of us have gotten into the habit of not reviewing
+code when Sashiko has feedback on it.
 
-True positive.
-
---=-oOC22xLxjX2BGpaUnA6J
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsS+j0bFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPSvowP/0zlYjpC5HqOqQB2dTuE
-Ly0f3tVMYIDZUOh+LhUdl4Eic0Lp++zKu+ibQUN59umUIsJOx0Gdl0/koQ2BglVw
-5RWtlGr8wugT/nuRbNM93/+TzzHcSeixhy8Wfx7b1ZICs/zgfrFOF4mwAjaBoR6+
-0zY8LnrFmzO6iV/6u/yqhVoVmGiMvtGdpJPd/ycHDGnZRkGnbA8T/m5fbkPjRxnB
-fqeV5BmKqUZD7Et3/Ax4vq3THkRA1Bf72PWxR58tCJkZHd8hTaLVrWV1Ep18vto+
-fDvPJCp22hF9fV2J8+BoDhxD3QruuzvdNofiIJulIOU3IFARdO7qA65ZIvobFxE/
-/LaF0v4ivMsjhnJkyYs1Pj9Euj3vxuNE6HABqpusQz8wCDUpY6Zj7MKh44STGLHc
-4L9fN2JlJux3O+vpeMsZJCGrbF+m8bGSAcsw7diZLWgvn5TFdMjgorDig22XmUxv
-pxI30MkOERDAj6Pa1t8evGwmBwgpKJ4RIhj4Veu7incGROgcaSfDxSeVqNZHyg/Y
-sd+4Zlpyahw6/ubNB4mB2w6m7wxbGLpLGF6Ug+50xEqec8DqfJoluR2IiKOTE7DI
-iYqpsAKy/Ef2ZGVJds02wZhLFzFdpuEfj47cM3VvFSznZ29WUPwqyetNHEPF+2zL
-fBazZZsFxBaOrV6luISYp0Le
-=ZkSx
------END PGP SIGNATURE-----
-
---=-oOC22xLxjX2BGpaUnA6J--
+Thanks,
+Ian
