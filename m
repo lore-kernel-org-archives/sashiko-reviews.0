@@ -1,83 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413846;
-	b=jKyzAnE36AE+malJQuFsPNwDkqEoZlQESfeY1PLvRDtr84kvnK8Ow2K1L9N070JlUff1
-	 SYZYrPAVvNRlFKo5JYjclJYF4ilwQxLjeIBsOL95tq8yDlXlG+8ojLSE6qAhCS8S8nMvM
-	 NIA4h55rBs1UJMOKxeUMOas3gICdydabvGp9HAqLc+Gm/xlLgvHrZuiYuFGeyzRlEMJ52
-	 eD4ejcspb0GdXerpWFP/Uc9gRGP+ZFOe6RPnp7NXC8v8dps1W49j6FOa4FiugW16TkhMi
-	 1T7PkdtJ+kUK2w3fXBcrvimNU91E6JX8rkBFniL9/TLlnLYsqV5j0jN6f3rg/tlln6w==
+	t=1796414380;
+	b=z7MWvZRmq6E7s4PzWzMJXZXx2H4Hzvt014oYSbriupjqGIjHdjoFMCl9cM6TnIc2MgyI
+	 qPMrgIMj31ojWLDcidtS7lXVb9qLi6U19CmWiD0+ak7g/8P+tfyrBtRd38cNF9CGwGA66
+	 a2FGtVAa8FYen5jZoAgGnqnwHBboOc3+t+Z9Xcx9LfQNvljhDl8CYyAJZXQKB4K8XtmpD
+	 H6vkfZ7r6qOza5DBwpEs+fuT3dWuOEgM0HL6WwkEfrLBuSLABwSqme1i89RhTtGNzPj7K
+	 cPLmAWzRZzVpO6Sw1n7+odWcds0Duoymsi98rgCahxvCVKFy1GZXsp/64K2718h8WCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413846;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9scSNeFbYC6Yfnm2Bo2p1yQvLwrTgklHMx9RnMqNBuk=;
-	b=zObMdDVJVIdkSSnJ219NsBE7zhxaIO3cr7xzRD5V0XpMm0ZltA7q6rY+9VttCb5YzOqa
-	 s8WUJUdu+nJBf3iGnB4u9+O6zhN+NhOuhiKnty6HVUA9563iO2+cO1QFqv0MEEVeX3pUm
-	 tAAz/e2W9vLTxQZXlSMgVWb8n48GtNiFjws7I+1qSECsqemBYJimjm5dXFEck6aO65SfK
-	 Tc/sTUBvfYeu6t/vXMjY+wqmC0G+7fdhhw+nnMefcygDxV0isHsGlXEczlVppMaW+qGyA
-	 JIeXp43UKZwd6jlqYV768PDs8odb3XIRDQccaoOEWzLwx6hF8QcE3HA2+lHttKzZr9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414380;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=wUErhQhGGOzvcHQEcQBhVdIDjMTqzx5yZs3ypc8b7no=;
+	b=fpeaUgvkUw7rDTaivp52u5vIcSOyLuhewWNurWkrxpCnB1469V77n7X5LHA7vhVA3iAK
+	 lotF1N0ZZRjFitUzSpGtj//JAzkfz6vZtkOmqWmAdNqtAFBNKY747EKRBMyOkNHdjBwEn
+	 PsA/qpp5vQTsSZ/fHAPOUQaR2O17M2XG16mhvGrGtkiuyv6+2qb7zGV3w9GM0LK5GMjwf
+	 8vraLSjUaiPbwF3P8jjGnSZssYHt8FHu3A1cZumr0A1lIpKycoqheafzmzRNZH7hYnrys
+	 BqfmWcukPbvbac0bw8EHLOqd1UB4419thqtOnlwA2LJL8l/aGY/WuLhi1jPSrt0mJdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=NLXqrSLy;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=k5nhrPKv;
-	arc=none smtp.remote-ip=125.209.209.46
-Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aOJAiqrO;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9104606A32C
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 19:50:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9104606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D691D606A684
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 19:59:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D691D606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=NLXqrSLy;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=k5nhrPKv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796413838;
-	bh=7ovsWC6y3xaxGQQ58KTDWCxE3Vz8oKdepUVbOv8bvE0=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=NLXqrSLyP7xJ1EkI38z0ufj/f5Fo28z2jSacCYxgmyxd9MHgZhCfr0OYzY0pfFaVZ
-	 UEuhu4bUfWyRXfbiD7XIozOGQ5B3qMyUShENWzF1GXsBqhiqcUy1XUeUZG23ADjqS9
-	 YQeLyX/g+CXHd/vBusL1geKUv7Tipr4+ELYiAh4d0qIzFlqnEkrIJxycnXZ52I1P/D
-	 xuh0pKNpWbOEGFW9E3DTHeYGgBWwMGZ3lyYXqMnp0ODKvg7ql3+RkRK1lnrygw7/cT
-	 cdLdMCOitsAdiTcbpLUkFs6EiX1S931M3GJNOTT2x0VSyK0bgCEXBsZa/V+HM9NgVv
-	 NGTdYf7f7Qu/Q==
-Received: from kr1-hmac-real-2 ([10.174.201.129])
-  by cvsmtppost102.wmail.worksmobile.com with ESMTP id hjPd9TDwQ0eM+dsSNhNtrw
-  for <sashiko-reviews@lists.linux.dev>;
-  Fri, 04 Dec 2026 19:50:38 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796413838; bh=7ovsWC6y3xaxGQQ58KTDWCxE3Vz8oKdepUVbOv8bvE0=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=k5nhrPKvsyI0KKCYkTbEzGDZxLtWUjdjIXUR7SGN2l5xRoq8IAtllyClZWyF8bcCr
-	 IqiNr5DZTV4vb/pQ1/3frrByVJKHmjQPypMEQ821xNAogbGaY2GEEErH6fVQu4SijI
-	 ljAEYtx3YYrFYQkWzbEDTMHVFpqSNoeoVvMfoY5tpnfF47WCErtmMwcZio0mghQIQy
-	 qGpv1xOyDPJgo9QK+IANQeOOb68t7xzE+0pMCLIrYt22fLqujC9lXcMskJzqynZ2rK
-	 FIB+Ox0n4flHHu7ivYov63LHDRr51dmTihxbHOtqvQfM7/vm0SITpK10LccCPi3BdB
-	 1q2NRE8lLpwAw==
-X-Session-ID: Wdon+94yS1KXvWAwknI3Jw
-X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: VZY/KqMlFqJZ+HmXKqtw+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id Wdon+94yS1KXvWAwknI3Jw
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Fri, 04 Dec 2026 19:50:37 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Paul Moore <paul@paul-moore.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
-	sashiko-reviews@lists.linux.dev,
-	selinux@vger.kernel.org
-Subject: [PATCH v4] selinux: validate primary symbol count when loading policy
-Date: Sat,  5 Dec 2026 04:50:37 +0900
-Message-ID: <179641334208.1696188.13639506462697032325@skku.edu>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aOJAiqrO
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f04f61282dso8696185ad.1
+        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 11:59:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796414379; x=1797019179; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wUErhQhGGOzvcHQEcQBhVdIDjMTqzx5yZs3ypc8b7no=;
+        b=aOJAiqrOmJpCnFgBfogbyvE5DnPtRfOJqmf5Hqq7/2FlBr7HOy6QJPu1YNqaJvMKqf
+         iNxXJE7IV7R5k0OCg/NJ40nmsNBUmNMewPH5enttNgG13FsGSwK7Mhiqa7kKHeVbmTR8
+         92DG7BAFhupOZGo6+5vV2JQh6YbwiaCHZ6EXE3GbvlBhht3JnzbFBFThVVHS16OtgrxU
+         rz2nwBVfl72gyzFRXGKNpxJcaf2U4msdY89B+/6xC6QUUd4rWKIwiJiyhSGglapWNG0F
+         Xr4o+Si8ed6zLOOaceZ12Wlr8fRdkjvD/so4Q1V6jSB8IQi/6Hv7UArtRBhJl1HDTlAu
+         cjtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796414379; x=1797019179;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wUErhQhGGOzvcHQEcQBhVdIDjMTqzx5yZs3ypc8b7no=;
+        b=x1y3C0i7RxWfg6X2IB0ZIYgZ5/iAPl13Y0INAv1gEgtlIxnk8vP81Mwef2HwUSb+BK
+         I3My7RjefNr8dXARAb7EbSk5kSXWwXNzcShcU77cf25FMSeiNVhMsaGJzWSqlJeKDmNt
+         s+DP8t7b4+h5rUb3ZKURSggf91kAqCuESaEN2aL7RXQTQJPIczF1OQNRsVZBsrLNufvx
+         KOeAUnVxOTVlfaIhdNu+fkVBGKYep5grrgBZ7WdIuZ2zc11tlKdb6TsVuQNTRiehexO0
+         YWmrfRY1DDSGCD+g0Ggi+Go4mIAX8f6oxCsGCTSPXh2QotyPUlOhuGpgPqG/Blwfb6FU
+         JLGQ==
+X-Gm-Message-State: AB4q+uEuAUCLJ1p5WZq4k/B7vsH7bpjo0ME/79MdP+LO1P+ED6rlzjFM
+	ed9kAfW/mGRvjKVV+1oAqxUFCyCe6qdeDsptTPl1kJLTjlGtmhgueu7692anQ425mMM=
+X-Gm-Gg: AZFdTZe/wF3RY7SbULbNOgSO9DGMfe/HB2gqjOJjUQegMvrMOpAB3o4A+PlTN754CwZ
+	oexNwj5w3JOFmQMTgExagXtPSKdUUZxmZ8ZsJVlMGVe6sGxXdRToGD+PcEW+8LDwZTdU/iMiWK+
+	ee4dxi+PuOjZETIbHWuLb01XyA/agKfZnPdxGHZw7YG9t8qdyO6+vYyxVHBBePC7zVnNZY3NgGR
+	t7+asTzl1lBUjnlHk259E6Fa3tGzmUnxpZjyst/3CoRWaCE4lhVSfdOqLYSiIfx2x16ufbFeahy
+	0ZGR/cRfgPoNWaWNnwWCCRcCVcu/cgZdcOWlKsGST23eppaiSS161PNhSTy7Dij8qNQ80cLXTcC
+	PBJLoTaeic4pEurf10QXpnfGjhk6Ps0dFQDyw3ASMtOH1JIdWpJQq/BuUoQ8cx1K5BVvKX78f89
+	1tdY2qN1jJvrQK+XGDNWukCGLPoIikiXzKn6bA25BcfQ5RpWOhj0cmv7+CYtmJuTXA2ObLdmvUA
+	Ln1qYx2CaUUNYIC2gqJsor4KGsN+YeJQmueoP0m/nI1ceUvAEFPIUMbfe7BJXWbRYxvriy2EGma
+	PCwSMhOJLp/buEi0n2I2ItIRYzKHqhHOTejXt+tVhHE8tWrqgLklbP8pIfGx/zb8+SLPxQ==
+X-Received: by 2002:a17:903:37cf:b0:2ed:c9bf:9570 with SMTP id d9443c01a7336-2f1ba174bf7mr29494915ad.26.1796414379058;
+        Fri, 04 Dec 2026 11:59:39 -0800 (PST)
+Received: from KASONG-MC4 ([101.32.222.185])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b793f035sm18033425ad.45.2026.12.04.11.59.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 11:59:38 -0800 (PST)
+Date: Sat, 5 Dec 2026 03:59:25 +0800
+From: Kairui Song <ryncsn@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
+	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
+	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
+	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
+	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
+	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
+	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
+	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
+	damon@lists.linux.dev, Ridong Chen <ridong.chen@linux.dev>, tj@kernel.org, 
+	mkoutny@suse.com
+Subject: Re: [PATCH v8 16/19] mm/huge_memory: mark folio as accessed more
+ accurately on split
+Message-ID: <axL57yltmLTcHPY0@KASONG-MC4>
+References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-16-64f81c876c15@tencent.com>
+ <sashiko-outbox-248708@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -87,198 +119,118 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-248708@kernel.org>
 
-policydb_read() trusts each symbol table's primary count independently
-of its serialized entries. A malformed policy can therefore request
-oversized policy index arrays and trigger allocator warnings.
+On Thu, Dec 03, 2026 at 09:41:30PM +0800, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] mm: __split_huge_pmd_locked() re-enables IRQs under
+>   flush_dcache_mmap_lock()
+> - [Medium] mm/huge_memory: calling folio_mark_accessed_vma() on non-LRU
+>   DAX folios
+> --
+> 
+> commit 10c876791c125736457511bf876f07949b94e3a5
+> Author: Kairui Song <kasong@tencent.com>
+> 
+> mm/huge_memory: mark folio as accessed more accurately on split
+> 
+> This commit replaces folio_set_referenced() with
+> folio_mark_accessed_vma() when splitting young file-backed huge PUD and
+> PMD mappings in __split_huge_pud_locked() and __split_huge_pmd_locked().
+> 
+> > diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> > index 415df65c14bdc..e9f9b924e08b1 100644
+> > --- a/mm/huge_memory.c
+> > +++ b/mm/huge_memory.c
+> > @@ -3112,8 +3112,8 @@ static void __split_huge_pud_locked(struct vm_area_struct *vma, pud_t *pud,
+> >  
+> >  	if (!folio_test_dirty(folio) && pud_dirty(old_pud))
+> >  		folio_mark_dirty(folio);
+> > -	if (!folio_test_referenced(folio) && pud_young(old_pud))
+> > -		folio_set_referenced(folio);
+> > +	if (pud_young(old_pud))
+> > +		folio_mark_accessed_vma(folio, vma);
+> >  	folio_remove_rmap_pud(folio, page, vma);
+> >  	add_mm_counter(vma->vm_mm, mm_counter_file(folio),
+> >  		-HPAGE_PUD_NR);
+> 
+> [Severity: Medium]
+> Should __split_huge_pud_locked() call folio_mark_accessed_vma() on
+> non-LRU ZONE_DEVICE DAX folios?  __split_huge_pud_locked() only reaches
+> this path when vma_is_dax(vma) is true, and __split_huge_pmd_locked()
+> below also reaches it for dev_dax and fsdax PMD folios.
+> 
+> Because DAX folios are never on the LRU or in cpu_fbatches.lru_add,
+> PG_lru and PG_active stay clear.  Under classic LRU, repeated young
+> splits (such as madvise(MADV_DONTNEED) on a sub-PUD range followed by
+> re-faulting) alternate between setting PG_referenced and activating.
+> 
+> On every second split, folio_mark_accessed() calls
+> __lru_cache_activate_folio(), which takes local_lock(&cpu_fbatches.lock)
+> under ptl to scan cpu_fbatches.lru_add, clears PG_referenced again, and
+> calls workingset_activation().
+> 
+> When mem_cgroup_disabled() is true, workingset_activation() adds
+> HPAGE_PUD_NR (or HPAGE_PMD_NR) to pgdat->__lruvec.nonresident_age,
+> skewing refault-distance calculations for real page-cache and swap
+> folios.  Skipping it for ZONE_DEVICE folios would avoid this.
 
-Bound each count by the remaining policy size where the format guarantees
-at least a u32 of serialized data for every primary value. Exempt the type
-table before POLICYDB_VERSION_AVTAB because type attributes contribute to
-nprim but only version 20 and later serialize a type-attribute bitmap for
-every value. Exempt the role table at every version because role attributes
-contribute to nprim but are never serialized in kernel policies.
+This is a pre-existing problem too, zap pmd will call the same
+thing. The consequence is again, barely observable performance
+change, we should fix it seperately.
 
-Since class values are represented by u16, also reject a class primary
-count above U16_MAX before it reaches the later GFP_ATOMIC class-array
-allocation.
+> > @@ -3235,8 +3235,8 @@ static void __split_huge_pmd_locked(struct vm_area_struct *vma, pmd_t *pmd,
+> >  			folio = page_folio(page);
+> >  			if (!folio_test_dirty(folio) && pmd_dirty(old_pmd))
+> >  				folio_mark_dirty(folio);
+> > -			if (!folio_test_referenced(folio) && pmd_young(old_pmd))
+> > -				folio_set_referenced(folio);
+> > +			if (pmd_young(old_pmd))
+> > +				folio_mark_accessed_vma(folio, vma);
+> >  			folio_remove_rmap_pmd(folio, page, vma);
+> >  			add_mm_counter(mm, mm_counter_file(folio), -HPAGE_PMD_NR);
+> >  			folio_put(folio);
+> 
+> [Severity: Medium]
+> Can folio_mark_accessed_vma() re-enable local IRQs while
+> flush_dcache_mmap_lock() holds mapping->i_pages.xa_lock?
+> 
+> On 32-bit ARM with CONFIG_ARM_LPAE and CONFIG_TRANSPARENT_HUGEPAGE,
+> flush_dcache_mmap_lock() is xa_lock_irq(&mapping->i_pages).  When
+> munmap() splits a file-backed THP VMA at a non-PMD-aligned address,
+> __split_vma() calls vma_prepare() and then vma_adjust_trans_huge().
+> 
+> On !CONFIG_SMP with classic LRU, if the folio is already PG_referenced,
+> inactive, and on the LRU, folio_mark_accessed() calls UP
+> folio_activate(), which unconditionally re-enables IRQs:
+> 
+> __split_vma()
+>   vma_prepare()
+>     xa_lock_irq(&mapping->i_pages)
+>   vma_adjust_trans_huge()
+>     ...
+>       __split_huge_pmd_locked()
+>         folio_mark_accessed_vma()
 
-The input-size bound can still permit large arrays when the policy contains
-padding. Allocate all policy index arrays with kvzalloc and __GFP_NOWARN,
-allowing an unreasonable request to fail quietly without requiring
-physically contiguous memory.
+OK... this just indicates another pre-existing problem IIUC:
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-Changes in v4:
-- Keep the type-table gate at POLICYDB_VERSION_AVTAB per Stephen
-  Smalley's correction:
-  https://lore.kernel.org/all/CAEjxPJ7m4bFz3rFzixntHU2ZXMLApU3rYrUbPebFu9jQc5sR7w@mail.gmail.com/
-- Exclude role counts from the size bound after Stephen pointed out a
-  valid small v35 policy with two concrete roles and 1024 role attributes.
-- Cap the primary class count at U16_MAX. This addresses the Sashiko AI
-  review Stephen pointed to:
-  https://lore.kernel.org/all/sashiko-outbox-249131@kernel.org/
+__split_vma() / commit_merge() / vma_shrink()
+  vma_prepare()
+    flush_dcache_mmap_lock() -> xa_lock_irq(&mapping->i_pages)
+  vma_adjust_trans_huge()
+    split_huge_leaf()
+      __split_huge_pmd()
+        mmu_notifier_invalidate_range_start()
+          might_sleep()                        /* sleep in atomic */
+        pmd_lock()                             /* vs ptl -> i_pages */
+        __split_huge_pmd_locked()
+          folio_mark_dirty()
+            __folio_mark_dirty()
+              xa_lock_irqsave(&mapping->i_pages) /* self-deadlock */
 
-v3: https://lore.kernel.org/all/179633283854.20472.2166041983398323812@skku.edu/
-v2: https://lore.kernel.org/all/179632334562.3849443.7476539692307740906@skku.edu/
-v1: https://lore.kernel.org/all/179621430413.2669974.16944159499886043558@skku.edu/
-
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
-
-The patch was tested in KVM with valid v15, v23, and v35 policies, the
-v35 role-attribute case, malformed type-count policies, and an oversized
-class-count policy.
-
-A reproducer is available on request.
-
- security/selinux/ss/conditional.c | 16 ++++++-----
- security/selinux/ss/policydb.c    | 45 ++++++++++++++++++++++---------
- 2 files changed, 42 insertions(+), 19 deletions(-)
-
-diff --git a/security/selinux/ss/conditional.c b/security/selinux/ss/conditional.c
-index 2956dd7edea7..23928eb63120 100644
---- a/security/selinux/ss/conditional.c
-+++ b/security/selinux/ss/conditional.c
-@@ -158,16 +158,17 @@ static void cond_list_destroy(struct policydb *p)
- 
- void cond_policydb_destroy(struct policydb *p)
- {
--	kfree(p->bool_val_to_struct);
-+	kvfree(p->bool_val_to_struct);
- 	avtab_destroy(&p->te_cond_avtab);
- 	cond_list_destroy(p);
- }
- 
- int cond_init_bool_indexes(struct policydb *p)
- {
--	kfree(p->bool_val_to_struct);
--	p->bool_val_to_struct = kzalloc_objs(*p->bool_val_to_struct,
--					     p->p_bools.nprim);
-+	kvfree(p->bool_val_to_struct);
-+	p->bool_val_to_struct = kvzalloc_objs(*p->bool_val_to_struct,
-+					      p->p_bools.nprim,
-+					      GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->bool_val_to_struct)
- 		return -ENOMEM;
- 
-@@ -722,15 +723,16 @@ static int duplicate_policydb_bools(struct policydb *newdb,
- 	struct cond_bool_datum **cond_bool_array;
- 	int rc;
- 
--	cond_bool_array = kzalloc_objs(*orig->bool_val_to_struct,
--				       orig->p_bools.nprim);
-+	cond_bool_array = kvzalloc_objs(*orig->bool_val_to_struct,
-+					orig->p_bools.nprim,
-+					GFP_KERNEL | __GFP_NOWARN);
- 	if (!cond_bool_array)
- 		return -ENOMEM;
- 
- 	rc = hashtab_duplicate(&newdb->p_bools.table, &orig->p_bools.table,
- 			       cond_bools_copy, cond_bools_destroy, NULL);
- 	if (rc) {
--		kfree(cond_bool_array);
-+		kvfree(cond_bool_array);
- 		return -ENOMEM;
- 	}
- 
-diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
-index fe0c0792583f..ecbd85e58521 100644
---- a/security/selinux/ss/policydb.c
-+++ b/security/selinux/ss/policydb.c
-@@ -837,23 +837,27 @@ static int policydb_index(struct policydb *p)
- 
- 	symtab_hash_eval(p->symtab);
- 
--	p->class_val_to_struct = kzalloc_objs(*p->class_val_to_struct,
--					      p->p_classes.nprim);
-+	p->class_val_to_struct = kvzalloc_objs(*p->class_val_to_struct,
-+					       p->p_classes.nprim,
-+					       GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->class_val_to_struct)
- 		return -ENOMEM;
- 
--	p->role_val_to_struct = kzalloc_objs(*p->role_val_to_struct,
--					     p->p_roles.nprim);
-+	p->role_val_to_struct = kvzalloc_objs(*p->role_val_to_struct,
-+					      p->p_roles.nprim,
-+					      GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->role_val_to_struct)
- 		return -ENOMEM;
- 
--	p->user_val_to_struct = kzalloc_objs(*p->user_val_to_struct,
--					     p->p_users.nprim);
-+	p->user_val_to_struct = kvzalloc_objs(*p->user_val_to_struct,
-+					      p->p_users.nprim,
-+					      GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->user_val_to_struct)
- 		return -ENOMEM;
- 
- 	p->type_val_to_struct = kvzalloc_objs(*p->type_val_to_struct,
--					      p->p_types.nprim);
-+					      p->p_types.nprim,
-+					      GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->type_val_to_struct)
- 		return -ENOMEM;
- 
-@@ -863,7 +867,8 @@ static int policydb_index(struct policydb *p)
- 
- 	for (i = 0; i < SYM_NUM; i++) {
- 		p->sym_val_to_name[i] = kvcalloc(p->symtab[i].nprim,
--						 sizeof(char *), GFP_KERNEL);
-+						 sizeof(char *),
-+						 GFP_KERNEL | __GFP_NOWARN);
- 		if (!p->sym_val_to_name[i])
- 			return -ENOMEM;
- 
-@@ -944,9 +949,9 @@ void policydb_destroy(struct policydb *p)
- 	for (i = 0; i < SYM_NUM; i++)
- 		kvfree(p->sym_val_to_name[i]);
- 
--	kfree(p->class_val_to_struct);
--	kfree(p->role_val_to_struct);
--	kfree(p->user_val_to_struct);
-+	kvfree(p->class_val_to_struct);
-+	kvfree(p->role_val_to_struct);
-+	kvfree(p->user_val_to_struct);
- 	kvfree(p->type_val_to_struct);
- 
- 	avtab_destroy(&p->te_avtab);
-@@ -3015,6 +3020,21 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
- 			goto bad;
- 		nprim = le32_to_cpu(buf[0]);
- 		nel = le32_to_cpu(buf[1]);
-+		if (i == SYM_CLASSES && nprim > U16_MAX) {
-+			pr_err("SELinux:  class table has an invalid primary symbol count %u\n",
-+			       nprim);
-+			goto bad;
-+		}
-+		if (i != SYM_ROLES &&
-+		    (i != SYM_TYPES ||
-+		     p->policyvers >= POLICYDB_VERSION_AVTAB)) {
-+			rc = size_check(sizeof(u32), nprim, fp);
-+			if (rc) {
-+				pr_err("SELinux:  symbol table %u has an invalid primary symbol count %u\n",
-+				       i, nprim);
-+				goto bad;
-+			}
-+		}
- 
- 		/* every read_f() implementation reads at least 128 bytes
- 		 * for any valid entry
-@@ -3184,7 +3204,8 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
- 
- 	rc = -ENOMEM;
- 	p->type_attr_map_array = kvzalloc_objs(*p->type_attr_map_array,
--					       p->p_types.nprim);
-+					       p->p_types.nprim,
-+					       GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->type_attr_map_array)
- 		goto bad;
- 
--- 
-2.43.0
-
+Here is already broken. While calling folio_mark_access is quite common
+under PTL, we are actually not doing wrong thing here. We need to fix that
+bug instead.
