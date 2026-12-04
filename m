@@ -1,110 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.74
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796406308;
-	b=fQm1LzdwE4hUpzUCDLfIUf3QxkDWlNfBGHMJfOYq/otAkaKUNpjtGpk3eNMmgEhV3Zmv
-	 3Sy6HCzX7qhCZ5z/Gt71nycXO1zAHvkaaHVzn407/6RxS3SsL/DP2rfAl+Rjv8WqfWN0I
-	 yiljpKm53H9PM/QbxaHAqDRW+PbTRi3nNxH5zEcF/erC+57Utcdc/CgN9PAKVtUygD+Fo
-	 GVU+UKdUZ7UaY1qJYgmZOadFGtJxUQtIOGYfmbyKxjmpZ64goiW11CY5qL3JDAuaRwCgI
-	 IkuM52MSAcLnChGtOPZ/DnpmeAkEONNa5wuDfauN+0femddMO7UE7D0E3rgme94AtPA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796406308;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=iG+6ByW/bSKaVmUrz56FaEGMCgQQPdVZfbEkel/c4Tw=;
-	b=UK5xCx0/msYRBijbDZ66rHiN8VIgTkoSBIKpWOEylkZAz2FbacUCTr+H++xdNi4o/5sP
-	 AtEcW52X3duaXyXn8xtJ3jXiaqt6giNgZKGsd0VQDWfJSRwTKvdX4rgnube6VHcO8xu99
-	 aOD2imJOPjCafDiQURvqPDnkmziaRd6rWOt4rGR1g45/HDwTtQrqBGQ5NaIlDZ1pnMYid
-	 2AuiHsaU1RCs2+STI5Cp719eWFzv1U+SxbsP6iQLqp4yicGUsbiHs4Zjk+LMuNplOkCP5
-	 CW7zQ1pkIsdNkCugZwrkoH/Zm7l1M5pE08J6z2lrz4aazPTfJbIr3tFMsL7UMF0y1Zg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cs.columbia.edu;
-	spf=pass smtp.mailfrom=columbia.edu;
-	dkim=pass header.d=columbia.edu header.i=@columbia.edu header.a=rsa-sha256 header.s=pps01 header.b=PErpIxbI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.135.74
-Received: from mx0a-00364e01.pphosted.com (mx0a-00364e01.pphosted.com [148.163.135.74])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796406360;
+	b=Uj3ahp7cjQXVW4CpuBGW6+mDtz1uc146Znwtd1BklH2VUyDw567GC2XlOmWYj1FQHgbm
+	 p1BDabhPwjrbGEWDnU405rDq0IqUEJqnRAID46ANVEIAh6I0BTrO3hcZGm/xcpFEbJDT/
+	 BMM+grY+v8uB2MD4oubH1qBwcLVml5zx5pRav8goS7HOYEU8/T94Retpk1vaqnAvE9dTh
+	 JI1uHXYKjl336f3PnvO2GJBAyttx7vYSBh8tCP6lmvQtj+YCh9FD6OmnILX+r3Ze7OALS
+	 rWIDlIMM/4pjf3t7egJHI/DSvlxOoC/yuVp+GP79jhI3jDHl0cx1xTLagM4cWB13TRA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406360;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP;
+	bh=3OpMKpPl24k+WGYfZKjS5r0TVddNvTFlYgCYfVTmeAE=;
+	b=LEQ2Z5W0E4ZozVPH8slB5VuJ4y8N0Jg+HZsDxaRVRqAAd1B8/eZpq5cBwK/apuPqQkdF
+	 qfSjlRHCGOhEg3GdIHVcqd0OmzB6JnfaUV/daQkQHe7wArJ9Y0JsfvIWRMhZC6N/DOhaS
+	 gUor5My7I00/Ia89dKICS/fLvOVm1cA424AeVachd0IRrVRT6Se50r1G8QQmUwqENS8/s
+	 roO/PDWE7VpskZuGBAd76onZLpx2t5QH+GcrEIqWYQ52e1CrL8MG+Q7MS0f66EksXM5Q7
+	 nBDR4Se9ZLlKmUH/AAdPsTokj3NxhZ8U/koDdPPW+dIDs2NoBOUMhdzSa9CbcqVl0Qw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=K2kHSuUx;
+	arc=none smtp.remote-ip=185.67.36.65
+Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8767F606A32D
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 17:45:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8767F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.columbia.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=columbia.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A4AC606A322
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 17:45:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A4AC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=columbia.edu header.i=@columbia.edu header.a=rsa-sha256 header.s=pps01 header.b=PErpIxbI
-Received: from pps.filterd (m0499199.ppops.net [127.0.0.1])
-	by mx0a-00364e01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4HgB5N1574243
-	for <sashiko-reviews@lists.linux.dev>; Fri, 4 Dec 2026 12:45:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=columbia.edu; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pps01; bh=iG+6
-	ByW/bSKaVmUrz56FaEGMCgQQPdVZfbEkel/c4Tw=; b=PErpIxbIad7TTQmYLoAS
-	dua/lxUvY1SR5MPRRg/svvdEYLmv8YOHged4KRTujtpR5GR0Rq9gwbvGRe5XuCRH
-	LQxLJhRks44WYXetcebeKAkoSn/XkeqITQRfsCqd8iSuf6N+i6Ih9aSbp4wgTYG9
-	WbKX5VWSWA4JG60tGAe1p16GM/mpjm/dzfQLTxdQr8AWc85AGyP1aT9TaweGz7we
-	uHVjADMPC7oDXVfaBh68YeE+UHiwGnX2QBqBe1ZZlnH/brvI7A6odggRF4U6RP40
-	Q4lHNW/1p6oY8cwA5k+6mDyEPdW/jPlzgc2WFkvWbBtWFJuiHG9P694Bqb71KMKz
-	ng==
-Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
-	by mx0a-00364e01.pphosted.com (PPS) with ESMTPS id 4jbq9940ur-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 12:45:00 -0500 (EST)
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b155f4eb8eso14089847b3.1
-        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 09:45:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796406300; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VfmVRMCLkQMVKkeYiwa3MJp12kpUd3sPtm9aIxueVaA+m+6KpZJZuEMSLcF/LYMHVB
-         +rDkAN6vWkKDXgRiWMxCUg9Xmu+1EPQDzq1UebyYGcuPBNos28vIUU8WHtPMOFNrYI5i
-         KtKjipaHNCNndGzlprmZnO0aQR6hokxIHBu05EK+zQ0wWLiEYiw/1J+AQOKW5khBON0y
-         2E+6R9WE6kHLH6R0+xNhLkASCa9d7DzFC2g7l3DbXIk3VwrJDscvb93K55vdK39kubCS
-         yEosd4Emql4OzwTqJD3P/DPF76jPBHFtuCGTvzJxUqRKwWqWdqzQ8Timvr4rtgrrkpn9
-         Kpaw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version;
-        bh=iG+6ByW/bSKaVmUrz56FaEGMCgQQPdVZfbEkel/c4Tw=;
-        fh=HhTV4G5+xnJ3thQDc6cpcOYMN3AitX7qB0zPfKB89LY=;
-        b=LMh8GzAa57aSid66UsuRyVTbRawX4UPkTRk/8jV2kzJMxJHtM558HiwhNqJ6C0HYXu
-         cKNDTWJPQEYMcr6a0eKfs0FG/lOHyIzTWia3HSVwRA93KqCGXfRYl0GBqE2kwrLecQji
-         U+yG94WnDtDoN82cZ9SNXzpQ6KCFv+rvSlbgKluoZLrmtcvZ3p+k5Ar0G96JaBQTQLvn
-         CGQ43zIZxaN3Q06W+tpYT7PUni6aGZfvGSW7FlnrDT/mHvj1uU4Ai5Q2G5/idx7eMf37
-         MgjOT8WnGVyFd66a9drcgjJayJrWq9JO+D7onfnb9zheRToolmGyQccQ/l8bEzpu2aia
-         hi9g==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796406300; x=1797011100;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iG+6ByW/bSKaVmUrz56FaEGMCgQQPdVZfbEkel/c4Tw=;
-        b=cIjPrUVtDW3uGl2vnpo4E11ESjGdCYoTATZ1g0pQY+5Tz0zG8VqWU8mLUxulcPK4a8
-         4qIzdv2vjSpgnM6C2ss3nyTSaEhWyYIv1W0QRIAB5AIAmUpNMZEkRzCyGimPkTWd5beG
-         HsilO0n6hnac35LhiWoS0JcE71Ui48pX6k5kRplkZzfjivgcmgcYLpX7QpclAPIWbZii
-         malmWLoqAvRWPMlxJu5SRX4/sc3cDxLDWx2HIrcE1osyFTwQOIUx8zJwG9gpd4JKvNVf
-         /ZJ73Bgmctwu6Qc5sydD92Hj8dnp/2fnLBtdi8xHNlpUrYS0hZijZXeNToyDVihy4IPk
-         JFFQ==
-X-Gm-Message-State: AB4q+uGQK3osuMQcvYAWpr+odPA5Re/auGsoAUv1jAjSO0X7mqXEdLYg
-	56ivlVgr7Gp3MbAZyn8fxfmfNre4nH535+yGNkvhKEqYMPoB6duSBbxvQSnPazSInz3kwB4AoYs
-	sAm36v6WswvjPk7R2HvpnEwrEk6sld18Bvc979ee0x7Gect89ZbnBd6nA7dVc3oBXqhhalD9Hzt
-	vrZGxXmut4wNRB4PS874Sn3oPwmDNmViHPZfNKEdZxJ63ckS/LmrM=
-X-Gm-Gg: AZFdTZfx/JH+6KJly21M7z2dYoxqn7q6kFokDNLS/VFglZwJcv6DFD/QLmdOvXG0Jn2
-	DTP8rya6Y6z/m6Yad4ToZCPkBK5q5NkVK73sQNmRfHXrovIH6QqeKsOKOJ4a2RecCS7ik87EVeK
-	672UJ74yGn7UYX+MTcDJYPZf4PX7hi/oelkQBelo0IGeA3stwQH07ieh/+5Q04zqq6qpJvQtsP0
-	XVUznkC4oRMO2wWm5Smt7uwuMKlP8MfhlfhQFC42NSHZT3qL2NEpm0ZEAsuMBoKyqYqO2KGLtQy
-	LtTGKowa3A0uRG7YysQa2NlJ4rionB5c+w==
-X-Received: by 2002:a05:690c:601:b0:8b4:cd57:6e72 with SMTP id 00721157ae682-8b66063ae00mr11158547b3.11.1796406299784;
-        Fri, 04 Dec 2026 09:44:59 -0800 (PST)
-X-Received: by 2002:a05:690c:601:b0:8b4:cd57:6e72 with SMTP id
- 00721157ae682-8b66063ae00mr11158507b3.11.1796406299403; Fri, 04 Dec 2026
- 09:44:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=K2kHSuUx
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout01.posteo.de (Postfix) with ESMTPS id 7EA3B240028
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 18:45:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796406356;
+	bh=3OpMKpPl24k+WGYfZKjS5r0TVddNvTFlYgCYfVTmeAE=;
+	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+	 MIME-Version:OpenPGP:From;
+	b=K2kHSuUxj52tMEfrLAUCnAntJJKkbwFr40gTZf/FrlHGxSDUL+LPdxCqlgiyurr7d
+	 daHiJQwfHUBbmRZJFngGVQcsCT/M99NOx5urW7nWkMnsDPESzVkORd25mvJSCNE97o
+	 Qz5D0lCCBm6aIBq0rzTmjxAA68j+xp7rMURLeDuq9GDgbZ0bO3BFSj0pTgX2NdGrcc
+	 asH7IZnCHIFULLFeKC9/gbxEZBxjO63pO72+qbm/zfEPPva3I5IAxgRatJBJFSK1Xr
+	 fKpeWberl6zrtHi6uQHn5R+jNgZS2QeojC46kTKvHPk+mOVuU4/6zaYz2uzzpgteYb
+	 WyfGa/hXsUS4w==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jgzS36pfGz6v0b;
+	Fri,  4 Dec 2026 18:45:55 +0100 (CET)
+Message-ID: <0148b0a1470ec0531ad5862922c955fdbc2b2043.camel@posteo.de>
+Subject: Re: [PATCH RESEND v6 1/4] tty: serdev: Add mutex lock
+From: Markus Probst <markus.probst@posteo.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-serial@vger.kernel.org, ojeda@kernel.org, gary@garyguo.net
+Date: Fri, 04 Dec 2026 17:45:56 +0000
+In-Reply-To: <sashiko-outbox-250302@kernel.org>
+References: 
+	<20261204-rust_serdev_probe_refactor-v6-0-0e12b6e6853b@posteo.de>
+	 <20261204-rust_serdev_probe_refactor-v6-1-0e12b6e6853b@posteo.de>
+	 <sashiko-outbox-250302@kernel.org>
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+ keydata=mQINBGiDvXgBEADAXUceKafpl46S35UmDh2wRvvx+UfZbcTjeQOlSwKP7YVJ4JOZrVs93
+ qReNLkOWguIqPBxR9blQ4nyYrqSCV+MMw/3ifyXIm6Pw2YRUDg+WTEOjTixRCoWDgUj1nOsvJ9tVA
+ m76Ww+/pAnepVRafMID0rqEfD9oGv1YrfpeFJhyE2zUw3SyyNLIKWD6QeLRhKQRbSnsXhGLFBXCqt
+ 9k5JARhgQof9zvztcCVlT5KVvuyfC4H+HzeGmu9201BVyihJwKdcKPq+n/aY5FUVxNTgtI9f8wIbm
+ fAjaoT1pjXSp+dszakA98fhONM98pOq723o/1ZGMZukyXFfsDGtA3BB79HoopHKujLGWAGskzClwT
+ jRQxBqxh/U/lL1pc+0xPWikTNCmtziCOvv0KA0arDOMQlyFvImzX6oGVgE4ksKQYbMZ3Ikw6L1Rv1
+ J+FvN0aNwOKgL2ztBRYscUGcQvA0Zo1fGCAn/BLEJvQYShWKeKqjyncVGoXFsz2AcuFKe1pwETSsN
+ 6OZncjy32e4ktgs07cWBfx0v62b8md36jau+B6RVnnodaA8++oXl3FRwiEW8XfXWIjy4umIv93tb8
+ 8ekYsfOfWkTSewZYXGoqe4RtK80ulMHb/dh2FZQIFyRdN4HOmB4FYO5sEYFr9YjHLmDkrUgNodJCX
+ CeMe4BO4iaxUQARAQABtCdNYXJrdXMgUHJvYnN0IDxtYXJrdXMucHJvYnN0QHBvc3Rlby5kZT6JAl
+ QEEwEIAD4CGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AWIQSCdBjE9KxY53IwxHM0dh/4561
+ D0gUCaIZ9HQIZAQAKCRA0dh/4561D0pKmD/92zsCfbD+SrvBpNWtbit7J9wFBNr9qSFFm2n/65qen
+ NNWKDrCzDsjRbALMHSO8nigMWzjofbVjj8Nf7SDcdapRjrMCnidS0DuW3pZBo6W0sZqV/fLx+AzgQ
+ 7PAr6jtBbUoKW/GCGHLLtb6Hv+zjL17KGVO0DdQeoHEXMa48mJh8rS7VlUzVtpbxsWbb1wRZJTD88
+ ALDOLTWGqMbCTFDKFfGcqBLdUT13vx706Q29wrDiogmQhLGYKc6fQzpHhCLNhHTl8ZVLuKVY3wTT+
+ f9TzW1BDzFTAe3ZXsKhrzF+ud7vr6ff9p1Zl+Nujz94EDYHi/5Yrtp//+N/ZjDGDmqZOEA86/Gybu
+ 6XE/v4S85ls0cAe37WTqsMCJjVRMP52r7Y1AuOONJDe3sIsDge++XFhwfGPbZwBnwd4gEVcdrKhnO
+ ntuP9TvBMFWeTvtLqlWJUt7n8f/ELCcGoO5acai1iZ59GC81GLl2izObOLNjyv3G6hia/w50Mw9MU
+ dAdZQ2MxM6k+x4L5XeysdcR/2AydVLtu2LGFOrKyEe0M9XmlE6OvziWXvVVwomvTN3LaNUmaINhr7
+ pHTFwDiZCSWKnwnvD2+jA1trKq1xKUQY1uGW9XgSj98pKyixHWoeEpydr+alSTB43c3m0351/9rYT
+ TTi4KSk73wtapPKtaoIR3rOFHLQXbWFya3VzLnByb2JzdEBwb3N0ZW8uZGWJAlEEEwEIADsWIQSCd
+ BjE9KxY53IwxHM0dh/4561D0gUCaIO9eAIbAwULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgAAKCR
+ A0dh/4561D0oHZEACEmk5Ng9+OXoVxJJ+c9slBI2lYxyBO84qkWjoJ/0GpwoHk1IpyL+i+kF1Bb7y
+ Hx9Tiz8ENYX7xIPTZzS8hXs1ksuo76FQUyD6onA/69xZIrYZ0NSA5HUo62qzzMSZL7od5e12R6OPR
+ lR0PIuc4ecOGCEq3BLRPfZSYrL54tiase8HubXsvb6EBQ8jPI8ZUlr96ZqFEwrQZF/3ihyV6LILLk
+ geExgwlTzo5Wv3piOXPTITBuzuFhBJqEnT25q2j8OumGQ+ri8oVeAzx24g1kc11pwpR0sowfa5MvZ
+ WrrBcaIL7uJfR/ig7FyGnTQ1nS3btf3p0v8A3fc4eUu/K2No3l2huJp3+LHhCmpmeykOhSB63Mj3s
+ 3Q87LD0HE0HBkTEMwp+sD97ZRpO67H5shzJRanUaDTb/mREfzpJmRT1uuec0X2zItL7a6itgMJvYI
+ KG29aJLX3fTzzVzFGPgzVZYEdhu4y53p0qEGrrC1JtKR6DRPE1hb/OdWOkjmJ75+PPLD9U5IuRd6y
+ sHJWsEBR1F0wkMPkEofWsvMYJzWXx/rvTWO8N4D6HigTgBXAXNgbc3IHpHlkvKoBJptv6DRVRtIrz
+ 0G0cfBY0Sm7he4N2IYDWWdGnPBZ3rlLSdj5EiBU2YWgIgtLrb8ZNJ3ZlhYluGnBJDGRqy2jC9s1jY
+ 66sLA9rQZMHhJTzMyIDwweGlvMzJAcG9zdGVvLmV1PokCbQQTAQgAVxYhBIJ0GMT0rFjncjDEczR2
+ H/jnrUPSBQJpa71VGxSAAAAAAAQADm1hbnUyLDIuNSsxLjExLDIsMgIbAwULCQgHAgIiAgYVCgkIC
+ wIEFgIDAQIeBwIXgAAKCRA0dh/4561D0gKJD/9uOQKYlsDoQX65Gd0LiMT0C+5vXgr3VI0PHDOwcv
+ 51fJ3A1vNyPZRFPGrz8+mDEXUQOF/INfnz5Tu1QHwf+iYcWcTGAN/FHgVR6ET6VBNU2hJaKhu+Ggo
+ kjYyJTOvyX+3yNRUfSny0GjTjIPuPTErjqmHF+BtjXslpgwqnNMznf3lRIuUjRORupos6p3k1DndE
+ 5vzUTmXSvMyXyOD2KhBl/kL76k0bHYyAQytZPag12pltrtFbA/r2phDGN2si8PooDT99bSTJjaM45
+ MTAAHbHKJfvgfK41bNFD5mMtpWpL195XRtS0Nrxdg3PaYBxN5gtTG0RyZfpYRlkdEhm+jj/8RxuSG
+ i/qdhRdbiI7K2IELWeQVHSNDi9JabR/UzlR4NSnhfAjRIVlRM+eFbUl8XwxwVrAkojF5IraH2qRvg
+ VCmuFsHUW07FUlrDrzpjXsD73cKppoFGDCdDR0BHJepXbFLS9+AqkT+guRJlnCTg2p+TQtnbwPgKp
+ Vj98JixovCl99zRYTsL2bRNU5+q8iET65VMJ1ydyNanvLd5vI/NqDkXhlXLsGmdaDTtu4R21PkToX
+ dQNGrZ91M9nlIBKw8Y7c7xZ4098qX2b8JX/CxD+gC1r4C8vuA3GkhFLx+KlkON7LyiJPkrePp6Qky
+ jfGillcaQOqFZ3WwVqyzG1BUfTow==
+Content-Type: multipart/signed; micalg="pgp-sha256";
+	protocol="application/pgp-signature"; boundary="=-t9/OFTQmIQtYd0Oo0TUi"
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -114,172 +116,233 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-vgic-v3-active-priority-v1-1-9ce5187224ce@cs.columbia.edu>
- <sashiko-outbox-250322@kernel.org>
-In-Reply-To: <sashiko-outbox-250322@kernel.org>
-From: Xuheng Li <xuheng@cs.columbia.edu>
-Date: Fri, 4 Dec 2026 12:44:48 -0500
-X-Gm-Features: Aa3M54pEWb5M--DGC1nesCkKPFIsxVjWLMQb6oKRCBDBF-LPcRcH1RF76z-e9jI
-Message-ID: <CAPOPQMA9jvAfmh1Z1AJX=_=fJ0eSB=zB6UDco7geoVFx1uJqYw@mail.gmail.com>
-Subject: Re: [PATCH] KVM: arm64: vgic-v3: Use the minimal BPR for the emulated
- active priority
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
-        Marc Zyngier <maz@kernel.org>
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+
+
+--=-t9/OFTQmIQtYd0Oo0TUi
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA3MCBTYWx0ZWRfX/18QCwuKolqM
- XZOzo5NbR14X75gsfaS8j7w9kS+ybv5Q23GRugDene0BzVrTR53B/MNdpaDjTP+rYSnEtA/LcW1
- cPksh+HTX5G/gANVaegJx2I8vLa3u/TjYw+Gh+zERxdy8H0Bnu4O3X16oIfMN+O/qnUmPryliuM
- pwyubrqLPixam3gm1IWqNL38XgqmzL3tGtVGRgR2wLkZaQDn2rc+EO043nEi7BABl9OM+amZ6nC
- sJnhphzFrxZUOvpVvfGjFmNLZZ6FKHODqjgyq69Z5hnKevjAztigWkkJC1zDi2G01V+b5HioEzc
- TgxKsETo1iFK5vv4qRXSqFZq06wx2QXa4x+Hmp5yQVevPaJcYdo2Ul9F+f+5sktRAngJ+U54JUG
- F99NMoYTgzwgth28ZxYSY4b1rYTUZDTRwMRblF2sgjYF/AwEYUUB6zpyRrik1Vf6T6hI+eyEHxf
- bFlmwzz5Zr+uM8XgnJg==
-X-Proofpoint-ORIG-GUID: RU65Z8FM5HFOixjWLLQVuwXO2SI1KSmI
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA3MCBTYWx0ZWRfX30UZ70+/59S1
- hZF7AqSakSRA0rlk/+0fikEheogaT1V27jJbzPQfO2xNMiUeB4TF/ooXROa4mpbigAgMRlO0ldt
- 8h9LDKsvN6Ygo3z5juZCt2e5ujOrjWsv1pdArxSXbNU9m2rVcXJ2
-X-Proofpoint-GUID: RU65Z8FM5HFOixjWLLQVuwXO2SI1KSmI
-X-Authority-Analysis: v=2.4 cv=T5gZ3PKQ c=1 sm=1 tr=0 ts=6b12fc1c cx=c_pps
- a=0mLRTIufkjop4KoA/9S1MA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Da8U98TiO7q1upZEImrf:22 a=G--0XuH5328wxK7v7Suf:22
- a=c92rfblmAAAA:8 a=VwQbUJbxAAAA:8 a=tcd1rHyHMJY0m_2xGo0A:9 a=QEXdDO2ut3YA:10
- a=WgItmB6HBUc_1uVUp3mg:22 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=11986
- signatures=596817
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 priorityscore=1501 malwarescore=0 clxscore=1011 impostorscore=10
- lowpriorityscore=10 adultscore=0 bulkscore=10 phishscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040070
 
-Both points are right: this version only changes the recorded active
-priority, and leaves __vgic_v3_write_eoir() and the preemption check in
-__vgic_v3_read_iar() on the old BPR-masked comparison. Please disregard
-it; I'll follow up with a v2 that fixes both.
-
---
-Xuheng Li
-
---
-Xuheng Li
-
-
-On Fri, Dec 4, 2026 at 12:32=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential issu=
-es to consider: - [High] KVM: arm64: asymmetric BPR masking in __vgic_v3_re=
-ad_iar() preemption check - [High] KVM: arm64: BPR mask mismatch in __vgic_=
-v3_write_eoir() skips
-> ZjQcmQRYFpfptBannerStart
-> This Message Is From an External Sender
-> This message came from outside your organization.
->
-> ZjQcmQRYFpfptBannerEnd
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
+On Fri, 2026-12-04 at 17:22 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
 > issues to consider:
-> - [High] KVM: arm64: asymmetric BPR masking in __vgic_v3_read_iar()
->   preemption check
-> - [High] KVM: arm64: BPR mask mismatch in __vgic_v3_write_eoir() skips
->   LR deactivation
+> - [High] tty: serdev: returning -EALREADY in ttyport_open() breaks
+>   hci_mrvl probe
+> - [Medium] tty: serdev: fallback close runs after serdev free and misses
+>   driver unbind
+> - [Medium] tty: serdev: serdev_tty_port_register() calls mutex_init()
+>   after client_ops
+> - [Low] tty: serdev: data race from __test_and_clear_bit() in
+>   ttyport_close()
+> - [Low] tty: serdev: dev_WARN() used instead of dev_warn() in
+>   serdev_device_remove()
 > --
->
-> commit 4db6cbe64dc25717be9406f747d530f50d9a2d05
-> Author: Xuheng Li <xuheng@cs.columbia.edu>
->
-> KVM: arm64: vgic-v3: Use the minimal BPR for the emulated active priority
->
-> This commit stops masking the interrupt priority with the guest's current
-> BPR in __vgic_v3_set_active_priority(), normalizing the priority directly
-> with __vgic_v3_bpr_min() before recording it in ICH_AP{0,1}R<n>_EL2.
->
-> > diff --git a/arch/arm64/kvm/hyp/vgic-v3-sr.c b/arch/arm64/kvm/hyp/vgic-=
-v3-sr.c
-> > index 2dfb5ff9db575..ef8f003cd52f9 100644
-> > --- a/arch/arm64/kvm/hyp/vgic-v3-sr.c
-> > +++ b/arch/arm64/kvm/hyp/vgic-v3-sr.c
-> > @@ -669,14 +669,13 @@ static u8 __vgic_v3_pri_to_pre(u8 pri, u32 vmcr, =
-int grp)
-> >   * matter what the guest does with its BPR, we can always set/get the
-> >   * same value of a priority.
-> >   */
-> > -static void __vgic_v3_set_active_priority(u8 pri, u32 vmcr, int grp)
-> > +static void __vgic_v3_set_active_priority(u8 pri, int grp)
-> >  {
-> > - u8 pre, ap;
-> > + u8 ap;
-> >   u32 val;
-> >   int apr;
-> >
-> > - pre =3D __vgic_v3_pri_to_pre(pri, vmcr, grp);
-> > - ap =3D pre >> __vgic_v3_bpr_min();
-> > + ap =3D pri >> __vgic_v3_bpr_min();
-> >   apr =3D ap / 32;
->
-> [Severity: High]
-> Does removing __vgic_v3_pri_to_pre() here break interrupt deactivation in
-> __vgic_v3_write_eoir()?
->
-> arch/arm64/kvm/hyp/vgic-v3-sr.c:__vgic_v3_write_eoir() {
-> ...
-> act_prio =3D __vgic_v3_clear_highest_active_priority();
-> ...
-> if (grp !=3D !!(lr_val & ICH_LR_GROUP) ||
->    __vgic_v3_pri_to_pre(lr_prio, vmcr, grp) !=3D act_prio)
-> return;
->
-> /* Let's now perform the deactivation */
-> __vgic_v3_clear_active_lr(lr, lr_val);
-> }
->
-> __vgic_v3_clear_highest_active_priority() now returns act_prio
-> normalized only to __vgic_v3_bpr_min().  With ICC_BPR1_EL1 =3D=3D 7 and
-> priority 0x78, act_prio is 0x78 while __vgic_v3_pri_to_pre() yields
-> 0x00, so __vgic_v3_write_eoir() returns early before clearing the LR.
->
-> For EOImode =3D=3D 0 interrupts and LPIs in List Registers, this leaves
-> ICH_LR_ACTIVE_BIT set (and skips gic_write_dir() for ICH_LR_HW
-> interrupts), wedging the interrupt active even though the APR bit was
-> already cleared.
->
+>=20
+> commit 7655d9d3e9b00ecf625ad8092540311e1db4b89e
+> Author: Markus Probst <markus.probst@posteo.de>
+>=20
+> tty: serdev: Add mutex lock
+>=20
+> This commit adds mutexes to serdev-ttyport to serialize open, close, and
+> receive paths, returns -EALREADY on duplicate open, makes close
+> idempotent, and closes leaked devices in serdev_device_remove().
+>=20
+> > diff --git a/drivers/tty/serdev/core.c b/drivers/tty/serdev/core.c
+> > index 7500efcdfc218..86d9cf8215edc 100644
+> > --- a/drivers/tty/serdev/core.c
+> > +++ b/drivers/tty/serdev/core.c
+> > @@ -142,6 +142,13 @@ void serdev_device_remove(struct serdev_device *se=
+rdev)
+> >  	struct serdev_controller *ctrl =3D serdev->ctrl;
+> > =20
+> >  	device_unregister(&serdev->dev);
+> > +
+> > +	/* Warn if driver did not close the serial device. */
+> > +	if (ctrl->ops->close && ctrl->ops->close(ctrl)) {
+> > +		dev_WARN(&ctrl->dev, "Child driver did not close the serial device")=
+;
+>=20
+> [Severity: Low]
+> As reported by Greg Kroah-Hartman on v4 [1], should this use dev_warn()
+> instead of dev_WARN()?  dev_WARN() expands to WARN(1, ...), which prints =
+a
+> backtrace and triggers panic_on_warn; dev_warn() (with a trailing newline=
+)
+> logs a normal warning.
+>=20
+> > +		pm_runtime_put(&ctrl->dev);
+> > +	}
+> > +
+> >  	ctrl->serdev =3D NULL;
+> >  }
+A full recovery is not possible. Undefined behaviour likely has already
+occured. `panic_on_warn` is a choice made by the user. A backtrace is
+welcome to solve the bug if any.
+
+>=20
+> [Severity: Medium]
+> Can this trigger a use-after-free on serdev when a child driver leaves th=
+e
+> port open?
+Yes, absolutely. Thats why dev_WARN is used.
+
+>=20
+> For direct callers of serdev_device_remove() such as dell-uart-backlight,
+> device_unregister(&serdev->dev) drops the last reference and frees serdev
+> via serdev_device_release() before ctrl->ops->close(ctrl) clears
+> SERPORT_ACTIVE and before ctrl->serdev is set to NULL:
+>=20
+> CPU0                              CPU1
+> serdev_device_remove()
+>   device_unregister(&serdev->dev)
+>     device_del(&serdev->dev)
+>     put_device(&serdev->dev)
+>       kfree(serdev)
+>                                   ttyport_receive_buf()
+>                                     serdev_controller_receive_buf()
+>                                       serdev->ops->receive_buf(...)
+>                                       <-- use-after-free
+>   ctrl->ops->close(ctrl)
+>   ctrl->serdev =3D NULL
+>=20
+> Splitting device_unregister() into device_del(), the fallback close and
+> ctrl->serdev =3D NULL, and finally put_device() keeps serdev alive until
+> callbacks stop.
+>=20
+> Separately, driver unbind (such as sysfs unbind or rmmod) runs
+> serdev_drv_remove() and device_unbind_cleanup() without calling
+> serdev_device_remove(), so an unclosed port stays active and subsequent
+> re-probes fail permanently with -EALREADY.  Handling the fallback on
+> BUS_NOTIFY_UNBOUND_DRIVER would run after devres_release_all() on unbind
+> as well.
+>=20
 > [ ... ]
->
-> > @@ -752,7 +751,7 @@ static void __vgic_v3_read_iar(struct kvm_vcpu *vcp=
-u, u32 vmcr, int rt)
-> >   lr_val &=3D ~ICH_LR_STATE;
-> >   lr_val |=3D ICH_LR_ACTIVE_BIT;
-> >   __gic_v3_set_lr(lr_val, lr);
-> > - __vgic_v3_set_active_priority(lr_prio, vmcr, grp);
-> > + __vgic_v3_set_active_priority(lr_prio, grp);
-> >   vcpu_set_reg(vcpu, rt, lr_val & ICH_LR_VIRTUAL_ID_MASK);
-> >   return;
->
+>=20
+> > diff --git a/drivers/tty/serdev/serdev-ttyport.c b/drivers/tty/serdev/s=
+erdev-ttyport.c
+> > index b6638f9f40d2d..17c18d4b0cb8f 100644
+> > --- a/drivers/tty/serdev/serdev-ttyport.c
+> > +++ b/drivers/tty/serdev/serdev-ttyport.c
+>=20
+> [ ... ]
+>=20
+> > @@ -99,14 +103,23 @@ static int ttyport_open(struct serdev_controller *=
+ctrl)
+> >  	struct ktermios ktermios;
+> >  	int ret;
+> > =20
+> > +	mutex_lock(&serport->lock);
+> > +
+> > +	if (test_bit(SERPORT_ACTIVE, &serport->flags)) {
+> > +		ret =3D -EALREADY;
+> > +		goto err_flags_unlock;
+> > +	}
+>=20
 > [Severity: High]
-> Can this asymmetric BPR masking in __vgic_v3_read_iar() let lower- or
-> equal-priority interrupts preempt an active interrupt?
->
-> arch/arm64/kvm/hyp/vgic-v3-sr.c:__vgic_v3_read_iar() {
-> ...
-> if (__vgic_v3_get_highest_active_priority() <=3D __vgic_v3_pri_to_pre(lr_=
-prio, vmcr, grp))
-> goto spurious;
-> ...
-> }
->
-> __vgic_v3_get_highest_active_priority() now keeps bits below the
-> current BPR while the right-hand side masks them off.  With 5
-> preemption bits and ICC_BPR1_EL1 =3D=3D 7, an active interrupt at 0x40
-> is preempted by a lower-priority one at 0x78 (masked to 0x00).
->
-> That sets a second APR bit so the preempting interrupt's EOI clears the
-> higher-priority interrupt's bit instead (and equal-priority preemption
-> aliases the same APR bit).  Masking the active priority with the current
-> BPR as well needs to preserve GICv3_IDLE_PRIORITY (0xff).
->
-> --
-> Sashiko AI review =C2=B7 https://urldefense.com/v3/__https://sashiko.dev/=
-*/patchset/20261204-vgic-v3-active-priority-v1-1-9ce5187224ce@cs.columbia.e=
-du?part=3D1__;Iw!!BDUfV1Et5lrpZQ!Uk84SO-dcQK0c5Iex2KyHDghOFA4jfO1blQQsZ9OXF=
-6dFIocnfNtHjyHJGCxw-dPbzApoSuwy6m8E0NhM38J7cHHb6Q$
+> Does returning -EALREADY here break probing of Marvell serdev Bluetooth
+> devices in drivers/bluetooth/hci_mrvl.c?
+>=20
+> During mrvl_serdev_probe(), hci_uart_register_device_priv() calls
+> serdev_device_open(hu->serdev) and then invokes mrvl_open(), which calls
+> serdev_device_open(hu->serdev) a second time and fails probe on any error=
+.
+> hci_mrvl.c (including its duplicate close in mrvl_close()) would need to
+> be updated before rejecting duplicate opens with -EALREADY.
+>=20
+> [ ... ]
+Thats an issue with the marvell driver, not with this.
+
+>=20
+> > -static void ttyport_close(struct serdev_controller *ctrl)
+> > +static bool ttyport_close(struct serdev_controller *ctrl)
+> >  {
+> >  	struct serport *serport =3D serdev_controller_get_drvdata(ctrl);
+> > -	struct tty_struct *tty =3D serport->tty;
+> > +	struct tty_struct *tty;
+> > +
+> > +	guard(mutex)(&serport->lock);
+> > =20
+> > -	clear_bit(SERPORT_ACTIVE, &serport->flags);
+> > +	tty =3D serport->tty;
+> > +
+> > +	scoped_guard(mutex, &serport->receive_lock)
+> > +		if (!__test_and_clear_bit(SERPORT_ACTIVE, &serport->flags))
+> > +			return false;
+>=20
+> [Severity: Low]
+> Does switching to non-atomic __test_and_clear_bit() introduce a data race
+> on serport->flags?
+>=20
+> ttyport_close() clears SERPORT_ACTIVE before tty->ops->close() stops TX
+> interrupts, while ttyport_write_wakeup() and ttyport_write_buf() read
+> serport->flags with test_bit() without holding serport->lock or
+> serport->receive_lock.  This triggers KCSAN data-race reports under
+> CONFIG_KCSAN_STRICT=3Dy and performs a plain non-atomic write on
+> architectures using generic non-atomic bitops.  Using test_and_clear_bit(=
+)
+> avoids the race and matches set_bit() in ttyport_open().
+True positive.
+
+>=20
+> [ ... ]
+>=20
+> > @@ -290,6 +317,9 @@ struct device *serdev_tty_port_register(struct tty_=
+port *port,
+> >  	port->client_ops =3D &client_ops;
+> >  	port->client_data =3D ctrl;
+> > =20
+> > +	mutex_init(&serport->lock);
+> > +	mutex_init(&serport->receive_lock);
+>=20
+> [Severity: Medium]
+> Can ttyport_receive_buf() lock serport->receive_lock before mutex_init()
+> runs?
+>=20
+> UART drivers such as ip22zilog_probe() register their RX IRQ before
+> uart_add_one_port(), and uart_configure_port() enables RX interrupts
+> before serdev_tty_port_register() runs.  Incoming RX bytes schedule
+> flush_to_ldisc(), which only holds buf->lock (not port->mutex) and enters
+> ttyport_receive_buf() before SERPORT_ACTIVE is checked:
+I expect no calls while the tty is not open. I will move it anyway.
+>=20
+> CPU0                              CPU1
+> serdev_tty_port_register()
+>   port->client_ops =3D &client_ops
+>   port->client_data =3D ctrl
+>                                   flush_to_ldisc()
+>                                     ttyport_receive_buf()
+>                                       mutex_lock(&serport->receive_lock)
+>                                       <-- uninitialized mutex
+>   mutex_init(&serport->lock)
+>   mutex_init(&serport->receive_lock)
+>=20
+> Locking an uninitialized mutex or racing with mutex_init() triggers
+> lockdep/debug-mutex warnings and can corrupt mutex state.  Initializing
+> both mutexes (and setting port->client_data) before assigning
+> port->client_ops avoids the race.
+>=20
+> [1] https://lore.kernel.org/r/2026101758-confidant-comprised-e1c0@gregkh
+
+--=-t9/OFTQmIQtYd0Oo0TUi
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+
+iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsS/E4bFIAAAAAABAAO
+bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPS4bIQAJV8XosY6WFSadcf2VWD
+n9zHiqcGXUctcwZlKZRj1+avZiJfk9jby+MmIwteomJBjhshgqKSUHQ840TIRUvH
+icFnTl6PNKk/GXB/+W7jEAQralidpw8cPPtpG9U0rsXhTvbCfVr6tJVzf5tmuXiv
+JnukNlp77BWwXKS+R1xE5jVK8nmvTbdsZuVk/PHf+E/3DtSRFhryNei6CIzIZZEe
+OdKkvx3uGCyrBtrtaK+ugcBBvZc/OrOCIpH/+nMv4Qe3xGSDftMzv2vgw39nLlI0
+ECYjkRlU19CNm5UaWBad3sGOQxV9mxTLuDqDfUu6Q0TP2JwfTek6zE0Yms9q6qnG
+ZqzkmKbmEhdCPm6cAnYn+fzPjzyNGRcH73qHa2a9Y0q63BSLrKZrcYApvRpttV0/
+mQvvaUvLfilepgVAxj9QFnll8109+4o/hbWVvgbcqDptJg6kQlqxD527jE5c13tR
+p/PPc249jNzBsDrfmRFFhfj+8X8rmlxc53dF4pOIuT1t3SjYOxGfSuEl1jOF26y4
+yHyLrBcP3EBmvvOVMILfsxqM3yKoP4HFIQsA8lq+t+f768wBlQKNqaDjgN/3637W
+kZcsArRSi+bjEUTbLRHxNrlBsra/OCuufI/4wqzBdHlV6wPYOGhKMvN+R6JvDvvs
++xg01HSA23nDjpACMPJS5NuI
+=59Xl
+-----END PGP SIGNATURE-----
+
+--=-t9/OFTQmIQtYd0Oo0TUi--
