@@ -1,92 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414887;
-	b=i7mL9RvtjanbhcQA0P1c+Tldw+cEmw507125yt7XW14hvk9lAOHd2HCnRxHCTOLssmen
-	 zeqIdNe3c7kHVAAvfM6gqXVbr7wmBc0gH63IVnycG5UOtUthrZMTpygwE1XBQe/K40zL1
-	 qToO0eL5Pe7/wJ4bt63XcxlaXLpY7osh9VHuEgXSQOk6xhQKYehHh+/wK79UNZlPXxoSQ
-	 6mpsoeINRYV/572yMzHabu47jaYAQm4h7GnPE0kxNDUPgfQK5AIrQp5dbsxlhq4cAT+8K
-	 S6TvufjycZG0VFC7XOAr6qowi80U96mm5MJrhWAEohAkH7qg1yP3hQFd/ZWIEZRic6w==
+	t=1796415234;
+	b=CweAFMSOZMgIUYQEwZWCDgOpCDueZLcoj3GsWT3xWWv4hiV63OGZqhi+0FmmI80t2mqz
+	 YzWiTvbVd+9zbJiYbdthvfHMe0D2rjA0DDw3DXzMAk7OXecAro4O+ViNqZ+C2avyYQhTg
+	 KtTWHbf5DD8jBVPw2bINQTZrnB/i4MOpcA6gDBouPCXMm9+QbW29xSoq6OSLHGwKbjjeX
+	 euLvQu0IKRq7/4ZWushtkuKEqCzy35WHvnAtIrLfgQRSiJf484VqwH2C7wZ87qWfO0+MN
+	 Hbqn6fA+XsVH0aCbi8/lf9YJBD3exRtTUf4+Ove9fi5UfZmsbJcTm8Dg4ErMkUe5fFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414887;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=1XH6vGBEC4tQ6t0zOog9SqpwPc4nCoB0LLhIHZUevpk=;
-	b=KZGFRQH+6oUd4vb5J08VlkdFTlDBfN2uoOdqdpaJC6ThJpSFmdom+xwYHOWKwTicQxmm
-	 r7Z2QW1BpXR950iKzoL+f+MLHt4U7VsTePclCEOby1roEPdnhlYD8Sf6+/t/ltwrD2Tqi
-	 v6KSg4MvlV7gVwLoqQHPgjNDml0OeuiZzK6edBJl86RuqPkHg73EuwSoaYgJbcILiQBkX
-	 zXbIttIR/qbQOhepD4oAeMqKiDtRgVJTegcoVpLEW2p6QGG/0o9UvBrAREP8VxC/ZHRuE
-	 Be18i9+Gt19r/Dff5XI+g0WyXFYzMn8MEd2ixeeM23+8UMwa/QH+J40MrfpkzZGWrvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796415234;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Iait4SRtE7FgT1dHpzA2zGLOylqDs8IX7ShTYjlGpMs=;
+	b=TBcEe6iHOo1Wnnz3eOhDU16rEKXgvfHwm01xy8coTxOhFicV+BFbqgorQBFKKjjS4VmY
+	 RpL3uXlTTNIsPT1OkksmkQUVLiIFfILRe+j7jHZiWi04F98n6/vrQl7/++l9/0vxkowpP
+	 FVm4qq46eT/v6ILaWAX8wAIRbduirsOVLBaH/c15ZhR7mK0Ws5CFcytXsd/mmEbr590U9
+	 T6tmttitIM5zWEZMr4OAiQyg2JTijuii/NGlmGa/VZHBZRzyw0T8uJTx35Z5vfG4pDTwb
+	 +k6qvGahKPzBEKJC5I2TT6bTA2OA84WqSYBvTz0HGJOvZ+cKFrwS2UvNkix/2VfIdAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C38xLnSC;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7iG4y32;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FFC606A322
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 20:08:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FFC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 73241606A322;
+	Fri,  4 Dec 2026 20:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C38xLnSC
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f052ae3c86so9197155ad.1
-        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 12:08:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796414886; x=1797019686; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1XH6vGBEC4tQ6t0zOog9SqpwPc4nCoB0LLhIHZUevpk=;
-        b=C38xLnSCyaoMru3xWZOlAq4z/dbd4+L8xdZTSUt4FrhG95MErzpLlt9opDoZLz/GcR
-         8Ws6TrWXsRLC4KlPFAFzn4mebRW5rpblvRWlcmn3+iJed0YbpreFQ/sSI8/s4+BhrnvJ
-         jNik0P7dRAVIk7ypfKkBrWEawNPtjbNDqMSCADPoHEtv6sN56lwXlvogZjl3vAvQMl2d
-         QojyBjYnDL/TQiZLrdwk3+ry2JCm2Tb6C5xLOF3rB1w+RQdaTJGlsmqQfDMAQjdko0E/
-         FhxOG3nEAUK2puoBBou3SG3DVKw0Yb12LxvXiQ97eSotGuJhwTy5MwrUReicRW5voJ0h
-         5htA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796414886; x=1797019686;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1XH6vGBEC4tQ6t0zOog9SqpwPc4nCoB0LLhIHZUevpk=;
-        b=dLwepk48dKtoh+hJqPq+LGif/uXWCTHoeBKInov6cW+Q5aEgbiE5upvRZpFDI9EyMc
-         c9XzGCYZQ+CFCsNuNrPUj9lLT7JGnKusqg/r6AU4pz32qgJrceTwVGQL+8nvVrRQY6EA
-         bqi5hW3JJRqDbQkdOJjtXnnAKR0KA2GqkrJlFvPrUxlNoEBoJXvSC7WB3dVsxcn72MsW
-         ocML5BUlmob6ALjRHxPuY+ZGJ0ssfsMSMNp2ZPwo54pHwBzqhgptVkdLrGl0YnUk/HFX
-         L65BOHm9cK9QjdSAEhxSHP14gioViTtE11dvwmObb1ZbpN8TCjul4jPn0/kkbMNufNHM
-         ZyWA==
-X-Gm-Message-State: AB4q+uGJ7DXhwKje4hZzHXhFRR+BWiwQRXIzKe9G10EcrqDVKrKyvOtp
-	31msi+j/3Lr+DV7WiIxWR3XPQ36R5EZkTvHpPi9OaVspk4ZHKAFJemo4Zh3FM44PwB4=
-X-Gm-Gg: AZFdTZddhCPPIZ0MIOhNVPJLmiOrjqLM0VpYLB1x5Lg8Ov5SruQbLLw9oFxmWT3eegQ
-	XhGTJNkgputPnGuMYtJ958N0hdWju9P1FVJjCkSEmO78pVwEXtPpwX6tTg0gXTXa2RC7gMjyydQ
-	f2s83OVkxMbdF16CTOD6MZud8O/CcdvW763e3vLmF67gw+kF3MlHvC+eIa//XhOIJ9gqh8Nf/OM
-	FLSUMYSETSaM9v5JQ+tJY6RftbeDcdh7MdFLMrsmJVaESJQJsIduoPquxd6mPifIstggUIBkPhy
-	ccaF/DEMq1uNVqgNeFn9c7rLlTKGVDDtWdJ1UR40uxaNu06xiC8vYtqOki37VagBp8bRMNO6WeM
-	rE5JtNbP452TMI94zDvFW2ofJ9vIKi201CffUArqlYoGGL5ysHPFIBiAZyd03WoLWVrUFTbuRfS
-	4sZ+fvzPZCewMqF9VH3mDLXWSkvxuig+v4Ba4XH9Kr34ggsU1MYnrUT//e+wLR4qw5BxUEz1oWf
-	mk9QimQasJja1LHa9vbSwLr+K/IUVLf6Md5xSlnNora94y5ZKxdZL6jt/y62qwNclyLQHQZJXtn
-	e7fCRVgdnFEZVt5/d+IYDzHGNivnY++7wy5Ilg401Ugo8B0ozWIamwOMBdOHf+ZVOvIu
-X-Received: by 2002:a17:90b:580c:b0:3b5:32db:12a with SMTP id 98e67ed59e1d1-3b5e05d62bamr2447456a91.19.1796414886366;
-        Fri, 04 Dec 2026 12:08:06 -0800 (PST)
-Received: from KASONG-MC4 ([101.32.222.185])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm10909061a91.12.2026.12.04.12.08.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:08:05 -0800 (PST)
-Date: Sat, 5 Dec 2026 04:07:58 +0800
-From: Kairui Song <ryncsn@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Kairui Song <kasong@tencent.com>, damon@lists.linux.dev
-Subject: Re: [PATCH v8 00/19] mm/mglru: frequency guided promotion (MGLRU-FG)
- and flag cleanup
-Message-ID: <axMcAsAgUDBXHY4T@KASONG-MC4>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <sashiko-outbox-248753@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7iG4y32
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 57F8C1F00936;
+	Fri,  4 Dec 2026 20:13:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796415234;
+	bh=Iait4SRtE7FgT1dHpzA2zGLOylqDs8IX7ShTYjlGpMs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=l7iG4y32AxSPUn053XKOy848f8TcOvzpCARh8KbTQsbP5zE1U+6eH/1iVR1X88cQ6
+	 3jvmmOcyFfI5z9ufxDJnOiulN28K/WMNqCcITDbXn4qKDnCato5+7yI2CO6ZWZKomE
+	 BQE7zrOOskNMlaSce1UWiHxmheQGClDG5WnKOoyNEh+qLqvztmMw2MIrez7jwIDMax
+	 ASAFSWR2zU4UwgZdPN/ozmAlXn5RS5GnwfWmKGsboHklbfpz1Iv1FtzUNBXKGHJa5f
+	 hTO82P4yQ07l3angwRqlY1DzRiLgOd3OoVQUilYK6kWgBCIIKPaxw5BGveMSgtzedF
+	 WW4orDdyIdcQw==
+Date: Fri, 4 Dec 2026 22:13:50 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: sashiko-reviews@lists.linux.dev,
+	Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Ihor Odainyi <pv4k@odayny.com>,
+	Antoine Sidem <sidemantoine@gmail.com>,
+	Aditya Garg <aditya.garg@linux.dev>, Andre Eikmeyer <dev@deq.rocks>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
+	linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+	linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH 13/14] hwmon: add support for x86 macs in macsmc-hwmon
+Message-ID: <axMe_qHDsBnC7LbN@kernel.org>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-14-atharvatiwarilinuxdev@gmail.com>
+ <sashiko-outbox-250014@kernel.org>
+ <ca889e3f-107c-4c19-9705-1ca786236c27@roeck-us.net>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -98,44 +94,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-248753@kernel.org>
+In-Reply-To: <ca889e3f-107c-4c19-9705-1ca786236c27@roeck-us.net>
 
-On Thu, Dec 03, 2026 at 10:39:15PM +0800, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 19-patch series:
+On Fri, Dec 04, 2026 at 10:45:03AM -0800, Guenter Roeck wrote:
+> On 12/4/26 06:48, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 11 potential
+> > issues to consider:
+> > - [High] hwmon: macsmc: NULL pointer dereference in DT sensor label
+> >    handling
+> > - [High] hwmon: macsmc: redundant SMC probes cause multi-minute PIO
+> >    probe stalls
+> > - [Medium] hwmon: macsmc: uninitialized count read in
+> >    macsmc_hwmon_populate_sensors_acpi()
+> > - [Medium] hwmon: macsmc: heap OOB write in
+> >    macsmc_hwmon_register_sensors_acpi()
+> > - [Medium] hwmon: macsmc: invalid sensor keys and missing key validation
+> >    on ACPI
+> > - [Medium] hwmon: macsmc: unvalidated F%dID read and fatal optional fan
+> >    key errors
+> > - [Medium] hwmon: macsmc: missing big-endian conversion for integer keys
+> >    on ACPI
+> > - [Medium] hwmon: macsmc_hwmon_resume() skips FS! and target restore,
+> >    uses legacy PM
+> > - [Low] hwmon: macsmc: outdated docs, MODULE_DESCRIPTION, and whitespace
+> >    changes
+> > - [Low] hwmon: macsmc: u16/__be16 mismatch in
+> >    macsmc_hwmon_write_old_fan_manual()
+> > - [Low] hwmon: macsmc-hwmon uses deprecated legacy
+> >    platform_driver.resume callback
+> > --
 > 
-> - Patches 2-4, 10-13, 15, and 17: no issues found.
-> - Patch 1 ("mm/memcontrol: allow update of LRU statistic without..."): 3
->   potential issues (1 Medium, 2 Low)
-> - Patch 5 ("mm/mglru: make generation page counters atomic"): 1
->   potential issue (1 Low)
-> - Patch 6 ("mm/mglru: skip the flags cmpxchg when nothing changes"): 1
->   potential issue (1 Low)
-> - Patch 7 ("mm/mglru: frequency guided workingset promotion (MGL..."): 6
->   potential issues (2 Medium, 4 Low)
-> - Patch 8 ("mm/mglru: make folio lru referenced times count a ge..."): 3
->   potential issues (2 Medium, 1 Low)
-> - Patch 9 ("mm/mglru: move add/del LRU size accounting out of lr..."): 1
->   potential issue (1 Low)
-> - Patch 14 ("mm/madvise: adapt for LRU refs based operations for..."): 1
->   potential issue (1 Low)
-> - Patch 16 ("mm/huge_memory: mark folio as accessed more accurate..."):
->   2 potential issues (2 Medium)
-> - Patch 18 ("mm/mglru: folio LRU refs based active/inactive numbe..."):
->   1 potential issue (1 Low)
-> - Patch 19 ("mm/mglru: make folio_inc_lru_refs lruvec lockless"): 1
->   potential issue (1 Medium)
-> 
-> Detailed reviews have been sent as separate replies to patches 1, 5-9,
-> 14, 16, 18, and 19.
+> Too much for me to even look at. Please fix.
 
-Very interestingly, the code didn't change much but Sashiko suddenly
-got very suspicious on this series. Maybe the model or prompt changed?
+It's the longest dump from Sashiko I've seen so far so totally
+understandable...
 
-It took me a while to go through this, only two or three micro
-optimization suggestions are good to have, other are either really
-tiny nits (e.g. commit message should include some prepare info etc..)
-or pre-existing problem that are orthogonal.
-
-I think I'll send out some seperata fixes, they are not depend on or
-being depend on by this series, and a v9 just to slightly adjust a
-few commit message and include a few micro optimizations.
+Br, Jarkko
