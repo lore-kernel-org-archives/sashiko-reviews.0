@@ -1,113 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796403246;
-	b=406lfQCUm1DuaSk8DQJLLBehlxgTvf3xoIP4066oW/SUjr9GNQ1a8pstxYQMkgXnzavO
-	 7zxzpx+PRPVzrVRaxvDy2OEY7QFtOyh16WgQ8xSRbZ7GE+fdnf2LhB3apffxetIe/fgbH
-	 pVMQvKwbYVPPDePVrQAxesbebFnLJzhH3hBth3KoXMR0IN5rzkbmsg2or205tl9D9i9/U
-	 0vKwleqEs/xjHxZZW17AStLlCsQCNcUhW3jc5BUPRw3FlK/WQ+wXUiZ/xLXAi6DkQ+kGU
-	 EiSZgtY0Z7YcArgISM40WK8HJAzpoYxuMKT/Lr8M1bWetTaj+TQVFycYEFGrfkqqAmg==
+	t=1796404259;
+	b=wf5cqueSSdWvyVYFDgmo7UnDcTEkHGMUI09kTAh2lZacNdkITmNoyspHhH+34Rk0A0sv
+	 rslTSSGUE9KhxvdFHdTkriWizNfnPfGs+WCTN0jrigTq6cT9tbHfQul2Tnn1kPGoRDbaE
+	 gvOzt4NfKJyHxVI0Bqh3uwrPyewiJ0sxSNe685X3fmqEKQyUfvx3q+CmUdiPjHbMnUrr0
+	 82fQIlgGwbpBF9ezeElEJsQhoe3sZ5FunT+8nEA+tbkszThBAX2aFsXdKNXqoeXLZyOBg
+	 mOUT89+FQf7WjCruQqZUaUN/UXi+KORkhHxVdJlmBVDRQj1iZJC/885Bd1M8YRKYpcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796403246;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP;
-	bh=3Bk+klaim8nvMLRJmeCK2ecIuB3woAUNK2OxBYfoeV4=;
-	b=MXG1VOPZSzI5+7/k+SBTs0Ry4qEnJkxQof2J7pYDAGAmVjMjIn1KnmrQWaFreOW6K/x1
-	 F4ourtc5sKTmXG6RRxZwpwUB7kkcVxjwp7y07pvWopjGmx0H9zjHr/zy4TK2KoAhYVXNq
-	 2ym+SJj6wSrvATg1VwGLqKgCVa774Ch+BMfRqPfpUN+N1KR9kd10shJl+5fxEMPx65Ie0
-	 9BYXkCigiiglauuHjmRcjHnSIQ0EYAkQ6plsTUbTLIVkzaFvj338ogI6BTPnrGpHPLKGl
-	 L35WnEC6zWdFOg7uXCgv4rJKDYgWNczgt42D6HlzoTeL3/6s7ce3wn+mgE1rS/nwgCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404259;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=IlCzhrtA/6cAK+QyFKjDBcXpOoqznDWejXQH4pKKVQQ=;
+	b=U3ckwwYutxoMNFcy+82aGUV3fNgtuG+aywtkCkER3AO2dmnG2M1JKVFyK8ito5tjJQO5
+	 BHkMl09NfwvJPq+/wHoUls59GJsBj8z0ivZlowkBYktKA6Q/CM8/63B83nhF/4eyqjngx
+	 dQA7dk8b754SlXptsotVWsxILtxvsbwchS3D1GOltjiu5q8DGG0E3IvtTFMN/IXdOaVPc
+	 tU0ZvhMWq55R2103AjzGvAlQyJ/VjdEcD4oUMXXoQ45Vj2TdjriNITvV/W0LwCFKpSUWW
+	 4VyzOzkqQzzxBng7ObAl47w/Df2gtdzRuSwJdm98j/gI0W0dFrRIrhktoHUxhJfvUHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=DnXih03t;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HzebKOEI;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D6EC606A32D
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 16:54:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D6EC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140CB606A697
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 17:10:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 140CB606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=DnXih03t
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 68551240104
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 17:54:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796403243;
-	bh=3Bk+klaim8nvMLRJmeCK2ecIuB3woAUNK2OxBYfoeV4=;
-	h=Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
-	 MIME-Version:OpenPGP:From;
-	b=DnXih03t3+eQrEPyC8oa7C8Baja47VRibQE4oApzj69MUFyEvmIDoWddVT5fZN9F3
-	 8pwXQc6Z2vH13mEkGurRNy+CzHZh/mM7Ti4N5g0U8MCfP3AVYpwG0yL6d6X+577BJ4
-	 YlH9AHSUggD9Lh9Z62jj2bp8uzpTwHKNqlD5jlKu52DJT2ClrX1kWaQBN9eA46waSS
-	 +5XdLZgZIrCiSSKa9oXowrAlWOGBup1lQS+1Ab4Gwt9m2dF64qXJ1fR/wqoo744BmC
-	 ZV+7dQtk49Zo/VhdNSinJWRb/3yozcS0QyJM60ibP/a2nv/nZZsuxX2D9+ADQd/Fzv
-	 rXg45IJildWYA==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgyJB4DZbz9rxB;
-	Fri,  4 Dec 2026 17:54:02 +0100 (CET)
-Message-ID: <f8a7320433227d58450eb4e960e6ca424da1536c.camel@posteo.de>
-Subject: Re: [PATCH v2 4/4] leds: Add driver for disk leds in synology
- devices
-From: Markus Probst <markus.probst@posteo.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HzebKOEI
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8d9a1df134eso506397b3a.2
+        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 09:10:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796404253; x=1797009053; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IlCzhrtA/6cAK+QyFKjDBcXpOoqznDWejXQH4pKKVQQ=;
+        b=HzebKOEIivQyR1hBWbPDGU9aoPrfsRN5CU0ssM6JDxD48O0H6Ya4iIVr21ZZAFMo1+
+         crDfwAgfwBbCxXptprjq6czCLoqKV4djy+4ltMM6/K3aux9LbpHcrT49VevXqWgtDFsG
+         eJOJbDWKG58sUHBk2qbcGfiuRzwXv1GaLItDCfZavXeWDaGeOGvJ1MgtDpcGiN2M9cR3
+         3uvPNUj43ris1LEdpllSUbLaSiRizNsxbp5T2jPzy09rtBjU7R1mtLcTo92rK74tlMPb
+         Shb4+oV6ITG8egtcG4/BuRX2zR5ZzqMBoDWzd47KmaCXENrW5+1j8Nb4dj7wqodSQ6Yr
+         o8YA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796404253; x=1797009053;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IlCzhrtA/6cAK+QyFKjDBcXpOoqznDWejXQH4pKKVQQ=;
+        b=hwudh8AaP6a3ekjUEd+H+BDXVuQqDyXYhq7jOjD4sAGN1Nntfv6PNJFuh9x8X0GU+Q
+         yZBP1TCdX6TemwUr6QlsszW1cZrW2M4xRa2QZii61AFAWlpHDomlK1MSFPpAat8Yhkrk
+         SrAMT9sQ8aWWokCkVqZdiNyLVXBL/K+skkzysGyAsKnDD+YgnStOmnsS1G/y8Yo3RVZQ
+         uF0DD1ygwd88Ym2ncqvJ27cREHI3U+qv/GW9ojWlV6mAzKy6bjPzopq0C0QhZ1pZSul5
+         PDieBp8p2rkMpVDPQKwZzYNt9TCEV47sJBSfYYcY4jDRvu8U2SWg5XMLWrscMPdlHXka
+         sC9g==
+X-Gm-Message-State: APuU4Z8j+rxOCH8pFa2Ws1TwUFzncmcnz2Y0JvGtKCgFFEFMO9CmE2vY
+	5z97pAUqamozIYQlUkZZrFDX2Qrs4yn9qgZonU/I+9wxvWUioCr+ocFtnFGp1bWouGQ=
+X-Gm-Gg: AZFdTZdF13vDEYs+z0KJvrF2SaW1kS2/zqNhcT23usKK50E5Vv8CcRbiMcAb7l9EPLM
+	jRyp5oxSY9aVxINmtyDsDHg0H7w3b3dx9g0Vmm9ORqoUGHb8VCi5CyeMvBB6SZhB/qCEyGtW3rI
+	bNg6/2ERqkAVA+F40sl4bOeklfXaKlLi02fzlSTmNJfzawT8XWLy4d6UdSlZOR/eu7ZrYxpd1vM
+	ilOIIWwTOkeGXOnYh1IOYbPuags8guFMIhWwqX25cn3neSubjiGmGUXc1AxuCpRWwGN+J6jFMCs
+	uNxlcq0KRuqY7AVG2wTfV6/ja8ZWOoksh2Mks9cjoBWqec8+QeY62KRciBiOtNgIx0KoaKdhn7F
+	Q+S8iKkn0oukU9keboqtzdE/vxL/A1Cv36cSNew/uSvvVSzxSHLGPW1t1h1ySvBZPFrr7DG51Ee
+	mn9ljLh7hIDZxofF8/ay1vM2bAyZoKJJ3Fd+kooAUU7QXY9QYQ8YA4b/Xen/H5cP30bgzlJaL8L
+	n05q2JDP8xER19ItPG50NcQmmWL391QAnpiQmuzXJ7s8ZgXoqUQxIJJJSdA4JdPuYiXLgN2vUnD
+	JxQZsuUDHJNqGF5lNWshnQuRbpD9Rk5fe7hpP1v7onEHT3VbAoeMV09UGCShxJbaKVcC
+X-Received: by 2002:a05:6a00:2906:b0:89e:9560:fc7a with SMTP id d2e1a72fcca58-8de2db0b726mr2333630b3a.29.1796404253192;
+        Fri, 04 Dec 2026 09:10:53 -0800 (PST)
+Received: from KASONG-MC4 ([101.32.222.185])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de130a27a6sm1944846b3a.41.2026.12.04.09.10.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 09:10:52 -0800 (PST)
+Date: Sat, 5 Dec 2026 01:10:39 +0800
+From: Kairui Song <ryncsn@gmail.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-leds@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- 	conor+dt@kernel.org, lee@kernel.org, ojeda@kernel.org, gary@garyguo.net
-Date: Fri, 04 Dec 2026 16:54:03 +0000
-In-Reply-To: <sashiko-outbox-249876@kernel.org>
-References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
-	 <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
-	 <sashiko-outbox-249876@kernel.org>
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
- keydata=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
- jfGillcaQOqFZ3WwVqyzG1BUfTow==
-Content-Type: multipart/signed; micalg="pgp-sha256";
-	protocol="application/pgp-signature"; boundary="=-vUx7XAWhJhzbN/CaPMx2"
+Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
+	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
+	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
+	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
+	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
+	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
+	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
+	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
+	damon@lists.linux.dev, Ridong Chen <ridong.chen@linux.dev>, tj@kernel.org, 
+	mkoutny@suse.com
+Subject: Re: [PATCH v8 19/19] mm/mglru: make folio_inc_lru_refs lruvec
+ lockless
+Message-ID: <axLzTReLpTjotNb5@KASONG-MC4>
+References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-19-64f81c876c15@tencent.com>
+ <sashiko-outbox-248752@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -117,288 +119,85 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-248752@kernel.org>
 
-
---=-vUx7XAWhJhzbN/CaPMx2
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Fri, 2026-12-04 at 13:32 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [High] leds: synology_disk: AB-BA deadlock and lockdep violation in
->   update_modes()
-> - [Medium] leds: synology_disk: unused DIM1 register constants fail
->   CONFIG_WERROR builds
-> - [Medium] leds: synology_disk: stale brightness after blink_set()
->   breaks multi_intensity
-> - [Medium] leds: synology_disk: premature delay and blink state mutation
->   on SMBus error
-> - [Low] leds: synology_disk: broken rustdoc link to nonexistent
->   LedAddress symbol
+On Thu, Dec 03, 2026 at 10:39:12PM +0800, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm/mglru: unnecessary lruvec/RCU work on first read in
+>   folio_inc_lru_refs()
 > --
->=20
-> commit 060d1125420b5346ac2845d99faa8ee654c4996c
-> Author: Markus Probst <markus.probst@posteo.de>
->=20
-> leds: Add driver for disk leds in synology devices
->=20
-> This commit adds a Rust I2C multicolor LED driver for the ATmega1608 disk
-> LED controller used in Synology NAS devices, along with Kconfig, Makefile=
-,
-> and MAINTAINERS entries.
->=20
-> > diff --git a/drivers/leds/leds_synology_disk.rs b/drivers/leds/leds_syn=
-ology_disk.rs
-> > new file mode 100644
-> > index 0000000000000..6ae60bc89cac8
-> > --- /dev/null
-> > +++ b/drivers/leds/leds_synology_disk.rs
->=20
-> [ ... ]
->=20
-> > +//! The controller has 6 8-bit i2c registers for led modes. See [`LedA=
-ddress`].
->=20
-> [Severity: Low]
-> This rustdoc link points to LedAddress, which does not exist in this
-> module and triggers a broken_intra_doc_links warning.  Should this
-> reference Modes or LedAddressData instead?
-true positive.
-
->=20
-> [ ... ]
->=20
-> > +    DIM0_DELAY: u8 @ 0x02;
-> > +    DIM0_BRIGHTNESS: u8 @ 0x03;
-> > +    DIM1_DELAY: u8 @ 0x04;
-> > +    DIM1_BRIGHTNESS: u8 @ 0x05;
->=20
+> 
+> commit 7de20732c529ae133ce4e3d556fee78af099121c
+> Author: Kairui Song <kasong@tencent.com>
+> 
+> mm/mglru: make folio_inc_lru_refs lruvec lockless
+> 
+> This commit drops lruvec->lru_lock from folio_inc_lru_refs(), using RCU
+> via folio_lruvec_live_get()/folio_lruvec_live_put() and lockless LRU
+> size updates, and retries with LRU_REF_FORCE if concurrent aging moves
+> max_seq.
+> 
+> > diff --git a/mm/vmscan.c b/mm/vmscan.c
+> > index f30c80c738ca3..8d365f80f43ea 100644
+> > --- a/mm/vmscan.c
+> > +++ b/mm/vmscan.c
+> > @@ -876,38 +876,35 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
+> >  	long nr_pages = folio_nr_pages(folio);
+> >  	struct lru_gen_folio *lrugen;
+> >  	struct lruvec *lruvec = NULL;
+> > +	bool aged = false;
+> >  
+> > +retry:
+> >  	old_flags = READ_ONCE(*folio_flags(folio, 0));
+> >  	do {
+> >  		new_flags = old_flags;
+> >  		old_gen = lru_get_gen_flags(old_flags);
+> >  		old_refs = lru_get_refs_flags(old_flags);
+> > -		file = folio_flags_is_file_lru(&old_flags);
+> >  		refs = old_refs + 1;
+> >  		gen = old_gen;
+> > +		file = folio_flags_is_file_lru(&old_flags);
+> >  		if (old_gen < 0)
+> >  			goto out;
+> > -		/*
+> > -		 * Lock the lruvec if the folio is on-list. We are already
+> > -		 * doing lazy promotion so in theory we don't need this,
+> > -		 * but for now, concurrent aging would still corrupt the
+> > -		 * size counters.  This is a temporary limitation and
+> > -		 * will be lifted very soon, so the lock here is not a
+> > -		 * performance concern.
+> > -		 */
+> >  		if (!lruvec) {
+> >  			lruvec = folio_lruvec_live_get(folio);
+> > -			spin_lock_irq(&lruvec->lru_lock);
+> >  			lrugen = &lruvec->lrugen;
+> >  		}
+> > +		/*
+> > +		 * Read the flags before max_seq, paired with the store of a
+> > +		 * gen, which samples max_seq first.
+> > +		 */
+> > +		smp_rmb();
+> >  		max_seq = READ_ONCE(lrugen->max_seq);
+> 
 > [Severity: Medium]
-> Will DIM1_DELAY and DIM1_BRIGHTNESS break builds with CONFIG_WERROR=3Dy o=
-r
-> W=3De?
->=20
-> The register! macro expands these into private const items without
-> #[allow(dead_code)], and neither constant is referenced in the driver.
-> Adding #[expect(dead_code)] (as done on LedMode::Dim1) or removing them
-> would avoid dead_code warnings becoming build errors.
-It doesn't, but I removed it anyway now.
+> Can folio_inc_lru_refs() skip the lruvec lookup, smp_rmb(), and max_seq
+> read when !flags && !old_refs?
+> 
+> On every first-access streaming read, filemap_read() ->
+> folio_mark_accessed() calls folio_inc_lru_refs(folio, 0) with
+> old_refs == 0.  Since refs becomes 1, neither gen nor active/inactive
+> accounting can change, regressing the old lru_gen_inc_refs() fast path.
+> 
+> In the else-if branch below, lru_gen_is_old(lruvec, file, old_gen) is
+> also evaluated before lru_refs_is_workingset(refs), forcing a
+> READ_ONCE(lruvec->lrugen.min_seq[file]) load even when refs == 1.
+> 
+> Jumping to out when old_gen < 0 || (!flags && !old_refs) and checking
+> lru_refs_is_workingset(refs) before lru_gen_is_old() avoids this
+> hot-path overhead while remaining safe if try_cmpxchg() retries with a
+> newer old_refs.
 
->=20
-> [ ... ]
->=20
-> > +    fn brightness_set<'bound>(
-> > +        self: &led::MultiColorDevice<'bound, Self>,
-> > +        brightness: u32,
-> > +    ) -> Result<()> {
-> > +        let mut blink =3D self.blink.lock();
-> > +
-> > +        if brightness =3D=3D 0 {
-> > +            *blink =3D false;
-> > +        }
-> > +
-> > +        self.update_modes(|subled_info| {
-> > +            if subled_info.brightness() =3D=3D 0 {
-> > +                LedMode::Off
-> > +            } else if *blink {
-> > +                LedMode::Dim0
-> > +            } else {
-> > +                LedMode::On
-> > +            }
-> > +        })?;
-> > +
-> > +        Ok(())
-> > +    }
-> > +
-> > +    fn blink_set<'bound>(
-> > +        self: &led::MultiColorDevice<'bound, Self>,
-> > +        delay_on: &mut usize,
-> > +        delay_off: &mut usize,
-> > +    ) -> Result<()> {
-> > +        let mut blink =3D self.blink.lock();
-> > +        if *delay_on =3D=3D 0 && *delay_off !=3D 0 {
-> > +            *blink =3D false;
-> > +            self.update_modes(|_subled_info| LedMode::Off)?;
-> > +            return Ok(());
-> > +        }
-> > +        if *delay_off =3D=3D 0 && *delay_on !=3D 0 {
-> > +            *blink =3D false;
-> > +            self.update_modes(|subled_info| {
-> > +                if subled_info.intensity() =3D=3D 0 {
-> > +                    LedMode::Off
-> > +                } else {
-> > +                    LedMode::On
-> > +                }
-> > +            })?;
-> > +            return Ok(());
-> > +        }
-> > +
-> > +        *delay_on =3D 90;
-> > +        *delay_off =3D 90;
-> > +
-> > +        self.update_modes(|subled_info| {
-> > +            if subled_info.intensity() =3D=3D 0 {
-> > +                LedMode::Off
-> > +            } else {
-> > +                LedMode::Dim0
-> > +            }
-> > +        })?;
-> > +        *blink =3D true;
-> > +
-> > +        Ok(())
-> > +    }
->=20
-> [Severity: Medium]
-> Can writing multi_intensity cancel hardware blinking and turn the LED off
-> when blinking starts from brightness 0?
->=20
-> After probe (or after switching triggers in __led_trigger_set()),
-> led_cdev->brightness is 0.  When blink_set() enables hardware blinking an=
-d
-> returns Ok(()), led_blink_setup() leaves LED_BLINK_SW clear and does not
-> update led_cdev->brightness.  A later sysfs write to multi_intensity then
-> re-applies that stale brightness:
->=20
-> drivers/leds/led-class-multicolor.c:multi_intensity_store() {
->     ...
-> 	if (!test_bit(LED_BLINK_SW, &led_cdev->work_flags))
-> 		led_set_brightness(led_cdev, led_cdev->brightness);
->     ...
-> }
->=20
-> That calls brightness_set(0), which clears *blink and turns all subleds
-> off.  The same desynchronization happens in the delay_on =3D=3D 0 and
-> delay_off =3D=3D 0 branches above, since returning Ok(()) without updatin=
-g
-> led_cdev->brightness leaves subsequent multi_intensity writes replaying
-> the old on/off state.
-The described behaviour is not an issue specific to this driver.
-
-False positive.
-
->=20
-> [Severity: Medium]
-> Should *delay_on and *delay_off in blink_set() only be overwritten after
-> update_modes() succeeds?
->=20
-> When blink_set() returns an error, led_blink_setup() falls back to
-> led_set_software_blink(led_cdev, *delay_on, *delay_off).  Setting both to
-> 90 before the fallible SMBus write discards the caller's requested delays
-> (and the 500 ms default when both were 0), driving a 90 ms software blink
-> timer onto an already failing I2C bus.
->=20
-> Similarly, clearing *blink =3D false before update_modes()? in
-> brightness_set() and the two zero-delay branches of blink_set() leaves th=
-e
-> cached blink flag out of sync with the hardware registers if the SMBus
-> write fails.
-Edge case, but true positive.
-
->=20
-> [ ... ]
->=20
-> > +    fn update_modes<F: FnMut(&led::MultiColorSubLed) -> LedMode>(
-> > +        self: &led::MultiColorDevice<'_, Self>,
-> > +        mut func: F,
-> > +    ) -> Result<()> {
-> > +        let mut guards =3D core::array::from_fn::<_, LED_ADDRESSES, _>=
-(|_| None);
-> > +
-> > +        for (subled, subled_info) in self.subleds.iter().zip(self.subl=
-eds()) {
-> > +            let (_, goal, _) =3D guards[subled.addr.addr.index()].get_=
-or_insert_with(|| {
-> > +                let guard =3D subled.addr.data.lock();
-> > +                (subled.addr.addr, *guard, guard)
-> > +            });
-> > +            let mode =3D (func)(subled_info);
-> > +
-> > +            *goal =3D match *subled.id {
-> > +                0 =3D> goal.with_led1(mode),
-> > +                1 =3D> goal.with_led2(mode),
-> > +                2 =3D> goal.with_led3(mode),
-> > +                3 =3D> goal.with_led4(mode),
-> > +                _ =3D> unreachable!(),
-> > +            };
-> > +        }
-> > +
-> > +        let io =3D self.client.smbus_io();
-> > +        for (addr, goal, mut current) in guards.into_iter().flatten() =
-{
-> > +            if goal !=3D *current {
-> > +                io.try_write(addr, goal).inspect_err(|err| {
-> > +                    dev_err!(
-> > +                        self.client.as_ref(),
-> > +                        "failed to write {:#2x}: {err:?}\n",
-> > +                        addr.offset()
-> > +                    );
-> > +                })?;
-> > +                *current =3D goal;
-> > +            }
-> > +        }
-> > +        Ok(())
-> > +    }
->=20
-> [Severity: High]
-> Can update_modes() cause an ABBA deadlock and trigger a lockdep recursive
-> locking splat when a multicolor LED spans two mode registers?
->=20
-> probe() stores subleds in raw DT child order without sorting by register
-> index, and update_modes() holds every acquired LedAddressData::data mutex
-> simultaneously across the blocking SMBus writes.  Because LED callbacks c=
-an
-> run concurrently (for example led_delay_on_store() calling led_blink_set(=
-)
-> synchronously in sysfs context while leds_wq runs set_brightness_delayed(=
-)),
-> two LEDs referencing the same two registers in opposite DT order deadlock=
-:
->=20
-> CPU0                              CPU1
-> ----                              ----
-> lock(&addrs[0].data)
->                                   lock(&addrs[1].data)
-> lock(&addrs[1].data)
->                                   lock(&addrs[0].data)
->=20
->  *** DEADLOCK ***
->=20
-> CPU0: led_delay_on_store() -> led_blink_set() -> update_modes()
-> CPU1: set_brightness_delayed() -> brightness_set() -> update_modes()
->=20
-> In addition, init() creates all six mutexes with a single new_mutex!()
-> call in a loop, so they share one static lockdep class; even a single
-> multicolor LED spanning two registers will trigger a lockdep recursive
-> locking warning on the second lock().
->=20
-> Since each register is written in an independent SMBus transfer, using a
-> single shared Mutex<[Modes; LED_ADDRESSES]> (or locking and writing one
-> register at a time) avoids the deadlock, the lockdep warning, and holding
-> multiple register locks across blocking I/O.
-true positive.
-
---=-vUx7XAWhJhzbN/CaPMx2
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IFAmsS8CobFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJEDR2H/jnrUPS7UgP/j/F27+eExSPeM/lHnQi
-RNrO53UqsFjLt4vcYy5maHu+nLQXgF36Y/7QhGB4jmdbnL9JcAMaLqz35EhUkc7x
-fvf4CRgzWLg47BJOkFHlJKsg/7+GIazhuRQvm1bqhqtV61s7cEOQCzbZNWm/O3AK
-aJMlbGMoMGW9gs85duJb9ygqzybGQ/lkirJVepsovrJI88hIhXUTv9vV3ug9Sknv
-wdhEoU768NZU7CzDbNVPjj0y93tGwjc7AZkkajBBw+othg9eNK9a76eOOjkmiRRg
-gKQptepjGB8IjszpzKpiT68t1xz+a2aYGcglYW4IZAUOD+OvoXCQp9AvDoTjKDPC
-rAxdKa9T15Mci14ks6ker77MOL8iQUltVwzcxB0khXQo2QGbyjiYEsvVZUKwBLSq
-xIbIik+m71PoZgjVGF4qWltFUbMDu/df3p2p2isvdosRZFM4BV0EeF6gv59VI7g4
-idRxXcSsdJWX/nsruUBQAzTwnUrRRX0+xDgVLWukvV/DuiUNL260mAvXUY12DH2Y
-EL+5RhBYGtqHSgEaaOyplUAhKFVR362QXR4iQajXHOhn8PDkRwdd+gkUVJeZKI8w
-bHu01lchGGqJvLvppnb/nAPBVKyQj+YNUZq97PWtWe7xU9P+Xtnj4GtDP7mTJsLN
-bjap9zcIxFYRWorwa4AhKUC5
-=XfzG
------END PGP SIGNATURE-----
-
---=-vUx7XAWhJhzbN/CaPMx2--
+OK, this seems a pretty nice mirco optimization indeed, can include it.
