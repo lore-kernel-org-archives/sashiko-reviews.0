@@ -1,95 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796394235;
-	b=UTEwTFf9z4gzi5jNKiOv51GYRtvWQLaW8+IqM/pP17k/xMXVEdC6EzA7PhffUgAR9j6w
-	 kCScNCTyoUM2OuzBCuFp1SCCIhgrZW//WGTwyM1KI5M9OEhCgWJ9hvv2+xhq9s22TUQIN
-	 tCAiYsqKBvuiDAG1QY7NGqU1mO1z7BpHIqnADcXOqK+2ufTneb0ycxj4vDS0IgfD2caav
-	 TA3W7MSDM9KixVdQk/LaqdN4SKzbRYpsicOq9NOjV5n0o6X0UfceCTM9n6kq9T0v0t1AE
-	 48Z1dRWZbi2kQk2SPljciTOcgeuW6PE5q3w5gNdv3N4pgHFZaSus0FyyJm+p52tZ4pg==
+	t=1796395677;
+	b=j57gFmvBU0kDIcM73NzK8uE+DBD7RE4myb3HlaC2sKC6ItQjVKGFeTtH21cVdtbmg+Ik
+	 8m50LOUjL+a08cVOJMXhRFrke607ilxNGIjOUzRX4tIx5ub8J9nGNj6NAyjqS+/1+jBDU
+	 thM6hLUnRRar39Fxve8HYRAX1RAfVaSK4pTieaVtyxL/Zmh9pB8o5jEbP/JpprD+bJmuV
+	 7eCKymy2SB3faNQbKCA0qtsJfeuiUyPXbkvjLVULesM9i2G67xlxJVBDVRq8gKXjvdOL0
+	 xsSlNsVYn1r2uSrtnoz2oOPMFWbULGmJJSuPJdB2iBeepSvOFMJeTsdvr/I5Noek+YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796394235;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=YZNXpSurwJ8ExwzJ0YOpBmG4itrkHE6BlwYwn/iArIU=;
-	b=oUpZOo2CHP2hdSHZd1R+6++CGsgTGA9m0F6b8SDE4DryvMoW+wJYOLWAgirbU70elBYT
-	 fMhc51PFWGZ+ZJGSCNHQgePJnu/YnScRg8m/oiSLlXi+bnt4n8fK4Qk8wgLaLfZxm3vQt
-	 PF9mf0+SvUAqc3JMR9Vsdk6JDUwiRUGbNYb35w343Hogu30MNIpXJAFblq6jYKbUPDQ14
-	 cILMmcUBRUEQ9aLdduRyINh6Tr8ByenY6MtfGVoDoUvmlcXYUFnTDKw1Qcu4LvxRkMyCp
-	 X2Z+mQeHIMBKvUv+1DURx0ZkrjTQlaPXj4AmQNZDCiScp9gKHHywai7aOxNlnp+Q6sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395677;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=AdsuF3wZMRM8JYh4Cz8lx4t4fCglgyVzAISoDiYWPfU=;
+	b=RdHX4oQXQL+Wa3ZtBGwpPFk1CH1VCDS/JUai83IxjfXy9o3OF8vyCA5Hs11hR53RwW1C
+	 Vfu/ssLl7KSBf9B2pkxp0/96UxPca/4c3kRRG+aZ4Vw6gGhAj/GfyHCHT1zaqaXAY1XUP
+	 swIU2CT8hlxFoQ9sIJTz5j9HSMwt31WTArJsWoqYAIhTuqGUCxT6mwE9gOJacmMDaBi/v
+	 LuFGH5gAfGrjGfw6JEdp5+ESRoZFADKpl5cCmY/3oHc1PPwESiDV5vQWzPz6eCMHwgFPl
+	 GnavedQ00ncQUYqL6jKjP3L0NA+Ov3qBuFGz/CLb3J0Bul5Uc6QBAFECD0qYUa+ixwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=N8nfSVJJ;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5d9wnWB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C20E4606A33A
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 14:23:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C20E4606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A41C606A32C;
+	Fri,  4 Dec 2026 14:47:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=N8nfSVJJ
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso1469877f8f.1
-        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 06:23:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796394233; x=1796999033; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YZNXpSurwJ8ExwzJ0YOpBmG4itrkHE6BlwYwn/iArIU=;
-        b=N8nfSVJJDD4dVUpqhsvdisTr2206oNpRjs7zpNxGFAsyeHGzDnKHWn06DWZizqi5hr
-         0SB/QtHZmpI8u5NCaPEylGNa8/LVea+ljmr4NsKs2XIvfwO61vSy8D6Y60VEH7ohHZQo
-         0r9f+ej39VSb4hibz4wLTkGL+oBVlZ8BQnYg/DAwMjhAwnbOgkS5SvAPUnt5gZ/2WsBS
-         AAHXgqFa7oiovHi3KHEl7D3EM96pv8RGiHQENNZobekfmK0NSZUvHoqUIc3HqrLUpb8D
-         YQiPYlmHz8p82yHgtqeWUVlsVTnk+G/3djGxdpChWSzJYTRVUzi+EKxma2Cvk/rbHQVn
-         a5ag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796394233; x=1796999033;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YZNXpSurwJ8ExwzJ0YOpBmG4itrkHE6BlwYwn/iArIU=;
-        b=M7XuGmeWbf9/XY5jDKczN0s3qKJtUlFd9fQCqW5et8GQFD6xIga95GagF0Xx4i6z/E
-         OIkKPX4cMHxtcQgQygfEljCOChI7mgXqYFZlYQ+V3QkycfT6Qaxsd2tZFtBVrsSuK4sa
-         flEQnjykD+aaqBxflVcJapxSgJ3G5KJCqfF2drFL1w0jXGA/xmqzA8EF08YnyIRa3FHE
-         mQFYSxEvOoAlOjEmCAx2kvjTjE7a2WklJphQCTP1FUup0G1BIlaXOI2BSGuE6dUG3HIl
-         cUoIcE0rRP5UsEPPKdZXUYv3Bnt29oLZH9Ud7MNOUP1HgfhaFXGu5qquTehVinLkdJl/
-         9DwQ==
-X-Gm-Message-State: APuU4Z+li6kyv8j727+uWkqZtdCIfEil4PGwo0qwg5rZF1ZjOvgf45Bu
-	MRWjWDKQDPX5g9z/hfKCUaMbZDcbAwKP3P6Y/CKHQi86LMmFK/T376IihFHKC2pQoq0ulsjtf8r
-	oevIXa5wfu55f
-X-Gm-Gg: AZFdTZdUbPfUy91tqlasr62hmTeVsdPPFN58cRtewF/ktIztR3Zxfsq1yH0os9Banjn
-	GpMlURXl9shUjtxZziJY3NR+DLmnU2It37jnWLgNmY5439IK1AbB4OWrDrfW4hu6ctjFrfMttwp
-	Mo8dEZpTTE8CnimtK2fp99Z5YYSZnrtcY1A/jTYUwxpMF42V/fOE8CzZVYESvD+G5nMAph6In12
-	Kfy6kQJy1mWFS9VjDVHyTKHKtflK3JFKagdUGAnShYfnHEnFWPRW+B8rTsC72N2BKkMLpv3Zrep
-	TXh62X925+Tx1qymlwxBBbSImpBlvcGuay5oDu+P54fba6/YYtMz0rS5DsfysGpKAWE0/P16KNY
-	d14Xh2Zh4cXpQaoggB0m0Y1IMXWgHyIZOxLG3rAHFXE/zo2LDWHIhkaDqHsjXR6XQ9nkdZEk+YF
-	lq/nE2pVEyF5aMbwilBM14BZZZPdLPSlyCaoIkCyZzgdSWweFNPq7mWLfKjTX8XwfEhu+XrL9FY
-	2we2QaOqbmDJ1An10gKTrv7NxzwORa6Apfe1N+JBKw/UyQX447PvVXCmnjcdbGLNNXrLS7z3NDA
-	0GmLx49YXpDZQ1VuoQ==
-X-Received: by 2002:a05:600c:3b19:b0:4bb:643e:3b8a with SMTP id 5b1f17b1804b1-4bbe1a07a7dmr136306105e9.17.1796394233111;
-        Fri, 04 Dec 2026 06:23:53 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174ef2372sm5950141f8f.59.2026.12.04.06.23.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 06:23:52 -0800 (PST)
-Date: Fri, 4 Dec 2026 17:23:49 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
-	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-Subject: Re: [PATCH v4 8/9] KVM: arm64: nv: Re-inject a stored SError after
- the exit is handled
-Message-ID: <axLM9R_R3wr70kL8@stanley.mountain>
-References: <20261204-double_exception_v4-v4-0-523921511673@pereq.eu>
- <20261204-double_exception_v4-v4-8-523921511673@pereq.eu>
- <sashiko-outbox-249495@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5d9wnWB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF1FE1F000CE;
+	Fri,  4 Dec 2026 14:47:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796395677;
+	bh=AdsuF3wZMRM8JYh4Cz8lx4t4fCglgyVzAISoDiYWPfU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=k5d9wnWBvDg6agdDq1t9CF0bL7OOTWjewB8rV5x2Lp1w95V3vKB+z1wUBsvZHweta
+	 hDpEtRourffrfAIPB6297eOsYe9oZH6k3pj2t6b3jjzQiITOZJIf3X9E9csc9jNUbt
+	 VIhuExfaeJEwSTce1DmGkLJ9jM5qaH3FtUDSa1SEfoYJE+hkrEI715k5abt3dcClY2
+	 wiocU3H8+gqHej3f113IxMJ6xV1+cGhwaooPw+9ozT3R/32oG4vCmE9HzJ6Hkpaa8z
+	 ZjhRpeUQeTvZDHo/RIJg85zULa4H5BLQ9jj3xlwNmef0yg5dQv4gEwUGPSTWAsRUYk
+	 GL+G+S9mDRqZg==
+From: SJ Park <sj@kernel.org>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Quanmin Yan <yanquanmin1@huawei.com>,
+	Aveline Noir <jm5905938@gmail.com>,
+	sashiko-bot@kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: Re: [PATCH v2 1/4] mm/damon/paddr: prevent address wrap in pageout walks
+Date: Fri,  4 Dec 2026 06:47:49 -0800
+Message-ID: <20261204144750.581395-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <179636379461.1106205.2801729183986757789@skku.edu>
+References: 
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,21 +64,105 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-249495@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 09:22:06AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] KVM: arm64: premature SError flush on aborted KVM_RUN entry
-> --
+On Fri,  4 Dec 2026 15:36:56 +0900 Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
 
-Sashiko makes a good point here.  I'm going to fix this one and the
-selftest.  The earlier ones are low priority and the fix is bigger than
-what I'm addressing in this patch series so I'm going to leave those as-is.
+> damon_pa_pageout() advances its cursor by PAGE_SIZE or the current folio
+> size. If the physical end of a region is near PHYS_ADDR_MAX, either
+> addition can wrap the cursor to zero and make the action walk almost the
+> entire physical address space.
 
-regards,
-dan carpenter
+The v1 of this was describing the resulting user impact quite well.  But
+somehow it is dropped in v2.  Please add a user impact description.  Also,
+walking the almost the entire physical address space is already bad.  But I
+think the worst scenario is that this could be even an infinite loop.  Am I
+correct?  If so, maybe something like below could be added.
+
+"""
+Depending on to where the wrap makes the loop start from again, and the folio
+status and sizes in the address range, the walk can be repeated multiple times.
+In the worst case, it could be infinite.
+
+As a result, kdamond pages out unexpectedly many memory and consume system
+resource.  Users cannot stop that since kdamond is busy and therefore don't
+respond to DAMON sysfs user inputs.
+
+The near-PHYS_ADDR_MAX end address region would be rare in real.  But the
+consequence is quite bad.
+"""
+
+> 
+> Saturate each advance at the converted region end. Calculate the end in
+> the loop for now so this stable fix does not depend on the separate change
+> that hoists the conversion out of the loop.
+
+Now I think the 'end' calculation should be done out of the loop, if we will
+use 'end' anyway.  Read below for more details.  So the last sentence could be
+dropped.
+
+> 
+> Fixes: 85246435b249 ("mm/damon/paddr: support addr_unit for DAMOS_PAGEOUT")
+> Cc: stable@vger.kernel.org
+> Suggested-by: SJ Park <sj@kernel.org>
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> ---
+>  mm/damon/paddr.c | 11 ++++++++---
+>  1 file changed, 8 insertions(+), 3 deletions(-)
+> 
+> diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
+> index d7e01f3fdcdb..a0a310e7bd80 100644
+> --- a/mm/damon/paddr.c
+> +++ b/mm/damon/paddr.c
+> @@ -319,7 +319,8 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
+>  		unsigned long addr_unit, struct damos *s,
+>  		unsigned long *sz_filter_passed)
+>  {
+> -	phys_addr_t addr, applied;
+> +	phys_addr_t addr, end, applied;
+> +	unsigned long size;
+>  	LIST_HEAD(folio_list);
+>  	bool install_young_filter = true;
+>  	struct damos_filter *filter;
+> @@ -342,11 +343,13 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
+>  
+>  	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
+>  	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
+> +		end = damon_pa_phys_addr(r->ar.end, addr_unit);
+>  		folio = damon_get_monitor_folio(PHYS_PFN(addr));
+>  		if (folio && !folio_test_lru(folio))
+>  			goto put_folio;
+>  		if (damon_pa_invalid_damos_folio(folio, s)) {
+> -			addr += PAGE_SIZE;
+> +			size = PAGE_SIZE;
+> +			addr = size < end - addr ? addr + size : end;
+
+In the v1 of this, I objected calculating 'end' before the loop because it
+looked unrelated optimization.
+
+Now I understand 'end' is used here, to make the above line shorter and easy to
+read.  I agree it is a good decision.  In this case, calculatiing 'end' before
+the loop and reusing makes more sense.  Let's do that as a part of this patch.
+
+>  			continue;
+>  		}
+>  
+> @@ -364,7 +367,9 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
+>  		else
+>  			list_add(&folio->lru, &folio_list);
+>  put_folio:
+> -		addr = PFN_PHYS(folio_pfn(folio)) + folio_size(folio);
+> +		addr = PFN_PHYS(folio_pfn(folio));
+> +		size = folio_size(folio);
+> +		addr = size < end - addr ? addr + size : end;
+>  		folio_put(folio);
+>  	}
+>  	if (install_young_filter)
+> -- 
+> 2.43.0
+> 
+> 
 
 
+Thanks,
+SJ
