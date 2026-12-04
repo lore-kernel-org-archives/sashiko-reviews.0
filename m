@@ -1,115 +1,92 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414380;
-	b=z7MWvZRmq6E7s4PzWzMJXZXx2H4Hzvt014oYSbriupjqGIjHdjoFMCl9cM6TnIc2MgyI
-	 qPMrgIMj31ojWLDcidtS7lXVb9qLi6U19CmWiD0+ak7g/8P+tfyrBtRd38cNF9CGwGA66
-	 a2FGtVAa8FYen5jZoAgGnqnwHBboOc3+t+Z9Xcx9LfQNvljhDl8CYyAJZXQKB4K8XtmpD
-	 H6vkfZ7r6qOza5DBwpEs+fuT3dWuOEgM0HL6WwkEfrLBuSLABwSqme1i89RhTtGNzPj7K
-	 cPLmAWzRZzVpO6Sw1n7+odWcds0Duoymsi98rgCahxvCVKFy1GZXsp/64K2718h8WCg==
+	t=1796414887;
+	b=i7mL9RvtjanbhcQA0P1c+Tldw+cEmw507125yt7XW14hvk9lAOHd2HCnRxHCTOLssmen
+	 zeqIdNe3c7kHVAAvfM6gqXVbr7wmBc0gH63IVnycG5UOtUthrZMTpygwE1XBQe/K40zL1
+	 qToO0eL5Pe7/wJ4bt63XcxlaXLpY7osh9VHuEgXSQOk6xhQKYehHh+/wK79UNZlPXxoSQ
+	 6mpsoeINRYV/572yMzHabu47jaYAQm4h7GnPE0kxNDUPgfQK5AIrQp5dbsxlhq4cAT+8K
+	 S6TvufjycZG0VFC7XOAr6qowi80U96mm5MJrhWAEohAkH7qg1yP3hQFd/ZWIEZRic6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414887;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=wUErhQhGGOzvcHQEcQBhVdIDjMTqzx5yZs3ypc8b7no=;
-	b=fpeaUgvkUw7rDTaivp52u5vIcSOyLuhewWNurWkrxpCnB1469V77n7X5LHA7vhVA3iAK
-	 lotF1N0ZZRjFitUzSpGtj//JAzkfz6vZtkOmqWmAdNqtAFBNKY747EKRBMyOkNHdjBwEn
-	 PsA/qpp5vQTsSZ/fHAPOUQaR2O17M2XG16mhvGrGtkiuyv6+2qb7zGV3w9GM0LK5GMjwf
-	 8vraLSjUaiPbwF3P8jjGnSZssYHt8FHu3A1cZumr0A1lIpKycoqheafzmzRNZH7hYnrys
-	 BqfmWcukPbvbac0bw8EHLOqd1UB4419thqtOnlwA2LJL8l/aGY/WuLhi1jPSrt0mJdQ==
+	bh=1XH6vGBEC4tQ6t0zOog9SqpwPc4nCoB0LLhIHZUevpk=;
+	b=KZGFRQH+6oUd4vb5J08VlkdFTlDBfN2uoOdqdpaJC6ThJpSFmdom+xwYHOWKwTicQxmm
+	 r7Z2QW1BpXR950iKzoL+f+MLHt4U7VsTePclCEOby1roEPdnhlYD8Sf6+/t/ltwrD2Tqi
+	 v6KSg4MvlV7gVwLoqQHPgjNDml0OeuiZzK6edBJl86RuqPkHg73EuwSoaYgJbcILiQBkX
+	 zXbIttIR/qbQOhepD4oAeMqKiDtRgVJTegcoVpLEW2p6QGG/0o9UvBrAREP8VxC/ZHRuE
+	 Be18i9+Gt19r/Dff5XI+g0WyXFYzMn8MEd2ixeeM23+8UMwa/QH+J40MrfpkzZGWrvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aOJAiqrO;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C38xLnSC;
 	arc=none smtp.remote-ip=209.85.214.180
 Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D691D606A684
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 19:59:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D691D606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FFC606A322
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 20:08:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FFC606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aOJAiqrO
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f04f61282dso8696185ad.1
-        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 11:59:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C38xLnSC
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f052ae3c86so9197155ad.1
+        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 12:08:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796414379; x=1797019179; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796414886; x=1797019686; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=wUErhQhGGOzvcHQEcQBhVdIDjMTqzx5yZs3ypc8b7no=;
-        b=aOJAiqrOmJpCnFgBfogbyvE5DnPtRfOJqmf5Hqq7/2FlBr7HOy6QJPu1YNqaJvMKqf
-         iNxXJE7IV7R5k0OCg/NJ40nmsNBUmNMewPH5enttNgG13FsGSwK7Mhiqa7kKHeVbmTR8
-         92DG7BAFhupOZGo6+5vV2JQh6YbwiaCHZ6EXE3GbvlBhht3JnzbFBFThVVHS16OtgrxU
-         rz2nwBVfl72gyzFRXGKNpxJcaf2U4msdY89B+/6xC6QUUd4rWKIwiJiyhSGglapWNG0F
-         Xr4o+Si8ed6zLOOaceZ12Wlr8fRdkjvD/so4Q1V6jSB8IQi/6Hv7UArtRBhJl1HDTlAu
-         cjtQ==
+        bh=1XH6vGBEC4tQ6t0zOog9SqpwPc4nCoB0LLhIHZUevpk=;
+        b=C38xLnSCyaoMru3xWZOlAq4z/dbd4+L8xdZTSUt4FrhG95MErzpLlt9opDoZLz/GcR
+         8Ws6TrWXsRLC4KlPFAFzn4mebRW5rpblvRWlcmn3+iJed0YbpreFQ/sSI8/s4+BhrnvJ
+         jNik0P7dRAVIk7ypfKkBrWEawNPtjbNDqMSCADPoHEtv6sN56lwXlvogZjl3vAvQMl2d
+         QojyBjYnDL/TQiZLrdwk3+ry2JCm2Tb6C5xLOF3rB1w+RQdaTJGlsmqQfDMAQjdko0E/
+         FhxOG3nEAUK2puoBBou3SG3DVKw0Yb12LxvXiQ97eSotGuJhwTy5MwrUReicRW5voJ0h
+         5htA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796414379; x=1797019179;
+        d=1e100.net; s=20260707; t=1796414886; x=1797019686;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wUErhQhGGOzvcHQEcQBhVdIDjMTqzx5yZs3ypc8b7no=;
-        b=x1y3C0i7RxWfg6X2IB0ZIYgZ5/iAPl13Y0INAv1gEgtlIxnk8vP81Mwef2HwUSb+BK
-         I3My7RjefNr8dXARAb7EbSk5kSXWwXNzcShcU77cf25FMSeiNVhMsaGJzWSqlJeKDmNt
-         s+DP8t7b4+h5rUb3ZKURSggf91kAqCuESaEN2aL7RXQTQJPIczF1OQNRsVZBsrLNufvx
-         KOeAUnVxOTVlfaIhdNu+fkVBGKYep5grrgBZ7WdIuZ2zc11tlKdb6TsVuQNTRiehexO0
-         YWmrfRY1DDSGCD+g0Ggi+Go4mIAX8f6oxCsGCTSPXh2QotyPUlOhuGpgPqG/Blwfb6FU
-         JLGQ==
-X-Gm-Message-State: AB4q+uEuAUCLJ1p5WZq4k/B7vsH7bpjo0ME/79MdP+LO1P+ED6rlzjFM
-	ed9kAfW/mGRvjKVV+1oAqxUFCyCe6qdeDsptTPl1kJLTjlGtmhgueu7692anQ425mMM=
-X-Gm-Gg: AZFdTZe/wF3RY7SbULbNOgSO9DGMfe/HB2gqjOJjUQegMvrMOpAB3o4A+PlTN754CwZ
-	oexNwj5w3JOFmQMTgExagXtPSKdUUZxmZ8ZsJVlMGVe6sGxXdRToGD+PcEW+8LDwZTdU/iMiWK+
-	ee4dxi+PuOjZETIbHWuLb01XyA/agKfZnPdxGHZw7YG9t8qdyO6+vYyxVHBBePC7zVnNZY3NgGR
-	t7+asTzl1lBUjnlHk259E6Fa3tGzmUnxpZjyst/3CoRWaCE4lhVSfdOqLYSiIfx2x16ufbFeahy
-	0ZGR/cRfgPoNWaWNnwWCCRcCVcu/cgZdcOWlKsGST23eppaiSS161PNhSTy7Dij8qNQ80cLXTcC
-	PBJLoTaeic4pEurf10QXpnfGjhk6Ps0dFQDyw3ASMtOH1JIdWpJQq/BuUoQ8cx1K5BVvKX78f89
-	1tdY2qN1jJvrQK+XGDNWukCGLPoIikiXzKn6bA25BcfQ5RpWOhj0cmv7+CYtmJuTXA2ObLdmvUA
-	Ln1qYx2CaUUNYIC2gqJsor4KGsN+YeJQmueoP0m/nI1ceUvAEFPIUMbfe7BJXWbRYxvriy2EGma
-	PCwSMhOJLp/buEi0n2I2ItIRYzKHqhHOTejXt+tVhHE8tWrqgLklbP8pIfGx/zb8+SLPxQ==
-X-Received: by 2002:a17:903:37cf:b0:2ed:c9bf:9570 with SMTP id d9443c01a7336-2f1ba174bf7mr29494915ad.26.1796414379058;
-        Fri, 04 Dec 2026 11:59:39 -0800 (PST)
+        bh=1XH6vGBEC4tQ6t0zOog9SqpwPc4nCoB0LLhIHZUevpk=;
+        b=dLwepk48dKtoh+hJqPq+LGif/uXWCTHoeBKInov6cW+Q5aEgbiE5upvRZpFDI9EyMc
+         c9XzGCYZQ+CFCsNuNrPUj9lLT7JGnKusqg/r6AU4pz32qgJrceTwVGQL+8nvVrRQY6EA
+         bqi5hW3JJRqDbQkdOJjtXnnAKR0KA2GqkrJlFvPrUxlNoEBoJXvSC7WB3dVsxcn72MsW
+         ocML5BUlmob6ALjRHxPuY+ZGJ0ssfsMSMNp2ZPwo54pHwBzqhgptVkdLrGl0YnUk/HFX
+         L65BOHm9cK9QjdSAEhxSHP14gioViTtE11dvwmObb1ZbpN8TCjul4jPn0/kkbMNufNHM
+         ZyWA==
+X-Gm-Message-State: AB4q+uGJ7DXhwKje4hZzHXhFRR+BWiwQRXIzKe9G10EcrqDVKrKyvOtp
+	31msi+j/3Lr+DV7WiIxWR3XPQ36R5EZkTvHpPi9OaVspk4ZHKAFJemo4Zh3FM44PwB4=
+X-Gm-Gg: AZFdTZddhCPPIZ0MIOhNVPJLmiOrjqLM0VpYLB1x5Lg8Ov5SruQbLLw9oFxmWT3eegQ
+	XhGTJNkgputPnGuMYtJ958N0hdWju9P1FVJjCkSEmO78pVwEXtPpwX6tTg0gXTXa2RC7gMjyydQ
+	f2s83OVkxMbdF16CTOD6MZud8O/CcdvW763e3vLmF67gw+kF3MlHvC+eIa//XhOIJ9gqh8Nf/OM
+	FLSUMYSETSaM9v5JQ+tJY6RftbeDcdh7MdFLMrsmJVaESJQJsIduoPquxd6mPifIstggUIBkPhy
+	ccaF/DEMq1uNVqgNeFn9c7rLlTKGVDDtWdJ1UR40uxaNu06xiC8vYtqOki37VagBp8bRMNO6WeM
+	rE5JtNbP452TMI94zDvFW2ofJ9vIKi201CffUArqlYoGGL5ysHPFIBiAZyd03WoLWVrUFTbuRfS
+	4sZ+fvzPZCewMqF9VH3mDLXWSkvxuig+v4Ba4XH9Kr34ggsU1MYnrUT//e+wLR4qw5BxUEz1oWf
+	mk9QimQasJja1LHa9vbSwLr+K/IUVLf6Md5xSlnNora94y5ZKxdZL6jt/y62qwNclyLQHQZJXtn
+	e7fCRVgdnFEZVt5/d+IYDzHGNivnY++7wy5Ilg401Ugo8B0ozWIamwOMBdOHf+ZVOvIu
+X-Received: by 2002:a17:90b:580c:b0:3b5:32db:12a with SMTP id 98e67ed59e1d1-3b5e05d62bamr2447456a91.19.1796414886366;
+        Fri, 04 Dec 2026 12:08:06 -0800 (PST)
 Received: from KASONG-MC4 ([101.32.222.185])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b793f035sm18033425ad.45.2026.12.04.11.59.27
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm10909061a91.12.2026.12.04.12.08.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 11:59:38 -0800 (PST)
-Date: Sat, 5 Dec 2026 03:59:25 +0800
+        Fri, 04 Dec 2026 12:08:05 -0800 (PST)
+Date: Sat, 5 Dec 2026 04:07:58 +0800
 From: Kairui Song <ryncsn@gmail.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
-	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	damon@lists.linux.dev, Ridong Chen <ridong.chen@linux.dev>, tj@kernel.org, 
-	mkoutny@suse.com
-Subject: Re: [PATCH v8 16/19] mm/huge_memory: mark folio as accessed more
- accurately on split
-Message-ID: <axL57yltmLTcHPY0@KASONG-MC4>
+Cc: Kairui Song <kasong@tencent.com>, damon@lists.linux.dev
+Subject: Re: [PATCH v8 00/19] mm/mglru: frequency guided promotion (MGLRU-FG)
+ and flag cleanup
+Message-ID: <axMcAsAgUDBXHY4T@KASONG-MC4>
 References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-16-64f81c876c15@tencent.com>
- <sashiko-outbox-248708@kernel.org>
+ <sashiko-outbox-248753@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -121,116 +98,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-248708@kernel.org>
+In-Reply-To: <sashiko-outbox-248753@kernel.org>
 
-On Thu, Dec 03, 2026 at 09:41:30PM +0800, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] mm: __split_huge_pmd_locked() re-enables IRQs under
->   flush_dcache_mmap_lock()
-> - [Medium] mm/huge_memory: calling folio_mark_accessed_vma() on non-LRU
->   DAX folios
-> --
+On Thu, Dec 03, 2026 at 10:39:15PM +0800, sashiko-bot@kernel.org wrote:
+> Sashiko has finished reviewing this 19-patch series:
 > 
-> commit 10c876791c125736457511bf876f07949b94e3a5
-> Author: Kairui Song <kasong@tencent.com>
+> - Patches 2-4, 10-13, 15, and 17: no issues found.
+> - Patch 1 ("mm/memcontrol: allow update of LRU statistic without..."): 3
+>   potential issues (1 Medium, 2 Low)
+> - Patch 5 ("mm/mglru: make generation page counters atomic"): 1
+>   potential issue (1 Low)
+> - Patch 6 ("mm/mglru: skip the flags cmpxchg when nothing changes"): 1
+>   potential issue (1 Low)
+> - Patch 7 ("mm/mglru: frequency guided workingset promotion (MGL..."): 6
+>   potential issues (2 Medium, 4 Low)
+> - Patch 8 ("mm/mglru: make folio lru referenced times count a ge..."): 3
+>   potential issues (2 Medium, 1 Low)
+> - Patch 9 ("mm/mglru: move add/del LRU size accounting out of lr..."): 1
+>   potential issue (1 Low)
+> - Patch 14 ("mm/madvise: adapt for LRU refs based operations for..."): 1
+>   potential issue (1 Low)
+> - Patch 16 ("mm/huge_memory: mark folio as accessed more accurate..."):
+>   2 potential issues (2 Medium)
+> - Patch 18 ("mm/mglru: folio LRU refs based active/inactive numbe..."):
+>   1 potential issue (1 Low)
+> - Patch 19 ("mm/mglru: make folio_inc_lru_refs lruvec lockless"): 1
+>   potential issue (1 Medium)
 > 
-> mm/huge_memory: mark folio as accessed more accurately on split
-> 
-> This commit replaces folio_set_referenced() with
-> folio_mark_accessed_vma() when splitting young file-backed huge PUD and
-> PMD mappings in __split_huge_pud_locked() and __split_huge_pmd_locked().
-> 
-> > diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> > index 415df65c14bdc..e9f9b924e08b1 100644
-> > --- a/mm/huge_memory.c
-> > +++ b/mm/huge_memory.c
-> > @@ -3112,8 +3112,8 @@ static void __split_huge_pud_locked(struct vm_area_struct *vma, pud_t *pud,
-> >  
-> >  	if (!folio_test_dirty(folio) && pud_dirty(old_pud))
-> >  		folio_mark_dirty(folio);
-> > -	if (!folio_test_referenced(folio) && pud_young(old_pud))
-> > -		folio_set_referenced(folio);
-> > +	if (pud_young(old_pud))
-> > +		folio_mark_accessed_vma(folio, vma);
-> >  	folio_remove_rmap_pud(folio, page, vma);
-> >  	add_mm_counter(vma->vm_mm, mm_counter_file(folio),
-> >  		-HPAGE_PUD_NR);
-> 
-> [Severity: Medium]
-> Should __split_huge_pud_locked() call folio_mark_accessed_vma() on
-> non-LRU ZONE_DEVICE DAX folios?  __split_huge_pud_locked() only reaches
-> this path when vma_is_dax(vma) is true, and __split_huge_pmd_locked()
-> below also reaches it for dev_dax and fsdax PMD folios.
-> 
-> Because DAX folios are never on the LRU or in cpu_fbatches.lru_add,
-> PG_lru and PG_active stay clear.  Under classic LRU, repeated young
-> splits (such as madvise(MADV_DONTNEED) on a sub-PUD range followed by
-> re-faulting) alternate between setting PG_referenced and activating.
-> 
-> On every second split, folio_mark_accessed() calls
-> __lru_cache_activate_folio(), which takes local_lock(&cpu_fbatches.lock)
-> under ptl to scan cpu_fbatches.lru_add, clears PG_referenced again, and
-> calls workingset_activation().
-> 
-> When mem_cgroup_disabled() is true, workingset_activation() adds
-> HPAGE_PUD_NR (or HPAGE_PMD_NR) to pgdat->__lruvec.nonresident_age,
-> skewing refault-distance calculations for real page-cache and swap
-> folios.  Skipping it for ZONE_DEVICE folios would avoid this.
+> Detailed reviews have been sent as separate replies to patches 1, 5-9,
+> 14, 16, 18, and 19.
 
-This is a pre-existing problem too, zap pmd will call the same
-thing. The consequence is again, barely observable performance
-change, we should fix it seperately.
+Very interestingly, the code didn't change much but Sashiko suddenly
+got very suspicious on this series. Maybe the model or prompt changed?
 
-> > @@ -3235,8 +3235,8 @@ static void __split_huge_pmd_locked(struct vm_area_struct *vma, pmd_t *pmd,
-> >  			folio = page_folio(page);
-> >  			if (!folio_test_dirty(folio) && pmd_dirty(old_pmd))
-> >  				folio_mark_dirty(folio);
-> > -			if (!folio_test_referenced(folio) && pmd_young(old_pmd))
-> > -				folio_set_referenced(folio);
-> > +			if (pmd_young(old_pmd))
-> > +				folio_mark_accessed_vma(folio, vma);
-> >  			folio_remove_rmap_pmd(folio, page, vma);
-> >  			add_mm_counter(mm, mm_counter_file(folio), -HPAGE_PMD_NR);
-> >  			folio_put(folio);
-> 
-> [Severity: Medium]
-> Can folio_mark_accessed_vma() re-enable local IRQs while
-> flush_dcache_mmap_lock() holds mapping->i_pages.xa_lock?
-> 
-> On 32-bit ARM with CONFIG_ARM_LPAE and CONFIG_TRANSPARENT_HUGEPAGE,
-> flush_dcache_mmap_lock() is xa_lock_irq(&mapping->i_pages).  When
-> munmap() splits a file-backed THP VMA at a non-PMD-aligned address,
-> __split_vma() calls vma_prepare() and then vma_adjust_trans_huge().
-> 
-> On !CONFIG_SMP with classic LRU, if the folio is already PG_referenced,
-> inactive, and on the LRU, folio_mark_accessed() calls UP
-> folio_activate(), which unconditionally re-enables IRQs:
-> 
-> __split_vma()
->   vma_prepare()
->     xa_lock_irq(&mapping->i_pages)
->   vma_adjust_trans_huge()
->     ...
->       __split_huge_pmd_locked()
->         folio_mark_accessed_vma()
+It took me a while to go through this, only two or three micro
+optimization suggestions are good to have, other are either really
+tiny nits (e.g. commit message should include some prepare info etc..)
+or pre-existing problem that are orthogonal.
 
-OK... this just indicates another pre-existing problem IIUC:
-
-__split_vma() / commit_merge() / vma_shrink()
-  vma_prepare()
-    flush_dcache_mmap_lock() -> xa_lock_irq(&mapping->i_pages)
-  vma_adjust_trans_huge()
-    split_huge_leaf()
-      __split_huge_pmd()
-        mmu_notifier_invalidate_range_start()
-          might_sleep()                        /* sleep in atomic */
-        pmd_lock()                             /* vs ptl -> i_pages */
-        __split_huge_pmd_locked()
-          folio_mark_dirty()
-            __folio_mark_dirty()
-              xa_lock_irqsave(&mapping->i_pages) /* self-deadlock */
-
-Here is already broken. While calling folio_mark_access is quite common
-under PTL, we are actually not doing wrong thing here. We need to fix that
-bug instead.
+I think I'll send out some seperata fixes, they are not depend on or
+being depend on by this series, and a v9 just to slightly adjust a
+few commit message and include a few micro optimizations.
