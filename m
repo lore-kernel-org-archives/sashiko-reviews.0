@@ -1,58 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398855;
-	b=nksqvdTVsETdDhOynWzmjySQtapOt/tLzBi6y6Z2bdovwkpfUiPn/htJqVAKTgonzije
-	 C/RvAmZsE3ASIxVY4sUe1V6/EFgVUIr6PcSEb2YhCO8YeKb0IFZaPzHmXJJFBEBE3tT9o
-	 6IoztO+Ur/OrRViScxwVQ2n/cEsd7L/9eoO1zhiglRlgJOBofadTBdGC8D8P+GvkLH/wJ
-	 rk7BeeCsiQHEOwIy0nuqi2dFRFXk3sktacZpLSTxe2xxwQn13Sv8r8JLBv7Z90NyDv1LO
-	 POPC/EzWxCglfc6iKGROPcorVpHdIK0c5YLejXVot/9kb9obThV8hJAitVzfDGVw+dQ==
+	t=1796399180;
+	b=jlJkH6QcItWD0l+ROyvaN+iV/Ko4WrlIh0l1rtQ1grYOWi4PklQpjZ1F/esSMqVDSvkT
+	 PIuFD6cSwB73yy/VxnP8v9au6UzsypNSWb5zwUQtJkYPW8eclmkvKEHGON0+Q63GAnma8
+	 kFHKuuxXuRbm/HPGXuoULMkDlw/VxYoiAoLWQXlN2GaJkVPQMn7Ingri15gU+F83Mn5w+
+	 HU60GsRU7Y7Dz4b08vl3/hQ00iGE/oL7E3vF9GXwXZva2wFz2KIsJtF3G8Fn/NM/2FJ/w
+	 9HSa9dJR6r+Y7pqiC+ECUtMLGrdqcR8gZINaj7I4HFntmrXEjW9/ffUu6iZWqkQdUWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398855;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=vjNPtYn8u/7tMGB87vubScWfgt/C2DXWSIwJ5V5JnUI=;
-	b=DKkfRcFTAUXdRPmCe5LKZJ1Xj+38aG0H/Od+EWBRz56ZvaJWVsdwva2a7brxRLFq41OL
-	 lsARFgeNwKwOVF9VeXsS5Kbp0IafjHfbZdRtLg7nCD3RNo52mqOZ89ClpJDRx3xAWPpta
-	 MDx++tDr9BKz5qJUJlH8DiOZ1Od/T1cWsKmP90VvpUQT94fgxv9NBWZfwhzGEkCyXcvM9
-	 ZG2GAY7uWVPbdqdqeNlqQy3V1tzDTndTDjLcQTvnMkdH7/DWkM0NCFGYHkqnkUza/JfdY
-	 6Oud80kPKp95TSLUYRWmpkEyLgAdgXggZhvFHVTHzUWtIRfA6Xho+QWLIUNHR0Dshog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399180;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=wqD3Hucb4Xcwf2RzNpK4Uoz0fQmdkob4lkC3Sgpmja0=;
+	b=sQIVYwv9zKyRKob9UVPBrj5fCcZoSWIjB1Nn6KXgCaC0DWhj7bJj56Fe9KvDxVmDoSLb
+	 E1hOfdfGvyczEHcpXqLtRc5z6hZxkGYCA93k4bi8zp1IeJPN6Hh9ojJrS9+uyEytkbaJ+
+	 r/IVQVi6JNoeY9Ty0aoKViz34VBezMF31m/XfauN3tY+YJehNFl2yYUrJLqstM5JaffYz
+	 vbJUlAbR5pXD0ggZVXGFgoA3xchTyNJi8mb6pOuK74fDgiAet3BmXCvu/qtlTbY6Fkv8N
+	 AC2b0DUat3+niMmPGR72hGukvCK8FVzVL943vtSuqMIGkeWbOM+zZqXTS9wLl5bA9AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=nxy5WbhO;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gTGUKxW+;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A2A1606A32C
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 15:40:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A2A1606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743E9606A32C
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 15:46:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 743E9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=nxy5WbhO
-Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id A0BC51A02E9;
-	Fri,  4 Dec 2026 15:40:52 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id A0FD120015;
-	Fri,  4 Dec 2026 15:40:50 +0000 (UTC)
-Date: Fri, 4 Dec 2026 10:40:49 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, sashiko-reviews@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] tracing: compare named histogram expressions
- recursively
-Message-ID: <20261204104049.1216a2b7@gandalf.local.home>
-In-Reply-To: <179633347054.69950.8886355849048927258@skku.edu>
-References: <179633347054.69950.8886355849048927258@skku.edu>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gTGUKxW+
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso511440a12.2
+        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 07:46:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796399179; x=1797003979; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wqD3Hucb4Xcwf2RzNpK4Uoz0fQmdkob4lkC3Sgpmja0=;
+        b=gTGUKxW+TLjxo2/RrXAqdnY5Nt7O5lVmyqU6rL9/306IqyG1ZBSqSjy2UABIYYYQhI
+         S8w2inwquH5Y/qlDNkJumAvf7GcHpAAcT+1ss29x32Fx/jy4ZtLRdBqHgUFap0dSu6Hh
+         CRPpl5dp19TN+S36lIJlpyi/LQw+hQHIoq3OraI33LraECRdqK7kprmQTRWpl5bjVNyL
+         FXidANUqTKX4QZDsXGP4CML27KeBExqBcBAd42QS6adW+k5Qyt72+rjlmf72LE5cEQfx
+         Qmc0OKZkjvVcQv71jcriuONO1XEwEB+fgAN99GWc1BVGAtnDFKqKIMHoykMd2sRlkThL
+         DpRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796399179; x=1797003979;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wqD3Hucb4Xcwf2RzNpK4Uoz0fQmdkob4lkC3Sgpmja0=;
+        b=h6MM5pa5OGEKJ+LdgQ4lT++QE/+sGYz+x7uPnm5Ak1AolYWLEP6OYJHzPMMbW70SpJ
+         xbfqADLijVYuevRoUfPEF5fmZF2CmEJSHnHmoZMF2I53fpWzthxeHMfnpSmtDMbauMNx
+         iHwxOL0AmyAyZrDQraauyVKbClWEezdfeO6rHmAN4txbRh8fR1zwpyWwtqIvYAPZRl3a
+         av3M+BJlKqEXolfEN/KcLcD26vLg887Fbto5Iq6zL92ouPRUXqajlIJu0RMcD5bPuJn2
+         f9F0g6fMYnwVM/Sus45d4F0WS2mhB8y0QxPD6PM1p5dvy83sDpVBZOWBz8n+Ay/Rt0Ge
+         3oxw==
+X-Gm-Message-State: AB4q+uF1fAnGcMWIg+TD6GQ10KT9ev8dsvJU/yLmTOyTMBSXE+S19dvu
+	LG+RmgKAVamGEyM33H+G8xCus2n7UbTBXpeyGDrGDUalWSKVT986mDGyYRHzB+2SvdQ=
+X-Gm-Gg: AZFdTZc1IwAHjfhUTRlhoJ0cYr1xY3f/62VuAZZJsdUZNMRQGgXIXD2S0FO0wZnUX3u
+	522YCtPgeFMcbRHLOFRtrH44lxuLuG/qeL3nc4DhBxxDTe1Gma+dWbQKikKAMHDx4zTio1DImZv
+	xbZgrNTLjMOqdX5SaxdG3nfJEgj2YbHlJQSHvw5OLp/0n+ZuZs9fUlsrNtYPAHJ7sI+9e3i/xV1
+	MjCTkcNVu808rrTU2keMJzEmqcu8HnCnL47VJuiHy6yaQRSOfQDzRjssb47s20hiOujgq5iUUVU
+	IskY3L2b+FM4i3OgsVwmW0jswxf3tIYYGXa54Wtau0BSeRtnciV7m/CeDKZwxwGJ8XgFboJkmRn
+	B5z1mipqEgWK8DFAawDQXMJZq3S4JLITf0voj+c0znUsEQ/mP5JJdV4mVWDAS3GfJqskvvZ2k82
+	CccDEW8Kew06nArLm301paOyrGsQC1TzjEKHYqgKd0tta37tPdwTHFWhehs4ijPMGIqPoWo7FB8
+	3Jj6WNx8qZVe3poY9l5YPGp31xQYKygEXeeD7U9FvbY7WHdXT7rxr+cM2KOeoRUCSoL8YrOKR0W
+	dTB2hQRAj0FD8Hw9tE9m5Viaq+p2G6nhDW5oOis2a5JZ7uW51Aw4ilYN86s+HN4hpkIq
+X-Received: by 2002:a17:90b:1e53:b0:3b5:32db:117 with SMTP id 98e67ed59e1d1-3b5e063e1f3mr1937961a91.53.1796399179296;
+        Fri, 04 Dec 2026 07:46:19 -0800 (PST)
+Received: from KASONG-MC4 ([115.171.41.91])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d9893asm9865215a91.16.2026.12.04.07.46.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 07:46:18 -0800 (PST)
+Date: Fri, 4 Dec 2026 23:45:58 +0800
+From: Kairui Song <ryncsn@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
+	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
+	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
+	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
+	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
+	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
+	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
+	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
+	damon@lists.linux.dev, Ridong Chen <ridong.chen@linux.dev>, tj@kernel.org, 
+	mkoutny@suse.com
+Subject: Re: [PATCH v8 07/19] mm/mglru: frequency guided workingset promotion
+ (MGLRU-FG)
+Message-ID: <axLSTpgRQRsf2W91@KASONG-MC4>
+References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-7-64f81c876c15@tencent.com>
+ <sashiko-outbox-248582@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -62,166 +119,388 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: A0FD120015
-X-Stat-Signature: iz9bafjaxyyfj3ci1hi1pr6wyhqmk5rt
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19zQvWyvcMNxElUlJCelA0nDCkWLHw3GYQ=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=vjNPtYn8u/7tMGB87vubScWfgt/C2DXWSIwJ5V5JnUI=; b=nxy5WbhObNXgHprWciKcJz1GRY/XmfF38Zs2fGS8b2eqbKIrI9FygC5ha9uLt6Sc69d1q6ia1ib5VTWixmzvimXsucBKUkpPkL7OyPGEKjDcnJC6DRQytKelyniCsNs4ZsIqZ/lff/Fx7bwskpU6Kjy3n9foNA5KkF904ntSTlY=
-X-HE-Tag: 1796398850-796119
-X-HE-Meta: U2FsdGVkX19FzhIfDGh3K+fQrUoJT0ZC61BUFf+DTF8o18+L5mo+dYKx0x6g5FMu3vDzeFJUL+C0k3wsF5m5lwsXAa3vVDrdT3A3oTGiGfhW7muMkbj+5mHnVRvJYCYucrLplsaBrIwGXQDpxUkiKWSVPzQwQA6OThhGN865wgKMJ0C2Bhs2sOSFKLBCZVp0Cx5SR8wB77f3satDaIKA9x2tqVtjEKu3BsTqNFRw6Oc5phvtlljMkSccu/5osEpIRf1KdsDaG/BLUIQnkVZB8pSQQsFVHZNU/dPvFYH85CcEmCvSQfaE9Rm0oaIouwqo1jcbb5tO03OYUUj3RJ0Uo2zYlNTEgkiv
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-248582@kernel.org>
 
-On Fri,  4 Dec 2026 14:07:43 +0900
-Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
+On Thu, Dec 03, 2026 at 07:59:33PM +0800, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 6 potential
+> issues to consider:
+> - [Medium] mm: folio_inc_lru_refs() splits nr_pages on dying memcg
+>   during MGLRU disable
+> - [Medium] mm: missing barrier and max_seq recheck in
+>   folio_inc_lru_refs_walk()
+> - [Low] mm/mglru: non-atomic refs cap in evict_folios() can clobber
+>   concurrent access
+> - [Low] mm/mglru: folio_inc_lru_refs_isolated() cap overwritten in
+>   evict_folios()
+> - [Low] mm: folio_inc_lru_refs() loses promotion hysteresis when
+>   LRU_REFS_WIDTH is 0
+> - [Low] mm/mglru: mislabeled generation columns in lru_gen_folio_seq()
+>   comment
+> --
 
-> Named histogram matching checks only the outer hist_field properties.
-> Different expressions with compatible wrapper fields can therefore share
-> the first trigger expression tree, which can read beyond records of the
-> second event.
-> 
-> Compare the complete operand trees before sharing named histogram data.
-> 
-> Fixes: 100719dcef44 ("tracing: Add simple expression support to hist triggers")
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> Changes in v3:
-> - Ignore the presentation-only field name when comparing constant fields,
->   as identified by the Sashiko review. A folded constant is printed as a
->   literal and reparsed without a name.
-> - Rebase onto trace/for-next.
-> 
-> v2: https://lore.kernel.org/all/179632407670.3855722.5777623149223641405@skku.edu/
-> v1: https://lore.kernel.org/all/179620737571.2194197.15463715908322121429@skku.edu/
-> 
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
-> 
-> A reproducer is available on request.
-
-Yes please.
+That's a lot, I took some time to look through, and they are either
+non-issue or pre-existing, and in fact we even somehow partially
+fixed part of them.
 
 > 
->  kernel/trace/trace_events_hist.c | 66 +++++++++++++++++++++++---------
->  1 file changed, 48 insertions(+), 18 deletions(-)
+> commit f60ab4b20362a3e3a11b61fa80e017171cf6f339
+> Author: Kairui Song <kasong@tencent.com>
 > 
-> diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-> index d4702ad4e003..67cdf64f06c2 100644
-> --- a/kernel/trace/trace_events_hist.c
-> +++ b/kernel/trace/trace_events_hist.c
-> @@ -6474,6 +6474,52 @@ static bool compatible_field(struct ftrace_event_field *field,
->  	return true;
->  }
->  
-> +static bool compatible_optional_string(const char *str, const char *test_str)
-> +{
-> +	if (!str || !test_str)
-> +		return str == test_str;
-> +
-> +	return strcmp(str, test_str) == 0;
-> +}
-> +
-> +static bool compatible_hist_field(struct hist_field *field,
-> +				  struct hist_field *test_field)
+> mm/mglru: frequency guided workingset promotion (MGLRU-FG)
+> 
+> This commit introduces frequency-guided workingset promotion for MGLRU,
+> encoding PG_referenced and PG_workingset as the low two bits of the
+> folio refs count and adding unified folio_inc_lru_refs*() helpers to
+> lazily promote hot folios across generations.
+> 
+> > diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+> > index a86f680f12571..3cdad5765b58d 100644
+> > --- a/include/linux/mm_inline.h
+> > +++ b/include/linux/mm_inline.h
+> 
+> [ ... ]
+> 
+> > @@ -325,27 +351,28 @@ static inline unsigned long lru_gen_folio_seq(const struct lruvec *lruvec,
+> >  	int age;
+> >  	int type = folio_is_file_lru(folio);
+> >  	const struct lru_gen_folio *lrugen = &lruvec->lrugen;
+> > +	bool workingset = lru_refs_is_workingset(folio_lru_refs(folio));
+> >  
+> >  	/*
+> > -	 * +-----------------------------------+-----------------------------------+
+> > -	 * | Accessed through page tables and  | Accessed through file descriptors |
+> > -	 * | promoted by folio_update_gen()    | and protected by folio_inc_gen()  |
+> > -	 * +-----------------------------------+-----------------------------------+
+> > -	 * | PG_active (set while isolated)    |                                   |
+> > -	 * +-----------------+-----------------+-----------------+-----------------+
+> > -	 * |  PG_workingset  |  PG_referenced  |  PG_workingset  |  LRU_REFS_FLAGS |
+> > -	 * +-----------------------------------+-----------------------------------+
+> > -	 * |<---------- MIN_NR_GENS ---------->|                                   |
+> > -	 * |<---------------------------- MAX_NR_GENS ---------------------------->|
+> > +	 * +------------------------------------------+------------------------------------------+
+> > +	 * |     Accessed through page tables and     |     Accessed through file descriptors    |
+> > +	 * | promoted by folio_inc_lru_refs_walk()    | protected by folio_inc_lru_refs/inc_gen  |
+> > +	 * +------------------------------------------+------------------------------------------+
+> > +	 * | PG_active (set at isolation or refault)  |                                          |
+> > +	 * +--------------------+---------------------+--------------------+---------------------+
+> > +	 * |     LRU_REFS_MAX   | LRU_REFS_WORKINGSET |    LRU_REFS_MAX    | LRU_REFS_WORKINGSET |
+> > +	 * +------------------------------------------+------------------------------------------+
+> > +	 * |<-------------- MIN_NR_GENS ------------->|                                          |
+> > +	 * |<----------------------------------- MAX_NR_GENS ----------------------------------->|
+> >  	 */
+> >  	if (folio_test_active(folio))
+> > -		age = MIN_NR_GENS - folio_test_workingset(folio);
+> > +		age = MIN_NR_GENS - workingset;
+> >  	else if ((!folio_is_file_lru(folio) && !folio_test_swapcache(folio)) ||
+> >  		 (folio_test_reclaim(folio) &&
+> >  		  (folio_test_dirty(folio) || folio_test_writeback(folio))))
+> >  		age = MIN_NR_GENS;
+> >  	else
+> > -		age = MAX_NR_GENS - (folio_test_workingset(folio) || folio_test_referenced(folio));
+> > +		age = MAX_NR_GENS - workingset;
+> 
+> [Severity: Low]
+> Are the four generation columns in this diagram mislabeled?
+> 
+> The code branches on workingset (refs >= LRU_REFS_WORKINGSET), placing
+> folios with refs >= LRU_REFS_WORKINGSET into the 1st and 3rd columns
+> (age 1 and 3) and folios with refs < LRU_REFS_WORKINGSET into the 2nd
+> and 4th columns (age 2 and 4).  Labeling those columns LRU_REFS_MAX and
+> LRU_REFS_WORKINGSET suggests that LRU_REFS_WORKINGSET goes into columns
+> 2 and 4 instead of 1 and 3.
 
-Kernel stack size is a fixed limit and recursive functions must have a
-limiting field to make sure it can never exceed the expect call depth.
+I think this is fine, it's mostly left as a demonstration of how we would
+extend the usage when we have more than 4 gens, and yes we are deciding
+whether the folio goes into the oldest or second-oldest generation by
+LRU_REFS_WORKINGSET.
 
-Add a level field:
+> 
+> [ ... ]
+> 
+> > diff --git a/mm/vmscan.c b/mm/vmscan.c
+> > index c1b24e4029e2b..d0cc88bb9e085 100644
+> > --- a/mm/vmscan.c
+> > +++ b/mm/vmscan.c
+> > @@ -818,38 +818,207 @@ enum folio_references {
+> 
+> [ ... ]
+> 
+> > +		if (!lruvec) {
+> > +			lruvec = folio_lruvec_live_get(folio);
+> > +			spin_lock_irq(&lruvec->lru_lock);
+> > +			lrugen = &lruvec->lrugen;
+> >  		}
+> > +		max_seq = READ_ONCE(lrugen->max_seq);
+> > +		max_gen = lru_gen_from_seq(max_seq);
+> > +		if (old_gen == max_gen)
+> > +			goto out;
+> >  
+> > -		folio_set_lru_refs(folio, 1);
+> > -		return false;
+> > -	}
+> > +		if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC)) {
+> > +			/* Promote second page table access or executable */
+> > +			if (refs > LRU_REFS_REFERENCED || flags & LRU_REF_EXEC)
+> > +				gen = max_gen;
+> > +			/* First access only defers eviction of an old generation */
+> > +			else if (lru_gen_is_old(lruvec, type, old_gen))
+> > +				gen = (old_gen + 1) % MAX_NR_GENS;
+> > +			refs = min(refs, LRU_REFS_PROTECTED);
+> > +		} else if (refs > LRU_REFS_MAX) {
+> > +			/* LRU refs counting overflow, bump the gen */
+> > +			gen = (old_gen + 1) % MAX_NR_GENS;
+> > +			refs = LRU_REFS_PROTECTED;
+> 
+> [Severity: Low]
+> Can this lose promotion hysteresis when LRU_REFS_WIDTH clamps to 0?
 
-static bool compatible_hist_field(struct hist_field *field,
-				  struct hist_field *test_field, int level)
+Honestly, MGLRU never works well when LRU_REFS_WIDTH clamps due to
+page-flag bit limitations, and we are working on avoiding that. It would
+have to either lose promotion or over-promote, neither is a good thing,
+and I should aim to avoid LRU_REFS_WIDTH clamping in the first place.
 
-> +{
-> +	unsigned int i;
+> In include/linux/page-flags-layout.h, LAST_CPUPID_WIDTH is allocated
+> before LRU_REFS_WIDTH.  On 64-bit arm64 configs combining CONFIG_LRU_GEN,
+> CONFIG_NUMA_BALANCING, and KASAN tags (for example CONFIG_KASAN_HW_TAGS
+> with CONFIG_NODES_SHIFT=8 and CONFIG_NR_CPUS=4096), LAST_CPUPID_WIDTH
+> can consume all remaining page-flag bits, clamping LRU_REFS_WIDTH to 0.
+> 
+> When LRU_REFS_WIDTH is 0, LRU_REFS_MAX evaluates to 3, which equals
+> LRU_REFS_PROTECTED.  Once a non-newest-generation folio reaches refs 3,
+> every single FD access overflows refs > LRU_REFS_MAX, advances gen by
+> one, and writes back refs = 3, promoting the folio straight to max_gen
+> at one access per generation.  Reserving __LRU_REFS_WIDTH ahead of
+> LAST_CPUPID_WIDTH in include/linux/page-flags-layout.h would prevent
+> LRU_REFS_WIDTH from collapsing to 0.
 
-How deep do you expect this to go? 2?
+And it still works even with clamping, taking bits from other fields may
+not be a very good idea, so we should evaluate that separately later.
 
-	if (level > 2)
-		return false;
+> > +		} else if (lru_gen_is_old(lruvec, type, old_gen) &&
+> > +			   lru_refs_is_workingset(refs)) {
+> > +			/* Defer eviction of just accessed workingset */
+> > +			gen = (old_gen + 1) % MAX_NR_GENS;
+> > +			refs = min(refs, LRU_REFS_PROTECTED);
+> > +		}
+> > +out:
+> > +		refs = min(refs, LRU_REFS_MAX);
+> > +		lru_set_refs_flags(&new_flags, refs);
+> > +		if (gen != old_gen)
+> > +			lru_set_gen_flags(&new_flags, gen);
+> > +		if (new_flags == old_flags)
+> > +			break;
+> > +	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+> >  
+> > -	/* Promote on second access */
+> > -	if (folio_lru_refs(folio) > 1) {
+> > -		folio_set_workingset(folio);
+> > -		folio_set_lru_refs(folio, 0);
+> > -	} else {
+> > -		folio_mark_accessed(folio);
+> > +	if (gen != old_gen)
+> > +		lru_gen_update_size(lruvec, folio, old_gen, gen);
+> 
+> [Severity: Medium]
+> Can folio_inc_lru_refs() permanently corrupt lrugen.nr_pages[] on a
+> dying child memcg and its parent when MGLRU is disabled?
+> 
+> While a child memcg C has CSS_DYING set after kill_css_sync() but before
+> mem_cgroup_css_offline() runs, its folios still sit on C's lruvec.
+> folio_lruvec_live_get() redirects to the live ancestor P, and
+> folio_inc_lru_refs() never checks lrugen->enabled, so it applies the
+> -delta/+delta generation shift to P while the folio stays on C:
+> 
+> CPU0                              CPU1
+> rmdir(C) -> kill_css_sync(C)
+>   (sets CSS_DYING, queues offline)
+> folio_mark_accessed(folio)
+>   folio_inc_lru_refs()
+>     folio_lruvec_live_get() -> P
+>     updates folio gen: old -> new
+>     lru_gen_update_size(P, old, new)
+>                                   lru_gen_change_state(false)
+>                                     cgroup_lock()
+>                                     disable LRU_GEN_CORE
+>                                     drain_evictable(C)
+>                                       lru_gen_del_folio(C) (subtracts new)
+>                                     cgroup_unlock()
+> css_killed_work_fn()
+>   mem_cgroup_css_offline(C)
+>     memcg_reparent_objcgs(C)
+>       !lru_gen_enabled() -> skips lru_gen_reparent_memcg()
+> mem_cgroup_free(C)
+>   lru_gen_exit_memcg(C)  <-- VM_WARN_ON_ONCE on non-zero nr_pages[]
+> 
+> Because drain_evictable(C) debits the post-promotion gen from C and
+> memcg_reparent_objcgs() skips lru_gen_reparent_memcg() once MGLRU is
+> disabled, C is left with +delta/-delta balances that fire the
+> VM_WARN_ON_ONCE in lru_gen_exit_memcg(), and P keeps the opposing skewed
+> nr_pages[] counts permanently.
 
+I believe this is a pre-existing issue too: reset_batch_size() already
+redirects batched updates on a dying memcg to a live ancestor via
+lruvec_live_lock_irq(), so skipping lru_gen_reparent_memcg() when MGLRU
+is disabled has the exact same problem. We simply should not skip MGLRU
+counter reparenting there. This needs an orthogonal fix patch, not really
+related to this series, I can post a separate fix.
 
-> +
-> +	if (field->flags != test_field->flags ||
-> +	    field->fn_num != test_field->fn_num ||
-> +	    !compatible_field(field->field, test_field->field) ||
-> +	    field->offset != test_field->offset ||
-> +	    field->size != test_field->size ||
-> +	    field->is_signed != test_field->is_signed ||
-> +	    field->buckets != test_field->buckets ||
-> +	    field->operator != test_field->operator ||
-> +	    field->constant != test_field->constant ||
-> +	    !compatible_optional_string(field->type, test_field->type) ||
-> +	    (!(field->flags & HIST_FIELD_FL_CONST) &&
-> +	     !compatible_optional_string(field->name, test_field->name)) ||
-> +	    !compatible_optional_string(field->var.name,
-> +					test_field->var.name) ||
-> +	    !compatible_optional_string(field->system, test_field->system) ||
-> +	    !compatible_optional_string(field->event_name,
-> +					test_field->event_name))
-> +		return false;
-> +
-> +	for (i = 0; i < HIST_FIELD_OPERANDS_MAX; i++) {
-> +		if (!field->operands[i] || !test_field->operands[i]) {
-> +			if (field->operands[i] != test_field->operands[i])
-> +				return false;
-> +			continue;
-> +		}
-> +		if (!compatible_hist_field(field->operands[i],
-> +					   test_field->operands[i]))
+> 
+> [ ... ]
+> 
+> > +static int folio_inc_lru_refs_walk(struct folio *folio, struct lruvec *lruvec,
+> > +				   const vma_flags_t *vma_flags,
+> > +				   int *new_gen, int *type)
+> > +{
+> > +	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
+> > +	int refs, gen, max_gen, ret;
+> > +	unsigned long max_seq;
+> > +
+> > +	do {
+> > +		max_seq = READ_ONCE(lruvec->lrugen.max_seq);
+> > +		max_gen = lru_gen_from_seq(max_seq);
+> > +		gen = lru_get_gen_flags(old_flags);
+> > +		refs = lru_get_refs_flags(old_flags) + 1;
+> > +		*type = folio_flags_is_file_lru(&old_flags);
+> > +		new_flags = old_flags;
+> > +
+> > +		if (gen >= 0 && gen != max_gen) {
+> > +			ret = gen;
+> > +			/* Promote second page table access or executable */
+> > +			if (lru_refs_is_workingset(refs) || is_exec_file_folio(folio, vma_flags))
+> > +				*new_gen = max_gen;
+> > +			/* First access only defers eviction of an old generation */
+> > +			else if (lru_gen_is_old(lruvec, *type, gen))
+> > +				*new_gen = (gen + 1) % MAX_NR_GENS;
+> > +			else
+> > +				*new_gen = gen;
+> > +			lru_set_gen_flags(&new_flags, *new_gen);
+> > +			lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_PROTECTED));
+> > +		} else {
+> > +			ret = -1;
+> > +			lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_MAX));
+> > +		}
+> > +		if (new_flags == old_flags)
+> > +			break;
+> > +	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+> > +
+> > +	return ret;
+> > +}
+> 
+> [Severity: Medium]
+> Can folio_inc_lru_refs_walk() promote a folio into an unborn generation
+> or demote it to a stale one when racing with inc_max_seq()?
+> 
+> This helper runs without lruvec->lru_lock and has neither an smp_rmb()
+> between reading folio->flags and lruvec->lrugen.max_seq nor a post-CAS
+> recheck of max_seq:
+> 
+> CPU0                              CPU1
+> folio_inc_lru_refs_walk()
+>   old_flags = READ_ONCE(...)
+>     (gen=1, refs=0)
+>   max_seq = READ_ONCE(max_seq)
+>     (max_seq=2, *new_gen=2)
+>                                   inc_max_seq() ... -> max_seq=5
+>                                   inc_min_seq() ... -> min_seq=4
+>                                     (swappiness skips flag update,
+>                                      valid gens: 0, 1; unborn: 2, 3)
+>   try_cmpxchg(flags, new_flags)
+>     <-- writes unborn gen 2
+> 
+> On weakly ordered architectures, missing smp_rmb() also allows loading
+> a stale max_seq before observing a folio freshly placed in the new
+> max_gen, letting the (gen + 1) % MAX_NR_GENS branch write the unborn
+> generation or letting the workingset/exec branch demote it back to the
+> stale max_gen.
+> 
+> Once a folio holds the unborn generation, sort_folio() moves it onto
+> the unborn list instead of isolating it even when min_gen == max_gen.
+> Adding an smp_rmb() before reading max_seq and rechecking max_seq after
+> the CAS (as done for folio_inc_lru_refs() in commit "mm/mglru: make
+> folio_inc_lru_refs lruvec lockless") would close both windows.
 
-		if (!compatible_hist_field(field->operands[i],
-					   test_field->operands[i], level + 1))
+Well, this is another pre-existing issue, and it's not that simple.
+First upstream folio_update_gen() already worked the same way. Both
+callers (page table walk and batched look-around) run only under
+the page table lock. But the page table walker is the aging path itself,
+so concurrent inc_max_seq() is very unlikely, and we actually fixed
+the unbatched look-around goes through folio_inc_lru_refs() which now
+does have the barrier and recheck.
 
+Swappiness skipping flag updates is a wider problem too as it ruins
+hotness from time to time, we didn't made it worse. Still an orthogonal
+problem, the fix would add many complexity for a self-healing edge
+case, so we can revisit it separately later.
 
-> +			return false;
-> +	}
-> +
-> +	return true;
-> +}
-> +
->  static bool hist_trigger_match(struct event_trigger_data *data,
->  			       struct event_trigger_data *data_test,
->  			       struct event_trigger_data *named_data,
-> @@ -6481,7 +6527,6 @@ static bool hist_trigger_match(struct event_trigger_data *data,
->  {
->  	struct tracing_map_sort_key *sort_key, *sort_key_test;
->  	struct hist_trigger_data *hist_data, *hist_data_test;
-> -	struct hist_field *key_field, *key_field_test;
->  	unsigned int i;
->  
->  	if (named_data && (named_data != data_test) &&
-> @@ -6506,23 +6551,8 @@ static bool hist_trigger_match(struct event_trigger_data *data,
->  	}
->  
->  	for_each_hist_field(i, hist_data) {
-> -		key_field = hist_data->fields[i];
-> -		key_field_test = hist_data_test->fields[i];
-> -
-> -		if (key_field->flags != key_field_test->flags)
-> -			return false;
-> -		if (!compatible_field(key_field->field, key_field_test->field))
-> -			return false;
-> -		if (key_field->offset != key_field_test->offset)
-> -			return false;
-> -		if (key_field->size != key_field_test->size)
-> -			return false;
-> -		if (key_field->is_signed != key_field_test->is_signed)
-> -			return false;
-> -		if (!!key_field->var.name != !!key_field_test->var.name)
-> -			return false;
-> -		if (key_field->var.name &&
-> -		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
-> +		if (!compatible_hist_field(hist_data->fields[i],
-> +					   hist_data_test->fields[i]))
+> 
+> [ ... ]
+> 
+> > +static bool folio_inc_lru_refs_isolated(struct folio *folio, const vma_flags_t *vma_flags)
+> > +{
+> > +	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
+> > +	unsigned int refs;
+> > +
+> > +	do {
+> > +		new_flags = old_flags;
+> > +		refs = lru_get_refs_flags(old_flags) + 1;
+> > +		lru_set_refs_flags(&new_flags, min(refs, LRU_REFS_PROTECTED));
+> > +	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+> > +	/* Promote second page table access or executable */
+> > +	return lru_refs_is_workingset(refs) || is_exec_file_folio(folio, vma_flags);
+> >  }
+> 
+> [Severity: Low]
+> As reported by Barry Song on v4 [1], does folio_inc_lru_refs_isolated()
+> need to cap refs at LRU_REFS_PROTECTED when evict_folios() immediately
+> caps all surviving folios back to LRU_REFS_WORKINGSET?
+> 
+> Under MGLRU, evict_folios() is the only reachable caller of
+> shrink_folio_list() -> folio_check_references() ->
+> folio_inc_lru_refs_isolated(), and nothing in between distinguishes
+> LRU_REFS_PROTECTED from LRU_REFS_WORKINGSET.  A referenced workingset
+> folio with refs == 2 therefore performs a try_cmpxchg() from 2 to 3
+> here only to be lowered back from 3 to 2 right after shrink_folio_list()
+> returns.
 
-		if (!compatible_hist_field(hist_data->fields[i],
-					   hist_data_test->fields[i], 0))
+Not every folio will be returned by evict_folios by that cap and I prefer
+to follow the convention that all folio_inc_lru_refs* helper following
+the same rule. We may even tweak evict_folios instead later.
 
--- Steve
+> 
+> [ ... ]
+> 
+> > @@ -5122,12 +5245,11 @@ static int evict_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
+> >  		}
+> >  
+> >  		/*
+> > -		 * See the comments on LRU_REFS_FLAGS.
+> > -		 *
+> > -		 * The rejected folios are never added to the oldest generation,
+> > -		 * so this effectively promotes them by at least one generation.
+> > +		 * Putback keeps rejected folios beyond scanned_seq when possible.
+> > +		 * PG_active and refs are placement hints; cap refs to retain
+> > +		 * workingset history without carrying a high tier into the new gen.
+> >  		 */
+> > -		folio_set_lru_refs(folio, 0);
+> > +		folio_set_lru_refs(folio, min(folio_lru_refs(folio), LRU_REFS_WORKINGSET));
+> >  	}
+> 
+> [Severity: Low]
+> Can this non-atomic read-then-set clobber a concurrent
+> folio_mark_accessed() increment?
+> 
+> Rejected folios on list are isolated and unlocked, so another CPU can
+> call folio_mark_accessed() -> folio_inc_lru_refs() and bump refs (for
+> example from 1 to LRU_REFS_WORKINGSET) between folio_lru_refs() and
+> folio_set_lru_refs().  folio_set_lru_refs() then writes back the stale
+> lower count, losing the concurrent access and causing
+> lru_gen_folio_seq() in move_folios_to_lru() to place the folio in an
+> older generation than intended.  Computing the min() inside the
+> try_cmpxchg() loop avoids overwriting concurrent increments at or below
+> LRU_REFS_WORKINGSET.
 
->  			return false;
->  	}
->  
-
+I mean, it really doesn't matter? With a very short race window and an
+almost unobservable consequence. There are many race windows where we
+could lose some hotness info, and this one is really trivial.
