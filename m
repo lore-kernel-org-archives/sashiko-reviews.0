@@ -1,115 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370559;
-	b=booHZ4QQJHfVhDzNvQ3d3N6zRAfaMjJRiH3VtCzOfh3YIVxHBw5Vpw1xOFqoO30/90DK
-	 PI6uNuMioSKzDpY/B3wovoI2TZdsqa14mUEkETV6hJjcNYmrpvg9XqSx6cirlq/ZCGbEL
-	 9InH8HegJ01XxQPL62c4rOI9v7tUljueojMzh03Y6AIKwjFy4fj2pVSy6HH6vIJ5Dgyes
-	 p8spO3tvZL1eAhIug6TfvLI/CklvTU6wdusPd8IvNrlvTiSizGtKT+efF9xwvJdT+yTBc
-	 Ar0MYKmFILOC6mCea3Z/9KMThXLnG6ZxInI+yTNyIJBuLQeGanXL0kXtIhY7lwA29yA==
+	t=1796370845;
+	b=fdDQ4ruPS2pM6G96l12lAefHg9JAfT3Pps3CDFuzPXg0U8akCFSVL3d+4GEDk2S7eMyZ
+	 5FmGPu3akLq7BbzrfduXygdw2/+hHecl/WRP/SBUiSOyI6vgHfQbNXGBfs2oXl3L3rVUK
+	 1FByM2oEDFCxU9v5D2iXNj/f4c0prXROuepmmi42ClXpEOlftN56phF83NrbtgPs4QIDD
+	 FG+skvI7jy2nDmot9ODtJYf9GQ26Cph1Fo7hYHp2pYQ2dQF4bnMfgbPlQL7h6Ezj5F4NG
+	 7GPS0UlruqqYT1pTYdcEKci5yTZlHMrD8wNZS3i3/ot83/b+6ONp2SPD3Ch+g49/w5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370559;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=RFOvAEmj576mx6cU1oKPApdCrtfNSubsU0sfWNDzpK0=;
-	b=o+WKEUVjG9XQI2Yxkufnqg6tG90oWLy2ZQ1S80gfq29T1evTX+XZjFPRi4rMYlq1Nuch
-	 zT5+o8Dyp8hp71GU7sHMRpqAy28itgr9FQUzko1nv7jMi7QFd3mijJRkgBPy1sMZJa2j/
-	 49iKs913ezQ/LlUFsD/G4ImPaVXiccL3/EM2kXAHRinWIQP9UdT6uSTVvZ9JP5oz2IzF+
-	 cNKTSmujY34hHPTIScNlSA3B9OWKDU/nNbDxnzRizLQ6SPKYYx0cGbwUDjZmlVSBpaIqE
-	 oXhbQ23rw7XbCHUYb2HhAMNwtJkBfARyxSVGac5UZNCGqaAPsyoOet/qB7UD9bnUr/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370845;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=EMq0jUifTTUtOlYa4fczBC09HhAQuoSfz95CV0EcdOw=;
+	b=xE04RfXM2TxejFYYL1eGmaLbE8Mu8s3Yw+McJbmvkZ25HEVo7u+CdETTbFI/D1cVzl6C
+	 +LW5ZP916iaHK0WZitQRN2Yt1LTRwGjtdUdorr9hJ2rnn8MAvKewft+KIq4tCl0d1R69M
+	 D2Z3tjTWQoecWEOG5SW9860YCsbthuLjR53XUPmbXPOeSg6rAqfx83Orqfh7hah6YztGM
+	 sV/eJCkrfojndT9k3oqhc17C/Z71mWMmBcdLFUGIaYhhHvgySpPFeqX3srmW4y4Ee48Kl
+	 99jmuebIYzINq305/7uM5YTtGBnSuxhfbmeI1wN6UyjI0lQOv1FDvmWD0fNjlz69/XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="q/PUHgYY";
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=o10Mh8Qt;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEAC4606A33C
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 07:49:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEAC4606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EDC2606A680
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 07:54:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EDC2606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q/PUHgYY
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b271e573adso303441b3a.2
-        for <sashiko-reviews@lists.linux.dev>; Thu, 03 Dec 2026 23:49:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796370558; x=1796975358; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RFOvAEmj576mx6cU1oKPApdCrtfNSubsU0sfWNDzpK0=;
-        b=q/PUHgYYRW65VwZL3RZB3njqIWL9M2ObaHN0C+Xnx6p6sILe9zUdi88QGbq0w4LzQd
-         nrbvnaxeFntMbbqCJs3Ouxw9iY6r3iOkCbn4o7Qbt5m/308D69TExIocFzzjJQfxzFk8
-         3oQOPRIRobi7nX4H0OACj+FYCK2MbK/I5+AizfFI97rDSu+hXH6mcgvi7DS6YnBKff6W
-         TAAs14LSz6y+Lm35nlNinPnvrazlOPyEPaSTF76IN78SoKOS0my3Os8ylA0k5xrunlws
-         vw9JA/vt+cZ6Fcig3Fal17+FhD6Qb6lggeJEEEy3w49yI881epw7UX9iIdBrkeplkHoF
-         Wktw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796370558; x=1796975358;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RFOvAEmj576mx6cU1oKPApdCrtfNSubsU0sfWNDzpK0=;
-        b=2ui26JzDhwUdtZAxhXNlwq1s3lytyjtemrO9lSFtKS80HQXZmTgFSaH6pbo0pvpTS0
-         PikpL3GvRrJ/vZZ0vwZc9r/8hctdCpO8PdLx5877uplz/trbt35xb1k+yda/AxVUS2AB
-         /U9gHKQxn2k2ollvB14m4AoRfeMyr1khYkBMO4m96McqZ5uqLRj5OkFb9Qb01h7PZt5S
-         ydMKmS679Coo/gxl2W6W3pZLGNsW4HWUVpjyITz+rP/cndfDqqg8yf62qHMncpAGFzqS
-         ut0fYiMFNDnOrYYhlDZq9X06O2f6NhlDOEnfDaIwKKzr7jIg62+ziEfszhVZ16MUeKDI
-         jGPA==
-X-Gm-Message-State: APuU4Z8t2ORyrH3pl+7Ln8JOdS0DZRBtbf7meck6qhg8tHrVs5OPfjLR
-	26hT3moPwIVsWMbqy8+5JvwnKoqn98XDgzuKyOzZ69NucJS2G2W/0mq3HkAHTQAMB9k=
-X-Gm-Gg: AZFdTZejYNSYACOqQ396laDruG8wGNuv8fh+aXpFznfH9rWtqv/KQhQ/2xzt1ba8lnw
-	3+sRuq2ZQ3xivVqwhxt8eaBMoJ1oJXptfn2+38Sajuy3vet8dZqS/lNvS9Id1rzbUR86IB0reZ1
-	wgiK8MWhOHYvXw4qbM8k2xpW4pVCrJBbQvwPuliO7m99s1KLDRrPY6o8gNBLmgo48G5RGCtjqzM
-	ZwT7lStjGpeEkgyevnsei+Pr7U/a2iE/UkwVcAFWVRog6IzeFMUZhPB9Qr/dKNKN1oz4xbdzwf2
-	1A1twFv2BJf3xYW6ovkNKZ34V5Zi6NJMtMovP50LCNLrEboonNFsCtL62rVL5Zva1uKWbP3QOYn
-	wo4C61qKK7jhz0+NfpsM9FplZEAI7uGPZGplHJvUELFjvO9wrE9bjv/5gl6cMwLyAsBtLvIpolg
-	2zNoNYPc42KwSFjDy6OaBBxwNmvpnoXD0zCSgyXQsUJqrQdY+LDBEBLCyav1T/ScvjKJbIEb46f
-	hRxy4YPaCzQyPL7rNuhikCYZ/yUSTnVxaS4N10zCzoUiOPiUIDQO6j/SEyMNQX/rHTsW/Y71dLo
-	ayvkxGngGjf4lbp4jf79DZspdSkHcopiT8G5FPZZ4w5iT3IttHP9eeQlxvT0cWVESZOQPbK4bR0
-	=
-X-Received: by 2002:a05:6a00:4c10:b0:8c8:a4ac:f57c with SMTP id d2e1a72fcca58-8de2a98ef7emr1339763b3a.7.1796370557817;
-        Thu, 03 Dec 2026 23:49:17 -0800 (PST)
-Received: from KASONG-MC4 ([43.132.141.20])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de1348e8a5sm960593b3a.47.2026.12.03.23.49.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 23:49:17 -0800 (PST)
-Date: Fri, 4 Dec 2026 15:49:05 +0800
-From: Kairui Song <ryncsn@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
-	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	damon@lists.linux.dev, Ridong Chen <ridong.chen@linux.dev>, tj@kernel.org, 
-	mkoutny@suse.com
-Subject: Re: [PATCH v8 05/19] mm/mglru: make generation page counters atomic
-Message-ID: <axJdeK035BMK2hE_@KASONG-MC4>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-5-64f81c876c15@tencent.com>
- <sashiko-outbox-248471@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=o10Mh8Qt
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45ZN2H002492;
+	Fri, 4 Dec 2026 07:54:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=EMq0jU
+	ifTTUtOlYa4fczBC09HhAQuoSfz95CV0EcdOw=; b=o10Mh8Qtq7IIidv5kzZKvm
+	7XqfnuZb1pVrh3kOyy8EGYgMDiG8rVWqi7FLmN5OnV1tFL434F5MA6LZFvMFxgUk
+	kV0zZ/pI1VaUOraS0YhvqeKwH8rRab+lwSH7Ob8JfdvI0xPdYmUPeHzTN0zqArZz
+	huh1/0tuvOgaKr+c3930DDlu6iXA+SLIqsOzVl60oNAGm2jSLz1st0u94E5WxGDU
+	3iDVAMHdBu23Lw93fVZpqa8WIsdKcpSXkCVVYjg7MAKT7yEsPOv0wUo0Ti3BY222
+	UK6vJfiq6a29aCrj43t0StbDsOB4xCJVLAC60Z1nm0jerNPcBtP4GrZT0iX5+IzA
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbqghrcnc-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 07:54:03 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B46JKbM204049;
+	Fri, 4 Dec 2026 07:54:03 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jbjn9s85q-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 07:54:03 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B47s2uT28705380
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 4 Dec 2026 07:54:02 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 67F4E5805F;
+	Fri,  4 Dec 2026 07:54:02 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8DDA35805C;
+	Fri,  4 Dec 2026 07:54:00 +0000 (GMT)
+Received: from li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com (unknown [9.123.6.5])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Fri,  4 Dec 2026 07:54:00 +0000 (GMT)
+Date: Fri, 4 Dec 2026 13:23:53 +0530
+From: Gautam Menghani <gautam@linux.ibm.com>
+To: sashiko-reviews@lists.linux.dev, linuxppc-dev@lists.ozlabs.org
+Cc: kvm@vger.kernel.org
+Subject: Re: [PATCH v2] powerpc/trace: Print hcall names instead of opcode
+Message-ID: <axJxSMHDlFWncWcU@li-fbf77acc-29ba-11b2-a85c-e8e934f50a46.ibm.com>
+References: <20261203133921.1080661-1-gautam@linux.ibm.com>
+ <sashiko-outbox-247887@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -119,44 +91,76 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-248471@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-247887@kernel.org>
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=eYyo7LEH c=1 sm=1 tr=0 ts=6b12719b cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=c92rfblmAAAA:8
+ a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=W5yr0EmiGWTyoiOtASkA:9 a=3ZKOabzyN94A:10
+ a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzMCBTYWx0ZWRfXzbaPNKihnu0j
+ HQnzg4YUec9NLxNaLPWNLj6cNOdO+COUBaLjBelzY8b9+bXlMSBBEAVT/xdHn5IAhQ5NauOVn0H
+ F3C120Ni9+LKRPFek1NyfoK1y1JJb6o=
+X-Proofpoint-ORIG-GUID: vGxoq-blLlP8W9-OovLMSU4wYDYXjbwr
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzMCBTYWx0ZWRfX6Ydg/x9R0UyY
+ VpL2vGxvYTWLp+hDO5tEMuJsRjvFYTNxlVwkULkhkpuoyFZUDudgleBxK1NDrSMbrKoM73ycGAT
+ dUPa8YczikzgA1Hu8v1OKgIq+kKW1R1pb0cHs1cigvaobiPTrsnroqla/lZS6Qy3Ud/O5TYF7Bl
+ jCsFowFjTWfwR63+Vuqzmn+XL4hqXGEEnAswXno8T6truVcwJHByoiWuO3lK1pO68qDDPeD7eq9
+ Q/Ek/sUsU7PJG1UBmrvP52P6GMYtCy0gh41eFSL7tM2Rr0zQkNuEfgn63mDQAzMNHBrntn2mrmn
+ PB5YhVactITR4N8GCyrIiRkMkjmUFIqno2Ldl9uEkbtCMGr/tIoSp346P619hgAUPF1H4L6q3kq
+ fSNcS/8lIFQJGNpiVuuDJx7r8DMoLbqHeAQA9pHBwXOuC1BPlQZ0Er7oaQl1rtyiegF0Rn8Dv/N
+ bPaq9sTYvlsFunRmI8Q==
+X-Proofpoint-GUID: vGxoq-blLlP8W9-OovLMSU4wYDYXjbwr
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0
+ adultscore=0 impostorscore=0 priorityscore=1501 phishscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040030
 
-On Thu, Dec 03, 2026 at 07:11:35PM +0800, sashiko-bot@kernel.org wrote:
+On Thu, Dec 03, 2026 at 01:48:52PM +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] mm/mglru: commit message omits prep context and upcoming
->   lockless caller
+> - [Low] powerpc/trace: commit message claims kvm_hcall_exit uses
+>   HCALL_TRACE_SYMBOLS
 > --
 > 
-> commit a2034c75d6befdcd48b6458cbf4699dbb663c968
-> Author: Kairui Song <kasong@tencent.com>
+> commit c7596bdb09134592e46dab4bcefc6922c9babf92
+> Author: Gautam Menghani <gautam@linux.ibm.com>
 > 
-> > mm/mglru: make generation page counters atomic
-> >
-> > No feature change, convert them to atomic so we can update them without
-> > holding the LRU lock. A temporary underflow is fine: readers clamp a
-> > negative value to zero, and the counters only need to be eventually
-> > consistent.
-> >
-> > Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-> > Reviewed-by: Barry Song <baohua@kernel.org>
-> > Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> > Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> > Reviewed-by: Lian Wang <lianux.mm@gmail.com>
-> > Reviewed-by: SJ Park <sj@kernel.org>
-> > Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-> > Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
-> > Tested-by: Tianyi Chen <hi@tychen.cc>
-> > Signed-off-by: Kairui Song <kasong@tencent.com>
+> powerpc/trace: Print hcall names instead of opcode
+> 
+> This commit moves the hcall opcode-to-name mapping into a shared header so
+> powerpc:hcall_entry, powerpc:hcall_exit, and kvm_hv:kvm_hcall_enter print
+> symbolic hcall names.
+> 
+> > Introduce a single mapping that can be used by powerpc:hcall_{entry/exit}
+> > and kvm_hv:kvm_hcall_{enter/exit} tracepoints to print hcall names.
 > 
 > [Severity: Low]
-> As reported by Baoquan He on RFC [1], should this commit message state that
-> this is a preparation patch and name the upcoming lockless caller
-> (folio_inc_lru_refs())?
+> Should this refer to kvm_hv:kvm_hcall_enter instead of
+> kvm_hv:kvm_hcall_{enter/exit}?
+> 
+> In arch/powerpc/kvm/trace_hv.h, only kvm_hcall_enter is updated to use
+> HCALL_TRACE_SYMBOLS.  kvm_hcall_exit is unchanged and only prints ret and
+> hcall_rc using kvm_trace_symbol_kvmret and kvm_trace_symbol_hcall_rc, not the
+> hcall name.
+> 
 
-OK, I can update the commit message by a bit.
+Yes that is intended, since the kvm_hv:kvm_hcall_exit tracepoint does
+not print the hcall name. See below
 
-And BTW isn't it a bit too noisy for sashiko to keep reporting on really
-trivial issues like this?
+       CPU 0/KVM    5564 [025] 65671.342902: kvm_hv:kvm_hcall_enter: VCPU 0: hcall=H_XIRR GPR4-7=0xff,0xc000000005e97a70,0x3faae0000,0xc000000005e56800
+       CPU 0/KVM    5564 [025] 65671.342916:  kvm_hv:kvm_hcall_exit: VCPU 0: ret=RESUME_GUEST hcall_rc=H_SUCCESS
+       CPU 0/KVM    5564 [025] 65671.342995: kvm_hv:kvm_hcall_enter: VCPU 0: hcall=H_EOI GPR4-7=0xff001200,0xffffb6a9,0x1,0x1200
+       CPU 0/KVM    5564 [025] 65671.342999:  kvm_hv:kvm_hcall_exit: VCPU 0: ret=RESUME_GUEST hcall_rc=H_SUCCESS
+
+
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261203133921.1080661-1-gautam@linux.ibm.com?part=1
