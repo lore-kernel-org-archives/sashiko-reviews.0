@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360694;
-	b=NnU/qfTkOAJqvrS86GE5WeOjF9DE38r+XpKtcBobuBoWvCPHJSuuy2uSRdhjPOrrFdXE
-	 CzBgdIcaSaFp2G0zALgEEZ//G72T4H/mZjCirAkfc96YvdMmow4Y3sQrxMiWzH++1vDGj
-	 F6UIl1ajBl9nBcc7avrldwZ5e508sazNRMODf+odm9Yfz7u7PZvqgsJen1UvCk3kuc7Pr
-	 nfXlRe6K9y2Ck59tWGazBfenW2tS2zGaIuN/1jskBwTDBmHWPHT1A8T+BIQi3fbxwmmkM
-	 6vv2LDrNs6L6iB6ZS7BQrNNnmDlfz93wJkk8eKfli1yEAnyKaKepuWldDndArYEbsuA==
+	t=1796360738;
+	b=Fs/FKtG+2NckvfLeOIlnBZVtzeC3ENIPnGUpKSLkZcsGIwqVptIhQBbXHbzgSF2n6Iu7
+	 2JnAXA4nQMLl1QC8OImnwIAsvQevAFH4lE6o8DZbpITr0c4HOquF2l7xUaz+K++lowOoK
+	 6Vt+wX9pP/bI6eUZcNw0BHws84IriQTcD0sZR8T6XHgHorkjNUS+3utSq5L0QEDGlt4K4
+	 JlZ/fmLAHCwm/8oLGdxKvkIYXTj28xdQP+OXZ8lJw/rMmFHC+ToBoYzSCdoS65E4XHaDK
+	 DalZ/sCHlcWPipen0JEoUcR//XN1JBdDsAeaog/Kh3LrwD2j15833xWND8zfxFzgP9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360694;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360738;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
 	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=INoSdR0OhV/ZzGqyFKq11G53yEdbwD4hsl9NoR/GyNM=;
-	b=5KUM0yezLlQdUKaep9kQBdPlTW4HxoYt4vB0irELnzkaouQPP8ZKf0xZ0aN3dvOkEKT0
-	 NcXpwkfa0EHRENRtIEmOu1gRrCyyTc+Lzl5SRIJikUCzZpeLHYeJhHt2BMXW7NtBS1+W4
-	 oSBVzzim4E+A5x3379xS5jbn7XlTC0+Xrht4gCBno+qsGib6lnXs+8gpUtJe978T+WvXj
-	 oJ8ARk6qbb7nGFx7bYBh7GIsQSihE+wIrjURcrTRYzY0GgWD70yTFgTPD4s9fUPe+c/3P
-	 RIv+r2jeyLS4IbLt/OL9AbIvVKBMkEiT8DkGloirX6jvyMKFskWWhiO/cXUdXHwaq/Q==
+	bh=ZDe/2n2/sgV81CjLwyhaD76v8nkatjDXIU8fF0kSjSQ=;
+	b=pJbRnp34escWX5KbK4RsdJpK+pKcBqDtJkdyK4R1eTKXQyI23183tMMTaeg/5XMt4NSO
+	 JwBga9rSTE5OLfxOH+OzLYq6i77C0b3RvRchvSCQcXr79TzZ8lYZaJnyVo08d70ORTN7W
+	 Cs2Xg1BNj656sJZD8WfVioFCbHtplZGUnOc0oiqjd6eEADcIFMkQirFTqK/7hWZdagzjO
+	 kE/wvHDRt4n0xh/dZ0PeCLee2oOZGXrz8BqAJtonhemsYlq46h0K0F1SrWnhNbipul/6m
+	 xJsq2eKXhUnCzeAfXCNwGgYgXjpzpFsgfCZdEjaugnKui4QaE9RjjXtHbAcSfXW2nkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=gTC8zXUN;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="W2fQJW/o";
-	arc=none smtp.remote-ip=125.209.209.76
-Received: from cvsmtppost105.wmail.worksmobile.com (cvsmtppost105.wmail.worksmobile.com [125.209.209.76])
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=exYI62SI;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=fNFhHDEZ;
+	arc=none smtp.remote-ip=125.209.209.22
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A86606A322
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 05:04:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72A86606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C70B2606A322
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 05:05:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C70B2606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=gTC8zXUN;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=W2fQJW/o
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=exYI62SI;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=fNFhHDEZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796360691;
-	bh=/DNiyAxIq9wSzVaOdkljrOJWnB0feby9hICPE0uS7sA=;
+	s=s20171120; t=1796360735;
+	bh=Lv3eL7mlzfwVZbIH8fwi4RxXAcQdqeOO2HeiAO4Upig=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=gTC8zXUNeQDUVBuNnL0OJnffCN8FB5MaVK5OfvlxHzDAxndG8CcCBmX3PDEJ07c3E
-	 sWAesXuLsAaw3FrePPf9z3sdZCbjVdK8aTgsZzmqXjcPDmp9BpfRPw96moswW7zexX
-	 uT2nG2JZZSJUNHliKaXqe4GZeiqLCuAZJAcbYwj0+h1ZG6kq7CI4NgPucFcVMDw1RK
-	 OFwhHUguu3Uqu5VGBZROFNsaMGSZNUL+YloNoJ/urDgsc0dV3dhjEr1FZKSXxkwnxd
-	 rDPGjO6BY1pvmnHgEAwk0Q17Ds3f5OrnWjqplk4QRR6031+bTiqKr8AJnUApILqjjY
-	 1k4wp54/dVinQ==
-Received: from kr1-hmac-real-7 ([10.174.201.129])
-  by cvsmtppost105.wmail.worksmobile.com with ESMTP id y6nGAS32Q5ezLjNw98vrnQ
+	b=exYI62SIGOPzKzi+MPC6IV2cCVQUWAyR7+752ybi5lFiAienbjLko1BaD4FCn2TEb
+	 uF+fuVVOLleZvPXSkpTU9QsjjpG/yLZwswVBGnkYmFwqY981i6m5Yr3yCeBWdsL4Ok
+	 JFn47QiRtrBXKe+jbDEURBwAndpgJ0VYz2UHHxcfA93ME2Tyt+JbBfpaGYbZlReWTr
+	 nfq/vRtnPIotBTYx2+NaLZus/XAjoCM2fgujNHHQtOtUIpGoKAS3zNaO+1i/NYUOkY
+	 IkO7GmFe7henJMLifc8jY0p2ZXa4EhdUUpAgVD0NIkO9EbXk8lBqMIQpXmlF+LTkH+
+	 sH8SYbIqHU7hw==
+Received: from kr1-hmac-real-6 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id O2g3q11AShivwpY4pcB+EA
   for <sashiko-reviews@lists.linux.dev>;
-  Fri, 04 Dec 2026 05:04:51 -0000
+  Fri, 04 Dec 2026 05:05:35 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796360691; bh=/DNiyAxIq9wSzVaOdkljrOJWnB0feby9hICPE0uS7sA=;
+	t=1796360735; bh=Lv3eL7mlzfwVZbIH8fwi4RxXAcQdqeOO2HeiAO4Upig=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=W2fQJW/ocz2QzWAHHCFXepqJ7DtieA6+AK+hGxj4VeuiL2OwXhlhYd3D6kamaw5C+
-	 0U1W10HzoABte9ylFMMC7fWTHilc2oIVM+dP/1buwDs6HV18LQW8U9HXNnFp89nwNG
-	 lVusuz+R7HGVgI1wHF8vUd4qoUsMjmnqs1P0UtSyOam10VM4WL240VeSNRkvLJETit
-	 CyEaiNPf42Tkyv8MvMyfQ5uMipVLyJRuRDV+oYlOYpfO7wdS3s3cp3y5oKwVhnYHsH
-	 pfzi5ccySy3z08uXUIdbsIyUx48C4gDFB5hpCUReXRrzh9TYKL6aK84ccZMXquvibn
-	 TmYh2YmeCtNeQ==
-X-Session-ID: 0FCEql9-RnCLj96liPIs4A
+	b=fNFhHDEZzk1ksVZ4QiBZmSDJVm6AXM82qFEnYrvRnAhnUapvU659nTMFFlMqpp2qj
+	 rW44qj0eYETimRT1KK/NkWlqct0G07FylUueeqTmDqBWwIjQe7nfoOemAN0kfmTppx
+	 AtR6z8BMIUJlFcTKoyAny9S0UF+VZ+Xmucw6HjQyvR2wzUr77eDPI3l1e/ER82pOwV
+	 yv3Zr0wDeKNNpguzMDrEX1RdvayvX6Ob/NisR0747K2WyeWf++xr9tqV4SAHLHyJw6
+	 0Xm2XZKUtC+b23GY8OlsCPdX3jvJ9gZ3bTZyGJvVsZNiNMTZK52hiClQ2V0Errx1Gv
+	 uqMC0WMFo5jvQ==
+X-Session-ID: 7PVRTF4lQzW0goHIQT0Rog
 X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: YdKZKqMlFqJZ+HmwaxU/+6E=
+X-Works-Smtp-Source: YqnZKqMlFqJZ+HmdKqK/+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp102.wmail.worksmobile.com with ESMTP id 0FCEql9-RnCLj96liPIs4A
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id 7PVRTF4lQzW0goHIQT0Rog
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Fri, 04 Dec 2026 05:04:51 -0000
+  Fri, 04 Dec 2026 05:05:34 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Daniel Bristot de Oliveira <bristot@redhat.com>,
+To: Song Liu <song@kernel.org>
+Cc: Yu Kuai <yukuai@fygo.io>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Xiao Ni <xiao@kernel.org>,
 	sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH v3] tracing/osnoise: validate and safely print sample runtime
-Date: Fri,  4 Dec 2026 14:04:50 +0900
-Message-ID: <179633331752.64245.15271121236897350387@skku.edu>
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] md: validate v1 dev_number while loading superblock
+Date: Fri,  4 Dec 2026 14:05:34 +0900
+Message-ID: <179633270874.4188427.754201874835622807@skku.edu>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,129 +91,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-osnoise accepts a zero sample runtime.  run_osnoise() then records a
-zero-duration sample, and trace_osnoise_print() divides by that runtime
-while formatting the trace.
+super_1_load() copies the v1 dev_number into rdev->desc_nr without
+checking that the descriptor exists in dev_roles.  A sysfs-configured
+array can reach super_1_sync() without super_1_validate() and index
+beyond the role array.
 
-Reject a zero runtime and cap the period so its microsecond-to-nanosecond
-conversion fits in ktime_t.  Use ktime_add_safe() when forming the
-absolute sleep deadline because adding ktime_get() can still overflow at
-the conversion limit.
+Reject an out-of-range descriptor as part of the initial superblock
+header validation, before changing any rdev geometry.  This also keeps a
+failed clustered reload from leaving data_offset or sb_size inconsistent
+with the restored superblock.
 
-Also drop any zero-duration sample that races with configuration and use
-mul_u64_u64_div_u64() to scale the availability ratio without overflowing
-its multiplication.
-
-Fixes: bce29ac9ce0b ("trace: Add osnoise tracer")
+Fixes: 31b65a0d3894 ("[PATCH] md: set desc_nr correctly for version-1 superblocks")
 Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
 Changes in v3:
-- Form the absolute deadline with ktime_add_safe(), as identified by the
-  Sashiko review, because ktime_get() plus the maximum period can overflow.
-- Keep the availability subtraction unchanged: run_osnoise() rejects a
-  negative interval and accumulates disjoint noise intervals within the
-  measured runtime.
-- Rebase onto trace/for-next.
+- Move the dev_number check into the initial header validation so a failed
+  load cannot alter rdev geometry (Sashiko review).
+- Rebase onto md-7.5.
 
-v2: https://lore.kernel.org/all/179632406628.3855633.16468487680690267787@skku.edu/
-v1: https://lore.kernel.org/all/179620722295.2187910.14090340832228644346@skku.edu/
+Link to v2: https://lore.kernel.org/all/179632352675.3850376.17102584105921885328@skku.edu/
+Link to v1: https://lore.kernel.org/all/179621082761.2397410.3913367575512805215@skku.edu/
 
 The issue was found by an LLM-guided test generator that we are
 developing as a research prototype.
 
 A reproducer is available on request.
 
- kernel/trace/trace_osnoise.c | 13 ++++++++++---
- kernel/trace/trace_output.c  | 13 +++++++++----
- 2 files changed, 19 insertions(+), 7 deletions(-)
+ drivers/md/md.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/kernel/trace/trace_osnoise.c b/kernel/trace/trace_osnoise.c
-index fbba42286747..6eef4dc431e7 100644
---- a/kernel/trace/trace_osnoise.c
-+++ b/kernel/trace/trace_osnoise.c
-@@ -17,6 +17,7 @@
-  */
- 
- #include <linux/kthread.h>
-+#include <linux/limits.h>
- #include <linux/tracefs.h>
- #include <linux/uaccess.h>
- #include <linux/cpumask.h>
-@@ -1608,6 +1609,8 @@ static int run_osnoise(void)
- 	s.runtime = time_to_us(total);
- 	s.max_sample = time_to_us(max_noise);
- 	s.hw_count = hw_count;
-+	if (!s.runtime)
-+		return 0;
- 
- 	/* Save interference stats info */
- 	diff_osn_sample_stats(osn_var, &s);
-@@ -1654,7 +1657,8 @@ static void osnoise_sleep(bool skip_period)
- 		return;
- 	}
- 
--	wake_time = ktime_add_us(ktime_get(), interval);
-+	wake_time = ktime_add_safe(ktime_get(),
-+				   ns_to_ktime(interval * NSEC_PER_USEC));
- 	__set_current_state(TASK_INTERRUPTIBLE);
- 
- 	while (schedule_hrtimeout(&wake_time, HRTIMER_MODE_ABS)) {
-@@ -2648,11 +2652,14 @@ static int timerlat_fd_release(struct inode *inode, struct file *file)
- /*
-  * osnoise/runtime_us: cannot be greater than the period.
-  */
-+static u64 osnoise_min_runtime = 1;
-+static u64 osnoise_max_period = S64_MAX / NSEC_PER_USEC;
-+
- static struct trace_min_max_param osnoise_runtime = {
- 	.lock	= &interface_lock,
- 	.val	= &osnoise_data.sample_runtime,
- 	.max	= &osnoise_data.sample_period,
--	.min	= NULL,
-+	.min	= &osnoise_min_runtime,
- };
- 
- /*
-@@ -2661,7 +2668,7 @@ static struct trace_min_max_param osnoise_runtime = {
- static struct trace_min_max_param osnoise_period = {
- 	.lock	= &interface_lock,
- 	.val	= &osnoise_data.sample_period,
--	.max	= NULL,
-+	.max	= &osnoise_max_period,
- 	.min	= &osnoise_data.sample_runtime,
- };
- 
-diff --git a/kernel/trace/trace_output.c b/kernel/trace/trace_output.c
-index 0850b3ad5707..adf03e8222a1 100644
---- a/kernel/trace/trace_output.c
-+++ b/kernel/trace/trace_output.c
-@@ -10,6 +10,7 @@
- #include <linux/mutex.h>
- #include <linux/ftrace.h>
- #include <linux/kprobes.h>
-+#include <linux/math64.h>
- #include <linux/sched/clock.h>
- #include <linux/sched/mm.h>
- #include <linux/idr.h>
-@@ -1642,10 +1643,14 @@ trace_osnoise_print(struct trace_iterator *iter, int flags,
- 	/*
- 	 * compute the available % of cpu time.
- 	 */
--	net_runtime = field->runtime - field->noise;
--	ratio = net_runtime * 10000000;
--	do_div(ratio, field->runtime);
--	ratio_dec = do_div(ratio, 100000);
-+	ratio = 0;
-+	ratio_dec = 0;
-+	if (field->runtime) {
-+		net_runtime = field->runtime - field->noise;
-+		ratio = mul_u64_u64_div_u64(net_runtime, 10000000,
-+					    field->runtime);
-+		ratio_dec = do_div(ratio, 100000);
-+	}
- 
- 	trace_seq_printf(s, "%llu %10llu %3llu.%05llu %7llu",
- 			 field->runtime,
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index c71c3b043496..571fd3f2ba14 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -1858,6 +1858,7 @@ static int super_1_load(struct md_rdev *rdev, struct md_rdev *refdev, int minor_
+ 	if (sb->magic != cpu_to_le32(MD_SB_MAGIC) ||
+ 	    sb->major_version != cpu_to_le32(1) ||
+ 	    le32_to_cpu(sb->max_dev) > (4096-256)/2 ||
++	    le32_to_cpu(sb->dev_number) >= le32_to_cpu(sb->max_dev) ||
+ 	    le64_to_cpu(sb->super_offset) != rdev->sb_start ||
+ 	    (le32_to_cpu(sb->feature_map) & ~MD_FEATURE_ALL) != 0)
+ 		return -EINVAL;
 -- 
 2.43.0
 
