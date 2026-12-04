@@ -1,71 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796366224;
-	b=hH4cxFqOd7EaA6La24JXtYAOd1SbeXiB8rkhPWorRIXnyx7fVH0IOYhoLM/mMYDk//ih
-	 pUTd5LlFDjs0jmB1F54L6JV/NWkTKwaMu1ei3eNXhL0s4CHhBVLkkFTTYkmSY7q8XRmPi
-	 2V1FrQfRoZlX//QBQLoi5OmNAJ7HbsvZfJZEp46tVK475JfClDpdqFJ1lx/2FcZLJ7tWQ
-	 PC2tiYXkYcbnWhC5kF+8nsB1He83SWtmAC118jInr5fU0y4EW4DmaSim4RuXN5G/GS4/K
-	 ywYI0ORz5Zn+TZCuPM5b7IVt0pulQvdycujhJK5ju7i7uhFKnL1jayp3JxjuN27KVWQ==
+	t=1796366225;
+	b=tLNYZaaksXAJ/C4y+UoOOx8ai9cUM68r7wcagB2knbVtoKnM83/vv7UkWPBVhZdfqe1M
+	 4dF10cZP+DcBLkv9XvL1qR8B/T36Dqs/qMhwoVcWpiik1xBd/FsM499eB+X1DFdOvjbmd
+	 My6NPPcihsRIHSazO63buo71QKT2u25SoW+LnS4LhXarVne0Up21hnpAzEDpNAGN8tcuX
+	 AyXzlipU1eeWrF2zpHmouKbepOEK9cOttErUYKgIoTyD/Iynh76AIR5Qez1Z8N/zeYLRA
+	 0oJz7Q5NSc8bB+8tswffVAbb1Pb8T/onU9GD8uboyiNJTD0BqRERn/H9i6ooRK6znZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796366224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796366225;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
 	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aSjOL8rulGE5u4mdEFrvOKkZ3dR5vzdl6SYRSoy/R3Y=;
-	b=BFpKzeNgu7d9fylAh9Kgvc6s9PUr0jKbFlKK9COque3nJUbKKZ5ejtEmK839ME7jyL12
-	 18s0RczIQ0+3TGvwUSg6woXsXf+arvR7tmadfvi6ZP4/iIDrFcIQE9Zg2ZKt84QyeC3s3
-	 bmP2yk3sxbf0G/XIvD+3nMgRF6Jbde4Sn9pn3KiVGjUjnldCgVgS0tiyjP8GTntIVBQYr
-	 ZJG8utCYlUJ4RDgS1tgN9ntT+Hx0KLeaEV7TUdyokUe4aQjNu7tKzTr4s0eIYR1b124zw
-	 8mShNi+nwYHOe1YXUCLslVge+n0lGJ6f3UeCJ/J88FsCTFvvA7pHl4qCH4I9t5jAqMw==
+	bh=4AxOzfL0mbcBG8wvLAuyah5PVJouqvvLyJIV4jeFqaM=;
+	b=RQEzv6Pwinl7PLQbRkBonkNyAIMqBA62LEgdpqma5xBt6KJkCngca/ZTeQwYQR0TqWKD
+	 6mq9kvoCyXLc6r/lN8NdHNK0kRRJzvx9B7ClEGQQrLzDqRUqeVOyU7SIQkqlYNLT05X13
+	 AEFXDmAjADanYvJX3APcyPLg7nJiAzlG4VXSsZiBKG8bh45/HE+JxJ4nkfvTAF3/OI9fY
+	 mZGXjoKYTeraKpUYoTKT4l/EaxYyigvZgylLnkizRZmCGcKSjZoxcIjcYWV2umkU6CF00
+	 OZm+KGh28GJLQl4v+QfTTWoDOE3CVYCNHG4JoMWG3Gi5xmR5FKwibd4huJrHh5y4++A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=wotnItNg;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=cFHEnT5U;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=dzHDxrwo;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=pwAtRgfC;
 	arc=none smtp.remote-ip=125.209.209.78
 Received: from cvsmtppost105.wmail.worksmobile.com (cvsmtppost105.wmail.worksmobile.com [125.209.209.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D6C6606A334
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 06:37:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D6C6606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52103606A322
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 06:37:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52103606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=wotnItNg;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=cFHEnT5U
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=dzHDxrwo;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=pwAtRgfC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
 	s=s20171120; t=1796366222;
-	bh=Kmt/WwGrHccstnjFisiNCXoISR/Phj13MVV0pnja8aE=;
+	bh=ZJUID7jOeQinFbFdArnGcH299MpoaN/Rc7tapQqnLJ8=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=wotnItNgFIAXiS98dZR8WSV1cgPp/J1nnRSNofLh+UDrP+DqRF2honOYJ6zS0PrtI
-	 iKwN9TldePQaAB4zojm4epTE3pzTdZDAbXY2UgwTbVIi0PlTfLeDDLKiFnkRVwv/WG
-	 uKAjQc5Tuk2wV1CcSTS3XGlJ8t88lX1Mmw2SSwriwrZidsNljdyqg0uFPd4WajqztQ
-	 dR8ZaBhin07W4m8zlwVNBJhHRaUlXeYyDUpeNLS0Qi+fi9fur2Ld3Ls5cSMWe9Glrk
-	 UBeTDb1O4gvjXXEX6sRjhLJxpCCVEpoAU16uAMGlIFeBBgr+g3ZzbIREdzz66LtjMw
-	 nRsyrPw2H6qTQ==
-Received: from kr1-hmac-real-4 ([10.174.201.129])
-  by cvsmtppost105.wmail.worksmobile.com with ESMTP id YHIrr8U-SYyK4mIWZCLpPQ
+	b=dzHDxrwoL43nVNG0oND3hQraQMHRZoPWVc+J7Q/Wy27ZiZ/2KgL/N7Z7ywNY4r/c0
+	 ua9OtYQrmeZ/LmHGLkpg3O5KcyedgPiZBAgG+EHQfRhABXzFx1iF8QoHPvnW5VO7CP
+	 Mjscaud0lesfeazNBzepUxP0SuMcUGDMGxg/RpV4mfyrBYuHCi3+XPDqtX/PtQah82
+	 BYqsdY/6Pa5KqJNXGMreejuB45Y4MluK3ee0X7NxIanpwHPzlZAgYeew9TRyoqdF9M
+	 gqHV5qu+MM99kYRQJud/X39G0zM74h82EGu6uvTgwmDRBZmbp2ffCnT71RCge3a104
+	 v5Lhp3UgEHQtw==
+Received: from kr1-hmac-real-1 ([10.174.201.129])
+  by cvsmtppost105.wmail.worksmobile.com with ESMTP id nX0nofHHSoeCj37DvBttSg
   for <sashiko-reviews@lists.linux.dev>;
   Fri, 04 Dec 2026 06:37:02 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796366222; bh=Kmt/WwGrHccstnjFisiNCXoISR/Phj13MVV0pnja8aE=;
+	t=1796366222; bh=ZJUID7jOeQinFbFdArnGcH299MpoaN/Rc7tapQqnLJ8=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=cFHEnT5Uek1TSmFNqUstS+UnM+0xmnHft4IWPAbyXxZz9xffmc52qwogSjf0z6A0o
-	 ltbARSmf4Z3UlkVhiqnTuCdMGYwgky9Xni4T5NK5oSj16OcBBkk2buhg5XOKNMT1AF
-	 v3K/uJ36AIGnbrQ1oBTe6DABjQPZZTGlgYpv0hZl6Bgr6BdxA7dy5jQfNQvXj2HoPK
-	 mWFzVpnso+AOHlRWvjAiiFgyoXn80fhoKWyXrcn33m1ldy7XAi1g+Jfm5zQ5qzVoB+
-	 VEou3b526wGn9NrGXjjnJc4wrP1OCfH/jL5UwP0f95vOO7ApeBmuYGByLSeIqbev4W
-	 FrscLPGMgrpqQ==
-X-Session-ID: pfD4QeYyTmCEhxxcVs5y+w
+	b=pwAtRgfCpT0toZGJlFhFqHR/LbmVHMlbpQeMlbedEqgrEhO+gyeT4mMohCpCSV9JQ
+	 1rVaB7T5FJzbC1EMardYVuuumjqos/ocJpeqXf/DY8PA2/w0NTFu2EbsYqbMJHdxcS
+	 8BdVvyl2io+6M+QZMeXCKhtD4G3/BvrCbFQU62Cun3K/vmJFF4KygVx+2KihedNRrb
+	 f3cORssbxon88T8qyp1SoEaTV62kK0/gx7lCvhA3WFNLwxnONW9Nrb4FwPXbhThxkK
+	 4YJIGecCORiRo0ZNmackJeSIAu0ZAL6kwClEbIbVISg4OPdK7sg0sCdAVnkkOhtG+J
+	 HqNUqxHckdN9w==
+X-Session-ID: Khe2i94RQf+3ddz3h+e3TQ
 X-Works-Send-Opt: wlbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjACYKxM/axKmKo2rFBwYjAg=
 X-Works-Smtp-Source: eZnqKqMlFqJZ+HmwKo2q+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp104.wmail.worksmobile.com with ESMTP id pfD4QeYyTmCEhxxcVs5y+w
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id Khe2i94RQf+3ddz3h+e3TQ
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
   Fri, 04 Dec 2026 06:37:01 -0000
@@ -78,9 +78,9 @@ Cc: Quanmin Yan <yanquanmin1@huawei.com>,
 	sashiko-reviews@lists.linux.dev,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org
-Subject: [PATCH v2 3/4] mm/damon/paddr: prevent address wrap in migration walks
-Date: Fri,  4 Dec 2026 15:36:58 +0900
-Message-ID: <179636379461.1106205.15590955676206233502@skku.edu>
+Subject: [PATCH v2 4/4] mm/damon/paddr: prevent address wrap in stat walks
+Date: Fri,  4 Dec 2026 15:36:59 +0900
+Message-ID: <179636379461.1106205.5105347826756235614@skku.edu>
 In-Reply-To: <179636379461.1106205.17118044826561378975@skku.edu>
 References: <179636379461.1106205.17118044826561378975@skku.edu>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
@@ -94,16 +94,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-damon_pa_migrate() advances its cursor by PAGE_SIZE or the current folio
+damon_pa_stat() advances its cursor by PAGE_SIZE or the current folio
 size. If the physical end of a region is near PHYS_ADDR_MAX, either
-addition can wrap the cursor to zero and make the migration action walk
-almost the entire physical address space.
+addition can wrap the cursor to zero and make the stat action walk almost
+the entire physical address space.
 
 Saturate each advance at the converted region end. Calculate the end in
 the loop for now so this stable fix does not depend on the separate change
 that hoists the conversion out of the loop.
 
-Fixes: ec1d5bab0689 ("mm/damon/paddr: support addr_unit for MIGRATE_{HOT,COLD}")
+Fixes: 01e7ee33a0ca ("mm/damon/paddr: support addr_unit for DAMOS_STAT")
 Cc: stable@vger.kernel.org
 Suggested-by: SJ Park <sj@kernel.org>
 Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
@@ -112,18 +112,20 @@ Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
  1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
-index ad6a6651ee77..9b57f5e9cf63 100644
+index 9b57f5e9cf63..23a8315532b7 100644
 --- a/mm/damon/paddr.c
 +++ b/mm/damon/paddr.c
-@@ -437,15 +437,18 @@ static unsigned long damon_pa_migrate(struct damon_region *r,
+@@ -480,7 +480,8 @@ static unsigned long damon_pa_stat(struct damon_region *r,
  		unsigned long addr_unit, struct damos *s,
  		unsigned long *sz_filter_passed)
  {
--	phys_addr_t addr, applied;
-+	phys_addr_t addr, end, applied;
+-	phys_addr_t addr;
++	phys_addr_t addr, end;
 +	unsigned long size;
- 	LIST_HEAD(folio_list);
  	struct folio *folio = NULL;
+ 
+ 	if (!damos_ops_has_filter(s))
+@@ -488,15 +489,19 @@ static unsigned long damon_pa_stat(struct damon_region *r,
  
  	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
  	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
@@ -136,17 +138,15 @@ index ad6a6651ee77..9b57f5e9cf63 100644
  			continue;
  		}
  
-@@ -462,7 +465,9 @@ static unsigned long damon_pa_migrate(struct damon_region *r,
- 				folio_is_file_lru(folio));
- 		list_add(&folio->lru, &folio_list);
- put_folio:
+ 		if (!damos_pa_filter_out(s, folio))
+ 			*sz_filter_passed += folio_size(folio) / addr_unit;
 -		addr = PFN_PHYS(folio_pfn(folio)) + folio_size(folio);
 +		addr = PFN_PHYS(folio_pfn(folio));
 +		size = folio_size(folio);
 +		addr = size < end - addr ? addr + size : end;
  		folio_put(folio);
  	}
- 	applied = damon_migrate_pages(&folio_list, s->target_nid);
+ 	s->last_applied = folio;
 -- 
 2.43.0
 
