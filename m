@@ -1,44 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.195.24.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380741;
-	b=k1SKxFICIx1QTJqHtwvo71o1j6H963JUrYXPwrqF2WzMwyjXGeJjEgFzTkQ+MjZ51GXC
-	 PjSFffwjhfuP0IXr/MA191EdVfdejnghBkOdGIrJKlbfozqngHUFCbXto5nRpbQz7fkoR
-	 oIA2nNWm2PNwJU3b1s7kBSCEPnR11QVG8JHo5tuUbwksMdfnF6AKVX3rTGHROUHKTGG91
-	 2ilr80LN75OIyIyac0UCXg+4Nq/3IkGX3vVcwB8+GEuQQZtnlIHj20LD6MoqTXLPiINFl
-	 IzdOYu4tM9PC+CFiJ3oKuIU2REt0bZ+cvSdMigtJT4sAHR+HJo+xevfAaXFXCBIQ7wA==
+	t=1796381020;
+	b=23ww27Fw4il7itiQEJcVxpQACVnuLuJRfuxIWq4Erzw/xZULEZLbbfPmMv2XUyOWszVO
+	 Bikvz72/f20W7gyGkY3SQF6wd6UkYVInh1uVNBnqHc9xwi3TKZBt4uqX9CPECBKSaORdz
+	 VELhB3J1c8yHiEHLpuY/lCYAS78Lze+fwk4HUd8kCxVTiSA+E2qX+nIYJGhPxR0vuZoBk
+	 OqZ6UB2N89aU3o8B+0mR38Xd06Bs51j+MX4rokP3RCLIdVm5mU0p6WhbViE0SVsqBN5uS
+	 dKP2HtjO/f5DqlP/2DdqE430CRncAVKRdblunxw/oE8fEoS5D6XZ2tZG2epIUgj4eWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380741;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=xz6318xo3TiY0XlVoTq99kqMnqee2a0ii0k315gGRC0=;
-	b=LZJk6JPFuOkRebPqo/p7yziAXNj/AFOJRS/m5Ac6kCFzXzLN02MfYAG4M9tLJx2damkj
-	 hHvTik5ywTDOwCgYqET3rk6xgD3G9wdaIYC0lXXTK5hSxcokRHUv3Jo8hdt0u2EVxAoM9
-	 F6prXeZhZuyuS0QjUdR25RUnNO637ERuOpFUV8MkeiEGYQs2skICvW3Y+tKks9OyoTr26
-	 5ZU2ZfMiAk3s4NyPP4PiXC3QLx8oZrkQXMDbZ+uBdOnFeJPAOiJYS/XL9Olr10HL56jDW
-	 WJRnjN299CCDvllvDXoq7mhvPIUYInkHyMdXDgq+n8Y6MjZb6CqiK5PA9BWEngNCDQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381020;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=pi3dpP9/2DeK7DrtZ98w4sqabJao3oLaewrb9n4rki4=;
+	b=OjdGx6AIjlqB21y9gAT9hreT9m2zXWV0VD6sofgD1LHQGKgKsHuxfj85MZ4Q4bsXq5aS
+	 LUc6qESxF8WVCproxa8l8TXjHg2WX0Zz/vLgUGQkjuivGpF12BWUwQLV04dHXDQS07red
+	 Jy1CriHV9qN4WJNSg9DUk0vzmFwDrrPUJMMycnNUXHL1u+DTpHqEY55NkQbuRV/3UrcpO
+	 IcNW/TTELSN56W+VKS4IOqnMeZQ9RNp09y88keF1DqCeqhqJxpROZFX2ItriZZR47135c
+	 2/b2CXX0gOtX9q1u6ED3M08tUjJJuW3JJwMIzMo85RGCjXdNW8jU9Ogkpat1v94dLTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b="DVxm1/q8";
-	arc=none smtp.remote-ip=45.195.24.31
-Received: from mail-m2431.xmail.ntesmail.com (mail-m2431.xmail.ntesmail.com [45.195.24.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DTuV/omB";
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B32606A333
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 10:38:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47B32606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D65606A339
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 10:43:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22D65606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DVxm1/q8
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 572009955;
-	Fri, 4 Dec 2026 18:38:49 +0800 (GMT+08:00)
-Message-ID: <2659a99c-5b56-4f52-802b-fcec8f4b07a4@rock-chips.com>
-Date: Fri, 4 Dec 2026 18:38:49 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DTuV/omB
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8a052aff9e9so328683b3a.0
+        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 02:43:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796381019; x=1796985819; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pi3dpP9/2DeK7DrtZ98w4sqabJao3oLaewrb9n4rki4=;
+        b=DTuV/omBHOcMCarSZ5cfM9GC1ZzgBMe/XPicxgcWMS3667rOw9JYVahs40NBkCUbup
+         zvgoqgXDZWUlxZh+gORDe4feHmbwKkAgXhCJh/OlVeH+cagN0vAxdbh9Tn3Q05v7YmSd
+         y6bmmIn1UAravwuMU+QFu0oUr2j4cOGjMpwHVFoWKaRaCaJAomEwAHP9lmVW2Y5ErQaP
+         tLozXNxI1HQboqlQkkdqEnTVA8jqHOKKqXKh43tgMfwuHajSanrkLzvs8sbCgcuZgSM6
+         FZlHhBiua7NFpautJAWx67LtLTtJdyjYyxdlpJosk/TVticnUZlqS4fxolSJQheoWaq8
+         +weQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796381019; x=1796985819;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pi3dpP9/2DeK7DrtZ98w4sqabJao3oLaewrb9n4rki4=;
+        b=IqzFG+8fzH5Qe307dSGWYSFsFTztdqbzHPXFRGH7yBhSqW0GP09IV98iwmKMMOWE+r
+         +YyNs+HiB/SgWq3qVkjnazKp8yoZuGTF3OhooSPkZiTBtz6FZ6LyL+BQJDCSTC38xvMm
+         cPwo5DxFF7DyVAAzyCeq7kPsV+K/pvKeCe+w88Qsy/hLKbKDmIATEZqWXNjH/oEHy8Wh
+         wr/g8kmjWuPI6oIvO9PaOVT1Z2OE8P6BakFk/vQ91Es8KCtUhskHQHhqg2oc3Ev7Lx1P
+         H5LzXrwcJy49V1stLv2le3X8SO76UGG40R5qDGP9gsttm1ghtczqItTeLLLporf1xP5O
+         x93Q==
+X-Forwarded-Encrypted: i=1; AL+hErEN5kjYkVi7eie6OeSZK+oJxMuxogIftE59OubThsnSt1zfQSwUTPa6W4Mkza31LCBPbTYgwanBr9cF2GNtH9A=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9RAigzFsGA9kthFbOWcHgsy2oUPGk/GmGdxnBQYKeS5Bd2OVFL
+	ocEFE7KVos6w2Sz7Plytq84r4W0sglt+cVum3gMc8NPbz63GTyEtSi7k
+X-Gm-Gg: AZFdTZesEI+HVZsF5P/gxpQVAqfn2RlCxTTsaQxsVrl3P/oyZ1j816jmEXirivbbrnC
+	oenlJYw6rt5C0E1FRdrusVaPw6i7/viNdBFDP6NvpUmlEsXNuOYxly0FAq1CnOVWBuWNlnfDz/p
+	8Q+KW6qzNyH5AGiSas7eBgaXwOJsVtqc0iCVYiLGzibYW/A4HGVMcERM9TbBkp8l3Yw7+Fur+0w
+	1qvvxtha0DwMZnVB4S4rblN8GtE8t13AsvL1OX1YpiWq4zc3J3C35KQdYj5WECnqIkqRRFPlL/i
+	Z0SE3oOe8aH7B+oC9EfUESJtyTUSP4uvWXuZejBonLgwMDl9/o9dWkReZZYUbiqFAdYpJk/cRIB
+	fF71gdHQwGThPBmzSmMovQZUrOE5jzdBsso6a+N6PCxgSCE8bWI8yds+dE77uW4n3YZG+R7SUKH
+	coX4vRVDdFjxGKM3QZN7UGNZ+91qufk9gaRbJM99/+S5qpcjq1UPq5Lpj3S6/4/gCTXyNHf46vl
+	j3gsKRXB/pIv0aQL+vl7IcUXSyBMme8qICxp9gR8ikyEps7XA3aIVeDBKHH6y+cOzT8Lf+2ooLU
+	xXRoPIinMQk/EnO0ybgvp60=
+X-Received: by 2002:a17:90b:590f:b0:3b1:21d9:4c3d with SMTP id 98e67ed59e1d1-3b5e06846a0mr1336923a91.39.1796381019395;
+        Fri, 04 Dec 2026 02:43:39 -0800 (PST)
+Received: from localhost ([69.63.205.27])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1237b8355sm1084194a12.18.2026.12.04.02.43.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 02:43:39 -0800 (PST)
+From: Lin Lei <llleigoing@gmail.com>
+To: gang.yan@linux.dev
+Cc: Geliang Tang <geliang@kernel.org>,
+	MPTCP Linux <mptcp@lists.linux.dev>,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH mptcp-net] mptcp: check app-limited status on subflow sends
+Date: Fri,  4 Dec 2026 10:43:36 +0000
+Message-ID: <20261204104336.3774965-1-llleigoing@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <a4fd047804d037db1e66bd4c3931e7e5f73db453@linux.dev>
+References: <20261204020611.3657002-1-llleigoing@gmail.com> <a4fd047804d037db1e66bd4c3931e7e5f73db453@linux.dev>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -48,246 +98,23 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Damon Ding <damon.ding@rock-chips.com>
-Subject: Re: [PATCH v8 19/20] drm/bridge: analogix_dp: Handle HPD notification
- from downstream bridge
-To: sashiko-reviews@lists.linux.dev, Heiko Stuebner <heiko@sntech.de>
-Cc: dri-devel@lists.freedesktop.org
-References: <20261130115152.1797928-1-damon.ding@rock-chips.com>
- <20261130115152.1797928-20-damon.ding@rock-chips.com>
- <sashiko-outbox-241045@kernel.org>
-Content-Language: en-US
-In-Reply-To: <sashiko-outbox-241045@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa240a2a06a03a8kunme983847ca69ca
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHx5PVkNLShkeGB5PGR0fQ1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5KVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=DVxm1/q8xR1h+Aw8ORhgcf+VnyM8GvoQaB13d9LuXQ16eQ21z4I3kAoCGZCTo5rL37HRlWXva0vSyr6ZvZNR2weZ3DMk7gNVkll8+TOk4iAiHtINxFcYHwmt7g0FdMBZ9bX3EWAY8ETT77DBF6GRhDMo7EMrlQrDyW6E6Ie4KWA=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=xz6318xo3TiY0XlVoTq99kqMnqee2a0ii0k315gGRC0=;
-	h=date:mime-version:subject:message-id:from;
+Content-Transfer-Encoding: 8bit
 
-On 11/30/2026 8:21 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] drm/bridge: analogix_dp: stale detect status and redundant AUX
->    probes
-> - [Medium] drm/bridge: analogix_dp: ignored wait_us in
->    analogix_dpaux_wait_hpd_asserted()
-> - [Medium] drm/bridge: analogix_dp: bypassed HPD check in
->    analogix_dp_detect_hpd()
-> --
-> 
-> commit 23ae2fa9f54b40e12639b8192ac7730ca3b660f6
-> Author: Damon Ding <damon.ding@rock-chips.com>
-> 
-> drm/bridge: analogix_dp: Handle HPD notification from downstream bridge
-> 
-> This commit adds an HPD notify mode for pipelines where hotplug events come
-> from a downstream bridge, muting native HPD interrupts and probing the sink
-> over the AUX channel on HPD notifications.
-> 
-> Link: https://lore.kernel.org/all/5609825.iZASKD2KPV@diego/
-> 
->> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
->> index e156fe9682582..04e9dc20fe86c 100644
->> --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
->> +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
-> 
-> [ ... ]
-> 
->> @@ -86,10 +86,29 @@ static void analogix_dp_init_dp(struct analogix_dp_device *dp)
->>   	analogix_dp_init_aux(dp);
->>   }
->>   
->> +static bool analogix_dp_probe_sink(struct analogix_dp_device *dp)
->> +{
->> +	u8 dpcd_rev = 0;
->> +	int ret;
->> +
->> +	ret = pm_runtime_resume_and_get(dp->dev);
->> +	if (ret)
->> +		return false;
->> +
->> +	ret = drm_dp_dpcd_readb(&dp->aux, DP_DPCD_REV, &dpcd_rev);
->> +
->> +	pm_runtime_put_autosuspend(dp->dev);
->> +
->> +	return ret == 1 && dpcd_rev != 0;
->> +}
->> +
->>   static int analogix_dp_detect_hpd(struct analogix_dp_device *dp)
->>   {
->>   	int timeout_loop = 0;
->>   
->> +	if (dp->hpd_notify_mode)
->> +		return 0;
->> +
->>   	while (timeout_loop < DP_TIMEOUT_LOOP_COUNT) {
->>   		if (analogix_dp_get_plug_in_status(dp) == 0)
->>   			return 0;
->> @@ -931,6 +950,10 @@ analogix_dp_bridge_detect(struct drm_bridge *bridge, struct drm_connector *conne
->>   	struct analogix_dp_device *dp = to_dp(bridge);
->>   	enum drm_connector_status status = connector_status_disconnected;
->>   
->> +	if (dp->hpd_notify_mode)
->> +		return dp->connection_notified ? connector_status_connected :
->> +						 connector_status_disconnected;
->> +
->>   	if (dp->force_connected_mode)
->>   		return connector_status_connected;
-> 
-> [ ... ]
-> 
->> @@ -1287,6 +1326,17 @@ static void analogix_dp_bridge_atomic_post_disable(struct drm_bridge *bridge,
->>   		DRM_ERROR("Failed to enable psr (%d)\n", ret);
->>   }
->>   
->> +static void analogix_dp_bridge_notify(struct drm_bridge *bridge, struct drm_connector *connector,
->> +				      enum drm_connector_status status)
->> +{
->> +	struct analogix_dp_device *dp = to_dp(bridge);
->> +
->> +	if (!dp->hpd_notify_mode)
->> +		return;
->> +
->> +	dp->connection_notified = analogix_dp_probe_sink(dp);
->> +}
-> 
-> [Severity: High]
-> Does probing the sink in analogix_dp_bridge_notify() instead of
-> analogix_dp_bridge_detect() cause drm_bridge_connector_detect_ctx() to
-> return the stale pre-probe status?
-> 
-> drivers/gpu/drm/display/drm_bridge_connector.c:drm_bridge_connector_detect_ctx() {
-> 	if (detect) {
-> 		status = detect->funcs->detect(detect, connector);
-> 		...
-> 		drm_bridge_connector_hpd_notify(connector, status);
-> 	}
-> 	...
-> 	return status;
-> }
-> 
-> drm_bridge_connector_detect_ctx() calls .detect() first, notifies the bridge
-> chain with that result, and returns the pre-notify status. During initial
-> driver bind or system resume, before a downstream HPD event runs,
-> analogix_dp_bridge_detect() returns connector_status_disconnected even when
-> analogix_dp_bridge_notify() immediately probes the connected sink at the end
-> of the same detect call, leaving the display without modes because
-> DRM_CONNECTOR_POLL_HPD does not re-poll.
-> 
+Hi Gang,
 
-The stale status only exists between the driver bind and the first
-downstream HPD event. On the tested RK3576 IOTEST board, the
-downstream bridge reports the initial connected state 0.4 ms after
-the bind, while the first userspace .detect() call comes 622 ms
-later and reads the already updated cached state.
+On Fri, 04 Dec 2026 09:08:29 +0000, gang.yan@linux.dev wrote:
+> It seems to address the same issue like a recent patch from Geliang [1]. Right?
+>
+> If so, could you plase test your scenario based on Geliang's patch, share your
+> test results on that thread, and add your Tested-by tag if it works for you.
 
-> Because drm_bridge_connector_detect_ctx() always invokes
-> drm_bridge_connector_hpd_notify(), every detection cycle also triggers
-> analogix_dp_probe_sink() again. On a cable unplug or a detect call with no
-> sink attached, analogix_dp_bridge_notify() ignores status ==
-> connector_status_disconnected and analogix_dp_detect_hpd() returns 0, so
-> drm_dp_dpcd_readb() performs all 32 AUX retries against a disconnected sink,
-> stalling for ~650 ms and logging 32 dev_err("AUX CH cmd reply timeout!\n")
-> messages per probe.
-> 
+Yes, it is the same issue, sorry I missed Geliang's patch!
 
-Will fix in v9. .hpd_notify() will trust the downstream bridge for
-the removal events and update the cached state directly, so no AUX
-probe runs against an absent sink. For the connected events, the
-probe is skipped when the cached state already reports the sink as
-connected, which also covers the call replayed by the detect path.
+I tested Geliang's patch [1] with our MPTCP + BBR scenario (as well as
+the rwnd-limited bulk case Sashiko pointed out on mine) and it works
+well. Please mark my patch as Superseded.
 
-> In addition, drm_bridge_connector_handle_hpd() drops dev->mode_config.mutex
-> before calling drm_bridge_connector_hpd_notify(), so a concurrent detect
-> call can read the old dp->connection_notified value while
-> analogix_dp_probe_sink() is still in flight. Finally, the commit message
-> still states that the probe result is refreshed by both the notify and the
-> detect paths.
+[1] https://lore.kernel.org/mptcp/4fc318fc6b3764ff8ff0547f7a9d69ff707fa3b1.1796308130.git.geliang@kernel.org/
 
-The race window is only a few microseconds between the cached-state
-read in .detect() and the notification replayed by the detect path,
-so it needs a physical hotplug event to land exactly there. I have
-never seen it reproduce on the board, and it is basically
-impossible to hit in practice.
-
-> 
-> [ ... ]
-> 
->> @@ -1450,7 +1501,12 @@ static int analogix_dpaux_wait_hpd_asserted(struct drm_dp_aux *aux, unsigned lon
->>   	if (dp->force_hpd)
->>   		return 0;
->>   
->> -	pm_runtime_get_sync(dp->dev);
->> +	if (dp->hpd_notify_mode)
->> +		return analogix_dp_probe_sink(dp) ? 0 : -ETIMEDOUT;
-> 
-> [Severity: Medium]
-> Does analogix_dpaux_wait_hpd_asserted() ignore wait_us in hpd_notify_mode?
-> drm_dp_aux.wait_hpd_asserted is expected to wait up to wait_us microseconds
-> for the sink to come up without logging timeout errors, whereas a single
-> analogix_dp_probe_sink() call fails immediately with -ETIMEDOUT and logs 32
-> AUX timeout errors if the sink is still powering up.
-> 
-
-Will fix in v9. The special case is dropped, and
-analogix_dpaux_wait_hpd_asserted() polls
-analogix_dp_get_plug_in_status() again. The cached state is refreshed
-by the notify path, so wait_us is honored without any AUX transfer or
-timeout messages.
-
->> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
->> index af5e5a8ec88d6..125f4fecbaa28 100644
->> --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
->> +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_reg.c
-> 
-> [ ... ]
-> 
->> @@ -533,16 +533,15 @@ int analogix_dp_get_plug_in_status(struct analogix_dp_device *dp)
->>   {
->>   	u32 reg;
->>   
->> -	if (dp->hpd_gpiod) {
->> -		if (gpiod_get_value(dp->hpd_gpiod))
->> -			return 0;
->> -	} else {
->> -		reg = readl(dp->reg_base + ANALOGIX_DP_SYS_CTL_3);
->> -		if (reg & HPD_STATUS)
->> -			return 0;
->> -	}
->> +	if (dp->hpd_gpiod)
->> +		return gpiod_get_value(dp->hpd_gpiod) ? 0 : -EINVAL;
->> +
->> +	if (dp->hpd_notify_mode)
->> +		return dp->connection_notified ? 0 : -EINVAL;
-> 
-> [Severity: Medium]
-> Is this dp->hpd_notify_mode check reachable when analogix_dp_detect_hpd()
-> returns 0 unconditionally at the top of the function? Every caller of
-> analogix_dp_get_plug_in_status() (analogix_dp_detect_hpd(),
-> analogix_dpaux_wait_hpd_asserted(), and analogix_dp_irq_thread()) is
-> bypassed or disabled in hpd_notify_mode, which also causes
-> analogix_dp_set_bridge() to get 0 from analogix_dp_detect_hpd() and proceed
-> with link training in analogix_dp_commit() even when dp->connection_notified
-> is false.
-> 
-
-The skip in analogix_dp_detect_hpd() is intentional:
-analogix_dp_probe_sink() transfers over AUX and
-analogix_dpaux_transfer() calls analogix_dp_detect_hpd() first, so
-checking the cached state there would block the probe itself. The
-branch in analogix_dp_get_plug_in_status() becomes reachable again
-through analogix_dpaux_wait_hpd_asserted() in v9.
-
-For analogix_dp_set_bridge(), an absent sink fails the link training
-anyway, so the error is reported through the training failure.
-
-Best regards,
-Damon
+Thanks,
+Lin
