@@ -1,54 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420518;
-	b=zn/zFIBQVSkrsT+5MNbowi9UbUcHkEdtsMYHzNSMd/53sV2l2Zdlm/A/a19048fMDjZJ
-	 jL28J1PYuiYqiNjsY0yc9T2ngvKtrTwpTbBzUDSeBd8feq6ZKhRrTfdNB8QcjbLK/zcsR
-	 1oF1o6j56/XIZs0s2xPQUgOVAP9KzhW0jUco84Su0/Qh58UqMHVDoEFPz6cIpP2HEBywe
-	 y2mO1oco2P8Q0ayGDOpaqIvo56VDn+mhBQZqBEuQ6WFosydUOQmLd+cbxTiWj88a9dMY+
-	 oq5BttdbdXvdaTPN+cla0Zj9tWaOaAwCEV/JFDvSC10/LMUI/EqFT0uDGCIZOmcYJQA==
+	t=1796421013;
+	b=3e5R4c67O6KzoZKM4ZU6/mC4ZE/X14z8T70sz0J2et0nRzHopFoAR8z4jj15/iPKwNtX
+	 0rUi6vA6Wplwhct8T7I218Pfx2DnQ6GZt59CveLNafR5PwcW+0d1KfFvkBwRgnIBXUPyE
+	 Sf8eD8hCywz9giC1iRY9dM4FSazbedgD6HaJYJlEhy23i9RafwqT0TNOcxxEP1i07Vhr8
+	 G7rRinp2MsU+E4UauBVzoUnOKNCE2001LHrmanLMm4l6p7e52h3QjKSJSn8W8tOZo1SF8
+	 Hq8YG9ZrFCAyFpxzMbSkaFQQu+IjIyRdaFT3ClG/yoWykXw0EHz+K11vMnCHhutx1kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420518;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=D/b657wCCzVU6eMHuXWkTq8kMluD3JQ0XM09S4fHcjA=;
-	b=shhm4feD3LQBHG6Btg31tTrL+4pqFX/95rl97d3PL11l4NTWxo5KldnSbvJI7oZDe+4H
-	 bcwzTphW1UU05RczmLu1rYpv3OZyEzoEQwG0rbbS0Ue1h3E7YfH4nk7pokdACgz29uyG4
-	 uSFRkCNPjus855g4R9rHZstjjpJH7EWtv4+hLzkJ4JU7S7F6LU2YDlM437ehrGO3qMsGS
-	 IwqFN14CU24fXXYmyyub0EBnB3sNRFNB3ov/xCsXJBZp4UBcAvdVwLdxaDwTxGtUCnWEK
-	 yLYx6dcPcloiu99htXJ9OGX+ya409j1ezcSIOM7qLJmqa1t6DGNHJWAjBqwyGdk+1ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796421013;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=v7+6q2SteZkktWCwpPp4rHw2VuDPWKjk0AhrRoUtYEQ=;
+	b=ATQCHYxUJG0yV/rXcK/zZdpgtUaZtr7jj5udO0NTqIeh8bMfIn1K6NAXdl2Iu8/T31rB
+	 Y9wKb+18LUmNjESNK6viVhMk62t37aOYzqMwNNN3IAX7FhM+nHVCVOGEINqywgHCkEYiW
+	 fggmj+8m5U4d7KOEgO/5Y31Qrw41dy5jsButxVsbBCprD5hCBgnPxrFbbWgJnjOJLIbQ4
+	 B8j3n0yZxhpJF3GnyPWUAbZysIVXxsXvXFJwkRRQReQpZLalLTcY81n6v+nU3gCgPF8pG
+	 ATbh8Pf5cO72yWtiXWtUCnHh687J6bDEJOe/YRBNy9dDPD7iGV3BkpduwGQdiEOo1XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW0ICoXk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="yA7PrF/j";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F09A606A32F
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 21:41:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B64606A32C
+	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 21:50:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34B64606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IW0ICoXk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C8AE1F00936
-	for <sashiko-reviews@lists.linux.dev>; Fri,  4 Dec 2026 21:41:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796420518;
-	bh=D/b657wCCzVU6eMHuXWkTq8kMluD3JQ0XM09S4fHcjA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=IW0ICoXkkOyCgNegD3rS7+TxztS4MQTYOQzzk9wuOF0L49POhRVWgUmz/vQICfKcx
-	 udSa6STsrSuNGPU6kruk2uLM5ROPD4f0S7BsLP7vVd1qWAOkxelsfKkovseSftjr6g
-	 FIk/78JeR9xbCqLMJKK/gqY3QSRTZOm4Xy5J4egpJGmKbB7luGoyPXqbgDESLjQxBf
-	 uiPjwsAC+090rM07z3DwDZedY43r/8Otzuxw+O5LGP0WLfqzSugqGUPdA341l/C8B/
-	 wjf38AYQwG4MwhwFXFuQUqOEHqtnQ/OJtlvVnqSDjJQkp79p/8bv5zlYU+9bm1pBIW
-	 d1B+9aJbsrSvA==
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c1479a959aso1185826e87.2
-        for <sashiko-reviews@lists.linux.dev>; Fri, 04 Dec 2026 13:41:58 -0800 (PST)
-X-Gm-Message-State: APuU4Z8veAQJL72jNhi3+fN/gvMV/cERqPj77G7PBHCXL09VBG6tOYev
-	L02RV6rmsHsJb1GwMUV6DJsx7nWqABJjzj/5W2+192Mn21JY6ogKMyAIdSwODJmxold2Tb3Jc+v
-	AcaZ3hsYemECvLvlBqWKG0aXfTfwcyuw=
-X-Received: by 2002:a05:6512:1585:b0:5bf:d353:27ee with SMTP id
- 2adb3069b0e04-5c3861a2618mr823381e87.59.1796420517067; Fri, 04 Dec 2026
- 13:41:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yA7PrF/j
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id B7D401A195E;
+	Fri,  4 Dec 2026 21:50:11 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 83639603C4;
+	Fri,  4 Dec 2026 21:50:11 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 839A911EA17E9;
+	Fri, 04 Dec 2026 22:50:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796421006; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=v7+6q2SteZkktWCwpPp4rHw2VuDPWKjk0AhrRoUtYEQ=;
+	b=yA7PrF/jFxTVjx5qg6UGMQnhPof/MahF+nUsGMAAZYZ+g2toKwFDBgiPzu3OADYfhLZjOE
+	yxoe0xpp2a/wlQcjHoI37kGGn5Hxw6GcvGTv2A1oVkRKxVdgQLw+h3isUDS21tpskZHBxD
+	1O+B15Zsy2NVdmRL9YOoX2oWjO9k48wpn5EqdgQBoI/KESAtH/jGPzmvHhzBedK11DdxT9
+	FjYnS49glIAc64i77bPBqYce6O1GddRhDOv513P2BfXjeT0ytA+JMM/LBMQdtPNBgcfmCr
+	GaaUU2S7QkKHTRVLU7TjB/Z8s5Eecozkg5f37XDnY5iwfXeDUQSSREGvCKTnpQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: sashiko-bot@kernel.org, Edward Adam Davis <eadavis@sina.com>
+Cc: joern@lazybastard.org, linux-mtd@lists.infradead.org, richard@nod.at, 
+ sashiko-reviews@lists.linux.dev, 
+ syzbot+ee09ee2112d03c35f1f7@syzkaller.appspotmail.com, 
+ syzkaller-bugs@googlegroups.com, vigneshr@ti.com
+In-Reply-To: <20261123085758.152229-1-eadavis@sina.com>
+References: <20261120094434.107278-1-eadavis@sina.com>
+ <20261123085758.152229-1-eadavis@sina.com>
+Subject: Re: [PATCH v3] mtd: phram: Use I/O memory accessors when in
+ uncached mappings
+Message-Id: <179642100338.1389060.4702497734715451136.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:50:03 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,26 +73,33 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-ux500-dts-after-powerdomains-v2-0-989e676de581@kernel.org>
- <20261204-ux500-dts-after-powerdomains-v2-20-989e676de581@kernel.org> <sashiko-outbox-250239@kernel.org>
-In-Reply-To: <sashiko-outbox-250239@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 4 Dec 2026 22:41:44 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmUtGQNz=b6dydPvBvEqOGgziYfoM1c=Fj_dVVMTZNwvg@mail.gmail.com>
-X-Gm-Features: Aa3M54phWgq1b1VcK6MobDF73IILRSqdNAPM8oHQrx_LiMN2wBWEM3YLNnIWgNU
-Message-ID: <CAD++jLmUtGQNz=b6dydPvBvEqOGgziYfoM1c=Fj_dVVMTZNwvg@mail.gmail.com>
-Subject: Re: [PATCH v2 20/20] ARM: dts: ux500: Connect the AB8500 ULP PLL supply
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri, Dec 4, 2026 at 5:52=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+On Mon, 23 Nov 2026 16:57:58 +0800, Edward Adam Davis wrote:
+> When registering a phram device via module parameter or sysfs invokes
+> register_device() with pdev = NULL, which causes new->cached to be false.
+> As a result, phram_map() maps the physical memory region using ioremap()
+> (mapped as PROT_DEVICE_nGnRE on arm64) and forces the pointer into mtd->
+> priv, yet phram_read(), phram_write(), and phram_erase() access it using
+> standard memcpy() and memset() instead of I/O memory accessors (like
+> memcpy_fromio()). When scanning partition headers (e.g., ftl_add_mtd()
+> reading a 68-byte header via mtd_read()), arm64's memcpy implementation
+> issues pair-load (ldp) instructions at unaligned offsets, which triggers
+> an alignment fault (FSC = 0x21) on Device memory and crashes the kernel.
+> 
+> [...]
 
-> - [Medium] ARM: dts: ux500: undocumented vintcore-supply breaks ab8500
->   dtbs_check
+Applied to mtd/next, thanks!
 
-Nope. This is because you look at Torvalds tree instead of linux-next.
+[1/1] mtd: phram: Use I/O memory accessors when in uncached mappings
+      commit: 3116772cc3036e7bc50fc4d474d6d3bce5ebcbfa
 
-Yours,
-Linus Walleij
+Patche(s) should be available on mtd/linux.git and will be
+part of the next PR (provided that no robot complains by then).
+
+Kind regards,
+Miquèl
+
