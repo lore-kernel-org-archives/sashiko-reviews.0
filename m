@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464120;
-	b=SrEnSXQU2z/AGY6m5CbiqyFTJ3BJLUKq3huqJjFHLmZPIYSCJYJ0ASDJ7oleS6quO3K5
-	 QuAt34Rpei+bTtsW7RlYgJ+p+9cTrJTSbxUnYpwZT67sXXGLWUL5T0ZTYm/vYB01hddhG
-	 vqd2Pm/eYW75JWUXqePFsoiUSRy/+rsmYN/t36SNAhJJLc5Xk1OJLlw3oQpj/rmxaoIPU
-	 Tc/8WO2S/vN+d3k8bxgWU7DEwW9ZKI0VONBiImnhf8yCNbAM9jaok8xmqIE18Mwq2q4GJ
-	 gGoFKWa1MEaLLYIH8rqQ2+2af9ZQ6Jv/GEHYC6n8af5z3UiDvPHUm5bpO9cHOglWw5A==
+	t=1796464131;
+	b=GPt7taNhRmNX43S6ODOWvZDNqejfHOx4nse17APu/JbtyUp+RkgIR/MixRPGh+ql3k/H
+	 GKoKttSzUzRuU8WA/6s+aUUzYA8fRmmrcrxx6OsJvhi7tb7z/YKTeClzFLvGXpWiMZW1C
+	 4JBUdbjPK1IKTHkM3qIlplOAVgwsreTeqASoS2oZ7tEkbdpxujMyLgRbmwOJG0Gv37SQ5
+	 kBrRtmEvN4XDWxWNgbr0nQ3Bh/TqgSzJMSVn9sFpyYuXVfp+N44eJaUIWuwfDKzeBdHM9
+	 c5G4Xk1RrIGWXelfgNqq4CrHY+stn11jUNp58Bd3/VkjIgYqZl2bIlF/ygIJHu2pk6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464131;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
 	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+H2Str+yKTuq98hrTd3IFaCxA9w2AEqcYB+giId1wHA=;
-	b=ssXLgNSH27/2B7LfzG/elIQ3ffkLj6wHPbHx0fRA10R7C4ziNOo+Vozj5XTl0WWJQAa0
-	 VL0QtjbJvGmlsqUrCt3LlHA/+0ReIgMk2mo4pIeSUmsN6dNCECwW3JwPlMq+mLBtjeU2+
-	 8tlYQ3KWM16czGpNGqWIlLD0TMD2/JHb4FbPdtz1NODJipfLcSSosJf4G2mDsWwCAmYbI
-	 RqCkbwhLFoH5V04wuNpqC4XbN0GoRfZRMoTAAITWX7is/BlToMC+1oAb1cXZr1Tj8nmyr
-	 hrRYzDH3gCqRK2Ndm3H0PrepW4SUgvfNeq8gCFmCX5/GURqXBL3dbn1Sqn7d3nRzhGA==
+	bh=9mJHLNVQpCfaWcUzk9ekFlROqv6SX97yZAQla5NgQLo=;
+	b=un4pBav0w1UkgxW2iPpKG+emZITbmPgf+UHuPOEh9oI+CSKet2nytfbCy2jdGT1Xjl7I
+	 4Qwv3fY+0S5C13XCnafhumyNQKN73UChLMCXxK3rGdjte2fIsz1E1QUvcwI2IZihHeOjU
+	 3sIK9SjoLAaUZoLWntb7eh3cb70vLS10REolZD8gImCxcbNRmYIkjBu9H38FJlD7gdgZm
+	 e7eIaVWMJOG8wAF6JKs8ophWVYFIQS547pZ5IyzE/ey6aeoak9+tSP9J4kE74kP0flqgU
+	 QIl4ZLoLCxaSWryRtuaKdbsjQO//qXlxE2/ldA2taHjWY3isVCsr6yezQDU9gf03TAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="v7ESx/mk";
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OzhzJz0j;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF803606A32F
-	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 09:48:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF803606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AEF6606A32F
+	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 09:48:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AEF6606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=v7ESx/mk
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-48e47347279so1176144f8f.1
-        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 01:48:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OzhzJz0j
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so14452335e9.2
+        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 01:48:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796464118; x=1797068918; darn=lists.linux.dev;
+        d=linaro.org; s=google; t=1796464129; x=1797068929; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+H2Str+yKTuq98hrTd3IFaCxA9w2AEqcYB+giId1wHA=;
-        b=v7ESx/mkUG/5yMGFQ5sbIl6bUwG1nYpZ6SfvDzks6M8UxD5B7Mxcmr07wA1zScSPP/
-         p9bFDPrD0uM4lXJgZ+cO0xdC3Yat2aVM1qs4YcW8FWp1cIHHA36nPvw9zBqlYHH4iooM
-         +laxqUdqMpdD6ZmkFaZC0ekwQyHPVjTDfSRV1ItqA1LBPn/o1HiFwRtEJWWMjb0ChpXL
-         S04/lWLGC5wRvQmuIor3dcUM1gp2pFBnv2TNBXR5qYIQRGu7j8884MwBboCsmvvO+prm
-         phzJiZYubXcYeSZnXnWnuPQfV6wQpPEP3/sgBzPihdbvfKJt8hjSkGjr8vKWAIY7BDXd
-         Jzyw==
+        bh=9mJHLNVQpCfaWcUzk9ekFlROqv6SX97yZAQla5NgQLo=;
+        b=OzhzJz0j5vznPwaQ4EcEnM1e530Y6imdhr9umKod9P4YOdfjdNAVbtIyVoUfmf5GC6
+         cwKDYbreDTb9tkhK8g27vOQccDkvWVzhCAxOYiu/UL57KRh9TvaXkv/jklNUrSWOgYqf
+         NngQqv3vtSujO7qUE2gBUYtA7PieaD3SUO7HcUwq9WoV+/fCMpdzkJr8TF5WkOVRDkCg
+         bMKD2FA2voQ9IIlLaWfDM2pNPeIYKE81002U+oX5qYiyYl5d/+IPd7CGsVZrcrn6uE0W
+         8ELmfNZUVsHCk13uXTHCMsfa3VWvLGl9G1geQ3M69tZqqtOX/534wrdHjDQuS+XA8rst
+         hwyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796464118; x=1797068918;
+        d=1e100.net; s=20260707; t=1796464129; x=1797068929;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+H2Str+yKTuq98hrTd3IFaCxA9w2AEqcYB+giId1wHA=;
-        b=tSGKiSaxWNrSTVWLrcEWzeIezEDjqCU54TgwNUipcsKpEhc9DQ1SGaAdh8Ltq4q9Zj
-         JefB+tTyb9SNnhj+Ne/bNJ0YFQtepgwxGJp8S8l5+OMLpd6RJ8izMQHdH0Lghm5zujU3
-         QpvdLzEHQ9eCJ1FZtzY2og6l3DQD9mzIV0uBY/HtcnQ34TEkMzb/vXWbtCg8+bX2LIvp
-         isL2NspYbwQejw7DY+UVRvc5JiuNRrbeWfdUh2hA3b+LFqNrSahBfgHTYxH0yvSUoxkT
-         eMUvzf6cZO1sPnWsRnAdXc6GQu9ziZM5lft4scc5kUjyMjvnbRjA1IMizR0A4CrtW4b/
-         /aiQ==
-X-Gm-Message-State: AB4q+uEJ9+d4rHCUz+QQwi6/xzdw9Jtc22A1vXTLuMZjlesFQuQekhnc
-	SQslRR8GpdlIgo4fnEKUZMfr5hgsoBbuBrxAyT2IX6+/V0bwmwjrABDW3rbq+4bdjYuJhu1MDhu
-	uPQI1
-X-Gm-Gg: AZFdTZfsXMlROvnkPMmQearWYV1X0WP615y4Wj+SIES9qbuDbZrcBkupN+3/+8tKQem
-	+5pCxa0+wS8eEBWdUTGb8HYqavW+mrUo6JXTulRTPUViRkeMHQjBMlWP3eUcCPInta+uUZaejEj
-	5ifFRIB8tjNzCTGAEbxiWPTmxOEMb6YWqnMjn9e0r7t+h6ilF274N1vo9mWXCVR1Uu6v3x5YZg/
-	MvcHUgZQAb8T7CnYhi/R7R03tnTRb+m7ODuNv2er1686DWpaAckWpeCrcljYKZsrV9My+79UJeb
-	VxLbVY7GUy35pzgAQOT/Gq3vLucCa8WVsxbNoMkkjHlwhBPkhhg4jtgwOdPkbLKeGARmgeVlqa5
-	hCBVGkD7VBCVjK2Hgro0uYmJR7URkErqBBQ+SyMxgyI8eSqj7t08YxiUwpkSetZPzCRdenuLY2R
-	34BQNcljUepFj3FG37dpVJO2Tz/7BAe4k9phOAxQAx5JzIaKgE2OqOB9kMW5Gk+5Nj6RpHoEnyD
-	fcGUsn/tc7kBQEngY+Cn5MHo4oGntQNPGR/Sr2jV1NAKrFt4yRmctLd9WlDx8oC4akUfDkd/0lW
-	vOscea5cgk9b1TyqZk8SZX2CFKJkl/4rg36Anqrc2RiDmwxXf9Ob9J6vMA9YePcIx+NAPG6oVzz
-	37HqYIImHAs4ozEHYXdQtX4ckWeC4
-X-Received: by 2002:adf:e010:0:10b0:4a8:a1fe:ea94 with SMTP id ffacd0b85a97d-4d1e291e10amr6563328f8f.3.1796464118223;
-        Sat, 05 Dec 2026 01:48:38 -0800 (PST)
+        bh=9mJHLNVQpCfaWcUzk9ekFlROqv6SX97yZAQla5NgQLo=;
+        b=CvOirLW+p1cqGyC7vT0v2MLPVLlbcbJ6xP48zgL+ufwBy9QsVB0joL8h0Ym2YXNVgW
+         PX9fCmbuVkWpsCb7AIlSeT7Tzu/o0kC9dEv7pFoHxPyXsBAJ9raoOxgv8TIgcKtlGFRJ
+         4F/E0cvaShZrrMjxkYNfCeSdN4yKZ4UyP/tFKg56525cihVxMlM6NZ9deZTMtCHEO3A2
+         9+RrlclWkThlIqMWMDUghKjhCcS5mcDbbZ9RACV8ok5AzSynikxTHZrTDAsUKsZGOdcu
+         PxeNsQfebLzQgXDfxOJ+Ny2HmN7m8sFPh6rjP20aJARfeSrlp0z9Oio2IYxDmcFmVtKP
+         tVug==
+X-Gm-Message-State: APuU4Z/o5Bq3SZveQqNdD8K1rtMrRy/b/rmve1LkzI7PzO+M5gCDPE1Y
+	hrf8y0NLxIj+Vx9IZqMKyV1LsFIndil0W3x/pAY1t1r3SQRdDoRFZxz63A6gifyUzD+umWvXzGg
+	x+48b
+X-Gm-Gg: AZFdTZcokUbpoKROKg6/vMhgVXOwFLnDcMNAJf/kDjlinwVkkA1Yt4ZduvbOUULxqMx
+	BvGlJg/RZ/4U5ulE0KXmLAOk/ZsiTcJQyo/9s6zlipYagI1YZu/bRzwl+D3491Ngoiyod9F8RED
+	gdMRrNQkukYzuE/xdGJrVTMlWNBH+rzcvvsUGxBPXIhcJJsoJdQHdGesraMT37p02vG4aT9AILJ
+	QZY5R3kQqDLdiqTMq6iaaUGcwSHxJrDgMYKAUr2q0Zt57gccCAIDpqQ3ggnAhsruSFAliJI9WG2
+	Zch9UMjPy2kouG9pZU7wbviqnlyq/DM4QS8AMTNOMIzvVYRbM/g3x0E5lvbyo6Mc1iDRcaTi4ve
+	CCVpnLyVt9hzod9LCPcAMIPEsGqCEqQSfeDIh4TijL/k2vQma9tpP2z0g9rN1PpuV4lJQkQ3KOa
+	oH1YIi1GQkmfn5qDs++y4U3uu4IbiS76BryQYKb3PP1HbJKIW7bgoJg/X3S9sSur8V21OKXneO5
+	c1/6Uv4cDbTYGwE3XLCyqJE4TDKMwM+mb3NAlpq63RlPV73kmvaRCBg4wBAP/tKvLwI1jpi0HiM
+	HCEkWHNFvQevuFnF0eJxLjfGN/Fx1XSvQ5Xz4g3t95im0g07OY344U0veiujAuLOhBO4jOZfTB/
+	zEiXBlzk=
+X-Received: by 2002:a05:600c:3f0c:b0:4b8:d17e:da27 with SMTP id 5b1f17b1804b1-4bbeb8ecc6bmr88104395e9.27.1796464129274;
+        Sat, 05 Dec 2026 01:48:49 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:3b8b:1116:906e:ab5a? ([2a01:e0a:106d:1080:3b8b:1116:906e:ab5a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d22sm10269638f8f.39.2026.12.05.01.48.37
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0030c6fsm239176285e9.2.2026.12.05.01.48.48
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 05 Dec 2026 01:48:37 -0800 (PST)
-Message-ID: <1da6a3c0-a2d8-4303-9f0d-9010e6ec5c72@linaro.org>
-Date: Sat, 5 Dec 2026 10:48:36 +0100
+        Sat, 05 Dec 2026 01:48:48 -0800 (PST)
+Message-ID: <8d73eab5-b009-4d09-93c9-e9583436c7dc@linaro.org>
+Date: Sat, 5 Dec 2026 10:48:48 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -96,13 +96,13 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 3/3] arm64: dts: qcom: sm8650-valve-deckard: add Type-C
- connector
+Subject: Re: [PATCH 1/3] arm64: dts: qcom: pm8550b: add USB VBUS regulator and
+ Type-C nodes
 To: sashiko-reviews@lists.linux.dev
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
 References: <20261125-topic-sm8650-deckard-tcpm-v1-0-4af33e89ea9e@linaro.org>
- <20261125-topic-sm8650-deckard-tcpm-v1-3-4af33e89ea9e@linaro.org>
- <sashiko-outbox-233334@kernel.org>
+ <20261125-topic-sm8650-deckard-tcpm-v1-1-4af33e89ea9e@linaro.org>
+ <sashiko-outbox-233329@kernel.org>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -129,92 +129,65 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <sashiko-outbox-233334@kernel.org>
+In-Reply-To: <sashiko-outbox-233329@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11/25/26 13:06, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] arm64: dts: qcom: pm8550b_vbus has no matching driver causing
->    -EPROBE_DEFER
+On 11/25/26 13:03, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] arm64: dts: qcom: pm8550b: unmatched and undocumented
+>    compatible on pm8550b_vbus
+> - [Low] arm64: dts: qcom: pm8550b: undocumented compatible
+>    qcom,pm8550b-typec
 > --
 > 
-> commit cad759f37d6629d6eaf0802cb58c4ae38ebac1a3
+> commit cf2d4fe502182acd6818991415b674bdb540bbb6
 > Author: Neil Armstrong <neil.armstrong@linaro.org>
 > 
-> arm64: dts: qcom: sm8650-valve-deckard: add Type-C connector
+> arm64: dts: qcom: pm8550b: add USB VBUS regulator and Type-C nodes
 > 
-> This commit enables the PM8550B Type-C controller, VBUS regulator, and
-> USB-C connector node tied to the usb_1 controller on the Valve Deckard
-> board.
+> This commit adds the USB OTG VBUS boost regulator and Type-C port
+> controller nodes to pm8550b.dtsi, disabled by default.
 > 
->> diff --git a/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts b/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts
->> index 74bc0728ae7d7..0e68c5a6414c5 100644
->> --- a/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts
->> +++ b/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts
-> [ ... ]
->> @@ -1122,6 +1123,46 @@ &pm8550b_temp_alarm {
->>   	io-channel-names = "thermal";
->>   };
+>> diff --git a/arch/arm64/boot/dts/qcom/pm8550b.dtsi b/arch/arm64/boot/dts/qcom/pm8550b.dtsi
+>> index 74d23b8970f4c..feb2395e920a9 100644
+>> --- a/arch/arm64/boot/dts/qcom/pm8550b.dtsi
+>> +++ b/arch/arm64/boot/dts/qcom/pm8550b.dtsi
+>> @@ -45,6 +45,53 @@ pm8550b_temp_alarm: temp-alarm@a00 {
+>>   			#thermal-sensor-cells = <0>;
+>>   		};
 >>   
->> +&pm8550b_typec {
->> +	vdd-pdphy-supply = <&vreg_l5b_3p1>;
->> +
->> +	status = "okay";
->> +
->> +	connector {
->> +		compatible = "usb-c-connector";
->> +
->> +		power-role = "dual";
->> +		data-role = "dual";
->> +		try-power-role = "sink";
->> +		self-powered;
->> +
->> +		vbus-supply = <&pm8550b_vbus>;
->> +
->> +		source-pdos = <PDO_FIXED(5000, 3000, PDO_FIXED_DUAL_ROLE |
->> +					 PDO_FIXED_DATA_SWAP | PDO_FIXED_USB_COMM)>;
->> +		sink-pdos = <PDO_FIXED(5000, 3000, PDO_FIXED_DUAL_ROLE |
->> +				       PDO_FIXED_DATA_SWAP | PDO_FIXED_USB_COMM)>;
->> +		op-sink-microwatt = <15000000>;
->> +
->> +		ports {
->> +			#address-cells = <1>;
->> +			#size-cells = <0>;
->> +
->> +			port@0 {
->> +				reg = <0>;
->> +
->> +				pmic_typec_hs_in: endpoint {
->> +					remote-endpoint = <&usb_1_dwc3_hs>;
->> +				};
->> +			};
+>> +		pm8550b_vbus: usb-vbus-regulator@2700 {
+>> +			compatible = "qcom,pm8550b-vbus-reg";
+>> +			reg = <0x2700>;
+>> +			regulator-min-microamp = <1000000>;
+>> +			regulator-max-microamp = <3000000>;
+>> +			status = "disabled";
 >> +		};
->> +	};
->> +};
->> +
->> +&pm8550b_vbus {
->> +	status = "okay";
->> +};
 > 
 > [Severity: High]
-> Will pm8550b_typec defer probe indefinitely when resolving vbus-supply =
-> <&pm8550b_vbus>?
+> Can any driver bind to pm8550b_vbus without a fallback compatible or a
+> matching entry in qcom_usb_vbus_regulator_match[]?
 > 
-> In arch/arm64/boot/dts/qcom/pm8550b.dtsi, pm8550b_vbus is defined with
-> compatible = "qcom,pm8550b-vbus-reg" and no fallback compatible, while
-> qcom_usb_vbus_regulator_match[] in
 > drivers/regulator/qcom_usb_vbus-regulator.c only matches
-> "qcom,pm8150b-vbus-reg" and "qcom,pm4125-vbus-reg".  Because no driver
-> registers a regulator for pm8550b_vbus, devm_of_regulator_get_optional()
-> in qcom_pmic_typec_port_probe() returns ERR_PTR(-EPROBE_DEFER),
-> preventing the Type-C port controller and USB role switch from probing.
+> "qcom,pm8150b-vbus-reg" and "qcom,pm4125-vbus-reg", and
+> "qcom,pm8550b-vbus-reg" is not documented in
+> Documentation/devicetree/bindings/regulator/qcom,usb-vbus-regulator.yaml.
+> When a board enables pm8550b_vbus and references it as vbus-supply on the
+> Type-C connector, no regulator is registered and
+> qcom_pmic_typec_port_probe() fails indefinitely with -EPROBE_DEFER.
 > 
-> In addition, "qcom,pm8550b-vbus-reg" and "qcom,pm8550b-typec" are not
-> documented in
-> Documentation/devicetree/bindings/regulator/qcom,usb-vbus-regulator.yaml
-> or Documentation/devicetree/bindings/usb/qcom,pmic-typec.yaml.
+>> +
+>> +		pm8550b_typec: typec@2b00 {
+>> +			compatible = "qcom,pm8550b-typec", "qcom,pm8150b-typec";
+> 
+> [Severity: Low]
+> Should "qcom,pm8550b-typec" be added to
+> Documentation/devicetree/bindings/usb/qcom,pmic-typec.yaml?  That schema
+> currently only permits "qcom,pm6150-typec" and "qcom,pm7250b-typec" with
+> the "qcom,pm8150b-typec" fallback, so dtbs_check will report a validation
+> warning on boards that include pm8550b.dtsi.
 > 
 
 Bindings and driver for this was merged for next
