@@ -1,73 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.183
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796460832;
-	b=Z8+mVBZZHOsPrgvsq9VrWTX/Mzj0SfXE1TNUwB8NjIWZKgX6uk6Tli1Fd2hz8mD9sEs+
-	 yIDGAohxWo3TwtCP9a8/qZ9n0CQAdLUf5a/8CcMTnLsnoRwKFAkHJX600ituFzzY74fbl
-	 W8G0miOOeUn8M6Bdt+Z28UQqIPKke5JVr4tFiOqyiuuKAXFCouI7M9Behb8IOrP72/zzz
-	 mB4sluf84pbDf/dfD5rlrzBPyhBMvXgPEjEND8TgHgZEDyLQVZ8zQTHCUhmUAmbEOfRHk
-	 z09+m0uv/wJzz3gd7SEJKaKqHNnMPMoJwteyTg2wYR7O517/eUQ3+L+ij63evee9Zxw==
+	t=1796461469;
+	b=PIE2YlXAlQt4ypsfGFuzZfGsbCfSj04bpJeDEcG1ilbKFgpzy7EY9Mo4jDYgLCX8SCL5
+	 uDkmAYy2hiTWhu4+DJaRghY1C8GvXgAwqwtmbzXwGftVbpDTcjbEQY8msD8XWIuLteGql
+	 Fns1a+VTihTa6RbA0khYMFtHjBo6YGdhAmxh6L0WZv89HLF1q9DFfPOEeLVSRIyJLhgfY
+	 rkTGv5UzkFQwJ155/lUQf5a4UhpxRfbwQcLEfO0+mOldJLWxMai/ZadouKjn/rS1XBU2A
+	 AeLxaGhNwMk/K1ho6IbCstPBN/VQNXrJixQXsZ0+3V60YALxyPDuguxZ8W+4WkDmInw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796460832;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=FwSSphLhdvgw47TUhnBoQS8ALxgHLN1c2PUrHGOibzQ=;
-	b=Qf0fJe0opnt/hPHBPJQfU6nS4uc5mCM0vu1TeSDwwun+swlSSTDbRZ7HG83sowmMX+yh
-	 ID9SepM+2pm8SYNGEEgXkwZrkXRUd/H7ur3a+9mm8549jpT5Xceehbn4J3gdunRkt9BqX
-	 5PUBAlFKZCLObs4u/J48YY1/3SbIiKsAZuM6xZ6YzcyRI7MQy0J8eoRZfuODQE3OJtmFs
-	 ILG+awk3pBbHwQBWjLVOrW/8t3fsOsNEeT2pHhtG40Owi3NLS2SeDhHjIZiJcTS5cUw2i
-	 jrgfpvoCmmeWY6+KK3MQZm683QIqhkUMbiEwaU0Vq024I8RIakRvcNT9Im44oG5/U2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796461469;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=mPu4b6AxSSJ22ryXY0fQq++68mASZpbsA4iy7ZWUGzA=;
+	b=F4+f+0ioLSelCYVaHSBEqiakQgbJ+HHNXoLLpwcaEVAj7xWwnXFf5GYMtSxHyDUlCi1Z
+	 W5+H4Vh7u9S5updKCIML472X/6gArn9ioWMJT1l311la2HjQ7vWGMOTMpaTQbelvvViHn
+	 +dBBPT0mqmVYSTEwxIgUP13l0q5qZBhwcx9+w5Ipr1ZAFx+O73/ma3uhoLHXwqe69d7XE
+	 Tr4O5eGyfMV16IooGTKDipWE/yHvy+9OQxKCSu0EUOumZTeIsODP1Wz7zZan1USnt8RDD
+	 jlKkw9KWjlWMMVz2cz+aqFBeDKJ4/0iRSNNY9eGU1yvPD2+THZjpdkpHn5X68W/HXyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LY+U3zUM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LwzNPwPB;
+	arc=none smtp.remote-ip=91.218.175.183
+Received: from mta0.migadu.com (out-183.mta0.migadu.com [91.218.175.183])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D246606A322;
-	Sat,  5 Dec 2026 08:53:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A745A606A322
+	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 09:04:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A745A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LY+U3zUM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 897221F0092B;
-	Sat,  5 Dec 2026 08:53:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796460832;
-	bh=FwSSphLhdvgw47TUhnBoQS8ALxgHLN1c2PUrHGOibzQ=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=LY+U3zUMiuWodOcfQig4gudP3BMHoWmZjVYe+AmjwM0G36QPrDCY8ImmaA/EQLTpN
-	 hXAxCncm2li0UDDmxBgj7f65oVM6YrNJNe3eH4ajbhFTsdAXo3uhCs22QP4ex3tVUE
-	 7CsA9drQq7Hjd/Kb5lC7A1p2jC+7btJCvPw4Q+Y4gleiYQ3NB6JMnXVs9JCHyP1S05
-	 T3+atC1QYwXFHzQE4tmLXqeTrqvCG91G6xeM1JzCiMuLsx4UJVc0+0H5C//Zoz8SZo
-	 4DJrBFNKcp0ha584R0tzBY8+PE4vFgzJJpvbPUSwQrATYikdHTupjAZXPFmlni3xKC
-	 S5ertLUosbGKg==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id C14A6198003A;
-	Sat,  5 Dec 2026 03:53:49 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Sat, 05 Dec 2026 03:53:49 -0500
-X-ME-Sender: <xms:G9ETazLzmwB2Vw7wLd1tTq7_AuoftVQ-gHBNglhLfjLd866hnGDMZw>
-    <xme:G9ETax9MjMh4JnFhCb54Ub4tOY6zHR_RISnTv_1H9XKc9fioUs__aNu1RFqE_q1tY
-    qhpnjSkuRC0c1rGTJpYNQ3dOpoTlvxCazDp2zlja4uPampAqOHKaRPp>
-X-ME-Proxy-Cause: dmFkZTEdXA1SvonwkgpX/BtmJGdHeVyr5KpwStem2JYiIqWlrqcv3k8GrOaCzOBMpR4ilr
-    ICcQKhLafLxIhSoQbB8IkFzjpZ2kfTUcZ+MX3reAjcTW2MZSxXfGrRRwNMi2CckPbYdaAy
-    lOeZFp0Bq52Xsd0PdJ6FQbkLIgil6ZfqHOD6PmsD3dMHGXcRPFFIcPs2oPG+U9VO0onbh3
-    kwkLgA/pWdRLCo/2Phg7f/ibYsqA7SjnMTA+cjdTcP4edL7E/U6RndeMuOmFhgdopNM/hb
-    vQdyoqsCM+GQlr6bXpJKYfeBV4w7BAV8b7d4M7laGmu0e1jylbdFvLzTsnVfZMcJ1Oh9if
-    QfgqXBwAKXiwrWSxaZny/yQtN3EuaVgW5199LD1rewDXFIQb22c4kGyAMe+EvOLHm8F53a
-    75EjH4uxxmQBFqRHqyDN1NGEDQmOHdPcB6RunfgaQFs09Au56j4cHgX+7VE+M/1GnCgoNV
-    fA4clpJao6P8fsIvgrXMv9xZJq9R39FQqaNjpPS3QOXhUqbWkwXHkJIntVMXVknxjqUVjh
-    HyNMdl9gdO3bFLQNzIftOYFMUc7oUMRfu2bugjPTn9L+g2pW73R2/yX6AlRW3EmjxKoBtz
-    o7DEboWohhIY3neOa1tvOt+S5GDSdL67ESVbMpmkX7PNFNFUlUAjZDvHsB9w
-X-ME-Proxy: <xmx:HdETayL6FkJ7RWp4J0Jd5UImf7wNRFrvxDWC7eQcW2uNGmOL9BXaZA>
-    <xmx:HdETa1ErC2vyLLiDj0hCnXxyroX3BRzNxO3uMUMotsQGiWJG166PKA>
-    <xmx:HdETaxuuYNc4AZzxBS2Djujit-3KYhVOuYXJ7Tjxu3xt-zVnPG2f9Q>
-    <xmx:HdETa8tnSHqNUIU4qSOWizPZweTI6dlT2M5A3VuE2bap0Rq4slaBmw>
-    <xmx:HdETa3BvfMLloitttf2MKxUa_Y4GVCi9jV60miZzjYfoT5S405OUeDES>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id CC26BF80093; Sat,  5 Dec 2026 03:53:47 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LwzNPwPB
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=ptrTWwugKV8edcvjkMy7AR9Z/rN9a6emZ36ADLO0MVs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796461465; v=1; x=1797066265;
+ b=LwzNPwPBtfpH8zj/j1yOQOV57TQSM1DW4HDUljWeQ67iLGwsqqIp9L0y8kjJe+9pSqaUeNCQ
+ Lt/2vLVapl5JQbNBU4t5RWs0lS3j27p8cnbj9Uq9trTL2X0p2tmA/l0BNvBKDYqk3CyGjycS60V
+ kfRRDOtDQF2fg69yRD1Tk20k=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id b92a49507e0e2cb9;
+	Sat, 05 Dec 2026 09:04:25 +0000
+X-Mizu-Trace-ID: b92a49507e0e2cb9
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,70 +57,178 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Date: Sat, 05 Dec 2026 09:53:27 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: sashiko-reviews@lists.linux.dev, "Ard Biesheuvel" <ardb+git@google.com>,
- linux-efi@vger.kernel.org
-Cc: "Borislav Petkov" <bp@alien8.de>,
- "Tom Lendacky" <thomas.lendacky@amd.com>,
- "Ashish Kalra" <Ashish.Kalra@amd.com>
-Message-Id: <c5f7c4c1-517f-4348-8219-82185fa78b8c@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-250271@kernel.org>
-References: <20261204154842.414894-5-ardb+git@google.com>
- <20261204154842.414894-8-ardb+git@google.com>
- <sashiko-outbox-250271@kernel.org>
-Subject: Re: [PATCH v2 3/3] x86/efistub: Don't bother enabling SEV in the EFI stub
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2] mm/hugetlb_vmemmap: fix HWPoison race during vmemmap
+ restore
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <sashiko-outbox-250917@kernel.org>
+Date: Sat, 5 Dec 2026 17:04:09 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Muchun Song <songmuchun@bytedance.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Miaohe Lin <linmiaohe@huawei.com>,
+ Mike Rapoport <rppt@kernel.org>,
+ David Hildenbrand <david@kernel.org>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Joao Martins <joao.m.martins@oracle.com>,
+ linux-mm@kvack.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <2A2A1CDF-952F-4129-8F99-83534E172D35@linux.dev>
+References: <20261205013246.18791-1-songmuchun@bytedance.com>
+ <sashiko-outbox-250917@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
 
-On Fri, 4 Dec 2026, at 18:11, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] x86/efistub: zero sme_me_mask breaks CR3 masking in
->   efi_5level_switch()
+> On Dec 5, 2026, at 09:56, sashiko-bot@kernel.org wrote:
+>=20
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] mm/hugetlb_vmemmap: vmemmap_remap_rwsem held across restore
+>  allocs
+> - [Low] mm/hugetlb_vmemmap: commit message reverses race ordering vs.
+>  code and diagram
 > --
->
-> commit 6ed7d1eff8de535daf26e44568a238a0ae556e41
-> Author: Ard Biesheuvel <ardb@kernel.org>
->
-> x86/efistub: Don't bother enabling SEV in the EFI stub
->
-> This patch removes the sev_enable() call from efi_stub_entry() and its
-> declarations in asm/sev.h, relying on the core kernel's sme_enable() to
-> initialize SEV instead.
->
->> diff --git a/drivers/firmware/efi/libstub/x86-stub.c b/drivers/firmware/efi/libstub/x86-stub.c
->> index ebed96c03fa71..3ccc4670b2e12 100644
->> --- a/drivers/firmware/efi/libstub/x86-stub.c
->> +++ b/drivers/firmware/efi/libstub/x86-stub.c
->> @@ -1047,12 +1047,6 @@ void __noreturn efi_stub_entry(efi_handle_t handle,
->>  		goto fail;
->>  	}
->>  
->> -	/*
->> -	 * Call the SEV init code while still running with the firmware's
->> -	 * GDT/IDT, so #VC exceptions will be handled by EFI.
->> -	 */
->> -	sev_enable(boot_params);
->> -
->>  	efi_5level_switch();
->
-> [Severity: High]
-> Does removing sev_enable() break CR3 masking in efi_5level_switch() on
-> AMD SEV guests?
->
-> efi_5level_switch() calls native_read_cr3_pa(), which relies on
-> CR3_ADDR_MASK (__sme_clr(PHYSICAL_PAGE_MASK)) to strip the C-bit from
-> CR3.  Without sev_enable(), sme_me_mask stays 0 and physical_mask keeps
-> all 52 bits set since initialize_identity_maps() never runs in the stub.
->
-> When booting an SEV guest from 5-level UEFI firmware with no5lvl,
-> efi_5level_switch() will dereference cr3[0] with the C-bit still set,
-> causing a fatal page fault during boot.
->
+>=20
+> commit 8481ae594b618f95f12ceb1cd57476e303d9ea76
+> Author: Muchun Song <muchun.song@linux.dev>
+>=20
+> mm/hugetlb_vmemmap: fix HWPoison race during vmemmap restore
+>=20
+> This commit moves vmemmap_remap_rwsem read locking from
+> vmemmap_restore_folio() into hugetlb_vmemmap_restore_folio() and
+> hugetlb_vmemmap_restore_folios() so it stays held through the final =
+TLB
+> flush, and takes vmemmap_remap_rwsem for write around
+> folio_clear_hugetlb_hwpoison() in try_memory_failure_hugetlb().
+>=20
+>> A free folio can be selected for the batch before memory failure =
+marks it
+>> HWPoison.  If hwpoison_filter() later rejects the event after restore =
+has
+>> cleared HPG_vmemmap_optimized but before the final TLB flush, the =
+cleanup
+>> path can write a raw tail page through a stale shared mapping:
+>=20
+> [Severity: Low]
+> Does this sentence reverse the race ordering relative to the code and =
+the
+> diagram below it?
+>=20
+> Once remove_pool_hugetlb_folio() selects a free folio for a restore =
+batch,
+> remove_hugetlb_folio() clears HPG_freed under hugetlb_lock.  A =
+subsequent
+> get_huge_page_for_hwpoison() then sees both HPG_freed and =
+HPG_migratable
+> clear, returns MF_HUGETLB_RETRY, and never reaches hwpoison_filter().
+>=20
+> To hit the race, memory failure must run first while HPG_freed is =
+still set
+> and mark the folio HWPoison, before the folio is selected for the =
+restore
+> batch.
+>=20
+>> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+>> index 336b1405cd6a3..18b9ad149347b 100644
+>> --- a/mm/hugetlb_vmemmap.c
+>> +++ b/mm/hugetlb_vmemmap.c
+>=20
+> [ ... ]
+>=20
+>> @@ -391,13 +394,14 @@ static int vmemmap_restore_folio(const struct =
+folio *folio, unsigned long flags)
+>> 	int ret, nid =3D folio_nid(folio);
+>> 	LIST_HEAD(vmemmap_pages);
+>>=20
+>> +	rwsem_assert_held(&vmemmap_remap_rwsem);
+>> +
+>> 	start +=3D VMEMMAP_OPTIMIZATION_SIZE;
+>> 	ret =3D alloc_vmemmap_page_list(&vmemmap_pages, (end - start) / =
+PAGE_SIZE,
+>> 				      nid, GFP_KERNEL);
+>> 	if (ret)
+>> 		return ret;
+>>=20
+>> -	guard(rwsem_read)(&vmemmap_remap_rwsem);
+>> 	return vmemmap_restore_range(start, end, &vmemmap_pages, flags);
+>> }
+>>=20
+>> @@ -435,6 +439,7 @@ static int __hugetlb_vmemmap_restore_folio(struct =
+folio *folio, unsigned long fl
+>>  */
+>> int hugetlb_vmemmap_restore_folio(struct folio *folio)
+>> {
+>> +	guard(rwsem_read)(&vmemmap_remap_rwsem);
+>> 	return __hugetlb_vmemmap_restore_folio(folio, 0);
+>> }
+>>=20
+>> @@ -458,6 +463,10 @@ long hugetlb_vmemmap_restore_folios(struct =
+list_head *folio_list,
+>> 	long ret =3D 0;
+>> 	unsigned long flags =3D VMEMMAP_DEFER_TLB_FLUSH;
+>>=20
+>> +	if (list_empty(folio_list))
+>> +		return 0;
+>> +
+>> +	guard(rwsem_read)(&vmemmap_remap_rwsem);
+>> 	list_for_each_entry_safe(folio, t_folio, folio_list, lru) {
+>> 		if (folio_test_hugetlb_vmemmap_optimized(folio)) {
+>> 			ret =3D __hugetlb_vmemmap_restore_folio(folio, =
+flags);
+>=20
+> [Severity: Medium]
+> Can holding vmemmap_remap_rwsem across alloc_vmemmap_page_list() stall
+> concurrent writers and block freed HVO hugepages from returning to the =
+buddy
+> allocator under memory pressure?
 
-This is already broken without this patch, so I'll propose a separate fix
-for it.
+
+Although I don't think there are any major problems with the current =
+approach,
+it seems that the approach holding vmemmap_remap_rwsem is also not very =
+ideal.
+Therefore, I will propose a completely new approach to solve this =
+problem. So
+everyone can ignore this version for now and wait for the V3 version.
+
+Thanks.
+
+>=20
+> Previously vmemmap_restore_folio() allocated vmemmap pages before =
+taking the
+> rwsem.  Hoisting the lock into hugetlb_vmemmap_restore_folios() holds =
+the
+> global rwsem across an entire batch of GFP_KERNEL | =
+__GFP_RETRY_MAYFAIL
+> allocations (up to 4,095 pages per 1GB folio), which can stall in =
+reclaim.
+>=20
+> If hugetlb_vmemmap_optimize_folios() (e.g. from set_max_huge_pages()) =
+queues
+> on down_write(&vmemmap_remap_rwsem) during that stall, rwsem fairness =
+blocks
+> subsequent readers including free_hpage_workfn(), preventing freed HVO
+> hugepages from returning to the buddy allocator to relieve that =
+pressure.
+>=20
+> Also, single-folio hugetlb_vmemmap_restore_folio() passes flags =3D=3D =
+0 and
+> flushes the TLB synchronously before =
+folio_clear_hugetlb_vmemmap_optimized(),
+> so it does not need the rwsem across alloc_vmemmap_page_list().
+>=20
+> Deferring folio_clear_hugetlb_vmemmap_optimized() until after =
+flush_tlb_all()
+> in hugetlb_vmemmap_restore_folios(), or pre-allocating vmemmap pages =
+outside
+> vmemmap_remap_rwsem, would avoid holding the rwsem across reclaiming
+> allocations.
+>=20
+> --=20
+> Sashiko AI review =C2=B7 =
+https://sashiko.dev/#/patchset/20261205013246.18791-1-songmuchun@bytedance=
+.com?part=3D1
+
