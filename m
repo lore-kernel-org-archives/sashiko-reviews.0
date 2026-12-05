@@ -1,54 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796479235;
-	b=cGNkWiUg22x/UYAswyhVAKwkeU5ZqW41ryAmBudVz+qLT4l8nlUYkdHmrDjhfJFYfoqn
-	 JeTMLWUts8gqdCDYsB0B+Sv8YlS5/d0tWtD2smmBY5RepJRVX0iw030J9d+gnewPXDSEK
-	 RHLQa/cl5f0jEj6BkImHVmk288eQBBKvoP1o/Ztxxnz15ogOp5T92+g5w4/Tj6CbLMeiC
-	 Y88zv3MbbMLbBHBxDPk/Y4zK5my76mrHFJGTdKcDbktND/gJruLTjvPcBQwxcEYCd8f4c
-	 OtqtrcTc8SV8rXXMDCg3dl5hQ5iVyOf0wT/Oc6ulusOn29UhqBlR75hW7ZClqt0wRZA==
+	t=1796479320;
+	b=YPWQ7dDkK3Sr9xrruKnWpSpo6npEp4906SEOEavbBFTt0tmJwzgSsSZJub/zSO3dKIaC
+	 saAAuTWosNxv8azckhjrNAwoC16zaf8uJOtafc81+y3njvkTV1+TqMPloNwLZ97kb+1is
+	 r8/GRgUwkEMmTyUtNynmtlxjRnQH6W+Lry7/IlDdnti07Css9Czep4C5HXzlrdaYtiuZl
+	 L4RW8ilIOeWgtrEUwUbkUygfvM0KSeuq63ZfB8FNV9A+zFphRduEPGfGnlib4IhjQst2J
+	 ekwsMMKQdXSnGdik6EgjH4EAMD3pEsRgPq8yREHTXjj/vCXC7Xtj4xP8a3FqEMaa33w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796479235;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=QpI4DRtokyrT5rIjcQXZDb8X2Q9rCOGiNaC0JFXKOHA=;
-	b=iO3BqhZfkJzNDakCTiDkhy0I08E+CUmmSG84TNfEZWgQjC5V7szgg9iYLWj7pyUizLK0
-	 +FYVXAZ7uNriLgPb9XNNW4K2JKBXr7E8W9rrnN7XuC0Y9RahLmNjuOc2M7hkCyTy/yfwO
-	 C+eJhTmExsZvbQzU9A9WdWPohRgRzT9iBb+wzEqD1lGQL4tkk+ItDQC/d2WAx43SUZ5T/
-	 XidfftfnGIyuY6yLZbZusHuM/zKkcUltdq0IYykNpiBSiOIPDnNIcR0blYkFGUUtwmFyL
-	 c2axgNqoj7llAT9ovuyCnxbHUHt9E0P9zHlarS96dYlOpm+gAvVEUrCvchHFMh68hOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796479320;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type;
+	bh=12Xj2ZKoqzhpWLIahHMHoCectfaP4Qc89Fe+3whwA2w=;
+	b=emEWVjmxZdpd+KKIUh/wSPdPo3I562ZxJZKEXA25VagyeKF1MGFyECwSq3l/NMX4uUn+
+	 arpjcH1CkTi5Gb6z4k7YmZ29OFdJnQkseCZqfJisyxjqQ2VsLrZ1QA/Z+Y6VNh6s4H78+
+	 SJ5q+25vIE8ZfrFWlhmBjuZ8qqPglfDDQgB/nrzZw6KU+7KiobiLF7/3esxwK+K3vHUPy
+	 Roe2n+NvysEuns3NecZhHurO/WKJ5iVFWYHJzidJwM3umUHImNSk8oXCGRbEuMoztOAN8
+	 2MHsqJN4VxgBGsP2MMoWfpAbJGIN7w0HCaRWniUcGioH3xcvShsWPXAf3889U6hc5xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XroCPmx7;
-	arc=none smtp.remote-ip=91.218.175.66
-Received: from mta0.migadu.com (out-66.mta0.migadu.com [91.218.175.66])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=a+Z6QtJj;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A289606A335
-	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 14:00:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A289606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63644606A32F
+	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 14:01:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63644606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XroCPmx7
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=Jhghq47F6JSOu/jnbqo5gRPkIafvAjEJ+vnCNh7SplA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796479231; v=1; x=1797084031;
- b=XroCPmx7GEX7+KxfvfsjHQi2s6tDb2zeV5xUi/besfb9czFjiiuSPGSem4gfAqsdpmudabk9
- 4nuc+yktmjn6TaNrqBWUrlsFgJF70CR4EALWLfFEbkdrRa5LTa7jGv9TR5e4xcE8feOhQ3QO6pU
- FHifeylDyrOCoUkdqxyNm/KI=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 1a1c7274afad5b21;
-	Sat, 05 Dec 2026 14:00:30 +0000
-X-Mizu-Trace-ID: 1a1c7274afad5b21
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=a+Z6QtJj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796479318;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=12Xj2ZKoqzhpWLIahHMHoCectfaP4Qc89Fe+3whwA2w=;
+	b=a+Z6QtJj3SGdvArh+nKqog6MSKUVcPPMQDYU0vQEfOCvxIVwpJmwg42dJpnQjksxkRSN3l
+	8p3zard3LHycMLoAGFxgM24ERItNFtWB+POUvP3x90RZHtZ4lljSDYi5Ivl3SXEstPACqw
+	tg18P2sgHx0C0jGRydp+zn6PWo6B03w=
+X-MC-Rep: binary re single
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
+ [209.85.128.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-691-iDa8WkjWPTe9bX2X_3G-sw-1; Sat, 5 Dec 2026 14:01:56 +0000
+X-MC-Unique: iDa8WkjWPTe9bX2X_3G-sw-1
+X-Mimecast-MFC-AGG-ID: iDa8WkjWPTe9bX2X_3G-sw_1796479316
+Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b37869f851so25052217b3.2
+        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 06:01:56 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796479316; x=1797084116;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=12Xj2ZKoqzhpWLIahHMHoCectfaP4Qc89Fe+3whwA2w=;
+        b=FEOZykFoLbKV8vouP/SHhL1kJjp9xUpApL7lhYLOyit0b2UIc013yjLW59VLo65GK2
+         WetNKwDbs7c6wfNiFyaRxMrtO3uxj7LmfXx1IJsAr95cr4lY2jL+ACmlignXFhsMCSvv
+         RHarg/8dHdFDBTG3zmHvdufW6tsi3cEkHx3EzFaC03eryT30t1WilOTWrsqU1mgg+TYa
+         mKidGaScWkky6HWRPtnCHvHKAas9qlE3Hh5+FHvyAv3JO8Khrm2dFEZvkDboO5N8HA/c
+         u1Oj19zD53AqQ3NXqcaLrb/Kt1cpvPMTmK8qXBoNp584eGhs5yOMfLigK8EWRJ5Glv03
+         CwjA==
+X-Forwarded-Encrypted: i=1; AL+hErHfOcQZ6jhDvCpGp0ZQa/TsrAEa1oUVC+rQHrjiQX1os16wmNicdNU4Z+nwzNAKmcUTW4KkbEf2TlsTZJphQYc=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFUI+8KVd2q7ixASZIzLlcpPQMbfebhmltHfKpIl7XzhIknjRhL
+	MB9DZt/O69CvbLaQjSEc3yhEFbpTcpG/wh6rFJyKmX9skjUYv0N00p5/1/NXiaYcwRTGeD4Ruc9
+	7JnlCOZHTMJebf6PR/SM2kVrHUl6UWZe3ez5HnANCna4ok8PSM+POB7KYbalZCvZaKYNzcotxq+
+	XUj/ACnDjKKhoXYFx6LwCa97VElmqV2nxSNJ+ZlX3rG2dBC1Or/sGZbl8=
+X-Gm-Gg: AZFdTZcHE7lr+KG00ZHLo6lou8aJOoDCaQJvr0Ute/4D1s/8hRorlwmOarNFmKhv6MC
+	sd2sm5GSmSEUXLtR6wYJO6qZftTSwyzAn46pMx549HCTdlxUQwr4BF9FbxBH4nGO1XSo9qOlmMK
+	Su/i7Owx6QzxI0s7qySRbaP4liGV8NBgywxx+dZfAIniXWRNe+vlMt5pgKi7bqOwsQ46Vk4w0rk
+	U15xWLfvRcTE9sDVGkpC2puywtrggirZyArTRxSsHzXAA==
+X-Received: by 2002:a05:690c:680a:b0:8b5:6379:ea88 with SMTP id 00721157ae682-8b660d51352mr19839647b3.41.1796479315421;
+        Sat, 05 Dec 2026 06:01:55 -0800 (PST)
+X-Received: by 2002:a05:690c:680a:b0:8b5:6379:ea88 with SMTP id
+ 00721157ae682-8b660d51352mr19839477b3.41.1796479314902; Sat, 05 Dec 2026
+ 06:01:54 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -57,186 +88,133 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 2/2] mm/hugetlb_vmemmap: remove HPG_vmemmap_optimized
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <sashiko-outbox-249308@kernel.org>
-Date: Sat, 5 Dec 2026 22:00:14 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Muchun Song <songmuchun@bytedance.com>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>,
- "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- Miaohe Lin <linmiaohe@huawei.com>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- Lance Yang <lance.yang@linux.dev>,
- Qi Zheng <qi.zheng@linux.dev>,
- linux-mm@kvack.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <D3705DAC-E188-42EE-8EE9-480C4F4C2691@linux.dev>
-References: <20261204065009.1392156-1-songmuchun@bytedance.com>
- <20261204065009.1392156-3-songmuchun@bytedance.com>
- <sashiko-outbox-249308@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+References: <179637501339.1425433.12125703467334955836@skku.edu>
+In-Reply-To: <179637501339.1425433.12125703467334955836@skku.edu>
+From: Andreas Gruenbacher <agruenba@redhat.com>
+Date: Sat, 5 Dec 2026 15:01:43 +0100
+X-Gm-Features: Aa3M54ob8Gx58qiZB4_tMJ1IpMV3jriCH3OebiUU0ALpsUNTmt4rDgFSlhEr8Ag
+Message-ID: <CAHc6FU5aPRJoYDOR+2S8a025_S2sOfY-Oqd5-s_rA9CYajNLng@mail.gmail.com>
+Subject: Re: [PATCH v4] gfs2: validate log descriptor tag counts during replay
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: David Teigland <teigland@redhat.com>, Steven Whitehouse <swhiteho@redhat.com>, 
+	sashiko-reviews@lists.linux.dev, gfs2@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 1rN-MiZHdhdfbVIsd00UO1KMFN7pUd3FfyTAsN1dAag_1796479316
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
 
+On Sat, 5 Dec 2026 at 09:22, Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
+> Journal replay trusts ld_data1 as the number of metadata or journaled-data
+> tags stored after a log descriptor. A corrupt journal can advertise more
+> tags than fit in the descriptor block, making the replay scanners read
+> beyond the buffer.
+>
+> Validate the format-specific tag capacity and the exact descriptor length
+> before the replay-pass check. Besides protecting the tag scan in pass 1,
+> this prevents pass 0 from advancing with an invalid or zero ld_length.
+>
+> Apply equivalent consistency checks to revoke descriptors. A zero revoke
+> count underflows while scanning, and a count that does not match ld_length
+> makes replay consume the wrong number of log blocks. Compute the number of
+> revoke blocks without overflowing the rounded-up numerator so an on-disk
+> count near U32_MAX cannot appear to fit in one block.
+>
+> Fixes: b3b94faa5fe5 ("[GFS2] The core of GFS2")
+> Fixes: 18ec7d5c3f43 ("[GFS2] Make journaled data files identical to normal files on disk")
+> Suggested-by: Andreas Gruenbacher <agruenba@redhat.com>
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> ---
+> Changes in v4:
+> - Use an overflow-free block-count formula and validate the revoke case near
+>   U32_MAX. This addresses the Sashiko AI review:
+>   https://lore.kernel.org/all/sashiko-outbox-249266@kernel.org/
+> - Keep the revoke descriptor checks added in v3 at Andreas Gruenbacher's
+>   suggestion.
+>
+> v3: https://lore.kernel.org/all/179636379461.1106205.14894674361180500595@skku.edu/
+> v2: https://lore.kernel.org/all/179632380570.3852104.9882872917590234700@skku.edu/
+> v1: https://lore.kernel.org/all/179620509057.2012504.1338760759852960966@skku.edu/
+>
+> The issue was found by an LLM-guided test generator that we are
+> developing as a research prototype.
+>
+> A reproducer is available on request.
+>
+>  fs/gfs2/log.c  |  2 +-
+>  fs/gfs2/lops.c | 21 ++++++++++++++++++---
+>  2 files changed, 19 insertions(+), 4 deletions(-)
+>
+> diff --git a/fs/gfs2/log.c b/fs/gfs2/log.c
+> index d6876d2091c9..8dbebb432ac2 100644
+> --- a/fs/gfs2/log.c
+> +++ b/fs/gfs2/log.c
+> @@ -58,7 +58,7 @@ unsigned int gfs2_struct2blk(struct gfs2_sbd *sdp, unsigned int nstruct)
+>         if (nstruct > first) {
+>                 /* Subsequent struct gfs2_meta_header blocks */
+>                 second = sdp->sd_inptrs;
+> -               blks += DIV_ROUND_UP(nstruct - first, second);
+> +               blks += 1 + (nstruct - first - 1) / second;
+>         }
 
+gfs2_struct2blk() is awful in several ways. I've cleaned that up and
+applied your patch on top.
 
-> On Dec 4, 2026, at 15:23, sashiko-bot@kernel.org wrote:
->=20
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] mm: circular header include breaks LoongArch build in
->  vmemmap-optimization.h
-> - [Medium] mm: folio_vmemmap_optimized() flips too early during
->  vmemmap_restore_folio()
-> --
->=20
-> commit 46c817b207bb4d732145a6484d9eb4524b9922cf
-> Author: Muchun Song <muchun.song@linux.dev>
->=20
-> mm/hugetlb_vmemmap: remove HPG_vmemmap_optimized
->=20
-> This commit replaces folio_test_hugetlb_vmemmap_optimized() with
-> folio_vmemmap_optimized() across hugetlb and memory-failure paths and
-> removes the HPG_vmemmap_optimized flag and its explicit updates.
->=20
->> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
->> index 11ab74970738f..781e5a8a99d00 100644
->> --- a/mm/hugetlb.c
->> +++ b/mm/hugetlb.c
->> @@ -1503,7 +1503,7 @@ void remove_hugetlb_folio(struct hstate *h, =
-struct folio *folio,
->> 	* pages.  Otherwise, someone (memory error handling) may try to =
-write
->> 	* to tail struct pages.
->> 	*/
->> - 	if (!folio_test_hugetlb_vmemmap_optimized(folio))
->> + 	if (!folio_vmemmap_optimized(folio))
->> 		__folio_clear_hugetlb(folio);
->=20
-> [Severity: High]
-> Does folio_vmemmap_optimized() break the LoongArch build via a =
-circular
-> header include?
+>         return blks;
+> diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
+> index 657edd406dd1..e08d221f038c 100644
+> --- a/fs/gfs2/lops.c
+> +++ b/fs/gfs2/lops.c
+> @@ -790,7 +790,12 @@ static int buf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+>         u64 blkno;
+>         int error = 0;
+>
+> -       if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
+> +       if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
+> +               return 0;
+> +       if (blks > buf_limit(sdp) ||
+> +           be32_to_cpu(ld->ld_length) != blks + 1)
+> +               return -EIO;
+> +       if (pass != 1)
+>                 return 0;
+>
+>         gfs2_replay_incr_blk(jd, &start);
+> @@ -925,7 +930,11 @@ static int revoke_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+>         int first = 1;
+>         int error;
+>
+> -       if (pass != 0 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_REVOKE)
+> +       if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_REVOKE)
+> +               return 0;
+> +       if (!revokes || blks != gfs2_struct2blk(sdp, revokes))
+> +               return -EIO;
+> +       if (pass != 0)
+>                 return 0;
+>
+>         offset = sizeof(struct gfs2_log_descriptor);
+> @@ -1000,13 +1009,19 @@ static int databuf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+>                                     __be64 *ptr, int pass)
+>  {
+>         struct gfs2_glock *gl = gfs2_inode_glock(jd->jd_inode);
+> +       struct gfs2_sbd *sdp = GFS2_SB(jd->jd_inode);
+>         unsigned int blks = be32_to_cpu(ld->ld_data1);
+>         struct buffer_head *bh_log, *bh_ip;
+>         u64 blkno;
+>         u64 esc;
+>         int error = 0;
+>
+> -       if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
+> +       if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
+> +               return 0;
+> +       if (blks > databuf_limit(sdp) ||
+> +           be32_to_cpu(ld->ld_length) != blks + 1)
+> +               return -EIO;
+> +       if (pass != 1)
+>                 return 0;
+>
+>         gfs2_replay_incr_blk(jd, &start);
+>
 
-Right.
-
->=20
-> In commit "mm/vmemmap-optimization: track optimization state in shared
-> vmemmap pages", include/linux/vmemmap-optimization.h switched to =
-including
-> linux/mm.h and added the inline helper folio_vmemmap_optimized(), =
-which
-> calls folio_order().
->=20
-> On LoongArch, arch/loongarch/include/asm/pgtable.h unconditionally =
-includes
-> linux/vmemmap-optimization.h.  When a translation unit includes =
-linux/mm.h
-> first, linux/mm.h -> linux/pgtable.h -> asm/pgtable.h ->
-> linux/vmemmap-optimization.h skips the nested linux/mm.h include =
-because
-> _LINUX_MM_H is already defined, so folio_order() is undeclared when
-> folio_vmemmap_optimized() is parsed.
->=20
-> Conversely, including linux/pgtable.h or asm/pgtable.h before =
-linux/mm.h
-> pulls in linux/mm.h while both pgtable headers are still incomplete.
->=20
-> [ ... ]
->=20
->> diff --git a/mm/memory-failure.c b/mm/memory-failure.c
->> index 227148d116dd9..2e39a6d453e4b 100644
->> --- a/mm/memory-failure.c
->> +++ b/mm/memory-failure.c
->=20
-> [ ... ]
->=20
->> @@ -2025,7 +2025,7 @@ void folio_clear_hugetlb_hwpoison(struct folio =
-*folio)
->> {
->> 	if (folio_test_hugetlb_raw_hwp_unreliable(folio))
->> 		return;
->> - 	if (folio_test_hugetlb_vmemmap_optimized(folio))
->> + 	if (folio_vmemmap_optimized(folio))
->> 		return;
->> 	folio_clear_hwpoison(folio);
->> 	folio_free_raw_hwp(folio, true);
->=20
-> [Severity: Medium]
-> Can folio_vmemmap_optimized() return false before =
-vmemmap_restore_folio()
-> finishes restoring all tail PTEs, causing SetPageHWPoison() to write =
-to the
-> shared tail page?
-
-Right. However, the actual race is much worse than what is shown here.
-The lower half of try_memory_failure_hugetlb() does not hold any =
-refcount
-to a HugeTLB folio, so the folio can be freed at any time, and there are
-many more other pre-existing issues here.
-
-I've fixed it in a separate patch here [1]. After this fix, the race
-mentioned here will no longer exist.
-
-[1] =
-https://lore.kernel.org/all/20261205121205.83068-1-songmuchun@bytedance.co=
-m/
-
->=20
-> folio_vmemmap_optimized() checks PageVmemmapOptimized() on the first =
-tail
-> struct page at start + VMEMMAP_OPTIMIZATION_SIZE.  =
-vmemmap_restore_folio()
-> walks tail PTEs in ascending order and overwrites that first PTE while =
-the
-> remaining tail PTEs still map the shared tail page and before the TLB =
-is
-> flushed.
->=20
-> Previously, __hugetlb_vmemmap_restore_folio() cleared =
-HPG_vmemmap_optimized
-> only after vmemmap_restore_folio() returned.  With the flag removed, a
-> racing hwpoison_filter() rejection on a free HVO folio can observe
-> folio_vmemmap_optimized() =3D=3D false mid-restore:
->=20
-> CPU0                              CPU1
-> try_memory_failure_hugetlb()
->  get_huge_page_for_hwpoison()
->    /* free HVO folio, no ref;
->       drops hugetlb_lock and
->       vmemmap_remap_rwsem */
->                                  dissolve_free_hugetlb_folio()
->                                    remove_hugetlb_folio()
->                                    hugetlb_vmemmap_restore_folio()
->                                      vmemmap_restore_range()
->                                        /* overwrites first tail PTE;
->                                           remaining tail PTEs still
->                                           map shared tail page */
->  if (hwpoison_filter(p))
->    folio_clear_hugetlb_hwpoison()
->      folio_vmemmap_optimized()
->        /* returns false */
->      folio_free_raw_hwp(..., true)
->        SetPageHWPoison(p->page)  <-- writes to shared tail page
->=20
-> For bootmem-preallocated HVO gigantic folios whose shared tail PTEs =
-are
-> mapped read-only, this write causes a kernel page fault.  For runtime =
-HVO
-> folios with writable shared tail PTEs, it sets PG_hwpoison on the =
-global
-> shared tail page, corrupting struct page state across all HVO folios =
-in
-> that zone and order.
->=20
-> --=20
-> Sashiko AI review =C2=B7 =
-https://sashiko.dev/#/patchset/20261204065009.1392156-1-songmuchun@bytedan=
-ce.com?part=3D2
-
+Thanks,
+Andreas
