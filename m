@@ -1,65 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796499099;
-	b=SJsG0IrEBmWYddVPtt32xdpmfg1ipr+nN/w3kyu+tujgYVnoFXSObsHHC67yV3mE3OuV
-	 RzOJlTZOM/GqEzr8Haw1b4aBEWzNfnC+hwA16Z0LWskpfpgXi7Na2qXHy8NWEvARBhZWL
-	 JMwE7ybGsLiitcsB1ExH1A0n8GR4AxI5WYeDAbYA0n0prw0IF97w6zMa7omAK141kKQju
-	 XMWrNU/YYobM0BOpBDLu/6bpYnDAX0Shf0aC+7inSKYUAVKftZe0RJbW5QT2I96WHKsLi
-	 FFCyPTSSmESrhUnmGFnsdH06MC0ki4k6xi1XBwXHvmdEg/gyVBPzdIKFvDE891ffTrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796499099;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=cDewtvXAqGehi5DU7gOGdPqskigDRpghAV8PkwiyGvI=;
-	b=43fML5AXI9VHzs6i5f0prkaYC7bucKTxMe7WY2u++6wFN+9ChYJOqD9BARVqSBOYWakb
-	 8iwMP/5ZkQL5cZgEAb7A44VuCB/UpRnP1YXjf+ZghX8LoEcKphGetbyMSwpYO3iAWT8+m
-	 APKxau6ENu6ajxvMSk4CG7eV3XzdoNvdzZ8RrS+pE7Mx43jSMUU9NjI/RZUVrEtlOuJm2
-	 RbJ+xVL+W7lWmdFHbTJO5i/Yp1d2RpUhQYYZ7z6HvMOZP2/AYbX/Jb5KNwuExUeihgAAo
-	 oBIHTZs4vpPja9zZSxdXaLiXL3k3RtM0KbzJA8+Fj1IKcaSDz6MofPjBa0KmYVjCwUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VztT2Be6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
-Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796499658;
+	b=idwaiJw/eY4ftsqavA2p9HmOEhp790b5sESspdChm/Gp4SombUBlgnUwUXixtlohBfmS
+	 BrdRr3qMMgmuz8hrRmP1A45pFMM4yseEA3R/2no7Q7l3VhUQxoo4lBRcxrYKx5BPBBvbX
+	 kI6/KT5YrnjqfU9Zb9TKFMVnXchjXF0/uixpx2mrDmwFzfF5YoIXZzZwIHeLzs+4m4zqy
+	 wHyiZtTlSg3A8JzZSjC9ldbqBGkNjOZCMsGV3upNrAAqaWV45UKXuiy7Mk8oZzEKabeTA
+	 YdTtKQ+HoMKtLHV2A/FbCuixeWM3xVKLX55WMa+AgsOx+S2Q+7TYQMKi0eAQFZqxsqA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796499658;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=E99YzPYKc7k4tXnwdimQHDeIgjqAU2zAA9dkpuIIFV8=;
+	b=GYk7JZqZcN8BFeLD9LlDg5Ny/62dKGilXoLZHxtGuQz4wRlZI2CiV+Q0fVWtr1B8v2XK
+	 mWGA82DXv9potqT1Ibm45QWVNY6fE+ib9aKg1Lz6UL0NA7HCS0/UHOdWnyMWA5oYjO6r/
+	 yQ06LmxqLRDy1ym03rq1yrXuCph13nYgF1UjJLWll2IwGmPWWEfGqSOnnFTaWlhVKRG4v
+	 Snh+Yh50oyE0togt+aUiX8G6bcrWx/CNSVo3TNLWE7Lnd9QXjsDzcQvu7gebRJW26jUE7
+	 NTTAq8sOA0py1wVQQwxCqqgzGtkKmRKaYP992vxDpG51X+H9biDZqqLVJQLDVgMH7AQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=lOd7ChEQ;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48591606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 19:31:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48591606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C5A606A31F
+	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 19:40:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66C5A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VztT2Be6
-ARC-Seal: i=1; a=rsa-sha256; t=1796499098; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=bo0yqU6rtTeU/m3Ssixn9oDWJzkvRJRw6iu6p0TM9T0X4q0vD0DNfMovr91oWtC6uLV6pKBe33ThBNuKr00p5LyqHWDH1TA8zVM2QihNi8bKREGc9/tfw4lz7EIaN5cmOwmqAFLSBcAsUGxd7o0ozaCCN8neNiNMBUGe5ZCJMDQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796499098; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=cDewtvXAqGehi5DU7gOGdPqskigDRpghAV8PkwiyGvI=; 
-	b=JSr+C2vvpoccAu4Rc75N5XIPnxu7g97FlwTSH5A/IOz0bJniAVv/5hReSSrXlQ6emrkdew+GRGeDdU130aqniAwz2g+/G56rmB/h/AyK1RiQ4SFML5vweC9iwjyLuphNZhSHVEy59IlttwyhEUEnxgF7p7Ivs6cthFZDve216R4=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=VztT2Be6rUQb3fLU1tsuqwmI3Dz/g9lPWPbpu57NiGzmWaz7cGEPdAI1iMuH8M8sHm5YCX3H+kGKZZM14kmYfrUGt42cnTaMd5+jqL+fA0i83EvOImLaE/XZsf+aytzw9vzzl+tHsaVLLEN8wfJChfcNYUhm9G2XXnSkQmsnQpCoyq+C1Vf/JiKm0bpBv/sV2xFXV8TLwwtU8UjhSF7AVXvPzPMy+KQWzWzWk14fmp9Pec8JotkgfhaUdnTmFWrUGxtu1xVxEHIxNY1CEYLQbfDEO38HXqDPHtIY66sWto/gLgtdAAyWr6+nb6MTKLS6iPJPIEVIPvq02uvL1lN5TQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=cDewtvXAqGehi5DU7gOGdPqskigDRpghAV8PkwiyGvI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796499095255523.0709622913165;
-	Sat, 5 Dec 2026 11:31:35 -0800 (PST)
-Message-ID: <62a42c98845e8f9d02008479a6d4c527c4c7e458.camel@rong.moe>
-Subject: Re: [PATCH v7 03/13] HID: haptic, multitouch: Check haptic
- prerequisite properly
-From: Rong Zhang <i@rong.moe>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <sashiko-outbox-251844@kernel.org>
-References: <20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe>
-	 <20261206-hid-haptic-kmod-v7-3-3eea47035836@rong.moe>
-	 <sashiko-outbox-251844@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 03:26:08 +0800
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=lOd7ChEQ
+Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
+	by cmsmtp with ESMTPS
+	id ZqdLxy5VMVK9UZvcwxgJ8s; Sat, 05 Dec 2026 19:40:58 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ZvcvxE0nPYsqSZvcvxSZvT; Sat, 05 Dec 2026 19:40:57 +0000
+X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b1468c9
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=Hu154jvwwUa3cBiN0_UA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=E99YzPYKc7k4tXnwdimQHDeIgjqAU2zAA9dkpuIIFV8=; b=lOd7ChEQCBIa
+	mS4U/3Fmt89yI75tm1c0O1LqQbTnGIlJ/ZUVoATt/Wysn9cGhXI2n4hd/IPNLP2kuq4Ez5CcF7wO9
+	pxM+AsRwFdSpV2MLx8031qBeqYeGR05llkwLp3LT8JmaPXjb9kvRUKufP/XvDY1CU7ybzpxIUUTxi
+	fJVZNaKeMRQ7GS/lOOYyBQgKMIwMq2nIGNtZhmXL5DoBcBG8m5vDl8j6p8tqVHbNW5r9M2vTMECAw
+	yaeR5O+xLBk/gDpeh7Z5jAbSkHIsi3hLbTK4Fdgx8yReIcOeolzdYC7HeZb5ggtdYfLi5Qa9wettk
+	Wrq1hNux3zKrnmdMWrMNmQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:41284)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xZvcv-00000001Twq-0Ybv;
+	Sun, 06 Dec 2026 01:10:57 +0530
+Message-ID: <e2ce219f-a331-4696-8177-1b50831753eb@roeck-us.net>
+Date: Sat, 5 Dec 2026 11:40:55 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -69,55 +75,109 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] hwmon: Add Razer PWM PC Fan Controller driver
+To: sashiko-reviews@lists.linux.dev,
+ Victor Chernyakin <chernyakin.victor.j@outlook.com>
+Cc: linux-hwmon@vger.kernel.org, linux-input@vger.kernel.org,
+ dmitry.torokhov@gmail.com
+References: <SN1PR12MB25286AB7CB896D4B92FD8914A5492@SN1PR12MB2528.namprd12.prod.outlook.com>
+ <sashiko-outbox-251860@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-251860@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xZvcv-00000001Twq-0Ybv
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:41284
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 15
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfAhWNWAwhhDK/CB4S1U6CzgKdVaZ8eIfbCtpE83G8VlSkkem3D0DuYmZfhAyXCh3kG49AiC/lM0Xer/HwvQ17s5kjR+9ML+aukcYGSb3dh0RcWA8W4K1
+ A/JvZGWSk5dl0Jqp7lxAKcVuLuRwyS5HZf6sfqNezM3KrWI7zot4dimN8UvmPOKPAodUS/OaCzUoJwJh9tFUXEUDEHUkY33NEuFzHRfw6kibM4MS2OeDQdbD
 
-Hi All,
+Victor,
 
-On Sat, 2026-12-05 at 19:03 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] HID: haptic: commit message misstates is_haptic_touchpad and
->   pressure checks
+On 12/5/26 11:36, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 8 potential
+> issues to consider:
+> - [High] HID: unconditional hid_ignore_list entry breaks hidraw for
+>    1532:0F3C
+> - [High] hwmon: missing hwmon_lock() in razer_pwm custom sysfs show
+>    callbacks
+> - [Medium] hwmon: razer_pwm_disconnect() allows USB control I/O after
+>    returning
+> - [Medium] hwmon: razer_pwm_set_pwm() leaves cached PWM valid after mode
+>    error
+> - [Medium] hwmon: missing .reset_resume in razer_pwm_driver drops PWM
+>    state on resume
+> - [Medium] hwmon: partial union init in razer_pwm_report leaves tail
+>    bytes uninitialized
+> - [Low] hwmon: non-standard firmware_version and serial_number sysfs
+>    attributes
+> - [Low] hwmon: off-by-one sequence wrap-around in
+>    razer_pwm_send_report()
 > --
->=20
-> commit 6712e64226c13489743efd6a2bae216176bd137f
-> Author: Rong Zhang <i@rong.moe>
->=20
-> HID: haptic, multitouch: Check haptic prerequisite properly
->=20
-> This commit caches the first valid HID_DG_TOUCHPAD input device during
-> pressure unit validation, rejects mismatched pressure annotations or
-> duplicate touchpad devices, and restricts haptic setup and runtime callba=
-cks
-> to that device.
->=20
-> > Reject annotation mismatches and duplicated HID_DG_TOUCHPAD input
-> > devices to address the first issue. The annotation mismatch check only
-> > compares unit, logical_minimum, and physical_minimum to adhere to the
-> > previous intent as much as possible.
->=20
-> [ ... ]
->=20
-> > With these, the td->is_haptic_touchpad is converted into a one-way
-> > (false =3D> true) flipping manner. The MT_CLS check is also removed in
-> > favor of the prerequisite checks.
->=20
-> [Severity: Low]
-> Are these two descriptions in the commit message accurate?
->=20
-> td->is_haptic_touchpad still flips from true back to false when a later
-> HID_DG_TIPPRESSURE usage is rejected in hid_haptic_check_pressure_unit(),
-> or when hid_haptic_input_configured() returns non-zero in
-> mt_input_configured() (such as a touchpad without haptic trigger reports)=
-.
->=20
-> In addition, hid_haptic_check_pressure_unit() compares
-> haptic->force_resolution against input_abs_get_res(hi->input,
-> ABS_MT_PRESSURE), not just unit, logical_minimum, and physical_minimum.
 
-Whoops, I forgot to synchronize the commit message when preparing v5. I
-will fix it.
+I had a quick look, and those all seeem to be real problems.
+Please fix.
 
 Thanks,
-Rong
+Guenter
+
