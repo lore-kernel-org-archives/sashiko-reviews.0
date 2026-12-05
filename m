@@ -1,95 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458879;
-	b=mBmnup0sKWPWC8pgXOFkRCxxmqXKn9I5WIh3a7fmOfXuO/ZRCUzjmnx43Gd7ChMZM2KM
-	 Mr+efmJLMki1rfKsZ8Q6YJLh7gpRctEYMBsUoN4XuQwuAo8F4vlVfIIgRL0F9nPH4nAUI
-	 fdmZL+lfKnfdmHxdQ5Z/9xrYfCSK0ZlVaem3qeYgGOkzxiDZ4M7NkWwmad+vDLvDCqh/W
-	 3dQLgsdMZOiufwVIfaKwpBinfnhliZ9WQwo8f1PXOUKlcULP/eTJFXn5siB/inpeosipm
-	 IuoLicasLleehCDCb3V7vq4oT3yy0/cYWbmbkvIx1Pv3R4XEHezMwVhl2pBopUwAPzA==
+	t=1796458887;
+	b=iilCtZlFswSSqbt4DxxErr7QQaJI5aHwQX3WCJXOBcfwjUEDFxaXtblutpGJqOI/0IHs
+	 aLZWvxJIJCcuPDizjzJ3BLAyIwPcE64nCLh4n5Wdw9/hJWQ18IBDHJRKh/87c2vh3IWaF
+	 ew8gEXC+S7OnqOQPruObsuzEnnWtrVTJKx0O0fdzHzZzL1jbDf46qq7oNiobRvRrUPzc9
+	 jr4wq2tUiznd9jEaUcW5ggpr6VaoiMKdkpOUbliCFco5cQZSL+PNItihUtOEAVIY2THJS
+	 wrr9XMhRfKZTmqpngPUApK7HfICPKcd9299ZOuvuVfa+q2H2ijGB0xq8Eycpf4ZF9rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458887;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=99RRDsdjfWNe2uDjkmI1VasmCEk2s3gNslfHgdxU7Tc=;
-	b=fXCDLGtYbcwtOi26pw+cF2cX8Mzde9N8XPa3bj9LkVfhfQ55g2IAUgT7aojEhrrBQOFe
-	 4OvoTn/zd+t6Hp7mRrf08R6lN9ETwDwO6QhX2fCbMhse8DUgmk7B2hfPUPDvQk6c7Nzv9
-	 XKhSm5PViUFD3eY6Psp4Fje1IAmLhmfqdgvMnxAcXyrH5JkWEWxbIGZ1yioAyLcXarxP7
-	 AoC93GSPHFV3bTqpXk1XsUkXgVFfsVxGGpujZ41cliO2UJhhcV2DGywxfsUj3x2sqiYTb
-	 9RzRon5OrjTqi7UuPUGiSLa3UkswuGSglR49Yb8lNQtLJzByCVW+CR9oN/KKpBHquxA==
+	bh=SplqDY2XKevG+pVMuruNvJHtV9TO7HkSW0eVHx4JW5c=;
+	b=4UN9QlRZlDoasgQNAoLNvAGlLvZyR7aGcPuF7A6j87qTB76K6vtkKDPhNT5GNsg3dfHK
+	 T9izOZPXYSdQrcM1Z6y7gTsaHqnfDpl3ovYZiHDC5CzOmpQ4Xf1LxSNANk2WnfkNZU8CQ
+	 /THCHv/z18TQGBqvz/Lt3POzrQZrkEC4z5U/e4djZ7q98rXHB+pV183OSCY+iM3JRkSDE
+	 vIgX1UGBaUMd0NHMBOFUGHdpCDcg1q2hsL3F5l4phjMhyG6R63mj//o3UNECv70vACm92
+	 LvZi6HMC0X4QfMTvM/cNowpQCt3WQ9mNbN49WgkMwYPbCYv/QBZBHgx4gbycudgpIyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="q/h+efDT";
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=njK3OVLn;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 227CD606A334
-	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 08:21:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 227CD606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21CFC606A336
+	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 08:21:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21CFC606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q/h+efDT
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1a2af4c8d00so136339c88.0
-        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 00:21:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=njK3OVLn
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-387486ad5abso2713123eec.0
+        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 00:21:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796458878; x=1797063678; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796458886; x=1797063686; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=99RRDsdjfWNe2uDjkmI1VasmCEk2s3gNslfHgdxU7Tc=;
-        b=q/h+efDTUbncg0Hx4eCEvMokO5UVZSg6P+vIc981WTLCbiF0lStU224yj0VqFUly8K
-         S2LRzBC4mvBMIsUgVZeg8+BOw/0Z2wUyNK+DKiebHK6V+uzm9wdb95mLf3HEbf8QttSP
-         5Zo8zhVuNV7EABmjCc2TrDsu1ObQ6SnxduqSZlq7yu5GZOJ0wz2LSJNnUU5TZueZWVKM
-         nevnu0o27PzwlEB/5rOqNAowtURuoMJ42Imnd9bncz4v61rw5V2QbWtolVkIpYQYRstI
-         byzV3Y08HVp61jAmCu/smGjRl6VtME+nWSS3dN9201JWfliUcxGgLt6q4iZpHKJX5fkt
-         mBsQ==
+        bh=SplqDY2XKevG+pVMuruNvJHtV9TO7HkSW0eVHx4JW5c=;
+        b=njK3OVLn9DIzSI+MumXu76rhN9FUy5rN0DD1/PwF/sDRJO0+YKbgD+6xOp4hCKW+8D
+         RDKcw2UHQtluefeoINSQpFEcjGrEyJxDYfxGByr50Sbe3Dxvt0thAnEoMScpylgjdabS
+         JLe9YkfzxfXo/tyZq3m0ABOtm/VPGH64l4ShULancs4O+ebXpcbYnr4bsiEQFA9fnDrN
+         lyka2uK+NmBErM1j55ppRE8bGwdGY3eCwOnIejkepEn4RwhogRV7vpIxCEE83xosaeUW
+         sPihFxBNv1LxOSOGdQpgEWn3h1qyfihws5SERBNG2AVhA2pB5955Wsik3Mdl+/VP/L3F
+         rwVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796458878; x=1797063678;
+        d=1e100.net; s=20260707; t=1796458886; x=1797063686;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=99RRDsdjfWNe2uDjkmI1VasmCEk2s3gNslfHgdxU7Tc=;
-        b=YIlRjiwrHfcyzH8RCDgKOwn3TDObckfpVjBaixJJrnFSoD/2eHL75C3Q8U8r2PjCAu
-         Q+4gS6HHmDpmCdBSfi5FObq/qmhYUbWDTzV+sD5mEDwb4wN/QOq+y4HXiOJFu3Lu5hpj
-         AshGJRa/SbWxysHysrgKZge6SnZmRykrRry/1h9zHBABH7qibTVnc4QKuHglO/Ky04v+
-         XVv6IxNp1BZG8et7TBl1tnFGKXpaaWCddqOiukv4kW1rqfS78Z71qTGvwb/ZhJSvhv8i
-         USlIESKMht7TTBdtkPahJR1Z21r4HKtvxPGPTkxXlWxynXohJM6NoK22tFjsvkPwjfct
-         Vtwg==
-X-Gm-Message-State: APuU4Z+GvsS2qup4a7dps8iX9ULpeCUIeKam2xKZ2Cs1KrV0VSrhyEyz
-	mEz9OM/77YW0H6OZTHyA5sHVkpTs/c0Q4lE5EcT3940Bdw9rFrakYDMfaS/H/GZt
-X-Gm-Gg: AZFdTZdX3uN/RGiyaPaHnR+/nTkm2HgdQXzKg4SyN/AQjk69n0WU0Nv5IQCc2EXYunv
-	wU8zt/rviQhjZX0oQMLq6QDNWKuSDNrTj90c/sSDhh/fP5J3lJpqJZt5fIAQ6DFke1Jk9e/JMPx
-	BdWJBg/KTL1qN5vi/QFjM5i5d1RyGc25Em466tgMwMrP96j+ajFOrMOVDsBHKVqyB+llSKi4G5D
-	0eKOhWz834In7u+AxM4Bsi9N5TYzyF1PEl/yjAndsmCIMnp4wkFup9ZuDakX5E7FFeOMAJT2kYk
-	lGYkIRRN177UIIuW33H7TBLxHz/ZYCsnKKplORZ3iamTXArRS+bqcY/57/zaAWwvb6eTvOL2T+g
-	3kzmw2xpK8vBtF3cxYmh3br1vCNT2yzkNw+iz4w9eHaE8oEPS7v7Ja5hzj3kgUICpqZPFTtLteJ
-	OFtzTWMlS0wb6fBPDu3VHg6SRYRuSqOMy1uhSp6MHSP7AOV+e0kbSHXkV1CUGdwRjBqWYdTCIYA
-	s4I7MMI6VDYl6a/tcBH0tXWlHROgfOXuAIJp+PKRhqWBxcHCeP8pBZ5Ps5ueX7wRqMtBZOu6WLR
-	igkR2bHPL8vFqogWKLJe06Dxe8/VLK4iVX41bejTBIUTwEl86YCU79KQqpnUcVaj21Pj9jn/gg/
-	uYZEIbfGx4cbP
-X-Received: by 2002:a05:701a:844f:10b0:1a6:7a2:cfc3 with SMTP id a92af1059eb24-1b5d70e3415mr4771034c88.13.1796458878238;
-        Sat, 05 Dec 2026 00:21:18 -0800 (PST)
+        bh=SplqDY2XKevG+pVMuruNvJHtV9TO7HkSW0eVHx4JW5c=;
+        b=H77+83vxXrLJ9lbGn1SHybP/fERaDp6kAn2v7s9aF8mxDlfFV0ZnP51Df0+cYgbbow
+         Kg8i1rrYsjbR11zW5PHhC81fpCYZ0HhD6nq3evGS1maPXF3dHdy0RFaQupjApeHwqR3l
+         jBZDgJ0Nqa7f24l5TqKABYotOCw+SfuXk+S0y96owe8GgG2S4WanpAbfQCakZJoaHk4j
+         AFT0/s7Vz3cC9ismijnl9vLww5xES2ej8AsRK+7GEhWOaK2yWUxW6usj0sRecbR3G+pX
+         ROe854R+dRntqWCre8iy40sEtLAjeGV8vG7m+pn655WL+JmUhZHtSuj1iQ/MBecdvARk
+         qrBA==
+X-Gm-Message-State: APuU4Z8Zmczv6wFzObxYkL153+hfXzDbeNoEBW4q9fg5zzTf0mLy0psl
+	/ol0c5o9YkZM/XeZJSfWwzblHhHkSrvzT9H7O4lbjCMfEKXVeI8FBPW7XJOALJ1x
+X-Gm-Gg: AZFdTZcv5uPRDTmTAu3+8L5YWBwkskoH33CkS6jWZZHLeqN0HtWF8jnRy3L25qBv67M
+	4mG/IlJWECVytFjrYgNkbScEXdGoxlzD2LhcSthNNYok6h1leJkkoHn6KMjHnl9MwOJks82UdKD
+	Q00Gvs7+RYmTaObBTtkJPcdZSikmJ75fB4f9oMe2GgC/M8/xp4xaLc4WGf8LGRPIE7SivXgESc6
+	FOqelHzeCWaqfz2qeKRHfXdM1L5X/X6xncrssC1nXCzU/agK1VBAnnVfjp1Kb77pYbKJqNW8ij1
+	/dLY2FQKo9/jKQz77m+76+Byny0742jjt6NRMa7amjdkE17OjrMue41r6YdfOQS1YVng0CPIUyB
+	Cu6RVjP+6ERs5miLtyASPmjLt4VzByxiQDVzRmyajf3d80bMvVZmaQaJIJYrWMtn9YYKkvTU0b7
+	9zvQQQQQbkgTsuUeKjAKTB6PXFh7ahJsdKx6NS2CCWxXCS33x+FwbDfTR97BYONSQVMkM6NtZop
+	E0tDT5C2JUZfB+CfWkNW3an+QuEisI3/zL8zfy0vkUAgbX7EwH5EJ6qMyMHIIJQXnlNmij9OHlF
+	zjIAsqhRO9KF/Tuiqqk89jHasWKId4W71ZgLUzCwf1C7W5YxEQtt+RGkb5TLzotii94=
+X-Received: by 2002:a05:7301:5158:b0:386:f868:8caf with SMTP id 5a478bee46e88-3875216043dmr3654265eec.8.1796458886207;
+        Sat, 05 Dec 2026 00:21:26 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6480265sm14439454c88.14.2026.12.05.00.21.17
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875221a4a3sm15864955eec.24.2026.12.05.00.21.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:21:17 -0800 (PST)
+        Sat, 05 Dec 2026 00:21:25 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org,
+Cc: Matthew Brost <matthew.brost@intel.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
+	Honglei Huang <honghuan@amd.com>,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] crypto: bcm - Reject requests with too many fragments
-Date: Sat,  5 Dec 2026 00:21:16 -0800
-Message-Id: <20261205082116.2597262-1-praneethb2002@gmail.com>
+Subject: Re: [RFC PATCH] drm/gpusvm: reject device pages not owned by the caller
+Date: Sat,  5 Dec 2026 00:21:23 -0800
+Message-Id: <20261205082123.2597400-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <sashiko-outbox-251182@kernel.org>
-References: <20261205064109.2526623-1-praneethb2002@gmail.com> <sashiko-outbox-251182@kernel.org>
+In-Reply-To: <sashiko-outbox-251184@kernel.org>
+References: <20261205064202.2527445-1-praneethb2002@gmail.com> <sashiko-outbox-251184@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -101,16 +107,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, 05 Dec 2026 07:02:46 +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Critical]
-> Can rx_frag_num still wrap to 0 inside spu_aead_rx_sg_create()?
->
-> This check lets rx_frag_num == U8_MAX (255) through, but
-> spu_aead_rx_sg_create() takes rx_frag_num as a u8 and increments it again
-> when data_padlen is non-zero:
+On Sat, 05 Dec 2026 07:03:31 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: High]
+> Can returning -EOPNOTSUPP here livelock Xe GPU page fault handling on
+> foreign device coherent pages?
 
-Right, thanks. The check in handle_aead_req() does not count the pad
-entry, so the count can still wrap. Please do not apply this version.
-v2 makes spu_aead_rx_sg_create() fail with -EINVAL when the pad entry
-would not fit, before it allocates. The other sg create helpers do not
-add entries on their own.
+Yes. __xe_svm_handle_pagefault() retries -EOPNOTSUPP, -EFAULT and -EPERM
+without a bound when devmem_only is not set, and
+drm_gpusvm_range_evict() leaves a present device coherent page where it
+is. So v2 returns -EINVAL for a foreign page, which ends the fault. The
+userptr path returns it to the caller as before.
+
+> Should this include:
+>
+>   Fixes: 99624bdff867 ("drm/gpusvm: Add support for GPU Shared Virtual Memory")
+
+Yes, that commit already read zone_device_data as a zdd without an
+owner check. Added in v2.
+
+For the DRM SVM folks: is failing the mapping what you want here, or
+should foreign device coherent pages be mapped like system memory? And
+if failing is right, is -EINVAL the code you prefer?
