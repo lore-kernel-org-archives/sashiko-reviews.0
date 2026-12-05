@@ -1,95 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458852;
-	b=hwjhp1GPCiTEK7SqMa+MysXn0v7cwuqknM2EgLBuSM/enQ24iRPuordosAWgs68Pd8yV
-	 1plJxE/kz1Yzc1teHsRgJk2+MNfq64+5fxuxY+qJcNSqVqREoadplcAi3yWEc7BLt3Lbl
-	 Rq2VLwpIlpM46gQ+AkZfkT4uBodLTMQ+veHBFxLe9u+TjqVF41yqcxAZYK8rlTAtshtIV
-	 HkE/X0mcZVxLSzv0HpcLLrt4YN8YaN0Tfd6vsmc1qJygjAFX0jwHzKCKYpYTfsdNVAQ+6
-	 oMHw8WkCmrgxPPXQ7JqeiegUqCKFq9kgQ2d6kILTc5wcRRbpmJr5s/vJn8QPi5eGCcA==
+	t=1796458861;
+	b=LT9aXXRVisE+ZUu13jMhpPdoBCEBD19rd7G3kcQ0xZ5hqkFm3UK+dOJLQG4M6PsXziuS
+	 sxyXb86wzqvPMdkT3JlbO0sdgQJhWocwG5mPcTeXdk/1DLbr9e5eT6ooljqlVgP+/tWyb
+	 /E6NWo9WNmo6lVfysEjT6UX3+iKM0s5IRHmqLzKb/fdC5PhCGMdN2nvlCOkEKHfCUDJa6
+	 coazedrAElWZs3fx7AYcQg5/Jb838mwcpuqMqcWhcM6VAb/G2LqY/J/bQz/c/Lq8x1O8r
+	 Uo4YQhnA8l41FzaSYKneEwu1DrZh2plQAMVV6A9SNXCFfl/89fd0IRQ7qoAnlY+Vf6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458861;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+3a1Sm5EfpTaV/o+XxliloUUqY55LULz/L1lDtjuS5I=;
-	b=u8Ii3dOuwM70lSbT5Rnnkc+ZqxkCjs9TYpTpeGQJT2HZLn6HUMHtr+6T51I592kdE12H
-	 cRNdh9tfKfUZ3TEQh13GCC+zlIUSHBswiuBuvD9ENVYRuKsAeUJT8OghQtPs2hgTpvgcm
-	 c1eo3UlxHs44nh9LF4tbHb4eIfLqiJ7M4eTO1YuBKZIjbXMoGqx0igrNBKM/fv57uZcBQ
-	 48s5iPm0A7tdblxlFTy6czejJB9asgKrSa/8nAZB60XpR8GYZG/Hi30u26PZ5vTwS+nh8
-	 olcJR5ZiWnVxQ98V9W28BmiwJlqpEkrhhHDnefCqfKqz9osJeaiICaxMZ0d0F2KEXGg==
+	bh=CzG68Sb58SDh0GwpxiywuEtuGlg3lnnifkpY8obNSQI=;
+	b=ZjJrw4cNBFoo4ZpVTTI48vw2ZwjL4VdEJpHXwlCptXEtsRJuw78oQbwFuctYK+lI7fQT
+	 eeMCQoATNK6f3c1YrcEeSiWpYQb/ksZqNqrOYgkoPMT2o/Gkeh00GjulNGAsmgPtY5qJc
+	 mHgKy9qnyRG7DtSqFK7ii3Q2kBKpt6eQjn/kiHUqwum3/krvJxYzxdSV3tsyYG8dVM0K3
+	 VUijfCE4pE/1AuNlwUExn3+cYVer57aVCfjIumA9nqsAgSUvnoRthX8bejvyHK2xMCuar
+	 Z3qGHclvIWr8As+DzDjqNPpd+j+KR5+KOAnQUKc2Q4JKUSAPOtG0cbu2bnzQlyYPndw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BIq78P02;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yaskOhuE;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DE7606A330
-	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 08:20:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04DE7606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF7A606A32F
+	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 08:21:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCF7A606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BIq78P02
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-387486ad5abso2712781eec.0
-        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 00:20:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yaskOhuE
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1a2af4c8d00so135960c88.0
+        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 00:21:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796458851; x=1797063651; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796458860; x=1797063660; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+3a1Sm5EfpTaV/o+XxliloUUqY55LULz/L1lDtjuS5I=;
-        b=BIq78P02lPWgTLXQAre9VbfCKbR1WEvfYdRp3sDOU+dyvGG2wAisLmljIuFiDuLx5u
-         t152Gy+1lgNFg7wU2zHH1fyPW8e0Ao9hrQSu8JNOVR0Yeac7+wMp5e9M54+v8TPr8hus
-         75xlvAr2aBixWnw+ilcYunvnN0BUhDBko4tKjAEwNcNyBVAEYD6yUDpgwhgSU+14BGCW
-         NgxEn4u49IBvacYLInh9XsqWkElGwNRJUK31p/9/6tnLm6mp7mGf2U/bCJkPBUwj73Ef
-         P/0HJ//42cLA6vM0eJHIUHYWGBJrrYQlRta0xPjUS4EvgQGRmo2PUtHNehPRmK3+0Ba7
-         aNcQ==
+        bh=CzG68Sb58SDh0GwpxiywuEtuGlg3lnnifkpY8obNSQI=;
+        b=yaskOhuEBEfyWSt17J4OZYdK3XYykBD/hPdFbcjt2rSTMIlFapmqwsiskCH9lWUdlJ
+         CA9ikO+G+5QOGrX3/b6YEUzKAZbBfYrhLUmaetPC+GsfdcuStShAYxz2LdEsy4JrjEeD
+         cmvL2aUQYFNG4QfJEZVGHk4sZzi4gm3VljszBtLjIqR8p0GxNAgtzxiKKho1xn5UYXSk
+         5Wuy+Y9R5/eN/t8zoSbJmWOkyxeRjWMVTKUxQ9no9hsv8L+nhcybOGmXqa1N7WPWY7ns
+         nLOllby4Rmxhfhp3PpvOipmP6Lnt/9cMNQUpfIHdd+EcaVyezkn5KkTJqQCrjHJlPguX
+         sIzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796458851; x=1797063651;
+        d=1e100.net; s=20260707; t=1796458860; x=1797063660;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+3a1Sm5EfpTaV/o+XxliloUUqY55LULz/L1lDtjuS5I=;
-        b=L9D6Y0MF4h1HNY3S9YUaP6z137/zS2xeEDuylfSy9SI1azCKWiEZEngKnTCDdb3g8E
-         Q1d7bKp04mGFVOdjDsbQFCydkGSCyxLWWZMkVJxl3YMAixTuA94yuamwmIh/oA/6ZvOz
-         WA3ik6vedAU3a6QcPkZS+sJxpqDqmbAxaYlEXQ3XcG3fkGxONarEEN7NKPg3B1i7CtDE
-         tmLL0lWj5H0prud3ZdirUhO8yncSxU+MgS/pRdtE+2V1ZeJ5PL6csheStgfnKY1P52I7
-         El5AxGTZY/MR/gOJCIb+upArpSX6m3ekC9g83qFsb6CMlzeisAT0074i/Y+8CCZr4DqR
-         gFeA==
-X-Gm-Message-State: AB4q+uFFwQes+7w6GJHPoiQJfgznFVtHweo6IjWlGTCShyxWvjG9QM6R
-	uKcLvIRP5mpNXFlh+Mzw990wc5Uyp7B+GjGkFekBY38R1eQLgfOOu908266gHoPt
-X-Gm-Gg: AZFdTZf8s1E5BPazC5WwOso8jgiCvzHA9Hg29kj1CvMrD0nhmnjKH1kq3hJFx9EfoJ2
-	w6ajZ16gzHubV29yvEzzKqzoOXfsXdL4Gyz6esdO+C5D3F86I8sY7ihr6q7wDcbvu0YOtoZ6Pkr
-	tjW1rDJ7Js7PU5YVu45x+IHkR/LLsTSnhtqAO4YYzkfWNC6iPIkdsS2hyH/1JtErPsK4J+2zJe3
-	jyvNN8+vw226qKDa0nKvHFbr7nuk8sLUHjxC42i2CBHej8zJ5GCbk4USJsP/zLkegY4L4Af4UmU
-	RuchFjysXSziWNJTB/mnM3JjiPoFyYdLcHASzYKaTveB60XkiqCaponL6FhNVseCp4iZSzkjdrM
-	A0TmXKN/cYw1y2Cz39/Mmh9qcZpKz1268Msp8g9fVHtgUq1S+B2QfKBMN+tCCB08EnsNpF7WFAa
-	2pLujmnaXFtrgJLsghsOG4BCdbNZEMUva4xyk+c+q4O0aLotdy/CZJsWrEeMJn0nqcZ/OcO1hWX
-	KJ1/b0zDztkVRJM4iGqNHLrhiyXLlWW5TUjG8LmVbu1UN1LA5JFHh7kpG3LoQyyTmPdwdVddqfb
-	BJypMrRu+yQhYfIH6FtwQTTSAvJJ1pldAAoMcIdEu7v26wiCZx8U1UEn2AErSQg7vGE=
-X-Received: by 2002:a05:7301:d806:b0:386:e571:4bb4 with SMTP id 5a478bee46e88-3875215ef99mr4240010eec.13.1796458850918;
-        Sat, 05 Dec 2026 00:20:50 -0800 (PST)
+        bh=CzG68Sb58SDh0GwpxiywuEtuGlg3lnnifkpY8obNSQI=;
+        b=jcePaxoLJ9X6jtjVWoXmR6YXSQ0L5P2A6QJh0toSe0XQ9USA67IY4Du9EDJ6/5aN4n
+         7cFkRIU4yURH3R4SZA0dyafPFyYuNY2UjYQu39O5iiXX1vzZY3Xcwk+kFc+TmqZLhCUN
+         2Y0GnJzGeCpgnl4kc7Q7DhCT1mc8aXHgUMjSweKTgQkthLRl650YHiCmAih+iMEvR6sG
+         5d3y9bmpiuXHrSWvEdVUBPZjYuupnlTrfMhJ5id7QPi+HuO5w/QpBdJrAiXFbp6sL8hQ
+         GX2zfjMZb4HPHac6DnVbqg4KMIzNcpmG/10VrhQJgZBe4yYHbF5hBdYfIePq9ixiHTqb
+         WeIg==
+X-Gm-Message-State: APuU4Z+Vy2pyXE/GtTLnW1OwMFWxVap6i3u6Vlm01NDhVwNrB3sp/gnx
+	LoLFoltdpqly4iPNSkLnH8HBPyTArNK+r0RBJ3ioh6IEdCwtxXryQgyQHIfZaCa1
+X-Gm-Gg: AZFdTZeKtPWOT/TfglWg7tx/OqBlW+bXZZSbK3ZKhiTd4g/wHmLjjIRw/Ict+JrpFkF
+	fkseAaDwsxn+E6G6DDuNmh8SDiItfdH6AZr0TB7jbeHNwulha8FFYQloYbHqqhTvRRzIoGBT0LD
+	dE4HRn7N9TbGW9C4+deqLEbQe0863ENr18FH726xzb1Pdi19APncNVRETyYGnsiQLRdudS95hTm
+	Oir1Ad0rVVwQPL2+oYY3aFk5FkCsuXtvD9d6SWck+ONXVWtgfppH0+/Ce/JrnNK1UiXQctIjUnS
+	lAJXc6koMPW2H8vBasdtvSfVsJHwzbbigS7ArvloQcAmUtvZTJWyudpYaHHC+Hv4T4tEzi/hOlc
+	sPpJd1RSNDnqWKFb46jLf697PqxdZprgY1eq8YuCm1fOMtTDxKIUqxhhVw3+SPTTKesSUlq4AVU
+	8D7ENJsBB1zT/jBWfjtPS4vNM+0DL2YtKQAhhFTPPff/lvHwcFScPQSM2x7LKHKJ+okzgQHErNy
+	pRoOryfUlJWI+azu5hUKYefjM3IvOEDEruI5ShGBfR2d54VpoJV3dYEPW/3LtuDx2u4iZXKvLMF
+	9xtpHiso6AFUNoN03WVOpOdNEujNFy85bEkVySR4nw49KNRBt1OdAe9ZorBaLQOQqGo=
+X-Received: by 2002:a05:7022:2398:b0:1b4:e533:ff50 with SMTP id a92af1059eb24-1b5d72397afmr6421737c88.40.1796458859921;
+        Sat, 05 Dec 2026 00:20:59 -0800 (PST)
 Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224312fsm16340708eec.26.2026.12.05.00.20.50
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6455949sm14487603c88.9.2026.12.05.00.20.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:20:50 -0800 (PST)
+        Sat, 05 Dec 2026 00:20:59 -0800 (PST)
 From: Praneeth Balasubramanian <praneethb2002@gmail.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Richard Genoud <richard.genoud@bootlin.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jiri Slaby <jirislaby@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
 	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org
-Subject: Re: [PATCH 1/4] tty: hvsi: fix stack overread in hvsi_version_respond()
-Date: Sat,  5 Dec 2026 00:20:46 -0800
-Message-Id: <20261205082046.2596854-1-praneethb2002@gmail.com>
+	linux-serial@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 3/4] tty: atmel_serial: take the port lock in console write
+Date: Sat,  5 Dec 2026 00:20:57 -0800
+Message-Id: <20261205082057.2597000-1-praneethb2002@gmail.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <sashiko-outbox-251156@kernel.org>
-References: <20261205063536.2519566-1-praneethb2002@gmail.com> <20261205063536.2519566-2-praneethb2002@gmail.com> <sashiko-outbox-251156@kernel.org>
+In-Reply-To: <sashiko-outbox-251173@kernel.org>
+References: <20261205063536.2519566-1-praneethb2002@gmail.com> <20261205063536.2519566-4-praneethb2002@gmail.com> <sashiko-outbox-251173@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -101,13 +105,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, 05 Dec 2026 06:53:13 +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Should this be fixed in hvc_put_chars() instead of working around it in
-> hvsi_version_respond() alone?
+On Sat, 05 Dec 2026 06:59:02 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Critical]
+> Does taking port->lock here self-deadlock whenever atmel_serial logs while
+> holding port->lock?
+[...]
+> [Severity: High]
+> Can this self-deadlock against atmel_tasklet_rx_func() and
+> atmel_tasklet_tx_func() when a hardirq calls printk()?
+[...]
+> [Severity: High]
+> Does this introduce an ABBA deadlock between port->lock and
+> console_owner on SMP?
 
-Yes. hvsi_query(), hvsi_set_mctrl(), hvsi_close_protocol(), the
-hvsi_lib packets and hvc_poll_put_char() all pass less than 16 bytes.
-Please drop this patch. I will send a powerpc patch instead, which copies
-count bytes into a zeroed local buffer in hvc_put_chars():
-"powerpc/pseries/hvconsole: Do not read past count in hvc_put_chars()".
+These are right, so please drop this patch.
+
+uart_set_iso7816_config() holds the port lock across
+atmel_config_iso7816(), which can call dev_err(). The RX and TX tasklets
+take the port lock with plain uart_port_lock(), so a hard interrupt that
+prints can spin on it. The SysRq path prints under the port lock too.
+With this patch the console write takes the same lock in all three
+cases.
+
+The race the patch was meant to close is still there. Fixing it needs
+more than taking the lock in the console write: no printing under the
+port lock, irq-safe locking in the tasklets, and SysRq handled after the
+unlock. Moving the driver to the nbcon console callbacks, as amba-pl011
+does, may be the cleaner way. v2 of this series will not include the
+patch.
