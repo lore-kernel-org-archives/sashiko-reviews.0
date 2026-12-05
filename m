@@ -1,65 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796507210;
-	b=0/9bwZN9I/sP1RaOucyEAIVeSxjnMlKot7H+3EDxre4ZPoh21AvMzbN5tG5by9SkBl+q
-	 ke8cRCY39SQt9zx7UjQNWgJtWrWDrzVMGlLeGp/B4XZj2ZIJefNakCFhIqlZnqPe+II+v
-	 WFKOVcBv0L0023i4eHlS3YfzHLIfT8sXD/MqYIryF2BNJlkUBEbdMX0Bqm4HCryoTsc5a
-	 LAbV/I7Q6zVe0PCDMLgNnu9iaoigseg7uJX/CXvOSillUVHgoRfzaoUCC6r8PcPg27WuI
-	 Z4YVoWAmIhgwyuNTBydyZcT7Bv3YHtV5u9q7X5gvvrxwy9jZNeHZq/o4GuhxSYfeUWg==
+	t=1796508133;
+	b=0GOjDhQg7tiS7l86N7HWmdHnkuJhRIjpPdnFYgM+vuDp8imbt8JN6rLhCgrS6fhBD9AU
+	 RFtD0ccOzm8VnBgP/P1KMrnN+Lylr0mPQ3ty2Iyp5lj7xXm8/1c97TIMJZ/4jvhTxdeZ+
+	 GKXQOP9qFf2CUmVOyNEOz8pklXEDz5sT9Jfh6kycFOLv7gI4hHb9G2wdyA4QE0pwnh36K
+	 kRlup6jTobbYb1AGePVKEYarwFrbDuS4/IEcekrNEQc0G+DhG/rlo0pLD9EIDa5nuRKLj
+	 cfMfxRrAo3H9Fs9YH/Ok3uf/HeYl/mMMDoIUPNuaQGASeZNdVYKHjAp4qqktiPCYSCw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796507210;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=qgyBf07kgX7f0zDCN/W/pbp4UV62B4m8s1NQNp5yRl4=;
-	b=qXSCOmSOMEL9Z/d3w+ZbtL9mjgyyGbTzdGV/W+X3FkUaONz+ELmi0njXyRYtDq3kLB1N
-	 8Wlz5hbRtKWT7hJRWGNUUAmzKEqKSmx5pxnv4gbyG7Z0+DxiKoY7zBwUYiQ8te280smLG
-	 OOGnBMsNdxd0Pdw/uAWSAFy3/cq3j05tmAGlnv19R3Q5u1YWfmb8eCdGkelbPPv7xJKT3
-	 UKdUz2M4KQWJzPf61DXeNfWT2ttAbHZAqkMl7EI/gmpvZSstYDQ+dIlFm/Pc8V8J10rSm
-	 Goc9Apf+sZu2NSb9MgLyMm3ev6OPIMDPOAFk0nvDUMdM1Uzw14VN6qdGhKKmRYpWc1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796508133;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=niQe8BYixYRiAY2J9PKB8sngvcYDr2CvLAwLMZr7ks8=;
+	b=U6p/ZEfn/qAUQWpAPbjp1qd/tv+nNugu9Z1M2pC+l4JMfGYpWcx7iMBG/0dFsyGcWJE/
+	 gTVjruwnJEvJ+IroKBLe/8U70oxXvCPgrnQ/FPS4KUbhXNBX8Q1L/0AulTdRcr0GaNT2v
+	 CKSNk0Q0a5DBqGN9Ek/0JZRHDPItRWo8KMWon4M2AraTH47NxeTCg+wDwDtjknHsQ+l5Z
+	 3yrIOE6UR4CsCBq86JPafbu/3Ln4NhgAHZWeu9q3aYOknyjO5gVl0H4hjQAaVdo/+Bc4d
+	 EiipxrSWOOCKOC6XQCmKhigKlhqy1/EbWOQsQpt/tjPcLIc4s85ngF8yXA+qKPNBJnQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Rql8l4B2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DEZaatq2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D68A606A322
-	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 21:46:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D68A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5A4606A31F
+	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 22:02:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A5A4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Rql8l4B2
-ARC-Seal: i=1; a=rsa-sha256; t=1796507205; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=HK151i/KGXWBHrBMD7vyFXIxkq2f2W7xObWgnDmHZaL0wnG3RaWlK+zeWBwMG2WAPPxQOEeBIin9pgJu6vf+OFnhwH2/gx0UACf5KhhS5ccRP8b23+uCEKl+fw5VoVkG3ZUjUsMEEuu+qcTBjQyd00BnLB0QFNdbRReCdAQLN28=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796507205; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=qgyBf07kgX7f0zDCN/W/pbp4UV62B4m8s1NQNp5yRl4=; 
-	b=jVTsRLeYZFdoQ//fNuZmEy9qrDBjPoRijvKXj6CwYQdpnRAzK1RBitN5r0i13K51p6lt6rrXu3AigvHXYxlAZEHL1OjW0+8imb/oq0KwVWDSUtRlHkDG7dERTA6e1iaqwliLaQbHDcd2MK+LOCH+8EQ9043vSPb3IkHLyc5k9j0=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=Rql8l4B2EKDNrvwO/rvWNjgjx00v5xOUr5sTXiotbWWddg2bV46wHIu7PyFZGuB3OcCR7FsbRq73PINbxwhcWtrD/zrKmgyakoTzPA7JBHhAvcb44qfo6z8oP2RxLBEJ7EneE6Grk/2fP3X0E56xKhlFZ28NBzVIJx/nyyZ7iGB+q3jVWTwKejD1FGwhjrUABZCU/Hb5JBGoQoFYj6DuuBAFpd53ZoV3UnT59YH8ibZEZ8HLZhaxRTM9bPj5Hf9K78/4MdFdBMTnCFs1UXcdUYtwypZ+ciVyA5uXOqVIE3A4UNUIAL2iu9vD4xBhv0b4utuT+n8t+YGq/BUjoOUqpg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=qgyBf07kgX7f0zDCN/W/pbp4UV62B4m8s1NQNp5yRl4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796507202081366.228908629858;
-	Sat, 5 Dec 2026 13:46:42 -0800 (PST)
-Message-ID: <6d62057cd97f857ad162a079e6ced3c1389e56c3.camel@rong.moe>
-Subject: Re: [PATCH v7 10/13] HID: haptic: Decouple from hid-multitouch and
- support other devices
-From: Rong Zhang <i@rong.moe>
-To: dmitry.torokhov@gmail.com
-Cc: linux-input@vger.kernel.org, sashiko-reviews@lists.linux.dev
-In-Reply-To: <sashiko-outbox-251849@kernel.org>
-References: <20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe>
-	 <20261206-hid-haptic-kmod-v7-10-3eea47035836@rong.moe>
-	 <sashiko-outbox-251849@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 05:41:37 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DEZaatq2
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6bab10842f8so3176911a12.0
+        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 14:02:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796508132; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SZ06ohhhK7ePBX0DC0l+/Rt40ikgeYqf3ZxQr4Xq7IDVTGtGw+3zOvvF80ggl2LPPj
+         txVHFFEAtK89cKRwEUpPqPQ7o3UqwTYyodUfUXA48jc3tM2LaN9yNHlTsXuY9K9v+LEv
+         Qy2t2R747DXXi/StbMpvTxEgKcCsEZ6yV17vTzPr4x/vZJmYguwQkIWhYBnEMYLQmAcv
+         UkMmK+GVf1lHEe9tfczr9l67kjkZlhBjXtFUvqij2WXfBA24+hox8nUVLJ85Ds96XKhh
+         bbVkPA/PVIC/98kPdYITwrsSayys0kAR08JZbeqrlwDBpEsVjnf2URaiewATb8w0GtjI
+         gZnQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=niQe8BYixYRiAY2J9PKB8sngvcYDr2CvLAwLMZr7ks8=;
+        fh=+Z/CI/t26DIATtL1czIKpok0bk8guh9qiYHSR13tqpM=;
+        b=VFO50DTtK/S9qc48TtYn5m2wdkd2bEchrzLU4y+YfpCbDEyR5hqoviUGLW8dllIjeP
+         B1dkaZxBS0a78M4F4gWQTI5WqcKSjkGXb0V6gHqGrMkHb2v2eTzoS1vGfiAsHPPIvnWH
+         dMh8VOk7g8Lrub8tgp9jOL/mhMSUDjK6iyRknpV1YO24/Rcfvuj4S4FlH8E3nRef3RSS
+         IMU1fsqQzDzkq9kU+E77qkJhBHeHdlBP8rRW6OeTHenj6nfZ7WTZT5bYJiK34bWULnZA
+         oUVeVA9hj1812hypaCnai+i80Vq6qGRJFxi8zk5NuCy0Be90PToLttdBXK/iOUr/vQL1
+         tXlg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796508132; x=1797112932; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=niQe8BYixYRiAY2J9PKB8sngvcYDr2CvLAwLMZr7ks8=;
+        b=DEZaatq27oob9XEljbpS9h3ECJ8EYlA/fXnYCU5jhk5NwuZ17JiloPpLIOA0CKvjXh
+         KVo0fmvBoCC+hmqKDJyiFTBtX0KxkBg5EYPYh3Kt8NYE53Fr7Utd5edFnOo8fxLL1wfs
+         51lyJibOP5bKPZQgKJenxS5PTnP3l7QN6xLXeYDtmobuTdIxJFheGOVElxpzxL8jVhlv
+         YQ0VwhSf1ZX6ULfT1Cm9ijuoIgAmx4GMMVp/2F9T8A2jRIMQCPpUhL9kZwB3V25gSq1T
+         f61Av79Zjp/90EhQoaDtleF4ZKENHeLxeSEVHsEKJsbQyg5UFbaSIhmkTzZmyLatUIWS
+         3GeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796508132; x=1797112932;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=niQe8BYixYRiAY2J9PKB8sngvcYDr2CvLAwLMZr7ks8=;
+        b=qHWjQHU1+5W5SLroKVhdjdREzzjNpEX7xuXbSwV6CKOfJsnHmkbXsQIpyPcwh0MvyM
+         757h83lL+znx/Sk5AODQxAbnPah30CEnHomtokq11itYxbbGMHUHoR3P4xS9Enf6nheZ
+         sB1OsbIG9/G2NO2XbP8XYsMgkNErAPmxXkQ3Sm2ddt4egjtT7OXRrgk3sqv7cmyGj48j
+         UEBqUC+c38y0SNUdbE5iPAGAAjkh8T9zHMEPMwZZnl4d+/OlCX5N8M0iFCGMSA4wnzvC
+         mh/k3au4A/S19yhsYIGm4Ew/BujMP4YkRU6Fzs9XE6Ea1/aBbmX8FrBLNpHWphWsDdqQ
+         Gnzg==
+X-Gm-Message-State: AB4q+uHxbjSH1LXX3QDv+wTYfcjcI1rTK0CZnxAWtOoemauToDsg1e+A
+	hpbmblNfHWEa4vNgKAtD9+FB/gVdsYKen53X/Rdsi/uQtwWIFrIvah3cvzyeFDk2tlNzejWDsuv
+	1HPnpHtKvLrtuCVPXLymcdnDBgY5rBWu0aP7gyLc=
+X-Gm-Gg: AZFdTZfx/Pavzjkv2P6dZuuS08AtPlQm0hOtRTGcMzKHe9HBWCA6vKGU4KL/UBIYMBo
+	Da/w1/2A3qWeW+fr9jyPTBRSuSYWYq2tCHfVI7MFqf5c2T970fQyJ1zlhIONtpeCIBVWsQl/yJw
+	9q2tQLJ8Qy0yQnCinC+hTs7I9YuSg3RaOJScjVsX3+BB84kDed5EWsaDn6Tpdq6becpMh+3wCuC
+	Zwnk26VoNnF5yD5O5gNKb+xy9g6+CySnYrOjOJTkMsy6hQ89gKyD6p/4JHgxrtBh57FuU06qM4i
+	74UqqVlC+IS7mrqMZHDO8FSD9Wp/wk8e306fMbQaM07AW4VKB+RLlv2u8OZj5r4ANxxDDTHlJeY
+	WeMm3y/utPzQVNdx4Nwlyuye+FRYJkR/0PPrE60M51c+2zlotud3174q0Xseh2DoJx2kDI25ogY
+	0YT5Is6p81ApyH+gP3DW4=
+X-Received: by 2002:a05:6402:1941:b0:6bb:1f5f:fe2b with SMTP id
+ 4fb4d7f45d1cf-6bc997f11e0mr5660362a12.2.1796508131587; Sat, 05 Dec 2026
+ 14:02:11 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -69,172 +103,40 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+References: <20261205213840.62481-1-suzu1dev@gmail.com> <20261205213840.62481-2-suzu1dev@gmail.com>
+ <sashiko-outbox-251930@kernel.org>
+In-Reply-To: <sashiko-outbox-251930@kernel.org>
+From: Hsinyi Chien <suzu1dev@gmail.com>
+Date: Sun, 6 Dec 2026 06:01:34 +0800
+X-Gm-Features: Aa3M54o5tu55ZfA6AOI6KshEGavVXfRRuShp0FWZTJV7b-jSn52sBez7iGczcnU
+Message-ID: <CAOK8ZzC6JtaoZ1uaH+29Ypb4TUzgYZn51aqTA88ip2tbdoHdDA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] ALSA: hda/realtek: Honor no_shutup_pins in alc225_shutup()
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org, tiwai@suse.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Dmitry,
+> This fixes an omission from the commit that introduced spec->no_shutup_pins
+> and guarded the other shutup callbacks, leaving the headphone pin control
+> writes in alc225_shutup() unguarded. Should this include:
+>
+>   Fixes: c0ca5eced222 ("ALSA: hda/realtek - Reduce click noise on Dell Precision 5820 headphone")
 
-On Sat, 2026-12-05 at 19:08 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] HID: haptic: input_ff_create() clobbers dev->event and breaks
->   EV_LED output
-> - [Medium] HID: mt_input_mapping() drops HID_HP_SIMPLECONTROLLER manual
->   trigger report
-> - [Medium] HID: haptic: hid_haptic_check_prerequisites() misses
->   hid-multitouch stylus
-> --
->=20
-> commit d155e51e55b92ebbcc18762778f9eccc7eddda48
-> Author: Rong Zhang <i@rong.moe>
->=20
-> HID: haptic: Decouple from hid-multitouch and support other devices
->=20
-> This commit decouples hid-haptic from hid-multitouch by adding fallback
-> input device selection based on whether the Simple Haptic Controller is a
-> Collection Application or a Collection Logical, and logs an info message
-> when the haptic force-feedback device is connected.
->=20
-> Link: https://usb.org/sites/default/files/hutrr63b_-_haptics_page_redline=
-_0.pdf [1]
-> Link: https://learn.microsoft.com/en-us/windows-hardware/design/component=
--guidelines/input-haptics-implementation-guide [2]
-> Link: https://learn.microsoft.com/en-us/windows-hardware/design/component=
--guidelines/haptic-pen-implementation-guide [3]
->=20
-> > diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-> > index 40bb641fc1f5d..aae4ff1f0ccaa 100644
-> > --- a/drivers/hid/hid-haptic.c
-> > +++ b/drivers/hid/hid-haptic.c
->=20
-> [ ... ]
->=20
-> > @@ -566,19 +567,55 @@ static int hid_haptic_init(struct hid_device *hde=
-v, struct hid_haptic_device *ha
-> >  static int hid_haptic_check_prerequisites(struct hid_device *hdev,
-> >  =09=09=09=09=09  struct hid_haptic_device *haptic, struct hid_input *h=
-i)
-> >  {
->=20
-> [ ... ]
->=20
-> > +=09if (haptic->manual_trigger_report->application =3D=3D HID_HP_SIMPLE=
-CONTROLLER ||
-> > +=09    hdev->quirks & HID_QUIRK_MULTI_INPUT) {
-> > +=09=09if (list_is_first(&hi->list, &hdev->inputs))
-> > +=09=09=09return 0;
->=20
-> [Severity: Medium]
-> Can a standalone HID_HP_SIMPLECONTROLLER collection on a hid-multitouch
-> device reach this check if its mt_class does not set export_all_inputs?
->=20
-> In hidinput_configure_usage(), device->driver->input_mapping() runs
-> before HID_UP_HAPTIC is dispatched to hid_haptic_input_mapping() and
-> ignores the usage on a negative return.  When export_all_inputs is false
-> (e.g. MT_CLS_DEFAULT), mt_input_mapping() rejects HID_HP_SIMPLECONTROLLER=
-.
->=20
-> As a result, haptic->manual_trigger_report remains NULL and
-> hid_haptic_check_prerequisites() fails with -ENOENT, leaving haptic
-> force-feedback uninitialized on those devices.
+I checked, and the history is as described. c0ca5eced222 added
+no_shutup_pins and guarded the write in alc282_shutup(),
+alc283_shutup(), alc256_shutup() and alc_default_shutup().
+alc225_shutup() already had both headphone pin control writes at
+that point, and that commit only changed its final call to
+alc_shutup_pins().
 
-Ack.
+Before that commit, alc_fixup_no_shutup() replaced the whole shutup
+callback with an empty one. Machines with this fixup and a codec
+that uses alc225_shutup() did not clear the headphone pin control at
+all then. Patch 1 brings that part back.
 
->=20
-> > +=09} else {
-> > +=09=09list_for_each_entry(report, &hi->reports, hidinput_list) {
-> > +=09=09=09if (report =3D=3D haptic->manual_trigger_report)
-> > +=09=09=09=09return 0;
-> > +=09=09}
-> > +=09}
->=20
-> [Severity: Medium]
-> Does requiring exact pointer equality against haptic->manual_trigger_repo=
-rt
-> miss the stylus hid_input on composite Windows 8 touchscreen and haptic p=
-en
-> devices bound to hid-multitouch?
->=20
-> In hidinput_connect(), input reports are mapped before output reports.
-> For a HID_DG_PEN application containing a HID_DG_STYLUS physical
-> collection, mt_input_mapping() overwrites hi->application to HID_DG_STYLU=
-S
-> while leaving report->application as HID_DG_PEN.
->=20
-> When manual_trigger_report is mapped next under HID_QUIRK_INPUT_PER_APP,
-> hidinput_match_application() compares hidinput->application
-> (HID_DG_STYLUS) against report->application (HID_DG_PEN) and puts
-> manual_trigger_report on a separate hid_input.
->=20
-> That separate hid_input is either discarded by hidinput_cleanup_hidinput(=
-)
-> (dropping haptic force-feedback) or populated with only BTN_STYLUS by
-> mt_input_configured() (attaching FF_HAPTIC to a separate input device).
->=20
-> Matching report->application against
-> haptic->manual_trigger_report->application,=C2=A0
->=20
+I left the tag out of v2 because I had not checked the history.
 
-I've said again and again: such haptic stylus does not exist.
+Takashi, do you want the Fixes tag on patch 1? It would send the
+change to stable for machines I could not test. I can add it in a
+v3, or you can add it when applying, whichever you prefer.
 
-That being said, I will take this approach because it eliminates the need
-of iterating hi->reports.
-
-> or avoiding the mismatch in
-> hid-multitouch, would attach force-feedback to the stylus.
->=20
-> [ ... ]
->=20
-> > @@ -586,17 +623,22 @@ static int hid_haptic_check_prerequisites(struct =
-hid_device *hdev,
-> >  static int __hid_haptic_input_configured(struct hid_device *hdev,
-> >  =09=09=09=09=09 struct hid_haptic_device *haptic, struct hid_input *hi=
-)
-> >  {
-> > +=09bool driver_integration;
-> >  =09int ret;
-> > =20
-> >  =09ret =3D hid_haptic_check_prerequisites(hdev, haptic, hi);
-> >  =09if (ret)
-> >  =09=09return ret;
-> > =20
-> > +=09driver_integration =3D haptic->input_dev =3D=3D hi->input;
-> > +
-> >  =09ret =3D hid_haptic_init(hdev, haptic, hi->input);
->=20
-> [Severity: Medium]
-> Will hid_haptic_init() break EV_LED output now that hid-haptic can attach
-> to generic HID input devices such as composite keyboard and haptic device=
-s?
->=20
-> hidinput_allocate() sets dev->event =3D hidinput_input_event, which handl=
-es
-> both EV_LED output and EV_FF (by delegating to input_ff_event()).
-> However, hid_haptic_init() calls input_ff_create(), which unconditionally
-> overwrites dev->event with input_ff_event().
->=20
-> Because input_ff_event() returns 0 for non-EV_FF events, all EV_LED outpu=
-t
-> such as Caps Lock or indicator LEDs is silently dropped on the attached
-> input device.  Restoring dev->event after input_ff_create() would keep
-> EV_LED working.
-
-@Dmitry, what do you think about this?
-
-While backing up dev->event and restring it after input_ff_create() will
-fix this, I believe the correct semantics should be:
-
-input_ff_create() {
-=09...
-=09if (!dev->flush)
-=09=09dev->flush =3D input_ff_flush;
-=09if (!dev->event)
-=09=09dev->event =3D input_ff_event;
-=09...
-}
-
-If you ack on this I will add a patch to the series with the change,
-otherwise I will restore dev->event in hid-haptic.
-
-Thanks,
-Rong
+Hsinyi Chien
