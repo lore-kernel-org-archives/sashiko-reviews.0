@@ -1,97 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796479484;
-	b=lNvR+59kwfW8H5U4ZX9QsZmF9gDNSDzbrCYU5FV7CR9ajpRva6ve1V5R/yxlaGA96Hsg
-	 XgfHCgsw6Z1mJEnXbx3fkDIuLmigkzydbI8HNeS6+ayZwa1OXt9EsKs/bmgPhw1GMy0dc
-	 LQWSg/sucwRx83xyVf+iJyDNrnPCVuymRHyUj/8z60SSiwNYTk8qBFfElG6+5TCxbqaG8
-	 SwWU+qIpwSO1LEI0+qlRF1TbgxY1zi5EUXVhKByZ5/DbDlHAOzG1Z76XLhjWLlxmKv/1Z
-	 khUfkhPD7X9/68LTMx0TfonFXavTLE7fx57VYGzk8jjZBLp7OnrWiCutjEGZCh1SD5Q==
+	t=1796480760;
+	b=x3N1L3lqFxtfp6/QzatGT6MGYnBPUx/RsjdldI6JcLmAXRecUBDG8iGyRi2fKOyYXj+C
+	 xXtkbNNPEIdRZIeiv6I5baAnbxZhBeRzSPky/HMuYwY1uDUBBLcQD9WXOW57Gi4NViSa0
+	 LfUDoZaneO1upQoNMbnKxODuAfyVI6aD/JU1Bag49kms/oLgUZJhkZwlwuwdZT4IDcdMw
+	 xAQEB6Wy/0tc8rA3t6uI8z6OSqoO3tljOkotLvNOFAWjEevBKr6hS+Is+J4YxpyGP1wyX
+	 +P1SsOmLgexjRKEPqdXGmUu+4Qs3kBqKDobaIbNJL5Bc3rdL6cJIwRlEip81oO91sBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796479484;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=VgQmJoMi2mKqlK11YHhxseLSPS0CLqo90uUJxgGx6tA=;
-	b=BUzq2PNeLGRcg7o0fhocQLFBvW0BScYjumXtH5W75cFEbKiy7yU4KiPHkBTwTy7GjAJy
-	 0J5dHzOmHWemconlu4G9kx1I250LumhNzAZXrQqS2SKt1E8nRe0dhBWrd8x45LReRXsrL
-	 bH3YJEetC/SSEfVNzYERZyX+ofZD4P+BdMF9X91zGx410zipJafK9er3GAGtgC3N+31Ya
-	 WQnl/4iGdUrCEmOmtizC8viLIdTXmMMNHKn+EZW8Cc9KYUf3STVHb9ZzqTow7WD1cI0yz
-	 HC3Dh+UyAIzHBXdlsU6nUC0pN+8a0UFhcklJ4BFT6nxXJMiVvRWabvN+Y8v2YSLWZZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796480760;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=CJVdst3xTAv0l6Conj6qgO7P4I3dSuGVTnuLeaV/ejE=;
+	b=DHZC8I5mhQkbrBmfNGkrl2IhOFe6X4drkOoXCZkUIIz/hE8c3J6BmPLFny5h3dY8R989
+	 wbIB7Su5O3h/JGXdUp/jt13k9j485O4OL3rUcuh4shEdvE6AFGP5W5IoSDQho5R9RJbpO
+	 UtlsdKaUs10IepkYzIzdiDtqsJg55eJHQJrY+kTKzgQtlaSQkJJz1s9ooZad9irDrcf6F
+	 4PTCGckg/kVkZIygjTGLA4geDD39HlS8oQwTC4PokyoTeD/tsjvgoFRJQMVl/6Hd9Xtzs
+	 ErQtQvoUphxnI9b4BS/2/Ogo8ThOReD6z8xeoKnzvaGc6MKyFi84ieUCIMUxgS+n1ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qdR/Xnhl";
-	arc=none smtp.remote-ip=209.85.208.181
-Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BFApQ6ON;
+	arc=none smtp.remote-ip=91.218.175.20
+Received: from mta0.migadu.com (out-20.mta0.migadu.com [91.218.175.20])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C686606A330
-	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 14:04:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C686606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97647606A32F
+	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 14:25:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97647606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qdR/Xnhl
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b00804c30aso12181671fa.1
-        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 06:04:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796479482; x=1797084282; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VgQmJoMi2mKqlK11YHhxseLSPS0CLqo90uUJxgGx6tA=;
-        b=qdR/XnhliaKcr8YriJa7O/1CXl8aWgGy0YsxBVtKPfEnlWtZ5izTykp2uOTHzCO6xg
-         QtISNMVMlkSw6mNijXVbhnD2Nm0f++l1KDFtrY1HhdzUgYey5S/+k1BWPCBCULzO3Zhw
-         TqVi4gu6in7pKJ39V3mFg9AXEuFIqODDyWHMowcpDM75PL9lh3DUaBhKt0xsxKlNAL4F
-         ILK4BcuhI3ZwnY3S2pU2AM2r8JOAfZxkfsVXeDFSc1/YTvV8fhwkKQAsxxhJ4wKPbuTP
-         d4bm2XjmdGbMrk3XLPI2XFkxbyIA1BBrCYDCS6g+tk2rWmdRab6ifV0gXJkiS7wtXfe2
-         Rlrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796479482; x=1797084282;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VgQmJoMi2mKqlK11YHhxseLSPS0CLqo90uUJxgGx6tA=;
-        b=1ZauErI0ku4UfzC/0RifhfouiO+F8lG0ah8dt/sdPheESCn+5c9XagblTKMcQDasug
-         QSI2uf9l9rrp13tgaCGxhjnm+ciPggofjvir7/U8rNryFHAxl3kiU7sceOP9JsLUC/kR
-         oK9BE+elKHt9l3hF5LUPWlgSSK1miMY68kYJ7Xu6aIg77ESGMZK8VFq2Hl1IyKVrQuox
-         aSd5uUB0MsYWUF0byjFGzAI4w9mdVsG/BgmKqJYq813sKC4H/bwDuGR36JwglUMFBlR4
-         TfBlivWrX7DbQ9eMiuDb00MA9HHlPC0uNxjUa0g96UQxkzS1zNZhOIJF7NmPtVcOWP2y
-         lJcw==
-X-Gm-Message-State: AB4q+uFEgKyq0LgPfrDzfrRyz2s+xl21NjMVw7j8Ve4Sa5ihPDFohgXv
-	afxFZ9qEqS1+atfolO3/HlTqg2UunO5pKj7lm1L4k8GY+TJf3ZbgUjxpr6f4KUV+gjmyPQ==
-X-Gm-Gg: AZFdTZdgpeDtYtNwfcRIRDpAHueoyff1UiOYXuysNXVElUAEgKHNDsnxVeaYnSz6IoW
-	8+LO6RfEW6TQInq7QpyiGHVr6VD+Jgf7UbhZBqfwlDWs4q7OPmx5jNvCFHC+R/w/DTME8hUVpzW
-	+wRv2gVwypz2ymUCqzqy+S978jQf6qgUplGSrUaXwEyhoW9GHV6PYiUEwcyBSqzboELqmhLGLaV
-	OW1tYAnjoc88gBeRXe+wMI8/zsUMqqBziaLig1BF+UPYJZ/Vn3a8dyxddAx0mQbcmfYDeuXErn2
-	PET9wesylsi7fNuoAODdjwLrClhc7WGXgzS0DRmp0gY/MTu59JsClPEcShsC8yzsKoUpTHVUowd
-	8tFObhhf25+lJyLUJt7320R990YczOD+oHG2oBnjp/p8YYgw5CWX9Z+Z92g0XbPWk8DBPGyibe3
-	dZlvvys8vkcgIYT8DjPSiMVRKrFl5Mu0HPY7bG7UZfkMf5i4bLtmcr7uGKYa1ch0ME80nHyRbWy
-	a4FXO7vW88AzsGupB1Wrfjtzlj4YHNUkCZ5roYo44e5tQgiI0gTOznd0pDpEOeBpk6fSiuUPtMp
-	/OWIaTwjkicinEDrZWrVSFgDHHfKH6S6rhJ65afy0oSqjLQwmCCjPRc=
-X-Received: by 2002:a05:6512:3e1c:b0:5c1:4ede:6fcb with SMTP id 2adb3069b0e04-5c38616b8damr1155141e87.8.1796479481584;
-        Sat, 05 Dec 2026 06:04:41 -0800 (PST)
-Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384abe58csm1460087e87.84.2026.12.05.06.04.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 06:04:41 -0800 (PST)
-From: Fil Dunsky <filipp.dunsky@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-Subject:
- Re: [PATCH net-next v8 2/3] net: cortina: Add CS7542 CPU network datapath
-Date: Sat, 05 Dec 2026 13:53:41 -0000
-Message-ID: <179647882170.6.6820387330319858360@gmail.com>
-In-Reply-To: <sashiko-outbox-251080@kernel.org>
-References: <20261204-b4-cs7542-ethernet-v8-0-4b625ce9fe82@gmail.com>
- <20261204-b4-cs7542-ethernet-v8-2-4b625ce9fe82@gmail.com>
- <sashiko-outbox-251080@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BFApQ6ON
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=EMVE+1Vad0CfLHM/T7xxRInbsWjO3DWIFnzUUUJMkv4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796480757; v=1; x=1797085557;
+ b=BFApQ6ONiqrnnbR048+WHQsqm7UFSJx3HYfj00lMUl1QkFqaq7IleY2d8tiT+6FpIC5UPgt3
+ 7sskj+u+zm5EkeW+yfSGqKjRS/md2ixC5zL8XuDVOQVVB39a2+5giqh/VcroMtPbsUq5NDG80UA
+ dGOnZEMdKzJnBzpLFVVm5tAA=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 87fb5146045bd8d1;
+	Sat, 05 Dec 2026 14:25:57 +0000
+X-Mizu-Trace-ID: 87fb5146045bd8d1
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -100,30 +57,201 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH 1/2] mm/vmemmap-optimization: track optimization state in
+ shared vmemmap pages
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <sashiko-outbox-249307@kernel.org>
+Date: Sat, 5 Dec 2026 22:25:39 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Muchun Song <songmuchun@bytedance.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Miaohe Lin <linmiaohe@huawei.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Lance Yang <lance.yang@linux.dev>,
+ Qi Zheng <qi.zheng@linux.dev>,
+ linux-mm@kvack.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <C6D65AF9-9054-4C5D-B75C-B6EE9EB9471D@linux.dev>
+References: <20261204065009.1392156-1-songmuchun@bytedance.com>
+ <20261204065009.1392156-2-songmuchun@bytedance.com>
+ <sashiko-outbox-249307@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-Thanks for the review. v9 disables netpoll for the shared TX ring,
-takes a reference on each port's DT node until after phylink teardown,
-uses GFP_KERNEL for the probe-time RX pool, and uses DEV_STATS_INC()
-for the error and drop counters.
 
-The linear and scatter-gather TX paths share the descriptor helper and
-write the DMA words in little-endian order. The head is published once,
-after the complete frame has been mapped. Updates to head, tail and
-fault use WRITE_ONCE() to pair with the lockless reads. The shared lock
-still protects mapping and completion against per-port TX and teardown.
 
-RX now uses the refreshed XRAM write pointer. The IRQ handler still
-acknowledges the latch, so a stale latch can cause an extra empty poll.
-The current RX lock and jumbo skb allocation are retained. The receive
-path copies from a persistent DMA pool, and transferring those pages
-to the stack would also require changing how the pool is replenished.
+> On Dec 4, 2026, at 15:23, sashiko-bot@kernel.org wrote:
+>=20
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] mm: circular linux/mm.h include in vmemmap-optimization.h
+>  breaks LoongArch
+> - [Medium] mm: PG_vmemmap_optimized aliases PG_owner_2 causing THP =
+false
+>  positives
+> - [Low] mm: vmemmap_optimize_folio() Return doc ignores
+>  VMEMMAP_DEFER_TLB_FLUSH
+> --
+>=20
+> commit 57d69b737693aaf19d5ab0727dc8fe02907fcd34
+> Author: Muchun Song <muchun.song@linux.dev>
+>=20
+> mm/vmemmap-optimization: track optimization state in shared vmemmap =
+pages
+>=20
+> This commit records the vmemmap optimization state in PG_owner_2 on =
+the
+> first struct page of each shared vmemmap backing page and adds
+> folio_vmemmap_optimized() to query it.
+>=20
+>> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+>> index 2b8582838a4e2..f284364bc845c 100644
+>> --- a/include/linux/page-flags.h
+>> +++ b/include/linux/page-flags.h
+>> @@ -147,6 +147,9 @@ enum pageflags {
+>> */
+>> 	PG_mappedtodisk =3D PG_owner_2,
+>>=20
+>> + 	/* Set on the first struct page in a shared vmemmap backing =
+page. */
+>> + 	PG_vmemmap_optimized =3D PG_owner_2,
+>> +
+>=20
+> [Severity: Medium]
+> Can aliasing PG_vmemmap_optimized to PG_owner_2 cause
+> folio_vmemmap_optimized() to return false positives on anonymous THPs?
+>=20
+> PG_anon_exclusive also aliases PG_owner_2 and is set per tail page on
+> PTE-mapped exclusive anonymous THPs (after __split_huge_pmd_locked() =
+->
+> __folio_add_anon_rmap()).  Because those folios satisfy
+> vmemmap_optimizable_order(), folio_vmemmap_optimized() returns true.
 
-The DRR bypass command addresses the port shaper, so v9 issues it once
-per port, outside the queue loop. The per-queue DRR enable commands and
-the existing LT/ST programming are retained.
+It is not reachable today: every caller passes a hugetlb folio
+(mm/hugetlb.c, mm/hugetlb_vmemmap.c and the hugetlb hwpoison helpers in
+mm/memory-failure.c), and on hugetlb SetPageAnonExclusive() rejects tail
+pages while PageAnonExclusive() redirects to the head. But the helper is
+a generic inline gated only by order, so relying on its callers is
+fragile.
 
-I'll post the full v9 series separately.
+I'll move PG_vmemmap_optimized to PG_owner_priv_1. Every alias there is
+either PF_NO_COMPOUND (PG_checked and the Xen bits) or head-only
+(PG_swapcache), and PG_vmemmap_self_hosted is only set on =
+memmap_on_memory
+vmemmap pages, so no compound tail page can carry it.
 
-Thanks,
-Fil
+>=20
+> Since MAP_PRIVATE HugeTLB folios are also anonymous, picking a flag =
+never
+> set on tail pages beyond the first would avoid the collision.
+>=20
+> [ ... ]
+>=20
+>> diff --git a/include/linux/vmemmap-optimization.h =
+b/include/linux/vmemmap-optimization.h
+>> index 0ae8a96a08740..8277edbb03157 100644
+>> --- a/include/linux/vmemmap-optimization.h
+>> +++ b/include/linux/vmemmap-optimization.h
+>> @@ -11,8 +11,8 @@
+>>=20
+>> #include <linux/align.h>
+>> #include <linux/log2.h>
+>> +#include <linux/mm.h>
+>> #include <linux/mmdebug.h>
+>> -#include <linux/mmzone.h>
+>=20
+> [ ... ]
+>=20
+>> @@ -115,4 +115,14 @@ static inline bool =
+vmemmap_optimizable_pfn(unsigned long pfn, unsigned int order
+>>=20
+>> 	return (pfn & (nr_pages - 1)) >=3D =
+VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES;
+>> }
+>> +
+>> +static inline bool folio_vmemmap_optimized(const struct folio =
+*folio)
+>> +{
+>> + 	const struct page *page =3D folio_page(folio, =
+VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES);
+>> +
+>> + 	if (!vmemmap_optimizable_order(folio_order(folio)))
+>> + 		return false;
+>> +
+>> + 	return PageVmemmapOptimized(page);
+>> +}
+>> #endif /* _LINUX_VMEMMAP_OPTIMIZATION_H */
+>=20
+> [Severity: High]
+> Does including linux/mm.h here create a circular include that breaks
+> LoongArch builds?
+
+Yeah. I will move MAX_FOLIO_VMEMMAP_ALIGN to the location where =
+MAX_FOLIO_NR_PAGES
+is defined to fix this issue (Maybe a separate prerequisite patch?).
+
+>=20
+> On LoongArch, arch/loongarch/include/asm/pgtable.h unconditionally
+> includes linux/vmemmap-optimization.h, creating the cycle:
+>=20
+>  linux/mm.h -> linux/pgtable.h -> asm/pgtable.h
+>    -> linux/vmemmap-optimization.h -> linux/mm.h
+>=20
+> When a LoongArch C file includes linux/mm.h first, the nested include =
+is
+> skipped before folio_order() is defined, so folio_vmemmap_optimized()
+> fails to compile.  Including linux/pgtable.h first similarly parses
+> linux/mm.h before the rest of pgtable.h is defined.
+>=20
+>> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
+>> index 336b1405cd6a3..34d44ad1228aa 100644
+>> --- a/mm/hugetlb_vmemmap.c
+>> +++ b/mm/hugetlb_vmemmap.c
+>=20
+> [ ... ]
+>=20
+>> @@ -331,7 +332,8 @@ static int vmemmap_pteify_folio(const struct =
+folio *folio, unsigned long flags)
+>>  * Note: The caller must hold vmemmap_remap_rwsem. If TLB flushing is =
+deferred,
+>>  * the lock must remain held until the final TLB flush.
+>>  *
+>> - * Return: %0 on success, negative error code otherwise.
+>> + * Return: %0 on success, with folio_vmemmap_optimized(@folio) =
+returning true,
+>> + * or a negative error code otherwise.
+>>  */
+>> static int vmemmap_optimize_folio(const struct folio *folio,
+>> 		struct list_head *vmemmap_pages, unsigned long flags)
+>=20
+> [Severity: Low]
+> Is this return guarantee accurate when VMEMMAP_DEFER_TLB_FLUSH is set?
+
+I'll use the following wording.
+
+* Return: %0 on success, with folio_vmemmap_optimized(@folio) returning =
+true
+* once any deferred TLB flush has completed, or a negative error code =
+otherwise.
+
+Thanks.
+
+>=20
+> vmemmap_optimize_pte() accesses the old vmemmap mapping before
+> set_pte_at(), warming the local TLB with the unoptimized page.  Since
+> vmemmap_remap_range() skips the TLB flush under =
+VMEMMAP_DEFER_TLB_FLUSH,
+> folio_vmemmap_optimized() can return false until the caller flushes.
+>=20
+> --=20
+> Sashiko AI review =C2=B7 =
+https://sashiko.dev/#/patchset/20261204065009.1392156-1-songmuchun@bytedan=
+ce.com?part=3D1
+
