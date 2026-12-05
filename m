@@ -1,99 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796511116;
-	b=cPGoUWw2KVFIG7/qsWCpnKLixzjZ1gyDVwv3LhwvGi89ZJqgbYoZrn1P1fF2poVztSsW
-	 Kkdz9Jir8x5dw3hIPBR40l3AWdWRu1EuHyluGIhmIUERohsHzV3PDYGcv6JjtFJU6QCEq
-	 z9LpTsW7BrCZRWwxThRpR40nE1W3RGvuXXA2rFbt5OxmYNZqJhe5UIR8iGe7SoBQsWkfr
-	 XrXAW/aesHVsTCwbJe6kVX2LOOvtzsLa2dnlSrIz3qP51+A5dXdy4+5a6lKbr0hQnWgPZ
-	 CpRdIN3wQHx9Q0/oTAx6JaOcE9kICQTpIEUhQQyyn7X40upJ2cRHihfNvx2pp8bt8ww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796511116;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rAID7jQxcLAVcbMhi1WtJ+vFz5PjbLIYNsOK/sqMvto=;
-	b=GdP5F0tj2hUWjPIfAGkOy171Mu5mU4KTeJy9PsQfJKK+bB6ehxSPcTEnia5rjz5jMUBG
-	 AdMqEZrum1fZ0ojrrNsM5YBKGb+tkZJMIKGyayFyHEE/MAOzWZgKA48Gy3cbS1fAmlrwg
-	 eIUR1Tk5J4pB7i+zj4DIFaezSFJNhWi1zsABtKmNJMn4K4xAtqCyyYxnHRD89MvylMV7W
-	 XA8xSETIKh92xixtG5/7iSHmU1Vc4moEfhQhptI++RTRd7AHBIJRoXIb32h83lOwHcfFP
-	 KeE+x7FTq0dQkjFMK9CaWFKDsvkFaoKhNVntvI5MolOR0ZI/lk0wRbKi//vG3HzEzvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VpUfzbn5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796514380;
+	b=AHAuMHJx9c7rK4wOU8Z2VwLCyeJYZGiO2ohfFAC7qKFpIkJltNVCkXqhihvJ2YILoEdN
+	 ipraQXYgPGtVRI3KZwM9VTCEAlOJRBZNgyDp/f55yv34poZ50HFhGnJCieRK2v0+SLa3+
+	 Pcu9Vd4tONunCfVXri3pZUzccHu+RTQ4HQ190nf7B7wwpIbsNk+IW+sLvwdI+K/qSSCeM
+	 9xLC5aMMa+F1vPT6K3NOuaVzH8G05I9VvpsMfzr3UaEju/7I6IXGJtKQdVUXFcYFOzuSb
+	 YXFuijQRsIfBCJxty0UOBq6gT2VVD5t7f+DbfD6RQaiUvVkc+ByMFi6FWfv8Ma2Ttvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796514380;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=0Bp7c8VPZ2P8pnVCUCxS5BuM1vX8Ur5Mb3OI6bDP9JA=;
+	b=kfLEymKT/j8R3vmRbcp1Z8Y3wBqxRaoGh3D5GSkzUcsR8hYxP4KAU7iNp5dgwqXm80SJ
+	 gw4cW3NvRrcGyFBB0WBRYdqjRnvGKQWgbdPb7VtMZ/7EMgKcPDx2ecvS3XLE3xLrJNJic
+	 pAO94VMWps/+kqt88H5a3SKjlp53Srzfoj2EZi0DeJ5q6OIRZw2CXyMqTZVXNexR1vh8m
+	 hpJQrL9K4iwVOI6CEubPk1bIPDlmvp9Dw+P6oi8DWxwO3GY5tvKx7vlD4LVOwrnVfsiLF
+	 U0QXvjukvh8BB6sw6zb+ZWMkwSq77dHsmGZCxv002nZZDEqsIkGMWsdrjab4a0AH0Vg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=AAgIGyj7;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A448A606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 22:51:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A448A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15ABD606A330
+	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 23:46:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15ABD606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VpUfzbn5
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5235be7be9so323738966b.2
-        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 14:51:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796511114; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OdsUiKfNga/rJRg5YhIKCekL4MRNN0Y49eDubDMpMRozDAiO1EPS3KChV74v+Ovd+0
-         LWe320XTZcK8IKrAZpvWQIujzak08uNQ4fmBWG5faCPu4j9FD1RZcKK9GDMNNOAf28i2
-         HH/+DPncajLK3H6sW1mF8mDPJlNPzWFlP0QVa0sc07Kuec6UNFtxHPtNm50a1hxgTGhP
-         eZquWDAT91TvZy+jN/Rn42WxZ2+ulVuv6tkuQYykIlb2Br4OCqfhTyVd1De/3/RzSbNw
-         NXirNmTsvbfyMeBDDjmfAobb3fzty+FGgup8HsikQiPwdvZTC8GaM0/4Ymqp0C/xvd8n
-         x3vg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rAID7jQxcLAVcbMhi1WtJ+vFz5PjbLIYNsOK/sqMvto=;
-        fh=5iXVEHHDH86mF2BXCtEA7g0OiRK3FBX+CrY7RnGePjI=;
-        b=T5fc9z5c7FvYINISIogGhSQej2NQUWYf1wJVXIghyrkuM/Oxa+Tbdrz/dhgxgDjfLc
-         X+trlZwVA5eOzL29QBmSr3tCM43t5T4nteiItdxnCwMEvEyiEdxbQ6/MWkBFnVgOHqFx
-         1IyXHVNW9DAoYWCZ78jUAluCQm3a7+KK+X3mjKSuTv+zIM4VJcoG/GQNhO8SABHbn01T
-         RDVFnFzefPCbKHEjCNtmz0DJJJQ3kzp0cP4RwG0POltnTKz8dsUgP8yNTEV9R7SHUz78
-         MiixfQFGTCJ17kKH6LEUcHNEvr1LGYv/xRFiPQYiSZS0v1KQECpSvnpkX/j3qUXfk8rF
-         nXgg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796511114; x=1797115914; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rAID7jQxcLAVcbMhi1WtJ+vFz5PjbLIYNsOK/sqMvto=;
-        b=VpUfzbn5KLtgw9P+ywGfgHlKvTJjhd0NVQht3DPAJMrCk7zLZb25+Y/SsvKqQBACyL
-         Gd3V4y+H8EbxTu1em9+amWG0MUIf0vt0nOHcX8SsScIFoncPer+tN0vC5y1zsaVHcuna
-         BTeKhaHgtst9J0gu4IqjhIdDFHTJmYcGQlfyuX7SXSTppJx4lB7CYWJu6+XTFtJe8tK7
-         rEQM5f/DZpHPM+vR9fl1vxIloW2q2/VBx0qpJdf05L+ewI0LpMuJXtVBRO5rQ18h7Ev5
-         RXitYWmZ43NHx32ftBf/4VcQ5SaQ/25JPlA5LI56IRNwxiLNpOUu2gyr6LgRR/pwqBJV
-         sZrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796511114; x=1797115914;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rAID7jQxcLAVcbMhi1WtJ+vFz5PjbLIYNsOK/sqMvto=;
-        b=BdqGAq7e9T8cFuNbochKsbNVCPHG2HVOg5ETSH8HhG2rd5CkXXrtRMvK550yxVLh4B
-         kAr3QW+dkKkPerQqYsCr0AutvMuJbLhmP21bLWwmcWdMcbdM+o+76zyNZScDNsAI68af
-         iFuhHJw8cw5Y8yi9ImkHxcb1PoqpStHgm92vhkmSqsjHru2iTuIvVW6RAJeSB9HxEtOL
-         obD5zKmhnbD1nGXCCvaswhZciiQd5sdeAL7sYf+JzfVfeMrPrVsmatGSbd29+GHkbFha
-         LmjxJ/pZ5AkRCrNt8uPQe8Vsxup3aOFX8C/tYsp8E3fyIGBkQgXBz9MZc3Z8QEVI3iy0
-         vWsg==
-X-Gm-Message-State: APuU4Z+5hQKyCF6aBD5JoF+LepVak0Tnb87O2GUy1inmEaCz3e/k/Qn8
-	00jTE+CloCpTsY9fYKUPxNAM12iY1EZ2/Airw7tS43NaBjzmRw4/6EwVVt5JTcaJq3nDVdjLDJO
-	fsE/QkTQTUzqmKozsIMP0nPPB7HNXIRk=
-X-Gm-Gg: AZFdTZdpnRz54BjBrb7DzZ2UyXkNJMYYWosxReY7JVFW0KSP/zbdVuLXMMW9fciVXcb
-	nKsOmjGGzySmTLq0ghU0ZOnYypT/gctcQUaCcvGbfz3QQ8+r9OkSXYmcRfl6ARMjSf7Bdd6+DNK
-	Vyh0lLYtUFbYLQUQHSm7EgSpSfIUwENB7tAmcKuC0ovcuY6zSI35gdUtoktg92Qew5xEWBtSyf3
-	RIa+7Mp8rXB7eN2izGxYOKKno4kuO0Kskn86lIiI/+Ahz/pQaDJnLUjjMTplm3v48aAK/vjZlZD
-	yFg06MHAKzgyq0+3/474crtqdS4+o096rCT9ZQ9nVOK5BWG/U3RtIasmORwrqO+LTP2xdMyWjs5
-	K4Ek1XSGCsjQBqna9LFQClEIgmZufXvFvp362
-X-Received: by 2002:a17:907:3e1a:b0:c52:4aa5:4fc6 with SMTP id
- a640c23a62f3a-c5261ecacb5mr372721066b.7.1796511113772; Sat, 05 Dec 2026
- 14:51:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=AAgIGyj7
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
+	by cmsmtp with ESMTPS
+	id ZqCtxx6MY4vCDZzSNxvMJF; Sat, 05 Dec 2026 23:46:19 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ZzSMxS1iChDA5ZzSMxPW3w; Sat, 05 Dec 2026 23:46:18 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b14a24a
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=UlD8ZINGwkgqAI__ffEA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=0Bp7c8VPZ2P8pnVCUCxS5BuM1vX8Ur5Mb3OI6bDP9JA=; b=AAgIGyj72l85
+	1J79ET0JM/kkzObQygQeZuypqqtBZXWec0SLBxAxl+cQ2yLzxTTtBkTieS9ZsHaCY9ZVeLdPr3tWm
+	mwyx42kAc/3FkNPvZmEharAAo2AxTPjF+2iPiH0ciiHdAtQeWG4NedzzZFOUaLKuPgkmBrHQw7+Eu
+	OBZc2jCzpcakkJ3Hi4MEo70rAi8vDnfOO/Mf6Wv6dJUKFe2R3DmbsuzzkNBpSp/dxmLcOvC90YUuI
+	+uKO4iKAEuLzyFC6Ofr/lfpZ9WBAuKbKlWM3qhT7lh2ExG978beGTxTLGBC3A5PqPyPyFQe0qDaZ/
+	Hw7zaNwyqkBvF/BpwVvYWA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35644)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xZzSM-00000003HQH-0SEk;
+	Sun, 06 Dec 2026 05:16:18 +0530
+Message-ID: <fd216a85-cf51-4d70-b1d3-29b81ed5074c@roeck-us.net>
+Date: Sat, 5 Dec 2026 15:46:16 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,147 +75,115 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204133429.247377-1-yamane07ynct@gmail.com>
- <sashiko-outbox-249903@kernel.org> <CAHZ3=rqmYyCu7uT3dxiE2jKZHUrebL6h6Qni=Lchzn-Rp50cOg@mail.gmail.com>
- <871p7xt4ed.wl-tiwai@suse.de>
-In-Reply-To: <871p7xt4ed.wl-tiwai@suse.de>
-From: Daisuke Yamane <yamane07ynct@gmail.com>
-Date: Sun, 6 Dec 2026 07:51:17 +0900
-X-Gm-Features: Aa3M54p1EsXZbX6hl6_Be5nPQ6tI3Ft3p4sytsXMl07MikKlhx8hYgLJ2vLD-Rc
-Message-ID: <CAHZ3=rrvk+5vsU8S_gaNGF=Ox-wWNBhi-RybLv-0VTJQtBUucQ@mail.gmail.com>
-Subject: Re: [PATCH] ALSA: usb-audio: Skip packet header in Yamaha ZG02
- capture stream
-To: Takashi Iwai <tiwai@suse.de>
-Cc: sashiko-reviews@lists.linux.dev, linux-sound@vger.kernel.org, 
-	Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] hwmon: Add Razer PWM PC Fan Controller driver
+To: Victor Chernyakin <chernyakin.victor.j@outlook.com>,
+ sashiko-bot@kernel.org
+Cc: dmitry.torokhov@gmail.com, linux-hwmon@vger.kernel.org,
+ linux-input@vger.kernel.org, sashiko-reviews@lists.linux.dev
+References: <sashiko-outbox-251860@kernel.org>
+ <SN1PR12MB252817634625A6E5A531FABDA5492@SN1PR12MB2528.namprd12.prod.outlook.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <SN1PR12MB252817634625A6E5A531FABDA5492@SN1PR12MB2528.namprd12.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xZzSM-00000003HQH-0SEk
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:35644
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 1
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfBdrwCAozdawfjSXizOZZJ21wEeKcLZG/HPD7ik08u8Ry/XzwLy/Q8W8wir65eV06W056nalxXg/iEGCchLfHXUZObsL+dXQhAiwPdEoC24DUdQ7BB/s
+ AS2UqGz1Ry6k2u71QzHhjZAfi7bfGF6N46cffCJ2/VZ8bf61nml4tthHJPeNPzqOS4Kq4HYcJkxVqg4S1l1r7NbXvhxA+7vIt/7yoQkL1eR86yDZ8LZI+cjW
 
-2026=E5=B9=B412=E6=9C=885=E6=97=A5(=E5=9C=9F) 21:42 Takashi Iwai <tiwai@sus=
-e.de>:
->
-> On Fri, 04 Dec 2026 15:04:31 +0100,
-> Daisuke Yamane wrote:
-> >
-> > 2026=E5=B9=B412=E6=9C=884=E6=97=A5(=E9=87=91) 22:52 <sashiko-bot@kernel=
-.org>:
-> > >
-> > > Thank you for your contribution! Sashiko AI review found 1 potential
-> > > issue to consider:
-> > > - [Medium] ALSA: usb-audio: OOB read in retire_capture_urb() with
-> > >   pkt_offset_adj
-> > > --
-> > >
-> > > commit 4f42e1ac4fec821d619625b40ff2e9b8d0f517f2
-> > > Author: Daisuke Yamane <yamane07ynct@gmail.com>
-> > >
-> > > ALSA: usb-audio: Skip packet header in Yamaha ZG02 capture stream
-> > >
-> > > This commit adds snd_usb_set_pkt_offset_quirk() and calls it on every
-> > > snd_usb_pcm_prepare() to set subs->pkt_offset_adj =3D 8 for Yamaha ZG=
-02
-> > > capture streams, skipping the 8-byte header at the start of each
-> > > isochronous packet.
-> > >
-> > > > diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-> > > > index 0694c02558fea..ab149b22778fb 100644
-> > > > --- a/sound/usb/quirks.c
-> > > > +++ b/sound/usb/quirks.c
-> > > > @@ -2138,6 +2138,23 @@ void snd_usb_set_format_quirk(struct snd_usb=
-_substream *subs,
-> > > >       }
-> > > >  }
-> > > >
-> > > > +/*
-> > > > + * Called on every prepare. snd_usb_set_format_quirk() runs only w=
-hen the
-> > > > + * data endpoint is newly prepared, which is not the case for a ca=
-pture
-> > > > + * endpoint that a running playback stream already prepared as its
-> > > > + * implicit feedback source.
-> > > > + */
-> > > > +void snd_usb_set_pkt_offset_quirk(struct snd_usb_substream *subs)
-> > > > +{
-> > > > +     switch (subs->stream->chip->usb_id) {
-> > > > +     case USB_ID(0x0499, 0x1516): /* Yamaha ZG02 */
-> > > > +             /* capture packets: [u32 seq][u32 len] frames [u32 se=
-q] */
-> > > > +             if (subs->direction =3D=3D SNDRV_PCM_STREAM_CAPTURE)
-> > > > +                     subs->pkt_offset_adj =3D 8;
-> > > > +             break;
-> > > > +     }
-> > > > +}
-> > >
-> > > [Severity: Medium]
-> > > Can setting subs->pkt_offset_adj =3D 8 cause an out-of-bounds read pa=
-st
-> > > urb->transfer_buffer in retire_capture_urb()?
-> > >
-> > > retire_capture_urb() advances cp by subs->pkt_offset_adj, but unlike
-> > > subs->stream_offset_adj, it never checks that bytes >=3D subs->pkt_of=
-fset_adj
-> > > or subtracts subs->pkt_offset_adj from bytes before computing frames =
-and
-> > > copying into runtime->dma_area:
-> > >
-> > > sound/usb/pcm.c:retire_capture_urb() {
-> > >         ...
-> > >         cp =3D (unsigned char *)urb->transfer_buffer + urb->iso_frame=
-_desc[i].offset + subs->pkt_offset_adj;
-> > >         ...
-> > >         bytes =3D urb->iso_frame_desc[i].actual_length;
-> > >         if (unlikely(bytes > urb->iso_frame_desc[i].length)) {
-> > >                 ...
-> > >                 continue;
-> > >         }
-> > >         ...
-> > >         frames =3D bytes / stride;
-> > >         if (!subs->txfr_quirk)
-> > >                 bytes =3D frames * stride;
-> > >         ...
-> > >         memcpy(runtime->dma_area + oldptr, cp, bytes);
-> > > }
-> > >
-> > > data_ep_set_params() allocates urb->transfer_buffer to maxsize * u->p=
-ackets
-> > > with no trailing padding, and prepare_inbound_urb() packs the packets
-> > > back-to-back.
-> > >
-> > > On the last packet, a full-length transfer where (actual_length / str=
-ide) *
-> > > stride + 8 > length (such as 144 bytes with stride 16) causes memcpy(=
-) to
-> > > read up to 8 bytes past urb->transfer_buffer, which can fault or copy
-> > > adjacent memory into runtime->dma_area.
-> >
-> > This cannot happen with the ZG02 itself. Its capture endpoint (EP 0x81)
-> > has wMaxPacketSize 124, which is below the 144 bytes that
-> > data_ep_set_params() computes from freqmax, so each packet slot is 124
-> > bytes. The largest copy is then 124 / 16 * 16 =3D 112 bytes starting at
-> > offset 8, ending at byte 120 of the slot, and longer packets are
-> > dropped by the actual_length > length check.
->
-> In the case of a USB device, a malformed device descriptor can be
-> passed easily.  That is, you cannot assume such a safety just
-> depending on the device ID in general, unfortunately.
->
+On 12/5/26 14:18, Victor Chernyakin wrote:
+...
+>>> +static int razer_pwm_send_report(struct razer_pwm_dev *d)
+>>> +{
+>>> +	unsigned long timeout;
+>>> +	int ret;
+>>> +
+>>> +	++d->current_sequence_number;
+>>> +	d->current_sequence_number %= 31; /* Synapse also wraps around after 31. */
+>>> +
+>>> +	d->report.sequence_number = d->current_sequence_number;
+>>
+>> [Severity: Low]
+>> Is there an off-by-one in the sequence number wrap-around?
+>>
+>> Using %= 31 wraps 31 to 0, so sequence number 31 is never emitted and the
+>> counter wraps after 30 instead of after 31 as the comment states.  When
+>> d->current_sequence_number wraps to 0 on every 31st transfer, an all-zero
+>> response would also pass both the checksum and sequence_number checks and
+>> return -EIO immediately instead of retrying.
+> 
+> I messed up the comment, the code does match Synapse though.
+> 
 
-Understood, thanks. Looking at it again, the overread is not specific
-to the ZG02: retire_capture_urb() advances cp by pkt_offset_adj but
-still takes the frame count from the full actual_length, so the
-existing E-mu quirk (pkt_offset_adj =3D 4 at 176.4/192 kHz) has the same
-problem with a malformed packet.
+That seems unusual. It makes the sequence number space 0..30.
+It _might_ make sense if the sequence number space is 1..31 (with 0 being
+invalid), but that does not seem to be the case here.
 
-So I plan to send v2 as a two-patch series: first a fix in
-retire_capture_urb() that subtracts pkt_offset_adj from the byte count
-(as is done for stream_offset_adj), then the ZG02 patch on top of it.
-Please let me know if you would rather have it handled differently,
-e.g. folded into a single patch.
-
->
-> thanks,
->
-> Takashi
+Sashiko's concern is specifically the use of sequence number 0,
+with could result in accepting an all-zero response. Is it possible that
+the intent is to use 1..31 for sequence numbers ?
 
 Thanks,
-Daisuke
+Guenter
+
