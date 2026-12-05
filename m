@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796463126;
-	b=Y+WMjErovjbYrjbXd45iI7/rpAmhVrWJ/JdiMVHVwSyNyHIz4vxJUFeIWX9bWy8v3ZbD
-	 Kvo8hvbHGBwsoResZCg3qKFJjbbBKezRe5IaSk2AkYvjTSYoespMHPMH3we43Ztv6/Gs/
-	 D74hhiX+6nq1sTTwJdJnEbaGvlMI0nA4o42/D9Zc4LS2ToeAHXGQM6j/dgF2Js8TkDVGc
-	 Oa2hmdO8cJRw+5YpT13xCnZQ/+sF6ZmLnubtWsu6tupBcdpaCT0PbOamz+Ov+Mg2z3iw/
-	 dFDRr23LzI5dgRG8NuGQagoucxgB+l4dU7r4apDhL7wxdqR9+E4hZI6nwmrOxbLVTXA==
+	t=1796464101;
+	b=3DHpQU6J9DKFXX0kMi7j65O1vqCT+w14SM8QLWK00dlphIO7yhbREnEPs+Hs8o6Ai++W
+	 4ZFMEjOjd70YuLBwQI38OIHOYNB/bGcvfoZdkghSMigaR7j5c6FpKOYvAPGnb8g99QbLs
+	 K3VE3o70PTeZAomncw1nH9Ia1RDMpPIWbOJOpCLmYABjtpIteyICB94M/zS2tGf7+2XFt
+	 seIzEw5Dm61PAsquHZn0J6R5OrZXHZzccvT/zoet61Q/dSi/dtof1sf9/aI1FIrOGGpK1
+	 bXky3dkjxeBHRqZEzJXHgILC+2/WgqzzJrIOK8800/xu8D75xJDd6N07fGUAnYafirA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796463126;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=vovwhRlEjAhID8KRM+YtWJfW+57rJ+lIYcv2uajAgac=;
-	b=UeawJMV/uOb7P76ZLKGShNo2pCJcUCizZ5tuLf4tf8KAsCmAffNh4C1nngubosSzDQHN
-	 7kVcbAQjQorNf8cFDLY009mbi17sHN8ShMGujNUdS6HglnGEPWg6fcYi3gSI7N7bWW3fc
-	 OiyzXvLSrUbtqM2YHelpyP9hRYsLOsPRPcpchtBmPIC+TS3iZSrXGRAopPc6M1bmqz6lB
-	 P3CpNBdNe/SBW34fd3JOZR40UPc9m4nIvd8nbdrBHGOJBhAbZvoVnEdV2jB2ANO7T2m6o
-	 WOz0CoD9yxJjDeiO9NQgWlShcJW5wehvY/32miiIDMogxUK1PdvJtLg7nf7sEMwBlxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464101;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=wvKBC+zvZQe2DMK2GHs6IpEME7J6d2lONlnIQw+YwgE=;
+	b=A72Z4HA+EgyPpXpZ3EuxsESYFPXHwkofCvWQ7XMga6ydhXmyztkbBy2XXnJEGZAbA6gm
+	 Hri9CNC5auvg/fe3NePaQNoq5b5vXFkOde8ERNcU1+8Ayi6S5YDFchSX2wRyFoufFSM67
+	 4Fj0RVB+CJ+Bj9ISHC/LyV4/sL76bn21vO+Qfm8nr1NMLSiysWuHXVVRI1Q6nkNLer/vk
+	 Z8llxyFCRiYQzSUPvRxIMiWPcOeU9ci7jMO6x2dbnhfTXdCqkjn7dtRG36DbM8MVYXJTP
+	 2+xzaabNvjNSzmN6vMwwULT8WL3cplpLlaiT1lTnjXF4g1dZLE1wz6Z2gu11vWIEPeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQgD8Ew1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qz8Gbv3e;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D5E606A322;
-	Sat,  5 Dec 2026 09:32:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE99606A322;
+	Sat,  5 Dec 2026 09:48:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BE99606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQgD8Ew1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A70D1F00936;
-	Sat,  5 Dec 2026 09:32:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796463126;
-	bh=vovwhRlEjAhID8KRM+YtWJfW+57rJ+lIYcv2uajAgac=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YQgD8Ew12RSt8S8mEVQ7ACiYtUFJq3lzVAGW9ZDLo7dY2FfIJZ4IrLWIjmbdQuibA
-	 1dn0CuWVUaQpOsRXD4f/XXBfAh44gezBoDdMywsDjSNlHq2ncZJKhRl+xTpUAYSQIb
-	 iJMkfFl3DhBztPOngot3PA82BtgcDUCZRMaVJ9ZLmRH57IAmWQ6Xpbye5A/KyZWT7s
-	 x160hlNINy3IBBANdEl4cwylg+MvPt/6CHxIfejd/VnR6LGPioxl02q00kCJgAVz8b
-	 IgzFlY8Ot3NSV8Rw2cYhM0oHBbPnz8QJivWfblhOuVqNm4W1z+5oXB+nxGmUdaqdXW
-	 1DtYP5mI+XD4Q==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xZm7g-00000007Ta6-2mpk;
-	Sat, 05 Dec 2026 09:32:04 +0000
-Date: Sat, 05 Dec 2026 09:32:04 +0000
-Message-ID: <86se0cvzsb.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Justin He <Justin.He@arm.com>
-Cc: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
-	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
-	"kvm@vger.kernel.org"
-	<kvm@vger.kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	nd <nd@arm.com>
-Subject: Re: [PATCH v4 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
-In-Reply-To: <AS2PR08MB9786838D0866B12FABFBFB2BF7492@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <20261203105805.165749-1-justin.he@arm.com>
-	<20261203105805.165749-5-justin.he@arm.com>
-	<sashiko-outbox-247659@kernel.org>
-	<AS2PR08MB97869313823395285097E872F74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
-	<86zeulwdgn.wl-maz@kernel.org>
-	<AS2PR08MB9786C24D66FE66C1F5CEF850F74A2@AS2PR08MB9786.eurprd08.prod.outlook.com>
-	<86v759vwh4.wl-maz@kernel.org>
-	<AS2PR08MB9786838D0866B12FABFBFB2BF7492@AS2PR08MB9786.eurprd08.prod.outlook.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=qz8Gbv3e
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796464091; h=Message-ID:Date:MIME-Version:From:Subject:To:Content-Type;
+	bh=wvKBC+zvZQe2DMK2GHs6IpEME7J6d2lONlnIQw+YwgE=;
+	b=qz8Gbv3eVo8elJbe6nkdMS9SClX/wEUUvnX8phYjTx4ZXBXQbxf059yyjbX/Zqg9mKyR7bMmLCmRvb1OWpflRcPu4DsJRZX4k3WlXS+L8wgM9/qedpkEMHhweRBkUON4XpbtgpSwZfR/tsNXyQQfTgWsFepU/vNufJIJIvW1ZnA=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGJMkVe_1796464089;
+Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGJMkVe_1796464089 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sat, 05 Dec 2026 17:48:10 +0800
+Message-ID: <2627dc26-4651-4606-95d5-a1f5c3e511bd@linux.alibaba.com>
+Date: Sat, 5 Dec 2026 17:48:08 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -78,57 +52,59 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: Justin.He@arm.com, sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev, kvm@vger.kernel.org, oupton@kernel.org, nd@arm.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+Subject: Re: [PATCH v17 00/10] migrate ocfs2 DIO from buffer_head to iomap
+To: sashiko-reviews@lists.linux.dev, Andrew Morton
+ <akpm@linux-foundation.org>, Heming Zhao <heming.zhao@suse.com>,
+ Christoph Hellwig <hch@lst.de>
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ "ocfs2-devel@lists.linux.dev" <ocfs2-devel@lists.linux.dev>,
+ "ocfs2-devel@lists.linux.dev" <ocfs2-devel@lists.linux.dev>
+References: <20261205081923.4097763-1-joseph.qi@linux.alibaba.com>
+ <sashiko-outbox-251313@kernel.org>
+In-Reply-To: <sashiko-outbox-251313@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, 05 Dec 2026 01:32:34 +0000,
-Justin He <Justin.He@arm.com> wrote:
-> 
-> > -----Original Message-----
-> > From: Marc Zyngier <maz@kernel.org>
-> [...]
-> > > Fair point. The goal is strictly cacheable memory outside the linear
-> > > map that the guest uses as RAM, not device MMIO, and I agree that
-> > > getting a device mapping wrong on the EL2 fixmap path is not
-> > > acceptable.
-> > >
-> > > Let's drop patch 4 from this series so patches 1-3 (the fixmap offset
-> > > fix, the AF update SEA fix, and the selftest) can move forward on
-> > > their own. I'll send v5 with just those three patches if you agree.
-> > 
-> > I can take those first three patches right as they are, no need to resend.
-> > 
-> > > If we revisit non-linear-map cacheable RAM for VNCR later, would you
-> > > prefer an explicit opt-in from the backing memory (similar to
-> > > VM_MTE_ALLOWED) to rule out arbitrary devices, or should VNCR stay
-> > > restricted to memory with a linear map / struct page?
-> > 
-> > The issue is to distinguish RAM from devices when the only thing we
-> > have for that purpose is a userspace PTE and no notion of which is
-> > what. Do you see any reliable way to distinguish those? They are both
-> > flagged PTE_SPECIAL, but that's about it.
-> > 
-> > I'm not sure what a new flag gives us, to be honest. Ideally, what I'd
-> > really want is a PTE bit saying "this is memory" or "this is a
-> > device".  But we only have the attributes for this, and I'm worried
-> > this is not enough...
-> 
-> Makes sense, thanks!
-> Since I'd also like to fold in the small selftest fixes Sashiko pointed
-> out on patch 3 (test_supports_el2(), preserving errno, and SIGALRM
-> handling), I'm inclined to send a quick 3-patch v5 with just patches 1-3.
-> Unless you think those fixes aren't worth a respin on their own?
 
-Sure, do a v5. There are so many broken things at the moment that it
-really doesn't matter much.
+
+On 12/5/26 4:52 PM, sashiko-bot@kernel.org wrote:
+> Sashiko has finished reviewing this 10-patch series:
+> 
+> - Patches 1-4: no issues found.
+> - Patch 5 ("ocfs2: record the fsync transaction when CoW makes c..."): 1
+>   potential issue (1 Low)
+> - Patch 6 ("ocfs2: rework the direct write context for multi-clu..."): 4
+>   potential issues (1 Medium, 3 Low)
+> - Patch 7 ("ocfs2: switch dio write path from buffer_head to iomap"): 7
+>   potential issues (2 High, 4 Medium, 1 Low)
+
+The 2 High findings are described in limitation: page_mkwrite and orphan-stranding.
+And 1 Medium finding is the perf limitation.
+
+1 Medium finding (kiocb_modified before validation) looks real. Will fix in v18.
+
+> - Patch 8 ("ocfs2: keep sub-page overwrites of written blocks on..."): 5
+>   potential issues (4 Medium, 1 Low)
+
+2 Medium findings (dio_align check duplicated/late and subpage probe masks)
+look real. Will fix in v18.
+
+
+> - Patch 9 ("ocfs2: write the dio zeroed head/tail buffers out be..."): 5
+>   potential issues (1 High, 3 Medium, 1 Low)
+
+The 1 High finding seems false postive.
+
+> - Patch 10 ("ocfs2: make buffered writes wait for in-flight direc..."):
+>   2 potential issues (1 Medium, 1 Low)
+> 
+> Detailed reviews have been sent as separate replies to patches 5-10.
+> 
+
+Some others are cleanups.
 
 Thanks,
-
-	M.
-
--- 
-Without deviation from the norm, progress is not possible.
+Joesph
