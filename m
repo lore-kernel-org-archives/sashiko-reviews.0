@@ -1,73 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481201;
-	b=VkSBhgdk63D5M2TMA0Kow7lUr7DfjAgZVl8s/ZbpwRcTUQiueUp0J/9lArFiAFGrBslt
-	 bnF5hmMaGg5V4WqpUXQE7KfJgupvK5OxqD/X7UT3LVcDqYDgIrGr7MtViUZmMtq1zjX5W
-	 lGt0Dpxd63o50Jn4eZQw5/M1rAjujOHOAB4VdpkYKSX212zF6JdwdWOxpqa9R4pNsYGLg
-	 s8IHpkD8vcgiD1VUK0WkuBWyaSjdUqMcj94GWMMDJ29JUy9DBgDj9hYzewy2yF1Z9j4LX
-	 QFtKV/QrVKhtppSkYQenjSpaDHfxTGXu++CD2ByzLgMo5rV7FfPJp6bW4TRp9TdGakg==
+	t=1796488262;
+	b=TzHsZk33smdsQtLjjFEBsnVHI06P+SfHzG67AXOk4tcIseTSqpnkMCRPCM2FCH/F0vWh
+	 l85hzEPyBDSMjtNGW2A5BI5NSGaUhhFEPV+5i/ZHPjZwKoIVLSSAt4GyQshNqD2r0hYw9
+	 pzWN8deybLycj0pz0OnD2ukizl7aYbKNjPNO5kIAWhGhz0InL1KJxXWnlX2VGbvIqwTvg
+	 3NrQLydYS+nGLI7lz4g+pjD3yrsGp2MheFjH4bC1y7ybkP7tnb7rD/ASczGIUc98tfzTp
+	 W7y95Nt5sKInAF0LnoOva5YsNK7/0JGKxswTnWwxRsI52x0cjcaennBLzeBQIFsisag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481201;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=uBRLBrqak/15X/rqO2TSb8WBRO83Vu0HeioDMJq/uLA=;
-	b=xirIykXmo8IK6feJmOPc0jDEJxy3gZFgTN0hJE5CXml/18VYfL16EjmlCw/Y8GjRIA4c
-	 UHMu6SzyhPo8qXcsl8lyMW1Cx18GSVahmbhF9wJbI+wgd9bAHaHl8yuGca8FpStLKA2aj
-	 T3pxxLegqLTMdr5pOsPNTa84TitP9Yi7ND2gns275oRn15CHQ0n1GPb5VEEcnQTNeUSKl
-	 epxJ32hi4iUHNJCZ99t+x3d8jeGlP5q3PUTLa5CPHxRFlh4aGUmLLixm5F56WSEWZnaQN
-	 J0fP7KDghh9XNkAg2WMOtDv1eHA3o5pS5+sWonoit1/bqZw/7CS1VSVOd7KCKfz6s5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796488262;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:X-Source:
+	 X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=WPO/fdz6Ovypt6NfJeMzttSR0o31QNHHmJ4wZqr67ZA=;
+	b=Z5ZxM5iwFoF1z+eDEDUIO8z7iVZkujSf0KycRAbWI5916ImnRwvoycJQeEyUU4KtPU2C
+	 yUYgnebL1L90hVh2auDaPK+43W9uMdSxQnZVHF20GV+rvnIPTf5/nlA52jrsaDZTZfCWj
+	 W0rVGPepjyyZcjyHrxkY8Q8/HOA21QVWe+pz9S8DUd1P3i2uxBXHZJ3vVBlYk/3/Tk/AE
+	 L0YLrvlguFOStv3eCRFV/VPFYpAGn0ENbRU/azE2MKXaFmnuILfkcBF0U1EBMpRRA0NMX
+	 uPWt6ZqsgAPatXZ1mmxQjgLIca4W+Jcq862Lc9WJXgUfAZ8MLNq9VTlHHR2fJ+R9hkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsHNK3nk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="QV/NgvHL";
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66EB5606A330
-	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 14:33:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A638606A322
+	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 16:31:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A638606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsHNK3nk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 080491F00A10;
-	Sat,  5 Dec 2026 14:33:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796481201;
-	bh=uBRLBrqak/15X/rqO2TSb8WBRO83Vu0HeioDMJq/uLA=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=TsHNK3nk2fIrDJFAhnnRv0OZoi5iNSOL89LvRUHYVeLq6xvTsGqvQ3PQm0kcRTpJP
-	 aRu0MuUq8l5z5R4fX6iA0bq5ZIYt4C4b4qA1qG1QUy0IniUgI2wHbOa4mQcSQ+1GcM
-	 67kgpMDpFE2IsO1XafGaiHrGrd5VCXtlF3uQsbaeoOgK+P2bSBciNT+xyEO1iwVVS1
-	 8xOzV51IiV9rZkqeH/pLgVWVXrQSXACsqmY5WzqOAOFaLDyhSq5lVy4y/B0ZbuaBkd
-	 7KyxNZEKY24Q3l7x7FrgMEc0GNL2JBUZaJpLmMQSRYHBall1K9FnHA7r6dzw3NGmpM
-	 kvT2YWySTmFzw==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 5F6F0780043;
-	Sat,  5 Dec 2026 09:33:20 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Sat, 05 Dec 2026 09:33:20 -0500
-X-ME-Sender: <xms:sCAUa7knI5L7YRXctCL8wMxPm_ZjivLUUUQVrh-oNFAXj9fJ5dQIig>
-    <xme:sCAUa5rzwraucwaBiAWxGIRlgIDzwGe0aKrvJM3k3W2NFh5DF2mTjr7pnOA9p0tGE
-    Yj2KIMjIONNeoy856QHkM7FEaatXxSAYLyqlYWvnx7Dcq3cqUEubnms_g>
-X-ME-Proxy-Cause: dmFkZTF+D/cpG4MonUS0a7ulAR6coQykss34LP9YmImFDiQgoFrAM59Enpxk6wxRbJPp8q
-    bS0erj0HbpeQ/B1tMmgG3GZkEdnZW2ZoM31N+2QgxoDmsqriTlGJrcFk3aCg1D033nLcyE
-    /HRNV5H3x6FwLg1XQve33TdlGQfGK2yPFcb5WWKCNVpbEeoDFTpJT67J4U1CTdHor7KNI1
-    NSfQRhCzU6oDTQEqP9zq0ZWB/xfZU81MIHPXbJmH7DlnWAeaqgZhpo01oXYr61mfpDIE7j
-    ULCWAfMhxA07rTJzdi1QzCJFwhJv7/ReawKUyJQiIDUQkU3yzR6sL4PVa3c83e3aRjAURn
-    cR5+CmZE+zL03e7EbuWn0qNMQfaePTRpbDC4BKH1iTyHovJYgPMoV7LhX7z1IeuZWv26Br
-    kTxYDhVXC+NjFtRDo/WW00fmULsoNAElymlRdZAHoIu/cEdTUqvRGFeTV7KZaMitDKqXCn
-    tXKjthOo1jYfGi8+d4BC4avXMHX/qJJbtCOQieP/RWed5H5/QOu6OV1g7Pt0tz0LNuDgRf
-    3K03wSh89UL8rGnTT+oJLnq7FW0XZlETY6UWYY3t/QVGVOU5BfwFFWirrzCJT7tqYENxfv
-    Y+G5eZBGGc6v5Urf76VoFvtxaiNuab7VUPmbqyo6i9z3ucJ4sos4CYQhCDCA
-X-ME-Proxy: <xmx:sCAUa3IjtkrSLpS6FfRpybVNP7iLrmMSbjzwK-sCCy6sVgvQFz4QgA>
-    <xmx:sCAUa9aHS_u2Q8neY-hThd8OiedylobGugb3BLfQZ2A6jRIF7BnoEw>
-    <xmx:sCAUax_2vpO0y6LRlCEYhWFQXiLMiFQ9WjeMUVKNEGcAunuona8BNQ>
-    <xmx:sCAUa2YTss6a5rBGiRUI4pwkHr38_qr1ccGVrkcI6pkBRumOolo6Rw>
-    <xmx:sCAUa9O6_Jw1LXckcHhQF0bkA4EOrst1EYqDiK4e0x_J0UCn0pnIjBpF>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 05772F60088; Sat,  5 Dec 2026 09:33:20 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=QV/NgvHL
+Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
+	by cmsmtp with ESMTPS
+	id ZWSmxMvcPAR1iZsf8xHVa1; Sat, 05 Dec 2026 16:31:02 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id Zsf7xNCeAXtLnZsf7xShIh; Sat, 05 Dec 2026 16:31:01 +0000
+X-Authority-Analysis: v=2.4 cv=fPQ53Yae c=1 sm=1 tr=0 ts=6b143c46
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=uJO2-7VfApkLUPvrQoAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=WPO/fdz6Ovypt6NfJeMzttSR0o31QNHHmJ4wZqr67ZA=; b=QV/NgvHLgQWE
+	Bl+gLPh7EDVLIMz8nOjsYUBi0CLX1HK30R3AKL6/n+4ogF3jTelt9nTIfwkFKEk0QcSRHBYTsMh5X
+	rY6nanLlBZkglOqEr70oJb/t1maiwkFDbkIPqqvVtXrkAah3V3CQ/f8oEzTuLjGX0LsyqA+m7hRkw
+	wm2sibWGTIwAdDZXhVhO8QanC45sMqrH9QVKoSE4IedNvFksJv72onIJN5+Zt2N1Uat9vr37QvRrS
+	EL3hpPHm9/VTuwlDqqsNa6q9nVzDJEYYOZHXRRmCSpFJ9gpjm7G8sPJnb382lfc+KvbbxyAQw7yeV
+	LGYJEHCU3s6nQZRMfrLtUA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:46820 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xZsf7-00000004NOd-0Gjm;
+	Sat, 05 Dec 2026 22:01:01 +0530
+Date: Sat, 5 Dec 2026 08:31:00 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Aveline Noir <jm5905938@gmail.com>
+Cc: asafbertizlioglu@gmail.com, linux-hwmon@vger.kernel.org,
+	sashiko-bot@kernel.org, bakshansky.lists@gmail.com,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v2] hwmon: (coretemp) Fix missing sensors with uneven
+ core counts
+Message-ID: <4d07c72b-a3b4-4f03-a413-c312064772d3@roeck-us.net>
+References: <20261205-coretemp-core-limit-v2-1-e10810df5a3a@gmail.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,45 +84,49 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 05 Dec 2026 09:32:58 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org,
- bpf@vger.kernel.org, netdev@vger.kernel.org
-Message-Id: <1796479968.1.15379.0@kernel.org>
-In-Reply-To: <sashiko-outbox-251568@kernel.org>
-References: <20261205012513.15379-1-mason@kernel.org>
- <20261205012513.15379-2-mason@kernel.org> <sashiko-outbox-251568@kernel.org>
-Subject: Re: [PATCH bpf 1/2] bpf: Don't use an unset inner transport header
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261205-coretemp-core-limit-v2-1-e10810df5a3a@gmail.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xZsf7-00000004NOd-0Gjm
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:46820
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 8
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfMVBoglFvd5LH7S4MwRO0LlriCLsnjIe77NO+z36mpxsql29Z1we2k3TMzaXlv5ij6vTA8Jj5M2HEmmApLZ4cnB6KkZW4A1Xbo5f4aYiwEVfQZU8+CMM
+ sEs/UH465eV5/f/NWcD9wE4EoAMPPWwVR/crDAuSRxTn1spAJBOVnCGwoO3d0WdcdBf+1IT51ur/cck6CXWosyRP9g1+tHAlkOSemiMYvHkY0uXxVD69R1Wh
 
-On Sat, Dec 5, 2026, at 8:30 AM, sashiko-bot@kernel.org wrote:
-> Can casting skb_inner_transport_offset(skb) to s16 clobber valid offsets
-> >= 32768 and fail to reset offsets < -32768?
->
-> virtio_net_hdr_tnl_to_skb() can set inner_transport_header from csum_start
-> up to U16_MAX - 1 via skb_partial_csum_set().  Under the s16 cast, offsets
-> >= 32768 sign-extend negative and are overwritten with off.
+On Sat, Dec 05, 2026 at 05:12:43PM +1100, Aveline Noir wrote:
+> topology_num_cores_per_package() returns the core count of the package
+> with the lowest APIC ID. If another package has more cores, e.g. because
+> the BIOS disabled cores on only one CPU, the extra cores get no
+> temperature sensors and "Adding Core N failed" is logged.
+> 
+> Use num_possible_cpus() as the limit instead, and allocate the array
+> with kvzalloc_objs() so large systems don't need a high-order
+> allocation.
+> 
+> Fixes: b89e1255c92b ("hwmon: (coretemp) replace hardcoded core count with dynamic value")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/linux-hwmon/20260516121622.1E9DAC19425@smtp.kernel.org/
+> Tested-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
+> Reviewed-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
+> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 
-That takes a made-up virtio header.  Every segment repeats all of the headers,
-so with 32 KiB of them, none would fit an Ethernet MTU.
+Applied.
 
-> An unset inner_transport_header at 0 then has an offset below
-> -32768, which wraps positive under s16 and skips the reset.
-
-The decap still gets this one right.  bpf_skb_clear_encap() takes the larger
-of the two headers, and that's the outer one then.
-
-> Does resetting a wrapped inner_transport_header to off misplace it when
-> skb->encapsulation stays set, while leaving the GRO bug unfixed?
-
-It looks like this doesn't make anything worse.  A wrapped offset is about
-65,000 bytes into the packet, so qdisc_pkt_len_segs_init() already drops it
-without the patch.
-
-The GRO bug is real, and Julius Bairaktaris has posted a fix for it:
-
-https://lore.kernel.org/all/bf33ad6cb30391be0c7f80b4714fd96e9874ebd3.1795884313.git.julius@bairaktaris.de/
-
--chris
+Thanks
+Guenter
