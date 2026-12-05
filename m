@@ -1,88 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.165
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796435534;
-	b=XCULDiLL+S3j/AG2rvHA6BHHAnJs31Q9Pq77BulDweO58pwajUgWlKouzVpgURPh5CtG
-	 6uBNhdf1NuYWxQUlRK54NkHRFUY9UGWbRJJuFwoOf3esx4DyU7MVxaVbsdtKxy7kuhBZ8
-	 kO1V3vz42X6XbjiERW0r+JkL4G1IXvgL1DQtKzqER0D2ZDNN+SIWol+TKcc6Gp1H0gAhr
-	 9WtkVnJj0KW7jFJ518EckNiNo8d8/1rFRmgLt+mNkWm7A8DoEZhVKuTadjdHdD5wdlh+q
-	 YeTOC9wUoD6xda4eYSi/s+ptCXS4LToxOZ5h+VdUs/d7zj3tvfql1IyMyhhrBTE87/w==
+	t=1796435606;
+	b=gbjdLOO46MjdSahtVFzM3mxR5dRkrZ5B0AEmqYtXAUC0NNR8kyGszgyA6vQvP2yZ5/fT
+	 MsCLsOYa9zJ1PyZD6uMNP+sXK/xn6mi81Haeh/gANV9pbEPSC0EFqXeFc/gEgCb27p4nG
+	 /1HuH5Lsuhnud+KlVrmmC/7jsAJ9KLMe5mUYXAx6RjwmJfTfFgaph6wwFzTkdQnsAmjAb
+	 zh+7OIAO0ubjQ/n+wFF+QKJ1cGRTXdWZ9JxSyqinqRYukkC3pX/i3G7Jvlmmzr24O4wj7
+	 PaltLECgjWy6QgBAWFp+daJDSM+h8RqBuQUyMd8pUMS7JSAsA7ugIXxK+SwYaWnBIoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796435534;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bJm8e10Kavl92MNbfV+Re6gRjxOAFqxUvbCPY9hDyQ0=;
-	b=zzlrFi2PG2/6xwBliocqtOTG3W4L7KRWdda5fvvoWQX+9CQyL/Pv2Qsn17uoC7dbps4W
-	 N4eB3wEiQdq5gmT05qEzkmjM2IV2PMqJLWtGP0PXMOlt+GA/aw4C4hLJUX6SXWvouS50H
-	 touM+YZ4kIApNErwBvg7XJB9CCF6cWriOBuyTRdOiUamr5bDrOsieMNOQVa/xlPTUL8An
-	 hjJDGxMsOVUPviYfqetX5AvFAWy3nPmpWz4a/SqIC/VYmIdnY8agqC5WoCKrzqeacgSvi
-	 ztjtE9shunmqLkgKk+7Js5qUeNrv3znG+nCyHa3w5YJZJJNYiwFPlDpAKl68ZaovPMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796435606;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=p7ScxZJTYyRuxuBqZQTJrKe5J1Yw2m8mCESmevfPuM8=;
+	b=jjxPxaZgFuq4zf8ewn+IBOc1Jm/gxhB+x5WC4QlczNldZimvZcMtXMUMFu7Sn/KwHqJb
+	 qZxbqWE5A+xsNdUATmzrMO2AisYTv9DG3rCckB67fUj0J8awwHfxTACieD23sPRSZVts9
+	 /Uq9kiaB1WRYEQvrtRApuBCS1qyVs4m43nWJdfJm4L/S1/551RuVEPSv/dNjvU3v5ARNa
+	 DAvhOCqVENgurP1eN+zlraJcKPnF69Io7f+m3s/S0P/U16jIJKVBBISyREfRPNVW/Q3Ce
+	 4Uqy4iUp4d6Pw2xRM+a3GpeWMFgJB04MfovOtmOk7aiA9tKdeLkuwFqAoT2NA+DJjbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=oBCotdd7;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=CNWK1KHw;
-	arc=none smtp.remote-ip=125.209.209.79
-Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.79])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T0zndP6J;
+	arc=none smtp.remote-ip=91.218.175.165
+Received: from mta0.migadu.com (out-165.mta0.migadu.com [91.218.175.165])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC1FA606A322
-	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 01:52:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC1FA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37763606A322
+	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 01:53:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37763606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=oBCotdd7;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=CNWK1KHw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796435525;
-	bh=Hvr/Ys4JpZMsL+OoFIHKjcG1kkmdrWVREkujTInAhBA=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=oBCotdd7K3wRyQsBD9cpfQ3HoWK+xj4oJZsfGaIRUKljMLtYBoF4Z40VIZ0FFKmYH
-	 pP6cDoFdOEk6Uk8sa8yEcOIVyVPf4L5+1baXOtGM6SoxG2ttbavWSm3OjKYD/z+Osl
-	 E/amjB1eifymqUQeRyqG/wQyuJLJjYdLWgFD9VEy4h/A2eyyZwe1yeicER8DyBYipA
-	 ot2mWvOXglpydauImGymI0k5QS5vTvBxN+3ommC4EvngGzTgOAilGi5rHUnNQlbKfn
-	 u2sz7Vnic+rK8gBdsdmVsa5/WtMJbT059LX73tHDN2qO6JrZhbhlns0A+xbWmE+jzZ
-	 hwBL8dvEcD4/A==
-Received: from kr1-hmac-real-0 ([10.174.201.129])
-  by cvsmtppost106.wmail.worksmobile.com with ESMTP id M9M6hjI-SRmYNl1zaF8c2Q
-  for <sashiko-reviews@lists.linux.dev>;
-  Sat, 05 Dec 2026 01:52:05 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796435525; bh=Hvr/Ys4JpZMsL+OoFIHKjcG1kkmdrWVREkujTInAhBA=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=CNWK1KHwaeLrU0EgFwwTmqhNI6IJjhUhzWzO3+mSVarLTl2KchICjrP6u4YafRkVS
-	 pun0RwkJX6cCTARLJ5/J17KExKTZMnOv+FebrR3PpbIKS+bT7miwzmDTs/Tvqwtkkw
-	 3xH/OGof77oTvO5T/5kLuvZFrN94ilehh4hUdX3nf4Z8qXx2O42SF+erQMbsDDyjO1
-	 L4RhE5+vN6i50KrtV8EILXk+6hGGaNdWD9CjafXHDCHTUkvoJbUrlH5bPluqUIXaZR
-	 nLIG/zC3d7Q+9Ffx8BQ6LYqWrIznTH7+1gqUJhgGv5blHAop9m8sb4hywQswO230VO
-	 OeOEoycmRDeAg==
-X-Session-ID: zGdNxCvYSHOdIaVYDjOlJg
-X-Works-Send-Opt: wlbXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjACYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: swYmFAMlFqJZ+Hm9Kouq+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp104.wmail.worksmobile.com with ESMTP id zGdNxCvYSHOdIaVYDjOlJg
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Sat, 05 Dec 2026 01:52:05 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Quanmin Yan <yanquanmin1@huawei.com>,
-	Aveline Noir <jm5905938@gmail.com>,
-	sashiko-bot@kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: [PATCH v3 1/4] mm/damon/paddr: prevent address wrap in pageout walks
-Date: Sat,  5 Dec 2026 10:52:01 +0900
-Message-ID: <275875576e71303210471a0eeb945e9bc0b8e5f5.1796405525.git.kyuwon.cho@skku.edu>
-In-Reply-To: <cover.1796405525.git.kyuwon.cho@skku.edu>
-References: <cover.1796405525.git.kyuwon.cho@skku.edu>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T0zndP6J
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=HEJnHD4scZAZs8m1Cl6zHLy6YJ/jtjmCYqjmC9Za4WM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796435603; v=1; x=1797040403;
+ b=T0zndP6JvY5Z73Txwt90bxHVqkQa+U5oEuF9fanPK5jrFOt/OIabwUgjBLEKMtTQ0o8L7hC2
+ 09NZxJz1W2wTOx0/smbfxp5skUlIfR8ZNAzIFsyaQHzB4nS0tYLTK/FYZa2t7dawja4paWVt9ok
+ V4rY9X9f1d7HTTNNjciTPHZE=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 179fab67f205dbb3;
+	Sat, 05 Dec 2026 01:53:23 +0000
+X-Mizu-Trace-ID: 179fab67f205dbb3
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 4 Dec 2026 17:53:21 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: sashiko-reviews@lists.linux.dev
+Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com
+Subject: Re: [PATCH 2/3] kernfs: add a sequence count to directories
+Message-ID: <axNrhkGFhOnyurbF@linux.dev>
+References: <20261204211034.3436390-1-shakeel.butt@linux.dev>
+ <20261204211034.3436390-3-shakeel.butt@linux.dev>
+ <sashiko-outbox-250704@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -92,74 +64,45 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-250704@kernel.org>
 
-damon_pa_pageout() advances its cursor by PAGE_SIZE or the current folio
-size.  If the physical end of a region is near PHYS_ADDR_MAX, either
-addition can wrap the cursor to zero.
+On Fri, Dec 04, 2026 at 09:36:34PM +0000, sashiko-bot@kernel.org wrote:
+[...]
+> 
+> [Severity: Medium]
+> Does splitting dir.seq across kernfs_unlink_sibling() and
+> kernfs_link_sibling() let a concurrent lockless readdir() miss an entry
+> during an in-place rename?
+> 
+> Between kernfs_unlink_sibling() and kernfs_link_sibling(), dir.seq returns to
+> an even value and preemption is re-enabled while kernfs_rename_ns() acquires
+> kernfs_rename_lock and hashes the new name.  Callers such as
+> sysfs_rename_link_ns() (used by SIOCSIFNAME on /sys/class/net) invoke
+> kernfs_rename_ns() without the VFS directory i_rwsem:
+> 
+> CPU0                              CPU1
+> kernfs_rename_ns(kn, ...)
+>   kernfs_unlink_sibling(kn)
+>     kernfs_dir_write_begin(dir)
+>     rb_erase(&kn->rb, ...)
+>     kernfs_dir_write_end(dir)
+>                                   kernfs_fop_readdir()
+>                                     read_seqcount_begin(&dir.seq)
+>                                     walk dir.children  <-- kn absent
+>                                     read_seqcount_retry(&dir.seq) == 0
+>   WRITE_ONCE(kn->hash, ...)
+>   kernfs_link_sibling(kn)
+> 
+> With the lockless readdir walk in commit "kernfs: list directories without
+> kernfs_rwsem", a reader in that gap sees an unchanged even seqcount and
+> succeeds without retrying, omitting kn under both its old and new names (or
+> returning an empty directory if kn is the only visible entry).  Previously
+> kernfs_rwsem held across both steps kept in-place renames atomic with respect
+> to readdir().
 
-Depending on where the wrap makes the loop restart, and on the folio
-states and sizes in the address range, the walk can repeat multiple times.
-In the worst case, it can be infinite.
-
-As a result, kdamond can page out unexpectedly much memory and consume
-system resources.  Users cannot stop it because the busy kdamond does not
-respond to DAMON sysfs input.  Regions ending near PHYS_ADDR_MAX are rare
-in practice, but the consequence is severe.
-
-Calculate the converted end once before the loop and saturate each advance
-at that end.
-
-Fixes: 57223ac29584 ("mm/damon/paddr: support the pageout scheme")
-Cc: stable@vger.kernel.org
-Suggested-by: SJ Park <sj@kernel.org>
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
- mm/damon/paddr.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
-index d7e01f3fdcdb..dc7618faec43 100644
---- a/mm/damon/paddr.c
-+++ b/mm/damon/paddr.c
-@@ -319,7 +319,8 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
- 		unsigned long addr_unit, struct damos *s,
- 		unsigned long *sz_filter_passed)
- {
--	phys_addr_t addr, applied;
-+	phys_addr_t addr, end, applied;
-+	unsigned long size;
- 	LIST_HEAD(folio_list);
- 	bool install_young_filter = true;
- 	struct damos_filter *filter;
-@@ -341,12 +342,14 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
- 	}
- 
- 	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
--	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
-+	end = damon_pa_phys_addr(r->ar.end, addr_unit);
-+	while (addr < end) {
- 		folio = damon_get_monitor_folio(PHYS_PFN(addr));
- 		if (folio && !folio_test_lru(folio))
- 			goto put_folio;
- 		if (damon_pa_invalid_damos_folio(folio, s)) {
--			addr += PAGE_SIZE;
-+			size = PAGE_SIZE;
-+			addr = size < end - addr ? addr + size : end;
- 			continue;
- 		}
- 
-@@ -364,7 +367,9 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
- 		else
- 			list_add(&folio->lru, &folio_list);
- put_folio:
--		addr = PFN_PHYS(folio_pfn(folio)) + folio_size(folio);
-+		addr = PFN_PHYS(folio_pfn(folio));
-+		size = folio_size(folio);
-+		addr = size < end - addr ? addr + size : end;
- 		folio_put(folio);
- 	}
- 	if (install_young_filter)
--- 
-2.43.0
+This one seems real i.e. a concurrent renamed node might get skipped by the
+directory listing. I will think of fixing this somehow. All the other reports
+are minor and I will address those as well in next version.
 
