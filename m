@@ -1,101 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796458887;
-	b=iilCtZlFswSSqbt4DxxErr7QQaJI5aHwQX3WCJXOBcfwjUEDFxaXtblutpGJqOI/0IHs
-	 aLZWvxJIJCcuPDizjzJ3BLAyIwPcE64nCLh4n5Wdw9/hJWQ18IBDHJRKh/87c2vh3IWaF
-	 ew8gEXC+S7OnqOQPruObsuzEnnWtrVTJKx0O0fdzHzZzL1jbDf46qq7oNiobRvRrUPzc9
-	 jr4wq2tUiznd9jEaUcW5ggpr6VaoiMKdkpOUbliCFco5cQZSL+PNItihUtOEAVIY2THJS
-	 wrr9XMhRfKZTmqpngPUApK7HfICPKcd9299ZOuvuVfa+q2H2ijGB0xq8Eycpf4ZF9rw==
+	t=1796458947;
+	b=hjQgex1L1tY5CzLW7PZOjD/cTiNM8fIJGwMJkMz439EumqBWwTjV90tgGdvj4HwlhS26
+	 33FwsJxcRXbsY0IPjh53bXI2P30nfyCvM3G0Qp6of5gYo9KBqYPmS2iJbguecusGx6zFc
+	 /SxjGQA/4VxDztHJ8tWkzLnzlgv8rsCMbmWXiVlYx2Xhio1K9NMmrCVpbKECDuq6swgR8
+	 V+yMmIpZ6jX0ULGIgP801WJVMncRsQN0hilgnUsn6UK8RmogsHu9LFhnMdhnxu24yV2u/
+	 iqww16c30K35VS+RrtPLXIpWx2RkqoekB4OZsQOg+4x6KTceMOpo+POGLXLnMci3Ejw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796458887;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796458947;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=SplqDY2XKevG+pVMuruNvJHtV9TO7HkSW0eVHx4JW5c=;
-	b=4UN9QlRZlDoasgQNAoLNvAGlLvZyR7aGcPuF7A6j87qTB76K6vtkKDPhNT5GNsg3dfHK
-	 T9izOZPXYSdQrcM1Z6y7gTsaHqnfDpl3ovYZiHDC5CzOmpQ4Xf1LxSNANk2WnfkNZU8CQ
-	 /THCHv/z18TQGBqvz/Lt3POzrQZrkEC4z5U/e4djZ7q98rXHB+pV183OSCY+iM3JRkSDE
-	 vIgX1UGBaUMd0NHMBOFUGHdpCDcg1q2hsL3F5l4phjMhyG6R63mj//o3UNECv70vACm92
-	 LvZi6HMC0X4QfMTvM/cNowpQCt3WQ9mNbN49WgkMwYPbCYv/QBZBHgx4gbycudgpIyQ==
+	bh=SclkB2SPIx2PiGWlQxpVCXcSt7l86AGGPu9VtrlZ8TQ=;
+	b=t6/mcoHOox0uPwUt9rlpN0gt9c5YtD0SNaRhI1gDl/4do+kPLY1NuE/ra9ojIcyEn+5P
+	 ku1EfLNUYGEDAAigcKYW+/jCNzd7i8eAbvp7I+q+DZIg7xaNisWdLqy5cyZMQofDi6pfY
+	 iTdZqnf3B/zlkNCIx6/pN7mKCollKyQJMpw+izd8+Gk1oJul2btTyo+dabteOiXBbrclV
+	 hqX8KPZFZhY5ivhiWsm1ez2GdyLQmklHK0yMpCW9e2idtXB3a/DSEu7XYShgZCA5w9By4
+	 GtTid2fg/zz+h5T+zafDVo08vfHcYzcfhTjftBS9lNjhZKkyuFdPojjhUqBqLfaPY0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=njK3OVLn;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=wCy1iQKN;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=rM+pZlk4;
+	arc=none smtp.remote-ip=125.209.209.74
+Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.74])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21CFC606A336
-	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 08:21:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21CFC606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B485606A32F
+	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 08:22:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B485606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=njK3OVLn
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-387486ad5abso2713123eec.0
-        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 00:21:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796458886; x=1797063686; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SplqDY2XKevG+pVMuruNvJHtV9TO7HkSW0eVHx4JW5c=;
-        b=njK3OVLn9DIzSI+MumXu76rhN9FUy5rN0DD1/PwF/sDRJO0+YKbgD+6xOp4hCKW+8D
-         RDKcw2UHQtluefeoINSQpFEcjGrEyJxDYfxGByr50Sbe3Dxvt0thAnEoMScpylgjdabS
-         JLe9YkfzxfXo/tyZq3m0ABOtm/VPGH64l4ShULancs4O+ebXpcbYnr4bsiEQFA9fnDrN
-         lyka2uK+NmBErM1j55ppRE8bGwdGY3eCwOnIejkepEn4RwhogRV7vpIxCEE83xosaeUW
-         sPihFxBNv1LxOSOGdQpgEWn3h1qyfihws5SERBNG2AVhA2pB5955Wsik3Mdl+/VP/L3F
-         rwVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796458886; x=1797063686;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SplqDY2XKevG+pVMuruNvJHtV9TO7HkSW0eVHx4JW5c=;
-        b=H77+83vxXrLJ9lbGn1SHybP/fERaDp6kAn2v7s9aF8mxDlfFV0ZnP51Df0+cYgbbow
-         Kg8i1rrYsjbR11zW5PHhC81fpCYZ0HhD6nq3evGS1maPXF3dHdy0RFaQupjApeHwqR3l
-         jBZDgJ0Nqa7f24l5TqKABYotOCw+SfuXk+S0y96owe8GgG2S4WanpAbfQCakZJoaHk4j
-         AFT0/s7Vz3cC9ismijnl9vLww5xES2ej8AsRK+7GEhWOaK2yWUxW6usj0sRecbR3G+pX
-         ROe854R+dRntqWCre8iy40sEtLAjeGV8vG7m+pn655WL+JmUhZHtSuj1iQ/MBecdvARk
-         qrBA==
-X-Gm-Message-State: APuU4Z8Zmczv6wFzObxYkL153+hfXzDbeNoEBW4q9fg5zzTf0mLy0psl
-	/ol0c5o9YkZM/XeZJSfWwzblHhHkSrvzT9H7O4lbjCMfEKXVeI8FBPW7XJOALJ1x
-X-Gm-Gg: AZFdTZcv5uPRDTmTAu3+8L5YWBwkskoH33CkS6jWZZHLeqN0HtWF8jnRy3L25qBv67M
-	4mG/IlJWECVytFjrYgNkbScEXdGoxlzD2LhcSthNNYok6h1leJkkoHn6KMjHnl9MwOJks82UdKD
-	Q00Gvs7+RYmTaObBTtkJPcdZSikmJ75fB4f9oMe2GgC/M8/xp4xaLc4WGf8LGRPIE7SivXgESc6
-	FOqelHzeCWaqfz2qeKRHfXdM1L5X/X6xncrssC1nXCzU/agK1VBAnnVfjp1Kb77pYbKJqNW8ij1
-	/dLY2FQKo9/jKQz77m+76+Byny0742jjt6NRMa7amjdkE17OjrMue41r6YdfOQS1YVng0CPIUyB
-	Cu6RVjP+6ERs5miLtyASPmjLt4VzByxiQDVzRmyajf3d80bMvVZmaQaJIJYrWMtn9YYKkvTU0b7
-	9zvQQQQQbkgTsuUeKjAKTB6PXFh7ahJsdKx6NS2CCWxXCS33x+FwbDfTR97BYONSQVMkM6NtZop
-	E0tDT5C2JUZfB+CfWkNW3an+QuEisI3/zL8zfy0vkUAgbX7EwH5EJ6qMyMHIIJQXnlNmij9OHlF
-	zjIAsqhRO9KF/Tuiqqk89jHasWKId4W71ZgLUzCwf1C7W5YxEQtt+RGkb5TLzotii94=
-X-Received: by 2002:a05:7301:5158:b0:386:f868:8caf with SMTP id 5a478bee46e88-3875216043dmr3654265eec.8.1796458886207;
-        Sat, 05 Dec 2026 00:21:26 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875221a4a3sm15864955eec.24.2026.12.05.00.21.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:21:25 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Matthew Brost <matthew.brost@intel.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
-	Honglei Huang <honghuan@amd.com>,
-	dri-devel@lists.freedesktop.org,
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=wCy1iQKN;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=rM+pZlk4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796458944;
+	bh=lGyo2fBBVmuV4eDbVrobyqeV5L1dA4AQywLI6gRsB5A=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=wCy1iQKNY+4gJNR+TaefAEY2U81+eTGTeZ2C8cqdcrDyDKYgh3Gw7EeGwFSM3jgSC
+	 I16OyGufwQGkzrMpwTkhGfqk0hxQhc+rUNDhI/d46tXlwMnsKOtvi0jQdyiOm1TRyy
+	 u07Gulm3Qm2pGnpGPnSPueP1KBBHwFTONIjXXK5i1AzsuERZlc7Aw8J0VRZZoBB5rb
+	 OYfLWWR8XtCoL+T9a1GJQ9N4nYg+YKQzsSbLNgqLLsg1/uNOvsRIkGr/HpOQ9mtFzJ
+	 WepWDzoqCUoZSXEBUGe8OynnEM7zzj/wmUApg/BL8GSsC5Oc7NVsIySvLYfyFF7NW2
+	 0VxwPZ6+uWkXw==
+Received: from kr1-hmac-real-2 ([10.174.201.129])
+  by cvsmtppost106.wmail.worksmobile.com with ESMTP id 6xkv7L1bRjKohyNZ4O7ocQ
+  for <sashiko-reviews@lists.linux.dev>;
+  Sat, 05 Dec 2026 08:22:24 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796458944; bh=lGyo2fBBVmuV4eDbVrobyqeV5L1dA4AQywLI6gRsB5A=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=rM+pZlk4uL4G2nvbk89BJnG9vdwz+AMWa4heKFpGDGAw/CL02pc0wReQJm/k/zyvS
+	 n9zd37DU0QTjIPq/ezhHYK3WMFgFKu153efWG++UJB5xAddoTAm1MMomrAs6PqcoO/
+	 Wh/AtxWLMt7IjoPaPzzFarvp8Cq7kz9SdiJJWhBCzdjXHE1Go30mmOKjv7b2CHxzQ3
+	 0svcFjKt2LDeRzATJkY7+SB9hL80M94Whbwwb1HU1OyuuQLHS077WcxoSZJuE0vOXW
+	 JhjfSCyBYqE2RX49KaIKHWXj8Qk1bC8uBYQpEY2k+ZrYmkLb4SJX15EbeKlg4ZArgf
+	 ONgR5pMHI9iEQ==
+X-Session-ID: ZJdpygCjRxSS0qpY6CBrnA
+X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: eqYZFAMlFqJZ+HmdFAEr+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id ZJdpygCjRxSS0qpY6CBrnA
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sat, 05 Dec 2026 08:22:24 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Andreas Gruenbacher <agruenba@redhat.com>
+Cc: David Teigland <teigland@redhat.com>,
+	Steven Whitehouse <swhiteho@redhat.com>,
+	sashiko-reviews@lists.linux.dev,
+	gfs2@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH] drm/gpusvm: reject device pages not owned by the caller
-Date: Sat,  5 Dec 2026 00:21:23 -0800
-Message-Id: <20261205082123.2597400-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <sashiko-outbox-251184@kernel.org>
-References: <20261205064202.2527445-1-praneethb2002@gmail.com> <sashiko-outbox-251184@kernel.org>
+Subject: [PATCH v4] gfs2: validate log descriptor tag counts during replay
+Date: Sat,  5 Dec 2026 17:22:23 +0900
+Message-ID: <179637501339.1425433.12125703467334955836@skku.edu>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -107,24 +90,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, 05 Dec 2026 07:03:31 +0000, sashiko-bot@kernel.org wrote:
-> [Severity: High]
-> Can returning -EOPNOTSUPP here livelock Xe GPU page fault handling on
-> foreign device coherent pages?
+Journal replay trusts ld_data1 as the number of metadata or journaled-data
+tags stored after a log descriptor. A corrupt journal can advertise more
+tags than fit in the descriptor block, making the replay scanners read
+beyond the buffer.
 
-Yes. __xe_svm_handle_pagefault() retries -EOPNOTSUPP, -EFAULT and -EPERM
-without a bound when devmem_only is not set, and
-drm_gpusvm_range_evict() leaves a present device coherent page where it
-is. So v2 returns -EINVAL for a foreign page, which ends the fault. The
-userptr path returns it to the caller as before.
+Validate the format-specific tag capacity and the exact descriptor length
+before the replay-pass check. Besides protecting the tag scan in pass 1,
+this prevents pass 0 from advancing with an invalid or zero ld_length.
 
-> Should this include:
->
->   Fixes: 99624bdff867 ("drm/gpusvm: Add support for GPU Shared Virtual Memory")
+Apply equivalent consistency checks to revoke descriptors. A zero revoke
+count underflows while scanning, and a count that does not match ld_length
+makes replay consume the wrong number of log blocks. Compute the number of
+revoke blocks without overflowing the rounded-up numerator so an on-disk
+count near U32_MAX cannot appear to fit in one block.
 
-Yes, that commit already read zone_device_data as a zdd without an
-owner check. Added in v2.
+Fixes: b3b94faa5fe5 ("[GFS2] The core of GFS2")
+Fixes: 18ec7d5c3f43 ("[GFS2] Make journaled data files identical to normal files on disk")
+Suggested-by: Andreas Gruenbacher <agruenba@redhat.com>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+Changes in v4:
+- Use an overflow-free block-count formula and validate the revoke case near
+  U32_MAX. This addresses the Sashiko AI review:
+  https://lore.kernel.org/all/sashiko-outbox-249266@kernel.org/
+- Keep the revoke descriptor checks added in v3 at Andreas Gruenbacher's
+  suggestion.
 
-For the DRM SVM folks: is failing the mapping what you want here, or
-should foreign device coherent pages be mapped like system memory? And
-if failing is right, is -EINVAL the code you prefer?
+v3: https://lore.kernel.org/all/179636379461.1106205.14894674361180500595@skku.edu/
+v2: https://lore.kernel.org/all/179632380570.3852104.9882872917590234700@skku.edu/
+v1: https://lore.kernel.org/all/179620509057.2012504.1338760759852960966@skku.edu/
+
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+A reproducer is available on request.
+
+ fs/gfs2/log.c  |  2 +-
+ fs/gfs2/lops.c | 21 ++++++++++++++++++---
+ 2 files changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/fs/gfs2/log.c b/fs/gfs2/log.c
+index d6876d2091c9..8dbebb432ac2 100644
+--- a/fs/gfs2/log.c
++++ b/fs/gfs2/log.c
+@@ -58,7 +58,7 @@ unsigned int gfs2_struct2blk(struct gfs2_sbd *sdp, unsigned int nstruct)
+ 	if (nstruct > first) {
+ 		/* Subsequent struct gfs2_meta_header blocks */
+ 		second = sdp->sd_inptrs;
+-		blks += DIV_ROUND_UP(nstruct - first, second);
++		blks += 1 + (nstruct - first - 1) / second;
+ 	}
+ 
+ 	return blks;
+diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
+index 657edd406dd1..e08d221f038c 100644
+--- a/fs/gfs2/lops.c
++++ b/fs/gfs2/lops.c
+@@ -790,7 +790,12 @@ static int buf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+ 	u64 blkno;
+ 	int error = 0;
+ 
+-	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
++	if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
++		return 0;
++	if (blks > buf_limit(sdp) ||
++	    be32_to_cpu(ld->ld_length) != blks + 1)
++		return -EIO;
++	if (pass != 1)
+ 		return 0;
+ 
+ 	gfs2_replay_incr_blk(jd, &start);
+@@ -925,7 +930,11 @@ static int revoke_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+ 	int first = 1;
+ 	int error;
+ 
+-	if (pass != 0 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_REVOKE)
++	if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_REVOKE)
++		return 0;
++	if (!revokes || blks != gfs2_struct2blk(sdp, revokes))
++		return -EIO;
++	if (pass != 0)
+ 		return 0;
+ 
+ 	offset = sizeof(struct gfs2_log_descriptor);
+@@ -1000,13 +1009,19 @@ static int databuf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+ 				    __be64 *ptr, int pass)
+ {
+ 	struct gfs2_glock *gl = gfs2_inode_glock(jd->jd_inode);
++	struct gfs2_sbd *sdp = GFS2_SB(jd->jd_inode);
+ 	unsigned int blks = be32_to_cpu(ld->ld_data1);
+ 	struct buffer_head *bh_log, *bh_ip;
+ 	u64 blkno;
+ 	u64 esc;
+ 	int error = 0;
+ 
+-	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
++	if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
++		return 0;
++	if (blks > databuf_limit(sdp) ||
++	    be32_to_cpu(ld->ld_length) != blks + 1)
++		return -EIO;
++	if (pass != 1)
+ 		return 0;
+ 
+ 	gfs2_replay_incr_blk(jd, &start);
