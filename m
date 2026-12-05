@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796471504;
-	b=eyBOouF8bZ7QdwGJSU7n7qZUyhfhZZtIH837FMmnMGF2/H41AGFQALT0s4T6j/DOZqB+
-	 1OkOSe4jWw6RH3KDbjSPzDiCBOpqg4fAZz3cHKSGjMcb84DqfM50LVmv0nlqDAVASMKNs
-	 IxfVrYEcqv9w1qM8QDIG1JJuJK8gM22OAk6zXt75RHD32TrazHDtJmgYoZ67oY85ioAh5
-	 /9WLjEgT7oGiga/OAuK1XKhTn4XywLCbixobdPNVGtYWayRM6sVVYYaaRXpbvx5vUe/Bs
-	 +jiOZG3psG2h7sQfDTXCbxOWxOKfgYEfG5f5YwpdC0eexOos7CdbNoVXwafn5tSkgGQ==
+	t=1796479235;
+	b=cGNkWiUg22x/UYAswyhVAKwkeU5ZqW41ryAmBudVz+qLT4l8nlUYkdHmrDjhfJFYfoqn
+	 JeTMLWUts8gqdCDYsB0B+Sv8YlS5/d0tWtD2smmBY5RepJRVX0iw030J9d+gnewPXDSEK
+	 RHLQa/cl5f0jEj6BkImHVmk288eQBBKvoP1o/Ztxxnz15ogOp5T92+g5w4/Tj6CbLMeiC
+	 Y88zv3MbbMLbBHBxDPk/Y4zK5my76mrHFJGTdKcDbktND/gJruLTjvPcBQwxcEYCd8f4c
+	 OtqtrcTc8SV8rXXMDCg3dl5hQ5iVyOf0wT/Oc6ulusOn29UhqBlR75hW7ZClqt0wRZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796471504;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=3a0XvYameevNc6yJX3EQ0uxBJAjxyRj5cSSWkuG9MZE=;
-	b=W+szri1uaFvuJRrTVX2bwvKbjfcxqhB/X/BYQz90dGyIGS3/+XgngefUb4igal4fWrxn
-	 T/TJW7+yxYR6YoynZffvCalN4E3k6cna0lBwkDck8Das4c8S60AIZ9vbhbis38z3rqCS9
-	 ToLtIqLB3hjBKtoAiiaoDIfvvr7uZymvHd75oL2vavbHxw34TFryg6sYfLfoElkrx6Cko
-	 PR3e7s9zYVZJ7b8UqUDwlgKCluaCIAcDIWp3AVvolFmsKBPqKuIx5UCFFDaRfuVcvdm/2
-	 pGBZDrsushxK8Nt4i1ljEWNiSyTmWGEm+mpByFJwx1u/7VccAbsye4N2pSiEBM7kCoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796479235;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=QpI4DRtokyrT5rIjcQXZDb8X2Q9rCOGiNaC0JFXKOHA=;
+	b=iO3BqhZfkJzNDakCTiDkhy0I08E+CUmmSG84TNfEZWgQjC5V7szgg9iYLWj7pyUizLK0
+	 +FYVXAZ7uNriLgPb9XNNW4K2JKBXr7E8W9rrnN7XuC0Y9RahLmNjuOc2M7hkCyTy/yfwO
+	 C+eJhTmExsZvbQzU9A9WdWPohRgRzT9iBb+wzEqD1lGQL4tkk+ItDQC/d2WAx43SUZ5T/
+	 XidfftfnGIyuY6yLZbZusHuM/zKkcUltdq0IYykNpiBSiOIPDnNIcR0blYkFGUUtwmFyL
+	 c2axgNqoj7llAT9ovuyCnxbHUHt9E0P9zHlarS96dYlOpm+gAvVEUrCvchHFMh68hOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=KRNviumd;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 801F8606A322;
-	Sat,  5 Dec 2026 11:51:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 801F8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XroCPmx7;
+	arc=none smtp.remote-ip=91.218.175.66
+Received: from mta0.migadu.com (out-66.mta0.migadu.com [91.218.175.66])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A289606A335
+	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 14:00:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A289606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=KRNviumd
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6C93514BF;
-	Sat,  5 Dec 2026 03:51:39 -0800 (PST)
-Received: from [10.57.33.215] (unknown [10.57.33.215])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5D1B23F86F;
-	Sat,  5 Dec 2026 03:51:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796471502; bh=/ZBkXveTgOKsgnqnZ2h1NnLVoStqNRP9Wl0yV506Aso=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=KRNviumdCwh5LYGp7DUsUfe5ZKWesPpuh6dtARa0KNU2EDFh09Ui/6tIruVNNahRI
-	 R/KNtbKjblymrR2ajrAv+smu6PKe3zYL8iT1nN1QxSe7o58dAZnQd4IZyuJ1u8QMM5
-	 FT7VWNOLTQxZ11tqsg3U1cbQQU3x6LpQCTgyNpqg=
-Message-ID: <7a6b288f-e9e8-43da-ae35-5b7f9cd7e282@arm.com>
-Date: Sat, 5 Dec 2026 11:51:39 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XroCPmx7
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=Jhghq47F6JSOu/jnbqo5gRPkIafvAjEJ+vnCNh7SplA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796479231; v=1; x=1797084031;
+ b=XroCPmx7GEX7+KxfvfsjHQi2s6tDb2zeV5xUi/besfb9czFjiiuSPGSem4gfAqsdpmudabk9
+ 4nuc+yktmjn6TaNrqBWUrlsFgJF70CR4EALWLfFEbkdrRa5LTa7jGv9TR5e4xcE8feOhQ3QO6pU
+ FHifeylDyrOCoUkdqxyNm/KI=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 1a1c7274afad5b21;
+	Sat, 05 Dec 2026 14:00:30 +0000
+X-Mizu-Trace-ID: 1a1c7274afad5b21
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -52,202 +57,186 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 05/11] KVM: arm64: CCA: Add Realm RTT mapping and
- invalidation helpers
-Content-Language: en-GB
-To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
- kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-6-steven.price@arm.com>
- <sashiko-outbox-249790@kernel.org>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <sashiko-outbox-249790@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH 2/2] mm/hugetlb_vmemmap: remove HPG_vmemmap_optimized
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <sashiko-outbox-249308@kernel.org>
+Date: Sat, 5 Dec 2026 22:00:14 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Muchun Song <songmuchun@bytedance.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Miaohe Lin <linmiaohe@huawei.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Lance Yang <lance.yang@linux.dev>,
+ Qi Zheng <qi.zheng@linux.dev>,
+ linux-mm@kvack.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <D3705DAC-E188-42EE-8EE9-480C4F4C2691@linux.dev>
+References: <20261204065009.1392156-1-songmuchun@bytedance.com>
+ <20261204065009.1392156-3-songmuchun@bytedance.com>
+ <sashiko-outbox-249308@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On 04/12/2026 12:28, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
+
+
+> On Dec 4, 2026, at 15:23, sashiko-bot@kernel.org wrote:
+>=20
+> Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Medium] KVM: arm64: early return on undelegate error abandons private
->    unmap range
-> - [Medium] KVM: arm64: KVM_BUG_ON() warns on -ENOMEM in
->    realm_unmap_private_range()
-> - [Medium] KVM: arm64: unhandled RMI_BLOCKED in Realm RTT unmap and
->    create helpers
-> - [Low] KVM: arm64: try_topup never resets on address advance in private
->    unmap
+> - [High] mm: circular header include breaks LoongArch build in
+>  vmemmap-optimization.h
+> - [Medium] mm: folio_vmemmap_optimized() flips too early during
+>  vmemmap_restore_folio()
 > --
-> 
-> commit 6a6c7236f977c112e6be13a65e7a962486113d13
-> Author: Steven Price <steven.price@arm.com>
-> 
-> KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
-> 
-> This commit adds the RMI Realm Translation Table (RTT) creation and
-> unmapping helpers for CCA Realm stage-2 memory operations, and moves
-> rmi_addr_block_size_to_bytes() into include/linux/arm-rmi-cmds.h.
-> 
->> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->> index 6a8bff1d8d467..ee16f5364b9aa 100644
->> --- a/arch/arm64/kvm/rmi.c
->> +++ b/arch/arm64/kvm/rmi.c
->> @@ -16,6 +16,337 @@ u32 kvm_rmm_ipa_limit(void)
-> 
+>=20
+> commit 46c817b207bb4d732145a6484d9eb4524b9922cf
+> Author: Muchun Song <muchun.song@linux.dev>
+>=20
+> mm/hugetlb_vmemmap: remove HPG_vmemmap_optimized
+>=20
+> This commit replaces folio_test_hugetlb_vmemmap_optimized() with
+> folio_vmemmap_optimized() across hugetlb and memory-failure paths and
+> removes the HPG_vmemmap_optimized flag and its explicit updates.
+>=20
+>> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+>> index 11ab74970738f..781e5a8a99d00 100644
+>> --- a/mm/hugetlb.c
+>> +++ b/mm/hugetlb.c
+>> @@ -1503,7 +1503,7 @@ void remove_hugetlb_folio(struct hstate *h, =
+struct folio *folio,
+>> 	* pages.  Otherwise, someone (memory error handling) may try to =
+write
+>> 	* to tail struct pages.
+>> 	*/
+>> - 	if (!folio_test_hugetlb_vmemmap_optimized(folio))
+>> + 	if (!folio_vmemmap_optimized(folio))
+>> 		__folio_clear_hugetlb(folio);
+>=20
+> [Severity: High]
+> Does folio_vmemmap_optimized() break the LoongArch build via a =
+circular
+> header include?
+
+Right.
+
+>=20
+> In commit "mm/vmemmap-optimization: track optimization state in shared
+> vmemmap pages", include/linux/vmemmap-optimization.h switched to =
+including
+> linux/mm.h and added the inline helper folio_vmemmap_optimized(), =
+which
+> calls folio_order().
+>=20
+> On LoongArch, arch/loongarch/include/asm/pgtable.h unconditionally =
+includes
+> linux/vmemmap-optimization.h.  When a translation unit includes =
+linux/mm.h
+> first, linux/mm.h -> linux/pgtable.h -> asm/pgtable.h ->
+> linux/vmemmap-optimization.h skips the nested linux/mm.h include =
+because
+> _LINUX_MM_H is already defined, so folio_order() is undeclared when
+> folio_vmemmap_optimized() is parsed.
+>=20
+> Conversely, including linux/pgtable.h or asm/pgtable.h before =
+linux/mm.h
+> pulls in linux/mm.h while both pgtable headers are still incomplete.
+>=20
 > [ ... ]
-> 
->> +static void realm_unmap_shared_range(struct kvm *kvm,
->> +				     unsigned long start,
->> +				     unsigned long end,
->> +				     bool may_block,
->> +				     struct kvm_mmu_memory_cache *mc)
->> +{
-> 
+>=20
+>> diff --git a/mm/memory-failure.c b/mm/memory-failure.c
+>> index 227148d116dd9..2e39a6d453e4b 100644
+>> --- a/mm/memory-failure.c
+>> +++ b/mm/memory-failure.c
+>=20
 > [ ... ]
-> 
->> +		ret = rmi_rtt_unprot_unmap(rd, addr, end, RMI_ADDR_TYPE_NONE,
->> +					   0, &next_addr, NULL, NULL);
->> +		if (WARN_ON(ret < 0))
->> +			return;
->> +
->> +		switch (RMI_RESULT_STATUS(ret)) {
-> 
-> [ ... ]
-> 
->> +		default:
->> +			WARN_ON(1);
->> +			return;
->> +		}
-> 
+>=20
+>> @@ -2025,7 +2025,7 @@ void folio_clear_hugetlb_hwpoison(struct folio =
+*folio)
+>> {
+>> 	if (folio_test_hugetlb_raw_hwp_unreliable(folio))
+>> 		return;
+>> - 	if (folio_test_hugetlb_vmemmap_optimized(folio))
+>> + 	if (folio_vmemmap_optimized(folio))
+>> 		return;
+>> 	folio_clear_hwpoison(folio);
+>> 	folio_free_raw_hwp(folio, true);
+>=20
 > [Severity: Medium]
-> Can an RMI_BLOCKED return from rmi_rtt_unprot_unmap() abort shared
-> unmapping mid-range?
-> 
-> rmi_smccc_invoke() only retries RMI_BLOCKED twice before returning it
-> for the caller to handle.  Hitting default here returns early from a
-> void invalidation callback, so callers such as MMU notifiers or
-> kvm_gmem_punch_hole() can reclaim or free host pages while the Realm
-> still has live unprotected stage-2 mappings to them (use-after-free).
-> 
-> realm_unmap_private_range() has the same early return on RMI_BLOCKED,
-> leaving still-mapped, still-delegated granules to be freed back to the
-> host allocator.  realm_create_rtt_levels() also warns and turns
-> RMI_BLOCKED into -ENXIO instead of retrying or returning -EAGAIN,
-> which triggers KVM_BUG_ON() in realm_unmap_private_range().
+> Can folio_vmemmap_optimized() return false before =
+vmemmap_restore_folio()
+> finishes restoring all tail PTEs, causing SetPageHWPoison() to write =
+to the
+> shared tail page?
 
-We serialize the unmap requests using the write_lock, we so don't end
-up in RMI_BLOCKED with another thread draining the TLBs.
+Right. However, the actual race is much worse than what is shown here.
+The lower half of try_memory_failure_hugetlb() does not hold any =
+refcount
+to a HugeTLB folio, so the folio can be freed at any time, and there are
+many more other pre-existing issues here.
 
-> 
-> [ ... ]
-> 
->> +static void realm_unmap_private_range(struct kvm *kvm,
->> +				      unsigned long start,
->> +				      unsigned long end,
->> +				      bool may_block,
->> +				      struct kvm_mmu_memory_cache *mc)
->> +{
->> +	struct realm *realm = &kvm->arch.realm;
->> +	unsigned long rd = realm->rd_phys;
->> +	unsigned long next_addr, addr;
->> +	bool try_topup = may_block;
->> +	long ret;
->> +
->> +	for (addr = start; addr < end; addr = next_addr) {
->> +		unsigned long out_range;
->> +		unsigned long flags = RMI_ADDR_TYPE_SINGLE;
->> +		/* TODO: Optimise using RMI_ADDR_TYPE_LIST */
->> +
->> +		ret = rmi_rtt_data_unmap(rd, addr, end, flags, 0,
->> +					 &next_addr, &out_range, NULL);
->> +		if (WARN_ON(ret < 0))
->> +			return;
->> +
->> +		switch (RMI_RESULT_STATUS(ret)) {
->> +		case RMI_SUCCESS:
->> +			ret = undelegate_range_desc(out_range);
->> +			if (WARN_ON(ret))
->> +				return;
->> +			break;
-> 
-> [Severity: Medium]
-> Does returning here on an undelegate_range_desc() failure abandon
-> unmapping and undelegating [next_addr, end)?
-> 
-> Because kvm_realm_unmap_range_filter() returns void, callers such as
-> kvm_gmem_punch_hole() still truncate and free the remaining backing
-> pages back to the host allocator.  Leaving [next_addr, end) mapped in
-> a runnable Realm and still delegated risks guest use-after-free and
-> host Granule Protection Faults.
+I've fixed it in a separate patch here [1]. After this fix, the race
+mentioned here will no longer exist.
 
-Sure, I think we could try to complete the range. But failure to
-undelegate a set of pages we got from the RMM would still bite us back.
+[1] =
+https://lore.kernel.org/all/20261205121205.83068-1-songmuchun@bytedance.co=
+m/
 
-> 
-> Continuing the loop after WARN_ON(ret) would leak only the failed
-> range (as rmi_sro_free() does) while still unmapping the rest.  The
-> other early returns in realm_unmap_private_range() also exit without
-> marking the VM bugged via KVM_BUG_ON(1, kvm).
-> 
-> [ ... ]
-> 
->> +			if (try_topup) {
->> +				bool lock_dropped;
->> +
->> +				if (realm_unmap_cache_topup(kvm, mc,
->> +							    level - err_level,
->> +							    &lock_dropped))
->> +					try_topup = false;
->> +				if (lock_dropped) {
->> +					/* Retry the RTT walk with mmu_lock held. */
->> +					next_addr = addr;
->> +					break;
->> +				}
->> +			}
-> 
-> [Severity: Low]
-> Should try_topup be reset to may_block whenever addr advances?
-> 
-> Once realm_unmap_cache_topup() fails for one address, try_topup stays
-> false for the rest of the range.  If the loop moves on (for instance
-> after a concurrent split/unmap while mmu_lock was dropped, or via the
-> atomic fallback), later splits in the same call skip sleepable topups
-> and rely only on GFP_ATOMIC, making a failed split and KVM_BUG_ON()
-> more likely.
-> 
->> +
->> +			ret = realm_create_rtt_levels(realm, addr, err_level,
->> +						      level, mc);
->> +			if (!ret) {
->> +				next_addr = addr;
->> +				break;
->> +			}
->> +
->> +			/* A failed split cannot leave the backing pages mapped. */
->> +			KVM_BUG_ON(1, kvm);
-> 
-> [Severity: Medium]
-> Can this KVM_BUG_ON(1, kvm) trigger a host WARN_ON_ONCE() on -ENOMEM?
-> 
-> When realm_create_rtt_levels() fails with -ENOMEM (from a GFP_ATOMIC
-> allocation failure or rmi_delegate_page() failure in
-> alloc_delegated_granule()), KVM_BUG_ON() emits a WARN_ON_ONCE(),
-> tainting the kernel and panicking hosts with panic_on_warn=1 on an
-> out-of-memory condition rather than a kernel bug.
-> 
-> Unlike realm_unmap_shared_range(), which uses WARN_ON(ret != -ENOMEM),
-> this warns unconditionally.  Using kvm_vm_dead(kvm) on -ENOMEM and
-> reserving KVM_BUG_ON() for ret != -ENOMEM would still kill the VM
-> without firing a warning on allocation failure.
-
-Yes, this is critical, because for private ranges we can't leave things
-mapped and that is in turn creating issues in the host, as the pages are
-delegated. So, KVM_BUG_ON() is justified, unlike the shared range
-
-Suzuki
-
-
-> 
+>=20
+> folio_vmemmap_optimized() checks PageVmemmapOptimized() on the first =
+tail
+> struct page at start + VMEMMAP_OPTIMIZATION_SIZE.  =
+vmemmap_restore_folio()
+> walks tail PTEs in ascending order and overwrites that first PTE while =
+the
+> remaining tail PTEs still map the shared tail page and before the TLB =
+is
+> flushed.
+>=20
+> Previously, __hugetlb_vmemmap_restore_folio() cleared =
+HPG_vmemmap_optimized
+> only after vmemmap_restore_folio() returned.  With the flag removed, a
+> racing hwpoison_filter() rejection on a free HVO folio can observe
+> folio_vmemmap_optimized() =3D=3D false mid-restore:
+>=20
+> CPU0                              CPU1
+> try_memory_failure_hugetlb()
+>  get_huge_page_for_hwpoison()
+>    /* free HVO folio, no ref;
+>       drops hugetlb_lock and
+>       vmemmap_remap_rwsem */
+>                                  dissolve_free_hugetlb_folio()
+>                                    remove_hugetlb_folio()
+>                                    hugetlb_vmemmap_restore_folio()
+>                                      vmemmap_restore_range()
+>                                        /* overwrites first tail PTE;
+>                                           remaining tail PTEs still
+>                                           map shared tail page */
+>  if (hwpoison_filter(p))
+>    folio_clear_hugetlb_hwpoison()
+>      folio_vmemmap_optimized()
+>        /* returns false */
+>      folio_free_raw_hwp(..., true)
+>        SetPageHWPoison(p->page)  <-- writes to shared tail page
+>=20
+> For bootmem-preallocated HVO gigantic folios whose shared tail PTEs =
+are
+> mapped read-only, this write causes a kernel page fault.  For runtime =
+HVO
+> folios with writable shared tail PTEs, it sets PG_hwpoison on the =
+global
+> shared tail page, corrupting struct page state across all HVO folios =
+in
+> that zone and order.
+>=20
+> --=20
+> Sashiko AI review =C2=B7 =
+https://sashiko.dev/#/patchset/20261204065009.1392156-1-songmuchun@bytedan=
+ce.com?part=3D2
 
