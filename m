@@ -1,85 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796479320;
-	b=YPWQ7dDkK3Sr9xrruKnWpSpo6npEp4906SEOEavbBFTt0tmJwzgSsSZJub/zSO3dKIaC
-	 saAAuTWosNxv8azckhjrNAwoC16zaf8uJOtafc81+y3njvkTV1+TqMPloNwLZ97kb+1is
-	 r8/GRgUwkEMmTyUtNynmtlxjRnQH6W+Lry7/IlDdnti07Css9Czep4C5HXzlrdaYtiuZl
-	 L4RW8ilIOeWgtrEUwUbkUygfvM0KSeuq63ZfB8FNV9A+zFphRduEPGfGnlib4IhjQst2J
-	 ekwsMMKQdXSnGdik6EgjH4EAMD3pEsRgPq8yREHTXjj/vCXC7Xtj4xP8a3FqEMaa33w==
+	t=1796479484;
+	b=lNvR+59kwfW8H5U4ZX9QsZmF9gDNSDzbrCYU5FV7CR9ajpRva6ve1V5R/yxlaGA96Hsg
+	 XgfHCgsw6Z1mJEnXbx3fkDIuLmigkzydbI8HNeS6+ayZwa1OXt9EsKs/bmgPhw1GMy0dc
+	 LQWSg/sucwRx83xyVf+iJyDNrnPCVuymRHyUj/8z60SSiwNYTk8qBFfElG6+5TCxbqaG8
+	 SwWU+qIpwSO1LEI0+qlRF1TbgxY1zi5EUXVhKByZ5/DbDlHAOzG1Z76XLhjWLlxmKv/1Z
+	 khUfkhPD7X9/68LTMx0TfonFXavTLE7fx57VYGzk8jjZBLp7OnrWiCutjEGZCh1SD5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796479320;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type;
-	bh=12Xj2ZKoqzhpWLIahHMHoCectfaP4Qc89Fe+3whwA2w=;
-	b=emEWVjmxZdpd+KKIUh/wSPdPo3I562ZxJZKEXA25VagyeKF1MGFyECwSq3l/NMX4uUn+
-	 arpjcH1CkTi5Gb6z4k7YmZ29OFdJnQkseCZqfJisyxjqQ2VsLrZ1QA/Z+Y6VNh6s4H78+
-	 SJ5q+25vIE8ZfrFWlhmBjuZ8qqPglfDDQgB/nrzZw6KU+7KiobiLF7/3esxwK+K3vHUPy
-	 Roe2n+NvysEuns3NecZhHurO/WKJ5iVFWYHJzidJwM3umUHImNSk8oXCGRbEuMoztOAN8
-	 2MHsqJN4VxgBGsP2MMoWfpAbJGIN7w0HCaRWniUcGioH3xcvShsWPXAf3889U6hc5xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796479484;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=VgQmJoMi2mKqlK11YHhxseLSPS0CLqo90uUJxgGx6tA=;
+	b=BUzq2PNeLGRcg7o0fhocQLFBvW0BScYjumXtH5W75cFEbKiy7yU4KiPHkBTwTy7GjAJy
+	 0J5dHzOmHWemconlu4G9kx1I250LumhNzAZXrQqS2SKt1E8nRe0dhBWrd8x45LReRXsrL
+	 bH3YJEetC/SSEfVNzYERZyX+ofZD4P+BdMF9X91zGx410zipJafK9er3GAGtgC3N+31Ya
+	 WQnl/4iGdUrCEmOmtizC8viLIdTXmMMNHKn+EZW8Cc9KYUf3STVHb9ZzqTow7WD1cI0yz
+	 HC3Dh+UyAIzHBXdlsU6nUC0pN+8a0UFhcklJ4BFT6nxXJMiVvRWabvN+Y8v2YSLWZZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=a+Z6QtJj;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qdR/Xnhl";
+	arc=none smtp.remote-ip=209.85.208.181
+Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63644606A32F
-	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 14:01:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63644606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C686606A330
+	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 14:04:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C686606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=a+Z6QtJj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796479318;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=12Xj2ZKoqzhpWLIahHMHoCectfaP4Qc89Fe+3whwA2w=;
-	b=a+Z6QtJj3SGdvArh+nKqog6MSKUVcPPMQDYU0vQEfOCvxIVwpJmwg42dJpnQjksxkRSN3l
-	8p3zard3LHycMLoAGFxgM24ERItNFtWB+POUvP3x90RZHtZ4lljSDYi5Ivl3SXEstPACqw
-	tg18P2sgHx0C0jGRydp+zn6PWo6B03w=
-X-MC-Rep: binary re single
-Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
- [209.85.128.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-691-iDa8WkjWPTe9bX2X_3G-sw-1; Sat, 5 Dec 2026 14:01:56 +0000
-X-MC-Unique: iDa8WkjWPTe9bX2X_3G-sw-1
-X-Mimecast-MFC-AGG-ID: iDa8WkjWPTe9bX2X_3G-sw_1796479316
-Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b37869f851so25052217b3.2
-        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 06:01:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qdR/Xnhl
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b00804c30aso12181671fa.1
+        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 06:04:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796479482; x=1797084282; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VgQmJoMi2mKqlK11YHhxseLSPS0CLqo90uUJxgGx6tA=;
+        b=qdR/XnhliaKcr8YriJa7O/1CXl8aWgGy0YsxBVtKPfEnlWtZ5izTykp2uOTHzCO6xg
+         QtISNMVMlkSw6mNijXVbhnD2Nm0f++l1KDFtrY1HhdzUgYey5S/+k1BWPCBCULzO3Zhw
+         TqVi4gu6in7pKJ39V3mFg9AXEuFIqODDyWHMowcpDM75PL9lh3DUaBhKt0xsxKlNAL4F
+         ILK4BcuhI3ZwnY3S2pU2AM2r8JOAfZxkfsVXeDFSc1/YTvV8fhwkKQAsxxhJ4wKPbuTP
+         d4bm2XjmdGbMrk3XLPI2XFkxbyIA1BBrCYDCS6g+tk2rWmdRab6ifV0gXJkiS7wtXfe2
+         Rlrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796479316; x=1797084116;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=12Xj2ZKoqzhpWLIahHMHoCectfaP4Qc89Fe+3whwA2w=;
-        b=FEOZykFoLbKV8vouP/SHhL1kJjp9xUpApL7lhYLOyit0b2UIc013yjLW59VLo65GK2
-         WetNKwDbs7c6wfNiFyaRxMrtO3uxj7LmfXx1IJsAr95cr4lY2jL+ACmlignXFhsMCSvv
-         RHarg/8dHdFDBTG3zmHvdufW6tsi3cEkHx3EzFaC03eryT30t1WilOTWrsqU1mgg+TYa
-         mKidGaScWkky6HWRPtnCHvHKAas9qlE3Hh5+FHvyAv3JO8Khrm2dFEZvkDboO5N8HA/c
-         u1Oj19zD53AqQ3NXqcaLrb/Kt1cpvPMTmK8qXBoNp584eGhs5yOMfLigK8EWRJ5Glv03
-         CwjA==
-X-Forwarded-Encrypted: i=1; AL+hErHfOcQZ6jhDvCpGp0ZQa/TsrAEa1oUVC+rQHrjiQX1os16wmNicdNU4Z+nwzNAKmcUTW4KkbEf2TlsTZJphQYc=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFUI+8KVd2q7ixASZIzLlcpPQMbfebhmltHfKpIl7XzhIknjRhL
-	MB9DZt/O69CvbLaQjSEc3yhEFbpTcpG/wh6rFJyKmX9skjUYv0N00p5/1/NXiaYcwRTGeD4Ruc9
-	7JnlCOZHTMJebf6PR/SM2kVrHUl6UWZe3ez5HnANCna4ok8PSM+POB7KYbalZCvZaKYNzcotxq+
-	XUj/ACnDjKKhoXYFx6LwCa97VElmqV2nxSNJ+ZlX3rG2dBC1Or/sGZbl8=
-X-Gm-Gg: AZFdTZcHE7lr+KG00ZHLo6lou8aJOoDCaQJvr0Ute/4D1s/8hRorlwmOarNFmKhv6MC
-	sd2sm5GSmSEUXLtR6wYJO6qZftTSwyzAn46pMx549HCTdlxUQwr4BF9FbxBH4nGO1XSo9qOlmMK
-	Su/i7Owx6QzxI0s7qySRbaP4liGV8NBgywxx+dZfAIniXWRNe+vlMt5pgKi7bqOwsQ46Vk4w0rk
-	U15xWLfvRcTE9sDVGkpC2puywtrggirZyArTRxSsHzXAA==
-X-Received: by 2002:a05:690c:680a:b0:8b5:6379:ea88 with SMTP id 00721157ae682-8b660d51352mr19839647b3.41.1796479315421;
-        Sat, 05 Dec 2026 06:01:55 -0800 (PST)
-X-Received: by 2002:a05:690c:680a:b0:8b5:6379:ea88 with SMTP id
- 00721157ae682-8b660d51352mr19839477b3.41.1796479314902; Sat, 05 Dec 2026
- 06:01:54 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796479482; x=1797084282;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VgQmJoMi2mKqlK11YHhxseLSPS0CLqo90uUJxgGx6tA=;
+        b=1ZauErI0ku4UfzC/0RifhfouiO+F8lG0ah8dt/sdPheESCn+5c9XagblTKMcQDasug
+         QSI2uf9l9rrp13tgaCGxhjnm+ciPggofjvir7/U8rNryFHAxl3kiU7sceOP9JsLUC/kR
+         oK9BE+elKHt9l3hF5LUPWlgSSK1miMY68kYJ7Xu6aIg77ESGMZK8VFq2Hl1IyKVrQuox
+         aSd5uUB0MsYWUF0byjFGzAI4w9mdVsG/BgmKqJYq813sKC4H/bwDuGR36JwglUMFBlR4
+         TfBlivWrX7DbQ9eMiuDb00MA9HHlPC0uNxjUa0g96UQxkzS1zNZhOIJF7NmPtVcOWP2y
+         lJcw==
+X-Gm-Message-State: AB4q+uFEgKyq0LgPfrDzfrRyz2s+xl21NjMVw7j8Ve4Sa5ihPDFohgXv
+	afxFZ9qEqS1+atfolO3/HlTqg2UunO5pKj7lm1L4k8GY+TJf3ZbgUjxpr6f4KUV+gjmyPQ==
+X-Gm-Gg: AZFdTZdgpeDtYtNwfcRIRDpAHueoyff1UiOYXuysNXVElUAEgKHNDsnxVeaYnSz6IoW
+	8+LO6RfEW6TQInq7QpyiGHVr6VD+Jgf7UbhZBqfwlDWs4q7OPmx5jNvCFHC+R/w/DTME8hUVpzW
+	+wRv2gVwypz2ymUCqzqy+S978jQf6qgUplGSrUaXwEyhoW9GHV6PYiUEwcyBSqzboELqmhLGLaV
+	OW1tYAnjoc88gBeRXe+wMI8/zsUMqqBziaLig1BF+UPYJZ/Vn3a8dyxddAx0mQbcmfYDeuXErn2
+	PET9wesylsi7fNuoAODdjwLrClhc7WGXgzS0DRmp0gY/MTu59JsClPEcShsC8yzsKoUpTHVUowd
+	8tFObhhf25+lJyLUJt7320R990YczOD+oHG2oBnjp/p8YYgw5CWX9Z+Z92g0XbPWk8DBPGyibe3
+	dZlvvys8vkcgIYT8DjPSiMVRKrFl5Mu0HPY7bG7UZfkMf5i4bLtmcr7uGKYa1ch0ME80nHyRbWy
+	a4FXO7vW88AzsGupB1Wrfjtzlj4YHNUkCZ5roYo44e5tQgiI0gTOznd0pDpEOeBpk6fSiuUPtMp
+	/OWIaTwjkicinEDrZWrVSFgDHHfKH6S6rhJ65afy0oSqjLQwmCCjPRc=
+X-Received: by 2002:a05:6512:3e1c:b0:5c1:4ede:6fcb with SMTP id 2adb3069b0e04-5c38616b8damr1155141e87.8.1796479481584;
+        Sat, 05 Dec 2026 06:04:41 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c384abe58csm1460087e87.84.2026.12.05.06.04.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 06:04:41 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+Subject:
+ Re: [PATCH net-next v8 2/3] net: cortina: Add CS7542 CPU network datapath
+Date: Sat, 05 Dec 2026 13:53:41 -0000
+Message-ID: <179647882170.6.6820387330319858360@gmail.com>
+In-Reply-To: <sashiko-outbox-251080@kernel.org>
+References: <20261204-b4-cs7542-ethernet-v8-0-4b625ce9fe82@gmail.com>
+ <20261204-b4-cs7542-ethernet-v8-2-4b625ce9fe82@gmail.com>
+ <sashiko-outbox-251080@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -89,132 +101,29 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <179637501339.1425433.12125703467334955836@skku.edu>
-In-Reply-To: <179637501339.1425433.12125703467334955836@skku.edu>
-From: Andreas Gruenbacher <agruenba@redhat.com>
-Date: Sat, 5 Dec 2026 15:01:43 +0100
-X-Gm-Features: Aa3M54ob8Gx58qiZB4_tMJ1IpMV3jriCH3OebiUU0ALpsUNTmt4rDgFSlhEr8Ag
-Message-ID: <CAHc6FU5aPRJoYDOR+2S8a025_S2sOfY-Oqd5-s_rA9CYajNLng@mail.gmail.com>
-Subject: Re: [PATCH v4] gfs2: validate log descriptor tag counts during replay
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: David Teigland <teigland@redhat.com>, Steven Whitehouse <swhiteho@redhat.com>, 
-	sashiko-reviews@lists.linux.dev, gfs2@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 1rN-MiZHdhdfbVIsd00UO1KMFN7pUd3FfyTAsN1dAag_1796479316
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
 
-On Sat, 5 Dec 2026 at 09:22, Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
-> Journal replay trusts ld_data1 as the number of metadata or journaled-data
-> tags stored after a log descriptor. A corrupt journal can advertise more
-> tags than fit in the descriptor block, making the replay scanners read
-> beyond the buffer.
->
-> Validate the format-specific tag capacity and the exact descriptor length
-> before the replay-pass check. Besides protecting the tag scan in pass 1,
-> this prevents pass 0 from advancing with an invalid or zero ld_length.
->
-> Apply equivalent consistency checks to revoke descriptors. A zero revoke
-> count underflows while scanning, and a count that does not match ld_length
-> makes replay consume the wrong number of log blocks. Compute the number of
-> revoke blocks without overflowing the rounded-up numerator so an on-disk
-> count near U32_MAX cannot appear to fit in one block.
->
-> Fixes: b3b94faa5fe5 ("[GFS2] The core of GFS2")
-> Fixes: 18ec7d5c3f43 ("[GFS2] Make journaled data files identical to normal files on disk")
-> Suggested-by: Andreas Gruenbacher <agruenba@redhat.com>
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> Changes in v4:
-> - Use an overflow-free block-count formula and validate the revoke case near
->   U32_MAX. This addresses the Sashiko AI review:
->   https://lore.kernel.org/all/sashiko-outbox-249266@kernel.org/
-> - Keep the revoke descriptor checks added in v3 at Andreas Gruenbacher's
->   suggestion.
->
-> v3: https://lore.kernel.org/all/179636379461.1106205.14894674361180500595@skku.edu/
-> v2: https://lore.kernel.org/all/179632380570.3852104.9882872917590234700@skku.edu/
-> v1: https://lore.kernel.org/all/179620509057.2012504.1338760759852960966@skku.edu/
->
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
->
-> A reproducer is available on request.
->
->  fs/gfs2/log.c  |  2 +-
->  fs/gfs2/lops.c | 21 ++++++++++++++++++---
->  2 files changed, 19 insertions(+), 4 deletions(-)
->
-> diff --git a/fs/gfs2/log.c b/fs/gfs2/log.c
-> index d6876d2091c9..8dbebb432ac2 100644
-> --- a/fs/gfs2/log.c
-> +++ b/fs/gfs2/log.c
-> @@ -58,7 +58,7 @@ unsigned int gfs2_struct2blk(struct gfs2_sbd *sdp, unsigned int nstruct)
->         if (nstruct > first) {
->                 /* Subsequent struct gfs2_meta_header blocks */
->                 second = sdp->sd_inptrs;
-> -               blks += DIV_ROUND_UP(nstruct - first, second);
-> +               blks += 1 + (nstruct - first - 1) / second;
->         }
+Thanks for the review. v9 disables netpoll for the shared TX ring,
+takes a reference on each port's DT node until after phylink teardown,
+uses GFP_KERNEL for the probe-time RX pool, and uses DEV_STATS_INC()
+for the error and drop counters.
 
-gfs2_struct2blk() is awful in several ways. I've cleaned that up and
-applied your patch on top.
+The linear and scatter-gather TX paths share the descriptor helper and
+write the DMA words in little-endian order. The head is published once,
+after the complete frame has been mapped. Updates to head, tail and
+fault use WRITE_ONCE() to pair with the lockless reads. The shared lock
+still protects mapping and completion against per-port TX and teardown.
 
->         return blks;
-> diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
-> index 657edd406dd1..e08d221f038c 100644
-> --- a/fs/gfs2/lops.c
-> +++ b/fs/gfs2/lops.c
-> @@ -790,7 +790,12 @@ static int buf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
->         u64 blkno;
->         int error = 0;
->
-> -       if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
-> +       if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
-> +               return 0;
-> +       if (blks > buf_limit(sdp) ||
-> +           be32_to_cpu(ld->ld_length) != blks + 1)
-> +               return -EIO;
-> +       if (pass != 1)
->                 return 0;
->
->         gfs2_replay_incr_blk(jd, &start);
-> @@ -925,7 +930,11 @@ static int revoke_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
->         int first = 1;
->         int error;
->
-> -       if (pass != 0 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_REVOKE)
-> +       if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_REVOKE)
-> +               return 0;
-> +       if (!revokes || blks != gfs2_struct2blk(sdp, revokes))
-> +               return -EIO;
-> +       if (pass != 0)
->                 return 0;
->
->         offset = sizeof(struct gfs2_log_descriptor);
-> @@ -1000,13 +1009,19 @@ static int databuf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
->                                     __be64 *ptr, int pass)
->  {
->         struct gfs2_glock *gl = gfs2_inode_glock(jd->jd_inode);
-> +       struct gfs2_sbd *sdp = GFS2_SB(jd->jd_inode);
->         unsigned int blks = be32_to_cpu(ld->ld_data1);
->         struct buffer_head *bh_log, *bh_ip;
->         u64 blkno;
->         u64 esc;
->         int error = 0;
->
-> -       if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
-> +       if (be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
-> +               return 0;
-> +       if (blks > databuf_limit(sdp) ||
-> +           be32_to_cpu(ld->ld_length) != blks + 1)
-> +               return -EIO;
-> +       if (pass != 1)
->                 return 0;
->
->         gfs2_replay_incr_blk(jd, &start);
->
+RX now uses the refreshed XRAM write pointer. The IRQ handler still
+acknowledges the latch, so a stale latch can cause an extra empty poll.
+The current RX lock and jumbo skb allocation are retained. The receive
+path copies from a persistent DMA pool, and transferring those pages
+to the stack would also require changing how the pool is replenished.
+
+The DRR bypass command addresses the port shaper, so v9 issues it once
+per port, outside the queue loop. The per-queue DRR enable commands and
+the existing LT/ST programming are retained.
+
+I'll post the full v9 series separately.
 
 Thanks,
-Andreas
+Fil
