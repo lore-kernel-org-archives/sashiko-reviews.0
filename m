@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796488861;
-	b=2uuU7YpPXmJj5ogTlFIZGEV5PvpoiXtFvcEy+j/9oHntq0RiRTxbAWXj6eUtxwRnGChy
-	 WeoXFZOElwrpYWS3feA26MYvqE8228Ay8wGpDUWxvmHyjYFNS2dSxMRdsSFV+pB6MrTVi
-	 X71ZaO467Z9Xt5pMOwdluDcChajqaowepqv+h4SC6a+Scf75LAKu+9HrocKAbWSfrkLwe
-	 9MpCqpEKhJ2h5NJpBS715RJ4wnsTLQmsfRknbNoW3Y6UaSpzamn+v3FJUubkuybPI+T6e
-	 I6ZckIiOjBchI+4yRI774dCduT7CD8qeAZXYfa+zz7h7I822p80XxKDjYmY2taw5ZcA==
+	t=1796488927;
+	b=YfmHV/euVZmw15SOfBIgECeiNRVoQEdPZomjeuhqHsxm1whPDoAcDnKLg6+G2GhWAX4N
+	 oyi3yvAisr3SCGAQSpqQwGva0ije46/kSA3Pfr5CQENLLn0r7j6hSFUdY+0iFCYLnH8FJ
+	 CzjtVl9awlOE1savoJ2NMc5VaOYjrRWnmtNQduAQVEnVcSAwSy1z0RjvqlmV7zq/Grcej
+	 /xHARcZsj4WQLaB725mrtmJyhBYHTvYvKko+6Bg7siuC8WFl2JwDaFfJH0apdI2R9u3iA
+	 RNf7ELptQpbVf2H0MZ5P3UzdnovDV8s5crbud/4T63Qc7O0e5GTU341PeftPaIsld3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796488861;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=sdVKaBvyAmpnX70/QIz2bRVKYdWape8k29Gu9pxi1YI=;
-	b=lO6nkxH+U2wwcPpF81er/YiLb84iRvvOZJS06yEIDiaxDSftvCh317IILm7kEzvU9auQ
-	 HfnftHy3H6yPm2Y0RRhTJxBsonxJXm16phzgABmYtycdGI55NRHNeSC2CWh06TAg+b43L
-	 njdu1CwStL3L6jiSi0fL6gdrW2AEbViFqPtuddN/X6lWxJsv8PJlC+FbCUx/WUpgWAnM0
-	 V4CziJNIz9Y8TsepMY0f+GW3zpeiWG2dptWv4wW+n80KPrv67CoB2UgW7f1IKs7Zgd7Bm
-	 N/2AX7qkL60xgFzxg/6PzaKs6wkILm47CSFhUn7INvXkYDiaH6yvYhbqzBkm5YK0Y4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796488927;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Fkpo3CQB2LtdGcWjUfmPi/uMYgFcJkkjbEYeEl1LSc4=;
+	b=WT/5eom94u7nfmkgGJlxSejsTsf2R8AMSPsBRTBCampwKLkSVhGFrIwc66vAZEqwimRa
+	 AIA1P0uARUNBk4Im/ACj4FlJTgQ/FuZGcGjhfpFqjh4y9mGeLk8asLPhFLxlClDovnPx1
+	 RS+DQcCwQ1cyRzK011i260+cvTKZQ+GAANoQMYqNNhEit8nZ0F+tuGBTflB6Q9ViMMsHZ
+	 ShuZQOP5dTIbYqHci1aaawMDdgGcWcx1r7Eh5r0K72B19ltDcuvVjRfYvH/w3ySwAbGxH
+	 naY9yJSH909O1+rUtxtfw9h45BYSBlDcynbMXjSfgofTyJdebGbTrx1c2+6exzeah9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gnu.org;
-	spf=pass smtp.mailfrom=gnu.org;
-	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=VnWg0kLT;
-	arc=none smtp.remote-ip=209.51.188.92
-Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brtlaCBF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D41606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 16:41:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19D41606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A625D606A31F;
+	Sat,  5 Dec 2026 16:42:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=VnWg0kLT
-Received: from fencepost.gnu.org ([2001:470:142:3::e])
-	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.90_1)
-	(envelope-from <j@gnu.org>)
-	id 1xZsoj-0007z7-7T; Sat, 05 Dec 2026 11:40:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
-	s=fencepost-gnu-org; h=MIME-Version:Date:References:In-Reply-To:Subject:To:
-	From; bh=sdVKaBvyAmpnX70/QIz2bRVKYdWape8k29Gu9pxi1YI=; b=VnWg0kLTKU2vF5rw0d9u
-	DoFjx5ZFTJ4jrb7CRmhYt99mSh94ZL9PUksLeeldUiOTTTyuubiKe6wGMVj6H/28l3RrAy3e7ngsR
-	/gBIDSzs4kPXRt209l5uHvMiRH6G6vm9n7/LML/V3qw2gSUL3jUg4/GB2RxyY5QdERbvb5MzeUZqZ
-	nLg4KAHE6X9B6nl+Eh9v98NAYnclqI5HJ2g9v/YssojQHKRIOX6zxSvmlJUr7NziNEHe2GiJe0Cwa
-	r4Q7OXgrnFXrkC5Jf/z8xJZeOe1TM+KN1D1F026OuxxL8wYg0+A2E48qCv9MiThyd9mZInr3C1T7K
-	QKHU1gGhbG8sKA==;
-From: Anush V <j@gnu.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH] drm/fb-helper: Keep blanked outputs off across restore
- and hotplug
-In-Reply-To: <sashiko-outbox-251630@kernel.org>
-References: <875wx7rfwp.fsf@gnu.org> <sashiko-outbox-251630@kernel.org>
-Date: Sat, 05 Dec 2026 22:10:45 +0530
-Message-ID: <87mrqjhe9e.fsf@gnu.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brtlaCBF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4AB21F0092B;
+	Sat,  5 Dec 2026 16:42:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796488927;
+	bh=Fkpo3CQB2LtdGcWjUfmPi/uMYgFcJkkjbEYeEl1LSc4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=brtlaCBFNZARzUM1twdKV1svLfwkPq0ky22c8guzCiY4NZMLf9T8lLp66h8gccERP
+	 FxQzAmG6/13+vrF3ZvLM87G2XrLEZpBsKHAGR+UDBbJ94bMl7gcXU/YOJMUPYvlVub
+	 Sy48sa/FDYSYxsZQYRsra/DMSpd8brunlMTFzzltGziBYow4KiumR7vUCWmaNDqh0l
+	 KYHqrTMl1XQCdB4jeOSfT01dHSvEVVXrsJ/6qGjrVRVYcIZwUgGPsn4bvBMwu08Hbp
+	 qpyc8GjMXTqHeIEz1pXrybfqqA04A0VHqlJEIpbhyHWXoUFIqIraCJkcEamSxehgxn
+	 aKnuEtth+HpXg==
+From: SJ Park <sj@kernel.org>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Quanmin Yan <yanquanmin1@huawei.com>,
+	Aveline Noir <jm5905938@gmail.com>,
+	sashiko-bot@kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: Re: [PATCH v3 0/4] mm/damon/paddr: prevent address wrap in action walks
+Date: Sat,  5 Dec 2026 08:41:58 -0800
+Message-ID: <20261205164159.91929-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1796405525.git.kyuwon.cho@skku.edu>
+References: 
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -63,38 +64,79 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-> From: sashiko-bot@kernel.org
-> Date: Sat,  5 Dec 2026 14:31:21 +0000
+On Sat,  5 Dec 2026 10:52:00 +0900 Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
 
-> Should the forced restore branch reset fb_helper->dpms_mode to
-> DRM_MODE_DPMS_ON on success?
+> The four physical-address DAMOS action walks advance a page-aligned cursor
+> by PAGE_SIZE or folio_size().  If the physical end of a region is near
+> PHYS_ADDR_MAX, either addition can wrap the cursor to zero.
+> 
+> Depending on where the wrap makes the loop restart, and on the folio
+> states and sizes in the address range, the walk can repeat multiple times.
+> In the worst case, it can be infinite.
+> 
+> As a result, kdamond can affect unexpectedly much memory and consume
+> system resources.  Users cannot stop it because the busy kdamond does not
+> respond to DAMON sysfs input.  Regions ending near PHYS_ADDR_MAX are rare
+> in practice, but the consequence is severe.
+> 
+> Calculate each converted end once before its loop and saturate every
+> PAGE_SIZE or folio-size advance at that end.  Keep the fixes split by the
+> commits that introduced the walks so they can be backported independently.
+> 
+> ---
+> Changes in v3:
+> - Restore the impact description, including the indefinite repeat, using
+>   wording suggested by SJ Park.
+> - Hoist each end calculation before its loop and fold the separately
+>   posted endpoint optimization into the fixes, as suggested by SJ Park.
+> - Correct the Fixes tags after SJ Park noted that the pageout tag was too
+>   new.  Aveline Noir identified the commit that introduced the pageout
+>   walk.
 
-Yes. v2 sets it at every forced restore, whatever the commit returns,
-as the field records what fbdev asked for rather than what the
-hardware did. The outputs then stay lit through the delayed hotplug
-that sysrq's restore runs, where v1 turned them off again, as you
-describe.
+Thank you for doing the revisioning.
+> 
+> The separate endpoint optimization can be dropped:
+> https://lore.kernel.org/all/179636379461.1106205.7227742056101745798@skku.edu/
+> 
+> The v3 plan discussion:
+> https://lore.kernel.org/all/179640027323.1616253.15840107925779563493@skku.edu/
+> 
+> v2:
+> https://lore.kernel.org/all/179636379461.1106205.17118044826561378975@skku.edu/
+> 
+> v1:
+> https://lore.kernel.org/all/179614474316.1073623.13833808548597202010@skku.edu/
 
-> Can drm_fb_helper_dpms() latch fb_helper->dpms_mode even when
-> drm_client_modeset_dpms() fails with -EBUSY?
+From the next time, please add changelog for all previous versions, like the
+doc [1] suggests.
 
-It can, and with v1 the close in your scenario turned the outputs off.
-In v2 the switch back to KD_TEXT forces a restore, which now sets the
-mode to on, so the close leaves them lit.
+> 
+> The issue was found by an LLM-guided test generator that we are
+> developing as a research prototype.
 
-> Updating fb_helper->dpms_mode only when drm_client_modeset_dpms() returns 0
-> would avoid latching a failed blank request.
+Forgot saying this to the first version.  Knowing this kind of context is very
+helpful for reviewing.  Thank you.
 
-It would also lose requests fbcon has acted on. In KD_TEXT, fbcon
-counts a blank or an unblank as done even when a program holding the
-device, such as fwupd, makes its commit fail, and the restore at that
-program's close is then the only commit left to apply it. With the mode
-updated only on success, that close lit the outputs after a refused
-blank, on a console counting itself blanked, and left them dark after a
-refused unblank, on one counting itself unblanked, which keypresses
-can't wake either. v2 keeps recording the mode, and a comment says why.
+> 
+> The sysfs test case was posted in the v2 discussion:
+> https://lore.kernel.org/all/179640027309.1616249.12163670586345074790@skku.edu/
 
-v2 is "[PATCH v2] drm/fb-helper: Keep blanked outputs off across
-restore and hotplug", in a new thread.
+Appreicate sharing of the reproducer, too.
+
+All looks good to me.  For the series,
+
+Reviewed-by: SJ Park <sj@kernel.org>
+
+This patch is applied to damon/next [1] tree.  I will repost it soon (~1 week)
+as an mm.git merge request.  So, no action from your side is needed for now.
+
+[1] https://docs.kernel.org/process/submitting-patches.html#commentary
+[2] https://origin.kernel.org/doc/html/latest/mm/damon/maintainer-profile.html#scm-trees
+
+
+Thanks,
+SJ
+
+[...]
