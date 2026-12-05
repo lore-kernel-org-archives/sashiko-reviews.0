@@ -1,67 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.183
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796504648;
-	b=pMR4mKN2SA/V4eU8UbP4y6CAEmhCCGbC4dxQ/F+9amUozY+AoHNLu3J2XnKfHegXejHg
-	 Q7z8e9h6siBfjXx0qZ7gjJbQdoJ+NjW/aPXnQOmv0DS34fAplcgzfpqcasOUlUIc3X9EC
-	 ZNpvo8kT/Sz931Qlatznx0jLsFbQ+FeX+mNwXodZf1+mXhsYUB+4L0jB0V4GR/l3P1i5f
-	 2L8KA77ITtShZZKAwayeluPBWoaZXCirRfLEDQWUGFSPsi+imVOerbp/woyQSCwI5tVZ8
-	 m2PVIlyGwPxkuaLCFqvF56ZdaMNGnv//mk21uPF+4+TTrqeeLTHHoSwpWAwlEjektMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796504648;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pAO6JIhHzSStBUCaMlKpWw5r4EaqYMK8sRJMFZxU1OU=;
-	b=Y/W4oyDw9KOhx2wCVbwYPs7xI55BKTkw+xkbRYjbvAcHCw/wxfNZZ0jtdYJuie3eFrkm
-	 UC/FhPo4VnX3RIKe5Ni8unFPz+kN3xr6cISHion4WhdRHPJrf9TMjWYd3pWJ+1cQbBS4c
-	 +5CtbSFpaxMdGzJPDeMEvR7qmgQE45CqpjJK71HqEuFnuE6NLNDno5JF/FWFOCY9bAu91
-	 qvw8FewP7JkvA8pc/Miv9GYpqgQ81VcnOpe6IHmOausZf71peGpjZQDDnPjBvLnVYNoaA
-	 axeNnKT9S0Hn0LpQgDdjt+QN3qw0hzk3X9LsT8ebVdSvrmlnpqpEBaM8To2UF6ClMlw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L2UZlx67;
-	arc=none smtp.remote-ip=95.215.58.183
-Received: from mta1.migadu.com (out-183.mta1.migadu.com [95.215.58.183])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796507210;
+	b=0/9bwZN9I/sP1RaOucyEAIVeSxjnMlKot7H+3EDxre4ZPoh21AvMzbN5tG5by9SkBl+q
+	 ke8cRCY39SQt9zx7UjQNWgJtWrWDrzVMGlLeGp/B4XZj2ZIJefNakCFhIqlZnqPe+II+v
+	 WFKOVcBv0L0023i4eHlS3YfzHLIfT8sXD/MqYIryF2BNJlkUBEbdMX0Bqm4HCryoTsc5a
+	 LAbV/I7Q6zVe0PCDMLgNnu9iaoigseg7uJX/CXvOSillUVHgoRfzaoUCC6r8PcPg27WuI
+	 Z4YVoWAmIhgwyuNTBydyZcT7Bv3YHtV5u9q7X5gvvrxwy9jZNeHZq/o4GuhxSYfeUWg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796507210;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=qgyBf07kgX7f0zDCN/W/pbp4UV62B4m8s1NQNp5yRl4=;
+	b=qXSCOmSOMEL9Z/d3w+ZbtL9mjgyyGbTzdGV/W+X3FkUaONz+ELmi0njXyRYtDq3kLB1N
+	 8Wlz5hbRtKWT7hJRWGNUUAmzKEqKSmx5pxnv4gbyG7Z0+DxiKoY7zBwUYiQ8te280smLG
+	 OOGnBMsNdxd0Pdw/uAWSAFy3/cq3j05tmAGlnv19R3Q5u1YWfmb8eCdGkelbPPv7xJKT3
+	 UKdUz2M4KQWJzPf61DXeNfWT2ttAbHZAqkMl7EI/gmpvZSstYDQ+dIlFm/Pc8V8J10rSm
+	 Goc9Apf+sZu2NSb9MgLyMm3ev6OPIMDPOAFk0nvDUMdM1Uzw14VN6qdGhKKmRYpWc1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Rql8l4B2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85174606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 21:04:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85174606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D68A606A322
+	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 21:46:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D68A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L2UZlx67
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=pAO6JIhHzSStBUCaMlKpWw5r4EaqYMK8sRJMFZxU1OU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796504645; v=1; x=1797109445;
- b=L2UZlx67g5Kjuj2VX/h8LoSHKWrfSPjcS3/pN0boMZBbnZ9GDR/qTipgMvG4JFEbofRQo1Vg
- 0SaXXjLY7lOqR1GtoD5uNtoipDW0EzjPgqMiqQlpRA7q7MGeyOmfkd2Q6oSr14n0mjwQ6Uv/fSN
- Wjo97YKOoWBCutmtOG0j1FqU=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 05b36ef1c67d3266;
-	Sat, 05 Dec 2026 21:04:05 +0000
-X-Mizu-Trace-ID: 05b36ef1c67d3266
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 5 Dec 2026 13:04:01 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: sashiko-reviews@lists.linux.dev
-Cc: Tejun Heo <tj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Suren Baghdasaryan <surenb@google.com>, 
-	"T . J . Mercier" <tjmercier@google.com>, Usama Arif <usama.arif@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, linux-mm@kvack.org, Espen Tveit <espen.tveit@outlook.com>
-Subject: Re: [PATCH v3 12/12] cgroup/freezer: don't hold cgroup_mutex for
- cgroup.freeze
-Message-ID: <axR6pslefJKZYSE7@linux.dev>
-References: <20261204184041.1489976-1-shakeel.butt@linux.dev>
- <20261204184041.1489976-13-shakeel.butt@linux.dev>
- <sashiko-outbox-251809@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Rql8l4B2
+ARC-Seal: i=1; a=rsa-sha256; t=1796507205; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=HK151i/KGXWBHrBMD7vyFXIxkq2f2W7xObWgnDmHZaL0wnG3RaWlK+zeWBwMG2WAPPxQOEeBIin9pgJu6vf+OFnhwH2/gx0UACf5KhhS5ccRP8b23+uCEKl+fw5VoVkG3ZUjUsMEEuu+qcTBjQyd00BnLB0QFNdbRReCdAQLN28=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796507205; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=qgyBf07kgX7f0zDCN/W/pbp4UV62B4m8s1NQNp5yRl4=; 
+	b=jVTsRLeYZFdoQ//fNuZmEy9qrDBjPoRijvKXj6CwYQdpnRAzK1RBitN5r0i13K51p6lt6rrXu3AigvHXYxlAZEHL1OjW0+8imb/oq0KwVWDSUtRlHkDG7dERTA6e1iaqwliLaQbHDcd2MK+LOCH+8EQ9043vSPb3IkHLyc5k9j0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=Rql8l4B2EKDNrvwO/rvWNjgjx00v5xOUr5sTXiotbWWddg2bV46wHIu7PyFZGuB3OcCR7FsbRq73PINbxwhcWtrD/zrKmgyakoTzPA7JBHhAvcb44qfo6z8oP2RxLBEJ7EneE6Grk/2fP3X0E56xKhlFZ28NBzVIJx/nyyZ7iGB+q3jVWTwKejD1FGwhjrUABZCU/Hb5JBGoQoFYj6DuuBAFpd53ZoV3UnT59YH8ibZEZ8HLZhaxRTM9bPj5Hf9K78/4MdFdBMTnCFs1UXcdUYtwypZ+ciVyA5uXOqVIE3A4UNUIAL2iu9vD4xBhv0b4utuT+n8t+YGq/BUjoOUqpg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=qgyBf07kgX7f0zDCN/W/pbp4UV62B4m8s1NQNp5yRl4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796507202081366.228908629858;
+	Sat, 5 Dec 2026 13:46:42 -0800 (PST)
+Message-ID: <6d62057cd97f857ad162a079e6ced3c1389e56c3.camel@rong.moe>
+Subject: Re: [PATCH v7 10/13] HID: haptic: Decouple from hid-multitouch and
+ support other devices
+From: Rong Zhang <i@rong.moe>
+To: dmitry.torokhov@gmail.com
+Cc: linux-input@vger.kernel.org, sashiko-reviews@lists.linux.dev
+In-Reply-To: <sashiko-outbox-251849@kernel.org>
+References: <20261206-hid-haptic-kmod-v7-0-3eea47035836@rong.moe>
+	 <20261206-hid-haptic-kmod-v7-10-3eea47035836@rong.moe>
+	 <sashiko-outbox-251849@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 05:41:37 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -71,58 +69,172 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-251809@kernel.org>
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-On Sat, Dec 05, 2026 at 06:42:26PM +0000, sashiko-bot@kernel.org wrote:
-[...]
-> [Severity: High]
-> Can skipping !cgroup_is_populated() here leave CGRP_FROZEN permanently
-> stale if a cgroup becomes unpopulated between pass 1 and pass 2?
-[...]
+Hi Dmitry,
 
-Espen reported this race as well and also found a thaw race: the first
-pass clears CGRP_FREEZE, but CGRP_FROZEN is only cleared when the second
-pass gets to the cgroup, so a task that moves in between runs in a
-cgroup that still reports frozen.
+On Sat, 2026-12-05 at 19:08 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] HID: haptic: input_ff_create() clobbers dev->event and breaks
+>   EV_LED output
+> - [Medium] HID: mt_input_mapping() drops HID_HP_SIMPLECONTROLLER manual
+>   trigger report
+> - [Medium] HID: haptic: hid_haptic_check_prerequisites() misses
+>   hid-multitouch stylus
+> --
+>=20
+> commit d155e51e55b92ebbcc18762778f9eccc7eddda48
+> Author: Rong Zhang <i@rong.moe>
+>=20
+> HID: haptic: Decouple from hid-multitouch and support other devices
+>=20
+> This commit decouples hid-haptic from hid-multitouch by adding fallback
+> input device selection based on whether the Simple Haptic Controller is a
+> Collection Application or a Collection Logical, and logs an info message
+> when the haptic force-feedback device is connected.
+>=20
+> Link: https://usb.org/sites/default/files/hutrr63b_-_haptics_page_redline=
+_0.pdf [1]
+> Link: https://learn.microsoft.com/en-us/windows-hardware/design/component=
+-guidelines/input-haptics-implementation-guide [2]
+> Link: https://learn.microsoft.com/en-us/windows-hardware/design/component=
+-guidelines/haptic-pen-implementation-guide [3]
+>=20
+> > diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
+> > index 40bb641fc1f5d..aae4ff1f0ccaa 100644
+> > --- a/drivers/hid/hid-haptic.c
+> > +++ b/drivers/hid/hid-haptic.c
+>=20
+> [ ... ]
+>=20
+> > @@ -566,19 +567,55 @@ static int hid_haptic_init(struct hid_device *hde=
+v, struct hid_haptic_device *ha
+> >  static int hid_haptic_check_prerequisites(struct hid_device *hdev,
+> >  =09=09=09=09=09  struct hid_haptic_device *haptic, struct hid_input *h=
+i)
+> >  {
+>=20
+> [ ... ]
+>=20
+> > +=09if (haptic->manual_trigger_report->application =3D=3D HID_HP_SIMPLE=
+CONTROLLER ||
+> > +=09    hdev->quirks & HID_QUIRK_MULTI_INPUT) {
+> > +=09=09if (list_is_first(&hi->list, &hdev->inputs))
+> > +=09=09=09return 0;
+>=20
+> [Severity: Medium]
+> Can a standalone HID_HP_SIMPLECONTROLLER collection on a hid-multitouch
+> device reach this check if its mt_class does not set export_all_inputs?
+>=20
+> In hidinput_configure_usage(), device->driver->input_mapping() runs
+> before HID_UP_HAPTIC is dispatched to hid_haptic_input_mapping() and
+> ignores the usage on a negative return.  When export_all_inputs is false
+> (e.g. MT_CLS_DEFAULT), mt_input_mapping() rejects HID_HP_SIMPLECONTROLLER=
+.
+>=20
+> As a result, haptic->manual_trigger_report remains NULL and
+> hid_haptic_check_prerequisites() fails with -ENOENT, leaving haptic
+> force-feedback uninitialized on those devices.
 
-> [Severity: High]
-> Can an exiting task finishing in a dying child also depopulate a parent
-> between pass 1 and pass 2 and leave its CGRP_FROZEN permanently stale?
+Ack.
 
-This one is new and the fix I am working on will handle all three cases.
-More specifically the first pass updates the frozen state of every cgroup
-it changes, in the css_set_lock section that changes CGRP_FREEZE. The
-first pass also emits the trace event, so the duplicate event is gone
-too. Marking only the populated cgroups would fix the two races above,
-but not the thaw race.
+>=20
+> > +=09} else {
+> > +=09=09list_for_each_entry(report, &hi->reports, hidinput_list) {
+> > +=09=09=09if (report =3D=3D haptic->manual_trigger_report)
+> > +=09=09=09=09return 0;
+> > +=09=09}
+> > +=09}
+>=20
+> [Severity: Medium]
+> Does requiring exact pointer equality against haptic->manual_trigger_repo=
+rt
+> miss the stylus hid_input on composite Windows 8 touchscreen and haptic p=
+en
+> devices bound to hid-multitouch?
+>=20
+> In hidinput_connect(), input reports are mapped before output reports.
+> For a HID_DG_PEN application containing a HID_DG_STYLUS physical
+> collection, mt_input_mapping() overwrites hi->application to HID_DG_STYLU=
+S
+> while leaving report->application as HID_DG_PEN.
+>=20
+> When manual_trigger_report is mapped next under HID_QUIRK_INPUT_PER_APP,
+> hidinput_match_application() compares hidinput->application
+> (HID_DG_STYLUS) against report->application (HID_DG_PEN) and puts
+> manual_trigger_report on a separate hid_input.
+>=20
+> That separate hid_input is either discarded by hidinput_cleanup_hidinput(=
+)
+> (dropping haptic force-feedback) or populated with only BTN_STYLUS by
+> mt_input_configured() (attaching FF_HAPTIC to a separate input device).
+>=20
+> Matching report->application against
+> haptic->manual_trigger_report->application,=C2=A0
+>=20
 
-> Does holding global css_set_lock across cgroup_freeze_task() create heavy
-> lock contention when freezing or thawing a populated cgroup?
+I've said again and again: such haptic stylus does not exist.
 
-It costs some speed, but the lock keeps the task's cgroup from changing
-while its state is set. I plan to read the cgroup under siglock instead,
-in a follow-up: a migration sets the task's state under siglock after it
-changes the task's css_set.
+That being said, I will take this approach because it eliminates the need
+of iterating hi->reports.
 
-> Can 32-bit cgroup_freeze_seq wrap around to 0 and collide with walk_seq?
+> or avoiding the mismatch in
+> hid-multitouch, would attach force-feedback to the stylus.
+>=20
+> [ ... ]
+>=20
+> > @@ -586,17 +623,22 @@ static int hid_haptic_check_prerequisites(struct =
+hid_device *hdev,
+> >  static int __hid_haptic_input_configured(struct hid_device *hdev,
+> >  =09=09=09=09=09 struct hid_haptic_device *haptic, struct hid_input *hi=
+)
+> >  {
+> > +=09bool driver_integration;
+> >  =09int ret;
+> > =20
+> >  =09ret =3D hid_haptic_check_prerequisites(hdev, haptic, hi);
+> >  =09if (ret)
+> >  =09=09return ret;
+> > =20
+> > +=09driver_integration =3D haptic->input_dev =3D=3D hi->input;
+> > +
+> >  =09ret =3D hid_haptic_init(hdev, haptic, hi->input);
+>=20
+> [Severity: Medium]
+> Will hid_haptic_init() break EV_LED output now that hid-haptic can attach
+> to generic HID input devices such as composite keyboard and haptic device=
+s?
+>=20
+> hidinput_allocate() sets dev->event =3D hidinput_input_event, which handl=
+es
+> both EV_LED output and EV_FF (by delegating to input_ff_event()).
+> However, hid_haptic_init() calls input_ff_create(), which unconditionally
+> overwrites dev->event with input_ff_event().
+>=20
+> Because input_ff_event() returns 0 for non-EV_FF events, all EV_LED outpu=
+t
+> such as Caps Lock or indicator LEDs is silently dropped on the attached
+> input device.  Restoring dev->event after input_ff_create() would keep
+> EV_LED working.
 
-Yes, after 2^32 writes. With the change above, a stray visit only sets
-each task to the state of its own cgroup again, but I plan to make both
-64-bit anyway.
+@Dmitry, what do you think about this?
 
-> Should pass 1 check cgroup_is_dead(dsct) before acquiring css_set_lock?
+While backing up dev->event and restring it after input_ff_create() will
+fix this, I believe the correct semantics should be:
 
-Yes.
+input_ff_create() {
+=09...
+=09if (!dev->flush)
+=09=09dev->flush =3D input_ff_flush;
+=09if (!dev->event)
+=09=09dev->event =3D input_ff_event;
+=09...
+}
 
-> Can this unbroken rcu_read_lock() stall RCU grace periods or trigger
-> softlockups on large or deep hierarchies?
+If you ack on this I will add a patch to the series with the change,
+otherwise I will restore dev->event in hid-haptic.
 
-On kernels without preemptible RCU, yes. We can pin the current cgroup and
-calls cond_resched() when needed.
-
-> Does pass 2 still perform an O(N) walk of all immediate children when the
-> entire subtree is empty?
-
-Yes, we can skip the second pass when the cgroup has no tasks.
+Thanks,
+Rong
