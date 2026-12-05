@@ -1,80 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796488262;
-	b=TzHsZk33smdsQtLjjFEBsnVHI06P+SfHzG67AXOk4tcIseTSqpnkMCRPCM2FCH/F0vWh
-	 l85hzEPyBDSMjtNGW2A5BI5NSGaUhhFEPV+5i/ZHPjZwKoIVLSSAt4GyQshNqD2r0hYw9
-	 pzWN8deybLycj0pz0OnD2ukizl7aYbKNjPNO5kIAWhGhz0InL1KJxXWnlX2VGbvIqwTvg
-	 3NrQLydYS+nGLI7lz4g+pjD3yrsGp2MheFjH4bC1y7ybkP7tnb7rD/ASczGIUc98tfzTp
-	 W7y95Nt5sKInAF0LnoOva5YsNK7/0JGKxswTnWwxRsI52x0cjcaennBLzeBQIFsisag==
+	t=1796488286;
+	b=y7kY0ykLzuiOcA3A/NF3eJrdAeKAouXALAHqdG10N6GpzPUcqHJqzs+AK2gSnN08Dzjg
+	 x54F+87J2qifYHGzdk6TWtePo8XKMDVkkRhfHGJKa7fsVjnAg9M4m75YqyyTX6QUFNyDR
+	 IAXUKeJW9fp+Qn23sek5SvFRbh+uO+I4L9j+BkI7dzoybU2u80JMT7TVy96V0B4me40mk
+	 8IvpgsCDzsDri7SdENV9sirwkuxr0SA9Xk7jTWQfBX9VwqRpBQhyYm3rjUF6K5t06hY1z
+	 HKxc7mwa6LTrspgLPjpNQpAOyUhsA7tQd+q/N1fZlbX50nt7sRcFbyArfh/bUBDQWPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796488262;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:X-Source:
-	 X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=WPO/fdz6Ovypt6NfJeMzttSR0o31QNHHmJ4wZqr67ZA=;
-	b=Z5ZxM5iwFoF1z+eDEDUIO8z7iVZkujSf0KycRAbWI5916ImnRwvoycJQeEyUU4KtPU2C
-	 yUYgnebL1L90hVh2auDaPK+43W9uMdSxQnZVHF20GV+rvnIPTf5/nlA52jrsaDZTZfCWj
-	 W0rVGPepjyyZcjyHrxkY8Q8/HOA21QVWe+pz9S8DUd1P3i2uxBXHZJ3vVBlYk/3/Tk/AE
-	 L0YLrvlguFOStv3eCRFV/VPFYpAGn0ENbRU/azE2MKXaFmnuILfkcBF0U1EBMpRRA0NMX
-	 uPWt6ZqsgAPatXZ1mmxQjgLIca4W+Jcq862Lc9WJXgUfAZ8MLNq9VTlHHR2fJ+R9hkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796488286;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=FgM5kJz/KfoERuQmtyCR3W+iHAEPLNAPXnrN2U9ZNX4=;
+	b=CN43u5+WRO8QQguESopKNmdADb7qDJlXPGUogxAyOK+r1urmIvb+FFvXlHwgfbeAyD71
+	 mFuFoKTFml0vTHZ2fPRujh4TQopTmQsYExvPphQJORrk9ZLg/dNjAOobR3fQZATHYcl94
+	 HWHW5H5rnUOr7kRnHcnVLbokxkXY4bLjxvzfziMps6xGTB0tUyziO9lb+acuO3dQg/p1V
+	 rTbdMWoZG6fTOa+No9tornMjirg7KydxGmEPOQ5OJDSjJ2xC5j+nOyOyDf1SYyF8AP1YB
+	 /AKv4rgG/Yo87E8XQw5Ps3oaE58eoXQPtcJOrpCVEwl1b83pWNxov2kIJC4unX20Wfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="QV/NgvHL";
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvfQpeaO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A638606A322
-	for <sashiko-reviews@lists.linux.dev>; Sat,  5 Dec 2026 16:31:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A638606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C81606A31F;
+	Sat,  5 Dec 2026 16:31:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=QV/NgvHL
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
-	by cmsmtp with ESMTPS
-	id ZWSmxMvcPAR1iZsf8xHVa1; Sat, 05 Dec 2026 16:31:02 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id Zsf7xNCeAXtLnZsf7xShIh; Sat, 05 Dec 2026 16:31:01 +0000
-X-Authority-Analysis: v=2.4 cv=fPQ53Yae c=1 sm=1 tr=0 ts=6b143c46
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=uJO2-7VfApkLUPvrQoAA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=WPO/fdz6Ovypt6NfJeMzttSR0o31QNHHmJ4wZqr67ZA=; b=QV/NgvHLgQWE
-	Bl+gLPh7EDVLIMz8nOjsYUBi0CLX1HK30R3AKL6/n+4ogF3jTelt9nTIfwkFKEk0QcSRHBYTsMh5X
-	rY6nanLlBZkglOqEr70oJb/t1maiwkFDbkIPqqvVtXrkAah3V3CQ/f8oEzTuLjGX0LsyqA+m7hRkw
-	wm2sibWGTIwAdDZXhVhO8QanC45sMqrH9QVKoSE4IedNvFksJv72onIJN5+Zt2N1Uat9vr37QvRrS
-	EL3hpPHm9/VTuwlDqqsNa6q9nVzDJEYYOZHXRRmCSpFJ9gpjm7G8sPJnb382lfc+KvbbxyAQw7yeV
-	LGYJEHCU3s6nQZRMfrLtUA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:46820 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xZsf7-00000004NOd-0Gjm;
-	Sat, 05 Dec 2026 22:01:01 +0530
-Date: Sat, 5 Dec 2026 08:31:00 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Aveline Noir <jm5905938@gmail.com>
-Cc: asafbertizlioglu@gmail.com, linux-hwmon@vger.kernel.org,
-	sashiko-bot@kernel.org, bakshansky.lists@gmail.com,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v2] hwmon: (coretemp) Fix missing sensors with uneven
- core counts
-Message-ID: <4d07c72b-a3b4-4f03-a413-c312064772d3@roeck-us.net>
-References: <20261205-coretemp-core-limit-v2-1-e10810df5a3a@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvfQpeaO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52EC81F0092B;
+	Sat,  5 Dec 2026 16:31:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796488285;
+	bh=FgM5kJz/KfoERuQmtyCR3W+iHAEPLNAPXnrN2U9ZNX4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=PvfQpeaOCC2Rxd7UM/qhJcG7LxTbeOeCrNYx66oo1iAx2BAuVjRaXZjT0FfmrISwJ
+	 Zu4zu034AA7sZU6swCTXC1RtFInY6FOuoVKE3hnEcn2J6Vs2hUkHW6qoAHUel8KoE8
+	 jdBWWBbcYgzLyGpQLdyUwrguenQGhl7tqdiVw8rsE9H88/JEaoybRu8IgjFIX6lKMW
+	 UXFkXvjgC6OYiwvZTgFafxMEWELBJlBmVkfIdueU7s6kh2EOBz0uzmgzUNaV4nmJbB
+	 TIMWdiLsXES5ZCiQj2bQWaXVyhOqAof8Yr/Q2w+I+7qcbj9h3xDlMXyl0ntUkR6+AU
+	 yTX2wTqRZj4jQ==
+Message-ID: <d1ccc122-7d6b-478d-95be-2e26ff339d66@kernel.org>
+Date: Sat, 5 Dec 2026 17:31:01 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -84,49 +51,155 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261205-coretemp-core-limit-v2-1-e10810df5a3a@gmail.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xZsf7-00000004NOd-0Gjm
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:46820
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 8
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfMVBoglFvd5LH7S4MwRO0LlriCLsnjIe77NO+z36mpxsql29Z1we2k3TMzaXlv5ij6vTA8Jj5M2HEmmApLZ4cnB6KkZW4A1Xbo5f4aYiwEVfQZU8+CMM
- sEs/UH465eV5/f/NWcD9wE4EoAMPPWwVR/crDAuSRxTn1spAJBOVnCGwoO3d0WdcdBf+1IT51ur/cck6CXWosyRP9g1+tHAlkOSemiMYvHkY0uXxVD69R1Wh
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 25/31] mm/ksm: look up the folio again in
+ cmp_and_merge_page()
+To: sashiko-reviews@lists.linux.dev, Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org
+References: <20261204-fixes_core_3-v2-0-9aad65727632@kernel.org>
+ <20261204-fixes_core_3-v2-25-9aad65727632@kernel.org>
+ <sashiko-outbox-251538@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <sashiko-outbox-251538@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 05, 2026 at 05:12:43PM +1100, Aveline Noir wrote:
-> topology_num_cores_per_package() returns the core count of the package
-> with the lowest APIC ID. If another package has more cores, e.g. because
-> the BIOS disabled cores on only one CPU, the extra cores get no
-> temperature sensors and "Adding Core N failed" is logged.
+On 12/5/26 13:59, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mm/ksm: commit message misidentifies split site in
+>   cmp_and_merge_page()
+> --
 > 
-> Use num_possible_cpus() as the limit instead, and allocate the array
-> with kvzalloc_objs() so large systems don't need a high-order
-> allocation.
+> commit ed8f59006b0ed44569cb0213b72846e080677d95
+> Author: Chris Mason <mason@kernel.org>
 > 
-> Fixes: b89e1255c92b ("hwmon: (coretemp) replace hardcoded core count with dynamic value")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/linux-hwmon/20260516121622.1E9DAC19425@smtp.kernel.org/
-> Tested-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
-> Reviewed-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
-> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+> mm/ksm: look up the folio again in cmp_and_merge_page()
+> 
+> This commit reloads folio with page_folio(page) after calling
+> try_to_merge_two_pages() in cmp_and_merge_page() to avoid comparing a
+> stale folio pointer against tree_folio.
+> 
+>> try_to_merge_two_pages() gets a page (not a folio) passed and can end
+>> up splitting a large folio in try_to_merge_one_page().
+>>
+>> However, cmp_and_merge_page() does not look up the page's folio again
+>> after possibly splitting it, but compares the stale folio against
+>> tree_folio since commit a35d8872dae7 ("mm: remove PageTransCompound()").
+> 
+> [Severity: Low]
+> Is try_to_merge_two_pages() actually the split site that causes the stale
+> folio == tree_folio match?
+> 
+> If page and tree_page belong to the same large folio, ksmd holds two
+> references on it, so split_huge_page(page) inside try_to_merge_two_pages()
+> fails with -EAGAIN in __folio_freeze_split_anon() and leaves it unsplit.
+> 
+> If they belong to different folios, splitting page's folio cannot make
+> tree_folio equal the stale folio, so split is false and folio is never
+> locked.
+> 
+> The split that makes folio stale before unstable_tree_search_insert()
+> happens in try_to_merge_with_zero_page(), where ksmd holds only one
+> reference.  When page 0 of the former large folio is later returned as
+> tree_page, tree_folio matches the stale folio.
+> 
+> Updating the commit message and comment, and reloading folio right after
+> try_to_merge_with_zero_page(), would match the actual split site.
 
-Applied.
+God is this Sashiko output hard to understand.
 
-Thanks
-Guenter
+I'll leave it as is, the code is correct.
+
+-- 
+Cheers,
+
+David
