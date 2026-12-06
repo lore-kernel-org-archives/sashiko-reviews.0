@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796570658;
-	b=ondzD5ZUZ01PtH0UIMqx92uvaXWAg6830Any8FIV6A+k0+ZC483idI9bMjfc4Bu/Fz5W
-	 y59fbW8ALW/GwC6wIZlYU8Q2pD2NE3B0UtRVpe6EGk3lYhPggy5lsJ1qmeb3Qe6akjc7y
-	 jbc5IbLCdXrVDi9tiB7QCP8AZD4gUOKrZ0yu/NTDK1i1+NB4Kb4PejR4Dm6sdXeQCMCir
-	 zElTTeplThqH7mg9nkpNmnKczculvbc4Dudht1a5jEmFxraz5CM1k1NOGHGuyvl/0djjB
-	 V+CWpR4yjidv3f7j2kK7o0/QwjuEoabjnhBi0dHd1Z9QagmtXeJyZjYCkAbGgyZ5PGA==
+	t=1796571224;
+	b=lYK+B3OoNOGcRmmTGYWuTOZUi22aQBZ9eLXsn2wZpeuwc6JPUODmbN2PpZIEKxc0TkTN
+	 ODy95aFQ2/uER5Z5U4tDJvZsQnT3FBs/CtjVf70MmVV5Loaf3VPIdAwwb7eBYN5SM8JbH
+	 8fQH9JMz24yIbML/iJEt0s+Fymw8I+dBsf25khJEgiabVHKU2s1J6anifhNEBlGP7cHKX
+	 Fih3jjRecn5SObGX0/fHoGKVvd21nFQl8nRAAqbe7LxTaXJTBabbHo9GWV12v+hqGGdYm
+	 ti3KiGAxbt/jlgWAeybva1NW/wHYuF9OdcBIdodFVL4OfkIFFT/FZ7eMeVvoKxJET5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796570658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796571224;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,57 +15,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=7bhbjIlGFZev0SGQuRzMC8pB5rlp8EMZdCqjYmmAkWE=;
-	b=MWUwAhzXhRIS5zkGYdJe9Ihw+xvU8rdCT6RQixHaWS3V9GjEV68fsGyNBbjHrOBX3NXk
-	 VQqm2/TAjIswBG/SiKdZHNGD4MzvPgfQCMyS1cJlO34Jeae9VY5dhMQTxdt2NA5Z8ch8A
-	 5JUam6+JAm913O200JAFoMddcfeIA/Tp3pEzV4E5b48hek8pDn4ACBvtCplWSFjQ4UdvE
-	 4uuATeYWnkZqaqwBKoIr/24SXjTFaPHQv0h3Pg3ACYKzFdH/o217sq3dP2qiM1e4YqJoZ
-	 nIjNtEDtwZFj7oahgM0j7SgqnUHoHFqYmBtT2r04Ao1vSy8lXmm1P7h7g2/GHWYDumw==
+	bh=qeTXnzYePkwFC37z/oXxQVBMERqiIzYOlMHDGKR+8UA=;
+	b=ARil4VmTVSDhWClacu3QF2rW37JwMFEblX+FM6sIBoCyPyIoRzy/8/sJB4hR859eWJxJ
+	 0BGTkp9rg/UNAIOHRQCFth0eD1Vc21+4gi34vG2/4C81qrBN9bHRbhn80orfjPdqt8z2h
+	 pv/1rAY+FQc9aLoVAkDdiVDZpDRiG7ty6lW7qMGjUbycmzA2SpVlytAECZm8SZDQWvKVq
+	 k3svGOY25++/fYcZgDm2p4uJvgsP5CPjOq6sof2KHMBm3QfuoYj/OQZna/qKiS68Yr52T
+	 QduJnIkRsoQsvDLy5MxA+B2VF/0RqGX4k+PPfkHa+f+JAz47oHXtB/IE779kEVaGzPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=OB33MAUi;
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=TxrTtDn0;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0907D606A321
-	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 15:24:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0907D606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26927606A31F
+	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 15:33:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26927606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=OB33MAUi
-Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=TxrTtDn0
+Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
 	by cmsmtp with ESMTPS
-	id aAatx1Xm0VK9UaE5zxjqIx; Sun, 06 Dec 2026 15:24:11 +0000
+	id a92Kxyy1bV16IaEFDxcfga; Sun, 06 Dec 2026 15:33:43 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id aE5yxxrzyuGcDaE5yxUYjt; Sun, 06 Dec 2026 15:24:10 +0000
-X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b157e1a
+	id aEFCxi29YYsqSaEFCxt4ZX; Sun, 06 Dec 2026 15:33:42 +0000
+X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b158056
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=4TBjeb_2VdthRTu_oAYA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=LDBv8-xUAAAA:8 a=AVBPWLMg10Ole5XJzQoA:9 a=QEXdDO2ut3YA:10
+ a=DZeXCJrVpAJBw65Qk4Ds:22 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=7bhbjIlGFZev0SGQuRzMC8pB5rlp8EMZdCqjYmmAkWE=; b=OB33MAUi+SmQ
-	AkUgO6CcY1QfozLT17cl0jgaqDkoixCdH6syy3IAInBc7Q7o3plKsmK5OFJ3zoxUSyReixLxjE1Sj
-	V0PsTWv5c7c5roMGPOTE95g+OwGm6bHI0Dwes1hkcu7ejs+xxH60N3IZzsCRLaOXHgBeEuAeRfQtk
-	SuhcySK5YYXs0SWiVfY20bZbM1NaOPRM6j8q8rrGuWZ9/42qZAvc/Dre/u2y10d3j36jJ4mnCqHOh
-	FlFAGSKXcG8qQy9DR6ih+IybhUkpm3WUPba7+0FfpqiT2tvpgleMTHxpNLvUeBsDcJLCxvmpLk6uW
-	rfoYMPiPYd1KZ3It3M3nfA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:52052)
+	List-Archive; bh=qeTXnzYePkwFC37z/oXxQVBMERqiIzYOlMHDGKR+8UA=; b=TxrTtDn09zG3
+	KDF8TUkti39u+Ipus46WLAivDSNvOCfYP5prh/0MMwfwagXc0B4WZHjHRz+jSWrUpShTNXrGc/SYI
+	hkVupv7wSfuhJJQLCBKJ0QPJwiqBRAPVDH34h6m41VKz1kDwVCtRrP1yznGeTSSWYOgfXzpNddK5F
+	F2Tcnib4r9DMOvJWIItEbYEVVfMPZV8omPQ+4pAwdl/aa7uA/oAnLF8+KI/inyjeuTwslEGbOAGBl
+	5JJyIekhAVT4Xq15JAeUVop+cuIL+aH3QWWHcs7KvjAmya+2uF5osy9AGHlehW27yhZgVhbWXhLM+
+	kTil1UsgVSYtgzGk/rEHdw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33984)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xaE5x-00000002EMF-3Ue7;
-	Sun, 06 Dec 2026 20:54:09 +0530
-Message-ID: <4d49da6e-4d94-4765-8da1-5ea8f38aaa7f@roeck-us.net>
-Date: Sun, 6 Dec 2026 07:24:08 -0800
+	id 1xaEFB-00000002I0X-3YXU;
+	Sun, 06 Dec 2026 21:03:41 +0530
+Message-ID: <af2409ec-9b9e-4a32-8c3c-f3e7946ac869@roeck-us.net>
+Date: Sun, 6 Dec 2026 07:33:40 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,13 +77,13 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hwmon: Add Razer PWM PC Fan Controller driver
-To: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Cc: dmitry.torokhov@gmail.com, linux-hwmon@vger.kernel.org,
- linux-input@vger.kernel.org, sashiko-bot@kernel.org,
- sashiko-reviews@lists.linux.dev
-References: <127ffc49-8561-4ec5-849d-aacf330f6318@roeck-us.net>
- <SN1PR12MB25285F20EAB355A45871DD4DA5482@SN1PR12MB2528.namprd12.prod.outlook.com>
+Subject: Re: [PATCH 2/2] watchdog: renesas: add support for R-Car Gen5 SoCs
+To: sashiko-reviews@lists.linux.dev,
+ Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: linux-watchdog@vger.kernel.org
+References: <20261204081949.3794-4-wsa+renesas@sang-engineering.com>
+ <20261204081949.3794-6-wsa+renesas@sang-engineering.com>
+ <sashiko-outbox-249409@kernel.org>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -128,7 +129,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <SN1PR12MB25285F20EAB355A45871DD4DA5482@SN1PR12MB2528.namprd12.prod.outlook.com>
+In-Reply-To: <sashiko-outbox-249409@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -139,89 +140,48 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xaE5x-00000002EMF-3Ue7
+X-Exim-ID: 1xaEFB-00000002I0X-3YXU
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:52052
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:33984
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
+X-Email-Count: 9
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfNxnnr/mfDPlouov03gEvprkoy4YJ1Z53mW1s/T2GR6tecKR4+BxQP3T5/wa0SJoPbaYXlQ8RHzJm/aNNKltWOMhrjzgEu9jlEsU5JNQIl1L1gosc5W4
- /zhyk+pXU5xw8mgIlBEVVFFo1Kp7p5x3nm5HGHuwUFZcc/08aYL0mgb1jOCYfvea/YpZo2Izp4eJUP3olwwDY2FTBZQyuKLDe4H0Nh64XqlvOmYc9l7ad6dz
+X-CMAE-Envelope: MS4xfFWCLjuHOzcCqUURxlGXRQe4Phd949AafmqHqVxHWBpaALOznRrnp0w6CF+egc5jo50X+cgHoszhWgVefp1+7SKfkizLCA9B5iwjChV5uD7LwLdXg0Kf
+ +a77cDC++XfqdtOXF1PGfmTafd+89aykxKGgDuaBrxsR5qXdg2YfXq2cEFPk1W4pZvmpDL2Wzf5QEvB/xGt7YlCF9ALKytIn09SFkGPJ16K04gNoErwGoses
 
-On 12/6/26 06:46, Victor Chernyakin wrote:
->>>>>>> +static int razer_pwm_send_report(struct razer_pwm_dev *d)
->>>>>>> +{
->>>>>>> +	unsigned long timeout;
->>>>>>> +	int ret;
->>>>>>> +
->>>>>>> +	++d->current_sequence_number;
->>>>>>> +	d->current_sequence_number %= 31; /* Synapse also wraps around after 31. */
->>>>>>> +
->>>>>>> +	d->report.sequence_number = d->current_sequence_number;
->>>>>>
->>>>>> [Severity: Low]
->>>>>> Is there an off-by-one in the sequence number wrap-around?
->>>>>>
->>>>>> Using %= 31 wraps 31 to 0, so sequence number 31 is never emitted and the
->>>>>> counter wraps after 30 instead of after 31 as the comment states.  When
->>>>>> d->current_sequence_number wraps to 0 on every 31st transfer, an all-zero
->>>>>> response would also pass both the checksum and sequence_number checks and
->>>>>> return -EIO immediately instead of retrying.
->>>>>
->>>>> I messed up the comment, the code does match Synapse though.
->>>>>
->>>>
->>>> That seems unusual. It makes the sequence number space 0..30.
->>>> It _might_ make sense if the sequence number space is 1..31 (with 0 being
->>>> invalid), but that does not seem to be the case here.
->>>>
->>>> Sashiko's concern is specifically the use of sequence number 0,
->>>> with could result in accepting an all-zero response. Is it possible that
->>>> the intent is to use 1..31 for sequence numbers ?
->>>
->>> It *is* weird, but Synapse really does seem to use 0..30.
->>> I've looked through my packet captures again to make sure I'm not
->>> missing anything, and yes, the highest sequence number is 0x1E (30),
->>> after which the next packet's sequence number is 0.
->>>
->>> Re: accepting an all-zero packet: yes, I can see how that could
->>> happen. But is an all-zero packet a particularly likely failure mode
->>> that we need to guard against? We don't validate the reply packet
->>> too rigorously anyway (e.g. we don't check that the .command or
->>> .payload_length fields match what we sent). If you think this is indeed
->>> worth guarding against though, I'm happy to add that, it's only a couple
->>> extra lines.
+Hi Wolfram,
+
+On 12/4/26 00:40, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] watchdog: renesas_wdt: empty commit message body omits Gen5
+>    rationale
+> --
+> 
+> commit 1d72b12b96fa60566684eafcdcf6e015382b933b
+> Author: Wolfram Sang <wsa+renesas@sang-engineering.com>
+> 
+>> watchdog: renesas: add support for R-Car Gen5 SoCs
 >>
->> Did you try to use 1..31 and/or 0..31 for sequence numbers instead ?
->>
->> My personal preference would be to either use 1..31 or to use 0..31
->> and have an extra check to ensure that packets with 0 sequence number
->> are correct. I am not convinced that the Synapse code is correct.
+>> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 > 
-> I tried using 0..31 just now and it works, the firmware doesn't seem picky.
-> I could imagine that the reason Synapse uses 0..30 is because, somewhere in
-> its source code, someone wrote "i %= 0x1F" when they really
-> meant "i &= 0x1F", but since both work, no one noticed.
-
-That is what I suspected.
-
+> [Severity: Low]
+> The commit message body is empty.  Could it briefly confirm that the R-Car
+> Gen5 watchdog is hardware-compatible and needs no further driver changes, as
+> in commit 823a20e3c78b ("watchdog: renesas_wdt: Add R-Car Gen4 support")?
 > 
-> Also, sorry, I think I got confused about the all-zero packet. It's not
-> that the current code would *accept* an all-zero packet; it would
-> recognize that it's invalid, because 0x00 isn't a valid RAZER_PWM_STATUS_*.
-> The question is about how it responds: currently, it fails with -EIO, but
-> Sashiko is suggesting trying to read another packet instead. I think
-> the current -EIO response is good as is. If we get an all-zero packet,
-> something is really wrong, and bailing out immediately seems correct.
+> Also, since drivers/watchdog/ contains several Renesas watchdog drivers,
+> using the "watchdog: renesas_wdt:" subject prefix would be clearer than
+> "watchdog: renesas:".
 > 
-> So, given that, I'll switch to 0..31 for v2, but with no extra check.
-> Does that seem correct to you?
 
-Yes.
+Sashiko does have a point, as does checkpatch.
+
+WARNING: Missing commit description - Add an appropriate one
 
 Thanks,
 Guenter
