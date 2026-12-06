@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796548098;
-	b=yPm9tgGyI2kAfAFXPbYRF2K6+aIjvgq110g/13k1hf6r+Oc9AmMf6dSulvAUe2nj9roO
-	 HPhFjXyGoMGqif9O9lLvEZOIUBsmRdG4BZqQtprc7LT20cahE5xjZsQ2eFR9/nZ4ZNnLk
-	 ZfU9hBzysa8RSAFttliAxIkAgKd0H7bFdASaToRO0BUSEWRungTJRALXTBJhCeFXShWeL
-	 gPvXBlSi3XSP8acZ7Hl4X9i5ZhtZsKDlMomFMc7pmsecsv5biASCKCxXz2cFR8tmqPOr1
-	 d6a4cVTb+CcCPbZTtXOlXQPTki8MKHnYe7QAdk1yNPg9qacZERmbAflZhGG5wrnE4MA==
+	t=1796548648;
+	b=pcOBDBqsXoquEFBc0rP7QseAWrjPmq9HNQiLp1V+9cgS4vy9QcXTAz48vyOGEkccBpWt
+	 3i2eOpq5ZBDz80OZE9JbITak8gLluXjzhkdi1wA3UV2UjuV71ZOTfw7n1rQniEDQXjMHL
+	 1pL1N4rNodKHR/JfHZC0blOpHEpxrwV4jbxOiF/RfdG6LDVFK8BI+UVCtl8THjd09aIt+
+	 FadO+2XDiJqpYyLBD4aQQVhtu2pSm1CrMfkGgCZauqmHwF+D1j+e6LwfcypkJKdNptllr
+	 vK85hkjXnaI0NxUlv+4nUcUtAcWFrX4qCo+0x7ut2YRsIW7ycEjl1ttO7Mq3V30n8IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796548098;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=my60IoKI8+po9XDYQ0qgSuTNMD8mNUrMju0PafUWP8Q=;
-	b=0zid0aX5n3agivkW/1ENwztxm/cKSphtX2qPCxGYSXfEqI0wRp56DeGZAtpw3Klc9Mme
-	 9e0H66N3Xl6IREGkWLaqKVbuaR/4CEDlAznIQzUY/qGhctk8FILDQS/vt92Na9avHgrfF
-	 uGrH5P17rFRK3it4rdIMjXaKksjY63vl+dOjIAloTOCOt80gKmSQz+MXnKYoPGQqQi2va
-	 Gkke8lUbnJCSWemewvU6Xn5PCnvQSk6KFjonzvFoy06msDkS7DCB49V6fJ6t67BfBCIXE
-	 hkd7Lb7WJcQ/EYX34g/474aL55JZ2d1KF0LMfQXc19EQv1yBXEuF1/ZwjT363/WGq8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796548648;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=a1wpQJJvFfed1VuaRXa79UaMbhrOF/MhevjAtQ4nKro=;
+	b=TVO8DEwnf/mKaQHx37DWvZnVb2R3I7rz8WkIxG2/K4C6vLac7M6fL1uTtr0mtgMRRmvL
+	 pRCUZIWijIB/HdURlRpP306mM5YUc+4S0m+IzZ2c3V+dnuGLsiqw/+vjOPMsY4sTnrUiE
+	 S/LUMZuoGLBHrssqWIafg3oCvP9xKg1DGa91CB7xqkq7in/gEx2Bp3JntsvN0BUV+bXDB
+	 ImL3ji8DmAIDFa2UzIEaEsxw1lteSWp7mCdHLRHT0hxyLpf94i0xLdFfGhw3CzB2f6eL+
+	 2qZ02bfs5ymPuT460OjZffWt99fmyzXU52BxYBtUOEy/oV0Nfa7rrmrsBKQYoDIsiJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="fGeq/sK1";
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="P/pvjxE9";
+	arc=none smtp.remote-ip=95.215.58.16
+Received: from mta1.migadu.com (out-16.mta1.migadu.com [95.215.58.16])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB653606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 09:08:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB653606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D39606A322
+	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 09:17:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49D39606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=fGeq/sK1
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38190551625so2882621eec.1
-        for <sashiko-reviews@lists.linux.dev>; Sun, 06 Dec 2026 01:08:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796548097; x=1797152897; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=my60IoKI8+po9XDYQ0qgSuTNMD8mNUrMju0PafUWP8Q=;
-        b=fGeq/sK1G29fGRQb7De/QsuGmntu+xbL0aEY4tnRbfH5SKMXkkNhKan/gAk3QijeEf
-         XdJM7foEjMN2mEo3WlanJVlILijGBawJuhe+uFM3wWZu0K5x8q3SjuKG6aL7F3O1Ojop
-         8isYvm6LnT67bxS09+WCLTqitTlYAKtutrzzQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796548097; x=1797152897;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=my60IoKI8+po9XDYQ0qgSuTNMD8mNUrMju0PafUWP8Q=;
-        b=jrlsXMPDCwvK8V5TmYNj3H5/YoIA9NMH3SLWlZAmOsrEe93C2QKaLgojRfvymm5qzR
-         aYguum6doGMIEnq+U/I3qmzwM7G2sQ3vI4vXQErmp26ozgdn3j+Q7b8EF80OJAJqlgI4
-         q3FTD6gmuL2A446sDoxU321muib6hAtUdezWesIP/oOcq1YD0Nm4OzHGxPt//jNQ5uOg
-         QZ071BpYlSAagUO9Cl7Q0aeNytrHqqB9/gug8/6EfZbVIYkGiohGF6zrdqp3kyXY+rt+
-         jXEbJHBwkNkZxrX49dVtCoOMajNUGGR5i0ZM6GGUW3cl/wq+zCZRRsnoy2VIemhBYNRK
-         Imjw==
-X-Gm-Message-State: AB4q+uEI0g4miqeNXiGFYE5HDgsKQ1qk//Ihc9adCPlnn6rWB+aMJwgm
-	PUjP5BR3uvzgMTGAb4Oz6rg/A1b2A1CpGxqTMm6mcP7qAEI4VDSBreAPVkkyNFLBb64CNFSifsd
-	nlXk=
-X-Gm-Gg: AZFdTZeDMsS5+iD+LbHXQJ8U/8ORHmB2lyuNRnkSRCgFBxvBUWPJ2Vh3JTNW7ZiUYz/
-	OBgP71Gj1IneuA3Yp0vPdATjsIx0LTzuUEpXo/MVw9RToBvsPaDeJdNIoR2HJDc8cDkXTOqdc6g
-	kocMSva7qPHpqznk/TcIITVV7alvxoTJq0KYBB6iHjXo/blCxQSExNkh6ktuiPHA9F8mpf6veJP
-	IBL1TMYprmmzcs01su8JcUwnhgNzotr+4y7VZWPHI+q1bpP19slzy4bUhsJCfb11iM7ZC2+zA6J
-	fFHkpVVffw/u6T481Dykufda9G7xV0kylGHcuSnA488KsI9RbncCqsQYD41/U1HMZtB4n43RVlr
-	Tnrkjw6PW3IYspRfGLg+JBvoINKNZqwroD59qg/DJKXnXJqRvih+gkkV9QqyGsFJbsO4RA6Ude4
-	Qst60Bi0t4go6y+PMzU+ChA1TUlyVDDx2KiZeZxidXDJJmmc2a8F4R8rKBxH4jys4zyvhDl1ox1
-	M0XcfsN+G1bBlCl2eFUK3yw63sKbYXnZUmhFTz0TC92qobn7t8RNwb4tTkZb4Jp+6XWESpmyj0H
-	G3+e4qvr2iwmErK6kRG3QvuhZNCD2Wb2cplnfizbxTQp80qmOaCIGx16f9fIWwtHbsMk
-X-Received: by 2002:a05:7301:d806:b0:386:e571:4bb4 with SMTP id 5a478bee46e88-3875215ef99mr7174230eec.13.1796548096877;
-        Sun, 06 Dec 2026 01:08:16 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:b038:d139:bc86:b03e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm30668609eec.25.2026.12.06.01.08.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 01:08:16 -0800 (PST)
-Date: Sun, 6 Dec 2026 18:08:11 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Barry Song <baohua@kernel.org>, Brian Geffon <bgeffon@google.com>, 
-	Minchan Kim <minchan@kernel.org>, Richard Chang <richardycc@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Xueyuan Chen <xueyuan.chen21@gmail.com>, Xueyuan Chen <xueyuan.chen@vivo.com>, 
-	Nanzhe Zhao <nzzhao@126.com>, linux-mm@kvack.org, Chris Wiseman <chriswiseman@google.com>
-Subject: Re: [RFC PATCH 1/4] mm/zsmalloc: remove shrinker
-Message-ID: <axUls46RUkrE_fM6@google.com>
-References: <20261203101411.3609533-1-senozhatsky@chromium.org>
- <20261203101411.3609533-2-senozhatsky@chromium.org>
- <sashiko-outbox-249579@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P/pvjxE9
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=lYQSeEwc1QNJbtgwAVyXwRzEhp73mzovB4EhaW//JtE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796548645; v=1; x=1797153445;
+ b=P/pvjxE906ScAANz1TwzU8EQ+aHaYfpFzbh1pTP3riEirsQwKCl/em8pC5J3EWGGm1FVDsGX
+ a4r1Q5p7ih/mYHTyo/zJf9y2an2ZuteNn5tk8GkG2pJESu68zK0TX4gNfrikGjQ5ikIplKHq61a
+ /XHOodDu1/Nftv5jA6jZfpQE=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 907772c65a7eb453;
+	Sun, 06 Dec 2026 09:17:25 +0000
+X-Mizu-Trace-ID: 907772c65a7eb453
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,42 +57,113 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-249579@kernel.org>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 2/3] mm/vmemmap-optimization: track optimization state
+ in shared vmemmap pages
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <sashiko-outbox-252287@kernel.org>
+Date: Sun, 6 Dec 2026 17:17:09 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Muchun Song <songmuchun@bytedance.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Miaohe Lin <linmiaohe@huawei.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Lance Yang <lance.yang@linux.dev>,
+ Qi Zheng <qi.zheng@linux.dev>,
+ linux-mm@kvack.org,
+ Huacai Chen <chenhuacai@kernel.org>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <15E72DA7-F9BB-4A23-BB73-C8E4D799AB43@linux.dev>
+References: <20261206081324.8274-1-songmuchun@bytedance.com>
+ <20261206081324.8274-3-songmuchun@bytedance.com>
+ <sashiko-outbox-252287@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On (26/12/04 10:14), sashiko-bot@kernel.org wrote:
+
+
+> On Dec 6, 2026, at 16:35, sashiko-bot@kernel.org wrote:
+>=20
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mm: PAGEFLAG(VmemmapOptimized) exposes broken
+>  folio_*_vmemmap_optimized()
+> --
+>=20
+> commit c7681d6be3397bd678ceb2f8b16aa0dc4585ed33
+> Author: Muchun Song <muchun.song@linux.dev>
+>=20
+> mm/vmemmap-optimization: track optimization state in shared vmemmap =
+pages
+>=20
+> This commit records vmemmap optimization state in PG_owner_priv_1 on =
+the
+> first struct page of each shared tail vmemmap backing page and adds
+> folio_vmemmap_optimized() to query it.
+>=20
+>> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+>> index 2b8582838a4e2..377329a85151f 100644
+>> --- a/include/linux/page-flags.h
+>> +++ b/include/linux/page-flags.h
+>=20
 > [ ... ]
-> 
-> > @@ -270,17 +269,12 @@ struct link_free {
-> >  static struct kmem_cache *zspage_cachep;
-> >  
-> >  struct zs_pool {
-> > -	const char *name;
-> > -
-> >  	struct size_class *size_class[ZS_SIZE_CLASSES];
-> >  
-> >  	atomic_long_t pages_allocated;
-> 
-> [Severity: Medium]
-> Does removing name introduce cacheline false sharing between size_class[]
-> and pages_allocated?
-> 
-> On 4K-page 64-bit kernels, size_class[255] is 2040 bytes, so the 8-byte
-> name pointer previously aligned it to offset 2048.  Without name,
-> pages_allocated shifts to offset 2040 and shares cacheline 31 with
-> read-only size_class[248..254], including the huge class at index 254.
-> 
-> Every zspage allocation in zs_store() and free in zs_free() updates
-> pages_allocated atomically, bouncing that cacheline against concurrent
-> hot-path reads of size_class[248..254] (such as huge-object lookups in
-> zs_store(), zs_free(), and zs_obj_read_sg_begin()).
-> 
-> Since struct zs_pool allocates from kmalloc-4k at both 2128 and 2112
-> bytes, this saves no slab memory.  Marking pages_allocated with
-> ____cacheline_aligned_in_smp avoids the false sharing without changing
-> the kmalloc bucket.
+>=20
+>> @@ -692,6 +695,9 @@ PAGEFLAG(VmemmapSelfHosted, vmemmap_self_hosted, =
+PF_ANY)
+>> PAGEFLAG_FALSE(VmemmapSelfHosted, vmemmap_self_hosted)
+>> #endif
+>>=20
+>> +/* Only test this flag through folio_vmemmap_optimized(). */
+>> +PAGEFLAG(VmemmapOptimized, vmemmap_optimized, PF_ANY)
+>=20
+> [Severity: Low]
+> Should PAGEFLAG() be avoided here so folio_test_vmemmap_optimized(),
+> folio_set_vmemmap_optimized(), and folio_clear_vmemmap_optimized() are =
+not
+> exposed?
 
-Wasn't able to see any difference on my QEMU x86_64 4096 PAGE_SIZE
-test.
+I had considered this as well. Initially, I looked for a macro that =
+could define
+only the page helpers, but all the available macros also generate folio =
+helpers,
+so I ended up using PAGEFLAG(). Nevertheless, I agree that PAGEFLAG() =
+should be
+avoided here to prevent the automatically generated folio_* helpers from =
+being
+misused in the future. I will replace it with page-only accessors in the =
+next
+revision.
+
+Thanks.
+
+>=20
+> PAGEFLAG() with PF_ANY generates those folio_* helpers targeting page =
+index 0
+> (the head page), where PG_vmemmap_optimized aliases PG_owner_priv_1 =
+and is
+> never set for vmemmap optimization.
+>=20
+> Any caller using folio_test_vmemmap_optimized() will silently get =
+wrong
+> results (false on optimized folios and true on swapcache or checked =
+folios),
+> and the set/clear helpers will corrupt PG_owner_priv_1 on the head =
+page.
+>=20
+> Defining page-only inline helpers (like PageAnonExclusive()) or =
+keeping the
+> bit manipulation internal to the vmemmap-optimization helpers would =
+avoid
+> exposing these broken folio_* helpers.
+>=20
+> --=20
+> Sashiko AI review =C2=B7 =
+https://sashiko.dev/#/patchset/20261206081324.8274-1-songmuchun@bytedance.=
+com?part=3D2
+
