@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.165
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796580101;
-	b=3DjCFHHS/xTVvbo1n1ZQwdMvlfM8yqrxk6B+bpHNfp69XATk+HaL5iD4VpRSxUFPjzVb
-	 Jztbid1wOnukouU7FtxLVXmKqrCeOJM0H/c/Obx+PQjLkdjIJsIDdls6U8tpKOPEY1s6w
-	 G5BNdhW/AeftMJxC5DEgpJhREaRDDkBkTXJ1a3MCBQh8vLu270liEbLhQtiYxc7W2oRy+
-	 pMwRRWvzTodInRQfSk7vPirwNlOzPQcoLwEkXAT1fLNWc+8j0enVwwF0uuvKPMbB9exZ6
-	 3YEdF0inlJJ4WhGwbSndjlGmg8RUgmRURDPdVwWtoLsa9QIaMRGxaQQfDGorxrMuWnw==
+	t=1796580486;
+	b=i7lGclj6SaikqKk2FkEKvzfdfGDXWwkILP0JndO4x5QUb3hUY+6mx9j/RQzgIQoB5/Mx
+	 R8oTG48Xbk7t3poJAvG+3XCcsQB4gC4WWYJzEq6dZ3WGL/33pit3D5IxtEghjx9tWzlgE
+	 k81c8X1H88D5H+y3Hubw+1Oegr3nijkWIe3gPR8WLiGiErSyeZ42+ofUfttgFsQcc7oxV
+	 K5cZkhHA7RSwhVYXdha/eT/XLJuag4vAHDiXIwhE/tfvZqusnu0IYDU3pFKNwkWRikggk
+	 mtiXMQGsoytnCzV1Mym/VSsEOtdoMVLZW2IzQNZe8MmpQI74+9HIcaw1MBQr9ElCwmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796580101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796580486;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=feo/szvbtNsyouQllFrdWY4PErvIR9xY7LcbofLQPoE=;
-	b=fppUuzSMynLQ/cf+txkt5yXsbgdDgS/AVjkuB1coQ4xOfPqd5A6fQxwOsRVyYcW6czts
-	 Xm9vHdvEC7iOkrQYb8cFm+pWW7kT44PtBZx26csoUwbjFVU6PyesfiAZ5LysDkLsR8wAJ
-	 WyRxYmD5EUyjDhcp+1CvNZFrsYxO/sLSw16drZHiFp636uHWnpBbX6ZUwebEvy7KvTWH2
-	 Lnnj4yX8XbxZaNKzdCpiaMH86a6tdEi1aVS1WMvDNli5NnjUecogHFg3W9hn8jOj0oEWq
-	 aEKPSqtHHV0dg6vi8dM8Ti3VMC17PySJQbjjjSuxZ7jJdzPU++1dQuAAex4FsAUl+cQ==
+	bh=/Gazphe/PImmTNSB1595WAiwpIg6lDNEiXV7/0ZyICg=;
+	b=GZuxRA/NxA1wX8rpis5zmuTt/MUdgh5M8hfa8tJasP/BRV1G3D29HSEqGXAmONvIzmxF
+	 j5CkuumqVOQPuQ42BzaDT3b2KQCAE6+3NovsDkDy8rfy70Me9u/EubF4dp9RxDHrOfpx3
+	 GZBQHQZBSMNCwMSq8HW5kC3tdSrxSCwdgoB9sbZ35/zKM0o+sVVGKnQgHxCFBOuXdsdOE
+	 33FbAVx73yCrdqtj4F3+vGTA5zzjuU21xJjauwG2qnSbNurX3qo+q0LaGfe01LWtDrbXD
+	 eewHGdyQpusV78eM3gB3XZXKvctFM22dObDXwke1qAJikTm/GXOfqTdkMmGlN84mdjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TxeXTrWa;
-	arc=none smtp.remote-ip=95.215.58.165
-Received: from mta1.migadu.com (out-165.mta1.migadu.com [95.215.58.165])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b1SSf++i;
+	arc=none smtp.remote-ip=91.218.175.36
+Received: from mta0.migadu.com (out-36.mta0.migadu.com [91.218.175.36])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1138606A322
-	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 18:01:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1138606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16AB7606A321
+	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 18:08:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16AB7606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TxeXTrWa
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=b1SSf++i
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=YpjyXjoX7NdosF8DnAbSeNY3AyHD2Hgcl9H/r1PFZGU=;
+DKIM-Signature: a=rsa-sha256; bh=aDSAy4xl7mHgRZZLEkqTjakL/lIZmmvixL4NE5iFhQI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796580098; v=1; x=1797184898;
- b=TxeXTrWa3wSQY87p8Q7Q57omNOo56PtGatiUwwgtE5pPHbS3TfURadyakmerqRqmJh5usnAF
- Dqi4S6ntRarVGEP7Nx5DG++cm1pfR1iDfgOzOiuFPv/XXeSkIguyshM6XhX8FiIddvVt78LBIrQ
- K/ga+QieczGodMJ843yLqmCQ=
+ t=1796580484; v=1; x=1797185284;
+ b=b1SSf++it9K1JDEztMm9MgV8mmJe++rdD3hRYgvgKcLPbVj+LIVilv9UpC6bWctjYbDEQP+h
+ 5Keh7KxicnuxkLlpBHEio/H0sKCBDWgq8juFDQb1wNoTf69lvdkmisZQH+Gfavuynv1pJ4moZCX
+ xXaw7Gt+dT12aGo7K3lSgtuY=
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by mta11.migadu.com with ESMTPS id f2197fcbb3a6ffc6;
-	Sun, 06 Dec 2026 18:01:38 +0000
-X-Mizu-Trace-ID: f2197fcbb3a6ffc6
+Received: by mta11.migadu.com with ESMTPS id f4c488507ad829dd;
+	Sun, 06 Dec 2026 18:08:04 +0000
+X-Mizu-Trace-ID: f4c488507ad829dd
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <6806ade7-3135-43fa-9958-07406ea39e2b@linux.dev>
-Date: Sun, 6 Dec 2026 18:01:33 +0000
+Message-ID: <6b30981b-10b4-4614-bccf-ccb0fc79d8ab@linux.dev>
+Date: Sun, 6 Dec 2026 18:08:03 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,7 +59,8 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 09/29] libmultipath: Add support for block device IOCTL
+Subject: Re: [PATCH v9 12/29] scsi-multipath: introduce basic SCSI device
+ support
 To: sashiko-reviews@lists.linux.dev, james.bottomley@hansenpartnership.com,
  mkp@kernel.org
 Cc: hare@suse.com, linux-nvme@lists.infradead.org,
@@ -67,109 +68,124 @@ Cc: hare@suse.com, linux-nvme@lists.infradead.org,
  bmarzins@redhat.com, dm-devel@lists.linux.dev, hch@lst.de,
  michael.christie@oracle.com
 References: <20261108204733.557995-1-john.garry@linux.dev>
- <20261108204733.557995-10-john.garry@linux.dev>
- <sashiko-outbox-204063@kernel.org>
+ <20261108204733.557995-13-john.garry@linux.dev>
+ <sashiko-outbox-204045@kernel.org>
 Content-Language: en-US
 From: John Garry <john.garry@linux.dev>
-In-Reply-To: <sashiko-outbox-204063@kernel.org>
+In-Reply-To: <sashiko-outbox-204045@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11/8/26 21:09, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] libmultipath: deadlock in mpath_bdev_ioctl() holding SRCU lock
->    across ioctl
+On 11/8/26 21:02, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Low] scsi: CONFIG_SCSI_MULTIPATH depends on SCSI_MOD instead of SCSI
+> - [Low] scsi: duplicate MODULE_DESCRIPTION and MODULE_LICENSE in
+>    scsi_multipath.c
+> - [Low] scsi-multipath: off-by-one truncation check in
+>    scsi_mpath_unique_lun_id()
 > --
 > 
-> commit df75a2df3968a2931d7f98024b2fce55905a7703
+> commit 006413118882829d81f9e30417cb6f7346390426
 > Author: John Garry <john.garry@linux.dev>
 > 
-> libmultipath: Add support for block device IOCTL
+> scsi-multipath: introduce basic SCSI device support
 > 
-> This commit adds mpath_bdev_ioctl() and wires up .ioctl and .compat_ioctl
-> in mpath_ops to forward block device ioctls to an active path's gendisk.
+> This commit introduces struct scsi_mpath_device, the scsi_mod.multipath
+> module parameter, and per-device multipath allocation and release hooks
+> during SCSI LUN scanning and device teardown.
 > 
->> diff --git a/lib/multipath.c b/lib/multipath.c
->> index ae5a73d570b33..d59d7ba81087f 100644
->> --- a/lib/multipath.c
->> +++ b/lib/multipath.c
->> @@ -455,11 +455,53 @@ static void mpath_bdev_release(struct gendisk *disk)
->>   	mpath_put_head(mpath_head);
->>   }
+>> diff --git a/drivers/scsi/Kconfig b/drivers/scsi/Kconfig
+>> index 90b65bebec703..2491fdf6f563e 100644
+>> --- a/drivers/scsi/Kconfig
+>> +++ b/drivers/scsi/Kconfig
+>> @@ -76,6 +76,16 @@ config SCSI_LIB_KUNIT_TEST
 >>   
->> +static int mpath_bdev_ioctl(struct block_device *bdev, blk_mode_t mode,
->> +		    unsigned int cmd, unsigned long arg)
+>>   	  If unsure say N.
+>>   
+>> +config SCSI_MULTIPATH
+>> +	bool "SCSI multipath support (EXPERIMENTAL)"
+>> +	depends on SCSI_MOD
+>> +	select LIBMULTIPATH
+>> +	help
+>> +	  This option enables support for native SCSI multipath support for
+>> +	  SCSI host.
+>> +
+>> +	  If unsure say N.
+>> +
+> 
+> [Severity: Low]
+> Should SCSI_MULTIPATH depend on SCSI instead of SCSI_MOD?
+> 
+> SCSI_MOD defaults to y when SCSI=n and BLOCK=y:
+> 
+> drivers/scsi/Kconfig:
+>      config SCSI_MOD
+>      	tristate
+>      	default y if SCSI=n || SCSI=y
+>      	default m if SCSI=m
+>      	depends on BLOCK
+> 
+> When CONFIG_SCSI=n and CONFIG_BLOCK=y, CONFIG_SCSI_MULTIPATH=y can be
+> enabled, which selects CONFIG_LIBMULTIPATH=y while skipping scsi_mod.o and
+> drivers/scsi/scsi_multipath.o.
+
+ok, if you think so :)
+
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/scsi/scsi_multipath.c b/drivers/scsi/scsi_multipath.c
+>> new file mode 100644
+>> index 0000000000000..97f7513b47122
+>> --- /dev/null
+>> +++ b/drivers/scsi/scsi_multipath.c
+>> @@ -0,0 +1,150 @@
+> 
+> [ ... ]
+> 
+>> +static int scsi_mpath_unique_lun_id(struct scsi_device *sdev)
 >> +{
->> +	struct gendisk *disk = bdev->bd_disk;
->> +	struct mpath_head *mpath_head = mpath_gendisk_to_head(disk);
->> +	struct mpath_device *mpath_device;
->> +	int srcu_idx, err;
+>> +	struct scsi_mpath_device *scsi_mpath_dev = sdev->scsi_mpath_dev;
+>> +	int ret;
 >> +
->> +	/*
->> +	 * This check is duplicated from sd_ioctl() as we don't pass the
->> +	 * partition bdev to fops->ioctl. That is not yet possible as the
->> +	 * per-path disk is hidden and, as such, does not have partitions
->> +	 * scanned.
->> +	 */
->> +	if (bdev_is_partition(bdev) && !capable(CAP_SYS_RAWIO))
->> +		return -ENOIOCTLCMD;
+>> +	ret = scsi_vpd_lun_id(sdev, scsi_mpath_dev->device_id_str,
+>> +				SCSI_MPATH_DEVICE_ID_LEN);
+>> +	if (ret < 0)
+>> +		return ret;
+>> +	else if (ret == 0)
+>> +		return -EINVAL;
+>> +	else if (ret > SCSI_MPATH_DEVICE_ID_LEN)
+>> +		return -EINVAL;
 >> +
->> +	srcu_idx = srcu_read_lock(&mpath_head->srcu);
->> +	mpath_device = mpath_find_path(mpath_head);
->> +	if (!mpath_device) {
->> +		err = -EWOULDBLOCK;
->> +		goto out_unlock;
->> +	}
->> +
->> +	if (!mpath_device->disk->fops->ioctl) {
->> +		err = -ENOTTY;
->> +		goto out_unlock;
->> +	}
->> +
->> +	err = mpath_device->disk->fops->ioctl(
->> +			mpath_device->disk->part0, mode, cmd, arg);
->> +out_unlock:
->> +	srcu_read_unlock(&mpath_head->srcu, srcu_idx);
->> +	return err;
+>> +	return 0;
 >> +}
 > 
-> [Severity: High]
-> Can holding mpath_head->srcu across fops->ioctl() self-deadlock when the
-> underlying ioctl synchronously blocks or removes the path?
+> [Severity: Low]
+> Should the truncation check test ret >= SCSI_MPATH_DEVICE_ID_LEN instead of
+> ret > SCSI_MPATH_DEVICE_ID_LEN?
 > 
-> For example, when fops->ioctl() dispatches to sd_ioctl() -> scsi_ioctl(), a
-> host reset ioctl (SG_SCSI_RESET) on ib_srp or a host rescan ioctl on
-> pqi/hpsa can synchronously block or remove the SCSI device in the same
-> task:
+> In scsi_vpd_lun_id(), a T10 Vendor ID designator with 252 or more bytes is
+> clamped to id_len - 4 (252) and formatted with snprintf(id, id_len,
+> "t10.%*pE", ...), which truncates device_id_str at 255 characters plus the
+> NUL terminator and returns 256 (SCSI_MPATH_DEVICE_ID_LEN). Testing
+> ret > SCSI_MPATH_DEVICE_ID_LEN accepts that truncated identifier.
 > 
-> mpath_bdev_ioctl()
->    srcu_read_lock(&mpath_head->srcu)
->    sd_ioctl()
->      scsi_ioctl()
->        scsi_ioctl_reset()
->          ...
->            srp_reset_host()
->              srp_reconnect_rport()
->                scsi_block_targets()
->                  ...
->                    scsi_device_block()
->                      scsi_mpath_dev_clear_path()
->                        mpath_synchronize()
->                          synchronize_srcu(&mpath_head->srcu)  <-- deadlocks
-> 
-> Waiting for the mpath_head->srcu grace period while the same task holds
-> srcu_read_lock(&mpath_head->srcu) hangs the caller in uninterruptible sleep
-> and blocks subsequent path removals and state transitions on mpath_head.
 
-So previously I was getting report of a deadlock if a device is removed 
-(in the ioctl context), and this should not happen in the SCSI ioctl. 
-Indeed NVMe does deal with this by dropping the SRCU read lock in 
-certain paths - see nvme_ns_head_ctrl_ioctl().
+ok, I can address
 
-I am going to have to check further viability of report above, and maybe 
-we need to handle like NVMe does, but similar handling is pretty messy 
-in libmultipath/SCSI case.
+> [ ... ]
+> 
+>> +MODULE_LICENSE("GPL");
+>> +MODULE_DESCRIPTION("scsi_multipath");
+> 
+> [Severity: Low]
+> Does linking scsi_multipath.o into scsi_mod.o emit duplicate MODULE_LICENSE
+> and conflicting MODULE_DESCRIPTION entries in scsi_mod's .modinfo section?
+> drivers/scsi/scsi.c already defines MODULE_DESCRIPTION("SCSI core") and
+> MODULE_LICENSE("GPL") for scsi_mod.
+
+I have never seen an error, but I can check this.
 
 > 
 
