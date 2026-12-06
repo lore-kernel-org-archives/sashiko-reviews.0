@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796583369;
-	b=EbGosWIEQW69iICny/A9KOIcrjEnjsMFegraBAdzmyvGaIg1FzvE5EsdX+pBFLTv1xw5
-	 9roMYAETbZ4InJQRZ4LW4Bs0ohj4D4E4jNLTp7qI57wY6IaPDy+RlTKfY9Pqkf7wSdQaG
-	 Kb4uev1AA3kJjESexTHK9Kegk9/GIYYAnOW4zT+QohJTGiHYuf/IfOAw+WHYzrtGhStCa
-	 Dg7h29QfwAs6nRMxmJ8R00OCZv/mH45knz5NxX8cEDxOp6IEM6Xe9z7jVl2IwkKDFLOnQ
-	 iMxTsRk0HiX5Sno34jsyUYftUfjeqPhFrsrfyT1dInO1uP8emizu+O5UNcfUSuJt71A==
+	t=1796583603;
+	b=Qo3xAaHBOJSJiExjyZjBRQr2d/tBH7Dexyk1GgUS1J7nsvX9THCjhwK+o/liRQ9d0N6h
+	 1kU1XlLAedSZqZOoUuNqJxr1nxiAOXgYhfyMn25MQIo8P8rPia4pEdoxC/bxjNyvOcQza
+	 tdrTsDPdjiPGmwD64IAlwi0D+yTBJzh7z/uXYQE/Gl8+OJOe6fDmW6QngYg97Tvb9JID+
+	 T4GOjQvGmGWHcNVX8WSENVFxhEH9iA/nea3saKQbVTaxdRBgdAl7RvWdWUupUnOQPxdXo
+	 nlNERMd+yosxV+XefaeebMfyxW8eR7H6SqIbfqeCLTIf8HZVCJlkkeid6WMz8AMJjfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796583369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583603;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=q3VdfrPzsNGDawLqInLIZEUleAdtZZYreRINbf7c1/4=;
-	b=Cm2hztQiWODrzcpPHbBAzQHv7O6NkCGHyKWHCazH2acV/8ZBiy0dc4+NyjwKS86Q8/dw
-	 2wVw3pyN4BL/+ITJc4AAbOx11owwiUzsoz2aEtc5SrOuZe4R0BAx1pmPBliYGPLZiZNF3
-	 bZoMOjOJDtjuiThYwAO3pACu+Ib5UPqtGz/APHLNJwtgxWEkgII2pr/vAHQ+Hyn8bh/1e
-	 I9usy6lT7lCNtivBsT5wRpmyfEn87V5KbTDw1hlEOmaV7xWfCEsz/f1nY6hrWzUxOYP6L
-	 g6YgQklBiemNxDMshcxusRAUO4TPI/NSVL5RK8T9XqUqQQQnEQfu/uKI1vTp43BfP1Q==
+	bh=BlX+ZeX6IqLr8daiPrRRGEmLii4EV9wZ+NDoe4t92Fs=;
+	b=Vp/AgiNwDC/KhiehJX2s1Pk1B3Rm+qhcVIK4CliM1gwEa9QjWMRshBD4nV6L2Qr9OD3p
+	 4U1PkVDT1SYzicbaaXz7Ba9OVFGslKQDCfR7cN+r7ZH2E9VXU5/LiTh/PcPYac15/8cTk
+	 Oev00VaExeRbQIM5sp6VwfmKGvBKxFaRAmiGaQtXcrPusytzFVNSd9yXcTyDxDfVCywDY
+	 iDi3x5TNaQ7N44ejmTx4djwWgBdhq15KVnQMknaGTUFOI794lq56EzMkwY8h/VjG1cbWf
+	 ac42iVZzFBj0Xay2RBAbS6F0q2inuS1B1kZ62r1BoIniNBhnHUvRmkHHo8fl3WGDtHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KLvQUQxV;
-	arc=none smtp.remote-ip=91.218.175.56
-Received: from mta0.migadu.com (out-56.mta0.migadu.com [91.218.175.56])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IxSK7kyV;
+	arc=none smtp.remote-ip=95.215.58.218
+Received: from mta1.migadu.com (out-218.mta1.migadu.com [95.215.58.218])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 588C9606A321
-	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 18:56:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 588C9606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A504560A2616
+	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 19:00:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A504560A2616
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KLvQUQxV
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IxSK7kyV
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=qG/cK4fpI9i6ZgR+B5n8PuLsezYHgtPDPcR5G0nWjIE=;
+DKIM-Signature: a=rsa-sha256; bh=46DrEW8S5Awn/wv4ZpoqJTVI0wyasDppoRWMlFVKDuo=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796583366; v=1; x=1797188166;
- b=KLvQUQxVKeA6z7kE2V3zxSwYxefIXHX54oNINdPkWx0DrTDQZ+04mmQdivhcuOTGQh4HOISu
- wK9rncGj1NOTGvHiATWH7dwx0e7u6ob2hGGacgAnDJjSFO9qkpF2V/oV0QHDMqtDQ+7cbXjS8ye
- Yqwo1TP8r9Ma5cB5bofymo6Y=
+ t=1796583600; v=1; x=1797188400;
+ b=IxSK7kyVYZTdVqxoDQwkCH2qHxn/yLzrXAZJMPiRf9brUtrX44w9h7cK769ELWqf0XGvqw7+
+ /u0/KIaZwEpPub5Rj+Rf2PXqJHb2wBfwdhaxNb7l/NwmsjAp9o72bbWaerQLextgYqNUe0YWqLu
+ 12Brd5pRuBgANp0J0ukmY4eU=
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by mta11.migadu.com with ESMTPS id 82cfa5d299d7689a;
-	Sun, 06 Dec 2026 18:56:06 +0000
-X-Mizu-Trace-ID: 82cfa5d299d7689a
+Received: by mta11.migadu.com with ESMTPS id b547b073904bcf81;
+	Sun, 06 Dec 2026 19:00:00 +0000
+X-Mizu-Trace-ID: b547b073904bcf81
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <ee767fdb-c228-49ea-a72d-14ca6940fc54@linux.dev>
-Date: Sun, 6 Dec 2026 18:56:05 +0000
+Message-ID: <e934d977-c20a-4272-bdc7-8ccaa2e33a8e@linux.dev>
+Date: Sun, 6 Dec 2026 18:59:55 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,8 +59,8 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 21/29] scsi-multipath: add
- scsi_mpath_{start,end}_request()
+Subject: Re: [PATCH v9 22/29] scsi-multipath: update request for terminal
+ request queuing error
 To: sashiko-reviews@lists.linux.dev, james.bottomley@hansenpartnership.com,
  mkp@kernel.org
 Cc: hare@suse.com, linux-nvme@lists.infradead.org,
@@ -68,120 +68,49 @@ Cc: hare@suse.com, linux-nvme@lists.infradead.org,
  bmarzins@redhat.com, dm-devel@lists.linux.dev, hch@lst.de,
  michael.christie@oracle.com
 References: <20261108204733.557995-1-john.garry@linux.dev>
- <20261108204733.557995-22-john.garry@linux.dev>
- <sashiko-outbox-204075@kernel.org>
+ <20261108204733.557995-23-john.garry@linux.dev>
+ <sashiko-outbox-204064@kernel.org>
 Content-Language: en-US
 From: John Garry <john.garry@linux.dev>
-In-Reply-To: <sashiko-outbox-204075@kernel.org>
+In-Reply-To: <sashiko-outbox-204064@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11/8/26 21:28, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] scsi: multipath: premature bio completion in
->    scsi_mpath_end_request()
-> - [Medium] scsi-multipath: mismatched bdev I/O accounting in
->    scsi_mpath_end_request()
+On 11/8/26 21:09, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] scsi-multipath: NULL dereference on bio-less request in
+>    scsi_mpath_end_request_no_update()
 > --
 > 
-> commit 29255340e39c30a34f5cb1da674871fdd2c627ea
+> commit 6015c0421ae4c77548304e8f223ec4e93492aa00
 > Author: John Garry <john.garry@linux.dev>
 > 
-> scsi-multipath: add scsi_mpath_{start,end}_request()
+> scsi-multipath: update request for terminal request queuing error
 > 
-> This commit adds scsi_mpath_start_request() and scsi_mpath_end_request()
-> to track per-host active multipath requests for the queue-depth I/O policy
-> and perform block device I/O accounting on multipath requests.
+> This commit adds scsi_mpath_end_request_no_update() and calls it from
+> scsi_queue_rq() when a multipath request fails with a terminal queueing
+> error, updating active request counts and I/O statistics.
 > 
 >> diff --git a/drivers/scsi/scsi_multipath.c b/drivers/scsi/scsi_multipath.c
->> index 2f47c39d82936..93a4545f1dbf7 100644
+>> index 93a4545f1dbf7..bec6dd94f3be8 100644
 >> --- a/drivers/scsi/scsi_multipath.c
 >> +++ b/drivers/scsi/scsi_multipath.c
->> @@ -545,6 +545,75 @@ void scsi_mpath_put_head(struct scsi_mpath_head *scsi_mpath_head)
+>> @@ -614,6 +614,41 @@ bool scsi_mpath_end_request(struct request *req, blk_status_t error,
+>>   	return false;
 >>   }
->>   EXPORT_SYMBOL_GPL(scsi_mpath_put_head);
 >>   
->> +void scsi_mpath_start_request(struct request *req)
+>> +void scsi_mpath_end_request_no_update(struct request *req, blk_status_t error)
 >> +{
 >> +	struct scsi_cmnd *scmd = blk_mq_rq_to_pdu(req);
 >> +	struct scsi_device *sdev = scmd->device;
->> +	struct scsi_mpath_device *scsi_mpath_dev = sdev->scsi_mpath_dev;
->> +	struct scsi_mpath_head *scsi_mpath_head =
->> +				scsi_mpath_dev->scsi_mpath_head;
->> +	struct bio *clone = req->bio, *master;
->> +	struct mpath_head *mpath_head = &scsi_mpath_head->mpath_head;
->> +	struct gendisk *disk = mpath_head->disk;
+>> +	struct bio *clone = req->bio, *master = clone->bi_private;
+>> +	struct block_device *bi_bdev = master->bi_bdev;
+>> +	unsigned int nr_bytes;
 >> +
->> +	if (mpath_qd_iopolicy(&scsi_mpath_head->iopolicy) &&
->> +	    !(scmd->flags & SCMD_MPATH_CNT_ACTIVE)) {
->> +		struct Scsi_Host *shost = sdev->host;
->> +
->> +		atomic_inc(&shost->mpath_nr_active);
->> +		scmd->flags |= SCMD_MPATH_CNT_ACTIVE;
->> +	}
->> +
->> +	if (blk_rq_is_passthrough(req) || !blk_queue_io_stat(disk->queue))
->> +		return;
->> +
->> +	if (!clone) {
->> +		scmd->flags &= ~SCMD_MPATH_IO_STATS;
->> +		return;
->> +	}
->> +
->> +	if (scmd->flags & SCMD_MPATH_IO_STATS)
->> +		return;
->> +
->> +	master = clone->bi_private;
->> +
->> +	scmd->flags |= SCMD_MPATH_IO_STATS;
->> +	scmd->start_time = bdev_start_io_acct(master->bi_bdev, req_op(req),
->> +				jiffies);
->> +	scmd->start_bytes = blk_rq_bytes(req);
->> +}
->> +
->> +bool scsi_mpath_end_request(struct request *req, blk_status_t error,
->> +				unsigned int nr_bytes)
->> +{
->> +	struct scsi_cmnd *scmd = blk_mq_rq_to_pdu(req);
->> +	struct scsi_device *sdev = scmd->device;
->> +	struct block_device *bi_bdev = NULL;
->> +
->> +	if (scmd->flags & SCMD_MPATH_IO_STATS) {
->> +		struct bio *clone = req->bio, *master = clone->bi_private;
->> +
->> +		bi_bdev = master->bi_bdev;
->> +	}
-> 
-> [Severity: Medium]
-> Can scsi_mpath_start_request() and scsi_mpath_end_request() account I/O
-> against different block_device structures when a merged request completes
-> partially?
-> 
-> scsi_mpath_clone_bio() directs all clone bios to the underlying path
-> disk's part0 while storing the original bio in clone->bi_private.
-> Contiguous clone bios from adjacent partitions on mpath_head->disk can
-> therefore be merged into a single request on sdev->request_queue.
-> 
-> When that request starts, scsi_mpath_start_request() calls
-> bdev_start_io_acct() on the first bio's master->bi_bdev and sets
-> SCMD_MPATH_IO_STATS.  If a partial completion advances req->bio past the
-> first bio (returning true from blk_update_request()), the final call to
-> scsi_mpath_end_request() re-derives bi_bdev from the remaining bio's
-> master->bi_bdev and calls bdev_end_io_acct() on the second partition,
-> leaking in_flight on the first partition and underflowing it on the
-> second.
-> 
-> Accounting against mpath_head->disk->part0 in both functions (or saving
-> the accounted block_device) would keep the start and end calls paired.
-
-No, that is no good as we want to account for the mpath_head->disk 
-paritions individually. I need to consider this further.
-
-> 
->> +
->> +	if (blk_update_request(req, error, nr_bytes))
->> +		return true;
+>> +	/* Don't generate error logs if we are going to try another path */
+>> +	if (blk_path_error(error))
+>> +		req->rq_flags |= RQF_QUIET;
 >> +
 >> +	if (scmd->flags & SCMD_MPATH_CNT_ACTIVE) {
 >> +		struct Scsi_Host *shost = sdev->host;
@@ -190,51 +119,32 @@ paritions individually. I need to consider this further.
 >> +	}
 >> +
 >> +	if (!(scmd->flags & SCMD_MPATH_IO_STATS))
->> +		return false;
->> +	bdev_end_io_acct(bi_bdev, req_op(req),
->> +			 scmd->start_bytes >> SECTOR_SHIFT,
->> +			 scmd->start_time);
->> +
->> +	return false;
->> +}
+>> +		return;
 > 
-> [Severity: Medium]
-> Does calling blk_update_request() before updating shost->mpath_nr_active
-> and calling bdev_end_io_acct() complete master_bio too early?
+> [Severity: High]
+> Can clone->bi_private cause a NULL pointer dereference when req->bio is
+> NULL?
 > 
-> blk_update_request() runs bio_endio(clone) -> scsi_mpath_clone_end_io(),
-> which either schedules mpath_head->requeue_work on a path error or calls
-> bio_endio(master_bio).  Because mpath_head->disk is bio-based,
-> __submit_bio() drops its queue reference as soon as
-> mpath_bdev_submit_bio() returns, so nothing pins bi_bdev once master_bio
-> completes:
+> blk_kick_flush() initializes fq->flush_rq with flush_rq->bio set to NULL
+> and copies REQ_DRV (which REQ_MPATH aliases) into flush_rq->cmd_flags:
 > 
-> CPU0                                  CPU1
-> scsi_mpath_end_request()
->    blk_update_request()
+> block/blk-flush.c:blk_kick_flush() {
 >      ...
->        scsi_mpath_clone_end_io()
->          bio_endio(master_bio)
->                                        blkdev_put()
->                                        bdev_del_partition()
->                                          ...
->                                          bdev_free_inode()
->                                            free_percpu(bdev->bd_stats)
->    bdev_end_io_acct(bi_bdev, ...)
->      <-- use-after-free on bi_bdev
+> 	flush_rq->cmd_flags = REQ_OP_FLUSH | REQ_PREFLUSH;
+> 	flush_rq->cmd_flags |= (flags & REQ_DRV) | (flags & REQ_FAILFAST_MASK);
+>      ...
+> }
 
-This seems s very unlikely scenario, but maybe we need to take a 
-reference of the bi_bdev until the accounting is done.
+ok, I can give the same treatment as scsi_mpath_end_request()
 
 > 
-> In addition, when scsi_mpath_clone_end_io() triggers failover or a
-> caller immediately submits dependent I/O under MPATH_IOPOLICY_QD,
-> mpath_queue_depth_path() reads shost->mpath_nr_active before this request
-> has decremented it.
-
-That is not important, as there would be no visible performance impact.
-
+> Unlike scsi_mpath_start_request() and scsi_mpath_end_request(), which
+> only dereference req->bio when SCMD_MPATH_IO_STATS is set,
+> scsi_mpath_end_request_no_update() dereferences req->bio unconditionally
+> at function entry before checking SCMD_MPATH_IO_STATS.  If a flush
+> request hits a terminal queueing error in scsi_queue_rq() (such as when a
+> path is transport offline), this crashes.  Deferring the req->bio and
+> clone->bi_private dereferences until after the SCMD_MPATH_IO_STATS check
+> would avoid this.
 > 
-
-
 
