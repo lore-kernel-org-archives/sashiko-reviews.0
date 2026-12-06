@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796582106;
-	b=LqrZJwVcB+1JEyXeT7vmvEmTEAbQ3P3pVCZNF8d7MTKKDN1etJgEIAhNROoiyYzibwRq
-	 +RWbC7BdwNqDO8z8lzcDfWNFfT3dEBJ7X83QQdv2g+7gPi7zuRJ+PHibq5EtwNbUHZKtv
-	 hdB0lOyLuTAccUZnvHdMSnr7BYzHXxGBrcLbayZveBcnRO0dJge8ZJceEevRxSM5FRDJF
-	 TVOJO3BTDf2K6V4GjhYrBbooxXYHArAKsz5TjtTSsRpXytGfcjHbUtmCuxAgW8rQeibIS
-	 RycIgJPJ3GjOHv6Fhkky/4HJvGCUbljhM8QqC2CJ3WQC6l6rPZ2T3iMISzqSMYAplTg==
+	t=1796582192;
+	b=W/Kx5D/ROKSqTEOCWI1iOAG6OCMi4k3U74GiihuLi9034QMutoYvpW0eAKBJR1iSraes
+	 dqqozT3SR/HlfUYFeM5mByRPV5GLp4TayYHoI7Ikm6ILU8jnG2VjHdCNlO19dkBSgsL/P
+	 ymS0aC82uhiQdruM7y0Vk3vMEA2jyH5fZc0Xt6KwBXfN3VocwR34zBrU9TrsWG1WBIusL
+	 BT8IEQSe0h7brdNHXVb3E8A8brcrcwuW8Ose41aPr4oZNDcNLJEv1tzp7dRldkT52uRv8
+	 urP1/ax/aM5uDTBU0X+DOiuWlzFGy6TEZQpsURtbIqPSMW5oEH0MOvoyOjg+3bDz7SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796582106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796582192;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=6jwf1ZnyFJnwnOSq85TohZU90VnGS9LhKn5s2t02liM=;
-	b=mq7E8ttSaKe+lffPD0WDGM/lfc6DKZemU2eKtXVXI2komyi2JPD379PZg9k+ok7+xiFi
-	 8TsP24CE+DIVAqok0VfRrxEfcSdyNvnLGtx7Stb9kNodLS9rLNbN5DHsVUJALS3sdbYsS
-	 SCC/oziHKFJ4ySDiMpl9Djhu3T51AV5BcLCjFaW/Z4Wcu4PzqLA9WtPdhcu4EIVHxI6TD
-	 ByQC3gUS3r7FRK+BD5M8CCiEb2v19glLDeX1CWRFv8I2tbu/FKyedGcjw0ZoOK29UClFV
-	 Qxd3A8zUHEFuttuWdXnf55e0GZWsMzuC42SW31TPBLjDgQ+D3DgJqetLeEpCgP7XTkA==
+	bh=DsoqgJ/ldRDFRBqZ8Q4IF+uv4y+9GUv6U4/KOA4A17U=;
+	b=h7gqpKdLx78/M2+UUyq61Gpyyrqh8yLJ3V60r5rpN7p7dUH3Pia5xsUIU3rB8smov6hH
+	 v7PbippMhKNejLmdLziLT9EMsf6PD0GkWCL7MYG0cgztiUvdcQQbYPEUflKIIxivvkXHa
+	 CXtjzVh26Gx9/48/G4LEW8VAiB0lEZDN0Ei3BE+0hsvzQ1DOR+aOHGLcW9TvblA9lrjG6
+	 s9zULpUxsebOK9lQQTqHw2//cA3/R8BZ9+cpITsISdauC+7nscYaesk0UcyYs67/rcxU+
+	 6V93Shplg+lPPOGBdDYW6Sv/TQHbvs464tA6hsQKdHZ1G5xUJ2LpwDmvPPD1ybJZaVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xHOKxH5U;
-	arc=none smtp.remote-ip=91.218.175.197
-Received: from mta0.migadu.com (out-197.mta0.migadu.com [91.218.175.197])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C1q0OFxD;
+	arc=none smtp.remote-ip=91.218.175.209
+Received: from mta0.migadu.com (out-209.mta0.migadu.com [91.218.175.209])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 957C2606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 18:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 957C2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCEFB606A31F
+	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 18:36:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCEFB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xHOKxH5U
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C1q0OFxD
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=8D/quwN7AJTDy0ZMd4rkN2Hk1bZl7DR6npg6ZV8ncdc=;
+DKIM-Signature: a=rsa-sha256; bh=9dUXNGolsXH46OMGQ3t9zY4dmFGcBA+ShxiErC1N1SI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796582103; v=1; x=1797186903;
- b=xHOKxH5UEnTNdsWepzTaJsbRtbVnkNkW7lDlGrNlswf1m7kZKUVsofCehEJFOielSTxDIKS7
- 4G2FtoORaSEhJhq/9CVxg2bqLeH9ePuPzUt7bfge9/tiOALID/asS4VMz+7MHoqSitKEM7Y0okC
- HPHe8QAhm6WnimJdFTMocMXk=
+ t=1796582190; v=1; x=1797186990;
+ b=C1q0OFxD3q/5BGzr290qRBJcCOACEqZNgSQlWWCY6ebRF1Kj0JJYBhVzQBkGlb6PooZsu3vb
+ ooT8M3Kf5BcxD2sItePJ9jKBad9Q4TkQz6ysWDsUbeAnsTbcW/WXn5oe6uth/tcHWheXXblIBoy
+ yiD6m75ks9huvPCq/PBIqbbo=
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by mta11.migadu.com with ESMTPS id f6f865f318805ea2;
-	Sun, 06 Dec 2026 18:35:03 +0000
-X-Mizu-Trace-ID: f6f865f318805ea2
+Received: by mta11.migadu.com with ESMTPS id 059f00ea72fb7859;
+	Sun, 06 Dec 2026 18:36:29 +0000
+X-Mizu-Trace-ID: 059f00ea72fb7859
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <2e1308e8-b7e0-421b-ae9f-5f997333d0fd@linux.dev>
-Date: Sun, 6 Dec 2026 18:34:58 +0000
+Message-ID: <509832ef-2f3a-41e8-acf7-7dbb5e96d47b@linux.dev>
+Date: Sun, 6 Dec 2026 18:36:29 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,7 +59,7 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 19/29] scsi-multipath: failover handling
+Subject: Re: [PATCH v9 20/29] scsi-multipath: provide callbacks for path state
 To: sashiko-reviews@lists.linux.dev, james.bottomley@hansenpartnership.com,
  mkp@kernel.org
 Cc: hare@suse.com, linux-nvme@lists.infradead.org,
@@ -67,130 +67,129 @@ Cc: hare@suse.com, linux-nvme@lists.infradead.org,
  bmarzins@redhat.com, dm-devel@lists.linux.dev, hch@lst.de,
  michael.christie@oracle.com
 References: <20261108204733.557995-1-john.garry@linux.dev>
- <20261108204733.557995-20-john.garry@linux.dev>
- <sashiko-outbox-204067@kernel.org>
+ <20261108204733.557995-21-john.garry@linux.dev>
+ <sashiko-outbox-204050@kernel.org>
 Content-Language: en-US
 From: John Garry <john.garry@linux.dev>
-In-Reply-To: <sashiko-outbox-204067@kernel.org>
+In-Reply-To: <sashiko-outbox-204050@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11/8/26 21:15, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
+On 11/8/26 21:05, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [High] scsi-multipath: infinite bio retry loop in
->    scsi_mpath_clone_end_io()
-> - [Medium] scsi: multipath: premature master_bio publish in
->    scsi_mpath_clone_end_io()
-> - [Low] scsi-multipath: commit message describes scsi_cmnd request
->    failover> --
+> - [High] scsi: scsi_multipath: scsi_mpath_available_path() ignores
+>    sdev->access_state
+> - [Medium] scsi: scsi_multipath: mpath_device access_state never updated
+
+All these will be improved when ALUA support is added. Currently we 
+assume everything is optimised.
+
+EOM
+
+> --
 > 
-> commit 8db30403f561c839e4114d28ecdf086eb7458c31
+> commit 6f83cc4eccb483172140b55837b87755b4421b91
 > Author: John Garry <john.garry@linux.dev>
 > 
-> scsi-multipath: failover handling
+> scsi-multipath: provide callbacks for path state
 > 
-> This commit adds failover handling to scsi_mpath_clone_end_io() by
-> requeueing the master bio onto mpath_head->requeue_list and scheduling
-> requeue work when a cloned bio fails with blk_path_error().
-> 
->> Failover occurs when the scsi_cmnd has failed and it is discovered that the
->> target scsi_device has transport down.
->>
->> For a scsi command which suffers failover, requeue the master bio of each
->> bio attached to its request.
-> 
-> [Severity: Low]
-> This isn't a bug, but do these first two paragraphs describe an earlier
-> request-based design?  The patch handles failover in
-> scsi_mpath_clone_end_io() based on blk_path_error(clone->bi_status) and
-> does not inspect scsi_cmnd, check whether the scsi_device transport is
-> down, or iterate over bios attached to a request.
-
-It's a bit late to comment now ...
-
+> This commit implements the .is_disabled, .is_optimized, and .available_path
+> multipath callbacks for SCSI multipath devices using sdev_state and
+> access_state.
 > 
 >> diff --git a/drivers/scsi/scsi_multipath.c b/drivers/scsi/scsi_multipath.c
->> index 008bcafe73ad2..4c965650c2bd3 100644
+>> index 4c965650c2bd3..2f47c39d82936 100644
 >> --- a/drivers/scsi/scsi_multipath.c
 >> +++ b/drivers/scsi/scsi_multipath.c
->> @@ -262,6 +262,20 @@ static void scsi_mpath_clone_end_io(struct bio *clone)
->>   {
->>   	struct bio *master_bio = clone->bi_private;
+>> @@ -298,7 +298,56 @@ static struct bio *scsi_mpath_clone_bio(struct bio *bio)
+>>   	return clone;
+>>   }
 >>   
->> +	if (clone->bi_status && blk_path_error(clone->bi_status)) {
-> 
-> [Severity: High]
-> Can requeueing master_bio on every blk_path_error() without checking or
-> disabling the path cause an infinite bio retry loop?
-> 
-> blk_path_error() returns true for any status other than BLK_STS_NOTSUPP,
-> BLK_STS_NOSPC, BLK_STS_TARGET, BLK_STS_RESV_CONFLICT, BLK_STS_MEDIUM, and
-> BLK_STS_PROTECTION.  When a command fails with a status such as
-> BLK_STS_IOERR (for example, from ABORTED_COMMAND or DID_ERROR) while the
-> scsi_device remains in SDEV_RUNNING, scsi_mpath_is_disabled() stays false
-> and mpath_head->current_path[node] is not cleared.  mpath_requeue_work()
-> then calls submit_bio_noacct(master_bio) -> mpath_bdev_submit_bio() ->
-> mpath_find_path(), which repeatedly selects the same active path and
-> resubmits master_bio in an unbounded loop on kblockd.
-
-If there are no paths when we requeue, then the bio is failed. The 
-original path should be cleared by this point.
-
-> 
->> +		struct mpath_head *mpath_head =
->> +				master_bio->bi_bdev->bd_disk->private_data;
->> +		unsigned long flags;
+>> +static bool scsi_mpath_is_disabled(struct mpath_device *mpath_device)
+>> +{
+>> +	struct scsi_mpath_device *scsi_mpath_dev =
+>> +				to_scsi_mpath_device(mpath_device);
+>> +	struct scsi_device *sdev = scsi_mpath_dev->sdev;
+>> +	unsigned char access_state = READ_ONCE(sdev->access_state) &
+>> +					SCSI_ACCESS_STATE_MASK;
 >> +
->> +		spin_lock_irqsave(&mpath_head->requeue_lock, flags);
->> +		bio_list_add(&mpath_head->requeue_list, master_bio);
->> +		spin_unlock_irqrestore(&mpath_head->requeue_lock, flags);
->> +		bio_put(clone);
+>> +	if (READ_ONCE(sdev->sdev_state) != SDEV_RUNNING)
+>> +		return true;
 >> +
->> +		mpath_schedule_requeue_work(mpath_head);
+>> +	if (access_state == SCSI_ACCESS_STATE_OPTIMAL ||
+>> +	    access_state == SCSI_ACCESS_STATE_ACTIVE)
+>> +		return false;
+>> +
+>> +	return true;
+>> +}
+>> +
+>> +static bool scsi_mpath_is_optimized(struct mpath_device *mpath_device)
+>> +{
+>> +	struct scsi_mpath_device *scsi_mpath_dev =
+>> +				to_scsi_mpath_device(mpath_device);
+>> +	struct scsi_device *sdev = scsi_mpath_dev->sdev;
+>> +	unsigned char access_state = READ_ONCE(sdev->access_state) &
+>> +					SCSI_ACCESS_STATE_MASK;
+>> +
+>> +	if (READ_ONCE(sdev->sdev_state) != SDEV_RUNNING)
+>> +		return false;
+>> +
+>> +	return access_state == SCSI_ACCESS_STATE_OPTIMAL;
+>> +}
 > 
 > [Severity: Medium]
-> Can releasing mpath_head->requeue_lock before bio_put(clone) and
-> mpath_schedule_requeue_work(mpath_head) cause a use-after-free on
-> scsi_mpath_head->bio_pool and mpath_head?
+> Does scsi_mpath_is_optimized() disagree with mpath_device->access_state for
+> active/non-optimized paths?
 > 
-> Because mpath_bdev_submit_bio() calls submit_bio_noacct(clone) while
-> current->bio_list is active, mpath_bdev_submit_bio() drops
-> mpath_head->srcu before __submit_bio_noacct() submits clone to the
-> underlying queue.  If clone fails during queue entry (such as on a dying
-> queue) or completes asynchronously after request teardown,
-> scsi_mpath_clone_end_io() runs without mpath_head->srcu or the underlying
-> q_usage_counter held.  Once requeue_lock is dropped, an already-running
-> mpath_requeue_work() on another CPU can dequeue and complete master_bio
->   while the last device reference is being dropped:
+> scsi_multipath_sdev_init() initializes mpath_device->access_state to
+> MPATH_STATE_OPTIMIZED, and nothing updates it when sdev->access_state
+> changes:
 > 
-> CPU0                                  CPU1
-> scsi_mpath_clone_end_io()
->    spin_lock_irqsave(&requeue_lock)
->    bio_list_add(&requeue_list,
->                 master_bio)
->    spin_unlock_irqrestore(&requeue_lock)
->                                        mpath_requeue_work()
->                                          bio_list_get(&requeue_list)
->                                          submit_bio_noacct(master_bio)
->                                            ...
->                                              bio_io_error(master_bio)
->                                        ...
->                                        scsi_mpath_head_release()
-
-bios are only submitted by the scsi_path_disk. The scsi_mpath_head can 
-only be released after the scsi_path_disk is gone. When scsi_path_disk 
-goes away, then we flush the rework queue and the queue for the disk 
-must be flushed, so the bio below has to have been put at this point.
-
->                                          bioset_exit(&bio_pool)
->                                          kfree(scsi_mpath_head)
->    bio_put(clone)  <-- use-after-free
->    mpath_schedule_requeue_work(
->      mpath_head)   <-- use-after-free
+> lib/multipath.c:__mpath_find_path() {
+> 	...
+> 		switch(mpath_device->access_state) {
+> 		case MPATH_STATE_OPTIMIZED:
+> 		    if (distance < found_distance) {
+> 			    found_distance = distance;
+> 			    found = mpath_device;
+> 		    }
+> 		    break;
+> 		case MPATH_STATE_NONOPTIMIZED:
+> 	...
+> }
 > 
-> Calling bio_put(clone) before acquiring mpath_head->requeue_lock and
-> calling mpath_schedule_requeue_work(mpath_head) while holding
-> mpath_head->requeue_lock avoids this race.
+> Because __mpath_find_path(), mpath_round_robin_path(), and
+> mpath_queue_depth_path() select paths using mpath_device->access_state
+> rather than mpdt->is_optimized(), an active/non-optimized path is still
+> treated as optimized during path selection.  Under the NUMA policy,
+> mpath_numa_path() then checks scsi_mpath_is_optimized() on every bio, sees
+> false, and calls __mpath_find_path() to rescan dev_list and pick the same
+> non-optimized path again on every I/O.
+> 
+>> +
+>> +static bool scsi_mpath_available_path(struct mpath_device *mpath_device)
+>> +{
+>> +	struct scsi_mpath_device *scsi_mpath_dev =
+>> +				to_scsi_mpath_device(mpath_device);
+>> +	struct scsi_device *sdev = scsi_mpath_dev->sdev;
+>> +	enum scsi_device_state sdev_state = READ_ONCE(sdev->sdev_state);
+>> +
+>> +	if (sdev_state == SDEV_RUNNING || sdev_state == SDEV_QUIESCE ||
+>> +	    sdev_state == SDEV_BLOCK || sdev_state == SDEV_CREATED_BLOCK)
+>> +		return true;
+>> +
+>> +	return false;
+>> +}
+> 
+> [Severity: High]
+> Should scsi_mpath_available_path() also check sdev->access_state?
+> 
+> When all paths are in SDEV_RUNNING with an unusable ALUA state such as
+> standby, unavailable, or offline, scsi_mpath_is_disabled() returns true for
+> every path and mpath_find_path() returns NULL.  Because
+> scsi_mpath_available_path() still returns true for any SDEV_RUNNING device,
+> mpath_bdev_submit_bio() queues bios onto mpath_head->requeue_list instead
+> of failing them with bio_io_error(), leaving I/O stuck on requeue_list.
 > 
 
