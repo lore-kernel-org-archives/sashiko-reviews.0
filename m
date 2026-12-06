@@ -1,54 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796585261;
-	b=OklRxxntrAiElArY7oFEFaWSWeApsBIzmfss5X3IZZABkExmhnr4VlfYSNZM8DMQGo6c
-	 Zr3DdL0yVChHmxwqQVdKG20xDslmtPsuiF8tgnt1YydoGNHHuuPEA5db5hS+3kTJ7FPiS
-	 eIfklAgspzPCmw9Wg2C1551gBFrz8f41Lca8a78iBp1S6r0AtMH5omB/AZkFxKuU9Rd4Z
-	 guzEAaxS1WwXygYsjHDuyfj373iQ9syP/trzeDsCJ/zvizXxzipJHdpxevat3C/JL9OfW
-	 c8m9Vu1hDwAbQ8YjaAmL9gyFnB2nGrGrOvhdcOmPh+bOYSGhoAukKQoYbPzNDvjn94Q==
+	t=1796591975;
+	b=j+JgV8NRFc/fbYPLbxF6Ccc1qgIv9WHb6zBEkL7TXAzZRGUEtZWDaVYvk9DBl57bzcfw
+	 6kcnC9KBBFZ3465YB+KBwkmOF2vMiW3UGXHZCVoFyKNi2QOl97IXJsMUV24KnbuWzH90G
+	 +p3xE/7Wub9f6IGZ6Z7PhrhbxpIhaKiiMh7D/O52CD5gh7gaALL91+ioFcRfIEptyMtz/
+	 nNLAcyFfI415RFJLRcEjjockfOQGUhZDmawKRfzsIeWl3fs2SQRk916CUAAvf9ir045Mq
+	 bZKA28shNH3HoZSIRP1asx1m8d6vSgyRUY0Jg+d/effGSwC+O5pd8v8XlMMbWFv2/0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796585261;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796591975;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eayKprymREPGksKfjB6tlbWtRWekJk58xVMVv452Am0=;
-	b=cefhADF0Ms5OWTyBE6oDXvb0rAXu24DGfQ80ORXasKVQLG3F/6VgDrAMr8WESjI5qXV5
-	 4jJjJAFjRGHUCR+bWCAbrnZiC5sMFeLIClffB5HMMjp2pC//BXJdXCgjEZZTpalevhQPl
-	 JBjUZn5ZLVPBqXAjIZ2DtFxlWFvQpmui6OkWo6u4P6WtCh8oAHBSMyFscYvgAIpqPP5Zx
-	 5X9Z6YOiYBcSX3MKHOeGtJjv0Vx0VUhva+5f0XMJOAhe6jW6vkCszf/RT+3UxJrrtk1v2
-	 P2toET6+E/W1VTqNrmup7suzb6tNTiDhot8ikIrO4QI7Ps3JOe1wPMWZFTkyftBBWZw==
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=SoTNmxiLaT7IriHmZZeF20IAvxWBuYWdkkbmpLa03l0=;
+	b=EDpzMqWlFG/JAOjiztCrwZz8aXhh+HRHSehEzAZezO0k2vkU8BByGIpnFRSbblP7p67C
+	 3Mqlz7GfwAQF3VDyo9Ci8fRARUWsubfc+EkrT7/DtNCWQnCfMI4r5PC+tZpBKQSSvSluZ
+	 E3o6VghY/Gn9FjVrXezGDBMCmy3DxaRC1rJe6PtFSe4C9Pggn1KQusZlAmsP2AwXpsYQm
+	 ODxTjvgn5s/TSwY9I01QyyI26OwHK4QN0EKO6JU4o9A3mc60R6NAHjE8ia5zYgHyacsIP
+	 NMysb9434nIoabxYL3KmFgs7mWv0pm/xVNPTXMUP7O61N65Nm4TNDaqfH5c3v6FPnBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=t+WPecZd;
-	arc=none smtp.remote-ip=95.215.58.78
-Received: from mta1.migadu.com (out-78.mta1.migadu.com [95.215.58.78])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=oldschoolsolutions.biz;
+	spf=pass smtp.mailfrom=oldschoolsolutions.biz;
+	dkim=pass header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=uIUYttPE;
+	arc=none smtp.remote-ip=217.72.192.75
+Received: from mout.kundenserver.de (mout.kundenserver.de [217.72.192.75])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B20606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 19:27:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5B20606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA42606A31F
+	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 21:19:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA42606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oldschoolsolutions.biz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oldschoolsolutions.biz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=t+WPecZd
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=r9Qzm/eh4+5+4umuSy+lNlKpNHZlUXtdOGo+qBOVQfc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796585257; v=1; x=1797190057;
- b=t+WPecZdAixiHuDTbGoyI7nHcXb/9rJvy48D7xf1FP4GcXwzwXlxyZJklGKG1jzelfQuBxJa
- FHLNssRMS7B/a5SxtfiCg/spBJgJUwkiXyeHkquD60gZRf5IZiRYfaxkALoIppjvgrx0Lmv0MV1
- JgBk/VVInguQEN/iep76fhRI=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by mta11.migadu.com with ESMTPS id f5947cf51ed1ae72;
-	Sun, 06 Dec 2026 19:27:37 +0000
-X-Mizu-Trace-ID: f5947cf51ed1ae72
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8cc43b6b-1f31-4d14-a971-89d2960cfc58@linux.dev>
-Date: Sun, 6 Dec 2026 19:27:36 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=uIUYttPE
+DKIM2-Signature:  i=1; m=1; t=1796591965;
+ mf=PGplbnMuZ2xhdGhlQG9sZHNjaG9vbHNvbHV0aW9ucy5iaXo+;
+ rt=PHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5kZXY+;
+ d=oldschoolsolutions.biz;
+ s=s1-ionos:rsa-sha256:c/kBYfJV9rTBcqOe1U63p0MxS2sK
+   gPONY+UdF6PYoW3m8JhtPCZLaifcYkAhP5nrb+tOFSRh0uaFQnHrylUrTy5pb37GjeVxWsKmcH3
+   jUNhWuBrJ8JCKDWSv9c1H6/8RFhmmDsMxUG37H9Da9oJ4jX1E3+lRcUjskPKeXmyvqLnd+rKkbX
+   sSufuZfFBz2aDNyWT8+pRU2Eg7nDO/13oJNMvvmfSmQoqy95AGmRDqdyZCyBxasJYCMngwqVtmh
+   fgDP/tCd1ts2vBXIKmQIWGwLygP9reFXsMhZPrfC+egXxjQes3E0oi3Y2VNbuBjMo3xvUrEXJw4
+   Nidy9oK4EOnJlw==;
+Message-Instance:  m=1;
+ h=sha256:
+   UyYAeBqAQdeM4kT0MoZHt7rgk6HgKRfRkva1pnk6rVw=:
+   SoTNmxiLaT7IriHmZZeF20IAvxWBuYWdkkbmpLa03l0=,
+  sha512:
+   NIoy2k7wam8vK8ZE/oqI6dvuiukbeaVAbSe7t6k9QgCssdo5/ka3l+ShVCUPqMNbZ9l95A8TcEFuWbsF6iKFMQ==:
+   s/eVFuysl1OuvlGQQft3Y6yUEXFEBDaM41VPCT+ATOE3OAd/hknsNitr53HP3RSkbYEVAdy4LuocptDenf1pcA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=oldschoolsolutions.biz; s=s1-ionos; t=1796591965; x=1797196765;
+	i=jens.glathe@oldschoolsolutions.biz;
+	bh=SoTNmxiLaT7IriHmZZeF20IAvxWBuYWdkkbmpLa03l0=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=uIUYttPEVpIPbjtsRx//De9rZo9nR858/kqg+NUTVR7Hn08Ie2ZAqSKwlXkbRfkB
+	 ON0mf/pkQzlOfM4F5nhGsEunGuj0Gcq8/xC22zrZPQVECtJY6CZ63LHhS8dKmd3cM
+	 tbA6f9Ad90OasXKmIeIcuTSc+9KfmOfdfMZ66QzPvaJ5QdEZqcaq5ksVy3aG05ifB
+	 ZVX7wpsHw+h3/N5AA2CEqGHMEpEqilgEBO0sXvvv02Asc7pAeF2tAK2nF6AV3WAHO
+	 N4y0cGtOUtVEnP1SWjY/udsUjPsLeHxl3qF8QIr3Uv+Ii8+KVFwNSKbHRc/9CCxeM
+	 xeFXyWNVZlodlX01+A==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue107
+ [212.227.15.183]) with ESMTPSA (Nemesis) id 1N94qX-1yUVIZ383r-00rBf0; Sun, 06
+ Dec 2026 22:19:24 +0100
+Message-ID: <8f70f73c-2b9d-45e2-adf7-640eac24367f@oldschoolsolutions.biz>
+Date: Sun, 6 Dec 2026 22:19:23 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,431 +83,86 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 26/29] scsi: sd: support multipath disk
-To: sashiko-reviews@lists.linux.dev, james.bottomley@hansenpartnership.com,
- mkp@kernel.org
-Cc: hare@suse.com, linux-nvme@lists.infradead.org,
- linux-scsi@vger.kernel.org, snitzer@kernel.org, jmeneghi@redhat.com,
- bmarzins@redhat.com, dm-devel@lists.linux.dev, hch@lst.de,
- michael.christie@oracle.com
-References: <20261108204733.557995-1-john.garry@linux.dev>
- <20261108204733.557995-27-john.garry@linux.dev>
- <sashiko-outbox-204072@kernel.org>
+Subject: Re: [PATCH] clk: qcom: gcc-sc8280xp: Allow PCIe GDSCs to power off
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-clk@vger.kernel.org
+References: <20261206-sc8280xp_gdsc_allow_poff-v1-1-4ffa9a8a9e7d@oldschoolsolutions.biz>
+ <sashiko-outbox-252859@kernel.org>
 Content-Language: en-US
-From: John Garry <john.garry@linux.dev>
-In-Reply-To: <sashiko-outbox-204072@kernel.org>
+From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+In-Reply-To: <sashiko-outbox-252859@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:cdRX10cXQVuMFm2pxsmpFSUbFO6SPQm+bYnD1qwY3ziithIKpIh
+ De99vV1jPgoHeJYewi4J7K+V5hju9nlMANPf9YDUCRi0Qzg3A60dbHSbL4LhzWUoJXgPQ8y
+ 81Ubs8IPd0L7tyC87oZGwX5+MEAkwZp2StMuwIUAzfifgMldx/USAmgDOzpn+jRSuzL1wcU
+ 8KluOpSR/TZJ2RkUl8FKg==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:OSRJ+qbMkho=;to8LxB3/VCpe7+IFM2xQggNOsRq
+ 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
 
-On 11/8/26 21:23, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 7 potential
-> issues to consider:
-> - [High] scsi: sd: premature sd_mpath_remove() before del_gendisk() in
->    sd_remove()
-> - [High] scsi: sd: broken revalidation and state sync in
->    sd_mpath_revalidate_head()
-> - [Medium] scsi: sd: clear current_path after mpath_delete_device() in
->    sd_mpath_remove()
-> - [Medium] scsi: sd: premature sd_mpath_disk list unlink races with
->    sd_mpath_probe()
-> - [Medium] scsi: sd: uncancelled remove_work in sd_mpath_fail_probe()
->    causes UAF
-> - [Medium] scsi: sd: parent sd_mpath_disk->dev deleted before child
->    mpath_head->disk
-> - [Low] scsi: sd: unsigned sdkp->index makes >= 0 check always true
-> -
+Hi Sashiko,
 
-sashiko-bot, you won't be getting a Christmas from me :(
-
-> 
-> commit a00d9c64612f4369c0c2dd5d2bf64b95ed52be50
-> Author: John Garry <john.garry@linux.dev>
-> 
-> scsi: sd: support multipath disk
-> 
-> This commit adds support for attaching and managing SCSI multipath disks in
-> the sd driver, creating a multipath head gendisk while keeping per-path
-> gendisks hidden.
-> 
->> diff --git a/drivers/scsi/sd.c b/drivers/scsi/sd.c
->> index fb87b1663ad62..ab4ce6c2a8dd2 100644
->> --- a/drivers/scsi/sd.c
->> +++ b/drivers/scsi/sd.c
-> 
-> [ ... ]
-> 
->> @@ -817,7 +835,8 @@ static void scsi_disk_release(struct device *dev)
->>   {
->>   	struct scsi_disk *sdkp = to_scsi_disk(dev);
->>   
->> -	ida_free(&sd_index_ida, sdkp->index);
->> +	if (sdkp->index >= 0)
->> +		ida_free(&sd_index_ida, sdkp->index);
->>   	put_device(&sdkp->device->sdev_gendev);
->>   	free_opal_dev(sdkp->opal_dev);
->>   
->> @@ -4021,6 +4040,90 @@ static int sd_format_disk_name(char *prefix, int index, char *buf, int buflen)
-> 
-> [Severity: Low]
-> Is sdkp->index >= 0 always true here?
-> 
-
-Yes, it is. But ida_free() can handle (unsigned)-1:
-
-
-void ida_free(struct ida *ida, unsigned int id)
-{
-....
-
-	if ((int)id < 0)
-		return;
-
-Regardless, I think that it would be better to change to int.
-
-
-> struct scsi_disk declares index as u32 in drivers/scsi/sd.h, while
-> sd_mpath_probe() sets sdkp->index = -1.  This triggers a -Wtype-limits
-> warning under W=1 and still calls ida_free(&sd_index_ida, 0xffffffffU) on
-> multipath per-path disks.  Changing struct scsi_disk::index to int matches
-> sd_mpath_disk::disk_index and local index in sd_probe().
-> 
->>   	return 0;
->>   }
->>   
->> +#ifdef CONFIG_SCSI_MULTIPATH
->> +static int sd_mpath_revalidate_head(struct scsi_disk *sdkp)
->> +{
->> +	struct sd_mpath_disk *sd_mpath_disk = sdkp->sd_mpath_disk;
->> +	struct scsi_mpath_head *scsi_mpath_head = sd_mpath_disk->scsi_mpath_head;
->> +	struct mpath_head *mpath_head = &scsi_mpath_head->mpath_head;
->> +	struct gendisk *disk = mpath_head->disk;
->> +	struct queue_limits *sdkp_lim = &sdkp->disk->queue->limits;
->> +	struct queue_limits lim;
->> +	unsigned int memflags;
->> +	int ret;
->> +
->> +	lim = queue_limits_start_update(disk->queue);
->> +	memflags = blk_mq_freeze_queue(disk->queue);
->> +
->> +	lim.logical_block_size = sdkp_lim->logical_block_size;
->> +	lim.physical_block_size = sdkp_lim->physical_block_size;
->> +	lim.io_min = sdkp_lim->io_min;
->> +	lim.io_opt = sdkp_lim->io_opt;
->> +
->> +	queue_limits_stack_bdev(&lim, sdkp->disk->part0, 0,
->> +					disk->disk_name);
->> +
->> +	/* TODO: setup integrity and zoned limits */
->> +	lim.max_write_streams = sdkp_lim->max_write_streams;
->> +	lim.write_stream_granularity = sdkp_lim->write_stream_granularity;
->> +	ret = queue_limits_commit_update(disk->queue, &lim);
->> +
->> +	set_capacity_and_notify(disk, get_capacity(sdkp->disk));
->> +
->> +	mpath_revalidate_paths(mpath_head);
->> +
->> +	blk_mq_unfreeze_queue(disk->queue, memflags);
->> +
->> +	return ret;
->> +}
-> 
+On 12/6/26 22:02, sashiko-bot@kernel.org wrote:
+[...]
 > [Severity: High]
-> Can probing a standby ALUA path overwrite the multipath head disk capacity
-> with 0?
-> 
-> On ALUA arrays, standby or unavailable paths succeed INQUIRY VPD page 0x83
-> and attach to scsi_mpath_head, but fail READ CAPACITY in
-> sd_revalidate_disk(), leaving get_capacity(sdkp->disk) at 0.  Calling
-> sd_mpath_revalidate_head() unconditionally from sd_probe() sets the live
-> mpath_head->disk capacity to 0, causing subsequent I/O on the multipath disk
-> to fail bio_check_eod() with -EIO.
+> Can switching the five SC8280XP PCIe GDSCs to PWRSTS_OFF_ON power off an
+> active PCIe host and QMP PHY during system suspend?
 
-ok, can address when adding ALUA support
+Of course it can. But that would be quite the bug. That's where the=20
+whole power management engine comes in. Bug-free, of course. This patch=20
+is part of a series, split out by subsystem. [1] The purpose is to=20
+suspend s2idle sleep on sc8280xp, tested on X13s.
 
-> 
-> In addition, sd_mpath_revalidate_head() has several other state sync issues:
-> - It is only called from sd_probe() and never from sd_revalidate_disk() or
->    sd_rescan(), so LUN resizes or standby-to-active transitions do not update
->    mpath_head->disk.
-> - It never calls set_disk_ro(disk, sdkp->write_prot), leaving write-protected
->    multipath disks openable for writes via mpath_ops.
-> - When queue_limits_commit_update() fails, sd_mpath_revalidate_head() still
->    updates capacity and paths, and sd_probe() only logs a warning before
->    calling sd_mpath_add_disk(sdkp) with uncommitted queue limits.
-> - For TYPE_ZBC disks, queue_limits_stack_bdev() inherits BLK_FEAT_ZONED onto
->    mpath_head->disk->queue even though zoned multipath support is not set up.
-> 
-> [ ... ]
-> 
->> @@ -4050,13 +4153,260 @@ static const struct attribute_group sd_mpath_disk_attr_group = {
-> 
-> [ ... ]
-> 
->> +static void sd_mpath_remove(struct scsi_disk *sdkp)
->> +{
->> +	struct sd_mpath_disk *sd_mpath_disk = sdkp->sd_mpath_disk;
->> +	struct scsi_device *sdp = sdkp->device;
->> +	struct scsi_mpath_device *scsi_mpath_dev = sdp->scsi_mpath_dev;
->> +	struct mpath_device *mpath_device = &scsi_mpath_dev->mpath_device;
->> +	struct scsi_mpath_head *scsi_mpath_head = sd_mpath_disk->scsi_mpath_head;
->> +	struct mpath_head *mpath_head = &scsi_mpath_head->mpath_head;
->> +	bool remove = false;
->> +
->> +	mpath_synchronize(mpath_head);
->> +
->> +	if (mpath_clear_current_path(mpath_device))
->> +		mpath_synchronize(mpath_head);
->> +
->> +	mpath_delete_device(mpath_device);
-> 
-> [Severity: Medium]
-> Can mpath_device be re-cached into mpath_head->current_path[node] when
-> mpath_clear_current_path() runs before mpath_delete_device()?
+[1]:=20
+https://github.com/jglathe/linux_ms_dev_kit/commits/jg/sc8280xp_sleep_audi=
+t
+
+with best regards
+
+Jens
 
 
 
-> 
-> When sd_remove() is triggered by driver unbind or module unload,
-> sdev->sdev_state remains SDEV_RUNNING, so scsi_mpath_is_disabled() returns
-> false.  
 
-Again, this can be address with proper ALUA support.
-
-> Because mpath_device is still on mpath_head->dev_list until
-> mpath_delete_device() unlinks it, a concurrent path lookup can repopulate
-> current_path[node]:
-> 
-> CPU0                                  CPU1
-> sd_mpath_remove()
->    mpath_clear_current_path(mpath_device)
->                                        mpath_bdev_submit_bio()
->                                          mpath_find_path()
->                                            __mpath_find_path()
->                                              rcu_assign_pointer(
->                                                current_path[node],
->                                                mpath_device)
->    mpath_delete_device(mpath_device)
->    ...
->    mpath_device->disk = NULL;
->                                        mpath_bdev_submit_bio()
->                                          mpath_find_path()
->                                            /* returns cached mpath_device */
->                                          mpath_device->disk->part0
->                                            <-- NULL pointer dereference
-> 
-> Calling mpath_delete_device(mpath_device) before mpath_clear_current_path()
-> prevents __mpath_find_path() from finding mpath_device on dev_list after
-> current_path is cleared.
-
-ok, maybe I can still make that change.
-
-> 
->> +
->> +	mutex_lock(&sd_mpath_disks_lock);
->> +	sd_mpath_disk->disk_count--;
->> +	if (!sd_mpath_disk->disk_count && mpath_can_remove_head(mpath_head)) {
->> +		list_del_init(&sd_mpath_disk->entry);
->> +		remove = true;
->> +	}
->> +	mutex_unlock(&sd_mpath_disks_lock);
-> 
-> [Severity: Medium]
-> Can unlinking sd_mpath_disk and dropping sd_mpath_disks_lock before teardown
-> completes race with a concurrent sd_mpath_probe() for the same
-> scsi_mpath_head?
-> 
-> In sd_mpath_remove(), sd_mpath_remove_head(), and sd_mpath_fail_probe(),
-> sd_mpath_disk is removed from sd_mpath_disks_list and sd_mpath_disks_lock is
-> released before device_del(), mpath_remove_disk(), and sd_mpath_put_disk()
-> finish tearing down the shared mpath_head:
-> 
-> CPU0                                  CPU1
-> sd_mpath_remove()
->    mutex_lock(&sd_mpath_disks_lock)
->    list_del_init(&sd_mpath_disk->entry)
->    mutex_unlock(&sd_mpath_disks_lock)
->                                        sd_mpath_probe()
->                                          mutex_lock(&sd_mpath_disks_lock)
->                                          sd_mpath_find_disk() -> NULL
->                                          mpath_alloc_head_disk(mpath_head)
->                                            /* fails with -EINVAL, or races
->                                             * with old sd_mpath_disk_release()
->                                             * calling mpath_put_disk() */
->    device_del(&sd_mpath_disk->dev)
->    mpath_remove_disk(mpath_head)
->    sd_mpath_put_disk(sd_mpath_disk)
-> 
-> Depending on timing, mpath_alloc_head_disk() fails with -EINVAL because
-> mpath_head->disk is still non-NULL, device_add() fails with -EEXIST on the
-> duplicate "scsi_mpath_disk%d" name, 
-
-What device_add()? For mpath_alloc_head_disk() returning -EINVAL as the 
-mpath_head->disk is non-NULL, we just error the probe.
-
-or a delayed sd_mpath_disk_release()
-> calls mpath_put_disk(mpath_head) after the new probe has allocated a new
-> mpath_head->disk.
-> 
->> +	mpath_remove_sysfs_link(mpath_device);
->> +	mpath_device->disk = NULL;
->> +
->> +	if (remove) {
->> +		device_del(&sd_mpath_disk->dev);
->> +		mpath_remove_disk(mpath_head);
->> +	}
->> +	sd_mpath_put_disk(sd_mpath_disk);
->> +}
-> 
-> [Severity: Medium]
-> Does calling device_del(&sd_mpath_disk->dev) before
-> mpath_remove_disk(mpath_head) delete the parent device before its child
-> gendisk?
-> 
-> sd_mpath_probe() sets mpath_head->parent = &sd_mpath_disk->dev, and
-> mpath_device_set_live() registers mpath_head->disk as a child of that
-> device.  In sd_mpath_remove(), sd_mpath_remove_head(), and
-> sd_mpath_fail_probe(), calling device_del(&sd_mpath_disk->dev) first clears
-> sd_mpath_disk->dev.kobj.parent and tears down the parent sysfs directory
-> while mpath_head->disk is still registered, causing del_gendisk() inside
-> mpath_remove_disk() to emit child KOBJ_REMOVE uevents with truncated
-> DEVPATHs.  Also, in sd_mpath_remove(), mpath_remove_sysfs_link(mpath_device)
-> runs after dropping sd_mpath_disks_lock, so a concurrent last-path removal
-> or sd_mpath_remove_head() can remove mpath_head->disk while
-> mpath_remove_sysfs_link() is still accessing disk_to_dev(mpath_head->disk).
-
-I'll check this further and see if there is a real problem and whether 
-we can re-order safely.
-
-> 
-> [ ... ]
-> 
->> +static void sd_mpath_fail_probe(struct scsi_disk *sdkp)
->> +{
->> +	struct sd_mpath_disk *sd_mpath_disk = sdkp->sd_mpath_disk;
->> +	struct scsi_mpath_device *scsi_mpath_dev;
->> +	struct mpath_device *mpath_device;
->> +	struct scsi_device *sdp = sdkp->device;
->> +	struct scsi_mpath_head *scsi_mpath_head;
->> +	struct mpath_head *mpath_head;
->> +	bool remove = false;
->> +
->> +	if (!sd_mpath_disk)
->> +		return;
->> +
->> +	scsi_mpath_dev = sdp->scsi_mpath_dev;
->> +	mpath_device = &scsi_mpath_dev->mpath_device;
->> +	scsi_mpath_head = sd_mpath_disk->scsi_mpath_head;
->> +	mpath_head = &scsi_mpath_head->mpath_head;
->> +
->> +	mutex_lock(&sd_mpath_disks_lock);
->> +	sd_mpath_disk->disk_count--;
->> +	if (!sd_mpath_disk->disk_count) {
->> +		list_del_init(&sd_mpath_disk->entry);
->> +		remove = true;
->> +	}
->> +	mutex_unlock(&sd_mpath_disks_lock);
->> +	mpath_device->disk = NULL;
->> +
->> +	if (remove) {
->> +		device_del(&sd_mpath_disk->dev);
->> +		mpath_remove_disk(mpath_head);
->> +	}
->> +	sd_mpath_put_disk(sd_mpath_disk);
->> +}
-> 
-> [Severity: Medium]
-> Can sd_mpath_fail_probe() free scsi_mpath_head while mpath_head->remove_work
-> is still pending?
- > > When delayed_removal_secs > 0 and the last path is removed in
-> sd_mpath_remove(), mpath_can_remove_head() schedules mpath_head->remove_work
-> and leaves sd_mpath_disk on sd_mpath_disks_list with disk_count == 0.  If a
-> new path starts probing before remove_work fires, sd_mpath_probe() increments
-> disk_count to 1, but remove_work is not cancelled until mpath_add_device() in
-> sd_mpath_add_disk().  If sd_probe() fails earlier and calls
-> sd_mpath_fail_probe(), sd_mpath_disk is torn down without cancelling
-> remove_work:
-> 
-> CPU0                                  kworker
-> sd_mpath_remove() (last path)
->    mpath_can_remove_head()
->      mod_delayed_work(...,
->        &mpath_head->remove_work, ...)
-> sd_probe() (new path)
->    sd_mpath_probe()
->      sd_mpath_disk->disk_count++
->    device_add_disk() -> fails
->    sd_mpath_fail_probe()
->      sd_mpath_put_disk()
->        scsi_mpath_put_head()
-> scsi_mpath_remove_device()
->    scsi_mpath_put_head()
->      kfree(scsi_mpath_head)
->                                        mpath_remove_head_work()
->                                          sd_mpath_remove_head()
->                                            <-- use-after-free
-
-I'll check this further. Note that many times I have responded to 
-questions on the delayed removal support, but there is always more....
-
-> 
-> [ ... ]
-> 
->> @@ -4348,6 +4728,9 @@ static void sd_remove(struct scsi_device *sdp)
->>   	if (scsi_autopm_get_device(sdkp->device) < 0)
->>   		blk_mark_disk_dead(sdkp->disk);
->>   
->> +	if (sdp->scsi_mpath_dev)
->> +		sd_mpath_remove(sdkp);
->> +
->>   	device_del(&sdkp->disk_dev);
->>   	del_gendisk(sdkp->disk);
->>   	if (!sdkp->suspended)
-> 
-> [Severity: High]
-> Can calling sd_mpath_remove() before del_gendisk(sdkp->disk) cause a NULL
-> pointer dereference or use-after-free while REQ_MPATH requests are still
-> queued on sdkp->disk->queue?
-> 
-> Cloned multipath bios submitted to sdkp->disk->part0 remain queued or in
-> flight on sdkp->disk->queue until del_gendisk(sdkp->disk) freezes and drains
-> that queue.  When the last path is removed, sd_mpath_remove() drops the last
-> reference to sd_mpath_disk->dev, and sd_mpath_disk_release() calls
-> mpath_put_disk(mpath_head) (setting mpath_head->disk = NULL) and frees
-> sd_mpath_disk before del_gendisk(sdkp->disk) runs:
-> 
-> CPU0                                  CPU1
-> sd_remove()
->    sd_mpath_remove(sdkp)
->      mpath_remove_disk(mpath_head)
->      sd_mpath_put_disk(sd_mpath_disk)
->        sd_mpath_disk_release()
-
-Surely we cannot progress further than mpath_remove_disk -> 
-del_gendisk(disk) if those same requests are outstanding on CPU1, no?
-
->          mpath_put_disk(mpath_head)
->            mpath_head->disk = NULL;
->          kfree(sd_mpath_disk)
->                                        sd_init_command()
->                                          scsi_mpath_start_request(req)
->                                            disk = mpath_head->disk;
->                                            blk_queue_io_stat(disk->queue)
->                                              <-- NULL pointer dereference
->    del_gendisk(sdkp->disk)
-> 
-> Completing REQ_MPATH requests in scsi_mpath_end_request() or
-> scsi_mpath_clone_end_io() also access the released mpath_head->disk or
-> requeue work after mpath_put_disk() has already flushed it.
-
-Again, I don't see how those same requests are not accounting for when 
-deleting the mpath disk.
-
-> Furthermore,
-> because __scsi_remove_device() still holds sdev->scsi_mpath_dev's reference
-> on scsi_mpath_head until after sd_remove() returns, scsi_mpath_put_head() in
-> sd_mpath_disk_release() does not wait in mpath_head_uninit() when the
-> multipath disk is still open, freeing sd_mpath_disk while mpath_head->parent
-> still points to &sd_mpath_disk->dev (used by dev_warn_ratelimited() in
-> mpath_bdev_submit_bio()).
-> 
 
