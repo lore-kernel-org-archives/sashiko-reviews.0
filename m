@@ -1,88 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796544443;
-	b=MvmAirE1/hCvo6hUeSvtVvZMnfH9qJUDpO+yD0t4xFdJSrXRWCTK/cM9jxXprFpg5llH
-	 u5Ofwktka2floeSOX/Xp2YuINjwyMYedEugzciQIhf+tdRHRFVsyEW0jrZvhjQqasgjJw
-	 +9Hxrx3BMN8YshDHl6wtvUJ6u/kxIwUo8uJ0G+5/KsgevrICoW+qi3Da6Ahzxz9YFMNY2
-	 emDJz39/7R6wlEJmRCKOfsOCNqzU0rCASfK2XiFaf7P0HD33/Hwp8BHiWyKXBVgIo9fLR
-	 r3bvcERntXr8UIgfAJjqPko3AC5F2I4yMia8pjINkCb0XxFl1zjI4ss3dR5ifq3eq3g==
+	t=1796546440;
+	b=eD4tX+T+C1aoRVR3M61yYGZhJ4FpnxxJ7wHmYjbv6HKK1fcNMy45NbzmXr8uKo0royK6
+	 RpDLPXNysz/lvVLTew4NxTRvZ+bb3sscK94lFX9wjylaNgH4ZY7yAdLrxCz+u9YZaz6a7
+	 ErX2O5GyNV7do5AA21LF5jBFFx9+FRIZ2jMsOuimNvRdZNflyNATBElTbScLvJV75Z1i5
+	 LpYCJD+3mJwGrKoYhNKJH5BZjBeIA00//h1r3DUf/3FNOvHF9yn54tRq5BCzkRu+WD9fU
+	 EGABENTEe2Zr5HIkrPP1LrTuGa3V/7dGFHTkQYd53msHTI3/wYmBvXPPUMlhHs2L2Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796544443;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PRH8e2QRFaHbkny6f3reIks/bvn/znM/SdknzoNPy/M=;
-	b=s4Iq11FhoynVEbLNkRaL2J5l6OSLIrMrCO6Sosk9erJgexfqU0p0BavSgSlNOJhPvvGg
-	 79uM4wWHnL7fTqoX3wiMofFPeJKKRJ8M2RqJrqGq4DPNy+7QSFi6TjGYiIaGDtPHTVniZ
-	 r9oHcrfFBUstlwvXdeXqeBVclAAQMigNvSMYFBJJvM8lg8V9k2Sazl14eTENs+9CGpt/v
-	 hFlboJzal3lVwzQda7qiPxIbJ56gICAy5uLguuD4SlpzUe86FzhdEl853mDo87Dray9cV
-	 wW5d1GXT6aof43kf5Wbdmofj2wqAm23RucKuKE9vFhHZCx6TEKdy1Mp/t1ZLU6dN6MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796546440;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=3lt+Y+W8Gb1dPog58iAzaCDtUf5mRna2hEIMoUoar/I=;
+	b=BzlofY+W7l5/lQ03Sm9KuuGV295V+GM4WZPnIaQGfZqrC1Q9JSULj5H4LHw7RehQWnaH
+	 vOgeBpn8eDvhvqEnhsorDrilaFA3LAlg5o5q4e152326D2dduUyK5oJXkuxGlOV77nBIv
+	 pCKgrFGN0djBS2lFikcYuyzd4ugnBC0RAII7potUv2q5TR/PtVdWhUQzwm5tTLj4Y3ZuL
+	 WMd0MERePCEik9VRO8vK1P/1ALksBI8ce324EskU7KqMWaldEp/ToLj5aUhPMFHdT2VHs
+	 8CLfvtZQSW29I6LszCKIZLRrlryKGezP6uplsw3gy60Ut7sx43AtTH1Nzqic80ZhFrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=HUz7a6fI;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="cim/Z3TO";
-	arc=none smtp.remote-ip=125.209.209.73
-Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.73])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cFLO2Mbw;
+	arc=none smtp.remote-ip=91.218.175.207
+Received: from mta0.migadu.com (out-207.mta0.migadu.com [91.218.175.207])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE2E8606A324
-	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 08:07:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE2E8606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 284B0606A334
+	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 08:40:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 284B0606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=HUz7a6fI;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=cim/Z3TO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796544440;
-	bh=nKnbyOf0Y5nnTk9YyXZ+nm8utNtt3po+k3XGZDKAJA4=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=HUz7a6fIk5Bw0UDbnyLsYdcrB+73gCnq0XCxe8bftZNQoFfZytgRNBm2y8vUf9oTh
-	 s1ZTOsXmELTRJk05N9XfGDklaKmhAFhp5rWzJ/+Ytt5/GrTEF5oEvdlbMOrFjyNchn
-	 G8SfbMGij/rinn2tprKYyG9TUK27L2w3hyVs4zUI/pj7ok8ocBTEOqocwbDjXdKfnY
-	 lb9awACvELm7jWL10+EtUoqX4vkvfEw4qUVtTGyN7P0HAoiTAGioUvnhQnaXnRktok
-	 DzJeNU3GkyMnZl96F1ZYdkg91g0PJMKeU/kEAtIVtAe0TijKL5p+nTlvoODF9PbyzF
-	 HhvRGsAXWY+7Q==
-Received: from kr1-hmac-real-0 ([10.174.201.129])
-  by cvsmtppost106.wmail.worksmobile.com with ESMTP id PQeo-YXnRE+WAap49JR9OA
-  for <sashiko-reviews@lists.linux.dev>;
-  Sun, 06 Dec 2026 08:07:20 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796544440; bh=nKnbyOf0Y5nnTk9YyXZ+nm8utNtt3po+k3XGZDKAJA4=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=cim/Z3TORTbqo7AJDY3lBaplNsZMj4J/E21Ftiu/Xsubuxv5Dke30vkI2UDU5wSL1
-	 VuzyMIxwtkdihLxYVob/UQMTuFj7khyAJiYkQfcflubc0GhZeLEnHpD86Xnqlo0ijG
-	 UEfPy8EP2XTKZk/BDbXfUcaF6feeQpTyFIi/QflyrI+kVB6mkOg/+TAviBhl7GzdxX
-	 7W7Lmi4GJgjajxMmHoTup8GXFadexuUixdwiHaUeSzCZ0u9UeQOt/hP4LnuArGhDos
-	 aFLs7TtDDuvuStGswI7yECebH24FBMet0eGzeOle5riBYFFCDtOvRak7m+XOMo/0PO
-	 G0FymQv6y2kNQ==
-X-Session-ID: HSCr86xzR7yZOj5TMj9hcw
-X-Works-Send-Opt: wqnXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAumjAuraAvqKAU/FokYjHmm
-X-Works-Smtp-Source: emnwFxMlFqJZ+HmmFAgZ+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp102.wmail.worksmobile.com with ESMTP id HSCr86xzR7yZOj5TMj9hcw
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Sun, 06 Dec 2026 08:07:20 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Fengguang Wu <fengguang.wu@intel.com>,
-	Tom Zanussi <tom.zanussi@linux.intel.com>,
-	Tom Zanussi <zanussi@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH v4] tracing: compare named histogram expressions recursively
-Date: Sun,  6 Dec 2026 17:07:19 +0900
-Message-ID: <179654229702.483753.11725242665592417659@skku.edu>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cFLO2Mbw
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=ANrvGFc7/JN0funvvUptvVZvpwmxLaqqF7Pv77ObalA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796546437; v=1; x=1797151237;
+ b=cFLO2MbwKirkTm+no0mEF+pJLhzpPuT/PHrYeUSFIdwuPkZdMQwSVELn05X6J9QRUr6Nmg2Y
+ PlcvgdlXOHusua2319Zk8LkwId+pT9SToS9UPC/p4exm/rRkgQP/bOSw8XqCUjOxIoVQWIjTLN5
+ CGORmulVNUrgUryPHEWBXs0E=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 769781890889987f;
+	Sun, 06 Dec 2026 08:40:24 +0000
+X-Mizu-Trace-ID: 769781890889987f
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,153 +57,84 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 1/3] mm: move MAX_FOLIO_VMEMMAP_ALIGN to mmzone.h
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <sashiko-outbox-252286@kernel.org>
+Date: Sun, 6 Dec 2026 16:40:05 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Muchun Song <songmuchun@bytedance.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Miaohe Lin <linmiaohe@huawei.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Lance Yang <lance.yang@linux.dev>,
+ Qi Zheng <qi.zheng@linux.dev>,
+ linux-mm@kvack.org,
+ Huacai Chen <chenhuacai@kernel.org>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <34A42828-2AB7-4843-8487-17214BF1D6F1@linux.dev>
+References: <20261206081324.8274-1-songmuchun@bytedance.com>
+ <20261206081324.8274-2-songmuchun@bytedance.com>
+ <sashiko-outbox-252286@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-Named histogram matching checks only the outer hist_field properties.
-Different expressions with compatible wrapper fields can therefore share
-the first trigger expression tree, which can read beyond records of the
-second event.
 
-Compare the complete operand trees before sharing named histogram data.
-Bound the recursive comparison to the maximum depth allowed by the
-expression parser and its modifier and alias wrappers.
 
-Fixes: 100719dcef44 ("tracing: Add simple expression support to hist triggers")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-Changes in v4:
-- Add the explicit recursion-depth limit requested by Steven Rostedt. The
-  limit covers three parsed subexpressions plus one modifier or alias wrapper.
-- Rebase onto the current trace/for-next tip.
+> On Dec 6, 2026, at 16:35, sashiko-bot@kernel.org wrote:
+>=20
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mm: unused vmemmap-optimization.h include remains in
+>  arch/riscv/mm/init.c
+> --
+>=20
+> commit 777766be15729c82e8bc1a4cd01cf53ddb061517
+> Author: Muchun Song <muchun.song@linux.dev>
+>=20
+> mm: move MAX_FOLIO_VMEMMAP_ALIGN to mmzone.h
+>=20
+> This commit moves MAX_FOLIO_VMEMMAP_ALIGN from vmemmap-optimization.h =
+to
+> mmzone.h, gates it on compound_info_has_mask(), and drops the
+> vmemmap-optimization.h include from =
+arch/loongarch/include/asm/pgtable.h.
+>=20
+>> diff --git a/arch/loongarch/include/asm/pgtable.h =
+b/arch/loongarch/include/asm/pgtable.h
+>> index f876031351319..cf29a4c8ac593 100644
+>> --- a/arch/loongarch/include/asm/pgtable.h
+>> +++ b/arch/loongarch/include/asm/pgtable.h
+>> @@ -72,7 +72,6 @@
+>>=20
+>> #include <linux/mm_types.h>
+>> #include <linux/mmzone.h>
+>> -#include <linux/vmemmap-optimization.h>
+>> #include <asm/fixmap.h>
+>> #include <asm/sparsemem.h>
+>=20
+> [Severity: Low]
+> Should #include <linux/vmemmap-optimization.h> also be dropped from
+> arch/riscv/mm/init.c?
 
-Changes in v3:
-- Ignore the presentation-only field name when comparing constant fields,
-  as identified by the Sashiko review. A folded constant is printed as a
-  literal and reparsed without a name.
-- Rebase onto trace/for-next.
+Yep, a good point of cleanup.
 
-Changes in v2:
-- Correct the Fixes trailer to 100719dcef44, which introduced recursive
-  expression operands, as identified by Sashiko.
-
-v3: https://lore.kernel.org/all/179633347054.69950.8886355849048927258@skku.edu/
-v2: https://lore.kernel.org/all/179632407670.3855722.5777623149223641405@skku.edu/
-v1: https://lore.kernel.org/all/179620737571.2194197.15463715908322121429@skku.edu/
-review reply: https://lore.kernel.org/all/179643157816.1720715.5946320154470436468@skku.edu/
-
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
-
-A reproducer is available on request.
-
- kernel/trace/trace_events_hist.c | 72 ++++++++++++++++++++++++--------
- 1 file changed, 54 insertions(+), 18 deletions(-)
-
-diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-index d4702ad4e003..94928d8f4919 100644
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -92,6 +92,7 @@ typedef u64 (*hist_field_fn_t) (struct hist_field *field,
- 				void *event);
- 
- #define HIST_FIELD_OPERANDS_MAX	2
-+#define HIST_FIELD_DEPTH_MAX	4
- #define HIST_FIELDS_MAX		(TRACING_MAP_FIELDS_MAX + TRACING_MAP_VARS_MAX)
- #define HIST_ACTIONS_MAX	8
- #define HIST_DIV_SHIFT		20  /* For optimizing division by constants */
-@@ -6474,6 +6475,57 @@ static bool compatible_field(struct ftrace_event_field *field,
- 	return true;
- }
- 
-+static bool compatible_optional_string(const char *str, const char *test_str)
-+{
-+	if (!str || !test_str)
-+		return str == test_str;
-+
-+	return strcmp(str, test_str) == 0;
-+}
-+
-+static bool compatible_hist_field(struct hist_field *field,
-+				  struct hist_field *test_field,
-+				  unsigned int level)
-+{
-+	unsigned int i;
-+
-+	/* Three parsed subexpressions plus one modifier or alias wrapper. */
-+	if (level > HIST_FIELD_DEPTH_MAX)
-+		return false;
-+
-+	if (field->flags != test_field->flags ||
-+	    field->fn_num != test_field->fn_num ||
-+	    !compatible_field(field->field, test_field->field) ||
-+	    field->offset != test_field->offset ||
-+	    field->size != test_field->size ||
-+	    field->is_signed != test_field->is_signed ||
-+	    field->buckets != test_field->buckets ||
-+	    field->operator != test_field->operator ||
-+	    field->constant != test_field->constant ||
-+	    !compatible_optional_string(field->type, test_field->type) ||
-+	    (!(field->flags & HIST_FIELD_FL_CONST) &&
-+	     !compatible_optional_string(field->name, test_field->name)) ||
-+	    !compatible_optional_string(field->var.name,
-+					test_field->var.name) ||
-+	    !compatible_optional_string(field->system, test_field->system) ||
-+	    !compatible_optional_string(field->event_name,
-+					test_field->event_name))
-+		return false;
-+
-+	for (i = 0; i < HIST_FIELD_OPERANDS_MAX; i++) {
-+		if (!field->operands[i] || !test_field->operands[i]) {
-+			if (field->operands[i] != test_field->operands[i])
-+				return false;
-+			continue;
-+		}
-+		if (!compatible_hist_field(field->operands[i],
-+					   test_field->operands[i], level + 1))
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
- static bool hist_trigger_match(struct event_trigger_data *data,
- 			       struct event_trigger_data *data_test,
- 			       struct event_trigger_data *named_data,
-@@ -6481,7 +6533,6 @@ static bool hist_trigger_match(struct event_trigger_data *data,
- {
- 	struct tracing_map_sort_key *sort_key, *sort_key_test;
- 	struct hist_trigger_data *hist_data, *hist_data_test;
--	struct hist_field *key_field, *key_field_test;
- 	unsigned int i;
- 
- 	if (named_data && (named_data != data_test) &&
-@@ -6506,23 +6557,8 @@ static bool hist_trigger_match(struct event_trigger_data *data,
- 	}
- 
- 	for_each_hist_field(i, hist_data) {
--		key_field = hist_data->fields[i];
--		key_field_test = hist_data_test->fields[i];
--
--		if (key_field->flags != key_field_test->flags)
--			return false;
--		if (!compatible_field(key_field->field, key_field_test->field))
--			return false;
--		if (key_field->offset != key_field_test->offset)
--			return false;
--		if (key_field->size != key_field_test->size)
--			return false;
--		if (key_field->is_signed != key_field_test->is_signed)
--			return false;
--		if (!!key_field->var.name != !!key_field_test->var.name)
--			return false;
--		if (key_field->var.name &&
--		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
-+		if (!compatible_hist_field(hist_data->fields[i],
-+					   hist_data_test->fields[i], 0))
- 			return false;
- 	}
- 
--- 
-2.43.0
+>=20
+> Commit d3a699634c2a ("mm/sparse-vmemmap: move vmemmap optimization =
+helpers
+> to a public header") added it solely for MAX_FOLIO_VMEMMAP_ALIGN in
+> VMEMMAP_ADDR_ALIGN.  No other symbol from vmemmap-optimization.h is =
+used
+> there, and linux/mmzone.h is already included via linux/mm.h.
+>=20
+> --=20
+> Sashiko AI review =C2=B7 =
+https://sashiko.dev/#/patchset/20261206081324.8274-1-songmuchun@bytedance.=
+com?part=3D1
 
