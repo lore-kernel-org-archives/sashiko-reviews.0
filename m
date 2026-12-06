@@ -1,94 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796566296;
-	b=1RpNdid4MDBIankSizngoHlmZ3H3PqUaXJ7Mwnh+JKUUmJkPiXGt4Emdj4IqxuwJBEQq
-	 /H1TsIXkYdPEOd04q8epH2lh4yM2V2bWdcv0bq4V75Xhpzv1SfM8tN44vWyd84dz09Dxf
-	 Jt9cSUHKycTwOqi+9V/rE1TpRe/sYWVujogmC2jHgUFqLY0UTWfoVQdiCGwyrW6QId327
-	 XMYHcbSXzzXSZlj7o+lNLEcSlU7/k4K/rOCyNaOh/FlsNVJXWpcSitjaUW6eAqWZ62Itx
-	 SDCJsAx7+RJbFdHWY2WshZiAa6XMCg5GYnrLNay38f52oOtgRy6KHL1PADVnVq6eGPw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796566296;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=72dHDSrO7/maxvh3SZQ1b4+a1GkjQ8JvvTDCk2UVY+k=;
-	b=CWC67yIRdLAQEIK4ECLzwga5Vr81i72T/eXQs6EihFgUkIHH9wFYvEpzcsiJeMxU6Scr
-	 Hc2KBDaG79mYjL6y3MMChkOZtZFTrj9y0z6WisL1gDCcGDy9QY8n6GKvS3CTrjHwSHFkJ
-	 ACxLgjOfAGmqQVP2PUXycr0q911UbJNHyR5PAABWJJ0bupmFF7PCcB3EIBY/8FZP+0yzZ
-	 m/TsR8+QFu3CAOc/kzKE+V9wBTY+LLXETG284Xcj/0WjU8vtxE9Ke2WN+r2s69XqxvwQX
-	 xUz3IaX62T9ZSrAmV4714v4OLzlxmP21lwcszwTAthCpXifTFC7uLkBwOZPIVsEqfQw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAWddSL4;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.20.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796568399;
+	b=pE8P2KJUT2/AWZVEan+PpLR6qJOvulrdSKXvFTAQAaiTcNYu1evy9WDdLZvg+Bnwq321
+	 4fXDS5bM9FEIbrqEhbSNslsDi9sQnI2irStJPHZg7BI1L19KFaWujSA3NP+Oe7ilVb8TQ
+	 uDZwreIP491k8gIdDHPFdjb/acU0il2MetOYr4IYVdsQ3kLIuIR5dtAeKqSktBpHoPY/J
+	 S4wkA1mPFIJCDVBCdFQE7MdK77a8atW3aPy4WkFNG9ZGdEOTX1kTS+C6mCEAb8LwMCO6+
+	 uv8WhcXDTPChbqlSkHY/5BONvG9AuF5upmjrBX5hPX6q8wWM8//H22fCb22O6UCx8zQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796568399;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=i7tavq6S0ipbmwkTZMnFvA/MlSn6MRwcE/8E+K0HkY0=;
+	b=0ipD7hn/hluyM5aTK+NFTT5fiG1RcPqpRmPfp5nMFbzjlwzGuXYzxwBZbYlZUmI1Umo+
+	 vZwb2cCfAdxeClXvZRNvK+NtpKjYsY9fSCuHAKbbNXQ7fOpRsE5Wo2sDZLYRBjcp4Cegc
+	 l17zFv3GALSNdMJaPJ5nawahKTDmLdJfKRPNvmERjbU0xIWrostgJINq+H678crsR7dt5
+	 zsP+iOqeLCrIBlo27o7oGvdLcx3YrmDwRFdIHI5Qm+YGaYWFu24H8FmxxJ4E5jClgK4GA
+	 M7HYmf8FI4FLQpT2HufD4O5JOVPDsoWuz5O2VJg8NT1r7MQHs0XsAojYEm7rSOX4g3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=V0Nik6yK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.20.6
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazolkn19010006.outbound.protection.outlook.com [52.103.20.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A70606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 14:11:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76A70606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD9C606A321
+	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 14:46:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFD9C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAWddSL4
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5552e47aaaso30827466b.0
-        for <sashiko-reviews@lists.linux.dev>; Sun, 06 Dec 2026 06:11:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796566295; x=1797171095; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=72dHDSrO7/maxvh3SZQ1b4+a1GkjQ8JvvTDCk2UVY+k=;
-        b=yAWddSL4b+quGKizRi++VmlBOgT5uMNdFvTUuW8+Gb9rhQ5pANzbeUZONuLx2/bdIh
-         CB+3HDBotcSNsKCUafPwix8WX11UgAw9o+UA5wVPLkMK/blrtI4oVFzxw/Gx/izNgnfZ
-         QknK/5hW0R8KSecB3WVJlZmeW77Y5qwpCIkEaFEELxjbXqdp8h6i05qkeWqFe3+Ok3iX
-         5hhR/gfMeCjGTzkRsrYWTakj4ArV0+YgjbnboE6XS2KVvIYthVUYtqL/aDQ0hBkW9f54
-         eMWnyLc9do7RYUZwgYl9Z+6RAYDQs20D6eYaaSdvUGDNxB4SN7TSrpt8WsDc58cCIyT7
-         gnLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796566295; x=1797171095;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=72dHDSrO7/maxvh3SZQ1b4+a1GkjQ8JvvTDCk2UVY+k=;
-        b=jJhpa+ztF/ujHImTSmstYGgGULQnq5u8KdQ067kzpQ9TF6vPR6c28fy4j/8Xv6JVo5
-         KLwgfZ7zhL0/xll5wTU4CMM+gH3EI7ULnwpxU45VTyEWChAuL3XsLxjn2OgCAZ2nc2y7
-         EMbXnQJ3rOBS8a2iuLEoasaoDwG6f3iCqr+2VMdSigwZ0er7qZm3/gswc+lUaHBhacXc
-         o7SuxYUvcZnsXqyvb1fH4pQZMDcGDjzb8x+sCiJ6UgEmBGLX7Jtr2fuu+EwqZ89JCWOn
-         KY5NnuG2in6w28mu+vtt2H6gh0NyLSTuhC9RGfjUMNIs4lYnn9Qef64OeaWbYp34vGta
-         TXpQ==
-X-Gm-Message-State: APuU4Z8DDDv7ZiwZNRxD1SWkib7pMp1tUylZl5uKn5T8BqrWtVjYP/Zc
-	9sNzPAK77qahnkmPggCPUQpTvJa2K59FCVEtL937CyY89qElKqtb8i1cdyxnDw==
-X-Gm-Gg: AZFdTZfXoKr1HmnAryur22Rn3z0wrkfu1F2n3SAyhFdUAOVhINn0HpP5o90gGrOggRN
-	bcDcJRLzYqZfVVtuSdUDQCYLFVz5nvhX4JGVPSZ4KFwjAZPSDUMcf2cvIPpaDhtpR4iT+SS1eLF
-	V2hXBICsh5YndlrfkqYB6//6oVBsJNfyBbGJo4AL9dLPLttE3wcXTuDalmvhj0M7VUcgdDdzGrV
-	16yI1DJcfSsWve2pj3NjYLWwcRki8Whsmv7IXiuvcecH+e8NfyB0vYhFedkwEPdTgBMddXID8Vu
-	df4jGAVmlfZCu5MXvbpT9NqENq44sI8/zbsiGC+S3U8pSehTmmQqdd57uxa4YJiqKCSWH61TXfi
-	ombx8vdPB/037clrTYlw+NDkG1WClst3g+hC22WC/ladYh7xbcXDxiS0ZMxAPu/z79IN4mRzD73
-	Xzzg7A4GVYuBauHvSmGjOBrNt2evmsOWQ7eslXF1Y7yOHn/t3oQ2vK4OK/OBr0mocXw05VPT5Ml
-	Fk72zAo3B7KkE5DnerKp/Av3Zu2CzO846RZfKKL9muMbJDl3Mi3qvs3AZSbRdsKlryS
-X-Received: by 2002:a17:907:daa:b0:c40:91fb:b76 with SMTP id a640c23a62f3a-c5262477982mr462734466b.33.1796566294772;
-        Sun, 06 Dec 2026 06:11:34 -0800 (PST)
-Received: from milan ([2001:9b1:d5a0:a500::24b])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3ff9b2sm339289166b.48.2026.12.06.06.11.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 06:11:34 -0800 (PST)
-From: Uladzislau Rezki <urezki@gmail.com>
-X-Google-Original-From: Uladzislau Rezki <urezki@milan>
-Date: Sun, 6 Dec 2026 15:11:32 +0100
-To: sashiko-reviews@lists.linux.dev
-Cc: "Uladzislau Rezki (Sony)" <urezki@gmail.com>, linux-mm@kvack.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: Re: [PATCH v2] mm/vmalloc: Bail out if in softirq context
-Message-ID: <axVtFF-iyNmPqRYA@milan>
-References: <20261201173727.90526-1-urezki@gmail.com>
- <sashiko-outbox-246347@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=V0Nik6yK
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZGX9z9tXttmK0pL/gCm7snFvV9GGtxeqSuM6d1NhrrAijDfUsCLsdB+pgFro9dLE5zojalCYSLmNc5xsCLI8hyrDelVjD5ajW7JycgXdIDxy8dTLAdEArf0nG1m+e+g4i9RT4AIuG2SEznhpukh0cFDynRfREw1ZauWpM851Mvy45NpV9u65qua7YoYjH4HHS7jOrdbbp8NW0a83dIvqGsOg4IOSPOz8vk936VaVPyuQfgYc6mBErMngc7DNg2ueoeMZm7s7cp3x4xEW2yGH7QzKVAp2hitkusW80u5A/qPutH+xmwH6kHNyPn82qo5hTyxxny+CewseCVT1X5J5pA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=i7tavq6S0ipbmwkTZMnFvA/MlSn6MRwcE/8E+K0HkY0=;
+ b=V/zNmoQBx8TF5NIXeQbPuS2sbv34iynOEBQ3/koDetKsZ6UvdTj9yHWO4pxrnqTn7ipKHOuzNrAqrDP3ioMeNJUrNNQ02XRQR9E5boVVGVoqs6TdwkqFlte9U41Y0tD0M4/A2GtaigQZnlDdPrTrUV5sysOYW/Q5M1HrDbwiUN8pQilxxbzRC+qoIJ/WlotP6D5+Us3Xhw6jztwnYF4C5QuAcLq7KKvb9KHzL1//fUzt8dLx4M4MDN5eiEEvmyyeG2llDlYhcqFibQ7nR1Bn6QEuLjkI0bSbsC1Y5Rv+OqbQ844Z9lHyZ3cUnvIjdn6fqpd0b+XKEZRQ7vbIKPZg0A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=i7tavq6S0ipbmwkTZMnFvA/MlSn6MRwcE/8E+K0HkY0=;
+ b=V0Nik6yKP05N78jnADBaaIGoDE0Vr8ctCrfXAKT1xydML13NcefZsmex2fXnVbsUjN4qHla0+e0/nkP0r1nknHEf4K0EZtlnFLe9yVgNXHgigMCCqPpWPp/VxIZSb04aBrMfWA+b6WwgPFOnmQgh6YxRSKTrjC/72R0HMTdI+sbtOWNiO9ybRpdQIgEIFWfkcpVeUTwrJQ8NGYN8gD4WGOFB/SLkEjQXJxt+bajeOglHoOg7TCNQtNWMGdr6oZvLSrGhOuxM38WUd1Y0bjhFWW9d6jGmwMyCJU2TTTI/3ikDXdrv6ljKZOjcxY/4uiWz1pn0frBNdzitpK8xZRu31Q==
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
+ by IA1PR12MB9465.namprd12.prod.outlook.com (2603:10b6:208:593::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 6 Dec
+ 2026 14:46:35 +0000
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.013; Sun, 6 Dec 2026
+ 14:46:35 +0000
+From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+To: linux@roeck-us.net
+Cc: chernyakin.victor.j@outlook.com,
+	dmitry.torokhov@gmail.com,
+	linux-hwmon@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	sashiko-bot@kernel.org,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH] hwmon: Add Razer PWM PC Fan Controller driver
+Date: Sun,  6 Dec 2026 08:46:25 -0600
+Message-ID:
+ <SN1PR12MB25285F20EAB355A45871DD4DA5482@SN1PR12MB2528.namprd12.prod.outlook.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <127ffc49-8561-4ec5-849d-aacf330f6318@roeck-us.net>
+References: <127ffc49-8561-4ec5-849d-aacf330f6318@roeck-us.net>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH0P220CA0015.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:610:ef::35) To SN1PR12MB2528.namprd12.prod.outlook.com
+ (2603:10b6:802:28::33)
+X-Microsoft-Original-Message-ID:
+ <20261206144625.77764-1-chernyakin.victor.j@outlook.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -98,75 +100,132 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-246347@kernel.org>
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|IA1PR12MB9465:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7ce70bae-4f99-4d5d-5805-08df53a7b86a
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|51005399006|260925184616899003|25010399006|4140399003|24021099003|19110799012|8060799015|5072599009|23021999003|41001999006|22091999003|24121999003|15080799012|12121999013|40105399003|26121999007|440099028|3412199025|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?hCeCjEFwzbpZUlehgDkbDrdni5X9uvzol9mB3NIPtZYPJrK3AkiBlCdOruqW?=
+ =?us-ascii?Q?sHArxx3Z10BFE7xVzXPYRMLrAWjVQYZIyTmYqNXYNlio3/fY5S14GyxY3Nrh?=
+ =?us-ascii?Q?aI4AdTtHlL5QvDzxTVWm0MixNUHxrt1S+AzyGjZO3unCdD8+Wop13gJFt/XH?=
+ =?us-ascii?Q?uJ/OJQRbZsgO4iN0nRMm1AERGoGcjxy4EtjlAUJshEoRHofb9ecgtfLkA1m8?=
+ =?us-ascii?Q?Cdr0afze19oykIWszplyyUGLQ0B4xMSR6hsIwpXNFjS+lCs8iloBNS+6vjUp?=
+ =?us-ascii?Q?aHq2LT8fS/qG2RBdAdG9L0kcWpFALm1l0sctyIA5dFQS6TzMA2HozRuG/V4S?=
+ =?us-ascii?Q?1MzHlpk356Ocz1hdVxrSb86PpebVXPLkUl+T5cLT7uoG5xeaQA+HMTqOJ4De?=
+ =?us-ascii?Q?xqvrotm38ZdWbUjyy4sPQjeRMdKw7074biqDsGg8XFDbugPaB2P9kyD5Yrkv?=
+ =?us-ascii?Q?Yy7tRfUvULaQd0f34N4ZZW/uGucY1+9DVKS6+tAkN1QpVUdSwWdChmeFVgMt?=
+ =?us-ascii?Q?Ht/EEBZZMnkZ3VYqDN1KP9fF/YcEauYmnlUUCYa4iwIewg+Tfpg8K9A9V75v?=
+ =?us-ascii?Q?ffKxKYsx9uuPV0LPtG4Fd8M7nIQQwMRbIXfWcqEm5pC3iy+x2p/IelhMoR0d?=
+ =?us-ascii?Q?fXweX2pX3qeRGSpL/MqpmRIx1KKa4RgUFlPZ26W59ib4+LoHo1DGSNcfgkca?=
+ =?us-ascii?Q?pxYenpwcPxEpTKcM3GoaU1f6CjKqL/WmGbJ5G7+5IEe7Txsc47Fk+9suAL1X?=
+ =?us-ascii?Q?602s3cSwbyYoKupSHRvSPSQ6pN4LX7S9yOLT7lOxHhz/87KuYKFzJsRGIXcf?=
+ =?us-ascii?Q?M5dbDyB91mGWpGco7CMqcpKqWEFAz/Fqns1QMWHIsY0mEgSgL/gXGGeIntXI?=
+ =?us-ascii?Q?fuTXCrOri18nRraSQATy4ECi2vLSDtrSM6ihJdweuhFk8nQxmoULihKE0iPu?=
+ =?us-ascii?Q?1XlceJCngyMDFg2yiRmrESWtqgjc2hlIrK3xkXrOYlkE20uXx5Phfrfvzq+A?=
+ =?us-ascii?Q?soNBgfTxFfZZKDzlIYfqY/xE1+tiUFNTEhFqH8Dw0k6hlbEWv0jsJkfbjpjc?=
+ =?us-ascii?Q?X5Te8RChe1v0w6wmU64r1ZTYbXzBmdnii8J07wfUSJdf2ms3fhJVNRFyN6mt?=
+ =?us-ascii?Q?gtd+zD17ba3L?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?UPjF+tsVVogM+fRYr26BXBnhh3rqmZrLjM7cb5Tm0iCtoE/1OfI8mdhnc3Ln?=
+ =?us-ascii?Q?bE7bz7eZalMSfB1D13mQmwEOudX6a3mQjgEgn+mKDrA6JzTjjKQYoipP88MU?=
+ =?us-ascii?Q?N8ewmxzt+SAkUK0rq3Lb3XWRUFejwW/p3wu232SX35yPMpct8N2HpZdjHEV0?=
+ =?us-ascii?Q?h3uUWIDocVGY9niUFveS41eKcLPtDAYcwAyVKkh1Za5y51J5VJKB+NyRnvaW?=
+ =?us-ascii?Q?xDZnzHaUQ5R8fcpguGrEYcniR6mtARc9GJfrm9qU7wICEYnApekoZzFt5JzH?=
+ =?us-ascii?Q?bIRduoCfrbK5dHqqs/3BbFebG4tQyRGPcgDfG/ujAohdHfrz/XlKt+qpSI0F?=
+ =?us-ascii?Q?snoeoXh5RnTWC7geTUGymcxPsTvIwoBxQI4BNVX+If+4vcaoQmMqjfmLLkzP?=
+ =?us-ascii?Q?a9GxfZD/cTvEFsppgR4Qt1evwdVqR64t3mn7zefTcScLnhmTEwkg6h7wVYjM?=
+ =?us-ascii?Q?cWDOzD5Z5v2fH1AD8VTBxqBYpdoNuWcpvbrsgGApEXXZIKApb+RYq1d78Qjp?=
+ =?us-ascii?Q?M0qIrP3oIX1MXQBSxE6SbOsypCmxPq/pfmDAxIZHGETMQ28hPNscbCiWdEl6?=
+ =?us-ascii?Q?AklmUlpp/o3kuKzweF5YYEn1uNUawOvBJ+WzK1ljWzJF1fRVMXv4j6lGBmno?=
+ =?us-ascii?Q?M1ZFsA9sfWsW40UH8xsieZuafyf6fsV1p9PhBWd6SWn0LgWyQD9GeA82zo3b?=
+ =?us-ascii?Q?CUyAwROgNm5gNutDeS0FpFZDpP6uAyN1UMHDXOAZK8OKn3bTkCzI5q5vxg8o?=
+ =?us-ascii?Q?UNYsyy2WZNSAa2vr+yhEIXu86a64/LPl9eWDXlQzxlCQ9Hi9knhInTWNblen?=
+ =?us-ascii?Q?f9dqnDK1tUTaf7ewOJA2IjJmrlwyDVIxrRGJuVDsQs3o++vKu/KdZ/cjTHcc?=
+ =?us-ascii?Q?02adIJgHXTmrgKaj0piJMzO71S7MIMQWqrJ1fqHtinSv5HBDkClA2YibxDTk?=
+ =?us-ascii?Q?v8ZkySntoVvtaB55yAGw/h9GEWYcGdsFPr5TvtTmQeyBgoSekaMIPN2WognO?=
+ =?us-ascii?Q?LDbnnGOJw9i+SGq+tkXvvKyG/zzMjhTqyxSrv5JzzxeR9IOY9ZQBBGHL/ZF4?=
+ =?us-ascii?Q?B2ygUnOZ9znfYRwuie06s4xm5kKz+PZkOh/2Eb6srR2d82rDLmylmyeMdOaw?=
+ =?us-ascii?Q?Ib5Tq6FCLkBQnpRCZeMo9bWFUWDkrNWqMXRfhFE/jHdBuqx6MF75rFKLInm9?=
+ =?us-ascii?Q?6ik8pNETwKX1TtToY/joj1+9Z7+GP4cscDzjRxNKhE8kDzYstkVTGmk8g0n/?=
+ =?us-ascii?Q?LCkx9h4EMnAR2e4CfPCJkHMFLjiRaONwDY/wHczQZjQUdAR4iYMoTv85qcTS?=
+ =?us-ascii?Q?rWTgMiVgpQDoTSCVc8XEVGpsHzAwukOXzvN+nH0cHE+Eki3jn/kBueAJ6pS5?=
+ =?us-ascii?Q?m1PHXpK1HzUXD88GALUkRb22RSFGs9B/mUVmqNzLekJ8pikS7Q=3D=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7ce70bae-4f99-4d5d-5805-08df53a7b86a
+X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 14:46:35.6134
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB9465
 
-On Wed, Dec 02, 2026 at 05:37:45PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm/vmalloc: WARN_ON_ONCE in __get_vm_area_node() on atomic
->   kvmalloc()
-> --
+> >>>>> +static int razer_pwm_send_report(struct razer_pwm_dev *d)
+> >>>>> +{
+> >>>>> +	unsigned long timeout;
+> >>>>> +	int ret;
+> >>>>> +
+> >>>>> +	++d->current_sequence_number;
+> >>>>> +	d->current_sequence_number %= 31; /* Synapse also wraps around after 31. */
+> >>>>> +
+> >>>>> +	d->report.sequence_number = d->current_sequence_number;
+> >>>>
+> >>>> [Severity: Low]
+> >>>> Is there an off-by-one in the sequence number wrap-around?
+> >>>>
+> >>>> Using %= 31 wraps 31 to 0, so sequence number 31 is never emitted and the
+> >>>> counter wraps after 30 instead of after 31 as the comment states.  When
+> >>>> d->current_sequence_number wraps to 0 on every 31st transfer, an all-zero
+> >>>> response would also pass both the checksum and sequence_number checks and
+> >>>> return -EIO immediately instead of retrying.
+> >>>
+> >>> I messed up the comment, the code does match Synapse though.
+> >>>
+> >>
+> >> That seems unusual. It makes the sequence number space 0..30.
+> >> It _might_ make sense if the sequence number space is 1..31 (with 0 being
+> >> invalid), but that does not seem to be the case here.
+> >>
+> >> Sashiko's concern is specifically the use of sequence number 0,
+> >> with could result in accepting an all-zero response. Is it possible that
+> >> the intent is to use 1..31 for sequence numbers ?
+> > 
+> > It *is* weird, but Synapse really does seem to use 0..30.
+> > I've looked through my packet captures again to make sure I'm not
+> > missing anything, and yes, the highest sequence number is 0x1E (30),
+> > after which the next packet's sequence number is 0.
+> > 
+> > Re: accepting an all-zero packet: yes, I can see how that could
+> > happen. But is an all-zero packet a particularly likely failure mode
+> > that we need to guard against? We don't validate the reply packet
+> > too rigorously anyway (e.g. we don't check that the .command or
+> > .payload_length fields match what we sent). If you think this is indeed
+> > worth guarding against though, I'm happy to add that, it's only a couple
+> > extra lines.
 > 
-> commit b5a4024f17bff0a7c18243c940b773dd42c4d2f1
-> Author: Uladzislau Rezki (Sony) <urezki@gmail.com>
+> Did you try to use 1..31 and/or 0..31 for sequence numbers instead ?
 > 
-> mm/vmalloc: Bail out if in softirq context
-> 
-> This commit replaces the BUG_ON(in_nmi() || in_hardirq()) check in
-> __get_vm_area_node() with a WARN_ON_ONCE() check that also rejects softirq
-> and BH-disabled contexts and returns NULL.
-> 
-> > diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-> > index a4c22c569b1de..fe5bdb4fde52b 100644
-> > --- a/mm/vmalloc.c
-> > +++ b/mm/vmalloc.c
-> > @@ -3258,7 +3258,12 @@ struct vm_struct *__get_vm_area_node(unsigned long size,
-> >  	struct vm_struct *area;
-> >  	unsigned long requested_size = size;
-> >  
-> > -	BUG_ON(in_nmi() || in_hardirq());
-> > +	/*
-> > +	 * Reject interrupt contexts, including BH-disabled task context.
-> > +	 */
-> > +	if (WARN_ON_ONCE(in_nmi() || in_hardirq() || softirq_count()))
-> > +		return NULL;
-> 
-> [Severity: Medium]
-> Can this trigger a WARN_ON_ONCE() splat on valid atomic kvmalloc() calls in
-> softirq or BH-disabled context?
-> 
-No.
+> My personal preference would be to either use 1..31 or to use 0..31
+> and have an extra check to ensure that packets with 0 sequence number
+> are correct. I am not convinced that the Synapse code is correct.
 
-void *__kvmalloc_node_noprof(DECL_KMALLOC_PARAMS(size, b, token), unsigned long align,
-			     gfp_t flags, int node)
-{
-	bool allow_block;
-	void *ret;
-	const struct slab_alloc_context ac = {
-		.caller_addr = _RET_IP_,
-		.orig_size = size,
-		.alloc_flags = SLAB_ALLOC_DEFAULT,
-	};
+I tried using 0..31 just now and it works, the firmware doesn't seem picky.
+I could imagine that the reason Synapse uses 0..30 is because, somewhere in
+its source code, someone wrote "i %= 0x1F" when they really
+meant "i &= 0x1F", but since both work, no one noticed.
 
-	/*
-	 * It doesn't really make sense to fallback to vmalloc for sub page
-	 * requests
-	 */
-	ret = __do_kmalloc_node(PASS_BUCKET_PARAM(b),
-				kmalloc_gfp_adjust(flags, size),
-				node, PASS_TOKEN_PARAM(token), &ac);
-	if (ret || size <= PAGE_SIZE)
-		return ret;
+Also, sorry, I think I got confused about the all-zero packet. It's not
+that the current code would *accept* an all-zero packet; it would
+recognize that it's invalid, because 0x00 isn't a valid RAZER_PWM_STATUS_*.
+The question is about how it responds: currently, it fails with -EIO, but
+Sashiko is suggesting trying to read another packet instead. I think
+the current -EIO response is good as is. If we get an all-zero packet,
+something is really wrong, and bailing out immediately seems correct.
 
-	/*
-	 * vmalloc uses naked spin locks, so it must not be used if
-	 * the caller already holds a spin lock that can be used in
-	 * a soft or hard IRQ.  Use heuristics to detect this.
-	 */
-	if (irqs_disabled() || in_interrupt())
-		return NULL;
-
---
-Uladzislau Rezki
+So, given that, I'll switch to 0..31 for v2, but with no extra check.
+Does that seem correct to you?
