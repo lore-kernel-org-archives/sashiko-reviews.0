@@ -1,53 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796599334;
-	b=iwjpzCNwelnuhZdbDJK0zZxRflaFAvD5jxqFNCijZ7Qf1x3/SgN97XrkxYa4P99kSrfa
-	 cNX2HpWB17JQEkErZG3IXJ2HVF3wRVpAHspYy02iKW66eL++BHMvxJZ4DgHrBdS34CpSH
-	 XKluQVaXG2ADMgs6KNByc4jvfqZcKdbhYW3Eoo/QPYizfTuYO/8n7aOSSN7odwE2GZYck
-	 Sh5duyxpQiYczacO+2mY80dLBtVpE1wWfZ+RotogyUt72fZO4eZxmwHgLG7vwZnGgGEom
-	 uvGhfSHmtR26eauFmcfjiYRG1okm+zZG4QsrwjmQfpYyITZ4omPjQdVmJn+cfAGYxjQ==
+	t=1796599756;
+	b=r7X+u9f3HtPoiS4avNhYZ2Mo0SqyXsvQBklGoVcvcY6qWZW9PWgNbyr0ECn47MPUHO83
+	 IIcRRma02ypv0BpgYHihuJSyzVJINXEHpl3pZu6hLi8yZhfi8xU4IUnhb1BPoiF86bKl7
+	 DKl3eTnhRfFhapjg7PRXP85Wues4nbP/TtSWHKlYlo+6WpmvEEf49X2holS2VVvnHnN7G
+	 OLe9GGZjl1gmuY2QMZxkcUTd5Mx3XRH6lg9ll20UJYwUD3DQMcr7u4/CVgKq+fNBoznPA
+	 auv8c1PaCafAwvHt7D5wissuXMa4F7bNtErAzdl5oohO9m04+zWc80ORShCMtB+uvJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796599334;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ln5ivbwe4YarVT9OXoLa+jzp5uBttPpfDX3MbQTyKx0=;
-	b=IuQEGF4gd0mFaOkKDFFWz9VhomTJIQ1Ux17rWQ5cMx+Kr8YGhx4OI1RiB4vqzVGccQSI
-	 7KHTIndSpBJCD1IxxY6mhjqQwKVOm76arJxBTdcsObFdJ0kowPbAVAiwBpcZVRRcJbOs6
-	 KTdbJz5MVeofGxN41ygExO//6S/w/CLRg1ngKUffF6qjXq9aafrkOSjrvuaFwlGtKCIbW
-	 UBgS7qGk1ZdMpHpycFSMWxLqUZ0Wf2UgOTV+Ffj1kvE5cu0A88sJijNmRDmv/kIReMI3k
-	 lKT7CVupUG2pXET12dIpcaKIkD4zNlSY/jwv6q4nMLEjawwZsMxeXe+RgXhOEGB0gkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796599756;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=V5bjPzoVXJGQEB59CAJBXUI1Q+XliWdFhv9kuMmwsIc=;
+	b=BDBOeaT2OC0P0KyBFVyQ5tmMuS9ZI5IWuUl45DDaNdMqCjqyAJBN4DDrjwvc5mVuK9fi
+	 UvIymr5V/L8qg5uB931Z5ymOGSrlbI+wYpS7xcbuqFbgxiKwZJ0ecRl8Zy2eYTAmpKbDw
+	 YHKcKeLsl9bZKITbcR8MRamspsfniE+QR1OBc3ak3BjynSs2N16+GXLOiLGaFK8Vmbdu7
+	 Qe8j87VSAaKnIykMIp2H6k0rkoRbu1EhEIH9WDeRrbaFR7Dp/ypFW0WTjZ7JG/iNbg7eO
+	 ufgeg4uMz0obSHSkhIZg0q5e23Ic3tEYIQgriwu8rOgFoIiUYTbj9xG/FOk4AaVO1tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EZ/kdUXW";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D112606A31F;
-	Sun,  6 Dec 2026 23:22:14 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lZ18sUB7;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94B9A606A324;
+	Sun,  6 Dec 2026 23:29:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94B9A606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZ/kdUXW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 400B51F0093B;
-	Sun,  6 Dec 2026 23:22:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796599334;
-	bh=ln5ivbwe4YarVT9OXoLa+jzp5uBttPpfDX3MbQTyKx0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EZ/kdUXWx31xFaADZJ5Gwh7uGEMFO3NEJ4lCjTDemnaC+xnFnoAXjLK8QZkYBndWf
-	 SBK74oR2VLT//oumEIIWqwtmflh8jSeb9clnkiTTZnCXRXxotoa9qYGolIsBsuuBFF
-	 qcnsLarYbsz13EiuOzyN/XRpRhPQwna7Fx5ZVycE5/gSVEEPvI/NW+q6J9508vDnN5
-	 pbCdY8nOpgvpH48wLory9HDgHXkdhitQgW9rztK2m/U1pxGWDVGue+0i0O2nNcDhAB
-	 n/6XivMca7Yc2jncPvDldngyo8wHDshhOxXb1+sMgTMjqW56BmNkKVH2bHAG3dJBJy
-	 9YT9ZatiJi+Gg==
-Date: Mon, 7 Dec 2026 00:22:11 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 3/4] landlock: serialize TSYNC without exec_update_lock
-Message-ID: <20261207-allgegenwart-kuhmilch-erachten-caadde914ab1@brauner>
-References: <20261206-work-landlock-tsync-v1-0-c735a72bbf27@kernel.org>
- <20261206-parolen-sensation-taschen-9b59ca9aadd5@brauner>
- <sashiko-outbox-253001@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lZ18sUB7
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D60C81477;
+	Sun,  6 Dec 2026 15:29:11 -0800 (PST)
+Received: from [10.57.33.69] (unknown [10.57.33.69])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BF6143F86F;
+	Sun,  6 Dec 2026 15:29:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796599754; bh=yzYLPSdL++2d5Ehfrpi2iNndqmz5Ihae1/Dj7UVYY2w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=lZ18sUB7BfZbwPLuGX056l6d9HQaQNGvUEAeCfbRayjIcrSna6NxZ2bVlcrj95flX
+	 Mg6pl4NhhEDcbybU3plMUXmj/VYMX++ZCTVSloQQ0yCntmDtg6zi/SROPnuN2N2Rks
+	 UsJZqdo+xoRlcUY+GXgq6cWGvrvzvB/5i3eVpD+E=
+Message-ID: <a6757903-f03c-42d9-aeca-1b59965dc3a6@arm.com>
+Date: Sun, 6 Dec 2026 23:29:12 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -57,22 +53,208 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-253001@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory
+Content-Language: en-GB
+To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
+ kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-11-steven.price@arm.com>
+ <sashiko-outbox-249818@kernel.org>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <sashiko-outbox-249818@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 06, 2026 at 11:10:58PM +0000, sashiko-bot@kernel.org wrote:
-> Should wait set WQ_FLAG_EXCLUSIVE in tsync_op_wait() to avoid a thundering
-> herd on tsync_op_end()?
+On 04/12/2026 12:39, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issues to consider:
+> - [Medium] KVM: arm64: realm_mem_abort() returns -EINVAL without
+>    KVM_EXIT_MEMORY_FAULT
+> - [Medium] KVM: arm64: realm_map_protected() ignores
+>    rmi_delegate_range() errors
+> - [Medium] KVM: arm64: realm_map_protected() leaves failed undelegate
+>    page unpinned
+> - [Low] KVM: arm64: commit message describes changes moved to preceding
+>    commit
+> - [Low] KVM: arm64: does realm_s2_fault_map() omit needed
+>    sanitise_mte_tags()?
+> --
+> 
+> commit b74285b1140496ce40baae3d7c0ccb94905144dd
+> Author: Steven Price <steven.price@arm.com>
+> 
+> KVM: arm64: CCA: Support runtime faulting of memory
+> 
+> This commit adds runtime stage-2 fault handling for Realm guests,
+> introducing private guest_memfd and shared memory mapping helpers in
+> mmu.c and rmi.c along with IPA-to-GPA conversion helpers.
+> 
+>> Realm faults may need to create RTTs, including when updating a
+>> mapping after a permission fault. Take the write side of mmu_lock
+>> and top up the MMU cache for these faults. Do not pre-fault Realm
+>> memory.
+>>
+>> The lock helpers are in a header compiled by nVHE too. Make
+>> kvm_vm_hyp_is_distrusting() available there for the lock choice.
+> 
+> [Severity: Low]
+> These two paragraphs appear to be stale after the v5 split into commit
+> "KVM: arm64: Select protected VM behaviour by VM flavour".  That preceding
+> patch already moves kvm_vm_hyp_is_distrusting() for nVHE, updates
+> kvm_fault_lock(), tops up the memcache on permission faults, and disables
+> pre-faulting, while this commit only adds a comment line in
+> user_mem_abort().
+> 
+>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+>> index a1ae89ce37074..ee81d147336c2 100644
+>> --- a/arch/arm64/kvm/mmu.c
+>> +++ b/arch/arm64/kvm/mmu.c
+> 
+> [ ... ]
+> 
+>> @@ -2297,8 +2364,63 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
+>>   	return ret;
+>>   }
+>>   
+>> +static int realm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
+>> +			      const struct kvm_s2_fault_vma_info *s2vi,
+>> +			      enum kvm_pgtable_prot prot,
+>> +			      void *memcache,
+>> +			      struct kvm_s2_fault_result *result)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	map_start = ALIGN_DOWN(s2fd->fault_ipa, mapping_size);
+>> +	ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, mapping_size,
+>> +			    prot, memcache, &mapped_top);
+> 
+> [Severity: Low]
+> This question rests on an RMM/RME architecture detail that could not be
+> confirmed from the kernel source: can a Realm guest on an MTE-capable host
+> observe MTE allocation tags on unprotected Normal Cacheable
+> (MT_S2_FWB_NORMAL) stage-2 mappings?
 
-Every operation kicks the losers out with its task work anyway so this
-barely matters. But the wakeups are keyed so exclusive waiters are fine.
-I'll fold that in.
+No, RMM disables MTE for Realms by setting ﻿HCR_EL2.ATA = 0, preventing
+allocation tags and tag checks.
 
-> Can parked waiters from one process cause O(N) spinlock-held scans in
-> tsync_op_busy() and tsync_op_end() for unrelated processes sharing the same
-> bucket?
+> 
+> If so, realm_s2_fault_map() omits sanitise_mte_tags() before mapping
+> cacheable userspace pages into a shared IPA (and kvm_vm_ioctl_enable_cap()
+> does not reject KVM_CAP_ARM_MTE for Realms), which would expose stale host
+> allocation tags to the guest.  If the RMM unconditionally prevents Realm
+> access to MTE tags, a short comment here would clarify the invariant.
+> 
+> [ ... ]
+> 
+>> +static int __maybe_unused realm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
+>> +{
+>> +	struct kvm *kvm = s2fd->vcpu->kvm;
+>> +
+>> +	VM_WARN_ON_ONCE(kvm_s2_fault_is_perm(s2fd) &&
+>> +			!esr_abt_is_write_fault(s2fd->esr) &&
+>> +			!kvm_s2_fault_is_exec(s2fd));
+>> +
+>> +	if (kvm_realm_is_private_address(&kvm->arch.realm, s2fd->fault_ipa) &&
+>> +	    !kvm_slot_has_gmem(s2fd->memslot))
+>> +		return -EINVAL;
+> 
+> [Severity: Medium]
+> Should a private-IPA fault on a non-guest_memfd memslot prepare a
+> KVM_EXIT_MEMORY_FAULT exit and return -EFAULT instead of -EINVAL?
 
-Operations always sit at the head of the bucket so tsync_op_busy() can
-stop at the first waiter, and tsync_op_end() only needs to wake anyone
-if someone actually waited on that operation.
+No, we cannot support a private fault IPA without guest memfd. A page 
+backing the private ipa is delegated to Realm world and that could
+be disastrous for a host, if the VMM can map the page. We shouldn't
+be hitting this and this is not something the VMM should be able
+to fix.
+
+> 
+> Per Documentation/virt/kvm/api.rst, userspace must treat
+> kvm_run.exit_reason as undefined when KVM_RUN returns anything other than
+> -EFAULT or -EHWPOISON, so returning -EINVAL leaves the VMM without the
+> faulting GPA, size, or KVM_MEMORY_EXIT_FLAG_PRIVATE metadata.  Both
+> realm_gmem_abort() on attribute mismatch and x86 kvm_mmu_faultin_pfn_gmem()
+> prepare KVM_EXIT_MEMORY_FAULT and return -EFAULT here.
+> 
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index f176ea9184d7c..d48481a33f8f7 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+> 
+> [ ... ]
+> 
+>> +static int realm_map_protected(struct kvm *kvm,
+>> +			       unsigned long ipa,
+>> +			       kvm_pfn_t pfn,
+>> +			       unsigned long map_size,
+>> +			       struct kvm_mmu_memory_cache *memcache,
+>> +			       phys_addr_t *mapped_top)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
+>> +		if (delegated_phys == phys) {
+>> +			/*
+>> +			 * It's likely we raced with another VCPU on the same
+>> +			 * fault. Assume the other VCPU has handled the fault
+>> +			 * and return to the guest.
+>> +			 */
+>> +			return 0;
+>> +		}
+>> +		/* Partial delegation - map as much as we can */
+>> +		map_size = delegated_phys - phys;
+>> +	}
+> 
+> [Severity: Medium]
+> Can discarding the return value of rmi_delegate_range() here trap the vCPU
+> in an infinite stage-2 fault loop?
+> 
+> If a previous fault delegated the page, failed in rmi_rtt_data_map() (for
+> example returning -EAGAIN on an IRQ), and then failed to undelegate it in
+> err_undelegate, the guest_memfd page stays delegated while the IPA remains
+> unmapped.  On the next fault, rmi_delegate_range() fails with
+> delegated_phys == phys and realm_map_protected() returns 0 without checking
+> the error or verifying the mapping, so the guest re-enters and faults on
+> the same IPA indefinitely.
+
+This is a valid point, we should try to do the mapping even if the 
+delegate_range failed.
+
+> 
+> [ ... ]
+> 
+>> +err_undelegate:
+>> +	/*
+>> +	 * Keep completed mappings: unmapping them would destroy their RIPAS.
+>> +	 * A range which cannot be undelegated remains owned by the RMM.
+>> +	 */
+>> +	WARN_ON(rmi_undelegate_range(phys, ipa_top - ipa));
+>> +	return ret < 0 ? ret : -ENXIO;
+>> +}
+> 
+> [Severity: Medium]
+> If rmi_undelegate_range() fails here, does the still-delegated page risk
+> being freed back to the normal-world allocator?
+> 
+> kvm_gmem_get_pfn() drops its temporary folio reference before returning to
+> realm_gmem_abort(), so only the guest_memfd page cache holds a reference to
+> the page.  When userspace later punches a hole or closes the guest_memfd
+> inode, realm_unmap_private_range() finds no RTT entry to undelegate and the
+> still-delegated page is returned to the buddy allocator, where normal-world
+> access triggers a Granule Protection Fault.  Pinning the folio on
+> undelegation failure (matching rmi_free_delegated_page() leaking
+> undelegatable pages) would prevent it from being freed while owned by the
+> RMM.
+
+Ack, this is a valid suggestion too.
+
+Suzuki
+
+
+> 
+
