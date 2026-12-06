@@ -1,96 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796536638;
-	b=bT1NwgziPJ0C2N/Jha6tlfwL5r/bNB4J/x3pcfA3XMX0B/R/RPyPxMN7top9Bo1VM9jn
-	 WbNyxF97T60BOP8S4BYzmvThnPAjhoQ4mvYCXMU0ig0V5GjJKzrKRGdTm56+NpwDKC6xQ
-	 Pay6T0ay9Qjr3hOS0+j00scY/pcyvqD4RDZPtMdw10+mHvpE4DBKjEhpGLpwx2U4Ui+IE
-	 SdsMcJYk5eV9nzpH4FIMnSctuFoysFPzh8Lqb3+SH+0ysLMYWIvK1TtsbuOdbCTiSgT/P
-	 dRckJu+2V/bKuII8yq5N9z1tuIzV/vEYtS2+uCl8lTdDmFqb1LT4jPBDroXxtEi9QFg==
+	t=1796536670;
+	b=dxSi+Lo83kfYyXlagbK4b1S0j/aKRW/F+VNCzvcsYX58DKnOdFrTawpUT5F4kAk//i3y
+	 ctzjltGLlVhGCK4CAO651HTiyTuqB3jaVrWkWWuraInFLV+N9QYNAasMM7GrG6l/fMTM0
+	 ZdO359iSL3ea7k6/QPi9MgTNcjFpM8neP2bFG+8jQjWkKdZvWHpj8DZ2HylP7ULoQ5WWY
+	 EPyRW8dwhuG9bpSALjcuH+ngQrRGm/33J+E3jb+1NWBOYt49iDd0WLUXRjoUrJ9iTqHk4
+	 k1wkRqYwqr94j6HwHtNndLvXPs1mxKzy50gLg6nX4sEGrLF5AomnAIUG6V83TsRoGsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796536638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796536670;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=nbhFbJ7R252iO28hqAIW9GXtvDuEXvFdtRGHc18X/wI=;
-	b=C6nwyQQYJG3Q+KmiZxc56ZCqg6NKsaResV4b9VfokhPlzCjroxNRVuF3/pBh+8pjTfIZ
-	 JfVcB6I2y8hFqNJJgKlDo5SfMy01JtqmYylUyaxsP7BWzGQALKPhrLu25yrbuhPSgXmVi
-	 Cs/IFq6Nyqzx3wdlbRxoadirLu+gSO55Q3ZktDCi5FJos1rxr0QVTwTgS5tZdeDFe+0iH
-	 pkE+Qq3ZHtI7okNB3Moc1bbk94IJjayPNngabqejYrzYtEGiZ7oqa++UjT6gcr9aq5X1h
-	 lmsDIeQ/eZ7dF7Bq1eN0SlQDB1UeYdiPd5iTzAqdaEDxIA4JVD61m7r0CpAibJCeJvQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sIvFBYcFGyLdMwkUelGujtWtOxzMYv+AWsC5T+NHGng=;
+	b=KWNrX+mMZlrvI7TgcweHSoqrco/pVaFgRixMXrKFdUzz+bu2i74e8DCdnzpJqgMuVsvh
+	 IluORuYlUppE8Q7PeYuNJvGdH6WPFsHxXXy+mQleziD1KD8Y4kW83onKxphlwsg5laOQN
+	 qsc5Gu/UML+881zOydRIb7+JathaRTJBzi7JNPHHd67Fj1q0wC5wdNbllQYgJOavnRPdm
+	 WnDDBXcK0i3380Q2WDGhYuep5fBrNj4DNSoULlwusYIHl0++Z39lCDNBfYDxy44OK1Ft+
+	 pucYrryfvB5Qph4ykJbquMyaOT5MIM4QfvpTsaPccs4e6IKoP38mhfoggKAFCgt1/6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=O5ZvuAoy;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="q67/QvfW";
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45AC606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 05:57:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E45AC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2057606B3E2
+	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 05:57:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2057606B3E2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=O5ZvuAoy
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386bd881d39so4128895eec.1
-        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 21:57:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q67/QvfW
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so1443318a91.3
+        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 21:57:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796536637; x=1797141437; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nbhFbJ7R252iO28hqAIW9GXtvDuEXvFdtRGHc18X/wI=;
-        b=O5ZvuAoyHDWwcDDg5I6KTVLgyt4rjZ6v3h3xF6lzI4xyJ9z+7hUmE1BvxM6pqFgOe3
-         TE2GQutICC2mJhZipW8tJu5c95pfewcfCvCJ+ayeuU+1+QnoY0Oe5Qj0FmZnFRfXECKE
-         8Mlh7vDCLG5QQsUz3npBqB29ZaxTj5EsRGyNE=
+        d=gmail.com; s=20260707; t=1796536669; x=1797141469; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sIvFBYcFGyLdMwkUelGujtWtOxzMYv+AWsC5T+NHGng=;
+        b=q67/QvfWyi5vRBd6qOr/nxK/ubWO2cS/6ZWbI+dMISjq2qDyJdpwZ9lKkWsVU4nPBV
+         Zp6Aos0Jw1RcAOSNlfyF3wPplGMjScLPoZIwgZFQh3nUAI5E7ZktgFo8WqHhs5yUixjc
+         BhdWcAo01C78LuGigYpdfPY6NCW1yqaCLOguxERRU/opYQ3hEc0Xqng1lj1Q8gc7dlqB
+         8NZf/8ftl8MKsSenwZQea/SQzQp+6yXcX1hCH+qaIPeEoplzKGPfbCbrhkyTOauuOFwO
+         /7+YqQGr4yo9ENcGDQOdyCMw2ROpf7Lj45LRUzHs+Nmy+np6D4doYbeebyRofYhk308c
+         oaKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796536637; x=1797141437;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nbhFbJ7R252iO28hqAIW9GXtvDuEXvFdtRGHc18X/wI=;
-        b=HILL9DCZYZ3DOWx2eP+FEnnKLBMeva2y3Wfr6e8LRUCFWlMvfHW8TWoCQ7C1d7V4mC
-         DQOiFvY3SBFxxhFwT6vJs7T/kBzVxGnPUctqRBmH5vKeN1Z0+Pl09Dc3DDVFtOXecXRA
-         sPdahG8XDlywSLe3Km5I+S1Wj2mj3RTBEIFdVHJho+egt8470AZhf1to1w901TFFVxJ1
-         CHwO9NqAuy1Q30m/kfXosIgBfsmkigXkHyVAlYYBNF/E8cwrX/S0KT6k5/o0M3vE7oiy
-         nHzxnQQf82yBAHi7gHlRmP1xaPmvQNMLOzyhoyKv5jEVZzAMqdB6h7TvAD/x4rH04nbE
-         EdUQ==
-X-Gm-Message-State: AB4q+uHq3K8G5SkjshFEssT8YOYCVNyae1XBwZGoo6xo0Y6+SdMB1OFH
-	Yta8Gw5df4pqdwAD9iH5Fv9FQZv9LXfGo0v9Ig7Cy8WG9l9qHVBpPUZc4Zbdc1Gw6+suU5NV1RM
-	BNw8=
-X-Gm-Gg: AZFdTZe2XJLAmlCdsrOo64xwxf6xahg6GzVs9LarHmUiu3pSIpiS1osSJtCePH3UftD
-	ALMNJKc25C1T6baUIpQRTdqx0GZ1v0fOZRMMeOEBRXQ/qQ2o6lBEoGvQq7/u/BVuXfNm6j2aYAY
-	juRkPuTTuYdc6dJLZn32teA1HwKwC9b0V2JA6TKBS8S0iXjQlzEOqA1Y+qAuOM1cq+afj721KcS
-	vk2KJWwFfnNCwomM9lvJ0iGcc1Uq4hOei1O2f/TWDP4V5YDEkZEFJhbmLqJSmRsB5a9LNpDQDWA
-	ME/XBoSaSK3ha6NQO5kOA/WbOAF0SecWdOzk9PmjrJpOPSZwCYOfnwb9XPQulbim/NQy6VB0ADC
-	JF6I68VtvqcPKgyTeP7ti3i4jww1BVXjNBMmTXgaXKFeFYpfbk0TZWQc2DfvHx3FFbYwZ0BaEnF
-	VUlSGlkW5ur5vkMTedOH+nBBIYLqBffCHBRqyXOaRO1CtF/QPrmYnlzTgrF8v1PbuYwGNXs1ktN
-	QpN7p7F6pf60Gbogv4S/2VM+WNg02e2Ra3Ye44lKBkjjQUI69TMAFZrcanqqyw4DruvPSfOk983
-	aYicbe9cjQFgv8VV9tMTjL7SnOFq3gCfyYbb5oiLUB2E4Z0mb/qAPzMUVtLNcT6TczAa
-X-Received: by 2002:a05:693c:88c9:20b0:386:a0c0:5e59 with SMTP id 5a478bee46e88-38752127c2dmr7639110eec.20.1796536636989;
-        Sat, 05 Dec 2026 21:57:16 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:b038:d139:bc86:b03e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm43474690eec.18.2026.12.05.21.57.13
+        d=1e100.net; s=20260707; t=1796536669; x=1797141469;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sIvFBYcFGyLdMwkUelGujtWtOxzMYv+AWsC5T+NHGng=;
+        b=tWajzcGqD2fgMoy9SXSlhMdYa4BfX3+MVwcoHrnYRGOpsOHYMAQo+uIM2yB7rz2a2L
+         DR8cS7wCJEyPzGhnkVrqXU66SZ8cPZuoj03eIj6QresXdbsDy5wIbzyfVJkrRSkFjaB1
+         bmQYZXVqAGEIGEr54htA52SvWYydAv4Xk4BBM8IEOwUs8E9eqalToqohI1lVH/fMB7d/
+         86jsqoc61Q7sdPddTBvvZM6LcI8knGIb6kDriGtb1YuVdc+saqXeySMeKor/ZZBWatLe
+         wOWfmchZYiV4ShDG8v40DKySY7ECAoMwtAFryRgn+nEWchJ/5OSIjFvAs7NHxRIYWmhL
+         GYYA==
+X-Forwarded-Encrypted: i=1; AL+hErGnie/CpBKAAbbQ0+hkAKNHp6tG6mUzBOKFPdBSpLZJm98NIgzIDf5yvlppFKDbJpmOmZgBUgMLqkzDxok9ymc=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGkUGX78vPsxUbayO6cXK8B2Jim392fM0ElkXgOx7YcoSdEO999
+	ZbZgKxNo/XxZEaqEnIgq/Q2/pOaGT8sNT551YtjUniDW6oajoZAh39Xw
+X-Gm-Gg: AZFdTZfXRFWXlgrRE693GqlR2kgskHvQSPdLpFYmWcPDjDhfTc2PAeMGI9GESAS1cEl
+	HGakyxyPsVxv952dLI8dcVTjAJHqspzbYRl+3q9W7JTZorrkVeC7YwuYXnLlmOWDLGZd+eqag27
+	PqdL4D8RcKFFEwE+0jvc9uG1HUBNeLPr3zsc39MsXEOLKEVhQSQKZv+M39oy1YTD9celRPdMvY7
+	M8/SfH3x5Buk5UJFGPz6l/DsfGzp0Y1x1HfZsWMUpj+QXoJd/8uy9XBbdYtZ0ansP4sxoJ663N3
+	vwIwqIXAqvLfTwSWzc/TZ2RRAJwg1/I/WFgLiyhkINHuZcFKhw/OC2kqKBkyP07E3Jw/7YezYYM
+	FZQKse2NPlNoUfl0A4WZQoXEaDrbM6wHk0oMqs+QSUf/+fTP7B7Rkr3k4sEAuRBKeziVbJik3wo
+	szAXcuHntWuoQVy7EHSbIhMe1r7PYksQAJt3Rm6gMXe+qA86lV4EAW89qz3N+oeul8ZK1cEFb8I
+	MZuVX++6fp3xGRaLZZpT4qlljiwzrbFNugl1GZEbiy0C+lf4ktyvxbTUy2XzGXZLirZkqJ1yKo3
+	zMisY/X0wutjT4rYvSgIIQmtdOxp1073u4sp3w==
+X-Received: by 2002:a17:90b:1843:b0:3ac:9669:846b with SMTP id 98e67ed59e1d1-3b5e0553bf7mr6942700a91.9.1796536668985;
+        Sat, 05 Dec 2026 21:57:48 -0800 (PST)
+Received: from VM-0-14-ubuntu.. ([124.156.198.44])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b61660944fsm3604115a91.1.2026.12.05.21.57.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 21:57:16 -0800 (PST)
-Date: Sun, 6 Dec 2026 14:57:11 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Barry Song <baohua@kernel.org>, Brian Geffon <bgeffon@google.com>, 
-	Minchan Kim <minchan@kernel.org>, Richard Chang <richardycc@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Xueyuan Chen <xueyuan.chen21@gmail.com>, Xueyuan Chen <xueyuan.chen@vivo.com>, 
-	Nanzhe Zhao <nzzhao@126.com>, linux-mm@kvack.org, Chris Wiseman <chriswiseman@google.com>
-Subject: Re: [RFC PATCH 1/4] mm/zsmalloc: remove shrinker
-Message-ID: <axT33BKUWq1gJwj-@google.com>
-References: <20261203101411.3609533-1-senozhatsky@chromium.org>
- <20261203101411.3609533-2-senozhatsky@chromium.org>
- <sashiko-outbox-249579@kernel.org>
+        Sat, 05 Dec 2026 21:57:48 -0800 (PST)
+From: quzicheng315@gmail.com
+To: peterz@infradead.org
+Cc: arighi@nvidia.com,
+	brho@google.com,
+	bsegall@google.com,
+	changwoo@igalia.com,
+	dietmar.eggemann@arm.com,
+	haoluo@google.com,
+	joshdon@google.com,
+	juri.lelli@redhat.co,
+	kprateek.nayak@amd.com,
+	linux-kernel@vger.kernel.org,
+	mgorman@suse.de,
+	mingo@redhat.com,
+	quzicheng315@gmail.com,
+	quzicheng@huawei.com,
+	rostedt@goodmis.org,
+	sashiko-bot@kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	sched-ext@lists.linux.dev,
+	tanghui20@huawei.com,
+	tj@kernel.org,
+	vincent.guittot@linaro.org,
+	void@manifault.com,
+	vschneid@redhat.com,
+	zhangqiao22@huawei.com
+Subject: Re: [PATCH v4 2/2] sched/fair: Keep load_avg in sync after reweighting
+Date: Sun,  6 Dec 2026 13:57:39 +0800
+Message-ID: <20261206055739.472932-1-quzicheng315@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261204165115.GV2668804@noisy.programming.kicks-ass.net>
+References: <20261204165115.GV2668804@noisy.programming.kicks-ass.net>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -100,45 +119,10 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-249579@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On (26/12/04 10:14), sashiko-bot@kernel.org wrote:
-> > @@ -270,17 +269,12 @@ struct link_free {
-> >  static struct kmem_cache *zspage_cachep;
-> >  
-> >  struct zs_pool {
-> > -	const char *name;
-> > -
-> >  	struct size_class *size_class[ZS_SIZE_CLASSES];
-> >  
-> >  	atomic_long_t pages_allocated;
-> 
-> [Severity: Medium]
-> Does removing name introduce cacheline false sharing between size_class[]
-> and pages_allocated?
-> 
-> On 4K-page 64-bit kernels, size_class[255] is 2040 bytes, so the 8-byte
-> name pointer previously aligned it to offset 2048.  Without name,
-> pages_allocated shifts to offset 2040 and shares cacheline 31 with
-> read-only size_class[248..254], including the huge class at index 254.
-> 
-> Every zspage allocation in zs_store() and free in zs_free() updates
-> pages_allocated atomically, bouncing that cacheline against concurrent
-> hot-path reads of size_class[248..254] (such as huge-object lookups in
-> zs_store(), zs_free(), and zs_obj_read_sg_begin()).
-> 
-> Since struct zs_pool allocates from kmalloc-4k at both 2128 and 2112
-> bytes, this saves no slab memory.  Marking pages_allocated with
-> ____cacheline_aligned_in_smp avoids the false sharing without changing
-> the kmalloc bucket.
+> Does it make sense to do something like so?
 
-Dunno...  had Sashiko supported claims with evidence (benchmarks)
-then it probably would have been easier.
-
-size classes 248..254 are probably huge-size classes with one object
-per zspage (one physical page per zspage).  Adding/removing such an
-object by definition results in immediate ->pages_allocated update.
-So I guess that sharing is not bad?  The same task that added/removed
-zspage updates ->pages_allocated.
+Yes, the helper makes sense to me. One small fix, though: reweight_eevdf()
+should keep update_load_set(&se->h_load, weight), since the new helper updates
+se->load.
