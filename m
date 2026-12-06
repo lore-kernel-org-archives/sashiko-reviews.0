@@ -1,72 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796571224;
-	b=lYK+B3OoNOGcRmmTGYWuTOZUi22aQBZ9eLXsn2wZpeuwc6JPUODmbN2PpZIEKxc0TkTN
-	 ODy95aFQ2/uER5Z5U4tDJvZsQnT3FBs/CtjVf70MmVV5Loaf3VPIdAwwb7eBYN5SM8JbH
-	 8fQH9JMz24yIbML/iJEt0s+Fymw8I+dBsf25khJEgiabVHKU2s1J6anifhNEBlGP7cHKX
-	 Fih3jjRecn5SObGX0/fHoGKVvd21nFQl8nRAAqbe7LxTaXJTBabbHo9GWV12v+hqGGdYm
-	 ti3KiGAxbt/jlgWAeybva1NW/wHYuF9OdcBIdodFVL4OfkIFFT/FZ7eMeVvoKxJET5Q==
+	t=1796571790;
+	b=paB1VEy3aYLEfD7imLkydgejaXkQoxNiDC1q2gIYq+0XREeNgUeyoqB26l/c1zbWhlKg
+	 L4QDnlsQ9zwZX2E7LKYhGQqhjZu/RWanaL7GZl/ASE3xBTJahi3RDmTpw5G633HdE6voW
+	 G5P1RPbJfwqgz3p78/Y7GxlXfAkbJKR1hpOk/DRiy7DBm/J2MJIqNcv8YFmtcVk/cyGoW
+	 El22pr6P0YQWT0lzE/mXwWpimxU3wiPA9nN7kkQcfIpEdC5VlNvWX8KZKaucgufmbZdDc
+	 7iSVslKCzE6W28PICJXgr5wZ4i0eaPsYTJaNLXM3LvnuX/hNph/M0r3J4YlLu7sYBwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796571224;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=qeTXnzYePkwFC37z/oXxQVBMERqiIzYOlMHDGKR+8UA=;
-	b=ARil4VmTVSDhWClacu3QF2rW37JwMFEblX+FM6sIBoCyPyIoRzy/8/sJB4hR859eWJxJ
-	 0BGTkp9rg/UNAIOHRQCFth0eD1Vc21+4gi34vG2/4C81qrBN9bHRbhn80orfjPdqt8z2h
-	 pv/1rAY+FQc9aLoVAkDdiVDZpDRiG7ty6lW7qMGjUbycmzA2SpVlytAECZm8SZDQWvKVq
-	 k3svGOY25++/fYcZgDm2p4uJvgsP5CPjOq6sof2KHMBm3QfuoYj/OQZna/qKiS68Yr52T
-	 QduJnIkRsoQsvDLy5MxA+B2VF/0RqGX4k+PPfkHa+f+JAz47oHXtB/IE779kEVaGzPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796571790;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xMNy2q9gSaG+h2cEH05FFXMQAfGpS+xd0dKbvF3c/1E=;
+	b=Eol7s7OcHHQkfrKaBdzYjdXtfd8zAaTcpRcfmYnPXf5R8Hx1ajMfo8PT7FBLiCEko133
+	 li8E9JjdL/cxvQRyXiMb11EQWPvUT3sxtd77Vxem6GsOX4r8I0pWGqzfEnY1qjQX5ED7Q
+	 iPMZlDLEQ98DYIgO7JeMF/UEM9C2kk2bEcZ0+wWRakpjtLaUT7DW01biAt6tb+VDUR62j
+	 9bnBZLJbVa0DWYLwzynMCJBl5Xvmhh/eTflSg19HIhCisjceRuVuZmgYbt951HlNM17Q6
+	 3Xj8eT7NgJHJXoEd2TdlK1JiUOcFV4ddU9FJV9pPPwGX7cnhKcovZVuwJaGPslwQpbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=TxrTtDn0;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+v6Nzo3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26927606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 15:33:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26927606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD1AD606A31F;
+	Sun,  6 Dec 2026 15:43:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=TxrTtDn0
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
-	by cmsmtp with ESMTPS
-	id a92Kxyy1bV16IaEFDxcfga; Sun, 06 Dec 2026 15:33:43 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id aEFCxi29YYsqSaEFCxt4ZX; Sun, 06 Dec 2026 15:33:42 +0000
-X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b158056
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=LDBv8-xUAAAA:8 a=AVBPWLMg10Ole5XJzQoA:9 a=QEXdDO2ut3YA:10
- a=DZeXCJrVpAJBw65Qk4Ds:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=qeTXnzYePkwFC37z/oXxQVBMERqiIzYOlMHDGKR+8UA=; b=TxrTtDn09zG3
-	KDF8TUkti39u+Ipus46WLAivDSNvOCfYP5prh/0MMwfwagXc0B4WZHjHRz+jSWrUpShTNXrGc/SYI
-	hkVupv7wSfuhJJQLCBKJ0QPJwiqBRAPVDH34h6m41VKz1kDwVCtRrP1yznGeTSSWYOgfXzpNddK5F
-	F2Tcnib4r9DMOvJWIItEbYEVVfMPZV8omPQ+4pAwdl/aa7uA/oAnLF8+KI/inyjeuTwslEGbOAGBl
-	5JJyIekhAVT4Xq15JAeUVop+cuIL+aH3QWWHcs7KvjAmya+2uF5osy9AGHlehW27yhZgVhbWXhLM+
-	kTil1UsgVSYtgzGk/rEHdw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33984)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xaEFB-00000002I0X-3YXU;
-	Sun, 06 Dec 2026 21:03:41 +0530
-Message-ID: <af2409ec-9b9e-4a32-8c3c-f3e7946ac869@roeck-us.net>
-Date: Sun, 6 Dec 2026 07:33:40 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+v6Nzo3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D19AE1F0093B;
+	Sun,  6 Dec 2026 15:43:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796571789;
+	bh=xMNy2q9gSaG+h2cEH05FFXMQAfGpS+xd0dKbvF3c/1E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=c+v6Nzo3EXsasIHRvqp5m/dd2Vqd1B2Z6zEGIUZuj/uiBb3sdeGh/zaNJVpcX4U1F
+	 WZwGhnQ0yG58T4FO3wEguuzfyf605Dqy+CWwNyG5SFsdV5NWmeZsd+NfT2HYQX8bQD
+	 fkrQnvvzQAhAOdJONxK0M/hevztnyuO6Bx5BIK2XTbJ4+uq+TJKPJc9Jh3Cl71QdJD
+	 Ljdp3kI6t/QrebqM1tF2zq657jVcT3m4uEJygUUMNmKlry7Qz4bQ4Ifalwo+6pYaYp
+	 tRZJfVnUeI1Di2D3CTXwJ8Lglu4yyAqCtSNlB/HhLXn8QEmIMbzARKMAA+AhVTf7PU
+	 N0w+FU5Fa/87A==
+Date: Sun, 6 Dec 2026 23:43:04 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	tzungbi@kernel.org
+Subject: Re: [PATCH v16 1/4] revocable: Revocable resource management
+Message-ID: <axWCiOyPC5RcH8Gq@tzungbi-laptop>
+References: <20261201130303.14530-1-tzungbi@kernel.org>
+ <20261201130303.14530-2-tzungbi@kernel.org>
+ <sashiko-outbox-243373@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,113 +67,87 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] watchdog: renesas: add support for R-Car Gen5 SoCs
-To: sashiko-reviews@lists.linux.dev,
- Wolfram Sang <wsa+renesas@sang-engineering.com>
-Cc: linux-watchdog@vger.kernel.org
-References: <20261204081949.3794-4-wsa+renesas@sang-engineering.com>
- <20261204081949.3794-6-wsa+renesas@sang-engineering.com>
- <sashiko-outbox-249409@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-249409@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xaEFB-00000002I0X-3YXU
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:33984
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 9
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfFWCLjuHOzcCqUURxlGXRQe4Phd949AafmqHqVxHWBpaALOznRrnp0w6CF+egc5jo50X+cgHoszhWgVefp1+7SKfkizLCA9B5iwjChV5uD7LwLdXg0Kf
- +a77cDC++XfqdtOXF1PGfmTafd+89aykxKGgDuaBrxsR5qXdg2YfXq2cEFPk1W4pZvmpDL2Wzf5QEvB/xGt7YlCF9ALKytIn09SFkGPJ16K04gNoErwGoses
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-243373@kernel.org>
 
-Hi Wolfram,
+On Tue, Dec 01, 2026 at 01:17:41PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] revocable: exclusive context lock annotations used for shared
+>   srcu_struct
+> - [Low] revocable: missing Return section in revocable_init() kernel-doc
+>   comment
 
-On 12/4/26 00:40, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] watchdog: renesas_wdt: empty commit message body omits Gen5
->    rationale
-> --
-> 
-> commit 1d72b12b96fa60566684eafcdcf6e015382b933b
-> Author: Wolfram Sang <wsa+renesas@sang-engineering.com>
-> 
->> watchdog: renesas: add support for R-Car Gen5 SoCs
->>
->> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Verified that these are valid issues.  I don't plan to resend the series
+just for these minor fixes, as I'm still waiting for a go/no-go signal
+from the driver core maintainers.
+
+> > diff --git a/drivers/base/revocable.c b/drivers/base/revocable.c
+> > new file mode 100644
+> > index 0000000000000..a7fcda012f3c6
+> > --- /dev/null
+> > +++ b/drivers/base/revocable.c
+> > @@ -0,0 +1,305 @@
+> [ ... ]
+> > +/**
+> > + * revocable_init() - Initialize struct revocable.
+> > + * @rev: The pointer of resource provider.
+> > + * @res: The pointer of resource.
+> > + *
+> > + * This initializes a resource provider handle embedded within another struct.
+> > + */
+> > +int revocable_init(struct revocable *rev, void *res)
 > 
 > [Severity: Low]
-> The commit message body is empty.  Could it briefly confirm that the R-Car
-> Gen5 watchdog is hardware-compatible and needs no further driver changes, as
-> in commit 823a20e3c78b ("watchdog: renesas_wdt: Add R-Car Gen4 support")?
+> revocable_init() returns an int, but its kernel-doc comment has no Return:
+> section, causing scripts/kernel-doc to warn when run with -Wreturn (such as
+> during W=2 builds).
+
+Ack, will fix it in the next version if there is one.
+
+> > diff --git a/include/linux/revocable.h b/include/linux/revocable.h
+> > new file mode 100644
+> > index 0000000000000..577ee1a8dc17e
+> > --- /dev/null
+> > +++ b/include/linux/revocable.h
+> > @@ -0,0 +1,220 @@
+> [ ... ]
+> > +void *revocable_try_access(struct revocable_handle *rh)
+> > +	__acquires(&rh->rev->srcu);
+> > +void revocable_withdraw_access(struct revocable_handle *rh)
+> > +	__releases(&rh->rev->srcu);
+> > +
+> > +DEFINE_FREE(access_rev, struct revocable_handle *, if (_T) {
+> > +	revocable_withdraw_access(_T);
+> > +	revocable_handle_destroy(_T);
+> > +})
+> > +
+> > +#define _revocable_try_access_with(_rev, _rh, _res)				\
+> > +	struct revocable_handle _rh;						\
+> > +	struct revocable_handle *__UNIQUE_ID(name) __free(access_rev) = &_rh;	\
+> > +										\
+> > +	revocable_handle_init(_rev, &_rh);					\
+> > +	_res = revocable_try_access(&_rh)
 > 
-> Also, since drivers/watchdog/ contains several Renesas watchdog drivers,
-> using the "watchdog: renesas_wdt:" subject prefix would be clearer than
-> "watchdog: renesas:".
+> [Severity: Low]
+> Should revocable_try_access() and revocable_withdraw_access() use
+> __acquires_shared(&rh->rev->srcu) and __releases_shared(&rh->rev->srcu) here
+> and in drivers/base/revocable.c?
 > 
+> srcu_read_lock() and srcu_read_unlock() acquire and release srcu_struct in
+> shared mode (__acquires_shared / __releases_shared), so the exclusive
+> __acquires and __releases annotations trigger Clang -Wthread-safety warnings
+> when context analysis is enabled.
 
-Sashiko does have a point, as does checkpatch.
+Ack, will fix it in the next version if there is one.
 
-WARNING: Missing commit description - Add an appropriate one
+> In addition, _revocable_try_access_with() and
+> _revocable_try_access_with_scoped() call revocable_try_access(&_rh) directly
+> in the caller's scope while relying on DEFINE_FREE(access_rev, ...) to release
+> the SRCU read lock at scope exit.  Because DEFINE_FREE() generates
+> __free_access_rev() with __context_unsafe and no release annotation, Clang
+> context analysis reports &_rh.rev->srcu as still held at the end of the caller
+> scope.
 
-Thanks,
-Guenter
-
+Ack, will fix it in the next version if there is one.
