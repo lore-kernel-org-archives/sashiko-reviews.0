@@ -1,71 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796544305;
-	b=xIzLyM80e1A3PHDfA1hxKdW2fnJqHfKICNe9LNv/R6Z1j4BF83XO7AQL/x6HqvGBHApw
-	 ef8rTumQu0vPf6h1OweMVSylXHsUkdukHIHhl2w3eFFfPGYzPyZhjFcng80jiAQrdSsjG
-	 +0ZHSgsD3x61kgzHKfrY+97Zd+9zHdU3mpbP7kqqW4bDTzTc5dxX/Lc3ciiRyl94W7yTX
-	 H5Qk500fp0v0XQ/DsDR9FISkvIbga4xG9K5824ykbzDrrQKMNyYmrBXwSbu1koULy57S9
-	 X2P+5Gz+Ta1ymdB6tC1hR+CQxEzQ5sqOHztnE/63glzkWAFrlJ/igFzTNwolWz5KXaA==
+	t=1796544443;
+	b=MvmAirE1/hCvo6hUeSvtVvZMnfH9qJUDpO+yD0t4xFdJSrXRWCTK/cM9jxXprFpg5llH
+	 u5Ofwktka2floeSOX/Xp2YuINjwyMYedEugzciQIhf+tdRHRFVsyEW0jrZvhjQqasgjJw
+	 +9Hxrx3BMN8YshDHl6wtvUJ6u/kxIwUo8uJ0G+5/KsgevrICoW+qi3Da6Ahzxz9YFMNY2
+	 emDJz39/7R6wlEJmRCKOfsOCNqzU0rCASfK2XiFaf7P0HD33/Hwp8BHiWyKXBVgIo9fLR
+	 r3bvcERntXr8UIgfAJjqPko3AC5F2I4yMia8pjINkCb0XxFl1zjI4ss3dR5ifq3eq3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796544305;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=8Uq5uE+dWn5Zz6CrAN6BcGlCT9cDums+1hlPQ2vmxac=;
-	b=fy9goeqmWJFmuFoXnADKYVh7asung4rB7WaxcgpVZM6JI4zftDj3HR1qm9Q6t0cL4hqC
-	 eHUWcERGwNxyzskwutWTj7eTuLuY2BrYDStr4K4d+JMxgFX2fwUWustTPnZE4fRsDXl6q
-	 OUi+2L9hEpfXSQB1q9xWELpx709cWr7vY9gYn4FWF/CWAQL3zZOelwzXYc+Go86yY7kT1
-	 YoIkGjQBDJRLumLSk1Gh4QvnQx4vPAg1vxoPt5bNdKvT9E1ryhXFm79XyErPBTcZwlv/v
-	 HpSJC+3jLqBhR4XXScCZ4mHJnLkqPnyaKQXw/UVFDDgrg6xId1cL/AN0jn7Z4BBC2jA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796544443;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PRH8e2QRFaHbkny6f3reIks/bvn/znM/SdknzoNPy/M=;
+	b=s4Iq11FhoynVEbLNkRaL2J5l6OSLIrMrCO6Sosk9erJgexfqU0p0BavSgSlNOJhPvvGg
+	 79uM4wWHnL7fTqoX3wiMofFPeJKKRJ8M2RqJrqGq4DPNy+7QSFi6TjGYiIaGDtPHTVniZ
+	 r9oHcrfFBUstlwvXdeXqeBVclAAQMigNvSMYFBJJvM8lg8V9k2Sazl14eTENs+9CGpt/v
+	 hFlboJzal3lVwzQda7qiPxIbJ56gICAy5uLguuD4SlpzUe86FzhdEl853mDo87Dray9cV
+	 wW5d1GXT6aof43kf5Wbdmofj2wqAm23RucKuKE9vFhHZCx6TEKdy1Mp/t1ZLU6dN6MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=2ovX1atM;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=HUz7a6fI;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="cim/Z3TO";
+	arc=none smtp.remote-ip=125.209.209.73
+Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.73])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B08D7606A321
-	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 08:05:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B08D7606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE2E8606A324
+	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 08:07:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE2E8606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=2ovX1atM
-Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
-	by cmsmtp with ESMTPS
-	id a1XmxxmpTV16Ia7EwxbIJT; Sun, 06 Dec 2026 08:04:58 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id a7EvxbZOmDPUga7EvxewOw; Sun, 06 Dec 2026 08:04:57 +0000
-X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b151729
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=Wi9emwvVviE9TbPQz74A:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=8Uq5uE+dWn5Zz6CrAN6BcGlCT9cDums+1hlPQ2vmxac=; b=2ovX1atM5BE0
-	yd5j1xHJjT+lBVUSI+EyYN9bFoJLTqkyaNTZuVtV7MOzJH2fXo1jgJWvVoiLAw/DkgCKjeaJR+iEB
-	6FQbXpNQCg+L/E4Bn9NG36+KeRART471Pdmh2akzoO2VhMgXPjvsSeUmqqA8HlDpMXb9H0m7ukNRM
-	7vrlH2h9Pct+ZkmmpbFS/a/Y+F1KYvWSLX20Ydd9+E6s96K+DTEciRrfXPKQ1MSR03Id6/vN5O3xY
-	MgsgVitPCojNRHVVfGP4OoiambqWL0cRUCwnIVP8q8nC78xirbMe2ngZltXsYGkZ9DTJG5W828la5
-	WWHtin81r3DKLD7yMrHbkg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60164)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xa7Eu-00000002vjy-3Mss;
-	Sun, 06 Dec 2026 13:34:56 +0530
-Message-ID: <127ffc49-8561-4ec5-849d-aacf330f6318@roeck-us.net>
-Date: Sun, 6 Dec 2026 00:04:55 -0800
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=HUz7a6fI;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=cim/Z3TO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796544440;
+	bh=nKnbyOf0Y5nnTk9YyXZ+nm8utNtt3po+k3XGZDKAJA4=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=HUz7a6fIk5Bw0UDbnyLsYdcrB+73gCnq0XCxe8bftZNQoFfZytgRNBm2y8vUf9oTh
+	 s1ZTOsXmELTRJk05N9XfGDklaKmhAFhp5rWzJ/+Ytt5/GrTEF5oEvdlbMOrFjyNchn
+	 G8SfbMGij/rinn2tprKYyG9TUK27L2w3hyVs4zUI/pj7ok8ocBTEOqocwbDjXdKfnY
+	 lb9awACvELm7jWL10+EtUoqX4vkvfEw4qUVtTGyN7P0HAoiTAGioUvnhQnaXnRktok
+	 DzJeNU3GkyMnZl96F1ZYdkg91g0PJMKeU/kEAtIVtAe0TijKL5p+nTlvoODF9PbyzF
+	 HhvRGsAXWY+7Q==
+Received: from kr1-hmac-real-0 ([10.174.201.129])
+  by cvsmtppost106.wmail.worksmobile.com with ESMTP id PQeo-YXnRE+WAap49JR9OA
+  for <sashiko-reviews@lists.linux.dev>;
+  Sun, 06 Dec 2026 08:07:20 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796544440; bh=nKnbyOf0Y5nnTk9YyXZ+nm8utNtt3po+k3XGZDKAJA4=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=cim/Z3TORTbqo7AJDY3lBaplNsZMj4J/E21Ftiu/Xsubuxv5Dke30vkI2UDU5wSL1
+	 VuzyMIxwtkdihLxYVob/UQMTuFj7khyAJiYkQfcflubc0GhZeLEnHpD86Xnqlo0ijG
+	 UEfPy8EP2XTKZk/BDbXfUcaF6feeQpTyFIi/QflyrI+kVB6mkOg/+TAviBhl7GzdxX
+	 7W7Lmi4GJgjajxMmHoTup8GXFadexuUixdwiHaUeSzCZ0u9UeQOt/hP4LnuArGhDos
+	 aFLs7TtDDuvuStGswI7yECebH24FBMet0eGzeOle5riBYFFCDtOvRak7m+XOMo/0PO
+	 G0FymQv6y2kNQ==
+X-Session-ID: HSCr86xzR7yZOj5TMj9hcw
+X-Works-Send-Opt: wqnXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAumjAuraAvqKAU/FokYjHmm
+X-Works-Smtp-Source: emnwFxMlFqJZ+HmmFAgZ+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp102.wmail.worksmobile.com with ESMTP id HSCr86xzR7yZOj5TMj9hcw
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sun, 06 Dec 2026 08:07:20 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Fengguang Wu <fengguang.wu@intel.com>,
+	Tom Zanussi <tom.zanussi@linux.intel.com>,
+	Tom Zanussi <zanussi@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	sashiko-reviews@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH v4] tracing: compare named histogram expressions recursively
+Date: Sun,  6 Dec 2026 17:07:19 +0900
+Message-ID: <179654229702.483753.11725242665592417659@skku.edu>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -75,133 +92,152 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hwmon: Add Razer PWM PC Fan Controller driver
-To: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Cc: dmitry.torokhov@gmail.com, linux-hwmon@vger.kernel.org,
- linux-input@vger.kernel.org, sashiko-bot@kernel.org,
- sashiko-reviews@lists.linux.dev
-References: <fd216a85-cf51-4d70-b1d3-29b81ed5074c@roeck-us.net>
- <MW2PR12MB252325836EAE9823C329DD61A5482@MW2PR12MB2523.namprd12.prod.outlook.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <MW2PR12MB252325836EAE9823C329DD61A5482@MW2PR12MB2523.namprd12.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xa7Eu-00000002vjy-3Mss
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:60164
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfJsrm+tG1B5c4qCKbffac+NSlsjBZ46akS0d+UjlUzj8UGGNgpJ2UIMZtYmIUyUQh3SQg5hBAsnzOH+x3y7YfiyigXNz/s0mmOUmErGsSU5NpIU4E4+0
- Ht9mJGaVHiQJz1/vuSmqCP1CBS/THcRtJEw5x1QHWq0tGkOl0tVW6wncbuokE8J3bZcrOR+b7pmiaBXvO1DTmJWvkMvokAnB49MiPEUGw2uPfsNgUzH/FxKn
+Content-Transfer-Encoding: 8bit
 
-On 12/5/26 16:06, Victor Chernyakin wrote:
->>>>> +static int razer_pwm_send_report(struct razer_pwm_dev *d)
->>>>> +{
->>>>> +	unsigned long timeout;
->>>>> +	int ret;
->>>>> +
->>>>> +	++d->current_sequence_number;
->>>>> +	d->current_sequence_number %= 31; /* Synapse also wraps around after 31. */
->>>>> +
->>>>> +	d->report.sequence_number = d->current_sequence_number;
->>>>
->>>> [Severity: Low]
->>>> Is there an off-by-one in the sequence number wrap-around?
->>>>
->>>> Using %= 31 wraps 31 to 0, so sequence number 31 is never emitted and the
->>>> counter wraps after 30 instead of after 31 as the comment states.  When
->>>> d->current_sequence_number wraps to 0 on every 31st transfer, an all-zero
->>>> response would also pass both the checksum and sequence_number checks and
->>>> return -EIO immediately instead of retrying.
->>>
->>> I messed up the comment, the code does match Synapse though.
->>>
->>
->> That seems unusual. It makes the sequence number space 0..30.
->> It _might_ make sense if the sequence number space is 1..31 (with 0 being
->> invalid), but that does not seem to be the case here.
->>
->> Sashiko's concern is specifically the use of sequence number 0,
->> with could result in accepting an all-zero response. Is it possible that
->> the intent is to use 1..31 for sequence numbers ?
-> 
-> It *is* weird, but Synapse really does seem to use 0..30.
-> I've looked through my packet captures again to make sure I'm not
-> missing anything, and yes, the highest sequence number is 0x1E (30),
-> after which the next packet's sequence number is 0.
-> 
-> Re: accepting an all-zero packet: yes, I can see how that could
-> happen. But is an all-zero packet a particularly likely failure mode
-> that we need to guard against? We don't validate the reply packet
-> too rigorously anyway (e.g. we don't check that the .command or
-> .payload_length fields match what we sent). If you think this is indeed
-> worth guarding against though, I'm happy to add that, it's only a couple
-> extra lines.
+Named histogram matching checks only the outer hist_field properties.
+Different expressions with compatible wrapper fields can therefore share
+the first trigger expression tree, which can read beyond records of the
+second event.
 
-Did you try to use 1..31 and/or 0..31 for sequence numbers instead ?
+Compare the complete operand trees before sharing named histogram data.
+Bound the recursive comparison to the maximum depth allowed by the
+expression parser and its modifier and alias wrappers.
 
-My personal preference would be to either use 1..31 or to use 0..31
-and have an extra check to ensure that packets with 0 sequence number
-are correct. I am not convinced that the Synapse code is correct.
+Fixes: 100719dcef44 ("tracing: Add simple expression support to hist triggers")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+Changes in v4:
+- Add the explicit recursion-depth limit requested by Steven Rostedt. The
+  limit covers three parsed subexpressions plus one modifier or alias wrapper.
+- Rebase onto the current trace/for-next tip.
 
-Thanks,
-Guenter
+Changes in v3:
+- Ignore the presentation-only field name when comparing constant fields,
+  as identified by the Sashiko review. A folded constant is printed as a
+  literal and reparsed without a name.
+- Rebase onto trace/for-next.
+
+Changes in v2:
+- Correct the Fixes trailer to 100719dcef44, which introduced recursive
+  expression operands, as identified by Sashiko.
+
+v3: https://lore.kernel.org/all/179633347054.69950.8886355849048927258@skku.edu/
+v2: https://lore.kernel.org/all/179632407670.3855722.5777623149223641405@skku.edu/
+v1: https://lore.kernel.org/all/179620737571.2194197.15463715908322121429@skku.edu/
+review reply: https://lore.kernel.org/all/179643157816.1720715.5946320154470436468@skku.edu/
+
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+A reproducer is available on request.
+
+ kernel/trace/trace_events_hist.c | 72 ++++++++++++++++++++++++--------
+ 1 file changed, 54 insertions(+), 18 deletions(-)
+
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+index d4702ad4e003..94928d8f4919 100644
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -92,6 +92,7 @@ typedef u64 (*hist_field_fn_t) (struct hist_field *field,
+ 				void *event);
+ 
+ #define HIST_FIELD_OPERANDS_MAX	2
++#define HIST_FIELD_DEPTH_MAX	4
+ #define HIST_FIELDS_MAX		(TRACING_MAP_FIELDS_MAX + TRACING_MAP_VARS_MAX)
+ #define HIST_ACTIONS_MAX	8
+ #define HIST_DIV_SHIFT		20  /* For optimizing division by constants */
+@@ -6474,6 +6475,57 @@ static bool compatible_field(struct ftrace_event_field *field,
+ 	return true;
+ }
+ 
++static bool compatible_optional_string(const char *str, const char *test_str)
++{
++	if (!str || !test_str)
++		return str == test_str;
++
++	return strcmp(str, test_str) == 0;
++}
++
++static bool compatible_hist_field(struct hist_field *field,
++				  struct hist_field *test_field,
++				  unsigned int level)
++{
++	unsigned int i;
++
++	/* Three parsed subexpressions plus one modifier or alias wrapper. */
++	if (level > HIST_FIELD_DEPTH_MAX)
++		return false;
++
++	if (field->flags != test_field->flags ||
++	    field->fn_num != test_field->fn_num ||
++	    !compatible_field(field->field, test_field->field) ||
++	    field->offset != test_field->offset ||
++	    field->size != test_field->size ||
++	    field->is_signed != test_field->is_signed ||
++	    field->buckets != test_field->buckets ||
++	    field->operator != test_field->operator ||
++	    field->constant != test_field->constant ||
++	    !compatible_optional_string(field->type, test_field->type) ||
++	    (!(field->flags & HIST_FIELD_FL_CONST) &&
++	     !compatible_optional_string(field->name, test_field->name)) ||
++	    !compatible_optional_string(field->var.name,
++					test_field->var.name) ||
++	    !compatible_optional_string(field->system, test_field->system) ||
++	    !compatible_optional_string(field->event_name,
++					test_field->event_name))
++		return false;
++
++	for (i = 0; i < HIST_FIELD_OPERANDS_MAX; i++) {
++		if (!field->operands[i] || !test_field->operands[i]) {
++			if (field->operands[i] != test_field->operands[i])
++				return false;
++			continue;
++		}
++		if (!compatible_hist_field(field->operands[i],
++					   test_field->operands[i], level + 1))
++			return false;
++	}
++
++	return true;
++}
++
+ static bool hist_trigger_match(struct event_trigger_data *data,
+ 			       struct event_trigger_data *data_test,
+ 			       struct event_trigger_data *named_data,
+@@ -6481,7 +6533,6 @@ static bool hist_trigger_match(struct event_trigger_data *data,
+ {
+ 	struct tracing_map_sort_key *sort_key, *sort_key_test;
+ 	struct hist_trigger_data *hist_data, *hist_data_test;
+-	struct hist_field *key_field, *key_field_test;
+ 	unsigned int i;
+ 
+ 	if (named_data && (named_data != data_test) &&
+@@ -6506,23 +6557,8 @@ static bool hist_trigger_match(struct event_trigger_data *data,
+ 	}
+ 
+ 	for_each_hist_field(i, hist_data) {
+-		key_field = hist_data->fields[i];
+-		key_field_test = hist_data_test->fields[i];
+-
+-		if (key_field->flags != key_field_test->flags)
+-			return false;
+-		if (!compatible_field(key_field->field, key_field_test->field))
+-			return false;
+-		if (key_field->offset != key_field_test->offset)
+-			return false;
+-		if (key_field->size != key_field_test->size)
+-			return false;
+-		if (key_field->is_signed != key_field_test->is_signed)
+-			return false;
+-		if (!!key_field->var.name != !!key_field_test->var.name)
+-			return false;
+-		if (key_field->var.name &&
+-		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
++		if (!compatible_hist_field(hist_data->fields[i],
++					   hist_data_test->fields[i], 0))
+ 			return false;
+ 	}
+ 
+-- 
+2.43.0
 
