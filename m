@@ -1,78 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796591975;
-	b=j+JgV8NRFc/fbYPLbxF6Ccc1qgIv9WHb6zBEkL7TXAzZRGUEtZWDaVYvk9DBl57bzcfw
-	 6kcnC9KBBFZ3465YB+KBwkmOF2vMiW3UGXHZCVoFyKNi2QOl97IXJsMUV24KnbuWzH90G
-	 +p3xE/7Wub9f6IGZ6Z7PhrhbxpIhaKiiMh7D/O52CD5gh7gaALL91+ioFcRfIEptyMtz/
-	 nNLAcyFfI415RFJLRcEjjockfOQGUhZDmawKRfzsIeWl3fs2SQRk916CUAAvf9ir045Mq
-	 bZKA28shNH3HoZSIRP1asx1m8d6vSgyRUY0Jg+d/effGSwC+O5pd8v8XlMMbWFv2/0w==
+	t=1796594111;
+	b=ZVhynar+d/e8RQYKSGV3fBkpmgza3vndp3WT6mKQXF16dd2KaovQtgB3NHtIIOK+MMab
+	 ZW63YBoWymR9MMJ2W3hDvVCz8oOYDkSNEe4LH4J8HZRFcV76ZndhY/lHiJ+QwUbtvF23u
+	 rZ7rT5M8mL75xXOItVTlVpyvGz7Uc2ZAbrfTbNfBuRq4w0lCZdwaEv9lSoF/rSkHC5Sx7
+	 FpXMy5Qx+VrGI0mYNt/EHokfZXUkbvzjJ7ghy9PZJt1SQL+bKKDSWEvhjs/LUh++WlvXU
+	 UzkXCflQ/mq3YUq2RYQj6XGRE9U9jGwdci/tejkyg/haSv9j4YH9UEgKH18XjQ3421w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796591975;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=SoTNmxiLaT7IriHmZZeF20IAvxWBuYWdkkbmpLa03l0=;
-	b=EDpzMqWlFG/JAOjiztCrwZz8aXhh+HRHSehEzAZezO0k2vkU8BByGIpnFRSbblP7p67C
-	 3Mqlz7GfwAQF3VDyo9Ci8fRARUWsubfc+EkrT7/DtNCWQnCfMI4r5PC+tZpBKQSSvSluZ
-	 E3o6VghY/Gn9FjVrXezGDBMCmy3DxaRC1rJe6PtFSe4C9Pggn1KQusZlAmsP2AwXpsYQm
-	 ODxTjvgn5s/TSwY9I01QyyI26OwHK4QN0EKO6JU4o9A3mc60R6NAHjE8ia5zYgHyacsIP
-	 NMysb9434nIoabxYL3KmFgs7mWv0pm/xVNPTXMUP7O61N65Nm4TNDaqfH5c3v6FPnBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796594111;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=PTszMPTM3KLVxUFnqK4bOhXWrmPY5qBZ89yekh5hcpU=;
+	b=ypHZ/fDb6uzvtHmNPatlCo73pF2lsfG4AlQOOGZ0gemg2wxplTbyw+YhiJeMnODL/NMB
+	 XiDKfs+cWeAcYpp5TREPF2OF2NacNRDdirJHZShYt2L15JuHd5V7lAEvkaknzvbrIye72
+	 Fogjzwh6fnNo3NDOE9kVU5GeZLR4+quvKo0ZTbcDe4KN6hOwZAzshe6t1PEM/Z+4VtBFR
+	 RZKsfr8oY/9V8S/Cfw69WtbvE3WCn5R4u2/jkBllrnZ7Wv0mnyy7YmkCaQSUM/YnU0C2t
+	 RRcMpFMNALA1552lX2kFKkSKBK8xBi++xeQ7dYX0qTW/WU97VCB6+vfoZqVMOCQjKGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oldschoolsolutions.biz;
-	spf=pass smtp.mailfrom=oldschoolsolutions.biz;
-	dkim=pass header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=uIUYttPE;
-	arc=none smtp.remote-ip=217.72.192.75
-Received: from mout.kundenserver.de (mout.kundenserver.de [217.72.192.75])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gnu.org;
+	spf=pass smtp.mailfrom=gnu.org;
+	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b="px/DZwhz";
+	arc=none smtp.remote-ip=209.51.188.92
+Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA42606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 21:19:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA42606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oldschoolsolutions.biz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oldschoolsolutions.biz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717CD606A31F
+	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 21:55:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 717CD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=uIUYttPE
-DKIM2-Signature:  i=1; m=1; t=1796591965;
- mf=PGplbnMuZ2xhdGhlQG9sZHNjaG9vbHNvbHV0aW9ucy5iaXo+;
- rt=PHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5kZXY+;
- d=oldschoolsolutions.biz;
- s=s1-ionos:rsa-sha256:c/kBYfJV9rTBcqOe1U63p0MxS2sK
-   gPONY+UdF6PYoW3m8JhtPCZLaifcYkAhP5nrb+tOFSRh0uaFQnHrylUrTy5pb37GjeVxWsKmcH3
-   jUNhWuBrJ8JCKDWSv9c1H6/8RFhmmDsMxUG37H9Da9oJ4jX1E3+lRcUjskPKeXmyvqLnd+rKkbX
-   sSufuZfFBz2aDNyWT8+pRU2Eg7nDO/13oJNMvvmfSmQoqy95AGmRDqdyZCyBxasJYCMngwqVtmh
-   fgDP/tCd1ts2vBXIKmQIWGwLygP9reFXsMhZPrfC+egXxjQes3E0oi3Y2VNbuBjMo3xvUrEXJw4
-   Nidy9oK4EOnJlw==;
-Message-Instance:  m=1;
- h=sha256:
-   UyYAeBqAQdeM4kT0MoZHt7rgk6HgKRfRkva1pnk6rVw=:
-   SoTNmxiLaT7IriHmZZeF20IAvxWBuYWdkkbmpLa03l0=,
-  sha512:
-   NIoy2k7wam8vK8ZE/oqI6dvuiukbeaVAbSe7t6k9QgCssdo5/ka3l+ShVCUPqMNbZ9l95A8TcEFuWbsF6iKFMQ==:
-   s/eVFuysl1OuvlGQQft3Y6yUEXFEBDaM41VPCT+ATOE3OAd/hknsNitr53HP3RSkbYEVAdy4LuocptDenf1pcA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=oldschoolsolutions.biz; s=s1-ionos; t=1796591965; x=1797196765;
-	i=jens.glathe@oldschoolsolutions.biz;
-	bh=SoTNmxiLaT7IriHmZZeF20IAvxWBuYWdkkbmpLa03l0=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=uIUYttPEVpIPbjtsRx//De9rZo9nR858/kqg+NUTVR7Hn08Ie2ZAqSKwlXkbRfkB
-	 ON0mf/pkQzlOfM4F5nhGsEunGuj0Gcq8/xC22zrZPQVECtJY6CZ63LHhS8dKmd3cM
-	 tbA6f9Ad90OasXKmIeIcuTSc+9KfmOfdfMZ66QzPvaJ5QdEZqcaq5ksVy3aG05ifB
-	 ZVX7wpsHw+h3/N5AA2CEqGHMEpEqilgEBO0sXvvv02Asc7pAeF2tAK2nF6AV3WAHO
-	 N4y0cGtOUtVEnP1SWjY/udsUjPsLeHxl3qF8QIr3Uv+Ii8+KVFwNSKbHRc/9CCxeM
-	 xeFXyWNVZlodlX01+A==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue107
- [212.227.15.183]) with ESMTPSA (Nemesis) id 1N94qX-1yUVIZ383r-00rBf0; Sun, 06
- Dec 2026 22:19:24 +0100
-Message-ID: <8f70f73c-2b9d-45e2-adf7-640eac24367f@oldschoolsolutions.biz>
-Date: Sun, 6 Dec 2026 22:19:23 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=px/DZwhz
+Received: from fencepost.gnu.org ([2001:470:142:3::e])
+	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.90_1)
+	(envelope-from <j@gnu.org>)
+	id 1xaKCK-0000Ie-Sq; Sun, 06 Dec 2026 16:55:08 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
+	s=fencepost-gnu-org; h=MIME-Version:Date:References:In-Reply-To:Subject:To:
+	From; bh=PTszMPTM3KLVxUFnqK4bOhXWrmPY5qBZ89yekh5hcpU=; b=px/DZwhzL79ydCjVy1di
+	osN1ateqEiZ51HqK9lXYK87I0wGTnX44VzdOwF5HG3mTugWKCZYv/QJMII7RscuhUnVRojNBPqhnj
+	wUALglQb+5LYiQ++J088Z4NfIleB8VOLRBa+WOYQi2F27PKlto9lX/ZCQGddRuqhj0Off1mOextl6
+	4AnE3Nz88W5BI8CiwuvYz3AOQBcn3qlD6FifEqgl+WNGCSBLgOh8VKm2FgoWlP9JVwON8qmairoZP
+	skY6pszdEmIebdjgYbD6IbVCPthlBWS5E9ERqHbQBNYbj/Mx0CQp0eR9slrv9Y+2M6VCjvJHImuIs
+	PEOaedtlfId/YA==;
+From: Anush V <j@gnu.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v2] drm/fb-helper: Keep blanked outputs off across
+ restore and hotplug
+In-Reply-To: <sashiko-outbox-251748@kernel.org>
+References: <87fqwbit6c.fsf@gnu.org> <sashiko-outbox-251748@kernel.org>
+Date: Mon, 07 Dec 2026 03:25:00 +0530
+Message-ID: <87o6ayyszv.fsf@gnu.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -82,87 +63,37 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] clk: qcom: gcc-sc8280xp: Allow PCIe GDSCs to power off
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-clk@vger.kernel.org
-References: <20261206-sc8280xp_gdsc_allow_poff-v1-1-4ffa9a8a9e7d@oldschoolsolutions.biz>
- <sashiko-outbox-252859@kernel.org>
-Content-Language: en-US
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-In-Reply-To: <sashiko-outbox-252859@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:cdRX10cXQVuMFm2pxsmpFSUbFO6SPQm+bYnD1qwY3ziithIKpIh
- De99vV1jPgoHeJYewi4J7K+V5hju9nlMANPf9YDUCRi0Qzg3A60dbHSbL4LhzWUoJXgPQ8y
- 81Ubs8IPd0L7tyC87oZGwX5+MEAkwZp2StMuwIUAzfifgMldx/USAmgDOzpn+jRSuzL1wcU
- 8KluOpSR/TZJ2RkUl8FKg==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:OSRJ+qbMkho=;to8LxB3/VCpe7+IFM2xQggNOsRq
- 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
+Content-Type: text/plain
 
-Hi Sashiko,
+> From: sashiko-bot@kernel.org
+> Date: Sat,  5 Dec 2026 16:53:18 +0000
 
-On 12/6/26 22:02, sashiko-bot@kernel.org wrote:
-[...]
-> [Severity: High]
-> Can switching the five SC8280XP PCIe GDSCs to PWRSTS_OFF_ON power off an
-> active PCIe host and QMP PHY during system suspend?
+> Should pan_display_atomic() also respect fb_helper->dpms_mode?
 
-Of course it can. But that would be quite the bug. That's where the=20
-whole power management engine comes in. Bug-free, of course. This patch=20
-is part of a series, split out by subsystem. [1] The purpose is to=20
-suspend s2idle sleep on sc8280xp, tested on X13s.
+Yes. fbcon pans on a switch between text consoles, which leaves the
+console blanked, so chvt lit the outputs of a blanked console with v2
+as on drm-misc-next, and so did a pan or a mode set on /dev/fb0. v3
+keeps them off across pans too.
 
-[1]:=20
-https://github.com/jglathe/linux_ms_dev_kit/commits/jg/sc8280xp_sleep_audi=
-t
+> That turns blanked outputs back on without notifying fbcon, leaving the
+> display lit indefinitely while fb_helper->dpms_mode stays out of sync with
+> the hardware state so a later unrelated restore or hotplug turns it off
+> again.
 
-with best regards
+That restore or hotplug turning them off again is the field doing its
+job: it records fbcon's request, and fbcon still counted the console
+as blanked. With v3 the pan leaves them off in the first place.
 
-Jens
+> Committing with active set to fb_helper->dpms_mode == DRM_MODE_DPMS_ON in
+> pan_display_atomic() would keep the outputs and dpms_mode consistent.
 
+pan_display_atomic() runs with dev->master_mutex held, through
+drm_master_internal_acquire(), and drm_client_modeset_dpms() acquires
+it again, so committing with the CRTCs inactive there would take a
+variant of drm_client_modeset_dpms() for callers that already hold it.
+v3 instead skips the commit while fbdev is blanked, and the next
+commit, such as the unblank's, applies the new offsets. The outputs
+are off either way.
 
-
-
-
+v3 is https://lore.kernel.org/r/877bhm3wyi.fsf@gnu.org, in a new
+thread.
