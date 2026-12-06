@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.212
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796579539;
-	b=esegz9HMIrIxMT3BWGbmjyKEs2brkzdKvcNLlGCwh3hHctBjqG4ecISpGzrckCU+0zEY
-	 Uf4zuUzugqW6bhbxihDBHy5IsgnyBWgjNqBzjkFOK6sg3+3tD4/Aor4KJaROoI/b9o2To
-	 erfxfcU4BXmEXBae97N0y25xU8z/AwZpsIQryxfdC6hC/xTqaawbuYJ1Li2X7T+VPDDwZ
-	 wj/kZFrJpOGgeiYYwn3stLpz2hp8Oaj+Zl01WzPal6yLSh3iasiIQVpUYt6Uhfg8ZeCqr
-	 fPTLiFpD+cN23IqlaED5sx5uPMoDvP3Ko/kgHwnbB0kDirKZ3lS17DLKdsR6gl3WXaw==
+	t=1796579735;
+	b=WZ6yxfgjfklmL2Z17j4p/i8Inx+QiMw58fORAwBgdBq4LxrU747F1OnWLHYtUKT6mJPH
+	 bewtwDaw2JclWVB7glE7s31Zeq0mku6mBCqptbCWRBoX3h+LEQwIdN14do0TeTmytjRxj
+	 XHFJZ044pZ3kSzv5lXgDpfwGZKjkicBujsomqweWjX75msXrOo5wkOHpEEvFFuzcESgBS
+	 2sDrY+ZEpTif0zItu4GnpBT6qQChs2H1Cb0/p/y7mLKglHTHMF5dAv0osaCA8eSq+XciA
+	 0rbLIwFpTQdrbjIQkZK/CnhDP+hjGerMySYbcfMSY5cTQrQscACBg3ngIiZ6ZO5A61w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796579539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796579735;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=BXGt/BIoKoAfebtt4+NOlstpwLBOidb7LG4RLZUEVFg=;
-	b=mITcoYxgVDVR+v0Q+fTnmWev2nz/+d9Uh2uwnkgMBjCnXSGen01WUCdDchSVfpoRs57q
-	 0kJp20avSG6mubDrE56c31kHwnCHm0WAz9+/Hg0QKBhiU2e7sn76vA34RHVzNG+G540pX
-	 LgPHvvSWP4LvrPx1yV+mSlinGwo9JBBdQ9s6KKJcKdi7RYgXHYTRxmLyaEorNH/4fSZu6
-	 lRop/zaP6igpW9S+JZeO2sTs7Gklf0QDvWVRHcfzlzCq2/zhE/EX4pYo4GY4QEGvKnCv/
-	 6CWlFFC737w//J66SXKhnuSg8HNoGUr6h5yWFV7yYWuq5CRfUFwGvJ5XaMGEBAnB0xQ==
+	bh=HpJ9IVok82k9rZU/8ne4Prhl+XcczgZsaeqlA4iFnpU=;
+	b=d3WsksJjI7jI4nhg3ICKbnT3xaikfALoyuRjgtnpBtiqMFIZXqpAMSg02DHrpwlX/MWA
+	 HLEPvUeL4cvCMnZqVuz8+q8g8CQ0Gm4jVKT+fWvSvj1xQau/z6VHZMvqccUpZdWuPv4xN
+	 NCwi5+GD6m/gDzsqKslA9LhbbdK7NDXa5qdDMtRVa/QhWFHRD39OkZM1IydYlzIPK5vrQ
+	 uCcjSRHwUziurgmT8LE4PgCL0kDlsOUQlRm1WnxNCzmHPNZBycGrWK1U9MSqdteWhhT21
+	 oVzU6LAS/u2m0wx0cuBRpJBqgdi+Os8heXRylPq1Z3XvpRJI6OVwL6kMVO0avNG9nfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eGfUUmU3;
-	arc=none smtp.remote-ip=95.215.58.102
-Received: from mta1.migadu.com (out-102.mta1.migadu.com [95.215.58.102])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a9Rt8zpV;
+	arc=none smtp.remote-ip=91.218.175.212
+Received: from mta0.migadu.com (out-212.mta0.migadu.com [91.218.175.212])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B44D606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 17:52:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B44D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 132E1606A321
+	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 17:55:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 132E1606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eGfUUmU3
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a9Rt8zpV
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=ZAwN8Xe7tC0EPp3qbJMJJjoVPz0ldtQCvdOjPr3J4U0=;
+DKIM-Signature: a=rsa-sha256; bh=/UFb3rYTBapzENQVzTvGHGZmVli6A567wzAm+Qddtq4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796579537; v=1; x=1797184337;
- b=eGfUUmU3szNVF23MgKpytD3dGZB+jIARaFM6ilAUSrJhXoziL7E+jhmJyJAOXtZ5bDNYZEYm
- cp/pHQzinWeRD8dAaSXDucS45tkCgtxkVL+t5tY2QGzfmLqgPG2WjYMRUjI6p0YI/Ox8SEmNOMg
- qnaaNQbOTCKQYMO3DitmmciU=
+ t=1796579731; v=1; x=1797184531;
+ b=a9Rt8zpV4dKUo8XpOyXF6/1MzaSKP60wRIoeHBrwG4eklxS+Mhtg15pnVGv9HEkSUlmv+gDG
+ CXhlNiMwNc48LPg7ZkbQWR5v92kC8+CNoQXml888alTvpLWJZNEOvb1PpWbm+TTKHpYURDO4Ja3
+ KJt8tAbIqgeCHUsxnZhcJcyA=
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by mta11.migadu.com with ESMTPS id c9f63e14dcb41b22;
-	Sun, 06 Dec 2026 17:52:17 +0000
-X-Mizu-Trace-ID: c9f63e14dcb41b22
+Received: by mta10.migadu.com with ESMTPS id 9910c13c09587edc;
+	Sun, 06 Dec 2026 17:55:31 +0000
+X-Mizu-Trace-ID: 9910c13c09587edc
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <57e2c5d5-4166-4dc9-b30c-e9964246b52f@linux.dev>
-Date: Sun, 6 Dec 2026 17:52:12 +0000
+Message-ID: <02284af4-54a1-4345-83f0-0851bf3d429f@linux.dev>
+Date: Sun, 6 Dec 2026 17:55:28 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,7 +59,7 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 08/29] libmultipath: Add sysfs helpers
+Subject: Re: [PATCH v9 07/29] libmultipath: Add delayed removal support
 To: sashiko-reviews@lists.linux.dev, james.bottomley@hansenpartnership.com,
  mkp@kernel.org
 Cc: hare@suse.com, linux-nvme@lists.infradead.org,
@@ -67,59 +67,247 @@ Cc: hare@suse.com, linux-nvme@lists.infradead.org,
  bmarzins@redhat.com, dm-devel@lists.linux.dev, hch@lst.de,
  michael.christie@oracle.com
 References: <20261108204733.557995-1-john.garry@linux.dev>
- <20261108204733.557995-9-john.garry@linux.dev>
- <sashiko-outbox-204044@kernel.org>
+ <20261108204733.557995-8-john.garry@linux.dev>
+ <sashiko-outbox-204065@kernel.org>
 Content-Language: en-US
 From: John Garry <john.garry@linux.dev>
-In-Reply-To: <sashiko-outbox-204044@kernel.org>
+In-Reply-To: <sashiko-outbox-204065@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11/8/26 21:02, sashiko-bot@kernel.org wrote:
->> +static void mpath_iopolicy_update(enum mpath_iopolicy_e *iopolicy,
->> +		int new)
+On 11/8/26 21:11, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 6 potential
+> issues to consider:
+> - [High] libmultipath: race between mpath_add_device() and
+>    mpath_can_remove_head()
+> - [High] libmultipath: UAF from unsynchronized remove_work on head
+>    teardown
+> - [Medium] libmultipath: drv_module ref leak in mpath_can_remove_head()
+> - [Medium] libmultipath: missing requeue kick in
+>    mpath_delayed_removal_secs_store()
+> - [Medium] libmultipath: remove_work initialized in
+>    mpath_alloc_head_disk() instead of mpath_head_init()
+> - [Low] libmultipath: unchecked HZ overflow in
+>    mpath_delayed_removal_secs_store()
+
+I think that I have been through all of these before and made the driver 
+robust against them. I'll check them again, but it takes a bit of time 
+to analyze thoroughly these extreme corner cases.
+
+EOM
+
+> --
+> 
+> commit ac55fad5ec89b5f2112b89a2a217ff2d12ec50d8
+> Author: John Garry <john.garry@linux.dev>
+> 
+> libmultipath: Add delayed removal support
+> 
+> This commit adds delayed head removal support to libmultipath, keeping the
+> multipath disk present and requeuing I/O for a configurable duration when all
+> paths are lost.
+> 
+>> diff --git a/lib/multipath.c b/lib/multipath.c
+>> index fd78218244472..cdf8fbc5105b3 100644
+>> --- a/lib/multipath.c
+>> +++ b/lib/multipath.c
+>> @@ -67,6 +67,9 @@ int mpath_add_device(struct mpath_device *mpath_device, struct gendisk *disk,
+>>   	list_add_tail_rcu(&mpath_device->siblings, &mpath_head->dev_list);
+>>   	mutex_unlock(&mpath_head->lock);
+>>   
+>> +	if (cancel_delayed_work(&mpath_head->remove_work))
+>> +		module_put(mpath_head->drv_module);
+>> +
+>>   	return 0;
+>>   }
+>>   EXPORT_SYMBOL_GPL(mpath_add_device);
+> 
+> [ ... ]
+> 
+>> @@ -482,6 +494,39 @@ static void mpath_requeue_work(struct work_struct *work)
+>>   	}
+>>   }
+>>   
+>> +bool mpath_can_remove_head(struct mpath_head *mpath_head)
 >> +{
->> +	int old = READ_ONCE(*iopolicy);
+>> +	unsigned long delay;
+>> +	bool remove = false;
 >> +
->> +	if (old == new)
->> +		return;
->> +
->> +	WRITE_ONCE(*iopolicy, new);
->> +
->> +	pr_info("iopolicy changed from %s to %s\n",
->> +		mpath_iopolicy_names[old],
->> +		mpath_iopolicy_names[new]);
->> +}
->> +
->> +bool mpath_iopolicy_store(enum mpath_iopolicy_e *iopolicy, const char *buf)
->> +{
->> +	int i;
->> +
->> +	for (i = 0; i < ARRAY_SIZE(mpath_iopolicy_names); i++) {
->> +		if (sysfs_streq(buf, mpath_iopolicy_names[i])) {
->> +			mpath_iopolicy_update(iopolicy, i);
->> +			return true;
->> +		}
+>> +	mutex_lock(&mpath_head->lock);
+>> +	/*
+>> +	 * Ensure that no one could remove this module while the head
+>> +	 * remove work is pending.
+>> +	 */
+>> +	if (mpath_head_queue_if_no_path(mpath_head) &&
+>> +	    !check_mul_overflow(mpath_head->delayed_removal_secs, HZ, &delay) &&
+>> +	    try_module_get(mpath_head->drv_module)) {
+>> +		mod_delayed_work(mpath_wq, &mpath_head->remove_work, delay);
+> 
+> [Severity: Medium]
+> Does this leak a reference on mpath_head->drv_module if
+> mpath_head->remove_work is already pending?
+> 
+> try_module_get() increments the module refcount before mod_delayed_work() is
+> called.  When remove_work is already pending, mod_delayed_work() updates the
+> existing timer in place and returns true, but neither mpath_remove_head_work()
+> nor cancel_delayed_work() in mpath_add_device() will run more than once to
+> drop the extra reference, preventing the driver module from unloading.
+> 
+>> +	} else {
+>> +		remove = true;
 >> +	}
 >> +
->> +	return false;
+>> +	mutex_unlock(&mpath_head->lock);
+>> +	return remove;
 >> +}
->> +EXPORT_SYMBOL_GPL(mpath_iopolicy_store);
-> [Severity: Low]
-> Can mpath_iopolicy_store() reuse mpath_iopolicy_parse(), and how can callers
-> tell whether the policy actually changed?
-
-Yeah, it should be possible to reuse that function with a bit of a rework.
-
-scsi_mpath_device_iopolicy_store() returns 0 for an update, and an error 
-code otherwise.
-
+>> +EXPORT_SYMBOL_GPL(mpath_can_remove_head);
 > 
-> lib/multipath.c already defines mpath_iopolicy_parse() using
-> __sysfs_match_string() to match against mpath_iopolicy_names[].  Also,
-> because mpath_iopolicy_store() returns a bool that is true for any valid
-> policy name even when old == new in mpath_iopolicy_update(), a sysfs store
-> caller cannot both reject invalid strings with -EINVAL and avoid clearing
-> cached paths and flushing requeue_work when the existing policy is written
-> again.
+> [Severity: High]
+> Can a race between mpath_add_device() and mpath_can_remove_head() remove an
+> active mpath_head while paths are present on dev_list, or cancel remove_work
+> after dev_list becomes empty?
+> 
+> mpath_delete_device() drops mpath_head->lock before calling
+> mpath_synchronize() and before the caller invokes mpath_can_remove_head(),
+> and neither mpath_can_remove_head() nor mpath_remove_head_work() rechecks
+> list_empty(&mpath_head->dev_list) under mpath_head->lock:
+> 
+> CPU0                                  CPU1
+> mpath_delete_device()
+>    mutex_lock(&mpath_head->lock)
+>    list_del_rcu(&dev1->siblings)
+>    last_path = true
+>    mutex_unlock(&mpath_head->lock)
+>                                        mpath_add_device()
+>                                          mutex_lock(&mpath_head->lock)
+>                                          list_add_tail_rcu(&dev2->siblings,
+>                                                            &mpath_head->dev_list)
+>                                          mutex_unlock(&mpath_head->lock)
+>                                          cancel_delayed_work(&remove_work)
+>    mpath_synchronize()
+> mpath_can_remove_head()
+>    mutex_lock(&mpath_head->lock)
+>    remove = true (or queues remove_work)
+>    mutex_unlock(&mpath_head->lock)
+>    --> removes head with dev2 on dev_list
+> 
+> Conversely, because mpath_add_device() calls cancel_delayed_work() after
+> releasing mpath_head->lock, if dev2 is deleted on another CPU and
+> mpath_can_remove_head() queues remove_work before CPU1 runs
+> cancel_delayed_work(), CPU1 cancels the newly armed remove_work even though
+> dev_list is now empty.
+> 
+>> +
+>> +static void mpath_remove_head_work(struct work_struct *work)
+>> +{
+>> +	struct mpath_head *mpath_head = container_of(to_delayed_work(work),
+>> +			struct mpath_head, remove_work);
+>> +	struct module *drv_module = mpath_head->drv_module;
+>> +
+>> +	mpath_head->mpdt->remove_head(mpath_head);
+>> +	module_put(drv_module);
+>> +}
+> 
+> [Severity: High]
+> Can mpath_remove_head_work() cause a use-after-free on mpath_head during head
+> teardown or path flapping?
+> 
+> Unlike requeue_work and partition_scan_work, neither mpath_put_disk() nor
+> mpath_head_uninit() cancels or flushes mpath_head->remove_work, and
+> mpath_add_device() uses non-synchronous cancel_delayed_work():
+> 
+> CPU0 (mpath_wq)                       CPU1
+> mpath_remove_head_work()
+>    [work dequeued; PENDING cleared]
+>                                        mpath_add_device()
+>                                          cancel_delayed_work(&remove_work)
+>                                            --> returns false
+>                                        mpath_delete_device()
+>                                        mpath_can_remove_head()
+>                                          --> returns true (or re-arms timer)
+>                                        remove_head() frees mpath_head
+>    mpath_head->mpdt->remove_head()  <-- use-after-free
+> 
+> Similarly, if remove_work is armed and a subsequent path probe fails and tears
+> down the head before reaching mpath_add_device(), mpath_head can be freed
+> while remove_work is still pending in the timer wheel.
+> 
+>>   void mpath_remove_disk(struct mpath_head *mpath_head)
+>>   {
+>>   	if (test_and_clear_bit(MPATH_HEAD_DISK_LIVE, &mpath_head->flags)) {
+>> @@ -529,6 +574,9 @@ int mpath_alloc_head_disk(struct mpath_head *mpath_head,
+>>   	mpath_head->disk->private_data = mpath_head;
+>>   	mpath_head->disk->fops = &mpath_ops;
+>>   
+>> +	INIT_DELAYED_WORK(&mpath_head->remove_work, mpath_remove_head_work);
+>> +	mpath_head->delayed_removal_secs = 0;
+>> +
+>>   	set_bit(GD_SUPPRESS_PART_SCAN, &mpath_head->disk->state);
+>>   
+>>   	return 0;
+> 
+> [Severity: Medium]
+> Should remove_work and delayed_removal_secs be initialized in
+> mpath_head_init() instead of mpath_alloc_head_disk()?
+> 
+> If mpath_alloc_head_disk() is called again on an existing mpath_head after
+> mpath_put_disk(), resetting delayed_removal_secs to 0 here without clearing
+> MPATH_HEAD_QUEUE_IF_NO_PATH leaves the flag out of sync with
+> delayed_removal_secs.  mpath_available_path() then continues returning true
+> when no paths exist, causing mpath_bdev_submit_bio() to requeue I/O
+> indefinitely even though delayed_removal_secs is 0.  Initializing remove_work
+> in mpath_head_init() alongside requeue_work and partition_scan_work also
+> ensures remove_work is initialized before mpath_add_device() can touch it.
+> 
+> [ ... ]
+> 
+>> +ssize_t mpath_delayed_removal_secs_store(struct mpath_head *mpath_head,
+>> +			const char *buf, size_t count)
+>> +{
+>> +	unsigned int sec;
+>> +	ssize_t ret;
+>> +
+>> +	ret = kstrtouint(buf, 0, &sec);
+>> +	if (ret < 0)
+>> +		return ret;
+>> +
+>> +	mutex_lock(&mpath_head->lock);
+>> +	mpath_head->delayed_removal_secs = sec;
+>> +	if (sec)
+>> +		set_bit(MPATH_HEAD_QUEUE_IF_NO_PATH, &mpath_head->flags);
+>> +	else
+>> +		clear_bit(MPATH_HEAD_QUEUE_IF_NO_PATH, &mpath_head->flags);
+>> +	mutex_unlock(&mpath_head->lock);
+> 
+> [Severity: Low]
+> On 32-bit architectures, can storing a large sec value set
+> MPATH_HEAD_QUEUE_IF_NO_PATH while mpath_can_remove_head() immediately removes
+> the head?
+> 
+> mpath_delayed_removal_secs_store() accepts any unsigned int and sets
+> MPATH_HEAD_QUEUE_IF_NO_PATH without checking whether sec * HZ overflows
+> unsigned long.  When sec > ULONG_MAX / HZ on 32-bit systems, I/O is requeued
+> on path loss, but check_mul_overflow() in mpath_can_remove_head() fails and
+> falls back to immediate head removal with zero delay.
+> 
+>> +
+>> +	/*
+>> +	 * Ensure that update to MPATH_HEAD_QUEUE_IF_NO_PATH is seen
+>> +	 * by its reader.
+>> +	 */
+>> +	mpath_synchronize(mpath_head);
+>> +
+>> +	return count;
+>> +}
+> 
+> [Severity: Medium]
+> When delayed_removal_secs is set to 0, does this leave previously queued BIOs
+> stalled on mpath_head->requeue_list?
+> 
+> Clearing MPATH_HEAD_QUEUE_IF_NO_PATH stops new BIOs from being queued when no
+> paths are available, but without calling
+> mpath_schedule_requeue_work(mpath_head) after mpath_synchronize(), BIOs that
+> were already added to requeue_list while MPATH_HEAD_QUEUE_IF_NO_PATH was set
+> are not kicked to fail.
+> 
 
