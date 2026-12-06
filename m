@@ -1,115 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796536670;
-	b=dxSi+Lo83kfYyXlagbK4b1S0j/aKRW/F+VNCzvcsYX58DKnOdFrTawpUT5F4kAk//i3y
-	 ctzjltGLlVhGCK4CAO651HTiyTuqB3jaVrWkWWuraInFLV+N9QYNAasMM7GrG6l/fMTM0
-	 ZdO359iSL3ea7k6/QPi9MgTNcjFpM8neP2bFG+8jQjWkKdZvWHpj8DZ2HylP7ULoQ5WWY
-	 EPyRW8dwhuG9bpSALjcuH+ngQrRGm/33J+E3jb+1NWBOYt49iDd0WLUXRjoUrJ9iTqHk4
-	 k1wkRqYwqr94j6HwHtNndLvXPs1mxKzy50gLg6nX4sEGrLF5AomnAIUG6V83TsRoGsQ==
+	t=1796537120;
+	b=MXnejpC8/elTXNHSB+c9f4JA54IvboTdi7+fg6uq1vmxN7hhvpkNIjNkJk9E4pWNxHab
+	 G4xmp3wKhhBQ3LVOlGMIFhi309D3ECA3aVtSuw117nFVuarGyA4/mEXoa4QXzPujfTsSb
+	 2YPenfzR9/wCmefp0b8RsgCfxVLCiRwKkrKh4NdQLo8CQxWaRhCvvIXGgMGdCl/j+UvLD
+	 4mL2HFcDSv90S7guj9hvTjwEH8gbbXGWT2M/QoBKSTjTSDT50njz2ydbmmvSKEc/66Ib2
+	 WryOpna1OEFrahXYcirtfAuCeTOAftRPB+tFSzyOJeUn+0ZfYhG07okR+40Ya4SIGLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796536670;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sIvFBYcFGyLdMwkUelGujtWtOxzMYv+AWsC5T+NHGng=;
-	b=KWNrX+mMZlrvI7TgcweHSoqrco/pVaFgRixMXrKFdUzz+bu2i74e8DCdnzpJqgMuVsvh
-	 IluORuYlUppE8Q7PeYuNJvGdH6WPFsHxXXy+mQleziD1KD8Y4kW83onKxphlwsg5laOQN
-	 qsc5Gu/UML+881zOydRIb7+JathaRTJBzi7JNPHHd67Fj1q0wC5wdNbllQYgJOavnRPdm
-	 WnDDBXcK0i3380Q2WDGhYuep5fBrNj4DNSoULlwusYIHl0++Z39lCDNBfYDxy44OK1Ft+
-	 pucYrryfvB5Qph4ykJbquMyaOT5MIM4QfvpTsaPccs4e6IKoP38mhfoggKAFCgt1/6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796537120;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NMXK6bS9VEX1VwfASGDSgrTS9Lm/3jIJBZ1K5RZVyYo=;
+	b=EwDO5nrzJKUobYmvZoiFQu5U/6J8kV+SlqMoFxP/YWhNj/HadWjvQGOjfwopYmVvDTbu
+	 fkHqU47HByely+lWVxKJrmK8UgieDRZjwWoA03/lRBxaOvu/cei1+d6q2+aLhhFz0OvIO
+	 zF1p7/ZfHJmWiU31UWnpiIla6afv09UxH+Ql60bwaHbD72tqL2rCOYXjV798nI/CZ45J7
+	 MJ1lQGVV7eumK2RPlro8s4ZA4qXKYHjZCBsz4AHPP9qynxIib4kQz2/zw+NI1mkCgjyhL
+	 iOpDkcUjbH8Up0R+wRjie9iXe9ZRMkxY+uUB27iZisyMEsQc+tJExdyllyaJb1gbxrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="q67/QvfW";
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=birger-koblitz.de;
+	spf=pass smtp.mailfrom=birger-koblitz.de;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=za73MR2L;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=e6xEFoxR;
+	arc=none smtp.remote-ip=23.88.97.239
+Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2057606B3E2
-	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 05:57:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2057606B3E2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ACC4606A321
+	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 06:05:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ACC4606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q67/QvfW
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so1443318a91.3
-        for <sashiko-reviews@lists.linux.dev>; Sat, 05 Dec 2026 21:57:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796536669; x=1797141469; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sIvFBYcFGyLdMwkUelGujtWtOxzMYv+AWsC5T+NHGng=;
-        b=q67/QvfWyi5vRBd6qOr/nxK/ubWO2cS/6ZWbI+dMISjq2qDyJdpwZ9lKkWsVU4nPBV
-         Zp6Aos0Jw1RcAOSNlfyF3wPplGMjScLPoZIwgZFQh3nUAI5E7ZktgFo8WqHhs5yUixjc
-         BhdWcAo01C78LuGigYpdfPY6NCW1yqaCLOguxERRU/opYQ3hEc0Xqng1lj1Q8gc7dlqB
-         8NZf/8ftl8MKsSenwZQea/SQzQp+6yXcX1hCH+qaIPeEoplzKGPfbCbrhkyTOauuOFwO
-         /7+YqQGr4yo9ENcGDQOdyCMw2ROpf7Lj45LRUzHs+Nmy+np6D4doYbeebyRofYhk308c
-         oaKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796536669; x=1797141469;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sIvFBYcFGyLdMwkUelGujtWtOxzMYv+AWsC5T+NHGng=;
-        b=tWajzcGqD2fgMoy9SXSlhMdYa4BfX3+MVwcoHrnYRGOpsOHYMAQo+uIM2yB7rz2a2L
-         DR8cS7wCJEyPzGhnkVrqXU66SZ8cPZuoj03eIj6QresXdbsDy5wIbzyfVJkrRSkFjaB1
-         bmQYZXVqAGEIGEr54htA52SvWYydAv4Xk4BBM8IEOwUs8E9eqalToqohI1lVH/fMB7d/
-         86jsqoc61Q7sdPddTBvvZM6LcI8knGIb6kDriGtb1YuVdc+saqXeySMeKor/ZZBWatLe
-         wOWfmchZYiV4ShDG8v40DKySY7ECAoMwtAFryRgn+nEWchJ/5OSIjFvAs7NHxRIYWmhL
-         GYYA==
-X-Forwarded-Encrypted: i=1; AL+hErGnie/CpBKAAbbQ0+hkAKNHp6tG6mUzBOKFPdBSpLZJm98NIgzIDf5yvlppFKDbJpmOmZgBUgMLqkzDxok9ymc=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGkUGX78vPsxUbayO6cXK8B2Jim392fM0ElkXgOx7YcoSdEO999
-	ZbZgKxNo/XxZEaqEnIgq/Q2/pOaGT8sNT551YtjUniDW6oajoZAh39Xw
-X-Gm-Gg: AZFdTZfXRFWXlgrRE693GqlR2kgskHvQSPdLpFYmWcPDjDhfTc2PAeMGI9GESAS1cEl
-	HGakyxyPsVxv952dLI8dcVTjAJHqspzbYRl+3q9W7JTZorrkVeC7YwuYXnLlmOWDLGZd+eqag27
-	PqdL4D8RcKFFEwE+0jvc9uG1HUBNeLPr3zsc39MsXEOLKEVhQSQKZv+M39oy1YTD9celRPdMvY7
-	M8/SfH3x5Buk5UJFGPz6l/DsfGzp0Y1x1HfZsWMUpj+QXoJd/8uy9XBbdYtZ0ansP4sxoJ663N3
-	vwIwqIXAqvLfTwSWzc/TZ2RRAJwg1/I/WFgLiyhkINHuZcFKhw/OC2kqKBkyP07E3Jw/7YezYYM
-	FZQKse2NPlNoUfl0A4WZQoXEaDrbM6wHk0oMqs+QSUf/+fTP7B7Rkr3k4sEAuRBKeziVbJik3wo
-	szAXcuHntWuoQVy7EHSbIhMe1r7PYksQAJt3Rm6gMXe+qA86lV4EAW89qz3N+oeul8ZK1cEFb8I
-	MZuVX++6fp3xGRaLZZpT4qlljiwzrbFNugl1GZEbiy0C+lf4ktyvxbTUy2XzGXZLirZkqJ1yKo3
-	zMisY/X0wutjT4rYvSgIIQmtdOxp1073u4sp3w==
-X-Received: by 2002:a17:90b:1843:b0:3ac:9669:846b with SMTP id 98e67ed59e1d1-3b5e0553bf7mr6942700a91.9.1796536668985;
-        Sat, 05 Dec 2026 21:57:48 -0800 (PST)
-Received: from VM-0-14-ubuntu.. ([124.156.198.44])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b61660944fsm3604115a91.1.2026.12.05.21.57.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 21:57:48 -0800 (PST)
-From: quzicheng315@gmail.com
-To: peterz@infradead.org
-Cc: arighi@nvidia.com,
-	brho@google.com,
-	bsegall@google.com,
-	changwoo@igalia.com,
-	dietmar.eggemann@arm.com,
-	haoluo@google.com,
-	joshdon@google.com,
-	juri.lelli@redhat.co,
-	kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org,
-	mgorman@suse.de,
-	mingo@redhat.com,
-	quzicheng315@gmail.com,
-	quzicheng@huawei.com,
-	rostedt@goodmis.org,
-	sashiko-bot@kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	sched-ext@lists.linux.dev,
-	tanghui20@huawei.com,
-	tj@kernel.org,
-	vincent.guittot@linaro.org,
-	void@manifault.com,
-	vschneid@redhat.com,
-	zhangqiao22@huawei.com
-Subject: Re: [PATCH v4 2/2] sched/fair: Keep load_avg in sync after reweighting
-Date: Sun,  6 Dec 2026 13:57:39 +0800
-Message-ID: <20261206055739.472932-1-quzicheng315@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204165115.GV2668804@noisy.programming.kicks-ass.net>
-References: <20261204165115.GV2668804@noisy.programming.kicks-ass.net>
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=za73MR2L;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=e6xEFoxR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1796537111;
+	bh=M2MyTElOboQfpBgCIMb+yxJo0GHUz5UC0VtJGqoK2vg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=za73MR2L+34RbCCIO6AAelam9bYdj6k594Cjxza2oRhSJTy+Dy8KZGwiKkOb3j6Tz
+	 Nm93oFky9vt5/PYWbvcFku8nG68QAtsvZf7IhQL84VuLi3mFhvUNfxaTrlsLtKPe+Y
+	 /cmIPR3wB1DuhbVNS+bkh7GYCKmj2/DcRL4uPVkG48ZHu7SQo2zDfDWi+D5nrYmzI1
+	 +QSoc1SBxhmrFgYJXSBlzQvau8z77iFbreQszmbjLaqueE3J3BfAfKquqBbHVe0Ov4
+	 sBB9CajZQIW7ck1xTv5aKUETN1uOHyN9tdh+PLW2rbtbXj1eOu5s37F75Vhnj0nUAS
+	 DH3bhS2q9vxMw==
+Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
+	id 7F0E64A2C0; Sun,  6 Dec 2026 06:05:11 +0000 (UTC)
+X-Spam-Level: 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1796537110;
+	bh=M2MyTElOboQfpBgCIMb+yxJo0GHUz5UC0VtJGqoK2vg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=e6xEFoxRcduilOeTWeO62FqFZrHmtCyRlw9apy8PRfnekfSreAZHH0jYbfPFmfcki
+	 6+tMp5aHNyMP5VA4OJq1zRpA5HWeB/b2KpjHH6qmQpkLlRq8g8SjykIqYLJwIrYcGi
+	 YwA70VxUj2Eab/A8PkYWFMMOh3Jd+bfqP7SIkhtOPCa6fYkrpKphJ7Y/So6lwfylTr
+	 vS60RTG+7Dh3uVXMY2vB66Ur1JMTF7+cJayx9iTIyN5to6pl27E2KWHKFY/lN/X/mg
+	 sJWOpZb/1kcrcK9gK7XCw78MIIeJnzNrAxhD15/mnnOCKOPyeXP6BW0E7MMa//ZjOe
+	 E6u4RXsNM2amQ==
+Received: from [IPV6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb] (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id C32B948996;
+	Sun,  6 Dec 2026 06:05:10 +0000 (UTC)
+Message-ID: <e2d750e8-4e46-4718-a45a-b0e9580eda6a@birger-koblitz.de>
+Date: Sun, 6 Dec 2026 07:04:55 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -119,10 +73,61 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 1/3] net: usb: ax88179: Add PTP data structures
+ and definitions
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-usb@vger.kernel.org
+References: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
+ <20261129-ptp-v1-1-8148c402beaf@birger-koblitz.de>
+ <sashiko-outbox-240775@kernel.org>
+From: Birger Koblitz <mail@birger-koblitz.de>
+Content-Language: en-US
+In-Reply-To: <sashiko-outbox-240775@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> Does it make sense to do something like so?
+On 30/11/2026 10:30 am, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] net: usb: ax88179: 32-bit shift overflow in AX179A_RX_PD_PTP
+>    BIT(56)
+> --
+> 
+> commit b639231242b9a5584ff7eca0b050d1ec24065223
+> Author: Birger Koblitz <mail@birger-koblitz.de>
+> 
+> net: usb: ax88179: Add PTP data structures and definitions
+> 
+> This commit adds a PTP pointer to ax88179_data, defines PTP-related registers
+> and RX descriptor flags, and introduces 32-bit USB register write support.
+> 
+>> diff --git a/drivers/net/usb/ax88179_lib.h b/drivers/net/usb/ax88179_lib.h
+>> index 401c0bed3d28b..0a73111c0211b 100644
+>> --- a/drivers/net/usb/ax88179_lib.h
+>> +++ b/drivers/net/usb/ax88179_lib.h
+> 
+> [ ... ]
+> 
+>> @@ -261,11 +263,13 @@
+>>   #define AX179A_RX_PD_L3_IP		0x20
+>>   #define AX179A_RX_PD_L3_IP6		0x40
+>>   
+>> +#define AX179A_RX_PD_HDR_CRC_ERR	BIT(7)
+>>   #define AX179A_RX_PD_VLAN		BIT(10)
+>>   #define AX179A_RX_PD_RX_OK		BIT(11)
+>>   #define AX179A_RX_PD_DROP		BIT(31)
+>>   #define AX179A_RX_PD_LEN		GENMASK(30, 16)
+>>   #define AX179A_RX_PD_VLAN_SHIFT		0x20
+>> +#define AX179A_RX_PD_PTP		BIT(56)
+> 
+> [Severity: Medium]
+> Should AX179A_RX_PD_PTP use BIT_ULL(56) or BIT_U64(56) instead of BIT(56)?
+> 
+> BIT() shifts an unsigned long, so on 32-bit architectures BIT(56) overflows
+> a 32-bit shift count, triggering a -Wshift-count-overflow compiler warning
+> (or build failure with CONFIG_WERROR) and failing to match bit 56 of the
+> 64-bit RX packet descriptor.
+> 
 
-Yes, the helper makes sense to me. One small fix, though: reweight_eevdf()
-should keep update_load_set(&se->h_load, weight), since the new helper updates
-se->load.
+Will fix by using BIT_U64(56)
