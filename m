@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796552625;
-	b=G0onOSm55vnK6J4LmzxA4gd+A51u9qDbw5EGiike7jVRQECkm1o4nOsKF9RrcpIjWrBk
-	 h4xFvvsHJ06+0hKvG+d/jiVTYMvFb3OJiSAlKayk6WOa+H/uyixuRDkiz9mDV/riaFWr4
-	 BQB1gZwp4f/9iFJKZygJO95rEcc4xFjwMCxzsxNneDkGZ81sEM6PrhR2ppQpFiwcj/ct7
-	 8X7NuHxp84znoNydWpEEhq0V1m74xOiyimW6+o5TYFcLE2p+lesejk7E3moBGsGoA3GiY
-	 Pz13xRZBxYMb3g1kg7RNsg4ohVeXb+rMQvryswYfHzON4el4I3nc5H7w21AmhwxVkmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796552625;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796566296;
+	b=1RpNdid4MDBIankSizngoHlmZ3H3PqUaXJ7Mwnh+JKUUmJkPiXGt4Emdj4IqxuwJBEQq
+	 /H1TsIXkYdPEOd04q8epH2lh4yM2V2bWdcv0bq4V75Xhpzv1SfM8tN44vWyd84dz09Dxf
+	 Jt9cSUHKycTwOqi+9V/rE1TpRe/sYWVujogmC2jHgUFqLY0UTWfoVQdiCGwyrW6QId327
+	 XMYHcbSXzzXSZlj7o+lNLEcSlU7/k4K/rOCyNaOh/FlsNVJXWpcSitjaUW6eAqWZ62Itx
+	 SDCJsAx7+RJbFdHWY2WshZiAa6XMCg5GYnrLNay38f52oOtgRy6KHL1PADVnVq6eGPw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796566296;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=OiUvbyj4kX0TSUKs+wJCgT0jQtAy8B6UBXYKZJNd+XA=;
-	b=W299tZR1ecFMK+uZgLlXGpnEDhLVOXN+WTFf3IIbI/Pw6EtVQctbXMxNyVkhWPFKiw1g
-	 8K4QhvbKKUPJTK589/0+eJOg8w/YAC9OKmXFCJM0CzR87ok45CBtVN8HPmVRP/YOnhTxC
-	 aymbt0J9WnTARKkLtuvnkiNCBMcss7phQOYOIwcbcINRT6jO0ioUVjILts6kv9HYa5Bxx
-	 8Q5WeTAj+6oSSSVXR9tfr97/NtBrMVDGUSmcJK//2iKGe3R4R/xdakdftMX/QNFhJ75PZ
-	 S54fJm5q8VFvo/qa/yDS3m+bmYSRV7XRmmj23JnzNP81CpVA+P8/jN/jbi5wG9B+13Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=72dHDSrO7/maxvh3SZQ1b4+a1GkjQ8JvvTDCk2UVY+k=;
+	b=CWC67yIRdLAQEIK4ECLzwga5Vr81i72T/eXQs6EihFgUkIHH9wFYvEpzcsiJeMxU6Scr
+	 Hc2KBDaG79mYjL6y3MMChkOZtZFTrj9y0z6WisL1gDCcGDy9QY8n6GKvS3CTrjHwSHFkJ
+	 ACxLgjOfAGmqQVP2PUXycr0q911UbJNHyR5PAABWJJ0bupmFF7PCcB3EIBY/8FZP+0yzZ
+	 m/TsR8+QFu3CAOc/kzKE+V9wBTY+LLXETG284Xcj/0WjU8vtxE9Ke2WN+r2s69XqxvwQX
+	 xUz3IaX62T9ZSrAmV4714v4OLzlxmP21lwcszwTAthCpXifTFC7uLkBwOZPIVsEqfQw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bCyuZVCA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAWddSL4;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B529E606A31F
-	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 10:23:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B529E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A70606A31F
+	for <sashiko-reviews@lists.linux.dev>; Sun,  6 Dec 2026 14:11:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76A70606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bCyuZVCA
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-921d556c05dso41754886d6.0
-        for <sashiko-reviews@lists.linux.dev>; Sun, 06 Dec 2026 02:23:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796552624; cv=none;
-        d=google.com; s=arc-20260327;
-        b=M5OvW9P2HGhUABzkwnk2RkqgY4SSN13jXw0L7ZmaS1R/DSGy+z6SKdr6j090tebfIC
-         /OQneKdwNvp6bKDB+t4xeALVvMcSiKMhu1Awyiu5DEu5emS1rArjNCT8VWL1GUVAsGXt
-         NqVyvDhNPsfL76y81xpUhTfY7ZkCrCnfdOABt3ZIUxw7N8JbNyqj4rtNCUeOzpZX7B1G
-         DLHwdWFxTT3zQxMvcs6p7sRBqZ+v+8pbg7qLiI8HlS27n1E98gu7crtMAC7gXGCGs+cv
-         L1Jx6vh8+9ngbdl8b+lSHZ3PnEvu6JUTjGAZzJH5+hx+XsP+L0mMcXlhKOqcRzhq6TyZ
-         e7bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=OiUvbyj4kX0TSUKs+wJCgT0jQtAy8B6UBXYKZJNd+XA=;
-        fh=7XL+Rh0mlD/TKIMpbXid2pQOKOLU8yqGMnUY8+L0QwM=;
-        b=OZARmYPoTxxjd2AdcLwwZJK3oxFR5wI12v+MK44idtVnMA/t7ryJwbmXOF2lxBsaKi
-         Kj+EaPWQa1+EwQIrAHvwKvqDDKvxSBpcE0B60j5UhvNZ3w1s0AXNZVHBNU3uMbItWIGZ
-         XcnigeUYldYJkAoXTuJ2qz1C7TgEX/LBTSpdvK+vM6S/AVpRnyEVxLQ2OtbVqBDHckyb
-         +z62wiiYkpNKoCPzKJC/denkAZM6bc+LdOJwpm99ZShgDUlB0S6tfYzUsQl1CkJ77KbX
-         w03Nj7KSQDvPNdNaw8G967SGgmsWw64MxgbI/G2l7sywiROp6eow1T2Kcbg1SevqCIDA
-         KseQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yAWddSL4
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5552e47aaaso30827466b.0
+        for <sashiko-reviews@lists.linux.dev>; Sun, 06 Dec 2026 06:11:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796552624; x=1797157424; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OiUvbyj4kX0TSUKs+wJCgT0jQtAy8B6UBXYKZJNd+XA=;
-        b=bCyuZVCAEOeIoT6tA3bEfR3xMcoT+KGqIkgHVH0vFzPUWTCz7xCVmiqGmaQyLGorgO
-         Tiw6td4ACgJvb1UaYuU2bR9lxYX84LkKnZb3DkgLi6UgGA5qtKp3zvRTW3a3mH0gdbgu
-         Sx2jCa1N3AtCmheTsG5Z+9bDM9JAYkw0tPeZu+dk9rzMCnBVRPS/z9mjKHW0AplethcC
-         phbGk3FiwDipwlzqErIiW5ppQqIXUbw40JqQT1VWq41V4U6F0nice3hG264AtteX3nag
-         ZXyat6yQ6rM94uqzfBydEgAwRVuz7ThebyZtxc6WPTemkE9fLjjSvG/Xv2m4WmYLtmji
-         +fyw==
+        d=gmail.com; s=20260707; t=1796566295; x=1797171095; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=72dHDSrO7/maxvh3SZQ1b4+a1GkjQ8JvvTDCk2UVY+k=;
+        b=yAWddSL4b+quGKizRi++VmlBOgT5uMNdFvTUuW8+Gb9rhQ5pANzbeUZONuLx2/bdIh
+         CB+3HDBotcSNsKCUafPwix8WX11UgAw9o+UA5wVPLkMK/blrtI4oVFzxw/Gx/izNgnfZ
+         QknK/5hW0R8KSecB3WVJlZmeW77Y5qwpCIkEaFEELxjbXqdp8h6i05qkeWqFe3+Ok3iX
+         5hhR/gfMeCjGTzkRsrYWTakj4ArV0+YgjbnboE6XS2KVvIYthVUYtqL/aDQ0hBkW9f54
+         eMWnyLc9do7RYUZwgYl9Z+6RAYDQs20D6eYaaSdvUGDNxB4SN7TSrpt8WsDc58cCIyT7
+         gnLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796552624; x=1797157424;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OiUvbyj4kX0TSUKs+wJCgT0jQtAy8B6UBXYKZJNd+XA=;
-        b=YBa1p1kjCwVF2NHFTtZx+pIkI3d+gkpypg+51yFi2QwvxjBdjF5CC9jZoQf2OKe19q
-         y4+/DsAoZq7HcX7zq/U5WHfLlxvPS7tYJmDIgx/2rLFWhDp6kashI2CUBC1Fs5HQWpr7
-         IDO9LerLldqW91mMgXxFpOxtRboOjfmwjAYUKXFBs92A0/IvZO0MFYjU+Qtla+CegmLj
-         bOQGIXBUQ/+NLDKKLtC/ymbA5uNbgQcjqM4FBddKesTsxmo5LcUL4s+wUS28dJqc+Ahb
-         80NMSTg6ww/dEBwu4+1cYdYkPdcSK6jF6SgE4FwxqdjXkai+/sfLVAsm6MYaR/VxojkA
-         qWQA==
-X-Gm-Message-State: AB4q+uG2IGIzKpkC+AgS3kQo4beJCfxjDtRT6YAUe3FnN9dArbeB1zV8
-	ce+3UtsMtWf4HfkfVCQW3Ym5Gtjn6QqGUQyD5UXbi4VdM82c83PKQtVTA0iYUwSwx6RSqif6yOk
-	7rr1K1wZG5S6SaqPDDfnTK1L2gx8WIIy+j2VD+BY7/A==
-X-Gm-Gg: AZFdTZfAKpMeWB+8QseDCVWTHlNxdhiJof31QVp/X9ZMYj+F9lYELIXqlShJSiWLUxc
-	4kAMLNlLQ+9nscND04aLTxajkhNOUzi9L4/Dx6kLypvJElCfRJqARZ2HUewlgYDek2XiskJXAvA
-	33jF4Mefng1m9q6TD6le4jTMB8tNeHySx3Wy5/xtkhBc52WooIlejHJM5RV58+0wHJpuNl/lV1F
-	DUY5g2yzfckX0JT2VzD0wLVOAOuZtUXIZHAU5thf67Umejt+M9E57hZ4X0hW9SvmUAVKAfAYlaX
-	D7g3gCzQB0b2ohbHvW1lc8hm404yuuwdoKkQjLP1aFVciR/Zx/2P78Kk0ObZx+PAGCrxRxK+C9B
-	zlxW2so4OpPCL0LI/MfEDnAdIiJ9kQOxk6ZQLoMsUYnpIhdq0JZd/jY2IO66gZO9k35d9nLMQOm
-	Ubqq2sBV9H2a9cB7yOY3PvUj3O/+AJsjO7KRODCK99zOjxBwlOYzk0XPgwP6n/c6YhDUKox5QCT
-	GGQ8a3tbVCwoGkdy5QeeYWzQJkSzJdukF0ZcIM=
-X-Received: by 2002:ad4:5cc5:0:b0:921:ded1:2bb0 with SMTP id
- 6a1803df08f44-921e247e70bmr109900016d6.21.1796552623755; Sun, 06 Dec 2026
- 02:23:43 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796566295; x=1797171095;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=72dHDSrO7/maxvh3SZQ1b4+a1GkjQ8JvvTDCk2UVY+k=;
+        b=jJhpa+ztF/ujHImTSmstYGgGULQnq5u8KdQ067kzpQ9TF6vPR6c28fy4j/8Xv6JVo5
+         KLwgfZ7zhL0/xll5wTU4CMM+gH3EI7ULnwpxU45VTyEWChAuL3XsLxjn2OgCAZ2nc2y7
+         EMbXnQJ3rOBS8a2iuLEoasaoDwG6f3iCqr+2VMdSigwZ0er7qZm3/gswc+lUaHBhacXc
+         o7SuxYUvcZnsXqyvb1fH4pQZMDcGDjzb8x+sCiJ6UgEmBGLX7Jtr2fuu+EwqZ89JCWOn
+         KY5NnuG2in6w28mu+vtt2H6gh0NyLSTuhC9RGfjUMNIs4lYnn9Qef64OeaWbYp34vGta
+         TXpQ==
+X-Gm-Message-State: APuU4Z8DDDv7ZiwZNRxD1SWkib7pMp1tUylZl5uKn5T8BqrWtVjYP/Zc
+	9sNzPAK77qahnkmPggCPUQpTvJa2K59FCVEtL937CyY89qElKqtb8i1cdyxnDw==
+X-Gm-Gg: AZFdTZfXoKr1HmnAryur22Rn3z0wrkfu1F2n3SAyhFdUAOVhINn0HpP5o90gGrOggRN
+	bcDcJRLzYqZfVVtuSdUDQCYLFVz5nvhX4JGVPSZ4KFwjAZPSDUMcf2cvIPpaDhtpR4iT+SS1eLF
+	V2hXBICsh5YndlrfkqYB6//6oVBsJNfyBbGJo4AL9dLPLttE3wcXTuDalmvhj0M7VUcgdDdzGrV
+	16yI1DJcfSsWve2pj3NjYLWwcRki8Whsmv7IXiuvcecH+e8NfyB0vYhFedkwEPdTgBMddXID8Vu
+	df4jGAVmlfZCu5MXvbpT9NqENq44sI8/zbsiGC+S3U8pSehTmmQqdd57uxa4YJiqKCSWH61TXfi
+	ombx8vdPB/037clrTYlw+NDkG1WClst3g+hC22WC/ladYh7xbcXDxiS0ZMxAPu/z79IN4mRzD73
+	Xzzg7A4GVYuBauHvSmGjOBrNt2evmsOWQ7eslXF1Y7yOHn/t3oQ2vK4OK/OBr0mocXw05VPT5Ml
+	Fk72zAo3B7KkE5DnerKp/Av3Zu2CzO846RZfKKL9muMbJDl3Mi3qvs3AZSbRdsKlryS
+X-Received: by 2002:a17:907:daa:b0:c40:91fb:b76 with SMTP id a640c23a62f3a-c5262477982mr462734466b.33.1796566294772;
+        Sun, 06 Dec 2026 06:11:34 -0800 (PST)
+Received: from milan ([2001:9b1:d5a0:a500::24b])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3ff9b2sm339289166b.48.2026.12.06.06.11.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 06:11:34 -0800 (PST)
+From: Uladzislau Rezki <urezki@gmail.com>
+X-Google-Original-From: Uladzislau Rezki <urezki@milan>
+Date: Sun, 6 Dec 2026 15:11:32 +0100
+To: sashiko-reviews@lists.linux.dev
+Cc: "Uladzislau Rezki (Sony)" <urezki@gmail.com>, linux-mm@kvack.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	"David Hildenbrand (Arm)" <david@kernel.org>
+Subject: Re: [PATCH v2] mm/vmalloc: Bail out if in softirq context
+Message-ID: <axVtFF-iyNmPqRYA@milan>
+References: <20261201173727.90526-1-urezki@gmail.com>
+ <sashiko-outbox-246347@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,40 +98,75 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206001844.14858-1-ms1qaz@gmail.com> <20261206001844.14858-3-ms1qaz@gmail.com>
- <sashiko-outbox-252017@kernel.org>
-In-Reply-To: <sashiko-outbox-252017@kernel.org>
-From: Mateusz Sikora <ms1qaz@gmail.com>
-Date: Sun, 6 Dec 2026 11:23:33 +0100
-X-Gm-Features: Aa3M54rmHTvvTyDQiDgQ_bdQ0b7zdNHOqcv6-kB9sD5LUxRmQQ1Qw5EMo-YcWUI
-Message-ID: <CAJVRaEWCRE61RkOX+7=7xh4mycf3Ai+g07LBeLHCuvqUMyvyow@mail.gmail.com>
-Subject: Re: [PATCH 2/2] USB: serial: ch341: use more read urbs
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-usb@vger.kernel.org, Johan Hovold <johan@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-246347@kernel.org>
 
-On Sun, Dec 06, 2026 at 01:32, sashiko-bot@kernel.org wrote:
-> Does queuing 32 read URBs introduce a close and suspend latency regression?
+On Wed, Dec 02, 2026 at 05:37:45PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm/vmalloc: WARN_ON_ONCE in __get_vm_area_node() on atomic
+>   kvmalloc()
+> --
+> 
+> commit b5a4024f17bff0a7c18243c940b773dd42c4d2f1
+> Author: Uladzislau Rezki (Sony) <urezki@gmail.com>
+> 
+> mm/vmalloc: Bail out if in softirq context
+> 
+> This commit replaces the BUG_ON(in_nmi() || in_hardirq()) check in
+> __get_vm_area_node() with a WARN_ON_ONCE() check that also rejects softirq
+> and BH-disabled contexts and returns NULL.
+> 
+> > diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+> > index a4c22c569b1de..fe5bdb4fde52b 100644
+> > --- a/mm/vmalloc.c
+> > +++ b/mm/vmalloc.c
+> > @@ -3258,7 +3258,12 @@ struct vm_struct *__get_vm_area_node(unsigned long size,
+> >  	struct vm_struct *area;
+> >  	unsigned long requested_size = size;
+> >  
+> > -	BUG_ON(in_nmi() || in_hardirq());
+> > +	/*
+> > +	 * Reject interrupt contexts, including BH-disabled task context.
+> > +	 */
+> > +	if (WARN_ON_ONCE(in_nmi() || in_hardirq() || softirq_count()))
+> > +		return NULL;
+> 
+> [Severity: Medium]
+> Can this trigger a WARN_ON_ONCE() splat on valid atomic kvmalloc() calls in
+> softirq or BH-disabled context?
+> 
+No.
 
-It does make close slower. I measured usb_serial_generic_close() with
-ftrace on the x86 laptop from the cover letter (Intel xHCI), 30 open and
-close cycles each:
+void *__kvmalloc_node_noprof(DECL_KMALLOC_PARAMS(size, b, token), unsigned long align,
+			     gfp_t flags, int node)
+{
+	bool allow_block;
+	void *ret;
+	const struct slab_alloc_context ac = {
+		.caller_addr = _RET_IP_,
+		.orig_size = size,
+		.alloc_flags = SLAB_ALLOC_DEFAULT,
+	};
 
-                                 median     max
-  stock, 2 urbs                  0.46 ms    0.61 ms
-  32 urbs                        4.7 ms     7.1 ms
-  32 urbs, all unlinked first    1.1 ms     1.7 ms
+	/*
+	 * It doesn't really make sense to fallback to vmalloc for sub page
+	 * requests
+	 */
+	ret = __do_kmalloc_node(PASS_BUCKET_PARAM(b),
+				kmalloc_gfp_adjust(flags, size),
+				node, PASS_TOKEN_PARAM(token), &ac);
+	if (ret || size <= PAGE_SIZE)
+		return ret;
 
-I haven't measured EHCI or OHCI yet. I'll see if I can get an older
-board with both running and check the 64 ms estimate there. cdc-acm
-poisons its 16 read urbs one at a time in the same way on close and
-suspend.
+	/*
+	 * vmalloc uses naked spin locks, so it must not be used if
+	 * the caller already holds a spin lock that can be used in
+	 * a soft or hard IRQ.  Use heuristics to detect this.
+	 */
+	if (irqs_disabled() || in_interrupt())
+		return NULL;
 
-The last row is usb_serial_generic_close() calling usb_unlink_urb() on
-every read urb before the usb_kill_urb() loop. If you think it's worth
-it, I can add that as a separate patch in v2 and do the same before
-the usb_poison_urb() loop used on suspend.
-
-
-Mateusz
+--
+Uladzislau Rezki
