@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652886;
-	b=EYWx47Ryb2mvaLS+4a+S1vN4wfK55bqgI1buV5ibq7nAjixR5kb6Mt/9CVlgK1ntvILu
-	 8idsDU3dk1I0nCBN4mVipAtFuei8pWkgkZj3ybfO04gYj/EYCfhZqO5RXusFOoQL4WeZ7
-	 IXwP9d3WWliz8MYu+rbWJy/XMDEO3rgx3GZfuRAECubGjSxKPsdmQEElxBydK1tQVL2Tp
-	 stY5BkpGcUc/JTIAmzvXyK/btsx28kNFSG5dTNssCMrglxQFyLlNGdUIqu8/fDtrkTyGm
-	 Q4nfCXDqp2ab9bipOND0ZqEGbE+e4AexrGBJGriNzWrnnINxh8tGIUy9uQSOblk/oiA==
+	t=1796653080;
+	b=niDNyUrtArEkCKgkk/owArnI1Lv5XyVRQXf6pnB+Z6krFVG25IfHUNC2IrpSLWmOWKhL
+	 R9Ax03whyPWWIzuj6HSYcMBuyDTTlClqLaKK8K1KGZ6q2NffIFxk7fJkPsWdb5ZheM7nM
+	 21afC7j1q5K5waAjJxY8m3sNu4ZWXMS/sQ5FLCdvdUVNqiR188e6jyufTEO6A/2yHnnph
+	 1TzVwx4XcpMfWcKTbor4iv9BRbaO4sA/mlusZCRS2cTCguTmZIs/SnpkJYHZxmv/zPC2z
+	 cQZFHMZdfXHWy1Q1zdkNcbBvUrUvtyg4NvtBHB/3pLapOA3RPOFQHqiwdcMLsSzux4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796653080;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=0gf/xuPrUUY70E9SAPpQbp+8M7VOlIdcnqH8ufbWVQQ=;
-	b=I9ToPvrrwD+8EulG45E/oTOYbmYSDgvGc4wGDiuk7qpyRa9pBs8ElmIgYHFPVju2gbwM
-	 lR7MbtAA9pcMTAkQoL5+mSGZtMLb/TN6415ZXa0+TxoNERmBYZ454nKy1n2A+nxe9op6k
-	 0q0R6pc4wfyewG4fX+DC62qlWD3jV4ZEI13ehXJWo+RxEw+sgElVtYte/KbjMX/lB5ezw
-	 6tDyV9URBFa2UCrK+o9RQ0jBQox45Dz91dOAz2h1EQ87qosij14E4xLmifzuV+3HCbUsp
-	 v3luYET8Ir3RPu/gUwqQyZlRm/bBytF7LgnPi6ozDjqqXTBW8ukGM6+xWOmeLNLlt6g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
+	 From:To:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=m6yLCLhCyBD5jJuME6ALot2vNYA5SMrviC02ZwUEr7w=;
+	b=UHn0ng0gxEWuqcZOeej618KfS/6jjbBIo4Bu+47yxAHEeP4f0da5mSXkhm/+oyepEGGE
+	 b5Dw8tOFZuQeHJizdm/iChvOu8CTApoPoyRaclJHTIlxgaTkyqF9cMU5183XYMXVSOzR9
+	 5siAZOZM+3xF46YTvbJ/RAHipqWksODH80MsNzraVLvF7osT/fNCtO7qJxk77W3spCvSM
+	 BqMGjaOfyQvL+rcP/PW7gW30njcdudOjALnHqPEdjBh3xys9zrWy59q9SdBcO1fzo/Ms/
+	 BqAHCAqZoaANVIZgbagMbln0/AzY4Yal6fayXEQe6KvLzfK7cHU6916ZdRMLcr1KbFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KVdwNKR/";
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIwYKGl4;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C77D3606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 14:14:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C77D3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D9C8606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 14:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D9C8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KVdwNKR/
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so23049325e9.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 06:14:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIwYKGl4
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so2248085a91.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 06:17:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796652884; x=1797257684; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0gf/xuPrUUY70E9SAPpQbp+8M7VOlIdcnqH8ufbWVQQ=;
-        b=KVdwNKR/80JYkD1PqnfyTDLo93sNBL4OSDsBxizER8b2on0ZUOOKDb72BgH+xosthi
-         l3XhCmoBZ2GXqD1b1o1hE/iS9AiwK8AY+zFtP/2NeIEezJo/G4uewh72SG1Oty+xQRbn
-         LW8vTB8+C7L60U5s4GbaXtoXIiOZzKTmGg2EFCcAcmfBwd1Idpp2XlUI9c4/z0ufrHer
-         sszvVUvOLw7s02fzsjaOdoVBlyAZwJcUQjBOV+IJZxn2z6U7IguIkIJjT1+1FENF7Dol
-         Uue1PtwZbaM+hDNmhMwP1n67agXiDKICUD/9Ie31fynUh8c32rwXG4YlCovPmawLlO7Y
-         0SvA==
+        d=gmail.com; s=20260707; t=1796653079; x=1797257879; darn=lists.linux.dev;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:to:from:subject:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=m6yLCLhCyBD5jJuME6ALot2vNYA5SMrviC02ZwUEr7w=;
+        b=eIwYKGl4cKuzuNPJqelIL0pOD5iNxyXRVy9gcr+gtMj66ZBoP5SzHsBwi0jk3U3zAZ
+         UrrFIRa86zm4dBs8ILHalo0PCjZk6PME1jnOZYCnzAY9EQbZgNbgVHSLoG9UGT0o7Bjp
+         fKnaOAxS26H1u9xlCKuCjqxFpNCYulb/E7ofJnRniBYY5OAzCAEx5BaTQY6lRxX3fbbb
+         0hL/BAOKKZk1Viz1A3mo2p7BSKVmBPOx3Rr6k/ep5UYZs3MNNoEC/lbYtdf8J6jltQXa
+         D4NrZmP8UpfBwfuobE9f79g28Ci94tkRUGsRsuUUWWec/x8tHHBCFsjUFbW7qbUVMNkw
+         TqyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796652884; x=1797257684;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=0gf/xuPrUUY70E9SAPpQbp+8M7VOlIdcnqH8ufbWVQQ=;
-        b=WNln78Escn7b99ctQoZ7tgZMiUsDIIWF0cACePOTfanEkZT3MsMe4w7nNE/UjcANF2
-         B23XAGXvCsi15u74qHG9WeAq/DL5bPS/XDpnzrTP/9yMhp9k3KWHHaxDxUOVpBlL3/NC
-         HICO5K4yG1cgcW07iNXha3E5pHKvpOcZ1388asjElO/o1uXzDuv5Nzgw6kSzVxMD01it
-         9Ta/YTrmnT1E3A+8tUTYLiDagSJQpWMgaXvoYTcdM+Vsq2iSZH/bdQu8Ho7jZTaWlF2r
-         MvJIo0AxGmQNolGdCMzKyf42G+jo3H1SxGsM/4bayEOp5xgKe6309VYWY1Kz8Gvy2lqh
-         9SSQ==
-X-Gm-Message-State: APuU4Z8xX8wh0U3MmBrR3G4XZptEfnV5OQHTjj8CAftUJ4eXbqEmVTTZ
-	kWVfQe/uBoQ96CHCh5t3wX2CKhYDb/j98AUJqbqg8UpiN7SUTFodl3LWq+/EyQ8g
-X-Gm-Gg: AZFdTZduMVUL7QNz+Yrd8wD0Bsg6ruR3nV0uTVMQplpXeWC78SD4O9/Lz0aI1ObiKUE
-	ZuckHwP/celj9Nsu6wHjTdjgjN3xkyJoyh/pezCuWLNVJv+xOgzk8bFI3txRCnSpNqHMdQn/UCp
-	QPK/uNxePsDCCheadzkMhgO3y1TtVHZ7pJuytGN6bI7HUSCxbZkOuXk6Pi6NvfJWHqzbySB/gS3
-	B1rP6tVVEYXTO4eE/JBTnXDvdqjlMqKnGH0+FDiOTzm87KukAYFTOkYijXDfwACoTt+Dxkd67uW
-	LBfMy4meaI69aHH1zufo3JL4xEJ6ihjDP4BdyL/Uj6wWFf9X3fzA+tCX8/4kAnbkMugCvVVgr9a
-	0rftdqF08G0Di644QutEvN2N37bXfekybvITxj2qyXwulBD+yiOA2RZgsOVtceDMe64b6NV/BLa
-	lwYR/t+YetqyCZCmRPppXnT79EXyzlSixWMpXrIQunQxRPlDNlMPbI2Ieu9lQyV2jWOMHQnhL1w
-	quD+Ti4vhFZZIawSS6GEvhSBS4BZ4QHlhiKhX8ydYbEXGCebktSpxz7AJRNgN4gXTM5ctOxRvkp
-	lT63BSi0PBaX+XfAS5wMGk7xqRYvhg8xTbInqldnxs3LZk/Py9Ay04ZEs9iKVgTsXuV85tB8BEA
-	zA5sS8SKKVGaKmfstb3YcnKAqg2BsQgydky5bEx4BHndWKQaW
-X-Received: by 2002:a05:600c:3b0e:b0:4bb:6847:791f with SMTP id 5b1f17b1804b1-4bbeb8bd481mr224888115e9.7.1796652884093;
-        Mon, 07 Dec 2026 06:14:44 -0800 (PST)
-Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e1a604csm19537689f8f.4.2026.12.07.06.14.43
+        d=1e100.net; s=20260707; t=1796653079; x=1797257879;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=m6yLCLhCyBD5jJuME6ALot2vNYA5SMrviC02ZwUEr7w=;
+        b=iewov0HRPngB7JVwkXQORCgvvi1f6KwHCTabl9ahYWG8MHi/x0/aZJeYwRK0JBjJ4D
+         wnQDBgGP0vM2rPO+mPbwIAyG4n+jhf+T0yfbRZJPLzJYnYKPB0Hah7Al/WC9kFHyZ1vL
+         +fdJvzaM4KTQSWRvUuXvRtKOgRUdF0caNgIe2ySqL9zRDAPrfdffHnKfiPCkWcStZmFM
+         GwFrxrLkr7LpBcTd15KVjpxKN7jFcbJGZBsohEWTVRjVZp/PlnHKRuBFHSxcPseUXSlx
+         BZBAYe934n31nbmIccJwBIv+XC12YpOwr3NlgPi4NnZhYLUGz7Briehx/Ex9i+UbFl8X
+         KpQQ==
+X-Gm-Message-State: AB4q+uGNa1gpDZ65ROJ1oWdieEqctp56GpU5qOzrXeUiqwJkXrJ9ScyP
+	00I22XYHSte3rtInpUZQQBK8p/2rWpJ/dikBswFct1yIjL2bqoPZVp1YV90pyvN5GC4=
+X-Gm-Gg: AZFdTZdTFtFbC7E+LcEBfhgnujjQkpGv7YLak3jtz8hbNtlE1gly09X5nSeec6XrEw8
+	CD8BT/3A4xqksloGGoBHj8AhicIOGRr2hGI0ybdqPOZCsxWxLX5mQcflTSfHEDnf7yDO5gNtvji
+	m/MZDSA6jqHtweENjIrgI/rZeJTKooXN5LiAzA+kKdnRz+bTXLHAV9joCDpNhlVY+bBKuIXxjg2
+	soR82X44nRgnXrWkB9Rwvhg0ItZSx6a5Banpvm2erl6n4Cd/TABQLGhFlxKi55mxV/8VxvXxV8C
+	eheXM+makYVtOKCT1il3jVVqaZk08HaYAWlNmCSKPLH3QfF7tY3uh4ezTBjKLUw/NN1uDNokhx+
+	79klzTocL5Sr+6QwAS/YCvCfrvJEmO8xI2HN6hbjExk+93UOAyLAPbiRrjF6i47VVEcEWq0+KPm
+	IgYC5EQNmldiFPqjKfF6xKmRrbC53+0hqg+qvZtZ6ePPS4Xg0qFcfeX46+2UGUR1fIYHS+4kQXe
+	s4PB/b4Wex/mlWUD3nqLdKjwfuZgnc18RXiRkmPQOq6b+i5QQNzsjG/MefStrgX2rC9iBb/fEkL
+	w+Tu8OAxkK0QcWvi18sTZs+TAaUv+1EI9sI88YOtDmcxqNrylkOncoThzr+yDm4owduc
+X-Received: by 2002:a17:90b:1dc1:b0:3b3:b453:2453 with SMTP id 98e67ed59e1d1-3b5e067f4b8mr10961918a91.37.1796653079221;
+        Mon, 07 Dec 2026 06:17:59 -0800 (PST)
+Received: from [10.0.2.15] ([136.226.244.169])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b6168d3e2fsm6269015a91.2.2026.12.07.06.17.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:14:43 -0800 (PST)
-Date: Mon, 7 Dec 2026 15:14:42 +0100
-From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: imx@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, 
-	conor+dt@kernel.org, Frank.Li@kernel.org
-Subject: Re: [PATCH v2 2/3] arm64: dts: imx8mp-verdin: Add Toradex Capacitive
- Touch Display 10.1" DSI
-Message-ID: <mqsxp5k324qrb2tto2hj2ztupnmp3rbvij3rvdtfbrzm7b66s6@hy7cmbke3any>
-References: <20261207-verdin-imx8mp-non-camera-overlays-ready-v2-0-2b083c472ba6@toradex.com>
- <20261207-verdin-imx8mp-non-camera-overlays-ready-v2-2-2b083c472ba6@toradex.com>
- <sashiko-outbox-254011@kernel.org>
+        Mon, 07 Dec 2026 06:17:58 -0800 (PST)
+Message-ID: <f492c2b3d94b46d9fbf5f5882b9b5d721d5231e7.camel@gmail.com>
+Subject: Re: [PATCH] nvme-fabrics: avoid reviving a nvme_host on reuse
+From: Martin George <martinus.gpy@gmail.com>
+To: sashiko-reviews@lists.linux.dev, linux-nvme@lists.infradead.org
+Date: Mon, 07 Dec 2026 19:47:56 +0530
+In-Reply-To: <sashiko-outbox-253791@kernel.org>
+References: <20261207100845.9637-1-marting@netapp.com>
+	 <sashiko-outbox-253791@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,76 +98,43 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-254011@kernel.org>
 
-On Mon, Dec 07, 2026 at 12:24:47PM +0000, sashiko-bot@kernel.org wrote:
+On Mon, 2026-12-07 at 10:23 +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] arm64: dts: imx8mp-verdin: missing CTRL_SLEEP_MOCI# supply in
->   DSI overlay
+> - [Low] nvme-fabrics: missing Fixes trailer for nvmf_host_add() UAF
+> fix
 > --
-> 
-> commit f078f92e289e33d6a7daccdf76bdf7aea8efb69a
-> Author: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
-> 
-> arm64: dts: imx8mp-verdin: Add Toradex Capacitive Touch Display 10.1" DSI
-> 
-> This commit adds a device tree overlay for the Toradex 10.1" Capacitive
-> Touch Display on the Verdin DSI_1 interface and combines it with the
-> Dahlia carrier board device trees for WiFi and non-WiFi SoM variants.
-> 
-> Link: https://developer.toradex.com/hardware/accessories/displays/capacitive-touch-display-101inch-dsi
-> Link: https://developer.toradex.com/hardware/accessories/add-ons/dsi-display-adapter
-> 
-> > diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-touch-10inch-dsi.dtso b/arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-touch-10inch-dsi.dtso
-> > new file mode 100644
-> > index 0000000000000..93eac76a06a79
-> > --- /dev/null
-> > +++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-touch-10inch-dsi.dtso
-> 
-> [ ... ]
-> 
-> > +&i2c2 {
-> > +	#address-cells = <1>;
-> > +	#size-cells = <0>;
-> > +
-> > +	status = "okay";
-> > +
-> > +	bridge@2c {
-> > +		compatible = "ti,sn65dsi83";
-> > +		reg = <0x2c>;
-> > +		pinctrl-names = "default";
-> > +		pinctrl-0 = <&pinctrl_gpio_10_dsi>;
-> > +		/* Verdin GPIO_10_DSI (SODIMM 21) */
-> > +		enable-gpios = <&gpio4 28 GPIO_ACTIVE_HIGH>;
-> > +		vcc-supply = <&reg_1p8v>;
-> 
-> [Severity: Medium]
-> Can switched carrier power be cut to the display on Dahlia because no
-> node in this overlay holds a regulator on gpio4 29 (CTRL_SLEEP_MOCI#)?
-> 
-> bridge@2c uses reg_1p8v, backlight_pwm3 uses reg_3p3v, and
-> panel-lvds-bridge has no power-supply.  Neither reg_1p8v nor reg_3p3v
-> controls gpio4 29, and imx8mp-verdin-dahlia.dtsi disables
-> reg_force_sleep_moci, leaving only reg_pcie and reg_usb_hub on that GPIO.
-> 
-> Without a PCIe card, imx_pcie_host_exit() disables reg_pcie.  If
-> onboard_usb_dev is not loaded before regulator_late_cleanup() disables
-> reg_usb_hub, gpio4 29's enable count drops to zero and CTRL_SLEEP_MOCI#
-> goes low, cutting power to the bridge, panel, backlight, and touchscreen.
-> 
-> Defining a DSI_1_PWR_EN regulator-fixed node on gpio4 29 and wiring
-> bridge@2c vcc-supply (and panel-lvds-bridge power-supply) to it, matching
-> imx8mp-verdin-dsi-to-hdmi.dtso, keeps the rail enabled on Dahlia.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261207-verdin-imx8mp-non-camera-overlays-ready-v2-0-2b083c472ba6@toradex.com?part=2
+>=20
+> commit e5bd9328c8e8cf09aa8ce4a3f9c690150690c412
+> Author: Martin George <martinus.gpy@gmail.com>
+>=20
+> > nvme-fabrics: avoid reviving a nvme_host on reuse
+> >=20
+> > nvmf_host_add() reuses a matching host from nvmf_hosts with
+> > kref_get().
+> > But nvmf_host_destroy() drops the last reference before taking
+> > nvmf_hosts_mutex to unlink the host, leaving a window where the
+> > host is
+> > still on the list with a zero refcount. A concurrent
+> > nvmf_host_add() can
+> > then kref_get() that dying host and use it after it is freed
+> > (use-after-free).
+> >=20
+> > Use kref_get_unless_zero() instead and skip such a host, as
+> > __nvme_find_get_subsystem() already does for the identical
+> > nvme_subsystem lookup.
+> >=20
+> > Signed-off-by: Martin George <marting@netapp.com>
+>=20
+> [Severity: Low]
+> This fixes a use-after-free introduced when kref_get() was added on
+> host
+> reuse in nvmf_host_add().=C2=A0 Should this include a Fixes tag for stabl=
+e
+> backport tracking?
+>=20
 
-Unlike the DSI to HDMI adapter, the Verdin DSI Display Adapter used with
-this display does not connect DSI_1_PWR_EN, and its power rails are not
-switched by it. There is thus no need to define a regulator for it.
+Noted. I will send a v2 of this patch with the Fixes tag included.
 
-Ernest
+-Martin
