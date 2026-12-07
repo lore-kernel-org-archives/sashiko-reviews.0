@@ -1,97 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652572;
-	b=18QwkQkc2lEhTh5S0edF66QO274fGf77h1xzM3vTSjfIF72ws6cb7iZywSumRPt6o2HO
-	 +Xn9gkOAjcaHI7MZqhyW8e21Y2yuNDm/4/G8ZgMWgS//ubHilsMliom5iJYDDrwRjGQcR
-	 rpmOIAtz5e9Fifu0xP1itmFCt2LrLfmT5MQF1nWL31RoLT5+DXbpHYDLfq2ocBYsP9pVE
-	 54TJF5bxJ+r3ymipsSZhAYMyCXPa7XR11j2ZNsksXhTUQjUnj8zUdESd8w6z5ShEeqlCb
-	 0No+Mhblr2mw5v9Iln6SVp9S1SyHIMVBxDdfKByFdFQPhedZceqxJ4S6aMjFuDVafRg==
+	t=1796652886;
+	b=EYWx47Ryb2mvaLS+4a+S1vN4wfK55bqgI1buV5ibq7nAjixR5kb6Mt/9CVlgK1ntvILu
+	 8idsDU3dk1I0nCBN4mVipAtFuei8pWkgkZj3ybfO04gYj/EYCfhZqO5RXusFOoQL4WeZ7
+	 IXwP9d3WWliz8MYu+rbWJy/XMDEO3rgx3GZfuRAECubGjSxKPsdmQEElxBydK1tQVL2Tp
+	 stY5BkpGcUc/JTIAmzvXyK/btsx28kNFSG5dTNssCMrglxQFyLlNGdUIqu8/fDtrkTyGm
+	 Q4nfCXDqp2ab9bipOND0ZqEGbE+e4AexrGBJGriNzWrnnINxh8tGIUy9uQSOblk/oiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652886;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=a9PyW3sd9Vb8Y+uCM6XV0EIP9M7EOqTtN2hIF5lTexw=;
-	b=olrBAw6sFbP17BQmPoeWGPdak+52XcKrtpSTdqqSAy3Fb12c42+U4GRrm6ZJ+L35lTmE
-	 iavS2ktqmXaOoYNJpKod1WgCH97v4jQ0AXROBKEThi3q6G+qFuwDf62N/BL19tAcZ0n7G
-	 HX+JE+O0vf5lj61Yc9kyI9xJZwg60DhRCLoNY+ve6YvneE3QI+cRbo078Ox4QXQGyMp8N
-	 xEkzZehXcfQ8D2GIN//w/XkmMo5O2adzM6ckK2eXWa4vjHVFeUrcjqF1DKN68vD+OOS0z
-	 RMV5S2G6WQcurS7FvbS1VY/0I6zwNb1eRFA1vC2BtJ0OX/+b4vwxajhIbos+hEdPung==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=0gf/xuPrUUY70E9SAPpQbp+8M7VOlIdcnqH8ufbWVQQ=;
+	b=I9ToPvrrwD+8EulG45E/oTOYbmYSDgvGc4wGDiuk7qpyRa9pBs8ElmIgYHFPVju2gbwM
+	 lR7MbtAA9pcMTAkQoL5+mSGZtMLb/TN6415ZXa0+TxoNERmBYZ454nKy1n2A+nxe9op6k
+	 0q0R6pc4wfyewG4fX+DC62qlWD3jV4ZEI13ehXJWo+RxEw+sgElVtYte/KbjMX/lB5ezw
+	 6tDyV9URBFa2UCrK+o9RQ0jBQox45Dz91dOAz2h1EQ87qosij14E4xLmifzuV+3HCbUsp
+	 v3luYET8Ir3RPu/gUwqQyZlRm/bBytF7LgnPi6ozDjqqXTBW8ukGM6+xWOmeLNLlt6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XVzE02b7;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KVdwNKR/";
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E190E606A322
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 14:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E190E606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C77D3606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 14:14:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C77D3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XVzE02b7
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so35828615e9.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 06:09:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KVdwNKR/
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so23049325e9.1
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 06:14:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796652569; x=1797257369; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=a9PyW3sd9Vb8Y+uCM6XV0EIP9M7EOqTtN2hIF5lTexw=;
-        b=XVzE02b7KlL2GLyZyN2mfYhUwZCxIZnAigGXZdziYS4O4CA85hQkMn0zlUS37xf1oR
-         kZYYD7CO+usitIyBmHwsu7T4Qj15unEyGXwgph2H2rX/1z3kBF4pmNz8h1iUzOAtzRhM
-         6/l+c++QIH/OLVPS55/zveatZ69HYWt3wbfgCU8hwJ125wlb8UAJCRPy1nGa26/IymzO
-         RjOw5g9cF8DaYm52+mykLk4IxjQBvO4/0UH97pocTCTWZdKg93iMyc8h9ya59HYRYYrD
-         Oa0PULyNyUqmst3DQFpyZFGTjfevkXb5pjWZQwpYUYYwRfvwPfYDsi3Lb4Qss3fbyQS7
-         HyJg==
+        d=gmail.com; s=20260707; t=1796652884; x=1797257684; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0gf/xuPrUUY70E9SAPpQbp+8M7VOlIdcnqH8ufbWVQQ=;
+        b=KVdwNKR/80JYkD1PqnfyTDLo93sNBL4OSDsBxizER8b2on0ZUOOKDb72BgH+xosthi
+         l3XhCmoBZ2GXqD1b1o1hE/iS9AiwK8AY+zFtP/2NeIEezJo/G4uewh72SG1Oty+xQRbn
+         LW8vTB8+C7L60U5s4GbaXtoXIiOZzKTmGg2EFCcAcmfBwd1Idpp2XlUI9c4/z0ufrHer
+         sszvVUvOLw7s02fzsjaOdoVBlyAZwJcUQjBOV+IJZxn2z6U7IguIkIJjT1+1FENF7Dol
+         Uue1PtwZbaM+hDNmhMwP1n67agXiDKICUD/9Ie31fynUh8c32rwXG4YlCovPmawLlO7Y
+         0SvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796652569; x=1797257369;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a9PyW3sd9Vb8Y+uCM6XV0EIP9M7EOqTtN2hIF5lTexw=;
-        b=DZJqW54SNPOdSH1qdOE07xDb8vPVHAaiB8M2fj2BFQU+qCNoY3PBUPbzpLUuohwB7W
-         zJhRiWCdZ7CEgyMuzpAK1Z9fII8UbaoB00z4eE6+pvvhBCnDlnESTmx5qVTU1Cj43Vzu
-         n2pvVoWHdHAxoYOY6UABscvKfm2TmvKVEHujq1ZF7oGCziBU3+ho03ugPyCWTke2KGT3
-         VE0LevvC+/Tm/uOffqJT//pnwaUTypcZ2N/5ltq5OvIRlg5IAgQ+73pH7Rx4LSvABFWW
-         +0XYJwjwCek6O1kZZt8Lz+SPK6D1y6XR+iXulVzYkqhvtkvnuLseUXbej0IQvomc4ZLa
-         EPwA==
-X-Forwarded-Encrypted: i=1; AL+hErGacA5pemH6RFY+KAyMriZ1sTrEnPeIU/dIrL6vm44QM3SyyI6xUcbqqrSjjGqh5ESe3BdXyX6nkZNqkmk3IyQ=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/Zsix4WPwTKwUPcN4sFYOOts41A07qZYqwmlkdnoWeTZeXyAgS
-	qbRPbHhISJkkLa88Cz7v3Xl0+fM+2xsgj4JQdUOMOIvnYfQv+tFusgdb
-X-Gm-Gg: AZFdTZejyesVHNrD+smTOvTKAFbZXFcX/75pDgh9sLv7LwnRZRSJltZ60oEtwapM8fE
-	C5CsmmQXmA923Zc+KEoB+H9hgTJE/s2vNvaDd3kxljtydbGnC6vvdjL5Ebd/EEUdTwjm2CbkgMw
-	Y6gVkr5Y4cCGomW0JnRaOLpSwvV9qerlYzFeTOnDQcJ2Tna7mSeTHhoFO+ykFUU5MqLMqLReQXg
-	MK0lV5UPoRxpwf6xvqkArg9jj+iO6+eKAnvC6dZyHqe6B/Wy05z1mFlRcZfuZTaFbtIJ9KwEMX8
-	95NJtikHjDItzXamYWzD2tu1h2Oa71y/dEPHLUy6eu4vq4fDr4ZNKJqkXlYikFSbs+kLzP8Jhel
-	Wb0xmv2AO4Xvqxl2CfdnPeugut9j7WBrius0/O2ALBE3DgOu8UsAo70ToOsdZvBA0EM0v9+qiy+
-	Jtyc0x6ID/b2GQchm+vYNVjE8f1hxA3TNorXBOodIajMKjPtwSqStvLNJK1xSBnKJfxB9FAcxSr
-	dA7IIoy09lnmvasugO1letRRDeS4e5wD0siz8kS9bGn8pcWFsBIwCtLx3lRbAbTTK1831Qno/3T
-	YkZ+yMvzhEC3VZFFn+r65cs3s7McjQrot+hO3lGOoUpfIAz3rycgqw==
-X-Received: by 2002:a05:600c:45c3:b0:4a3:59c9:a744 with SMTP id 5b1f17b1804b1-4bbeb876ff4mr200306485e9.7.1796652568832;
-        Mon, 07 Dec 2026 06:09:28 -0800 (PST)
-Received: from CachyOS ([176.88.127.1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2f5494205sm17068501f8f.6.2026.12.07.06.09.27
+        d=1e100.net; s=20260707; t=1796652884; x=1797257684;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=0gf/xuPrUUY70E9SAPpQbp+8M7VOlIdcnqH8ufbWVQQ=;
+        b=WNln78Escn7b99ctQoZ7tgZMiUsDIIWF0cACePOTfanEkZT3MsMe4w7nNE/UjcANF2
+         B23XAGXvCsi15u74qHG9WeAq/DL5bPS/XDpnzrTP/9yMhp9k3KWHHaxDxUOVpBlL3/NC
+         HICO5K4yG1cgcW07iNXha3E5pHKvpOcZ1388asjElO/o1uXzDuv5Nzgw6kSzVxMD01it
+         9Ta/YTrmnT1E3A+8tUTYLiDagSJQpWMgaXvoYTcdM+Vsq2iSZH/bdQu8Ho7jZTaWlF2r
+         MvJIo0AxGmQNolGdCMzKyf42G+jo3H1SxGsM/4bayEOp5xgKe6309VYWY1Kz8Gvy2lqh
+         9SSQ==
+X-Gm-Message-State: APuU4Z8xX8wh0U3MmBrR3G4XZptEfnV5OQHTjj8CAftUJ4eXbqEmVTTZ
+	kWVfQe/uBoQ96CHCh5t3wX2CKhYDb/j98AUJqbqg8UpiN7SUTFodl3LWq+/EyQ8g
+X-Gm-Gg: AZFdTZduMVUL7QNz+Yrd8wD0Bsg6ruR3nV0uTVMQplpXeWC78SD4O9/Lz0aI1ObiKUE
+	ZuckHwP/celj9Nsu6wHjTdjgjN3xkyJoyh/pezCuWLNVJv+xOgzk8bFI3txRCnSpNqHMdQn/UCp
+	QPK/uNxePsDCCheadzkMhgO3y1TtVHZ7pJuytGN6bI7HUSCxbZkOuXk6Pi6NvfJWHqzbySB/gS3
+	B1rP6tVVEYXTO4eE/JBTnXDvdqjlMqKnGH0+FDiOTzm87KukAYFTOkYijXDfwACoTt+Dxkd67uW
+	LBfMy4meaI69aHH1zufo3JL4xEJ6ihjDP4BdyL/Uj6wWFf9X3fzA+tCX8/4kAnbkMugCvVVgr9a
+	0rftdqF08G0Di644QutEvN2N37bXfekybvITxj2qyXwulBD+yiOA2RZgsOVtceDMe64b6NV/BLa
+	lwYR/t+YetqyCZCmRPppXnT79EXyzlSixWMpXrIQunQxRPlDNlMPbI2Ieu9lQyV2jWOMHQnhL1w
+	quD+Ti4vhFZZIawSS6GEvhSBS4BZ4QHlhiKhX8ydYbEXGCebktSpxz7AJRNgN4gXTM5ctOxRvkp
+	lT63BSi0PBaX+XfAS5wMGk7xqRYvhg8xTbInqldnxs3LZk/Py9Ay04ZEs9iKVgTsXuV85tB8BEA
+	zA5sS8SKKVGaKmfstb3YcnKAqg2BsQgydky5bEx4BHndWKQaW
+X-Received: by 2002:a05:600c:3b0e:b0:4bb:6847:791f with SMTP id 5b1f17b1804b1-4bbeb8bd481mr224888115e9.7.1796652884093;
+        Mon, 07 Dec 2026 06:14:44 -0800 (PST)
+Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e1a604csm19537689f8f.4.2026.12.07.06.14.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:09:28 -0800 (PST)
-From: =?UTF-8?q?Asaf=20Nuri=20Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>
-To: jm5905938@gmail.com
-Cc: linux@roeck-us.net,
-	linux-hwmon@vger.kernel.org,
-	bakshansky.lists@gmail.com,
-	sashiko-reviews@lists.linux.dev,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH] hwmon: (coretemp) Keep core temp_data on a list
-Date: Mon,  7 Dec 2026 17:08:56 +0300
-Message-ID: <20261207140858.152531-1-asafbertizlioglu@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207-coretemp-core-list-v1-1-f8a8a5cf1dea@gmail.com>
-References: <20261207-coretemp-core-list-v1-1-f8a8a5cf1dea@gmail.com>
+        Mon, 07 Dec 2026 06:14:43 -0800 (PST)
+Date: Mon, 7 Dec 2026 15:14:42 +0100
+From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: imx@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, 
+	conor+dt@kernel.org, Frank.Li@kernel.org
+Subject: Re: [PATCH v2 2/3] arm64: dts: imx8mp-verdin: Add Toradex Capacitive
+ Touch Display 10.1" DSI
+Message-ID: <mqsxp5k324qrb2tto2hj2ztupnmp3rbvij3rvdtfbrzm7b66s6@hy7cmbke3any>
+References: <20261207-verdin-imx8mp-non-camera-overlays-ready-v2-0-2b083c472ba6@toradex.com>
+ <20261207-verdin-imx8mp-non-camera-overlays-ready-v2-2-2b083c472ba6@toradex.com>
+ <sashiko-outbox-254011@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -101,43 +99,76 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-254011@kernel.org>
 
-On Mon, Dec 07, 2026 at 05:10:48PM +1100, Aveline Noir wrote:
-> Only tested in QEMU, with 2+4 cores, with and without SMT.
+On Mon, Dec 07, 2026 at 12:24:47PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] arm64: dts: imx8mp-verdin: missing CTRL_SLEEP_MOCI# supply in
+>   DSI overlay
+> --
+> 
+> commit f078f92e289e33d6a7daccdf76bdf7aea8efb69a
+> Author: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+> 
+> arm64: dts: imx8mp-verdin: Add Toradex Capacitive Touch Display 10.1" DSI
+> 
+> This commit adds a device tree overlay for the Toradex 10.1" Capacitive
+> Touch Display on the Verdin DSI_1 interface and combines it with the
+> Dahlia carrier board device trees for WiFi and non-WiFi SoM variants.
+> 
+> Link: https://developer.toradex.com/hardware/accessories/displays/capacitive-touch-display-101inch-dsi
+> Link: https://developer.toradex.com/hardware/accessories/add-ons/dsi-display-adapter
+> 
+> > diff --git a/arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-touch-10inch-dsi.dtso b/arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-touch-10inch-dsi.dtso
+> > new file mode 100644
+> > index 0000000000000..93eac76a06a79
+> > --- /dev/null
+> > +++ b/arch/arm64/boot/dts/freescale/imx8mp-verdin-tdx-panel-cap-touch-10inch-dsi.dtso
+> 
+> [ ... ]
+> 
+> > +&i2c2 {
+> > +	#address-cells = <1>;
+> > +	#size-cells = <0>;
+> > +
+> > +	status = "okay";
+> > +
+> > +	bridge@2c {
+> > +		compatible = "ti,sn65dsi83";
+> > +		reg = <0x2c>;
+> > +		pinctrl-names = "default";
+> > +		pinctrl-0 = <&pinctrl_gpio_10_dsi>;
+> > +		/* Verdin GPIO_10_DSI (SODIMM 21) */
+> > +		enable-gpios = <&gpio4 28 GPIO_ACTIVE_HIGH>;
+> > +		vcc-supply = <&reg_1p8v>;
+> 
+> [Severity: Medium]
+> Can switched carrier power be cut to the display on Dahlia because no
+> node in this overlay holds a regulator on gpio4 29 (CTRL_SLEEP_MOCI#)?
+> 
+> bridge@2c uses reg_1p8v, backlight_pwm3 uses reg_3p3v, and
+> panel-lvds-bridge has no power-supply.  Neither reg_1p8v nor reg_3p3v
+> controls gpio4 29, and imx8mp-verdin-dahlia.dtsi disables
+> reg_force_sleep_moci, leaving only reg_pcie and reg_usb_hub on that GPIO.
+> 
+> Without a PCIe card, imx_pcie_host_exit() disables reg_pcie.  If
+> onboard_usb_dev is not loaded before regulator_late_cleanup() disables
+> reg_usb_hub, gpio4 29's enable count drops to zero and CTRL_SLEEP_MOCI#
+> goes low, cutting power to the bridge, panel, backlight, and touchscreen.
+> 
+> Defining a DSI_1_PWR_EN regulator-fixed node on gpio4 29 and wiring
+> bridge@2c vcc-supply (and panel-lvds-bridge power-supply) to it, matching
+> imx8mp-verdin-dsi-to-hdmi.dtso, keeps the rail enabled on Dahlia.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261207-verdin-imx8mp-non-camera-overlays-ready-v2-0-2b083c472ba6@toradex.com?part=2
 
-Tested on an Intel Core i7-14700F (8P+12E, SMT on the P-cores, one
-package), kernel 7.3.7-2-cachyos, with coretemp built out of tree.
-Base used: 19ed1ea2376a plus "hwmon: (coretemp) Remove unused
-for_each_sibling() and name_attr", then this patch on top.
+Unlike the DSI to HDMI adapter, the Verdin DSI Display Adapter used with
+this display does not connect DSI_1_PWR_EN, and its power rails are not
+switched by it. There is thus no need to define a regulator for it.
 
-With a background loop reading all temp*_{input,label,crit,
-crit_alarm,max} attributes:
-- 30 rounds of offlining/onlining one thread of a P-core, then both
-  threads of that core (Core 4), then an E-core (Core 32). In the
-  first round I checked that "Core 4" stays while one thread is
-  online, goes away when both are offline and comes back after
-  onlining, and that "Core 32" goes away and comes back.
-- 20 rounds of rmmod/insmod.
-
-No warnings in dmesg. The only new taint was the expected unsigned
-module flag from the first insmod. A module built from 19ed1ea2376a
-alone also passed the same run. Not tested: multi-package systems,
-suspend/resume and the error paths.
-
-I also went through the diff. Core entries are only added, looked
-up and removed from the cpuhp online/offline callbacks, which are
-serialized. If rdmsr or create_core_attrs() fails after the entry
-was added, create_core_data() takes it off the list again through
-destroy_temp_data(). When the last online thread of a core goes
-offline, coretemp_remove_core() does the same, so the list is empty
-by the time coretemp_device_remove() frees pdata. The sysfs names
-still come from cpu_core_id, so they don't change.
-
-I used an AI assistant to build the module, write the test script
-and walk me through the code. The test runs are mine, and I checked
-the paths above in the diff myself.
-
-Reviewed-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
-Tested-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
+Ernest
