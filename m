@@ -1,90 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669268;
-	b=y1JKKiBtO2dKNvyImImFGdjdZkVhr6ZQeklacz4ukHBG3cABlmaBNlbCSoGTrwbLU0qW
-	 mpJL4Qon6RXGCEjq3aTIFf/9X2nb5AQSxuP7BStNWPNQ1aAzlKP6cJSdB6W+VTvPGTNEC
-	 LyVqTxOQqAaFsoyir1OI/+T1ivkl1+sqLJo9r81ToqOEg/hPSdzEtuQxIvwgDH4PeLjpF
-	 MgHTKs2QVRegbY7HkSXGmKKL+HfBiqgeyMh8yqghcSCJSuE/+au7FoH60pMl7h8O3V3/p
-	 /Rxnw8yQcw23KlGKdqbDJ7J0yb+GQk7mOAEcgGWw2kuoB36J+QSnctZawbMkXUD9mYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669268;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=6PX67MDfjlkplPnudH5hHsLHpmeV6HwSPMd45DdllSY=;
-	b=uFxYb2PoDc//iY2pMfn390oUw7FU9Q03HS7DKkeioBDHzG+AZazXWTr/t2k08Qn9kax9
-	 dsuK2I+VMrIWwT53vYc2yTy4MrwI091jknnMBS8Rh7oMtxyGzLsS+sN2ixtL6B1w0DDE3
-	 Pgi1sqxoz7iIpgR/XNwUN9icVwiwXIDTyxv47wM2dimKbLvC01gLuhwUvC453xncRTNQr
-	 kEAhkMrO5XBjTSRfxXy6cKVrzuirw61dkknbUfyKGzG2yiyBgpvnhZ77WHG9UqBEDpg9B
-	 6Q5rbT0KOr0jAOQCoOIPW1sTd0ewMdAlap1u3Njgw6IEY9w79JcFcNDra4IUfrL6uww==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nkgcBzwZ;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796669769;
+	b=BMc9V6nwJhZpG8gedJ3U5nUMxpq/7fi5qXg4I4ekCqXf62RCLiXduuV/uWNWPkkE5IL0
+	 TRRcBGjsjISLNJtBtupS1VOe3aLifM6yTslhv/YMYR1xTQdb8SAaQ9I9256umWz2ASwY9
+	 2Wr0BgkEjGaflOmz9E0fcYwKcvGR5YO054X2JrckXm6y+waOUSIDBVOo/jysC14uRBGhW
+	 gop7gtwcI9sBTsDDT/gTi0yqPaepfDduW+ZHuJLol2CiByW8MmFyS5qlhUfBrjjXzq6pS
+	 CiAn4cKGaL4ChwBj+/5b0flPKwK86KrCkfa9LXnk1YrqClkPduMvk33kxYyhKaAGu0g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669769;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uj5czMNl3JAkfuUpW3sczpLG1htcCM+k/KdHOxBJ9cc=;
+	b=bLYQAUd66rYj/33V+5nX4h7PiwZuVEJZAFn5HNM5DPtnQVuXtRuMqzR+/b0VlVNX6qFX
+	 vFbHdWITGyCgVuE5ljJc8xFh+PFQaP1sGXyn7Z04pCrqj/GYmqNax5RTquiaLObDYgqx0
+	 SeOQr1nTmbwVyrI5orGMR38kJg72CzR3T8mv8bqv5eu4kbfOn38t1I6UhTr6HfRiF99hV
+	 /AdKddq2LkMqzG4gXOSZ5HXONapFrPHa9/ChIkyOrOmqB5K6vfQlw8WBQUBJ9quTn7ZTC
+	 3ldyqjllGFBbLOj5UAFWZKBQuN99UhPBrGqNFE/yyGbqpy5n3OB05xQHtAly3if+5Sg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfM7C3tk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E7D0606A31D;
-	Mon,  7 Dec 2026 18:47:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E7D0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8275E606A32D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 18:56:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8275E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nkgcBzwZ
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GUonk1381665;
-	Mon, 7 Dec 2026 18:47:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=6PX67MDfjlkplPnudH5hHsLHpmeV6H
-	wSPMd45DdllSY=; b=nkgcBzwZTyEbj9IZHih5EH1TAer1iX2ZquYwk44/hbMY4M
-	mxgmqwFfzBVr6B5ELBP4MnYUYjqiClkWq6Mp4TfGUTu4K7FXWqSNzbSmOjFfQNJ4
-	b0Pu19dy4z5EFpyPghPfwFUaKqS+tBkkVDeYkoP3Pi63iWpXos2P8BpRi70tZZTs
-	lsHVAUZWC39HiDCm7FwIa0oqQDjW3RXfuEGrxIypFB4R6lfNdHplK6rgnNkIMPC4
-	sgncmLguHGun776MF/C1Dw2T3ZblWA9po2GDlW58SK1T0+Ueq9kTalAphHJughLx
-	Di65sszIkMdI+EKJNceEXAkEdakwvRYR+ColXliQ==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7ffqm-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 18:47:46 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GYIKx2048621;
-	Mon, 7 Dec 2026 18:47:46 GMT
-Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavptkg-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 18:47:46 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7Ilivw12517924
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 18:47:45 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C7F1158072;
-	Mon,  7 Dec 2026 18:47:44 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 972965806A;
-	Mon,  7 Dec 2026 18:47:43 +0000 (GMT)
-Received: from osiris (unknown [9.111.68.44])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon,  7 Dec 2026 18:47:43 +0000 (GMT)
-Date: Mon, 7 Dec 2026 19:47:41 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-s390@vger.kernel.org,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Vasily Gorbik <gor@linux.ibm.com>
-Subject: Re: [PATCH v8 11/15] s390: Distinguish hardware and software PTEs
-Message-ID: <20261207184741.40922C26-hca@linux.ibm.com>
-References: <cover.1791365932.git.agordeev@linux.ibm.com>
- <c22ed0a2d9ff0f4fff69a17332a377c460d993dc.1791365932.git.agordeev@linux.ibm.com>
- <sashiko-outbox-162958@kernel.org>
- <39e41d74-c4d5-49ca-8dd7-01e292eadb5c-agordeev@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfM7C3tk
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67db1f6f50eso3697548d50.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 10:56:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796669767; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ic1xvZp7H+Rv8U8LxS1GERgadGlzGrTVe77upa/ZvkVDIBKVY/5Y4Pnnj0xA7si0Vs
+         yf5aFuRFJB70vwHiiHOUz6+T6Tat7mAz1u+Tmlmraap+Dgt7rMUl+vG0id8iMToyknv1
+         fOsxnYPBwlc523UCMtPTF87KXAV5TO49LPOwwN+YVIz2sQ7zVYq0wkIIgH8xOPHyYL0X
+         kNWa/w3G52tvpw4zlyCI4Vi4q522Q6hmTcxnFLDkXF7bdR5tRAYe62SkyB1Cqp8DsU/W
+         WUJBzpx/M+Dc8Dp6BDhbQz8toGnL+ksC7eIoAIOXjWik5aWvG2uvSF0BCR8phE9dAydS
+         f2MA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=uj5czMNl3JAkfuUpW3sczpLG1htcCM+k/KdHOxBJ9cc=;
+        fh=E1YXp0bLIDiNa6DFFQ2xRDczkrgH84WZBRn+3vabJGs=;
+        b=W3pjjq6oE3VX7z61uMENT/j9kvPY8is5U8nufMNtEePNoC6ZqVSZiMhqmyNCasKavK
+         YmcoSmlstzXI+IRlLFxpkvglY0Ki0weMuoMJHyPZVECD0n3ZePSoNTC0vlF4dhwPeivK
+         gyNqvtp6D21A+otabhjz15jvvoBSFCc5G9Jokr5whfsIM/GQpPIYO4ZCd0qVXS3L1njV
+         6oGucoUYCkyJujvhMq0cK25/srG6/ew3jQlaTGa1bWVFDI5TGV7MHNrmwkJPjBreLwvS
+         cUAz3goylalNqApWwQbowROKQd0r97/rQMSatrl96uQkGLZkL907cdbrb6+HVQ4aGIEP
+         GdXQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796669767; x=1797274567; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uj5czMNl3JAkfuUpW3sczpLG1htcCM+k/KdHOxBJ9cc=;
+        b=KfM7C3tkNVK1p5yYzmrv3gImYGSJWEWJ50RR27EQmGI84SIgXqeq3+4RKB3E04RE/v
+         KZXyiY238WqoaDgOHOyfT9PMS34B25ANtrDyIbqezBNVR2qok7NsVBLKYKdrFtgB/w6R
+         Yx+i+iLG8SSeJ3quPPlKSqn3JeTpfUvzEgh+n9GMD5xJR7yUVetmqmaI/6Odz7tpmG8C
+         P2J6ZlWhfm6hUlDTRX8KrfrIsj39wQDcZ5nXkPYKHc+GAZq28b4AEOqN9Aol9amZU749
+         vXrgt0m9yoZfnHBABvDb0VR9T6Ia1V0j+P0fHE2Ocrd7LUZJYo/EmEHAoKTHqnCZZMgo
+         WSvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796669767; x=1797274567;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uj5czMNl3JAkfuUpW3sczpLG1htcCM+k/KdHOxBJ9cc=;
+        b=1jztCR6zENNA/5KQuxaT/GVKjTkk/XWvmlWjGA/Ul+YXKA5PujyIi3Ly5O/IBoJtV7
+         kkyUmAiDXcLEbxr3xIKYFXzy+4knKtb1qAwaK1o0nsCdCL/mP8wz7G35pH6eAJwcwLZA
+         z+UPPRD3fHaXPW1yTPY/EXuovatRSoor7RUzl/SiRSHown/ZkT8rF4usbTB24o7JnoM1
+         t4fL7s6BnOD4lTphT4KJK2jqNOZoFGcydZqHekvgdTqTOE3CN7IBO/ahUeVicjqlHokk
+         cE6sgGPKFs2WTfdjg2N8veYsjIsYZM27TOA6H1UBtUWDPmnP61k4hl+cwLH5rnunnoeH
+         bDAw==
+X-Forwarded-Encrypted: i=1; AL+hErFhLTK/K9JOzfwm0ec0HgBxjJJNPWWx2ck2mc57LuuAN2VstkENCrv2vOYmU9Ahp6dYc233COgez4LkHZOnWdo=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGKooPa19sAFt0viE8/uMAMn3fQ1AnluI8v+idvJGLjYGPbRbur
+	qCr8VQrLXeFS+zTQDJEhEKCQsew3ZQi53e5iB/qVvtn8BW7KOjt1JNKPhZI4vYVzROiuyFz/qih
+	AfGG4cpQZduatt+kkJcKXvpsYojpqxQQ=
+X-Gm-Gg: AZFdTZeyZ5OYLqHQ4ofsd8/A2UenKe9JZ11SDeE4zpGc2KsB4xtGBatL3BBmbLrKAVV
+	U3gzGJr8rWNAzxYlad0u2rQv1i1DGLKnaEClsnXSgbM3OsjXQVv7LZ76fnXoRkhmwWE7bEUdt18
+	MtSwaOgFSnTw5ZwWlXY0rkZqxy6N/KZpPMbunmnicpTsCCbwRVIzdBFlJplxHR41bE8l49I+A2P
+	6RfXLA6Cz5h85dK65o90jOr6xzp8ekRzlF3HMaEvhcqvUSVxSIFjCTPFW9HrSwqY55dzgnsffJ8
+	Sb0kk+lA185SfycEB4zxowQU1eBJAWEGCWTSpspkGffk1r+g3B6H0Rz6SS9Mdb+rsW2VnSH6xLi
+	h/gJODvLMYW1c6r9rBHe3v5eZmOpibCnpqzvHyL6n04quQvPbSlrVC5ZYSN8nQrQM8Mu+r2USbS
+	cJzdt9NF9tu+HtdgtfwPg5QrbgAdWyFmzWui16ZEzLgneUpH7hdE9gMR1kle0MFaeGYTghuJkwZ
+	BVWQBU=
+X-Received: by 2002:a05:690e:1242:b0:67d:b898:4b38 with SMTP id
+ 956f58d0204a3-67f6a3a63bfmr5229229d50.9.1796669767457; Mon, 07 Dec 2026
+ 10:56:07 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -94,73 +106,93 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <39e41d74-c4d5-49ca-8dd7-01e292eadb5c-agordeev@linux.ibm.com>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2MyBTYWx0ZWRfX67xyy2ZW8E8Y
- 4O6QoZDtTbhJf9fbnQUMmfFicGnIq9wDofJxcAGxeG94IhoX871mSXEuWQ5EVsetr83zJ072mpv
- QXCHDC55P1TkN+wOrvV7foqIByH4s431U/FN77QOTtXzkOQJy3bT6m1rv5o1p5XY9tOOOW3dg38
- 4ChhLhSbAkBVNqC2cSqCBK3aB+t324Alt3ftx/MY8EMd+vCQYussLEYzXcVkA+3IhKzW9YOSSOA
- uhO0Yxtp42wbwt8Fj+mYu8vmgmT7LQTu82ac6X4/ys7IPZGHAu7zCHLN1wJqg2a7a5rdRz/a1oA
- B4jhr9rGmx4aiX5hX/AjbZjKFuUO82VLpZ6AE6Fm7yAgkDdPoNJwBm7Tqa80EA+vOHVEKUX48uJ
- SC2YK3ZeFTlVslBO3CYwrosNBdMTieewPxHjndFqVMRn5E3fz3T5wMHz3T7r+8fKnREDsp27ux+
- dUUEmJsgRZCdecHJxZg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2MyBTYWx0ZWRfX4cMdf27kjOJQ
- z9Rc7+9rHAD6pApO/6Vo0XQmQ+FVq+B1wrV234HWeVerkbvZGfOl8LiX2ShUWnfsG0hFSzZ+X02
- Nyp+fa8gVPDMyQSLx7WHkdXnB/ABHNo=
-X-Proofpoint-GUID: 7ynGzxG-lvo4ATmvoi2eDgeR7uNZufKr
-X-Proofpoint-ORIG-GUID: 7ynGzxG-lvo4ATmvoi2eDgeR7uNZufKr
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b16ff52 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=5PBP-AevZdbNt9_CGpgA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1011 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070063
+References: <179658091337.2387411.9246076824763501981@skku.edu>
+In-Reply-To: <179658091337.2387411.9246076824763501981@skku.edu>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Mon, 7 Dec 2026 13:55:55 -0500
+X-Gm-Features: Aa3M54rijFyT0sq5ByKSwVdqmx20T-_9f1XZmoS9WA8C2BRtbj6iIkAoqhFuk4E
+Message-ID: <CAEjxPJ616H4d7kzWYRzKBc8UK=QKuX8xXaxKgSCGLsjYj7Smyw@mail.gmail.com>
+Subject: Re: [PATCH v6] selinux: validate primary symbol count when loading policy
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: Paul Moore <paul@paul-moore.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
+	sashiko-reviews@lists.linux.dev, selinux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Oct 07, 2026 at 02:01:39PM +0200, Alexander Gordeev wrote:
-> On Wed, Oct 07, 2026 at 11:57:13AM +0000, sashiko-bot@kernel.org wrote:
-> > s390: Distinguish hardware and software PTEs
-> > 
-> > This commit introduces the hw_pte_t type for hardware PTEs on s390,
-> > distinguishing them from software PTEs which continue to use the pte_t type.
-> > It updates various memory management functions and callbacks to enforce this
-> > type separation, similar to ARM64. It also enables the ARCH_HAS_HW_PTE_T
-> > configuration for the architecture.
-> > 
-> > > diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm/pgtable.h
-> > > index e882663a58e77..c47264f3abf21 100644
-> > > --- a/arch/s390/include/asm/pgtable.h
-> > > +++ b/arch/s390/include/asm/pgtable.h
-> > 
-> > [ ... ]
-> > 
-> > > @@ -978,17 +978,19 @@ static inline void set_pmd(pmd_t *pmdp, pmd_t pmd)
-> > >  	WRITE_ONCE(*pmdp, pmd);
-> > >  }
-> > >  
-> > > -static inline void set_pte(pte_t *ptep, pte_t pte)
-> > > +static inline void set_pte(hw_pte_t *ptep, pte_t pte)
-> > >  {
-> > > +	hw_pte_t hwpte = (hw_pte_t) { (pte) };
-> > > +
-> > >  	if (pte_present(pte))
-> > >  		pte = clear_pte_bit(pte, __pgprot(_PAGE_UNUSED));
-> > > -	WRITE_ONCE(*ptep, pte);
-> > > +	WRITE_ONCE(*ptep, hwpte);
-> > 
-> > [Severity: High]
-> > Does this discard the _PAGE_UNUSED bit clearance?
-> 
-> Yes, obviously. Sadly, not to me ;(
+On Mon, Dec 7, 2026 at 12:34=E2=80=AFAM Kyuwon Cho <kyuwon.cho@skku.edu> wr=
+ote:
+>
+> policydb_read() trusts each symbol table's primary count independently
+> of its serialized entries. A malformed policy can therefore request
+> oversized policy index arrays and trigger allocator warnings.
+>
+> Bound each count by the remaining policy size where the format guarantees
+> at least a u32 of serialized data for every primary value. Exempt the typ=
+e
+> table before POLICYDB_VERSION_AVTAB because type attributes contribute to
+> nprim but only version 20 and later serialize a type-attribute bitmap for
+> every value. Exempt the role table at every version because role attribut=
+es
+> contribute to nprim but are never serialized in kernel policies.
+>
+> Since class values are represented by u16, also reject a class primary
+> count above U16_MAX before it reaches the later GFP_ATOMIC class-array
+> allocation.
+>
+> The input-size bound can still permit large arrays when the policy contai=
+ns
+> padding. Allocate the bounded policy index arrays with kvzalloc and
+> __GFP_NOWARN, allowing an unreasonable request to fail quietly without
+> requiring physically contiguous memory. Keep role_val_to_struct on kzallo=
+c
+> because role counts cannot be bounded by the policy size; this preserves
+> the existing KMALLOC_MAX_SIZE ceiling for the two role index arrays.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> ---
 
-Hm, I had a similar bug where set_pte() surprisingly changed the to be
-written pte. Imho we should remove that again, and open-code (clear
-the bit) at those places where needed.
+> diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policyd=
+b.c
+> index 1849505e97f8..66c0040059ad 100644
+> --- a/security/selinux/ss/policydb.c
+> +++ b/security/selinux/ss/policydb.c
+> @@ -831,23 +831,27 @@ static int policydb_index(struct policydb *p)
+>
+>         symtab_hash_eval(p->symtab);
+>
+> -       p->class_val_to_struct =3D kzalloc_objs(*p->class_val_to_struct,
+> -                                             p->p_classes.nprim);
+> +       p->class_val_to_struct =3D kvzalloc_objs(*p->class_val_to_struct,
+> +                                              p->p_classes.nprim,
+> +                                              GFP_KERNEL | __GFP_NOWARN)=
+;
+>         if (!p->class_val_to_struct)
+>                 return -ENOMEM;
+>
+>         p->role_val_to_struct =3D kzalloc_objs(*p->role_val_to_struct,
+> -                                            p->p_roles.nprim);
+> +                                            p->p_roles.nprim,
+> +                                            GFP_KERNEL | __GFP_NOWARN);
+>         if (!p->role_val_to_struct)
+>                 return -ENOMEM;
+>
+> -       p->user_val_to_struct =3D kzalloc_objs(*p->user_val_to_struct,
+> -                                            p->p_users.nprim);
+> +       p->user_val_to_struct =3D kvzalloc_objs(*p->user_val_to_struct,
+> +                                             p->p_users.nprim,
+> +                                             GFP_KERNEL | __GFP_NOWARN);
+>         if (!p->user_val_to_struct)
+>                 return -ENOMEM;
+>
+>         p->type_val_to_struct =3D kvzalloc_objs(*p->type_val_to_struct,
+> -                                             p->p_types.nprim);
+> +                                             p->p_types.nprim,
+> +                                             GFP_KERNEL | __GFP_NOWARN);
+>         if (!p->type_val_to_struct)
+>                 return -ENOMEM;
+>
+
+Is there a reason you didn't update the level_val_to_struct allocation
+in the same manner?
