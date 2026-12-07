@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796627193;
-	b=lbSOo1Y8SB44R6JmqxoOrc61G1LYwlqOby7nlpwTcdMOoAlKinnu8LNJOZ/XEuj8bk3f
-	 Uy+QUhT1YOs5LRI2B4YBXoit6pgZUR42thWGmwRt5chEOFwtRii6Hrr0/T9mD15333rNZ
-	 XIctmi8Za8xog4aTD8Qgf/l+YJ5SoiObcIN1N0o9+I/qH1lQivHrfzFlki/ZFMmaPSN5E
-	 hzvMhRjUljOHwYrFguxhgap0289uS1QrrMZx1sfcKFeMp/IWGzp4NthAD8dhlTgjYANJ1
-	 KbE5pIjCSimI5QxhLuQhvWXxKiHJFosPDkJFgwYTKnJ2QQqrhGRrUqY4xDiX86IFlww==
+	t=1796627298;
+	b=EdSvg7WzHN8G9yclxCmpgzX6iYqpprebIn2GoCLPRjsXyMPwYO8uOVppEzFPuyRiGWoy
+	 5n0mi+ai4eWDq35UKb/e/fzQXQTuOAI4idZ8biakuamRRbOMhvhU7zQWnxbGpkwx/NXS/
+	 C4aq4zIIYJJ7fFxVk1TIKmhuXDALqwxV2gUuWMfwvHL6C8KNzMPyg828xIju+W2EPgW7S
+	 NZAQtyyCwWONVWpnmsdd5PY8Bi2Yz4j9uy43ky+/qpy+RpNg/teklCu4eoIdd3dw2IXor
+	 ASRhzFNcT/CeZTJjJIXfyFDBZQyL2IXFN8v/nYWHFZl/RMx88kIaFQtJnvPsHv5R2zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796627193;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 Date:Message-ID:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GOtCq+VJGlKNJl2029vwLbEUsCRWPgxZ9k69cU58Ul4=;
-	b=AmJCZRD+rCMbO/d71idyzNqJ0OrEl3vgwRFJPX4c7qbC2rbyC+uT9LOCYGJrjWuN/iZa
-	 W2Xpbl0Hiv7HVcjMg9T+G+3NmLob4J7/4r+rPA9cyimhQ1ngy/iIwgk6+nVX/vGeuoAnW
-	 xRA+BAcCzK1mDOWmka575nPP7Fm727oZ+LRws27t3hiIsaJiF26GOol62Gt7zRwL5JDhp
-	 jK7jN7Fkx01KLjDUIXV7ruCBTzVIwezB5Ol9okqYfASK/de4s+duiqLQoDMBXBHTGnhVJ
-	 8DI6K2d5Tckl79KbJTz48rLr6iNxSgK6tv7j+MUeo5+jrwgvhLFJ+WSf73M2c/liyAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796627298;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=c7+wDqZKnMeDfHlEriiHn77/GXbbgUHd1U9c5pOkW8s=;
+	b=gcA5MfXJatSZ/q5o6WTGKGgsrJ3DktE2DhaClT39rPHDtKehJRKX2nmLpttVkp5p1syB
+	 zjms/sCWS8cB4WDfu3IwYF4oWYQfLxvduN64i17E3bhY75okC5dh+WxnuX9gHumXbQ2Dj
+	 Oj0RJU5gxBFnKBcRR1ZuC1Z250Dz3ADgQ99rGsKigb3J19XtEGZw2IpAWR8+PjgbtJbKz
+	 EOnKoCTwpiXPwHBaaoUF1Zx/A6OfOF3s9KZJ/LaFitn5VEfYmIJQHnmsECQjslKhdxbdN
+	 HBZKczqDEi8SZYdFX5CXJx9+iBEsTBAeDeNza3J/l4kkIX1+oYHFk7miTu2RS2jumDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gnu.org;
-	spf=pass smtp.mailfrom=gnu.org;
-	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=O7sfF+OM;
-	arc=none smtp.remote-ip=209.51.188.92
-Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wzdz2EJh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D598606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 07:06:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D598606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4B56606A338;
+	Mon,  7 Dec 2026 07:08:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=O7sfF+OM
-Received: from fencepost.gnu.org ([2001:470:142:3::e])
-	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.90_1)
-	(envelope-from <j@gnu.org>)
-	id 1xaSnv-00050t-46; Mon, 07 Dec 2026 02:06:31 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
-	s=fencepost-gnu-org; h=MIME-Version:References:Date:In-Reply-To:Subject:To:
-	From; bh=GOtCq+VJGlKNJl2029vwLbEUsCRWPgxZ9k69cU58Ul4=; b=O7sfF+OM4l9oAXeQCAV9
-	aTj423F24t6VETbkTPK+nF/gD6Crax0EiFhUQma1YI3p5Tzd9ScaZ25HZhJgO4v1BQAZZMXGzgdop
-	YCp1XvW7j7md/idFjwG8UW9Q+B8uPmCSlTk8clexD7JWTeUnGOYwNP0iIsdkzSFoR4KeLWWpRVYIR
-	0dQ6rH2PGE1j9/yrCbKFx6LMqxxXVh0yPzE9e7fTOwYamNeC70XdCcYDqpu/JI5fNV/4nZlRpHmMf
-	emiIfO3VBimQixY/ihhSw7JpCLL4dfKbiIR7mne6toSo/X8agMpuLc3OyacJrIWPeBFdh1Z0sRZhA
-	fF66uAYHBuSWiA==;
-From: Anush V <j@gnu.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wzdz2EJh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2782F1F00A07;
+	Mon,  7 Dec 2026 07:08:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796627298;
+	bh=c7+wDqZKnMeDfHlEriiHn77/GXbbgUHd1U9c5pOkW8s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Wzdz2EJhFglIagcA+U5geOrfU4dXMGzgzH/MKf6Cg5UHwxcnoWJytKO04hjmLaVLi
+	 BynZrc+BfP8dKoOQwglgpGWEtSVPwBp3Ub99oXTlNfB+ojcggxCZOBLHS0qKp+2oEp
+	 CnGiAcLygmMPcTeLo+M0E2FOmddEhUUz/JpdF8DNBZ93wsYZVs591dBAo5QXX3aaMF
+	 06Zvi9+feTKuXUNn4oIBvHjHj1Pohul+SMJzckKkH9/sB4yiiO4H4Qv/k9SMVHVLVs
+	 0QqaaNVY0yULKMFKepC5MkSoXc9dMZXbxhmNhpGsX74FLU0mD5rAsmdJOwoHKXmToB
+	 2B2lfz/fPHA0w==
+Date: Sun, 6 Dec 2026 23:08:14 -0800
+From: Namhyung Kim <namhyung@kernel.org>
 To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v4] drm/fb-helper: Keep blanked outputs off across
- restore, hotplug and pan
-In-Reply-To: <sashiko-outbox-253419@kernel.org>
-Date: Mon, 07 Dec 2026 12:36:10 +0530
-Message-ID: <87pkvdsh7h.fsf@gnu.org>
-References: <87y0a1vbsx.fsf@gnu.org> <sashiko-outbox-253419@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+Cc: Lalit Maganti <lalitmaganti@gmail.com>,
+	linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH 3/4] perf python: Add perfetto script to open profiles in
+ the Perfetto UI
+Message-ID: <axZbXsaI9hSa2NnN@google.com>
+References: <20261115003916.1873857-1-lalitmaganti@gmail.com>
+ <20261115003916.1873857-4-lalitmaganti@gmail.com>
+ <sashiko-outbox-215158@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -65,17 +60,78 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-215158@kernel.org>
 
-> From: sashiko-bot@kernel.org
-> Date: Mon,  7 Dec 2026 06:49:02 +0000
+On Sun, Nov 15, 2026 at 12:53:07AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] perf python: NO_ID sentinel mismatch in process_sample()
+>   causes ValueError
+> --
+> 
+> commit cffb2c3ec0bc0ef022e32f9177d74617f3f52e47
+> Author: Lalit Maganti <lalitmaganti@gmail.com>
+> 
+> perf python: Add perfetto script to open profiles in the Perfetto UI
+> 
+> This commit adds a Python script that converts samples in a perf.data file
+> to a Perfetto trace and serves it to the Perfetto UI, along with a shell
+> test for the conversion.
+> 
+> > diff --git a/tools/perf/python/perfetto.py b/tools/perf/python/perfetto.py
+> > new file mode 100755
+> > index 0000000000000..e168b146e5385
+> > --- /dev/null
+> > +++ b/tools/perf/python/perfetto.py
+> > @@ -0,0 +1,625 @@
+> 
+> [ ... ]
+> 
+> > +# perf reports these when the sample type lacks PERF_SAMPLE_CPU/TID/TIME.
+> > +NO_CPU = 0xffffffff
+> > +NO_ID = 0xffffffff
+> > +NO_TIME = 0xffffffffffffffff
+> 
+> [ ... ]
+> 
+> > +    def process_sample(self, sample: perf.sample_event) -> None:
+> > +        """Writes a perf sample as a StackSample packet."""
+> > +        if sample.sample_time == NO_TIME:
+> > +            self.nr_skipped += 1
+> > +            return
+> > +        self.nr_samples += 1
+> > +        event = str(sample.evsel)
+> > +        if event.startswith('evsel(') and event.endswith(')'):
+> > +            event = event[len('evsel('):-1]
+> > +        seq = self._sequence(event, sample.sample_time)
+> > +
+> > +        stack_sample = b''
+> > +        pid, tid = sample.sample_pid, sample.sample_tid
+> > +        if NO_ID not in (pid, tid):
+> > +            self._update_names(pid, tid)
+> > +            stack_sample += varint_field(StackSampleField.TASK_CONTEXT_IID, seq.task(pid, tid))
+> 
+> [Severity: Medium]
+> Does checking NO_ID (0xffffffff) against sample_pid and sample_tid miss
+> samples without a valid PID or TID and raise a ValueError in varint()?
+> 
+> Unlike sample_cpu (T_UINT), the C binding exposes sample_pid and
+> sample_tid as signed T_INT:
+> 
+> tools/perf/util/python.c:
+> 	sample_member_def(sample_pid, pid, T_INT, "event pid"),			 \
+> 	sample_member_def(sample_tid, tid, T_INT, "event tid"),			 \
+> 
+> When a sample is recorded without PERF_SAMPLE_TID or for a task with no
+> PID in the event namespace, sample_pid and sample_tid are -1 rather than
+> 0xffffffff.  That passes the NO_ID check and reaches seq.task() ->
+> varint_field() -> varint(-1), where out.append(-1) raises ValueError and
+> aborts the trace conversion.
 
-> [Severity: Low]
-> Should the kernel-doc comment for drm_fb_helper_set_par() be updated now
-> that drm_fb_helper_hotplug_event() no longer calls it?  It still says
-> the function is called "later on through the hotplug callback."
+I don't think this is realistic as TID will be always recorded, but
+better to fix just in case if it's simple.
 
-Yes, it should end at =E2=80=9Cwhen registering the driver=E2=80=9D. I=E2=
-=80=99ll fix it in
-the next version, if the maintainers ask for one, or it can be fixed
-when the patch is applied as well.
+Thanks,
+Namhyung
+
