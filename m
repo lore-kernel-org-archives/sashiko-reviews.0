@@ -1,140 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.85
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646901;
-	b=eosVWQSayhb4MHLOdJ8VA5HHpJZ3wdFi0eO8szia+0UWJok0IxSUXUM6EJTxmKy1tznK
-	 pBKDJHaLrDw24LPFv4iMzQIESXJvA3a/bgT0RQO+F1RH2DlsXNECTyfVbGbS8NBCHWXZQ
-	 QZ52BBYChO8ZjyNRSc9YwDoP6qXxG/HYMO4LuI3ciYt9ODqWhio6/Hy8i6hSWJt3EfXyA
-	 S4MkjGGKpSmaF7HbHWkKWnrNcVGGFfFS2L7ARprGJPHuL7NDljK4korQLLHOneJS3auB+
-	 O/KVkmhRgeWFK5MjHd3jQTyrgAFZYbKuum5ffB6dBl1XbUxjFeyjo80s9I4RGomsTuw==
+	t=1796647110;
+	b=o6grfFXXICi2VJSURh1BIpeWLXDL0QhkFCARxIof0cgaVVnFkr3RBpef7bwJkKzQfSfO
+	 pKOT+PAVsmHcOIBXPXB/BXEOx36NSsYn9uFjNzJQnHigKH/9KeHV68VTgp7vPo8QwHnH5
+	 08q0oYv2rakifLE1qJiSh+8BZXdAHCUKpPG1o79QXo26hohAG+KY6hKhfedGaBFcGS2Sp
+	 rjeJvvq8S6T+UTbOqpyn9eIY0dAJytSjflOBSGCQAxM0XEvLvmrhQVFvR0ZUiG+drOXMw
+	 /Mbc63rpIlM3DGnWICsOHnuCOlt8HGyTsfZPreoFilcbLZ1lqmr+MNOoIbODyExWf8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646901;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=b6VYIE6Ec/NkRiBxnz9tbZhgZWGFmdrjRbU0cvy5Yh8=;
-	b=JUz6GWOBWu98kwiAsOS6t8Gr7K7YWylba+vwPLgcJJOY1JBA4WxY9yI9sQeSKHphf3va
-	 paZDUlCV1IowXCKncEHOTrFHrH0xUr+AxtLF9RfHYXoqdMIIOwwZuZhd0BtbQDcwVbMOF
-	 gvkaDYvrm9roUM/P784woGTpxktnSGvQ79HZk7UdZU9jq1JQ8o4aeFzJnoiHhwN2eyvkK
-	 NvPPzx+2XkQuGK1oq/DTDBLkN0MZ1qr4COU3RejDuDiwD9C1hdqhCyvaQFoqCpS/jimNW
-	 Lxc0SbmTI1+QMHqDhOjS3liuuk9ttd3GHEgt8ctYPrOBG7eOLXZ8apGDb0kNhTQHRrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647110;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NNY/PqlbB3IpaM2p5RXSTEmg5D5rRcfvGEpgiAXQHIU=;
+	b=pi8hd5qrutUYi8zMz//57scbtpQDQOBO2hZMJGFcy3jgAzOsVSe8MZ0pVICNo9Miq91x
+	 rovZnpJVQW1ZKRSgGu7bHIgkBScpoiKzCqiptmBQlBISr4qDOppyAFA+xHWNBkBOKXGs9
+	 FL5Fn4t2qx+9AfJ9MboefvapEd1ADgLyEm2596wACOk3wf1UTsTxj65naOeT+NW2g31O4
+	 XbLw4tIBCGRRQaLvgTU+R9PA4iaWevoo+NcbiBNjb19vPI/N8U46DMDCsapZ8wCdpZXJb
+	 mdpVCtYh3fIM1IjEjvbGZ8r1b+A9SpDn8L5W1aV4wne7del7mMbpvCQ51Uh5LXWDncw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rB7jkB7c;
-	arc=none smtp.remote-ip=91.218.175.85
-Received: from mta0.migadu.com (out-85.mta0.migadu.com [91.218.175.85])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF98606A336
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 12:34:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FF98606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=LUJ+vKXc;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B462606A31D;
+	Mon,  7 Dec 2026 12:38:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B462606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rB7jkB7c
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=flG3tzq2twon4uYdnBd1gZlJfU5IiV9TiSuvexKRxaI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796646897; v=1; x=1797251697;
- b=rB7jkB7cuNFz7fBj5ewoAsT7oKsCstCVhIQlijBu0nVUFyuW9JJEovGTquJHqkbiCP7ujT5x
- g9LyHnsNh/rgKX0uNSYveCvXXWWNxpeVSV50QfRgtpPeXFrvIdfHAlbFlu60BNLOTgljsD7Tj2q
- BDKi4hvXAuGtLLde/JLdCvn8=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by mta11.migadu.com with ESMTPS id c1f4ba4a76de243a;
-	Mon, 07 Dec 2026 12:34:56 +0000
-X-Mizu-Trace-ID: c1f4ba4a76de243a
-X-Migadu-Flow: FLOW_OUT
-From: xu.xin@linux.dev
-To: david@kernel.org
-Cc: Felix.Kuehling@amd.com,
-	James.Bottomley@HansenPartnership.com,
-	airlied@redhat.com,
-	akpm@linux-foundation.org,
-	alex.sierra@amd.com,
-	alex@shazbot.org,
-	apopple@nvidia.com,
-	ast@kernel.org,
-	axelrasmussen@google.com,
-	balbirs@nvidia.com,
-	baohua@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	baoquan.he@linux.dev,
-	bigeasy@linutronix.de,
-	byungchul@sk.com,
-	chengming.zhou@linux.dev,
-	cl@gentwo.org,
-	clrkwllms@kernel.org,
-	dave.jiang@intel.com,
-	dave@stgolabs.net,
-	dev.jain@arm.com,
-	djbw@kernel.org,
-	gorcunov@gmail.com,
-	gourry@gourry.net,
-	hagen@jauu.net,
-	hao.li@linux.dev,
-	harry@kernel.org,
-	hughd@google.com,
-	jack@suse.cz,
-	jannh@google.com,
-	jgg@ziepe.ca,
-	jhubbard@nvidia.com,
-	joshua.hahnjy@gmail.com,
-	kas@kernel.org,
-	kasong@tencent.com,
-	kraxel@redhat.com,
-	lance.yang@linux.dev,
-	liam@infradead.org,
-	linmiaohe@huawei.com,
-	linux-cxl@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-rt-devel@lists.linux.dev,
-	ljs@kernel.org,
-	manfred@colorfullife.com,
-	mason@kernel.org,
-	matthew.brost@intel.com,
-	mgorman@suse.de,
-	mhocko@suse.com,
-	muchun.song@linux.dev,
-	nico.pache@linux.dev,
-	osalvador@suse.de,
-	peterx@redhat.com,
-	qi.zheng@linux.dev,
-	rakie.kim@sk.com,
-	riel@surriel.com,
-	rientjes@google.com,
-	roman.gushchin@linux.dev,
-	rostedt@goodmis.org,
-	rppt@kernel.org,
-	ryan.roberts@arm.com,
-	sashiko-reviews@lists.linux.dev,
-	shakeel.butt@linux.dev,
-	shivankg@amd.com,
-	shy828301@gmail.com,
-	sj@kernel.org,
-	song@kernel.org,
-	stevensd@chromium.org,
-	surenb@google.com,
-	usama.arif@linux.dev,
-	vbabka@kernel.org,
-	vivek.kasireddy@intel.com,
-	wangkefeng.wang@huawei.com,
-	weixugc@google.com,
-	willy@infradead.org,
-	xu.xin@linux.dev,
-	ying.huang@linux.alibaba.com,
-	yuanchu@google.com,
-	ziy@nvidia.com,
-	zokeefe@google.com
-Subject: Re: [PATCH v2 27/31] mm/ksm: don't convert a shared anon folio into a KSM folio
-Date: Mon,  7 Dec 2026 20:34:26 +0800
-Message-Id: <20261207123426.258433-1-xu.xin@linux.dev>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <91e3ff73-653b-4485-b007-ac1ae92afab6@kernel.org>
-References: <91e3ff73-653b-4485-b007-ac1ae92afab6@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=LUJ+vKXc
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BD7AF1476;
+	Mon,  7 Dec 2026 04:38:25 -0800 (PST)
+Received: from [10.57.32.129] (unknown [10.57.32.129])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 253A73F7B4;
+	Mon,  7 Dec 2026 04:38:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796647108; bh=fpPaOITc9SYMFS1067p7ArtC+mNshxxyzLGkjB3inr4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=LUJ+vKXcH3vYkVKD5tRv9MceKCnlzAZVgP8vZ+zNwC/Jqi7Y7RXzb5nrVRfvV32eu
+	 idblJpt9nMMra6J92efP3lUQCNOsHmlecEJE0xD7doBjxt4+e1I1XTDz1SzPdRXDUn
+	 e7YvxdBaFycWcYIMACIhOXmDva1s+m0iGgC3i3O4=
+Message-ID: <d72ed6bd-d638-465a-a4b5-8fbaefe5e69b@arm.com>
+Date: Mon, 7 Dec 2026 12:38:24 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -144,100 +53,212 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 05/11] KVM: arm64: CCA: Add Realm RTT mapping and
+ invalidation helpers
+To: Suzuki K Poulose <suzuki.poulose@arm.com>,
+ sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-6-steven.price@arm.com>
+ <sashiko-outbox-249790@kernel.org>
+ <7a6b288f-e9e8-43da-ae35-5b7f9cd7e282@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <7a6b288f-e9e8-43da-ae35-5b7f9cd7e282@arm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> >> @@ -2359,8 +2384,19 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
-> >>  		struct folio *tree_folio;
-> >>  		bool split;
-> >>  
-> >> +		/*
-> >> +		 * Try merging in both directions: if one folio is shared but
-> >> +		 * the other isn't, one direction will work. Merging will fail
-> >> +		 * if both folios are shared.
-> >> +		 */
-> >>  		kfolio = try_to_merge_two_pages(rmap_item, page,
-> >>  						tree_rmap_item, tree_page);
-> >> +		if (kfolio == ERR_PTR(-EBUSY))
-> >> +			kfolio = try_to_merge_two_pages(tree_rmap_item, tree_page,
-> >> +							rmap_item, page);
-> >> +		if (IS_ERR(kfolio))
-> >> +			kfolio = NULL;
-> >> +
-> >>  		/* We might have split the folio. */
-> >>  		folio = page_folio(page);
-> >>  		tree_folio = page_folio(tree_page);
-> >> @@ -2375,7 +2411,6 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
-> >>  		 * split_huge_page should succeed.
-> >>  		 */
-> >>  		split = folio == tree_folio;
-> >> -		folio_put(tree_folio);
-> >>  		if (kfolio) {
-> >>  			/*
-> >>  			 * The pages were successfully merged: insert new
-> >> @@ -2401,7 +2436,9 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
-> >>  				break_cow(tree_rmap_item);
-> >>  				break_cow(rmap_item);
-> >>  			}
-> >> -		} else if (split) {
-> >> +		}
-> >> +		folio_put(tree_folio);
-> >> +		if (!kfolio && split) {
-> >>  			/*
-> >>  			 * We are here if we tried to merge two pages and
-> >>  			 * failed because they both belonged to the same
-> > 
-> > [Severity: Medium]
-> > Does flattening ERR_PTR(-EBUSY) to NULL cause cmp_and_merge_page() to split a
-> > shared large folio anyway?
-> > 
-> > When page and tree_page are two identical subpages of the same fork-shared
-> > large folio, try_to_merge_one_page() returns -EBUSY early to avoid locking or
-> > splitting it.  Overwriting ERR_PTR(-EBUSY) with NULL leaves split set to true
-> > (folio == tree_folio), so if (!kfolio && split) still calls split_huge_page().
-> > 
-> > That breaks up the shared THP across all processes mapping it for no
-> > deduplication gain, since the resulting order-0 folios remain shared and
-> > still return -EBUSY on later scans.
-> > 
-> > Retrying try_to_merge_two_pages() in the reverse direction is also redundant
-> > when page and tree_page belong to the same folio.
-> > 
-> > Setting split = !IS_ERR(kfolio) && folio == tree_folio before clearing the
-> > error pointer, and skipping the reverse retry when
-> > page_folio(page) == page_folio(tree_page), would avoid both.
+On 05/12/2026 11:51, Suzuki K Poulose wrote:
+> On 04/12/2026 12:28, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 4 potential
+>> issues to consider:
+>> - [Medium] KVM: arm64: early return on undelegate error abandons private
+>>    unmap range
+>> - [Medium] KVM: arm64: KVM_BUG_ON() warns on -ENOMEM in
+>>    realm_unmap_private_range()
+>> - [Medium] KVM: arm64: unhandled RMI_BLOCKED in Realm RTT unmap and
+>>    create helpers
+>> - [Low] KVM: arm64: try_topup never resets on address advance in private
+>>    unmap
+>> -- 
+>>
+>> commit 6a6c7236f977c112e6be13a65e7a962486113d13
+>> Author: Steven Price <steven.price@arm.com>
+>>
+>> KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
+>>
+>> This commit adds the RMI Realm Translation Table (RTT) creation and
+>> unmapping helpers for CCA Realm stage-2 memory operations, and moves
+>> rmi_addr_block_size_to_bytes() into include/linux/arm-rmi-cmds.h.
+>>
+>>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>>> index 6a8bff1d8d467..ee16f5364b9aa 100644
+>>> --- a/arch/arm64/kvm/rmi.c
+>>> +++ b/arch/arm64/kvm/rmi.c
+>>> @@ -16,6 +16,337 @@ u32 kvm_rmm_ipa_limit(void)
+>>
+>> [ ... ]
+>>
+>>> +static void realm_unmap_shared_range(struct kvm *kvm,
+>>> +                     unsigned long start,
+>>> +                     unsigned long end,
+>>> +                     bool may_block,
+>>> +                     struct kvm_mmu_memory_cache *mc)
+>>> +{
+>>
+>> [ ... ]
+>>
+>>> +        ret = rmi_rtt_unprot_unmap(rd, addr, end, RMI_ADDR_TYPE_NONE,
+>>> +                       0, &next_addr, NULL, NULL);
+>>> +        if (WARN_ON(ret < 0))
+>>> +            return;
+>>> +
+>>> +        switch (RMI_RESULT_STATUS(ret)) {
+>>
+>> [ ... ]
+>>
+>>> +        default:
+>>> +            WARN_ON(1);
+>>> +            return;
+>>> +        }
+>>
+>> [Severity: Medium]
+>> Can an RMI_BLOCKED return from rmi_rtt_unprot_unmap() abort shared
+>> unmapping mid-range?
+>>
+>> rmi_smccc_invoke() only retries RMI_BLOCKED twice before returning it
+>> for the caller to handle.  Hitting default here returns early from a
+>> void invalidation callback, so callers such as MMU notifiers or
+>> kvm_gmem_punch_hole() can reclaim or free host pages while the Realm
+>> still has live unprotected stage-2 mappings to them (use-after-free).
+>>
+>> realm_unmap_private_range() has the same early return on RMI_BLOCKED,
+>> leaving still-mapped, still-delegated granules to be freed back to the
+>> host allocator.  realm_create_rtt_levels() also warns and turns
+>> RMI_BLOCKED into -ENXIO instead of retrying or returning -EAGAIN,
+>> which triggers KVM_BUG_ON() in realm_unmap_private_range().
 > 
-> We could throw in a
+> We serialize the unmap requests using the write_lock, we so don't end
+> up in RMI_BLOCKED with another thread draining the TLBs.
 > 
-> diff --git a/mm/ksm.c b/mm/ksm.c
-> index 33c270aae3285..330b06175d509 100644
-> --- a/mm/ksm.c
-> +++ b/mm/ksm.c
-> @@ -2478,7 +2478,7 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
->                         }
->                 }
->                 folio_put(tree_folio);
-> -               if (!kfolio && split) {
-> +               if (!kfolio && split && !folio_maybe_mapped_shared(folio)) {
->                         /*
->                          * We are here if we tried to merge two pages and
->                          * failed because they both belonged to the same
+>>
+>> [ ... ]
+>>
+>>> +static void realm_unmap_private_range(struct kvm *kvm,
+>>> +                      unsigned long start,
+>>> +                      unsigned long end,
+>>> +                      bool may_block,
+>>> +                      struct kvm_mmu_memory_cache *mc)
+>>> +{
+>>> +    struct realm *realm = &kvm->arch.realm;
+>>> +    unsigned long rd = realm->rd_phys;
+>>> +    unsigned long next_addr, addr;
+>>> +    bool try_topup = may_block;
+>>> +    long ret;
+>>> +
+>>> +    for (addr = start; addr < end; addr = next_addr) {
+>>> +        unsigned long out_range;
+>>> +        unsigned long flags = RMI_ADDR_TYPE_SINGLE;
+>>> +        /* TODO: Optimise using RMI_ADDR_TYPE_LIST */
+>>> +
+>>> +        ret = rmi_rtt_data_unmap(rd, addr, end, flags, 0,
+>>> +                     &next_addr, &out_range, NULL);
+>>> +        if (WARN_ON(ret < 0))
+>>> +            return;
+>>> +
+>>> +        switch (RMI_RESULT_STATUS(ret)) {
+>>> +        case RMI_SUCCESS:
+>>> +            ret = undelegate_range_desc(out_range);
+>>> +            if (WARN_ON(ret))
+>>> +                return;
+>>> +            break;
+>>
+>> [Severity: Medium]
+>> Does returning here on an undelegate_range_desc() failure abandon
+>> unmapping and undelegating [next_addr, end)?
+>>
+>> Because kvm_realm_unmap_range_filter() returns void, callers such as
+>> kvm_gmem_punch_hole() still truncate and free the remaining backing
+>> pages back to the host allocator.  Leaving [next_addr, end) mapped in
+>> a runnable Realm and still delegated risks guest use-after-free and
+>> host Granule Protection Faults.
 > 
-> 
-> But it raises the question how to handle folios that are "maybe shared" but have some
-> unshared pages that we could merge after a split.
-> 
-> We could also drop the early folio_maybe_mapped_shared() before the split this patch adds.
-> 
-> But ... I don't think we care about COW-shared folios all that much.
+> Sure, I think we could try to complete the range. But failure to
+> undelegate a set of pages we got from the RMM would still bite us back.
 
-Yeah, I thinks so too.
+Yes I guess dropping the return makes sense - we can continue the unmap
+which at least allows us to tear down the realm. But the memory that
+cannot be undelegated is still lost.
 
-Reviewed-by: Xu Xin (vivo) <xu.xin@linux.dev>
+>>
+>> Continuing the loop after WARN_ON(ret) would leak only the failed
+>> range (as rmi_sro_free() does) while still unmapping the rest.  The
+>> other early returns in realm_unmap_private_range() also exit without
+>> marking the VM bugged via KVM_BUG_ON(1, kvm).
+>>
+>> [ ... ]
+>>
+>>> +            if (try_topup) {
+>>> +                bool lock_dropped;
+>>> +
+>>> +                if (realm_unmap_cache_topup(kvm, mc,
+>>> +                                level - err_level,
+>>> +                                &lock_dropped))
+>>> +                    try_topup = false;
+>>> +                if (lock_dropped) {
+>>> +                    /* Retry the RTT walk with mmu_lock held. */
+>>> +                    next_addr = addr;
+>>> +                    break;
+>>> +                }
+>>> +            }
+>>
+>> [Severity: Low]
+>> Should try_topup be reset to may_block whenever addr advances?
+>>
+>> Once realm_unmap_cache_topup() fails for one address, try_topup stays
+>> false for the rest of the range.  If the loop moves on (for instance
+>> after a concurrent split/unmap while mmu_lock was dropped, or via the
+>> atomic fallback), later splits in the same call skip sleepable topups
+>> and rely only on GFP_ATOMIC, making a failed split and KVM_BUG_ON()
+>> more likely.
 
+It's pretty minor - if we're short on memory then it seems unlike that
+the situation is going to improve (we're not freeing memory in this
+loop). But there's no harm retrying if we've made progress, so I guess
+why not?
+
+>>> +
+>>> +            ret = realm_create_rtt_levels(realm, addr, err_level,
+>>> +                              level, mc);
+>>> +            if (!ret) {
+>>> +                next_addr = addr;
+>>> +                break;
+>>> +            }
+>>> +
+>>> +            /* A failed split cannot leave the backing pages mapped. */
+>>> +            KVM_BUG_ON(1, kvm);
+>>
+>> [Severity: Medium]
+>> Can this KVM_BUG_ON(1, kvm) trigger a host WARN_ON_ONCE() on -ENOMEM?
+>>
+>> When realm_create_rtt_levels() fails with -ENOMEM (from a GFP_ATOMIC
+>> allocation failure or rmi_delegate_page() failure in
+>> alloc_delegated_granule()), KVM_BUG_ON() emits a WARN_ON_ONCE(),
+>> tainting the kernel and panicking hosts with panic_on_warn=1 on an
+>> out-of-memory condition rather than a kernel bug.
+>>
+>> Unlike realm_unmap_shared_range(), which uses WARN_ON(ret != -ENOMEM),
+>> this warns unconditionally.  Using kvm_vm_dead(kvm) on -ENOMEM and
+>> reserving KVM_BUG_ON() for ret != -ENOMEM would still kill the VM
+>> without firing a warning on allocation failure.
 > 
-> So I'll just fold the above check in when applying.
-> 
-> -- 
-> Cheers,
-> 
-> David
+> Yes, this is critical, because for private ranges we can't leave things
+> mapped and that is in turn creating issues in the host, as the pages are
+> delegated. So, KVM_BUG_ON() is justified, unlike the shared range
+
+Agreed.
+
+Thanks,
+Steve
+
