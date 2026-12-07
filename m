@@ -1,56 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635218;
-	b=G6QtOlK0YeB5E4JJEbLZhb8oq7+Y7B0FhKYsjAG5HL+E11ULejXBRHXsjpJh5jwz6Rx9
-	 Z9mBpRyjgbpepokaAcVHJRCkzplVxpGybgGNwXnjaDevVC0uB9fSdOs2fWjlGze1aFC0q
-	 Sfu0u0SmRxpmc3SgFi2NdZ/Bf584VTlJGkpckj9UG8896ilGjzxlCqyn5QfwGhcEXGkdP
-	 hRFLsmf74c0ZyJnyL6WVHdiOBpgud54ITw5OvBKn+K3IShcMKT7GNNL8RfIFtkRcEd+PE
-	 Z8VRnDb32tOEQeQ6hWrwD0n4g1/b8CAWEItaUDtM7T/MtySoy0YMSYOKIffth66zXgA==
+	t=1796635241;
+	b=0rSlMNIvDAdGXVxfIA5xp2XHZ2AWh3vYsCGQXqj9/P0c3YlwVVT9IlvubhIZoQfAEYuz
+	 5CgEcBsVBDjEpTR6sr88RD8NIXnENfaS/Y7wg9h2Y4jJgQZthEw7DaZvwELKv5Q87BH68
+	 p03J30KODTjU/SkLM6gwtp5SO8O+kgLSHZgnczuiIleKHp5eZaA7Qr0HryZdO9Y6Xlh/O
+	 uzjUjtxsZz3Lt2MUBwBIiXg4Z+5LXP5kXeStcT77zID39sosH3bzKGs5EhnEwO1sEXHAg
+	 OnhGRD30VpJy1ZPy5XSXz0GbcC9FLzPp7vvQdkbpxB/8sKahfF9s5NSYLgYMOObu0SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635218;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+AGBjcI7JOfkMu7ju4Mw6ro2QEP7hsXHCBtnsrZoRzI=;
-	b=AJz22M1OE/5VSEIsoKTc37ykXnp8A2roUtag5O5m8tTId/2gMVqEWlNLvy5a8+zZoaDU
-	 gCjOU28kZzkf5QmnpqeFz8d7/hTqM0yaG9+x26ZPFPfoKctZoJKLukW9xtfoEOQ3aEHC+
-	 m+GKVjErI58sElT7GqFJsLo/OH8c3ZxuXml+dXZKqFYsJNUHSy9pNWOxeu1Z9QRKGOGX9
-	 0ShHtc5zVIgZFnRo+ZsKIWR32lrA4wSg7WeMrS155uRMvyhxI8ETrF3EDv5ujybWMUVPC
-	 6KcetCCYaVyBm1tLFz9HmTxm9JiK5BRUmYawlq+T3E8axYxZMCGsaHn28NwswsFEKTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635241;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=pzPKVX4uGKhv3TuTm/BwuZZ7P7YjfZPzxEJKnZGLQa0=;
+	b=w/+t7Zlte4NqfSB5R2hhFimYXZ5nrBIc4j5YqoUtalDO6mwC3uweT8clXbDGDwdiUUnD
+	 iSJPqLi34gkXpvUMkzsv8XWzoxMB49jbVYnnCM7qC26IEFpmOIqAvcKf3hoggLldgNsVa
+	 rOanskFIAPUH71y3gGTG/sUa/z/Evo1U1nyLGnt2uq8vYOPaSgnKZhhjv/DSQanQskFsi
+	 7CeU+akXuHQn3QY+3EFdnEMLIamJeW8LUr468cuZTFVNrWaKLEugKC9XsNCszGY1XKq5n
+	 GcUOWuOyPSz9LS+bVs779OoKkgW4qG2vIsh4q2G7zufk0U7XwFSXitBqCVcRjaY7lCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=packett.cool;
-	spf=pass smtp.mailfrom=packett.cool;
-	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=ETGVIf+h;
-	arc=none smtp.remote-ip=95.215.58.8
-Received: from mta1.migadu.com (out-8.mta1.migadu.com [95.215.58.8])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DZNqX9Rq;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QhxNDD85;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69091606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 09:20:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69091606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=packett.cool
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=packett.cool
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F88B606A334
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 09:20:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F88B606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=ETGVIf+h
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=KEl8KL/Tz1inxRhzX1ElgnKVbPfGcI9QPS7KaAaiS2I=;
- c=simple/simple; d=packett.cool;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796635215; v=1; x=1797240015;
- b=ETGVIf+heqOroZrYlPhRKLmRe5g8Kvseoudkecm5zRgbYSNdcxdfO2bDdo9Rkg7uIB4SS7kG
- v3ddLjT9uK3eDhAXZWm9rDejENRgux4ECtHXII104Df7ZDJms3xjV5IOL0GopwYHWhGkcC989+X
- v9Fn2SuuSfCB96ci62N06Tva7b72UXsrm4bfb0w9ugbD078IQmg9W+cXtyzEuV7znYc9lHV+nuZ
- lje++1cIWOwADdomTzsgGd2uiKeyILsMdIVZG2u4fH9ycFOoiFwlLrgntSf6BstaBY0/qfzH0Yx
- nFvQGuGSQLcfJAf9FNKuHiinFepi2eM1KjgQak13c+SFg==
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id a1cd58189c84564b;
-	Mon, 07 Dec 2026 09:20:15 +0000
-X-Mizu-Trace-ID: a1cd58189c84564b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <24644524-68c3-45f1-82ac-2a3249c907a4@packett.cool>
-Date: Mon, 7 Dec 2026 06:20:07 -0300
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DZNqX9Rq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QhxNDD85
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76kT9K333873
+	for <sashiko-reviews@lists.linux.dev>; Mon, 7 Dec 2026 09:20:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	pzPKVX4uGKhv3TuTm/BwuZZ7P7YjfZPzxEJKnZGLQa0=; b=DZNqX9RqN5mx1iha
+	WDuaJN6f5CgQdiZGftms8zOrJr/ekj6jSMYhC6idHpEHntAn3jQW2tASjD+gWR8U
+	LjmAH1I1Nob4oifk1t2EAzqgrV13/XvSoIjPmD5J+NcNguW+lEYAAMWC2ifCAYKj
+	EPYqTnAqDeilobeMBUZcpSNIWOipUsjPe/L5g1ZwdsTREFatsdHmKfgqPU6Xp5d5
+	9W0qle/X1nDliPfQklZU+M4IqP8WxByrC6jqa+KVi2QbYNyhYr/kDNNXo9M+bBWy
+	3gFPevfYt909CxLB2sRGTm5W1Z4ehpWf57TB3lU73W0nLlJBmnatRKPfVVa82g8Y
+	P1pztg==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdqt9gsaf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 09:20:39 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f05b674e3eso30791185ad.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 01:20:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796635239; x=1797240039; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pzPKVX4uGKhv3TuTm/BwuZZ7P7YjfZPzxEJKnZGLQa0=;
+        b=QhxNDD85AL8Ilc84udvVUMiZS9Ig0U7xEiwibzUuKbGzm9PzFXWNYym0SpXDvi3THT
+         3vDe04pN7tbMl/fv677TOJFefBpCDNYbpv6e1Ueipsk+WGaiZlGEg9YX3JLzQRu1FihG
+         hlmmq2oo6lolAuMfmOVQoJr8bQzqMBlYR5IgcQwLGms5NkZovTDx1QeDSM87vkwNXfpD
+         BqejYwiTLzByXFvy2y6F2Rf7IcDh13eQ8hkGdm9mspb65/M+uL4cDMVaoVNnmGGyDRAf
+         Nhk43wxL3feEOKuYf60hkTLq152AwWtw7Nr82uafzkUHcRwbLIg22e+MxFOhkwoYhVtr
+         j2fQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796635239; x=1797240039;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pzPKVX4uGKhv3TuTm/BwuZZ7P7YjfZPzxEJKnZGLQa0=;
+        b=OzYrvFYFAoOxluZm/V/BU/qNlrmnP5JraVECuOKKtqhu78WQ4nnxdPJAsZYjK728TX
+         sboRL/hMkh9T98Tx/JzePtUblHenfUCM8Ri2JsJjW8ECH8npSMk3grcQ4vnm0k3NgipA
+         zq610WUvQhh+HAtDYtAp55AYikrFNGL4tL4v48Nk4RjUVQdiMCV/K/cG0CtMynE8x9LW
+         +lEnbxydBSmfso9GjG+2fnTYjKnbdLLDcTyNlRKX6hoKcNLWqaW5hobLnNa/bn3AJbGb
+         rdd0/9hV0LyFZb39T3hUB0fmO43Bl+PJU7Xu9uPsbdV8JxpaxvZvekLvAUYJKI1BOrii
+         wASw==
+X-Gm-Message-State: AB4q+uFE+mGrY5qD8WFV5Ph8khSn540cgLBX6P2UMr8otS+wwLs0gVSt
+	GMjUctbbeZbGW2ac3aJgXQKVjBkbp05UCRK5lqTFu2hh/Qs6Z0Clj1+A86C5FEE1cT9sq34SmKg
+	lTvtj+MMJUTzTlsWWM2zyL6fGYoFuTcah/x3Duvn8XFCYXw47DuBCcFfxFkcEzZGJFzoAjr6fJz
+	KfhYM=
+X-Gm-Gg: AZFdTZcI3z+5MxF9mKifIr4ZAjUArfvODsVV0FPa7OY4am/1KdjdBqXb45WTUQW4qDu
+	rTUT1GbgcdmZOpXmTGK2vqlsYNVhguaAERIWYUCyn8vSvsou8y6W1PLOTErJYP2ymYlA+pvpYRR
+	fnUVbvf20jQ42kA87sBacMNljTObmsjz0IxZJpKxsT3z+HHeGX9euAz/M/DiwoUeayEH95k3UXu
+	WTFeMS41ZtgjNXh2UgVwJait3OaBItoq4ELpTNWMlvXVimHzXuNTsgmeoYYzntDURMwga/5Jjaw
+	ApL2CM5cdBms9L2rugg+8TWYS7SQ82QZyp1aFa2KXju1G51USaDDZYdITs+FAQc0tgXrC8roZuA
+	hyQrspevwhmJfWmgEm4S09J9Avztvj+uVIoM5jhv0CGOIP1P0YeqfxHjcaaGIor8aZKLVmHvon2
+	8XY2Yy2zSct+lMephTgX5kNX8ifoqXGlnIWA==
+X-Received: by 2002:a17:902:ec8c:b0:2f0:4fa1:9661 with SMTP id d9443c01a7336-2f1ba12d51dmr96575555ad.18.1796635238827;
+        Mon, 07 Dec 2026 01:20:38 -0800 (PST)
+X-Received: by 2002:a17:902:ec8c:b0:2f0:4fa1:9661 with SMTP id d9443c01a7336-2f1ba12d51dmr96575345ad.18.1796635238384;
+        Mon, 07 Dec 2026 01:20:38 -0800 (PST)
+Received: from [192.168.2.85] (mx-ll-171.5.52-41.dynamic.3bb.co.th. [171.5.52.41])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b798d2efsm45468345ad.73.2026.12.07.01.20.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 01:20:38 -0800 (PST)
+Message-ID: <a0118a44-b1c3-4539-9107-6cd8247c4c4b@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 10:20:33 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -61,59 +115,69 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] arm64: dts: qcom: sm8150: Add BWMON nodes
+Subject: Re: [PATCH v2 5/8] drm/msm/hdmi: Add HDMI for Eliza SoC
 To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261207090656.158494-1-val@packett.cool>
- <20261207090656.158494-3-val@packett.cool> <sashiko-outbox-253678@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+        linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+        vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
+ <20261207-drm-msm-hdmi-eliza-v2-5-844fad3d958d@oss.qualcomm.com>
+ <sashiko-outbox-253356@kernel.org>
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Content-Language: en-US
-From: Val Packett <val@packett.cool>
-In-Reply-To: <sashiko-outbox-253678@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+In-Reply-To: <sashiko-outbox-253356@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfX9OiXYncEFUrD
+ KaepgSmYJ19q3H0vsS5X+ej1eiIUhhdCMTsT2iIiW8b+SO0cjStiEY64jmV/Ox/4TSuMotztAzE
+ cbvp3SOMKqj9Nz3+/oyeILEa0cDnNbVWiWgHBNpq5HRpJcMs3gEl5V2rpktw85aGS6SmjloaBCN
+ Zo9UK3EIr6iGWbgt78V70bxxWFRgHwJkVPPJinpIcV/hYU7WKN5pLHaAeU4UbYtQ01Ze5fh4GhR
+ EFWypCRM1fGETn53Lr1i4JR/DV+R3SfqZglVeeDk506X5YMstBL2eeefldacaRHq6c0Qe4yX92L
+ hXmi7HUSJgVZq9P7rKdSVlnWtImPhh8Mwd6XqGZBdvWeJ/RTvJ677OnE9rLuV6bVmNfyIWKZ/E2
+ /cWnPOVhaNATeqlDpJDRpg0WNQ7STxlSw81egUB9z/smVu7ITleAdtRUVyRl20gFz6fjx+6x7gP
+ Vvfdq6tZN/RnnPVNxKg==
+X-Proofpoint-ORIG-GUID: efj95G_XWKpy6AV_NS-sEk7qSR1a3aT5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfXwRPSwZKhOYQp
+ noQYPrLBSqPIA5FcD6W91qNxauRTB+YN4mFJQLhx6ndHljvoBNW3yqihoIuhcRxqnXqYGqqS7zl
+ DbLjl2p0hkROc2w6cEP5Xaf3pCS+r/0=
+X-Authority-Analysis: v=2.4 cv=eoBKXYpX c=1 sm=1 tr=0 ts=6b167a67 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=xlTNmU7augWXnt7T9n0q3A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=VwQbUJbxAAAA:8 a=bnVPhv4hEBaIJJHQna8A:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-GUID: efj95G_XWKpy6AV_NS-sEk7qSR1a3aT5
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 priorityscore=1501 phishscore=0 adultscore=0 bulkscore=0
+ spamscore=0 impostorscore=0 malwarescore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070026
 
-
-On 12/7/26 6:18 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] arm64: dts: qcom: sm8150: BWMON nodes placed out of unit-address
->    order
+On 07/12/2026 06:26, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 8 potential
+> issues to consider:
+> - [High] drm/msm/hdmi: phy_iface_clk rate conflicts with read-only Eliza
+>   divider
+> - [Medium] drm/msm/hdmi: mishandled negative dev_pm_opp_get_opp_count()
+>   return
+> - [Medium] drm/msm/hdmi: unlocked hdmi->power_on read and PHY/clk race
+>   in mode check
+> - [Medium] drm/msm/hdmi: clk_round_rate() skipped when hdmi->power_on is
+>   false
+> - [Medium] drm/msm/hdmi: OPP vote leaked on clk_prepare_enable() failure
+> - [Medium] drm/msm/hdmi: unbalanced clk_disable_unprepare() in
+>   atomic_post_disable()
+> - [Low] drm/msm/hdmi: incomplete commit message and mixed DPU1/HDMI
+>   changes
+> - [Low] drm/msm/hdmi: unused pll field added to struct hdmi_phy
 > --
->
-> commit fc1b58fd233b1075f455fd223004ac5435525995
-> Author: Val Packett <val@packett.cool>
->
-> arm64: dts: qcom: sm8150: Add BWMON nodes
->
-> This commit adds the CPU and LLCC bandwidth monitor nodes and their OPP
-> tables to sm8150.dtsi.
->
->> diff --git a/arch/arm64/boot/dts/qcom/sm8150.dtsi b/arch/arm64/boot/dts/qcom/sm8150.dtsi
->> index cef84fc3da3e1..78f428ce74ff1 100644
->> --- a/arch/arm64/boot/dts/qcom/sm8150.dtsi
->> +++ b/arch/arm64/boot/dts/qcom/sm8150.dtsi
->> @@ -1831,6 +1831,106 @@ mmss_noc: interconnect@1740000 {
->>   			qcom,bcm-voters = <&apps_bcm_voter>;
->>   		};
->>   
->> +		pmu@90b6400 {
->> +			compatible = "qcom,sm8150-cpu-bwmon", "qcom,sdm845-bwmon";
->> +			reg = <0 0x090b6400 0 0x600>;
-> [ ... ]
->
->> +		pmu@90cd000 {
->> +			compatible = "qcom,sm8150-llcc-bwmon", "qcom,sc7280-llcc-bwmon";
->> +			reg = <0 0x090cd000 0 0x1000>;
-> [Severity: Low]
-> Should pmu@90b6400 and pmu@90cd000 be placed in ascending unit-address order
-> before dc_noc: interconnect@9160000?
->
-> Documentation/devicetree/bindings/dts-coding-style.rst specifies ordering
-> child nodes by ascending unit address.  Although
-> system-cache-controller@9200000 is already out of order here, moving the new
-> nodes after sdhc_2: mmc@8804000 keeps them in the 0x09xxxxxx region of soc@0.
 
-Yeah I "glued" it exactly behind system-cache-controller@9200000..
+Ack on all, except pre-existing lack of return value for
+msm_hdmi_bridge_atomic_pre_enable().
 
-Hard to decide what's "better" when existing order is messed up.
 
+Best regards,
+Krzysztof
