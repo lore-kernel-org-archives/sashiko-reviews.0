@@ -1,176 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.12.6
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796628839;
-	b=v9GCU2llPLnRsTfsiVU8IPT+z96QbntXww2Wayy0KCF3RlynEQxc3HMxj8FodeADBg6M
-	 4QZ+dwB7EDOkgoY5X907OHyEnyT+yMi5EOxH9+xrqYbkJ3RF2O61+gPWljVHTBZ5BeooJ
-	 73z7v7um6zstNuDjKeo+rCRkrXc3onrqEmtz9l8ltnSvM5H5dBcTiA0f0P6FZx2hhpolD
-	 1slJScLP26prhFb6adKNAZJt1T1WIbTWhsXXBekx9Oo794cDL07HUVOul0VXgpkEeKGau
-	 MwycOM4KJOzevloi1sk6S1SMSMoslafRGiYwlOXPojJOCgnHWpwFICFBGWd/4aqRxIQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628839;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Ip8H8h0XycBImsUyzWiWhgT5mN+0w4MeGTMwbovCNdY=;
-	b=lWLqnvQPHuGb4FJuYZ8g/QER77MB7ib7BYaVaPZEueLQdZo6Uzu6AG+TTsjO+VRNtkoh
-	 B+F4Aig8z4h7Dji81SUzpIf3NRDcl8FR7NWjRTihHQLIERQzH9K0Byr2Q29UC6gtWBz05
-	 RX4eokyBJO/9xVrpesRQfbCyUUOSbDLcY8TC+QGoHXVBgih742PgBwE/nhKnZ/VnCJ8tp
-	 k2Z6PgVk7pub+KI4eMEfmFcRjv9owc1NgDdmOrIR7m3EeoRjz+WpfCHkP0QOfVRh2HmGM
-	 4OpUZTkWHi/CU5Zcblbm/rmJ5zs6wlr3X8Da4uj7ADQNOjOtyVKY0mGsQTIeB8azF8w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=GGtXFv6V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.12.6
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azolkn19010006.outbound.protection.outlook.com [52.103.12.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796629003;
+	b=o5TQBUkqjILPtDedBawhP9AgMOqOqJU2prsLp/Bnf6KvRNX6NOmptoOZ/f1FjlsfIgYE
+	 qP4Wj2jXiZjiRiRNeleLV7WNsBK3EXSaOwyDGIO3r3BgbxSkpohfCbChcQd1ujbHFrl+E
+	 pga0mpDK6oIZenDTRi+FM7bbaD0HRIE7R1b+aVL5lbXkgwObrIUhC220yCmG4XP+D1pdt
+	 6t5et2ofWYqiK/MFUNQmhvW4Hk7UwW2gmU6J/tiP44bWoVnYPOPNhbSwnet9tc/KS2non
+	 vS6tBiJsuN/oTHQiqYd+FdKUaEPIsuLtvLG7trXEc1a9LI+KHJU0PJdjC3XrYj0hmxQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796629003;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8UXPvPq4VlLWqnj0QVJce2dBa8FicMojiDl5pbgB4kE=;
+	b=B6GFtiEZ2+Ps62KzgTkxIN1/UEofR47FgXwnIV3AcEJ2+yLoEpN1+lSkMFZfo01c0kOj
+	 kfSnrMnnUNDwQ//l/IyM/F4iYVGkaoEJCuaW5LMiHPo0N9e17nR64cCfbWiqUJ2v1fRca
+	 c+v8UHmnI9vx0jyUtsKmxeyETGFplNxooIEh9RU9H7BIOQ0LnNmX2lRTt2jgde1GtOsOW
+	 MWsQnT28TwsvZaoVT8pUvdul71mMXkL/Jyw/v7tZ6VdKOAO+off652qf9RvcwG2P4yhzq
+	 Z6Fip9tN2Hw2TcV1vtg/TdCdj70GE1TcUNmiQzZtGFC7g/a9BFKOo7avdkPHPkv0H/w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ClVk4lTG;
+	arc=none smtp.remote-ip=95.215.58.19
+Received: from mta1.migadu.com (out-19.mta1.migadu.com [95.215.58.19])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C27D606A338
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 07:33:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C27D606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 368D4606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 07:36:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 368D4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=GGtXFv6V
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=igD3JfB+XEOx4UtGjqPy932mu8hXzhfe0x5Ctun3lD1jxW8P48mD+59TqGsZaI9F4YEOZbu0LCSZ25B4F1xZjevWP0s1InkBO2BRu+BQ8iLfFN7k14zZDDfPu9u6BU8g9mRi9mk1U6xqjJIKsQ8YdAZ77Q+dj23min+0jTHtZqjkUTpF4Osr1W1tdk6gUzn+ISk499pDI8Fzwnjr2AHrt14sVjubC7++nM5bHUa7kvRjW5EpWyyO4VLJbSWOcZWcXqW7iSSRmTvGCvxd2WEw10Uh2ZQdZ5OIu0QMVMKePRRKQE9ViBfDPiB86C+nGv2E2UXwSgnHbmszajGPidmy/g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=Ip8H8h0XycBImsUyzWiWhgT5mN+0w4MeGTMwbovCNdY=;
- b=eDOBr6YITnnGST9igc8G6M9kL5pY+HqIWf5Q3fme9IJn29QgX+++ItBtgyuV/efp3Kq3CZQ7CTzeHukjvBGXuHRkyNXvntHknTwePwACUpDSB1qKB3NvKrBMMB2gJCjmABpC4CBvVwPFSBQa4eI09ODFF0U78zuyjamGtaXh4eePzpMRfmnpIb2e/VY6+oNDe4VjWGIOsRO9OJxOeAt2RqHT4nPqswFHnfhRPO3KH35MJ1fXXgQvpgMhE6gBI30GKFBP7A82qkLvDP9s/9iiWdRvJYup0iRygIeiDEUZ34fMDKsv7tvuKaGilIf97JVXaJFAtFpOsf0BppeHYSiC3A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ip8H8h0XycBImsUyzWiWhgT5mN+0w4MeGTMwbovCNdY=;
- b=GGtXFv6V+GWdMgMNTcPZhFuPph2tWduCwCmCr1M9MM2QGyWzgtG/2i/1Blpvlj3IEVOyolhN4wk1pSsOu+8Pp8JXqKsVHYKr+N5MxUTqKZ48CXomYi9G2dnQncZNFqbR3Omi5UEzgnBnTwuK1ZnIyTjQ78whZ1YlO4YzdtSZxfpbimtH1hTERFFsvfVYtCpmejmFQ31HCNF3ZfdK23o1aDcl9ALCyfmFYpwh8i01WtpIQrBsWwk3og1NPEuCwvQqChIZOtZy80mBdCvBFlBjp67J9bxhFYoAeChd4Huhg1MPnd9geO2F3pUVE54nCVsZX4pfFv94WgKF78rnpkIjSg==
-Received: from BN6PR05MB3281.namprd05.prod.outlook.com (2603:10b6:405:40::35)
- by DM4PR05MB10196.namprd05.prod.outlook.com (2603:10b6:8:180::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Mon, 7 Dec
- 2026 07:33:55 +0000
-Received: from BN6PR05MB3281.namprd05.prod.outlook.com
- ([fe80::5b9b:67c7:5397:c42]) by BN6PR05MB3281.namprd05.prod.outlook.com
- ([fe80::5b9b:67c7:5397:c42%5]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
- 07:33:55 +0000
-From: Yingjie Wang <x-professor@outlook.com>
-To: "netdev@vger.kernel.org" <netdev@vger.kernel.org>
-CC: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
-	<willemb@google.com>, Simon Horman <horms@kernel.org>, Binbin Deng
-	<18983559317@163.com>, Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko
-	<mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt
-	<shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, Tejun Heo
-	<tj@kernel.org>, =?utf-8?B?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>,
-	"cgroups@vger.kernel.org" <cgroups@vger.kernel.org>, "linux-mm@kvack.org"
-	<linux-mm@kvack.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "sashiko-reviews@lists.linux.dev"
-	<sashiko-reviews@lists.linux.dev>
-Subject: Re: [PATCH net-next v2 3/3] net: multicast: account device records
- created by sockets to memcg
-Thread-Topic: [PATCH net-next v2 3/3] net: multicast: account device records
- created by sockets to memcg
-Thread-Index: AQHdhJFYFw2pwKHnR0qT5f7iI6n/5g==
-Date: Mon, 7 Dec 2026 07:33:54 +0000
-Message-ID: <20261207073347.3260473-1-x-professor@outlook.com>
-References: <20261205081856.2229881-1-x-professor@outlook.com>
- <20261205081925.2230129-1-x-professor@outlook.com>
- <sashiko-outbox-252269@kernel.org>
-In-Reply-To: <sashiko-outbox-252269@kernel.org>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: BN6PR05MB3281:EE_|DM4PR05MB10196:EE_
-x-ms-office365-filtering-correlation-id: 2c04e2a2-3b39-454c-7665-08df543472af
-x-ms-exchange-slblob-mailprops:
- a+H6FLLcF3oArmUeIqZHaFYD1WEyA+laSNSH64zWsMBuNZNI/fQQm5prVG348LqBXx8WGkgp75fSVgyEBEwWgyKokvtCo7h9Us0KNdzZDSEYgGy2IVGgQuLhe4N+8JfcdZwM7l63TjdIdKEatjbOpCTV9fIVTsUQxlQqnYvK6Ph6PY0mrEEt2fDhNBfaN2/ezntk7rnwgijtm5OZ7vrcqvRtTlI5scGrFDM9wbWb7M4IwUjKKIdzT4ySNrFIHbE3NRFxjmxxE4HXdRx6EQlaxbQfLMXZESRsvajuptOrdetdbCwmc1baHZLuHuS4Akz0zsEJQHR3hVGI9sLh10TjCF0uAwrxXuoBrlRdTS0ioYDd/gNjFmDKmmosyFG1Z7RBq/eCr/aMYps6zyOdavkOEAosQFuFLCEQsQbGKHbHyjjuzqCn2j9jAVv6z7rQvJBiw0wCL3witfcNkx0D3vni28R75z1B1KLHsadxgsEGoLPGn9PWsqujICiZRJ8rxwhUtoOISzF0aW5/giNBc+RH557J7d0vOg9hkJsZwlYIBxRlaToYvkdWiXZ3rHcK7bEwQiEE8f7Qwri3CXgkt/rdyall3eaPuLcMUZcdlWcFPsTgV6mKkoJy2TCm7g/kJoBAzTTcnu9Vjk49JmXopCKpoFWIFN8BrLgHGvkCRwnPCES0XnpRNuoCmBPqblLL/ZCZc9MgXoNo0GCJcTf2S35uNTdwCevypAbnikSOiBC9uT23vlrO7u48EznS9pLnDEYxWOAk2aMl6UZiKI9LT0CVEuclni7f22d5ZBNjSyPeW/XVQxA6pEbeQlwjegV+KMEJ
-x-microsoft-antispam:
- BCL:0;ARA:14566002|24021099003|31061999003|10092599007|25010399006|51005399006|4140399003|12121999013|24121999003|11091999009|21061999006|22091999003|38102599003|8062599012|15080799012|8060799015|19110799012|10035399007|1602099012|40105399003|26121999007|102099032|3412199025|440099028|4302099013;
-x-microsoft-antispam-message-info:
- =?utf-8?B?d2J5VFM5cGlaWHNpanVMZnZWb1ZoR3lqNFQ2eWhRZThwaU56eHpHQk5KS2k0?=
- =?utf-8?B?RTQyNUVneWVxTTF4cWtvMjJobjdUV09mamgxaVBBNzRmRUZ1Z0pZcmlsR2RW?=
- =?utf-8?B?djQrSG5hN1VIUG45N1NXTjNaUDNTb003dzBEZ1ZiMzI1c1E4ZEd0dWJueFhT?=
- =?utf-8?B?VG5iYkU1UlZNaE8rVU9MK3EyWktub3NOamVxSElxMnEzTGozQm5rbGdBNVNG?=
- =?utf-8?B?NEdjeHFMUzRCeFNaSkxZbllNZmQ0cXppTzdISWVLV3pyVERRRTRpS3JBRVhD?=
- =?utf-8?B?RkYxSEt1UjdkbVU4M01ZcHZ1T0tBRTNHaDNiU1Z0SVYra1djY2dMQXJBbXYz?=
- =?utf-8?B?ZE1YNG5yRFZMRFR0ZjBEb1V4Z3NxRTQ1SkNyakhjbnBhNEZBMTZuNEpaUlJF?=
- =?utf-8?B?WXF4cWJJL09MMzdXZ2kzUWdVaHhzaXJHM3dSeTIrTTFUZ29RbFhUNDZqdmth?=
- =?utf-8?B?R2ViMmtBUno2cmZONVhTWmxqU2FLQ24zTER6MUEyN1h2LzdoeDJ0RkY5Z1FU?=
- =?utf-8?B?WVhZdzhETkh6Q3lOWmdqTDZTODBKb3p3TTkzejBuTFJHNXJhZzNGbENONDVa?=
- =?utf-8?B?dVNMeDhZWS94YmV6TmtJTjZpUGp0WllML0RmeU1hTlVaZWYvdDUycGlMSmNH?=
- =?utf-8?B?M3R4SGZsM2pia3YxV1lLd3hZbkJKU3doYTdWbHpEZ1RTWXk1RVYvSy9NOVUw?=
- =?utf-8?B?byt0TkZnVktYeUx1SGxHQUp1STJPYWZ0b2g5b3hTWWt2SFl6dE52MEFQaWg0?=
- =?utf-8?B?ZXZON0tJWGxwUktrcVhBQ3o1UGZkM0lSYVJ5dW8yZXRxbktwOGhyV0pPVFpt?=
- =?utf-8?B?dHlDVG5mVXdnOC93UWRVVzNQZFdlT3JidEJHN1pPMjhUaFFBZWNyeFJLb0E4?=
- =?utf-8?B?Z081U0MrOWxWM0tHY2xnRWlPTnYxUUNKY213ODRnK1B1eGwvdFV3R3dpTlQv?=
- =?utf-8?B?TDJXNWVXMytxMVlrYzhHbXhnL05YaUVnQXcxN1c1S2ZsV01peEVQc2o5TTBL?=
- =?utf-8?B?MzdKRGNzMEpHWU5pUjhSbzU3VENjaERvRlFHK2UwaHRubFZHK1NrUEhWWFFj?=
- =?utf-8?B?ZmVnWE9nbEliVGhXQ29FdmhrTXlkREszS3hNTnJtNjZZYmpDZ0RmZUoxMm9G?=
- =?utf-8?B?aE9VSVRyenFLVTJGaFFGWTUwNytmK2p4NDV3d3BzaVZaUTRWa1dLUlpDL0tz?=
- =?utf-8?B?QW5VWndBYndxSGhFNDRqN3RtU0JNUHMxWVFYUC90ekJza3o1VEZLemE4YnAr?=
- =?utf-8?B?UHJ1d0NZdGJKU2VKbnJVWFd0TGtGZWFoU2ZhMUNQWFJ1TnBvVzFkY1RFbGRJ?=
- =?utf-8?B?RlBZR0pCMVMwR0RDM0tVS2JGNmhOa3F1eE9jR3o0aWJUMG5tY05BMlg4a3JV?=
- =?utf-8?B?c2xYRnF3QUJQTVFydFdrSFNJV3FlNTVWeUh4anZzcnRqdzlRUFB5T2dGNlo0?=
- =?utf-8?B?bFlDUm9KdHN0NnRUQWJPMWs0TFNqeDdyVkd5SUpIaTZQUXNFRisxV1Q3ei9v?=
- =?utf-8?B?WTVNUjdXcndLbFZITDlic0g4c3h2aHJzdFZ6QnFGYlhzWEdReUpFNnprZm4w?=
- =?utf-8?B?RUVVK0JXcXhoTWxyOC80QnExaVVsTTBIV3E0MThSNWl6eFUvMlZVSkR2OU1S?=
- =?utf-8?Q?lioMyweMRN0odpDfXjz90qD7sg5Vmw52qO7GCLPvZDfQ=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?bHZZdVZCeTRIdFRRZXdGTzlzcGM1R1o1OWl6T3dYekRLb0JuSDNFaHVXQjBj?=
- =?utf-8?B?VjMrNHkrbzl3czA3MW1pczZManFpNmUvUGxxdktQaldjUXFHY2RLdWdReTNJ?=
- =?utf-8?B?bTVTZThBdDk2ODhjNXBPMmtPQTQ5TmMraCtnS1hTNTZrb0lvbjY0cU5KRTRO?=
- =?utf-8?B?aFpDcWRlK0dDR05KZkNUdDhUUmJra2dZcjFFVitTQURrT3l5TG9tSXg0WUE4?=
- =?utf-8?B?QWFSZjR3M3dKc2doays1RHQyeWRLMCs2QzdjaHc3cVkrRTVaVTVIYWdwSEVC?=
- =?utf-8?B?S08ra083c3pSOUh3U0VvYjdtem9CNmdyVm4vbVE0ZGswemg0TWh4T2RmOVhG?=
- =?utf-8?B?TXRWVWZ4OG85Y254R1AvTzI3THlZNHdvTlJTTWdVMU9UVERvbDdyZi84RWFB?=
- =?utf-8?B?bHQ2YmMwUm8vVFVndGJGZG5OWFo1NVdmSDZFd3Z1Q25VdGRoK3YrZlNWU2x1?=
- =?utf-8?B?M0MxNUhJVHBKRndoODlQdFlKOE5wQUgxc0p3aWZWdGk4VHB6djkySVBkQWZn?=
- =?utf-8?B?VWZDOXNkcVdhTjRhQWJPSlcyS1ZZNEp0QThHR1lBanY4eHdlRm5pR3RiTGUx?=
- =?utf-8?B?Zk1BdDlhSWdtQmMzdThEemM0Q3hGK2czcFNTYmg3b09xdHByVnpBczkrRkpx?=
- =?utf-8?B?a2FlWEowREZkYUx3WTEwM1VFeDFtYUpjTG9iM3d6SVluNVl2TmdhZDBnOWJ4?=
- =?utf-8?B?RERrU2NlcTZrQ1V2ZTdzeXhpSmV1Y1FSYU91dlYvcUxGVlJQSkJLWk8wczFx?=
- =?utf-8?B?MUx5d1dabUM1djJzNFJJME82RTNSUndVL2xZeHJqVHp1WUpGSGVtN2hUM2FU?=
- =?utf-8?B?TDVpVVgwRzB6ZVlIT2pMamhKcDFZUGxJeE5lenZEUVlQWXU3SGRVVVJSdVpl?=
- =?utf-8?B?U21jQTlXM0ZkOVZIRGIwcWVWNmQ5MUFFRCtPSGF6SmE3K2VERmp3dGtqRHpO?=
- =?utf-8?B?a2IrMU9VVmlMR013a241QjVUUm5wUjh6YytUdktaM2lxakZUREtuM0NLTjNs?=
- =?utf-8?B?UlBGMEc2c0RpZDJxTU5UOG1LWUYyTXlLRFlsZTRhRVp6OXVzQVdtbS9MTGNP?=
- =?utf-8?B?cGZVT1F5endPUmM0Q1FJRzBCbEhvN0E2QTRoYmUyVjR6bWl1TmR5ZStQL1ZJ?=
- =?utf-8?B?YXBqSXErR2lLeURCZG92ZkxtcncyaVpIVGhDZ1R5Z2lSdmFpU1pmd2pYU3lM?=
- =?utf-8?B?Rk9ETEozQ2pxelJ5QTVUQ1RNdWptMkRMZFQ0UTljSW8rVWtvd0NPRU1jb0xI?=
- =?utf-8?B?V2QxK0tVVURCanFPYVNBdVArVTkvaDgyZ2QzQ3RVQy95N3R2NU5DMzZhNDVB?=
- =?utf-8?B?dVRoS2xjeSt6YXpwQXo3QVduWUlOdlk5dXBxWDh4WktzZm55ZkFkV1dZSDcw?=
- =?utf-8?B?eE1HRXRJYkd5SFhNNWNXekxYTGlwVWsvOVZMS2o5VE5XRVRKRG5ycnZYdjBL?=
- =?utf-8?B?K3lZMk1yTk5TVXBNUy8vRG1velZZMXRCM3BXbXdkRGhKUTlqWmZneWlUVlBq?=
- =?utf-8?B?WmEwNHk4Z1JOR051VGNFc1VPYm5OTjJGUEVhbjlKY0lmVW5QWElqd0R0dm4z?=
- =?utf-8?B?Y0E5TWdlekpwVW4wbFFVYURZWW5sSWEyWHlTM2ovNE1sOFRJR0lQMWRnV3JT?=
- =?utf-8?B?QjQybi9KdjArS2liVzF1OCs1N2VpY1BPVHJUUUk2QnVBTFBDRWpmdVRkaGRC?=
- =?utf-8?B?K0o4YjJZMHAxQ1JaZGlNbXBFMVJMTzlzMlZzcEVPclJZYXFUcklmdWx0T2hU?=
- =?utf-8?B?U1JicmRkTU8rMmpxQlFtdFZyb0lENVVVNG43ZkJRMzdGSHdCakxpZFM1cHdT?=
- =?utf-8?B?ckVGbFh5RzJaMExpb1lvSmJwWnFQeUFySHdnUlE2cUlxakpPM01BOHloOTYz?=
- =?utf-8?Q?quFIeXDbtc4Yc?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ClVk4lTG
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=htz6Y1aXVhpa0oaP3p1t2xG5ImgjKaXXBp44LNGNHok=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796629000; v=1; x=1797233800;
+ b=ClVk4lTG4eutaimFXkFu5VYUXZX9LFTILgo/wOf+pCBTpfrCc3Xj60s5vBI+/mFVo3VhZ7Dy
+ dGpF8bTyIL5ama+Yr9t8xBurIlWnIYrD07sJvuhdo2wVBBmpbY2xDfVgFmaRjV+4C1cwUescyKG
+ o3CkBBrlEciV+boXqOqQ6sOE=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 9f42b398c935b850;
+	Mon, 07 Dec 2026 07:36:40 +0000
+X-Mizu-Trace-ID: 9f42b398c935b850
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <bc38e8f3-c40c-4f06-9425-b26a82b51d25@linux.dev>
+Date: Mon, 7 Dec 2026 15:36:32 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -180,57 +58,181 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: BN6PR05MB3281.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2c04e2a2-3b39-454c-7665-08df543472af
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 07:33:54.8652
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR05MB10196
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 05/13] cpuset: use partition_disable() for remote
+ partition disablement
+To: sashiko-reviews@lists.linux.dev
+Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
+ Waiman Long <longman@redhat.com>, Guopeng Zhang <guopeng.zhang@linux.dev>
+References: <20261207030509.3673785-1-ridong.chen@linux.dev>
+ <20261207030509.3673785-6-ridong.chen@linux.dev>
+ <sashiko-outbox-253217@kernel.org>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <sashiko-outbox-253217@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-VGhpcyByZXZpZXcgd2VudCB0byBsaW51eC1tbSBidXQgbm90IHRvIG5ldGRldjsgaXQgaXMgYXQK
-aHR0cHM6Ly9sb3JlLmtlcm5lbC5vcmcvYWxsL3Nhc2hpa28tb3V0Ym94LTI1MjI2OUBrZXJuZWwu
-b3JnLwoKT24gU3VuLCBEZWMgMDYsIDIwMjYgYXQgMDg6MTk6MzVBTSArMDAwMCwgc2FzaGlrby1i
-b3RAa2VybmVsLm9yZyB3cm90ZToKPiAtIFtIaWdoXSBuZXQ6IGlnbXA6IEdGUF9BVE9NSUMgfCBf
-X0dGUF9BQ0NPVU5UIGZvcmNlLWNoYXJnZXMgcGFzdAo+ICAgbWVtb3J5Lm1heAoKQWdyZWVkLiAg
-QSBsb29wIG9mIElQX0JMT0NLX1NPVVJDRSBhbmQgSVBfVU5CTE9DS19TT1VSQ0Ugd2l0aCBhIG5l
-dwpzb3VyY2UgZWFjaCB0aW1lIG9ubHkgYWxsb2NhdGVzIHVuZGVyIHBtYy0+bG9jaywgYW5kIGV2
-ZXJ5IGNoYW5nZSBwdXNoZXMKdGhlIHJlcG9ydCB0aW1lciBiYWNrLCBzbyB0aGUgZGVsZXRlZCBz
-b3VyY2UgcmVjb3JkcyBwaWxlIHVwIHdpdGggZm9yY2VkCmNoYXJnZXMuICBJbiBhIFFFTVUgZ3Vl
-c3QsIHdpdGggbWVtb3J5Lm1heCBhdCA0IE1pQiwgYW4gdW5wcml2aWxlZ2VkCnVzZXIncyBsb29w
-IHRvb2sgbWVtb3J5LmN1cnJlbnQgdG8gOSBNaUIgaW4gMzAgc2Vjb25kcyB3aXRob3V0IGEgc2lu
-Z2xlCmZhaWxlZCBjYWxsLiAgVGhlIGNvbW1pdCBtZXNzYWdlIGlzIHdyb25nIHRvIHNheSB0aGF0
-IHRoaXMgb25seSBsYXN0cwoiZm9yIGEgd2hpbGUiLgoKPiAtIFtIaWdoXSBuZXQ6IG11bHRpY2Fz
-dDogR0ZQX0tFUk5FTF9BQ0NPVU5UIHRvbWJzdG9uZXMgdHJpZ2dlciBtZW1jZyBPT00KPiAgIG9u
-IGNsb3NlL2V4aXQKCkFncmVlZC4gIEEgdGFzayB0aGF0IGV4aXRlZCB3aXRoIDEwLDAwMCBJUHY2
-IG1lbWJlcnNoaXBzIHdoaWxlIGl0cwpjZ3JvdXAgd2FzIGF0IG1lbW9yeS5tYXggaW52b2tlZCB0
-aGUgT09NIGtpbGxlciBmcm9tCmlnbXA2X2dyb3VwX2Ryb3BwZWQoKSBpbiBkb19leGl0KCksIGFm
-dGVyIGV4aXRfbW0oKSwgYW5kIHRoZSBraWxsZXIKcGlja2VkIGEgc2libGluZyBob2xkaW5nIDY0
-IE1pQi4KCj4gLSBbTWVkaXVtXSBuZXQ6IG11bHRpY2FzdDogc2Zfc2V0c3RhdGUoKSBjaGFyZ2Vz
-IG1lbWNnIG9uIG5vbi1zb2NrZXQKPiAgIGdyb3VwIGpvaW5zCgpBZ3JlZWQuICBpcF9tY191cCgp
-IGFuZCB0aGUgSVB2NiBmb3J3YXJkaW5nIHN5c2N0bCBqb2luIGdyb3VwcyBpbgpwcm9jZXNzIGNv
-bnRleHQsIGFuZCBpZiBzb2NrZXRzIGhhdmUgZXhjbHVkZSBmaWx0ZXJzIG9uIHN1Y2ggYSBncm91
-cCwKc2Zfc2V0c3RhdGUoKSBjaGFyZ2VzIHRoZSBkZWxldGVkIHNvdXJjZSByZWNvcmRzIHRvIHRo
-YXQgdGFzay4KCj4gLSBbTWVkaXVtXSBuZXQ6IG11bHRpY2FzdDogYmxvY2tpbmcgbWVtY2cgY2hh
-cmdlIGxvb3BzIHN0YWxsIHJ0bmxfbG9jawo+ICAgYW5kIG1jX2xvY2sKCkFncmVlZC4gIFdpdGgg
-bWVtb3J5LmhpZ2ggMjAlIGJlbG93IHVzYWdlLCBjbG9zaW5nIGEgc29ja2V0IHdpdGggOCwwMDAK
-SVB2NCBtZW1iZXJzaGlwcyAoaW4gYSB1c2VyIGFuZCBuZXR3b3JrIG5hbWVzcGFjZSkgdG9vayA0
-IHNlY29uZHMsIGFuZAoiaXAgbGluayBzZXQgbG8gdXAiIGluIHRoZSBpbml0aWFsIG5hbWVzcGFj
-ZSB3YWl0ZWQgYXMgbG9uZyBmb3IgUlROTC4KCkRlbGV0ZWQgcmVjb3JkcyBhcmUgb3B0aW9uYWws
-IHNvIGluIHYzIHNvY2tldCBvcGVyYXRpb25zIHdpbGwgYWxsb2NhdGUKdGhlbSB3aXRoIEdGUF9O
-T1dBSVQgfCBfX0dGUF9BQ0NPVU5UOiBubyBmb3JjZWQgY2hhcmdlLCBhbmQgbm8gcmVjbGFpbSwK
-T09NIGtpbGwgb3IgbWVtb3J5LmhpZ2ggdGhyb3R0bGluZyB1bmRlciB0aGVzZSBsb2Nrcy4gIFRo
-ZSBjb3N0IGlzIHRoYXQKYSBjZ3JvdXAgYXQgbWVtb3J5Lm1heCBtYXkgbm90IGdldCBzdWNoIGEg
-cmVjb3JkIGV2ZW4gd2hlbiBpdCBoYXMKcmVjbGFpbWFibGUgcGFnZSBjYWNoZSwgYW5kIHRoZSBz
-dGF0ZSBjaGFuZ2UgcmVwb3J0IGZvciBpdCBpcyB0aGVuIG5vdApzZW50LiAgSVB2NCBzb3VyY2Ug
-ZW50cmllcyBhcmUgYWxsb2NhdGVkIHVuZGVyIHBtYy0+bG9jayBhbmQgd2lsbCB1c2UKdGhlIHNh
-bWUgZmxhZ3MsIHNvIGluIHRoYXQgc2l0dWF0aW9uIGFkZGluZyBhIHNvdXJjZSBmYWlscyB3aXRo
-IEVOT0JVRlMKaW5zdGVhZCBvZiBiZWluZyBmb3JjZS1jaGFyZ2VkLiAgc2Zfc2V0c3RhdGUoKSB3
-aWxsIHRha2UgaXRzIGdmcCBmbGFncwpmcm9tIGl0cyBjYWxsZXJzOiBHRlBfTk9XQUlUIHwgX19H
-RlBfQUNDT1VOVCBmb3Igc29ja2V0IG9wZXJhdGlvbnMsIGFuZAp0aGUgY3VycmVudCB1bmNoYXJn
-ZWQgZmxhZ3MgZm9yIGpvaW5zIG1hZGUgYnkgdGhlIGtlcm5lbC4KCnB3LWJvdDogY2hhbmdlcy1y
-ZXF1ZXN0ZWQK
+
+
+On 12/7/2026 11:31 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] cpuset: partition_disable() prematurely notifies and clobbers
+>    prs_err
+> - [Low] cpuset: partition_state_update() races with
+>    cpuset_partition_show()
+> - [Low] cpuset: duplicate notify_partition_change() on remote partition
+>    disablement
+> --
+> 
+> commit b7f71cdd2a741414c7cab80aa77e393c9412d4a8
+> Author: Ridong Chen <chenridong@xiaomi.com>
+> 
+> cpuset: use partition_disable() for remote partition disablement
+> 
+> This commit removes remote_partition_disable() and updates its callers to
+> use the centralized partition_disable() helper, passing the target
+> partition root state and error code explicitly.
+> 
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index 86ca5961c1141..cf4716cd2779c 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+> 
+> [ ... ]
+> 
+>> @@ -2059,7 +2016,7 @@ static void remote_cpus_update(struct cpuset *cs, struct cpumask *xcpus,
+>>   	return;
+>>   
+>>   invalidate:
+>> -	remote_partition_disable(cs, tmp);
+>> +	partition_disable(cs, -prs, cs->prs_err, tmp);
+>>   }
+> 
+> [Severity: Low]
+> Does replacing remote_partition_disable() with partition_disable() emit a
+> duplicate notify_partition_change() for a single state transition?
+> 
+> partition_disable() calls notify_partition_change(cs, old_prs) itself,
+> while both update_cpumasks_hier() (which calls remote_cpus_update()) and
+> update_prstate() still call notify_partition_change() afterward using their
+> saved positive old_prs.  Because the second call arrives within
+> CGROUP_FILE_NOTIFY_MIN_INTV, cgroup_file_notify() arms cfile->notify_timer
+> instead of dropping it, scheduling a spurious second kernfs_notify() wakeup
+> roughly 10ms later.
+> 
+
+This is the same as the local partition path today. A second
+notification within the interval is deferred by the timer, not lost,
+and the reader sees the final state. In a follow-up series, the patch
+"cpuset: simplify the update_prstate() function" makes update_prstate()
+rely on partition_enable() and partition_disable() only, which removes
+the extra notification in update_prstate().
+
+https://lore.kernel.org/cgroups/20261101114206.2434398-21-ridong.chen@linux.dev/
+
+> [ ... ]
+> 
+>> @@ -3224,7 +3182,8 @@ static int update_prstate(struct cpuset *cs, int new_prs)
+>>   
+>>   	if (disable_partition) {
+>>   		if (is_remote_partition(cs))
+>> -			remote_partition_disable(cs, &tmpmask);
+>> +			partition_disable(cs, err ? -new_prs : new_prs, err,
+>> +					  &tmpmask);
+>>   		else
+>>   			update_parent_effective_cpumask(cs, partcmd_disable,
+>>   							NULL, &tmpmask);
+> 
+> [Severity: Medium]
+> Can passing negative -new_prs and non-zero err into partition_disable()
+> wake pollers early and transiently expose a clobbered cs->prs_err?
+> 
+> When a valid remote partition fails a root/isolated transition (for
+> example, prstate_housekeeping_conflict() returning PERR_HKEEPING),
+> partition_disable() clears cs->remote_partition, sets
+> cs->partition_root_state to -new_prs, and calls notify_partition_change().
+> It then calls update_sibling_cpumasks(&top_cpuset, cs, tmp), which descends
+> through cs's non-partition ancestor when that ancestor's effective_cpus
+> expands.  Because cs now has a non-zero partition_root_state and
+> remote_partition is false, update_cpumasks_hier() overwrites cs->prs_err
+> with PERR_NOTPART (or PERR_INVPARENT).
+> 
+> CPU0                                    CPU1
+> update_prstate()
+>    partition_disable(cs, -new_prs, err)
+>      cs->remote_partition = false
+>      partition_state_update(...)
+>      notify_partition_change(...)
+>      update_sibling_cpumasks(...)
+>        update_cpumasks_hier()
+>          WRITE_ONCE(cs->prs_err,
+>                     PERR_NOTPART)
+>                                          cpuset_partition_show()
+>                                            READ_ONCE(cs->prs_err)
+>                                            <-- sees PERR_NOTPART
+>    WRITE_ONCE(cs->prs_err, err)
+> 
+> Since cpuset_partition_show() reads cs->partition_root_state and
+> cs->prs_err without cpuset_mutex or callback_lock, a reader woken by the
+> early notification can observe the wrong invalidation reason until
+> update_prstate() restores err at out:.
+> 
+
+Right. The walk from top_cpuset can reach the remote partition being
+disabled and reset its prs_err before update_prstate() writes it back.
+Will fix it in partition_disable() (patch 2) in v8: set prs_err again
+after the propagation and notify the change at the end, so the reader
+is only woken up with the final state and error code:
+
+	if (changed) {
+		...
+		update_sibling_cpumasks(parent, cs, tmp);
+		WRITE_ONCE(cs->prs_err, prs_err);
+	}
+	notify_partition_change(cs, old_prs);
+
+> 
+>> @@ -4165,8 +4124,8 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
+>>   	if (is_remote_partition(cs) && (cpumask_empty(subpartitions_cpus) ||
+>>   				       (cpumask_empty(&new_cpus) &&
+>>   					partition_is_populated(cs, NULL)))) {
+>> -		WRITE_ONCE(cs->prs_err, PERR_HOTPLUG);
+>> -		remote_partition_disable(cs, tmp);
+>> +		partition_disable(cs, -cs->partition_root_state, PERR_HOTPLUG,
+>> +				  tmp);
+>>   		compute_effective_cpumask(&new_cpus, cs, parent);
+>>   	}
+> 
+> [Severity: Low]
+> Does moving the cs->prs_err update into partition_state_update() open a
+> store-order race with cpuset_partition_show()?
+> 
+> Previously, cpuset_hotplug_update_tasks() wrote PERR_HOTPLUG to cs->prs_err
+> before remote_partition_disable() negated cs->partition_root_state.  Now
+> partition_state_update() writes cs->partition_root_state before
+> cs->prs_err.
+> 
+> CPU0                                    CPU1
+> cpuset_hotplug_update_tasks()
+>    partition_disable(..., PERR_HOTPLUG)
+>      partition_state_update()
+>        cs->partition_root_state = new_prs
+>                                          cpuset_partition_show()
+>                                            read cs->partition_root_state
+>                                            READ_ONCE(cs->prs_err)
+>                                            <-- sees PERR_NONE
+>        WRITE_ONCE(cs->prs_err, prs_err)
+> 
+> Because cpuset_partition_show() reads both fields without callback_lock or
+> cpuset_mutex, a concurrent reader can observe an invalid partition state
+> paired with PERR_NONE and transiently omit the hotplug error reason.
+> 
+
+Will write prs_err before partition_root_state in
+partition_state_update() (patch 1) in v8, as the old code did.
+
+-- 
+Best regards
+Ridong
+
