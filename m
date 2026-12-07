@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796679611;
-	b=tz44+VN73SZ1x8MVi44dvckVbmvwouhHwOumXV2Jw1/nv4uc+11IaP7dr5g7/uerSM8K
-	 KAYG3kt344r0XCiiZAvuvTD5EWPt2v29YklB7/WjQ+i7sAs4eKu+fFe1wAgIFSk7SqY4m
-	 jqZbJfiKsHmCyjI3wd6rTFopnJNjrTEoTAYE3qQi36wRjiqoOJf/zncKZjTexE28xaEVz
-	 Ndlv4h2GcmL17jmSGwPII7xxMZs4sMxfjP7CeCRUIXIBbZKYDrINEFV+5/MJcjHFZ5zf2
-	 0H34p8UOWMAu/YBY6Nrp/nGL1ngDYfNSSVsTfcb4sFRofdw/4BsLhikJvuxnsmzyK9g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796679611;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=XixtQjGHa5S5CbdJudPvWtxaKu3rw9ORf79RFSxBBUU=;
-	b=4h/3iz8FN6ls37Ne1ELP0CzfkXG52cn4bt7UhXr1W/qacFa/LUaDbpwA/ehmFNOEFn3C
-	 kGOjbJOKiuYurb6l+gz/HwG/NbpPq156iWfB6PclQr7s379ZnXhX7fJIL0WRr9K6Zflrp
-	 OL9rfuldC6KIW1JPW3WwnhTB3VoOtQsHU8Gyfi2hEEXWQ7RjvA3aKIGUpCS/G7VLVwPzU
-	 6n+CzUNnZlQKJb/V4XV5b2TZWxtTe1wNDowyqSRM53mCnFQPn7HkXeg8zbC/TtwPE6njO
-	 LQ7dIVouhhgZY9MiZ7ImW+5P1SjGYDzfYWNQEEE1LCKpc4YWRKSH6EZqzGueGLKoOyA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=saDCsN3Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.189
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796680067;
+	b=PFreDC8NYuiXbCbuRSQxgJVpIboJTI9kjDQ27YxnlFhaILxoigbW7Y0AY5J99JXT2CEc
+	 4GSRTqT7MKo433PhjmQz3sE2KFkOPhhoEUjI4qzkvFyo5AtpqcZ9Fw694IyYflFyvdOnZ
+	 TyE7iWwdbjqGaaUPN1VU+W0pkskNUdHJhHFHmj1Zbi/XU8jJxqqxUDeGsnI457ebwuM9O
+	 mUra4jfgSFVyIdFuMNYiCMqDLdim69ZTD5gKsOxI0b9/MyQ3yFi/cNdWv1yHiv3Iskrye
+	 Wh4Eqnb/BJocZVUwl6rkTiBHnvuD3Rc79DJ7kyg1J5fYFgY0fz+bxGaB2kPikW9y5QA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680067;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=G+aalf1kOTz9HKMrVrCvEuOeRcQlbQ9MewD5X4kYblE=;
+	b=2g6OWaD+2duFctJNzQK285JRGUsHztQcyC3+Yc5tXV/ubvCdNDdDDe2sEgpG/WqOmOP8
+	 FLq1y/+xZh40I2g5+TM+Z4l+XHr+gDAAK6XPUllMMv1xn7kLSZJDwIoB2mfZiKPWzMrxR
+	 u6x4RB2Md9d1nVU9Lyfh95dEV1EboF44dToPgj2k97bMhEbBfjR3CHhftofwT8wx3SLgp
+	 KH2BxJdb1Yjk1J+hcUBKb3BCkrZok6EZeV1DgMSjGsV84UsSB8D3fiKnKjAJHlk73XIUL
+	 5ZuYkMeERCc8KSnyyj6roZUILbDcU+7JObjdzYmBI4Ikk2GkpKu0IFNe/Bt1RD24SQg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WPY9hD5Q;
+	arc=none smtp.remote-ip=91.218.175.189
+Received: from mta0.migadu.com (out-189.mta0.migadu.com [91.218.175.189])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63719606A6A8
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 21:40:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63719606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F86606A32D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 21:47:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67F86606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=saDCsN3Y
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b6b22be970so1538371b3a.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 13:40:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796679611; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AUjDngL0QXMITL4uPr9wuAWekuakmNQc33t4W8Wg8E3oCFeXWXinfHmR9HYkiX43BO
-         QojZbJYUWK3Kifjo00/uGj7bykC6PBXznh/4ojRZsHY9vypXq/rnEdYvJiGawraP1LvV
-         rThc+1Tk19pDiwtYwgMKMeCadXHl7fqyUMSSIP6An3NCOUNsk7BdIBkXG3zMxhGFQHXq
-         BMG01wacfTjoi0KZCTHTSZgGNpEthP7/4rkoL+ATMmy5uEStFZfdF2sz1iSQGmWp81+E
-         wmU6ZY2rkXsxna+SizX8QELCChmEX6mihtAB4BMFaPBa7tk1Gm4cDXzdR0XzUyXxalFu
-         ztMQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=XixtQjGHa5S5CbdJudPvWtxaKu3rw9ORf79RFSxBBUU=;
-        fh=j7qE0RlvzNR5Qm6xA4ehUDBqPqcz09gsE3Wa6zaxdUU=;
-        b=IfmHurKXZMF+d7L0VZYrtkKjHaZcDGNqbvQ+DHpfTwBOgCToEeZjdsXHVKeYwh5A6v
-         L4mkJ2ZacCDlkrP559JRfFQ4g5gmTVt+MR08J/jbrZqaJL07AEjzStLFmWQzzwfnzpta
-         VkPku3wdtmRdSGkclgB8L2tNCMU6c7sA78iCDDToDsgh1RYoQA8bdc/2YN+0h4pCGcx9
-         /tzeMQ1TcAwO7VSSwqhSaspChvqobYwDQDX5n8+6viMMytmB5kcDW1geKLMapaob+1wh
-         rzy/LXez9/rHYOss5x/cNmNN0u5OELYS7O+27YUg8tOggJmyzjBKrbBo6PSlOzvkhTKE
-         JlCA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796679611; x=1797284411; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XixtQjGHa5S5CbdJudPvWtxaKu3rw9ORf79RFSxBBUU=;
-        b=saDCsN3Y6KmaVupiMLSoGsJriXRst2z1YHxUlG4Wd86Sodwvl+GiCXVQxqm2AZPzGh
-         LnOGExM+FYKEKZ29KIwlj/vUP8bNAAlPgZbUr2T2wC4Xm8Ikd6tXz1RxFIFAYqiHkNRE
-         Zq1E1otKjR+sqk+XhEagcvavJ4Cvlc/6cUcSoFD5nsCN/xWA09MyuZ5kyusnBTG97dWw
-         V9B/vl5WcNt+5XYHHefthtKMgGe37b4CdWzZIcRh4N8ArkfWDTMJokrHnvouF9ztX495
-         birQSW1+yJdEJlSu+xZ/rc3h3wAiZNv5XedByg8WnswaomZWCvYiRhjUayFriKW5Hn3G
-         Yw+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796679611; x=1797284411;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=XixtQjGHa5S5CbdJudPvWtxaKu3rw9ORf79RFSxBBUU=;
-        b=OMNL+VVxOZdTb7y2XBXs2mdWx34eq/uRGw4nh3pIMrIBVJMmne+S42e674pxuvaQZ1
-         dnV3A8xh/qwNrAH+9ZIbwyf1Z56behtl2MO2jmSJaSKtPN8pClhd+axOF77D8WuTvUdm
-         0cVV6JkcWYK+yJ29LtQiM6bBx9YzTxD7XsbMlg64J1GhU5cDT/F9mk05kFCY4GSvMoJv
-         7YQnU3Reqn9nZOA8aAjMdWqCnccdQTEb6puCqlcsdO0WA9IAnY0cET2dgWfXkjlOWP3+
-         H5z/DWTUp5JGRFpGjFI4volwryrcfp0XcpP25V6Ba863pB+J6r9k49KGBCGSJwWYoMIA
-         GaQg==
-X-Gm-Message-State: AB4q+uG8RwvimegdFifgq7a019tOZSVvOpFEM9LWfJzhIliP1y0zOQJQ
-	ILl6sixyyGZVu7GI+stZ/f4bVaGm4exFjt8oM2NZ8Ykm/NmrOzqVC7gposPJHOqMTadPMSJBwic
-	KMAOgnlGbdMC1nV8WnkITiSslnIUzUETUhEin
-X-Gm-Gg: AZFdTZemu06Rnn4VPOgPfmXLlKkVNbIK1YNIkmN1auU/qjZVfN7xlWFyCamr7ADDABI
-	MVh3nPPWgUp2eeIZgiW0SzGL4gbFXra6VuBR/+SfwflSZYoYwor7W9hPrKwis+AxzGcd8bhDFZI
-	YqBuv7lP0WF/HfJl0vTICNAgPUGZ+XrdJD2Ep2OXZpMB9tbPaZNFJ4ync7qOmmNqaVFNvfYOKK9
-	LFOEbtU14Ex0EAJxxL6vDX6kYDnz8HXaQPE53qIhGv+CsSGbrDMACumBVKCTqpY4xi3/YOu9uI5
-	txxkj0IkWv2Zl+QGVsIVtssrkoo0KcScZyCoQatROq2Pbuf6GqYoCwy4uhCXrSax0Z+cVvQq8a8
-	ikXD+XZBWXEoJJol8/NQ4QLlBVf++d8ntrVHe/wrCkdfkwQtfFQARrklabdzzLgbCrq1ChdEznR
-	YrWv2OMEAqFeotUIk7HjvxcmcFZJYUfEp1oEObkIErx21WiNtIuD0hwxTeWPU0wB9WUlS314Z2H
-	0wEOkCtzN4=
-X-Received: by 2002:aa7:9062:0:b0:8e3:8263:7cd7 with SMTP id
- d2e1a72fcca58-8e38272ff26mr1114053b3a.15.1796679610660; Mon, 07 Dec 2026
- 13:40:10 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WPY9hD5Q
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=CiTYk3KHl1QJifOh0Qbph2dZLa8fBCarZpQ1h7pgMiU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796680064; v=1; x=1797284864;
+ b=WPY9hD5Q2W904wrlZOiI0ZSRoT3D2O364cUstHXb0bRpHk4YnaOuQ4NcOMgmpAP9HeF0V/W+
+ OzESm1o1UQASdnwFSmh77JP6cNXVKNcF3DV4q4IntorfzRH5kn90k1W8UHpyw+l4b2NHJoyvlg6
+ JUw3JJ2WwlbOQIt3KIbFi49k=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 7f5c2678c9b68755;
+	Mon, 07 Dec 2026 21:47:44 +0000
+X-Mizu-Trace-ID: 7f5c2678c9b68755
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <18dd786c-87c9-407c-88f5-51b6e6303cbf@linux.dev>
+Date: Mon, 7 Dec 2026 13:47:39 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,46 +58,107 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207113926.491450-1-phucduc.bui@gmail.com>
- <20261207113926.491450-5-phucduc.bui@gmail.com> <sashiko-outbox-253958@kernel.org>
-In-Reply-To: <sashiko-outbox-253958@kernel.org>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Tue, 8 Dec 2026 04:39:58 +0700
-X-Gm-Features: Aa3M54oWV8F9a8hTSSkU2j6_kQJqXMjayKdVnWms3rCLCNqpv4gDEr-cO-4OFek
-Message-ID: <CAABR9nHqi5ht8vx_Q1cnJFuQFdDE+8AaVZPeLQyrkF25sete1w@mail.gmail.com>
-Subject: Re: [PATCH 4/5] ASoC: codecs: da7213: Use devm_pm_runtime_enable()
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v3] percpu: do not put btf_type_tag on per-cpu
+ variable declarations
+To: sashiko-reviews@lists.linux.dev, ast@kernel.org, andrii@kernel.org,
+ daniel@iogearbox.net, bpf@vger.kernel.org
+Cc: dennis@kernel.org, tj@kernel.org, cl@gentwo.org, linux-mm@kvack.org,
+ akpm@linux-foundation.org, chris@chrisdown.name, acme@kernel.org,
+ yonghong.song@linux.dev, eddyz87@gmail.com, martin.lau@linux.dev,
+ nathan@kernel.org, nsc@kernel.org, linux-kbuild@vger.kernel.org,
+ ndesaulniers@google.com, morbo@google.com, justinstitt@google.com
+References: <20261207192655.247988-1-vineet.gupta@linux.dev>
+ <sashiko-outbox-254975@kernel.org>
+Content-Language: en-US
+From: Vineet Gupta <vineet.gupta@linux.dev>
+In-Reply-To: <sashiko-outbox-254975@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> [Severity: Medium]
-> Can this cause a double regulator_bulk_disable() on driver unbind?
+On 12/7/26 12:08 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] percpu: missing Fixes trailer for commit 9216c9162378
+> --
 >
-> da7213_i2c_probe() enables da7213->supplies and registers da7213_power_off()
-> earlier via devm_add_action_or_reset().  Because devm_pm_runtime_enable()
-> registers pm_runtime_disable_action() after it, devres teardown runs
-> pm_runtime_disable_action() first.
+> commit 2d0a97d09df486ff2765c2d9c7dd9d96617fe41c
+> Author: Vineet Gupta <vineet.gupta@linux.dev>
 >
-> Unlike a bare pm_runtime_disable(), pm_runtime_disable_action() calls
-> pm_runtime_dont_use_autosuspend() while runtime PM is still enabled.  That
-> triggers update_autosuspend() -> rpm_idle() -> rpm_suspend(), synchronously
-> invoking da7213_runtime_suspend() and disabling da7213->supplies.
+>> percpu: do not put btf_type_tag on per-cpu variable declarations
+>>
+>> __percpu carries BTF_TYPE_TAG(percpu), which records that a pointer
+>> points to per-cpu memory. __PCPU_ATTRS() applies __percpu to the per-cpu
+>> variable itself, so DECLARE_PER_CPU() and DEFINE_PER_CPU() put the tag in
+>> declaration specifier position on the variable's own type.
+>>
+>> arch/x86/include/asm/processor.h has
+>>
+>>          DECLARE_PER_CPU_READ_MOSTLY(struct cpuinfo_x86, cpu_info);
+>>
+>> which an x86 defconfig preprocesses to
+>>
+>>          extern __seg_gs __attribute__((btf_type_tag("percpu")))
+>>          __attribute__((section(".data..percpu" "..read_mostly")))
+>>          __typeof__(struct cpuinfo_x86) cpu_info;
+>>
+>> and GCC warns:
+>>
+>>          processor.h:232:36: warning: ignoring attributes applied to
+>>          'struct cpuinfo_x86' after definition [-Wattributes]
+>>
+>> which -Werror turns into a build failure.
+>>
+>> The compiler is right to object to a type tag on the aggregate, and the
+>> issue is fundamental: every variant of an aggregate shares one DIE, so
+>> there is nowhere to put it. clang drops it silently and GCC warns.
+>>
+>> The tag is meant to record that a pointer points to per-cpu memory, and
+>> cpu_info is not a pointer.
+>>
+>> And this gets worse: for a pointer-typed per-cpu variable GCC attaches
+>> the tag to the pointee, so
+>>
+>>          static DEFINE_PER_CPU(struct bpf_hrtimer *, hrtimer_running);
+>>
+>> comes out as PTR -> TYPE_TAG 'percpu' -> struct bpf_hrtimer. The truth
+>> is the other way round: hrtimer_running lives in per-cpu memory and
+>> points at ordinary memory, while that record says it is an ordinary
+>> pointer to per-cpu memory. clang emits no tag there at all.
+>>
+>> Add __percpu_var, which skips the BTF tag (__percpu under sparse) and
+>> use it in __PCPU_ATTRS(). The cpu_info declaration above becomes
+>>
+>>          extern __seg_gs
+>>          __attribute__((section(".data..percpu" "..read_mostly")))
+>>          __typeof__(struct cpuinfo_x86) cpu_info;
+>>
+>> The pointer spelling, T __percpu *p, is unchanged and keeps its tag.
+>>
+>> A side effect is that an x86 defconfig built with clang (not GCC) loses
+>> 140 TYPE_TAG records and the 140 pointers to them, and .BTF shrinks by
+>> 3360 bytes. The reason is that before the patch, the tag on the
+>> declaration also tagged the type of the explicit cast in
+>> __verify_pcpu_ptr():
+>>
+>>          const void __percpu *__vpp_verify = (typeof((ptr) + 0))NULL;
+>>
+>> clang records the type of each explicit cast in DWARF, and pahole
+>> converted these types to additional "orphan" BTF records, not referenced
+>> by any other BTF record. The verifier uses the percpu tag only on attach
+>> function arguments and struct members. So the loss of these tags is
+>> actually a net improvement.
+>>
+>> Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
+>> Reviewed-by: Chris Down <chris@chrisdown.name>
+>> Tested-by: Chris Down <chris@chrisdown.name>
+> [Severity: Low]
+> This fixes a GCC -Wattributes build failure and wrong BTF type tags on
+> per-CPU variable declarations introduced when __percpu gained
+> btf_type_tag("percpu").  Should this include:
 >
-> da7213_power_off() then runs immediately afterward and calls
-> regulator_bulk_disable() a second time, hitting the unbalanced-disable
-> warning in _regulator_disable() for both supplies.
->
-> To use devm_pm_runtime_enable() safely, da7213_power_off() would need to
-> skip disabling when the device is already runtime-suspended, while still
-> disabling the supplies on early probe failures before
-> pm_runtime_set_active().
->
+>    Fixes: 9216c9162378 ("compiler_types: Define __percpu as __attribute__((btf_type_tag("percpu")))")
 
-Thanks. This double disable already exists without devm_pm_runtime_enable():
-if the device autosuspends before unbind, runtime_suspend disables the
-supplies, pm_runtime_disable() doesn't resume, and da7213_power_off()
-disables them again.
+This is more of a side-effect thing and not really in fixes territory.
 
-I'll fix it first in a separate patch: call pm_runtime_set_active() right
-after enabling the supplies, and skip regulator_bulk_disable() in
-da7213_power_off() if the device is runtime suspended.
+-Vineet
