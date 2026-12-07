@@ -1,45 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665853;
-	b=nwR1IDb3cZbMw7/9gxBO7RQlhn/icQxXO5afup+NbBMbOrgyqLT9TtsE8uisLEbNvlGv
-	 C4SBk7VJ2DURqtTo5Ae/ARVHs9DUd0b+oE4Qr7w5xLxiCRyrFzHRwOrScvzegXwNiqMSI
-	 MXmc/eJ+xP5Geh9RI75R9xoRsXnpyjmDoJLKZXXsKuzf1VYsmz0EFj+DDqdy9S8Tcc+SL
-	 H40TOSdud12BSeVQCcDj30dzLX++k3pFnYQiwuz4KPjgv4jfZ4PxFjON41nOa988mt8Jb
-	 dHF/WM6fzFgztcgbdsICNNQH64V2T8VSiAb+94gJGbenlOQrCjj4VYw9cY012Xc/V6g==
+	t=1796666586;
+	b=Jo0vm9hX8UwQ3Y/ez6aMjanK8zDHbCz8zyYZ/zkvZAfjvy40UxyAjBuKTx3ypWIFiujZ
+	 R+cOClxlJyo6Mx2shljuVKq5hFBI30R8OTaNfvZyjlx4Alh2z843MRfo00kgEITNH6IYt
+	 OUtfz1JsHb33FijzcauJx2oTCHDI/lT3I7y8M3DE7JDlfQlwH1s5cDRPxh3F6E6F6FsP1
+	 71dR6YRiKBDFcKrtQtGb3sQDABeKrS7n9Iw0wJxdHx+91HluBhW8rbhbBQ3Mun0OdYOuc
+	 kpRi2RGzmgUtL4VqxO3q2VqQKl58rXViRH9yUViZhpSbEAAz20ivpasR7W8PDctY5Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665853;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3VWQs08KWleE0Am7m19NkdbR33V0YfqtK37y/9a0C+c=;
-	b=VRiwKBAWrw7/KZzL3rsEw40b4/3J1MXKuWrmWhVjiB6pmpd1jJhesUixmKhKX0nS3MAk
-	 bimKKZKWqej98W9/dCu2SgCSbGKO1mGrLL2zLkmeQ341CPSYBJ3NE0FT7dnDaI709JQLl
-	 8kthbA5MgkM3TAc8Lgp8Wm+9lxGpoOI7/WiahCKMoVAwM2mUC6OFtKlFdOkGbm7haUkqZ
-	 c16Jnpc7dIZyg7uhmOTolP+0vW/t6RPyv/1P5rVstS9sEPa9xJ2DYMafoaBgumNMjIBx4
-	 cI9cmLObCFSwgaEGYQldNPCx8/zplOQxWAX/0faMDYLm7pKiHfqfS6wTDw/kYZBAIGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666586;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=OwdNQMtaWTEbFVDAO+Q6ycXCOOuwv2WvwafxbJGM3vM=;
+	b=fE2T4NPnSVCkm5/z76z1kpRKf5W179iCbo3UWKJsnZGblDNz3siQz70cxNkqYW7/jZUb
+	 zFM4uYJrkn1W0Cz7+T00NWztjdSfUkU+soUFyMbqbg7b96qr0oUuep18WcJuvOlVF0koR
+	 gq7EMlPf/jpnlDskzyLSAceiG3VfX/OCT1+CInsNZk25aqIG1nVPJ/ARnE9EGeNDprS6l
+	 a2fwDSaS3eqjiNWxibzdich1OKH+WJD5B320Nwz6txs5nMcSV1lepha+/qZk5ZlktqWx3
+	 hkQzqIqXDTeTJF3HkmMIR0enMrcOCiLWTt+EDTGiSxtAVs8U4QQwAH1v0as7bJTFxow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8FFD2606A32F;
-	Mon,  7 Dec 2026 17:50:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FFD2606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 64E37C92F3; Tue,  8 Dec 2026 02:50:45 +0900 (JST)
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: virtualization@lists.linux.dev,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Eugenio Pérez <eperezma@redhat.com>,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH RFC net v11 0/6] more virtio-net csum hardening
-Date: Tue, 08 Dec 2026 02:44:57 +0900
-Message-ID: <20261208.rfcv11-reply-sashiko.zakinko@snowrabbit.org>
-In-Reply-To: <sashiko-outbox-251044@kernel.org>
-References: <20261204.rfcv11.99731.0.zakinko@snowrabbit.org>
-	<sashiko-outbox-251044@kernel.org>
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZ33bmA6;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6644606A69C
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 18:03:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6644606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZ33bmA6
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f3f8e00920so394615ad.1
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 10:03:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796666585; x=1797271385; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OwdNQMtaWTEbFVDAO+Q6ycXCOOuwv2WvwafxbJGM3vM=;
+        b=EZ33bmA61fPg2dXOe9xvnSlDNr0auMFzf8GIlKiojg54AoAnpIaQ0S32W+y+Sp3Hcm
+         SIIpInBYd4J2jCxWzg5xKpntwLP9KH6WzGSF5IdIDVLcSWGItO+U3iSnlSX88JLRV+1l
+         7otxh9qsEctJ3YlKdR2wMxefly1rIZz+REIH/NKi6kHnfvyFpkY8hERYUY8zi9k2pOAp
+         NXeZwR3I6+dxUtddKj0CxHBDg7ozqyAkJUyHqb3M+A0pSLCmQlajdG7O/3GlJRdlOjeL
+         z2PMavvpeS+Qfvu6N6o1aM8cJK0K4/iMMYwbIJCb08H0kCW2iQxI3sYbvpJYh7zZcZ4z
+         aAeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796666585; x=1797271385;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OwdNQMtaWTEbFVDAO+Q6ycXCOOuwv2WvwafxbJGM3vM=;
+        b=xo+9BR0eHbXQ8Gs8l7WfCXrH5b6kkEkM3xRF1GRGFgK121W2FO9FZ1eNvVhyfpO0tC
+         ObErpy97IoARz/cB+K1bb6Vp3M6JWQk5+J/3KDU8oAt2uUPRkIoHtU0sNUpPYcPeFY/A
+         hLhmC535GgI9b7KJz1D/fcZu0olzOpalYzq7JfmR1ps7UcqJOrH1UEtaMTrbMB26Szfb
+         65A70XmEXmVeYmr3aReT1uqATixhROZSKXrV+U36f4lE2sBgbP9u3MU8k4Hs0HkKRxVe
+         4yoUdzzwluRM8349LdmtbK58fOhjC8NFHGBLGJTtEGKZ0p2GlZjbxkNZ0lqO7ajNnAy6
+         JOPw==
+X-Gm-Message-State: AB4q+uFO2ZId1hGA73/+wFt1Cqjf17n9/KDCq9w6ds+rCVrqz5PtBsTN
+	n8pfEgCBO1iRtoegElcUdJWSGuTzmPirN2OHzXbyzKRl2gl90H1vPua/
+X-Gm-Gg: AZFdTZfWecxA1htEcoB+TjcovsUJAbxuZb6Nwu3e75ZoNUuvIT9wQfwBm++StpG+G9y
+	0aDazTxoibwC7+5xwgzTtxuRq47X+t60ZGrm94WC3v8J+Y5xDROlZFgMCcSMawriWKR3/ZiSIyI
+	7bBi/181fDA2CJHktEjVAjwqzOGmfKvwDk6LzbnQkxVO6xzUihm3kNaBX3DEQLtQwdy80TPO+Tm
+	p2DlZoH51g9TPgUYTvSa3NSvDBXVAct/PcXkAxowvVsYgP+YtvH1OhbF5nkqs7xzPKfwa96GwDf
+	TreQHUTUAp5a7GkSoD4UjPgbhUFSZXAhZCNkly2Fc3Ud002LjQvwy6VypHrwYvoE2HW1bkN0UOl
+	R0V0NBGML1R2RU2gocAMQ6wGcrJc1TQ+Mvfk3Yv81bzjFP0WdeDpGFzDaGc035XkPIHFOyL9cSs
+	+jCat54WBHni6UBZ6uAA0gFXOPrQ4ZllTeO4KL/pMVkfob/EvoXa+XVAUXlR6gl4ItsFCs8M+kP
+	LZe+HCBx8Xl0NekuE7O+i69FeEhyuc6ldMCPSEyi68I2lkZSkDhORZOJePpXqLk9JK8zsLUTgLy
+	Tmm3cb62CrWCgFPwfc1ZvnHY1ZGlmjlO2gtMUZMYcUOknePB7cf9M/Ws+6Vs7K3xdZqrUQ==
+X-Received: by 2002:a17:902:dac7:b0:2ef:f6dd:87f7 with SMTP id d9443c01a7336-2f3fe7ac937mr1659015ad.7.1796666584714;
+        Mon, 07 Dec 2026 10:03:04 -0800 (PST)
+Received: from KASONG-MC4 ([101.32.222.185])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79412c1sm53644875ad.50.2026.12.07.10.02.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 10:03:04 -0800 (PST)
+Date: Tue, 8 Dec 2026 02:02:54 +0800
+From: Kairui Song <ryncsn@gmail.com>
+To: Harry Yoo <harry@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, 
+	Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com, linux-mm@kvack.org, tj@kernel.org, 
+	mkoutny@suse.com
+Subject: Re: [PATCH mm-hotfixes] mm: memcg: move nr_pages on reparenting even
+ when MGLRU is turned off
+Message-ID: <axbohjAHXabKe0Hi@KASONG-MC4>
+References: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
+ <sashiko-outbox-253315@kernel.org>
+ <axa7lGfnhydarCcg@thinkstation>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -49,77 +106,81 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axa7lGfnhydarCcg@thinkstation>
 
-Thanks. I went through these on today's net (6902a2bb708c), with v11
-rebased on it and with what will be v12.
+On Mon, Dec 07, 2026 at 02:39:45PM +0800, Harry Yoo wrote:
+> On Mon, Dec 07, 2026 at 04:58:32AM +0000, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issues to consider:
+> > - [Medium] mm: lru_gen_reparent_size() skips offlined zones with stale
+> >   nr_pages
+> 
+> ^ This one is already discussed with Qi
+> 
+> > - [Medium] mm: missing zero check in __lru_gen_reparent_size() causes
+> >   redundant work
+> > --
+> > > @@ -4800,9 +4825,12 @@ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent,
+> > >  	child_lruvec = get_lruvec(memcg, nid);
+> > >  	parent_lruvec = get_lruvec(parent, nid);
+> > >  
+> > > -	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
+> > > -		for (type = 0; type < ANON_AND_FILE; type++)
+> > > -			__lru_gen_reparent_memcg(child_lruvec, parent_lruvec, zid, type);
+> > > +	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1) {
+> > > +		for (type = 0; type < ANON_AND_FILE; type++) {
+> > > +			__lru_gen_reparent_folios(child_lruvec, parent_lruvec, zid, type);
+> > > +			__lru_gen_reparent_size(child_lruvec, parent_lruvec, zid, type);
+> > > +		}
+> > > +	}
+> > 
+> > [Severity: Medium]
+> > Can for_each_managed_zone_pgdat() skip an offlined zone that still has
+> > non-zero deltas in child_lrugen->nr_pages[]?
+> > 
+> > offline_pages() drops zone->managed_pages to zero via
+> > adjust_managed_page_count() without serializing against cgroup_mutex or
+> > lru_lock, so managed_zone(zone) can become false before reparenting runs:
+> > 
+> > CPU0                                  CPU1
+> > walk_update_folio(F in zone Z)
+> >   folio gen: old_gen -> new_gen
+> > child C marked CSS_DYING
+> > reset_batch_size()
+> >   applies -nr/+nr to parent P
+> > MGLRU disabled -> drain_evictable()
+> >   lru_gen_del_folio(F)
+> >     child[new_gen][Z] -= nr
+> >                                       offline_pages(zone Z)
+> >                                         adjust_managed_page_count()
+> >                                           zone->managed_pages = 0
+> > mem_cgroup_css_offline(C)
+> >   lru_gen_reparent_size(C, P, nid)
+> >     for_each_managed_zone_pgdat()
+> >       skips zone Z                    <-- stale +nr/-nr left on C and P
+> > mem_cgroup_css_free(C)
+> >   lru_gen_exit_memcg()                <-- VM_WARN_ON_ONCE()
+> > 
+> > lru_gen_reparent_memcg() shares the same for_each_managed_zone_pgdat()
+> > filter when MGLRU stays enabled and offline_pages() migrates F out of Z.
+> > Because lru_gen_exit_memcg() checks nr_pages[] across all MAX_NR_ZONES,
+> > skipping Z leaves parent P's stats permanently skewed and still fires the
+> > VM_WARN_ON_ONCE() on child teardown.
+> > 
+> > Iterating 0 .. MAX_NR_ZONES - 1 unconditionally (as reset_batch_size() and
+> > lru_gen_exit_memcg() do), paired with an if (!nr_pages) continue guard in
+> > __lru_gen_reparent_size(), would handle offlined zones without touching
+> > unpopulated ones.
+> 
+> Uh, this is far more unlikely to hit in the real world IMHO :P
+> But fair enough. Will adjust in v2.
+> 
+> Planning to post v2 ASAP (realistically on Tue. or Wed. this week)
 
-Patch 4
-
-The link failure with CONFIG_PACKET=m is real; I had only built with
-PACKET=y. v12 compares header_ops->parse_protocol with
-eth_header_parse_protocol(), which is exported, and af_packet.ko builds.
-
-skb->protocol after a failed validation is real too, and my reply on
-v10 was wrong to say I saw no difference: I had not tried a packet info
-header with proto 0. On an IFF_TUN device such a frame, with a
-csum_offset that does not match, went on with skb->protocol ETH_P_IP,
-and 0 without the series. v12 puts the protocol back when validation
-fails.
-
-nsh_gso.sh passes on the base and sends nothing with the series. v12
-has a new patch that skips NSH headers the way nsh_gso_segment() does,
-and the five cases pass with it.
-
-The ipgre one is real. On an NBMA ipgre device the GRE protocol comes
-from skb->protocol, but the protocol of the outer IP header is taken
-from the template the sender wrote. With IPPROTO_UDP there, a frame
-whose inner packet validated left as a UDP packet, still
-CHECKSUM_PARTIAL. So did a frame under 64 bytes whose template read as
-a 24-byte IPv4 header carrying UDP. v12 does what you suggest: on a
-device with a link layer header that is not Ethernet, AF_PACKET does
-not validate, the checksum is completed and GSO is dropped.
-
-The helpers in netdevice.h read dev->header_ops the same way, but
-reading it once costs nothing, so v12 does, and dev->type too.
-
-The stale transport header is the one from v10, and what I measured
-then still holds. I did not change the pskb_may_pull() calls or where
-rx_csum_sw sits; both are Michael's, and neither changes what happens
-to a packet.
-
-Patch 2
-
-On today's net the condition is msg_len > vp->rx_header_size
-(7ea2308ccebc), and as far as I can see a slot without an skb only has
-the rx_header_size bytes of header to receive into, so pskb_trim() is
-not reached with a NULL skb.
-
-Patch 5
-
-The odd offset is real. With one or three bytes between the VXLAN
-header and the inner Ethernet header the outer checksum came out wrong.
-v12 completes the inner checksum in that case and sums the datagram in
-full.
-
-The routing header is real as well: with a type 2 or a segment routing
-header that has segments left, the outer checksum came out wrong. v12
-takes the final destination from those two; a packet with another
-routing type is dropped.
-
-For uh->len and padding, v12 checks the length on both paths, and
-uses local checksum offload only when the datagram ends where the frame
-ends. With non-zero padding the outer checksum came out wrong, and is
-right now; the inner one is wrong either way, as the device sums the
-padding into it.
-
-I left the second walk of the outer headers; it is not a bug, as you
-say.
-
-Patch 6
-
-v12 reads the netns under rcu_read_lock() with dev_net_rcu(). I did not
-try to trigger this one.
-
-Showta
+Nice. This will be a conflict with the FG series though, only due to
+code shuffle, and to resolve it just need to change the WRITE_ONCE
+into atomic.  Should be easy to solve. I can send an updated version
+of FG by then to cover a few trivial other nits too (I think we are
+completely fine without them though).
