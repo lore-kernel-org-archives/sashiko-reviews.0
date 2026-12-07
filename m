@@ -1,84 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.147.23.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621671;
-	b=dErev9+RNptlneWaNoOVKqxSmHHOFUtwH/tCmgeGJop8RozUv0NPKiODTZI0t3ANiA98
-	 lJQ2sNAa6BK6oINFe3pA34Rpj5CGYIp6EfNTNy5O/OPz3tLgj81Wchpe6SfHQExakSpL8
-	 YIxEpNOQqxVkloy451/OclYF5+dU+gy1upmBxEkYw4k3TniHlr2CpKgUriZIOo0u9/w4Q
-	 jWvbgeNM00c34QLQPNQG54zvGGPMYDvBV4MGskfnMMMwKbHs8SiwD8MvaXxWEfCkSuuVs
-	 rAXs5fiCpTcBEql8hlXUwwh7iKOyKoUkNlAHN3rjPMCgnsv+bI+JnvlCGQHxDt/ol9g==
+	t=1796622196;
+	b=Bn6+c/sm2Lv8z+0lFcSNwxFBVsfNFmBO10Vitpv49tYQhdMVP7jjayXj0QP3/+39WzQ2
+	 q9qZtkHOEPFvrwSbVNZQEewcSu4tKVwAHO/GXFglKt0soMISqONQtMeNo2Cx+EEJnydm9
+	 HWl70/grVTgPxON09Xm1VaklmVrDMEtgebDmkv3KtRrXZW7v9cKP9QN76FARpg0yTNOuW
+	 J8rJzzbTfCjekX1Qj1XAtTpvBBbYNWSRBIbWKgGl06GtDQEcMOQQ+wGx6+o2r2rcfq2Y4
+	 ZAN+B2lRN6zQ+7xo6zFhpyJ6SUJ7k7a3gN2mm+P5bee7WK/1dZQRY3NdSQqppB8w24g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621671;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iBIvFGokxbdZZa3IkZPiVwzIVFGdaKMbm8MqZjR8Ivo=;
-	b=fXd/KOShdvfRyUBK0+/j7rarr73hOn82a5sQB1b7uYPDIikX+IDyjoh6YVJyFasBH20N
-	 SXEChbfzoLcrVHaHzugjJMzueZcRaY05csPB+dKk1xUEYiJSHMH10tDi/oiXRckwZp+ce
-	 i9H3nWnmfZdVRJVQPgvHPufEaWvA+Xz3gbY1Vc+4wwelyRFSKu3elMlsUqM9M+gZSbxON
-	 eil5JN/9KySVX7Y7CSd2gjqjLkFtsentJtx2v5j0Uh7Dh+nPn23lKqtxXN3V86U/r9WLG
-	 cKCUZOXE7HGj1SqbWbbLWD28ReXg0mfpHcE1IQDMA+YdcRir9iwJAEC5yrAUv4PKAnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796622196;
+	h=DMARC-Filter:Received:X-Original-SENDERIP:X-Original-MAILFROM:
+	 Received:X-Original-SENDERIP:X-Original-MAILFROM:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=NyprY0yuCG/5++C97y8TzTw5Cl4jrSuiS90MaN2xJMY=;
+	b=ZS7eF+6f+/B0AIzIWhtlC6DBgHtq+kAi9lK+SW7+wFj/6doactRabzVDkOMkoggXnoZ3
+	 +TpQ228OKqSpI3FxW/Mm0LXfIYHlM6v9jx8KAULbukXD4wTWHbz5N7k8keNdNVkAdeTA6
+	 C9n3N3atPOwtpKO/9PZ+k4v+e/iykjAAwAuMOjy2c5vSN8Np5Fy2qG+xYS/HPzZMuDKZz
+	 Wm+pf7vK+lz+vGhTUEfa55XMhwuBnnPGWIbf9JH/C5qIYosRcZuaYN0NTmoRDrMcr3iyB
+	 KfQoSJIxR7aFgzcM45KyFQpdA8j9HyjYP18xz/HZ9VJMOD55CgQzCUW6DkTZOIqWyYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Q5GUUuM8;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=fRDfcwfb;
-	arc=none smtp.remote-ip=125.209.209.79
-Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.79])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lge.com;
+	spf=pass smtp.mailfrom=lge.com;
+	arc=none smtp.remote-ip=156.147.23.52
+Received: from lgeamrelo12.lge.com (lgeamrelo12.lge.com [156.147.23.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D7C606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 05:34:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5D7C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Q5GUUuM8;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=fRDfcwfb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796621661;
-	bh=LKH56ZnV5smkvD2RJSzJbz6hpHLGYroSEjTLucKKSUM=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=Q5GUUuM8LXmA6yte8nNJa5l8RWLQyXxTaRmFS+/2o3sSSJAKWugnEZ54r3cCcKt7/
-	 QevicT+2fPcoKnkR/y67POu3Ur67CM6fDU5ROgYyPlqP1OdsefNEuROBOCE368GrKi
-	 0HsTVPGvxja0JtG/HTb3txndRvCfuNzAy/DHUFT6Nven/RVg+sO3ndyP1uMcjIml77
-	 hFqX2SR22QLCRlex1RQqYdiCz2CTVswO34+nRvCxKMTcBUZq6RhFFQaywDSxMHKHBa
-	 HcW8qj5PZCdEx/PzweN6dO06B+iwRK8RTqGpqMQW+J1ADFRbhYJ5SpNXkCJWpsBI2m
-	 FGE1xivsUlw5g==
-Received: from kr1-hmac-real-4 ([10.174.201.129])
-  by cvsmtppost106.wmail.worksmobile.com with ESMTP id ijSAaPLuSLuJx3c+rVjbSQ
-  for <sashiko-reviews@lists.linux.dev>;
-  Mon, 07 Dec 2026 05:34:21 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796621661; bh=LKH56ZnV5smkvD2RJSzJbz6hpHLGYroSEjTLucKKSUM=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=fRDfcwfbK8ml6mRVRLrSvYUpOUb11rADKrqusL9WXlF2+wQnbPDGjH9miw8p76KOl
-	 BQRhj0EBEPi2sbaKnLmHhIS2qdkhKm3w9aYdAlI2VcrXvEV98UkY/SuFYXxVd7akkm
-	 jVTGyrC175pwuW3CdNcTqNZRMteDv/XsILeyDs8QI51RmvjSTEn1SrwaaWTxzfggUx
-	 WqGmywsuGe7319dSygWrzAQHyQzOyqAFhx6a822NRXE3FjfSfeVDEwkgJe3KyiE58G
-	 A/g9xxnSOxOTxCtZz+l2qU1rJ8IPBsLQ3fwOV7JrBziO+5Dza0HNfACCF6RQ3vi6U1
-	 CVOZFupA98HUQ==
-X-Session-ID: SynD1LYXQ5m6CbD2p+Vzew
-X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: uqb/FxMlFqJZ+HmmFoUl+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id SynD1LYXQ5m6CbD2p+Vzew
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Mon, 07 Dec 2026 05:34:20 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Paul Moore <paul@paul-moore.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>
-Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
-	sashiko-reviews@lists.linux.dev,
-	selinux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6] selinux: validate primary symbol count when loading policy
-Date: Mon,  7 Dec 2026 14:34:20 +0900
-Message-ID: <179658091337.2387411.9246076824763501981@skku.edu>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C50606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 05:43:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C50606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lge.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lge.com
+Received: from unknown (HELO lgemrelse7q.lge.com) (156.147.1.151)
+	by 156.147.23.52 with ESMTP; 7 Dec 2026 14:43:07 +0900
+X-Original-SENDERIP: 156.147.1.151
+X-Original-MAILFROM: youngjun.park@lge.com
+Received: from unknown (HELO yjaykim-PowerEdge-T330) (10.177.112.156)
+	by 156.147.1.151 with ESMTP; 7 Dec 2026 14:43:07 +0900
+X-Original-SENDERIP: 10.177.112.156
+X-Original-MAILFROM: youngjun.park@lge.com
+Date: Mon, 7 Dec 2026 14:43:07 +0900
+From: Youngjun Park <youngjun.park@lge.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	Johannes Weiner <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Yosry Ahmed <yosry.ahmed@linux.dev>, Lian <lianux.mm@gmail.com>
+Subject: Re: [PATCH v12 2/3] mm: swap: skip swap tiers above the memcg max
+ tier
+Message-ID: <axZHaxt6P6iM23vw@yjaykim-PowerEdge-T330>
+References: <20261202084826.2131931-1-youngjun.park@lge.com>
+ <20261202084826.2131931-3-youngjun.park@lge.com>
+ <sashiko-outbox-247384@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -88,226 +64,139 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-247384@kernel.org>
 
-policydb_read() trusts each symbol table's primary count independently
-of its serialized entries. A malformed policy can therefore request
-oversized policy index arrays and trigger allocator warnings.
+On Thu, Dec 03, 2026 at 08:48:44AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] mm: swap: broken percpu_swap_cluster handling in
+>   swap_alloc_fast()
+> - [Medium] mm: swap: unfiltered discard and -E2BIG return in
+>   folio_alloc_swap()
+> --
 
-Bound each count by the remaining policy size where the format guarantees
-at least a u32 of serialized data for every primary value. Exempt the type
-table before POLICYDB_VERSION_AVTAB because type attributes contribute to
-nprim but only version 20 and later serialize a type-attribute bitmap for
-every value. Exempt the role table at every version because role attributes
-contribute to nprim but are never serialized in kernel policies.
+Thanks, Sashiko. Both findings are valid and will be fixed in v13.
 
-Since class values are represented by u16, also reject a class primary
-count above U16_MAX before it reaches the later GFP_ATOMIC class-array
-allocation.
 
-The input-size bound can still permit large arrays when the policy contains
-padding. Allocate the bounded policy index arrays with kvzalloc and
-__GFP_NOWARN, allowing an unreasonable request to fail quietly without
-requiring physically contiguous memory. Keep role_val_to_struct on kzalloc
-because role counts cannot be bounded by the policy size; this preserves
-the existing KMALLOC_MAX_SIZE ceiling for the two role index arrays.
+....
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
----
-Changes in v6:
-- Keep role_val_to_struct on kzalloc so an unbounded role count fails
-  before the two role index arrays can consume gigabytes. This addresses
-  the Sashiko AI review:
-  https://lore.kernel.org/all/sashiko-outbox-252154@kernel.org/
+> > +/*
+> > + * Highest swap tier the memcg of @folio may allocate from. No limit
+> > + * can be set yet.
+> > + */
+> > +static inline short swap_memcg_max_tier(struct folio *folio)
+> > +{
+> > +	return SWAP_TIER_MAX;
+> > +}
+> > +
+> >  /*
+> >   * Fast path try to get swap entries with specified order from current
+> >   * CPU's swap entry pool (a cluster).
+> > @@ -1456,7 +1465,12 @@ static bool swap_alloc_fast(struct folio *folio)
+> >  	 */
+> >  	si = this_cpu_read(percpu_swap_cluster.si[order]);
+> >  	offset = this_cpu_read(percpu_swap_cluster.offset[order]);
+> > -	if (!si || !offset || !get_swap_device_info(si))
+> > +	if (!si || !offset)
+> > +		return false;
+> > +	/* The per-CPU cluster is shared by all memcgs, so skip it if limited. */
+> > +	if (swap_memcg_max_tier(folio) != SWAP_TIER_MAX)
+> > +		return false;
+> > +	if (!get_swap_device_info(si))
+> >  		return false;
+> 
+> [Severity: High]
+> Does skipping swap_alloc_fast() whenever swap_memcg_max_tier(folio) !=
+> SWAP_TIER_MAX cause every allocation on a SWP_SOLIDSTATE device to isolate
+> a new cluster from si->free_clusters while still installing the lower-tier
+> cluster into percpu_swap_cluster?
+> 
+> When swap_alloc_fast() returns false, swap_alloc_slow() calls
+> cluster_alloc_swap_entry(si, folio).  On SWP_SOLIDSTATE devices,
+> cluster_alloc_swap_entry() does not use si->global_cluster; it jumps to
+> new_cluster: and pulls a fresh cluster from si->free_clusters via
+> alloc_swap_scan_list() -> alloc_swap_scan_cluster():
 
-Changes in v5:
-- Set rc to -EINVAL before rejecting an oversized class count. This
-  addresses the Sashiko AI review:
-  https://lore.kernel.org/all/sashiko-outbox-250600@kernel.org/
+This is a regression introduced by this patch. In v13, I will use the
+percpu swap cluster when its device is within the memcg max tier
+(swap_tier(si) <= max), and fall back to the slow path otherwise.
 
-Changes in v4:
-- Keep the type-table gate at POLICYDB_VERSION_AVTAB per Stephen
-  Smalley's correction:
-  https://lore.kernel.org/all/CAEjxPJ7m4bFz3rFzixntHU2ZXMLApU3rYrUbPebFu9jQc5sR7w@mail.gmail.com/
-- Exclude role counts from the size bound after Stephen pointed out a
-  valid small v35 policy with two concrete roles and 1024 role attributes.
-- Cap the primary class count at U16_MAX. This addresses the Sashiko AI
-  review Stephen pointed to:
-  https://lore.kernel.org/all/sashiko-outbox-249131@kernel.org/
 
-Changes in v3:
-- Preserve valid v15-v19 policies whose type attributes are counted but not
-  serialized (Sashiko review).
-- Use non-contiguous, warning-suppressed allocations for policy index arrays
-  that a padded image can still make large (Sashiko review).
-- Rebase onto selinux next.
+> mm/swapfile.c:alloc_swap_scan_cluster() {
+> 	...
+> out:
+> 	relocate_cluster(si, ci);
+> 	swap_cluster_unlock(ci);
+> 	if (si->flags & SWP_SOLIDSTATE) {
+> 		this_cpu_write(percpu_swap_cluster.offset[order], next);
+> 		this_cpu_write(percpu_swap_cluster.si[order], si);
+> 	} else {
+> 		si->global_cluster->next[order] = next;
+> 	}
+> 	return found;
+> }
+> 
+> After allocating a single folio, relocate_cluster() moves the cluster with
+> its remaining free slots onto si->frag_clusters[order] and caches the rest
+> of the cluster in percpu_swap_cluster.  Because a limited memcg never uses
+> swap_alloc_fast(), its next allocation isolates yet another cluster from
+> si->free_clusters instead of consuming the remaining 511 slots, draining
+> si->free_clusters after 1/512th of the device is used and starving large
+> folio allocations.  At the same time, an unlimited memcg running on the
+> same CPU passes the check in swap_alloc_fast() and allocates from the
+> lower-tier device left in percpu_swap_cluster.
+> 
+> >  
+> >  	ci = swap_cluster_lock(si, offset);
+> > @@ -1476,10 +1490,14 @@ static bool swap_alloc_fast(struct folio *folio)
+> >  static void swap_alloc_slow(struct folio *folio)
+> >  {
+> >  	struct swap_info_struct *si, *next;
+> > +	short max = swap_memcg_max_tier(folio);
+> >  
+> >  	spin_lock(&swap_avail_lock);
+> >  start_over:
+> >  	plist_for_each_entry_safe(si, next, &swap_avail_head, avail_list) {
+> > +		/* Skip tiers above the memcg limit. */
+> > +		if (swap_tier(si) > max)
+> > +			continue;
+> >  		/* Rotate the device and switch to a new cluster */
+> >  		plist_requeue(&si->avail_list, &swap_avail_head);
+> >  		spin_unlock(&swap_avail_lock);
+> 
+> [Severity: Medium]
+> When all swap devices with swap_tier(si) <= max are full while higher-tier
+> devices still have free space or pending discards, how does
+> folio_alloc_swap() handle the failed allocation?
+> mm/swapfile.c:folio_alloc_swap() {
+> 	...
+> 	if (!order && unlikely(!folio_test_swapcache(folio))) {
+> 		if (swap_sync_discard())
+> 			goto again;
+> 	}
+> 	...
+> failed:
+> 	if (get_nr_swap_pages() <= 0)
+> 		return -ENOSPC;
+> 	if (mem_cgroup_get_folio_swap_margin(folio) <= 0)
+> 		return -ENOMEM;
+> 
+> 	return order ? -E2BIG : -ENOMEM;
+> }
+> 
+> For a large folio (order > 0), get_nr_swap_pages() is still positive
+> because the higher-tier devices have free pages, so folio_alloc_swap()
+> returns -E2BIG instead of -ENOMEM and causes shrink_folio_list() and
+> shmem_writeout() to split the folio and retry order-0 allocations that
+> also cannot use the higher tier.  For order-0 folios, swap_sync_discard()
+> walks swap_active_head without checking swap_tier(si) <= max, so it
+> synchronously discards clusters on disallowed higher-tier devices and
+> loops back to again: even though swap_alloc_slow() will skip those
+> devices.
+> 
 
-Changes in v2:
-- Bound nprim by the remaining policy image instead of comparing it with
-  nel, as suggested by the Sashiko review.
-- Loaded versions 15, 20, 23, 24, 30, and 35 generated by both checkpolicy
-  and secilc, as requested by Stephen Smalley.
-
-v5: https://lore.kernel.org/all/179643369147.1996725.5532974391711154788@skku.edu/
-v4: https://lore.kernel.org/all/179641334208.1696188.13639506462697032325@skku.edu/
-v3: https://lore.kernel.org/all/179633283854.20472.2166041983398323812@skku.edu/
-v2: https://lore.kernel.org/all/179632334562.3849443.7476539692307740906@skku.edu/
-v1: https://lore.kernel.org/all/179621430413.2669974.16944159499886043558@skku.edu/
-
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
-
-The patch was tested in KVM with valid v15, v23, and v35 policies, the
-v35 role-attribute case, the original malformed policy, and an unbounded
-role count. The unbounded role count fails without allocating the two
-gigabyte-sized role index arrays.
-
-A reproducer is available on request.
-
- security/selinux/ss/conditional.c | 16 ++++++------
- security/selinux/ss/policydb.c    | 42 +++++++++++++++++++++++--------
- 2 files changed, 41 insertions(+), 17 deletions(-)
-
-diff --git a/security/selinux/ss/conditional.c b/security/selinux/ss/conditional.c
-index b517e31959f5..3cff01927016 100644
---- a/security/selinux/ss/conditional.c
-+++ b/security/selinux/ss/conditional.c
-@@ -158,16 +158,17 @@ static void cond_list_destroy(struct policydb *p)
- 
- void cond_policydb_destroy(struct policydb *p)
- {
--	kfree(p->bool_val_to_struct);
-+	kvfree(p->bool_val_to_struct);
- 	avtab_destroy(&p->te_cond_avtab);
- 	cond_list_destroy(p);
- }
- 
- int cond_init_bool_indexes(struct policydb *p)
- {
--	kfree(p->bool_val_to_struct);
--	p->bool_val_to_struct = kzalloc_objs(*p->bool_val_to_struct,
--					     p->p_bools.nprim);
-+	kvfree(p->bool_val_to_struct);
-+	p->bool_val_to_struct = kvzalloc_objs(*p->bool_val_to_struct,
-+					      p->p_bools.nprim,
-+					      GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->bool_val_to_struct)
- 		return -ENOMEM;
- 
-@@ -722,15 +723,16 @@ static int duplicate_policydb_bools(struct policydb *newdb,
- 	struct cond_bool_datum **cond_bool_array;
- 	int rc;
- 
--	cond_bool_array = kzalloc_objs(*orig->bool_val_to_struct,
--				       orig->p_bools.nprim);
-+	cond_bool_array = kvzalloc_objs(*orig->bool_val_to_struct,
-+					orig->p_bools.nprim,
-+					GFP_KERNEL | __GFP_NOWARN);
- 	if (!cond_bool_array)
- 		return -ENOMEM;
- 
- 	rc = hashtab_duplicate(&newdb->p_bools.table, &orig->p_bools.table,
- 			       cond_bools_copy, cond_bools_destroy, NULL);
- 	if (rc) {
--		kfree(cond_bool_array);
-+		kvfree(cond_bool_array);
- 		return -ENOMEM;
- 	}
- 
-diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
-index 1849505e97f8..66c0040059ad 100644
---- a/security/selinux/ss/policydb.c
-+++ b/security/selinux/ss/policydb.c
-@@ -831,23 +831,27 @@ static int policydb_index(struct policydb *p)
- 
- 	symtab_hash_eval(p->symtab);
- 
--	p->class_val_to_struct = kzalloc_objs(*p->class_val_to_struct,
--					      p->p_classes.nprim);
-+	p->class_val_to_struct = kvzalloc_objs(*p->class_val_to_struct,
-+					       p->p_classes.nprim,
-+					       GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->class_val_to_struct)
- 		return -ENOMEM;
- 
- 	p->role_val_to_struct = kzalloc_objs(*p->role_val_to_struct,
--					     p->p_roles.nprim);
-+					     p->p_roles.nprim,
-+					     GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->role_val_to_struct)
- 		return -ENOMEM;
- 
--	p->user_val_to_struct = kzalloc_objs(*p->user_val_to_struct,
--					     p->p_users.nprim);
-+	p->user_val_to_struct = kvzalloc_objs(*p->user_val_to_struct,
-+					      p->p_users.nprim,
-+					      GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->user_val_to_struct)
- 		return -ENOMEM;
- 
- 	p->type_val_to_struct = kvzalloc_objs(*p->type_val_to_struct,
--					      p->p_types.nprim);
-+					      p->p_types.nprim,
-+					      GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->type_val_to_struct)
- 		return -ENOMEM;
- 
-@@ -862,7 +866,8 @@ static int policydb_index(struct policydb *p)
- 
- 	for (i = 0; i < SYM_NUM; i++) {
- 		p->sym_val_to_name[i] = kvcalloc(p->symtab[i].nprim,
--						 sizeof(char *), GFP_KERNEL);
-+						 sizeof(char *),
-+						 GFP_KERNEL | __GFP_NOWARN);
- 		if (!p->sym_val_to_name[i])
- 			return -ENOMEM;
- 
-@@ -943,9 +948,9 @@ void policydb_destroy(struct policydb *p)
- 	for (i = 0; i < SYM_NUM; i++)
- 		kvfree(p->sym_val_to_name[i]);
- 
--	kfree(p->class_val_to_struct);
-+	kvfree(p->class_val_to_struct);
- 	kfree(p->role_val_to_struct);
--	kfree(p->user_val_to_struct);
-+	kvfree(p->user_val_to_struct);
- 	kvfree(p->type_val_to_struct);
- 	kvfree(p->level_val_to_struct);
- 
-@@ -3016,6 +3021,22 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
- 			goto bad;
- 		nprim = le32_to_cpu(buf[0]);
- 		nel = le32_to_cpu(buf[1]);
-+		if (i == SYM_CLASSES && nprim > U16_MAX) {
-+			pr_err("SELinux:  class table has an invalid primary symbol count %u\n",
-+			       nprim);
-+			rc = -EINVAL;
-+			goto bad;
-+		}
-+		if (i != SYM_ROLES &&
-+		    (i != SYM_TYPES ||
-+		     p->policyvers >= POLICYDB_VERSION_AVTAB)) {
-+			rc = size_check(sizeof(u32), nprim, fp);
-+			if (rc) {
-+				pr_err("SELinux:  symbol table %u has an invalid primary symbol count %u\n",
-+				       i, nprim);
-+				goto bad;
-+			}
-+		}
- 
- 		/* every read_f() implementation reads at least 128 bytes
- 		 * for any valid entry
-@@ -3185,7 +3206,8 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
- 
- 	rc = -ENOMEM;
- 	p->type_attr_map_array = kvzalloc_objs(*p->type_attr_map_array,
--					       p->p_types.nprim);
-+					       p->p_types.nprim,
-+					       GFP_KERNEL | __GFP_NOWARN);
- 	if (!p->type_attr_map_array)
- 		goto bad;
- 
--- 
-2.43.0
-
+I missed this one. It is also a regression of this series. In v13,
+swap_sync_discard() will honor the max tier, and folio_alloc_swap() will
+avoid returning -E2BIG when no allowed tier is available
