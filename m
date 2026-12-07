@@ -1,99 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796638443;
-	b=qdpSTfghZhExm4JvvKRlXbtKjCG5DThzV4Ox2z31gfSh044giXIcJQt8Ipy7gIV7Lfms
-	 NFidWVL5CaI0+RObW2JgHc1e5xASsLTuAPgYNfTp50SVW98xkrJPdTEcuN5DBDh9L9R/p
-	 KhH/21JrsQoPwIErn/evWwXexAl9ZG8HEfsP642WNMzyuhvNlSZRNwCk+X881tfZFTmrn
-	 B9FJEqpMRpAMawgL569smbhwgDQV3nDITP9cXnQ2Cce2a153VRDMFAEeJmU2c07klSdq9
-	 BnUV9krX/flKMkIYShZ7SQ+L0LBGQsMr0+KP/+Ei8eqxCIz7Fyw9eJbbkA+krCiAN+Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638443;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796638629;
+	b=1xgC8mbAbE6uHLEw2U+D0sVpdCFhE+WL21RlUHT3S5JZ+AsQL8tszQBT/+YzS6h0t2L1
+	 iaV48kmUztrl4xsL3kwE2Lt4DGCO4tB9+Sy3wurvD0Kyi8waP9LPWHAZ437QmtCjlPKkJ
+	 54gy3FYW0sG4HIoWjjciUSr+b5NrSXotlrVr4f+2YorxXQu1XcAiPJvT0pclysE6/VMqi
+	 2hTpuFsD8b0S1nd1/K113nsbTqv9a+ppUzid1yrpXoqsU+xTuuC18lsfMoQA8Yq1ueE0M
+	 tibdy3HdX9W9idnNe/qVpYFS7g2/digi8sGGRSY6RzSCZ/GasI/tyYtRm3vJ5/EmUGQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638629;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rGI0fKjPafukgrL+TYRO/xkut8LMDQRm2nCdenwvclM=;
-	b=JMANkoJgN1WYpRl2IJEz0IvS7BkLF3Xs2/2gksEhXgSw3xOJc/8MLvbJ6C9Tj+o0Nn7V
-	 CBonJD1/vJHSP8/lVraY0nyzdfRtPBRzvGtP7lHN48YBthW1TmTaFU4HTDb6VWD0ds/fG
-	 TcCfCrDbqmxsz1/firxuHoFCUzxLYcjs+NDKdbBXXlUvSq1l0HTAfO2ZBAqITgdoEICba
-	 6yYCUeK19i+P6xBKewiNqq7X0BalnsMzNGlfXOJKpOlbcct7a28oSuf0fmRXBUifdbjUN
-	 gahuJqjsCsiKfITtH6zXUBlXuzQbC2CghrX9tqJSGsNLVYfLycLrohwA68QSN96Zskw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=DKYek6Uk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=iw+75pZgRraV43KGyiKRsPwd6jvw9VWDffnqOhvCa3A=;
+	b=VKFaKaVucP3bzRlwI6A1iUtkudURc5m9n64dc0bG89gcIQsq1XwQ+8dgu89LZAXUlgky
+	 icnxqnXIn0kc027fF/pIlp5bEZcSsbxtka1F0bIY8Lq+HmPHRMZB4H+sgyUG9z0F0G8WF
+	 yxvBtvEz9NFuyL4KBxRaYQz5DChf3ETjb/UKcFOf1JV1CasRTudKQdvqDPWV1gLGJz2Of
+	 nnOCOpZHRPVNF+QDSrUD663WIZqwwz5h1HCxQxuhUu+QZEd9Kfv1m3d32K7U4c76D2MF7
+	 MIzhFKMJvdyoaS2y0lcBYLNSWeneUNEisSDZdFIt2PFqomLIV4KSDb7/vcuLN7C7meQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="C7/sdoLY";
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE0D606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 10:14:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EE0D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F4A606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 10:17:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49F4A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=DKYek6Uk
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c55435ba668so202306066b.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 02:14:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796638442; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Kikb+Me1wEetw6Aunn71DSGZv5dFwCD58M8X3yCnduNZLbvkWJOb6i0EllxECJu/9U
-         raFBdODxK3CGlkDD4CQ7EpV+sT9jr97FSldmcp/gndYG9Tfs3JryTYrGOLliVemxIjr+
-         aQpZEfN93jVLhsQb6rGsRb0ExxXzTw4RsQQ+GWIG63uvgd7X5vt+Xkx7r/nezKNZS+wz
-         kO07zCmjEIPwVXhbSFZUJS4p10LKk2jmT3On40kVAi+q3wIsIR+70d9RJVBnxEqXyk2Q
-         qXqah1IteUkr6THYvuaCASm2OaJJXGyEm/HXpAOdzbH9fQ5CF2I6ulphLY5F6MM3zVtk
-         c2/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rGI0fKjPafukgrL+TYRO/xkut8LMDQRm2nCdenwvclM=;
-        fh=LpK3epLbhZ/TjC508OlHwyJhGbjeURGB5DEKUIozTSs=;
-        b=AwlcptuQBK8oh0YfvFI4HuZtPpZqBKzbeFHWqNfEUVjtnaV0LMtgm25MghfLnPoWQZ
-         cwpOM7xCFYYdPb+imoEQo7vAUIaeBXklgy4jIdaXE1aTBhlyplzqKpQ2hxt9+b4H8lTO
-         Vs0AakFjIBghgs8bbYzBG7I7SZ28uYpC5DbJYWUTZ7sK+AA+PVrBwpw8kS5Gp7M222yi
-         VkoAPKQTCOjxuXuLQZqE4Xj0QxVXwuO7lOxl/KYDQDuAgOFLOGeHKyOsQ0tE7PgCH5rJ
-         HMavnjcLcuD/nEsrvIHJBaJOiSdF+y2o2PFMkdEz4exUmw3g/AI9rylgXYJsDsnEUi27
-         TZJA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C7/sdoLY
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f01f296937so23049735ad.3
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 02:17:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796638442; x=1797243242; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rGI0fKjPafukgrL+TYRO/xkut8LMDQRm2nCdenwvclM=;
-        b=DKYek6Uk7ghGVbef0E/wxrKubGx3B/wx0pgbdpwEVdyCKsszRVS3276eGW3dGb2XQn
-         PcpxIZJ22aoKc2snGiMNU/OPavGwAswUU0pcOu1aUGVbOxv/Eehoh6kcnCTUe/vIqc4k
-         HZTrJhdOt87hq2ZGoHrH8w2mSXX/6h8y+Qb0nnXR5lRhkvhjBTWwbU85bGoaCCobiW1+
-         ls9PXxpe4FfUJmLvzLMbskWi6rKDn8o0hsUJsJm8U3AwMthQY7RgkraZMEuIg/du5B4q
-         w/w8jOHMDJdRllNMF0BZAPnLqJciDHxkr2OTMR5W45yUTIqSwLzBwz3yKaBDXQ+u38eS
-         lzQw==
+        d=gmail.com; s=20260707; t=1796638628; x=1797243428; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iw+75pZgRraV43KGyiKRsPwd6jvw9VWDffnqOhvCa3A=;
+        b=C7/sdoLYn4cKkYlJfMQkI1bWHZC+TE4wvIpq9IT4IJORZKThE4DK1FoVWivRdPggI7
+         qmUg7R4yEuH1GWYovxW3UBX1f/lXAslKjOnH/tsXarA5g8TrNUisRhV5VhNmEh/tGV3b
+         CshrsOJyKIYut+4Tz0JYjHX+dUHUhlD1VyaSNkD1RGnNIbB9Q4vyFuP5EaejopAVWAgN
+         kU4y2gP5zZ+VBYtEyRRqa36Cp4kIFolNNG60E06l5bSdVoVb3KwCOVvqkluHiDQ8F/ea
+         f12hbkMZNyJmadj+PxGeB4HxTkaOkAD2h3WCBfQAwqsc8+1FWutmtAG0yRq9IaZnyIqp
+         AK+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796638442; x=1797243242;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rGI0fKjPafukgrL+TYRO/xkut8LMDQRm2nCdenwvclM=;
-        b=bs4KuC+1MAmqYQ9/ZrS07sRBRGE6Yh94I0yv8kJbm7xY7GQKrOEtfT8bDSadcmGgSz
-         obatdApUekFwLWir3Skv4rV2ztpyB0pHZvkdYF63506SQYwtGOi4lXidtVFWRpO1NQyf
-         A43GiI8fznaJ1bI5175G976oeEFJmM0cOeBCoa8gQ2cauRTa8BdREWUAySlApY7sJsIs
-         07GErIaX0D6CxQ+PAoatpNMGxaH8NYZ2WPUyD1aUuGIA/tS/JsFgHmiQF3YgLCqmqMV7
-         lw9x5sYn936bx18HfsYzSGsqsI2dbLAJAIYLhNBPIRjMcS1Ho+ENdwfYhs7cS2xYaYxX
-         aTXQ==
-X-Gm-Message-State: APuU4Z/krt9HubarBdnPZfXs6msjIUjoJffE/aL2GsWKBQEEIshsMlbu
-	oB0VY1gCqK0t+Sy8aWX6fIPjxfo72cwfZDUDyabiO0aU36HQQOWdX4R+PEWs0HrwOI1lDLJ3Rgm
-	q0HhHhSWVCi0fLiKB3iUk092ang/lSCv3UtPIdZUIAJIne/fdO066a74=
-X-Gm-Gg: AZFdTZcrzLofnQnAR3eWOpOG34VktIqfktbZCtMqAbS6LgL01/32LXUC9y2Oc1MGa8r
-	CLhCqyCeX4DP2t/Z4IycT4J1dZkJ7NsvVumncd6E6ihcORW06kWt6Mw7k+qlNNoazOlCeeFd709
-	NonjS+wGk9DYK/BHW0zf1ED+j7Np7TV+XlSLYdLrzEQBp6XnB87/FaAq03BgNJB+STJhQKsdCHU
-	d3TREvDQWBr7awny2HqmZ6Qvz+PM5WgQtlMKxQIj+/hcJDf+9f7Xuv/kFHoWssE8TO24Kt5XVV0
-	c9hkqNy5auZHa1sVWJWPldacUrx9HweoqJxu4b+PJCHH+4nbS7nFta/7E9CsRKdgqJ6Yv/n1jkA
-	eClHgwhLNLTj5aBhvLwT4RQ0zaWgZS+mnw7KSOTjGlGsvWsCs5IyXSDi2AR6LVqG6kfYkAA==
-X-Received: by 2002:a17:906:994d:b0:c52:75eb:b444 with SMTP id
- a640c23a62f3a-c5275ebb74bmr367035466b.12.1796638441209; Mon, 07 Dec 2026
- 02:14:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796638628; x=1797243428;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iw+75pZgRraV43KGyiKRsPwd6jvw9VWDffnqOhvCa3A=;
+        b=wUgxmJPt7GkN/sKRdCGVmd/KO9QiTI5tLP6XzQ6jl4FXoLUzIsFwo1ovZp08DN5L5K
+         zq+KE9jhoMWjwforHd7Rk0Blq9UHXCkdpxq5vJtebjE06g4CYbVIsaOlfBaKXWiqP4BR
+         gPA9zOXctbp4OBSjRm7vVN3lKTAulVaZmR547dW61uUnzNRKSBI34M/Lb9bpiP/HbyQY
+         GIMiTjRlvClfQXNy3vuWaauXchjL6RMe9Ra3hprUDZIRdJPtCVxZcq9X7uwJ0YSb/00p
+         479yKI/VtVaoPPOBRg5KlgMOkqtRFvBR1gdQiQjpUjhSWQ/Xmf6HiKOH7m+xYST2IjzD
+         ypSg==
+X-Gm-Message-State: AB4q+uFE/emYQU27nPfebBvHnRVf5Vkw1RQqsGhgVuyFm0eMd/H7yW+z
+	+Hvs7eX5EPMVjASMf6rZ8I6ZzI27lFEqk1R1n5ZU88SimxaidHADC5nd
+X-Gm-Gg: AZFdTZe1SIXWAZAQmv92rmmGesWbybIVkgkpLWgYw+X7K39oSDi926rRe0nj5u7EtyU
+	QbGd2IDB/8yrsnnZp42Jl/ZPXX9wZPEbshVNMFSy5H26A6Ic3u90Tk5HaEc9A26B3h8wDs8SCKT
+	+PSYHLuN7GGV6yTZfIO57d1aGEOyvP1D9biYwom2raWaSmIYhSCqnB/AaSrbG/RRXRC2csJdOxg
+	AAXMinW4yCkc9LmOHO3Krpay+uFrgQWw00LcfJ/utixx5ve9bqSPCfpWK/oOqzRosn0iISETnvB
+	7KraAuXqJkOcpgBFqTrNKuRp6Xmzh04mvrrYQMNmPVSaVI2KQSfWZciOd59WiQmu1WYVQn1UbLF
+	12hz/od5/onesdQ62sYGHSvfrOTik4SVkwTyhlaYNugv3cUi91TZIOpYMjNivs5iLaiLM+F9E2d
+	OqQAJqlLk79b8ZoVLFV78Kf50ERfwIZh/jyjjXbCOkD8MWf92iZrkKUpgq+CSUXoO7uYadLFOCw
+	hsCAsJp1cD6hcc1Uai0X7XZmYviySTp/QHjw0CaHUGv4PUgOv81IbIu77yhWSn/eEE1oyw1bjpb
+	DO1I2ht5xQApEpTbQsckuOLwzPZI8oIo0Ol1B70zPG/N9kU=
+X-Received: by 2002:a17:903:178e:b0:2f1:aae1:6e15 with SMTP id d9443c01a7336-2f1ba232233mr89695635ad.60.1796638628539;
+        Mon, 07 Dec 2026 02:17:08 -0800 (PST)
+Received: from zhangbo56-PC.mioffice.cn ([43.224.245.235])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78faa28sm46593155ad.19.2026.12.07.02.17.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 02:17:08 -0800 (PST)
+From: Bo Zhang <zhangbo0325@gmail.com>
+X-Google-Original-From: Bo Zhang <zhangbo56@xiaomi.com>
+To: zhaonanzhe@xiaomi.com
+Cc: sashiko-reviews@lists.linux.dev,
+	akpm@linux-foundation.org,
+	axboe@kernel.dk,
+	senozhatsky@chromium.org,
+	minchan@kernel.org,
+	kasong@tencent.com,
+	hannes@cmpxchg.org,
+	nphamcs@gmail.com,
+	usama.arif@linux.dev,
+	yosry@kernel.org,
+	chengming.zhou@linux.dev,
+	chrisl@kernel.org,
+	david@kernel.org,
+	ying.huang@intel.com,
+	surenb@google.com,
+	ryan.roberts@arm.com,
+	kanchana.p.sridhar@intel.com,
+	wajdi.k.feghali@intel.com,
+	bala.seshasayee@linux.intel.com,
+	terrelln@fb.com,
+	baohua@kernel.org,
+	zhengtangquan@oppo.com,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RESEND RFC PATCH v5 4/4] mm: swap: allow direct reclaim for synchronous multi-page swapin
+Date: Mon,  7 Dec 2026 18:17:00 +0800
+Message-Id: <20261207101700.2842745-1-zhangbo56@xiaomi.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <sashiko-outbox-252069@kernel.org>
+References: <sashiko-outbox-252069@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,103 +119,38 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-battery-charge-temp-range-v2-0-63894c48af54@flipper.net>
- <20261207-battery-charge-temp-range-v2-1-63894c48af54@flipper.net> <sashiko-outbox-253722@kernel.org>
-In-Reply-To: <sashiko-outbox-253722@kernel.org>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Mon, 7 Dec 2026 14:13:53 +0400
-X-Gm-Features: Aa3M54pwnOx06dwgQUvBnrcC9sh92_UouLe8EhBeM6VyStF8OglvWcdHYNyohoM
-Message-ID: <CAKTNdwEQv9RN72V+Lk7cH7H+hiU9UAvzhrvaQapgZ26S8j1LVQ@mail.gmail.com>
-Subject: Re: [PATCH v2 1/3] dt-bindings: power: supply: battery: Add a
- charging temperature range
-To: sashiko-reviews@lists.linux.dev, Sebastian Reichel <sre@kernel.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 7, 2026 at 1:44=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] dt-bindings: power: supply: charge-range-celsius fails open
->   in chargers
-> --
->
-> commit 82301d24d5262f5f4f7608844db81866ca924dbd
-> Author: Alexey Charkov <alchark@flipper.net>
->
-> dt-bindings: power: supply: battery: Add a charging temperature range
->
-> This commit adds charge-range-celsius along with alert-temperature
-> charging current and voltage properties to the battery binding, and
-> redefines operating-range-celsius as the discharging temperature range.
->
-> > diff --git a/Documentation/devicetree/bindings/power/supply/battery.yam=
-l b/Documentation/devicetree/bindings/power/supply/battery.yaml
-> > index 9575ee1491bb2..6c034609621fe 100644
-> > --- a/Documentation/devicetree/bindings/power/supply/battery.yaml
-> > +++ b/Documentation/devicetree/bindings/power/supply/battery.yaml
-> > @@ -111,11 +111,20 @@ properties:
-> >        for each of the battery capacity lookup table.
-> >
-> >    operating-range-celsius:
-> > -    description: operating temperature range of a battery
-> > +    description: operating temperature range of a battery, in which it=
- can be
-> > +      discharged. Charging may be further restricted by charge-range-c=
-elsius.
-> >      items:
-> >        - description: minimum temperature at which battery can operate
-> >        - description: maximum temperature at which battery can operate
-> >
-> > +  charge-range-celsius:
-> > +    description: temperature range in which the battery can be charged=
-, within
-> > +      operating-range-celsius. If absent, the battery can be charged i=
-n all of
-> > +      operating-range-celsius. Outside this range the battery is not c=
-harged.
-> > +    items:
-> > +      - description: minimum temperature at which battery can be charg=
-ed
-> > +      - description: maximum temperature at which battery can be charg=
-ed
->
-> [Severity: Medium]
-> Does redefining operating-range-celsius as the wider discharging range
-> and restricting charging with an optional charge-range-celsius fail open
-> on older kernels and existing charger drivers?
+> Does setting __GFP_RECLAIM here override the THP defrag policy?
+> With defrag=never or default defrag=madvise on non-MADV_HUGEPAGE VMAs,
+> vma_thp_gfp_mask() returns GFP_TRANSHUGE_LIGHT to avoid stalling.  Adding
+> __GFP_RECLAIM enables both direct reclaim and kswapd wakeups, running
+> synchronous reclaim and direct compaction in the fault path.
+[ ... ]
+> Can unconditionally ORing __GFP_NORETRY regress order-2 swap-in for
+> MADV_HUGEPAGE VMAs?
+[ ... ]
 
-I disagree. It's not redefining; it's spelling out the meaning of the
-property as designed. Operating range is distinct from charging range,
-and this patch makes the distinction explicit.
+Yes, this overrides the THP defrag policy, and that is intended. When a
+large folio swap-in falls back to smaller folios, the data compressed as one
+multi-page object can only be read or written partially, which is costly in
+zram. So for these orders we want the allocation to succeed, and that needs
+both direct reclaim and kswapd, hence __GFP_RECLAIM.
 
-> If a devicetree widens operating-range-celsius to the discharging range
-> (such as -30 to 50 C) and relies on charge-range-celsius (0 to 45 C) to
-> bound charging, any kernel or driver that ignores charge-range-celsius
-> will charge across the full discharging range.
+__GFP_NORETRY is not needed, so Nanzhe, I suggest dropping it. This also
+avoids the regression for MADV_HUGEPAGE VMAs that the review points out.
 
-This only means the affected kernels/drivers need fixing. Operating
-range is a range outside which ANY battery operation must cease, so by
-construction, so it's the superset of the charge and discharge ranges.
+> Should generic swap cache code hardcode order == 2 for zsmalloc multi-page
+> compression?
+[ ... ]
 
-> In the current tree, smb347_get_battery_info() and
-> ab8500_chargalg_check_temp() still program hard charging cutoffs from
-> info->temp_min and info->temp_max (operating-range-celsius).  Charging
-> cells outside their rated range risks lithium plating or thermal damage.
->
-> power_supply_battery_info_get_prop() also exposes info->temp_min and
-> info->temp_max via sysfs temp_min and temp_max, which
-> Documentation/ABI/testing/sysfs-class-power defines as charging limits.
->
-> Adding a separate discharging range property while keeping
-> operating-range-celsius as the charging limit would fail closed instead.
+The swap layer cannot see the zram/zsmalloc macro. Nanzhe, I suggest using
+"order <= PAGE_ALLOC_COSTLY_ORDER" instead of "order == 2", which matches
+the maximum order zsmalloc supports.
 
-That would only make it confusing IMO. @Sebastian, your call: you're
-the power supply guru :)
+> Why is the order-2 adjustment inside the else branch of if (mpol || !vmf)?
+[ ... ]
 
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-battery-=
-charge-temp-range-v2-0-63894c48af54@flipper.net?part=3D1
-
-Best regards,
-Alexey
+This is only meant for anonymous memory. Nanzhe, I suggest stating that
+explicitly in the comment and commit message. shmem is left unchanged, so
+the NUMA=y / NUMA=n difference does not matter.
