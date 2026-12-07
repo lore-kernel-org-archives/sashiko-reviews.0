@@ -1,84 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647794;
-	b=TNCrmKECkMRouAAh3kCyPb6CfVWSDWfB1iu2sX8RqTLyAbfOIexhy8zH6oCBVZAS2T4H
-	 sMjzc3PTx9/jCCWeGdC8GqIvDWhOW5NC2VfYYxuT7+W0GFtf2Quc8tzibXvIRSA5WlYo5
-	 miQx+2is8moP6OCdrE+Sibd2aN22ruyqJYLQoN+Q2na3i+OLuCSezCuTO7i7MUdqPTWbm
-	 XyDCeRM0YJecmuP/PFP1BL9nl4g/GbEWDIGhnuRC7PmImQhaQy4D8H8t3BgkpGZ00fidY
-	 PrzfuyKzvH5UqnAq0V8cYN9tWwoSEM/RNcG5nuSCQCg5PuBYw3dwO2GZkfByY0WI8Cg==
+	t=1796648102;
+	b=45lN2riK/H96USMEKH/rQyVcuRjrsTtIIVcqVNK30RlA4ukkpzdSOij+CcVDCxQ/IPI9
+	 iQyoTJKEBEeNzX0tGPXMnDn1L8U3lcY6FC0v/BpZZ2683yNEwZAQ+Eu57IEehdy/UGU4u
+	 3XQ5LG/8yyyicjM2KA/9AiT6FvvivcewOFCbj8EyHQaaejMWCNjmUiu6JQKGzLPWzp0jh
+	 1ddp42wHEuPA49925MMIFGiDtIjn/HD6he8dXP4N1dUs7vbK7wU4aAaytFB5G/50Ob1X4
+	 HbhVpsEE61NXsjd0jpDT8DMkqCxyBqyfiWMWBoAsw+Y6wYf6EtmaokNnoPGpZxbi4LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647794;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
-	 From:X-Mailer:References:In-Reply-To;
-	bh=c6NJkKOZSEfxrmtPUC3ouJwPmB0Y+i6DcC/NFIieD3M=;
-	b=2dMZP4lXw7Jo1xipVFyvbqvmJEdBTk2bHRZJ+nWQCsEVmmsPx2d1xm+56wInMElUpjPa
-	 IyjSyaVrPZ+vSWTQMXLkaFMEoloDSg3YEDIAoriqrGBu4neeCRm/79WYr0PScHIrAwV+E
-	 bMPC+O1On8SUKdA4dGgwAa1XZwIEvZT4eXiuuiLtNowEengkPD59yA32YjLaWmNYdEame
-	 9jIBPoiw4pECHqfCC5kEM7TSMP2/OYYi2Rr3SlV/dRvhWqcTL4JL8oied4ZI2W3Sy7RGQ
-	 mdB7IoMZdyDazt2o95/fnjNW3cbNpCV046zTPJ1/KHT3lMepoo9uP0D7uz6prS7aqkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648102;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kRVcTTPsMnO1TYt3OzJJXDSPL7tk7Jies9z3Ti3kews=;
+	b=XQjsdpynsk8vfJZ1vjlaKGIEoBhjTSuQbJwDgRiQf7/tPO4LTU4daoXf78m4iwggbvYt
+	 n/cuuDRDK0xYTiiboF6sQ88ogQ8gS25AV8Nh4BPTg2Kf8CN8c6TRHnjMMyD+/I1HACEnQ
+	 x4CaJd5ppbNcwAINwesEMqgGgJJj5f+Hos/gzidGEeyikiljIsFXJMrLSokfx8s8gwal6
+	 3kcsdNC02GAceJUFdJpEqkGgX43AlsSEG44A7SEu8DvLD76zVnPkZm7GOonPsr84mVF6c
+	 zqCUc85XEqg7HKbmC50ci4XObSJrlLKJ/PvCgMMws0w9oFRDuND2gP7PzTec5igQ5DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=Bsh4G7cU;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADdChsUq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03398606A33E
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 12:49:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03398606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57951606A31D;
+	Mon,  7 Dec 2026 12:55:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=Bsh4G7cU
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48dee593f18so3517041f8f.3
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 04:49:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1796647792; x=1797252592; darn=lists.linux.dev;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=c6NJkKOZSEfxrmtPUC3ouJwPmB0Y+i6DcC/NFIieD3M=;
-        b=Bsh4G7cUMGLW+JQmICR28BmiFzplyFKU9rxi1cVWP399c7XkPiN25879WTyJ2qdhtq
-         9FHngqr/1Yce4YGfnQkgp3aymtjN5HDYVlPR3KUXSDLqYekxAefWpDD7Pcxl7UVDKYrO
-         QF7Bhr7q/5F8Bp8P07mlePwT1djZuf1lxcii2izcQbsPnvASRWEDdINYQ/7iZpCwy43y
-         iSSqmozHdSK73ssRGzeATghbZYovZtm17cfyUraedy+lh7KveTB30fmWCCBVKKHPqARv
-         HQfcNrU8duKrqLpyCQavojRIJQBqmHo0+fkT1fmZTPWVyLGXC+t5w/55f67dCCYj3Hvf
-         UMjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796647792; x=1797252592;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c6NJkKOZSEfxrmtPUC3ouJwPmB0Y+i6DcC/NFIieD3M=;
-        b=Z/5XJ2U6NABoLvZUXmzjl03JV+yhXImZoRGdJgyLjMFo6vzeZFhvfAZP7rFqLz1q98
-         aY2vsz/ePJgvJmO7cdGkYFMUzkBfNCuhXYMKI/ADibsbKXqhj8TYsnaLF7TM0A0shJX9
-         igeZXLfhnovxMjtn4iD39HJ418B7aw3fPxNU/Eb6YuytUPSO/RlN57xQRnPToyHU+P4c
-         upPW75J/1LwvDycveOUCvSlskczxPjhB3Xp46ADGolgNQoFQmyrwttX2L+69WdzwJvu7
-         S1IGJqrPG8CYnPpsIlzelFDclsQssdkGs6awtr82QFMPevyohhHA09FML7JpmTj2XSAM
-         n1Qw==
-X-Gm-Message-State: AB4q+uFMJJdZsb7ei2A1+RJRWo/6sEkrHFSt66S9WWRpZ0JBr7xwIwVP
-	G3gLp57b2DDSnhB4rvOxfb39QoDTek4ntWRaHgCIp56ZWw+5wQ34u+fJyhODIhCA6gDYjl60Ozg
-	v72w37yfK
-X-Gm-Gg: AZFdTZehaN9eRlSxUGu35Mh9u4K1zQVSbg2hNDUIxp2O7FcTle5DCCH42y7C6/28nxc
-	h3VzZxElHVYdk1YwuicZPWuCi4P9ulosyxAmTRmP7TME3tkfUXC2z690Ihk+wVRtBxCZ55WuewF
-	fKKPpcFWwS4Y9J9jzkBkcmMKnt3ILbEj0caK34O4kqyR9tGySPMATl6rhqDbPzhfCeQX4zSe05v
-	eaTYb/jVyn0lEDXx5ftneT5v4e93ls+DDw/KKh5A1Mkkr1KmoaVOkyHqXEUGnrPGPuY2OzVPK4r
-	5aodPlzPGspEl62FbdnJUGoV4EFLM4s0eqZCO/NDXbeLomyjZcg7x6/vntAqHyLP9scfc10Qu/z
-	t1vjZreW6c+fb7krYvN4SMJ7KPsEzPKGD5PYLYoVu1y9LC4vTmUFeqT9Tj5w5xg4fHMlhk6JTHF
-	Ak9hKqL26XmT/tlMej4/nnPQNf6mqTVz0QV/xrMKbbXpYO/UOfUr3Du8QDpCVHUzgEGMCL6elvH
-	I7d9BKGnUlmDs4yeimeZqHhYnbnYbobgR3zN3bKIOHLwMSc1a92VqAbKe9UnAwjPNUpEu4UQdDe
-	4/1312n/QLg2Ze+AmxvWgHnx8qewhHtjtw==
-X-Received: by 2002:a05:6000:1863:b0:4d7:a608:3795 with SMTP id ffacd0b85a97d-4d7a60838bcmr10018544f8f.23.1796647792172;
-        Mon, 07 Dec 2026 04:49:52 -0800 (PST)
-Received: from localhost ([188.111.3.154])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e29b89dsm26325011f8f.8.2026.12.07.04.49.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 04:49:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADdChsUq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2C0A1F00A10;
+	Mon,  7 Dec 2026 12:55:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796648102;
+	bh=kRVcTTPsMnO1TYt3OzJJXDSPL7tk7Jies9z3Ti3kews=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ADdChsUqiTTPWg24x/v4cAL5ka44SIHvIX7heA0BeOdmUATzs6YjFu2gbGDWdvF5t
+	 oxnKUumulIRzlwsjKvo0HsoPa+W4SOyH6p5SzvcjLeviauJEj8kY0jbgcWwu7JG9pZ
+	 M2C68O7Avd2jkhf6V1whi5lOdmyRm5yqQVhl1OliIKq0OhprLM47x4KNWpsGTK3ExG
+	 FHmbEd2lsGh09FXGSG6NaxNLzLJyV9CLz6N2BbFwkqzi5SgLd78XPEvVqLd3ThFaZS
+	 v8E44QtjdMWYREFPELojzaMlTfrAC6PbThz19Bi50Z29ns0whuEyDj7jNATrRJ1DAK
+	 ATKTx7Ge/efZw==
+Date: Mon, 7 Dec 2026 06:55:00 -0600
+From: Rob Herring <robh@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Binbin Zhou <zhoubinbin@loongson.cn>, devicetree@vger.kernel.org,
+	conor+dt@kernel.org
+Subject: Re: [PATCH v10 6/7] dt-bindings: thermal: loongson,ls2k-thermal: Add
+ compatible for Loongson-2K0300
+Message-ID: <20261207125500.GA3237704-robh@kernel.org>
+References: <cover.1796630519.git.zhoubinbin@loongson.cn>
+ <2bcffb888b90074b7202115a3aa078216f1388de.1796630519.git.zhoubinbin@loongson.cn>
+ <sashiko-outbox-253561@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -87,68 +58,20 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 13:49:50 +0100
-Message-Id: <DNEIHKT74LT3.10T1H68EWRUMV@9elements.com>
-To: <sashiko-reviews@lists.linux.dev>
-Cc: <devicetree@vger.kernel.org>, <robh@kernel.org>, <conor+dt@kernel.org>
-Subject: Re: [PATCH net-next 3/5] dt-bindings: net: add HPE GXP UMAC
- Ethernet controller
-From: "Michal Gorlas" <michal.gorlas@9elements.com>
-X-Mailer: aerc 0.22.0
-References: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
- <20261205-umac-v1-3-0796aa6e51c7@9elements.com>
- <sashiko-outbox-252978@kernel.org>
-In-Reply-To: <sashiko-outbox-252978@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-253561@kernel.org>
 
-On Sun Dec 6, 2026 at 11:52 PM CET, sashiko-bot wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] dt-bindings: net: define shared use-ncsi locally instead of
->   common schema
+On Mon, Dec 07, 2026 at 08:25:44AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] dt-bindings: thermal: loongson,ls2k-thermal: 3-space indent in
+>   example
+> - [Low] dt-bindings: thermal: loongson,ls2k-thermal: wrong property
+>   order in example
 > --
->
-> commit 64ca7fbf8bf4b9236398ebe24531e0386f1fbffd
-> Author: Marcello Sylvester Bauer <marcello.bauer@9elements.com>
->
-> dt-bindings: net: add HPE GXP UMAC Ethernet controller
->
-> This commit adds the devicetree binding schema for the HPE GXP UMAC
-> Ethernet controller and its MDIO bus, supporting both external SGMII
-> PHY and NC-SI configurations.
->
->> diff --git a/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml b/D=
-ocumentation/devicetree/bindings/net/hpe,gxp-umac.yaml
->> new file mode 100644
->> index 0000000000000..9cde099faaea9
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
->> @@ -0,0 +1,156 @@
->
-> [ ... ]
->
->> +  use-ncsi:
->> +    type: boolean
->> +    description:
->> +      Whether the device should use NCSI. Only one of the MACs can
->> +      support NCSI, and it requires a physical connection on the
->> +      board to be present. This property being set implies that the
->> +      physical connection is present and should be used.
->
-> [Severity: Low]
-> Should use-ncsi be moved to ethernet-controller.yaml instead of being
-> defined locally here?
-It could, I would like to see what the maintainers thoughts are about
-it though.
->
-> Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml already
-> defines the same generic boolean use-ncsi property and also references
-> ethernet-controller.yaml.
->
-> Promoting it to ethernet-controller.yaml, like commit db2d2de1c2a8
-> ("dt-bindings: net: move ptp-timer property to ethernet-controller.yaml")=
-,
-> avoids duplicating a shared property across individual bindings and lets
-> this schema keep only its device-specific description.
+
+Please fix these.
+
+Rob
