@@ -1,93 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796605319;
-	b=SDVRxAjahwiizTuEkGDRFDs3dYGaREuBcSY/pAiJBdQUPIKbJ+hpsTDpBehx9MQHobYu
-	 WpADOuBs8chgETFZjVBu6lYOD+2iIGM5T0b1g60mDl5zkZtRAh6MPHTYFPFaK2PurLGit
-	 2+1nb7fm/XQarhJ+TYF/j5oS+VUmOc+2CY71CRfwj8b5uozk2ILh6lO437tIYFpTVIbNg
-	 uqPDg2mTPbaHdOHKZ574GGLiIyeqm/t0iIFurXYRdBfdNXzekOodnYB9MCSZq/DN5g1uw
-	 yEcTJE4jt+sn8hxfPcw7SXD/YfNJFJpVnHsNmN4dMVoftGQex1eJkfyoR0iEpL4xN/A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796605319;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=5UxMSAp7mJwX7YI+poCxawp6gNPf58Oj2DLVzhjdQyM=;
-	b=tIeSSXMClFEFj56wEZjSOSUJifpZImdqjN4Hvpp5hFu6itQtOPe9CU06GqwPWQ8M8i0N
-	 t98pY2A8ni6Z+IAm1uTVeRE2IDH+lKwrY0qyvMdux4dprqWsojgr7lfUJ9O3rUkZvpsEt
-	 RWFW6HJRvlbJnuHsrXE+Jv/3JjwG2jbWivcO579ZW41m4bPBgUwmnhgiybi5kJnQPGwWp
-	 r64ckApGJwRtj8KlcRXu6uXtiI08C6L+btgqDIJBupAemMVmXrs6oTbW8b6EEgCNf+8a1
-	 /YOXp/yMx2paBUm3k9VTZ2dyP/CF5DlJHyDkAkrbvaVGyCGYEzvdNa6iV26cSlr0L/A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ky6juRcE;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796605584;
+	b=eOM8bLFIM1UVLXQcwAfT2FfEi9+SerP9NQvIoV7gGMw5VJCrYdOBVLE1JqDk/6Ibpjke
+	 LswK+i3aHGM++NLgRjEbeugectchuS4dC6cpoVOyvTePUeCufzRIayNvs7DaL+xIQZJ0i
+	 yhVjbSyFOR4tvWR/sW6VULVMWVW0++jat4A+HdVCYKjvAefknWj+l26Mk/Am6e4XS/8dr
+	 x4tM20BDiS+gW8VsoewE0Wfod/qFqJbOwQJGfLtH0jl1/Hp2WPZJOXUsR5yX0sCTAqOeN
+	 fIL7HZ3BNfkDwJYfrsSs71m5aAuoDHaKz2CBO80DEtLtxguZoRO01erwi2QY5tkXVpg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796605584;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:
+	 Content-Language:To:CC:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=82/ntqtZlOV+cruP9AnUtZsJs0J1+TeUcs7KarAR9sE=;
+	b=xo/l/TO1ELVNWa52iYMuxQKBrVskz5y/sjRmOeT2debwZLOB9z7IT2n7bgBoRccl0zXV
+	 iSoyV+pfKfl7aT8tu59/M6vs+qv3cnA8JRDVRIuSLSHTr8ySue5RqMLsehS+Y9F9lnunf
+	 tQbgQzMNsius9yKLD5osJ6kp3PwoDgq7F65pU66xCgMDzUdU+2vsxYVExW2dBOwdpnRUs
+	 OmuDRtUwy82G4NWPH4YSvhpM5VZ0iNI6AlfD6LScwwDO5fGuqx3BtuiTl6492AGfbQhWI
+	 zN/RlPzwhDQOPPsreCuUKYcmjC6nUXl0uVRwCCS2958axp7Zdk/MCX/DvDJ29Zh5Msw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QFuDuXaQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 902F6606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 01:01:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 902F6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40306606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 01:06:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40306606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ky6juRcE
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f04ad2c46dso14350435ad.2
-        for <sashiko-reviews@lists.linux.dev>; Sun, 06 Dec 2026 17:01:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QFuDuXaQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796605318; x=1797210118; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5UxMSAp7mJwX7YI+poCxawp6gNPf58Oj2DLVzhjdQyM=;
-        b=Ky6juRcE9uAek27NHnGBKhPy7xTpqsh8GNVEjDE6KULrec6Iov8UN3oPry/RygC4Mu
-         qaLVGZ2MHm+GH76u3ytfuo6TBIXkpOfwePK1AvebGRoIOeiWgZ7rxzTFIPXbxZ82x1hc
-         gPvohXRfMkdDDqKPf7DjxbiKYKv2JTUfmlmgaY4RBhbrU/nokP0Fz8eZCST+PIXgPYyI
-         L+b+2bo2+zAJCMF23/yhw96p6Gd6OF7S/FGmtVt9q1/9R0ClCJXZAp74V8cTZC7r8jjd
-         V4GrgVIdpJCErWDKQsiednfZQFh7b6uQJLSFLQTv10GfkpfzF2slxXQwWZjyL4nLBf9c
-         1hOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796605318; x=1797210118;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5UxMSAp7mJwX7YI+poCxawp6gNPf58Oj2DLVzhjdQyM=;
-        b=nVHBcINfXznz6ssKvw/St9ZXDEtoG/2juKHeWskfIfSd4Ff6af5tvzf/Z1/aVxidxn
-         1+yMiLS6A4jteN2PV5umRTuysZ33ZOF17isJ0hb9p3pMTjo7Ie7c6bsMwsaCp+ABHz4m
-         wkdxDAZfSvoetuwGQv6sReuvW6k14BGnrdfmoKMWCuXd46NBABJ52uXHGjlR5vGZgAbH
-         UD2yVAScfct6ZOyOL4czYDBrqzipyElj2/ZHwiqHRR2K+0RsdNfPCIBs9DET52bsNzu8
-         lYfsCVb9ffivDcHZKaqc/g0aDbYr3D2hhmej7NPqyWQsRI2/DbQn1mDiz3BSnVNiCfQG
-         gzKA==
-X-Gm-Message-State: AB4q+uHIRtN/w1d/ayRdUfahNbsBYN716gi0CXXEkOYGgrEEdBzZWuwO
-	pO1genGM/plbcFHcP3LhAHKiWNm6uyuq0ZMfZxLr1gzel4lJfBFkbsgOoKwqzCNr
-X-Gm-Gg: AZFdTZefg6tUqeMpfEIb5byNefGpH6ORD8VwbvFh5geSz/rZ6UWssDe4jHXGQ6xAY9R
-	h2QyljEYYyIJxvtgk+fa9/ZbdkhbvBjLHWUMbK9/oohkTdaW6GhMAhK7xuHalNPlN+PjorGaa46
-	BZ/rRK/fTxsai6mT8y/P2M32d6ITo4a3tBEghmuf15KxCGPb5i0Doi43BIO0udzSOvpNrNq/Esg
-	qgc09pdzGFhLzRyC22eGfDi/fsJxcZmLCV/AX6K1yU9KIJZvA1HGUx+kmcAlzPKThHHhun/5FIa
-	o+Iys33ccFyi15W8hPUdlrEvWSE9VpqrWFU6ubHMhJsvVPbUJc2+VMQGFu8jZ2FZPZwIMQCJQtP
-	bQQl5WZ3MwuoH6G6bZOA3PIX/Cdb9lgYwNm/L77+Gkrbc+gqCgsP4MkobIW06mPqL+4Q3uiXvmm
-	6cuv786Id+LbQVbbBjzgSzTsL3vVJ7MEzSDMPnGetEcJOYJescLJv7kxx1TAajMIyqrvEu+8aFO
-	3py9TwTbn3s3JOd98XQApuImOn6MlI10A+IjVSp6mHH+eH4dS8h3Fu+eaPLM+CTJc2jdtPIseau
-	oK/VgWrx8dWvk3SZvqAHT8KvtA==
-X-Received: by 2002:a17:903:11c3:b0:2e9:64b9:a333 with SMTP id d9443c01a7336-2f1ba12d6f0mr93234865ad.19.1796605317660;
-        Sun, 06 Dec 2026 17:01:57 -0800 (PST)
-Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b798ec40sm40483865ad.72.2026.12.06.17.01.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 17:01:57 -0800 (PST)
-Date: Mon, 7 Dec 2026 09:01:47 +0800
-From: Inochi Amaoto <inochiama@gmail.com>
-To: sashiko-reviews@lists.linux.dev, Inochi Amaoto <inochiama@gmail.com>
-Cc: linux-usb@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] usb: dwc2: Add USB DRD support on CV1800 series
- SoC
-Message-ID: <axYFMrwrmCa-61PB@inochi.infowork>
-References: <20261111055628.183891-1-inochiama@gmail.com>
- <20261111055628.183891-4-inochiama@gmail.com>
- <sashiko-outbox-208425@kernel.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796605584; x=1828141584;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=82/ntqtZlOV+cruP9AnUtZsJs0J1+TeUcs7KarAR9sE=;
+  b=QFuDuXaQxPeEu7rPUrxYXwWsdr/aMuONFx4chL0sLXDYQLyvXxRhF/QJ
+   BYPj21DGPg3gyH+D7uKlTwY3VoIjSoTmpz6ej8tVbeQOvgA6lm7nhgFde
+   HRUd1/2oqAVwPe3tSN46Q2DgYWmf+dfzhHeTQtngbY48b3LcjYxWl1EqL
+   QVupJz6II9VFwxKtOKwK9DOhcku6DGJJ4LMYuAUUlcaC5vSbyofOS+wVL
+   oZvKQiDRr6BF49IIvXXQtAtsppQGXSLKA5JYAv0HEY9D2GtNMAh66HOi5
+   m12XeSwaHEVbBmmC+zhm6Qjo+CGb+KsLTEvSFWAXL7O1pOvoTsW3E3YyH
+   g==;
+X-CSE-ConnectionGUID: W5yplE1PSsmCou54wwOqxQ==
+X-CSE-MsgGUID: AQNkJ5qrStKEbmzheaz8lA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5484498"
+X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
+   d="scan'208";a="5484498"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 17:06:23 -0800
+X-CSE-ConnectionGUID: JzdC345zRLaRSmlgvwS8og==
+X-CSE-MsgGUID: T+5dtQzoQ3qg+xPbppT9cw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
+   d="scan'208";a="6029431"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 17:06:23 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Sun, 6 Dec 2026 17:06:19 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Sun, 6 Dec 2026 17:06:19 -0800
+Received: from CY7PR03CU001.outbound.protection.outlook.com (40.93.198.50) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Sun, 6 Dec 2026 17:06:05 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FO7VcszoAMtMo7DzzEc1i0RJ37e7wdzWvQM9PoQvN4twP/24q0fwgYR/eWyG2Sy91q+sNxWa/yBRWQv46izO48NWQWFfmYe/l0qrcT3PC/YcbAexMMp8V7xRt5jOgdLKM3pRzn0HALdKB1kPq9wroRZEIYbItnuyQHa/+oNu6lDTgvlKng4R89wzoek9n20s4W8Zq+duOYu8Q4iXx1KA48oMutvcz7uXwCkgv7AQeM3ffja11XtwBF5iVCa95hll+J4zciX3AN/0JokYm8PhXuly7KW8E8tMsKNv5c562tuf88Bz0CidR40NmP0QSb+YPHl/jQGJtcC4AiGeGX2s5g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=82/ntqtZlOV+cruP9AnUtZsJs0J1+TeUcs7KarAR9sE=;
+ b=nQrGxilrmFRmfNmawvleGrqTFCKi4YucHIfmokdLPZ72wse1eDf71lN2rWMzhPoBtqMTjPMc3xLBZT4zulyGu6kLw89PrgD+9P3YLLR0wwKqghvbA7nJVT8CiyQw+N7UkWgD7yR6nN8g/ajvwXAKQxSwsBMLjKDOVaCOvGZa2zzz4rGXNv2QSbVlJtY8Zc/kZb8bVIzoyO3pdkz1avj4vrJ9ySBTrYta6H+/iBfuPymMfO5+mSShkKnX8OkyfO66ZY9Y5cOhUOuAbxUrD6cO3YmaYLaz+AMEL2zPOU6QEK77dXsUshwEhY2oD8nBXToCozO2EE/99Yqdul72jlq97Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CY8PR11MB7846.namprd11.prod.outlook.com (2603:10b6:930:79::14)
+ by PH0PR11MB7168.namprd11.prod.outlook.com (2603:10b6:510:1e9::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 01:06:02 +0000
+Received: from CY8PR11MB7846.namprd11.prod.outlook.com
+ ([fe80::cae0:d05c:b2fc:c395]) by CY8PR11MB7846.namprd11.prod.outlook.com
+ ([fe80::cae0:d05c:b2fc:c395%7]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 01:06:02 +0000
+Message-ID: <4d63979c-d954-401a-8873-672793b9e5a0@intel.com>
+Date: Sun, 6 Dec 2026 17:06:00 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/4] KVM: VMX: Re-inject an ICEBP #DB as a privileged
+ software exception
+Content-Language: en-US
+To: Chao Gao <chao.gao@intel.com>
+CC: <sashiko-reviews@lists.linux.dev>, <kvm@vger.kernel.org>, Paolo Bonzini
+	<pbonzini@redhat.com>, Sean Christopherson <seanjc@google.com>, Shuah Khan
+	<skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
+	<mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+	<dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>, Xin Li
+	<xin@zytor.com>, Peter Zijlstra <peterz@infradead.org>, Andrew Cooper
+	<andrew.cooper3@citrix.com>, Tom Lendacky <thomas.lendacky@amd.com>, "Nikunj
+ A Dadhania" <nikunj@amd.com>, Shivansh Dhiman <shivansh.dhiman@amd.com>,
+	"David Woodhouse" <dwmw@amazon.co.uk>, Binbin Wu <binbin.wu@linux.intel.com>,
+	"Maciej Wieczor-Retman" <maciej.wieczor-retman@intel.com>, "Chang S . Bae"
+	<chang.seok.bae@intel.com>, Yosry Ahmed <yosry@kernel.org>, David Matlack
+	<dmatlack@google.com>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-kselftest@vger.kernel.org>
+References: <20261202080224.4165883-1-sohil.mehta@intel.com>
+ <20261202080224.4165883-4-sohil.mehta@intel.com>
+ <sashiko-outbox-245215@kernel.org>
+ <6294e225-2479-4bfc-b4d5-60d290f74009@intel.com> <axKoj_4-YB2OhuHC@intel.com>
+From: Sohil Mehta <sohil.mehta@intel.com>
+In-Reply-To: <axKoj_4-YB2OhuHC@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR13CA0191.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c3::16) To CY8PR11MB7846.namprd11.prod.outlook.com
+ (2603:10b6:930:79::14)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -97,120 +149,84 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-208425@kernel.org>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY8PR11MB7846:EE_|PH0PR11MB7168:EE_
+X-MS-Office365-Filtering-Correlation-Id: dec9d644-a0a7-4e9a-446f-08df53fe4313
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|7416014|23010399003|376014|1800799024|4143699003|11063799006|6133799003|261021123027099003|261021121427099003|261102123227099003|22082099003|18002099003|56012099006|261022105027099003|261026121527099003|261026140227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: PDSoflnt2slBb9MrylHKyCtHjX6+p1xU8a/D7S9ofvaYdXZtE0fm4UqoZl61F2jzx6Y7t5AMmSRQiwMx/rAJsM9n6w2NqtTI1a1GL0KDQTYNcAl+K86wh2nVzAHbNNiiday7tiFLnu/jmYaVCKXnnDB16fpKrdUpc4rAdCA3PFk0SijxkoGQxgeCuEQPdYpzzOXCkRGnyw6C10KxWPBeafTGgO91U2udyE/oVbabsBziowUBn2NJfq249yEfMIPzsQqxC7HetWZQ62LmKVUAdIqpe8n0+mceG3oF7kUfgrnFwt83scyLZY1hnyjgZxCrm/fXGmTGuKiqjA9jzd0l8Ou40UbK7wEqOKK02orPDGGnDQsrzBeTxc4WTVVPYhynhn/jV6YWADBywa85LLb+UQ7v0bQ3cF338OwBoryKYX62eywR0g3BECbdY/lUOap5FScx1x5K1kDIOmDv5VjLh6s7EVvtehw7IKR/mrnvMi9XZzdwMIvstB/RdUkNZnZKcNlI1oEU5Q+2s49c76rMdR3uzb6A1U0yLZmpYLacWgSonkTBvKA198EJ6LaCkQHfmlUDM61+bvMqof3F4uN09wRSjo/t7LboG8H+sZrHJ6ec5/7SSKXKA3AceulKMvwDay9hifjuzs2tb4vy0fhsyxzQUaoCEkfWsL6UeSSO3CM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY8PR11MB7846.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(23010399003)(376014)(1800799024)(4143699003)(11063799006)(6133799003)(261021123027099003)(261021121427099003)(261102123227099003)(22082099003)(18002099003)(56012099006)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MlF1RFZHSGx6WDFRRjZWaHc2T3lhZDJvZnMrVXFrdlpLNTdKTzdOVGtoVEN3?=
+ =?utf-8?B?RmpIYzRPOWt1TWxEWFUyTHo1bnVwakVLNmFVK3pHSjFhQzgwNm1YUUc4K3Zu?=
+ =?utf-8?B?ZjFkNzhSSWxzcWZQTGpzU01qQ0ZDZUtCWVFyVEtiZThyU05rRFdhLzNwL0hn?=
+ =?utf-8?B?dmRINGpIRFlkY1FvdnpJTnVvMDdueWtyTHlkRUtXMThBWlBYb0szVVFab3Iy?=
+ =?utf-8?B?NHJiVXZyYStGWUs4alBwMlFRSUE3bXJ4bFJLenUwa1VvTW5DUW5RZ2pFL01M?=
+ =?utf-8?B?ZUFnY01GVjh4ajZnUmYxZ0MrL01HOVJVRk9ETGp1c2xHVTZCb3U4aVdzb3dv?=
+ =?utf-8?B?M1d4Q1VNMnVVN0diVWErZjhrZFZyZmwvLzlHWnIzSitwRmhjVEdIYUl4MXRv?=
+ =?utf-8?B?SW1CYWtpcFExQ280ZjNsKzFWZ3UzWVZrVGZkYVc1enZFclNjbk55MVZ1bE9h?=
+ =?utf-8?B?MEFuaEFnUUJ5elQyQWVyMUxqTWdjSUQ2MHI3MmR1MEZ5Vkp2ZHVEK0NmN3RP?=
+ =?utf-8?B?WEQrQVJYODgwRHZzczg5emZBS1ZaOUwrWDU5OVNlK0hLenhDek4xMFJndkds?=
+ =?utf-8?B?dUpuY3NselBteVVmY1BNYVpCVVVkQ0ZZUFJVa0VmL1c5ZGxEUU82QnBQa2hF?=
+ =?utf-8?B?MXZNOFZyaHdFb3gvdjNXNlhncm91czFaMkxockxSUmlxbEdpNG1yYzFMM2kr?=
+ =?utf-8?B?WFNldmZ6WExNRmRVRlMrSndTd2JSTmd6WWxVR3B4djBEU2Fva2tEWWxBd0ZU?=
+ =?utf-8?B?Q2RPVVdpd2JTVzd5NmlMV3ZLemlvUEFBOGhDTFFZRFlnQ2hxVmtHencraDNC?=
+ =?utf-8?B?ZXZscHNXVmoyZU8rSytpcHFxQitrTEs5WXhzZmVMMUppa0ZZOEVqYzFmbEVE?=
+ =?utf-8?B?M0RQa3ZTa3BidU9OMnd2Q1lhcW9yTDljN1d4RHRESFNkeFZpditJM3pYdFha?=
+ =?utf-8?B?ZDZFbUpOblgxT2RFTWE4YytoOWhwYmcxUmhqcFZudHRnSkl5MW8wZ1FvODc0?=
+ =?utf-8?B?QlpHQjMyU1JBdGJOajIyQ05QaW80dEozZkd5MWp5cVBESmhQU0FIV1JkaUtH?=
+ =?utf-8?B?TFRhSnhYdkFndDBEcFlaUjFWUHFuay9EcFVmZisrbVduTW5RZmtNQTRTQyts?=
+ =?utf-8?B?Um9EcmhuZjc0OGhsRG1wZ0pNZjI1SDdLLy81Y1ArOWxNbXFVNHFCWGFlM292?=
+ =?utf-8?B?cFJOVlNMTFFUNlhDRHdlQmpnbllaVHlNRmNvdWVoQlhEcStFMStkT29kSEJE?=
+ =?utf-8?B?dENvbzV5clJYVlAwbXRHRTArTzQ5bDZhd2cxSVBRdSt6RW9qbmgwZkdWbEFU?=
+ =?utf-8?B?clpIUUNqS0c3a2QrVWgybVB0TEFMOEgxYlQ3ZVN5d1dqbW0vMVFjZWlHS2pv?=
+ =?utf-8?B?Zm1VWFV4YUJMWkJVVytzVmRMR2pCRzR1a0VTeGU2cEZ5VnFpakZKZHpFc1RU?=
+ =?utf-8?B?OHZGSnNmbUFLeXhCaFphRVlNTWM4ZFd4cEFwM01kcEdrRGI1L2ljOXBaR25o?=
+ =?utf-8?B?WERnSlpBd2RCSnFKTVdPWmREci8xRmVPTmJjMnZTQTIwaWw0enVIQU9xVktH?=
+ =?utf-8?B?MlRic1VYd0R3Q0xnVXo3TzhOREhhQ2FmQnFSVGkvOFd6eHphd0l3YUdGWUov?=
+ =?utf-8?B?dEdLWlIvZmFUMkpXcC9tTlVYZkZCTExENjJ1elE2UFg1V0dNZ3RtSExVU0k2?=
+ =?utf-8?B?akIyMWVWNGhLOUthQmt4dG1rVmMweTNvZS92RTh2YWhLeHRUanJ0aTJRaXFR?=
+ =?utf-8?B?QWx4MTY1L2lJcWJiUnlkN09IblRMNG54bFc2QmorMWpCM1I0QnByc3Rrbzlm?=
+ =?utf-8?B?MUVGUWJxV2lHN09xM1VveXdjNzJtQ2tNVEgveFVLSjRUZ2o5b0FnMlRXeTN3?=
+ =?utf-8?B?M2x5UkFjd2JWQUJieEZGckRONmlnOEhCUnpvZkp0L1AwRmVSSzdUYzhkaFpC?=
+ =?utf-8?B?eHg2ZDJkMFdjRllzcC82Mkx0R1lZK1ZlNE1DS1V1Szd6Q1pKYjcyZHdxL2d2?=
+ =?utf-8?B?MU9NbS9mcEc5cVhMWjNjbndjbFNtQTFlQVNJT3NRYWp2R1FaeHM3aDFONjk5?=
+ =?utf-8?B?UGdpRWl0S0xKeTZpUkJLZU14WittT2dJS2ZZOHh0OWd4dDdiRDJHd3JDTlpl?=
+ =?utf-8?B?eTczQms5aE5uYjZmYUdGNzA1bDN5Y1JUaDIvZ21nN1lNc1NPRVliR1RJWUpW?=
+ =?utf-8?B?a2ExUldXQitXYTdjNk0vdFFjY0ZPTWtQQlh5c3VhcmoyMDBTbloxWFRKNHVY?=
+ =?utf-8?B?VFMzQjVBZDA1TjlKajZLdjZZV2MzQjllREJWY3dHNnl0RVZ6S2UxZWxBNVFE?=
+ =?utf-8?B?UTloQWpkZWpXTHBZcVlXWnptVjdUSjRwY05rR0JGM2xjaDlSK0RWZz09?=
+X-Exchange-RoutingPolicyChecked: ZnxSr9MvW8+2V53u8X5nTPxUdNXkFDkxiM3htAirApG2DTu50gVnhyYE6lfpp8onPGztCDcUPy7sNy0MR6r+tyrYoZkWRhgsO2hcqamtS8G7EologaoCKZ74MADqSNhq9NA9AhBGsqsxlluhKU53JEv569N4VsoriyNAnG5bCuPCsBN36xE8tWqXb++M7rfPA8aUPyGGzaxWogTf/0A0R0tGhRm33ERk+Z1xdsBjagcP5XBOIwT3Q3beYctwYOfpZq0YYGk8P3mB8sWvBJWmWifLkpyPvJTdX6+LaCH+hDBmlbd/d4THmtcj5rRlxWkafyO7zQDcmYylyoHz/jhDlw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: dec9d644-a0a7-4e9a-446f-08df53fe4313
+X-MS-Exchange-CrossTenant-AuthSource: CY8PR11MB7846.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 01:06:02.4065
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: YB4j5FIz9Xm2YNiRWar+GTFGVLafPthY5JMhGxKGxaSYlqyRujpROqSdc0kFQdSRimrETG8GbO4VjXrYKVSKyQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB7168
+X-OriginatorOrg: intel.com
 
-On Wed, Nov 11, 2026 at 06:18:28AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] usb: dwc2: BVALOVAL cleared in host mode in
->   dwc2_ovr_init()/dwc2_ovr_avalid()
-> --
-> 
-> commit 5b3a06c8f6671fc6eef64472919667bd9e08400a
-> Author: Inochi Amaoto <inochiama@gmail.com>
-> 
-> usb: dwc2: Add USB DRD support on CV1800 series SoC
-> 
-> This commit adds a force_bvalid_in_host quirk parameter and enables it on
-> CV1800 series SoCs so that GOTGCTL_BVALOVAL remains set in host mode to
-> avoid a persistent Session End Detected interrupt storm.
-> 
-> > diff --git a/drivers/usb/dwc2/drd.c b/drivers/usb/dwc2/drd.c
-> > index 3dc194657e821..3df63c0b88d80 100644
-> > --- a/drivers/usb/dwc2/drd.c
-> > +++ b/drivers/usb/dwc2/drd.c
-> > @@ -28,10 +28,13 @@ static void dwc2_ovr_init(struct dwc2_hsotg *hsotg)
-> >  	gotgctl = dwc2_readl(hsotg, GOTGCTL);
-> >  	dwc2_ovr_gotgctl(gotgctl);
-> >  	gotgctl &= ~(GOTGCTL_BVALOVAL | GOTGCTL_AVALOVAL | GOTGCTL_VBVALOVAL);
-> > -	if (hsotg->role_sw_default_mode == USB_DR_MODE_HOST)
-> > +	if (hsotg->role_sw_default_mode == USB_DR_MODE_HOST) {
-> >  		gotgctl |= GOTGCTL_AVALOVAL | GOTGCTL_VBVALOVAL;
-> > -	else if (hsotg->role_sw_default_mode == USB_DR_MODE_PERIPHERAL)
-> > +		if (hsotg->params.force_bvalid_in_host)
-> > +			gotgctl |= GOTGCTL_BVALOVAL;
-> > +	} else if (hsotg->role_sw_default_mode == USB_DR_MODE_PERIPHERAL) {
-> >  		gotgctl |= GOTGCTL_BVALOVAL | GOTGCTL_VBVALOVAL;
-> > +	}
-> >  	dwc2_writel(hsotg, gotgctl, GOTGCTL);
-> >  
-> >  	spin_unlock_irqrestore(&hsotg->lock, flags);
-> > @@ -45,18 +48,26 @@ static int dwc2_ovr_avalid(struct dwc2_hsotg *hsotg, bool valid)
-> >  	u32 gotgctl = dwc2_readl(hsotg, GOTGCTL);
-> >  
-> >  	/* Check if A-Session is already in the right state */
-> > -	if ((valid && (gotgctl & GOTGCTL_ASESVLD)) ||
-> > +	if ((valid && (gotgctl & GOTGCTL_ASESVLD) &&
-> > +	     (!hsotg->params.force_bvalid_in_host ||
-> > +	      (dwc2_is_host_mode(hsotg) && (gotgctl & GOTGCTL_BVALOVAL) &&
-> > +	       (gotgctl & GOTGCTL_AVALOVAL)))) ||
-> >  	    (!valid && !(gotgctl & GOTGCTL_ASESVLD)))
-> >  		return -EALREADY;
-> >  
-> >  	/* Always enable overrides to handle the resume case */
-> >  	dwc2_ovr_gotgctl(gotgctl);
-> >  
-> > -	gotgctl &= ~GOTGCTL_BVALOVAL;
-> > -	if (valid)
-> > +	if (valid) {
-> >  		gotgctl |= GOTGCTL_AVALOVAL | GOTGCTL_VBVALOVAL;
-> > -	else
-> > -		gotgctl &= ~(GOTGCTL_AVALOVAL | GOTGCTL_VBVALOVAL);
-> > +		if (hsotg->params.force_bvalid_in_host)
-> > +			gotgctl |= GOTGCTL_BVALOVAL;
-> > +		else
-> > +			gotgctl &= ~GOTGCTL_BVALOVAL;
-> > +	} else {
-> > +		gotgctl &= ~(GOTGCTL_BVALOVAL | GOTGCTL_AVALOVAL |
-> > +			     GOTGCTL_VBVALOVAL);
-> > +	}
-> >  	dwc2_writel(hsotg, gotgctl, GOTGCTL);
-> >  
-> >  	return 0;
-> 
-> [Severity: High]
-> Can dwc2_ovr_avalid(hsotg, false) and dwc2_ovr_init() still clear
-> GOTGCTL_BVALOVAL while the controller is in host mode, triggering the
-> GOTGINT_SES_END_DET interrupt storm this patch aims to prevent?
-> 
-> When switching from USB_ROLE_HOST to USB_ROLE_NONE, dwc2_drd_role_sw_set()
-> calls dwc2_ovr_avalid(hsotg, false) and drops hsotg->lock before
-> dwc2_force_mode() switches the controller out of host mode:
-> 
-> drivers/usb/dwc2/drd.c:dwc2_drd_role_sw_set() {
-> 	...
-> 		} else {
-> 			dwc2_ovr_avalid(hsotg, false);
-> 		}
-> 	}
-> 
-> 	spin_unlock_irqrestore(&hsotg->lock, flags);
-> 
-> 	if (!already && hsotg->dr_mode == USB_DR_MODE_OTG)
-> 		/* This will raise a Connector ID Status Change Interrupt */
-> 		dwc2_force_mode(hsotg, role == USB_ROLE_HOST);
-> }
-> 
-> Because dwc2_ovr_avalid(hsotg, false) clears GOTGCTL_BVALOVAL while the
-> controller is still in host mode, interrupts are re-enabled at
-> spin_unlock_irqrestore() before dwc2_force_mode() switches to device mode
-> (and if dr_mode is USB_DR_MODE_HOST, dwc2_force_mode() is not called at
-> all).
-> 
-> Similarly, dwc2_ovr_init() forces host mode at the end of the function
-> whenever hsotg->dr_mode == USB_DR_MODE_HOST or hsotg->role_sw_default_mode
-> == USB_DR_MODE_HOST, but only sets GOTGCTL_BVALOVAL when
-> role_sw_default_mode == USB_DR_MODE_HOST. If dr_mode is USB_DR_MODE_HOST
-> and role_sw_default_mode is not, dwc2_ovr_init() enters host mode with
-> GOTGCTL_BVALOVAL cleared.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261111055628.183891-1-inochiama@gmail.com?part=3
+On 12/4/2026 3:48 AM, Chao Gao wrote:
 
-Yes, that's true. It should also be handled for exiting the host mode.
+> I think it can be guest visible. After a restore, if an interrupt is
+> injected before the guest re-executes the ICEBP, the interrupt handler
+> can see the wrong DR6.
+> 
+> I am not sure how severe it is, though.
+> 
+>> This isn't really my area of expertise, so I would appreciate feedback
+>> on this. Does this seem worth fixing?
+> 
+> I think it is worth fixing. It isn't about how much impact a wrong DR6 has.
+> The logic of delivering the payload early should be explainable, and it
+> should only apply to hardware exceptions. Software exceptions, including
+> privileged ones, aren't saved/restored, so there is no reason to deliver
+> their payload early at all.
 
-Regards,
-Inochi
+Thank you for the feedback! Yes, doing it consistently makes sense to
+me. I'll give it a try. Hopefully, this can all be sanely implemented.
