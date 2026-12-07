@@ -1,115 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796637314;
-	b=PiRiYduAuq30PALGFUJqcgor8LeoYZPO7Y30g6PXX1C6Y3+kFw5FBYAT9z8ljNzJb1/i
-	 QQVQfn8lxq6f9OY2zEEawDA0iZkDKmBPaiZPhn3ZHaPiNf5DJobI6lGeIRVw5sETD1bbX
-	 YvUAhU0f91ChPVFYndfsFcMAHKCl2JkyoiMfFrhsvg0oPuGL0rfYGzy7be/5hgXv1+T61
-	 v7AeNAcxU3V5nmfZT+P1hh7YKRHlxaIyE7gfbzb2V2KMb0nhrXfQ6IpBAUCuelH5xWBQc
-	 aJ8/OKgcnNjMG3ud0GLh58b1xz4j5+34y8o7VEakR7cAagIrVJ/LtthhbwO52QUj6/Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637314;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JVFvJgq+cmOVrgh7mol3ldFdSDrc9zmT56f0+zDxgnw=;
-	b=l84BIPZ0iPYbhBWAbZ5y/oJMzBTYV3RHi1P9Kz1qVesAn8D9nAtBvEdfU/0+SDB+l4yH
-	 wAY6ZsPEA0smb9B4DZvAp/NtKdSX0YejWTWGKAc3Le9+dyG3hVSSelaoxBslDBq2WEpM7
-	 NKdcxusR/NeAlLWm5a5qwpATutrUot5+85enBOT27aXigw5xSZJiA0EYf7+zjxv1TtvC5
-	 P0nPjU6b46hl1oIdlFaF5+36rhBzJGDdc4hypnmFqTVwCE2X83cnkFWJMS/gwvdbckRar
-	 i4cZq4voruTPEZ/v+kQKTuck4tKT785X+nRzQn/YtSMsbdsN8ByUZ/PVNmiCTUfOlJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0nvWx8KR;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796637335;
+	b=Uko5n7ev2FKFz4eXi3MIC8VxmwSZYhzdnndgskjwxyLiKIL9XCzHBokmpF2NuktVk2C1
+	 aGJ1q9MlZQNersrBrm6c0PePUPrGJp4QWPTh2d2IsU0tEQ0h3rL+Re8pxvvXkKj/dWUQC
+	 hqDBSSuK7fLz4PxxMAXDHYdQglbCssqc5m6sP8ZztKh+cNX/NcbKFoYtAS/9/PdHcI2in
+	 AquTJn3MSk//GJOHnwfBDd3bD/Aadn4lxHhcssVSRAnk2g7sPbdrFjW/P5zkWbK223u+f
+	 7Rl5mtoHy4WDzLyukxIRxLbeJn/t8r9I/Z3iSgXZI9aUWMnbHkTvnNBHATvCUGJYgyg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637335;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=FU8iVVgArBLkEhGy+HXKgZPdv4v1OP8jrgKNK4SrAZw=;
+	b=lZCSdirhaZrG7g4n7k1ZSZG3/jh0tK+vFk364vP4zEv+6KivtPLelzs8gdozYZVPUj0E
+	 rDeNkMeVjotRPOJ32zJznl18H5JE+f35xF5Entf6a7h73UQ+8xcT8A+LIwrdtYRNKCAYU
+	 IpAYlv+WnXetb+oXdTxm+mQLi0dQjvHRX/1lq7Aus5c2U4F0ZbZykAVwRs4BCfecvH/5D
+	 SJiS6emqXRfupgepSAgydGuMl1qv4xTJkoxx+XYk7FUJUIly49sT1qh10u/FALQXYbMB/
+	 44FcrofZZ6y5U1q3EhA/ePUm0Bijd0Z5yXcWEC20UsL0SJ2qAPNlgr2Rc0kuAFdazgg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DZUIeKRr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C27F4606A32D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 09:55:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C27F4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC28606A330
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 09:55:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC28606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0nvWx8KR
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f045b921caso20867835ad.3
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 01:55:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796637313; x=1797242113; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JVFvJgq+cmOVrgh7mol3ldFdSDrc9zmT56f0+zDxgnw=;
-        b=0nvWx8KRM/wZWSznV6nCzTlbZ1zrwO5TvpmylEzSdvSBNfDfFDuwjJGW4bp5K/69bc
-         WZrt1DEKCtSFjRUXW1bAiETLxqz8JY4Km/0R/0OZQen7SqWmcOjG0LeeAQdGS6TpD0DB
-         1FEgSVep7KSrOypPfKfKEx1iIoYhSPIrWs0je0fJvS7lwS3HSAadhr63KjTeMcvhyDdB
-         /Gv5M380Vjuo18hFCnESCiiGE4Z6DxwgSB/VmGN3WlW99BrcWqNzA/OkXrEKaZUQteXY
-         OX97v6Znkon8Xu8QHPjwTVeMpKqUuW6POa1breXdtVTdlWTJYhjtDmhkwsOiIufdHCoN
-         0X2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796637313; x=1797242113;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JVFvJgq+cmOVrgh7mol3ldFdSDrc9zmT56f0+zDxgnw=;
-        b=2Id2louVgnSx8crB8IdXoG6lOk7uB0xk69ydIV0yw7dFaHrgOENhZrBWDtYELRuBAE
-         WFIW2+Pck06MTRW6FNg6JI98fSeJE4cGAnj5opHRUE6Fa7RA9oIIyW7FT/1j1LBC+sXg
-         r3UQGwpQZR+e6uI5wXmHT3G/L38D/p0HBUaQolMekx1iYw7s+lo/SyM8yug3oLcfvtKJ
-         nyaqOUlmBmcim8ImU7STIwU2CLsxY9m1xJLKF39mwMqsSoG8uEs351FuqHzREX1m3g60
-         5f7KPbns/+b/Xny9QVN5HflykGolrZoPMNzcP3KoRA22+2SJDoUSujodWl2WI3Ka7/Kk
-         k3ug==
-X-Gm-Message-State: AB4q+uH2MPMQgRopVKh4XGPokS3ekzW9f1ZRsns1DLeavsHDCvq1cGJS
-	XdXWLpE9kWrA4Gb3Fi0Q3UUhC1kHdRiYVccRDQcd9WDwhTWEIppoGDCN
-X-Gm-Gg: AZFdTZeiaHuwdT1aYmhKL6DDf5/y39yGa1rTI17prtRVhH7swkEWCywgOLif/0I1oSo
-	hGb8yBvAXL2ybyTEPGJjKe7Yrr1hEOKS0CwQJN03tfbcDQXzgt0ov1Hx2qbDE8/9M0mnn/48n2l
-	aPbfls4Yn7yDu94pCp2rF9o9YbbBpUC9znfKlUnxF2Ou/a2aOhNUSlRvawd9XiU286PREYaB97D
-	ewwe3ilusF1f7ZLuZbKIy+AttKNH6M1Zj9QRxFt3/u/ZIp0gDHhksXnjH5nE78AMxvJ2lxk09G5
-	xVmfKvlI1cGvegcPr8FjP6D2TkdpLFF1aOp9sKFSxnyKtgXaufZssDQW1dDXf8G9O0Tj9VZpkmx
-	ToJW6MGe1xwZg6RRD39zc7rORXV046j0K5zKisquqJMJB3Tq+wqIclUR9nqZtaDs0Q0M+C4TdKh
-	kOyxRNiW3RbEdBqAH1ZprW8v8r1QdJn4XpE5Sctbw6Qr3pVJgKgedS9HnBw5UjdY1GBduKNnmbG
-	NGUAST5HKrFR7iQ5CFDKqoobMavvJhwux+G/JwJW1Ta7dbyQO5CGn+kw+mt6pyLqU3UiWCWII29
-	ddv4kT5yqYgUkKupHu0uMtbs3GdW4+cN0YOEvR6B/N3LBuI=
-X-Received: by 2002:a17:903:2f81:b0:2ef:e285:7085 with SMTP id d9443c01a7336-2f1ba1c0fc8mr103760485ad.44.1796637312935;
-        Mon, 07 Dec 2026 01:55:12 -0800 (PST)
-Received: from zhangbo56-PC.mioffice.cn ([43.224.245.235])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78fa36fsm46410065ad.25.2026.12.07.01.55.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:55:12 -0800 (PST)
-From: Bo Zhang <zhangbo0325@gmail.com>
-X-Google-Original-From: Bo Zhang <zhangbo56@xiaomi.com>
-To: zhaonanzhe@xiaomi.com
-Cc: sashiko-reviews@lists.linux.dev,
-	akpm@linux-foundation.org,
-	axboe@kernel.dk,
-	senozhatsky@chromium.org,
-	minchan@kernel.org,
-	kasong@tencent.com,
-	hannes@cmpxchg.org,
-	nphamcs@gmail.com,
-	usama.arif@linux.dev,
-	yosry@kernel.org,
-	chengming.zhou@linux.dev,
-	chrisl@kernel.org,
-	david@kernel.org,
-	ying.huang@intel.com,
-	surenb@google.com,
-	ryan.roberts@arm.com,
-	kanchana.p.sridhar@intel.com,
-	wajdi.k.feghali@intel.com,
-	bala.seshasayee@linux.intel.com,
-	terrelln@fb.com,
-	baohua@kernel.org,
-	zhengtangquan@oppo.com,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RESEND RFC PATCH v5 1/4] mm: zsmalloc: support objects compressed based on multiple pages
-Date: Mon,  7 Dec 2026 17:55:03 +0800
-Message-Id: <20261207095503.2811143-1-zhangbo56@xiaomi.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <sashiko-outbox-252066@kernel.org>
-References: <sashiko-outbox-252066@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DZUIeKRr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796637334; x=1828173334;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=6w0zSV5SmkumeNYFv9zFiwqoFr0je4akKvJv9/MUMF8=;
+  b=DZUIeKRrg3lwhTyBoRSgvZKq0z+Lsm/slI04+CNsXF1T/S8LMuFS/2ua
+   jbV4pctdakJWhUBwXnAD0y8OY4h1Om0TDmzfTBript+U1Zbb+H6hBR8iO
+   wdyBSw52H3wektTTewjE7/kUiSwf9df0+pw8X1WpIcMnNeuBnfrY8Jcri
+   PT/p/oVztp5uoG1N1tUqVw4vuq4IyWlHxpbE/L4OfuSxQoCWSUOTI2r+/
+   ovXbuXt/RM1kIhF1KnfYk8wqj0Ja4y3nnYx5k1WiDoQ+7SqIPJE6Wu5bB
+   bWVYeouye9puoVdP5ID+EsXa2ItYs3xooJb2XbO6h2raCREvevafb3pU2
+   g==;
+X-CSE-ConnectionGUID: pngj5mo2QdyECwtvrkeYmA==
+X-CSE-MsgGUID: Qw+pETtyRGiohK+cVwYeew==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="171904"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="171904"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:55:34 -0800
+X-CSE-ConnectionGUID: JcK6tGpuTOGIRSHwJNMEmg==
+X-CSE-MsgGUID: khZN1jeAQ1aXrA95C1jogg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14875625"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:55:33 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 01:55:33 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 01:55:33 -0800
+Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.70) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 01:55:31 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=M2Pgd6b2exWdDakS2RqfAaWEbXIKYIXJdyttw3Lx143H80S5KHiBTvdxyuDxOCkdLKedeCLaD3kPQr8EQjQtBAH0nAe8odyAdnRo3yuiJtST55Nx/lf5sg7fJSvXHRElADNbGiQY8dLb1gqfEKYzqVoC9I3yXosAKJaEUsspmTkA7Q9RR6gvFLJENcoW1HFLHFLBFxv/gjiw75bLZeO88yTd5yH5nw2eWl1YFBUdlgXzgeh16lYjGE72tqTOprAZngfi4mNYBtWxhKQu1Ndoaae80vcMcLSHnPfkDC0zPBt3FA/21I6Sr4cakXnD1YfKDK0iiOKgy1fZzsx0m7Bw4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FU8iVVgArBLkEhGy+HXKgZPdv4v1OP8jrgKNK4SrAZw=;
+ b=LmmUCwZBDDtjQ2a3jLnTt2d9szR66QLAFEx6cMRWqUQPwUB0dY+N32JGHsd1RhRDxKOcmNRuUSHs8/8rqTbT26EtTCrGmL3w+khl91eEXwZPF8JTDE6It0NmgwROQOALfUaZ8kxMTzEFupCX225WSi2RzySkp7tb9yj4uGuS6XZdYeHAd0WdQAKH38QHv44Pvxnba478OiOottMC4V4ctUmMc9m/zhRRX7V+bKpN6/faWOhPr+IY6cvB52qiscm0t4I5ZmPwIUiGgmDGJVCwIy4nq6rwm4T1aVxQTqiVc4tDOkwme5PSqAtkZ7A6yNy+yPYQsJ7QRWDDP6b7MykB3A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8) by PH8PR11MB7967.namprd11.prod.outlook.com
+ (2603:10b6:510:25e::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 09:55:29 +0000
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd%3]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 09:55:29 +0000
+Date: Mon, 7 Dec 2026 01:55:26 -0800
+From: Peter Fang <peter.fang@intel.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <kvm@vger.kernel.org>
+Subject: Re: [PATCH v3 3/8] KVM: TDX: Require at least one quoting session
+ and thread per CPU
+Message-ID: <axaCji8titmdwnwV@intel.com>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-4-peter.fang@intel.com>
+ <sashiko-outbox-250452@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-250452@kernel.org>
+X-ClientProxiedBy: SJ0PR03CA0056.namprd03.prod.outlook.com
+ (2603:10b6:a03:33e::31) To CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -119,97 +133,90 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|PH8PR11MB7967:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6eb8c041-850d-4e04-4e81-08df54483986
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|56012099006|261028144727099003|261022105027099003|261026121527099003|261026140227099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info: DO2W61FzlAOs3ZzjeSjHWPPMs6q3ogZV1kjKQnEHKoF4LSprkW3NWSgie2OuqnINPzHZQ1qA9FeEOPB36f26F1BpdOkq+/+Rv4+209WEwzbDCmZkgkaH4KDR2P6y3osRAnla/4nV6oRxx6Sqqs9VYP4kRdauWiDDZtox8v9W1jNPsOvrz6fb2l8Qy/FaC9DdUdza6WNYSFqHSqYgybin7IoL8UKmBs4Fdthigy8QXaPXNXzSyCrrs7zrxdR55ebhJgANyVO+ZWMxAJU/Ir1kaLy8AtMNN9R43WNXmBeRNA1XcxiNhHIqgV7XrG0+YSMal0gIOTeNIGdUo0loi5Sk0W4/pb1mARiOsHarlZG/bjml9T540IbceP2qFP0v8mk9mtSitOyOFMBYxYntLImJuCss3pRXFuLlez90zUw5kaDC3stsM57VUbQ+NAwOAlQDrdN9UsIaoyjPSHhr7s/zizDx8AP2QVVDJ6nLpZ75pZ/GXTlj0cEebU3WoRgZe2AJa8tDvJr2/Sv4rio8n0d82duRZHcINJHuH6hOlyaC/gKO/nFk2P+UT1VSiAyy50kDo5MPF6b3O5EC6hARktPWO3iEMU4hWue25mjrn1zK4Gkmyec8jVAiyY5LhztB1Hv2D4772HgHTpphjS33gPEyLvYH7ZUNcxAFevk9i7cDuMA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?+oHowq4vI97a84C1kJoBCvB2NvkfjOROymjnY4LFUebnNX3tqkmvDzlWzznF?=
+ =?us-ascii?Q?bUNPF6QBT2BmyfA2WuZaZZ30YAVHQuqiSHNwh+jFJIPLm5BH6lyVSL1tKYZn?=
+ =?us-ascii?Q?sXLXNtrf9t8OsToYgOyt8YTuf7FQBc7XhZqOsMD/G2KqyyAdi7fMJcZMU+u/?=
+ =?us-ascii?Q?pETMigIUg85ZPagDW9JF2iQY2juGvBl8A6nfgZfDnTIJrZLFKAmMcCSk5yxw?=
+ =?us-ascii?Q?GbPb3mOHhn7w0/HWh3tAezDWE1VrUPfDzUa/0FEpGhiKw8kvKYhrk75EzV26?=
+ =?us-ascii?Q?uI64Cx4hvaGXwVsEQeftyIw+vbQp0wNuigPIN+A/XMFyoz9z6nm1eoh2+d2T?=
+ =?us-ascii?Q?f4T3ehZAs0AcNjkrVWeWfUek7WcaIWLShG5Gd6iVPP8DHOT0YuskYbHFdNQM?=
+ =?us-ascii?Q?lhg+GT3CM4adH2TJbahkbvWwLxVprCDDzTpH3J066P2CpihUzIdUuaq2JQl2?=
+ =?us-ascii?Q?ZZlmlnY5qi1167F8GV2D/ZyrOBt3BLsfk/uRnB5e/r68lz62FzB2yQv/fUDK?=
+ =?us-ascii?Q?7FB2TmE+lwMmi0HMTRvXsvhgOH2tFnZLnxlPCLaWRKtS5B/PljtvGSSihPdW?=
+ =?us-ascii?Q?bVNCtSJbyqmb6sDb3O14ajd7hQ9kfnT98NAE96Dc+9JEbF7GmaYK9KpU/ZPz?=
+ =?us-ascii?Q?UEu9J9WIerFtZkJ05yOEQ3IUzG90MK0oeAVsvGUkhluyrqDV0fxqtAqW7t/i?=
+ =?us-ascii?Q?0kVxcmTvQxAGggLpViQR12Q7UQcqFSZPsrh1UJPo2XUlKQVczQI9X5kZujv5?=
+ =?us-ascii?Q?D+jx8u08ORfQb0NDIrx1OFakeT+Tu039+C2C9LvVCp61lyTKLTwbxbKoRiX9?=
+ =?us-ascii?Q?f1Cpt7Av4kAWAxQa47R6XlCqwtpopMIrzC8ZlUbb1/WCxICFMGl+bWYtExjW?=
+ =?us-ascii?Q?CGHRAF0Rs8K7Cwnv+F3+nyDPPJeAL1lZ2bBTQhrjbNtdO6BEOpr60X6VP1eA?=
+ =?us-ascii?Q?SVEq1L60IPmGKxxiCcXDjTTFg/kS3K804e8vRqzjZ3UWe5nKsxCva04kBmI4?=
+ =?us-ascii?Q?4J2IxfH0tNj1nDH5eiomuzslsI66uiUhxm8lNNb8goCdMeEe8LwD0OP1uNfM?=
+ =?us-ascii?Q?f0K2qdpQKGfGR+MIEkSTxZVOsug/Jy8soszxHheYcdYAZzVTKs7LV5cMONBg?=
+ =?us-ascii?Q?xw+coVsy9+NWTSN3d8Sb2zQXZmL9mSReq4PBQG1TLH9yZroej1fo72Rm6Uej?=
+ =?us-ascii?Q?JYPj/+ydg3k9fP5sIO9KYpJPxCrxWsMhnKt4Lu42pMXOiKAQu/i/AfMMW+Pc?=
+ =?us-ascii?Q?+gvKcUl2kof9Xp/ijwrUVrLhCps0NGd856P55SFzB+UAhmi2/508LIbyc3vv?=
+ =?us-ascii?Q?utlVzwKsg+ELXJqjxlVrHNtnuDl4e8dpU5ixGOS1nOri4UAhBFfGHD3iZDWw?=
+ =?us-ascii?Q?GJEwyKuptKNk7khvGVZKCvmEN1tnAe2rlcMibfRFK2+XnGGQ3nDlKJNNFoEa?=
+ =?us-ascii?Q?IG6SJtu7F5X01zt898nBZQziz9eB4+O/blabdNRJ3GqqXi0L4jyK0zC1xGif?=
+ =?us-ascii?Q?L6dOk6xs3IZL08TmhkSqfI68wbv5Y4cf2a8TGzsq4KyetCUm9RZ09oSaaunN?=
+ =?us-ascii?Q?Csrv8qrOPMOV/UEDeduLeaJbOgBWXKfqGb/D3Pac7HK8OBwdiZqOhOoKMBWk?=
+ =?us-ascii?Q?PuSSyuqYRLKB6YilX89PwQDmHN4I0NfcEfS+uCg5qvHaQrhdd2JUi5lt7OQn?=
+ =?us-ascii?Q?IJ6jum8DYZOkCsxHJrgGpPn97cOaVIpah2s/501Slfp5DrM+9CjzUkgJDKoC?=
+ =?us-ascii?Q?/KVub4uMKQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: pOvXtbOzgm9tENn2niUKX0FMX3OsEgh6bTDODvAlobn9mLymbnoQt4rE17JpJvT8kv0f8iCcDk14ftOrNNlDwekelMquJIkKZ7SvdByYLKPH7dTRABUK9i16JmyynyW16Ga5TA7gi7XzqUEBSfD9qL8IWEtiTlsAvNFL1yVqP0aSvgcaV1a3YUCYZOkpJQ7VM0yx1B+jh8bjplY0GnfJttGcJJMdYYnRR+oHfz7tGtSE7Uf0VJ/VBGP+ukKjcYkfvADJhW5PTe9W2WQn5h/mofb85DmJww5Zofzn4qTYlhouoyIABWPMw83uAFO6Tmi9srnAMs+WZnkATL4XNVuk2g==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6eb8c041-850d-4e04-4e81-08df54483986
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:55:29.0103
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: OjpXhXEM4XTV7ZMBMaaHbZlJ/CXiNMYbLJP/J/Au4c6q2TsupIFuPXDsVwsIK6FWKJLLbXVeEOWd2FAfegusAw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR11MB7967
+X-OriginatorOrg: intel.com
 
-> Does the opening paragraph right above this hunk need to be updated to match
-> CONFIG_ZSMALLOC_MULTI_PAGES?  It still states unconditionally that zsmalloc
-> "never attempts higher order page allocation", which now contradicts
-> alloc_zspage() allocating order 1..3 compound pages when multi-page support
-> is enabled.
+On Fri, Dec 04, 2026 at 06:44:57PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] KVM: TDX: quoting checks return -EINVAL and abort kvm-intel
+>   load
+> --
+> 
+> > +	if (tdx_quoting_enabled(&quoting_max_size, &quoting_sessions,
+> > +				&quoting_threads)) {
+> > +		if (quoting_sessions < num_present_cpus()) {
+> > +			pr_err("Disable TDX: QUOTING_NUM_SESSIONS (%u) smaller than number of logical CPUs (%u).\n",
+> > +			       quoting_sessions, num_present_cpus());
+> > +			return -EINVAL;
+> > +		}
+> > +		if (quoting_threads < num_present_cpus()) {
+> > +			pr_err("Disable TDX: QUOTING_NUM_THREADS (%u) smaller than number of logical CPUs (%u).\n",
+> > +			       quoting_threads, num_present_cpus());
+> > +			return -EINVAL;
+> > +		}
+> > +	}
+> 
+> [Severity: Medium]
+> Does returning -EINVAL here abort kvm-intel loading instead of only
+> disabling TDX?
+> 
+> In tdx_hardware_setup(), only -ENODEV from __tdx_hardware_setup() jumps
+> to success_disable_tdx to clear enable_tdx and return 0.  Any other
+> error propagates through vt_hardware_setup() -> kvm_x86_vendor_init()
+> and fails kvm-intel loading, breaking regular VMX guests as well.
 
-Agreed. With CONFIG_ZSMALLOC_MULTI_PAGES the multi-page size classes are
-allocated as compound pages of order CONFIG_ZSMALLOC_MULTI_PAGES_ORDER, so
-that statement only holds for the base classes. Nanzhe, I suggest:
- 1. opening paragraph: "by default" never attempts higher order allocation,
-    with CONFIG_ZSMALLOC_MULTI_PAGES as the exception;
- 2. second paragraph: limit "0-order pages" to classes up to PAGE_SIZE;
- 3. multi-page paragraph: note that these zspages use higher-order pages, so
-    allocation may fail under memory pressure, and they are not movable.
+This follows the existing pattern of returning -EINVAL when
+MAX_VCPU_PER_TD is too small, basically to enforce a contract between
+KVM and userspace.
 
-> @@ -85,7 +98,9 @@ obj_used
->  pages_used
->   the number of pages allocated for the class
->  pages_per_zspage
-> - the number of 0-order pages to make a zspage
-> + the number of pages (or higher-order allocation units) to make a zspage
-[ ... ]
-> Does this description of pages_per_zspage match what zs_stats_size_show()
-> prints?  zs_stats_size_show() outputs class_pages_per_zspage(class), which
-> computes zpdescs_per_zspage << order, so the column always reports order-0
-> physical pages rather than higher-order allocation units.
-
-Agreed. The column is in order-0 pages, so the original wording was already
-correct and can be restored.
-
-> @@ -115,7 +121,7 @@
->  
->  #define HUGE_BITS  1
->  #define FULLNESS_BITS  4
-> -#define CLASS_BITS 8
-> +#define CLASS_BITS 9
->  #define MAGIC_VAL_BITS 8
-> Does CLASS_BITS need to increase from 8 to 9?  Both struct zspage.class and
-> ZS_OBJ_CLASS_BITS are sized as CLASS_BITS + 1, so CLASS_BITS = 8 already
-> provides 9 bits (512 classes), while ZS_SIZE_CLASSES is at most 481 even at
-> order 3 with 64 KiB pages.
-[ ... ]
-> Keeping CLASS_BITS at 8 with ZS_SIZE_CLASS_DELTA = PAGE_SIZE >> CLASS_BITS
-> (and a static_assert that ZS_SIZE_CLASSES <= (1U << (CLASS_BITS + 1)))
-> would avoid both regressions.
-
-Agreed, 9 bits are enough: the base class step is unchanged (>> 8 before
-and after), so only ZS_OBJ_CLASS_BITS grows, which causes the two
-regressions quoted above. Nanzhe, I suggest:
- 1. keep CLASS_BITS at 8;
- 2. use "PAGE_SIZE >> CLASS_BITS" for ZS_SIZE_CLASS_DELTA and
-    "ZSMALLOC_MULTI_PAGES_SIZE >> CLASS_BITS" for
-    ZS_MULTI_PAGES_SIZE_CLASS_DELTA;
- 3. add static_assert(ZS_SIZE_CLASSES <= (1U << (CLASS_BITS + 1))).
-
-> Can zs_obj_read_sg_begin() emit a zero-length sg[0] with offset equal to
-> page_size when an object header sits at page_size - ZS_HANDLE_SIZE?
-> With CLASS_BITS bumped to 9, riscv64 with default CONFIG_ZSMALLOC_CHAIN_SIZE
-> = 8 gets ZS_MIN_ALLOC_SIZE = 40 (an odd multiple of 8).  Class size 56 then
-> places obj_idx 73 at offset 4088 (56 * 73), so adding ZS_HANDLE_SIZE sets
-> off == 4096 == page_size and sizes[0] = 0.
-[ ... ]
-
-The arithmetic is right. It depends on the larger ZS_MIN_ALLOC_SIZE caused
-by CLASS_BITS = 9. With CLASS_BITS kept at 8, ZS_MIN_ALLOC_SIZE should stay
-32 and the class sizes should remain multiples of 16 (base) or 64/128
-(multi-page), so "class->size * obj_idx" cannot be 4088 on 4K pages. I
-think no change is needed in zs_obj_read_sg_begin() once CLASS_BITS is
-restored. This is from reading the code, I have not tested it.
-
-> Was zs_rebind_handle() missed when updating object offset calculations to
-> mask by class_size_to_zs_size(class->size) - 1?
-[ ... ]
-> offset_in_page() truncates 4160 to 64.  zs_rebind_handle() then overwrites 8
-> bytes inside object 0's payload while leaving object 1's actual header
-> pointing to the zeroed src handle, [ ... ]
-
-Yes, it was missed. Nanzhe, please compute the offset as in the other
-places:
-
-	off = (class->size * obj_idx) &
-	      (class_size_to_zs_size(class->size) - 1);
-
-> Does adding the multi-page size classes significantly amplify
-> write_lock(&pool->lock) contention and reader stall latency in zs_compact()?
-[ ... ]
-
-Both effects exist today. Empty classes leave __zs_compact() immediately,
-and the contention check still runs after each migrated zspage. The
-difference is mostly a larger zspage copy per round, which I have not
-measured. I would leave it as is for this RFC and revisit if measurements
-show reader latency impact.
+> 
