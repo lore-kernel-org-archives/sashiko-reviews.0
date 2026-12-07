@@ -1,102 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.12
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796669769;
-	b=BMc9V6nwJhZpG8gedJ3U5nUMxpq/7fi5qXg4I4ekCqXf62RCLiXduuV/uWNWPkkE5IL0
-	 TRRcBGjsjISLNJtBtupS1VOe3aLifM6yTslhv/YMYR1xTQdb8SAaQ9I9256umWz2ASwY9
-	 2Wr0BgkEjGaflOmz9E0fcYwKcvGR5YO054X2JrckXm6y+waOUSIDBVOo/jysC14uRBGhW
-	 gop7gtwcI9sBTsDDT/gTi0yqPaepfDduW+ZHuJLol2CiByW8MmFyS5qlhUfBrjjXzq6pS
-	 CiAn4cKGaL4ChwBj+/5b0flPKwK86KrCkfa9LXnk1YrqClkPduMvk33kxYyhKaAGu0g==
+	t=1796669825;
+	b=W0L14dixvCsssqOrEb2BkuFJYgc+t2LbwSejFGkSQlSqNgBTR0evB1XSjdG0MTz79FhF
+	 YdDo8bb/NGeODFHjdnvB4wjGhsACKUSLHtudLKQyXIwjU1B0nxi7LMNt17xIH6JFey441
+	 y/K4ZOBCUhNLudlxXkiWYXZIo/0HaGUm+heojhHmEbnWR0Aq9Wd0Aafn4iiFGwSWpRPub
+	 u0aSe1EHL3G1e7YfiEkl6wvjuyRT23vzprmm2ohQIF4r6az5+oTR4DAulFLVzACZSFyoY
+	 ICJyJN4pHxYFrxWqgrPOa7d4lfFKZcKKkO5mCMUL7vjSpwX+q0bmMd4PdFUMyO72O1Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669769;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uj5czMNl3JAkfuUpW3sczpLG1htcCM+k/KdHOxBJ9cc=;
-	b=bLYQAUd66rYj/33V+5nX4h7PiwZuVEJZAFn5HNM5DPtnQVuXtRuMqzR+/b0VlVNX6qFX
-	 vFbHdWITGyCgVuE5ljJc8xFh+PFQaP1sGXyn7Z04pCrqj/GYmqNax5RTquiaLObDYgqx0
-	 SeOQr1nTmbwVyrI5orGMR38kJg72CzR3T8mv8bqv5eu4kbfOn38t1I6UhTr6HfRiF99hV
-	 /AdKddq2LkMqzG4gXOSZ5HXONapFrPHa9/ChIkyOrOmqB5K6vfQlw8WBQUBJ9quTn7ZTC
-	 3ldyqjllGFBbLOj5UAFWZKBQuN99UhPBrGqNFE/yyGbqpy5n3OB05xQHtAly3if+5Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669825;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-MS-Reactions:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cZdFi9/Y2lBO0muHqlnB9YM7ocsvrePc0x5I+zq6nNE=;
+	b=qRi4igEvu5feWWapPKOXGCU5IlNdUu9GXqfFzrEy23NQUZtjPx4oEtQuHSntHsajbbiE
+	 HmW3R4NbbgV575O6XsOouaMUb13DIgYRdE9iGsR7i/eLenaHyYEOs2TigvxQ7pM2ogjcA
+	 Lm9oTAxta2MlmaTREMZ5zK0vLiBOHx+nYmkESivfzwVYLMinM66YpMXcPViHCIsQPpXcn
+	 EnIzkRnub/OgR6iynM9rh5NOTtp1IMZDDip0jVZ56cGkVKYQgQlNoiu4vvkSrXyAEpn44
+	 h82a//9Zwg4JFVQsv0UTDHLGPqtQeEmCN2e/ewiVfhHvbWwJtKsUFCQg0aF0sY7WrAw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfM7C3tk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QCdT1vCA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.12
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011012.outbound.protection.outlook.com [52.101.52.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8275E606A32D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 18:56:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8275E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5F81606A32D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 18:57:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5F81606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfM7C3tk
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67db1f6f50eso3697548d50.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 10:56:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796669767; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ic1xvZp7H+Rv8U8LxS1GERgadGlzGrTVe77upa/ZvkVDIBKVY/5Y4Pnnj0xA7si0Vs
-         yf5aFuRFJB70vwHiiHOUz6+T6Tat7mAz1u+Tmlmraap+Dgt7rMUl+vG0id8iMToyknv1
-         fOsxnYPBwlc523UCMtPTF87KXAV5TO49LPOwwN+YVIz2sQ7zVYq0wkIIgH8xOPHyYL0X
-         kNWa/w3G52tvpw4zlyCI4Vi4q522Q6hmTcxnFLDkXF7bdR5tRAYe62SkyB1Cqp8DsU/W
-         WUJBzpx/M+Dc8Dp6BDhbQz8toGnL+ksC7eIoAIOXjWik5aWvG2uvSF0BCR8phE9dAydS
-         f2MA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=uj5czMNl3JAkfuUpW3sczpLG1htcCM+k/KdHOxBJ9cc=;
-        fh=E1YXp0bLIDiNa6DFFQ2xRDczkrgH84WZBRn+3vabJGs=;
-        b=W3pjjq6oE3VX7z61uMENT/j9kvPY8is5U8nufMNtEePNoC6ZqVSZiMhqmyNCasKavK
-         YmcoSmlstzXI+IRlLFxpkvglY0Ki0weMuoMJHyPZVECD0n3ZePSoNTC0vlF4dhwPeivK
-         gyNqvtp6D21A+otabhjz15jvvoBSFCc5G9Jokr5whfsIM/GQpPIYO4ZCd0qVXS3L1njV
-         6oGucoUYCkyJujvhMq0cK25/srG6/ew3jQlaTGa1bWVFDI5TGV7MHNrmwkJPjBreLwvS
-         cUAz3goylalNqApWwQbowROKQd0r97/rQMSatrl96uQkGLZkL907cdbrb6+HVQ4aGIEP
-         GdXQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796669767; x=1797274567; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uj5czMNl3JAkfuUpW3sczpLG1htcCM+k/KdHOxBJ9cc=;
-        b=KfM7C3tkNVK1p5yYzmrv3gImYGSJWEWJ50RR27EQmGI84SIgXqeq3+4RKB3E04RE/v
-         KZXyiY238WqoaDgOHOyfT9PMS34B25ANtrDyIbqezBNVR2qok7NsVBLKYKdrFtgB/w6R
-         Yx+i+iLG8SSeJ3quPPlKSqn3JeTpfUvzEgh+n9GMD5xJR7yUVetmqmaI/6Odz7tpmG8C
-         P2J6ZlWhfm6hUlDTRX8KrfrIsj39wQDcZ5nXkPYKHc+GAZq28b4AEOqN9Aol9amZU749
-         vXrgt0m9yoZfnHBABvDb0VR9T6Ia1V0j+P0fHE2Ocrd7LUZJYo/EmEHAoKTHqnCZZMgo
-         WSvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796669767; x=1797274567;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uj5czMNl3JAkfuUpW3sczpLG1htcCM+k/KdHOxBJ9cc=;
-        b=1jztCR6zENNA/5KQuxaT/GVKjTkk/XWvmlWjGA/Ul+YXKA5PujyIi3Ly5O/IBoJtV7
-         kkyUmAiDXcLEbxr3xIKYFXzy+4knKtb1qAwaK1o0nsCdCL/mP8wz7G35pH6eAJwcwLZA
-         z+UPPRD3fHaXPW1yTPY/EXuovatRSoor7RUzl/SiRSHown/ZkT8rF4usbTB24o7JnoM1
-         t4fL7s6BnOD4lTphT4KJK2jqNOZoFGcydZqHekvgdTqTOE3CN7IBO/ahUeVicjqlHokk
-         cE6sgGPKFs2WTfdjg2N8veYsjIsYZM27TOA6H1UBtUWDPmnP61k4hl+cwLH5rnunnoeH
-         bDAw==
-X-Forwarded-Encrypted: i=1; AL+hErFhLTK/K9JOzfwm0ec0HgBxjJJNPWWx2ck2mc57LuuAN2VstkENCrv2vOYmU9Ahp6dYc233COgez4LkHZOnWdo=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGKooPa19sAFt0viE8/uMAMn3fQ1AnluI8v+idvJGLjYGPbRbur
-	qCr8VQrLXeFS+zTQDJEhEKCQsew3ZQi53e5iB/qVvtn8BW7KOjt1JNKPhZI4vYVzROiuyFz/qih
-	AfGG4cpQZduatt+kkJcKXvpsYojpqxQQ=
-X-Gm-Gg: AZFdTZeyZ5OYLqHQ4ofsd8/A2UenKe9JZ11SDeE4zpGc2KsB4xtGBatL3BBmbLrKAVV
-	U3gzGJr8rWNAzxYlad0u2rQv1i1DGLKnaEClsnXSgbM3OsjXQVv7LZ76fnXoRkhmwWE7bEUdt18
-	MtSwaOgFSnTw5ZwWlXY0rkZqxy6N/KZpPMbunmnicpTsCCbwRVIzdBFlJplxHR41bE8l49I+A2P
-	6RfXLA6Cz5h85dK65o90jOr6xzp8ekRzlF3HMaEvhcqvUSVxSIFjCTPFW9HrSwqY55dzgnsffJ8
-	Sb0kk+lA185SfycEB4zxowQU1eBJAWEGCWTSpspkGffk1r+g3B6H0Rz6SS9Mdb+rsW2VnSH6xLi
-	h/gJODvLMYW1c6r9rBHe3v5eZmOpibCnpqzvHyL6n04quQvPbSlrVC5ZYSN8nQrQM8Mu+r2USbS
-	cJzdt9NF9tu+HtdgtfwPg5QrbgAdWyFmzWui16ZEzLgneUpH7hdE9gMR1kle0MFaeGYTghuJkwZ
-	BVWQBU=
-X-Received: by 2002:a05:690e:1242:b0:67d:b898:4b38 with SMTP id
- 956f58d0204a3-67f6a3a63bfmr5229229d50.9.1796669767457; Mon, 07 Dec 2026
- 10:56:07 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QCdT1vCA
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=YJ06ffN9/Nv3eHTXdK6agHNvWyYjd7G8B7p8Ss9yubGgGXHgqHiAkUxNnN+o5TlkO+e1MHvvS0nJHv8U27XIixA4VmOnM18lg6wcZfH8HMxIpQkv9BB1qyDKLg15H/UAhjUz2JzDbjPJ8jSpz47HtRgxTURCycF/3uLgWC8EGaZ5J9iEwb+OC8lNwZcprGVIMitMQi/TagPbZ1u/QhwjPZJ+1wQipSgBxmP5y+XQ6BX5z9F8VK4HbsWxTvsqsSPj6C5W7DFWOmwYNOEfHxoz3LYszMOo97v3h1TUu0ykofwVoMVkUiAS/ucwNvIBkJJf7ts1LxnjxHSs0r3C2Gvz/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cZdFi9/Y2lBO0muHqlnB9YM7ocsvrePc0x5I+zq6nNE=;
+ b=Q1JMwKqEy+0mN/gOuzJ2zmA5k6/vDmLuygY0vzgJhCC7EQUbnm7at2Uw0S/881megxkTEEwA8IATHqA8gdlTzyx+EqKHOUmXWNG02H9yMlmeJ9Hot5NxhqWjNBosXAs2Sa/Kq60WubOe7ukun5eIoM/sTIaxTn3pOqrqf3+DkYujBACbu2SRsa1eYhOBezZkcsqBxJEOflY2VR+dv1WDFb3oJeoxgBwGoo3MBPMfUkODBlpWd/bl9/Z08i80zaxXj5ENxe0t3vOXRtaEkiWlidCNvGxJJhUBu6BY0/xLx9t+yJsktkXxrjQiYwVrjPs2tpugCGCJkeTkf/0m8jJY1w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cZdFi9/Y2lBO0muHqlnB9YM7ocsvrePc0x5I+zq6nNE=;
+ b=QCdT1vCA92eYzd/4stcz6/Q15CV0emEcPWqt+uFxvknCs2lTzqcF6BuVAZvbZgMCaPE6N16mpN6aRot0fxnTG/PO2Rtwv+QK0Hlt9UtGAixQA9E/guPXPUgwz1ikP8LTIZRCFp4U8YG7MKC0vtDtjnh++cvsyHMNkTHTAOEbjIBh0HyN14l+O/eklbw3WcSxGvB2B1z7Xym4z85yKSpruG1q0bJiQlHUXj7yX5z050rRFXQ0xCZVDJaGiS2GuhCQ6GX+foa0Tr38wZmDwaq6SI1foGEAOmKWb1vXLGcMWHsGHyM02J7SJsRkY//9TJO+1D2EKjzlLPnn0ys/ZkagMA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by CY8PR12MB7100.namprd12.prod.outlook.com (2603:10b6:930:60::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 18:56:58 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 18:56:58 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: David Hildenbrand <david@kernel.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Kyle Zeng <kylebot@openai.com>,
+ Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v2 7/9] mm/huge_memory: avoid transient none PMDs during
+ lazyfree reclaim
+Date: Mon, 07 Dec 2026 13:56:55 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <B6DC246E-E385-4B15-9B37-EAF6DFFCA5D3@nvidia.com>
+In-Reply-To: <sashiko-outbox-251075@kernel.org>
+References: <20261203-anon_vma_uaf_fix-v2-0-3d4c746e8839@nvidia.com>
+ <20261203-anon_vma_uaf_fix-v2-7-3d4c746e8839@nvidia.com>
+ <sashiko-outbox-251075@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-MS-Reactions: disallow
+X-ClientProxiedBy: BL1PR13CA0074.namprd13.prod.outlook.com
+ (2603:10b6:208:2b8::19) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -106,93 +110,230 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <179658091337.2387411.9246076824763501981@skku.edu>
-In-Reply-To: <179658091337.2387411.9246076824763501981@skku.edu>
-From: Stephen Smalley <stephen.smalley.work@gmail.com>
-Date: Mon, 7 Dec 2026 13:55:55 -0500
-X-Gm-Features: Aa3M54rijFyT0sq5ByKSwVdqmx20T-_9f1XZmoS9WA8C2BRtbj6iIkAoqhFuk4E
-Message-ID: <CAEjxPJ616H4d7kzWYRzKBc8UK=QKuX8xXaxKgSCGLsjYj7Smyw@mail.gmail.com>
-Subject: Re: [PATCH v6] selinux: validate primary symbol count when loading policy
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Paul Moore <paul@paul-moore.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
-	sashiko-reviews@lists.linux.dev, selinux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|CY8PR12MB7100:EE_
+X-MS-Office365-Filtering-Correlation-Id: ac669a85-b382-4f9d-f1fa-08df5493de7c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|56012099006|261026140227099003|261028144727099003|261021121427099003|261022075727099003|261022105027099003|261021135927099003|261026121527099003|10067099003|261102123227099003|261009223027099003|4143699003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	FmKdYBsx8aJ6v05iKASqkgZocxmU6en1KLTbO76H+PfTEheo2tvnB9OS6ht5QZUKUGWpxMr1aBR4tHq9jymySt4lGgiulRg2ODU9kOXJH3EZUIsgnSxWmHHzTTiRZVzMgBGx3AFqzRA6CKrUcyPT2I1TYc8p8flvLnRXQ5wiEaT+EOEjz/OYq9KK6tjB2TdOG9AuvTUttgNwztHyQIuXVpaE1iibeAzkIXrTPK2ledMt2eul2SdvEDqX/7/GiaF7pF0QEDVFkuvxIjTmZ9z2c7QBjM1oTtX9mUJc1p/QBiU6uAUHLPWm+KKyGnaa6uJcigb6WPYQU6TJcnmqPeBhmKCdv8N2vnFZCFIlE5fDcVP7ES5TL5b2OZ40Lh3TIfWYYJVsl/U4KFXinwumD+D8Ph8r/5hihSXOKI9+J1+bXJRAKtDQg+9yOppwV6WEluFs7mGN/KYyvb6wHjnAnWoZ/dauZK3NuEFAOF5J8VdtVWIDAMF9GbTeQ5P8NBf2VgfOYiwnUkRFrtjHMW80MaNXfC76nZvxk4nD5IV3BmyHjl/Yf9pVhGEZsoitnH8HrdLuMFcvfOjRE3vjiLw6RSAhmEgUri9C2IQQ4FbcENZk1pYHlJouzW1ww/0kLITTjz4DMlYBki6GkNRQ+og+ZAVtfNYpyCFdx8qhGEaeEIvH3/Q=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(56012099006)(261026140227099003)(261028144727099003)(261021121427099003)(261022075727099003)(261022105027099003)(261021135927099003)(261026121527099003)(10067099003)(261102123227099003)(261009223027099003)(4143699003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?T2k4cXJFcjdBYi8xQklsekN4UkpDVituSjJrbzJTdmVZRWRIVWhWU2cwZ0ZY?=
+ =?utf-8?B?ZytTSERJWWpDa2kxdkx4SU5wMi9NLzdQZTZzNFk0K2RZUEQ4WXBuV1N5Y1M3?=
+ =?utf-8?B?QUNieTFRbU9WQkR6MnNHVFlXOC9CWm1VeXVNY3V6TnZ3UlhBY1ZaNzZ4cFhF?=
+ =?utf-8?B?WmJ2anVPVWFOWGNwSHFOb2VoMmZjUDFqaTZQTlY2UDZlVW9OaEJoQzUvOGhR?=
+ =?utf-8?B?cGQ3L2pkQm0xNEJoWnpKWGtYSFIrT3o5cFJlZDFxTEk0bWRLWmlyNmVLOWdr?=
+ =?utf-8?B?bms5engxbTJzd0NXb0ZZZHRYTnBUcitSUnZqeHVVcDZXWTZPaW9VcFBDMkxS?=
+ =?utf-8?B?RDYvUFNmd0VjbjNIYThlTWowWkEzdURveThmK0RxZ2piN2RObWxVRzdqT1d6?=
+ =?utf-8?B?bFNUV242aDVkdVVIMVVESndNSms0a3JvV2FZZWZpWC83UGlFSE1TbWc3NjBw?=
+ =?utf-8?B?bWdMdjl4M0ZnVDlka1ZnRG95NW8xQno1UUxoODVsTExQeDY0QmNZSHVwSTIz?=
+ =?utf-8?B?a2JwazIzTVE3YldKbmJXaEpEaG5PT05ZMHl1S25qcDkySDlNSzQyV1g4VWZV?=
+ =?utf-8?B?ZkNZUndwMEZQNjlhaVBtN1Mxb3NBUDBjbGYrYWpEVnhtejdTa1JWbnNWd2ds?=
+ =?utf-8?B?dUcvMVpzeTlYcUxkRW5hT1BGQzNQeHBxRXU5K3hEUFAyK0wvc1dHSWxXTitu?=
+ =?utf-8?B?Rys2MXprWk14b0hwWHNXOUtqalB4eElwNjF5cEhpQVl3a2h5VWxCQStXTVRI?=
+ =?utf-8?B?aHNoNDJ2WVl4N0RBbTVYZktEdXg0aHRsQ0VLTmxkYzV0ODBFUWF3akxOSU1z?=
+ =?utf-8?B?dTByZ1RwZFFEYUNCSGU4TUErTXVhbDMySVp6REpmR1pTbTI0c21pa3pNT2JX?=
+ =?utf-8?B?ZWNkYWF3WWo4aUNuUVVDYysrN040MjlYc0R4NTNVVHRGWXdlUExSbVN3L3JB?=
+ =?utf-8?B?aHludmttVmRaTHlwcWxMcEovRGphcjJjc0pQREI1YndjMTVwZDRydXZvT21K?=
+ =?utf-8?B?T3Q5S2YrSkFzWk1SaVUwZzJ3TUFiMC8zT2lPM2NJZFQrZDVYT2pIRVVTem9i?=
+ =?utf-8?B?elVJOTFKSHZOTE95cjg5eXQzSGZrK2RDQWpOWkF4UFRSVXo4em1tR2trU3ll?=
+ =?utf-8?B?SHF6ajN3V2o0YXdaUDNwNFhKMXp4VXRCSWFRVllweVRtOHg0cjYrK0N2d241?=
+ =?utf-8?B?cWQvc0M5VW5lTldIWHZpYUtlUWgzcTdqVUdVK1Fwdkt0c2RQMkMwR3lOZVVF?=
+ =?utf-8?B?cnR4U2F1Y2Vzdm1tKzNnU3JVMGo5OVVybnQ5RXVpWXhxL1NYQzBnVkM1ZnN1?=
+ =?utf-8?B?L2F5cmxIbUcyLy8rTCtoeWY1QTVKMUw5enFUYVNrYldZWTVWOFNOM1l1UkJq?=
+ =?utf-8?B?Qm15b0FZTkxpQytJOWd3emZJeDY1TUVzK0tPdzl1MldkalkxcFB5ODRodWww?=
+ =?utf-8?B?MU1BY0Evc1ZtN1dqSFNtZ0ExZW1zQVRiZkIvaFpYL2pFUE03OERjVXFLTWZo?=
+ =?utf-8?B?Q01ybzI0M1RhL2pvU3JtVzgrQTIrTmhuS3dCU2s0c21HTGx6UTFnYWpqaVl0?=
+ =?utf-8?B?dEFQOVdzdk9BT0F1SENvcGFmbkxyODRrYXRWY0V6SFI3QW1mV1BlMmJ3RFEr?=
+ =?utf-8?B?bUVSNlBhb1QrU1VqanBqZWJnWVdVQlk0d3NBY1ZkdkZDYnQ4OC8rNTVHU3oz?=
+ =?utf-8?B?eWtieTBZeXBqNlJyY1FhQjJ2TVM4TnVWZGR4dUZUenJOcmJkUFBaQnZZQU51?=
+ =?utf-8?B?d0FkN2c0am9jT1U5dHF1eHRLNmlYcTJRNHU2TG1FZ2hTL2MzWWNmSXFrc29R?=
+ =?utf-8?B?c3NxY25GdHZpdkllck03d21SRXluRFRsMHREMldTb3JmdWRNcWtMMzVZbVFj?=
+ =?utf-8?B?aktzanFyTXJDNi8wSWRid3czdW1uVHV1U0dYVFF2STJDOGdMbEM1bG5IL3pU?=
+ =?utf-8?B?VXJKSkJnSXZ5RDFEM2hhWm1pelFkUlpxRjBiUEEwb1pVVXBKbFJRSEc3VTBR?=
+ =?utf-8?B?SzZwMC9Wa1Bnc01KR0hIVGtSd0Rpa2IwclNxQzUrM1dkNEpDMDgwd3hHM1B5?=
+ =?utf-8?B?Z2JMdTd0a1poemFpVy9GTFdCUFEyajA3Z285Z09GWHB0M1djZ3BsVTh1NGhL?=
+ =?utf-8?B?ODJVcGp4TUtxSTFPUmhKYmlnajlheHVIb0xXSDZxTXpnZ1loc2d5Mm41TEJX?=
+ =?utf-8?B?Njl4dzJ4bG5VWDg1cWpJamIzcUUwUFRqTnRHOGNXSnFWMUdFa2RuOHkwOG55?=
+ =?utf-8?B?c1JUWXJoLzJmYkRaM1oxQ2hBRDFGN1dCUDB4TlY2R3Jsb2ltVitJYmdadzRk?=
+ =?utf-8?Q?cWdkgFSay03egKkMK/?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ac669a85-b382-4f9d-f1fa-08df5493de7c
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 18:56:58.0399
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: yw+Mw6KIUZaE564QrvrXeGR+6+WLPmRjkbOjaDkg5dZk/fZhB7kB9MMkI4DjEbSU
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7100
 
-On Mon, Dec 7, 2026 at 12:34=E2=80=AFAM Kyuwon Cho <kyuwon.cho@skku.edu> wr=
-ote:
->
-> policydb_read() trusts each symbol table's primary count independently
-> of its serialized entries. A malformed policy can therefore request
-> oversized policy index arrays and trigger allocator warnings.
->
-> Bound each count by the remaining policy size where the format guarantees
-> at least a u32 of serialized data for every primary value. Exempt the typ=
-e
-> table before POLICYDB_VERSION_AVTAB because type attributes contribute to
-> nprim but only version 20 and later serialize a type-attribute bitmap for
-> every value. Exempt the role table at every version because role attribut=
-es
-> contribute to nprim but are never serialized in kernel policies.
->
-> Since class values are represented by u16, also reject a class primary
-> count above U16_MAX before it reaches the later GFP_ATOMIC class-array
-> allocation.
->
-> The input-size bound can still permit large arrays when the policy contai=
-ns
-> padding. Allocate the bounded policy index arrays with kvzalloc and
-> __GFP_NOWARN, allowing an unreasonable request to fail quietly without
-> requiring physically contiguous memory. Keep role_val_to_struct on kzallo=
-c
-> because role counts cannot be bounded by the policy size; this preserves
-> the existing KMALLOC_MAX_SIZE ceiling for the two role index arrays.
->
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
+On 4 Dec 2026, at 23:19, sashiko-bot@kernel.org wrote:
 
-> diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policyd=
-b.c
-> index 1849505e97f8..66c0040059ad 100644
-> --- a/security/selinux/ss/policydb.c
-> +++ b/security/selinux/ss/policydb.c
-> @@ -831,23 +831,27 @@ static int policydb_index(struct policydb *p)
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] mm/huge_memory: pmdp_invalidate() breaks GUP-fast sync on
+>   32-bit MIPS
+> - [Medium] mm: doubled flush_hash_hugepage() on PowerPC64 Hash MMU in
+>   lazyfree discard
+> - [Medium] mm: doubled SMP TLB cross-calls on sparc64 in lazyfree THP
+>   discard
+> - [Low] mm/huge_memory: commit message omits that PMD discard is
+>   currently unused
+> --
 >
->         symtab_hash_eval(p->symtab);
+> commit eac5b1c8b38dc617c570fb7825525d02213dcb00
+> Author: Kyle Zeng <kylebot@openai.com>
 >
-> -       p->class_val_to_struct =3D kzalloc_objs(*p->class_val_to_struct,
-> -                                             p->p_classes.nprim);
-> +       p->class_val_to_struct =3D kvzalloc_objs(*p->class_val_to_struct,
-> +                                              p->p_classes.nprim,
-> +                                              GFP_KERNEL | __GFP_NOWARN)=
-;
->         if (!p->class_val_to_struct)
->                 return -ENOMEM;
+> mm/huge_memory: avoid transient none PMDs during lazyfree reclaim
 >
->         p->role_val_to_struct =3D kzalloc_objs(*p->role_val_to_struct,
-> -                                            p->p_roles.nprim);
-> +                                            p->p_roles.nprim,
-> +                                            GFP_KERNEL | __GFP_NOWARN);
->         if (!p->role_val_to_struct)
->                 return -ENOMEM;
+> This commit changes __discard_anon_folio_pmd_locked() to invalidate the
+> huge PMD with pmdp_invalidate() instead of clearing it with
+> pmdp_huge_clear_flush(), deferring pmdp_huge_get_and_clear() until after
+> the dirty and reference count checks succeed.
 >
-> -       p->user_val_to_struct =3D kzalloc_objs(*p->user_val_to_struct,
-> -                                            p->p_users.nprim);
-> +       p->user_val_to_struct =3D kvzalloc_objs(*p->user_val_to_struct,
-> +                                             p->p_users.nprim,
-> +                                             GFP_KERNEL | __GFP_NOWARN);
->         if (!p->user_val_to_struct)
->                 return -ENOMEM;
+>> Once the remaining VMA
+>> links are removed, the folio's positive mapcount no longer guarantees a
+>> live anon_vma. Racing lazyfree reclaim against MREMAP_DONTUNMAP as an
+>> unprivileged user reproduces a KASAN use-after-free in
+>> folio_lock_anon_vma_read().
 >
->         p->type_val_to_struct =3D kvzalloc_objs(*p->type_val_to_struct,
-> -                                             p->p_types.nprim);
-> +                                             p->p_types.nprim,
-> +                                             GFP_KERNEL | __GFP_NOWARN);
->         if (!p->type_val_to_struct)
->                 return -ENOMEM;
+> [Severity: Low]
+> Is the present-tense description of the use-after-free accurate at this
+> commit?
+>
+> Commit 984c0700854e ("mm/rmap: don't discard lazyfree THPs at PMD level")
+> already removed the sole call to unmap_huge_pmd_locked(), leaving
+> __discard_anon_folio_pmd_locked() unused until a follow-up patch
+> re-enables PMD-level lazyfree discard.  Mentioning that context would
+> help reviewers and explain why Fixes and Cc: stable trailers are omitted.
 >
 
-Is there a reason you didn't update the level_val_to_struct allocation
-in the same manner?
+Will fix the text.
+
+>> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+>> index 716bcf6873656..72322bb86ff4f 100644
+>> --- a/mm/huge_memory.c
+>> +++ b/mm/huge_memory.c
+>> @@ -3660,11 +3660,11 @@ static bool __discard_anon_folio_pmd_locked(stru=
+ct vm_area_struct *vma,
+>>  		return false;
+>>  	}
+>>
+>> -	orig_pmd =3D pmdp_huge_clear_flush(vma, addr, pmdp);
+>> +	orig_pmd =3D pmdp_invalidate(vma, addr, pmdp);
+>>
+>>  	/*
+>>  	 * Syncing against concurrent GUP-fast:
+>> -	 * - clear PMD; barrier; read refcount
+>> +	 * - invalidate PMD; barrier; read refcount
+>>  	 * - inc refcount; barrier; read PMD
+>>  	 */
+>>  	smp_mb();
+>
+> [Severity: High]
+> Can switching to pmdp_invalidate() break GUP-fast synchronization on
+> 32-bit MIPS?
+>
+> On MIPS, pmd_mkinvalid() clears _PAGE_PRESENT, _PAGE_VALID, and
+> _PAGE_DIRTY, leaving _PAGE_HUGE, _PAGE_WRITE, and PFN bits set.  Unlike
+> 64-bit MIPS, 32-bit MIPS pmd_present() in
+> arch/mips/include/asm/pgtable-32.h only checks
+> pmd_val(pmd) !=3D (unsigned long) invalid_pte_table and ignores
+> _PAGE_PRESENT.  Because MIPS uses the generic pmd_access_permitted(),
+> gup_fast_pmd_leaf() still treats the invalidated huge PMD as present and
+> writable on 32-bit SMP kernels with THP and GUP-fast enabled:
+>
+> CPU0                                 CPU1
+> __discard_anon_folio_pmd_locked()
+>   pmdp_invalidate(vma, addr, pmdp)
+>   smp_mb()
+>   folio_ref_count() =3D=3D map_count + 1
+>                                      gup_fast_pmd_leaf()
+>                                        pmd_access_permitted() -> true
+>                                        try_grab_folio_fast()  <-- pins fo=
+lio
+>                                        pmd_val() recheck passes
+>   pmdp_huge_get_and_clear()
+>   folio_remove_rmap_pmd()
+>
+> An O_DIRECT read racing against MADV_FREE reclaim can then pin and write
+> to the detached folio while subsequent userspace accesses fault in a
+> fresh zero page, causing silent data loss once PMD-level lazyfree
+> discard is re-enabled.
+>
+> A prerequisite MIPS fix is needed before this change, either checking
+> _PAGE_PRESENT for _PAGE_HUGE entries in 32-bit pmd_present() or defining
+> a MIPS pmd_access_permitted() that requires _PAGE_PRESENT.
+>
+
+As an example, commit 69b686ddd579 (=E2=80=9CMIPS: ingenic: Remove
+CPU_SUPPORTS_HUGEPAGES=E2=80=9D) shows that 32bit MIPS cannot be built with=
+ THP.
+So this does not apply here.
+
+>> @@ -3699,6 +3699,7 @@ static bool __discard_anon_folio_pmd_locked(struct=
+ vm_area_struct *vma,
+>>  		return false;
+>>  	}
+>>
+>> +	pmdp_huge_get_and_clear(mm, addr, pmdp);
+>>  	folio_remove_rmap_pmd(folio, pmd_page(orig_pmd), vma);
+>>  	zap_deposited_table(mm, pmdp);
+>>  	add_mm_counter(mm, MM_ANONPAGES, -HPAGE_PMD_NR);
+>
+> [Severity: Medium]
+> Does calling pmdp_huge_get_and_clear() after pmdp_invalidate() double
+> flush_hash_hugepage() calls on PowerPC64 Hash MMU?
+>
+> On Book3S 64-bit Hash MMU, pmdp_invalidate() clears _PAGE_PRESENT and
+> sets _PAGE_INVALID while leaving H_PAGE_HASHPTE set in *pmdp and leaving
+> hpte_slot_array intact after running flush_hash_hugepage().  When
+> pmdp_huge_get_and_clear() runs next, pmd_present(*pmdp) is still true
+> due to _PAGE_INVALID, so hash__pmdp_huge_get_and_clear() calls
+> hash__pmd_hugepage_update() before zeroing hpte_slot_array and runs a
+> second full flush_hash_hugepage().
+>
+> This doubles the 16MB HPTE and TLB invalidations on every discarded
+> lazyfree THP, adding redundant broadcast tlbie instructions with IRQs
+> disabled or repeated H_BULK_REMOVE/H_BLOCK_REMOVE hypercalls on pSeries
+> LPARs.
+>
+
+It only affects performance and can be fixed in a follow-up patch
+from arch side.
+
+
+> [Severity: Medium]
+> Does this also double synchronous SMP TLB cross-calls on sparc64?
+>
+> In __set_pmd_acct(), sparc64 checks !pmd_none(orig) and
+> pmd_trans_huge(orig) without testing _PAGE_VALID.  Because
+> try_to_unmap_one() does not activate lazy_mmu_mode, pmdp_invalidate()
+> triggers two immediate flush_tsb_user_page() and smp_flush_tlb_page()
+> cross-calls (one per REAL_HPAGE_SIZE half).  Clearing the invalidated
+> PMD in pmdp_huge_get_and_clear() (or restoring orig_pmd on abort) then
+> runs __set_pmd_acct() over the non-none invalidated entry and triggers
+> two more flush_tsb_user_page() and smp_flush_tlb_page() cross-calls.
+>
+> Every lazyfree THP discard or abort on SMP sparc64 therefore pays 4
+> synchronous TLB shootdown IPIs and mm->context.lock acquisitions instead
+> of 2.
+
+It is similar to the above one and can be fixed in a follow-up patch
+from arch side.
+
+>
+> --=20
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-anon_vma=
+_uaf_fix-v2-0-3d4c746e8839@nvidia.com?part=3D7
+
+
+Best Regards,
+Yan, Zi
