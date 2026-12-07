@@ -1,49 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657386;
-	b=ivpzY3y3/mFtnTZCmADI2L14dT3NOgYEC1QZAc1gXK8KWiTFu07aVH0BPr7DHBNWq/Dn
-	 xA+Vs54PFj+8azmy7idLJQRDoe2GtH4lrfA3spX66UEaIOuykP2rqb3A9+TCJfndQRSka
-	 9rvglx+lyBfaPcWTqKCge8csGj8lt8loGnNfWQzHQtvE5cYOaCYQpfWzR+MmfvQ7sr9qY
-	 kd8DwS8SleqXy2xjabQnLVFNe0DU+fY6r+T2iU6OwbA6WGREU6boTZY+ex2JIdIOnDUqq
-	 s48qqaOHS/thIH7zDa/0Q3UPEla32arM4NMextZm6BYlSTJgsFNQ7tDpCIumlVxkKAw==
+	t=1796657483;
+	b=xjzQfgUwYgzZScHIWoWwszjMkxFMNiqV32yooF1+gnHk128rKxy0DEi2M9v2hoM8hTDM
+	 ljhC8WfHjpungELmwH2Uy9rZf+xtFS3iVtCtbkJcYFkd18CEuGo5/qqJl84Zzb/Jq2ZTZ
+	 gmgqiGb7wdRy0PVjQIeTrh8RClBQfVj1ioRLBEDa59EvNOYM70lFZSYGdmnbHCx6qAWvb
+	 09p/FHD96RzsNFQOmkXJlyGErgW6nEdEZ77BRqXzqwheGCAHK2roJt5bKLPTWfUMbDvh0
+	 G6jPsLe9pI7gt/jtSFdwdbbNGX71eP81ltGHYFAoC7Wy7CGrzWAyztMvrPlnfboikew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657386;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=/8EBCASedHSTRHYGSOESV8S3wqVIYfosMZo9fhjIkWA=;
-	b=NAT5v073ogbp1/guLxo/CvdCVxhWh5a+OkBWgJVUURO3pdnJ01axV/yguJD7PVsFLJ5o
-	 GPSDVIt5DjX1f9vSsL10pp/5gQwmzBv+V7+/nx4MA1gNeO2B9yfHvh4TGzDDNWrtiyrwc
-	 Y4wDNS1kSAaxdTMmHLXOOkrmeaJY1XxUvuSn2IJlIgi18PnzBq7x4adpEjVNwQeZzqRRC
-	 d5pAzTJIVXamOdQG+DuznFdSYGIK7AOxopb/Msqn9Q+K440xKxZDfLUjPJI53a0vfnulN
-	 2WPZ0vw18SyROE/u0MqdolWy4wVg0RoFTyZCazXscCbH7AxlZtYFdGAvGJmQpGSxKpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657483;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WVciyT4NvrjmmF9dAvgnaNEPUd0pB9fexVlxaJLEMhs=;
+	b=hugrI99GqGibuvRU9VG5tHJRtjL6KTlWilR55Pkdv/Qg0IxPL2b6TudrV2Pvz/Hi9FEo
+	 gNhXt60qw8S3FMomXi32ejh/sws2HQ8mI8J/N+c6bMWYG+92pmPpzqYXzWvayohLkOsBf
+	 7YS2EMoldOSK3C/BWQhfW/X6O0RakQ/RJvCBMbQ7hQKPicXtLNgcDOI3Q0J+bEAfft6NJ
+	 hS1mQZtVWC6nXoE+1alTCDNXkjB87WR1PuU1OHiqa1pXCD39O8kJlINfQgvBhD8RogdEi
+	 vR0q5leVe6e5+Cb5eLZQ0OdpoIvpvhXWJuLF7Awdj1u1ixhDUnZXNKDNStLpgts/wHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oIT83Sd5;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42948606A692;
-	Mon,  7 Dec 2026 15:29:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42948606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=rkkmxcIT;
+	arc=none smtp.remote-ip=212.27.42.6
+Received: from smtp6-g21.free.fr (smtp6-g21.free.fr [212.27.42.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF6B606A326
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 15:31:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FF6B606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oIT83Sd5
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 67A981476;
-	Mon,  7 Dec 2026 07:29:39 -0800 (PST)
-Received: from [10.57.32.129] (unknown [10.57.32.129])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E591D3F632;
-	Mon,  7 Dec 2026 07:29:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796657382; bh=0zapI7SSm4NUfNN7p/Me0OyJ03sl8O9rva5AD9OXsFA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=oIT83Sd5tD/uup3z6OptwL0mKgSZqLEFXKquFRg68a56JMSQMVXfoWHKCk5VqoeLQ
-	 Bw194WWHsu4+5pH40AskpembgajvPeuwdTq7aP3dV74OORz8okhcRWKLWm2vbkBPHV
-	 NVEZpdS0tj5aMFzNZpSHrAPuJIOxziaK72qHqkBo=
-Message-ID: <bbc2bf27-2b5a-4e18-a650-6339d50f51d6@arm.com>
-Date: Mon, 7 Dec 2026 15:29:39 +0000
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=rkkmxcIT
+Received: from stf-desktop.peak-system.com (unknown [82.96.140.143])
+	(Authenticated sender: stephane.grosjean@free.fr)
+	by smtp6-g21.free.fr (Postfix) with ESMTPSA id 26E36780589;
+	Mon,  7 Dec 2026 16:31:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1796657480;
+	bh=WVciyT4NvrjmmF9dAvgnaNEPUd0pB9fexVlxaJLEMhs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=rkkmxcITmvrMZAxBPoxWIWGpobJRgiqyh2C920Eu7URfNGrlooU7HdUPpZPyZYb47
+	 hkwgFIWBAg0Om5e5ApLwR/AyyTt0X8LErq/DOWWwieCpxNKGrbJ6jPwAmEN8wRb3b4
+	 0uLt2quLusO6tG1rJwE7lVvDp++dY2TdDXezQ5aEOibxzZB89T6czcf9M2qBP1qlG5
+	 hE2MC3J9hwbqcVN+yiS5vVzOCz2H7ra8sfSI7nUJVxDjvGVTFeb1bgKBx+NN0VIAUe
+	 jo7WYsMRHeRqyrQ1Z7xwPQobAUY46H6VvJINnNixaZdBlgQVOGmwgbI500CxNrE/T1
+	 i0BFZmJSpbGIA==
+From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
+To: sashiko-reviews@lists.linux.dev
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
+	linux-can@vger.kernel.org,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	s.grosjean@peak-system.fr
+Subject: Re: [PATCH net-next 17/24] can: peak_usb: register the netdevs only once all channels are set up
+Date: Mon,  7 Dec 2026 16:30:51 +0100
+Message-ID: <20261207153054.1586123-1-stephane.grosjean@free.fr>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207144535.1551729-1-stephane.grosjean@free.fr>
+References: <20261206173931.2992820-1-mkl@pengutronix.de> <20261206173931.2992820-18-mkl@pengutronix.de> <sashiko-outbox-252922@kernel.org> <20261207144535.1551729-1-stephane.grosjean@free.fr>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -53,232 +70,29 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-To: Suzuki K Poulose <suzuki.poulose@arm.com>,
- sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-11-steven.price@arm.com>
- <sashiko-outbox-249818@kernel.org>
- <a6757903-f03c-42d9-aeca-1b59965dc3a6@arm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <a6757903-f03c-42d9-aeca-1b59965dc3a6@arm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
 
-On 06/12/2026 23:29, Suzuki K Poulose wrote:
-> On 04/12/2026 12:39, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 5 potential
->> issues to consider:
->> - [Medium] KVM: arm64: realm_mem_abort() returns -EINVAL without
->>    KVM_EXIT_MEMORY_FAULT
->> - [Medium] KVM: arm64: realm_map_protected() ignores
->>    rmi_delegate_range() errors
->> - [Medium] KVM: arm64: realm_map_protected() leaves failed undelegate
->>    page unpinned
->> - [Low] KVM: arm64: commit message describes changes moved to preceding
->>    commit
->> - [Low] KVM: arm64: does realm_s2_fault_map() omit needed
->>    sanitise_mte_tags()?
->> -- 
->>
->> commit b74285b1140496ce40baae3d7c0ccb94905144dd
->> Author: Steven Price <steven.price@arm.com>
->>
->> KVM: arm64: CCA: Support runtime faulting of memory
->>
->> This commit adds runtime stage-2 fault handling for Realm guests,
->> introducing private guest_memfd and shared memory mapping helpers in
->> mmu.c and rmi.c along with IPA-to-GPA conversion helpers.
->>
->>> Realm faults may need to create RTTs, including when updating a
->>> mapping after a permission fault. Take the write side of mmu_lock
->>> and top up the MMU cache for these faults. Do not pre-fault Realm
->>> memory.
->>>
->>> The lock helpers are in a header compiled by nVHE too. Make
->>> kvm_vm_hyp_is_distrusting() available there for the lock choice.
->>
->> [Severity: Low]
->> These two paragraphs appear to be stale after the v5 split into commit
->> "KVM: arm64: Select protected VM behaviour by VM flavour".  That
->> preceding
->> patch already moves kvm_vm_hyp_is_distrusting() for nVHE, updates
->> kvm_fault_lock(), tops up the memcache on permission faults, and disables
->> pre-faulting, while this commit only adds a comment line in
->> user_mem_abort().
-
-Yes - looks like I forgot to update that. Sorry about that.
-
->>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
->>> index a1ae89ce37074..ee81d147336c2 100644
->>> --- a/arch/arm64/kvm/mmu.c
->>> +++ b/arch/arm64/kvm/mmu.c
->>
->> [ ... ]
->>
->>> @@ -2297,8 +2364,63 @@ static int kvm_s2_fault_map(const struct
->>> kvm_s2_fault_desc *s2fd,
->>>       return ret;
->>>   }
->>>   +static int realm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
->>> +                  const struct kvm_s2_fault_vma_info *s2vi,
->>> +                  enum kvm_pgtable_prot prot,
->>> +                  void *memcache,
->>> +                  struct kvm_s2_fault_result *result)
->>> +{
->>
->> [ ... ]
->>
->>> +    map_start = ALIGN_DOWN(s2fd->fault_ipa, mapping_size);
->>> +    ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, mapping_size,
->>> +                prot, memcache, &mapped_top);
->>
->> [Severity: Low]
->> This question rests on an RMM/RME architecture detail that could not be
->> confirmed from the kernel source: can a Realm guest on an MTE-capable
->> host
->> observe MTE allocation tags on unprotected Normal Cacheable
->> (MT_S2_FWB_NORMAL) stage-2 mappings?
-> 
-> No, RMM disables MTE for Realms by setting ﻿HCR_EL2.ATA = 0, preventing
-> allocation tags and tag checks.
-> 
->>
->> If so, realm_s2_fault_map() omits sanitise_mte_tags() before mapping
->> cacheable userspace pages into a shared IPA (and
->> kvm_vm_ioctl_enable_cap()
->> does not reject KVM_CAP_ARM_MTE for Realms), which would expose stale
->> host
->> allocation tags to the guest.  If the RMM unconditionally prevents Realm
->> access to MTE tags, a short comment here would clarify the invariant.
->>
->> [ ... ]
->>
->>> +static int __maybe_unused realm_mem_abort(const struct
->>> kvm_s2_fault_desc *s2fd)
->>> +{
->>> +    struct kvm *kvm = s2fd->vcpu->kvm;
->>> +
->>> +    VM_WARN_ON_ONCE(kvm_s2_fault_is_perm(s2fd) &&
->>> +            !esr_abt_is_write_fault(s2fd->esr) &&
->>> +            !kvm_s2_fault_is_exec(s2fd));
->>> +
->>> +    if (kvm_realm_is_private_address(&kvm->arch.realm, s2fd-
->>> >fault_ipa) &&
->>> +        !kvm_slot_has_gmem(s2fd->memslot))
->>> +        return -EINVAL;
->>
->> [Severity: Medium]
->> Should a private-IPA fault on a non-guest_memfd memslot prepare a
->> KVM_EXIT_MEMORY_FAULT exit and return -EFAULT instead of -EINVAL?
-> 
-> No, we cannot support a private fault IPA without guest memfd. A page
-> backing the private ipa is delegated to Realm world and that could
-> be disastrous for a host, if the VMM can map the page. We shouldn't
-> be hitting this and this is not something the VMM should be able
-> to fix.
-> 
->>
->> Per Documentation/virt/kvm/api.rst, userspace must treat
->> kvm_run.exit_reason as undefined when KVM_RUN returns anything other than
->> -EFAULT or -EHWPOISON, so returning -EINVAL leaves the VMM without the
->> faulting GPA, size, or KVM_MEMORY_EXIT_FLAG_PRIVATE metadata.  Both
->> realm_gmem_abort() on attribute mismatch and x86
->> kvm_mmu_faultin_pfn_gmem()
->> prepare KVM_EXIT_MEMORY_FAULT and return -EFAULT here.
->>
->>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->>> index f176ea9184d7c..d48481a33f8f7 100644
->>> --- a/arch/arm64/kvm/rmi.c
->>> +++ b/arch/arm64/kvm/rmi.c
->>
->> [ ... ]
->>
->>> +static int realm_map_protected(struct kvm *kvm,
->>> +                   unsigned long ipa,
->>> +                   kvm_pfn_t pfn,
->>> +                   unsigned long map_size,
->>> +                   struct kvm_mmu_memory_cache *memcache,
->>> +                   phys_addr_t *mapped_top)
->>> +{
->>
->> [ ... ]
->>
->>> +    if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
->>> +        if (delegated_phys == phys) {
->>> +            /*
->>> +             * It's likely we raced with another VCPU on the same
->>> +             * fault. Assume the other VCPU has handled the fault
->>> +             * and return to the guest.
->>> +             */
->>> +            return 0;
->>> +        }
->>> +        /* Partial delegation - map as much as we can */
->>> +        map_size = delegated_phys - phys;
->>> +    }
->>
->> [Severity: Medium]
->> Can discarding the return value of rmi_delegate_range() here trap the
->> vCPU
->> in an infinite stage-2 fault loop?
->>
->> If a previous fault delegated the page, failed in rmi_rtt_data_map() (for
->> example returning -EAGAIN on an IRQ), and then failed to undelegate it in
->> err_undelegate, the guest_memfd page stays delegated while the IPA
->> remains
->> unmapped.  On the next fault, rmi_delegate_range() fails with
->> delegated_phys == phys and realm_map_protected() returns 0 without
->> checking
->> the error or verifying the mapping, so the guest re-enters and faults on
->> the same IPA indefinitely.
-> 
-> This is a valid point, we should try to do the mapping even if the
-> delegate_range failed.
-
-Good point, we now have the requirement that a repeated RMI_RTT_DATA_MAP
-should succeed. So in the racing with another VCPU case we can just
-repeat the map and it should complete successfully. And that also
-handles the (much less likely) case here where the undelegate has failed.
-
->>
->> [ ... ]
->>
->>> +err_undelegate:
->>> +    /*
->>> +     * Keep completed mappings: unmapping them would destroy their
->>> RIPAS.
->>> +     * A range which cannot be undelegated remains owned by the RMM.
->>> +     */
->>> +    WARN_ON(rmi_undelegate_range(phys, ipa_top - ipa));
->>> +    return ret < 0 ? ret : -ENXIO;
->>> +}
->>
->> [Severity: Medium]
->> If rmi_undelegate_range() fails here, does the still-delegated page risk
->> being freed back to the normal-world allocator?
->>
->> kvm_gmem_get_pfn() drops its temporary folio reference before
->> returning to
->> realm_gmem_abort(), so only the guest_memfd page cache holds a
->> reference to
->> the page.  When userspace later punches a hole or closes the guest_memfd
->> inode, realm_unmap_private_range() finds no RTT entry to undelegate
->> and the
->> still-delegated page is returned to the buddy allocator, where normal-
->> world
->> access triggers a Granule Protection Fault.  Pinning the folio on
->> undelegation failure (matching rmi_free_delegated_page() leaking
->> undelegatable pages) would prevent it from being freed while owned by the
->> RMM.
-> 
-> Ack, this is a valid suggestion too.
-
-Ack, I'll add pinning on the error path.
-
-Thanks,
-Steve
-
+On 07/12/2026 15:45, St=C3=A9phane Grosjean wrote:=0D
+[...]=0D
+> It needs a device that sends records for a channel nobody has opened.=0D
+> Besides a misbehaving device, a channel left bus-on by a previous user of=
+=0D
+> the adapter does that: I see it on hardware with the records of a=0D
+> channel left active by another driver unbound while the channel was=0D
+> open.=0D
+=0D
+A correction: this is wrong. I drew it from another test, where all the=0D
+channels were opened. Tested since: once peak_usb has probed the device,=0D
+the channels left bus-on by another driver send nothing until they are=0D
+opened. So this case needs a misbehaving device, while the close case=0D
+reported on 15/23 does not.=0D
+=0D
+The fix will be posted soon; it also makes ndo_stop() wait for the=0D
+decoders still handling a record for the channel being closed.=0D
+=0D
+Sorry for the noise,=0D
+=0D
+Regards,=0D
+=0D
+St=C3=A9phane=0D
