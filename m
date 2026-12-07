@@ -1,96 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796637008;
-	b=oK9+dDhend+SHA6jTUYtwas8B3E7dwLDp9bOO5viLV+KfRXJH7Qqyb0fmX/Be62JZ+G4
-	 TGrSbVQe3cLQdqQY+4jlEYnWuubQC76RqcDF6un1f7RFI17/EPhB0ZcmuWLrVh/Uo9Gzd
-	 aEp5UCB1SbtB4EnVYJ69nZfOhnj+bamLQSDJZi4VIRxulg/OooGD99a34dyhTbNCr3jWa
-	 L1GlS47571KN2d7vkY32XcxPqpfdZ7yVH7kDaep7zDJeszIymAvtmw2abPWM3D8RrAv+1
-	 BPmmDDNRaWZtTfOPd49BhJF3gKU+xkv1AS8wfQdOQrxafma0edr80U44sM3LWYHIC9g==
+	t=1796637314;
+	b=PiRiYduAuq30PALGFUJqcgor8LeoYZPO7Y30g6PXX1C6Y3+kFw5FBYAT9z8ljNzJb1/i
+	 QQVQfn8lxq6f9OY2zEEawDA0iZkDKmBPaiZPhn3ZHaPiNf5DJobI6lGeIRVw5sETD1bbX
+	 YvUAhU0f91ChPVFYndfsFcMAHKCl2JkyoiMfFrhsvg0oPuGL0rfYGzy7be/5hgXv1+T61
+	 v7AeNAcxU3V5nmfZT+P1hh7YKRHlxaIyE7gfbzb2V2KMb0nhrXfQ6IpBAUCuelH5xWBQc
+	 aJ8/OKgcnNjMG3ud0GLh58b1xz4j5+34y8o7VEakR7cAagIrVJ/LtthhbwO52QUj6/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796637008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637314;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=zpJcmk0rVQkpRBe2jK2BRV/GIBusr4WPkjtHZmLVz4E=;
-	b=Yovri5i3/AaHgpwiS2roW5cysi5u7M8nGK3ruHCVM/rgizbriXtDLYoummmBGhSyaA8X
-	 By8VO4YSJ0a7YjGlBdVVrrt2Z7GRA5UzgEi9elMD3aT8j2w4MjmbEY5nOipsMCZnVf5v5
-	 EPIOQpL/fI3QE5ZP7c0kM63xEM9VBrArKzI0FrZrTc8d0pS3J9GDhj88mAS6+geriNmuK
-	 4NnQJsVmxs2CVSGfvL3XCrvuIq+kcmhqFQojdDaooUNlG4vDi3MaNJI3a96gTXZSnt8ZP
-	 sh+X+TYjWxPZkVI9jzGlDWTf4upHUobuJcwOYoE+xX27A065o2UgehXojO7OsFpGtUA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=JVFvJgq+cmOVrgh7mol3ldFdSDrc9zmT56f0+zDxgnw=;
+	b=l84BIPZ0iPYbhBWAbZ5y/oJMzBTYV3RHi1P9Kz1qVesAn8D9nAtBvEdfU/0+SDB+l4yH
+	 wAY6ZsPEA0smb9B4DZvAp/NtKdSX0YejWTWGKAc3Le9+dyG3hVSSelaoxBslDBq2WEpM7
+	 NKdcxusR/NeAlLWm5a5qwpATutrUot5+85enBOT27aXigw5xSZJiA0EYf7+zjxv1TtvC5
+	 P0nPjU6b46hl1oIdlFaF5+36rhBzJGDdc4hypnmFqTVwCE2X83cnkFWJMS/gwvdbckRar
+	 i4cZq4voruTPEZ/v+kQKTuck4tKT785X+nRzQn/YtSMsbdsN8ByUZ/PVNmiCTUfOlJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=oFwmR985;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0nvWx8KR;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 972E1606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 09:50:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 972E1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C27F4606A32D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 09:55:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C27F4606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=oFwmR985
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3866a784546so4400685eec.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 01:50:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0nvWx8KR
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f045b921caso20867835ad.3
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 01:55:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796637006; x=1797241806; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zpJcmk0rVQkpRBe2jK2BRV/GIBusr4WPkjtHZmLVz4E=;
-        b=oFwmR985O+MrZj7dwZyq0v21Z2xTrfMAQxETOblvGgb+BQRL4JiytONEpHf1rQNB7U
-         P3OW5iJt7NY5AV3KgI2BoSkNEj6LpYo87x18Ksq9U9/tyzu6SPikUb7eU33q/SbCJA+B
-         Q/f80FWrw267wv7yNp9bHhcA0bF9oexHyYlYI=
+        d=gmail.com; s=20260707; t=1796637313; x=1797242113; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JVFvJgq+cmOVrgh7mol3ldFdSDrc9zmT56f0+zDxgnw=;
+        b=0nvWx8KRM/wZWSznV6nCzTlbZ1zrwO5TvpmylEzSdvSBNfDfFDuwjJGW4bp5K/69bc
+         WZrt1DEKCtSFjRUXW1bAiETLxqz8JY4Km/0R/0OZQen7SqWmcOjG0LeeAQdGS6TpD0DB
+         1FEgSVep7KSrOypPfKfKEx1iIoYhSPIrWs0je0fJvS7lwS3HSAadhr63KjTeMcvhyDdB
+         /Gv5M380Vjuo18hFCnESCiiGE4Z6DxwgSB/VmGN3WlW99BrcWqNzA/OkXrEKaZUQteXY
+         OX97v6Znkon8Xu8QHPjwTVeMpKqUuW6POa1breXdtVTdlWTJYhjtDmhkwsOiIufdHCoN
+         0X2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796637007; x=1797241807;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zpJcmk0rVQkpRBe2jK2BRV/GIBusr4WPkjtHZmLVz4E=;
-        b=zAb2eKMsfSkEPHlhtze1DlpO6viBFk2lZGwpZKfBdIzQoKSrCKngS9Vy97FoVAR6eT
-         Ky+Utk+GnlPjuIOVbGDQeJ86rPnkmOHY0FBHq1SPMzbvRCw6SB78IdT+oRbRk+2+pOLs
-         B+JiLd0TCI6Vhwi+LZdel66pCw2X7/J40T4XO2kbnmR7YCs9AQmOSKF+6X/Ggkzqa4rn
-         X4EQ2zzBb2JvKGeDAdODT8dMsUVuVDDsFhMCZhVYCkuyRJqeVvN2EMZz/9IafO2HpYKk
-         Tjqnu8o0ImXjqNe5X/LSJryF94j2UL2scs1PI1kqLp4gXcQbmdpPUoaBtrFNx44oaLo9
-         5qTA==
-X-Gm-Message-State: AB4q+uG7zZgwGY2P9WwB6k7TitLACpeLikF2LAZJMBuSQo6b52pqzsi5
-	FqPdMvj5BhA0ptrSoIpNgsM6KfV5Xj+ietav7PLbvB0YWTh+S/T7ciBTbsESadP6yO+iugI7GIH
-	fyww=
-X-Gm-Gg: AZFdTZcBjAOrsO/ajdAggRVf4GKjrMubruqP2an3+mjYA6SoBw+4Hwv4VovQVTBTA3K
-	YLcj06GUIdYEE/RAP8wKxlBY269v48vOqB9wybpZLLy7MDwmABiRzUaR8FGWeK7x3NqmS1jyp2I
-	N6LQx2sazM6X9eD1agbVJ5sr/jATYgHZiI26Yu12bHRtohGYJaBeP8stDr08J6ryHkiB4gGYcB2
-	QptyPU9+1lBCNJJDthwwdLNo+B4pfqg2m5w+iDJabphYMHbj47T5VndG157yCxNyQKy8WlJU4Mf
-	UX4UxweCiIggo05rAGHRQhU9pAwy5P4xkt3y1FR8YfhkqkpJKA6d0+dqy7YeXVCGeSxx+wzmQMQ
-	RyRLw4kPHLkoWSyslnmQAn7lVGNeM8J0staByWtgnb/54sAyzE2ohfj/FkbMNmIV00ZFZ8f0qHU
-	jyUaQ5ERW17L8sBcTX7XtQ4bq6t6G3I6MFCgwXHFRhjT86K/+ozzGDK6r9qIdFPdglf4T6qGmAI
-	YRfspHT0NCFG/HXDD7MRM4drlMbKUOydu2MeEryUDqX4t3SmxzbxvrvF8ryiQNP/rQkh6cp2Gth
-	k5jtxjHTBq/8QNJ/55gJVH9AUTOIqU3GRuwzqdt0ZeR9zgnoJPo0scRw4lJoPJ1dFmxr
-X-Received: by 2002:a05:7301:a05:b0:387:46bb:75f6 with SMTP id 5a478bee46e88-38752129223mr10025902eec.25.1796637006517;
-        Mon, 07 Dec 2026 01:50:06 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:c478:7b0d:d73b:e808])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c61esm42456526eec.4.2026.12.07.01.50.03
+        d=1e100.net; s=20260707; t=1796637313; x=1797242113;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JVFvJgq+cmOVrgh7mol3ldFdSDrc9zmT56f0+zDxgnw=;
+        b=2Id2louVgnSx8crB8IdXoG6lOk7uB0xk69ydIV0yw7dFaHrgOENhZrBWDtYELRuBAE
+         WFIW2+Pck06MTRW6FNg6JI98fSeJE4cGAnj5opHRUE6Fa7RA9oIIyW7FT/1j1LBC+sXg
+         r3UQGwpQZR+e6uI5wXmHT3G/L38D/p0HBUaQolMekx1iYw7s+lo/SyM8yug3oLcfvtKJ
+         nyaqOUlmBmcim8ImU7STIwU2CLsxY9m1xJLKF39mwMqsSoG8uEs351FuqHzREX1m3g60
+         5f7KPbns/+b/Xny9QVN5HflykGolrZoPMNzcP3KoRA22+2SJDoUSujodWl2WI3Ka7/Kk
+         k3ug==
+X-Gm-Message-State: AB4q+uH2MPMQgRopVKh4XGPokS3ekzW9f1ZRsns1DLeavsHDCvq1cGJS
+	XdXWLpE9kWrA4Gb3Fi0Q3UUhC1kHdRiYVccRDQcd9WDwhTWEIppoGDCN
+X-Gm-Gg: AZFdTZeiaHuwdT1aYmhKL6DDf5/y39yGa1rTI17prtRVhH7swkEWCywgOLif/0I1oSo
+	hGb8yBvAXL2ybyTEPGJjKe7Yrr1hEOKS0CwQJN03tfbcDQXzgt0ov1Hx2qbDE8/9M0mnn/48n2l
+	aPbfls4Yn7yDu94pCp2rF9o9YbbBpUC9znfKlUnxF2Ou/a2aOhNUSlRvawd9XiU286PREYaB97D
+	ewwe3ilusF1f7ZLuZbKIy+AttKNH6M1Zj9QRxFt3/u/ZIp0gDHhksXnjH5nE78AMxvJ2lxk09G5
+	xVmfKvlI1cGvegcPr8FjP6D2TkdpLFF1aOp9sKFSxnyKtgXaufZssDQW1dDXf8G9O0Tj9VZpkmx
+	ToJW6MGe1xwZg6RRD39zc7rORXV046j0K5zKisquqJMJB3Tq+wqIclUR9nqZtaDs0Q0M+C4TdKh
+	kOyxRNiW3RbEdBqAH1ZprW8v8r1QdJn4XpE5Sctbw6Qr3pVJgKgedS9HnBw5UjdY1GBduKNnmbG
+	NGUAST5HKrFR7iQ5CFDKqoobMavvJhwux+G/JwJW1Ta7dbyQO5CGn+kw+mt6pyLqU3UiWCWII29
+	ddv4kT5yqYgUkKupHu0uMtbs3GdW4+cN0YOEvR6B/N3LBuI=
+X-Received: by 2002:a17:903:2f81:b0:2ef:e285:7085 with SMTP id d9443c01a7336-2f1ba1c0fc8mr103760485ad.44.1796637312935;
+        Mon, 07 Dec 2026 01:55:12 -0800 (PST)
+Received: from zhangbo56-PC.mioffice.cn ([43.224.245.235])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78fa36fsm46410065ad.25.2026.12.07.01.55.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:50:06 -0800 (PST)
-Date: Mon, 7 Dec 2026 18:50:01 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Barry Song <baohua@kernel.org>, Brian Geffon <bgeffon@google.com>, 
-	Minchan Kim <minchan@kernel.org>, Richard Chang <richardycc@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Xueyuan Chen <xueyuan.chen21@gmail.com>, Xueyuan Chen <xueyuan.chen@vivo.com>, 
-	Nanzhe Zhao <nzzhao@126.com>, linux-mm@kvack.org
-Subject: Re: [RFC PATCH v2 3/5] zsmalloc: add deferred threshold compaction
-Message-ID: <axaA94JbzNofI_7f@google.com>
-References: <20261206084905.2849666-1-senozhatsky@chromium.org>
- <20261206084905.2849666-4-senozhatsky@chromium.org>
- <sashiko-outbox-253625@kernel.org>
+        Mon, 07 Dec 2026 01:55:12 -0800 (PST)
+From: Bo Zhang <zhangbo0325@gmail.com>
+X-Google-Original-From: Bo Zhang <zhangbo56@xiaomi.com>
+To: zhaonanzhe@xiaomi.com
+Cc: sashiko-reviews@lists.linux.dev,
+	akpm@linux-foundation.org,
+	axboe@kernel.dk,
+	senozhatsky@chromium.org,
+	minchan@kernel.org,
+	kasong@tencent.com,
+	hannes@cmpxchg.org,
+	nphamcs@gmail.com,
+	usama.arif@linux.dev,
+	yosry@kernel.org,
+	chengming.zhou@linux.dev,
+	chrisl@kernel.org,
+	david@kernel.org,
+	ying.huang@intel.com,
+	surenb@google.com,
+	ryan.roberts@arm.com,
+	kanchana.p.sridhar@intel.com,
+	wajdi.k.feghali@intel.com,
+	bala.seshasayee@linux.intel.com,
+	terrelln@fb.com,
+	baohua@kernel.org,
+	zhengtangquan@oppo.com,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RESEND RFC PATCH v5 1/4] mm: zsmalloc: support objects compressed based on multiple pages
+Date: Mon,  7 Dec 2026 17:55:03 +0800
+Message-Id: <20261207095503.2811143-1-zhangbo56@xiaomi.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <sashiko-outbox-252066@kernel.org>
+References: <sashiko-outbox-252066@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -100,72 +119,97 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-253625@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On (26/12/07 08:49), sashiko-bot@kernel.org wrote:
-> [ ... ]
-> 
-> > @@ -279,6 +281,8 @@ struct zs_pool {
-> >  #ifdef CONFIG_COMPACTION
-> >  	struct work_struct free_work;
-> >  #endif
-> > +	unsigned int compact_threshold;
-> > +	struct delayed_work compact_work;
-> >  	/* protect zspage migration/compaction */
-> >  	rwlock_t lock;
-> >  	atomic_t compaction_in_progress;
-> 
-> [Severity: Medium]
-> Can compact_threshold and compact_work share a cacheline with
-> pages_allocated on some configurations?
-> 
-> Every partial zs_free() now calls maybe_schedule_compact(), which reads
-> pool->compact_threshold (even when disabled at 0) and
-> pool->compact_work.work.data.  Meanwhile, concurrent zs_store() zspage
-> allocations and full-zspage frees atomically dirty pool->pages_allocated.
-> 
-> On 64-bit ppc64le 64K kernels (128-byte cachelines, even with
-> CONFIG_COMPACTION=y) or 64-bit 8K/16K/64K builds with CONFIG_COMPACTION=n,
-> pages_allocated shares a cacheline with compact_threshold and
-> compact_work.work.data, causing cacheline bouncing across CPUs.
+> Does the opening paragraph right above this hunk need to be updated to match
+> CONFIG_ZSMALLOC_MULTI_PAGES?  It still states unconditionally that zsmalloc
+> "never attempts higher order page allocation", which now contradicts
+> alloc_zspage() allocating order 1..3 compound pages when multi-page support
+> is enabled.
 
-oh my god...
+Agreed. With CONFIG_ZSMALLOC_MULTI_PAGES the multi-page size classes are
+allocated as compound pages of order CONFIG_ZSMALLOC_MULTI_PAGES_ORDER, so
+that statement only holds for the base classes. Nanzhe, I suggest:
+ 1. opening paragraph: "by default" never attempts higher order allocation,
+    with CONFIG_ZSMALLOC_MULTI_PAGES as the exception;
+ 2. second paragraph: limit "0-order pages" to classes up to PAGE_SIZE;
+ 3. multi-page paragraph: note that these zspages use higher-order pages, so
+    allocation may fail under memory pressure, and they are not movable.
 
-> Separating compact_threshold from pages_allocated with
-> ____cacheline_aligned_in_smp avoids this false sharing while keeping
-> struct zs_pool within the same kmalloc-4k slab.
-> 
-> [ ... ]
-> 
-> > +static void init_deferred_compact(struct zs_pool *pool)
-> > +{
-> > +	INIT_DELAYED_WORK(&pool->compact_work, async_compact_pool);
-> > +	pool->compact_threshold = ZS_DEFAULT_COMPACT_THRESHOLD;
-> > +}
-> 
-> [Severity: Medium]
-> Does enabling deferred compaction by default cause compaction to run during
-> zram teardown in zram_meta_free()?
-> 
-> zram_meta_free() frees every slot via slot_free() -> zs_free() before
-> calling zs_destroy_pool().  If recent writes or discards (such as
-> unmounting a filesystem) left pool->compact_work armed, the bulk frees
-> punch holes across size classes and push reclaimable pages past 5%.
-> 
-> When compact_work fires mid-teardown, async_compact_pool() runs
-> zs_compact(), migrating objects that are being freed and contending with
-> zs_free() on class->lock.
-> 
-> On 64-bit builds, zs_free() does not take pool->lock, so
-> rwlock_is_contended(&pool->lock) in __zs_compact() never yields
-> class->lock.  zs_destroy_pool() then blocks in
-> cancel_delayed_work_sync(&pool->compact_work) until compaction finishes.
-> 
-> Calling zs_set_compact_threshold(zram->mem_pool, 0) at the start of
-> zram_meta_free() before the slot_free() loop avoids compacting a pool
-> that is being destroyed.
+> @@ -85,7 +98,9 @@ obj_used
+>  pages_used
+>   the number of pages allocated for the class
+>  pages_per_zspage
+> - the number of 0-order pages to make a zspage
+> + the number of pages (or higher-order allocation units) to make a zspage
+[ ... ]
+> Does this description of pages_per_zspage match what zs_stats_size_show()
+> prints?  zs_stats_size_show() outputs class_pages_per_zspage(class), which
+> computes zpdescs_per_zspage << order, so the column always reports order-0
+> physical pages rather than higher-order allocation units.
 
-Not an UAF.  But I guess zs_set_compact_threshold(zram->mem_pool, 0)
-makes sense,
+Agreed. The column is in order-0 pages, so the original wording was already
+correct and can be restored.
+
+> @@ -115,7 +121,7 @@
+>  
+>  #define HUGE_BITS  1
+>  #define FULLNESS_BITS  4
+> -#define CLASS_BITS 8
+> +#define CLASS_BITS 9
+>  #define MAGIC_VAL_BITS 8
+> Does CLASS_BITS need to increase from 8 to 9?  Both struct zspage.class and
+> ZS_OBJ_CLASS_BITS are sized as CLASS_BITS + 1, so CLASS_BITS = 8 already
+> provides 9 bits (512 classes), while ZS_SIZE_CLASSES is at most 481 even at
+> order 3 with 64 KiB pages.
+[ ... ]
+> Keeping CLASS_BITS at 8 with ZS_SIZE_CLASS_DELTA = PAGE_SIZE >> CLASS_BITS
+> (and a static_assert that ZS_SIZE_CLASSES <= (1U << (CLASS_BITS + 1)))
+> would avoid both regressions.
+
+Agreed, 9 bits are enough: the base class step is unchanged (>> 8 before
+and after), so only ZS_OBJ_CLASS_BITS grows, which causes the two
+regressions quoted above. Nanzhe, I suggest:
+ 1. keep CLASS_BITS at 8;
+ 2. use "PAGE_SIZE >> CLASS_BITS" for ZS_SIZE_CLASS_DELTA and
+    "ZSMALLOC_MULTI_PAGES_SIZE >> CLASS_BITS" for
+    ZS_MULTI_PAGES_SIZE_CLASS_DELTA;
+ 3. add static_assert(ZS_SIZE_CLASSES <= (1U << (CLASS_BITS + 1))).
+
+> Can zs_obj_read_sg_begin() emit a zero-length sg[0] with offset equal to
+> page_size when an object header sits at page_size - ZS_HANDLE_SIZE?
+> With CLASS_BITS bumped to 9, riscv64 with default CONFIG_ZSMALLOC_CHAIN_SIZE
+> = 8 gets ZS_MIN_ALLOC_SIZE = 40 (an odd multiple of 8).  Class size 56 then
+> places obj_idx 73 at offset 4088 (56 * 73), so adding ZS_HANDLE_SIZE sets
+> off == 4096 == page_size and sizes[0] = 0.
+[ ... ]
+
+The arithmetic is right. It depends on the larger ZS_MIN_ALLOC_SIZE caused
+by CLASS_BITS = 9. With CLASS_BITS kept at 8, ZS_MIN_ALLOC_SIZE should stay
+32 and the class sizes should remain multiples of 16 (base) or 64/128
+(multi-page), so "class->size * obj_idx" cannot be 4088 on 4K pages. I
+think no change is needed in zs_obj_read_sg_begin() once CLASS_BITS is
+restored. This is from reading the code, I have not tested it.
+
+> Was zs_rebind_handle() missed when updating object offset calculations to
+> mask by class_size_to_zs_size(class->size) - 1?
+[ ... ]
+> offset_in_page() truncates 4160 to 64.  zs_rebind_handle() then overwrites 8
+> bytes inside object 0's payload while leaving object 1's actual header
+> pointing to the zeroed src handle, [ ... ]
+
+Yes, it was missed. Nanzhe, please compute the offset as in the other
+places:
+
+	off = (class->size * obj_idx) &
+	      (class_size_to_zs_size(class->size) - 1);
+
+> Does adding the multi-page size classes significantly amplify
+> write_lock(&pool->lock) contention and reader stall latency in zs_compact()?
+[ ... ]
+
+Both effects exist today. Empty classes leave __zs_compact() immediately,
+and the contention check still runs after each migrated zspage. The
+difference is mostly a larger zspage copy per round, which I have not
+measured. I would leave it as is for this RFC and revisit if measurements
+show reader latency impact.
