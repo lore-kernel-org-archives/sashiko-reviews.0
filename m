@@ -1,54 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796640304;
-	b=oOFDUtE+2kv7zsqSkrzwehwQIScjEA/FzbVHXz3l/BtWV1D5jwM0By0+eyzdjQuv0HVt
-	 5G0MCwNTrK+q557w6YLiD9H+uWvZx34fEqezCbJ1Jfhka7HJcGnKT/kjvO0Mr+TWkf73e
-	 +9UDldwqyfLVUmax+HtPCDYwc9vSS0XD76fInelkSUnwI+mdquuSlnNt1J5v8pcDp/Uhj
-	 xYpCnI7WtNIPs4Q6gKqU0Ih/A+KtcshvqfcBUqbXxR/+aT+Cl4S71tJFCrKs815gpwDGN
-	 1KiYgIaT+LJTFEX5auoZt5MIs8xqvMrvOabzsUU/h4W1V3ndpMKSmeWVVTwqzB/cAeA==
+	t=1796640481;
+	b=UextQp+q0sgMJVBbDC43LkqJoEdzTbQfbSxH0bRb9sIdO8cD/nkEnbtxGk57ICfP8Enr
+	 7RPFCc8j8NRHsn04sIoHte2yBL68/5ElvGHF3JPf9eEEZaWFudHoDW6fTeC5INObzaYsp
+	 2UKtZ9yWZ9WQwPsar1zy9qg8TrPdFhXRTJZzVGJuhWM5zGa4rgk0sr9sVPtv9vLllaiws
+	 nH1GjLstpX5RBXlGTGkf0Fub2FHP+fB1Zdp2wMIoxa4xWYPGdP33RgaZ7qevGEl/93B82
+	 fGlVf3lr44G8Zv9Rckn0Vl3L/6SgvHXaZaRrBloaQB6TDjo/yoMtFMdLeizKBlgQ0tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796640304;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Reply-To:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=SbFE3C4ulNKbEA8UBkYNV2aDxacEydmx61FuMOQgeV8=;
-	b=RxxP0oHhBf+4+hp+xnIwAdSz/6+h/ZdZ3HJWWfLcZcJJmqEpyfopSsNa4+NGlShFLMJ/
-	 k3tNqrHakzzj7mtSyEA6Zk84p7V5UHE7buyE5VpDFmkynBViookjPr7s4BdOuFuirsw0V
-	 5VupSKGWSOBlZt7bVyKVneI19jEh/STZIcFleA7x86n57dMIYPTcI1D84uAMf7VwrE3Gk
-	 nvBv5bm+WGHdCl9YcU6If9mfYDHiawxmmPl/mGFykgeEIt4LZdshGE7LbVbgZ28UgLB19
-	 SS9d7XtkvLCOB4z2Rd+UPDI0O3i/VJuSqZGgOmFpQ/ClUQ4gBlPQn7Rspqtk19Ku3Yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640481;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=c6KexW8bMguujlJcb6/xzTS2jjE+dBcijmYWiBAQBKs=;
+	b=jMxg1whnrmLFelB2f1fIMGq1MssazxnW7TA2yIOSRfzpKEYNK7+CL5mqhrDJhdqLE/N2
+	 I6lUc+iiPWyXImt62ijaE4Y32RYnJU5u1tIO7Wdxq4jzOADk9nb9Ksdr9BuiK9HdAfSvb
+	 m83heNv4TNceSKFqZR/Wp9A+qEpNzKps8akXMOuEZw7S5NgqWMrPqohqB7dothw+T+8sC
+	 /jrxBf8ikLeypmsOrmGGglkUTOpDJYNB4CvTJJtUbFW1K43eSlh3p+ttuXiEMEYFar0ak
+	 p8S+PzNANHZkvDVPDt4NooPuoz3MHwXxnvfXZvGOzrmTlvMZZD8nqdwbFNGvqEvr1ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=deXejzug;
-	arc=none smtp.remote-ip=95.215.58.12
-Received: from mta1.migadu.com (out-12.mta1.migadu.com [95.215.58.12])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c1a0MAib;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C13C606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 10:45:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C13C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32CD1606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 10:47:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32CD1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=deXejzug
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=QDV8r3uGFYk6WQycUW6Zxd2Df+zce5jup41FIMim5dM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796640301; v=1; x=1797245101;
- b=deXejzug+C02V/BVPOPRJk2Zmv+YH8ziSqlDH+ko+dr3MIDrbzhDXRwhtQKXm9bSxKXoziOR
- xHEbDlOT8ydxHZ5s1mCZHYIyuHV4R9w7u2n8uLUTaw3efWlRjZAO2LWYniVkzYrQ1O5tPgEhYR1
- fyJ6N6Kg6aebradhWgtgnf20=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 2cb87e96e6295ac9;
-	Mon, 07 Dec 2026 10:45:01 +0000
-X-Mizu-Trace-ID: 2cb87e96e6295ac9
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <2a4eee6a-7958-41f3-9299-a36074c4048a@linux.dev>
-Date: Mon, 7 Dec 2026 12:44:59 +0200
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c1a0MAib
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796640480; x=1828176480;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=c6KexW8bMguujlJcb6/xzTS2jjE+dBcijmYWiBAQBKs=;
+  b=c1a0MAibuEHnRMWA/iSw2KtTdfN1ZURbjTAVF+U/nv+YPaW5zYKfKYFm
+   VwBkB0na9gwKve4z9rvHvcrDDOfTHGP6n7vMH/P1xBU3P85w6cZITBn+2
+   g3QjoMHwcAWYqSMLqq9OHSy6Np0eFiVC+TU0iJNgpMVZvrH5qfy5EiVMd
+   VYGpZMfoWKdnWuwnZaD2s8R5ciouOQBzsPQ0zZwh4/OgS1FF2ALt9y9/l
+   6i/FQ8SWDJOmFuI/qs9tQc8Ue65dYvikzt4T6uYdTzuJu7y9T8mRlzWub
+   hk14kiLpX5HDLlZbJe/UyVnNUIUVJM4wKpymmnpj0YP1DgoeVElAVEfWp
+   w==;
+X-CSE-ConnectionGUID: iNuAWnvTSPu9cGUjCuKEAg==
+X-CSE-MsgGUID: Jp7ZOcGfQ1y39EFNduM7pA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5565298"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5565298"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 02:48:00 -0800
+X-CSE-ConnectionGUID: 39tVJ6HCQwqjXXjkr7lPcg==
+X-CSE-MsgGUID: Bic9m2YGShu1HudB9cO2PQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="15255962"
+Received: from nneronin-mobl1.ger.corp.intel.com (HELO [10.246.22.148]) ([10.246.22.148])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 02:47:59 -0800
+Message-ID: <092c6c86-5895-48b1-ac38-386030da22ae@linux.intel.com>
+Date: Mon, 7 Dec 2026 12:47:50 +0200
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,79 +73,32 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Reply-To: mazziesaccount@gmail.com
-Subject: Re: [PATCH v2 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
+Subject: Re: [PATCH v3 03/12] usb: xhci: rework Port Link State macros
 To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- Jonathan Cameron <jic23@kernel.org>, open list <linux-iio@vger.kernel.org>
-References: <cover.1796635514.git.mazziesaccount@gmail.com>
- <f1269fd5a90b6b826210cf2f05e62cbf3ac44da9.1796635514.git.mazziesaccount@gmail.com>
- <sashiko-outbox-253734@kernel.org>
-Content-Language: en-US, en-AU, en-GB, en-BW
-From: Matti Vaittinen <matti.vaittinen@linux.dev>
-In-Reply-To: <sashiko-outbox-253734@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Cc: linux-usb@vger.kernel.org
+References: <20261203144244.1680587-1-niklas.neronin@linux.intel.com>
+ <20261203144244.1680587-4-niklas.neronin@linux.intel.com>
+ <sashiko-outbox-248041@kernel.org>
+Content-Language: en-US
+From: "Neronin, Niklas" <niklas.neronin@linux.intel.com>
+In-Reply-To: <sashiko-outbox-248041@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 07/12/2026 11:48, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] dt-bindings: iio: dac: rohm,bd79703 allows vfs-supply on BD797x0
->    and BD797x1
-> --
-> 
-> commit 46a423f07bec1edbb1b22fa33bc3e8483542d330
-> Author: Matti Vaittinen <mazziesaccount@gmail.com>
-> 
-> dt-bindings: iio: dac: Add ROHM BD7971x
-> 
-> This commit adds compatibles and documentation for the 10-bit ROHM
-> BD79710, BD79711, BD79712, and BD79713 DACs to the rohm,bd79703
-> Devicetree binding schema, and requires vfs-supply for the BD79712 and
-> BD79713 variants.
-> 
->> diff --git a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
->> index 1ec44e62f50bf..4a37c7c39789f 100644
->> --- a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
->> +++ b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
-> 
-> [ ... ]
-> 
->> @@ -57,6 +67,8 @@ if:
->>           enum:
->>             - rohm,bd79702
->>             - rohm,bd79703
->> +          - rohm,bd79712
->> +          - rohm,bd79713
->>   then:
->>     required:
->>       - vfs-supply
-> 
+
+
+On 03/12/2026 16.59, sashiko-bot@kernel.org wrote:
 > [Severity: Low]
-> Should this conditional also have an else branch that disallows
-> vfs-supply?
-> 
-> Because vfs-supply is declared under top-level properties, dtbs_check
-> still accepts it on rohm,bd79710 and rohm,bd79711 (as well as
-> rohm,bd79700 and rohm,bd79701) even though those variants have no Vfs
-> pin.  Adding an else branch with properties: vfs-supply: false would
-> reject invalid nodes that specify it.
+> Are these two extra pls = FIELD_GET(PORT_PLS_MASK, portsc) assignments
+> needed?  handle_port_status() already extracts pls right after reading
+> portsc, and neither portsc nor pls is modified afterwards, so repeating
+> the extraction can mislead readers into thinking portsc was re-read from
+> hardware.
 > 
 
-This comment seems valid to me. It is not directly related to adding the 
-support for bd7971x -family of DACs though. The comment is true even 
-without this patch.
+Part 1 is focused on port register cleanup and code movement.
+Part 2 contains the functional fixes and improvements, including
+addressing cases like this one.
 
-OTOH, the patch 1/4 is already an unrelated [to adding the bd7971x 
-family] binding fix, so I will include also this fix if there is a need 
-to respin. Else I'll send it as an independent fix.
-
-Yours,
-   -- Matti
-
--- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
-
-~~ When things go utterly wrong vim users can always type :help! ~~
+Thanks,
+Niklas
