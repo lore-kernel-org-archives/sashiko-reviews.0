@@ -1,59 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.147.23.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796624401;
-	b=KZJAeZf/ig1tWtnC8z8Rh+E8lA8SIJJ4YTQzcNUV4lxq/StR9vsQfGW/gOzt+xL+dpZ5
-	 JT7izsWTHra2EVpKbPYB6nTLb6px++nY0/l6FHlQOPtAcwPg+UyDaBtglY7qy/e7v0xoV
-	 tlHa8W5eQpkr5MqxL4E2zUuo9neYlILSOyXtH1ZaHOI2mmPBPpkH2bdFfU+9Ov5cTUVvk
-	 cN1pxP7TpgNLZsZ8DHbm7PtvzMXkt/Fpi1OAZeQnRYd0ThS7DySRCXP2PoAwQgLsSP45u
-	 tuNXGTaIBnLVHolc0GFQrlqa3DjCQrZelPM+XhAITEouClKynTmlR1gYxriiijtouTA==
+	t=1796624573;
+	b=dWb+nl4mT6lDmGQ3zay9nCxlMR2LmeR2/MrqFgtJby8Qv4FkAsczhAJKWLL/M6mz3zKq
+	 2PKYQ9ZbXu4U7xQJ4lSq6k9/iSBj8JcncYbXZLgI87iw6Ze7UaDdQ18z8p8SKN/RIc6gx
+	 vB0/nXl6vP47RzDKNby5sBY9YGkH7QVe8PTNRIBQPZUPztgD4tE4Nyc9I+sBwBpZhigTd
+	 +XQ61dUWQ/3Pzsnjp7RexHHLk96J9MlodO7thE1Lov8CrdY0QfG+6Jes8hVC9CPUgM37/
+	 5b8+uh5JgeHL2sfrlgJKzbTAYmQh1CmBsYrEWET774PX6ai+kSkdo3EC+HrvZsh2GdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796624401;
-	h=DMARC-Filter:Received:X-Original-SENDERIP:X-Original-MAILFROM:
-	 Received:X-Original-SENDERIP:X-Original-MAILFROM:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=xnPNhMosUfd7zga6Ek7gzoEmqMJvdE/ISMwwrDmgNhs=;
-	b=HNKByLs9TBc0WVAN2kStT27ZYT5tw/VhXCgq1LRHMHPYsCFyynTPTJ9+KxTUKn36fq+l
-	 jhBkv6rfRdn+S5YGbfPR2WXya3wta3SL7O0xF88WQcxOKTaUQy1ZZsw1sS92mHbBX7jyx
-	 ba/QkIOBrz9nZ3hXurL0JsQssGvzUtxX/iInfMXTapXn6hT/UIQRXtqfVo58nFcmDEPgI
-	 oL6vNclzLgIP3b6ke2kJnDUaKlshKpL2yVWRJb/W2CoG+Qq/prOjw3huDZiMgl7vtSV86
-	 eCzzLutC93q7Wi8nm3Vredbt/2dibYWDmcXiTequ0leCOL7s5vCXBEUa9EXI8GYMlTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624573;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=mVN0et/evfP2ToqRLJ9exfW02F52BFxbhFvI39KxTDA=;
+	b=QR3yej5NJVfPPbekpV0qUeQ9uWMFXoPnv60Yo+DClaULwtcpVcvISu3IPz8Lga58KITF
+	 0FoVz3xgos6Zyn8/DEaAwOlPWw9FPmwvi4HaEtQbjwHcOXJtRElGxYvOHH0L3qc3qbo1Z
+	 SqrvDlUf3a3q5MShte5q0rX4Fu5CJdtTPL2o4KYCrZJmXEaH9u+vOAOlwYG+wuHxlfM4g
+	 Hgp2v2AjV5KkK0I7cvZOcHenxa6h3GElVQpVUEJEB0n7gHZUusbTf1NGBhODHluNS0mv0
+	 5WbGG7pfry4XoT3A2W4c9nVHbXLiQklJ/sZt40ib12O0bjVFgAvAgPh0p7ArkwVotrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lge.com;
-	spf=pass smtp.mailfrom=lge.com;
-	arc=none smtp.remote-ip=156.147.23.52
-Received: from lgeamrelo12.lge.com (lgeamrelo12.lge.com [156.147.23.52])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=alIGVAg+;
+	arc=none smtp.remote-ip=74.125.227.137
+Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FA5606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 06:19:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5FA5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lge.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lge.com
-Received: from unknown (HELO lgeamrelo04.lge.com) (156.147.1.127)
-	by 156.147.23.52 with ESMTP; 7 Dec 2026 15:19:56 +0900
-X-Original-SENDERIP: 156.147.1.127
-X-Original-MAILFROM: youngjun.park@lge.com
-Received: from unknown (HELO yjaykim-PowerEdge-T330) (10.177.112.156)
-	by 156.147.1.127 with ESMTP; 7 Dec 2026 15:19:56 +0900
-X-Original-SENDERIP: 10.177.112.156
-X-Original-MAILFROM: youngjun.park@lge.com
-Date: Mon, 7 Dec 2026 15:19:56 +0900
-From: Youngjun Park <youngjun.park@lge.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	Johannes Weiner <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Yosry Ahmed <yosry.ahmed@linux.dev>, Lian <lianux.mm@gmail.com>
-Subject: Re: [PATCH v12 3/3] mm: swap: add debugfs to set memcg max swap tier
-Message-ID: <axZQDBbnxZ4orcnT@yjaykim-PowerEdge-T330>
-References: <20261202084826.2131931-1-youngjun.park@lge.com>
- <20261202084826.2131931-4-youngjun.park@lge.com>
- <sashiko-outbox-247385@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 956C7606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 06:22:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 956C7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=alIGVAg+
+Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f1ae9cd0a2so23749745ad.1
+        for <sashiko-reviews@lists.linux.dev>; Sun, 06 Dec 2026 22:22:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796624572; x=1797229372; darn=lists.linux.dev;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=mVN0et/evfP2ToqRLJ9exfW02F52BFxbhFvI39KxTDA=;
+        b=alIGVAg+/Y5EUcCswbtt1G+HDwRW7vMMZM00sejIQwm/kW3MPgWRnHRYsgMudl7tpM
+         CfMPm7nmo1AnsEst3dZXH4udus5xuv/XixY2SmbuY1Fpt0RcbELaMYnCtsjCCPaoKZcH
+         qH+9mRUH5PuxAJtjgXAWjNujTKYhXN4guYbIhZKH0UhyHF8QsCdmUAc2xbc1LenpVC0Y
+         /21Dn2+D5c6a30sQ5+jBkiNP57a2fceKUQld95N0yi40QhmnWrocBt9DjGG4s/zxVjxD
+         tS7FGN2fGfFqK1q1LUV3dyfqN2bUDELt1pMS1/u7nezVG+2AW7B4rcP7kM89gJHwogNa
+         Znrw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796624572; x=1797229372;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=mVN0et/evfP2ToqRLJ9exfW02F52BFxbhFvI39KxTDA=;
+        b=TZwJ+PXJpYnIX+w/+8yJ32L4mCnuTwoyPJpp6ji3qF6ekjsU6LFWlPcALcntf8NCZX
+         PVZsGY3z6L00nIOliQdJUy/hoztfm3iraabnuI12niwmj1EjfTdEcdyiWm3wYhxgE053
+         VesuUEtQE6FS8EuprZTCH8WpKuOiCphVg/3wWeX1yHPP74PinghBiILCAqckaqEVINHQ
+         JDS2gd/U4yuCoYMDh0aZyULkEgeV4L6Y9/skbm6UvrbdIe2fssNFQ0nb6dLX9/2YZ1rE
+         tt0dpLfQzoxPmx9RkMG75oR8YXza5NptoNO/6IF05miRqVi3kT0Ui1Vp7QftbzkWFEyN
+         Op4A==
+X-Forwarded-Encrypted: i=1; AL+hErGpLIh4v4U/vlxSRzU7QLnn8tUIScGPG8MrPN6SYhGI0aZYEzIOO/v3rdmrGW5ZNJ/yViIN5k848PeAcm7S55k=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHljHnDRtmoERkd0F1yl2kcA6ABQBzcAZ0s0nOHNluSLVmNa5OW
+	lO3gkRUYsbhZvuagNj19pZyVWoevca3OKcsZWm83WP+ihwTHG0hxoQuF
+X-Gm-Gg: AZFdTZd8wHpPUqWZrlrL/iPGMxiyOsrHBajpBPfVtf/keAtyJQktBfU6UI/NzSzO0SO
+	HeTqCRCgAYYq3GsN3GYkfql8HWh5JV51rqass/hKRx45csaWOWf4s7K8FpB/qN4vZLclFySDsJa
+	mvapQ8djQ5iFMhDNEJRCmsu5A4eVv5qPkaiSpVXkcrRFLVSqvNYlm7gI/mGEv1Qm+vxUgBvdY3J
+	7oC8KFPvDDeN7afNCsBQxyn7AYzBu0/VnrT4XxIeMzjih5ZIMTy83G4WisyxnZFHmHecW9v9r7b
+	AVgaZIptxOjuZ545nLyqIlmgFqPIqwor/zD7/GIp4+ZZiRTpFSZlbAjYOC6PTRbEa4+KcRndn3L
+	phKxpHOVNF94OgTh7N2VCkARcDJaPRJJbjvhzkhsvpw5OZD2/yaicsW5If9aE/36zMC4ZoSfENj
+	jeYV5lHp5AU3fgZZ9CSxTudZCkOj0X/zFf3HZpNkl1DwPC83AEB6yVxST9Jc0Z7w69sx8cDOLwl
+	reGWcnBJk50HJpnWr49cZwk+2NHi23sIUE4J6LP2X6TNkvkmWPR7tB4+YnZHQCm1hbQay9KdluM
+	f0KiDgcyJ/WKo81KJ/ZWOQnQ7STQIv9JRyFUuHHqnxR7fQa43UlXVtEw0MataZG/WxETKWu80+x
+	/KJvofDaf/2HK5twtrWdRH+4hKdnbyuu1zp5f0MAyDELaWHDhtFyukyBRAXQxCw==
+X-Received: by 2002:a17:903:240c:b0:2f0:3d60:9165 with SMTP id d9443c01a7336-2f1ba13a40dmr98496385ad.11.1796624571781;
+        Sun, 06 Dec 2026 22:22:51 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791d62bsm43285425ad.39.2026.12.06.22.22.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 22:22:51 -0800 (PST)
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Mon, 07 Dec 2026 17:10:48 +1100
+Subject: [PATCH] hwmon: (coretemp) Keep core temp_data on a list
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -63,227 +91,183 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-247385@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-coretemp-core-list-v1-1-f8a8a5cf1dea@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2Oy27DIBBFf8ViXSTA5jH+lSoLHuOaqsYu4DRSl
+ H8vdqLs5o7unDl3UjBHLGTs7iTjNZa4phb4R0f8bNMX0hhaJoIJxQXT1K8ZKy7bOdCfWCrt+x4
+ gBImAQNrhlnGKtxP6eXnmsrtv9PUgHQ1nC1KXbfLzsZr/ljXRhLdK94RXTCe8vFgZf/fmVZ9As
+ tnq52Y1dgrDhFxMA3AutAmuOTIFjhmlgU/gJZ+84fb90a/LEuvYGZRiAAkuGGusdoNWQgTBlQ9
+ gmDJeaoZhAHJ5PP4BFFgynSIBAAA=
+X-Change-ID: 20261207-coretemp-core-list-33399dd5e9e9
+To: linux@roeck-us.net
+Cc: asafbertizlioglu@gmail.com, sashiko-reviews@lists.linux.dev, 
+ bakshansky.lists@gmail.com, sashiko-bot@kernel.org, 
+ linux-hwmon@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-On Thu, Dec 03, 2026 at 08:48:45AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [High] mm: swap: tier limits break percpu_swap_cluster and exhaust
->   free clusters
-> - [Medium] mm: swap: cgroup_get_e_css() resolves disabled memcg to
->   ancestor
-> - [Medium] mm: swap: folio_alloc_swap() ignores memcg tier limit on
->   fallback paths
-> - [Low] mm: swap: SWAP_TIER_MAX sentinel collides with valid priority
->   32767
-> --
+Core temp_data pointers are kept in pdata->core_data[], and each core
+takes a slot from an IDA bounded by the array size. The number of cores
+isn't known when the array is allocated, so its size has to be a safe
+upper bound.
 
-All are valid. somthing are redundant from 2/3 review.
+The array is only used to find a core's temp_data when a CPU goes
+offline. Put core temp_data on a list in platform_data instead, and
+drop the array, the IDA and nr_cores. With index gone, add is_pkg_data
+to mark the package temp_data.
 
-> commit 2d5665a5aba7f63f5075e6bf592fe86a3b0bdc09
-> Author: Youngjun Park <youngjun.park@lge.com>
-> 
-> mm: swap: add debugfs to set memcg max swap tier
-> 
-> This commit adds /sys/kernel/debug/swap/memcg_tiers to configure a per-memcg
-> maximum swap tier (priority) and enforces the effective hierarchical limit in
-> swap_memcg_max_tier().
-> 
-> > diff --git a/mm/swapfile.c b/mm/swapfile.c
-> > index d30ee41f82176..6acf177cb2dfc 100644
-> > --- a/mm/swapfile.c
-> > +++ b/mm/swapfile.c
-> [ ... ]
-> > @@ -1439,14 +1441,219 @@ static inline short swap_tier(struct swap_info_struct *si)
-> [ ... ]
-> > +/* Highest swap tier the memcg of @folio may allocate from. */
-> > +static short swap_memcg_max_tier(struct folio *folio)
-> > +{
-> > +	struct mem_cgroup *memcg;
-> > +	struct memcg_swap_prio *r;
-> > +	short max = SWAP_TIER_MAX;
-> > +
-> > +	if (mem_cgroup_disabled())
-> > +		return max;
-> > +
-> > +	rcu_read_lock();
-> > +	if (list_empty(&memcg_prio_list))
-> > +		goto out;
-> > +
-> > +	for (memcg = folio_memcg(folio); memcg;
-> > +	     memcg = parent_mem_cgroup(memcg)) {
-> > +		r = memcg_prio_find(mem_cgroup_id(memcg));
-> > +		if (!r)
-> > +			continue;
-> > +		max = min_t(short, max, r->max);
-> > +	}
-> > +out:
-> > +	rcu_read_unlock();
-> > +
-> > +	return max;
-> > +}
-> 
-> [Severity: High]
-> When swap_memcg_max_tier() returns a limit below SWAP_TIER_MAX, how does
-> swap allocation interact with percpu_swap_cluster on SWP_SOLIDSTATE
-> devices?
+No functional change intended.
 
-Same as the 2/3 report. This is a regression of this series. In v13,
-I will use the percpu swap cluster when its device is within the
-memcg max tier.
+Suggested-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+---
+This applies to hwmon-next on top of commit 19ed1ea2376a
+("hwmon: (coretemp) Fix missing sensors with uneven core counts").
 
-> mm/swapfile.c:swap_alloc_fast() {
->     ...
-> 	/* The per-CPU cluster is shared by all memcgs, so skip it if limited. */
-> 	if (swap_memcg_max_tier(folio) != SWAP_TIER_MAX)
-> 		return false;
->     ...
-> }
-> 
-> Every swap allocation from a limited memcg skips swap_alloc_fast() even if
-> percpu_swap_cluster.si[order] already satisfies the tier limit, falling back
-> to swap_alloc_slow() -> cluster_alloc_swap_entry().  On SWP_SOLIDSTATE
-> devices, cluster_alloc_swap_entry() isolates a fresh free cluster from
-> si->free_clusters, allocates one folio, moves the cluster (with 511 free
-> slots remaining) to si->frag_clusters[ci->order] in relocate_cluster(), and
-> stores the next offset in percpu_swap_cluster.  Because the next allocation
-> from the limited memcg skips swap_alloc_fast() again, it abandons that
-> cluster and isolates another free cluster, draining all free clusters on the
-> device at 1 folio per cluster (0.2% usage for order-0 pages) and causing
-> large-folio swap allocations to fail with -E2BIG.
-> 
-> In addition, alloc_swap_scan_cluster() overwrites
-> percpu_swap_cluster.si[order] with the lower-tier device, so subsequent
-> allocations on the same CPU from unlimited memcgs pass the check in
-> swap_alloc_fast() and allocate from the lower-tier device instead of the
-> highest-priority tier.
-> 
-> > +
-> > +static void memcg_prio_free(struct memcg_swap_prio *r)
-> > +{
-> > +	list_del_rcu(&r->node);
-> > +	kfree_rcu(r, rcu);
-> > +}
-> > +
-> > +static int memcg_prio_parse(const char *tok, short *val)
-> > +{
-> > +	if (!strcmp(tok, "max")) {
-> > +		*val = SWAP_TIER_MAX;
-> > +		return 0;
-> > +	}
-> > +
-> > +	return kstrtos16(tok, 0, val);
-> > +}
-> [ ... ]
-> > +/* Set (or remove, for SWAP_TIER_MAX) the max tier of memcg @id. */
-> > +static int memcg_prio_set(u64 id, short max)
-> > +{
-> > +	struct memcg_swap_prio *r;
-> > +	int ret = 0;
-> > +
-> > +	mutex_lock(&memcg_prio_lock);
-> > +	r = memcg_prio_find(id);
-> > +	if (max == SWAP_TIER_MAX) {
-> > +		if (r)
-> > +			memcg_prio_free(r);
-> > +		else
-> > +			ret = -ENOENT;
-> 
-> [Severity: Low]
-> Does using SWAP_TIER_MAX (SHRT_MAX, 32767) as the removal sentinel in
-> memcg_prio_set() collide with valid swap priority 32767?  Because swapon(2)
-> accepts priorities up to SWAP_FLAG_PRIO_MASK (32767) and memcg_prio_parse()
-> accepts "32767" via kstrtos16(), writing "<cgroup> 32767" removes the limit
-> (or fails with -ENOENT) instead of setting the maximum tier to 32767.
-> 
-> [ ... ]
+Only tested in QEMU, with 2+4 cores, with and without SMT.
+---
+ drivers/hwmon/coretemp.c | 56 +++++++++++++++---------------------------------
+ 1 file changed, 17 insertions(+), 39 deletions(-)
 
-Priority 32767 is the highest possible value, so "up to 32767" is
-equivalent to no limit, and the behavior is semantically the same.
-I will drop the -ENOENT for removing a non-existent entry and document
-that 32767 means unlimited.
+diff --git a/drivers/hwmon/coretemp.c b/drivers/hwmon/coretemp.c
+index d31a05c537ad..8bff363507c6 100644
+--- a/drivers/hwmon/coretemp.c
++++ b/drivers/hwmon/coretemp.c
+@@ -59,6 +59,9 @@ enum coretemp_attr_index {
+  *		IA32_TEMPERATURE_TARGET MSR.
+  * @last_updated: The time when the current temperature value was updated
+  *		earlier (in jiffies).
++ * @is_pkg_data: If this is true, the temp_data holds pkgtemp data.
++ *		Otherwise, temp_data holds coretemp data.
++ * @node: Entry in platform_data->core_list, for coretemp data only.
+  * @cpu_core_id: The CPU Core from which temperature values should be read
+  *		This value is passed as "id" field to rdmsr/wrmsr functions.
+  * @status_reg: One of IA32_THERM_STATUS or IA32_PACKAGE_THERM_STATUS,
+@@ -71,7 +74,8 @@ struct temp_data {
+ 	int tjmax;
+ 	u64 last_updated;
+ 	unsigned int cpu;
+-	int index;
++	bool is_pkg_data;
++	struct list_head node;
+ 	u32 cpu_core_id;
+ 	u32 status_reg;
+ 	int attr_size;
+@@ -86,11 +90,9 @@ struct temp_data {
+ struct platform_data {
+ 	struct device		*hwmon_dev;
+ 	u16			pkg_id;
+-	int			nr_cores;
+-	struct ida		ida;
+ 	struct cpumask		cpumask;
+ 	struct temp_data	*pkg_data;
+-	struct temp_data	**core_data;
++	struct list_head	core_list;
+ };
+ 
+ struct tjmax_pci {
+@@ -152,7 +154,7 @@ static const struct tjmax_model tjmax_model_table[] = {
+ 
+ static bool is_pkg_temp_data(struct temp_data *tdata)
+ {
+-	return tdata->index < 0;
++	return tdata->is_pkg_data;
+ }
+ 
+ static int adjust_tjmax(struct cpuinfo_x86 *c, u32 id, struct device *dev)
+@@ -482,31 +484,15 @@ init_temp_data(struct platform_data *pdata, unsigned int cpu, int pkg_flag)
+ {
+ 	struct temp_data *tdata;
+ 
+-	if (!pdata->core_data) {
+-		/* Packages can have different numbers of cores */
+-		int nr_cores = num_possible_cpus();
+-
+-		pdata->core_data = kvzalloc_objs(struct temp_data *, nr_cores);
+-		if (!pdata->core_data)
+-			return NULL;
+-		pdata->nr_cores = nr_cores;
+-	}
+-
+ 	tdata = kzalloc_obj(struct temp_data);
+ 	if (!tdata)
+ 		return NULL;
+ 
+ 	if (pkg_flag) {
+ 		pdata->pkg_data = tdata;
+-		/* Use tdata->index as indicator of package temp data */
+-		tdata->index = -1;
++		tdata->is_pkg_data = true;
+ 	} else {
+-		tdata->index = ida_alloc_max(&pdata->ida, pdata->nr_cores - 1, GFP_KERNEL);
+-		if (tdata->index < 0) {
+-			kfree(tdata);
+-			return NULL;
+-		}
+-		pdata->core_data[tdata->index] = tdata;
++		list_add_tail(&tdata->node, &pdata->core_list);
+ 	}
+ 
+ 	tdata->status_reg = pkg_flag ? MSR_IA32_PACKAGE_THERM_STATUS :
+@@ -522,30 +508,24 @@ init_temp_data(struct platform_data *pdata, unsigned int cpu, int pkg_flag)
+ 
+ static void destroy_temp_data(struct platform_data *pdata, struct temp_data *tdata)
+ {
+-	if (is_pkg_temp_data(tdata)) {
++	if (is_pkg_temp_data(tdata))
+ 		pdata->pkg_data = NULL;
+-		kvfree(pdata->core_data);
+-		pdata->core_data = NULL;
+-		pdata->nr_cores = 0;
+-	} else {
+-		pdata->core_data[tdata->index] = NULL;
+-		ida_free(&pdata->ida, tdata->index);
+-	}
++	else
++		list_del(&tdata->node);
+ 	kfree(tdata);
+ }
+ 
+ static struct temp_data *get_temp_data(struct platform_data *pdata, int cpu)
+ {
+-	int i;
++	struct temp_data *tdata;
+ 
+ 	/* cpu < 0 means get pkg temp_data */
+ 	if (cpu < 0)
+ 		return pdata->pkg_data;
+ 
+-	for (i = 0; i < pdata->nr_cores; i++) {
+-		if (pdata->core_data[i] &&
+-		    pdata->core_data[i]->cpu_core_id == topology_core_id(cpu))
+-			return pdata->core_data[i];
++	list_for_each_entry(tdata, &pdata->core_list, node) {
++		if (tdata->cpu_core_id == topology_core_id(cpu))
++			return tdata;
+ 	}
+ 	return NULL;
+ }
+@@ -623,7 +603,7 @@ static int coretemp_device_add(int zoneid)
+ 		return -ENOMEM;
+ 
+ 	pdata->pkg_id = zoneid;
+-	ida_init(&pdata->ida);
++	INIT_LIST_HEAD(&pdata->core_list);
+ 
+ 	pdev = platform_device_alloc(DRVNAME, zoneid);
+ 	if (!pdev) {
+@@ -651,8 +631,6 @@ static void coretemp_device_remove(int zoneid)
+ 	struct platform_device *pdev = zone_devices[zoneid];
+ 	struct platform_data *pdata = platform_get_drvdata(pdev);
+ 
+-	ida_destroy(&pdata->ida);
+-	kvfree(pdata->core_data);
+ 	kfree(pdata);
+ 	platform_device_unregister(pdev);
+ }
 
-> > +/*
-> > + * "<cgroup path> <max_prio>" sets the limit, "<cgroup path> max" removes it.
-> > + * An entry of a removed cgroup is shown as [removed:<id>] and can only be
-> > + * dropped by "<id> max".
-> > + */
-> > +static ssize_t memcg_prio_write(struct file *file, const char __user *ubuf,
-> > +				size_t count, loff_t *ppos)
-> > +{
-> [ ... ]
-> > +	if (*target == '/') {
-> > +		cgrp = cgroup_get_from_path(target);
-> > +		if (IS_ERR(cgrp)) {
-> > +			ret = PTR_ERR(cgrp);
-> > +			goto out;
-> > +		}
-> > +		css = cgroup_get_e_css(cgrp, &memory_cgrp_subsys);
-> > +		cgroup_put(cgrp);
-> > +		if (!css)
-> > +			goto out;
-> > +		id = mem_cgroup_id(mem_cgroup_from_css(css));
-> > +		css_put(css);
-> 
-> [Severity: Medium]
-> What happens here when the memory controller is not enabled on the target
-> cgroup?  cgroup_get_e_css() returns the effective CSS of the nearest
-> ancestor with memory enabled (falling back to the root memcg), so id becomes
-> the ancestor's cgroup ID and memcg_prio_set() silently modifies or removes
-> the ancestor's tier limit.  Similarly, memcg_prio_show() uses
-> mem_cgroup_get_from_id(r->id), which also calls cgroup_get_e_css() and will
-> print the ancestor's path if memory is disabled on that cgroup.  Checking
-> css->cgroup == cgrp (or mem_cgroup_id(memcg) == r->id) would avoid operating
-> on an ancestor.
-> 
-> [ ... ]
-Nice catch. I will reject the cgroup if css->cgroup != cgrp 
-set an error code when css is NULL, and apply the same check in
-memcg_prio_show().
+---
+base-commit: 8e524959bd8a8a7b47622d216cd98068c570ed49
+change-id: 20261207-coretemp-core-list-33399dd5e9e9
+prerequisite-patch-id: 6edfe12f4911278db026069b086791f9c51fc81a
 
-> > @@ -1495,7 +1702,7 @@ static void swap_alloc_slow(struct folio *folio)
-> >  	spin_lock(&swap_avail_lock);
-> >  start_over:
-> >  	plist_for_each_entry_safe(si, next, &swap_avail_head, avail_list) {
-> > -		/* Skip tiers above the memcg limit. */
-> > +		/* Skip tiers (priorities) above the memcg limit. */
-> >  		if (swap_tier(si) > max)
-> >  			continue;
-> 
-> [Severity: Medium]
-> When all swap devices at or below a memcg's max tier are full (or none exist)
-> while a higher-tier device still has free space, does folio_alloc_swap()
-> handle the failure paths in a tier-aware way?
-> 
-> mm/swapfile.c:folio_alloc_swap() {
->     ...
-> 	if (!order && unlikely(!folio_test_swapcache(folio))) {
-> 		if (swap_sync_discard())
-> 			goto again;
-> 	}
->     ...
-> failed:
-> 	if (get_nr_swap_pages() <= 0)
-> 		return -ENOSPC;
-> 	if (mem_cgroup_get_folio_swap_margin(folio) <= 0)
-> 		return -ENOMEM;
-> 
-> 	return order ? -E2BIG : -ENOMEM;
-> }
-> 
-> For large folios (order > 0), get_nr_swap_pages() is still positive because
-> of the higher-tier device, so folio_alloc_swap() returns -E2BIG and causes
-> shrink_folio_list() to split every large folio in the limited memcg even
-> though order-0 swap allocation cannot use the higher tier either.  For
-> order-0 folios, swap_sync_discard() discards pending clusters on any device
-> in swap_active_head without checking the folio's tier limit, looping back to
-> again until all pending discards on disallowed higher-tier devices are
-> drained.
-
-Same as the 2/3 report. In v13 I will fix.
-
-
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261202084826.2131931-1-youngjun.park@lge.com?part=3
