@@ -1,95 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663218;
-	b=RgH9rFhvWawBQYJuC+iQoPmzp1WNxt5EpKdhKN6IZQBZnfARVUB8/T+bOJWpiBtlz93+
-	 R3MJQ2JY1nLpnyU1Eu/F1oNDiNvd1Pi2MZcA7PFjUmJkcuxS3vNET0HdrG3FqRwEv8gyw
-	 NHI49RzlAwmjIlac9t8MoTBuEapqjpYPXZ1ScCfVD5XDhk/Vw7a9QFMkwNBnsjRi1eYgI
-	 gHveQfh00Ut9wcG/I/Y4htM4ggxqMQzgzipcorEl4nHaxzfadIkQyaq/+NIu4k5LBzHUT
-	 crF5kXdv0cKMuzhZsfdov40+zYJTx2MymbC6Z0u9ncrRk9cH7TLD/AY0lvdVMjIWVMw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663218;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796663657;
+	b=s26i2ja36Ivtr7aWhRXXOCn6AlcVjLTmlA8z3lp4xLZKWErT41jKu+6qMMbnfrXUoRoR
+	 xk2e4XPEXSB1g3eGDudZ//tVx5O96Mf6XQXQFTglJHPvtyTfJcF68XAciIzU0WWPLIdkW
+	 TWIlDYNiXj4T4gyzUbZBvpSw1x/jao8kHz2uzvR0+VVdR0NUl4nNE7Wg7KdPc5omav9vR
+	 fPc0wFqHTgtOvZVJZXReBnX3HD+IhOjddYcsK+XejJC+7TINNiqCJ1rx1VZSfmjiA1hS4
+	 lwp0CWNLOl7mifEmXHdyUfS/0GrJxm5fT2fs2uIJJz/aonRRsBFPOGbHfI4r1BGTZNQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663657;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=y2aKPemrH47IwxSFRpjbfH9Dn6HJ9zgnvwspSkG8s3w=;
-	b=BplON4jqbzGOvYSRNCjQcZ4AygOVLBIPg/R6Ryfj+UoHh8rEAiMZj93y85TVFIagwFax
-	 ZL2HIsFsgBBpYet89y8v5OsRIV8s9lAt2JNy9eiWl+3MFAd2/ax+9FUAPvuQMkS3vplaQ
-	 ja4epH66CxvbtjpHa+8IDjywiVMTlRDdPAmsABS/o2AAaAm8SdLAVAAZdZeI7m4xZG8+L
-	 g4MgLxRw7PKWStTtQDW2DPErFbUeAt2wP1+FtVU/GqLak5vGmEggx8/a7Q+a7RdkdK8nV
-	 djLoZqig0Ld18Jfb7WvoPA+3KBiuiBCmZXN+yPbuN/PVXuFfWqIefwLiQCYM7+p0i3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMV2QR5a;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=/0EZdcEZtJCB9j6BdJFzWPf7JIethb0QEXTOuophIfI=;
+	b=Urf/SU7AD+ZjwN4FkDlfcfgZauY23pWJczZkfnKq75nnqHHJ0YpFFC1BBhnfC1b/o8DO
+	 qOky057u4QkaEKZbqr8ZXzA0HDoA8tx/UxFj+oMXFL3ZkQPSqhIA6JETKaZYXzuKTqgIQ
+	 KjH6hH/Z2RBflAASgVKIgTHvsIa6ax5V4Ze0tLVawHjnMxmAFRkQ95g6nqxiFBV7aLPhR
+	 QMH9MNgsbOHBH6PJvHls9CQCUE1saSTDg+juNXMKu14U/8RnciGj5kgjEQ8lyXuiCLlHP
+	 U8x3gAFpEWkB2UC2sU52HlUAPhLMqoWXG3pbHvfH7dANrYSLp+FX18JJVKCZQ1KFfjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=hFuCTiiq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02FF6606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 17:06:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02FF6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288AA606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 17:14:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 288AA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rMV2QR5a
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so1692665a12.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 09:06:57 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=hFuCTiiq
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67be4f2f4d4so3808763d50.2
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 09:14:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796663656; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BwyvghOCRK+rCZ3b9Xv3kmeXAoqLRcMOdP4ACA3FKdBcAKn+II9//5oqpPLCPJ6jl4
+         F/e4728Xwpylc/DvStWcgJd+iEHSKnBYSZmd3SOVxtY75CfZ5FsiHIzYl55f7UX5h2Y4
+         W+SQJuUxTPrW54aGIb1NT0b8kuym7rPDsWd3mgOaJySMo9T9mipjGhuW4kPxHor5tVFo
+         swdYXMaa0EkSfuAKIJH6CjLo3OPFWi5Z0yORtT6sE8QEHweprKkp5bV/aBxy4rW5dru4
+         upx9jmyRN66/d2JEgqbG0h6rn0VYoYS5kiyUuQPNzK4Yzyth+ZOI/+JCnRzepnr2Nd30
+         LYaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/0EZdcEZtJCB9j6BdJFzWPf7JIethb0QEXTOuophIfI=;
+        fh=bN3WHTlzXcVIr2RkgMpk3NXK/DwXOefqRaFpMbeYf7s=;
+        b=UkRwXrcejGuxp3C6Om67m6DI8sM33/Sjv8IbHoPJt/hbJEDvfWJJlWVzqm/9c5+Wma
+         N81CXjxmbCCu4bRBmanKlsGa6krCF1a8Btq4jhoT+Q6rmrfTWI+3ayV5hJeeC1/WiFb+
+         dp5bCu911+q5WQsl4mA5tdY1wsg4V/DTk0jOePPZEBkPXGWp8idgW2gjfZ0b55NpKOqU
+         KWBZw8l67eSK1cpCcRNBkLgRinCMRiEgku+79GLvk8Vsc8GnyG/GQdKkiknKQYLK1HGT
+         xaRagAxzwCSJZdsoQqtH1+WjiS0qKmPw91ZbichgoHLKyjs47Ddm0ARQFnt99lKfUMN5
+         i3Ag==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796663217; x=1797268017; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=amarulasolutions.com; s=google; t=1796663656; x=1797268456; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=y2aKPemrH47IwxSFRpjbfH9Dn6HJ9zgnvwspSkG8s3w=;
-        b=rMV2QR5a/F4JvFoeIUB5E3sroOrhHzME7X7MdzQ5k/UisW6Ch5i0T4EF0B6O/Y3oTN
-         6yidAZoHRR59LoESqShMEBSdSkXrx2M7YiLYQrHF/aI6BzEHRLSPwiW20duvFjNXxaNH
-         DWsOcZC7EWqOLTE1VHF7SJB2kzzLiIpK2cazWgCyiRYiMYrJlPkp4xV0Z+jcAnf7Hvli
-         FA6KEyJrqtojQgfmNtJUOVsED60nZ2pHORM/Qj4Slrpq8DBOsxzS2filuRtgOCIUSSIF
-         BwYCfs82LaK+0AtPW15bSd/ih6qdZeMikq8jcktp2Q94d2TokdHqtyR53kn9OmubIMz2
-         OKKg==
+        bh=/0EZdcEZtJCB9j6BdJFzWPf7JIethb0QEXTOuophIfI=;
+        b=hFuCTiiqX83KE5NiqnSHUtnGUtmi3SFGK/338O9fOlxYfqCz+CINAkgprfzK76Asb4
+         kNYGbC2eQZ7saulBUVmMw0YnuI0R620yaRaRMdKTeg+PnkhBQ5zFGZHkHTaBAcW8mJrP
+         kFJxLz592bHJA7+eygdA7N6HtmMyYuUqahDtw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796663217; x=1797268017;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796663656; x=1797268456;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=y2aKPemrH47IwxSFRpjbfH9Dn6HJ9zgnvwspSkG8s3w=;
-        b=MTy8fTdu1mPQ0A7oNr6kJQDdskmALUJQn8bq7UAFlh4QOb2n7ni3ikryxZ8Tmv05UB
-         LQ9WZZBWI8B72P6XkelSRpr22z/05FOPTsH7vRmkxoy1Zgp+sLGkDrTYIeQwO8LyKIlW
-         sa5o5gHslRnKChvtZRm23Wn68fhSl9ukzpRFYQRDg6crpJkPX59g9V0KEShSHL92yASA
-         duPBrpPEdPI9/KFbvQiKOptK7aqVp45zYnB4rFCGUrroG9YI968JJHiDDTAZNr2IXePT
-         z5oiMusi23Drl/t6mLCBi3oUc8lYhm0XoQf0eo9JqN8/dLEd7gYAcZncY3fn9VrOG5xj
-         v5TA==
-X-Gm-Message-State: APuU4Z/XXnljEHJaxh0tFDUZrGigHSsfHB+qkQIfqrH+kXdqVvt/VZ0W
-	wi1oxUCXG7O8r1f25scBoA3tVBMcACpNA+R0rh2pb/wcM+J2DWOApESMJ5Pqkw==
-X-Gm-Gg: AZFdTZf9M/R5b8Js4mjTZEYlT3LPP8vBHcmxpKLqWNQb3CUehYqF5JLgCyFh+n4qwZf
-	6he2Z6mGOusykzB6BrFvk3tYAWzi2ZLxaBSUCXrCyewzWAagU7nVuDzF7y1nlf4wIYrDUfwXMpv
-	L/HRdltghbFpp+T83NXyAJBPDW2T2h6a1uYAJl5gUG+jgpWaJv1Wrzl0LWsrfFHi/33q/tzgrsE
-	u41FCHm5Pugg/EULPGYWeHKE9Ym2+at1bldIuQJZ38w4gEmYz0s+TZJAIwCzPUpXO3l/4ZZnusj
-	4U023M2wCxTkR3A0LODP1piRPjmBwr7XOc9aEc/PHt/4Ht0v0x6ERjSXyAR+d/TeI5i8TqqlBZl
-	UYDW2+PtkF74+9U69V42CQSSgnjyiy1Tzmz/ewc9/uuRgzV2x7x9yWfTcP2whqVVPSCEybbrCwC
-	/DMZM2LhU8yORxXR8JPKrejfp15QwuUja0AJ9MFXnKLqq3kvJxKDhOpuq+UP6lAQFerPXy3b/EE
-	zmnwxgaUmIKPvaY5qNxMFyAe//ksMCQptcG30qkaV9bbr2Q26Zvlh0JYNLWFADvFxIE5kIBliWP
-	CwzhOOtNoccuwL8+Yl71Cmin6AhKdG69XxlG1ZEA7jaF
-X-Received: by 2002:a05:6a21:4801:b0:3eb:a628:10ae with SMTP id adf61e73a8af0-4156174183amr10578601637.28.1796663217238;
-        Mon, 07 Dec 2026 09:06:57 -0800 (PST)
-Received: from localhost ([2a03:2880:ff:8::])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce15ab37929sm1046856a12.25.2026.12.07.09.06.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 09:06:56 -0800 (PST)
-Date: Mon, 7 Dec 2026 09:06:55 -0800
-From: Bobby Eshleman <bobbyeshleman@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Stellman <bugs@stellman-greene.com>,
-	virtualization@lists.linux.dev, kvm@vger.kernel.org,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [PATCH net v3] vsock: wait for EOM before reporting SEQPACKET
- readable
-Message-ID: <axbnr+VfpaY1iolK@devvm29614.prn0.facebook.com>
-References: <20261205191532.24016-1-bugs@stellman-greene.com>
- <sashiko-outbox-252763@kernel.org>
+        bh=/0EZdcEZtJCB9j6BdJFzWPf7JIethb0QEXTOuophIfI=;
+        b=cKH+5HfGXM2HoSPD/liMZ8f60L4VdNHcUuZ142nIIrSXI41odzM1VnMaOFW39/vFW9
+         lUTHL33zu6GnyIZ3LAZqpjm5L1s1RP7CQQYDIXpe4fMMWwXvWED8rOrOso9bxpepJNCd
+         21x6+sd+CQSkK6WfXN9//Rqx2tfn8Nci8ro41yJWVNlCUdvoII5bBzFw9puC8Y5ktcBD
+         NBIn+tpczb5028RmOboXBS6gS+GLHqbA90Kp7nyOhwTqB56h6yDu169hefRST+mG2B4E
+         LZ83WNW1QLa4CsBlGUiop32e5i5FDlr4cNc6iIcJ3LUfBbmJFqOfD/MTUh/z7PNGaX6k
+         ezTQ==
+X-Gm-Message-State: AB4q+uHgyLewjfoLqqhjIO6XgtGeBDekfkLIDZxXHf/kAdbLS8r8iQkh
+	yfhnPgJbl+SQmvBR+VawOMxDF4NLeeCmPaU/EybG/cS8uia9GFVJ+4S1w1knMY5Enk9HzQGdixh
+	g6XLirDbsvOwdM4drDtZkabQl66IXOtKzIWhDBcDzmFPnkIIrfLwgxGQ=
+X-Gm-Gg: AZFdTZcA21Dawn3WxFXn0RNmv0e9ELZKn8T2ZCyBzAIV9hxLC/lPHGhjl0IDXv28uP4
+	ABGi0BjmhzcTN1yG7wc3HAS4T7EGgNiSnSYEw/I+ZshmVXhaJrn8XaFXnRauF87Op2MJlaAS3xS
+	DG52GwqXhgo3YcNQrAgW9J0HKemOV+ej1AlsbuhN2PpqAQD3SI8FvJ4YsG0B8i/qRitU+2HSYst
+	v4+4yBDiEP3GXiTueedNyDlkXtafyJG0ZUXv3YIpitQ7Om5PcfI0eD44uj4QrMO78Zswanqwe/K
+	OwddXhBKjI5SFlIh5AAPtSSzuYYYwIaPD90kptcvmY2nHZKrX0GxAnrzwfrLuSEPypDKd4ueMxf
+	ks5tPp0g8JlmRHtP3oOcE8lSqI2HAtd2Il1POT3vWi0EWeBzlcN01ik64gNP9tgutsw==
+X-Received: by 2002:a05:690e:1486:b0:675:6f9d:dd53 with SMTP id
+ 956f58d0204a3-67f6a3b861dmr3803877d50.8.1796663655952; Mon, 07 Dec 2026
+ 09:14:15 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,67 +100,184 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-252763@kernel.org>
+References: <20261207153223.1582744-1-dario.binacchi@amarulasolutions.com> <sashiko-outbox-254505@kernel.org>
+In-Reply-To: <sashiko-outbox-254505@kernel.org>
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Date: Mon, 7 Dec 2026 18:14:04 +0100
+X-Gm-Features: Aa3M54pFFHWh_P-ayszV_-PNCGXIxfeJt6p0tzlf29pYdOKvz7MBk_JPKd-y7gg
+Message-ID: <CABGWkvo5W15TwzLV2YoDU0a4T82gB18pn-o=3tOMoCms_6GCkw@mail.gmail.com>
+Subject: Re: [RFC PATCH] drm/stm: ltdc: disable the LTDC left enabled by the bootloader
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 06, 2026 at 07:15:44PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] vsock: vsock_data_ready() misses wakeups for 0-byte SEQPACKET
->   EOM messages
+On Mon, Dec 7, 2026 at 5:44=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] drm/stm: ltdc_stop() prematurely blanks display before probe
+>   deferral
+> - [Medium] drm/stm: ltdc_stop() uses arbitrary 5-6 ms delay without HW
+>   sync
+> - [Medium] drm/stm: ltdc_stop() uses clk_get_optional() for mandatory
+>   STM32MP25 bus clock
+> - [Low] drm/stm: missing Fixes trailer for boot-hang fix in
+>   stm_drm_platform_probe()
 > --
-> 
-> commit 106a183aabbee899c69c3b97218d21d217c3c87e
-> Author: Andrew Stellman <astellman@stellman-greene.com>
-> 
-> vsock: wait for EOM before reporting SEQPACKET readable
-> 
-> This commit changes virtio_transport_notify_poll_in() to check for a
-> complete message via virtio_transport_seqpacket_has_data() for
-> SOCK_SEQPACKET, and restricts the SO_RCVLOWAT check in vsock_data_ready()
-> to SOCK_STREAM sockets.
-> 
-> > diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-> > index 1d7d53542724f..8f3daee52d45a 100644
-> > --- a/net/vmw_vsock/af_vsock.c
-> > +++ b/net/vmw_vsock/af_vsock.c
-> > @@ -1118,8 +1118,12 @@ EXPORT_SYMBOL_GPL(vsock_stream_has_space);
-> >  void vsock_data_ready(struct sock *sk)
-> >  {
-> >  	struct vsock_sock *vsk = vsock_sk(sk);
-> > +	int target = 1;
-> >  
-> > -	if (vsock_stream_has_data(vsk) >= sk->sk_rcvlowat ||
-> > +	if (sk->sk_type == SOCK_STREAM)
-> > +		target = sk->sk_rcvlowat;
+>
+> commit 7d48717cf607191ca4f4be043c8a1fa3f40f63bd
+> Author: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+>
+> > drm/stm: ltdc: disable the LTDC left enabled by the bootloader
+> >
+> > Removing the firmware framebuffer releases the LTDC clocks. If the
+> > bootloader left the LTDC enabled, they are gated while it is still
+> > fetching the framebuffer, which may hang the system, as seen on the
+> > Engicam MicroGEA-STM32MP257D-RMM.
+> >
+> > Disable the LTDC before removing the firmware framebuffer and give
+> > it time to stop, as gating the clocks right after disabling it is
+> > not safe either.
+> >
+> > Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+>
+> [Severity: Low]
+> This fixes a boot hang introduced when stm_drm_platform_probe() started
+> removing conflicting firmware framebuffers before stopping the LTDC.
+> Should this include:
+>
+>   Fixes: 77177c934c9a ("drm/stm: remove conflicting framebuffers")
+
+Yes, I will add it once the approach is settled
+
+>
+> > diff --git a/drivers/gpu/drm/stm/drv.c b/drivers/gpu/drm/stm/drv.c
+> > index 0967b9b3451db..97a65e978a9b9 100644
+> > --- a/drivers/gpu/drm/stm/drv.c
+> > +++ b/drivers/gpu/drm/stm/drv.c
+> > @@ -190,6 +190,10 @@ static int stm_drm_platform_probe(struct platform_=
+device *pdev)
+> >
+> >       DRM_DEBUG("%s\n", __func__);
+> >
+> > +     ret =3D ltdc_stop(pdev);
+> > +     if (ret)
+> > +             return ret;
 > > +
-> > +	if (vsock_stream_has_data(vsk) >= target ||
-> >  	    sock_flag(sk, SOCK_DONE))
-> >  		sk->sk_data_ready(sk);
-> >  }
-> 
+> >       ret =3D aperture_remove_all_conflicting_devices(drv_driver.name);
+> >       if (ret)
+> >               return ret;
+>
 > [Severity: Medium]
-> Can vsock_data_ready() miss wakeups for a zero-length SOCK_SEQPACKET
-> message?
-> 
-> A peer such as a guest over vhost-vsock can send a zero-length
-> VIRTIO_VSOCK_OP_RW packet with VIRTIO_VSOCK_SEQ_EOM on an empty receive
-> queue.  virtio_transport_recv_enqueue() queues the skb and increments
-> vvs->msg_count while leaving vvs->rx_bytes at 0.
-> 
-> virtio_transport_notify_poll_in() now reports readable because
-> vvs->msg_count is non-zero, while vsock_stream_has_data() returns 0.
-> vsock_data_ready() then skips sk->sk_data_ready(sk), leaving blocked
-> poll/epoll waiters asleep until another packet or disconnect arrives.
-> 
-> Also checking vsock_connectible_has_data(vsk) > 0 for SOCK_SEQPACKET in
-> vsock_data_ready() would wake waiters on zero-length EOM messages while
-> keeping per-fragment callbacks for packets that carry data.
+> Does calling ltdc_stop() here prematurely blank the bootloader display on
+> deferred or failed probes?
 
-Unfortunately, I think Sashiko is right here. I think a Linux guest
-won't send a zero-length message, but technically the spec does allow it
-AFAICT. Since it is a small change, I think its worth doing now.
+The firmware framebuffer is already removed before drv_load(), so
+the display is lost on a deferred probe with or without this patch.
+Moving both steps into ltdc_load() is close to what the ST downstream
+tree does, which is the question I asked in the RFC.
 
-Best,
-Bobby
+>
+> drv_load() -> ltdc_load() resolves panels and bridges via
+> drm_of_find_panel_or_bridge() and ltdc_encoder_init(), which routinely
+> return -EPROBE_DEFER.  Stopping LTDC and removing simplefb beforehand
+> blanks the screen on deferral and loses display output if probe fails.
+>
+> ltdc_stop() also duplicates MMIO mapping and clock setup that ltdc_load()
+> repeats with devm_* APIs.  Moving LTDC shutdown and
+> aperture_remove_all_conflicting_devices() into ltdc_load() after endpoint
+> lookup succeeds, before asserting rstc, would avoid both issues.
+>
+> > diff --git a/drivers/gpu/drm/stm/ltdc.c b/drivers/gpu/drm/stm/ltdc.c
+> > index 5311e0b3e8dcd..c6b1c59a7c5e9 100644
+> > --- a/drivers/gpu/drm/stm/ltdc.c
+> > +++ b/drivers/gpu/drm/stm/ltdc.c
+>
+> [ ... ]
+>
+> > @@ -1921,6 +1922,67 @@ int ltdc_resume(struct drm_device *ddev)
+> >       return ret;
+> >  }
+> >
+> > +/*
+> > + * The clocks of an LTDC left enabled by the bootloader must not be ga=
+ted while
+> > + * it is fetching the framebuffer, so disable it before they are relea=
+sed.
+> > + */
+> > +int ltdc_stop(struct platform_device *pdev)
+> > +{
+>
+> [ ... ]
+>
+> > +     bus_clk =3D clk_get_optional(dev, "bus");
+> > +     if (IS_ERR(bus_clk)) {
+> > +             ret =3D PTR_ERR(bus_clk);
+> > +             goto put_pixel_clk;
+> > +     }
+>
+> [Severity: Medium]
+> Can clk_get_optional() allow an unclocked register access on STM32MP25?
+
+I will request the bus clock as ltdc_load() does in the next version.
+
+>
+> On st,stm32mp251-ltdc and st,stm32mp255-ltdc the bus clock is mandatory,
+> as ltdc_load() enforces with devm_clk_get(dev, "bus").  If CK_BUS_LTDC
+> returns -ENOENT (for example when filtered by RIFSC security in
+> stm32_rcc_clock_init()), clk_get_optional() silently turns it into NULL.
+>
+> clk_prepare_enable(NULL) then succeeds as a no-op, leaving
+> readl(regs + LTDC_GCR) to run with the bus clock disabled, which can
+> trigger an external abort or bus hang during probe.
+>
+> [ ... ]
+>
+> > +     gcr =3D readl(regs + LTDC_GCR);
+> > +     if (gcr & GCR_LTDCEN) {
+> > +             writel(gcr & ~GCR_LTDCEN, regs + LTDC_GCR);
+> > +             /* Let the LTDC stop before its clocks can be gated */
+> > +             usleep_range(5000, 6000);
+> > +     }
+>
+> [Severity: Medium]
+> Is an arbitrary 5-6 ms delay enough to guarantee the LTDC has stopped
+> fetching before its clocks are gated?
+
+The delay is empirical, as I do not know the root cause. The runtime
+path gates the clocks right after disabling the layers and the LTDC,
+so the layers may be what makes the difference. I would rather hear
+from the ST maintainers before testing more variants, as each one
+takes about a thousand cold boots.
+
+>
+> This clears GCR_LTDCEN without flushing the posted write, disabling activ=
+e
+> layers, or polling hardware status to confirm scanout and bus transfers
+> have quiesced.  5-6 ms is less than a third of a 60 Hz frame period, so
+> with slower pixel clocks or bus contention the hang can still occur.
+>
+> Note also that ltdc_encoder_disable() -> ltdc_crtc_atomic_disable() ->
+> ltdc_suspend() gates all LTDC clocks immediately with no delay after
+> clearing GCR_LTDCEN, so either runtime suspend shares the same hazard or
+> the difference in teardown (such as disabling layers) needs to be handled=
+.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207153223.15=
+82744-1-dario.binacchi@amarulasolutions.com?part=3D1
+
+
+
+--=20
+Dario Binacchi
+Senior Embedded Software Engineer
+M. +39 328 0625246
+dario.binacchi@amarulasolutions.com
+=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
+=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
+Amarula Solutions SRL
+ Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
+info@amarulasolutions.com
+www.amarulasolutions.com
