@@ -1,93 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.3
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796656930;
-	b=yq/AI0wmnhAlAuxHObi8t89lyAiBg5LvZyJIurplNNGWdZg6zZePpaBUTvSPqdSd/YU1
-	 0bLTsvQpfKkU8d1lo2Ud18cvp4oZ+cAASnfw1FA0vi1fKDQpzPsCpc+Dm+yYQ4vxgmXl4
-	 gSc9g69uqzwU7xOEypKCwoMkTH4HidprEdiLYwiVdw9JNSe8Ylx64e9p2gCJd0JvjFY4V
-	 cjQPWqrbHOvmvQXlQ5copoNw1I5LZ3DLQ10urRCWYrjB5IYUN4Fs/LX0ggh4odHD3J1ot
-	 9fR2+97mEmLm/qgn4LQgiw9sea7dQBa9TR3gqX8XTrLFRuMfDwKnJ/ct1NrRbP9tfBQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656930;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VSJXEnyiVlP1w+ceXqqJorcfKo1mWAApWd0I4VncB5w=;
-	b=vyJx9V4yxU85uoPNGs+1IhvqyZRBWljJ/CrquXUDRNIypqELFheD5qqMaUJF0axgD/eI
-	 L0PnKUUXI3AWWjgPaTQDFYxtG8wK+RC39JgHLxnv8xPPOTjfdIWJJ37iFP6QEixQuorPw
-	 vh541IeJCAOUMPkOT6diDWWFrxMEdF0PrZP07R6lRlVkSiFtUD5z/fS+K79PfXwmkuw6E
-	 EKnRl8POxr5e3iNZPkUQMAsKyq4n4AepIw1S9zN17Zis0+Asv4A6DuyGX2serIoqNkZCd
-	 pRDr9xtWxYGnLhHz9IgQlEMajU0j2zasENC03WBEn7oR60EhRqGoNdd3vaOCEkvsc2A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="cc7/2YK+";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.3
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010003.outbound.protection.outlook.com [52.101.46.3])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796657209;
+	b=OPZ6PSecu8JbYl3qGjwdx6wf9OEvmbjTFSNmFMN7W1F9VGwDVBezSrQe3pFeVGwlp08M
+	 V9s35MqVsU1Stlb77leb542lzzEcQo52X7fa2mByMV91aNLr0GMnCphriKkqALN/5OIpV
+	 dCHdknfmOaGlsSnCBpKofH26Vsz0y8CLfaz/LnyaBezWEhRRShHnSNw/gF5szx92i2onb
+	 2BLy21B/XM4IUvmEA8CzFyWIQeMx90GkPwHJNicbx80nwVEQgQVonLalJgsqW18nV2rYy
+	 IAe+cmBur4MCa1ZULGOHRO2TT61zweYeG6uLUOMXaL+Wvvd6/2yAGSGrykJ9+h2KDTA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657209;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Mu0BRGsSpkVDK+HwW1onLw89ds+aUYbxCszqnqBItSc=;
+	b=ZAkXEp2LvMs8/kTmpkUPM+ha/XIti56N5yiKb3DQv8cDhgD+VwBxh/37EoTHG1a4bbdV
+	 4604U0Aq4/q6LQEJzyPluljNfowxbgYYVZxqYg6ZiydjklDVUQst0Um3omLuolb13Z0hh
+	 hiOb3xPL3gdS/qIIeXuiHaxabiVK20j5yBZyvs0BEckXTIeebh+MfQ4fr1rid7ByEbpQT
+	 Bo6WNse00mhObaPn6LYpSPNYTXAJctUp/h1IXyvMDc2VAZw5vZNluJtTXnjra42Ta3O8H
+	 ykR1Fq0xipCKvo2x2zdkwSGZCMvZfSm/9bNhETMCCdi2KR6OSNDxo+/5xsMFTUdxnjA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gVSqVoaS;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3350606A338
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 15:22:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3350606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D6FD606A68F;
+	Mon,  7 Dec 2026 15:26:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D6FD606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cc7/2YK+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=V0Bv1EPDqRUMgtLBpbNyNdiBjhfpB0dawa9isTCxILC6/rxTS4ek5bOT4XZqFtTw3yENDivmWCrzD2kGWmQMfYrLpVLl6IhawTX4PN1AdsYhy7McnaX6/J7r9Vvm5pW2++shHWoaUglF2mKhmLwt0ew+SY+9FVzYL1aNmPFxYTrJ0e4vJlrXyAUY5wgTrSD1RLENme3/JXmHYAeRUMNt9qLxings2UMbIxjds6EtSOMJltqlqAneG7N+kXFBfw6JFdlpLGWSkhHxptZcfUx9nklAx8yZ7wSDCvc02tACEHay9I493BlrdK3DUtMrcy55BEUA/+RItooZd13iM5B7Aw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VSJXEnyiVlP1w+ceXqqJorcfKo1mWAApWd0I4VncB5w=;
- b=g5TsFHObnuknylVPgoM/dcUr7XbxUzxYEMXQyB9o7h8ZmNUR09bLdm562l1IMiBvwHqe0crWf9OTMiEVyphoWYSU+UU54QR2TuBWahnlsnl3GbvanSNyeMA2ddXjp5u4gXk7AhClcVV394MNgZUxYe8j01wQcaEX6RvWgFXvKBhUfwB+InijLZKQolo+MXOOo1Ba6MBgLwUE9uVHex25kQSfp00geFC1qi7BaYONqISFeXS9jRDSksyN/flGWzllflTA3vYeQ7aGOX4rf0cwDcsnHBaoXUgauEOdbH8DnNXUezbiNmlDQatO7zvoGMAajNN8Psoe7LfO+ZWqPr3yxQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VSJXEnyiVlP1w+ceXqqJorcfKo1mWAApWd0I4VncB5w=;
- b=cc7/2YK+t50qC2dvc2MYqZwrss6Zhks1WBd5tUqhKSc7cIuP22YvyGNfNPwTFOB3aCKgAKoO0aIGBMxXgwkWRnS+9AIUDCO0sRL1rfCHuOJwzf5sRd/c0de2Kyih8p+xIREOxh9Py83ELK+vIJ1Jsc5wBWRyOH5YRVY91qR8UQOtsqLLpUju1HFo+nmwBqYPFCO+WD2wXE0/Q3EyVv4p7AbmmliNxtARRTPdZzuisdKdSbLNeYpc0FQC32HXkxNtmzwR2OK7cwawj1TIXGhnu5LOsWAV63kouxh5nJplviyDt6bNlIMSVefM423tCGR39+9PmAcc2iVsN09xGRzrSA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
- by DS6PR12MB884699.namprd12.prod.outlook.com (2603:10b6:8:4c7::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 15:22:06 +0000
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0%3]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
- 15:22:05 +0000
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-input@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	dmitry.torokhov@gmail.com,
-	lee@kernel.org
-Subject: Re: [PATCH 1/3] leds: class: Refuse sysfs writes once unregistration has started
-Date: Mon,  7 Dec 2026 16:22:01 +0100
-Message-ID: <20261207152200.2941137-2-aambrozewicz@nvidia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-254248@kernel.org>
-References: <20260709101210.104975-1-david.lee@trailofbits.com> <20260709103011.60FE51F000E9@smtp.kernel.org> <20260723112813.GA3363113@google.com> <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com> <20261207-leds-unregister-v1-1-aambrozewicz@nvidia.com> <sashiko-outbox-254248@kernel.org>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TL0P290CA0006.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:5::9)
- To PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gVSqVoaS
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AV0G71913866;
+	Mon, 7 Dec 2026 15:26:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=Mu0BRG
+	sSpkVDK+HwW1onLw89ds+aUYbxCszqnqBItSc=; b=gVSqVoaSFIoEgGRJo1+iZR
+	R8zDWG5xfEEsFZzMfTUL00JhCE6Zv0CfOpzbW+Ds9iUGbWse4fFDdEnmjBwV1yDT
+	3pokjNlOAAAKXtPe7IksWQ14Pr7ASaxdGxkpKCJmKAPlCQqI/YzhLPivIddgApSZ
+	tSfv/CCSl4nMDDxPBSoDlar3Od7y6Hc92U1m8SFoo7pBRCYEIUFEZw/UOnYCnqY/
+	OPCwK5U1jSE+9ZcluQus48Duh1iFLX25dRSm1BGojLgBRKreN4DrCcWlfKv/xKUq
+	a9CDNvokPqOO1W0hgRY72Lj9ZNYQm09OuwIZqaT1gzt3W/zXXHlrPvjyrji9N8dw
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s1d0y-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 15:26:43 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7EBwfd3798825;
+	Mon, 7 Dec 2026 15:26:43 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk5thy-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 15:26:43 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7FQg4X22938172
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 15:26:42 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5827258063;
+	Mon,  7 Dec 2026 15:26:42 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id CA7A158062;
+	Mon,  7 Dec 2026 15:26:41 +0000 (GMT)
+Received: from [9.68.10.25] (unknown [9.68.10.25])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon,  7 Dec 2026 15:26:41 +0000 (GMT)
+Message-ID: <7604c354-db66-470b-87b4-0979a5a7e0bb@linux.ibm.com>
+Date: Mon, 7 Dec 2026 16:26:41 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -97,67 +86,161 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|DS6PR12MB884699:EE_
-X-MS-Office365-Filtering-Correlation-Id: 72729f45-5934-472e-d296-08df5475da11
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|4143699003|11063799006|6133799003|261021121427099003|18002099003|22082099003|261102123227099003|56012099006|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	PxOudkFu34Xd2obCnWIZ2nW6jlIhZdR2EMdEDGOXd523UB/b5364zn1S2UMv+HPde8wAXTuY8rvpLWHeUE1Dr+YPAIS0QcGPjbWiTmRqT1N9R94YqenBuijBib0vbT+0rV2vEvdjHc22iiwgnqQJxD0CydkPSCOWAWy+koS+G+2ViMPBpNqjMDOXlpe2jpfXD4PuKqWBof8dND4+qaPTvhbMANUgzvLs+2NI9hDvDHJWiQ2Qwgy1aplVejQRqKRtgsxMBc7CFh7Z9nSf+MG8CE0KDwaTTovkDd8x13dDy+A2tegqZ1/QMc6fJzfO+JWgkzuWJ/5tN4ZRzhlX+RXLOytsBxfRNUhauSaKNItppn6PmWvihRk6KrFFRNj9VNZQRtbhKV1PCav7/DO08MIG7MEEmbIktk9K7j3oVU7yTRjNVRUYDXX3AYcntg0yEMTEM2rSNJVYzHHHzpnzhNo98QYv6Um0olKUYq0jeKqZ5CncJRgM8as6Nh4ANhWrPEtuWCalA4qg9cqKn2t1CLusQhJOosjkwtMB7To4X6+OIxp2eeP8trbyoGh4MrmAG22sWJzFwgRDKFY5zx3aMLh1IKm7KJ4cAaaWjGre5vyd5ek8OkEWxVsg94c5CwZwrTf3l4hE9EQiGEBlOlk9M3oeCMc6CDU8loz0VYrJStASGmo=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(4143699003)(11063799006)(6133799003)(261021121427099003)(18002099003)(22082099003)(261102123227099003)(56012099006)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?u1kAJyv8wilS0nKyxZJ6nXZtgAq0lK9hIhrWKStyolDEZsNcS8Rxu6F3AlHf?=
- =?us-ascii?Q?9NIOScOiHhcAmewA4xQ3lkei6tpqYwAxST+PFcrQgnds7xUaw1nAuDqVJSRN?=
- =?us-ascii?Q?9jYyneA71GhY//BA25haj6rLG0mfEVul0/qbUgKr0mVZn9vwjhr8pz+GYq1D?=
- =?us-ascii?Q?fvUOlNVoxwNuNl1sLMpOKOSW1M0gXwqsykq+oQmiFIKkOAifFSritX+1Xbln?=
- =?us-ascii?Q?cv9R8bSjSLXrn6+RYdUAMb2ryBb/M87WGfi6NOZUv4DyB2mGJbHQv9zyxpdz?=
- =?us-ascii?Q?iQGJ8WJpX7szdolszdl++xNe3N7dAIzwtVgIprwJxTkBeA38un/BAYVYaQ3E?=
- =?us-ascii?Q?w79PP/TLZw3/ROHUgeDmVvOZUbmt3HsOYMJGJPfrdashjNErVCYMAxK/a0TF?=
- =?us-ascii?Q?tzelsmq7bd8muTtLabuupGoVJH6P8tjdXfsH/QJ8+mku2qjIV9+Mg+IJAmBO?=
- =?us-ascii?Q?0tWLuiStYaeKR1Kj2PbVwBa5PMXWTuhU3WlNN117sST3PtoUylRtqutfxEgc?=
- =?us-ascii?Q?bQoZwa0UULVOugtsv2z9Fqvzat1rPtx1oViXt+DTd6j0rkQ1YrXliWNMlCZ9?=
- =?us-ascii?Q?CKz7CyDOlo2+cuyEcluq0RHuxSpTzKZzcBoAW8FMDNiUOXALw13WFj6Q6z19?=
- =?us-ascii?Q?RY8wW5kvwUzb3kGR2Q0+hemUer7SlUUEoaonmJpTXAVvB6BwRNSEOF5fd96w?=
- =?us-ascii?Q?KRdbtoHRmZcq6KRQlajPbCmUZ/JGksvgFEQBzc9Ytshn/b2c2EOaRx/r5Kex?=
- =?us-ascii?Q?tLWYz53YzMoZvEQhmQJP6l1zqwnLhI0IGW/qo5S8WaRjkCBy0legBdewOIFi?=
- =?us-ascii?Q?E/Swu3RGRos+664haMnlwNBrrvJUN+MA2gcLFeAZuKzix+5/syEHNGxyq2Ee?=
- =?us-ascii?Q?8h+31dleWyUTvMUvXs1IY6a4MBiF6eyoUioCoxEjRpLmIyHEXGqwu///kS6T?=
- =?us-ascii?Q?TY0CleROZIfBW2N3wIXB80i+UmxRGtQX/5q4cAKjr7EC5pji9F8LK5B+96MX?=
- =?us-ascii?Q?rl7PPX9os0DA3NV61DrfBWClsDEiYqzsa3yLENe61TZmCSziK3iyoBU08Lv4?=
- =?us-ascii?Q?hwEksZPgJ3VQPd7kuZRFNOmjBI7wFC4qUI0HUdTLN4RvzFYPyIT9uhVKj6+Z?=
- =?us-ascii?Q?ERNflHz2JVsX6AKr04bSQDQGgpLwG3oLjKvZMd5cytt7K7qK6e3Ix5YGOpP6?=
- =?us-ascii?Q?8l16js2SReZOOc1tkB4NSwZyu/LP7x7a/D/E1/Qij7VUTmeWeOagEkhj4f6v?=
- =?us-ascii?Q?YhjN7Lvr4WragVqOlabvV/S/LdZ904apO3bEIT7A3B23w+Oqes1nMfb+CF1o?=
- =?us-ascii?Q?KxYniE7uOZ4Z2cO4yyS8NkA1XO3kitx8PE1+ikjuAC73n/n0CptPXQlu7vAm?=
- =?us-ascii?Q?f7ROlqJHkvdgF8bYucoS0EiaZgTpOPw+7yrDbhZf4QcdZphAYG28gCZubzIY?=
- =?us-ascii?Q?G/xNGns1wRyek+GawdoykcJVi4//jV+OvLsu2MAnL0Hlwjv4163bars3jkKH?=
- =?us-ascii?Q?zDNvGUlUkThdQ8M7RnmwBsJX5rTXTDP2HQxpv5/8iM8Q89JWFjvRgQ/duzI4?=
- =?us-ascii?Q?kVSB0mTOrK3eo+BG9OGWanz76zwp8kHsS14QiIHIPNtDEp91pu/uKSToGttd?=
- =?us-ascii?Q?AUoeESrm8AMLdsjgJbHJHdixIYGI5MRNQg99QvCS4MKXlK/titw4RFrqhauL?=
- =?us-ascii?Q?j7Loqoi6MhWFeCkJzsxX/4vG4eAKmDyLMMuSBfxox2eKMryYL0a8Hr244G7v?=
- =?us-ascii?Q?kFH2EG0myA=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 72729f45-5934-472e-d296-08df5475da11
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 15:22:05.8366
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9d8e5WK2ztfEORPRJP6N3ptChDfbZToyPp+iNIF8dS/6lCxU1M7BH+Pz/6l5AottXr7SIXPzw78n9pCI7nrQNw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB884699
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/5] perf python: Support inlined frames in callchains
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-perf-users@vger.kernel.org, Ian Rogers <irogers@google.com>
+References: <20261204162426.4171717-7-jremus@linux.ibm.com>
+ <20261204162426.4171717-8-jremus@linux.ibm.com>
+ <sashiko-outbox-250215@kernel.org>
+Content-Language: en-US
+From: Jens Remus <jremus@linux.ibm.com>
+Organization: IBM Deutschland Research & Development GmbH
+In-Reply-To: <sashiko-outbox-250215@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b16d033 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
+ a=VwQbUJbxAAAA:8 a=haTeBTj9DPH-aXqM5p0A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: CNAoNqH6I0wQ0_DO2nbzuz1hYtSkSjTv
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0OSBTYWx0ZWRfX5DInOsS3IMtk
+ BDJoP8GMQg9uilkPSWxDAxaPJBoImp7SszDjdyrHQzwP07Xk16YHoiPLV15rhy7bKKB5n1HmN7v
+ I/KSa+Kq2icY0JZJTHfCzBfyOpYpcz6nSv9TeuFl4ssoheRrmQljxpQiDaN626Bj/6BlsC8LPWY
+ 6WBIGqeXk1YrgWgcw95DCptb56xpGVvTS3Z1k4tFxKX5lKep2nfu35fe5dNTfe0xWScRFLdPa9N
+ sFfE8Urv4JUBeuCVeIckBz3QIo67Yiexd5XZNvxSBicagJ9uVQS4noYLH7iifXK3O2jMZknWo4F
+ j61QBPOLGgjJpv/lDAHZba+4C7QeobWvQ7o2xV7tTcy/B3VTzMdwrfZuqInsU9tZmXxm6q3mqss
+ ib8rTiCxEtX6mEm7RoPOR0CO4drAPWlu/ELBLtx0QCb/4raZ5MvjnvM0IuxuZG9Fvkxl9g8QFC9
+ npBrgC3VCfiPwncL0Mg==
+X-Proofpoint-ORIG-GUID: xPRrRkmtJHbeG11jLvbajHSOYH_HOjHt
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0OSBTYWx0ZWRfX+v3GdyC5YynR
+ idntsf4aEYY3WXxNu0sJ22vcoQiM2x/3W4RRDCtfKUgveCd6Z6G6B6awKJIiW1iJhAoOgBIjJvE
+ e4hz5oHth0w3Ifr/vjBbHX3JwXuPry0=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 clxscore=1015 spamscore=0 malwarescore=0
+ bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612070049
 
-On Mon, Dec 07, 2026 at 02:33:25PM +0000, sashiko-bot@kernel.org wrote:
-> Should the commit message and Fixes: tag cite 14b5d6dd40b3 ("leds: Fix race
-> between LED device uevent and actual attributes creation") instead of
-> c3bc9956ec52 ("[PATCH] LED: add LED trigger tupport")?
+On 12/4/2026 5:46 PM, sashiko-bot@kernel.org wrote:
 
-Yes, thanks. I plan to cite 14b5d6dd40b3 in the commit message and the
-Fixes: tag of v2.
+> This commit adds an inline keyword argument to perf.session (defaulting to
+> the PERF_SYMBOL_INLINE environment variable set by perf script) and exposes
+> an inlined attribute on perf.callchain_node.
 
-Adrian
+>> diff --git a/tools/perf/Documentation/perf-script-python.txt b/tools/perf/Documentation/perf-script-python.txt
+
+>> @@ -118,7 +119,7 @@ perf.session
+>>  
+>>  Manages a trace session.
+>>  
+>> -- `__init__(data, sample=None, stat=None, context_switch=None, call_return=None, itrace=None, vmlinux=None, kallsyms=None, symfs=None)`: Creates a new session. `data` is a `perf.data` object. `sample` is a callback function called for each sample event. `vmlinux`, `kallsyms`, and `symfs` configure symbol resolution paths.
+>> +- `__init__(data, sample=None, stat=None, context_switch=None, call_return=None, itrace=None, vmlinux=None, kallsyms=None, symfs=None, inline=False)`: Creates a new session. `data` is a `perf.data` object. `sample` is a callback function called for each sample event. `vmlinux`, `kallsyms`, and `symfs` configure symbol resolution paths. `inline` resolves inlined functions in callchains, which are then flagged by `callchain_node.inlined`. When run by `perf script`, the default of `inline` is the value of `--inline`/`--no-inline`.
+> 
+> [Severity: Low]
+> The Sample Object section later in this file still documents callchain as
+> a sequence of callchain nodes with only ip, symbol, and dso, omitting the
+> newly added inlined attribute (and the pre-existing sym_offset attribute).
+> Should that section be updated as well?
+
+I'll add sym_offset and inline to the documentation.
+
+>> diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
+
+>> @@ -4537,6 +4537,7 @@ int cmd_script(int argc, const char **argv)
+>>  				setenv("PERF_SYMBOL_SYMFS", symbol_conf.symfs, 1);
+>>  			if (script_itrace_opts)
+>>  				setenv("PERF_ITRACE", script_itrace_opts, 1);
+>> +			setenv("PERF_SYMBOL_INLINE", symbol_conf.inline_name ? "1" : "0", 1);
+> 
+> [Severity: Medium]
+> Can exporting PERF_SYMBOL_INLINE=1 by default cause
+> tools/perf/python/net_dropmonitor.py to report an inlined function name
+> paired with the enclosing function's offset?
+> 
+> Because symbol_conf.inline_name defaults to true and callchains default to
+> callee order, sample.callchain now yields the innermost inlined frame
+> before the enclosing frame with the same ip.  new_inline_sym() copies
+> base_sym->start, so sym_offset is still relative to the enclosing function.
+> 
+> tools/perf/python/net_dropmonitor.py:DropMonitor.process_event() {
+>     ...
+>                         if entry_ip == location and sym_name and sym_name != "[unknown]":
+>                             if sym_off is not None:
+>                                 self.resolved_syms[location] = (sym_name, sym_off)
+>                                 self.callchain_syms.pop(location, None)
+>                             else:
+>                                 self.callchain_syms[location] = sym_name
+>                             break
+>     ...
+> }
+> 
+> DropMonitor.process_event() breaks on the first matching entry_ip without
+> checking entry.inlined, so an inlined frame at a drop location prints a
+> mismatched (inlined_name, enclosing_offset) pair.  Skipping frames where
+> entry.inlined is true would preserve the enclosing symbol and offset.
+
+Forcing inline=False in net_dropmonitor.py would be simpler:
+
++        # Drops are reported per function, do not resolve inlined frames.
+         session = perf.session(perf.data(args.input), sample=monitor.process_event,
+-                               kallsyms=args.kallsyms)
++                               kallsyms=args.kallsyms, inline=False)
+
+
+@Ian:  Another option would be to change perf script defaults as follows
+so that my patches do not change any of the current behavior.
+
+  perf script:
+    --inline --no-show-kernel-path
+
+  perf script -s (or with Python script):
+    --no-inline --show-kernel-path
+
+>> diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
+
+>> @@ -4958,6 +4966,16 @@ static PyObject *pyrf_session__find_thread(struct pyrf_session *psession, PyObje
+>>  	return result;
+>>  }
+>>  
+>> +/* Return @def when the environment variable is unset or empty. */
+>> +static bool pyrf_getenv_bool(const char *name, bool def)
+>> +{
+>> +	const char *str = getenv(name);
+>> +
+>> +	if (!str || !str[0])
+>> +		return def;
+>> +	return strcmp(str, "0") != 0;
+>> +}
+> 
+> [Severity: Low]
+> Should pyrf_getenv_bool() use perf_config_bool() instead of only checking
+> for "0"?
+> 
+> With strcmp(str, "0") != 0, a user running a standalone script with
+> PERF_SYMBOL_INLINE=false (or "no"/"off") silently gets true, since the
+> documentation does not restrict the variable to 0/1.
+> 
+> python.c already includes config.h, so calling perf_config_bool(name, str)
+> after the empty-string check (matching perf_env_bool() in util/config.c)
+> would handle standard boolean values consistently.
+
+Makes sense.  I'll do that.
+
+Regards,
+Jens
+-- 
+Jens Remus
+Linux on Z Development (D3303)
+jremus@de.ibm.com / jremus@linux.ibm.com
+
+IBM Deutschland Research & Development GmbH; Vorsitzender des Aufsichtsrats: Wolfgang Wendt; Geschäftsführung: David Faller; Sitz der Gesellschaft: Ehningen; Registergericht: Amtsgericht Stuttgart, HRB 243294
+IBM Data Privacy Statement: https://www.ibm.com/privacy/
+
