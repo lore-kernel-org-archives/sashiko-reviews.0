@@ -1,115 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638629;
-	b=1xgC8mbAbE6uHLEw2U+D0sVpdCFhE+WL21RlUHT3S5JZ+AsQL8tszQBT/+YzS6h0t2L1
-	 iaV48kmUztrl4xsL3kwE2Lt4DGCO4tB9+Sy3wurvD0Kyi8waP9LPWHAZ437QmtCjlPKkJ
-	 54gy3FYW0sG4HIoWjjciUSr+b5NrSXotlrVr4f+2YorxXQu1XcAiPJvT0pclysE6/VMqi
-	 2hTpuFsD8b0S1nd1/K113nsbTqv9a+ppUzid1yrpXoqsU+xTuuC18lsfMoQA8Yq1ueE0M
-	 tibdy3HdX9W9idnNe/qVpYFS7g2/digi8sGGRSY6RzSCZ/GasI/tyYtRm3vJ5/EmUGQ==
+	t=1796638682;
+	b=N9CouWt+lwEWl1bJ0yYGTbKgihK1iUiES5u+IMYLKRXOz8yMfkerAU+N1mxl7qBosj4a
+	 tEInqd/W09qjZ8MClaQRrGqD8A2zRk09tz1K83f8CJpIzPJveyMGPLZCvn5ospgy2PjDK
+	 OXT6Oe0U8rp7uXBkpNjKNuFyusn07XEhsL8uxQCB4hntjj06LgHGjyZAlvc6PKJIgvkuj
+	 VDzZsNvNhQ27NHhN8K+kThkpatr5oYcY4NJov1NugIhkmFA+T7Jae7zlTY98lj72pXkKt
+	 fFlINn8SYH+9KPjSHiiI2OY4eMrhJKqB9UNHKGj1WfTkEimE7i6wtzzKqK9hNbU8SyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638629;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=iw+75pZgRraV43KGyiKRsPwd6jvw9VWDffnqOhvCa3A=;
-	b=VKFaKaVucP3bzRlwI6A1iUtkudURc5m9n64dc0bG89gcIQsq1XwQ+8dgu89LZAXUlgky
-	 icnxqnXIn0kc027fF/pIlp5bEZcSsbxtka1F0bIY8Lq+HmPHRMZB4H+sgyUG9z0F0G8WF
-	 yxvBtvEz9NFuyL4KBxRaYQz5DChf3ETjb/UKcFOf1JV1CasRTudKQdvqDPWV1gLGJz2Of
-	 nnOCOpZHRPVNF+QDSrUD663WIZqwwz5h1HCxQxuhUu+QZEd9Kfv1m3d32K7U4c76D2MF7
-	 MIzhFKMJvdyoaS2y0lcBYLNSWeneUNEisSDZdFIt2PFqomLIV4KSDb7/vcuLN7C7meQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796638682;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=P9Ju/z/SOAtBA4YgDAjsqsJNHMnqU3ysdlSDEHhU8fc=;
+	b=TNWkFH8C/YWZbZPcKvGI5WfA52znTMNJtYxS5j/I+H9HaQ0qC/E8TFNIYo82F9ecxnEx
+	 mNuVT71dZ4gMLg87zqekJReCP7N/6Z78Cag5UEVhn0SJ8yBkbKWhP0l3Xt7mRBacPN0NJ
+	 irLqSGy112Vtitb7uSrys/iyhGEAtTvZtS54uA6VGBLDiggaSoGAzmo39Z9YB97JDwEpd
+	 aH3SsaTRuhWNtcnzJ+EBr/odtLpvm85F+RZxsYOwp2NH5GdzjPisZgMm3XkFd0AEfIOzz
+	 ZG8iDQU1I46wbXJXFrwj4bA//S7UYiF+zbt4pTBjsUENmJ+Hmrpb36YJ23V/w4pAqQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="C7/sdoLY";
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ompkmWbz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F4A606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 10:17:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49F4A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DFED606A31D;
+	Mon,  7 Dec 2026 10:18:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C7/sdoLY
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f01f296937so23049735ad.3
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 02:17:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796638628; x=1797243428; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iw+75pZgRraV43KGyiKRsPwd6jvw9VWDffnqOhvCa3A=;
-        b=C7/sdoLYn4cKkYlJfMQkI1bWHZC+TE4wvIpq9IT4IJORZKThE4DK1FoVWivRdPggI7
-         qmUg7R4yEuH1GWYovxW3UBX1f/lXAslKjOnH/tsXarA5g8TrNUisRhV5VhNmEh/tGV3b
-         CshrsOJyKIYut+4Tz0JYjHX+dUHUhlD1VyaSNkD1RGnNIbB9Q4vyFuP5EaejopAVWAgN
-         kU4y2gP5zZ+VBYtEyRRqa36Cp4kIFolNNG60E06l5bSdVoVb3KwCOVvqkluHiDQ8F/ea
-         f12hbkMZNyJmadj+PxGeB4HxTkaOkAD2h3WCBfQAwqsc8+1FWutmtAG0yRq9IaZnyIqp
-         AK+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796638628; x=1797243428;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iw+75pZgRraV43KGyiKRsPwd6jvw9VWDffnqOhvCa3A=;
-        b=wUgxmJPt7GkN/sKRdCGVmd/KO9QiTI5tLP6XzQ6jl4FXoLUzIsFwo1ovZp08DN5L5K
-         zq+KE9jhoMWjwforHd7Rk0Blq9UHXCkdpxq5vJtebjE06g4CYbVIsaOlfBaKXWiqP4BR
-         gPA9zOXctbp4OBSjRm7vVN3lKTAulVaZmR547dW61uUnzNRKSBI34M/Lb9bpiP/HbyQY
-         GIMiTjRlvClfQXNy3vuWaauXchjL6RMe9Ra3hprUDZIRdJPtCVxZcq9X7uwJ0YSb/00p
-         479yKI/VtVaoPPOBRg5KlgMOkqtRFvBR1gdQiQjpUjhSWQ/Xmf6HiKOH7m+xYST2IjzD
-         ypSg==
-X-Gm-Message-State: AB4q+uFE/emYQU27nPfebBvHnRVf5Vkw1RQqsGhgVuyFm0eMd/H7yW+z
-	+Hvs7eX5EPMVjASMf6rZ8I6ZzI27lFEqk1R1n5ZU88SimxaidHADC5nd
-X-Gm-Gg: AZFdTZe1SIXWAZAQmv92rmmGesWbybIVkgkpLWgYw+X7K39oSDi926rRe0nj5u7EtyU
-	QbGd2IDB/8yrsnnZp42Jl/ZPXX9wZPEbshVNMFSy5H26A6Ic3u90Tk5HaEc9A26B3h8wDs8SCKT
-	+PSYHLuN7GGV6yTZfIO57d1aGEOyvP1D9biYwom2raWaSmIYhSCqnB/AaSrbG/RRXRC2csJdOxg
-	AAXMinW4yCkc9LmOHO3Krpay+uFrgQWw00LcfJ/utixx5ve9bqSPCfpWK/oOqzRosn0iISETnvB
-	7KraAuXqJkOcpgBFqTrNKuRp6Xmzh04mvrrYQMNmPVSaVI2KQSfWZciOd59WiQmu1WYVQn1UbLF
-	12hz/od5/onesdQ62sYGHSvfrOTik4SVkwTyhlaYNugv3cUi91TZIOpYMjNivs5iLaiLM+F9E2d
-	OqQAJqlLk79b8ZoVLFV78Kf50ERfwIZh/jyjjXbCOkD8MWf92iZrkKUpgq+CSUXoO7uYadLFOCw
-	hsCAsJp1cD6hcc1Uai0X7XZmYviySTp/QHjw0CaHUGv4PUgOv81IbIu77yhWSn/eEE1oyw1bjpb
-	DO1I2ht5xQApEpTbQsckuOLwzPZI8oIo0Ol1B70zPG/N9kU=
-X-Received: by 2002:a17:903:178e:b0:2f1:aae1:6e15 with SMTP id d9443c01a7336-2f1ba232233mr89695635ad.60.1796638628539;
-        Mon, 07 Dec 2026 02:17:08 -0800 (PST)
-Received: from zhangbo56-PC.mioffice.cn ([43.224.245.235])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78faa28sm46593155ad.19.2026.12.07.02.17.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 02:17:08 -0800 (PST)
-From: Bo Zhang <zhangbo0325@gmail.com>
-X-Google-Original-From: Bo Zhang <zhangbo56@xiaomi.com>
-To: zhaonanzhe@xiaomi.com
-Cc: sashiko-reviews@lists.linux.dev,
-	akpm@linux-foundation.org,
-	axboe@kernel.dk,
-	senozhatsky@chromium.org,
-	minchan@kernel.org,
-	kasong@tencent.com,
-	hannes@cmpxchg.org,
-	nphamcs@gmail.com,
-	usama.arif@linux.dev,
-	yosry@kernel.org,
-	chengming.zhou@linux.dev,
-	chrisl@kernel.org,
-	david@kernel.org,
-	ying.huang@intel.com,
-	surenb@google.com,
-	ryan.roberts@arm.com,
-	kanchana.p.sridhar@intel.com,
-	wajdi.k.feghali@intel.com,
-	bala.seshasayee@linux.intel.com,
-	terrelln@fb.com,
-	baohua@kernel.org,
-	zhengtangquan@oppo.com,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RESEND RFC PATCH v5 4/4] mm: swap: allow direct reclaim for synchronous multi-page swapin
-Date: Mon,  7 Dec 2026 18:17:00 +0800
-Message-Id: <20261207101700.2842745-1-zhangbo56@xiaomi.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <sashiko-outbox-252069@kernel.org>
-References: <sashiko-outbox-252069@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ompkmWbz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 753541F00936;
+	Mon,  7 Dec 2026 10:18:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796638682;
+	bh=P9Ju/z/SOAtBA4YgDAjsqsJNHMnqU3ysdlSDEHhU8fc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ompkmWbzHfqX5vF9d32nOO0BanXYOv3N+dZTfEbv0GvqnxA0XUQDaTJEKdOMrfjDx
+	 q/XEMYOMIbeFsVGzBcJYPYIfLSZGOJlghW7viOJ4YeSu89SsqoJKI5N6rYuatkjteN
+	 jrdv1dTLn9J/LUn+WEVzK8NnTD3N4bsy/Pfamd7qbu2iTTRIReGYYpJRv/dcgCSIaP
+	 HlOFIquiLxQ4bbfoI5X+9uKUhcEqVkIGmpDds0ZRsKWwQ8cs4FH8GLkV5V8FevFqEx
+	 MTYID/zXuRCNb5X1SrzQ6KAoOybXauFXuZIb/HHUb2wYZ3s/H4eQWadl4TVn/NrIlm
+	 62huvKRJhR06Q==
+Message-ID: <24d01131-a16b-496d-99f9-69e05704ef72@kernel.org>
+Date: Mon, 7 Dec 2026 11:17:59 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -119,38 +51,121 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net v2] mptcp: pm: keep port-specific endpoints from
+ becoming ID 0
+Content-Language: fr
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: mptcp@lists.linux.dev, sashiko-reviews@lists.linux.dev
+References: <179654229702.483753.14916978481562491065@skku.edu>
+ <sashiko-outbox-253531@kernel.org>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <sashiko-outbox-253531@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> Does setting __GFP_RECLAIM here override the THP defrag policy?
-> With defrag=never or default defrag=madvise on non-MADV_HUGEPAGE VMAs,
-> vma_thp_gfp_mask() returns GFP_TRANSHUGE_LIGHT to avoid stalling.  Adding
-> __GFP_RECLAIM enables both direct reclaim and kswapd wakeups, running
-> synchronous reclaim and direct compaction in the fault path.
-[ ... ]
-> Can unconditionally ORing __GFP_NORETRY regress order-2 swap-in for
-> MADV_HUGEPAGE VMAs?
-[ ... ]
+Hi Kyuwon,
 
-Yes, this overrides the THP defrag policy, and that is intended. When a
-large folio swap-in falls back to smaller folios, the data compressed as one
-multi-page object can only be read or written partially, which is costly in
-zram. So for these orders we want the allocation to succeed, and that needs
-both direct reclaim and kswapd, hence __GFP_RECLAIM.
+On 07/12/2026 09:03, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mptcp: pm: mptcp_endp_get_local_id() lacks port zero check
+>   for ID 0
+> --
+> 
+> commit 874702fe9f14dee160548b2ad10549c4fae48965
+> Author: Kyuwon Cho <kyuwon.cho@skku.edu>
+> 
+> mptcp: pm: keep port-specific endpoints from becoming ID 0
+> 
+> This commit zeroes the port during MPC endpoint lookups and restricts
+> rewriting an endpoint's ID to 0 in mptcp_pm_create_subflow_or_signal_addr()
+> to endpoints with port 0.
+> 
+>> diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+>> index f7396628490e3..0c16812c4d366 100644
+>> --- a/net/mptcp/pm_kernel.c
+>> +++ b/net/mptcp/pm_kernel.c
+> 
+> [ ... ]
+> 
+>> @@ -368,7 +369,7 @@ static void mptcp_pm_create_subflow_or_signal_addr(struct mptcp_sock *msk)
+>>  
+>>  		/* Special case for ID0: set the correct ID */
+>>  		endp_id = local.addr.id;
+>> -		if (endp_id == msk->mpc_endpoint_id)
+>> +		if (endp_id == msk->mpc_endpoint_id && local.addr.port == 0)
+>>  			local.addr.id = 0;
+>>  
+>>  		/* If the alloc fails, we are on memory pressure, not worth
+> 
+> [Severity: Medium]
+> Should mptcp_endp_get_local_id() also check !addr->port?
+> 
+> mptcp_endp_get_local_id() still returns 0 whenever msk->mpc_endpoint_id ==
+> addr->id.  If msk->mpc_endpoint_id is stale (for example after a flush) and
+> collides with a newly added port-bearing signal endpoint's ID, this path now
+> announces that endpoint with its non-zero ID.
 
-__GFP_NORETRY is not needed, so Nanzhe, I suggest dropping it. This also
-avoids the regression for MADV_HUGEPAGE VMAs that the review points out.
+It feels like it is a different (pre-existing) issue, and should be
+addressed by resetting msk->mpc_endpoint_id in:
 
-> Should generic swap cache code hardcode order == 2 for zsmalloc multi-page
-> compression?
-[ ... ]
+  mptcp_pm_flush_addrs_and_subflows()
 
-The swap layer cannot see the zram/zsmalloc macro. Nanzhe, I suggest using
-"order <= PAGE_ALLOC_COSTLY_ORDER" instead of "order == 2", which matches
-the maximum order zsmalloc supports.
+Do you want to address that in another patch?
 
-> Why is the order-2 adjustment inside the else branch of if (mpol || !vmf)?
-[ ... ]
+> When that endpoint is later deleted, mptcp_nl_remove_subflow_and_signal_addr()
+> calls mptcp_endp_get_local_id() and gets ID 0 instead, sending RM_ADDR for
+> ID 0 and tearing down ID 0 subflows rather than removing the announced
+> non-zero ID.
+> 
 
-This is only meant for anonymous memory. Nanzhe, I suggest stating that
-explicitly in the comment and commit message. shmem is left unchanged, so
-the NUMA=y / NUMA=n difference does not matter.
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
+
