@@ -1,110 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632808;
-	b=RKKN5592u2tZCc8F70qcKPw7loPQT8SciIPcHqBo/o8/ULzTQdnSJ+yjh61FfxWRFmWA
-	 i4sqJcvk4+gu+WwPB7qqCApyrjRsi9MtIW6cwy60V8Ad75Az8nUnsiaqTuUPlmt7igL0r
-	 Els3eEJf87Io8eOyJIe8g2jTKd1cXSHR2hJZIcYfTCdPvZ1+4waQ40YyMzYEhwVlf+ItK
-	 lSBqRpWRpgajP6z23842xPI4JiulNF+QYFZ3jkS/KlHnFY1xwgNonOWWrCGY2hwHWyxmt
-	 pHp2TAPXK1dPW+fobBnckbm4r6ZRsfNQ0QNqATJLIYqN3amahIfR5AL3IwtBr4nToIg==
+	t=1796633124;
+	b=1UzUWpGNXrRRv6N8wjrA9QlHAaaq4oUI/IYubW+SOLpv2Ut7MaKrB6QlFzLtfkxN/GZx
+	 NOMuoSq9egrP9VT769PzQE6sLHiLgjl5wyTZE4BX/0567nc5H0baOBPh8DJZ3+JALXv9+
+	 e1LjiiAJ7GK/Rvzy9xfYGPw0IFk3O8IURiLaBeu52M8DzZSHPxGAqo0yS1c+7eX6lIqhl
+	 UfFi+x/G0Tv1yNICHzJpsqAvybhU2FWYb3SJ+Dl894scNR/kPHh7Qj7iYsh9GVpzCaRiT
+	 JNvv+M7bTacRJxs+ISiKbROMEtM6mxYPDndpYq0sgyTiszrujMXVhNtEgjOUXJCpmsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632808;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=5w1VU1xFYTYgxk7WU9Pha+3IcATRQbnTCTk1DMM8GR4=;
-	b=IvJzA5Iz+NjZ6ufVQWrk4Xj4PjeF9PdbD1R85FfnUDSLBkeDmRxhGebZSG0iteGzLCvq
-	 0dfQ8nh1vCSXa5CKlslWlnMr+/OShm46i12jBiu2VF1ARuBK5t3BWPIiPEAxIFS/6zmqg
-	 32zYB+RZe+lEq3qY1UyYXqcuvWKMzIYef60mPgXWXeUft+S3pkV71bcUMWsmH/F3HqGkc
-	 p65c8DGAp9V/NdKmEDjBWpyiGPP9NVJUin3t9MnM7MhzhQyUSSka19WW0TjhwLemqnpd6
-	 jXgdvR0Feakihx2kGHZp4ibBRG9/MXJuoDZlw2MUpR2XGK2jRycRQbdJkOd/q4Petpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633124;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
+	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sFtx/ru0p6VjdqsqfGFT+XuHv3Hxp7/w5I08qo4KjRI=;
+	b=Iwe6H6ib4oadjZU92HPI4JBWShrGqVEhYUgUCgV0vz6Fi+2n2NMEm2K9Jj0XpQ4KZML6
+	 I0HUx5nKFkjl9XgmbCuwIw4/or4gQrfp/ql5IfJ9FSs69sxIuQMV+5SOrMlNRnhk2bjZd
+	 fM6MekMK6HOnEj3o/Q3hSYyavQfQkruq/W4jdySXmPz5f0CE/7iIE991EQ2jr8+KyJzdZ
+	 AVd3LajKOidsOgDgKqBgvJstBgjHBVL8SXlxX2UE8Qb1v7zhghHsHVIOl8Wkcg10ylcG4
+	 d62Le2grqRqffB9eAw735yndDoCHC0z7MamVwLKSfXEHtReUQ36uCcK6hT/9Ly2+wgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mmaMErKP;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UJu3V3Bv;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=t5slVFT7;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC6DF606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 08:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC6DF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E05E606A32F
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 08:45:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E05E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mmaMErKP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UJu3V3Bv
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76jubx2321785
-	for <sashiko-reviews@lists.linux.dev>; Mon, 7 Dec 2026 08:40:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	5w1VU1xFYTYgxk7WU9Pha+3IcATRQbnTCTk1DMM8GR4=; b=mmaMErKPnGKVWRyR
-	uX7tUyObi1hckd+H8gtGOMH9NrLYvKbWxkBSjNAGVLI8yyzEnOzPNFrWO8K9DJB4
-	uYQkPGI3A1raWBTmI/Lhk6dwjjRxrYZWHkTJpNJpFr0xt5na9c6RgL9IiQh2Z/SU
-	wXmtBggCtpj2aVYBnMJrJYUxHCEcl8+MNvZY5Wte6Pa/3piU6XB/pCEseFzKQQPC
-	0ScHQw/FwkqZ5PK5KddTdxPmaa4q2XzYCH7Q17d58MtmdT/5W+qHirLvEY1ZFkTg
-	wqRvcyPksAqGz9kj7+6XTOn9JIT9YCu+43pltFserYBktvch/Of81lFF8LLBU+Rv
-	Lu3PYQ==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjs6j38-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 08:40:06 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e1a621de0aso673981b3a.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 00:40:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=t5slVFT7
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4aa5833c263so2304607f8f.2
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 00:45:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796632806; x=1797237606; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5w1VU1xFYTYgxk7WU9Pha+3IcATRQbnTCTk1DMM8GR4=;
-        b=UJu3V3BvLAtJ2J9J577NAVMbt8Ooxj+WcHbQA1P8x5iFfA6MrgRi8MqFFdsCOwgvWR
-         AFD5AEFfnSGWQbHpK0kyjZP+VYdPvJnJnksVax4U6iOWNBq9NaL74ZCdVzpJSBZV5Xde
-         SGmh7g/hxnJI9WdNgplnE7ekdxmYzJP5bnVHQRKvuV9anLXSx1y30QnaGXgayaI7XylE
-         6QlyxKy9FZMcL/xCearZOZ/QdJnatkk+yOEXoNjyczZ73cISi9ByCOK50JINL/twB/j2
-         Di38B2IINgcKe6i3t//lk7/u02pI1h5ApDIILCqZSQ5+d2Lt+QPCiE0nww1lrBLG/X5J
-         76lA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796632806; x=1797237606;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=linaro.org; s=google; t=1796633122; x=1797237922; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5w1VU1xFYTYgxk7WU9Pha+3IcATRQbnTCTk1DMM8GR4=;
-        b=1Z103A20QWYtg/0Y6qQb5RGymKHh0HqBBXRFlYiN2Loc2qBpZtG3y3xjE/fKlOC1xd
-         jtvcPdz+Ei7tCqnIwXJ/6hGnPidVXjTIg9OnZyOxNPn4OmM+yPn2t4s1VbwLiN8Ggi+N
-         OnLJSTcX0WSAMQDVCuS+ncFr5QZjfVyVyMR4MvW6mCiKKIy2xdiKmeMH+WKHjFuLHtu+
-         zhl2/1qmgmGDX2HaWRmjPCHnOaSBL1biFuZnUDOz+gplC7fpOJZ90a8UIgBm4fFWyMx8
-         GvMrN98GUW/GaJgkhNDmxbV/A/bXV2AzxsxzgtJN7ADubzzQy82bYNPLO5Dx2ptZvWtr
-         YwAw==
-X-Gm-Message-State: APuU4Z86FtEf49Ydv30rx3rbQVOhxUHKYmWvwM+iffvf7cvcnf1NVWFL
-	hsHbl8mFsoFd4ZRuI3zwgU/AEFj81badGh51+9OGLLMjCow9bMZpTw1yHtDePSpmUmwhj7DCeDP
-	BaTXb0LFtyyt4w9bhHW7kPGLao6scu+j9LF7Q3fwNn0mMdhSiIpVcoJMOJjPJRqhypjqZsH45kH
-	NR+Gk=
-X-Gm-Gg: AZFdTZcL7HzoNLsAwhKu9DodWVWy3ZKpxbowrdPF5Bm1my5A0il3qg5xLIV1uOsL2nA
-	KkIaE1QR1fL4NIESb1R1oZyaHVHNBc0yWTy1WGVR95LxTq7EjITeSRbQuc5qAI6+ur+aj5T98nI
-	PbieZHVWMrFKnBAdZyn8X5aNLqY8maOlpfjeM7uCQhKOv3G/Q6feAJuzsuIlJMT+quQXCMBE3Cm
-	MFf5TqFyb4FWTIB7aa//PQd5usI25PzpPdIyBycUZQ0IApOXEGdWseJDqJTHCSqnZrtLNIBzO1k
-	38oIZaoTfKyairMGUFe4RKexmubFWUmtFhza8vx+ft8+wNSFEP82CCAuJgbXtbIGSoTMM7PwSDI
-	bbSv7f6ppsPCKD2foqxPOTfc0Wlfavt+LXEvXN/lJiZy5UQLfWssZ86C5YEJGZv43tLsW5nS+7+
-	lcVOnt38SK6eSQAXGvET9/LROmbObCxLRhOg==
-X-Received: by 2002:a05:6a00:189b:b0:8b5:c1f1:e94a with SMTP id d2e1a72fcca58-8de2e3dc402mr7752602b3a.48.1796632806256;
-        Mon, 07 Dec 2026 00:40:06 -0800 (PST)
-X-Received: by 2002:a05:6a00:189b:b0:8b5:c1f1:e94a with SMTP id d2e1a72fcca58-8de2e3dc402mr7752573b3a.48.1796632805701;
-        Mon, 07 Dec 2026 00:40:05 -0800 (PST)
-Received: from [192.168.2.85] (mx-ll-171.5.52-41.dynamic.3bb.co.th. [171.5.52.41])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1c8744120sm1169647b3a.28.2026.12.07.00.40.02
+        bh=sFtx/ru0p6VjdqsqfGFT+XuHv3Hxp7/w5I08qo4KjRI=;
+        b=t5slVFT7ijPOCm6+el5O0ieWx/RaNtibKHjzJUg9cWk2kMxJ5JnuCWtYbD2naBa215
+         8Fp3voV16LwYv3uAKrmt7A5ZABqWQZk/4+uOrgtvEs/5lAmDsmaprLLxhxdoTLJiv0uq
+         aIra8D9spA6d2hAeGFW7gNo9iVMZRmQdZIVVt34ArIubSLwB4E7ljguqw9JXHt5UQPPL
+         2Kb7gJG2dSJCYQ9e6XD988Nyqp6vm0+Y2d3o6JdzbKHdesRa2qDOt75z9BENf4oRe0CO
+         7HmOZro6k1HG9uX/P1H7srzhVmHEPoJNTkRp80dNl/y8IAPyUXISqoJNxZRy5rz3aqwe
+         WiYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796633122; x=1797237922;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sFtx/ru0p6VjdqsqfGFT+XuHv3Hxp7/w5I08qo4KjRI=;
+        b=E0V7Y9CcULPMEXOHEx+Wlcc08F5MTonnvOUSObbtL7DZuwVqpOkdZLg7jzW5Jvj/Hx
+         t4SdFLJEepD66DZT24zZo5GfNGIRXnLnXnecLek+5OWFRu6ZR6xwp9CJzwqiKkx629WU
+         hLCNaHCn5iZuXWYsS5uIH53OVWw2r3rAqCamumTABkg36Br0eKet6OnLWsFaO/bzfeyD
+         lL/WWReTvOwrt/T5Q71M0dLA5ojuw0FEv4z60+Q7GHNLkVUQH2tmGf71hINe3kepdzCq
+         jzOcTN8l2MeeBpaunkh8TJP86G1N0qfPls6Pk0TZ560YDpGlAb+PDvKcgbX3GjvKJPbJ
+         dG1A==
+X-Gm-Message-State: AB4q+uGcf9uiqk5vLQmTEFUT8rLEMclXZWDDdkjbooS2ep0NOnZtPsaG
+	t6TkNG3fXOdHu59LJR7J2wzA/biwrQKsGMfAhdtFjTagRFjZclSaDzYGtDsMo1JzKZxTyX6Lbes
+	x6mXBHps=
+X-Gm-Gg: AZFdTZc+3nzMS2XfNk+UQnc7DDKHgFKGja8Fgv/fUjs8QIatN0IeLqBLWjj2INiCnrL
+	+rvTl8vALPObFfLpB2nwl6HHPmyT1wWnxaP9aznVf7sJRqhL5n5YG94qJnHgwz4DS91565r3ad5
+	drNlWljvikp18zUoRueDB9fL+AKoUrGFOxYSOmDKs2HTjO6+ntgmHGviCqb0DT02DcCpXPWQxq/
+	+n3c1VC7fRm3E7Ql0aGy/FQe8loxi/1wES4rYhoIurua3mxr4A7l2AQ1qhkpoDwwRwonUW2G61w
+	YllmW7anLkKyO8g6XcQ2gOG7NkRFBX7ivAG3uZpNPqXLrd3x4QCedY2jqaXeazhuQxlIs7DnXis
+	DIqvsIIZBVrunFvLZQfah98d/YhAxarFebofQ5NfKvS3GbZ2JOjGpmfiwV6l4j+MUg88cofsYrE
+	Y43cz61TaAsZmxprIge0OqUONNmsVbAYqoHi74GJ6GjPhhSl5HLj747w1UObF+9ySdnzNtzhvam
+	IY0Z9ml1GFJPeS/GV+1QBUA9NpvhwGrlzY9nm5NNrR4lDVIo79NEQdJC+seaAE0tv2yBZzHhDCO
+	cj7ekDUATcOYUaHuv997LmP9qQLZwyBU22FB/Kj7gK+/GhzeMCwYP39Xqi/0qBqzSqBAyEhBbvX
+	r6FeN
+X-Received: by 2002:a05:6000:4812:b0:48f:88ad:7b54 with SMTP id ffacd0b85a97d-4d4e5406c4fmr12694977f8f.19.1796633121328;
+        Mon, 07 Dec 2026 00:45:21 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:d450:3fe:c800:52b4? ([2a01:e0a:106d:1080:d450:3fe:c800:52b4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d22sm24055748f8f.39.2026.12.07.00.45.20
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 00:40:05 -0800 (PST)
-Message-ID: <aac4cd33-3cb7-499f-bf50-1f2f989d48db@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 09:40:00 +0100
+        Mon, 07 Dec 2026 00:45:20 -0800 (PST)
+Message-ID: <15c38605-d152-42a4-a909-727591ff871c@linaro.org>
+Date: Mon, 7 Dec 2026 09:45:20 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -115,216 +94,244 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/8] drm/msm/hdmi: Split PHY init from power up
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v3 09/19] ASoC: qcom: lpass: add support for optional WSA
+ interface
 To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-        linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
-        vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
- <20261207-drm-msm-hdmi-eliza-v2-3-844fad3d958d@oss.qualcomm.com>
- <sashiko-outbox-253352@kernel.org>
-From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <sashiko-outbox-253352@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
+ <20261204-topic-sm8650-el2-v3-9-8384ef0ac751@linaro.org>
+ <sashiko-outbox-250234@kernel.org>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <sashiko-outbox-250234@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNCBTYWx0ZWRfX7K9inIHZK7du
- oS5tAHH/ViAS96ot65Bl3ubxstTT1URiLZKXZ6nQCoIMhwyVVC01qGgJGQOLkZ6/aix1IHGvLSL
- dma1P5caG98yzXpBTBs8VyTXncwwCkl89c5fCHMEOooN2AN8vU13HUj5wRK6IvkITW9Phe+XQU5
- ziRs0qia0D/m+zsS9LIuCWkpHoIC0VSa9uryFAROldGRSFgOREToJ40zLHlw6JT5zudPflfLc3p
- WQ0ESelK9ArmyU1RjSC4Sq0TEuAIf6sX/WoPqTg+3AAfJqY48jrSdkjCPTYAMZaTBViERCFjWAX
- TbvOKQpzvnnNxfDqduTKU48/5jaKXrG5o+X+o8Y+9RaqgWXnNEEa6Ma8Y7iHVPNVa4B8Te4XA9V
- BK1/VeNFRfhiM7rm2xqHI/pIEakqi1zMFdQN2vVzp8Toe4OOcExk2I05d+O6WS2DVR+jpZVDtGS
- +3pLmXCvWf7n62NHdjg==
-X-Authority-Analysis: v=2.4 cv=OqzaWC/t c=1 sm=1 tr=0 ts=6b1670e6 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=xlTNmU7augWXnt7T9n0q3A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=bdjvBMNitCbdsxW9qTIA:9 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNCBTYWx0ZWRfXyR4dhvxSs/cs
- eGWUmV/VOmq71Y0y5Mh26F2Ax0JfJa+yKRQTWU2Z670Cisu0dRPJEp324XAote3xlY961K7MI5x
- 5Mkxn3na5eKiGesE38Lms0qNvAagyvg=
-X-Proofpoint-ORIG-GUID: HvQ76FjBuPvlwEQiC103b3thbsaywCU2
-X-Proofpoint-GUID: HvQ76FjBuPvlwEQiC103b3thbsaywCU2
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 suspectscore=0 lowpriorityscore=0
- spamscore=0 clxscore=1015 bulkscore=0 phishscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070024
 
-On 07/12/2026 06:25, sashiko-bot@kernel.org wrote:
+On 12/4/26 17:49, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 4 potential
 > issues to consider:
-> - [Medium] drm/msm/hdmi: unbalanced clk and PHY deinit in
->   atomic_post_disable()
-> - [Medium] drm/msm/hdmi: incomplete audio teardown and power_off() order
->   on clk error
-> - [Medium] drm/msm/hdmi: err_clk_prepare skips audio cleanup and
->   busy-waits 20ms
-> - [Medium] drm/msm/hdmi: unlocked PHY/clk setup and error path race with
->   HPD
+> - [High] ASoC: qcom: lpass: race between lpass_platform_wsaif_irq() and
+>    close()
+> - [Medium] ASoC: qcom: lpass: missing wsa_lpaif_map regcache sync on
+>    suspend/resume
+> - [Low] ASoC: qcom: lpass: missing regmap name in
+>    lpass_wsa_regmap_config
+> - [Low] ASoC: qcom: lpass: lpass_platform_wsa_hardware duplicates rxtx
+>    struct
 > --
 > 
-> commit 86892c34f188ad6af13ebd5d7874064d19bec8f3
-> Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> commit be7127fbdf093a9c69f87b524efb6d872b0f934c
+> Author: Neil Armstrong <neil.armstrong@linaro.org>
 > 
-> drm/msm/hdmi: Split PHY init from power up
+> ASoC: qcom: lpass: add support for optional WSA interface
 > 
-> This commit separates runtime PM power-on from extp_clk preparation in
-> the MSM HDMI bridge driver and adds init/deinit callbacks to struct
-> hdmi_phy_cfg so PHY initialization can run before configuring pixel
-> clocks.
+> This commit adds optional WSA LPAIF regmap, DMA control, IRQ, and PCM
+> platform support for the Qualcomm LPASS codec DMA driver.
 > 
->> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
->> index 49587927e8a56..760d4721b2015 100644
->> --- a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
->> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
+>> diff --git a/sound/soc/qcom/lpass-cpu.c b/sound/soc/qcom/lpass-cpu.c
+>> index 3089107442231..db7a0752edb2f 100644
+>> --- a/sound/soc/qcom/lpass-cpu.c
+>> +++ b/sound/soc/qcom/lpass-cpu.c
 > 
 > [ ... ]
 > 
->> @@ -312,12 +321,33 @@ static void msm_hdmi_bridge_atomic_pre_enable(struct drm_bridge *bridge,
->>  
->>  	drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
->>  
->> -	msm_hdmi_phy_powerup(phy, hdmi->pixclock);
->> +	msm_hdmi_phy_init(phy, hdmi->pixclock);
->> +	/*
->> +	 * Re-parent clocks and set rates once phy is properly initialized.
->> +	 * OTOH, TX DATA on the phy should not be enabled before clocks are
->> +	 * configured.
->> +	 */
->> +	if (msm_hdmi_clk_prepare(bridge))
->> +		goto err_clk_prepare;
+>> @@ -984,6 +1076,16 @@ static struct regmap_config lpass_va_regmap_config = {
+>>   	.cache_type = REGCACHE_FLAT,
+>>   };
+>>   
+>> +static struct regmap_config lpass_wsa_regmap_config = {
+>> +	.reg_bits = 32,
+>> +	.reg_stride = 4,
+>> +	.val_bits = 32,
+>> +	.writeable_reg = lpass_wsa_regmap_writeable,
+>> +	.readable_reg = lpass_wsa_regmap_readable,
+>> +	.volatile_reg = lpass_wsa_regmap_volatile,
+>> +	.cache_type = REGCACHE_FLAT,
+>> +};
+> 
+> [Severity: Low]
+> Should lpass_wsa_regmap_config set .name (for example "lpass_wsa"), like
+> lpass_cpu_regmap_config and lpass_hdmi_regmap_config do?
+> 
+> Because drvdata->wsa_lpaif_map is registered on the same platform device as
+> the earlier unnamed drvdata->rxtx_lpaif_map, regmap_debugfs_init() collides
+> on the bare device name and fails with -EEXIST, leaving the WSA regmap
+> unexposed in debugfs when CONFIG_DEBUG_FS is enabled.
+
+Good catch will add
+
+> 
+> [ ... ]
+> 
+>> @@ -1143,6 +1254,18 @@ int asoc_qcom_lpass_cpu_platform_probe(struct platform_device *pdev)
+>>   		if (IS_ERR(drvdata->va_lpaif_map))
+>>   			return PTR_ERR(drvdata->va_lpaif_map);
+>>   
+>> +		if (drvdata->wsa_enable) {
+>> +			lpass_wsa_regmap_config.max_register = LPAIF_CDC_WSA_WRDMAPER_REG(variant,
+>> +						variant->wsa_wrdma_channels +
+>> +						variant->wsa_wrdma_channel_start,
+>> +						LPASS_CDC_DMA_WSA_TX0);
+>> +
+>> +			drvdata->wsa_lpaif_map = devm_regmap_init_mmio(dev, drvdata->wsa_lpaif,
+>> +								       &lpass_wsa_regmap_config);
+>> +			if (IS_ERR(drvdata->wsa_lpaif_map))
+>> +				return PTR_ERR(drvdata->wsa_lpaif_map);
+>> +		}
 > 
 > [Severity: Medium]
-> Can msm_hdmi_phy_init() and msm_hdmi_clk_prepare() race with
-> msm_hdmi_hpd_enable() now that they run outside hdmi->state_mutex?
+> Does drvdata->wsa_lpaif_map need to be handled in
+> lpass_platform_pcmops_suspend() and lpass_platform_pcmops_resume() alongside
+> lpaif_map and hdmiif_map?
 > 
-> Previously, clk_set_rate() and clk_prepare_enable() on hdmi->extp_clk
-> ran inside msm_hdmi_power_on() under hdmi->state_mutex.  In a
-> nonblocking atomic modeset commit, msm_hdmi_bridge_atomic_pre_enable()
-> executes in commit_work without modeset locks, while
-> drm_helper_probe_single_connector_modes() -> msm_hdmi_hpd_enable() can
-> run concurrently:
+> lpass_wsa_regmap_config uses REGCACHE_FLAT and lpass_platform_wsa_hardware
+> advertises SNDRV_PCM_INFO_RESUME, so resuming a suspended stream runs
+> TRIGGER_RESUME without re-running prepare().  If the WSA LPAIF loses state
+> across suspend, DMA base, buffer, and period registers are never restored.
+> 
+> For a stream left in PREPARED state across suspend, the unsynced flat cache
+> can also return a stale cached dmactl->enable value and cause
+> regmap_fields_write() to skip writing to hardware.
 
-Well, same was before - powerup() was called outside of lock, after
-turning on the clocks, thus the exact same scenario could happen.
+WSA is a CDC like VA and RXTX, today it's handled the same way.
 
-Logic is, I presume, that HPD should not come before power up. Same
-here. No changes. I will re-order the code to match old style...
+> 
+>> diff --git a/sound/soc/qcom/lpass-platform.c b/sound/soc/qcom/lpass-platform.c
+>> index 7dfcae4e6fdaa..902c13c6f2e66 100644
+>> --- a/sound/soc/qcom/lpass-platform.c
+>> +++ b/sound/soc/qcom/lpass-platform.c
+>> @@ -97,6 +97,30 @@ static const struct snd_pcm_hardware lpass_platform_va_hardware = {
+>>   	.fifo_size		=	0,
+>>   };
+>>   
+>> +static const struct snd_pcm_hardware lpass_platform_wsa_hardware = {
+>> +	.info			=	SNDRV_PCM_INFO_MMAP |
+>> +					SNDRV_PCM_INFO_MMAP_VALID |
+>> +					SNDRV_PCM_INFO_INTERLEAVED |
+>> +					SNDRV_PCM_INFO_PAUSE |
+>> +					SNDRV_PCM_INFO_RESUME,
+>> +	.formats		=	SNDRV_PCM_FMTBIT_S16 |
+>> +					SNDRV_PCM_FMTBIT_S24 |
+>> +					SNDRV_PCM_FMTBIT_S32,
+>> +	.rates			=	SNDRV_PCM_RATE_8000_192000,
+>> +	.rate_min		=	8000,
+>> +	.rate_max		=	192000,
+>> +	.channels_min		=	1,
+>> +	.channels_max		=	8,
+>> +	.buffer_bytes_max	=	LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE,
+>> +	.period_bytes_max	=	LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE /
+>> +						LPASS_PLATFORM_PERIODS,
+>> +	.period_bytes_min	=	LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE /
+>> +						LPASS_PLATFORM_PERIODS,
+>> +	.periods_min		=	LPASS_PLATFORM_PERIODS,
+>> +	.periods_max		=	LPASS_PLATFORM_PERIODS,
+>> +	.fifo_size		=	0,
+>> +};
+> 
+> [Severity: Low]
+> Can WSA reuse lpass_platform_rxtx_hardware directly instead of duplicating
+> it?  Every field in lpass_platform_wsa_hardware is identical to
+> lpass_platform_rxtx_hardware, including the LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE
+> buffer and period sizes.
 
+No you made me use a specific WSA entry
+
+> 
+> [ ... ]
+> 
+>> @@ -1117,6 +1235,35 @@ static irqreturn_t lpass_platform_vaif_irq(int irq, void *data)
+>>   	return IRQ_HANDLED;
+>>   }
+>>   
+>> +static irqreturn_t lpass_platform_wsaif_irq(int irq, void *data)
+>> +{
+>> +	struct lpass_data *drvdata = data;
+>> +	const struct lpass_variant *v = drvdata->variant;
+>> +	unsigned int irqs;
+>> +	irqreturn_t rv;
+>> +	int chan;
+>> +
+>> +	rv = regmap_read(drvdata->wsa_lpaif_map,
+>> +			 LPAIF_WSA_IRQSTAT_REG(v, LPAIF_IRQ_PORT_HOST), &irqs);
+>> +	if (rv) {
+>> +		pr_err("error reading from wsa irqstat reg: %d\n", rv);
+>> +		return IRQ_NONE;
+>> +	}
+>> +
+>> +	/* Handle per channel interrupts */
+>> +	for (chan = 0; chan < LPASS_MAX_CDC_DMA_CHANNELS; chan++) {
+>> +		if (irqs & LPAIF_IRQ_ALL(chan) && drvdata->wsa_substream[chan]) {
+>> +			rv = lpass_dma_interrupt_handler(
+>> +						drvdata->wsa_substream[chan],
+>> +						drvdata, chan, irqs);
+>> +			if (rv != IRQ_HANDLED)
+>> +				return rv;
+>> +		}
+>> +	}
+>> +
+>> +	return IRQ_HANDLED;
+>> +}
+> 
+> [Severity: High]
+> Can lpass_platform_wsaif_irq() race with lpass_platform_pcmops_close() and
+> cause a use-after-free of substream->runtime?
+> 
+> lpass_platform_pcmops_trigger(STOP) only masks the interrupt, and neither
+> lpass_platform_pcmops_close() nor a .sync_stop callback calls
+> synchronize_irq(drvdata->wsaif_irq) before snd_pcm_detach_substream() frees
+> runtime:
 > 
 > CPU0                                    CPU1
-> msm_hdmi_bridge_atomic_pre_enable()
->   mutex_lock(&hdmi->state_mutex)
->   hdmi->power_on = true
->   mutex_unlock(&hdmi->state_mutex)
->   msm_hdmi_phy_init(phy, ...)
->                                         msm_hdmi_hpd_enable()
->                                           mutex_lock(&hdmi->state_mutex)
->   msm_hdmi_clk_prepare(bridge)
->                                           msm_hdmi_phy_reset(hdmi)
->                                             <-- PHY/PLL reset mid-setup
+> lpass_platform_wsaif_irq()              snd_pcm_release_substream()
+>    load drvdata->wsa_substream[chan]       lpass_platform_pcmops_trigger(STOP)
+>                                            lpass_platform_pcmops_close()
+>                                              drvdata->wsa_substream[ch] = NULL
+>                                            snd_pcm_detach_substream()
+>                                              kfree(runtime)
+>    lpass_dma_interrupt_handler(...)
+>      snd_pcm_period_elapsed(substream)
+>        ... dereference runtime           <-- use-after-free
 > 
-> Because msm_hdmi_hpd_enable() asserts the PHY and PLL software reset for
-> 100 ms, this can corrupt PHY/PLL configuration during bring-up.
+> In addition, drvdata->wsa_substream[chan] is read twice without locking or
+> READ_ONCE(), so clearing it between the check and the call can pass NULL to
+> lpass_dma_interrupt_handler() and trigger a NULL pointer dereference in
+> hardirq context.
 > 
-> Similarly, if msm_hdmi_hpd_disable() runs in this unlocked window before
-> msm_hdmi_clk_prepare() fails, it observes hdmi->power_on == true and
-> leaves REG_HDMI_CTRL enabled; err_clk_prepare then clears hdmi->power_on
-> and drops runtime PM without calling msm_hdmi_set_mode(hdmi,
-> hdmi->hpd_enabled), leaving REG_HDMI_CTRL enabled.
-> 
->> +	msm_hdmi_phy_powerup(phy, hdmi->pixclock);
->>  	msm_hdmi_set_mode(hdmi, true);
->>  
->>  	if (hdmi->hdcp_ctrl)
->>  		msm_hdmi_hdcp_on(hdmi->hdcp_ctrl);
->> +
->> +	return;
->> +
->> +err_clk_prepare:
->> +	msm_hdmi_phy_deinit(phy);
->> +	mutex_lock(&hdmi->state_mutex);
->> +
->> +	if (hdmi->power_on) {
->> +		power_off(bridge);
->> +		hdmi->power_on = false;
->> +		msm_hdmi_phy_resource_disable(phy);
->> +	}
->> +	mutex_unlock(&hdmi->state_mutex);
->>  }
-> 
-> [Severity: Medium]
-> Does err_clk_prepare leave HDMI audio enabled and call power_off()
-> before clearing hdmi->power_on?
-> 
-> msm_hdmi_audio_update(hdmi) was already called earlier while
-> hdmi->power_on was true, enabling the audio engine and audio FIFO
-> interrupts.  Clearing hdmi->power_on = false here without calling
-> msm_hdmi_audio_update(hdmi) also causes the subsequent
-> msm_hdmi_bridge_atomic_post_disable() to skip audio teardown.
-> 
-> Calling power_off(bridge) before setting hdmi->power_on = false also
-> leaves hdmi->power_on true while runtime PM is dropped, letting
-> concurrent ALSA callbacks access powered-off registers.  Clearing
-> hdmi->power_on and calling msm_hdmi_audio_update(hdmi) before
-> power_off(bridge) would match msm_hdmi_bridge_atomic_post_disable()
-> after 0499f0576e44 ("drm/msm/hdmi_bridge: Correct poweroff/audio cleanup
-> order in post_disable").
-> 
-> [Severity: Medium]
-> Is calling power_off(bridge) here necessary when neither
-> msm_hdmi_phy_powerup() nor msm_hdmi_set_mode(hdmi, true) has run?
-> 
-> power_off() executes a 20 ms mdelay(16 + 4) busy-wait intended to wait
-> for a final vblank before calling pm_runtime_put().  Before this patch,
-> an extp_clk enable failure called pm_runtime_put() directly without
-> busy-waiting under hdmi->state_mutex or enabling HDMI audio.
-
-ack
-
-> 
-> [ ... ]
-> 
->> @@ -337,6 +367,8 @@ static void msm_hdmi_bridge_atomic_post_disable(struct drm_bridge *bridge,
->>  	msm_hdmi_set_mode(hdmi, hdmi->hpd_enabled);
->>  
->>  	msm_hdmi_phy_powerdown(phy);
->> +	msm_hdmi_clk_unprepare(bridge);
->> +	msm_hdmi_phy_deinit(phy);
->>  
->>  	if (hdmi->power_on) {
->>  		hdmi->power_on = false;
-> 
-> [Severity: Medium]
-> Can msm_hdmi_clk_unprepare() and msm_hdmi_phy_deinit() run unbalanced
-> here when msm_hdmi_bridge_atomic_pre_enable() failed earlier?
-> 
-> Since atomic_pre_enable returns void, DRM core still calls
-> msm_hdmi_bridge_atomic_post_disable() on teardown even if
-> msm_hdmi_bridge_atomic_pre_enable() aborted in
-> msm_hdmi_phy_resource_enable(), msm_hdmi_power_on(), or
-> msm_hdmi_clk_prepare().  In those cases hdmi->power_on is false,
-> hdmi->extp_clk was never enabled, and PHY resources are already disabled
-> (with err_clk_prepare having already called msm_hdmi_phy_deinit()).
-> 
-> Running these calls outside if (hdmi->power_on) underflows
-> hdmi->extp_clk with clk_disable_unprepare() warnings and invokes
-> msm_hdmi_phy_deinit() on an unpowered PHY.  Moving
-> msm_hdmi_phy_powerdown(), msm_hdmi_clk_unprepare(), and
-> msm_hdmi_phy_deinit() inside if (hdmi->power_on) would keep teardown
-> balanced.
-
-pre-existing issue, actually
-
+> Calling synchronize_irq(drvdata->wsaif_irq) after clearing the slot in
+> lpass_platform_pcmops_close() (or implementing .sync_stop) and loading the
+> substream pointer once with READ_ONCE() would close both windows.
 > 
 
+This is a global driver issue which is also present for VA and RTXT, this needs
+to be fixed in a separate patchset.
 
-Best regards,
-Krzysztof
+Neil
+
+
