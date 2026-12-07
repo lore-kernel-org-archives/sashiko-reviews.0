@@ -1,64 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677886;
-	b=AmyaKhFXV0zJIZufiqVNhaYml1+9odOUOotuL7Fm5E9/UMm758+vGrQJsRZYZP84NMft
-	 fhH1kCj75BRk9HShL+OlOsJdQSvldRM1yZRjICQ4sQDJNFqCrJ0qwdcJMaqPddLASEwKu
-	 aZWXK84XaKSdfkVN7kuBGOGRgeNz+/PTEo6G9M7lHgHNQEVzCw8TqTPmkplkmIQv2Ley5
-	 86txEdbsopDE4ZMu9ug1VlmVpUARLIWW/qlvokSrz7Bs56/bUCUuxhYf6CyarSlOBm6g/
-	 0BkcAYYhSVCOtBlHEJY5afSXI56h3zOvm8gXHmMrrKhgUlub9B7P/TTaczelJ9lHgpg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677886;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fkMYii+GHrdudcGP95R2HN5noVQ2vFmgP8FxFYQaYdY=;
-	b=SL4jsxZoA1tsyu6d5EJP/DGOxiyaQnuHmOK6vu1PivEuh6GZ+Hgyj1kEBlYQ5o9CqjDM
-	 nErageaxyF/yofCbiquz5902IOsK/036UEpVH29LpuCy5PF6xeTkUN9D35jyO//aBs+G1
-	 7IdTFIMw4omK3yWAnaVUWQeS43OA6DKkryx59P0r76G+3VzLA5OkM4DeOOcZdbkEYO6th
-	 KBJdBSNmdgEDy+XMzpja7xhkgCjM4kRVOzS8WVZNBXssX42qdyNsv1eq/pcvV9aF2esaU
-	 0tNXUMVaEMwic0+K+48d5x2KTTAu2CdGCmpJnfu5ZYc034VG1Y0cWid9rnqVy67vVVg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9uo5yWZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796678151;
+	b=3ymvNupohwfa/fGk1tWxVkRZ//NsC3wWrG4wkFLS0d1Azgum/1f0SDHWPCjXjKTQbQPl
+	 jGxLR7I1gafxUTEc2dQkXx5NDYQrNXw4qubIvYG52gUSWMhBhsKUw8/WAMUaBl4oGz9NE
+	 GU3qf6sXOlwaFrNGRAdMLv8iwAy1sJ4gquF3WifbKQgb8jiftfbh0aizHAfWHUcPfpQm+
+	 l62kpTHxGz+orhjf7KQKPsMlgJCRtXiReHN85NfAtwaYc0qNhzlxPhxPTonVDpahNHNdx
+	 3ewg0Mu+IdT9cpI964T+vfOZQ1P/ODkmPGme9SGJtjOuESpY1oqfZGAtaap0d3dWF/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678151;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=3UUqxXogMT0PzXpMA1WnQ3RnL6T1hKl3DoQVxHLoPL8=;
+	b=4JuLjsnlWGcNqMguuBDnGLV/ufxDkF4/9SxDRgcKdTYM87Vn29diZU0FOkgPjEYLJizJ
+	 +yRDNIBDfW2Nahh2vrCLKEwV7CseTq/HtkbS8V8vO6pUdfoKSN8eMN8i0D+BjJfvYozPg
+	 v2XcxrHFJ6USVGBSj0g1nGugmKGQneL/JHVoFjeoS52N3D6oesHYfFbZoXZALb/YQ/dMO
+	 BybhGQHHjgOrDEi2kqB8eTKdgUXescGcsKvHjfEr7u9i518RehYjArHY123AD1xiRJWH8
+	 tyOuLCN0eDQE2zby7LVrZYi1MfSO4qns3o8nDiTQIogxcqXoer44RBOpywHMtcPZXrw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g5LqbiZ1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F78A606A32D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 21:11:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A321606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 21:15:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A321606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9uo5yWZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7E721F00936;
-	Mon,  7 Dec 2026 21:11:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796677886;
-	bh=fkMYii+GHrdudcGP95R2HN5noVQ2vFmgP8FxFYQaYdY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Z9uo5yWZ9TC5QzTGpvkrzeKX5CMxbvPaGrFqd8zvjdfbhSmp2LK3UO8bNdpxxZsw4
-	 XLdyNb4rgZosLpyjOLW55gSRDAtstp1wHiyFXLOko5SaAHcjNEnXj519x+t/mDmvFu
-	 oD/MtU1ZL7DjYFtppvHyCcF8HXucfRekGtW+l8AYXLh6apMdpepsCO1UtPu9ZAzMPu
-	 lk9DXwwCFytzuD5z7VkoPGHEgDL+LqY2coMtI7BbnYq7QYNMQ1/cLRByF89FUxsVat
-	 SPSD0koBGIcu6AUL8O2UZ6GjWBtQ6BQcXTivuUu/bReSRwgkbBVBI9jxGXIC2NBmyF
-	 EGWs0QoiX+7HQ==
-Date: Mon, 7 Dec 2026 21:11:24 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Kairui Song <ryncsn@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, 
-	Andrew Morton <akpm@linux-foundation.org>, Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, kernel-team@meta.com, linux-mm@kvack.org, tj@kernel.org, 
-	mkoutny@suse.com
-Subject: Re: [PATCH mm-hotfixes] mm: memcg: move nr_pages on reparenting even
- when MGLRU is turned off
-Message-ID: <axcgSmxKgeameAKn@thinkstation>
-References: <20261207-mglru-reparent-fix-v1-1-b089a00a960b@kernel.org>
- <sashiko-outbox-253315@kernel.org>
- <axa7lGfnhydarCcg@thinkstation>
- <axbohjAHXabKe0Hi@KASONG-MC4>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g5LqbiZ1
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f04b676219so24178605ad.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 13:15:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796678151; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bNikGnISITSG/QVhTSxisx4JeNjcrqCldxAd+/73ohUn/cHiThuTC2M1rsGayLUVTr
+         B78rmJk6D+pGALwHrA6EWINHIn78hUD8l4CXc87qV9jKrelDeKMKJmfPkLVaWAznltm4
+         auYMd44Kj/SIrWwW7v2LGyb+Gntg95chzKXEZHetRdZuLdFsheHhzr/zDDBo1S0g6v64
+         bdRzlkWVIjENHDNHGDANLl8dmAXgdkMLODT4SV7RUIseC1nx+tzdf7yEpg+97a9RLSXO
+         3Fs+CoZfx6IQ3fsuA8fI3njXnsNeYjGH9e8P17K+m+oqoJ587tfpBFUvT6/hWeEk/fUa
+         kB3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=3UUqxXogMT0PzXpMA1WnQ3RnL6T1hKl3DoQVxHLoPL8=;
+        fh=j7qE0RlvzNR5Qm6xA4ehUDBqPqcz09gsE3Wa6zaxdUU=;
+        b=d0FuXAcUKbLRuhY0Sh73XA7EDI9C0Ou2y1fBMMpjN/pNFpzdmSoRaBoZq7sie1LkRh
+         tifHxzADcIR1rVtDl9p/x2vXeyP4Yq4kWOI/QZ31Vw6SeVh5ChhoSzDRyiPOvGaGOK2O
+         hgSrViCZeK9Rr1ViIOh0Hx7q5oHk54jcLI/OKW3OS3QMRXXp3kcDc6vp0haRVRK0ASYt
+         EgQPcImJg13LM0hSwW4MD2wCYd2r1l+Dvq5uRI91qFX0uBEHUcXAiqPk7n8rBziRZ4Qr
+         U7X/UceC0W4Y9RUbNnccwBz9XEzA6lbTR/odFueye80RZKFJWcULttz5S1Im0okM2p/Q
+         QHoA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796678151; x=1797282951; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3UUqxXogMT0PzXpMA1WnQ3RnL6T1hKl3DoQVxHLoPL8=;
+        b=g5LqbiZ1NLwOx5lKw9fziUIsDZtkcJlcvCOsmUTJeHfmfTfw5Q05A7+tK8SmnO2Rko
+         9XnUQfZXBOIaOwHM/kmEtE5Uxm/zF3bd7iIB694CHMDP7k5UDcFXUpQ+wlKuGvZevTZG
+         JokHnctcQzRLtJl506ewJC//VTX9MiAE/N2TKUdpwLSn6mZuBESZQ6XzLF2IsH4laGj1
+         DAldprTy3TJvf637WDDVc2HxhFIARq2HNMosW6KiMJIpbSpIb7DkIeHjxzNpdsbZMHmJ
+         S8UgiQLvjFnEFATZF/TZ6/lUM7p3hZ/dDR/G27tJ1CGSlcgORtr7uUrNBgt0eLDLGFdl
+         eTug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796678151; x=1797282951;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3UUqxXogMT0PzXpMA1WnQ3RnL6T1hKl3DoQVxHLoPL8=;
+        b=bVEKkLL5+g+h+MoGYb/McI8nOrSG3txUKTH1psSm52DGfXmWsGmcFBl734/j/5AHs5
+         Cinepnxn8HlsgcUNxj0mQdXnQWmvL3GL4AEQ0MNrKTVTSCWbdDrYoQl3Q6VdwMTmrq8l
+         LofjHZfoZu5eTw8OnVa+4JLzNsAZevfss5MNPk8QVJgAwjaGt5m9qD6J893VHu+yQiy9
+         Nw7e8cppularcBcjEhM5aNSE/4nBJCo7RGja8i1KL4Vet7Zmt5eh35L1WRORfeLk5Vn/
+         K24lQyLWEvWo5IUyzpjSt6V2AM7PQRyV/W1JZxILDgyrpsjqfhUjQgQcbd5ysBM8RLAT
+         rT1w==
+X-Gm-Message-State: AB4q+uFxWj0XqP+oj2KkWMz8eG9oRZd4WrNWlLKOxd4z3HX9jibWrRHb
+	kOLCTznCq0quh1ipj6fYlvKqiJd3a2Vvmr6ZZuS6+hb5ZhH+fi0bO3za3QOVsN+rzdhJ4syZ1Ij
+	5wtJXINXIj3jztbuXoYdcajBqnb5LnvVw7L/n
+X-Gm-Gg: AZFdTZfY7zHgTVhHL3MT/nwUfo09vLrdslkuaY8BRqdpFUYkyzZH5LRgS6/1N5Bg6gb
+	BKcR+NSU1L0fh/Fgazf+JH9hujEQrmwOEuo2aiuLn6KWh0TCs8fWAEg2GC82UN49o/b4rl1u6iA
+	/IeIX+exUHXdgINFQhpprIJxtmZ82yNzHWKfCn3r2emxdJrWnjxw7QT/rpLlYB8rJ9unW+l4h6h
+	aKBjh4ENhkBr4P1vDKUfOnA0om0LGNDteJqVJ8qXQBuhMHAcAjeUynhep1Vll3Wx2jXq4dDuPKm
+	VYx4tbbap4J5TmaX7FBJIUlgovdUZW9oyWFlg9K5HUCV8wwLUWFwyWjFwlweVYulqY0BF77fO2k
+	PsSqqnj98GzLkYVck1JujUb8RW+Xd03BKhhw9SK+ZCO9+RIR5Z40GuuOANQ1nyg88KP1f2qcxaZ
+	aq/phDNj5pr9+n7St6aIS6lF9Tvff6vmXm4jC0LowlytVoTaCqapM=
+X-Received: by 2002:a17:90b:4e84:b0:3ac:8897:7ba5 with SMTP id
+ 98e67ed59e1d1-3b5e06a9134mr10242024a91.59.1796678150663; Mon, 07 Dec 2026
+ 13:15:50 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -68,69 +103,31 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axbohjAHXabKe0Hi@KASONG-MC4>
+References: <20261207114353.491662-1-phucduc.bui@gmail.com>
+ <20261207114353.491662-2-phucduc.bui@gmail.com> <sashiko-outbox-253961@kernel.org>
+In-Reply-To: <sashiko-outbox-253961@kernel.org>
+From: Bui Duc Phuc <phucduc.bui@gmail.com>
+Date: Tue, 8 Dec 2026 04:15:38 +0700
+X-Gm-Features: Aa3M54phGtdUv941OwMgamTZFUCBtwAH26AsgMi6fpDCrtr1oBlWP8xUq7TecLs
+Message-ID: <CAABR9nGmo-yXTRvE_-oLBV6MefHpow=1zuauNyPRkT2t3WBxBw@mail.gmail.com>
+Subject: Re: [PATCH 1/2] ASoC: fsl_mqs: Use dev_err_probe() for clock errors
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 08, 2026 at 02:02:54AM +0800, Kairui Song wrote:
-> On Mon, Dec 07, 2026 at 02:39:45PM +0800, Harry Yoo wrote:
-> > > [Severity: Medium]
-> > > Can for_each_managed_zone_pgdat() skip an offlined zone that still has
-> > > non-zero deltas in child_lrugen->nr_pages[]?
-> > > 
-> > > offline_pages() drops zone->managed_pages to zero via
-> > > adjust_managed_page_count() without serializing against cgroup_mutex or
-> > > lru_lock, so managed_zone(zone) can become false before reparenting runs:
-> > > 
-> > > CPU0                                  CPU1
-> > > walk_update_folio(F in zone Z)
-> > >   folio gen: old_gen -> new_gen
-> > > child C marked CSS_DYING
-> > > reset_batch_size()
-> > >   applies -nr/+nr to parent P
-> > > MGLRU disabled -> drain_evictable()
-> > >   lru_gen_del_folio(F)
-> > >     child[new_gen][Z] -= nr
-> > >                                       offline_pages(zone Z)
-> > >                                         adjust_managed_page_count()
-> > >                                           zone->managed_pages = 0
-> > > mem_cgroup_css_offline(C)
-> > >   lru_gen_reparent_size(C, P, nid)
-> > >     for_each_managed_zone_pgdat()
-> > >       skips zone Z                    <-- stale +nr/-nr left on C and P
-> > > mem_cgroup_css_free(C)
-> > >   lru_gen_exit_memcg()                <-- VM_WARN_ON_ONCE()
-> > > 
-> > > lru_gen_reparent_memcg() shares the same for_each_managed_zone_pgdat()
-> > > filter when MGLRU stays enabled and offline_pages() migrates F out of Z.
-> > > Because lru_gen_exit_memcg() checks nr_pages[] across all MAX_NR_ZONES,
-> > > skipping Z leaves parent P's stats permanently skewed and still fires the
-> > > VM_WARN_ON_ONCE() on child teardown.
-> > > 
-> > > Iterating 0 .. MAX_NR_ZONES - 1 unconditionally (as reset_batch_size() and
-> > > lru_gen_exit_memcg() do), paired with an if (!nr_pages) continue guard in
-> > > __lru_gen_reparent_size(), would handle offlined zones without touching
-> > > unpopulated ones.
-> > 
-> > Uh, this is far more unlikely to hit in the real world IMHO :P
-> > But fair enough. Will adjust in v2.
-> > 
-> > Planning to post v2 ASAP (realistically on Tue. or Wed. this week)
+> [Severity: Low]
+> Will devm_regmap_init_mmio_clk() still log via dev_err() when the core
+> clock defers?
+>
+> Immediately above, devm_regmap_init_mmio_clk() calls
+> regmap_mmio_gen_context() -> clk_get(dev, "core") and propagates
+> -EPROBE_DEFER directly. Because its error path still uses dev_err(),
+> probe logs an error and returns before reaching this dev_err_probe().
+>
+> In the TYPE_REG_GPR branch, syscon_node_to_regmap() can also return
+> -EPROBE_DEFER and still logs with dev_err(). Converting both regmap
+> error paths to dev_err_probe() would suppress deferred-probe errors
+> there as well.
+>
 
-Just sent v2.
-Hopefully Sashiko will be happy with it ;-)
-
-> Nice. This will be a conflict with the FG series though, only due to
-> code shuffle, and to resolve it just need to change the WRITE_ONCE
-> into atomic.  Should be easy to solve. I can send an updated version
-> of FG by then to cover a few trivial other nits too (I think we are
-> completely fine without them though).
-
-Sorry to force you to rebase in a late stage :/
-But yeah resolving it should be straightforward.
-
-Thanks!
-
--- 
-Cheers,
-Harry / Hyeonggon
+Thanks, agreed. I'll convert both regmap error paths to dev_err_probe() in v2.
