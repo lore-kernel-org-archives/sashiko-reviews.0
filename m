@@ -1,88 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682405;
-	b=rcJrIRQ8WW0ShCgw7ajMKlLZ3uuTVPd94zlBOrkdsFcgcSBcG2MF22bTKBg0BVd7LtTP
-	 Q5H4hKzAziH308LDWakjdkzz4LDtVfY2+7jeODLrrwlFf7syP+pb72MaV2S8kypA7KCQJ
-	 3ALWVFKMdkN0qoN8OLLgfMFoESYZH5a7Hd2voHb9KClMwJjdZT0cANmfviqu587tJc7oi
-	 BuRSRPZvjrnns6+f6orBJPRxeRoj8nzNNJbwzux2PioTfy3LfiteDhOJDhbEatSN4NKGE
-	 yarLVQ1vTmXvUe7vPgo2m1bvG4mmObKYHbl0jbocKm1JoHtAJHiM9QMnN+PMUvlqkCg==
+	t=1796683322;
+	b=yqdd97BLSUDNShr34MFfOJ/a4FxIgJ8pJ+U3TuzNSpyQYUR0jVORcUXJLz83mzt3+3Fi
+	 9BZwmViQvKxjcd8psmW7tIiWlqoPS9IkjbxIg3MsmQjvBJ7YBWjEqxnjSxExT7jEb0OkV
+	 dk4F0kVdIVs1Ue3QTQ+/on3XQoqRCgb3K8+MTGYvbIBDneGSGC0q3jFibqt9huqWBOjSp
+	 WjI49qrx8NDVipwM9B2vrGAArVGTrgD8rCksTdL2ZX8gkkSvzub/fq9Oqy0dEEo9y6eDF
+	 t3vx5uXizIZMY77OywP6p84Ft51pFjIfRsTMKT5PJ6S4VkIDv1M+GGxzO57gBADg3eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682405;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=oiTpyoVBazc4qGZX4xw8VmfADXBwarPDcGWMmJs68gw=;
-	b=1jbG8bdByFCt5hn8OW4bkEHVvC588Nb557J+0WCYxHLkrWy3syZ4wf3N40Oom7wq2iix
-	 ypy0Y/MtNUgi7J+RDNXWYFcPQ41aTl47hRk51x5QOqarn1wpUPyFslirSMIWZ+S9kBriI
-	 RINojFUwAUjznyLeguhJbRXqeHXYAix4cAjUMx8yASOPMWnOOL0vpsLH+VvUcEfcOgbg4
-	 1Kj9sf0wrEESDN+p9aaoG75ed1f63f5BzfgQV+pFveacovt/rPJybJrWw0xCuplVKjKcB
-	 Yl+vOQwU1tjJz1gZ77rXhdiIye7Uh26IOmrKYuLfkaPsTgaCAaMDMWTi6rnDswm0mvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683322;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=wtpKyS0tZd10qkr86ej5iUQLYOcAap/bY62OnnAVoNQ=;
+	b=jMu9xvvR1gRi9FVovWhEJFvaMMciUMMkCYO0Cte28yIjnsCikI98rg4JtAKIqAnJuNpk
+	 v4UPygI3OE0Ej43DgUrdjpwm5iIqbAvkDuN+4Uv3CcYuDF00GpociTsZSuixfAkPacMtl
+	 xUZrmXXEJurEg3tm+fdv4FCedqm5Rekpk8v7f/OGmQ286mh+XhNHlEz3iTLJWJ7HIhZqZ
+	 uyxT2X0f54XIGGL3/csuZNVbXQ/C9LqkL1D7lbk2g2lX9mtEj4EDCVTEQF9+3j3YbWLpC
+	 6TIHzNBAYVBc53T/6qI5WbGAQTzga42p2ivXnG3KH04zpVNlKdrPh6bCOo6eFj4m83w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZwAHwvLN;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="FT/WvnOo";
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60252606A687
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 22:26:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60252606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0FB606A32D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 22:42:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B0FB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZwAHwvLN
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1a2761c69fbso2315019c88.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 14:26:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796682403; x=1797287203; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oiTpyoVBazc4qGZX4xw8VmfADXBwarPDcGWMmJs68gw=;
-        b=ZwAHwvLN1Yc8smYTVQ03db+jKy0mVzRBgVAh127OSdEhv0hQZKnD9iDvLkV+O9CaIa
-         7qUahC9/qVicDncjBe5zE7BFqCIjM8b/F3Q1dTwzWXTI0hm8x+bCxxsbuSZE+Ic49fEK
-         8mg/S214ItyI4rNKvoXEP2xz1YEjZILFMfQIZniPSnKOJ5HmCWJxV+No65YUUsy2o8xj
-         kQ67uwgbP1Ud4w2ueP+QB06PAWH/R20Xt/TZgv7nrErhFnMXFkIX94Gqqm/dj0IzwjCr
-         Gfaiy0LxZcPCr3H3mR0nCIjl1ImK9SK2AZUkvurKm26HAUrFjLTxOmflJeuGi3R4fVZW
-         A9xQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796682403; x=1797287203;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oiTpyoVBazc4qGZX4xw8VmfADXBwarPDcGWMmJs68gw=;
-        b=yeyIrutHlThlAvHEvoeKrQV+el8436aRdqAPdFbJsx40rhiZdrQDjrWOvhDj3hmnj0
-         6f54xJ6kCgjHkzz/rW7ITftxf5uO0hUjso+11x/8n9vnEoYhBrLYoeNJ9CJEqad6MsVp
-         M9O11ZpWyiJIMz5t0ZjS6a/cl75pJvYlXFU5/YkN6cY1aH6wiJBVjcOr+jTj2k926ian
-         iIosBqKWPvOg6Qh3iV9c4yOnXnnjRG4JAe0tQqaS1L5CdNLbD8sCsCUX+a9yOO093CRW
-         kaKBNsNfkO1sr+uykd5W4SOWZ9F+AnbTqAQPt0++HzOChQ8N3bip0g0lP34Sd7s0RK/h
-         //Ag==
-X-Gm-Message-State: APuU4Z9iMpQbV0HfO89RQXFV/nGXtyU0a5lFrYJ9+SQjRRlryl7SBEE1
-	6uxyQSViN6pnRRaddIdgpWviO4geBS5EIzaTfK4wsfvggpBXKSZ+gq3WnY0k27QcXgfnIJpC1tZ
-	FNq3ck4A=
-X-Gm-Gg: AZFdTZdvLHseGzJvcEd/y5Y5yX0vR611NBeceiRaw97ho3EM1N5DxyMLdBT/Z4nfJE9
-	n4GEQmlN58FrYaWyuWTWSiqR4XF3J0BLJaW8MOjKyKdVF/yNKS4+Y2UdCMYFKbxMHGpb26fqUoK
-	Vg6WJZMg+SWqAaQZxKA6HtNNu871KOhMhV4zuO4kejvJ9nSerJPGh6g4ZOOMse4ZmE7RH7DhHCq
-	CjEEo+rzEq73zjjPp/kJDVGo1WtJkh1pfbMKiRwGAJULz0TsB8kai5oHKvNERQc3i3I5oTTQYje
-	XGJlnIBuN2Oltt913DLVL0tgJpevgBnNiihI+9qWSduum8G3Ki6Yd8PIXF2bZbeYx2k/9v/4Qcv
-	eFYPYr3nInjJts9pW8zHhwJragc4l4xUSJELq0dYCuNyK1CODEISG+0udIexSfP47vg/Dc5sYDV
-	IcWVH/QwwsCBa+U+U+qoTHDk5xecDaIXae7UIFhudVyaKp82A+azU2NETPMh7bfyIhKcqmA57rD
-	5OTJMUlsQ4MdNehuwJtCLuTNaiAbUcn/xwzI6arqrpqbAOfspJ03VR0jCWvZr4EhQLnjLqFYhZj
-	RH9wcIF+GLzP8qHwVjUPdkqM7syKT3J9H4O5E/EUxN8uOgcAmhGQLUrHKV0AMH4Xc4LDjJ3ORzk
-	UUSyc8SG1JRIwBmBOkeI2FVaQdDjBEprIjPRmViY6BO8a49U=
-X-Received: by 2002:a05:701b:418a:10b0:1b5:3b6e:e1ed with SMTP id a92af1059eb24-1b5d7107d07mr13394802c88.32.1796682403249;
-        Mon, 07 Dec 2026 14:26:43 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6455949sm38814286c88.9.2026.12.07.14.26.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 14:26:42 -0800 (PST)
-Message-ID: <2c8644c1-674a-441b-aa03-fa1d8ac03d27@kernel.dk>
-Date: Mon, 7 Dec 2026 15:26:40 -0700
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FT/WvnOo
+Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	by cmsmtp with ESMTPS
+	id ab1lxKHDRX1kwahP9xjVvS; Mon, 07 Dec 2026 22:41:56 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ahP9xC8ip4QrnahP9xJeyp; Mon, 07 Dec 2026 22:41:55 +0000
+X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b173633
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=3IGG0vJ_vmGM9_SupNkA:9 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:To:Subject:MIME-Version:Date:Message-ID:Sender:
+	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=wtpKyS0tZd10qkr86ej5iUQLYOcAap/bY62OnnAVoNQ=; b=FT/WvnOoJv6o
+	x3c4hsenYvY4yTgxUUFFSTTtA4RxNsPFw8KKRkC+yQNZSOj8dySoK54eFbVuR+UH3kVvQYXBAf5BC
+	zg7E8D/pLuEYBazZm9R/EDVWZVC17o2ueIJjaj/mClNvoqsj+nloYONbNEvvIAHlzaB4IqEYCz5fb
+	jWIKHxsVhDQy5q6d6ekQPEVb4pqSRsbOIzaQjgwIEjKLT6OLyJ0xTLq3uDl1cPkbVWWvx1gdx2tvY
+	tb5HWC80J8ZLKO+YtW6qiaiF5U6T6GQoVM+QNtp+hnfqXoZ9zaLX1jSkCTXUG3C7BcKmsLw/mV3Dy
+	q+nw+32DqDHTNkQPXQxAXA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:44076)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xahP8-0000000050w-3J3F;
+	Tue, 08 Dec 2026 04:11:54 +0530
+Message-ID: <249064df-9323-484a-abdf-156bda60a6c7@roeck-us.net>
+Date: Mon, 7 Dec 2026 14:41:53 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,111 +77,111 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] HID: uhid: convert read and write to iter based ops
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-References: <20261207-nowait-hid-v1-0-78bec4a8b6c2@kernel.dk>
- <20261207-nowait-hid-v1-1-78bec4a8b6c2@kernel.dk>
- <sashiko-outbox-255234@kernel.org>
+Subject: Re: [PATCH] watchdog: sp805_wdt: replace GPLv2 license header with
+ SPDX-License-Identifier
+To: sashiko-reviews@lists.linux.dev,
+ Ethan Nelson-Moore <enelsonmoore@gmail.com>, linux-watchdog@vger.kernel.org
+References: <20261207033627.20742-1-enelsonmoore@gmail.com>
+ <sashiko-outbox-253226@kernel.org>
 Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <sashiko-outbox-255234@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-253226@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xahP8-0000000050w-3J3F
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:44076
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 4
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfJ7Vo/bYLnSQrLAqcrccvT3BH7EIn2/qu/RKYTaZtAf3bv27Gzl2Y5QzyUpNLVXMHy1OvdNixYSRn7TC9pxyXGwSzRFYJDvRV9Lhc8JBx7jJZlogMMGx
+ +Pw4Ud/wAE6XWZ+I+QZ7I5Pqd/It+prdCx2pZuZDSDOiU2XDvoHBR8deUZaSt3Xb70kCJk3ytoBKj5YAcqN/3fgm8Gm0EwYfDcYsrFuylRUhjR6kI9irM3i6
 
-On 12/7/26 3:04 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Critical] HID: uhid: iter ops break documented multi-event
->   readv()/writev() UAPI
-> - [Medium] HID: uhid: uhid_char_read()/write() block on devlock under
->   IOCB_NOWAIT
-> - [Medium] HID: uhid: UHID_DESTROY -EAGAIN loops 128 times in io_uring
->   due to EPOLLOUT
+On 12/6/26 19:40, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] watchdog: sp805_wdt: commit message inaccurately claims SPDX tag
+>    replacement
 > --
 > 
-> commit 3bfc2d4e43e5babccb3b600552eb2aa43c64ef85
-> Author: Jens Axboe <axboe@kernel.dk>
+> commit 411dc2394139e9062ca46eb262dc10a5bf811b3b
+> Author: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 > 
-> HID: uhid: convert read and write to iter based ops
+>> watchdog: sp805_wdt: replace GPLv2 license header with SPDX-License-Identifier
+>>
+>> drivers/watchdog/sp805_wdt.c contains GPLv2 boilerplate text in its
+>> header comment. Replace this text with an SPDX-License-Identifier
+>> comment. Also take the opportunity to remove the (outdated) file path
+>> from the header, which is bad form.
+>>
+>> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 > 
-> This commit converts uhid's read and write file operations to iter-based
-> read_iter and write_iter callbacks, sets FMODE_NOWAIT on open, handles
-> IOCB_NOWAIT when waiting for events, and fails UHID_DESTROY with -EAGAIN
-> under IOCB_NOWAIT.
+> [Severity: Low]
+> Does the commit message accurately describe the change?
 > 
->> diff --git a/drivers/hid/uhid.c b/drivers/hid/uhid.c
->> index 37b60c3aaf66a..f152a2ec8ffa1 100644
->> --- a/drivers/hid/uhid.c
->> +++ b/drivers/hid/uhid.c
+> drivers/watchdog/sp805_wdt.c already has // SPDX-License-Identifier: GPL-2.0+,
+> so this patch does not add or replace an SPDX tag.  It only removes the
+> redundant GPLv2+ boilerplate and the outdated file path.
 > 
-> [ ... ]
+> The subject and body should be updated to describe removing redundant license
+> boilerplate already covered by the existing SPDX header.
 > 
->> @@ -650,6 +652,7 @@ static int uhid_char_open(struct inode *inode, struct file *file)
->>  
->>  	file->private_data = uhid;
->>  	stream_open(inode, file);
->> +	file->f_mode |= FMODE_NOWAIT;
->>  
->>  	return 0;
->>  }
-> 
-> [Severity: Medium]
-> Can uhid_char_read() and uhid_char_write() still block on uhid->devlock
-> when IOCB_NOWAIT is set?
-> 
-> Both call mutex_lock_interruptible(&uhid->devlock) unconditionally.  While
-> uhid_dev_destroy() holds that lock across cancel_work_sync() and
-> hid_destroy_device(), uhid_hid_stop() queues UHID_STOP and wakes
-> uhid->waitq, sending a woken io_uring reader into the contended mutex.
+Correct.
 
-Device teardown isn't something a nowait read or write should sit
-behind. I'll make both trylock devlock for IOCB_NOWAIT and return
--EAGAIN if that fails.
+Guenter
 
-> [Severity: Medium]
-> Will returning -EAGAIN here make io_uring spin 128 times before falling
-> back to io-wq?
-> 
-> When io_write() gets -EAGAIN, io_queue_async() arms poll via
-> io_arm_poll_handler().  uhid_char_poll() unconditionally reports EPOLLOUT
-> | EPOLLWRNORM, so polling immediately returns IO_APOLL_READY and requeues
-> the write with IOCB_NOWAIT still set.
-> 
-> This repeats the lock, memset(), userspace copy, and poll cycle
-> APOLL_MAX_RETRY (128) times until io_req_alloc_apoll() exhausts retries
-> and aborts to io-wq.  Unsupported event types hit the same loop because
-> io_write() converts -EOPNOTSUPP to -EAGAIN when IOCB_NOWAIT is set.
-
-That's what happens, yes. It's bounded and the request then goes to
-io-wq, where it does the destroy and completes as it should. This is a
-once per device operation, and the only other way to end up there is an
-event type that uhid doesn't support. I don't think that's worth adding
-anything for, nor optimize for. No human review would consider this much
-of an issue...
-
->> @@ -800,8 +809,8 @@ static const struct file_operations uhid_fops = {
->>  	.owner		= THIS_MODULE,
->>  	.open		= uhid_char_open,
->>  	.release	= uhid_char_release,
->> -	.read		= uhid_char_read,
->> -	.write		= uhid_char_write,
->> +	.read_iter	= uhid_char_read,
->> +	.write_iter	= uhid_char_write,
->>  	.poll		= uhid_char_poll,
->>  };
-> 
-> [Severity: Critical]
-> Does switching uhid_fops to read_iter and write_iter break the documented
-> multi-event readv()/writev() UAPI?
-> 
-> Documentation/hid/uhid.rst specifies that readv()/writev() handle multiple
-> events in a single syscall, one per iovec.  Previously, vfs_readv() and
-> vfs_writev() used do_loop_readv_writev() to invoke uhid_char_read() or
-> uhid_char_write() once per iovec.
-
-Good point, that would be a regression. I'll switch the read and write
-side to handle one event per segment in v2. Ditto for hidraw in patch 2.
-
--- 
-Jens Axboe
