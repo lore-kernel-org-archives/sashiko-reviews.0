@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.166.143.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672942;
-	b=iuT9oG8FsNUBB6siU167n+K2QkKPN4W+6c9qWXP9s08Xaf61R6kD906cEWsPVB+sZBWs
-	 tfDyCIi9HIVRh9a2567+UuFCRpys5P6VN+Cq6krPuiy2BTD/2jU3aKVnoXLq/jkHmWumw
-	 Qvx2qRzzBYxhGDHY6xGh5WJnyi/2mHyPXqWzjNP+ZvwCF6oKAkxcps9sDykCqlVmwxoCC
-	 BS7SjdU8d2YyH3DHWZehuyDUO906h/kS/IERZuCoFWlsf07yNLbHVponIvhTkGxgBRrsW
-	 tcUVFoeonNPHMnANJw/Dp50lvAGVnrQ0/LpRC3SYUDzc+1X6Fm2tLEdcTazNviEcZLg==
+	t=1796673270;
+	b=dK45lfrxyblDt/blDFQV64jCWYsb0q9Jxf4BJx2L0jKgsn+lwuVx5IOcLP6A3xZRq7W8
+	 fATBC8f5JNcejwq1lxLF81KmdBrE8+Usdpfxmjg14XNtZflZefgxmL8O8jl6SXrj67pIV
+	 Da9f4cD0KVJqWHrWfP7JA30bJVDT9Gsqq6G8Ge2JzjHwcHW1opzNzhzcTajwaSSs4H+o7
+	 peRqiPdIFErAdzHPExppHTY23nGTceCUkxkiSfFlBl0MP83X+rnQgA6KsG4RtZxkrmPYE
+	 KVWia89aLnET4m3tLyapn0HnY5px7lvr1m+y8KdcR+MfCR5LFPL24fnAa96MM7Een5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672942;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=J83l1NfK0GA5b97Dy2QyTy3qpswGrC8k7aEuKsIBTpU=;
-	b=PcCat8pfinRgJEvkjvU+oc5ilqHk5sj60nL6pAN2Q9CJ2oZpmtUMKS9JIAz3dHlZa4H1
-	 hOmWP9Sl73bAu2YxWwMjiqneGsDwJVS4BFLJZ2fV1M+8DqDbTeQNHhFx1yMTPXH2HA2d3
-	 IOEKdxcKctWlSo/uYYB8qShTUGRUxVnOt4Y2m7kxft/wqESkf5unt7uoGlr6KLaiJPa4h
-	 swA8gyMudnhDBXdivVPCPRfZHe3JUtCQwQTI1kuRwD+P6EKW7HEsC5aRlGC9hBMA0+qZg
-	 YHKLXr5jbbpR2o6KR9P/JY/bpBq+gXLDsWFzuRn+cft3oKuJt9VlrFyQ7UddhO3RiNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673270;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Infomaniak-Routing;
+	bh=9Af50O94hcLt+z39U89199PVicZMI/V+34enYBQPQH4=;
+	b=E4islbQyMM+DIb9huLnVbJv60+NMfZSFlWuQUKwYQmzF98YwJvj3zwpK/9rfLWhx1TGJ
+	 JWrKDhPbzkOc6OPNk55pEAef19C5aFpxcGaQpMPBvsi88NeJPKE+xAV5cDA5RrnBti7dB
+	 8b2maxPKIUsnPTWwf5Ov7b/OKKpjfAfdE+Aehh1EwYvPnnfN0a+nBazXaiJEsytpT6cJ7
+	 dHgAtwKh0Zxg+RPPtf96fPH1Q/XJFmJKEU+4gXx7KvPICvGtKxl0dFWQEuY/iVt27hc8G
+	 KGiR0A3bFRl2DhKDdOQJM3EJsS8nw8bop0wuYzBIVuX+qTtyuQtpLKw/4hJ/lmFeN2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FB+oEJ2d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=uM+FnJ52;
+	arc=none smtp.remote-ip=83.166.143.170
+Received: from smtp-8faa.mail.infomaniak.ch (smtp-8faa.mail.infomaniak.ch [83.166.143.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B72606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 19:49:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C01606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 19:54:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4C01606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FB+oEJ2d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B50761F00A10
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 19:49:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796672941;
-	bh=J83l1NfK0GA5b97Dy2QyTy3qpswGrC8k7aEuKsIBTpU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=FB+oEJ2dBTZNgsGnNLs6k8TjkX2IyAffl/l8v8kXNpSQgIe6Fbk4L/DcEx84PrbYA
-	 +MRpiKi1fpM4U3UZ6LP1Dhswu1Pox3HFkDkecoD70hxy+1bea9j5cOFpDvNm+r0JTs
-	 3ErfuWXKLEp9T2mnzZqbj7jAVTo/Vehm6CGhAGvQdRCgJxpQT5BsZR6+OlVy3OT6ou
-	 xxHTjp6sGbK3Lty528ExSCYznpZPjurVLE7IbDb400Q2NuRP1BAFzGFN7jhwxrNrbi
-	 iY+f802IL6Lp4NApes3Sii6I9ehFVk4X70v5qDtocmflpSs0eRf7BKQLLalYEiB2Y9
-	 re9oL/SdssmHw==
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c55410acdb0so321173366b.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 11:49:01 -0800 (PST)
-X-Gm-Message-State: APuU4Z/AxRVdUssCkMkc6QK+p1e1O9QiGrJDytRX6OeDhP+N7jfhq3VY
-	arQ/KW+UMjcFzSYLvcPvMVtmqPkF7sEdeVudKKHrwA/Cu8xQeqHcwfVkAQEq3uyiPLqR6Qn6Wy1
-	CSxw+YOpAO+DOYsfSdkcEP5oZX9YT/hc=
-X-Received: by 2002:a17:906:e295:b0:c53:8d44:8acf with SMTP id
- a640c23a62f3a-c538d449c5fmr404434766b.27.1796672940670; Mon, 07 Dec 2026
- 11:49:00 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=uM+FnJ52
+Received: from smtp-3-0000.mail.infomaniak.ch (unknown [IPv6:2001:1600:4:17::246b])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jjt8r3FpFzc5m;
+	Mon,  7 Dec 2026 20:54:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796673260;
+	bh=9Af50O94hcLt+z39U89199PVicZMI/V+34enYBQPQH4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=uM+FnJ52JJ9rP9RadU9jGd9ajTvafbqmQPNKThMq2ilmuyiNK1UXfM/HVp+fhsKbI
+	 xud36e88WnjKNev4yQtxc1z3yUYwTpO40TRJe7r7R9NAYwfjXfYzs62shY8H+nyaE6
+	 z+iF1hhN4iRZTWNMGRAgk0oeyS1wHKhmIgcp5DS8=
+Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jjt8q3mYDzmJJ;
+	Mon,  7 Dec 2026 20:54:19 +0100 (CET)
+Date: Mon, 7 Dec 2026 20:54:09 +0100
+From: =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-security-module@vger.kernel.org, 
+	=?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>
+Subject: Re: [PATCH v2 1/2] landlock: Document delegation through io_uring
+ personalities
+Message-ID: <20261207.ohtai1Chu9oo@digikod.net>
+References: <20261207171850.2666336-1-mic@digikod.net>
+ <20261207171850.2666336-2-mic@digikod.net>
+ <sashiko-outbox-254727@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,105 +66,81 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207180843.920630-1-yosry@kernel.org> <sashiko-outbox-254864@kernel.org>
- <axcIqk9CxC1qPSmg@google.com>
-In-Reply-To: <axcIqk9CxC1qPSmg@google.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Mon, 7 Dec 2026 11:48:47 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNf7L=uzWKE3QtziYn3u7cFStZvpzFScRxtfMhzDtx4xA@mail.gmail.com>
-X-Gm-Features: Aa3M54rM2wTOVWjViIX1oNPG0R0noJmx8Wy-Kie2Gm6hy2rE7Xlna_mgi0_kn1o
-Message-ID: <CAO9r8zNf7L=uzWKE3QtziYn3u7cFStZvpzFScRxtfMhzDtx4xA@mail.gmail.com>
-Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
- and VM migration
-To: sashiko-reviews@lists.linux.dev, Sean Christopherson <seanjc@google.com>
-Cc: kvm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-254727@kernel.org>
+X-Infomaniak-Routing: alpha
 
-On Mon, Dec 7, 2026 at 11:29=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrot=
-e:
->
-> On Mon, Dec 07, 2026 at 07:19:11PM +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issues to consider:
-> > - [Medium] KVM: SEV: nested vmcb02 not cleared from sev_vmcbs[] in
-> >   svm_free_nested()
-> > - [Low] KVM: SEV: sev_free_vcpu() passes NULL vmcb01.ptr to tracking
-> >   clear
-> > --
-> >
-> > commit 4de9d3fe808fa2c7c67492634f94f2823c8d12be
-> > Author: Yosry Ahmed <yosry@kernel.org>
-> >
-> > KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free and VM migrati=
-on
-> >
-> > This commit extracts clearing per-CPU sev_vmcbs[] entries for an ASID i=
-nto
-> > a helper and calls it during vCPU teardown and SEV intra-host migration=
-,
-> > using READ_ONCE()/WRITE_ONCE() for concurrent accesses.
-> >
-> > > diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> > > index f91a477fbbbbb..d71856b8d3235 100644
-> > > --- a/arch/x86/kvm/svm/sev.c
-> > > +++ b/arch/x86/kvm/svm/sev.c
-> >
-> > [ ... ]
-> >
-> > > @@ -3568,12 +3581,15 @@ void sev_es_unmap_ghcb(struct vcpu_svm *svm)
-> > >
-> > >  void sev_free_vcpu(struct kvm_vcpu *vcpu)
-> > >  {
-> > > -   struct vcpu_svm *svm;
-> > > +   struct vcpu_svm *svm =3D to_svm(vcpu);
-> > >
-> > > -   if (!is_sev_es_guest(vcpu))
-> > > +   if (!is_sev_guest(vcpu))
-> > >             return;
-> > >
-> > > -   svm =3D to_svm(vcpu);
-> > > +   __sev_clear_asid_vmcb_tracking(sev_get_asid(vcpu->kvm), svm->vmcb=
-01.ptr);
-> >
-> > [Severity: Medium]
-> > Can this leave a dangling pointer to svm->nested.vmcb02.ptr in
-> > sd->sev_vmcbs[asid]?
-> >
-> > pre_sev_run() stores the active svm->vmcb, which is vmcb02.ptr when a
-> > vanilla SEV vCPU runs a nested guest.  svm_free_nested() frees vmcb02.p=
-tr
-> > in svm_vcpu_free() before sev_free_vcpu() runs, and in svm_set_efer() w=
-hen
-> > EFER.SVME is cleared, without clearing sd->sev_vmcbs[asid].
-> >
-> > If the freed page is reallocated as a VMCB for another vCPU using the s=
-ame
-> > ASID, pre_sev_run() could miss a TLB flush.  Clearing vmcb02.ptr from
-> > sd->sev_vmcbs[asid] in svm_free_nested() before freeing the page when
-> > is_sev_guest(&svm->vcpu) is true would cover both paths.
->
-> I don't think we should do the per-CPU loop from svm_free_nested(),
-> because it is guest-triggerable. I can add another call here to
-> __sev_clear_asid_vmcb_tracking() that passes in vmcb02 if it's
-> allocated. Not that anyone cares.
+On Mon, Dec 07, 2026 at 06:27:50PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] landlock: io_uring doc omits SQPOLL sq_creds and shared-ring
+>   caveats
+> --
+> 
+> commit 809909983541b78e47853430ffe034d9a042c122
+> Author: Mickaël Salaün <mic@digikod.net>
+> 
+> landlock: Document delegation through io_uring personalities
+> 
+> This commit adds a "Delegating io_uring requests" subsection to the
+> Landlock userspace documentation explaining how a thread can register an
+> io_uring personality so another thread can open files under the saved
+> Landlock domain.
+> 
+> Link: https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com [1]
+> Link: https://patch.msgid.link/20260617.aeNg7Aeseez4@digikod.net [2]
+> 
+> > diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
+> > index 7cc5fde482623..5a1b99e89e31c 100644
+> > --- a/Documentation/userspace-api/landlock.rst
+> > +++ b/Documentation/userspace-api/landlock.rst
+> 
+> [ ... ]
+> 
+> > @@ -688,6 +688,21 @@ both before and after the enforcement.  It is also possible to pass such file
+> >  descriptors between processes, keeping their Landlock properties, even when some
+> >  of the involved processes do not have an enforced Landlock ruleset.
+> >  
+> > +Delegating io_uring requests
+> > +----------------------------
+> > +
+> > +A sandboxed thread can register an :manpage:`io_uring(7)` personality
+> > +with ``IORING_REGISTER_PERSONALITY`` to let another thread open a file
+> > +on its behalf.  The submitting thread selects the personality in the
+> > +submission queue entry.  Any applicable Landlock checks on the open
+> > +use the domain saved at registration.  Sharing the ring FD does not
+> > +select a personality or change the submitting thread's domain.
+> > +
+> > +Register the personality after enforcing the intended policy.  A
+> > +personality registered earlier retains its original credentials;
+> > +selecting it does not apply Landlock restrictions added since
+> > +registration.
+> 
+> [Severity: Medium]
+> Should the statement about sharing the ring fd be qualified for
+> IORING_SETUP_SQPOLL rings and rings with less-restricted personalities?
+> 
+> io_sq_offload_create() saves ctx->sq_creds at setup time, and
+> __io_sq_thread() runs requests under ctx->sq_creds.  Since Landlock
+> does not implement the uring_sqpoll LSM hook, a sandboxed thread with
+> a shared or pre-sandbox SQPOLL ring can run requests under that domain.
+> 
+> Landlock also does not implement the uring_override_creds LSM hook
+> checked in io_init_req().  A sandboxed thread holding a shared ring fd
+> can therefore explicitly select any less-restricted personality
+> registered on that ring.
 
-Ugh, that doesn't work. vmcb02 is already freed at this point as
-svm_free_nested() is called before sev_free_vcpu(). But even if it
-isn't, vmcb02 can also be freed before the vCPU is freed if EFER.SVME
-is cleared. Again, not that anyone actually does any of this on SEV
-VMs.
+Well, I didn't want to be too specific wrt the current io_uring
+features, but the doc indeed needs to be clearer to avoid such report.
+I'll send a v3 soon.
 
-I think the right thing to do is probably to update sev_vmcbs[] to be
-sev_vcpus[], or even better asid_vcpus[]. IOW, track the last vCPU
-run, not the last VMCB. If we ever run nested on SEV, TLB flushes on
-nested transitions would be handled separately (and they are in my
-series! [1]).
-
-This would be similar to the last_vcpu tracking for cross-vCPU IBPB. I
-can do this as a non-stable patch on top of this fix, as I don't
-really think anyone cares about nested on SEV at this point.
-
-Sean, WDYT?
-
-[1] https://lore.kernel.org/kvm/20261012233638.2546339-26-yosry@kernel.org/
+> 
+> Without these caveats, sandbox authors may share an IORING_SETUP_SQPOLL
+> ring or a ring carrying less-restricted personalities across trust
+> boundaries, or set up an IORING_SETUP_SQPOLL ring before sandboxing.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261207171850.2666336-1-mic@digikod.net?part=1
+> 
