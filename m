@@ -1,82 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657209;
-	b=OPZ6PSecu8JbYl3qGjwdx6wf9OEvmbjTFSNmFMN7W1F9VGwDVBezSrQe3pFeVGwlp08M
-	 V9s35MqVsU1Stlb77leb542lzzEcQo52X7fa2mByMV91aNLr0GMnCphriKkqALN/5OIpV
-	 dCHdknfmOaGlsSnCBpKofH26Vsz0y8CLfaz/LnyaBezWEhRRShHnSNw/gF5szx92i2onb
-	 2BLy21B/XM4IUvmEA8CzFyWIQeMx90GkPwHJNicbx80nwVEQgQVonLalJgsqW18nV2rYy
-	 IAe+cmBur4MCa1ZULGOHRO2TT61zweYeG6uLUOMXaL+Wvvd6/2yAGSGrykJ9+h2KDTA==
+	t=1796657386;
+	b=ivpzY3y3/mFtnTZCmADI2L14dT3NOgYEC1QZAc1gXK8KWiTFu07aVH0BPr7DHBNWq/Dn
+	 xA+Vs54PFj+8azmy7idLJQRDoe2GtH4lrfA3spX66UEaIOuykP2rqb3A9+TCJfndQRSka
+	 9rvglx+lyBfaPcWTqKCge8csGj8lt8loGnNfWQzHQtvE5cYOaCYQpfWzR+MmfvQ7sr9qY
+	 kd8DwS8SleqXy2xjabQnLVFNe0DU+fY6r+T2iU6OwbA6WGREU6boTZY+ex2JIdIOnDUqq
+	 s48qqaOHS/thIH7zDa/0Q3UPEla32arM4NMextZm6BYlSTJgsFNQ7tDpCIumlVxkKAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657209;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Mu0BRGsSpkVDK+HwW1onLw89ds+aUYbxCszqnqBItSc=;
-	b=ZAkXEp2LvMs8/kTmpkUPM+ha/XIti56N5yiKb3DQv8cDhgD+VwBxh/37EoTHG1a4bbdV
-	 4604U0Aq4/q6LQEJzyPluljNfowxbgYYVZxqYg6ZiydjklDVUQst0Um3omLuolb13Z0hh
-	 hiOb3xPL3gdS/qIIeXuiHaxabiVK20j5yBZyvs0BEckXTIeebh+MfQ4fr1rid7ByEbpQT
-	 Bo6WNse00mhObaPn6LYpSPNYTXAJctUp/h1IXyvMDc2VAZw5vZNluJtTXnjra42Ta3O8H
-	 ykR1Fq0xipCKvo2x2zdkwSGZCMvZfSm/9bNhETMCCdi2KR6OSNDxo+/5xsMFTUdxnjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657386;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=/8EBCASedHSTRHYGSOESV8S3wqVIYfosMZo9fhjIkWA=;
+	b=NAT5v073ogbp1/guLxo/CvdCVxhWh5a+OkBWgJVUURO3pdnJ01axV/yguJD7PVsFLJ5o
+	 GPSDVIt5DjX1f9vSsL10pp/5gQwmzBv+V7+/nx4MA1gNeO2B9yfHvh4TGzDDNWrtiyrwc
+	 Y4wDNS1kSAaxdTMmHLXOOkrmeaJY1XxUvuSn2IJlIgi18PnzBq7x4adpEjVNwQeZzqRRC
+	 d5pAzTJIVXamOdQG+DuznFdSYGIK7AOxopb/Msqn9Q+K440xKxZDfLUjPJI53a0vfnulN
+	 2WPZ0vw18SyROE/u0MqdolWy4wVg0RoFTyZCazXscCbH7AxlZtYFdGAvGJmQpGSxKpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gVSqVoaS;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D6FD606A68F;
-	Mon,  7 Dec 2026 15:26:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D6FD606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oIT83Sd5;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 42948606A692;
+	Mon,  7 Dec 2026 15:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42948606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=gVSqVoaS
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AV0G71913866;
-	Mon, 7 Dec 2026 15:26:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=Mu0BRG
-	sSpkVDK+HwW1onLw89ds+aUYbxCszqnqBItSc=; b=gVSqVoaSFIoEgGRJo1+iZR
-	R8zDWG5xfEEsFZzMfTUL00JhCE6Zv0CfOpzbW+Ds9iUGbWse4fFDdEnmjBwV1yDT
-	3pokjNlOAAAKXtPe7IksWQ14Pr7ASaxdGxkpKCJmKAPlCQqI/YzhLPivIddgApSZ
-	tSfv/CCSl4nMDDxPBSoDlar3Od7y6Hc92U1m8SFoo7pBRCYEIUFEZw/UOnYCnqY/
-	OPCwK5U1jSE+9ZcluQus48Duh1iFLX25dRSm1BGojLgBRKreN4DrCcWlfKv/xKUq
-	a9CDNvokPqOO1W0hgRY72Lj9ZNYQm09OuwIZqaT1gzt3W/zXXHlrPvjyrji9N8dw
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca8s1d0y-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 15:26:43 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7EBwfd3798825;
-	Mon, 7 Dec 2026 15:26:43 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwxk5thy-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 15:26:43 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7FQg4X22938172
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 15:26:42 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5827258063;
-	Mon,  7 Dec 2026 15:26:42 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id CA7A158062;
-	Mon,  7 Dec 2026 15:26:41 +0000 (GMT)
-Received: from [9.68.10.25] (unknown [9.68.10.25])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 15:26:41 +0000 (GMT)
-Message-ID: <7604c354-db66-470b-87b4-0979a5a7e0bb@linux.ibm.com>
-Date: Mon, 7 Dec 2026 16:26:41 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oIT83Sd5
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 67A981476;
+	Mon,  7 Dec 2026 07:29:39 -0800 (PST)
+Received: from [10.57.32.129] (unknown [10.57.32.129])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E591D3F632;
+	Mon,  7 Dec 2026 07:29:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796657382; bh=0zapI7SSm4NUfNN7p/Me0OyJ03sl8O9rva5AD9OXsFA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=oIT83Sd5tD/uup3z6OptwL0mKgSZqLEFXKquFRg68a56JMSQMVXfoWHKCk5VqoeLQ
+	 Bw194WWHsu4+5pH40AskpembgajvPeuwdTq7aP3dV74OORz8okhcRWKLWm2vbkBPHV
+	 NVEZpdS0tj5aMFzNZpSHrAPuJIOxziaK72qHqkBo=
+Message-ID: <bbc2bf27-2b5a-4e18-a650-6339d50f51d6@arm.com>
+Date: Mon, 7 Dec 2026 15:29:39 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -87,160 +54,231 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/5] perf python: Support inlined frames in callchains
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-perf-users@vger.kernel.org, Ian Rogers <irogers@google.com>
-References: <20261204162426.4171717-7-jremus@linux.ibm.com>
- <20261204162426.4171717-8-jremus@linux.ibm.com>
- <sashiko-outbox-250215@kernel.org>
-Content-Language: en-US
-From: Jens Remus <jremus@linux.ibm.com>
-Organization: IBM Deutschland Research & Development GmbH
-In-Reply-To: <sashiko-outbox-250215@kernel.org>
+Subject: Re: [PATCH v6 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory
+To: Suzuki K Poulose <suzuki.poulose@arm.com>,
+ sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-11-steven.price@arm.com>
+ <sashiko-outbox-249818@kernel.org>
+ <a6757903-f03c-42d9-aeca-1b59965dc3a6@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <a6757903-f03c-42d9-aeca-1b59965dc3a6@arm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=KqjYSmWN c=1 sm=1 tr=0 ts=6b16d033 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
- a=VwQbUJbxAAAA:8 a=haTeBTj9DPH-aXqM5p0A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: CNAoNqH6I0wQ0_DO2nbzuz1hYtSkSjTv
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0OSBTYWx0ZWRfX5DInOsS3IMtk
- BDJoP8GMQg9uilkPSWxDAxaPJBoImp7SszDjdyrHQzwP07Xk16YHoiPLV15rhy7bKKB5n1HmN7v
- I/KSa+Kq2icY0JZJTHfCzBfyOpYpcz6nSv9TeuFl4ssoheRrmQljxpQiDaN626Bj/6BlsC8LPWY
- 6WBIGqeXk1YrgWgcw95DCptb56xpGVvTS3Z1k4tFxKX5lKep2nfu35fe5dNTfe0xWScRFLdPa9N
- sFfE8Urv4JUBeuCVeIckBz3QIo67Yiexd5XZNvxSBicagJ9uVQS4noYLH7iifXK3O2jMZknWo4F
- j61QBPOLGgjJpv/lDAHZba+4C7QeobWvQ7o2xV7tTcy/B3VTzMdwrfZuqInsU9tZmXxm6q3mqss
- ib8rTiCxEtX6mEm7RoPOR0CO4drAPWlu/ELBLtx0QCb/4raZ5MvjnvM0IuxuZG9Fvkxl9g8QFC9
- npBrgC3VCfiPwncL0Mg==
-X-Proofpoint-ORIG-GUID: xPRrRkmtJHbeG11jLvbajHSOYH_HOjHt
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0OSBTYWx0ZWRfX+v3GdyC5YynR
- idntsf4aEYY3WXxNu0sJ22vcoQiM2x/3W4RRDCtfKUgveCd6Z6G6B6awKJIiW1iJhAoOgBIjJvE
- e4hz5oHth0w3Ifr/vjBbHX3JwXuPry0=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 clxscore=1015 spamscore=0 malwarescore=0
- bulkscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070049
 
-On 12/4/2026 5:46 PM, sashiko-bot@kernel.org wrote:
+On 06/12/2026 23:29, Suzuki K Poulose wrote:
+> On 04/12/2026 12:39, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 5 potential
+>> issues to consider:
+>> - [Medium] KVM: arm64: realm_mem_abort() returns -EINVAL without
+>>    KVM_EXIT_MEMORY_FAULT
+>> - [Medium] KVM: arm64: realm_map_protected() ignores
+>>    rmi_delegate_range() errors
+>> - [Medium] KVM: arm64: realm_map_protected() leaves failed undelegate
+>>    page unpinned
+>> - [Low] KVM: arm64: commit message describes changes moved to preceding
+>>    commit
+>> - [Low] KVM: arm64: does realm_s2_fault_map() omit needed
+>>    sanitise_mte_tags()?
+>> -- 
+>>
+>> commit b74285b1140496ce40baae3d7c0ccb94905144dd
+>> Author: Steven Price <steven.price@arm.com>
+>>
+>> KVM: arm64: CCA: Support runtime faulting of memory
+>>
+>> This commit adds runtime stage-2 fault handling for Realm guests,
+>> introducing private guest_memfd and shared memory mapping helpers in
+>> mmu.c and rmi.c along with IPA-to-GPA conversion helpers.
+>>
+>>> Realm faults may need to create RTTs, including when updating a
+>>> mapping after a permission fault. Take the write side of mmu_lock
+>>> and top up the MMU cache for these faults. Do not pre-fault Realm
+>>> memory.
+>>>
+>>> The lock helpers are in a header compiled by nVHE too. Make
+>>> kvm_vm_hyp_is_distrusting() available there for the lock choice.
+>>
+>> [Severity: Low]
+>> These two paragraphs appear to be stale after the v5 split into commit
+>> "KVM: arm64: Select protected VM behaviour by VM flavour".  That
+>> preceding
+>> patch already moves kvm_vm_hyp_is_distrusting() for nVHE, updates
+>> kvm_fault_lock(), tops up the memcache on permission faults, and disables
+>> pre-faulting, while this commit only adds a comment line in
+>> user_mem_abort().
 
-> This commit adds an inline keyword argument to perf.session (defaulting to
-> the PERF_SYMBOL_INLINE environment variable set by perf script) and exposes
-> an inlined attribute on perf.callchain_node.
+Yes - looks like I forgot to update that. Sorry about that.
 
->> diff --git a/tools/perf/Documentation/perf-script-python.txt b/tools/perf/Documentation/perf-script-python.txt
-
->> @@ -118,7 +119,7 @@ perf.session
->>  
->>  Manages a trace session.
->>  
->> -- `__init__(data, sample=None, stat=None, context_switch=None, call_return=None, itrace=None, vmlinux=None, kallsyms=None, symfs=None)`: Creates a new session. `data` is a `perf.data` object. `sample` is a callback function called for each sample event. `vmlinux`, `kallsyms`, and `symfs` configure symbol resolution paths.
->> +- `__init__(data, sample=None, stat=None, context_switch=None, call_return=None, itrace=None, vmlinux=None, kallsyms=None, symfs=None, inline=False)`: Creates a new session. `data` is a `perf.data` object. `sample` is a callback function called for each sample event. `vmlinux`, `kallsyms`, and `symfs` configure symbol resolution paths. `inline` resolves inlined functions in callchains, which are then flagged by `callchain_node.inlined`. When run by `perf script`, the default of `inline` is the value of `--inline`/`--no-inline`.
+>>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+>>> index a1ae89ce37074..ee81d147336c2 100644
+>>> --- a/arch/arm64/kvm/mmu.c
+>>> +++ b/arch/arm64/kvm/mmu.c
+>>
+>> [ ... ]
+>>
+>>> @@ -2297,8 +2364,63 @@ static int kvm_s2_fault_map(const struct
+>>> kvm_s2_fault_desc *s2fd,
+>>>       return ret;
+>>>   }
+>>>   +static int realm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
+>>> +                  const struct kvm_s2_fault_vma_info *s2vi,
+>>> +                  enum kvm_pgtable_prot prot,
+>>> +                  void *memcache,
+>>> +                  struct kvm_s2_fault_result *result)
+>>> +{
+>>
+>> [ ... ]
+>>
+>>> +    map_start = ALIGN_DOWN(s2fd->fault_ipa, mapping_size);
+>>> +    ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, mapping_size,
+>>> +                prot, memcache, &mapped_top);
+>>
+>> [Severity: Low]
+>> This question rests on an RMM/RME architecture detail that could not be
+>> confirmed from the kernel source: can a Realm guest on an MTE-capable
+>> host
+>> observe MTE allocation tags on unprotected Normal Cacheable
+>> (MT_S2_FWB_NORMAL) stage-2 mappings?
 > 
-> [Severity: Low]
-> The Sample Object section later in this file still documents callchain as
-> a sequence of callchain nodes with only ip, symbol, and dso, omitting the
-> newly added inlined attribute (and the pre-existing sym_offset attribute).
-> Should that section be updated as well?
-
-I'll add sym_offset and inline to the documentation.
-
->> diff --git a/tools/perf/builtin-script.c b/tools/perf/builtin-script.c
-
->> @@ -4537,6 +4537,7 @@ int cmd_script(int argc, const char **argv)
->>  				setenv("PERF_SYMBOL_SYMFS", symbol_conf.symfs, 1);
->>  			if (script_itrace_opts)
->>  				setenv("PERF_ITRACE", script_itrace_opts, 1);
->> +			setenv("PERF_SYMBOL_INLINE", symbol_conf.inline_name ? "1" : "0", 1);
+> No, RMM disables MTE for Realms by setting ﻿HCR_EL2.ATA = 0, preventing
+> allocation tags and tag checks.
 > 
-> [Severity: Medium]
-> Can exporting PERF_SYMBOL_INLINE=1 by default cause
-> tools/perf/python/net_dropmonitor.py to report an inlined function name
-> paired with the enclosing function's offset?
+>>
+>> If so, realm_s2_fault_map() omits sanitise_mte_tags() before mapping
+>> cacheable userspace pages into a shared IPA (and
+>> kvm_vm_ioctl_enable_cap()
+>> does not reject KVM_CAP_ARM_MTE for Realms), which would expose stale
+>> host
+>> allocation tags to the guest.  If the RMM unconditionally prevents Realm
+>> access to MTE tags, a short comment here would clarify the invariant.
+>>
+>> [ ... ]
+>>
+>>> +static int __maybe_unused realm_mem_abort(const struct
+>>> kvm_s2_fault_desc *s2fd)
+>>> +{
+>>> +    struct kvm *kvm = s2fd->vcpu->kvm;
+>>> +
+>>> +    VM_WARN_ON_ONCE(kvm_s2_fault_is_perm(s2fd) &&
+>>> +            !esr_abt_is_write_fault(s2fd->esr) &&
+>>> +            !kvm_s2_fault_is_exec(s2fd));
+>>> +
+>>> +    if (kvm_realm_is_private_address(&kvm->arch.realm, s2fd-
+>>> >fault_ipa) &&
+>>> +        !kvm_slot_has_gmem(s2fd->memslot))
+>>> +        return -EINVAL;
+>>
+>> [Severity: Medium]
+>> Should a private-IPA fault on a non-guest_memfd memslot prepare a
+>> KVM_EXIT_MEMORY_FAULT exit and return -EFAULT instead of -EINVAL?
 > 
-> Because symbol_conf.inline_name defaults to true and callchains default to
-> callee order, sample.callchain now yields the innermost inlined frame
-> before the enclosing frame with the same ip.  new_inline_sym() copies
-> base_sym->start, so sym_offset is still relative to the enclosing function.
+> No, we cannot support a private fault IPA without guest memfd. A page
+> backing the private ipa is delegated to Realm world and that could
+> be disastrous for a host, if the VMM can map the page. We shouldn't
+> be hitting this and this is not something the VMM should be able
+> to fix.
 > 
-> tools/perf/python/net_dropmonitor.py:DropMonitor.process_event() {
->     ...
->                         if entry_ip == location and sym_name and sym_name != "[unknown]":
->                             if sym_off is not None:
->                                 self.resolved_syms[location] = (sym_name, sym_off)
->                                 self.callchain_syms.pop(location, None)
->                             else:
->                                 self.callchain_syms[location] = sym_name
->                             break
->     ...
-> }
+>>
+>> Per Documentation/virt/kvm/api.rst, userspace must treat
+>> kvm_run.exit_reason as undefined when KVM_RUN returns anything other than
+>> -EFAULT or -EHWPOISON, so returning -EINVAL leaves the VMM without the
+>> faulting GPA, size, or KVM_MEMORY_EXIT_FLAG_PRIVATE metadata.  Both
+>> realm_gmem_abort() on attribute mismatch and x86
+>> kvm_mmu_faultin_pfn_gmem()
+>> prepare KVM_EXIT_MEMORY_FAULT and return -EFAULT here.
+>>
+>>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>>> index f176ea9184d7c..d48481a33f8f7 100644
+>>> --- a/arch/arm64/kvm/rmi.c
+>>> +++ b/arch/arm64/kvm/rmi.c
+>>
+>> [ ... ]
+>>
+>>> +static int realm_map_protected(struct kvm *kvm,
+>>> +                   unsigned long ipa,
+>>> +                   kvm_pfn_t pfn,
+>>> +                   unsigned long map_size,
+>>> +                   struct kvm_mmu_memory_cache *memcache,
+>>> +                   phys_addr_t *mapped_top)
+>>> +{
+>>
+>> [ ... ]
+>>
+>>> +    if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
+>>> +        if (delegated_phys == phys) {
+>>> +            /*
+>>> +             * It's likely we raced with another VCPU on the same
+>>> +             * fault. Assume the other VCPU has handled the fault
+>>> +             * and return to the guest.
+>>> +             */
+>>> +            return 0;
+>>> +        }
+>>> +        /* Partial delegation - map as much as we can */
+>>> +        map_size = delegated_phys - phys;
+>>> +    }
+>>
+>> [Severity: Medium]
+>> Can discarding the return value of rmi_delegate_range() here trap the
+>> vCPU
+>> in an infinite stage-2 fault loop?
+>>
+>> If a previous fault delegated the page, failed in rmi_rtt_data_map() (for
+>> example returning -EAGAIN on an IRQ), and then failed to undelegate it in
+>> err_undelegate, the guest_memfd page stays delegated while the IPA
+>> remains
+>> unmapped.  On the next fault, rmi_delegate_range() fails with
+>> delegated_phys == phys and realm_map_protected() returns 0 without
+>> checking
+>> the error or verifying the mapping, so the guest re-enters and faults on
+>> the same IPA indefinitely.
 > 
-> DropMonitor.process_event() breaks on the first matching entry_ip without
-> checking entry.inlined, so an inlined frame at a drop location prints a
-> mismatched (inlined_name, enclosing_offset) pair.  Skipping frames where
-> entry.inlined is true would preserve the enclosing symbol and offset.
+> This is a valid point, we should try to do the mapping even if the
+> delegate_range failed.
 
-Forcing inline=False in net_dropmonitor.py would be simpler:
+Good point, we now have the requirement that a repeated RMI_RTT_DATA_MAP
+should succeed. So in the racing with another VCPU case we can just
+repeat the map and it should complete successfully. And that also
+handles the (much less likely) case here where the undelegate has failed.
 
-+        # Drops are reported per function, do not resolve inlined frames.
-         session = perf.session(perf.data(args.input), sample=monitor.process_event,
--                               kallsyms=args.kallsyms)
-+                               kallsyms=args.kallsyms, inline=False)
-
-
-@Ian:  Another option would be to change perf script defaults as follows
-so that my patches do not change any of the current behavior.
-
-  perf script:
-    --inline --no-show-kernel-path
-
-  perf script -s (or with Python script):
-    --no-inline --show-kernel-path
-
->> diff --git a/tools/perf/util/python.c b/tools/perf/util/python.c
-
->> @@ -4958,6 +4966,16 @@ static PyObject *pyrf_session__find_thread(struct pyrf_session *psession, PyObje
->>  	return result;
->>  }
->>  
->> +/* Return @def when the environment variable is unset or empty. */
->> +static bool pyrf_getenv_bool(const char *name, bool def)
->> +{
->> +	const char *str = getenv(name);
->> +
->> +	if (!str || !str[0])
->> +		return def;
->> +	return strcmp(str, "0") != 0;
->> +}
+>>
+>> [ ... ]
+>>
+>>> +err_undelegate:
+>>> +    /*
+>>> +     * Keep completed mappings: unmapping them would destroy their
+>>> RIPAS.
+>>> +     * A range which cannot be undelegated remains owned by the RMM.
+>>> +     */
+>>> +    WARN_ON(rmi_undelegate_range(phys, ipa_top - ipa));
+>>> +    return ret < 0 ? ret : -ENXIO;
+>>> +}
+>>
+>> [Severity: Medium]
+>> If rmi_undelegate_range() fails here, does the still-delegated page risk
+>> being freed back to the normal-world allocator?
+>>
+>> kvm_gmem_get_pfn() drops its temporary folio reference before
+>> returning to
+>> realm_gmem_abort(), so only the guest_memfd page cache holds a
+>> reference to
+>> the page.  When userspace later punches a hole or closes the guest_memfd
+>> inode, realm_unmap_private_range() finds no RTT entry to undelegate
+>> and the
+>> still-delegated page is returned to the buddy allocator, where normal-
+>> world
+>> access triggers a Granule Protection Fault.  Pinning the folio on
+>> undelegation failure (matching rmi_free_delegated_page() leaking
+>> undelegatable pages) would prevent it from being freed while owned by the
+>> RMM.
 > 
-> [Severity: Low]
-> Should pyrf_getenv_bool() use perf_config_bool() instead of only checking
-> for "0"?
-> 
-> With strcmp(str, "0") != 0, a user running a standalone script with
-> PERF_SYMBOL_INLINE=false (or "no"/"off") silently gets true, since the
-> documentation does not restrict the variable to 0/1.
-> 
-> python.c already includes config.h, so calling perf_config_bool(name, str)
-> after the empty-string check (matching perf_env_bool() in util/config.c)
-> would handle standard boolean values consistently.
+> Ack, this is a valid suggestion too.
 
-Makes sense.  I'll do that.
+Ack, I'll add pinning on the error path.
 
-Regards,
-Jens
--- 
-Jens Remus
-Linux on Z Development (D3303)
-jremus@de.ibm.com / jremus@linux.ibm.com
-
-IBM Deutschland Research & Development GmbH; Vorsitzender des Aufsichtsrats: Wolfgang Wendt; Geschäftsführung: David Faller; Sitz der Gesellschaft: Ehningen; Registergericht: Amtsgericht Stuttgart, HRB 243294
-IBM Data Privacy Statement: https://www.ibm.com/privacy/
+Thanks,
+Steve
 
