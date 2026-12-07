@@ -1,76 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796610391;
-	b=E0VyTgiftDvzV5jrLbkKpcWhE9rws5ajoM+VyBFDIA1EDH3ypOlVfrmUZ4QWGm50Q1wq
-	 GKy7YyOcKeM3DEnc+AzBUBiL5vUAh1gnttr82z5O4AtjMtLOPfjnYHgX4+9Cxa2Vy8w74
-	 G9WZrRePFBo+59DxMfxTN+RH16TyXahypkeQW919fdONBh2eViCOB+ihtWVV4zTQqiBfi
-	 /KcO4RizdGcE0DRkcYspoceOhVfFI+aABMXBnuRfNfmWnEWsp7xu6fWc/mKg319rKmLcc
-	 1aIH0xxX4J6GkCJMKxzOYW2TDKi2dGUoALZAiVKQEczPLjt6U4vXBfRqdpgoacAXQPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796610391;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796610925;
+	b=1WQpfy8whWh7gJuFcslN59wFscMw3+TaRgYHIptOoykiEfQ4KKgtxuXSO8jecHvaoox+
+	 Rx55e19ddMf0PMdBjdMhQdGq1IoVXxSiuGqSpCW26B8sfEK0lxehJMNpqduNHv64IIc+x
+	 Weyv97ubc8ZgIthOu2zq5x2dDIuFpIdUYVweOsHF6G9tTGAE+SuL+JSFQd6kFKCzQ6cbL
+	 6YxgZKsOkK63Piaell2QW61YpMlEqCOvIY2DOOVL7sfhpVH0NnHeW1MYV9MAAM1W/wREK
+	 v5I4CisVXXFXdPCmie9Jkp8hZSMdz+P7IVOvhSzseeb0iOZF+E0Z85zn13ziPWyWFWQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610925;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZRbSHulJR0Q99KnvXHGlU7hvZF46wM9pTJ/2SA3R+EI=;
-	b=4B+LeFlEYWJz3SVTLTYB4WwCEi9vyLHuQHk09YU10UDiVe28mSin2rltk8yzmIqKOsoi
-	 yAlhRtKFSjC+bvIkuEk4p9HtvF/OJvAvo9mulj8HYsREZ2LQB4t9uIog0JldRuB48yEUL
-	 XuG0tc4ifldsG6VhQnrYPL200GTG5CrJR2cctY15AzjWkIc0adtqq7j/a7j298wPkwP2U
-	 vhkOgRdhqS2Zq+/6uYH8b4/+9xTnTagpASwCX1z/iYMw+mk85sbtU6bOQbxR7unwp0263
-	 qQZR7Hee5Y9aj6h4+X/c8sUHkImxX27y/8qv8pAVNL8k8rVEJpzhpP7aPtD7ZklRifQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YxwEqHen;
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=NNSLrXZbEpiFt3oyAFXCCyZTSAVGG0SeBLZo/pIjXqI=;
+	b=NSYhK/vlKP4bk6EFnecWbEQKnizqAyg0bccmGmAYG9GIVpmAKpJ02sRF+m77/j6FyAfL
+	 38ouOE2ekuFsiXMfIIwloOETPeQ6DqxwR6QJtzlqsLhaaP0iOi1AtPKlF1pzHuldSHyY1
+	 p3Q6DJgJbOg/hqPkmmPYVzyhhAkI9I5AI7C6ouho5+FtVl48XOTsjnws1noWzMkpvcStD
+	 gnuz3r4nJKYGr4jrLz3s7KUG1s4BYgbYVnRwB/rkh+nWSiqMiQg2DLrSazuANNPk0Yk3p
+	 sOFGt9TSQZFblrxnjEnqH55ScH+NPwTNtHtH2TRu04+yCYijEMM+nNS4xAtLMxU1vVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S1qxejyV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338A5606A322
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 02:26:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 338A5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C92606A321
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 02:35:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C92606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YxwEqHen
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce0f6cf2a01so1614349a12.1
-        for <sashiko-reviews@lists.linux.dev>; Sun, 06 Dec 2026 18:26:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S1qxejyV
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3aff61583c8so2337921fa.2
+        for <sashiko-reviews@lists.linux.dev>; Sun, 06 Dec 2026 18:35:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796610923; cv=none;
+        d=google.com; s=arc-20260327;
+        b=m5gFz3IjphDT5tF3Z0MgCxYzBWZq3/x4YIIg+2+k2aSXyFSAX4oxNpT6Ka7poyTw/J
+         SqnzIdmndXNcDIfyz3KgHT3pMd2rd2mO6GRYrTv3wmTv6xmXDIifCAXOzSLSG4fsENFC
+         z66gUOIQAxDPqr0bijgoYZF02Oyp8yOO46/bQTydHFCrvJuMq9TUxFoHZp6XKDrV4khl
+         v9PJecRHa1GS9OI9xpYOCFx9MsJeXHBVGKtHmBzRF9w06G/ohrWaUo97keFDi+h+wO/g
+         ZaqplSrsHoZSn+YQ0Ztn4dqG/rkYYaHfWp8i6XzHSssTImlPNRl51LNXL05cnv8x7+2I
+         jo2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=NNSLrXZbEpiFt3oyAFXCCyZTSAVGG0SeBLZo/pIjXqI=;
+        fh=5ux7T0aiHT26CKLHAzK6rTs4ODbmgbsxqxKCtlAQh2E=;
+        b=MnGF7HS82+nyEIooQzGwIVJyl5oF0lTZvToNkt1cWZs2G2PzCTTlEobMINEXlcLGyG
+         sAQuk19iejI7rMAKkFaK//nqOJJHSqWNqyiT8yXc8ttRfg2ORJj6EOft27zLfUbX4MsP
+         BS1bR46DFPYzDgOMMQ2eQH0INXhn8lP8wyX4QYzMmsKXSWHyCkjjLRzm8938pt4qLgcK
+         bzqcNgJf0VJsunjFuX5am0WjMxU7Ilpe8Tk/ZAFa+0Nn+VWOY2q9GMo3/nqGg1zL15vs
+         8vC7FYV2VkI7HzPXU8JjZfXxa6qgFAvPUSCudMcQKO27Ts//fecbeJXBY8wYMD+snnXv
+         UohQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796610390; x=1797215190; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ZRbSHulJR0Q99KnvXHGlU7hvZF46wM9pTJ/2SA3R+EI=;
-        b=YxwEqHenRtkt1Nu4UHm/zFhFUCWdEXuGIhL884g1voFHi/VepoSftADmMWYTGYhtpR
-         8HmIWzITXRjoybEcDlfPwbu8PHWDSTnVGBnyRXpF97nmu0xClNz6C0JsQnmTuA8sUSxb
-         drnHZfnHmndkEL+IfZary7XC0YAeZHyksywVatPrGuVre+IrCabiKt6Ut4FKYObnTrOk
-         sy2o+WmjSLAzDJ0B2znSIBE2TS2qZ+H/v8ndAG/cYPkM8QVFiQT+E4qOrYwWJklTIUor
-         unhnJ52dMRFSWgXa5h3jDqw4NVYC7C7IcDItDj/NbD1rKakj08NuL84q+taXe7+GCCNH
-         K+pQ==
+        d=gmail.com; s=20260707; t=1796610923; x=1797215723; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NNSLrXZbEpiFt3oyAFXCCyZTSAVGG0SeBLZo/pIjXqI=;
+        b=S1qxejyVUu227npxGOwXnx6QdV0IgjAuXLvSamfgQoohpTHeOHb8y1KN6gDgWyS6t2
+         yEI71P7/ovdfik+rNOJ1XzM2Bi1+A4j0INqLlA8DIrCUFt1CNJwIg+aYRC3nPf0OhmsY
+         U3Bk0qmAk9BOiKHVwuJX1Ah+johsS0gy7j9kN02pID5n3FKy/JZV2/jRE5PwgxKFcQm4
+         QuCvQPHwGeDwwWGy+h8hbJNuGyFnG72POA+aO1diL6PuwrLxjpnZYhtCTPoo5ZO4nrXw
+         ITk/P374Iqs8h4+ThdTBarEunpBWMu+b9zHJ75zVvnTqLo7NQzBy8mM9jpVKtJKT5yc+
+         Q/Dw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796610390; x=1797215190;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
+        d=1e100.net; s=20260707; t=1796610923; x=1797215723;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZRbSHulJR0Q99KnvXHGlU7hvZF46wM9pTJ/2SA3R+EI=;
-        b=FHEYv3b2keGHZrvcjmu11kxteDI8Gmeid10/T/iP+LPkb5xx+1vw4vZq1BhwQXienl
-         ORizXIHLgFNGMXNAvk8wfUBHhUUKYlazxNOLdEtqW4NPgWRqPjvQL1Gdh2xPOEhj0y/A
-         Bz6Iv86Gzo0TaY2AY+FfbbCmCZd71DOexxfwf04oj7q4FcCdnOYKOZiYztBgIfwud+MV
-         t50q1cuPSPrDj2qrVCmNsbQc3/exCI+g6IqVsQ48yzsfJt6dd2vuGSN+rcSBlBwm7twh
-         9SU7zUoas9/SVr5zXt2Hh4yNGiNoyw1hsBWCYNs41nhslAUyvYJsk4WUWyrc+8L/E63L
-         Cirg==
-X-Gm-Message-State: APuU4Z9tOgIwbxlCIv4KoCsSs2QaSyo1C9zy2HkAw+KGvxoE9oAOSaXM
-	mZyjK1fvZcbUqGs7hx67Rl5+Lr2fsJeUG4tzuY09EqB+6u5VH1a81JFciScxDQwbZ/j3H962rUr
-	SYFbfUHu2oif5tORr5KrTE9G7YZOxf4arBxgHadxmO/15haz/5bAaFUy9EfU+ig8Goxa2p1tMs4
-	2TRKmOQw1L4LkSTcS4UnWnaQCOYV3nLtiiU4qrTTEBheS72dXy
-X-Received: from pgjk1-n1.prod.google.com ([2002:a05:6a02:81c1:10b0:cc7:5400:3218])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a21:8983:b0:3e3:37ff:3797
- with SMTP id adf61e73a8af0-41562125abamr7836006637.45.1796610389717; Sun, 06
- Dec 2026 18:26:29 -0800 (PST)
-Date: Mon, 7 Dec 2026 11:26:29 +0900
-In-Reply-To: <sashiko-outbox-251549@kernel.org>
+        bh=NNSLrXZbEpiFt3oyAFXCCyZTSAVGG0SeBLZo/pIjXqI=;
+        b=iPDabYa2ioHV1IS7z2pLnHzYTof4ygA1Q6j7XDWkTkZmm/9F3kutUXuDJFQN1uBfHH
+         Es2OBqtYPoZ34PNLQ7kYjo5U0Rsi3A/9DLnbThdJqA+DJu9ccFxpsyLNfp92/uY3cY+E
+         Vowf6mClLobGorheeVuTgTPguZLkIMIYoZ87s4g/ukMmqp/OJrn0TtIlQ9vYj4YqfNVt
+         aIqfSNBJdXPtUuWSD/+hZ3iyeGfak7KQY3tQoYFNyIxJaIBy+lDsiurBzeQwMuxiwQlJ
+         vRU2Xuccd8aQwbn41QxtDK3IqXVGOvBbDxVCASv7bKLHNGfsvvc5N8pR8GqvVQ85EPP8
+         me4A==
+X-Gm-Message-State: AB4q+uH9hM8g5LUwaxs/sxhg+U5hEqZvCpxgRFwYwvYLSas+CcqLs/Hm
+	Yin7SkhqxrhU+ZBJcG3Bx8CgZwCz6Z1JuMMLU20BYOhv6UU1rBz8mizlipG5PnZ8pzVqhzJix1x
+	KAcqS/79YLXhnjooQ/6QbjN1bPO8v82n6MngGwW2CvQ==
+X-Gm-Gg: AZFdTZfw3cd5m5axik9SEY21kIFGoPEz4riQbNnwkD+Pgi/BNrOzHYzPlxwPJNDxYCd
+	4qrrefXW6mhufizboChEp9jHremShRFCA1Lq/ycW2YVDtOy9GX14p9g8UdetIBsxKKfYAN5kl50
+	rQazSfjmCRtvxmigW7TJAVv84kAcA28liVIUgsTAZzW/G0127ft4TAHpaSe7Y/s8jhP3LMDsalV
+	4A4Bb0g/+SpsDXWgCRPd2hcYP5jg+rsAab2gdiyj9tOVqmj9MAZjkkTIMXt8b6J5U97sKiuc/h+
+	nOtRspxvaFZbnvX1+/K7U8mVM3xa95yVrt6ayIywh+hwBpXVhPC8kGqLHy0lJlQdjPQZswAsreG
+	05mR0xA4XcTGJOj9Nk9A+yxO3cT8hClLnHAZQzQ==
+X-Received: by 2002:a05:651c:1403:b0:3b0:2349:7e72 with SMTP id
+ 38308e7fff4ca-3b023497fd8mr4352561fa.1.1796610923488; Sun, 06 Dec 2026
+ 18:35:23 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -79,70 +102,47 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261205124319.2264197-1-kuniyu@google.com> <20261205124319.2264197-2-kuniyu@google.com>
- <sashiko-outbox-251549@kernel.org>
-Message-ID: <axYZQ8Khu5n4iiFm@google.com>
-Subject: Re: [PATCH v1 iwl-net 1/2] idpf: Avoid double recycle on empty packet
- in idpf_rx_hsplit_wa().
-From: Kuniyuki Iwashima <kuniyu@google.com>
+MIME-Version: 1.0
+References: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
+ <20261205033951.1811578-3-hanchuanhua802@gmail.com> <sashiko-outbox-251056@kernel.org>
+In-Reply-To: <sashiko-outbox-251056@kernel.org>
+From: chuanhua han <hanchuanhua802@gmail.com>
+Date: Mon, 7 Dec 2026 10:35:11 +0800
+X-Gm-Features: Aa3M54re-Ra7396qWprsJN4DL7j35cg1CQVl_8XHZp5cynubTc4o8NrTUa0frIY
+Message-ID: <CAD0eUrbB7P_vNcHrMyjV0B5pNZoE+9AcX-48uq88Oxsw6CKU3A@mail.gmail.com>
+Subject: Re: [RFC PATCH 2/2] bpf: use try_lock_next_vma() in the task_vma iterator
 To: sashiko-reviews@lists.linux.dev
-Cc: intel-wired-lan@lists.osuosl.org
-Content-Type: text/plain; charset="utf-8"
+Cc: Suren Baghdasaryan <surenb@google.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Chuanhua Han <hanchuanhua@xiaomi.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+	David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Barry Song <baohua@kernel.org>, linux-mm@kvack.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, 05 Dec 2026 13:07:57 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] idpf: empty descriptors still count hsplit_buf_ovf in
->   idpf_rx_splitq_clean()
-> --
->=20
-> commit af024d94ffa2c65eeae02d75ee9e7e6166de24ad
-> Author: Kuniyuki Iwashima <kuniyu@google.com>
->=20
-> idpf: Avoid double recycle on empty packet in idpf_rx_hsplit_wa().
->=20
-> This commit guards idpf_rx_hsplit_wa() in idpf_rx_splitq_clean() with a
-> non-zero pkt_len check so empty descriptors do not double-recycle the
-> payload netmem.
->=20
-> > diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/=
-ethernet/intel/idpf/idpf_txrx.c
-> > index e3a68b4e97d59..c4fc046b041a7 100644
-> > --- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-> > +++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
-> > @@ -3699,9 +3699,11 @@ static int idpf_rx_splitq_clean(struct idpf_rx_q=
-ueue *rxq, int budget)
-> >  		hdr =3D &rx_bufq->hdr_buf[buf_id];
-> > =20
-> >  		if (unlikely(!hdr_len && !xdp->data)) {
-> > -			hdr_len =3D idpf_rx_hsplit_wa(hdr, rx_buf, pkt_len);
-> > -			/* If failed, drop both buffers by setting len to 0 */
-> > -			pkt_len -=3D hdr_len ? : pkt_len;
-> > +			if (pkt_len) {
-> > +				hdr_len =3D idpf_rx_hsplit_wa(hdr, rx_buf, pkt_len);
-> > +				/* If failed, drop both buffers by setting len to 0 */
-> > +				pkt_len -=3D hdr_len ? : pkt_len;
-> > +			}
-> > =20
-> >  			u64_stats_update_begin(&rxq->stats_sync);
-> >  			u64_stats_inc(&rxq->q_stats.hsplit_buf_ovf);
->=20
+On Sat, Dec 5, 2026 at 12:11=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+> [Severity: High]
+> Can calling try_lock_next_vma() under rcu_read_lock() run synchronous
+> __mmdrop() inside an RCU read-side critical section?
+
+Only without commit 44926897b6c2 ("mm/vma: drop mm asynchronously in
+vma_start_read()"), which this series depends on, as the cover letter
+says. That commit is in mm-hotfixes-unstable, but not yet in the tree
+tested here.
+
 > [Severity: Low]
-> Should empty descriptors still increment rxq->q_stats.hsplit_buf_ovf here=
-?
->=20
-> When pkt_len is 0, no header buffer overflow occurred and
-> idpf_rx_hsplit_wa() is skipped, yet hsplit_buf_ovf is still incremented.
-> Moving the pkt_len check into if (unlikely(!hdr_len && pkt_len && !xdp->d=
-ata))
-> avoids the extra nesting and prevents miscounting empty descriptors.
+> Does removing this check introduce a 32-bit wrap-around regression when
+> data->next_addr exceeds ULONG_MAX?
 
-Indeed, will update in v2.
+Yes. On 32-bit, an addr above ULONG_MAX is truncated, and the new code
+returns the VMAs above the truncated address.
 
-
->=20
-> --=20
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205124319.22=
-64197-1-kuniyu@google.com?part=3D1
+--=20
+Thanks,
+Chuanhua
