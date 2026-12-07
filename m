@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796681332;
-	b=AFBFvfRSAY4hg5DCMsSsF8PLOYgIxnQFSPz24EqOkb7oH2OLhGbqrodEP8MgkE5OdnK/
-	 r1qIcMY9n3lUZ+oDQi246oF2uDFb3fmL+IuJsOjgwHA9TqoUOJxR3a1lPLBiuKZAuqafc
-	 u5ELI8wAF1NURqxPKWxYnzijNGDL6sslgxU4ttgGhmaO0TGEkg4L/P5QSXxO2aY2UFJ2P
-	 IsJGvCEflBJJCwz5Tq25DRdyRQMl8FBK0JBiSumuSjY+elFIayOU70/sLHGO789rIZz00
-	 DezXxTKR1n9zj8PN55XiBEM2KyqjzCI3Gr3DG/MJ8Mu84cdAAziIDug4iW3ECKa0Xlw==
+	b=c54VuHSAFrHcELRrHEt/VbB4LFVjMbGB54dva3svFtOohkL7R7edwQTqKBKlFcNWsg32
+	 t/+E38g9KtdMqr1/aD84H8AfBVgB6NZLRJ+afmOX5EBCgYGSO31yfTtmzoKJTBnnZyisE
+	 lQOwGYqPU31+FtMQ3zQ6cKStPGu1ON1n/5dMmNZE1LBhmLgTyj9za5+SBc2PyiSOPs5jV
+	 UtqtiOlVpbRr8ibs/An2P7UsjBoqbmIkydEdXhlmYVunPyfL76jXlJGjGDgFI13PBxQqT
+	 ApS5Wp3kI9OehWicu7noBRkLZqqyyJKy1sCSKhrVBD04aBd/qt3bKMEBxUiFbY3UdYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796681332;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Nry7ruxWyxU0sVITwjQCO030IcT4UI9i5LP+uZYk1gE=;
-	b=MJKKL7RxaTCx5aH7lgl7aOKop9V17bKkscMsz4jDMNZuwbUbrY9Y2uGkLCVZ6/wuw3SC
-	 3Cx3WXRHJNViLpW1KuDdfGvT70mKiT+XbJ5/1gxNbLgcfVG474uKJ73BnglWmiJCRpy39
-	 N0BvfiSYhXWIw1yc3YZeHxgHjvVrk7SV4b27vYMqKzSajc6i4HmuTyvT2HgJU7NBvlRQB
-	 RfmwU6gqQSTMjJisGZ7hyJmoaoirGwmUic61/4fzXi83h++eqJyLyc31ITW5d3wDxgbAM
-	 D/5guJdhxt+Bhx0dGQxyob88gf0SUic8vrEVCODvdoHQ2I4nMkovWFKpa27uoVhbOGg==
+	bh=chg2pQdbIICD0N0KmE7R9sZ0cP1m1koH/5ekPOI+cbQ=;
+	b=q62X9HVOeyUDZbuXkB6PCg3fiexPVdtL8e/FMfYop5k3XmATvNky0qL0QiurujK+wXjS
+	 0qaOFANuwiL+rfLXViWxGX/LUM5sECn4fr1+Dz/YoG1nC0YKO3ttkCZf2mDqMxqRSDyvG
+	 jMlJNHdJTQYQEqa0oFAZmgOiSl6EABMF8qpUOGKIKoa3lqHYtY9qBFka+IDFY5uymWmD4
+	 HXRKQsrdPs++4fJFdTgAhS3igAAXQBFEtrYW/6x4flic+9WqpiEp6at1Wqky/Yn0DjCis
+	 ZQHFGEIcNSV3jhc5JjFDYBeK8Nk/f33112W91n0N/VwWwXek7+cRkOvJXdupRXTwTIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=mVu0tt8v;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=fgH5j2GL;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C771B606A6A5;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB2FA606A6A7;
 	Mon,  7 Dec 2026 22:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C771B606A6A5
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB2FA606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=mVu0tt8v
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=fgH5j2GL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1796681325;
-	bh=Nry7ruxWyxU0sVITwjQCO030IcT4UI9i5LP+uZYk1gE=;
+	bh=chg2pQdbIICD0N0KmE7R9sZ0cP1m1koH/5ekPOI+cbQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=mVu0tt8v/dyrS2Re6HDfKh2MqaCt1Iz/u8hL5fVRMe1pFojXt7yRBaJOuz+WwY5F4
-	 Jaj/U01d46xKKnT5B1cz/aREr/UyYOKBvyk/lSDmQMdzSpG4PaqsgLROxcjtED+rvD
-	 ko2NdtynNwlNsBwDSmXnQKh/qbT8UvEsyISvKcHrmm4obdrOcJb9sxaySLmhsB1KL8
-	 iW0pvA+5jQot3PQLhXasKVrEAr2ZCgkn72IMCMDZMvQEpUXaVKc3Ay7lk7Z4LOgMuV
-	 VflaTp9NxwCSiuMMWaAYH3SfGniLFBlhR0WQkaUDPgLvAvVufaRNdwPw9VsI4/5jAS
-	 y0YkO3BRtf2eg==
+	b=fgH5j2GLvVE8skoYleBgb8K55TBCS4ZQlD/7BpdUvQOHg9BUcd5xoZNHIgbG6/qWl
+	 L8VhPnbpi3hAveh4pliLaAH9qvXz3649cwD0YYa2SpoNV4sZXlQi05cfCnp+Cpur4e
+	 f2kT7VmxELiCxsLZDLXzPhdod2AcGSN4u38SQhdoC6DOh4mK3LxME30RvDoSc/DHs7
+	 MdKn3JK8zU0S78KeSRePR47fIw3+nXkhbfdK1cuWa4sE5iS75MbKPuYqv96u458PAa
+	 1g1YyIHy9z6p9g0f0UO4wS7dJnouJ8z/Y8FH5eLLvm1/ns1YDQOMqtt8qAyWQlGqz7
+	 YSvjhaiWnUPLQ==
 Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jjx7x2pylzbYP;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jjx7x5cLpzbYR;
 	Mon, 07 Dec 2026 17:08:45 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v14 28/39] sched/deadline: Cancel the replenishment timer with the parameters
-Date: Mon,  7 Dec 2026 17:08:34 -0500
-Message-ID: <20261207220841.513911-11-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v14 33/39] selftests/sched: Test parameter changes in deadline_bw_test
+Date: Mon,  7 Dec 2026 17:08:36 -0500
+Message-ID: <20261207220841.513911-13-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-248271@kernel.org>
-References: <cover.1796296313.git.mathieu.desnoyers@efficios.com> <a964d363f461144804e77eacf4f137ef295041fc.1796296313.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-248271@kernel.org>
+In-Reply-To: <sashiko-outbox-248315@kernel.org>
+References: <cover.1796296313.git.mathieu.desnoyers@efficios.com> <79fec47f037759dc9473351f7f718bb6f570a6a0.1796296313.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-248315@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -71,46 +71,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can switched_from_dl() wipe the deadline that dl_release_params() just
-> preserved for a constrained-deadline task?
+> Should err be checked before slept > 15 * NSEC_PER_MSEC here?
 
-Yes. The block that clears it is the one that resets a task boosted into
-the class. It tests dl_runtime, which the release has just set to 0.
-This comes from "sched/deadline: Keep the deadline of a departed
-constrained task", not from the cancel of the replenishment timer here.
-A task that ends its job with sched_yield() reaches it. In v15,
-switched_from_dl() will test dl_runtime before task_non_contending().
+Yes. v15 will check err first.
 
-> Can a racing inactive_task_timer() call dl_release_params() a second
-> time and wipe a constrained task's preserved deadline?
+> What happens if probe(NULL) fails and returns -1 here?
 
-Yes, when the CPU of the handler stalls before task_rq_lock(). In v15,
-dl_release_params() will return when dl_runtime is 0: the task was
-released already.
+The case would go on with a wrong value. In v15, it will be a failure.
 
-> What happens if dl_task_timer() fires before inactive_task_timer() on a
-> departed constrained-deadline task?
+> Can wake_after_deadline_shrunk() operate on a stale TID when set_deadline()
+> fails in shrink_t()?
 
-dl_task_timer() refills the task for its next period. At the 0-lag
-time, later in that period, the release keeps the new deadline with no
-runtime. The review of patch 8 asked the same, in its second question.
-In the v13 review, I answered that a task that comes back before that
-deadline runs in that period. Since "Keep the deadline of a departed
-constrained task", this holds only if the task comes back before the
-0-lag time. After the 0-lag time, it has no runtime until the period
-after. This errs on the safe side: the task loses runtime, and the root
-domain admits nothing too early. v15 will leave it as it is.
+Yes. In v15, each thread will clear its TID when it is refused, and
+the case will check it.
 
-> Does cancel_replenish_timer() handle a dl_task_timer() callback that is
-> already running on another CPU?
+> Should constrained_after_job() return KSFT_SKIP instead of KSFT_FAIL when
+> cmix_a() or cmix_b() gets -EBUSY?
 
-Not always. The window does not come from the cancel. A late handler
-can wait for the rq lock while the timer is armed again. "Replenish a
-throttled task boosted while asleep", earlier in this series, lets that
-handler refill a boosted task that sleeps. If the task is then
-deboosted and woken before its next period, it runs on that refill.
-The task gains at most one runtime. In v15, dl_task_timer() will return
-early when the timer is queued again: the new expiry handles the task.
+No. Bandwidth that an earlier case leaked also gives -EBUSY. A skip
+would hide that leak. So on a system with limits below the defaults,
+the case fails. v15 will keep the failure, with a comment.
+params_swap_overload() will fail on -EBUSY too: it skipped before.
+
+> Should reenter_pi_blocked_in_gap() skip on ENOSYS and wake the main thread
+> immediately if FUTEX_LOCK_PI fails?
+
+Yes. In v15, the case will first check that priority inheritance
+mutexes work, as the PI cases do. It will skip if they do not.
+
+> Can the 2ms grace window in rr_t() expire while T is still running as
+> SCHED_OTHER, causing a false failure in reenter_runnable_in_gap()?
+
+Yes. In v15, rr_t() will record a run only while T is a deadline
+task.
+
+> What if the main process stalls past start + SW_SETTLE + SW_WINDOW before
+> any loop iteration sets t0?
+
+The case would measure from 0. In v15, it will skip if t0 is still 0.
+
+> Does skipping these post-case waits when debugfs is unavailable still leave
+> random_mix() failing after params_swap_overload()?
+
+Yes. In v15, without the totals of sched/debug, run_p_cases() will
+sleep 2 s after params_swap_overload(). A and B end as tasks of 1 ms
+every 100 ms, with a debt of at most one tick. At HZ=100, they repay it
+in about 1 s.
+
+> Can these pre- and post-case sched/debug reads be combined into a single
+> pass and guarded by ok?
+
+Yes. In v15, sched/debug will be read only for a case that runs. The
+four waits will be one wait of at most 10 s.
 
 Thanks,
 
