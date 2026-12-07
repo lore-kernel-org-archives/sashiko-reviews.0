@@ -1,94 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650504;
-	b=AlGnB4LWDfrBhLHx+vskMxF+ooIkis7VkvuQBONvwxCyjAPqip2KY36CzQbCT6C7uFnJ
-	 oArQcgtGefG5Kr2NSuIjHbPgAD5LCkTrAZKiMi3qCVpTtMO3eLJM9t0drJpEv41kJ8Eji
-	 KRfFQgqmKpV9WnLTICK8SJP+zzZucMSlABi0QKdrTT/Bffg8iy8pSZt8CKr9/l0aieMdb
-	 /i8ePaWMLB0frozTx6RuQAJMGuA4WLqDpMRlvjynXH6uVzZ7wLYCiZDFkFy60omcH5hT+
-	 l30EMQdQI6HO57nzK2UMAnDc+2fTbtcoe3BvFktbiT/rWk+hmxlc4dSMC1xbfQtb6Qg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650504;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796651924;
+	b=LAP7wJk+97uplz0HXe3HcS9Q5wf7HAYtW/UbvXYcNZGhzJelQ0/dPlk+F2fa9O6oO0g8
+	 34KGbvfk4iorZ1njyFuaRwV2pakWl+Q13Bff0VbeSmW1hkYyvSEmxP7+wqk7SIuZ3B1L8
+	 UiYDsu30aXfnCq/9plkjxKrJLyj+JokwA8Zql455yyw475R5JvLz+uIOgfWkmKpJmyJLh
+	 mAhAlN5daypMEu53UR6xr41Iyv9p/ysLC2zqMHNJiXw86NfluvS5TZyLMsvMt8xAyDg7s
+	 MF4VxWQuvCNkDz9r4SH9plWt5kqm9cPqFR8ZaVeJvoNhtvOjNozg2WtJ9WQBZh9jZiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651924;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jSpTKKLMz/9/a7tObBskb76YEpArNixWrJQ51XgU+6o=;
-	b=dyWPrsBLPNHznXr2vMlRUyN8hRyNEUrBR/lds14GIsWj4a/FM3LkCmg4Qj8emz+NtY+L
-	 jtQQYnPsJ66DB8zXbNBg30Fewv69166205t/swNdbp1NrMNmc4ZSn0Hj+TjcZPtCy8fo/
-	 QyrQKeKzbvenGN0HDrNquaqy7/jgMeOD1noGqRbnLJaKhgJr+E55PmB7+tdWbSlgv2t4t
-	 0L3ZrDins9Z52y9Irs4lXcQV0Ru0iF4d7h6T5+4paD7gSXeOK1KEUmodCrYqJwFim1Oiy
-	 1OV6O/bVaPn3xO6FpTcZhmKoXUDCwCKVuLyvaYhOkXhrvaNvTeHzQSLGRgBkn/z94bQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rw6Nzd9K;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=aOwBWLXG7f9sJnPI4nbMhyLDnpAEDOs8Xjxk1h8VWjU=;
+	b=MuMAKlCVMKf77by7rxUAAxmo++PqbOj0jS6GyBXAKYAy3+wBDY1WwxljzkzBAPqMcgbS
+	 woDFXKa3JkX0/jKmMJo6vRbEJO7lTKVaZjXDj8KcEyspNoj8E+BNBZJ+vgWdk1nEHf9Sg
+	 SRHt+mQZoq9EeAzNj49kQ5KZYoGFM6S180eDQ4IMpqWLleMVrzw/Paq2GFu6JdaiMIsFw
+	 Q7USOKB0UQyees4snVs5oUc6DwHJtq9y1LmJI3AlDHd7scsu1QiBDmRhSplqEBnfXs0QL
+	 yvMNgpJfWC2PUnVQkTfnxdnzonkB5EQqsdmd0z7dCQaPJ3dTmkKJupbavQhLkfcb+gA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b="S/eoGF6g";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31DF5606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 13:35:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31DF5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5B2606A333
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 13:58:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F5B2606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rw6Nzd9K
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f02ee04378so29967205ad.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 05:35:03 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=S/eoGF6g
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso7063514a12.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 05:58:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796651922; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bczAK/u5VIeWzOsIigBg8E1qrINZwBibD1IUGFQXQLjT06yxNC2cFlXByiJA3Qyxkp
+         IlUd3jk9A0yKtYamtaYqPtxrxc/Kr0lRjFDnwrm6qqEbZ2v4clLk368dA9QrrdQ7nJQy
+         rI6kUqqVTWnHEZqaUHsXCXIEMf9+ALf+B073C+4+um1hs8zoZZToF5Eh+6E3B2xwsHKo
+         /dePWIyVybHGyYqXGgv0J1G76pD9a1K6FxAJ6oZZHrlMWEbSe+Tj9f/oXXa0cCJVE350
+         yBhb4PtGlbUL/wSaPSYmaLvbToA6/h6Z97BQ01R8f9Ri9nJiq+bWRlgIYwP5XLxl1Zyk
+         UJBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=aOwBWLXG7f9sJnPI4nbMhyLDnpAEDOs8Xjxk1h8VWjU=;
+        fh=Si6J7aZSpytN8/EYrRjJiKUNQaMN86j+Ompq0+idjHg=;
+        b=GimE/FtTOsBZ04OBmDmGrImcooM89NHEeCAUqAtU0F/bYftdZe/PH6NJv6GgvMwAx0
+         Rkpa1TjB6aIFX8oBDBAcOnCdEJP3cbcMHlKStE8lr6tgTFIeEQg+MphohS2CAq9kB1hX
+         WqNOFYrB+BXGRSvaeJosmlWsjMrHhDcFjyepBajpHahcEcjB9S9cubt70Kni3iaweg6f
+         cA0HURqX61DaE/CgZM/zsy2+vIIxPW6tI3q2xXdp8nO722agGhVdMkGqTCYJ9qkIszw8
+         +Pm3f0h/Zs+0AmeWLDvBhsmpPP3R5kNxdslR8RW8ZAYE0EhEKib8umhjbwiayC0aEfmE
+         1wSg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796650503; x=1797255303; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jSpTKKLMz/9/a7tObBskb76YEpArNixWrJQ51XgU+6o=;
-        b=Rw6Nzd9KSsJQ1RqeJqUqf4f2YqvhvoR8vhfuhbRC8be5Cq015v0hknBiXqkXqhLEdx
-         nrnk3RCBUWoH3VmW6xGqW1r/Gm3B9zZEDHF85UJ7IfZIXTFsSl+SgVZhY07YGyNOhOoe
-         3I+I8bsFgDFshMxg2pQaRMxzuOYyupIHrcxrdIWK/sbE99Dbp+Jn3BTiApf3FVSntj9v
-         TNc1DEyq1yzH2wNPpc+OmrzuWRr+5kH0jiXl3pHaVe/UDPUGiIyMJdBvOsWMobDe0pum
-         a5zGnlzY6gFLqWkDW48L9pXcllViIYM/vDHcHUlygAzAghfMKgbG5E9e25iarTh5A4+s
-         raWQ==
+        d=iiitd.ac.in; s=google; t=1796651922; x=1797256722; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=aOwBWLXG7f9sJnPI4nbMhyLDnpAEDOs8Xjxk1h8VWjU=;
+        b=S/eoGF6glamjeKG2udJG1C+YAogk5EJn8htkY7/jsJ/+Rv5HRuvZH1nedQWC4kXPRh
+         l6Yow5Sw1XdecD410oV9C08V+TlOrAjWB6daNd3DC6yEM8kh1UqHfyJQvpJQmtkofzjT
+         6RV63w4cE8n2WuQ0HHpAJ5YHVpUSW6ZMCrFn0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650503; x=1797255303;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jSpTKKLMz/9/a7tObBskb76YEpArNixWrJQ51XgU+6o=;
-        b=daJ7oCagZW2F4oj978gztcoXOnLgyZVNSlNh0EN31KeyIUVOzZX7+WJslgSyvITs4+
-         TgVo2AZjvrMGkLUuNHTus7l/LlWBMLLynpUmd2YGclD8Jwd4Y8K17C4gcbk/GBK8KhK1
-         xW7OVGj5vSEJyCBCgUQQAAOltQkQl3RwU+XpowEBT1ModnKz+K+4OcndFVSUR/YdJCqE
-         6ncNRirdL7ZuwaBTKgwTt482OINDlGjD4L3kfV9REEhRmBXsFQmbVg32UpFyOvaBjT0u
-         JnW3kJuy6agRkpC2ML/jenbxTED4VbG+zY07Ggi2FvWazYlcahAFKpdwWTrJ21KwncfO
-         904g==
-X-Forwarded-Encrypted: i=1; AL+hErEy0goMMApVA9IVs5IgcEloX38/PTob9prgXVeWF1XSd7ccNc7aJzOio3U2el7Semy/QK7WZBjvfnL9cRN0OiM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGTy4vCBi46vrnm5dof/6o4WP6xA4CS6qojj0tDqk0rDfHOGX0q
-	Fo9KaWdjl6KIflvT7zeEpUDiUULHqIS7THJ2LTZDlB01JyIiSpWDoDri0+C9YJBfYZw=
-X-Gm-Gg: AZFdTZdbViUBTot2CZZJZ07gT7lTGujfFN6dTInLsjGB1KVvEdDvkguNxVVoVJk5vkp
-	ZTNrGOYHNbvvGGYjFpwjNDmh0HDdso1ksHTkdI4xLmOJRfmXjcv3iTMXoydEbbAZl6ifs23ek9h
-	KOLio4kHISOtYRRFSjkEqSPy4/1/kq+cSEULT7ZC76uTZHKrCPMvKORBIMHTUt/e5u/x+Nm9ndz
-	yX8RykQwEQiKjWz+xPp9+6vDRE9mCIgv9pnpTeCxOlq+3Eb5ySbLYwfrwdkzi6bk9P3FS5SOja8
-	jecVo+V/Zyyh51ObeJ/ijgYtg04mQrpVjBwwJt0tVOKUX/EMN4b5bkXlWcCxYhCfiCBn7DciKUO
-	2EF+rij5FOUfMcNaawSwSgimGxbLCJZm1zUPgd2yA9+jfITKEUYFWmUV6RjqmhqhFrM3J9JSuef
-	TSxjw+3iEWowLayDcyuUyC4mQv39R/yhWkVBZlxhVHAnVLK+AR4MrGjsBW7MVrwfrEmGq//+JeO
-	hQ1aCjiRu/3iVG8RTSRh59cZKKc3/sdHlviMksvCKEgL5gSk6h89ELyxxRZEw0f8Ri6DmUXtCiH
-	I64pjwt/X+I6uKeEok9OwObMKGOZ/hNjM7Twxs4=
-X-Received: by 2002:a17:903:b8b:b0:2ed:fd82:e905 with SMTP id d9443c01a7336-2f1ba16eb86mr107951575ad.31.1796650503203;
-        Mon, 07 Dec 2026 05:35:03 -0800 (PST)
-Received: from arch.localdomain ([152.175.35.65])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c0f1sm51307335ad.30.2026.12.07.05.35.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:35:02 -0800 (PST)
-From: Jun Yan <jerrysteve1101@gmail.com>
-To: sashiko-bot@kernel.org
-Cc: dri-devel@lists.freedesktop.org,
-	jerrysteve1101@gmail.com,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v5 RESEND] drm/bridge: analogix_dp: use devm_phy_optional_get() for the DP PHY
-Date: Mon,  7 Dec 2026 21:34:58 +0800
-Message-ID: <20261207133458.440966-1-jerrysteve1101@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-252168@kernel.org>
-References: <sashiko-outbox-252168@kernel.org>
+        d=1e100.net; s=20260707; t=1796651922; x=1797256722;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aOwBWLXG7f9sJnPI4nbMhyLDnpAEDOs8Xjxk1h8VWjU=;
+        b=NSprsa8i1ejku6or4mWRaCghuUI+Fn5FwHqU8GdflMa2SSFhaUTAl82Fwl/DTHVDuQ
+         3c7xdsohiYPLiHLvWjWrQ/5H5nw3Ef/0q3XSbLOKaKB6yBS+K1+LdpJ38gH6c1Fdx/Uw
+         WVMZ/xkmPZW2segxrpPUjnxSKsmg4QV49SCUCJiBo9ikzearRMybc06HCvOMJ+kQCorP
+         S3B3jHosw+9wjQddduWNsljBn36AI31xT5J1OckrxR0yrfqrsPp+Gp0Bd3rb2gLoNXOM
+         eIlTqYbF1qJnGJjo2v5wW4llwP/7e/QzM6O/I+ejKA8OgmJgD9yMn10pg61t7KBk5FGt
+         HIoQ==
+X-Gm-Message-State: AB4q+uG15hmPfHALqwRQspM6yaxOTGrXiQZEnOjwtQM0oFb+eWKxC6Z1
+	CwwJ78XrjeKsucuy7YhKQYsSAikU2yp3c/OMq0ZaqhNqcKzcUABRj46VNnLNoJxZGx7l3Wf0YXo
+	DKnRj2lPVYiD7nLvN5YPu3jfpE9Ecm5C+SwafJZM2jC/Rrk5+m6YUiyWjb2qo
+X-Gm-Gg: AZFdTZdUxaDhU09pTW3xbAEiB+E9EW0o/QA2e5Qay3xYPUc5e1Tdl2UrQGqzfbSaRG2
+	k2Ree+cUg4df8ya5XLvt9TFz39fVSxDWKLnbPiWtRetrthiUPEAvdHwTpKfOgsBkM4HYrut9m9D
+	Ui4uyD7unJw9pAefDLhrAI8q1aebrixAHZjIIq4XGniH3EAhXQtmcEUpRx2/ZcuVeAKHHQTPYtX
+	sGGpNtuWQMLpHInPMsITXgd5+vTgCAnYUy6M9Nx+lGOeJpGrbRIyr2U4Z6W/PVrQQPW16jllzRE
+	ok1gxyz5463gpko2IF5OcUcbdhotmjUyP1y7mMdA6UczVP4OISYShvIDqP79INvQbgEmEuTD83G
+	cyB29YxjZTWCaow7cz3vCRB6YeWnwRz5aos2H3+fFtF6AHFxm/2cuf/FNf2JKgv3abEOYZaRA05
+	a62mNuHAtuAbZy7uxZhdE/ELTx8dWb2D/gwiFR7LhPiBLcn+VaV083BVCsdUoVPI6BycpefQGQX
+	U2M
+X-Received: by 2002:a05:6402:1596:b0:6b5:8c7c:d540 with SMTP id
+ 4fb4d7f45d1cf-6bcc0c63336mr5878182a12.13.1796651922072; Mon, 07 Dec 2026
+ 05:58:42 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -98,36 +102,94 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207112652.2350490-1-piyus@iiitd.ac.in> <sashiko-outbox-253946@kernel.org>
+In-Reply-To: <sashiko-outbox-253946@kernel.org>
+From: Piyus Kedia <piyus@iiitd.ac.in>
+Date: Mon, 7 Dec 2026 19:28:30 +0530
+X-Gm-Features: Aa3M54rf2Cr_mP7Fn9HSGClx3riQfWDqkuKNHAwR4tAAIIhMO0SW3AuU3s-LZF0
+Message-ID: <CADq=QSytH0KmxhcVYmMK6F1g1rmx1yaRutUvNAeiFHpWEj9Caw@mail.gmail.com>
+Subject: Re: [PATCH v2] ext4: check a cached xattr block before comparing it
+ for sharing
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Sashiko,
+We submitted another patch as suggested in the review.
 
-thanks for the review.
-
-> Is this comment and the commit message accurate in stating that only
-> RK3399 uses the built-in PHY and that the other supported Rockchip
-> variants describe a separate PHY?
-
-It is. Note that commit 2ebbeea89df4 ("drm/rockchip: analogix_dp: Add
-support for RK3568") only adds driver-side support (the chip data and
-the optional avdd-0v9/avdd-1v8 supplies); it does not add the RK3568
-eDP node to DT. The DT node comes with the eDP PHY series:
-
-https://lore.kernel.org/linux-rockchip/20261114083339.600986-4-damon.ding@rock-chips.com/
-
-and it describes the separate Naneng eDP PHY:
-
-	edp: edp@fe0c0000 {
-		...
-		phys = <&edp_phy>;
-		phy-names = "dp";
-		...
-	};
-
-So RK3568 is not another variant using a built-in PHY: it uses the
-separate PHY exactly like RK3288, RK3576 and RK3588. RK3399 therefore
-remains the only supported Rockchip variant whose eDP node has no
-separate PHY, and the comment and commit message stay correct.
+https://lore.kernel.org/all/20261207135714.2574316-1-piyus@iiitd.ac.in/
 
 Thanks,
-Jun
+Piyus
+
+On Mon, Dec 7, 2026 at 5:23=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] ext4: ext4_xattr_block_cache_find() fails setxattr on
+>   corrupted cache entry
+> --
+>
+> commit c57e19c1038f7f7c94c5c825cbdd28b2e08986c8
+> Author: Piyus Kedia <piyus@iiitd.ac.in>
+>
+> ext4: check a cached xattr block before comparing it for sharing
+>
+> This commit validates candidate xattr blocks returned by mbcache with
+> ext4_xattr_check_block() before ext4_xattr_cmp() compares them, and marks
+> newly written xattr blocks as verified.
+>
+> > diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
+> > index 277731c424a09..5de5fd687c4f0 100644
+> > --- a/fs/ext4/xattr.c
+> > +++ b/fs/ext4/xattr.c
+>
+> [ ... ]
+>
+> > @@ -3196,7 +3198,22 @@ ext4_xattr_block_cache_find(struct inode *inode,
+> >                                                (unsigned long)ce->e_val=
+ue);
+> >                       mb_cache_entry_put(ea_block_cache, ce);
+> >                       return bh;
+> > -             } else if (ext4_xattr_cmp(header, BHDR(bh)) =3D=3D 0) {
+> > +             }
+> > +             /*
+> > +              * The mbcache entry outlives the buffer: if the buffer w=
+as
+> > +              * dropped since the block was checked, this is a fresh r=
+ead
+> > +              * that nothing has checked, and ext4_xattr_cmp() trusts =
+the
+> > +              * value offsets.
+> > +              */
+> > +             error =3D ext4_xattr_check_block(inode, bh);
+> > +             if (error) {
+> > +                     /* Do not offer this block for sharing again. */
+> > +                     clear_bit(MBE_REUSABLE_B, &ce->e_flags);
+> > +                     brelse(bh);
+> > +                     mb_cache_entry_put(ea_block_cache, ce);
+> > +                     return ERR_PTR(error);
+> > +             }
+>
+> [Severity: Medium]
+> Can returning ERR_PTR(error) here corrupt an unrelated healthy inode
+> under errors=3Dcontinue?
+>
+> On an in-place update of an unshared xattr block, ext4_xattr_block_set()
+> modifies and dirties bs->bh before calling ext4_xattr_block_cache_find().
+> Returning an error here sends ext4_xattr_block_set() to cleanup: with
+> bs->bh already dirty in the live transaction.
+>
+> With an ea_inode, cleanup: then drops ea_inode's refcount and frees its
+> quota while the dirtied bs->bh already records ea_inode->i_ino on disk,
+> leaving a dangling ea_inode reference.
+>
+> When !ext4_emergency_state(inode->i_sb), should this clear MBE_REUSABLE_B=
+,
+> call brelse(bh), and continue scanning with mb_cache_entry_find_next()
+> (matching ext4_xattr_inode_cache_find()) instead of returning
+> ERR_PTR(error)?
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207112652.23=
+50490-1-piyus@iiitd.ac.in?part=3D1
