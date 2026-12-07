@@ -1,78 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.122
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796660974;
-	b=rD5qBGimWwad7DJxghF+f3YvgI2wEINPr38WsZZwbDbXC26Bjah35ZlxWE9n0IaHsiWC
-	 uo430q8LIwrOTSuGQIHmlUqalkfy5St6Yhd3uFmDoA0jJ+BnTL+etvrFOV0zaaWUFoefz
-	 onpix3I1+0ydNaIB6TO9VP+QlSECStBr5HgUqDiCxFkAqMgtrrgEbNGH5ozU7jHyaGSbp
-	 7wzrTnEW5x96Bruk4kEleEp8vwpbg2h4b2WHStGO6ZHRAYe0Fw3oEzumHi3nzBejowXdu
-	 OlER6O3S4SlvMo0V0Kp64QsvcKV7t+AoT1b8J4NSQFpURBuGiDQHEzLDREyemaF+zcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660974;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=leABeFMGC0/5nh4sSztRERlsc8JLxPulrY3QPnUXq0s=;
-	b=Vxiyby7Uxz64ATjp5NPk+6sUy2jDmHR54fFfiGEMyUHHq6bknQf1GRcCjF+QGuTLFZ7R
-	 vHPkam9UezxFAHvO5P4nsdsjXxdu55xhXjkZOyMkaCg2w2vuVekFQyKLEjFZa9ff1dc/P
-	 XJd2h2U66QW3WMppXl8dUuhX7PuJ8KCg4dDNJSZS3shgscYRWjfS0mHclEc7xxmjrZect
-	 xLn0gzvtP/9SRkbIDp56ptF6dn2KhfSh1mbijJcD4OOridwuYOrhCGmQR//72bmzwM7w/
-	 aQHnvHyXravBfCUfGm6tCwUyzGJASc8EyvQ2Uv6ifUlap64fZ3le12TQPcOUIWIIkTQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=qvXNwRAn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.122
-Received: from sender6-pp-g122.zoho.com (sender6-pp-g122.zoho.com [165.173.180.122])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E1B606A322
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 16:29:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50E1B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796661152;
+	b=bUwNBe2wIxABHoRHSu+GY0X/CBEs4mPD1zg/ioehjupTrkiBY5ojRJfuO76QeKP36+LP
+	 Ec8KsqvDufEnOdepNVXjBl4P6NGXdNsSk86jT07EWuePgMuFE6ff2cjgT68TZf6B20MFV
+	 AdAL1CG+UtJjMzOUMC2vJrytAXndjf7+rBO9+zLfK9fcZUYNmXLhPvAq/++TSO6PxKy5B
+	 0jGIcjrRrQNOJOxwRowurY3qOE7mPSpUQd3d3yVbDx1eDdPQZ+ZzktLG7oUo0yJquNFQ4
+	 0ZRmCiWNkv8S1fsGSKRcbFHy/sX+FPP8+yrPUpEFWB4jGtB+3o2JB8M/BmtrKbnfuiw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661152;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=bm+NI4rSI5KfDu3B35Bt2Ha9pZbSYjJIRsI3hp7Pncc=;
+	b=Z4yvvmM/V+vPQdVhTrPZv06NXG6WJT2krgYTNf5iboDw5oMV0D7E9jQrfaRDpoA9FKR3
+	 4oWk9LkRvTl0VfjlyO/MYGqiANf1Wv+DExMY1w9oSs2E//m4zcTN4j7nkZBz7/+rNYyMZ
+	 1R2c+J4PLrB7AXoiOLARBhbEW7ugpMlBJyBXYKoYWj0TFxvaIQkS4XADgRuNU41tJE5Kn
+	 1bjHt6jpyUgNvc9YrM1WmTJcN6PopK8oYq1Dr1Feae1Rxh37P8l3l1F9kjK8PhbqOEady
+	 Lnr8MUZbQYUzbHRB5LEGHgexmYXlqDpn6dCIcWdDBV/nN0RL5gu1Uvb/TIkNCjwd8/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=txxZUVgK;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 59954606A31D;
+	Mon,  7 Dec 2026 16:32:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59954606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=qvXNwRAn
-ARC-Seal: i=1; a=rsa-sha256; t=1796660963; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=PXuO1DcqHEq7EZE/eUszYfzzdABnA2n5hII6njDKwJQwYwMrCJjR4AdfiQ5KCoGkWv8mfC+lGrC0chxXtTOxWOKhc8gLEEfOmC7gUoGZloOgbG1x1JFQUOESBKPmTA3zdXAt/G++XONyflf5LocIlyjuAepeB4cYZaI/I5FdEZw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796660963; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=leABeFMGC0/5nh4sSztRERlsc8JLxPulrY3QPnUXq0s=; 
-	b=AicSfOeDvBYJON/OkqkExP3hEww9p5t7/iDI3XXtjoCo4xMFAnqziXQ4itNsWjb79DPG+ZbgeQ0Ej9n0pR1tXuT3uwFpQQQ75gC2fUIyvGGpEED0PqDyJGcpaScPpspjV5w2bGWZLT5MLVxlcL+SHlIjqqMDrnA7MA3UCUOPt0s=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=qvXNwRAnuNPchsbS/abb++bsR5eVutTDJ3ZWFfBgcG+MG76Os2uxiAXD0wUwE+uSrUu9zQoDfJDglfWPdllLkFZCorJoRmbgyk2d0GR7rj8bti3Cwx9slb76DVqVI7ZO1jQ+Z+o6zZ3SxwnDlbItO9b7L1sX5PYVVoipsV9F9GszwNS4GYKS8vTz/qj/IjLI88voWPlc5JqMAIbb5MF0RtcFvXFVbvelEieJNymYlwWu0BKlXNnhOBY9/xBZXizEaWjSz4nfrp6i7dCImgPP7r3/3NsfL3N7i++QYgXcXP9bc7oy03OWzbRlOKSwg+Vj7sCtTZp+XxN/lPhYM94LxQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=leABeFMGC0/5nh4sSztRERlsc8JLxPulrY3QPnUXq0s=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796660961728609.4871459164775;
-	Mon, 7 Dec 2026 08:29:21 -0800 (PST)
-Message-ID: <c6febb5ce7d0f6d805ede1d793e4a6e6abe2e629.camel@rong.moe>
-Subject: Re: [PATCH 3/3] leds: trigger: Do not attach a trigger to an LED
- being unregistered
-From: Rong Zhang <i@rong.moe>
-To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>, Lee Jones
- <lee@kernel.org>,  Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede
- <hansg@kernel.org>,  Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires
- <bentiss@kernel.org>, Corentin Chary	 <corentin.chary@gmail.com>, "Luke D.
- Jones" <luke@ljones.dev>, Denis Benato	 <denis.benato@linux.dev>, Ilpo
- =?ISO-8859-1?Q?J=E4rvinen?=	 <ilpo.jarvinen@linux.intel.com>, David Lee
- <david.lee@trailofbits.com>,  James Ye <jye836@gmail.com>, Armin Wolf
- <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
- <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
-	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
-	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-In-Reply-To: <20261207-leds-unregister-v1-3-aambrozewicz@nvidia.com>
-References: <20260709101210.104975-1-david.lee@trailofbits.com>
-	 <20260709103011.60FE51F000E9@smtp.kernel.org>
-	 <20260723112813.GA3363113@google.com>
-	 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
-	 <20261207-leds-unregister-v1-3-aambrozewicz@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 00:28:21 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=txxZUVgK
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DE8001476;
+	Mon,  7 Dec 2026 08:32:27 -0800 (PST)
+Received: from [10.57.32.129] (unknown [10.57.32.129])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DFA283F632;
+	Mon,  7 Dec 2026 08:32:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796661150; bh=1si1LIiqNM+WHZ/6KZGCpYMW58vrIjOQkmS1Y0r1haM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=txxZUVgK2Kcbi16uFXG2JYVqmCb4cot6Qf8OVKQ3itqfTkVi4fkTSyc+XHpieX1n/
+	 eIaz08N+FPraW6nBBnIFehEb/6xL0Wm5B1VPxBJIyYRi9TMxHU6+P5JCui3KUoy4cA
+	 zwVgA+e+x7U4zvrr7W2U4h3JsaFnlB8A1OVwWA6c=
+Message-ID: <7fa7b843-9914-462d-8fdb-04c1784f12f6@arm.com>
+Date: Mon, 7 Dec 2026 16:32:28 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -82,79 +53,65 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 04/11] KVM: arm64: CCA: Add basic infrastructure for
+ creating a realm
+To: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-5-steven.price@arm.com>
+ <sashiko-outbox-249773@kernel.org>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <sashiko-outbox-249773@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Adrian,
+On 04/12/2026 12:15, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] KVM: arm64: missing GFP_KERNEL_ACCOUNT for realm->sro in
+>   kvm_init_realm()
+> --
+> 
+> commit c9247832a90b04b03d28464012e13d88047af6a2
+> Author: Steven Price <steven.price@arm.com>
+> 
+> KVM: arm64: CCA: Add basic infrastructure for creating a realm
+> 
+> This commit adds skeleton realm creation and teardown helpers along with
+> RMM IPA limit checking during stage-2 MMU initialization.
+> 
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> new file mode 100644
+>> index 0000000000000..6a8bff1d8d467
+>> --- /dev/null
+>> +++ b/arch/arm64/kvm/rmi.c
+> 
+> [ ... ]
+> 
+>> +int kvm_init_realm(struct kvm *kvm)
+>> +{
+>> +	struct realm *realm = &kvm->arch.realm;
+>> +
+>> +	realm->ia_bits = VTCR_EL2_IPA(kvm->arch.mmu.vtcr);
+>> +	realm->start_level = 4 - VTCR_EL2_LVLS(kvm->arch.mmu.vtcr);
+>> +	realm->sro = kmalloc_obj(*realm->sro);
+>> +	if (!realm->sro)
+>> +		return -ENOMEM;
+> 
+> [Severity: Low]
+> Should realm->sro be allocated with GFP_KERNEL_ACCOUNT?
+> 
+> kmalloc_obj(*realm->sro) defaults to GFP_KERNEL, so each Realm VM's
+> struct rmi_sro_state (over 2 KiB, backed by a 4 KiB slab object) bypasses
+> the memcg accounting used by sibling per-VM allocations on the
+> kvm_arch_init_vm() path, such as supported_cpus and pgt.
+> 
 
-On Mon, 2026-12-07 at 15:04 +0100, Adrian Ambrozewicz wrote:
-> Registering a trigger can attach it to an LED on leds_list with a
-> matching default. led_classdev_unregister() removes the LED's trigger
-> before taking it off leds_list, so a trigger registered in between is
-> attached to an LED about to be freed and never detached.
->=20
-> Refuse a non-NULL trigger in __led_trigger_set() with -ENODEV once
-> LED_UNREGISTERING is set. Callers hold trigger_lock, under which
-> led_classdev_unregister() sets the flag before removing the trigger, so
-> an earlier attach is removed there and a later one refused. Also clear
-> LED_INIT_DEFAULT_TRIGGER, which led_match_default_trigger() set, so a
-> re-registered LED does not pass it to a later activate().
->=20
-> This patch depends on patch 1 of this series. Before v7.4, apply only
-> after a backport of "leds: class: Refuse sysfs writes once unregistration
-> has started" setting LED_UNREGISTERING under led_access and trigger_lock
-> before removing the trigger, and clearing it on registration.
->=20
-> Rong Zhang's series had this check [1], dropped before merging.
->=20
-> In QEMU on a v7.4-rc1 based tree, unbinding a test driver while loading
-> and unloading its LEDs' default trigger module gave 1533 KASAN reports in
-> 300 cycles; none with this series.
->=20
-> Fixes: c3bc9956ec52 ("[PATCH] LED: add LED trigger tupport")
-> Cc: stable@vger.kernel.org # see patch description, needs "leds: class: R=
-efuse sysfs writes once unregistration has started"
-> Suggested-by: Rong Zhang <i@rong.moe>
-> Link: https://lore.kernel.org/linux-leds/20260821-leds-trigger-hw-changed=
--v5-8-3e00d6c4a936@rong.moe/ [1]
-> Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-> ---
->  drivers/leds/led-triggers.c | 7 +++++++
->  1 file changed, 7 insertions(+)
->=20
-> diff --git a/drivers/leds/led-triggers.c b/drivers/leds/led-triggers.c
-> index f16603b5ff4..8cd85f7ebca 100644
-> --- a/drivers/leds/led-triggers.c
-> +++ b/drivers/leds/led-triggers.c
-> @@ -245,6 +245,13 @@ static int __led_trigger_set(struct led_classdev *le=
-d_cdev, struct led_trigger *
->  =09const char *name;
->  =09int ret;
-> =20
-> +=09/* A trigger attached while unregistering could outlive the LED. */
-> +=09if (trig && (led_cdev->flags & LED_UNREGISTERING)) {
-> +=09=09/* No activate() will consume it. */
-> +=09=09led_cdev->flags &=3D ~LED_INIT_DEFAULT_TRIGGER;
-> +=09=09return -ENODEV;
-> +=09}
+Sashiko has a point - this isn't the only allocation like this, but I
+think it's worth switching these to GFP_KERNEL_ACCOUNT.
 
-I dropped this because it was:
+Steve
 
-- needless in later revisions
-- fragile because of existing RMW operations
-
-Now that PATCH 1 has protected led_cdev->flags, this should be fine as
-long as `led_cdev->flags &=3D ~LED_INIT_DEFAULT_TRIGGER' is dropped.
-
-I'd also suggest that, if you are interested in doing so, you can convert
-all RMW operations into test_and_{set,clear}_bit() or similar atomic
-operations (in a later revision or a follow-up series), so that we can
-get rid of the RMW nightmare.
-
-Thanks,
-Rong
-
-> +
->  =09if (!led_cdev->trigger && !trig)
->  =09=09return 0;
-> =20
