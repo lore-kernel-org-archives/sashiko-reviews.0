@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639051;
-	b=F39/HCrEDsVGnalgyBkLofbKmFG0LHvAt8vUGKT/f74gKp3CRzzPwUF94rsk13omVHID
-	 DXWuI8VAyZchV1M9VAjnwxouf2naIb23zX9ZBMxj/w+4GHAdRCXNYdKfK3rw3SlQeAaGw
-	 PwOTBy/hqk5IrAQADct3FBS/J8FlGS2XWjySarNgU6pdG3Z9WXAn+x09W8noP54jLAr3D
-	 1wecYDMDB+ZzJlzlOLP9QTNTmvcbRnL9vP21t2KUFqQ/z2+RbHRCUSO8CjA4SuATj6N2u
-	 UKmqU3KPxMupsrFwjqg8HXhRRTuYLWhKIgeG2szF30kzHmp1Wc/3GkM6wSIpJLDdc/g==
+	t=1796640304;
+	b=oOFDUtE+2kv7zsqSkrzwehwQIScjEA/FzbVHXz3l/BtWV1D5jwM0By0+eyzdjQuv0HVt
+	 5G0MCwNTrK+q557w6YLiD9H+uWvZx34fEqezCbJ1Jfhka7HJcGnKT/kjvO0Mr+TWkf73e
+	 +9UDldwqyfLVUmax+HtPCDYwc9vSS0XD76fInelkSUnwI+mdquuSlnNt1J5v8pcDp/Uhj
+	 xYpCnI7WtNIPs4Q6gKqU0Ih/A+KtcshvqfcBUqbXxR/+aT+Cl4S71tJFCrKs815gpwDGN
+	 1KiYgIaT+LJTFEX5auoZt5MIs8xqvMrvOabzsUU/h4W1V3ndpMKSmeWVVTwqzB/cAeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639051;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=g+Pb/3QpU1Qz1mjBVqNYPQWw+4QVog2uErACnSvTabo=;
-	b=CISkNxEawLuQXwM4tE1mgB2NFio59EXzMr3KWIOjnga2t409MI+phMur8uxldSOn34bg
-	 r0VC9wjJDW4dZwGZ7/pKDh4gM0Q5Pj09Rg0tECAlguq9LhMk3Wr9noh20V3B7yF402dZB
-	 yESB22RX2bHfnZ8AgwMwt4QBVQEbDiRUwJfKcyj2nePs8jfMxC6AWN41cXP9Kl7JeOCnF
-	 7M3n0K4EG1umLSLZ5JWxRCyDo9BXIU/8eRwizAkSWtSrrAuukMW4+cEnH9eBJglLW7KuI
-	 H4F/my3MHP7qrcMQNTUZEtAUQGzcFuBS98oTaHiEWIe4VUHIjzEHkvlDQh2WPyTtBXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796640304;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Reply-To:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=SbFE3C4ulNKbEA8UBkYNV2aDxacEydmx61FuMOQgeV8=;
+	b=RxxP0oHhBf+4+hp+xnIwAdSz/6+h/ZdZ3HJWWfLcZcJJmqEpyfopSsNa4+NGlShFLMJ/
+	 k3tNqrHakzzj7mtSyEA6Zk84p7V5UHE7buyE5VpDFmkynBViookjPr7s4BdOuFuirsw0V
+	 5VupSKGWSOBlZt7bVyKVneI19jEh/STZIcFleA7x86n57dMIYPTcI1D84uAMf7VwrE3Gk
+	 nvBv5bm+WGHdCl9YcU6If9mfYDHiawxmmPl/mGFykgeEIt4LZdshGE7LbVbgZ28UgLB19
+	 SS9d7XtkvLCOB4z2Rd+UPDI0O3i/VJuSqZGgOmFpQ/ClUQ4gBlPQn7Rspqtk19Ku3Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nwvSUGwV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=deXejzug;
+	arc=none smtp.remote-ip=95.215.58.12
+Received: from mta1.migadu.com (out-12.mta1.migadu.com [95.215.58.12])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F2B606A31F;
-	Mon,  7 Dec 2026 10:24:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C13C606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 10:45:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C13C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nwvSUGwV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3C9C1F0093B;
-	Mon,  7 Dec 2026 10:24:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796639051;
-	bh=g+Pb/3QpU1Qz1mjBVqNYPQWw+4QVog2uErACnSvTabo=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=nwvSUGwV4bqF8JTa+gQVluLx7VwD+NtRhEBM/6x97AkulEKGohG4v0bEmMA/xTc48
-	 1VNnL1aYQh6MADsiyZ4TsoRcYbogVP0JsxmJU3IYyiGGGzCEQ1t1E9cOPRkksEqTjP
-	 SNA97JLHXin+/WKxJUpphggAgtj2l+elvmPZWUxrjy0cOel2q4AtNcmP8+Q3HDcK+1
-	 h2x+tQZAoHb4K1ffYH9xpCS3908rNEFfjs+1wAZJytLd5vjys3PRHWFasRuMI91DO6
-	 fwj/y4RXEpgKuZRj1rnSCYYzN3jAriBWBAJX3iXYaPkbZuHw55Qh5jzar1ELPHZ/TW
-	 HEGfR8/M/zlpg==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
-Cc: intel-wired-lan@lists.osuosl.org
-Subject: Re: [PATCH net v4 5/5] xsk: Keep the shared info of zero-copy
- buffers in kernel memory
-In-Reply-To: <sashiko-outbox-251624@kernel.org>
-References: <20261204142030.626820-1-bjorn@kernel.org>
- <20261204142030.626820-6-bjorn@kernel.org>
- <sashiko-outbox-251624@kernel.org>
-Date: Mon, 07 Dec 2026 11:24:08 +0100
-Message-ID: <87cxrdz8vr.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=deXejzug
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=QDV8r3uGFYk6WQycUW6Zxd2Df+zce5jup41FIMim5dM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796640301; v=1; x=1797245101;
+ b=deXejzug+C02V/BVPOPRJk2Zmv+YH8ziSqlDH+ko+dr3MIDrbzhDXRwhtQKXm9bSxKXoziOR
+ xHEbDlOT8ydxHZ5s1mCZHYIyuHV4R9w7u2n8uLUTaw3efWlRjZAO2LWYniVkzYrQ1O5tPgEhYR1
+ fyJ6N6Kg6aebradhWgtgnf20=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 2cb87e96e6295ac9;
+	Mon, 07 Dec 2026 10:45:01 +0000
+X-Mizu-Trace-ID: 2cb87e96e6295ac9
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <2a4eee6a-7958-41f3-9299-a36074c4048a@linux.dev>
+Date: Mon, 7 Dec 2026 12:44:59 +0200
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,77 +58,80 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Reply-To: mazziesaccount@gmail.com
+Subject: Re: [PATCH v2 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
+ Jonathan Cameron <jic23@kernel.org>, open list <linux-iio@vger.kernel.org>
+References: <cover.1796635514.git.mazziesaccount@gmail.com>
+ <f1269fd5a90b6b826210cf2f05e62cbf3ac44da9.1796635514.git.mazziesaccount@gmail.com>
+ <sashiko-outbox-253734@kernel.org>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <matti.vaittinen@linux.dev>
+In-Reply-To: <sashiko-outbox-253734@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-sashiko-bot@kernel.org writes:
-
+On 07/12/2026 11:48, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] xsk: order-1 kmalloc demotion on 4K multi-buffer XDP_PASS skb
->   heads
+> - [Low] dt-bindings: iio: dac: rohm,bd79703 allows vfs-supply on BD797x0
+>    and BD797x1
 > --
->
-> commit 97c565848cf50ed7cfbc3a8831daad9dd6b074f8
-> Author: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
->
-> xsk: Keep the shared info of zero-copy buffers in kernel memory
->
-> This commit moves the skb_shared_info of zero-copy XSK buffers from UMEM
-> tailroom into struct xsk_buff_pool and drops the tailroom reservation
-> from zero-copy multi-buffer Rx frame sizes.
->
->> diff --git a/include/net/xdp_sock_drv.h b/include/net/xdp_sock_drv.h
->> index a40ad3f90f13c..ec74bf3ffa510 100644
->> --- a/include/net/xdp_sock_drv.h
->> +++ b/include/net/xdp_sock_drv.h
->
+> 
+> commit 46a423f07bec1edbb1b22fa33bc3e8483542d330
+> Author: Matti Vaittinen <mazziesaccount@gmail.com>
+> 
+> dt-bindings: iio: dac: Add ROHM BD7971x
+> 
+> This commit adds compatibles and documentation for the 10-bit ROHM
+> BD79710, BD79711, BD79712, and BD79713 DACs to the rohm,bd79703
+> Devicetree binding schema, and requires vfs-supply for the BD79712 and
+> BD79713 variants.
+> 
+>> diff --git a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
+>> index 1ec44e62f50bf..4a37c7c39789f 100644
+>> --- a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
+>> +++ b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
+> 
 > [ ... ]
->
->> @@ -58,18 +53,7 @@ static inline u32 __xsk_pool_get_rx_frame_size(struct=
- xsk_buff_pool *pool)
->>=20=20
->>  static inline u32 xsk_pool_get_rx_frame_size(struct xsk_buff_pool *pool)
->>  {
->> -	u32 frame_size =3D  __xsk_pool_get_rx_frame_size(pool);
->> -	struct xdp_umem *umem =3D pool->umem;
->> -	bool mbuf;
->> -
->> -	/* Reserve tailroom only for zero-copy pools that opted into
->> -	 * multi-buffer. The reserved area is used for skb_shared_info,
->> -	 * matching the XDP core's xdp_data_hard_end() layout.
->> -	 */
->> -	mbuf =3D pool->dev && (umem->flags & XDP_UMEM_SG_FLAG);
->> -	frame_size -=3D xsk_pool_get_tailroom(mbuf);
->> -
->> -	return ALIGN_DOWN(frame_size, 128);
->> +	return ALIGN_DOWN(__xsk_pool_get_rx_frame_size(pool), 128);
->>  }
->
-> [Severity: Medium]
-> Does removing the tailroom subtraction demote 4 KiB-chunk multi-buffer
-> XDP_PASS skb heads to order-1 kmalloc-8k allocations?
->
-> With a 4096-byte UMEM chunk and zero headroom, xsk_pool_get_rx_frame_size=
-()
-> now returns 3840 bytes instead of 3456.  On idpf (libeth_xskfq_create()),
-> a multi-buffer XDP_PASS head passes 256 + 3840 =3D 4096 bytes to
-> xdp_build_skb_from_zc() -> xdp_zc_alloc_head().
->
-> Because SKB_HEAD_ALIGN(4096) is 4416 > PAGE_SIZE (previously 4032),
-> xdp_zc_alloc_head() bypasses system_page_pool and falls back to
-> __netdev_alloc_skb() -> kmalloc-8k.  i40e_construct_skb_zc() hits the same
-> order-1 fallback in napi_alloc_skb() once totalsize reaches 3840.
->
-> This doubles skb head memory and truesize from 4 KiB to 8 KiB on every
-> multi-buffer XDP_PASS packet, loses per-CPU page recycling, and risks
-> GFP_ATOMIC order-1 allocation failures under memory fragmentation.
+> 
+>> @@ -57,6 +67,8 @@ if:
+>>           enum:
+>>             - rohm,bd79702
+>>             - rohm,bd79703
+>> +          - rohm,bd79712
+>> +          - rohm,bd79713
+>>   then:
+>>     required:
+>>       - vfs-supply
+> 
+> [Severity: Low]
+> Should this conditional also have an else branch that disallows
+> vfs-supply?
+> 
+> Because vfs-supply is declared under top-level properties, dtbs_check
+> still accepts it on rohm,bd79710 and rohm,bd79711 (as well as
+> rohm,bd79700 and rohm,bd79701) even though those variants have no Vfs
+> pin.  Adding an else branch with properties: vfs-supply: false would
+> reject invalid nodes that specify it.
+> 
 
-Yes, and that's on purpose. Single-buffer pools already work like this.
-Keeping the tailroom costs 384 bytes of receive space in every buffer of
-a multi-buffer pool, and with 2K chunks a 1514 byte frame then needs two
-buffers instead of one. XDP_PASS is a slow path, and few AF_XDP users
-pass large frames to the stack, so I'd rather keep the receive space.
+This comment seems valid to me. It is not directly related to adding the 
+support for bd7971x -family of DACs though. The comment is true even 
+without this patch.
 
+OTOH, the patch 1/4 is already an unrelated [to adding the bd7971x 
+family] binding fix, so I will include also this fix if there is a need 
+to respin. Else I'll send it as an independent fix.
 
-Bj=C3=B6rn
+Yours,
+   -- Matti
+
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
+
+~~ When things go utterly wrong vim users can always type :help! ~~
