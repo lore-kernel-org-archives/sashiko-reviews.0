@@ -1,53 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.147.23.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796622600;
-	b=FEl52idQtws6JXKXAwP/Nsq6gi6HRNYWDw2AnSWk4aTSKeggxupIxO65qn/5SyPytYUi
-	 prVGU5tBYG5dPN/a/PhE/pXo7uXvmqzk3JV/q2Gj8+MjIsa8GtKYaCAaJbtPysOJkcD+h
-	 Ea1Pf39llC2bdm5sFN5I9K4z+sTkaDyqStKwwt5ikX/zhIx8yeJpBd6NYYZc8PawOU0z/
-	 60tok9nH/xyYUvvHnE6flFp/iWEWlnk6ZbpW0jHAZpYJFDAfD7VzAr5Vz/N8gh4bQoQTy
-	 9sntxhF/DDs7kYtfvPpP6jJglnvL3B5M5KCsz7VEXU7fHZ4HHPi2LaGzwsHOClEkC1A==
+	t=1796624401;
+	b=KZJAeZf/ig1tWtnC8z8Rh+E8lA8SIJJ4YTQzcNUV4lxq/StR9vsQfGW/gOzt+xL+dpZ5
+	 JT7izsWTHra2EVpKbPYB6nTLb6px++nY0/l6FHlQOPtAcwPg+UyDaBtglY7qy/e7v0xoV
+	 tlHa8W5eQpkr5MqxL4E2zUuo9neYlILSOyXtH1ZaHOI2mmPBPpkH2bdFfU+9Ov5cTUVvk
+	 cN1pxP7TpgNLZsZ8DHbm7PtvzMXkt/Fpi1OAZeQnRYd0ThS7DySRCXP2PoAwQgLsSP45u
+	 tuNXGTaIBnLVHolc0GFQrlqa3DjCQrZelPM+XhAITEouClKynTmlR1gYxriiijtouTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796622600;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624401;
+	h=DMARC-Filter:Received:X-Original-SENDERIP:X-Original-MAILFROM:
+	 Received:X-Original-SENDERIP:X-Original-MAILFROM:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=fLVv2nShzX7EncVu4sPYOfh4Lr6kaMg/Zd9GsNrCX2Y=;
-	b=KV0KB1uX2uRNEAtLmx1+CFRGGLajbddcBSHqzXfvohQ6Aijzxy4IxpCrH8OJNuPTlHeJ
-	 yIpwVqG4LLadohtPpRKXgBcVgg5x/1SYcHaifegzjrzLPtcvL5tbgD0um5gJm1nSM9SY3
-	 /+mNw1CdQw+kH6hQ9r2l/EVveokexlkhnYn/yxkZORKYsF/Ij7km+5wWh2RppqKgYhMo4
-	 uhf3+AP+VvzcjRyvC+Es5/lUevIYY0ICNVDzep6WYoYJMV/A8qh+/4hJLwBFO7qHC2DlJ
-	 U2I2udcpfA8APiD8o/0Xefh6Ev6o2FBIc6BtWn75K4H/mcmkc8PArQdSF/hVaTIPerA==
+	bh=xnPNhMosUfd7zga6Ek7gzoEmqMJvdE/ISMwwrDmgNhs=;
+	b=HNKByLs9TBc0WVAN2kStT27ZYT5tw/VhXCgq1LRHMHPYsCFyynTPTJ9+KxTUKn36fq+l
+	 jhBkv6rfRdn+S5YGbfPR2WXya3wta3SL7O0xF88WQcxOKTaUQy1ZZsw1sS92mHbBX7jyx
+	 ba/QkIOBrz9nZ3hXurL0JsQssGvzUtxX/iInfMXTapXn6hT/UIQRXtqfVo58nFcmDEPgI
+	 oL6vNclzLgIP3b6ke2kJnDUaKlshKpL2yVWRJb/W2CoG+Qq/prOjw3huDZiMgl7vtSV86
+	 eCzzLutC93q7Wi8nm3Vredbt/2dibYWDmcXiTequ0leCOL7s5vCXBEUa9EXI8GYMlTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Q8rFvbUt;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64B54606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 05:50:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64B54606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Q8rFvbUt
-Received: by linux.microsoft.com (Postfix, from userid 1134)
-	id 5904B20B7179; Sun,  6 Dec 2026 21:49:58 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 5904B20B7179
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796622598;
-	bh=fLVv2nShzX7EncVu4sPYOfh4Lr6kaMg/Zd9GsNrCX2Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Q8rFvbUt31gqnCgYjogIxeu58SBXlnrhaPgtOEnPrQMjmUFOCnMWXL6GK4HAIIqhG
-	 xnDn9k6HOSsO1bMHD3q2qr07bSiXUXystTn8rBvkMXzOK+BV5hPgYMURq0WTzh3HFO
-	 qgRNzofIbLXoU9Y1O/ShC7ADmOd9HeZ+XDgYlNII=
-Date: Sun, 6 Dec 2026 21:49:58 -0800
-From: Shradha Gupta <shradhagupta@linux.microsoft.com>
+	dmarc=pass header.from=lge.com;
+	spf=pass smtp.mailfrom=lge.com;
+	arc=none smtp.remote-ip=156.147.23.52
+Received: from lgeamrelo12.lge.com (lgeamrelo12.lge.com [156.147.23.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FA5606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 06:19:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5FA5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lge.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lge.com
+Received: from unknown (HELO lgeamrelo04.lge.com) (156.147.1.127)
+	by 156.147.23.52 with ESMTP; 7 Dec 2026 15:19:56 +0900
+X-Original-SENDERIP: 156.147.1.127
+X-Original-MAILFROM: youngjun.park@lge.com
+Received: from unknown (HELO yjaykim-PowerEdge-T330) (10.177.112.156)
+	by 156.147.1.127 with ESMTP; 7 Dec 2026 15:19:56 +0900
+X-Original-SENDERIP: 10.177.112.156
+X-Original-MAILFROM: youngjun.park@lge.com
+Date: Mon, 7 Dec 2026 15:19:56 +0900
+From: Youngjun Park <youngjun.park@lge.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-hyperv@vger.kernel.org, bpf@vger.kernel.org
-Subject: Re: [PATCH net-next] net: mana: add XDP RX hash metadata
-Message-ID: <axZJBv3r+mpbEzkz@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261203113055.431519-1-shradhagupta@linux.microsoft.com>
- <sashiko-outbox-249687@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	Johannes Weiner <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Yosry Ahmed <yosry.ahmed@linux.dev>, Lian <lianux.mm@gmail.com>
+Subject: Re: [PATCH v12 3/3] mm: swap: add debugfs to set memcg max swap tier
+Message-ID: <axZQDBbnxZ4orcnT@yjaykim-PowerEdge-T330>
+References: <20261202084826.2131931-1-youngjun.park@lge.com>
+ <20261202084826.2131931-4-youngjun.park@lge.com>
+ <sashiko-outbox-247385@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -60,62 +66,224 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-249687@kernel.org>
+In-Reply-To: <sashiko-outbox-247385@kernel.org>
 
-On Fri, Dec 04, 2026 at 11:32:16AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] net: mana: NDIS_HASH_IPV6 shadows NDIS_HASH_IPV6_EX in
->   mana_xdp_rss_type()
-
-Fixing in v2
-
+On Thu, Dec 03, 2026 at 08:48:45AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] mm: swap: tier limits break percpu_swap_cluster and exhaust
+>   free clusters
+> - [Medium] mm: swap: cgroup_get_e_css() resolves disabled memcg to
+>   ancestor
+> - [Medium] mm: swap: folio_alloc_swap() ignores memcg tier limit on
+>   fallback paths
+> - [Low] mm: swap: SWAP_TIER_MAX sentinel collides with valid priority
+>   32767
 > --
+
+All are valid. somthing are redundant from 2/3 review.
+
+> commit 2d5665a5aba7f63f5075e6bf592fe86a3b0bdc09
+> Author: Youngjun Park <youngjun.park@lge.com>
 > 
-> commit a23000e64af6f7600430222158d1aa0f1d0fc454
-> Author: Shradha Gupta <shradhagupta@linux.microsoft.com>
+> mm: swap: add debugfs to set memcg max swap tier
 > 
-> net: mana: add XDP RX hash metadata
+> This commit adds /sys/kernel/debug/swap/memcg_tiers to configure a per-memcg
+> maximum swap tier (priority) and enforces the effective hierarchical limit in
+> swap_memcg_max_tier().
 > 
-> This commit exposes the hardware RSS hash and hash type to XDP programs on
-> MANA devices via xdp_metadata_ops.
-> 
-> > diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> > index 494267b3069a3..5aec18b1940b3 100644
-> > --- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> > +++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-> > @@ -10,6 +10,54 @@
-> >  
-> >  #include <net/mana/mana.h>
-> >  
-> > +static enum xdp_rss_hash_type mana_xdp_rss_type(u16 hash_type)
+> > diff --git a/mm/swapfile.c b/mm/swapfile.c
+> > index d30ee41f82176..6acf177cb2dfc 100644
+> > --- a/mm/swapfile.c
+> > +++ b/mm/swapfile.c
+> [ ... ]
+> > @@ -1439,14 +1441,219 @@ static inline short swap_tier(struct swap_info_struct *si)
+> [ ... ]
+> > +/* Highest swap tier the memcg of @folio may allocate from. */
+> > +static short swap_memcg_max_tier(struct folio *folio)
 > > +{
-> > +	if (hash_type & NDIS_HASH_TCP_IPV4)
-> > +		return XDP_RSS_TYPE_L4_IPV4_TCP;
-> > +	if (hash_type & NDIS_HASH_UDP_IPV4)
-> > +		return XDP_RSS_TYPE_L4_IPV4_UDP;
-> > +	if (hash_type & NDIS_HASH_TCP_IPV6_EX)
-> > +		return XDP_RSS_TYPE_L4_IPV6_TCP_EX;
-> > +	if (hash_type & NDIS_HASH_UDP_IPV6_EX)
-> > +		return XDP_RSS_TYPE_L4_IPV6_UDP_EX;
-> > +	if (hash_type & NDIS_HASH_TCP_IPV6)
-> > +		return XDP_RSS_TYPE_L4_IPV6_TCP;
-> > +	if (hash_type & NDIS_HASH_UDP_IPV6)
-> > +		return XDP_RSS_TYPE_L4_IPV6_UDP;
-> > +	if (hash_type & NDIS_HASH_IPV4)
-> > +		return XDP_RSS_TYPE_L3_IPV4;
-> > +	if (hash_type & NDIS_HASH_IPV6)
-> > +		return XDP_RSS_TYPE_L3_IPV6;
-> > +	if (hash_type & NDIS_HASH_IPV6_EX)
-> > +		return XDP_RSS_TYPE_L3_IPV6_EX;
+> > +	struct mem_cgroup *memcg;
+> > +	struct memcg_swap_prio *r;
+> > +	short max = SWAP_TIER_MAX;
+> > +
+> > +	if (mem_cgroup_disabled())
+> > +		return max;
+> > +
+> > +	rcu_read_lock();
+> > +	if (list_empty(&memcg_prio_list))
+> > +		goto out;
+> > +
+> > +	for (memcg = folio_memcg(folio); memcg;
+> > +	     memcg = parent_mem_cgroup(memcg)) {
+> > +		r = memcg_prio_find(mem_cgroup_id(memcg));
+> > +		if (!r)
+> > +			continue;
+> > +		max = min_t(short, max, r->max);
+> > +	}
+> > +out:
+> > +	rcu_read_unlock();
+> > +
+> > +	return max;
+> > +}
+> 
+> [Severity: High]
+> When swap_memcg_max_tier() returns a limit below SWAP_TIER_MAX, how does
+> swap allocation interact with percpu_swap_cluster on SWP_SOLIDSTATE
+> devices?
+
+Same as the 2/3 report. This is a regression of this series. In v13,
+I will use the percpu swap cluster when its device is within the
+memcg max tier.
+
+> mm/swapfile.c:swap_alloc_fast() {
+>     ...
+> 	/* The per-CPU cluster is shared by all memcgs, so skip it if limited. */
+> 	if (swap_memcg_max_tier(folio) != SWAP_TIER_MAX)
+> 		return false;
+>     ...
+> }
+> 
+> Every swap allocation from a limited memcg skips swap_alloc_fast() even if
+> percpu_swap_cluster.si[order] already satisfies the tier limit, falling back
+> to swap_alloc_slow() -> cluster_alloc_swap_entry().  On SWP_SOLIDSTATE
+> devices, cluster_alloc_swap_entry() isolates a fresh free cluster from
+> si->free_clusters, allocates one folio, moves the cluster (with 511 free
+> slots remaining) to si->frag_clusters[ci->order] in relocate_cluster(), and
+> stores the next offset in percpu_swap_cluster.  Because the next allocation
+> from the limited memcg skips swap_alloc_fast() again, it abandons that
+> cluster and isolates another free cluster, draining all free clusters on the
+> device at 1 folio per cluster (0.2% usage for order-0 pages) and causing
+> large-folio swap allocations to fail with -E2BIG.
+> 
+> In addition, alloc_swap_scan_cluster() overwrites
+> percpu_swap_cluster.si[order] with the lower-tier device, so subsequent
+> allocations on the same CPU from unlimited memcgs pass the check in
+> swap_alloc_fast() and allocate from the lower-tier device instead of the
+> highest-priority tier.
+> 
+> > +
+> > +static void memcg_prio_free(struct memcg_swap_prio *r)
+> > +{
+> > +	list_del_rcu(&r->node);
+> > +	kfree_rcu(r, rcu);
+> > +}
+> > +
+> > +static int memcg_prio_parse(const char *tok, short *val)
+> > +{
+> > +	if (!strcmp(tok, "max")) {
+> > +		*val = SWAP_TIER_MAX;
+> > +		return 0;
+> > +	}
+> > +
+> > +	return kstrtos16(tok, 0, val);
+> > +}
+> [ ... ]
+> > +/* Set (or remove, for SWAP_TIER_MAX) the max tier of memcg @id. */
+> > +static int memcg_prio_set(u64 id, short max)
+> > +{
+> > +	struct memcg_swap_prio *r;
+> > +	int ret = 0;
+> > +
+> > +	mutex_lock(&memcg_prio_lock);
+> > +	r = memcg_prio_find(id);
+> > +	if (max == SWAP_TIER_MAX) {
+> > +		if (r)
+> > +			memcg_prio_free(r);
+> > +		else
+> > +			ret = -ENOENT;
 > 
 > [Severity: Low]
-> Should NDIS_HASH_IPV6_EX be checked before NDIS_HASH_IPV6 here?
+> Does using SWAP_TIER_MAX (SHRT_MAX, 32767) as the removal sentinel in
+> memcg_prio_set() collide with valid swap priority 32767?  Because swapon(2)
+> accepts priorities up to SWAP_FLAG_PRIO_MASK (32767) and memcg_prio_parse()
+> accepts "32767" via kstrtos16(), writing "<cgroup> 32767" removes the limit
+> (or fails with -ENOENT) instead of setting the maximum tier to 32767.
 > 
-> For L4 IPv6 above, the _EX bits are tested before the base bits.  Checking
-> NDIS_HASH_IPV6 first shadows NDIS_HASH_IPV6_EX whenever both bits are set
-> in cqe->rx_hashtype, returning XDP_RSS_TYPE_L3_IPV6 and dropping
-> XDP_RSS_L3_DYNHDR from the hash type reported to XDP programs.
+> [ ... ]
+
+Priority 32767 is the highest possible value, so "up to 32767" is
+equivalent to no limit, and the behavior is semantically the same.
+I will drop the -ENOENT for removing a non-existent entry and document
+that 32767 means unlimited.
+
+> > +/*
+> > + * "<cgroup path> <max_prio>" sets the limit, "<cgroup path> max" removes it.
+> > + * An entry of a removed cgroup is shown as [removed:<id>] and can only be
+> > + * dropped by "<id> max".
+> > + */
+> > +static ssize_t memcg_prio_write(struct file *file, const char __user *ubuf,
+> > +				size_t count, loff_t *ppos)
+> > +{
+> [ ... ]
+> > +	if (*target == '/') {
+> > +		cgrp = cgroup_get_from_path(target);
+> > +		if (IS_ERR(cgrp)) {
+> > +			ret = PTR_ERR(cgrp);
+> > +			goto out;
+> > +		}
+> > +		css = cgroup_get_e_css(cgrp, &memory_cgrp_subsys);
+> > +		cgroup_put(cgrp);
+> > +		if (!css)
+> > +			goto out;
+> > +		id = mem_cgroup_id(mem_cgroup_from_css(css));
+> > +		css_put(css);
 > 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261203113055.431519-1-shradhagupta@linux.microsoft.com?part=1
+> [Severity: Medium]
+> What happens here when the memory controller is not enabled on the target
+> cgroup?  cgroup_get_e_css() returns the effective CSS of the nearest
+> ancestor with memory enabled (falling back to the root memcg), so id becomes
+> the ancestor's cgroup ID and memcg_prio_set() silently modifies or removes
+> the ancestor's tier limit.  Similarly, memcg_prio_show() uses
+> mem_cgroup_get_from_id(r->id), which also calls cgroup_get_e_css() and will
+> print the ancestor's path if memory is disabled on that cgroup.  Checking
+> css->cgroup == cgrp (or mem_cgroup_id(memcg) == r->id) would avoid operating
+> on an ancestor.
+> 
+> [ ... ]
+Nice catch. I will reject the cgroup if css->cgroup != cgrp 
+set an error code when css is NULL, and apply the same check in
+memcg_prio_show().
+
+> > @@ -1495,7 +1702,7 @@ static void swap_alloc_slow(struct folio *folio)
+> >  	spin_lock(&swap_avail_lock);
+> >  start_over:
+> >  	plist_for_each_entry_safe(si, next, &swap_avail_head, avail_list) {
+> > -		/* Skip tiers above the memcg limit. */
+> > +		/* Skip tiers (priorities) above the memcg limit. */
+> >  		if (swap_tier(si) > max)
+> >  			continue;
+> 
+> [Severity: Medium]
+> When all swap devices at or below a memcg's max tier are full (or none exist)
+> while a higher-tier device still has free space, does folio_alloc_swap()
+> handle the failure paths in a tier-aware way?
+> 
+> mm/swapfile.c:folio_alloc_swap() {
+>     ...
+> 	if (!order && unlikely(!folio_test_swapcache(folio))) {
+> 		if (swap_sync_discard())
+> 			goto again;
+> 	}
+>     ...
+> failed:
+> 	if (get_nr_swap_pages() <= 0)
+> 		return -ENOSPC;
+> 	if (mem_cgroup_get_folio_swap_margin(folio) <= 0)
+> 		return -ENOMEM;
+> 
+> 	return order ? -E2BIG : -ENOMEM;
+> }
+> 
+> For large folios (order > 0), get_nr_swap_pages() is still positive because
+> of the higher-tier device, so folio_alloc_swap() returns -E2BIG and causes
+> shrink_folio_list() to split every large folio in the limited memcg even
+> though order-0 swap allocation cannot use the higher tier either.  For
+> order-0 folios, swap_sync_discard() discards pending clusters on any device
+> in swap_active_head without checking the folio's tier limit, looping back to
+> again until all pending discards on disallowed higher-tier devices are
+> drained.
+
+Same as the 2/3 report. In v13 I will fix.
+
+
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261202084826.2131931-1-youngjun.park@lge.com?part=3
