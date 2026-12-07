@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681204;
-	b=nNWnu5QsV+tK3eJ0891EKB2UegzpNfI+nyHlCz77A+bTydr0CnmRX1mVnFEAOLBQGfBU
-	 jaqsAbXsGsLZr88D72KmXBN1F3F+K92nz2/ekYRBDvI1m7eTiyMGTInwXOzsAx44TzM3Y
-	 bBAh8AhOUF1hOviWC01ApMJ65vOIN6Bkzp6mtmQhxN1futZdufYjXUa2kTeBSC3CXZLtk
-	 K5QyGKx5oQtdKruL0/OMKrMGgBcQOPlGcKsGy03ZBYzb4ukA3lZNSNFDj7MZ3qiq2v5Jy
-	 XRANulvnZcOYFECwnisuV39ZKfYOvqhOaoVYudDOtwaSegyyD3efSFbbyzrTyDFb4xA==
+	t=1796681330;
+	b=fVaWHtnRpug6xjL+q3opjTRGu/wlV6gPJVun5tMkFhCdwBCIeb/Eo8PNbgwT4rfSro+f
+	 ZybTUrX+GeC7HgtCEZAEkQEAb4wsZZ0JRQhCGtYvzFogmPa3hpv5cun+8Y5a7/BUFqCUe
+	 +KQKiJ9H/0fPV8B+rspL7M872MCztdTI0ynkIXF/PoatD14qQVaF+lznCGzBPqNzHfYZd
+	 6GVO/wbL0CgckH3/DKF+AasohvKltQ1wRZ9VsGko1MdrVBzKlbIWSe9RSAgmjveUg416P
+	 7QMdA1xURqJ3ITrNw77eSQmhVTzAioCnnsJ7o+bjKHfIzx7uRI7LSgnirULbMfMOjmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681204;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NCXyjSZIPeRCFZ6dBZ3xcy6xy1YM6CzhoGk5M0973ZQ=;
-	b=k1r0mo4+gpN/3IQPT/De7L0Dlbfr9wo12nOFD9NeCVzidCSCX+lEhQiFL101oDKgJFNm
-	 aPo/OFIWEbZxe5IzDCWrLphMEKvBjKHB1FxQnbrgXeppOxKHzLJqoBFVVwW6wBIKWTwe2
-	 VnBZx5ydrxxKO01+EvW2dsne9cTPcLaNDpBZ0XkNFgXxy8YDGnzeFpnP5bZgtStdvxLYC
-	 qgTHHOfgxm8TMf+QTjlo8620eRdvPLmH0xZgky32Q7xvVV75WoYVrRBeqfXiqpKbzbA16
-	 Vh5wooOqeU86vUuQiab81n/ePTtrg96EpA2CLf3bFTYhv3KV35xnQWATUokQmU795Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681330;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hW7l6YIdLVG6DgH18m+pHaxpWbIwE1UyiwVQEhBmzzA=;
+	b=CLEli0VK+n2RJF3NRWCuafZ2ExJbT1OudjMzTTmc/gecgHItLKjP8RbhSBXHUavqmo6W
+	 s57WDZZguWUQls2mDSLTURK+4YjlvfIgVmaR1GnCvTIrdgRYVHvUqHr3HLn60YmTT6uOV
+	 zjyNi2lLEtgc9WuhAwZvpER7OuEl/OTsCFKBW6UmWac/61B29MWpDYyayQOkIAGD0oUF3
+	 kwG1qltNzxt0J+9FutAuPW5WA8159yACskjCfjZnJlgDo3cb5qZMuT5Q5uyg44BnNhsvi
+	 /bRjT8PoMD0Y/hSWRAztIrGpjDFEHkiAEutsNmjb3lpbQoqufebmTlFFTgJfogVe28g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bMpTQaQT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=LsXWwPSR;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC08606A31D;
-	Mon,  7 Dec 2026 22:06:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C06A606A32D;
+	Mon,  7 Dec 2026 22:08:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C06A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bMpTQaQT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A6641F0093B;
-	Mon,  7 Dec 2026 22:06:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796681204;
-	bh=NCXyjSZIPeRCFZ6dBZ3xcy6xy1YM6CzhoGk5M0973ZQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bMpTQaQTOIkfrPBd/0uev7M0nkms9rML84aWqNziTV3+yGjYfnBHZQkMnyyJ5kWVe
-	 Cd16hwrZFmurV5W4x+YUjhbhROASb9u6Eekj44thdubSJa27jr0kMJKJDxEZ3RZ0T9
-	 et5vi7YOQQbhe1AO5nLaImfRa3B8AFqlh7q9i4zicd/2iv3NS+ZHqadAmBPonYzTVc
-	 Klw9AeT6P+pn0H6JTymsTO3TfDFVkIQJdLah9m7QlNPvDElEcHcIwtdFodCGgYBRET
-	 bvpDoc+7Sdfl9QiVXO4kj88ZvzwMR/DyxlfS9DxqD33qa9O53HBTEmXk6ksYvuJ6ga
-	 BirYAlnuliuOw==
-Date: Mon, 7 Dec 2026 22:06:42 +0000
-From: Yosry Ahmed <yosry@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=LsXWwPSR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1796681323;
+	bh=hW7l6YIdLVG6DgH18m+pHaxpWbIwE1UyiwVQEhBmzzA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=LsXWwPSROjABrArH9US6/uNXOIg0YM/96knQutBwb01MwQKQbwLRV6kqWRGPZYj6z
+	 PG/hMXNRmv0JWaRxNaRl6W6b8wS6wrOVpcPm9FLihFlgpZdbckV/KoBmjhcI2q2R6y
+	 5a3PVaSF+n9ZyHpdZPuoZwv7E0jCmBEWnSUvezijHa5Qk52nHNfGXLaK+nt7xxi9MF
+	 kgT4OgXJhrTaC+OShKlbnqKIvmlu9NqrSN/m6FV7WM77SxRC1VVodvw9cSXQ+q28FS
+	 VWglnCvO+8kHm+CDdHq28QSRnR5hYcbUt7mjKqOFR0ekFaAH/f6qGqraUW5QpJcEEQ
+	 pfKHDtEVbkjNQ==
+Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jjx7v3rNbzbYJ;
+	Mon, 07 Dec 2026 17:08:43 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: kvm@vger.kernel.org
-Subject: Re: [PATCH 1/3] KVM: nSVM: Update virtual LBR state/intercepts on
- KVM_SET_NESTED_STATE
-Message-ID: <axcRWzYska4jii9F@google.com>
-References: <20261205011107.2050815-1-yosry@kernel.org>
- <20261205011107.2050815-2-yosry@kernel.org>
- <sashiko-outbox-250898@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-rt-devel@lists.linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v14 01/39] sched/deadline: Hold a reference on the deadline donor of a boosted task
+Date: Mon,  7 Dec 2026 17:08:24 -0500
+Message-ID: <20261207220841.513911-1-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-248140@kernel.org>
+References: <cover.1796296313.git.mathieu.desnoyers@efficios.com> <22d46c764dc269349e9d1cbb90c880d349974d2a.1796296313.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-248140@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,81 +69,34 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250898@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 05, 2026 at 01:35:05AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] KVM: nSVM: svm_set_nested_state() calls svm_update_lbrv() on
->   SEV-ES vCPUs
-> --
-> 
-> commit 24710e2ee8b01dff28f27148759c38c44f7b5221
-> Author: Yosry Ahmed <yosry@kernel.org>
-> 
-> KVM: nSVM: Update virtual LBR state/intercepts on KVM_SET_NESTED_STATE
-> 
-> This commit calls svm_update_lbrv() in svm_set_nested_state() after
-> preparing vmcb02's control area so virtual LBR state and intercepts are
-> recomputed when MSR_IA32_DEBUGCTLMSR is restored before nested state.
-> 
-> > diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
-> > index 81d768ec82419..c5a572b58be07 100644
-> > --- a/arch/x86/kvm/svm/nested.c
-> > +++ b/arch/x86/kvm/svm/nested.c
-> > @@ -2091,6 +2091,12 @@ static int svm_set_nested_state(struct kvm_vcpu *vcpu,
-> >  
-> >  	nested_vmcb02_prepare_control(svm);
-> >  
-> > +	/*
-> > +	 * Update virtual LBR state after setting up vmcb02's control area in
-> > +	 * case DEBUGCTLMSR was already restored.
-> > +	 */
-> > +	svm_update_lbrv(vcpu);
-> 
-> [Severity: High]
-> Can this svm_update_lbrv() call hit KVM_BUG_ON(is_sev_es_guest(vcpu),
-> vcpu->kvm) and corrupt LBR MSR intercepts on SEV-ES/SEV-SNP vCPUs?
-> 
-> svm_set_nested_state() does not reject SEV-ES vCPUs, and
-> svm_need_lbr_virtualization() does not check is_sev_es_guest(vcpu).
-> Two KVM_SET_NESTED_STATE(KVM_STATE_NESTED_GUEST_MODE) calls (first with
-> SVM_MISC2_ENABLE_V_LBR set, then cleared) reach __svm_disable_lbrv().
-> 
-> While commit "KVM: nSVM: Explicitly initialize misc_ctl2 in vmcb02" avoids
-> that direct trigger, calling KVM_SET_NESTED_STATE after LAUNCH_UPDATE_VMSA
-> with ctl->misc_ctl2 = 0 still runs svm_recalc_lbr_msr_intercepts() and
-> re-enables intercepts for MSR_IA32_DEBUGCTLMSR and the LBR MSRs.
-> 
-> Leaving guest mode via KVM_SET_NESTED_STATE(0) then leaves
-> MSR_IA32_DEBUGCTLMSR intercepted on vmcb01, bypassing
-> sev_es_prevent_msr_access() so unprivileged userspace can call
-> KVM_SET_MSRS(MSR_IA32_DEBUGCTLMSR, 0) to trigger KVM_BUG_ON().
-> 
-> Should svm_set_nested_state() reject SEV-ES guests, or should
-> svm_need_lbr_virtualization() return true for is_sev_es_guest(vcpu)?
+> Can calling put_task_struct() here recursively acquire rq->__lock?
 
-Actually, I think the KVM_BUG_ON() is triggerable today without this
-change (or KVM_SET_NESTED_STATE), an LLM could write me a repro.
+Only with Tiny RCU, and only where call_rcu() does not defer. Under the
+rq lock, interrupts are off. With CONFIG_RCU_DEFER, call_rcu() then
+defers the callback, and does not reach resched_cpu(). Without it, as
+on the stable trees, Tiny call_rcu() calls resched_cpu(0) when the
+current task is the idle task. resched_cpu() takes the rq lock again.
 
-Before LAUNCH_UPDATE_VMSA sets vcpu.arch.guest_state_protected = true,
-sev_es_prevent_msr_access() returns false.  Userspace can call
-KVM_SET_MSRS(MSR_IA32_DEBUGCTLMSR, DEBUGCTLMSR_LBR) followed by
-KVM_SET_MSRS(MSR_IA32_DEBUGCTLMSR, 0) on an SEV-ES/SNP vCPU and
-immediately hit the KVM_BUG_ON() in __svm_disable_lbrv().
+So it needs all of these:
+- Tiny RCU (one CPU, no preemption) without CONFIG_RCU_DEFER;
+- an interrupt while the CPU is idle;
+- an exited donor whose last reference is dropped in that interrupt.
 
-The repro basically looks like this:
+With one CPU, a spinlock never spins, even with lock debugging. So the
+kernel does not hang: the outcome is a report from lockdep or from
+CONFIG_DEBUG_SPINLOCK.
 
-    /* From sev_es_lbrv_repro.c */
-    vm = vm_create_shape_with_one_vcpu(VM_SHAPE_SEV_ES, &vcpu, guest_sev_es_code);
+The last condition gets rarer in v15. v15 adds the patch "rtmutex:
+Pass a deadline donor change down the chain". With it, a change of
+donor reaches the owners down the chain. An owner then keeps an exited
+donor only when a chain walk stops at max_lock_depth before it reaches
+that owner.
 
-    /* Sets vmcb01->save.dbgctl = 1, svm_update_lbrv() -> __svm_enable_lbrv() */
-    _vcpu_set_msr(vcpu, MSR_IA32_DEBUGCTLMSR, DEBUGCTLMSR_LBR);
+In v15, the callers will put the old donor after they release the rq
+lock.
 
-    /* Sets vmcb01->save.dbgctl = 0, svm_update_lbrv() -> __svm_disable_lbrv() -> KVM_BUG_ON! */
-    _vcpu_set_msr(vcpu, MSR_IA32_DEBUGCTLMSR, 0);
+Thanks,
 
-I will preprend a patch that explictly returns true in
-svm_need_lbr_virtualization() for is_sev_es_guest().
+Mathieu
