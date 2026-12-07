@@ -1,98 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.57
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796651924;
-	b=LAP7wJk+97uplz0HXe3HcS9Q5wf7HAYtW/UbvXYcNZGhzJelQ0/dPlk+F2fa9O6oO0g8
-	 34KGbvfk4iorZ1njyFuaRwV2pakWl+Q13Bff0VbeSmW1hkYyvSEmxP7+wqk7SIuZ3B1L8
-	 UiYDsu30aXfnCq/9plkjxKrJLyj+JokwA8Zql455yyw475R5JvLz+uIOgfWkmKpJmyJLh
-	 mAhAlN5daypMEu53UR6xr41Iyv9p/ysLC2zqMHNJiXw86NfluvS5TZyLMsvMt8xAyDg7s
-	 MF4VxWQuvCNkDz9r4SH9plWt5kqm9cPqFR8ZaVeJvoNhtvOjNozg2WtJ9WQBZh9jZiw==
+	t=1796652273;
+	b=4pnBs3gDKwtZNz0X+Q7eAfK2uhim3ysAoEc+OFMCOY2h5ff0RJcfi1odiBlaCueHVIgt
+	 h5xXTRipkaFVrk0UJkOI7kxM5kScGKYmmK8iGmONWt/ns9PqhMJ1FrGxWdKG/JBaiXkRM
+	 tITdHNRED+n2hHqSCFCV21m4F3bxpYE2pxykqzrchBq3VTulXCi0v8pSWo5ELbg2Q6caz
+	 PwZ+A2ox1/8PU1gnJ4+zc8zNNld5CN7JXPXdcwMaEPAXMp/PY7uVtjK7bOG7p8ypuB46j
+	 VmxFSK5USvEYQW+yVg9RfHvpOuhTYheTFT3guTleyXGEo+mVuOQJw+D1nUx/Y+0O0Rw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651924;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=aOwBWLXG7f9sJnPI4nbMhyLDnpAEDOs8Xjxk1h8VWjU=;
-	b=MuMAKlCVMKf77by7rxUAAxmo++PqbOj0jS6GyBXAKYAy3+wBDY1WwxljzkzBAPqMcgbS
-	 woDFXKa3JkX0/jKmMJo6vRbEJO7lTKVaZjXDj8KcEyspNoj8E+BNBZJ+vgWdk1nEHf9Sg
-	 SRHt+mQZoq9EeAzNj49kQ5KZYoGFM6S180eDQ4IMpqWLleMVrzw/Paq2GFu6JdaiMIsFw
-	 Q7USOKB0UQyees4snVs5oUc6DwHJtq9y1LmJI3AlDHd7scsu1QiBDmRhSplqEBnfXs0QL
-	 yvMNgpJfWC2PUnVQkTfnxdnzonkB5EQqsdmd0z7dCQaPJ3dTmkKJupbavQhLkfcb+gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652273;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=R3BWCuI5JGy6SmTRkr80o+a4j1JafP24uOOQcVJzraY=;
+	b=JUDjrAm/qxOexEtn14rhI+LJd2+m2Tbq1xbOFG3IZgD+l9ywMY/KJ89JoHSucB4ZBW8B
+	 pxENWISQNYmwC8BsauVYRuI4KyJbzEI2oCX807V1FxDctFvzvWHkNfvNG8eooq2T1DFnA
+	 O7JKo19X/f4aY1mAXVoCLHQdQlN9dot/vZuWUsztHTN1Tzk/pfsin4U+rhOaQk9woxDpw
+	 ULx0iIUju2nxptyRe+tz0Djk9zJmG3eJMj/CLV4Y5okUDAKO7FsYygJOXfbPW/X0b5Y8B
+	 XYrUDGknAiw0/BKcGD3Qkf+ya/y1KpipOAedzvrtXti5+Jbg+zM14YRRVvU15qIOcYQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b="S/eoGF6g";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="pty/dZxz";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.57
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010057.outbound.protection.outlook.com [52.101.56.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5B2606A333
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 13:58:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F5B2606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B793E606A337
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 14:04:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B793E606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=S/eoGF6g
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso7063514a12.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 05:58:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796651922; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bczAK/u5VIeWzOsIigBg8E1qrINZwBibD1IUGFQXQLjT06yxNC2cFlXByiJA3Qyxkp
-         IlUd3jk9A0yKtYamtaYqPtxrxc/Kr0lRjFDnwrm6qqEbZ2v4clLk368dA9QrrdQ7nJQy
-         rI6kUqqVTWnHEZqaUHsXCXIEMf9+ALf+B073C+4+um1hs8zoZZToF5Eh+6E3B2xwsHKo
-         /dePWIyVybHGyYqXGgv0J1G76pD9a1K6FxAJ6oZZHrlMWEbSe+Tj9f/oXXa0cCJVE350
-         yBhb4PtGlbUL/wSaPSYmaLvbToA6/h6Z97BQ01R8f9Ri9nJiq+bWRlgIYwP5XLxl1Zyk
-         UJBQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=aOwBWLXG7f9sJnPI4nbMhyLDnpAEDOs8Xjxk1h8VWjU=;
-        fh=Si6J7aZSpytN8/EYrRjJiKUNQaMN86j+Ompq0+idjHg=;
-        b=GimE/FtTOsBZ04OBmDmGrImcooM89NHEeCAUqAtU0F/bYftdZe/PH6NJv6GgvMwAx0
-         Rkpa1TjB6aIFX8oBDBAcOnCdEJP3cbcMHlKStE8lr6tgTFIeEQg+MphohS2CAq9kB1hX
-         WqNOFYrB+BXGRSvaeJosmlWsjMrHhDcFjyepBajpHahcEcjB9S9cubt70Kni3iaweg6f
-         cA0HURqX61DaE/CgZM/zsy2+vIIxPW6tI3q2xXdp8nO722agGhVdMkGqTCYJ9qkIszw8
-         +Pm3f0h/Zs+0AmeWLDvBhsmpPP3R5kNxdslR8RW8ZAYE0EhEKib8umhjbwiayC0aEfmE
-         1wSg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796651922; x=1797256722; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aOwBWLXG7f9sJnPI4nbMhyLDnpAEDOs8Xjxk1h8VWjU=;
-        b=S/eoGF6glamjeKG2udJG1C+YAogk5EJn8htkY7/jsJ/+Rv5HRuvZH1nedQWC4kXPRh
-         l6Yow5Sw1XdecD410oV9C08V+TlOrAjWB6daNd3DC6yEM8kh1UqHfyJQvpJQmtkofzjT
-         6RV63w4cE8n2WuQ0HHpAJ5YHVpUSW6ZMCrFn0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796651922; x=1797256722;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aOwBWLXG7f9sJnPI4nbMhyLDnpAEDOs8Xjxk1h8VWjU=;
-        b=NSprsa8i1ejku6or4mWRaCghuUI+Fn5FwHqU8GdflMa2SSFhaUTAl82Fwl/DTHVDuQ
-         3c7xdsohiYPLiHLvWjWrQ/5H5nw3Ef/0q3XSbLOKaKB6yBS+K1+LdpJ38gH6c1Fdx/Uw
-         WVMZ/xkmPZW2segxrpPUjnxSKsmg4QV49SCUCJiBo9ikzearRMybc06HCvOMJ+kQCorP
-         S3B3jHosw+9wjQddduWNsljBn36AI31xT5J1OckrxR0yrfqrsPp+Gp0Bd3rb2gLoNXOM
-         eIlTqYbF1qJnGJjo2v5wW4llwP/7e/QzM6O/I+ejKA8OgmJgD9yMn10pg61t7KBk5FGt
-         HIoQ==
-X-Gm-Message-State: AB4q+uG15hmPfHALqwRQspM6yaxOTGrXiQZEnOjwtQM0oFb+eWKxC6Z1
-	CwwJ78XrjeKsucuy7YhKQYsSAikU2yp3c/OMq0ZaqhNqcKzcUABRj46VNnLNoJxZGx7l3Wf0YXo
-	DKnRj2lPVYiD7nLvN5YPu3jfpE9Ecm5C+SwafJZM2jC/Rrk5+m6YUiyWjb2qo
-X-Gm-Gg: AZFdTZdUxaDhU09pTW3xbAEiB+E9EW0o/QA2e5Qay3xYPUc5e1Tdl2UrQGqzfbSaRG2
-	k2Ree+cUg4df8ya5XLvt9TFz39fVSxDWKLnbPiWtRetrthiUPEAvdHwTpKfOgsBkM4HYrut9m9D
-	Ui4uyD7unJw9pAefDLhrAI8q1aebrixAHZjIIq4XGniH3EAhXQtmcEUpRx2/ZcuVeAKHHQTPYtX
-	sGGpNtuWQMLpHInPMsITXgd5+vTgCAnYUy6M9Nx+lGOeJpGrbRIyr2U4Z6W/PVrQQPW16jllzRE
-	ok1gxyz5463gpko2IF5OcUcbdhotmjUyP1y7mMdA6UczVP4OISYShvIDqP79INvQbgEmEuTD83G
-	cyB29YxjZTWCaow7cz3vCRB6YeWnwRz5aos2H3+fFtF6AHFxm/2cuf/FNf2JKgv3abEOYZaRA05
-	a62mNuHAtuAbZy7uxZhdE/ELTx8dWb2D/gwiFR7LhPiBLcn+VaV083BVCsdUoVPI6BycpefQGQX
-	U2M
-X-Received: by 2002:a05:6402:1596:b0:6b5:8c7c:d540 with SMTP id
- 4fb4d7f45d1cf-6bcc0c63336mr5878182a12.13.1796651922072; Mon, 07 Dec 2026
- 05:58:42 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pty/dZxz
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=r0e1XMhdehGqyzV/ePq9zvAwxiR0QVCXC2O6ZaFFFICL+sKHe5aHPlnb8EdLDcP9RZ26tr7Lg/U5Iw9W84bj7qBlSLocSKRBSGvRErr9O0xbRUYaA+RX4br0Cz1oe3fKbibh0qi6J0b0MmezYi2U54O/J2Xwjv/gHvVKNnMCCdRKXbf8NpTirhMKWhoVWJaDLD5KG3qgLOQ9AFKjwkEged8MG0rmLXBcNCfpAsCNJ6B3PYHyrOfpqoG6SByMctCGuvJZp18v0T8lfNjZ9b1QXbXVWQr1isJe/y8fAH6l143uMs8WgK2LCbBhTjwnOgk78SKNzJLAvZZBK8TDe2w/zQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=R3BWCuI5JGy6SmTRkr80o+a4j1JafP24uOOQcVJzraY=;
+ b=Ehf8jE/ANCeJPQBP8ap2ulmR/BZx1M8nY3OPVW1fAjIdKemPG+jxFImvmgW0z5RcJyOuddK0oBuIKTlaHUSIqauu1Y6Erh/pN7nKJSUJX82DiqQbYpzmkF18PVI1nmaoyXwv4zV1UuyrrjwGWPVvBTpCdwEpcenH4Q1QLoIglhZbVX3M6mGxkPVCwIOKSzzk1baUnaktrBVByVxwERAsUGudinTb5xt08YD13wT72rdSTmzj8FpS+gTCg3a72Dg57t/wa9hmJpoCANXk6rWpo8YrXzAg/ueo2Kknzq4i8BQW5G9y0Dh5r3oX/4udFNi3atdTWHty+AuWYcWI3VMANA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=R3BWCuI5JGy6SmTRkr80o+a4j1JafP24uOOQcVJzraY=;
+ b=pty/dZxzRY+9rmUFB3EMmcQax1X3b5m8Hch3f3hFcziFgk6nO6aUmmFZSXatRad8lDZYASnD2KR/ZIjqQV60RsM5e+IBeP9zkePaqVSSoIRIA2TMRpkiVyy8ltqKjiYFb4FPSscx8ERc7jHcx/mti0gke6m2JCFfaOZjfT3M9UtcD7+pFwFd4o3S1UJmbJ/cNYGgGG0uTtjx0OhPiKnN4mdSrYaDbJxJ0z0kDTUbV0cYxIC/BU+ufEveBrJTNu6Q/SD1kAp9lMIwn/1EamByf5oGKHUjswwnJjyyD5bF3cOsk5JFtO+ib/fZB39S5pPxTDfEUj9tK2yPG/NcMwXoPg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
+ by CH3PR12MB8186.namprd12.prod.outlook.com (2603:10b6:610:129::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 14:04:21 +0000
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0%3]) with mapi id 15.21.0688.011; Mon, 7 Dec 2026
+ 14:04:21 +0000
+From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Corentin Chary <corentin.chary@gmail.com>,
+	"Luke D. Jones" <luke@ljones.dev>,
+	Denis Benato <denis.benato@linux.dev>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	David Lee <david.lee@trailofbits.com>,
+	Rong Zhang <i@rong.moe>,
+	James Ye <jye836@gmail.com>,
+	Armin Wolf <W_Armin@gmx.de>,
+	Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>,
+	linux-input@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 0/3] leds: Refuse sysfs writes and trigger attach during LED unregistration
+Date: Mon,  7 Dec 2026 15:04:14 +0100
+Message-ID: <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20260723112813.GA3363113@google.com>
+References: <20260709101210.104975-1-david.lee@trailofbits.com> <20260709103011.60FE51F000E9@smtp.kernel.org> <20260723112813.GA3363113@google.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TL0P290CA0012.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::12) To PH7PR12MB5974.namprd12.prod.outlook.com
+ (2603:10b6:510:1d9::19)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -102,94 +114,119 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207112652.2350490-1-piyus@iiitd.ac.in> <sashiko-outbox-253946@kernel.org>
-In-Reply-To: <sashiko-outbox-253946@kernel.org>
-From: Piyus Kedia <piyus@iiitd.ac.in>
-Date: Mon, 7 Dec 2026 19:28:30 +0530
-X-Gm-Features: Aa3M54rf2Cr_mP7Fn9HSGClx3riQfWDqkuKNHAwR4tAAIIhMO0SW3AuU3s-LZF0
-Message-ID: <CADq=QSytH0KmxhcVYmMK6F1g1rmx1yaRutUvNAeiFHpWEj9Caw@mail.gmail.com>
-Subject: Re: [PATCH v2] ext4: check a cached xattr block before comparing it
- for sharing
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-ext4@vger.kernel.org, tytso@mit.edu
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|CH3PR12MB8186:EE_
+X-MS-Office365-Filtering-Correlation-Id: 48dd6ce4-099c-438b-5961-08df546afd7f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|7416014|23010399003|366016|5023799004|11063799006|4143699003|6133799003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261009223027099003|261022105027099003|261026121527099003|261026140227099003|261021121427099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	G2fOq3t3dPCNf4qd4IBrk0wzRa68HwNEx2PEm0HUk3rBVH3Vr3mRvSqTZk1d9TczcRapkhX/JMrBHOrSX5tVNx9j6TJoeOlWYKDyXQr63q4QcU1WDhwvWKH2Jae8v4KlXzoTHtfBFWVqSZyIPqgY9pXLfOsSNzWxq68QY5e1NMChiQWdqfgr1W5Kts8TWAAAUTRHOZ3E/aqcshyLdc0Gex0N6vxypHGrHDkXTZ83luAESCezjFupH8VoUYMBNUyHRB7Cysw18vxbjPEXSWEGByTTtc5uNM8BNo6tTdj0R1QAz0rIISNCP1hfJ6upBoavQrf/ZzBT00eES+eg10hsTKB0bXEXGNYpfaplye0YgcVTAUYi1bYuvcpq2hhUVizw3e99rCbg2rjBxT/Pt0vhhIjjs/N5cRs9a5/1J6jFs6ZCSje+1uZ3i8I57F96kSKnTCDwyIkpEnI5L6PNV5b8Yck5kbD9q2tki+Y9R2tr6eU2oO/jE2kNCCigoHDwlK6C+4ssH59THWf/ZGk2pHq5gs438R1cNoMFz0A9kYsQebMbQo+IEoy5cLAhzB1t9js2E54ZNjhPTFz0ZV/Yuq43Jjum/Qq1S3Its8Zk6vSrpMOsL0VBa2OpKgQEHGlekVdG7UQujvntE5Gd9y/rdOsFt4WgMl+W6Vcf57UkvGqQSP4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(7416014)(23010399003)(366016)(5023799004)(11063799006)(4143699003)(6133799003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261009223027099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022075727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?hGCkQ9To70COmHdPalaD+ndzWTaHGLXDYW0+UNbVGTXxOHE/bclrnt0qWH0H?=
+ =?us-ascii?Q?8terk2gul6N91533uEb2vEBdlPfUaed0ubJBeGoYhiiVQOqrBqK6baie+EUs?=
+ =?us-ascii?Q?/JDcOSaHXi/p3k9EhZT2UBzxZHVyjOq3E7akBgLbmNIB/tQTPzMp5rnFlD8K?=
+ =?us-ascii?Q?I73fxrIH1tE5Au63hu7jtdUJRjn3JK3CemdOnIv0pH+sNg5O5/dJRkFv8igo?=
+ =?us-ascii?Q?ziCcN0zKhTU6HOcde830nQosf/gP2Ix/RYMYtjPhZ8T4WxqjHQ6EtU1zNVbB?=
+ =?us-ascii?Q?0Gn+knyDowP43wZsVF43AUDgxs6VeTM7T2Qf5U0RqgH84BDoWMD5YymgEqWI?=
+ =?us-ascii?Q?f2hkWZ4X/D4qewDBH5m6vvnK7XaqIb6jxs1Rz4T/5JiZtUJb8Z8K3S/ZgMTY?=
+ =?us-ascii?Q?ZqblDQmU/XOSz5lBSwIw/uClnqmf/Ewvxqrx031ceLXEyxn3NAGkfs+anHI+?=
+ =?us-ascii?Q?3RKOPwT9+HD8aQpL+yzmrysCamHQGSJrLFL1vTcqm25Nz2dYHnKkGT77Po51?=
+ =?us-ascii?Q?4RbLYdp14svsmt5/fXEDVwSmapDiPie3WDaQK6vNmUmeNXiLM8dNYXMV/if6?=
+ =?us-ascii?Q?GFkYmcy5EZdPjKBcORBMXvbpZN95irDz5H3R++Y+H/yi6XNR74CxvqCnFpX4?=
+ =?us-ascii?Q?yqtPkFyiHdKUoEqutTjjwWTsrwTprlbazAb9qUvVyOPp4CzO2Ib3o/Y2f1oe?=
+ =?us-ascii?Q?ZZi3sunJJSWRf18I+mVXxn7XKuRalBA9yLraFn1mKmmC7PQKpxeftmcVTS5M?=
+ =?us-ascii?Q?eeln9FkooKRXBG5AoGduIK8OuvkT8XeaZowl0p58aWzMSrTHyOyOKM0KL95v?=
+ =?us-ascii?Q?m9LVZiQSUA+HiQzNVkC9BZE2S5Eh1WH83EoZB3R9vd9icTew8Ml+Mww5eh68?=
+ =?us-ascii?Q?wCzNT3OrtAky39RmeRllfz+PwWg9Og0zx1W1Nnv+QP9iersEqi2wyWp5HQOj?=
+ =?us-ascii?Q?eB7dBESSsbj9B/AgcZRTuFZOBmq1FADLoG9qBBTWlwfvthq81bMfkQT6S2Y5?=
+ =?us-ascii?Q?MBQ/xD/xWqyHKx1pxFQ64x9bHAoQCiL0KBVkUAqCqsfCycb8Y2cIEwvZLz4O?=
+ =?us-ascii?Q?AIf25uy+ps8g45rGq4kaMq/ydhK6lPGTWDpankiymCJ+v2stxZ7jCdV6HVhf?=
+ =?us-ascii?Q?bcamm/N0frzS3xq2+7QBWqHXPPEI3BS0bNYUDxgSf39nT5IurDH7AVhUm8cy?=
+ =?us-ascii?Q?r/8/KRf+eSteU7o+vi7Omi3z9ENtGOXNl9dBiuW5UYXT4VezwvjquFqHfRv+?=
+ =?us-ascii?Q?zX35CPrzNGojE8/pv9xA+U8QJFTaExL9i3aZWOpdEP+aEC8yh07vB6VN1bjV?=
+ =?us-ascii?Q?pVdlaGYYVeW80ZErGlm1eDNUDp/b1iOfAG9ra4g/MVzh+k1gKGIhJlMuWoYb?=
+ =?us-ascii?Q?gZll7IsZsS4pZwaL9LHmOyrOygZKzYkGyr+II0y/+CvM8X4my2kN/ei5nfEE?=
+ =?us-ascii?Q?peAWKaNgkj7vkYrqVu3DuTLyCO1aJFHH4oDmt5e40lV+c/82aaAqo/BdZdIQ?=
+ =?us-ascii?Q?dMKQh1eHwQyt1ui7tayiq0DeM6GMtNKFNn2F8SI22gE+WIE/nhxYJn4lbrwS?=
+ =?us-ascii?Q?SYHheMs+KCORncCFJ+KiveT2EjV/jrv1X2NipMSUkBlsjjbpW+ydAcrFeA6D?=
+ =?us-ascii?Q?SyP4yRhd/gXm6AJHheWKMvQ/46Gmv5SVJnuIEVoBn1M+Gjhnf/B6RGhXHiQ6?=
+ =?us-ascii?Q?RXKpzmtzDs2w9UErS+R3jmXTz95tLMzGFgUdzcrSpdb9WOmesfQIBQhkqvOh?=
+ =?us-ascii?Q?UGsqrC6QEA=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 48dd6ce4-099c-438b-5961-08df546afd7f
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:04:21.0920
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Vo0FEufyQiGfQaU5m822vUrUWLMRVnoTBiB+fv1N7Q32yI/lqSgqCY7vbEg1iOvQGDwhTo1rPP10GYlU6ncVSQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8186
 
-We submitted another patch as suggested in the review.
+A driver whose LEDs use brightness_set_blocking() can be unbound while
+user space writes the LED's brightness or trigger.
+led_classdev_unregister() flushes set_brightness_work, but sysfs files
+stay writable until device_unregister(). A brightness write in between
+leaves the work queued against the freed LED (a KASAN use-after-free since
+v6.13); a trigger write attaches a trigger that nothing detaches.
 
-https://lore.kernel.org/all/20261207135714.2574316-1-piyus@iiitd.ac.in/
+This follows up on David Lee's patch [1] and its Sashiko review.
+Patch 1 sets LED_UNREGISTERING first thing in led_classdev_unregister()
+and makes led_sysfs_is_disabled() report it, so the existing store checks
+refuse such writes. It does not use LED_SYSFS_DISABLE, which
+v4l2_flash_close() clears. Patch 2 adds the missing check to
+multi_intensity_store(). Patch 3 refuses to attach a trigger to an LED
+being unregistered, as when its default trigger's module is loaded
+meanwhile; Rong Zhang's hardware control series had that check [2].
+The review's point on trigger attributes and deactivate() was already
+fixed by commit c0dc9adf9474 ("leds: trigger: Unregister sysfs attributes
+before calling deactivate()").
 
-Thanks,
-Piyus
+James Ye's patch [3] moves LED_UNREGISTERING before the trigger removal,
+so the LED_OFF written there does not log "Setting an LED's brightness
+failed" for a device already gone; patch 1 has that effect too. hid-lg-g15
+and asus-wmi, which ignore writes once the flag is set, now also skip that
+LED_OFF.
 
-On Mon, Dec 7, 2026 at 5:23=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] ext4: ext4_xattr_block_cache_find() fails setxattr on
->   corrupted cache entry
-> --
->
-> commit c57e19c1038f7f7c94c5c825cbdd28b2e08986c8
-> Author: Piyus Kedia <piyus@iiitd.ac.in>
->
-> ext4: check a cached xattr block before comparing it for sharing
->
-> This commit validates candidate xattr blocks returned by mbcache with
-> ext4_xattr_check_block() before ext4_xattr_cmp() compares them, and marks
-> newly written xattr blocks as verified.
->
-> > diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
-> > index 277731c424a09..5de5fd687c4f0 100644
-> > --- a/fs/ext4/xattr.c
-> > +++ b/fs/ext4/xattr.c
->
-> [ ... ]
->
-> > @@ -3196,7 +3198,22 @@ ext4_xattr_block_cache_find(struct inode *inode,
-> >                                                (unsigned long)ce->e_val=
-ue);
-> >                       mb_cache_entry_put(ea_block_cache, ce);
-> >                       return bh;
-> > -             } else if (ext4_xattr_cmp(header, BHDR(bh)) =3D=3D 0) {
-> > +             }
-> > +             /*
-> > +              * The mbcache entry outlives the buffer: if the buffer w=
-as
-> > +              * dropped since the block was checked, this is a fresh r=
-ead
-> > +              * that nothing has checked, and ext4_xattr_cmp() trusts =
-the
-> > +              * value offsets.
-> > +              */
-> > +             error =3D ext4_xattr_check_block(inode, bh);
-> > +             if (error) {
-> > +                     /* Do not offer this block for sharing again. */
-> > +                     clear_bit(MBE_REUSABLE_B, &ce->e_flags);
-> > +                     brelse(bh);
-> > +                     mb_cache_entry_put(ea_block_cache, ce);
-> > +                     return ERR_PTR(error);
-> > +             }
->
-> [Severity: Medium]
-> Can returning ERR_PTR(error) here corrupt an unrelated healthy inode
-> under errors=3Dcontinue?
->
-> On an in-place update of an unshared xattr block, ext4_xattr_block_set()
-> modifies and dirties bs->bh before calling ext4_xattr_block_cache_find().
-> Returning an error here sends ext4_xattr_block_set() to cleanup: with
-> bs->bh already dirty in the live transaction.
->
-> With an ea_inode, cleanup: then drops ea_inode's refcount and frees its
-> quota while the dirtied bs->bh already records ea_inode->i_ino on disk,
-> leaving a dangling ea_inode reference.
->
-> When !ext4_emergency_state(inode->i_sb), should this clear MBE_REUSABLE_B=
-,
-> call brelse(bh), and continue scanning with mb_cache_entry_find_next()
-> (matching ext4_xattr_inode_cache_find()) instead of returning
-> ERR_PTR(error)?
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207112652.23=
-50490-1-piyus@iiitd.ac.in?part=3D1
+Left as they are, both older: led_classdev_suspend() and
+led_classdev_resume() change the flags without a lock (patch 1 takes
+led_access and trigger_lock) and can lose LED_UNREGISTERING if they
+overlap teardown; led_classdev_unregister() takes the LED off leds_list
+after device_unregister().
+
+The series is based on for-leds-next. Patch 1 conflicts in one line with
+Armin Wolf's v4 series [4]: on top of it, the flag clear belongs next to
+work_flags = 0 in led_classdev_init(). I can rebase if that goes first.
+
+Tested in QEMU (x86_64, 4 CPUs, KASAN, lockdep) with 300 bind/unbind
+cycles of test drivers under concurrent brightness, trigger and
+multi_intensity writers, and while a default trigger's module was loaded
+and unloaded: no kernel report with the series applied, on a v7.4-rc1
+based tree. With GPIO LEDs on a sleeping GPIO chip, 2725 brightness and
+2837 trigger writes failed with -EBUSY during unregistration. Without
+the series, the same tree logged 646 KASAN reports in 300 cycles under
+brightness writers, 1533 in 300 cycles in the module case, and at least
+1902 under trigger writers and 3065 under multi_intensity writers before
+the logs were cut. A backport to a downstream v6.12.110 based tree gave
+no report in the trigger write, module and GPIO LED cases.
+
+For stable: patch 1 fixes the trigger write in every tree and the
+brightness write from v6.13, patch 2 from v5.9 and patch 3 in every tree;
+patches 2 and 3 need patch 1. Before v7.4, patch 1 needs its context
+adjusted, and patch 3 must wait for that backport; patches 2 and 3 apply,
+patch 3 with its check in led_trigger_set().
+
+Prepared with Claude Code, which helped find the bugs, write the
+reproducer and draft the patches; I reviewed and tested every change
+(QEMU, KASAN, lockdep).
+
+[1] https://lore.kernel.org/linux-leds/20260709101210.104975-1-david.lee@trailofbits.com/
+[2] https://lore.kernel.org/linux-leds/20260821-leds-trigger-hw-changed-v5-8-3e00d6c4a936@rong.moe/
+[3] https://lore.kernel.org/linux-leds/20260503072643.2774762-7-jye836@gmail.com/
+[4] https://lore.kernel.org/linux-leds/20261128135954.186682-1-W_Armin@gmx.de/
