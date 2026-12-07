@@ -1,91 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667672;
-	b=gGB0kr4qhK2mVnZDh+9Vu7SStz791Grx9waxhxpMqZUEr4zLO1T42QVVcy5iK/26qvO9
-	 23+PwPxorZ/5mqMSFUXoBdGQRS8iaBmnnawYxRRMKuHxpW2ZJ7HZ5drV2yLnOsa6zV7Y7
-	 UrTM5O1681TJWil7CVREL3MbFk3c0MCBnt1rf6kfpuuEpIRtWBpcWEG+Ggn9KTmCOKr5c
-	 5a9hN/7gFw/26JYHjvAwKRZXI/ECx8PkayCYJEoAcEqX2aGevUPFvsIfhcYu76tz+pCsa
-	 N/T3CLYWCslNCm/T2rHqSqfkwYfLQXA/8orxSVBrkvit2RH3FTAnt0QoashfvDX0Mvw==
+	t=1796668345;
+	b=p+WMvGeoQpo8hCHkYgYq0uGFcGZWOJpxx4MFBCkD+4Vdrl9EWshxOyB+09P6ZYvJc+Wh
+	 9iqp+oGMnvUf0GPflgmijpdiME235JojkQ9XMXeN76lf+29n0i51GMcMielDjRKJRxI0M
+	 Sws8Ib/Bpm1T17XyQvG1KeWSJ9552671Afq80bT/NmBsnmu45ujqA8f3i4y2bgZWHONOM
+	 GJIhvBZfbiXkbEaV2v4xN6GVgMVqUB1vKQqJeAa9bu4VnCksJT0aLbP9S+55wxHuwiA51
+	 LrIWjBqfMuhBhfBgc0JA3/eOHNl3nzZgDZwDKmoGrvqB8t+aj/tmqqrUfMD8pcl+A8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667672;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Ug10a4XHxzzj53TIjbS5RM79NayXiZ3JSytacTE12WU=;
-	b=zGzTW4Hx4FwZzRTGQCJWgqbwDVlKo512vT+wEob1/5ukxV0DPy38mX0TNxngknO/JDOg
-	 N5WQ2IXnoAJM8qINrzC2gcVZ59EpzWoj5Q+sTh6eJFCt73b+XO9GvEyUPHaefxyq7vlhZ
-	 ns54U30KJFWFoRX+GeRoLAqzO0a7ATndwy4mT0V2OBS6t8zFvLAIjXErGmUQPtq6CRBvk
-	 KX4nqSUlCdWbpstlCdC3sYmEJhdiCNP+IKDWuCIGVoFopwuyr4zk5tL/wTo/rk4IUjIDo
-	 PnWC3XxNK5MwKQCwgfOj81z9dk4knkWw6/w4dYIjE/4TN/7zZa3QwA8csgnMLXdc5yA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668345;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=azn27XOkKXZRE684bmtJdpJRa6NJICSOZ8hPMgt3RgA=;
+	b=cKONGKmkTuQQRgOUKQLIxJMfCc6B/TpQ6ytT0AxAyvacH+W4CARM+dtaSq/oDW6aZAxZ
+	 a9NIym8nfFEyaRtxATdcxYdv8qVhDyWKpWY6gjoDzBOqurMURdn755qdDSbRsT0UeGrdh
+	 Qy2EHwTx46D7tKdESqBcvp4KJs6ToSVqMkMVpNIeKYil66PNH8YS+kb7i4KAkIxmwaID+
+	 xwAT133xuQioLYyvz54iWg9ZR/46iFj4jMZQpaRLbp60ErntYj3TYpJgvx617rWpD51QA
+	 +4kZyvRffirs15E2i93GEmE+OofWbAkwoxClzmZ8jiPifXbkl9NV5B98df51vCbe4/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=btUi4Gdv;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSaXVsMj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A04606A31D;
-	Mon,  7 Dec 2026 18:21:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A04606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 068A3606A32D;
+	Mon,  7 Dec 2026 18:32:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=btUi4Gdv
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GUmeQ1381564;
-	Mon, 7 Dec 2026 18:21:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=Ug10a4XHxzzj53TIjbS5RM79NayXiZ
-	3JSytacTE12WU=; b=btUi4GdvxV1noFoZ6pVKRHxAHC8ukQ+mUpCXE+WROoQMxM
-	eNIUQAxO0mS8qCxnXmObQO0DwDanMK1zFZAvmT7W32VUP5CdJJOCoAIA5drg5gmY
-	oetpg2ex8bTBYGMundjAbK6EX9kKrMqtem0AqZJxcdG+pxepbalClc/Bvg4/0Ljs
-	/moBZk/3vFctPd8fKer+4K1AU2XpF4K3Ae4ayEiZSa8He093PzhAoxVHNpjSatv6
-	i4hjM/oyVKggdhh668LBhFFcyOgT1+9YKX6U1fDDIw8NzCSBc2Ja1vmqvcQoLPra
-	7gfooenBh7xvHKW0aQW+eCojK3wjwJr5HDCl/WNw==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7fcw4-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 18:21:06 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GYM9M3880300;
-	Mon, 7 Dec 2026 18:21:06 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxeh6etn-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 18:21:06 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7IL4wZ51511726
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 18:21:04 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id AF1B358058;
-	Mon,  7 Dec 2026 18:21:04 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 8CF6758064;
-	Mon,  7 Dec 2026 18:21:03 +0000 (GMT)
-Received: from osiris (unknown [9.111.68.44])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Mon,  7 Dec 2026 18:21:03 +0000 (GMT)
-Date: Mon, 7 Dec 2026 19:21:01 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSaXVsMj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24CA51F0093B;
+	Mon,  7 Dec 2026 18:32:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796668344;
+	bh=azn27XOkKXZRE684bmtJdpJRa6NJICSOZ8hPMgt3RgA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eSaXVsMjHbNSY+mcJ85hmNXDOrQmGG4bWYYXdn1oqswFdiiKLm5bZaqqyjEJfHAa1
+	 4arPjVBSWTaL2yACsYdm/5aALjWWWgghs6d6gTLdUtLPrL0RhzpsEiSQtksss9NTvU
+	 SwZ3PQhArAhRnF2xCd1jaSZioA7VlbnDjVGaq0zwHttPF9Uo8EUkXwkdrdQmpRRZq9
+	 3j24qm/4Yk0vrMiw6eZHFRTNMXjPrL+1gMtaoRM/q5Eb/SlFfz4k+3iyVScBGMpmxV
+	 0DQVzcHGW8lrj0/3qP1zKxijW616VueX3XWKjD3TLZ8ofqOo37pWIHOPf2nBI/vgCR
+	 5Ir5jVGG4jghw==
+Date: Mon, 7 Dec 2026 18:32:22 +0000
+From: Yosry Ahmed <yosry@kernel.org>
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-s390@vger.kernel.org, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Mike Rapoport <rppt@kernel.org>
-Subject: Re: [PATCH v3 07/19] s390/vmem: Use generic page table allocators
- for vmem page tables
-Message-ID: <20261207182101.40922A2c-hca@linux.ibm.com>
-References: <20261207150127.1701117-1-hca@linux.ibm.com>
- <20261207150127.1701117-8-hca@linux.ibm.com>
- <sashiko-outbox-254692@kernel.org>
+Cc: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, 
+	hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, linux-crypto@vger.kernel.org, rientjes@google.com, 
+	willy@infradead.org, senozhatsky@chromium.org
+Subject: Re: [PATCH v5 5/9] mm: zswap: Store the folio's node id in the
+ zswap_entry.
+Message-ID: <axb7o1aDp4TF2JvF@google.com>
+References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
+ <20261201053711.8090-6-kanchanapsridhar2026@gmail.com>
+ <sashiko-outbox-244913@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -97,91 +64,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-254692@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2MSBTYWx0ZWRfX18itNWfUYFqa
- N+0L49UMUQLSAz7nbgFcn5yaVeqXuFzNnEkAVbftQq1AL4RK5LCnDMzO8oaZTjhaV1DpsfO8cX2
- xtGk1N2xAakfBwOv+EkjwonL69fhMFLk81hCoivyZiSO31J+S1QR5gYVlwMV2Zl8IakrOOVjyQ4
- NASXKftO+3wJb2+VXulPaZ986K5fhdzHGOTnb+QAAHwz/IoNZSciz9me+jwy+0ZOyuQLk+696Ja
- Rlel+PosaBV6om2W1qeGJavqqZW3n4FgwPZO9bindhn+e06I+zi3zu7pKQ13+2GX+ZN+GYdQXed
- gBucyh0xljhEsvVNGx8bevR52MaF5Tm4y/VI5Y5XCMv0h3wSaEzwOm2X7U1ugIKnIJjVgSgTxHB
- gtSJOko7K8vlZt3BNcGuoTOVo8wILNVyQeSvO8LiPE+2OR3jc7kY7J5Nh6Jn1kqfsRCrWPbwquA
- rL6+BRR9xFnRaCJaLMg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2MSBTYWx0ZWRfX45bNfp7lncuX
- 4lCE6wrR48958USXfwhQLjH3RnNVYD4hgDVr5vWm+w7rYLaLADuJco2qMQ8snwu5BdpeT49srHu
- grra/apRv+eqnviFTKggjhpwgP+29p4=
-X-Proofpoint-GUID: oz9n0aZm0OZiUM8BjFY9DvL8PjaozwFD
-X-Proofpoint-ORIG-GUID: oz9n0aZm0OZiUM8BjFY9DvL8PjaozwFD
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b16f912 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=I4UFGluLKODFdCTbyhQA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070061
+In-Reply-To: <sashiko-outbox-244913@kernel.org>
 
-On Mon, Dec 07, 2026 at 06:06:35PM +0000, sashiko-bot@kernel.org wrote:
-> commit 9d4c28bd9a83c90d1b8fbace2064bb76f53f138a
-> Author: Heiko Carstens <hca@linux.ibm.com>
+On Wed, Dec 02, 2026 at 05:38:35AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm: zswap: shrink_memcg() skips non-N_NORMAL_MEMORY nodes in
+>   zswap_list_lru
+> --
 > 
-> s390/vmem: Use generic page table allocators for vmem page tables
+> commit 3dca6b735f1c7e1dee1dc2d9901ad7cbacbdefc6
+> Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 > 
-> This commit switches vmem_crst_alloc() to use generic pXd_alloc_one()
-> allocators once slab is available, updates crst_table_free() and
-> vmem_pte_free() to handle both memblock and generic allocations, adds
-> vmem_crst_free(), and makes vmem_pte_free() globally visible.
-
-...
-
-> > diff --git a/arch/s390/include/asm/set_memory.h b/arch/s390/include/asm/set_memory.h
-> > index b453dd2d6a8ec..76323fe0851f1 100644
-> > --- a/arch/s390/include/asm/set_memory.h
-> > +++ b/arch/s390/include/asm/set_memory.h
-> > @@ -2,6 +2,10 @@
-> >  #ifndef _ASMS390_SET_MEMORY_H
-> >  #define _ASMS390_SET_MEMORY_H
-> >  
-> > +#include <linux/types.h>
-> > +#include <linux/bits.h>
-> > +#include <vdso/page.h>
-> > +
-> >  enum {
-> >  	_SET_MEMORY_RO_BIT,
-> >  	_SET_MEMORY_RW_BIT,
-> > @@ -56,6 +60,8 @@ __SET_MEMORY_FUNC(set_memory_rox, SET_MEMORY_RO | SET_MEMORY_X)
-> >  __SET_MEMORY_FUNC(set_memory_rwnx, SET_MEMORY_RW | SET_MEMORY_NX)
-> >  __SET_MEMORY_FUNC(set_memory_4k, SET_MEMORY_4K)
-> >  
-> > +struct page;
-> > +
-> >  int set_direct_map_invalid_noflush(struct page *page, unsigned int nr);
-> >  int set_direct_map_default_noflush(struct page *page, unsigned int nr);
-> >  bool kernel_page_present(struct page *page);
-> > diff --git a/arch/s390/mm/dump_pagetables.c b/arch/s390/mm/dump_pagetables.c
-> > index 21eb1243c9d20..3643a8cac284e 100644
-> > --- a/arch/s390/mm/dump_pagetables.c
-> > +++ b/arch/s390/mm/dump_pagetables.c
-> > @@ -1,7 +1,6 @@
-> >  // SPDX-License-Identifier: GPL-2.0
-> >  
-> >  #include <linux/cpufeature.h>
-> > -#include <linux/set_memory.h>
-> >  #include <linux/ptdump.h>
-> >  #include <linux/seq_file.h>
-> >  #include <linux/debugfs.h>
+> mm: zswap: Store the folio's node id in the zswap_entry.
 > 
-> [Severity: Low]
-> Do these changes to arch/s390/include/asm/set_memory.h and
-> arch/s390/mm/dump_pagetables.c belong in commit "s390/mm: Serialize kernel
-> page table changes with init_mm mmap lock" instead?
+> This commit stores the folio's NUMA node ID in struct zswap_entry for
+> list_lru indexing and makes zswap_entry slab allocations node-agnostic.
+> 
+> > diff --git a/mm/zswap.c b/mm/zswap.c
+> > index 9ee20b576eff8..cdca497ef8dbb 100644
+> > --- a/mm/zswap.c
+> > +++ b/mm/zswap.c
+> [ ... ]
+> > @@ -680,14 +685,8 @@ static int zswap_enabled_param_set(const char *val,
+> >  * lru functions
+> >  **********************************/
+> >  
+> > -static inline int entry_to_nid(struct zswap_entry *entry)
+> > -{
+> > -	return page_to_nid(virt_to_page(entry));
+> > -}
+> > -
+> >  static void zswap_lru_add(struct zswap_entry *entry)
+> >  {
+> > -	int nid = entry_to_nid(entry);
+> >  	struct mem_cgroup *memcg;
+> >  
+> >  	/*
+> > @@ -704,19 +703,18 @@ static void zswap_lru_add(struct zswap_entry *entry)
+> >  	rcu_read_lock();
+> >  	memcg = obj_cgroup_memcg(entry->objcg);
+> >  	/* will always succeed */
+> > -	list_lru_add(&zswap_list_lru, &entry->lru, nid, memcg);
+> > +	list_lru_add(&zswap_list_lru, &entry->lru, entry->nid, memcg);
+> >  	rcu_read_unlock();
+> >  }
+> [ ... ]
+> > @@ -1537,9 +1536,10 @@ static bool zswap_store_page(struct folio *folio, long index,
+> >  {
+> >  	swp_entry_t page_swpentry = folio_swap_entry(folio, index);
+> >  	struct zswap_entry *entry, *old;
+> > +	int nid = folio_nid(folio);
+> >  
+> >  	/* allocate entry */
+> > -	entry = zswap_entry_cache_alloc(GFP_KERNEL, folio_nid(folio));
+> > +	entry = zswap_entry_cache_alloc(GFP_KERNEL);
+> >  	if (!entry) {
+> >  		zswap_reject_kmemcache_fail++;
+> >  		return false;
+> > @@ -1554,6 +1554,7 @@ static bool zswap_store_page(struct folio *folio, long index,
+> >  	 * to an unrelated live pool.
+> >  	 */
+> >  	entry->pool_idx = pool->idx;
+> > +	entry->nid = nid;
+> 
+> [Severity: Medium]
+> Can shrink_memcg() miss zswap entries queued on nodes without normal
+> memory?
+> 
+> Previously, entry_to_nid() derived the list_lru node ID from the
+> GFP_KERNEL slab page backing struct zswap_entry, so entries were always
+> queued on a node in N_NORMAL_MEMORY.  Now entry->nid is set to
+> folio_nid(folio), which for movable user folios can be a node in N_MEMORY
+> that has only ZONE_MOVABLE (such as a CXL memory-tier node or hotplugged
+> movable node) and is not in N_NORMAL_MEMORY.
+> 
+> However, shrink_memcg() only walks N_NORMAL_MEMORY nodes:
+> 
+> mm/zswap.c:shrink_memcg() {
+>     ...
+> 	for_each_node_state(nid, N_NORMAL_MEMORY) {
+> 		unsigned long nr_to_walk = SWAP_CLUSTER_MAX;
+> 
+> 		shrunk += list_lru_walk_one(&zswap_list_lru, nid, memcg,
+> 					    &shrink_memcg_cb, &ctl, &nr_to_walk);
+> 		scanned += SWAP_CLUSTER_MAX - nr_to_walk;
+> 	}
+>     ...
+> }
+> 
+> As a result, both per-memcg and global zswap pool limit reclaim in
+> shrink_memcg() will skip entries originating from non-N_NORMAL_MEMORY
+> nodes.  Should shrink_memcg() iterate over N_MEMORY instead?
 
-Yeah.. clever me folded this into the wrong commit. But I won't post a new
-version just for this. Can be fixed when applying, or with the next version if
-any (or leave it as it is, since it is a minor nit, that has zero effect on
-the end result).
+Can you please look into this and insert a patch before this one to fix
+it if needed?
