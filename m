@@ -1,111 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.79
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796619841;
-	b=tO0F3ebHiILHMtbXg4D5vz9dOmqt6kkwVCVtybPAlJujmMAw4b4GYJDdWUZwW53uuZHc
-	 mn5aGEx7J4rccua6vRdwrCJOYNYV6EUJEHH/lXGMsVr7WdoXFBsAOKse0f5WAsandrPDG
-	 RkrjS0lv/+7EATUnEW096hQHUJJeYxLukrcsf7u6KqkeykZx08q8tS3i0oOSYMjPjzm6e
-	 omfu/wl0KIQKNnmla9PhMAUoXd8zwfM7cFEftI8ReCZRss9zpj6hzRbvKTQ4RfT+dIqiv
-	 U43PIKx+VXdunthSxrXbmvGDWY0QJomoe/vzx/im65lZNna2kpBtiUO95Z0kHMAVkOA==
+	t=1796621671;
+	b=dErev9+RNptlneWaNoOVKqxSmHHOFUtwH/tCmgeGJop8RozUv0NPKiODTZI0t3ANiA98
+	 lJQ2sNAa6BK6oINFe3pA34Rpj5CGYIp6EfNTNy5O/OPz3tLgj81Wchpe6SfHQExakSpL8
+	 YIxEpNOQqxVkloy451/OclYF5+dU+gy1upmBxEkYw4k3TniHlr2CpKgUriZIOo0u9/w4Q
+	 jWvbgeNM00c34QLQPNQG54zvGGPMYDvBV4MGskfnMMMwKbHs8SiwD8MvaXxWEfCkSuuVs
+	 rAXs5fiCpTcBEql8hlXUwwh7iKOyKoUkNlAHN3rjPMCgnsv+bI+JnvlCGQHxDt/ol9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796619841;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Tt9pFkQKyYBajK8guQNog+CELN3hsJWBdVZ5GnhvO1Q=;
-	b=MYYvLB56UpEetbXJV/uSsmjTb63uEYxCK1JpaYNtPDQBma3UmH+GIJYjzsr2bF0GMPqc
-	 42JH7LzGMzn+jJYupxNaXg9UcJFNafXWGsM9IKqkwLEUivaLnTwj7GVNzD62a+Xygstic
-	 MPozekvXo/xhM0L+ozQKAvw2Dl899MLRzDLIzYctpkv6XkFmsIP0kpztiLgn/n7sJkLpO
-	 vb1B3Wp8IkE4avvJHD57WE8JnH+jmKg86Csh/c03teyrHrmgizUdmdOxT0M5aF+T5UVe7
-	 wuzmZXWsDKljeOUfq2Feeb/ZjSLqmXGkWqU7hHAuP4T6MlLBudLYcy1qbAgG6K/VIKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796621671;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iBIvFGokxbdZZa3IkZPiVwzIVFGdaKMbm8MqZjR8Ivo=;
+	b=fXd/KOShdvfRyUBK0+/j7rarr73hOn82a5sQB1b7uYPDIikX+IDyjoh6YVJyFasBH20N
+	 SXEChbfzoLcrVHaHzugjJMzueZcRaY05csPB+dKk1xUEYiJSHMH10tDi/oiXRckwZp+ce
+	 i9H3nWnmfZdVRJVQPgvHPufEaWvA+Xz3gbY1Vc+4wwelyRFSKu3elMlsUqM9M+gZSbxON
+	 eil5JN/9KySVX7Y7CSd2gjqjLkFtsentJtx2v5j0Uh7Dh+nPn23lKqtxXN3V86U/r9WLG
+	 cKCUZOXE7HGj1SqbWbbLWD28ReXg0mfpHcE1IQDMA+YdcRir9iwJAEC5yrAUv4PKAnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nBnH1mW8;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N4f38l0W;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Q5GUUuM8;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=fRDfcwfb;
+	arc=none smtp.remote-ip=125.209.209.79
+Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.79])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E87606A324
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 05:04:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81E87606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D7C606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 05:34:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5D7C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nBnH1mW8;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N4f38l0W
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B746BEo2016627
-	for <sashiko-reviews@lists.linux.dev>; Mon, 7 Dec 2026 05:03:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Tt9pFkQKyYBajK8guQNog+CELN3hsJWBdVZ5GnhvO1Q=; b=nBnH1mW83GHQAolE
-	C4yYV9CcbyTpIPFkKrJSn8zvWxvmRFdnmSyeSiq1cfVzizlqxLanySKZlyNqKhZy
-	2AyT1JXU4C0PYCdwBt34kUlxXvJUqVv3QjZDb9tE5HEcCMU3oQXQZWoge6eQghuh
-	7cMInKpCt9AodF7B4DCmQNUlgtUOR4VteRxPih906xrQss4y4zyiyF5QBgs4engo
-	E/JCumonRjq1gCl2ls9XGGuRdtKF6fHh/Yn7DKzDZn5j/s+vnHAzM/9jBfrqYwOM
-	7pqvWfMPPb6/IlVpAFN50lbpZAELZbF6n5xRF7QiA681aMSxrHFx/zx8boPHNKct
-	K8hKdw==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnj5hfm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 05:03:59 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8df5b290ab7so2097353b3a.3
-        for <sashiko-reviews@lists.linux.dev>; Sun, 06 Dec 2026 21:03:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796619838; x=1797224638; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Tt9pFkQKyYBajK8guQNog+CELN3hsJWBdVZ5GnhvO1Q=;
-        b=N4f38l0W9zhRTpGensJFzgGB7F1X7jO5P6CrBLhPZh0fre8sgvms9anfHvUsOY3PqW
-         HbRZ29Lj0qpF835MED8RmPPkJx/caI4bDi2lnqPrgM5b2QOyZUzXO9QlB/ekH0vLz4aQ
-         F1uyCUiyBQn8NgPBa1o2ldEYi82Kg68AQ/2DB3358HylYbgJ5OdJXFgBfGk5H8u1IlYo
-         Gy1MSs3SZ1hCFbN4OxKd+HJhZFgYqsK9gLAVYK+TIGZuF9eiScVjMjiiS2+CQmkWz440
-         HdaCi13YGpOrDtefH57hGx4ReO2s8Bc1Q/T3MzPPVXXY8nv/AjpqGBmDQ6SuhSuKVksL
-         7/rg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796619838; x=1797224638;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Tt9pFkQKyYBajK8guQNog+CELN3hsJWBdVZ5GnhvO1Q=;
-        b=pq1akSV2gza3T5U8dwlS2Uh+osRt43qeqykxm2t9bQkY1/nG46YJda9tAapLaHV0eE
-         zKf9YWHx28+TUjxf+Tq07ETZfkNtWvdfLz91djN4Dbeu1H2p7BeuxKZpoy13UI1xzPBU
-         jK3hMDUwJNeZl7fcnhlPAIAAEDnVWPGjdXzUowjqQXKxemfhL0ILHqxQwAmZUsrvqvGr
-         OnxB1YGX+vgpLhrm8QWhu7jcYKDlM43PfOYGR9oHHoqMYqQRcSoXovI/7xxvxOdlDnEJ
-         J2nW20UEQhwCcqyspfKc3+gWOegfTZh4UWbmek7NyEv4yX3xVmfWul9bOM6x9me1GXge
-         y5Vw==
-X-Gm-Message-State: AB4q+uFwSOZpmEuGWR8XJTXVSqFx/648lZAuT4aCmkHrhLA8c5n/+GZj
-	96ZUQrC2gJShzB4SWmmjX1o4Rn0q4Am+pjeHWTqNl+df3uAdek+a/kUPk2Wrt57ql/8r3Xqs8Pr
-	vOWgaCq9nJffXHPJuTKsM039GrRygoIRVxsGDi/xbeNnlWR/RXOSYQO9atkLjQsE0oyg8SGmwpK
-	K3Fm0=
-X-Gm-Gg: AZFdTZcXDMND6/lxwFkV/I19erNk7bLoc4af/Bdf7R1Dvf+r57a/NJEPa8Oj6h67VgR
-	ROXmO8Cbg8m0FtkJP7mEGaN2uRAEah3sn+bVSdFDbYyvk9GE06rOfWQyz2cm6PgHUDbhmTO3UL9
-	pe0L8wgQK/Fh0hYbxFrLf+xudHXJIMv5c5Eul+CXhY8RvuXj0zqU6AU4eBR+66Dl1CV4xPNfxHi
-	oL6R7Yyw8Ln4/04nGF4uk8IPEHtZqbtH2ggbobuiRq6whxSz/CmbdyGLwebjjK8290KxV4vi0bX
-	oeYbJX6YWEXH9iCGOSGu6d0f+UWTkh9VS5DNMLNyJQ/qAio2w0bZnbZ+M1M0s7w2wFcbcacZS9K
-	F1Uf2gz8+/j5VwuHeFmMRBylt273aE213yWiujt1CRRQbdgmspieIKA9NOqGnkLGmIWYNG6qixD
-	q8uQ==
-X-Received: by 2002:a17:90a:fc46:b0:3b5:4ce7:33de with SMTP id 98e67ed59e1d1-3b5e06a6562mr8106302a91.64.1796619837725;
-        Sun, 06 Dec 2026 21:03:57 -0800 (PST)
-X-Received: by 2002:a17:90a:fc46:b0:3b5:4ce7:33de with SMTP id 98e67ed59e1d1-3b5e06a6562mr8106278a91.64.1796619837135;
-        Sun, 06 Dec 2026 21:03:57 -0800 (PST)
-Received: from [10.218.31.125] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc36965sm14897776a91.8.2026.12.06.21.03.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 21:03:56 -0800 (PST)
-Message-ID: <87c1959f-d905-4b92-929d-a3c7800c0f5f@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 10:33:50 +0530
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=Q5GUUuM8;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=fRDfcwfb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1796621661;
+	bh=LKH56ZnV5smkvD2RJSzJbz6hpHLGYroSEjTLucKKSUM=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=Q5GUUuM8LXmA6yte8nNJa5l8RWLQyXxTaRmFS+/2o3sSSJAKWugnEZ54r3cCcKt7/
+	 QevicT+2fPcoKnkR/y67POu3Ur67CM6fDU5ROgYyPlqP1OdsefNEuROBOCE368GrKi
+	 0HsTVPGvxja0JtG/HTb3txndRvCfuNzAy/DHUFT6Nven/RVg+sO3ndyP1uMcjIml77
+	 hFqX2SR22QLCRlex1RQqYdiCz2CTVswO34+nRvCxKMTcBUZq6RhFFQaywDSxMHKHBa
+	 HcW8qj5PZCdEx/PzweN6dO06B+iwRK8RTqGpqMQW+J1ADFRbhYJ5SpNXkCJWpsBI2m
+	 FGE1xivsUlw5g==
+Received: from kr1-hmac-real-4 ([10.174.201.129])
+  by cvsmtppost106.wmail.worksmobile.com with ESMTP id ijSAaPLuSLuJx3c+rVjbSQ
+  for <sashiko-reviews@lists.linux.dev>;
+  Mon, 07 Dec 2026 05:34:21 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1796621661; bh=LKH56ZnV5smkvD2RJSzJbz6hpHLGYroSEjTLucKKSUM=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=fRDfcwfbK8ml6mRVRLrSvYUpOUb11rADKrqusL9WXlF2+wQnbPDGjH9miw8p76KOl
+	 BQRhj0EBEPi2sbaKnLmHhIS2qdkhKm3w9aYdAlI2VcrXvEV98UkY/SuFYXxVd7akkm
+	 jVTGyrC175pwuW3CdNcTqNZRMteDv/XsILeyDs8QI51RmvjSTEn1SrwaaWTxzfggUx
+	 WqGmywsuGe7319dSygWrzAQHyQzOyqAFhx6a822NRXE3FjfSfeVDEwkgJe3KyiE58G
+	 A/g9xxnSOxOTxCtZz+l2qU1rJ8IPBsLQ3fwOV7JrBziO+5Dza0HNfACCF6RQ3vi6U1
+	 CVOZFupA98HUQ==
+X-Session-ID: SynD1LYXQ5m6CbD2p+Vzew
+X-Works-Send-Opt: w/YXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjApYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: uqb/FxMlFqJZ+HmmFoUl+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id SynD1LYXQ5m6CbD2p+Vzew
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Mon, 07 Dec 2026 05:34:20 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	sashiko-reviews@lists.linux.dev,
+	selinux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v6] selinux: validate primary symbol count when loading policy
+Date: Mon,  7 Dec 2026 14:34:20 +0900
+Message-ID: <179658091337.2387411.9246076824763501981@skku.edu>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -115,78 +88,226 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/6] soc: qcom: ice: Fix error path on resume failures
-To: sashiko-reviews@lists.linux.dev, Abel Vesa <abelvesa@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Harshal Dev <harshal.dev@oss.qualcomm.com>,
-        Eric Biggers <ebiggers@google.com>, Ulf Hansson <ulfh@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        "Martin K. Petersen"
- <mkp@kernel.org>,
-        Adrian Hunter <adrian.hunter@intel.com>,
-        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        linux-crypto@vger.kernel.org, linux-scsi@vger.kernel.org
-References: <20261203-qcom_ice_pm_enable-v3-0-86f79ce468b5@oss.qualcomm.com>
- <20261203-qcom_ice_pm_enable-v3-3-86f79ce468b5@oss.qualcomm.com>
- <sashiko-outbox-247774@kernel.org>
-Content-Language: en-US
-From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-In-Reply-To: <sashiko-outbox-247774@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxMSBTYWx0ZWRfX1fKE5lNzga/F
- CUxOjeJTZZ7QboHYxugtCm2f/6LAyL3X3RaGtt1n31++fsBvuutenm94n+IwN6DXQL6LnfDtVf2
- 0xTs3mnqWGUrJX9R3HWR3+cLN2j7ztI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxMSBTYWx0ZWRfX2ZAw55qFNSfz
- KC1LXR2N0NeEnCUgtF1NOsYXy4TTO4n0gTAr3k6j/UNG2Hr6yuUOENWy9L6B3YSPX2PqNT9Mm5T
- A6oXz8KpfAITnjPFL0hJ+Xu2K1avtVqjgMYkV7rfY8KjBCzlvgoqgscWhoQQiJcE5dJ29hH1WE2
- K+nFPgktxLT674i7ohFuEE62rQVvGHP2a9lJ9PMhCbTLLDoI5siUX18GlfGz7IddoSCS8f38hHm
- ggTf8/wswnGxUK3V66tb4aVjn/MVvoxtjeVtUBhfqcucjJRN2WISA5AJL8xECLcB0ShEgT+fh9k
- 7BnguMjYcE3SZMWMfiaAYswf3YmsyJidGTTB49ZD3Ub9krdciGFvmkCfTEUA9HmO+1VZaTA9UhA
- is5U6mp7K5rUDrL2aw1okjLN2BJP1LYXcqL931jgNoc2WIWk3dAdFbKKEWKTy+uMhmi3UGlGAwF
- UJnaZFDP7IzO3jtNuKw==
-X-Proofpoint-ORIG-GUID: Wu2QM82EFvDvzI3afNVsDv7dmhg5q3F8
-X-Authority-Analysis: v=2.4 cv=LJbz05W9 c=1 sm=1 tr=0 ts=6b163e3f cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=8CMTvC2XaUfbMiJWqPUA:9 a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-GUID: Wu2QM82EFvDvzI3afNVsDv7dmhg5q3F8
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 phishscore=0 spamscore=0 suspectscore=0
- impostorscore=0 bulkscore=0 clxscore=1015 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070011
+Content-Transfer-Encoding: 8bit
 
->>  	qcom_ice_hwkm_init(ice);
->> -	return qcom_ice_wait_bist_status(ice);
->> +
->> +	err = qcom_ice_wait_bist_status(ice);
->> +	if (err) {
->> +		ice->hwkm_init_complete = false;
->> +		qcom_ice_disable_clocks(ice);
->> +		return err;
->> +	}
-> 
-> [Severity: High]
-> Does this fail to compile because qcom_ice_disable_clocks() is not defined
-> yet?
-> 
-> At this commit, qcom_ice_disable_clocks() is neither declared nor defined
-> anywhere in the tree, which breaks builds with
-> CONFIG_QCOM_INLINE_CRYPTO_ENGINE enabled and breaks git bisect.  The helper
-> is only introduced later in the series by commit "soc: qcom: ice: Add runtime
-> PM support".
-Ahh my bad, let me fix bisectibility issue in next rev.
+policydb_read() trusts each symbol table's primary count independently
+of its serialized entries. A malformed policy can therefore request
+oversized policy index arrays and trigger allocator warnings.
 
+Bound each count by the remaining policy size where the format guarantees
+at least a u32 of serialized data for every primary value. Exempt the type
+table before POLICYDB_VERSION_AVTAB because type attributes contribute to
+nprim but only version 20 and later serialize a type-attribute bitmap for
+every value. Exempt the role table at every version because role attributes
+contribute to nprim but are never serialized in kernel policies.
+
+Since class values are represented by u16, also reject a class primary
+count above U16_MAX before it reaches the later GFP_ATOMIC class-array
+allocation.
+
+The input-size bound can still permit large arrays when the policy contains
+padding. Allocate the bounded policy index arrays with kvzalloc and
+__GFP_NOWARN, allowing an unreasonable request to fail quietly without
+requiring physically contiguous memory. Keep role_val_to_struct on kzalloc
+because role counts cannot be bounded by the policy size; this preserves
+the existing KMALLOC_MAX_SIZE ceiling for the two role index arrays.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+Changes in v6:
+- Keep role_val_to_struct on kzalloc so an unbounded role count fails
+  before the two role index arrays can consume gigabytes. This addresses
+  the Sashiko AI review:
+  https://lore.kernel.org/all/sashiko-outbox-252154@kernel.org/
+
+Changes in v5:
+- Set rc to -EINVAL before rejecting an oversized class count. This
+  addresses the Sashiko AI review:
+  https://lore.kernel.org/all/sashiko-outbox-250600@kernel.org/
+
+Changes in v4:
+- Keep the type-table gate at POLICYDB_VERSION_AVTAB per Stephen
+  Smalley's correction:
+  https://lore.kernel.org/all/CAEjxPJ7m4bFz3rFzixntHU2ZXMLApU3rYrUbPebFu9jQc5sR7w@mail.gmail.com/
+- Exclude role counts from the size bound after Stephen pointed out a
+  valid small v35 policy with two concrete roles and 1024 role attributes.
+- Cap the primary class count at U16_MAX. This addresses the Sashiko AI
+  review Stephen pointed to:
+  https://lore.kernel.org/all/sashiko-outbox-249131@kernel.org/
+
+Changes in v3:
+- Preserve valid v15-v19 policies whose type attributes are counted but not
+  serialized (Sashiko review).
+- Use non-contiguous, warning-suppressed allocations for policy index arrays
+  that a padded image can still make large (Sashiko review).
+- Rebase onto selinux next.
+
+Changes in v2:
+- Bound nprim by the remaining policy image instead of comparing it with
+  nel, as suggested by the Sashiko review.
+- Loaded versions 15, 20, 23, 24, 30, and 35 generated by both checkpolicy
+  and secilc, as requested by Stephen Smalley.
+
+v5: https://lore.kernel.org/all/179643369147.1996725.5532974391711154788@skku.edu/
+v4: https://lore.kernel.org/all/179641334208.1696188.13639506462697032325@skku.edu/
+v3: https://lore.kernel.org/all/179633283854.20472.2166041983398323812@skku.edu/
+v2: https://lore.kernel.org/all/179632334562.3849443.7476539692307740906@skku.edu/
+v1: https://lore.kernel.org/all/179621430413.2669974.16944159499886043558@skku.edu/
+
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
+
+The patch was tested in KVM with valid v15, v23, and v35 policies, the
+v35 role-attribute case, the original malformed policy, and an unbounded
+role count. The unbounded role count fails without allocating the two
+gigabyte-sized role index arrays.
+
+A reproducer is available on request.
+
+ security/selinux/ss/conditional.c | 16 ++++++------
+ security/selinux/ss/policydb.c    | 42 +++++++++++++++++++++++--------
+ 2 files changed, 41 insertions(+), 17 deletions(-)
+
+diff --git a/security/selinux/ss/conditional.c b/security/selinux/ss/conditional.c
+index b517e31959f5..3cff01927016 100644
+--- a/security/selinux/ss/conditional.c
++++ b/security/selinux/ss/conditional.c
+@@ -158,16 +158,17 @@ static void cond_list_destroy(struct policydb *p)
+ 
+ void cond_policydb_destroy(struct policydb *p)
+ {
+-	kfree(p->bool_val_to_struct);
++	kvfree(p->bool_val_to_struct);
+ 	avtab_destroy(&p->te_cond_avtab);
+ 	cond_list_destroy(p);
+ }
+ 
+ int cond_init_bool_indexes(struct policydb *p)
+ {
+-	kfree(p->bool_val_to_struct);
+-	p->bool_val_to_struct = kzalloc_objs(*p->bool_val_to_struct,
+-					     p->p_bools.nprim);
++	kvfree(p->bool_val_to_struct);
++	p->bool_val_to_struct = kvzalloc_objs(*p->bool_val_to_struct,
++					      p->p_bools.nprim,
++					      GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->bool_val_to_struct)
+ 		return -ENOMEM;
+ 
+@@ -722,15 +723,16 @@ static int duplicate_policydb_bools(struct policydb *newdb,
+ 	struct cond_bool_datum **cond_bool_array;
+ 	int rc;
+ 
+-	cond_bool_array = kzalloc_objs(*orig->bool_val_to_struct,
+-				       orig->p_bools.nprim);
++	cond_bool_array = kvzalloc_objs(*orig->bool_val_to_struct,
++					orig->p_bools.nprim,
++					GFP_KERNEL | __GFP_NOWARN);
+ 	if (!cond_bool_array)
+ 		return -ENOMEM;
+ 
+ 	rc = hashtab_duplicate(&newdb->p_bools.table, &orig->p_bools.table,
+ 			       cond_bools_copy, cond_bools_destroy, NULL);
+ 	if (rc) {
+-		kfree(cond_bool_array);
++		kvfree(cond_bool_array);
+ 		return -ENOMEM;
+ 	}
+ 
+diff --git a/security/selinux/ss/policydb.c b/security/selinux/ss/policydb.c
+index 1849505e97f8..66c0040059ad 100644
+--- a/security/selinux/ss/policydb.c
++++ b/security/selinux/ss/policydb.c
+@@ -831,23 +831,27 @@ static int policydb_index(struct policydb *p)
+ 
+ 	symtab_hash_eval(p->symtab);
+ 
+-	p->class_val_to_struct = kzalloc_objs(*p->class_val_to_struct,
+-					      p->p_classes.nprim);
++	p->class_val_to_struct = kvzalloc_objs(*p->class_val_to_struct,
++					       p->p_classes.nprim,
++					       GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->class_val_to_struct)
+ 		return -ENOMEM;
+ 
+ 	p->role_val_to_struct = kzalloc_objs(*p->role_val_to_struct,
+-					     p->p_roles.nprim);
++					     p->p_roles.nprim,
++					     GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->role_val_to_struct)
+ 		return -ENOMEM;
+ 
+-	p->user_val_to_struct = kzalloc_objs(*p->user_val_to_struct,
+-					     p->p_users.nprim);
++	p->user_val_to_struct = kvzalloc_objs(*p->user_val_to_struct,
++					      p->p_users.nprim,
++					      GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->user_val_to_struct)
+ 		return -ENOMEM;
+ 
+ 	p->type_val_to_struct = kvzalloc_objs(*p->type_val_to_struct,
+-					      p->p_types.nprim);
++					      p->p_types.nprim,
++					      GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->type_val_to_struct)
+ 		return -ENOMEM;
+ 
+@@ -862,7 +866,8 @@ static int policydb_index(struct policydb *p)
+ 
+ 	for (i = 0; i < SYM_NUM; i++) {
+ 		p->sym_val_to_name[i] = kvcalloc(p->symtab[i].nprim,
+-						 sizeof(char *), GFP_KERNEL);
++						 sizeof(char *),
++						 GFP_KERNEL | __GFP_NOWARN);
+ 		if (!p->sym_val_to_name[i])
+ 			return -ENOMEM;
+ 
+@@ -943,9 +948,9 @@ void policydb_destroy(struct policydb *p)
+ 	for (i = 0; i < SYM_NUM; i++)
+ 		kvfree(p->sym_val_to_name[i]);
+ 
+-	kfree(p->class_val_to_struct);
++	kvfree(p->class_val_to_struct);
+ 	kfree(p->role_val_to_struct);
+-	kfree(p->user_val_to_struct);
++	kvfree(p->user_val_to_struct);
+ 	kvfree(p->type_val_to_struct);
+ 	kvfree(p->level_val_to_struct);
+ 
+@@ -3016,6 +3021,22 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
+ 			goto bad;
+ 		nprim = le32_to_cpu(buf[0]);
+ 		nel = le32_to_cpu(buf[1]);
++		if (i == SYM_CLASSES && nprim > U16_MAX) {
++			pr_err("SELinux:  class table has an invalid primary symbol count %u\n",
++			       nprim);
++			rc = -EINVAL;
++			goto bad;
++		}
++		if (i != SYM_ROLES &&
++		    (i != SYM_TYPES ||
++		     p->policyvers >= POLICYDB_VERSION_AVTAB)) {
++			rc = size_check(sizeof(u32), nprim, fp);
++			if (rc) {
++				pr_err("SELinux:  symbol table %u has an invalid primary symbol count %u\n",
++				       i, nprim);
++				goto bad;
++			}
++		}
+ 
+ 		/* every read_f() implementation reads at least 128 bytes
+ 		 * for any valid entry
+@@ -3185,7 +3206,8 @@ int policydb_read(struct policydb *p, struct policy_file *fp)
+ 
+ 	rc = -ENOMEM;
+ 	p->type_attr_map_array = kvzalloc_objs(*p->type_attr_map_array,
+-					       p->p_types.nprim);
++					       p->p_types.nprim,
++					       GFP_KERNEL | __GFP_NOWARN);
+ 	if (!p->type_attr_map_array)
+ 		goto bad;
+ 
 -- 
-Regards
-Kuldeep
+2.43.0
 
