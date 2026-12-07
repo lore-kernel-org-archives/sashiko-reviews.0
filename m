@@ -1,128 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796642408;
-	b=yM/sL9olJS5Dk7w0DLIRXk2Wt1GawyVOgdCxTaqtJNa5R0DeWyWSucyGCeredUgPmsIO
-	 yqbq+9mGIDSU4ngr3Rt0Yd8H72Eo2qqjpuGIqp4C0BnKkzOQPWhmTSo3R4RqU0+8CjTvS
-	 LSXIQywUPED9hWwQ91w8HlUXBd9BU06oK1a/DFGQq035qvCm3ZaLmFNnEOEwDMkn50GDJ
-	 uGDL2Fk8KBUzJtd1Arb4hVlLvFQaX3kIA8vdZx4yja9AsZ67aNXgU0EmlL4hQ+2CpNrJG
-	 n9LRTvce9j8M7h6a1jHY07yr5onh0dK2OTVAzDNjsRq/+YzeMaied/M4f1kpErqM/kA==
+	t=1796642945;
+	b=v3g1p4j0Vns9MP9PckB+OT5KGwaca+u+RMPIj6YuCkczNMuP8V0YlAnGRXprZxgXtlRG
+	 qpUj5+6hlaouS0UJKKLezVBK9pECVpozyXri9aEVKN0eLi6haJ/qc6wVvkM6Kx8Bvh9N+
+	 T5a13zrDwwYwM7XeYv72+aQSlS7ZRTWpWYGpgwYOAeGtIS9iP7QyNTsUyIWwIcyZsJ4+q
+	 5TRXem/wX8hauk4fgaqBRERAV9hDtO6nr5Q0aqqt3BGIKmtyY+P6Fr9vtyO+8Lszl65Zb
+	 LwBR2BDIVAZhj20eQeydlIZ+xgQuEmgK3PugjFvGGYdw1c4P0k7z18TIYM6KudHrgwg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642408;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=Ul6ZIaATC5JRvvVYC6yHdImJFUf2bmmd8RjDIv0fCZc=;
-	b=be/balgUC1hYMcUfpO2YWq1pziAS/IINwV0lifzcpQkBsbAFlhOVH4X64AFmZ84LYEbJ
-	 /e1k1lGpu2WGHj92LUNDItoDDp4O39QbGbpChkSW4/JwcSlZdzEzvy6byr/ky6E6+RXoq
-	 xksvfE0T8Jo3MmSBiOCscZUCafspoShHk4pAJXbx2PVwK+NYhNFoPCO9W0VXrvW2w81zG
-	 RRmO5MXzpMZ+fCeXIA/U6cHje9Q7cn4MF/jRS2Q22mYx6L5QlHq8QmaUlnccP7S2Fqw13
-	 gJzd552W6p+n4EeapUZcm4J2C8ULMEg7TYW80USTHvSDZw2/Gg/i5GYsJQKnm+JhIXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642945;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=yupek7tPe4pQz5S6Uf81bHsR52zzqg3olekbnLlM0+c=;
+	b=oM397r/2yKWQqvpM1BkVr+uQXqhrran09My4YCHJILw/40RC82CPVFiGSJrHSQ30cuKW
+	 s6tzjppBiY3+eTO9Da/11SD/yzcqrs2bt4NZW/mk6+lVNmKol2TnRbcBf2tiYesPoyOy2
+	 omMi5iGEjz2xSj8zyyR923sCwnZ424sJMhsUlfLHznJ6SRA6Hp6a8WEhZPL83DnCtrRGu
+	 9Pdc1NvzZNzuhDzbVmJMsJ2ZBLyL72hfk/l8IESNCjT9UgnKBFlPZviRVCkLWfdgxvx8v
+	 GWmmYdhR/fgr4qoopMT+lxgtzbQXm6C/ETAzM89gJNhwQNGFfKX0/d0V+Nu8EinESYQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MdXhW9V7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=cLK4fdCV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48201606A330
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 11:20:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48201606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62FF7606A322
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 11:29:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62FF7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MdXhW9V7
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=cLK4fdCV
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c50aaad19fbso386649266b.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 03:29:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796642944; cv=none;
+        d=google.com; s=arc-20260327;
+        b=O6PQBKuvpk3gAQVKB1CGn1kvs/q02J2PyjXH9/jvTt/9TP3wmeUbPkSCdoXr/iRNSd
+         7ogkF/kCZ2AJ8uAEF/UtgptKd5ydBkWLkGS4M+95HrzFhI3rCCAriBsB3TjGy/eXG1mx
+         r6NyGDoAuY05lXK6IInmpZZQUfMwz/SFFDoFZOyHfIqC90X/1QVUxEH3vOTNA6n5LhwH
+         ObB47i4Etw6kbq2nWEhEr259r0APkMjb/rrUEuMj8YVDG9Dw3yefGm+M8ARkfZD4vi+1
+         N5jm87Bp+NH3GCH6FdV3oLry05WLfLnqzjeOp28aEvFs894TqNTiQZNTam2dfTSxHxK0
+         Ovaw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=yupek7tPe4pQz5S6Uf81bHsR52zzqg3olekbnLlM0+c=;
+        fh=xBw+xI1W0sqn8Te1aJKtlv6MH2BlJgMUqhOQaX+flAU=;
+        b=ifCd4SZ+XCfskmQogeR42plEVbWsDZWTc5X2XYcxInXpOxkao4eezZtz1VYctuuEFz
+         4bej8XXOwIOeFCJIFYksABPpOE2xSqqJ47EoHkro4lRvlJsEhwNyDipI4a242P3y+YhM
+         RagFOKSzYzSZGaeeGCmNnaGSGFD5s8b6pao8UH9guTSbuxjnUwtm5t0+Oypsrdlgk6Dr
+         7Kv2rSWetN3yPohqp07oFhqrqNX3sqsR+4YWakqaykqlkKd3H+TiUDhF4eGdQu50UR1C
+         IWpIrXzAvwhSPTzjgVRcCFMTUAdqJo1g5yTumDUPCKFwN+cheDWfBbwcwc6Tp411JwZD
+         hniA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796642409; x=1828178409;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=Ul6ZIaATC5JRvvVYC6yHdImJFUf2bmmd8RjDIv0fCZc=;
-  b=MdXhW9V7nyy/LQKLCuwFh0CbegSKB7vWjMlMWUe6CBLou7WFZ47Px442
-   eA26oCWuNrLDjAMQ6Y4FkWLHLvl6vRUpJTObHyYi3NCB9S9kHiygNufc1
-   5VD3hJ41itLATuH9e1tLA6SukEvnGlEyYfsE8lgG9Y1W2xIKtaUH4rsyL
-   +AKgmLAScWo6d+QpCoivFRComLwF/xkEUxlB7bCSrE1+fmRy9IxHn6cxv
-   tepF/s+8hNtIQm0DBinEcyEw1GjhKfck25btDPYNka7hVf5nWWCfkH+O4
-   cSC9tzC1QaFZGDg6eg/2Nz5X+V/u7vV8MrS+90xpbMj+dsOg+3oA0ZJjH
-   g==;
-X-CSE-ConnectionGUID: VeyZCP1AT+awKnoeVZ7rCQ==
-X-CSE-MsgGUID: x5/lVy9EREqhm8b8g9K7SA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5559983"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5559983"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:20:08 -0800
-X-CSE-ConnectionGUID: JBTIB+qJQCu9wFwtzZS8jg==
-X-CSE-MsgGUID: RayQ0PegTliP5yINHztE3A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14938335"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:20:08 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 03:20:07 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 03:20:07 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.58) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 7 Dec 2026 03:20:06 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wUtSNlvc1Hh9v6/rrFtwoICX9zoOiG1b1OmpsAorEZ5EvI1eSAjXHtppDI3+5G+g/v+V2MaVCW6vuMRWchfq2JErLcDa0xHBjAXIF1MCz3BtprUEqX+rxxswgXgRlN4AENu05DYh9lUMZ/xUd5Hov0SwrHZkuOOA8P+2SpPiTMOIbHyz8gkveLykskCtgXdj+73S5dDlX+xvVr+jcRsNATmWoEVsEy6wwrdH0muc0vtclq5GcqokCEEiJD9cgUWWO6Tn9NmM15U4zJLDGEqqj9b6noZ3K3bgInZEydSFL+0ZTi8asRIwal16lvSzCoCGKtxaRYJ3wnG0piOwaRXbDQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ul6ZIaATC5JRvvVYC6yHdImJFUf2bmmd8RjDIv0fCZc=;
- b=Z7PRsNcd93QA0eG+OA9wHq4ayPXjKGekH5zG+dwSYcLsT95jkY2oT7xoJgZaIh17C/jNKzYBoVfH8a7Rsy+v0Cp/PlpNzK4Lc1Tv3dRFUpux47TmGwPG7E4nVYd/OOULLfSqiYqxuPZ8XoHjDbYJi9gONUf5cUtvfGrU0nhr+vMkL/nJmzoIW0C3AOhv5VoEjoqvft5b+0GpY72BNFiAt58jr6uQ0wa2BMs/rGWyI2h/JZPzGFG7RJryozlAw3O+tkEfc64faGrNgqpdYWtJjH55zKo+nl61/WL5zTXtKXve5SazNWJKp+uMfMg7MCOAjpBQtQsj1i89zbGYPpViCA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8) by IA1PR11MB6267.namprd11.prod.outlook.com
- (2603:10b6:208:3e5::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 11:20:03 +0000
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd%3]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 11:20:03 +0000
-Date: Mon, 7 Dec 2026 03:20:02 -0800
-From: Peter Fang <peter.fang@intel.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <kvm@vger.kernel.org>
-Subject: Re: [PATCH v3 6/8] KVM: TDX: Document KVM_TDX_GET_QUOTE
-Message-ID: <axaWYtACzElbMbV8@intel.com>
-References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204182022.324230-7-peter.fang@intel.com>
- <sashiko-outbox-250434@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250434@kernel.org>
-X-ClientProxiedBy: SJ0PR07CA0011.namprd07.prod.outlook.com
- (2603:10b6:a03:414::15) To CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8)
+        d=iiitd.ac.in; s=google; t=1796642944; x=1797247744; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yupek7tPe4pQz5S6Uf81bHsR52zzqg3olekbnLlM0+c=;
+        b=cLK4fdCV4zIKEKFtuN0xAHD7ulCmXfqX/ah8Kz8kZrJzaIXw5fk5DfuzmtMMph9XTb
+         EyJy19WkYuEbali/2XVoHxHVD6A6kalWPLjOPKD1nCU3yQf9x93j5UD2sF35KrGw3eKM
+         lg5/n7tCEHKJ8y8XnUqOw3r8GUTtOE5EyWG1E=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796642944; x=1797247744;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yupek7tPe4pQz5S6Uf81bHsR52zzqg3olekbnLlM0+c=;
+        b=xqBq7D2kCx6/94n3sCxlXkT6gSOB1ZPs481PaFDRG1u/lZt1gfa/a86dQsPN2q//d0
+         An4hA1kIvmRY1ZB3toQGGI14ZTkTPF9p0jKoiIgfLgW4RVEbP5w2Alf1Q/kcAF+MPivn
+         /HDYclYG2EzRLoqg4PREsyh5MQznx7Loaqktygbw54vb881PMWo1RbQ1i4LIUckjPT0x
+         IHcDfk9Uq8jyJC8GnNJwgCHpYZWUnuG8QVDdrbZdGLk/6+VEK9htKC8UHhtLMtjFITec
+         OvBYzQn9+8zSIssMas+qbLl9nNxoCIl2fyHk1rRoRxgiLe/G7DMRs2ggcqIdmB/KT/Qp
+         ueOA==
+X-Gm-Message-State: APuU4Z+480lbIhfdEq4gVXtMIaY829ZN2S8ZJSHOajNDyXLd2n5GoSHh
+	wB7M4F+etcl6RIRBWXnbJv5DcU+ZILbViujdRCGr6uEOSpxMVx8JvYGfutahfa0I4fCnAptpUcy
+	sXIOkbSiQ6V8yeq+kznmrQePHviZy2yU51YvgpSDy5CCJ1Ws/tgwK1pHWkWGc
+X-Gm-Gg: AZFdTZesAFpU8gTeYmImtcLTDKnx4v0VMuXfhAlZaHdj4g3+CKlJfa0AeLvCYL4Nigu
+	jWpH7KonLxAgIG+MEfIdRziXZBk/DURQu7eBcg/V8meUtiVL72MJ+hx+WuuwB2+WDIa8lt2MW0j
+	iNv0UT4lxWKlBzspUmDmvCbOxz8Lnd9sBlYnuun+YJ3X5fv3FwK7ef0nfUTBKqmDo+YoLjMo+g8
+	7LzuLDm+8QuMnoPbeSkug1+WgeMqClClm+Y6b+5tSIOATpfKooSc6J1H0TPNgBmaSRU1RSlY2RQ
+	ZhN09D4ZYFHP/oOjwjK2ARwPSue6N+yuFrJ9fJ6QMFwnoaIbxUnFcEJiJxdVn5o9p2XSnLvTkLw
+	b+p6QufigylvG8NkHLAfKjnnY4bID9mBrQrrNdK54GZVMsTP7WbCPkNxTQfzDm2qAZfXxr1DWqj
+	GOf7DSmP55i+LKAjUVB6azwDxoZNO3uujoV0LB3PN+WvXUqpR/hXchPjo=
+X-Received: by 2002:a17:907:961e:b0:c55:7046:e095 with SMTP id
+ a640c23a62f3a-c557046e1f0mr5790366b.2.1796642943771; Mon, 07 Dec 2026
+ 03:29:03 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -132,130 +101,107 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|IA1PR11MB6267:EE_
-X-MS-Office365-Filtering-Correlation-Id: 55af65e9-cf5d-4fe6-c358-08df54540a49
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|11063799006|4143699003|6133799003|3023799007|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261026121527099003|261026140227099003|261022075727099003|261021121427099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info: j8C4EaXMNtdq1KYH8uQFB2qP1V+RtBGnWQO6hKwwi72bf4Ya8kY49eSuQWPyEVMFEHGqwH2SF6pnHRm3bDgv8j50u9lBsOef6bDE5jG5pmqSj9LkaPlbn/qMPln5gT1JsiNIXqS5f9g5Z7DUR39B0WUEalOg6gWqUVDRxzd4BtS8tIbqTzGrQ9pTcmNuSaUwaFFbwZFTWp51WPYUYiicT7t7eqz+hETK+W84Rl7f06slpy36vkvZfNREvAnxHo2o94AbHv+3jgci01PBQDrh2K2PMUE9ngAynR+edW8bCi1jQ16kGR9oUyhQHIRpb3jZo3p6MGl0sag8aJydDRuW6BgEaAba0WT7GDshvkp7YZ0SImyYxpBcWSz3bAXvKu71sRBfTToC3joUOjdBIXhNZ7L7gy5WK28aHjLCPUaXyGHFE4uxcvK03IQY4BpxXiU+Y1x8YOqFeKP+y4kbERLMPQNqrjIdo8Xh1h8Q/zVO1GChZlh00DdhWvHb9h0OS08ON4nnKAftsL8sWFWDMgTkXkQv94PeePA/MZomXZ8co9WSIAuoTQITzvQuCFxj5ZdHuwLQAFWqVDv+K/hX/+eTZRVbv0HkaED5q0dximJ1aDB1ZjmmBoghTFtHp6ewF4WK/7kKn/cSeCHwZk2wmwP+GQ==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(11063799006)(4143699003)(6133799003)(3023799007)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ofQY8PFSYMx58355G+sFVWCaC/7YtAt/q1rOPQ3NIUr1f3hhpkWew/it1n9P?=
- =?us-ascii?Q?E6yJSBF2nYLpT66/Dlovdu7Yge8PhS8+JuL3DH7RiDke3SLP4i/Y4qOZA0Vd?=
- =?us-ascii?Q?EOfrFELPeyrDzgDVDEEWInnBgYFsUVwtvUQ01foZ99oD02BsjmsMmBtJ/N5j?=
- =?us-ascii?Q?TYqamgyC6oKzDvKvR1fvSqllbBXGY6L4U89ftv8MqZ6b4SA/cmi0rZyCMyKN?=
- =?us-ascii?Q?h+akQn/0tDJzt48TwSgVR6Sesh+A6ga1ql6ctVoGQbCIEjQenAqsQ9s5Rhqi?=
- =?us-ascii?Q?mnlz/7ElZ9SD3hkA0CPr5nS4jS9GYySPrTTzqqKS7JDTxLsQ67wNmEj5lBYt?=
- =?us-ascii?Q?hCuZBaaUmGiMa4RX2Ex0ynyeArKScETZTV5wJxtWirpG35qWDXNb14NhYAh+?=
- =?us-ascii?Q?W0hPosSk1d3C7fXn80c/VVcHqDXITEE2M0nJqOrXNsVm18LuBQdvqweGVD89?=
- =?us-ascii?Q?fCt9hWLwC49IZHabfSlaJQXH8c+33LJJggoMVJS/mzoWsL0EOgdrh/C784Xg?=
- =?us-ascii?Q?OAJ1pk7JcA6uKFf6/LtUYd3VrC8FpPS9Hh59pnDLQPV3hEwb521lH43L/xrS?=
- =?us-ascii?Q?YGSrCqeXXwHOT6XW4oHriOELVGrooNB5rcTlxSXLfN1WNwZzUgSuNRptU/d4?=
- =?us-ascii?Q?Nd8R8ySGn12UHccBXzmkS66fJhHs0/oI0T04gh4w+1wp38QHIHruSkLrcPTN?=
- =?us-ascii?Q?Wh4oJ/VmnKM7UgG0XEjIMJ3keXDxVIbKl7ZAw5Q3rBTyeP3fS2WTQEy+mfQY?=
- =?us-ascii?Q?vqk94JF1Cu0o16Nl8PtcyYtkrGzB43fFy/o0d+iK38RlNjsZM3TvIU/1LcUx?=
- =?us-ascii?Q?/uc7LDc1k5keeqEkuKfiTdWXLPZkpiWe644m2Tj8ycv8sqjGIpjkb0/F02CN?=
- =?us-ascii?Q?DUZpt38RBxwzPCThqVvORakBvTDkLdR28i2nLgdkLmKLp9zIpkxPxBN3LDin?=
- =?us-ascii?Q?MrI1PPN5SjTecTx05IHDeLBC2CaI+u+nbGIn5yLVmTrFZW2/m/Ynm9ay6yT5?=
- =?us-ascii?Q?BtqdqwXKvgZ6VrLTxKKAM7aTdAs0MKpI20dY7akLxJsThknLN0y5xFNXCigt?=
- =?us-ascii?Q?u1z48csRBcaE6BDnsZZyd50Dag3/RZCSXcA1KbkaoBB5n6WF6dirCzjqQTZC?=
- =?us-ascii?Q?ROMmbvu5+klUm9dxEOla6QJyMRLM2Jhq++/K0DjEJUKN3P/fIUJrbh29I6wN?=
- =?us-ascii?Q?t9/kz7mZR8Wgr0I3wDdwK90rwTqX8nGZF+bzjyXRSr8fjnSRhEB6FRl7hPmD?=
- =?us-ascii?Q?Q8L1EBlMi5iYw4nXEXbyGTxK0E+Vr8JJt2zfD1tHIGlNRrsyXqir8o6lmwXQ?=
- =?us-ascii?Q?T+dJ4Sd5aJ8VRL3+kl1le5Ev8FZJSh97D7FIuSJj4EnUD+Lken6Hxsvnu800?=
- =?us-ascii?Q?ioLq4qUUrsG/tCSwfjZLjE6f9JW9KofrQaCODbcO3ATOTRoWECXbDACjqIvr?=
- =?us-ascii?Q?6IVlqSOWaWMFyXAHeekHq+takmEqUSLSNaPPKtAmXzRzmntxLJgrmxUJe9h4?=
- =?us-ascii?Q?UYolYLTdpl0K86NDMN7VfI0Mt05Xj++AjNmmje7iRIObaXAg5dB07EBteyXS?=
- =?us-ascii?Q?CBv2WH5DkKHjfL+n/rrF5b1yRiFn9JLbz4DJJ1nwR2mY7k2skPVhTXxTduDx?=
- =?us-ascii?Q?RMj7iuo91uAN5FICrt9hHQCC7i6J/84VUQqwojCyqQdU1gfT3XE64TflZiDM?=
- =?us-ascii?Q?fg+Pkl79BLlJgMyvAdCxunQXYu9TBm2fK6nrifvyFNm0tpC5KSQwv+lTl93y?=
- =?us-ascii?Q?//Yfc3TNjQ=3D=3D?=
-X-Exchange-RoutingPolicyChecked: nBiOjR73OB+F9jwnpSbtt6iPHulry/mSnAezxYrl1mdLV7fMFcTx2mVazKBfTa2LXJPNv71WE0M8JQ9oEY58utZchc6siVb2mqs39iOqYEAeiNIyK3C7ltRFfZ4nwSHv/meb6gnMZJWtdADY4xjdK1hRRBFiDOtaCTPno/6tuOKtlHL88D7G6XbF0+O+TXToikdAFCu02WGaVmus6LUmGfIBApc8a8EdtR6pVT3R2UHasENtL9TbCW/Q1AbIcPdZhi2H9Bp2ZmMRNCJU/roOuLcFV9gsh4DAPZqRNXceRVssfNheGUoU3W5vQC53VbXWpfLZ0tMzinUTlPDGrarXog==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 55af65e9-cf5d-4fe6-c358-08df54540a49
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 11:20:03.7286
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xInJIFOVL+c4bZPPQyfh49it5rwXgA2t9YbTR1aItlR/XcS4ZzXcFN8NxplCNqRe48hxuBz5C290yNT60tNoxw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB6267
-X-OriginatorOrg: intel.com
+References: <ext4-xattr-cache-cmp.20261206@iiitd.ac.in> <20261206183029.1771074-1-piyus@iiitd.ac.in>
+ <sashiko-outbox-252735@kernel.org>
+In-Reply-To: <sashiko-outbox-252735@kernel.org>
+From: Piyus Kedia <piyus@iiitd.ac.in>
+Date: Mon, 7 Dec 2026 16:58:52 +0530
+X-Gm-Features: Aa3M54rJR4SrrKgzDSH8IJsWOAVGm2yYa11mU95WYuEN0scZw7BUQpAsSSSIAxo
+Message-ID: <CADq=QSwKcxJVrMx5u+hyxDjmuCPVVnLsrg05zu4y7QCjK2gYeA@mail.gmail.com>
+Subject: Re: [PATCH] ext4: check a cached xattr block before comparing it for sharing
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu, 
+	Kapil Vaswani <kapil@presceralabs.ai>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 04, 2026 at 06:36:39PM +0000, sashiko-bot@kernel.org wrote:
+Just submitted another patch:
+https://lore.kernel.org/all/20261207112652.2350490-1-piyus@iiitd.ac.in/
+
+On Mon, Dec 7, 2026 at 12:24=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Low] KVM: TDX: KVM_TDX_GET_QUOTE misdocuments hw_error as must be 0
->   (out)
-> - [Low] KVM: TDX: KVM_TDX_GET_QUOTE quote_buf_size minimum not enforced
->   in code
+> - [Low] ext4: newly created xattr blocks omit set_buffer_verified()
+> - [Low] ext4: ext4_xattr_block_cache_find() leaves corrupted mbcache
+>   entry reusable
 > --
-> 
-> >  
-> > +KVM_TDX_GET_QUOTE
-> > +-----------------
-> > +:Type: vm ioctl
-> > +:Returns: 0 on success, <0 on error
-> > +
-> > +Generate a DICE-based Quote from a TD Report.  @report_uaddr points to the
-> > +TD Report, and @report_size is its size.  @quote_buf_uaddr points to the
-> > +buffer for the Quote, and @quote_buf_size is its size.  On success, KVM
-> > +writes the Quote to the buffer, and the size of the Quote to @quote_size.
-> > +This needs to be called after KVM_TDX_FINALIZE_VM succeeds.
-> > +
-> > +@report_uaddr and @quote_buf_uaddr must be page-aligned, and @report_size
-> > +must not exceed the size of a page.  @quote_buf_size must be at least the
-> > +quote_max_size reported by KVM_TDX_CAPABILITIES.
-> 
-> [Severity: Low]
-> Does tdx_td_get_quote() actually enforce that quote_buf_size is at least
-> quote_max_size?
-> 
-> tdx_td_get_quote() clamps quote_buf_size to max_quote_size with umin()
-> and only returns -EINVAL when it is zero.  A smaller non-zero buffer is
-> passed to tdx_quote_generate() and may succeed or fail with -EIO, while
-> larger values are silently capped.
-> 
-> Either tdx_td_get_quote() should reject quote_buf_size < max_quote_size,
-> or the documentation should state that quote_buf_size must be non-zero,
-> should be at least quote_max_size to guarantee the Quote fits, and is
-> capped at quote_max_size.
-
-This is enforced by the TDX module. It returns an error if
-@quote_buf_size is less than its maximum quote size. KVM makes sure it's
-non-zero so that kmalloc_objs() doesn't return ZERO_SIZE_PTR.
-
-> 
-> Also, tdx_td_get_quote() rejects non-zero reserved[27] in struct
-> kvm_tdx_get_quote with -EINVAL, which is not mentioned here.
-
-Rejecting non-zero reserved fields with -EINVAL is common KVM practice.
-And looks like this is not usually explicitly called out.
-
-> 
+>
+> commit 44ff28bde766507eb1da04ff97f99ee77e0ca471
+> Author: Piyus Kedia <piyus@iiitd.ac.in>
+>
+> ext4: check a cached xattr block before comparing it for sharing
+>
+> This commit validates candidate xattr blocks returned from the mbcache
+> with ext4_xattr_check_block() before ext4_xattr_cmp() inspects their
+> contents, returning the validation error on failure.
+>
+> > diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
+> > index 277731c424a09..cd90595acb997 100644
+> > --- a/fs/ext4/xattr.c
+> > +++ b/fs/ext4/xattr.c
+>
 > [ ... ]
-> 
-> > +- id: KVM_TDX_GET_QUOTE
-> > +- flags: must be 0
-> > +- data: pointer to struct kvm_tdx_get_quote (in/out)
-> > +- hw_error: must be 0 (out)
-> 
+>
+> > @@ -3196,7 +3197,20 @@ ext4_xattr_block_cache_find(struct inode *inode,
+> >                                                (unsigned long)ce->e_val=
+ue);
+> >                       mb_cache_entry_put(ea_block_cache, ce);
+> >                       return bh;
+> > -             } else if (ext4_xattr_cmp(header, BHDR(bh)) =3D=3D 0) {
+> > +             }
+> > +             /*
+> > +              * The mbcache entry outlives the buffer: if the buffer w=
+as
+> > +              * dropped since the block was checked, this is a fresh r=
+ead
+> > +              * that nothing has checked, and ext4_xattr_cmp() trusts =
+the
+> > +              * value offsets.
+> > +              */
+> > +             error =3D ext4_xattr_check_block(inode, bh);
+>
 > [Severity: Low]
-> Should hw_error be documented as an in/out field that must be 0 on input
-> and returns the TDX SEAMCALL status code on output?
-> 
-> tdx_get_cmd() returns -EINVAL if cmd->hw_error is non-zero on input.
-> tdx_td_get_quote() -> tdx_quote_generate() then writes the TDH.QUOTE.GET
-> SEAMCALL status code to cmd->hw_error (returning -EIO on failure), and
-> tdx_vm_ioctl() copies it back to userspace.
-> 
-> Documenting it as "must be 0 (out)" could mislead userspace into not
-> zeroing hw_error on input or ignoring the returned SEAMCALL status on
-> -EIO.
-
-Hmm... "hw_error: must be 0 (out)" is how this field is documented in
-other parts of this doc. Maybe this could be a future cleanup item.
-
-> 
+> Will freshly created xattr blocks hit the buffer_verified() fast path
+> here?
+>
+> When ext4_xattr_block_set() writes a new xattr block, it calls
+> ext4_xattr_block_csum_set() and set_buffer_uptodate(new_bh) before
+> inserting it into ea_block_cache, without calling set_buffer_verified().
+>
+> The first ext4_xattr_block_cache_find() lookup therefore takes
+> lock_buffer(bh), recomputes the block checksum under metadata_csum, and
+> rescans all entries.
+>
+> Calling set_buffer_verified(new_bh) alongside set_buffer_uptodate(new_bh)
+> in ext4_xattr_block_set(), as ext4_ext_grow_indepth() does, would keep
+> newly written resident blocks on the fast path.
+>
+> > +             if (error) {
+> > +                     brelse(bh);
+> > +                     mb_cache_entry_put(ea_block_cache, ce);
+> > +                     return ERR_PTR(error);
+> > +             }
+>
+> [Severity: Low]
+> Should this clear MBE_REUSABLE_B on ce->e_flags before returning the
+> error?
+>
+> On a filesystem mounted with errors=3Dcontinue, leaving MBE_REUSABLE_B se=
+t
+> keeps the corrupted entry reusable in ea_block_cache.  Even unlinking the
+> inode that owns the corrupted block does not remove ce, because
+> ext4_xattr_delete_inode() also fails ext4_xattr_check_block() first.
+>
+> Every later setxattr() on unrelated healthy inodes with the same h_hash
+> will then hit this entry first in mb_cache_entry_find_first() and fail
+> with -EFSCORRUPTED or -EFSBADCRC until memory pressure evicts ce or the
+> filesystem is unmounted.
+>
+> Calling clear_bit(MBE_REUSABLE_B, &ce->e_flags) before
+> mb_cache_entry_put(), as ext4_xattr_block_set() does, would let later
+> lookups skip the corrupted entry.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206183029.17=
+71074-1-piyus@iiitd.ac.in?part=3D1
