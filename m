@@ -1,49 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796647112;
-	b=f4Ny2zWru2Pn9iuzsZiwuHXJ7x0Tl1XiU0+28lu11mmqUENPL66DFePhgjem1mubiC+o
-	 oxFNy1k0nqb0vZ7ccb2gUw3ENgo05MDnJvj0Eg1a/pDi80ccx17SBqd+iC35ERz5Y/rU6
-	 qbk5Y2uT3MGb++Vo4Y/L+1LpbshX/BsTlQ02Whyjgqze3YgSU4rog1O2cwKli2Ux7gKjL
-	 dJVBk55DmT5Nlj23mAM8hSTbROH4azvAzqs4NNZj6yrUq4R81VatLWMIvi/0810WwuAQz
-	 iHGAoGRY6QUJu3J5P71Hel7vM73xGvPWPACR3moX4UQQD9LLNcnrS+Gy5UiOrWJcCog==
+	t=1796647794;
+	b=TNCrmKECkMRouAAh3kCyPb6CfVWSDWfB1iu2sX8RqTLyAbfOIexhy8zH6oCBVZAS2T4H
+	 sMjzc3PTx9/jCCWeGdC8GqIvDWhOW5NC2VfYYxuT7+W0GFtf2Quc8tzibXvIRSA5WlYo5
+	 miQx+2is8moP6OCdrE+Sibd2aN22ruyqJYLQoN+Q2na3i+OLuCSezCuTO7i7MUdqPTWbm
+	 XyDCeRM0YJecmuP/PFP1BL9nl4g/GbEWDIGhnuRC7PmImQhaQy4D8H8t3BgkpGZ00fidY
+	 PrzfuyKzvH5UqnAq0V8cYN9tWwoSEM/RNcG5nuSCQCg5PuBYw3dwO2GZkfByY0WI8Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796647112;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=p2+iXmWSydRb7GNRMpUpceBGQm/gbL5+/D4g6SbI57E=;
-	b=ny0eEeNwfYfCW2x1jjfkp8whumbbAlyo2wcoB7oNpYCaqsbRKkJiy97KVGIK+dvH6fql
-	 5uA6Y0vDXPRYQFUqlS6MC22wDS5K3eooSjQdmSbrOGo7tcKr8dLQD88rBgRrwMyC+nuWL
-	 AeGI912HakSYls9YRzJUy+cw+tOyhDHfAZUiXnTnktiqUmWSHhTGS6gXZ47avHeySNsaj
-	 z54qQd53BOeMoDOVF7d2iN34NsnyI1FBZjDJSuV2iGFnhRBh7LY/ytyGPf3ILl90rc402
-	 j8F+RvFQnnEszIpmDqaTYmTfbsekjcTCjsB1EQbnx2nLAI2+H9soLIX6OYge2S+BNEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647794;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
+	 From:X-Mailer:References:In-Reply-To;
+	bh=c6NJkKOZSEfxrmtPUC3ouJwPmB0Y+i6DcC/NFIieD3M=;
+	b=2dMZP4lXw7Jo1xipVFyvbqvmJEdBTk2bHRZJ+nWQCsEVmmsPx2d1xm+56wInMElUpjPa
+	 IyjSyaVrPZ+vSWTQMXLkaFMEoloDSg3YEDIAoriqrGBu4neeCRm/79WYr0PScHIrAwV+E
+	 bMPC+O1On8SUKdA4dGgwAa1XZwIEvZT4eXiuuiLtNowEengkPD59yA32YjLaWmNYdEame
+	 9jIBPoiw4pECHqfCC5kEM7TSMP2/OYYi2Rr3SlV/dRvhWqcTL4JL8oied4ZI2W3Sy7RGQ
+	 mdB7IoMZdyDazt2o95/fnjNW3cbNpCV046zTPJ1/KHT3lMepoo9uP0D7uz6prS7aqkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="h/6HR2pE";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C5F7606A31D;
-	Mon,  7 Dec 2026 12:38:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C5F7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=9elements.com;
+	spf=pass smtp.mailfrom=9elements.com;
+	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=Bsh4G7cU;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03398606A33E
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 12:49:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03398606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=h/6HR2pE
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BF4141575;
-	Mon,  7 Dec 2026 04:38:27 -0800 (PST)
-Received: from [10.57.32.129] (unknown [10.57.32.129])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EDF953F7B4;
-	Mon,  7 Dec 2026 04:38:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796647110; bh=mCd2lHsxA4SLMSpVwX3bZ5WJKkIFYA0AtZaXmeeY0Zo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=h/6HR2pE4w3CcLUqxNxwHswAzjW3sMUWT1fHxV3vYKTDygutB50H1XVvGwanLhVyp
-	 +FyqVSFDC05dOKge0MdaK0kFevcz+5/hP91Dm9t36E9tfHa7eK1FyDWHkfe1Km1T4W
-	 Pt4aBx1V8tiWcN+KG+b25JV0I9+EczAGIey/Onmk=
-Message-ID: <1aa18cca-4a77-4271-9340-4b3ee47cf417@arm.com>
-Date: Mon, 7 Dec 2026 12:38:25 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=Bsh4G7cU
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48dee593f18so3517041f8f.3
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 04:49:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=9elements.com; s=google; t=1796647792; x=1797252592; darn=lists.linux.dev;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=c6NJkKOZSEfxrmtPUC3ouJwPmB0Y+i6DcC/NFIieD3M=;
+        b=Bsh4G7cUMGLW+JQmICR28BmiFzplyFKU9rxi1cVWP399c7XkPiN25879WTyJ2qdhtq
+         9FHngqr/1Yce4YGfnQkgp3aymtjN5HDYVlPR3KUXSDLqYekxAefWpDD7Pcxl7UVDKYrO
+         QF7Bhr7q/5F8Bp8P07mlePwT1djZuf1lxcii2izcQbsPnvASRWEDdINYQ/7iZpCwy43y
+         iSSqmozHdSK73ssRGzeATghbZYovZtm17cfyUraedy+lh7KveTB30fmWCCBVKKHPqARv
+         HQfcNrU8duKrqLpyCQavojRIJQBqmHo0+fkT1fmZTPWVyLGXC+t5w/55f67dCCYj3Hvf
+         UMjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796647792; x=1797252592;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c6NJkKOZSEfxrmtPUC3ouJwPmB0Y+i6DcC/NFIieD3M=;
+        b=Z/5XJ2U6NABoLvZUXmzjl03JV+yhXImZoRGdJgyLjMFo6vzeZFhvfAZP7rFqLz1q98
+         aY2vsz/ePJgvJmO7cdGkYFMUzkBfNCuhXYMKI/ADibsbKXqhj8TYsnaLF7TM0A0shJX9
+         igeZXLfhnovxMjtn4iD39HJ418B7aw3fPxNU/Eb6YuytUPSO/RlN57xQRnPToyHU+P4c
+         upPW75J/1LwvDycveOUCvSlskczxPjhB3Xp46ADGolgNQoFQmyrwttX2L+69WdzwJvu7
+         S1IGJqrPG8CYnPpsIlzelFDclsQssdkGs6awtr82QFMPevyohhHA09FML7JpmTj2XSAM
+         n1Qw==
+X-Gm-Message-State: AB4q+uFMJJdZsb7ei2A1+RJRWo/6sEkrHFSt66S9WWRpZ0JBr7xwIwVP
+	G3gLp57b2DDSnhB4rvOxfb39QoDTek4ntWRaHgCIp56ZWw+5wQ34u+fJyhODIhCA6gDYjl60Ozg
+	v72w37yfK
+X-Gm-Gg: AZFdTZehaN9eRlSxUGu35Mh9u4K1zQVSbg2hNDUIxp2O7FcTle5DCCH42y7C6/28nxc
+	h3VzZxElHVYdk1YwuicZPWuCi4P9ulosyxAmTRmP7TME3tkfUXC2z690Ihk+wVRtBxCZ55WuewF
+	fKKPpcFWwS4Y9J9jzkBkcmMKnt3ILbEj0caK34O4kqyR9tGySPMATl6rhqDbPzhfCeQX4zSe05v
+	eaTYb/jVyn0lEDXx5ftneT5v4e93ls+DDw/KKh5A1Mkkr1KmoaVOkyHqXEUGnrPGPuY2OzVPK4r
+	5aodPlzPGspEl62FbdnJUGoV4EFLM4s0eqZCO/NDXbeLomyjZcg7x6/vntAqHyLP9scfc10Qu/z
+	t1vjZreW6c+fb7krYvN4SMJ7KPsEzPKGD5PYLYoVu1y9LC4vTmUFeqT9Tj5w5xg4fHMlhk6JTHF
+	Ak9hKqL26XmT/tlMej4/nnPQNf6mqTVz0QV/xrMKbbXpYO/UOfUr3Du8QDpCVHUzgEGMCL6elvH
+	I7d9BKGnUlmDs4yeimeZqHhYnbnYbobgR3zN3bKIOHLwMSc1a92VqAbKe9UnAwjPNUpEu4UQdDe
+	4/1312n/QLg2Ze+AmxvWgHnx8qewhHtjtw==
+X-Received: by 2002:a05:6000:1863:b0:4d7:a608:3795 with SMTP id ffacd0b85a97d-4d7a60838bcmr10018544f8f.23.1796647792172;
+        Mon, 07 Dec 2026 04:49:52 -0800 (PST)
+Received: from localhost ([188.111.3.154])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d16e29b89dsm26325011f8f.8.2026.12.07.04.49.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 04:49:51 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -52,204 +87,68 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 06/11] KVM: arm64: CCA: Destroy RTTs
-To: Suzuki K Poulose <suzuki.poulose@arm.com>,
- sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>,
- Fuad Tabba <tabba@google.com>, Kohei Enju <enju.kohei@fujitsu.com>,
- Gavin Shan <gshan@redhat.com>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-7-steven.price@arm.com>
- <sashiko-outbox-249789@kernel.org>
- <4e43aa6d-13b5-4fa0-a591-227b9b6f569f@arm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <4e43aa6d-13b5-4fa0-a591-227b9b6f569f@arm.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Mon, 07 Dec 2026 13:49:50 +0100
+Message-Id: <DNEIHKT74LT3.10T1H68EWRUMV@9elements.com>
+To: <sashiko-reviews@lists.linux.dev>
+Cc: <devicetree@vger.kernel.org>, <robh@kernel.org>, <conor+dt@kernel.org>
+Subject: Re: [PATCH net-next 3/5] dt-bindings: net: add HPE GXP UMAC
+ Ethernet controller
+From: "Michal Gorlas" <michal.gorlas@9elements.com>
+X-Mailer: aerc 0.22.0
+References: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
+ <20261205-umac-v1-3-0796aa6e51c7@9elements.com>
+ <sashiko-outbox-252978@kernel.org>
+In-Reply-To: <sashiko-outbox-252978@kernel.org>
 
-On 06/12/2026 23:04, Suzuki K Poulose wrote:
-> On 04/12/2026 12:28, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 3 potential
->> issues to consider:
->> - [Medium] KVM: arm64: kvm_destroy_realm() leaks mmu->pgt and
->>    last_vcpu_ran on error
->> - [Low] KVM: arm64: mix of guard(mutex) and goto cleanup in
->>    kvm_destroy_realm()
->> - [Low] KVM: arm64: mismatched RMI_SUCCESS check in realm_rtt_destroy()
->> --
->>
->> commit 4cf622c6d71a9932890c5983b5d74291beb02ebe
->> Author: Steven Price <steven.price@arm.com>
->>
->> KVM: arm64: CCA: Destroy RTTs
->>
->> This commit adds helpers to unmap a Realm's protected stage-2 range and
->> recursively destroy non-root Realm Translation Tables (RTTs) during Realm
->> teardown, deferring kvm_free_stage2_pgd() until after the RD is destroyed
->> and the root RTTs are undelegated.
->>
->>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->>> index ee16f5364b9aa..f176ea9184d7c 100644
->>> --- a/arch/arm64/kvm/rmi.c
->>> +++ b/arch/arm64/kvm/rmi.c
->>> @@ -102,6 +102,30 @@ static long realm_rtt_create(struct realm *realm,
->>>       return rmi_rtt_create(realm->rd_phys, phys, addr, level);
->>>   }
->>>
->>> +/*
->>> + * realm_rtt_destroy - Destroy an RTT at @level for @addr.
->>> + *
->>> + * Returns - Result of the RMI_RTT_DESTROY call, and:
->>> + * @rtt_granule:    RTT granule, if the RTT was destroyed.
->>> + * @next_addr:        IPA corresponding to the next possible valid
-> entry we
->>> + *            can target
->>> + */
->>> +static long realm_rtt_destroy(struct realm *realm, unsigned long addr,
->>> +                  int level, phys_addr_t *rtt_granule,
->>> +                  unsigned long *next_addr)
->>> +{
->>> +    unsigned long out_rtt;
->>> +    long ret;
->>> +
->>> +    ret = rmi_rtt_destroy(realm->rd_phys, addr, level,
->>> +                  &out_rtt, next_addr);
->>> +
->>> +    if (ret == RMI_SUCCESS)
->>> +        *rtt_granule = out_rtt;
->>> +
->>> +    return ret;
->>> +}
->>
->> [ ... ]
->>
->>> +    for (addr = start; addr < end; addr = next_addr) {
->>> +        phys_addr_t rtt_granule;
->>
->> [ ... ]
->>
->>> +        ret = realm_rtt_destroy(realm, addr, level,
->>> +                    &rtt_granule, &next_addr);
->>> +        if (ret < 0)
->>> +            return ret;
->>> +
->>> +        switch (RMI_RESULT_STATUS(ret)) {
->>> +        case RMI_SUCCESS:
->>> +            free_rtt(rtt_granule);
->>> +            break;
->>
->> [Severity: Low]
->> This question rests on an RMM ABI detail that could not be confirmed from
->> the kernel source: can SMC_RMI_RTT_DESTROY return a non-negative
-> RmiResult
->> with RMI_RESULT_STATUS(ret) == RMI_SUCCESS while any upper bits are
->> non-zero?
->>
-> 
-> This is not true. RMI_SUCCESS doesn't have associated code. See
-> RmiResult type encodings, Section B4.6.79, RMM-v2.0-beta4
-> 
-> 
-> 
->> If so, rmi_rtt_destroy() sets *out_rtt (switching on
-> RMI_RESULT_STATUS(ret))
->> and returns the raw result, but realm_rtt_destroy() skips assigning
->> *rtt_granule because it tests ret == RMI_SUCCESS.
-> realm_destroy_rtt_level()
->> then enters case RMI_SUCCESS and passes the uninitialized stack variable
->> rtt_granule to free_rtt(), which can corrupt memory or crash during Realm
->> teardown.  Checking RMI_RESULT_STATUS(ret) == RMI_SUCCESS in
->> realm_rtt_destroy() would avoid depending on the upper bits being zero.
->>
->> [ ... ]
->>
->>> @@ -352,14 +495,32 @@ void kvm_destroy_realm(struct kvm *kvm)
->>>       struct realm *realm = &kvm->arch.realm;
->>>       size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
->>>
->>> +    /*
->>> +     * Serialize final Realm destruction with Realm creation and
-> stage-2 unmapping,
->>> +     * which also access Realm state under config_lock.
->>> +     */
->>> +    guard(mutex)(&kvm->arch.config_lock);
->>> +
->>>       if (!kvm_realm_is_created(kvm))
->>>           goto out_free_sro;
->>
->> [Severity: Low]
->> This isn't a bug, but kvm_destroy_realm() mixes guard(mutex) with
->> goto out_free_sro cleanup.  Should it use explicit mutex_lock() and
->> mutex_unlock() (or scope-based cleanup for realm->sro as well) instead of
->> mixing the two styles?
-> Ack, this is a valid coding style issue.
-
-Sure, I'll swap guard() for explicit mutex operations. I don't think
-scope-based cleanup works with the below changes.
-
->>
->>>       kvm_set_realm_state(kvm, REALM_STATE_DYING);
->>>
->>> +    /*
->>> +     * REALM_DESTROY requires the realm to be non-live: all RECs
-> must have
->>> +     * been destroyed and the root RTTs must be empty. Unmap
-> protected IPAs
->>> +     * and destroy any non-root RTTs before tearing down the RD. The
-> root
->>> +     * RTT pages are still owned by the RMM at this point, so keep
-> the KVM
->>> +     * pgtable alive until after REALM_DESTROY and undelegation.
->>> +     */
->>> +    kvm_realm_unmap_stage2_all(kvm);
->>> +
->>>       if (WARN_ON(rmi_realm_terminate(realm->rd_phys, realm->sro)))
->>>           goto out_free_sro;
->>>
->>> +    if (WARN_ON(realm_destroy_rtts(kvm)))
->>> +        goto out_free_sro;
->>> +
->>>       if (WARN_ON(rmi_realm_destroy(realm->rd_phys, realm->sro)))
->>>           goto out_free_sro;
->>>       rmi_free_delegated_page(realm->rd_phys);
->>> @@ -370,6 +531,9 @@ void kvm_destroy_realm(struct kvm *kvm)
->>>
->>>       kvm_set_realm_state(kvm, REALM_STATE_DEAD);
->>>
->>> +    /* Now that the realm is destroyed, free the entry-level RTTs. */
->>> +    kvm_free_stage2_pgd(&kvm->arch.mmu);
->>> +
->>>   out_free_sro:
->>>       kfree(realm->sro);
->>>       realm->sro = NULL;
->>
->> [Severity: Medium]
->> Does jumping to out_free_sro on teardown errors leak mmu->pgt and
->> mmu->last_vcpu_ran?
->>
->> Because kvm_uninit_stage2_mmu() skips kvm_free_stage2_pgd() for created
->> Realms, kvm_destroy_realm() is the only path that frees the host-only
->> allocations created in kvm_init_stage2_mmu().  When
-> rmi_realm_terminate(),
->> realm_destroy_rtts(), rmi_realm_destroy(), or rmi_undelegate_range()
-> fails,
->> skipping kvm_free_stage2_pgd() intentionally retains the still-delegated
->> pgt->pgd pages, but it also permanently leaks the non-delegated mmu->pgt
->> slab object and mmu->last_vcpu_ran per-CPU allocation.
->>
->> Separating freeing of the host-only mmu->pgt and mmu->last_vcpu_ran
->> allocations from freeing the delegated pgt->pgd pages would avoid leaking
->> them on error.
-> Maybe, we could hold extra refcount on the pgd pages and the rest should
-> work fine, freeing the non-delegated resources.
-
-Yes that should work. It's a "should never happen" path anyway, but it
-seems easy enough to restrict the leak to only the pages the RMM won't
-return.
-
-Thanks,
-Steve
-
+On Sun Dec 6, 2026 at 11:52 PM CET, sashiko-bot wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] dt-bindings: net: define shared use-ncsi locally instead of
+>   common schema
+> --
+>
+> commit 64ca7fbf8bf4b9236398ebe24531e0386f1fbffd
+> Author: Marcello Sylvester Bauer <marcello.bauer@9elements.com>
+>
+> dt-bindings: net: add HPE GXP UMAC Ethernet controller
+>
+> This commit adds the devicetree binding schema for the HPE GXP UMAC
+> Ethernet controller and its MDIO bus, supporting both external SGMII
+> PHY and NC-SI configurations.
+>
+>> diff --git a/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml b/D=
+ocumentation/devicetree/bindings/net/hpe,gxp-umac.yaml
+>> new file mode 100644
+>> index 0000000000000..9cde099faaea9
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
+>> @@ -0,0 +1,156 @@
+>
+> [ ... ]
+>
+>> +  use-ncsi:
+>> +    type: boolean
+>> +    description:
+>> +      Whether the device should use NCSI. Only one of the MACs can
+>> +      support NCSI, and it requires a physical connection on the
+>> +      board to be present. This property being set implies that the
+>> +      physical connection is present and should be used.
+>
+> [Severity: Low]
+> Should use-ncsi be moved to ethernet-controller.yaml instead of being
+> defined locally here?
+It could, I would like to see what the maintainers thoughts are about
+it though.
+>
+> Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml already
+> defines the same generic boolean use-ncsi property and also references
+> ethernet-controller.yaml.
+>
+> Promoting it to ethernet-controller.yaml, like commit db2d2de1c2a8
+> ("dt-bindings: net: move ptp-timer property to ethernet-controller.yaml")=
+,
+> avoids duplicating a shared property across individual bindings and lets
+> this schema keep only its device-specific description.
