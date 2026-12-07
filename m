@@ -1,101 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654553;
-	b=IvhEj1d1aUEpzJFoRpVfy0NVeQUUM1Gu0V7Cwb3lDn+b1u+/2nuzPobzghouxSfWVpsS
-	 braVTrB+CnK0fc1C9gtiHipEEMfHABVoQrflmZe6wNZlZ9LHb6Iv5kdfM9Y5OV0gwGtIT
-	 Qho+2diSBan0rJ35MSFMBWnsOYjykxY8YVTRQHQzvW9S2qpZgDpPzAkmQ59cjwjuHPIon
-	 3MaRKSMuLHRR49cZztQXrnX2bwZZzRWtr+QdznGyDaeRvJuvenlXnFfXjr0kLDycb9w2r
-	 HfFFJXJsgSW5jIAfBOMwNnVU24i81VSE5RjeXxnBCLWnvEZr5HJnVrGauOKa4KavdVw==
+	t=1796654763;
+	b=l0YjX07PiDvdM+V4SEYvxATIk5D0QwIJ3gIQMMUd87ASKFKyJ0k4y3JjyLzpuUDSEJcJ
+	 Cnj1od3XKwuRS2JJZ/XdJIMR/vJFDXGore61gYFWJm2SuqfOQhlUxEpu/iFpmuLetDVPw
+	 NX4W3iNzg7Q6GJp1gZEkronF4SEB2Zq1NYh7qNnfZ0TvVpRdt4gN0C8y6tK+erfzJJNAM
+	 OiHVNXyMsWFvhLD/0lODzT05r806vPp0po9HqWi4YOL6OQpqi/YONkzcIVIjSE3DF5r8m
+	 jJ7y4RKf40sy/mfpphOi42qY+Kyu4q3/IPMzlBYaZ3ZzsU0VmJVGBmYYwSX1x8b38jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654553;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=AHWOtK9jytMpI3XOyJc584o0cGfR1yvwvJY3i5snpHM=;
-	b=Z11OrmODwo4dAy5YPZ3jBe0SxowJN6RVCqm9+DPwnMrtVU84PK3pKsdOFM1ZyIGCZLcf
-	 KMXnuzB+TiXKdUTiZtLgA0BxasMV1x1T9z5RzlpgmoyIu/3HbSDl2ZsUrmnmK8VxJh0aH
-	 v63DRfIrKYjicAlxA2Vsgf+w4Vju5GBsM9ugpoQdqZ/Yote5ExdFygqwfBSGs2Jmat6mV
-	 L9LsZOn29i6PqIfSBLv4iULu1rQrpGBjNwr1nJ7pjH2S0w+HBuWrSZFb74oLDKxRpZ1hi
-	 xYr2XekA+pKICE57dLSLDadtgz3SYCi8JMs7T9BelhBueDNLaBmsPE/XX0ao+/g/7Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654763;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=B3YR1LMN/Lgb66pI/zR3KtpI9TfmY7czjcNIMvQ+EOM=;
+	b=p01ixSDHL97JzgiwCUVQVWCi9fpktilcejK5UzVqAhuRcUAq64mNX2b+SZqUtFCUIPfX
+	 FA2VLx1OVwKHmGLjN3FcuTncja/V7TEG45CC4YAQQ0HxUeHYWKE0mH/ymYnEeciQK32fh
+	 U/YRbR7V5jKIVoe6NQawYmGb+bwOGFvS28qNpwwTvscoBRoiAC8jmDRhfQnQc3XqcQm+n
+	 7G+GIAo9hQH2DxDS1/ImleC9bE23JZV+0eymz2nC+8afDwSq2PHV5SaJjxRnBCIpv2SOl
+	 ct4f3JjnzOqWSydkGYRDjqZ2m9iMFJB6pnD4nPVjBMmK9/0MmjgK64P5JlLMRlNPn7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GKj6AU0+;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=BNtGufvl;
+	arc=none smtp.remote-ip=212.27.42.6
+Received: from smtp6-g21.free.fr (smtp6-g21.free.fr [212.27.42.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F7C606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 14:42:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23F7C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2081606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 14:46:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2081606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GKj6AU0+
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so2031266f8f.2
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 06:42:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796654551; x=1797259351; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AHWOtK9jytMpI3XOyJc584o0cGfR1yvwvJY3i5snpHM=;
-        b=GKj6AU0+zjDSqUcpGkPVCtF15/IXwVWUgE9w26CZj+02V0zf77nrDgIQBRwXDrszZE
-         hXqlfAVk60WT1wbEs/cE2p3eaAV1CihEBKQFvQv4Gbe6TfydLuTxVmP1XsfEKV3Fbkxg
-         dVtEpY5hNzRkmp3ccSbkFKzCJSCV2f6hBrwJnh9YdukXcAfe3drvbQR255eQFuqlGlr1
-         cuN890T8qD/MElwOD7lrXs97FNISs2HL6NFTvH87NzyPYMyMjosjJkMCW/RQaQ0rnZzi
-         3ofFzke0kKQnNdahBxun10ODS0NHoQ/GgR/cdQiGr7N7YBR22iKTJ6iEsNNsMj+w0UcC
-         k9IQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796654551; x=1797259351;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AHWOtK9jytMpI3XOyJc584o0cGfR1yvwvJY3i5snpHM=;
-        b=gWlNjl6aQ19etiHspZY6ezlZxbcwBS0WMgR85ydo2upWAh3AlxFQGXNyW/SvuzvTwM
-         UCEkLl1RZLtnNLeVZBLm2PY+8K/TVcdKmx8MHjqE0Yne7ab8tve06MdUKPmHvOtRAihR
-         mFWDcyzm63Zqmf2xg9xXF9gqdBkBF0nut1ZGkbQaZAU1HcNQc4Uup4N7e0F2zo6PBChI
-         z7tWxrTyNNHxF6VaiktV5/3TfglXDdWUWfjisJq4z2YwP5cKY8HzvfQyJYVGahe83k5u
-         MCfFvygRMaxl5qdiHqqpwMP9DwyJegSrjIT2ktFjoZKZSjjvUGEjh5wyobGnB5BJmYJz
-         FssA==
-X-Gm-Message-State: APuU4Z8YFv+HalyOwmLQEIyu3JIF1o6+2fwaoUiEmClNMaSTL92dX2uD
-	ovy6NWoXZEl708Ln/e99AmLCbnef1uxEjKOtqjXQhVjSgK5/rOZH1FmCN9sHe0z9RcyNEA9G7c0
-	bwk2QeyA=
-X-Gm-Gg: AZFdTZeUq3HTguvFgzb4Bv0TmN12vufX7ucUCFufZNHvjgj1Iu0PQT0bXAt3qpnMCwT
-	UrJCEftSzvZZJtvQo0lYmo2NSXApXG6BOvd/endvTzbq7n7sifnysv2PPIxgXwb94475tr1/YPl
-	AxPcPntpq72UN4Z66T0vQuE+YfFDuqz9VwijyyvJXvWL786O3pL6VufoZ8hJvGUONhzMWSvnREN
-	FtJ4VQqCkFUBqLNBE3Y+6cvjdLFrCWgBNJcHC7qPde1ntXaYE1eRAy7Qb6yiMgMx9zZCHW+ccu6
-	b79yVqSJWR1xUGZ1EfwkzazlxZ9maMoAtJf6L2EUBSG7qUo6TlArL2hBMFauG2tL+vYCQKocWzN
-	EW/pYNs7YAGbJ7p+jbVWoGl8l1oGULFVp3i4lsFwqctN8lCR5ehDjBPk5e7ZLqkKJP1hRbqL6Uf
-	lo5ry0XAxR/n3McrDdsDv5DrpCYGEP8SlF4EHQlhj+dbZRP0Ox+MkhUMYzwWAxaQgkplZt8aF2c
-	szsS/MfyLo3BD2Tz+wPge2XL1PvCveJimkTrZDlulwyEYcNBqxG1KaQxtfEeBqdWG6Jqp55MYOA
-	e71Pu2dl2V/HHTmuC7XszGG6fzDhofjQpOs=
-X-Received: by 2002:a05:600c:4595:b0:4bb:c483:ec99 with SMTP id 5b1f17b1804b1-4bbeb6ec489mr204488435e9.4.1796654551457;
-        Mon, 07 Dec 2026 06:42:31 -0800 (PST)
-Received: from localhost (nat2.prg.suse.com. [195.250.132.146])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0030c6fsm441241515e9.2.2026.12.07.06.42.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:42:31 -0800 (PST)
-Date: Mon, 7 Dec 2026 15:42:30 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: sashiko-reviews@lists.linux.dev,
-	"Paul E. McKenney" <paulmck@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	Ben Gardon <bgardon@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org,
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH v3] mm, oom: move MMF_OOM_SKIP after page table releasing
- in exit_mmap
-Message-ID: <axbF1lkAO8Fo8bq-@tiehlicka>
-References: <20261202212147.379270-1-mhocko@kernel.org>
- <20261204090827.568530-1-mhocko@kernel.org>
- <sashiko-outbox-251335@kernel.org>
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=BNtGufvl
+Received: from stf-desktop.peak-system.com (unknown [82.96.140.143])
+	(Authenticated sender: stephane.grosjean@free.fr)
+	by smtp6-g21.free.fr (Postfix) with ESMTPSA id 78629780502;
+	Mon,  7 Dec 2026 15:45:54 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1796654761;
+	bh=B3YR1LMN/Lgb66pI/zR3KtpI9TfmY7czjcNIMvQ+EOM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=BNtGufvl4iBM0R+d+QMbdxnbjsN2Oid8bU3OJyvS4inrSZKzsDDGPZQyJ2vr9dKB/
+	 IOUuSI+4DMqhtkzYGnpr4VYak00IwwBES5vvzcozlowi/x+VIwZDVNtgi77ZOH15jW
+	 Lbi+HEJ3snD+zvXcknD7sc//vmPLfLyySlIQGmQvbo7XGDBQXtUTlwSUtfdCbH/LXr
+	 Wu+vHQHEGxCo5LQBCJwrVl9Ou+zgsTk1wFTzhlL93t3Tv+jT3K0tRDk8XDxuF3Xb9I
+	 eukNDli5Lau3/fTZgF1Hi5FVmF5/kySDawP4muVMwAmp1NtMA/25ldzdrC8StVR/5K
+	 5CtNhrBB3eM+w==
+From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
+To: sashiko-reviews@lists.linux.dev
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
+	linux-can@vger.kernel.org,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	s.grosjean@peak-system.fr
+Subject: Re: [PATCH net-next 17/24] can: peak_usb: register the netdevs only once all channels are set up
+Date: Mon,  7 Dec 2026 15:45:23 +0100
+Message-ID: <20261207144535.1551729-1-stephane.grosjean@free.fr>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-252922@kernel.org>
+References: <20261206173931.2992820-1-mkl@pengutronix.de> <20261206173931.2992820-18-mkl@pengutronix.de> <sashiko-outbox-252922@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -105,95 +70,43 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-251335@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Let me add Paul, see the question at the end please. I am leaving the
-full report for more context.
-
-On Sat 05-12-26 09:08:49, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm: unconditional rcu_barrier() in exit_mmap() causes
->   host-wide IPI fan-out
-> --
-> 
-> commit 9787fa5ac768ab0418163ad0ad5fc79777504b21
-> Author: Michal Hocko <mhocko@suse.com>
-> 
-> mm, oom: move MMF_OOM_SKIP after page table releasing in exit_mmap
-> 
-> This commit moves mm_flags_set(MMF_OOM_SKIP, mm) in exit_mmap() to run
-> after free_pgtables() and tlb_finish_mmu(), adding an rcu_barrier() for
-> OOM victims before setting MMF_OOM_SKIP.
-> 
-> > diff --git a/mm/mmap.c b/mm/mmap.c
-> > index 43e2a1ede9b84..754e3efa73666 100644
-> > --- a/mm/mmap.c
-> > +++ b/mm/mmap.c
-> 
-> [ ... ]
-> 
-> > @@ -1334,6 +1326,14 @@ void exit_mmap(struct mm_struct *mm)
-> >  	free_pgtables(&tlb, &unmap);
-> >  	tlb_finish_mmu(&tlb);
-> >  
-> > +	/*
-> > +	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
-> > +	 * killer will only skip this mm if it's already freed all it can.
-> > +	 */
-> > +	if (mm_is_oom_victim(mm))
-> > +		rcu_barrier();
-> > +	mm_flags_set(MMF_OOM_SKIP, mm);
-> 
+On 06/12/2026 22:55, sashiko-bot@kernel.org wrote:
+[...]
 > [Severity: Medium]
-> Can calling rcu_barrier() unconditionally here cause host-wide IPI storms
-> under memcg OOMs?
-> 
-> rcu_barrier() serializes on the global rcu_state.barrier_mutex, sends a
-> synchronous cross-CPU IPI to every online CPU with pending callbacks
-> (including nohz_full and rcu_nocbs CPUs), and flushes bypass queues,
-> hurrying CONFIG_RCU_LAZY callbacks host-wide.
-> 
-> Because memcg OOM kills are not rate-limited and mark_oom_victim() sets
-> MMF_OOM_VICTIM on every victim, an unprivileged workload in a
-> memory-limited cgroup (especially with memory.oom.group=1) can trigger
-> repeated host-wide rcu_barrier() waves as tasks exit.
+> Can RX URB handlers for an already-registered channel race with
+> register_candev() on a sibling channel?
+[...]
+> Checking PCAN_USB_STATE_REGISTERED (or PCAN_USB_STATE_STARTED) on the
+> target channel in the decoders would avoid touching an unregistered sibling.
 
-Yes, this is quite possible.
+Yes. This is a variant of the issue reported on 15/23 of the previous
+pull request [1]: the PCAN-USB Pro and FD decoders handle the records of
+a channel that is not started. There it was a channel already closed (a
+bus-off record re-arming restart_work after close_candev()), here it is
+a sibling that is set up but not registered yet. This patch does open
+that window: it now runs dev_init() for all the channels before
+registering any netdev, while before it the slot was published after
+register_candev() (but then with a registered netdev whose usb_if wasn't
+set up yet, which this patch fixes).
 
-> This also runs when MMF_OOM_SKIP is already set (such as by
-> oom_reap_task())
+It needs a device that sends records for a channel nobody has opened.
+Besides a misbehaving device, a channel left bus-on by a previous user of
+the adapter does that: I see it on hardware with the records of a
+channel left active by another driver unbound while the channel was
+open.
 
-Yes, I will add the test. Adding a barrier when the oom_reaper wins the
-race is pointless.
+As announced in [1], I'll send a separate fix that makes the decoders
+ignore the records of a channel whose PCAN_USB_STATE_STARTED bit is
+clear. That bit is only set by the channel's own ndo_open(), so after
+its register_candev() has returned, and it is cleared first in
+ndo_stop(): this covers both cases. It will carry a Fixes: tag on this
+commit.
 
-> or when free_pgtables() queued no RCU-deferred page-table
-> frees.  Skipping rcu_barrier() in those cases, or using
-> rcu_barrier_throttled(), would avoid unnecessary global barriers.
+[1] https://lore.kernel.org/r/20261204092058.21192-2-stephane.grosjean@free.fr
 
-Paul, is using rcu_barrier_throttled generally recommended.
-Documentation is not really explicit about that but talks mostly about
-tests...
+Thanks!
 
-I will fold this into v4 unless there are any objections
---- 
-diff --git a/mm/mmap.c b/mm/mmap.c
-index eeb39eaeb23a..65d336c8b2ca 100644
---- a/mm/mmap.c
-+++ b/mm/mmap.c
-@@ -1330,8 +1330,8 @@ void exit_mmap(struct mm_struct *mm)
- 	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
- 	 * killer will only skip this mm if it's already freed all it can.
- 	 */
--	if (mm_is_oom_victim(mm))
--		rcu_barrier();
-+	if (mm_is_oom_victim(mm) && !mm_flags_test(MMF_OOM_SKIP, mm))
-+		rcu_barrier_throttled();
- 	mm_flags_set(MMF_OOM_SKIP, mm);
- 
- 	/*
--- 
-Michal Hocko
-SUSE Labs
+Stéphane
