@@ -1,83 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668346;
-	b=Y/6wwd8ZoEWaYVSuGBlX9JtBjSYBOYcR4WdYh6OnSaJDpK3sPaN7mJMhjN87o6DcTSCR
-	 2Ml8NJ7aDTQs2HwKukz9EYIUWw9f8wqN/zkaXRygxd6ZajCSJknzvJzml6GtHCMfeoeTm
-	 yYGwjnNHjT9cOEIA5tymIUHbi64OtodoKjBYvohqasp5KqdN1LsygVi5jT0cO1IXJK9dw
-	 ZApntj5Ex+rLBmo2lliURCyhBbpBBZPbJMfuEhYnYUizqX0ty6wK2/YK5tQoawgiTL1fT
-	 tejSupaYpLEkbdInvTMHoxTHokSA0lp9a9q3JH9+l69HsicGfJcGmbal04OLL4+1scA==
+	t=1796669268;
+	b=y1JKKiBtO2dKNvyImImFGdjdZkVhr6ZQeklacz4ukHBG3cABlmaBNlbCSoGTrwbLU0qW
+	 mpJL4Qon6RXGCEjq3aTIFf/9X2nb5AQSxuP7BStNWPNQ1aAzlKP6cJSdB6W+VTvPGTNEC
+	 LyVqTxOQqAaFsoyir1OI/+T1ivkl1+sqLJo9r81ToqOEg/hPSdzEtuQxIvwgDH4PeLjpF
+	 MgHTKs2QVRegbY7HkSXGmKKL+HfBiqgeyMh8yqghcSCJSuE/+au7FoH60pMl7h8O3V3/p
+	 /Rxnw8yQcw23KlGKdqbDJ7J0yb+GQk7mOAEcgGWw2kuoB36J+QSnctZawbMkXUD9mYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668346;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:Cc:Subject:
-	 From:X-Mailer:References:In-Reply-To;
-	bh=LfjNbRz+8/9ef/4EuOv534CdMurokmKqZsoFk9HXBmY=;
-	b=MFGLXxRZJcYwhGV6h2o/GSClgqLMmCKuhwICtr3sMmX1JEl7m6aZH8aUn/kN3CX9AGMi
-	 Xlfx2DtvM5Qrs91DxAxLpFVNV3/BWNZ7fsipunwqK9vbLCFTlRJv8JY890mg0nxRVJ8gY
-	 PyB8f5qa2XJURXwfieZau+JtqYH78gxSuEuADVHmVUOXocVA5DofxmVAelmxM6qIlvjyx
-	 6s10bEM7ODAR7nLG2yMCtHyoi4aa97U4yLzTBm/zoipRd7fZHsqCQ1R8P/Nvaydv5oaGg
-	 llNEMiJUojybdXwhXd24URIeO6dGQ0JKqIQhQJ6nfbi52rYlbzL8pgQer5dSfZL5zxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669268;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=6PX67MDfjlkplPnudH5hHsLHpmeV6HwSPMd45DdllSY=;
+	b=uFxYb2PoDc//iY2pMfn390oUw7FU9Q03HS7DKkeioBDHzG+AZazXWTr/t2k08Qn9kax9
+	 dsuK2I+VMrIWwT53vYc2yTy4MrwI091jknnMBS8Rh7oMtxyGzLsS+sN2ixtL6B1w0DDE3
+	 Pgi1sqxoz7iIpgR/XNwUN9icVwiwXIDTyxv47wM2dimKbLvC01gLuhwUvC453xncRTNQr
+	 kEAhkMrO5XBjTSRfxXy6cKVrzuirw61dkknbUfyKGzG2yiyBgpvnhZ77WHG9UqBEDpg9B
+	 6Q5rbT0KOr0jAOQCoOIPW1sTd0ewMdAlap1u3Njgw6IEY9w79JcFcNDra4IUfrL6uww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OdOg2MfC;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nkgcBzwZ;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A3F606A336
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 18:32:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02A3F606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E7D0606A31D;
+	Mon,  7 Dec 2026 18:47:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E7D0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OdOg2MfC
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-491971ac844so3245049f8f.2
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 10:32:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796668344; x=1797273144; darn=lists.linux.dev;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=LfjNbRz+8/9ef/4EuOv534CdMurokmKqZsoFk9HXBmY=;
-        b=OdOg2MfCUhb9HvAyRC4ftHkJVCu07WAETo8D0ges/KMC+cjYnAvIsLFOpOFYhuvg+o
-         BFx15t0B145OYG0xtsoUgpXH70fnNjmG8PrW4ECovC24HuRQYwRoQrdVnRDP0il8eSSu
-         EUfVt/5Ga7bFV2fklLkZNUbghgiIAkfp4L4ueiuZuoGL1/rxguFzNbJxeoVFPjnKiJoE
-         S5oZGiRqs8CP2Ly1KPk9px/xtQU/H9tt+92uQhcQ3m9QJ3LJ5UD/iblUeIxbYGFdb0hY
-         h3sBGB/IIrRUlJVh7cwlgy+DQooThekala8y0eX0f+QPgYjLfIxq3489DSXqozO/vy2Y
-         thmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796668344; x=1797273144;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LfjNbRz+8/9ef/4EuOv534CdMurokmKqZsoFk9HXBmY=;
-        b=dWMuJARuRYeIMYc9MellhAAKmFlIpnFZcjKj0eqo6iWNk4QDEli+eVA57lxoDdy1iK
-         gxM+TABNOXTcD5Ze0FnJwHm2pEwEcUNTCAOaJifu2ln/Sa8+EngbdS2mun6YXMz9CtMd
-         Jz1tGvHDlZywvdZ8DBhhcj31cv8gvbnMzOEpUM9wPBg5b4A9TDg7CoOsp4+HtHcVRrvB
-         5gyYBeOUZNEQoJMxG5oFegpwU6V7wO+8dmC2FHLZqg7QHmQD7ymyoErqwHz2aioeYY02
-         OO5QMaoRGH9wz19hdEreG7NEDyEbAiV2RwXTm6QtCymnptTpzG0R1974L5at5ZkzR5aL
-         yYRw==
-X-Gm-Message-State: AB4q+uG5msmZWeTi3CamTKTAPc6v1dvFs9kjz9/mxaclhKtCliMN9Yfb
-	QvdGWsRzqpOJ8amt7MjdsuIjSIsp+IKD81To0+VJVYi/4MZzDHKSEVAKjpXgvZ2g
-X-Gm-Gg: AZFdTZe0WXpLNlPspqM3Cnfd5vHyQ+ll2BP5zb1TsH08Y5M5bsYsImlQheXxbPbEuxk
-	A9v6djkumma2LeT7hc64p5UdPuHacqzzfy/76+EGWHAsGTbi61rizuCZlf1Rnd2ijQJ0MRoPyvk
-	mzHhRqwG3jxuOkGqO9EeDuMwmcWQpNOnPR4s2n4wA6b5rV57ejTELA/GV/HFdfEsh56oSfILCE2
-	/8kMQ1ovFAr2UhYt2EzQMuk3QA7PeLGQn0jDCxQ4yMdsVZfoXpDRv+NN8O+69ffS3OYlyJg2dlQ
-	tLBGonuI0CCWoPCXaH9XNLRVJyPQ5/9IEYRc2buvTdvtcXP7RUgFIAW9Sy9BSDDzDppGrRTDnas
-	uEeDdHrZEKMgWLeLUx1h1CUaknN/3/Jn5OUi99AQcyEO+lkYTBNVVyQiGlTG/e4rV5tTSNKB/Bj
-	T180Gr2dGIUWdGbPKCPq79tIaSJuDwzwSkquTzG+qXtsBGXeXCU+iCvDYYveXmx+KKyEvMxBz8r
-	cL/k4hadE45RrUIzPbATh4LAkQgAW5YB7XvYxXJYkvLnkIwvTTAqClxO1R8lW/frEn2LDQ9t1p+
-	L9Cg54+mNfU/zODmmnCmPVsTBLaShmBxm08HQQa8PWdL4wyNI0sCCScBu+A1MUTX
-X-Received: by 2002:a05:6000:4383:b0:4a6:ed6f:7a6d with SMTP id ffacd0b85a97d-4d1ea1d5cf7mr25445188f8f.28.1796668344211;
-        Mon, 07 Dec 2026 10:32:24 -0800 (PST)
-Received: from localhost ([2a00:1370:81aa:2314:e157:3256:2dc2:48fd])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3c0sm26237361f8f.11.2026.12.07.10.32.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 10:32:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=nkgcBzwZ
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GUonk1381665;
+	Mon, 7 Dec 2026 18:47:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=6PX67MDfjlkplPnudH5hHsLHpmeV6H
+	wSPMd45DdllSY=; b=nkgcBzwZTyEbj9IZHih5EH1TAer1iX2ZquYwk44/hbMY4M
+	mxgmqwFfzBVr6B5ELBP4MnYUYjqiClkWq6Mp4TfGUTu4K7FXWqSNzbSmOjFfQNJ4
+	b0Pu19dy4z5EFpyPghPfwFUaKqS+tBkkVDeYkoP3Pi63iWpXos2P8BpRi70tZZTs
+	lsHVAUZWC39HiDCm7FwIa0oqQDjW3RXfuEGrxIypFB4R6lfNdHplK6rgnNkIMPC4
+	sgncmLguHGun776MF/C1Dw2T3ZblWA9po2GDlW58SK1T0+Ueq9kTalAphHJughLx
+	Di65sszIkMdI+EKJNceEXAkEdakwvRYR+ColXliQ==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7ffqm-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 18:47:46 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7GYIKx2048621;
+	Mon, 7 Dec 2026 18:47:46 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavptkg-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 07 Dec 2026 18:47:46 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7Ilivw12517924
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 7 Dec 2026 18:47:45 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C7F1158072;
+	Mon,  7 Dec 2026 18:47:44 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 972965806A;
+	Mon,  7 Dec 2026 18:47:43 +0000 (GMT)
+Received: from osiris (unknown [9.111.68.44])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTPS;
+	Mon,  7 Dec 2026 18:47:43 +0000 (GMT)
+Date: Mon, 7 Dec 2026 19:47:41 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-s390@vger.kernel.org,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Vasily Gorbik <gor@linux.ibm.com>
+Subject: Re: [PATCH v8 11/15] s390: Distinguish hardware and software PTEs
+Message-ID: <20261207184741.40922C26-hca@linux.ibm.com>
+References: <cover.1791365932.git.agordeev@linux.ibm.com>
+ <c22ed0a2d9ff0f4fff69a17332a377c460d993dc.1791365932.git.agordeev@linux.ibm.com>
+ <sashiko-outbox-162958@kernel.org>
+ <39e41d74-c4d5-49ca-8dd7-01e292eadb5c-agordeev@linux.ibm.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -86,105 +93,74 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 07 Dec 2026 21:32:19 +0300
-Message-Id: <DNEPRSWHLCWU.2ZNRSNEG5D8R4@gmail.com>
-To: <sashiko-reviews@lists.linux.dev>, "Alexander Letuchiy"
- <asalde.le1@gmail.com>
-Cc: <linux-clk@vger.kernel.org>, <mfd@lists.linux.dev>,
- <devicetree@vger.kernel.org>, <robh@kernel.org>, <conor+dt@kernel.org>,
- <lee@kernel.org>
-Subject: Re: [PATCH 02/19] clk: mediatek: clk-mux: Add ops for HWV muxes
- without FENC
-From: "Alexander Letuchiy" <asalde.le1@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
- <20261207-clk-mt6895-v1-2-50b3bea13c96@gmail.com>
- <sashiko-outbox-254715@kernel.org>
-In-Reply-To: <sashiko-outbox-254715@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <39e41d74-c4d5-49ca-8dd7-01e292eadb5c-agordeev@linux.ibm.com>
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA2MyBTYWx0ZWRfX67xyy2ZW8E8Y
+ 4O6QoZDtTbhJf9fbnQUMmfFicGnIq9wDofJxcAGxeG94IhoX871mSXEuWQ5EVsetr83zJ072mpv
+ QXCHDC55P1TkN+wOrvV7foqIByH4s431U/FN77QOTtXzkOQJy3bT6m1rv5o1p5XY9tOOOW3dg38
+ 4ChhLhSbAkBVNqC2cSqCBK3aB+t324Alt3ftx/MY8EMd+vCQYussLEYzXcVkA+3IhKzW9YOSSOA
+ uhO0Yxtp42wbwt8Fj+mYu8vmgmT7LQTu82ac6X4/ys7IPZGHAu7zCHLN1wJqg2a7a5rdRz/a1oA
+ B4jhr9rGmx4aiX5hX/AjbZjKFuUO82VLpZ6AE6Fm7yAgkDdPoNJwBm7Tqa80EA+vOHVEKUX48uJ
+ SC2YK3ZeFTlVslBO3CYwrosNBdMTieewPxHjndFqVMRn5E3fz3T5wMHz3T7r+8fKnREDsp27ux+
+ dUUEmJsgRZCdecHJxZg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA2MyBTYWx0ZWRfX4cMdf27kjOJQ
+ z9Rc7+9rHAD6pApO/6Vo0XQmQ+FVq+B1wrV234HWeVerkbvZGfOl8LiX2ShUWnfsG0hFSzZ+X02
+ Nyp+fa8gVPDMyQSLx7WHkdXnB/ABHNo=
+X-Proofpoint-GUID: 7ynGzxG-lvo4ATmvoi2eDgeR7uNZufKr
+X-Proofpoint-ORIG-GUID: 7ynGzxG-lvo4ATmvoi2eDgeR7uNZufKr
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b16ff52 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=5PBP-AevZdbNt9_CGpgA:9 a=CjuIK1q_8ugA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_03,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1011 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070063
 
-On Mon Dec 7, 2026 at 9:21 PM MSK, sashiko-bot wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] clk: mediatek: missing mux->reparent update in
->   mtk_clk_mux_hwv_enable()
-> --
->
-> commit f9cd3297ea865f8079caf6d9ed2844922a5c4bd5
-> Author: Alexander Letuchiy <asalde.le1@gmail.com>
->
-> clk: mediatek: clk-mux: Add ops for HWV muxes without FENC
->
-> This commit adds mtk_mux_gate_hwv_clr_set_upd_ops and helper macros for
-> hardware-voted muxes without FENC status bits, polling the mux register's
-> pdn bit after the hardware voter status bit on enable.
->
->> diff --git a/drivers/clk/mediatek/clk-mux.c b/drivers/clk/mediatek/clk-m=
-ux.c
->> index 5f4b07e7c757b..5e322af4c000e 100644
->> --- a/drivers/clk/mediatek/clk-mux.c
->> +++ b/drivers/clk/mediatek/clk-mux.c
->
-> [ ... ]
->
->> @@ -144,6 +145,28 @@ static int mtk_clk_mux_hwv_fenc_enable(struct clk_h=
-w *hw)
->>  	return ret;
->>  }
->> =20
->> +static int mtk_clk_mux_hwv_enable(struct clk_hw *hw)
->> +{
->> +	struct mtk_clk_mux *mux =3D to_mtk_clk_mux(hw);
->> +	u32 val;
->> +	int ret;
->> +
->> +	regmap_write(mux->regmap_hwv, mux->data->hwv_set_ofs,
->> +		     BIT(mux->data->gate_shift));
->> +
->> +	ret =3D regmap_read_poll_timeout_atomic(mux->regmap_hwv,
->> +					      mux->data->hwv_sta_ofs, val,
->> +					      val & BIT(mux->data->gate_shift),
->> +					      0, MTK_WAIT_HWV_DONE_US);
->> +	if (ret)
->> +		return ret;
->> +
->> +	return regmap_read_poll_timeout_atomic(mux->regmap,
->> +					       mux->data->mux_ofs, val,
->> +					       !(val & BIT(mux->data->gate_shift)),
->> +					       1, MTK_WAIT_PDN_DONE_US);
->> +}
->
-> [Severity: Medium]
-> Should mtk_clk_mux_hwv_enable() check mux->reparent and write the update =
-bit
-> to mux->data->upd_ofs after the pdn bit clears?
->
-> mtk_mux_gate_hwv_clr_set_upd_ops uses mtk_clk_mux_set_parent_setclr_lock(=
-),
-> which sets mux->reparent =3D true when mux->data->upd_shift >=3D 0.  As n=
-oted in
-> 31a42c2f3b5d ("clk: mediatek: mux: Update parent at enable time"), a pare=
-nt
-> change made while the mux is gated may not take effect until enabled.
->
-> If clk_set_parent() runs while disabled, the mux can stay on its old pare=
-nt
-> after enable while the clock framework reports the new one, and mux->repa=
-rent
-> remains true.  Checking mux->reparent and pulsing mux->data->upd_ofs unde=
-r
-> mux->lock after polling, as in mtk_clk_mux_enable_setclr(), would fix thi=
-s.
+On Wed, Oct 07, 2026 at 02:01:39PM +0200, Alexander Gordeev wrote:
+> On Wed, Oct 07, 2026 at 11:57:13AM +0000, sashiko-bot@kernel.org wrote:
+> > s390: Distinguish hardware and software PTEs
+> > 
+> > This commit introduces the hw_pte_t type for hardware PTEs on s390,
+> > distinguishing them from software PTEs which continue to use the pte_t type.
+> > It updates various memory management functions and callbacks to enforce this
+> > type separation, similar to ARM64. It also enables the ARCH_HAS_HW_PTE_T
+> > configuration for the architecture.
+> > 
+> > > diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm/pgtable.h
+> > > index e882663a58e77..c47264f3abf21 100644
+> > > --- a/arch/s390/include/asm/pgtable.h
+> > > +++ b/arch/s390/include/asm/pgtable.h
+> > 
+> > [ ... ]
+> > 
+> > > @@ -978,17 +978,19 @@ static inline void set_pmd(pmd_t *pmdp, pmd_t pmd)
+> > >  	WRITE_ONCE(*pmdp, pmd);
+> > >  }
+> > >  
+> > > -static inline void set_pte(pte_t *ptep, pte_t pte)
+> > > +static inline void set_pte(hw_pte_t *ptep, pte_t pte)
+> > >  {
+> > > +	hw_pte_t hwpte = (hw_pte_t) { (pte) };
+> > > +
+> > >  	if (pte_present(pte))
+> > >  		pte = clear_pte_bit(pte, __pgprot(_PAGE_UNUSED));
+> > > -	WRITE_ONCE(*ptep, pte);
+> > > +	WRITE_ONCE(*ptep, hwpte);
+> > 
+> > [Severity: High]
+> > Does this discard the _PAGE_UNUSED bit clearance?
+> 
+> Yes, obviously. Sadly, not to me ;(
 
-The UPD write in mtk_clk_mux_set_parent_setclr_lock() already takes
-effect while the mux is gated on MT6895. Tested on hardware: with
-mdp1_sel gated, parent switched univpll_d4 -> mainpll_d4_d2, then
-enabled through the HW voter; the frequency meter reads 273 MHz, i.e.
-the new parent. Same result when switching from mainpll_d5_d2.
-
-This matches the existing FENC and HWV+FENC mux ops
-(mtk_clk_mux_fenc_enable_setclr(), mtk_clk_mux_hwv_fenc_enable()),
-which don't re-pulse UPD on enable either. mux->reparent is only
-consumed by mtk_clk_mux_enable_setclr(), which these ops don't use.
+Hm, I had a similar bug where set_pte() surprisingly changed the to be
+written pte. Imho we should remove that again, and open-code (clear
+the bit) at those places where needed.
