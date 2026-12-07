@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796672873;
-	b=C52Y6emoaq0KqzlrhFwrUvwrlCUyknHnSdvI45an9rQPMUaBTncynOT7iwwFgAC59r3m
-	 28tWv5WkC87nkdVWmet4XYDOixGvU5EZTG6WI3Ikm5Q7WY6/QRTvXqBSjLmh3s/Qyf39y
-	 jcmDctGpR5zyUC4fngmsZNPO+4xW9XyAeVoloMigAXV6wOyUOtiHbXBmSEmXYP+8IPuAa
-	 7Q6JVobBiIYxnxZUk4UvnM2xE8t0sukKjwtG70veeddwZmXJRR/3YzpYWSBZ07qANVOpM
-	 r/Qt2mu2vy1H0MUjDw2sCVBFOUH17qH1E/ZhIkzR0bjVjTxhYREvIkuTJxIrFmIE2Sw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672873;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=p5sqUKYUPBvhjiRf9zGOFN76J+w7msctIn+pqG1A/os=;
-	b=LiJVb8XwYmFXFVEZGN3BCmsTVBHp+vUNNWqbQHT3Q6ur+RQQKCxOTyCDn+0CEf9oJvb3
-	 EE1wdX8STtiXdWNPo6oSS9utTn1tXYvEt6siKlpfsb42QpSClIOqfDjm7VFePRtVWCHuF
-	 jLC8jimhPBR0x7+BArVz0FoyWrzbI5qoxsudxCxJ8PonaghSofgLm2UpvTflUsrr57gxv
-	 6a7HmNmyYCtcaBWxD0WEwEKdANcmhoIqCTXnTVQ78nuQzJP//E3wnOnQ1SzYuVa7wdC//
-	 s8Z12NqOUFdKITRQY6L/4H7npNRLkjj6qR4Of7aSFnIkI1lPy9aVKiDaCyKyURRaX1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="S0/BXjNa";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.54
-Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796672942;
+	b=iuT9oG8FsNUBB6siU167n+K2QkKPN4W+6c9qWXP9s08Xaf61R6kD906cEWsPVB+sZBWs
+	 tfDyCIi9HIVRh9a2567+UuFCRpys5P6VN+Cq6krPuiy2BTD/2jU3aKVnoXLq/jkHmWumw
+	 Qvx2qRzzBYxhGDHY6xGh5WJnyi/2mHyPXqWzjNP+ZvwCF6oKAkxcps9sDykCqlVmwxoCC
+	 BS7SjdU8d2YyH3DHWZehuyDUO906h/kS/IERZuCoFWlsf07yNLbHVponIvhTkGxgBRrsW
+	 tcUVFoeonNPHMnANJw/Dp50lvAGVnrQ0/LpRC3SYUDzc+1X6Fm2tLEdcTazNviEcZLg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672942;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=J83l1NfK0GA5b97Dy2QyTy3qpswGrC8k7aEuKsIBTpU=;
+	b=PcCat8pfinRgJEvkjvU+oc5ilqHk5sj60nL6pAN2Q9CJ2oZpmtUMKS9JIAz3dHlZa4H1
+	 hOmWP9Sl73bAu2YxWwMjiqneGsDwJVS4BFLJZ2fV1M+8DqDbTeQNHhFx1yMTPXH2HA2d3
+	 IOEKdxcKctWlSo/uYYB8qShTUGRUxVnOt4Y2m7kxft/wqESkf5unt7uoGlr6KLaiJPa4h
+	 swA8gyMudnhDBXdivVPCPRfZHe3JUtCQwQTI1kuRwD+P6EKW7HEsC5aRlGC9hBMA0+qZg
+	 YHKLXr5jbbpR2o6KR9P/JY/bpBq+gXLDsWFzuRn+cft3oKuJt9VlrFyQ7UddhO3RiNw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FB+oEJ2d;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7DFF606A32D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 19:47:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7DFF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B72606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 19:49:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S0/BXjNa
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-921ddd1c983so42634486d6.2
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 11:47:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796672872; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OLsjuKlQcgwW2PPUO9mI+4r+Ye0jrfpObPADRWS4Ism6ivDgwQ02xXN5M4enITuTOZ
-         yxe7Aq+qrhWXiRgaiS2K7WczTLhrVxp5CPPxxKgWNpXAAQyvek/xO5LivnOsyYukEKQL
-         UNulKn1LjFK194kDYEPGTqXsB+8CJOSlnG7BmNkcV7PoBcVoEXCO5TkFuD7Sq0r9EL+F
-         MfvgtfUXwuXEKeau/aKtjSPrRXRPw6zJur1v4rtzxWY1JC8F8ppC6fiy2np3v9/1s0Ot
-         gx/AE5RDpqBKqMHjeJcyLCKeLGSBmKrbtBIAJxHq2rVj3ShAeiOp9q8VDDoHsrC6hkQR
-         Rxpw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=p5sqUKYUPBvhjiRf9zGOFN76J+w7msctIn+pqG1A/os=;
-        fh=7XL+Rh0mlD/TKIMpbXid2pQOKOLU8yqGMnUY8+L0QwM=;
-        b=Y6Lcmel8Y1OM2eGfrK7XwO07O31fzrW6VVlKCdkVnlCwgcE5QlNxx6Y2PDBZ1kYHHq
-         0H87QVrq48SgT0x024GUfxBFhHDQtn2nU4e4HaOoatjhRpJlK0y4H09VatwbqLc3Ugay
-         uepURMeKPfgMR4nB4b3UouE5zPSYF6t6icAWNTq4T/+CBhUgo/++7hjVhO/7viRmhcJ1
-         xMo7oHWZZBKmD2zxt95ZN9oWXKUmA6cJ0iZzr6EySn+P1wpraYxbnj7b9sbXUUTjlwbr
-         z0nq/T8fpSdcEjnzd4EFVxsk2jznNhm4fp4QFKivuSXzktnV9OtQz5nFaDVJ3MLd6OTv
-         nKmQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796672872; x=1797277672; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=p5sqUKYUPBvhjiRf9zGOFN76J+w7msctIn+pqG1A/os=;
-        b=S0/BXjNaVGfVfHFKaAEFKrr3W1i0ovpQXJMWrEgWyKBtMSbEkuXhxA1LNCoyXB1ec+
-         I4HnNJTf8BUFpsP1YeDSQ0kUFOL6C9EZralgv29DOmwTevPGVh3xZMSPR4UTQECBKIl3
-         FOD6+l+8xC+9n9Yc2PkR6zRV3goQ54K+QZN1/RtMZ8lObP6Dz868HIbHKry7oTZw5rJu
-         4s2OEbBZLWDdUzZ2AaQhvp4HloflX3qepWV/PxMuG9BLdcyVOXvcT51FHwZP2wqbTF3w
-         yw5/DG2jin/5Fc/vJ1pO1WY/HyKJbEvVWtn6AbImwebWBockL3Vr17i9dFA5WkvteeIF
-         szLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796672872; x=1797277672;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=p5sqUKYUPBvhjiRf9zGOFN76J+w7msctIn+pqG1A/os=;
-        b=2VzWlwz06cGsDXVV0TIpKjc58YDAo1oiDtAHzU9naR6rHewSXSr/QqCl7I0PkZFI64
-         ylruPUYRUnDWHB+oUO+/GlDGfOW2gXqHs/KSVYEErg/ApiA1XTqiDcprmpbdAHZsVfKz
-         pnX001vLtby3OvbCBoUj4FohovnvvoGVtXHNArG9Xrw0hf2DY/iWxbR8GUGSrYkd3Dba
-         kEa1FV2uWGXPRU3jjhElVpgxbTtB5tMWBraBqTq3ypSr9nvfrWbllvqLCWISDhmmL86D
-         rK4D+71RuEf1k1YALmYxrn0C68gE4/z8fbwELsSYpEOfP4FnUNPVT17Ha6gOqqDRjkQW
-         IvKg==
-X-Gm-Message-State: APuU4Z9ARzsEPTTN4+9Oeuap7g5i86QOBj2rTdv1Za35UYHnjRgl1pK9
-	rrHVC7myWWGts3vJLhJoGY606azlr+dSJy1gTEpVlE1xpu7MmRMPndFZBI3DYdWcGmFKekbwvg0
-	9Q5IgyX6Wv6pNRyyla8fJepSKso8kSFQj6uaJg7yRpA==
-X-Gm-Gg: AZFdTZcaZ0cINlin6OSTOpBh1fYQGmV+38hGr3jbIvcn8DLfj5hvp1oqhQ1Uz9UYEU2
-	u2c3vKVa1PYY6e5z55zARMQC4KO5R4y88LaIa/a3oSI1qq6sfL6cQIbKO0s9dKCAm35rD/SaC1R
-	9lzG68g04hlEOeEeNQgFHqnPf7qoeE2TZigVwDMnW0vWCO/v6ZFjGU8nnT6zPbIMdmPfDVOjb1/
-	YnStXOIuet1zS57QKUKH14CUcKd846dyX3SA32YTe6G7xXiBlX171muXCM9mcJKK5YmBEy56dAL
-	mjHBVipbd0WVmszxKscUP9pMpy6yMyGyXBAk7lJ68TgMIyD9Lb/5V0O6dh+kZpQX2RdtMPsLjIj
-	51USSmA/4zIQLw9NnB/Sc44jLYnw3vbLQggIjZw2vXPYLPIFf6BltI9TOT72RiObm3Q9IMifGk4
-	/Jr309NVlyj1NTaYXMsLDtmZSeX6OJRROqqKIaUoimeohILbd4AXnQExvlJcMZ8uzX7V60bjy0f
-	Bka9DsGbY3Zz1frkM1qohxMlUMEpFrrz1eeMEVQ823EFWFy/iEq2w5ktA==
-X-Received: by 2002:a05:6214:29ee:b0:921:e198:ed46 with SMTP id
- 6a1803df08f44-921e2471038mr153374446d6.34.1796672871787; Mon, 07 Dec 2026
- 11:47:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FB+oEJ2d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B50761F00A10
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 19:49:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796672941;
+	bh=J83l1NfK0GA5b97Dy2QyTy3qpswGrC8k7aEuKsIBTpU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=FB+oEJ2dBTZNgsGnNLs6k8TjkX2IyAffl/l8v8kXNpSQgIe6Fbk4L/DcEx84PrbYA
+	 +MRpiKi1fpM4U3UZ6LP1Dhswu1Pox3HFkDkecoD70hxy+1bea9j5cOFpDvNm+r0JTs
+	 3ErfuWXKLEp9T2mnzZqbj7jAVTo/Vehm6CGhAGvQdRCgJxpQT5BsZR6+OlVy3OT6ou
+	 xxHTjp6sGbK3Lty528ExSCYznpZPjurVLE7IbDb400Q2NuRP1BAFzGFN7jhwxrNrbi
+	 iY+f802IL6Lp4NApes3Sii6I9ehFVk4X70v5qDtocmflpSs0eRf7BKQLLalYEiB2Y9
+	 re9oL/SdssmHw==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c55410acdb0so321173366b.1
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 11:49:01 -0800 (PST)
+X-Gm-Message-State: APuU4Z/AxRVdUssCkMkc6QK+p1e1O9QiGrJDytRX6OeDhP+N7jfhq3VY
+	arQ/KW+UMjcFzSYLvcPvMVtmqPkF7sEdeVudKKHrwA/Cu8xQeqHcwfVkAQEq3uyiPLqR6Qn6Wy1
+	CSxw+YOpAO+DOYsfSdkcEP5oZX9YT/hc=
+X-Received: by 2002:a17:906:e295:b0:c53:8d44:8acf with SMTP id
+ a640c23a62f3a-c538d449c5fmr404434766b.27.1796672940670; Mon, 07 Dec 2026
+ 11:49:00 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,27 +58,105 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206001844.14858-1-ms1qaz@gmail.com> <20261206001844.14858-3-ms1qaz@gmail.com>
- <sashiko-outbox-252017@kernel.org> <CAJVRaEWCRE61RkOX+7=7xh4mycf3Ai+g07LBeLHCuvqUMyvyow@mail.gmail.com>
-In-Reply-To: <CAJVRaEWCRE61RkOX+7=7xh4mycf3Ai+g07LBeLHCuvqUMyvyow@mail.gmail.com>
-From: Mateusz Sikora <ms1qaz@gmail.com>
-Date: Mon, 7 Dec 2026 20:47:40 +0100
-X-Gm-Features: Aa3M54o0EDFdBVK5bnC5-gZa7MxZw4s04xAJcQQLF-_Vwue-sSnLd6H8Jb0AUPY
-Message-ID: <CAJVRaEV36sPg866ji3icwVZCzwruOB6GOGzw=+AHKenk-NHy5A@mail.gmail.com>
-Subject: Re: [PATCH 2/2] USB: serial: ch341: use more read urbs
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-usb@vger.kernel.org, Johan Hovold <johan@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-kernel@vger.kernel.org
+References: <20261207180843.920630-1-yosry@kernel.org> <sashiko-outbox-254864@kernel.org>
+ <axcIqk9CxC1qPSmg@google.com>
+In-Reply-To: <axcIqk9CxC1qPSmg@google.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Mon, 7 Dec 2026 11:48:47 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zNf7L=uzWKE3QtziYn3u7cFStZvpzFScRxtfMhzDtx4xA@mail.gmail.com>
+X-Gm-Features: Aa3M54rM2wTOVWjViIX1oNPG0R0noJmx8Wy-Kie2Gm6hy2rE7Xlna_mgi0_kn1o
+Message-ID: <CAO9r8zNf7L=uzWKE3QtziYn3u7cFStZvpzFScRxtfMhzDtx4xA@mail.gmail.com>
+Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
+ and VM migration
+To: sashiko-reviews@lists.linux.dev, Sean Christopherson <seanjc@google.com>
+Cc: kvm@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 06, 2026 at 11:23, Mateusz Sikora wrote:
-> I haven't measured EHCI or OHCI yet. I'll see if I can get an older
-> board with both running and check the 64 ms estimate there.
+On Mon, Dec 7, 2026 at 11:29=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrot=
+e:
+>
+> On Mon, Dec 07, 2026 at 07:19:11PM +0000, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issues to consider:
+> > - [Medium] KVM: SEV: nested vmcb02 not cleared from sev_vmcbs[] in
+> >   svm_free_nested()
+> > - [Low] KVM: SEV: sev_free_vcpu() passes NULL vmcb01.ptr to tracking
+> >   clear
+> > --
+> >
+> > commit 4de9d3fe808fa2c7c67492634f94f2823c8d12be
+> > Author: Yosry Ahmed <yosry@kernel.org>
+> >
+> > KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free and VM migrati=
+on
+> >
+> > This commit extracts clearing per-CPU sev_vmcbs[] entries for an ASID i=
+nto
+> > a helper and calls it during vCPU teardown and SEV intra-host migration=
+,
+> > using READ_ONCE()/WRITE_ONCE() for concurrent accesses.
+> >
+> > > diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
+> > > index f91a477fbbbbb..d71856b8d3235 100644
+> > > --- a/arch/x86/kvm/svm/sev.c
+> > > +++ b/arch/x86/kvm/svm/sev.c
+> >
+> > [ ... ]
+> >
+> > > @@ -3568,12 +3581,15 @@ void sev_es_unmap_ghcb(struct vcpu_svm *svm)
+> > >
+> > >  void sev_free_vcpu(struct kvm_vcpu *vcpu)
+> > >  {
+> > > -   struct vcpu_svm *svm;
+> > > +   struct vcpu_svm *svm =3D to_svm(vcpu);
+> > >
+> > > -   if (!is_sev_es_guest(vcpu))
+> > > +   if (!is_sev_guest(vcpu))
+> > >             return;
+> > >
+> > > -   svm =3D to_svm(vcpu);
+> > > +   __sev_clear_asid_vmcb_tracking(sev_get_asid(vcpu->kvm), svm->vmcb=
+01.ptr);
+> >
+> > [Severity: Medium]
+> > Can this leave a dangling pointer to svm->nested.vmcb02.ptr in
+> > sd->sev_vmcbs[asid]?
+> >
+> > pre_sev_run() stores the active svm->vmcb, which is vmcb02.ptr when a
+> > vanilla SEV vCPU runs a nested guest.  svm_free_nested() frees vmcb02.p=
+tr
+> > in svm_vcpu_free() before sev_free_vcpu() runs, and in svm_set_efer() w=
+hen
+> > EFER.SVME is cleared, without clearing sd->sev_vmcbs[asid].
+> >
+> > If the freed page is reallocated as a VMCB for another vCPU using the s=
+ame
+> > ASID, pre_sev_run() could miss a TLB flush.  Clearing vmcb02.ptr from
+> > sd->sev_vmcbs[asid] in svm_free_nested() before freeing the page when
+> > is_sev_guest(&svm->vcpu) is true would cover both paths.
+>
+> I don't think we should do the per-CPU loop from svm_free_nested(),
+> because it is guest-triggerable. I can add another call here to
+> __sev_clear_asid_vmcb_tracking() that passes in vmcb02 if it's
+> allocated. Not that anyone cares.
 
-Done, on an Allwinner A20 board. With 32 urbs close took 14 ms (27 ms
-max) on EHCI and 32 ms on OHCI, where each urb waits for a 1 ms frame.
-v2 unlinks the read urbs before killing or poisoning them, which brings
-it back to 3.3 and 1.1 ms, about what the stock driver takes:
-https://lore.kernel.org/all/20261207194052.24897-1-ms1qaz@gmail.com/
+Ugh, that doesn't work. vmcb02 is already freed at this point as
+svm_free_nested() is called before sev_free_vcpu(). But even if it
+isn't, vmcb02 can also be freed before the vCPU is freed if EFER.SVME
+is cleared. Again, not that anyone actually does any of this on SEV
+VMs.
 
-Mateusz
+I think the right thing to do is probably to update sev_vmcbs[] to be
+sev_vcpus[], or even better asid_vcpus[]. IOW, track the last vCPU
+run, not the last VMCB. If we ever run nested on SEV, TLB flushes on
+nested transitions would be handled separately (and they are in my
+series! [1]).
+
+This would be similar to the last_vcpu tracking for cross-vCPU IBPB. I
+can do this as a non-stable patch on top of this fix, as I don't
+really think anyone cares about nested on SEV at this point.
+
+Sean, WDYT?
+
+[1] https://lore.kernel.org/kvm/20261012233638.2546339-26-yosry@kernel.org/
