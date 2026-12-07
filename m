@@ -1,81 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796643502;
-	b=AGgwemoOtZOAVCyqlQ0eNOzWS2BD0xWDhq+YhvaSTBt8NkKkB0ORXf4HiQKskBTKP6lp
-	 2YgFL9fkLrD3ieLdDpx4sMrNMXXuTZ1k317pmU5TI8vwS/ysQUpcoe7UFTSCP5BxCMC/O
-	 swLNtiuZVzLKbUegxojiDAacArhLJRpjh8tbRf6uR7NYUBLu8DszAn4x6Go7oH8BNDE0X
-	 nPweFJy1LsGZc49zi3ZpR60RsRjFTYjShlPrUhZyAIeIbBN4tcLHtY89g0PHsJtgs8z9r
-	 HxlJaosj+oV2iyX9ChgGS2l2si+IRsGJZWSOfl42FpXGHekRAYRWMfzh1GlGWaynONQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796643502;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=R9Vtd/jtfs6aD7JQafRXfWZ8W4ZKlUaRV6aHUWEc7Bc=;
-	b=IfqQJVH4TisIqIiQYnQASQYnJsdGEhz+zCK40op/697pb8J/VRNaDQ8NdHd/R6Aw0s1O
-	 xfJkdG27lUPh1u9HKkKQAA9okFfb03aMaDoQnVNh5QIp1lhnVr7wCMgFD2CEJnt1Q5JvV
-	 PA4QTZwc7ZyordIVV5fyNxvzExFPg0qqVMEnQppOYKrbQ7McGWUxWqSUeoc4/K77OUGTx
-	 HTBp8ZMY4f+6Xq4pTriyUV9CMzZ+RbmQvy4ykZaZlcq79t9G1E0PRQ+lq7mhPnYXdZQBW
-	 7FKXLuLDO+mEcp4/nwLoNPO51HCSlO4piwKBvx7BdgMzu/Up8O/GQNJxGY9uQbH/qfw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ypz51+nY;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796643743;
+	b=1aWXuxsg2AbR2rV2I+Uf8uuIgqQIS3vMwatgUPmyeU8FnWCuQsFNbyVHCGtJo3oVCYDH
+	 DQOfLhbR0huRICr6A32bK2sM17UspqO0tcPESwsOQ6Q6VcQ6IxRC3c3FCpvvacwSvsVrb
+	 iVxoECYH3hyGy+XYY1IkFeA6IwtCgSkiSPKXIAsPzjZILqIkdfCjk/WgraruKW/9DORAd
+	 S2jrA6tZXMnc4R4NTjdErwMOUdOPFT7FzG/Hj06wFqiQjzevxQdU8Yx4X1zPKkALU2Y1c
+	 dY2s0xgihEtzJRseKZN5dwgyhPIJZoBzGQoAxC9dBiqLBj+hCYFEjvrz/Y977fK/gnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796643743;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=++kQtNxGi5R5Eb0VyIZHsH8LYW0rFTXTzQEKTox5YT0=;
+	b=kF6C1ouF/F/CT6tv08fP7m13acZIi5IV1VBJcAbV3UUOTUNcexhdIfZu5X9BStmLPHkb
+	 0PI0foQPutIi0d5lEzsdwfWzyUVq2uClQGKxQ0al4vSEDhORkkhldZMzjO0gyjeVaQvYI
+	 crqp5W4oNrORUiurYipXn0Shc5hCUUxlIqeysA9rmANsh5tRMOPrG7bkG5NTc47FxJoiG
+	 mb6Z/z7drJJ42YOwUntstUO+hIK5pmLilFxPOKs6KkgBgE1aSmdx28Qyn3dWJsm7ygkKY
+	 bjJBZU+UkeHSO3E2Z3K0LHYTDH5//WIhT08KMSMe4oZQT2e1WL+CRD6ZDd4+s58KM0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=PN97kkhC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.42
+Received: from mail-oa1-f42.google.com (mail-oa1-f42.google.com [209.85.160.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3C89606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 11:38:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3C89606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D72606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 11:42:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2D72606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ypz51+nY
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AUDXV266167;
-	Mon, 7 Dec 2026 11:38:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=R9Vtd/
-	jtfs6aD7JQafRXfWZ8W4ZKlUaRV6aHUWEc7Bc=; b=Ypz51+nYqANRQsjHFSLdpQ
-	L3K/TtLwVHrDYiBoPIibttq04yj2oO2/YEvJcXoDy1ZIBdencgiZmn5hFWggPHs5
-	AjrhJk0aUB9+zZVLWeGQzxlLGqt5+kE06D/CFaug2IEUW04KGlFJj9XocfT2j/xt
-	rVwiRWNFVindJ7GfzpKd7Wy/MFYrcKuFHUlc0fP19YCKOBG5F9KZ1FcSt6Ss6kqF
-	8l4rdIoZ9um/tlsrWK4c+/QPWfEE8k4TI9qKZYOpKOli/LBW7Fl0ygxqvU4Zjp5D
-	sRR4a9c2H/wq3PBlhNPoeUk4UY69MxReejGGq6017mDmNdMoOloWET4wy6Zn516Q
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qgfdq-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 11:38:20 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7AYOu02278362;
-	Mon, 7 Dec 2026 11:38:19 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcvxpn1b7-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 07 Dec 2026 11:38:19 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B7BcIXp25494040
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 7 Dec 2026 11:38:18 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1DE2A5805D;
-	Mon,  7 Dec 2026 11:38:18 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4BEC258057;
-	Mon,  7 Dec 2026 11:38:15 +0000 (GMT)
-Received: from [9.43.48.50] (unknown [9.43.48.50])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Mon,  7 Dec 2026 11:38:14 +0000 (GMT)
-Message-ID: <fc13d073-b829-4473-a982-8e99d8a74158@linux.ibm.com>
-Date: Mon, 7 Dec 2026 17:08:13 +0530
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=PN97kkhC
+Received: by mail-oa1-f42.google.com with SMTP id 586e51a60fabf-4a76f63b243so3500336fac.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 03:42:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796643741; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Vb9oqfnFFEQQScWOFPOpi5dbIX6LFfuRrNTRCdJ8kTvuHEo0XNubIH+ECfic8CdT+8
+         HjWFz0jcfYQyTW9TzCt5egGo83h5omaNjHe2YYEf8b+npTf5HYVczH9qgE6lvXlVriDq
+         l3L/QbEfXmhE1mh7DiKhGE7YC1jcEAl9O8/Uy5VOoox59iyCjBZERRZsD6LOnYl4kcKy
+         2eIlfljBQZX5RbsDxMlVag23+ZP54PSgHOvW/gqMbQlSFHcgXw9TUQKuKbVGhlIknIfr
+         t1GofglbBbKoFeJY110yBa/qb7cr4d4Fz2i7JWXLkbDiYM8dd8aHKNVNcwwSRz4W6UQ4
+         FWug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=++kQtNxGi5R5Eb0VyIZHsH8LYW0rFTXTzQEKTox5YT0=;
+        fh=YsxWaOd2OjAuGG1nbQblEFuhVtg7MGbYhb0fclhSrM8=;
+        b=ehCmI7HTDlF3qt3nDrVTJReTT33Uf0l9FO95CVJ1Htl/crwN5nIQt4tqsE3AWuR67c
+         rTvUfFgAMtLAZAqziYzG4Ttwo893IkhEf6f3qBrBgL3+12qoI0DsJyhNWsz/DOYTMotA
+         hpqgs4PKjNkUFNrLGhZU/9KSW2489GBOvF0zi4+Am9hB9PEK5SGvcjeLBpADJK/kBP/H
+         cGgKjyI5/6+cNCaK8Ga2KLka9nMLwWWTcJBcKrQ6xmYt3UHPWjdKeKC/l2bkOoCqg/XU
+         MQrbxPTxKG2p06igNoVOfzW03bBSMEeiFqgBSsiYPCnjvg7LCOLvPbi0ao0/CJRzQdIU
+         ro3w==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796643741; x=1797248541; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=++kQtNxGi5R5Eb0VyIZHsH8LYW0rFTXTzQEKTox5YT0=;
+        b=PN97kkhCrLsjfAjJ/gim9kF+JbwKUAwxlpdDYT7mOjvEN08AMIzCDfpOSKQSChqd1y
+         INC7cD35dTWBHJ/U7faeuTeWbdTEa3akzPPhL0XGLmjG+DcLAxu8mICZbnza+v6quWbC
+         fVTqJmQaJiOXQ0BhG8uev0L6Weg6eKYCleOLAGX70FqXNoDhHZ/Upb3eWPz3lRqJ3GRF
+         FXoG3hRghZRcpJw3kBs/LXbD/OuKEeDi3qTtTVo0nhMXnnO4nJl9dEBX3hH3mpAXyNIe
+         s6WkxhXDAJ3wLuLEloFUpz5peg+Ln+jWfSUmkyBDfRaxQ8SJ9DfZ7fCXn1k43WcJkPrB
+         No4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796643741; x=1797248541;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=++kQtNxGi5R5Eb0VyIZHsH8LYW0rFTXTzQEKTox5YT0=;
+        b=gX04kU0mAPqxvWkR0xbNudaRNHqkHnJjUCdGKW2aHnLgKEYrX2RkixiyMU0Ta9//JN
+         pNxt6oiJOBIwo+8xvy4V/akFZsK9MYHWzMtay7IMuL0G7SSwv0GH3NwZxQ3zqJ1IFNf2
+         9N/22FpGsjfCFvKwpPlcb6ojWCzWd5TmTZBm+jWSKDbBaG8/usYlPd+vVTbM/jQqdtF9
+         UoYEjNc2lqOmA50pKrUZeLWWWD39ZpWrHm2l5PAX1lo1ydE+RzkVuUTHfajX1sJJd3uD
+         ViUmP7Jf1RC1SHhD1E08TjeIRmmyHDv5QzYI20FTIdZLsfLZKlz2k8M3psHjpVLS3dzx
+         gJNQ==
+X-Gm-Message-State: APuU4Z9WGsMnJADe8RM4AJDJvXb2fltTwAE1F21+Teelw2etJWPpT87/
+	eHosvANtmL3kXTpgLDu1qU1omCmhgEAJoe6yY6JqLm6khl5bbfNu4zdlGEWyTU76nL0Rrin6JD0
+	fth+QZvm+blGvP/SRfNm2kWbubbA3b2eYiiOAid+ZO7QUa0kMXxz4BkjNbg==
+X-Gm-Gg: AZFdTZdCk8OFMapjbjzfB/I+ijUICGeNsNXbILWU/fzZxDbE/3stlezue3JPa6wVQD5
+	gT7TUp6nkLw8baBLm5AUg9kw5lzYdjfsXhilD3rjRBhQc2cL56dLdHsztll+Qn2iPoDxs4db7v4
+	3YxyKxnGYan4p5bIiYu5ib7AfYKU4ibsTXQQkWGuDtaBKmroIfhCpKDeoC98pzu7+HUxW0Vwxlg
+	y06c9+vhNW5aUF//sYe53si+D/Fp2yFTdRYDeyFZlliw7oKOp/ij5En3Dso8SpZ+hoYStRr3FEK
+	KPtw9VCswwrknLeEvuMSQWIvb+9R+8fQ9dyEdYpzia9dgoirgFq4bVpxT3r8cejYWtDW++H2+/C
+	TqvFmSrFGW1yW8pk8IbdxgMAH9LHwMC+2elfwQsY=
+X-Received: by 2002:a05:6808:2e4f:b0:573:8f51:6f1 with SMTP id
+ 5614622812f47-57f207efaafmr6174440b6e.23.1796643741358; Mon, 07 Dec 2026
+ 03:42:21 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -85,76 +103,132 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] module: drain external refs before freeing a
- failed-init module
+References: <20261207023553.4591-1-cuiyunhui@bytedance.com>
+ <20261207023553.4591-3-cuiyunhui@bytedance.com> <sashiko-outbox-253162@kernel.org>
+In-Reply-To: <sashiko-outbox-253162@kernel.org>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Mon, 7 Dec 2026 19:42:09 +0800
+X-Gm-Features: Aa3M54rOAyDjEW-tTzVNxe5CUqpq6bBKCJtBgJtlP32aZZa1pCwIooTbktFUn3c
+Message-ID: <CAEEQ3wnajTMw0hhVfW74L_YR3uAt9bSUaPzmreL88-sjrVhF1A@mail.gmail.com>
+Subject: Re: [External] Re: [PATCH v13 02/10] riscv: add infrastructure for
+ preemptible this_cpu operations
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-modules@vger.kernel.org, linux-s390@vger.kernel.org,
-        Petr Pavlu <petr.pavlu@suse.com>, Heiko Carstens <hca@linux.ibm.com>,
-        Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev
- <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>
-References: <20261204104104.1711861-1-mjambigi@linux.ibm.com>
- <sashiko-outbox-249652@kernel.org>
-Content-Language: en-US
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-In-Reply-To: <sashiko-outbox-249652@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-GUID: MfL2fkPAkGJ0YHAyAaY-XSEAdn6BaAr8
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAzNSBTYWx0ZWRfX7VjscV5JV319
- nzDYghT+RujIE2rO5cqW6nCYOtdkRyglCpgau8gSOELLiEFXxXs76jXELK+2IdScerFcQTpHRdv
- 8RIoUxKiPNSl+IjDX113OI4rSVpjqRTfNs+c09nYD6HYnXMnfTSdV3kFlovXkZr5y12mCOXgAyy
- 5x2b8nVjAkREAGlQuFjVyRWwWMF4z92Ae+0sAAUrF/fX7Z0bmJYMWIzCARbu8TAiuLQVCvfRzSx
- LK48qSg7q5TPu4Ai43mffpJ/calW9NuPN6bkWDB6tvL26iDIfJhmfnVKAxvO45/CjG6mDAZsplJ
- WVOt5pxOebPRddrpEXhf1TIeKHQ1Y61ktXlFEVZdwUGrl0TSRRYdKNPy4ZqZhedit/Wv94DrjFx
- igKQaMIjLDKf05Mb/4PUy/bnYLWvFlFQg0nqirV4Sm5K/ieml24LQhl0ecMxCGTti0A+Q3sUqsL
- nETRFRnrzsoRBvMW3fg==
-X-Proofpoint-ORIG-GUID: MfL2fkPAkGJ0YHAyAaY-XSEAdn6BaAr8
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAzNSBTYWx0ZWRfXyOXa2a/G9PuD
- 4gTets5GwwwfcbzfiNPAkFGijfm3GJWSjzvIBoTxARtVJvPccHTQX9+wdMfXCNHp//noY7d0T8V
- Kz61XZbcAabfzgFLV5B5Td7RjoPMZvU=
-X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b169aac cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=dhyOJdAtit2nnATYoLcA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
- clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070035
+Cc: pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, 
+	dennis@kernel.org, tj@kernel.org, cl@gentwo.org, oleg@redhat.com, 
+	ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, 
+	memxor@gmail.com, martin.lau@linux.dev, song@kernel.org, 
+	yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com, 
+	ihor.solodrai@linux.dev, bjorn@kernel.org, pulehui@huawei.com, 
+	puranjay@kernel.org, broonie@kernel.org, dave@stgolabs.net, 
+	david.laight.linux@gmail.com, jszhang@kernel.org, tglx@kernel.org, 
+	conor.dooley@microchip.com, thuth@redhat.com, ajones@ventanamicro.com, 
+	ben.dooks@codethink.co.uk, rkrcmar@ventanamicro.com, 
+	samuel.holland@sifive.com, zong.li@sifive.com, debug@rivosinc.com, 
+	seanwascoding@gmail.com, andybnac@gmail.com, menglong8.dong@gmail.com, 
+	cyrilbur@tenstorrent.com, wangruikang@iscas.ac.cn, atishp@rivosinc.com, 
+	apatel@ventanamicro.com, arnd@arndb.de, nathan@kernel.org, 
+	nick.desaulniers+lkml@gmail.com, morbo@google.com, justinstitt@google.com, 
+	qingfang.deng@siflower.com.cn, linux-mm@kvack.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hi sashiko,
 
+On Mon, Dec 7, 2026 at 11:05=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] riscv: thread_info reordering spills syscall_work into second
+>   cache line
+> --
+>
+> commit 3ffa0e07d317a203c62cf46226a4dea95f6f01cc
+> Author: Yunhui Cui <cuiyunhui@bytedance.com>
+>
+> riscv: add infrastructure for preemptible this_cpu operations
+>
+> This commit adds per-CPU GPR tracking in thread_info and pt_regs along wi=
+th
+> exception entry/exit fixup helpers so RISC-V this_cpu operations can rema=
+in
+> preemptible across CPU migrations.
+>
+> Link: https://lore.kernel.org/r/20261108213254.67805ef0@pumpkin
+> Link: https://lore.kernel.org/r/avG07pmpcLGkq5i-@xhacker
+>
+> [ ... ]
+>
+> > diff --git a/arch/riscv/include/asm/thread_info.h b/arch/riscv/include/=
+asm/thread_info.h
+> > index 523e95c1eedb8..7889ffe8ecc72 100644
+> > --- a/arch/riscv/include/asm/thread_info.h
+> > +++ b/arch/riscv/include/asm/thread_info.h
+> > @@ -61,14 +61,20 @@ struct thread_info {
+> >        */
+> >       long                    kernel_sp;      /* Kernel stack pointer *=
+/
+> >       long                    user_sp;        /* User stack pointer */
+> > -     unsigned long           syscall_work;   /* SYSCALL_WORK_ flags */
+> >  #ifdef CONFIG_SMP
+> > +     /*
+> > +      * Keep the offset and frequently written GPR state on the same
+> > +      * cache line. Match the state width to pt_regs and assembly acce=
+sses.
+> > +      */
+> >       unsigned long           pcpu_offset;
+> > +     unsigned long           pcpu_gprs;
+> >  #endif
+> >  #ifdef CONFIG_SHADOW_CALL_STACK
+> > +     /* Keep both pointers on one cache line for shadow-stack checks. =
+*/
+> >       void                    *scs_base;
+> >       void                    *scs_sp;
+> >  #endif
+> > +     unsigned long           syscall_work;   /* SYSCALL_WORK_ flags */
+> >  #ifdef CONFIG_64BIT
+> >       /*
+> >        * Used in handle_exception() to save a0, a1 and a2 before knowin=
+g if we
+>
 
-On 04/12/26 4:32 pm, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] module: non-freezable fixed msleep(20) drain loop in
->   do_init_module()
-> - [Medium] module: premature idempotent_complete() before drain check
->   and free_module()
-> - [Medium] module: atomic_sub_return() underflow re-enables
->   try_module_get()
-> - [Medium] module: missing acquire ordering in do_init_module() refcnt
->   drain loop
+Thanks for pointing out the syscall_work placement.
 
-Thanks for the review. I accept all four points; they are fixed in v4,
-which follows this reply:
+Yes, syscall_work moves to offset 64 in that configuration and is read
+on normal syscall entry and exit. It also shares that cache line with
+scheduler state.
 
-1) The drain now sleeps with TASK_IDLE | TASK_FREEZABLE via
-schedule_timeout() and polls once a second, so it no longer blocks
-suspend/hibernation, contributes to loadavg, or wakes at 50 Hz.
-2) idempotent_complete() is called only inside the drain branch, before
-the wait. Zero-reference failures and CONFIG_MODULE_UNLOAD=n keep the
-previous post-free_module() ordering.
-3) The base reference is dropped with atomic_dec_if_positive(), so a
-buggy over-put leaves the count at zero instead of -1 and cannot
-re-enable atomic_inc_not_zero() in try_module_get().
-4) The drain reads refcnt with atomic_read_acquire(), pairing with the
-fully ordered module_put() before the GOING teardown.
+The placement keeps pcpu_offset/pcpu_gprs and scs_base/scs_sp together
+in the first 64-byte cache line. Without CONFIG_SHADOW_CALL_STACK,
+syscall_work remains in that first cache line.
+
+The SCS bounds check uses both pointers to check the stack extent and
+end marker. With CONFIG_SCHED_STACK_END_CHECK=3Dy, this check runs on every
+scheduling invocation. I kept these related fields together for that path.
+
+I compared A (the current layout) with B (your suggested layout), using
+the same base, compiler and configuration, with
+CONFIG_SHADOW_CALL_STACK=3Dy and CONFIG_SCHED_STACK_END_CHECK=3Dy.
+The only A/B source difference was the field layout.
+
+Both commands below were pinned to CPU 2. The table reports medians of
+10 measured runs per layout across two independent boots, excluding
+warm-up runs.
+
+Elapsed time in seconds; lower is better. Change is (B/A - 1) * 100:
+
+Command                                                 A (s)
+  B        Change
+perf bench syscall basic -l 100000000   12.5745   12.5700   -0.036%
+perf bench sched pipe -l 1000000         2.6050      2.6100    +0.192%
+
+The observed timing differences between the two layouts were small
+in these tests. Given the scheduling-check access pattern and these
+measurements, I plan to retain the current layout.
+
+Thanks,
+Yunhui
+
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207023553.45=
+91-1-cuiyunhui@bytedance.com?part=3D2
