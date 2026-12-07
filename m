@@ -1,110 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796633283;
-	b=EREDqTJ9eVikLVkEE7IPPqoqZehVxoZIsomQYKSFavrPDTSpOe0BknLBjr5fiFRJu7JN
-	 dq6diNnt8g8/pUZnb7uPMS7y7ZtUOqLdcB6yvnHu8gHqtPkh9/ny7KQ2hW7fJJir0FpCa
-	 FGgEcbP5l2I/Nsfh7wtTfcerYWqJJeTS5XMlJ2GCbn/pvzUEIa07N69QdikZfqd5pehdG
-	 o9PmHQ13IQA5d7ljhVZAltxYNPE1FwZBUPxomZjVJ1GVKihWOrsISlPZZ97wdATlQnynq
-	 zEMYIHmmtEjSkR4vnr0TWXJeNVVXYEYO26XR3N3qDxeDxrMX69ViOygN6K/r/YWDAYQ==
+	t=1796633310;
+	b=Frzvs2WuZ0k4lCBojHhjGSluv77gc1pAUIWT5xuLJdlm0ZLGQF3LeIQdBjjCaTpoBm9F
+	 YxTHPFipIKGg+C27kOcttL9sHmw9aqlPPsdWwFVSuSZlROlpZI6d5c1CX1PHzsnqZ3F6A
+	 Uenll+KwiwHDvlLjoS+VC3GyRAdFeh1sjnvpJ2x6NkPU/3apy51djabHXJ8Y0rzcRJFld
+	 +h/lVMwrUrmBURypjadW8JK3lb8v7P0B9thMv2RLraoLnvYOMQe1ImfrUSgVGz0IvshQk
+	 HYwaJAFRa3ghiwaIo4jwvqgtVAhkbxpJQvcd5wfNDmXK7IcP778aAvXKI2GoIizJmdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796633283;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=XmV6ttF6w3xZdg4zTmaHw5lPl31BTcaqsFjEiNUdQoo=;
-	b=Fuwe3mY8v7EaVDayQoed4FqOMAyI+thY693LTBuxjghiiQFlApfKOaRb7ajSBUweIShd
-	 jPrDTB9MJPnf4bmYVUqgqpa5ixwRuxRsBkF6BVBNUmWEjWDrLyqZOklHRVM9oo7xN+INm
-	 lfb4k5fkDC66TNa3E3A0NUzpYM5Ei83hlUb100/62OXYBuylgrS6LnZblp2LSVmZsK3cf
-	 SI9/C2E1dGTQds+UAqUtY9UcHw26KK3gk0+Xq+LSmMSoCNu01AvuWqXKjq5JIosaKGMAz
-	 W0FKHK++LantyU7QtFFcAPHlyiDzKolainHugQVx9iE834w8lVc13LVlW/DJKlqGh4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633310;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
+	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jTvSMe2WnMr+Wv8PAw58ZI5zcCqbXngUN8fXIi+Vhsk=;
+	b=FtFNV0Newb6BFQK1LTmL5mXQ/7Uf/jGn75lrb9JXfXjrZqYB77yJhvqFSijKiXtKt5A7
+	 9VdY3JMTn/M3wZVO1RV0nf5X+u59NF0bQ70bxcsxPdAyCOA8KjoPgBUqroLs5Zvm/bhsi
+	 U/gURZT1aDAu1qScpw36iucWtIsB4P2xrnhiK8q0VY+jmunmxxQMXTuifxmMCA0+EBVhf
+	 gCWG1+WSgxne3S6IYt1wXOgA7L69tlgxi2JfKvyfp2DzVyNA3EXKlC8FLiP1tfZDKH5Pa
+	 j9usIc9qUkYkSy0JgFIg5kPaNLLMocja13SRAx+nXCouzPhzdzGm2IOpfH5P263dPdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HZirtcz+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AMGVDyk4;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="CuL+/KZh";
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F064606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 08:48:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F064606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB515606A321
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 08:48:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB515606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HZirtcz+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AMGVDyk4
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76k1kL2543430
-	for <sashiko-reviews@lists.linux.dev>; Mon, 7 Dec 2026 08:48:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	XmV6ttF6w3xZdg4zTmaHw5lPl31BTcaqsFjEiNUdQoo=; b=HZirtcz+b1o4cjWr
-	m2RPE6PVcbIKEnpAjKXRJf9x/e4GMHWZS35F7hzmBAlruhdwJcR0udaDQVMAJHl/
-	Yf6Ng14pEp8AGWJHAqTNY1RPMklJR20qEndwmrnz/u/ppoDUpcJGePgTDTrQ7lb4
-	LRzm7hLh+p+WQF19VhSks6DafcxZfm2nCeNGueqC9fP1726D+YcRKL3v6lMQKXQe
-	2XYJ5akqC8yAAYX/iDNJxjBY1/EI1zHYZBkdoR1caIWnG/auGUnnJzbPquN7emAa
-	44UQIpAzmImVmxvmxGcNky7tuPG9ma0nwkhVT/VbvRHKU6awAfpM7TUi/Dg/1j4g
-	cFrI0A==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjtppg7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 08:48:01 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b57ee0749fso2723781a91.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 00:48:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CuL+/KZh
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a357b1c649so1760700f8f.3
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 00:48:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796633281; x=1797238081; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XmV6ttF6w3xZdg4zTmaHw5lPl31BTcaqsFjEiNUdQoo=;
-        b=AMGVDyk4msL0+NKvQIp5sKneLK0DAKdcgVtuef/06IHfPlGuJxIGuNo8SaTFzHkBb1
-         hyXkr362T2TbSygxDT1twEKFtRFdqZge7efgTl5f/W8GA6sXIpolvjyiI4hGqamUCBtC
-         xD48ufayZryZ4FyT9abp5MzrQD5f6NiYV3DjdsIAJeiNkzCJ39Ftsl/azwDED/LydDZp
-         wAJ0Y/2iyR9tBUmRX8D/kQqwGzmWXNnR2jeMKGYb5GM1s14NH6UnM2UM45u3UEAlXZsK
-         iHfyXiuLubfTyHJuVQqkbsFa8X4Bwff2NmzkcQn8KdAZVFpvEKt1LWcglgPBdqr0Rp60
-         uLzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796633281; x=1797238081;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=linaro.org; s=google; t=1796633308; x=1797238108; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XmV6ttF6w3xZdg4zTmaHw5lPl31BTcaqsFjEiNUdQoo=;
-        b=vdIVFAUJNbL66Ttxn4GDfr93iIpu5VWpwLAlQI1pqPFq/oRcfvxOIjsNsuuP8B02Q9
-         349iUz02en0Y2d7956lIB7+pra0rLjw5YefXzUH/1KhuUTDMXm3SSgv+d/DcVcZbtXIo
-         iepRGwTZ0JVMZblSI8No/F4od+7S1hJXJo3iMLo+TtQfz+IMILcRm2WFN5GT29I7iLJp
-         HR5sMCRlRjYGiibTrG2QaTWQhMJdb+dPvZ1yivG9WHzN7fQJrlPHpPWVezbujtdhLk+E
-         mDPTb6UoTPk/9c0TpkTiUig62daKtudtXJsfggrTuaJeO4iLnmTPEEZa12Es26XDbpBd
-         H8cw==
-X-Gm-Message-State: AB4q+uESO52/VIIJCUiM0rdU5pIwsSnzDqB92vczVSnoFfR3lip1Blhk
-	5Z65E/OMV6x/Sr8o3wtJtfyz4NpVw4ImurO/KpZI0GFu4tzA5cvh1pngKc4Cva0Xe9juCv5CsV3
-	CJqGvfGtwDzvPQHGKhRfq710DyyM5UkCNxNhFGXJGJFnUi9A5F3jMC2SRLA9kGRbeJEuh4Qy1u+
-	IdkmU=
-X-Gm-Gg: AZFdTZfeRxIZG4BvG32C/WkP1ztGoLaRVNh0x8QDLTv9xR3Xn6rYFbJ9mLdhqg/tW5Q
-	Rxs+4uzJtpPBdaABg4YfJBr207wmp7bVxSXK01sWDjq3+fa3aN/KsjUwFjqmmbBmsy+6JtY8bXs
-	yesSryjiM5fRE6BrzTEHoWl5lzG2yYMxmJlphN1vcbtf/0XfMU8OKKdTqwbMkgeSe7q1vLbOKqP
-	VmeiGzu+lI2iyaFQEV8DZ/AcArRS6BuGuo2tko2mUDRdbClpLKACK6tDraxTNrQlTxlk+LbZCf+
-	yWlWCyCCWQ0CtN272MEqLbVvTX2GNfIRnMCxwI+I24FFsNInxJYHM/i33oKFlMNzI095p9mLBIN
-	r+C5IaWYnG2xAhnt+yKiIzigYWsjNLX0w5fbdXhqLeLpIEUwfzOeYntcxLFBfIQOkkKotDaLk8b
-	PFMsEt2BiW4hKRFDdT7TPHpbHv1VrETeyzRQ==
-X-Received: by 2002:a17:90b:1844:b0:3b1:bf11:c65 with SMTP id 98e67ed59e1d1-3b5e0537a12mr8402745a91.1.1796633280876;
-        Mon, 07 Dec 2026 00:48:00 -0800 (PST)
-X-Received: by 2002:a17:90b:1844:b0:3b1:bf11:c65 with SMTP id 98e67ed59e1d1-3b5e0537a12mr8402723a91.1.1796633280404;
-        Mon, 07 Dec 2026 00:48:00 -0800 (PST)
-Received: from [192.168.2.85] (mx-ll-171.5.52-41.dynamic.3bb.co.th. [171.5.52.41])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1341ef1d2sm1738085b3a.8.2026.12.07.00.47.56
+        bh=jTvSMe2WnMr+Wv8PAw58ZI5zcCqbXngUN8fXIi+Vhsk=;
+        b=CuL+/KZhcjqs2zMP7ehUn4nyo7v/oMHp+7Mvf+PNm3PvllFrnJMpbgfott63E4EWNM
+         o7Li3MWpd2xPN5jSkdwzOCIafsvJ8/UiG0/Q/2WW8alvjHW0EX9/12Sbk8GqMvglT41B
+         TDgnoY7/CPTwPd81rq/seuCV5I1U3xgVtnTlL0Dz4SXlDtkZPCPzA2ucwWTm6h9ij7Ul
+         nREsUrR6S8Xxl4o0cJnlUk1A+MwoEv8FNyDZZzrUXmaiZAO5oPzk02bIrXvqvSQtBuYB
+         wuOTgZoLlgeciGmD24k0rMe0DHD4HVZWh86a5CIqc33YBLj6uSP81RZCk9twr7tDrA9m
+         JdPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796633308; x=1797238108;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jTvSMe2WnMr+Wv8PAw58ZI5zcCqbXngUN8fXIi+Vhsk=;
+        b=BR/JlnLi2x0DbwD7fx0e7pF4c13NAoP2IRCARCKed4+0RQsLL1ul85HLJkpGoqN0Ij
+         cP/hjcw45AZwX3VKr3txPWEVndaqabwdRvkmQ6dHDsXnWqhcbdNG7PXW4hcXUBdDjSzM
+         PPt4lkebQNkxr0ff+0HHqo/9A+cBCYSxPtKOSDX1SoMuRfKLeFLb8USwpIlzIZzjV2zU
+         qUWch8V2nmtzuwa5sYUG2lqTBaXljDwOwkCmW5sIsX5+71B+MLLcf1OLzOxOc9gxf2m3
+         ufsRWmy+WEt9Xd4uf+c7CnwJidll93Z0XIp5UuVAnDk9Vpx0THpVp0kedYaY9yN11TfS
+         4d5Q==
+X-Gm-Message-State: AB4q+uGOTSWvUd5e69ijPg31Sfh/FExsnUzPZylNz80xGBn3QI2cXaxN
+	XGpsfTyZjG8SHbIQ+zluxy872DMkSxy9Q8fSc1kmp/ibTJPZ+TIeFq/TLGaDh1dRffrt3IZWmOv
+	nd/SUPwI=
+X-Gm-Gg: AZFdTZeFlREoH8hUGhnTkLD063wjmbji1aYRL6W9hwJonVsEPoP/dLoTrq9poBvnIe+
+	LWzIRQ38yGmFdX32aFT73i+vRwGpXK5k1ewGtSKuI8YG6EhRMgHqzpMRNVQbUWMZlHc1//2tFkB
+	xCSU5KHU+4p5bjhqDydoh37hhQq7mNIC8dDq+A30EYKB1UUsfWZ+wEjMVmYsmks5JkNj5xMOW3B
+	oCaW75SvnxQFVWK5Udb9ZAPSBunxaVkPes4J6MMXrmWnG9T2F9qtoQOfKSzHgxBLhiT2VCu8vRr
+	jJIQTCs2aEpBMedmH5YmeolnrmIgITyLAjprdvAAX6lYHcGGbr/IYVQcuUAZ9NlVNjr58Go9cvE
+	FCGoLABVzZcHvgVp4Fv1HnSTE8Sgy0z8AJsjI5hK/LSfvSYypnzovrZql8QPduiHCWp1s3fq3s+
+	po/GC+l+qbZ2JELOpYjwGuNmdmBVEKK7PR2vb10wu2epKYhIQY/tdQ/ocIzr2TJ0gllyoym2jvk
+	wdz4FXjZ8Yd2Xe3/uk+8CP//xtgqn0I5kZW/T7ueZ+oKBlxo/AWUsD8El51JZADL/wto5RMxsGC
+	SkWWbYms6GwFm6XthCC+HBv0v4IWcUpoJA2G4aQfK0siKkO6mnpRU4uar2c5h6WsGVrrib5e3oa
+	hsWlt8Q==
+X-Received: by 2002:a05:6000:2907:b0:491:fd47:5df3 with SMTP id ffacd0b85a97d-4d1e291c0ebmr18636750f8f.7.1796633308109;
+        Mon, 07 Dec 2026 00:48:28 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:d450:3fe:c800:52b4? ([2a01:e0a:106d:1080:d450:3fe:c800:52b4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad151sm22279975f8f.15.2026.12.07.00.48.26
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 00:48:00 -0800 (PST)
-Message-ID: <81493247-8102-49fd-8e55-91a8d78cfec2@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 09:47:54 +0100
+        Mon, 07 Dec 2026 00:48:27 -0800 (PST)
+Message-ID: <379aed9b-f6cc-4b66-ad54-257aaffccc09@linaro.org>
+Date: Mon, 7 Dec 2026 09:48:26 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -115,137 +94,261 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/8] drm/msm/hdmi: Add support for PM OPP table
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v3 16/19] ASoC: qcom: lpass: enable the right codec_mem
+ clock when usin LPM memory
 To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-        linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
-        vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
- <20261207-drm-msm-hdmi-eliza-v2-4-844fad3d958d@oss.qualcomm.com>
- <sashiko-outbox-253340@kernel.org>
-From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <sashiko-outbox-253340@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+References: <20261204-topic-sm8650-el2-v3-0-8384ef0ac751@linaro.org>
+ <20261204-topic-sm8650-el2-v3-16-8384ef0ac751@linaro.org>
+ <sashiko-outbox-250318@kernel.org>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <sashiko-outbox-250318@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNCBTYWx0ZWRfXw7XvA++E3CcB
- 4rFj5wq4zEmanQa1OAXBnl3RyaoXGL7+J+Tsh4iS04dlD9yAMM8O+dAIJgzQoLEG7EbhSjgKdsu
- ++sE4OiYdvvjEZFsCGAylPOgVNKPz875QJ+rNTR0tKP7BEegmYzE+J4ukvUocRgWuOiOEQAopom
- g5TM2YlPQ8SSidPfh40Aj7mN/zUwEPo8z4w60/DXMyXPgJg7V5y09owz1wNaCArM7Tpas0dqFHP
- we9uisnrJeEU7FQtNsMCb2ytx1Nja3Wy2LYVbEZRf3/1q2QgXQHYk8iymDOExdtr6Hx3XfJr5bR
- hVthWWGyGbCdVGT++qm+egtarsAd5Zj5/sBgH98Z5KEQ5iVrlcko6DC2zRRGIEp+bBjcppPiuwk
- OoExkh3qDf31TtWS+A7uBAO3nuS3s1aM2C4cI/Nz+UeRg8e+R88h1pLcDzu+bNPl/XL6Xo+Wft5
- VVO4S+bvSEHm9Wo6fdQ==
-X-Proofpoint-GUID: VpwlvultA0eqQ9OmoAyoTzrorY8AH_kP
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNCBTYWx0ZWRfX/98YHoKAnZu6
- jS6wwTTPQaWLCqBx55+UyiwdKGRVNCrZsbI+bI1vgKCM/9aey3Zh1P/zLD/QFmdWCSVngLoUED2
- wD2Ufa97YCTyVj97GJLmP3cPoonKPcg=
-X-Authority-Analysis: v=2.4 cv=c4U+0h9l c=1 sm=1 tr=0 ts=6b1672c1 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=xlTNmU7augWXnt7T9n0q3A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=CSO7eA40MHfkX17a4eQA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-ORIG-GUID: VpwlvultA0eqQ9OmoAyoTzrorY8AH_kP
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 phishscore=0 suspectscore=0 impostorscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 bulkscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070024
 
-On 07/12/2026 06:18, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
+On 12/4/26 18:28, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
 > issues to consider:
-> - [Medium] drm/msm/hdmi: leak OPP vote on error in
->   msm_hdmi_clk_prepare()
-> - [Medium] drm/msm/hdmi: ignored dev_pm_opp_set_rate() error in
->   msm_hdmi_clk_prepare()
-> - [Medium] drm/msm/hdmi: unbalanced clk_disable_unprepare() in
->   atomic_post_disable()
+> - [Medium] ASoC: qcom: lpass: NULL from lpass_cdc_dma_mem_clk() leaves
+>    LPM unclocked
+> - [Medium] ASoC: qcom: lpass: u32 underflow in
+>    lpass_platform_allocate_lpm()
+> - [Medium] ASoC: qcom: lpass: CPU DAI ops read LPM offsets before
+>    allocation
+> - [Low] ASoC: qcom: lpass: duplicate CODEC_MEM_HZ_NORMAL macro in
+>    lpass-cdc-dma.c
 > --
 > 
-> commit 9449dbb5b148ba1908675275afe1569fadbaf3aa
-> Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> commit 4b0fca2ecbda976a26705ce49717ef7e307a8203
+> Author: Neil Armstrong <neil.armstrong@linaro.org>
 > 
-> drm/msm/hdmi: Add support for PM OPP table
+> ASoC: qcom: lpass: enable the right codec_mem clock when usin LPM memory
 > 
-> This commit wires up PM OPP table support for the MSM HDMI driver using
-> the "extp" clock, replacing clk_set_rate() with dev_pm_opp_set_rate() in
-> msm_hdmi_clk_prepare() and dropping the OPP vote in
-> msm_hdmi_clk_unprepare().
+> This commit adds lpass_cdc_dma_mem_clk() to select the codec_mem clock
+> matching a DMA buffer's LPM offset, updates the codec DMA DAI ops to use
+> it, and enables the LPM memory clock in the MI2S CPU DAI startup and
+> shutdown paths for non-core LPAIF ports.
 > 
->> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
->> index 760d4721b2015..655ca0598eea9 100644
->> --- a/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
->> +++ b/drivers/gpu/drm/msm/hdmi/hdmi_bridge.c
+>> diff --git a/sound/soc/qcom/lpass-cdc-dma.c b/sound/soc/qcom/lpass-cdc-dma.c
+>> index d7f85a4f9d999..291c929360435 100644
+>> --- a/sound/soc/qcom/lpass-cdc-dma.c
+>> +++ b/sound/soc/qcom/lpass-cdc-dma.c
+>> @@ -213,8 +215,9 @@ static int lpass_cdc_dma_daiops_startup(struct snd_pcm_substream *substream,
+>>   		break;
+>>   	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
+>>   	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
+>> -		clk_set_rate(drvdata->codec_mem1, CODEC_MEM_HZ_NORMAL);
+>> -		clk_prepare_enable(drvdata->codec_mem1);
+>> +		mem_clk = lpass_cdc_dma_mem_clk(drvdata, drvdata->wsa_lpm_offset);
+>> +		clk_set_rate(mem_clk, CODEC_MEM_HZ_NORMAL);
+>> +		clk_prepare_enable(mem_clk);
+>>   		break;
 > 
 > [ ... ]
 > 
->> @@ -30,9 +31,10 @@ static int msm_hdmi_clk_prepare(struct drm_bridge *bridge)
->>  
->>  	if (hdmi->extp_clk) {
->>  		DBG("pixclock: %lu", hdmi->pixclock);
->> -		ret = clk_set_rate(hdmi->extp_clk, hdmi->pixclock);
+>>   	case LPASS_CDC_DMA_WSA_RX0 ... LPASS_CDC_DMA_WSA_RX9:
+>>   	case LPASS_CDC_DMA_WSA_TX0 ... LPASS_CDC_DMA_WSA_TX8:
+>> -		clk_disable_unprepare(drvdata->codec_mem1);
+>> +		mem_clk = lpass_cdc_dma_mem_clk(drvdata, drvdata->wsa_lpm_offset);
+>> +		clk_disable_unprepare(mem_clk);
+>>   		break;
+> 
+> [Severity: Medium]
+> Can lpass_cdc_dma_daiops_startup() and lpass_cpu_daiops_startup() read
+> wsa_lpm_offset or mi2s_lpm_offset[] before lpass_platform_allocate_lpm()
+> initializes them?
+> 
+> asoc_qcom_lpass_cpu_platform_probe() registers lpass_cpu_comp_driver before
+> calling asoc_qcom_lpass_platform_register(), which is where
+> lpass_platform_allocate_lpm() runs.  Because qcom_snd_parse_of() points
+> link->platforms->of_node at the CPU node, a rebinding or concurrently
+> probing machine driver can bind the card and expose PCM devices before the
+> LPM offsets are assigned:
+> 
+> CPU0                                CPU1
+> asoc_qcom_lpass_cpu_platform_probe()
+>    devm_snd_soc_register_component()
+>      snd_soc_card_rebind()
+>        ... -> snd_card_register()
+>                                      snd_pcm_open_substream()
+>                                        lpass_cdc_dma_daiops_startup()
+>                                          reads wsa_lpm_offset == 0
+>                                          clk_prepare_enable(codec_mem0)
+>    asoc_qcom_lpass_platform_register()
+>      lpass_platform_allocate_lpm()
+>        wsa_lpm_offset = 16384
+>                                        ... -> lpass_cdc_dma_daiops_shutdown()
+>                                          reads wsa_lpm_offset == 16384
+>                                          clk_disable_unprepare(codec_mem1)
+>                                          <-- wrong clock disabled
+> 
+> This leaks a prepare/enable reference on codec_mem0 and triggers CCF
+> underflow warnings on codec_mem1 (or codec_mem2/codec_mem3 for MI2S ports).
+> Allocating the LPM offsets before registering lpass_cpu_comp_driver would
+> close this window.
+
+
+This is a pre-existing issue, that needs to be fixed in a separate patchset.
+
+> 
+>> diff --git a/sound/soc/qcom/lpass-cpu.c b/sound/soc/qcom/lpass-cpu.c
+>> index 8b005a87d4088..a68ca4d4d63c7 100644
+>> --- a/sound/soc/qcom/lpass-cpu.c
+>> +++ b/sound/soc/qcom/lpass-cpu.c
+>> @@ -82,25 +82,57 @@ static int lpass_cpu_daiops_set_sysclk(struct snd_soc_dai *dai, int clk_id,
+>>   	return ret;
+>>   }
+>>   
+>> +/* LPM memory clock of the MI2S ports using a non-core LPAIF, NULL otherwise */
+>> +static struct clk *lpass_cpu_mi2s_mem_clk(struct lpass_data *drvdata, unsigned int dai_id)
+>> +{
+>> +	unsigned int port_id = mi2s_port_id(dai_id);
 >> +
->> +		ret = dev_pm_opp_set_rate(&hdmi->pdev->dev, hdmi->pixclock);
->>  		if (ret)
->> -			DRM_DEV_ERROR(dev->dev, "failed to set extp clk rate: %d\n", ret);
->> +			DRM_DEV_ERROR(dev->dev, "failed to set OPP rate: %d\n", ret);
-> 
-> [Severity: Medium]
-> Should msm_hdmi_clk_prepare() return ret here instead of falling through
-> when dev_pm_opp_set_rate() fails?
-> 
-> If OPP lookup or required-opps scaling fails, ret is overwritten by
-> clk_prepare_enable() and msm_hdmi_bridge_atomic_pre_enable() proceeds to
-> power up the HDMI PHY and enable HDMI TX without the required domain
-> voltage corner or pixel clock rate.
-> 
-
-No, that's not a fatal error.
-
->>  
->>  		ret = clk_prepare_enable(hdmi->extp_clk);
->>  		if (ret) {
-> 
-> [Severity: Medium]
-> Does the error path for clk_prepare_enable() leak the OPP vote set by
-> dev_pm_opp_set_rate()?
-> 
-> When clk_prepare_enable() fails, msm_hdmi_clk_prepare() returns without
-> calling dev_pm_opp_set_opp(&hdmi->pdev->dev, NULL), and the
-> err_clk_prepare path in msm_hdmi_bridge_atomic_pre_enable() does not call
-> msm_hdmi_clk_unprepare().
-> 
-> Because HPD holds a runtime PM reference (and genpd restores cached
-> performance states on runtime resume anyway), the shared domain rail stays
-> pinned at an elevated voltage corner while HDMI is off.
-
-ack
-
-> 
->> @@ -62,8 +64,10 @@ static void msm_hdmi_clk_unprepare(struct drm_bridge *bridge)
->>  	struct hdmi_bridge *hdmi_bridge = to_hdmi_bridge(bridge);
->>  	struct hdmi *hdmi = hdmi_bridge->hdmi;
->>  
->> -	if (hdmi->extp_clk)
->> +	if (hdmi->extp_clk) {
->>  		clk_disable_unprepare(hdmi->extp_clk);
->> +		dev_pm_opp_set_opp(&hdmi->pdev->dev, NULL);
+>> +	if (!is_lpm_mi2s_port(drvdata, dai_id))
+>> +		return NULL;
+>> +
+>> +	if (drvdata->mi2s_lpm[port_id] == LPASS_RXTX_CDC_LPM)
+>> +		return lpass_cdc_dma_mem_clk(drvdata, drvdata->mi2s_lpm_offset[port_id]);
+>> +
+>> +	return drvdata->va_mem0;
+>> +}
+>> +
+>>   static int lpass_cpu_daiops_startup(struct snd_pcm_substream *substream,
+>>   		struct snd_soc_dai *dai)
+>>   {
+>>   	struct lpass_data *drvdata = snd_soc_dai_get_drvdata(dai);
+>>   	unsigned int port_id = mi2s_port_id(dai->driver->id);
+>> +	struct clk *mem_clk = lpass_cpu_mi2s_mem_clk(drvdata, dai->driver->id);
+>>   	int ret;
+>>   
+>> +	if (mem_clk) {
+>> +		ret = clk_set_rate(mem_clk, LPASS_CODEC_MEM_HZ_NORMAL);
+>> +		if (ret) {
+>> +			dev_err(dai->dev, "error setting lpm mem clk rate: %d\n", ret);
+>> +			return ret;
+>> +		}
+>> +		ret = clk_prepare_enable(mem_clk);
+>> +		if (ret) {
+>> +			dev_err(dai->dev, "error in enabling lpm mem clk: %d\n", ret);
+>> +			return ret;
+>> +		}
 >> +	}
->>  }
 > 
 > [Severity: Medium]
-> Can this trigger an unbalanced clk_disable_unprepare() on hdmi->extp_clk?
+> Does lpass_cpu_daiops_startup() silently leave the LPM SRAM bank unclocked
+> when lpass_cdc_dma_mem_clk() returns NULL?
 > 
-> msm_hdmi_bridge_atomic_post_disable() calls msm_hdmi_clk_unprepare()
-> outside its if (hdmi->power_on) check:
+> of_lpass_cdc_dma_clks_parse() fetches codec_mem3 with
+> devm_clk_get_optional(), and lpass_cdc_dma_mem_clk() returns NULL both when
+> block 3 is assigned without codec_mem3 and for any offset >= 64 KiB.
+> lpass_cpu_mi2s_mem_clk() conflates that NULL with non-LPM MI2S ports, so
+> startup succeeds without enabling a clock; lpass_cdc_dma_daiops_startup()
+> has the same issue because CCF helpers treat NULL as a no-op.
+> 
+> Subsequent CPU or DMA accesses to the unclocked LPM bank can fail silently
+> or trigger a bus fault.  Returning an ERR_PTR for a missing LPM clock or
+> validating that a backing clock exists in lpass_platform_allocate_lpm()
+> would catch this cleanly.
+
+This is a pre-existing issue, that needs to be fixed in a separate patchset.
+
+
+> 
+>> diff --git a/sound/soc/qcom/lpass.h b/sound/soc/qcom/lpass.h
+>> index 3a37bf9926457..9e18606ef3b89 100644
+>> --- a/sound/soc/qcom/lpass.h
+>> +++ b/sound/soc/qcom/lpass.h
+>> @@ -30,6 +30,8 @@
+>>   #define LPASS_CDC_DMA_INTF_FOUR_CHANNEL		(0x0F)
+>>   #define LPASS_CDC_DMA_INTF_SIX_CHANNEL		(0x3F)
+>>   #define LPASS_CDC_DMA_INTF_EIGHT_CHANNEL	(0xFF)
+>> +#define LPASS_CDC_DMA_LPM_MEM_BLK_SIZE (2 * 8 * 1024)
+>> +#define LPASS_CODEC_MEM_HZ_NORMAL		153600000
+> 
+> [Severity: Low]
+> This isn't a bug, but lpass-cdc-dma.c already includes lpass.h and still
+> defines its own CODEC_MEM_HZ_NORMAL with the same 153600000 value.  Could
+> lpass-cdc-dma.c drop the local macro and reuse LPASS_CODEC_MEM_HZ_NORMAL?
+
+Good catch will do
+
+> 
+> [ ... ]
+> 
+>> @@ -292,6 +294,24 @@ static inline bool is_lpm_mi2s_port(struct lpass_data *drvdata, unsigned int dai
+>>   	return false;
+>>   }
+>>   
+>> +static inline struct clk *lpass_cdc_dma_mem_clk(struct lpass_data *drvdata, u32 offset)
+>> +{
+>> +	unsigned int id = offset / LPASS_CDC_DMA_LPM_MEM_BLK_SIZE;
+>> +
+>> +	switch (id) {
+>> +	case 0:
+>> +		return drvdata->codec_mem0;
+>> +	case 1:
+>> +		return drvdata->codec_mem1;
+>> +	case 2:
+>> +		return drvdata->codec_mem2;
+>> +	case 3:
+>> +		return drvdata->codec_mem3;
+>> +	default:
+>> +		return NULL;
+>> +	}
+>> +}
+> 
+> [Severity: Medium]
+> Can an undersized LPM region in DT cause u32 underflow in
+> lpass_platform_allocate_lpm() and pass out-of-range offsets here?
+> 
+> sound/soc/qcom/lpass-platform.c:lpass_platform_allocate_lpm() {
+> 	...
+> 	if (drvdata->codec_dma_enable) {
+> 		drvdata->rxtx_lpm_offset = rxtx_cdc_dma_lpm_offset;
+> 		rxtx_cdc_dma_lpm_offset += LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
+> 		rxtx_cdc_dma_lpm_remain -= LPASS_RXTX_CDC_DMA_LPM_BUFF_SIZE * 2;
+> 	...
+> }
+> 
+> When the DT LPM region is smaller than the codec DMA allocations (for
+> example, under 32 KiB for RXTX with WSA enabled), rxtx_cdc_dma_lpm_remain
+> or va_cdc_dma_lpm_remain wraps around and bypasses the subsequent MI2S
+> capacity checks.  That passes out-of-bounds physical addresses to memremap()
+> and io_remap_pfn_range(), and feeds out-of-range offsets to
+> lpass_cdc_dma_mem_clk().
+> 
+> Checking the remaining size before each codec DMA subtraction would prevent
+> the underflow.
 > 
 
-Pre-existing issue
+Good catch will fix this
 
-Best regards,
-Krzysztof
+Neil
