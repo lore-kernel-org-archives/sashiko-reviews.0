@@ -1,67 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635827;
-	b=iu564vgmVVv+D96g+N4k7XPl/4hspib+ApnnBJuYDRG2f2UJa9CwWaS0c7/IIGpeQEZF
-	 fy748iITiep+vaWZynjAelK9+9cPqBXXqfsFyG7TQMXHGiLNOkVvs5IqDXhdrMO99jEWw
-	 jdF5LeAXteQu5tYl87PIR99L7s79zX+mYfHhUncjTnl5AJ61zPFlnd29hGHS3iKQfnVtD
-	 EdMaQRRakWP46nTJ5Ygll46YmAl70aRTzWZhfHXQe2v1+65BBNkM7nJPEr38GtPSccLwi
-	 QJ9WPg2zwy1ZBkiZcNKKEE8L2T94puGMcqyXAHRhUbcLtRn+yHaQ5oxKuRS/IZldz9Q==
+	t=1796636951;
+	b=xGk05/FIqCQn/Ty2lL3yIkyK9kGXMhpzYdEtxE0gU9VI2OCSR6RtClCYEuMKh0Vj0q+1
+	 OZ7eMfKH46y6zw74X1QJelPSwBy9tsElCl0g1910I8gVBD+P/vrfF3C9W1ChJdcsmhTuy
+	 QHJTyg9BdHNkUSxgDJTPXlCvM+XPeFsWUoya0FvyhUgTjk+qEAixr+kfMdjNQLFHwglTQ
+	 yBFqGocugf9Hhfoo5ZlwW3E37H2vp9oB3KLSglXRXrkF5BRSA5wADc/pRVy6XzTxFC8rr
+	 7QFDi+fiaNCADlVJt8tAE9vf5i7aGUxkvUeRhvNc2u28UpG7Wno/qJNdbQRTTvTuBFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635827;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DUG1V6g4i1wnxhUpFTMO8w1mvN9iDWzdes0qs1Mib0c=;
-	b=UFvmP+ckKiR7LZ4SosueJ4c1gSBy1iIUu5CtqUy5p6kBEW5kk1BJkbSg9bbv8l9XM4ad
-	 n45T7EWQww3M03QB5McFTg8EjIQfjGnjDBwGcmikmPnNUI+iF7WqD4Gz/UMFZNdEDOcRV
-	 TjFoAoJGHhjD99G0ryzAQ/Z3N5NzcilYmlbBLoPcrcPzaSjbskYzMk4pVCTfZndXw8lE7
-	 tXdOedE/OVF7OW7XiJxKaNyrIOl1hXsYpCGRXiqPYi1c1i/Ih1MdwSigXvdHxp2hwowRe
-	 5PS6LsAHuG+OwGd3/8TON1w7D2+Tkrf86SPKwhMnmtKGdVIdf2LOONdjpuzQRrEz8YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636951;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=M6QW6HiOB7xRBoY+xMUAgdK4m+Gmp5TQQgNYkJ6GUK4=;
+	b=CbAMUf55Y88k8NhunQYhMqhtxA1Bwf3//ICavuXmwkrtJntP1+wtTRLPFelfmGHFfehT
+	 yl4vzTB2FP5V7PFq3qvGHUQh6yh83ryB7N/pQfA1U8auMdY9uMG5pLMsdmwKTjsByCQvD
+	 v/Hb7ZeWtZWFgiMAzCr90FKeD4KIJk38a1gSA953Vggl1nMHKuuvmfQhVcuvBRMW66lCq
+	 xQe7BuWEkJ26QBoCcw/GEzd5mY3NjtuxX9gKRNoM3w6rAF2SjisQWrn6mwiCplWvHYqah
+	 eOH7nfLuUKVj+J3b/XYtisYyVI7nyXewn2b/bnXfxBGqQv7s6TmFnXMplErI7liJz8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RzUqOrBR;
-	arc=none smtp.remote-ip=91.218.175.163
-Received: from mta0.migadu.com (out-163.mta0.migadu.com [91.218.175.163])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IVa1RPZP;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 896B3606A697
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 09:30:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 896B3606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0782606A683
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 09:49:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0782606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RzUqOrBR
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=so/DOnNx0ToX4otxrOtXMpoO0fOoSRQzhdkUcfyKsaA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796635823; v=1; x=1797240623;
- b=RzUqOrBRrPaoI0Udf14NOsrcr9mU7p354bym5oAXlwNXie6fOhIaE5rBqG9McK56TI+y7w4F
- SUdFRsX//eDPsqxaN20HfYBhtpLhp3tEYAGc70M5VPeFQaJip5oTDIH+HVRPxiT8ht61a5bew2C
- hEri4GDtPcdwQ1omCLa9LoVs=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 34db76eb0ebc4b43;
-	Mon, 07 Dec 2026 09:30:21 +0000
-X-Mizu-Trace-ID: 34db76eb0ebc4b43
-X-Migadu-Flow: FLOW_OUT
-From: Mengmeng Zhao <mengmeng.zhao@linux.dev>
-To: sashiko-bot@kernel.org
-Cc: dri-devel@lists.freedesktop.org,
-	linux-ext4@vger.kernel.org,
-	media-ci@linuxtv.org,
-	nj.shetty@samsung.com,
-	nvdimm@lists.linux.dev,
-	sashiko-reviews@lists.linux.dev,
-	tytso@mit.edu
-Subject: [RFC PATCH v4 09/13] iomap: don't fallback to buffered io for dma-buf iterator
-Date: Mon,  7 Dec 2026 17:30:12 +0800
-Message-ID: <20261207093012.186688-1-mengmeng.zhao@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-243800@kernel.org>
-References: <sashiko-outbox-243800@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IVa1RPZP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796636951; x=1828172951;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=M6QW6HiOB7xRBoY+xMUAgdK4m+Gmp5TQQgNYkJ6GUK4=;
+  b=IVa1RPZPRoUPx/b3lYeyTh9bqj/FgHit4fG5b+nbYsfC/BEU7le1suk/
+   NeFHUXdfsIoy1HUzK6ZyB4kTlSuwedSe0p3cJyf0BAHGBfukXOu74OVq4
+   W0izJzgocJO/K2gTU44ApA3kdX20S9HzXnsuP4e8Ivk8XipPmEwrF2Sa5
+   wAg4/u4c2I7pawpVrm9P0wn3FETGd5GTXYWTUW60E1gF63Ce6A89VjLUe
+   w9OO61ErJSfC90JR9g0FdqVLWiaRgAz3z/HQ+zl/SQMpWIOVChK1U/JBy
+   G9fYv4H3OgpXUWEfuvBelaPTPGgS9KLCSt1uCE36pkEmbsDRx3PwIQmvB
+   A==;
+X-CSE-ConnectionGUID: b04RyD4aS5iTsh8Q98Pu0A==
+X-CSE-MsgGUID: 5QR/rtStQiOajmeJdsVnzQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5466407"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5466407"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 01:49:11 -0800
+X-CSE-ConnectionGUID: UZrV9Qi7Q0uY+/9B5ql8+Q==
+X-CSE-MsgGUID: Jsb3Tp5rRea8b4+dY/63xw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14952161"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa007.fm.intel.com with ESMTP; 07 Dec 2026 01:49:09 -0800
+Date: Mon, 7 Dec 2026 17:37:32 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Peter Fang <peter.fang@intel.com>, kvm@vger.kernel.org
+Subject: Re: [PATCH v3 7/8] x86/virt/tdx: Enable the quoting extension
+Message-ID: <axZ+XDsUQmdH/Y/q@yilunxu-OptiPlex-7050>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-8-peter.fang@intel.com>
+ <sashiko-outbox-250464@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -71,86 +79,31 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-250464@kernel.org>
 
-From: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+> [Severity: Medium]
+> Does tdx_ext_mem_setup() need to flush dirty KeyID-0 cachelines before
+> passing newly allocated extension pages to TDH_EXT_MEM_ADD?
+> 
+> Enabling TDX_FEATURES0_QUOTE makes ext.required_pages non-zero, activating
+> tdx_ext_mem_setup() after config_global_keyid()'s wbinvd_on_all_cpus().
+> It allocates fresh pages with alloc_contig_pages() and passes them to
+> tdx_ext_mem_add() without clflush_cache_range() or wbinvd_on_all_cpus().
+> 
+> Both config_global_keyid() and tdx_clflush_page() flush KeyID-0 cachelines
+> because hardware does not guarantee coherency across KeyIDs.  Unless
 
--ENOTBLK tells the file system to retry the write as buffered I/O.
-A dma-buf iterator has no pages, so it can't fallback. Return the
-real error instead.
+This is not the case anymore.  The flush turned out to not be needed by the
+final TDX HW. A patch is fixing the historical misunderstanding:
 
--ENOTBLK from the file system's iomap_iter_next_fn callback becomes
--EOPNOTSUPP if nothing was transferred, while a partial transfer still
-returns its progress.
+https://lore.kernel.org/all/20261015191710.3632302-1-rick.p.edgecombe@intel.com/
 
-Only files with a dma-buf I/O tag reach these branches.
-XFS and ext4 add the tag in the last two patches.
-
-V2: remove mapping -EBUSY to -EAGAIN under dma-buf, which will trigger
-ASSERT failure and an infinite loop in xfs_file_dio_write_unaligned.
-(sashiko review)
-
-Signed-off-by: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
-Reviewed-by: Li Wang <liwang@kylinos.cn>
-Signed-off-by: Anuj Gupta <anuj20.g@samsung.com>
-Signed-off-by: Nitesh Shetty <nj.shetty@samsung.com>
----
- Documentation/filesystems/iomap/operations.rst |  4 ++++
- fs/iomap/direct-io.c                           | 12 +++++++++---
- 2 files changed, 13 insertions(+), 3 deletions(-)
-
-diff --git a/Documentation/filesystems/iomap/operations.rst b/Documentation/filesystems/iomap/operations.rst
-index a5784dee0850..8870ebfcffcb 100644
---- a/Documentation/filesystems/iomap/operations.rst
-+++ b/Documentation/filesystems/iomap/operations.rst
-@@ -519,6 +519,10 @@ Return Values
-    cache before issuing the I/O to storage.
-    The ``begin`` or ``end`` functions may also return
-    this value.
-+   A dma-buf iterator cannot fall back to buffered I/O: a page invalidation
-+   failure is returned as is, and ``-ENOTBLK`` from the filesystem's
-+   ``iomap_iter_next_fn`` callback becomes ``-EOPNOTSUPP`` when nothing was
-+   transferred, or a short I/O if some data was already transferred.
- 
-  * ``-EIOCBQUEUED``: The asynchronous direct I/O request has been
-    queued and will be completed separately.
-diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index 1cd907204501..a8848b597081 100644
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -717,8 +717,11 @@ static int iomap_dio_iter(struct iomap_iter *iter, struct iomap_dio *dio)
-  * the correct total number of bytes transferred; this is essential for
-  * completing partial requests asynchronously.
-  *
-- * Returns -ENOTBLK In case of a page invalidation invalidation failure for
-- * writes.  The callers needs to fall back to buffered I/O in this case.
-+ * Returns -ENOTBLK in case of a page invalidation failure for writes, and
-+ * the caller needs to fall back to buffered I/O.  A dma-buf iterator cannot
-+ * use that fallback: the invalidation error is returned as is, and a
-+ * filesystem -ENOTBLK becomes -EOPNOTSUPP if nothing was transferred, or a
-+ * short I/O if some data was already transferred.
-  */
- struct iomap_dio *
- __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
-@@ -832,7 +835,7 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 					 * the caller tries again.
- 					 */
- 					ret = -EAGAIN;
--				} else {
-+				} else if (!iov_iter_is_dmabuf_map(iter)) {
- 					/* fall back to buffered write */
- 					ret = -ENOTBLK;
- 				}
-@@ -879,6 +882,9 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 	if (ret == -ENOTBLK) {
- 		wait_for_completion = true;
- 		ret = 0;
-+		/* a partial transfer is still reported as a short I/O */
-+		if (!dio->size && iov_iter_is_dmabuf_map(iter))
-+			ret = -EOPNOTSUPP;
- 	}
- 	if (ret < 0)
- 		iomap_dio_set_error(dio, ret);
--- 
-2.43.0
-
+> TDH_EXT_MEM_ADD flushes them internally, later writeback of dirty KeyID-0
+> cachelines could corrupt encrypted extension memory or trigger #MC.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261204182022.324230-1-peter.fang@intel.com?part=7
+> 
