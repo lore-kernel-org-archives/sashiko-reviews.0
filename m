@@ -1,50 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796642099;
-	b=ROb7fHIEmYfT/n0zrPR18f+ZAnaX4HYVQGJL0lNBb32yBMD0wgeIAVBDKS1IIxMGCfa1
-	 xMvb8RVjf347lBYtn0swVo7NTU6ZFyaFAmIgP8k7ax8r5mYV5iU8LkILYpJPCczgsjVQz
-	 8kNoDjbMOdyQCkGnBdaHCVYUmwigC0pBKMyaZAARETWZ8muwoz5qgB90W14+8fgWXOiGF
-	 enkFnG7gUmueruge7JUR+qMedJYHqBVk7IF3NlfEoAng/3UJSY1qzi6qJ1N0nO5OQP0fS
-	 uZADFSWjIzFkUEiGmTgznQk5/jnUZPWAPBvLrle58sS5YkB64NeEcCrEpxQug1GH1Yg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796642099;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=bMJhZO7ru4WszN060gCa+5DHAcXwwwRwhPkcGvVTgiY=;
-	b=d5t8Y9vrtnFyLCHpfte6rT8em9qiqXeY0y9tqJji37RAZGtz7uRSzi+22/GysDRwYH2N
-	 EHSKgr7C47mcSwykULvkcyNu8uvNqFPwPPBnruLQkQgZ9fLvipRCWHb6oK+ObcHuXJ6aD
-	 qGQPTn6R9+lg+z9mfAtcRIv/Lv3BGEC7+0+mvVTxpLlUivsYP0nPDZU2/XZYuonZ1mHST
-	 xSPM3GuEOqNMhyXANGTRflmH7UC+/+dRoqMdmxxwiIpJVX1FdzM9Fj77p67OvndvoXSqE
-	 7VqgbVPsbKxFxgC1vL4uAfjZxTaSrSSsciFC1Q87DnQwVDBtHOOmwixIX9nS6KHaZiw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=GC1J0oim;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796642408;
+	b=yM/sL9olJS5Dk7w0DLIRXk2Wt1GawyVOgdCxTaqtJNa5R0DeWyWSucyGCeredUgPmsIO
+	 yqbq+9mGIDSU4ngr3Rt0Yd8H72Eo2qqjpuGIqp4C0BnKkzOQPWhmTSo3R4RqU0+8CjTvS
+	 LSXIQywUPED9hWwQ91w8HlUXBd9BU06oK1a/DFGQq035qvCm3ZaLmFNnEOEwDMkn50GDJ
+	 uGDL2Fk8KBUzJtd1Arb4hVlLvFQaX3kIA8vdZx4yja9AsZ67aNXgU0EmlL4hQ+2CpNrJG
+	 n9LRTvce9j8M7h6a1jHY07yr5onh0dK2OTVAzDNjsRq/+YzeMaied/M4f1kpErqM/kA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642408;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=Ul6ZIaATC5JRvvVYC6yHdImJFUf2bmmd8RjDIv0fCZc=;
+	b=be/balgUC1hYMcUfpO2YWq1pziAS/IINwV0lifzcpQkBsbAFlhOVH4X64AFmZ84LYEbJ
+	 /e1k1lGpu2WGHj92LUNDItoDDp4O39QbGbpChkSW4/JwcSlZdzEzvy6byr/ky6E6+RXoq
+	 xksvfE0T8Jo3MmSBiOCscZUCafspoShHk4pAJXbx2PVwK+NYhNFoPCO9W0VXrvW2w81zG
+	 RRmO5MXzpMZ+fCeXIA/U6cHje9Q7cn4MF/jRS2Q22mYx6L5QlHq8QmaUlnccP7S2Fqw13
+	 gJzd552W6p+n4EeapUZcm4J2C8ULMEg7TYW80USTHvSDZw2/Gg/i5GYsJQKnm+JhIXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MdXhW9V7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 367AA606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 11:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 367AA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48201606A330
+	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 11:20:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48201606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=GC1J0oim
-Received: from [192.168.0.43] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 5F61E448;
-	Mon,  7 Dec 2026 12:12:12 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796641932;
-	bh=VK4ip+R8ltd4Yr11Gdl8AtCj4Mx18tJIJTZzGzKZysE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=GC1J0oimA4e2CAsoeMp2SBPnJx5Utez/BAvkvaAcno7nBnzoNRNMoxye83fD5zxuB
-	 jFvzMVkb5Ow/uWm1n7vXZl8A+hK0nuzYNjHvENxkph35pDfIbt3sItOTLVlwnqegmh
-	 CwDR+pzGXXvMHBP15DrLKlKFLm+9sgqGJ5+n2n0U=
-Message-ID: <dd534620-b68f-4d7f-8af1-2d01fb92de9d@ideasonboard.com>
-Date: Mon, 7 Dec 2026 11:14:51 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MdXhW9V7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796642409; x=1828178409;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=Ul6ZIaATC5JRvvVYC6yHdImJFUf2bmmd8RjDIv0fCZc=;
+  b=MdXhW9V7nyy/LQKLCuwFh0CbegSKB7vWjMlMWUe6CBLou7WFZ47Px442
+   eA26oCWuNrLDjAMQ6Y4FkWLHLvl6vRUpJTObHyYi3NCB9S9kHiygNufc1
+   5VD3hJ41itLATuH9e1tLA6SukEvnGlEyYfsE8lgG9Y1W2xIKtaUH4rsyL
+   +AKgmLAScWo6d+QpCoivFRComLwF/xkEUxlB7bCSrE1+fmRy9IxHn6cxv
+   tepF/s+8hNtIQm0DBinEcyEw1GjhKfck25btDPYNka7hVf5nWWCfkH+O4
+   cSC9tzC1QaFZGDg6eg/2Nz5X+V/u7vV8MrS+90xpbMj+dsOg+3oA0ZJjH
+   g==;
+X-CSE-ConnectionGUID: VeyZCP1AT+awKnoeVZ7rCQ==
+X-CSE-MsgGUID: x5/lVy9EREqhm8b8g9K7SA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5559983"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5559983"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:20:08 -0800
+X-CSE-ConnectionGUID: JBTIB+qJQCu9wFwtzZS8jg==
+X-CSE-MsgGUID: RayQ0PegTliP5yINHztE3A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14938335"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by fmviesa002.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:20:08 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 03:20:07 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Mon, 7 Dec 2026 03:20:07 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.58) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Mon, 7 Dec 2026 03:20:06 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wUtSNlvc1Hh9v6/rrFtwoICX9zoOiG1b1OmpsAorEZ5EvI1eSAjXHtppDI3+5G+g/v+V2MaVCW6vuMRWchfq2JErLcDa0xHBjAXIF1MCz3BtprUEqX+rxxswgXgRlN4AENu05DYh9lUMZ/xUd5Hov0SwrHZkuOOA8P+2SpPiTMOIbHyz8gkveLykskCtgXdj+73S5dDlX+xvVr+jcRsNATmWoEVsEy6wwrdH0muc0vtclq5GcqokCEEiJD9cgUWWO6Tn9NmM15U4zJLDGEqqj9b6noZ3K3bgInZEydSFL+0ZTi8asRIwal16lvSzCoCGKtxaRYJ3wnG0piOwaRXbDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Ul6ZIaATC5JRvvVYC6yHdImJFUf2bmmd8RjDIv0fCZc=;
+ b=Z7PRsNcd93QA0eG+OA9wHq4ayPXjKGekH5zG+dwSYcLsT95jkY2oT7xoJgZaIh17C/jNKzYBoVfH8a7Rsy+v0Cp/PlpNzK4Lc1Tv3dRFUpux47TmGwPG7E4nVYd/OOULLfSqiYqxuPZ8XoHjDbYJi9gONUf5cUtvfGrU0nhr+vMkL/nJmzoIW0C3AOhv5VoEjoqvft5b+0GpY72BNFiAt58jr6uQ0wa2BMs/rGWyI2h/JZPzGFG7RJryozlAw3O+tkEfc64faGrNgqpdYWtJjH55zKo+nl61/WL5zTXtKXve5SazNWJKp+uMfMg7MCOAjpBQtQsj1i89zbGYPpViCA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8) by IA1PR11MB6267.namprd11.prod.outlook.com
+ (2603:10b6:208:3e5::8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 11:20:03 +0000
+Received: from CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
+ ([fe80::1696:c90e:60af:a0cd%3]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 11:20:03 +0000
+Date: Mon, 7 Dec 2026 03:20:02 -0800
+From: Peter Fang <peter.fang@intel.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <kvm@vger.kernel.org>
+Subject: Re: [PATCH v3 6/8] KVM: TDX: Document KVM_TDX_GET_QUOTE
+Message-ID: <axaWYtACzElbMbV8@intel.com>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-7-peter.fang@intel.com>
+ <sashiko-outbox-250434@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-250434@kernel.org>
+X-ClientProxiedBy: SJ0PR07CA0011.namprd07.prod.outlook.com
+ (2603:10b6:a03:414::15) To CH3PR11MB435924.namprd11.prod.outlook.com
+ (2603:10b6:610:34a::8)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -54,130 +132,130 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm: cma: Pass ACR_FLAGS_LAZY to
- alloc_contig_frozen_range()
-To: sashiko-reviews@lists.linux.dev, Vlastimil Babka <vbabka@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan
- <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
- David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
- <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, hughd@google.com, kieran.bingham@ideasonboard.com
-References: <20261202-lazy-cma-allocation-v1-0-af432f823fbd@ideasonboard.com>
- <20261202-lazy-cma-allocation-v1-2-af432f823fbd@ideasonboard.com>
- <sashiko-outbox-248086@kernel.org>
-Content-Language: en-US
-From: Dan Scally <dan.scally@ideasonboard.com>
-In-Reply-To: <sashiko-outbox-248086@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|IA1PR11MB6267:EE_
+X-MS-Office365-Filtering-Correlation-Id: 55af65e9-cf5d-4fe6-c358-08df54540a49
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|11063799006|4143699003|6133799003|3023799007|18002099003|22082099003|10067099003|56012099006|261028144727099003|261102123227099003|261026121527099003|261026140227099003|261022075727099003|261021121427099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: j8C4EaXMNtdq1KYH8uQFB2qP1V+RtBGnWQO6hKwwi72bf4Ya8kY49eSuQWPyEVMFEHGqwH2SF6pnHRm3bDgv8j50u9lBsOef6bDE5jG5pmqSj9LkaPlbn/qMPln5gT1JsiNIXqS5f9g5Z7DUR39B0WUEalOg6gWqUVDRxzd4BtS8tIbqTzGrQ9pTcmNuSaUwaFFbwZFTWp51WPYUYiicT7t7eqz+hETK+W84Rl7f06slpy36vkvZfNREvAnxHo2o94AbHv+3jgci01PBQDrh2K2PMUE9ngAynR+edW8bCi1jQ16kGR9oUyhQHIRpb3jZo3p6MGl0sag8aJydDRuW6BgEaAba0WT7GDshvkp7YZ0SImyYxpBcWSz3bAXvKu71sRBfTToC3joUOjdBIXhNZ7L7gy5WK28aHjLCPUaXyGHFE4uxcvK03IQY4BpxXiU+Y1x8YOqFeKP+y4kbERLMPQNqrjIdo8Xh1h8Q/zVO1GChZlh00DdhWvHb9h0OS08ON4nnKAftsL8sWFWDMgTkXkQv94PeePA/MZomXZ8co9WSIAuoTQITzvQuCFxj5ZdHuwLQAFWqVDv+K/hX/+eTZRVbv0HkaED5q0dximJ1aDB1ZjmmBoghTFtHp6ewF4WK/7kKn/cSeCHwZk2wmwP+GQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(11063799006)(4143699003)(6133799003)(3023799007)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021121427099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?ofQY8PFSYMx58355G+sFVWCaC/7YtAt/q1rOPQ3NIUr1f3hhpkWew/it1n9P?=
+ =?us-ascii?Q?E6yJSBF2nYLpT66/Dlovdu7Yge8PhS8+JuL3DH7RiDke3SLP4i/Y4qOZA0Vd?=
+ =?us-ascii?Q?EOfrFELPeyrDzgDVDEEWInnBgYFsUVwtvUQ01foZ99oD02BsjmsMmBtJ/N5j?=
+ =?us-ascii?Q?TYqamgyC6oKzDvKvR1fvSqllbBXGY6L4U89ftv8MqZ6b4SA/cmi0rZyCMyKN?=
+ =?us-ascii?Q?h+akQn/0tDJzt48TwSgVR6Sesh+A6ga1ql6ctVoGQbCIEjQenAqsQ9s5Rhqi?=
+ =?us-ascii?Q?mnlz/7ElZ9SD3hkA0CPr5nS4jS9GYySPrTTzqqKS7JDTxLsQ67wNmEj5lBYt?=
+ =?us-ascii?Q?hCuZBaaUmGiMa4RX2Ex0ynyeArKScETZTV5wJxtWirpG35qWDXNb14NhYAh+?=
+ =?us-ascii?Q?W0hPosSk1d3C7fXn80c/VVcHqDXITEE2M0nJqOrXNsVm18LuBQdvqweGVD89?=
+ =?us-ascii?Q?fCt9hWLwC49IZHabfSlaJQXH8c+33LJJggoMVJS/mzoWsL0EOgdrh/C784Xg?=
+ =?us-ascii?Q?OAJ1pk7JcA6uKFf6/LtUYd3VrC8FpPS9Hh59pnDLQPV3hEwb521lH43L/xrS?=
+ =?us-ascii?Q?YGSrCqeXXwHOT6XW4oHriOELVGrooNB5rcTlxSXLfN1WNwZzUgSuNRptU/d4?=
+ =?us-ascii?Q?Nd8R8ySGn12UHccBXzmkS66fJhHs0/oI0T04gh4w+1wp38QHIHruSkLrcPTN?=
+ =?us-ascii?Q?Wh4oJ/VmnKM7UgG0XEjIMJ3keXDxVIbKl7ZAw5Q3rBTyeP3fS2WTQEy+mfQY?=
+ =?us-ascii?Q?vqk94JF1Cu0o16Nl8PtcyYtkrGzB43fFy/o0d+iK38RlNjsZM3TvIU/1LcUx?=
+ =?us-ascii?Q?/uc7LDc1k5keeqEkuKfiTdWXLPZkpiWe644m2Tj8ycv8sqjGIpjkb0/F02CN?=
+ =?us-ascii?Q?DUZpt38RBxwzPCThqVvORakBvTDkLdR28i2nLgdkLmKLp9zIpkxPxBN3LDin?=
+ =?us-ascii?Q?MrI1PPN5SjTecTx05IHDeLBC2CaI+u+nbGIn5yLVmTrFZW2/m/Ynm9ay6yT5?=
+ =?us-ascii?Q?BtqdqwXKvgZ6VrLTxKKAM7aTdAs0MKpI20dY7akLxJsThknLN0y5xFNXCigt?=
+ =?us-ascii?Q?u1z48csRBcaE6BDnsZZyd50Dag3/RZCSXcA1KbkaoBB5n6WF6dirCzjqQTZC?=
+ =?us-ascii?Q?ROMmbvu5+klUm9dxEOla6QJyMRLM2Jhq++/K0DjEJUKN3P/fIUJrbh29I6wN?=
+ =?us-ascii?Q?t9/kz7mZR8Wgr0I3wDdwK90rwTqX8nGZF+bzjyXRSr8fjnSRhEB6FRl7hPmD?=
+ =?us-ascii?Q?Q8L1EBlMi5iYw4nXEXbyGTxK0E+Vr8JJt2zfD1tHIGlNRrsyXqir8o6lmwXQ?=
+ =?us-ascii?Q?T+dJ4Sd5aJ8VRL3+kl1le5Ev8FZJSh97D7FIuSJj4EnUD+Lken6Hxsvnu800?=
+ =?us-ascii?Q?ioLq4qUUrsG/tCSwfjZLjE6f9JW9KofrQaCODbcO3ATOTRoWECXbDACjqIvr?=
+ =?us-ascii?Q?6IVlqSOWaWMFyXAHeekHq+takmEqUSLSNaPPKtAmXzRzmntxLJgrmxUJe9h4?=
+ =?us-ascii?Q?UYolYLTdpl0K86NDMN7VfI0Mt05Xj++AjNmmje7iRIObaXAg5dB07EBteyXS?=
+ =?us-ascii?Q?CBv2WH5DkKHjfL+n/rrF5b1yRiFn9JLbz4DJJ1nwR2mY7k2skPVhTXxTduDx?=
+ =?us-ascii?Q?RMj7iuo91uAN5FICrt9hHQCC7i6J/84VUQqwojCyqQdU1gfT3XE64TflZiDM?=
+ =?us-ascii?Q?fg+Pkl79BLlJgMyvAdCxunQXYu9TBm2fK6nrifvyFNm0tpC5KSQwv+lTl93y?=
+ =?us-ascii?Q?//Yfc3TNjQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: nBiOjR73OB+F9jwnpSbtt6iPHulry/mSnAezxYrl1mdLV7fMFcTx2mVazKBfTa2LXJPNv71WE0M8JQ9oEY58utZchc6siVb2mqs39iOqYEAeiNIyK3C7ltRFfZ4nwSHv/meb6gnMZJWtdADY4xjdK1hRRBFiDOtaCTPno/6tuOKtlHL88D7G6XbF0+O+TXToikdAFCu02WGaVmus6LUmGfIBApc8a8EdtR6pVT3R2UHasENtL9TbCW/Q1AbIcPdZhi2H9Bp2ZmMRNCJU/roOuLcFV9gsh4DAPZqRNXceRVssfNheGUoU3W5vQC53VbXWpfLZ0tMzinUTlPDGrarXog==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 55af65e9-cf5d-4fe6-c358-08df54540a49
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 11:20:03.7286
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xInJIFOVL+c4bZPPQyfh49it5rwXgA2t9YbTR1aItlR/XcS4ZzXcFN8NxplCNqRe48hxuBz5C290yNT60tNoxw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR11MB6267
+X-OriginatorOrg: intel.com
 
-Hello all
-
-On 03/12/2026 15:14, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] mm: cma: migration thrashing in cma_range_alloc() on
->    ACR_FLAGS_LAZY pass
+On Fri, Dec 04, 2026 at 06:36:39PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] KVM: TDX: KVM_TDX_GET_QUOTE misdocuments hw_error as must be 0
+>   (out)
+> - [Low] KVM: TDX: KVM_TDX_GET_QUOTE quote_buf_size minimum not enforced
+>   in code
 > --
 > 
-> commit bff27908fdd0da13045bbc4d2d80382f106a9a63
-> Author: Daniel Scally <dan.scally@ideasonboard.com>
+> >  
+> > +KVM_TDX_GET_QUOTE
+> > +-----------------
+> > +:Type: vm ioctl
+> > +:Returns: 0 on success, <0 on error
+> > +
+> > +Generate a DICE-based Quote from a TD Report.  @report_uaddr points to the
+> > +TD Report, and @report_size is its size.  @quote_buf_uaddr points to the
+> > +buffer for the Quote, and @quote_buf_size is its size.  On success, KVM
+> > +writes the Quote to the buffer, and the size of the Quote to @quote_size.
+> > +This needs to be called after KVM_TDX_FINALIZE_VM succeeds.
+> > +
+> > +@report_uaddr and @quote_buf_uaddr must be page-aligned, and @report_size
+> > +must not exceed the size of a page.  @quote_buf_size must be at least the
+> > +quote_max_size reported by KVM_TDX_CAPABILITIES.
 > 
-> mm: cma: Pass ACR_FLAGS_LAZY to alloc_contig_frozen_range()
+> [Severity: Low]
+> Does tdx_td_get_quote() actually enforce that quote_buf_size is at least
+> quote_max_size?
 > 
-> This commit reworks cma_range_alloc() to attempt contiguous allocation across
-> the CMA range with ACR_FLAGS_LAZY first, falling back to a second pass
-> without ACR_FLAGS_LAZY if the first pass returns -EBUSY.
+> tdx_td_get_quote() clamps quote_buf_size to max_quote_size with umin()
+> and only returns -EINVAL when it is zero.  A smaller non-zero buffer is
+> passed to tdx_quote_generate() and may succeed or fail with -EIO, while
+> larger values are silently capped.
 > 
->> diff --git a/mm/cma.c b/mm/cma.c
->> index 0c97aadcfea40..22a9c203cafb9 100644
->> --- a/mm/cma.c
->> +++ b/mm/cma.c
->> @@ -706,9 +706,10 @@ static void cma_debug_show_areas(struct cma *cma)
->>   	spin_unlock_irq(&cma->lock);
->>   }
->>   
->> -static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
->> -				unsigned long count, unsigned int align,
->> -				struct page **pagep, gfp_t gfp)
->> +static int __cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
->> +			     unsigned long count, unsigned int align,
->> +			     struct page **pagep, gfp_t gfp,
->> +			     acr_flags_t alloc_flags)
->>   {
->>   	unsigned long bitmap_maxno, bitmap_no, bitmap_count;
->>   	unsigned long start, pfn, mask, offset;
->> @@ -766,7 +767,7 @@ static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
->>   		spin_unlock_irq(&cma->lock);
->>   
->>   		mutex_lock(&cma->alloc_mutex);
->> -		ret = alloc_contig_frozen_range(pfn, pfn + count, ACR_FLAGS_CMA, gfp);
->> +		ret = alloc_contig_frozen_range(pfn, pfn + count, alloc_flags, gfp);
->>   		mutex_unlock(&cma->alloc_mutex);
->>   		if (!ret)
->>   			break;
->> @@ -786,6 +787,21 @@ static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
->>   	return ret;
->>   }
->>   
->> +static int cma_range_alloc(struct cma *cma, struct cma_memrange *cmr,
->> +			   unsigned long count, unsigned int align,
->> +			   struct page **pagep, gfp_t gfp)
->> +{
->> +	int ret;
->> +
->> +	ret = __cma_range_alloc(cma, cmr, count, align, pagep, gfp,
->> +				ACR_FLAGS_CMA | ACR_FLAGS_LAZY);
->> +	if (ret == -EBUSY)
->> +		ret = __cma_range_alloc(cma, cmr, count, align, pagep, gfp,
->> +					ACR_FLAGS_CMA);
->> +
->> +	return ret;
->> +}
-> 
-> [Severity: High]
-> Can the ACR_FLAGS_LAZY pass thrash page migrations across the entire CMA
-> range instead of failing fast when movable pages sit in per-CPU LRU batches?
-> 
-> In __alloc_contig_migrate_range(), ACR_FLAGS_LAZY only skips
-> lru_cache_disable() while still running the full pageblock isolation,
-> reclaim, and 5-try synchronous migrate_pages() loop on every candidate window
-> in cmr->bitmap:
-> 
-> mm/page_alloc.c:__alloc_contig_migrate_range() {
-> 	...
-> 	if (!(alloc_flags & ACR_FLAGS_LAZY))
-> 		lru_cache_disable();
-> 
-> 	while (pfn < end || !list_empty(&cc->migratepages)) {
-> 	...
-> }
-> 
-> When a window contains a folio queued in a per-CPU LRU batch,
-> alloc_contig_frozen_range() still migrates all other LRU folios out of the
-> window (or retries migration 5 times if the batched folio is file-backed and
-> already has PG_lru set) before failing with -EBUSY. Because
-> lru_cache_disabled() is false during the lazy pass, migrate_folio_move() ->
-> folio_add_lru() and folio_putback_lru() also place newly migrated and
-> put-back folios into cpu_fbatches.lru_add without PG_lru set. If those
-> destination folios land in higher unisolated MIGRATE_CMA pageblocks, later
-> windows in the same lazy scan fail test_pages_isolated() on the folios it
-> just migrated, and when bitmap_count > mask + 1, advancing start by mask + 1
-> repeatedly re-isolates and migrates overlapping windows across the same
-> un-drained folio while holding cma->alloc_mutex.
+> Either tdx_td_get_quote() should reject quote_buf_size < max_quote_size,
+> or the documentation should state that quote_buf_size must be non-zero,
+> should be at least quote_max_size to guarantee the Quote fits, and is
+> capped at quote_max_size.
 
-Hmm, ok, perhaps alternatively we might use the flag to attempt an allocation via 
-alloc_contig_frozen_range_noprof() that skipped __alloc_contig_migrate_range() entirely...which I 
-think would mean that allocations would become much more likely to fail but could still succeed 
-through the "fast path" as long as none of the pages in the given PFN range needed migrating.
-
-That does perhaps make the change less valuable as a whole though given Hugh's series should 
-supersede it...does anyone have a view on whether it's worthwhile?
-
-Dan
+This is enforced by the TDX module. It returns an error if
+@quote_buf_size is less than its maximum quote size. KVM makes sure it's
+non-zero so that kmalloc_objs() doesn't return ZERO_SIZE_PTR.
 
 > 
+> Also, tdx_td_get_quote() rejects non-zero reserved[27] in struct
+> kvm_tdx_get_quote with -EINVAL, which is not mentioned here.
 
+Rejecting non-zero reserved fields with -EINVAL is common KVM practice.
+And looks like this is not usually explicitly called out.
+
+> 
+> [ ... ]
+> 
+> > +- id: KVM_TDX_GET_QUOTE
+> > +- flags: must be 0
+> > +- data: pointer to struct kvm_tdx_get_quote (in/out)
+> > +- hw_error: must be 0 (out)
+> 
+> [Severity: Low]
+> Should hw_error be documented as an in/out field that must be 0 on input
+> and returns the TDX SEAMCALL status code on output?
+> 
+> tdx_get_cmd() returns -EINVAL if cmd->hw_error is non-zero on input.
+> tdx_td_get_quote() -> tdx_quote_generate() then writes the TDH.QUOTE.GET
+> SEAMCALL status code to cmd->hw_error (returning -EIO on failure), and
+> tdx_vm_ioctl() copies it back to userspace.
+> 
+> Documenting it as "must be 0 (out)" could mislead userspace into not
+> zeroing hw_error on input or ignoring the returned SEAMCALL status on
+> -EIO.
+
+Hmm... "hw_error: must be 0 (out)" is how this field is documented in
+other parts of this doc. Maybe this could be a future cleanup item.
+
+> 
