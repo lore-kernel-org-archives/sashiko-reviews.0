@@ -1,99 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796744187;
-	b=LgLAsOclr7mP01rboPzSVTVSds3zjzokSs1JLcvJPMXjAiUod1lTBhlbyh/PTB5E0a8r
-	 7qp8emSgkFU/Sm0A7NLqlZvAmecza2DniGM8UCUhPz4b0mVNqA+qOCnqqFlJPLbFg5ssL
-	 pyOjkcC4D8ks1PRplUCr/2RtdO5quE8cUk7abtcjqz7s++sUxGcqqgSjUxzEQOUCFPkPA
-	 egRZ9Pj5TGeBdRANimkHt+A/WQWmhMlooTyJS0pfX1xA0Iu4o9orTQO0V1TfQJRJevH8F
-	 m7k9qt4Y1uCPfyru3QUBeH4uq5wQ9B46msG4bMgBlA2BZKuo0etcgn0eO7yZIIDPdRg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744187;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=e1+QkID5N5c/pPTyO0688jViSubQaFhTNE9NfYZKEdE=;
-	b=zoKBztmrmB+FbtlM219kznk4YLTJCPNGuo/iGfMPuMAZunM3CG1xJG+XT7GWUxkxPWSQ
-	 qEny7GZb3njPELSWQJHFWmuFautH0gT+C4yy8c6h0DCKWKrYHJDp+WwG/5D/qCQLxT5mv
-	 xL4IpFdMAzFXA8b9XbOWaXCDhFLFZD9NVSzzEgX8MOfprUf2UmutaJPcdZRd/Kj7bnr1s
-	 kf1jZoUhBhxaEgCxeqTFifnZjhWiPDG6BB1vDyD4/8pMhdVuGYGSaDwLV24vee7Fx+06q
-	 Ukmxss8gnDzZaVrttPFqewcbSYEHflJZYY6Zq8qKvHDnhRjcaCX+Lq1uV/NmK2gE55g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aDq0kbJC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796744557;
+	b=QdiI+6EeRd53i5exPxcW9pS36OW3wC8ZQdlobkrHTv2rTgDC8M3OsJ8Bb5hmTKeJ/iJk
+	 yl50e+XCpqHwqdMNbrCoIKUxphnu0u8lkOPyEN7lq4EPw5CI7Eh9Apa31+vtVa9CncN8V
+	 d+hUWq0SADKibMvX3Rwb4t/Wbj5T92AYkGcvQaHrhzDuFfsWBme3RYL5iHWVw76LBRuwq
+	 SYFBF+/lrAVg6nCU116cn7o9PNgobYVW752htTGtQYvS+Ts36Pw/C6GLcPxEfX9AKIUQK
+	 G+ogBfmO3rrrJwx9eeLZdEav7w+XKEKsGdtEypdbMOHpwtoZnYjKX17KCrcn5YzH25g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744557;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=FGQ+Zu2sqD9C2RZhhNC+cJ3JrFbgamRkjCKQdWrB6oE=;
+	b=zR7tAuY3LiIQZrics3VUb4nn5qrkcxfqiWXI63YWFH9kw/q+vuf3Oxh9VI78wzIHRTda
+	 ot7Cvs8aTq6MBK5s69D+bklfS1xM44+1/u4886aOfkSQ0LE7g6uwb62d1TT6uiqPndzne
+	 odjG+oN0Xfu0CZZn6V7V3Y4DTxXlsx61O3BPjWdUXadrNLuJPjX2SF6xgaoU6fnhI+4nu
+	 4et+NWOUmItsghVmiTKhjllawWlQCWx9zn4Dbgzjm7Nz1Sl3012ADwB4S1+feua4k/19e
+	 4HXuxMF0he8hAemHZYDe13aYavqynUf/mCkQsBK7yDnjdnotkZOIHYi5MMdoVqpXesA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=LXSltwiT;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9CA2606A335
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 15:36:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9CA2606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE3F606A32D
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 15:42:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFE3F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aDq0kbJC
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e18dfa8957so2089403b3a.3
-        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 07:36:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796744186; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MyPApUG7/JDu/WWm8K9OBi9RtY3oBmc7hqvmphwfC4aiGs4ZfOo+1/j4ZmWbdhRA5X
-         PkS1TY2FvGWVp/6/F+vKAaKwFq4uLflp85p5oiZIbRfYDhGaLu/XGrNEpI9DW0S+OtyD
-         p4aCkaYcc+TnzrRMeYtfcl9H9pFKNP/ZreghtlpY7d5eIPRfmso4MUZuIYdqsVqu7XHr
-         iyc/gvoE5FYwbG2j7+Fm5qMyvONXbU3CrlT7a8PzKn0f/eYDRHoN89MZs8pqSqrYcDhO
-         ZjSo/NbQLZEc0N7s2rECdD6L/WTWSwji83JIXF8+6SFUtefVFWR2Kl8IhwCXzhrVLrWm
-         np/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=e1+QkID5N5c/pPTyO0688jViSubQaFhTNE9NfYZKEdE=;
-        fh=ijNoQzbxgLTLLqgfASdC//+eEiCrNmPtwcRZ+PsKcd4=;
-        b=Ux7CpdS830F6O/ym3UkXWuDJxkFfi6OpTPr2SzNrnWfGidcw+K7tCYjMAP/D8M/xXt
-         GhAs+z9OreDwrqDfjdnYebiKs1COrotPPofIpRHh53v1OHNpHWKq3wXJWdkH++5S9bDR
-         Oi22NknABfolbDZp1rvEZxvDUZu95I36J4dz8Q42b2683caFSnxK4jCPPVOGydclePie
-         uusPY2DbOeoUhKbywEyM2rMo3fQSb4eEqQeeTlWxoIKiIzIzoWA9hzgSXp0V/bcZM/DB
-         Q2um3rgc7qRthznABUr/5NlvBnVQpkLqTPU4tSXmd7E1y6sSsx1tbNY3a6s1Pkb5/ssw
-         PzjA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796744186; x=1797348986; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e1+QkID5N5c/pPTyO0688jViSubQaFhTNE9NfYZKEdE=;
-        b=aDq0kbJCL/P0eX7xPSxJIRH9ZhxaVPzw8E6KFYU+abmeqG8HKDLKHBVmuXcEFMZj5k
-         7xMnmRbC6JIH4YnQOCRCsAzeI6iDIu3Y3uod1IUqN2X0BnN6iMv6AUcdAr3KXwjy9S/y
-         xFOGMrziS1vESlfR/clLXvsSOhFdQ3Lf7zkYgnMEvB3PYoJKx8L+fiS2BJAg7G+OsjxP
-         zv6cblnyxIoxkmmZMpdOV3qe+koqpV40ia54LNhC81neCe6xoW9g8dGiazxG4U4XGWYI
-         ix1BOoPBcT3BKGl5HgTSPX4E4Fto4Q2LYg/7XBtjLlEHLPo8+sBOL6uql2ur758m8g6q
-         Vssg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796744186; x=1797348986;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=e1+QkID5N5c/pPTyO0688jViSubQaFhTNE9NfYZKEdE=;
-        b=NBBGywLXHxWPn7VWQdYYwRqH5cDBIMPu401hqmUe9lkrjtnixz78AKzuC2CR157G8w
-         KqliotdKMou/c7V2yZnwYDbsTzspFhEvjk5SbP576113kOWHwQqhriTVUVBoaBrkZ6CJ
-         iYSzdmfy72mX1DvOXf0pUzV+BGP6JIIbFECOEjeq9HeIadCa4EFKcIDnfhtzffFHDau+
-         x6W+QRFA8UjDjpynu9iKNN6LfFNp9vwycs2lbtBPnRdW/RgxPzV85Jfxq8w+qC/3gYAr
-         qMVTiWjLh0LXF2u17qmLaOd7z3wROa2S3FyZkAczmyPGlhJdu4ukHClU0/xAl/S92A4c
-         TczQ==
-X-Forwarded-Encrypted: i=1; AL+hErFckLeY4PHLdU4KR2SpLl0a870HgaeK0A5NJ/0DAgipbgaroMcdTSv+MliERn+kgPn/YXcjRROaHPCnsOrdfl0=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+vws7IRHMUzjVljfWoimro5GORtql4SBj+kBHkenb3CE/OROmr
-	PISuU4KLrXpDDGuVoppn8wSDZmeP4RE9PudjKjtAJD/jMw17xXp+5fXVko7ang2p3CE14m9EG3D
-	XOeND9FheBIOY7aduQCPM2G5ExjnSNzY1bEHY
-X-Gm-Gg: AZFdTZcqWg7viDJ6Amj23akxOLio6q8/TntA/Cloc5NUIHEVO/Yg5XFHpIir28fjipV
-	jldbDCaeLhPv99FfdMff7GOQXk4IePBweTq1X0JoWbMEHvVlcJVSmpZZQ84FHtNMXv110gFxsgS
-	piUIxJvgEVh0en4BPEXVNqVVRY3n9qr0198i9rCWS3WyWMiFZjNqsZzBba4//tVx5wkxIVM97+I
-	OkFK5qphWstb7sww0UFS97wRMn88qJ0ZUYcck4QFroYF1mOvPJE5v9ZB7hoga/Jb9gFJU30pdXr
-	bL0ZST9/yoVQM+Dj62kqWS+gFl0+ahn7DJ6s21RK8pwoPd2mmx+KrMTJJZ6OfNcBQtIyiIfxUJG
-	EtRMJ56gZHDYTjL/8twuc0rmwA7+dHMldbK5yWGOKPGtl7JqOceRJZXkyJdRc9QRYkt3IsMc=
-X-Received: by 2002:a05:6a00:909b:b0:8a0:3ed7:93a3 with SMTP id
- d2e1a72fcca58-8de2d32fc75mr13590191b3a.29.1796744186156; Tue, 08 Dec 2026
- 07:36:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=LXSltwiT
+Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
+	by cmsmtp with ESMTPS
+	id arzRx9xEeV16IaxKuxtbms; Tue, 08 Dec 2026 15:42:36 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id axKtxbAWLdTimaxKtxm51E; Tue, 08 Dec 2026 15:42:35 +0000
+X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b18256b
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=b_zwnIMIX-BX9lMkDBQA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:To:Subject:MIME-Version:Date:Message-ID:Sender:
+	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=FGQ+Zu2sqD9C2RZhhNC+cJ3JrFbgamRkjCKQdWrB6oE=; b=LXSltwiTmXFM
+	6/LsNiWaGW07jPrXOrKqjuxYLlww3tQX34KJcDUCTsHN8zOS6Lmdua6hxMrIaULixJqNkLu5nPX+N
+	IAyrRpbuSu8uznPClga+xa04IieyZwI4EgQK5DeBEV787pqkUt+Yf7zAE23oVn0LwXmKmrbaiGtRK
+	EvzTMzUiHyV3RemDdRQSJ3E/Tw/ESSr3OQJR9nembB75APcmSChrsVhnFxubvMTYZ8ugmBEzj70eB
+	HPfdl0MhfhFa4iaQf72IqgPhHVXEVu9Do+YqyC3JZGq0nYR/KlIvw+Zzb62pf1c9Dda+pKlIAA3VP
+	KcL0zQXZKWcio0XTXoCuRg==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51994)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xaxKs-0000000039o-3pqs;
+	Tue, 08 Dec 2026 21:12:34 +0530
+Message-ID: <d118f8df-119f-453c-b71e-143b7c75fa0e@roeck-us.net>
+Date: Tue, 8 Dec 2026 07:42:33 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,64 +75,158 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1794315350.git.allen.lkml@gmail.com> <717bb0b82658f1dd800f6b1bc06b9cf283f77361.1794315350.git.allen.lkml@gmail.com>
- <sashiko-outbox-207180@kernel.org> <avt4PU04jy8a4e_i@SMW015318>
- <CAOMdWS++nM+r8G+YUj-hk48KKvYH23yv2f-4X9C5F6n+KZqJ+w@mail.gmail.com> <awALJBGCtHvZuJnh@parshuram>
-In-Reply-To: <awALJBGCtHvZuJnh@parshuram>
-From: Allen <allen.lkml@gmail.com>
-Date: Tue, 8 Dec 2026 08:36:10 -0700
-X-Gm-Features: Aa3M54qnqU2GXvxTmiA_nbwvMWbCRrosU61gwXvJEOe77wpgZptQlpZfdY5G19Q
-Message-ID: <CAOMdWSKeZf3kJh_7nYmSWEPn1gei=5z0SC+_54eWHO8=twvwyg@mail.gmail.com>
-Subject: Re: [PATCH v4 02/33] dmaengine: back channel BH helpers with WQ_BH
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Frank Li <Frank.li@oss.nxp.com>, sashiko-reviews@lists.linux.dev, 
-	dmaengine@vger.kernel.org, Frank.Li@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] watchdog: dw_wdt: Guard shared IRQ handler during
+ system suspend and resume
+To: sashiko-reviews@lists.linux.dev, Lee Jones <lee@kernel.org>,
+ linux-watchdog@vger.kernel.org
+References: <20261208125014.4059679-1-lee@kernel.org>
+ <20261208125014.4059679-3-lee@kernel.org> <sashiko-outbox-256570@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-256570@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xaxKs-0000000039o-3pqs
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:51994
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 38
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfJY0prJwlWSNLlBP02J9n1hvICMDZDxtdftMoDPFLpI51zr2Yb1Wr7P2y/Gn4NnaWf6PyysKX5apKYrf4Hdz3RGR98RDrOYhYsNF4eOqXqL4pipvNyjK
+ MJ0Ttg8Pd5FGNSSh3z2L+1NchdNfW5KmUT/BzLV7XVyyQXOEwnLkjYIAY00x4BaWzINzi0SzCti4LEz5qF5BCyi5D+oyHaatmgXm+tR2CkYfnzXZr0YY4mIA
 
-> > > > Can dmaengine_kill_bh() return with chan->bh_work still queued on the
-> > > > workqueue?
-> > > >
-> > > > Unlike tasklet_kill(), which holds TASKLET_STATE_SCHED while waiting for a
-> > > > running tasklet to finish so concurrent tasklet_schedule() calls cannot
-> > > > re-queue it, process_one_work() clears WORK_STRUCT_PENDING_BIT before
-> > > > invoking dma_chan_bh_entry().  When flush_work() runs while chan->bh_work is
-> > > > executing, insert_wq_barrier() places the flush barrier on worker->scheduled,
-> > > > ahead of pool->worklist:
-> > > >
-> > >
-> > > Can you check this one?
-> >
-> >   I have a fix which I am validating, and will post it in a day.
->
-> Thanks, I would like to pick it for this cycle...
->
-> There are few more sashiko issues on drivers, can you look at these as
-> well please
->
+On 12/8/26 05:06, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] watchdog: dw_wdt: missing I/O barriers around
+>    dw_wdt->suspended
+> --
+> 
+> commit a8cced468daa973ee72cdd7b9809dc38dd998a79
+> Author: Lee Jones <lee@kernel.org>
+> 
+> watchdog: dw_wdt: Guard shared IRQ handler during system suspend and resume
+> 
+> This commit tracks suspended state in struct dw_wdt so the shared
+> dw_wdt_irq() handler avoids accessing registers while the watchdog is in
+> reset and unclocked during suspend and resume.
+> 
+>> diff --git a/drivers/watchdog/dw_wdt.c b/drivers/watchdog/dw_wdt.c
+>> index b9a34857810b5..65829e4d48b3e 100644
+>> --- a/drivers/watchdog/dw_wdt.c
+>> +++ b/drivers/watchdog/dw_wdt.c
+> 
+> [ ... ]
+> 
+>> @@ -363,6 +365,10 @@ static irqreturn_t dw_wdt_irq(int irq, void *devid)
+>>   	struct dw_wdt *dw_wdt = devid;
+>>   	u32 val;
+>>   
+>> +	/* Pairs with smp_store_release() in dw_wdt_resume() and error path. */
+>> +	if (smp_load_acquire(&dw_wdt->suspended))
+>> +		return IRQ_NONE;
+>> +
+>>   	/*
+>>   	 * We don't clear the IRQ status. It's supposed to be done by the
+>>   	 * following ping operations.
+> 
+> [ ... ]
+> 
+>> @@ -416,6 +429,12 @@ static int dw_wdt_resume(struct device *dev)
+>>   
+>>   	dw_wdt_ping(&dw_wdt->wdd);
+>>   
+>> +	/* Flush posted MMIO writes before unmasking the shared IRQ handler. */
+>> +	readl(dw_wdt->regs + WDOG_CONTROL_REG_OFFSET);
+>> +
+>> +	/* Pairs with smp_load_acquire() in dw_wdt_irq(). */
+>> +	smp_store_release(&dw_wdt->suspended, false);
+>> +
+>>   	return 0;
+>>   
+>>   unprepare_pclk:
+> 
+> [Severity: Medium]
+> Do smp_store_release() in dw_wdt_resume() and smp_load_acquire() in
+> dw_wdt_irq() actually order the MMIO accesses against dw_wdt->suspended?
+> 
+> The smp_*() barriers only order normal memory, not device I/O space.  On
+> RISC-V SMP (where snps,dw-wdt is used in k210.dtsi), readl() ends with
+> fence i, ir, which does not order against subsequent memory writes, and
+> smp_store_release() emits fence rw, w, which excludes I/O.
+> 
+> In dw_wdt_irq(), smp_load_acquire() emits fence r, rw and readl() has an
+> empty __io_br(), so the status register read is not ordered after the load
+> of dw_wdt->suspended either.
+> 
+> If a shared interrupt fires on another CPU during resume, dw_wdt_irq() can
+> read a stale WDOG_INTERRUPT_STATUS_REG_OFFSET before dw_wdt_ping() takes
+> effect and raise a spurious pretimeout notification, which panics the
+> system under the panic pretimeout governor.
+> 
+> Using mb() after the readl() flush before clearing dw_wdt->suspended in
+> dw_wdt_resume(), paired with rmb() or mb() before readl() in dw_wdt_irq()
+> (or a spinlock so mmiowb applies), would order the MMIO accesses portably.
+> 
 
-Sorry this took longer than a day. v5 is out:
-https://lore.kernel.org/all/cover.1796741955.git.allen.lkml@gmail.com/
-
-dmaengine_kill_bh() now uses disable_work_sync() instead of
-flush_work(), runs a callback that was still queued, and enables the
-work again, so a self re-schedule can no longer outlive it and the
-WQ_MEM_RECLAIM flush warning is gone as well.
-
-For the driver reports: xilinx-dma keeps its HI_SOFTIRQ priority through
-a new dmaengine_schedule_bh_hi(), and I dropped timb_dma, mpc512x,
-sf-pdma and hidma from the series. Those kept their controller tasklets
-and only added a second deferral, which is what the reports were about;
-they will come back converted as a whole in the follow-up series.
+Lee - that seems to make sense to me. WDYT ?
 
 Thanks,
-Allen
+Guenter
 
-
->
-> --
-> ~Vinod
-
-
-
--- 
-       - Allen
