@@ -1,101 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796774010;
-	b=mcItuCqTHhrqRg/vrHA4cKIVXWuasfS6HCd7kkYUjVc3I4kjPUDycrAtY6Cv3rMNqasY
-	 6HZL8XYKO3FzJY8QevY3LCE6wm/8HhTj32YBHptSD6bT2nnAuyePsD+Vdq6SdIhkUu9Th
-	 KrpwhrtCVeQeNzVGlaF8igKO5LmgUuGwEgFkYFW+PYzfGU1drUyL/MNnD72IepkcwDvm2
-	 QXO46ozqvxZdF4FuXEiR6NCNRVpVRAnqiY0Vb3oRlZYxvWd1HcdklAcFuowGCpCLg+7wc
-	 GPPSHtwyR43jZSHPpePgViaOx/4FAzkmZQ5g5RBwa3JRg+bA0zD4e7xJrYmSt4E4r8w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796774010;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796774166;
+	b=Kqv1PuFizK5wkSCN8jBJkqOa7WZGKacGqYFRIoBmUUnxQBbvIk+Rdq6ss69I0j1YfPXf
+	 UhywRnU9g+np9mmQI85x4V+vwgz1uj/LRNjrE+aO3V3OB+IZRqcUKNpe9LLXWwfLRIcpd
+	 NFBTUKGC+iEbkUCXDHfJ1UBNjoHb7T3toxHG+2jU4APOC8STDTotm1vCzTsEpdWG44ZHB
+	 Kr1cTuhw9YZ8dbonD6LCpVFXLLLf77j+2gDGQgMw3QvXORAd2xoZmFxAVX7tkpNzwjbh7
+	 /C97CtzRLSl+FnYEMNSuK6IvKI0CI2hQp5b9SlMNKvEqkUQjP5Q8PbZwkCzVKlM/WUA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796774166;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=gdAGDkAQDt3Ik7QioMFTm1H6qUk9QE/fYw5sB/f9FSI=;
-	b=4SkejtOIF2jk0V28HwNG123ePUNhj8e4tp/bxfML9qdkk7QzY2mzS6RzPh3kO+HCMo7n
-	 oQeaagSbpY2T9Dz2Ter1BaWGl4+m/EXAaWiD6FfvP6U6dVnCqhbys33ujex7xuqzQ4kJN
-	 /T4mIyM/6LFDIqh2m0PVF4JzlhUIHGnTEAOFxMU69R/Up6FJb6FrsWrysh5SiZ0ehgdzx
-	 on+Kq4aIwyH9x2oYlYwB43aqOgbLeu10QKjE+2cigoyGvEeteZ6bv9v8cFbjljtngfpRt
-	 lRa8LQK/n5g27SaRDRWTCCBwdraJbJRLgXpANoTQkY9OIpd/dlO8/yrhilLiA9Ij2FA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=dqN3o3sI7BOI0iRwvDV9ylD5xarulR8pLjoGNTNrVyk=;
+	b=3xl5dDAscS3egkI17sXrTj86S/TTUJbDLvf5ZM96xybmZEXcGsqy7vFk+dj0nh1xZJ28
+	 mIm4gA/SvMm8dDlRfGRtOm4aqH/AWDJXqOd+znXbjxz+CVVPqviDv2v5lJHiCN6ZoYLnb
+	 bADt34DH9Lf9OMZPaC+VxHiS0v313bWoSAGyTqj5HZaSwaFnZob6wM8BuZVVPdf5hdJx7
+	 e9BYvKZoD/QKUbdG/c20QM/cLjr+3yxwtX2yw5MF5dCbAiFwQVssjKRRbEb5tqIoV0eOD
+	 4kF0tFhC26NgHj9XfBuAsr3FhLjyoGSyF7S1+TZKti1Yz903GDmmIcFu479Ezm9tM3g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t+7e7ydG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iCBqocas;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B00D2606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 23:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B00D2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99A5E606A32D
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 23:56:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99A5E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t+7e7ydG
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so469864a12.0
-        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 15:53:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796774008; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QSCsJ53Rtt/TYw11fsM0Xj2NfS0R+VdoqBGK656hUylBns1yxUb4vd7gq3qZsPQdO0
-         2ez8ApfHVgFxFiBCkn7bef2rke23y2a14J73mH+i2QossAk690vYy6NxkjpF9+/DfNWU
-         NmQHqAucdLcCAGZ35b9NNCS0DUNXYM89uvCLRD+wZS6dOUsOmOcpiII0MPH3S9W2qHOH
-         Isezg53dNvKXeNmRw9dqbzNgVuDN+7sFXnxedNFQbjCfbfMetrFn8b4M10YfJIQJiiyU
-         jVVq6/K1Gp12WDPpCA7NMPO4XKhB5lxAOIduoAEzNrPSg7NwAtEimyvQ6yIsyQP46oPv
-         FOwQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=gdAGDkAQDt3Ik7QioMFTm1H6qUk9QE/fYw5sB/f9FSI=;
-        fh=zt2hjtFWVrBSbexOnXx/digRN2O0tNSOK4/ceCsrIlE=;
-        b=PIlxXA/kLhC6F+GnoOBTjGTN06x8au6ZzoxlXwOFXdpty/UJ4Uun57aqcrPRltnEDE
-         eOChUgQigV8a7+qDRmaLxmlSecKxrc4BVQ9+d2r0oCfHixF3UkXTpE0nXnPETHbYsTVT
-         A0S+nyW0Ss5BneHYLjq22whU20z8hQgci4GXFhOEJegWC3NWCpawHXi1fSbTQCZXiE4Y
-         SFj8pnTKKywGE56D50Yq2GtedQapBY+EB48WvxxLxcpKT5KbBNyxX3mdHN41nXYNbWXy
-         9bsmMozaPDcICo4HmvzNeeqk3cJaL6dTjdjjeULL4/lAgfcA3lYV77BKnw8Px8rif6Iq
-         2vMQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iCBqocas
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55ade1de0b4so2834591cf.3
+        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 15:56:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796774008; x=1797378808; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gdAGDkAQDt3Ik7QioMFTm1H6qUk9QE/fYw5sB/f9FSI=;
-        b=t+7e7ydGbUAyhzYDGeFDLuc8VLqpJDLoo/QX7WNEAJWdMYd4lT1PLrLCUJCcH8OSkX
-         ZZKAhbKg8grv4OG+pK/gor7OUfWcVbhvTlAbhoGBjq/RwwtPSr9gLHvD7a1htdFrKpcC
-         98en8VQaaSjOw/TJpVo+zywht7c7taoBYxP0NT7PmiV2Jbh3azXlUPPp8O58yr2i1X/H
-         S00+rX77vet8Ci2asha9XT+H1faQwRMjXFCThKNxsrUjszSZ4zP0zfeUqOPzhHl8VI4B
-         MfLcw5iyX0iCib0zSQ3v6meXPZWvsTYdAYDUyxOjTNObXFJQ3cPR2DFg7bkuIUm4KmJW
-         v0ig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796774008; x=1797378808;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796774164; x=1797378964; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gdAGDkAQDt3Ik7QioMFTm1H6qUk9QE/fYw5sB/f9FSI=;
-        b=NhTLSdvhG2l4CLaqg2F1uedTONHgmVIby4hpzaipSRfmqmr0Wm6LKz6xuhUW4paKyM
-         gck9hPb/hmyCCOOn6zjjpFmlL7kRWoLHqppdaq3D0gLhJr+9vsETdK7F4zQtlSGxA+1a
-         6Y5agwG2DBwRxw2LDhNUFddXcwkoBNDac5BsM3BaeYyAqVigrZDvQbJSOcAkHdYRXgEH
-         cPbd+PVblAovbIKyjbpnIoYeev5Fj6inxZft8mc++0XKcbzvgnbhWGxxu0brIthMNDDe
-         dyzrPkw7QuYyNnIF21YXW3PDrPoYvW9EdZbF0re3TrlG/DD8dZNwRgVaLMRZFKIlyH4s
-         5ejA==
-X-Gm-Message-State: AB4q+uHNNduUpf7Zaw3HCSRdeBQVb3fclvU9b2qJSTwBcLkWF9FFkJfq
-	ZFC1R6Mk/JrB7BnW5YKOBaEvcA3XKw/P2YJqHlW5R2h+a5YZj/7Mr+kv4jNujp5ZdKiKRB43b67
-	eV4znXs1HMb5MqEeB4dQYxAWBHwN7yQ+2IzCm
-X-Gm-Gg: AZFdTZfbj9X2hLmwcCLRUWJVHEyZ5wPRnk/zifoJim+DRbLTr+6BXDKbQDjXDxurwqY
-	QOr0sO0jNaBuBbGTLNVkLpCYBnsk9XFdi7iz7CZOUzKyncpUgVc3+0f5BID0kAYA9O+G1ilYDUL
-	SdIUj+SA6xDTLwfxbzYK8YVxJsElrLMzJed/JnksFW3R/tKyap/sFOLoferQux5bLfYRZinUila
-	3+5Vvnc0QPdXj/KOqpjh/M2ikJkj1Yp/sA41KDw6pGSW9mq48T+0SsXB1UMczssOU0/t7MCkdxT
-	zqsCg8k49JZzV4no1z+1inbpT3M+6sqOshOewuX1ceWSt7ekKciTHU3nGYUAD9VjS9Az117XNkJ
-	DgQHSxgz+9N0PSFkt+/9iY+W/Ux7Trxhex8eCfdjCYniindqYZZC4Wc29clDV/Y6iLX4VDAzbec
-	KABuKEq8vnxymN110FKzhP2m7X2t9gNzTOD+2wChSvmR+5j/LEW9e4y9tER3+wnS7GM9wwgkEFW
-	wTmgv9uegarfrf8epwgQOeBtul8rLr2yHW0IXrkOnQFH+fGYw==
-X-Received: by 2002:a05:6402:1589:b0:6b4:583b:daf5 with SMTP id
- 4fb4d7f45d1cf-6be65f7f08bmr469870a12.43.1796774007879; Tue, 08 Dec 2026
- 15:53:27 -0800 (PST)
+        bh=dqN3o3sI7BOI0iRwvDV9ylD5xarulR8pLjoGNTNrVyk=;
+        b=iCBqocasBhUyxwkp6TmYwfDNMuwLaG9452RIzVp5/LYVLrHaLyr3RHDRoidtY2G/tT
+         ql4gig/S6BdYX3ILBYY7rh5dlieGzCyTixkDy+eMzJVXhy4hjcSsm81tpoNeQ5LOFDKI
+         TbhWLwuee/FmLirIoyFGtj53sQMhaAMi6UcdNjNH6XHxJNHf/P8hpDmFtEch1WniOlXO
+         ScqNkQK8BpTpKYDjDOeIQC29D4iQZsjlikFpuaRqqAwazu9/+JZlbP6FXBhbwmDtKaJL
+         oq3B/57wY0zJ3zsadxqecvNQTesuCS8eFQu+ZR8VGaDNzL47qbyBOJU5A5927PDzzbDW
+         4SJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796774164; x=1797378964;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dqN3o3sI7BOI0iRwvDV9ylD5xarulR8pLjoGNTNrVyk=;
+        b=wRonPEybj4052V7ll80xzJkvI3E9TIwdDA+fJFLOf7HAHdRnS+z4wh2GaM4841gA4p
+         AY9Ece1VCPkxa6i4BtgezTZPdNO3WuTXFtcqFjdk0eOz3tnXmjGNMXP/KwY7c2VrFbDD
+         wDkbGDmc6gyS6v1yhX1UQUYtBEhoRJYk2XiNl9bHa0QqQF6TIj/D6WDo9WN9gO2R70y5
+         p/llMq+Mdol+LeBpvpSTrgxA+lSODiEvggNml845yiNpQKBtwr2hOYv9xLZD6kFrgRBA
+         Ve4vvTUk/3zv0zwKmWdhMltzLVsXRhM4n48+za7f+OKW+xl2w3taVsdjwGr8HTUQc+AZ
+         5Mfg==
+X-Gm-Message-State: APuU4Z9ZrbgZ5XuniUmkzJGdmvHPOKHGXI3djRxI54YPuaTVykSAt0Hj
+	lkWSMo8RQMpp5UBMiVbfMseBRpaJRou/AcfxbzeH8iH3PU3vb8NUse6L3fVHluvYiXU=
+X-Gm-Gg: AZFdTZd3zCpO06n5mXRoA+pmAACVMSYZ4hjmVCgHigS+b2c0WGGtMy20Zaib1yR6e3q
+	04ysO4lnoP+Jr0FCJRNEW5vcJrmhQnWjqaHcOSj3cN3wRV5HhYWzEv+TydtwZEWJMXYdgtqfkp7
+	AfHQzU7OPPBXxHB3a0N4Df8+SQPc7OBrlqcSFpA3arzajEkynpPXwsKKYzF+AVZKs6MkSH/Gf2y
+	GJyx2nhHXajxmgPgwHf9j79FMPDdm49KJB0CHWc4PqOAKjZDLu1nuGzmSCytQxKKxzlybxyB5qx
+	XU493E0TgqBqFdPH0daa5vCikLC4KUP2Ok46kQahQd3tMM0VKmKQo2Z3hKihPMlopcBOxonB+j8
+	R4R/c4IV35RSShAbjBFQiNbanpYm+sU3dwmBc5ZrwVcgh2lhpZFoq3Np25y8kH8Zocb8MrINrs8
+	YlvktrhO8OmK9gcDi2H81Gj3aXT2oVf0MxL5hP31S9je/xL/L3c1MtnXmd8xDQp5wLJkWy2Herc
+	SWiQtZ16Emshk+hPu49RyizPw087qkMpFFLxqR9Wecd7Nc+YTkRubODwhyjw3mhda08C0dThsry
+	ZNieQGq96DxeKNUSstZCFWSRPdA3fk1MWzaYQFAetO/XvADxTa12d2pVhk6xj6KDkhZRvxhy/Z8
+	b0kNKlogr07uALvGr/SVG70aa95OhcrE9aUFLHqDU7Wjk+PsAsCI=
+X-Received: by 2002:a05:622a:14c6:b0:536:92a8:aa99 with SMTP id d75a77b69052e-55e7da6b184mr10751421cf.71.1796774164179;
+        Tue, 08 Dec 2026 15:56:04 -0800 (PST)
+Received: from ?IPV6:2600:4040:5abf:f200::9dd? ([2600:4040:5abf:f200::9dd])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c3157656sm5932586d6.24.2026.12.08.15.56.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 15:56:03 -0800 (PST)
+Message-ID: <7c8bb877-a0db-4d7f-a5cf-14dc1dbaeb67@gmail.com>
+Date: Tue, 8 Dec 2026 18:56:02 -0500
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -105,89 +91,109 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208233906.194386-1-rosenp@gmail.com> <sashiko-outbox-257692@kernel.org>
-In-Reply-To: <sashiko-outbox-257692@kernel.org>
-From: Rosen Penev <rosenp@gmail.com>
-Date: Tue, 8 Dec 2026 15:53:15 -0800
-X-Gm-Features: Aa3M54rU-XJNnNjvf8ON4J-pbi2vXyadgVTP7QmGLKx9gRjAP2jBZGv73ir8rnE
-Message-ID: <CAKxU2N-YQUpGJEwyxuQrFS7p-rnD9BJn4hAeGKxi-xZX=-_oUg@mail.gmail.com>
-Subject: Re: [PATCH] watchdog: ath79_wdt: don't leave a stale wdt_base after a
- failed probe
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-watchdog@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 02/13] drm/mediatek: Implement Display Stream
+ Compression support
+To: sashiko-reviews@lists.linux.dev,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: robh@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
+ dri-devel@lists.freedesktop.org
+References: <20260916110825.102631-1-angelogioacchino.delregno@collabora.com>
+ <20260916110825.102631-3-angelogioacchino.delregno@collabora.com>
+ <20260916112209.15D5A1F00893@smtp.kernel.org>
+Content-Language: en-US
+From: Haipeng Lin <jimmie.lin@gmail.com>
+In-Reply-To: <20260916112209.15D5A1F00893@smtp.kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 8, 2026 at 3:51=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] watchdog: ath79_wdt: ath79_wdt_remove() causes NULL deref on
->   open fd
+Hi Angelo,
+
+On 9/16/26 7:22 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential issue(s) to consider:
+> - [High] drm/mediatek: dsc: Hardware enabled before configuration causing mid-flight reconfiguration
+> - [High] drm/mediatek: dsc: Stale dsc_config_done flag breaks non-DSC display modes
+> - [Medium] drm/mediatek: mtk_dsi: Uninitialized DSC slice_chunk_size used in early PS control write
 > --
->
-> commit dd531167b5d1c5e64855dddf6ffd89a5745dc7ac
-> Author: Rosen Penev <rosenp@gmail.com>
->
-> watchdog: ath79_wdt: don't leave a stale wdt_base after a failed probe
->
-> This commit maps the watchdog registers into a local variable in
-> ath79_wdt_probe(), assigns wdt_base only after earlier fallible steps
-> succeed, and clears wdt_base on misc_register() failure and in
-> ath79_wdt_remove().
->
-> > diff --git a/drivers/watchdog/ath79_wdt.c b/drivers/watchdog/ath79_wdt.=
-c
-> > index 02783c1ec5264..f1ba76e4645cb 100644
-> > --- a/drivers/watchdog/ath79_wdt.c
-> > +++ b/drivers/watchdog/ath79_wdt.c
->
+> 
+> commit 28d40a7882b85945a98abc9cb60efffdd694dc30
+> Author: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+> 
+> drm/mediatek: Implement Display Stream Compression support
+> 
+> This commit introduces a new driver for the Display Stream Compression (DSC)
+> IP and adds DSC parameter handling to the mtk_dsi driver to compute and
+> configure the required compression parameters.
+> 
+>> diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
+>> --- a/drivers/gpu/drm/mediatek/mtk_crtc.c
+>> +++ b/drivers/gpu/drm/mediatek/mtk_crtc.c
 > [ ... ]
->
-> > @@ -289,6 +292,7 @@ static int ath79_wdt_probe(struct platform_device *=
-pdev)
-> >  static void ath79_wdt_remove(struct platform_device *pdev)
-> >  {
-> >       misc_deregister(&ath79_wdt_miscdev);
-> > +     wdt_base =3D NULL;
-> >  }
->
+>> @@ -406,6 +409,17 @@ static int mtk_crtc_ddp_hw_init(struct mtk_crtc *mtk_crtc)
+>>  	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+>>  		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[i];
+> [ ... ]
+>>  		mtk_ddp_comp_config(comp, width, height, vrefresh, bpc, NULL);
+>>  		mtk_ddp_comp_start(comp);
+>>  	}
+>>  
+>> +	/* Setup the DSC if present, with the config coming from DSI */
+>> +	if (comp_dsc && comp_dsi) {
+>> +		dsc_cfg = mtk_dsi_get_dsc_config(comp_dsi->dev);
+>> +		if (dsc_cfg)
+>> +			mtk_ddp_comp_dsc_setup(comp_dsc, dsc_cfg);
+>> +	}
+> 
 > [Severity: High]
-> Can clearing wdt_base here cause a NULL pointer dereference if /dev/watch=
-dog
-> is still open during a sysfs unbind?
-I've been told to ignore suppress_bind_attrs commits for Fixes: .
-Having said that, this driver does need to move away from the
-miscdriver stuff.
->
-> ath79_wdt_driver does not set suppress_bind_attrs, and misc_deregister()
-> only blocks new opens while existing file descriptors stay open.  The fil=
-e
-> operations never synchronize with ath79_wdt_remove() or check wdt_base fo=
-r
-> NULL before calling ath79_wdt_wr() and ath79_wdt_rr():
->
-> CPU0 (sysfs unbind)               CPU1 (watchdog daemon)
->                                   open("/dev/watchdog")
-> ath79_wdt_remove()
->   misc_deregister(...)
->   wdt_base =3D NULL
->                                   close(fd)
->                                     ath79_wdt_release()
->                                       ath79_wdt_disable()
->                                         ath79_wdt_wr(...)  <-- NULL deref
->
-> On 32-bit MIPS ATH79 hardware, the watchdog registers live in KSEG1 where
-> iounmap() is a no-op, so setting wdt_base to NULL turns unbind-while-open
-> into a deterministic kernel oops on the next keepalive or close.
->
-> Rebinding while the old fd is open also leaves WDT_FLAGS_BUSY set, making
-> new opens fail with -EBUSY while the stale fd can still ping or disable t=
-he
-> rebound hardware.  Setting suppress_bind_attrs =3D true on ath79_wdt_driv=
-er
-> would prevent unbinding while the watchdog device is in use.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208233906.19=
-4386-1-rosenp@gmail.com?part=3D1
+> In the loop above, mtk_ddp_comp_start() is called for all components, which
+> would execute mtk_dsc_start() and set the DSC_EN bit. Since
+> mtk_ddp_comp_dsc_setup() is only called after this loop finishes, does this
+> enable the DSC IP hardware before its configuration registers are initialized?
+> 
+>> diff --git a/drivers/gpu/drm/mediatek/mtk_disp_dsc.c b/drivers/gpu/drm/mediatek/mtk_disp_dsc.c
+>> --- /dev/null
+>> +++ b/drivers/gpu/drm/mediatek/mtk_disp_dsc.c
+> [ ... ]
+>> +void mtk_dsc_stop(struct device *dev)
+>> +{
+>> +	struct mtk_dsc *disp_dsc = dev_get_drvdata(dev);
+>> +
+>> +	writel(0, disp_dsc->reg + DISP_REG_DSC_CON);
+>> +}
+> 
+> [Severity: High]
+> When the hardware is stopped here, the disp_dsc->dsc_config_done flag isn't
+> cleared. If the display pipeline is later restarted in a non-DSC mode, will
+> this stale flag cause mtk_dsc_start() to skip the bypass mode setup and
+> incorrectly enable the compression hardware?
+> 
+>> diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
+>> --- a/drivers/gpu/drm/mediatek/mtk_dsi.c
+>> +++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
+[...]
+
+Thanks for this patchset, I'm using it to bring up mainline on a Moto
+Pad 2026 (MT6835). I ran into sashiko's flagged first issue on real
+hardware and saw a consequence of the stale dsc_config_done flag
+(second issue) when re-enabling the display in DSC mode without 
+switching to non-DSC (needed to get touch working...)
+
+First enable: mtk_dsc_start() sees !dsc_config_done and starts DSC in
+bypass.
+Later enables: mtk_dsc_stop() wrote CON = 0 without clearing
+dsc_config_done, so mtk_dsc_start() sets EN on a cleared control 
+register.
+
+In both cases mtk_dsc_setup() then disables and re-enables DSC_EN mid-
+-stream after the loop. The panel receives a malformed stream for a 
+moment at every enable, on this hardware the panel can't recover from
+that unless it is reinitialized, showing some snow/static patterns.
+Manually toggling DSC_EN off and back on mid-stream reproduces the same
+garbled state until the panel is reinitialized. 
+
+Moving mtk_ddp_comp_dsc_setup() before the config/start loop fixes this
+on my hardware (clearing dsc_config_done in mtk_dsc_stop() would still be
+needed for switching back to non-DSC.)
+
+Thanks,
+Haipeng
