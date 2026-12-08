@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796720935;
-	b=C3fe3jNnjRg2J+kHchHAyNOjDH+QTvlvB8pt+J11aR5qqmJS+UjJLQOx/Krxs9k27wv4
-	 C6mpryE+bN7rdpXI7mKiQB1m9sBxoq2KI6QcecTrVG9ZUrDs9iN5h7FjrhgmUWSw4iM/2
-	 PdiNKCIne68bpd8QmZHVNak86EbmtPkp7bxwuU8/3PtZf5nri6PKplxhNvIUsM9/Wwwe/
-	 oDao5vJk7tkFJO3fngvV436SI3Uow9j7seeCrImztbp6WcDkGk+0xwexwPhVdU/V8dZyB
-	 Yt/0Fzo0Cq+s5612jDfkCldbd0VwD3RNIb/JvHIRzYUk4OPj5gwqO4dcoj8fezr6Zrg==
+	t=1796721220;
+	b=ivxGG/CX2vi0j8Dma8VKAQ0/n4ne0cOryQefa4T8xXoEU2DQCyRpiZpClL1YVGYT6R5f
+	 mjr8IhRYX/0HyToLRJ12ZoD7+SOxnJvs8SzXMGgeK3OCmJiPBxC8WBv1t6xPAJtgWlhGE
+	 r+rOfsRybeOZNjZTixy8qq5U9hFiYcNTiIY5J8vuhiq87wVwfZjOJTlc2lMA2rmoSdhRi
+	 eC83Y77FqArDgeuaVm/vnIbBbptdAs1kEfavPikjNrUx37ruYi56/HXDiO4MfS1m/fXtG
+	 ziSqUaq0trFSt3fAhIRgT4Sl/dhnqwRQU8+wZQmB+mAHG2WDwB11w00X5huEhUEIg1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796720935;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mX6FBL5yPVoICV9/L+npcVkYskMxoS8FsmEaGqqLZ6I=;
-	b=5GK1za2/k3bhTPdcdJ6TNuEdi/3W/wDYIyXzkoaqz8/kqsUPOj5lBbLWeP8cm466lkFn
-	 r25rgjT6+W/2/Qqfud3rhrncJoNRAkUWEyaU+lr8lEekRKNOq3xIKETvtA8VS1mj1whmL
-	 63CGWUJAS+cFJPlFgYxYJ8uOpEstspRJKCCjweniDfQ11A6SW8SX42t5fMJlEpu4MT7aQ
-	 c3q/duD/rvFc02SHzPmQsX/jdC8A6sHIyqTdMjn45EcYaYOkSFEZMYP3NsnUdtE9ES0z6
-	 UW0Pnhb7XdNv3iBvHkKUT8PYZWf/zkFwEGhnEv5POMOS3YIgWkI/r3zGf6qZLqgG/Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721220;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=IN9NGBXwYkFUcVuuN7ofBLDue9Rf3kvKZTM6CJDAE90=;
+	b=lYrdwnRivJznC5fRkdn4UoRQDHaYOQtMBuReGPeRGLcpMyJCy4xv2A3MVICo/VQHEGSC
+	 1uCoZScaQOc9AC53LSevXD5EpqIq+k1VGNEL9H/YQCCwzIg7JKBzpWWGYziZ3pRa36w5N
+	 nq0rQE0ScIXlEt2WyeUlBR6Dy11hWgUulzSSy4A38OpcBFhRw1TxYLOcagD1FCqry0AdB
+	 FdHElFQXLcjLfYre64f7TUzqNhNTNjfejI5V1hrO6FX3MoMlSxARftfV+Ztl51ZvYKl+B
+	 0RPLedf6nlEEOGtjcrcD9c+uw9PrR0t6LXgZQQK5GmYVr8J62H62HO+E0WRVac3h9ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nhugzk9b;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qei1evr0;
+	arc=none smtp.remote-ip=95.215.58.50
+Received: from mta1.migadu.com (out-50.mta1.migadu.com [95.215.58.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25796606A31D;
-	Tue,  8 Dec 2026 09:08:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E95606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 09:13:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0E95606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nhugzk9b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2236B1F0092B;
-	Tue,  8 Dec 2026 09:08:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796720934;
-	bh=mX6FBL5yPVoICV9/L+npcVkYskMxoS8FsmEaGqqLZ6I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Nhugzk9bh8ICWnLBsRzRuNxCNuYbqZjm30O6xtGJmtvFMWB4LZviHWbfcH8GpXqzO
-	 /1q86lEenwF5AgrqcGMLcawZJchV1iKn55h/PlbJFIc1kb1lGzoYEaBvllKByG6+C6
-	 ikfF3hJejpWL+2zzUc9QBGEGWZ3Ehj2ghuseewQraNBB+WbpgEGTlV69pLIyzWTTQD
-	 Rw5LQCw+oStwFjMx/ShBhC6WkGcxjvvApRGpoMmsoQKJeNuRf95o1L6ssV9MTu3R8J
-	 PYMyN+DqZaXfIMwSu7weOZ+bnKyfIdDHNPrCmzUHRJIkoD+b4EvJtrc/lFH0sbaknD
-	 fAt2VEFFN0GoA==
-Date: Tue, 8 Dec 2026 10:08:49 +0100
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: Christoph Hellwig <hch@lst.de>
-Cc: sashiko-reviews@lists.linux.dev, 
-	Andrey Albershteyn via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>, linux-ext4 <linux-ext4@vger.kernel.org>, 
-	Eric Biggers <ebiggers@kernel.org>, Carlos Maiolino <cem@kernel.org>, 
-	fsverity <fsverity@lists.linux.dev>, david@fromorbit.com, Christian Brauner <brauner@kernel.org>, 
-	dsterba@suse.cz, tytso@mit.edu
-Subject: Re: [f2fs-dev] [PATCH v21 08/23] xfs: introduce fsverity on-disk
- changes
-Message-ID: <axfFY9_ahsiRNOk9@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261207171031.147822-1-aalbersh@kernel.org>
- <20261207171031.147822-9-aalbersh@kernel.org>
- <sashiko-outbox-254906@kernel.org>
- <20261208072215.GC29145@lst.de>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qei1evr0
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=IN9NGBXwYkFUcVuuN7ofBLDue9Rf3kvKZTM6CJDAE90=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796721217; v=1; x=1797326017;
+ b=qei1evr0gE1MT9Gr9IY6FI2b+CreglYelmSfweMrmNaBEZT2eEqL1HwHQPwzv6NWfBfgyCO0
+ ndPHOvPuBkS65ZpLUsh/D0hxL32D9FqvGGwnyj3NH6xmtFUqFcT5Mq3ZBANL4R2IwWwbPJTiZvk
+ ple5tdZcp7twAPn4wxnz8Ixk=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id fe71c29027dc3a8d;
+	Tue, 08 Dec 2026 09:13:37 +0000
+X-Mizu-Trace-ID: fe71c29027dc3a8d
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso4215e87.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 01:13:36 -0800 (PST)
+X-Gm-Message-State: AB4q+uHhy4xlqtt9p5clQZYcjbg2mAq3xo+oYEDcmwGP0MXmY2OQ02Sj
+	2e/3T1BGbjJFIioLxt5qgbX1+UCbi5DNEzOCe4rjnrIkKobXQ731jSb+FSYuFQQZG4HnXH4sVaF
+	U1eeh8XhvYyWdr6pQSvkwlXXAVmI807+Pc9foY/9L
+X-Received: by 2002:a05:6512:684:b0:5c3:a01c:2da6 with SMTP id
+ 2adb3069b0e04-5c3ab6bb48amr46452e87.22.1796721215659; Tue, 08 Dec 2026
+ 01:13:35 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -63,45 +65,30 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208072215.GC29145@lst.de>
+References: <20261208084618.2006915-1-fuad.tabba@linux.dev>
+ <20261208084618.2006915-4-fuad.tabba@linux.dev> <sashiko-outbox-256033@kernel.org>
+In-Reply-To: <sashiko-outbox-256033@kernel.org>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Tue, 8 Dec 2026 09:12:59 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTwrYbbq2W69kztPZsy6vwHZkt-KhTcD33OXnNPt2bWasg@mail.gmail.com>
+X-Gm-Features: Aa3M54o5gdge-ka8ukM_T67eoHYWJvkXNHZa7ikuAZsHy2pFV-4-L3A__3w_REE
+Message-ID: <CA+EHjTwrYbbq2W69kztPZsy6vwHZkt-KhTcD33OXnNPt2bWasg@mail.gmail.com>
+Subject: Re: [PATCH v2 3/4] KVM: arm64: Update the host's copy of a protected
+ vCPU's mode on every exit
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>, 
+	Marc Zyngier <maz@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On 2026-12-08 08:22:15, Christoph Hellwig wrote:
-> On Mon, Dec 07, 2026 at 07:38:16PM +0000, sashiko-bot@kernel.org wrote:
-> > > -	inode->i_flags &= ~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME);
-> > > +	inode->i_flags &=
-> > > +		~(S_IMMUTABLE | S_APPEND | S_SYNC | S_NOATIME | S_VERITY);
-> > >  	inode->i_flags |= flags;
-> > >  }
-> > 
-> > [Severity: High]
-> > Can clearing S_VERITY in inode->i_flags before re-setting it open a window
-> > where concurrent readers observe IS_VERITY(inode) as false on a live verity
-> > inode?
-> > 
-> > An unprivileged file owner can invoke FS_IOC_SETFLAGS on a verity-enabled
-> > file, reaching xfs_diflags_to_iflags(ip, false) while open() checks
-> > IS_VERITY(inode) without holding the inode lock:
-> 
-> Yeah.  This is a more of a pre-existing issue as I would not vouch for
-> no unlocked checks for the other flags, but using a local variable
-> instead of the read-modify on the live inode does sound like a sensible
-> prep patch here.
-> 
-> > Updating inode->i_flags via inode_set_flags() and leaving S_VERITY out of the
-> > clear mask (like S_DAX) would prevent the transient clear and preserve the
-> > required ordering.
-> 
-> Or using the helpers, although I find the semantics a bit confusing.
-> 
+On Tue, 8 Dec 2026 at 09:03, <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] KVM: arm64: missing Fixes trailer for commit 872383bd12e1
 
-I don't think only local var is going to help here, we either still
-want to initialize it with inode flags or use inode_set_flags() with
-right mask.
+This patch doesn't fix anything, it's there for the next patch, which
+isn't a fix either but a behaviour change: the host kills a guest that
+enters AArch32 when it isn't allowed, instead of failing every
+KVM_RUN.
 
-So, I think this needs local var + inode_set_flags() + helper
-to strip S_VERITY.
-
--- 
-- Andrey
+/fuad
