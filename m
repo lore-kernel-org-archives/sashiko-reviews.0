@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796691133;
-	b=rWWMSxm29gYW+W7PWd9m6ZKk0+la+4Q9RCiVZST26HvbMLaT8WI9QNdwyO7IK7cXBhz4
-	 lGPNNb4SDYvKctgKj5NdBVqR5oW5jb/kur9/SGz1mngxWaDWIxn5gKVz6jn1+/TfL81G7
-	 kLQ/PYXL+xPOoBuegYtS9ziA87KgOIY90Xi4h8wtSRfXS9cNOxwvREU8YGD39uE6EECEC
-	 QAM+fMFGt1DP77UBVvYINeoIQQr1WdsnswCzNmHQCDsvg3H0hYeop8DPmdhmDnqOf5rnB
-	 psRk2UA5TzWZi/GTHI4XTiG9YSI1wI5VAqFdivhXTHl7w1/OnH+eoFoPDm4kQiHDImg==
+	t=1796694289;
+	b=OCloQKbvzbOXHvK2Y/reYia0h/Xn9UD1DHtSkCSvriQEuMghdEJ8r6HDL2l8KRlf1EXw
+	 OAwb6qcQZqBH7sKVd2ag88FHiSbU/NrXcPVL6gRjTKmv9hXnwoKXdJGnOCod2trXd6SPf
+	 HsKq0ZAX3B+i6tU5U5KXcqCFHQbI2meoqafM06TfwoJaQqqeneXtQNn0RgC9FCaBe55/I
+	 mWkVO3naZqsmcGCEJmGMTnSZVlrShbHQHsmuPQzSX1oUP2zMfwTk4VbAfUJ49sQEhkJdD
+	 ZbmNwI/EVJ4kypDSxh6tPuGYTAz7wa47K1p6B5d3JEIneEZ8VMfLVILJ0E6UwJbcybA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796691133;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=SUpCSjlzOpNTk7GK0CzCUlhIR8E+XwQ4swDjYvQHY+o=;
-	b=IePj9d33T1inNzzBbCu8Txca8E5fE5+DQnA8AvwCjJPMZ2gnFubmMiSAde9Gbqmz2wpc
-	 sMFsTIXu5/R4ZKbluXN7iGTWIwF1HAz6LBCM84fEfLQYMRzwtsYP2CwxBbTJErONIda4B
-	 Ocl12ERbgLwX8S1O5Vtz2SA5E086WyWhKPJdEXgnBnUaVObdcytEKh80b3ZekpoOd4KRr
-	 2LIJHVAGXNr0W4JXUn0aCcvpAJM+FCB8mAotvQm8PHWDq/2f+6fwwIVVnizkegbmnOJKH
-	 A8wofZ/NucyBd6lZpKTZBMAsEyC4TwMHi5yOxvrs76t7iMugDrEzdXFriWmAynBH9VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796694289;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0k7hYxHdp0XXRtROgMvlo4oLcSX8/o6IbjqqJ5HKS+0=;
+	b=YwcfutTqtBEfwgMfTUCiXyDa7LACgu4gId16vdvQPDYg4mAMn6Hs4w0y2e4kTCVKPzLX
+	 taJKXgVMsDS3/EDLR/wwGUYQrIv0PNEy6tt2I98s9iVsWIrUjKpYqFAWt3vSb5xElS3OB
+	 0P48m9vtweAGCD+IRdpLC029ABOb7h1xXSTsOUZ0tl9G0/m/LfCucClzh7fKaSibXC04g
+	 HoFWilt4BYBBDF0FDhi+hsRc8GzXpBXD5tL0B786e566wE0LuEBn7hHZMrbat4+8SFZn3
+	 DgafTgcD1sP24SWF8IdRPEB8YE3GfDamdsW5Tp7jNk49kKmPuizCWg6o4O0OFTtBKug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMmO8Zus;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nMQHR7Rm;
+	arc=none smtp.remote-ip=91.218.175.182
+Received: from mta0.migadu.com (out-182.mta0.migadu.com [91.218.175.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E8A606A336
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 00:52:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA8A0606A32F
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 01:44:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA8A0606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMmO8Zus
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AA401F0092B
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 00:52:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796691132;
-	bh=SUpCSjlzOpNTk7GK0CzCUlhIR8E+XwQ4swDjYvQHY+o=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=EMmO8ZusF4VNn3sivKO9qjV7PsnKu2Q5HB6dieXyjUpIVxdqjQFGD1ozce1fCZHAC
-	 trjViC37wlAtXcfe4B1Cmzs7S3yVqxp5NUb49IqnydSSKPqK8T1929eGEtw34K0rKW
-	 8zb60o4xBWU6lb3/8kSYkw8kMBDnYzAZ6hX4Fwtkqx+iR+Odj5lZxvs/tfjOkkhkAT
-	 oT3sm189PDvx8cwL3IGvFzYUezNcX0U0aTa2WDhvFCZI6QDdRAkwRXcKIcO2fx06ls
-	 QEo60vd+puqop11Say0kZtd9FWl5/CbAihcqp3rSXmH5J0coRSThkgoO49+4ZL2jCs
-	 vqOr3t8GHCXtw==
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94a08e4f95eso330517885a.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 16:52:12 -0800 (PST)
-X-Gm-Message-State: APuU4Z+PycJTs24OXHTFhszRKapZV+Y9gHxLb4v0rsxvnZ/d5oXWwXL+
-	ir2QlH5k+8I5AkgZ7kjsu121Zn43wnY0LkHlQLhCiuM/OEYSwBSk/X0FrI+GqibsCq7NysCxkDy
-	J0N1Xhh6afJhpI0if25dI5jcLn6PWTJ4=
-X-Received: by 2002:a05:622a:40e:b0:536:9140:e2be with SMTP id
- d75a77b69052e-55e38d9e291mr169385351cf.74.1796691131973; Mon, 07 Dec 2026
- 16:52:11 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nMQHR7Rm
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=ZddAMbRaF04HmT9dqaj+83gBQiiEpKhtwBIg+slgaLs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796694285; v=1; x=1797299085;
+ b=nMQHR7RmSpBvxWBHX4TuNuMmkddBxobOKV/0ULyNpHqOtjrHRQWGBvpOwYW/ggb9nHE3Mv0k
+ ClxJEMGyD+FHG9qCssfrrFAQivT+XuTQwkRndntfjA66bboVCZ0jERxpW0JADR1elvHWEvv9uhL
+ +MAfXChZmOOlWtJVFz/TbVMM=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 616b75c6d467ae85;
+	Tue, 08 Dec 2026 01:44:45 +0000
+X-Mizu-Trace-ID: 616b75c6d467ae85
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <a136a50c-c54c-41a0-9655-7082cc15d300@linux.dev>
+Date: Mon, 7 Dec 2026 17:44:42 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,44 +58,65 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205033951.1811578-1-hanchuanhua802@gmail.com>
- <20261205033951.1811578-2-hanchuanhua802@gmail.com> <sashiko-outbox-251025@kernel.org>
- <CAD0eUrZWxcW+EipyPdPq_8X_tw2vhd1kf3tAa6OY8Rmgg29OQg@mail.gmail.com>
-In-Reply-To: <CAD0eUrZWxcW+EipyPdPq_8X_tw2vhd1kf3tAa6OY8Rmgg29OQg@mail.gmail.com>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 8 Dec 2026 08:52:00 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4yP88=cy-CxZbpcgfJBKO06krgJ+tCSZiU03WZ64fPjSg@mail.gmail.com>
-X-Gm-Features: Aa3M54qgZiCw8-Thyw3QCz6klgv6h7QXj9YAGlknRtzhWOcqu2bCo6TSCkRkccA
-Message-ID: <CAGsJ_4yP88=cy-CxZbpcgfJBKO06krgJ+tCSZiU03WZ64fPjSg@mail.gmail.com>
-Subject: Re: [RFC PATCH 1/2] mm/mmap_lock: add try_lock_next_vma()
-To: chuanhua han <hanchuanhua802@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, Suren Baghdasaryan <surenb@google.com>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Yonghong Song <yonghong.song@linux.dev>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Chuanhua Han <hanchuanhua@xiaomi.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, linux-mm@kvack.org, 
-	bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v3 2/2] selftests/bpf: Test enum value
+ relocations of an ALU imm
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <20261207185912.26513-1-yonghong.song@linux.dev>
+ <20261207185940.26668-1-yonghong.song@linux.dev>
+ <sashiko-outbox-254971@kernel.org>
+Content-Language: en-GB
+From: Yonghong Song <yonghong.song@linux.dev>
+In-Reply-To: <sashiko-outbox-254971@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 7, 2026 at 10:40=E2=80=AFAM chuanhua han <hanchuanhua802@gmail.=
-com> wrote:
+
+
+On 12/7/26 12:05 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] selftests/bpf: test_enumval_imm() ignores prog_fd and poisoning
+>    checks
+> --
 >
-> On Sat, Dec 5, 2026 at 11:56=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
-> > [Severity: High]
-> > Can vma_start_read() still run synchronous mmdrop() while the caller's
-> > RCU read lock is held?
+> commit 1a92d823638941ac24df919e7c3956239ea66ddf
+> Author: Yonghong Song <yonghong.song@linux.dev>
 >
-> Only without commit 44926897b6c2 ("mm/vma: drop mm asynchronously in
-> vma_start_read()"), which this series depends on, as the cover letter
-> says. That commit is in mm-hotfixes-unstable, but not yet in the tree
-> tested here.
+> selftests/bpf: Test enum value relocations of an ALU imm
+>
+> This commit adds the enumval_imm subtest to core_reloc_raw to exercise
+> CO-RE enum value relocations of 32-bit and 64-bit mov immediates against
+> vmlinux BTF enumerators.
+>
+>> diff --git a/tools/testing/selftests/bpf/prog_tests/core_reloc_raw.c b/tools/testing/selftests/bpf/prog_tests/core_reloc_raw.c
+>> index 51f42b02a267f..aad90e9dff0f0 100644
+>> --- a/tools/testing/selftests/bpf/prog_tests/core_reloc_raw.c
+>> +++ b/tools/testing/selftests/bpf/prog_tests/core_reloc_raw.c
+>> @@ -309,9 +309,52 @@ static void test_bad_local_id(void)
+> [ ... ]
+>
+>> +static void test_enumval_imm(void)
+>> +{
+> [ ... ]
+>
+>> +		prog_fd = load_core_relo_insns(btf__fd(btf), insns, ARRAY_SIZE(insns), NULL, 0,
+>> +					       enum_id, str_off, 0, true);
+>> +		ASSERT_HAS_SUBSTR(log, tests[i].fits ? "patched insn #0" : "value out of range",
+>> +				  tests[i].name);
+>> +		close(prog_fd);
+> [Severity: Low]
+> Should test_enumval_imm() also check prog_fd and instruction poisoning,
+> as test_early_core_relo() does in the same file?
+>
+> For out-of-range cases, bpf_core_patch_insn() logs "value out of range"
+> and calls bpf_core_poison_insn() so the program fails verification.
+> Without checking prog_fd < 0 and "substituting insn #0", a regression
+> that skips poisoning or returns a hard error instead would still pass.
+>
+> Similarly, without checking prog_fd >= 0 when tests[i].fits is true, a
+> fitting case that fails to load after patching insn #0 would go
+> unnoticed.
 
-The patch is now in Linus' tree as of Linux 7.5-rc6:
+OKay, I will checking prog_fd as well.
 
-https://lwn.net/Articles/1111668/
