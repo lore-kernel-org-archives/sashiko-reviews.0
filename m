@@ -1,89 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724799;
-	b=F6qlMZJ4jAOWxmIOtIBstTtNtE6AR1v2lGHilG2o7b1SR8MbFjUZ6r1+nnAM2KVUHXyQ
-	 0X8FGTWueR3oz2rIFTQbnb4CQoluR2bpZ7oec6aPGU4T/yrSF46uHtySZKH1lXfGwddWR
-	 4K41YxGkGC5K7RKrwkwEmbL+qwKyM/5huY+fgRHugM0LLueR27gIgJyM9gUyXJrbFzYpI
-	 tBqUG1gv6+vJ6x4dFzUHspplfBhW4YX7nf+96KpcZypZqA+P3i7/9i5X7z1bthliP2/y3
-	 XOl12lcqLgfrXyJwp7aypv4md59PDQQACoHpBBPFOPebvsayxfytjjfbzd/kw+BwkCQ==
+	t=1796725586;
+	b=x3gE2+iU9JQx+JMIo+mj2iPhnaeL1EbEdHkBFv9X+9I4G+W998M44Xl7rSfrV52KBMns
+	 ARYLAoKGGC5Fa+2FD9P9GPnDvxA8BaxWobK6qxEYxHuBZJ1stCigr9es/jIbzUQWxnAWN
+	 JVQr/Vr2Wl+MiN5oMQeER9zc3M2+1JNOHL1hRyqebmZzYK4GK5yY0rZ5iyIw5762ELLBI
+	 DSy3J3/fdmUUBtH+PNdtZ2f+DwZ2117HBh0oOhFBKxX7ihptnWJ+YORWGOAcM85AEejpE
+	 yfcEalJYURLKuu6iZ5ABPQwQG2fhKboao8lVJL/8sywHfTdoFzk99xfRorJ++PbvzNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724799;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Q60f6aRIQEurB9koOFHE+WTEV6m4U4AOxgYuYCYcNXk=;
-	b=laFKDPy+0uiOf3GkpX4rP+V73+f8vaqQGrvQFwkeMljmxePQm89EDLw3J8l/NuL0fPbE
-	 o6+rbkg4EC8poLcOscLu5NUEmxpqdwN5JwD5KvW3sEdsPgc4Cu/T0HzrDmA0Umnkad5E7
-	 GIPu7KCCDesZvsO9as2hnMKMXFeLFcaJDNwYhKVBPmULXWpZ7mK8DT6QarfK+Oo1Rs3OQ
-	 579OKDkSSUJkUBGtzzghDA7KyQOPLzmBveWAL9X5Tun0wlFYXyY1tMmSTqN4qgu7/tP0S
-	 KXMqDl6+SvJg/Ql7+n1F47WGgnR94Q1Udj04Q/72YZMMD+H4SHtggj1gvptfBLOtrQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725586;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=sETx5Ml5qUUKA4UCLqtN1IHz2ZNOknQxcGaQHg3eYCg=;
+	b=k60GijEqxoIUh8YVsxjZmFtF6jDmAqaeOco/CPnyAp0k9v1Eb16Psm6A5WB4LHRPCsGj
+	 XQp3UEwLSDziIGw7t2BL8h39gp1JgCB1QVPmAggHGMX4QDO379PYR8+VvmZYzxfTLvyRB
+	 93017F58bzR7Ls42y75QMJO170QodIAL9DkcSWB3DQP5ChWE0Knj6lf3PBhPtse+dCy72
+	 eTQ6USp1Ds7mC4srRM8BWoyEPrTUbFm7Ek+t5ij12jFAfnzXJ09XczrFoQrjyy3+7VPs4
+	 Vhi48k90XDe/7BXt8OmvwSAbkHl8OowzKA/fNLo/qUQkNr/NQjnN5Q3zzhXALSdIVcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=PSA7Isin;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KDWLcG5F;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5B9606A32D
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 10:13:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A5B9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BD6A606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 10:26:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BD6A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=PSA7Isin
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso6230015e9.0
-        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 02:13:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796724797; x=1797329597; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q60f6aRIQEurB9koOFHE+WTEV6m4U4AOxgYuYCYcNXk=;
-        b=PSA7Isinc383HkM8P0QQZaz+q62Z18WVzdaCaMdinTyaPinxv38qtqVpc9efHMbvhV
-         axZ6g/I3t8DbZSDnZBohJyuso6zQ12na8EE673wJ60/FcOLTPZrJo45utsG7xa28S3Jx
-         f5vYbbtDTyz8kwcQp9W4lBesxH40ZYaRT2gHlFMYqQbzsSh4JLQPVAyYfYAwriQPyLC/
-         Zk+5ldNPp6CMTR8uKH9DynERq/IhIT8QEw+J0aDg4vznHViuVm4tpHxkBZMMGUD1FWqt
-         AeCXkH1KMhUM+ibRE/KCMiBIjs3lrZrFVau09cl7IqphqCG5eReUI48e/dzUvKt06cW7
-         bEww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796724797; x=1797329597;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q60f6aRIQEurB9koOFHE+WTEV6m4U4AOxgYuYCYcNXk=;
-        b=e2QGzjwU6iPCOf4bYBG0QVIpjbYMWhjRIn85ZIGXrQf04OXE88XgzR+bfzUGRPLvby
-         tCQMxDY0FC0leenzMEAkf5IRD23ZRYBg1mjMXMqbSrChH922qsF1qomourvz5w5oUF0x
-         gExSXbjhlW2wEn1ehVNU7TG7QyhL+jQThhTvyPclcTmPAFSngW63rNZCyoImZ/Yh3Ypv
-         537pVCpds7uikOKrEUawlQI8Qf0juICl0q46aX5r2wz6QAVLmhjfpGKvvuawEE1VqhSu
-         8PJFSgPk1oloQYicSe1tMGs9bmk2YQFlUzra34ACPePlFzaH3pmxZgv9YwgkNQuPZQFc
-         Gasw==
-X-Forwarded-Encrypted: i=1; AL+hErGYuEumjCwHJXiPMKyFSvjpArWFxGrs2EOLewfn8phd8A599uEa17CftK8WfMd8W5xJnoGqVNTF9mzbg/BKNMk=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8BxlTcjVxfTIwbRTWq2dVI2s6359wvd+JFPz1UWfyzo7Uztphd
-	lP8EPWXUt0pJOt0nhgyMpwB31qA9zc/JmYdWCtAI94tk7mnS0fpVzbJ4mDDgbzUssu4=
-X-Gm-Gg: AZFdTZcliZSSM6GT+Rn2ugnUulVcQkYt1tyQNcNYieBRHQsjI9ZGYHz186rKj2SFUH+
-	n+2cZ7V6UoQ2mlvM38SvfR4xVCFI/Ssl87/a/WP0dg28BeZvsQBC2ANjmvdxrax0g/k3Q0Tu4AD
-	rKBDFKGjc84frBb0wtkAFDawLgm00GoYSzIuUSbJGL9NhQ8lXMSXZqkEQkY2NA0FwDdRUwu0IUy
-	Andw0t7nPHeel2RYDgj8Z4AEEQ5M3l0jb7aLEZ9k3GVPmi92wvWgHg87BKYtipIqiVVfFLWBlya
-	XXJ45aTyrR/hemZxmshMPrgcATQfTGVnb3v3QZA1j5+jkSv4E8VIlHzarJMTkKWjYHrIV/MX4Dd
-	+pIFXMSa+bq4dpv90691alsWaJ0UyTNOb5FiYMfsugBNlBfqC5/bk+iID7aXzQK/0XhygtNepe5
-	6jwY2TgYGwiXxG4syAEF9NQsjpwCOQgAnMOYWB+bY7Jml+m7WRq72K+BOokQtJesh0DJJ5Gl8Yv
-	wsuRTquk3RYJYe6zZkhrzwtx0CdOJ58RVbTLUyigWR25yXr6yquq/wiFmwp2274gjRAZ/y0LNtl
-	fRdJyy+dr1qDy4YwQxVq947dxNzYIVGkr0akVLe63qXtpN0MWZHPeKRb84QUCZ7sSiBwSNGWPNw
-	7Kqu1bewQKrWDRg==
-X-Received: by 2002:a05:600c:6612:b0:4bb:5d38:259f with SMTP id 5b1f17b1804b1-4bc06bc3956mr42698645e9.12.1796724796894;
-        Tue, 08 Dec 2026 02:13:16 -0800 (PST)
-Received: from ?IPV6:2001:a61:137e:e901:6a99:fef6:17d:44ba? ([2001:a61:137e:e901:6a99:fef6:17d:44ba])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06ba19desm50285115e9.3.2026.12.08.02.13.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 02:13:16 -0800 (PST)
-Message-ID: <e6c831b7-f297-4548-bdec-8771a97d173f@suse.com>
-Date: Tue, 8 Dec 2026 11:13:16 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KDWLcG5F
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id C036C1A1939;
+	Tue,  8 Dec 2026 10:26:24 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8E37760259;
+	Tue,  8 Dec 2026 10:26:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4FBFA11EA15EC;
+	Tue, 08 Dec 2026 11:26:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796725583; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=sETx5Ml5qUUKA4UCLqtN1IHz2ZNOknQxcGaQHg3eYCg=;
+	b=KDWLcG5FoDAybdhOTqDx40f0gm/x3Ino/TTDaooRy/kmt2ZRhxsBK44ohWiNs0lcuy06Re
+	oszgUmEOlEo5Rq9Yq00wRDwmESa9S5Xskb7/IlgPXwvU03iz2RwOeWqBuFXYHrxMuNcYNj
+	fK5a1GYtVAPwatVHErTnTH7+hCP6K4mnwAqiaKQku7+drQr169hBKMoXVATUhztWamwHTT
+	Y+Q3cS0QvzSnIBmbJQTwDOZllX2FO0Z9yQuILmDXRCrpDG4mgE8vxSNOL461wJKlygko24
+	bmgXzcsr5RC4NzEVswPHSBZtrJlPjpTBjMJbT4jrpOrwP3hSRGzQ7gSfqpbrNw==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: sashiko-bot@kernel.org
+Cc: "Lee Jones" <lee@kernel.org>,  "Harvey Hunt"
+ <harveyhuntnexus@gmail.com>,  "Paul Cercueil" <paul@crapouillou.net>,
+  "Richard Weinberger" <richard@nod.at>,  "Vignesh Raghavendra"
+ <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
+  sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH 01/10] mtd: rawnand: ingenic: Fix BCH_BHERRn register
+ offset in jz4725b_correct()
+In-Reply-To: <sashiko-outbox-254194@kernel.org> (sashiko-bot@kernel.org's
+	message of "Mon, 07 Dec 2026 14:03:27 +0000")
+References: <20261207133948.3527519-1-lee@kernel.org>
+	<20261207133948.3527519-2-lee@kernel.org>
+	<sashiko-outbox-254194@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Tue, 08 Dec 2026 11:26:19 +0100
+Message-ID: <874ico83w4.fsf@bootlin.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,43 +77,50 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] USB: serial: ch341: use more read urbs
-To: Mateusz Sikora <ms1qaz@gmail.com>, sashiko-reviews@lists.linux.dev
-Cc: linux-usb@vger.kernel.org, Johan Hovold <johan@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-kernel@vger.kernel.org
-References: <20261206001844.14858-1-ms1qaz@gmail.com>
- <20261206001844.14858-3-ms1qaz@gmail.com> <sashiko-outbox-252017@kernel.org>
- <CAJVRaEWCRE61RkOX+7=7xh4mycf3Ai+g07LBeLHCuvqUMyvyow@mail.gmail.com>
-Content-Language: en-US
-From: Oliver Neukum <oneukum@suse.com>
-In-Reply-To: <CAJVRaEWCRE61RkOX+7=7xh4mycf3Ai+g07LBeLHCuvqUMyvyow@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 06.12.26 11:23, Mateusz Sikora wrote:
+On 07/12/2026 at 14:03:27 GMT, sashiko-bot@kernel.org wrote:
 
-> I haven't measured EHCI or OHCI yet. I'll see if I can get an older
-> board with both running and check the 64 ms estimate there. cdc-acm
-> poisons its 16 read urbs one at a time in the same way on close and
-> suspend.
+> Thank you for your contribution! Sashiko AI review found no new issues
+> in this patch, but noticed 1 related pre-existing issue it does not
+> introduce:
+> - [High] mtd: rawnand: ingenic: jz4725b_correct() returns 0 instead of
+>   bitflip count [1]
+> --
+>
+> commit f5628cea26480111932697459a0b65a98456ec9a
+> Author: Lee Jones <lee@kernel.org>
+>
+> mtd: rawnand: ingenic: Fix BCH_BHERRn register offset in jz4725b_correct()
+>
+> This commit fixes the BCH_BHERRn register offset calculation in
+> jz4725b_correct() so that even iterations advance by 4 bytes per register
+> pair instead of 8.
+>
+>> diff --git a/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c b/drivers/mtd/na=
+nd/raw/ingenic/jz4725b_bch.c
+>> index f2e048efe91c8..7e0e4c9c43b04 100644
+>> --- a/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
+>> +++ b/drivers/mtd/nand/raw/ingenic/jz4725b_bch.c
+>> @@ -255,7 +255,7 @@ static int jz4725b_correct(struct ingenic_ecc *bch,
+>>  		if (i & 1) {
+>>  			bit =3D (reg & BCH_BHERR_INDEX1_MASK) >> BCH_BHERR_INDEX1_SHIFT;
+>>  		} else {
+>> -			reg =3D readl(bch->base + BCH_BHERR0 + (i * 4));
+>> +			reg =3D readl(bch->base + BCH_BHERR0 + (i / 2) * 4);
+>>  			bit =3D (reg & BCH_BHERR_INDEX0_MASK) >> BCH_BHERR_INDEX0_SHIFT;
+>>  		}
+>
+> [Severity: High]
+> This problem wasn't introduced by this patch, but does jz4725b_correct()
+> [1] return 0 instead of the number of corrected bitflips?
+>
+> After the correction loop, jz4725b_correct() returns ret, which stays 0
+> from jz4725b_bch_wait_complete() instead of being set to errors.
 
-Yes, and that is inefficient. At the time that was written,
-the modern methods were not as readily available.
+Does this mean patch 2 should be fine tuned? I'm not sure.
 
-> The last row is usb_serial_generic_close() calling usb_unlink_urb() on
-> every read urb before the usb_kill_urb() loop. If you think it's worth
-> it, I can add that as a separate patch in v2 and do the same before
-> the usb_poison_urb() loop used on suspend.
-If you really want to do this efficiently, use three passes
-
-1. usb_block_urb() on everything
-2. usb_unlink_urb() on everything
-3. usb_kill_urb() on everything
-
-I would very much welcome if you could centralize this
-in usbcore so that we can share the code.
-
-	Regards
-		Oliver
-
+Thanks,
+Miqu=C3=A8l
