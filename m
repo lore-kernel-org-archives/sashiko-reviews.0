@@ -1,96 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796709751;
-	b=dYby5SQlrTvU8OVVm1q4kTIwn9lxb5DDzsZyLjFT+muIyspiBABnx9sNr2+kTtiHg8AS
-	 idBsEo2gTUeYIEeQO3CWN/MmZg4Tn217k9kmIRdRnBzgEpZ0U95Syl6MQKu3YujOr1o7H
-	 QlxNmw869uP8z1FWBbw7q4axSabzSqvxOmF6CuY20HLCUE/kVUnvyM3OGTiE8GTRQOv9Z
-	 MQ+ziVR2zGLdzB2nn2ATfSJzm1kJ//4UIKFI91OAZrfqY8Zg7dTpKL+48cPFB40q1nw6x
-	 gJ6Q9r8dwHbJLsiGrc5Xl8F/znqCBPhwPK1WCDn329bQkkfMkyZm4+1zBlu5sw3K9xA==
+	b=SOZvkRN+eIVLUDXCppjv9y4qAblcKDbWQzfFLyAfYEiYQynGgalW3H9CFTj5puhlSFtt
+	 4UuE2ebjPv+MXy2372TVgn4Qs97Rrp0pyroA9i+Y07TeAp+thHyVk1lKo+Ck2sT1kXeon
+	 1ZCGhHHRm/Du2myqxfdRcIA1TmdfTiw1ueH41MjKSGt0V0CywbMAzefmnB1IYLZC2LrKQ
+	 13wgt3MM70A2IXFESre7AB0n7NRh7ub1WzBW8iaZofIZr+vTxoWMNfg92eijzltyjRvmv
+	 xEpB22r+YWnrvQXnGp759qLgm/OEht/OcpQfzcmAK7F2Hij1wzeQiLPQiicYxAQCKWw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796709751;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Gqw8/HOemVBS9GomXrl7iAj7k3riBdy0sCH5nfAv+Fw=;
-	b=V1n01wqBATqWy2LTyhHRHUdC3O6/2zC8X3e/F6KvgxeSWAsuk73zt4eN55O+wcspuL2U
-	 7BveRyIOUIj0qgj+CB4eJMzdVrRks2BxUk6jh7gubgTsx31nhVp1BzQMWPuS/7jMnFOb+
-	 YE18z1+M1WirR6BvOYPpdbFgpHR21WhKxcwPhXyLnOCfxfFmwU8Zg4tQAF7puiHcmYjmY
-	 pdCGDci5UKKkcSQl5hlJOE9r0BlxpWufqLnKtNjXuGF/XUAuEUT6ZP5g3mnd6+TSAyl1u
-	 XXXd2mZWSTKZVhJAVd/NXkOD5HM2QOoQmE4GdgU6KzF0s0SGnomMbqWM4L2NvMHV5+A==
+	bh=g28TxJAh5rerhFvk0qIKMihNJ2UuMJ2XLSplpGJzpp8=;
+	b=V35eGXhH3u867TfjKgycAbBIBkZOGg/s3Z5Q03oSjMyR8Nhydxc38bpMunjc24UAzNql
+	 Ekx7jc1T2NPVIyFmGAj6aUla6HraDYYF50nAoTuk0DTzzTbLNSHdSfTALSZuFuRQVTxH5
+	 hPon/+s7UtoDMdrfm/o3C1RI2pbuPa9WwjzoLKJOnGorKbvbr+ZOqAeHbC9BZu1ZQc2JA
+	 H3tChVVHqdcH5/O0ylF1rsqllgFFP6aKQIvhcQ0pblVaJqB1GapA4up47i7G7QudA8HU+
+	 95E7HwG0HBvKhApEeDX66XoO62E4QepH5JmhAJpqmLFnCqvqSwduA9dJnXtGwQ4zauw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.171
-Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XH1Pxl38;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.180
+Received: from mail-lj1-f180.google.com (mail-lj1-f180.google.com [209.85.208.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBE9F606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 06:02:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBE9F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81482606A333
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 06:02:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81482606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b01deb6c53so5160821fa.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 22:02:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796709744; cv=none;
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XH1Pxl38
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b022db5538so4815511fa.1
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 22:02:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796709750; cv=none;
         d=google.com; s=arc-20260327;
-        b=BKuzJzo64qSUaQ6A9q7WLtXjo6uyEhl5dJ0mzdKp9Yisaw3A/zsbtjLEUuNetCq1ns
-         rHNIyXV9gBezQOiT/FdOuNv8yWMJ9GxYBMmAsBSAcrsOUhCHR7SlmifTGZdq+mfHuDzE
-         VQtSWyurFIT1CRbdn4ecJmfO3s3tC5zEFHzRwFjI2YblkB7BZol9rBg/2wSknNotykTa
-         97KOMKCHaxBH7w0MZeVLHxv38C6MCk50WrZ+o2wnLRzB1IhvfufNxbd0DFDNzbkxa9JJ
-         JjF3JGxfykJmT+x2Z/482vWfsgKkpH0uc5t4CjqqTHt4w6hUqdbtQcDZVb0vPXwR3HKH
-         JvQA==
+        b=o75bJUa8eH78Kjv5TMH2cdWccCwgY51WzGpXU+BIx+1E+CCmXlYjgsPJUxv0aq0o0D
+         u+GYfztUXTW2ziQgA58W3BAOymqsjjZceN84KlTjICDl0dXB/Cp+5VcmG4mpM+Elce3K
+         LZL5CItvWKe1UkzUBTMzoDloQ5aGBtw49cuEndRqtUS+huiygIA4B7muRB9rhmgHoZCj
+         T91RDLdFLYVx0nDOOpMGBXRST88FhBLUlITsJS0SHlM1bMn4FjoCpzPlr/eunFDpHQvf
+         FUIsLoUCLiI22hZs396si9/VcYv64ArIuyjTXgsikK+RC36SdgWl26B1/vnfUiRtlJjd
+         W1sA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=Gqw8/HOemVBS9GomXrl7iAj7k3riBdy0sCH5nfAv+Fw=;
+        bh=g28TxJAh5rerhFvk0qIKMihNJ2UuMJ2XLSplpGJzpp8=;
         fh=/pNdPGSL7ubAyatZ82+wlnjupiDTvrpwsizegktnd3M=;
-        b=n0mUwsDuo41RbGGGRRbJa924RCCUPDlri8gLMvube9ef9B5YC88teG1v9M1vzOfjow
-         yAGgZSBu5+/70CGGU6Oy0WOJMgyZd0LHY+TOY9qnn7Km+pyBlLXCuE/7esX05Uyuv5zE
-         yPn43vMml/sIFcogQ9JpM4blRGgtav4iIyAr9KE15RAcppqTqn2WFeLo8JwQcU3EDRe/
-         7k6KHfVrDwhsTrjGz7APtYetmWdFiuyg3T4h4PDTeQQHGGrhcj3rNqrpl4evDTZfMFlB
-         wdYEU3lqQjfgozCyUCjlKmAIQT5ZICqtO1XiteAOluJy8SdZWg0WqZI9GH4X8QKdrZxW
-         aNGQ==;
+        b=ecyRppGu57TQY567NY/z3rH1Fr9Fyqlt3v5BB8+MVHuuRhRcqHLf+ihgJLFRlf0Nco
+         rjLK/4/hZF0YNW30syiYxG+sVF0C4zgnjs5dDNtwHldRzvuLPq+u9o71s+XMjDTE2M+4
+         keN9qmqtAAwYj20pK9TzVxEg37zUHbPypxDTHuSktpDQch/h56DXp+mtkCYReFuE8tuB
+         RtU0/MjWYsWQDIiNTq7IBmEZxI28ynYuDAusG5U6pDq+WyZ4O3qKzMymBgxTd39gOcXM
+         ojFGq48ohYTiJU9hwIAyvFWcXRWOamhQjlQgxN/DmbWUNKHBAkji+kNa0NOUA8n1fPCr
+         DScg==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796709744; x=1797314544; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796709750; x=1797314550; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Gqw8/HOemVBS9GomXrl7iAj7k3riBdy0sCH5nfAv+Fw=;
-        b=G6EDjnm72/X90K/mlAg6omjsJRSjunk2h75TIgUhW6YGMJg/iIKCjk5wuB6mdacJup
-         nEihTAw7Xza60Q3Ub8kmjqv7rszraledxLickp40GeR7tbqUD0CYnt3/kl3gqqpRyqiI
-         SlyWFB+lv3Rp+zCv1+/TSosyTKm6V5dhRlcDEsfGnKNL6HPqZY/2hT8exk1B6okts/ZG
-         K/FINLF+AKNjsXxuhc/NaM5hrSmwXVMeM9uRcrhQ5zYRYUASL+8O7DOUOkY6uWb1Xj1F
-         97P3mxJYpPGyFQzF5L6T6FKSas7y1tR3O/bxbb2oelM/07FRgsv5ayNnOdLh5UGAuXqs
-         7lqA==
+        bh=g28TxJAh5rerhFvk0qIKMihNJ2UuMJ2XLSplpGJzpp8=;
+        b=XH1Pxl38SpUKHyZeuFryozIbO5u8SzK0pPcRcntKFDr5OysUV81PZ33iRSs4HrxRAF
+         NL5YJKGJjljJ3jI1vxTdFrE7VaOrYh93BTTFNgC2rKQG/s7NeK47Qo8CFrBF9YyakZSd
+         pCFZ9hxqIN9DAuEYNJbi6bXcwnwsaQXDGyuydruRV1KFWdJcH8D8orKhEv6mqljsK5F3
+         tO4cBMbeY52kSGCC0UDowYU3QQ+TkeukSPfv64V82YgscnmFhC+/Yo9p/b/BesUsPw9V
+         ryy5qV8iCjujZ1PbSRngAZlRrQR8QvIcUPiWjQtUBp+bW8zRc7krMqY7NU+CuiGJ5D3C
+         MGmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796709744; x=1797314544;
+        d=1e100.net; s=20260707; t=1796709750; x=1797314550;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Gqw8/HOemVBS9GomXrl7iAj7k3riBdy0sCH5nfAv+Fw=;
-        b=QORC2BGjU3QHfHrXh4fYQ3xbRnNU1aQbm9Rp8Q5q5KIPD++DXaXHEr3c+a97kAjlLR
-         q/9abwGoD45XwBpW9fjr0eoBvw129N7vkkHun7RHwFmPTSIoJdzOuq3a40resFSIj2Wk
-         qVfC9redd6LKt84pywRHsYRehjoW4cMKNaCfo/hBJNVo7W/20pAIyCbGM7acaC0GvmD6
-         VZ/lR/shWXLUfv6Bp8KeKeTmHLPzrBwiAr8HKOiNKsa+So5EZDSVhT95+pq3PINjQJq1
-         dnng5b/WQnIPnaUEF8taC+yDWy3rb25u1aptWRvMRhe1r807nKuurDGvUoS4QkBCv8RH
-         M0cg==
-X-Gm-Message-State: AB4q+uGQrx6+KSk3m3h0YdjI88iNP3RrujpKjf9Alq1kZflZZbSKDePE
-	neUEuTetm3V3SBTnZE5OiKMq2JbOU6uFpl9dQljaBL0h5p3zKO/UEphqHvoFIdt41phgMSnPfzP
-	t0sBc+ruS9l+f3NPbmtLs19LjpSp4QIWFQz47
-X-Gm-Gg: AZFdTZdSnW236PWw5XEqIhOU7TDU3/m6Ezfr5+3JWKagYv6bmBJtOEcynD1n9csOFcS
-	i0MrX5jBAXFwIML8EkM6ef+mGfGVMkiqzr18WtjEZY1wDmMS/EAsUshnr/TNobOjFbSM/Z8dnCc
-	Uh6m7qDWK8FBfTAKvlqvHpB0fje0WSnRHtPHcwhCHXL7ZZgI0aSu+pOyVFb9ZMpqpV+X7Me2ujS
-	VrgRzyr6FEVASJTYJrvnwt++7eG4smCg8KfIgH4zw6r2Xbdod5xuuuVgLZwdpevVZvLY5EUJze6
-	udsLZXMEW0NLBzKkJsl5sTf5FxIytp01BqkLDVbCV0lwggwL4TNq9JW7RA8Sjsshp0Aemj3tvmX
-	4ZHXCgDKMDcKTJIi4OWmoXkGlnsAGz74dV8c8
-X-Received: by 2002:a05:6512:1587:b0:5c3:9c32:696a with SMTP id
- 2adb3069b0e04-5c3a9000fe7mr307945e87.32.1796709743740; Mon, 07 Dec 2026
- 22:02:23 -0800 (PST)
+        bh=g28TxJAh5rerhFvk0qIKMihNJ2UuMJ2XLSplpGJzpp8=;
+        b=Sj05xtLYXGH23Bl5GSH7vYt86UVBCjRU/WldneCizh8mqptoai47H4Hb7wXWdo95yr
+         UNpUWcOHavG650TmEox6nPTtSI0YSV2APKAftkimALLl4rubQQqX6m72mRVImF9I3lmG
+         sWlO6trPDm+RW7oimGFPaxj7lOAyfRMijdgjysPKxyp8sbTC0Wmrv/tZWZFF0Jq0pnqd
+         EWG6KPnYX/3JoazdjS4TnESKSwcrJ0bqkq1SCnVWabJ3Hr0xU0zUv/y8m504pgMc2GBL
+         5/Tj9fxiR2DnS4CIqX44x9jkeXaod+AhRNaRnlz3nr4pUGOYwH55jOe56Bv6BdUDzmdn
+         ooCg==
+X-Gm-Message-State: AB4q+uEmTi00SaEe17fdYCq8FZIy8bGtY7m/WFTlXyeKZATFqvecmhzj
+	8Qy4OEFMmTRQpxXpxG2IVjmsD6GE3Y9FfeBWkQzmJea4vtvn+OG0NpG6eqBCgYyjqQMDJfQMI5T
+	FCbgyoIb9/d1iE9thi5xjGSXI+uDZ/JRrXmYY
+X-Gm-Gg: AZFdTZduzMjy7tnqyGJr/dChsDufcdcTqNg1fOVFqZCQuUBkJ4911bLw9Np3lpEl5TA
+	yTn24iU+eP/n7SABYtNcby+hGFCAX5PPbQSYTpAns4ca5DyKob/r9sc7ub5y9pWN0pgOTRJgDcA
+	9A4vpXor+JK2dW8oqKbpqdB5EcoCKfWIaWp/0lh4eBcjgwTMSzcIS0y0I/41RnD6Eus87mslrMc
+	Zh/EM5V8fCjQLkPip+yC7pgkWR/qPFzcxd85biAGvLyvjufrkfpoFMRS83IV7ZFmmnllC/6+Bvl
+	h/NAraCDNcycWNjUGLMnIUb1zcxwLd65sZYqrNq5kZDQWCltM3/36xQ5cY5koLgIM44xI1HcXFH
+	WpUJvmaiplHKk9DYGCibC5vu17dyUzKd18HCg
+X-Received: by 2002:a05:6512:33d3:b0:5c3:9d88:4741 with SMTP id
+ 2adb3069b0e04-5c39d88481cmr1475294e87.54.1796709749518; Mon, 07 Dec 2026
+ 22:02:29 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -101,14 +104,13 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
- <20261201053711.8090-7-kanchanapsridhar2026@gmail.com> <sashiko-outbox-244914@kernel.org>
-In-Reply-To: <sashiko-outbox-244914@kernel.org>
+ <20261201053711.8090-8-kanchanapsridhar2026@gmail.com> <sashiko-outbox-244915@kernel.org>
+In-Reply-To: <sashiko-outbox-244915@kernel.org>
 From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Date: Mon, 7 Dec 2026 22:02:11 -0800
-X-Gm-Features: Aa3M54rSQINrK_PQeDS1c7CgphRHnr-mT-XS5AfeIpY0j0sP2z25d_-gLvDE4gU
-Message-ID: <CACpmpofMgYc6_ziwUM_iccVPYyK+Ubf98Kd3qVXX=By=FqBY1A@mail.gmail.com>
-Subject: Re: [PATCH v5 6/9] mm: zswap: Obtain folio's wb_enabled status once
- in zswap_store().
+Date: Mon, 7 Dec 2026 22:02:16 -0800
+X-Gm-Features: Aa3M54prt--IRI1tJFbsOPW3Iy5kJOmQERWoG3fr98BxEoC7QvlZS2ISnLdNX_g
+Message-ID: <CACpmpocUQNdPt4UpFBVLEG0PEAOxQ-stUpg34qRfnvZBXKTz6g@mail.gmail.com>
+Subject: Re: [PATCH v5 7/9] mm: zswap: Store large folios in batches.
 To: sashiko-reviews@lists.linux.dev
 Cc: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, 
 	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
@@ -123,78 +125,100 @@ On Tue, Dec 1, 2026 at 9:38=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] mm: zswap: unconditional memcg walk in zswap_store() on
->   compressible folios
+> - [Low] mm: zswap: signedness mismatch in min() in zswap_store() on
+>   32-bit
 > --
 >
-> commit b0a698a16636e6d780852601de469cf0d0c4e0bf
+> commit 33d59deafe5bd8836dd31d0cfe74c0ce9f35c05c
 > Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 >
-> mm: zswap: Obtain folio's wb_enabled status once in zswap_store().
+> mm: zswap: Store large folios in batches.
 >
-> This commit queries mem_cgroup_zswap_writeback_enabled() once in
-> zswap_store() and passes the result down through zswap_store_page() to
-> zswap_compress().
+> This commit replaces single-page stores in zswap with batched stores of u=
+p
+> to ZSWAP_MAX_BATCH_SIZE pages, allocating per-CPU destination buffers and
+> slab entries in batches.
 >
 > > diff --git a/mm/zswap.c b/mm/zswap.c
-> > index cdca497ef8dbb..c0c00696599b1 100644
+> > index c0c00696599b1..acfb29f3404b8 100644
 > > --- a/mm/zswap.c
 > > +++ b/mm/zswap.c
+> > @@ -85,6 +85,9 @@ static bool zswap_pool_reached_full;
+> >
+> >  #define ZSWAP_PARAM_UNSET ""
+> >
+> > +/* Limit the batch size to limit per-CPU memory usage for dst buffers.=
+ */
+> > +#define ZSWAP_MAX_BATCH_SIZE 4U
+> > +
+> >  static int zswap_setup(void);
 >
 > [ ... ]
 >
-> > @@ -942,12 +943,8 @@ static bool zswap_compress(struct folio *folio, lo=
-ng index,
-> >        * to the active LRU list in the case.
-> >        */
-> >       if (comp_ret) {
-> > -             rcu_read_lock();
-> > -             if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio=
-))) {
-> > -                     rcu_read_unlock();
-> > +             if (!wb_enabled)
-> >                       goto unlock;
-> > -             }
-> > -             rcu_read_unlock();
-> >               comp_ret =3D 0;
-> >               dlen =3D PAGE_SIZE;
-> >               dst =3D kmap_local_folio(folio, index * PAGE_SIZE);
+> > @@ -1620,10 +1728,14 @@ bool zswap_store(struct folio *folio)
+> >       swp_entry_t swp =3D folio->swap;
+> >       struct obj_cgroup *objcg =3D NULL;
+> >       struct mem_cgroup *memcg =3D NULL;
+> > -     struct zswap_pool *pool;
+> > +     int nid =3D folio_nid(folio);
+> >       bool ret =3D false;
+> > -     bool wb_enabled;
+> > -     long index;
+> > +     struct zswap_pool *pool;
+> > +     long start, end;
+> > +     struct zswap_store_context zc =3D {
+> > +             .folio =3D folio,
+> > +             .nid =3D nid,
+> > +     };
 >
 > [ ... ]
 >
-> > @@ -1658,8 +1657,12 @@ bool zswap_store(struct folio *folio)
-> >               mem_cgroup_put(memcg);
+> > @@ -1658,11 +1770,22 @@ bool zswap_store(struct folio *folio)
 > >       }
 > >
-> > +     rcu_read_lock();
-> > +     wb_enabled =3D mem_cgroup_zswap_writeback_enabled(folio_memcg(fol=
+> >       rcu_read_lock();
+> > -     wb_enabled =3D mem_cgroup_zswap_writeback_enabled(folio_memcg(fol=
 io));
-> > +     rcu_read_unlock();
-> > +
-> >       for (index =3D 0; index < nr_pages; ++index) {
-> > -             if (!zswap_store_page(folio, index, objcg, pool))
-> > +             if (!zswap_store_page(folio, index, objcg, pool, wb_enabl=
+> > +     zc.wb_enabled =3D mem_cgroup_zswap_writeback_enabled(folio_memcg(=
+folio));
+> >       rcu_read_unlock();
+> >
+> > -     for (index =3D 0; index < nr_pages; ++index) {
+> > -             if (!zswap_store_page(folio, index, objcg, pool, wb_enabl=
 ed))
-> >                       goto put_pool;
-> >       }
+> > +     /*
+> > +      * For batching and non-batching compressors, store the folio in
+> > +      * batches of ZSWAP_MAX_BATCH_SIZE, where the pages in the batch
+> > +      * are compressed in batches of the compressor's batch_size. This=
+ gives
+> > +      * better performance than invoking zswap_store_pages() per-page,
+> > +      * due to cache locality of working set structures.
+> > +      */
+> > +     for (start =3D 0; start < nr_pages; start +=3D ZSWAP_MAX_BATCH_SI=
+ZE) {
+> > +             end =3D min(start + ZSWAP_MAX_BATCH_SIZE, nr_pages);
 >
-> [Severity: Medium]
-> Does hoisting mem_cgroup_zswap_writeback_enabled() into zswap_store()
-> add an unconditional cgroup hierarchy walk on the hot swap-out path for
-> compressible folios?
+> [Severity: Low]
+> Can min(start + ZSWAP_MAX_BATCH_SIZE, nr_pages) fail to build on 32-bit
+> architectures?
 >
-> In zswap_compress(), wb_enabled is only checked inside the if (comp_ret)
-> fallback when a page fails to compress below PAGE_SIZE.  On the common
-> fast path where all pages in the folio compress normally (comp_ret =3D=3D=
- 0),
-> mem_cgroup_zswap_writeback_enabled() was previously not called at all,
-> whereas zswap_store() now walks parent_mem_cgroup(memcg) up to the root
-> memcg on every folio store even when wb_enabled is never used.
+> Because ZSWAP_MAX_BATCH_SIZE is unsigned int (4U) while start and nr_page=
+s
+> are signed long, start + ZSWAP_MAX_BATCH_SIZE promotes to unsigned long o=
+n
+> 32-bit builds, mixing unsigned long and signed long in min() and triggeri=
+ng
+> its signedness BUILD_BUG_ON_MSG when the compiler does not fold nr_pages =
+>=3D 0.
+> Dropping the U suffix on ZSWAP_MAX_BATCH_SIZE (or using unsigned types fo=
+r
+> start, end, and nr_pages) avoids the mismatch.
 
-Thanks for this suggestion; I have incorporated it in v6.
+Addressed in v6 by using unsigned types for start, end and nr_pages. Thanks=
+!
 
 
 >
 > --
 > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201053711.80=
-90-1-kanchanapsridhar2026@gmail.com?part=3D6
+90-1-kanchanapsridhar2026@gmail.com?part=3D7
