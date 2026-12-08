@@ -1,99 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796699925;
-	b=cfiLHu9tOPsQN0ravn2DIX6XZ15FKN8kVJ8ST9Qe3yzOryB8hMg/CC8XRg+TtKD1RnET
-	 5wH+0sSBUQ6kGy03PYPv/wLvl2/nw/1O+fwOO24jrFXJBB1sJIDVqMPczAzptfrg4kULO
-	 1rL3Ib5icqT4W6h/htchZr+ErF9t61Y1Gb9j8J8ZStDhzA9/8Emr1GHhZpFSD+CD6TrAd
-	 J414mYL7fbLsmtxekYOP6dkoeFhBsPbPjV7qRuOcOUf9gJjO4MjF5X/ghNEBSDg/KFkWq
-	 vMRdd1HTxp2bsyUUvfVsVJVNWqSxKHcEw0vOkELNniEMPoiJW8D5HV1RE+5OT+LPDBQ==
+	t=1796700339;
+	b=oL7h1MAorpz9J0kwPXh2vXlYnZN+FNhmjLwUvLvGPWtzIkkPD2FjamEJ56Od5Qb2D7c8
+	 h1mROpKw5JIYHinqcfmxa67fzpbed8PKMFHIGyEy5QVMSv22Nwjy5SwfZ/sJR8dVEjQeE
+	 3A4s0LkbnB8nzmwjFVO8PLfXCfmT5iFDbJKp1Nd6BSXTBMcrqtmBiZTxads51QpEt+RIY
+	 pvl0/7G1QbRMpUrmeaos9pm6BLQxdi0rYAo1+xyF5eYzIkJcfhylz6TKj60QUxcmM+xSH
+	 NDiIMHoTjZZurjJQU9JKBU4DflIxzUZP+37LPvdIDZPG8vTlZUTVymJdQbaLY++N5wA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796699925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700339;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=wJjle+/gTiZvdmUwGfvN7u8leOI9oJkHAHaB5hdDFM8=;
-	b=3KLZMcje6R4llahMfB//edV4hW+ZOvanu1SHjZ8Ft63buwIIFNFuallf613inahqgb6D
-	 ftKgBB01ePYAzcbNKhJRTLTrZl5eSXfEJeM71948cHiR/Csvwmuy2xJwy6hFAWm5g/VSZ
-	 PEalyRyd2MCTQjdttO0oBsFOhSKRqj4gs0pfaExRRuiDXStyk+ORxHv8ztaxevvlZTq2y
-	 iWat2GuQkxwc2iDbrzNGfaKqNBLoWUZTf/hMph5kq+utYIKxQJj5WotlQtq+QxW0aflR2
-	 3wLEt8boU07Yab44FttUGiAINz5rzuBGDc4HRq8R4HL9QI6DcjIfeZFAEW5MQ90eIXg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9O1urhbxNfpJ+ivfkkZeI9Lwmpj3oc/jlbCp9/60qT4=;
+	b=bImKEeOBK/Q9Be5xEnC5DrnkKs3vZOnUcAaSJloeDJejpQ5+dtkYWZ8VfyaoU0Co3DOe
+	 u6CRYnpa8wkrAPfaFepd6IpUem2R8Vr0WKN6VWRr8fdMkE75C+gJJPPVyTrt9W6H3z00o
+	 QqYxst7Uy6a/zczS8mxJJBkRoU9j+g7ZdM+7dNiLtpz1Owm0BGJYntHBlZCsUqfOv0LHQ
+	 WjRcUk3OcVA4m3cD9LJPGbx2coGD6UMAd4/lCRigSLUGm/pUDI1nyzL9eU293UQh8QBS8
+	 SO1UijEiJqN+izWk0RvZ2tp0EEp0Bn1NBjcDK7zVV5xDU+BxcUVouQc9dCiDXLkBtIw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nYDmN4Gg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.49
-Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CfsdCmbQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E94606A32F
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 03:18:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58E94606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE21606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 03:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACE21606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nYDmN4Gg
-Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-4ada9579947so2363313fac.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 19:18:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796699919; cv=none;
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CfsdCmbQ
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67db6d4054eso3698600d50.1
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 19:25:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796700337; cv=none;
         d=google.com; s=arc-20260327;
-        b=eY5mD8dpAlfdADc2y16jDyV2jMhxD4wm5QqROv1OeuYW4U10PZrnqUB7YLMg4HOr84
-         cE+gI7sHwXg7gaUtsQZPTjyc+vD5zlqgwkDY7CRdYgwwts3VA0rf+QKbdHSCHF4zdj0s
-         MrYUARiAHBFs/2v4XO9GAatO5/kfuflAaLJe0wnAg+HrG/niUi2Gvhf1at07P/tEjuYT
-         T+NfvK0AodIf7oH57QawkBlNrxPK7WN97U3kcJUqmVmm8SmGKfQJJ0fBXz6u/Yp50IOd
-         mvMVVihBmVy2J08UzFN1PcnTwCdQ2B/3DDshoY+SEJtwZfIxMcsuY7CVPCGGl6GSuIZ+
-         NeLg==
+        b=q2xXsJcc0ypBJ6vAT0RqMvycl9E8E9Nm1EW04HgVcyuFOvMwTeH0/3tyn37vFilCP5
+         StqU+dxPiVAaj6PM7Vpuc5jDcqSFnesiVYiO6GNy0JUa6zu/VeHXQrm7wailaholMwKS
+         BuuH1C9ivYnF6o6aSFVjGhzPTkhcqAia+4puica+zyx+tH4tJ+/WCW509HHI4PuJaaA7
+         a0d5wh0Kd0mKbenecNikAbu8jgimYsDyVqtsG8FYqbmOF2gAK2/I8RZbXjGn5OWajgKl
+         GrRVxKM/H/MXkCLVioPRMSkLsYbFsMXVJEG0ieZC1Dbi8q/0JgTJK/yCRfFoXRtb5D9a
+         /WOA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=wJjle+/gTiZvdmUwGfvN7u8leOI9oJkHAHaB5hdDFM8=;
-        fh=Je+XfjZZELYMeUFG782y9M4oZFPTVtwBgMoamcbwTg0=;
-        b=sOKzR0mPb3NUglcktiTr4DYRH7XfuyYjk5gNIspBYx6HF8pb9W7yB/8x7jBnkv/4hy
-         AthGzXgNwZf5Fgao9pNEje8cQikFA14LsejSSjZAaT7lzDX6mkvoMGz2FBOGkiI8P01a
-         7VLr5RwcbWEy1ezADp6JZlWKm3szh2z+7fy5jKAE8j06Uv8RK7Wq52dl+vd/RTCabcPJ
-         q6JN2OMbdAYWYMykrlYv2Frp46Ezj0VIi619kf+sRAc7N5Ct0npgL7lHHwzKA5OlNzdX
-         0HOI1Q9IH2O1YDPQGC80XrwbcoLB/w2xJSRiV9py6rRJx6ueCMV9PkIB40EUAYGxPNtJ
-         6mWA==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=9O1urhbxNfpJ+ivfkkZeI9Lwmpj3oc/jlbCp9/60qT4=;
+        fh=IbawaD5SVRxb6uIJImvVIlS2ydWBgWkx3DxEy4ksODI=;
+        b=PCEBv0Kpcg/dkAo0lEHYEfsCns8aIw6wa2A1+LXA8oyjXhFqXQ5nuWrFvpup5WcIge
+         LKxVnQfW3om7IOnMzV3Kpbu/u2CLpmmLc5/WGzg0YaVUoUIXsNwlu7eiqR4XI71tAtJb
+         BXzworsxOtsbdw1WjJ8TtkVJujGGcYsFh/xj7X5pmOCNIa5KndEavrmu/LfFK584//2g
+         E9tvICHCcJzuWgHMoKjY6RVaEIyth+2j2jLyVKos4KBanYohr2CP9XMHxUZvjCVguQ4F
+         3Q0Ohc2Vpk+GSZnzPRmtUG+le6tCYoL1+/RUk5l/El4KKv5iSQD9AFkhivxR/HgwDCXp
+         YywQ==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796699919; x=1797304719; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wJjle+/gTiZvdmUwGfvN7u8leOI9oJkHAHaB5hdDFM8=;
-        b=nYDmN4Gg1sv3kjbivuOoM8nACp4TP2X6zzng8umALUKC08gZEA9fcxpnZRnDpfgZGM
-         5iKw1ZxYdW9MXsllvYxHmGLKOOskpmzq1nuXNXKb0jsr1B0e8YQKB+mSCqpFtoZ/Cv/d
-         BRQQlU2V3oXF1MEbHYuanqob2CuslXKm3hfpR9ah0WgYGKojA1VgoU+Pi6EOZyBgYavb
-         zU5o8XGpGCj+ep+a5sfOeOHcRB/QmYgxha+rYAzir3E92tJqvgdPjgx4oyH/Ctw7VgRE
-         zysjCHys+5gcDYv1JGCrOqcnHdiPi34oGmR/cSvb9sOBM61N7rnnYdcPkp1mSeNb72kz
-         CmZw==
+        d=chromium.org; s=google; t=1796700337; x=1797305137; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9O1urhbxNfpJ+ivfkkZeI9Lwmpj3oc/jlbCp9/60qT4=;
+        b=CfsdCmbQwWEqR8grcmVGwcW/cYusifN1Bvihp5k8mDVXAtG6WslLYybn3ia3qwsHVq
+         YnzNIp4z6Fuf6UypqSACEva635l9ZteINTa3XtA+q1qUy4uBmGk2nOhk3qiAB6YYqr5E
+         itxfe804Me0wdtOfOor6pJcTfQ6GqLDVoQlos=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796699919; x=1797304719;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wJjle+/gTiZvdmUwGfvN7u8leOI9oJkHAHaB5hdDFM8=;
-        b=rAozr/XyWwveZlVydWT7HpH59A6+5iLc5sRRFS9QmlJTk+7Erb9lOjkNNB0QDKWEQu
-         2fzx59/xO7+Rhc9dBcJfcSjIWMxCqYh+2dc6SlxPQF2Q6wjehkJ1GjFkHlGIgQpQaINy
-         y0ojFdJJuFMO8WhL2ydRj3ljoIfw+RH3REMbsuVKN0Tc7DhWGCql2FUfesXWgiH2/sFw
-         58lC/oxtTrkx2neAMR0uu/tPM9Epx4JaQERyjy3v6zWLoO1JT3YFEhZiU3m2Oe6tSaJi
-         y9LmAhZ+uS+OwA8wzYLWKp6eAJWdt5b5XmCFoHebeuQODJEJ6usWwWDkdOTxPb2tm0yK
-         GGFA==
-X-Gm-Message-State: APuU4Z892QyKFKFeFiCx9V6zzVDATXooayhlKFyzr/vFbxE3NBC/10jY
-	5nf9+9hDj2MM2TywQnmVbFp8rvY6JU1vfOIfYTyQuXOVYkuspFhhNXPJNxNB5QC22JT6/H2RJfZ
-	HJetVgFq5J+MKrAEwt8wBGG8Gu6/g41WD743aKl0IsV9eWjzRgNbZf1Aq5zg=
-X-Gm-Gg: AZFdTZdZhjaFHTBFe3d1BqWxLL6rwtwt6EmmwCe7rjtcKcNL+vZ++3oCAa1bQLQDFlW
-	F7rh5tY7nWvJGBcYFXAnEapJrxKG5+OURk5jVEHqochbbTta2XwdJu4hzLHIfXkLD76uzPTAwid
-	rn98Tkbdm7H7zfUjWXr6XseJLx87QUzE0Ko+xAxgykuILHoQSTBm/53tgfrIl2tQtY2+5mKhlSs
-	rVrMvLbw5Vwnb9agR1MS25+cXugneJJsHdmf1QIJFhTE/w9J858uiNS7K09Z+UsSzliF+LBVg1/
-	eE+XsbbBYszm62TA+vy+nTpU+1C4qTcV7wlwij6FFs0/UjyCmzs2ogO7ciqVDEJIB+ydWJvpEU1
-	Gyr2YaPwz7yhMULhjQvHJJt09twjveBwWDgC6OMPLPneOlH/9105Yv2ho9hV6l9gvzN/a6RLT4c
-	GWhcOOitklEGy3mDiZvTz3nWK0gjs=
-X-Received: by 2002:a05:6871:6989:b0:4bd:2ba9:81cb with SMTP id
- 586e51a60fabf-4e3d11203c9mr10588878fac.6.1796699918829; Mon, 07 Dec 2026
- 19:18:38 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796700337; x=1797305137;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9O1urhbxNfpJ+ivfkkZeI9Lwmpj3oc/jlbCp9/60qT4=;
+        b=rn3qww32q67tDnKSuMgzeduwiPYCu/1M4LrVRrsKdzwVuAra6hg5gqMkTmcwdbCQU3
+         wgevnxlSP8TvX006D6te2dInBExzjVZc+U8IBlgKQvISuk0eBQY+0FJ0n1DewqERVmL7
+         ibHaonmq5T4hBqBZNeRsGLvpFz6SWag3PV3C/qWOfssT8D8xradCN3LNRYAbLmrZQEtd
+         R/oxY1bsfMeIH5EVLWvgDrVOtcfUgjdto3fVyqpiCJ7i4IQEi+ZKlYigMmFEOhTKNqfu
+         GZrsLSBjvzrAf+i6uLEy8W/dXivEJP8Y+/84E/S1F+tCPkA3uLzAts8EPBxHFU3d0Kxj
+         Mieg==
+X-Forwarded-Encrypted: i=1; AL+hErHnVHg6OVWw/GRvCZKEU0upb0bMM/VzOyYxX4/1cdaNFveEYyv957p0rPRGk0r+jHzw6O0Z4Z+hbjF9ypFa6mE=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEP7WblI+RHgcXSjStCjZ9PUeYE9oRfhfzP88ZDPiruUBOK71Am
+	MKOdJxRjn5hjHXBe/6H4mrrYt3DdtSs4cx7+hErufcFkuckkCXOWl84xAPs4LbVhyOq5sFz0INP
+	2Oxrp8IV7TZ4WUpTsvqE6ahbfZxt81uRAIBQY8LlE
+X-Gm-Gg: AZFdTZfwv3P3hm8ApSR0r3fUWcZ1IV9lSE7eahL8SdMOX1gJ7/UJQySfiFw6DZTIPMp
+	ziadkmsicc06xNHt2yO5v5leJRTT4o38xwLP0tdfTAzcu0WtRxBAhVP0KaGMA/U2FgZkR2d42ma
+	KeiIbKsHebesgWiygx3w5gqjhpIN2407012NYEykis1b0ajN1HNMApJfNtnrVqhl7S9XkXYfuCg
+	zN3Doo5VqNAB6iuenw+JlZmfZNDj1ubq23RKIu3gBDuSKLIwwVcI/pksHsola5qfTKpQ3tTLSVT
+	hmoSwu7zX/QC5drXo/2IInj4mO8Nj5fFeNCavW+LtMA8AAx/Y0ZNVURPP/AjFZULV0Jy//BOyE2
+	Kn8JUFi86ve/PFxC4ppTMZOB5XT5pIXZ9JNizvc0rlNNaxfFRufeVRuvnVXM6
+X-Received: by 2002:a05:690e:4792:20b0:67e:a0c1:4aea with SMTP id
+ 956f58d0204a3-67f724261a3mr3950996d50.78.1796700337595; Mon, 07 Dec 2026
+ 19:25:37 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,39 +101,129 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208015538.1050656-1-jmoroni@google.com> <sashiko-outbox-255619@kernel.org>
-In-Reply-To: <sashiko-outbox-255619@kernel.org>
-From: Jacob Moroni <jmoroni@google.com>
-Date: Mon, 7 Dec 2026 22:18:27 -0500
-X-Gm-Features: Aa3M54os1S7BsrRlbWgaRjuVvsL2lUnJbTbpps3PbRhd9k7x___BH1DoGiDCfnI
-Message-ID: <CAHYDg1Tet=6Kn1sjyN4a1+kNxHN=WyU9Xt3C5OEMuiCciCtR9Q@mail.gmail.com>
-Subject: Re: [PATCH rdma-next 1/2] RDMA/irdma: Do not flush WQEs when a RoCE
- QP is moved to SQD
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rdma@vger.kernel.org
+References: <20261207213828.842285-1-me@timsurber.de> <sashiko-outbox-255253@kernel.org>
+In-Reply-To: <sashiko-outbox-255253@kernel.org>
+From: Chen-Yu Tsai <wenst@chromium.org>
+Date: Tue, 8 Dec 2026 12:25:26 +0900
+X-Gm-Features: Aa3M54plfvfUeaYmxOveYuDbxbVOE0GMLyTsmgkuxRR_0d_8PrOjdRYKu0m4XOg
+Message-ID: <CAGXv+5FfoYUn2VgTTT-YK0hxMXdLwxGv1gvPLPQk+tCYuM_gOw@mail.gmail.com>
+Subject: Re: [PATCH v3] drm/rockchip: vop2: Reset the AXI master after
+ detaching the IOMMU
+To: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+	Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+	Damon Ding <damon.ding@rock-chips.com>
+Cc: Tim Surber <me@timsurber.de>, dri-devel@lists.freedesktop.org, 
+	sashiko-reviews@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> [Severity: Medium]
-> Can leaving iwqp->hw_iwarp_state stale at IRDMA_QP_STATE_SQD stall kernel
-> RoCE sends after an RTS -> SQD -> RTS transition?
+On Tue, Dec 8, 2026 at 7:12=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
 >
-> When a RoCE QP moves to IB_QPS_SQD, irdma_process_aeq() handles
-> IRDMA_AE_QP_SUSPEND_COMPLETE and unconditionally sets iwqp->hw_iwarp_state
-> to info->iwarp_state (IRDMA_QP_STATE_SQD).
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] drm/rockchip: vop2: AXI reset still races with PRIME IOMMU TLB
+>   zaps
+> - [Medium] drm/rockchip: vop2_disable() detaches IOMMU before resetting
+>   AXI master
+> --
+>
+> commit ebceebaf30f19a8c68728d80ba6f88bbd8afe86d
+> Author: Tim Surber <me@timsurber.de>
+>
+> drm/rockchip: vop2: Reset the AXI master after detaching the IOMMU
+>
+> This commit reorders vop2_disable() so that rockchip_drm_dma_detach_devic=
+e()
+> runs before vop2_reset_assert_deassert() on vop2->axi_rst.
+>
+> > diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu=
+/drm/rockchip/rockchip_drm_vop2.c
+> > index 76d151b8bc52b..539181570127f 100644
+> > --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+> > +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+> > @@ -973,10 +973,11 @@ static int vop2_enable(struct vop2 *vop2)
+> >
+> >  static void vop2_disable(struct vop2 *vop2)
+> >  {
+> > -     vop2_reset_assert_deassert(vop2, vop2->axi_rst);
+> > -
+> >       rockchip_drm_dma_detach_device(vop2->drm, vop2->dev);
+> >
+> > +     /* Resetting with the IOMMU still attached can hang the SoC */
+> > +     vop2_reset_assert_deassert(vop2, vop2->axi_rst);
+>
+> [Severity: High]
+> Does detaching from private->domain still leave the IOMMU active during t=
+he
+> AXI reset for PRIME buffers?
 
-I don't think this happens in practice. I just checked with my E830 and the
-suspend complete AE does not report SQD as the QP state. Moving a QP
-from RTS to SQD gives:
+So I think the bigger questions are:
 
-      AEQ: ae_id = 0x900 bool qp=1 qp_id = 5 tcp_state=0 iwarp_state=2 ae_src=5
+- Does the AXI reset also reset the IOMMU?
 
-iwarp_state is 2 (IRDMA_QP_STATE_RTS), so hw_iwarp_state stays at
-RTS across the SQD transition and the check in irdma_post_send() still
-passes after the QP is moved back to RTS.
+- Do we need to keep the dynamic IOMMU attach/detach for vop2?
 
-Also, before this patch, the SQD transition set flush_issued, which is
-never cleared, so a kernel QP that returned to RTS has its subsequent
-sends flushed. This patch doesn't make that path worse.
+AFAIK the dynamic attach and detach was added at the time for vop because
+the IOMMUs lacked control of the shared clocks (and power domains). That
+is not true for vop2, so perhaps we could just drop the code around it?
 
-Thanks,
-Jake
+And all the IOMMU clocks for vop platforms missing were added in v4.18 in
+2018. Maybe we could revisit the mechanism? It makes adopting GEM DMA
+helpers in the Rockchip DRM driver very complicated if not impractical.
+
+
+Thanks
+ChenYu
+
+> On ARM64 with CONFIG_IOMMU_DMA, iommu_detach_device() re-attaches vop2->d=
+ev
+> to group->default_domain via __iommu_group_set_core_domain().  Because
+> pm_runtime_put_sync() has not run yet, rk_iommu_attach_device() adds
+> vop_mmu to group->default_domain and calls rk_iommu_enable().
+>
+> Meanwhile, rockchip_drm_dma_init_device() sets drm_dev->dma_dev to vop2->=
+dev,
+> so PRIME dma-buf import and teardown map and unmap on group->default_doma=
+in
+> without holding vop2->vop2_lock:
+>
+> CPU0                             CPU1
+> vop2_disable()
+>   rockchip_drm_dma_detach_device()
+>     iommu_detach_device()
+>       rk_iommu_attach_device()
+>         rk_iommu_enable()
+>   vop2_reset_assert_deassert()
+>     reset_control_assert()
+>                                  rockchip_gem_free_object()
+>                                    drm_prime_gem_destroy()
+>                                      dma_unmap_sgtable()
+>                                        rk_iommu_zap_iova()  <-- SoC hang
+>     reset_control_deassert()
+>
+> When a compositor frees PRIME-imported buffers while the display is
+> disabled, rk_iommu_zap_iova() can still write RK_MMU_ZAP_ONE_LINE to
+> vop_mmu while axi_rst is asserted, causing the same RK3588 hard hang.
+> The new comment saying the IOMMU is detached is also inaccurate on ARM64.
+>
+> [Severity: Medium]
+> Can detaching the IOMMU before asserting axi_rst expose untranslated DMA
+> reads if standby times out?
+>
+> If wait_for_completion_timeout() on vp->dsp_hold_completion times out in
+> vop2_crtc_atomic_disable() (such as after an IOMMU page fault, which comm=
+it
+> 67a391e50271 ("drm/rockchip: vop2: Reset AXI and DCLK to improve robustne=
+ss")
+> used axi_rst to recover from), vop2_disable() still runs with aclk enable=
+d.
+>
+> rockchip_drm_dma_detach_device() runs rk_iommu_disable(), which ignores
+> stall timeouts, disables paging, clears RK_MMU_DTE_ADDR, and releases sta=
+ll
+> before axi_rst runs.  Any wedged AXI read using an IOVA can then hit
+> untranslated addresses or fail rk_iommu_enable() with a WARN_ON().
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207213828.84=
+2285-1-me@timsurber.de?part=3D1
