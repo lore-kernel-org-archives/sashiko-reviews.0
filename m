@@ -1,122 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796728642;
-	b=fSdJ0VSlw3QY67hBisdGez37nF4WyXzR4rD/XmJ2fwEkNQ5ip2N7LdocGDAM4nFFKNJq
-	 xFf4AFsS1EB4Z8s0aTzu/Ny8GDCWT003h0jIz7ELijKRI9YcnodImpmpFxYBZf4dMLsHk
-	 dN2O3LcxoLfnLD+PzVFdyefgyj3Iv8PJyOsQlpnBHI91E0REktcUYfhvQUDJ/aQOriTCg
-	 ItAcaei3aH/a60oZA58PHVoeq3WpLjvqoat1Kp2ugVCyZxa/cJTIN6wFdBHbp5rRPUzLE
-	 TzqW4DtBy8AsWohJ/tzr2xWbIHw7GDuCFknogTadJp9uJ5IpExrxTEgjyGWMlwrpAfA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728642;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796729573;
+	b=DXhTn1hAkdJhrQCTQJ+R7HRCHZg7hZk8lbphwS41TtfYH5FVZ7wnAi171YN3YZHC9A6h
+	 BdeiCFG04RlxGQsXq69fHc0eOGpAvPWieTUBB8jk8KmZ6C6Kfeo4MbCJGK2L7DfrOf5wx
+	 WNyzI2OzErWX3r9D/VX0Hguy4QGUmTD/4HX/QL979SaNv0Xk9mHpqJOXLWt/RbmHwZaAs
+	 6UO45kZco7jvK4Rr9ZNYu3OrAOzHHDl03SjVAjBiPyDFmHvyVt5Ou9oDXhzALczQjfPSx
+	 Dwb2Nx1n5M/dmzsT1ap3ivK+AN5idsfFx9LD9pYaGYk9mqOKCzETuLOtqij3sPAbyLw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796729573;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=aNpI+o9XwOGEWp1rzj8O9vL/k8aYlYPxpmwbX3CSLhg=;
-	b=gN//L660k2TNiJJ3bLhOZgzLdBlzJUxDbSdwhwmumFXojyqUsKYQUE04DKQGoAONyGmq
-	 wyZfZI/rqroikMbrIlZgeIP4+IwoWhYN7b5jijhc9TDwO4yZSUPWg92SlYAYzEd2VeDu8
-	 gyZsnlrbUtPtclKzc83Zl1dZps1jg1aHpnhn4e+MnHDgEbJ8B1zIHvlhjeqZt+fNBvD1v
-	 YXbYqzKR5ydNMUhq8Y99RXn2bw/POZ6iavdflN/J+nmP///pwv8zuT7PXe/XqxzTQD36w
-	 mrKsDcDIgFbgK/5XAK+8UZ9bFcg/PrVqyrJJrMMEqP6qcLHJe/UQ3FHtAU6guRiNQIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Received:X-Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=btoRlrEUPjrdEPhxFGCT6t9zFUQscPedsVSVcRNcFAw=;
+	b=YmOJzMtBqaKEWUvs+ksnbpJIZptJO1w8tuEwEV0krZ/6ShBHdDVg2gO3e/4zeGCyHSX/
+	 BLyecy+zB5FjaIst74RrwPAEEU1ef/HJFq+l0hVIntjD4FGF9hb1vYmlZL35p/SAfEokF
+	 hifoDygzEWjzYZvGgaz5IRjHKo5E4h8zS03i4cos4aIXPTkT1O/9bgpTs+o0Rti+irnlS
+	 Ekw+dvc41RhZNZ2Q8aUb872GAJQ5HHiOYS3vGqAGeCXEQbIsVka3AHf4Kc1miqHic4unS
+	 kTt4oAXzkXTXTn67WEWrAiYrI0Q0JdhGsyKO8XS5aU2EBgwLE6u8J/OC3/cENvQ3oEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DUlzERUB;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N5lNryJP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BEGtlnQ1;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VPLrSVAZ;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A9D8606A330
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 11:17:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A9D8606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01257606A32D
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 11:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01257606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DUlzERUB;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N5lNryJP
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B88GitU136121
-	for <sashiko-reviews@lists.linux.dev>; Tue, 8 Dec 2026 11:17:20 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BEGtlnQ1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VPLrSVAZ
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BQE4x2945273
+	for <sashiko-reviews@lists.linux.dev>; Tue, 8 Dec 2026 11:32:52 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	aNpI+o9XwOGEWp1rzj8O9vL/k8aYlYPxpmwbX3CSLhg=; b=DUlzERUBDnj5ozCE
-	Qt2+CSEZcSZaUSierHrYRhWOACOhw0cWGpCM4X16X6QjMoREMvjMNIvXodXsLOb0
-	N1H/cw1kPFoAL1PDZzZ3UprbFUJvC38poCHplZQ5pbZl1Xm59u7VaS86qTX+PXAK
-	0QvUhtMI4lMK12/XA1uF39EVdBZfNW1QgXLzdNvHOAWX76VsBK3OWSnVIiwQRnhs
-	6aQpyD5zD02hoeUNFliRMwJkcxnUaReIyPsYrHaCfbiyeIeA2ZByNWF4C1KchFkc
-	aDfCsTAEuJpL0EI+m8/LLsij/hSNx/osZUpy1Wod/qxOBm0y7AMlPqPgIyB4IL61
-	uQOyPA==
-Received: from mail-yx1-f69.google.com (mail-yx1-f69.google.com [74.125.224.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jee890mcn-1
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=btoRlrEUPjrdEPhxFGCT6t9z
+	FUQscPedsVSVcRNcFAw=; b=BEGtlnQ1EZGXkwhcSKEuCT5jK9tHuuFtE1bNR8TY
+	Ar2Yl5sg/7ewHuqMB8ndG47SauFBnoKg0EwKBBdxEHyL+befnfPLdE7SLD3nmJEa
+	pCiipOOCZkacY/mIimyWbUK2MZyv8IlMdE25ZuleY0SY6pnQ42n/G7m3QzPdUK6t
+	+FhC3m67cYl2qqvY3Aue68oo+yHmnYUPO656+Rc7PDL7mOqAU3PscHbuTsaj+dP7
+	WCTHh9tu6QMhwyfiZDLc94SynPjnYRrpLlMosHzmPePM+gIxbRrfJRsBFuksZgmy
+	b9gCz1JweuOPR0A02oOTo4+LO34F79IrrIiDRfRymH5Rtw==
+Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jedv68skr-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 11:17:19 +0000 (GMT)
-Received: by mail-yx1-f69.google.com with SMTP id 956f58d0204a3-6799288480dso6702245d50.0
-        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 03:17:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796728639; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nM3nL88Z+BklX9bvMjAAk20OfkKTWT6TphYR+I5B75aO6q3xHfPQ+0VhZwJo6EJzrf
-         5rugeUPFlJxczcU8CdQEXDkwL/WzDlNW7s5slGlqX75FKgy9RwiMGRuqWvEgCTX4RiHp
-         RKmM+UB4lb0LChsErsERQxhXU4lA8RX+XTnBXbNaecfutrpQAHpDh46ItEjNLt+OcZEr
-         NEXOL0ZCXDcMhNWx37mRH0iAqVDM866vQv2+jdvGh6ILXT3/HEpYB2HvTwy9IJuvCDuV
-         eIqeX13xR10jhQ3VcDG0I/HzNSec5UhoFHMxfeoDIfZ7DAlO9lrWrhveKxue+a5gp4/n
-         rT6g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=aNpI+o9XwOGEWp1rzj8O9vL/k8aYlYPxpmwbX3CSLhg=;
-        fh=+Kn94FVzl6rE7mDhn4pFvEHlRshbQ57dQ5o19v04Oyg=;
-        b=YXW4/Gynk8UEBCrEHNwSbqOc4UTrD6po55Z3ahcDb1KjM+ysGHOaLTJC/6ciPkubpU
-         21Ku0fhN3XPYQcVwE8ivOucJMoc/477AbdJXj9mupcHR0Og2+bWCk6yYxpcoCl5QgjNd
-         UrVcWYi1COvE5K5ownPNBMxBQO8mXJqU4kFGXKZI1wnU+RHEQaXhlmyg5J2G3X3bIJZz
-         4MPiiRcQ9ZeRe4oPT5ShPlJqjpAZSXPf4lJhuZpTfTlLttjzaRwrApEv5VI9B44kz09Y
-         aH/HEQ5RraiJVHRqokHWozY2jVuJN6uNrdxMLvUpZFLpUdwY4p3KydToNYelh/F7uxyC
-         6iBA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 11:32:52 +0000 (GMT)
+Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-99063f4065eso823326241.3
+        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 03:32:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796728639; x=1797333439; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=oss.qualcomm.com; s=google; t=1796729571; x=1797334371; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=aNpI+o9XwOGEWp1rzj8O9vL/k8aYlYPxpmwbX3CSLhg=;
-        b=N5lNryJPWT4l+NapIT6BulVh2gh0x6GdmlN+gsIqjLEf7/ySg1xcJCp2Z2GylIB9mk
-         NqIF9MlJsoNcW0NO5/rLVy9+cKW08ids6h1A8bdm1L9+8lB9LMsXYzKM3762o1bqbIPN
-         IUG7bq+0LoHX8uFabFcZ5KugGbZZSfqzanfShIq86nLDt9jlRBb+CdARJMsB8MRhx3PO
-         LvuPoPjHwB0uC4fero6RcrQc3V2uzWXAC8QIriZJAGwrABQXynudADwNky+CCEDbymUy
-         ssQfk1xKLPNoq9lmE6+8/zqK5OGG7IcP2pmdFN3gQlI0b1ohos56DsqPdz/eu6tTErII
-         7Aig==
+        bh=btoRlrEUPjrdEPhxFGCT6t9zFUQscPedsVSVcRNcFAw=;
+        b=VPLrSVAZjYFSNQUpWo3Iz32Gh/v5tf9+0UG2JlGybwxJqOW+00p43d90//ZypgWJAm
+         v1pmYxTHxSsj/bshkxU+4ZI7bFG6OfTaFlvwzNyWJrtFdx6dsKX7+fz38n5fakDE7nAY
+         kDcVvEjmCR+NlMoUFqa7z85u2V/dyj00hPgb8VbC1UOFnaeEK3QhD1Lv5bIoJ4Gtr1Jp
+         mFYsOSHMkAtC7q3qjpNKzR2MG/7Ri1joi/jI5rOZv8r2ox9KUEgWrtiaRGDXOsSx/R9j
+         E/YI3E/r4P8+xdCuLwK89pLGMruUDqPTZUGqudxtU5kUeHWsCfOAAK6FEBTgCCb5UdeG
+         wz8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796728639; x=1797333439;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796729571; x=1797334371;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aNpI+o9XwOGEWp1rzj8O9vL/k8aYlYPxpmwbX3CSLhg=;
-        b=XLenTj+XFruZMRAHab8CTAdi6KD/SumvSOoXni/9d20OffWUmD0rnJYetMePqOUz/2
-         ueINDYSZz5X74KA/bBfggZBQt4+HRwuR7XbuvtUkZxwT9jyEc8lkp1s616HaddH7VGFk
-         jhTLuJMYfepzmMBydhxSwzTReipPSob2DcnTKgFlZh8LtC4ZtxKH5Cd9ZiVi7PCG3WRy
-         tOC/Mq1bHf+gWHg5X37K3eBQnjj1rH+cFqFGjo3POgmyqUOAT6O/d3+C/KeyhlX9IxtB
-         KTJCfIJf+/Mjz40OiYrnZmu1y/wRs2V+k08e1Z9z67PGyJPF/VGZoXR6c8eby53GIbgM
-         /5bQ==
-X-Gm-Message-State: AB4q+uHGr09XooVNDwjkbG+LvVk8KIpv/wQG8Js22iZcTQRKe663SnxG
-	4hoQLBUPc9h0K7ssa/QeZ0uE/5C94knVFMjInxz47O3whJKY21BZQG5yHV8dG8SVpGbDHLmb8Id
-	87C0dIlpVzri6/JZMDtdbNpVaLzdQEP2gmBU8XwnRTDLCtlPv1OXufbF2RPvd8R/teuySLjFec7
-	4kFdjSnVrNNp7PVNBzeptvsOALDhv4EYuqP5Q1Xrm4o7ZQiPOAnA622Bam
-X-Gm-Gg: AZFdTZea3WvHwA3ynXHWclqKQQopDqY08tmaXsAIOs/cYQuzGbWDsq9P/RersKyTzRe
-	4MRbgJnbvzfgMJxMCGDk27QoqAaqZcz5dGrsSQAJdgn5Pyoj40ekZbVksJkGIPgS+7uIBlDtm4A
-	xlIIO8E1ukpm+VyjlFavjlmmXVol9qBV/08zIZgCyireZjkpaX534QxQe9Cg==
-X-Received: by 2002:a05:690e:43d4:b0:67d:acc0:53a0 with SMTP id 956f58d0204a3-67f7247c469mr3149086d50.88.1796728639247;
-        Tue, 08 Dec 2026 03:17:19 -0800 (PST)
-X-Received: by 2002:a05:690e:43d4:b0:67d:acc0:53a0 with SMTP id
- 956f58d0204a3-67f7247c469mr3149077d50.88.1796728638634; Tue, 08 Dec 2026
- 03:17:18 -0800 (PST)
+        bh=btoRlrEUPjrdEPhxFGCT6t9zFUQscPedsVSVcRNcFAw=;
+        b=Q/AVw2rKFkiHYCUY3BHqRc4DRc0uvBIr9yq6yZ9+UbFnppmnReJO/MShkzJOc3jtOd
+         /nLecDdM2H4cxA7zKXTM5707oHBh4ccyyabLlXOdNDU4edTagGmWHIs181eedbNGgVHW
+         Cnob+o8H6YQl+/DJcEqtLET6GvOcf1NUenJ7UUfHGUSi6iBtFS9NUWMW/JLKjMMJ6+lq
+         0asCiTFRRwdc9Lqjw+O6ySfC93mtQ1bHz3aTK3kit/JqNSAYN9s694gzHSDKm0zKgHoO
+         kB/JmMfYdjmm8zK9Fet/RwtG2yDn+hxvzxojnd4W9+fzCGQjXiNemLl4pfC8ysBZ1cGw
+         yU5w==
+X-Gm-Message-State: AB4q+uFxrZED84j+tWK1+26tKLDl3bOSpXW78TvDvsxpWb03qM8rPzeo
+	byIFTEWIm40jGSpWErPf55NedgA+2YlqiwGjg2S5Dnp4c3+D65IUI8lsK0bh97P5xrYaUoRRFX0
+	3xF5ERMmA3eT5u85JXWCuJ3m7mLVgMeRcWGCWt9iW7VxAsiBELJenI9znpwqImQN+Kkojo0gf3B
+	BU19Q=
+X-Gm-Gg: AZFdTZcAW6JkYbZw+hnXIPjnn/el4M1W48nMiEbFsv7ZiGxLYC4sQCNqqJDPCfk3QmS
+	0gQUADjqRlRcyyRZYQ2RuZJSwM0NWlxPGpPfGhxYobWobaqV1d3siJqhhEp1pgn2EAI/EtOVtqT
+	ru+GR3sjVWbOGPwU520VtM6L763YKKXz5YT3PnGji2uM1ry8MscqCLc5TCqnLwpV/DdF2D1jNty
+	1VTGty6RZGtQkFIYMqXhaG+vkBCs3MUSYNkO8CVKKvfgf/4B41oulU1z96vqO3lCChWZFz3jI36
+	4KQSOe4gIGdgI6NUwz7aLWRi3wgPLqI3kih/p9N7w0ep5/Ezv0sRwwZ1crJzy8StmxtBIxXJ32B
+	4qtScNDsqMhy2oUhBwNrY/YsR7wHmM4NGGvY2fb7QjFyUert/+qA8pOxr6ByyjQ==
+X-Received: by 2002:a05:6102:1a1a:b0:7d2:cdd6:6c8 with SMTP id ada2fe7eead31-7daec7ad05fmr8703643137.21.1796729570948;
+        Tue, 08 Dec 2026 03:32:50 -0800 (PST)
+X-Received: by 2002:a05:6102:1a1a:b0:7d2:cdd6:6c8 with SMTP id ada2fe7eead31-7daec7ad05fmr8703626137.21.1796729570411;
+        Tue, 08 Dec 2026 03:32:50 -0800 (PST)
+Received: from localhost ([130.25.105.85])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1723b8ab8sm30045859f8f.20.2026.12.08.03.32.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 03:32:49 -0800 (PST)
+Date: Tue, 8 Dec 2026 12:32:48 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH net-next 1/2] net: stmmac: implement
+ ndo_set_rx_mode_async callback
+Message-ID: <axfq4LKuIs3lH78r@lore-desk>
+References: <20261207-stmmac-rxc-clock-fix-p0-v1-0-9ae54485710b@oss.qualcomm.com>
+ <20261207-stmmac-rxc-clock-fix-p0-v1-1-9ae54485710b@oss.qualcomm.com>
+ <sashiko-outbox-256133@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -126,203 +119,161 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-nvmem-byte-mask-for-split-macaddr-v6-0-a2598b14abbb@oss.qualcomm.com>
- <20261207-nvmem-byte-mask-for-split-macaddr-v6-5-a2598b14abbb@oss.qualcomm.com>
- <sashiko-outbox-253974@kernel.org>
-In-Reply-To: <sashiko-outbox-253974@kernel.org>
-From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Date: Tue, 8 Dec 2026 19:17:05 +0800
-X-Gm-Features: Aa3M54q-f1GHj2XsznUJQ8bFw7TJpjVY0_4EyvHgQSN0GnymEZRTp007cV4guzs
-Message-ID: <CAPTcHHQMPVOreYDVg8=9RFytuyBdBFiSC-=ByOLPcSmzBT_L7w@mail.gmail.com>
-Subject: Re: [PATCH v6 5/5] arm64: dts: qcom: Add eFuse nvmem cells for
- Ethernet MAC addresses
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: DDV5vhVPgRkZ6y6Eng3vcMw6vs8AEL_p
-X-Proofpoint-ORIG-GUID: DDV5vhVPgRkZ6y6Eng3vcMw6vs8AEL_p
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfXwG8L4Q2yPecT
- 6/4b/08t0HL7YcZbrW5y8644srLP8ERlYxFSkC8TSbo4K3OjexIVCxoPSKi4YYFFNAsvEh2a9hd
- 6EEM81aVpjcqhAmiteHNYVDgqeR/nE/jLzrOO++peSBjJKezbDrPmtwBNcTDdJwNAT4w6+pHToM
- 78bbILMNlg/3EuGGwkrdY7tHA6f4yt1ezo0DO0GhPWrM8/n9dl16ZePcC5zmLDWAvR4Jfz+Sye9
- 17JSgEYo02L9kLmkuk/f5IVURkIqS9VHtDwCweOh9poDldb24H0UpsSZfmGIwe0F5odV9jB2aNt
- atPn2y6funTWn6Urwh9JXujIQqhqxa1y2Gq5zmngxz7hSWUBWFUQ79YP5tvB/1HcTfZfJO5gNw1
- QgU2UDfehQUyPxE/7Peqq/RoadTVko6inUiPcGwBEEa/xYI4QIaAmcLEm8VXOEUi4S0zisafe85
- d27AmQxNDLhgWSPirgA==
-X-Authority-Analysis: v=2.4 cv=KIvPn1Fo c=1 sm=1 tr=0 ts=6b17e73f cx=c_pps
- a=J+5FMm3BkXb42VdG8aMU9w==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=Mcwym6poZM1uTY6gbcUA:9 a=QEXdDO2ut3YA:10 a=Epx66wHExT0cjJnnR-oj:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNyBTYWx0ZWRfX55Dp2l2ZyKFa
- h0aa74WtsuPE6DnCxTUqo3WdsJJDPIQmGCvsd7nvWeDqsLpltkE/KpGfaevcJbQ2RCwNss4O6Cb
- 4j3eKv7HSiRirmY178kripsshxsqLp4=
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="G9nNl9J6nfBzceoU"
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-256133@kernel.org>
+X-Proofpoint-ORIG-GUID: PYfWwhsAlltImhFTLOx6PBcSAeJEMPBa
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfX94hYnJtaZaGu
+ MInlVfBOXFf2lO9gGyomvG8Vy9zrjsYb8rW1YuqP+/g9vp8JanSoneR+kcjDhaZUU9RgG5fIddY
+ 3s9y+EJqwFVzNI2NaXDsSAKRxHpxB7c=
+X-Authority-Analysis: v=2.4 cv=afP0Dhot c=1 sm=1 tr=0 ts=6b17eae4 cx=c_pps
+ a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=c92rfblmAAAA:8
+ a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=nH3rKLjyLFGBFKxreasA:9 a=wPNLvfGTeEIA:10
+ a=vdOvJFfMYh9G1ts7fg0A:9 a=1WsBpfsz9X-RYQiigVTh:22 a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzOCBTYWx0ZWRfX5j89Y+mFapUQ
+ hig8GHwdU3tNaZK9onPUtlspF1coRjNo3gRc2ImMAzOeENATzu5wqiOlIBS33dDv0YUiwaEeQfW
+ iAxS3FebNaqF5xPmxtD7oDRUTmtFooTHPwLKUvC91GFr8JWmBbhs4LDNsddHi9u4NPaMSZtc8iu
+ l1+NnHoMfcp8r60lgtzz1Tysxd4XBuSHsRp/Uqrnh5rCFDPWEuZ6YdS8A3kbeqwiM5E6WtrCKbW
+ hU0UjG1BNTdzzr0hF16EcFGFhDrZl5AsvsLbFQbHrC7Y+u0lfGUOkJEiAVETAOf1i9vhI/sX4OQ
+ spAsmHrOOseLrdjNvBYGC+HAiOs6uqksVrzPASI7C0sZAtsxUDE6egFGWvnvyvVQZlftA0QBtr2
+ cAMmNPVd165znrZSCVkL/7au/nbjPlA3CIGyOhwps0pgdxZppO5qUtMj+H7mtnMzZDJbJ8FTjnt
+ /VW/6eTZW+h9UrftUCg==
+X-Proofpoint-GUID: PYfWwhsAlltImhFTLOx6PBcSAeJEMPBa
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+ definitions=2026-12-08_01,2026-12-07_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 adultscore=0 bulkscore=0 suspectscore=0 spamscore=0
- lowpriorityscore=0 malwarescore=0 phishscore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ priorityscore=1501 malwarescore=0 suspectscore=0 adultscore=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 clxscore=1015 bulkscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612080037
+ definitions=main-2612080038
 
-On Mon, Dec 7, 2026 at 8:05=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 4 potential
+--G9nNl9J6nfBzceoU
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Dec 08, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Medium] arm64: dts: qcom: 8-byte QFPROM slice breaks DT modeling and
->   ABI
-> - [Medium] nvmem: qcom-eth-mac: parent-devm priv leaked on errors and
->   rebind
-> - [Medium] nvmem: qcom-eth-mac: premature
->   fw_devlink_purge_absent_suppliers() drops links
-> - [Low] arm64: dts: qcom: eth-mac cell unit addresses mismatch reg
->   offset 0x0
+> - [Medium] net: stmmac: ndo_set_rx_mode_async breaks ethtool MAC filter
+>   selftests
+> - [Low] net: stmmac: inaccurate Fixes trailer citing commit 4218647d4556
 > --
->
-> commit 45763e99cb994b3a5d46b12aed64edffa8a03866
-> Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
->
-> arm64: dts: qcom: Add eFuse nvmem cells for Ethernet MAC addresses
->
-> This commit adds an 8-byte QFPROM eFuse node in nord.dtsi using the
-> qcom,efuse-eth-mac nvmem-layout to expose the EMAC0 and EMAC1 Ethernet MA=
-C
-> addresses as nvmem cells.
->
-> > diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/q=
-com/nord.dtsi
-> > index fdbe290350ddd..8804629a99745 100644
-> > --- a/arch/arm64/boot/dts/qcom/nord.dtsi
-> > +++ b/arch/arm64/boot/dts/qcom/nord.dtsi
-> > @@ -2116,6 +2116,26 @@ llcc: system-cache-controller@21800000 {
-> >                                   "llcc_broadcast_base",
-> >                                   "llcc_broadcast_and_base";
-> >               };
-> > +
-> > +             efuse: efuse@360d4320 {
-> > +                     compatible =3D "qcom,nord-qfprom", "qcom,qfprom";
-> > +                     reg =3D <0x0 0x360d4320 0x0 0x8>;
->
-> [Severity: Medium]
-> Does mapping only an 8-byte slice at 0x360d4320 as a standalone qcom,qfpr=
-om
-> device conflict with adding the full QFPROM corrected region later?
->
-> qfprom_probe() claims reg entry 0 exclusively via
-> devm_platform_get_and_ioremap_resource().  A future node for the enclosin=
-g
-> QFPROM corrected region (such as TSENS calibration or speed bins) will fa=
-il
-> probe with -EBUSY unless efuse@360d4320 is removed, breaking DT ABI.
->
-> Widening this node later does not help either: of_nvmem_layout_get_contai=
-ner()
-> allows only one nvmem-layout child per NVMEM device, and
-> qcom_eth_mac_add_cells() registers every child under qcom,efuse-eth-mac a=
-s a
-> 6-byte Ethernet MAC cell, preventing non-MAC fuses from sharing this node=
-.
->
-> > +
-> > +                     nvmem-layout {
-> > +                             compatible =3D "qcom,efuse-eth-mac";
->
-> [Severity: Medium]
-> Can qcom_eth_mac_add_cells() leak priv allocations on layout probe errors=
- or
-> sysfs rebinds?
->
-> In commit "nvmem: layouts: add Qualcomm eFuse Ethernet MAC address layout
-> driver", qcom_eth_mac_add_cells() allocates priv with
-> devm_kzalloc(layout->dev.parent, ...), tying its lifetime to &nvmem->dev
-> instead of &layout->dev:
->
-> drivers/nvmem/layouts/qcom-eth-mac.c:qcom_eth_mac_add_cells() {
->     ...
->         priv =3D devm_kzalloc(layout->dev.parent, sizeof(*priv), GFP_KERN=
-EL);
->     ...
->         ret =3D nvmem_add_one_cell(nvmem, &info);
->         if (ret) {
->                 of_node_put(info.np);
->                 dev_err(dev, "failed to add cell %s: %d\n", info.name, re=
-t);
->                 goto out;
->         }
->     ...
-> }
->
-> If nvmem_add_one_cell() fails, or a later cell fails after an earlier one
-> was added, priv is not freed and leaks until the parent NVMEM device goes
-> away, while earlier cells remain registered on nvmem->cells.
->
-> Because nvmem_layout_unregister() is an empty stub, unbinding and rebindi=
-ng
-> the layout driver also leaks new priv allocations and appends duplicate
-> cells on every cycle.
->
-> [Severity: Medium]
-> Should qcom_eth_mac_add_cells() avoid calling
-> fw_devlink_purge_absent_suppliers() on child cell nodes?
->
-> Calling it on each cell node during probe invokes
-> fwnode_links_purge_consumers(), deleting consumer links before
-> device_links_driver_bound(&layout->dev) runs.  Driver core then never
-> migrates those links onto layout->dev as managed device links.
->
-> As a result, supplier/consumer suspend, resume, shutdown, unbind, and
-> sync_state ordering is lost for Ethernet consumers of eth0_mac and eth1_m=
-ac.
-> If nvmem_populate_sysfs_cells() fails afterward in nvmem_layout_register(=
-),
-> the cells are removed while the consumer links stay purged.
->
-> fixed-layout.c uses the same registration path without purging consumer
-> links, letting fw_devlink_pickup_dangling_consumers() handle them on bind=
-.
->
-> > +                             #address-cells =3D <1>;
-> > +                             #size-cells =3D <1>;
-> > +
-> > +                             eth0_mac: eth0-mac@1 {
-> > +                                     reg =3D <0x0 0x6>;
-> > +                             };
-> > +
-> > +                             eth1_mac: eth1-mac@2 {
-> > +                                     reg =3D <0x0 0x7>;
-> > +                                     qcom,byte-mask =3D <0x5f>;
-> > +                             };
->
+>=20
+> commit d0485ef3e149aece51a222a79cb917aa9a28e305
+> Author: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+>=20
+> > net: stmmac: implement ndo_set_rx_mode_async callback
+> >
+> > The DesignWare MAC requires the receive clock to be running when the MAC
+> > address and multicast hash filter registers are written. When EEE LPI is
+> > active the PHY may stop RXC, and a filter update issued while RXC is
+> > stopped can be lost, leaving the hardware filter out of sync with the
+> > software address lists.
+> >
+> > ndo_set_rx_mode() runs with bottom halves disabled, so it cannot use
+> > phylink_rx_clk_stop_block() to keep RXC running across those register
+> > writes (see the FIXME in stmmac_set_rx_mode()).
+> >
+> > Switch the driver to ndo_set_rx_mode_async(), which runs in process
+> > context under RTNL. The callback blocks PHY RXC clock-stop while it
+> > programs the filter. Pass the unicast/multicast snapshots supplied by t=
+he
+> > core through the mac set_filter op, so the implementations no longer wa=
+lk
+> > the live address lists without netif_addr_lock held.
+> >
+> > Keep stmmac_set_rx_mode() for the direct change_mtu() and resume()
+> > callers; it now takes netif_addr_lock_bh() while programming the filter
+> > and blocks RXC clock-stop around it too.
+> >
+> > Fixes: 4218647d4556 ("net: stmmac: convert to phylink managed EEE suppo=
+rt")
+> > Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+>=20
 > [Severity: Low]
-> Why do eth0-mac@1 and eth1-mac@2 use unit addresses @1 and @2 when both
-> have reg starting at 0x0?
->
-> A node's unit address should match the first address cell in reg, and
-> eth0-mac / eth1-mac embed instance numbers instead of using generic node
-> names.  The binding in qcom,efuse-eth-mac.yaml also restricts unit addres=
-ses
-> to decimal [0-9]+ rather than lowercase hex [0-9a-f]+, rejecting hex offs=
-ets.
->
-> Since of_nvmem_cell_get() already supports #nvmem-cell-cells =3D <1>, a s=
-ingle
-> generic cell node at @0 spanning the 7-byte region could serve both EMACs
-> via cell index specifiers without overlapping reg properties or fabricate=
-d
-> unit addresses.
-All of these comments are handled and replied in related patches:
-[PATCH v6 1/5] dt-bindings: nvmem: layouts: add Qualcomm eFuse
-Ethernet MAC layout
-[PATCH v6 2/5] nvmem: layouts: add Qualcomm eFuse Ethernet MAC address
-layout driver
-Please check.
-But this patch also need to change, the cell unit address need to be
-changed to the  dts-coding-style.rst required format.
+> Is the Fixes tag citing 4218647d4556 ("net: stmmac: convert to phylink
+> managed EEE support") accurate here?
 
-pw-bot: cr
+ack, I will drop it in v2.
 
-Best Regards,
-Hongmei Xu
+>=20
+> That commit only migrated the existing phy_eee_rx_clock_stop() call to
+> phylink_config.eee_rx_clk_stop_enable; PHY RXC clock-stop during LPI was
+> already enabled since d765955d2ae0 ("stmmac: add the Energy Efficient
+> Ethernet support").
+>=20
+> In addition, this patch depends on ndo_set_rx_mode_async from 3554b4345d85
+> ("net: introduce ndo_set_rx_mode_async and netdev_rx_mode_work"), which is
+> absent from older stable trees.  Dropping the Fixes tag would avoid queui=
+ng
+> broken automated stable backports.
+>=20
+> [ ... ]
+>=20
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
+s/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > index b3524d46863da..3a00e4a01394f 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+>=20
+> [ ... ]
+>=20
+> > @@ -7582,7 +7589,7 @@ static const struct net_device_ops stmmac_netdev_=
+ops =3D {
+> >  	.ndo_change_mtu =3D stmmac_change_mtu,
+> >  	.ndo_fix_features =3D stmmac_fix_features,
+> >  	.ndo_set_features =3D stmmac_set_features,
+> > -	.ndo_set_rx_mode =3D stmmac_set_rx_mode,
+> > +	.ndo_set_rx_mode_async =3D stmmac_set_rx_mode_async,
+> >  	.ndo_tx_timeout =3D stmmac_tx_timeout,
+> >  	.ndo_eth_ioctl =3D stmmac_ioctl,
+> >  	.ndo_get_stats64 =3D stmmac_get_stats64,
+>=20
+> [Severity: Medium]
+> Does switching to ndo_set_rx_mode_async break the ethtool MAC filter
+> selftests?
+>=20
+> With ndo_set_rx_mode_async set, __dev_set_rx_mode() defers filter updates=
+ to
+> netdev_work instead of programming the hardware synchronously.  When runn=
+ing
+> ethtool -t, __dev_ethtool() holds rtnl_lock() across stmmac_selftest_run(=
+),
+> so netdev_work_proc() blocks on rtnl_lock() until the selftests return.
+>=20
+> Because stmmac_set_rx_mode_async() cannot run under rtnl_lock(),
+> dev_mc_add() and dev_uc_add() in stmmac_test_hfilt(), stmmac_test_pfilt(),
+> stmmac_test_mcfilt(), and stmmac_test_ucfilt() never reach the hardware
+> before __stmmac_test_loopback() runs, so all four fail with -ETIMEDOUT.
+>=20
+> The cleanup deletions and dev_mc_add() in stmmac_test_flowctrl() are also
+> deferred until rtnl_lock() is released.
+
+ack, I will fix it in v2.
+
+Regards,
+Lorenzo
+
+>=20
+> --=20
+> Sashiko AI review =B7 https://sashiko.dev/#/patchset/20261207-stmmac-rxc-=
+clock-fix-p0-v1-0-9ae54485710b@oss.qualcomm.com?part=3D1
+
+--G9nNl9J6nfBzceoU
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxfq4AAKCRA6cBh0uS2t
+rJjFAP4kow9iJ8kloPjCryUh0BFqoUez6MMpmNm8AC6c4FhfEAD+Nqalb2rlyplV
+Xax58TKdXk75phBMWlVzsnraFoMLzg4=
+=eGwf
+-----END PGP SIGNATURE-----
+
+--G9nNl9J6nfBzceoU--
