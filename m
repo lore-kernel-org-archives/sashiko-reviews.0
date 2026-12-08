@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747310;
-	b=hqUrHbEise9tmEmG0mDCQCq1u33MlK50+4JJyx/LrtFgjJN7UVxxOj8EDG5Mbs+SRuWR
-	 VNWMvy6JUkTZ/EVIXl55RUzce2bQKma/4I8tSgGGV/6+Z41j99viIHbGhGxdYMCFiJSA5
-	 WVh89U8s1rM9cIdr1jwJZq4Ts5mdJrWX4KARCUcahYymUBE0xx38fv6/Z6zgLvOedSSES
-	 qV+aibTHy18ptXgHEuykcxaVTxcWKh7GbfSJ2voi6fOmpUbTZykjaBQDp5q8tE4+L65SS
-	 zZLHesIrYBGb0J5oyYZhqHdFrSnXcg6VnGLr1FbJe//hpRYx25rbT3pxkQ57xv0sYQA==
+	t=1796747315;
+	b=hhZf+zJ0KjJBEH+G551f/70krx6Ps9vGJ4BFh/g1g7iE3BWs5vW72byFQofRHHKRN44Y
+	 e9/KP6N3Sl4kk7xO4m+++CCSrXFE+mZxwjWHBJCYSS2oPyNiV8KkIFBYppyNjjyG3FCRu
+	 75BYhtjmmN1TV6L9j2pJ431HOyHYG3XZcFqbYEzSgkq5raVowjMGId4DstNqDMUnwp26e
+	 agjxaz5y0oit0dGe9TVOLJgkgQSl2SQs/NT0K6R6NLN0w0xUbGnFoDvx+f8QoV6hRkjnv
+	 f8UpB9sakZ1oHVOuneoan6gm3l0eNefM/vEekeRbrzrm8YnvpCUOvZRHvysT7pwJQww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747315;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=kXUzsxw/MwoRjqMlKhFTbcAQB1da1BMPbxEabcCRMzU=;
-	b=oyZO8AmiHKq584IVd/TF0qKuEt73H/SiHBPTD3g/J+wTpuAbn6fJlgXwuHjBSenv93wF
-	 78eCU+4+P2vmt9hh3j7vSvvpxe8xXMLbQOkWHqgMFzN7BW17ABEYwncXO/a2rvVdv0xU5
-	 E/PUEy+lyj7v43vGqoZs8/XVr2FGHY8CmrP7YcSf4X+jNd6arTPtiIC4jsYMvvYtnxFVq
-	 klsEutMthneVySqcL1JhcgZAMFQaK8cjXNBmns4lySRr6FuzEtjgx+ba/pydLhQU1qysp
-	 MxqGajyL4/ajeE0sIfqbrsDArCkAIAk0Rrb0kZsSm8S0LEruXYOSx81BeD0afLtOcJA==
+	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
+	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=nTrvZKH/+LtLD4Etha03qe5+mq+tSYbcTHGydjMLKFE=;
+	b=T4pGL2m902Fnko+5jIyNLeo4IXgS+zBwXTFNhsDezjopJeJIID6Vo7tcwhNWNuTac/Bt
+	 gxS1QgetIYpf9ZYq6OyiF9RJdYnqQnbG1RaxOaYhHrzgZNWRpRqxPdLtj/XY0HF1EHweX
+	 NtmYcAqPC/aVsVc2iWRmNNHJmmy5bXv26eD2a+wJjUVZt7ejGobKbYtHdx6XWUUiv2F75
+	 7f8MN4Azvk43OtOVF5WddMPhV2x7mGG41MxeKXkrA5ujhXtbTKuKSOudi2vuc88k+BJA7
+	 7afa7VR1aQcKITJ9SE97nHQ2NV0ps25yr+jdlF0TU7SmFcShogj6MANicvkXpMifnOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tQfuBVcg;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="booTke/t";
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EAD6606A334
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 16:28:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EAD6606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6287606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 16:28:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6287606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=tQfuBVcg
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3869f03af6aso1493910eec.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 08:28:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=booTke/t
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso6799995e9.2
+        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 08:28:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796747308; x=1797352108; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kXUzsxw/MwoRjqMlKhFTbcAQB1da1BMPbxEabcCRMzU=;
-        b=tQfuBVcgVo9WxNcLibBpngSdUZ6wTvdGVfSl6Wt5qvQRQC2IHMwdqhEbjP2zwz/Shi
-         VFVxaZ0yvXWV8SHFHkCwqPVnbbcLkvAeu2v8GjTNy44vSKdmRpbBfsMmaoewJfPlZkL8
-         c0luQW15QJfrKnPPxAx/2SbiZnFelPAgLZ1Ssv6alG65PUUp4RIpMGYofUvv8R2LU7yU
-         Z/BTX3vXfn1UtUk+pPgFCcPYBZiZNO5M30XiYbFXDR0Ed5WV8PdaxPgnFQp4Hc0p8DXC
-         /Heloswnr1fVd3zCB6G63zGUQT6ggAmhrLe+hYtICV5gSSL08DPdjWcdGZ5iVMcfHiIQ
-         6JNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747308; x=1797352108;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=linaro.org; s=google; t=1796747313; x=1797352113; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kXUzsxw/MwoRjqMlKhFTbcAQB1da1BMPbxEabcCRMzU=;
-        b=q47O12/AspHyV5MLvR4DDCukWlX2tH9oB3OhKkpBH6dlF+H/9EeZEUEmPeTLfyhNk6
-         iyUr9ITssK6MUkPzmqhY2stngT3bAioTaUAAtNN9Y6nf17kZ/2ate9azRv6uEJEvSkPs
-         oLY6lqLZPNo89uC99oV90O655q44FsKTgUF5/ecQaO1hVIDnbCCAjsKS7JPeODPFdcxX
-         ciHbBiXrdnvE6e+U5+4lG3r5FzleeSf+VteOuawj4P30/81L6aHXfp6dXt6/x07S/6Nu
-         TJjzpSbFrPCCFQPqZWRw+ETbBcfadl7SviUOMhYMs9X5erI+ENS0YAT0G+7pBUS2X9W9
-         2O5g==
-X-Gm-Message-State: AB4q+uFrtE2CPHXYseSpDnEicXxRpuYjyVbJJiOpMR9M84flfBC6bWrW
-	xVbuYACV+nDgOGBwQxO5ld5vjXUHQ7+6fl4nZFQIJxVLtSTO8R2wz8siTKLm1nxT42bLDqmQloi
-	yfEqqCXk=
-X-Gm-Gg: AZFdTZfwPCCLy/CmR1prfpTbga8DHzAZcnwQRDLCF163jgilDrJvhqYXVJilkY1o2KR
-	3UmSg3qhwfUdz2rp+vOBac3Ipmqnl+2VMEUgz9s/wTcR85nAnAlfKt8/9ThlwOuP4fdLAAFppNC
-	evNoc8aS2i8bTuL7+bTeJEnQ7aA72Kfz+QFUMgAIwbhdnDXY1sVFDd0Y/9zPs1g/4hFspx05Kbk
-	AJF+bKpzBt3xyooEU7QiqLBhypy0LaJFN9CzKjC/S1sDq6LhWJKQWk1e3Z8dk0GyddDUUhMWyBX
-	5vRUmdPjV637r52AEwxI36BnNj7O29VeeqBi4vbzHGov/EhH9HjsFJwvgyuDoMLPaN9WUw3kBz3
-	yA1r9AGQEDXOZOwkycR162Q2iCNohzfb/tZgQxyKGkmLMHhiAaIVyJ3xWn4ABCvkl4qf+d2JfXs
-	G8v9PGP2jMDE0WQg8+iXYvFxUUdCRGXJshtLBuriteV3Z08ON0wu7Y4dbZ3Y9BnFRswUGARLxYa
-	W8RMQsOOm0wyZZDj8Qnl5pkHOvm5kZwrkhRXrezQQc1px1rEkMT629iKdKE2InUUyvaMlBz2PeD
-	avCsCplnAd/qMARopmgcTmOlVqOCNH9bnemGT0i2tHuaWkXapwAba+8BGkSQpNl7Ys8hDN2uFwI
-	PCV1TWp9Vk+OQuc0MbwfCLlzIZdQkwZGbETWj4bO7V83z6xNauBkp7KQDndkkg5W8TH3f
-X-Received: by 2002:a05:693c:8955:10b0:384:a3c5:35b8 with SMTP id 5a478bee46e88-389abec5aa1mr2755425eec.8.1796747308092;
-        Tue, 08 Dec 2026 08:28:28 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm88230239eec.18.2026.12.08.08.28.27
+        bh=nTrvZKH/+LtLD4Etha03qe5+mq+tSYbcTHGydjMLKFE=;
+        b=booTke/t97MvTvkMZTOK4lFbp8Uo/2o8gL3oBaGWE/HKD/9jIOgDqKnqjZeGrqx/Yh
+         7h0nvmJOyq/VQOvqOxMGiv7e2SN+uuk6kaAGKvSKaPrsTdFTFUXHrXUFZZwbEELQ5lPF
+         4zdniDoeKrlXV03wM6ApZ7+BNSdfsUDo4by4juN31Leyi/bSjQ8Y+dRQrKvrNZTbje9O
+         8gekH8sGVK/eV/e8ByM3bmAvKuEKEW78vmodtiOvvLjyoJmVWoum/75JeUnLK2kf6jbA
+         vHFeS6tUznfQ0/hdp+OMLD8xionRLPpwhPOpjT2Gh0Y+oDTp7tPGv4UsyueBbFbg4FJm
+         /Qtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796747313; x=1797352113;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nTrvZKH/+LtLD4Etha03qe5+mq+tSYbcTHGydjMLKFE=;
+        b=Xcn+Qkjaxbkn79wfkXb3jnQXjnKoIauO2IWDCchwGdm+drhc+d6JAD3u469cnxwTD6
+         JMu0WbVzL7D3Qg/NSX9IRFVxBebW9/h/RerB9mOB5yWYWkBjB/lTdoHDY6ucWBMBSJB0
+         QXIvGRa4OA5TLv9dZ8R7wgDGxIin9JQS1hwr77L4Wxu7wdDesvf1TyPU6kGz1J9krEjg
+         pLBJeH+cEAMGvDeGMp3fL5M7OYV5xAaZUr/j0/tbuf//YvrkE5grXKc84E1qrvdHHw4f
+         GPzit1bAOrmVgLMBdcOwwPxiX3ncEqBFKWWSh1tuyw0UYuTx88qcPgQCUEHmGKLqLgt6
+         UhnA==
+X-Gm-Message-State: APuU4Z+FTW1mI+ZTDUOelp+AFaCUUfd+Vl63VDo5NS5wfx/Dxt99f0Dw
+	CYor4UVN+k3Uy3w3ARfesO2uo79fqW1c9fbTeS2801whWLVkDDOX8OtXYFbIpdjq2oTP1tQV81O
+	UK2Bw
+X-Gm-Gg: AZFdTZdLiqFdKxHg2XIJTzd2Er4rbB10dTpHU4NMqjkUWChZkdYQoigEo86hD1D6qsm
+	DI1UDnFIzBP7Za44P8AOcWqSteYaE3sQMWwIthXvG72hDEgBRs2H9k9PTeibqsPKZ5ZZEGfNJHV
+	N8MSJo0HdJtBAyIWFCq26slI339mvDiP8Ijc9OGS4AMgk4QyWT1T9QLMUWDk6j6c3NZtDSC48bv
+	26/TZmtkGBFGc+WWEd16WqDHO0oxESMTaMSWchxFboaDqxzADXyppUcfV2sqBHTKhy0xqnWYk0X
+	rypX/D6AfrAiRGg1MuZKrnX+a6IZ5Oy/7OYc99DBQlM9gClqT3aGxN3iLfby13a37j7QflA8C4B
+	yBM6HyKP6V9hhqWjND4pVbZOnyhxdVpkuMK2aAijtnQSsQH98iU+7I68YPsAj7tvA0oVJiC0CLi
+	eKcAvTHygW0gHvNbcJHrZtJg5MHqpCZ+b3gDDmw1U2fcNgA6vfU0FPzIB3PONGyDC9wjrC77K5d
+	pZ29BV4pYopnAkOZSH2tCZjdTHbUkTFD8YRW8hiIAv8+kbJVTFjkh1I/PPbd67DQXO24KEqczZV
+	Z+/Abmz57TIxBXz4YtK3p/y6Yy9jHav9IAcYrOPVBAqKek1/lKNKh7++95R7nRNmiMmI7A03hGZ
+	OymkNjVI=
+X-Received: by 2002:a05:600c:6298:b0:4a2:191f:7cbd with SMTP id 5b1f17b1804b1-4bbeb8776a6mr280886315e9.11.1796747312806;
+        Tue, 08 Dec 2026 08:28:32 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:9658:bcbe:d2cc:2ab5? ([2a01:e0a:106d:1080:9658:bcbe:d2cc:2ab5])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc08e0c76esm61381985e9.2.2026.12.08.08.28.32
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:28:27 -0800 (PST)
-Message-ID: <9a5a209c-b52b-4e3f-bb35-92aa62ecaf7b@kernel.dk>
-Date: Tue, 8 Dec 2026 09:28:27 -0700
+        Tue, 08 Dec 2026 08:28:32 -0800 (PST)
+Message-ID: <f316cd1b-8968-4a92-ae7f-0c7880d8b4ff@linaro.org>
+Date: Tue, 8 Dec 2026 17:28:31 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,55 +94,101 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] Input: evdev - convert read and write to iter based
- ops
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-input@vger.kernel.org
-References: <20261207-nowait-input-v1-0-1d624ff07b04@kernel.dk>
- <20261207-nowait-input-v1-1-1d624ff07b04@kernel.dk>
- <sashiko-outbox-255223@kernel.org>
- <9fc769f4-fbaa-4400-8c80-47f92dcd7d64@kernel.dk>
- <489adbe40aec601c50072a927bb419d3@gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <489adbe40aec601c50072a927bb419d3@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+From: neil.armstrong@linaro.org
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v5 01/11] drm/meson: honor framebuffer offsets for the
+ primary plane
+To: sashiko-reviews@lists.linux.dev,
+ Guillaume La Roque <glaroque@baylibre.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org
+References: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
+ <20261207-meson-g12a-osd2-v5-1-b51b88720aa7@baylibre.com>
+ <sashiko-outbox-254617@kernel.org>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <sashiko-outbox-254617@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/7/26 9:23 PM, Dmitry Torokhov wrote:
-> Hi Jens,
+On 12/7/26 18:32, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] drm/meson: undocumented core drm_gem_fb_prepare() API bundled in
+>    driver fix
+> --
 > 
-> On Mon, Dec 07, 2026 at 03:23:15PM -0700, Jens Axboe wrote:
->> On 12/7/26 2:58 PM, sashiko-bot@kernel.org wrote:
->>> [Severity: High]
->>> Will in_compat_syscall() select the wrong event layout when io_uring runs
->>> evdev_read() or evdev_write() asynchronously?
->>
->> That looks correct, but it's not new with my change. A 32-bit
->> task doing io_uring reads or writes on a blocking evdev fd has those
->> issued from io-wq today, and in_compat_syscall() is never true there
->> either. So that case already gets the native event layout. Separate
->> issue. Doesn't mean it should not get fixed, but it's not related to
->> this change.
+> commit d0c351326ae12c7b8da333d5bb09b1cc23ae438d
+> Author: Guillaume La Roque <glaroque@baylibre.com>
 > 
-> Before and outside of io_uring, all evdev (and uinput) reads and writes
-> ran synchronously in the context of a userspace syscall, where
-> in_compat_syscall() was reliable. It was io_uring that started executing
-> ->read() and ->write() asynchronously outside syscall context without
-> preserving compat mode.
+> drm/meson: honor framebuffer offsets for the primary plane
 > 
-> If evdev is going to be driven from io_uring, whoever added that support
-> needs to fix compat mode first instead of piling more on top of a broken
-> path. Note that we can not just record in_compat_syscall() at open()
-> time, because a 64-bit broker such as logind may open /dev/input/event*
-> and pass the fd to a 32-bit process.
+> This commit adds framebuffer offset handling and alignment checks for the
+> Meson primary plane, validates AFBC buffer bounds before registering the
+> framebuffer, and programs the superblock-aligned height on G12A.
+> 
+>> diff --git a/drivers/gpu/drm/drm_gem_framebuffer_helper.c b/drivers/gpu/drm/drm_gem_framebuffer_helper.c
+>> index 88808e972cc15..4468de3a94604 100644
+>> --- a/drivers/gpu/drm/drm_gem_framebuffer_helper.c
+>> +++ b/drivers/gpu/drm/drm_gem_framebuffer_helper.c
+> 
+> [ ... ]
+> 
+>> -int drm_gem_fb_init_with_funcs(struct drm_device *dev,
+>> -			       struct drm_framebuffer *fb,
+>> -			       struct drm_file *file,
+>> -			       const struct drm_format_info *info,
+>> -			       const struct drm_mode_fb_cmd2 *mode_cmd,
+>> -			       const struct drm_framebuffer_funcs *funcs)
+>> +int drm_gem_fb_prepare(struct drm_device *dev, struct drm_framebuffer *fb,
+>> +		       struct drm_file *file, const struct drm_format_info *info,
+>> +		       const struct drm_mode_fb_cmd2 *mode_cmd)
+> 
+> [ ... ]
+> 
+>> +EXPORT_SYMBOL_GPL(drm_gem_fb_prepare);
+> 
+> [Severity: Low]
+> Should the DRM core helper changes be split into a separate prerequisite
+> commit?
+> 
+> This patch is titled as a drm/meson fix with Fixes: bbbe775ec5b5 ("drm: Add
+> support for Amlogic Meson Graphic Controller"), yet it exports the new
+> drm_gem_fb_prepare() helper and changes drm_gem_fb_afbc_init() preconditions
+> without mentioning either in the changelog.
+> 
+> Bundling a new exported DRM core API into a driver fix reduces core review
+> visibility and complicates stable backports.
+> 
+> Also, meson_fb_create() checks afbc->offset + afbc->afbc_size locally rather
+> than handling afbc_fb->offset in drm_gem_fb_afbc_init().  A prerequisite
+> drm/gem-fb-helper commit could add drm_gem_fb_prepare() and that offset check,
+> keeping the drm/meson fix self-contained.
+> 
 
-Yes, things with ABIs that didn't factor in 32-bit vs 64-bit differences
-(like evdev) that need compat are indeed broken. But we need the iocb
-conversion done first before we can fix that, as the cleanest approach
-is to carry it in an IOCB_ flag, similar to what networking does for MSG
-compat. Hence this is not "piling more on top of a broken path", it's a
-step towards also fixing that.
+Send a followup patchset introducing a common helper.
 
--- 
-Jens Axboe
+Neil
