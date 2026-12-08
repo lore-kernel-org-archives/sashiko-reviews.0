@@ -1,81 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732759;
-	b=xTkSJkvYdRrSh+ImEKJnHRjMyBFBaYlymcWCy2O4K8RPyKZOQlj9QI3u5EFni7Vnb6pt
-	 loT9/6ZQCTY5iBBBQLplvHEyRg9Y/nxSyTnTmf702tl1J/+SjfbmGqhAM39UMcuXp3jJ4
-	 TzE3NQSCiqzx1U2ZGchz84WqlwcsE/5YzVvE+jkj/+H07w2gjYfeA7R7p7oh07vqZCjwo
-	 htzhRX9CbDV/05rSr4FU/qs6lxlL3bZLRJrjXDo/0ay0glQkvqyUSI1lP4WvUQfUTlJZe
-	 62SJ25ep3psc5aO0kNm61g9qd0Xi1jjeIAgYjQRiLJMVOOMIiq1tkNBcI1J1g9TyefQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732759;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Gc6cOZ4+LwOKaUjpSucXrRkHl4KsSBKhvi56mWWW3eI=;
-	b=5RVGJAFmMCAi7c7yE6odljSr9c9S7VDw9QNVb7PSUio94X7jfSi6RVxrw+ynpIFxOcPc
-	 X3+oqwbraRms8hHPuCQOYxFlUmMcUJjvltixe5nqCA9EVD5ygaSrsCPEFMSoVSHZh2nZ+
-	 6dj3W7ESPor5i0yugKFRiWycClVSvHlk+1/Og98JgFvevLdH/eahzMWImp4raezyUt52a
-	 hoVx5vlzCA2AwZg5X5pK6ZdceXZ/b1fvBl1OB2IJOk7kXsRL076Kj3JaBKLKZVmrgF2Id
-	 Tcb09AtPQP6wHvn6yChPnp3rtLturfeEAG/RLDOznifiY5UAjxZJ6PV2PTXT8793t/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fG3xnovg;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796733072;
+	b=WWv7IGeU0JwvBtoV0nLOlo+Im36qpho1sSuU/PUksaxhxFGIBWXAgEKpcAGo+AzqL7/1
+	 nppFIib+HIx+o2ioOtLcOiG6LoGqVKHbzDN1iSE4GjZREflSMSF5lmP0BnJu8CeXos2fy
+	 x/6Dg4gkkbQuoOYf6L59N5g/EgnugrSEU8Gh55lovVDPZllkCoZrVycDH6mRxKT9PCo9x
+	 0VOxwxo9xXeJav8fcIIi4+d9BPLlv2A2b6NuWgAr1lIfx79Ns95Z+F4Hk3DCbjQRz0eb6
+	 yzGNdURHK4C95zVOIgJa2Elc6ApvOg9vnz+jqCKhCcfZoGbpMh67qQIReXpy53f4UQA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733072;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=oWZEQ3jYFDdFQpOOh16Kk+KSUZMAy3/rYUC/8yk5Nlg=;
+	b=qGFgui4B4W0ideIfXJT1Qh9AirrGuxQ0B7THYva4ozUsP1U/vs2PAL24oIWl8DqsbuSN
+	 ZfSSxmu6nk1kVFKT+hfMY/2m0a3cDk23FBsxINDdk28zVdIpleIbIck/Kbkw1hD9sSmzM
+	 95m4inI879Hs9Xc+0/GmiZzkEGtpecT0tf+22ij91ZlvI734Jg6nx6CrjqKn8vw6HC7/c
+	 jvX9kE4x82msJ5oemMMW17TK++j3Nd7F82ZZupDOcx1ZUSAHNsDfXivs8PieAb7KvjVp4
+	 iKlQ1+R7lRJRCjLBAFJ4aV0i1m863f5fwfX7s03qh0p2pDRWWJB2oCDSgoWKde0a7SA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=GSyDvCEN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
+Received: from sender5-op-o12.zoho.com (sender5-op-o12.zoho.com [165.173.182.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1802606A31D;
-	Tue,  8 Dec 2026 12:25:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1802606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2356F606A32F
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 12:31:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2356F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fG3xnovg
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BUGAL3640243;
-	Tue, 8 Dec 2026 12:25:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=Gc6cOZ
-	4+LwOKaUjpSucXrRkHl4KsSBKhvi56mWWW3eI=; b=fG3xnovgDY9ZPPwihadzoS
-	RDMo4XTqOvu2kudb7kk3HMVD/YO5lQ2fmVE86gGnyIRl+MmViNLERyJkHNWTkwb0
-	AlKG6UEFfWk91ulcS7jdGWPGN0OWGIHYbhN7z1WG+i5dJSSm1BfBv0cZV16KDKxZ
-	DqCqPQJCAiUPklf++XWRWDd3ScbjqhsYVnsTb4MVzH1rYztaNQ8YbJ/fNPP4Cqdn
-	YrCWeeBxZlZjwP/Ec3/cmOH6ADokgbdQziIjwoqTY0WIRS8hE0Iv5eJPF66py9C+
-	vmslkxwInna+FlS/xa1t1Oh0jN0CUO7KD4ZZhbtgsxd8S+93KdBLzk7bqloQMCeg
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7k559-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 12:25:57 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8BYUad2943464;
-	Tue, 8 Dec 2026 12:25:56 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jcy5h24s1-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 12:25:56 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8CP2Im28050074
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 12:25:02 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id D2AD258058;
-	Tue,  8 Dec 2026 12:25:54 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4DA1F5805D;
-	Tue,  8 Dec 2026 12:25:53 +0000 (GMT)
-Received: from [9.68.16.159] (unknown [9.68.16.159])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue,  8 Dec 2026 12:25:53 +0000 (GMT)
-Message-ID: <eeaf2694-e111-4fba-8705-132f2c545e9d@linux.ibm.com>
-Date: Tue, 8 Dec 2026 13:25:51 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=GSyDvCEN
+ARC-Seal: i=1; a=rsa-sha256; t=1796733064; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=SzM8+gQmHQtwraIKgfsMCF7123UU/nXMzO/Nfb+72yo33h50kkk/2fpW9Yx4IBq5ewYWjRiIcyHaPn3vPSSC2uFthww+15U8QAkMRjY/3kPec4ufijHX12lIXv2vcyGqyN7gYk+JV8nfaNGOTSveLBf5ZihnG1ak1aNY2IKb/yk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796733064; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=oWZEQ3jYFDdFQpOOh16Kk+KSUZMAy3/rYUC/8yk5Nlg=; 
+	b=mCMRLSPk5xcFGMcZXC2D7E7p8Se3BlVrscDsCMJIsFGOVD6MVzfHD/gY9U5BQkvtdT1a7Ir6fgOYPpvjgbepguEVWOSLcwR7ujdqmmefB3KHymug6s3SOXhO1MYELsqiU1FaT6YWuc/e8wwsywPj4Vn5RT9pxF+9aiqs3NjgepA=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=GSyDvCENclOMyPBk/hc0rBcaN/X1+TVZC09OCGJAqe58tuhdwCuxJIo1lN+3oQfSA5wlHjxrMWuhOyBfyc3vQDfZO3bKr/N6ENUiI3RUqByzDk/kJovQfpG6mQn/3CgVGZo43AsDMFLEBgEC5wndBkgBcJsMcIoMfd7V5HyTdrABd4RO6wJ8dbu1ziJrADaRR1X9649FB6LjPdYGH6YKs1xEG/+oQreM1IFCtw6boPRqtNC4vsFGQSmbiWgyt5Zwq24Rsw1Sj3oL3ELLosRrEIOUBsdYNS82H/qEX8lrlY103qtAa9TMNk6YtnlaY8hrteovZIRLjAkRaryGaCkWMQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=oWZEQ3jYFDdFQpOOh16Kk+KSUZMAy3/rYUC/8yk5Nlg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 179673306070643.15377352535779;
+	Tue, 8 Dec 2026 04:31:00 -0800 (PST)
+Message-ID: <5b83cbc277691ce9c317caa25f9d0d9c46135b89.camel@rong.moe>
+Subject: Re: [PATCH 1/3] leds: class: Refuse sysfs writes once
+ unregistration has started
+From: Rong Zhang <i@rong.moe>
+To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Jiri
+ Kosina <jikos@kernel.org>,  Benjamin Tissoires	 <bentiss@kernel.org>,
+ Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
+ <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Ilpo
+ =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, David Lee
+ <david.lee@trailofbits.com>, James Ye <jye836@gmail.com>, Armin Wolf	
+ <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
+ <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
+	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
+	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+In-Reply-To: <20261207210156.3639516-5-aambrozewicz@nvidia.com>
+References: <20260709101210.104975-1-david.lee@trailofbits.com>
+	 <20260709103011.60FE51F000E9@smtp.kernel.org>
+	 <20260723112813.GA3363113@google.com>
+	 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
+	 <20261207-leds-unregister-v1-1-aambrozewicz@nvidia.com>
+	 <fe88a6272ccc455e74f957fda74ba1e0fcaf70f3.camel@rong.moe>
+	 <20261207210156.3639516-5-aambrozewicz@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 20:25:50 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -85,222 +84,45 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 10/10] s390/perf: Recognize SAE guests
-To: sashiko-reviews@lists.linux.dev, Andreas Grapentin <gra@linux.ibm.com>,
-        Hendrik Brueckner <brueckner@linux.ibm.com>
-Cc: kvm@vger.kernel.org, linux-s390@vger.kernel.org,
-        linux-perf-users@vger.kernel.org, Heiko Carstens <hca@linux.ibm.com>,
-        Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>
-References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
- <20261204-host-irq-v1-10-a8387ee8a380@linux.ibm.com>
- <sashiko-outbox-249794@kernel.org>
-Content-Language: en-US
-From: Christian Borntraeger <borntraeger@linux.ibm.com>
-In-Reply-To: <sashiko-outbox-249794@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0MCBTYWx0ZWRfX7taEUJ25f2KM
- kwrGib7WoXFmufaorFCFQJZ5/gs6o5KJdWRF0ehlqnWuMcBWYfjoE576aJw2aoEaFXSOQsAPmME
- 5CgUsDQ7Ft09C6TLzwtT1iEE4f/Sbpt3f2QjmyUOQ8+d3StJ9jFUyc4Eis4lhvKlkBG83FIY/dO
- DU7i+eLthQMoWwr0ILyU5hjhoUpVL1JqldnE73B7FCVDY8a1yURb0yPdM1L0pnSeifJqCS8fWAV
- xoWEL6g00x0MoCGiU1pibqWFUMFn9vX+DXoiNf8gLLGehoQRKGaBBD4UGTgZublSL7HXbokJCoB
- bIFGxEXm8D48ZpmiwfIWYqP8A3d5hUV0jLfHOoHC6s6mtzX+wQDNZ97mncLtHnX6i/W2zBb7L0K
- wPK7HSZNYBRDXMViR+tywWGhuYMd5r7j9jXQSC0f1Psw+SE8xZUdAOP3H6V93ovLec5TSFDp6gt
- CijYJ9tB2vZVPMJbj0g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0MCBTYWx0ZWRfX7ton3LmWMgUn
- c3e+wT9viy2FbIjuX2NkHbabA9PZtXI7cCULXqlVfG4eufGfM+iICG0pycsSwfGuDgxFfyesMRs
- 8lh1hYz9tqioSnRDBtKCWOPBLBVzLcQ=
-X-Proofpoint-GUID: JV-fujqBEjahjqH-zeDtxqr09kOYp5oQ
-X-Proofpoint-ORIG-GUID: JV-fujqBEjahjqH-zeDtxqr09kOYp5oQ
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b17f755 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=0HL7SomK31eXBuvr11MA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-07_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080040
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-Am 04.12.26 um 13:30 schrieb sashiko-bot@kernel.org:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] s390/perf: NULL dereference of sae_block() in
->    perf_arch_instruction_pointer()
-> --
-> 
-> commit 4b5d91e0d26617e654b0c5cf570e3076efc5d4a8
-> Author: Andreas Grapentin <gra@linux.ibm.com>
-> 
-> s390/perf: Recognize SAE guests
-> 
-> This commit extends s390 perf guest detection to recognize ARM64 SAE
-> guests alongside SIE guests, retrieving the guest instruction pointer and
-> user/kernel mode from struct kvm_sae_block.
-> 
->> diff --git a/arch/s390/kernel/perf_event.c b/arch/s390/kernel/perf_event.c
->> index 606750bae508d..00464fbe33ead 100644
->> --- a/arch/s390/kernel/perf_event.c
->> +++ b/arch/s390/kernel/perf_event.c
-> 
-> [ ... ]
-> 
->> @@ -33,31 +34,64 @@ static struct kvm_s390_sie_block *sie_block(struct pt_regs *regs)
->>   	return (struct kvm_s390_sie_block *)stack->sie_control_block;
->>   }
->>   
->> -static bool is_in_guest(struct pt_regs *regs)
->> +static struct kvm_sae_block *sae_block(struct pt_regs *regs)
->>   {
->> -	if (user_mode(regs))
->> -		return false;
->> -#if IS_ENABLED(CONFIG_KVM)
->> -	return instruction_pointer(regs) == (unsigned long) &sie_exit;
->> -#else
->> -	return false;
->> -#endif
->> +	struct stack_frame *stack = (struct stack_frame *)regs->gprs[15];
->> +
->> +	if (!stack)
->> +		return NULL;
->> +
->> +	return (struct kvm_sae_block *)stack->sae_block;
->>   }
->>   
->> -static unsigned long guest_is_user_mode(struct pt_regs *regs)
->> +enum guest_type {
->> +	GUEST_TYPE_NONE = 0,
->> +	GUEST_TYPE_SIE,
->> +	GUEST_TYPE_SAE,
->> +};
->> +
->> +static enum guest_type is_in_guest(struct pt_regs *regs)
->>   {
->> -	return sie_block(regs)->gpsw.mask & PSW_MASK_PSTATE;
->> +#if IS_ENABLED(CONFIG_KVM)
->> +	if (user_mode(regs))
->> +		return GUEST_TYPE_NONE;
->> +	if (instruction_pointer(regs) == (unsigned long)&sie_exit)
->> +		return GUEST_TYPE_SIE;
->> +	if (instruction_pointer(regs) == (unsigned long)&sae_exit)
->> +		return GUEST_TYPE_SAE;
->> +#endif
->> +	return GUEST_TYPE_NONE;
->>   }
-> 
-> [ ... ]
-> 
->>   unsigned long perf_arch_instruction_pointer(struct pt_regs *regs)
->>   {
->> -	return is_in_guest(regs) ? instruction_pointer_guest(regs)
->> -				 : instruction_pointer(regs);
->> +	switch (is_in_guest(regs)) {
->> +	case GUEST_TYPE_SIE:
->> +		return sie_block(regs)->gpsw.addr;
->> +	case GUEST_TYPE_SAE:
->> +		return sae_block(regs)->pc;
->> +	default:
->> +		return instruction_pointer(regs);
->> +	}
->>   }
-> 
-> [Severity: High]
-> Can sae_block(regs)->pc cause a NULL pointer dereference when called with
-> synthetic pt_regs from CPU-MF sampling?
-> 
-> In arch/s390/kernel/perf_cpum_sf.c, perf_push_sample() builds a
-> zero-initialized pt_regs (leaving regs.gprs[15] == 0) with the sampled
-> instruction address and pstate in regs.psw, then calls
-> perf_event_overflow() -> ... -> perf_arch_instruction_pointer().
-> 
-> Unlike perf_arch_misc_flags(), which checks !regs->gprs[15] before calling
-> is_in_guest(), neither is_in_guest() nor perf_arch_instruction_pointer()
-> guards against a zero stack pointer.
-> 
-> When a supervisor-mode hardware sample lands on sae_exit, is_in_guest()
-> returns GUEST_TYPE_SAE, sae_block() returns NULL, and sae_block(regs)->pc
-> dereferences a NULL pointer.  With relocated lowcore enabled, address 0 is
-> unmapped and this crashes the host in hardirq context.
+Hi Adrian,
 
-I think this is the same for sie.
+On Mon, 2026-12-07 at 22:01 +0100, Adrian Ambrozewicz wrote:
+> Hi Rong,
+>=20
+> On Tue, Dec 08, 2026 at 12:20:49AM +0800, Rong Zhang wrote:
+> > This can be simplified with scoped_guard(), i.e.,
+> >=20
+> > =09scoped_guard(mutex, &led_cdev->led_access) {
+> > #ifdef CONFIG_LEDS_TRIGGERS
+> > =09=09scoped_guard(rwsem_write, &led_cdev->trigger_lock)
+> > #endif
+> > =09=09=09led_cdev->flags |=3D LED_UNREGISTERING;
+> > =09}
+>=20
+> Thanks, that is much shorter. For v2 I plan to use a close variant:
+>=20
+> =09scoped_guard(mutex, &led_cdev->led_access) {
+> #ifdef CONFIG_LEDS_TRIGGERS
+> =09=09guard(rwsem_write)(&led_cdev->trigger_lock);
+> #endif
+> =09=09led_cdev->flags |=3D LED_UNREGISTERING;
+> =09}
+>=20
+> so that the #ifdef wraps a whole statement rather than the head of one,
+> as the scoped_guard() calls under an #ifdef elsewhere in the tree do
+> (e.g. sound/core/ump.c).
 
-@Hendrik, can you have a look. I might sneak something like this
-in between patch9 and patch10
+Yeah, your variant is indeed neater than mine.
 
+With this:
 
+   Reviewed-by: Rong Zhang <i@rong.moe>
 
+Thanks,
+Rong
 
-Subject: [PATCH] s390/perf: Do not treat cpum_sf sample regs as guest regs
-
-perf_push_sample() builds a pt_regs from a sample-data entry with only
-the PSW filled in; gprs[15] is zero. If the sampled instruction is
-sie_exit in host kernel mode, perf_prepare_sample() calls
-perf_arch_instruction_pointer(), is_in_guest() returns true and
-instruction_pointer_guest() reads sie_block(regs)->gpsw.addr with
-sie_block() returning NULL. That reads lowcore.per_address, or faults
-if address zero is not mapped.
-
-perf_arch_misc_flags() already recognizes these regs and returns early.
-Move that check into a helper and let is_in_guest() use it as well.
-Whether a cpum_sf sample is a guest sample is already decided by the
-hardware sample entry; a host sample at sie_exit is host kernel code.
-
-Fixes: 8c069ff4bd60 ("s390/perf: add support for the CPU-Measurement Sampling Facility")
-Assisted-by: LLM
----
-  arch/s390/kernel/perf_event.c | 19 +++++++++++++++----
-  1 file changed, 15 insertions(+), 4 deletions(-)
-
-diff --git a/arch/s390/kernel/perf_event.c b/arch/s390/kernel/perf_event.c
-index 606750bae508d..fe807ecfdf70a 100644
---- a/arch/s390/kernel/perf_event.c
-+++ b/arch/s390/kernel/perf_event.c
-@@ -33,9 +33,21 @@ static struct kvm_s390_sie_block *sie_block(struct pt_regs *regs)
-         return (struct kvm_s390_sie_block *)stack->sie_control_block;
-  }
-
-+/*
-+ * pt_regs built by the cpum_sf PMU from a sample-data entry (see
-+ * perf_push_sample()) only contain the PSW: gprs[15] is zero and there
-+ * is no stack frame to look at. Guest or host is in sde_regs instead.
-+ */
-+static bool is_sf_regs(struct pt_regs *regs)
-+{
-+       return regs->int_code == 0x1407 &&
-+              regs->int_parm == CPU_MF_INT_SF_PRA &&
-+              !regs->gprs[15];
-+}
-+
-  static bool is_in_guest(struct pt_regs *regs)
-  {
--       if (user_mode(regs))
-+       if (user_mode(regs) || is_sf_regs(regs))
-                 return false;
-  #if IS_ENABLED(CONFIG_KVM)
-         return instruction_pointer(regs) == (unsigned long) &sie_exit;
-@@ -87,9 +99,8 @@ unsigned long perf_arch_misc_flags(struct pt_regs *regs)
-          * In this case, perf misc flags can be easily extracted.  Otherwise,
-          * do regular checks on the pt_regs content.
-          */
--       if (regs->int_code == 0x1407 && regs->int_parm == CPU_MF_INT_SF_PRA)
--               if (!regs->gprs[15])
--                       return perf_misc_flags_sf(regs);
-+       if (is_sf_regs(regs))
-+               return perf_misc_flags_sf(regs);
-
-         if (is_in_guest(regs))
-                 return perf_misc_guest_flags(regs);
--- 
-2.56.1
-
-
-
-
-
+>=20
+> Adrian
