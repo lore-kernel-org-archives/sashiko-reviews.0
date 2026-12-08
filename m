@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738166;
-	b=Bv3HeR0TgRe1266HlpUboUTAxvdmNYC9wAvR7KnrgJcfgQo4sonefNvcS/eewwvUQcQN
-	 PjAawd9+rFMJh1rEA4ZQ1lO/hYqyCfW49VLLMtoSnYbAXZ3Sm5byx18G5b1uovlrMSAVE
-	 lar0RFnrnMS3Ug1PPqmuR0M4giSkeoAmrUXpRVQ2XF1fj75Qb7mR3e9P+zueN63upj4GM
-	 b1F7kch3ebQEhd4JoIqojGf/sUxgXdhtaUw6RoRO4aBPlLTULnTv6y3tT7ZOg5VW7k7IX
-	 s4Fdh7VRsEaZ+C/9LoLICElhp2qEh4DZt/VOzAQLywiQAH4knmdOqulI23PDnJnfLKQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738166;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=NhLbplxovrlW8nIfcgzbXDtec9Nsc8KSHT++1abHspA=;
-	b=EHsgcNzfqF7X0A8/Y/eq76JLijscAy76u+oGI7gzxR6DXx9RPIN/w0qUh6z8bwJIPu6t
-	 BjVAUKtycee51uzf+cEdBSdzqNrLaA+/9yvkKM1BIG0rPq1OMqWZdXfvstPJbuX9NVj1H
-	 /IfD1dc9CvgVQa93QaUxb/UAaBhzHAfSG8iNVODQg00NQfgIoBY2emSzJ9wW1QmIfmBOx
-	 4/RxHQVR02gyH92tku4/LETo/zmOkaXo92HChT8NpQpbmknQxcjN7h+9kJFqb0hAkmUor
-	 U4FBuZJYwSnuVysE8gTEdiOnbf+4jJVA4a0BdFMJJmqamWggxfkkExE++TJBnrZRapQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h16fhfJo;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.80
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796738516;
+	b=TWKe5FZYTeoCe6rjL162+FM9VLYTmj8IdJg/cXdrz2ndaFE3n+5j/DT9vixffd6LKnGq
+	 jXdQYVYbkE9we+kwET6doDZ7/0Wc69IvHPE/4lkbpwdA5I6d7MhDs67fjRBsCXQooKBHs
+	 bnRvUPijyRlQ/YubE/h8N6f/ssYC1C46t1+mjZOEkyU9CqbPV5ViTB8oyOBF9rEjIFPLc
+	 7QXtCg8m7SaSxQ7iBRJ/0tXJ9xYQA6VSxdRYnPq7LUqmU/KUle1u9ELhWquvL2mpPQ/9b
+	 Wqy2riRD/29MfRGKyrRexWHp+N5BlGiYaGbDPWYKOWIKSkQDUtdM5ziIbENgBzDIHEw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738516;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=c5Bv63a+htEwAaaXxQ81+54gEg5rNqp2ha7v4+d2cQ8=;
+	b=PzGXKDaX1XU668OB5nk7thKn3M9mavsu+YDKwmJMbU+XutexcKNIFmozIPGLSmaa4riD
+	 zhplr1SdgyEIpjmGoH5ZVPCk2pfWqHMgvEXVnTKeqhtbSj7vRTWJ75d3T7LcYXKkSZ0iC
+	 cHDcYwnBx4H/oJjTQqpwz7j4wEjf9s05yZrZ8f5Xayhh6boSwgU6JqE+1WoDmiaeU13L3
+	 r0iUrtXRlYCLnrG6TzA7+ju1C6wr3AcOBVcKDMNC9k+eJeSYHM2GleC1VDqB7gkLJLp4M
+	 uLVQl1q4BRaQJ29YYem4vSe3ve5SCF6hREl05S15s4KNhXwsqsj5HhxULDVGGzpCMlQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hartkopp.net;
+	spf=fail smtp.mailfrom=hartkopp.net;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=bQH0pBw9;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=VR6iPug5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.80
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C20606A68F;
-	Tue,  8 Dec 2026 13:56:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68C20606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC212606A32D
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 14:01:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC212606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=h16fhfJo
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CUEwP848658;
-	Tue, 8 Dec 2026 13:56:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=NhLbpl
-	xovrlW8nIfcgzbXDtec9Nsc8KSHT++1abHspA=; b=h16fhfJo96awbOmUhY45+M
-	2ZwfQrAMhj4y8T1ojo8uP6bCNvmECg6h9sTEVCPcATlEwbyFACc0ZkddEM9V5JiW
-	6RiX3UQk7LQS/7CG/1s4DpFBBEUcltTzXnhpIsnZRZCu0p0zgR53V/v+2Z8h+HeI
-	aOttnafWsakda+sV25XUN5Z/ea5rTb2xu4MVuxVF2O8lUPfIhMNy15id5QFYuYUm
-	rCiPZjEZBFJnKSewVCEegLkBmp2yi/M3z8Dd124ZtUYqsetLWCJQya7HLilTgLJh
-	ODWMifn5E6tZt/a7xiKEQg5d+wfakjOQtloopy76sXbupfSIMhS91Z8Nh8ciYhRA
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78uanh8-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 13:56:05 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8CYM2G4160099;
-	Tue, 8 Dec 2026 13:56:04 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jegf6ghbg-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 08 Dec 2026 13:56:04 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B8Du2Fm459308
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 8 Dec 2026 13:56:03 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 984EB58060;
-	Tue,  8 Dec 2026 13:56:02 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 762DE58062;
-	Tue,  8 Dec 2026 13:56:00 +0000 (GMT)
-Received: from osiris (unknown [9.68.29.29])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Tue,  8 Dec 2026 13:56:00 +0000 (GMT)
-Date: Tue, 8 Dec 2026 14:55:57 +0100
-From: Steffen Eiden <seiden@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andreas Grapentin <gra@linux.ibm.com>, kvm@vger.kernel.org,
-        linux-s390@vger.kernel.org, linux-perf-users@vger.kernel.org,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>
-Subject: Re: [PATCH 02/10] s390/sae: Add sae_entry and sae_exit symbols
-Message-ID: <20261208135557.248477-A-seiden@linux.ibm.com>
-References: <20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com>
- <20261204-host-irq-v1-2-a8387ee8a380@linux.ibm.com>
- <sashiko-outbox-249793@kernel.org>
+	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=bQH0pBw9;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=VR6iPug5
+ARC-Seal: i=1; a=rsa-sha256; t=1796738496; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=ZIffp9cuCiiWlbuHj4NuYxyajHWsAaobbjh2ZQ7NaPHdJC3kQbcoAU7HErbrQrTa2U
+    gewh+ewPd2NOKwIlCRQ5SiPQimJqhXQU/wDTXnSPtOV5TSmwtXxKOYXlqpm07GtZ0AqP
+    2sVCkTz17KrnvSyPtsiKELRPXEiSUcJHwztT7MGqxNjcB5kYBgsWBIpWfCIJGRKWFSCV
+    kms0VND94L5xU++d9qRLGkGzJtx0ihfq3jnNRu0qLpi6FwDxSy+GAhFUbLa8AMWLstNT
+    9UnE6hL9oMKTN5xRtjaWcTeb/xKv2M0HClzWMpb03x3ZH5idTXX2osk89kjWyDQ/8Ujb
+    M3KQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796738496;
+    s=strato-dkim-0002; d=strato.com;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=c5Bv63a+htEwAaaXxQ81+54gEg5rNqp2ha7v4+d2cQ8=;
+    b=n0lgHYJagul0Usd+ryICkB1PiXkeZ7Yb7pr/52LL1LR8r4a2rEZQBWw0DU1yps/DTJ
+    JFWDhkGgtgcw3r5LQLJdSKdAY2PZlDdWsdkACA98uWBzE9WN6kTklk3QYXuefGc7NgFA
+    fi25b6kN1KcX3dO4qECEfisvVGMu1iGykILPGyu2Vf7H9roRAAGc5PHOKTMa6sV844ve
+    BadNu1h63CUqLtA9wmMQSBQ5WWLuIOk/zJWoLXDA38ZshWrNlN1YeCaDwlEwg59sdXBq
+    WjXezDOiAJv7VU3c9pnQ4eAorfi9pnsJY4pSQgjgNR2uq00M5s46fadOp9xMNJ8DFozq
+    M8Hg==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo02
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796738496;
+    s=strato-dkim-0002; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=c5Bv63a+htEwAaaXxQ81+54gEg5rNqp2ha7v4+d2cQ8=;
+    b=bQH0pBw93VayVeKkSRRt3aaElxv7U7fgTqt+aChYfimmwdPY2du+8+NlfceF2jyjLS
+    RjttxPiIZlMaXhodGcOQqqSFnKHDQabCW2qzZk6gVBOn1p40NQGCmGN/cm1vBfiXrQa6
+    pIfNdtlJGsYgRC9kyyu0SQvTksSSzYVj/0TYmMkjJrtwj+b2a70h/ish4/K4U7NvDC17
+    FKrn0yH2kO8+WgkYflF/Jz5oNMaZ/ld3y1GqJC388BvUvQ3GFikCbBmGprxWpqLfvOUS
+    SK8oXFw2ENHT6/3/RsV0/65ayjPxskWbSwLpWC4Cuw3C7PvBt6cwOTTQTQBHmFKv5esP
+    fQJQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796738496;
+    s=strato-dkim-0003; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=c5Bv63a+htEwAaaXxQ81+54gEg5rNqp2ha7v4+d2cQ8=;
+    b=VR6iPug5ntoWG9bBnAqrQ6E5jLT7o9FO9o2u8fxTT5yNhe8brd7sqD+qjjzXOuw40n
+    fbyxg2fhgo5HSxbm4nDw==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
+Received: from [IPV6:2a00:6020:4a38:6810::989]
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Kfdf2a2B8E1awnn
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Tue, 8 Dec 2026 15:01:36 +0100 (CET)
+Message-ID: <2cdd47e3-3ff2-4d3a-b064-99de021509bf@hartkopp.net>
+Date: Tue, 8 Dec 2026 15:01:36 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -96,76 +95,78 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-249793@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA0NiBTYWx0ZWRfXyFCj8aF+2mdV
- A30wLOun2T2vSjeNq3zaLZMPkhJBkMhziS7gWl/7ntTV2afcnGwJiD8a6l4kOj/KXsO8dfcy1cg
- TXUonpAOach84ThFDXnY6nStGRG3HneTV6QcBX/RoTeCGePBBD+PS+Aj63uIMBYY9GkDfvccPK/
- Lvr1MH9T00UKp8grrqySQpUIiiJRfcPM89xU4r2aBETl1U8srfHxmk/egFjIqH4Juw7ju4Ls2+T
- icVe5Z2r/2weAWWCh9Gu7PtU41IpFvehpzjUKHebSzProGy8TKSUYX7IVSRYTQ1XOcY4pSszv/Z
- GsIpOXkWBKqKvrT/uOpnU2tYkSTKmi1yQJzqyo4tKob/dN9xiYy0yxw1TRzwDnBYjvRGZ/6nz77
- WqEyzVREavqUZsH5zfhQQx0zRa05/0pFHBQZNzqvp//K7qv/SUWdZSG990TSA0E1N2xqFi42arI
- uD2S3L7786iwFFBiD3A==
-X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b180c75 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=c92rfblmAAAA:8
- a=VnNF1IyMAAAA:8 a=VwQbUJbxAAAA:8 a=4ANxTvZMMa-l8Xs5_BoA:9 a=3ZKOabzyN94A:10
- a=wPNLvfGTeEIA:10 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-GUID: 86DJtfh7RDNgn4YLJZvkahPkDRdzQo-O
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA0NiBTYWx0ZWRfX1Kj4zvGZ1r3X
- mit+aqOeQr39mPT7Lv91oNbPrNhTHyzRAmQZHDvzSmNqEDVozyVUykYuKCySYW4AqPsYvqH2ofH
- 0EiPda8DbWXipexxE4fyJwCRXTYTiDM=
-X-Proofpoint-ORIG-GUID: 86DJtfh7RDNgn4YLJZvkahPkDRdzQo-O
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_01,2026-12-08_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1011
- phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080046
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH can-next v8 10/24] can: isotp: check the CAN FD tx_flags
+ in CAN_ISOTP_LL_OPTS
+To: sashiko-reviews@lists.linux.dev, linux-can@vger.kernel.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
+ Vincent Mailhol <mailhol@kernel.org>,
+ Oleksij Rempel <o.rempel@pengutronix.de>
+References: <20261208-getsockopt-memcg-isotp-v8-0-9048c0f3919d@hartkopp.net>
+ <20261208-getsockopt-memcg-isotp-v8-10-9048c0f3919d@hartkopp.net>
+ <sashiko-outbox-256696@kernel.org>
+Content-Language: en-US
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+In-Reply-To: <sashiko-outbox-256696@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 12:30:49PM +0000, sashiko-bot@kernel.org wrote:
+
+
+On 08.12.26 14:59, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] KVM: s390: instrumentable virt_to_phys() in noinstr
->   arm_vcpu_enter_exit()
+> - [Medium] can: isotp: isotp_setsockopt_locked() mutates tx_flags
+>    breaking getsockopt()
 > --
 > 
-> commit 155c5874ac9bbb93ac7fc196ae66f83afc0d9d94
-> Author: Steffen Eiden <seiden@linux.ibm.com>
+> commit e006b5191e4cb9db4369a07f7e480d5f34cbe3d5
+> Author: Oliver Hartkopp <socketcan@hartkopp.net>
 > 
-> s390/sae: Add sae_entry and sae_exit symbols
+> can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS
 > 
-> This commit adds sae_entry and sae_exit boundary labels around the SAE
-> instruction in entry.S, exports sae_exit, and moves the sie_exit declaration
-> alongside sae_exit in asm/kvm_host.h.
+> This commit rejects unsupported CAN FD tx_flags in CAN_ISOTP_LL_OPTS with
+> -EINVAL, sets CANFD_FDF in so->ll.tx_flags for CAN FD sockets, and updates
+> the uAPI header comments and documentation.
 > 
-> > diff --git a/arch/s390/kernel/entry.S b/arch/s390/kernel/entry.S
-> > index 14dea207b30e8..8ef6fc13fc08c 100644
-> > --- a/arch/s390/kernel/entry.S
-> > +++ b/arch/s390/kernel/entry.S
-> > @@ -258,10 +258,12 @@ SYM_FUNC_START(sae)
-> >  	stg	%r3,__SF_SAE_BLOCK(%r15)	# save sae block for perf
-> >  	stg	%r4,__SF_SAE_VCPU(%r15)		# save vcpu ptr for interrupt handling
-> >  	stosm	__SF_SAE_IRQ(%r15),0x03
-> > +SYM_INNER_LABEL(sae_entry, SYM_L_LOCAL)
-> >  	.insn	rre,0xb9a50000,%r2,0		# Start Arm Execution
+>> diff --git a/net/can/isotp.c b/net/can/isotp.c
+>> index 523f0412ce483..4352cf3e7e0b6 100644
+>> --- a/net/can/isotp.c
+>> +++ b/net/can/isotp.c
+>> @@ -1820,8 +1820,17 @@ static int isotp_setsockopt_locked(struct socket *sock, int optname,
+>>   		    (ll->tx_dl > CAN_MAX_DLEN || ll->tx_flags != 0))
+>>   			return -EINVAL;
+>>   
+>> +		/* allow only CANFD_FDF and CANFD_BRS for CAN FD frames */
+>> +		if (ll->mtu == CANFD_MTU &&
+>> +		    (ll->tx_flags & ~(CANFD_BRS | CANFD_FDF)))
+>> +			return -EINVAL;
+>> +
+>>   		memcpy(&so->ll, ll, sizeof(*ll));
+>>   
+>> +		/* compat: CAN FD frames are always marked with CANFD_FDF */
+>> +		if (so->ll.mtu == CANFD_MTU)
+>> +			so->ll.tx_flags |= CANFD_FDF;
+>> +
+>>   		/* set ll_dl for tx path to similar place as for rx */
+>>   		so->tx.ll_dl = ll->tx_dl;
+>>   		break;
 > 
-> [Severity: Low]
-> Can calling virt_to_phys(sae_block) inside noinstr arm_vcpu_enter_exit()
-> violate the non-instrumentable guest-entry window under CONFIG_DEBUG_VIRTUAL?
+> [Severity: Medium]
+> Does mutating so->ll.tx_flags here break getsockopt() round-trip
+> compatibility for existing CAN FD applications?
+> 
 
+No. See commit message.
 
-Same,  like on PATCH 1, Same like on SIE, If anything then this is a
-preexisting issue (in SIE).
+> isotp_getsockopt() returns so->ll directly, so sockets configured with
+> tx_flags = 0 or CANFD_BRS now read back CANFD_FDF or CANFD_BRS | CANFD_FDF.
+> This breaks callers that compare the getsockopt() result against the
+> configured options (for example via memcmp() or tx_flags == CANFD_BRS).
+> 
+> can_send() in net/can/af_can.c already sets CANFD_FDF unconditionally on
+> every transmitted CAN FD frame, so mutating so->ll.tx_flags has no effect
+> on the wire.  Leaving so->ll.tx_flags unmodified while keeping the -EINVAL
+> check above avoids this uAPI regression with identical transmitted frames.
+> 
 
-	Steffen
-
-
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261204-host-irq-v1-0-a8387ee8a380@linux.ibm.com?part=2
