@@ -1,94 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717825;
-	b=yL17ZEcT/xUnKTuuKSjuhiadMvIe4aY4hjOVoCXEosgm+x+bct5yP7QoGvfiKCLTdxkH
-	 CRXpdwLndkTCIbiQAiyO7WKfnvNr/b8rWZMp4xjU/p49C3Ak7p7MxzdZ3OtnwDeTg3KP+
-	 P0X1rNsg+DnbHoToyRybGEXjzdUZso6F1z/w7+Hgykyph0bLLQuXcEH0/8gRfTMawjW2D
-	 kExzJclsdOTA/TP4Gam+Z+tBvhUgqU6NKsSi3MJNJMsOPbuWSuVFdvotfMOVxbj/CkQD9
-	 ui99f1qjwd4RLfF+w3yQw8RG5yWLYWBCIXEUixeeY/gaapaMuc8LAYO11Vhk6x2i2mA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717825;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:Autocrypt:
-	 In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Language:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=U11yy4y7UKGsy5e6DKc0blbJSVeSiwWhzR5KECwKbI8=;
-	b=dkFytdqqAj+mYBDXvQFHnFf8rwku3twUlDvPzomIBs38beF1KXQ71n1KfEo/z9FwiugT
-	 n4ejddhPj77FczgeXWP/qRml04kBXuPWq+DdQrGDLIy3NHABKHlP91bxE1O/Sn8mJ3a9n
-	 wQG3H/CKz4dKJyBFcCmkfpRrED43A8tedVvCObBODZyuWcCDJzi3HfWXIr8ftKma6qzoP
-	 oD75QOpYwJLNQc4uKoJej7rlmnBfk1LxEIM62DjyDN48akeiZMbBZck0M9NPzcQriEWPg
-	 BJGGmgwjZwj5n9njuTG/m8lr99ZsftaH60aSf0OvumYN/WYuW8ZcDl7FdXkTqpz2oPA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FmjQImG7;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796718822;
+	b=JKrSxAcuPfEU4LuzCam9wemMwjB2O1Gcln2sqHdXsAlpA9tWN46+KuC3UWrgzvfhP9QQ
+	 lzH1i0AMCM5i2pMXc+UfPXUDPHrrf6IvG6Tb3gAWIfKGV8Ja40IkZKNE9Q24atPwktTTi
+	 1yc+j1V+0tU2XzYhDV6AwW+xOaPHvZxDB8CEPrfdAk7a/gXxYW7avoqdMEKR0qE+IJP2t
+	 ZiL9Hh3HWbkDJghBittx+jAXWHGGEsz0izWKAyKMr2nqmBmYNkouohSQggQhij4XXjLgG
+	 uJeGIJgY274wWkyJUbQrCVvhMIjTV4ngvqROD4AzDF0qBlQOCzSes+wNw3bjsopPYaw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718822;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=19pZfG8X+4EzlQRAB9CoeD++MPdg6iZtw2q8xNkOh/A=;
+	b=WcoEaIzu8NKp/QKqYoCqX7v5SDmc6Up1W9KITIvy4QLLx8AWIS44s+VYANIZ1GnP2sUd
+	 MEIqFyODNo88NzkwozbIhLPoBQo+Rx/5NjYS5DoM6ScWTXmahmO89W7fyMmh5n5x+44jj
+	 YJzO7dRoxmy+/S3KPESlemNot55cYrTosXNii9hpCEW4/PCrYtRsZPozahDu2kQkRo4qa
+	 IN/1E/bU61yr+UeCdU3GYDDZqbX60uq7YqIxAjr87sXzy0PKAQjIiLEknoMMVB7dZXCDf
+	 ySzbDT/OnFt7W8AMDu87yqwOAogskxFUPc87pyUAvdJBtU4reZ3WoRxCYIPNMsJmg3g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l2kYtfZX;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DXJqYF1Z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79857606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 08:17:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79857606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF934606A693
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 08:33:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF934606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FmjQImG7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796717823;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=U11yy4y7UKGsy5e6DKc0blbJSVeSiwWhzR5KECwKbI8=;
-	b=FmjQImG7So4o+cGiZSEYWmpGojJSk57Bt9WlxcJaxxCDcr9xRk4cvST4s1pJCSI8zUWOHe
-	Mf/Hzmrnr2CV/UNOhhDirqBZZoFd3a0ePBx19apBWSAgRenqCQmGQsdX0Mw9Zkv3SGUFS5
-	X3W4xLp54tS+ssqggyk7TkeUhFzPaZE=
-X-MC-Rep: binary re single
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-542-yXmYwotcMQ6hIENB3gWvMA-1; Tue, 8 Dec 2026 08:17:01 +0000
-X-MC-Unique: yXmYwotcMQ6hIENB3gWvMA-1
-X-Mimecast-MFC-AGG-ID: yXmYwotcMQ6hIENB3gWvMA_1796717821
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4beee84c431so570472f8f.0
-        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 00:17:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l2kYtfZX;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DXJqYF1Z
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B87pBMu2449691
+	for <sashiko-reviews@lists.linux.dev>; Tue, 8 Dec 2026 08:33:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	19pZfG8X+4EzlQRAB9CoeD++MPdg6iZtw2q8xNkOh/A=; b=l2kYtfZXXAicx2bX
+	KyJq60gf5BOcYwYC1NTL/AbLmH3rrLdr4rS30Eqgd/WwecKHoEuFftfiFKpaPm6N
+	txyDnAv4SJyer/ofgp6W+jRw9hvt/E1O7e4QoKvww8fHP4ikSuS5Leu1IP1HT4TY
+	J+OS2v8aL6BkbgQzPSVm+iWp843+kt38lz4ATBsRKl0UMaDeL3NAvhsT5cx+2pdl
+	r1z++MnBPA7qwd9nt3ogwBOrd9x9GM24HHu65z7BcWxSxxJXtsnlOcS3RWt+Fclv
+	m4r+E1Aa0MZEsdAonphdz6CnmCpN9d2qF+iexama0jh7eUVJDrEGvGGtbervS1an
+	n38zyA==
+Received: from mail-yx1-f71.google.com (mail-yx1-f71.google.com [74.125.224.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jedv685rb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 08:33:35 +0000 (GMT)
+Received: by mail-yx1-f71.google.com with SMTP id 956f58d0204a3-6755fef4f96so6585045d50.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 00:33:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796718815; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ua1atF9VHg4EROExubnHvYYibvoxIx+KOLUyIRJbFvd7aFZrzBRNiDmlOcNbKfcUFU
+         +W20kVp2ZtvQiySQdtnk2WXhPzoqpk+S4c4lK1Re0wdNhr+7pVzEENXBAeZbVvsoVkEo
+         ggh06KCWjAN0oCubOmgO0/lhGuYpfTsx0g8tt/t0zaXknlfj6GtPEchpWQrnx4cz6ng0
+         AsA+QII9C+i9AtBYAETEvL9BLaGEbdn4bLPxCQnjFyBk8EyPcpQ/GqNSeV3lPvaeEztx
+         sZAEi/yerjhepBJWXv0g0nzz+Vl016t+cqgVreV0ceFmRjeNMrpxSgJY11R/BF3qV8k8
+         Ia9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=19pZfG8X+4EzlQRAB9CoeD++MPdg6iZtw2q8xNkOh/A=;
+        fh=+Kn94FVzl6rE7mDhn4pFvEHlRshbQ57dQ5o19v04Oyg=;
+        b=EKa9mS4cfmA2ojX+WSQdpVNuE+yn5xjX+W6s0h62d9oikl6+5frQxTvYIXmssJtp3o
+         Fj4h1QyYonuWYA+zB9gtqx48OLvRfeMP1t+r55VK1UsthDWmaWdmwlNbMgCvc8La5kq/
+         6T0dMoau8Pm+8nzqEiLhKIj9h/Howcjr0jDHyETW9z+fRqQSq4h1bxh7g57x+RErfSFc
+         Vrq8djvPTkZQNVSS9tZDmB/ok1EOH//aiLJuXJardU6imAHN7x0VlqqJLuVFyMaDKUdL
+         EUnlZQUw16MbheXBsC7ltdQQ55cM28/9IWcV4W0jab0qd1sufGeiLT0duORc9mOZU8FL
+         Uz9A==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796718815; x=1797323615; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=19pZfG8X+4EzlQRAB9CoeD++MPdg6iZtw2q8xNkOh/A=;
+        b=DXJqYF1ZW7BVK7BhKiTPw7w74opb+lPIBw/3TV1LutOWKRZKdyu4bUGbVZtagUV4YQ
+         xWOJAtNF6i8UScutyb/tjRr/PVEvF1nlgj0NrvVZ6gd2SIlhoVh5kq/O8nWnJXR/I4iC
+         seLgQ3qHjqQ9cmp6e6p+PUI6TfHCRtAZM/35GWo3T6AB8vprGOOCvzkKi0otrideueB3
+         R/D2qi4xi1j3k78QAI98+V6xQ/oa4kZWo9ciM2DXCSxt7YO9E+HKnWiIgFvRNI1bILjd
+         y9ZLJBUmvp+qFc9QgnkfF7VIsiIv7WYRheRauK33XVoT/fGS7GhLcpEzZKc6eszO6ux8
+         iFcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796717820; x=1797322620;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U11yy4y7UKGsy5e6DKc0blbJSVeSiwWhzR5KECwKbI8=;
-        b=wyLcB2MKCk9QWb5+Jor7pO49tZtVNay7PzPxlI0gv10zzdE9nz+Okh4WozBWGc/PP6
-         bz91ifYUMcV/ue5H6QwBNXdEx2njPqxOHmi38OgB3a2qiJ5NcM/RIfbKslHwBz9xFV40
-         C/goos1oNZpxT9sRRZjzaaABFDJwy0PnfewE+bu3plftFPH3Rn+bELfDHzDmJ1vRVCKN
-         t/wQdD6KLWK4i6EGpF3Tp2nziSo6aM256Jp8Z7Oxf5djgcczmTXFmV7hN1XGDTx2Tgct
-         nPHNzQzMp7KHjfSxMEctdDUJuSDnnrMnn4349mBFDB07nxbpY+z96UJhcK6PDgKJiUH+
-         hk1w==
-X-Gm-Message-State: AB4q+uEhGJkzzE+0Va2oULaDXH9rOWZeKeIUQ+r4bJgAhCN7OfdRCU6m
-	XHULzuI7vPo3np4glhenZf4uKWKUFQeyNj6DwiKDyRmKH6jQpBxPreYyh++YSwc1vtFgAV+y0mq
-	orxjZqMLqb91jRYiyOshFFcg1weeABu/6UlNeFLxrVMdNkgHQLu9qqABJO9Q4R41IVR2kR+6w2x
-	g0hu+NzGWej8gP2IsuEEo6HqvMvgRog++iPwQ3ULbNNnKuhl1D/w==
-X-Gm-Gg: AZFdTZc6uJdf3kfxbjLq5vfDfWcutW2XddL7aGW2vg1DP5JqxDAcQQZ1x50gSjzhUl5
-	3z8Wa+yiZTVQzZrtJoV+6uOkl+ZS9MtKj83crNBz1Dl73gkC0vJpPor6ZWmuV4WknjUC8ntuND3
-	Bvoz7ZObtYEoVtHtLEv3g+SItbuzoQpUXnoaEa69GZC/I2B6BcY6l9BzEgxbg0QmMGPiBLBa4wN
-	IrGgdoWtEl9DIBGlOtYVbyMqNoPcCrn03u2UyTAtMhvo5LwsJKfjjB1lZeNr91lAuSQg04wdaQi
-	CmDv3XPvzI9/wYBM0GfZnqOEd+cARetSOD+tXW0GWFN1G85E80umlIAEbCCNP4/OJfjaO2+OSg2
-	UQjOc/9i1qWu4b2agVD/DeMynnqssLXIsF2jsxZvhzhBlBg==
-X-Received: by 2002:a5d:5d8a:0:b0:4a8:f1a5:efbb with SMTP id ffacd0b85a97d-4dd7b48e538mr4322340f8f.12.1796717820558;
-        Tue, 08 Dec 2026 00:17:00 -0800 (PST)
-X-Received: by 2002:a5d:5d8a:0:b0:4a8:f1a5:efbb with SMTP id ffacd0b85a97d-4dd7b48e538mr4322292f8f.12.1796717820165;
-        Tue, 08 Dec 2026 00:17:00 -0800 (PST)
-Received: from [192.168.0.9] ([47.64.115.217])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb80sm30846984f8f.36.2026.12.08.00.16.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 00:16:59 -0800 (PST)
-Message-ID: <b785eec8-1584-4956-b961-a0a8871ddff3@redhat.com>
-Date: Tue, 8 Dec 2026 09:16:58 +0100
+        d=1e100.net; s=20260707; t=1796718815; x=1797323615;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=19pZfG8X+4EzlQRAB9CoeD++MPdg6iZtw2q8xNkOh/A=;
+        b=xy1UlkJ4KIBYMyWZ1vgPo3hUxugQEJF5pmNPnAWDd989cBSWpxUjTfjV6fJYwURNId
+         zMRqPsUuAXGRIj2uGYqwPW39pP+gJtmq3cayWRnnb0vFV/UHtUukplBqPVfT/z8hjwYX
+         GneeZCmDvrjRk43fmrutnCPXPQXtFd1otVbowFZmOY7wS2aqTxSMDaEHYI5ey7UqNTws
+         B9wfENBGiBBxbmdv1fmBMshlyNdPEgNiJl9HD6USr3bFSt/yNJiAf+Ddo8/JAsGZPyoB
+         l/TH2FjNn42gyI/1JNMBW1KT3GBI6aguZxjJAWwE8Ntrq/eDRK/K3ZiF3C3pkYVoaC0d
+         +jLA==
+X-Gm-Message-State: AB4q+uHgRmRNjHFGlMWQtL4RKmnfArob7IfxakS9dMJTgG632UFMi8cn
+	rzJF1ODW+4t3Ac+tPwPDloBlmAxDzGoLtG0xW7D8YN1Kpo5Fx/ZUDdV7GNjEITqbwX+RkCwm/Rj
+	cRZett4Mp3oM+iJiZJ1TrRdYK8UQNBsELFU2VD8n0ocrYPtaowCxtzVyD1pYlPYtQYhyWKuQwAr
+	Hhse6+rAaUCgD24P1hy95gkq48QdYoshXn5EbzWn7AsRngsZAY0DB0ZkjY
+X-Gm-Gg: AZFdTZc1EAZ8YzUv6Asax2W7X2YsVajlDFR/OB9tSnW18yWcbHHt+GErsDOgb05W/Hi
+	99kH1sq5Bl8HTd6PGh6dQSKZc/aNktBSYPlKbrvnzjsdxrpY+JqPkN/csJYBULWY2WKkmMV2D//
+	vnhP6gdU5LtklYtDTTENit4516utFrC9lJnyKUKj2BA78F2m+2HN+nSjnHMg==
+X-Received: by 2002:a05:690e:1185:b0:67d:e707:d67c with SMTP id 956f58d0204a3-67f72428d21mr5295030d50.74.1796718814829;
+        Tue, 08 Dec 2026 00:33:34 -0800 (PST)
+X-Received: by 2002:a05:690e:1185:b0:67d:e707:d67c with SMTP id
+ 956f58d0204a3-67f72428d21mr5295020d50.74.1796718814331; Tue, 08 Dec 2026
+ 00:33:34 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -98,173 +126,199 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/virtio: Restore objects after suspend-to-RAM, not
- only hibernation
-To: sashiko-reviews@lists.linux.dev, "Kim, Dongwon" <dongwon.kim@intel.com>,
- Dmitry Osipenko <dmitry.osipenko@collabora.com>,
- "Michael S. Tsirkin" <mst@redhat.com>
-Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev,
- Eugenio Perez <eperezma@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Jiqian Chen <Jiqian.Chen@amd.com>
-References: <20261207111654.524381-1-thuth@redhat.com>
- <sashiko-outbox-253916@kernel.org>
-From: Thomas Huth <thuth@redhat.com>
-Autocrypt: addr=thuth@redhat.com; keydata=
- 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
-In-Reply-To: <sashiko-outbox-253916@kernel.org>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: ahYDnjgZDzSR6c3hP8JRo2U4xSf5_6-Px0le9eR6JgM_1796717821
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261207-nvmem-byte-mask-for-split-macaddr-v6-0-a2598b14abbb@oss.qualcomm.com>
+ <20261207-nvmem-byte-mask-for-split-macaddr-v6-1-a2598b14abbb@oss.qualcomm.com>
+ <sashiko-outbox-253878@kernel.org>
+In-Reply-To: <sashiko-outbox-253878@kernel.org>
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Date: Tue, 8 Dec 2026 16:33:23 +0800
+X-Gm-Features: Aa3M54qwJeeoP6p40ItCnvEzT6975nDwHlUwYj6FFzLE_LmdA17mcP2qeAz-6ss
+Message-ID: <CAPTcHHSeB9VF7MHh0Y_3SQqUfJmkAH2s7rFTqz-j7JpZAyFMyA@mail.gmail.com>
+Subject: Re: [PATCH v6 1/5] dt-bindings: nvmem: layouts: add Qualcomm eFuse
+ Ethernet MAC layout
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-ORIG-GUID: -Pok_wVNfyCTA348LAcRnQDSuWnPeJlD
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyOSBTYWx0ZWRfXxOALcH8el9Cb
+ /6Iw72vIC9bo+jS9sNq7WvmT8tRxnaeHfyddQNOngkmG0nSp7sYyvHHUYdWHbofuFxXkcg3XEvd
+ decDA20061iWNvBB1vzVWoVIeKwvUoE=
+X-Authority-Analysis: v=2.4 cv=afP0Dhot c=1 sm=1 tr=0 ts=6b17c0df cx=c_pps
+ a=ngMg22mHWrP7m7pwYf9JkA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=Um2Pa8k9VHT-vaBCBUpS:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=XDRZs6hJpjYCx0LoA78A:9 a=QEXdDO2ut3YA:10 a=yHXA93iunegOHmWoMUFd:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyOSBTYWx0ZWRfX+ZK369Fp8HHB
+ uChJgYp1DeRBDhUbiH/P3gPLZO02SwLOjhS5htvUTlN1yKb3oA/ywXfsW55XDkyPTN0Mq+llOB3
+ jjPdYhFaV5HszI1wgS0Jn6sKf0MnY4AkABkOkltB/BL12ToRFQKpVBDGmGcdU8vZdNuL11zz2UB
+ q3UbKdqiz8ZHrk4FlEwcHu85ksVb+PBk39NxJ34bjgfcpYGxi4dTAgegGjfYcKiDUxWEGfKSg8J
+ cFFI0Fr25e2IeaY10z0QJk+VbBVOPQeGraO58eVytUmGyWuhq0mCz/f0sgD+qzjnhqmgAnipPAy
+ zn2Vu3D0U9CN3OJmqv4ZQg6CN2O71N5pY5ELyG5xfzkYlH13egkhb1rEUUc1LzHIT9ijPvRiekC
+ j7PlyJIs0Bh4B03SMsUKSStj8aDmohm4khcze33nNzFzuy34Ut/mebK4wU8e3JNBO2hhH+Yz1GU
+ nL6ztcfHCSw3ISxc8zg==
+X-Proofpoint-GUID: -Pok_wVNfyCTA348LAcRnQDSuWnPeJlD
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 malwarescore=0 suspectscore=0 adultscore=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 clxscore=1015 bulkscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080029
 
-Am 07.12.26 um 12:37 schrieb sashiko-bot@kernel.org:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] drm/virtio: S3 suspend permitted with virgl 3D and replays
->    HOST3D_GUEST blobs
+On Mon, Dec 7, 2026 at 7:15=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] dt-bindings: nvmem: MAC-only layout blocks other cells and
+>   splits QFPROM
+> - [Medium] dt-bindings: nvmem: mismatched cell unit-addresses and
+>   decimal-only regex
+> - [Low] dt-bindings: nvmem: off-by-one reg size bound for qcom,byte-mask
+> - [Low] dt-bindings: nvmem: trailing whitespace in
+>   qcom,efuse-eth-mac.yaml
 > --
-> 
-> commit c44b36ae88aa13d904753376ea0dc716f0b3fb4d
-> Author: Thomas Huth <thuth@redhat.com>
-> 
-> drm/virtio: Restore objects after suspend-to-RAM, not only hibernation
-> 
-> This commit removes vgdev->hibernated so virtgpu_freeze() and
-> virtgpu_restore() always unreference and recreate objects on
-> obj_restore_list across device resets, including suspend-to-RAM.  It
-> reduces virtio_gpu_pm_notifier() to rejecting hibernation with virgl 3D.
-> 
->> diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virtio/virtgpu_kms.c
->> index 1d4d3bf46a202..b113c7a0f524c 100644
->> --- a/drivers/gpu/drm/virtio/virtgpu_kms.c
->> +++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
->> @@ -145,19 +145,9 @@ static int virtio_gpu_pm_notifier(struct notifier_block *nb, unsigned long mode,
->>   						struct virtio_gpu_device,
->>   						pm_nb);
->>   
->> -	switch (mode) {
->> -	case PM_HIBERNATION_PREPARE:
->> -		if (vgdev->has_virgl_3d) {
->> -			DRM_ERROR("S4 not allowed when VIRGL is enabled\n");
->> -			return notifier_from_errno(-EPERM);
->> -		}
->> -
->> -		vgdev->hibernated = true;
->> -		break;
->> -
->> -	case PM_POST_HIBERNATION:
->> -		vgdev->hibernated = false;
->> -		break;
->> +	if (mode == PM_HIBERNATION_PREPARE && vgdev->has_virgl_3d) {
->> +		DRM_ERROR("S4 not allowed when VIRGL is enabled\n");
->> +		return notifier_from_errno(-EPERM);
->>   	}
->>   
->>   	return NOTIFY_DONE;
-> 
-> [Severity: High]
-> Should virtio_gpu_pm_notifier() also reject PM_SUSPEND_PREPARE when
-> vgdev->has_virgl_3d is set?
-> 
-> When S3 takes the virtgpu_freeze()/virtgpu_restore() reset path, the reset
-> wipes host-side virgl 3D contexts and 3D resources that are never
-> recreated.  With vgdev->hibernated removed, virtgpu_restore() now also runs
-> virtio_gpu_object_restore_all() during S3 on virgl devices.
-> 
-> Because verify_blob() leaves params->virgl false for
-> VIRTGPU_BLOB_MEM_HOST3D_GUEST blobs, virtio_gpu_object_create() puts them
-> on obj_restore_list.  On S3 resume, virtio_gpu_object_restore_all() replays
-> them against destroyed ctx_id and blob_id values, breaking 3D rendering.
+>
+> commit bcf67e2cadfceb286bd23d62597e5544611596b2
+> Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+>
+> dt-bindings: nvmem: layouts: add Qualcomm eFuse Ethernet MAC layout
+>
+> This commit adds a Device Tree binding for the Qualcomm eFuse Ethernet MA=
+C
+> NVMEM layout, registers it in nvmem-layout.yaml, and adds the
+> qcom,nord-qfprom compatible to qcom,qfprom.yaml.
+>
+> > diff --git a/Documentation/devicetree/bindings/nvmem/layouts/qcom,efuse=
+-eth-mac.yaml b/Documentation/devicetree/bindings/nvmem/layouts/qcom,efuse-=
+eth-mac.yaml
+> > new file mode 100644
+> > index 0000000000000..5c87b2ebd6301
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/nvmem/layouts/qcom,efuse-eth-ma=
+c.yaml
+> > @@ -0,0 +1,93 @@
+>
+> [ ... ]
+>
+> > +patternProperties:
+> > +  "^eth[0-9]+-mac@[0-9]+$":
+> > +    type: object
+> > +    description: Ethernet MAC address cell
+> > +
+> > +    properties:
+> > +      reg:
+> > +        maxItems: 1
+> > +        description:
+> > +          Physical span within the NVMEM device as <offset size>. The
+> > +          size declares the byte range from which MAC bytes are select=
+ed;
+> > +          the highest set bit index in qcom,byte-mask must not exceed =
+size.
+>
+> [Severity: Low]
+> Should this say "must be less than size" (or "must not exceed size - 1")?
+>
+> qcom,byte-mask uses 0-based bit indices for bytes 0 through size - 1, so =
+a
+> bit index equal to size addresses one byte past the reg span and is
+> rejected by the driver with -EINVAL.
+>
+Yes, this change should be applied.
 
-I don't think that we always want to refuse PM_SUSPEND_PREPARE ... only in 
-case PCI_PM_CTRL_NO_SOFT_RESET has not been set in the device's config space 
-and virtgpu_freeze() will be called due to this missing bit.
-So maybe it's best to return early in virtgpu_freeze() with an error to 
-abort the suspend there if virgl is enabled? Something like:
+> > +      qcom,byte-mask:
+> > +        $ref: /schemas/types.yaml#/definitions/uint32
+> > +        minimum: 1
+> > +        description:
+> > +          Bitmask selecting which physical bytes within the reg span
+> > +          contribute to the 6-byte output MAC address. Bit i set means
+> > +          byte i of the span is included; selected bytes are compacted=
+ in
+> > +          ascending bit-index order and remaining output bytes are
+> > +          zero-filled. The number of set bits must not exceed 6. Absen=
+t
+> > +          when all 6 bytes are contiguous.
+>
+> [Severity: Low]
+> There is a trailing space after "Absent", which triggers a trailing
+> whitespace error in scripts/checkpatch.pl and a warning on git am.
+>
+Yes, will fix this.
 
-static int virtgpu_freeze(struct virtio_device *vdev)
-{
-     ...
-     if (vgdev->has_virgl_3d) {
-         DRM_ERROR("suspend not supported with VIRGL when the device is 
-reset\n");
-         return -EPERM;
-     }
-     ...
-}
+> [ ... ]
+>
+> > +additionalProperties: false
+> > +
+> > +examples:
+> > +  - |
+> > +    soc {
+> > +        #address-cells =3D <2>;
+> > +        #size-cells =3D <2>;
+> > +
+> > +        efuse@360d4320 {
+> > +            compatible =3D "qcom,nord-qfprom", "qcom,qfprom";
+> > +            reg =3D <0x0 0x360d4320 0x0 0x8>;
+>
+> [Severity: Medium]
+> Does restricting the layout solely to eth[0-9]+-mac cells with
+> additionalProperties: false prevent other QFPROM cells from coexisting on
+> the same nvmem provider?
+>
+> An NVMEM provider supports at most one nvmem-layout child container via
+> of_nvmem_layout_get_container(), and direct child cells are deprecated.
+> As shown in the example, this forces carving a QFPROM block into a
+> synthetic 8-byte qcom,qfprom node just to attach the layout driver.
+>
+> Supporting both generic fixed cells and masked Ethernet MAC cells in one
+> Qualcomm QFPROM layout binding would let the full QFPROM node use a
+> single nvmem-layout container without splitting the hardware block.
+>
+For nord SA8797 SoC, the efuse@360d4320 node is a dedicated 8-byte
+slice mapped solely for the two Ethernet MAC cells. No other consumers
+need cells from this region, so the carved-out approach is clean and
+there is no coexistence issue in practice. Supporting mixed fixed +
+masked cells in one layout is out of scope for this series. And only
+the nord.dtsi will have this node defined carving out this 8-byte
+region.
 
-What do you think?
+> > +            nvmem-layout {
+> > +                compatible =3D "qcom,efuse-eth-mac";
+> > +                #address-cells =3D <1>;
+> > +                #size-cells =3D <1>;
+> > +
+> > +                eth0-mac@1 {
+> > +                    reg =3D <0x0 0x6>;
+> > +                };
+> > +
+> > +                eth1-mac@2 {
+> > +                    reg =3D <0x0 0x7>;
+> > +                    qcom,byte-mask =3D <0x5f>;
+> > +                };
+> > +            };
+>
+> [Severity: Medium]
+> As reported by Rob Herring (Arm) on v5 [1], do the unit addresses @1 and
+> @2 contradict reg =3D <0x0 ...> here, and does the decimal-only pattern
+> ^eth[0-9]+-mac@[0-9]+$ reject valid hexadecimal offsets?
+>
+> Unit addresses must match the reg base address and use lowercase hex
+> digits per dts-coding-style.rst, so offsets containing a-f fail schema
+> validation.  Changing both nodes to @0 instead triggers dtc's
+> unique_unit_address_if_enabled warning across sibling nodes.
+>
+> Adding an optional comma sub-qualifier as in fixed-layout.yaml
+> (@[a-f0-9]+(,[0-7])?$) would disambiguate cells sharing a base offset whi=
+le
+> keeping unit addresses aligned with reg.
+>
+The @1 / @2 were used to  avoid dtc's "duplicate unit address" warning
+in previous version, since @1 @2 violates the DT convention, will
+change it to @0,0 @0,1
+And extend the address pattern
 
-Alternatively, I brainstormed with Claude AI, and it had another suggestion: 
-Simply avoid putting the 3D objects on the restore list since these cannot 
-be restored anyway:
+pw-bot: cr
 
-diff a/drivers/gpu/drm/virtio/virtgpu_object.c 
-b/drivers/gpu/drm/virtio/virtgpu_object.c
---- a/drivers/gpu/drm/virtio/virtgpu_object.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_object.c
-@@ -270,8 +270,12 @@ int virtio_gpu_object_create(struct virtio_gpu_device 
-*vgdev,
-                 virtio_gpu_object_attach(vgdev, bo, ents, nents);
-         }
-
--       if (!params->virgl) {
--               /* store non-virgl object with its param to the restore list */
-+       /*
-+        * Store non-virgl objects with their params to the restore list. 3D
-+        * blobs belong to a host context and can't be recreated either.
-+        */
-+       if (!params->virgl &&
-+           params->blob_mem != VIRTGPU_BLOB_MEM_HOST3D_GUEST) {
-                 bo->params = *params;
-                 virtio_gpu_add_object_to_restore_list(vgdev, bo);
-         }
-
-But I don't know the virtio-gpu stuff well enough to judge whether that's 
-the better approach. Any suggestions?
-
-  Thomas
-
+Best Regards,
+Hongmei Xu
