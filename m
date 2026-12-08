@@ -1,57 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737749;
-	b=KDEQQat2chYOIWW02sJX4W3S0gQ5HHBXBUSmzg7a/oy7zQuH7b0whzcJ5Aks/M3c5Iz0
-	 LcHCE8iv4adAW3xttiIXjcNtPgETi5995R5MiavLwixZjBwdjJXWDletfHjTSZ+AL+T6g
-	 qFIYK6t6Arc+4HsbmXNQJfgtoLKq3MHHn5gZAWNTAdynYGVExL+y5EpIXfYg4KmLMcCeE
-	 dr0gVpoXhC40UbG5snUu+w+QItDe2vVacaRK8dwxqsg0wOylG+R36azierm3BIQ2gfbyH
-	 C2e9z1vRyTWN8QzD0iGcSu6mo13AMj4xkeVFXYUF6I3k6UhrqtedC2QWarHzK6MQikg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737749;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=Ah9wcd7Yh7qkgmR2HUxPQPLMYnC6ueWMiGSMWIB1bWM=;
-	b=Fyj12Lo7UNUD/eiHwmLfFNkWFBRdrrq9Kks1gFhtEMb9hfwzPSaWT/kjDTDyoQVNau1x
-	 0Ed1rfetXcIzE0I4U0SVeI4gTWjnpDJdJA5anOK6K24UE1Zh88ejUUtWDWgkHdzes1gI9
-	 BGt/+RqgO+F6mURI1w71+OjHgavM+8fd+1fFsQnevGuRLFh+uncDuTNGjE5jYI7s4eaEz
-	 Te82cdYi62IfY+jo9qyMVpqUiTK3IqfGFof+pV7PT2Tx/z2nsWAgGpsoZ7e7reMjELhsK
-	 9ucRd4HB3CUQq0SxLcWbATPoObgZzksslskBo/BTn5zRrZ+mKUz3tvAv8Xw0WHNGn3Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=L58+3im0;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.168
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796737762;
+	b=vW0Y6pZiG82gogYyGNozCvnMvK7ucIuxq+O3gbRMaELOfXpJ5jyyGtLlM79VbzpW931K
+	 C3mo672/RvvOw6SFtQIee1dfMeDE9TeNGOvkLbyDcSfr9kCUxNkZXKGfSkfOB+4ExbRde
+	 RHSfezBXySnEadu8ieqmEqWW94pjdUzGLqUsp7dttIa+Z33i9eB3dlsPppmqSApXFdpbd
+	 zbQ0Z3k475U8FDAax+KGBHzcwNC3/G5oQixkVoncP4rH18MGbt7E+w49uAYiZkuS/L2BX
+	 und/j2RF3HZEvDBFUZ/448umrpGsJZszKjwV9bwbDBUg2hMXlhC6UX+J2b0umdf/qVA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737762;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xzTAPORYsLiziWAV3iizClwi9Fs7mT/MijmJQFBIJOY=;
+	b=vULtYWDosYRqGGSDiKbqF0yTNRvDKyvMrKY4Jkj0rfTKKdmKucGEjuLwOzPFUm39yfxI
+	 t5psY1kpEQ537OuYQhH0XZkI19qOyw3g4ITiM+oaYifiyASxdLfAXs3/HrQOvav/gXd1c
+	 LBiut/Bu5snTCbfsPg4FT9aHqmgZJvXdyujs0zQsQ+elSiDj8lKKZVbUZKCr9nZz10Rhs
+	 zH1zutSbdRgSuAvZW2z8Ldjsy1SWzpd3yTRPRlADN7pEtQa/KcN1y9d/MJtGWiGeGYQXd
+	 M1W8Sby/tj7X/VNJQa80qN37hJFPu7HmQK3I/dqny4hlW/Vo5r/zsjnfITsf1yUFKRA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hartkopp.net;
+	spf=fail smtp.mailfrom=hartkopp.net;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=CtUcYoGW;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=phcKywQh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.168
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [81.169.146.168])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42755606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 13:49:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42755606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF94D606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 13:49:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF94D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=L58+3im0
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 870474E41909
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 13:49:05 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 480E060259;
-	Tue,  8 Dec 2026 13:49:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C779F11EA13A7;
-	Tue, 08 Dec 2026 14:49:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796737744; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=Ah9wcd7Yh7qkgmR2HUxPQPLMYnC6ueWMiGSMWIB1bWM=;
-	b=L58+3im0/LnSN5s2K578hpbGDJLurGc2uMRs+xjThR8CYe1g76UnpMuzf5VD2gyQubLLX9
-	rwzn2ncCsBXAD0kRNyu39zZyOW4J7M7isR72M5FAjM61OM57Y1uuMRFhddnsI/qHph6TyH
-	Z9z8dW4zRppxaM9AkbWc2aq7EqXunr5+1Bc2Ni45kmeJN7ggajw1yrPeOSQLs3djRU9Vbe
-	gh0V6HplvIq4P3VHLQenKS5qkDml/GLkUWeeLPz68c0Rnbt6QHJWt1M4NbQoMRb7YzuxPC
-	iLKIMt5LmlNivyhW4QHno4kAwxYZ5bfnQ4xTg7TKfiF3iVrVxjK37iGJRZDspA==
-Message-ID: <959c3476-a924-4d74-beae-caf7e3028e7f@bootlin.com>
+	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=CtUcYoGW;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=phcKywQh
+ARC-Seal: i=1; a=rsa-sha256; t=1796737747; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=JSfxy/vk8M985VR1nQoLii4ab/1ff8rt4G0orwFRz90Zzl8A8u2fdg7w+LFwzwrkxg
+    NeAaw7MdtT3mj7VtNODX7aPbi/yZzVE4J5c6QZ7NMf1gQ+uCNBrDhVAPgZSmrRjc736K
+    joxvXAZNVZ/VTZxoyz9Y1jeVtQXoQIy/RL+RP/STjD2yNR5kYRn9uQqSsj/ts3wl+j8w
+    Bfl332EB8hIECLFIqfwBbJubuhcVCdSxPGlUt2I2HRCH8wz/qFNSnYLwMZ3P6R5QJ1tl
+    9567+R7Z8UojsADi/cnQgOYEFvWr8y2594wYcNeZxeBWRt1OPkbIQZqEK/7hkbzApVvC
+    YdJQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796737747;
+    s=strato-dkim-0002; d=strato.com;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=xzTAPORYsLiziWAV3iizClwi9Fs7mT/MijmJQFBIJOY=;
+    b=UQS8SbCILDBc9y32yAtAmHPTlfyXyTg3ynSOih+3u4vNIrqSc+8vVMy0sQjadTTce9
+    Pb61RoLWarOr6J0kdCuCS9ZYpP0bl03/mi1i9xgtO2SlNTwdevTE9TmUw6b0GmoVzhfl
+    uue5Z4Z1NRIFMWFCDCQar3Gul/IpZshGI0Yfuync7nuWbDw7Xtm4M2VdwBuUB7MM5aC8
+    oxvlRQfA5tgPvmMlmo0LYEwI1xK4R9KymvX7F814eMim7aWuy4UjSEwdNtg2u9O3bBnt
+    9Eaq30LuNbe0hEODyMhQnZiK1/3sdByKvQxBK2Ggplpm6FQT6tPbK0uNafa4i7tUdX3q
+    gDrg==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo02
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796737747;
+    s=strato-dkim-0002; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=xzTAPORYsLiziWAV3iizClwi9Fs7mT/MijmJQFBIJOY=;
+    b=CtUcYoGWWnKPoJOt8RmlfP6biNFxvzpfxZ/g0kz4bX0MxXEgmeTZi9GCkDy6yGuIta
+    Fd3XZHAAIpiwdyKl99oWYOpOfSfYclkBDcMpdbapmox6Lc1abJNXfHR66BImcLSO9yW3
+    BGqCf03FoC0qW4mH3vPbRu59keCNlKWkV4bnh1Saz8BDdgORsSRhIhofk8v6c8pznutI
+    Yu65cAXdohdH+sjAEH8zh0CBZ+t7leEnT2JK550bCc37wqTQbtkK2xM5HKbszg2HdiI8
+    FIR41P5xjFyGqCkoz+qftecNF/EF79uzfXjLYOgW5+otmnkGWUo85ildrLT/TGAsIZta
+    h0ig==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796737747;
+    s=strato-dkim-0003; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=xzTAPORYsLiziWAV3iizClwi9Fs7mT/MijmJQFBIJOY=;
+    b=phcKywQh96PObzl59s4rwyTrKaMO1aHzWQm6QN0pby5G5tYGpSKnJYdXaUZrbEZmPI
+    WrMEnE4Cfqh5DAiz4DDw==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
+Received: from [IPV6:2a00:6020:4a38:6810::989]
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Kfdf2a2B8Dn7wjh
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Tue, 8 Dec 2026 14:49:07 +0100 (CET)
+Message-ID: <ffe12e6d-dfd5-4467-857e-03edf50c85c9@hartkopp.net>
 Date: Tue, 8 Dec 2026 14:49:02 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
@@ -63,86 +96,128 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-next] igb: report the EEE LPI counters in the ethtool
- statistics
-To: sashiko-reviews@lists.linux.dev
-Cc: intel-wired-lan@lists.osuosl.org
-References: <20261206115832.85773-1-maxime.chevallier@bootlin.com>
- <sashiko-outbox-253959@kernel.org>
+Subject: Re: [PATCH can-next v7 08/24] can: isotp: add N_As timeout monitoring
+ for SF/FF/CF
+To: sashiko-reviews@lists.linux.dev, linux-can@vger.kernel.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
+ Vincent Mailhol <mailhol@kernel.org>,
+ Oleksij Rempel <o.rempel@pengutronix.de>
+References: <20261207-getsockopt-memcg-isotp-v7-0-7f0eff3b5354@hartkopp.net>
+ <20261207-getsockopt-memcg-isotp-v7-8-7f0eff3b5354@hartkopp.net>
+ <sashiko-outbox-254199@kernel.org>
 Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <sashiko-outbox-253959@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+In-Reply-To: <sashiko-outbox-254199@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
 
 
-On 12/7/26 12:58, sashiko-bot@kernel.org wrote:
+On 07.12.26 15:05, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Medium] igb: igb_update_stats() reads MAC EEE LPI counters on
->   unsupported e1000_i354
-> - [Medium] igb: E1000_TLPIC and E1000_RLPIC not cleared in
->   igb_clear_hw_cntrs_82575()
+> - [Low] can: isotp: duplicated cfecho set and timer cancel in
+>    isotp_sendmsg()
+> - [Low] can: isotp: inaccurate FC echo uid-0 rationale in commit message
 > --
 > 
-> commit 13890fc938cd854d7091481d8845c86ea588e985
-> Author: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> commit 8f445538a481d03c4a8e6e2a36df34e90ad38c79
+> Author: Oliver Hartkopp <socketcan@hartkopp.net>
 > 
-> igb: report the EEE LPI counters in the ethtool statistics
+> can: isotp: add N_As timeout monitoring for SF/FF/CF
 > 
-> This commit adds register definitions for the EEE Tx and Rx LPI counters
-> (E1000_TLPIC and E1000_RLPIC), reads them in igb_update_stats() on i350
-> and newer MACs, and exposes them via ethtool statistics.
+> This commit adds 1-second N_As local echo timeout monitoring for SF, FF,
+> and CF transmissions, starts the N_Bs flow control timeout upon FF echo
+> confirmation, and unifies ISOTP_FC_TIMEOUT and ISOTP_ECHO_TIMEOUT into
+> ISOTP_TIMEOUT.
 > 
->> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
->> index 554652ea33bd7..e153b65e94c64 100644
->> --- a/drivers/net/ethernet/intel/igb/igb_main.c
->> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
->> @@ -6943,6 +6943,11 @@ void igb_update_stats(struct igb_adapter *adapter)
->>  		adapter->stats.b2ospc += rd32(E1000_B2OSPC);
->>  		adapter->stats.b2ogprc += rd32(E1000_B2OGPRC);
->>  	}
->> +
->> +	if (hw->mac.type >= e1000_i350) {
+>> The SF/FF/CF echo tag so->cfecho is set to zero when no local echo is
+>> pending. The local echo of the FF is now monitored and starts the FC
+>> timeout (N_Bs). A FC echo with skb uid 0 would restart this FC timeout,
+>> as it matches the zero tag ("no pending echo"). Set the skb uid for the
+>> FC, so that its local echo is not mixed up with the SF/FF/CF echo
+>> frames.
 > 
-> [Severity: Medium]
-> Should this condition exclude e1000_i354?
+> [Severity: Low]
+> Is the commit message rationale for setting the skb uid in
+> isotp_send_fc() accurate?
 > 
-> In enum e1000_mac_type, e1000_i354 comes right after e1000_i350, so
-> hw->mac.type >= e1000_i350 matches it as well.  Unlike i350, i210, and
-> i211, i354 does not implement the MAC EEE register block and instead
-> handles EEE in the external PHY (as in igb_get_eee() and igb_reset()).
+> can_rcv(), canfd_rcv(), and canxl_rcv() in net/can/af_can.c all call
+> can_set_skb_uid(csx) before can_receive(), and can_set_skb_uid() loops
+> until csx->can_skb_uid is non-zero.  An FC echo therefore cannot reach
+> isotp_rcv_echo() with uid 0 or match so->cfecho == 0.
 
-I'm curious to know how sashiko knows these registers aren't implemented
-on i354. I couldn't find a datasheet for it, so either it's been trained
-on private material, or it's a hallucination.
+Correct. This paragraph and the move of can_set_skb_uid() for the FC
+from the N_Ar patch into this patch have been added in v7 to follow the
+Sashiko review of v6. That review claimed that a FC echo with uid 0
+would match the zero SF/FF/CF echo tag and restart the N_Bs timeout.
+This analysis was wrong, as af_can assigns a non-zero uid to every
+received frame including the local echo.
 
-Maybe Intel folks can shed some light here, are these registers there
-on i354 ?
+v8 moves the can_set_skb_uid() call for the FC back to the N_Ar patch,
+where it is needed for the FC echo tag, and removes the paragraph.
 
 > 
-> Reading E1000_TLPIC and E1000_RLPIC on e1000_i354 accesses unimplemented
-> MMIO offsets on every stats update and can report invalid counts.
-> Matching only e1000_i350, e1000_i210, and e1000_i211 on copper media
-> would align this with the rest of the driver's MAC EEE paths.
+> The follow-up commit "can: isotp: add N_Ar timeout monitoring for FC"
+> uses this uid for so->fcecho, so can_set_skb_uid(csx) could move there,
+> or this paragraph could be updated.
 > 
->> +		adapter->stats.tlpic += rd32(E1000_TLPIC);
->> +		adapter->stats.rlpic += rd32(E1000_RLPIC);
->> +	}
+>> diff --git a/net/can/isotp.c b/net/can/isotp.c
+>> index d327b56333a07..37fc3d9fddc44 100644
+>> --- a/net/can/isotp.c
+>> +++ b/net/can/isotp.c
 > 
-> [Severity: Medium]
-> Do E1000_TLPIC and E1000_RLPIC also need to be cleared in
-> igb_clear_hw_cntrs_82575()?
+> [ ... ]
 > 
-> igb_init_hw_82575() calls igb_clear_hw_cntrs_82575() after link setup to
-> flush clear-on-read statistics registers.  Without clearing them there,
-> stale LPI counts from before probe or across a reset remain latched in
-> hardware and pollute adapter->stats on the first igb_update_stats() call.
+>> @@ -1308,12 +1325,8 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+>>   			/* standard flow control check */
+>>   			new_state = ISOTP_WAIT_FIRST_FC;
+>>   
+>> -			/* start timeout for FC */
+>> -			hrtimer_sec = ISOTP_FC_TIMEOUT;
+>> -			tx_hrt = &so->txtimer;
+>> -
+>> -			/* no CF echo tag for isotp_rcv_echo() (FF-mode) */
+>> -			WRITE_ONCE(so->cfecho, 0);
+>> +			/* set FF echo tag to start the FC timeout (FF-mode) */
+>> +			WRITE_ONCE(so->cfecho, csx->can_skb_uid);
+>>   		}
+>>   	}
+> 
+> [ ... ]
+> 
+>> @@ -1356,8 +1369,13 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+>>   			return err;
+>>   		}
+>>   
+>> -		/* no transmission -> no timeout monitoring */
+>> -		hrtimer_cancel(tx_hrt);
+>> +		/* no transmission -> no timeout monitoring. A FC that has
+>> +		 * been received in the meantime may have armed the other
+>> +		 * tx timers as well.
+>> +		 */
+>> +		hrtimer_cancel(&so->txfrtimer);
+>> +		hrtimer_cancel(&so->txtimer);
+>> +		hrtimer_cancel(&so->echotimer);
+>>   		goto err_out_drop_locked;
+>>   	}
+> 
+> [Severity: Low]
+> This isn't a bug, but two small cleanups in isotp_sendmsg() are now
+> possible:
+> 
+> Now that the standard FF branch also sets so->cfecho to csx->can_skb_uid,
+> all three frame-type branches perform the same WRITE_ONCE() and could be
+> collapsed into a single assignment after the if/else block (dropping the
+> stale CF echo tag comments on the SF and CF broadcast branches).
+> 
+> Similarly, the can_send() error path now matches err_event_drop verbatim
+> and could jump directly to err_event_drop after logging pr_notice_once().
+> 
 
-Good point, I'll add the clearing
+Both done in v8.
+
+v8: 
+https://lore.kernel.org/linux-can/20261208-getsockopt-memcg-isotp-v8-0-9048c0f3919d@hartkopp.net/
 
 pw-bot: cr
-
-Maxime
