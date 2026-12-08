@@ -1,99 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796722708;
-	b=XIo/KH75QEXPDRYkl4L1B3vX3DW1Wn7cipReVbTBySHslk/E3MSFosUfR1W4CWvVrEPP
-	 e4+MQnQhRATo5H/FaLbFE98gDWGhynyeI7ObYsuXqBsXSAEdGGJq7x93EtQfetVXak+ad
-	 Dn9qwFUAKI9/C/5ioXNfJBJYSpc2I9Bue/QvMPfS3ef+uVaAdXLVd16RIB5fbin8tQ6XJ
-	 XQqmesohU2ANObrbL5s2FFi1/3HG3qS0QHIayB0Zhy9A6xwtOiKbYvzHzzgQYxL5MDYSc
-	 hLQua4If5pWSdokrfZUlWp7r58E1ZVLgMX7dC/R0Rj92T0GYy616axggtYpr/IvpElg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722708;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=6YBTuDATNKC2Ox3wh7nmrGIip+RPC4TOq8k5OmyF4OU=;
-	b=Tpn2bP3q26GVEPmxvn5tvT+YOlnt0DzfanAq1VtAG/7b7lOfN0YwcWRsDuDrtLxoqUg7
-	 SzDthB0G3gn9uvJOjGEMMkpKgQoVUCNXP52R8r8T7VQWEo0MzXvPcfsMCdKCUGcU7cldX
-	 H+7F1fLQXbNO4f+0QT/jl27cGFjWJ0KdsJ7qZwP5AnjvFPNh/R4CUrfwBQJmzh13pAkUV
-	 ant79uH3oMZ9FsrvPYwqpTeNInh26+x2ijJdDEENNffVW0Mg+imts+9n8Gf6A/CP5rAUk
-	 9ZaivrEZCQ9FXDhqETkKtJNaWs/Lcuhg9OFktQUJ91Q/O9JrH8STnoJHVSd+j52YEkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lSxpLu1h;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796723149;
+	b=ON8e4K/e/7h3Jd9whtrVtm4I4ZHxXWEgNseiSNSojJ1nQVk3RzfIBTIcYx+TpUTJ+cOT
+	 UOKCaJeVRnkQWhZyffXBg1KHSaPc24VfhS7mFciSk5I101NmwvSZT3ydZkMCmTl+spTaC
+	 y0tYM9G697/4+LF3ttX3PsXnpzJ/CZJ/kTpUopOuCJAFD6F1K31aQRIx4xjpubzwaAO4x
+	 4C0SDrl63agyNC8dr/6zn2w8V905KMII6ZInqIYvoD8AYia94ASXBAGLFQ9GS7YL2PKDb
+	 iPAQuQfYBApw10blXZbg6JaLI1JX5R6oxmuj8eC44N/yndIfEub35IgU6Nu8D0iRvoA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796723149;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Vd7+7IcHEhr/bf4mWUug+pMHHhwCDjNWxJxxuCO5nOM=;
+	b=CFquMjVPzTpXy/ZdTU0PiAv6p9h4lJ2C9YvxgsCkZv/ox5202fzWld+YsXDJ5uJrQX8v
+	 hiXTgLPQ1hog1t5Ld8nx8aqM15e5D7zqqFEir3JhvR1ZxG1kpHj3ke0/nJMiHOQPfIuXX
+	 gncrnseiddkoN9GfqA8gbU8O4k0rKMUQrLV6RHK4GCJo4rXkc3RfPLXSOgp0+OePb6PMq
+	 4+hR0mnF8Ewx+JzC2ZvEyAANMQgp1c6R/r+M2pN41gHVvXMOxH+GFM/rbWXH9PCcuX3FS
+	 MfRvvjoCtlvoNFGHbeAZKvzzS5h9CEaEQVie4i3ezyPLaUM0yH6eNktxo4RNkrH7hcA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZlNYm8NM;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OC2B1gJa;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525B5606A32D
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 09:38:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525B5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F6A1606A333
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 09:45:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F6A1606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lSxpLu1h
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b315dd057bso22624387b3.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 01:38:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796722707; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HnFqxZTVJujrfN3ezuu73m4z81RPM+1IVnPPdnoKFKsKc8ssy7FBjoW1nNXwu+IkJa
-         oAQgu9E0E2UFDRPJKcY/AE04DmSw07E8w6md+ovknPizDTZUVrhX2fPi/TEKTRqlYTpX
-         FYivI+jGwG0ZfNaJ9v24ipKVZbgWfRSBX2FsLapnw+ERkjBJytj7LWw4y4MHJmRr4JcY
-         zPP5AcPcP5d/fmaSMv2X4GLgPeuu0Bn3fcyDl8yqjofQNbKRHO6mEQmnOhtRcP2LmQZA
-         it37BISdVOdjj0ONSvIZAp4LaDq+OP+hOmxmbdXziS58xbeapgPHZgvS7+uKnljSrpEK
-         SE0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=6YBTuDATNKC2Ox3wh7nmrGIip+RPC4TOq8k5OmyF4OU=;
-        fh=uA360uvxR9S0K/Y4Lovo7aIaGlBwzVBnnb2BKWupr/4=;
-        b=YPbN11OEpgJM7qlF+QjZB3qsNYwr55L5dUSa2GvCNqLcbtq1N3Ip5+pLo7Kt1JFIZd
-         WWmmusnwFpA5scd+cdBHZbdohfvEaBIcQ6taXn+/3RjaTatyr8napbb4Ofu19RvYWCLz
-         IwfU9g7pADNvCsC7c3Z766iJTrWCpm01xJceMDCnZZaeSJtY5LE6MYS9yq/vmEyjtCe/
-         3NqlLxdXsU7gZw4gywJPtH3zaExXKepEyAk/spYG6KbC0jGWdaso6BQBkuMOl/EM9KaV
-         N+rCHxJj6KyCtwyLx/23UOQfui+5/Q/r9jJFEerruTTsS9BD2Waa8wzjjLl40uy7JYEl
-         d9Lw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZlNYm8NM;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OC2B1gJa
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B85cS9v1775855
+	for <sashiko-reviews@lists.linux.dev>; Tue, 8 Dec 2026 09:45:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Vd7+7IcHEhr/bf4mWUug+pMHHhwCDjNWxJxxuCO5nOM=; b=ZlNYm8NM1d5ZEAQq
+	8JgC9tLTWHuyhIV60gV4zkHjNy3GOa9lupS2ldZ0d/tZ6XhFUrLnIJTo0l0DAlvd
+	mE7ZLh7Yn9P2PcrTyniXsP5pzxytuibZxjI5Wv8T5mO1Ahf2Kl0Y75ovqmac7RZp
+	2UrEcDwO/XDXteiYOBF+tapaOe5u9X0NLo8NMM4s60ZlgHTHF6gut7Ept/EWstSW
+	4Z7fAIOvUmpK+HSTGU/Qz2OZKlYTiQinInCDRb25Y6kfnxCrFtDhCMLb5Y6uvSao
+	eyVUxGKAAN1gkSHqrulNajGnCEaezB6GY+oBAWbj+ylU+Z4KJoNYeddSktGOuN0X
+	BDiGtw==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hmahk5-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 09:45:46 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e3cce972adso805770b3a.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 01:45:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796722707; x=1797327507; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6YBTuDATNKC2Ox3wh7nmrGIip+RPC4TOq8k5OmyF4OU=;
-        b=lSxpLu1h5Cdz4jK+x6PnbaTsTO8CJwWkw8N3TKMqeCikMmGbLIzH0n/wZhJFafJknM
-         2p/+cA0UUYuHMhmRPrWmSyOruSrU2hvZBzQWZGKp3onJMAKEHizpArbbjJ0hnyib8h95
-         QWI+v5OiQHskNkwLbRtY4v95vFMItXkOIvS4cUa73wdLuuHMToraCAP38huoIbeUTAnE
-         p4D6YGlEvqsMG300PsrlGTrrmHrByDSxA5dox93AmDHN2ObODx7/RyJcBMbgTQ5AwMB6
-         ValNZVOgcZCxKSUQzdcZMspFkWFCBgmS/h2LvKqZaTll/4gGUpvagpPbdnZLNH2FNYm2
-         L5vA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796722707; x=1797327507;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796723146; x=1797327946; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6YBTuDATNKC2Ox3wh7nmrGIip+RPC4TOq8k5OmyF4OU=;
-        b=tbhTEITXuGI5FeV7MciOk3ltviFgQZP5+ciQTyRoRmVqeSybItkZ8NJiOGwOGo6OYt
-         jgX+l6uG7lhst8BnYBV2ySOJD4xq7cnavhWw8e2sLbWAV+UQBCml1Ezr72jBnybqZBd2
-         grjkSy2L/aVOuQYWMeDY6slgx4tbFRZpcr3Oba40eQ0PgHlF/8kdRVXkN0tiaactL6M1
-         P7tPPClatDYFzdNbhaEWWrY1CNZYfXrTJanMhaynKcSABIdnLhgBqcgIskH2gUK1L58E
-         9U1F3DTj4MqRj52+yYRETHeun0r8Y0OXZJLL/pTYCTtXtKjfjRrSAjDmRht3e5rrejxQ
-         Jzpg==
-X-Gm-Message-State: AB4q+uGSkdTXHx27MWlapTxFOYeKVZG10uoUbVWL+vbU83sCF4USHdWb
-	/xxaHeZn7OhTHR/LXIQh4HgvOUj1MArH6YlBy73LMFmdlW7F0gjyui2fvrPNmKwY8PSoO8nGJrf
-	oRYTcqz8ZmranHvtouahmvE5MkZ/7s9S9BTTGbXM=
-X-Gm-Gg: AZFdTZe1VSd2WjjS9mWnog6GmXRdpvHY/v+CyFdoNdklgX4aC6hL0w1gge7o1AZ/rCL
-	+OcIZ+zvRmr+XywCb2lpXR/kbHqLS4IV4frDGkInBM0pQAsVqpK4BhcKCLlzhoF7/3tMhCOv8JW
-	YOzPEQiJVntuthLb3S2Hpu5XAGczjiLYitPMDZYJP1xrwyALu70QVDQNtdTmA9Ph5Sg0Hdvidx/
-	jP5zgVmiSY6ijNf6pNx67ZB7WTlQQJNxOkL1xG+lwr9t8+GOLc0vrBrymx/cNTZk7OwH3rfIYQR
-	K5U2q/UtMNV1D2krxWfDrc1xbHiZc5py4St5iJ3pIh+pmQRuCM/Llofaz+pacjQ2C1JDUQwIHEl
-	c5FNelli9SUyZ3IV2tzESRYjgOzKB/n7/15Dtrzc=
-X-Received: by 2002:a05:690c:4806:b0:8b4:ccfc:e3a0 with SMTP id
- 00721157ae682-8b660d4c7fdmr56820447b3.33.1796722707160; Tue, 08 Dec 2026
- 01:38:27 -0800 (PST)
+        bh=Vd7+7IcHEhr/bf4mWUug+pMHHhwCDjNWxJxxuCO5nOM=;
+        b=OC2B1gJaosNppPk/Rb7bQfUyy/MJyfk4YvAgUEWkiXnLggcj6UCAzzM6RUWOloT5u2
+         sw4SwL6oQjKjqw7UIZG8FsvBPh4wTjklviTU0vicy1eoGaK1ACO/zmTDC/NLQCm9Prhj
+         j6eboUA0QK8dIpqHuujp7B0rEMUAQ2X+YbFRbRMcrJMIzFIN9qgzGDAVa/mYxbNg4MGQ
+         euDHmgXL4weqkYLRowDMSYQLzeGcjcnLZXT1CJghDOBNMVWzef9Ta7KCbW5G2ZK5Rltd
+         yreBHl0kwXNx/qVIsNthPsgCZtJ6xoX/qidruaE33lh226XsuFrLRbKgmra/twU5iv1l
+         Ug/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796723146; x=1797327946;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Vd7+7IcHEhr/bf4mWUug+pMHHhwCDjNWxJxxuCO5nOM=;
+        b=Oe/xjM52hdy2cRkGtqQiZqDFrCG9Dqhk6wj7uJJxoxRoT6kWj6+N4rXrao0Y+ffUGi
+         MCGhKu7rbCuSMB7HwQU1PyIVmwogoycI77oL6vrqw4rVZQVtlw8uYZzF72R6x4tXLVh6
+         A2N+3hB0+EdtnsTq8mfy0PgQYGQaKDPV094KYgZA4Um6lydrCfT1hpZL6MqXUsGc96zE
+         GYuWId7/ROFaY+do1T/om3KQLzbO4/EmSnTHjr/Yy43ydB1JI9BNJ+1Uy2Vi/CGxu3F+
+         dsXHCqGgcMyDKDnbnoXnoazBgq8axJ4a5GyYbQ+3ek3xBX+pHkEAHS+CNsSTHyzba1Mb
+         cE9A==
+X-Gm-Message-State: AB4q+uFqYRfzXOr6RiYu5IeP4Puwk+hQ9rp8IBExn+CIT/UtDsaZYexu
+	q6qScwzvn8csEjXNXss2Yb0V2sQOUsEA+8+P6YL1Y6NmsFrf8gyMGzC11fTMQeeYAj47Tj+W72V
+	VpovNj4bfs/eeDDRVTwotzSUu6nujD4anZzUdC/GrO5iXKHVAykQix9nCr571f1jgAi1VYpUm/4
+	DGy5U=
+X-Gm-Gg: AZFdTZeXc/XpngHqydtVIHjzpy1RLNp/CHYjALIY+KGfMvIavYDcztJGOw6rbLC4Hox
+	2Lh8hvrQ4V4CEXZA0vRYP2Jhnp8ZFYIPmbWN/g/LZpUjenIJ+fBXsVupGx9zdzh93yrDBpD+AJ9
+	8x85DzSG9T7+01LRJmzuxDkVQ5/VtV/r1Pg4miCWZ3Xqp8DgQgc7HCi2FejBN08U4B24oiBT4L4
+	EZvid2Hvzv07U8+fpjJXK8gBG/qC2t5CBXH56SeoOMGsgKq74DKeBj1iFnhz6Mbnwa5kMy6DqZ4
+	UAI0Aq+JV2Ytoux2SL4JUnEQPXzLOOtnU4RAuGlUPPgamu5E/cnGjWUnC+cPR9EDY6QEHl3Db55
+	vg41bBu5fg47jNqp4jxGyfaPMJjqjudwC9uGZfVfzxC9jPkEddvG+9spZOU6yiRmVqqybTE7m/A
+	H1
+X-Received: by 2002:a17:90b:2c88:b0:3b4:d22:8600 with SMTP id 98e67ed59e1d1-3b5e063ec52mr11309310a91.18.1796723146039;
+        Tue, 08 Dec 2026 01:45:46 -0800 (PST)
+X-Received: by 2002:a17:90b:2c88:b0:3b4:d22:8600 with SMTP id 98e67ed59e1d1-3b5e063ec52mr11309303a91.18.1796723145599;
+        Tue, 08 Dec 2026 01:45:45 -0800 (PST)
+Received: from [10.206.111.19] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bbd4009sm3570028a91.0.2026.12.08.01.45.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 01:45:45 -0800 (PST)
+Message-ID: <9a291ce5-2008-4f09-8b44-93dba2756461@oss.qualcomm.com>
+Date: Tue, 8 Dec 2026 15:15:42 +0530
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,105 +115,69 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208093209.291091-1-a.s.protopopov@gmail.com>
- <20261208093209.291091-5-a.s.protopopov@gmail.com> <sashiko-outbox-256089@kernel.org>
-In-Reply-To: <sashiko-outbox-256089@kernel.org>
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Tue, 8 Dec 2026 10:38:14 +0100
-X-Gm-Features: Aa3M54rdtSwcfdJyA7GsLVPqmpTxQtRIwhQ9h1ytJr4hBmWclafJf0SM39RYmn0
-Message-ID: <CAGn_itzmp3ieakkSOcCNJNvuD5aatQTzqv216W8nStFzvwz0EQ@mail.gmail.com>
-Subject: Re: [PATCH v4 bpf-next 4/5] libbpf: Take only functions of a module
- for a module glob
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 5/6] arm64: dts: qcom: glymur-crd: Add ov08x40 RGB
+ sensor on CSIPHY4
 To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261208-glymur_camss_dts-v3-0-29cfeb218683@oss.qualcomm.com>
+ <20261208-glymur_camss_dts-v3-5-29cfeb218683@oss.qualcomm.com>
+ <sashiko-outbox-256060@kernel.org>
+Content-Language: en-US
+From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+In-Reply-To: <sashiko-outbox-256060@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=GdSCDgXL c=1 sm=1 tr=0 ts=6b17d1ca cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=f61dwKNv_j0Hk18n2J0A:9
+ a=QEXdDO2ut3YA:10 a=IoOABgeZipijB_acs4fv:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzMSBTYWx0ZWRfX931xPjp+vYtB
+ 1OavqPbqgMH8cGk+tW/Lzz+B6f2zyv8T7PE7l7LwtwCwREkUmKoVUayVSHw83ppi9zstfEjuBlx
+ VOa/32cVGmghU2WAZx5IfAJc1ZXcLmw=
+X-Proofpoint-GUID: z0NlL8qm9JsWhaK-Ekud-E_hwLMPkW5G
+X-Proofpoint-ORIG-GUID: z0NlL8qm9JsWhaK-Ekud-E_hwLMPkW5G
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzMSBTYWx0ZWRfXxcaGxtPgI6ST
+ sg5pQAeNJZBObzZg8eHwQFehnLkbrncHc/fMdaGVCIWNaBsrnmk8U5U4cIRjhFN2rrBq3hwWCDe
+ hR4ca1i0806Jy+mpIRfsttxOS/igtzRPqewpmdbmXqpxNygRUAPM3Y8Tv7wxirNu0nhmc4K16tJ
+ TbCHLWf3bIfvvII0pUS3oCbTCNNQBigYnnXWB+AutXPUrq2QOJWbCkEKnx7F+WH04R+cWkfV5uM
+ BfNT1xiwdCWxA9V0HjnxM3TJAnFQzr4rfotE04OW5Ft5jAu3+O/qBHqIiHxWIDTC2XgDyxHo05m
+ DYIggHCmBxDHoR16H/YlvN4/yIbI8O+NRwlh4UV/GyEEMWD9QxCelma19RR1zYtZP04r8jJP6UE
+ PdHjReKUh8W1tJiVctsp5jMncSCtcBvKq1S8wY4H9ujXaf0cpxdf696ACeg0iJrDOiemwokEC+G
+ gB+8pXINdKInlSE5uhw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 adultscore=0 priorityscore=1501 lowpriorityscore=0 clxscore=1015
+ suspectscore=0 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080031
 
-On Tue, Dec 8, 2026 at 10:33=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] libbpf: libbpf_kallsyms_parse() drops module name on 500-511
->   byte symbols
-> --
->
-> commit 536542a310edb70f730c69da8405a6ff9671b360
-> Author: Anton Protopopov <a.s.protopopov@gmail.com>
->
-> libbpf: Take only functions of a module for a module glob
->
-> This commit filters vmlinux BTF functions matched by a module tracing
-> multi glob against the module's symbols in /proc/kallsyms, updating
-> libbpf_kallsyms_parse() to pass the module name to its callback.
->
-> > diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
-> > index 558469f621389..868de3577e1f7 100644
-> > --- a/tools/lib/bpf/libbpf.c
-> > +++ b/tools/lib/bpf/libbpf.c
-> > @@ -9730,12 +9730,13 @@ static int bpf_object__sanitize_maps(struct bpf=
-_object *obj)
-> >       return 0;
-> >  }
-> >
-> > +/* sym_mod is the name of the module of the symbol, NULL for vmlinux *=
-/
-> >  typedef int (*kallsyms_cb_t)(unsigned long long sym_addr, char sym_typ=
-e,
-> > -                          const char *sym_name, void *ctx);
-> > +                          const char *sym_name, const char *sym_mod, v=
-oid *ctx);
-> >
-> >  static int libbpf_kallsyms_parse(kallsyms_cb_t cb, void *ctx)
-> >  {
-> > -     char sym_type, sym_name[500];
-> > +     char line[1024], sym_type, sym_name[500], sym_mod[64];
-> >       unsigned long long sym_addr;
-> >       int ret, err =3D 0;
-> >       FILE *f;
-> > @@ -9747,28 +9748,30 @@ static int libbpf_kallsyms_parse(kallsyms_cb_t =
-cb, void *ctx)
-> >               return err;
-> >       }
-> >
-> > -     while (true) {
-> > -             ret =3D fscanf(f, "%llx %c %499s%*[^\n]\n",
-> > -                          &sym_addr, &sym_type, sym_name);
-> > -             if (ret =3D=3D EOF && feof(f))
-> > -                     break;
-> > -             if (ret !=3D 3) {
-> > +     while (fgets(line, sizeof(line), f)) {
-> > +             ret =3D sscanf(line, "%llx %c %499s [%63[^]]]",
-> > +                          &sym_addr, &sym_type, sym_name, sym_mod);
-> > +             if (ret < 3) {
-> >                       pr_warn("failed to read kallsyms entry: %d\n", re=
-t);
-> >                       err =3D -EINVAL;
-> >                       break;
-> >               }
-> >
-> > -             err =3D cb(sym_addr, sym_type, sym_name, ctx);
-> > +             err =3D cb(sym_addr, sym_type, sym_name, ret =3D=3D 4 ? s=
-ym_mod : NULL, ctx);
-> >               if (err)
-> >                       break;
-> >       }
->
+
+
+On 08-12-2026 14:45, sashiko-bot@kernel.org wrote:
+>> arm64: dts: qcom: glymur-crd: Add ov08x40 RGB sensor on CSIPHY4
+>>
+>> Define ov08x40 on cci1_i2c1. The RGB sensor is connected to
+>> CSIPHY4 in four-lane mode.
+>>
+>> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+>> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>> Tested-by: Christian Cortner <ccortner@gmail.com> # Asus Zenbook A16 (UX3607OA)
+>> Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
 > [Severity: Low]
-> Can sscanf() drop sym_mod for module symbols between 500 and 511 bytes
-> long?
+> Should Christian Cortner's Tested-by tag be dropped from this commit?
+> 
+> In the v2 thread, Christian Cortner scoped that tag to patches 1-3 on an
+> Asus Zenbook A16 (UX3607OA) with a 2-lane ov02c10 sensor.  This patch
+> modifies glymur-crd.dtsi for a 4-lane ov08x40 sensor, and
+> glymur-asus-zenbook-a16-ux3607oa.dts does not include glymur-crd.dtsi.
 
-Yeah, but can you find one of such length?
+Yeah, I missed that. Will drop Tested-By from this commit. 
+-- 
+Regards,
+Nihal Kumar Gupta
 
-> The kernel allows symbol names up to KSYM_NAME_LEN (512 bytes including
-> NUL) in /proc/kallsyms.  For a 500 to 511 byte symbol, %499s stops
-> mid-token, so '[' fails to match and sscanf() returns 3, passing NULL
-> for sym_mod.
->
-> module_syms_cb() then discards the entry, causing
-> collect_btf_func_ids_by_glob() to skip that module function when its BTF
-> FUNC was deduplicated into vmlinux BTF.  Sizing sym_name to 512 bytes
-> and using %511s would cover the full KSYM_NAME_LEN range.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208093209.29=
-1091-1-a.s.protopopov@gmail.com?part=3D4
