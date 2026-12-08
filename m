@@ -1,47 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741579;
-	b=DdOP3oS23ZmRC21RH1m7sNQLvzZQEdZhB+oz8Ln7lCduWfEGNqhkN8IoSs7ih2qS37cF
-	 8JZAcQdC9EmAreuHjydnVncCzu8ZGmaM1RURHjBwIsRtvV0Nk1n8V4tuk8/79tH2DO8bj
-	 C1+bCoiAaK1TeLw1dNs4lPoStRO/5wRcs75Og/8/m/U5Fzi/ZBlIqy6S6VDyuGbX/JpLm
-	 /rWMgWzN7356Pc+jHJc9OXACxXasAvvrOy7x6oL8k1DK/3chXdw4YGqSnxjT619VM+n7G
-	 5qVBCIWykfswgRwZZp7+URRw0e8OhQQp5xOpbf+0PGnW4C8oc9ngen6Nrff/TunNwlA==
+	t=1796741665;
+	b=wuFXtCYJwGCU8JdwfHXtcYWkLo6MNmbfofv2y1SyOBWFMbvMGbUjUecNvuwKm9fG6/6A
+	 dGO5cOJ64uT41WjMV7CIa7Y3N8RzwqAosVQae8W+fZO12h2pTFV5h/d/CWcuPzDJc/uas
+	 tkqxxpi8rdU10kCMFI+vxb3XLu89OmKpKlU5QlFjN7xrndnyhiBCayH8hEBzJgrEZqiRA
+	 hkag/WtZMMpX4Ns4CQihk7GpoKhtxOLqaalqbcd08xSfNl6DYO13cElZ3NbiReStop/IX
+	 sIhZFyZ71D+r+a+Pi2Ov4aeE4SyGUTfxSNbgmmt2E35B5B2nyPJfzD6jZXIsfPrDOZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741579;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fHRMy7CM/lMF1tE9NUpw86hNJPUPbrCxhAAMdrM/0Ok=;
-	b=ochCEiejTRgJgG3h5+xMor6Ln2qti4Cu3q1GasBDBtkItPLmw11jc/T6bqzkgKCO5XT9
-	 KkgaXSniw/5ytRqo+HrBIGp4NDCv2oz5KxlviT7jGHQzLX3hDLuM6SAg60CAlKLDyRRtA
-	 gvIXrn2rIYg1bK56gOkzbXnAk5U2/2IlFTuUtf1dGgeIN0zZoVOvrBp3wqBZfGzrUMkM8
-	 DHf6qxucd0v5USOU4HukWoWC0ZSJB0MKucx9GyNdTaqMQIgVBOHqvgqhtS19ZyCznseQM
-	 qc70UyiZ42+JwQHWPR2JhxFKS8bstQzgAEQRemFqtZ26xbxC/0t0IXfyya+QzTdccsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741665;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
+	bh=Qb6LeUDMYQMSHKd77Q6eNCB0ieQzx2BKwDjfTnKQiXw=;
+	b=iRF9fP+JJAzNHm8gyOz35z27Awu5hhUlDXpqlJovbTx3NWJqRxqsXTveHuPgWPVyeFdF
+	 FLIWY1ak/8sdhSy4vZ3l8taEVZKOmemFfAryCBX3NRwsKxXinppQXn8dgZVMaaH+MsOQz
+	 NuaTc8dvUjYfVTxzbb2QZjFvOFeWxsBLp7eQ7fEqRwtlrObOoOrnK8o9Amr+QCxiDPPfs
+	 wVa09x5zqcYN+xTUd6NugN+25oiqh72mnlyoSvYnOymMt1pJ9hEw4xo8+SLwJLc7H2uv+
+	 2Jl4+GjQhPrBMxCK5AIBveKM4QlB3g3R/jAdivC6Ej4HdYH3IlEX1HxDwy0+iFpEaZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZHUX5/Hw";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ew.tq-group.com;
+	spf=pass smtp.mailfrom=ew.tq-group.com;
+	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b="UK1JluS/";
+	arc=none smtp.remote-ip=188.40.3.216
+Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F41606A32F;
-	Tue,  8 Dec 2026 14:52:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CCB5606A333;
+	Tue,  8 Dec 2026 14:54:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CCB5606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZHUX5/Hw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18ABD1F0092B;
-	Tue,  8 Dec 2026 14:52:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796741578;
-	bh=fHRMy7CM/lMF1tE9NUpw86hNJPUPbrCxhAAMdrM/0Ok=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZHUX5/HwJfQktdkL7bFQ9joAclFIKndfzF/vtztfQ/cCdKhndEekjNC1VK9L9XMTj
-	 aHpciGm6uocgNX/CWO5EqCrNLjchWbREymHgAGP8sXaYJ+g8W/l+W6Oayb/ie476WF
-	 nn19G3zrV20Yqz7OlEII2rVktwnbuntGFhcBJdiHmB4/ft2afUZE++lmz9O1IsGWIn
-	 jHmyu8KB261pLPd96vmQ21yHSmXYJS8VOI/IcH4QbFG3f5Cxu45tuCXZwgoDm1Ihes
-	 tE7lCCxrQuwNAmbr3/LJR8sjOQa2S0TKABjxi++fT+f3IXkBWIcLoQzT6zFg73aXbb
-	 rS6+A7LGYYAag==
-Message-ID: <f77640bd-0467-4dbd-8057-99c69addd0a6@kernel.org>
-Date: Tue, 8 Dec 2026 16:52:56 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=UK1JluS/
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
+	bh=Qb6LeUDMYQMSHKd77Q6eNCB0ieQzx2BKwDjfTnKQiXw=; b=UK1JluS/OfNcclvVjdb/X9gtqh
+	OxLWzH1y5WQmZ8PtGdwY2RnR4FyoswXUt109VYrq4+8/1eHy9Pq/e8F46iOsbu5XVLTOR49HlbOzc
+	4hJFUs7l00XgxEciqdw8GPbiofetM460XCWo+28yfhUlTzAV1dSDkWSX6WXWmt3bm+nlrLxvUftJS
+	BXDyP3ulf+r/IlvbyN6v6AYlOLEx4SNwjB7YjKlCTG1lSeBEoWQnroCUS5Gxd7ZT85SYVApYYoo04
+	1aaWy2mqf+5gWFtcwtJbjbIbjwGFWP1ywI4QnNpP9de8hO3hGbJAjt2AlSY+W+Y1bwPiK7sqRkABc
+	VTsUyywQ==;
+Received: from sslproxy03.your-server.de ([88.198.220.132])
+	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xawaF-0006gN-0O;
+	Tue, 08 Dec 2026 15:54:23 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <alexander.stein@ew.tq-group.com>)
+	id 1xawaE-000B5d-2a;
+	Tue, 08 Dec 2026 15:54:22 +0100
+From: Alexander Stein <alexander.stein@ew.tq-group.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+Subject:
+ Re: [PATCH v2 1/3] dt-bindings: usb: microchip,usb5744: add support for
+ USB5734 hub
+Date: Tue, 08 Dec 2026 15:54:21 +0100
+Message-ID: <8328560.DvuYhMxLoT@steina-w>
+Organization: TQ-Systems GmbH
+In-Reply-To: <sashiko-outbox-256071@kernel.org>
+References:
+ <20261208091821.1454137-1-alexander.stein@ew.tq-group.com>
+ <20261208091821.1454137-2-alexander.stein@ew.tq-group.com>
+ <sashiko-outbox-256071@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -51,56 +80,68 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/6] PCI: rzg3s-host: Create the INTx IRQ domain before
- setting the chained handlers
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-pci@vger.kernel.org, wsa+renesas@sang-engineering.com
-References: <20261203093224.247349-1-claudiu.beznea@kernel.org>
- <20261203093224.247349-4-claudiu.beznea@kernel.org>
- <sashiko-outbox-247573@kernel.org>
-Content-Language: en-US
-From: Claudiu Beznea <claudiu.beznea@kernel.org>
-In-Reply-To: <sashiko-outbox-247573@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28205/Tue Dec  8 07:27:31 2026)
 
-
-
-On 12/3/26 12:27, sashiko-bot@kernel.org wrote:
+Am Dienstag, 8. Dezember 2026, 10:24:38 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb sashiko-bot@kernel.org:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] PCI: rzg3s-host: commit message inaccurately claims NULL pointer
->    dereference
+> - [Medium] dt-bindings: usb: microchip,usb5744: allOf omits
+>   microchip,usb5734
 > --
-> 
-> commit 8c172626e9a84925ccbde1ae471b365b192d36ff
-> Author: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-> 
-> PCI: rzg3s-host: Create the INTx IRQ domain before setting the chained handlers
-> 
-> This commit moves the INTx IRQ domain creation ahead of installing the
-> chained INTx handlers in rzg3s_pcie_init_irqdomain().
-> 
->> rzg3s_pcie_init_irqdomain() installs the chained INTx handlers before
->> creating the INTx IRQ domain. Since irq_set_chained_handler_and_data()
->> also enables the interrupt, an INTx interrupt arriving in between is
->> handled by rzg3s_pcie_intx_irq_handler() while host->intx_domain is
->> still NULL, which could lead to a NULL pointer dereference. This was
->> identified by code inspection.
-> 
-> [Severity: Low]
-> Is the commit message accurate about a NULL pointer dereference here?
-> 
-> rzg3s_pcie_intx_irq_handler() only passes host->intx_domain to
-> generic_handle_domain_irq().  In that path, __irq_resolve_mapping() falls
-> back to irq_default_domain when domain is NULL, and handle_irq_desc()
-> returns -EINVAL if no irq_desc is found.
-> 
-> So before this patch, an early INTx interrupt either fails with -EINVAL or
-> gets dispatched through an unrelated irq_default_domain, rather than
-> triggering a NULL pointer dereference.
+>=20
+> commit 2c82fed9e0dcfdb0b04507a6003b51641a3818f3
+> Author: Markus Niebel <Markus.Niebel@ew.tq-group.com>
+>=20
+> dt-bindings: usb: microchip,usb5744: add support for USB5734 hub
+>=20
+> This commit adds the USB5734 hub controller compatible strings to the
+> microchip,usb5744 devicetree binding schema and updates its title.
+>=20
+> > diff --git a/Documentation/devicetree/bindings/usb/microchip,usb5744.ya=
+ml b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+> > index c68c04da33998..6991bf5c540fd 100644
+> > --- a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+> > +++ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+>=20
+> [ ... ]
+>=20
+> > @@ -22,6 +22,9 @@ maintainers:
+> >  properties:
+> >    compatible:
+> >      enum:
+> > +      - usb424,2734
+> > +      - usb424,5734
+> > +      - microchip,usb5734
+> >        - usb424,2744
+> >        - usb424,5744
+> >        - microchip,usb5744
+>=20
+> [Severity: Medium]
+> Does the allOf conditional below also need to match microchip,usb5734?
+>=20
+> Right now it only checks for const: microchip,usb5744, so a
+> microchip,usb5734 node falls into the else branch referencing
+> /schemas/usb/usb-device.yaml.  That unconditionally fails dtbs_check
+> validation because usb-device.yaml requires a usbVID,PID compatible.
+>=20
+> Skipping the then branch also leaves USB-only properties like reset-gpios
+> and vdd-supply allowed on microchip,usb5734 I2C nodes.  Using an enum with
+> both microchip,usb5734 and microchip,usb5744 in the allOf condition would
+> handle both.
 
+That's correct. Will fix in v2.
 
-Will update it.
+Best regards
+Alexander
+=2D-=20
+TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
+any
+Amtsgericht M=C3=BCnchen, HRB 105018
+Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
+neider
+http://www.tq-group.com/
+
 
