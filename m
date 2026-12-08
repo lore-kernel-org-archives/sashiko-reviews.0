@@ -1,54 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740671;
-	b=fHlZqqwVdeCRX7dtdVRmQPd0Dc9kr8k0pzCWSNTDD+fBU0y7wZP8W768yZP3fk6drzph
-	 iiUxoB+WiuqUWAvqDl7LvOiWlEwjuWZzyuz+q2Dquf/tqweLFoBiTLmLPfdzylnK/MweY
-	 1KWP2fHDx62SrL3ZPIRcqdn4ZoqhTjVWaLXu5c5RJW1NqH1sbiE0ViVALoGDbLs9lxlkM
-	 Ov/f+S3SfwTdPQgp/VuovCGvVNm5RFXdmtGN4ySI5WGpLoGNH7IfmEVYbtNxa/oyood7T
-	 yBB+Gchq99zmGiTdZh/xRCOKM68wcBUMUH7xS53IL8CXTAk9HdUvJ5qfXAy8mR1q8LA==
+	t=1796740900;
+	b=rFSVj1JNLY1tpFraI21D6kHefwQfjmyebDZfMoMR8sTPBbxVSQryyLL3DubjBjQEhvZH
+	 lzTCp7OtlW04QdVFOaRbnvFUSDpDiBRmTaSc0JPRV9/Ea42PzpxNg9+vTwAx4NL6LXZ60
+	 0mJFxEszF0Gapm8ekJxsmZSGlv+kZ7bDILrdLuh1vvn6U3JGsWKD6IePUx2+mbSy0K89b
+	 Znkf7xUAfZqz3ZqgaBP0qwtM25HKolAamOTBVnDUBf9Gb2Kf/lZqXv04vD5whGynpSXFb
+	 6o9Js0o+qjzYlwB5Fya1R0dl9Hdc1/+GFcUFv52fzlenw5YJSgeb9LAR7VzWpPHoz/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740671;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WwJVggG9LL/8Ccd8wG4A0F+iTw1xgVQjXcuUThK0zrg=;
-	b=niKHdYRJj4MnK6Chz/oP+QicZFfCVAjeY5BedAcpTrDZHOCOCaGqp4xDx45kLv6VpFsm
-	 OTtcpB2MvCIZcnoT35Cym5kGcXKwZn6vYo1x3OUhDorYTyMb6b6mRmt3pWWm8UNB2YpIC
-	 YfcR01ijCAwcXgy960Jzqu3HsvoyrzPiOCcQsVgR6CkO69uXE1mZ/II8wfYJMSiQufx2U
-	 9KmmGpN7m9Ut+4GN7cX4c2kbVtLMzRihNHo1OKV4pcZcO2hQd5Ov9QkxwA0su8HRykWn5
-	 HQuOmkSw8xq2aZlwdz4BIkws8OEI+Bz00pIh7h9pnIQIAsyOU5tpTXFnAxQh58dLmKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740900;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=KC+WskYwpq6U4aBx/HZEWBCkx3rGCNcB8E6dBUKePdc=;
+	b=KLpNwbr1HZLOQzZYSDkh6isidAgxJXFdaWynpRuCEJRomGZr8kstH8dW0ex58L0h2416
+	 k688N5PAKQedz50Li38IAMqCzZLzpgXs8801Rdp/zeYnXH/KYeTHxK8yWQpIqvI7X5TNL
+	 3vCGelfOnaXbi871L+LuPPu16N50LljJDQi7TJ8dGyxaVArosCCX7I+y4LPp0xMdYYOvU
+	 Kx9ezYM0YfJdY7RUXc9uIrOrgBPhG3VixxmlUIMvCrZHcRzLNx9zm4RhBAiZtZGWoDIsX
+	 4GZIn1boX8MjBsj23CVBhM+NHsKIFM5SAaTxKIjIMHdF+GVMEwNQbsokwBmOeRvyfaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0EtQ8ex;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWF5qXAz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 01124606A32F;
-	Tue,  8 Dec 2026 14:37:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AE1606A31D;
+	Tue,  8 Dec 2026 14:41:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k0EtQ8ex
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B89871F00A06;
-	Tue,  8 Dec 2026 14:37:49 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MWF5qXAz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21CBF1F0092B;
+	Tue,  8 Dec 2026 14:41:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740670;
-	bh=WwJVggG9LL/8Ccd8wG4A0F+iTw1xgVQjXcuUThK0zrg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=k0EtQ8exv4F5ibNjxHm1yoED4kMJaUeY8H9tHWb8Ab8PooxH3LImgnYfn/HAsPjDd
-	 q/jg/+P+18bLsT5pJTMcJxjkI/giAH2rtDBFYC6MfOs/G2wrw/+TrUABeD6IxmTJew
-	 1Ug207unBSwXpZoA5Dhk771hw5raGHJQPrX/Dj3z9ZhKMCZSc6u77Y6wMaIZDnS6gw
-	 pD9bYBHHIqQyhRvP7heddUXvdhH9LD1yN/CTEDsHPJVfKPQtiMgwmfjiJ49Oqi6FNp
-	 I9y+Iofzud+IEgqTO7A9jVGESW6EYW18UGu3K3yD7j3cw6w4pzmfywm01J62CggJ4O
-	 b02mN3El0Yczw==
-Date: Tue, 8 Dec 2026 15:37:46 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>, 
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH 2/3] gpio: zynq: Skip register accesses of unused banks
-Message-ID: <2xtqvhozhushqofkygqmdxp663m775k33q3rlouy3yvw3rj5q4@yvytbrzrtrdb>
-References: <20261207-gpio-versal2-v1-0-6339011e1fc5@amd.com>
- <20261207-gpio-versal2-v1-2-6339011e1fc5@amd.com>
- <sashiko-outbox-253495@kernel.org>
+	s=k20260515; t=1796740899;
+	bh=KC+WskYwpq6U4aBx/HZEWBCkx3rGCNcB8E6dBUKePdc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=MWF5qXAz2GcXzzIncaihUizZA/CxWobXV92UHRDaKt0lGARQJZAV9gbkeGVODD6rN
+	 QKJJlfUuTII7sxADzlFYOyVCJyYIZZYQJtcCzTRTzv59Mbb0DvGO7keafaSiz1DunU
+	 qhIXm0hD2+g4ZnudvzQywv+IbRVb4qqxurMFgnE3sJJMniXSdZTD4+cV/3hFH4f1hq
+	 S33b56NALXOJC82pgzNdNKYCc5BHs6hhqqCZ0Tor/l08Y16ogOch+Yv06DT9dtWRwx
+	 nzqjMvP3gkCUu0be/1hs1R2uVHeowEe6qOdms4Ccaauuuey/aljJmOrub+7nE0EOgf
+	 xd6W8vX11682g==
+Message-ID: <123b1781-e395-4d41-8dfe-d50deb10e79d@kernel.org>
+Date: Tue, 8 Dec 2026 16:41:37 +0200
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,49 +51,81 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-253495@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/6] PCI: rzg3s-host: Follow hardware manual clock/reset
+ initialization order
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-pci@vger.kernel.org, wsa+renesas@sang-engineering.com
+References: <20261203093224.247349-1-claudiu.beznea@kernel.org>
+ <20261203093224.247349-2-claudiu.beznea@kernel.org>
+ <sashiko-outbox-247504@kernel.org>
+Content-Language: en-US
+From: Claudiu Beznea <claudiu.beznea@kernel.org>
+In-Reply-To: <sashiko-outbox-247504@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026 at 07:38:44AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] gpio: zynq: duplicate bank-skipping logic alongside
->   GPIO_QUIRK_VERSAL
+
+
+On 12/3/26 11:51, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found no new issues
+> in this patch, but noticed 1 related pre-existing issue it does not
+> introduce:
+> - [High] PCI: rzg3s: strict runtime PM error checking in noirq callbacks
+>    [1]
 > --
 > 
-> commit 6037bad498737d8fc6a217b8c0335b2f19e59f7a
-> Author: Vasantha Likitha T <vasanthalikitha.tandra@amd.com>
+> commit 5b64ad6c833b947759b6bca40ab7aaa39c6c7bce
+> Author: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 > 
-> gpio: zynq: Skip register accesses of unused banks
+> PCI: rzg3s-host: Follow hardware manual clock/reset initialization order
 > 
-> This commit adds GPIO_QUIRK_SPARSE_BANKS and zynq_gpio_bank_used() so
-> bank-iteration loops skip unused banks with empty pin ranges.
+> This commit reorders runtime PM clock enablement and power reset
+> deassertion in the RZ/G3S PCIe host controller probe, suspend, and
+> resume paths so clocks are enabled before resets are deasserted.
 > 
-> > diff --git a/drivers/gpio/gpio-zynq.c b/drivers/gpio/gpio-zynq.c
-> > index 365c4fcf6d025..78c99dc35c635 100644
-> > --- a/drivers/gpio/gpio-zynq.c
-> > +++ b/drivers/gpio/gpio-zynq.c
-> > @@ -101,6 +101,7 @@
-> >  #define ZYNQ_GPIO_QUIRK_IS_ZYNQ	BIT(0)
-> >  #define GPIO_QUIRK_DATA_RO_BUG	BIT(1)
-> >  #define GPIO_QUIRK_VERSAL	BIT(2)
-> > +#define GPIO_QUIRK_SPARSE_BANKS	BIT(3)
+>> diff --git a/drivers/pci/controller/pcie-rzg3s-host.c b/drivers/pci/controller/pcie-rzg3s-host.c
+>> index 2c2ee9d4d3244..1dbe2a2a4bf1c 100644
+>> --- a/drivers/pci/controller/pcie-rzg3s-host.c
+>> +++ b/drivers/pci/controller/pcie-rzg3s-host.c
 > 
-> [Severity: Low]
-> Can GPIO_QUIRK_SPARSE_BANKS replace GPIO_QUIRK_VERSAL instead of keeping
-> both bank-skipping mechanisms in all five bank loops?
+> [ ... ]
 > 
-> versal_gpio_def is the only user of GPIO_QUIRK_VERSAL, and its unused banks
-> 1 and 2 are already zero-initialized while banks 0 and 3 have
-> bank_max > bank_min.
+>> @@ -1960,13 +1957,19 @@ static int rzg3s_pcie_suspend_noirq(struct device *dev)
+>>   	if (ret)
+>>   		goto config_reinit;
+>>   
+>> -	ret = rzg3s_sysc_config_func(sysc, RZG3S_SYSC_FUNC_ID_RST_RSM_B, 0);
+>> +	ret = pm_runtime_put_sync(dev);
+>>   	if (ret)
+>>   		goto power_resets_restore;
 > 
-> Switching versal_gpio_def to GPIO_QUIRK_SPARSE_BANKS visits the exact same
-> banks (0 and 3) without affecting pmc_gpio_def, allowing GPIO_QUIRK_VERSAL
-> and VERSAL_UNUSED_BANKS to be removed from all five loops.
->
+> [ ... ]
+> 
+>> @@ -2005,18 +2007,18 @@ static int rzg3s_pcie_resume_noirq(struct device *dev)
+>>   			goto assert_rst_rsm_b;
+>>   	}
+>>   
+>> -	ret = rzg3s_pcie_power_resets_deassert(host);
+>> +	ret = pm_runtime_resume_and_get(dev);
+>>   	if (ret)
+>>   		goto assert_rst_rsm_b;
+> 
+> [Severity: High]
+> This problem wasn't introduced by this patch, but do these runtime PM
+> calls [1] unconditionally abort system suspend and resume?
+> 
+> During the noirq sleep phases, the PM core disables runtime PM.  In
+> rzg3s_pcie_suspend_noirq(), pm_runtime_put_sync() then returns 1 or a
+> negative error such as -EACCES, causing the if (ret) check to abort
+> suspend.
+> 
+> In rzg3s_pcie_resume_noirq(), pm_runtime_resume_and_get() similarly
+> fails while runtime PM is disabled and aborts resume.
 
-Hi Vasantha! Do you want to address this or prefer to keep it as is? I
-don't mind either way.
+This should be fixed by the patch 2 in this series.
 
-Bart
+> 
+> [1] https://sashiko.dev/#/bug/linux-53a16ad9-4c25-4208-9722-ccbc2f6de282
+> 
+
