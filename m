@@ -1,99 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796715116;
-	b=5pAxUenr4N22T/rJxtHt/0D0MtIVXTotChGnzeMNn/wTn455BGvKxF1XOk8tQuhQcOhI
-	 NEejZnMSk7qXsEaccGGzSLCDJrEaBZVLj1yAiAyP7TTD+CNAFtOtExGMUmCCOdq4cVALm
-	 L6/9fdOkNASPtLCKl5eoKh8BVZF0LBayxYqmWeVsrT0fj3DlEgjunKpwjxreE2VtsxIRy
-	 G2sW4T6UIB1iB7pz8FCD8TpCzrW0/UgknFPjHPfb+25cwFRx8xm57/4dKTy9RMp12PfOf
-	 Vdl41Mlc2/C0mXSXNHV15IaJ5BG/zjlb7HdklQ7ZoxxWcSbo++6bhn4wFsS5DZMTs0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715116;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RWOPnqxLwd7K/8WR7jslSh/goYnadfkjdPwzimkA+Ns=;
-	b=JdaIXs0FVT940uBwL0pmP/wHegb/Aw8QAHn5xgJEGg6UmN6iAEvqZ90RHeG79bJQWXzc
-	 IKTOUxzIfJVBUwy9jN4+WxhQBvV0Z2OSMHBsTr/fhb8Y29/zLNmHDxLh6+ZMe2o1txYee
-	 +AxhXk67Wzs7pxp0Mnmm8mEyZmUjwCJm1KcawS5xhTGRfh+gaXRCek/tNjNtx6r0yOP85
-	 2uVN8R7GRBVA3/Dy7I5v1SIIqHTbjZtxGKB+hDarQmG10RgWNB3EVAG5Kwhm83Jny8+2B
-	 muLIuKFwFV6LILVariHMklTKY5E5iL+GcKlBMmmUBzDPX/Pn0X4NVia1pY8SyYBwiyw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lOuCDhzR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.88.81.193
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796715131;
+	b=4fidyBFm85N3Uu0T2rFz0UAChffG0EgNwXde6LcrCM8UB0Sog1awRfEhrWQCw1VvDP37
+	 fISyWtp/7V9sC7ffFpdKfS+XvCAhfsWwzXbledQTeuDSJbnR8arjo5VfdQplIEC15fYML
+	 yUUNBt3H6hx6lHaZ2XvBtE96KQpZroXvNVG7EA8RFMqaRJEZYp0rg0bYMcVwtapRQSQkQ
+	 2FSuqDSAPgNcAvPercqUlGgJoBRe1Sku0KLcVO0QHlj7a35Exd3L+U87R+MB1NDAC6Sex
+	 rKaCp1RBjG/jecx64NaBBgbOwGZZIYQgdZqnYYmJmi6o37T2hZwH+ZJD9n+maca8Brg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796715131;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=wpFue8C73c/6PujKYxvXQf82KH6rfjH3Smspeq0Ow94=;
+	b=Ulz2+T4te7jouTbwqD8xRV3zM7UpTgWSZDpR8/wIhJ43FlWdkkRw01o4UdpxkUU2mcok
+	 OlnRYRxZJfh/jFLUNJhvR/fqLqW0fs7e/kbdsW6r8DxYVtb3zm/5qdcxvESfmywfy2BjS
+	 QuhPT0LtU3wAoP8X77qU6JB0W6QlsccDIo7twQrQHBbVBfJ3rzPxdUEDayAJhNYXvbvu/
+	 dLFDyjG/TQzkUXb0OfjepHFjRAlLctC3CShjZt4wUi8WWlWAA1OTeCKoP4bK+ATkeU1ja
+	 LpTgcdo//HfwO3jYQpjbNS+nS9ciMJrzeYZaHQpv3yAzZg9QA3LcYw5mYTuAI9U5h5A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=aXgB9T4f;
+	arc=none smtp.remote-ip=47.88.81.193
+Received: from mail-m81193.netease.com (mail-m81193.netease.com [47.88.81.193])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC02606A333
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 07:31:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BC02606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6932D606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 07:32:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6932D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lOuCDhzR
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55e4d1d96fdso13495261cf.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 23:31:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796715115; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iQUVNjrnL8wer9izb7D/nnLkNpFG4mgY0jh/vqv2dmnrW3FjESfOixg05qDTf6m23p
-         AurO5NfT2z83SPOy2Se/TiN67UgMwb0hyvejJnoAkHUF0fyqH/HaITc7PjiJV7PG4y+h
-         9AnwWKKF8BqAviZmKxFu7vQ2w9YV4j7gCjiOJaAF9QdUSju/foyP5jpkK+u2sXD7kDBV
-         +41H9GuIIFxO5WlJWBig8uR44+AkR1xyiyjOku9S1tUU8rTacZVjLE5X/osJNdTstnIV
-         +wTiO7sJdiyVxwO5pi1xDZdOQ98CAEX/oboMnO9OwLx0RdMIU0f0iDnUn0+ZyN494TLH
-         Ncyg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=RWOPnqxLwd7K/8WR7jslSh/goYnadfkjdPwzimkA+Ns=;
-        fh=RsdDqxKeDVaIDRnjLTJBScOcIyvA2niDudK2DWSP74A=;
-        b=ldJy6BdFH6lSXd4EgalO5Agk9ZN/jJPbqeXGGpZfxse90Zdsj2FC1+SqEU3Mzm7S67
-         fBedO+KgMwUcemklizP2q9posNF33YVzJz8MgN4ae6Z1CpTClgm7CvxwkQv+TDF/hTpX
-         RpXt8+v/JxyJ7sbMYubvW2WfPINVzzKc7BSAiq6rPzM55ByDPSoD2uPbFAYwC8J+1daZ
-         XPCy24J0fv29AS3mtUxBJwvF1/6/ieP3Vd+DWGSz3v7NUR6LXK0qXo/GJ/7qipdCl3Bm
-         c4TfmF0/rVi34qr+cDFSlnNPvTyu3Q3k699pIZ3BNlDN8vC3aIct9Fza1vzy1BH5B/+Q
-         EL7w==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796715115; x=1797319915; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RWOPnqxLwd7K/8WR7jslSh/goYnadfkjdPwzimkA+Ns=;
-        b=lOuCDhzRtKo9dbc/lJh4aEjFGTp0SXJdr4OJkNn7u/f0FWJ93F9LwUiAt+VIj24Rda
-         jOAUlkquELFJnIBHL97YIUB+p655Q/i6nfZZnSZH1B+tsuYpLv9IZj5vJBA0HlnT/q0i
-         z6CPvi7w3XEHeNr9BphA3/M/8pm9aQ9hLJ6kz8Gx9kqKWYRsdCjMvHaA5+FC+zpBDdht
-         WV7/s4SysNsmPw9gqWL4lERn/UGRZt+Zzg4gq61nfu0M3Jl7duu7pHi+J/tpzw+Yoe5B
-         oFaPKVIccWWI/pbMDDNuVA1MPFqG0fcqJKikPrAuGNuCIF/K04klkiZoc317espCwtAj
-         Ac+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796715115; x=1797319915;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RWOPnqxLwd7K/8WR7jslSh/goYnadfkjdPwzimkA+Ns=;
-        b=eeepaeglWgNSEpPZ+i0vblumzVJy4vMPB9A3+xUq2Tc/5UkjilfwMjI3+PeYjrxLNQ
-         LHaWIV5kSuc+xu9OIT3hqMmkpX5s3esXfrHvfgu2oMsEnKaN2hw8LIJTZjWpZq7sCtMq
-         X7qF3TH3JLrmVVGPuFvc5NDsVVhm7p18hBocjZgsniFPVAmF1NCC36y2rX/eP/yoRU/M
-         40M/jx1tXF1n9CrcZjP+AjKClbgPJwzvo75m/uG+Wmchyy+t58grzCKbxkY7/wr3fo1g
-         AOiFBCGoy7cQGkZkE/kt+AC/v3PPZwZ+gNYsxwpKzqZR069eyOuqqFLXZkp8yHSblems
-         jakQ==
-X-Gm-Message-State: APuU4Z+JM8VhW1dkaidB1C+9kUeGTJGxPMJlGrOqwW2uS6quKUbxIwUd
-	GpNuE1Il9f4xeLhTR1qn6c6OU33UmdhSZhaxQb9bT/CR9r+kB5xe8+TIFWHMYpU8sJvC0PYWE3K
-	Ra+UE6f58KwpZF8AwXx9VGB5pKBrNU5bxUfsc
-X-Gm-Gg: AZFdTZdmTThXK/FYG4LvBjVbUV+gWHxaSQSW5QYNzHKW3T7p/ShMJInG+zTVeXPzuND
-	2/MUim/JkmyLECWeAzdeMA+QYAnOPI//HC/YYwKgmKYb83hhX0mERJOlHcp+WnXwGlz61zViJaw
-	qepypn6AKZ4sS2gOKmSrgv2cO5s9673KuBstLpm/p9auBCo+Ts1suyYjpJeJstPW2y4P3GOY6+X
-	HYhBTNsni8jHmCimMTYgXXaLwv6FmcUsf6Eo0/NgoUPhWw4dXNmczOYTT/p78wMIzkkQvUoX979
-	d7AeZgloRtXfFGw4vbH+xfpWL/SXlsvw1B8T7qInM6V20ctVxxUaW5q2TQp2Zo6iAB3vZo7hQAi
-	NZyBwgwmtQ+OXmS5dO6vS+TYM6mHk5cAohzGkIIUYw+FAJKH4jfCVpsuxsZBm0DpWwC8g7qo=
-X-Received: by 2002:a05:622a:248b:b0:55c:37c1:aef7 with SMTP id
- d75a77b69052e-55e38f9e864mr168737171cf.77.1796715115472; Mon, 07 Dec 2026
- 23:31:55 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=aXgB9T4f
+Received: from [127.0.0.1] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 701fb99ea;
+	Tue, 8 Dec 2026 15:31:58 +0800 (GMT+08:00)
+Message-ID: <ce6277c7-4fca-4ce9-b768-9873fbdcf6f9@rock-chips.com>
+Date: Tue, 8 Dec 2026 15:31:56 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,98 +48,309 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
- <20261207-t2n_bringup-v1-6-16d01baa330a@bp.renesas.com> <sashiko-outbox-254969@kernel.org>
-In-Reply-To: <sashiko-outbox-254969@kernel.org>
-From: Biju Das <biju.das.au@gmail.com>
-Date: Tue, 8 Dec 2026 07:31:43 +0000
-X-Gm-Features: Aa3M54rqFUKm_B34PB4Y3prvWrkQOZK360Q6YrRFZacWTwvJ587GQIlWAY1w8nY
-Message-ID: <CADT+UeDne0oqAd-bii-wzMXfHM5nomx5iZJ3LsnhDAqvq_YMog@mail.gmail.com>
-Subject: Re: [PATCH 6/8] clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support
-To: sashiko-reviews@lists.linux.dev, linux-renesas-soc@vger.kernel.org
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-serial@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
-	wsa+renesas@sang-engineering.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] drm/rockchip: vop2: Reset the AXI master after
+ detaching the IOMMU
+To: Chen-Yu Tsai <wenst@chromium.org>
+Cc: Simon Xue <xxm@rock-chips.com>,
+ Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
+ <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>, Tim Surber <me@timsurber.de>,
+ dri-devel@lists.freedesktop.org, sashiko-reviews@lists.linux.dev
+References: <20261207213828.842285-1-me@timsurber.de>
+ <sashiko-outbox-255253@kernel.org>
+ <CAGXv+5FfoYUn2VgTTT-YK0hxMXdLwxGv1gvPLPQk+tCYuM_gOw@mail.gmail.com>
+ <69b6fc54-e5c2-43e4-a8d3-13d4862cf563@rock-chips.com>
+ <CAGXv+5EkgKrm405e=h7h3MM50B4LY3KYLM_t0W2awBfikM4cPQ@mail.gmail.com>
+ <403385d4-317e-45ac-b785-9799845b4ba4@rock-chips.com>
+ <CAGXv+5FnL8HXNSmUSws6Lzzy0nMV8kj2Vs3yZ3EAh=ScmizCuQ@mail.gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <CAGXv+5FnL8HXNSmUSws6Lzzy0nMV8kj2Vs3yZ3EAh=ScmizCuQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa25491006d03a7kunmf42d8cf25c15c0
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGR8eVk9OGEweSUpLGkJLH1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
+	5LVUpLS1VKQktCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=aXgB9T4f5on2GqXeBi0PWQM+lkI7IE+oasYSWN+vIcDnyr/42nWGI3kEPhWtQjaSwXlRwOQykvTCRAgQQoNFTvtTPkrsalyJNLnc1g9aqjVLp68lYIFep7t/LWwC1Fukl1eFNVzk8gqzvh76XQxbzQgFE9SElBDSUzGo+7Ut1gc=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=wpFue8C73c/6PujKYxvXQf82KH6rfjH3Smspeq0Ow94=;
+	h=date:mime-version:subject:message-id:from;
 
-On Mon, Dec 7, 2026 at 8:04=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] clk: renesas: r9a07g076 lacks optional 0 Hz sciextclk
->   fallback
+On 12/8/2026 3:19 PM, Chen-Yu Tsai wrote:
+> Hi,
+> 
+> On Tue, Dec 8, 2026 at 3:54 PM Chaoyi Chen <chaoyi.chen@rock-chips.com> wrote:
+>>
+>> Hi Chen-Yu,
+>>
+>> On 12/8/2026 2:41 PM, Chen-Yu Tsai wrote:
+>>> On Tue, Dec 8, 2026 at 3:18 PM Chaoyi Chen <chaoyi.chen@rock-chips.com> wrote:
+>>>>
+>>>> Hi,
+>>>>
+>>>> On 12/8/2026 11:25 AM, Chen-Yu Tsai wrote:
+>>>>> On Tue, Dec 8, 2026 at 7:12 AM <sashiko-bot@kernel.org> wrote:
+>>>>>>
+>>>>>> Thank you for your contribution! Sashiko AI review found 2 potential
+>>>>>> issues to consider:
+>>>>>> - [High] drm/rockchip: vop2: AXI reset still races with PRIME IOMMU TLB
+>>>>>>   zaps
+>>>>>> - [Medium] drm/rockchip: vop2_disable() detaches IOMMU before resetting
+>>>>>>   AXI master
+>>>>>> --
+>>>>>>
+>>>>>> commit ebceebaf30f19a8c68728d80ba6f88bbd8afe86d
+>>>>>> Author: Tim Surber <me@timsurber.de>
+>>>>>>
+>>>>>> drm/rockchip: vop2: Reset the AXI master after detaching the IOMMU
+>>>>>>
+>>>>>> This commit reorders vop2_disable() so that rockchip_drm_dma_detach_device()
+>>>>>> runs before vop2_reset_assert_deassert() on vop2->axi_rst.
+>>>>>>
+>>>>>>> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+>>>>>>> index 76d151b8bc52b..539181570127f 100644
+>>>>>>> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+>>>>>>> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+>>>>>>> @@ -973,10 +973,11 @@ static int vop2_enable(struct vop2 *vop2)
+>>>>>>>
+>>>>>>>  static void vop2_disable(struct vop2 *vop2)
+>>>>>>>  {
+>>>>>>> -     vop2_reset_assert_deassert(vop2, vop2->axi_rst);
+>>>>>>> -
+>>>>>>>       rockchip_drm_dma_detach_device(vop2->drm, vop2->dev);
+>>>>>>>
+>>>>>>> +     /* Resetting with the IOMMU still attached can hang the SoC */
+>>>>>>> +     vop2_reset_assert_deassert(vop2, vop2->axi_rst);
+>>>>>>
+>>>>>> [Severity: High]
+>>>>>> Does detaching from private->domain still leave the IOMMU active during the
+>>>>>> AXI reset for PRIME buffers?
+>>>>>
+>>>>> So I think the bigger questions are:
+>>>>>
+>>>>> - Does the AXI reset also reset the IOMMU?
+>>>>
+>>>> Yes, it will.
+>>>
+>>> Bummer.
+>>>
+>>>>>
+>>>>> - Do we need to keep the dynamic IOMMU attach/detach for vop2?
+>>>>>
+>>>>> AFAIK the dynamic attach and detach was added at the time for vop because
+>>>>> the IOMMUs lacked control of the shared clocks (and power domains). That
+>>>>> is not true for vop2, so perhaps we could just drop the code around it?
+>>>>>
+>>>>
+>>>> Could you please provide more background information?
+>>>
+>>> My understanding is that when VOP MMU was added initially on RK3288 in
+>>> v3.19, it lacked associated clocks. The clocks were later added in v4.18.
+>>> Meanwhile, the VOP driver was added in v3.19 and DT enabled in v4.0.
+>>>
+>>> For the IOMMU to work correctly its clocks need to be enabled for any
+>>> IOMMU maintenance operations. There is also a large comment above
+>>> rockchip_drm_dma_attach_device() in vop_enable():
+>>>
+>>> /*
+>>>  * Slave iommu shares power, irq and clock with vop.  It was associated
+>>>  * automatically with this master device via common driver code.
+>>>  * Now that we have enabled the clock we attach it to the shared drm
+>>>  * mapping.
+>>>  */
+>>>
+>>> OOTH, when vop2 was added, all the IOMMUs had clocks described. Only
+>>> catch was RK356x on which the IOMMU initially was missing its power
+>>> domain, but that caused a hang and was fixed, and the fix was backported.
+>>> So I think vop2 doesn't really need dynamic attach/detach. But the AXI
+>>> reset complicates things.
+>>>
+>>>>> And all the IOMMU clocks for vop platforms missing were added in v4.18 in
+>>>>> 2018. Maybe we could revisit the mechanism? It makes adopting GEM DMA
+>>>>> helpers in the Rockchip DRM driver very complicated if not impractical.
+>>>>>
+>>>>
+>>>> Could you be more specific? Does this imply that the private domain
+>>>> should be removed?
+>>>
+>>> The recent rework of 32-bit ARM DMA API [1] should allow the driver to
+>>> just attach all vops to the same domain (probably the one on the first
+>>> vop), instead of using a private domain. Then the standard dma alloc
+>>> API could be used, instead of the custom allocator and iova mapping it
+>>> currently has. In short, the driver could switch to GEM DMA helpers
+>>> and drop a lot of custom code. (It's probably doable now, following
+>>> the pattern of the exynos driver, but the API rework makes it simpler.)
+>>>
+>>> But if the driver needs to manage the clocks around IOMMU operations,
+>>> it just gets messy. I haven't really mapped out what a workaround would
+>>> look like yet.
+>>>
+>>>
+>>> ChenYu
+>>>
+>>> [1] https://lore.kernel.org/all/20261118-b4-arm32-iommu-dma-cookie-v4-0-0c5561288e22@nvidia.com/
+>>>
+>>
+>> Thank you very much for sharing this information. We've actually been
+>> running into some issues with the private domain recently as well[2].
+>> Once we're able to migrate to the default domain, I think the problem
+>> will be resolved. :)
+> 
+> The following is from my coding agent, which I had already asked it to
+> dig into refactoring the rockchip drm driver. I believe what it drafted
+> makes sense, but I have not verified all the code paths.
+> 
+> 
+> Right — with a default domain, once rockchip-iommu implements
+> .get_resv_regions, the IOMMU core handles reserved-memory / direct
+> regions automatically without the DRM driver having to duplicate any
+> of that logic.
+> 
+> Note though that moving to the default domain won't by itself solve the
+> RK3588 axi_rst issue in this thread. Since SRST_A_VOP resets vop_mmu as
+> well, pulsing axi_rst while vop_mmu is still runtime-active can still
+> race with concurrent DMA unmaps / rk_iommu_zap_iova() on the default
+> domain (just like the PRIME race Sashiko pointed out), and on a quick
+> disable->enable modeset where vop_mmu's async runtime suspend hasn't
+> completed yet, vop_mmu could also be left unprogrammed after the reset.
 
+Yes, what the agent said is basically correct. Since VOP and MMU are
+both active at this point, it is also easy to skip the AXI reset.
 
-> - [Medium] clk: renesas: r9a07g076: sci1async mux bypasses DT
->   clock-names for sciextclk
-> - [Low] clk: renesas: r9a07g076_cpg_mssr_info missing __initconst
->   annotation
-> --
->
-> commit 8dd3473645aa760659e5b9da2a1041879739a699
-> Author: Biju Das <biju.das.jz@bp.renesas.com>
->
-> clk: renesas: Add RZ/T2N (R9A07G076) CGC/CLMA support
->
-> This commit adds the r9a07g076-cgc-clma clock driver and wires up the
-> RZ/T2N MSTP and MRCR register layout in renesas-cpg-mssr for the Renesas
-> RZ/T2N (R9A07G076) SoC.
->
-> > clocks and the SCI1 asynchronous clock mux. SCIEXTCLK is optional. If
-> > the board doesn't provide it, a 0 Hz fixed clock is registered so the
-> > mux still has all its parents.
->
-> [Severity: Medium]
-> Does the driver actually register a 0 Hz fallback clock when sciextclk is
-> omitted?
+In other words, this scenario does not actually involve a reset. 
+And I think you are more concerned about what should be done if a reset occurs.
 
+> 
+>> Btw can we also make multiple devices get the same default domain on arm64
+>> or other platforms?
+> 
+> Yes, (assuming you mean across multiple devices on different IOMMUs,)
+> there are two ways to do this:
+> 
+> 1. In the DRM driver (like drivers/gpu/drm/exynos/exynos_drm_dma.c does):
+>    keep the core-owned default domain on the first IOMMU-backed VOP via
+>    iommu_get_domain_for_dev(dev0), set drm_dev_set_dma_dev(drm, dev0)
+>    for allocations, and attach any remaining VOPs to that same domain
+>    with iommu_attach_device(domain, devN) (detaching on unbind).
+> 
+>    (me) This part I have verified as I am working on the exynos driver
+>         on and off to convert it to GEM DMA helpers.)
+> 
+>    This already works on arm64 (CONFIG_IOMMU_DMA) today without touching
+>    rockchip-iommu, and will work the same way on arm32 once Mikko's
+>    series [1] lands. The one caveat for [2] on dual-VOP SoCs (RK3288,
+>    PX30, RK3399) is that iommu_attach_device() won't automatically merge
+>    devN's reserved regions into dev0's default domain. (Single-VOP /
+>    VOP2 SoCs only have one vop_mmu, so they don't hit this.)
+> 
+>    (me) In the exynos driver it currently has a separate code path for
+>         detaching the 32-bit ARM IOMMU domain, but after it is detached
+>         it works the same. You can check drm_iommu_attach_device() in
+>         drivers/gpu/drm/exynos/exynos_drm_dma.c
+> 
+> 2. In the IOMMU driver (like mtk_iommu or tegra-smmu):
+>    have .device_group return the same iommu_group for the VOPs that
+>    should share an address space. Then the IOMMU core gives them one
+>    shared default domain automatically and merges reserved regions from
+>    all devices in the group.
+> 
+>    On Rockchip that's a bit more involved because vopb_mmu and vopl_mmu
+>    are separate rk_iommu platform devices rather than one shared IOMMU
+>    instance, and on arm32 multi-device IOMMU groups also depend on [1]
+>    before they work with CONFIG_ARM_DMA_USE_IOMMU.
+> 
+>    (me) I think for older chips with one IOMMU per VOP, this would be
+>         a bit more ugly, since you would need to track multiple IOMMU
+>         instances in the IOMMU driver to be able to put them in the
+>         same group.
+> 
+> (One small behavioral difference to keep in mind either way: with
+> default domains, booting with iommu.passthrough=1 puts the VOP on the
+> identity domain and falls back to contiguous DMA allocations, whereas a
+> private paging domain keeps translating.)
+> 
+> 
+> (me)
+> If you meant multiple devices on the same IOMMU, I believe using
+> generic_single_device_group(), which rockchip-iommu already does, gives you
+> that.
+> 
+> Hope this helps.
+>
 
-SoC dtsi by default adds 0HZ fallback. see patch#7.
+That's very insightful. Thank you!
 
->
-> [ ... ]
->
-> > diff --git a/drivers/clk/renesas/r9a07g076-cgc-clma.c b/drivers/clk/ren=
-esas/r9a07g076-cgc-clma.c
-> > new file mode 100644
-> > index 0000000000000..5ca732b199037
-> > --- /dev/null
-> > +++ b/drivers/clk/renesas/r9a07g076-cgc-clma.c
->
-> [ ... ]
->
-> > +/* 75 MHz, 80 MHz, 96 MHz or the external SCIEXTCLK (up to 20 MHz) */
-> > +static const char * const sel_sciasync[] =3D {
-> > +     ".pll4d32", ".pll1d20", ".pll4d25", "sciextclk"
-> > +};
-> > +
-> > +static const struct cpg_core_clk r9a07g076_core_clks[] __initconst =3D=
- {
-> > +     /* External Clock Inputs */
-> > +     DEF_INPUT("extal", CLK_EXTAL),
-> > +     DEF_INPUT("sciextclk", CLK_SCIEXTCLK),
->
-> [ ... ]
->
-> > +     DEF_MUX(".sci1async", CLK_SCI1ASYNC, SELSCI1ASYNC,
-> > +             sel_sciasync, ARRAY_SIZE(sel_sciasync), 0),
->
-> [Severity: Medium]
-> Does .sci1async bypass the DT clock-names lookup for sciextclk?
+> 
+> ChenYu
+> 
+> 
+>> [2]: https://lore.kernel.org/all/20261204102757.47697-4-pavone.lawyer@gmail.com/
+>>
+>>>>>
+>>>>> Thanks
+>>>>> ChenYu
+>>>>>
+>>>>>> On ARM64 with CONFIG_IOMMU_DMA, iommu_detach_device() re-attaches vop2->dev
+>>>>>> to group->default_domain via __iommu_group_set_core_domain().  Because
+>>>>>> pm_runtime_put_sync() has not run yet, rk_iommu_attach_device() adds
+>>>>>> vop_mmu to group->default_domain and calls rk_iommu_enable().
+>>>>>>
+>>>>>> Meanwhile, rockchip_drm_dma_init_device() sets drm_dev->dma_dev to vop2->dev,
+>>>>>> so PRIME dma-buf import and teardown map and unmap on group->default_domain
+>>>>>> without holding vop2->vop2_lock:
+>>>>>>
+>>>>>> CPU0                             CPU1
+>>>>>> vop2_disable()
+>>>>>>   rockchip_drm_dma_detach_device()
+>>>>>>     iommu_detach_device()
+>>>>>>       rk_iommu_attach_device()
+>>>>>>         rk_iommu_enable()
+>>>>>>   vop2_reset_assert_deassert()
+>>>>>>     reset_control_assert()
+>>>>>>                                  rockchip_gem_free_object()
+>>>>>>                                    drm_prime_gem_destroy()
+>>>>>>                                      dma_unmap_sgtable()
+>>>>>>                                        rk_iommu_zap_iova()  <-- SoC hang
+>>>>>>     reset_control_deassert()
+>>>>>>
+>>>>>> When a compositor frees PRIME-imported buffers while the display is
+>>>>>> disabled, rk_iommu_zap_iova() can still write RK_MMU_ZAP_ONE_LINE to
+>>>>>> vop_mmu while axi_rst is asserted, causing the same RK3588 hard hang.
+>>>>>> The new comment saying the IOMMU is detached is also inaccurate on ARM64.
+>>>>>>
+>>>>>> [Severity: Medium]
+>>>>>> Can detaching the IOMMU before asserting axi_rst expose untranslated DMA
+>>>>>> reads if standby times out?
+>>>>>>
+>>>>>> If wait_for_completion_timeout() on vp->dsp_hold_completion times out in
+>>>>>> vop2_crtc_atomic_disable() (such as after an IOMMU page fault, which commit
+>>>>>> 67a391e50271 ("drm/rockchip: vop2: Reset AXI and DCLK to improve robustness")
+>>>>>> used axi_rst to recover from), vop2_disable() still runs with aclk enabled.
+>>>>>>
+>>>>>> rockchip_drm_dma_detach_device() runs rk_iommu_disable(), which ignores
+>>>>>> stall timeouts, disables paging, clears RK_MMU_DTE_ADDR, and releases stall
+>>>>>> before axi_rst runs.  Any wedged AXI read using an IOVA can then hit
+>>>>>> untranslated addresses or fail rk_iommu_enable() with a WARN_ON().
+>>>>>>
+>>>>>> --
+>>>>>> Sashiko AI review · https://sashiko.dev/#/patchset/20261207213828.842285-1-me@timsurber.de?part=1
+>>>>>
+>>>>
+>>>> --
+>>>> Best,
+>>>> Chaoyi
+>>>
+>>
+>> --
+>> Best,
+>> Chaoyi
+> 
 
-Clock binding defines this clock and is ABI, moreover 0HZ fallback
-clock defined in
-SoC dtsi.
-
-> [ ... ]
->
-> > +const struct cpg_mssr_info r9a07g076_cpg_mssr_info =3D {
->
-> [Severity: Low]
-> Should r9a07g076_cpg_mssr_info be marked __initconst?
-
-Will add  __initconst
-
-Cheers,
-Biju
+-- 
+Best, 
+Chaoyi
