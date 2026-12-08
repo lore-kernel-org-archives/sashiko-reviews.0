@@ -1,97 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796700339;
-	b=oL7h1MAorpz9J0kwPXh2vXlYnZN+FNhmjLwUvLvGPWtzIkkPD2FjamEJ56Od5Qb2D7c8
-	 h1mROpKw5JIYHinqcfmxa67fzpbed8PKMFHIGyEy5QVMSv22Nwjy5SwfZ/sJR8dVEjQeE
-	 3A4s0LkbnB8nzmwjFVO8PLfXCfmT5iFDbJKp1Nd6BSXTBMcrqtmBiZTxads51QpEt+RIY
-	 pvl0/7G1QbRMpUrmeaos9pm6BLQxdi0rYAo1+xyF5eYzIkJcfhylz6TKj60QUxcmM+xSH
-	 NDiIMHoTjZZurjJQU9JKBU4DflIxzUZP+37LPvdIDZPG8vTlZUTVymJdQbaLY++N5wA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796700339;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796700502;
+	b=cBlTlI8DUfV1RTp4FWFCh1AfLVY96Cn+Ns7D2MkjoQLUmqdySg+aEzEfVGWVUiG/fpS/
+	 P3icXxErGn4tz5WqiL+zBIjas09pspAoKydy+98yOS5VvP4KAgPjwD6LVnrdKkNu8HMta
+	 qU3bHcYCZ8BMtt+XvuLNeVXCN0ZxVNxJH3Lh6JfkXEweELuXmpwCtzOheaGUql8r9UPy3
+	 H9yh6mppEVODEj8Y6X4UV74BnhW3C5uQDJPkQwoJWZ/H0GqZzIj+R4dBY4v3YQohUK0q4
+	 KmPOsHnYVhDht13VoxmBW/LxBo5LpxrlX87TNAjgkctV3JaJzL2+K7iDHmMKGtBA4ug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796700502;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9O1urhbxNfpJ+ivfkkZeI9Lwmpj3oc/jlbCp9/60qT4=;
-	b=bImKEeOBK/Q9Be5xEnC5DrnkKs3vZOnUcAaSJloeDJejpQ5+dtkYWZ8VfyaoU0Co3DOe
-	 u6CRYnpa8wkrAPfaFepd6IpUem2R8Vr0WKN6VWRr8fdMkE75C+gJJPPVyTrt9W6H3z00o
-	 QqYxst7Uy6a/zczS8mxJJBkRoU9j+g7ZdM+7dNiLtpz1Owm0BGJYntHBlZCsUqfOv0LHQ
-	 WjRcUk3OcVA4m3cD9LJPGbx2coGD6UMAd4/lCRigSLUGm/pUDI1nyzL9eU293UQh8QBS8
-	 SO1UijEiJqN+izWk0RvZ2tp0EEp0Bn1NBjcDK7zVV5xDU+BxcUVouQc9dCiDXLkBtIw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CfsdCmbQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=w8cB+ZfB4zVg+5YLUytX7rq0Mf9gH8dW6FRpDL0bpnw=;
+	b=ugo/yXDERa1+PhQO4KlYlcB8tTCK7Ccb39fjyIBQ+5V+Ok2Z5PEqKVRQh3lSJoyx9pt6
+	 lqTnmj9NmgzXqaFi3r7WTAtdFIeUID4jUPix/sceAUffLsWZo2o7ikk4SxG7pYdtw8TI+
+	 O78t9Uj6mReo/dENKePOGMN4uqjbpjFbqaqniH459iMsJJ8jNbDQSfThplDPeC6UBtEv5
+	 P2zBseuGSopJMKu2FoQRRHtlFBTlSn7dkw1SacSa/0pzcB4quZxE0Hdp1L81jhfkeZKen
+	 jDpBBKFmIeOOCey5cniF8dVt+UvPqfMM3/QLhK/hGy7zqxXWte2V/umz7WxJ8az76rA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DyRTLEWI;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE21606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 03:25:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACE21606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 431F9606A32D
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 03:28:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 431F9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=CfsdCmbQ
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67db6d4054eso3698600d50.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 19:25:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796700337; cv=none;
-        d=google.com; s=arc-20260327;
-        b=q2xXsJcc0ypBJ6vAT0RqMvycl9E8E9Nm1EW04HgVcyuFOvMwTeH0/3tyn37vFilCP5
-         StqU+dxPiVAaj6PM7Vpuc5jDcqSFnesiVYiO6GNy0JUa6zu/VeHXQrm7wailaholMwKS
-         BuuH1C9ivYnF6o6aSFVjGhzPTkhcqAia+4puica+zyx+tH4tJ+/WCW509HHI4PuJaaA7
-         a0d5wh0Kd0mKbenecNikAbu8jgimYsDyVqtsG8FYqbmOF2gAK2/I8RZbXjGn5OWajgKl
-         GrRVxKM/H/MXkCLVioPRMSkLsYbFsMXVJEG0ieZC1Dbi8q/0JgTJK/yCRfFoXRtb5D9a
-         /WOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9O1urhbxNfpJ+ivfkkZeI9Lwmpj3oc/jlbCp9/60qT4=;
-        fh=IbawaD5SVRxb6uIJImvVIlS2ydWBgWkx3DxEy4ksODI=;
-        b=PCEBv0Kpcg/dkAo0lEHYEfsCns8aIw6wa2A1+LXA8oyjXhFqXQ5nuWrFvpup5WcIge
-         LKxVnQfW3om7IOnMzV3Kpbu/u2CLpmmLc5/WGzg0YaVUoUIXsNwlu7eiqR4XI71tAtJb
-         BXzworsxOtsbdw1WjJ8TtkVJujGGcYsFh/xj7X5pmOCNIa5KndEavrmu/LfFK584//2g
-         E9tvICHCcJzuWgHMoKjY6RVaEIyth+2j2jLyVKos4KBanYohr2CP9XMHxUZvjCVguQ4F
-         3Q0Ohc2Vpk+GSZnzPRmtUG+le6tCYoL1+/RUk5l/El4KKv5iSQD9AFkhivxR/HgwDCXp
-         YywQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796700337; x=1797305137; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9O1urhbxNfpJ+ivfkkZeI9Lwmpj3oc/jlbCp9/60qT4=;
-        b=CfsdCmbQwWEqR8grcmVGwcW/cYusifN1Bvihp5k8mDVXAtG6WslLYybn3ia3qwsHVq
-         YnzNIp4z6Fuf6UypqSACEva635l9ZteINTa3XtA+q1qUy4uBmGk2nOhk3qiAB6YYqr5E
-         itxfe804Me0wdtOfOor6pJcTfQ6GqLDVoQlos=
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DyRTLEWI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796700501;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=w8cB+ZfB4zVg+5YLUytX7rq0Mf9gH8dW6FRpDL0bpnw=;
+	b=DyRTLEWIv2XPHSg1y7hZQvbQC4h1tINMQwLTNaF1L4Xyrzby3y8RKoac6Tirsp/jA0OPkx
+	JI1uPXFswYqdDIEwEI6Lz1JinqJr0xV4gzSWSzoACXZ4mGbvpJO9RGRVUNM3BmBhS1AClX
+	Wfa9wQl81ef+A3Qu6f5wfRdTzGBtTP4=
+X-MC-Rep: binary re single
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-361-jxHQqQDcP76GoP7aCVv0VA-1; Tue, 8 Dec 2026 03:28:19 +0000
+X-MC-Unique: jxHQqQDcP76GoP7aCVv0VA-1
+X-Mimecast-MFC-AGG-ID: jxHQqQDcP76GoP7aCVv0VA_1796700498
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4db89ee9994so663650f8f.2
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 19:28:19 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796700337; x=1797305137;
+        d=1e100.net; s=20260707; t=1796700498; x=1797305298;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9O1urhbxNfpJ+ivfkkZeI9Lwmpj3oc/jlbCp9/60qT4=;
-        b=rn3qww32q67tDnKSuMgzeduwiPYCu/1M4LrVRrsKdzwVuAra6hg5gqMkTmcwdbCQU3
-         wgevnxlSP8TvX006D6te2dInBExzjVZc+U8IBlgKQvISuk0eBQY+0FJ0n1DewqERVmL7
-         ibHaonmq5T4hBqBZNeRsGLvpFz6SWag3PV3C/qWOfssT8D8xradCN3LNRYAbLmrZQEtd
-         R/oxY1bsfMeIH5EVLWvgDrVOtcfUgjdto3fVyqpiCJ7i4IQEi+ZKlYigMmFEOhTKNqfu
-         GZrsLSBjvzrAf+i6uLEy8W/dXivEJP8Y+/84E/S1F+tCPkA3uLzAts8EPBxHFU3d0Kxj
-         Mieg==
-X-Forwarded-Encrypted: i=1; AL+hErHnVHg6OVWw/GRvCZKEU0upb0bMM/VzOyYxX4/1cdaNFveEYyv957p0rPRGk0r+jHzw6O0Z4Z+hbjF9ypFa6mE=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEP7WblI+RHgcXSjStCjZ9PUeYE9oRfhfzP88ZDPiruUBOK71Am
-	MKOdJxRjn5hjHXBe/6H4mrrYt3DdtSs4cx7+hErufcFkuckkCXOWl84xAPs4LbVhyOq5sFz0INP
-	2Oxrp8IV7TZ4WUpTsvqE6ahbfZxt81uRAIBQY8LlE
-X-Gm-Gg: AZFdTZfwv3P3hm8ApSR0r3fUWcZ1IV9lSE7eahL8SdMOX1gJ7/UJQySfiFw6DZTIPMp
-	ziadkmsicc06xNHt2yO5v5leJRTT4o38xwLP0tdfTAzcu0WtRxBAhVP0KaGMA/U2FgZkR2d42ma
-	KeiIbKsHebesgWiygx3w5gqjhpIN2407012NYEykis1b0ajN1HNMApJfNtnrVqhl7S9XkXYfuCg
-	zN3Doo5VqNAB6iuenw+JlZmfZNDj1ubq23RKIu3gBDuSKLIwwVcI/pksHsola5qfTKpQ3tTLSVT
-	hmoSwu7zX/QC5drXo/2IInj4mO8Nj5fFeNCavW+LtMA8AAx/Y0ZNVURPP/AjFZULV0Jy//BOyE2
-	Kn8JUFi86ve/PFxC4ppTMZOB5XT5pIXZ9JNizvc0rlNNaxfFRufeVRuvnVXM6
-X-Received: by 2002:a05:690e:4792:20b0:67e:a0c1:4aea with SMTP id
- 956f58d0204a3-67f724261a3mr3950996d50.78.1796700337595; Mon, 07 Dec 2026
- 19:25:37 -0800 (PST)
+        bh=w8cB+ZfB4zVg+5YLUytX7rq0Mf9gH8dW6FRpDL0bpnw=;
+        b=Zm+W22GnFsdaVWSjhP0rCsc7lAuzN/uuam0YLLThmkGiS2vY9hvMWUUitzbwNNq3rd
+         T3CaW8O4iF4HprKTNFm7gfw0F0TIg/l07yS3BcGWO3T10DNzufRY3hzBfk/r0cxumda3
+         MruTmkxyx3tEHtlfuqU6XuZyD2p3EeqiVrpr2T3tVES+MNJPAZ5QwgmUUA5LqFjGLoWn
+         5K7zj4WCFQA+Qfw6MBEv3Hd6p4iFy8f5l7kH8bfBL6uSxelQ9pOZkzih1cL+wwFR82u/
+         vngjMGMG9c4gmAnkyqvj/7NSwZIvQ7Zle3t8S/aI2fDFKYcu8PjJmYb5wJNDjCmulFQu
+         wyNg==
+X-Forwarded-Encrypted: i=1; AL+hErH7+zcqLMhsWNrdF8rpcE1M7LHbQV9xQY/8ZQoUq33hXJJy3JLUhOrC8teyMezgl0wUGy4OjcIcw6ItaSSwsU8=@lists.linux.dev
+X-Gm-Message-State: AB4q+uG99I4XAdsknqYyDsyqqLtyV1LLiALK8EOl7ed+lqLZN/yqOJTk
+	wP08ycazh54M/CRx8UXaHfoY6oatiNTtOU0kP8S2NOdsRhVilSC+tIExX7dbJaHcwFhDs5cP9j2
+	G92zER+KoKTlLa6vBQXOYmQwzKAs5w8G3oTIXde5aHJJ5sqYQaqRbQkvm92VeD2IGACWj1KfUOU
+	p50XVOJ92I0XVJZLCAPfCOCIdIFLt6Sjtwe3YIdn2RJUER
+X-Gm-Gg: AZFdTZcblvSaAehK+WnqHlOUwhT5fZr4v+0N9e8Xasuvki24pS4XnEThgbNXW+Bm8CZ
+	8Fmo6asq60NZUJeo5adhBvhgKfdsIyqJc7h/6oJIwSBXusPE+uOkUOnosSm599V5qUz7BuaMrYc
+	hPvqHxWOnN/GgbL9j7Yw0+D/X03o23Y3vc6BOkQ0WXB2nNSNl0uSfy39g+E1V6FYEdlW9qurhgX
+	dl44cSmXfvZRZ2oig==
+X-Received: by 2002:a05:6000:4716:b0:4ab:7c3:105 with SMTP id ffacd0b85a97d-4d1e974e017mr26703255f8f.22.1796700498069;
+        Mon, 07 Dec 2026 19:28:18 -0800 (PST)
+X-Received: by 2002:a05:6000:4716:b0:4ab:7c3:105 with SMTP id
+ ffacd0b85a97d-4d1e974e017mr26703238f8f.22.1796700497727; Mon, 07 Dec 2026
+ 19:28:17 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -101,129 +92,264 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207213828.842285-1-me@timsurber.de> <sashiko-outbox-255253@kernel.org>
-In-Reply-To: <sashiko-outbox-255253@kernel.org>
-From: Chen-Yu Tsai <wenst@chromium.org>
-Date: Tue, 8 Dec 2026 12:25:26 +0900
-X-Gm-Features: Aa3M54plfvfUeaYmxOveYuDbxbVOE0GMLyTsmgkuxRR_0d_8PrOjdRYKu0m4XOg
-Message-ID: <CAGXv+5FfoYUn2VgTTT-YK0hxMXdLwxGv1gvPLPQk+tCYuM_gOw@mail.gmail.com>
-Subject: Re: [PATCH v3] drm/rockchip: vop2: Reset the AXI master after
- detaching the IOMMU
-To: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
-	Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
-	Damon Ding <damon.ding@rock-chips.com>
-Cc: Tim Surber <me@timsurber.de>, dri-devel@lists.freedesktop.org, 
+References: <20261125233020.1380594-9-vitorhg20080@gmail.com> <20261127161823.131126-1-vitorhg20080@gmail.com>
+In-Reply-To: <20261127161823.131126-1-vitorhg20080@gmail.com>
+From: Jesse Taube <jtaubepe@redhat.com>
+Date: Mon, 7 Dec 2026 22:28:06 -0500
+X-Gm-Features: Aa3M54pIxzyiJFO4-bDlZcEE8ttmr5reSnl0Yv1bbSMjZ5rUnrXJLURJbvweltE
+Message-ID: <CADRr4bdLsu0QWGNzW3XNToY0N4zZT=gp-Ru+zs2Wmi1vOPuFJw@mail.gmail.com>
+Subject: Re: [PATCH RFC v2] clocksource/drivers/timer-clint: Add Espressif
+ ESP32-P4 support
+To: =?UTF-8?Q?V=C3=ADtor_Hugo_Silva?= <vitorhg20080@gmail.com>
+Cc: linux-riscv@lists.infradead.org, daniel.lezcano@kernel.org, 
+	tglx@kernel.org, linux-kernel@vger.kernel.org, 
 	sashiko-reviews@lists.linux.dev
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 2Sd5k4Xe5hmMwnYNDOAOh2o8sSWDBmaWQfyrGTxHErY_1796700498
+X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 8, 2026 at 7:12=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+On Fri, Nov 27, 2026 at 11:19=E2=80=AFAM V=C3=ADtor Hugo Silva
+<vitorhg20080@gmail.com> wrote:
 >
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] drm/rockchip: vop2: AXI reset still races with PRIME IOMMU TLB
->   zaps
-> - [Medium] drm/rockchip: vop2_disable() detaches IOMMU before resetting
->   AXI master
-> --
+> The ESP32-P4 delivers machine-mode timer interrupts through the CLIC.
+> Select the ESP32-P4 handling by compatible string, parse the two-cell
+> interrupt specifier and clear the timer interrupt through mtimecmp.
 >
-> commit ebceebaf30f19a8c68728d80ba6f88bbd8afe86d
-> Author: Tim Surber <me@timsurber.de>
+> Program mtimecmp with three 32-bit writes to prevent an intermediate
+> compare value from triggering an early interrupt on RV32.
 >
-> drm/rockchip: vop2: Reset the AXI master after detaching the IOMMU
+> Enable the ESP32-P4 mtime counter before registering the clocksource
+> so it can be used even if firmware stopped it.
 >
-> This commit reorders vop2_disable() so that rockchip_drm_dma_detach_devic=
-e()
-> runs before vop2_reset_assert_deassert() on vop2->axi_rst.
+> Require CONFIG_RISCV_ESP32P4_CLIC for the ESP32-P4 compatible. The CLIC
+> driver in this series supports a single hart, so this path leaves the
+> software interrupt masked. Other CLINT compatibles retain their
+> existing IPI setup.
 >
-> > diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu=
-/drm/rockchip/rockchip_drm_vop2.c
-> > index 76d151b8bc52b..539181570127f 100644
-> > --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-> > +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-> > @@ -973,10 +973,11 @@ static int vop2_enable(struct vop2 *vop2)
-> >
-> >  static void vop2_disable(struct vop2 *vop2)
-> >  {
-> > -     vop2_reset_assert_deassert(vop2, vop2->axi_rst);
-> > -
-> >       rockchip_drm_dma_detach_device(vop2->drm, vop2->dev);
-> >
-> > +     /* Resetting with the IOMMU still attached can hang the SoC */
-> > +     vop2_reset_assert_deassert(vop2, vop2->axi_rst);
+> Tested on a Waveshare ESP32-P4-Module-DEV-KIT. Verified CLINT
+> clocksource selection and delivery of timer interrupts.
 >
-> [Severity: High]
-> Does detaching from private->domain still leave the IOMMU active during t=
-he
-> AXI reset for PRIME buffers?
+> AI assisted with driver development.
+>
+> Signed-off-by: V=C3=ADtor Hugo Silva <vitorhg20080@gmail.com>
+> ---
+> Changes in v2:
 
-So I think the bigger questions are:
+When sending a V2 you need to send the whole set again, and it is
+recommended to wait at
+least a week before another  version unless you messed up in the
+sending process.
+I'm working on using csrs for the clocksource; I recommend continuing
+ontop of that.
+Here is the link:
+https://patchwork.kernel.org/project/linux-riscv/patch/20260625134752.31079=
+59-1-jtaubepe@redhat.com/
 
-- Does the AXI reset also reset the IOMMU?
+I'm interested in this project and would also like it to be merged.
+You will need someone to test it
+I can do that, but there is no bootloader shared. Some direction on
+how to get the kernel booted would be nice.
+I would also recommend making a buildroot external package.
+Something like this
+https://github.com/Mr-Bossman/dbtr-buildroot
+or this one
+https://github.com/Mr-Bossman/pi-pico2-linux
 
-- Do we need to keep the dynamic IOMMU attach/detach for vop2?
+Some of these patches are rather large and touch core RISC-V code
+anything that touches boot
+Code that touches boot code, particularly patches 1, 2 and 15 should be cha=
+nged.
+For [RFC,10/19] serial: esp32: Restore the ESP32 UART driver use the
+git revert command
+to generate a revert or in this case a restore commit.
 
-AFAIK the dynamic attach and detach was added at the time for vop because
-the IOMMUs lacked control of the shared clocks (and power domains). That
-is not true for vop2, so perhaps we could just drop the code around it?
+The series should also have a cover letter.
 
-And all the IOMMU clocks for vop platforms missing were added in v4.18 in
-2018. Maybe we could revisit the mechanism? It makes adopting GEM DMA
-helpers in the Rockchip DRM driver very complicated if not impractical.
+Looking forward to V3
 
+Thanks,
+Jesse Taube
 
-Thanks
-ChenYu
-
-> On ARM64 with CONFIG_IOMMU_DMA, iommu_detach_device() re-attaches vop2->d=
-ev
-> to group->default_domain via __iommu_group_set_core_domain().  Because
-> pm_runtime_put_sync() has not run yet, rk_iommu_attach_device() adds
-> vop_mmu to group->default_domain and calls rk_iommu_enable().
+> - Require the ESP32-P4 CLIC configuration before probing the ESP32-P4 CLI=
+NT.
+> - Explain why the single-hart CLIC path leaves the software IRQ masked.
+> - Compile-tested with RV32 NOMMU, both with ESP32-P4 CLIC and with
+>   generic M-mode SMP.
 >
-> Meanwhile, rockchip_drm_dma_init_device() sets drm_dev->dma_dev to vop2->=
-dev,
-> so PRIME dma-buf import and teardown map and unmap on group->default_doma=
-in
-> without holding vop2->vop2_lock:
+> This replaces patch 8/19 from v1 and uses the CLIC support introduced
+> earlier in that series.
+> v1: https://lore.kernel.org/all/20261125233020.1380594-9-vitorhg20080@gma=
+il.com/
 >
-> CPU0                             CPU1
-> vop2_disable()
->   rockchip_drm_dma_detach_device()
->     iommu_detach_device()
->       rk_iommu_attach_device()
->         rk_iommu_enable()
->   vop2_reset_assert_deassert()
->     reset_control_assert()
->                                  rockchip_gem_free_object()
->                                    drm_prime_gem_destroy()
->                                      dma_unmap_sgtable()
->                                        rk_iommu_zap_iova()  <-- SoC hang
->     reset_control_deassert()
+>  drivers/clocksource/timer-clint.c | 61 +++++++++++++++++++++++++++++--
+>  1 file changed, 57 insertions(+), 4 deletions(-)
 >
-> When a compositor frees PRIME-imported buffers while the display is
-> disabled, rk_iommu_zap_iova() can still write RK_MMU_ZAP_ONE_LINE to
-> vop_mmu while axi_rst is asserted, causing the same RK3588 hard hang.
-> The new comment saying the IOMMU is detached is also inaccurate on ARM64.
+> diff --git a/drivers/clocksource/timer-clint.c b/drivers/clocksource/time=
+r-clint.c
+> index e56eee7..fa525e2 100644
+> --- a/drivers/clocksource/timer-clint.c
+> +++ b/drivers/clocksource/timer-clint.c
+> @@ -20,6 +20,7 @@
+>  #include <linux/irq.h>
+>  #include <linux/irqchip/chained_irq.h>
+>  #include <linux/irqdomain.h>
+> +#include <linux/limits.h>
+>  #include <linux/of_irq.h>
+>  #include <linux/smp.h>
+>  #include <linux/timex.h>
+> @@ -31,6 +32,8 @@
+>  #define CLINT_IPI_OFF          0
+>  #define CLINT_TIMER_CMP_OFF    0x4000
+>  #define CLINT_TIMER_VAL_OFF    0xbff8
+> +#define ESP32P4_CLINT_MTIME_CTL_OFF    0x4010
+> +#define ESP32P4_CLINT_MTIME_EN         BIT(0)
 >
-> [Severity: Medium]
-> Can detaching the IOMMU before asserting axi_rst expose untranslated DMA
-> reads if standby times out?
+>  /* CLINT manages IPI and Timer for RISC-V M-mode  */
+>  static u32 __iomem *clint_ipi_base;
+> @@ -39,6 +42,7 @@ static u64 __iomem *clint_timer_cmp;
+>  static u64 __iomem *clint_timer_val;
+>  static unsigned long clint_timer_freq;
+>  static unsigned int clint_timer_irq;
+> +static bool clint_uses_clic __ro_after_init;
 >
-> If wait_for_completion_timeout() on vp->dsp_hold_completion times out in
-> vop2_crtc_atomic_disable() (such as after an IOMMU page fault, which comm=
-it
-> 67a391e50271 ("drm/rockchip: vop2: Reset AXI and DCLK to improve robustne=
-ss")
-> used axi_rst to recover from), vop2_disable() still runs with aclk enable=
-d.
+>  #ifdef CONFIG_RISCV_M_MODE
+>  u64 __iomem *clint_time_val;
+> @@ -119,6 +123,29 @@ static int clint_clock_next_event(unsigned long delt=
+a,
+>         return 0;
+>  }
 >
-> rockchip_drm_dma_detach_device() runs rk_iommu_disable(), which ignores
-> stall timeouts, disables paging, clears RK_MMU_DTE_ADDR, and releases sta=
-ll
-> before axi_rst runs.  Any wedged AXI read using an IOVA can then hit
-> untranslated addresses or fail rk_iommu_enable() with a WARN_ON().
+> +static void esp32p4_clint_write_cmp(u64 value)
+> +{
+> +       u32 __iomem *cmp =3D (u32 __iomem *)clint_timer_cmp;
+> +
+> +       /* Keep the intermediate RV32 compare values from expiring early.=
+ */
+> +       writel_relaxed(U32_MAX, cmp);
+> +       writel_relaxed((u32)(value >> 32), cmp + 1);
+> +       writel_relaxed((u32)value, cmp);
+> +}
+> +
+> +static int esp32p4_clint_next_event(unsigned long delta,
+> +                                   struct clock_event_device *ce)
+> +{
+> +       esp32p4_clint_write_cmp(clint_get_cycles64() + delta);
+> +       return 0;
+> +}
+> +
+> +static int esp32p4_clint_shutdown(struct clock_event_device *ce)
+> +{
+> +       esp32p4_clint_write_cmp(U64_MAX);
+> +       return 0;
+> +}
+> +
+>  static DEFINE_PER_CPU(struct clock_event_device, clint_clock_event) =3D =
+{
+>         .name           =3D "clint_clockevent",
+>         .features       =3D CLOCK_EVT_FEAT_ONESHOT,
+> @@ -130,13 +157,23 @@ static int clint_timer_starting_cpu(unsigned int cp=
+u)
+>  {
+>         struct clock_event_device *ce =3D per_cpu_ptr(&clint_clock_event,=
+ cpu);
 >
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207213828.84=
-2285-1-me@timsurber.de?part=3D1
+> +       if (clint_uses_clic) {
+> +               ce->set_next_event =3D esp32p4_clint_next_event;
+> +               ce->set_state_shutdown =3D esp32p4_clint_shutdown;
+> +               ce->set_state_oneshot_stopped =3D esp32p4_clint_shutdown;
+> +               esp32p4_clint_shutdown(ce);
+> +       }
+> +
+>         ce->cpumask =3D cpumask_of(cpu);
+>         clockevents_config_and_register(ce, clint_timer_freq, 100, ULONG_=
+MAX);
+>
+>         enable_percpu_irq(clint_timer_irq,
+>                           irq_get_trigger_type(clint_timer_irq));
+> -       enable_percpu_irq(clint_ipi_irq,
+> -                         irq_get_trigger_type(clint_ipi_irq));
+> +       /* The ESP32-P4 CLIC path runs on a single hart and needs no IPIs=
+. */
+> +       if (!clint_uses_clic)
+> +               enable_percpu_irq(clint_ipi_irq,
+> +                                 irq_get_trigger_type(clint_ipi_irq));
+> +
+>         return 0;
+>  }
+>
+> @@ -155,7 +192,10 @@ static irqreturn_t clint_timer_interrupt(int irq, vo=
+id *dev_id)
+>  {
+>         struct clock_event_device *evdev =3D this_cpu_ptr(&clint_clock_ev=
+ent);
+>
+> -       csr_clear(CSR_IE, IE_TIE);
+> +       if (clint_uses_clic)
+> +               esp32p4_clint_shutdown(evdev);
+> +       else
+> +               csr_clear(CSR_IE, IE_TIE);
+>         evdev->event_handler(evdev);
+>
+>         return IRQ_HANDLED;
+> @@ -163,11 +203,15 @@ static irqreturn_t clint_timer_interrupt(int irq, v=
+oid *dev_id)
+>
+>  static int __init clint_timer_init_dt(struct device_node *np)
+>  {
+> +       bool esp32p4 =3D of_device_is_compatible(np, "esp,esp32p4-clint")=
+;
+>         int rc;
+>         u32 i, nr_irqs;
+>         void __iomem *base;
+>         struct of_phandle_args oirq;
+>
+> +       if (esp32p4 && !IS_ENABLED(CONFIG_RISCV_ESP32P4_CLIC))
+> +               return -ENODEV;
+> +
+>         /*
+>          * Ensure that CLINT device interrupts are either RV_IRQ_TIMER or
+>          * RV_IRQ_SOFT. If it's anything else then we ignore the device.
+> @@ -179,7 +223,7 @@ static int __init clint_timer_init_dt(struct device_n=
+ode *np)
+>                         continue;
+>                 }
+>
+> -               if ((oirq.args_count !=3D 1) ||
+> +               if (oirq.args_count !=3D (esp32p4 ? 2 : 1) ||
+>                     (oirq.args[0] !=3D RV_IRQ_TIMER &&
+>                      oirq.args[0] !=3D RV_IRQ_SOFT)) {
+>                         pr_err("%pOFP: invalid irq %d (hwirq %d)\n",
+> @@ -212,10 +256,18 @@ static int __init clint_timer_init_dt(struct device=
+_node *np)
+>                 return -ENODEV;
+>         }
+>
+> +       if (esp32p4) {
+> +               void __iomem *ctl =3D base + ESP32P4_CLINT_MTIME_CTL_OFF;
+> +               u32 val =3D readl(ctl);
+> +
+> +               writel(val | ESP32P4_CLINT_MTIME_EN, ctl);
+> +       }
+> +
+>         clint_ipi_base =3D base + CLINT_IPI_OFF;
+>         clint_timer_cmp =3D base + CLINT_TIMER_CMP_OFF;
+>         clint_timer_val =3D base + CLINT_TIMER_VAL_OFF;
+>         clint_timer_freq =3D riscv_timebase;
+> +       clint_uses_clic =3D esp32p4;
+>
+>  #ifdef CONFIG_RISCV_M_MODE
+>         /*
+> @@ -275,3 +327,4 @@ fail_iounmap:
+>
+>  TIMER_OF_DECLARE(clint_timer, "riscv,clint0", clint_timer_init_dt);
+>  TIMER_OF_DECLARE(clint_timer1, "sifive,clint0", clint_timer_init_dt);
+> +TIMER_OF_DECLARE(esp32p4_clint, "esp,esp32p4-clint", clint_timer_init_dt=
+);
+>
+> _______________________________________________
+> linux-riscv mailing list
+> linux-riscv@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-riscv
+>
