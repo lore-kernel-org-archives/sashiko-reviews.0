@@ -1,53 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772788;
-	b=sjeFBjZatCcKWb243ESL5xLUgYhvj5YYupR5pDqEfuuaEQLa4FI7PioXoBSaIcs378aS
-	 xAzqpJUCSgL7mWT1P3ktGUkJ2q1ORPnONjkK5LCgSIUhr2sOy0CGg3aQLRoGPC1bMAi48
-	 guaUc/vvsCEvhA5Fa3oI7U+3JvZxfDydPDFDOgsw50O6J4YQ3YdrmQff9V1ugF+6TpcmW
-	 HK6vRZRQJTNuV216MLVNN+Ycw7t2gppLdLnjS3l+aeLG/4XfxhKC6ZZh3Yzylxus9Ccd3
-	 ndba/XGaHMyMiKVtsyUd/rIy6ylQ2Ps5mo+7WbudhyNdDL4SEgsl2crW53nNuwqRyBQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772788;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=1vWsfSKaoNzaZ5fFU2hoieiWn79iZ3AWPBLPS/uIroE=;
-	b=338DVJUd0OIbnbnGUZliGmSe45QosJcUE6f5xrZc4cSQvcJ+Uca5yJ2krU5WFwyGQM8x
-	 +xdnTFAbnzb53z2vQp3v4YeT1Bl27TeguwTkJPSeM4tY0461SiQUMv381qYPvLAmfwzt/
-	 rJE2tWscqzymqMNkchi0rS2+3wRz5LdkrxSXqIevoGSmIcXE/cKnydtPxl2ytiShFlKy5
-	 7iGAuCwMa1d+1eX6KczEhnTZwIdABDDq9l+c+nIglhf0BC3FKsbn1pdvIkCa5tlQOt3pq
-	 HGNWQ6siePmAtLSuUC7wETwnpEm+BNhqR2Z2LsEcuH3ajW8HMUKmdooct7TAPG3tgUw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LELc0bcm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796772820;
+	b=m/mUF0dUb4hhRas30ATei5yGhFE1VHWk90ZoXVJOTca7CQaGYHjFVFpPGxSttRUaBS2k
+	 S1gwRjarHT2iw4Gboy2ouU8WZeWul8kIBUH/0WUJc6c7QGZ9CkaC0KFK0eW/gT5hv3MRk
+	 jaiesG2ZCE562+mNcLqAAdBZuXSXQXYjRpGOwjg5I3BmLSGbr/H8yjWZwClRwh3vtolR1
+	 tZoZeOPx3VdgJvz4BYbZcvOwn8HriUw4OyrcFtSVkcbNCKSNFvP80gb0YW1vN1bAPnTDj
+	 dliCOO5zKrKZEsBEvQn+wARNHgXVsdi9pgUawHVQS9RH/8410u/whJkwq8g4Z5uWLXA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772820;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Z1o1/xsTaT0vNq5FyuibgUelx4Ii9dcSj4uTn/57Hao=;
+	b=ZdVimdiCBhejJPBs6wuFOrrJwVTLXRzQ7Xa9vieIAiHd/XwBLTXe5TEUqreOjQHg/htv
+	 nOU1ME1mQpoe6eymenQs3TNMbSHKxCKLHC5DdBtxl49sq51KM9mHcNrpUsUT9bSgvOlQs
+	 snZJLc0vMd+nS8CJ2/Ikcjicx6TEPRDAuz+ki6cILXvpCf1IF4G6j6nbc/uR+4HKgcGwZ
+	 e3zdsGLMrLo3jfS75CZJtvtbLlphVLA6q+QIW4teu16GSZaLk+ytJUkU+Ad3wnq6JquAI
+	 mArRTHaSKBPFyKENit3nNOBWVGNm3R0e6Xf6VI/aJ7+uEcWQ8Dt/MqBkWjEdGAsitJw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jXhX5BbR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.45
+Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com [209.85.160.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F32606A31D;
-	Tue,  8 Dec 2026 23:33:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42E0A606A32D
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 23:33:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42E0A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LELc0bcm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72F841F00A12;
-	Tue,  8 Dec 2026 23:33:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796772787;
-	bh=1vWsfSKaoNzaZ5fFU2hoieiWn79iZ3AWPBLPS/uIroE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=LELc0bcmOm8xwhEW3xIldt1RmMWwPHYaMA4xoJnjBlwmvHrKMtF2JMb2bLtvUvFrr
-	 kKOm2Adjbm6Q1Zx+2d3exlq0Q69o9H+qYDC8WGFyIFxL8bEYprIYSuHWibV4MFxvGE
-	 M5AInkbyMjGprHPT27AK4aFrKxMblQEZzmmqXCJ6oP+BOMRUtwMphyN2xrJMuYKUiH
-	 pFYdVrpKRnR/YFWOEAaJ6ZaPLFPJlyHWmZIKU3HmuwcOtrQ0dJWpFzAbW/dQceMpF6
-	 e6xk2zCRph4ViHBtEYDcDXWyn4ZqPsMRJ5C1+WJvzVg3dTHHe5dltvf+pHSGpdB5/l
-	 2NWF9lGYdfLpw==
-Date: Tue, 8 Dec 2026 17:33:06 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Mikko Perttunen <mperttunen@nvidia.com>, linux-pci@vger.kernel.org,
-	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v2 2/5] PCI/pwrctrl: Add the Tegra264 iGPU to the generic
- match table
-Message-ID: <20261208233306.GA1611055@bhelgaas>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jXhX5BbR
+Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-46556b9e02cso263696fac.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 15:33:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796772819; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Yb6Tywkw1INU4kRfM3zLVcnbGFZHnYotAzVQpNP8rv1fG0KUrGdGS2EplYzm6QrnQo
+         jkdWzz7dd1ADPc0kXk6hEyYIvV+w5WFJBHtX5CEHXhkC8XV+/wOMmGQpt0/qFUH3aB6K
+         ZoF2mHrw64gt+d8nyNlMsJM4Z7jSmUjrARqPUo/lr+YsvkgL/y6eABuJAFNKHq9hN/Ei
+         VRnKJlPrDwkbhZ7uCDrInlEBdS/RkYK3Zoe52HZ4oWQr3blxW0mw25GWg+LowjDWbvcG
+         FoV0CSFoFsrRIxmoIl2fwaVgaCAcx6CZeoebys47W59ss2lDv8OakbUX832iQ53KymF6
+         L4oA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Z1o1/xsTaT0vNq5FyuibgUelx4Ii9dcSj4uTn/57Hao=;
+        fh=mU/BYiNptujA/27ja3e5J3fs/Ojf1mTGhQixJilK2WU=;
+        b=eZjp9sIAWGg+o3PKvs0eCCbN8XC/NotWyJ/gtUcVLnGyUi5xm9LkbvF+39mpwkmWBd
+         qIcaLcArOA4lqFym2dTVM2PN9xuAlJr8CyMf1nVBhzJwLVOc7s6Pj7paDBO6/uz19Pkc
+         0T6XkFC4YAi5gtWAwxYji65FuSPgRTXxSptG5CB3+27gXWAy4YQH2rJCZinkA0GeV1sQ
+         xzDPoT9lmjafiOaWpDYwKpmszKvgBdb4XeUSNuEYRX8tjcLjTLQMJi3ymEzn/sWSiaef
+         WE2RLhyRfx7X/NZEEf4mv2+uUBLP4A0mBYueszywYasgqsxrXr1/zxXr/UjCBaS7b7ZU
+         Iz/Q==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796772819; x=1797377619; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z1o1/xsTaT0vNq5FyuibgUelx4Ii9dcSj4uTn/57Hao=;
+        b=jXhX5BbRtQj/W0HUTT+63BKfyMe8k5+KCWBi0MFBRfY1Y5NAS/7jOTxXtd/YHvrPe7
+         UCZCJutIlrkTn4Hw87wvawe7MslsecEJpS5bQRVhIQN4XmJeiIbta7obGRROVIyWQ64M
+         dBecgETlkbl8lP5ViNEiXUT0/7676c8l6UR1WZ1nY5R5GIHhKpUOOtqXMwCPLFC+qoVh
+         tC6umtHlwxROM6E7NpJ7bcXzntauAMN1wLpVR17DeTJsYbPeBP6DQh2/zg8fTyI+Xim9
+         ITTPzsLZrLMACph2ivy4uiHRKI+VJyQDhee7GErGNP0Rn43By8YWWb+iQq3poOWJh4IC
+         nJqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796772819; x=1797377619;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Z1o1/xsTaT0vNq5FyuibgUelx4Ii9dcSj4uTn/57Hao=;
+        b=WUMyEy09B2zvauZIhkgse+koYXpUqez6/gSuJhtb1Wko+5WZbcFKzaLXokwK7K7PN5
+         BDobw1zvDwu3FXmnEIBkK6GaqLzkNJH6C+4wLZOAuFaxJJPDP0mw/k7p2/2A8A1BBtBl
+         xnKR46iUa8jXEUV4TAljVNF2oAFhDeBX8GD3L/mdVyxalggTkPPEjgAfDolPJleNiE7F
+         NjEGZcE+nJEK3ZjxEU4XOt3lFn9g//pUdrlApRtKAGRLnxm1kdIrlE1i46ZOuBTbCI3y
+         2MSUwswdCwhoynjYJZfEiZ5JC8XJrqZmtd5UPpRaGiFGOIBVAVGd4y7bk8lQILtBTzSH
+         hmug==
+X-Gm-Message-State: AB4q+uFc7QYxM1mJjVqpUU7Mr5RSk0TGEw68muO9GSs3XRuFIHIyfwyN
+	CX/nYZ+g8ZWGSmkK2Yw6CSX0dV3vTxjLmY7vce3r3YO5V44U3ZF938oXUTexXs7Y5Jn+RW6hXZj
+	AN9duU2vOAfFwK2+gL6BIGkEg0UFOx50cAWyH2z44v2KWh07SAT0lm0RS
+X-Gm-Gg: AZFdTZcPwGFt6CSrStYygDGAuUB5Wp3edWsyqdMQjHrRw2nk203sZs1WVGzv046CWwJ
+	07Y/S6/GHwp4kznoKnq7KsthyvqSFHNbL25tzgy1gaz4oAP6jXrN+Vo5jH67kVhasqELeoh0OHt
+	U/on+T/SwH13PziEWEwV7O6IrTwVzExYSB0ZIcUcmou4jKZtJyz0UCjzla0cXfechz/nfgEGxg7
+	dybPHW9AslkthjOD/oVybJME+7s4dC41QzsHO5xP1KqxprWlj7AoMXJCLcGBbjpa6hGNMVAMVzk
+	slLW0uBdOTiZAAvpnIRB7hxEdtPZbe+0Ngv3jf+ZPhY0m1s3Wmku6ZKOFYKVzhbCjwilbXJnbdX
+	O+4oemwT7SkuCK7DFv2J9WaBYBSw98MzHiR3JUYZc5zrJwpQJF3jE+0SzF3X+UAT37jmuotGxBk
+	RteFOw0GTZQWKud61IgCbN7eSQfQuf
+X-Received: by 2002:a05:6870:9a1f:b0:4ca:4564:35f with SMTP id
+ 586e51a60fabf-4f1eccb144fmr3007913fac.40.1796772818774; Tue, 08 Dec 2026
+ 15:33:38 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -57,68 +103,47 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-249047@kernel.org>
+References: <20261208015538.1050656-1-jmoroni@google.com> <20261208015538.1050656-2-jmoroni@google.com>
+ <sashiko-outbox-255599@kernel.org>
+In-Reply-To: <sashiko-outbox-255599@kernel.org>
+From: Jacob Moroni <jmoroni@google.com>
+Date: Tue, 8 Dec 2026 18:33:27 -0500
+X-Gm-Features: Aa3M54oKN9bTMIqAK1YatdGnxnuRJOsNpB585LBcow-SK1KB89Sw3oDrMLqEdKg
+Message-ID: <CAHYDg1RWEUaEMByb+hLOWX-3gytN4N=1mfJXEqMHMQfeYMOu4A@mail.gmail.com>
+Subject: Re: [PATCH rdma-next 2/2] RDMA/irdma: Generate IB_EVENT_QP_LAST_WQE_REACHED
+ on error transition
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-rdma@vger.kernel.org, Kang Pu <kpu@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri, Dec 04, 2026 at 03:27:42AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] PCI/pwrctrl: slot_pwrctrl_power_on/off() lack power-domain
->   control
+> [Severity: Medium]
+> Can concurrent writes to sibling bitfields in struct irdma_qp_uk clobber
+> destroy_pending back to false during irdma_flush_wqes()?
 
-Will wait for resolution of this...
+True, but the shared bitfield and the unlocked write of destroy_pending
+predate this patch. irdma_cm_disconn_true() already delivers the QP
+error event after irdma_modify_qp_roce() without rechecking
+destroy_pending.
 
-> --
-> 
-> commit 1bafcd2e006741d3689d96eb13759cb82bf489d9
-> Author: Mikko Perttunen <mperttunen@nvidia.com>
-> 
-> PCI/pwrctrl: Add the Tegra264 iGPU to the generic match table
-> 
-> This commit adds "pci10de,2b00" to slot_pwrctrl_of_match[] so the generic
-> PCI power-control driver binds to the Tegra264 GB10B GPU platform device.
-> 
-> > diff --git a/drivers/pci/pwrctrl/generic.c b/drivers/pci/pwrctrl/generic.c
-> > index 04aa52ef7fe2b..9c0d3baafb95e 100644
-> > --- a/drivers/pci/pwrctrl/generic.c
-> > +++ b/drivers/pci/pwrctrl/generic.c
-> > @@ -118,6 +118,10 @@ static const struct of_device_id slot_pwrctrl_of_match[] = {
-> >  	{
-> >  		.compatible = "pciclass,0604",
-> >  	},
-> > +	/* NVIDIA Tegra264 GB10B GPU */
-> > +	{
-> > +		.compatible = "pci10de,2b00",
-> > +	},
-> >  	/* Renesas UPD720201/UPD720202 USB 3.0 xHCI Host Controller */
-> >  	{
-> >  		.compatible = "pci1912,0014",
-> 
-> [Severity: High]
-> Does binding pci-pwrctrl-generic to pci10de,2b00 break the Tegra264 GPU
-> across system suspend and resume because generic.c does not manage power
-> domains?
-> 
-> slot_pwrctrl_power_on() and slot_pwrctrl_power_off() only handle pwrseq,
-> regulators, and clocks.  TEGRA264_POWER_DOMAIN_GPU is therefore powered on
-> only as a side effect of platform_probe() calling dev_pm_domain_attach(),
-> which leaves genpd's noirq sleep callbacks hooked to the pwrctrl device.
-> 
-> On system suspend (s2idle or mem), genpd_suspend_noirq() ->
-> genpd_finish_suspend() -> genpd_sync_power_off() powers off the GPU domain
-> while the PCIe link is active, because tegra264_pcie_driver has no system
-> PM ops to quiesce the link or retrain it on resume.
-> 
-> Under s2idle when the GPU stayed in D0, pci_pm_resume_noirq() also skips
-> pci_pm_default_resume_early(), leaving the cold-powergated GPU with
-> uninitialized PCI configuration space.
-> 
-> More broadly, because pci_pwrctrl_create_device() registers the pwrctrl
-> device as a child of the PCI host controller, implicit genpd noirq
-> callbacks cut endpoint power before the parent's suspend_noirq quiesces
-> the link and restore it after resume_noirq calls slot_pwrctrl_power_on().
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261204-b4-t264-igpu-pci-v2-0-e36cd85f4778@nvidia.com?part=2
+I can move destroy_pending out of the bitfield in a follow up if
+that's okay?
+
+> [Severity: Medium]
+> Does emitting IB_EVENT_QP_LAST_WQE_REACHED inside irdma_modify_qp_roce()
+> invert event ordering on AEQ-triggered QP errors?
+
+The order is as described, and for IB_EVENT_QP_FATAL it has to be
+in this order based on my interpretation of the spec which says that
+the last WQE reached AE shall not be generated on a QP after a
+catastrophic error AE has been surfaced on it.
+
+> [Severity: Medium]
+> Should IB_EVENT_QP_LAST_WQE_REACHED be suppressed when the hardware WQE
+> flush fails to submit or complete?
+
+The QP is already in error at this point. Suppressing the event would
+only bring back the 60 second timeout in __ib_drain_srq() that this
+patch fixes.
+
+Thanks,
+Jake
