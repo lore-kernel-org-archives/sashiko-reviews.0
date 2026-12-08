@@ -1,80 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.108
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796733284;
-	b=qC0JBm+fffSbdUf+OJS8li3P6/yp1+v0kIqMLJVqq8HL6YvVdU5cnZcjscXHvqEKkyaC
-	 u6r6nv9ycb/N0jzdWcaSs/VZ+dXeg5oo/XvSyA47kRsxhvW4V1c47oPncoFsxMJWN8ivq
-	 T6Qdo5a0pZfy556YiE1CyjS7ngPZHZthtVKp7jG89lp5qrabXTjOnqDN6+d/SJgSBG8el
-	 MGOnOZUOFAj2LKbSl1/U6mMxva7ut1Ntg88Z7qDbaKhTr6V39Z8J75ouNwBZWPGEKxjh5
-	 UsRG+uAUyUoLfyytZ4Ik7DAExTHrozMi20HjaaKlt/54+DcvXDK9A0VQM1YwYXT726g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733284;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=XcaspJ7HcB8cNPxFAqf6BaXUkxa8sK8fLwnJItElXM0=;
-	b=BIvRWbDwgQfX0PtKHRvo8vveAC8GHlhu6JZ74d5bCmF13r+TsJZWHOzOY3IloDbWrfMq
-	 KumMIh82PStTPLAakUT1mT+yexGAEDr29+FUl0HnGoc6LCgMTa60bNhWFKcXbBMEllK4/
-	 x/BSsz5LiQvqcQiHO4Bj/o739QBXRb/OiPXS0K3GXl6vSqG5FlWNCm7sH6cVmC7cGxyW9
-	 zQnDCTAmcqcUOOccflMn6pZYhNKFJvXTbBIYV22zmsCE771HLx60CtmttvRKEUlGlHtfM
-	 JHvFrQfkqBSKj/xllT2Kk15CWyiBqPnPhEgC++N2SLOaQoNHH6BGFzTFBFvFZkzPW5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=hltXYlH2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.108
-Received: from sender6-pp-e108.zoho.com (sender6-pp-e108.zoho.com [165.173.180.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.34
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796733524;
+	b=up9q3RG07YMuO0FzSJbeWwVmiX4/ow4d1VhzLKwUsLO8Wgt8Fk835/p7u2daAOaRVOBB
+	 xSkye+Bpe0BC8m/pkfT4kRkrrkcnfZD4vtJMCP5QENpILVH5HoQA7lotlOOc0jnrq13SO
+	 IUzoysSTVi5mFLV8cDqMhGdxhfANOVJ5MF8YSmpuF00ra0vsEL9HkKn+Y/ed0Rl084kgr
+	 Ecd/lNtoJUOXzSSUCBo/kSLS3d9WA/fkjqr7HdBy4pNJ5K558bQqNbTtkiCijRXJocyGQ
+	 KvWekxPdT2IYra8HcsTq5h6KraTDI1JJqFmyvYme75MwsDympluISIdufEVHJEjvfqQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796733524;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 In-Reply-To:X-CMS-MailID:X-Msg-Generator:Content-Type:
+	 X-Sendblock-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
+	 References;
+	bh=jsKwp/oTyDRN4++Z9p/9XZNthDUB7NOs9Oj1E3Wp6LE=;
+	b=e4YteHd3I3BxkJ6xF1c1DVqOrKXtEpqEWSrE3DUNU9qyBPJCAL3LoIRDB/rGS4nR8ztY
+	 cD2YzrikR0QRManAsYz7YwsouOkNzZPiUANX2NEaJHlMyszM/PDWnIM8tpIEQOxGPBBnI
+	 zhFL0bcRthn3+qrzi79BgOLKAYSzwkvs/imbna1x14noV3GG+7a3NEQfCpixZ8g0vt1+e
+	 8h5D0bqLVSqC8NaMQyrRAWDkf/0nhxkz4SyGzDK3/Ty+o1DDPEIG5c30YK6Ve773FeLXq
+	 EJJuFvrS2PkFoRdGtG+M62wewpuy43ciecLbHNuLuSqTEa7oPNG+MzFnIGLQbutsh5g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=mD18RW0N;
+	arc=none smtp.remote-ip=203.254.224.34
+Received: from mailout4.samsung.com (mailout4.samsung.com [203.254.224.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90012606A330
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 12:34:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90012606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 958E8606A688
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 12:38:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 958E8606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=hltXYlH2
-ARC-Seal: i=1; a=rsa-sha256; t=1796733274; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=aEsSmpmwgI/9RVDnXQvh6iBJnHtQBtkG7JpbOumy84Kl91HV7tQBLdKuBKJTPsnxGOWH2eAOM8JQjI6DudyxwUVZ25GQhfOTqaJT7qvUeI887TFkVS6hEedxBdPEMbBYMF03s9RctDiPb1Z/ebxanaAQ7qheKRjofCfYpQzK9N0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796733274; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=XcaspJ7HcB8cNPxFAqf6BaXUkxa8sK8fLwnJItElXM0=; 
-	b=B8SGTmJIc1a5A9g7+5GmMyDjVhYuFF5sKxxs8qB/mKZPUooIWRWQCKZSYS5Ds6eTdiI4CJyeHT0By9gKRYLqD6XuXjpYsKo9LWQXxqdRbww9v/9uA3ncLiZ760nb8Tu20Fc+5XvV0+UF2LCG+EIylzwlPNf0R5DssePUiZN/aKk=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=hltXYlH2FIj1bPsJ8m4wdpOj7BxXtBSRh8tghOBwE80WJO1frhgmI5FLJ6Yvy9syyGC/8mXaY9TBLygkZTEPSqtx73/ozf7Fr+k+QFzqvPa0ZJNdskXdp5w9OokbLfWkP5Bh9ogTjbNBVXqtDJjuDz1J1qrGnL+KSsen0wqqEF4pZ2mGOaGEeozm2S7YBkKtawBCdbycRap5m+STPaR5wiCt8DUUq5wCJCIUzVrGUo2+rvvELtHB3ToCwdSOJvX/3qDLMLSQo1ANpY9eBFZvLQ3rqDg7xLiqKvEj/TXNzENjA1GVBBZSppJ/jhmi43SeLH69QEaVxxwHbCLgzrU5Cw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=XcaspJ7HcB8cNPxFAqf6BaXUkxa8sK8fLwnJItElXM0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796733270301949.4065543440232;
-	Tue, 8 Dec 2026 04:34:30 -0800 (PST)
-Message-ID: <9e65ca930ddd5dc77c8985ff2dfb98872aa74ad5.camel@rong.moe>
-Subject: Re: [PATCH 3/3] leds: trigger: Do not attach a trigger to an LED
- being unregistered
-From: Rong Zhang <i@rong.moe>
-To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, Jiri
- Kosina <jikos@kernel.org>,  Benjamin Tissoires	 <bentiss@kernel.org>,
- Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
- <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Ilpo
- =?ISO-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>, David Lee
- <david.lee@trailofbits.com>, James Ye <jye836@gmail.com>, Armin Wolf	
- <W_Armin@gmx.de>, Dominik 'Disconnect3d' Czarnota	
- <dominik.czarnota@trailofbits.com>, linux-input@vger.kernel.org, 
-	platform-driver-x86@vger.kernel.org, linux-leds@vger.kernel.org, 
-	sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-In-Reply-To: <20261207210156.3639516-7-aambrozewicz@nvidia.com>
-References: <20260709101210.104975-1-david.lee@trailofbits.com>
-	 <20260709103011.60FE51F000E9@smtp.kernel.org>
-	 <20260723112813.GA3363113@google.com>
-	 <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com>
-	 <20261207-leds-unregister-v1-3-aambrozewicz@nvidia.com>
-	 <c6febb5ce7d0f6d805ede1d793e4a6e6abe2e629.camel@rong.moe>
-	 <20261207210156.3639516-7-aambrozewicz@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 08 Dec 2026 20:28:51 +0800
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=mD18RW0N
+Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
+	by mailout4.samsung.com (KnoxPortal) with ESMTP id 20261208123840epoutp04fe3164bdb7a2d427d6528e9cf4becc29~vR54NZKD82477124771epoutp04i
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 12:38:40 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout4.samsung.com 20261208123840epoutp04fe3164bdb7a2d427d6528e9cf4becc29~vR54NZKD82477124771epoutp04i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796733520;
+	bh=jsKwp/oTyDRN4++Z9p/9XZNthDUB7NOs9Oj1E3Wp6LE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=mD18RW0NDknFjDytzQ2zBu3Ln9sXvixLgHQQ3jgFj0g7rIEPtBbJ8WWol9Xo2Ts+X
+	 Ab2uPEEZ3KEuGOxUaA4KJkvjm1aFA1/UUDTNA9kpWgGRlcmh1vUfsc5+05lDztZ7wT
+	 7oufmyiEfWAcjbuKuo1hte7z5Jsl2AMOCPDnflN4=
+Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
+	epcas5p4.samsung.com (KnoxPortal) with ESMTPS id
+	20261208123839epcas5p43ae895815cc76923564257e642b0f824~vR53THdV_3017730177epcas5p4J;
+	Tue,  8 Dec 2026 12:38:39 +0000 (GMT)
+Received: from epcas5p4.samsung.com (unknown [182.195.38.94]) by
+	epsnrtp03.localdomain (Postfix) with ESMTP id 4jkJRf5Kf3z3hhT4; Tue,  8 Dec
+	2026 12:38:38 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas5p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261208112923epcas5p29cbeab6287d174a29f15b98a5125b1ec~vQ9ZKUuha0531905319epcas5p2J;
+	Tue,  8 Dec 2026 11:29:23 +0000 (GMT)
+Received: from green245.gost (unknown [107.99.41.245]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261208112922epsmtip1bfbc09fc6f8ab901e7f885d8192e9f3e~vQ9XyVrI62890028900epsmtip1h;
+	Tue,  8 Dec 2026 11:29:22 +0000 (GMT)
+Date: Tue, 8 Dec 2026 16:58:28 +0530
+From: Nitesh Shetty <nj.shetty@samsung.com>
+To: Mengmeng Zhao <mengmeng.zhao@linux.dev>
+Cc: sashiko-bot@kernel.org, dri-devel@lists.freedesktop.org,
+	linux-ext4@vger.kernel.org, media-ci@linuxtv.org, nvdimm@lists.linux.dev,
+	sashiko-reviews@lists.linux.dev, tytso@mit.edu
+Subject: Re: [RFC PATCH v4 09/13] iomap: don't fallback to buffered io for
+ dma-buf iterator
+Message-ID: <20261208112828.b4ntg6aih75avks6@green245.gost>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -84,40 +78,56 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+In-Reply-To: <20261207093012.186688-1-mengmeng.zhao@linux.dev>
+X-CMS-MailID: 20261208112923epcas5p29cbeab6287d174a29f15b98a5125b1ec
+X-Msg-Generator: CA
+Content-Type: multipart/mixed;
+	boundary="----XOHaVF2fY75ZEmZSxiDOhm95rMBiyj1s7ID1mFghMngnJcef=_3bc82_"
+X-Sendblock-Type: REQ_APPROVE
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-542,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261208112923epcas5p29cbeab6287d174a29f15b98a5125b1ec
+References: <sashiko-outbox-243800@kernel.org>
+	<20261207093012.186688-1-mengmeng.zhao@linux.dev>
+	<CGME20261208112923epcas5p29cbeab6287d174a29f15b98a5125b1ec@epcas5p2.samsung.com>
 
-Hi Adrian,
+------XOHaVF2fY75ZEmZSxiDOhm95rMBiyj1s7ID1mFghMngnJcef=_3bc82_
+Content-Type: text/plain; charset="utf-8"; format="flowed"
+Content-Disposition: inline
 
-On Mon, 2026-12-07 at 22:01 +0100, Adrian Ambrozewicz wrote:
-> Hi Rong,
->=20
-> On Tue, Dec 08, 2026 at 12:28:21AM +0800, Rong Zhang wrote:
-> > Now that PATCH 1 has protected led_cdev->flags, this should be fine as
-> > long as `led_cdev->flags &=3D ~LED_INIT_DEFAULT_TRIGGER' is dropped.
->=20
-> Agreed, thanks. For v2 I plan to drop the clear and, as Sashiko
-> suggested, check LED_UNREGISTERING in led_match_default_trigger(),
-> under trigger_lock, so that the bit is not set for such an LED in the
-> first place.
->=20
-> > I'd also suggest that, if you are interested in doing so, you can conve=
-rt
-> > all RMW operations into test_and_{set,clear}_bit() or similar atomic
-> > operations (in a later revision or a follow-up series), so that we can
-> > get rid of the RMW nightmare.
->=20
-> I can look at converting the flags updates to atomic bitops as a
-> separate series after this one, though that would not replace the locks
-> these patches rely on.
+On 07/12/26 05:30PM, Mengmeng Zhao wrote:
+>From: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+>
+>-ENOTBLK tells the file system to retry the write as buffered I/O.
+>A dma-buf iterator has no pages, so it can't fallback. Return the
+>real error instead.
+>
+>-ENOTBLK from the file system's iomap_iter_next_fn callback becomes
+>-EOPNOTSUPP if nothing was transferred, while a partial transfer still
+>returns its progress.
+>
+>Only files with a dma-buf I/O tag reach these branches.
+>XFS and ext4 add the tag in the last two patches.
+>
+>V2: remove mapping -EBUSY to -EAGAIN under dma-buf, which will trigger
+>ASSERT failure and an infinite loop in xfs_file_dio_write_unaligned.
+>(sashiko review)
+>
+>Signed-off-by: Mengmeng Zhao <zhaomengmeng@kylinos.cn>
+>Reviewed-by: Li Wang <liwang@kylinos.cn>
 
-The conversion wouldn't replace proper serialization, but it will make
-things built around led_cdev->flags more robust. As far as I can recall,
-there are still some runtime (probe-time ones are fine) RMW operations
-without serialization, so a follow-up series to address them is
-beneficial.=20
+Thanks, I will carry this in v4 of the series.
+I will drop the Reviewed-by from Li, as I dont see review on the list.
+Li Wang, feel free to send your Reviewed-by on the list. I will add it
+the next version.
+I also shortened the comments and documentation text a bit.
 
-Thanks,
-Rong
+--
+Nitesh
 
-> Adrian
+------XOHaVF2fY75ZEmZSxiDOhm95rMBiyj1s7ID1mFghMngnJcef=_3bc82_
+Content-Type: text/plain; charset="utf-8"
+
+
+------XOHaVF2fY75ZEmZSxiDOhm95rMBiyj1s7ID1mFghMngnJcef=_3bc82_--
