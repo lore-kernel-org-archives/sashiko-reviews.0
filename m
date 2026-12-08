@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739125;
-	b=HDNsI7mP5wmqVKK6xagvQPk0JXAsRgOEN5O96jgnz2wn4ehgaDFn4/uoAZENT6L17oaD
-	 HUC6HBWwwU1qmK81ml7uoFj5LCovMjjmbYmB0hczRmXyzVgJmyNcMeNz6sXqfP5tF2+No
-	 O7rG1Oi2pQEQG6qMzZvxXJdMYVkroCjzBrE/XcZYHdUpKxuF+qRgwOs+fLfFNUboFz/l1
-	 kRQDKVGr+iqMShvneRpB+PXty0UfYyB+3Dj1ipbi/veNtD0y7U9/ftLEOuDgjLrisZTmX
-	 PMJwbH/43TbooXPwUr/G1rFoqVCdoeHGD0me5FHAr/Q7h8uH8EM+oyuCo1Tzx4txWgQ==
+	t=1796739344;
+	b=SKLsB+FQvARkweLG/GUS8cYRGKYYF4cE4PAFdBxm+bfQ8Wh9Io6yxyN09uZ0rJEQv+Vd
+	 n7SlyUsoT9g0vtnodVU1aeeYtOhyFNsJ7Xj/UnNTG+qP44pbYSoBwexozWssElQOYCPzj
+	 QRjmlkVDNrOOlLRe+RvvkJiJWejUfTShoGkC3YN2BMZv9Jt9rjwuGwf4DX1GlVTcZI38M
+	 IU6U8lTsWp4YurpuuHVdVJPOpHgl6Rz8mHJNzC2R7VWyShbKDgJqdBiv87/yBIX1HDryv
+	 7E1Ckwkh0gKLiAWk48PwoX7NiB8fIo5HrmgA6xx/h8uYLZTIwPYmr3MLz2/iSYep9LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739344;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=da/2rdOafg+6qVg9uDBHetDGrBB8Zp2t7pKL7wRldoM=;
-	b=rp2DcusgrsM6VcPbup2ztDFVeOTGLeHoWPWPEWmeRVYb3Tf771vG6M8gqaF9yOFFa+0u
-	 pCtPUb49zqUmwszdvrUiplu9Ppu2e9nv8BMa2DwDViwEEroSuJRyqBnLESZWDltuyo/l3
-	 ggyQukaxaksBlXArR06irc4b26/qtHtIk7nVBaHju26GPMkbAcohlQXFdyOwXOrCRdjH1
-	 3/ZIDdeEDOXaq5spc3h722c+C5z0qwZGEZpRnaOHPbSDJpfgabDN5MsjJ9kASLYNZ+5al
-	 JKUZTFaxvZIL2KR7o+bY+IKn4Ctj7a3rshUtrqpwl8SlHszRKR4doxV1q04aj7xp9yw==
+	bh=RgBAPd223fZYywE7loIPyL/jvvt7VjxjHKZ8NYqgGao=;
+	b=cPNSLyNe7jzE2i5KADJjcB9kSIQLqnhZjgIx4Sa/zJTj7Vq554a7/t4d/hO8G2x5sleV
+	 ryf45Jn69IV0VvKFh4uyAvHlRMMKJU+Q0Ix0dAYAQ1pMIrxNUPsI6lYVAzH7kk7rEuMj1
+	 O4N90XjDxtagebwcQre+O4WAKzA0Zmhhi0mBW2QLZAm/OEfkX+bt08m7Ka0CpG0E3iiW5
+	 ETE5qScxGTZAeyfrkbMXpPFw0IPDENzcCS15ve6IpSUnBuRUDCWPBou7G3mQG3y79tluR
+	 RfBNUkoKj3rk6ebbGbgJkntVc4ys1mOTfxOeh0x3HKC0xVBeAdsgNFjHKzntIx9uZlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=AgwERKov;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hVdSjTGi;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A366606A68F
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 14:12:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A366606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5294606A339
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 14:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5294606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=AgwERKov
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38190551625so6244724eec.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 06:12:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=hVdSjTGi
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5adf7eacdso5640674c88.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 06:15:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796739123; x=1797343923; darn=lists.linux.dev;
+        d=kernel.dk; s=google; t=1796739343; x=1797344143; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=da/2rdOafg+6qVg9uDBHetDGrBB8Zp2t7pKL7wRldoM=;
-        b=AgwERKov/7OTeTos2yinGCWoR9ly/+zoxNg06KbitccBD71GEtq6pdFbj99tt7SlEF
-         2AFh3wV3czY3qFnOHBdJYoXL1Wf2HzC+CboeBZfnCqdCSerhBd6qNtECJPGk0cjIh+yU
-         txKPFAECGH7Ht3p3Amoq9dyFmLsXX01yJ6FkhkD1qxMjDNvycqTodq/OUft4qZLdfG6a
-         Ixg+yZgBhw/UCyMkXADy+rksF5NMkGjbw6p+8+xf7NL19yMYfGmLZb0v6Ej+BdQbf/sQ
-         qNO7qlc+AD3ApkzY0WtHMAJXxRs1NfY29ifu6ZrNVQufGemC2a90N+jH7eZiptCHPMSQ
-         XATQ==
+        bh=RgBAPd223fZYywE7loIPyL/jvvt7VjxjHKZ8NYqgGao=;
+        b=hVdSjTGinXCXl2VwvsQh5VmQEy4AXPXDs6WXb3wtFyXb4pCneGh+Q5yXvj4pzpA9vc
+         YG0p0rBtn1TPNXGgzx0R3KbmzADj45abiWyeduQmVObdKnfQmdeJH5AlBR69GEM0hbMy
+         ciqnZuzneNfH3/vSVDC6sw+vG6MWbTbxW4EZkogNd4GD8GVyyHM11puzoXRWylM7LbbB
+         eCLZQzKqbRQBkoz0VBJOUHoDxs3BtXpK+9NQYUJ32AB8e4ED2UAjePnZMRi5ITytSjOS
+         J+cbXPAA9ugX204bku5y1UzbpfOHT2ODt8d9b+DuPxER19ROjplglOypZ0ObRwe1JA3D
+         NH6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796739123; x=1797343923;
+        d=1e100.net; s=20260707; t=1796739343; x=1797344143;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=da/2rdOafg+6qVg9uDBHetDGrBB8Zp2t7pKL7wRldoM=;
-        b=0+5/fDVNW6u9/8oA70s3oDAf1n2d7i50k5apbXgLZ2CP88iRzabxdobWtImHXRyPl9
-         Zg0JyM6oLlvpCR7RvGsUSS6zT611jUrC5PrcR2yj+w5DIkpe/A7fjQxgnEXlD4lW3SR1
-         a9sCqJZn065HlAKJtW/GxtpQwaOMUZ2HRcXDNCTQDZgLpypv0RavHouAr+bNwfX2coPT
-         U3/KGFe+8gDSRk539cxh2m6JR6lza+gnWuQ8hWzpS1vSJk+yv/FOWr/n1RA7K8f8pkV+
-         CdwoT/B8dkkbWR6rsWTcVVO6Y4IrEAZxiyhUimA/GuyxLYJSUDfgH/XXrnAhLdDW/Jyk
-         MjBg==
-X-Gm-Message-State: AB4q+uEYH0z6xJV6PcE+VMXa/g961oB7VMXctawvkONiSWki7g6Y9Yq2
-	kK85mevnOzuqKZWQijNChWGHHj1CbRNt7j9jHtyURF22ePm9dmIWhNu4/abt9c3+tOh9ZKfWZey
-	IjuqewBU=
-X-Gm-Gg: AZFdTZc587Jqvd124pPR5cGmhapeyFqEi2kzp8rA+uVZJGT1sOVxe7hlXRfoWhbbNSj
-	mik+nP5V/FxMT9P5mZ3/GJx6YAGdT6AdWaVAHRQ0+gV+j+QgZzOFfPAQSeVsN6GHo/aCMgzYQqi
-	m/azWlrTqaZR7BubilrI5gTysLS5k8UFgWXbi1tvtufcA8wlgH721ivpiRVMOfS4zOexIYp/Jhb
-	bwbHKdCk3u65PHQd2WObs1UweiNcMKdh13spe0WEKjmBsUSj+gB9SQXEfS8jIYuN1z4kAi9279V
-	yHLH6FdfS6AgVkX65TYnUk5eAEETE9G6Qd+jPTgIeTvnfYzWqn+jCrd/9FEdUxqDiWTDbAFdc0w
-	/gp9HQpmtV3EYy+ekG5GP9Q1CamzlgSoXPaK6I+clk321S/DteJrBIh52XD5rgkuPe+hpHmPdBT
-	aPy6xoXGYjcuDh9ZRsikqEOJjwD619N/3NLNY/+d0DTHAm3I+iPCclTypdpPvShTWOFvN7qawP9
-	XTz69bFcnhWYD2B1BT89l8RAm2BAXmh56SIf9B+Qv81wCHocfN6xOJrSRGCxis75uDsCVzlpWL3
-	nUsWC/JHG+DYHcJJ0H81r6mYPUekxRH/21vm1+02vgjcLIpuknsa35+DlrCG0qbOxpQq80XiN44
-	Uk159BA2ozfTP+oJly9q+mgzbfNRLGKZKAaVrkYvvXnLxemsPIc4AvuT47X/5QxfyiAtc
-X-Received: by 2002:a05:7300:10c:b0:36c:a42d:9bc9 with SMTP id 5a478bee46e88-387521c5cb1mr13140405eec.25.1796739123458;
-        Tue, 08 Dec 2026 06:12:03 -0800 (PST)
+        bh=RgBAPd223fZYywE7loIPyL/jvvt7VjxjHKZ8NYqgGao=;
+        b=UPXMJkTOBI35gn+kgeHfSWPHd0Q74pbUxclebGSFWQSB0BEjaBeery5jNocvtqxogW
+         dCQnoxDdBh6LWy7A9a28S5aUSdQO4+ZXs98TMgaA82dzF62Olq3Vk9A5GhBq8ZPZTnPk
+         EucwbyBnKrdVAufssbipqT2Ci8qG7QVpvNeXGGXJRlE6h1b0bXFe0e6s7Du/diFY4LhM
+         md4N25KrEm/ry1aSq6J+tP4mwTub5qzKRUOh0PnwRmqrjWYDGpAgmQipSl+Feq02GWQu
+         PM0uceH5i5ZUvd1vBwQA/sWksU3Crx8jabCGRT/ugtG5//wXOL514vVBSWvXl30Tp/rV
+         DTBg==
+X-Gm-Message-State: APuU4Z8DTFt1MUNmqirzk3oGaRT9o+iMt+ItGdmgy9z50WMLFRPsU0fg
+	oeKVHIBoektZL4kUaq4Y69oDc+Gyz2cxcMemVvB6ZuTKxOQs/CKBovTnFauP73TLzJQHX4qq6EQ
+	BCapHtXs=
+X-Gm-Gg: AZFdTZepukXEe+bFB/WsTdtpAk7G1slrzszJKUg7IWOAHpXTPy3SEwxeBQvXISRJd1Y
+	+fBuiIjjZKjkQ3PmXXoZAUAk2kGmw3xItTpaEK1QmxrRgKMl26rkNnt1RKNxeZf8hB+SMEadfJt
+	IpTcIZfgUQUX8qKyKIdZ4V7h2VXJehTQ3sKed39RxZBp0rSbxNiUU7nkg4yBGcbSfpDrFuG0y0L
+	xqzymyBEUH07TwEWCDJSjH+FIcL4eH/L4D2jUQl7VNyYRXhJVGRE13aAebYXt55mbtnbohHPLj1
+	0NM51khZ7YJ3DGQdh7XkZ6IDs1/3BSFyOK6bFJWmEy3yuiymctr6mXkYOjT6dQws1Lm3fP+6QKx
+	fZj4PvMofGzElxnjLd0pwFk/QaJvBR0aXsuF5YviwTM7ZIqAEebaTZNLP1hKIyx89GciWSUQN7n
+	GVCVB9vZv/4/z70votnYGcVTyTRGAsbLvOD1OE5whK0JntirbYHEIzrD1SXlBQl78lC+zh4DUGV
+	MajKBLG+r5eNiz+hYdIb4fBSPf4//2NDOvFRjofIoSLN72soozYchSG5rjMSmtDRwJ1tGWKStZ/
+	+ak/p/JyDio0W2az1qt6IFLYZ7iaiLq6QkN5izLGY/biKQNdylc7DSASdgmBRirhzNf1jtdAYQ4
+	Pu9lqGs+xPXah2tr+lqexMdtJImVRsNkXX0zf3n0j1Lp0L4qcWHGGVOD/ws95ahWr5geh
+X-Received: by 2002:a05:7022:7f1c:b0:1b5:f446:363f with SMTP id a92af1059eb24-1b5f44637b1mr2521484c88.25.1796739342627;
+        Tue, 08 Dec 2026 06:15:42 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389ad8c132fsm9809548eec.10.2026.12.08.06.12.02
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm48689977eec.16.2026.12.08.06.15.41
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 06:12:02 -0800 (PST)
-Message-ID: <1f41ab13-23da-45a7-9779-f5de04f5abb2@kernel.dk>
-Date: Tue, 8 Dec 2026 07:12:02 -0700
+        Tue, 08 Dec 2026 06:15:42 -0800 (PST)
+Message-ID: <7aba906d-451a-4a14-8e04-59981ff5a637@kernel.dk>
+Date: Tue, 8 Dec 2026 07:15:41 -0700
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,45 +93,73 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/6] tty: honor IOCB_NOWAIT like O_NONBLOCK on read and
- write
+Subject: Re: [PATCH 4/6] tty: set FMODE_NOWAIT on tty files
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-input@vger.kernel.org, linux-serial@vger.kernel.org,
- dmitry.torokhov@gmail.com
+Cc: linux-serial@vger.kernel.org
 References: <20261207-nowait-tty-v1-0-ecbf614149f9@kernel.dk>
- <20261207-nowait-tty-v1-3-ecbf614149f9@kernel.dk>
- <sashiko-outbox-255841@kernel.org>
+ <20261207-nowait-tty-v1-4-ecbf614149f9@kernel.dk>
+ <sashiko-outbox-255842@kernel.org>
 Content-Language: en-US
 From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <sashiko-outbox-255841@kernel.org>
+In-Reply-To: <sashiko-outbox-255842@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/7/26 11:03 PM, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Is the commit message accurate in saying io_uring previously punted every
+> tty read and write to io-wq?
+
+Not quite, I'll reword it a bit for v2.
+
 > [Severity: Medium]
-> Can skipping the flip-buffer flush here cause spurious 0-byte reads on
-> non-canonical VMIN=0, VTIME=0 ttys?
+> Can enabling FMODE_NOWAIT here expose a TOCTOU race in n_tty_read() that
+> drops unread final output from a closing pty peer?
 
 [...]
 
 > [Severity: Medium]
-> Can a race on TTY_OTHER_CLOSED between this check and
-> n_tty_wait_for_input() still drop trailing pty output?
-
-I've dropped the flush skip for v2, so that IOCB_NOWAIT flushes just
-like O_NONBLOCK does. That should fix both of these.
-
-> [Severity: Medium]
-> Can a blocking n_tty_read() of more than 64 bytes block indefinitely here
-> after already copying data to the caller?
+> Can n_tty_read() return a spurious 0 without flushing flip-buffer work on
+> non-canonical VMIN == 0, VTIME == 0 reads under IOCB_NOWAIT?
 
 [...]
 
-> [Severity: High]
-> Does n_tty_read() skip n_tty_check_unthrottle(tty) when a read fills
-> count while data remains in read_buf?
+> [Severity: Medium]
+> Does n_tty_poll() still block in tty_buffer_flush_work() under
+> ctx->uring_lock when n_tty_read() skips the flush for IOCB_NOWAIT?
 
-These two are the same that were reported for patch 2, fixed for v2.
+I've dropped it from patch 3 for v2, which fixes both of these.
+
+> [Severity: Medium]
+> Does setting FMODE_NOWAIT regress blocking io_uring reads on non-canonical
+> ttys and ptys configured with VMIN > 1 and VTIME == 0?
+
+Changed in v2 - an IOCB_NOWAIT read on a file that isn't marked
+O_NONBLOCK gets -EAGAIN until VMIN bytes are available if there's no
+timer. That's also when poll reports the tty as readable. Will add a
+selftest test for this too.
+
+> [Severity: Medium]
+> Can concurrent readers on a blocking tty or pty hang an
+> IORING_OP_READ_MULTISHOT request when n_tty_read() contends on
+> ldata->atomic_read_lock?
+
+This is what an O_NONBLOCK reader gets in the current code if it loses
+out on atomic_read_lock. Nothing tells it about the amount of input
+that's left when the lock is dropped. I'll improve it for v2 though, so
+it'll issue a wakeup when the lock is dropped and there's input left.
+The single shot case ends up in io-wq after the retries, which is fine.
+
+> [Severity: Medium]
+> Can dropping tty->termios_rwsem around intermediate copy_to_iter() calls in
+> n_tty_read() (from commit "tty: turn the line discipline read op into a
+> read_iter") cause a blocking read larger than 64 bytes to stall after a
+> concurrent TCIFLUSH?
+
+Same as reported for patch 2, will fix for v2. The termios change part
+of it isn't new, a blocking read drops termios_rwsem while it waits for
+input and carries on with the minimum it started out with after that
+too.
 
 -- 
 Jens Axboe
