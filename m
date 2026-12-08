@@ -1,54 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694289;
-	b=OCloQKbvzbOXHvK2Y/reYia0h/Xn9UD1DHtSkCSvriQEuMghdEJ8r6HDL2l8KRlf1EXw
-	 OAwb6qcQZqBH7sKVd2ag88FHiSbU/NrXcPVL6gRjTKmv9hXnwoKXdJGnOCod2trXd6SPf
-	 HsKq0ZAX3B+i6tU5U5KXcqCFHQbI2meoqafM06TfwoJaQqqeneXtQNn0RgC9FCaBe55/I
-	 mWkVO3naZqsmcGCEJmGMTnSZVlrShbHQHsmuPQzSX1oUP2zMfwTk4VbAfUJ49sQEhkJdD
-	 ZbmNwI/EVJ4kypDSxh6tPuGYTAz7wa47K1p6B5d3JEIneEZ8VMfLVILJ0E6UwJbcybA==
+	t=1796698300;
+	b=gnes6fUcvCCXvaE0R/uqR+XmaGRrHPaHmKMyb/LZJweKeVfZQmFB3eC5heFmabAdy6x0
+	 X7kQJ6QnZVgV4ZbhO9qDYF1aHMwUOdX7mpiaS5GqKmo3rCgxfkz+jfeNAgitrqtBSErQD
+	 E7izJxDplKIFUp4IJroLVsiXmmPb95iqv9CkdPHCxRLD/xM+bkBuG4Q94HWVAqMj6UZ90
+	 fc+nZ6kl6eMLYZ5euzAFzUMUzAZ1jFJjCTTAZR9rUQX35nny+3f5ewYL0f5LP/HGyi6C/
+	 Kf+aVS4se44HotgN3CjMNSDEtqcmA5iB2q6CJRBHjLj8Zflj79gmW1qt07NV+UJdOHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694289;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0k7hYxHdp0XXRtROgMvlo4oLcSX8/o6IbjqqJ5HKS+0=;
-	b=YwcfutTqtBEfwgMfTUCiXyDa7LACgu4gId16vdvQPDYg4mAMn6Hs4w0y2e4kTCVKPzLX
-	 taJKXgVMsDS3/EDLR/wwGUYQrIv0PNEy6tt2I98s9iVsWIrUjKpYqFAWt3vSb5xElS3OB
-	 0P48m9vtweAGCD+IRdpLC029ABOb7h1xXSTsOUZ0tl9G0/m/LfCucClzh7fKaSibXC04g
-	 HoFWilt4BYBBDF0FDhi+hsRc8GzXpBXD5tL0B786e566wE0LuEBn7hHZMrbat4+8SFZn3
-	 DgafTgcD1sP24SWF8IdRPEB8YE3GfDamdsW5Tp7jNk49kKmPuizCWg6o4O0OFTtBKug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796698300;
+	h=DMARC-Filter:DKIM-Signature:User-Agent:To:Mime-Version:In-Reply-To:
+	 Received:Content-Transfer-Encoding:From:Cc:Message-Id:X-Original-From:
+	 Content-Type:References:Reply-To:Date:X-Lms-Return-Path:Subject;
+	bh=HKhnOSrEZqEdK2A5nEkbQtBk0Zk4yhM+DeADEWO79Ts=;
+	b=p7hq7ocYRaBmD+GvYVG5tgfc6K3jTjVkvisK5rEzPHYTAWTIEeYS01yYu404zDMb1pri
+	 QoChg3OvKgNJMSFAXCoWjVqiwQc+NTNyPDXQyMnLs9yS/fyOqId7neDVseEbgbjQzGEaQ
+	 Pa4nNN7g516hTfQGuy46gduq3LcYqEoZ/51fT6bSBMXnMSGjA6EiezTPt0SY1e6aYSIpV
+	 JxSwndSTytP5TwuRd4I5BPb9t/AkMMetmbk6R7u4jfr1rsFM0YpuXm9yrcXwmh43r2nsP
+	 IDeIe/uEH0sSpSMwBI+UKCayOaATt+5dPXe6XRR0TzXVI4fYB+eH2U1hWAczIyBh5EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nMQHR7Rm;
-	arc=none smtp.remote-ip=91.218.175.182
-Received: from mta0.migadu.com (out-182.mta0.migadu.com [91.218.175.182])
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=Qtp2PwJg;
+	arc=none smtp.remote-ip=209.127.231.16
+Received: from va-2-16.ptr.blmpb.com (va-2-16.ptr.blmpb.com [209.127.231.16])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA8A0606A32F
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 01:44:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA8A0606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE07606A32F
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 02:51:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EE07606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nMQHR7Rm
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=ZddAMbRaF04HmT9dqaj+83gBQiiEpKhtwBIg+slgaLs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796694285; v=1; x=1797299085;
- b=nMQHR7RmSpBvxWBHX4TuNuMmkddBxobOKV/0ULyNpHqOtjrHRQWGBvpOwYW/ggb9nHE3Mv0k
- ClxJEMGyD+FHG9qCssfrrFAQivT+XuTQwkRndntfjA66bboVCZ0jERxpW0JADR1elvHWEvv9uhL
- +MAfXChZmOOlWtJVFz/TbVMM=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 616b75c6d467ae85;
-	Tue, 08 Dec 2026 01:44:45 +0000
-X-Mizu-Trace-ID: 616b75c6d467ae85
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <a136a50c-c54c-41a0-9655-7082cc15d300@linux.dev>
-Date: Mon, 7 Dec 2026 17:44:42 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=Qtp2PwJg
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796698288;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=HKhnOSrEZqEdK2A5nEkbQtBk0Zk4yhM+DeADEWO79Ts=;
+ b=Qtp2PwJgpUHs/jh28p4B3oTGkphvpGQqzQAkiYZ9fYHpOGadb3i6eQW/mYzxdhY0mbt88U
+ C4BHzfp5MK6z/zt/RnGyQ1pnrtNRPZ3kyx0AGE2kiQeKbmCRlGdI8acyDhOackyauMTNTK
+ PV54V4rNyKmlORQhKzYbO7QABXWf1ezyYwigZPw7A0ifq5JQNmL4qCETOP5QqtZon7FTfv
+ e8pLwYi1mgZimOIX3saIUv6Cguat8hthGoYQgOLCrPgXlDZ2cXQMjortuTavvFl6PYzJNh
+ BxN/bV5y6V4c51UbgR/WNRPkErDx5CYFF3NnNjUxTdgy4eLn9cTW1MKQfiZi8A==
+User-Agent: Mozilla Thunderbird
+To: <sashiko-reviews@lists.linux.dev>, "Kyuwon Cho" <kyuwoncho18@gmail.com>, 
+	"yu kuai" <yukuai@fygo.io>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -57,66 +54,77 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v3 2/2] selftests/bpf: Test enum value
- relocations of an ALU imm
-To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
-References: <20261207185912.26513-1-yonghong.song@linux.dev>
- <20261207185940.26668-1-yonghong.song@linux.dev>
- <sashiko-outbox-254971@kernel.org>
-Content-Language: en-GB
-From: Yonghong Song <yonghong.song@linux.dev>
-In-Reply-To: <sashiko-outbox-254971@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+In-Reply-To: <sashiko-outbox-252155@kernel.org>
+Received: from [192.168.1.104] ([39.182.0.152]) by smtp.larksuite.com with ESMTPS; Tue, 08 Dec 2026 02:51:27 +0000
+Content-Transfer-Encoding: quoted-printable
+From: "yu kuai" <yukuai@fygo.io>
+Cc: <linux-raid@vger.kernel.org>
+Message-Id: <498c353d-0314-41fb-a36d-334b68999b72@fygo.io>
+X-Original-From: yu kuai <yukuai@fygo.io>
+Content-Type: text/plain; charset=UTF-8
+References: <179643369147.1996725.14454060339934285854@gmail.com> <sashiko-outbox-252155@kernel.org>
+Reply-To: yukuai@fygo.io
+Date: Tue, 8 Dec 2026 10:51:24 +0800
+X-Lms-Return-Path: <lba+26b1770b0+396d8a+lists.linux.dev+yukuai@fygo.io>
+Subject: Re: [PATCH v3] md: reject inconsistent reshape state during assembly
 
+Hi,
 
-
-On 12/7/26 12:05 PM, sashiko-bot@kernel.org wrote:
+=E5=9C=A8 2026/12/6 13:03, sashiko-bot@kernel.org =E5=86=99=E9=81=93:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] selftests/bpf: test_enumval_imm() ignores prog_fd and poisoning
->    checks
+> - [Low] md: Fixes trailer cites ba1b41b6b4e3 instead of f67055780caa
 > --
 >
-> commit 1a92d823638941ac24df919e7c3956239ea66ddf
-> Author: Yonghong Song <yonghong.song@linux.dev>
+> commit d43e112cbe49427a0afdd161f5effdf4bbe6470e
+> Author: Kyuwon Cho <kyuwoncho18@gmail.com>
 >
-> selftests/bpf: Test enum value relocations of an ALU imm
->
-> This commit adds the enumval_imm subtest to core_reloc_raw to exercise
-> CO-RE enum value relocations of 32-bit and 64-bit mov immediates against
-> vmlinux BTF enumerators.
->
->> diff --git a/tools/testing/selftests/bpf/prog_tests/core_reloc_raw.c b/tools/testing/selftests/bpf/prog_tests/core_reloc_raw.c
->> index 51f42b02a267f..aad90e9dff0f0 100644
->> --- a/tools/testing/selftests/bpf/prog_tests/core_reloc_raw.c
->> +++ b/tools/testing/selftests/bpf/prog_tests/core_reloc_raw.c
->> @@ -309,9 +309,52 @@ static void test_bad_local_id(void)
-> [ ... ]
->
->> +static void test_enumval_imm(void)
->> +{
-> [ ... ]
->
->> +		prog_fd = load_core_relo_insns(btf__fd(btf), insns, ARRAY_SIZE(insns), NULL, 0,
->> +					       enum_id, str_off, 0, true);
->> +		ASSERT_HAS_SUBSTR(log, tests[i].fits ? "patched insn #0" : "value out of range",
->> +				  tests[i].name);
->> +		close(prog_fd);
+>> md: reject inconsistent reshape state during assembly
+>>
+>> slot_store() permits a slot below raid_disks + delta_disks while a
+>> reshape prepares additional slots. The v0.90 and v1.x validators can
+>> copy a nonzero delta_disks from a superblock whose reshape_position is
+>> MaxSector. The stale delta lets slot_store() pass an out-of-range slot
+>> to a personality whose table was allocated for raid_disks only.
+>>
+>> KASAN reports:
+>>
+>>    BUG: KASAN: slab-out-of-bounds in raid10_add_disk (drivers/md/raid10.=
+c:2106)
+>>    Call Trace:
+>>     raid10_add_disk (drivers/md/raid10.c:2106)
+>>     slot_store (drivers/md/md.c:3370)
+>>     rdev_attr_store (drivers/md/md.c:3788)
+>>
+>> Validate each metadata format's raw reshape state while loading the
+>> superblock, before it can be copied into rdev or mddev. Reject zero-disk
+>> v1.x metadata and inactive reshape state that carries changed geometry,
+>> direction, or data-offset fields.
+>>
+>> Fixes: ba1b41b6b4e3 ("md: range check slot number when manually adding a=
+ spare.")
+>> Closes: https://lore.kernel.org/linux-raid/179489219553.3099317.54035572=
+98223708081@gmail.com/
+>> Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
 > [Severity: Low]
-> Should test_enumval_imm() also check prog_fd and instruction poisoning,
-> as test_early_core_relo() does in the same file?
+> Should the Fixes tag cite f67055780caa ("[PATCH] md: Checkpoint and allow
+> restart of raid5 reshape") instead of ba1b41b6b4e3 ("md: range check slot
+> number when manually adding a spare.")?
 >
-> For out-of-range cases, bpf_core_patch_insn() logs "value out of range"
-> and calls bpf_core_poison_insn() so the program fails verification.
-> Without checking prog_fd < 0 and "substituting insn #0", a regression
-> that skips poisoning or returns a hard error instead would still pass.
+> Before that commit, the active-array branch of slot_store() calling
+> pers->hot_add_disk() -> raid10_add_disk() had no upper-bound check on slo=
+t
+> at all.  It narrowed the active-array range and only relaxed the check in
+> the inactive-array branch, which does not call hot_add_disk().
 >
-> Similarly, without checking prog_fd >= 0 when tests[i].fits is true, a
-> fitting case that fails to load after patching insn #0 would go
-> unnoticed.
-
-OKay, I will checking prog_fd as well.
-
+> This patch does not touch slot_store(); it validates inactive reshape
+> metadata in super_90_load() and super_1_load() before super_90_validate()
+> and super_1_validate() copy it, which is behavior introduced by
+> f67055780caa ("[PATCH] md: Checkpoint and allow restart of raid5 reshape"=
+).
+This make sense, apply with the new fixtag.
+>
+--=20
+Thanks,
+Kuai
