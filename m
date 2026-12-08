@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796753818;
-	b=E+5K9cT4bkJfin+jIiAbZ3c2vJFF4FNIX2OegrMSVeD6TK2DwoCf8LgQ0jElPE98a0r7
-	 7ZtAIr55RHuMQGwgKfjg3VimwN2ZXWl7Cm2W3w8nrROMf/yd037pnYmeocGJW/gNPoytb
-	 d2fOZmLs9w05sMq1lZ+UiIbdBqtu4RLmGqQkyZwlTzgxm1XKfIF3bq5sotF89Upl7SijH
-	 mN8Tuj+UsX8ymADk8D8eUXsV+KTGTOeXT4f/kJdXNbyuCetUVEiZFw7dW1+AsahkYZZ27
-	 HtgvDAlOZg156lH74VCgGoUz8glCCyk95DmuLHRiUmS5YD1YBiU6S1qFQlRHERvWKqA==
+	t=1796754431;
+	b=Xo8evVy77MlDGIYA1DHLVLDsPY93BEKv2JqvxNmvQStWBuuYBMIsHzoetMSLiSb2LOvS
+	 KslenYi28kDUqI6zAbzRlPbvZvVZCsWgK/0LneD/YDScPNK6psFFFyeOHTO/efZS2Srxr
+	 zUNjhhv1J+wyYOCMP+ei8a7ZfW2ocvBZ9buKGrIpAh1aGKiqYn/h51iKL4hHLmOmPPUNS
+	 tP/A98c/j+NntMoJyFe042eKy3d3x3temFMQTeP9Dszo6ynWnRFvAtzOn3Xk6/1Qb/L+G
+	 4RDmaszuwmDudxcKkeb1LwXFcsNTxwPvuEgetj42OVLOsL1re++0WnOJFLfpZTpotRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796753818;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=egTV/u0sj0GyDV54Y5AwPkDSNnquPUUfImIUzBJf/qI=;
-	b=oBs/VTzcKaPFpId/dQOY06fO7TsyY+75rNiV0nwI0I1d7y0W0qbUrWjO2IvOh5lvYfsi
-	 OWeVREioioEbUDv+cW5rku9IV2zHD7mBLx16h8mkJNEnj/m9r8ws281dUtqMmqcmifxi5
-	 iq8pDRvwx4EcgCCOUA2KvNmv59vmnrFV72bBYMhTjnGdIOGpc6DDXsyRDqGIjq7AotRYT
-	 xxsiNLYy3Uvq1AlX4fi+U0ik7P2OhOnC+4hjfxW9uM9NIkLwI/kxghHrwFjoXWrWCFVfu
-	 Dreg9PXdPJpIrTjmWeQDgBoRONL/hog1aMH3xEZVCYIuSPbFPfUoopqZjp8YtensEhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754431;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wYeKRtAAaJbM+l0jCH2zJCq92U42u60Z2izHEqw0olg=;
+	b=gA4TyRRyxj7mQ8KmjbyoNVd6nWs/9/x0avFFKEuvgYH0R7M9HycoETqWLhL2UWtS6lSP
+	 JDKLC8FWD9XsfghPMF+SB+SunEapLgnBLBV+QnT+S1IEVW75itAE4oF3Bt63w2rdSPGot
+	 qGFxFgp77EA/XJ0z+v6aOfhh1/os/L4ZEHLAsKCURn+1BJz9YL6N/ClJuLU+OZNYMnZMJ
+	 vmAWbw3Il2oyUA+dJsx6xELvfo/7CvdEaTx0rH0KjwpljCF8lBLPvUVlAfvhNsANVzN0H
+	 Z7pwDZkGewZsZ0cP+VLwLWHwXcw43VHE9QTxOU8C6q2qeVhQXtj9yMk2DNRxeiIPIhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WNptGekW;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 55E78606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 18:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55E78606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrYcGfOt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3E2A606A686;
+	Tue,  8 Dec 2026 18:27:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WNptGekW
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5B7BB1476;
-	Tue,  8 Dec 2026 10:16:54 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 34D453F86F;
-	Tue,  8 Dec 2026 10:16:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796753817; bh=GCWoB48ubfrrs4O1CLohmNF+tGRmKBRee/mK+gsknMs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=WNptGekW7jZIOXVj/QgrCA15fSPV1q3GGMu5WjW4XdaKxOZK4pqQSh0HxzyOUZ4Jz
-	 YHTykSgz2qoPxgIX+oj2xOPh0qhAvPmFSn98KHLsP1YhdRWg8fQvP3FbvzimiOrOBC
-	 O6NOTh4cfrM6sbirZ/LLVSho1l3I5LMsmlwUfjOE=
-Date: Tue, 8 Dec 2026 18:16:53 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Stefan Wiehler <stefan.wiehler@nokia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrYcGfOt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F35A1F0092B;
+	Tue,  8 Dec 2026 18:27:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796754430;
+	bh=wYeKRtAAaJbM+l0jCH2zJCq92U42u60Z2izHEqw0olg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jrYcGfOtV1VEk9mBg0HK/XxGGcG1/+WiyJY7fWJKw7Qqcki/fIhGycbr4YRpdPSkx
+	 altLRDQZ/YUKe79A4V+7xYcDiYo1kIdATuuAZlFEXqpn3be8gEv0B3h6QQghsjWVxP
+	 DKMBlXVFCSUNSyFiixNW5WB5piIrDBn3dL+8gxSOEHgIDwy0KlyvuIPy5z/cEQweQ6
+	 dPv11LhId3JgR3Lf9C0NCw6kr8osu8Mf/WqGu7AERGVGrFiKUbVnHTQQh5Ra7RjwPj
+	 wC4kFMsqCEQznM+I8xlotSVlXwtDSUOIIIHPBNgbI913rJdK7+PIXUmUXT0dmjXMes
+	 o7O7ZStxST+aA==
+Date: Tue, 8 Dec 2026 18:27:08 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Thomas Huth <thuth@redhat.com>
 Cc: sashiko-reviews@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Patrick Wang <patrick.wang.shcn@gmail.com>, linux-mm@kvack.org
-Subject: Re: [PATCH] mm: kmemleak: Keep full physical address for OBJECT_PHYS
- objects
-Message-ID: <axhJlezd0M06BvR-@arm.com>
-References: <20261203115429.2383861-1-stefan.wiehler@nokia.com>
- <sashiko-outbox-249738@kernel.org>
- <3b70b677-cc33-4b18-9e4c-725d4d87ddeb@nokia.com>
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-crypto@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>
+Subject: Re: [PATCH v2 2/4] crypto: fips - Add back the lost key length check
+ to the hmac(sha1) algorithm
+Message-ID: <20261208182708.GA2884396@google.com>
+References: <20261203093316.97847-1-thuth@redhat.com>
+ <20261203093316.97847-3-thuth@redhat.com>
+ <sashiko-outbox-247502@kernel.org>
+ <bee89fd0-c158-4c5f-ae2d-6c32fa2b51f8@redhat.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -65,78 +64,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <3b70b677-cc33-4b18-9e4c-725d4d87ddeb@nokia.com>
+In-Reply-To: <bee89fd0-c158-4c5f-ae2d-6c32fa2b51f8@redhat.com>
 
-Hi Stefan,
-
-On Mon, Dec 07, 2026 at 02:05:46PM +0100, Stefan Wiehler wrote:
-> >> mm: kmemleak: Keep full physical address for OBJECT_PHYS objects
-> >>
-> >> On 32-bit kernels with CONFIG_ARM_LPAE, kmemleak_alloc_phys() and the
-> >> other *_phys() helpers pass a phys_addr_t, but kmemleak stored the
-> >> address in an unsigned long. Memory above 4GB therefore lost its upper
-> >> bits. At scan time the lowmem check then compared the truncated page
-> >> frame against min_low_pfn/max_low_pfn, painted the object black, and
-> >> skipped scanning it.
-> >>
-> >> On our KeyStone II setup, the unflattened device tree lives in a
-> >> memblock above 4GB. Every pointer that only exists in that tree, such as
-> >> kobject names, property names and fwnode links created during
-> >> of_core_init(), was therefore reported as an unreferenced object.
-> >>
-> >> Store the object pointer as u64 and carry it through the object tree,
-> >> lookup, create, delete, paint and scan paths. Virtual addresses are
-> >> still untagged and cast to unsigned long where they are dereferenced
-> >> or printed.
-> >>
-> >> Signed-off-by: Stefan Wiehler <stefan.wiehler@nokia.com>
-[...]
-> >> diff --git a/mm/kmemleak.c b/mm/kmemleak.c
-> >> index d84c1e2c30478..428e2679dbcef 100644
-> >> --- a/mm/kmemleak.c
-> >> +++ b/mm/kmemleak.c
-> >> @@ -144,7 +144,8 @@ struct kmemleak_object {
-> >>       /* object usage count; object freed when use_count == 0 */
-> >>       atomic_t use_count;
-> >>       unsigned int del_state;         /* deletion state */
-> >> -     unsigned long pointer;
-> >> +     /* virtual or physical address of the block */
-> >> +     u64 pointer;
-> >>       size_t size;
-> >>       /* pass surplus references to this pointer */
-> >>       unsigned long excess_ref;
+On Tue, Dec 08, 2026 at 10:51:13AM +0100, Thomas Huth wrote:
+> Am 03.12.26 um 10:50 schrieb sashiko-bot@kernel.org:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [Medium] crypto: per-driver FIPS check in crypto_hmac_sha1_setkey()
+> >    skips HW drivers
+> > --
 > > 
-> > [Severity: Low]
-> > Could this use phys_addr_t instead of u64, and place size before pointer?
+> > commit d6b7b3a077cba610436db798132876d0dbc2035d
+> > Author: Thomas Huth <thuth@redhat.com>
 > > 
-> > On 32-bit SMP architectures with 8-byte u64 alignment (such as ARM EABI),
-> > putting u64 pointer before size adds 8 bytes of padding, growing struct
-> > kmemleak_object from 116 to 128 bytes (+192 KB for the default mem_pool)
-> > and pushing size into a second cacheline away from rb_node and pointer.
+> > crypto: fips - Add back the lost key length check to the hmac(sha1) algorithm
 > > 
-> > Using phys_addr_t avoids both the growth and 64-bit arithmetic in
-> > __lookup_object() and __link_object() on 32-bit !CONFIG_PHYS_ADDR_T_64BIT
-> > builds, while moving size before pointer eliminates the padding and
-> > cacheline split on 32-bit CONFIG_PHYS_ADDR_T_64BIT builds too.
+> > This commit adds a FIPS minimum key length check to
+> > crypto_hmac_sha1_setkey() so hmac-sha1-lib rejects keys shorter than
+> > 112 bits in FIPS mode.
+> > 
+> > > diff --git a/crypto/sha1.c b/crypto/sha1.c
+> > > index 4fbf61cf03709..83eb405f011f0 100644
+> > > --- a/crypto/sha1.c
+> > > +++ b/crypto/sha1.c
 > > 
 > > [ ... ]
+> > 
+> > > @@ -122,6 +123,9 @@ static int crypto_sha1_import_core(struct shash_desc *desc, const void *in)
+> > >   static int crypto_hmac_sha1_setkey(struct crypto_shash *tfm,
+> > >   				   const u8 *raw_key, unsigned int keylen)
+> > >   {
+> > > +	if (fips_hmac_keylen_disallowed(keylen))
+> > > +		return -EINVAL;
+> > > +
+> > >   	hmac_sha1_preparekey(HMAC_SHA1_KEY(tfm), raw_key, keylen);
+> > >   	return 0;
+> > >   }
+> > 
+> > [Severity: Medium]
+> > Does enforcing fips_hmac_keylen_disallowed() only in
+> > crypto_hmac_sha1_setkey() break hardware hmac(sha1) drivers under
+> > CONFIG_CRYPTO_SELFTESTS_FULL with fips=1?
+> > 
+> > In FIPS mode, generate_random_hash_testvec() fuzzes keys of 1..80 bytes
+> > against hmac-sha1-lib, which now returns -EINVAL for keys under 14 bytes.
+> > Hardware drivers without CRYPTO_ALG_NEED_FALLBACK (e.g., caamhash.c) accept
+> > those keys, causing test_ahash_vec_cfg() to fail and alg_test() to panic.
 > 
-> The LLM has a point here; it would save some memory on non-PAE 32-bit
-> machines, but it makes it more opaque again that pointer stores both
-> physical and virtual addresses. Any human reviewer opinion on this?
+> As far as I can see, my patches restore the behavior that we had in kernels
+> before 6.17, so this problem should have been there in the past already,
+> shouldn't it? If so, I wonder why nobody has reported this problem in the
+> past?
 
-I'm not too bothered about 4 byte saving for a debug tool. But I don't
-like Sashiko's phys_addr_t point either for 'pointer' as it is also used
-as a virtual address. Can we have some union:
+It apparently required booting the kernel with fips=1, loading a
+hardware offload driver implementing a HMAC algorithm, *and* having
+CONFIG_CRYPTO_SELFTESTS_FULL=y in the kconfig.  fips=1 and hardware
+offload drivers are each their own niches, and each of those niches
+tends not to bother enabling the full self-tests.  Some of the offload
+drivers are not even tested or used at all.  So the intersection of all
+those is quite tiny.
 
-union {
-	unsigned long pointer;
-	phys_addr_t phys;
-};
+> > Higher-priority hardware hmac(sha1) drivers also continue to accept short
+> > keys at runtime in FIPS mode.  Enforcing fips_hmac_keylen_disallowed()
+> > centrally in crypto_shash_setkey() and crypto_ahash_setkey() for hmac(...)
+> > algorithms would cover software, library, and hardware drivers uniformly.
+> Herbert, Eric, what do you think of this suggestion? Shall I also prepare a
+> patch that checks the key length in the generic crypto_shash_setkey() and
+> crypto_ahash_setkey() functions? Or should we check the key length in the
+> hardware drivers instead?
 
-I haven't looked how it fits with the rest but on most 32-bit systems we
-keep the current layout. arm32 with LPAE will have a gap of 4 bytes. The
-arithmetics on 'pointer' remains 32-bit.
+If your FIPS lab is fine with this patchset, let's just go with this
+patchset for now.  It at least avoids adding even more overhead to
+crypto_shash for algorithms that don't need it.
 
--- 
-Catalin
+- Eric
