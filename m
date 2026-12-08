@@ -1,54 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759797;
-	b=Dw6hTEYVp+PqwtB/t5M6yboLicQW8EOXuJiKUW2YWRFUDfIhUBUl9rHZJXCZHjm4hAAv
-	 4HV3Z22V3Lwe5jtavvRcjZv5P98rrVzp13L/8ZaK43z9wGK+xP0pChD7Ato/mr6TG0jV4
-	 UkfbN20tDhbu+oBVl+AZcj6+Xd5K/kc8rCM8Rib+bICY8GFO42dYEMAickVdxAR5teBMb
-	 j0iyK9F/ceMPvciS/tuJPUZ22FQJR56BkuA+bxa4UQYYf+ol29mHWZ9oJIsLE7OrdSrvr
-	 xbjJf6nYJc17H24+uQfiniK+tzWbAmC9HN1snFS4YJBrnYaeTzDl9loJkBPp+L1VWug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759797;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LtM7fCkylSDWk74nOaQGe8luMJsG8DBk4usyJi8doig=;
-	b=Yawr8SvJ22wiJQ75jt4f4v9YAIxQC9MgiSex/AVupibt/SAy4poyvro+pUEDBHarTgkz
-	 iBjTA5NpGbbFyb8I8Sel2aOIZxlTm0Tlt3OoU0V2WwrVMBAvj9JQ4dF4ts3tNzi4oxCam
-	 QypjRJ6rs2qTw8HdcubAMNFHX7Dqnf5FfXvEa2brVkFPlyLpeWUHhgbkuCfTlNWDXIvuq
-	 94FvbD2c6QqNAUhHnBcfl/yG2HLNpoZDYM3aaLgL60f0V42lFQkEB9LeMWANpKag/GLFS
-	 7Ir8cpM1qsMpAJUp46wY/GPAava2jXKZJO+qZiXCVi92vr+pFEQAQ4woO7cyobYoOfA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oi5iluGh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796762322;
+	b=fyWFURf5EZhsIv6pPTrZrRaoVmorDDaW4yElMGdF2WLJLxYcWSbfwgKwshYV9ieuKM5E
+	 rZ4pwII9B72ugWNL1Nv9pFIgLxMsumdnZKDubYqpX6WyR+djZYDEhqpzp0SJ1f1bzmHa2
+	 ykj8veUaJDwH5yOkrA1pBvYEMf0IZXq4H49lhlvPcaumAsvnDP3uc9qYylSYW5PlQDzp2
+	 staK3qfAOhBQBF5vDuFUbdH7oY+w4zKSUmKws14VJagkHunpMne7++noL19u7AqSw4wuy
+	 bWm36kQRXrb6tnpF0nGaFhVtEAN3/Fscur7KphwcBnnwoNlnJFlA/Cv+RyWjTB3iJ5g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762322;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=PI1jiltUQasy70NhUlL0Btw6lCTpZKl013XGt1ufiFw=;
+	b=BomyCAsZXeAtKnAIfBKqBrpqTlRrVuuroGv6GnrByXPtgTUFT+lVsWlfU4fKiVlCEOtH
+	 xSuV4O651Ydjejx7oLw+wcKrzGSvNoZr1JFDdViI4ACaGWGsBtHXyGWhPrkeyNez5QDyp
+	 81Ez9GUMqb0eCRNgXpyXx+zGO4lO2jgebia8C/MEQ9MGiJRPCfyUQC6gqa7CcSeWwCPOF
+	 Xuwg9xojXmIvJ+0+l6Raf+sY2Ah7XOr5NCw1rKG9XQpIKVNDVpE0SOW7CfU1t4iBYacrN
+	 M8mIf0vjXHCF/DhWcZoLILJ5z558xbTArQGCj/PpE/PpOr3KtMLRlhhQEbNOyCfTVMw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DHYV58Yt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.47
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010047.outbound.protection.outlook.com [52.101.46.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE52606A336;
-	Tue,  8 Dec 2026 19:56:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C84A9606A685
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 20:38:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C84A9606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oi5iluGh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BCCF1F00A06;
-	Tue,  8 Dec 2026 19:56:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796759796;
-	bh=LtM7fCkylSDWk74nOaQGe8luMJsG8DBk4usyJi8doig=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Oi5iluGhBUefG0cKKkyraip2th381zaKqyv8Hpe/QfmxPJN7Ivif0K9FM+5rNc++a
-	 bs7XTzJ/MEzhBu5Lm2uIQjnsr3Pw20Nc7/KEMOcHs7nGsSggxHMhb16LIPD5YH3SiL
-	 HQ653XeoceBKqPw/UsUZzXbHltdGwCmrEGULpREJbLWja4UnLir6VebOFyqjTnx+6B
-	 PrBoP+ok3DT/2gQs9KVvKc42AVIYERxC/qg7Uykjp2VvSTzNmsUCvaiJXWoUBM4NvV
-	 sr9A0m9pB1TL9/2wK9ZlAH9GskQ44maBr555Dz+/UeuNht3rm+Rc1M5JHcblJTz0zl
-	 dHVVBoPv9uY9A==
-Date: Tue, 8 Dec 2026 19:56:33 +0000
-From: Conor Dooley <conor@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Rodrigo Alencar <rodrigo.alencar@analog.com>,
-	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH 01/11] dt-bindings: iio: frequency: add adi,admv1355
-Message-ID: <20261208-tanned-viewer-557421a27c7a@spud>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
- <20261207-admv1355-driver-v1-1-4d025b50725c@analog.com>
- <sashiko-outbox-255634@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DHYV58Yt
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hdA/G6yCUKm+om9K3Fwr44coh2Lxjb7bx1wzQ6nKhO9aTNs2ez/fNGKzZSapdVK61QvM1x3Y70f76LhgpS3B7KT6YW+c4Juj3bpa6LgtPmSVpuJxAG9CIhtybQ9ApCFLMfRnhURqY9qsziDfqvdBtETRY7WkWa05HSep3IEXBlUx7iaFmEaqaIXaK47c+nN0qsaNhWxx/P229yIrY9KbGLlBTy/0Qf5vNZ0N5HA56+57NlzJIUkTiwXBdery+WpPdLQZyIVX4a5LZOUgQr9v+CS43I+DM3aNEVsPUznqQyQtDX/Ufsrxb0foCMF7yrdw400WpnzDPfUd1NyiYnn30Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=PI1jiltUQasy70NhUlL0Btw6lCTpZKl013XGt1ufiFw=;
+ b=MA6g3Ym3r0EEeMGRJOHIFxNnlfRlbUYGnX3qvKZ1oQ+PBoKTndMeFNNvHd1ggKPeMZQFaaFHlxPJvL+PCNTRK+9C+tsM9LHprzVz0IJCoxOt/TxRgxwgPQpD7h44oH2SCQoQBQ1wxeLTeaw94tlx7D8atHjWedeS5rM+MRMkSr6ie2K1SQjdnVPcBKouj6Fax9wOOOAy+S7Rk+512UkApWSvzyV4e/9sdw9htcLsG6purO5l7sZi4udiCJ/IupxeKs09RLKEE1mzc5vfrml/HSIalLxKO38CWh94lHLI4bk/4gt67Y2+az2HaPVp/K0EL5xMzMT+RQNgs6GFov7BtQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=PI1jiltUQasy70NhUlL0Btw6lCTpZKl013XGt1ufiFw=;
+ b=DHYV58YtqSFRtAbcYvR9RoNXVDgCoSOweE1fyKaohUzYxcUwcNNKxZamYiaB2moAgz+mrfQeaa35wSLqDQdOnTdAnb6/sy4MosDpZ/h8E1S75kVI4ZNhzzw+OMjXk10iIVAFXkSFhhgTocK0SM1nBMdljgLVlcOsh9NWEsCsaddMjqPZ0FLJ5G02BnfWkbEc/J+maU8TbWK6+SvXBYtxSLw0D4Zt6CJki/Hv4LU/i7hejODczW+e/p4OMWxTdlsfG6WeLLDpvkb3NNMOOZ6bjl+oxA5TKyhISnIFslIMj2wMMg3Y5tfY+OuxKmOUnK9thOmdbc0wi9418zCJiapgZA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
+ by LY0PR12MB991900.namprd12.prod.outlook.com (2603:10b6:404:215::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 20:38:37 +0000
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0%3]) with mapi id 15.21.0688.011; Tue, 8 Dec 2026
+ 20:38:37 +0000
+From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+To: Rong Zhang <i@rong.moe>
+Cc: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Corentin Chary <corentin.chary@gmail.com>,
+	"Luke D. Jones" <luke@ljones.dev>,
+	Denis Benato <denis.benato@linux.dev>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	David Lee <david.lee@trailofbits.com>,
+	James Ye <jye836@gmail.com>,
+	Armin Wolf <W_Armin@gmx.de>,
+	Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>,
+	linux-input@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 2/3] leds: multicolor: Refuse multi_intensity writes while sysfs is disabled
+Date: Tue,  8 Dec 2026 21:38:33 +0100
+Message-ID: <20261208203832.1813551-2-aambrozewicz@nvidia.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <875145c3aafc573cffe893080fca59de7b65e804.camel@rong.moe>
+References: <20260709101210.104975-1-david.lee@trailofbits.com> <20260709103011.60FE51F000E9@smtp.kernel.org> <20260723112813.GA3363113@google.com> <20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com> <20261207-leds-unregister-v1-2-aambrozewicz@nvidia.com> <9657f122c07b9a933632d2447112b9c5707a79ff.camel@rong.moe> <20261207210156.3639516-6-aambrozewicz@nvidia.com> <a4da758e6ede676db923e426cd8508614a751cd7.camel@rong.moe> <20261208172701.523788-2-aambrozewicz@nvidia.com> <875145c3aafc573cffe893080fca59de7b65e804.camel@rong.moe>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TL2P290CA0002.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:2::12) To PH7PR12MB5974.namprd12.prod.outlook.com
+ (2603:10b6:510:1d9::19)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,87 +114,81 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="nUB4hzsmidkP0Fiz"
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-255634@kernel.org>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|LY0PR12MB991900:EE_
+X-MS-Office365-Filtering-Correlation-Id: c8c60f21-0c8e-4028-5a13-08df556b3c50
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|22082099003|18002099003|10067099003|261102123227099003|56012099006|261026121527099003|261021121427099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	KgBq0/WBO+7YL8imLAXZjhPhRijKxaEe2jK/1yM0lFSjqbJCcSepRC11mKTJHvW8ooaFD6odqY0JbQdkxkSe/nfoxQjMLL+ZnQuXi9UXAXcmI4ogBCrCGVrhm4glDGyyc2fM03zulF/PWCDELmT/uFXwFmAZRNvHGlljfubsKoqEePEhKSVI6zTZVz2n2Dg9y0idWqJmZN4kbk/YJRp/9j0BzRG+gDx7CgwfXR/UueGfx70g9EIFFnxc8Ge4ASOooPU1GZ8+F3E1JPFElYqqD79gs1xv4L3pNvMOS9dTfFFPnaXGSycg5HvDF2Jh2FB7ZplCRxn5CYMdNvhkwLMHW4XxwKPIYrAjRV2AKWj1m3r2EzgtFkitysJ5I7DXAEDAZ7NPY+n3qAr58iXT2IR3bZO2rsaNkvlpQyd9EvI6hwvGwSLUh2sLZ4osKFrSthRIjhmGP9N2AHFuK/DKtkqp+gveTDfSKgigzTMqasNGn3CJwS8qwD7itkpAvmX1oRGlReeIS/8Z/gPDOWRp9ExVvxDeBWxow3E4GHxKS1eMq8OpvSr1PGFkOVOb8MoEKPLjRuEiRlnKFzABDIcxrK5t29m0+VT9zzy+5vjt1OD4N1OIOa350moyLvvnpwj02cOA6HxPlWuQigZ2Y1ETSe/+XODDu4moyFwYVYHXR0mUIOc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261021121427099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?V0d7uvS5JcH14Fc9W9xy4U3OuCuPhsLGMYxnI+JFaiKlAC/cKFKLaN57QXKA?=
+ =?us-ascii?Q?N8zJbVx9Mo3xQBpJvgSuvH0RfG6B3+KcrtPREqRM4feXFIoVoQ3W9fPX8J/t?=
+ =?us-ascii?Q?QaAMOT4+xS8dTcBEnqjCeYP8BAeD6XnNsc0Xzl/HUmnU4YlnnxpV6Nu+Qcma?=
+ =?us-ascii?Q?AwiGwizDeL5Zxj12+DocpLhgH6dTMu7JM/324BY5nu2sL+N4y7ywt9YmUj2y?=
+ =?us-ascii?Q?gIhGbf7PlTanhX7oepAvP8FTp6dTZwczWUXsWkeNu7qLkzezte2MwIzk8Y7+?=
+ =?us-ascii?Q?Iiu36mMtw/KfOQip6if7pw2KSheab2FsNp5O5n55v/zTQvi9M1ychbPBn26p?=
+ =?us-ascii?Q?uSRq07KTt2IYC46DtOqQ8+x5H5dxvZCUC0To+v/v90leJQWPpPCjaVsZeXtP?=
+ =?us-ascii?Q?LBLlAhzZ4s/RkvoiM9OZqeWjqK8G8QoRaM1SETrUIGypl8+WIBZfH5BSnzL0?=
+ =?us-ascii?Q?TqKNq96vU0dxiX9fQ6lNGfg0OVgqE6BdycSQa6IMmnAwSK8UIdUuLdJ+CDlz?=
+ =?us-ascii?Q?RU801qYCj+uAj6LPbtD2DW/AkPa5cLLtN4y88UgVMycqGkcBKOZEGFdV09qh?=
+ =?us-ascii?Q?+8pZDNWkI+SNdw8CFFp565tifWuvbvThrGNCS/45VWe6F9umvR0dIOgZCshL?=
+ =?us-ascii?Q?edLjZYd3a06rFWq+lJ/Gq7pdokniDNUBOcg8sbp9DWlFMn+UfR411g+KEq95?=
+ =?us-ascii?Q?wV4Lp8Lk65cilt/Ozx5uaqG85ej2rm/U1ALMEqueBTtNYZx+OobtltzEkc5b?=
+ =?us-ascii?Q?mo+4S1LB/khPSOkKv0AQrmNIFEosvlupHNVZZDTercdbZk0QAiS/pyt3lJsF?=
+ =?us-ascii?Q?OVmDzPKF1B5asd/mfgnngzIHO5mBynzCuYDM5dCOZke/wxitNpTMj5AQYKLI?=
+ =?us-ascii?Q?Axq60M3VvTmWZ1yPLlC6hLxK6cLGtQAnjEp7sV2+ZDAmgXy+4p5ld6peThts?=
+ =?us-ascii?Q?Cl4uKqd9BOaZ5P3bSd76lGfju7ZqsQCdmXuOgfJyr5t4xQ3bt2nPWUNOjLT8?=
+ =?us-ascii?Q?3F1sUioFsZAxIB4UBTSuR73ScrZz1tFq3dzpuqm7WkHWruyP3YCTPLv2DLhx?=
+ =?us-ascii?Q?vCgr3b24PRQTgL2oqSNuTe1E4Xjf9+Bb1MuZBo/TjrYS01TwAipPKvFZWWSO?=
+ =?us-ascii?Q?DyEnYr1vYYoj+jO1DgSfnywNLG0hl7J8i/22NV9S6jlbC58Og4KTpuNPGxEy?=
+ =?us-ascii?Q?z3Nkje8Vj4EVZLYgc2sDkC3LZnQIPbNQ3V+9qPoQECXzKgSRo3SKJ3FVkSdL?=
+ =?us-ascii?Q?0TiO8hGN+PXs7VWOez8hzt6AigQI4C2j5kRMV+PLAQrsJEnyoOBJf3d/9wJC?=
+ =?us-ascii?Q?LZfNOIiCUHur7qk9BuY7S5RUtNvX+PgXsKjUMRzfPwQhGZjMnnm7t66ub/TB?=
+ =?us-ascii?Q?SLfVXI3M7PXRIJKpjggD0vmVuWmu4bLS4NKwXvk/orBGTg6o4aRAavFZraAu?=
+ =?us-ascii?Q?8WrIyKwi30Yt6GsPxGwLC+Wwr+pxVABMUYLxpchyuW7slgNhH9F9Trv/J40M?=
+ =?us-ascii?Q?FjjDXCFavy9wtpqIr9bc2Ra3DDRsh5fb9rnyvFIzlrpo7AmwBe238GMfY08m?=
+ =?us-ascii?Q?F3qIxYu4qATjzSF92LtyfGSG/AjsPOR/xTyqy5rzXukyAVkrVA3/IL8RrqHm?=
+ =?us-ascii?Q?k2RyBeV2qQDakJfWRrd9aANOi+EggijRY5PYKibO+N0aZbMyp1vT/zVZMjyn?=
+ =?us-ascii?Q?RgMKrSgtKZVIhgCsrBibeIRLN3qbYpmBGsTxZFoKlRDQXJgO9Iki73HPZ1ag?=
+ =?us-ascii?Q?ELxeuRoNmA=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c8c60f21-0c8e-4028-5a13-08df556b3c50
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 20:38:37.3436
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: vR92rLJO576K5Nl7FTyFmBgvgoJ/IMZYulBi+sUCTITvZoCZgpv9hskr9ILn35FE8qcrWmKZdPM7/6DIZFriVg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB991900
 
---nUB4hzsmidkP0Fiz
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi Rong,
 
-On Tue, Dec 08, 2026 at 02:26:59AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] dt-bindings: iio: adi,admv1355: missing spi-3wire property
->   breaks 3-wire DT validation
-> --
->=20
-> commit f349f0e10157896a178d3d37a0eabab0e1a8cf17
-> Author: Rodrigo Alencar <rodrigo.alencar@analog.com>
->=20
-> dt-bindings: iio: frequency: add adi,admv1355
->=20
-> This commit adds the devicetree binding schema and MAINTAINERS entry for
-> the Analog Devices ADMV1355 wideband microwave upconverter.
->=20
-> > diff --git a/Documentation/devicetree/bindings/iio/frequency/adi,admv13=
-55.yaml b/Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
-> > new file mode 100644
-> > index 0000000000000..a37fd0d181dc7
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/iio/frequency/adi,admv1355.yaml
-> > @@ -0,0 +1,160 @@
->=20
-> [ ... ]
->=20
-> > +properties:
-> > +  compatible:
-> > +    const: adi,admv1355
-> > +
-> > +  reg:
-> > +    maxItems: 1
-> > +
-> > +  spi-max-frequency:
-> > +    maximum: 50000000
-> > +
-> > +  spi-device-addr:
->=20
-> [ ... ]
->=20
-> > +allOf:
-> > +  - $ref: /schemas/spi/spi-peripheral-props.yaml#
->=20
-> [ ... ]
->=20
-> > +unevaluatedProperties: false
->=20
-> [Severity: Medium]
-> Should spi-3wire: true be listed under properties?
->=20
-> The commit message states that the device supports 3-wire SPI, and the
-> driver checks SPI_3WIRE.  Because spi-peripheral-props.yaml does not
-> define spi-3wire, unevaluatedProperties: false rejects any devicetree
-> node specifying spi-3wire during dtbs_check.
+On Wed, Dec 09, 2026 at 01:58:13AM +0800, Rong Zhang wrote:
+> Usually it's preferred to avoid back-and-forth changes as long as you can
+> rearrange patches to get rid of them. For example:
+>
+> Your PATCH 1: leds: class: Refuse sysfs writes once unregistration has started
+> Your PATCH 3: leds: trigger: Do not attach a trigger to an LED being unregistered
+>   My PATCH 2: leds: multicolor: Adopt guard() for mutex
+> Your PATCH 2: leds: multicolor: Refuse multi_intensity writes while sysfs is disabled
+>   My PATCH 1: leds: multicolor: Adopt sysfs_emit_at() everywhere
+>   My PATCH 3: leds: multicolor: Update brightness when reading multi_intensity
+[...]
+> Does the order make sense to you?
 
-spi-3wire comes from the controller binding, so sashiko is correct here
-if this device supports 3wire.
+Yes. I plan to use this order in v2, with Cc stable on your guard()
+patch, since our 2/3 needs it in stable.
 
->=20
-> --=20
-> Sashiko AI review =B7 https://sashiko.dev/#/patchset/20261207-admv1355-dr=
-iver-v1-0-4d025b50725c@analog.com?part=3D1
+> You can keep my tags anyway.
 
---nUB4hzsmidkP0Fiz
-Content-Type: application/pgp-signature; name=signature.asc
+Thanks, I will.
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxhg8QAKCRB4tDGHoIJi
-0grbAP96ucNkCHwPibFCvVNjGaUIBO3zSzg8P8K1GmQXhBoR6gD/dX6udiBVOqRF
-bCJgkXa5W4Ek8PCVMv4UR5uQzMBZhAY=
-=PGXS
------END PGP SIGNATURE-----
-
---nUB4hzsmidkP0Fiz--
+Adrian
