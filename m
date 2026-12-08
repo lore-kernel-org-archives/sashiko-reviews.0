@@ -1,44 +1,179 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.52.150
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712859;
-	b=UfcLV2bmCFYMShP6IplkhpmForhhNxJQZr/Gx3UaHnG4pryTjFwD52I9qP0jyzP2KYDS
-	 QQXmgbqpmHoNZ4+VmabYCFVg9hayASzF+cTye+CuRWFNnPXKr/8oG2z68FLm5Yk1h7/hs
-	 esfLQFgtitDj18AMk9xjj75vFvkDEgLecCw/ZTrvkFR3FpG6asViOYi1R3D74fObZNH8a
-	 XOiRLZFLXw1BUYWK7VII/aBQj4nrzTdwb06T4FL4JcvBWR/wUsgNAZCQC7QyAvYPBlWTq
-	 3nOe7i85cQir/5JJwwRM6SRNbxg90f9QJfz5v0X1airNwQkZGv7ahoK8P1S7CfvmfCA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712859;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=fnS/n3/Ckl6W7MdxXrUA3v8yrDrDX0gqxKpc/SsrdT8=;
-	b=F8Bh06s9Z7BP/6U8xTnzV3L5G5o9oAKxtWKDMLzkFMm9/k/xDArcFI8xzjUMbANRPsmH
-	 XfzjzCaDBPx8mPMP0rN324a//kkI0mpb6brdkhNUuasrS30eBjoEpIjKzJUR21ncZSlEC
-	 P7ozRSOEM4jLhHjIjoNnv1KHoeVSzEMHI61a0p7RMX2WNvFM9skiFBaNQev+zxfX+SFWf
-	 ZmIlaSIuKvu4QelKUMcdqcyKjFsqR4X2F4jGGMepMoneKhTixQIiVY1/JkKINqcC67SXZ
-	 3kLgj2vBx/wqqgLnf/RtdA/bBXMKxYnJLPMx2yRsdt4GOqdObSk1PSkT4wcdrBxidIQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=V6TBZQLx;
-	arc=none smtp.remote-ip=160.236.52.150
-Received: from mail-m16023652150.xmail.ntesmail.com (mail-m16023652150.xmail.ntesmail.com [160.236.52.150])
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=210.61.82.184
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796713393;
+	b=5oh9g7UAOYd2Qni85yWiEd7S1bQEBSa1HiKxVSA2gJJw8AMeyl1jroKsz1oZXKExW4ie
+	 5LNu8HH2h69Go1UAFbmNBtV7l1NNA55H2V/4wSwIPtlsdQFCShdzWrtjrjJSOHK2sV0J0
+	 FbKA3Li1GQVbr+GZJPHk//E2GrEslFGkDqAFncmGtPPNt07+l60pIglM9rZIHQ+oS7AeD
+	 0uJehRtfX5Is6eFAAVUxkD4qXxfYebni0pqvlpwtxOExSZtNAgLo2ZzpPRJ0P6UKd2YJM
+	 TdbuNazM5SAGaO0fLdI+TESGuEuzhxsllFLKBI+msyfqW4f9J0BlAae9FgfVpKPv23g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713393;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MTK;
+	bh=XCDyCiRDQ6UUJzEORJwmIhqAVQamErqZ7jBSCcYAw9I=;
+	b=tb8ekzG05yPunV0oUqGUyJI+WhFpvDcOgBqpM+zUWt2TQUi7YJnJXkUwndxeC8SZZCmD
+	 h6s816VBD+FK+VjFm1kwCifQKhFLHTjh2pPU3xdzhNPajl7cRR6Mg51XFEeWKbXnq7AqT
+	 O2CpaS289QaLRW+xGEO+m/g0Ir72JPMX7cQP8L3rNiVyHgq9NCWXCi1sBBIghmNMTJEJJ
+	 f/CqW4JpVe+G5yJtdpYus/VE5Vg9ULnHkAATM8OCV8Rro+FR8PzAqSKj0SRyjbfifR3nI
+	 trlkpP0AfRYScA99xbLc701UZzaGdebs9ag80xuU23Wef5sYGNXnzjYkoLoajevJMww==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=mW6etOCm;
+	dkim=pass header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b="jx2W2/dv";
+	arc=fail smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C244606A6A8
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 06:54:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C244606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12EF6606A339
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 07:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12EF6606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=V6TBZQLx
-Received: from [127.0.0.1] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 701e01da5;
-	Tue, 8 Dec 2026 14:54:06 +0800 (GMT+08:00)
-Message-ID: <403385d4-317e-45ac-b785-9799845b4ba4@rock-chips.com>
-Date: Tue, 8 Dec 2026 14:54:03 +0800
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=mW6etOCm;
+	dkim=pass (1024-bit key) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=jx2W2/dv
+X-UUID: 694ab166f2d511f1a7aecdb2598be72c-20261208
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=XCDyCiRDQ6UUJzEORJwmIhqAVQamErqZ7jBSCcYAw9I=;
+	b=mW6etOCm2O3REFF9oq+tN8yQC7rT90pfuWyurLqz+FNLvqRzoTKZl3XKeBnTJjR74GMTwj+6Upc/wF+4CODvOXvRIvohP6efezoaSWmazS6BoVwBqWNecwzK1iwuaPW9UPMo+lovVxUPmRveWmpOcUWunZFTabqHyL/Ad63FgMw=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:cbf37d01-775f-4bfa-8335-84bc0b5533ac,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:b5a29a1a-ae4c-4a2b-b1c4-72e411efd0c9,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|136|836|865|888|898,TC
+	:-5,Content:0|15|51|99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:
+	nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,AR
+	C:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 694ab166f2d511f1a7aecdb2598be72c-20261208
+Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw02.mediatek.com
+	(envelope-from <chunfeng.yun@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1823953083; Tue, 08 Dec 2026 15:03:03 +0800
+Received: from mtkmbs10n1.mediatek.inc (172.21.101.34) by
+ mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 8 Dec 2026 15:03:02 +0800
+Received: from SG2PR04CU009.outbound.protection.outlook.com (172.21.101.237)
+ by mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Tue, 8 Dec 2026 15:03:02 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=gZPwD1RX+rFAVavDGKkHj/p+kAeDMgtHwEn9M0+SDEhC+6LtYL08HaMaEtd9pV33pppK45A0pReAj4sE7/nwg31fA2X2i/gTj+BDW/Zt+ffJHo6WkmmUR7JhvwxGGqIIYXpI0WbzPAB+K7+5am6Xr/e3+/ZG8EtTQpuvuTnXtqLNLAfBDThnPztC5kMvnuuOqDr8Y/d5i+71PkgV7lt6QBguZp+gkVF2YfvvVi9ki0Qqf0p3wlP72Dofia30P1vq4XEovgZukdwPCmrylWWuaFZT/5ws2nYxjCQqKiqfzPGfXWdjhtnpjlcZGTT4mvauLHRGRjQyfsNjGqw/PoPz+g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=XCDyCiRDQ6UUJzEORJwmIhqAVQamErqZ7jBSCcYAw9I=;
+ b=stLXeO0i+5nbhnEMinAhFVrUNGYnqk7sv9gHHXyTJtU9Kz4/R/Idz4Pci9t0qGbp9ojaqlrZ9Rkh55FIui0cEL0soqYt02AykfZulbOkhm5y0PvQUXhZX7Nrx4hBVc8qWcse/Hv3y1aaXaMBYbm9FTP3JV/rUeuCVjpe9JLYGH58Z2vJxjvcNFL2hJgyd9MTkNIStC5wPyAzw/6HaVRWpsl53FttMh+jUohOoejRACo5HKQ4bcyY6hsaUZiQVysFfz8rx2QMhiYcFDkrIGzqD3ISpVft5eCTqE32ZmCyhw7zlr7bAI/N2LZ57AvFGeszcYTMQc+AIC6qBBHVsJxvTA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
+ dkim=pass header.d=mediatek.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=XCDyCiRDQ6UUJzEORJwmIhqAVQamErqZ7jBSCcYAw9I=;
+ b=jx2W2/dvMJL6JR8PlW548IfybLDR73J3HWTcTLn3MK2ig4/gpDbJGfJglSAfwb6SzI/vbZwMCO4sl6TBV18xDeAXM5Xps4Rp7U3Nd0J5h1b+P94GChGPFs5ikbx6/jP13jnKMGoG7p6YfGFxicrL/mDv60BJvrORTYrDRxFFXm4=
+Received: from OSNPR03MB9677.apcprd03.prod.outlook.com (2603:1096:604:471::11)
+ by TY2PPF080DB0AC1.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 8 Dec
+ 2026 07:02:59 +0000
+Received: from OSNPR03MB9677.apcprd03.prod.outlook.com
+ ([fe80::5af1:6974:a8f7:dc02]) by OSNPR03MB9677.apcprd03.prod.outlook.com
+ ([fe80::5af1:6974:a8f7:dc02%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 07:02:59 +0000
+From: =?utf-8?B?Q2h1bmZlbmcgWXVuICjkupHmmKXls7Ap?= <Chunfeng.Yun@mediatek.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
+CC: "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>
+Subject: Re: [PATCH v4 03/14] thunderbolt: Internalize non-MSI-X interrupt
+ request and work in NHI core
+Thread-Topic: [PATCH v4 03/14] thunderbolt: Internalize non-MSI-X interrupt
+ request and work in NHI core
+Thread-Index: AQHdhJNlM+GMwJEeoEiZisdkcyPCPLdOIoyAgASYewA=
+Date: Tue, 8 Dec 2026 07:02:59 +0000
+Message-ID: <c52a7ea785d44b7c12efcf2a4c9a86b0f5107146.camel@mediatek.com>
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+	 <20261205083342.4009278-4-chunfeng.yun@mediatek.com>
+	 <sashiko-outbox-251307@kernel.org>
+In-Reply-To: <sashiko-outbox-251307@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: OSNPR03MB9677:EE_|TY2PPF080DB0AC1:EE_
+x-ms-publictraffictype: Email
+client-request-id: b5a4dbf5-4904-4622-8f52-8ca907b0782c
+request-id: 3a588d9a-b2a3-4dfe-bbd1-08df54f94b03
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|366016|1800799024|5023799004|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|56012099006|261102123227099003|261022105027099003|261026121527099003|261028144727099003|261026140227099003|261021121427099003|10067099003;
+x-microsoft-antispam-message-info: g3Jh5jlzQXnuZuQdG/w754HGlnj+c4jjzwiAWEVXOL/W1ypEy0F5821B/W4LuPNXY6M8x5fSz2tiDF4SyYyfq1b3C3q6s6w49/CYOzdhXg6f8L3to6fH+wmW/nSCxsHxkoBS9yZoDVLHpHoDQtlU2ZQ931ptjymBR3a7+CBCVARmTKoleK6WI/pBTCgOCVginn+eH03gR3yTqiuUXV/vX9qkt2qfOrjG6Ok4thg19TaDKw7tNtqQ/byvZYQj801slkND8BkTTW3FiAny7Ty6piiAjArCRlDSuHj+u2ytx/2DG8elzwpmYr7s1nPZFMTEAK3oasGpD5a7weyRyEtmPjAFeQcD+FOPu37CO8JEuFZKKqAo50dggsoQazrJUP/qWpNirpLcdRWTBuha7O3dustFlje0zqbDUnArTGWQGGcR9YcgyRbqcktRkGkZz5Nwjxby1Q+x7vGGbp5k+jCtI6PW6o11sBkNWmzPWpmHE2OxXjx5czC8RB9QwtzA3/HcjCKlVgF0I+zllt8bFuxeMxb5D6sNjBM9Aaz+tK14GOchfxMZ73F+b5oG5tJgJJa8AGFtbB3IX831UBf9231j8qQszw31vLjP8khqHjkolkMSUSqIZyUmtBDcVqMCx5valKEXxpCkSzi5BCaWFSnG2dUfxG5SRuTxbfsxKw2y3g0=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(5023799004)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261026140227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?UmNnRWdxbG1OQ0hqemJDRkZZUlI5ZVYrQUxnNWRoRXhPSU85S3BKTUJQVEtt?=
+ =?utf-8?B?VmRxT0JSMzVPTENFYzJIMy9RNEtFZGN4eGFBRGtyc2RMR25maFArZG40cjA3?=
+ =?utf-8?B?U0s0MXRCaWNTVlNqYVZJMHJnL0ZhR05VeTFyMkFNQmVXVElqTGxZYlFpOHIz?=
+ =?utf-8?B?cFZ6SS9hV2M5TEd3eERFWCtOcG1LSVRhdDdFYU55SjY4aTBHN0FXWGc3QXB2?=
+ =?utf-8?B?Q2Q4RnI5U3FzU01rMDE1NUZzaGxKOHAweDdiRTZBSWpmTm1NOVVQcDZwZHlq?=
+ =?utf-8?B?ekVKSGxMMVZzdC9pR3dHclNYVmMyVU4ydExjNExIN1pFUzhBQTdpb05CalJC?=
+ =?utf-8?B?SXFqUUF0T1hIMkhKc2Y3L2pSLzR2WFE2bzV6czZRRG5pZStlUGdSMnlBTXBt?=
+ =?utf-8?B?aUdrM2JHSmRlM0tPeUdKblorWHhkbW5sMlJEVlRQemFLdWJYZTBScGZyam4v?=
+ =?utf-8?B?SFh1eTg5Qlh4YkJIV3llVGtuUGtBelV4MXdzWUR3K3ZlTzk0ZW1BcVJFY0xW?=
+ =?utf-8?B?REg2MVh0L1daanZSLzRSMHdTTDhiTEVLTTRmQ3hCUHR1VTR6RkcrcDNVWVJ3?=
+ =?utf-8?B?ZUh4MkFwa1NML2EyRndPZ21DbGhKbDN2U3FONVh3MDM3L0ZOYjNKUG9qaGFY?=
+ =?utf-8?B?Wms0S25IQ1hGY2pMeHJLRGxNbWhxbUdndHkyQ05JMXVRRk9Ldm1BS0FpeUV3?=
+ =?utf-8?B?ekszWG1zS2FWOThDTkNvTENVVzhqQTFmeXRkcjczMmg2bklsc2Excy94SXFl?=
+ =?utf-8?B?Ri9ka1F6SW5Ga3F1SVE3TDhOL1ljdUVDNk82bGlRaEtibU1CY0NmbjRHRmdk?=
+ =?utf-8?B?RE5xWEE4SnVid0ZTQXFVbllrNzBLU3lodGh1Y2pvcmJCT3lPRG8rTlNGQWNL?=
+ =?utf-8?B?b21PdTlmak9CMWpSSDZWSlVNbkdjS0lCWFArRTBEaG96SWJCbGp0SUltOUU1?=
+ =?utf-8?B?ZzRGRGVQdVRmN3EvWWRWRmRRTVdlZ3dlVERyYlhyUkhKNHpOYWJ6dlJXcFlG?=
+ =?utf-8?B?TElEQkE5OE9VcDl6SUlFam4wUXM1c3NvQ2JqbU5Lc091WERQbTVGQkJVNm44?=
+ =?utf-8?B?MklZdFFBWENGZStjL1VrRTFPVmViZC9pSEk0dGdkd3ZVNDd4NWRtaDYzRXIz?=
+ =?utf-8?B?aVhqY1M4TFNPSzlha2pGZndadzdTcU5ycEgvRzJBMEU4Q2VYQjNGSElyVngw?=
+ =?utf-8?B?UFp0TjJtdXJEeEpYaWxaUEpwbzJIdDd5TTlyUVN4Y0d6MGtPZzdEOVg2Qncx?=
+ =?utf-8?B?aDNiZEQwdVcrNXp6MmhBNlFOVUhQVURIejlETExGdyt0TG5vdncrN2UrRjlI?=
+ =?utf-8?B?c3BvVWl0dmJyWnR6RFVGZ3dmZk4vT01RZE5iRnh4UXo2c05JcStrbHdyekxp?=
+ =?utf-8?B?Q2pEaXhsUnp5MEg1dFFJRGJMU0hWM2pVSG83OWppUkFIWUNKN2NDaHcyWEdU?=
+ =?utf-8?B?VEdSWFdzbk1QTXdvakNMc2hNd2V1bzV6Yko2Nnp3MHZWTWlFVlJLVTlkTzh5?=
+ =?utf-8?B?K3VBcW9KeFhidUhHbXM5UjJMRjF5SlRaazZxTktEMjM0NkdBd3N6ODlLNnlP?=
+ =?utf-8?B?dXRMVE1XeDFra21tT01UWHFvdWJ5S1c2TmhERzc2Q2Rqb0EwaXZiTGtJSzBh?=
+ =?utf-8?B?dkpRNHRleGp5dHpic3hadVl2M2VkU0ZiTUgrbmxEYytPRDBNcTdxcmV5TEE5?=
+ =?utf-8?B?dW5HQStGZjM1SnZwTjVTdnB0ZlNQQ0hBa0pVNlZYVWI0QlVHWCt1aTJaekR6?=
+ =?utf-8?B?cldCZi9pZ3pRcVlrbWVibFArcjFldURoYlFEYkxFZ1ZKZXAxUFdwM09Fandy?=
+ =?utf-8?B?c0J2c2xpSkpzaXNoQ3pVbGp1TjIyQTVyRHZZM2VKRVE2MzBabEZMSkxKSHFN?=
+ =?utf-8?B?RmxXV3g5dHBXWkFkMk9vYnIvSFZTN0xMMkdxRlgwMXdmZ2MvOXYrQ2FwLzZp?=
+ =?utf-8?B?OG5TbEt0VXd6NGVYTDZRd1h6MVQ5a3owaG5kdGxtc25nNzFZdDFZU1FLUVJu?=
+ =?utf-8?B?ek1pcW02aG1sbWpJdklsSDdOZ3VoL0doeUdjUnRWemFDdTRnL0Fna3NqQy84?=
+ =?utf-8?B?ZDZmdys0V3BLci95MnU4Zkhma0tKNUJhVWxFcFhHTHdzbDBPSUYzU0IrZ1Qw?=
+ =?utf-8?B?aWQ5bm1xZ2FaSnFiVi95SzAzOG9rd1FOSXh6SW9zcEZZdHhVREJndjBlSFZM?=
+ =?utf-8?B?VW85NFYxNG9sdzIwT256NFRrSXBUcEsyZWh0cVAvQUdxMVp2R1JDZmY5V3Fx?=
+ =?utf-8?B?QUI5WjUxRlMxeklZT1VoTG03WitTS2w0NS8xRDlocTBhQVZ1UFJYb2N5dzNV?=
+ =?utf-8?B?Z3RtbjBpWkdKZGpSMjFkd2NKMVZYU3hkK2FaenF5QzM3ekQ3cUVRK3NWRmtn?=
+ =?utf-8?Q?YrMYqdekDHGRHsYA=3D?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <5D0E95BC814121468C51D1C9BA7B6954@apcprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -48,212 +183,56 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] drm/rockchip: vop2: Reset the AXI master after
- detaching the IOMMU
-To: Chen-Yu Tsai <wenst@chromium.org>
-Cc: Simon Xue <xxm@rock-chips.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Damon Ding <damon.ding@rock-chips.com>, Tim Surber <me@timsurber.de>,
- dri-devel@lists.freedesktop.org, sashiko-reviews@lists.linux.dev
-References: <20261207213828.842285-1-me@timsurber.de>
- <sashiko-outbox-255253@kernel.org>
- <CAGXv+5FfoYUn2VgTTT-YK0hxMXdLwxGv1gvPLPQk+tCYuM_gOw@mail.gmail.com>
- <69b6fc54-e5c2-43e4-a8d3-13d4862cf563@rock-chips.com>
- <CAGXv+5EkgKrm405e=h7h3MM50B4LY3KYLM_t0W2awBfikM4cPQ@mail.gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <CAGXv+5EkgKrm405e=h7h3MM50B4LY3KYLM_t0W2awBfikM4cPQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2546e533903a7kunm1567d5975b703b
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGBhPVkgfHRofGEgYT0IeTFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUJCSU
-	5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=V6TBZQLxwjxRrcwLO/vwYZAn/XO267v3zpE1fZ6yknAkVuTZcBllujKZZFGTJ/iya5YTHFwj/ZrhX/recE7fhR67Lb9k9GzCBuvGE2I7/SYaVlY+WwOFxtHYwM2qywr/f5a3HH6ak/lTCtTsqaoL+zo+3+zxNdN7NwqNBj4Bsv0=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=fnS/n3/Ckl6W7MdxXrUA3v8yrDrDX0gqxKpc/SsrdT8=;
-	h=date:mime-version:subject:message-id:from;
+X-Exchange-RoutingPolicyChecked: G+hDzVJrKwKVZPoT5E2vjVUocos4eb1XOoRzMGajvo6OgfU0/F5KRyUR63r3HoR+hWvkJ/1qQZ+f7YS3syzYZ88Z46EDrSBzP6/yxA1yudf3harRkd40aJ+rcGJKymGS8HP6auRIJgY4jXPJACjRX46CNyYkVxhwZcWs597nxuUeS9/VDVf+T75fkmfODh4noCH0y1CUFT/R7WZPmUalgF0V+FLHc9wSoBZ+dJaq/bOG3L/7PFW6oJzT5H7Cmq8QoE+M4qaU2aZB5YiDaa7SlzOLSs7u0hDe9mN8XzSYexCjIwRSiMnA89ToScr2JTciUgEgucyYukpKMFPjR2IlBg==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: OSNPR03MB9677.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3a588d9a-b2a3-4dfe-bbd1-08df54f94b03
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 07:02:59.0828
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: sfiANJ3/khFREG4+Ghh/yFEk1RnaIoJzp+IZ/Hp1UjcNmHZSEYvdkDmFakGludK55tS5kxzLSo1Oztp9TjKWtHnl+tpbWjBVHtIdXKUsyW0=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY2PPF080DB0AC1
+X-MTK: N
 
-Hi Chen-Yu,
-
-On 12/8/2026 2:41 PM, Chen-Yu Tsai wrote:
-> On Tue, Dec 8, 2026 at 3:18 PM Chaoyi Chen <chaoyi.chen@rock-chips.com> wrote:
->>
->> Hi,
->>
->> On 12/8/2026 11:25 AM, Chen-Yu Tsai wrote:
->>> On Tue, Dec 8, 2026 at 7:12 AM <sashiko-bot@kernel.org> wrote:
->>>>
->>>> Thank you for your contribution! Sashiko AI review found 2 potential
->>>> issues to consider:
->>>> - [High] drm/rockchip: vop2: AXI reset still races with PRIME IOMMU TLB
->>>>   zaps
->>>> - [Medium] drm/rockchip: vop2_disable() detaches IOMMU before resetting
->>>>   AXI master
->>>> --
->>>>
->>>> commit ebceebaf30f19a8c68728d80ba6f88bbd8afe86d
->>>> Author: Tim Surber <me@timsurber.de>
->>>>
->>>> drm/rockchip: vop2: Reset the AXI master after detaching the IOMMU
->>>>
->>>> This commit reorders vop2_disable() so that rockchip_drm_dma_detach_device()
->>>> runs before vop2_reset_assert_deassert() on vop2->axi_rst.
->>>>
->>>>> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>>> index 76d151b8bc52b..539181570127f 100644
->>>>> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>>> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>>> @@ -973,10 +973,11 @@ static int vop2_enable(struct vop2 *vop2)
->>>>>
->>>>>  static void vop2_disable(struct vop2 *vop2)
->>>>>  {
->>>>> -     vop2_reset_assert_deassert(vop2, vop2->axi_rst);
->>>>> -
->>>>>       rockchip_drm_dma_detach_device(vop2->drm, vop2->dev);
->>>>>
->>>>> +     /* Resetting with the IOMMU still attached can hang the SoC */
->>>>> +     vop2_reset_assert_deassert(vop2, vop2->axi_rst);
->>>>
->>>> [Severity: High]
->>>> Does detaching from private->domain still leave the IOMMU active during the
->>>> AXI reset for PRIME buffers?
->>>
->>> So I think the bigger questions are:
->>>
->>> - Does the AXI reset also reset the IOMMU?
->>
->> Yes, it will.
-> 
-> Bummer.
-> 
->>>
->>> - Do we need to keep the dynamic IOMMU attach/detach for vop2?
->>>
->>> AFAIK the dynamic attach and detach was added at the time for vop because
->>> the IOMMUs lacked control of the shared clocks (and power domains). That
->>> is not true for vop2, so perhaps we could just drop the code around it?
->>>
->>
->> Could you please provide more background information?
-> 
-> My understanding is that when VOP MMU was added initially on RK3288 in
-> v3.19, it lacked associated clocks. The clocks were later added in v4.18.
-> Meanwhile, the VOP driver was added in v3.19 and DT enabled in v4.0.
-> 
-> For the IOMMU to work correctly its clocks need to be enabled for any
-> IOMMU maintenance operations. There is also a large comment above
-> rockchip_drm_dma_attach_device() in vop_enable():
-> 
-> /*
->  * Slave iommu shares power, irq and clock with vop.  It was associated
->  * automatically with this master device via common driver code.
->  * Now that we have enabled the clock we attach it to the shared drm
->  * mapping.
->  */
-> 
-> OOTH, when vop2 was added, all the IOMMUs had clocks described. Only
-> catch was RK356x on which the IOMMU initially was missing its power
-> domain, but that caused a hang and was fixed, and the fix was backported.
-> So I think vop2 doesn't really need dynamic attach/detach. But the AXI
-> reset complicates things.
-> 
->>> And all the IOMMU clocks for vop platforms missing were added in v4.18 in
->>> 2018. Maybe we could revisit the mechanism? It makes adopting GEM DMA
->>> helpers in the Rockchip DRM driver very complicated if not impractical.
->>>
->>
->> Could you be more specific? Does this imply that the private domain
->> should be removed?
-> 
-> The recent rework of 32-bit ARM DMA API [1] should allow the driver to
-> just attach all vops to the same domain (probably the one on the first
-> vop), instead of using a private domain. Then the standard dma alloc
-> API could be used, instead of the custom allocator and iova mapping it
-> currently has. In short, the driver could switch to GEM DMA helpers
-> and drop a lot of custom code. (It's probably doable now, following
-> the pattern of the exynos driver, but the API rework makes it simpler.)
-> 
-> But if the driver needs to manage the clocks around IOMMU operations,
-> it just gets messy. I haven't really mapped out what a workaround would
-> look like yet.
-> 
-> 
-> ChenYu
-> 
-> [1] https://lore.kernel.org/all/20261118-b4-arm32-iommu-dma-cookie-v4-0-0c5561288e22@nvidia.com/
-> 
-
-Thank you very much for sharing this information. We've actually been
-running into some issues with the private domain recently as well[2].
-Once we're able to migrate to the default domain, I think the problem
-will be resolved. :)
-
-Btw can we also make multiple devices get the same default domain on arm64 
-or other platforms?
-
-[2]: https://lore.kernel.org/all/20261204102757.47697-4-pavone.lawyer@gmail.com/
-
->>>
->>> Thanks
->>> ChenYu
->>>
->>>> On ARM64 with CONFIG_IOMMU_DMA, iommu_detach_device() re-attaches vop2->dev
->>>> to group->default_domain via __iommu_group_set_core_domain().  Because
->>>> pm_runtime_put_sync() has not run yet, rk_iommu_attach_device() adds
->>>> vop_mmu to group->default_domain and calls rk_iommu_enable().
->>>>
->>>> Meanwhile, rockchip_drm_dma_init_device() sets drm_dev->dma_dev to vop2->dev,
->>>> so PRIME dma-buf import and teardown map and unmap on group->default_domain
->>>> without holding vop2->vop2_lock:
->>>>
->>>> CPU0                             CPU1
->>>> vop2_disable()
->>>>   rockchip_drm_dma_detach_device()
->>>>     iommu_detach_device()
->>>>       rk_iommu_attach_device()
->>>>         rk_iommu_enable()
->>>>   vop2_reset_assert_deassert()
->>>>     reset_control_assert()
->>>>                                  rockchip_gem_free_object()
->>>>                                    drm_prime_gem_destroy()
->>>>                                      dma_unmap_sgtable()
->>>>                                        rk_iommu_zap_iova()  <-- SoC hang
->>>>     reset_control_deassert()
->>>>
->>>> When a compositor frees PRIME-imported buffers while the display is
->>>> disabled, rk_iommu_zap_iova() can still write RK_MMU_ZAP_ONE_LINE to
->>>> vop_mmu while axi_rst is asserted, causing the same RK3588 hard hang.
->>>> The new comment saying the IOMMU is detached is also inaccurate on ARM64.
->>>>
->>>> [Severity: Medium]
->>>> Can detaching the IOMMU before asserting axi_rst expose untranslated DMA
->>>> reads if standby times out?
->>>>
->>>> If wait_for_completion_timeout() on vp->dsp_hold_completion times out in
->>>> vop2_crtc_atomic_disable() (such as after an IOMMU page fault, which commit
->>>> 67a391e50271 ("drm/rockchip: vop2: Reset AXI and DCLK to improve robustness")
->>>> used axi_rst to recover from), vop2_disable() still runs with aclk enabled.
->>>>
->>>> rockchip_drm_dma_detach_device() runs rk_iommu_disable(), which ignores
->>>> stall timeouts, disables paging, clears RK_MMU_DTE_ADDR, and releases stall
->>>> before axi_rst runs.  Any wedged AXI read using an IOVA can then hit
->>>> untranslated addresses or fail rk_iommu_enable() with a WARN_ON().
->>>>
->>>> --
->>>> Sashiko AI review · https://sashiko.dev/#/patchset/20261207213828.842285-1-me@timsurber.de?part=1
->>>
->>
->> --
->> Best,
->> Chaoyi
-> 
-
--- 
-Best, 
-Chaoyi
+T24g5YWtLCAyMDI2LTEyLTA1IGF0IDA4OjUxICswMDAwLCBzYXNoaWtvLWJvdEBrZXJuZWwub3Jn
+IHdyb3RlOg0KPiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJl
+dmlldyBmb3VuZCAxIHBvdGVudGlhbA0KPiBpc3N1ZSB0byBjb25zaWRlcjoNCj4gLSBbTWVkaXVt
+XSB0aHVuZGVyYm9sdDogdGJfbmhpX3Byb2JlKCkgY2FsbHMgbmhpLT5vcHMtPnNodXRkb3duKCkg
+b24NCj4gSVJRDQo+IMKgIHJlcXVlc3QgZmFpbHVyZQ0KPiAtLQ0KPiANCj4gY29tbWl0IGI0MjMz
+NjYyYTliMzllZjliN2E3MGRmNDc4ZjQ1MzQxYjliZDRlYjANCj4gQXV0aG9yOiBDaHVuZmVuZyBZ
+dW4gPGNodW5mZW5nLnl1bkBtZWRpYXRlay5jb20+DQo+IA0KPiB0aHVuZGVyYm9sdDogSW50ZXJu
+YWxpemUgbm9uLU1TSS1YIGludGVycnVwdCByZXF1ZXN0IGFuZCB3b3JrIGluIE5ISQ0KPiBjb3Jl
+DQo+IA0KPiBUaGlzIGNvbW1pdCBtb3ZlcyBub24tTVNJLVggaW50ZXJydXB0IHJlcXVlc3QsIElT
+UiwgYW5kIHdvcmsgaGFuZGxpbmcNCj4gZnJvbQ0KPiB0aGUgUENJIGJhY2tlbmQgaW50byB0aGUg
+TkhJIGNvcmUsIGRyb3BzIHRoZSAuaW5pdF9pbnRlcnJ1cHRzDQo+IGNhbGxiYWNrIGZyb20NCj4g
+c3RydWN0IHRiX25oaV9vcHMsIGFuZCBzdG9yZXMgdGhlIG5vbi1NU0ktWCBJUlEgbnVtYmVyIGlu
+IHN0cnVjdA0KPiB0Yl9uaGkuDQo+IA0KPiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3RodW5kZXJi
+b2x0L25oaS5jIGIvZHJpdmVycy90aHVuZGVyYm9sdC9uaGkuYw0KPiA+IGluZGV4IDBlMjFlN2I5
+NzM3MWUuLjQxYTZlYzAzYzRlNzQgMTAwNjQ0DQo+ID4gLS0tIGEvZHJpdmVycy90aHVuZGVyYm9s
+dC9uaGkuYw0KPiA+ICsrKyBiL2RyaXZlcnMvdGh1bmRlcmJvbHQvbmhpLmMNCj4gDQo+IFsgLi4u
+IF0NCj4gDQo+ID4gQEAgLTEzMzQsMTQgKzEzNDAsMjEgQEAgaW50IHRiX25oaV9wcm9iZShzdHJ1
+Y3QgdGJfbmhpICpuaGkpDQo+ID4gwqANCj4gPiDCoAlzcGluX2xvY2tfaW5pdCgmbmhpLT5sb2Nr
+KTsNCj4gPiDCoA0KPiA+ICsJSU5JVF9XT1JLKCZuaGktPmludGVycnVwdF93b3JrLCBuaGlfaW50
+ZXJydXB0X3dvcmspOw0KPiA+ICsNCj4gPiDCoAluaGlfcmVzZXQobmhpKTsNCj4gPiDCoA0KPiA+
+IMKgCS8qIEluIGNhc2Ugc29tZW9uZSBsZWZ0IHRoZW0gb24uICovDQo+ID4gwqAJbmhpX2Rpc2Fi
+bGVfaW50ZXJydXB0cyhuaGkpOw0KPiA+IMKgDQo+ID4gLQlyZXMgPSBuaGktPm9wcy0+aW5pdF9p
+bnRlcnJ1cHRzKG5oaSk7DQo+ID4gLQlpZiAocmVzKQ0KPiA+IC0JCXJldHVybiBkZXZfZXJyX3By
+b2JlKGRldiwgcmVzLCAiY2Fubm90IGVuYWJsZQ0KPiA+IGludGVycnVwdHMsIGFib3J0aW5nXG4i
+KTsNCj4gPiArCWlmIChuaGktPmlycSA+IDApIHsNCj4gPiArCQlyZXMgPSBkZXZtX3JlcXVlc3Rf
+aXJxKGRldiwgbmhpLT5pcnEsIG5oaV9pc3IsDQo+ID4gSVJRRl9OT19TVVNQRU5ELA0KPiA+ICsJ
+CQkJwqDCoMKgwqDCoMKgIGRldl9uYW1lKGRldiksIG5oaSk7DQo+ID4gKwkJaWYgKHJlcykgew0K
+PiA+ICsJCQluaGktPmlycSA9IDA7DQo+ID4gKwkJCWdvdG8gZXJyOw0KPiA+ICsJCX0NCj4gPiAr
+CX0NCj4gPiDCoA0KPiA+IMKgCWlmIChuaGktPm9wcy0+aW5pdCkgew0KPiA+IMKgCQlyZXMgPSBu
+aGktPm9wcy0+aW5pdChuaGkpOw0KPiANCj4gW1NldmVyaXR5OiBNZWRpdW1dDQo+IERvZXMganVt
+cGluZyB0byBlcnIgaGVyZSBpbnZva2UgbmhpLT5vcHMtPnNodXRkb3duKCkgYmVmb3JlDQo+IG5o
+aS0+b3BzLT5pbml0KCkgaGFzIHJ1bj8NCj4gDQo+IFRoZSBlcnIgbGFiZWwgY2FsbHMgbmhpX3No
+dXRkb3duKCksIHdoaWNoIHVuY29uZGl0aW9uYWxseSBpbnZva2VzDQo+IG5oaS0+b3BzLT5zaHV0
+ZG93bigpLsKgIE9uIEljZSBMYWtlIGFuZCBuZXdlciBjb250cm9sbGVycw0KPiAoaWNsX25oaV9v
+cHMpLA0KPiBpY2xfbmhpX3NodXRkb3duKCkgY2xlYXJzIFZTX0NBUF8yMl9GT1JDRV9QT1dFUiBl
+dmVuIHRob3VnaCAuaW5pdA0KPiBuZXZlcg0KPiByYW4sIGJyZWFraW5nIHRoZSAuaW5pdC8uc2h1
+dGRvd24gcGFpcmluZyBmb3IgTkhJIGJhY2tlbmRzLg0KPiANCj4gU2luY2UgaW50ZXJydXB0cyBh
+cmUgYWxyZWFkeSBkaXNhYmxlZCBhbmQgbm8gcmluZ3Mgb3IgYmFja2VuZCBzdGF0ZQ0KPiBleGlz
+dA0KPiB5ZXQsIHJldHVybmluZyB0aGUgZXJyb3IgZGlyZWN0bHkgYXZvaWRzIGNhbGxpbmcgbmhp
+X3NodXRkb3duKCkuDQpHb29kIGNhdGNoLCB3aWxsIGZpeCBpdC4NCg0KVGhhbmtzDQo+IA0KDQo=
