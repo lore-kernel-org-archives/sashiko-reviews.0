@@ -1,69 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716173;
-	b=jIZW9cx04E2A0RuIvMZcooWXtU5EAVbMSNJ3joWazE43F3zeo3CfbOhzUm/JAlea+DF4
-	 MmCYiAcb+aRIxBK2gUms8Esac2nmCi7W/09T0fUH3cwDzkuSycC0Xe1lhOIqxmhEaydC/
-	 hkOam96DLlJ85cl3yC6QI15ktAO6dC8Ajf3Z/EErZ4wkoHl8INjpiLyTkmLycixWIL9xQ
-	 ceF3MT7DIhBE3uODUN/ozcujFOW1BRBZTP0gQYMXuMV8yIixelKfnVB5Q5Ewugb9S7JMR
-	 lrcIRiWovtPlZbHKJ8oagCzE9BLjRewSJsZvw1bKKAbLMA3WCA7Jgs0MrzT4W3m1iTg==
+	t=1796716246;
+	b=w/9vwLC82hkZh/J66nnUVgJddc1HvA3TP6wL76xWPbERCB0+bv8/zQYNnP4/4bwMRWyp
+	 Cz6VikIGQhiLVO9IPcBRu7lmWuzQSk1c/rNYMbivUq0GYsPEeFhhjK1Dy4G/eWzD2C10o
+	 IFr27kqyLULB3+2aBVFeSEp40KfEicAjcPp6uTuZzhVpGMYg5Db9FnH54O37CkyKuoY9E
+	 Yr8aStsoGqkau291Ik8IYe3vm4MCgZXRsHndJgkcvG8cZ82Z2Ya77kuVVOth4DLp4sBwE
+	 MfIGOS3eDXzIi5A4i1n1+S0sAygB+6U9QJbUkDt1LEbMoCE1RX3uUrI8KRFYSUw0/hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716173;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
-	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=iopEt/vAGFnbHCCydt99lZFMYKZwlgLo8Idd1GZ8f7U=;
-	b=U1vh/JaC/0BtcXWalhZyJKWdJQAWt2lP68EGtojJQpEHoMg3eZOD6z7Z2LD1ZsAC5olH
-	 Aj4QJ6vG/PerL+vfctaT96VC0zOt7kvaTB8qeVr3jSpuwOyydUfBDMeSN53iTyNAu2GgQ
-	 I+YmJlceY7OVNvSXFGtL+zA2WVV6MJ/9dHIWDBfU7qGi0TcfeFk67PLD7CAX5ZkM20seL
-	 WoIe99qkD7m7IbOgZGZg7RgW2ZzuAI0akbFwwzCKM9mD5Q8QzHSZYRX1K+/nOpQatwbr6
-	 8CBeN9sNySZoc3Hx6nyuS0PBPAOv+nGaO6Mm6GhrQelSTb3NQf10sRUvO87JbZxwTog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716246;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=czvkfw37XnAvRhsO2yzK1zDiEagqaaZ2wyiumxbDhYs=;
+	b=eW1/sSyLr5oRO/1a/crwxAw8Id5+6gZzockw6vsg4xQV6T4SpBCfR2b6dthAHFRzcYtl
+	 jTzF36iXFCgPqKbe7GqJtljjiNbTD0wl5yifltvbQBD06ChbrpA0T+NqGCXGWffNYnIvy
+	 UjdOwyFqi4YTMUyBE2sFnEBMwMHYrtVh10u+/qP03jxL7/jBShii3yRwxydowrLaehuPb
+	 ro9+6bIMq3G+KcbtcFGmdalHoklrYQxmPMuswaSXP6TsvUK9Kaw+qyhyVYTOp25UutMWR
+	 badRL12HMRJ+H39vD3y9GhRol1NiVO4YLpkBpPJM9efMYga/IAmPE61yKn2j2WL+E3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=birger-koblitz.de;
-	spf=pass smtp.mailfrom=birger-koblitz.de;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=KJkDSieB;
-	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=KJkDSieB;
-	arc=none smtp.remote-ip=23.88.97.239
-Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2980D606A685
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 07:49:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2980D606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=KJkDSieB;
-	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=KJkDSieB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1796716161;
-	bh=uRkoZDJBQtugtm1k2LMCezjCHxvCfbZ/BAwwdzVDido=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=KJkDSieByqCNpsUGf0U0JWpl6g+o3Cm4MpMMLL1aDpRf2AN9giuf5K9zXPJyFgCGi
-	 Wo3Y/y7bOZW3JmlOc9C8ZVSaFnlOwy2BaEFsfRu83UEViez0xpzxyGWK1LLG1u4EzY
-	 159idFAEFzkSiBtVdPZppfvHylPTLCFAmbgy/pIK8RG6pDwdegVrm84unfw2dlgIBf
-	 t5dGHdD2uJoa3on12lxmKuc2nc0aQXT7rwkcoftGr5S56+f74LwUyA/qE+LXvKN/Tp
-	 PrEsuz14Qu22B72twPyRvE9BaNP+s0ra9zsjXCoJfSYtnzQ8hdYEILTZl2jFE7grfz
-	 Ox99tKKHtg8+w==
-Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
-	id 985B74A2E5; Tue,  8 Dec 2026 07:49:21 +0000 (UTC)
-X-Spam-Level: 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
-	s=default; t=1796716161;
-	bh=uRkoZDJBQtugtm1k2LMCezjCHxvCfbZ/BAwwdzVDido=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=KJkDSieByqCNpsUGf0U0JWpl6g+o3Cm4MpMMLL1aDpRf2AN9giuf5K9zXPJyFgCGi
-	 Wo3Y/y7bOZW3JmlOc9C8ZVSaFnlOwy2BaEFsfRu83UEViez0xpzxyGWK1LLG1u4EzY
-	 159idFAEFzkSiBtVdPZppfvHylPTLCFAmbgy/pIK8RG6pDwdegVrm84unfw2dlgIBf
-	 t5dGHdD2uJoa3on12lxmKuc2nc0aQXT7rwkcoftGr5S56+f74LwUyA/qE+LXvKN/Tp
-	 PrEsuz14Qu22B72twPyRvE9BaNP+s0ra9zsjXCoJfSYtnzQ8hdYEILTZl2jFE7grfz
-	 Ox99tKKHtg8+w==
-Received: from [IPV6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb] (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
-	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id 284484A2CA;
-	Tue,  8 Dec 2026 07:49:21 +0000 (UTC)
-Message-ID: <3b023d3f-fef7-404d-a5fd-05f6b2641392@birger-koblitz.de>
-Date: Tue, 8 Dec 2026 08:49:11 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C4E606A334;
+	Tue,  8 Dec 2026 07:50:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04C4E606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id DDD1368CFE; Tue,  8 Dec 2026 08:50:41 +0100 (CET)
+Date: Tue, 8 Dec 2026 08:50:41 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrey Albershteyn <aalbersh@kernel.org>,
+	linux-ext4 <linux-ext4@vger.kernel.org>,
+	Eric Biggers <ebiggers@kernel.org>, Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>,
+	fsverity <fsverity@lists.linux.dev>,
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
+	"Darrick J. Wong" <djwong@kernel.org>, dsterba@suse.cz,
+	tytso@mit.edu
+Subject: Re: [PATCH v21 21/23] xfs: check and repair the verity inode flag
+ state
+Message-ID: <20261208075041.GH29399@lst.de>
+References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-22-aalbersh@kernel.org> <sashiko-outbox-255396@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -73,109 +54,110 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v5 1/2] net: usb: ax88179: Make receiving FCS on
- AX88179A configurable
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-usb@vger.kernel.org
-References: <20261206-fcs-v5-0-b84878a684f2@birger-koblitz.de>
- <20261206-fcs-v5-1-b84878a684f2@birger-koblitz.de>
- <sashiko-outbox-253986@kernel.org>
-From: Birger Koblitz <mail@birger-koblitz.de>
-Content-Language: en-US
-In-Reply-To: <sashiko-outbox-253986@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-255396@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On 07/12/2026 1:08 pm, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] net: usb: ax88179: unlocked rxctl RMW and races in
->    ax88179_set_multicast()
-> --
+On Mon, Dec 07, 2026 at 11:36:45PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can swallowing -EFBIG here cause online repair to permanently strip fs-verity
+> from valid large files?
 > 
-> commit 861d1e3a56c2d3ef79e644da498901acc075fce3
-> Author: Birger Koblitz <mail@birger-koblitz.de>
+> On a 64K-page host mounting a 4K-block filesystem with a valid >4.4 TB
+> fs-verity file, fsverity_init_merkle_tree_params() returns -EFBIG due to the
+> sub-page verified-block bitmap limit (and 32-bit kernels return -EFBIG in
+> xfs_fsverity_get_descriptor() past s_maxbytes, whereas xchk_dinode() only
+> warns on isize > s_maxbytes).  Returning 0 with fsverity_get_info() still
+> NULL makes xchk_inode_verity_broken() return true, so repair clears
+> XFS_DIFLAG2_VERITY and S_VERITY and unmaps the Merkle tree and descriptor.
+
+Should we just prevent the mount in this case?
+
+> [Severity: Medium]
+> Does this default branch abort inode scrub and repair on valid runtime
+> conditions and on -EFSBADCRC?
 > 
-> net: usb: ax88179: Make receiving FCS on AX88179A configurable
+> xfs_fsverity_get_descriptor() returns -EOPNOTSUPP when sb_blocksize >
+> PAGE_SIZE and propagates -EFSBADCRC from xfs_bmap_last_extent().  With
+> CONFIG_FS_VERITY_BUILTIN_SIGNATURES, fsverity_verify_signature() can also
+> return -EPERM, -ENOKEY, -EKEYREJECTED, -ENOPKG, -EKEYEXPIRED, or
+> -EKEYREVOKED.  Any of these aborts xchk_prepare_iscrub() and aborts
+> xrep_dinode_core() right after xrep_trans_commit() has committed raw dinode
+> updates, skipping xrep_inode_problems(), xrep_inode_unlinked(), and
+> xrep_inode_reset_dquots().
+
+Same.
+
+> [Severity: Medium]
+> Can a concurrent open() repopulate post-EOF folios after
+> truncate_inode_pages() and before xrep_inode_zap_verity() clears S_VERITY?
 > 
-> This commit stops unconditionally setting AX_RX_CTL_DROPCRCERR on
-> AX88179A/AX88772D chips so that FCS retention is controlled by
-> NETIF_F_RXFCS and NETIF_F_RXALL, while switching ax88179_set_multicast()
-> to a read-modify-write of data->rxctl on AX88179A and newer chips.
-> 
->> diff --git a/drivers/net/usb/ax88179_lib.c b/drivers/net/usb/ax88179_lib.c
->> index 821ee9cd8ded1..b57d5be56ecec 100644
->> --- a/drivers/net/usb/ax88179_lib.c
->> +++ b/drivers/net/usb/ax88179_lib.c
->> @@ -352,14 +352,23 @@ void ax88179_set_multicast(struct net_device *net)
->>   	struct usbnet *dev = netdev_priv(net);
->>   	u8 *m_filter = ((u8 *)dev->data);
->>   	struct ax88179_data *data;
->> -	u16 rxctl = 0;
->> +	u16 rxctl;
->>   
->>   	data = dev->driver_priv;
->>   
->> -	rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
->> +	if (data->chip_version >= AX_VERSION_AX88179A) {
->> +		rxctl = READ_ONCE(data->rxctl);
->> +		rxctl &= ~(AX_RX_CTL_IPE | AX_RX_CTL_DROPCRCERR | AX_RX_CTL_PRO |
->> +			AX_RX_CTL_AMALL | AX_RX_CTL_AM);
->> +		if (data->chip_version == AX_VERSION_AX88279)
->> +			rxctl |= AX_RX_CTL_DROPCRCERR;
->> +	} else {
->> +		rxctl = (AX_RX_CTL_START | AX_RX_CTL_AB | AX_RX_CTL_DROPCRCERR);
->> +	}
->>   	if (data->ip_align)
->>   		rxctl |= AX_RX_CTL_IPE;
->> -
->> +	if (net->features & (NETIF_F_RXFCS | NETIF_F_RXALL))
->> +		rxctl |= AX_RX_CTL_DROPCRCERR; /* Do not remove FCS from frame */
->>   	if (net->flags & IFF_PROMISC) {
->>   		rxctl |= AX_RX_CTL_PRO;
->>   	} else if (net->flags & IFF_ALLMULTI ||
+> xfs_file_open() -> fsverity_ensure_verity_info() ->
+> xfs_fsverity_get_descriptor() does not acquire XFS_IOLOCK or
+> XFS_MMAPLOCK_SHARED (mapping->invalidate_lock), and drops XFS_ILOCK_EXCL
+> before calling fsverity_pagecache_read() -> read_cache_folio().  Both
+> xchk_prepare_iscrub() and xrep_dinode_core() sleep in xchk_trans_alloc() and
+> dqattach before taking XFS_ILOCK_EXCL:
+
+Looks like this needs a re-check once the ilock has been taken?
+
+> >  	if (flags2 & XFS_DIFLAG2_METADATA) {
+> >  		xfs_failaddr_t	fa;
 > 
 > [Severity: Medium]
-> Can this unlocked read-modify-write of data->rxctl race with feature
-> updates, resume, and link-up?
+> Can xrep_dinode_flags() silently strip a valid XFS_DIFLAG2_VERITY flag and
+> orphan the Merkle tree when a user file has a corrupt XFS_DIFLAG2_METADATA
+> bit?
 > 
-> ax88179_set_multicast() runs via ndo_set_rx_mode in atomic BH context
-> holding only netif_addr_lock_bh(), without RTNL.  In
-> __netdev_update_features(), ndo_set_features() runs before dev->features
-> is updated:
+> is_meta is computed from the unvalidated dip->di_flags2 before
+> xfs_dinode_verify_metadir() checks XFS_DIFLAG2_METADATA.  On a regular
+> fs-verity file with a stray XFS_DIFLAG2_METADATA bit, XFS_DIFLAG2_VERITY is
+> cleared without setting ri->zap_verity, and XFS_DIFLAG2_METADATA is then
+> cleared right below; when the inode reloads with neither S_VERITY nor
+> ri->zap_verity set, xrep_inode_verity() leaves the post-EOF Merkle tree
+> extents orphaned in the data fork.
 > 
-> CPU0 (ethtool -K, RTNL)           CPU1 (dev_mc_add, addr_lock_bh)
-> __netdev_update_features()
->    ndo_set_features(dev, features)
->      write AX_RX_CTL_DROPCRCERR
->                                    ax88179_set_multicast()
->                                      reads stale net->features
->                                      recomputes AX_RX_CTL_DROPCRCERR
->                                      ax88179_write_cmd_async(AX_RX_CTL)
->                                        <-- overwrites new FCS setting
->    dev->features = features
+> Validating XFS_DIFLAG2_METADATA before computing is_meta avoids this (and the
+> nested xfs_has_verity(mp) && S_ISREG(mode) check is already guaranteed by the
+> preceding if).
+
+Sounds reasonable.
+
+> [Severity: Medium]
+> Is it safe to allocate sc->tp with zero block reservation here when
+> ri->zap_verity is set on a bigrtalloc realtime inode (sb_rextsize > 1)?
 > 
-> With commit "net: usb: ax88179: Support NETIF_F_RXFCS and NETIF_F_RXALL
-> on AX88179A", this leaves hardware AX_RX_CTL_DROPCRCERR out of sync with
-> net->features, so ax88179a_rx_fixup() strips 4 payload bytes or leaves 4
-> trailing FCS bytes attached until the next RX mode or feature update.
-> That follow-up commit does not resolve this race.
+> When xrep_inode_zap_verity() calls xfs_bunmapi_range() from EOF with
+> t_blk_res == 0, __xfs_bunmapi() skips converting a partial leading written
+> realtime extent at EOF to unwritten, leaving stale post-EOF blocks exposed to
+> a later extending write or truncate.  If a written post-EOF extent ends off
+> an sb_rextsize boundary, __xfs_bunmapi() hits ASSERT(tp->t_blk_res > 0) and
+> xfs_bmbt_alloc_block() can return -ENOSPC inside a dirty transaction,
+> shutting down the filesystem.
 > 
-> ax88179a_reset() (called from ax88179a_resume() while the interface is up)
-> and ax88179a_mac_link_up() also update data->rxctl and AX_RX_CTL without
-> taking netif_addr_lock_bh(), so a concurrent ax88179_set_multicast() can
-> lose RMW updates or re-enable AX_RX_CTL_START while RX is stopped for
-> reconfiguration.
+> Reserving XFS_DIOSTRAT_SPACE_RES(mp, 0) when ri->zap_verity &&
+> xfs_inode_has_bigrtalloc(sc->ip) matches xfs_setattr_size().
+
+Yes, sounds reasonable.
+
 > 
-> Passing &data->rxctl to ax88179_write_cmd_async() also performs a plain
-> *((u16 *)data) load that data-races with WRITE_ONCE(ax179_data->rxctl,
-> rxctl) in ax88179a_reset().
+> [Severity: Low]
+> Should XFS_DIFLAG2_VERITY be cleared before stripping XFS_DIFLAG2_DAX?
 > 
-> Serializing both data->rxctl and hardware AX_RX_CTL writes (for example
-> via a common lock in a deferred work item) and avoiding unlocked reads of
-> net->features in ax88179_set_multicast() would prevent these races.
-> 
-Solved by not changing AX_RX_CTL_DROPCRCERR based on features in 
-ax88179_set_multicast().
+> On a regular DAX file with a stray corrupt XFS_DIFLAG2_VERITY bit,
+> xrep_inode_flags() runs before xrep_inode_verity() and strips XFS_DIFLAG2_DAX
+> even though the broken verity flag is about to be removed, leaving neither
+> flag set (and the non-regular/internal check right below also runs after the
+> DAX strip).  Clearing invalid XFS_DIFLAG2_VERITY first and checking
+> !xchk_inode_verity_broken(sc->ip) before clearing XFS_DIFLAG2_DAX preserves
+> the DAX flag.
+
+Yes.
+
+> [Severity: Low]
+> Should xrep_inode_verity() run before xfs_reflink_clear_inode_flag() and
+> xrep_inode_problems()?
+
+Yes.
 
