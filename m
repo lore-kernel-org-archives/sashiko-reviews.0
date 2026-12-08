@@ -1,62 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796728054;
-	b=is6UaSlSWCUYZXmle+WlxfMpBSz0ZR7RXwcP7mHA7dEFgQwusTrhtxW/Ah0jRLPakCrN
-	 O6nPJpWwKcK9bJGJE0qVkfdXE+xbjJAG2KZJXb6kkTwVzfxtKG1QJFu/hKQvYifZxQK8p
-	 Af3xuIL8Htf0vZKcsXLYPnySSgMKvqImOvLw2WJ1k5dhEB2pXINeib7hXuXkjEjLNWDDQ
-	 jUyBrOJuUq/P5njniwpOMBGTAUUWDrYt3Mw0FUCYbkXCBbDpRrDIruaqqb3pC9QKhbdK8
-	 5EicJGtp7mRfbA/1z1FyxWeYw9HXhJ2OZJyuioDc6CCwoetRfMkQ5yJ+nJJ83SwdvvQ==
+	t=1796728131;
+	b=gBejKX544gh2zAB1dPVMShvrdsf+zcwQqoEakzwJSGKJPBWnC/bXeJkt7wMZHySJOOa3
+	 WFTP3AQOoFmvmYWahTgX76/JUSR9qQBD20EKQveKOd0UJWSNc+3dG54rI/UUrR4xsTld0
+	 p+BJF2mTPwuoc3DhM6M05rWrcRawcLQ/b9muIW8H5VwKuCiFNwjsu5pL81flaGIgFtUP4
+	 2dTHB+KVy3NpUtmqPxosVMjl9erPPHTbMEOJBckMt8028lqa7ZweSiczwJdoXhW9N21G3
+	 Z8bGeVaheNb1tZHTyRMiX4hi/jOIFhZgaBj97dLOkowrapYuOtROSsPO67CgzEllF7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796728054;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=XN8eCYhKf0sfHxkM8icvXJGwP4L+oVmy2roR8sDmR/M=;
-	b=El9WcHfn6A62cP8o/iXjuXl2zQbEkXd0PR9041gwETjV/2lWNafLKTJ6oXFfl9J7WGfu
-	 y0rbqvX+9l2Oj89khGt28fruAhQbdDfpvwmKaEIbivkGOZKzLvEdrTapCUJ7+sNt682lY
-	 ZnXMgKRZcnUdeASa/XxqOTwfTvcHHor9CUyUncB3R8H9j0DjrDtVMhYaPRyvEwPSo2MqZ
-	 w+sA4Q+VhbMHu+ru0EKG957fQgSQh0wVDH2a+jN3iA0p+Rjfq6xKaFqKAjKvzPlTow3AC
-	 ZHQQwKXxgVlZGb6eLFzV0q2O952fiHGA4bNyYsxPHrlbqVIaZyreYvwwVDTqt1Rsg0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796728131;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=LNBSgjopg5HhcV/S68nvwa5IkP32blGJsp4zAn7S9jI=;
+	b=29FbWTMhoIkJ3toTQMhLsJtVAJgkVRFDfUVriPrS1ObQe91f/PjIRHgTFFL0CQietmep
+	 NkN+zVJWagDUT7e96Jysa7UPNXItsykxH15jOsGQFN93f7WqvuWPafXjxECzGzo3BgL20
+	 n7DtfrZK0Yp9TW+k6+TwkMtfShHFf+uFrP0mphbpUTRuS7bVNDHOWOPVwhyhC5lyDJRGR
+	 alZ/46TUf8HbxN1Pq+vA2TNNNvnz06BtgX2oi1WnLTgBQBovLs9tjOetipeax5Oq5/u7A
+	 DDdfTIi48dayoP6SgkAAoBdhSbNO5wpJlvnRxYXQ/zeXQZi+DIC9/2M50T9f9XSVG7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=RKH5h3lg;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2269C606A338;
-	Tue,  8 Dec 2026 11:07:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2269C606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 873270caf2f711f19a56ed5b684f684d-20261208
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:38803a21-3e49-473b-85e9-d3aeacd16801,IP:20,
-	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:15
-X-CID-INFO: VERSION:1.3.19,REQID:38803a21-3e49-473b-85e9-d3aeacd16801,IP:20,UR
-	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:15
-X-CID-META: VersionHash:7db8b62,CLOUDID:c015e75c9de087ec1f0e6097c450eb41,BulkI
-	D:261208103947H76UOEBI,BulkQuantity:2,SF:17|19|38|64|66|78|80|81|82|83|102
-	|127|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:99|1,File:
-	nil,RT:nil,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:
-	0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 873270caf2f711f19a56ed5b684f684d-20261208
-X-User: lienze@kylinos.cn
-Received: from [172.30.70.81] [(39.156.73.11)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 946095038; Tue, 08 Dec 2026 19:07:16 +0800
-Message-ID: <2f96f0ea-07db-4019-9107-cb278e2a4c5f@kylinos.cn>
-Date: Tue, 8 Dec 2026 19:06:52 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A004606A32F
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 11:08:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A004606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=RKH5h3lg
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso1987170f8f.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 03:08:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796728130; x=1797332930; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LNBSgjopg5HhcV/S68nvwa5IkP32blGJsp4zAn7S9jI=;
+        b=RKH5h3lgg3t5zmKk1gE+WE8ZMmwUXOIDmt7cg/IEDJzz2CLy6Sk/hqDti5l2+8CQ8q
+         kRAPhPMMuRIpf5/Q8E6tNLSDTKYKyv8CCxTnYsyYPATyRhy78bKZBQ5xn5f4sMeExpnV
+         nP2VjpY51AqQEnWMEP+xEeV6Sf3kijOOeIMWb+e/JPmH6RAiKmTTaFA50FExgcgwYfqd
+         ZHkZVAv6PIKTMprpJ5kqAskdkMEPrg7E6U3hiuB+OFtksvXNIJu5gYc/XDqpIB1XDehm
+         W1tjDZbS8o5XG3QoaEZFYgvNUBqDHVdwD4710cKc0MqO+mjFbJ+CPZkHn/agFDXJEiQ6
+         Vk6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796728130; x=1797332930;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LNBSgjopg5HhcV/S68nvwa5IkP32blGJsp4zAn7S9jI=;
+        b=RygOvBP6QYr42xmbmsPxq8evvBHCJv/IAEQZvs5TGsMZ2y/Je2fyytv6KHz0/dVXhu
+         ixLA+bppJqQD121GmZa9FZ4BIHgTViQDBA6y3UmtwY04GhiPV8pyTGyCMN8SUvZaSF0y
+         RDBeHpO7ZZXo4N4hz1qNrbmZVVGL2V1QLMFvn6tBwPEsIGAFA2RhMiUjYwOyPZ6fmik2
+         mh6QvLh4QlzV95TJkX2LDuQ+Y9NQb9k/Gi1Zq2Hb6l/iDqujTjoyTwKtVjZjnsZZ3LMf
+         9PB66Lx9OTCvUu3j3VqpnyZwHIq+4snz95LY63j2iNtWy9q7v5v8k5UHPTfLQcaCixyL
+         rbBg==
+X-Gm-Message-State: AB4q+uFYha/CCnsasredG0z8k5CENtk++CBWbB/lkafg4joz3YyYO9gH
+	KBMKTVqYosPpmf5XXondjhJLcEwEHmroKgSFaAWiYHbRcVEQ14I+s9JO1/+0HVgVagE=
+X-Gm-Gg: AZFdTZd3SXVp0yVikqdXB/oSixbKkl+HaLn/kqHSFnccaSQNpYBE1PctbGC28Ea1YqP
+	g24jOjlqZ1hugZuwGQsMVcDxB7khwW7xjh9C8UHV539/C1lX5rfN3UVdsOrlIKHi4qT6FL510bU
+	9vwU2OGS0TtOdD/gE+8hVGhFLi6+lQD7/+EYN34FIb1DzWCM7WYcbbOjjprXpkuw+yh6JKqvFO8
+	iAR9czXJUzRRcR3dwFY06pKscRq8VZs8jMY/GpmlGOMMMXzewFO9o9J38GMVmg6GwWn20FPKYFM
+	leaHuuI5+EZteUXTpe6UAw9K6juLspk57Qwzm+GZC8K0CCzZKRaV4It1nAd6dUmq/N/4eMp0AaA
+	8S7r+fNkRVxyFkr2jUgUu/GiVQH5/fY1pSKYgB8VKrpIWgoNTmAYDS+90jx8zJxTJx4AzJYKcyL
+	nyag1zSA37K+EeBXRAYV1yHe4fWUN8HinQcW5qmyA7rHUp0fXRExfyaztqJY8rEFySNogrQG8DQ
+	4+aE9MJOIxKPJcNuy+PxrHQXd5rkOyFtiNLmEvsdDnxpnx9+U8WxQ85HVyaqDEfyM89wrVVvIsM
+	Y1LuyGuwXMP7rnnAKy6sKV5QH+/bjUYjfYD9T/vPFQsi30ucvANX9kM5WX7IoKRjpUZCnNQxGgX
+	QEukeARG32S3v7w==
+X-Received: by 2002:a05:6000:2487:b0:49d:7e8c:e89c with SMTP id ffacd0b85a97d-4d1ebca0904mr26711524f8f.42.1796728129260;
+        Tue, 08 Dec 2026 03:08:49 -0800 (PST)
+Received: from ?IPV6:2001:a61:137e:e901:6a99:fef6:17d:44ba? ([2001:a61:137e:e901:6a99:fef6:17d:44ba])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e11fsm31581332f8f.51.2026.12.08.03.08.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 03:08:49 -0800 (PST)
+Message-ID: <b732ea2b-bcb8-4c69-b325-1474a1cc745a@suse.com>
+Date: Tue, 8 Dec 2026 12:08:48 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -67,78 +92,37 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] selftests/damon/damos_apply_interval: handle early
- access_memory exit
-To: sashiko-reviews@lists.linux.dev, sj@kernel.org, shuah@kernel.org
-Cc: damon@lists.linux.dev, linux-mm@kvack.org
-References: <20261208022729.135613-1-lienze@kylinos.cn>
- <20261208022729.135613-3-lienze@kylinos.cn>
- <sashiko-outbox-255649@kernel.org>
+Subject: Re: [PATCH 2/2] USB: serial: ch341: use more read urbs
+To: Mateusz Sikora <ms1qaz@gmail.com>, Oliver Neukum <oneukum@suse.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-usb@vger.kernel.org,
+ Johan Hovold <johan@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-kernel@vger.kernel.org
+References: <20261206001844.14858-1-ms1qaz@gmail.com>
+ <20261206001844.14858-3-ms1qaz@gmail.com> <sashiko-outbox-252017@kernel.org>
+ <CAJVRaEWCRE61RkOX+7=7xh4mycf3Ai+g07LBeLHCuvqUMyvyow@mail.gmail.com>
+ <e6c831b7-f297-4548-bdec-8771a97d173f@suse.com>
+ <CAJVRaEXnCNJB5ngR-bPP1bSAOHWKQ=ca-waCTWjU0c46EUjyzg@mail.gmail.com>
 Content-Language: en-US
-From: Enze Li <lienze@kylinos.cn>
-In-Reply-To: <sashiko-outbox-255649@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+From: Oliver Neukum <oneukum@suse.com>
+In-Reply-To: <CAJVRaEXnCNJB5ngR-bPP1bSAOHWKQ=ca-waCTWjU0c46EUjyzg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi sashiko,
 
-On Tue, Dec 8 2026 at 2:39:33 AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] selftests/damon: missing kdamonds.stop() on skip exit path in
->   main()
-> - [Low] selftests/damon: early exit during sleep bypasses stats None
->   skip in main()
-[...]
-> 
-> [Severity: Low]
-> Should this skip path call kdamonds.stop() before exiting?
-> 
-> Until proc.poll() reaps access_memory, damon_va_target_valid() still sees
-> the zombie via get_pid_task(), so kdamond can still be sleeping in
-> kdamond_usleep() when main() exits.  If the next test writes nr_kdamonds
-> before teardown finishes, damon_sysfs_kdamonds_add_dirs() returns -EBUSY.
-> 
-> Calling kdamonds.stop() synchronously waits for kdamond via
-> __damon_stop() -> kthread_stop_put() and is a safe no-op if kdamond has
-> already exited.
-> 
->>      nr_tried_stats = [s.stats.nr_tried for s in schemes]
->>      if nr_tried_stats[0] == 0 or nr_tried_stats[1] == 0:
->>          print('scheme(s) are not tried')
 
-It seems to me that it is not needed.  The loop only exits once
-proc.poll() has reaped access_memory, so kdamond stops on its own -- SJ
-said as much on v1 [1], since this is vaddr mode.  This test never calls
-kdamonds.stop() on any of its exit paths, so the skip path isn't doing
-anything new here.
+On 08.12.26 11:27, Mateusz Sikora wrote:
 
-> 
-> [Severity: Low]
-> Can an early access_memory exit during time.sleep(0.1) still bypass the
-> s.stats is None check and fail with exit(1)?
-> 
-> If access_memory is alive at the first proc.poll() and exits during the
-> 100 ms sleep, it stays an unreaped zombie until the next iteration.
-> kdamond remains running and update_schemes_stats() populates s.stats with
-> nr_tried set to 0, since age=[2, 2**64 - 1] needs at least 200 ms.
-> 
-> On the next iteration proc.poll() exits the loop, s.stats is not None, and
-> the nr_tried == 0 check fails the test instead of skipping.  Polling proc
-> after time.sleep(0.1) before update_schemes_stats(), or checking
-> proc.returncode != 0, would catch early exits during the sleep as well.
-> 
+> Both would do the three passes. usb_kill_urbs() unblocks the urbs at
+> the end, while usb_poison_urbs() leaves them blocked until
+> usb_unpoison_urb(), as usb_poison_urb() does. v3 would add them in a
+> first patch and use them in usb-serial on close, suspend and
+> disconnect. Would you like cdc-acm converted in the same series, or as
+> a follow-up?
+Thank you,
 
-You're right, that window exists.  If access_memory dies during the
-first sleep, the zombie keeps the target valid, so
-update_schemes_stats() still succeeds and fills s.stats with nr_tried ==
-0 -- and the test fails instead of skipping.  That said, this patch is
-only meant to fix the crash, and the nr_tried == 0 check was already
-there and is a real failure signal. Checking proc.returncode would cover
-this window, but that would tie the skip to access_memory again, which
-SJ asked to avoid on v1.  SJ, WDYT?
+please do the full conversion of both drivers at once. It will show the benefit
+of centralization in the logs.
 
-[1] https://lore.kernel.org/all/20261206190025.87138-1-sj@kernel.org/
+	Regards
+		Oliver
 
-Thanks,
-Enze
