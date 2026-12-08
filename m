@@ -1,84 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745719;
-	b=P0/L5cvCe9piiw8QXycWR71wRY3ZWOltl/0Ih7MED5gw+btUUqh+bGedpKIcIY/pmpMW
-	 dhhwFSBhE7/utkdQE1BmZ67qCWldPP1B1KSyN6bChZUgq56a6gOFf0ZOeytDLqniesRnN
-	 nkwPVQXBWmDyCGrH6QWtNi5xRK694Tm0GFiWS2zXruRYipJg7D7jrrBcBQczOYgyzOgOY
-	 MgQDrMAjGhylxDreTLO2o0mpLoWKmdiMOdvyuyvouYeSduouX2bkbNyoKDBGpoIaCX0R7
-	 yPXYUTBIO5RqdA95IHC7u5X1eLFIYHkYeMPiUKz5o+172ah1q0S1AS//k7RIJ4IhpJg==
+	t=1796746096;
+	b=TOv603JZWEG4qejq6gsjrDZDv+GxLd2raFkkfW4AUtASMYTCRoI3Thk2ASQO3HzB6Joz
+	 K2ouhb/2Sw+7rEX3aj+dAzA3gtWptnPPsSvEWmuCgPZALDNrZN8mTY3JcBovEmM10A/7C
+	 Nf9+upOyVt3rk19qQtc9SUGork9sP8y87snq7MjTLTicMjXpjMaXKZWP+3oF8XRnca81k
+	 mOJcp/1zioQyvClTeejXpPGx0Dz1yUV8IdZy1cosRPDPoprNU0uu+MZdtTcXxpAgR2VJV
+	 m4V/opuyE/oe5PtEneFDXIANh95zqm6GRJxlGltCNRJus+itFiSUMa1MVc5iuDZNoGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745719;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To;
-	bh=43IoarIb05toxgNGmrdYtLuay66GEAdCmVvKC+yxbEY=;
-	b=GoO341qOBSsuncSvpn4NQLUWt/4WCRmuLnkEhVGxquLPeyHHxPt07aP/Zj7mBC0O9mm2
-	 yg8nLphS03/EUZX0eb/wdo2+l/iU2rB5QQ96j8jpC2cg5A2meeB2DrWhWCWhEK2Ek+cnk
-	 OWsHsvjKwFby0JYEbO7bjPt5XLY4ZkDombTol1bCEj3m78OIMERPdmdmMnV93AdQen2lt
-	 eKIQJp59rjcH/majWUKOpMlbBljCpMXSPylpfi28GGUG9UKhbcXCs54is1bf4EDvMR9ou
-	 D47T6ec3f4TLFivMsw1DHVuIidZZcEa313tFl9UlAoiQRikG8WwalDw3C5oxUm7as8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746096;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=1hIqe+Cj9/frzXD93occ8NWEDIrA3EBkOahLfqJTcVk=;
+	b=oAdbfoPHmGXuwkND746G5InXWwPSiagNjCZmMxxjio/PFZ22TOT1cHkcAV4lZoCfx+r3
+	 iDT+eKJjN1EXg/fFFQ/vArZxvJB6S8xhvY1T/ZYYEvhM7E7HuaK2HRDcsgWlVwbipJIZh
+	 6bCqpkCRyGuS3qgmtOpG2tpYNTnPZhbbHfrIGZGuDbcIzOLTSqbEzvWxzrL3RhYPQRFJ3
+	 2mhnv+Z5FbD92l3kVmt2nHo6X3MnEohX/2PPLDmcK1cuycOP7d8Riitr6/wqAoGNbsywE
+	 Va/hex3dq9DRQ7arUH5HKFGYDty2pTq8FSkT9lME6LoO5/gJVeLXfaWkLMXnAdqmpvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=ER7OSbHy;
-	arc=none smtp.remote-ip=209.85.167.54
-Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=mnkz4ZNa;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D98F606A693
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 16:01:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D98F606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCAF606A334
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 16:08:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCCAF606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=ER7OSbHy
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5be4b61fd3dso5090794e87.3
-        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 08:01:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1796745717; x=1797350517; darn=lists.linux.dev;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=43IoarIb05toxgNGmrdYtLuay66GEAdCmVvKC+yxbEY=;
-        b=ER7OSbHyuONBUNK7u0n2/mQ1+VR3sMBq4ADi3QxRyQ5hsND+gYp+wom8AOltoOMrHi
-         O5xNhEFO36p/tR8f7Q/wrnuBYbW2B3cwBksWE0Zg29Uikn0m11ABm5n/x4rtHafaa3BZ
-         0Cg7GHXX+uaTrM8uNU5OybiksGBicqXb/iw/PFnANKD51Cg8QQoVdRn87unvTrA6r9Sm
-         BTbPVwHmz8FxKb37j1MLcrexoJIBFPGv7vgYmpFM2xbkhdRJFSunOIP/1nnXkzgEMQqF
-         OMj+IS9faq5eTzjnko4N5jqXLM2cpkDiBMDlsWVXz6lVW6W2mMEQuKbYfeseF56zfc4y
-         0YPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796745717; x=1797350517;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=43IoarIb05toxgNGmrdYtLuay66GEAdCmVvKC+yxbEY=;
-        b=QSlmB5KwyKi6xRNIyy80hPNrbgma8viwsdzYfbvJLRNW29IaMw+zbaFQLGk2+W3bOe
-         aTV7EzxnSavhr6K9v3xbPkl7Ce7z1+31vGjLDw00EPDUQdi56iOVOZ12KMaR3hEgtOWQ
-         C/M8DtdeDRg4JECV46HpMvx4JcUPlVQfGl6TqDb34fIGxlbwqoV5T9oIjO8zNWGbAaqn
-         SfKVPkjHRb/g00PZ4wOTmoy0fGkq3Q/SQAQDI8knPenAjyOILQ7f38jrWzPD4VppiLNS
-         ox8hHG5nSexRC5RNGvuHQsvTAu1tCF7+qq69r5WJ0sQIU3F3Ci4YVb9/nyWljgmxF2fo
-         RJVQ==
-X-Gm-Message-State: AB4q+uGqva8mL045Yj0Xeujh3g3t3hIYTrzl6rkorT7DNlsUB7d/u0Qt
-	lz6ey0fjOuHJWFOe8Dihmz/W8TCHB1xyW6aEvkjUeuMrznT63yYXVineKTFZap359jZLWQcEvW7
-	o5yISuA==
-X-Gm-Gg: AZFdTZe3vE8lJCdQ78Sg38tuojNzH0oO/NTc7F4pW30lzYBraaouT/EOqnBPSx50X16
-	W6YePu8MNqNdh4bRwcL3XMZiEtSfi5j7RKaOOAe16mDJRJ14f42QX18Vwj7u1srgZp5lJFjzZk/
-	AZHUVN4J5O2K/6o5FUgwamVBp9QS0dyOeU7f15AilbPkoKzDjqVOZKSLxjQ2yI5Z/vrJb+w4Pe4
-	xISzupb2JUekdptztZkQ6tAeu2XISbU4pT3mJVDNaO6pg6cRUbOV42fQ9jaHR+GxHk67GljLp4X
-	UPVyUJKhX+LhlOpULtPeaDAPQuQ2MFMG5cY+vdS5VXObdGw4hHtlO2N5FQsarCUoZY7ou6D5ejZ
-	PVqce7Twj57A2m/KFCIAqdZhnQFSu/n0lIlbJMd7bZywjXj+sbjkFHJ3A7cVwj/8jDW0h6rXQXu
-	qLVqjYJZoUSYOAEKm4fEmdKtUP8g8bmgkwR545NWi2CuY7Huri8ls7U28KfH3/lM0sW4hAE87+F
-	8oLHFbEtO6/5rQrc7O7m3fclRNuJOTbERGTGnCzl70NjB4Qaph7wDBOa+yKkemLmYahUibTkDpi
-	6wDj+ilDFi5Y4ahxBPyqeK0vmBLNfu5hHW8=
-X-Received: by 2002:a05:6512:3d93:b0:5c3:3a8b:9df with SMTP id 2adb3069b0e04-5c38616e9eemr3508058e87.32.1796745716778;
-        Tue, 08 Dec 2026 08:01:56 -0800 (PST)
-Received: from localhost ([151.241.171.99])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc3aesm8983261f8f.42.2026.12.08.08.01.55
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:01:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=mnkz4ZNa
+Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
+	by cmsmtp with ESMTPS
+	id av5MxUhmLyb4Yaxjjxv6eN; Tue, 08 Dec 2026 16:08:15 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id axjixbwyBdTimaxjjxmmpI; Tue, 08 Dec 2026 16:08:15 +0000
+X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b182b6f
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=UqCG9HQmAAAA:8 a=DZSlPDJo7pwrE5qFirgA:9 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=1hIqe+Cj9/frzXD93occ8NWEDIrA3EBkOahLfqJTcVk=; b=mnkz4ZNa4IAU
+	KlqSEWIhhG4GHQ9amDPOnjSOvzsBlX7XAHb9VqLSTOUvjSoCrhx4UITjiPSCYEuioNb6SdBAUXEid
+	6rE2jTe4JNGLoKNxQpJ4Z+T+NHDsOnt0QyrMpSkz32S737L206ED3S32lfUmaSMhED3ub/9g6JR2B
+	09qk9Coa9/ab/fgGns8Msu69Au9CqWpGdI2vJe3oq2H61vZEU7/S7hxwoTv7+EtjmjWYRgmWYwkkM
+	b5iz4u/C3uECZbjcvUOHC+8R5UOKL2oaT60Pt2ayAlcSUBGp7S8CYqfn5GqKp83cDT3FT2bwbgud6
+	U9Ni+bM9AbW38PDhhH+0PA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:57744)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xaxji-00000000EpP-2C6C;
+	Tue, 08 Dec 2026 21:38:14 +0530
+Message-ID: <34f9db5e-180c-4020-a3e8-31f24b8ad55a@roeck-us.net>
+Date: Tue, 8 Dec 2026 08:08:13 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -87,417 +75,237 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 08 Dec 2026 17:01:54 +0100
-Message-Id: <DNFH769M8WP6.1EM1J2EOVNSP5@9elements.com>
-Cc: <devicetree@vger.kernel.org>, <robh@kernel.org>, <conor+dt@kernel.org>
-Subject: Re: [PATCH net-next 4/5] net: ethernet: add HPE GXP UMAC driver
-From: "Michal Gorlas" <michal.gorlas@9elements.com>
-To: <sashiko-reviews@lists.linux.dev>
-X-Mailer: aerc 0.22.0
-References: <20261205-umac-v1-0-0796aa6e51c7@9elements.com>
- <20261205-umac-v1-4-0796aa6e51c7@9elements.com>
- <sashiko-outbox-252979@kernel.org>
-In-Reply-To: <sashiko-outbox-252979@kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] hwmon: Add Razer PWM PC Fan Controller driver
+To: sashiko-reviews@lists.linux.dev,
+ Victor Chernyakin <chernyakin.victor.j@outlook.com>
+Cc: linux-hwmon@vger.kernel.org
+References: <SN1PR12MB25289CFE2379FCE6727E8DCAA5482@SN1PR12MB2528.namprd12.prod.outlook.com>
+ <sashiko-outbox-252525@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-252525@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xaxji-00000000EpP-2C6C
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:57744
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 19
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfOZXS1L6PhwPsZf4W7L8GbYyb53tLldUCWbaZaAUDCfnXdEvbNn96JoPCqnzq/3APJzomuA3C16oJg5oUENXYhnP4OpfCmkpeEaU0ISmgzfachNa3Lb+
+ 2sHs9/myT9iSVN/SuaARz6suxeOxtMFciI7SBKEv2K1SFrVkF1SLWb0M+rEYfu/dFnn1+2QQvDKdSzbwcQIZ8+dKailDYfHBPd7BwJKESnB3q9dVgLKwmWf3
 
-On Sun Dec 6, 2026 at 11:52 PM CET, sashiko-bot wrote:
-> Thank you for your contribution! Sashiko AI review found 7 potential
+On 12/6/26 08:20, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
 > issues to consider:
-> - [High] net: gxp_umac: missing memory barriers on lockless TX ring
->   indices
-> - [Medium] net: gxp_umac: missing TX doorbell write on drop paths in
->   umac_start_xmit()
-> - [Medium] net: gxp_umac: missing netif_device_present() check in
->   umac_tx_timeout_task()
-> - [Medium] net: gxp_umac: missing synchronize_irq() before MAC reset in
->   timeout task
-> - [Medium] net: hpe: umac_rx() pulls only ETH_HLEN, defeating ARM32 GRO
->   frag0 fast path
-> - [Low] net: gxp_umac: NC-SI netdev registered with carrier initially on
-> - [Low] net: gxp_umac: redundant umac_free_rings() devm action causes
->   extra MAC resets
+> - [High] hwmon: razer_pwm_resume() races with sysfs I/O without
+>    hwmon_lock()
+> - [High] hwmon: missing USB runtime PM handling breaks Razer fan
+>    controller
+> - [Medium] hwmon: missing lock in razer_pwm_resume() races with hwmon
+>    sysfs callbacks
+> - [Low] hwmon: unnecessary hid_hw_open() in razer_pwm_probe()
 > --
->
-> commit 9d6097822911d232ca3eeaf3f2bbdcb52689a9ad
-> Author: Michal Gorlas <michal.gorlas@9elements.com>
->
-> net: ethernet: add HPE GXP UMAC driver
->
-> This commit adds the HPE GXP UMAC Ethernet driver for ProLiant Gen10/Gen1=
-1
-> BMCs, supporting SGMII via a phylink PCS, NC-SI sideband management, and
-> NAPI with a page_pool-based RX ring.
->
->> diff --git a/drivers/net/ethernet/hpe/gxp_umac.c b/drivers/net/ethernet/=
-hpe/gxp_umac.c
+> 
+
+Looks like there are still some issues to resolve.
+
+Please take a look.
+
+Thanks,
+Guenter
+
+> commit bc8fa49033c42e2a23c26024dacf00ffbe85b610
+> Author: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+> 
+> hwmon: Add Razer PWM PC Fan Controller driver
+> 
+> This commit adds a USB HID hwmon driver for the 8-channel Razer PWM PC Fan
+> Controller, exposing fan speed and PWM duty cycle attributes in sysfs along
+> with firmware version and serial number entries in debugfs.
+> 
+>> diff --git a/drivers/hwmon/razer_pwm_pc_fan_controller.c b/drivers/hwmon/razer_pwm_pc_fan_controller.c
 >> new file mode 100644
->> index 0000000000000..4e417cb75720a
+>> index 0000000000000..5fd8a13faa834
 >> --- /dev/null
->> +++ b/drivers/net/ethernet/hpe/gxp_umac.c
->
+>> +++ b/drivers/hwmon/razer_pwm_pc_fan_controller.c
+> 
 > [ ... ]
->
->> +static netdev_tx_t umac_start_xmit(struct sk_buff *skb, struct net_devi=
-ce *ndev)
+> 
+>> +static int razer_pwm_send_report(struct razer_pwm_dev *d)
 >> +{
->> +	struct netdev_queue *txq =3D netdev_get_tx_queue(ndev, 0);
->> +	struct umac_priv *umac =3D netdev_priv(ndev);
->> +	struct device *dev =3D &umac->pdev->dev;
->> +	struct umac_tx_desc_entry *ptxdesc;
->> +	unsigned int cur =3D umac->tx_cur;
->> +	unsigned int idx;
->> +	dma_addr_t dma;
+>> +	unsigned long timeout;
+>> +	int ret;
 >> +
->> +	if (unlikely(cur - READ_ONCE(umac->tx_done) >=3D
->> +		     UMAC_MAX_TX_DESC_ENTRIES)) {
->> +		netif_stop_queue(ndev);
->> +		netdev_warn_once(ndev, "Tx Ring full when queue awake!\n");
->> +		return NETDEV_TX_BUSY;
->> +	}
+>> +	++d->current_sequence_number;
+>> +	d->current_sequence_number %= 32;
 >> +
->> +	if (skb_put_padto(skb, ETH_ZLEN)) {
->> +		DEV_STATS_INC(ndev, tx_dropped);
->> +		return NETDEV_TX_OK;
->> +	}
+>> +	d->report.sequence_number = d->current_sequence_number;
+>> +	d->report.checksum = razer_pwm_compute_checksum(&d->report);
 >> +
->> +	if (unlikely(skb->len > UMAC_MAX_FRAME_SIZE)) {
->> +		dev_err_ratelimited(dev, "send data %u bytes > %u\n", skb->len,
->> +				    UMAC_MAX_FRAME_SIZE);
->> +		DEV_STATS_INC(ndev, tx_dropped);
->> +		dev_kfree_skb_any(skb);
->> +		return NETDEV_TX_OK;
->> +	}
->> +
->> +	dma =3D dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
->> +	if (unlikely(dma_mapping_error(dev, dma))) {
->> +		DEV_STATS_INC(ndev, tx_dropped);
->> +		dev_kfree_skb_any(skb);
->> +		return NETDEV_TX_OK;
->> +	}
->> +
->> +	idx =3D cur % UMAC_MAX_TX_DESC_ENTRIES;
->> +	umac->tx_skb[idx] =3D skb;
->> +	umac->tx_dma[idx] =3D dma;
->> +
->> +	ptxdesc =3D &umac->tx_descs->entrylist[idx];
->> +	ptxdesc->dmaaddress =3D cpu_to_le32(dma);
->> +	ptxdesc->count =3D cpu_to_le16(skb->len);
->> +	ptxdesc->cksumoffset =3D cpu_to_le32(0);
->> +
->> +	skb_tx_timestamp(skb);
->> +	netdev_tx_sent_queue(txq, skb->len);
->> +
->> +	dma_wmb();
->> +	WRITE_ONCE(ptxdesc->status, cpu_to_le16(UMAC_RING_ENTRY_HW_OWN));
->> +
->> +	WRITE_ONCE(umac->tx_cur, cur + 1);
->> +	netif_txq_maybe_stop(txq, umac_tx_avail(umac), 1,
->> +			     UMAC_MAX_TX_DESC_ENTRIES / 4);
->> +
->> +	if (!netdev_xmit_more() || netif_xmit_stopped(txq))
->> +		writel(0, umac->base + UMAC_RING_PROMPT);
->> +
->> +	return NETDEV_TX_OK;
->> +}
->
-> [Severity: Medium]
-> Can the early drop paths in umac_start_xmit() leave previously queued TX
-> descriptors unprompted when ending a netdev_xmit_more() batch?
->
-> When earlier skbs in a dev_hard_start_xmit() batch skip the UMAC_RING_PRO=
-MPT
-> write because netdev_xmit_more() is true, if the final skb hits
-> skb_put_padto(), the UMAC_MAX_FRAME_SIZE check, dma_mapping_error(), or t=
-he
-> NETDEV_TX_BUSY path, it returns without writing UMAC_RING_PROMPT.
-
-The NETDEV_TX_BUSY path is not affected. The ring can only be full if
-the previous umac_start_xmit() call stopped the queue in
-netif_txq_maybe_stop(). Then netif_xmit_stopped() must have been true
-and UMAC_RING_PROMPT has already been written. The other three need=20
-an alloc/DMA mapping failure or an oversized VLAN frame from a raw=20
-socket on the last skb of the batch. Queued frames then go out on the
-next TX/RX.
->
-> Those queued packets then stall in the TX ring until another packet is se=
-nt
-> or a TX timeout fires.  Writing UMAC_RING_PROMPT on those exit paths when
-> !netdev_xmit_more() || netif_xmit_stopped(txq) avoids stranding the batch=
-.
->
-> [ ... ]
->
->> +		skb =3D napi_alloc_skb(&umac->napi, ETH_HLEN);
->> +		if (unlikely(!skb))
->> +			goto drop;
->> +
->> +		if (unlikely(umac_rx_refill(umac, umac->rx_cur))) {
->> +			napi_consume_skb(skb, budget);
->> +			goto drop;
->> +		}
->> +
->> +		page_pool_dma_sync_for_cpu(umac->page_pool, page, offset, len);
->> +		skb_add_rx_frag(skb, 0, page, offset, len, UMAC_RX_BUF_SIZE);
->> +		skb_mark_for_recycle(skb);
->> +		__pskb_pull_tail(skb, ETH_HLEN);
->> +
->> +		skb->protocol =3D eth_type_trans(skb, ndev);
->
-> [Severity: Medium]
-> Does pulling only ETH_HLEN here defeat the GRO frag0 fast path on ARM32?
->
-> ARCH_HPE is ARM32 where NET_IP_ALIGN is 2, and page_pool_dev_alloc_frag()
-> returns a 4-byte-aligned offset.  After __pskb_pull_tail(skb, ETH_HLEN) a=
-nd
-> eth_type_trans(), skb_headlen(skb) is 0 and skb_frag_off(frag0) is 2 mod =
-4,
-> which always fails the check in skb_gro_reset_offset():
->
-> net/core/gro.c:skb_gro_reset_offset() {
-> 	...
-> 	if (pinfo->nr_frags && skb_frag_page(frag0) &&
-> 	    !PageHighMem(skb_frag_page(frag0)) &&
-> 	    (!NET_IP_ALIGN || !((skb_frag_off(frag0) + nhoff) & 3))) {
-> 		NAPI_GRO_CB(skb)->frag0 =3D skb_frag_address(frag0);
-> 	...
-> }
->
-> With frag0_len left at 0, every received IP/TCP packet falls back to
-> skb_gro_header_slow() and triggers repeated __pskb_pull_tail() calls.
-> Copying headers directly into the linear head (e.g., via eth_get_headlen(=
-))
-> before attaching the remaining payload keeps them aligned for GRO.
->
-Hm right. This can be done even simpler:
-
-umac->rx_offset[i] =3D offset + NET_IP_ALIGN;
-
-> [ ... ]
->
->> +static void umac_tx_done(struct net_device *ndev, int budget)
->> +{
->> +	struct netdev_queue *txq =3D netdev_get_tx_queue(ndev, 0);
->> +	struct umac_priv *umac =3D netdev_priv(ndev);
->> +	unsigned int cur =3D READ_ONCE(umac->tx_cur);
->> +	struct umac_tx_desc_entry *ptxdesc;
->> +	unsigned int done =3D umac->tx_done;
->> +	unsigned int pkts =3D 0, bytes =3D 0;
->> +	struct sk_buff *skb;
->> +	unsigned int idx;
->> +
->> +	while (done !=3D cur) {
->> +		idx =3D done % UMAC_MAX_TX_DESC_ENTRIES;
->> +		ptxdesc =3D &umac->tx_descs->entrylist[idx];
->> +
->> +		if (le16_to_cpu(READ_ONCE(ptxdesc->status)) &
->> +		    UMAC_RING_ENTRY_HW_OWN)
->> +			break;
->> +
->> +		dma_rmb();
->> +		skb =3D umac->tx_skb[idx];
->> +		dma_unmap_single(&umac->pdev->dev, umac->tx_dma[idx], skb->len,
->> +				 DMA_TO_DEVICE);
->> +		pkts++;
->> +		bytes +=3D skb->len;
->> +		napi_consume_skb(skb, budget);
->> +		umac->tx_skb[idx] =3D NULL;
->> +		done++;
->> +	}
->> +
->> +	if (!pkts)
->> +		return;
->> +
->> +	WRITE_ONCE(umac->tx_done, done);
->
+>> +	ret = hid_hw_raw_request(d->hdev, 0, (u8 *)&d->report, sizeof(d->report),
+>> +				 HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
+> 
 > [Severity: High]
-> Are paired memory barriers missing on the lockless TX ring indices tx_cur=
- and
-> tx_done?
->
-> In umac_start_xmit(), dma_wmb() precedes setting UMAC_RING_ENTRY_HW_OWN i=
-n
-> ptxdesc->status, but nothing orders that store before WRITE_ONCE(umac->tx=
-_cur,
-> cur + 1).  In umac_tx_done(), READ_ONCE(umac->tx_cur) is followed by
-> READ_ONCE(ptxdesc->status) without an acquire barrier:
->
-> CPU0 (umac_start_xmit)            CPU1 (umac_tx_done)
-
-GXP is a single core SoC. So this race can't happen in practice.=20
-
-> ptxdesc->status =3D HW_OWN
-> umac->tx_cur =3D cur + 1
->                                   cur =3D READ_ONCE(umac->tx_cur)
->                                   status =3D READ_ONCE(ptxdesc->status)
->                                     (sees stale HW_OWN =3D=3D 0)
->                                   dma_unmap_single(...)  <-- DMA UAF
->                                   napi_consume_skb(skb, ...)
->
-> On weakly-ordered SMP systems, umac_tx_done() can observe the new tx_cur =
-with
-> stale HW_OWN =3D=3D 0 and unmap and free an in-flight skb while the MAC i=
-s about
-> to DMA from it.
->
-> The reverse direction on tx_done has the same gap: umac_tx_done() publish=
-es
-> tx_done with WRITE_ONCE() after reading tx_dma[idx] and clearing tx_skb[i=
-dx],
-> while umac_start_xmit() reads tx_done with READ_ONCE() before reusing the
-> slot.  This allows slot corruption or a NULL pointer dereference on skb->=
-len.
->
-> Using paired smp_store_release() and smp_load_acquire() on tx_cur and tx_=
-done
-> (with ordering for the DMA-coherent status store) closes both races.
->
+> Can hid_hw_raw_request() fail with -EHOSTUNREACH once USB runtime
+> autosuspend suspends the device?
+> 
+> usbhid enables autosuspend via .supports_autosuspend = 1, razer_pwm_suspend()
+> unconditionally returns 0 for PMSG_AUTO_SUSPEND, and usbhid_raw_request()
+> submits control transfers via usb_control_msg() without waking the interface
+> or setting HID_CTRL_RUNNING.  Once usb_suspend_both() clears udev->can_submit
+> and flushes endpoint 0 (which can also happen during the 10 ms fsleep()
+> loop), every subsequent fan[1-8]_input read and pwm[1-8] write is rejected
+> with -EHOSTUNREACH, and failed PWM writes leave cached_pwm_might_be_stale[]
+> set so later pwm[1-8] reads return -ENODATA.
+> 
+> Rejecting PMSG_IS_AUTO(message) with -EBUSY in razer_pwm_suspend() or
+> holding hid_hw_power(hdev, PM_HINT_FULLON) across probe to remove avoids
+> both -EHOSTUNREACH failures and lock-ordering deadlocks with hwmon_lock().
+> 
 > [ ... ]
->
->> +static void umac_tx_timeout_task(struct work_struct *work)
+> 
+>> +static int razer_pwm_set_pwm(struct razer_pwm_dev *d, u8 channel, u8 val)
 >> +{
->> +	struct net_device *ndev;
->> +	struct umac_priv *umac;
+>> +	int ret;
 >> +
->> +	umac =3D container_of(work, struct umac_priv, tx_timeout_task);
->> +	ndev =3D umac->ndev;
+>> +	d->cached_pwm_might_be_stale[channel] = true;
 >> +
->> +	rtnl_lock();
->> +
->> +	if (!netif_running(ndev))
->> +		goto unlock;
->
+>> +	d->report = (struct razer_pwm_report) {
+> 
 > [Severity: Medium]
-> Should umac_tx_timeout_task() also check !netif_device_present(ndev) here=
-?
->
-> When recovery fails and jumps to fail:, netif_device_detach(ndev) clears
-> __LINK_STATE_PRESENT while netif_running(ndev) stays true.  If a second
-> tx_timeout_task was re-queued while the first was waiting on cfg_lock (fo=
-r
-> example from umac_mac_link_up() after umac_set_link() fails), it will
-> re-enable NAPI, IRQs, and the TX queue without re-attaching the device.
->
-> That leaves the interface actively running while detached, so later
-> umac_mac_link_up() calls and RX mode updates are silently skipped until t=
-he
-> interface is manually brought down and back up.
->
-
-It would need failed recovery right after the reset, and then success
-on re-queued run. So quite an edge case (which I never saw on the hw).
-Its oneliner though, so will add it.
-
->> +	mutex_lock(&umac->cfg_lock);
->> +
->> +	netdev_err(ndev, "restarting after TX timeout\n");
->> +	napi_disable(&umac->napi);
->> +	netif_tx_disable(ndev);
->> +	umac_irq_disable(umac);
->> +	umac_channel_disable(umac);
->> +	umac_drop_tx(umac);
->> +
->> +	umac_init_ring_descriptors(ndev);
->> +	if (umac_init_hw(ndev))
->> +		goto fail;
->> +
->> +	if (umac->link && umac_set_link(umac))
->> +		goto fail;
->> +
->> +	napi_enable(&umac->napi);
->> +	umac_irq_enable(umac);
->> +	napi_schedule(&umac->napi);
->> +
->> +	netif_trans_update(ndev);
->> +	netif_wake_queue(ndev);
->> +
->> +	mutex_unlock(&umac->cfg_lock);
->> +	rtnl_unlock();
->> +	return;
->> +
->> +fail:
->> +	netif_device_detach(ndev);
->> +	napi_enable(&umac->napi);
->
-> [Severity: Medium]
-> Is synchronize_irq(ndev->irq) missing between umac_irq_disable() and
-> umac_drop_tx()?
->
-> umac_drop_tx() asserts umac->rst for 10-20 ms without synchronizing again=
-st
-> an already-running umac_interrupt():
->
-> CPU0 (umac_tx_timeout_task)       CPU1 (umac_interrupt)
->                                   readl(UMAC_INTERRUPT)
-
-Same as above. GXP is single core. umac_interrupt() can not be in flight
-while the worker runs.
-
-> umac_irq_disable(umac)
-> umac_drop_tx(umac)
->   reset_control_assert(umac->rst)
->   usleep_range(10000, 20000)
->                                   umac_irq_disable(umac)  <-- MMIO in res=
-et
->                                   napi_schedule(&umac->napi)
->
-> An in-flight handler can touch UMAC_INTERRUPT while the MAC is held in re=
-set,
-> risking a bus hang or external abort on ARM.  On the fail: path, that del=
-ayed
-> napi_schedule() can also run umac_poll() after napi_enable() and re-enabl=
-e
-> IRQs on the detached device.
->
-> Calling synchronize_irq(ndev->irq) right after umac_irq_disable() closes =
-both
-> races.
->
+> Can razer_pwm_set_pwm() mutate d->report and d->cached_pwm[] concurrently
+> with hwmon sysfs callbacks?
+> 
+> During USB runtime resume, usb_resume_both() sets udev->can_submit = 1
+> before invoking usb_resume_interface() -> hid_resume() -> razer_pwm_resume()
+> while userspace is unfrozen.  Because razer_pwm_resume() does not hold
+> hwmon_lock(d->hwmon_dev), razer_pwm_set_pwm() can execute overlapping CPU
+> writes and USB control DMA transfers on the single shared d->report buffer,
+> violating DMA-API buffer ownership rules, clobbering newly written
+> d->cached_pwm[] values, or causing spurious -ENODATA on concurrent pwm[1-8]
+> reads.
+> 
 > [ ... ]
->
->> +	if (umac->use_ncsi) {
->> +		umac->speed =3D SPEED_100;
->> +		umac->duplex =3D DUPLEX_FULL;
->> +		umac->link =3D true;
->> +		return 0;
+> 
+>> +static int razer_pwm_resume(struct hid_device *hdev)
+>> +{
+>> +	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
+>> +
+>> +	for (int channel = 0; channel < RAZER_PWM_CHANNEL_COUNT; channel++) {
+>> +		if (d->fan_type[channel] == RAZER_PWM_FAN_TYPE_4WIRE)
+>> +			(void)razer_pwm_set_pwm(d, channel, d->cached_pwm[channel]);
 >> +	}
->
-> [Severity: Low]
-> Is netif_carrier_off(ndev) missing before devm_register_netdev() on the N=
-C-SI
-> path?
->
-> For PHY-mode instances, phylink_create() calls netif_carrier_off(), where=
-as
-> NC-SI returns early here and registers ndev with carrier initially on.  T=
-he
-> interface then reports link up while administratively down before its fir=
-st
-> open, and the initial netif_carrier_on() in umac_open() becomes a no-op.
-
-the only other in tree NC-SI driver (ftgmac100) does exactly the same.
-
->
-> [ ... ]
->
->> +	ret =3D umac_alloc_rings(ndev);
->> +	if (ret)
->> +		return dev_err_probe(&pdev->dev, ret,
->> +				     "failed to allocate rings\n");
 >> +
->> +	ret =3D devm_add_action_or_reset(&pdev->dev, umac_free_rings, umac);
+>> +	return 0;
+>> +}
+> 
+> [Severity: High]
+> Does razer_pwm_resume() race with hwmon sysfs I/O on d->report and
+> d->current_sequence_number?
+> 
+> hwmon_attr_show() and hwmon_attr_store() serialize sysfs callbacks with
+> hwdev->lock, but razer_pwm_resume() never acquires hwmon_lock(d->hwmon_dev).
+> When USB runtime autosuspend is enabled, runtime resume or a failed
+> autosuspend rollback can run razer_pwm_resume() while a monitoring daemon
+> polls fan[1-8]_input:
+> 
+> CPU0 (sysfs)                    CPU1 (runtime PM)
+> hwmon_attr_show()
+>    lock(&hwdev->lock)
+>    razer_pwm_hwmon_read()
+>      d->report = GET_RPM
+>      razer_pwm_send_report()
+>        hid_hw_raw_request(...)
+>                                  hid_resume()
+>                                    razer_pwm_resume()
+>                                      razer_pwm_set_pwm()
+>                                        d->report = SET_CHANNEL_MODE
+>                                        razer_pwm_send_report()
+>                                          <-- corrupts in-flight DMA buffer
+> 
+> Interleaving SET_REPORT and GET_REPORT transfers across the 10 ms fsleep()
+> polling loop corrupts the shared DMA buffer and sequence numbers, resulting
+> in checksum errors, -ETIMEDOUT/-EIO, or parsing another command's reply as
+> fan RPM.
+> 
+> Factoring the channel restore loop into an unlocked helper for
+> razer_pwm_probe() (which calls it before d->hwmon_dev is registered) allows
+> razer_pwm_resume() to serialize with hwmon_lock(d->hwmon_dev) and
+> hwmon_unlock(d->hwmon_dev).
+> 
+> [ ... ]
+> 
+>> +	ret = hid_hw_open(hdev);
 >> +	if (ret)
->> +		return ret;
->
+>> +		goto err_hid_hw_stop;
+> 
 > [Severity: Low]
-> Is the umac_free_rings() devm action redundant here?
->
-> umac_alloc_rings() only allocates devm-managed descriptors, while page_po=
-ol
-> and the TX/RX buffers are managed strictly by umac_open() and umac_stop()=
-.
-> Keeping umac_free_rings() triggers an unnecessary 10-20 ms MAC reset in
-> umac_drop_tx() on every deferred probe and a duplicate reset on unbind.
+> Is hid_hw_open() needed here when the driver communicates only via
+> hid_hw_raw_request()?
+> 
+> razer_pwm_driver connects with HID_CONNECT_DRIVER and defines no .raw_event,
+> .event, or .report callback, while usbhid_raw_request() sends
+> usb_control_msg() directly on endpoint 0 without requiring HID_OPENED.  If
+> interface 0 declares any HID input report, usbhid_open() sets
+> needs_remote_wakeup, starts continuous interrupt IN URB polling whose
+> reports are silently discarded, and adds a 50 ms msleep() during probe.
+> 
 
-Yep, it is redundant.=20
