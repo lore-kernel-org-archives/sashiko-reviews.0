@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731890;
-	b=A/Jiz5+GQmF2yjuJhHn5UTsLKO7dJowJ2U2HeyNT8fadnxUhJDulrPw46x+0DCDRQQ7V
-	 oZy2SRq0jlANZ45mtZArIifiQTTP8TSDyA7YuplrSbefvUJ7TtLak5GpELZeRHXS8FoOY
-	 mhZtaXGkOZnN4EV9CwkyQ7PwT26r6QQmpIB2sYU9qDHj8PcF8c5n0gNBT7z9wMcjIkCs+
-	 OpWf+Q4TuSwZJrGXW9HzMqL2Y3mXQbodsKl3Bhv0n7HNuGXaoJx+aZ+tI/5lp/n2qShLN
-	 MjH162OIgUgNzyOdpnpssAixbsyAPeEMLGiiJhqTeuRV42V/eja9q/NDl81xdRCD7fA==
+	t=1796732057;
+	b=nAdvbE8VLl2jXPsa6grr6GYTecvXXR84eNClqYNiO0cuKguv9CmkpBVycM5dnaMUZzhK
+	 8J5h7pMSXufxnm6FhG172RaES68xljiduAGzqymD9+2TGHCXvt7tJ04qFtSXlFY+LQ078
+	 y4fzPqxg9n9C2z0WHLFVnuDlGVSN8j64opVbzf8YV7RGyCecsLsgX5ugH2Wnbj06rWgP0
+	 +GN1RRFvUpgKFJ4Erj2xBez/F51sSV8wkMNQ3QxsgK30/iYOvEgvyIUM0TIjz1rJL+s7C
+	 COcxJ69+hWMBGfCF3S5Dy7PyIBd+zBnJ9M9tcgNDltaLXzrW01wLxMZ7GnnOMd4eIyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732057;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=xk9+jPD6RTJRPwk9lKRvbNFLW6GJCuSs3idaPXzWwis=;
-	b=bCtGCokSA4VP6AbUXn5DcHQCnbhmFFQ7vAq+/r2CeVYOa57h54moY3EPe/9H8rI6nzRo
-	 s32g872p4xNpoUyr5G+RO7KPzLZd6UDwLB6rV9iMcksjLJhLMGt4nunO/ZYZdHE2gG41x
-	 +sJUNaYMmI78fdY02EQPnplzk8mAQC5dIGdx2DUm3DKflOwUu17zEvqCnfG01SYEL3JEb
-	 dDSCJzQmNAVcvg1oXyTocngyDu8GmYm8/mX2IiuV2gJ//u1toK2a4gXcoVg3De9Q41JKt
-	 sIiS5Z+P7xi0g0MWObZaTAZOo36O3Tzj4X91UMvgclakdGwvecfSJH9SJJ9r01My1DQ==
+	bh=zZvRLitdnFonLsDacD8yygnFSM2Ib94flX9UcmkMd+8=;
+	b=OVeRn4lNkPPoycW7oinvW9bA7aRQABWTlAyobjWPCiAr078NjSY8ZEk262q6thHsK9/N
+	 MC+7o4LpDXzE/QP/1+jPfNq5YM2UeSE1b61lRP+ZncL9++uum39M+VSeYM3+HCdf0rnMG
+	 NUA1BzAX85+o5Kp24WF3oZlj4/97QWfvW8oa0RW1QGIPUj6ZkN0Cy5/eoHtIl3C6xY8lr
+	 cBzaJt/4uy6sjMkgCzSqbYXmjFjA41aeM6Q2Ve3IlWCOe/yQ6BGfCJ9zLw4b104VoKFv8
+	 AS4Pt0GEbPClCpFbM47fE5HQfkW7ZsPuO51cnuHbe0StuFd6e+pTNRaGzy2n0xNmyhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ez3ROuQt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BmIQQomP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C099606A33E
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 12:11:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD338606A32D
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 12:14:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ez3ROuQt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 565701F0092B;
-	Tue,  8 Dec 2026 12:11:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BmIQQomP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540D01F0092B;
+	Tue,  8 Dec 2026 12:14:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796731890;
-	bh=xk9+jPD6RTJRPwk9lKRvbNFLW6GJCuSs3idaPXzWwis=;
+	s=k20260515; t=1796732057;
+	bh=zZvRLitdnFonLsDacD8yygnFSM2Ib94flX9UcmkMd+8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Ez3ROuQtsOcy4L0ek/zNEA44efYDERTrbmAQ6cCv+aVm3AFhZclEPHwVrG8EaC2Fl
-	 4jBLOjePWN17Ozph7T4BWf5Obvu0a5f0XkI0Susnq5eHJzZYNNDmme4NVHyQr95Jg1
-	 ps3GQvh6HoQelO5/OJZQaZvakioj4zWiIvK+1UyorFUsO1htQQtPEDClZZRuhUUOw+
-	 o8DAO7hM9YarKFajb+wdV3QM9l8w+MLeFJbixfLeda0KEnCNF2J4iW53Gom9WvT/kc
-	 r+F5PfNWVwsuWEr1Hg+FWaPaRVlYcDw7ED57sfxnQvdN3qXTH+0MMHlJO27B1ihAgm
-	 +MbL0gzufyG9w==
-Message-ID: <0cb1d7b1-c423-4efc-9e30-4db5f526aba0@kernel.org>
-Date: Tue, 8 Dec 2026 13:11:12 +0100
+	b=BmIQQomPruJkpBf0MQdvAUK0Gq7ucGbHnpxl62ijhL8RXCBXBiL/kNMMUSR1V/02B
+	 e4AkP6KkuYZXMzXjwlvjxokMhuuYLOZhTLKIenv/SBq6KqgW6lpaHe0Y04CLToPHSq
+	 OqgeCWjqrmveqTc+DwWSH92dlZvCNBx38CvienaGsh1UcyRe4fUGRKsqKS4BfRx3Ss
+	 kSn0MclnXtYt/cgAiV5nzxZOukXdJlqXiYzWeR+7bP3T+yYa/wYFB+Fmra2Eaq5Hio
+	 PVp6p9Oe7htwrjC7+UgV8DlYLerdVr3vx7hgUmprdbH4lAysgU+5AsLYqnfsfKizmX
+	 Eqqfk3N8Q2b2A==
+Message-ID: <d2cafbc9-aa33-4579-a112-3e60a64d72ce@kernel.org>
+Date: Tue, 8 Dec 2026 13:14:01 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -52,8 +52,8 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 04/35] mm/hugetlb: return the reservation to the
- subpool on error
+Subject: Re: [PATCH v2 30/35] mm/hugetlb: unshare PMDs of a split VMA if
+ allocating its lock fails
 To: sashiko-reviews@lists.linux.dev, Muchun Song <muchun.song@linux.dev>,
  Oscar Salvador <osalvador@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
@@ -91,8 +91,8 @@ Cc: linux-mm@kvack.org, Gerd Hoffmann <kraxel@redhat.com>,
  Johannes Weiner <hannes@cmpxchg.org>, Chris Mason <mason@kernel.org>,
  Jiaqi Yan <jiaqiyan@google.com>
 References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
- <20261203-hugetlb_fixes_2-v2-4-9bbeabb555d2@kernel.org>
- <sashiko-outbox-247727@kernel.org>
+ <20261203-hugetlb_fixes_2-v2-30-9bbeabb555d2@kernel.org>
+ <sashiko-outbox-247753@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -139,18 +139,19 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-247727@kernel.org>
+In-Reply-To: <sashiko-outbox-247753@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/3/26 13:29, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Low] mm/hugetlb: stale CoW-only HPG_restore_reserve comment in
->   hugetlb.h
-> - [Low] mm/hugetlb: inaccurate Fixes trailer citing 1c5ecae3a93f
+> - [High] mm/hugetlb: hugetlb_split() sleeps in atomic context on
+>   ARM/PA-RISC
+> - [Medium] mm/hugetlb: ALIGN() overflow in hugetlb_split() wraps start
+>   to 0 on s390
 
-Yes, I'll fixup both.
+Yes, I'll fix that using an early return.
 
 -- 
 Cheers,
