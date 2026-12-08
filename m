@@ -1,71 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744557;
-	b=QdiI+6EeRd53i5exPxcW9pS36OW3wC8ZQdlobkrHTv2rTgDC8M3OsJ8Bb5hmTKeJ/iJk
-	 yl50e+XCpqHwqdMNbrCoIKUxphnu0u8lkOPyEN7lq4EPw5CI7Eh9Apa31+vtVa9CncN8V
-	 d+hUWq0SADKibMvX3Rwb4t/Wbj5T92AYkGcvQaHrhzDuFfsWBme3RYL5iHWVw76LBRuwq
-	 SYFBF+/lrAVg6nCU116cn7o9PNgobYVW752htTGtQYvS+Ts36Pw/C6GLcPxEfX9AKIUQK
-	 G+ogBfmO3rrrJwx9eeLZdEav7w+XKEKsGdtEypdbMOHpwtoZnYjKX17KCrcn5YzH25g==
+	t=1796744638;
+	b=cV63Ud1xkQ6S0SPeRNgGhuC5P2UfVAgg0r/Yb49bDciIilSYHhewhatd6wOM3/UcQnBA
+	 C3mAXjTuU+m6w/rZfHrTOV+vYxjcicT0Fh9e7rDiixItHSNV9BNsqozSXifrsdiVN+/kZ
+	 JXmJVccRLAB50yOTm0fmTUGx7Ubgmr5o/HzbZJq636M44d566lLtCKPkRTKSb2U6Kp4mP
+	 o7wJgpabAgiCMme2LnH4zPYMYxx/nbJj6rctG9mWJZUAXxTPD/+2+564YWO3366BoYrAD
+	 iK32nBDFaFfrkooJGTtpQrWi1cj4qbDzF5C33t+lg3MlIAREa6GiIP7dBXGWlMcpxag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744557;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=FGQ+Zu2sqD9C2RZhhNC+cJ3JrFbgamRkjCKQdWrB6oE=;
-	b=zR7tAuY3LiIQZrics3VUb4nn5qrkcxfqiWXI63YWFH9kw/q+vuf3Oxh9VI78wzIHRTda
-	 ot7Cvs8aTq6MBK5s69D+bklfS1xM44+1/u4886aOfkSQ0LE7g6uwb62d1TT6uiqPndzne
-	 odjG+oN0Xfu0CZZn6V7V3Y4DTxXlsx61O3BPjWdUXadrNLuJPjX2SF6xgaoU6fnhI+4nu
-	 4et+NWOUmItsghVmiTKhjllawWlQCWx9zn4Dbgzjm7Nz1Sl3012ADwB4S1+feua4k/19e
-	 4HXuxMF0he8hAemHZYDe13aYavqynUf/mCkQsBK7yDnjdnotkZOIHYi5MMdoVqpXesA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744638;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=jOrTS5nLAuWiq2uBYJJVtbQT+H0nmZEu8vrwJyPV6HE=;
+	b=gkSZH0gafjYKJnR2fqbbW0frGGD6rJZbW7qkTpbSyKk4Vsf3EvtdK1B7tdLnRaMA/YsG
+	 zOo1qW4BbRuGGi6eeiNOdhIydT30unc68oERevVL/OxjshitBRNnA1bQbW87ottyBmU5g
+	 mK+xc20EAtO/NWbzWh38ALDD9KRCZ8J0ALgVpIznkpWAjmk5TMMCSG12h2mtX8s5JiBNR
+	 JrF0ExtZy9ezlByONDQZvToyu9ZtuPxq2i9Gdonj9O6nz2/WF/Ngfj7cp7uaLuK2pCxCU
+	 LoI37lUOV2X05b4iiZKNS4b72IgewbGdVsSUvDNpbNgxRTbINXwDQnHm+oJw6Ejrmpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=LXSltwiT;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="gWK/jbYs";
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE3F606A32D
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 15:42:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFE3F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 302DF606A32F
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 15:43:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 302DF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=LXSltwiT
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
-	by cmsmtp with ESMTPS
-	id arzRx9xEeV16IaxKuxtbms; Tue, 08 Dec 2026 15:42:36 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id axKtxbAWLdTimaxKtxm51E; Tue, 08 Dec 2026 15:42:35 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b18256b
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=b_zwnIMIX-BX9lMkDBQA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:To:Subject:MIME-Version:Date:Message-ID:Sender:
-	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=FGQ+Zu2sqD9C2RZhhNC+cJ3JrFbgamRkjCKQdWrB6oE=; b=LXSltwiTmXFM
-	6/LsNiWaGW07jPrXOrKqjuxYLlww3tQX34KJcDUCTsHN8zOS6Lmdua6hxMrIaULixJqNkLu5nPX+N
-	IAyrRpbuSu8uznPClga+xa04IieyZwI4EgQK5DeBEV787pqkUt+Yf7zAE23oVn0LwXmKmrbaiGtRK
-	EvzTMzUiHyV3RemDdRQSJ3E/Tw/ESSr3OQJR9nembB75APcmSChrsVhnFxubvMTYZ8ugmBEzj70eB
-	HPfdl0MhfhFa4iaQf72IqgPhHVXEVu9Do+YqyC3JZGq0nYR/KlIvw+Zzb62pf1c9Dda+pKlIAA3VP
-	KcL0zQXZKWcio0XTXoCuRg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:51994)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xaxKs-0000000039o-3pqs;
-	Tue, 08 Dec 2026 21:12:34 +0530
-Message-ID: <d118f8df-119f-453c-b71e-143b7c75fa0e@roeck-us.net>
-Date: Tue, 8 Dec 2026 07:42:33 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=gWK/jbYs
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so7710f8f.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 07:43:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796744636; x=1797349436; darn=lists.linux.dev;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=jOrTS5nLAuWiq2uBYJJVtbQT+H0nmZEu8vrwJyPV6HE=;
+        b=gWK/jbYspl5QoyhQqj1SpischYqZ6xdGIsZo2HMFucMwAAQcM5vzAIySfp6SawHRl0
+         OSMK2/rVuCiQk/AxTRc+CFGeL1nqEJpo5KBoMfUFwxbdLw+I9/F62uNU62mW9mN7RgFY
+         d4FVL7ldsR74knruyJbNp9S4Zk+CQNw464GeWYZf1AY/rDUOn0CiN/imckpwflnEMOFO
+         44fs7vZtnhXEc5uCwesG0VDH79tZzKU+gu/e5WFYiUR1/9qvxOc7ZUGTePMh05qWYeug
+         9FqUUBllOmPpAibFwXw859UkJYS7dnbxIfyydf8PiiRDVLkVhiWjdzZvuKsk+UMWaJpc
+         9QDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796744636; x=1797349436;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jOrTS5nLAuWiq2uBYJJVtbQT+H0nmZEu8vrwJyPV6HE=;
+        b=Xai9CxrY7OjcqtgxRO1/b2XkLNZ9p5ckVH77aMv0pvHWxGdGgHsbAfG9bfrlExg5AS
+         6ZOPYqDRP4CO45XIC9LWhBQswgGmvx4+Bb93OfF6pax6MY3n2KzWPrPvRcKYkdoNKMBR
+         K+8dmvyrkQ7KEutVcQI98IVLGJBxgXb0KB4TueJwAmTS6hwJWqft98dGjT5LBvxPpSN0
+         CVDFzeK25PWr+dkUhFzsL+/ENR3qTTkQ08cWRCt+WtRDZpeb/U0p6Xwksvy0h+NWtzH7
+         VhGS7n5PJD5DWq6NHa4W4ny1MvrC18sImCerR7Nac3opZ7h+uwWgEuHfpNKpII72QU/n
+         BRPw==
+X-Gm-Message-State: AB4q+uF9yNsF/5uIRWMt+uwWgYYDkkyd+PxG3r0SCe+mMdZTMdnOX8l1
+	7qzXDbwxHzeOdalqRGkAvOFaG8TvvDIe2diH4udNIhhqkIUwEX9tDSOgXh5VsQ7p1xozJmIv4Vu
+	lmitvsPvSIQ==
+X-Gm-Gg: AZFdTZfNAdiUhfETQ9JmsJyBbDjq6HsiMF2lR4tm1GOTmypvPaAWJVl6kabJ3BbkKNb
+	JdF9SqhetQtRGgNyRFG+ZNDcpVGwFh3aPYGq9ou05Vitv6ClwBlo6lkr8Wpck2GQA1p+suvAQiX
+	mlcrjRLbFpEOQlNIDTMod9onPGcjp+1e8doVgRQ5yhnOnn9cFn1YVYoPiDWnTOIjm+pfepouDZc
+	LFvykpAZpU7AXqO7jPpc7I5R2u/PcFrv0S1XI/3/GefhcP+aV7sv+sL88naF2cTzaT/3NgCIzzY
+	idtglej2tsCB/bPdVvxMVe6XJPYYARJDtxQB0Hr72IW14dRndBt4arh6+eyt7lrwsizZd0QW+QP
+	PL3x45etKxxijHV7RsjUHQDK6Rf4vRtSJnJKAt8Fs9SVhC7Qn+ElFy4VwAbVHwLHJee4K4VcNiJ
+	BlaLOSwFVAdTqzqVUMBsm4Szs+gmEbvtgozCKF7uIoal82d91T1wKMe8fljZgwTbvYJEEFTTH08
+	P9N2/ZAVCHzMaeC+3RyiFRzvhA1Z5rYpgXfs+tQxhmufH4rWrkokHQSS/s/3WVWvbbWN/ha433Q
+	xQaJifbdXTnSGIGGV02XWo1Sa7t9R05pGA==
+X-Received: by 2002:adf:e012:0:10b0:492:7efe:3fc4 with SMTP id ffacd0b85a97d-4d1e974d949mr21732288f8f.21.1796744636521;
+        Tue, 08 Dec 2026 07:43:56 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2e8886eb1sm25690229f8f.1.2026.12.08.07.43.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 07:43:56 -0800 (PST)
+Message-ID: <6b3a1c3ec0663092c800111d8eeb95385a70a147.camel@linaro.org>
+Subject: Re: [PATCH v3 7/7] thermal/drivers/samsung: acpm-tmu: add
+ .get_trend()
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Date: Tue, 08 Dec 2026 15:44:22 +0000
+In-Reply-To: <sashiko-outbox-254815@kernel.org>
+References: <20261207-b4-acpm-tmu-irq-storm-v3-0-cf7a288d17cb@linaro.org>
+	 <20261207-b4-acpm-tmu-irq-storm-v3-7-cf7a288d17cb@linaro.org>
+	 <sashiko-outbox-254815@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9+build1 
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -75,158 +102,75 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/3] watchdog: dw_wdt: Guard shared IRQ handler during
- system suspend and resume
-To: sashiko-reviews@lists.linux.dev, Lee Jones <lee@kernel.org>,
- linux-watchdog@vger.kernel.org
-References: <20261208125014.4059679-1-lee@kernel.org>
- <20261208125014.4059679-3-lee@kernel.org> <sashiko-outbox-256570@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-256570@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xaxKs-0000000039o-3pqs
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:51994
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 38
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfJY0prJwlWSNLlBP02J9n1hvICMDZDxtdftMoDPFLpI51zr2Yb1Wr7P2y/Gn4NnaWf6PyysKX5apKYrf4Hdz3RGR98RDrOYhYsNF4eOqXqL4pipvNyjK
- MJ0Ttg8Pd5FGNSSh3z2L+1NchdNfW5KmUT/BzLV7XVyyQXOEwnLkjYIAY00x4BaWzINzi0SzCti4LEz5qF5BCyi5D+oyHaatmgXm+tR2CkYfnzXZr0YY4mIA
 
-On 12/8/26 05:06, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] watchdog: dw_wdt: missing I/O barriers around
->    dw_wdt->suspended
-> --
-> 
-> commit a8cced468daa973ee72cdd7b9809dc38dd998a79
-> Author: Lee Jones <lee@kernel.org>
-> 
-> watchdog: dw_wdt: Guard shared IRQ handler during system suspend and resume
-> 
-> This commit tracks suspended state in struct dw_wdt so the shared
-> dw_wdt_irq() handler avoids accessing registers while the watchdog is in
-> reset and unclocked during suspend and resume.
-> 
->> diff --git a/drivers/watchdog/dw_wdt.c b/drivers/watchdog/dw_wdt.c
->> index b9a34857810b5..65829e4d48b3e 100644
->> --- a/drivers/watchdog/dw_wdt.c
->> +++ b/drivers/watchdog/dw_wdt.c
-> 
-> [ ... ]
-> 
->> @@ -363,6 +365,10 @@ static irqreturn_t dw_wdt_irq(int irq, void *devid)
->>   	struct dw_wdt *dw_wdt = devid;
->>   	u32 val;
->>   
->> +	/* Pairs with smp_store_release() in dw_wdt_resume() and error path. */
->> +	if (smp_load_acquire(&dw_wdt->suspended))
->> +		return IRQ_NONE;
->> +
->>   	/*
->>   	 * We don't clear the IRQ status. It's supposed to be done by the
->>   	 * following ping operations.
-> 
-> [ ... ]
-> 
->> @@ -416,6 +429,12 @@ static int dw_wdt_resume(struct device *dev)
->>   
->>   	dw_wdt_ping(&dw_wdt->wdd);
->>   
->> +	/* Flush posted MMIO writes before unmasking the shared IRQ handler. */
->> +	readl(dw_wdt->regs + WDOG_CONTROL_REG_OFFSET);
->> +
->> +	/* Pairs with smp_load_acquire() in dw_wdt_irq(). */
->> +	smp_store_release(&dw_wdt->suspended, false);
->> +
->>   	return 0;
->>   
->>   unprepare_pclk:
-> 
-> [Severity: Medium]
-> Do smp_store_release() in dw_wdt_resume() and smp_load_acquire() in
-> dw_wdt_irq() actually order the MMIO accesses against dw_wdt->suspended?
-> 
-> The smp_*() barriers only order normal memory, not device I/O space.  On
-> RISC-V SMP (where snps,dw-wdt is used in k210.dtsi), readl() ends with
-> fence i, ir, which does not order against subsequent memory writes, and
-> smp_store_release() emits fence rw, w, which excludes I/O.
-> 
-> In dw_wdt_irq(), smp_load_acquire() emits fence r, rw and readl() has an
-> empty __io_br(), so the status register read is not ordered after the load
-> of dw_wdt->suspended either.
-> 
-> If a shared interrupt fires on another CPU during resume, dw_wdt_irq() can
-> read a stale WDOG_INTERRUPT_STATUS_REG_OFFSET before dw_wdt_ping() takes
-> effect and raise a spurious pretimeout notification, which panics the
-> system under the panic pretimeout governor.
-> 
-> Using mb() after the readl() flush before clearing dw_wdt->suspended in
-> dw_wdt_resume(), paired with rmb() or mb() before readl() in dw_wdt_irq()
-> (or a spinlock so mmiowb applies), would order the MMIO accesses portably.
-> 
+Hi,
 
-Lee - that seems to make sense to me. WDYT ?
+The main point about omitting THERMAL_TREND_STABLE is valid: in v4
+acpm_tmu_get_trend() returns THERMAL_TREND_STABLE when
+sensor->temp =3D=3D trip->temperature so step_wise can hold its cooling
+state at the trip temperature.
 
-Thanks,
-Guenter
+One factual note on the lock contention claim in the review:
 
+On Mon, 2026-12-07 at 19:03 +0000, sashiko-bot@kernel.org wrote:
+> With polling-delay-passive =3D <10> on the GS101 CPU zones, this drives u=
+p
+> to 100 OPP transitions per second per throttled cluster via
+> cpufreq_set_cur_state() -> acpm_dvfs_set_rate() -> acpm_do_xfer(),
+> contending on achan->tx_lock with udelay(20) polling each time.
+
+Neither the lock scope nor the channel matches the code in
+drivers/firmware/samsung/exynos-acpm.c:
+
+1. acpm_do_xfer() holds achan->tx_lock only while enqueuing the TX
+   message and ringing the doorbell; tx_lock is released before
+   acpm_wait_for_message_response() calls acpm_dequeue_by_polling().
+   Inside that loop, achan->rx_lock is only taken inside acpm_get_rx()
+   to drain the RX ring, and released before udelay(20). Neither lock
+   is held across udelay(20).
+
+2. DVFS and TMU use separate ACPM mailbox channels, each with its own
+   struct acpm_chan and mutexes: acpm_clk_gs101 uses mbox_chan_id =3D 0
+   (drivers/clk/samsung/clk-acpm.c), while acpm-tmu uses
+   mbox_chan_id =3D 9 (drivers/thermal/samsung/acpm-tmu.c). DVFS calls
+   cannot contend with TMU IPCs on tx_lock.
+
+3. All callers of ops->dvfs go through drivers/clk/samsung/clk-acpm.c
+   (via CCF's clk_set_rate() / clk_recalc_rate()), which already
+   serialise on the global clock prepare_lock mutex before reaching
+   acpm_do_xfer(). That is the lock held across acpm_dvfs_set_rate()
+   and its udelay(20) polling loop, not achan->tx_lock.
+
+4. With arm64 defconfig's default CONFIG_HZ=3D250 (4 ms tick),
+   polling-delay-passive =3D <10> rounds via msecs_to_jiffies(10) to 3
+   jiffies (12 ms, ~83 Hz ceiling; measured 57-62 Hz under step_wise in
+   the v3 debug-kernel trace because delayed work runs past the tick
+   and re-arms after the update finishes), rather than 100 Hz (which
+   needs CONFIG_HZ=3D1000).
+
+Still, avoiding unnecessary OPP flips when sensor->temp equals
+trip->temperature cuts those DVFS transfers (in the v3 KASAN+lockdep
+trace, cpucl2 updated on 483/495 polls in 8 s dual-X1 and 3414/3417 in
+60 s all-core). v4 will return THERMAL_TREND_STABLE for that case,
+together with a fix ahead of it for an unsigned cur_state - 1
+underflow exposed in drivers/thermal/gov_step_wise.c.
+
+(For completeness on the other two v3 automated reviews:
+- v3 5/7 <sashiko-outbox-254710@kernel.org>: all three items are
+  addressed in v4 (reordered .get_trend() before fix IRQ storm with
+  Cc: stable; added rollback of cached hw state on set_hysteresis() /
+  set_interrupt_enable() failure; added a post-clear read_temp() check
+  on unpolled zones). Minor hardware note on item 2: the RISE/FALL
+  comparators are edge-triggered rather than level-triggered, so
+  underflowing FALL[0] to the high clamp leaves the comparator
+  mismatched and fires at most once per probe rather than causing a
+  continuous storm, though rolling back is still worthwhile.
+- v3 6/7 <sashiko-outbox-254757@kernel.org>: both items are addressed
+  in v4 (same hw-state rollback keeps fall_low in sync with the
+  hardware comparator; clear_pending_irq() and the post-clear
+  read_temp() check are unified under one sensor->lock acquisition in
+  acpm_tmu_handle_irq(), checking both rise_high and fall_low).)
+
+
+Cheers,
+Andre'
