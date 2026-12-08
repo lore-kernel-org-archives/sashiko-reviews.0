@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685923;
-	b=JQdGMSV5PBzepqG8xk2PTlH1KreWyT/FABdz4+S9QlMVQRmyvhWtlMXepIzhOyBbW0Dn
-	 U2eKELjeJF7LnqdHumd14sPhTme1bdSRfmokUlmHLtJf6hL8kk3eCTxBzOepMX1Fsmq1p
-	 8PfLauw8MfOzMomfR6BbZYckOFg28N7YxoDkxOTsWKbwn8ydEdhYNei6OkxK4otWdxMZO
-	 fdISkqQHACI6+74iFbBgBvC4L37eZ3ceR81wacuvhk6VtAGt3th66tFkU8Tpo5xIO8QBq
-	 peKXCZrnojBJrJXiTPmCl1C7rUUFuJLQptNJSeDy2NApINvSLm256qlPOpVDcZjYn4g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685923;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796689336;
+	b=uOfdWBMMozXqzTfWwP8rg6+IE3wVVdE23ithEY4huHS1kxTQuGpLlNQuPOk+Iu+Fg7KO
+	 xl4NJ/bb8W/HEQeBETjQCuqb07OszfgWDz4GR0B41WiYib7P75vxqDP6RNwL6JfLvn56L
+	 NmynjL7ElW6Z4NtNRg6bEcxVYkZEzCW/dVwmtaVJ1FQ2jyZ8gR6jLimm4uaWsUpizrkYR
+	 7miScPJrK/XRs7fBKJW0dEGsRe+AvdwWZEtx2ZFFBT7o5LOzOzuhy54L+5PaJSHfH5bT2
+	 GlNLrePb+orR5z6XcUnEDIlEleW0zl0VdXV0G3gT5m/ykV2AaTvl0is3Qf+XRkpZ9cA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689336;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=a57JyAO2m/D6DPDtogNo9jg0nzfm/zDtDVlcgCnjil8=;
-	b=CVPZAiuj0k//ZNi+0KS6MP1JN2g/OI2fTnu9H5RocsYYjqeB7Uq+jPZP9MQdAC+lRi66
-	 UliB8IQNAWkdmsoUH4nCKXHiHzh4N+k3RfsP9jM1Twdtta3lUPYzyvYktJLCqArxkGmG4
-	 /DAvECXl+g7Ru2llq4iujnbOsJqQjP7MVra2b3qFNlX/ljj4zPkXJSORaDBp/0fgAiOrZ
-	 Tp44ILVCd90PfZTlyVMS3BU85wyXWBGuFlOcBHoOCxNen+nGgpiRRsSQgybdhXUsdu+Sr
-	 99ymrxg20laGgNRYce1ld8ktVphZQhB++nCE8zXg1XDAhYc4+eDek8zWPgoKRf7NVrw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v3k115WL;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	bh=vDQl3DPyFsUCdp29NDyrf3jwAjJGMcD1SphSkctuPlY=;
+	b=JEwOZsKRbSzkV8nL0eVcXOmxY4nAovkLf1gKTByc7bDlc3UUF+UpFXvsqMz7jBByFFHX
+	 47+NymRGl+hCLo0GhDcRMrn6OUsUA3RyyaAFlFPBiY+I4cz6qgAH/20kgkuruNBSvHl8j
+	 madr1Uprqz8ZpIf784lut7ao4a6d4MU3DCp7f8xwR59wIqSUW3BFUr6pV6vOBrZ1W1b4h
+	 vBmJ6iGc1dHVCL+xjijuknBRRtF47qi2QyKdmHk9UyDFrdX3ApCkYyU7cYSnM17IKenBT
+	 prc9CAlyts1yOVCz1+JYLKdkG6eekqzwSJfQUlghhjXoMGPA1nylGqA7lVbH90fL56Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="oqj/kRdl";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28482606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon,  7 Dec 2026 23:25:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28482606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15251606A338
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 00:22:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15251606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v3k115WL
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
-	bh=a57JyAO2m/D6DPDtogNo9jg0nzfm/zDtDVlcgCnjil8=; b=v3k115WLRMN2a/eALA9DrSXXFx
-	XAidiPAfpVOreqeGIztbgundXW7rc63TKKdmqkAaaKd3veD1rTvIFw8S7t9+j8nBBIDSzpm/s+Yu9
-	YyhT3XrxOxgs2cdAJDAK13YzZS+eSHken5V/6mfp16NPLhO76BmFUg3ZffvKac5vpwMWM1aohYfix
-	s4eBB/3SRpuHthwTz4OEwb1w9l+4dmo9h+AwpUAFURA3L1imhng2tg8RwpeoX/2/0LPFcjmjStR5R
-	q6H4COoSj4uJqSlfSYXXqfPFXzJWIe5I9We2rZ66i72K+wJo2/mke8oV5oJgrRTELcy1yXa4S/u2I
-	c6bOx4TA==;
-Received: from [50.53.43.113] (helo=[192.168.254.34])
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xai5B-00000007jTa-3MPt;
-	Mon, 07 Dec 2026 23:25:21 +0000
-Message-ID: <153ea0ef-b719-4f09-b657-82d26a15a208@infradead.org>
-Date: Mon, 7 Dec 2026 15:25:21 -0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oqj/kRdl
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5572edd73cso79688766b.1
+        for <sashiko-reviews@lists.linux.dev>; Mon, 07 Dec 2026 16:22:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796689334; cv=none;
+        d=google.com; s=arc-20260327;
+        b=k9hq2W8j3dmv+p8vGFff9NNOejMXbP3kDnP50lPJRZCIfNTvs5s6k6Z/D3Fw4Utgg0
+         f4zVgMksAmfFM6hb5VbDg5e1C3QLOe5ecPvwIyrJpX0MleoGCo5rwlZ/aebpUf7GPH87
+         H/BeoXwr9t3V+olYCqpq8fFqASWARamVRmkxjYCn0d0lZvJSKZnIBB0diuOqvYB5V23z
+         d9HrcxSqk9bLZxhMNZ9E/+dPs8OaCtJKuZ+/WkUqu+3lz0GTKs1T3V3nEJG9Ijj+Ob5X
+         VhEMPVny9fPOdMYEeSMHv1UGOXqQ6mLiccR7fO5SOzfEvqFLfIoS/yaZf4Q6QajB6alc
+         2Heg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=vDQl3DPyFsUCdp29NDyrf3jwAjJGMcD1SphSkctuPlY=;
+        fh=qpwZeMbmjtuqzm6oN21ZZORC306X5Ft3GNHvn2HC3gg=;
+        b=AvxCvVLN14P4gjOdZOx4Vkoozv0RKouwCXw/4fyc+hr5vjrHCzxjtN4j3UFXMRG48s
+         ayseYwpaImNGi0FABXGrnThCqoalHWfGMepydkz1lXzdOy2QIIv52JoK0h5Lbed5Sba+
+         1jQYCKe2puFspCu2HPlxQTVhf4LiUCQnAqkODMpXbq5oPASNSvQHDloPbsJ/ImhRrv6V
+         FnzzuM4sa86vPyPllSsvarYZx0vhGkzIjEXA07XCKOk5pMbuP6/hLt1vxBeAoJVR50k7
+         Kh1hff22vZmZvc197bHMSSxp3RBA2f7rRNizFjoRC4WdMgKBwYNW6lXBxR0CmUpe5fH3
+         5eaw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796689334; x=1797294134; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vDQl3DPyFsUCdp29NDyrf3jwAjJGMcD1SphSkctuPlY=;
+        b=oqj/kRdlcWnhSfWwsex+96oBxtpxiPAhaPTsIkh/uatj/fSl/yYok1yX8FCjKiwC2T
+         gXKmRAyN/PB9UghMUDh6QCvoqPH39oNwY3RgSGllOOVBcoZx2DqA3SE7CH3d80DWVjCp
+         /uCbKn1YdPTAcMTKP60R/kMFBxcoE4WZwKdk/CGv8Rb4JDa76w/3pT/90UwVKMFI2v5j
+         IUHuyMDALD3CAKGknA4U+8UhJrjAFAM4zSj7vmawvgPr7+7f6NbQK6IFy8d9Jool2/4Q
+         vDV0ZS/DhRmPAV18TAWGe+oqzJe2IA2h8YPsJhTUf3SRT0ERX1UvvsB+a65zy0j2l2ch
+         J9/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796689334; x=1797294134;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vDQl3DPyFsUCdp29NDyrf3jwAjJGMcD1SphSkctuPlY=;
+        b=Hv4wVx2B6lA2tCTsivrCLU3HLvTXSG1v1Mzn3zKJv9jaY4G4uwPnv6BqqoURWoH3xQ
+         Z/daoA7bVX/IMI6mr+44n1e29rLdSe3zMO62Y02g33w1ozWQRvdqbbjHHfYiBrhzK+eh
+         +9nEX/pVkzkaEr6l+mf0SbegPm3rMbJXPCEFzrYiCr8MtBitvozZqZZUM2ccXMX1HGeV
+         j/cSNE9vFOnsMRMkHLCv64Yq1ijgvQwC2pOSAeHKXZocqgfjs+crxBRpMxlZum3rmVCp
+         7DcnyHUt42Hwg8LtT5YAoxo2+UqFEKSvPSnn4Q5GKEHSxIQWnX7m2RGa/WYlq1O7UeI9
+         qkag==
+X-Gm-Message-State: APuU4Z8QZe9use7FNM6w4X6FVpNLKbqJKA/CzgxFljDPDo+5V1kA7EUb
+	ultERpfOvYV7MYt32l+RfQOenTq79YrjSl4/RnBku41ursgATVpbUEnwDZ8Nh7t/S4iw5Kf0dBR
+	FYYWkoPEkzk2WoPrfJDYaDxDFjSUktev4xJFI6Ij6GsrgyAAVZTWNli93
+X-Gm-Gg: AZFdTZfgG2fDQ2g/tpw060mbvxVoaOPl/PoNOjMCwghBBx1Fi0KzOMi4YHCuG+oC+m+
+	bDhRfHxW1Xudj4wnSGE85Gh5dfZXbEHvhRJTi8FY7Wnv9D9DqfQl+XNM5H3hbQEIGfE851MJiDj
+	KlxLgMDlY8xErbt/eQUsMnXjoyO5thLra3WX42xJDhMPB43+Y76mJDRy4dZWWU8fDOktb2D1rgY
+	vhxvvBogL8r5EZ1QTcXD2gMv75fjdOjazaKG+IdqYmaiwirc0czqpqF0dVn9NCDD/6ELhMlQusf
+	jSNz9uorpMr2GRC6varWqXpW2hfOQRl1S/hEL9UGJIyPKyA+sgztMyxq38PQuAR6miwmCXVoEDW
+	ng0DSXts1rTCU47YTDyBTj+jm2cWjHvN79VutToska0oThfqVaJHFsJRIl+PfSzjhueHXwJGLer
+	j4XBslvNMXkhNVJfdri3nK7XxW4NkJ6s6ajGiK3EskToUIRyi2A8lcoQKRqldsmd4whdFFxZALW
+	NBqE5ZHVTG3LxaLX8eRQJEBmVHP9bJs
+X-Received: by 2002:a17:907:9403:b0:c25:afb6:2d91 with SMTP id
+ a640c23a62f3a-c5261b39fbdmr793911566b.2.1796689333950; Mon, 07 Dec 2026
+ 16:22:13 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,65 +105,82 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] Documentation: kdump: Mention that the crashkernel
- offset must be aligned
-To: sashiko-reviews@lists.linux.dev, Chris Down <chris@chrisdown.name>,
- Andrew Morton <akpm@linux-foundation.org>, Baoquan He
- <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, kexec@lists.infradead.org,
- kernel-team@meta.com
-References: <cover.1796675686.git.chris@chrisdown.name>
- <8f39bcdbac601d37bc939d43e62cd03588c5b10b.1796675686.git.chris@chrisdown.name>
- <sashiko-outbox-255122@kernel.org>
-Content-Language: en-US
-From: Randy Dunlap <rdunlap@infradead.org>
-In-Reply-To: <sashiko-outbox-255122@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261208001008.76958-1-seanjc@google.com> <sashiko-outbox-255455@kernel.org>
+In-Reply-To: <sashiko-outbox-255455@kernel.org>
+From: James Houghton <jthoughton@google.com>
+Date: Mon, 7 Dec 2026 19:21:37 -0500
+X-Gm-Features: Aa3M54rvuTjtaKwpZKTE9KMztpYF5QOGI4Cun3OK4HEJzO_ApbHBo_U9cqixBdk
+Message-ID: <CADrL8HVYPgokEzo-XZwC-hSqvwJbipKXAOBdAXptd3uaQHrV8A@mail.gmail.com>
+Subject: Re: [PATCH] KVM: VMX: Don't WARN if APIC access page isn't backed by
+ a refcounted page
+To: sashiko-reviews@lists.linux.dev
+Cc: Sean Christopherson <seanjc@google.com>, kvm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-On 12/7/26 1:12 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] docs: kernel-parameters.txt uses informal slang word cromulent
+On Mon, Dec 7, 2026 at 7:17=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] KVM: VMX: inverted refcounted_page check leaks page reference
+> - [Low] KVM: VMX: dangling comment reference in
+>   vmx_set_apic_access_page_addr()
 > --
-> 
-> commit 62bf931b9e71c1c98ec6f564be553a617564846f
-> Author: Chris Down <chris@chrisdown.name>
-> 
-> Documentation: kdump: Mention that the crashkernel offset must be aligned
-> 
-> This commit updates the kdump and kernel parameter documentation to explain
-> that an explicit crashkernel offset must meet architecture-specific alignment
-> requirements, or reservation will fail on most architectures.
-> 
->> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
->> index dce9b8f3ae980..8a41b45b1e474 100644
->> --- a/Documentation/admin-guide/kernel-parameters.txt
->> +++ b/Documentation/admin-guide/kernel-parameters.txt
->> @@ -1061,7 +1061,9 @@ Kernel parameters
->>  			upon panic. This parameter reserves the physical
->>  			memory region [offset, offset + size] for that kernel
->>  			image. If '@offset' is omitted, then a suitable offset
->> -			is selected automatically.
->> +			is selected automatically. Some architectures require
->> +			offset to be aligned, and will fail to reserve anything
->> +			if the alignment is not cromulent.
-> 
+>
+> commit 521560f0d959539f355289a1c991fd0a2c801dd6
+> Author: Sean Christopherson <seanjc@google.com>
+>
+> KVM: VMX: Don't WARN if APIC access page isn't backed by a refcounted pag=
+e
+>
+> This commit removes the WARN_ON_ONCE() in vmx_set_apic_access_page_addr()
+> when the APIC access page is not backed by a refcounted page, and updates
+> the accompanying comment.
+>
+> > diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
+> > index af52568b551b9..63c96e6e372e8 100644
+> > --- a/arch/x86/kvm/vmx/vmx.c
+> > +++ b/arch/x86/kvm/vmx/vmx.c
+> > @@ -6953,10 +6953,10 @@ void vmx_set_apic_access_page_addr(struct kvm_v=
+cpu *vcpu)
+> >       /*
+> >        * Do not pin the APIC access page in memory so that it can be fr=
+eely
+> >        * migrated, the MMU notifier will call us again if it is migrate=
+d or
+> > -      * swapped out.  KVM backs the memslot with anonymous memory, the=
+ pfn
+> > -      * should always point at a refcounted page (if the pfn is valid)=
+.
+> > +      * swapped out.  As above, userspace can muck with the VMA; don't=
+ WARN
+> > +      * if the pfn doesn't point at a refcounted page.
+> >        */
+>
 > [Severity: Low]
-> Should "cromulent" be replaced with plain wording such as "if it is not
-> properly aligned"?  As informal slang, it may be unclear to readers of
-> kernel-parameters.txt, especially non-native English speakers.
+> Does "As above" refer to a comment that is not present in this tree?  Com=
+mit
+> 65af5b974fee ("KVM: VMX: Re-pend KVM_REQ_APIC_PAGE_RELOAD if getting back=
+ing
+> pfn fails") is not an ancestor here, so the preceding comment in
+> vmx_set_apic_access_page_addr() does not mention userspace modifying the =
+VMA.
+>
+> > -     if (!WARN_ON_ONCE(!refcounted_page))
+> > +     if (!refcounted_page)
+> >               kvm_release_page_clean(refcounted_page);
+>
+> [Severity: High]
+> Isn't this condition inverted, leaking the page reference on every reload=
+?
+>
+> When refcounted_page is non-NULL, !refcounted_page is false so
+> kvm_release_page_clean() is skipped and the GUP reference acquired by
+> __kvm_faultin_pfn() is permanently leaked, pinning the page in memory.  A
+> guest can also trigger this repeatedly by toggling MSR_IA32_APICBASE.
+>
+> Since kvm_release_page_clean() already checks for NULL, it can be called
+> unconditionally.
 
-Yes.
-
--- 
-~Randy
-
+:( d'oh. Consider my Reviewed-by to be on the version of this patch
+that reads `if (refcounted_page)`.
