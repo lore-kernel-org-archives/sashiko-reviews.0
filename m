@@ -1,72 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796746096;
-	b=TOv603JZWEG4qejq6gsjrDZDv+GxLd2raFkkfW4AUtASMYTCRoI3Thk2ASQO3HzB6Joz
-	 K2ouhb/2Sw+7rEX3aj+dAzA3gtWptnPPsSvEWmuCgPZALDNrZN8mTY3JcBovEmM10A/7C
-	 Nf9+upOyVt3rk19qQtc9SUGork9sP8y87snq7MjTLTicMjXpjMaXKZWP+3oF8XRnca81k
-	 mOJcp/1zioQyvClTeejXpPGx0Dz1yUV8IdZy1cosRPDPoprNU0uu+MZdtTcXxpAgR2VJV
-	 m4V/opuyE/oe5PtEneFDXIANh95zqm6GRJxlGltCNRJus+itFiSUMa1MVc5iuDZNoGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796746096;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=1hIqe+Cj9/frzXD93occ8NWEDIrA3EBkOahLfqJTcVk=;
-	b=oAdbfoPHmGXuwkND746G5InXWwPSiagNjCZmMxxjio/PFZ22TOT1cHkcAV4lZoCfx+r3
-	 iDT+eKJjN1EXg/fFFQ/vArZxvJB6S8xhvY1T/ZYYEvhM7E7HuaK2HRDcsgWlVwbipJIZh
-	 6bCqpkCRyGuS3qgmtOpG2tpYNTnPZhbbHfrIGZGuDbcIzOLTSqbEzvWxzrL3RhYPQRFJ3
-	 2mhnv+Z5FbD92l3kVmt2nHo6X3MnEohX/2PPLDmcK1cuycOP7d8Riitr6/wqAoGNbsywE
-	 Va/hex3dq9DRQ7arUH5HKFGYDty2pTq8FSkT9lME6LoO5/gJVeLXfaWkLMXnAdqmpvA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=mnkz4ZNa;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796746191;
+	b=O3fDsUFA5jpQOLR+NROeBz76Puz1f6x6ymTnP5OcMifO1ntz93gzD5cX0jYSs1LOJk48
+	 IUT+1tJ5fOFsdZBmh3P2x8Pb8EZpzkEqR74UR9bQU0Bk4HqFKXFuuf7PlQaJ+9m7018ZV
+	 M4je6l7fSEo+qEUTffrOZegct1bX2InnM1HYsP/61rRqgEC0n5fqR+9ljwvi4MrjJmUeH
+	 bxe3HWqQ26FqwLCvgfNZfVRVFJ01b+vQ9XorkzoIWmph1A/I+r1KKq6j0bcnOyH5Z49zm
+	 0h46tCUoWbpbdCL4kwfSl2DRI8iysGC7NBy82/cpe7CW+iWXgZR5qW67RM4XOPB8gyA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796746191;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Xj/Exhv6wktTIANjynKtcydx1yX4Z6YZAYIb+J0oYu8=;
+	b=qkPbUdfL8uOvpIOuSVkIGRrST/O0OmzJNL5DF45BuvaGiHltVokGpxPrUGLuIeYZ/PXx
+	 yFx1ubJTXEXQVOJWxj3zVVdfzlDSRg11CiMt2L+g//lhaRdQMRpFbVUQQkcfKtJG90wbM
+	 Veag+C/JuQqzMkEoAnGjkRodA3eW9v2+faec9/acnFZJODifHAEbsfOopiOFHQAXAx8QV
+	 rnuY2YqeRkf/KPGB+PBdbUg5bU5lqn2Wus+AmcurhsqQqREzAsMwQRZ2Cs4qD16gp3cbA
+	 Zbxhv9rluAC2VBzwzMp1w36Mw5CphmWo08seqh4x41FJHVGDk+qHxRk5Tl/YWH1/t7A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pk+SjZlK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCAF606A334
-	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 16:08:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCCAF606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E349606A336
+	for <sashiko-reviews@lists.linux.dev>; Tue,  8 Dec 2026 16:09:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E349606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=mnkz4ZNa
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
-	by cmsmtp with ESMTPS
-	id av5MxUhmLyb4Yaxjjxv6eN; Tue, 08 Dec 2026 16:08:15 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id axjixbwyBdTimaxjjxmmpI; Tue, 08 Dec 2026 16:08:15 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b182b6f
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=UqCG9HQmAAAA:8 a=DZSlPDJo7pwrE5qFirgA:9 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=1hIqe+Cj9/frzXD93occ8NWEDIrA3EBkOahLfqJTcVk=; b=mnkz4ZNa4IAU
-	KlqSEWIhhG4GHQ9amDPOnjSOvzsBlX7XAHb9VqLSTOUvjSoCrhx4UITjiPSCYEuioNb6SdBAUXEid
-	6rE2jTe4JNGLoKNxQpJ4Z+T+NHDsOnt0QyrMpSkz32S737L206ED3S32lfUmaSMhED3ub/9g6JR2B
-	09qk9Coa9/ab/fgGns8Msu69Au9CqWpGdI2vJe3oq2H61vZEU7/S7hxwoTv7+EtjmjWYRgmWYwkkM
-	b5iz4u/C3uECZbjcvUOHC+8R5UOKL2oaT60Pt2ayAlcSUBGp7S8CYqfn5GqKp83cDT3FT2bwbgud6
-	U9Ni+bM9AbW38PDhhH+0PA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:57744)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xaxji-00000000EpP-2C6C;
-	Tue, 08 Dec 2026 21:38:14 +0530
-Message-ID: <34f9db5e-180c-4020-a3e8-31f24b8ad55a@roeck-us.net>
-Date: Tue, 8 Dec 2026 08:08:13 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pk+SjZlK
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-94961bfe1a0so143485a.3
+        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 08:09:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796746190; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SsvpdouAtQf/9EXiT37biqv4fdoEC9q6Cz8AIFZYavU94h7qUC5igioMy/Bnyi1Y8F
+         AuX0RmeNIC9YHhmClhfUzDNPE6LHc7IC8FeuK3kCqIAAvb91Qs56bOwFUpPooAcWtMXj
+         O7ChcehIqur9b7NIOOYB6CisLWA0JFCozQVQpEQpsXLJK+tyh0/6tM+t/xJOjKvImRTq
+         tdsx9PeiqFgC+BXjALDlW6DQb75/XMvlbOi3o4VcsL9dZzjGtB31NKaE4CEBNmbUsuFc
+         CWi5oMnvIRiBKBfdfEXp5D/6QWwYCqRW+x6VEvJN4+yo0tudp3P6nGuYgabWZVxQYid2
+         POTw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Xj/Exhv6wktTIANjynKtcydx1yX4Z6YZAYIb+J0oYu8=;
+        fh=u/R99ifiYUA94UNWv0D8oFgetzZDNfE4XVN1L1l6bKA=;
+        b=Z8F3NocDpY8i1suvrR+rLI6LsyPbagU3Mhy99jPM9zO6cnycCeh184kUoyJyCBKuXZ
+         iWLFrcKEmhOhtto6Mg9dxsmQPUhd0quttAVIZJ/he3WwCzNSJEzpY2P+ksHoxhXRJ+3G
+         XCjEie0qDWFe8tXZp5XJwI9JjG1sLZq3LdfJ7UQxpkOarrbcOAsZG5tXpJJnUaVgLN8H
+         9w2E+YrvcmBGgOh3hvFuV8Cd3Uczk/k6ZTB2Wa0IVragRy5dv5Y9zkfAl7be+T6rG9FD
+         pdNO/+4J0/jFCLwp7Cum1FbEHezNzdsCqcDubgWonMCI6RGi2EY5uFFnNwMCSKQkb5Yu
+         EqjA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796746190; x=1797350990; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Xj/Exhv6wktTIANjynKtcydx1yX4Z6YZAYIb+J0oYu8=;
+        b=pk+SjZlKrNLwAwsSfmbVRNO7lyjwmQjN2bHFiDHO3rB9Nrxe1iyIW9Jfdcf85PoqMl
+         KGtJ54IivvxuCc1jYYZEOEEMlQ9MEe2qgkO3QAAQP3VSJbernZSKcFcJuD2Yh7o7+L9E
+         9TSI+KmOuIydZ2oaJHiiludB4+i6JLqRYXK8N95XEzci7Sg9jtDm2hcosuEUSOl/TJPE
+         Wo1ay3txLdZgGpGvE9rvXACcF1uSi84JLnIY49NsCt5Q/3JcV2fU8BFJT/wK+v1mSD2P
+         uHg99cz2GazfZlumUTsryiMP+LXVPhJxxYR735HwXbHQzK8b1v8mvW8xIfqlelQ4spDD
+         s42g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796746190; x=1797350990;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Xj/Exhv6wktTIANjynKtcydx1yX4Z6YZAYIb+J0oYu8=;
+        b=dioYLNqOFjcg3ERcbjktZvPYI4fSYEJHEJUvSayEMAfryquj7uMClTmI0wWD1vP9/i
+         x33er1u9i9zqO0C8XgLRPV8dSpM0Z7rqfb9V42kHKn8VvNyOHNLcIdDC06im5S2TjksR
+         C/PRI42192HA5V6K7ndVtmK37jQHqjaPiwsodwITSBIALEvp60Y+KUznNlV/6rJVE807
+         1xtPE3tHj6mghzs2uAyyedUQQ2xIgMUi8O8IA+094z+fQuqfq06Hu0E/0EnMFXV6wi74
+         obXersK+xRsFkDXTAqDrBviJpd/oAnFQasxpTqE+54dlIJGfc2MbQ/MjEaqTCYmGp/lJ
+         1vag==
+X-Gm-Message-State: APuU4Z96UaeVeEOV0c5PXAAOCoXoGlOmBydPKiaYNGGLoqYVIZldFN/O
+	WojB+fJ2qbC4iz+5CHkSIG+ocy23IXOZBMqJYq13qAQTAZSjdmpnreApqUnDcxx9B9D/cpmTgw0
+	0u1ddsUMqaPrDNw1SJGttHVM1Z/X5t5o=
+X-Gm-Gg: AZFdTZd0808V8a42q/EIptGiUV8OkKfRFzhO8KxR5KnL9jM4MOhbUOW43n6+s7ayBUI
+	t1GdzEN86gsjNzxoNSXiqFQZgUac/QHnSUuVuEraf/xBvgDB1ymkLfF9GP4AGwW8SqRMt/T/H5j
+	pnJV6ck4CcRYj8EAKR06TO+vS1XkhL8S0cgyUsIbF4OH6Z+BzFsgQFTHBxYWh4ldKa5n8AyKnYG
+	WVfosGjatvklIy44ENAYf+6p+RgqzFdPygoROKgotZ+ECx6Nbr76zX+2imt+fxOBlc3tRYBnFLP
+	vvn/Pk8ellmZ8tpB/aFVOxr4Pyvsd+OdE8Lvq3EzOt/F9PodnikPBxqHuW7unFMteQ2sPLTZLjW
+	s6/+o42s6Y/YkD1Fjb6xDjAarKmCQ+BIjgPU7R5LvakdKQ0hynCqnUR++6187Z4Z2XG8LT2iMoj
+	Mseq6kooImz0si15+YF4U7NZKXf1GyBEEd8TDpYL0GcrRSUEeUPHqzy8nGY0SmwZOVVIjZDpr0w
+	TELsJ5M62LEdKbVJQYJg1QFq/qJ8msNdRMuVA==
+X-Received: by 2002:a05:620a:2952:b0:93f:102:566 with SMTP id
+ af79cd13be357-94a82df4176mr2169048885a.67.1796746190468; Tue, 08 Dec 2026
+ 08:09:50 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,236 +104,28 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] hwmon: Add Razer PWM PC Fan Controller driver
-To: sashiko-reviews@lists.linux.dev,
- Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Cc: linux-hwmon@vger.kernel.org
-References: <SN1PR12MB25289CFE2379FCE6727E8DCAA5482@SN1PR12MB2528.namprd12.prod.outlook.com>
- <sashiko-outbox-252525@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-252525@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xaxji-00000000EpP-2C6C
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:57744
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 19
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfOZXS1L6PhwPsZf4W7L8GbYyb53tLldUCWbaZaAUDCfnXdEvbNn96JoPCqnzq/3APJzomuA3C16oJg5oUENXYhnP4OpfCmkpeEaU0ISmgzfachNa3Lb+
- 2sHs9/myT9iSVN/SuaARz6suxeOxtMFciI7SBKEv2K1SFrVkF1SLWb0M+rEYfu/dFnn1+2QQvDKdSzbwcQIZ8+dKailDYfHBPd7BwJKESnB3q9dVgLKwmWf3
+References: <20261206001844.14858-1-ms1qaz@gmail.com> <20261206001844.14858-3-ms1qaz@gmail.com>
+ <sashiko-outbox-252017@kernel.org> <CAJVRaEWCRE61RkOX+7=7xh4mycf3Ai+g07LBeLHCuvqUMyvyow@mail.gmail.com>
+ <e6c831b7-f297-4548-bdec-8771a97d173f@suse.com> <CAJVRaEXnCNJB5ngR-bPP1bSAOHWKQ=ca-waCTWjU0c46EUjyzg@mail.gmail.com>
+ <b732ea2b-bcb8-4c69-b325-1474a1cc745a@suse.com>
+In-Reply-To: <b732ea2b-bcb8-4c69-b325-1474a1cc745a@suse.com>
+From: Mateusz Sikora <ms1qaz@gmail.com>
+Date: Tue, 8 Dec 2026 17:09:39 +0100
+X-Gm-Features: Aa3M54rYhWYrsUKpVY6zi-BkOt9a0aeUz4kitySF99Wwm27V7r5FnaAC6foLB9k
+Message-ID: <CAJVRaEW_JUwc3zWtLVaQURfkeagy0h3J0+0byUuGR21QrFaLvQ@mail.gmail.com>
+Subject: Re: [PATCH 2/2] USB: serial: ch341: use more read urbs
+To: Oliver Neukum <oneukum@suse.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-usb@vger.kernel.org, 
+	Johan Hovold <johan@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/6/26 08:20, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [High] hwmon: razer_pwm_resume() races with sysfs I/O without
->    hwmon_lock()
-> - [High] hwmon: missing USB runtime PM handling breaks Razer fan
->    controller
-> - [Medium] hwmon: missing lock in razer_pwm_resume() races with hwmon
->    sysfs callbacks
-> - [Low] hwmon: unnecessary hid_hw_open() in razer_pwm_probe()
-> --
-> 
+On 08.12.26 12:08, Oliver Neukum wrote:
+> please do the full conversion of both drivers at once. It will show the benefit
+> of centralization in the logs.
 
-Looks like there are still some issues to resolve.
+Done in v3. Patch 2 converts cdc-acm, which spends 2.0 ms instead of
+17.0 ms stopping its urbs when an ESP32-C3's port is closed on OHCI:
+https://lore.kernel.org/all/20261208160626.17200-1-ms1qaz@gmail.com/
 
-Please take a look.
-
-Thanks,
-Guenter
-
-> commit bc8fa49033c42e2a23c26024dacf00ffbe85b610
-> Author: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-> 
-> hwmon: Add Razer PWM PC Fan Controller driver
-> 
-> This commit adds a USB HID hwmon driver for the 8-channel Razer PWM PC Fan
-> Controller, exposing fan speed and PWM duty cycle attributes in sysfs along
-> with firmware version and serial number entries in debugfs.
-> 
->> diff --git a/drivers/hwmon/razer_pwm_pc_fan_controller.c b/drivers/hwmon/razer_pwm_pc_fan_controller.c
->> new file mode 100644
->> index 0000000000000..5fd8a13faa834
->> --- /dev/null
->> +++ b/drivers/hwmon/razer_pwm_pc_fan_controller.c
-> 
-> [ ... ]
-> 
->> +static int razer_pwm_send_report(struct razer_pwm_dev *d)
->> +{
->> +	unsigned long timeout;
->> +	int ret;
->> +
->> +	++d->current_sequence_number;
->> +	d->current_sequence_number %= 32;
->> +
->> +	d->report.sequence_number = d->current_sequence_number;
->> +	d->report.checksum = razer_pwm_compute_checksum(&d->report);
->> +
->> +	ret = hid_hw_raw_request(d->hdev, 0, (u8 *)&d->report, sizeof(d->report),
->> +				 HID_FEATURE_REPORT, HID_REQ_SET_REPORT);
-> 
-> [Severity: High]
-> Can hid_hw_raw_request() fail with -EHOSTUNREACH once USB runtime
-> autosuspend suspends the device?
-> 
-> usbhid enables autosuspend via .supports_autosuspend = 1, razer_pwm_suspend()
-> unconditionally returns 0 for PMSG_AUTO_SUSPEND, and usbhid_raw_request()
-> submits control transfers via usb_control_msg() without waking the interface
-> or setting HID_CTRL_RUNNING.  Once usb_suspend_both() clears udev->can_submit
-> and flushes endpoint 0 (which can also happen during the 10 ms fsleep()
-> loop), every subsequent fan[1-8]_input read and pwm[1-8] write is rejected
-> with -EHOSTUNREACH, and failed PWM writes leave cached_pwm_might_be_stale[]
-> set so later pwm[1-8] reads return -ENODATA.
-> 
-> Rejecting PMSG_IS_AUTO(message) with -EBUSY in razer_pwm_suspend() or
-> holding hid_hw_power(hdev, PM_HINT_FULLON) across probe to remove avoids
-> both -EHOSTUNREACH failures and lock-ordering deadlocks with hwmon_lock().
-> 
-> [ ... ]
-> 
->> +static int razer_pwm_set_pwm(struct razer_pwm_dev *d, u8 channel, u8 val)
->> +{
->> +	int ret;
->> +
->> +	d->cached_pwm_might_be_stale[channel] = true;
->> +
->> +	d->report = (struct razer_pwm_report) {
-> 
-> [Severity: Medium]
-> Can razer_pwm_set_pwm() mutate d->report and d->cached_pwm[] concurrently
-> with hwmon sysfs callbacks?
-> 
-> During USB runtime resume, usb_resume_both() sets udev->can_submit = 1
-> before invoking usb_resume_interface() -> hid_resume() -> razer_pwm_resume()
-> while userspace is unfrozen.  Because razer_pwm_resume() does not hold
-> hwmon_lock(d->hwmon_dev), razer_pwm_set_pwm() can execute overlapping CPU
-> writes and USB control DMA transfers on the single shared d->report buffer,
-> violating DMA-API buffer ownership rules, clobbering newly written
-> d->cached_pwm[] values, or causing spurious -ENODATA on concurrent pwm[1-8]
-> reads.
-> 
-> [ ... ]
-> 
->> +static int razer_pwm_resume(struct hid_device *hdev)
->> +{
->> +	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
->> +
->> +	for (int channel = 0; channel < RAZER_PWM_CHANNEL_COUNT; channel++) {
->> +		if (d->fan_type[channel] == RAZER_PWM_FAN_TYPE_4WIRE)
->> +			(void)razer_pwm_set_pwm(d, channel, d->cached_pwm[channel]);
->> +	}
->> +
->> +	return 0;
->> +}
-> 
-> [Severity: High]
-> Does razer_pwm_resume() race with hwmon sysfs I/O on d->report and
-> d->current_sequence_number?
-> 
-> hwmon_attr_show() and hwmon_attr_store() serialize sysfs callbacks with
-> hwdev->lock, but razer_pwm_resume() never acquires hwmon_lock(d->hwmon_dev).
-> When USB runtime autosuspend is enabled, runtime resume or a failed
-> autosuspend rollback can run razer_pwm_resume() while a monitoring daemon
-> polls fan[1-8]_input:
-> 
-> CPU0 (sysfs)                    CPU1 (runtime PM)
-> hwmon_attr_show()
->    lock(&hwdev->lock)
->    razer_pwm_hwmon_read()
->      d->report = GET_RPM
->      razer_pwm_send_report()
->        hid_hw_raw_request(...)
->                                  hid_resume()
->                                    razer_pwm_resume()
->                                      razer_pwm_set_pwm()
->                                        d->report = SET_CHANNEL_MODE
->                                        razer_pwm_send_report()
->                                          <-- corrupts in-flight DMA buffer
-> 
-> Interleaving SET_REPORT and GET_REPORT transfers across the 10 ms fsleep()
-> polling loop corrupts the shared DMA buffer and sequence numbers, resulting
-> in checksum errors, -ETIMEDOUT/-EIO, or parsing another command's reply as
-> fan RPM.
-> 
-> Factoring the channel restore loop into an unlocked helper for
-> razer_pwm_probe() (which calls it before d->hwmon_dev is registered) allows
-> razer_pwm_resume() to serialize with hwmon_lock(d->hwmon_dev) and
-> hwmon_unlock(d->hwmon_dev).
-> 
-> [ ... ]
-> 
->> +	ret = hid_hw_open(hdev);
->> +	if (ret)
->> +		goto err_hid_hw_stop;
-> 
-> [Severity: Low]
-> Is hid_hw_open() needed here when the driver communicates only via
-> hid_hw_raw_request()?
-> 
-> razer_pwm_driver connects with HID_CONNECT_DRIVER and defines no .raw_event,
-> .event, or .report callback, while usbhid_raw_request() sends
-> usb_control_msg() directly on endpoint 0 without requiring HID_OPENED.  If
-> interface 0 declares any HID input report, usbhid_open() sets
-> needs_remote_wakeup, starts continuous interrupt IN URB polling whose
-> reports are silently discarded, and adds a 50 ms msleep() during probe.
-> 
-
+Mateusz
