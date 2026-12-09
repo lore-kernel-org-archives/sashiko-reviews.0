@@ -1,101 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796853817;
-	b=FWd8T1V9v//tgAU0qoHJU2tl8tHt9dPIbRcUZ8hUcrZ3s+vo10f4Pt/LCpwPURRiwLoN
-	 IVkRhCXrWVz9g6rFtN1H2wvSZAm8YJzw6bSKi1EN9TA7rK/8L5TrZkXAiDlBw5meuWLHz
-	 hQb3Hm6jcAByLDlHu1I27YHUr+DjL4HqLrS5Pn6J6vQAOJjnYjJEO+Hqucm5rqUpL7bHS
-	 zcmUlyMdlcuEiUOUZiMuKCxValF5sjnHPXTCcwm2Ud2Tq+ViCv8tZnCG4K7LVv79fclSM
-	 78VoxzpPtQ3C4pd1o/ivQFOWl6BVMGi5hnX6/RluUNS/rY1O5sD7NVBuqIB23JAMj4Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853817;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=dLTlq6i9Qex6uKflqsXumeWrAkarfuG+11zZ1Xtqk2U=;
-	b=yvv8vz7DXJfVrOBL0jpEArTlF1OMByYXKQcgvtmj1DucmY81AlTnUqmCZPvqccBW6Wd2
-	 VP1Y0A5wQFRJ+4Xp3BoBaD5j/KHiN1JGvVy8TjKIgJXkkKVRePSjVSw0VFT0Rjs2lUcqg
-	 AiN+jzWtvhxhiXg3UDS+VlDRkZCFPwpGFTFvhSHX1BAXn43nFnJR9LVsG/JS2LqqYye8+
-	 DZcXMvhJ+i4z40quGtkxM/z7fJiF58xG8iNTIJSCpZ+oiSMOI05D1MqvLUcu9Pmt1ncgg
-	 pWP0ZsERsmcSLwJ8VqyhYowrfdo8ttRYrSjsVtviW4f9kVS+VvdnF4axSse74YXe8Rw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LR56Q4M1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796854296;
+	b=ltkADOaCoN5a9D9joBKZlEyz6HRkRg30SV386XVptNBKwiNgL5fuKKqzjjvYruwbCwIn
+	 xDP3QKG8JsLb6yLVZq6x8bCFwaDtMykiIAefyb9G78Y4TGck83uDTtB+bS6oAlWNr+dOy
+	 2ockgCDMXMq9l9mp4N1UN7KorO4KwdKuw23oFx6/CZUKXeO8+qR9YfxVcsLMvr9itpiFH
+	 l+leyFoJbT0yuuRaeElS1Z6Vn7Oy03ZXrUvMgURCq0QSRTSPDm5ePgrL7K0oJoNcYoua3
+	 GpjphNdYJBZe9krGyFUG0/G4zQig3BtLYHnWJWjhxM0OhCuO4UHzbxdNvxmHLpo017A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854296;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-GND-Sasl:X-GND-State:
+	 X-GND-Score:X-GND-Cause;
+	bh=WWdWDBXASP9xaV+I4+tMlU9b6CITKmWdjxnTkLiyAMA=;
+	b=YJo5WJuVgN+H/Hb6yjGM8I2kkFtGZnGpUBMvmINia5BX+EBdYhmx7VZxZ6lIzYJLoC6+
+	 6Yv7LPCqijVrWYMA/efH6mSc7oP1vJFTqmqngdFRJvGShKgDX6nZrM4UBausKFLrudKVC
+	 /Dmdb4AnreYvzOaYYNMOIavycawd1NTMxdylweKY7KchsFDOdgujiBhwCXZLmBllI2o+o
+	 POyoyJwa1tY3Dj/Qik3x7osjcXK9XGppX5kA9mDuFlyOEUSjxFHJYjSo0hn+5kyJFzGRJ
+	 V0n6NBPbDrzoj359epP+pK0Tyk26w1a6MgRsd2MMWDS0tIIZoYA9+K8NtpXdkUW3n7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=a-marquet.fr;
+	spf=pass smtp.mailfrom=a-marquet.fr;
+	dkim=pass header.d=a-marquet.fr header.i=@a-marquet.fr header.a=rsa-sha256 header.s=gm1 header.b=WMZeA58j;
+	arc=none smtp.remote-ip=217.70.183.197
+Received: from relay5-d.mail.gandi.net (relay5-d.mail.gandi.net [217.70.183.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 493DF606A31D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 22:03:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 493DF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78801606A31A
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 22:11:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78801606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=a-marquet.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a-marquet.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LR56Q4M1
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71acd8968cdso78468eaf.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 14:03:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796853816; cv=none;
-        d=google.com; s=arc-20260327;
-        b=mKqKapZizwVFm7QF56IRZcUySH1/jFoti/8kj2VB6TGp6vmp/vYywAF0VzMSsAu25w
-         tqSTynzQn2CmqVBjg6zCNiZ6H/nRDC0U4w33ASV8DVSjQlVziNm/21O5ktJC1Thv8CmQ
-         CDv6xTiqNKZXMtZJTAXCfd9GoVvqBEOO2Zcu6bFrs5XUBHe6PatcgRaUozmRoe2J7GQf
-         bYXL5AFdiYG/y9bJgPVtnJXfQG7SwFlap9NgxEwGMI/bIPcv6t4ws3PU7Y3Hw0Ki8wXR
-         L9BImsu3Argt4qOJkE++W732W9w9P//Q1geZUp182AK8N2QPp49r3EA6tdjFTOT3IEb4
-         aMvQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dLTlq6i9Qex6uKflqsXumeWrAkarfuG+11zZ1Xtqk2U=;
-        fh=PDhgsrir5YNBsZiyrO67cBzjpuG/tQVQ23AwtNV2S5A=;
-        b=g0B/kASKWfgWBMyGg5DEdB+sOPa/hv5qtxlETKH9lzR1XCIcVYZ6UvtuFNLwI45+A4
-         UqE2tPdV9LPcEmJ/5YX8wLjNkVIRabTL0wAWyUByWjcy1yaBIrAp9TzDtcuPLizEAtu8
-         cal6GggS7jdspYHaYS/PbLEKocD/e7agP3A5lusM8kE6fJFNTQ00V3mXW+sbgn/9yLaa
-         IhWwISI8iC6QLCJCT6GA2Zxa4IeecGWXw8X0DnNeb7voQUAtT9uSanSj8PRJJN7+CCO9
-         eVz6mFS0eT0jyd1LTCvDgTGpu/1YICEjRrLXbU9xn/5nZjMllbL0tHGkLv9m+Ovj+mqZ
-         ikNg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796853816; x=1797458616; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dLTlq6i9Qex6uKflqsXumeWrAkarfuG+11zZ1Xtqk2U=;
-        b=LR56Q4M1rO+27Lh8v6mxX5FG58vBZiz6lbIJYICmpCmknmvnMEJn9V67RNzB/ivF1b
-         2kzuZob3Pe4NSLBzShjTbQ5gGWQ0hCjYcC7ZNJyCG6asgCheMSoIsbzDnT8/Paw+eEms
-         Y4bsrnA+dkpyTSDi8LUaTEzPSSHRzHlU8EfZGrlgamMrpsibAWvoRvr6LTgVBD3++Frt
-         DCYC5VmjslY8rAqk25DT/cOcd5aNPXjRsfa1OPQfAcB8AsKEl80gBck5BoLpAt6+oYG0
-         LPcpB7Fy1MEyY7wlgoaVW9T9fyOSMgjh9X7K5QY/BH8ZlCCR9nCrjNw4z9f1CJKnLyDc
-         yXeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796853816; x=1797458616;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dLTlq6i9Qex6uKflqsXumeWrAkarfuG+11zZ1Xtqk2U=;
-        b=GxOuGW7wRovJ+rSqBqZvvhlYlB87SSRNvEuZ7HwabTPGwy1yYDlHmmAThn2tXSk4vQ
-         SKmG8W544uAYuNJB6LBAttCLot3Dsky0DTlqUVXREsF8thDjwCRnxX/t3GpvZKdjBRLC
-         vZ0hZ0vTYrIzbO6dcYwa2v9Pk3oE3fdXY8QHl5j3ZmAY5uz1OOQ1+0zzmE4SXlKGH/gN
-         0zgpizp+mfHrLrtkGUndf5yovVLA44sVqCeTo1MNRepH5KLdXQyc724VzWY+eQ+65R2K
-         bo4uA95+cAS4jtNr+FJw2lmu6icOfMnbxKBV5eWLddljp7Dry3s815sxMfIvOU48Y6lk
-         5p1A==
-X-Gm-Message-State: APuU4Z9QP3eQhReD8thFlf4WqCxSjQB7mx3cWe4t1pyf6FdSUJczVqLP
-	6VwV9JETyn5FGWCpMmf/FRwfJquoUGRsFMTa7/fRFpSCrQKdP992LUirtGy5IjQTWMcdEH8YP8U
-	5PLFz2KVkdpATzTIiUr79fkfirrFy2JwxoC1g
-X-Gm-Gg: AZFdTZdwa5/KZ9f2iYRIQ3E1peU9DHLdOZBPKIciFabdSLN2KYSoWGquILbD90Vck7L
-	HcDFpxoGPKXLxikuEV46hR5zjVl6KQ4omsUMhWecMlTbwpJQaEMsudP2Sr6LrL97JGr5wXJWuh2
-	QBAY77ioSc7XIJr8lJYfk4siCyd7ddfS2I2xrxYvn3ZBhSGcqzVN4vsQ/Hx574aXnoIdS3niYDq
-	+IRo5tzXeOnX74iGt6/wAGnxjq4iyHJGaIlMnmSydEgLkYmWwptmMbWWLljzAhLIvo8y0iGOKZL
-	ONKFu9sPlkl9YPYnuDZUqemuUAQgQiTYkKXEzimvGrKe6E6WuOZSuosfABwtiXGoLbkYIVBMTEu
-	/KvBs2MdChHJ5pymldZb5IM1CDr2DGYw25/cVvSmRgABqHnTyjR14kP2AlJp9algencDta5eNtq
-	PEQzE+h3yW+2aGp2KKGAL9vT0EpzmK9iH82gY0l4QXwZoStlxa9xKJd/sfW+a+KgPm8Tee1vc6U
-	rJ36RPeqg==
-X-Received: by 2002:a05:6820:f168:b0:71b:c1a8:c624 with SMTP id
- 006d021491bc7-71c2aa75cf6mr3833582eaf.2.1796853816044; Wed, 09 Dec 2026
- 14:03:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=a-marquet.fr header.i=@a-marquet.fr header.a=rsa-sha256 header.s=gm1 header.b=WMZeA58j
+Received: by mail.gandi.net (Postfix) with ESMTPSA id 4E28F42B32;
+	Wed,  9 Dec 2026 22:11:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a-marquet.fr;
+	s=gm1; t=1796854287;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WWdWDBXASP9xaV+I4+tMlU9b6CITKmWdjxnTkLiyAMA=;
+	b=WMZeA58jTb0cHp8yI49NgUFlRUHfTYgt+g8Iqx75tEPAw60NIyxoxhSR3PtCwaRq2vyjKt
+	GTLawOH6/A9xxEQ3enaa+WNRJmOcOebD774BPxl/0dEB1J7b6K5PTJ1tQizb1zzX2csVP7
+	URis2MMN8XeG2y8t+QlNiFbEvh1ef7ocR0J3JIlvFiOxoHUx6MatMUdMm3TSaLZ7cIg2pn
+	OZQhNfCWYcxyEf5mor5/k9S1PVB2ebI5LGVjw1ouS7IuMxigrOyouv/bx78+TS5Iq2RWLd
+	XAqhirx4UEnoqROwM6wLekZtwnu7o/BjNpgYVH7MY/2ogf5KQkxtKR354WZtwA==
+Date: Wed, 9 Dec 2026 23:11:23 +0100
+From: Alexandre Marquet <tb@a-marquet.fr>
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v2 2/4] drm/exynos: exynos_dp: change poweron/off to
+ encoder enable/disable
+Message-ID: <axnSC57jccI-6Hyu@laptop-218>
+References: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
+ <20261206-drm-misc-next-manta-auxbus-v2-2-390b739ce0db@a-marquet.fr>
+ <sashiko-outbox-252013@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -105,90 +67,43 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <ngwYR5Nt4Ml-S-hCvIPj5F8QfmAxJSy5-LRc5H4m9DMhBlVEp8M8hWMaEwH-TM9NfSv8lP4uadxZR1DXfTdyoPI0PuicEm-Cs7xce2ZYQMw=@proton.me>
- <sashiko-outbox-253262@kernel.org>
-In-Reply-To: <sashiko-outbox-253262@kernel.org>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Wed, 9 Dec 2026 17:03:24 -0500
-X-Gm-Features: Aa3M54oIJqh0s6zv3ko1HcTqQCl56nVtZk0Fg677878vVITXb1jt6a88H5zmjXk
-Message-ID: <CADnq5_MZNOJ9hL-ni+Lg+BxPVtjMA-UohBQORvSzyWZKd5bnRQ@mail.gmail.com>
-Subject: Re: [PATCH] drm/radeon: enable DP_VIDEO_ON and fractional PLL on
- iMac10, 1
-To: sashiko-reviews@lists.linux.dev
-Cc: Tom60chat <contact.tom60@proton.me>, 
-	"amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>, 
-	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-252013@kernel.org>
+X-GND-Sasl: tb@a-marquet.fr
+X-GND-State: clean
+X-GND-Score: 0
+X-GND-Cause: dmFkZTGnaC4bSvZWIajRXSmLGUyo/zMhL198n1mgi7KqoNOLMJfitd6HcljywXqmKMe8S47Ruxq7H0r6YpRLZoaiH5mC39HQJAUXzYkKQHddBfo47FYZWyh8btWah9WewWQKwyuxJ455UmizPY/DwDyhjAaFg1cdTewghcgEuCTTW+Av5MPPRC1nCUOVNpcs239SuQVIm39WFNkAoJw4eSClccICE0dtsMFQqdj1Ph0Mn02xshCIlpYd3uMKFzeLbd1+zYaeiEsAem98NzxViL0vM17Msxh0+W1zxgj4Pfs8ozNIJTUFRXQ2kBqWt4pTYQy4CzVSeLcBpWgk+x24YL3xkzKDLB5g9OU6zPP8b00a7jGRQPfpPQBB2daxUaZnNzOfKja7jxJvpal0KoVJnXGYqK+caUEBmDM266Dve9vDCjVKkc9tePNMAfb7PJBigMqFgoa+k1Xeh5yHQAZwFC0BTJiR4TpF/ysYXd3Bd6InqUIdg4SLlUfKdlZr9v5Df2MCPTZjCpuzFQVoBvLfgJr55nUQJtGGI/cTF6Q2tMOGx/sHgwSYGYKrG4NTO/ggbLoxDHs+dAgIm1fz7K5OZ7rmSBVFtE5FssT1NWK99uF0B3qOKTG7RI0NhSQdtvhr4t6KqvQBmUt9uC6Gmr2joh7ef+5FEEQBt2V1qjmEdxgntjU8Xw
 
-On Sun, Dec 6, 2026 at 11:23=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] drm/radeon: unscoped iMac10,1 quirk in
->   radeon_atom_encoder_dpms_dig()
-> --
->
-> commit 92710580d0eeb4314a2371ad8a3b2562100b26b5
-> Author: Tom60chat <contact.tom60@proton.me>
->
-> drm/radeon: enable DP_VIDEO_ON and fractional PLL on iMac10, 1
->
-> This commit adds DMI_PRODUCT_NAME "iMac10,1" alongside "iMac11,1" in
-> atombios_adjust_pll() and radeon_atom_encoder_dpms_dig() to enable
-> RADEON_PLL_USE_FRAC_FB_DIV above 165 MHz and ATOM_ENCODER_CMD_DP_VIDEO_ON
-> after DP link training.
->
-> > diff --git a/drivers/gpu/drm/radeon/atombios_encoders.c b/drivers/gpu/d=
-rm/radeon/atombios_encoders.c
-> > index 5b9c72bf40994..3150dd8963809 100644
-> > --- a/drivers/gpu/drm/radeon/atombios_encoders.c
-> > +++ b/drivers/gpu/drm/radeon/atombios_encoders.c
-> > @@ -1739,7 +1739,9 @@ radeon_atom_encoder_dpms_dig(struct drm_encoder *=
-encoder, int mode)
-> >               if (ENCODER_MODE_IS_DP(atombios_get_encoder_mode(encoder)=
-) && connector) {
-> >                       /* DP_SET_POWER_D0 is set in radeon_dp_link_train=
- */
-> >                       radeon_dp_link_train(encoder, connector);
-> > -                     if (ASIC_IS_DCE4(rdev) || dmi_match(DMI_PRODUCT_N=
-AME, "iMac11,1"))
-> > +                     if (ASIC_IS_DCE4(rdev) ||
-> > +                         dmi_match(DMI_PRODUCT_NAME, "iMac10,1") ||
-> > +                         dmi_match(DMI_PRODUCT_NAME, "iMac11,1"))
-> >                               atombios_dig_encoder_setup(encoder, ATOM_=
-ENCODER_CMD_DP_VIDEO_ON, 0);
->
-> [Severity: Medium]
-> Can this unqualified iMac10,1 DMI match regress iMac10,1 machines with an
-> RV730 (DCE 3.2) GPU?
->
-> Apple also shipped iMac10,1 with the Mobility Radeon HD 4670 (CHIP_RV730)=
-,
-> as noted in radeon_atom_apple_edp_pwrseq_restore() in this file.  Because
-> ASIC_IS_DCE4(rdev) is false for CHIP_RV730, this check newly invokes
-> atombios_dig_encoder_setup() with ATOM_ENCODER_CMD_DP_VIDEO_ON on DPMS-on=
-.
->
-> For pre-DCE4 GPUs, atombios_dig_encoder_setup2() dispatches to the legacy
-> DIG1EncoderControl or DIG2EncoderControl table, whose v1
-> DIG_ENCODER_CONTROL_PARAMETERS ucAction only defines ATOM_DISABLE (0) and
-> ATOM_ENABLE (1), not the DCE4 ATOM_ENCODER_CMD_DP_VIDEO_ON (0x0d) action.
->
-> Passing an unsupported action to the RV730 VBIOS can break working intern=
-al
-> eDP or external DisplayPort output on those models.  Gating the iMac10,1
-> check on rdev->family =3D=3D CHIP_RV770 (or !ASIC_IS_DCE32(rdev)) would a=
-void
-> changing behavior on RV730 iMac10,1 hardware.
+Le Sat, Dec 05, 2026 at 11:57:41PM +0000, sashiko-bot@kernel.org a écrit :
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
 
-@Tom60chat can you verify whether there are different iMac10,1
-variants that might need different behavior?
+It seems that all of that is covered in Marek Szyprowski's patch [1]:
 
-Alex
+> - [Low] drm/exynos: exynos_dp: missing Fixes trailer for regression fix
 
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/ngwYR5Nt4Ml-S-hCv=
-IPj5F8QfmAxJSy5-LRc5H4m9DMhBlVEp8M8hWMaEwH-TM9NfSv8lP4uadxZR1DXfTdyoPI0Puic=
-Em-Cs7xce2ZYQMw=3D@proton.me?part=3D1
+ - it includes:
+Fixes: 3424e3a4f844 ("drm: bridge: analogix/dp: split exynos dp driver to bridge directory")
+Fixes: 73f613908eb1 ("drm/bridge: analogix_dp: move platform and PHY power handling into runtime PM")
+
+> - [Low] drm/exynos: exynos_dp: inaccurate commit message failure site
+>   and clock name
+
+ - it better describes the failure and how it unfolds, and is more
+ accurate on which clock is enabled (pipe clock);
+
+> - [Low] drm/exynos: exynos_dp: unused to_dp() macro left behind
+
+ - it removes this macro.
+
+> [...]
+
+In view of all that, I would like to withdraw this patch proposal.
+
+[1] https://lore.kernel.org/all/20261119223843.3694307-1-m.szyprowski@samsung.com/
+
+Best regards,
+--
+Alexandre Marquet.
