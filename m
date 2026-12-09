@@ -1,58 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.228.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838859;
-	b=X23Jf8TdzYy8xxUTfkmMDdw8gkzUNxx7Xq5NwyWBcjkjibuDW7KrKDaFCf6wPgfV5r5A
-	 WiSY+R2A3HQs3zSf0WTbkIrthouDEaQIGe3025pCZxWez9raQwR/aD6sRVSCBbIDh5F4d
-	 bo9t+cbmDfUMt2gIF05i+YPNoOJyavIK2doPmdDrN8IQVKa5FxpOPS6pc8oYO+RCSLFos
-	 eM1+qFDi796TBwO2t9Om/hFsy6sIgbT1hMiBwqLc+I+2gg/2+1sw4ckWWcy+8w5ah+69S
-	 snsx0ND1zcHwa77cTPdRiswKiB6yEH02MWiet6DAEq1ySRFHrDJnJhGzz9quSmth4dw==
+	t=1796838883;
+	b=I8vf+Uc5yiMwfd44IZMb6Z2S0JhwamB7LRqNhcNpY1cbQci4joJ30X87GBm+k+pLif7V
+	 C9/OuYtPTojbYIpjcBItjXMqBwqW/CBA+U2Q1hXsnhWad2E/6ARbQIRRd0K9XLuv3dPus
+	 D+woIYringn2vMlrHr6KumgaOPdunQdyE4lnSvN5ARlRWswibGNaqDr5hDeXHC3qyZdHU
+	 nco9emfRK/kUjlnEBvXFt2C0WQiHj8Is7MAtHZDUt8iWB0gQqaeszR3lNDZaxpSi1oFkx
+	 j7bVWNJHwPIo6e16O+yzPVl3SdovU8KCaFKEd9k6k8bx2/4LepUbq55H3ApP3399snA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838859;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=1QIzAaHYlhhyrLfCXpylfkeya3w8uBzZb0fSCLASUuc=;
-	b=VU2abEgRw8C5t7JBo7T54BHXXhB9KKpQrySar1/tMesk/h46slJezmqkgCk8mqE0N6gd
-	 gMYeerSIAGD6Tq+clDmoOZ9nhhbBFTq7hO/9qqMCtEc2Uf5ok0CJ+EHWvl94MjllFjwoe
-	 8nyvUlZvAZQH9QAx4GnjeseSV6bZ5uRFbTc4dpOmCuB05T5B9e6WHkTd9cBPwnzfoOtaU
-	 sx2xz82vnd1t5We8j8UtK/hn/2GzUM16dkwzr6Zom5ZkRhif6LiQhcV+ku6LAoepN+/z9
-	 IjdlNiDT/ImHdVM2LVSoEQbdL1CaL8u8vpYVKvZK7ppVekKrxb3QTmM/KLmRlDcnTjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838883;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GwFCB300W2ShpQxeDpfmjKKDNjN0WJr2FDQtaDJbLrY=;
+	b=KXA5wIur3+VJ0ml22tHpBaCWct2kT5/L3OAwSAcNcX5MIlIxmtFkB/SSvKLWxRdv9FCl
+	 +4ICJ1P4w6PekNq8ZHpkaDJyqSdg7fyZ9NizC40MJ5S1Bb4q4Enpm+ZTE+tyHRnMBbuOg
+	 Pvatkr9HsuVl1TBaogOZVBHGmSDCgZ5cMyHpFBCi5JnC9Bcho/YfDnqQdHKCBILYcZaRC
+	 OyEsL/nvNmoBsMFq8Am0ICuzI9Uyan9lWczxY+cFG3e8NxNYbplLNy4gODlfyX1bE72A2
+	 mCjzPeiI1KIXZ4J8pH2yrO7fV3LhE5MMfcG6cFrHXgxWES0oyS79vA2J6iRng89W6qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RFrrxqVF;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PTGRymn3;
+	arc=none smtp.remote-ip=74.125.228.139
+Received: from mail-ej2-f11.google.com (mail-ej2-f11.google.com [74.125.228.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD309606A31A
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 17:54:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD309606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA74606A329
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 17:54:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCA74606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=RFrrxqVF
-Received: from omf12.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 4E513804C7;
-	Wed,  9 Dec 2026 17:54:16 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf12.hostedemail.com (Postfix) with ESMTPA id 9EDE317;
-	Wed,  9 Dec 2026 17:54:14 +0000 (UTC)
-Date: Wed, 9 Dec 2026 12:54:13 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: sashiko-bot@kernel.org
-Cc: sashiko-reviews@lists.linux.dev, "Hungyu Lin" <dennylin0707@gmail.com>,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] filelock: add a tracepoint for refused
- delegations
-Message-ID: <20261209125413.45d378e8@gandalf.local.home>
-In-Reply-To: <sashiko-outbox-258742@kernel.org>
-References: <20261209122806.87651-1-dennylin0707@gmail.com>
-	<20261209122806.87651-3-dennylin0707@gmail.com>
-	<sashiko-outbox-258742@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PTGRymn3
+Received: by mail-ej2-f11.google.com with SMTP id a640c23a62f3a-c556503e58fso37815266b.1
+        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 09:54:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796838881; x=1797443681; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GwFCB300W2ShpQxeDpfmjKKDNjN0WJr2FDQtaDJbLrY=;
+        b=PTGRymn3ZPGs9eiwQhD0zDFReUrqXLcxL+VSnG236m//KP3wS1x88eZCG4CMgGgNOW
+         qYCkUjmlIn4nbdQyXV41MCjwoz3Hm0ET4fVuBm08QOJEVzZQp9FMglAiAVs8rfS5RF6O
+         9gyedRN9rD6xvHuLlEZQ/1Jij9zTumbL40rRfk/8wrPFgXgrdTvCAB9Elm0wXnVpejhV
+         ZEG3IWVoi2qcS8bJnzkTa/GtFob4KaN3lO/f6OCaj4ctzPv6vN/jAEtWAKfN9e/qdzFL
+         Ppc+mDB4nTXenFnhs2lB3eN+8aIjrR8f7VqLFwk43GoaM3UyGed9dyNnD98EdohvOoSs
+         D6fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796838881; x=1797443681;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GwFCB300W2ShpQxeDpfmjKKDNjN0WJr2FDQtaDJbLrY=;
+        b=VXHrwigWHbySwtmx+EaAlfSwuI1oPEqjzP8Ec6qGGu7lXFemHE0sDGa78VbRP/e+Mu
+         AVc5uYfZTqOFTdknpioLt2uXji+J2MySnIz4O1uHuZTylwrx1xLPGVUPr6HC9e/qTYNr
+         Dn3FFsrzeAMhBfEMXbD6s2RoaxQU2MKHv39ufPDMVdPTCVMPBq8dM6ABaAxI1Qa65mEo
+         VtsbTOvgg0m8XLAwZi0PQbHTNvg6Vk/gDqa0gQ98J4uhwq+usJhfTHl2ITp7tgf57Hke
+         xGCaGewRPeoEhyXa36k1eXcxCQid067kNyEOg4SG094PY5wsZogmynEOHJ77CoWhclMN
+         sxLA==
+X-Forwarded-Encrypted: i=1; AL+hErEwjJSYR+KvTO/yatz3iMZpbnPdpk/3BVnzMDNtXi5ZN/cbHhgP3XNLtyGjn4+UxH4xlySDaHcDSWqXkLorBu0=@lists.linux.dev
+X-Gm-Message-State: AB4q+uH3nsHVbQPiv5sMpOGBZFZxHiKbmi/Ua0yTUMJBUdPRkdNg+dFA
+	Vtg8V0fNCL1g/xSxNhGWq+OigYoeJx1wUpU/N7wT0w8gYIJx3NQ8mbop
+X-Gm-Gg: AZFdTZfUiiSpnXGPIDictbTZV05sUivWoxlyYnkSUv7QLJMMBDFBD321fAwgYYPYW/O
+	J7nv/RKrVy7m8aZ+L13l9QLRKLodQtzhaJt8FYnVnqDpLNWfYcgpkws8aJ18i1p3zoVbpGloP9d
+	7U2cOhdxhrh9HjUApUulpyPLd4kJPEm1aEFKVPLFUGQOjNiCbet9RImXrkyYCXUPzz1uLQIS99p
+	AQpOvacVPgRGlLSaaOnnB+D+I2inU2B/CAiYbmIEP29EBHOnoaSGYu4yUvb6CJ4N8SJLkFaGhW1
+	if5r4jdHhXU3xZi5xRZQeA2zO32RyT8APDRd/Sms8TaavLYacBMVArWzTN5OM3f/YXW6aQIpMKI
+	Do9mDrCJ+qcmov6Lnc18wlGDrklhhaSXZwR4cd3dD+OBq8Seeww5zpT9ZidnkCf9YLh3070UfoA
+	Pq5MdTaYqbM2x+7y+0slvGuYoBBBK8TOsUS3e2Wc3Nuv8WiAFvU+2u+39ey6TyN/0GACVtoN3CZ
+	w5iz4l5R/LbLDjEP0Soak7VR7pHri+KVdhUmCt7B2M9wpbMFDCSDMXJPG34TXscushaq7XmlIs1
+	ZuZSv/RHm8FAzg71SpgMwR0YJFBY6pHB/ykNy5+/NNIMttpCC4gQhfuYCu5zBiJQTQ60IrrUbn1
+	d5RpgCL7BIXpICf3lTc8Nc+sSv+E=
+X-Received: by 2002:a17:907:84e:b0:c55:9f2c:c351 with SMTP id a640c23a62f3a-c559f2cc628mr161081166b.34.1796838880991;
+        Wed, 09 Dec 2026 09:54:40 -0800 (PST)
+Received: from zhongyuan-p1.home (2a02-a46e-9226-0-9e29-88a5-c0df-31d6.fixed6.kpn.net. [2a02:a46e:9226:0:9e29:88a5:c0df:31d6])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597983fedsm100658466b.8.2026.12.09.09.54.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 09:54:40 -0800 (PST)
+From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+To: Dmitry Baryshkov <lumag@kernel.org>,
+	Rob Clark <robin.clark@oss.qualcomm.com>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH] drm/msm/dp: read the sink again when its EDID was dropped
+Date: Wed,  9 Dec 2026 18:54:29 +0100
+Message-ID: <20261209175429.291221-1-zhongyuan026@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <sashiko-outbox-257246@kernel.org>
+References: <sashiko-outbox-257246@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -62,41 +109,43 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout04
-X-Rspamd-Queue-Id: 9EDE317
-X-Stat-Signature: d5r5f7wx48n8o8h4ydxk86xkt34bukip
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19cwiaIRCvI8e1/rbuy+wf6ui5zNpXRcn0=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=1QIzAaHYlhhyrLfCXpylfkeya3w8uBzZb0fSCLASUuc=; b=RFrrxqVFA5jiKPXbNctGYfYzk3nLfUJFnzALojwN150JkjIFjrvbAGKHJ3pJ4eEC54vMHfzxEKcNRn2jPQnbbV7qxiOvwlZ7YkXmKciTfnv7LenI4ZNWmXkElSZc8xKvk4W7ch9a5iM4p1COdD9MQKif5tR/WgFUhkthTioQEzU=
-X-HE-Tag: 1796838854-279857
-X-HE-Meta: U2FsdGVkX1/wdFkULndC0rFdJgquLm6QyHrQojfeMBJbWa0V2/DtngfYuyez0ICD7qMXI7l4NznrwRvQWqCOm49/tzhZtHnf3Yh37J7KpSDJN0DtfKVcJWBOB2XKInWrWoVVC1OTU713rCdHzrI0c/ng8Wtvt8Xk39BQZZ19tXo6Ey6bDZH5NNWLTc+Fm7RMbEvun7f5anuURrFCKRE5KbKZm/xaYff1IXV+67yhCe8d8+QvCVAMIkesCRN7vgEysm1Im1O9fMnhGxKX4ODVp5+KULwjCsKrnA324jwDH+ngniKuzmQrV8nZcEbcEXfqj20eS8TYgBcuSIJWEJiUMN8XUNhwIb8I
+Content-Transfer-Encoding: 8bit
 
-On Wed, 09 Dec 2026 12:37:28 +0000
-sashiko-bot@kernel.org wrote:
+On Tue, Dec 08, 2026 at 06:18:57PM +0000, sashiko-bot@kernel.org wrote:
+> - [High] drm/msm/dp: unlocked edid_blob_ptr access in
+>   msm_dp_hpd_plug_handle()
+> - [High] drm/msm/dp: re-running msm_dp_display_process_hpd_high()
+>   disrupts active links
+> - [Medium] drm/msm/dp: forced-on connectors bypass
+>   msm_dp_hpd_plug_handle() and lose EDID
+> - [Low] drm/msm/dp: duplicated HPD-high setup in
+>   msm_dp_hpd_plug_handle()
 
-> > diff --git a/include/trace/events/filelock.h b/include/trace/events/filelock.h
-> > index f11284be01eab..4b2099466875a 100644
-> > --- a/include/trace/events/filelock.h
-> > +++ b/include/trace/events/filelock.h
-> > @@ -275,6 +275,28 @@ TRACE_EVENT(leases_conflict,
-> >  		show_fl_type(__entry->b_fl_type))
-> >  );
-> >  
-> > +TRACE_EVENT(deleg_blocked,  
-> 
-> [Severity: Low]
-> Should this tracepoint be named filelock_deleg_blocked instead of
-> deleg_blocked?
-> 
-> Tracepoint names share a single global namespace across the core kernel and
-> modules, so Documentation/trace/tracepoints.rst and the tracing convention
-> expect new tracepoints to use the subsystem_event naming scheme (here with
-> the filelock_ prefix) to avoid collisions.
+These are right; please don't apply this version. Re-running the plug
+path was the wrong place for the fix.
 
-This is not usually an issue as the name is unique enough. There is no
-requirement to name tracepoints after their system. It's just one way to
-make sure there are no name space conflicts.
+Shawn has since posted a fix for another case of the same commit [1]:
+.detect() sets dp->plugged first, so the sink is never read at all. His
+fix runs msm_dp_display_process_hpd_high() on every plug event again,
+which would also cover the forced-off case here, but the bot raised the
+same two points against it.
 
--- Steve
+Before I send v2, which direction would you prefer?
+
+1. If Shawn's approach is the way forward, I'll drop this patch.
+
+2. Keep reading the EDID at plug time, keep a copy, and give it back to
+   the connector in .get_modes() when the probe helper has cleared it.
+   That runs under mode_config.mutex, needs no AUX traffic, and also
+   covers "on" and "on-digital". nouveau handles the same case this
+   way. I have it tested on SM8550: after forcing the connector off and
+   then setting detect, on or on-digital, the full mode list comes back
+   instead of 640x480 only.
+
+3. Provide the EDID through .edid_read (DRM_BRIDGE_OP_EDID), so that it
+   is read on every probe.
+
+[1] https://lore.kernel.org/all/20261209131935.604069-1-shengchao.guo@oss.qualcomm.com/
+
+Thanks,
+Zhongyuan
