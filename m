@@ -1,81 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802605;
-	b=GT/4brZsX2/7KZSBazXLjLv8+hD0UH+ZrySUyIYsA1mPU2aTNmfuXRyMCAA++uw+Iu4g
-	 lclbu/ojPjsDBDSuLGmYezwfR2QbbDUTLTy2b9pDmSPNv6VRzDu7X5I/cyt+qqN0sZgv0
-	 mCQLCx4LZE5qZM4C3Qfz2/CZWgu02A+kmQDcXK/C0div6uD38BqHVLXuJEnWEXksdLgh+
-	 C4plwb9FeNkltocVgjGT5U4s7r2vk30fq6K3yG1IKnB4TS2GXi0IbOzDJpR9FmCVWSOhM
-	 euBSXxi5syaehWojG0ionBLLZc6w04yn/i8Em37p0AycaD9fbF90xM/4wg4O/ERJ2JA==
+	t=1796802375;
+	b=vJ2VALXGgJlZhuu/7JX7JWY9+IG7/60+1yMqDmDXPcznK33kNCQHgfQo0AczhmenpmQb
+	 j4ZLYU1OxO+DEyYLim+T4aZQ7T+U7324VgPJbA8PLs2y3rKivdrYSuhuR7u0S3G/lkuJe
+	 qMmRmyN+Pmr4Sjo41DDHss87JzukwLUhHPQBjCBwEXo72w5+e1vP1K7qsY2c1YmfBHyeJ
+	 e0CJsZCP/RJAqNOTo4ZLnJwffLhT3tkRHsowzA1RNV/0bJCq8ZnCJKvXNtmIhF3QjOmmA
+	 +QV4g1Mi9CLdgANC0aT4ORe3lSCqDdl4SLJM8BmREuuXIuX3gvMEj9SZSd+pCD0KoOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802605;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:User-Agent:X-Originating-IP:X-ClientProxiedBy;
-	bh=qvCsarUIIdcpOr4L/EdLDWHyIB6Rlae5UjujbssuxFM=;
-	b=JzZkudVoEouUhvMBg+jNNKfwryru1lg2MTpEbuXyEy4fnsl0Vv+nQioYJCL8BUpquYz4
-	 3+cSwyjSUg+n0/DS+2pM1ka51iFujuIqd1KQcKMDfsgQg2VA07MCPovHZW/Rv0cDiWPv4
-	 ug60gGmi0I9uoN/Ad1iibJKzzIS1rW0drTLljf0YgRBMoZfMEaQOyUKp5bM0fFHE+LQB7
-	 TbZmCv0cMldSNqAvea3vxYStsb4HNXtGQNMJ8o68vHOqKpfrXegbIKF+kH8e1PVryeKdg
-	 2DB8DSf9/uBK42MvVCg3BzgDFibL0f8gJlniMgNpgc/8x8N1Ok+RPLQhUgAZv3Y5wKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802375;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=jJeL1pyn+sK1V6Mfa4JtGtrRAZc7ecbnKRgL/D2QWbI=;
+	b=K9X5pJ+KbLhZn10roGEfWlFI02jLKsD0rdcfk8xmivL30XkrOyfbwSj+w4DhIILunXep
+	 CXOd3ZeFq3HcdFWRAmgYfeDuR6xzbVARQnpJEDJDt8lDny2rNClCvGjdCcedtRyzlwgKS
+	 rJeBl7bCShTG2uAfovfhrbaODJh3m8LUVnMdAJFONt6TH1j4CwZVNkiDCKnwvV3csAFVM
+	 3R0xfIUmKvLqWubnZkRtPka09MZxTMznD4KmVusfyyvSzg77QAsOm69aDdtbVkSnwUVmF
+	 KJrRawyipiBbShwzod6entjrGVE7fkAm/7ni4VkrNXvZGYnfyezwXCRdLOtqgYnsluw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=hISpWcbt;
-	arc=none smtp.remote-ip=52.35.192.45
-Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SafZBQY3;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6726606A32F
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 07:50:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6726606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF21A606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 07:46:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF21A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=hISpWcbt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796802604; x=1828338604;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=qvCsarUIIdcpOr4L/EdLDWHyIB6Rlae5UjujbssuxFM=;
-  b=hISpWcbtxhhPmMZfAVozI6TazSmWSEd2Yawbuxet+0MJuNiZA4hdyzam
-   8lk8uVL0Q//JIeG3feMT5+BE3+rpd4nvcEKxWexCE6tJ7WR1Gg/nRdLza
-   Inh/ZWSA3KpptABqxdSV0vlst9JW9a/AyBmfIqEi37eDDsZDHHrZYNZ98
-   xUuEj+A8j3NGaPUydqaIOh11aBSDKPzcmTbrIGSh+YJwJKTo7hHOuIwjE
-   g7j9cQcZ6yifTI+fTOsX+JlVbt/2mpUcHrrHLlBOXRxi4+IdAuJow6n3X
-   nvgHr+4J8uRDsrF5dzBAsn/QHwDs2eiFdhJG5zLyUE2Z86zfWVSJiOyNA
-   w==;
-X-CSE-ConnectionGUID: AyXtJp6GTsuep4Rw2+8ffg==
-X-CSE-MsgGUID: Bc52qGwIQW+SHBNhKmq2Ug==
-X-IronPort-AV: E=Sophos;i="6.29,87,1794873600"; 
-   d="scan'208";a="36121233"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:50:02 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:23619]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
- id a362e87e-83c1-4398-9647-309eab6d72e0; Wed, 9 Dec 2026 07:50:02 +0000 (UTC)
-X-Farcaster-Flow-ID: a362e87e-83c1-4398-9647-309eab6d72e0
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 9 Dec 2026 07:50:01 +0000
-Received: from dev-dsk-mrgolin-1c-b2091117.eu-west-1.amazon.com
- (10.253.103.172) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Wed, 9 Dec 2026
- 07:50:01 +0000
-Date: Wed, 9 Dec 2026 07:49:58 +0000
-From: Michael Margolin <mrgolin@amazon.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <linux-rdma@vger.kernel.org>
-Subject: Re: [PATCH for-next 2/7] RDMA/core: Allow work requests to trigger
- Completion Actions
-Message-ID: <20261209074958.GB7800@dev-dsk-mrgolin-1c-b2091117.eu-west-1.amazon.com>
-References: <20261208163818.18476-1-mrgolin@amazon.com>
- <20261208163818.18476-3-mrgolin@amazon.com>
- <sashiko-outbox-257113@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SafZBQY3
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id EC6EA4E41918;
+	Wed,  9 Dec 2026 07:46:10 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C1F0E601DE;
+	Wed,  9 Dec 2026 07:46:10 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8880C11ED0052;
+	Wed, 09 Dec 2026 08:46:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796802370; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=jJeL1pyn+sK1V6Mfa4JtGtrRAZc7ecbnKRgL/D2QWbI=;
+	b=SafZBQY3zcO36AWc61FhFy2mmOxeB5BECz3/IGKvFECM2SKOwOJT9ELJMcYKL7Wujsbz+O
+	7+itwxeRhM+AdzSjWOHw5CWM8TiyEbuoawE6Rgx/WwdzXs+ml41taKCpa5DO0cfALaBaVi
+	4mSnh8+OnWV9LwQsCwkwmYQv7uPZT6VucSEEJLEgu5lA2hh//galLTjTOnz+6XZ+EGDjd2
+	0Ej734veFrAvt7LlqDuW6xF2ur2uQvZ/By1wZT5GvHyTd33Xx40VrL9hMeuBNDb8w0b+Ih
+	jaKjaO64QuGtjU7G1n5UqFtzA/QEsGUAnACS2/BShislOTu9zDO8hZ/FE+o8DA==
+Message-ID: <de6982c4-bcbf-4389-869a-7082284c70ca@bootlin.com>
+Date: Wed, 9 Dec 2026 08:46:07 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -85,83 +62,100 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-257113@kernel.org>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH iwl-next] igb: report the EEE LPI counters in the ethtool
+ statistics
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: intel-wired-lan@lists.osuosl.org
+References: <20261206115832.85773-1-maxime.chevallier@bootlin.com>
+ <sashiko-outbox-253959@kernel.org>
+ <959c3476-a924-4d74-beae-caf7e3028e7f@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <959c3476-a924-4d74-beae-caf7e3028e7f@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, Dec 08, 2026 at 04:56:32PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] RDMA/core: COMP_CNTR_CREATE still requires qp_attach_comp_action
-> --
-> 
-> commit 82ad604a81a8feb6863d489c3c5e44dc06dfd324
-> Author: Michael Margolin <mrgolin@amazon.com>
-> 
-> RDMA/core: Allow work requests to trigger Completion Actions
-> 
-> This commit adds the UVERBS_METHOD_COMP_ACTION_WR_TRIGGER_ENABLE method and
-> comp_action_wr_trigger_enable driver op so work requests on QPs of a PD can
-> trigger completion actions, and exposes work-request trigger capabilities
-> through UVERBS_METHOD_QUERY_COMP_ACTION_CAPS.
-> 
-> > diff --git a/drivers/infiniband/core/uverbs_std_types_comp_action.c b/drivers/infiniband/core/uverbs_std_types_comp_action.c
-> > index 1c97e785f533b..26f73845ed61d 100644
-> > --- a/drivers/infiniband/core/uverbs_std_types_comp_action.c
-> > +++ b/drivers/infiniband/core/uverbs_std_types_comp_action.c
-> 
-> [ ... ]
-> 
-> > @@ -121,6 +123,32 @@ static int UVERBS_HANDLER(UVERBS_METHOD_COMP_CNTR_READ)(struct uverbs_attr_bundl
-> >  	return uverbs_copy_to(attrs, UVERBS_ATTR_COMP_CNTR_READ_RESP_VALUE, &value, sizeof(value));
-> >  }
-> >  
-> > +static int UVERBS_HANDLER(UVERBS_METHOD_COMP_ACTION_WR_TRIGGER_ENABLE)(
-> > +	struct uverbs_attr_bundle *attrs)
-> > +{
-> > +	struct ib_comp_action *ca =
-> > +		uverbs_attr_get_obj(attrs, UVERBS_ATTR_COMP_ACTION_WR_TRIGGER_ENABLE_HANDLE);
-> > +	struct ib_pd *pd =
-> > +		uverbs_attr_get_obj(attrs, UVERBS_ATTR_COMP_ACTION_WR_TRIGGER_ENABLE_PD_HANDLE);
-> > +	int ret;
-> > +
-> > +	if (!ca->device->ops.comp_action_wr_trigger_enable)
-> > +		return -EOPNOTSUPP;
-> 
-> [Severity: Low]
-> Should UVERBS_METHOD_COMP_CNTR_CREATE stop unconditionally requiring
-> qp_attach_comp_action now that work requests can trigger completion counters?
-> 
-> Right now it still rejects counter creation whenever qp_attach_comp_action is
-> NULL:
-> 
-> drivers/infiniband/core/uverbs_std_types_comp_action.c:UVERBS_HANDLER(UVERBS_METHOD_COMP_CNTR_CREATE)() {
->     ...
-> 	if (!ib_dev->ops.create_comp_cntr ||
-> 	    !ib_dev->ops.destroy_comp_action ||
-> 	    !ib_dev->ops.qp_attach_comp_action)
-> 		return -EOPNOTSUPP;
->     ...
-> }
-> 
-> A driver that implements create_comp_cntr, destroy_comp_action, and
-> comp_action_wr_trigger_enable without qp_attach_comp_action would fail every
-> counter creation with -EOPNOTSUPP, making work-request-triggered counters
-> unusable.
-> 
-> Both UVERBS_METHOD_QP_ATTACH_COMP_ACTION and
-> UVERBS_METHOD_COMP_ACTION_WR_TRIGGER_ENABLE already check their own op
-> pointers, so requiring at least one of the two (or dropping the trigger op
-> check from creation) would avoid blocking such drivers.
 
-Agree with this point but that's not an issue today and can be changed
-any time. If there is v2, I'll drop this check.
 
-Michael
+On 12/8/26 14:49, Maxime Chevallier wrote:
 > 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261208163818.18476-1-mrgolin@amazon.com?part=2
+> 
+> On 12/7/26 12:58, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 2 potential
+>> issues to consider:
+>> - [Medium] igb: igb_update_stats() reads MAC EEE LPI counters on
+>>   unsupported e1000_i354
+>> - [Medium] igb: E1000_TLPIC and E1000_RLPIC not cleared in
+>>   igb_clear_hw_cntrs_82575()
+>> --
+>>
+>> commit 13890fc938cd854d7091481d8845c86ea588e985
+>> Author: Maxime Chevallier <maxime.chevallier@bootlin.com>
+>>
+>> igb: report the EEE LPI counters in the ethtool statistics
+>>
+>> This commit adds register definitions for the EEE Tx and Rx LPI counters
+>> (E1000_TLPIC and E1000_RLPIC), reads them in igb_update_stats() on i350
+>> and newer MACs, and exposes them via ethtool statistics.
+>>
+>>> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+>>> index 554652ea33bd7..e153b65e94c64 100644
+>>> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+>>> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+>>> @@ -6943,6 +6943,11 @@ void igb_update_stats(struct igb_adapter *adapter)
+>>>  		adapter->stats.b2ospc += rd32(E1000_B2OSPC);
+>>>  		adapter->stats.b2ogprc += rd32(E1000_B2OGPRC);
+>>>  	}
+>>> +
+>>> +	if (hw->mac.type >= e1000_i350) {
+>>
+>> [Severity: Medium]
+>> Should this condition exclude e1000_i354?
+>>
+>> In enum e1000_mac_type, e1000_i354 comes right after e1000_i350, so
+>> hw->mac.type >= e1000_i350 matches it as well.  Unlike i350, i210, and
+>> i211, i354 does not implement the MAC EEE register block and instead
+>> handles EEE in the external PHY (as in igb_get_eee() and igb_reset()).
+> 
+> I'm curious to know how sashiko knows these registers aren't implemented
+> on i354. I couldn't find a datasheet for it, so either it's been trained
+> on private material, or it's a hallucination.
+> 
+> Maybe Intel folks can shed some light here, are these registers there
+> on i354 ?
+> 
+>>
+>> Reading E1000_TLPIC and E1000_RLPIC on e1000_i354 accesses unimplemented
+>> MMIO offsets on every stats update and can report invalid counts.
+>> Matching only e1000_i350, e1000_i210, and e1000_i211 on copper media
+>> would align this with the rest of the driver's MAC EEE paths.
+>>
+>>> +		adapter->stats.tlpic += rd32(E1000_TLPIC);
+>>> +		adapter->stats.rlpic += rd32(E1000_RLPIC);
+>>> +	}
+>>
+>> [Severity: Medium]
+>> Do E1000_TLPIC and E1000_RLPIC also need to be cleared in
+>> igb_clear_hw_cntrs_82575()?
+>>
+>> igb_init_hw_82575() calls igb_clear_hw_cntrs_82575() after link setup to
+>> flush clear-on-read statistics registers.  Without clearing them there,
+>> stale LPI counts from before probe or across a reset remain latched in
+>> hardware and pollute adapter->stats on the first igb_update_stats() call.
+> 
+> Good point, I'll add the clearing
+
+Looking again, only the base counters are actually cleared, not sure it makes
+sense to add that to the clear list.
+
+Anyway I'll respin with some version check added for i354,
+
+Maxime
+
+> 
+> pw-bot: cr
+> 
+> Maxime
+
