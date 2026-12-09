@@ -1,103 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851512;
-	b=uGA6+pDTPsG2OymMi11wPNOh/QdIV9c3qNajyW/c/eY1hl5S2LXfdRaV2qMSqi/MksQq
-	 miyG4AFRRo10KivWSyUR87lMwX6/wk47nYwEB2bk9DnJiG84pxuPtvW+4pr1Oz3NF32f3
-	 pCaONkKWMXS2L3DbwOTL6F2elerkCbN/F3oZSJUnCzn6QScmK1+Mdck2K5VzF/cCm86zm
-	 NRJ6xJjNmvGFNr24aO37lvhXqJtWzvRyh8BiLUr4qwtCTD929GOlJSSVffij7mQbgN1kx
-	 XfkH99sUmOjrlR0mSh4ksjWG7fwdlEBIQwbIz8x9tAw4AND4WqbsqFMurnAXoEHZjeQ==
+	t=1796851686;
+	b=C2j+bA4KceCfRTYIK4GfEjumj9cSup3nN5F1Uxr4f/VnX8obM5+nrYIzuN6I0fdQB+dD
+	 0jWKiMu8rEwuhCNvYkELmPAm7nG/61JEObDKvnE2MSNXSK30851nEjxL6t9YM9x9zRgk4
+	 KiS07uJq4j1r5HkL3jmur7xWaVSAEGIcbE2lrrBF5mMDFyGmIoHtd2MWKuv1epdfJq7bI
+	 ZJp+uAxPhypTUftSZBKPJdzWAem+uun7Lo/51HeC9YpP/4LbE03DCSu215k/6iI3hWcRd
+	 hFgMoH8uWSDCfU8L1FYdubYhitex0OmPbpssn+BpJs/YkQhV2lCofDe9s1SuuGx7FSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796851686;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=1iOkD42AHGZUG4vlBt1YaexkW7wGkecHdfYuxCZ7wmo=;
-	b=cA8s0JLLpCY2CilfF3PZ+XqZqVnsHwsk7UkBtXIUrQnF+OxCRWjWPlzeQOeDfMw0320F
-	 o4lu6uBGid9K8NlFWKLFrBnbGoqu5iPDgcCMZ/jasTuAp1aiUf+rPL00vcqJc8zY60teR
-	 84xOyP0ZPh3P4eS4yvpGjN6Y3scKYzaAwaxv0hupkS70CIGTeI5+hGexlF3rUKvXO9mFn
-	 fhvHnpjK1HTYQ0U+1NHKqnPjYj4g8Alpmo3y2U+6pEq7dAP0l4c/vS9fLV8pua7jq9M8e
-	 LPeSi9pz5Q2lyycq092Qw3XeBEOTJ4vGVjZ4VFVJzAgxnD3mcpzORO2w+3yeJr2cVXg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LXUKEpeDJqnlavHcoQhoTMln4bvt8mS0bLKe5mXX0rI=;
+	b=hqvOTWeRUNSYXh6rnHywon5aOdvdsY7f6ZfluVKDC2M2v7mUqOYxoigTuioxfQ+MpCHj
+	 0PyRxZdOkIlNiYQuSTpKw0zhEbnmJc4QsYJ1ICSxASpA7WF7l27TZHyAaJXNer+YW65m4
+	 XQO9/QaXXrtTU6TI6LxNPm8ED8LLdEIt8hG/cnnD85jx22TuEbyb1INu/fOPuv3wgwb98
+	 3CNhp/KJbGGEeV8p7c66L5ou17/A3czdLSpUPvfc91/nXwWRr/EkqKUKb0QaqRs28QGNJ
+	 sVW5aSBDxvaUGsy71GKfQFzygC1QSj5AfMTWZdNoMLUvpq9RZhIiZ4qZ1tTUjqJFajw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=YmiYp62D;
-	arc=none smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XqK69rgn;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE0C606A31A
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 21:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EE0C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D49B606A32E
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 21:28:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D49B606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=YmiYp62D
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b4e2ec4b42so10422077b3.0
-        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 13:25:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XqK69rgn
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c516a192844so201026066b.1
+        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 13:28:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796851511; x=1797456311; darn=lists.linux.dev;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1iOkD42AHGZUG4vlBt1YaexkW7wGkecHdfYuxCZ7wmo=;
-        b=YmiYp62DdjzjO20x/a3F7QpC3WKBDPf2DjwXjKtm3Fslhy/ZEKWm4a9g9ZHGk/IIbh
-         arGYCcezMlcpUibaoGjrWMTKqEx5r7BFSuE3jIDJmgHAupR/Cbk1VCoHuJ3L6VBx7xzD
-         M3a0tVpR8NleUWHwl4DcoSgF+pA1YRxkyJgd8=
+        d=gmail.com; s=20260707; t=1796851685; x=1797456485; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LXUKEpeDJqnlavHcoQhoTMln4bvt8mS0bLKe5mXX0rI=;
+        b=XqK69rgnJKHrrdZ1rNrk6Q4xaUBJxWvhLYPNjjT0ZA7YRVyXFQVjruPcKyOBOClmZ5
+         BfLZt1//bIiIR1S3Jm25X3y2s3jT16NyWOBeP2Sx4XtgjUNMzcsbTYZ9gB0UksW/uO0X
+         nG/PTEjV27fQhFZNhA8bwjVrG4odl6MB7Sq68YMLU/9UYfzjK4n6jJyxQOARUYKN6b9T
+         8Uprol0UfDbRlIHbXjEeefjJb+HqCBjH2uWbd3kpz6fbIh+8+Mskz3xsrgqmorhPeB8j
+         FFeBqanm0P7kQSdotE0Xqajl0TudvBxp093xdbMrsKwJc2gFSKEpgR0/ZuoKr0/Y3B9o
+         O8uw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796851511; x=1797456311;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1iOkD42AHGZUG4vlBt1YaexkW7wGkecHdfYuxCZ7wmo=;
-        b=BV29FMn7wiIlPoSCHmnNt4ihRNgl5abWqEqq2OkXaxHYflUkCFyOaslhPQ/x2PB19C
-         TtjA2Ez8UM6up6cztcyj5hSBXss73T3LXU8h7v7zWd/hgrS0spLJQGtaVFquth4XxlfL
-         9LM0RGUBcuBTis/m5n2FcGYRppnadSQ01Ms8HFT7u+/W+VN+wqEGrN4C7mJyf7aeXh5G
-         ta/iG8fQMwUEteH16idDZ8kHRR2LRaOU2L9NV8AodXvHW75BCQKz30vsb2T9X8G//Jsx
-         cKMkilulLEFnaGDqAw2AnJrpfUU8KiO36NgNZbURKnA6toiN7RLFHqQB7peAkgj4vyOE
-         CjMA==
-X-Forwarded-Encrypted: i=1; AL+hErG4NKzTuCof7blbGqTpZt6wf9FmV/FSdXzLfBzSLCJLJmGWL8TkdsJrXxiIC/a0tKgmdDoZfC2L7/oTT6SdiS4=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8OBPoPjs1qtoCV50IAsi8XopdrSBIXdZkDScxRGDGR78rwlJlf
-	0PdzPaQ3Xhtw6htIubU/Uz4GxbXjplAxCZdy5MDiG3WRMo/2JG44QdxHWyfOAH+iT9A=
-X-Gm-Gg: AZFdTZf3kpdCCJ0uJrulWX0Waq7lwW7W027d4JSHtyZ4tk86CWTqkRziOwdtKrb3QH9
-	qeY79blNxh5O4R69X3ALUY4QpzGgqmMtP/igtJBf/nQcEiIoKhT2GvKypmLjZN6yMCeAJCewgIv
-	LNjY5BvVZVoX12KQLGPNhaSrLFZLBYpdFuE5A1UkpTSzBpNhMLkeExFVTkRUv8qGNFifKGKU+q7
-	2yHYy+Mw69Z7gppkTW1Jm+SeVIJNmnc7jHFyreOCCnPiOJ8tmg3Px7H6UvDQmTQImbN/bH6v1PS
-	3Byq0LeZQGfhxvNPBNRJ5RvT4tTQkRic+SryIqjwo6D4Gulw5ne6lSxRExVJxilIPs4tw336Yop
-	bcJOl1+bZX0d4gWQefuBmWlsbvMHP2mqRNusDXSYVnNBAyQ9h+3JsemkMzyzpG12v2fv0HLRRxd
-	phANaQNqCJ+l7V2+ZKI+Mj0gNk87hXPQ8FwV9SrxB9oDClwmILTspIs2BHp2+MTGK9AsCxQqR0b
-	NdnBVLAqic4cYv5HZUzV9TMkUOigVy9aUsSm/po+m/pPcr8mcRCB0LELvmLExpA5USpy1zjXfhb
-	+qVjxbqwxUKPMStS1p7yGfRdh/68WsjMY6nuUi325/PSDN3iMqXJK3O5F7uQjIDHhSP3JAP2AcQ
-	TcNNqhs0NCAOp6dStjrjQ+5iDoGihcv1mKE748RhG3f5qrAYvOvd088lBmGAMg9q1QSBpy3WV7l
-	Dzh8DTerfVl9nOYlA3F/eNQnpsGqUxV3DNgOKrWZEOXWGrCMjq4tafRncC6HcajjZIFX6THQTWV
-	4acknqJEq5VtfQRUEQ=
-X-Received: by 2002:a05:690c:81:b0:8b3:5eaf:29fa with SMTP id 00721157ae682-8b735b6d011mr24970397b3.55.1796851511308;
-        Wed, 09 Dec 2026 13:25:11 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7364ebe11sm15159057b3.3.2026.12.09.13.25.10
+        d=1e100.net; s=20260707; t=1796851685; x=1797456485;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LXUKEpeDJqnlavHcoQhoTMln4bvt8mS0bLKe5mXX0rI=;
+        b=SIRZaORtuWLSvcgDBJJmjkLN214YDKXyF32YDy6uZ3c/31H+sozgEYGTrfgLf3MYFI
+         dCyx5cgzmZ4Vc+dvWbuTjzZZfk/GokI+ThGJurixMiMB3j1mF41Blmo8No0vV4af5Q9F
+         YNZZoSAXq3ZQewQGnijINC6b9Yzj3v+fGSeduM5fGadj0NO15kq9D+xgBzJb6PpeEgsB
+         MJtwfLNyrR7BnYOFMLHfNobCUWKg47HTR3GGjau0LclKNIXUZ7Q634jCoCO/gR8aDIGu
+         JEdBQpgD6wByY/AXU3fZUy0j6sKk4dLLtQR84J/1ygrOjqIpR3h+izkBIVgO53EUJ7hQ
+         IeJA==
+X-Gm-Message-State: AB4q+uGZGahaZ6WOEiFICwVuLMeuUdtjt4HSxXWdcbSqJZzCGRpfNlhY
+	Z6pt5bkNjV3ptJqgNlRjGzK2ZT6qRuVgrU4GGutuUcp7y++PAcYl8h7cQg0ias1H
+X-Gm-Gg: AZFdTZcA95ygm1R8NhI5YjYRfR8tGiHKlCUeTiRWO0IQvJk+UAemIqVkBb5+nRUvmtM
+	4OaZlAR9VuMsLWPhWtIbjoaCxjZVtNWK1uII3Uu7qx9XZl1OxZnZdhxKdXDXpFdk9g3zfDFkoPa
+	jzuEInKoA8wYMeaAGJaUWOKlt3Hx+za+68qhHK8zV0aCFj1HqYVJ6aHuBKx9lSXtQBa4uu8vu1I
+	THpJ53QqMjV3DL4e31sLYZhVxNecadZ9C7ivDREaZW4h18jR3iu5OqsZnfwMV8LJXDIQY1Zd3sw
+	7lkOLV8/I4vK0drqmE+3N9L5BSzjiC3iiqWkreYDB1vUwuZzNPSRbWf6VaNwwNx7WHM9bIjiLXR
+	dyazKm+4Kc/RHCHJURzbJk5dmX+Ux3HiXJxuzThg3SwQiWQ/Pb/Trzek+bAKjUBV07oPTIJVHqh
+	1kYZGX9kz0XBFQKdIpfeZcLuvCphST7Ni9qE7oS1s/DRb/HhWyDuOsk0JawnPQpCHRZUoQjQnCU
+	rmfP6tHYb6LSPc1c90hSiZ63pJl5msxjJs7xzE/YaVMp0yaNB8XqGV/gMGCcuR3sR8pMqv7AZrv
+	M9jq8ifJLmeSzaeEGfDOM+pXtQ==
+X-Received: by 2002:a17:907:6092:b0:c52:5bab:7470 with SMTP id a640c23a62f3a-c5596438669mr301444966b.30.1796851684488;
+        Wed, 09 Dec 2026 13:28:04 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c109b8sm114988166b.48.2026.12.09.13.28.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 13:25:10 -0800 (PST)
-Date: Wed, 09 Dec 2026 16:25:09 -0500
-From: Chris Down <chris@chrisdown.name>
-To: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Vlastimil Babka <vbabka@kernel.org>, Muchun Song <muchun.song@linux.dev>,
- Harry Yoo <harry@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>,
- Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org, axboe@kernel.dk,
- urezki@gmail.com, willy@infradead.org, kernel-team@meta.com, tj@kernel.org,
- mkoutny@suse.com
-Subject: Re: [PATCH v2] mm: page_alloc: support __GFP_ACCOUNT in the bulk
- allocator
-In-Reply-To: <sashiko-outbox-259330@kernel.org>
-References: <90c77ebc66d42ed2f9a1a4991409db84bf27f838.1796837105.git.chris@chrisdown.name>
- <sashiko-outbox-259330@kernel.org>
-Message-ID: <axnHNdDwZG6W_dFv@chrisdown.name>
+        Wed, 09 Dec 2026 13:28:04 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH net-next 4/4] net: dsa: b53: Setup BCM53134 IMP SerDes for 2.5G
+Date: Wed,  9 Dec 2026 22:27:57 +0100
+Message-ID: <20261209212801.407168-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <sashiko-outbox-257612@kernel.org>
+References: <20261207221352.64396-5-wafgo01@gmail.com> <sashiko-outbox-257612@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -107,36 +97,23 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
 
-Hi Roman,
+> Could this reuse the existing SerDes definitions in b53_serdes.h and replace
+> the magic register addresses and values (0x8000, 0x8300, 0x8308, 0x834a)
+> with named macros?
 
-sashiko-bot@kernel.org writes:
->- [High] mm: memcg: use-after-free on borrowed objcg in
->  __memcg_kmem_charge_bulk()
->- [Medium] mm: __memcg_kmem_charge_bulk() bypasses per-CPU stocks for
->  50+ page batches
+Yes. In v2 the BCM53134 setup is part of b53_serdes.c and uses the
+b53_serdes helpers and defines. The new registers got names in
+b53_serdes.h.
 
-I wonder if you have some thoughts here on whether it's intended or not to
-repeat these from last round? These two are nearly word for word the same
-as two findings from the v1 review [0], and I replied to both there in
-detail [1].
+> b53_adjust_53134_serdes() also overwrites B53_53134_SGMII_CTRL and the
+> SerDes control registers instead of doing read-modify-write updates
 
-I don't know whether Sashiko looks at the previous version's thread at all,
-but should it? Would it make sense for it to not raise a finding again once
-the author has replied saying why they don't think it's valid? Or if it
-still thinks it is, it could say briefly that it was pushed back on and why
-it still stands? As it is, it's hard for anyone reading the v2 review to
-tell what's actually new (including even me as the author!).
+DETECT2P5_CTRL and the PLL sequencer start bit are read-modify-write in
+v2. The fiber mode and 2.5G registers are still written with full
+values, because the vendor sequence sets them like this and I don't
+know the reset values of all other bits.
 
-(The third one about BULK_ACCOUNT_MAX_PAGES is new, and I'll answer that
-separately.)
-
-Thanks!
-
-Chris
-
-[0]: https://lore.kernel.org/r/sashiko-outbox-258040@kernel.org
-[1]: https://lore.kernel.org/r/axmPE0p4ztR4jvFP@chrisdown.name
+Thanks,
+Wadim
