@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833927;
-	b=YhTKCvvfWRXbm6U1gwWZ7uopBKa8bcJGKAiwLocS4u+hLIKn3bNNb32i+30rml7COf4w
-	 5x3oMXgjXET5FB5iH13KYa5mo5ouVyze/iC26zJwks6EgOiNawWULrrJ7JXpGRr1/RwB5
-	 GjWUSIDrMrKg+T0SN4hceRkoVDMgE6IcyU3uZKyI50OfKok+qcWhanturDy8Nhkj1DIEK
-	 NQsadycqdcwqbSYcRtPUkMwzDqlb+1vpG7RFMrmxKwcndBj9g2CFJ4bWezhVccUe6aNnl
-	 xX7Gs1hyB0Kcz8rCZ6OUkitrDjcKjSFp5ULUvZYFTWuTSAeHONGy8d5QNUbCwdDjGTw==
+	t=1796836278;
+	b=He1RsAkArY5zd4UZ2xL+DnayNHRAwdhF1h61qZ++ZEz8oB/qjXI7ilOzZNa6Yn2QQVsF
+	 5eWtCfQR1B/XvWOU/XSkenXnMtM5gcQjnT8jmXrxeNirVd3MVqLyOQpcWnUbA3A0pLpL9
+	 lrmeIn8Fp+XtbYZCsK3Uy4jmMGEgz473iAQSbFB2KWfItWYNqS02L/LDNrYXSYCs2yOHU
+	 vYEFBaUysxAoZz2Rwyf2aBbIgRIIylCdRei7fC2iaTz4yu98ICvnZXfUWs/LHdxQLau+R
+	 G89BoKuThef0+6n3Eik2GPlP6BuGVR+y+TZAB1HsUWS/u0CJiZyQPR9WXw9jHWKcgfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833927;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836278;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=F4v7L7tm4syVpeXVpExDXujU5IeQt9mRROizP+VFfwo=;
-	b=2+fe46PXdJO6WJA2nbUcyuLP+AhAdDGHNc1Xq2V0ujDJISkk4vmLxr1GirCI6XnNie3C
-	 xpaTxDmmwapdBwefUzpgEl1bXhlqOtavrRvo0mX395Tc+ryW6/xOUktEdO52Bc0UGmR3v
-	 hDL4tppd5zOgRKz6maaCfd7elTadHxaYxxUFuObMgMtbVr4AHdsvJQBJD+H+Jm/MUhXcZ
-	 7zObRFKtBotOBTzGnM93b2eKYjhl2LH3o0GI2thC7IJVQwqB0J0sWnblUpJfNt0hW08yv
-	 Z/avnLvJPYCnvucmI/MciDIav2CsFweDJ1zR3yzH2W/Gw5iXL6Y6hu7aAKMeb424YdA==
+	bh=Ea0tidp0LIgSYbJZQBCOXqrH0Ibjr3SYx0XUkey0aIU=;
+	b=EthZEERhFUq3u3vX7SD30bswIt/E0RuoGD66Ng7O1Fs9tl2dTQN6zmW7/3evVzdLpzVX
+	 zNGAujYEpPGSWSTfy1KWVOZDnnwJZQMnljxRPTyM9x/7af4qFOs3xS/nROHwjWMHO8TZi
+	 mYCR1jVTEHCyvdmWmjlIPJvE1KGFwq+tR8bSSb9uSxjzup0Mt30nWhGRVF+IE7OuDsQUh
+	 uoddMTJSSgdSMqL8/eAxsjq/KtijbsZ21AlljLN+QzQokYqfkPBPt4/VvJO9qsX78S7Vm
+	 CX1/Jv6+7ivfFVwtV3/9qkhV1qK06buz9bBCGtpSEG0pY2WveUDU2MLVwxXD3zXHpPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8pAxH7w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CyCAxFjQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 293EF606A31D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 16:32:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82066606A335;
+	Wed,  9 Dec 2026 17:11:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8pAxH7w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534021F00936;
-	Wed,  9 Dec 2026 16:32:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CyCAxFjQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43B3A1F0092B;
+	Wed,  9 Dec 2026 17:11:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796833926;
-	bh=F4v7L7tm4syVpeXVpExDXujU5IeQt9mRROizP+VFfwo=;
+	s=k20260515; t=1796836278;
+	bh=Ea0tidp0LIgSYbJZQBCOXqrH0Ibjr3SYx0XUkey0aIU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=T8pAxH7wYIbKB/xCsJHK3XMtMbLTnoEAFmrCOdpw0+Aq8wHUyvz5JW1Rh3CV8lsba
-	 8fTEV6gM2ndxGAqbCzQoC/IlOS3P9GGrCvba7QK+OhLS5TSxJcYl+X/Ya1qQ9hre8u
-	 oSVKePWoajNoHQxgWHSEI+L5yfmnj6zFywJClM1QwBheEVGKQbhySpZkbR16qLdKkJ
-	 8+uQPIZL63/DWNFmhqoQezKlW7tC/D6WCNrGd5ehcKK7ME7CGDNbmdfb2xSUv94t2I
-	 sT2QThnxy1/EfL97qHGN89X+/8hXD08kt6mmXaqoqQMhxeFG9xX8hhas6OI1UJZjZm
-	 Lno2emhGwS51w==
-Date: Wed, 9 Dec 2026 16:32:04 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, 
-	"Kiryl Shutsemau (Meta)" <kas@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>, 
-	Dev Jain <dev.jain@arm.com>, Rik van Riel <riel@surriel.com>, 
-	Qi Wu <shijing.wuqi@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Mel Gorman <mgorman@techsingularity.net>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, linux-mm@kvack.org, 
-	kernel-team@meta.com
-Subject: Re: [PATCH 4/4] mm: page_alloc: convert a whole block taken by
- compaction_capture()
-Message-ID: <axmBnaCTfy-CISWs@thinkstation>
-References: <20261207182441.2810512-1-kas@kernel.org>
- <20261207182441.2810512-5-kas@kernel.org>
- <sashiko-outbox-256263@kernel.org>
- <82af9195-8c6b-4839-acfc-956a3d784fd5@kernel.org>
+	b=CyCAxFjQqQiGlct1VRkEelxgfmVPVe8O8iUlYcz55BofbkzirdTlFT9tiXDdtfVMN
+	 2Q2MMCQysbG8SQzLOhhMiR7TdyxIXmEb0pXNJtICt3VzgFbFzNdshgAeuXxUDQ8TKy
+	 Y71rJXSzFaCVK4cKGOGr49ClcWqJIaqItqan6URuUHRYHJwOMPbEqPimAgT3TjoCk6
+	 movlUo3aJ4tZYVdNtW/q3PVGWpS2cgP1P7IJUjhU3jc4CqWJlYzYMXuV9MrgRyUaKD
+	 FdZry9Ww4qUwSpEVOjpI5/e331CctWed4kWxIhPMSCWffjc/Bkhs4Cdi69/UfHbIDx
+	 uemZb8TGmFqVg==
+Date: Wed, 9 Dec 2026 18:11:12 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Jann Horn <jannh@google.com>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, 
+	Kees Cook <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, 
+	apparmor@lists.ubuntu.com, David Hildenbrand <david@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>
+Subject: Re: [PATCH RFC v3 04/26] perf: look up address filter files without
+ ctx->mutex held
+Message-ID: <20261209-loblied-bearbeiten-hiervon-c08303170c7c@brauner>
+References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
+ <20261209-work-exec-update_lock-v3-4-c581732d7247@kernel.org>
+ <sashiko-outbox-259019@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -67,48 +63,27 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <82af9195-8c6b-4839-acfc-956a3d784fd5@kernel.org>
+In-Reply-To: <sashiko-outbox-259019@kernel.org>
 
-On Tue, Dec 08, 2026 at 12:39:55PM +0100, Vlastimil Babka (SUSE) wrote:
-> On 12/8/26 12:21, sashiko-bot@kernel.org wrote:
-> >> +	/*
-> >> +	 * The freelists convert a whole block they hand to another
-> >> +	 * migratetype, see try_to_claim_block(). Do the same, so that
-> >> +	 * pages freed from it later go to the right freelist.
-> >> +	 */
-> >> +	if (order >= pageblock_order && migratetype != capc->migratetype)
-> >> +		change_pageblock_range(page, order, capc->migratetype);
-> > 
-> > [Severity: Medium]
-> > Should change_pageblock_range() be called before
-> > trace_mm_page_alloc_extfrag()?
-> > 
-> > The mm_page_alloc_extfrag tracepoint derives change_ownership by reading
-> > get_pageblock_migratetype(page) at trace time:
-> > 
-> > include/trace/events/kmem.h:mm_page_alloc_extfrag {
-> > 	...
-> > 		__entry->change_ownership	= (alloc_migratetype ==
-> > 					get_pageblock_migratetype(page));
-> > 	...
-> > }
-> > 
-> > Because change_pageblock_range() runs after the tracepoint,
-> > mm_page_alloc_extfrag always records change_ownership=0 for converted
-> > whole-block captures, unlike __rmqueue_claim().
-> > 
-> > Calling change_pageblock_range() before trace_mm_page_alloc_extfrag()
-> > inside a single migratetype != capc->migratetype block fixes the
-> > tracepoint output.
-> > 
-> 
-> Addressed locally, the resulting patch:
+On Wed, Dec 09, 2026 at 03:16:35PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Can these READ_ONCE() calls trigger KCSAN data races with unmarked
+> writers under ctx->mutex?
 
-Looks good to me,
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+No. PERF_ATTACH_TASK is set when the event is allocated and never
+cleared and the cpu only picks the node to allocate from.
 
--- 
-Cheers,
-Harry / Hyeonggon
+> [Severity: Low]
+> Does calling perf_event_is_tracing() before perf_event_ctx_lock()
+> introduce a data race on event->pmu?
+
+The tracing pmus are never unregistered and the pointer is only
+compared.
+
+> [Severity: Medium]
+> Does skipping the PERF_EVENT_STATE_REVOKED check here regress the error
+> behavior for revoked events?
+
+Folded.
