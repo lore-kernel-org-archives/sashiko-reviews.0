@@ -1,122 +1,188 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796813967;
-	b=zhgHlE/yLt5e7+O+5ZBdTnKY64jUdLSqQq1hawe5L4XMbmMRYC8wF8VlCjkW2C6vMWvo
-	 9G0zWK4q8GGMttbNzV4p0ZPOjAUR4jhUtPaa7Kc6I2owW3Z59T3lXh/wJM5zPC3VcS/Hp
-	 UzMcHv/WTwg0U97TIPFh6V+acH08YMr2uHPuAQ8N5wrtEm+t25PcRjb62ZVfJZNk5xrYZ
-	 k99eMnPd02DV1hbm2CjZ27zg/ahn40SgFaFmoXjBuDT/9xrTK5TGJsu6bb3B6Jj80DMI/
-	 aRiQ2pPFXu0a8nI61pAmP/6ooHArzjwDruDJ1hMh762ycoWXjjbJyUlYWyAxtGW27Pw==
+	t=1796814185;
+	b=waTbl8EwWTGIjNZ6bBkDPWDm2Mgw4pD/iQExJvKvWEb09zx9VjR0N28fkdkPjCBVJ3PU
+	 RBljBK76Eket46ZfolrDJ3Bkr4CGFfU0YyZHkFh1L6Ohf4UqvB8Eoc7sQTOycO/wCXGiP
+	 mrkAGqWfM1XYOFaLr7+HImlUq/KV9iQefnOLPmKNT9QsKHXOmlgAekr8Kvh7bMHaaP3Ie
+	 4EdQvcnYTl1GNP0j8Zgtx9ldaeif8PVSTgDxdss5RO9Ox1hoMekFUc4zCV3A845Kfy+rm
+	 BcTNdV1dJ5dgjE9rDKjEmYhgdMwnks6KYyjCRtpx1Vtp+72cQXaPDnVX6YfMM6StYtw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813967;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=yrt5TJGaL6lQ0aKHbNyoeSvoZo3tV4X6157FABM7t+g=;
-	b=2NCYmKUyTZklenJ6wvRHPcA0oOrU+5eLZicge4DBZW0vkTNP5UJuR6yn+DZDDNF8a5x9
-	 5KuBywE03z4nFY9mOto/t2XfZpB9AUQm/R8gTBwqplY1w16ZY+qjvUMkZzjLMOjjDYmR7
-	 GQVh/04MyxNomqaTqZjXAl0yGjULl0ACzRm5Ibov8uNOZoj0R28WTIGd/sqQp08PxTOdJ
-	 +KpcLXTIeUj5+/Hi5fwHVI5YLv34RUNyvMrmvXp1TQHa3crEjlpwiDt0dtBqAT7XiBwyz
-	 qwgOxTy45G35/PfePB6km03iGxPRvVa+TZZR4W3qFvnkau9ga5KUv9/vEomA0jCBjaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814185;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:
+	 x-ms-exchange-antispam-messagedata-1:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=FYMA3RE8yQvZkcRRCDbPNIFegqmrdoBZiTqkwusSgi4=;
+	b=ZpTN2JINflVGt14SPrlOviAUXWuUQEsCYF3EABkHlmJf2US2s6f4hPsBI5s+x2E/mLpt
+	 /ul07DMBuVhpevjbk6gSq36DMpoLEqiDYPf2vN18/8joPaHlnCuZE39zehdbG3iNxW+3s
+	 4VmT8XYD6wpactYdEc1s3PrK0D67XxEaW4iCK73ChEkCEw49zS0/XnALgPFNit6N+SRxC
+	 OmwYgX1dt2NUALNYn7M4mQvfEtnT5pDlzJKzr3GuDNUWrZ42/IpeJJHHKIuoWv5x5+7qJ
+	 82uYaE9a4LNPbtyBSc/6DzOLwru0MxIlK9ZwdXHzCvZvk8ndWTL4LsD3GT2WP/aVJGg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OPmYoxG+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=c5O2gN1c;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FcqOllP7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FE0606A31D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 10:59:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67FE0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72CB8606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 11:03:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72CB8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OPmYoxG+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=c5O2gN1c
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASSFB3665756
-	for <sashiko-reviews@lists.linux.dev>; Wed, 9 Dec 2026 10:59:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	yrt5TJGaL6lQ0aKHbNyoeSvoZo3tV4X6157FABM7t+g=; b=OPmYoxG+Nq/8n6E5
-	wE3LNiDoEid15M7pzgbT60PezyGQRsRFAqD+buztoqg1QYEg0Qw7K3ytr9YzaI2J
-	0y1cRnMt3Z4lkgl6fcjwjDuf1wRNAIgmzvGm7pFuq+kli8SG34TI46p6qoXAKWAP
-	MwgVRTGUUxTwkIHLOPwwnpvVTOLeFDqpzbDRvQJVf0s0TfsiHMwg/M/J3iere3c5
-	pz9exPBb6YUOMEnNdi/QmhvCfxsrgrycFojY6hCKa/rnA0ER5LNLSh3ikbqgATXR
-	103r2O91a9s70rseFZexG5gbvk1OxjKgfL5se/kAHRjfdmU33V/jdr4FFcUg/ZQW
-	50SHnQ==
-Received: from mail-yx1-f70.google.com (mail-yx1-f70.google.com [74.125.224.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jev9aa51g-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 10:59:25 +0000 (GMT)
-Received: by mail-yx1-f70.google.com with SMTP id 956f58d0204a3-67bec5d62ebso1435446d50.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 02:59:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796813965; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hebqvwJglhCo/7zy+Sxeg6Xa6pWKKLRMGI8h+MCBTp49FN15bdeiFTGvWHNz5y/rcc
-         UiCdo9ku6U9whjRUt4IvJmwG7Dgf4baAg6SLhLTwpSkLQKQW9fK26ONjv96Dru6FiOiq
-         PP9+KqHhWojrvOiq74ApDHwMCo6lkBubFOVsiEFiufrKBrheRl1C3PlecmUEZ4lyRDrb
-         py+9djMtWp7YqjPFwAmFHIptNO2AjUkU4v0akr0G21RM3o4GUDwpHexcv+1WdprAtLKf
-         CRpOhbYWLF4Or2LwMdwMeO5UVBkPsSdkqDfuoqmzk91B1LU6be5Jv+8f705ZIDpRa5IK
-         9Sew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=yrt5TJGaL6lQ0aKHbNyoeSvoZo3tV4X6157FABM7t+g=;
-        fh=xLMIvr/pz7G9CQ2ZglJuqJ3UVqzLRcz1lQUUc1vwAR4=;
-        b=QNUjAPjQpiF17k2qHKuYBHMr2kOxF5ZOZ6cdVlwDHgsPrwRkTkKYXPIa+sKZqKjXcD
-         bkzm47tXPMXL92tRkJAHfToHBWExQzRAOHvDEDnJxv8cUo1nrbTmuw/9VXES0+pQ3uNH
-         FJrj6Nk39AdtSNrbZhtgS9WAF3cAwRNtkPO+Lqvu7j4zHCqOLQw+ENXrEpaf79zZK5zY
-         EO2Sq0BwRi5a1fnP1qvtVByDq9WZgDT8+i5DAXXEHfFOHxdNS/qRoLYnPOZJAP9llCXa
-         jFqEKlXgTPTm92p3kcAoIj4HUvJ+tNZpY5KbK3g9ysOoPT9+OMTXuHLLTnIJNLn32tHD
-         vCyQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FcqOllP7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796813965; x=1797418765; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yrt5TJGaL6lQ0aKHbNyoeSvoZo3tV4X6157FABM7t+g=;
-        b=c5O2gN1cETyC8qIx9YTGuZK0iZaGLPMth89vkfffqmBUfeP5m3fXMUqxhof06YCEVo
-         iRLmhbvUUU8upFQY61s3qaxzra22oXxHIdUOqj9faHzM+SCKy4/Hw8bY9/Y5X5/JfP9x
-         ztJGPmxUnFt6VIeLDwoX4m/LD6Gisne1EOw8mP0DbjYuR6xzRM7yhRF46axaQ/dYrLnv
-         Lh68oIWR4tXd+ltg5Y30VL/4VBHnxDMzAiSBcCN7dGKiOHqhby4Mmrf5lpErkiQQWKYW
-         TKVVvT/rqHVMhmXMd0Jp/UHrzgZY2GG4QY5InRv8X2sd9ZsAlXbZwdfMAmfPvSC1Ys5L
-         aTuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796813965; x=1797418765;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yrt5TJGaL6lQ0aKHbNyoeSvoZo3tV4X6157FABM7t+g=;
-        b=2iB5qt8IklHSR23dQy9Dpv47KjIbrB5GHOjqnNen6zKRJQgBWVRgYSu5zIcI4/LBox
-         6ZZk2GStPqv669tD7Ir/2zWM5MlaYYNXnwG7TAKrC1QkjZPhG6US4hKg9ss72MHiJYIf
-         cUGaWjaRR5KInhIPne8Xw0ZaUOKQcB9G5CzQDvNcUyEsW3B5FiA4o3VfOSn/vNybxDtw
-         dMTmsXs3NKE2ORVOUX7jcIZv0mG2XIyTh/J5vcsEatlTIJa1wDxAQX3ndD5TnD/HTKra
-         FlHb1zpnSW7VIV+EbNOMHyyhOlMkvaatqlfFF6x/rhnOGrGsTf5pUz5kZYNdG0cFcyie
-         jeDQ==
-X-Gm-Message-State: APuU4Z8vEeC7qLNXiYPK9rEAI17lIEKAtjr+xv/wht5zf3HmB6rDjBEf
-	b87Ae7jH9FLc+n3rIrFU4VTm17N/jVX+Y6QgfkgZyV5eJDeJJIlB9ElX5jk2zEoMDlLqwW86z6x
-	RvcopzNFu3FqBH5NOM/LMKJ2sE6NPRW28eGwD7ZYd9qzZ5JPlapGcsmIk/gKSONyjeTcj+srGcN
-	svRA5aDCREGRX6Fb9JmM+en7cj4rqW5NKSpJhFsxJKKbkffQvG/ArbHFLk
-X-Gm-Gg: AZFdTZeSbmw7/EtL3UXNIJerXo8Gryuf4IvZUy+fK+qbm8MPz/DSBuevlbkQRw2D0Rv
-	2JjRZQL4I/DvVT96nTwBbnqMsw+bVy74/8fuhLUGoHSH0vPed/ct/jZa17bJgYuBv6TlDgjkhZi
-	j7OIlHrqWyU0qkMwoJ3vIe7oA9HD5Hl7eUbwlUsPhiOVMEnNHtyR/AVB+wNQ==
-X-Received: by 2002:a05:690e:1348:b0:67c:1ebe:3850 with SMTP id 956f58d0204a3-6802d92730amr1105309d50.12.1796813964530;
-        Wed, 09 Dec 2026 02:59:24 -0800 (PST)
-X-Received: by 2002:a05:690e:1348:b0:67c:1ebe:3850 with SMTP id
- 956f58d0204a3-6802d92730amr1105300d50.12.1796813964007; Wed, 09 Dec 2026
- 02:59:24 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796814185; x=1828350185;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=FYMA3RE8yQvZkcRRCDbPNIFegqmrdoBZiTqkwusSgi4=;
+  b=FcqOllP7DKJy991PV5QhihlVItdGrTRh5l5E5ufRwRFWlKQ4TWD7THzw
+   2DDM7V57tobikccbv4qGRbofkWmhepQTiA1wuBFb5vJYjJR4rgUGdzI2E
+   34UdRzTW3K+QLuy/upAzaT0fK72U+3dfNBKHhsf+uVW145WIfQubL7f0x
+   mSXWgOG0UaKdScjf0TR8E8QtKPnlF5FIai6jEi8aMLTkAgh2tZ5xC+OKL
+   LT/pndviN/NIEQeGsB0rXboAzvcZup8kZAV+TVumKYspnUFThhJ16RcYO
+   j64pohvcYcfPpT6WRoaueb7osEyoBZ4ZxkBZ6WRsMcX1BIKUH5cCmEQOm
+   g==;
+X-CSE-ConnectionGUID: QghdQsgSSjacxZ3Ayaw0wQ==
+X-CSE-MsgGUID: Kk1lctRyT+utXYPVuoTXdw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5717454"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5717454"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:02:49 -0800
+X-CSE-ConnectionGUID: pAlPKIDVSeywmeOw3v4STw==
+X-CSE-MsgGUID: imPh/9ynTfO/I5hVRRWXZw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15636159"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by fmviesa001.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:02:48 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 9 Dec 2026 03:02:47 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 03:02:47 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.24) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 9 Dec 2026 03:02:46 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lGr4+HxJ1BN3nhp+ckNIwadSVqvQqpXfRTjj/sNUJZ4MCZ+AlNRMbA3BKk+xiWP5eK5ZXLHPivNwt40PcyVZYzGvw4/KGQTYlY3n+Qwhdn2/IgTwPI0QDIX5tM2Ocns6P9jGOZ7HDkeGdESPIKAG8mJcRCLMXu8UGflTQRleT0qcA5ZnGanboCg0+RmNqh2OZidH48W3huwWElICKLh0JnPvkfBuOBz6q05Xpc2Nm1+h/HuWjbAk902aeezLB0ZCs6mjYQ+p4PrF/vLI6yFh4v0isvkjGNLF94omO3o0iYr+MaoiZ/RQDxjdHViHzGL+GyaVg/pIJEupeMat3VzPvg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FYMA3RE8yQvZkcRRCDbPNIFegqmrdoBZiTqkwusSgi4=;
+ b=ghRHaTbZeU8RMhLwAMzp0Cihmm1NdoQvdUWN3g0I90H52QM/NhvgrSvBUMNJBIaCLMgI7tl92Uo6K9pQ/cOd8110jKPBMid9Crn691SwPRN6EkZpYQdXU/pphEes7WbCVO88oxO9FPGKbNQljJ9cdGKu+Y0dq1qhfgV85yQ8X+jxVI93JDZtYnV09A7cq/GD509B/k7nMDNo9HbSe2yl+pN9/+teqR3Ap/NPNeZSaEHrkw8hnUpbJhEEoJbRg6j5KA/MS67iJBXJav4gO6GHQs+2consdpdOrjydGyHttP5kU9MZGE8X5qzEbuSOm409dC6Q7R/rH1Bbu3VFs5WJXQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from DS4PPFE901A304F.namprd11.prod.outlook.com
+ (2603:10b6:f:fc02::5b) by PH7PR11MB7075.namprd11.prod.outlook.com
+ (2603:10b6:510:20e::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Wed, 9 Dec
+ 2026 11:02:44 +0000
+Received: from DS4PPFE901A304F.namprd11.prod.outlook.com
+ ([fe80::5359:a576:4e49:cef4]) by DS4PPFE901A304F.namprd11.prod.outlook.com
+ ([fe80::5359:a576:4e49:cef4%5]) with mapi id 15.21.0688.011; Wed, 9 Dec 2026
+ 11:02:43 +0000
+From: "Kandpal, Suraj" <suraj.kandpal@intel.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+	"intel-gfx@lists.freedesktop.org" <intel-gfx@lists.freedesktop.org>,
+	"intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
+CC: "Nautiyal, Ankit K" <ankit.k.nautiyal@intel.com>
+Subject: RE: [PATCH v5 12/17] drm/i915/pipelock: Compute pipelock groups for
+ DP tiled displays
+Thread-Topic: [PATCH v5 12/17] drm/i915/pipelock: Compute pipelock groups for
+ DP tiled displays
+Thread-Index: AQHdh7y0RmQGj2R2FE+ZRS+9oi88BbdUhz4AgAABxqA=
+Date: Wed, 9 Dec 2026 11:02:43 +0000
+Message-ID: <DS4PPFE901A304FB2F68B1808715C9FBEA6E3552@DS4PPFE901A304F.namprd11.prod.outlook.com>
+References: <20261209090645.3316236-1-suraj.kandpal@intel.com>
+ <20261209090645.3316236-13-suraj.kandpal@intel.com>
+ <sashiko-outbox-258553@kernel.org>
+In-Reply-To: <sashiko-outbox-258553@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DS4PPFE901A304F:EE_|PH7PR11MB7075:EE_
+x-ms-office365-filtering-correlation-id: fe5bc620-bdc7-4156-c611-08df55e3f358
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|10070799003|376014|23010399003|366016|22082099003|18002099003|38070700021|10067099003|261102123227099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261009223027099003|4143699003|11063799006|6133799003;
+x-microsoft-antispam-message-info: 0HneZOO/bG3zu6fxvuHVVcu9mzi2GU2STl9cYCYoY1pzayXGECnoqaZ7A8zmrG0MvCR+7N3F4vGFktfnL7OYbffgtSBjfzEQzH8L7WFEHvPjvKcUz3zPHpSLckARhfPLwjWR8Egd123qL76XYqZ2rKBxIXekipJHx3ViUYzQmOBZ0Ori21/s70FoaNxCB2Ka0tHgnFoUZkBbWKJIje69hfFVLfMuD706s84pZsQYaa2L7HpeugENRjec+nDKV+MPrYJDzfNssF4mZAu7k1i6SNlb5bHWqudhpWkIdL2XxdhNaIgIIMGBYLfuFWHbvVhjSDwilx4y9Z/eEXA23Dwcdcw+B2t6kbUU7vL0YbjFxtFaHBl9F5idMtwEAcs2Jz/P7YliOCcSUxJYDBox75FszKWhQRunXU45MxojVjm1HK0XMQaTTnVw1GYxh7H0PR0KcvobwFcOkJe1//i9sQyrrutftBvz4zRkJFnIZ/d/ufepmiKPQHOU0wjroC0VJT5TkMO1toqH9JwEjxWUaq4mZrvoJEb1SUot/qOlLdiumVhgQbttOgFBRU+aT2R/8IZL0yVs6hNCz1jD84mhBCcVHkwJZVcHQzf4C1uYlkzKvZPFbOzoEJ4qhxGwaMOLxFCYgWvufrz5bXhaAFaAeRb6TGlpy1xGagHbnMhSCxnn87g=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPFE901A304F.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(376014)(23010399003)(366016)(22082099003)(18002099003)(38070700021)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261009223027099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?cmtRbmFTZ0QyNmpXWDVCNDl1OEFqaWR1N3BHQWVYQktGUHhBOWlvLzdYLzND?=
+ =?utf-8?B?ek5Od3AwVHZ0RE9RM1dwM2l0MWZKM2w2MmVjQ2lYM2ErcEZITjQzSFhrdTYy?=
+ =?utf-8?B?VE0wYnVXb2M2UFVEdmxmUlhleGtkVXdBWXhZbkd5a2ZCQ3U3RWo4MmZJTGdZ?=
+ =?utf-8?B?VklVb1FRYllXTDJocm1BelF0SXpvNVQrbEhMTjhKRXJLWkVCV3hISTIzTjVE?=
+ =?utf-8?B?SnNMK0dRRG43Y1hmMUhyUFJXdnROdFdJUkViR0hOTzZyOFBuRm5xQ0Iwb0Vr?=
+ =?utf-8?B?RlNaUXhpSkQ5TmRiaWYxSWh4OUxPTGplVjBYcDVXNmVxOHlCY0x4a3QwM1VO?=
+ =?utf-8?B?VWFLK3dJOFdCUHJTQjJiRFpyVHROYi9CMEUvaVI4Y3FPYkZRQThFZXd5d01Q?=
+ =?utf-8?B?dTFDYXY3Uk5iU2lFbzZ5RU4valgwRjBON3lLdlBkcXROUG1nS0I3VlU5Znp5?=
+ =?utf-8?B?ZURGT1FRSXdseHl3Y2JPc2QrR3JNSkM0d2NSSXh0eXE3RDg4MXQzNTZERFpC?=
+ =?utf-8?B?U01CTzRzbWNQQ3hrWEN1a0sxTm5WTUM1RlJ2MlE4ZldPTDQvaW81U05wMXoz?=
+ =?utf-8?B?Tm1QNHVkbVJvVnlORExRRXBEYjhhUmMwbUdYZkNlOGI3ZlRvUkxTWFBkM0Rj?=
+ =?utf-8?B?NUZtTFhiY0lpKzJrY0tWSzhyODBKZVdZMk85SmFzbjY5VzZ4aklmc3NqYVpJ?=
+ =?utf-8?B?SWVleUE0VE54QXdjR2dzTGNEbWV0Uk95RGV6YU5oTm9QYmN3bUF6Y3pkM0Iz?=
+ =?utf-8?B?bDJFOUNzRVBFdmN0QVE1RDFNZko0RzZteVYwNzBuZ3BZdzhRWEo3aGdGYTMx?=
+ =?utf-8?B?Yk40dlNKOWRyZTM5SHlwNXFDaWR0dVp2WmU1a2MzM1BDK0IrYkg5SDJ4WnhC?=
+ =?utf-8?B?emxoM21lWXhlcnkwUVRYazl3RExYV0svdkpWVlhNMVBwQmc1UzUzSUxGYm9n?=
+ =?utf-8?B?QS8veS8wdlAxN2RPUnpDUWU5eldNc3VSMngvMStQdkROU29wSVdDeXJTZTEv?=
+ =?utf-8?B?cStNSGJjKzRGUU96WnRDK2dURFZaVWxub1NaMnNZUUpCOTJSMkptc3VLdFpp?=
+ =?utf-8?B?QVY5NUdVeUo4T3BmNDdQdUJmN2FHUTM1QlczTk1GeFJXSzVXMnhGaEF5aFBC?=
+ =?utf-8?B?TjVXQ1BLd3U3T1FXTmJIK0RLR01kZ1ZGR0xYQU5pRnQ2WnB5YkJNMnpINWE3?=
+ =?utf-8?B?cGdKdnhDSmE5Y0dwRHJJQjdGUVBQQll6ZUhBakxsMy9qWWx3R0h0eEo2RzVs?=
+ =?utf-8?B?UWNjeVlsSlFHQzVZMjRHcURucTlnWGd1RGI4UENRdDFVTlo3RUVucFdDdEsr?=
+ =?utf-8?B?cTZ6TWU0SDJkSHIrSi9NVEpNRitDRjd1NkFVM2VCUHd5ZS8vRTI5NlBLTXBl?=
+ =?utf-8?B?M2t1K2xoQURySml3dnRtS3RISkpIYTFJRWhLWnRnUXR1Wms2VVNZSzY1TEU5?=
+ =?utf-8?B?a2NlVFFOZTV4eUpSN2plWEliTFRBZVN0K2wwYndWSUFsT3Vua3VxcG9Tdk11?=
+ =?utf-8?B?SkpFSUdOR3BRQzhxWVlFaUJ5Z01ibVVab3JYSkdDa1VDTW9qM3B3ZGEycWRm?=
+ =?utf-8?B?bnh1VCt2bGNwZk5lTmw2TCtDbVFTVm9yaWJ1UzZNNlBmdDRmT09FSnMvSWtO?=
+ =?utf-8?B?a3U2cys5ZHcyeG82bE9Lb1FkSkw5QytCdHpGbGNRQXFYVG93RnBlckViQzdj?=
+ =?utf-8?B?K21yY3VWK3d3WFM5WVhOaUFOenpWVHgrYXRBZUhrMmdMR0ZUZFFGNFZLYTFQ?=
+ =?utf-8?B?U3N1TXU5SjU2aGRyeDE1cGkwTG5xeGxMSkR2b0N2TjU5VDRzL2ttcmFEQSt2?=
+ =?utf-8?B?Rm41RWQ1VmdRRDhzMGhuMXdnNnVJZHRBNDZoN0ZvRG82VVorZTArek02WGNr?=
+ =?utf-8?B?VlNOWGhwbEpGL2UvZ2xIZVMxUkgwYkpOV2RHd0MyWTRHUTNJbTBxZGJkSlFH?=
+ =?utf-8?B?UEVIV2kvVEdPcG5UTEtyK0diV0g3cXAxeWk0SHgwWThidmgza0N2aUZoamtn?=
+ =?utf-8?B?VTFwSURPc1pJNlhKeXhFNnFqK0VoUkFycnJJRS9pMURjVnVGTjdYZFl2UDc2?=
+ =?utf-8?B?QTFleXpIMnVpQWt3UUkwZ0JrZmY5TTc0REpvaXkzOVdYTCsyR0ZicVdpZ0VL?=
+ =?utf-8?B?QmRlMGJzamlSNWM3Tm5CVjNpYmRZSU9pN3loaVkvbmNrRm4vZzdYMU1acFVs?=
+ =?utf-8?B?QkYwZXdoM1BSbUErYjBDb0g5OUpIRlZoUExLLzlIeVJ3R2NXS0RvWlhBMVpn?=
+ =?utf-8?B?ZEtLMU4zblBvVHRjd2I0dENaNmRWUGNmZzkzREg3cGw0UFc5NW8xWjNRMjQw?=
+ =?utf-8?B?ZUVYZC9STFl3SFRYNDNiQkZXNW9Cc3BwdGVPSzE1eWVzREJpY28veGJjN29Z?=
+ =?utf-8?Q?/YHRtSBh5m8LSsh75QrRLa6bJG/bPS0esTJ3kr+9QkXCz?=
+x-ms-exchange-antispam-messagedata-1: 5ilzJNjZqjDXCw==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -126,491 +192,158 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-safety_fix-v1-0-ff8edc23f44c@oss.qualcomm.com>
- <20261207-safety_fix-v1-2-ff8edc23f44c@oss.qualcomm.com> <sashiko-outbox-256424@kernel.org>
-In-Reply-To: <sashiko-outbox-256424@kernel.org>
-From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 18:59:12 +0800
-X-Gm-Features: Aa3M54rhjTU4b_EACo8ptYvGCIO6QZnuX0nVngjsPxTEfOETcm8Ghye2LAeUrZQ
-Message-ID: <CAPTcHHR0XUYgfMZbRy8UhPwS1zy9s3xYerH-v34UgMsjjbAhLA@mail.gmail.com>
-Subject: Re: [PATCH net 2/2] net: stmmac: fix MAC safety IRQ storm before
- handler registration
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Authority-Analysis: v=2.4 cv=aLVlOr9m c=1 sm=1 tr=0 ts=6b19348d cx=c_pps
- a=S/uc88zpIJVNbziUnJ6G4Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=HzlU-vHkgEsbT0y-KmYA:9 a=QEXdDO2ut3YA:10 a=nd2WpGr1bMy9NW-iytEl:22
-X-Proofpoint-ORIG-GUID: JuXoGMFe33zEA8Cz1_QrY_OnGYL0omZ9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0MCBTYWx0ZWRfXzg3nAIrhKmxi
- iYdG2lFFSI/iHwUTjM0g9RmAvyFBQoT46u0fw9osXRds/UEM3cSf+NRgGUL0D9YhpGyEqkV3bh7
- XSpKIwSiaiFl3wXBAai07OPBqX5po74ztizRyzR36anS35iKzrviMfW6jN/oJXTisaAls53gs/N
- hV76CF6WEfQFvC3BZQXGXSTrOLGUllc6EEQ8/2kTOiq2vKTrxhJpfhtM5WtzC3ugqnOKrqABTE2
- cBMjtKP+nbp8bZra3b07JhXlZ/1e0R9vuDipt0oxTJG/HFRStCIAFIsiFgX4lv1CeH3WAoT8sAT
- LPEPbLqF5gtwVZUx++syT2A1MZlbvzShWTf35XSscQRgDMQBANnT/mj/8An/oCCHahkCyTagcpG
- ovnfnF3z0kHBLltD046JEcOjF8mU/VAE8UcvMs/pt1UH3YQiSMQ4OHMCq9LyP0SUUJTio59DmnW
- vgfQARxfOQMiOSsKoDg==
-X-Proofpoint-GUID: JuXoGMFe33zEA8Cz1_QrY_OnGYL0omZ9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0MCBTYWx0ZWRfXzbCIxPxXEcc/
- 69OPPHmhbyZHtC+GYx1DqM62qHN8retiuwUCUe1uGOipfc30HuTRybtG/vS7zzwKL9svj8ush3W
- zbXI0X315oU6Hdv1vfrJ5xn2sx0fsaE=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 clxscore=1015 impostorscore=0 phishscore=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090040
+X-Exchange-RoutingPolicyChecked: QONSxUJKXV0Uhtq4h4JHHraWVlZhdnZ3+04Y025GfWlL/rtTzk89rD64T3iY4/L9ooKzlDnc4a1DLqy0Af10f7fDHc7eORfRCY6GicaYxBVnmce/xgILviheSoJamQJTPLIS9t5EMtLcS2mUi9mTpudzEOnqlfyY7wePYSgn5uW4Dw9Rq9XPXUL4zoIQe9gDAVgCUI5JN5Dy+GbAuYlpksXNPXG74a5AABLl9aQ9gH5fijPB0AATPhJLamZhI4sBc2yiQQhN8mNEOuGA+06nPNKLJE9DC6E+ySOrIH+hESnJ756eoi5cZmeJTuKYVJbupD0ecOaNwqx3IKUkg9/Hfw==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DS4PPFE901A304F.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fe5bc620-bdc7-4156-c611-08df55e3f358
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 11:02:43.7324
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: P/ozEhzkRkjUi4DoErjfjA3vnWwRG37ZJKesGrMOCni+zGX0u6iv9tCLuP0Ik4ED2YL46KrxAZsOHDa5ZBGipg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB7075
+X-OriginatorOrg: intel.com
 
-On Tue, Dec 8, 2026 at 8:14=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 12 potential
-> issues to consider:
-> - [High] net: stmmac: phylink_start() races ahead of
->   stmmac_request_irq() on sfty_irq
-> - [High] net: stmmac: stmmac_xdp_open() leaves sfty_irq disabled and
->   unbalanced
-> - [High] net: stmmac: disable_irq() on IRQF_SHARED sfty_irq breaks
->   co-sharers
-> - [High] net: stmmac: dwmac5_safety_feat_config() enables IRQs on
->   disable path
-> - [Medium] net: stmmac: dwxgmac3_safety_feat_config() omits W1C clear on
->   MAC status
-> - [Medium] net: stmmac: dwxgmac3_safety_feat_config() touches FSM/DPP
->   when asp =3D=3D 4
-> - [Medium] net: stmmac: XGMAC_RXFCEIE enabled unconditionally without
->   error entry
-> - [Medium] net: stmmac: request_irq() auto-enables safety MSI before
->   disable_irq()
-> - [Medium] net: stmmac: inverted safety IRQ enable/disable order and ISR
->   race
-> - [Medium] net: stmmac: incomplete FuSa drain on NULL safety_cfg and
->   hw_setup()
-> - [Medium] net: stmmac: unbalanced disable_irq() on stmmac_mac_link_up()
->   early return
-> - [Low] net: stmmac: link-event netdev_info() spam and commit message
->   mismatch
-> --
->
-> commit 534ec35a2461c456f3fe679dc97d786d53fd2c50
-> Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
->
-> net: stmmac: fix MAC safety IRQ storm before handler registration
->
-> This commit updates dwxgmac3_safety_feat_config() to mask safety interrup=
-ts
-> and drain stale status registers when given a zeroed safety_cfg, disables
-> safety features during stmmac_hw_setup() and disables priv->sfty_irq afte=
-r
-> request_irq(), and toggles safety features and priv->sfty_irq on link up
-> and link down.
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driv=
-ers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> > index 09194b9d8322e..38de6ff944397 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> > @@ -839,26 +839,80 @@ static int
-> >  dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
-> >                           struct stmmac_safety_feature_cfg *safety_cfg)
-> >  {
->
-> [ ... ]
->
-> > +     if (safety_cfg) {
-> > +             /* 1. Mask all safety interrupt sources */
-> > +             writel(0x0, ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
-> > +             writel(0x0, ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
-> > +
-> > +             value =3D readl(ioaddr + XGMAC_MAC_FSM_CONTROL);
-> > +             value &=3D ~(XGMAC_PRTYEN | XGMAC_TMOUTEN);
-> > +             writel(value, ioaddr + XGMAC_MAC_FSM_CONTROL);
-> > +
-> > +             value =3D readl(ioaddr + XGMAC_MTL_DPP_CONTROL);
-> > +             value |=3D XGMAC_DPP_DISABLE;
-> > +             writel(value, ioaddr + XGMAC_MTL_DPP_CONTROL);
->
-> [Severity: Medium]
-> Should the FSM and DPP register accesses here (and the
-> XGMAC_MAC_DPP_FSM_INT_STATUS and XGMAC_DMA_DPP_INT_STATUS reads/writes
-> below) be skipped when asp =3D=3D 0x4?
->
-> The enable path later in dwxgmac3_safety_feat_config() returns early when
-> asp =3D=3D 0x4 because those cores only implement ECC protection for exte=
-rnal
-> memory without on-chip FSM or data-path parity blocks.  Running this path
-> unconditionally reads and writes unimplemented registers on asp =3D=3D 0x=
-4
-> hardware during stmmac_hw_setup() and stmmac_mac_link_down().
->
-This need to be fixed, need to add asp check in disable path as well.
-
-> > +             /* 2. Drain stale status registers */
-> > +             readl(ioaddr + XGMAC_MAC_DPP_FSM_INT_STATUS);
->
-> [Severity: Medium]
-> Does this need to write the read value back to
-> XGMAC_MAC_DPP_FSM_INT_STATUS?
->
-> dwxgmac3_handle_mac_err() clears this register with a read followed by a
-> writel() of the same value.  A bare readl() leaves write-1-to-clear MAC
-> DPP/FSM fault bits latched, which can keep the safety interrupt line
-> asserted across request_irq().
->
-In fact, the XGMAC_MAC_DPP_FSM_INT_STATUS clear way is determined by
-RCWE, ROC for RCWE=3D0 and W1C for RCWE=3D1. So instead blindly ROC or
-W1C, we should check the RCWE and do the clear accordingly.
-
-> [ ... ]
->
-> > +             /* All-zero cfg: disable-only path, return without re-ena=
-bling */
-> > +             if (!safety_cfg->tsoee && !safety_cfg->mrxpee &&
-> > +                 !safety_cfg->mestee && !safety_cfg->mrxee &&
-> > +                 !safety_cfg->mtxee && !safety_cfg->prtyen &&
-> > +                 !safety_cfg->tmouten && !safety_cfg->edpp &&
-> > +                 !safety_cfg->epsi)
-> > +                     return 0;
-> > +     } else {
-> > +             safety_cfg =3D &all_safety_feats;
-> > +     }
->
-> [Severity: Medium]
-> When safety_cfg is NULL, which is the default on Device Tree platforms,
-> this else branch skips draining stale safety status registers before
-> re-enabling safety features on link up.
->
-Clear is only needed before disable, because the error can only be
-accumulate if the previous status is enable. If the previous status is
-disable, you don't need to do drain before enable.
-
-> In addition, stmmac_hw_setup() calls stmmac_safety_feat_configuration(pri=
-v,
-> false) before stmmac_mac_set() and stmmac_start_all_dma(), and the disabl=
-e
-> path only clears correctable ECC interrupt enables without touching
-> XGMAC_MTL_ECC_CONTROL.  Any uncorrectable or newly latched fault after MA=
-C
-> and DMA start therefore stays pending until link up and can immediately
-> trigger a safety interrupt and interface reset.
->
-Yes, MTL_ECC_CONTROL also need to be disabled.
-
-> > +     /* 4. Enable MTL Safety Interrupts */
-> >       value =3D readl(ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
-> > -     value |=3D XGMAC_RPCEIE; /* RX Parser Memory Correctable Error */
-> > -     value |=3D XGMAC_ECEIE; /* EST Memory Correctable Error */
-> > -     value |=3D XGMAC_RXCEIE; /* RX Memory Correctable Error */
-> > -     value |=3D XGMAC_TXCEIE; /* TX Memory Correctable Error */
-> > +     value |=3D XGMAC_RXFCEIE; /* RXF Memory Correctable Error */
-> > +     if (safety_cfg->mrxpee)
-> > +             value |=3D XGMAC_RPCEIE; /* RX Parser Memory Correctable =
-Error */
-> > +     if (safety_cfg->mestee)
-> > +             value |=3D XGMAC_ECEIE;  /* EST Memory Correctable Error =
-*/
-> > +     if (safety_cfg->mrxee)
-> > +             value |=3D XGMAC_RXCEIE; /* RX Memory Correctable Error *=
-/
-> > +     if (safety_cfg->mtxee)
-> > +             value |=3D XGMAC_TXCEIE; /* TX Memory Correctable Error *=
-/
-> >       writel(value, ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
-> >
-> > -     /* 3. Enable DMA Safety Interrupts */
-> > +     /* 5. Enable DMA Safety Interrupts */
-> >       value =3D readl(ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
-> > -     value |=3D XGMAC_DCEIE; /* Descriptor Cache Memory Correctable Er=
-ror */
-> > -     value |=3D XGMAC_TCEIE; /* TSO Memory Correctable Error */
-> > +     value |=3D XGMAC_DCEIE;  /* Descriptor Cache Memory Correctable E=
-rror */
-> > +     if (safety_cfg->tsoee)
-> > +             value |=3D XGMAC_TCEIE; /* TSO Memory Correctable Error *=
-/
-> >       writel(value, ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
->
-> [Severity: Medium]
-> Why is XGMAC_RXFCEIE (BIT(16)) added and unconditionally enabled here
-> without being mentioned in the commit message or wired into
-> dwxgmac3_mtl_errors[]?
->
-> dwxgmac3_mtl_errors[16] is still { false, "UNKNOWN", "Unknown Error" }, s=
-o
-> an RXF correctable error logs as UNKNOWN and dwxgmac3_safety_feat_dump()
-> skips index 16.  Neither XGMAC_RXFCEIE nor XGMAC_DCEIE is gated by
-> safety_cfg either, so a caller enabling only a subset of features still
-> enables both interrupts.
->
-RXFCEIE is new, need to define a new type in stmmac_safety_feature_cfg
-strruct, and update dwxgmac3_mtl_errors accordingly.
-XGMAC_DCEIE is not a valid error type, need to delete it.
-
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
-s/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > index ca4c7fb11b73f..86e022cdf6ecc 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > @@ -1086,11 +1086,43 @@ static int stmmac_mac_finish(struct phylink_con=
-fig *config, unsigned int mode,
-> >       return 0;
-> >  }
-> >
-> > +static void stmmac_safety_irq_configuration(struct stmmac_priv *priv, =
-bool en)
-> > +{
-> > +     if (priv->sfty_irq > 0 && priv->sfty_irq !=3D priv->dev->irq) {
-> > +             if (en)
-> > +                     enable_irq(priv->sfty_irq);
-> > +             else
-> > +                     disable_irq(priv->sfty_irq);
-> > +     }
-> > +}
-> > +
-> > +static void stmmac_safety_feat_configuration(struct stmmac_priv *priv,=
- bool en)
-> > +{
-> > +     if (priv->dma_cap.asp) {
-> > +             if (en) {
-> > +                     netdev_info(priv->dev, "Enabling Safety Features\=
-n");
-> > +                     stmmac_safety_feat_config(priv, priv->ioaddr, pri=
-v->dma_cap.asp,
-> > +                                               priv->plat->safety_feat=
-_cfg);
-> > +             } else {
-> > +                     netdev_info(priv->dev, "Disabling Safety Features=
-\n");
-> > +                     struct stmmac_safety_feature_cfg disable_cfg =3D =
-{};
-> > +
-> > +                     stmmac_safety_feat_config(priv, priv->ioaddr,
-> > +                                               priv->dma_cap.asp, &dis=
-able_cfg);
-> > +             }
-> > +     } else {
-> > +             netdev_info(priv->dev, "No Safety Features support found\=
-n");
-> > +     }
-> > +}
->
-> [Severity: High]
-> Does passing an all-zero disable_cfg break DWMAC5/GMAC4 platforms that us=
-e
-> dwmac5_safety_feat_config()?
->
-> Only dwxgmac3_safety_feat_config() was updated to treat an all-zero
-> safety_cfg as a disable-and-drain request.  When dwmac5_safety_feat_confi=
-g()
-> receives disable_cfg =3D {}, it never clears previously enabled bits or d=
-rains
-> status registers and still unconditionally sets RPCEIE, ECEIE, RXCEIE,
-> TXCEIE, and TCEIE, so stmmac_hw_setup() actively enables MTL and DMA ECC
-> interrupts before request_irq() and stmmac_mac_link_down() leaves them
-> enabled.
->
-This concern makes sense. dwmac5_safety_feat_config also need to be
-re-arched to the same as dwxgmac3_safety_feat_config because such
-interrupt storm issue also exist in GWMAC4 platforms theoretically.
-
-> [Severity: Low]
-> Because stmmac_safety_feat_configuration() is now called on every link up
-> and link down, these netdev_info() calls will log on every link transitio=
-n,
-> including "No Safety Features support found" on all hardware without ASP
-> support.
->
-link down/up doesn't happen frequently in real world, keep it should be fin=
-e.
-
-> Separately, the commit message does not match the diff: it states the
-> disable call is at the end of stmmac_hw_setup() and refers to an existing
-> re-enable call after request_irq(), while omitting both
-> stmmac_safety_irq_configuration() and the new XGMAC_RXFCEIE bit.
->
-> >  static void stmmac_mac_link_down(struct phylink_config *config,
-> >                                unsigned int mode, phy_interface_t inter=
-face)
-> >  {
-> >       struct stmmac_priv *priv =3D netdev_priv(to_net_dev(config->dev))=
-;
-> >
-> > +     stmmac_safety_feat_configuration(priv, false);
-> > +     stmmac_safety_irq_configuration(priv, false);
-> > +
->
-stmmac_safety_irq_configuration will be removed, new XGMAC_RXFCEIE
-will be guarded by safety_cfg setting.
-
-> [Severity: Medium]
-> Is the ordering of safety feature configuration and IRQ enable/disable
-> inverted in stmmac_mac_link_down() and stmmac_mac_link_up()?
->
-enable irq in link up and disable irq in link down will be removed. So
-there are no such concerns after the fix.
-
-> CPU0 (phylink_resolve)               CPU1 (<hardirq>)
-> stmmac_mac_link_down()
->   stmmac_safety_feat_configuration(priv, false)
->     dwxgmac3_safety_feat_config()
->       readl/writel(STATUS)           stmmac_safety_interrupt()
->                                        dwxgmac3_safety_feat_irq_status()
->                                          readl/writel(STATUS)  <-- data r=
-ace
->   stmmac_safety_irq_configuration(priv, false)
->     disable_irq(priv->sfty_irq)
->
-> On link down, hardware registers are modified and drained before
-> disable_irq() synchronizes in-flight ISRs; on link up, enable_irq() unmas=
-ks
-> the line before stmmac_safety_feat_configuration(priv, true) runs, lettin=
-g
-> stale faults fire immediately.  Even with the order swapped, there is no
-> lock serializing stmmac_safety_feat_configuration() against hardirq handl=
-ers
-> on shared dev->irq, multi-MSI sfty_ce_irq/sfty_ue_irq, or WoL
-> stmmac_resume() where priv->sfty_irq remains enabled until phylink_resume=
-().
->
-As for the fty_ce_irq/sfty_ue_irq, or WoL, these are out of this patch
-scope, need to review further and raise in separate patch if needed.
-
-> [ ... ]
->
-> > @@ -1200,6 +1232,9 @@ static void stmmac_mac_link_up(struct phylink_con=
-fig *config,
-> >
-> >       if (priv->plat->flags & STMMAC_FLAG_HWTSTAMP_CORRECT_LATENCY)
-> >               stmmac_hwtstamp_correct_latency(priv, priv);
-> > +
-> > +     stmmac_safety_irq_configuration(priv, true);
-> > +     stmmac_safety_feat_configuration(priv, true);
-> >  }
->
-> [Severity: High]
-> Can phylink_start() in __stmmac_open() race ahead of stmmac_request_irq()
-> and call stmmac_mac_link_up() before priv->sfty_irq is requested and
-> disabled?
->
-> __stmmac_open() calls phylink_start(priv->phylink) before
-> stmmac_request_irq(dev), and phylink_resolve() runs asynchronously withou=
-t
-> rtnl_lock():
->
-> CPU0 (__stmmac_open)                 CPU1 (phylink_resolve)
-> phylink_start(priv->phylink)
->                                      stmmac_mac_link_up()
->                                        enable_irq(priv->sfty_irq) <-- WAR=
-N
->                                        stmmac_safety_feat_configuration(t=
-rue)
-> stmmac_request_irq(dev)
->   request_irq(priv->sfty_irq, ...)
->   disable_irq(priv->sfty_irq)        <-- depth =3D 1 while link is UP
->
-> On fixed-link, in-band PCS, or already-linked PHY setups, this triggers
-> unbalanced enable_irq() warnings, re-enables FuSa interrupts before
-> request_irq(), and leaves desc->depth at 1 while the link is up so the ne=
-xt
-> link down pushes depth to 2 and permanently disables priv->sfty_irq.  In
-> addition, if stmmac_request_irq() fails and jumps to irq_error,
-> phylink_stop() can invoke stmmac_mac_link_down() and call
-> disable_irq(priv->sfty_irq) on an unrequested or already-freed IRQ.
->
-> [Severity: Medium]
-> What happens if stmmac_mac_link_up() hits the unsupported-speed early
-> return before reaching stmmac_safety_irq_configuration(priv, true)?
->
-> For example, genphy_read_status() can leave phydev->speed as SPEED_UNKNOW=
-N
-> while phydev->link is set, causing stmmac_mac_link_up() to return early
-> without calling enable_irq(priv->sfty_irq) while phylink_link_up() still
-> marks the link up.  On the next link down, stmmac_mac_link_down() calls
-> disable_irq(priv->sfty_irq) a second time, bumping irq_desc->depth from 1
-> to 2 so later valid link-up events only decrement depth to 1 and leave
-> safety interrupts silently masked.
->
-stmmac_safety_irq_configuration will be removed, so all of those
-concerns will not exist anymore.
-
-> [ ... ]
->
-> > @@ -3993,6 +4019,8 @@ static int stmmac_request_irq_multi_msi(struct ne=
-t_device *dev)
-> >                       irq_err =3D REQ_IRQ_ERR_SFTY;
-> >                       goto irq_error;
-> >               }
-> > +             /* disable the irq at bootup and only enable at link up *=
-/
-> > +             stmmac_safety_irq_configuration(priv, false);
-> >       }
->
-> [Severity: Medium]
-> Does calling request_irq() with flags 0 here auto-enable priv->sfty_irq
-> before stmmac_safety_irq_configuration(priv, false) disables it?
->
-Yes.
-
-> Without IRQF_NO_AUTOEN, __setup_irq() immediately starts and unmasks the
-> exclusive MSI line before request_irq() returns, leaving a window where a=
-n
-> already-asserted safety fault can fire and storm before disable_irq() run=
-s.
->
-This is exactly what this patch intend to fix, mask and drain the HW
-safety interrupts before request irq so that no stale errors
-accumulated inthe safety status registers when request irq.
-
-> > @@ -4130,6 +4158,8 @@ static int stmmac_request_irq_single(struct net_d=
-evice *dev)
-> >                       irq_err =3D REQ_IRQ_ERR_SFTY;
-> >                       goto irq_error;
-> >               }
-> > +             /* disable the irq at bootup and only enable at link up *=
-/
-> > +             stmmac_safety_irq_configuration(priv, false);
-> >       }
->
-> [Severity: High]
-> Can disable_irq(priv->sfty_irq) break other devices sharing this
-> IRQF_SHARED interrupt line?
->
-> Calling disable_irq() masks the entire line at the interrupt controller,
-> starving co-sharing devices whenever the Ethernet link is down.  Worse,
-> when __stmmac_release() closes the device while desc->depth is 1,
-> stmmac_free_irq() calls free_irq(priv->sfty_irq, dev) without balancing t=
-he
-> disable; because another action remains on the shared IRQ, __free_irq()
-> does not reset desc->depth and the shared line stays disabled permanently=
-.
-> Masking should be done in the MAC hardware registers before request_irq()
-> rather than toggling the Linux IRQ line.
->
-> [Severity: High]
-> Does stmmac_xdp_open() leave priv->sfty_irq disabled and unbalanced when =
-an
-> XDP program is attached or detached on a running interface?
->
-> stmmac_xdp_set_prog() calls stmmac_xdp_release() and stmmac_xdp_open()
-> without stopping or restarting phylink.  stmmac_xdp_open() calls
-> stmmac_request_irq(), which disables priv->sfty_irq (desc->depth =3D 1), =
-and
-> because phylink already considers the link up, stmmac_mac_link_up() never
-> runs to re-enable it; the next link down or close then calls disable_irq(=
-)
-> again and pushes desc->depth to 2, permanently disabling safety interrupt=
-s
-> on subsequent link-up events.
->
-stmmac_safety_irq_configuration will be removed (mask HW safety makes
-sure no stale errors accumulated before request irq), so no such
-potential issues anymore.
-
-pw-bot: cr
-
-Best Regards,
-Hongmei Xu
+DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogc2FzaGlrby1ib3RAa2Vy
+bmVsLm9yZyA8c2FzaGlrby1ib3RAa2VybmVsLm9yZz4NCj4gU2VudDogMDkgRGVjZW1iZXIgMjAy
+NiAxNjoyMg0KPiBUbzogS2FuZHBhbCwgU3VyYWogPHN1cmFqLmthbmRwYWxAaW50ZWwuY29tPjsg
+aW50ZWwtZ2Z4QGxpc3RzLmZyZWVkZXNrdG9wLm9yZzsNCj4gaW50ZWwteGVAbGlzdHMuZnJlZWRl
+c2t0b3Aub3JnDQo+IFN1YmplY3Q6IFJlOiBbUEFUQ0ggdjUgMTIvMTddIGRybS9pOTE1L3BpcGVs
+b2NrOiBDb21wdXRlIHBpcGVsb2NrIGdyb3Vwcw0KPiBmb3IgRFAgdGlsZWQgZGlzcGxheXMNCj4g
+DQo+IFRoYW5rIHlvdSBmb3IgeW91ciBjb250cmlidXRpb24hIFNhc2hpa28gQUkgcmV2aWV3IGZv
+dW5kIDQgcG90ZW50aWFsIGlzc3VlcyB0bw0KPiBjb25zaWRlcjoNCj4gLSBbTWVkaXVtXSBkcm0v
+aTkxNS9waXBlbG9jazogaW50ZWxfcGlwZWxvY2tfY29tcGF0aWJsZSgpIGlnbm9yZXMgVlNDDQo+
+ICAgY29sb3JpbWV0cnkgU0RQDQo+IC0gW01lZGl1bV0gZHJtL2k5MTUvcGlwZWxvY2s6IG1pc3Np
+bmcgRFNDL1BQUyBjaGVjayBpbg0KPiAgIGludGVsX3BpcGVsb2NrX2NvbXBhdGlibGUoKQ0KPiAt
+IFtNZWRpdW1dIGRybS9pOTE1L3BpcGVsb2NrOiBwcm92aXNpb25hbCB0YnRfbW9kZSBicmVha3MN
+Cj4gICBpbnRlbF9waXBlbG9ja19jb21wYXRpYmxlKCkNCj4gLSBbTWVkaXVtXSBkcm0vaTkxNS9w
+aXBlbG9jazogaW50ZWxfcGlwZWxvY2tfY29tcGF0aWJsZSgpIG1pc3NlcyBUQlQgUExMDQo+ICAg
+bWlzbWF0Y2gNCj4gLS0NCj4gDQo+IGNvbW1pdCAxZjNmOWI0MTU0YTBiNTg2NGJiZmE4ZGNmZmRj
+NTlkNzg0ZThiNmZhDQo+IEF1dGhvcjogU3VyYWogS2FuZHBhbCA8c3VyYWoua2FuZHBhbEBpbnRl
+bC5jb20+DQo+IA0KPiBkcm0vaTkxNS9waXBlbG9jazogQ29tcHV0ZSBwaXBlbG9jayBncm91cHMg
+Zm9yIERQIHRpbGVkIGRpc3BsYXlzDQo+IA0KPiBUaGlzIGNvbW1pdCBjb21wdXRlcyBwaXBlbG9j
+ayBzeW5jaHJvbml6YXRpb24gZ3JvdXBzIGFuZCB0aW1pbmcgZ2VuZXJhdG9yDQo+IHN0YXJ0IGRl
+bGF5cyBmb3IgRFAgdGlsZWQgZGlzcGxheXMsIGNoZWNrcyBwaXBlbG9jayBjb21wYXRpYmlsaXR5
+IGFjcm9zcyB0aWxlcywNCj4gYW5kIGRpc2FibGVzIFBTUiwgcGFuZWwgcmVwbGF5LCBhbmQgTE9C
+RiBmb3IgcGlwZWxvY2tlZCBDUlRDcy4NCj4gDQo+ID4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvZ3B1
+L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfcGlwZWxvY2suYw0KPiA+IGIvZHJpdmVycy9ncHUvZHJt
+L2k5MTUvZGlzcGxheS9pbnRlbF9waXBlbG9jay5jDQo+ID4gaW5kZXggZWY4YTEyNDQwNzMzYi4u
+NTI4NDcyN2QxZmQyYyAxMDA2NDQNCj4gPiAtLS0gYS9kcml2ZXJzL2dwdS9kcm0vaTkxNS9kaXNw
+bGF5L2ludGVsX3BpcGVsb2NrLmMNCj4gPiArKysgYi9kcml2ZXJzL2dwdS9kcm0vaTkxNS9kaXNw
+bGF5L2ludGVsX3BpcGVsb2NrLmMNCj4gDQo+IFsgLi4uIF0NCj4gDQo+ID4gQEAgLTYzLDMgKzc1
+LDk4IEBAIGJvb2wgaW50ZWxfcGlwZWxvY2tfY29ubmVjdG9yX3Bvc3NpYmxlKGNvbnN0IHN0cnVj
+dA0KPiA+IGludGVsX2Nvbm5lY3RvciAqY29ubmVjdG9yKQ0KPiANCj4gWyAuLi4gXQ0KPiANCj4g
+PiArYm9vbCBpbnRlbF9waXBlbG9ja19jb21wYXRpYmxlKGNvbnN0IHN0cnVjdCBpbnRlbF9jcnRj
+X3N0YXRlICpjcnRjX3N0YXRlMSwNCj4gPiArCQkJICAgICAgIGNvbnN0IHN0cnVjdCBpbnRlbF9j
+cnRjX3N0YXRlICpjcnRjX3N0YXRlMikgew0KPiA+ICsJc3RydWN0IGludGVsX2Rpc3BsYXkgKmRp
+c3BsYXkgPSB0b19pbnRlbF9kaXNwbGF5KGNydGNfc3RhdGUxKTsNCj4gPiArCS8qIFRoZSBWU0Mg
+U0RQIGlzIHJlY29tcHV0ZWQgYWZ0ZXIgcGFuZWwgcmVwbGF5IGlzIHR1cm5lZCBvZmYuICovDQo+
+ID4gKwl1MzIgaW5mb2ZyYW1lc19tYXNrID0gfmludGVsX2hkbWlfaW5mb2ZyYW1lX2VuYWJsZShE
+UF9TRFBfVlNDKTsNCj4gDQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiBDYW4gbWFza2luZyBvdXQg
+RFBfU0RQX1ZTQyBoZXJlIGxldCB0d28gcGlwZWxvY2tlZCB0aWxlcyBlbmQgdXAgd2l0aA0KPiBt
+aXNtYXRjaGVkIGNvbG9yaW1ldHJ5IFZTQyBTRFBzPw0KPiANCj4gQWZ0ZXIgaW50ZWxfZHBfY29t
+cHV0ZV9jb25maWdfbGF0ZSgpIGRpc2FibGVzIHBhbmVsIHJlcGxheSBhbmQgY2FsbHMNCj4gaW50
+ZWxfZHBfY29tcHV0ZV92c2Nfc2RwKCksIERQX1NEUF9WU0MgaXMgcmUtZW5hYmxlZCB3aGVuZXZl
+cg0KPiBpbnRlbF9kcF9uZWVkc192c2NfY29sb3JpbWV0cnkoKSBpcyB0cnVlLiAgSWYgb25lIHRp
+bGUgY29ubmVjdG9yIHJlcXVlc3RzIGENCj4gY29sb3JzcGFjZSBzdWNoIGFzIERSTV9NT0RFX0NP
+TE9SSU1FVFJZX0JUMjAyMF9SR0Igd2hpbGUgYW5vdGhlcg0KPiB0aWxlIGluIHRoZSBzYW1lIGdy
+b3VwIGRvZXMgbm90LCBvbmUgdHJhbnNjb2RlciB0cmFuc21pdHMgYSBjb2xvcmltZXRyeSBWU0MN
+Cj4gU0RQIGFuZCB0aGUgb3RoZXIgZG9lcyBub3Qgd2l0aG91dCByZS1jaGVja2luZyBncm91cCBj
+b21wYXRpYmlsaXR5LCB2aW9sYXRpbmcNCj4gdGhlIHBpcGVsb2NrIHJlcXVpcmVtZW50IHRoYXQg
+YWxsIGxvY2tlZCB0aWxlcyBzZW5kIGlkZW50aWNhbCBTRFBzLg0KDQpCc3BlYyA3MzUyMSByZXF1
+aXJlcyB0aGUgU0RQIHRyYW5zbWlzc2lvbiBsaW5lcyBvZiBwaXBlbG9ja2VkIHRyYW5zY29kZXJz
+IHRvIGJlIGlkZW50aWNhbCwgbm90IHRoZSBzZXQgb2YgU0RQcyB0aGV5IHNlbmQuIFRoZQ0KIGNv
+bW1vbiBTRFAgdHJhbnNtaXNzaW9uIGxpbmUgaXMgZGVyaXZlZCBmcm9tIHRoZSBndWFyZGJhbmQs
+IG9yIGZyb20gdGhlIEFTIFNEUCB0cmFuc21pc3Npb24gbGluZSAodnJyLnZzeW5jX3N0YXJ0KSB3
+aGVuIEFTIFNEUCBpcyBlbmFibGVkLiBUaGUgVlNDLCBHTVAsDQogUFBTIGFuZCBWU0NfRVhUIGxp
+bmVzIGFyZSBmaXhlZCBvZmZzZXRzIGZyb20gaXQuIFRoZSBndWFyZGJhbmQgaXMgZXF1YWxpemVk
+IGFjcm9zcyB0aGUgZ3JvdXAsIEFTIFNEUCBpcyBzdGlsbCBwYXJ0IG9mIHRoZSBjb21wYXJlLCBh
+bmQgdGhlIHRpbWluZ3MgYXJlDQogIGlkZW50aWNhbCwgc28gdGhlIHRyYW5zbWlzc2lvbiBsaW5l
+cyBtYXRjaCB3aGV0aGVyIG9yIG5vdCBhIHRpbGUgc2VuZHMgYSBjb2xvcmltZXRyeSBWU0MgU0RQ
+IG9yIGEgUFBTIFNEUC4gRFNDIGFsc28gZG9lc24ndCBjaGFuZ2UgdGhlIHRpbWluZyBnZW5lcmF0
+b3IsDQogd2hpY2ggaXMgd2hhdCBwaXBlbG9jayBsb2Nrcy4gRGlmZmVyZW50IGNvbG9yc3BhY2Vz
+IG9uIHRoZSB0aWxlcyBvZiBvbmUgZGlzcGxheSBhcmUgYSB1c2Vyc3BhY2UgY29uZmlndXJhdGlv
+biBpc3N1ZSwgbm90IGEgc3luYyBvbmUuDQoNCj4gDQo+ID4gKw0KPiA+ICsJLyoNCj4gPiArCSAq
+IFRPRE86IEEgdGlsZSBvbiBhIFRCVC1hbHQgcG9ydCBydW5zIG9mZiB0aGUgVEJUIFBMTCwgYSB0
+aWxlIG9uIGENCj4gPiArCSAqIERQLWFsdCBvciBuYXRpdmUgcG9ydCBvZmYgaXRzIG93biBwb3J0
+IFBMTC4gVGhlIFR5cGUtQyBtb2RlIGlzIG9ubHkNCj4gPiArCSAqIGtub3duIGF0IGNvbW1pdCB0
+aW1lLCBzbyBhIGdyb3VwIG1peGluZyBzdWNoIHRpbGVzIGlzbid0IGNhdWdodA0KPiBoZXJlLg0K
+PiA+ICsJICovDQo+IA0KPiBbU2V2ZXJpdHk6IE1lZGl1bV0NCj4gRG9lcyBsZWF2aW5nIG1peGVk
+IFRCVC1hbHQgYW5kIHBvcnQtUExMIHRpbGVzIHVuZ3VhcmRlZCBzdGlsbCBhbGxvdyBicm9rZW4N
+Cj4gcGlwZWxvY2sgZ3JvdXBzLCBldmVuIHdoZW4gYSB0aWxlIGlzIGFscmVhZHkgYWN0aXZlIGlu
+IFRCVC1hbHQgbW9kZT8NCj4gDQo+IE9uIGFuIGluaXRpYWwgbW9kZXNldCBmcm9tIG9mZiwgaW50
+ZWxfZGRpX3ByZV9wbGxfZW5hYmxlKCkgc3dpdGNoZXMgYSBUQlQtYWx0DQo+IHRpbGUgdG8gRFBM
+TF9JRF9JQ0xfVEJUUExMIGF0IGNvbW1pdCB0aW1lIGFmdGVyIGF0b21pYyBjaGVjayBoYXMgYWxy
+ZWFkeQ0KPiBncm91cGVkIGl0IHdpdGggYSBwb3J0LVBMTCB0aWxlLCB3aGljaCB2aW9sYXRlcyB0
+aGUgc2FtZS1QTEwgcmVxdWlyZW1lbnQgYW5kDQo+IGNhbiBsZWF2ZSB0aGUgc2Vjb25kYXJ5IHdh
+aXRpbmcgZm9yIHN5bmMgd2l0aCB2YmxhbmsgdGltZW91dHMuDQo+IA0KPiBFdmVuIHdoZW4gYSBU
+eXBlLUMgdGlsZSBpcyBhbHJlYWR5IGFjdGl2ZSBpbiBUQlQtYWx0IG1vZGUsIGJvdGgNCj4gaW50
+ZWxfbHRfcGh5X3BsbF9jb21wYXJlX2h3X3N0YXRlKCkgYW5kIGludGVsX2N4MHBsbF9jb21wYXJl
+X2h3X3N0YXRlKCkNCj4gcmV0dXJuIHRydWUgd2hlbmV2ZXIgYS0+dGJ0X21vZGUgfHwgYi0+dGJ0
+X21vZGUuICBUaGF0IGxldHMgYW4gYWN0aXZlIFRCVA0KPiB0aWxlIG1hdGNoIGEgbmF0aXZlIG9y
+IERQLWFsdCB0aWxlLCBhbmQgb24gUFRMIChvbmNlIGNvbW1pdA0KPiAiZHJtL2k5MTUvZGlzcGxh
+eTogVXNlIHBpcGVsb2NrICYgZGlzYWJsZSBQb3J0IFN5bmMgUFRMIiBlbmFibGVzIHBpcGVsb2Nr
+DQo+IHRoZXJlKSB0aGUgbm9uLXRyYW5zaXRpdmUgd2lsZGNhcmQgY2FuIGFzc2lnbiBhIHNlY29u
+ZGFyeSB0cmFuc2NvZGVyIGFzDQo+IGFub3RoZXIgc2Vjb25kYXJ5J3MgcHJpbWFyeSBpbiBhIDMt
+dGlsZSBncm91cCwgdHJpZ2dlcmluZyBkcm1fV0FSTl9PTigpIGluDQo+IGludGVsX2RkaV9yZWFk
+X3RyYW5zY29kZXJfcG9ydF9zeW5jX2NvbmZpZygpLg0KDQpUaGF0J3MgdGhlIGtub3duIGxpbWl0
+YXRpb24gY292ZXJlZCBieSB0aGUgVE9ETzogdGhlIFR5cGUtQyBtb2RlIGlzbid0IHJlbGlhYmxl
+IGR1cmluZyB0aGUgYXRvbWljIGNoZWNrLCBhY3RpdmUgb3Igbm90LiBUaGUgMy10aWxlIGNhc2Ug
+Y2FuJ3QgaGFwcGVuLg0KIE5vbi1UQlQgdGlsZXMgdGhhdCBwYXNzIHRoZSBjaGVjayBzaGFyZSBw
+b3J0X2Nsb2NrIHdpdGggU1NDIG9mZiwgc28gdGhlaXIgUExMIHN0YXRlcyBhcmUgaWRlbnRpY2Fs
+IGFuZCB0aGV5IGFsd2F5cyBtYXRjaCBlYWNoIG90aGVyLg0KDQo+IA0KPiA+ICsJcmV0dXJuIGNy
+dGNfc3RhdGUxLT5waXBlX2JwcCA9PSBjcnRjX3N0YXRlMi0+cGlwZV9icHAgJiYNCj4gPiArCQlj
+cnRjX3N0YXRlMS0+c2V0X2NvbnRleHRfbGF0ZW5jeSA9PSBjcnRjX3N0YXRlMi0NCj4gPnNldF9j
+b250ZXh0X2xhdGVuY3kgJiYNCj4gPiArCQljcnRjX3N0YXRlMS0+dnJyLmVuYWJsZSA9PSBjcnRj
+X3N0YXRlMi0+dnJyLmVuYWJsZSAmJg0KPiA+ICsJCWNydGNfc3RhdGUxLT52cnIudm1pbiA9PSBj
+cnRjX3N0YXRlMi0+dnJyLnZtaW4gJiYNCj4gPiArCQljcnRjX3N0YXRlMS0+dnJyLnZtYXggPT0g
+Y3J0Y19zdGF0ZTItPnZyci52bWF4ICYmDQo+ID4gKwkJY3J0Y19zdGF0ZTEtPnZyci5mbGlwbGlu
+ZSA9PSBjcnRjX3N0YXRlMi0+dnJyLmZsaXBsaW5lICYmDQo+ID4gKwkJY3J0Y19zdGF0ZTEtPnZy
+ci5ndWFyZGJhbmQgPT0gY3J0Y19zdGF0ZTItPnZyci5ndWFyZGJhbmQgJiYNCj4gPiArCQkoY3J0
+Y19zdGF0ZTEtPmluZm9mcmFtZXMuZW5hYmxlICYgaW5mb2ZyYW1lc19tYXNrKSA9PQ0KPiA+ICsJ
+CShjcnRjX3N0YXRlMi0+aW5mb2ZyYW1lcy5lbmFibGUgJiBpbmZvZnJhbWVzX21hc2spICYmDQo+
+IA0KPiBbU2V2ZXJpdHk6IE1lZGl1bV0NCj4gU2hvdWxkIGludGVsX3BpcGVsb2NrX2NvbXBhdGli
+bGUoKSBhbHNvIGNoZWNrIGRzYy5jb21wcmVzc2lvbl9lbmFibGUgYW5kDQo+IGZlY19lbmFibGU/
+DQo+IA0KPiBEUF9TRFBfUFBTIGlzIG5vdCBpbiBpbmZvZnJhbWVfdHlwZV90b19pZHhbXSwgc28g
+aW5mb2ZyYW1lcy5lbmFibGUgZG9lcyBub3QNCj4gcmVmbGVjdCBQUFMgU0RQIHRyYW5zbWlzc2lv
+bjsgaW50ZWxfZHNjX2RwX3Bwc193cml0ZSgpIGVuYWJsZXMgaXQgZGlyZWN0bHkNCj4gZnJvbSBj
+cnRjX3N0YXRlLT5kc2MuY29tcHJlc3Npb25fZW5hYmxlLiAgT24gVUhCUiBsaW5rcywgYnBwX3gx
+NiBjYW5jZWxzDQo+IG91dCBpbiBkcm1fZHBfYndfb3ZlcmhlYWQoKSB3aGVuIHN5bWJvbF9jeWNs
+ZXMgbWF0Y2hlcyBiZXR3ZWVuDQo+IGNvbXByZXNzZWQgYW5kIHVuY29tcHJlc3NlZCBzdHJlYW1z
+LCBzbyB0d28gdGlsZXMgd2l0aCBhc3ltbWV0cmljIERTQyAoZm9yDQo+IGV4YW1wbGUgdW5kZXIg
+YXN5bW1ldHJpYyBEUCB0dW5uZWwgYmFuZHdpZHRoIGxpbWl0cykgY2FuIHByb2R1Y2UgaWRlbnRp
+Y2FsDQo+IHBpcGVfYnBwIGFuZCBkcF9tX24gYW5kIHN0aWxsIGJlIGdyb3VwZWQgd2l0aCBtaXNt
+YXRjaGVkIFBQUyBTRFBzLg0KPiANCg0KTm90IG5lZWRlZC4gVGhlIFBQUyBsaW5lIGlzIGEgZml4
+ZWQgb2Zmc2V0IGZyb20gdGhlIGNvbW1vbiBsaW5lLCBhbmQgRFNDIGRvZXNuJ3QgY2hhbmdlIHRo
+ZSB0aW1pbmcgZ2VuZXJhdG9yLCB3aGljaCBpcyB3aGF0IHBpcGVsb2NrIGxvY2tzDQoNCg0KPiA+
+ICsJCWludGVsX2RwbGxfY29tcGFyZV9od19zdGF0ZShkaXNwbGF5LCAmY3J0Y19zdGF0ZTEtDQo+
+ID5kcGxsX2h3X3N0YXRlLA0KPiA+ICsJCQkJCSAgICAmY3J0Y19zdGF0ZTItPmRwbGxfaHdfc3Rh
+dGUpOw0KPiANCj4gW1NldmVyaXR5OiBNZWRpdW1dDQo+IENhbiBhIHN0YWxlIHRidF9tb2RlIGlu
+IGNydGNfc3RhdGUtPmRwbGxfaHdfc3RhdGUgYnlwYXNzIHRoZSBDMTAgdnMgQzIwIFBMTA0KPiBj
+aGVjayBldmVuIHdoZW4gbm8gdGlsZSBpcyBpbiBUQlQtYWx0IG1vZGU/DQo+IA0KPiBCZWZvcmUg
+aWNsX3VwZGF0ZV9hY3RpdmVfZHBsbCgpIHJ1bnMsIG10bF9jb21wdXRlX3RjX3BoeV9kcGxscygp
+DQo+IHByb3Zpc2lvbmFsbHkgbG9hZHMgSUNMX1BPUlRfRFBMTF9ERUZBVUxUICh0YnRfbW9kZSA9
+IHRydWUpIGludG8NCj4gY3J0Y19zdGF0ZS0+ZHBsbF9od19zdGF0ZSB3aGVuZXZlciBvbGRfY3J0
+Y19zdGF0ZSB1c2VkDQo+IERQTExfSURfSUNMX1RCVFBMTCwgZXZlbiBpZiB0aGUgVHlwZS1DIHBv
+cnQgaXMgbm93IGluIERQLWFsdCBvciBsZWdhY3kgbW9kZS4NCj4gaW50ZWxfY3gwcGxsX2NvbXBh
+cmVfaHdfc3RhdGUoKSB0aGVuIHJldHVybnMgdHJ1ZSBvbiBhLT50YnRfbW9kZSB8fA0KPiBiLT50
+YnRfbW9kZSBiZWZvcmUgY2hlY2tpbmcgdXNlX2MxMCAhPSB1c2VfYzEwOg0KPiANCj4gZHJpdmVy
+cy9ncHUvZHJtL2k5MTUvZGlzcGxheS9pbnRlbF9jeDBfcGh5LmM6aW50ZWxfY3gwcGxsX2NvbXBh
+cmVfaHdfc3RhdA0KPiBlKCkgew0KPiAJaWYgKGEtPnRidF9tb2RlIHx8IGItPnRidF9tb2RlKQ0K
+PiAJCXJldHVybiB0cnVlOw0KPiANCj4gCWlmIChhLT51c2VfYzEwICE9IGItPnVzZV9jMTApDQo+
+IAkJcmV0dXJuIGZhbHNlOw0KPiAJLi4uDQo+IH0NCj4gDQo+IE9uIFBUTC9XQ0wsIHRoaXMgbGV0
+cyBhIG5hdGl2ZSBDMTAgdGlsZSBncm91cCB3aXRoIGEgRFAtYWx0L2xlZ2FjeSBDMjAgdGlsZSwg
+YW5kDQo+IGluIGEgMy10aWxlIGdyb3VwIG1peGluZyBDMTAsIG5vbi1UQlQgQzIwLCBhbmQgc3Rh
+bGUtVEJUIEMyMCB0aWxlcyBpdCBicmVha3MNCj4gdHJhbnNpdGl2aXR5IHNvIHR3byBwcmltYXJp
+ZXMgY2xhaW0gdGhlIHNhbWUgc2Vjb25kYXJ5LCBmYWlsaW5nDQo+IFBJUEVfQ09ORl9DSEVDS19Y
+KHN5bmNfc2Vjb25kYXJpZXNfbWFzaykuICBDb21wYXJpbmcgdGhlIG5vbi1UQlQgcG9ydA0KPiBQ
+SFkgUExMIHN0YXRlIGRpcmVjdGx5IChpY2xfcG9ydF9kcGxsc1tJQ0xfUE9SVF9EUExMX01HX1BI
+WV0uaHdfc3RhdGUgZm9yDQo+IFRDIGVuY29kZXJzIGFuZCBJQ0xfUE9SVF9EUExMX0RFRkFVTFQg
+Zm9yIG5vbi1UQykgYXZvaWRzIHRoZSBzdGFsZQ0KPiB0YnRfbW9kZSB3aWxkY2FyZC4NCg0KQzEw
+IFBIWXMgb24gUFRMIChwb3J0IEEpIGFuZCBXQ0wgKHBvcnRzIEEgYW5kIEIpIGFyZSBlRFAtb25s
+eSwgYW5kIHBpcGVsb2NrIG9ubHkgYWNjZXB0cyBEUk1fTU9ERV9DT05ORUNUT1JfRGlzcGxheVBv
+cnQsIHNvIGEgQzEwIHRpbGUgbmV2ZXIgam9pbnMgYSBncm91cA0KDQpSZWdhcmRzLA0KU3VyYWog
+S2FuZHBhbA0KDQo+IA0KPiAtLQ0KPiBTYXNoaWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hp
+a28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMDkwOTA2NDUuMzMxNjIzNi0NCj4gMS1zdXJhai5rYW5k
+cGFsQGludGVsLmNvbT9wYXJ0PTEyDQo=
