@@ -1,49 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800366;
-	b=U3RLFYo15kr8gGEUneXwhGXi4PZ1/kLl8hVUFWX61tGZ2TLAd2TtLIL77wlwYTYndm+D
-	 zulmBovh3vMd7l3qiXzbB4uPwz+azNj90ZT8K0kk/tlH3LFl7B/jXji8Xy9iYIwaHYkQY
-	 qkRPlIkEmgjdY0pB3mb3BoCUfV+dQUe0oqo6kj7FKXa/KGt+c6oXwY9l5ZtfvkJSEkOKH
-	 PF7q13mP2ct+BGzrI31ViyClv1Tvg4r2vLcD8BuJOx9i+qoJ+W4OVqrpuedBMSlzTDXZD
-	 2tJ6vBSD93H8+VOWJC9rBnPizknJ7S3zqABIo8yceO3oCRAJxWJLeoF86NOnPje1/fQ==
+	t=1796801429;
+	b=fS/YGJX4QLGb1Aajiw9BvVGEIWMstS0PBKpluZL/qkfpdwMs29WHCLysMf2llubMm4mf
+	 hh//xrFcRqPzEo1hUVeohOzgcx5uwb6necviMnMdnCypVfP+FxLXyWOAzp2E9BbgkkVGg
+	 4MNN7a9wgTHz8b1W/rjUlkqSip7Mz9vKpmR/T8q+Vwf/Fbw1/kEYVNybCuvz2IG1esNRp
+	 ar31ANkWeUe8u3e9hGL/1eyTJK+GdFVNYfC6P9Hx7ByYkdYoavPFNC2gtHYp57+gElpia
+	 7zQv3RDUa9Qk3Oz/PtXwaaIWhJHXNkiXa7evo7Xff65Oy+dLnuCs0uLajrsik0MeQ0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800366;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=MhQmyTzvTCNq5H1BAUss3r5WiBANb1/kTtDBJcqkNlw=;
-	b=zbEbRCpkgM/8FGvrYs22YJY2rPr23JwczLlil7z74qWe4hI4xUP5WGJ+bcCdnY1BDI0t
-	 5oL0CnKI3rxyoxaKBhJ1VFTqkT6yjFtbiO8iorZIGNAyBdVav0LA/RCg3rRM7S08HcDXw
-	 vpDQfqRLb+w2Z9UBUpCKDVKG7ZHV6ki6CkfgCt1iJRp+0F+XgP12R4e9PJxIfwFVvMlSa
-	 vMTCQOwSErgDMTVjhluDgP6Qr39yfWfnr3hb0fSfhoXpoA/d7Z4ayyGGFt6/c0Y2eX99Y
-	 zB+zTA94upAeqjvF+gvFzyRJv9l6bWV0qabTIncBl43lVIqiR7zRXtHhgge+3QoApxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801429;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=LY8KCwCiLncQXlYn1Wgb2iIp+UzuF7hH3qcMQED4v9E=;
+	b=1yehJ6wB1zRO8a7aWhiBVi0XSxFrSzEJX5sUXA2kPKCZlEyqQV1GmEAyORz5XtfeQBq4
+	 wNzq+RT5mvIyFyw6Us3ceLe0OvqiL8CVCJroPGFEWlvg18z5lVHPJWlJsrvHkXCZ0H78t
+	 Cvan9Ja60So0Dwx9TbZVELxBDK+uVAwSrpJ6QuU99VRZFs9m0NRTrUg7l2FuMT/ECVeVY
+	 AGIFiFspoTCmpA/WiK1mX9OS4igFY3Ug9nwA2fLrCbZ83wdjHpxmh3yNA/8hP1RMB/3Hm
+	 VG4KWpUt9uXz4XZ5U4XaV7hsdYW47f7tvzb07d6oA8QXVIKYeLyb/vy6kjrlbiA2aYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=YURxtMDF;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D219606A339
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 07:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D219606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=YURxtMDF
-Received: from [10.26.7.43] (unknown [4.213.232.21])
-	by linux.microsoft.com (Postfix) with ESMTPSA id DA0E820B7167;
-	Tue,  8 Dec 2026 23:12:41 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DA0E820B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796800362;
-	bh=MhQmyTzvTCNq5H1BAUss3r5WiBANb1/kTtDBJcqkNlw=;
-	h=Date:Subject:To:References:From:In-Reply-To:From;
-	b=YURxtMDF5jH8iutfZ/LSLLuOP43MQEx2Qc1NSNaZXoo2hG/j2GTVKKINTQj2yNjse
-	 JH1D3hBzl1j3dLil5YN/+syMWOXYT6bLSg/VCaCDvEMDYaJGkvfP+RS5secuRGwYsZ
-	 u3+sUwqiJgBnr00aJV/c10UcJ4A4JyibJfTznJtk=
-Message-ID: <e0770815-b50b-4037-8fe8-45bf423a536a@linux.microsoft.com>
-Date: Wed, 9 Dec 2026 12:42:42 +0530
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B003606A31D;
+	Wed,  9 Dec 2026 07:30:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B003606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id 0450768D0D; Wed,  9 Dec 2026 08:30:24 +0100 (CET)
+Date: Wed, 9 Dec 2026 08:30:23 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: Andrey Albershteyn <aalbersh@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>, sashiko-reviews@lists.linux.dev,
+	Andrey Albershteyn via Linux-f2fs-devel <linux-f2fs-devel@lists.sourceforge.net>,
+	linux-ext4 <linux-ext4@vger.kernel.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Carlos Maiolino <cem@kernel.org>,
+	fsverity <fsverity@lists.linux.dev>, david@fromorbit.com,
+	Christian Brauner <brauner@kernel.org>, dsterba@suse.cz,
+	tytso@mit.edu
+Subject: Re: [f2fs-dev] [PATCH v21 12/23] xfs: handle fsverity I/O in
+ write/read path
+Message-ID: <20261209073023.GA25258@lst.de>
+References: <20261207171031.147822-1-aalbersh@kernel.org> <20261207171031.147822-13-aalbersh@kernel.org> <sashiko-outbox-255084@kernel.org> <20261208073514.GB29399@lst.de> <axfdeehTVQM2MvTd@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -53,161 +54,26 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2] net: mana: Add CQE polling as first level TX
- timeout recovery
-To: sashiko-reviews@lists.linux.dev, linux-hyperv@vger.kernel.org,
- linux-rdma@vger.kernel.org
-References: <20261207054831.3262209-1-sahilchandna@linux.microsoft.com>
- <sashiko-outbox-255827@kernel.org>
-Content-Language: en-US
-From: Sahil Chandna <sahilchandna@linux.microsoft.com>
-In-Reply-To: <sashiko-outbox-255827@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axfdeehTVQM2MvTd@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On 08-12-2026 11:18, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] net: mana: time-only escalation in mana_tx_timeout() misses
->   wedged EQ
-> - [Medium] net: mana: missing barrier in mana_tx_multi_queue_stalled()
-> - [Medium] net: mana: missing txqueue bounds check in mana_tx_timeout()
-> --
+On Tue, Dec 08, 2026 at 11:53:59AM +0100, Andrey Albershteyn wrote:
+> > > overlapping the Merkle tree offset, those unzeroed folios are cached as
+> > > uptodate and later copied to userspace by FS_IOC_READ_VERITY_METADATA in
+> > > fsverity_read_merkle_tree().
+> > > 
+> > > Adding an else branch calling folio_zero_range(folio, poff, plen) when
+> > > ctx->vi is NULL avoids caching uninitialized memory.
+> > 
+> > This does sound reasonable.
 > 
-> commit 117ab57c3c1c4a3ee361d4cf13e8cb6a1a682b81
-> Author: Sahil Chandna <sahilchandna@linux.microsoft.com>
-> 
-> net: mana: Add CQE polling as first level TX timeout recovery
-> 
-> This commit changes mana_tx_timeout() to schedule NAPI on the stalled TX
-> queue's CQ on a first timeout instead of immediately queueing a port reset,
-> escalating to a port reset if multiple queues are stalled or the same queue
-> times out again within 2 * watchdog_timeo.
-> 
->> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
->> index 95bf153c3e1a8..7c08a49ae9f49 100644
->> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
->> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
->> @@ -959,11 +959,37 @@ static int mana_change_mtu(struct net_device *ndev, int new_mtu)
->>  	return err;
->>  }
->>  
->> +static bool mana_tx_multi_queue_stalled(struct net_device *netdev)
->> +{
->> +	struct mana_port_context *apc = netdev_priv(netdev);
->> +	bool queue_stalled = false;
->> +	struct netdev_queue *nq;
->> +	unsigned int i;
->> +
->> +	for (i = 0; i < apc->num_queues; i++) {
->> +		nq = netdev_get_tx_queue(netdev, i);
->> +
->> +		if (!netif_xmit_stopped(nq) ||
->> +		    !time_after(jiffies, READ_ONCE(nq->trans_start) +
->> +					 netdev->watchdog_timeo))
->> +			continue;
-> 
-> [Severity: Medium]
-> Does this need an smp_mb() or smp_rmb() between netif_xmit_stopped(nq) and
-> READ_ONCE(nq->trans_start)?
-> 
-> netif_tx_stop_queue() orders its trans_start write before setting
-> __QUEUE_STATE_DRV_XOFF, paired with smp_mb() in dev_watchdog().  Although
-> dev_watchdog() freezes queues first, mana_xdp_tx() does not check
-> __QUEUE_STATE_FROZEN and can call netif_tx_stop_queue() concurrently.
-> 
-> On weakly ordered architectures such as ARM64, the load of nq->trans_start
-> can be reordered ahead of nq->state, pairing a newly stopped queue with a
-> stale trans_start and falsely escalating a single-queue transient stall to
-> a full port reset.
-> 
-> [ ... ]
-> 
-Ack,addressed in v3.
->> @@ -980,11 +1006,37 @@ static void mana_tx_timeout(struct net_device *netdev, unsigned int txqueue)
->>  	if (test_bit(GC_IN_SERVICE, &gc->flags))
->>  		return;
->>  
->> -	/* Note: If there are pending queue reset work for this port(apc),
->> -	 * subsequent request queued up from here are ignored. This is because
->> -	 * we are using the same work instance per port(apc).
->> +	if (!apc->port_is_up)
->> +		return;
->> +
->> +	tx_qp = apc->tx_qp[txqueue];
->> +	last = READ_ONCE(tx_qp->txq.last_tx_timeout);
->> +	WRITE_ONCE(tx_qp->txq.last_tx_timeout, jiffies);
-> 
-> [Severity: Medium]
-> Can apc->tx_qp[txqueue] read out of bounds here when apc->num_queues is
-> smaller than netdev->num_tx_queues?
-> 
-> mana_probe_port() allocates netdev->num_tx_queues up to
-> gc->max_num_queues_vport (up to 64), while apc->tx_qp only has
-> apc->num_queues entries (16 by default).  dev_watchdog() iterates up to
-> netdev->num_tx_queues rather than real_num_tx_queues.
-> 
-> During a detach/attach cycle lasting longer than watchdog_timeo,
-> mana_detach() stops and stamps trans_start on all netdev->num_tx_queues
-> queues via netif_device_detach() without disarming watchdog_timer, and
-> mana_attach() sets apc->port_is_up before netif_device_attach() wakes them:
-> 
-> CPU0                              CPU1
-> mana_detach(ndev, false)
->   netif_device_detach(ndev)
->     netif_tx_stop_all_queues()
-> ...
-> mana_attach(ndev)
->   apc->port_is_up = true
->   netif_device_attach(ndev)
->     set __LINK_STATE_PRESENT
->     netif_tx_wake_all_queues()
->       /* wakes 0..num_queues-1 */
->                                   dev_watchdog()
->                                     /* skips woken 0..num_queues-1 */
->                                     /* sees inactive queue i stopped */
->                                     mana_tx_timeout(ndev, i)
->                                       apc->tx_qp[i]  <-- out-of-bounds read
-> 
-> That reads past apc->tx_qp and dereferences a wild tx_qp pointer for
-> last_tx_timeout and napi_schedule(), causing memory corruption or a kernel
-> oops.  Checking txqueue >= apc->num_queues before indexing apc->tx_qp
-> prevents this.
-> 
-Ack,addressed in v3.
->> +
->> +	/* If more than one queue is stalled or if particular queue has been
->> +	 * stalled again in less than 2 * timeout, progress to port level
->> +	 * reset recovery.
->> +	 */
->> +	if (mana_tx_multi_queue_stalled(netdev) ||
->> +	    (last && time_before_eq(jiffies, last +
->> +	     2 * netdev->watchdog_timeo))) {
->> +		/* Note: If there are pending queue reset work for this
->> +		 * port(apc), subsequent request queued up from here are
->> +		 * ignored. This is because we are using the same work
->> +		 * instance per port(apc).
->> +		 */
->> +		queue_work(ac->per_port_queue_reset_wq, &apc->queue_reset_work);
->> +		return;
->> +	}
-> 
-> [Severity: Medium]
-> Can a single wedged parent EQ fail to escalate to a port reset here?
-> 
-> When a parent EQ loses its MSI-X interrupt, scheduling tx_qp->tx_cq.napi
-> drains the TX CQ once and wakes the queue, but does not recover the EQ.
-> If the queue then takes longer than watchdog_timeo (15s) to fill and stop
-> again, the next timeout arrives more than 2 * watchdog_timeo after last.
-> 
-> Because last_tx_timeout is overwritten on every timeout, time_before_eq()
-> stays false and mana_tx_timeout() keeps polling instead of escalating.
-> This regresses recovery into repeated 15-second TX stalls and leaves the
-> paired RX queue on apc->eqs[i].eq permanently dead, as RX has no watchdog.
-> 
-> Checking whether a normal EQ interrupt arrived since the last CQE poll (for
-> example via cq->dim_event_ctr, incremented only in mana_schedule_napi())
-> would detect an unrecovered EQ regardless of TX rate.
-> 
-Ack,addressed in v3.
+> I don't think it's real. Sashiko is correct that we can mark these
+> pages as uptodate, but I don't think ioctl() would be able to expose
+> these to userspace as we need a valid fsverity descriptor to
+> complete that ioctl(). Which we would fail to get when opening the
+> file for ioctl().
+
+Ok.
+
