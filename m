@@ -1,58 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810221;
-	b=mBWpYRqWShzOuX/QoahxZKjKkWiIyWu8AGEPXQGlAoBVcE0llDgrx1QmcBwNKZexJ0+X
-	 f8Jq01saqzT0F/ZvO+pQBZ3kbY5dptffV8lZ5aUoU+MEUDSjn/GXi/cJIqN1Y8AaibIBg
-	 96G7HH0aguMel/iQ6hgNi8fbEG+z3lNWmRGPd9okdprQ2DBr9Da2bBEFhzHO1EykMiuqM
-	 vNBWEuHCsioKHiBGVdwHuZucvurKqluLUfmC0p+zhLtrqGrDpxLljBOdHfqx68dpW2QHW
-	 r7uWhZGDM/hsrHkd7nw9oUUsBNhXqhbO4rglYmkN6nVIfrk6/ER5DbOOGJbnwKLLlmw==
+	t=1796810391;
+	b=JM/PF2Cx7Leto+ZsbA8SKSNvDXB2wfHdnxkR2PC6nQnx+XktZjPLNExcOWHgfjTlBSsr
+	 UxhcC2qlVFbc0XH7t7vzGKVFKtBSxLEXPdbLNAYyX89eswJItOeCaLK/GyMLYWwlkrWAG
+	 dzJDFEzecdQhpexSrfcl3voeFBghVffQCG/rICj7uj4kw+POdE0eWTwmQiwPOeiI9LjGY
+	 aPVgZ5wO0MQ5ttx2vFFm75l7FIS9F6IkrLb7h0/setf3Voi7XB4xN9XmckhdcKUIwxgQA
+	 Lb5NJDwVeqhIr2S10lM1DWiNvawOSiA5JFJ1Z1o4U84VvPXPW6xW5+N50b1yBeWBZ0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810221;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=215jNyYgk+VrHHA1jDlBV4ZNe7l8JEpC0gX8IYvi3LI=;
-	b=B+CDoF0PwmPxyprFlQ1VXosLL2YONTNd93uIlWKQDiUDgxPlcNX+IEBn6VxlMzUmC4to
-	 1P3q7nY5SZQNF+KZS7IgQDsBScp9w5JfcvhlhvCG1GNWWmkwDKALPFkYjYR5Qn8BevhIQ
-	 Z1TcfIH8oqKIzG/eZt0FeYq3ATWf1sUNb760Mx4iagZ5vQr8eBR9MErInc60B5LDevPUt
-	 BFwi4kx4oqHigDEg2hMGLyfurdlYVvnCGI8xgzlos/DI52TiyzrvzxjkK7ffTeyosasCz
-	 Vb/dWGo6gn+rcJqNXI85+qSeLuhfGREjhukvVlgBdOUbMCRj1Bc/QhRrBIFYsKKVa1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810391;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=2obxpFxq803hhktFTehdO6oHTj+qYsQVWwOQc6qOt5Q=;
+	b=LJ09bAWN7jW9YQBqFawX+0RyfNji6SzzyrCRWvNuPGaEUWSLvIFOhqQmxvTml/TIeKHM
+	 LhXdY0F+U/zJZOQDJYoXjtazJmYAAATuJan57bOhq7zgb8jWwBRXGtTazluiVgDAY4SJf
+	 HZK9rtcKsxtPJPllueKprW+BwY+LtQBCxHxOXryJwze8UEPExb87FOcQvA+4XQ2wFovnI
+	 rEBIza3Defc4OLXbNhkuCFamz/JwGynAXzvBvw9I+PdXvcNkGyp+L0Md1f63pSpUceHf6
+	 nA1cMxVET33o0HTESohjipJnTTe3lHgp3OWLcyaiDv8sQdTTgFjmfwIHaMgOu93yuvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiFga0sn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=X+dcbK6j;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8928606A31D;
-	Wed,  9 Dec 2026 09:57:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29840606A32F
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 09:59:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29840606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiFga0sn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FE2A1F00936;
-	Wed,  9 Dec 2026 09:56:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796810221;
-	bh=215jNyYgk+VrHHA1jDlBV4ZNe7l8JEpC0gX8IYvi3LI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kiFga0sn1S7MpQQhGFvku4NamueDDjdrMob0JHsgnx8rULi/2LaCUmxIn9UkStRqp
-	 uopcQ7wYFXEL+MWdaMvRfrvs3cRmwD5Z+DAfLr3ZyvsQIA3fSd1dG3ie83AZVbA86m
-	 668aHXikM537S9/75vplt8IIH6BQrTHzSbgLpKpK3BZurAyUyMYLwHzFy8eeGY1wGW
-	 yQB8gUaW2FInOVWp5yAbu0Nodun8ELdgUaCYmSVFGoXzXkpAqYhkL+SMgw1UjKLRqD
-	 /8paXgfYbLtite+AKqASvt/xjgBS82+FGhdkysboQL63iRx1LO/kDafN1LQ8O0umZ1
-	 sS1PVBQFGGJZg==
-Date: Wed, 9 Dec 2026 10:56:56 +0100
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>, sashiko-reviews@lists.linux.dev, 
-	linux-ext4 <linux-ext4@vger.kernel.org>, Carlos Maiolino <cem@kernel.org>, 
-	fsverity <fsverity@lists.linux.dev>, Christian Brauner <brauner@kernel.org>, david@fromorbit.com, 
-	dsterba@suse.cz, tytso@mit.edu
-Subject: Re: [PATCH v21 16/23] xfs: add fs-verity support
-Message-ID: <axkb2Q1AuonhM0gQ@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261207171031.147822-1-aalbersh@kernel.org>
- <20261207171031.147822-17-aalbersh@kernel.org>
- <sashiko-outbox-255262@kernel.org>
- <20261208074454.GE29399@lst.de>
- <20261209073318.GJ2380@sol>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=X+dcbK6j
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 51E47C08CA3;
+	Wed,  9 Dec 2026 10:00:03 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4409B601DE;
+	Wed,  9 Dec 2026 09:59:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 715BC11ED075F;
+	Wed, 09 Dec 2026 10:59:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796810388; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=2obxpFxq803hhktFTehdO6oHTj+qYsQVWwOQc6qOt5Q=;
+	b=X+dcbK6jNdZVXOym1gOPCO0mrn2sOHxbLMOr2yBVvYljI8ajxiXKOt6bZ8Xtlk6E4kBbff
+	IJgriw418zVg09WK41KpUO9KrDB728+NUGtGrjAjnzMU5YMxfBtvrrvnsSMwlua0jOOXBy
+	gG0dRTIJKrWvgEsA+oXhHNxA0OG/KnI0MMFANwJi9dc5f9fbnOrVOt282Z0ji9Cp3kboMH
+	VywcfyVMzTYG9DHMIcon9o+HHRHqQrRkU+uuYD0+ndltD8LeExtfsm201c18UK9fdPmZhT
+	Wxp1EH0GTdyCw5w0q7hVkT59Zw2uD++IzVFQbdjhvYCQonZmUPZOYVyF7TcCxg==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: sashiko-reviews@lists.linux.dev,  Richard Weinberger <richard@nod.at>,
+  Vignesh Raghavendra <vigneshr@ti.com>,  Amit Kumar Mahapatra
+ <amit.kumar-mahapatra@amd.com>,  Luca Ceresoli
+ <luca.ceresoli@bootlin.com>,  Yuqiang Sun <izaiahsun@gmail.com>,
+  linux-mtd@lists.infradead.org
+Subject: Re: [PATCH v4 1/3] mtd: serialize dynamic partition registration
+ with removal
+In-Reply-To: <CADvTj4p6zk2XegJk7EdpfDzsgD7+dW8gc2EN7FQMwhWsJ8WF8g@mail.gmail.com>
+	(James Hilliard's message of "Tue, 8 Dec 2026 22:37:12 -0700")
+References: <20261208-submit-mtd-partition-publication-v1-v4-0-75c711c0a746@gmail.com>
+	<20261208-submit-mtd-partition-publication-v1-v4-1-75c711c0a746@gmail.com>
+	<sashiko-outbox-258057@kernel.org>
+	<CADvTj4p6zk2XegJk7EdpfDzsgD7+dW8gc2EN7FQMwhWsJ8WF8g@mail.gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 09 Dec 2026 10:59:45 +0100
+Message-ID: <87pkva4vvy.fsf@bootlin.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -62,67 +78,100 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209073318.GJ2380@sol>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 2026-12-08 23:33:18, Eric Biggers wrote:
-> On Tue, Dec 08, 2026 at 08:44:54AM +0100, Christoph Hellwig wrote:
-> > > [Severity: Medium]
-> > > Can unlocked buffered writes here race with online BMBT repair and pNFS
-> > > block layout mapping?
-> > > 
-> > > enable_verity() drops inode_lock() across build_merkle_tree(), so
-> > > xfs_fsverity_write_merkle() creates delalloc extents and dirties folios
-> > > without holding XFS_IOLOCK_EXCL or XFS_MMAPLOCK_EXCL.  Neither
-> > > xchk_setup_inode_bmap() nor xfs_fs_map_blocks() checks
-> > > fsverity_is_building(), so both rely on those locks to keep writers out
-> > > between flushing/invalidating the page cache and taking XFS_ILOCK_EXCL:
-> > 
-> > Err, yes.  The decision to not hold the inode_lock in enable_verity
-> > does look quite sketchy to me.  Eric, how much of a real life concern
-> > are things like chown while building the merkle tree?
-> > 
-> > For now I feel like trying to fix this in XFS without an agreement
-> > from the core code is iffy, so I don't think we should block the
-> > series on it, but we need to keep it on our mind.
-> 
-> The reasoning is documented in the comment:
-> 
->     /*
->      * Build the Merkle tree.  Don't hold the inode lock during this, since
->      * on huge files this may take a very long time and we don't want to
->      * force unrelated syscalls like chown() to block forever.  We don't
->      * need the inode lock here because deny_write_access() already prevents
->      * the file from being written to or truncated, and we still serialize
->      * ->begin_enable_verity() and ->end_enable_verity() using the inode
->      * lock and only allow one process to be here at a time on a given file.
->      */
-> 
-> It's been there since the original fsverity commit.  There's also a
-> message on the mailing list from me in 2019 (no replies) about it:
-> https://lore.kernel.org/linux-ext4/20190703201440.GB10080@gmail.com/
-> I don't think there's anything else.
-> 
-> If there are race conditions that were missed, and it looks like there
-> were (concurrent FS_IOC_SETFLAGS for instance looks to be problematic),
-> I guess we need to change it.  Let me know if you will send a patch,
-> otherwise I'll try to put one together.
+On 08/12/2026 at 22:37:12 -07, James Hilliard <james.hilliard1@gmail.com> w=
+rote:
 
-I will include a patch as part of the series (then sashiko will also
-review this together).
+> On Tue, Dec 8, 2026 at 10:05=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>>
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue to consider:
+>> - [Medium] mtd: BLKPG returns -ENODEV after add_mtd_device() publishes
+>>   /dev/mtdX
+>> --
+>>
+>> commit 1878fdb56937eefd0570b1ec8d82df58b012366b
+>> Author: James Hilliard <james.hilliard1@gmail.com>
+>>
+>> mtd: serialize dynamic partition registration with removal
+>>
+>> This commit adds a partition_updates_allowed flag to struct mtd_master,
+>> protected by chrdev_lock, so BLKPG ioctls are only accepted between the =
+end
+>> of mtd_device_parse_register() and the start of mtd_device_unregister().
+>>
+>> > diff --git a/drivers/mtd/mtdcore.c b/drivers/mtd/mtdcore.c
+>> > index b170c3144ca8f..3033e19ae35a8 100644
+>> > --- a/drivers/mtd/mtdcore.c
+>> > +++ b/drivers/mtd/mtdcore.c
+>> > @@ -1180,6 +1180,10 @@ int mtd_device_parse_register(struct mtd_info *=
+mtd, const char * const *types,
+>> >               register_reboot_notifier(&mtd->reboot_notifier);
+>> >       }
+>> >
+>> > +     mutex_lock(&mtd->master.chrdev_lock);
+>> > +     mtd->master.partition_updates_allowed =3D true;
+>> > +     mutex_unlock(&mtd->master.chrdev_lock);
+>> > +
+>> >  out:
+>> >       if (ret) {
+>> >               nvmem_unregister(mtd->otp_user_nvmem);
+>>
+>> [Severity: Medium]
+>> Can setting partition_updates_allowed at the end of
+>> mtd_device_parse_register() cause early BLKPG ioctls to fail with -ENODEV
+>> after /dev/mtdX is already published?
+>
+> Yes, that is intended. With CONFIG_MTD_PARTITIONED_MASTER, the master
+> is registered before parse_mtd_partitions(). If parsing then fails, for
+> example with -EPROBE_DEFER, the error path removes the master with
+> del_mtd_device(), which leaves its partitions in place. A partition
+> added through BLKPG in that window would stay registered after the
+> driver frees the master. Until registration has succeeded, BLKPG cannot
+> know whether the master will be removed, so the update is refused, as
+> it is once removal has started.
+>
+>> add_mtd_device() calls device_register(&mtd->dev), creating /dev/mtdX and
+>> emitting KOBJ_ADD before mtd_device_parse_register() finishes.  With
+>> CONFIG_MTD_PARTITIONED_MASTER, this window spans parse_mtd_partitions()
+>> (flash I/O and module loading), and even without it the master is publis=
+hed
+>> before mtd_virt_concat_create_join() and register_reboot_notifier().
+>>
+>> CPU0                                CPU1 (udev / mtdpart)
+>> mtd_device_parse_register()
+>>   add_mtd_device(mtd)
+>>     device_register(&mtd->dev)
+>>   parse_mtd_partitions(...)
+>>                                     open("/dev/mtdX")
+>>                                     ioctl(fd, BLKPG, ...)
+>>                                       mtdchar_blkpg_ioctl()
+>>                                         return -ENODEV  <-- spurious fai=
+lure
+>>   partition_updates_allowed =3D true
+>>
+>> Tools such as mtdpart invoked from udev rules do not retry -ENODEV, so
+>> dynamic partition setup on boot or hotplug can fail even though device
+>> registration succeeds.  Holding chrdev_lock across registration until
+>> partition_updates_allowed is set would let early BLKPG callers wait for
+>> registration to complete instead of failing.
+>
+> Built-in drivers normally finish registering before userspace starts,
+> so only a device registered later, with a caller that runs BLKPG as
+> soon as it appears, can see this. Neither mtd-utils nor systemd's udev
+> rules run mtdpart when a device appears.
+>
+> Waiting instead would mean holding chrdev_lock through partition
+> parsing and the MTD add notifiers, which can attach UBI to a partition.
+> Every ioctl on the master and its partitions would wait for that,
+> including the MEMGETINFO that udev's mtd_probe issues on each new
+> device.
 
-For XFS, I then can drop check for tree being built in fileattr,
-reflink, scrub, and bmap.
+Do we agree that the patchset is fine as-is, or do you intend to send an
+update?
 
-> 
-> It will make it quite easy to create a situation where the lock is held
-> for a long time.  But other syscalls like write(), truncate(), and
-> fallocate() can do that too.  (And at least it checks
-> fatal_signal_pending(), so it can be killed.)
-> 
-> - Eric
-> 
-
--- 
-- Andrey
+Thanks,
+Miqu=C3=A8l
