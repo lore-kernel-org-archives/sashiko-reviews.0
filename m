@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796778985;
-	b=5e5anyaH0d7iA4P93SX5mQaFaqdbDMRiu7zYfPMhYp7GcQTUdl7WS2sckJiMbvH1tqdE
-	 nnX1gXDuqBYAaHvuZpLPilpAg5BIV7TMd06dBJr7McgjEjj7807bg2QIuVzvlEi59obox
-	 MkrVoWxXEy/GqyiEGihc5JCdKjAPKxZGkYbfugY7Ey5hyYltk0VMT3Uiwww3k9rhr73bs
-	 dWse7qoyKXZ6MOEmytXg5vu6Lns2GhxaEloe+4Qnqefp6bT2vLPJjc5RHLvGC7dX3LGey
-	 lrO6Y6fRT4bqNPa1nhNEDvUEgxSAwl1ZxtnAe04Nua3TBa7+LUWtSETtEZ+qRLhD+HQ==
+	t=1796779563;
+	b=4GMq7SwxAEvnjLBWkFk8CfjII7SLitlG12097mqsFVSA5Uk0Jc0yXmk4m8bRKaD7WhMV
+	 GoTAmzddH7eD1Yd9LPpxQZqGtRkIEIwvYSHiZjzTGTsBwewvlWZIY0v3VOpb81t3K/lOc
+	 fuh2In/hqV2VUBM7Kf0HLRtsCBd1gWBCZ5ndnjwbR/zu+MmnLp9yOxKv7eBCHsUCyHNgf
+	 a8bqVJewQ9c5Y1Xua7l21Q49Ylz+tAPq4V7i9EKoRntoibW91xOwMjxsxGhxMMXBgsYHN
+	 HOcvu2TcINzr24lj+4PmwBrw8C8Cyjfz/FKlSkuHVmxto3133+NzM1b1eVgzrgKSk5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796778985;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=J/weuvSXJVJL0M4Qd4DP4NqdQCWiOfk4fSDUN1rnu20=;
-	b=OsHpKNFk0dTe4vYrtmXZneSWLS3y/1zt84hDwBWBErwi99rRKcXxyZcdHROmNyviQ6pJ
-	 N1debf0E3emEnl8nccydQXG8yHVYlyP8EV9IJEoov3KE05T6n7raYYPzALbKnjuMvdnWp
-	 C+IgrOnR8EUlSzRcahAdHvwpsL2+y0+IBR70zfL/J4E4HwS/gmnUSn6pEV1BY4Jgsdhzp
-	 hil6Hv52a5AirbPD/CrIO2Q29ErXhFKow0Y2Ge6MCsoom99r1k9FetnY/ESNvhe2R8cb+
-	 VZNefzsN5nf/lrBM7Blke249dL+BOroud/zWDo67tysZ5OGZ5bCl+cIXQqgkglMVG2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796779563;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Y4f5zrtoKF1yoI/mvGmbrvefZ/mkFbpWAY6RbosqC2U=;
+	b=FWhVyGGfDc0MQJ4pjkik8rhAL4076pVCWiIzTSkpAIpOoghgGaV76GsseN1YADXwcUsz
+	 8N+5/6cpWW1cc4mooHk2QQLntUEIG5Kb8K0Tjrx1tgXBnxZ1nM5VBtujI+uoaYYxYPrMS
+	 EF0+VQNmcPB5GW72WeOCffMN3SYx1cB1OW3bJHfSMWadQPtsVBXINupg2NDxgz976oFUg
+	 DHb42jIUe3afbay1ZY7/9DkxGFWJcdMv4G+6M+xMsWJiY38G+g/P+tLcR3XHOY0M6TVdE
+	 L9H9nU/1yHpuk7VIzTJQVyEDDK922I29Z7Dud8pD9FKS9lgqQLq4A9ZjC58SfR3FiFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6NtwJ1z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=vBq2zkz7;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D5B606A681
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 01:16:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4E0606A32D;
+	Wed,  9 Dec 2026 01:26:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F4E0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z6NtwJ1z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D75BA1F00A06
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 01:16:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796778984;
-	bh=J/weuvSXJVJL0M4Qd4DP4NqdQCWiOfk4fSDUN1rnu20=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Z6NtwJ1zgKZxf/u4C79h4YLzglwzk4/2IUHlnrOnT5rSR5hFxh+XdRLv6zd9wO69w
-	 mzUS2ZIAUa9E8nQioNcdXoERIFI7TXzSBBeYBSGGdjnpCpHa08LNszIgFysgpSs0Jo
-	 61ZQRaKmWBKFtZ/Zi0BX7kGdXQqsQ0YNYv0YXloJrVk6pGcJFR01dQj50BJC7Hm1lf
-	 Q49vVGG/EhFBIBb2AjwzvT4lo73vUYgh9VuYAh7uC/KFgtdY6+pMZCOy99IF4+BSdp
-	 4Kk5JymkyPRHXdlyDPApcADr3yZLLPep7D243JZ1weRRCf7vTxZWZCNvvqduVFXIMB
-	 JQdjB7Zq0/3Dg==
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5198302d38so55827666b.0
-        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 17:16:24 -0800 (PST)
-X-Gm-Message-State: APuU4Z+7SFfWBLlKaNtgTeSKS+Fea8UdK0hyDPcvr/jCkuJZ2sF6rwmk
-	JNtqZ2u0a7QREW4BbK3aRz030FWln2nuBXI1R8b/L/XVNIds6+ETdFa4lsyxmbL+16Exrc50/mL
-	mqTvZleUwExAXfl4+0MaG2axyGYRDGz0=
-X-Received: by 2002:a17:906:d315:b0:c55:4b52:67ac with SMTP id
- a640c23a62f3a-c559661b7damr59397766b.42.1796778983771; Tue, 08 Dec 2026
- 17:16:23 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=vBq2zkz7
+Received: from [IPV6:2a02:830a:f787:8f00:5035:7c75:a0f5:29c5] (unknown [IPv6:2a02:830a:f787:8f00:5035:7c75:a0f5:29c5])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 12D8A53403F2;
+	Wed, 09 Dec 2026 02:26:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796779560;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=Y4f5zrtoKF1yoI/mvGmbrvefZ/mkFbpWAY6RbosqC2U=;
+	b=vBq2zkz7BBnYFSuSeB7GGqPvKGN9tZShwS2vQhZyKfvyMuUhT20Q8rplOuItRE7Qcs7e98
+	AxhCKsxmZ3U8FV3yXWVwYQxDYwc5bOF8fynsgDJYsrIdvAXcYZTSpak/9M4C0k9lAMcIlz
+	6IxPSvnQSfPDffhMzUA5Nlw+QujkmLQ=
+Message-ID: <927306e0-8b25-4fb7-812d-f1d0bb0ea7f6@ixit.cz>
+Date: Wed, 9 Dec 2026 02:25:59 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,75 +60,74 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-12-yosry@kernel.org>
- <sashiko-outbox-257772@kernel.org>
-In-Reply-To: <sashiko-outbox-257772@kernel.org>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 8 Dec 2026 17:16:11 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zMCQf6kJO_nUP7YdHmFb+8sWryoo1HFaREQDpDpYEQptA@mail.gmail.com>
-X-Gm-Features: Aa3M54prSB9CLvB8DNj86Tra5duFRr7IfAru2U86FwFkO8RTeiquHX9f4b-T3xc
-Message-ID: <CAO9r8zMCQf6kJO_nUP7YdHmFb+8sWryoo1HFaREQDpDpYEQptA@mail.gmail.com>
-Subject: Re: [PATCH v4 11/27] KVM: SVM: Only flush the fallback ASID when used
- by a different vCPU
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/10] arm64: dts: qcom: sdm845-shift-axolotl: Enable fuel
+ gauge
 To: sashiko-reviews@lists.linux.dev
-Cc: kvm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org,
+ conor+dt@kernel.org, lee@kernel.org
+References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
+ <20261209-qcom-ported-fuel-gauge-v1-7-44e9c345ec53@ixit.cz>
+ <sashiko-outbox-257799@kernel.org>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <sashiko-outbox-257799@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 8, 2026 at 5:14=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
+On 09/12/2026 02:24, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] KVM: SVM: unconditional cross-CPU cmpxchg on svm_data in
->   svm_vcpu_free()
-> --
->
-> commit 9c862ff899ccbf8005bd2bb186e30ec2580ffed3
-> Author: Yosry Ahmed <yosry@kernel.org>
->
-> KVM: SVM: Only flush the fallback ASID when used by a different vCPU
->
-> This commit tracks the last vCPU that used fallback_asid per pCPU in
-> struct svm_cpu_data so pre_svm_run() only flushes the fallback ASID when
-> a different vCPU uses it, and clears the pointer in svm_vcpu_free().
->
-> > diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-> > index 8fbd05d101db5..90847188c1de9 100644
-> > --- a/arch/x86/kvm/svm/svm.c
-> > +++ b/arch/x86/kvm/svm/svm.c
->
-> [ ... ]
->
-> > @@ -1417,6 +1419,11 @@ static void svm_vcpu_free(struct kvm_vcpu *vcpu)
-> >       svm_vcpu_free_msrpm(svm->msrpm);
-> >
-> >       free_asid(svm->asid);
-> > +
-> > +     for_each_possible_cpu(cpu) {
-> > +             sd =3D per_cpu_ptr(&svm_data, cpu);
-> > +             cmpxchg(&sd->fallback_asid_vcpu, vcpu, NULL);
-> > +     }
-> >  }
->
-> [Severity: Medium]
-> Can this unconditional cmpxchg() loop cause cross-CPU cacheline bouncing
-> against hot VMRUN paths during VM teardown?
->
-> On x86-64, cmpxchg() acquires exclusive ownership of each remote CPU's
-> svm_data cacheline even when the comparison fails.  Tearing down a
-> multi-vCPU VM therefore issues O(vCPUs * possible CPUs) remote RFOs even
-> when fallback_asid was never used.
->
-> Because fallback_asid_vcpu shares a cacheline in struct svm_cpu_data with
-> save_area_pa (read in __svm_vcpu_run()), save_area, and sev_vmcbs, these
-> remote writes invalidate svm_data out of the L1/L2 caches of active pCPUs
-> running other guests.
->
-> Checking READ_ONCE(sd->fallback_asid_vcpu) =3D=3D vcpu before cmpxchg() (=
-or
-> tracking whether the vCPU ever used fallback_asid to skip the loop) and
-> keeping fallback_asid_vcpu out of the svm_data cacheline would avoid this=
-.
+> - [Medium] arm64: dts: qcom: shift-axolotl min voltage exceeds
+>    qcom_fg_gen3 cutoff
 
-I think this is fine, kvm_arch_vcpu_destroy() already has a similar
-loop in the vCPU destruction path. This should be rare.
+Known issue, addressed by [1] which should land before this series and targets 
+stable.
+
+[1] 
+https://lore.kernel.org/r/20261208-sdm845-battery-min-voltage-fixes-v1-2-5146981795fd@ixit.cz
+
+[...]
