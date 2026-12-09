@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811449;
-	b=VrkDgDxfiBSIs/eR4iuJBjYOzfmZtpLdKfOts/3FsgswzylrPbvqbN6YVP5uhjKGjzbi
-	 PnqBOtbxNO3ES8QcG0Kh7j/Ee5NmYMYr6vOjAbPRIaYDCRgymD6MSNkkUOOjAaVlJtcfr
-	 /1taDHPFeIi9UCAR0Fov+jo3Iwcm5aGTC3i9JvWWw4zDfHYg6Q9CSjHcwzY2gNj9Tvvlh
-	 MS8HSKoQQV6LnzrR3hgswGH5hM1LAHOs4l75cWIZcS2TVlFYLIMbQP0k18VihZEE13mxz
-	 EoUPnmmUXZCIocJHzOePY0G+/XIYHZpTPWqUvPqAObEVKzyAJrP/Kphl7MpCik788Lw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811449;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:
-	 X-Spam-Level:X-Spam-Flag;
-	bh=Kh4WpH/x/EFOdqYu43QL/logSrTAMK5qtEs0oo2gvZA=;
-	b=Fnhs7wHmfQizWAfjnFZ5X5s8ViilQ4hMmXnztTsvRJ88LPd1wzodbjn7SUQIL5bZcYkg
-	 3lE66v1SP1Jv37JM9lf0Gm2SD77TncueL0a+jkdBIO3D4cnD2ZiSSUNj0zu6yxzMyr1w3
-	 Rd+0mI+21ryFbpOePmfDem9rdcgmIZeV6lwGYblj7/2cMzjXpOCxz0DkKRyTu43/zAhV0
-	 0JyE7FVCxDM5kBB2QRr9/PapTzj8fRyhQ24LtcuNtY7EyjNdwanIzCepJzNl4DzwGcUkL
-	 lYfmUvrRt8PvR2ixFLHLlO81pFLZtGxGkXXkJ/jzye3SpR/gRZuGX6gW3JE2ndRvyuw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ArtUbk+y;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YI488vgE;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=j1HjlXf5;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="LxuLev/p";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.132
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796811522;
+	b=loz8K0eKNbvsIaTOywXaI7vFnPqXwwK6hWFaKzlCk94oUgxwg+vY8dE3QjtROz3za+92
+	 mGbkemvtWiyChG8a02bMAYETjklzytcjSEJHX/3S3zNQl+ZtoCfjpty+EDKYiXCm11vAF
+	 Oxirt7ZzfG7pgn/UJWj0Sm7XToQYh5mnhOZLPNOw0iFYshOwKvReYoFG8Btx4IXAKpd9Z
+	 ziJw8PHZI3/YgQNL7uuWlsKzJZQVdBAdcaeEYmhzLf4eRwTCPxVzEUUjEwv8VSpM9thHG
+	 wD827Y+XlptHb6DulPcQZ2BJqwSamJCW3w7zlSignUiql4l1E/qYoPAxQwFnfDghMeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811522;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DzE9Nd1AD7azHPddY13UwiFnXEYNI7Ak0IgE/JmX/oE=;
+	b=EL7v/3kvqeMJcScEEml7TjuXhWVZcgFV8a8suirQcV174n+boP8quh0HxoygeiTn7cEx
+	 ODw9LDBSQ2kQY0daBMQwJk00CEqJQRvt5bZPYKqfb6YH0d7Vg5cSwoe8uXcdWpIDX78Ci
+	 2vaVKZxLYzXDNvreDg0IqWbBl6nCZrHF/rrhW761MAF5DIWfmPtG2pO3fgqJpIWFT6KOP
+	 UiQPEmHOZeTEXJyKeoLfXDPcCwetE/Ha5ikRFkuqenxaaLVpkibq7vGNsXwk2c7idrMaa
+	 xVywy+8+YY75bJjMTygaW55hwgUHqZlpmBRarQNjMJmX/z6yb+WCmXX0CLMUCW9uDaA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qnap.com;
+	spf=pass smtp.mailfrom=qnap.com;
+	dkim=pass header.d=qnap.com header.i=@qnap.com header.a=rsa-sha256 header.s=selector1 header.b=sEKA2OF7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.132
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023132.outbound.protection.outlook.com [52.101.127.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF22B606A32D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 10:17:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF22B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97C7606A32D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 10:18:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C97C7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qnap.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qnap.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ArtUbk+y;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YI488vgE;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=j1HjlXf5;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LxuLev/p
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id E8F092284D;
-	Wed,  9 Dec 2026 10:17:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796811447; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Kh4WpH/x/EFOdqYu43QL/logSrTAMK5qtEs0oo2gvZA=;
-	b=ArtUbk+yhxcnDAYMJ723vAsVSaWbsbaqpd8JY2db8YmuuxZ/+/aXF0+DtIrFazywK66nJN
-	axeHMYHnkAS/UXTspb7svxKSwOiEUM/Lr874Ra6ewqYOEGiCJ/rAhQQUHMW4S7dCD8JhzU
-	6dT63AHR5Xv9ToUQkr7t75thZ2er4no=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796811447;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Kh4WpH/x/EFOdqYu43QL/logSrTAMK5qtEs0oo2gvZA=;
-	b=YI488vgEm+agh2NK/5VAAjJ0QseCpplwKcko3Qgo3uvKRlbeY7CPecQ0BPC8gnzy2X4uWi
-	tnk8GYtYs7ciKCDA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796811446; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Kh4WpH/x/EFOdqYu43QL/logSrTAMK5qtEs0oo2gvZA=;
-	b=j1HjlXf5JH8tkNaOeFMl7btbz/OWOrzQpQklaNkgAswSAmfBhyMM2pZjlQU/8Dl8baOZcb
-	mc6dcAQt03aUy94UIDeDE6jhN4ii9Pn8eOoPJi7/ihN0R344VmYNLha98b0Z46s1/CsEuj
-	M0XM+zSevQLTYBz2dme0ZI0/9dR/jo4=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796811446;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Kh4WpH/x/EFOdqYu43QL/logSrTAMK5qtEs0oo2gvZA=;
-	b=LxuLev/pThT7krRuodqmZwOJS7V6bKPIOJuKjcB5R16aZw6Ie0tVLPHVPfni3poNhdRxyi
-	Bn8pRH3r790KEUDA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 79565134AB;
-	Wed,  9 Dec 2026 10:17:26 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id YCz+ErYqGWtMEAAAD6G6ig
-	(envelope-from <hare@suse.de>); Wed, 09 Dec 2026 10:17:26 +0000
-Message-ID: <c71785c5-b31b-4c29-9d95-dca7771f543f@suse.de>
-Date: Wed, 9 Dec 2026 11:17:25 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=qnap.com header.i=@qnap.com header.a=rsa-sha256 header.s=selector1 header.b=sEKA2OF7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LSXGKPYKTYhqWbkAFlJefosnmh9f7MzY/Ci+keZK7WoBNqKUm82TR5X+9+onzWz4bQFsKw4V1r3a0rQi93xi0co1JE+sjlksbTUa4QqMvb7ZJzsbKMe8zDTUqvjiDVx1mrP5NlC1YkG6OeZsHJPhRKY+NZMqJNDpP2uOq3Cl1m1Wlaj9ybwB8TygCaV6m/OiOYt7r+vJ1PFy5Borm3vFC2ZXgNZTaPXK/E2RfpOjSQE3hBCMlp7gd1ZRGfREW0vXtEksaIzmzoE5L9iSTpoaSSdUGKq5/a8++Cs2m2DUo/X0JKfX2/hJNR5kL42Hiwkzl4C/cdDApvZ1AVHG4778sw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DzE9Nd1AD7azHPddY13UwiFnXEYNI7Ak0IgE/JmX/oE=;
+ b=dNJHZWdistuyh5KAVxFFM6BQH3tzVVzUBYHmVnDZZ0aM1CQ9VdDfIg7U/H2ajLE8om5ysOQEuPA+iHd0f1NtNDZT4LnEQiU0zTHCQtvqhyiGTFo8J0Lli4B6Vl1AEcaMXzROIMMpw+r2yAfCv6zBVxdyAuhx3VQ5iCNhU5zmvCLOUM3lLzqnalmfO6nhon4ssT3670VezBI9ha8cFfCUmqgt0cG9Qa/+7SPGWwiPJnZzTbta9xUtK+H8MWNLFXklJAGZfxgGmwN1M+NHe26iM1dWVQ9In61k91F768vjuc8RkbZQjAjceIWxlbZ7F+DEzHXc9kA8dUgkguiuLSyegg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 122.147.219.42) smtp.rcpttodomain=intel.com smtp.mailfrom=qnap.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=qnap.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qnap.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DzE9Nd1AD7azHPddY13UwiFnXEYNI7Ak0IgE/JmX/oE=;
+ b=sEKA2OF73nDd7WsDh7Fn0J/uM3V/+vl5kD+ovMUHTwE7xtdu8jSOdUwi24LjBkh+yHOE+bZd4+qqMKr1d01yGbjoBbfxfhggNP45r9y63od8b9AhHw7qWyPnuLxYHOl4+iQWz2hngGYb3bkESEU6P6Qyw6OUF7f0SL/Yb/Tda8oK7Sa9w7yOh8o/S1rTXr8nrYHeOe1Qxe/AydpWEQIsfvyrCGeXcnaWBqyQyhNQKzINvK0w3A+GNZGfOuMh8pOThixQUg9CdTTbaoBdjo50PXqUaR1BAWyouCl7iseBi9Q5obVk042rk3xrMYJDJzbkhqQQe6NrSRjpT06hLaGlcg==
+Received: from SI6PR03CA0002.apcprd03.prod.outlook.com (2603:1096:4:285::13)
+ by TYZPR04MB7782.apcprd04.prod.outlook.com (2603:1096:405:74::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 10:18:35 +0000
+Received: from OSA0EPF000000CD.apcprd02.prod.outlook.com
+ (2603:1096:4:285:cafe::5a) by SI6PR03CA0002.outlook.office365.com
+ (2603:1096:4:285::13) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
+ Dec 2026 10:18:34 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 122.147.219.42) smtp.mailfrom=qnap.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=qnap.com;
+Received-SPF: Pass (protection.outlook.com: domain of qnap.com designates
+ 122.147.219.42 as permitted sender) receiver=protection.outlook.com;
+ client-ip=122.147.219.42; helo=mail19.qnap.com; pr=C
+Received: from mail19.qnap.com (122.147.219.42) by
+ OSA0EPF000000CD.mail.protection.outlook.com (10.167.240.59) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Wed, 9 Dec 2026 10:18:34 +0000
+Received: from localhost (unknown [172.17.22.73])
+	by mail19.qnap.com (Postfix) with ESMTP id 3F272124;
+	Wed,  9 Dec 2026 18:18:34 +0800 (CST)
+From: Henry Tseng <henrytseng@qnap.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Henry Tseng <henrytseng@qnap.com>,
+	Mathias Nyman <mathias.nyman@intel.com>,
+	linux-usb@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] xhci: skip configure endpoint when dropping endpoints of a disconnected device
+Date: Wed,  9 Dec 2026 18:18:09 +0800
+Message-ID: <20261209101817.17330-1-henrytseng@qnap.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-256218@kernel.org>
+References: <20261208102213.14704-1-henrytseng@qnap.com> <20261208102213.14704-2-henrytseng@qnap.com> <sashiko-outbox-256218@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -106,241 +106,84 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 05/15] nvme-common: Separate out keytype 'psk'
-To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261208-dhchap-keyring-v4-v8-5-78b559207d47@kernel.org>
- <sashiko-outbox-256488@kernel.org>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <sashiko-outbox-256488@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-13.29 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-0.999];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_TWELVE(0.00)[17];
-	ARC_NA(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email,infradead.org:email]
-X-Spam-Score: -13.29
-X-Spam-Level: 
-X-Spam-Flag: NO
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OSA0EPF000000CD:EE_|TYZPR04MB7782:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: 3f1988d7-c545-4892-60ab-08df55ddc85d
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|36860700016|376014|4143699003|11063799006|6133799003|10067099003|22082099003|18002099003|55112099003|261028144727099003|261021121427099003|56012099006|261026121527099003|261102123227099003|261026140227099003|261022105027099003|261009223027099003|261022075727099003;
+X-Microsoft-Antispam-Message-Info:
+	l4OpvYeN0ZHAwQwFk9jZG3Eo+wfREYCrF9uV+MD/AfMVUVSawGVCIqm9Mzl2PORT9b+buEzts7anqUkZmqQJmRFpxExNqaWCVec/J2bQcMlqke2r0bgAPz5JbVUHijFz8aEheGKE6h085BtoU2kgcYGC4vxoaiAMtyaHZbYopPotupGoROcAifz0XDdn4HiZf0dXh1SpSCs+Oq9k0m0JP9663i9+SvXWGCBgtxin9B1OhTP9W1Lc9RU/r8JiJ/CG/h/Py4Fs4y/jOCODspQMq7/JlHWnbFMDgeowZYgMufSVbUn0EaVAQ/TEk9xHm0Sj0+TgulUoqvOAq+G+o8u7a2PmojXlsiGvVCrx15hMciOB64efOCYaBy7eNOr04GxEMPexBT3lOXxZBtbDKtkyBJTdyIsW1foajNv7OmuNryI33oiaqdVTACVGC8zjY9EMPkiYF7PuvAspDZaKVB8H5GnnZ/72FCNIX/r3w10RfbQjcc9pxUV6GaSTJZkpPMCFDnWbgO9sZT2BZ+sT7DJO9jgf3Z9LwpMVpS1DCR3H//KWUPV4jrPYVn/EUKqPrXAoKq00dDCUgnCQspeAwW/LWFakunXVAhU+Px+anqAXLemLSBO5+lHbudvODKfnb9VtrDWnB9ZFHm1/gjSCECSyig4gjjlqjosHEDhcm7RV4mbWuuxpuuTz/nsIgNyf1YNvZhukmUyL/IV0RXPHhug74w==
+X-Forefront-Antispam-Report:
+	CIP:122.147.219.42;CTRY:TW;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail19.qnap.com;PTR:122-147-219-42.static.sparqnet.net;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(36860700016)(376014)(4143699003)(11063799006)(6133799003)(10067099003)(22082099003)(18002099003)(55112099003)(261028144727099003)(261021121427099003)(56012099006)(261026121527099003)(261102123227099003)(261026140227099003)(261022105027099003)(261009223027099003)(261022075727099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	1VeF+cD130wGO39nA3nnQ7sBMAf19q9rxw/LiaYk852SL50lW4NUdWmVU0kOEawBirGb3taZAmt3tvRgx1CmCQyWT1tQUWRg0YmoMDaUjnNvE6tWGiGS44AoequyfzBEVtQ0JhrkEs157n3qWjIjKWxsNVpCsbTOO9mkVGmj2YjGsqZo/C5+KYjhSLo8aEYkYLWj61pgSjpa3qBFcK5ZwUk5yNfcCXMJewaZXlFkUnqpouQuYzwRj/vZ0fXduMPh3529e2Y9DQhJboqeR7rc82lNFvKA1tmdc9XBEqQg+svOimCf1b9lHQy2tYsKs53Ewqh273kwBnKzuCYsHjHPmW94q3jD9sBcSowct9OlVTRwN4zDwT9Nhjp075laMJTH4UPfO2LuZ/IPwAWCPoAdkT2SPuXMcNkrxM87yW0NzwNiwT2prtbDI+LQrqzcmrh6
+X-OriginatorOrg: qnap.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 10:18:34.6403
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3f1988d7-c545-4892-60ab-08df55ddc85d
+X-MS-Exchange-CrossTenant-Id: 6eba8807-6ef0-4e31-890c-a6ecfbb98568
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=6eba8807-6ef0-4e31-890c-a6ecfbb98568;Ip=[122.147.219.42];Helo=[mail19.qnap.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	OSA0EPF000000CD.apcprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR04MB7782
 
-On 12/8/26 1:42 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [High] nvme-common: Kconfig inversion breaks vmlinux link with modular
->    keytype_psk
-> - [High] nvme: missing NVME_KEYTYPE_PSK select in NVME_FABRICS breaks
->    vmlinux link
-> - [High] nvmet: removing NVME_KEYRING select from NVME_TARGET breaks
->    vmlinux link
-> - [Low] nvme-common: MAINTAINERS typo keytype-psk.c and orphaned common
->    files
-> - [Low] nvme-common: unnecessary CRC32 select and unused headers in
->    keytype_psk.c
-> --
-> 
-> commit b8749bfec74772457bea0b029b516b4cf7a0ba04
-> Author: Hannes Reinecke <hare@kernel.org>
-> 
-> nvme-common: Separate out keytype 'psk'
-> 
-> This commit moves the 'psk' keytype definition, lookup, and validation
-> helpers from drivers/nvme/common/keyring.c into a separate
-> drivers/nvme/common/keytype_psk.c module controlled by
-> CONFIG_NVME_KEYTYPE_PSK.
-> 
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index 93abbb315065d..c69ba4d35d7f3 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -20041,7 +20041,6 @@ F:	Documentation/ABI/stable/sysfs-nvme
->>   F:	Documentation/admin-guide/nvme-multipath.rst
->>   F:	Documentation/fault-injection/nvme-fault-injection.rst
->>   F:	Documentation/nvme/
->> -F:	drivers/nvme/common/
->>   F:	drivers/nvme/host/
->>   F:	include/linux/nvme-*.h
->>   F:	include/linux/nvme.h
->> @@ -20051,10 +20050,14 @@ NVM EXPRESS FABRICS AUTHENTICATION
->>   M:	Hannes Reinecke <hare@suse.de>
->>   L:	linux-nvme@lists.infradead.org
->>   S:	Supported
->> +F:	drivers/nvme/common/auth.c
->> +F:	drivers/nvme/common/keyring.c
->> +F:	drivers/nvme/common/keytype-psk.c
->>   F:	drivers/nvme/host/auth.c
->>   F:	drivers/nvme/target/auth.c
->>   F:	drivers/nvme/target/fabrics-cmd-auth.c
->>   F:	include/linux/nvme-auth.h
->> +F:	include/linux/nvme-keyring.h
+On Tue, 08 Dec 2026 10:42:23 +0000, sashiko-bot@kernel.org wrote:
+> > xhci_check_bandwidth() already returns -ENODEV without issuing the
+> > command when the host is dying or being removed. Do the same when the
+> > device is in USB_STATE_NOTATTACHED, which usb_disconnect() sets on the
+> > device and all its children before their endpoints are dropped. The
+> > caller runs xhci_reset_bandwidth() on -ENODEV, and the rings of the
+> > dropped endpoints are freed by xhci_free_virt_device() after disable
+> > slot.
 > 
 > [Severity: Low]
-> There is a typo in drivers/nvme/common/keytype-psk.c (the file created is
-> drivers/nvme/common/keytype_psk.c with an underscore), which breaks
-> scripts/get_maintainer.pl --self-test.
+> Is the commit message accurate about xhci_reset_bandwidth() running on the
+> disconnect path?
 > 
-> Removing F: drivers/nvme/common/ without matching the remaining files also
-> orphans Kconfig, Makefile, .kunitconfig, and tests/auth_kunit.c under
-> drivers/nvme/common/.
+> usb_disconnect() calls usb_disable_device_endpoints() ->
+> usb_hcd_alloc_bandwidth(dev, NULL, NULL, NULL).  In that !new_config &&
+> !cur_alt branch, usb_hcd_alloc_bandwidth() ignores the return value of
+> check_bandwidth() and returns 0 without calling reset_bandwidth(), so
+> drop_flags stay in virt_dev->in_ctx until xhci_free_virt_device() frees
+> it.
 > 
-Will be fixed up in the next round.
 
->> diff --git a/drivers/nvme/common/Kconfig b/drivers/nvme/common/Kconfig
->> index f1639db65fd38..6c93ecd984ba4 100644
->> --- a/drivers/nvme/common/Kconfig
->> +++ b/drivers/nvme/common/Kconfig
->> @@ -4,6 +4,12 @@ config NVME_KEYRING
->>          tristate
->>          select KEYS
->>   
->> +config NVME_KEYTYPE_PSK
->> +       tristate
->> +       select KEYS
->> +       select CRC32
->> +       select NVME_KEYRING
->> +
-> 
+Right. After reading usb_hcd_alloc_bandwidth(), the disconnect path is a
+special case. When the configuration is being removed, it ignores the
+return value of check_bandwidth() and does not call reset_bandwidth().
+The sentence in the commit message was based on the comment above
+xhci_check_bandwidth(), which doesn't hold for this path. I'll fix it in
+v3.
+
 > [Severity: High]
-> Does this select direction allow CONFIG_NVME_KEYRING=y with
-> CONFIG_NVME_KEYTYPE_PSK=m, breaking the vmlinux link?
+> Can returning -ENODEV here defer ep->stream_info teardown to
+> xhci_free_dev() and call dma_free_coherent() in atomic context?
 > 
-> nvme_tls_psk_default() in drivers/nvme/common/keyring.c calls
-> nvme_tls_psk_lookup() under IS_ENABLED(CONFIG_NVME_KEYTYPE_PSK), while
-> keytype_psk.c calls no symbols from keyring.c.
+> Skipping the rest of xhci_check_bandwidth() bypasses the unlocked
+> xhci_check_bw_drop_ep_streams() cleanup, and xhci_reset_bandwidth() does
+> not free stream_info either.  If a device with bulk streams is
+> disconnected while usb_set_interface() is running, stream_info stays
+> attached until xhci_free_dev():
 > 
-> With CONFIG_BLK_DEV_NVME=y, CONFIG_NVME_HOST_AUTH=y (forcing
-> CONFIG_NVME_KEYRING=y), CONFIG_NVME_TCP=m, and CONFIG_NVME_TCP_TLS=y,
-> CONFIG_NVME_KEYTYPE_PSK evaluates to m.  Built-in keyring.o then fails
-> to link vmlinux with an undefined reference to nvme_tls_psk_lookup().
-> 
-> [ ... ]
-> 
-Kconfig selection will be fixed in the next round.
 
->> diff --git a/drivers/nvme/common/keytype_psk.c b/drivers/nvme/common/keytype_psk.c
->> new file mode 100644
->> index 0000000000000..71c48409e8027
->> --- /dev/null
->> +++ b/drivers/nvme/common/keytype_psk.c
->> @@ -0,0 +1,124 @@
->> +// SPDX-License-Identifier: GPL-2.0
->> +/*
->> + * Copyright (c) 2023 Hannes Reinecke, SUSE Labs
->> + */
->> +
->> +#include <linux/module.h>
->> +#include <linux/crc32.h>
->> +#include <linux/base64.h>
->> +#include <linux/unaligned.h>
->> +#include <linux/seq_file.h>
->> +#include <linux/key-type.h>
->> +#include <keys/user-type.h>
->> +#include <linux/nvme.h>
->> +#include <linux/nvme-tcp.h>
->> +#include <linux/nvme-keyring.h>
-> 
-> [Severity: Low]
-> keytype_psk.c does not use linux/crc32.h, linux/base64.h,
-> linux/unaligned.h, linux/seq_file.h, or linux/nvme-tcp.h.  Similarly,
-> config NVME_KEYTYPE_PSK in drivers/nvme/common/Kconfig selects CRC32
-> unnecessarily, pulling it into NVMe target-only TLS builds.
-> 
-Will be fixed with the next round.
+This is not specific to this patch. xhci_free_dev() already frees
+stream_info under xhci->lock when it is still set at that point. On the
+disconnect path that can happen without this patch, for example when
+xhci_alloc_command() fails in xhci_check_bandwidth().
 
-> [ ... ]
-> 
->> diff --git a/drivers/nvme/host/Kconfig b/drivers/nvme/host/Kconfig
->> index 31974c7dd20c9..b9efd66cec99c 100644
->> --- a/drivers/nvme/host/Kconfig
->> +++ b/drivers/nvme/host/Kconfig
->> @@ -103,6 +103,7 @@ config NVME_TCP_TLS
->>   	select NET_HANDSHAKE
->>   	select KEYS
->>   	select TLS
->> +	select NVME_KEYTYPE_PSK
->>   	help
->>   	  Enables TLS encryption for NVMe TCP using the netlink handshake API.
-> 
-> [Severity: High]
-> Can built-in fabrics.o fail to link against nvme_tls_psk_validate_key()
-> when CONFIG_NVME_FABRICS=y and CONFIG_NVME_TCP=m?
-> 
-> Because NVME_TCP_TLS is a bool depending on tristate NVME_TCP, selecting
-> NVME_KEYTYPE_PSK here evaluates to m when CONFIG_NVME_TCP=m and
-> CONFIG_NVME_TCP_TLS=y.
-> 
-> config NVME_FABRICS still selects NVME_KEYRING if NVME_TCP_TLS, not
-> NVME_KEYTYPE_PSK.  When CONFIG_NVME_FABRICS=y (for example via
-> CONFIG_NVME_RDMA=y), nvmf_parse_key() in built-in fabrics.o references
-> modular nvme_tls_psk_validate_key() and breaks the vmlinux link.
-> 
-Kconfig selection will be fixed with the next round.
+Should this be handled in a separate patch? I don't have a clear idea
+yet of how it should be fixed.
 
->> diff --git a/drivers/nvme/target/Kconfig b/drivers/nvme/target/Kconfig
->> index 69bde270115e2..0346c1b0b4254 100644
->> --- a/drivers/nvme/target/Kconfig
->> +++ b/drivers/nvme/target/Kconfig
->> @@ -4,7 +4,6 @@ config NVME_TARGET
->>   	tristate "NVMe Target support"
->>   	depends on BLOCK
->>   	select CONFIGFS_FS
->> -	select NVME_KEYRING if NVME_TARGET_TCP_TLS
->>   	select KEYS if NVME_TARGET_TCP_TLS
->>   	select SGL_ALLOC
->>   	help
->> @@ -99,6 +98,7 @@ config NVME_TARGET_TCP_TLS
->>   	depends on NVME_TARGET_TCP
->>   	select NET_HANDSHAKE
->>   	select TLS
->> +	select NVME_KEYTYPE_PSK
->>   	help
->>   	  Enables TLS encryption for the NVMe TCP target using the netlink handshake API.
-> 
-> [Severity: High]
-> Does removing select NVME_KEYRING from NVME_TARGET break the vmlinux link
-> when CONFIG_NVME_TARGET=y, CONFIG_NVME_TARGET_TCP=m, and
-> CONFIG_NVME_TARGET_TCP_TLS=y?
-> 
-> Because NVME_TARGET_TCP_TLS depends on tristate NVME_TARGET_TCP,
-> selecting NVME_KEYTYPE_PSK here leaves both CONFIG_NVME_KEYTYPE_PSK and
-> CONFIG_NVME_KEYRING as m.
-> 
-> Built-in nvmet then fails to link vmlinux with undefined references to
-> nvme_keyring_id() in nvmet_ports_make() (and nvme_tls_psk_refresh() in
-> nvmet_auth_insert_psk() when CONFIG_NVME_TARGET_AUTH=y).
-> 
-Kconfig selection will be fixed with the next round.
+I'll wait for further review before sending v3.
 
-Cheers,
-
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Thanks,
+Henry
