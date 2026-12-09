@@ -1,54 +1,185 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.121
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796788404;
-	b=PQMKQjaAAyJFtJUMaWXtJ4ZLFkv3irXpYNrlSNnfPSW60HnIGVgzqXI49JqGUBPMwMGr
-	 hogyL8oG3YOSzE7jhRYpDxYdoUarqRpM0CaddbxcMKm+CEUzxTd4SEVeYc2J7QQxqZ0jA
-	 6zb1i2fI6aXbDneCrRDpNM7cocrNZWm0R3cEFV+9Igtg31RSq1wOxBZ2pVntZGhPDxHcs
-	 I0wwGlY26wqh6Zns51k1rNjTwLIi+m26nUD5nQEr4VKqV3h0Za/Pvl92Ye8oGpvYGhYkh
-	 HJC5zKCDNgivp3fDPp55yP/JcOd8RvArYniWClin38Kpj+8f9t32xyGzX7+RWuCwvLg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796788404;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=ITwyQrdCYRlmy6em2hp44/uyy3npFbKsqJ1GXL5Np4Y=;
-	b=43Sst00QIlrKFsWG0y86yQIs1NVekjQ5KPxKDdv2N+0Nlk/ll3KGpxHFwsK9yFdxq+7V
-	 vmtn9a+JgG29XkHWAKD5Rw/yqCmkGUhedEBhQb1BTOBJnwIRMS3WUc8ZEjII8NI1OagYn
-	 pAslN/vp/uz0/JAcbtjFpurXTE70dq/KJ5M4Iryz5pF0vJtRy9RxyUbRueVB6nh/ia2NH
-	 sAjQRPLKHk9iY3zlcCNL8kjmOovAMG8HhOm1/vggoNAMwid840mDlTaw3mDUNfu6aUEmd
-	 bW+3UoWXs6k1aWRtons7R9tY1vq5YA25kCP0abEGjI9L4PX4gEwvzntW9qOJTNyB5Yg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C7nPgj7q;
-	arc=none smtp.remote-ip=95.215.58.121
-Received: from mta1.migadu.com (out-121.mta1.migadu.com [95.215.58.121])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796790556;
+	b=ipe5WRD0wN5gHye3Z/bIFhTl9tutbPncxnAYHy/+DvvIDgOsSjQ64/0T+Tg9nvgtbBF2
+	 seuwuPW9G8uV3NU0YfbzVFT+WCWEbpUhiNl5Gu4+JPVmnqAjGRaNkp5s53Ux2O7ZcT79y
+	 ImxHiNXZUnCm++CkesCLRhsSU6S1mHTE6royXfvmbmBScrfioxXnS2/PDyZTjqn8hsSQN
+	 9s7oUya0GXxRbRbf9VvMP5IkIzg/Rsyxx7ktazoAqAxINRny4CDn9WIamfKoxmxK+ZuM4
+	 NlXVpHLugsaA77Y8GvK9BMn/ywPvZwPjHippqUUKJPKHRaC4RHeF/W8Cy+lWy5LFUKw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796790556;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=vTAbAqpBNhYGH2yNMFE+p9xKeoGbflosjolwiQPwh5E=;
+	b=YEotcLTCp+Rg/yykbvzukbrx0ghs00MLDUeTWqaMfmu6QndegQmtVK/yB9lpTaMs5mWf
+	 QBT8JVQb6lb4c6u+H5VwFayGgY2BN8JOAXtRIO9aJMXQ9M8U9xhHkaZQvvs8siEFrkDIu
+	 LTuAwx43U1zALWC1bY9yO5sNrRERly+R4Du2Gjc9gaZQJiIXNM7kH8eFQDvXixtyMlB95
+	 +nM21qxx8KSUEhLHDUJFZNQo7zjKSRn6MVH9RfX7iLgbS4uiK2FkZpNy/wmylLWExVC8E
+	 csePVfuuwYjz17rmbomDgsL9f4RNTUblYSEEejdDL8FmAZrUcFq/fODZkISMlAAkBjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RB+qDGXu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61483606A31D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 03:53:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61483606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FE1606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 04:29:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73FE1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C7nPgj7q
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=cYwmS0t3wfyt/g65EPt9X+U+6+SbxrKK6LmKK4es2LE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796788401; v=1; x=1797393201;
- b=C7nPgj7qsYyyb6/kvRr6OwLSQ59NAKyYoz87OZDpGuwQlPs5kNT3ZZThc2xKJfapzrQQuaVM
- kWn5/XUmYcTfVE72Qi8tJHEKf6H2ZqPBnuzW3BTNqFpIFW6wdZGdxd2EcROiD8vg4i665dmZ3Z/
- A33bw+E/leaukUeGXJ6QfS5I=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id d1540771c12ec1f5;
-	Wed, 09 Dec 2026 03:53:21 +0000
-X-Mizu-Trace-ID: d1540771c12ec1f5
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RB+qDGXu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796790557; x=1828326557;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=vTAbAqpBNhYGH2yNMFE+p9xKeoGbflosjolwiQPwh5E=;
+  b=RB+qDGXuUShPqeezJxwoEPDAba6TO2bemcjgwEN5Me8fCX7lYxrgxhtX
+   /jI13BjL+GK+nw7lYhKZeUDByBcDQWG7NtNVFlzqAVFazC1ibBaiAmn9r
+   VTZlH2lSoj+b99m3kW2cOLZRF7ZuI2lqSF+pZCMkvJ8gbBJ4AYKWNScJz
+   l8NmQrRK5qSnatjSX5jzQxaOE0lryFxgK9l8HZHGpKzAwPvX+G9roiwEa
+   48KgOXicLQQyMeONe2Z+Oj/2s88jZJ7qmUZp5EtxfIzwCZzSHwqOnQspo
+   chFTxeT8MqWhl8K3RD5uiXoVYNtyn7F3h8DFiOrBjQ/lpSg3DTDgGwfeG
+   w==;
+X-CSE-ConnectionGUID: N7Gf1ijXSn6Ea00BeXza+Q==
+X-CSE-MsgGUID: WKig4jl3Sim51wLLK0bkLw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5760564"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5760564"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 20:29:17 -0800
+X-CSE-ConnectionGUID: q/ZY8eXZQ4C6Yz3Cbv0Z2g==
+X-CSE-MsgGUID: 1vieOiWYQy26zQtRFtmnFQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15667481"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by orviesa009.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 20:29:14 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 20:29:14 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 20:29:14 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.16)
+ by edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 20:29:15 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RylCvbg2AFjNmgXITNi6s6EYhN3ARR6wXlyNVdjAFzKkulJrnchOjlP8EOp9qpTGDd0AgnL1peRobo8StwPPTabRxoTWFTvUpGnF9g3GHgFl0DmUJRh9yYrxMeQrY6ykB0rm0LkQo8N1znYQ0+oCav0yGdDDiQkTS/JhLiluHp/O7uI/bk2b9kxZFd2kOtxDUEiasZcpRQNUC/ohTnSQysRL/uUwToR3CV4ohcFOiE0Yhm6Si83K5T52przZoezFR6UksslMJyrcGdT1uBJyI8phmm88wn622vxS4RsaYuZAynPl8+r6adYMMt41EABPv30auveSvwEGt3OV3G9Ang==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=vTAbAqpBNhYGH2yNMFE+p9xKeoGbflosjolwiQPwh5E=;
+ b=muIZ4ejDpz6Orvu93DTNi8CbILlDQm7RjhhXMOShpXYvXpn5LITBJNqFXdOsYoLPQCl6AZv5Ga1PXbWuEBtT8t0KmACLJbzUYQrlOF/Nsn92jwpP7f1fyUiI+KdvGyHZjzrsS9tS7ETS5+3/296veJ6WEBm7wkZ3jJ2cbXQdOLxuhJ7lFE/OGd0/ojtVT2alEGZhUGxQYj09MYM40uuTXYLbJpdspkpp6WltH6IHUTIcM9lWSoXI+bv9hGG/Rke7+xZfSSyua5f12C5U606Sm9CLuAuJjqEUbYSHEFhdovuojCJzIiyeP0V8Nl9rZB94ztzeDi6YIT54BSDDY7fn8w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from DS4PPFE901A304F.namprd11.prod.outlook.com
+ (2603:10b6:f:fc02::5b) by LV3PR11MB8508.namprd11.prod.outlook.com
+ (2603:10b6:408:1b4::8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 04:29:04 +0000
+Received: from DS4PPFE901A304F.namprd11.prod.outlook.com
+ ([fe80::5359:a576:4e49:cef4]) by DS4PPFE901A304F.namprd11.prod.outlook.com
+ ([fe80::5359:a576:4e49:cef4%5]) with mapi id 15.21.0688.011; Wed, 9 Dec 2026
+ 04:29:04 +0000
+From: "Kandpal, Suraj" <suraj.kandpal@intel.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+	"intel-gfx@lists.freedesktop.org" <intel-gfx@lists.freedesktop.org>,
+	"intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>
+CC: "Nautiyal, Ankit K" <ankit.k.nautiyal@intel.com>
+Subject: RE: [PATCH v3 15/17] drm/i915/dp: Apply link training fallback to the
+ whole tile group
+Thread-Topic: [PATCH v3 15/17] drm/i915/dp: Apply link training fallback to
+ the whole tile group
+Thread-Index: AQHdh4i5Vk0MlQDXkEuRUs/fQulGQLdUCtSAgAAQ3TA=
+Date: Wed, 9 Dec 2026 04:29:04 +0000
+Message-ID: <DS4PPFE901A304F69A9E568FF4DB92742FBE3552@DS4PPFE901A304F.namprd11.prod.outlook.com>
+References: <20261209025429.2998691-1-suraj.kandpal@intel.com>
+ <20261209025429.2998691-16-suraj.kandpal@intel.com>
+ <sashiko-outbox-257973@kernel.org>
+In-Reply-To: <sashiko-outbox-257973@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DS4PPFE901A304F:EE_|LV3PR11MB8508:EE_
+x-ms-office365-filtering-correlation-id: dfc01944-bab4-4a70-c8e0-08df55acf523
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|11063799006|4143699003|6133799003|261009223027099003|3023799007|38070700021|18002099003|22082099003|261021121427099003|261026121527099003|56012099006|261102123227099003|261028144727099003|261022105027099003|261026140227099003|10067099003|261022075727099003;
+x-microsoft-antispam-message-info: hy5KuWBtcyERmSVtwmxGGvKeuLrBkjAm+1k2izmxHrEEF33e/HowOLvpLHH22GfPZhSyHKkAbgiugAI6O2PunKdNSLPiJ/8V3OC8+HO96TFDfJadIPlD7oea8Sy9vuLrLqW4QhQQgYYX/VwlHYH+LHL5s2nmKNRAhKfdq+BeXNCRimg+mIBEXFtZTwDbx8OgH7MTGylW7RNQ/ndUkG54e7AwjKeuKqSLxYXWRtY/++HGkk2oyuOG1HuYmRMIxrFzVPi8uLpUmzBz6ytvJ84lRFiHHj1ZzCGBFBwfBL9KDRNU5CxNUCpZocMOXv3PzBhOC216PYxq8s8Tlk8W5OFufrm6J+vX8sXbnoSUBi+QNNohGP8FGY74U78bhwdDHN+YWQm7nsb1umnQViOiTPe6D4H6ObPNZjXEF3UGkR8E/mpviVP+Vm3vlYai943TTesiWM0pGfblPRboZ7k5Obv/b97f7azTyGSg+Skdtrr2EQXzQ7uu1nVmOfnEF+Z97J+abChA9tt6eH4tLKFOACVb/059ya3J131oRAmTWwhuUnICib6B1xPB+MEXeVSgcfUD6m2zlJ5bs1TFXPC/xzlS+EaOyYtuPDPItjQZ9VSmXx/PK2wHEgmlB20sRowJb2o98vxfQvZ+bjyibcPRo7t9BBTA+ofVCMyg6wSUOawINJI=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPFE901A304F.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(6133799003)(261009223027099003)(3023799007)(38070700021)(18002099003)(22082099003)(261021121427099003)(261026121527099003)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261026140227099003)(10067099003)(261022075727099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?YmRyc3N2R3BSSi9BNUpEbXdYU05wM08rTGptVjZQNkxFZ0RhV2pOcXdwNTJt?=
+ =?utf-8?B?aStydlBUSXF3RkdxbkJ1OXpxSU9xTUhtTm5NSE5RR0pGQ1ZwU2JSY2RjdElX?=
+ =?utf-8?B?enBpbVZvY25oemtmaWV2WjFsaXdXcjcyMDZIRHVVMmRuaDZKZWJmMmF4elRO?=
+ =?utf-8?B?NVl5bHozRUtzZXNEWEs0TnB6V0Q1ckpjLy9YdHpZaENFamhraUhmS3NIU2tL?=
+ =?utf-8?B?SHgwRFVrNnNKUkk5c2lCRW5GdWdYZ1lIT1NKcDlrSTlwZCtSNXV4YkIzMXly?=
+ =?utf-8?B?eGRQaVF3dnMzdVJDaUo2ZnBucmd0ZmVxazlkTWRNQnNvenRBSjlDMWtTTzhC?=
+ =?utf-8?B?RDQveHMvcFhucmRYUkYxdThpRW9DTkUvSFhUY05veUVyYWQ1Y1FISHowZDFV?=
+ =?utf-8?B?c2ZLSDlZVERhWWo5eHZ0QWpLejYwWnNJa3p4cHBsL0dlaFRNa0NCeGFMbnVN?=
+ =?utf-8?B?M09ma3VzT0I0L1Jlbnp1N2pPaU40RjFJUk0rTkRMY2lyVUJzZ1BNMy80QkNB?=
+ =?utf-8?B?R2RXQXBhLzdNaml2RTM1ZVlyMi9RT2NjaytSRTRXWHBjL2VpemVjY0ZOdmVa?=
+ =?utf-8?B?Tkw3aWE2UzBtLzR1bWtPOUdkdEczSFMvVXYvTHhva3V5MTZYckE1YlZ0cjlh?=
+ =?utf-8?B?dHEyNEszb3hXTVFGaVZpdmRTTXoxbHFGQndNeVRyT0IzWDRaWUgwOTFuY3JU?=
+ =?utf-8?B?MnQ3a2J4NC9rKzZuZjcrckRQUlJ5V1NOaklmNXduZks3Yzc1cjZ1ODhENUtT?=
+ =?utf-8?B?M1FGa1JldTFyN0ZjZ1kwZzhrQ08zanh4QUJydndYRVpkTXZsZ0ZqT2tSUzF6?=
+ =?utf-8?B?VlFDV2JKYjhUUjVneHNQVmZXRCs0OXA0MkRvMzNEUjFORUxWaERIS0tRK2s2?=
+ =?utf-8?B?T0tOa0NRK2NwdSs1WGdHaTZnUVV1Yi90djFuek15a0l6Z3JKYmllY093RHAv?=
+ =?utf-8?B?YlNVVUVNRElZcDN4TU45eGpsWE1NamlKaTZhVkhWcDhHc1RUaGVDRjJTbjZn?=
+ =?utf-8?B?YllhSjdxb1NaSkZYT3RCSys3b0pwSEdZL2dHSHI1MkhLSHQ3bHNLL0NlWFRy?=
+ =?utf-8?B?bnBuTjJNOWJIWmt0SEl0dU1xSys3S3NsQzRJT0xxa2JTV3ZVOEhsMjg4eFhn?=
+ =?utf-8?B?bXlWUjRYYzAzaVhSeVV4OG5nbi9STXFoMnAwa3o1TVBQSVdKbEJiYkdwU1RG?=
+ =?utf-8?B?SzlMZU9YNnBoUDBwNDRpNWtlOWlZczFtVjBsUEQva1ZULzd5ZWE3UUgvVU5C?=
+ =?utf-8?B?RmM5Z2ZSTHFxdXhTSVEvWnp4Z00rS2FmczF6TDhiMElxVnB4dm94YkpnN2xq?=
+ =?utf-8?B?bllsN2tOVXFQaUlLN2gyNW5ZVjdwVmQvWWo3V1RDZGQ3U053L1JRQ2lKbVBT?=
+ =?utf-8?B?UkRmOWdnMlZGSDZGVUQ5aGRPQ2FBTGtHbTYxZXh5UjNXZU14Y3NrMUJvNlFB?=
+ =?utf-8?B?QTh1MnJDaWpUVTVWNm1yV2VCbnRPK2Zwd1ZMTGp4NGo3K0d1a0ZTMmc1ei9p?=
+ =?utf-8?B?NUNQc2NXR3FNakpubnEwRmNyUXY1L3dRaFBFdFVITGs1b21GWkVuYnloYXFo?=
+ =?utf-8?B?cjlGTmF6cW8xYW9kc3pldnVsMFNnWlJyZ3l6WCtDVE5rYVVWMURNRGdycFRv?=
+ =?utf-8?B?SitJK0Npbkp2eFd6TzBWbjVkdDI2cXpuZGNiYUhhaExyd1F0aGF3TEZ3Vmhs?=
+ =?utf-8?B?VEUvZ2t3eHVIZE4zVlBmZUZwKzhPTGdNKyt5dC9XZlZVYUtwbDl6WDVLM1lM?=
+ =?utf-8?B?T081MEVWK1dwZzh1WDhsT3U1NmZSbGdXeDB0L25zRlJ0SG1LRnhLdmtnMTRj?=
+ =?utf-8?B?WVRjRzJwMkNpdTBvSzhNMkJvdHBncHhVQVNHRDVLL2M1bHhHUUNwam9XVnEx?=
+ =?utf-8?B?SlNFVDdXemNzRkdFQ1NSRzFiUzRuTVV3NVBlRWRUQ0hzM0VSVVZpeUsvZ1U3?=
+ =?utf-8?B?S01hSENVN09Ka1VZOGVjQ29TcTc0SURxWkJ0M3UzM0hXN3JvWUpyWlBMaUxM?=
+ =?utf-8?B?L3FweXdydXRQdUx4VWQzczhGYTZkK1hPZkxOWEwxemJiOHpDR0Y4aHRZZHZO?=
+ =?utf-8?B?Q1R6YmRyL1BYdWZYZysxSmdQSlltRFNLOFV0ZVVaK3hmVmF5WEZRcGQ1SnJC?=
+ =?utf-8?B?MmhhNS8yZVh1VmRZN0hXMnZsc3RCY2QxY0tpV2VZUzRLbkIyU3JkMUwrYUd0?=
+ =?utf-8?B?c2ptUUdtUmZIdm1SSFpGcmt4bXUwWjZjdFRMRHA5MXd6a0IrN0lXazZrTjVy?=
+ =?utf-8?B?VVVib2tPT0VzbTVzZFkyS3Jvc2VBNG9uR09GRWdSSi9uYTBvTjFBQkZlQldi?=
+ =?utf-8?B?THNnZ3ZWWDJFU3BKczBLdkdObVk2Q3FucitOWmk1Mk5TQ3Mzei9wdz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -57,225 +188,172 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 3/3] s390: Re-enable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <sashiko-outbox-257885@kernel.org>
-Date: Wed, 9 Dec 2026 11:53:05 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Luiz Capitulino <luizcap@redhat.com>,
- "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org,
- linux-s390@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <FDFB8B59-A65B-43F4-872F-3E8958F0C5CF@linux.dev>
-References: <20261208133219.1559914-1-hca@linux.ibm.com>
- <20261208133219.1559914-4-hca@linux.ibm.com>
- <sashiko-outbox-257885@kernel.org>
-To: sashiko-reviews@lists.linux.dev,
- Heiko Carstens <hca@linux.ibm.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+X-Exchange-RoutingPolicyChecked: GxCdf2u2S1U4YbSNpE7RkrXAojYAWywmprTfiIYgLbLvuU00NGhX4izXUkMjxZtM08EQydureqdO3+Lvi9V+vkoXGJoGFzfeLjwmp7RAhG9qMLkR6EgFOSyhN9VHn6LF4eZmrtzjXbN9qEped0QdnG10Kw5LSTgJWbNXcdOf8XTctHAxnir2l+YuOxMtccJtesQ03jahm01gC+MFNaGXZvCQlrFzIw3J+VTGlco8v+mT+QrOgTd8Fa5B4RlT3OSj6oeUP+HVI+hdKYQhwp35q2SFOcBhKZSFIhWe7shrbT1tEtMv/uxMI5s5DXavU3QWboMyujb/LIizz+Smf3Mh6A==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DS4PPFE901A304F.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: dfc01944-bab4-4a70-c8e0-08df55acf523
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 04:29:04.5319
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: CSDGWpZWGnUP2dob/LnHQPWKxMAmF38vId1800MOlII4GFOiDXVSyX0iMlp9N1YwNz1jCATSdppvwsoAjktX/w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR11MB8508
+X-OriginatorOrg: intel.com
 
-
-
-> On Dec 9, 2026, at 10:27, sashiko-bot@kernel.org wrote:
->=20
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] s390: vmemmap_populate() lacks pre-HVO support, corrupting =
-2GB
->  bootmem pages
-> - [High] s390/mm: vmemmap_wrprotect_hvo() bypasses
->  arch_vmemmap_replace_pte()
-> - [Medium] s390/mm: redundant flush_tlb_kernel_range() calls in HVO
->  paths
-> --
->=20
-> commit 6f1f6e7b3aad2eea76b41d6024c1d3f3266d832d
-> Author: Heiko Carstens <hca@linux.ibm.com>
->=20
-> s390: Re-enable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
->=20
-> This commit implements arch_vmemmap_replace_pte() and
-> arch_vmemmap_replace_pmd() on s390 using ptep_replace_kernel() and
-> pmdp_replace_kernel(), and re-enables =
-ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP.
->=20
->> diff --git a/arch/s390/Kconfig b/arch/s390/Kconfig
->> index 7138d923d86f8..50969070609d5 100644
->> --- a/arch/s390/Kconfig
->> +++ b/arch/s390/Kconfig
->> @@ -167,6 +167,7 @@ config S390
->> 	select ARCH_WANT_IRQS_OFF_ACTIVATE_MM
->> 	select ARCH_WANT_KERNEL_PMD_MKWRITE
->> 	select ARCH_WANT_LD_ORPHAN_WARN
->> + 	select ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
->> 	select ARCH_WANTS_THP_SWAP
->> 	select BUILDTIME_TABLE_SORT
->> 	select CLONE_BACKWARDS2
->=20
-> [Severity: High]
-> Can enabling ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP corrupt 2GB bootmem
-> hugepage struct pages because s390's vmemmap_populate() does not =
-support
-> section-based pre-HVO?
-
-I'm not sure if s390 could use section-based vmemmap optimization =
-infrastructure.
-if not, we have two options to enable HVO.
-
-  1) Use folio-based vmemmap optimization and disable HVO during vmemmap =
-population.
-     Please refer to:
-
-     =
-https://lore.kernel.org/all/20261201150801.2239894-7-jthoughton@google.com=
-/
-     =
-https://patch.msgid.link/20261107043122.25650-4-songmuchun@bytedance.com
-
-  2) Convert s390 to use generic vmemmap_populate_hugepages(). Please =
-refer to:
-
-     =
-https://lore.kernel.org/all/20261205032627.4745-8-songmuchun@bytedance.com=
-/
-
-I'm more inclined toward the second option, if we can pull it off.
-
->=20
-> With 2GB bootmem hugepages and HVO enabled on an EDAT2 system,
-> hugetlb_bootmem_alloc() marks the 16 sections with
-> section_set_compound_order_range() before sparse_init().
->=20
-> s390's vmemmap_populate() -> modify_pmd_table() ignores
-> section_vmemmap_optimizable() and maps 32 unshared 1MB leaf PMDs =
-instead
-> of 4KB PTEs pointing to vmemmap_shared_tail_page().
->=20
-> gather_bootmem_prealloc_node() still marks the folio optimized, so
-> prep_and_add_bootmem_folios() skips tail initialization and calls
-> vmemmap_wrprotect_hvo().  There, virt_to_kpte() -> pmd_deref() returns
-> the 1MB struct page frame address for a leaf PMD.
->=20
-> ptep_set_wrprotect() then interprets struct page bytes as PTEs,
-> corrupting struct page memory in-place and issuing IPTE on a data
-> address.
->=20
-> Tail struct pages beyond the first 64 also stay zeroed and
-> uninitialized, and sparse_metadata_init_nid() accounts only 1 boot
-> vmemmap page instead of 8192, leaking about 32MB if the folio is later
-> restored.
->=20
-> [Severity: High]
-> Does vmemmap_wrprotect_hvo() still violate s390 kernel page table =
-update
-> rules even when vmemmap is mapped with 4KB PTEs?
->=20
-> For bootmem gigantic hugepages, __hugetlb_vmemmap_optimize_folios()
-> calls vmemmap_wrprotect_hvo(), which was not converted to
-
-I deleted that function a while ago. It looks like you're not working =
-off
-the latest codebase.
-
-> arch_vmemmap_replace_pte():
->=20
-> mm/sparse-vmemmap.c:vmemmap_wrprotect_hvo() {
->    ...
-> 	for (maddr =3D addr + headsize; maddr < end; maddr +=3D =
-PAGE_SIZE) {
-> 		pte =3D virt_to_kpte(maddr);
-> 		ptep_set_wrprotect(&init_mm, maddr, pte);
-> 	}
-> }
->=20
-> On s390, ptep_set_wrprotect() calls ptep_xchg_lazy() ->
-> ptep_flush_lazy().  On one CPU, it modifies active init_mm PTEs via
-> plain set_pte() stores and sets init_mm.context.flush_mm, which is =
-never
-> flushed since flush_tlb_all() is a no-op, leaving stale writable TLBs.
->=20
-> On SMP, ptep_flush_lazy() calls ptep_ipte_global() before set_pte()
-> restores the entry, creating a transient invalid-PTE window where
-> concurrent CPUs accessing the vmemmap can fault.  Should
-> vmemmap_wrprotect_hvo() use arch_vmemmap_replace_pte() instead?
->=20
->> diff --git a/arch/s390/include/asm/pgtable.h =
-b/arch/s390/include/asm/pgtable.h
->> index a4ad6eb361d3b..bb833908890a5 100644
->> --- a/arch/s390/include/asm/pgtable.h
->> +++ b/arch/s390/include/asm/pgtable.h
->> @@ -2019,4 +2019,20 @@ extern pte_t *vmem_get_alloc_pte(unsigned long =
-addr, bool alloc);
->> #define pmd_pgtable(pmd) \
->> ((pgtable_t)__va(pmd_val(pmd) & -sizeof(pte_t)*PTRS_PER_PTE))
->>=20
->> +#define arch_vmemmap_replace_pte arch_vmemmap_replace_pte
->> +static inline void arch_vmemmap_replace_pte(struct mm_struct *mm, =
-unsigned long addr,
->> +					   pte_t *ptep, pte_t pte)
->> +{
->> + 	ptep_replace_kernel(ptep, pte, addr);
->> +}
->> +
->> +#define arch_vmemmap_replace_pmd arch_vmemmap_replace_pmd
->> +static inline void arch_vmemmap_replace_pmd(struct mm_struct *mm, =
-unsigned long addr,
->> +					   pmd_t *pmdp, pte_t *ptep)
->> +{
->> + 	pmd_t pmd =3D __pmd(_SEGMENT_ENTRY | __pa(ptep));
->> +
->> + 	pmdp_replace_kernel(pmdp, pmd, addr);
->> +}
->> +
->> #endif /* _S390_PAGE_H */
->=20
-> [Severity: Medium]
-> Do the generic HVO paths trigger redundant global kernel TLB flushes
-> after arch_vmemmap_replace_pmd() and arch_vmemmap_replace_pte()?
-
-I think we should run some performance tests. If the impact turns out to
-be minor, I'd rather leave the code as is to keep it clean, unless =
-there's
-a significant performance hit.
-
-Thanks.
-
->=20
-> On s390, pmdp_replace_kernel() and ptep_replace_kernel() already purge
-> stale TLB entries across all CPUs via crdte() or cspg().
->=20
-> On single-folio paths like hugetlb_vmemmap_optimize_folio(), neither
-> VMEMMAP_SPLIT_NO_TLB_FLUSH nor VMEMMAP_REMAP_NO_TLB_FLUSH is set, so
-> vmemmap_split_pmd() calls flush_tlb_kernel_range() under
-> init_mm.page_table_lock per PMD, and vmemmap_remap_range() calls it =
-again.
->=20
-> Since flush_tlb_kernel_range() calls =
-__tlb_flush_idte(init_mm.context.asce)
-> on s390, optimizing a single 2GB hugepage executes 32 redundant
-> full-kernel-ASCE global TLB purges while holding =
-init_mm.page_table_lock,
-> plus another after the PTE loop.
->=20
-> Could the generic HVO hooks let architectures whose replacement =
-helpers
-> already flush TLBs skip these flush_tlb_kernel_range() calls?
->=20
-> --=20
-> Sashiko AI review =C2=B7 =
-https://sashiko.dev/#/patchset/20261208133219.1559914-1-hca@linux.ibm.com?=
-part=3D3
-
+DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogc2FzaGlrby1ib3RAa2Vy
+bmVsLm9yZyA8c2FzaGlrby1ib3RAa2VybmVsLm9yZz4NCj4gU2VudDogMDkgRGVjZW1iZXIgMjAy
+NiAwODo1Ng0KPiBUbzogS2FuZHBhbCwgU3VyYWogPHN1cmFqLmthbmRwYWxAaW50ZWwuY29tPjsg
+aW50ZWwtZ2Z4QGxpc3RzLmZyZWVkZXNrdG9wLm9yZzsNCj4gaW50ZWwteGVAbGlzdHMuZnJlZWRl
+c2t0b3Aub3JnDQo+IFN1YmplY3Q6IFJlOiBbUEFUQ0ggdjMgMTUvMTddIGRybS9pOTE1L2RwOiBB
+cHBseSBsaW5rIHRyYWluaW5nIGZhbGxiYWNrIHRvIHRoZQ0KPiB3aG9sZSB0aWxlIGdyb3VwDQo+
+IA0KPiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJldmlldyBm
+b3VuZCA0IHBvdGVudGlhbCBpc3N1ZXMgdG8NCj4gY29uc2lkZXI6DQo+IC0gW01lZGl1bV0gZHJt
+L2k5MTUvZHA6IGludGVsX2RwX3RpbGVfZ3JvdXBfZmFsbGJhY2soKSBtYXRjaGVzDQo+ICAgdGls
+ZV9ncm91cCBub3Qgc3luYyBncm91cA0KPiAtIFtNZWRpdW1dIGRybS9pOTE1L2RwOiB1bmxvY2tl
+ZCB0aWxlX2dyb3VwIHJlYWQgYW5kIG1pc3NpbmcgTlVMTCBjaGVjaw0KPiAgIGluIGZhbGxiYWNr
+DQo+IC0gW01lZGl1bV0gZHJtL2k5MTUvZHA6IG1pc3NpbmcgbW9kZXNldCByZXRyeSBub3RpZmlj
+YXRpb24gZm9yIHN5bmNlZA0KPiAgIHBlZXIgdGlsZXMNCj4gLSBbTWVkaXVtXSBkcm0vaTkxNS9k
+cDogdGlsZSBncm91cCBmYWxsYmFjayBjYW4gb3ZlcndyaXRlIHBlZXINCj4gICBtYXhfbGltaXRz
+IHVwd2FyZHMNCj4gLS0NCj4gDQo+IGNvbW1pdCBiNTExYzkwNDE1YjFiNTM5NzZiNjcxNGNmN2Nl
+YWMxMmNlYzUwNjNkDQo+IEF1dGhvcjogU3VyYWogS2FuZHBhbCA8c3VyYWoua2FuZHBhbEBpbnRl
+bC5jb20+DQo+IA0KPiBkcm0vaTkxNS9kcDogQXBwbHkgbGluayB0cmFpbmluZyBmYWxsYmFjayB0
+byB0aGUgd2hvbGUgdGlsZSBncm91cA0KPiANCj4gVGhpcyBjb21taXQgYWRkcyBpbnRlbF9kcF90
+aWxlX2dyb3VwX2ZhbGxiYWNrKCkgdG8gY29weSB0aGUgcmVkdWNlZCBtYXggbGluaw0KPiBsaW1p
+dHMgZnJvbSBhIGZhaWxpbmcgRFAgdGlsZSB0byB0aGUgb3RoZXIgc3luY2VkIHRpbGVzIG9mIHRo
+ZSBzYW1lIHRpbGUgZ3JvdXAgaW4gdGhlDQo+IGF0b21pYyBzdGF0ZS4NCj4gDQo+ID4gZGlmZiAt
+LWdpdCBhL2RyaXZlcnMvZ3B1L2RybS9pOTE1L2Rpc3BsYXkvaW50ZWxfZHBfbGlua190cmFpbmlu
+Zy5jDQo+ID4gYi9kcml2ZXJzL2dwdS9kcm0vaTkxNS9kaXNwbGF5L2ludGVsX2RwX2xpbmtfdHJh
+aW5pbmcuYw0KPiA+IGluZGV4IDFlZmM3OGIzMjlhNjkuLjUzYjQ5ZmViZjkwMjEgMTAwNjQ0DQo+
+ID4gLS0tIGEvZHJpdmVycy9ncHUvZHJtL2k5MTUvZGlzcGxheS9pbnRlbF9kcF9saW5rX3RyYWlu
+aW5nLmMNCj4gPiArKysgYi9kcml2ZXJzL2dwdS9kcm0vaTkxNS9kaXNwbGF5L2ludGVsX2RwX2xp
+bmtfdHJhaW5pbmcuYw0KPiA+IEBAIC0xOTg0LDYgKzE5ODQsNDQgQEAgaW50IGludGVsX2RwX2dl
+dF9saW5rX3RyYWluX2ZhbGxiYWNrX3ZhbHVlcyhzdHJ1Y3QNCj4gaW50ZWxfZHAgKmludGVsX2Rw
+LA0KPiA+ICAJcmV0dXJuIGVycjsNCj4gPiAgfQ0KPiA+DQo+ID4gK3N0YXRpYyB2b2lkIGludGVs
+X2RwX3RpbGVfZ3JvdXBfZmFsbGJhY2soc3RydWN0IGludGVsX2F0b21pY19zdGF0ZSAqc3RhdGUs
+DQo+ID4gKwkJCQkJIHN0cnVjdCBpbnRlbF9kcCAqaW50ZWxfZHAsDQo+ID4gKwkJCQkJIGNvbnN0
+IHN0cnVjdCBpbnRlbF9jcnRjX3N0YXRlDQo+ICpjcnRjX3N0YXRlKSB7DQo+ID4gKwlzdHJ1Y3Qg
+aW50ZWxfZGlzcGxheSAqZGlzcGxheSA9IHRvX2ludGVsX2Rpc3BsYXkoaW50ZWxfZHApOw0KPiA+
+ICsJc3RydWN0IGludGVsX2Nvbm5lY3RvciAqY29ubmVjdG9yID0gaW50ZWxfZHAtPmF0dGFjaGVk
+X2Nvbm5lY3RvcjsNCj4gPiArCXN0cnVjdCBpbnRlbF9kaWdpdGFsX2Nvbm5lY3Rvcl9zdGF0ZSAq
+Y29ubl9zdGF0ZTsNCj4gPiArCXN0cnVjdCBpbnRlbF9kcF9saW5rX2NvbmZpZyBtYXhfbGlua19s
+aW1pdHM7DQo+ID4gKwlzdHJ1Y3QgaW50ZWxfY29ubmVjdG9yICppdGVyOw0KPiA+ICsJaW50IGk7
+DQo+ID4gKw0KPiA+ICsJaWYgKCFpbnRlbF9jcnRjX2luX3N5bmNfZ3JvdXAoY3J0Y19zdGF0ZSkp
+DQo+ID4gKwkJcmV0dXJuOw0KPiA+ICsNCj4gPiArCWludGVsX2RwX2xpbmtfY2Fwc19nZXRfbWF4
+X2xpbWl0cyhpbnRlbF9kcC0+bGluay5jYXBzLA0KPiA+ICsmbWF4X2xpbmtfbGltaXRzKTsNCj4g
+PiArDQo+ID4gKwlmb3JfZWFjaF9uZXdfaW50ZWxfY29ubmVjdG9yX2luX3N0YXRlKHN0YXRlLCBp
+dGVyLCBjb25uX3N0YXRlLCBpKSB7DQo+ID4gKwkJc3RydWN0IGludGVsX2NydGMgKml0ZXJfY3J0
+YyA9IHRvX2ludGVsX2NydGMoY29ubl9zdGF0ZS0NCj4gPmJhc2UuY3J0Yyk7DQo+ID4gKwkJY29u
+c3Qgc3RydWN0IGludGVsX2NydGNfc3RhdGUgKml0ZXJfY3J0Y19zdGF0ZTsNCj4gPiArCQlzdHJ1
+Y3QgaW50ZWxfZHAgKml0ZXJfZHA7DQo+ID4gKw0KPiA+ICsJCWlmIChpdGVyID09IGNvbm5lY3Rv
+ciB8fCAhaXRlcl9jcnRjIHx8DQo+ID4gKwkJICAgIGl0ZXItPmJhc2UudGlsZV9ncm91cCAhPSBj
+b25uZWN0b3ItPmJhc2UudGlsZV9ncm91cCkNCj4gPiArCQkJY29udGludWU7DQo+IA0KPiBbU2V2
+ZXJpdHk6IE1lZGl1bV0NCj4gQ2FuIHRoaXMgY29tcGFyaXNvbiByYWNlIHdpdGggY29uY3VycmVu
+dCB1cGRhdGVzIHRvIGNvbm5lY3Rvci0NCj4gPmJhc2UudGlsZV9ncm91cCBvciBmYWxzZWx5IG1h
+dGNoIHdoZW4gdGlsZV9ncm91cCBpcyBOVUxMPw0KPiANCj4gTm9uYmxvY2tpbmcgbW9kZXNldHMg
+cnVuIGludGVsX2F0b21pY19jb21taXRfdGFpbCgpIG9uIGRpc3BsYXktPndxLm1vZGVzZXQNCj4g
+d2l0aG91dCBob2xkaW5nIG1vZGVfY29uZmlnLmNvbm5lY3Rpb25fbXV0ZXgsIHdoaWxlIGludGVs
+X2RwX2ZvcmNlKCkNCj4gdXBkYXRlcyBvciBjbGVhcnMgY29ubmVjdG9yLT50aWxlX2dyb3VwIHZp
+YSBfZHJtX3VwZGF0ZV90aWxlX2luZm8oKSB3aXRob3V0DQo+IGZsdXNoaW5nIHBlbmRpbmcgY29t
+bWl0czoNCj4gDQo+IGt3b3JrZXIgKG1vZGVzZXQgd3EpICAgICAgICAgICAgICBzeXNmcw0KPiBp
+bnRlbF9hdG9taWNfY29tbWl0X3RhaWwoKQ0KPiAgIC4uLg0KPiAgIGludGVsX2RwX3RpbGVfZ3Jv
+dXBfZmFsbGJhY2soKQ0KPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgaW50ZWxf
+ZHBfZm9yY2UoKQ0KPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBpbnRlbF9k
+cF9zZXRfZWRpZCgpDQo+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgX2Ry
+bV91cGRhdGVfdGlsZV9pbmZvKCkNCj4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgIGNvbm5lY3Rvci0+dGlsZV9ncm91cCA9IE5VTEw7DQo+ICAgICBpdGVyLT5iYXNlLnRp
+bGVfZ3JvdXAgIT0NCj4gICAgIGNvbm5lY3Rvci0+YmFzZS50aWxlX2dyb3VwICAgIDwtLSBkYXRh
+IHJhY2UgLyBOVUxMID09IE5VTEwgbWF0Y2gNCj4gDQo+IEJlc2lkZXMgdGhlIGRhdGEgcmFjZSwg
+Y2xlYXJpbmcgY29ubmVjdG9yLT5iYXNlLnRpbGVfZ3JvdXAgdG8gTlVMTCBjYXVzZXMgdmFsaWQN
+Cj4gcGVlcnMgdG8gYmUgc2tpcHBlZCB3aGlsZSBhbm90aGVyIHN5bmNlZCBjb25uZWN0b3Igd2l0
+aCBhIE5VTEwgdGlsZV9ncm91cA0KPiBtYXRjaGVzLiAgTWF0Y2hpbmcgcGVlcnMgdmlhIHRoZSBp
+bW11dGFibGUgc3luY19wcmltYXJ5X3RyYW5zY29kZXIgYW5kDQo+IHN5bmNfc2Vjb25kYXJpZXNf
+bWFzayBmaWVsZHMgaW4gaW50ZWxfY3J0Y19zdGF0ZSBhdm9pZHMgcmVhZGluZyB0aWxlX2dyb3Vw
+IGhlcmUuDQoNCg0KUmlnaHQsIGludGVsX2RwX2ZvcmNlKCkgdXBkYXRlcyB0aGUgdGlsZSBpbmZv
+IHdpdGhvdXQgd2FpdGluZyBmb3IgcGVuZGluZyBjb21taXRzLCB1bmxpa2UgZGV0ZWN0Lg0KVGhl
+IHBlZXJzIGluIG5leHQgcmV2aXNpb24gd2lsbCBiZSBub3cgbWF0Y2hlZCB2aWEgdGhlIHN5bmMg
+cHJpbWFyeS9zZWNvbmRhcnkgc3RhdGUgb2YgdGhlaXIgQ1JUQ3MNCmluIHRoaXMgY29tbWl0LCBz
+byB0aWxlX2dyb3VwIGlzbid0IHJlYWQgaGVyZSBhbnltb3JlLg0KDQoNCj4gDQo+ID4gKw0KPiA+
+ICsJCWl0ZXJfY3J0Y19zdGF0ZSA9IGludGVsX2F0b21pY19nZXRfbmV3X2NydGNfc3RhdGUoc3Rh
+dGUsDQo+IGl0ZXJfY3J0Yyk7DQo+ID4gKwkJaWYgKCFpdGVyX2NydGNfc3RhdGUgfHwNCj4gIWlu
+dGVsX2NydGNfaW5fc3luY19ncm91cChpdGVyX2NydGNfc3RhdGUpKQ0KPiA+ICsJCQljb250aW51
+ZTsNCj4gDQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiBDYW4gdGhpcyBhcHBseSBmYWxsYmFjayBs
+aW1pdHMgdG8gY29ubmVjdG9ycyBiZWxvbmdpbmcgdG8gYSBkaWZmZXJlbnQgc3luYyBncm91cA0K
+PiB0aGF0IHNoYXJlIHRoZSBzYW1lIHRpbGVfZ3JvdXA/DQo+IA0KPiBPbiBhIGRpc3BsYXkgd2l0
+aCBtb3JlIHRoYW4gdHdvIHRpbGVzIGluIG9uZSB0aWxlX2dyb3VwLA0KPiBpbnRlbF9kZGlfcG9y
+dF9zeW5jX3RyYW5zY29kZXJfbWFzaygpIHNwbGl0cyBpbmNvbXBhdGlibGUgcGFpcnMgKHN1Y2gg
+YXMgdGlsZXMNCj4gd2l0aCBkaWZmZXJlbnQgbW9kZXMgb3IgdGltaW5ncykgaW50byBpbmRlcGVu
+ZGVudCBzeW5jIGdyb3Vwcywgd2hpbGUNCj4gaW50ZWxfbW9kZXNldF90aWxlX2dyb3VwKCkgc3Rp
+bGwgcHVsbHMgZXZlcnkgY29ubmVjdG9yIG9mIHRoZSB0aWxlX2dyb3VwIGludG8gdGhlDQo+IHNh
+bWUgaW50ZWxfYXRvbWljX3N0YXRlLg0KPiANCj4gQmVjYXVzZSB0aGlzIG9ubHkgY2hlY2tzIGlu
+dGVsX2NydGNfaW5fc3luY19ncm91cChpdGVyX2NydGNfc3RhdGUpIHJhdGhlciB0aGFuDQo+IG1l
+bWJlcnNoaXAgaW4gY3J0Y19zdGF0ZSdzIG93biBzeW5jIGdyb3VwLCBhIGZhbGxiYWNrIGluIG9u
+ZSBzeW5jIGdyb3VwDQo+IG92ZXJ3cml0ZXMgbWF4X2xpbWl0cyBvbiB0aGUgb3RoZXIgZ3JvdXAg
+dG9vLCBlaXRoZXIgdGhyb3R0bGluZyBhIGhlYWx0aHkgZ3JvdXANCj4gb3IgcmFpc2luZyBhIHBy
+ZXZpb3VzbHkgZGVncmFkZWQgZ3JvdXAncyBsaW1pdHMgYmFjayB1cC4gIENoZWNraW5nDQo+IHN5
+bmNfcHJpbWFyeV90cmFuc2NvZGVyIGFuZCBzeW5jX3NlY29uZGFyaWVzX21hc2sga2VlcHMgZmFs
+bGJhY2sgc2NvcGVkIHRvDQo+IHRoZSBmYWlsaW5nIHN5bmMgZ3JvdXAuDQo+IA0KDQpBZ3JlZWQs
+IHdpbGwgbWFrZSBzdXJlIGluIG5leHQgcmV2aXNpb24gb25seSB0aWxlcyBpbiB0aGUgc2FtZSBz
+eW5jIGdyb3VwIGFzIHRoZSBmYWlsaW5nIG9uZSBnZXQgdGhlIGZhbGxiYWNrLg0KDQo+ID4gKw0K
+PiA+ICsJCWl0ZXJfZHAgPSBpbnRlbF9hdHRhY2hlZF9kcChpdGVyKTsNCj4gPiArDQo+ID4gKwkJ
+aWYgKCFpbnRlbF9kcF9saW5rX2NhcHNfc2V0X21heF9saW1pdHMoaXRlcl9kcC0+bGluay5jYXBz
+LA0KPiAmbWF4X2xpbmtfbGltaXRzKSkNCj4gPiArCQkJZHJtX2RiZ19rbXMoZGlzcGxheS0+ZHJt
+LA0KPiA+ICsJCQkJICAgICJbQ09OTkVDVE9SOiVkOiVzXSBDYW4ndCBsaW1pdCBsaW5rIHRvDQo+
+IG1hdGNoIHRpbGUgZ3JvdXBcbiIsDQo+ID4gKwkJCQkgICAgaXRlci0+YmFzZS5iYXNlLmlkLCBp
+dGVyLT5iYXNlLm5hbWUpOw0KPiANCj4gW1NldmVyaXR5OiBNZWRpdW1dDQo+IENhbiBpbnRlbF9k
+cF9saW5rX2NhcHNfc2V0X21heF9saW1pdHMoKSByYWlzZSBhIHBlZXIgdGlsZSdzIG1heF9saW1p
+dHMgdXB3YXJkcyBvcg0KPiBhYm92ZSBpdHMgbWF4aW11bSBzdXBwb3J0ZWQgcmF0ZT8NCj4gDQo+
+IHNldF9tYXhfbGlua19saW1pdHMoKSB1bmNvbmRpdGlvbmFsbHkgcmVwbGFjZXMgbGlua19jYXBz
+LT5tYXhfbGltaXRzIHdpdGhvdXQNCj4gY2xhbXBpbmcuICBJZiB0d28gdGlsZXMgd2l0aCBhc3lt
+bWV0cmljIGVuYWJsZWQgY29uZmlncyAoZm9yIGluc3RhbmNlLCBvbmUgcG9ydA0KPiB3aXRoIDEt
+bGFuZSBhbmQgMi1sYW5lIFVIQlIgZGlzYWJsZWQgYnkNCj4gaW50ZWxfZHBfdHVubmVsX3VoYnJf
+bGFuZXNfd2Ffc2V0dXAoKSkgYm90aCBmYWlsIGluIHRoZSBzYW1lIGNvbW1pdCwgdGhlIGZpcnN0
+DQo+IHRpbGUgcHJvcGFnYXRlcyBhIHN0cmljdGVyIGxpbWl0IHRvIHRoZSBzZWNvbmQsIGJ1dCB3
+aGVuIHRoZSBzZWNvbmQgdGlsZSBmYWlscywNCj4gaW50ZWxfZHBfZ2V0X2xpbmtfdHJhaW5fZmFs
+bGJhY2tfdmFsdWVzKCkgcmVzZXRzIGl0cyBtYXhfbGltaXRzLCBwaWNrcyBhIGhpZ2hlcg0KPiBj
+b25maWcsIGFuZCBvdmVyd3JpdGVzIHRoZSBmaXJzdCB0aWxlJ3MgbWF4X2xpbWl0cyBiYWNrIHVw
+d2FyZHMgc28gdGhlIHJldHJ5IHRyYWlucw0KPiB0aGVtIGF0IG1pc21hdGNoZWQgcmF0ZXMuDQo+
+IA0KPiBFdmVuIG9uIGEgc2luZ2xlLXRpbGUgZmFpbHVyZSwgd2hlbiBTU1QgZmFsbGJhY2sgZHJv
+cHMgbGFuZSBjb3VudCBhbmQgcmVzZXRzIHRoZQ0KPiByYXRlIHRvIHRoZSBmYWlsaW5nIHRpbGUn
+cyBoaWdoZXN0IGNvbW1vbiByYXRlLCBjb3B5aW5nIG1heF9saW5rX2xpbWl0cyBkaXJlY3RseQ0K
+PiBvbnRvIGEgcGVlciB3aXRoIGEgbG93ZXIgbWF4aW11bSBjb21tb24gcmF0ZSBsZWF2ZXMgaXRl
+cl9kcC0+bGluay5jYXBzLQ0KPiA+bWF4X2xpbWl0cy5yYXRlIGhpZ2hlciB0aGFuIHdoYXQgdGhh
+dCBwZWVyIHN1cHBvcnRzLg0KPiBDbGFtcGluZyBhZ2FpbnN0IGVhY2ggcGVlcidzIGV4aXN0aW5n
+IGxpbWl0cyBhbmQgc3VwcG9ydGVkIGNvbW1vbiByYXRlcyBhdm9pZHMNCj4gYm90aCBjYXNlcy4N
+Cj4gDQo+IFsgLi4uIF0NCg0KTm9ybWFsbHkgdGhlIGZhbGxiYWNrIGtlZXBzIHRoZSBtYXggbGlt
+aXRzIGlkZW50aWNhbCBhY3Jvc3MgdGhlIGdyb3VwLCBzbyB0aGlzIG5lZWRzIGJvdGggdGlsZXMg
+ZmFpbGluZw0KaW4gdGhlIHNhbWUgY29tbWl0IHdpdGggZGlmZmVyZW50IGVuYWJsZWQgY29uZmln
+cywgZS5nLiB0aGUgdHVubmVsIFVIQlIgbGFuZXMgV0Egb24gb25seSBvbmUgb2YNCnRoZSBwb3J0
+cy4gVGhlIHJlc3VsdCBpcyBtaXNtYXRjaGVkIGxpbmsgY29uZmlncyBvbiB0aGUgcmV0cnksIGFu
+ZCB0aGVuIHRoZSB0aWxlcyBqdXN0IGFyZW4ndCBncm91cGVkLiANCkEgcmF0ZSBhYm92ZSB0aGUg
+cGVlcidzIHN1cHBvcnRlZCByYXRlcyBvbmx5IGFjdHMgYXMgYW4gdXBwZXIgYm91bmQgYW5kIGRv
+ZXNuJ3QgZW5hYmxlIGFueXRoaW5nIHVuc3VwcG9ydGVkLg0KRG9pbmcgdGhlIGZhbGxiYWNrIGpv
+aW50bHkgZm9yIHRoZSBncm91cCB3b3VsZCBiZSB0aGUgcHJvcGVyIGZpeCBpZiB0aWxlcyB3aXRo
+IGRpZmZlcmVudCBsaW5rIGNhcGFiaWxpdGllcyB0dXJuIG91dCB0bw0KbWF0dGVyLg0KDQo+IA0K
+PiA+IEBAIC0yMDAzLDYgKzIwNDEsOCBAQCBzdGF0aWMgYm9vbA0KPiBpbnRlbF9kcF9zY2hlZHVs
+ZV9mYWxsYmFja19saW5rX3RyYWluaW5nKHN0cnVjdCBpbnRlbF9hdG9taWNfc3RhdGUgKg0KPiA+
+ICAJCXJldHVybiBmYWxzZTsNCj4gPiAgCX0NCj4gPg0KPiA+ICsJaW50ZWxfZHBfdGlsZV9ncm91
+cF9mYWxsYmFjayhzdGF0ZSwgaW50ZWxfZHAsIGNydGNfc3RhdGUpOw0KPiA+ICsNCj4gPiAgCS8q
+IFNjaGVkdWxlIGEgSG90cGx1ZyBVZXZlbnQgdG8gdXNlcnNwYWNlIHRvIHN0YXJ0IG1vZGVzZXQg
+Ki8NCj4gPiAgCWludGVsX2RwX3F1ZXVlX21vZGVzZXRfcmV0cnlfZm9yX2xpbmsoc3RhdGUsIGVu
+Y29kZXIsIGNydGNfc3RhdGUpOw0KPiANCj4gW1NldmVyaXR5OiBNZWRpdW1dDQo+IFNob3VsZCBz
+eW5jZWQgcGVlciB0aWxlcyBhbHNvIGdldCBhIG1vZGVzZXQgcmV0cnkgbm90aWZpY2F0aW9uIHdo
+ZW4gdGhlaXINCj4gbWF4X2xpbWl0cyBhcmUgbG93ZXJlZD8NCj4gDQo+IEZvciBEUCBTU1QgbGlu
+a3MsIGludGVsX2RwX3F1ZXVlX21vZGVzZXRfcmV0cnlfZm9yX2xpbmsoKSBvbmx5IHF1ZXVlcw0K
+PiBtb2Rlc2V0X3JldHJ5X3dvcmsgZm9yIGludGVsX2RwLT5hdHRhY2hlZF9jb25uZWN0b3IsIHNv
+IHBlZXIgdGlsZSBjb25uZWN0b3JzDQo+IHN0YXkgYXQgRFJNX01PREVfTElOS19TVEFUVVNfR09P
+RCBhbmQgcmVjZWl2ZSBubyBob3RwbHVnIHVldmVudC4NCj4gDQo+IFdoZW4gdGhlIGxvd2VyZWQg
+bWF4X2xpbWl0cyBjYW4gbm8gbG9uZ2VyIGRyaXZlIHRoZSBhY3RpdmUgbW9kZSwgdXNlcnNwYWNl
+DQo+IGZvbGxvd2luZyB0aGUgbGluay1zdGF0dXMgcHJvdG9jb2wgcmVwcm9iZXMgYW5kIGxvd2Vy
+cyB0aGUgbW9kZSBvbmx5IG9uIHRoZQ0KPiBmYWlsaW5nIGNvbm5lY3Rvci4gIER1cmluZyB0aGF0
+IHJldHJ5IGNvbW1pdCwgaW50ZWxfbW9kZXNldF90aWxlX2dyb3VwKCkgcHVsbHMgdGhlDQo+IHBl
+ZXIgdGlsZXMgaW4gd2l0aCBtb2RlX2NoYW5nZWQgPSB0cnVlLCBhbmQgYXRvbWljIGNoZWNrIHJl
+amVjdHMgdGhlaXINCj4gdW5jaGFuZ2VkIG1vZGUgd2l0aCAtRUlOVkFMIGFnYWluc3QgdGhlIGxv
+d2VyZWQgbWF4X2xpbWl0cywgYmxvY2tpbmcgbGluaw0KPiByZWNvdmVyeS4NCg0KQWdyZWVkLCBp
+biB0aGUgbmV4dCByZXZpc2lvbiBtb2Rlc2V0IHJldHJ5IGlzIG5vdyBhbHNvIHF1ZXVlZCBmb3Ig
+ZWFjaCBwZWVyIHdob3NlIGxpbWl0cyBnb3QgbG93ZXJlZCwgc28gaXRzIGxpbmstc3RhdHVzIGdv
+ZXMgQkFEIGFuZCB1c2Vyc3BhY2UgcmUtdmFsaWRhdGVzIGl0cyBtb2RlIHRvby4NCg0KUmVnYXJk
+cywNClN1cmFqIEthbmRwYWwNCj4gDQo+IC0tDQo+IFNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBz
+Oi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIwOTAyNTQyOS4yOTk4NjkxLQ0KPiAxLXN1
+cmFqLmthbmRwYWxAaW50ZWwuY29tP3BhcnQ9MTUNCg==
