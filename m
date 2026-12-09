@@ -1,68 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850323;
-	b=lZD5R/lHCnL6scLJcxcVrUe4Uhqsqz4IuubN6qF5xAs4QYah/rcSE6fkSx/sWZ8w9QX1
-	 HLitaqy/nt3SJ5iKleW0qQ4pOi/+hjGilTCWCeLnXRs3G8bJCdds4vrcWu2UpNLlDW0HL
-	 8M3Hpcdegb2fp8qp73bMX+t7zd+NO5Kf5F/F6xIUZ/+bb0+lDH+nq9nOLsFDkf1P9oyqM
-	 2wj25iKBClDWIcbmwC/I2/CbTKAPtPI8+86cHTcd46RYhC858xx1Td/1/7fzY0eF4NgfB
-	 eRmjMyzPFXdL09Pj0ZbcfEQXKatpoS0/RtKxHqEdyjeaU2mE9uR8up5NrgK6MB69SUA==
+	t=1796851512;
+	b=uGA6+pDTPsG2OymMi11wPNOh/QdIV9c3qNajyW/c/eY1hl5S2LXfdRaV2qMSqi/MksQq
+	 miyG4AFRRo10KivWSyUR87lMwX6/wk47nYwEB2bk9DnJiG84pxuPtvW+4pr1Oz3NF32f3
+	 pCaONkKWMXS2L3DbwOTL6F2elerkCbN/F3oZSJUnCzn6QScmK1+Mdck2K5VzF/cCm86zm
+	 NRJ6xJjNmvGFNr24aO37lvhXqJtWzvRyh8BiLUr4qwtCTD929GOlJSSVffij7mQbgN1kx
+	 XfkH99sUmOjrlR0mSh4ksjWG7fwdlEBIQwbIz8x9tAw4AND4WqbsqFMurnAXoEHZjeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850323;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+tv0SLeslTUIPFqsfpJwMpe/ki89JGzSAg4WnWKbuRM=;
-	b=ZQyBLkn3n3BQyGjzV9eR3Z6DewsBKUhdo8AWksbHhXnfDdBIOMqFJwdQZuiFH0aOyfo6
-	 ooYiknkSGoGcgra+NMAs9CCc3wTLLFenn2V3V/yfk4GcnqjdWkRtzlLN5B21B3HbWqnVE
-	 ywR5HAkwEdiZJ8HXL++27pZtgk9SXs99+VUFKwSS3uv4OnaE54LyhtzkoDKDRhy8+Fswk
-	 E4ihwnYUcelgzOf673YMhbma54UxzNTiYPgdwO8pFcdbw1LdblfC0/D1AflDU8ucPzJMI
-	 T8/H+MEXXdY/XCIctpVh3crFaL4/a2e8Tew78u/tQ1QPz/gsTg+3GE7XrdnbaAmh2Fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796851512;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=1iOkD42AHGZUG4vlBt1YaexkW7wGkecHdfYuxCZ7wmo=;
+	b=cA8s0JLLpCY2CilfF3PZ+XqZqVnsHwsk7UkBtXIUrQnF+OxCRWjWPlzeQOeDfMw0320F
+	 o4lu6uBGid9K8NlFWKLFrBnbGoqu5iPDgcCMZ/jasTuAp1aiUf+rPL00vcqJc8zY60teR
+	 84xOyP0ZPh3P4eS4yvpGjN6Y3scKYzaAwaxv0hupkS70CIGTeI5+hGexlF3rUKvXO9mFn
+	 fhvHnpjK1HTYQ0U+1NHKqnPjYj4g8Alpmo3y2U+6pEq7dAP0l4c/vS9fLV8pua7jq9M8e
+	 LPeSi9pz5Q2lyycq092Qw3XeBEOTJ4vGVjZ4VFVJzAgxnD3mcpzORO2w+3yeJr2cVXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hgl1cdtu;
-	arc=none smtp.remote-ip=91.218.175.108
-Received: from mta0.migadu.com (out-108.mta0.migadu.com [91.218.175.108])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=YmiYp62D;
+	arc=none smtp.remote-ip=209.85.128.172
+Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3EA8606A330
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 21:05:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3EA8606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE0C606A31A
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 21:25:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EE0C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hgl1cdtu
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=FLgk3sTp5eu3UBFXPJqzvx8KjCxt4QYUb5T9KELYu/Q=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796850319; v=1; x=1797455119;
- b=hgl1cdtu3wkb8Tt5Jj4IjnBWCRc2sG/aiMDthVbFW2DVYT3/VQnNxJ2alxAy4UVXtqThazba
- MCO6N+zKaV4Z0dF4HCGrVQOWXa6tx1gq8iiH9Ykj31Wgdt9QqepSVU8hbsiUauYWO2SgdDahtUe
- 4+P5N+Qvvn0B9SrYNMOFEop8=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 0a455a39489ad112;
-	Wed, 09 Dec 2026 21:05:19 +0000
-X-Mizu-Trace-ID: 0a455a39489ad112
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 13:05:14 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: sashiko-reviews@lists.linux.dev
-Cc: Chris Down <chris@chrisdown.name>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	Tejun Heo <tj@kernel.org>, Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, 
-	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, linux-mm@kvack.org, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com
-Subject: Re: [PATCH v2 3/4] memcg: cache whole pages in the per-CPU objcg
- stock
-Message-ID: <axnB4hWDxDTRhhU2@linux.dev>
-References: <cover.1796765403.git.chris@chrisdown.name>
- <070c84d893a085c73515f258fc8db1bad04be3b7.1796765404.git.chris@chrisdown.name>
- <sashiko-outbox-257840@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=YmiYp62D
+Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b4e2ec4b42so10422077b3.0
+        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 13:25:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796851511; x=1797456311; darn=lists.linux.dev;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1iOkD42AHGZUG4vlBt1YaexkW7wGkecHdfYuxCZ7wmo=;
+        b=YmiYp62DdjzjO20x/a3F7QpC3WKBDPf2DjwXjKtm3Fslhy/ZEKWm4a9g9ZHGk/IIbh
+         arGYCcezMlcpUibaoGjrWMTKqEx5r7BFSuE3jIDJmgHAupR/Cbk1VCoHuJ3L6VBx7xzD
+         M3a0tVpR8NleUWHwl4DcoSgF+pA1YRxkyJgd8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796851511; x=1797456311;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1iOkD42AHGZUG4vlBt1YaexkW7wGkecHdfYuxCZ7wmo=;
+        b=BV29FMn7wiIlPoSCHmnNt4ihRNgl5abWqEqq2OkXaxHYflUkCFyOaslhPQ/x2PB19C
+         TtjA2Ez8UM6up6cztcyj5hSBXss73T3LXU8h7v7zWd/hgrS0spLJQGtaVFquth4XxlfL
+         9LM0RGUBcuBTis/m5n2FcGYRppnadSQ01Ms8HFT7u+/W+VN+wqEGrN4C7mJyf7aeXh5G
+         ta/iG8fQMwUEteH16idDZ8kHRR2LRaOU2L9NV8AodXvHW75BCQKz30vsb2T9X8G//Jsx
+         cKMkilulLEFnaGDqAw2AnJrpfUU8KiO36NgNZbURKnA6toiN7RLFHqQB7peAkgj4vyOE
+         CjMA==
+X-Forwarded-Encrypted: i=1; AL+hErG4NKzTuCof7blbGqTpZt6wf9FmV/FSdXzLfBzSLCJLJmGWL8TkdsJrXxiIC/a0tKgmdDoZfC2L7/oTT6SdiS4=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8OBPoPjs1qtoCV50IAsi8XopdrSBIXdZkDScxRGDGR78rwlJlf
+	0PdzPaQ3Xhtw6htIubU/Uz4GxbXjplAxCZdy5MDiG3WRMo/2JG44QdxHWyfOAH+iT9A=
+X-Gm-Gg: AZFdTZf3kpdCCJ0uJrulWX0Waq7lwW7W027d4JSHtyZ4tk86CWTqkRziOwdtKrb3QH9
+	qeY79blNxh5O4R69X3ALUY4QpzGgqmMtP/igtJBf/nQcEiIoKhT2GvKypmLjZN6yMCeAJCewgIv
+	LNjY5BvVZVoX12KQLGPNhaSrLFZLBYpdFuE5A1UkpTSzBpNhMLkeExFVTkRUv8qGNFifKGKU+q7
+	2yHYy+Mw69Z7gppkTW1Jm+SeVIJNmnc7jHFyreOCCnPiOJ8tmg3Px7H6UvDQmTQImbN/bH6v1PS
+	3Byq0LeZQGfhxvNPBNRJ5RvT4tTQkRic+SryIqjwo6D4Gulw5ne6lSxRExVJxilIPs4tw336Yop
+	bcJOl1+bZX0d4gWQefuBmWlsbvMHP2mqRNusDXSYVnNBAyQ9h+3JsemkMzyzpG12v2fv0HLRRxd
+	phANaQNqCJ+l7V2+ZKI+Mj0gNk87hXPQ8FwV9SrxB9oDClwmILTspIs2BHp2+MTGK9AsCxQqR0b
+	NdnBVLAqic4cYv5HZUzV9TMkUOigVy9aUsSm/po+m/pPcr8mcRCB0LELvmLExpA5USpy1zjXfhb
+	+qVjxbqwxUKPMStS1p7yGfRdh/68WsjMY6nuUi325/PSDN3iMqXJK3O5F7uQjIDHhSP3JAP2AcQ
+	TcNNqhs0NCAOp6dStjrjQ+5iDoGihcv1mKE748RhG3f5qrAYvOvd088lBmGAMg9q1QSBpy3WV7l
+	Dzh8DTerfVl9nOYlA3F/eNQnpsGqUxV3DNgOKrWZEOXWGrCMjq4tafRncC6HcajjZIFX6THQTWV
+	4acknqJEq5VtfQRUEQ=
+X-Received: by 2002:a05:690c:81:b0:8b3:5eaf:29fa with SMTP id 00721157ae682-8b735b6d011mr24970397b3.55.1796851511308;
+        Wed, 09 Dec 2026 13:25:11 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7364ebe11sm15159057b3.3.2026.12.09.13.25.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 13:25:10 -0800 (PST)
+Date: Wed, 09 Dec 2026 16:25:09 -0500
+From: Chris Down <chris@chrisdown.name>
+To: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Muchun Song <muchun.song@linux.dev>,
+ Harry Yoo <harry@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>,
+ Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org, axboe@kernel.dk,
+ urezki@gmail.com, willy@infradead.org, kernel-team@meta.com, tj@kernel.org,
+ mkoutny@suse.com
+Subject: Re: [PATCH v2] mm: page_alloc: support __GFP_ACCOUNT in the bulk
+ allocator
+In-Reply-To: <sashiko-outbox-259330@kernel.org>
+References: <90c77ebc66d42ed2f9a1a4991409db84bf27f838.1796837105.git.chris@chrisdown.name>
+ <sashiko-outbox-259330@kernel.org>
+Message-ID: <axnHNdDwZG6W_dFv@chrisdown.name>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -72,135 +107,36 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-257840@kernel.org>
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Wed, Dec 09, 2026 at 02:14:20AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] mm: __refill_obj_stock() slot eviction bypasses memcg_stock
->   to page counters
-> - [Low] mm: unsynchronized percpu_ref_is_dying() calls on objcg->refcnt
-> --
-> 
-> commit f1eb0a2abc1a252719109066e2c7ff8a59482fc7
-> Author: Chris Down <chris@chrisdown.name>
-> 
-> memcg: cache whole pages in the per-CPU objcg stock
-> 
-> This commit adds a per-slot nr_pages[] array to struct obj_stock_pcp so
-> the per-CPU objcg stock can retain up to 32 whole pages per slot instead
-> of uncharging them immediately on free, and checks percpu_ref_is_dying()
-> so offlined objcgs do not retain cached whole pages.
-> 
-> > diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> > index b2bbc1c0fef8c..770153e99a480 100644
-> > --- a/mm/memcontrol.c
-> > +++ b/mm/memcontrol.c
-> 
-> [ ... ]
-> 
-> > @@ -3525,20 +3539,18 @@ static void drain_obj_stock_slot(struct obj_stock_pcp *stock, int i)
-> >  	if (!old)
-> >  		return;
-> >  
-> > -	if (stock->nr_bytes[i]) {
-> > -		unsigned int nr_pages = stock->nr_bytes[i] >> PAGE_SHIFT;
-> > -		unsigned int nr_bytes = stock->nr_bytes[i] & (PAGE_SIZE - 1);
-> > -
-> > -		if (nr_pages) {
-> > -			struct mem_cgroup *memcg;
-> > +	if (stock->nr_pages[i]) {
-> > +		struct mem_cgroup *memcg;
-> >  
-> > -			memcg = get_mem_cgroup_from_objcg(old);
-> > +		memcg = get_mem_cgroup_from_objcg(old);
-> >  
-> > -			memcg_uncharge_kmem(memcg, nr_pages);
-> > +		memcg_uncharge_kmem(memcg, stock->nr_pages[i]);
-> >  
-> > -			css_put(&memcg->css);
-> > -		}
-> > +		css_put(&memcg->css);
-> > +		WRITE_ONCE(stock->nr_pages[i], 0);
-> > +	}
-> 
-> [Severity: Medium]
-> When __refill_obj_stock() evicts a slot via drain_obj_stock_slot(),
-> should those cached whole pages be demoted to memcg_stock via
-> obj_cgroup_uncharge_pages() instead of uncharged directly through
-> memcg_uncharge_kmem()?
-> 
-> Previously, freeing paths pushed whole pages into per-CPU memcg_stock
-> via obj_cgroup_uncharge_pages() -> refill_stock(), so evicted obj_stock
-> slots rarely held whole pages.  Now slots retain up to 32 whole pages,
-> so evictions routinely hit memcg_uncharge_kmem() under obj_stock.lock.
+Hi Roman,
 
-Draining should be rare, so I don't see this much an issue.
+sashiko-bot@kernel.org writes:
+>- [High] mm: memcg: use-after-free on borrowed objcg in
+>  __memcg_kmem_charge_bulk()
+>- [Medium] mm: __memcg_kmem_charge_bulk() bypasses per-CPU stocks for
+>  50+ page batches
 
-> 
-> When a CPU touches more than NR_OBJ_STOCK (5) active objcgs (for example
-> 6-7 cgroups, or 1-2 cgroups spanning several NUMA nodes), each eviction
-> causes cross-CPU atomic RMW contention on ancestor page counters and
-> leaves memcg_stock empty so later allocations also miss consume_stock().
-> 
-> Full-drain callers of drain_obj_stock() still need memcg_uncharge_kmem()
-> because drain_all_stock() drains memcg_stock first, whereas hot-path
-> eviction in __refill_obj_stock() can call obj_cgroup_uncharge_pages()
-> under obj_stock.lock just as it already does when trimming above 32.
-> 
-> [ ... ]
-> 
-> > @@ -3582,6 +3594,15 @@ static bool obj_stock_flush_required(struct obj_stock_pcp *stock,
-> >  		objcg = READ_ONCE(stock->cached[i]);
-> >  		if (!objcg)
-> >  			continue;
-> > +		/*
-> > +		 * Offlining reparents objcgs before draining, so the memcg
-> > +		 * check below cannot find pages cached for a dying one.
-> > +		 */
-> > +		if (READ_ONCE(stock->nr_pages[i]) &&
-> > +		    percpu_ref_is_dying(&objcg->refcnt)) {
-> > +			flush = true;
-> > +			break;
-> > +		}
-> 
-> [Severity: Low]
-> Can percpu_ref_is_dying() here and in __refill_obj_stock() race with
-> percpu_ref teardown and trigger KCSAN data-race reports?
-> 
-> percpu_ref_is_dying() does an unmarked read of ref->percpu_count_ptr and
-> requires caller synchronization between init and exit.  Because
-> obj_stock_flush_required() holds only rcu_read_lock() with no objcg
-> reference, the owning CPU can run percpu_ref_exit() concurrently:
-> 
-> CPU0                              CPU1
-> obj_stock_flush_required()
->   rcu_read_lock()
->   objcg = READ_ONCE(cached[i])
->                                   drain_obj_stock_slot()
->                                     obj_cgroup_put(old)
->                                       obj_cgroup_release()
->                                         percpu_ref_exit(ref)
->                                         kfree_rcu(objcg, rcu)
->   percpu_ref_is_dying(&objcg->refcnt)  <-- post-exit / data race
-> 
-> Both sites also call percpu_ref_is_dying() concurrently with
-> percpu_ref_kill() in memcg_reparent_objcgs() and __percpu_ref_exit() in
-> percpu_ref_call_confirm_rcu(), whose plain write of
-> __PERCPU_REF_ATOMIC_DEAD triggers KCSAN even with CONFIG_KCSAN_PERMISSIVE=y.
-> 
-> Tracking the dying state via a READ_ONCE()/WRITE_ONCE() flag on struct
-> obj_cgroup, or deferring percpu_ref_exit() to an RCU callback with
-> marked accesses, would avoid both the KCSAN reports and the post-exit
-> call.
+I wonder if you have some thoughts here on whether it's intended or not to
+repeat these from last round? These two are nearly word for word the same
+as two findings from the v1 review [0], and I replied to both there in
+detail [1].
 
-If AI can reproduce this using KCSAN then sure, we can add
-READ_ONCE()/WRITE_ONCE() but I don't see this as a blocking point.
+I don't know whether Sashiko looks at the previous version's thread at all,
+but should it? Would it make sense for it to not raise a finding again once
+the author has replied saying why they don't think it's valid? Or if it
+still thinks it is, it could say briefly that it was pushed back on and why
+it still stands? As it is, it's hard for anyone reading the v2 review to
+tell what's actually new (including even me as the author!).
 
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/cover.1796765403.git.chris@chrisdown.name?part=3
-> 
+(The third one about BULK_ACCOUNT_MAX_PAGES is new, and I'll answer that
+separately.)
+
+Thanks!
+
+Chris
+
+[0]: https://lore.kernel.org/r/sashiko-outbox-258040@kernel.org
+[1]: https://lore.kernel.org/r/axmPE0p4ztR4jvFP@chrisdown.name
