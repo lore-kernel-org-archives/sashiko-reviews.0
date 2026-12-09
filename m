@@ -1,92 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.3
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796848359;
-	b=NH5/x2sI+tk9cx7uAzUGnNuzPNQqtRH6oPB1fNH8D2yulb1d2KcQkZ2qBMU5I5yLWLCd
-	 oRHmwWqW1UejKHTIY5Nc3U14T6EBCUCpDqKGDowc7zzuyYwykzBFSIz31Hr61yzjwfteQ
-	 Ise9NVIs0S7yquByst6f0U3W3J7omI8+qvSlDRjgTGChFcE3vrxkKJTMqRlWQI0/bLcyp
-	 j1EHmRn06+BdbzhHavUAeidmr8lbjwt3LI6wRnQKrcNe+UvkBjThVN/hDWqz2WZZOW3hO
-	 D8gqDtwkHIrtHxOvXUpVe3wYZugQ1fpF6HdtyUK4pd4jsIZoFzOX1dvEiXEXofBxd3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848359;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xghLa7R8hxxA71fHtJ6fPvZRk38AHs29cbZcbIANQrc=;
-	b=vEz/feXYQutsPKaLmU1vF4XKq/B3j10CqLeTenbc43GRu5VAzFBp6wwBHsfQH7yJorhG
-	 5IDJWPp6U6PYVuVyK4CaZOvjHtQSRZcdgkz32tbg2MERQWfX9bTUTwDRpyy4xw3CS0kSG
-	 BTbl1whcQUaOhV+c9N6armzE9Q2E+dToScHma0poGookW/lPryT+PdtqiOGj7F1ncMvix
-	 dunK8BfSENpLcAv3oPzAPe0HIuqsB8SzwSnrlcauUjOSoJqjH1hWP+iTKMRdHMJ1Rlky+
-	 qoAHSep3WAZLnuD5PVMYPu6LqSDOrUnXgSOZTEVvcZGd7+7ZeceTb4bCkDYUwkZyzww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=B9wxQU5D;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.3
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012003.outbound.protection.outlook.com [52.101.48.3])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796848482;
+	b=KDEa3Adt3bsEm/qn1cKWH8sPLrjNjJUKEy0KepKInbvz4/uY+X0bRbkCcA1QeUgORyYO
+	 AveG4C7Jm+SFOPBeCOe6eJqrvElQrkGSaYjTAjd9ZNv+x/F1r9T/WZGDItCwyhVtG0noG
+	 UVXrVi4m1w21rju5hkyMJpjg1cxcu4BNUxU6B88ly2Op9huLTUnnWU54YmTJLCq5JucJ7
+	 QThgGymMOCNQ1LABmCJfrV8RZEN20R1vhZ1dcIEPZMEO3WH7R9e1Dwd5RtXc+00uYyJ8v
+	 6oVkBbYIxAgMsfVnCwJx5lVteafYzvo6u1ypRvdRFYZceBI6yoaKNMLplGPLawix7YQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848482;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:From:Cc:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=5CqdZ4Jy4UqWxpp0FFfb02bjV/KjUG0QzF5ZWmmgPag=;
+	b=jRND+n1ZH0MuCspPxr0ZcAVzB5gGEY7CdBgT20EjTeKr+uS64nzRsv+FdQpr6q/hqnqt
+	 FWJo1eYeez7yRAgkMqF5ZtCjTdeOzz2OHnHlUSTQJqGOYDxb6mYOnpOX0ne/HIg3ZKYwn
+	 w19yt6fRC8aNZ8Qvwa/2ZwNhnnxuf4pKD5tmmPZL78OFbPKWrp1qbakolqpPF2xu2/8Yu
+	 F6gh1X4kn8d1gPdZBNN1/JvVvcORtpgLYqU70yU+0WTngXaeB+3+xHoV8oZD0AEqm0czT
+	 /+cWXgKWce7mntBujF6C/L2ToS/sNNASsDabvg1QvpGoimpphj3fr0+Fq0eQMqBt8TA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=X2PHSyLN;
+	arc=none smtp.remote-ip=212.227.17.11
+Received: from mout.web.de (mout.web.de [212.227.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40213606A31A
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 20:32:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40213606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3C1B606A33F
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 20:34:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3C1B606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=B9wxQU5D
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sGrlIEPiKbfkX5a5g+WGT6/o+LGDBw+0KoMeDDHxnG/14wTiOxQIiVpXHxlD29NrxbqpvwoeJuq50EuippOu3XHiRHZvBo2QzuUM7WrGS5MXcdI/xV5r3u0PLBezDvj+c02U8ChiqWraE/PeyDy48nZjrH4JhsR0db3UrTqUQcfLcqqZMN8JMpXNfHONwLTRizbexEsqfJSqtZvhupMEXgnGA9JDsYaKxaOX7RUMSOL9wCEhwPg5i/sT86EghkC+xDTTgMHAODtHPpC/6PG0rnpsoODSTUZAL/jkvcSM9J3GzYrrYrBznUK1swdbzVgMv4n+FwMloV+fX+Llow7VDw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xghLa7R8hxxA71fHtJ6fPvZRk38AHs29cbZcbIANQrc=;
- b=quDmQ2Nhkx8h3Cnc9yHaRPN2kwyu2UmP+cEo/FsSM0poSDNrCXyxH6Afcj5eNa6r+b21FagZmTIe0qXWCEVM1OJ1qUA92/ZBvFY84tsJRS6OET67uK66rEJ8a7dQ4h58eho8QQbpWj1tLS8jTPSR7N+8jt6ePWVjMhlxC1IblmPYPhR0vze7b3nFAA1C8xaqBd3UUItpDAvHDVmatBd0bFPA5YdNwP/WUqgpzUD7B09TXKS9Bup4aaY/Kw5ma6OEr3In1ZiFvX56ZmcMc3jfkx4hZLv2e54i4m53um2byqlYZ8Df+XrubmjXIRPRZbCYduoBe6cCs0nKLSjzGlgryQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xghLa7R8hxxA71fHtJ6fPvZRk38AHs29cbZcbIANQrc=;
- b=B9wxQU5DsGHL3SlWlLs4jOqKRryYSlujyxN8GJ0GjGVvCMWCXuavwT2H7iu1llcqPLNIkYijqWP7Id8D9wCuEnEoqjV7DwgBvNu8hCKpELwHEUpa9cdsxnTxdaiLof/w1EH4cQ/GTPsZRj/6VAH7plyB+sAactbFCvTvYv6jsNs=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com (2603:10b6:8:66::18) by
- CY8PR12MB8215.namprd12.prod.outlook.com (2603:10b6:930:77::10) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.9; Wed, 9 Dec 2026 20:32:32 +0000
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914]) by DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 20:32:29 +0000
-Message-ID: <7e9cc2c6-f031-4a0c-b130-c075e87b88ba@amd.com>
-Date: Wed, 9 Dec 2026 14:32:27 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] PCI/PM: Put devices without a driver or PM ops into D3 on
- suspend
-Content-Language: en-US
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-pci@vger.kernel.org
-References: <20261209-pci-suspend-unbound-d3-v1-1-8a868d59765f@amd.com>
- <sashiko-outbox-259608@kernel.org>
-From: Mario Limonciello <mario.limonciello@amd.com>
-In-Reply-To: <sashiko-outbox-259608@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: CH2PR15CA0019.namprd15.prod.outlook.com
- (2603:10b6:610:51::29) To DM4PR12MB5867.namprd12.prod.outlook.com
- (2603:10b6:8:66::18)
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=X2PHSyLN
+DKIM2-Signature:  i=1; m=1; t=1796848479;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5kZXY+;
+ d=web.de;
+ s=s29768273:rsa-sha256:gAvMy2mwQM9tLSTc7EoZbPrUDrW0
+   5I8m4Z4xbu63a0eNnyENnRIQ9shduGSgUDMCEjVvwQ/bCp/CQUordZLLdg0JLWZu5Ec0exbH1Pk
+   pxZ/eDVd76BooKtpn2jJCKWtltpGMl96HyciPlYLkH0YB+p9jHuTTHHcyUPwh0ncP0V21o60HYQ
+   2Zl3h4/3T4gWuYwAFVd8/dusj408PT/ziU6cFWTMaO33zO/1JgJ5msKp+RgeC3RscEqHJeXE3AQ
+   xQlsJ8mfveaN4VGBFHBhRbq4tNgA55Lcbz2PyUFSxRJQYHZY5IxZWcYIj8vF+BRC+d913VbxFdD
+   NR1Q0orO1vlVng==;
+Message-Instance:  m=1;
+ h=sha256:
+   ANJ2GKy1fqhVzXVsri0DEeuJPC7Pku4a4bSpaQBXWHY=:
+   2atUzerI7zlfxcBjLVYm2+0J4QJtP91mQDZFukSaLGA=,
+  sha512:
+   gHobWQrOQ0czY06w/8rMzYdKJtVg9H07HgV+5N2cNS89s2yHfbIZbqBE53mtNBUyeI73AWlGk/KXRoqSzhjl+g==:
+   SrKfPj20R/I5dyetlN8aT0NZ2nBXsUget+o/NOlJgcIfBGLVPQ3TLWSAm3mjBwO/6UyQJaM42kY6Aqxg8REHLg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1796848423; x=1797453223; i=markus.elfring@web.de;
+	bh=5CqdZ4Jy4UqWxpp0FFfb02bjV/KjUG0QzF5ZWmmgPag=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
+	 References:From:Cc:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=X2PHSyLNqKCryr4lgATQSqle7803WbqmhWDHU+a+g4ZupxQVHYaWRJZy3hLBkRUm
+	 2x99Mbv1mF59iWnPRxU+HhtLxJEbp8bRHVXQz3h6FmYuYtqtgRHq/z/WmM5IjjzbU
+	 HzIm67SdZX6Vd7v2NVKbFSeqoAnxDEdajF9oU1R6RAo4qhnbAS7vVkQvKj7mApBi0
+	 huynUVpf3on7tNldaT8YGGCt3aHZl2GANmDU/sQC6vNWEoGHIkAhTiphGP0ruk1mP
+	 42CS/B3oR3r9zGjYDaFBdbTGMhr1kMOvN+qMpLAQubb9uIdlrwFUXEw3r9Qjwko24
+	 9PCHc5Gb0TLtML1rvg==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb106
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1MNwjS-1xmR030qZE-00TgCN; Wed, 09
+ Dec 2026 21:33:43 +0100
+Message-ID: <1affc1df-a617-494d-9b6d-5b272305107a@web.de>
+Date: Wed, 9 Dec 2026 21:33:29 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -96,150 +81,159 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|CY8PR12MB8215:EE_
-X-MS-Office365-Filtering-Correlation-Id: 29534da1-76ba-412a-755f-08df56338b6d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|22082099003|10067099003|261022075727099003|261009223027099003|261026140227099003|261022105027099003|261028144727099003|261026121527099003|18002099003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	PeLr1yM/mfpB6RYaLv9JsmPrvbLuxY74cE/pTJ5W3pGYqjg62YxVOLVqTknQeNGFU2NIbzO5A1FBgl7iJrN19cmVhehb7ziTdb8rSubV3EEjUvIouj9ebtZUTS6q041YDJNsM+tHt2x2feBDKoNrhJiHRYInfOiF6y4Q5n+eyS+ZJSg1GwonihotR+fJ7TYjCRfGRg73c0CnPvgzyKkwiWr4IU44Bj4ZoU0lET8QDKW4siiAuX33EtrWOD16AkNtZO9CXIFXeLtaN8CIrcL061JgZRBjKOkPC4TW4jHYVecWts6s3Ow7qfdGxKHM7jM82G33SPlh9c0GNec3rF/xqG/T5zbnBzv2n/ZQdYl1brHJL+WRFZ8ijSy7HiCeHe7wWpsKD3z1F/01YWUwpHTQhjo3wJuHzeSfbccKk17G//WQgWg8nVV2s2iJMgY5B+oB+YDvz136SJvnQb+cuby4FrROmskjuK31/MY1b4LiUZjpIzzDHkUBX8jbw1OoMC3x8KtEkDfVCNxUpAWF1lL/EogfnBVpvvtbtc3lSJLbdNcTgBl5onrhX0ami2880P37zyXCBY3xSCvT42kJzBXet4VD99Bs2oCop0EkyaM2dzh02Y8YLo+mzOXyni1/TMgc
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5867.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(10067099003)(261022075727099003)(261009223027099003)(261026140227099003)(261022105027099003)(261028144727099003)(261026121527099003)(18002099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?elZHRjVSUko5QjI3b05pQnJ6UWJXZ00wc1g4TWZFenV6V0JKVlFsbjE3Zy95?=
- =?utf-8?B?VTdRS3JFWEE5UkF5WDh5dVlOeTlKSmtrVjhuaGhuYzlIR1I3a1FybnJJK1Av?=
- =?utf-8?B?VmZabWczd0U2SFpTdVpJMmhNd1g4bHFRR2hIVENnK3dvNEJGby9PSHF2cTZZ?=
- =?utf-8?B?YjdPa0hBRlcvQ24zbTZnS1gzSG1MY0V6MUZoTUdDQnlmUlNLTUFlM3NsQnhO?=
- =?utf-8?B?UG9UVm44NmhaNUpMZ29iM01rSXZMV09HZkNmb1hHYkcrdjJpWVlzalZRd24x?=
- =?utf-8?B?OTJPYjJnNXJGUXZXS1MyM1lHQ2o4RmFSUXFxMjgyemtFRlNsTlZuaXVMVHZ1?=
- =?utf-8?B?Y01kbURoQUoxVmg1Y3d2bW0zVmwvZWp6dzhsb3g4a1oxK3Z0Tzk4NmE1c2Ji?=
- =?utf-8?B?QXFBN1ZWM1RvODRvQnJxNjR4YS80WUhZOG1jZzhiTHpOZldUT0tEeGE4dHBY?=
- =?utf-8?B?V0Y4eEN5d2lmK2ZkaDdBNFhMWDVyNmpTTWdINUZSbktjREFoR0poVWRSdUo0?=
- =?utf-8?B?NjVYMlEvQUtyTGs0YnZBUEJIdEJibzQvNEdZQ2R4a2xSS0t6VVhqektHVGcy?=
- =?utf-8?B?NFRGVXBIVUQ4ZFZ6UE9QSTR3Qm9nRkRGTnRjMDVUdlRZcUgyRnAxallLOEdv?=
- =?utf-8?B?TXhWc2puMG9YOTlQSjZPVTI0dHRZbmptWVNrZjJlUEFNR0xEM2NBYkZpWkRQ?=
- =?utf-8?B?TFlZMit3Q2hJNHVBSGZJdEQ5RjgzK3VhOXZsczdDdms3emhxTk4xYU1rVGo0?=
- =?utf-8?B?bWt0N0lsMTlYV0pNTFVmOEVkNTk1UklMYmdGNUFyb2Z4cTN2WnVMczBRcG9Q?=
- =?utf-8?B?bFVValZsYjJ1KzJaUmFiejRlMUw4aWMrVDJ3eDBnZjBsL29UTHFnQzkxMk5h?=
- =?utf-8?B?UkxHK3ViS1lmOUMxdnRSTlJISEoveDF4QmVObVV6Mmh1TW5EUDFkOUpvcWF4?=
- =?utf-8?B?cHBhamp6WHZQaGk4WWhFVjFqdjFXbW9oSmprWm15VlNmWGJpQVZRUWxFSVZn?=
- =?utf-8?B?dW1vVFgwZHBpbUhkajR4NitZS0pPZmxuWmZuRE5POFo5SW9UY0I2VTNNUVI4?=
- =?utf-8?B?Z2k4SUY5YlQ5S0VUUGdZeUQyQmFkT1BYZnlHQUF0b0dpZ1VldCt4RDlPMkhi?=
- =?utf-8?B?TXVOcXUyQUYreE5NTFEvMTRyaTZrRCtIdkV1SEdRYTRJS1lXUlJwRmIzZDdX?=
- =?utf-8?B?ZG55aU04bzRpWmR4V3dxckpVM0xFc0ZWb1V1WHJUQUJLMU5NVG1tc01NaWxO?=
- =?utf-8?B?ZWRZVVNBSkpFUHNnZkUzMzZkeTRjNzM1TCtMY1ZzU2VlM3hUTlVVMEFMays0?=
- =?utf-8?B?RXFJTk1rNTdQVGdYUHF5TUYxK281MmNCSGJpSVV5TldIMXY1ZnNQbHd3U2lG?=
- =?utf-8?B?NTJxeTdrc2MzeXplYVh6N1F5Q1A3aVVMTGZXMnNkcmh0WWY1b2o1M3hWOGlK?=
- =?utf-8?B?OEx0WFNqanE3ZkNZMzVHRG9EMUl6b1l1bzY1b2ZURTJIcXFLMXJwY0Q4YjhX?=
- =?utf-8?B?NUlpeWxOallkcWlZZ0k3dUpoaDRBMW83UHdHbTg1ajBIYkR5a0hCWktNeGsy?=
- =?utf-8?B?ckxrT0NtQWk5WllsT3dJa0NrQUx3b1JGcjVqeGpxTlZubVlKYnA4WE9vbXlM?=
- =?utf-8?B?d2VHNHY0cDJ4Uk95ODQxMHBoM1dZT3ZPNCtTd0VCR3BPU3FhSTVLZW9vdlpm?=
- =?utf-8?B?a3FLSTZQaXN4aTFmNkVVbVRiSkZrY09ock51QUpnU041WjZOSGlaNW5qQWdN?=
- =?utf-8?B?RTZnMFI2elAxRkJhajU3SlhmTzhOUDA0bFF1ckxFOEN1M3I4OEhrUm4wSVhC?=
- =?utf-8?B?OTZRZ2lvMi8rZzdpZXVTMUNJek9CN1VlM2VOVkZQeEhBb3UxS1hDNk9penNV?=
- =?utf-8?B?OXc0cEQreWJWaHlYallSQzFwOGlCNVNzaW5iTHRJRjZ1OVdsNzlQNDhkUWND?=
- =?utf-8?B?RDRtQys1VTNJTUdvVk9pMGZMQ3dQT2Rkb0hlNnJHSVZadzd0REUvdkxVdEo1?=
- =?utf-8?B?Q0tLSzZXckx2UXRQMTBUaUk4MllzeFZXNEtaRmNIV0dvakVNR2c5eWY1aThr?=
- =?utf-8?B?RElRS2xFN2pmZEtJNjY1dTE2T0t6VXk0eWFQU2Z5S0xocFFVdkhEWmU1NnNv?=
- =?utf-8?B?TkxaS3BHRkNPVjVrSXFRQXMwNVhURFN5V2dGa0xhTzd3WEtEa210VHoxTHdv?=
- =?utf-8?B?dkN0bkpDdUx1QVpuK1NGK0NtK1RLTTQ4N0VINzhqN29UYzBTclp0VDFQVDFK?=
- =?utf-8?B?U2Z5NVBFQnRlRTdVQWowb0IyeU1xMGpIeTluZko3dTVQS0UwV3dtMGJYanhy?=
- =?utf-8?Q?y+gutdkQixQwp+kfrg?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 29534da1-76ba-412a-755f-08df56338b6d
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5867.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 20:32:29.6188
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: r7PJ4m0prl1Py8YgFkFR5hc33kR4p79QTgsc6kWhccxmyHYFyzhHP0CZ0cTiPPS2lCOd2u+AavjLbO2dlUEFOw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8215
+User-Agent: Mozilla Thunderbird
+Subject: Re: [v2] PCI: xilinx-nwl: Use devm_clk_get_enabled() in
+ nwl_pcie_probe()
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+ sashiko-reviews@lists.linux.dev, linux-pci@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org,
+ Bharat Kumar Gogada <bharat.kumar.gogada@xilinx.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>,
+ Julia Lawall <julia.lawall@inria.fr>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Michal Simek <michal.simek@amd.com>, Rob Herring <robh@kernel.org>,
+ Sean Anderson <sean.anderson@linux.dev>
+References: <4d62f3cc-f1da-46ea-aab7-1c69770399b3@web.de>
+ <sashiko-outbox-249989@kernel.org>
+ <179683642954.82809.15500767727734023391.b4-reply@b4>
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
+ Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>
+In-Reply-To: <179683642954.82809.15500767727734023391.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:tU8LhcReWlBe5jB2kT2eV6MrfNXrVfdbBaMx74gSXDIa7tQIUKk
+ U0k0bJoV066Uh3nrGG3VppeAVMSXSW8csQfvnVa8/RNBZx6zDaSg50syyQOysjG5xZu6hr4
+ IQFgROVB6wENAUBa83lnGU59v3/REYsADeWRqmIZV8RFGQdUDZSJ9ApIz5ojdWbuHK8D5Iw
+ XvV9bGhSHb05DnWTbU80Q==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:9tD9Bs/qq2g=;HB/GmDapXlArqciRfaLp2bWwGb9
+ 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
+ 9+eA/8coTHiOTLBn4CM3w=
+
+>> Thank you for your contribution! Sashiko AI review found 3 potential
+>> issues to consider:
+>> - [Low] PCI: xilinx-nwl: commit message lacks rationale and prose
+>>   formatting
+>> - [Low] PCI: xilinx-nwl: unused clk field retained in struct nwl_pcie
+>> - [Low] PCI: xilinx-nwl: dropped error log on clock failure in
+>>   nwl_pcie_probe()
+>=20
+> All are valid comments.
+How should mentioned development concerns be resolved accordingly
+after integrated patch review suggestions?
+
+1. Will it become helpful to indicate a desire for the avoidance
+   of duplicate source code?
+
+2. Is there a need to explain the view of an =E2=80=9Cunused field=E2=80=
+=9D any further?
+   May such a data structure member be converted to a local variable?
+
+3. Would you insist on a corresponding error message?
 
 
-
-On 12/9/26 14:26, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] PCI/PM: pci_pm_suspend() skips clearing state_saved for !pm
->    devices
-> - [High] PCI/PM: pci_pm_suspend_noirq() puts active !pm devices into D3
->    without resume
-> --
-> 
-> commit e47dc4574c05c9821b25f212f047d284dcc67885
-> Author: Mario Limonciello <mario.limonciello@amd.com>
-> 
-> PCI/PM: Put devices without a driver or PM ops into D3 on suspend
-> 
-> This commit removes the !pm early path in pci_pm_suspend_noirq() so PCI
-> devices without a driver or dev_pm_ops fall through to
-> pci_pm_suspend_noirq_common() and enter a low-power state during suspend.
-> 
-> Link: https://lore.kernel.org/r/20261209053109.981058-1-yogesh.gaur@intel.com
-> 
->> diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
->> index 2748ca22e9cf2..12dea46cd967a 100644
->> --- a/drivers/pci/pci-driver.c
->> +++ b/drivers/pci/pci-driver.c
->> @@ -966,12 +966,7 @@ static int pci_pm_suspend_noirq(struct device *dev)
->>   	if (pci_has_legacy_pm_support(pci_dev))
->>   		return pci_legacy_suspend_late(dev);
->>   
->> -	if (!pm) {
->> -		pci_save_state(pci_dev);
->> -		goto set_unknown;
->> -	}
->> -
->> -	if (pm->suspend_noirq) {
->> +	if (pm && pm->suspend_noirq) {
-> 
-> [Severity: High]
-> Can pci_pm_suspend_noirq_common() skip both pci_save_state() and
-> pci_prepare_to_sleep() here because pci_pm_suspend() still returns early
-> when !pm without clearing pci_dev->state_saved?
-> 
-> pci_bus_add_device() calls pci_save_state() before probe, and
-> pci_pm_runtime_suspend() sets state_saved on unbound devices while
-> leaving them in D0.  Before this patch, the !pm branch saved state
-> unconditionally and did not touch skip_bus_pm.
-> 
-> With state_saved still true on the first suspend after boot,
-> pci_pm_suspend_noirq_common() skips pci_save_state() and
-> pci_prepare_to_sleep().  On resume, bound !pm devices then have their
-> live config space overwritten with the stale pre-probe boot snapshot.
-> 
-> Staying in D0 also sets pci_dev->bus->self->skip_bus_pm, blocking parent
-> bridges from entering D3 and defeating s2idle D3 for driver-less devices.
-> Clearing state_saved for !pm devices in pci_pm_suspend() would also need
-> pm_runtime_resume() first in case the device is already in D3cold.
-> 
-> [Severity: High]
-> Is it safe to put all !pm devices into D3hot or D3cold when no driver
-> callback can quiesce hardware before suspend or restore internal state
-> on resume?
-> 
-> When !pm, pci_pm_resume() only restores PCI config space and calls
-> pci_pm_reenable_device().  A D3hot transition with No_Soft_Reset cleared
-> or a D3cold transition resets device-internal MMIO registers and queues
-> that s2idle previously preserved in D0.
-> 
-> This regresses bound !pm drivers that do not expect a D3 reset across
-> s2idle, such as cxl_pci_driver (active CXL.mem), riscv_iommu_pci_driver
-> (IOMMU registers not reprogrammed on resume), idxd_pci_driver, and
-> pf_stub_driver with active VFs.
-> 
-> It also affects actively used unbound PCI devices, such as display
-> controllers driven by simpledrm or efifb (losing UEFI modesetting on
-> resume) and the AMD IOMMU managed by amd_iommu_syscore_ops, whose
-> syscore callbacks run outside dpm_suspend_noirq() and dpm_resume_noirq().
-> 
-
-Hmm, well so I guess this second claim really points out that this 
-really is a design problem and I didn't think it through well enough.
-
-I guess I'll withdraw this approach.
+Regards,
+Markus
