@@ -1,96 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.12.7
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796844787;
-	b=xMD3hXIhwfpfhfqBKqBdtzX1WFq4tFShDnS87FFq6zAU6YMeLlDRmXEkOoaswcTPcUQ4
-	 sEJQV/hKwvU1Gdm62NwQGAgRYYAeojT4eSKlVeElRJ8NJXg2kXdptKFFI8EL4+5Z1n0hl
-	 BncqHptD8WnrbBSJ4zJuOgU6+GwF6hWmEY/N7cwaOvtvN7/q7/id3pObmmmaWq6ZnoDxi
-	 vC9tduAFOnCU/m9Znwe5wlhyN9i5JtOqgRSnkDRIa063J4p9ayA8tv76bZ8Q+jX2YENmm
-	 S25qgShTa587dV9kzz9oiHSeH3feaqCrSaTpJ3EpsczFh+OPvhjYhXZIbkhU4hMRp7Q==
+	t=1796845184;
+	b=BEGPMSUmk8PZiCg2tyLVoKdbKnMJ5EWFNNB0oJoG1/KSCQHKNhqNcs8ZkjDev54xqPW3
+	 /kTzuUUDGMkpJrhdFkB+9uDhZFadP97qmNSIoqG/GU6g/1ckqkFVmtG+xXQ0nk8owYOm1
+	 tV4fh9DfNyv0yUOyN72J7iguKMT7YVrU42dGZGRgdgju4Sfzk32EQuH+SgMVC4L4eJowA
+	 hjWJwIZk0p4jBB0GTbkOeoWDQ1k+aRGX0FkzDv5o305p7BdmNyt03JemLiVkbfyDOrlkc
+	 i+0+zEqg5iQg9I3ODq42yJJmygQqgR0KS2h97LicKymd8D0loOMW0LEI/L2haSZUDIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844787;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845184;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:Organization:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Iqcvte+MwbrQVnIS0KnG0F43GnhNSCJgDRrw9DfCT6I=;
-	b=rhYn0vuJaGfi+ZN0DYm/97l1jhVS0CSNqc/5wyIf1ufa2jDCvdcef+waCDfGQg/XNcEP
-	 F7yrkud0zkfqcQbP55G/D4FhxzwPsDG58zVvtiC4wCfX1QPCaf4fE0xrrAbTWfAoxO9oC
-	 6eHzIGzg8RrMFfMRt2d+S4SnvlpDBXFoAiV3W2TBkIdMwEpb0jtHYrUv0IZImXrANauCX
-	 O/WFeKlvPcLteipVD30kdDlQq8xJVcncaNbsUqEk1PThbyka5rWccedtSQ/rAGp+mRKAq
-	 mTj6GlCRkvXuCVMLjjpOqWACOo7gPKdgxcO5q3WFABecyF3Air5ILLggb7LdN0nUICQ==
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=Fp3iPidWRXliZx5/mijB/eybaMHQj+IpOPrJsbpv32k=;
+	b=hgMkPddBbErEJg8JPa43NuEf5V3kmffdJxQjYt7NkXZi0vszu7B1KB3BAby75YBTQxAm
+	 AZUeeL2urVuh4iWcgfNemdWYMh2mi3bjWG6gcy/tp21g0FhxxJLqYtiIBTHvCs/qmi3+h
+	 HUcRVC9Hy/Gqlpr/B+/RkIBfS7SdXANkH/omw5sC5kI8XGvNWJvSaENVU1j3C//cK+9Xd
+	 /TLujRUhENs68jy7euDorzItouJjF+F6K0MVx1755GfGVxm2Da4SAf+QXA+18CfHWVNby
+	 OD4/XwLgyBu0bHI04X2RpUQI9PFQZ9v2rgLzxJd7PafGJJoInU76/oY2hWhWcbpg4Jw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=n88Ae9Dc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.12.7
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azolkn19010007.outbound.protection.outlook.com [52.103.12.7])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OYMnrZlJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B7C4606A31D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 19:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B7C4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1735D606A31A
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 19:39:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1735D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=n88Ae9Dc
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OYMnrZlJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796845183; x=1828381183;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=Fp3iPidWRXliZx5/mijB/eybaMHQj+IpOPrJsbpv32k=;
+  b=OYMnrZlJS60kWBTzphFbZgN3IRNgJFIfwHPmubS77y68KjPNzlVIuoZJ
+   3nciF+GjoLJ0Hj2NUxdwzXu/KRbdjNXmn8yKbJX5mCcttqMd2ukUrDYmH
+   OjTOFhDTeT52eM4XmGzUsWNixu4hcZyO7t6BPlS9D0+RKTwhtHyj1ZZZt
+   dK8hj+n1dhjeyOAj7QbuLLrbBWeFrT8qbWzNTL9aIbK+AHxEtY5hUwwx6
+   7ixcgMZox3w0W6O2Jhy9wwpET29U21XOV2nkk8tfzxgkrtMK1yWyMKtV8
+   QM69siZgH0nVibmBBannNUQ1ihu3cFQx35BCtf6v4ewISEYJUW9LvZAMI
+   Q==;
+X-CSE-ConnectionGUID: lgsFJOi4SSaShosZEGJsnA==
+X-CSE-MsgGUID: ovp7b6UwR9q/POMMy/gAPg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5738519"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5738519"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 11:39:42 -0800
+X-CSE-ConnectionGUID: xC3zD/MSQeugiZGohIt82w==
+X-CSE-MsgGUID: M3MtY0NKRtOHBROCPt1rKA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15396599"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 11:39:42 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 9 Dec 2026 11:39:41 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 11:39:41 -0800
+Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.39) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 9 Dec 2026 11:39:41 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jMrIBOB4VZNbsxh0pqzgTuMpCSA5XehIM0U9uBK+P0tWhB0S/foZh+x4dHblYLXKN0rluYpAEphsPWjrpo2flsFuYhVDTXGjjVTy6KbcAIj0Bw9GhewZMfJ4EFxmM0hZy8Ym35EXZT4IFm3/QjWbGTj8oZKLwqD4eeFOexcqPzhfvaYPxe6OiEl8Er+6VoaFvsRgbrJ0gu+0fLqmks75UcT32LqSgVNVmqTBO4pctz2RXG0jpybV4uAlw32BQBg80f11kBn+mVAav5MUzT70l0L7km8JS9fY7qIIoMCl5DG/aS51Mkb9GWXAwo2bqqkbEeDClwAdV2XOuQ9+niN8Lw==
+ b=C8dg6/nThQLXKY2tZwFNUXQRaV1CT0R/5k819j1acog306qhIMH6L5WBvM4lR+OYH9l5Q/Ax64YcGxLlwHUxG72YmpQ1+Y73AigeGLZUj88VhRA89YmP8BN7yrE12glwC4oUOf9+OkAdq2GIbv5FhO1vWuaX/pLF61lDIUOdcRJYCLcmdSoN0m/axaKL5NAKO8TAwOBXIMFSCIMqszzuN5c3/dAusRhqtoyjzSobBcl65EagxDVqnhadxrlGVJ//2nhfcnOSFVe0LO//Q97gL8ppLDmsUo6umoRw6cbokI2vXEDJ4qzQmCZ+phqUGy+Vm7xqlAU/Q0eNDpNQeGaBCA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Iqcvte+MwbrQVnIS0KnG0F43GnhNSCJgDRrw9DfCT6I=;
- b=V6jDSXVdv+cfTCzJ+umTVbvhUvjH/KK14biiGGRS93Ne5Q4XGBmNolw+tdlrdLWj+5nSj8DFJWBSJV7q7fDcNrB2sJ2xnCO5bVZNFHKMicDYtpItYIH33zHQ6K7pjM8Qm2XqqpburgmX80P4Xrmy3h4RxiCzYJSZY60OPdptvoq8SuULpuA/4SLoOQXooYbREm7XNEI36H8F3Hy7WgapHyP/X0SnE0YAQVamVBCqNwDLSie70xLwuL1nZ9fADIuXqmeGgnvG+sr6vHei0csFG/KR5LXFnxsDXOYP+C452O70wfCwWTRVO/EGeg15FHdcUnLzzJzm/enAdLVdd6EtMQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Iqcvte+MwbrQVnIS0KnG0F43GnhNSCJgDRrw9DfCT6I=;
- b=n88Ae9DcqEnyDDBlBcYCziJaxTJGXWGfwfeWaONQ7b2YjQ/AuJe4wtziqoqq7fqDmTLKi4JI1mJ7jvSAEtVonhR5A7z3E+KM/b609x+GEZqVJZeDJ1NwULTblp029WcV3z2iWsZH7AU8fH2tCTWpExhJwnar9WSDYz40+w6xq5t4641J41L65j/1mFuBw25ZojQXjYvSzZxpprxQgkfhqlIAJ32jMqLv64eCleLn8P1FZIJq7LkooHZfcjEW21hDHPXts5YGGtCwMZtQ4Rv3EX2oGF3Gak5+dmbcsS5XuaObQXr9TKlkO9zBqNOqeaDHuN4yDb98DFj0dkTIqvwsJQ==
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
- by IA1PR12MB6484.namprd12.prod.outlook.com (2603:10b6:208:3a7::13) with
+ bh=Fp3iPidWRXliZx5/mijB/eybaMHQj+IpOPrJsbpv32k=;
+ b=bM0KC4a7D/gctKlFpNdcfA0Q0vfYINuODPrKayzri+nfkKsTyYreiVj6BnGklOICfAM8G2pGv0kNLFel3GLicIrvvYz2jKVlhYTCituqsWYd9xEprB/EeDAgFfnidO2kz2PoYyy7koda9outToMNGEOr766/k19M4KQgjeGHeNEYXgtAWNotecMPTzch+Y5ZSAEsqn2CZsrqWwg7khdipLv0veRg3mt5FmnhtfitYnI3Xh/6Ms+DWEUAbb+ZDYnJl6ctEn7h/+Ti4gWZ5/9qgWadNJ+OKNlNWhdHDaScIg962Lk6zpFfhSrBfCLeYquliucwDI5p61Sqses6iFNVsQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from IA3PR11MB9273.namprd11.prod.outlook.com (2603:10b6:208:573::17)
+ by PH0PR11MB7633.namprd11.prod.outlook.com (2603:10b6:510:26c::18) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 9 Dec
- 2026 19:33:03 +0000
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 19:33:02 +0000
-From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-To: linux@roeck-us.net
-Cc: bentiss@kernel.org,
-	chernyakin.victor.j@outlook.com,
-	jikos@kernel.org,
-	linux-hwmon@vger.kernel.org,
-	sashiko-bot@kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v3] hwmon: Add Razer PWM PC Fan Controller driver
-Date: Wed,  9 Dec 2026 13:32:52 -0600
-Message-ID:
- <SN1PR12MB25287D77912BCCC50BB49423A5552@SN1PR12MB2528.namprd12.prod.outlook.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <6633145c-56f5-421b-bb06-906ffed85673@roeck-us.net>
-References: <6633145c-56f5-421b-bb06-906ffed85673@roeck-us.net>
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 19:39:37 +0000
+Received: from IA3PR11MB9273.namprd11.prod.outlook.com
+ ([fe80::31a4:58c:e3b5:43fa]) by IA3PR11MB9273.namprd11.prod.outlook.com
+ ([fe80::31a4:58c:e3b5:43fa%6]) with mapi id 15.21.0688.011; Wed, 9 Dec 2026
+ 19:39:37 +0000
+From: Imre Deak <imre.deak@intel.com>
+To: <intel-gfx@lists.freedesktop.org>, <intel-xe@lists.freedesktop.org>
+CC: <sashiko-reviews@lists.linux.dev>
+Subject: [PATCH v3 09/13] drm/i915/ddi_mgr: Register encoders with dynamic DDI support
+Date: Wed,  9 Dec 2026 21:39:28 +0200
+Message-ID: <20261209193931.32697-1-imre.deak@intel.com>
+X-Mailer: git-send-email 2.49.1
+In-Reply-To: <20261207192418.1584765-10-imre.deak@intel.com>
+References: <20261207192418.1584765-10-imre.deak@intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: CH8P220CA0030.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:610:25d::19) To SN1PR12MB2528.namprd12.prod.outlook.com
- (2603:10b6:802:28::33)
-X-Microsoft-Original-Message-ID:
- <20261209193252.262482-1-chernyakin.victor.j@outlook.com>
+X-ClientProxiedBy: GVX0EPF0005F6BC.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:158:401::646) To IA3PR11MB9273.namprd11.prod.outlook.com
+ (2603:10b6:208:573::17)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -100,129 +132,502 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|IA1PR12MB6484:EE_
-X-MS-Office365-Filtering-Correlation-Id: d678f18b-0faa-4f94-ebc0-08df562b3c8a
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|8060799015|19110799012|13031999006|24121999003|4140399003|25010399006|51005399006|260925184616899003|24021099003|5072599009|15080799012|23021999003|22091999003|12091999003|1602099012|40105399003|10035399007|26121999007|4302099013|440099028|3412199025|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?Ax7GIPFhDC5bOpt0q8D6TU+y3ACUxZrPIu6WvLKEDyJf51kzo6222My5O/T4?=
- =?us-ascii?Q?DktPsfvc/oB1C5FgRUugQxng2Vhz0lYzkvHsBuHIdGwmIgURJ2VPZENuborP?=
- =?us-ascii?Q?rgkTFq1hQJumfBqvYkNRI2RidiVKCINSFGsI9kbwQyatxodoMQPosumy6R72?=
- =?us-ascii?Q?WMlSwX7LYC26tD+6JhikPjOQQ0z7bwXssXAJ4zrcUl61cCAS5jRixOysR0EI?=
- =?us-ascii?Q?gVWfV6CWMG6ymQbjQ4G1j7Lsdjloe1l43xCL0TVVT/e8vGoxXBioum29duLV?=
- =?us-ascii?Q?IhvXF0jDajCzRU9LaovR2104F+97sR7NBboco4GX1pkt8/EmOC1QJVQGS/CM?=
- =?us-ascii?Q?OI5ukO+Jtv/6HsO90XpPUhQ72LZBsNw6QzLAfnCMc6QvxhFxJ7FiUw5ymyRo?=
- =?us-ascii?Q?CIh2JHmCCThcNDZrnCRnfCk2KXonIK1/OGDsGKxV03iE/NdD1KJ56IU3YB3z?=
- =?us-ascii?Q?sY6AJARQd36cFo42cAFiwNlgTBjUS0lGbhswKEwJNsjnxZ06FAZW/P/gkdKU?=
- =?us-ascii?Q?Xxrmqr0lyn4KMiaXICFSVj7hbcttn7AAa6EvETVJBujdRyJ7Qxdl+R3fI1l3?=
- =?us-ascii?Q?Oo1BQsEW/gUhd+Y3nFqwNrtiV1mgRJTCsbkkOkJcSqlsS2C7rlL/5uDqkwE+?=
- =?us-ascii?Q?MOwQeC8VYwdn7PB3sYUB9mzFqIlDnEBMPsejFIIeRjD1qnI+vWBwS9lXVdIt?=
- =?us-ascii?Q?fwiAzp8NhqKqSylFgPWgt+8V7GS7YOzuNTSa7UrgdficpJvA8wzviSqL5o+i?=
- =?us-ascii?Q?GZ1PBltjfl+3+dopzYNFaQGiU14fXvHj7SyNkTgRz6c2XOiEBtBzPM6CSkTj?=
- =?us-ascii?Q?7zM15yZKt11jkSt8zcoLdU1K0z4TDjZZ4Z+z9oy8kpxEWxozrtm67SdNX35q?=
- =?us-ascii?Q?xeyH7Pgj/7UWi8R2cFJzi3NMozJew1Ma4djb8TMV50kFnhn27G+aJhvb3FV1?=
- =?us-ascii?Q?lVo17fpJXSvOfXt0Hweh9lgfm7O1q22V6/ujf7xS/vpcQYYgZ64GGJzVdvkn?=
- =?us-ascii?Q?BT5WvxHYgG4W9j2ZsAdl5+a6qIm5BPfLMs7dlq7PQ3zHMMcEXqeZ5mal7Tkv?=
- =?us-ascii?Q?nvuoip6QCFlL0lscm+I4njzIrcxZpPxVmOv3uiQovYJMHXLMik+ay1vbksGs?=
- =?us-ascii?Q?yEW7z/lhIz5HQd+RseHlajnd2k4UKlKiFQw88KBJJnQp+tYWahrVZX0=3D?=
+X-MS-TrafficTypeDiagnostic: IA3PR11MB9273:EE_|PH0PR11MB7633:EE_
+X-MS-Office365-Filtering-Correlation-Id: 39e745ca-b939-4db3-c93f-08df562c287a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|261021130227099003|261026130827099003|261021121427099003|261021133027099003|261026140227099003|261026135527099003|261022115727099003|261021135927099003|261022105027099003|261022075727099003|261021123027099003|261026121527099003|261028144727099003|261009223027099003|10067099003|261102123227099003|261022113327099003|11063799006|56012099006|6133799003;
+X-Microsoft-Antispam-Message-Info: eUo5RO37Bw9VFbbww3bJeAunqAG0rEPRE5oHJVuVvPYwqeIZeAAQ7+RrX7LuhkZ1iRImvuEfqIgH1S+wZD55bXIyYuNojEkSL2qZ00BtBQh57fdkeMjfNIyebn7CJqw0e8dvYWqTySFxhzaXvm2M8hV3tEvibg/9S7nI8+ziJo1cFBbmWJ1CpfY0nlZO57k3R5uDxxMVOd8OmW6eorz/dFfu8ZNfnpDzJq9UO3N0X5Pqw4D15IZV5xhyRi47xk7XdlmLwDi3oLb3xeTnkLqWG7WGVQ5S/K4IJZdoKJt0WdsIk4p11X/N0nG8ScX6BxOKOoRXQi1seJh9l5ncU1MB6X1bl28tedos8lSccsiv22UH8D/t23oc2I0atn21Fqr33UnHBy+wY8WuZN+V5PHUYyXT3iq1meOVN7mY/IxLQ15rkztrLiUn3CBxmO+yyBb3E3Y/cwT7uw/GA1ncGRbPKafw91PExIeorKv/TP/NVzT1Qipxz3bRqInARptx9ToVNyBo1k7T7AD9iAtIubswTOHLcLxeqjiMcV7FMuqMMP5aeDu2C273mQvexmFvdQcCgAGFF2zkVpjrk0GqZwCYbOdV4cJfkgqVFBuOklWfLrcM1Zp/g/rvMfF900AazM4BAnDY0TserpcHODVwgq9YejWmL9Q5jXX0tCV9+blxM1g=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA3PR11MB9273.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(261021130227099003)(261026130827099003)(261021121427099003)(261021133027099003)(261026140227099003)(261026135527099003)(261022115727099003)(261021135927099003)(261022105027099003)(261022075727099003)(261021123027099003)(261026121527099003)(261028144727099003)(261009223027099003)(10067099003)(261102123227099003)(261022113327099003)(11063799006)(56012099006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?hLS2yEXJRNwA/EfaOuggjMaDYBMdGvRu/3sgu/sXLEhNmqc/JvW77G7trYDZ?=
- =?us-ascii?Q?iLS/78NDoeNLbQA2Y4PlHCifGAvLaxqdIMap4VXYdLtOlyfkUIcTxu25Ow/7?=
- =?us-ascii?Q?/TVBpsF/LreFyyOgg9QX5LD2ZoW0z1sPTTWUovMNpfSHcs8IyRKa4YjwTW1R?=
- =?us-ascii?Q?QJnRkGa3BjAQBNvyV9lPYxs4/1mqqsCiuAvtKBRU46XCowhGPXf+nwHDFoin?=
- =?us-ascii?Q?kPJxSMrq1vM3gx219rI362y4Mp3r3YOBjdRwCmQLdoLxmm6XmD7HSw40MhOg?=
- =?us-ascii?Q?8qAsWicnbsPvByY2R+DlDB6Af2qJBiE+9UJ35P2O2Rg1oRVzA82ENbvYaTiQ?=
- =?us-ascii?Q?wCjEKMCA0jTiAElD0b32o/sTmy7RvwAGQgGDUmih4K6cwA6tS+ICz8mtZIR+?=
- =?us-ascii?Q?Vv8x8c4FPIvIJgz3qYNOA5cplrdS4c8nV5/oY8v3K/xr/pfBLTAjUYgHdJdR?=
- =?us-ascii?Q?7gmsnV94sPkMxw4N4mXxqdhppWQ38kSqsI+h/nOhvbrs0A9GHb64ws4fit73?=
- =?us-ascii?Q?2Ybzdj48HwD5j9xOk7hkodifcqz46JkdKWyRWvac9G3E+liEAki1IEueJW8K?=
- =?us-ascii?Q?X2WblbLW4hrq+PFdi62L09eMArGjBvJvx4ssVhFV9Tga6Zo7LCnZgxd2Ioa5?=
- =?us-ascii?Q?Ul/SiL2fqU7jyENzlCOctNvm1cxS/01arVLN7AZjF9XV2ZMXYU6wSp9wGejL?=
- =?us-ascii?Q?vs7jQoKZxjADR711C/rkeE4h7iQTOufCLnZvQCyai8/7NtWFRjYCnOh+z9m6?=
- =?us-ascii?Q?i+nWbCewhOjzMGnnHWOuJ5d23oO2bxD22HOIs6toFI72O3plFMPate917wk7?=
- =?us-ascii?Q?Oo71qh99YbN7/M6mFS3fooZmAuoFq4cFKD96hPzGSz1tVHwQG6Hx/8Nvs9iX?=
- =?us-ascii?Q?cTk4ZFSvBxY1CbI135ZviM0CB7T2+NCwfqEQNxpz58zRCBJISp544Rdlra1H?=
- =?us-ascii?Q?GHYT1xSZN+sl6t3DPvqY3cnN0EsD7xLdShemrwKDdcreWIbEJeuxy5pH6LKb?=
- =?us-ascii?Q?w7hVy/Vq1OlgtCYi1vc8A8KX2Ym6ZZTTIZzDsXitwh+bsuEyPUfiISW1RrCb?=
- =?us-ascii?Q?UrtJo3UijKmtHTj/bh3JQvz+LXnUG95OVna6LFIQ4FpQ8eRyIrAOSJ2HK2Pd?=
- =?us-ascii?Q?txSN6CZrCjFyXHfnNED9DAULXQYQco0Upkm1wbrm4vXztOfPGqupXrkXBFMj?=
- =?us-ascii?Q?6qmwdeJ4wDNEBPWJ09UtXGKXBEhE77imYL9yPKhHoUBaskOIlJaWvlzJKS15?=
- =?us-ascii?Q?ennUfZlyCDav5B+ctvAfuhhLIbr9aO1SK+8Xj6VDHJ52u+H/CUueuk4PPta2?=
- =?us-ascii?Q?4boSW2noD1eMd8kL33LEZgOZu7cPVhxWL7AoTmffM0PpDpM0HWLxUr8gFwqa?=
- =?us-ascii?Q?kar4GdP/Qwy3USt0wftHdzVh2qtBKd9C/YsiNZfxt8xHeVJbQw=3D=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d678f18b-0faa-4f94-ebc0-08df562b3c8a
-X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?mih/tAPC2mex34VDAFRhEtFJdVLAnQkWxMowSdKNcmmLiMAA9JkXsDygPjpP?=
+ =?us-ascii?Q?No3ZkQx/QXDYsOZer+LBLYwV6wJXuxZgBh3zL82x89UQonoVa8CbUx/kA7Z2?=
+ =?us-ascii?Q?yULO+OpQz9+y2FG8ed9mbPC61Wts2a1Mi4kl+TsE5ePxiz2i7fKfvd5Op6z6?=
+ =?us-ascii?Q?c7NSWevhnB50Zv4DlR43M8qVRHEwuxErqmpyczCOLcdXkKcw2aXuwD1mZSvF?=
+ =?us-ascii?Q?4QoV+gwMFIFehKvwMjrHiy0/1BkNkOhd/xvBVvFI9teqd/5yOvr2kxI9KxAZ?=
+ =?us-ascii?Q?oUhyms3BhkhQWRrJCCVsIHJhzgerwo7sla9Sqenb00H34vD+ZPIZNshXCsR6?=
+ =?us-ascii?Q?Mp1OrXXjn5X/WwfLAfSWRuKuUbFbqNSlufsz4DJXK8XSGkqsG8xw2gazKHr8?=
+ =?us-ascii?Q?irWQQNID4fdLoBkmZ5qpxSW4n1Vs761v1oyL63JSiMkuYeKjCq0uyPjKhsUh?=
+ =?us-ascii?Q?WJQq0Ac2sodweyb2sIwzUvLp7EZkZFiAsd4g3L711iqxiCzHeSl20nTZ9/5u?=
+ =?us-ascii?Q?LvYdTlVqMntN1scXO2AZzFbruUi6rI7sViPUx482sdDC1vii2P0yaWLTqacc?=
+ =?us-ascii?Q?V8l4Vx9g2zZDrGVG6v66FAv+fyaSURnRIz5GNz6VnU3+HZupL+bodrwnvq38?=
+ =?us-ascii?Q?d2VKGtmyfst/Nn+OtBhVGM5qBLqPP1/ftYGQKAT3qzuvYmKDe+8el+zlFsHR?=
+ =?us-ascii?Q?xdYFqo7zQ44zia35WymbkoRijf7PnQXBYjouvAxFOsMTOSmss2YzrWLh/ksq?=
+ =?us-ascii?Q?Tfs0y8lofQo3jlLKD/k5ssxleQVTaAeAEmWZfMEtP+G9F9TDund0m3JgYy6Q?=
+ =?us-ascii?Q?vMIUEpWLMPgJkTdTp49HKYeHkmuJVSO5NHvKh1N4n991tzpkerHtCmYMLXRV?=
+ =?us-ascii?Q?Wp/lHx1BVuemO4YeG9t4yo6TPX3TLnTg8zCG7KlzRzEQigFPondl4WxwhlTO?=
+ =?us-ascii?Q?O2YcHh3E7UdBwLXcAEL97LQryte+RpqbcxZux73DfFiCFx0eoa5PIJUrbHVC?=
+ =?us-ascii?Q?h1VpsSGGAEXQkwhHO0zPgvwhIwi/EcdUHdUGfR9dnn+tQBReT4v7SDYPHXw2?=
+ =?us-ascii?Q?XH97r7kIrPDRyMaj/tT5bR5NGF9zwkuSzl2gl2stOA5NK2hqOhq1PuChpE0V?=
+ =?us-ascii?Q?/cUFO05qWxYbbAXjUK6vhV6C7c3iwvXilL323V6KVwg/5Lj8oW7+UtHVtFvz?=
+ =?us-ascii?Q?FbMuJwEZPFEOk1sbGSK6mUWVz7BtEbb3GtgCKyt8uJIOT7Xl74zN1YruqnFJ?=
+ =?us-ascii?Q?xlOmxz/jt5aetYnvyy3BaMmzXd3qmASku773VLDUiWNDMkJdktokfeh+9nTS?=
+ =?us-ascii?Q?owlbyGi94ttrx1TSynAVKeVkfJeFLlq7BVL2HilMZEJg2LczeCev0IVZ77iO?=
+ =?us-ascii?Q?2UigljyH0UzH+GrxDWTulnpG95EH8bkcMpdslTYgFN0kP41ynWoMccZpEgi8?=
+ =?us-ascii?Q?H7IBFFNK1l/OZQD5olThrSE2S6HyQZsw/j9jrOOVa9Rh6qiMsTAnuQcMNv9W?=
+ =?us-ascii?Q?FuM3rlTK5eKVzTSOyc/vzM8iPwR1ATDvZLE9u1k1zyo9OQpDtMqS8xJHvOAD?=
+ =?us-ascii?Q?LoV6CpHn7WV4+E76WHiQ8zBw9i1MBLHiX2aCX8b63r3iZ0LIiL9is1WvnW0q?=
+ =?us-ascii?Q?vvy0KqI72kRrm5yPp8rFdABbgt3S1jd3zer1mK1kZJIC2OZRszr62BPde4py?=
+ =?us-ascii?Q?99watLivBq0PdXfRvT7gYFJOUpurrE1X5+FVX85Dr8IkY5Eeirvcs7OFyR/f?=
+ =?us-ascii?Q?Wx8eqZgQmQ=3D=3D?=
+X-Exchange-RoutingPolicyChecked: Gc+K2YmYpu9j1KO1qPTk7NyUKpTGMOrxYRc7qsnreiXSyf1hoZmOrFz8gAaRSWUVg8eXatJPWHDt+0v0l49uT/leop023wJwiDtkuvjd9fJ7jyPKk+k4C3Pq5wWWnkAGZ32Y309wkIyY9g+J9uoqNcHw/qH23aNd7B5CdqP+/2u2eKi27V4tm5kFDjQx+Onmavqs8Jd7BeA17QmxKonmJ7QYPAkMZN6hsOdApTFgT6JoHRVwUfeH2T2zW28WmHgfz/a9YIsGmGozJueAeBMJI6WMG/KipD7/0pF7PAwrIWzkSo6tm5CBxIIngFH7UkEd/OYaScnbVeBsqSBCICycqw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 39e745ca-b939-4db3-c93f-08df562c287a
+X-MS-Exchange-CrossTenant-AuthSource: IA3PR11MB9273.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:33:02.5897
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:39:37.1057
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6484
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: OkS6kwz3AlG0TkutAUupKBCs6jODVWcEUGU9J0vgPSyRKZiYXGDVINhQN7wsNg18OAO6kYls7qdk2OP/K5ciUQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB7633
+X-OriginatorOrg: intel.com
 
-> >>> +static void razer_pwm_remove(struct hid_device *hdev)
-> >>> +{
-> >>> +	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
-> >>> +
-> >>> +	hwmon_device_unregister(d->hwmon_dev);
-> >>> +	debugfs_remove_recursive(d->debugfs);
-> >>> +	hid_hw_power(hdev, PM_HINT_NORMAL);
-> >>> +	hid_hw_stop(hdev);
-> >>> +}
-> >>
-> >> [Severity: Medium]
-> >> Can dropping PM_HINT_FULLON before hid_hw_stop() cause a use-after-free on
-> >> usbhid's URBs?
-> >>
-> >> During HID driver unbind or module unload with USB runtime autosuspend
-> >> enabled, __device_release_driver() does not hold a runtime PM reference on
-> >> the parent USB interface.  Calling hid_hw_power(hdev, PM_HINT_NORMAL) drops
-> >> the interface usage count to zero and queues usb_runtime_suspend() on pm_wq.
-> >>
-> >> CPU0                              kworker (pm_wq)
-> >> razer_pwm_remove()
-> >>    hid_hw_power(..., PM_HINT_NORMAL)
-> >>      usb_autopm_put_interface()
-> >>                                    usb_runtime_suspend()
-> >>                                      ...
-> >>                                      hid_suspend()
-> >>    hid_hw_stop()
-> >>      usbhid_stop()
-> >>        usb_free_urb(usbhid->urbin)
-> >>                                        hid_cease_io()
-> >>                                          usb_kill_urb(usbhid->urbin)
-> >>                                            <-- use-after-free
-> >>        usbhid->urbin = NULL
-> >>
-> >> hid_suspend() calls hid_cease_io() without taking usbhid->mutex or checking
-> >> HID_STARTED, so usb_kill_urb() can access a struct urb that usbhid_stop() has
-> >> already freed before clearing the pointer, risking memory corruption or a
-> >> crash.
-> >>
-> >> Calling hid_hw_stop(hdev) before hid_hw_power(hdev, PM_HINT_NORMAL) keeps the
-> >> USB interface active until usbhid_stop() has freed and cleared the URB
-> >> pointers.
-> > 
-> > This initially seems plausible, but then isn't it a problem for almost
-> > all USB HID drivers that call hid_hw_power(..., PM_HINT_NORMAL)?
-> > This driver calls hid_hw_power(..., PM_HINT_FULLON) in probe() and
-> > hid_hw_power(..., PM_HINT_NORMAL) in remove(), but is this any different
-> > from the many drivers that make the same calls at the start and end of their
-> > "write" routines? (e.g. appletb_kbd_set_mode() in hid-appletb-kbd.c)
-> > It seems like for those drivers, a write followed by a device unload would
-> > cause the same issue. I would expect the USB HID core to prevent this.
-> > 
-> 
-> Other similar drivers in drivers/hwmon/ don't implement calls to
-> hid_hw_power(); they call hid_hw_open() and hid_hw_close() instead,
-> which handles the hid_hw_power() calls. Would that be another option ?
+Register encoders for the DDI pool shared by dynamic legacy and
+DP-alt/TBT-alt ports. Each pool encoder keeps a fixed DDI but may serve
+a different legacy PHY or an alt-mode sink, depending on the allocation.
 
-That takes us back to v2 of the patch and its races surrounding runtime PM:
+Register a DP connector for every pool encoder, even when its original
+VBT entry describes an HDMI-only legacy port, since it may instead serve
+a DP-alt/TBT-alt sink. If any dynamic legacy port supports HDMI/DVI,
+register an HDMI connector for every pool encoder too: an encoder
+originally described as an alt-mode port may be selected to drive that
+legacy PHY.
 
-https://lore.kernel.org/all/SN1PR12MB2528EBD01B6FF61D035BB5D2A5552@SN1PR12MB2528.namprd12.prod.outlook.com/
+When a DDI serves a legacy PHY, use that PHY's VBT entry for the
+encoder's link limits. Conversely, when a DDI whose VBT entry describes
+a legacy port serves an alt-mode sink, use the shared alt-mode VBT entry
+if available. For example, a DDI described in VBT as an HDMI-only
+legacy port can still be assigned to a DP-alt sink.
+
+Select encoder->devdata and the Type-C port's legacy mode based on the
+current allocation.
+
+BSpec gives no guidance on how to apply VBT link limits to alt-mode
+ports. For legacy and DP-alt entries the VBT port ID appears to identify
+the PHY. For TBT-alt entries it is unclear what that ID identifies.
+
+In principle, any CPU port (DDI) in the pool can drive the same DP-alt
+PHY. Any of those DDIs can also feed the same TBT DP-in adapter and
+reach the same downstream PHY through the tunnel's DP-out adapter.
+Assume that the alt-mode entries, at least within the DDI pool, specify
+the same maximum DP link rate and lane count.
+
+At probe, use the verified pool mask to select one alt-mode VBT entry
+for all alt-mode routes, including fallback after legacy allocation
+fails. The pool membership is fixed for the lifetime of the encoders,
+so the same VBT entry applies across route changes. Look for an alt-mode
+VBT entry first inside the pool and then outside it. If neither search
+succeeds, use the DDI's own VBT entry. Log a mismatch if the in-pool
+alt-mode VBT entries disagree on the maximum link rate or lane count.
+
+When the driver takes over an enabled legacy DDI, remember its lane
+reversal setting for the PHY it drives. Ignore the bit on a disabled
+DDI because it may still hold the setting for a different PHY that used
+the DDI earlier. Enable lane reversal for a legacy PHY if it's set in
+the VBT for that PHY or if it was already enabled when the driver took
+over the port. Leave lane reversal off for alt-mode routes.
+
+Reject modesets for a connector when the current allocation cannot
+support it, while allowing the connector to be detached.
+
+v2:
+- Select a shared alt-mode VBT entry at probe, preferring one in the
+  pool. Use it for DDIs serving DP Alt Mode or Thunderbolt sinks
+  (Sashiko).
+v3:
+- Track inherited lane reversal per PHY. Read it only from an enabled
+  legacy DDI so a stale bit on a disabled DDI is ignored (Sashiko).
+- When looking up a connector's dig_port, check for MST first to avoid
+  a race with setting its stream encoder (Sashiko).
+
+Cc: sashiko-reviews@lists.linux.dev
+Signed-off-by: Imre Deak <imre.deak@intel.com>
+---
+ drivers/gpu/drm/i915/display/intel_atomic.c  |   4 +
+ drivers/gpu/drm/i915/display/intel_ddi.c     |  18 +-
+ drivers/gpu/drm/i915/display/intel_ddi_mgr.c | 191 ++++++++++++++++++-
+ drivers/gpu/drm/i915/display/intel_ddi_mgr.h |   8 +
+ 4 files changed, 214 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/gpu/drm/i915/display/intel_atomic.c b/drivers/gpu/drm/i915/display/intel_atomic.c
+index 8badcd4c04aea..874df5e60cedc 100644
+--- a/drivers/gpu/drm/i915/display/intel_atomic.c
++++ b/drivers/gpu/drm/i915/display/intel_atomic.c
+@@ -37,6 +37,7 @@
+ 
+ #include "intel_atomic.h"
+ #include "intel_cdclk.h"
++#include "intel_ddi_mgr.h"
+ #include "intel_display_core.h"
+ #include "intel_display_types.h"
+ #include "intel_dp_tunnel.h"
+@@ -129,6 +130,9 @@ int intel_digital_connector_atomic_check(struct drm_connector *conn,
+ 	if (!new_state->crtc)
+ 		return 0;
+ 
++	if (!intel_ddi_mgr_connector_available(to_intel_connector(conn)))
++		return -ENODEV;
++
+ 	crtc_state = drm_atomic_get_new_crtc_state(state, new_state->crtc);
+ 
+ 	/*
+diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i915/display/intel_ddi.c
+index 25e8dedd17093..c8af8417a45b6 100644
+--- a/drivers/gpu/drm/i915/display/intel_ddi.c
++++ b/drivers/gpu/drm/i915/display/intel_ddi.c
+@@ -48,6 +48,7 @@
+ #include "intel_cx0_phy_regs.h"
+ #include "intel_ddi.h"
+ #include "intel_ddi_buf_trans.h"
++#include "intel_ddi_mgr.h"
+ #include "intel_de.h"
+ #include "intel_dip.h"
+ #include "intel_display_power.h"
+@@ -5297,6 +5298,12 @@ void intel_ddi_init(struct intel_display *display,
+ 		intel_bios_encoder_supports_hdmi(devdata);
+ 	init_dp = intel_bios_encoder_supports_dp(devdata);
+ 
++	if (intel_ddi_mgr_is_pool_ddi(display, port)) {
++		init_dp = true;
++		init_hdmi = intel_ddi_mgr_pool_supports_hdmi(display);
++		devdata = intel_ddi_mgr_get_devdata_for_ddi(display, port);
++	}
++
+ 	if (intel_bios_encoder_is_lspcon(devdata)) {
+ 		/*
+ 		 * Lspcon device needs to be driven with DP connector
+@@ -5479,8 +5486,11 @@ void intel_ddi_init(struct intel_display *display,
+ 
+ 	ddi_buf_ctl = intel_de_read(display, DDI_BUF_CTL(port));
+ 
+-	dig_port->lane_reversal = intel_bios_encoder_lane_reversal(devdata) ||
+-		ddi_buf_ctl & DDI_BUF_PORT_REVERSAL;
++	if (intel_ddi_mgr_is_pool_ddi(display, port))
++		dig_port->lane_reversal = intel_ddi_mgr_encoder_has_lane_reversal(encoder);
++	else
++		dig_port->lane_reversal = intel_bios_encoder_lane_reversal(devdata) ||
++			ddi_buf_ctl & DDI_BUF_PORT_REVERSAL;
+ 
+ 	dig_port->ddi_a_4_lanes = DISPLAY_VER(display) < 11 && ddi_buf_ctl & DDI_A_4_LANES;
+ 
+@@ -5508,7 +5518,9 @@ void intel_ddi_init(struct intel_display *display,
+ 			!intel_bios_encoder_supports_typec_usb(devdata) &&
+ 			!intel_bios_encoder_supports_tbt(devdata);
+ 
+-		if (!is_legacy && init_hdmi) {
++		if (intel_ddi_mgr_is_pool_ddi(display, port)) {
++			is_legacy = intel_ddi_mgr_is_legacy_pool_encoder(encoder);
++		} else if (!is_legacy && init_hdmi) {
+ 			is_legacy = !init_dp;
+ 
+ 			drm_dbg_kms(display->drm,
+diff --git a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c b/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
+index dab802536935d..7294d84994f1e 100644
+--- a/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
++++ b/drivers/gpu/drm/i915/display/intel_ddi_mgr.c
+@@ -45,7 +45,10 @@
+  * Each encoder keeps a fixed DDI and AUX channel. When a DDI is assigned
+  * to a legacy PHY, the encoder uses that PHY's HPD source, DDC pin, and
+  * VBT capabilities. For alt-mode connections the HPD source follows the
+- * DDI.
++ * DDI, while the VBT capabilities come from a single alt-mode VBT entry
++ * shared by all DDIs in the pool. Firmware can route a pool DDI to
++ * different DP Alt Mode or Thunderbolt ports. The VBT entry for that DDI
++ * may describe a different port, including an HDMI-only legacy port.
+  *
+  * Planned runtime allocation will let the driver assign and release legacy
+  * DDIs while the system is running. Firmware will still control DP Alt
+@@ -96,9 +99,12 @@ struct intel_ddi_route {
+ struct intel_ddi_mgr {
+ 	/* Only route entries with a bit set in pool_ddi_mask are used. */
+ 	struct intel_ddi_route route[INTEL_DDI_MGR_NUM_PORTS];
++	/* VBT entry for alt-mode routes, or NULL if VBT has no alt-mode entry. */
++	const struct intel_bios_encoder_data *alt_devdata;
+ 	u8 ddc_pin[INTEL_DDI_MGR_NUM_PORTS];
+ 	u8 pool_ddi_mask;
+ 	u8 legacy_phy_mask;
++	u8 reversed_lanes_phy_mask;
+ 	u16 ddc_pins;
+ 	bool has_hdmi;
+ 	bool enabled;
+@@ -111,6 +117,7 @@ struct intel_ddi_hw_state {
+ 	u8 pool_ddi_mask;
+ 	u8 busy_ddi_mask;
+ 	u8 assigned_phy_mask;
++	u8 reversed_lanes_phy_mask;
+ 	u8 allocated_ddi_mask;
+ };
+ 
+@@ -124,6 +131,11 @@ static enum tc_port ddi_to_tc(int ddi)
+ 	return TC_PORT_1 + ddi;
+ }
+ 
++static enum port tc_to_port(enum tc_port tc_port)
++{
++	return PORT_TC1 + tc_port - TC_PORT_1;
++}
++
+ static enum hpd_pin tc_to_hpd_pin(enum tc_port tc_port)
+ {
+ 	return HPD_PORT_TC1 + tc_port - TC_PORT_1;
+@@ -176,6 +188,74 @@ u8 intel_ddi_mgr_ddc_pin_for_ddi(struct intel_display *display, enum port ddi)
+ 	return display->ddi_mgr->ddc_pin[phy];
+ }
+ 
++bool intel_ddi_mgr_is_legacy_pool_encoder(struct intel_encoder *encoder)
++{
++	struct intel_display *display = to_intel_display(encoder);
++
++	return legacy_phy_for_ddi(display, encoder->port) != TC_PORT_NONE;
++}
++
++bool intel_ddi_mgr_encoder_has_lane_reversal(struct intel_encoder *encoder)
++{
++	struct intel_display *display = to_intel_display(encoder);
++	enum tc_port phy = legacy_phy_for_ddi(display, encoder->port);
++
++	if (phy == TC_PORT_NONE)
++		return false;
++
++	return intel_bios_encoder_lane_reversal(encoder->devdata) ||
++		(display->ddi_mgr->reversed_lanes_phy_mask & BIT(phy));
++}
++
++const struct intel_bios_encoder_data *
++intel_ddi_mgr_get_devdata_for_ddi(struct intel_display *display, enum port ddi)
++{
++	struct intel_ddi_mgr *mgr = display->ddi_mgr;
++	enum tc_port phy = legacy_phy_for_ddi(display, ddi);
++
++	if (phy != TC_PORT_NONE)
++		return intel_bios_encoder_data_lookup(display, tc_to_port(phy));
++
++	/*
++	 * Routes are all ALT if the manager fell back to ALT mode, in which
++	 * case DDIs with a legacy VBT entry can also serve alt-mode sinks.
++	 */
++	if (intel_ddi_mgr_is_pool_ddi(display, ddi) && mgr->alt_devdata)
++		return mgr->alt_devdata;
++
++	return intel_bios_encoder_data_lookup(display, ddi);
++}
++
++static struct intel_digital_port *connector_dig_port(struct intel_connector *connector)
++{
++	if (connector->mst.dp)
++		return dp_to_dig_port(connector->mst.dp);
++
++	if (intel_attached_encoder(connector))
++		return intel_attached_dig_port(connector);
++
++	return NULL;
++}
++
++bool intel_ddi_mgr_connector_available(struct intel_connector *connector)
++{
++	struct intel_digital_port *dig_port = connector_dig_port(connector);
++	struct intel_display *display = to_intel_display(connector);
++	struct intel_encoder *encoder;
++
++	if (!dig_port || !intel_ddi_mgr_is_pool_ddi(display, dig_port->base.port))
++		return true;
++
++	encoder = &dig_port->base;
++	if (connector->base.connector_type == DRM_MODE_CONNECTOR_HDMIA)
++		return intel_ddi_mgr_is_legacy_pool_encoder(encoder) &&
++			(intel_bios_encoder_supports_hdmi(encoder->devdata) ||
++			 intel_bios_encoder_supports_dvi(encoder->devdata));
++
++	return !intel_ddi_mgr_is_legacy_pool_encoder(encoder) ||
++		intel_bios_encoder_supports_dp(encoder->devdata);
++}
++
+ static const char *iom_lock_owner(u32 semaphore)
+ {
+ 	switch (semaphore & IOM_REQUESTOR_ID_MASK) {
+@@ -460,6 +540,93 @@ static int verify_ddi_pool(struct intel_display *display, u8 pool_ddi_mask)
+ 	return 0;
+ }
+ 
++static bool is_alt_devdata(const struct intel_bios_encoder_data *vbt)
++{
++	return vbt && (intel_bios_encoder_supports_typec_usb(vbt) ||
++		       intel_bios_encoder_supports_tbt(vbt));
++}
++
++/*
++ * Prefer an alt-mode VBT entry for a DDI in the pool. Firmware can
++ * assign a pool DDI to an alt-mode sink even when all in-pool VBT
++ * entries describe legacy ports. In that case, use the link limits
++ * from an alt-mode VBT entry for a DDI outside the pool, if available.
++ */
++static const struct intel_bios_encoder_data *
++find_alt_devdata(struct intel_display *display, u8 pool_ddi_mask)
++{
++	const struct intel_bios_encoder_data *in_pool_vbt = NULL;
++	const struct intel_bios_encoder_data *out_of_pool_vbt = NULL;
++	int ddi;
++
++	for (ddi = 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++) {
++		const struct intel_bios_encoder_data *vbt;
++
++		vbt = intel_bios_encoder_data_lookup(display, ddi_to_port(ddi));
++		if (!is_alt_devdata(vbt))
++			continue;
++
++		if (pool_ddi_mask & BIT(ddi)) {
++			if (!in_pool_vbt)
++				in_pool_vbt = vbt;
++		} else if (!out_of_pool_vbt) {
++			out_of_pool_vbt = vbt;
++		}
++	}
++
++	if (in_pool_vbt)
++		return in_pool_vbt;
++
++	drm_dbg_kms(display->drm, "DDIMGR: No alt-mode VBT entry in DDI pool 0x%02x%s\n",
++		    pool_ddi_mask, out_of_pool_vbt ? ", using one outside of the pool" : "");
++
++	return out_of_pool_vbt;
++}
++
++/*
++ * Firmware can allocate any pool DDI to any alt-mode sink, so the alt-mode
++ * VBT entries in the pool should describe the same capabilities.
++ */
++static void verify_alt_devdata(struct intel_display *display, u8 pool_ddi_mask,
++			       const struct intel_bios_encoder_data *alt_devdata)
++{
++	int ddi;
++
++	if (!alt_devdata)
++		return;
++
++	for (ddi = 0; ddi < INTEL_DDI_MGR_NUM_PORTS; ddi++) {
++		const struct intel_bios_encoder_data *vbt;
++
++		if (!(pool_ddi_mask & BIT(ddi)))
++			continue;
++
++		vbt = intel_bios_encoder_data_lookup(display, ddi_to_port(ddi));
++		if (vbt == alt_devdata || !is_alt_devdata(vbt))
++			continue;
++
++		if (intel_bios_dp_max_link_rate(vbt) == intel_bios_dp_max_link_rate(alt_devdata) &&
++		    intel_bios_dp_max_lane_count(vbt) == intel_bios_dp_max_lane_count(alt_devdata))
++			continue;
++
++		drm_dbg_kms(display->drm,
++			    "DDIMGR: Alt-mode VBT mismatch: DDI%d max rate %d lanes %d, used DDI%d max rate %d lanes %d\n",
++			    ddi, intel_bios_dp_max_link_rate(vbt),
++			    intel_bios_dp_max_lane_count(vbt),
++			    intel_bios_encoder_port(alt_devdata) - PORT_TC1,
++			    intel_bios_dp_max_link_rate(alt_devdata),
++			    intel_bios_dp_max_lane_count(alt_devdata));
++	}
++}
++
++static void select_alt_devdata(struct intel_display *display)
++{
++	struct intel_ddi_mgr *mgr = display->ddi_mgr;
++
++	mgr->alt_devdata = find_alt_devdata(display, mgr->pool_ddi_mask);
++	verify_alt_devdata(display, mgr->pool_ddi_mask, mgr->alt_devdata);
++}
++
+ static int verify_ddc_pins(struct intel_display *display, u8 pool_ddi_mask)
+ {
+ 	struct intel_ddi_mgr *mgr = display->ddi_mgr;
+@@ -525,14 +692,20 @@ static int readout_ddi_resource(struct intel_display *display, int ddi,
+ {
+ 	struct intel_ddi_mgr *mgr = display->ddi_mgr;
+ 	u32 consumer = IOM_DDI_CONSUMER_GET(hw_state->current_resources, ddi);
++	bool lanes_reversed = false;
+ 	enum tc_port phy;
+ 
+ 	if (ddi < INTEL_DDI_MGR_NUM_PORTS)
+ 		record_ddi_route(&hw_state->route[ddi], TC_PORT_NONE);
+ 
+-	if (hw_state->pool_ddi_mask & BIT(ddi) &&
+-	    intel_de_read(display, DDI_BUF_CTL(ddi_to_port(ddi))) & DDI_BUF_CTL_ENABLE)
+-		hw_state->busy_ddi_mask |= BIT(ddi);
++	if (hw_state->pool_ddi_mask & BIT(ddi)) {
++		u32 buf_ctl = intel_de_read(display, DDI_BUF_CTL(ddi_to_port(ddi)));
++
++		if (buf_ctl & DDI_BUF_CTL_ENABLE) {
++			hw_state->busy_ddi_mask |= BIT(ddi);
++			lanes_reversed = buf_ctl & DDI_BUF_PORT_REVERSAL;
++		}
++	}
+ 
+ 	if (!consumer_is_dpalt_legacy(consumer))
+ 		return 0;
+@@ -563,6 +736,8 @@ static int readout_ddi_resource(struct intel_display *display, int ddi,
+ 
+ 	record_ddi_route(&hw_state->route[ddi], phy);
+ 	hw_state->assigned_phy_mask |= BIT(phy);
++	if (lanes_reversed)
++		hw_state->reversed_lanes_phy_mask |= BIT(phy);
+ 
+ 	return 0;
+ }
+@@ -577,6 +752,7 @@ static int ddi_mgr_readout_hw_state(struct intel_display *display,
+ 	hw_state->pool_ddi_mask = resource_to_pool_ddi_mask(hw_state->current_resources);
+ 	hw_state->busy_ddi_mask = 0;
+ 	hw_state->assigned_phy_mask = 0;
++	hw_state->reversed_lanes_phy_mask = 0;
+ 	hw_state->allocated_ddi_mask = 0;
+ 
+ 	for (ddi = 0; ddi < IOM_DDI_NUM_SLOTS; ddi++) {
+@@ -607,6 +783,11 @@ static void ddi_mgr_store_hw_state(struct intel_ddi_mgr *mgr,
+ {
+ 	memcpy(mgr->route, hw_state->route, sizeof(mgr->route));
+ 	mgr->pool_ddi_mask = hw_state->pool_ddi_mask;
++	/*
++	 * Record active PHYs with lane reversal enabled. Keep any reversal
++	 * recorded earlier for PHYs that are idle now.
++	 */
++	mgr->reversed_lanes_phy_mask |= hw_state->reversed_lanes_phy_mask;
+ }
+ 
+ static int find_free_ddi(u8 ddi_mask, u32 resources)
+@@ -856,6 +1037,8 @@ void intel_ddi_mgr_init(struct intel_display *display)
+ 		goto out_free;
+ 
+ 	err = configure_ddi_resources(display, NULL);
++	if (mgr->pool_ddi_mask)
++		select_alt_devdata(display);
+ 	if (err)
+ 		goto err;
+ 
+diff --git a/drivers/gpu/drm/i915/display/intel_ddi_mgr.h b/drivers/gpu/drm/i915/display/intel_ddi_mgr.h
+index 0f84c7286dab6..887075e019770 100644
+--- a/drivers/gpu/drm/i915/display/intel_ddi_mgr.h
++++ b/drivers/gpu/drm/i915/display/intel_ddi_mgr.h
+@@ -8,12 +8,20 @@
+ 
+ enum port;
+ 
++struct intel_bios_encoder_data;
++struct intel_connector;
+ struct intel_display;
++struct intel_encoder;
+ 
+ void intel_ddi_mgr_init(struct intel_display *display);
+ 
+ bool intel_ddi_mgr_is_pool_ddi(struct intel_display *display, enum port ddi);
+ bool intel_ddi_mgr_pool_supports_hdmi(struct intel_display *display);
++bool intel_ddi_mgr_is_legacy_pool_encoder(struct intel_encoder *encoder);
++bool intel_ddi_mgr_encoder_has_lane_reversal(struct intel_encoder *encoder);
++bool intel_ddi_mgr_connector_available(struct intel_connector *connector);
+ u8 intel_ddi_mgr_ddc_pin_for_ddi(struct intel_display *display, enum port ddi);
++const struct intel_bios_encoder_data *
++intel_ddi_mgr_get_devdata_for_ddi(struct intel_display *display, enum port ddi);
+ 
+ #endif
+-- 
+2.49.1
 
