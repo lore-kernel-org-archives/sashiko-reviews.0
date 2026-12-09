@@ -1,104 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814187;
-	b=4+An8OfXS7NeWe3mEQKCoNVF0PK0k8svXu+0byVB3x/2ewOKGV2r3C21J1vtp6FBXEbf
-	 mMFTv76LRrUrmErr+M6B/Sh394BPkI8TQJV9A8XAnIzbDMAHVR5tWDknvCCRlvaRkMoFt
-	 f4SN3tZqSRX63F4TEfhJ3k1i0N0NujK5cE6D0+mIsMRja13b586OiUfCbqM/wUv3dKxsh
-	 OV90nqmNRvggdD9rh3cfIPhUegYFGfQNW2Te0y2npxlDw+PZsLn8gpcA3tfwysOvDGULk
-	 HEWRNFA6YGtRqbbDufrB+2n5lwzqvcAHR9AeSQ3OX1dum5NJg3k4yINpX4iLfM6T5hA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814187;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id;
-	bh=4I89MPVFqvyoVNDtzfCAaIqCzXCDTAbnXwDUh9Ze8T4=;
-	b=Vj/iO1wdQ6zKnTkyL4FOcVSO29K/7cAeQ9Lqk+U4JEcMX+Yo6UYh7jsw9IXJLSXaBllJ
-	 HnDF69w4j8oHMeGKLbroHz91UshHbjslwwwJJ4Vt8O0XhuW5STRmUeF12KQotu6R/Ml1q
-	 lCJgSQzEpuLC1MpWnJoWZPf3mwokKTkiGt7zZ/H/5ry6SW1gukVa0ZCNZvQSvYpyDuuo3
-	 wlX4Wwr8GXnv8HhOf/ugBu1ov5kFnWCM4Wc0mQGPXSTfjj2aFnM4TPhC13S7zNwhZBaOX
-	 uGFnoCj3b/4thyHV2UI9J4lm+N/6bJ9rdg9QE3HturVZUvVNqZwslzB4DhmT250ZTsQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=IzwKc1le;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=X64pmAUn;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=IzwKc1le;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=X64pmAUn;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796814188;
+	b=2IC7HfmuYukH5pPX34NnPdZgMKqzMcj+ldu2VUc2pWDPDbVrTFKr+umlyxCTlrvy5Uv/
+	 gJky4fDha4LtW/5dlM0N+/fbKp9C9/cbuBeOxuD1cNnLTe00ot5k9xNUVyoedJOtngCmy
+	 UJ8I6xT/3E68ZmgT02H+h/XB1WDFe/IcIXVsViYiaHsRPeG3Tm3ph4yFzwek91NaaPvkM
+	 brPqC3BG+/qwMcdYsf9l0RES7lpZTmIEnhdKBSwaTkc72p8w2JCxw5hNw3DkougHsoTFZ
+	 0Sy82k53oeloNrBEl3otaNu0xYgZWa+nxZoKYKsPk4L4IylejLPiPCJe1pswqpgCcDQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814188;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=js+5IHozvtEY7nWC/FtTO4wVPBOcHLytHmgn/ppez40=;
+	b=SRsn/BbwvGv2w+ZAYWK8yBPfekQexRzTzt8Rlf3l1JIkWY46fG3/Vls6sNUiPZC+8SCZ
+	 XQ4Y/uLAW8w/GPahZyByrFYCPMDx1tsvLcvlFjFINMGnnlVaKB9iJvbKeYLAzX4T1749K
+	 SGSLK+5Ij6iH85O+vPUxKjkUzzvbY3vuoLtm/hZuWXYUtPfYqVf4bxQI7ASYqJfaG6k0+
+	 DP5Q+0OcI0731o9CUuXDtNjKjK/cpklbBRHobBWeII5ZmZXyOzf8+PLyp1o9yVasy4F/w
+	 CkUBhwkqNrVfYSwo+0Wb9YpvEQ+iVjUKBM87vluyE/M2x/HA4EC+lMOZ3Mn07oCqQ3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KBjNxjDZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67048606A32D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 11:03:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67048606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E776606A339
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 11:03:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E776606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=IzwKc1le;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=X64pmAUn;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=IzwKc1le;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=X64pmAUn
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 731621FB3B;
-	Wed,  9 Dec 2026 11:03:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796814183; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4I89MPVFqvyoVNDtzfCAaIqCzXCDTAbnXwDUh9Ze8T4=;
-	b=IzwKc1lex6fD1DTSypXhEWJAsC4GE3zZvNGljALCfRoYY41T0dvB1BUl5F0x3FZocHEupM
-	0QiKbTO2s8Al/AL2oHkXV08xzJNKj2xI3FgJdsvFNcH7eS8pfk9Rx5TN8rDkcoGyUsolfH
-	sdnno7WWaKFutlKtg/yhgq32etQXo0w=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796814183;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4I89MPVFqvyoVNDtzfCAaIqCzXCDTAbnXwDUh9Ze8T4=;
-	b=X64pmAUno2BvFrk6al+j3JlfX0DWmUjXH3LftFx2ByUr3oWvbqq56EVGnNHgis0ePN0Pty
-	fabGf0IHkdzsLGBg==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=IzwKc1le;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=X64pmAUn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796814183; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4I89MPVFqvyoVNDtzfCAaIqCzXCDTAbnXwDUh9Ze8T4=;
-	b=IzwKc1lex6fD1DTSypXhEWJAsC4GE3zZvNGljALCfRoYY41T0dvB1BUl5F0x3FZocHEupM
-	0QiKbTO2s8Al/AL2oHkXV08xzJNKj2xI3FgJdsvFNcH7eS8pfk9Rx5TN8rDkcoGyUsolfH
-	sdnno7WWaKFutlKtg/yhgq32etQXo0w=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796814183;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4I89MPVFqvyoVNDtzfCAaIqCzXCDTAbnXwDUh9Ze8T4=;
-	b=X64pmAUno2BvFrk6al+j3JlfX0DWmUjXH3LftFx2ByUr3oWvbqq56EVGnNHgis0ePN0Pty
-	fabGf0IHkdzsLGBg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 20F93134C6;
-	Wed,  9 Dec 2026 11:03:03 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id GciNOmY1GWs0XQAAD6G6ig
-	(envelope-from <hare@suse.de>); Wed, 09 Dec 2026 11:03:03 +0000
-Message-ID: <1ae16dfd-1f0a-457d-a1e0-53788976ed51@suse.de>
-Date: Wed, 9 Dec 2026 12:03:02 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KBjNxjDZ
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9215934a14cso8514396d6.0
+        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 03:03:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796814187; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AgZadOYBosHZVyovd5maEPS2u79Qn8IU+qVOviPbxHW6RQYDjD16XraWq730LIe47a
+         oj69m17oqvyZSRud7PKQi5M3T5bI67f99ll9r9Jm8QIQczhLqDphC5oiLA9pjRHzjXaD
+         ey0TCwvXgr9CAnS/tACUGsVqAzOy40pL2/EnN//279sSvJeODFy+fIDNJO0NfekXDpYy
+         5MLRxooy97VMMqveR05+M32MrLqx8/m9IadTnxQdMuVZYlIR4blJP0fRGrGBZ7l8vIv3
+         XXBMActlHdgI5wrsrBTVGvO9eumTGsOsLB6e2Dnw44mZ2ewYE07nT2TX7C7ajlk50atR
+         ZXaw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=js+5IHozvtEY7nWC/FtTO4wVPBOcHLytHmgn/ppez40=;
+        fh=pCaQ91n9+0xLXOBRkl3FiHd/nbs9bJBcEM6dNw/Vz9w=;
+        b=XQv2zfGJw5WuUvpq+605zAUqSObqq4bKCguA51dkYiSXa8BQeKIi6QU6AKQcVhTNTP
+         HJ0pzhPnFamOykEgkvloZ82rtf8KRcmM8m+apQemFOVYR+4xCX7Z/dtAzKg0574xpxc6
+         F5YeBOuPZIAOBORZ41dKUZKUoWn2iNBbDMP6faZntSogobB26F3knSSnmrPwaIlcNadT
+         nF5YuUqSQUDqXOr19YHUe8zyvFNYk4+Ng4x0/CDFz7PRmX3//DQZ5iKdPYS8G8p6FslA
+         qrnSEdrOotcw1auUMArsVCIpKrB/lVquiu6Obp7w/sga0CsZSByRoB4jFcT++qtJfPm1
+         egZw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796814187; x=1797418987; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=js+5IHozvtEY7nWC/FtTO4wVPBOcHLytHmgn/ppez40=;
+        b=KBjNxjDZ6rg4ebm2u4x+0YItDM3MeSKUHSB7EZr9nNQHlOocjxE1dYIAFMIoPLt7O3
+         +ZBGa5wL6097h8grmL8Xt5e4JURs5GYMzIVjoZXSx0HI2SLcqFot5qHMphl0zjquFWkp
+         V+IuELY9QWxkAJA0zjJZy6GE/xTksCU0gSYW7UMt0xndVcnZPBvWM3nq9iv9klDLln/5
+         UFtmdwwAJzc2EFxqC5EMBVBGPbZ6YbKhsahIJXv5v97vhehhMF26M1JATxDCcAdg/Suc
+         HllZPywDxVm8xGMx6RYq9JSRz1cOOtVafh0pn8L0v9F+/sXPiVvQXpN1ivUxTd0vjlQl
+         8u6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796814187; x=1797418987;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=js+5IHozvtEY7nWC/FtTO4wVPBOcHLytHmgn/ppez40=;
+        b=wpHPtCk18VfphEMsuujMOjxyo4y5CG1gXcG/XDj4kUi8GQNyKtO8aK1rVaqgH0yL1P
+         pXgSb2ImIFNSwrKJFdtaO0uTCxGdoAO5Nw3OqlYBMlSxmzNYdofNELJ/H+0wI0y3xQIo
+         B7Ie3p2J9qm8EvocUgj5M4c3ShH4m6mJoKW1e2AoVb9uO769ami/NCtgjO0wQvrE2tsc
+         qZeXjdD7P8VuktSdTT9ZMVDmafXEEz+qnO1GX0zScDBS+CeaoICUrlBUNW8oe7tcOs6+
+         SYuH4tDaqX5PUK622CKOr9OV+n+kTLTKaWPCQMsQiUbZBjMuRfykiWiN8JpMPrnhytG7
+         53XA==
+X-Gm-Message-State: AB4q+uGwPNi9JEeNNSCS403ODguY5ZN5QVUWZmB6ax2CyYZZ9vzGP7ov
+	F4O7pHTnhbMfSHK6F+3SrlftQKQpFtJ51/RqGwTkPUzAp+CBl0DgTKe4G//48nnUy9LKuzXTSgE
+	fTvR3qohdtn0w6ZlHteI7cQewN7i0Zlc=
+X-Gm-Gg: AZFdTZch38+M6ezbKiTNAkLB8ofCiPw4iOExTtYrYnulbTZohJ5mQ5sGJo+icW+/xES
+	2Sc9ZYOo3cGuA2uKkFMXg5QLs109RrrqWvjskr3+qQGUBN+or3EkNR/e5ZmAVfG0tByUVKrZo+5
+	qmO6ifZp0s1tBkIAb5AsXm8HK5gLT9mg+3S0zDOueVY/e8LhGwnwdI7KhLUR3A9V6SJ4nVpTDC4
+	0MOlC1oJI61ddg1UB5wpbEBWBB5xKqDIyWN/CFJkZyAwEX3fQ3+K1kJKlCVqoDk93/Lm+dXvDDg
+	QvFAf3J39g6YmYHf3C0/e1In0L8cuOIQnx26Vasa5RGnoXC7DDIADhvTGuJoji3IGE2f8+s4aYR
+	PWpl8yhC+D3VdCizzScyh+wIeQL4Y1PhG8IheqvbOs0G+q2tsVLml38ibV7UE/GPXqUMNtulQD5
+	A3Qr6aE4r2gKf4P1QPOZTKBhFKQ0t1DPTjkpq2kADuLfbG5FblopXJ+XLvpTwACcDFuqAmrHMqf
+	FuTW7RO6lCy3eafbYlGgK3ZaTnAGIZ2uAYk
+X-Received: by 2002:a05:6214:27eb:b0:921:1e23:3e9c with SMTP id
+ 6a1803df08f44-923c36f315amr33663636d6.18.1796814187062; Wed, 09 Dec 2026
+ 03:03:07 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -108,180 +104,46 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 06/15] nvme-keyring: add 'dhchap' key type
-To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261208-dhchap-keyring-v4-v8-6-78b559207d47@kernel.org>
- <sashiko-outbox-256484@kernel.org>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <sashiko-outbox-256484@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-13.50 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	MX_GOOD(-0.01)[];
-	FROM_HAS_DN(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	ARC_NA(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[17];
-	MIME_TRACE(0.00)[0:+];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_TRACE(0.00)[suse.de:+];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_DN_SOME(0.00)[];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[infradead.org:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:email,suse.de:dkim]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -13.50
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 731621FB3B
+References: <20261208160626.17200-1-ms1qaz@gmail.com> <20261208160626.17200-2-ms1qaz@gmail.com>
+ <sashiko-outbox-257026@kernel.org> <6ab68394-1e32-43ed-9121-627525ba0584@suse.com>
+In-Reply-To: <6ab68394-1e32-43ed-9121-627525ba0584@suse.com>
+From: Mateusz Sikora <ms1qaz@gmail.com>
+Date: Wed, 9 Dec 2026 12:02:56 +0100
+X-Gm-Features: Aa3M54rnDUMAROF47dh-Vi_PTONUcacDxFWmSfo4_srQgjfoJmF5Tv4-RSOWZH8
+Message-ID: <CAJVRaEX+4MJqAnQfQo3ketdUtaPvSSMXWo5MaEnWMHAPOjD2dQ@mail.gmail.com>
+Subject: Re: [PATCH v3 1/5] USB: core: add helpers to kill and poison several
+ urbs at once
+To: Oliver Neukum <oneukum@suse.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-usb@vger.kernel.org, 
+	Alan Stern <stern@rowland.harvard.edu>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Johan Hovold <johan@kernel.org>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/8/26 1:40 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [High] nvme-keyring: KEY_TYPE_NET_DOMAIN causes NULL deref when
->    CONFIG_NET=n
-> - [Medium] nvme-keyring: user_update() reserves raw datalen instead of
->    quotalen
-> - [Medium] nvme-keyring: %lu format mismatch for size_t in
->    nvme_dhchap_psk_preparse()
-> - [Low] nvme-keyring: wrong filename keytype-dhchap.c in MAINTAINERS
-> - [Low] nvme-keyring: inverted kernel-doc for
->    nvme_dhchap_encoded_key_size()
-> --
-> 
-> commit b88b2e1c1f7c086a944cd0ad04cdf638773edeb2
-> Author: Hannes Reinecke <hare@kernel.org>
-> 
-> nvme-keyring: add 'dhchap' key type
-> 
-> This commit adds a standalone 'dhchap' key type module for storing
-> DH-HMAC-CHAP secret keys using a user-type compatible payload with a
-> base64-encoded read callback.
-> 
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index c69ba4d35d7f3..7f46345640169 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -20052,6 +20052,7 @@ L:	linux-nvme@lists.infradead.org
->>   S:	Supported
->>   F:	drivers/nvme/common/auth.c
->>   F:	drivers/nvme/common/keyring.c
->> +F:	drivers/nvme/common/keytype-dhchap.c
-> 
-> [Severity: Low]
-> The file added by this patch is drivers/nvme/common/keytype_dhchap.c with
-> an underscore rather than a hyphen, so this entry will not match it.
-> 
-Will be fixed with the next round.
+On Wed, Dec 09, 2026 at 11:33:47AM +0100, Oliver Neukum wrote:
+> On 08.12.26 17:28, sashiko-bot@kernel.org wrote:
+> > Does calling usb_kill_urb() here repeat the blocking, memory barrier, and
+> > usb_hcd_unlink_urb() work already done by the first two loops?
+>
+> Yes, but it also waits for the completion handlers to finish. Hence it
+> cannot be left out.
 
->> diff --git a/drivers/nvme/common/keytype_dhchap.c b/drivers/nvme/common/keytype_dhchap.c
->> new file mode 100644
->> index 0000000000000..8d00f2f754303
->> --- /dev/null
->> +++ b/drivers/nvme/common/keytype_dhchap.c
-> 
-> [ ... ]
-> 
->> +	/* Limit the maximum size of a key to 1k to avoid overflow */
->> +	if (!prep->data || prep->datalen < 10 || prep->datalen > 1024) {
->> +		pr_debug("%s: Invalid key data length %lu",
->> +			 __func__, prep->datalen);
->> +		goto out_err;
->> +	}
-> 
-> [Severity: Medium]
-> Should %lu be %zu here?  prep->datalen has type size_t, so %lu triggers a
-> -Wformat warning (and breaks CONFIG_WERROR=y builds) on 32-bit
-> architectures.  The format string is also missing a trailing newline.
-> 
-Fixed for the next version.
+The wait on use_count covers that as well: __usb_hcd_giveback_urb()
+decrements use_count only after urb->complete() has returned, which is
+what usb_kill_urb() relies on too.
 
-> [ ... ]
-> 
->> +/**
->> + * nvme_dhchap_encoded_key_size - Size of the base64-encoded key
->> + * @size: size of the decoded key
->> + *
->> + * Returns the expected size of the key after base64 decoding
->> + * including 4 bytes of CRC.
->> + */
->> +static inline int nvme_dhchap_encoded_key_size(int size)
-> 
-> [Severity: Low]
-> This kernel-doc says "after base64 decoding", but
-> nvme_dhchap_encoded_key_size() returns the size after base64 encoding.
-> 
-Fixed for the next version.
+> > Since all URBs are already blocked and unlinked, could this loop wait
+> > directly with wait_event(usb_kill_urb_queue, atomic_read(&urb->use_count)
+> > = 0) for each URB with non-NULL urb->dev and urb->ep?
+>
+> Yes, but that would be a layering violation. A device driver for an
+> interface is not allowed to touch the use_count member of struct urb.
+>
+> If we really wanted to do that it would take a new API provided
+> by usbcore.
 
-> [ ... ]
-> 
->> +static struct key_type nvme_dhchap_psk_key_type = {
->> +	.name           = "dhchap",
->> +	.flags          = KEY_TYPE_NET_DOMAIN,
-> 
-> [Severity: High]
-> Can KEY_TYPE_NET_DOMAIN cause a NULL pointer dereference when CONFIG_NET
-> is disabled?
-> 
-> NVME_KEYTYPE_DHCHAP does not depend on NET, and init_nsproxy.net_ns is
-> NULL when CONFIG_NET=n.  Any add_key("dhchap", ...) then dereferences
-> current->nsproxy->net_ns->key_domain in key_set_index_key() and oopses.
-> Either depend on NET in Kconfig or gate the flag on IS_ENABLED(CONFIG_NET).
-> 
+The helper is in drivers/usb/core/urb.c, next to usb_kill_urb(), which
+waits in the same way, so no driver would touch use_count. But the
+second unlink only costs a lock round trip per urb when stopping them,
+so I'm happy to keep usb_kill_urb() there if you prefer.
 
-Fixed with the next version.
-
->> +	.preparse       = nvme_dhchap_psk_preparse,
->> +	.free_preparse  = user_free_preparse,
->> +	.instantiate    = generic_key_instantiate,
->> +	.update         = user_update,
-> 
-> [Severity: Medium]
-> Does pairing generic_key_instantiate() with user_update() overcharge key
-> quota on update?
-> 
-> nvme_dhchap_psk_preparse() sets prep->quotalen to the decoded payload
-> size (38, 54, or 70 bytes) while prep->datalen stays at the raw input
-> length (up to 1024 bytes).  generic_key_instantiate() reserves
-> prep->quotalen, but user_update() reserves prep->datalen.
-> 
-> Updating a key via keyctl(KEYCTL_UPDATE, ...) therefore inflates
-> key->datalen and quota usage, and can fail with -EDQUOT when rotating a
-> key in place near the quota limit.  A dedicated update callback reserving
-> prep->quotalen would keep creation and update consistent.
-> 
-Added a new nvme_dhchap_psk_update() function in the next version.
-
-Cheers,
-
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Mateusz
