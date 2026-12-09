@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796783188;
-	b=USxXRjdOhPdlL2Ge7RnuvH2/ERjQXiRtheatv40ijLwL/hHhhYbrL+fMxVBrP9gEA++p
-	 wcuAENnLy1IEa8Z+gq8HcYXoaok5Dn3E8cT7FDoIxASDIclt63U7g0rXk45xpyecnajrE
-	 XdkLqmC/W1KeGcQpVnh+ICEwumt3fiLBPGyK50wxKDjkOVnYC0thmq35w+NlMasJL90rm
-	 sZ5nzuO6NVrOMEqXQS6Aleg+yX0B3JOPexZyiO20Dk6dBsz/LLe/Eptt5hFid29AW5a1R
-	 3A9har9siQG9zNpPt1QsjNqcnrwlCdER/n9Q4ugIO6OsycnFOZwB25a3DtMnRFkf+DA==
+	t=1796783213;
+	b=NktxTV3mUhdyz1MPFAfgleT7HWIeMd9oup2XFFxJkdSQgdPpWtKNRGifhTgPOPkNtT2G
+	 pGRFztxd29UuTfkHSDSDZDXq91G2kxOa5QwnALXe5wnGbuEDcMKVMQk8KMPnXRw17PHtI
+	 2udXEJH5afGwYmBygm6N+f83ZmiRf+lZixsOT7AzaHtgjenY9uN3uPpUv1vSbC1gtIv+X
+	 nSsCZ7MfKtIm7w+VQYTWRGnumNhW6BsHB0AdQMXKgC9zzhC4h0GVr89WbJBOecl2Vvk1r
+	 C7zbl1yc8t9BC8TtYS/CCjpAUqSYbgxEK5YucIwexDfwxUqKA8s14IpCvraDpT86oTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796783188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796783213;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=jFWJO7mr/TqDKDfe5dfzWndxGnQyFIWsmKAbbV+PN9Y=;
-	b=jNp7D4IKVI/2kc3/FeHEjwczJmYY3Q1nhbnE2ucUoqLkWB5PsONJ0RHdBvfKbBWmossQ
-	 n/VK+SfCb8QuKsDBj4vSATBkHrxt9FN5pANlH8PUyqI2UysGHF4OmdytkfSmz2qztzrAY
-	 w13rZzR2CnFEcrT2utXW9ht1P/6MbuLb400LhkNf3yCh3IhizZB15vzYfJUNFU2qih2Pp
-	 Mih7Wz1ZEJfdTKQ98PAKj4twdnP7bzDh+aXWVX4va3uw4uiZV5UasWW7wytr/HxhpN9tT
-	 paV5PU0uuHzLw212M5zUlXSmF1FLzHrIRyXP61awJkEEvlpkIUm7hXhvghoDtURouXg==
+	bh=Z9W0njNhFXEqp2nTiyH+4SZNz3tpkcUk8O7NE8bhi44=;
+	b=HvGFli1NSZlYVia7Hoqn1Zp3fUbb3VzPDxGlgGvFd+hSk4hszxF4G++75PHlcmDyRuba
+	 lsnXwFSbVc8vmuxYR0lMYINjTO61OM64QgfzBy6gTVVDFoqO3bKRE5g9l7qsoNVTgPtXA
+	 T+sQvXJSusjztNN/HPWV767P7vtn+JoU+c+5uszWvPA22C21DlW3LZ0f0oqqfzpsyZCUV
+	 A98FePLspxiVPTdJrXC3qEjehEvBxbZPkIKbr/bIdUpKmIaUNHu1ZhYEU3hbU49H2kwip
+	 yOsqLjfV4Ma3DHGZucy9EnLulF6CQ7GIN6nEV3W9doH0Hg20+TOT+tNGe7ZAY3ZgO/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aRmAfztL;
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=m91lfodk;
+	arc=none smtp.remote-ip=115.124.30.131
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B6F8606A32D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 02:26:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B6F8606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44E00606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 02:26:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44E00606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=aRmAfztL
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=m91lfodk
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796783185; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=jFWJO7mr/TqDKDfe5dfzWndxGnQyFIWsmKAbbV+PN9Y=;
-	b=aRmAfztLncOEPp0dxqxDDsOzp0VSF1jU8X1vaQaN6evoSMdlhXtMa92jeqm3+3hV+ikp47/7s0gI1sjtBsr4QKzDhxR8L5KDme/6RhAhPEyasLpdKCym8/PvNz+z+NjQ69tkRCG/gnb+wY+gBgUlvfGCUMkgU3yWoieZGufU3kM=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=2;SR=0;TI=SMTPD_---0XGq6JvB_1796783183;
-Received: from 30.178.68.142(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XGq6JvB_1796783183 cluster:ay36)
+	t=1796783209; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=Z9W0njNhFXEqp2nTiyH+4SZNz3tpkcUk8O7NE8bhi44=;
+	b=m91lfodkZZ3fWUa5BSl5kSFpeBMwBTlpprxnaQtnTdDzLDEmxLmlyHNaJqgVJ/yi3m5PhYEuBdR8mLIB787V5ki8V2u2sFyjntRx7kcDKYRgHHLvP/sphbKEz/JOSaCDHkhLbeqYCIjNzVLCDQWQ35FvDq+LTVu0UM5nuWSlQ4k=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=2;SR=0;TI=SMTPD_---0XGpyu-i_1796783208;
+Received: from 30.178.68.142(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XGpyu-i_1796783208 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 10:26:24 +0800
-Message-ID: <561602d0-e738-4e36-acad-4555714be1d4@linux.alibaba.com>
-Date: Wed, 9 Dec 2026 10:26:23 +0800
+          Wed, 09 Dec 2026 10:26:49 +0800
+Message-ID: <ca3192d3-f6c9-4453-8180-9316d3fb9b1d@linux.alibaba.com>
+Date: Wed, 9 Dec 2026 10:26:48 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -54,104 +54,74 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] nvme: add a tracepoint for ANA state changes
+Subject: Re: [PATCH 2/3] nvme: add a tracepoint for path failover
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-nvme@lists.infradead.org
 References: <20261208125053.1211945-1-kanie@linux.alibaba.com>
- <20261208125053.1211945-4-kanie@linux.alibaba.com>
- <sashiko-outbox-256565@kernel.org>
+ <20261208125053.1211945-3-kanie@linux.alibaba.com>
+ <sashiko-outbox-256567@kernel.org>
 From: Guixin Liu <kanie@linux.alibaba.com>
-In-Reply-To: <sashiko-outbox-256565@kernel.org>
+In-Reply-To: <sashiko-outbox-256567@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
 
-在 2026/12/8 21:03, sashiko-bot@kernel.org 写道:
+在 2026/12/8 21:04, sashiko-bot@kernel.org 写道:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [High] nvme: build failure in nvme_ana_state tracepoint when
->   CONFIG_NVME_MULTIPATH=n
-That right.
-> - [Medium] nvme: missing TRACE_DEFINE_ENUM() for enum nvme_ana_state in
->   trace.h
+> - [Medium] nvme: trace_nvme_failover() reads stale or zeroed cmd on host
+>   path errors
+> - [Low] nvme: nvme_failover tracepoint defined unconditionally without
+>   MULTIPATH
 Fixed in v2.
 
 Best Regards,
-
 Guixin Liu
 > --
 >
-> commit 84c22af268673254424140f9421c3f02f196f2bb
+> commit 4bb734802d75a0306f6944a834d9c16dbf8a8ad7
 > Author: Guixin Liu <kanie@linux.alibaba.com>
 >
-> nvme: add a tracepoint for ANA state changes
+> nvme: add a tracepoint for path failover
 >
-> This commit adds a nvme_ana_state tracepoint and emits it from
-> nvme_update_ns_ana_state() whenever a namespace path changes its ANA state.
+> This commit adds the nvme_failover tracepoint and emits it from
+> nvme_failover_req() before the request status is cleared.
 >
 >> diff --git a/drivers/nvme/host/trace.h b/drivers/nvme/host/trace.h
->> index e4f2620808a8f..bd3d2bd2b799d 100644
+>> index 3679140392c07..e4f2620808a8f 100644
 >> --- a/drivers/nvme/host/trace.h
 >> +++ b/drivers/nvme/host/trace.h
->> @@ -211,6 +211,47 @@ TRACE_EVENT(nvme_failover,
->>  		__entry->retries, __entry->flags, __entry->status)
->>  );
+>> @@ -177,6 +177,40 @@ TRACE_EVENT(nvme_ctrl_state,
 >>  
->> +#define ana_state_name(state) { state, #state }
->> +
->> +TRACE_EVENT(nvme_ana_state,
->> +	TP_PROTO(struct nvme_ns *ns, enum nvme_ana_state old_state,
->> +		 enum nvme_ana_state new_state),
->> +	TP_ARGS(ns, old_state, new_state),
->> +	TP_STRUCT__entry(
->> +		__array(char, disk, DISK_NAME_LEN)
->> +		__field(int, ctrl_id)
->> +		__field(u32, nsid)
->> +		__field(u32, grpid)
->> +		__field(enum nvme_ana_state, old_state)
->> +		__field(enum nvme_ana_state, new_state)
->> +	),
->> +	TP_fast_assign(
->> +		__entry->ctrl_id = ns->ctrl->instance;
->> +		__entry->nsid = ns->head->ns_id;
->> +		__entry->grpid = ns->ana_grpid;
-> [Severity: High]
-> Does this break the build when CONFIG_NVME_MULTIPATH is disabled?
+>>  #undef ctrl_state_name
+>>  
+>> +TRACE_EVENT(nvme_failover,
+> [Severity: Low]
+> Should this tracepoint be guarded by #ifdef CONFIG_NVME_MULTIPATH?
 >
-> struct nvme_ns only defines ana_grpid under CONFIG_NVME_MULTIPATH, while
-> drivers/nvme/host/core.c defines CREATE_TRACE_POINTS and includes trace.h
-> unconditionally.  With CONFIG_TRACEPOINTS=y and CONFIG_NVME_MULTIPATH=n,
-> expanding TP_fast_assign fails to compile.
->
-> Guarding this tracepoint with CONFIG_NVME_MULTIPATH would fix the build
-> and avoid registering an unused event.
+> multipath.o is only built when CONFIG_NVME_MULTIPATH is enabled, while
+> core.c always defines CREATE_TRACE_POINTS.  With CONFIG_NVME_MULTIPATH=n
+> and CONFIG_TRACING=y, nvme_failover has no callers, triggering a
+> WARN_ON_UNUSED_TRACEPOINTS build warning and leaving a dead tracefs event.
 >
 > [ ... ]
 >
->> +	TP_printk("nvme%d: %snsid=%u, grpid=%u, %s -> %s",
->> +		__entry->ctrl_id, __print_disk_name(__entry->disk),
->> +		__entry->nsid, __entry->grpid,
->> +		__print_symbolic(__entry->old_state,
->> +				 ana_state_name(NVME_ANA_OPTIMIZED),
->> +				 ana_state_name(NVME_ANA_NONOPTIMIZED),
->> +				 ana_state_name(NVME_ANA_INACCESSIBLE),
->> +				 ana_state_name(NVME_ANA_PERSISTENT_LOSS),
->> +				 ana_state_name(NVME_ANA_CHANGE)),
->> +		__print_symbolic(__entry->new_state,
->> +				 ana_state_name(NVME_ANA_OPTIMIZED),
->> +				 ana_state_name(NVME_ANA_NONOPTIMIZED),
->> +				 ana_state_name(NVME_ANA_INACCESSIBLE),
->> +				 ana_state_name(NVME_ANA_PERSISTENT_LOSS),
->> +				 ana_state_name(NVME_ANA_CHANGE)))
->> +);
+>> +		__entry->nsid = le32_to_cpu(nvme_req(req)->cmd->common.nsid);
+>> +		__entry->cid = nvme_req(req)->cmd->common.command_id;
+>> +		__entry->opcode = nvme_req(req)->cmd->common.opcode;
 > [Severity: Medium]
-> Should the enum nvme_ana_state values be registered with
-> TRACE_DEFINE_ENUM()?
+> Can this read zeroed or stale data from nvme_req(req)->cmd when failover
+> is triggered by a host path error?
 >
-> Because NVME_ANA_* are C enumerators rather than preprocessor macros, the
-> event format file keeps the raw enum names instead of their numeric values.
-> Userspace tools such as perf and trace-cmd then cannot decode old_state and
-> new_state into symbolic names.
+> When a controller or queue is not ready, transport ->queue_rq() callbacks
+> call nvme_fail_nonready_command() before nvme_setup_cmd() formats cmd.
+> For multipath requests, nvme_clear_nvme_request() leaves cmd untouched and
+> nvme_host_path_error() -> __nvme_complete_rq() reaches nvme_failover_req().
+>
+> As noted in commit bddb911d28d4 ("nvme: skip trace completion for host
+> path errors"), cmd was never initialized on this path, so nvme_failover
+> logs zeros or the nsid, cmdid, and opcode left behind by an earlier
+> request on the same tag.
 >
 
