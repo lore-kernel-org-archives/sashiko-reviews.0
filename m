@@ -1,113 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796803058;
-	b=4PCYPFyqYIIkiMC9s1LcjgRK3BASoQeYgCedj3DT+02wY58td7Zmghnv3MX/vkywmBBz
-	 2gST/P0Gel0mCPvN+Z3InFSMBWild7jn3d7goaeLDhqNUr+XVLV7uNhMt+/hrhJTK+1lw
-	 /6UdgFjF8dQXfS4yUXwbAafLyY1LtE4XjWVGtQUQvsz8IJDqVjgCYc45C3ka/Pf6svhAP
-	 Ji2b5C93Rn1qbwrY3nFEUQ7+LG1+zkcmGHx2BNpKkkXIV4rC65Nkxz+XplQVW+FMz/ELA
-	 32QhiYAamUaxcIXPcuHqGgFsu14u6hpN0kMl1yOE+G/YGoqmXfSTMrqCoEHfgbxnbhQ==
+	t=1796803653;
+	b=gSAtkTB7AmKa2tMAu+ilX1Y6HMSQ5B381WzoERpfzbwSscjl+qLHE7YgZyyn0/2rxe0O
+	 mEAUWYcBnH/vbC5xsQqjjCnrS4ugSFu7FPcDPRUbihZVJeZKNQjq73/+jIUkoxyPMS1+G
+	 dJNih9T4lztqN1EspVG2rd5uzee136liGXmTOcuUqd8xsYyhdktcSmEB0/hVIw0PSz4DK
+	 xirek/Tx8G322UMbkMJ3hvYr7IStfLNq2U2ZNZI01SV9wZp3gn9jrZB+/cDug6PpTcLBd
+	 zhdlNTKLak3NqVmeqjPqGjHGrX945vFDEorknQ4BX+vhmNVAy/0akEgO3Vg0LDX/CXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803058;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:X-MS-Exchange-MessageSentRepresentingType:
-	 Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-Exchange-Organization-SCL:
-	 X-MS-TNEF-Correlator:X-MS-Exchange-Organization-RecordReviewCfmType:
-	 msip_labels:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=3Sg1qNO0id/qt0CUbSwY5tb93FeH7lWSS0fq3iz50Aw=;
-	b=QbCmDWhEmz7P6oB8NOhaXWFXYqn/frYRtuDc7O4MDzRJrB5aXxhInj/yQCjp+VxXiUqP
-	 snZKqaHNhzRLGGl+5zux62yBNXMl5HGXQVX1Pi6Yub81OBbPYy/m6hH7UldLJhUDQgeZ/
-	 kc4opNlZa2QB6FJmMK8rxJi3br6DccFHhHcgcX3wKIl/MOaphWcwLtXwn4cOo6+ULGfMC
-	 KQPzdhZD++AmJs4xVqn8EqhXLqZuwACrYfgIG3FZaxUsoUIILkuNFZ48OE0G8WaBjIlDX
-	 mpmJw1qLU88sqBXyDMqlPOTXrIDD8qHRJllYzO6LLV13VdrLchtaytIAzHIztQzZlrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803653;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=5s6ul6sxxZt3/a2Dj3M8kCwYBEJRSRITaFMahn6nQOk=;
+	b=PNmljXHgP564vdo8BZCfHDjNvoQdjX7Te+uzDaisuO5Zf5grJ/p6Zkljtx7XswYBbRsZ
+	 j91ZjLYRszbeLsB8seZ1O9tYRrh6DYHehu9IjB2VYx79m9zzHek59ka7AcnmFYxK45X7X
+	 /WLOe8sdmxCOaowvRl7WBy40kb0B0Ulxh4r3Tjz+JC0bwjFJK/lZk1r1HDiu3qEZVgGlu
+	 CJugefl9nrc3eYa/65uFVTB6rDhgMxnWorMKcMRYrW1DrOm78ureVxzaCa0QbVRzDIveG
+	 5BUWOtl8tGIkwZ38V46l9KHJaMXPYK17/zy6RuAVHx3ytRMZP2KqIG3+4eHUyJORPOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r+Lb8CN8;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=S7pIRN6t;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD8FF606A687
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 07:57:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD8FF606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C75606A32F;
+	Wed,  9 Dec 2026 08:07:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32C75606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r+Lb8CN8
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b5981c4834so4284077b3.2
-        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 23:57:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796803057; x=1797407857; darn=lists.linux.dev;
-        h=mime-version:content-transfer-encoding:content-type:msip_labels
-         :content-language:accept-language:in-reply-to:references:message-id
-         :date:thread-index:thread-topic:subject:cc:to:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=3Sg1qNO0id/qt0CUbSwY5tb93FeH7lWSS0fq3iz50Aw=;
-        b=r+Lb8CN89wA0ENKNV7jjRw2ZHymuXJOKbINl9RKoO3bGpscnQDlFDus9tNCMxRwSw7
-         VX/ZrhyFKcU2ONFi6ZYakJDAR4qt7vUcT0sLhqaeP8wOT3oPAHec7BVKSLvajKSobtcV
-         nTeq0msUQH0Wgw3new9aVKc10cs1HbwDkzL7CdLoahS6laQF9bNCuNnYfwvgRFie+bVY
-         KOygXSKKb+esTnyhFllE1xQoyc3HQyvcOlkK4zc484Wo/1VuZEYNETLzzaLbtJ3fDbgU
-         Ul2Rys+eASQqluBB14UvED9v5KGR7CbhF9uunjeKSbdicxHyKEdr6u6eXb9P2s6/xFeg
-         ob7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796803057; x=1797407857;
-        h=mime-version:content-transfer-encoding:content-type:msip_labels
-         :content-language:accept-language:in-reply-to:references:message-id
-         :date:thread-index:thread-topic:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3Sg1qNO0id/qt0CUbSwY5tb93FeH7lWSS0fq3iz50Aw=;
-        b=hlI9OYuAKZE8FLD5PUQ34BZ/ei+vFbdvfTPaq828EtYdo8qHoUDIbUXgtI3ie0vHSM
-         NGGMKMa6H+KJnX5N3bBHfRrLraPUHUOzNQ1Xn7dbjZ48ktQal1J2Ruz2XsNjmW5o6tHm
-         1ZKZjO+H6ssS7kBu3qNLOLmk4JsT+Azxy49rUa+jbAkvt4Lih2YlOHdzjUWdKHNLe0yb
-         XYEJV1A5td0EQp5awLbp6tT96WWMGQT2Yzvhcg4+FpiyfczJrfmK+mQb9UdAOaBDz0ZI
-         1QvOYp8cRzB5+8F935j6cEd8CS/OC3hEz0E5gCO8H5c5Rx3HNN3UvUxeHkL7OzMkGPeC
-         1Nvw==
-X-Gm-Message-State: APuU4Z835c5nU4h9siEs/jlEZ36ehu5vpIjvwgHzt7Tmr6RLr0pbV6oM
-	ZX+e/CpMEHib34Z9QhHf5DLf+mPQAuGPZCUj/AFaUrFx80D6NyTZE2a8
-X-Gm-Gg: AZFdTZdZ8DhrVDUnNM/1Ma68FWtXEtGWTscWFuiLFINIDOya9rWrBjrrVg+E9l/YF1Z
-	M79/HcI2/+JJFqkL4EsXDBRahvtlvTGZnW0MzkUZ8Zn0zCEttBM7bLpo8LgPYUKmN8O2YClEN2l
-	cr/G8J8rx0j1HI8DVJNXrvJ6gWr43GE+rxz//FuXGcaUNa+37MZ4oOXlkbKan6+GYJX51GzjTD6
-	u3YFDmvW4kGJOvxSvElSwQXKKSSje0rE9wSOU3GeIGeUo51iSm+9wln+zWLBlt+E6uXXTGktetp
-	C9Uo4PSg3pkKO9hEDvld50Nmq32TomlAjLII7Ei15WkhVIiLCV4PjMy6XJjhmcRzGXYgXRacMUq
-	od0AnezJJL7bieRL4YjfQmPJyodJhummlRbPoo9UOfDGoq/7XgDVG6jHykhC1Tdn7w3XlyJt3DG
-	vxng5ds9Qed9FphQPpzHM2aQlp0a8hORl9WGVG+5S1WiQcbbGXgQUAjaxu8lWDKT15OQHSnQE2x
-	7hCBtZWZMkr7VzNNQRJHbb8tfxlEiQBD/ni6cXLGR9s8uINscgLed5xqH40s0d21q5wqs1WjB5Q
-	pH2Q3ZWXVYTBstjx9F13ZXvn6IeVlMnU3UtrgpoK7kDNpTupWBxQufgj549QvRXHN6VcICXaPAA
-	7eegpX0kNjnrJyePXGWi7k8c=
-X-Received: by 2002:a05:690c:85:b0:8b5:ce8a:286b with SMTP id 00721157ae682-8b735a4620fmr9866167b3.11.1796803056684;
-        Tue, 08 Dec 2026 23:57:36 -0800 (PST)
-Received: from SE5P216MB3426.KORP216.PROD.OUTLOOK.COM ([2603:1046:101:402::5])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7364ea303sm6922517b3.4.2026.12.08.23.57.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:57:36 -0800 (PST)
-From: Stephen Eta Zhou <stephen.eta.zhou@gmail.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
-CC: "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, Thinh Nguyen
-	<Thinh.Nguyen@synopsys.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: Re: [PATCH] usb: dwc3: gadget: Propagate start errors in soft connect
-Thread-Topic: [PATCH] usb: dwc3: gadget: Propagate start errors in soft
- connect
-Thread-Index: ATQ5ZS1jf8s11KNe384z1pvuGoTc5TU1b29p0PLvZo0=
-X-MS-Exchange-MessageSentRepresentingType: 1
-Date: Wed, 9 Dec 2026 07:57:31 +0000
-Message-ID:
-	<SE5P216MB3426C9CD3D296DF8440E016AA8552@SE5P216MB3426.KORP216.PROD.OUTLOOK.COM>
-References: <20261209-codex-dwc3-soft-connect-v1-1-c939058c4294@gmail.com>
- <sashiko-outbox-258285@kernel.org>
-In-Reply-To: <sashiko-outbox-258285@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-Exchange-Organization-SCL: -1
-X-MS-TNEF-Correlator:
-X-MS-Exchange-Organization-RecordReviewCfmType: 0
-msip_labels:
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=S7pIRN6t
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B980CgR1532794;
+	Wed, 9 Dec 2026 08:07:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=
+	content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=5s6ul6
+	sxxZt3/a2Dj3M8kCwYBEJRSRITaFMahn6nQOk=; b=S7pIRN6tFiZjJtEMydd9yX
+	EECtscAHhAzi0UmG0XkOLXUCoKPyWAOJKT856fWiWPswwKJkIMafkeIw1M4vHzZF
+	02UBzl67yCYbOfk27Tn8fKkYzAgEkBcGzyAbETHUVF9/VuWKMu0rMjzc+S5fWI1H
+	Cp0WUN7Bwruuiuqt5RRuVbWy4oCSmWVo127FM9mlyBlhTYUpns6pKm0C0qaHN24N
+	KZLIYvKvIMhyr4O58uQhr9lVbJvrAcmUg0sICL8C31ddALwK5Id9VhuiXPt5U/9g
+	Wxbf2rtgFn8Ywp3eRVkunBWMvL51VmIpQzqbtbhR7PsLEXVh+koOvd07qwc90a4Q
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9qtj3e-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 08:07:32 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97Ykas065260;
+	Wed, 9 Dec 2026 08:07:31 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jes84htav-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 08:07:31 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B987Uqx65667412
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 08:07:30 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7AB8A58056;
+	Wed,  9 Dec 2026 08:07:30 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8D9C158052;
+	Wed,  9 Dec 2026 08:07:29 +0000 (GMT)
+Received: from [9.123.8.233] (unknown [9.123.8.233])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 08:07:29 +0000 (GMT)
+Message-ID: <69924ede-25f6-4f03-97be-d27a9a3d3076@linux.ibm.com>
+Date: Wed, 9 Dec 2026 13:37:28 +0530
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -117,58 +85,131 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-next] RDMA/cma: handle a concurrent device removal in
+ rdma_resolve_addr()
+To: sashiko-reviews@lists.linux.dev, linux-rdma@vger.kernel.org
+References: <20261208100505.2399032-1-mjambigi@linux.ibm.com>
+ <sashiko-outbox-256176@kernel.org>
+Content-Language: en-US
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+In-Reply-To: <sashiko-outbox-256176@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: p4yPWu16tPzv8NVl4Nd2nmR-yBEekYXO
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyOCBTYWx0ZWRfX6CpZfyumhoJp
+ Ftfsc3feTPKp74xX02Rz8IKYE2rDNvT3sE08lhZbUKWrofmdMOQe0RhZIKPsMiKhxr0VWuTJndQ
+ GnPosN0AqRrnyYCmW3dfUgVpwtueydYpHjdH2viL5bGTLUrfQTiA2wv9uYFSHNvBtdjkulyN8fM
+ zvuzslDiPoyOzb+xierp0P28vdZqpXugkjqbKSCCXPpll+HbWAhNTooSBWlc+AQZTd5tj+6hKYd
+ cDPi74XrHB4h0d+y/pRcCd209MtaA/UIjMeBDi2xHLbhGFHLVgav8cOkiboLpGJGldD3HySt0Pe
+ unpGFx4EX/40s58ymqc0kufNKFT3pqjjaSL9yRZfAWab9dWQFpNjFAGkrgijbxIebXHsBQAVxye
+ +Nf9f24yiKvtXDLQFV6cNk8O/+6DwzLfNGwgjznqXWMA7be3Ody77hedv6566s2WyTVzFvyIrO+
+ qGRgsHXQbN27kvmYGyw==
+X-Proofpoint-ORIG-GUID: p4yPWu16tPzv8NVl4Nd2nmR-yBEekYXO
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyOCBTYWx0ZWRfXxyqU7jmrqd8i
+ lAlVGU4BTeiN9TyhiTAYcPi6Mh1VO3b0HHgtFBUVRzkipFatNcVYR+4OBDmvsgQ45VU/LDE5V5V
+ FGnhOx9pCmKmmt7hWAcE5B5dRxD/BB0=
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b190c44 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=iHGTVQYoo_5Z3R3qebUA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090028
 
-Hi,
 
-I've made a few changes.
-Please take a look at this patch: [PATCH] usb: dwc3: gadget: Check for EP0 =
-enable failures
 
-Thanks,
-stephen
+On 08/12/26 3:52 pm, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] RDMA/cma: resolve_prepare_src() masks UAF by accepting
+>   RDMA_CM_DESTROYING
+> --
+> 
+> commit 132b985dcebb758fb59bba1ffc8263898ecd4b56
+> Author: Mahanta Jambigi <mjambigi@linux.ibm.com>
+> 
+> RDMA/cma: handle a concurrent device removal in rdma_resolve_addr()
+> 
+> This commit updates resolve_prepare_src() to check for RDMA_CM_DEVICE_REMOVAL
+> and RDMA_CM_DESTROYING when transitioning from RDMA_CM_ADDR_BOUND to
+> RDMA_CM_ADDR_QUERY fails after cma_bind_addr(), returning -ENODEV instead of
+> warning and returning -EINVAL.
+> 
+>> diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
+>> index 337a49d1acf72..341017fb6f94e 100644
+>> --- a/drivers/infiniband/core/cma.c
+>> +++ b/drivers/infiniband/core/cma.c
+>> @@ -4117,9 +4117,23 @@ static int resolve_prepare_src(struct rdma_id_private *id_priv,
+>>  		ret = cma_bind_addr(&id_priv->id, src_addr, dst_addr);
+>>  		if (ret)
+>>  			return ret;
+>> -		if (WARN_ON(!cma_comp_exch(id_priv, RDMA_CM_ADDR_BOUND,
+>> -					   RDMA_CM_ADDR_QUERY)))
+>> +		if (!cma_comp_exch(id_priv, RDMA_CM_ADDR_BOUND,
+>> +				   RDMA_CM_ADDR_QUERY)) {
+>> +			/*
+>> +			 * The device may be removed concurrently while
+>> +			 * cma_bind_addr() attaches this ID to it.
+>> +			 * cma_send_device_removal_put() has then moved the state
+>> +			 * away from RDMA_CM_ADDR_BOUND; report the removal instead
+>> +			 * of warning.
+>> +			 */
+>> +			if (cma_comp_exch(id_priv, RDMA_CM_DEVICE_REMOVAL,
+>> +					  RDMA_CM_DEVICE_REMOVAL) ||
+>> +			    cma_comp_exch(id_priv, RDMA_CM_DESTROYING,
+>> +					  RDMA_CM_DESTROYING))
+>> +				return -ENODEV;
+>> +			WARN_ON_ONCE(1);
+>>  			return -EINVAL;
+>> +		}
+> 
+> [Severity: Medium]
+> Should RDMA_CM_DESTROYING be exempted from WARN_ON_ONCE(1) here?
+> 
+> destroy_id_handler_unlock() is the only place that sets RDMA_CM_DESTROYING,
+> and it immediately calls _destroy_id(), which drops the reference via
+> cma_id_put() and frees id_priv with kfree().  Neither rdma_resolve_addr() nor
+> resolve_prepare_src() holds a cma_id_get() reference or handler_mutex.
+> 
+> CPU0                              CPU1
+> rdma_resolve_addr()
+>   resolve_prepare_src()
+>     cma_bind_addr()
+>                                   destroy_id_handler_unlock()
+>                                     id_priv->state = RDMA_CM_DESTROYING
+>                                     _destroy_id()
+>                                       cma_id_put(id_priv)
+>                                       kfree(id_priv)
+>     cma_comp_exch(id_priv, ...)   <-- use-after-free
+> 
+> Unlike RDMA_CM_DEVICE_REMOVAL, which cma_send_device_removal_put() sets
+> without transitioning to RDMA_CM_DESTROYING, observing RDMA_CM_DESTROYING
+> means id_priv is already being freed.  Silently returning -ENODEV masks that
+> use-after-free and can cause callers that clean up on error to double destroy.
+> 
+> Only RDMA_CM_DEVICE_REMOVAL should be exempted from the warning.
 
-________________________________________
-From: sashiko-bot@kernel.org <sashiko-bot@kernel.org>
-Sent: Wednesday, December 9, 2026 3:43 PM
-To: Stephen Eta Zhou
-Cc: linux-usb@vger.kernel.org
-Subject: Re: [PATCH] usb: dwc3: gadget: Propagate start errors in soft conn=
-ect
+Yes, this is correct. Observing RDMA_CM_DESTROYING means
+destroy_id_handler_unlock() is already on the path that drops the
+creation reference and frees id_priv, and rdma_resolve_addr() /
+resolve_prepare_src() hold neither a cma_id_get() nor handler_mutex.
+Returning -ENODEV there would only hide a ULP that called
+rdma_destroy_id() concurrently, and the state read itself has no
+lifetime guarantee.
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] usb: dwc3: missing Fixes trailer for unchecked
-  __dwc3_gadget_start()
---
+v2 handles only RDMA_CM_DEVICE_REMOVAL: it returns -ENODEV for that
+state and keeps a one-time warning and -EINVAL for every other state,
+including DESTROYING. The state is read with READ_ONCE() instead of a
+compare-exchange with equal arguments.
 
-commit 2d26538d8ff5260e9e6dfe50e049e37c550cb0ff
-Author: Stephen Eta Zhou <stephen.eta.zhou@gmail.com>
-
-> usb: dwc3: gadget: Propagate start errors in soft connect
->
-> Occasionally, EP0 initialization may fail, but the subsequent process doe=
-s
-> not check whether the EP0 OUT and EP0 IN endpoints are actually enabled i=
-n
-> the DALEPENA register.  As a result, the DWC3 controller may still enter
-> the running state even though EP0 is not properly enabled, preventing the
-> host from completing USB enumeration.  In some cases, retrying the soft
-> connect can successfully initialize the endpoints.
->
-> This change adds an error check to abort the process and return the error
-> to the upper layer if EP0 initialization fails, allowing the upper layer
-> to take further recovery measures.
->
-> Signed-off-by: Stephen Eta Zhou <stephen.eta.zhou@gmail.com>
-
-[Severity: Low]
-This fixes the unchecked __dwc3_gadget_start() call introduced in the pullu=
-p
-path and later moved into dwc3_gadget_soft_connect().  Should this include:
-
-  Fixes: a1383b3537a7 ("usb: dwc3: gadget: Restart DWC3 gadget when enablin=
-g pullup")
-
---
-Sashiko AI review =B7 https://sashiko.dev/#/patchset/20261209-codex-dwc3-so=
-ft-connect-v1-1-c939058c4294@gmail.com?part=3D1
+I also re-ran the syzbot C reproducer on v2 with the temporary
+msleep(200) window: it completes without a warning, and a kretprobe on
+rdma_resolve_addr() shows -ENODEV.
