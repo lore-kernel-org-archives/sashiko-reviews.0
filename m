@@ -1,72 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796775777;
-	b=glMKTJo30JkpS0Rtue9K3GRO5r6bGulj2YWMGDJuGt2ySfYDfwpLE/IMPdljQy/zekeH
-	 7xeUlPPJs/n/GRx0gUVnZIR4fv2+HxryCAKtlV5Nnt8hzSNd/tsNHZlzXLUD9wzzE8MQX
-	 cEVJ5UiyHtG7w/x4sHNb20Pkd30Jf5rWPFMqTOMr9WQLe/9prUjsOtelCnG+zUlWYvOeY
-	 16+vDo/0+HpAuVG16mzZtbmfT4hsj1THKr5L7tbGZXEESbMBhd3CNLLdLDOI+AZkcnzkv
-	 BrAgBhyoAIikvKzEGPpacdxGpwHEFXSzrhymc+kPtIXUO51vxgsMDQ5Vk5LhQWl3l3Q==
+	t=1796778615;
+	b=naRXPi5u/pGruUNk7ogrp3tqAvPjcotbruRaiazP1URWzOvkVMLIONFD/SzeneLJCmxa
+	 MRORfi3AI6OfkLXa6DZQ9UVGKBgypfEl6w5G37cQhT7gv8ORlds1+pHv6phXQXy5UUMr/
+	 zKpViZgJru5evrGz45GKM67MYn6zC1cti8CA8KDDWkPhGC6QFhwMo/oYmtr+dn9OdoAGs
+	 oiIDdPB1nNiajhVaK51hzBsZch7EcBVpLc2EFgbAC/aPoOwD1chLKgbJu6YVnqKU2j8nQ
+	 VhNKh7tdEBYbdwMWj1/1dMUOe8jtO+uYrFN+5UIauxn3V8oEyopVTh5oTYvourFSvJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796775777;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Originating-IP:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=NK7lj5LZBV7pQw+xmnL1bdSdrHW1sh3G4kz17QCuwsM=;
-	b=KBdfA/G6VIAvjAAHz7JeuVSOLMnE2pv4f3HbaZoeqqCw5fAUt0C/Sw0LmBEl7SGGJymL
-	 1kpQ05iqkBR/f5axMBTjg+nIAkBrylo5nKnH+qyI/9p6qgpevQ6QNmwE752xWRh6S8/jj
-	 ZwhGxgEwc+sKbm8EJSTsXYhTixBbbQ861ginJxfaoPuwXDVOlmIc+mPCdmhi5FZHISxgp
-	 dYUgLqKBWwAXECsXYudf9SICS3mBvFsc8CTeWn7gMLC6v39o8i3EFaiB8+Cd8pM+bW4Ey
-	 /QgQ7YM5xUhTWSyPSh5YM76kgEQtiKeJnL9tv9BtLM6DLLxQMjSgRo3A1/prZlYyIbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778615;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=0djM9YNzSFNvOwYeooxBdgEuGkCDHNSs4ytyF7k2Kuw=;
+	b=k433lGuRPhSCQnSSurrdFXenU/jrSzpiOyoUmawyr1hK56O7rahhZILLKium43CypYa3
+	 NzH3et92r5GTxm70zZ7HvbXwOUHvNANZS3h80DgEkUK1hkB22bsq2G1rnl2bJf88zGog0
+	 SMaSAhyrFo5t9knHf0AkrgBVHAzE+jv3BNgTE9u0lO5ihQg43SEeneqiFCwIXh86QKUbr
+	 DXimUjA1k4smNLGLIMlT4H9RARVUgdwC+abF8cpsLG0TqkSptLeNQ+gcz9FQGMTp9Psw1
+	 9gmw5QlXao7J1JG8Vmr3SvsOjGvBW0bYDxzX8ugFH7MyEpM73jYMXH1+mJbMNCkKDPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=EHFJByhi;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=obFcqES7;
+	arc=none smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E48606A31D;
-	Wed,  9 Dec 2026 00:22:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48E48606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F4CF606A698
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 01:10:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F4CF606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=EHFJByhi
-Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B901HXp1020657;
-	Tue, 8 Dec 2026 16:22:55 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=NK7lj5LZBV7pQw+xmnL1bdSdrHW1sh3G4kz17
-	QCuwsM=; b=EHFJByhiBJ2VemsMVcpSydAsAhOKoxj6xARELtclybSN9RSpPIGgA
-	Rlo06RFNza6yLDT8mjhtPTQhrEGfIAcNHMBnT8T5XU5X+2BYzQ0sk5IOpjQWwAKe
-	GsnYypdu8bdcIdEAz09i59DCDTukJqmby11+pRuRAJsxOfF6GR5uxdbDeEmu23Y9
-	0rHBJhJmhHqst5FViPB8YiJkSqSRBHkXnxvuI/JSWxRuV3XSjjTE0XLrxIzCs6ph
-	TqP62Iz2dAT79nmhhvIFwgC3X5/C1vtPwg7MjOL7bzgVWUnfB5Q4aQSw/n1YrhqY
-	ZOcIWCLNOR1Mosze83tTtRzeUBhY4aX8A==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jejard2bm-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Tue, 08 Dec 2026 16:22:55 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:fe::f072) by mail.thefacebook.com
- (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Wed, 9 Dec
- 2026 00:22:54 +0000
-Date: Tue, 8 Dec 2026 16:22:53 -0800
-From: Todd Freed <toddfreed@meta.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <linux-rdma@vger.kernel.org>, <bpf@vger.kernel.org>
-Subject: Re: [PATCH net-next v4 02/13] psp: take the psp nexthdr from the
- packet on encap
-Message-ID: <axifXfOPBPEhhGfW@devvm71050.cco0.facebook.com>
-References: <20261207224731.1740952-1-toddfreed@meta.com>
- <20261207224731.1740952-3-toddfreed@meta.com>
- <sashiko-outbox-257633@kernel.org>
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=obFcqES7
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67db8985419so533427d50.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 17:10:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796778614; x=1797383414; darn=lists.linux.dev;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0djM9YNzSFNvOwYeooxBdgEuGkCDHNSs4ytyF7k2Kuw=;
+        b=obFcqES7xLyBAHcwk7clsKJFsEQdtGF6lg//1pQUgZTNwLxNccfkUB5cqofGddndMn
+         XXmCmmzpnL+gJpzTa1jXSLcBz7tzx82LfTAl2T7izWO7aRrFBXscXnvgVDOQcq6Mq3IO
+         c5pF9YP7YhUH4Z53FWKc3MqOrvQQHS/KCov/0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796778614; x=1797383414;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0djM9YNzSFNvOwYeooxBdgEuGkCDHNSs4ytyF7k2Kuw=;
+        b=nv/i5q9mI3UV+IhMyoHoQhcC2VbqaWkMFEALpDjnVLTxhDoUefw4ViHM0Crc9Uy5WB
+         8tCrxjrp6k0C9p17AO9/7UXK0mt4HdOig4hgdhdFQBlf4k9jX8ejoTFLQiNqPEOZAO09
+         Kxp51jpMbjJmeS44cd74bFPlzF8gdKG3AzOp1Sn7/plioSneaAT2qkEgYezEPfTT2Bxi
+         p6LXBMco3ZynDFS4SrWC/XsBgrBSGAKN74ydtsqzLtTA7LTHuZYIST4QLMjlHXVw2xH8
+         OgrKf44v8CyyPtOQhiwXqgWpaizmW4wPRx07c1VmJVwxC7obJcDnwMqwyHb4qapXR9HU
+         O3Zg==
+X-Gm-Message-State: AB4q+uGosV/QTpdyARsGxYbIWCsyuUHTqCWUP4d1CWaY0I0T3cKhp5nB
+	gxIETprbwo4K7eJi3quL5NLTS6j802OORMWAvDiDFH7PuYEyf+Mqw9Ur38UxXvMgnYOgT9vLVts
+	ZUzgzWMg9v7wSNRw=
+X-Gm-Gg: AZFdTZcXVy3wypbQCk+OOILgd17ZE3k14ppxDvHgCcfSv+k7bkb6270LMKX4fOvbUtj
+	j6rX39wSxsCkZcdhoMqqqf3RyzzyQaIbcVYVQWhvxK46JFNw/Kd7jX70gAfxQ0nes5p6jwiGG/T
+	vLaVfnDjzmZ/7FRV1GjTqWEeNv81gcrKTnQGwYqCPw9Ks0CCxUUfvk96fyQV2FL7z/y8Sg56DTh
+	ygZ/N4npuXYsn2dGiLf//nwfjbvWlAhzNGZutgKdU7JH88vR3p1N42r/NRVNaXoN8/gbkch5VbV
+	jveKCg0A2MP2GQCdCR00e8GCbQM8vCDOzlAOGMbEYwJfw5dm4/is+79sV80BI1BIl8EkrqIFotk
+	rSahnGxZ4lfpSCEWKFic69a3308ADlZs6R0H8Ebdt00fCAciHLhvymjAybOXdLLqxqiXRL8Hk6d
+	z7L1NJ/fOJ+Z6SXqMhiT5SY8wAdJd0vajUjqK1uhIPKmAV83m/x0QrYnxZUR6MLFxBn9hSasnXO
+	ju3o3OiJAlLz1fHAjyS895ptXO9aV8u4qVP9P8URk/g259wVtv3OWiLxIuQYUKO9VInl+RFPzyF
+	DDEmPJgwBezDo90QuFgSQZpis9DKOHtvPFh28TX6G+VTGr0hdDQz1Ng03/ZJrvSbWTAM1x9YOe4
+	ingLiXJMFCh+pIJfNFfy7sH6y92epZI2233XWM06ZPubj7dpx/uFIrV5ygFPehxzernnrXcAm1k
+	R0BmvkrvsC7d8Y+fPjaGmVAbS2ppXPbYfnMXrtG86HdMhc5HJGcws/LtS43BdOc4pb0kVxGK9Wa
+	us5ZZHz8QVP/t6m0Z0=
+X-Received: by 2002:a05:690e:4087:b0:67d:c638:4a0e with SMTP id 956f58d0204a3-6802d929a35mr587646d50.2.1796778614221;
+        Tue, 08 Dec 2026 17:10:14 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802c369437sm634116d50.2.2026.12.08.17.10.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 17:10:13 -0800 (PST)
+Date: Tue, 08 Dec 2026 20:10:11 -0500
+From: Chris Down <chris@chrisdown.name>
+To: sashiko-reviews@lists.linux.dev
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>, Tejun Heo <tj@kernel.org>,
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+ Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
+ linux-mm@kvack.org, Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com
+Subject: Re: [PATCH 3/4] memcg: cache whole pages in the per-CPU objcg stock
+In-Reply-To: <sashiko-outbox-255282@kernel.org>
+References: <cover.1796670031.git.chris@chrisdown.name>
+ <3cc982520a64babca03cbeb8588bb6eb32ef9336.1796670031.git.chris@chrisdown.name>
+ <sashiko-outbox-255282@kernel.org>
+Message-ID: <axiqc3qMqlEbf5m5@chrisdown.name>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,52 +106,27 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-257633@kernel.org>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAwMCBTYWx0ZWRfXz9DXVUiZIoLe
- IN3SeoVZ9PhHluoKuvBi9WubCM4psjL5JlGXVwp2IRX7Pb/6Hu8k3II0n7oH5P/F6IohVqGMx+X
- scVE5Hm6838/ppOoEPD1hwfX/h6qeNLyCYJY2c6XVo2CfIVw/v3SFvQe9Fmk9usinsUbV5s02pR
- 1cwCI+UKWtX983ti/3xK4YcdflZaETUtJlyDgPrIYovms8TYWDqAhoEovRuzrik0o5xwCyJIhwt
- XXPvSzIx0y6rRgRVLQV1WtOAij9QpR8wwBnmitIjo4WU/sr+1PY41vjSktZU7L9qHHK0v1GwyWa
- g67Kgh5E9dXl2IZl1kg2nKwvnzMOqjxsQBUb2viiBJzUMIpmkBO4exqNrRnTtHI8/ljNjx4tv8s
- 71HaIjVzMr2VeIbaNpZkQYzYEBIF+M7Nyv4nz6hnC2Ejc1AtJAocJHmW2joVWhkV6JIJAFdj2w6
- WZgIQHQAo+hY45i7wDQ==
-X-Proofpoint-GUID: VCXn2miNneO5w1VZpyFKrwUiB-xJ9oZe
-X-Authority-Analysis: v=2.4 cv=ErpHPicA c=1 sm=1 tr=0 ts=6b189f5f cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=PAz_-FQ8hEVmOPYdF0yf:22 a=VwQbUJbxAAAA:8
- a=KtmIMySpl_fv5WqxY8AA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAwMCBTYWx0ZWRfX2gnZH/jSxY/l
- Onss7o4g3CMeMn4iHfEuxasfALR9ZPeguAXa8Pr6kMANVZ/WvfBNKf+2hOqzTNQVBrV6tsGKsPg
- dU1qgcAtRydkqnYLOU1MlgfEfnJF1IU=
-X-Proofpoint-ORIG-GUID: VCXn2miNneO5w1VZpyFKrwUiB-xJ9oZe
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Tue, Dec 08, 2026 at 22:49, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> As reported by Björn Töpel on v3 [1], does this add unnecessary per-packet
-> rcu_read_lock()/rcu_read_unlock() overhead on the TX hot path for non-PSP
-> traffic?
-> 
-> Virtually every TCP and UDP TX packet has GSO or CHECKSUM_PARTIAL set, and
-> mlx5e_psp_is_offload() ignores netdev (never checking priv->psp) and
-> unconditionally enters and exits rcu_read_lock() before checking
-> skb->decrypted.  On CONFIG_PREEMPT_RCU kernels these are out-of-line calls
-> with barriers, doubling the per-packet RCU read-lock overhead on TX even on
-> NICs without PSP enabled.
-> 
-> Guarding the check on priv->psp or testing !skb->decrypted before taking
-> rcu_read_lock() would avoid this regression for non-PSP traffic.
+sashiko-bot@kernel.org writes:
+>Should hot-path slot eviction in __refill_obj_stock() demote cached whole
+>pages to memcg_stock instead of calling memcg_uncharge_kmem() directly?
 
-Ok, I missed this aspect of the analysis. Also, I am testing on systems
-where CONFIG_PREEMPT_RCU is disabled, which can explain why I hadn't
-measured any difference.
+drain_obj_stock_slot() already uncharges the whole pages it finds in a slot
+this way, and the patch only changes how many of them there can be. So
+there's nothing really to do here for this patch series, I don't think.
 
-I'll add an skb->decrypted check before rcu_read_lock() in v5.
+I also did a small check where I freed 256 byte objects that belong to 6
+and to 8 cgroups in turn in order that every free evicts a slot. That takes
+the same time with and without the series (92 ns per object for 6 cgroups
+and 95 ns for 8), so I'd rather not add a second way to empty a slot :-)
 
--Todd
+>Is calling percpu_ref_is_dying(&objcg->refcnt) safe here without
+>synchronization or an objcg reference?
+
+The scan is under rcu_read_lock() and the objcg is freed with kfree_rcu(),
+so the load is fine, and percpu_ref_exit() leaves __PERCPU_REF_DEAD set. If
+the slot was evicted under us, the worst that happens is one drain of that
+CPU that wasn't needed. So yes, this is safe as far as I can tell.
