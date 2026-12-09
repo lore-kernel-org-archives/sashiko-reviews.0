@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858535;
-	b=VHIxDCMRBlK3fVm/FNuhw+cHMTK1lSFjpyvfJIZf5rVvWiSQJh3+sfneYPifs884xC9p
-	 08sXJR/OrPCaOaxBx1fP73aD2T5mHqGtegQF0h87ayEtisu/dFOpGwCKO8IZzi4kC+q/g
-	 ta4PUJs3P9N+wB6rg/HzEX48D8wNrYXPugxb4wCOUntX7m2gQo8WpMedbaDMAnEVhk3bf
-	 x6/JUk1LYG2hn7M+LJJaEak7EJBGHk2J+fc9qMunHuQt8ITDlst0LFgIySldXcSZaBMrK
-	 nYeMiLvsADO2fn2bMJVKrvd+EDxIzFUDqTcVLqU2NhiRkK+cKcQO9/BtsSmoX4xru+Q==
+	t=1796858594;
+	b=zsbWlCJtXM6Btyo8k0schOXK/MHx5dN4wAzLTUa/NwPsLiYOWXzfZ896nDLr+nUOdEwK
+	 4wiw57aBRCafaVSbcKkZsu6UAg+4kynbdLH4D0/dQojJAgBF+Kd8pD7TOn97sJexgktm5
+	 /EbFwkSGTeBCnhX2slhaMeMNK+obXh4bixepzaqNeVYoXdb8dpBsEtpA5d9UwOQVA/JRP
+	 JLmaTK79YyL6wUdYz49BP5SVS1/OmT925hIkAHVBrMC5T9+LDvbClhWBnSzvLt3np7tUy
+	 dLokWzJFpq5SXRBDBnUwsl0KfZOn6Ei9EuK0lj39I5Eh1H8vnEZGj2NW1IdzBxy+mIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858535;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:From:In-Reply-To:Date:Cc:Message-Id:References:
-	 To:X-Mailer;
-	bh=uSgzPgfutY7cA1janESMZW82AHKMI+UmnPCzrfbTV+Y=;
-	b=pbCLfYRx9Pdyy44vAcLMKfrv69F3azctDc81+grbwRZb+QBJycuGVMYgq67Y9IeFCVtg
-	 Xm56Le+5UThRikEXYOH+oAr8Jlfe22mChnfSyOGuiVQODtkeXlx4c00jPTcXGVi/Heva8
-	 b1SdcIAGhPGNqXR9A/Zy1UkEFHMJLUVo9ECnwXho1Om95xoDZKQ0qB8AiRk1g6c1km5bN
-	 Jo8j4RRJoHPpUz+BT1rtYVizMyn2edYodu87DNE7FfU9PnpKHdWpZS6PZIGDsaDAQMLdi
-	 yBEwpJWD0Pkw66xScLWW2cubzZLiuPS2qKlWmf97LWZZt718WQebSU9VqQ9Yzyl247Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858594;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=g9G3Z8E8XlYvtTqBCzRx8kFE+OwNPBB3xvqyDt78cEo=;
+	b=jU4pk8HGinuO5Y0YqEqJe2CguYd/UNwTdqyT1DlHMj66d5vKaEIOvdmvlRoc9tqsm3E2
+	 bzzYBdM5MhOzIo7TN94Ajsqkh0BoTmMpxKlEB4FrC8XGDv0qymI1MtrVJxz1Bo3q8nhFq
+	 U2iF6DI3GmZmOneqo8m9y7LY885arHXwXySrJJpBvCgFZ9E4pnF01gAl00x5tXIVPeCAg
+	 huDnLoHOcLSAVMBI4nGe0ZseWv8FhwBPLTBEiGVx5n59hflj1HWDKaNrB3/wRLilI5Pzs
+	 IRpo4LphOG7ztOj+AZSZmc3I86+U9J3209zQcq7SbVQneWDgd5KzMElWhItnrlkkQDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YawH0sZ4;
-	arc=none smtp.remote-ip=95.215.58.251
-Received: from mta1.migadu.com (out-251.mta1.migadu.com [95.215.58.251])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGNVAXtC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1F9606A32F
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 23:22:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C1F9606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D4D606A31A;
+	Wed,  9 Dec 2026 23:23:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YawH0sZ4
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=uSgzPgfutY7cA1janESMZW82AHKMI+UmnPCzrfbTV+Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796858531; v=1; x=1797463331;
- b=YawH0sZ4m8sC6jD05EQ3hnBFZ+ihECDXIyPSKuRHJRO0zLuaawkT/tez7y5dgV8uAjjtbOPg
- 0ZjLPm0uqRLnkLBzSj+PA2XZcwe9UuOn5rH3jZqJinXouGwMCzpLVzaVHwsoUjc/fTwD/Gy33WQ
- zvpvZIlxsonO1o2G9vfwPqX0=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by mta12.migadu.com with ESMTPS id 41fc84c14b4054c1;
-	Wed, 09 Dec 2026 23:22:11 +0000
-X-Mizu-Trace-ID: 41fc84c14b4054c1
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGNVAXtC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 956BE1F0092B;
+	Wed,  9 Dec 2026 23:23:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796858593;
+	bh=g9G3Z8E8XlYvtTqBCzRx8kFE+OwNPBB3xvqyDt78cEo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AGNVAXtCcrVSwIU+Rj0i0t6RjtgWHhpH4lHWH2z39fSKxtY5nGZe3QoZVtyZgCSYn
+	 xUAQHMQJ/uaxh8DUgFsPDtVQfWBnTEil6tgAFGFeUQMvUI6D5I9AqHdkLu/S5mZOQb
+	 mFpcVhx5gGRLuyuHxtNZ5JCRgC3HqTHLhtZQcbDlXNXrIG7axuSbwfNT9rfj476dMa
+	 J+bYbyD7G3A0tN2aAF16H5kpDU4Nw0tFSxkGQNbsxMWpcZR0iKfhnex/PwUDiQGBVK
+	 w+zw+NtGjrvIKST97NkQfNr0NCYQD6W3xFB6zJ+rNoLk5njC/qs6vutzZKY9wd4oHT
+	 oZV3fzb08YVKA==
+Date: Wed, 9 Dec 2026 15:23:12 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Andrey Albershteyn <aalbersh@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>, sashiko-reviews@lists.linux.dev,
+	linux-ext4 <linux-ext4@vger.kernel.org>,
+	Carlos Maiolino <cem@kernel.org>,
+	fsverity <fsverity@lists.linux.dev>,
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
+	dsterba@suse.cz, tytso@mit.edu
+Subject: Re: [PATCH v21 16/23] xfs: add fs-verity support
+Message-ID: <20261209232312.GC2029@quark>
+References: <20261207171031.147822-1-aalbersh@kernel.org>
+ <20261207171031.147822-17-aalbersh@kernel.org>
+ <sashiko-outbox-255262@kernel.org>
+ <20261208074454.GE29399@lst.de>
+ <20261209073318.GJ2380@sol>
+ <axkb2Q1AuonhM0gQ@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+ <20261209225807.GB2029@quark>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -57,85 +65,75 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH v2] mm: page_alloc: support __GFP_ACCOUNT in the bulk allocator
-From: Roman Gushchin <roman.gushchin@linux.dev>
-In-Reply-To: <axnHNdDwZG6W_dFv@chrisdown.name>
-Date: Wed, 9 Dec 2026 15:21:59 -0800
-Cc: sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Vlastimil Babka <vbabka@kernel.org>, Muchun Song <muchun.song@linux.dev>,
- Harry Yoo <harry@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
- linux-mm@kvack.org, axboe@kernel.dk, urezki@gmail.com, willy@infradead.org,
- kernel-team@meta.com, tj@kernel.org, mkoutny@suse.com
-Message-Id: <44EA1D73-0B5D-48F9-9E02-9E2A009F60FB@linux.dev>
-References: <axnHNdDwZG6W_dFv@chrisdown.name>
-To: Chris Down <chris@chrisdown.name>
-X-Mailer: iPad Mail (24B156)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209225807.GB2029@quark>
 
+On Wed, Dec 09, 2026 at 02:58:07PM -0800, Eric Biggers wrote:
+> On Wed, Dec 09, 2026 at 10:56:56AM +0100, Andrey Albershteyn wrote:
+> > On 2026-12-08 23:33:18, Eric Biggers wrote:
+> > > On Tue, Dec 08, 2026 at 08:44:54AM +0100, Christoph Hellwig wrote:
+> > > > > [Severity: Medium]
+> > > > > Can unlocked buffered writes here race with online BMBT repair and pNFS
+> > > > > block layout mapping?
+> > > > > 
+> > > > > enable_verity() drops inode_lock() across build_merkle_tree(), so
+> > > > > xfs_fsverity_write_merkle() creates delalloc extents and dirties folios
+> > > > > without holding XFS_IOLOCK_EXCL or XFS_MMAPLOCK_EXCL.  Neither
+> > > > > xchk_setup_inode_bmap() nor xfs_fs_map_blocks() checks
+> > > > > fsverity_is_building(), so both rely on those locks to keep writers out
+> > > > > between flushing/invalidating the page cache and taking XFS_ILOCK_EXCL:
+> > > > 
+> > > > Err, yes.  The decision to not hold the inode_lock in enable_verity
+> > > > does look quite sketchy to me.  Eric, how much of a real life concern
+> > > > are things like chown while building the merkle tree?
+> > > > 
+> > > > For now I feel like trying to fix this in XFS without an agreement
+> > > > from the core code is iffy, so I don't think we should block the
+> > > > series on it, but we need to keep it on our mind.
+> > > 
+> > > The reasoning is documented in the comment:
+> > > 
+> > >     /*
+> > >      * Build the Merkle tree.  Don't hold the inode lock during this, since
+> > >      * on huge files this may take a very long time and we don't want to
+> > >      * force unrelated syscalls like chown() to block forever.  We don't
+> > >      * need the inode lock here because deny_write_access() already prevents
+> > >      * the file from being written to or truncated, and we still serialize
+> > >      * ->begin_enable_verity() and ->end_enable_verity() using the inode
+> > >      * lock and only allow one process to be here at a time on a given file.
+> > >      */
+> > > 
+> > > It's been there since the original fsverity commit.  There's also a
+> > > message on the mailing list from me in 2019 (no replies) about it:
+> > > https://lore.kernel.org/linux-ext4/20190703201440.GB10080@gmail.com/
+> > > I don't think there's anything else.
+> > > 
+> > > If there are race conditions that were missed, and it looks like there
+> > > were (concurrent FS_IOC_SETFLAGS for instance looks to be problematic),
+> > > I guess we need to change it.  Let me know if you will send a patch,
+> > > otherwise I'll try to put one together.
+> > 
+> > I will include a patch as part of the series (then sashiko will also
+> > review this together).
+> > 
+> > For XFS, I then can drop check for tree being built in fileattr,
+> > reflink, scrub, and bmap.
+> 
+> It looks like this is problematic enough for ext4/f2fs/btrfs too that
+> this should be fixed quite soon.  So I'll just send out a patch now,
+> targeting 7.4-final.  You can rebase onto it as needed.
+> 
+> (You should also feel free to resend it in your series, if that helps
+> get Sashiko to review your series.  But I'll likely be applying it on
+> its own sooner.)
+> 
+> Thanks,
 
-> On Dec 9, 2026, at 1:25=E2=80=AFPM, Chris Down <chris@chrisdown.name> wrot=
-e:
->=20
-> =EF=BB=BFHi Roman,
->=20
-> sashiko-bot@kernel.org writes:
->> - [High] mm: memcg: use-after-free on borrowed objcg in
->> __memcg_kmem_charge_bulk()
->> - [Medium] mm: __memcg_kmem_charge_bulk() bypasses per-CPU stocks for
->> 50+ page batches
->=20
-> I wonder if you have some thoughts here on whether it's intended or not to=
+Sent at https://lore.kernel.org/fsverity/20261209231745.53819-1-ebiggers@kernel.org
 
-> repeat these from last round? These two are nearly word for word the same
-> as two findings from the v1 review [0], and I replied to both there in
-> detail [1].
->=20
-> I don't know whether Sashiko looks at the previous version's thread at all=
-,
-> but should it? Would it make sense for it to not raise a finding again onc=
-e
-> the author has replied saying why they don't think it's valid? Or if it
-> still thinks it is, it could say briefly that it was pushed back on and wh=
-y
-> it still stands? As it is, it's hard for anyone reading the v2 review to
-> tell what's actually new (including even me as the author!).
+Note: it makes some of the verity-in-progress checks redundant.  I
+didn't attempt to drop them yet; that can be done as a follow-up.
 
-Hi Chris!
-
-Sashiko does look into previous versions (started few weeks ago) and takes i=
-t into account.
-The tricky part is that it can=E2=80=99t blindly trust authors otherwise it=E2=
-=80=99s easy to hack. So it tries to verify claims
-and rely on maintainers status when it can=E2=80=99t prove or disprove it ba=
-sed on the code.
-
-In your particular case it looks like 1 bug was real but deferred to the nex=
-t series which sashiko can=E2=80=99t prove or blindly trust.
-The other one - somehow it wasn=E2=80=99t convinced by your numbers (it=E2=80=
-=99s not reflecting my position, just gemini=E2=80=99s).
-And it wasn=E2=80=99t handled correctly (which I gonna fix) so that it looks=
- like new findings instead of re-raised from previous versions.
-
-And based on your v1 answers sashiko did drop 3 findings, so it works overal=
-l.
-
-BTW, there is review map for each review which shows all concerns, what was d=
-ismissed based on previous feedback etc.
-
-Thanks
-
->=20
-> (The third one about BULK_ACCOUNT_MAX_PAGES is new, and I'll answer that
-> separately.)
->=20
-> Thanks!
->=20
-> Chris
->=20
-> [0]: https://lore.kernel.org/r/sashiko-outbox-258040@kernel.org
-> [1]: https://lore.kernel.org/r/axmPE0p4ztR4jvFP@chrisdown.name
+- Eric
