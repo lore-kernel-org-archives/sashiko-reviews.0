@@ -1,81 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808194;
-	b=Q35domrxUqrIwaZQEYtri8bq3jb8METX+3uJHvO3HlXaq4GJSdo+N+ta7yr9C/5cB2hL
-	 4hfe+SV2MZA/tkT9l7sSt/IZFtY6bwCpRq/9uHslRl4ILoFHGXh0mHOy2QmLPsS0trj/S
-	 l6WUY912ikgGaszSa35SSTaM6UJE0QHAM16fm6rnjRvfskYxy+FEw46lUkYaHcW2JvO//
-	 vkNHT+reOS4MMqDEHSGi/3eablQDCjci/dKOgoKyUKxC5z+iWysxXwxV3v1bQChIH+Mu7
-	 06TRJX0UTmVUihWrJGHLAF6YNxnKdN/bx7ibUcZG3B39/Ftj3dnfw6BxJ2Ylik//GxQ==
+	t=1796808586;
+	b=WWuYHnnN0dXPfU56jMsEn/COEpQq6/BkPcmfQq1Q6j6M9fMg6Q86UEmUEnCMFb8M+NLC
+	 swz6lSu/ErqI4ggSvNU0zFZxsQ2xkTNMLjPN4L1nTjCdaox/aE1+QWoXfWDUQ+oUm3f3f
+	 kZxDDIgxT+s/YhxsNR97zZi+aSwZ4+xHFDQoqa5fphYmHO79HhDndZ5bN9ZxKL932Qa9v
+	 RIZpBu5NvYD16jG8xYVW+trimoJbm9FEPKbzgc/yPlufsQ02woV1smpY7g+PuHBYy3utO
+	 tgMBLll5oshfqQgyHiyR9v2B5wm/pY9/r7F7N/nPcBp+r9FpYdlfS4CyAR/kJpMzeAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808194;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=+ARZUq3n9bErffD15ebEO68K+/FQa7IZ3qP31NUTgL8=;
-	b=vMb7CBj0ibRy+yjkL13TwVKfotp4/O8GEcOWKj3tuiXIHUm9UFKNMQgtgEz1XrZIeIWo
-	 4JqXCqp7mFd9kwHr6nAsyLqbdwo2WA/I6N2USZTznwEcPL+pc3HmsfZbjHSUb1mDJCkWB
-	 MqJrlvFMqHxDpwQ9qPFnYnfWEktMfq54U4fvrFqKm6SyJym3qwXbp1nhxDQn0QGkUCl5x
-	 ZwQYDeTogrVO3uSSTA6jkR40rLWDr82Ts0mBlM5D+fXK2KLfsoiy03gSBpgirNx5w3nEg
-	 aa6BfjO+8dFYMExKFrssIydHQZ7loi2c9M8CVTBFN5m1+HIfLK4fCKgY2uQLnXo+Drg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808586;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=IFSijaDrha19vOepSkJKUywAD4k0ElY5At1pXi++Fss=;
+	b=SVRN12GhcPuTn35s9spZWZJVml3PZUEwgseUMYKklCgM7yi0gOf3Niy+2yzUINB4bc6A
+	 B8HF70mZFeEIVYgZjsoHry9RLEX6QvtealM2z7JcMQm523ENNj+88RQJKCXRaH5QYKDJ7
+	 Cxj9VqRU3HGsrsTndGBeGV4tLrsQG297ZFiHqX/YPzEK7IKK2dWGYY0iwaiyrC6x3k7ka
+	 ICQp6mmOK11fNM3486QbO0k9mFDXfvKnvAHbh5J1swm5tuAC+JwBDDsotMR88CHOQmOeu
+	 SMr1tcEB1N5NCtFAVyqSwhGZ+UVQ4XZjFAH5MLJMSAjMXgWkjF1j3LhzTLb1ssklT3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NJ4lIUDk;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Kaxk+sCX;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8E4606A31D;
-	Wed,  9 Dec 2026 09:23:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A8E4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A49606A33F
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 09:29:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10A49606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NJ4lIUDk
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B980Cmf3334453;
-	Wed, 9 Dec 2026 09:23:13 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=
-	content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=+ARZUq
-	3n9bErffD15ebEO68K+/FQa7IZ3qP31NUTgL8=; b=NJ4lIUDkxrBWev8sDyEsMD
-	w41ovF5hQ4qE3IkkD3DTAuR8vrF8mTm6uKoEWEG+04PqjN5+HAgWIH5EC0Fhaxmn
-	pVUfAK3y3nlmwNKW8GorejhjeqzPLzrqmXBONQRY3t+HCXtLO1Z0wocPWWjpecRj
-	7eL9CR2h68g4SePuhEUE7K7EUWP3NQscd3KYThrvbQtjbdmZysonI4b+8+Hjm9ow
-	OJnGbMjKegfjcj9hxTWcSg5esbIhG3STrSaN3b90t+i8+wZQqHax5OlYsp6lXZ0y
-	VBoazvTHcL46Z7Sc0twtHQ+SndfP9SS4vxjJA/hgakI17N9hp69sRnQ60rBmPaTQ
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43awk5-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 09:23:13 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97Ysu42619338;
-	Wed, 9 Dec 2026 09:23:12 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee284npf-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 09:23:12 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B99NBWU46530834
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 09:23:12 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DF3DE5804E;
-	Wed,  9 Dec 2026 09:23:11 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id CEEF65803F;
-	Wed,  9 Dec 2026 09:23:10 +0000 (GMT)
-Received: from [9.123.8.233] (unknown [9.123.8.233])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 09:23:10 +0000 (GMT)
-Message-ID: <723b86b6-59c1-4cf6-a40e-5594e9b946a8@linux.ibm.com>
-Date: Wed, 9 Dec 2026 14:53:09 +0530
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Kaxk+sCX
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id D47A3C08C90;
+	Wed,  9 Dec 2026 09:29:56 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CB9E3601DE;
+	Wed,  9 Dec 2026 09:29:42 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 20DBF11ED084E;
+	Wed, 09 Dec 2026 10:29:40 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796808582; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=IFSijaDrha19vOepSkJKUywAD4k0ElY5At1pXi++Fss=;
+	b=Kaxk+sCXAQklKkAteJqfSMwCg4OrnVvshPYMw8QxACPALbjBr56j8VvNeTVN2Cmi3akyU5
+	JuYdsgLt48DA3oSpgTF/o7g+2M9boHVrTQjT6MnE3ykBrrLftXduVsURRbbCcc9+NZDwBR
+	9goCSKKk+PyUGe0PGFmt5Ekkv2xsmB+gV480rV9ACz9xklYoRQvK8+M4oIyG4GZuzN9lQH
+	CIabjDJCAPBKQc8zTPqp+IPIeOvxAVXYfebt0uyNwNtLpsBsXa9ob13FeE+zwFtuNpTKF2
+	+uvHfhhxjlEK1U39HbxW6vOiDLOVRutAlcnkDv2S2d5SQOkGKn5RMhoiKT484A==
+Message-ID: <7ebfbc59-2ecb-4b38-9a57-3c78af5811d5@bootlin.com>
+Date: Wed, 9 Dec 2026 10:29:38 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -85,148 +62,90 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-next] RDMA/rxe: serialize the request queue peek in
- get_req()
-To: sashiko-reviews@lists.linux.dev, linux-rdma@vger.kernel.org
-References: <20261209083010.315263-1-mjambigi@linux.ibm.com>
- <sashiko-outbox-258321@kernel.org>
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH v4 2/3] drm/panel: ilitek-ili9881c: Add support for
+ two-lane configuration
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ robh@kernel.org, conor+dt@kernel.org
+References: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
+ <20261208-feature_sfto340xc-v4-2-f1d2d843788f@bootlin.com>
+ <sashiko-outbox-256926@kernel.org>
+From: Kory Maincent <kory.maincent@bootlin.com>
 Content-Language: en-US
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-In-Reply-To: <sashiko-outbox-258321@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMiBTYWx0ZWRfX8g4rn/1z3inx
- vN/d6D6dM4tij8++ndp5NOFI051UbiJz9jnqySllc6VLskSKLciiOefeFwwYm6Pu+Q5qKA8rk4Z
- XxuE6k7gKlXgS+AYYIdNtVuKCLBQ+rSTz6tDS0F/0xWevCzlU7sTi2duB3M4YYTaONtm6rODPcM
- KlyzSE8CRNqb9j+Mh26QdFiOAGleJaQvSZtEKVL89WPn1nfxIuQphD0P9rEvtDWGuu3vR/vtoA2
- uiCTUlr9aHLrB/uPE8PsDu+6W9Uzf0QWeFSyxnf8G19b1f6KzQz8mf0ZRf2C5lydvDtmEtgk/Sn
- qTAQN2GrY2lE4ZLf12Ar50ob+2g1uNsKJxaczFpAfIzqDwbVav0BXk9SpJdYIwyNNTym4EAqolv
- HyMipfB0dqhE5A5+p8A2Yfi5ma/xoVW2VYRkyNw0cqnzP8t7fAUA/MGxjeZkTzu3Qrgmi+scWCm
- QIJ3TWfcyPHWfOWe+mQ==
-X-Proofpoint-GUID: ob45DI_wU7SsK5qcrgEB9tAzUycKGC9V
-X-Proofpoint-ORIG-GUID: ob45DI_wU7SsK5qcrgEB9tAzUycKGC9V
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b191e01 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=edf1wS77AAAA:8
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=hSkVLCK3AAAA:8 a=RmliCdtbJHgG4amcxqMA:9
- a=QEXdDO2ut3YA:10 a=DcSpbTIhAlouE1Uv7lRv:22 a=cQPPKAXgyycSBL8etih5:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMiBTYWx0ZWRfX/kyPx7hWPFdd
- l7CBjOpbYfpvDyL9alZp9+/qA63clM/Mjl6g+6Iz1rNgc/1rhb15p8L/sHo6fsIXJb94D2kFFRv
- c5kg2Q6Lukgxn8e4isACWlA8OG8CsAc=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090032
+In-Reply-To: <sashiko-outbox-256926@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
 
 
-On 09/12/26 2:32 pm, sashiko-bot@kernel.org wrote:
+On 12/8/26 16:40, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Medium] RDMA/rxe: get_req() adds repeated req_pkts.lock irqsave
->   acquisitions
-> - [Low] RDMA/rxe: mismatched syzbot extids in Reported-by and Closes
->   trailers
+> - [Medium] drm/panel: ilitek-ili9881c: remote data-lanes overrides
+>    2-lane panels to 4
+> - [Medium] drm/panel: ilitek-ili9881c: 3-lane DT falls back to 4 lanes
+>    in probe
 > --
 > 
-> commit fb34cfedb6da7220816fd0757a133c43242841b2
-> Author: Mahanta Jambigi <mjambigi@linux.ibm.com>
+> commit bbe12662b2a8e83d6d9ed6ebb47fce8eec47887c
+> Author: Kory Maincent <kory.maincent@bootlin.com>
 > 
->> RDMA/rxe: serialize the request queue peek in get_req()
->>
->> rxe_resp_queue_pkt() links request packets with skb_queue_tail() under
->> qp->req_pkts.lock, while get_req() peeks the same queue with skb_peek()
->> without the lock. syzbot reported a KCSAN data race on qp->req_pkts.next
->> between the producer and the consumer:
->>
->>     KCSAN: data-race in rxe_receiver / skb_queue_tail
->>
->>     write: skb_queue_tail <- rxe_resp_queue_pkt <- rxe_rcv
->>     read:  skb_peek <- get_req <- rxe_receiver
->>
->> Take qp->req_pkts.lock around the peek. The lock serializes the access
->> and also publishes the skb and its rxe_pkt_info, which are initialized
->> before the packet is queued.
->>
->> The queue lock is the one skb_queue_tail() and skb_dequeue() already
->> take, so get_req() adds one lock/unlock per request on the receive path.
->> A lockless load of qp->req_pkts.next would still race with the locked
->> insert and would need producer-side release publication.
->>
->> I reproduced it with a KCSAN kernel on rdma/for-next (based on v7.4-rc2)
->> and rxe SEND traffic: the unfixed kernel reports the race across roughly
->> 2.9M messages, while the fixed kernel reports none and unrelated KCSAN
->> reports still fire.
->>
->> Reported-by: syzbot+96410bbea3c2f06f292f@syzkaller.appspotmail.com
->> Closes: https://syzkaller.appspot.com/bug?extid=6399057c18cbdc3e3605
->> Fixes: 8700e3e7c485 ("Soft RoCE driver")
->> Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+> drm/panel: ilitek-ili9881c: Add support for two-lane configuration
 > 
-> [Severity: Low]
-> Do the Reported-by and Closes trailers refer to two different syzbot
-> reports?  Reported-by has extid 96410bbea3c2f06f292f, while Closes has
-> 6399057c18cbdc3e3605, which could close an unrelated bug or leave the
-> intended one open when this patch is merged.
-
-The two hashes are different identifiers for the same report. The
-syzbot page for extid 6399057c18cbdc3e3605 gives exactly
-Reported-by: syzbot+96410bbea3c2f06f292f@syzkaller.appspotmail.com;
-the Reported-by hash is not the extid. No trailer needs to change.
-
+> This commit adds two-lane DSI support to the ILI9881C panel driver by
+> programming page 1 register 0xB7 when configured for two lanes, and reads
+> the lane count from the remote endpoint's data-lanes property with the
+> panel descriptor as a fallback.
 > 
->> diff --git a/drivers/infiniband/sw/rxe/rxe_resp.c b/drivers/infiniband/sw/rxe/rxe_resp.c
->> index 1b7f317372259..3b312a9b15639 100644
->> --- a/drivers/infiniband/sw/rxe/rxe_resp.c
->> +++ b/drivers/infiniband/sw/rxe/rxe_resp.c
->> @@ -58,8 +58,11 @@ static inline enum resp_states get_req(struct rxe_qp *qp,
->>  				       struct rxe_pkt_info **pkt_p)
->>  {
->>  	struct sk_buff *skb;
->> +	unsigned long flags;
->>  
->> +	spin_lock_irqsave(&qp->req_pkts.lock, flags);
->>  	skb = skb_peek(&qp->req_pkts);
->> +	spin_unlock_irqrestore(&qp->req_pkts.lock, flags);
->>  	if (!skb)
->>  		return RESPST_EXIT;
->>  
+>> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+>> index 0854c4cf7ebd7..f0fa2f995bbdc 100644
+>> --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+>> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+> 
+> [ ... ]
+> 
+>> @@ -3012,14 +3024,20 @@ static int ili9881c_dsi_probe(struct mipi_dsi_device *dsi)
+>>   	if (ret)
+>>   		return ret;
+>>   
+>> +	dsi->mode_flags = ctx->desc->mode_flags;
+>> +	dsi->format = MIPI_DSI_FMT_RGB888;
+>> +	ret = drm_of_get_data_lanes_count_remote(dsi->dev.of_node, 0, -1, 2, 4);
+>> +	if (ret < 0 || ret == 3) {
+>> +		dev_info(&dsi->dev, "No or wrong devicetree lanes number\n");
+>> +		dsi->lanes = ctx->desc->lanes;
 > 
 > [Severity: Medium]
-> Does locking qp->req_pkts.lock in get_req() add more than one
-> lock/unlock per request on the receive path?
+> Should an explicit 3-lane remote endpoint fall back to ctx->desc->lanes?
 > 
-> For multi-packet RDMA reads, read_reply() sends one MTU chunk and
-> returns RESPST_DONE while leaving the request skb queued.  do_task()
-> then loops back into rxe_receiver() -> get_req(), taking
-> qp->req_pkts.lock with IRQs disabled on every chunk.
+> drm_of_get_data_lanes_count_remote() only returns 3 when the remote
+> endpoint specifies three data-lanes.  On a 4-lane panel descriptor, falling
+> back sets dsi->lanes to 4 on a 3-lane host, either failing attach with
+> -EINVAL or driving an unwired lane instead of rejecting it or using 2 lanes.
 > 
-> Even for single-packet requests, cleanup() still acquires the same lock
-> in skb_dequeue(), and do_task() runs a trailing get_req() to see the
-> empty queue.  Each extra acquisition contends with RX softirq enqueues
-> in rxe_resp_queue_pkt().
-> 
-> Dequeuing the skb once in get_req() via skb_dequeue() (as
-> rxe_completer() does in COMPST_GET_ACK) and caching it in qp->resp
-> until cleanup() or drain_req_pkts() would fix the race with a single
-> lock acquisition per request.
+> Also, since port and data-lanes are optional in the binding, valid device
+> trees that omit them will log "No or wrong devicetree lanes number" on
+> every boot.
 
-On the lock frequency: correct, get_req() is called once per MTU chunk
-for a multi-packet read (read_reply() returns RESPST_DONE with the skb
-still queued), and there is also cleanup()'s skb_dequeue() and the
-trailing empty get_req(). The commit message's "one lock/unlock per
-request" should have said "per get_req() call".
+Yes but either we report nothing if there is something wrong, or we 
+report it every times it's not described. There is no way to differ 
+between no data-lanes property or a wrong one.
 
-I kept the lock as the minimal fix: it is the queue's own leaf
-spinlock, already taken by skb_queue_tail()/skb_dequeue(), and the
-critical section is a single skb_peek(). Dequeuing once and caching
-the skb in qp->resp would reduce the acquisitions but changes skb
-ownership and the cleanup/drain/replay paths, so it belongs in a
-separate change rather than this race fix.
+>> +	} else {
+>> +		dsi->lanes = ret;
+>> +	}
+> 
+> [Severity: Medium]
+> Can this overwrite dsi->lanes to 4 on panels that only support 2 lanes?
+
+Yes, but I think the devicetree should prevail on the driver config.
+As data-lanes parameter devicetree was not parsed until now I don't 
+think will be a lots of it in the devicetree.
+
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
+
