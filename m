@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807926;
-	b=Oc5g7Jl0sQpmDD/L4VtfX4A1ET1OON1Mpl0u8nITmulqyFcUYjF1b4GsJG8Eytj932Pk
-	 OoNrwdCJcdlL9/z8+wHvTdC4C4kUFQI3+xY/gR1sFy6nxxneNjnSPsb2TSPFZY2NA8b4G
-	 BJ6PEp4MJigYSW/SEb/P/tuGpgRtl9EZ5hKREoahafhq0SfsSxmH81NRd3RYBXhQi+J3c
-	 DprqhYAJhXcN+q197CmRrXSL3ICoO9dvMEFkkDido5eQnBXY9TRbqN3QNR2mqlj+dhW8B
-	 AhOWov2VwUAc8bXbkJkd4bsWJMNxKocFYN2+sNjJebhpk0jpao928r68XvVSGNiD1Ww==
+	t=1796808050;
+	b=pBMyN0NKdJ0Oln30/QGI1drH0i+z7DxprWSMbj6/q/4pmTOaQN1onIgus6o9KPqb9El8
+	 Pxnuox1S1Jz1st9oG3kvRlnglKMX2dZfF3L08EkdJMSeH1Hng0VNU9LNriHXxZPY9z4Wq
+	 0MHmothZaP6eAEtUtAp7RqbjWDbd5fkoUtEKp6hkO9OgrsBw9bxDYOw8rv8Yj2W8UqYB0
+	 gDX8DNS12n0NmeHypJLZKJEq+4+M+YENPhSjQwHZCL8DZ9WdZn6kOpFI2wiH+rBqORJ5u
+	 hsmvTRSwBkJYTlzN73P4tNo6DBciRgM/6Jr/hNdn1yoFlkT6WSgI8yVtqIOaU3TMMDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808050;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=8/ZYs/h7STbbnC7PLi5L8gP1H+x7Iw5nMmVpL5x/m8Q=;
-	b=HT3qVvXCKuy5glorNhqLxzMv2aes+7fmgJCKZFndlgOUqzDvl00sJZqIGYHeV86czb8n
-	 JrEZ6Ks6fPy0z3ZPKomgFRDq4Md0+R/IZy/unYggemKY8q6HVg5ayU1UBvN2Z8tTRlYSt
-	 aa70sfeTeA4z4CTeO2W+IZZROtJeVSZB6ht4teGy/DJtS8tD3iGDcqBa1R8clL+flvEd6
-	 mBMfJG/dopVKJCAcLy6CjtLGKIZZFJZ5ldbUdMsecU3rXgUy5c1V7bVEppyDuwhdcL0Lt
-	 s2/QEwaORLzHvQAonukewEEwFktXkqKPIMkFf7DaB7AP2JG/puiBoZBzbBRatme/kJw==
+	bh=UJFA2W3m+4UvH0EzMx+NQxm4eH/aYbf6zYOM+XX3GRo=;
+	b=IMjdZepIqQScDB05Tl4SeN806jDwew7OHzBFIJb11x8usaBlx7XYpwzlPA+LvKUtcvXF
+	 eYjVv9MSymUWriTbP/cU+VtU8rRoNnmEN72hIGgHLbHVMiXcw2gf7R/h4hhGoZ3JJNszZ
+	 gdHPa0xFITY+0Srk+VtT3KqtvUAeFcoHYS1FrTL2a9l8wMlLuPK5i4JxD+Xl/SRVLX2RI
+	 2U8x9ldfM67d2zjyj6YHEn+aqdD4eCtdsHHwmAPtYDMpBDHDrj8yvR4NLF7yK/HUFEAiL
+	 grOqVVf7NDOsppMJC2KTT199YC37A18lkU7DGmPNBq+Jfo79d624bot9MId+IYOQ3Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uewbz3sp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFBheoQ4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8118B606A32D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 09:18:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA4F606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 09:20:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uewbz3sp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15C9F1F00936;
-	Wed,  9 Dec 2026 09:18:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFBheoQ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE0EC1F0092B;
+	Wed,  9 Dec 2026 09:20:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796807926;
-	bh=8/ZYs/h7STbbnC7PLi5L8gP1H+x7Iw5nMmVpL5x/m8Q=;
+	s=k20260515; t=1796808050;
+	bh=UJFA2W3m+4UvH0EzMx+NQxm4eH/aYbf6zYOM+XX3GRo=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Uewbz3spOr6x/Nzm3zdad1yAZcZrSGScq+FiD1RxkqN41vlw2oQNu+1KVQgAd4a9+
-	 llMaQba+X7chJWrorEgSq4kwJ18x9yuyRHptMPYqLuRGA1i+Y0x0sgE+6gxTXIGISh
-	 xIHglEUDf5qe269rffRzAhswUeLiwmj4ZAf9YUYK/DeXu56VU+PDNSl1M7DaSQymZZ
-	 onexQoLcudOs+ZFkTBcD9pwd07u2Y8QZiN8DowhlMXUroGWzUrBzhwvfvM8kD5dO9b
-	 7XZ6/z5CgB+0Tc1EBQ14o6G0h5gAofUpiiFZ4aUgXkqRlQOFNPH10jaJzPRmd3wyL7
-	 3X9mguE2jgKGw==
-Message-ID: <2458bc35-4afc-4b3e-8888-b097507c28b4@kernel.org>
-Date: Wed, 9 Dec 2026 10:18:28 +0100
+	b=dFBheoQ4nfgyCnth3oIX3tx5Q9jYIyWQEBuWVtIj6mWBEdPUBU54y4a0DHF/x2NZM
+	 VJ/S5y3+NznYK1XaqSVkwz5oWQzWC9aBSyw20IpeHB20Mbdx0NqtB7EyNzEX7IK0ne
+	 TKESzmF2weQlgMQA6lS/2MgFJ7kvxfWS4JmI95P6bd+esP1gWVGmTZ831bRC70gsVY
+	 gKahKJ3eOgJ6l0DcD9EJDNjRxDRzK9b7X/CFHtbesGfRxsbQSY8IpAV3Z6f8FBFWCk
+	 e9zIVy9zyGY2IunknRbE05OltIWWKV1bUn7QcufHhOIdJYV+iVCV/LSb/asV10iOmF
+	 LnTJOg56ifSmQ==
+Message-ID: <28b8fa2e-265f-41e7-875d-6993f46a5dfa@kernel.org>
+Date: Wed, 9 Dec 2026 10:20:33 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -52,8 +52,8 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 09/33] mm/hugetlb: free surplus folios of other nodes
- on free
+Subject: Re: [PATCH v3 20/33] mm/hugetlb: check EOF for UFFDIO_COPY and
+ UFFDIO_POISON
 To: sashiko-reviews@lists.linux.dev, Muchun Song <muchun.song@linux.dev>,
  Oscar Salvador <osalvador@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
@@ -92,8 +92,8 @@ Cc: linux-mm@kvack.org, Gerd Hoffmann <kraxel@redhat.com>,
  Jiaqi Yan <jiaqiyan@google.com>,
  "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
- <20261208-hugetlb_fixes_2-v3-9-c58829b0625c@kernel.org>
- <sashiko-outbox-257858@kernel.org>
+ <20261208-hugetlb_fixes_2-v3-20-c58829b0625c@kernel.org>
+ <sashiko-outbox-257869@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -140,19 +140,64 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-257858@kernel.org>
+In-Reply-To: <sashiko-outbox-257869@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/9/26 03:26, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] mm: repeated O(N_nodes) scan in free_huge_folio() under
->   hugetlb_lock
-> - [Medium] mm/hugetlb: free_huge_folio() only checks head pageblock for
->   isolation
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm/hugetlb: hugetlb_mfill_atomic_pte() unlocks
+>   invalidate_lock under vma_lock
+> --
+> 
+> commit 9803128d869af6dceab8ee2e1c0161c5f4cd3b29
+> Author: David Hildenbrand (Arm) <david@kernel.org>
+> 
+> mm/hugetlb: check EOF for UFFDIO_COPY and UFFDIO_POISON
+> 
+> This commit extends the filemap_invalidate_lock_shared() EOF check in
+> hugetlb_mfill_atomic_pte() from MAP_SHARED UFFDIO_COPY to also cover
+> MAP_PRIVATE UFFDIO_COPY and UFFDIO_POISON, holding the lock until the
+> PTE is installed.
+> 
+>> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+>> index a0fc9e82dcb51..827b480894ee3 100644
+>> --- a/mm/hugetlb.c
+>> +++ b/mm/hugetlb.c
+>> @@ -6556,13 +6556,31 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+>>  	bool folio_in_pagecache = false;
+>>  	pte_t dst_ptep;
+>>  
+>> +	/*
+>> +	 * Check EOF and keep truncation out until we mapped the new folio or
+>> +	 * installed the poison marker: truncation unmaps or removes it
+>> +	 * afterwards.
+>> +	 */
+>> +	if (!is_continue) {
+>> +		filemap_invalidate_lock_shared(mapping);
+>> +		if (!hugetlb_pgoff_valid(mapping, idx, /* partial= */ false)) {
+> 
+> [ ... ]
+> 
+>> @@ -6754,7 +6761,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
+>>  	spin_unlock(ptl);
+>>  	ret = 0;
+>>  out:
+>> -	if (alloc_pagecache_folio)
+>> +	if (!is_continue)
+>>  		filemap_invalidate_unlock_shared(mapping);
+>>  	return ret;
+>>  out_release_unlock:
+> 
+> [Severity: Medium]
+> Can a concurrent ftruncate() still leave a newly mapped MAP_PRIVATE folio
+> or poison marker mapped beyond EOF?
 
-We'll ignore both.
+The MAP_RPIVATE stuff will be handled separately. Poisoned markers beyond EOF in
+shared mappings we won't care about.
+
+So nothing to change here.
 
 -- 
 Cheers,
