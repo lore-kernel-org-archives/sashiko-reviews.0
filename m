@@ -1,47 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808093;
-	b=MGcfQqka3gZ1bfH2nwLTj7URpvBvxerZMdjijMCvLFQIj41OwL5jK39VmattlVsj0GMC
-	 cIH55kJ+CL+EleU0EKdXLjIMasZbIWWI3KMP/juA6IH41ze+T9ks3bFbZv29RMfn5yp6K
-	 1Oz/nATzD33RtgbYuwYeE5IYIF9ocFI92E861wyZd3ErifLKvgMXB4o4dGOmr12eHLJ2E
-	 cCW6kqEOp06/0WJUFgbkW97mY+3+mbPG3ULBSveT93vc7POECj1ZD3ACA1R14EVEAV7wB
-	 ccb8aj/GHQjPn1KHJAXWxnYsGq8mvJXksD/0oxUe+6D5gzOnEoOkiP8RpYMY+ZWLvBQ==
+	t=1796808194;
+	b=Q35domrxUqrIwaZQEYtri8bq3jb8METX+3uJHvO3HlXaq4GJSdo+N+ta7yr9C/5cB2hL
+	 4hfe+SV2MZA/tkT9l7sSt/IZFtY6bwCpRq/9uHslRl4ILoFHGXh0mHOy2QmLPsS0trj/S
+	 l6WUY912ikgGaszSa35SSTaM6UJE0QHAM16fm6rnjRvfskYxy+FEw46lUkYaHcW2JvO//
+	 vkNHT+reOS4MMqDEHSGi/3eablQDCjci/dKOgoKyUKxC5z+iWysxXwxV3v1bQChIH+Mu7
+	 06TRJX0UTmVUihWrJGHLAF6YNxnKdN/bx7ibUcZG3B39/Ftj3dnfw6BxJ2Ylik//GxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808093;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=jJRve5PKkLo39XkiwnChjt6HN1Ftwp+f2DOvM4fs7tA=;
-	b=jVV6ySCI/eNvDyUsQgp/Wi3ImPVCFglft935QgCZkNNPk0lpmdXm3R6cb/hhU2E7RlGg
-	 8xfFmEymRoYJGemJd2Mo2gQsDk47IZdLLbLiUpt8i93DwznAWVXPZwQOlUDFfA6oarPlZ
-	 rxaxMVMwg8+cz429N/WHLAOrD9tI5HuRfBH2C8Ay50khsq1mecDgUiBtbs4OhOgVs1oJI
-	 0n3NSfVNvjE07uPStkEZLtDqZm7eYvLo7PpneGX2FRyd5Zb20OKQiRQJ/CBNNJyo8ISr1
-	 r/3G7GXWANnh4uE8xeN8e1D671vxfSRgUj5iOBee/DXRHQDkzYCizE11EMt7Q79MlvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808194;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=+ARZUq3n9bErffD15ebEO68K+/FQa7IZ3qP31NUTgL8=;
+	b=vMb7CBj0ibRy+yjkL13TwVKfotp4/O8GEcOWKj3tuiXIHUm9UFKNMQgtgEz1XrZIeIWo
+	 4JqXCqp7mFd9kwHr6nAsyLqbdwo2WA/I6N2USZTznwEcPL+pc3HmsfZbjHSUb1mDJCkWB
+	 MqJrlvFMqHxDpwQ9qPFnYnfWEktMfq54U4fvrFqKm6SyJym3qwXbp1nhxDQn0QGkUCl5x
+	 ZwQYDeTogrVO3uSSTA6jkR40rLWDr82Ts0mBlM5D+fXK2KLfsoiy03gSBpgirNx5w3nEg
+	 aa6BfjO+8dFYMExKFrssIydHQZ7loi2c9M8CVTBFN5m1+HIfLK4fCKgY2uQLnXo+Drg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnahW8oL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NJ4lIUDk;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88AFF606A33E
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 09:21:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8E4606A31D;
+	Wed,  9 Dec 2026 09:23:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A8E4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnahW8oL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF3EC1F0092B;
-	Wed,  9 Dec 2026 09:21:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796808093;
-	bh=jJRve5PKkLo39XkiwnChjt6HN1Ftwp+f2DOvM4fs7tA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GnahW8oL0ah05pfVlUAoCZjv3vJ0LnWHfZxyEELjUeZmJX5whExP73cUq3WnZT8Y+
-	 yLfHNrkMtSsIsNVgScCu6X5rxRWNN0EGR/7I1HiObF4LxxJkbXFeigc6IT7fYsmL3f
-	 RWezo5jljI/n4Rqayuk7mA9OAGgZ/wm/JXcghiGCgH12p3wwFYtcO/D/QkPXiB9G9K
-	 CUqY79E7zoSCPPmlHSRA08RyHXWfowXQBYxGMbVsRSoeujEb3kUUTz7EWAOXDZsn/o
-	 eMjqRJCZEqZti0HzEKjlFqsT9i8e2FKQ1gBlwCR5V+26iQP59VpEnp86DWTbv4IXMq
-	 rM/Hs5Y4cDgRw==
-Message-ID: <2c95372a-7c42-4b54-beed-bca13629eda8@kernel.org>
-Date: Wed, 9 Dec 2026 10:21:15 +0100
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NJ4lIUDk
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B980Cmf3334453;
+	Wed, 9 Dec 2026 09:23:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=
+	content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=+ARZUq
+	3n9bErffD15ebEO68K+/FQa7IZ3qP31NUTgL8=; b=NJ4lIUDkxrBWev8sDyEsMD
+	w41ovF5hQ4qE3IkkD3DTAuR8vrF8mTm6uKoEWEG+04PqjN5+HAgWIH5EC0Fhaxmn
+	pVUfAK3y3nlmwNKW8GorejhjeqzPLzrqmXBONQRY3t+HCXtLO1Z0wocPWWjpecRj
+	7eL9CR2h68g4SePuhEUE7K7EUWP3NQscd3KYThrvbQtjbdmZysonI4b+8+Hjm9ow
+	OJnGbMjKegfjcj9hxTWcSg5esbIhG3STrSaN3b90t+i8+wZQqHax5OlYsp6lXZ0y
+	VBoazvTHcL46Z7Sc0twtHQ+SndfP9SS4vxjJA/hgakI17N9hp69sRnQ60rBmPaTQ
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43awk5-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 09:23:13 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97Ysu42619338;
+	Wed, 9 Dec 2026 09:23:12 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee284npf-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 09:23:12 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B99NBWU46530834
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 09:23:12 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DF3DE5804E;
+	Wed,  9 Dec 2026 09:23:11 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id CEEF65803F;
+	Wed,  9 Dec 2026 09:23:10 +0000 (GMT)
+Received: from [9.123.8.233] (unknown [9.123.8.233])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 09:23:10 +0000 (GMT)
+Message-ID: <723b86b6-59c1-4cf6-a40e-5594e9b946a8@linux.ibm.com>
+Date: Wed, 9 Dec 2026 14:53:09 +0530
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -52,137 +86,147 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 14/33] hugetlbfs: don't zero poisoned pages in a hole
- punch
-To: sashiko-reviews@lists.linux.dev, Muchun Song <muchun.song@linux.dev>,
- Oscar Salvador <osalvador@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Mina Almasry
- <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Andy Whitcroft <apw@canonical.com>,
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>,
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>,
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>,
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Axel Rasmussen
- <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>,
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Christian Brauner <brauner@kernel.org>,
- "Steven Rostedt (Google)" <rostedt@goodmis.org>,
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>,
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>,
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>,
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, Gerd Hoffmann <kraxel@redhat.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Chris Mason <mason@kernel.org>,
- Jiaqi Yan <jiaqiyan@google.com>,
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
- <20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org>
- <sashiko-outbox-257863@kernel.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: Re: [PATCH rdma-next] RDMA/rxe: serialize the request queue peek in
+ get_req()
+To: sashiko-reviews@lists.linux.dev, linux-rdma@vger.kernel.org
+References: <20261209083010.315263-1-mjambigi@linux.ibm.com>
+ <sashiko-outbox-258321@kernel.org>
 Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <sashiko-outbox-257863@kernel.org>
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+In-Reply-To: <sashiko-outbox-258321@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMiBTYWx0ZWRfX8g4rn/1z3inx
+ vN/d6D6dM4tij8++ndp5NOFI051UbiJz9jnqySllc6VLskSKLciiOefeFwwYm6Pu+Q5qKA8rk4Z
+ XxuE6k7gKlXgS+AYYIdNtVuKCLBQ+rSTz6tDS0F/0xWevCzlU7sTi2duB3M4YYTaONtm6rODPcM
+ KlyzSE8CRNqb9j+Mh26QdFiOAGleJaQvSZtEKVL89WPn1nfxIuQphD0P9rEvtDWGuu3vR/vtoA2
+ uiCTUlr9aHLrB/uPE8PsDu+6W9Uzf0QWeFSyxnf8G19b1f6KzQz8mf0ZRf2C5lydvDtmEtgk/Sn
+ qTAQN2GrY2lE4ZLf12Ar50ob+2g1uNsKJxaczFpAfIzqDwbVav0BXk9SpJdYIwyNNTym4EAqolv
+ HyMipfB0dqhE5A5+p8A2Yfi5ma/xoVW2VYRkyNw0cqnzP8t7fAUA/MGxjeZkTzu3Qrgmi+scWCm
+ QIJ3TWfcyPHWfOWe+mQ==
+X-Proofpoint-GUID: ob45DI_wU7SsK5qcrgEB9tAzUycKGC9V
+X-Proofpoint-ORIG-GUID: ob45DI_wU7SsK5qcrgEB9tAzUycKGC9V
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b191e01 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=edf1wS77AAAA:8
+ a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=hSkVLCK3AAAA:8 a=RmliCdtbJHgG4amcxqMA:9
+ a=QEXdDO2ut3YA:10 a=DcSpbTIhAlouE1Uv7lRv:22 a=cQPPKAXgyycSBL8etih5:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMiBTYWx0ZWRfX/kyPx7hWPFdd
+ l7CBjOpbYfpvDyL9alZp9+/qA63clM/Mjl6g+6Iz1rNgc/1rhb15p8L/sHo6fsIXJb94D2kFFRv
+ c5kg2Q6Lukgxn8e4isACWlA8OG8CsAc=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090032
 
-On 12/9/26 03:26, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] hugetlbfs: hugetlbfs_punch_hole() returns 0 after skipping
->   poisoned zeroing
+
+
+On 09/12/26 2:32 pm, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] RDMA/rxe: get_req() adds repeated req_pkts.lock irqsave
+>   acquisitions
+> - [Low] RDMA/rxe: mismatched syzbot extids in Reported-by and Closes
+>   trailers
 > --
 > 
-> commit 10e594970336fba5e54c0460340f4363d308515f
-> Author: David Hildenbrand (Arm) <david@kernel.org>
+> commit fb34cfedb6da7220816fd0757a133c43242841b2
+> Author: Mahanta Jambigi <mjambigi@linux.ibm.com>
 > 
-> hugetlbfs: don't zero poisoned pages in a hole punch
+>> RDMA/rxe: serialize the request queue peek in get_req()
+>>
+>> rxe_resp_queue_pkt() links request packets with skb_queue_tail() under
+>> qp->req_pkts.lock, while get_req() peeks the same queue with skb_peek()
+>> without the lock. syzbot reported a KCSAN data race on qp->req_pkts.next
+>> between the producer and the consumer:
+>>
+>>     KCSAN: data-race in rxe_receiver / skb_queue_tail
+>>
+>>     write: skb_queue_tail <- rxe_resp_queue_pkt <- rxe_rcv
+>>     read:  skb_peek <- get_req <- rxe_receiver
+>>
+>> Take qp->req_pkts.lock around the peek. The lock serializes the access
+>> and also publishes the skb and its rxe_pkt_info, which are initialized
+>> before the packet is queued.
+>>
+>> The queue lock is the one skb_queue_tail() and skb_dequeue() already
+>> take, so get_req() adds one lock/unlock per request on the receive path.
+>> A lockless load of qp->req_pkts.next would still race with the locked
+>> insert and would need producer-side release publication.
+>>
+>> I reproduced it with a KCSAN kernel on rdma/for-next (based on v7.4-rc2)
+>> and rxe SEND traffic: the unfixed kernel reports the race across roughly
+>> 2.9M messages, while the fixed kernel reports none and unrelated KCSAN
+>> reports still fire.
+>>
+>> Reported-by: syzbot+96410bbea3c2f06f292f@syzkaller.appspotmail.com
+>> Closes: https://syzkaller.appspot.com/bug?extid=6399057c18cbdc3e3605
+>> Fixes: 8700e3e7c485 ("Soft RoCE driver")
+>> Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
 > 
-> This commit skips calling folio_zero_segment() in
-> hugetlbfs_zero_partial_page() when the target hugetlb folio has
-> PG_hwpoison set.
+> [Severity: Low]
+> Do the Reported-by and Closes trailers refer to two different syzbot
+> reports?  Reported-by has extid 96410bbea3c2f06f292f, while Closes has
+> 6399057c18cbdc3e3605, which could close an unrelated bug or leave the
+> intended one open when this patch is merged.
+
+The two hashes are different identifiers for the same report. The
+syzbot page for extid 6399057c18cbdc3e3605 gives exactly
+Reported-by: syzbot+96410bbea3c2f06f292f@syzkaller.appspotmail.com;
+the Reported-by hash is not the extid. No trailer needs to change.
+
 > 
->> diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
->> index 8ac8925d7ad8b..dd0cc0384a181 100644
->> --- a/fs/hugetlbfs/inode.c
->> +++ b/fs/hugetlbfs/inode.c
->> @@ -656,7 +656,8 @@ static void hugetlbfs_zero_partial_page(struct hstate *h,
->>  	if (!end)
->>  		end = huge_page_size(h);
+>> diff --git a/drivers/infiniband/sw/rxe/rxe_resp.c b/drivers/infiniband/sw/rxe/rxe_resp.c
+>> index 1b7f317372259..3b312a9b15639 100644
+>> --- a/drivers/infiniband/sw/rxe/rxe_resp.c
+>> +++ b/drivers/infiniband/sw/rxe/rxe_resp.c
+>> @@ -58,8 +58,11 @@ static inline enum resp_states get_req(struct rxe_qp *qp,
+>>  				       struct rxe_pkt_info **pkt_p)
+>>  {
+>>  	struct sk_buff *skb;
+>> +	unsigned long flags;
 >>  
->> -	folio_zero_segment(folio, (size_t)start, (size_t)end);
->> +	if (!folio_test_hwpoison(folio))
->> +		folio_zero_segment(folio, (size_t)start, (size_t)end);
+>> +	spin_lock_irqsave(&qp->req_pkts.lock, flags);
+>>  	skb = skb_peek(&qp->req_pkts);
+>> +	spin_unlock_irqrestore(&qp->req_pkts.lock, flags);
+>>  	if (!skb)
+>>  		return RESPST_EXIT;
 >>  
->>  	folio_unlock(folio);
->>  	folio_put(folio);
 > 
 > [Severity: Medium]
-> Should hugetlbfs_zero_partial_page() return -EIO here so
-> hugetlbfs_punch_hole() does not silently report success when zeroing is
-> skipped?
+> Does locking qp->req_pkts.lock in get_req() add more than one
+> lock/unlock per request on the receive path?
+> 
+> For multi-packet RDMA reads, read_reply() sends one MTU chunk and
+> returns RESPST_DONE while leaving the request skb queued.  do_task()
+> then loops back into rxe_receiver() -> get_req(), taking
+> qp->req_pkts.lock with IRQs disabled on every chunk.
+> 
+> Even for single-packet requests, cleanup() still acquires the same lock
+> in skb_dequeue(), and do_task() runs a trailing get_req() to see the
+> empty queue.  Each extra acquisition contends with RX softirq enqueues
+> in rxe_resp_queue_pkt().
+> 
+> Dequeuing the skb once in get_req() via skb_dequeue() (as
+> rxe_completer() does in COMPST_GET_ACK) and caching it in qp->resp
+> until cleanup() or drain_req_pkts() would fix the race with a single
+> lock acquisition per request.
 
-I don't think so.
+On the lock frequency: correct, get_req() is called once per MTU chunk
+for a multi-packet read (read_reply() returns RESPST_DONE with the skb
+still queued), and there is also cleanup()'s skb_dequeue() and the
+trailing empty get_req(). The commit message's "one lock/unlock per
+request" should have said "per get_req() call".
 
--- 
-Cheers,
-
-David
+I kept the lock as the minimal fix: it is the queue's own leaf
+spinlock, already taken by skb_queue_tail()/skb_dequeue(), and the
+critical section is a single skb_peek(). Dequeuing once and caching
+the skb in qp->resp would reduce the acquisitions but changes skb
+ownership and the cleanup/drain/replay paths, so it belongs in a
+separate change rather than this race fix.
