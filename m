@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808050;
-	b=pBMyN0NKdJ0Oln30/QGI1drH0i+z7DxprWSMbj6/q/4pmTOaQN1onIgus6o9KPqb9El8
-	 Pxnuox1S1Jz1st9oG3kvRlnglKMX2dZfF3L08EkdJMSeH1Hng0VNU9LNriHXxZPY9z4Wq
-	 0MHmothZaP6eAEtUtAp7RqbjWDbd5fkoUtEKp6hkO9OgrsBw9bxDYOw8rv8Yj2W8UqYB0
-	 gDX8DNS12n0NmeHypJLZKJEq+4+M+YENPhSjQwHZCL8DZ9WdZn6kOpFI2wiH+rBqORJ5u
-	 hsmvTRSwBkJYTlzN73P4tNo6DBciRgM/6Jr/hNdn1yoFlkT6WSgI8yVtqIOaU3TMMDQ==
+	t=1796808093;
+	b=MGcfQqka3gZ1bfH2nwLTj7URpvBvxerZMdjijMCvLFQIj41OwL5jK39VmattlVsj0GMC
+	 cIH55kJ+CL+EleU0EKdXLjIMasZbIWWI3KMP/juA6IH41ze+T9ks3bFbZv29RMfn5yp6K
+	 1Oz/nATzD33RtgbYuwYeE5IYIF9ocFI92E861wyZd3ErifLKvgMXB4o4dGOmr12eHLJ2E
+	 cCW6kqEOp06/0WJUFgbkW97mY+3+mbPG3ULBSveT93vc7POECj1ZD3ACA1R14EVEAV7wB
+	 ccb8aj/GHQjPn1KHJAXWxnYsGq8mvJXksD/0oxUe+6D5gzOnEoOkiP8RpYMY+ZWLvBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808093;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=UJFA2W3m+4UvH0EzMx+NQxm4eH/aYbf6zYOM+XX3GRo=;
-	b=IMjdZepIqQScDB05Tl4SeN806jDwew7OHzBFIJb11x8usaBlx7XYpwzlPA+LvKUtcvXF
-	 eYjVv9MSymUWriTbP/cU+VtU8rRoNnmEN72hIGgHLbHVMiXcw2gf7R/h4hhGoZ3JJNszZ
-	 gdHPa0xFITY+0Srk+VtT3KqtvUAeFcoHYS1FrTL2a9l8wMlLuPK5i4JxD+Xl/SRVLX2RI
-	 2U8x9ldfM67d2zjyj6YHEn+aqdD4eCtdsHHwmAPtYDMpBDHDrj8yvR4NLF7yK/HUFEAiL
-	 grOqVVf7NDOsppMJC2KTT199YC37A18lkU7DGmPNBq+Jfo79d624bot9MId+IYOQ3Iw==
+	bh=jJRve5PKkLo39XkiwnChjt6HN1Ftwp+f2DOvM4fs7tA=;
+	b=jVV6ySCI/eNvDyUsQgp/Wi3ImPVCFglft935QgCZkNNPk0lpmdXm3R6cb/hhU2E7RlGg
+	 8xfFmEymRoYJGemJd2Mo2gQsDk47IZdLLbLiUpt8i93DwznAWVXPZwQOlUDFfA6oarPlZ
+	 rxaxMVMwg8+cz429N/WHLAOrD9tI5HuRfBH2C8Ay50khsq1mecDgUiBtbs4OhOgVs1oJI
+	 0n3NSfVNvjE07uPStkEZLtDqZm7eYvLo7PpneGX2FRyd5Zb20OKQiRQJ/CBNNJyo8ISr1
+	 r/3G7GXWANnh4uE8xeN8e1D671vxfSRgUj5iOBee/DXRHQDkzYCizE11EMt7Q79MlvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFBheoQ4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnahW8oL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA4F606A31D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 09:20:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88AFF606A33E
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 09:21:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFBheoQ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE0EC1F0092B;
-	Wed,  9 Dec 2026 09:20:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnahW8oL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF3EC1F0092B;
+	Wed,  9 Dec 2026 09:21:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796808050;
-	bh=UJFA2W3m+4UvH0EzMx+NQxm4eH/aYbf6zYOM+XX3GRo=;
+	s=k20260515; t=1796808093;
+	bh=jJRve5PKkLo39XkiwnChjt6HN1Ftwp+f2DOvM4fs7tA=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=dFBheoQ4nfgyCnth3oIX3tx5Q9jYIyWQEBuWVtIj6mWBEdPUBU54y4a0DHF/x2NZM
-	 VJ/S5y3+NznYK1XaqSVkwz5oWQzWC9aBSyw20IpeHB20Mbdx0NqtB7EyNzEX7IK0ne
-	 TKESzmF2weQlgMQA6lS/2MgFJ7kvxfWS4JmI95P6bd+esP1gWVGmTZ831bRC70gsVY
-	 gKahKJ3eOgJ6l0DcD9EJDNjRxDRzK9b7X/CFHtbesGfRxsbQSY8IpAV3Z6f8FBFWCk
-	 e9zIVy9zyGY2IunknRbE05OltIWWKV1bUn7QcufHhOIdJYV+iVCV/LSb/asV10iOmF
-	 LnTJOg56ifSmQ==
-Message-ID: <28b8fa2e-265f-41e7-875d-6993f46a5dfa@kernel.org>
-Date: Wed, 9 Dec 2026 10:20:33 +0100
+	b=GnahW8oL0ah05pfVlUAoCZjv3vJ0LnWHfZxyEELjUeZmJX5whExP73cUq3WnZT8Y+
+	 yLfHNrkMtSsIsNVgScCu6X5rxRWNN0EGR/7I1HiObF4LxxJkbXFeigc6IT7fYsmL3f
+	 RWezo5jljI/n4Rqayuk7mA9OAGgZ/wm/JXcghiGCgH12p3wwFYtcO/D/QkPXiB9G9K
+	 CUqY79E7zoSCPPmlHSRA08RyHXWfowXQBYxGMbVsRSoeujEb3kUUTz7EWAOXDZsn/o
+	 eMjqRJCZEqZti0HzEKjlFqsT9i8e2FKQ1gBlwCR5V+26iQP59VpEnp86DWTbv4IXMq
+	 rM/Hs5Y4cDgRw==
+Message-ID: <2c95372a-7c42-4b54-beed-bca13629eda8@kernel.org>
+Date: Wed, 9 Dec 2026 10:21:15 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -52,8 +52,8 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 20/33] mm/hugetlb: check EOF for UFFDIO_COPY and
- UFFDIO_POISON
+Subject: Re: [PATCH v3 14/33] hugetlbfs: don't zero poisoned pages in a hole
+ punch
 To: sashiko-reviews@lists.linux.dev, Muchun Song <muchun.song@linux.dev>,
  Oscar Salvador <osalvador@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>,
@@ -92,8 +92,8 @@ Cc: linux-mm@kvack.org, Gerd Hoffmann <kraxel@redhat.com>,
  Jiaqi Yan <jiaqiyan@google.com>,
  "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 References: <20261208-hugetlb_fixes_2-v3-0-c58829b0625c@kernel.org>
- <20261208-hugetlb_fixes_2-v3-20-c58829b0625c@kernel.org>
- <sashiko-outbox-257869@kernel.org>
+ <20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org>
+ <sashiko-outbox-257863@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -140,64 +140,47 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-257869@kernel.org>
+In-Reply-To: <sashiko-outbox-257863@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/9/26 03:26, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] mm/hugetlb: hugetlb_mfill_atomic_pte() unlocks
->   invalidate_lock under vma_lock
+> - [Medium] hugetlbfs: hugetlbfs_punch_hole() returns 0 after skipping
+>   poisoned zeroing
 > --
 > 
-> commit 9803128d869af6dceab8ee2e1c0161c5f4cd3b29
+> commit 10e594970336fba5e54c0460340f4363d308515f
 > Author: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> mm/hugetlb: check EOF for UFFDIO_COPY and UFFDIO_POISON
+> hugetlbfs: don't zero poisoned pages in a hole punch
 > 
-> This commit extends the filemap_invalidate_lock_shared() EOF check in
-> hugetlb_mfill_atomic_pte() from MAP_SHARED UFFDIO_COPY to also cover
-> MAP_PRIVATE UFFDIO_COPY and UFFDIO_POISON, holding the lock until the
-> PTE is installed.
+> This commit skips calling folio_zero_segment() in
+> hugetlbfs_zero_partial_page() when the target hugetlb folio has
+> PG_hwpoison set.
 > 
->> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
->> index a0fc9e82dcb51..827b480894ee3 100644
->> --- a/mm/hugetlb.c
->> +++ b/mm/hugetlb.c
->> @@ -6556,13 +6556,31 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
->>  	bool folio_in_pagecache = false;
->>  	pte_t dst_ptep;
+>> diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+>> index 8ac8925d7ad8b..dd0cc0384a181 100644
+>> --- a/fs/hugetlbfs/inode.c
+>> +++ b/fs/hugetlbfs/inode.c
+>> @@ -656,7 +656,8 @@ static void hugetlbfs_zero_partial_page(struct hstate *h,
+>>  	if (!end)
+>>  		end = huge_page_size(h);
 >>  
->> +	/*
->> +	 * Check EOF and keep truncation out until we mapped the new folio or
->> +	 * installed the poison marker: truncation unmaps or removes it
->> +	 * afterwards.
->> +	 */
->> +	if (!is_continue) {
->> +		filemap_invalidate_lock_shared(mapping);
->> +		if (!hugetlb_pgoff_valid(mapping, idx, /* partial= */ false)) {
-> 
-> [ ... ]
-> 
->> @@ -6754,7 +6761,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_pte,
->>  	spin_unlock(ptl);
->>  	ret = 0;
->>  out:
->> -	if (alloc_pagecache_folio)
->> +	if (!is_continue)
->>  		filemap_invalidate_unlock_shared(mapping);
->>  	return ret;
->>  out_release_unlock:
+>> -	folio_zero_segment(folio, (size_t)start, (size_t)end);
+>> +	if (!folio_test_hwpoison(folio))
+>> +		folio_zero_segment(folio, (size_t)start, (size_t)end);
+>>  
+>>  	folio_unlock(folio);
+>>  	folio_put(folio);
 > 
 > [Severity: Medium]
-> Can a concurrent ftruncate() still leave a newly mapped MAP_PRIVATE folio
-> or poison marker mapped beyond EOF?
+> Should hugetlbfs_zero_partial_page() return -EIO here so
+> hugetlbfs_punch_hole() does not silently report success when zeroing is
+> skipped?
 
-The MAP_RPIVATE stuff will be handled separately. Poisoned markers beyond EOF in
-shared mappings we won't care about.
-
-So nothing to change here.
+I don't think so.
 
 -- 
 Cheers,
