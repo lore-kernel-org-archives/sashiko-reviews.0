@@ -1,66 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827636;
-	b=XKXlLxFkKFArpW2I2Wb48Z8OGygscEr+RwJeue2cK5T8xVyEgaWQneel7FFbxnvLliqR
-	 6N2WL0x5dcTDx6BAnDzJz61Z7PMUzhFSESKrADZ7PpMEV+rmFnTYZrLzwblb7QTcV4PCA
-	 qUee6DfPYVq2alTi/AdKuOFkPO7xMtSRBdbp5Y1P4Jdt4i8pu8hLYNH/zNbD4vN0+ZPrc
-	 mCJ4lZFBQOWOTStDmP8MymL/uWsNefuOsNwmfEixHpdxnnxR/w8/4av4w92O62piqYRHB
-	 fHiUxaeAHOghIrHwQeWlkS+NhhXQoUYSUE0RVrYzm1HVmyO4qdgnwDuRLup6Fe3izGQ==
+	t=1796827803;
+	b=HXPagpJP1JFwpZ/h4Li8eRD7OH9IdC7LyasowRtZADbWraDeDOQeb/7Gfm9GfhpXpFWL
+	 +mtKZvI64wE4dyOhkI2d2xilL+py664EFIPVeD6yy8/b1d4/Ol4n0Bsku9T5Q0IqNahUa
+	 /UX8H4X7ddqZhRDrgcDHFSvFItGJ3QS+yWOzW523rGn7Qg25gCHPryYQ00qTA/+U9Hrh1
+	 IKDei4tTTVw6o9Omqr5WSXXppY3ynqaWRnJ2S+7oEi+TVJelrXBE5daJgHwJSNC+1b3Bc
+	 dYaDQMzZDfXVRPqqIG+c58wITs4J7pEfdWPxKTgor2HyvGuS7HfZACLF6DEcqF7lwfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827636;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=e3K8yHjbwhzE+WWEn7Au0kHKcvZ4GHk7+Qp8qXenlOk=;
-	b=cs1rOUZclLgntId7TOjnTZWOBPUakP8p7T/6fjo+nn7Zwm5+2GsSZnw6ko6UrRFsf3pC
-	 Fgf4rya89SrDivixsvLaUeuTCFAsPWc16pDeN+ZZjFS93LAdSIzHdY4EcM+PAYm/aDAb8
-	 oJLFUQiLyZsjZurqdAh/LEtr8mMiBr39peH9Xqq4FwktdlLrQ6uzSx6d6BejEkGHJzac/
-	 Pa2GsSZHsay9m62CTWpgJBucMynFxesjtD7z/nnAdyNpqbrtmIJVYYiIK4C8gEpRvd5vI
-	 tKaZuDCC8Hxj5CAItUVJqH3jEwOLaRxyP//wD7aFA84v4k1r480rYHsfDrDGO7dlxQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827803;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
+	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
+	bh=68yGyJPyhenEaVHM9nn7ZWEuR2B9p+9vsH3WbvI9UAo=;
+	b=XwprMHsK8JW/MrCvCjf+x4B9Jy28Reh74OmKeG8CzYTKRlTwxajRdMa2zwy5CjPLr8UF
+	 7Zi1xAAnyS2ec3ynlrfc/d3rcN2A7hm2ajYF0NMHPqqp7CaqvTO+1DnfpIy1tUkt1bKGm
+	 Al+VBdXt5hYszTprn9igmoWl1hGuV+TJzBRK53jDXd3v26HBB5Lvu/DkjSLeMHSjd7/Oc
+	 tviz14KdN2iUzCDSeDIgKBzvpFI21mmlXcRzBdZeN2bt7jtrVjn5wm8WWjJ5e+RBnzEAX
+	 IIDZcYVmrmPzIyEu6F9RKIcqJLRwvH0wUW+pm7LtEJs3G9jPBXZPPvfiMOEgGoApRFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DN9Gagx4;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1F7D9606A32D;
-	Wed,  9 Dec 2026 14:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F7D9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GI5sm33/";
+	arc=none smtp.remote-ip=74.125.227.139
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C266606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 14:50:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C266606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DN9Gagx4
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5498B1476;
-	Wed,  9 Dec 2026 06:47:12 -0800 (PST)
-Received: from e142392.arm.com (e142392.arm.com [10.2.213.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 78F833F7B4;
-	Wed,  9 Dec 2026 06:47:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796827635; bh=m6v+p9+hno+svb69XvEvzoXh2XVJvlndqZBV3i4c4ws=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=DN9Gagx47mLjl45sJ+jDc/4hciqrf77Y9da+3hUqUbXOhH9sK5ZikjDnTtEIi3rbJ
-	 wT88Au/M1/AjlV48FKFcOJyv4tyJBgxSQqs8EQcKtazIe8azrKOMJxmE5lGyMLYBoZ
-	 /ykXsWjsp4jBSRmnvH9MDgXKP5BNh0wZgXkYa2ww=
-Date: Wed, 9 Dec 2026 14:47:05 +0000
-From: Kristina =?utf-8?Q?Mart=C5=A1enko?= <kristina.martsenko@arm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, linux-efi@vger.kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Ryan Roberts <ryan.roberts@arm.com>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Linu Cherian <linu.cherian@arm.com>, Anshuman Khandual <anshuman.khandual@arm.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Hanjun Guo <guohanjun@huawei.com>, 
-	Sudeep Holla <sudeep.holla@kernel.org>, Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Ard Biesheuvel <ardb@kernel.org>, 
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>, Jinqian Yang <yangjinqian1@huawei.com>, Zi Yan <ziy@nvidia.com>
-Subject: Re: [RFC v2 07/13] ACPI: TLBI: Parse domains from table
-Message-ID: <yexnhyozep6uknbjwe7dqz267snbvabkoqy635iwuyj4s3fluv@lehmqtac5iuy>
-References: <20261126114936.864256-1-kristina.martsenko@arm.com>
- <20261126114936.864256-8-kristina.martsenko@arm.com>
- <sashiko-outbox-235472@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GI5sm33/
+Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f138cc0a18so3641825ad.1
+        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 06:50:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796827802; x=1797432602; darn=lists.linux.dev;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=68yGyJPyhenEaVHM9nn7ZWEuR2B9p+9vsH3WbvI9UAo=;
+        b=GI5sm33/e5WXG8ZV/0fQedhDaoRw3GEK5Mj5+VGEWtYMUzM21sxH/Io9oi+WIodOfc
+         T7YlsOih0AI/p/Deyry+/ofrv6MzZmKjDrEqZqgVL4wmSa7cj/c1UcGZCoKgXWstGGEa
+         XVBlIv3RjQDq2s65wGHXBLi6msdFG4B75jfMkTwY6xPpqC0OmeokE7KLF3SQDrQedlrG
+         jUq8/gwgqIVPATXIXIIyrPIugEpZ63TezxikXk3Y+r0c3QdCJqkULaTWZLUPe/WfZt+W
+         Ld051xvKxnbnFBQK9FYu7BzOpttlbEl0YDdseVx8Y2FvOJNsnM2X/mDiZg5pa/iq1R7q
+         jJGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796827802; x=1797432602;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=68yGyJPyhenEaVHM9nn7ZWEuR2B9p+9vsH3WbvI9UAo=;
+        b=c7/FG1+wOyNz0s6XMRXZQjOrAyH3mB3PG+Ip0vl6KqBkyP0DDT/sWzqx9bpYzgnH2R
+         gABD4GRwra3PRqNGgF15mCwJNp+nO6ocR8TmuboHI6cWJc4LJn38hc/acCTGPLHOq+Lq
+         qM2HUX/hVa31/Gq/sxClhORl0WChotcS5ElK/GVd+EzToNzw1NoS26ISkGLizZFAB3pB
+         v8FOxUzWLyUoKH/U63i9ER7pSEbx3pHRkNzJEH/O+DPOgfglaarGQ+7QePV2qekwRMQf
+         J0pcyhQP5mC3OXi+KhIcpYGaS2TZuPTuuk0N6JdRZGL/65g4PQzn5o3Nv/4encBV7Prs
+         oo7Q==
+X-Forwarded-Encrypted: i=1; AL+hErEVNFbl5Qz0U0nSUkjLAOtuF4xvRiz++4GdBsEL0KTjAOLzawmFXJxKuYOzQzA5luSaApVhsHbRgmqI4Tqk0UY=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHkv7YvseJIzb0i9frp+L0vG9hIcGT/Wx1OFTPSxZCvTT+wEgux
+	sCssRLgD19FIpMsYbLNXvPxlTBSo/VDvzyDr/888Dla+vc19hRSybosJ
+X-Gm-Gg: AZFdTZfC1w13zKsMk57YUzSLztdBsWxtPQFHjr+3r8ir2haBbfkdYfZ6UimQuUWFzW2
+	byCfPJLKJS7MnqbSMBChzY1vQCirfeXAh0ohySW5/tUXfWIqe54wwft8XtCdE/nEv6eC8rKcDFz
+	OgdgmczUpkE29Kpc2MCQefUVWoe5OiUuzuvnXYGHbNJYBVHaOABq1/Wr2YPVMdyKkJYHlut+Gpe
+	u34BYN4iute5Aau1M8WZFdCjXQ9SVW+niUIuXs2b7WyNewMzfYPZCo8kfjjzk1fgn8ZMQoAXPJ2
+	nPm9QONWbJin2gThzB0t2KNFQzoOIEj22+Tare8TQqgWqQG8LPGmRljrYxjgyfgCgMpHz/s69K2
+	kxJ7odG05rM/qYaUXpEOX5/pwtjegkOHgRQ22M1H9CYH4hB68bCtJYTUv1KT93GAKR31oSuEVLF
+	8xSbjSdW+uvavYrx7I9NUSWQW4m2nOq2ZQH1G9cOpI2ur9ekp/U9RrMI7L4jHg2pCLrQ5OdMvYX
+	sL/6m4Oug/aAQxGW90DFv3xy8kkseH0TX88henCT70CbsJnAUALlGyNd00qzO41yIs4vYkhXZnt
+	Xn/llEsaOR4vj4phaZyJyTqP2xBM10uWZd1z3xN2bHfCkbD9ArzTbSlt3NWa3fh2RzzBQA1d3zW
+	GF2/XyBu4ZazeQMY82WTakbYaDkgi5OOQX5QzYmVJ5loNS9cANLpTksQBCeTu0musmN2QVokpUU
+	RroFSl87Y=
+X-Received: by 2002:a17:90b:3808:b0:3b5:6bbc:43c3 with SMTP id 98e67ed59e1d1-3b86f33bba7mr3512209a91.45.1796827801910;
+        Wed, 09 Dec 2026 06:50:01 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b873219314sm1597796a91.4.2026.12.09.06.49.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:50:01 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -70,74 +90,35 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-235472@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] mm/damon/core: fix typo and grammar in
+ damos_apply_target() comment
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Thu, 10 Dec 2026 01:47:02 +1100
+Message-Id: <179682762257.6.12269138391181393074.b4-reply@b4>
+To: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, 
+ linux-mm@kvack.org, sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev, 
+ SJ Park <sj@kernel.org>
+In-Reply-To: <20261209-damon-typos-v1-1-af6579947c78@gmail.com>
+References: <20261209-damon-typos-v1-1-af6579947c78@gmail.com>
+X-Mailer: b4 0.16.0
 
-On Thu, Nov 26, 2026 at 12:04:36PM +0000, sashiko-bot@kernel.org wrote:
-> > diff --git a/drivers/acpi/arm64/tlbi.c b/drivers/acpi/arm64/tlbi.c
-> > new file mode 100644
-> > index 0000000000000..1a4b591f8f706
-> > --- /dev/null
-> > +++ b/drivers/acpi/arm64/tlbi.c
-> > @@ -0,0 +1,211 @@
-> [ ... ]
-> > +static int __init validate_tlbi_domains(void)
-> > +{
-> > +	u64 tlbididr = read_sanitised_ftr_reg(SYS_TLBIDIDR_EL1);
-> > +	int domain_bits = FIELD_GET(TLBIDIDR_EL1_NIS, tlbididr);
-> > +	int domain0_idx = -1;
-> > +	int cpu;
-> > +
-> > +	if (domain_bits > 16)
-> > +		return -EINVAL;
-> > +
-> > +	for (int i = 0; i < domain_count; i++) {
-> > +		u16 max_domain_id = (1 << domain_bits) - 1;
-> > +
-> > +		if (domains[i].id > max_domain_id &&
-> > +		    !cpumask_empty(domains[i].cpus))
-> > +			return -EINVAL;
-> > +
-> > +		if (!domains[i].id)
-> > +			domain0_idx = i;
-> > +	}
-> 
-> [Severity: Low]
-> This rests on an architecture and specification detail that could not be
-> confirmed from the kernel source alone: can a system with FEAT_TLBID and
-> TLBIDIDR_EL1.NIS == 0 validly present an ACPI TLBI table (for example,
-> describing domain 0 alongside SMMU or Outer Shareable domains), 
+Hi Guilherme,
 
-Yes, that would be valid.
+On Wed, 09 Dec 2026 14:37:44 +0000 Guilherme Pinto Barros wrote:
 
-> and are TLBIP instructions permitted when NIS == 0?
+> The comment in damos_apply_target() that follows the
+> damon_do_apply_schemes() call misspells the function name as
+> "damon_do_apply_scheems()". Fix the spelling.
+>
+> The same comment also reads "and not violating", which does not match
+> the preceding "doesn't lose". Reword it to "and doesn't violate".
 
-Yes, they would be permitted (to domain 0 or to outer shareable domains).
+LGTM, thanks.
 
-> 
-> __init_vtlbid_regs in arch/arm64/include/asm/el2_setup.h anticipates that
-> TLBIDIDR_EL1.NIS can be 0 when ID_AA64MMFR4_EL1.TLBID is implemented.  If
-> such a system presents a TLBI table, validate_tlbi_domains() only checks
-> domain_bits > 16 and does not reject domain_bits == 0, 
-
-We shouldn't reject that, as the table could validly contain just domain
-0 (and possibly outer shareable domains).
-
-> nor does it reject
-> domains[i].id > max_domain_id when cpumask_empty(domains[i].cpus) is true.
-
-We shouldn't reject that, as it could validly be an outer shareable
-domain containing only SMMUs.
-
-> In addition, duplicate id == 0 entries are not rejected and overwrite
-> domain0_idx, so an earlier id == 0 entry covering only a subset of CPUs
-> passes validation if the final id == 0 entry covers all possible CPUs.
-
-That wouldn't cause problems at the moment, as each CPU would still get
-domain 0 added to its domain mask. That said, it might be useful to
-check for duplicate domain IDs more generally.
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 
 Thanks,
-Kristina
-
+Aveline Noir
