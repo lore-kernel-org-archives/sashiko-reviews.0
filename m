@@ -1,74 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.3.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796806094;
-	b=UnbWrljj7+HLPBNfzFyg+5Ww0NVLwktgYW4X9jHjcVa+6ntIRqzLfAcLpPHitSqB73ce
-	 IyNWwRf1MzYeu1B8uVMVyOGOYXsH9HAq8xBonlHVSu2NF73cRxw8gpQx3CTblOCmHihk6
-	 W2EthHaYeghmfad65Gq2veLLU//uNzQLAkuAatTSCeQd/yR6w9AkoAhZNgRLDEKxP/Vbk
-	 y505+M25fXUhcaNasvN1lycpASUv8rWcM+FcpPN6NMvQhPi2bjhwKYVNIGfPTtjMw9d0j
-	 3fdFibU8AOsXwDZ+9gT8pnA8+X7dAvDQ+FGjWI+zllMdziEO9oSGwAXoL3cg7KAUrvg==
+	t=1796803058;
+	b=4PCYPFyqYIIkiMC9s1LcjgRK3BASoQeYgCedj3DT+02wY58td7Zmghnv3MX/vkywmBBz
+	 2gST/P0Gel0mCPvN+Z3InFSMBWild7jn3d7goaeLDhqNUr+XVLV7uNhMt+/hrhJTK+1lw
+	 /6UdgFjF8dQXfS4yUXwbAafLyY1LtE4XjWVGtQUQvsz8IJDqVjgCYc45C3ka/Pf6svhAP
+	 Ji2b5C93Rn1qbwrY3nFEUQ7+LG1+zkcmGHx2BNpKkkXIV4rC65Nkxz+XplQVW+FMz/ELA
+	 32QhiYAamUaxcIXPcuHqGgFsu14u6hpN0kMl1yOE+G/YGoqmXfSTMrqCoEHfgbxnbhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796806094;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Virus-Scanned;
-	bh=GvUtbYYK4jilwRC2ssPm94Qv37eZzqGJu+2UWnsEU1w=;
-	b=IVy0bwfaRrbnx15nmAeGdL9i9NIBKXRlnAG3I8HgGfcAd5HSfulkKz6cO22vLOjSAUUT
-	 CCfl1Joz6WNbrY9s1LMxfH2fnzJhtrV4O0mWAa1f3sIOhfmjI6U5DVksFSNiY1y84BkTV
-	 GoNGF8/T2u4QALqBAe2C7cdsF+5UDAzWO7icLCXAM7Wuxgk5FuHEm5KTS1e39stSXsHdP
-	 6y2jx7009sssboQ1cc3WojOdtPiz8S1KBE6UmRFFEh7mLNikIUzdMa/hcKerDUTho24xD
-	 zYBIwQ3AX2sT6jO2cJp8j3Jk5dwKJCVQ05gXdL2KStWJBrxi9GxQTooTHgzdbpoy+jQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803058;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:X-MS-Exchange-MessageSentRepresentingType:
+	 Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-Exchange-Organization-SCL:
+	 X-MS-TNEF-Correlator:X-MS-Exchange-Organization-RecordReviewCfmType:
+	 msip_labels:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=3Sg1qNO0id/qt0CUbSwY5tb93FeH7lWSS0fq3iz50Aw=;
+	b=QbCmDWhEmz7P6oB8NOhaXWFXYqn/frYRtuDc7O4MDzRJrB5aXxhInj/yQCjp+VxXiUqP
+	 snZKqaHNhzRLGGl+5zux62yBNXMl5HGXQVX1Pi6Yub81OBbPYy/m6hH7UldLJhUDQgeZ/
+	 kc4opNlZa2QB6FJmMK8rxJi3br6DccFHhHcgcX3wKIl/MOaphWcwLtXwn4cOo6+ULGfMC
+	 KQPzdhZD++AmJs4xVqn8EqhXLqZuwACrYfgIG3FZaxUsoUIILkuNFZ48OE0G8WaBjIlDX
+	 mpmJw1qLU88sqBXyDMqlPOTXrIDD8qHRJllYzO6LLV13VdrLchtaytIAzHIztQzZlrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ew.tq-group.com;
-	spf=pass smtp.mailfrom=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=I36LMVq7;
-	arc=none smtp.remote-ip=188.40.3.216
-Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r+Lb8CN8;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50528606A684;
-	Wed,  9 Dec 2026 08:48:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50528606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ew.tq-group.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ew.tq-group.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD8FF606A687
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 07:57:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD8FF606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=I36LMVq7
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=ew.tq-group.com; s=default2602; h=Content-Type:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID;
-	bh=GvUtbYYK4jilwRC2ssPm94Qv37eZzqGJu+2UWnsEU1w=; b=I36LMVq7ja4NY/aDb2ETltBzV8
-	ffqk6qqWp0Rim8Ib8LHFoU0m0GQyni1SK+PRSqoWlvJjaV/8gRmhUmHoemxJaHPpcc1q44tkI2QmO
-	Zk7paNjYFFQYABYFJnRzVIqCpZcXdjkQ+EYfqLnEtbQkaQEHeMRlasWkGze8JofbLas0peyjjCN2U
-	ezMImrEWZewscixnsEczr2YxRCEbgHA8cx9V/mHWOBMILpHIYoGusL7t4Qqw/Xkf83NMYQR0ZVGrQ
-	Sd3tk/rxJRQtuQSrMiO9cvvEkdIrdEv0yl4CKIhVUHYjiqkqJdC5h32VQrVrk+x0lgewcQfMWLoVB
-	KjvVmiVw==;
-Received: from sslproxy05.your-server.de ([78.46.172.2])
-	by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xbDLK-000Au8-0X;
-	Wed, 09 Dec 2026 09:48:06 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy05.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <alexander.stein@ew.tq-group.com>)
-	id 1xbDLJ-000M6P-2p;
-	Wed, 09 Dec 2026 09:48:05 +0100
-From: Alexander Stein <alexander.stein@ew.tq-group.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject:
- Re: [PATCH 4/4] ARM: dts: omap: am335x-mba335x: Add LVDS display overlay
-Date: Wed, 09 Dec 2026 09:48:03 +0100
-Message-ID: <15599757.O9o76ZdvQC@steina-w>
-Organization: TQ-Systems GmbH
-In-Reply-To: <sashiko-outbox-256025@kernel.org>
-References:
- <20261208084351.1402365-1-alexander.stein@ew.tq-group.com>
- <20261208084351.1402365-5-alexander.stein@ew.tq-group.com>
- <sashiko-outbox-256025@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r+Lb8CN8
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b5981c4834so4284077b3.2
+        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 23:57:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796803057; x=1797407857; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:content-type:msip_labels
+         :content-language:accept-language:in-reply-to:references:message-id
+         :date:thread-index:thread-topic:subject:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3Sg1qNO0id/qt0CUbSwY5tb93FeH7lWSS0fq3iz50Aw=;
+        b=r+Lb8CN89wA0ENKNV7jjRw2ZHymuXJOKbINl9RKoO3bGpscnQDlFDus9tNCMxRwSw7
+         VX/ZrhyFKcU2ONFi6ZYakJDAR4qt7vUcT0sLhqaeP8wOT3oPAHec7BVKSLvajKSobtcV
+         nTeq0msUQH0Wgw3new9aVKc10cs1HbwDkzL7CdLoahS6laQF9bNCuNnYfwvgRFie+bVY
+         KOygXSKKb+esTnyhFllE1xQoyc3HQyvcOlkK4zc484Wo/1VuZEYNETLzzaLbtJ3fDbgU
+         Ul2Rys+eASQqluBB14UvED9v5KGR7CbhF9uunjeKSbdicxHyKEdr6u6eXb9P2s6/xFeg
+         ob7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796803057; x=1797407857;
+        h=mime-version:content-transfer-encoding:content-type:msip_labels
+         :content-language:accept-language:in-reply-to:references:message-id
+         :date:thread-index:thread-topic:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3Sg1qNO0id/qt0CUbSwY5tb93FeH7lWSS0fq3iz50Aw=;
+        b=hlI9OYuAKZE8FLD5PUQ34BZ/ei+vFbdvfTPaq828EtYdo8qHoUDIbUXgtI3ie0vHSM
+         NGGMKMa6H+KJnX5N3bBHfRrLraPUHUOzNQ1Xn7dbjZ48ktQal1J2Ruz2XsNjmW5o6tHm
+         1ZKZjO+H6ssS7kBu3qNLOLmk4JsT+Azxy49rUa+jbAkvt4Lih2YlOHdzjUWdKHNLe0yb
+         XYEJV1A5td0EQp5awLbp6tT96WWMGQT2Yzvhcg4+FpiyfczJrfmK+mQb9UdAOaBDz0ZI
+         1QvOYp8cRzB5+8F935j6cEd8CS/OC3hEz0E5gCO8H5c5Rx3HNN3UvUxeHkL7OzMkGPeC
+         1Nvw==
+X-Gm-Message-State: APuU4Z835c5nU4h9siEs/jlEZ36ehu5vpIjvwgHzt7Tmr6RLr0pbV6oM
+	ZX+e/CpMEHib34Z9QhHf5DLf+mPQAuGPZCUj/AFaUrFx80D6NyTZE2a8
+X-Gm-Gg: AZFdTZdZ8DhrVDUnNM/1Ma68FWtXEtGWTscWFuiLFINIDOya9rWrBjrrVg+E9l/YF1Z
+	M79/HcI2/+JJFqkL4EsXDBRahvtlvTGZnW0MzkUZ8Zn0zCEttBM7bLpo8LgPYUKmN8O2YClEN2l
+	cr/G8J8rx0j1HI8DVJNXrvJ6gWr43GE+rxz//FuXGcaUNa+37MZ4oOXlkbKan6+GYJX51GzjTD6
+	u3YFDmvW4kGJOvxSvElSwQXKKSSje0rE9wSOU3GeIGeUo51iSm+9wln+zWLBlt+E6uXXTGktetp
+	C9Uo4PSg3pkKO9hEDvld50Nmq32TomlAjLII7Ei15WkhVIiLCV4PjMy6XJjhmcRzGXYgXRacMUq
+	od0AnezJJL7bieRL4YjfQmPJyodJhummlRbPoo9UOfDGoq/7XgDVG6jHykhC1Tdn7w3XlyJt3DG
+	vxng5ds9Qed9FphQPpzHM2aQlp0a8hORl9WGVG+5S1WiQcbbGXgQUAjaxu8lWDKT15OQHSnQE2x
+	7hCBtZWZMkr7VzNNQRJHbb8tfxlEiQBD/ni6cXLGR9s8uINscgLed5xqH40s0d21q5wqs1WjB5Q
+	pH2Q3ZWXVYTBstjx9F13ZXvn6IeVlMnU3UtrgpoK7kDNpTupWBxQufgj549QvRXHN6VcICXaPAA
+	7eegpX0kNjnrJyePXGWi7k8c=
+X-Received: by 2002:a05:690c:85:b0:8b5:ce8a:286b with SMTP id 00721157ae682-8b735a4620fmr9866167b3.11.1796803056684;
+        Tue, 08 Dec 2026 23:57:36 -0800 (PST)
+Received: from SE5P216MB3426.KORP216.PROD.OUTLOOK.COM ([2603:1046:101:402::5])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7364ea303sm6922517b3.4.2026.12.08.23.57.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 23:57:36 -0800 (PST)
+From: Stephen Eta Zhou <stephen.eta.zhou@gmail.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
+CC: "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, Thinh Nguyen
+	<Thinh.Nguyen@synopsys.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: Re: [PATCH] usb: dwc3: gadget: Propagate start errors in soft connect
+Thread-Topic: [PATCH] usb: dwc3: gadget: Propagate start errors in soft
+ connect
+Thread-Index: ATQ5ZS1jf8s11KNe384z1pvuGoTc5TU1b29p0PLvZo0=
+X-MS-Exchange-MessageSentRepresentingType: 1
+Date: Wed, 9 Dec 2026 07:57:31 +0000
+Message-ID:
+	<SE5P216MB3426C9CD3D296DF8440E016AA8552@SE5P216MB3426.KORP216.PROD.OUTLOOK.COM>
+References: <20261209-codex-dwc3-soft-connect-v1-1-c939058c4294@gmail.com>
+ <sashiko-outbox-258285@kernel.org>
+In-Reply-To: <sashiko-outbox-258285@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-Exchange-Organization-SCL: -1
+X-MS-TNEF-Correlator:
+X-MS-Exchange-Organization-RecordReviewCfmType: 0
+msip_labels:
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -78,103 +117,58 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28206/Wed Dec  9 07:24:59 2026)
 
-Am Dienstag, 8. Dezember 2026, 09:54:48 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb sashiko-bot@kernel.org:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] ARM: dts: omap: undocumented and unused ti,pr-count-*
->   properties on emif
-> - [Low] ARM: dts: omap: mismatched vcc5v5 label on 5.0V regulator-vcc5v0
->   node
-> --
->=20
-> commit 3d1d8be40b8b570d5d3c43cf93db7b29ec497d37
-> Author: Alexander Stein <alexander.stein@ew.tq-group.com>
->=20
-> ARM: dts: omap: am335x-mba335x: Add LVDS display overlay
->=20
-> This commit adds a Devicetree overlay for the Tianma TM070JVHG33 LVDS
-> display on the MBa335x carrier board, along with a 5.0V fixed regulator in
-> the base board DTS and the corresponding Makefile target.
->=20
-> > diff --git a/arch/arm/boot/dts/ti/omap/am335x-mba335x-lvds-tm070jvhg33.=
-dtso b/arch/arm/boot/dts/ti/omap/am335x-mba335x-lvds-tm070jvhg33.dtso
-> > new file mode 100644
-> > index 0000000000000..0ec4e303ec80c
-> > --- /dev/null
-> > +++ b/arch/arm/boot/dts/ti/omap/am335x-mba335x-lvds-tm070jvhg33.dtso
->=20
-> [ ... ]
->=20
-> > +/*
-> > + * See also:
-> > + * https://git.u-boot-project.org//u-boot/u-boot/-/commit/8c17cbdf8a80=
-23abdd0009af4dc9dbc0541b4a0f
-> > + */
-> > +&emif {
-> > +	ti,pr-count-cos1 =3D <0x3d>;
-> > +	ti,pr-count-cos2 =3D <0x3d>;
-> > +	ti,pr-count-old =3D <0x3d>;
-> > +};
->=20
-> [Severity: Medium]
-> Are ti,pr-count-cos1, ti,pr-count-cos2, and ti,pr-count-old defined in any
-> Devicetree binding?
->=20
-> They are absent from
-> Documentation/devicetree/bindings/memory-controllers/ti/emif.txt, and
-> drivers/memory/ti-emif-pm.c never reads them.  Linux silently ignores the=
-m,
-> and they will fail schema validation once the binding is converted to YAM=
-L.
+Hi,
 
-Oh, these are leftovers from older kernels. Will remove them.
+I've made a few changes.
+Please take a look at this patch: [PATCH] usb: dwc3: gadget: Check for EP0 =
+enable failures
 
-> [ ... ]
->=20
-> > diff --git a/arch/arm/boot/dts/ti/omap/am335x-mba335x.dts b/arch/arm/bo=
-ot/dts/ti/omap/am335x-mba335x.dts
-> > index c2bf44e4c4a79..768ae9214d491 100644
-> > --- a/arch/arm/boot/dts/ti/omap/am335x-mba335x.dts
-> > +++ b/arch/arm/boot/dts/ti/omap/am335x-mba335x.dts
-> > @@ -79,6 +79,14 @@ vcc3v3: regulator-vcc3v3 {
-> >  		regulator-always-on;
-> >  	};
-> > =20
-> > +	vcc5v5: regulator-vcc5v0 {
-> > +		compatible =3D "regulator-fixed";
-> > +		regulator-name =3D "VCC5V0";
-> > +		regulator-min-microvolt =3D <5000000>;
-> > +		regulator-max-microvolt =3D <5000000>;
-> > +		regulator-always-on;
-> > +	};
-> > +
-> >  	sound {
-> >  		compatible =3D "simple-audio-card";
-> >  		simple-audio-card,name =3D "tqm-tlv320aic32";
->=20
-> [Severity: Low]
-> Should this label be vcc5v0 to match regulator-vcc5v0, VCC5V0, and the
-> 5.0V constraints (along with the power-supply reference in the overlay)?
->=20
-> Because am335x-mba335x.dtb is now compiled with -@ for overlays, vcc5v5 is
-> exported in /__symbols__ and becomes part of the overlay symbol ABI, where
-> renaming it later would break external overlays.
+Thanks,
+stephen
 
-That typo is correct. Will fix in v2.
+________________________________________
+From: sashiko-bot@kernel.org <sashiko-bot@kernel.org>
+Sent: Wednesday, December 9, 2026 3:43 PM
+To: Stephen Eta Zhou
+Cc: linux-usb@vger.kernel.org
+Subject: Re: [PATCH] usb: dwc3: gadget: Propagate start errors in soft conn=
+ect
 
-Regards
-Alexander
-=2D-=20
-TQ-Systems GmbH | M=C3=BChlstra=C3=9Fe 2, Gut Delling | 82229 Seefeld, Germ=
-any
-Amtsgericht M=C3=BCnchen, HRB 105018
-Gesch=C3=A4ftsf=C3=BChrer: Detlef Schneider, R=C3=BCdiger Stahl, Stefan Sch=
-neider
-http://www.tq-group.com/
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] usb: dwc3: missing Fixes trailer for unchecked
+  __dwc3_gadget_start()
+--
 
+commit 2d26538d8ff5260e9e6dfe50e049e37c550cb0ff
+Author: Stephen Eta Zhou <stephen.eta.zhou@gmail.com>
 
+> usb: dwc3: gadget: Propagate start errors in soft connect
+>
+> Occasionally, EP0 initialization may fail, but the subsequent process doe=
+s
+> not check whether the EP0 OUT and EP0 IN endpoints are actually enabled i=
+n
+> the DALEPENA register.  As a result, the DWC3 controller may still enter
+> the running state even though EP0 is not properly enabled, preventing the
+> host from completing USB enumeration.  In some cases, retrying the soft
+> connect can successfully initialize the endpoints.
+>
+> This change adds an error check to abort the process and return the error
+> to the upper layer if EP0 initialization fails, allowing the upper layer
+> to take further recovery measures.
+>
+> Signed-off-by: Stephen Eta Zhou <stephen.eta.zhou@gmail.com>
+
+[Severity: Low]
+This fixes the unchecked __dwc3_gadget_start() call introduced in the pullu=
+p
+path and later moved into dwc3_gadget_soft_connect().  Should this include:
+
+  Fixes: a1383b3537a7 ("usb: dwc3: gadget: Restart DWC3 gadget when enablin=
+g pullup")
+
+--
+Sashiko AI review =B7 https://sashiko.dev/#/patchset/20261209-codex-dwc3-so=
+ft-connect-v1-1-c939058c4294@gmail.com?part=3D1
