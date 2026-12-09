@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814325;
-	b=FF/ZYtYxple+0A3tq4JusFl6RCbIXuODeJFiukL8BNJGYt46oyXLJeohzkR6ETLgC7dy
-	 aozcuwojWDBFQKaCeg+bDnpl/KqKAqn/dGGzs54Nmif9uZcBxRXknuYSipY+s9EnP8fap
-	 OwONNl5TThHegdWIO1lfwfeFmWgEcqr5u6fHJUapy2ge1g1f//3MOhl+3ZX3ePmx4J/Cf
-	 dBQNCcIcNNnhELmTOB97s+JDXhJs7ZNx3kM+FHeo3tuN6+vyHTggQBvgnk7xBtgvN3Mtu
-	 bvPQeLarLwySZl8m0Pjcx2g0Ak3xmb0U+IJxO9jr1p4kFyISenP5/vI+Tx1xaHtCRzw==
+	t=1796814487;
+	b=J8k+M6ut+WJeOnqimr8SQ+vu9sYLQLlQWM4p7JZ55OId/Zl6wiXHTr59xWLLz+Tut7bz
+	 pp1fZFv0CLju2uXQGHOVX0+PUAHF9ydKntWd+/BCw/Hw6wRBpwsxRku0yPPTZ9esO47x2
+	 zV5T9/rE5tOtvj008zW0T+t8mvL86mcD+op42PNbDphhGItd3Cs7KcwBuWHSKANXFm0I/
+	 vltLLiZ0VSgBect39k9/TUoKO6tMV1w258Vb2VQ/pWKiBV3pG1Qj4kWL6EFqPxHUKcYOj
+	 jFCdfSZUsFGhsDY+AYzSL37CsVK7ob06Qu65hCW9RZxVqunOLe39E8S14UJNtDjOQhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814487;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=6+gM4tSGND7maQcU83J2PJN0tLN65ma+VkTGu8LABwA=;
-	b=EfdW0BF3xQ1rM9OIGlsA1TgjPluraMkm7qj1c/uk3L0fMXMX5MyQnfhWtEERgDIQWz8j
-	 SYParWx2CXE/S6nu6MYQrtmv/ydx8UG3FbW/Y0k/5ZfIepahP8gx/rFsow/LsTvQAacGm
-	 adTqNr9nFbXm0gBlmE4O+wBOX4nCGekZL6h2ie2cJ2BleYA9ThLpA9A9jc6Yl+71E4QnF
-	 bXJfLpmiIaxpWUypCwJFWorud+9+cahDkrHfZOcMu8O1pwUEQ1khd5fZrbSsJ9IlBUaiz
-	 Me8/dprLWdw7ZYAnR0pv3+VuzQvDbo2I1ma1DwVeb7BURumT8mx3ZOQJ/hzvAtXvMJQ==
+	bh=qw8WAMaq0hxDQJid8co5ahbRiO70dGz1jFNt4OEXL2M=;
+	b=IQ42m+3OIp6ZodEnKrAJZ0KkTA7o9+E7SQKFCDMGgUk6jPKWlFqk47LfWKS3BZCRYGLH
+	 IoQx/bmSaLqMm0KL+t8QiB19QVQiXP1pI09LkSexB9I9nWoa+qUvAHPj5dIpLla9qF93g
+	 jkaz1q4He82X28b+zty594ifgsCrYAi4whsMhMlP9dIOFWLpQQkU0ISQFo+6GTH0G3RX9
+	 HrzEduHRcv3/m5asuK9/LN2098740lRHTHuR/JGmNoHukURHgcF/O2ZcYDE4+asJP1qsy
+	 tsnIXbbqIk4T83To6lipIn9BzY3WtQshvJA0lBI5SPUnn2WJyYgJiCkZLOXkY0hIaGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HSeS9LV3;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="L3++e+/n";
+	arc=none smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 616DE606A32D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 11:05:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 616DE606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41905606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 11:08:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41905606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HSeS9LV3
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8633b750a12so423193a34.2
-        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 03:05:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L3++e+/n
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-71ad1db7e31so1321361eaf.1
+        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 03:08:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796814324; x=1797419124; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796814486; x=1797419286; darn=lists.linux.dev;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6+gM4tSGND7maQcU83J2PJN0tLN65ma+VkTGu8LABwA=;
-        b=HSeS9LV3mfdbJv+WraM2xg7Ttrl/Wi58jZfDYeNvArI5u1lBGgxtcukrgd1LFbwdeY
-         EhWcQerHwAJbCgqdJS9Motrga4zEOdekrtjnyhRmm5t9sS909lEtN1mRly5ou7utCN5B
-         9BPqQIxCK1+iFN0nu66CM0GitR4f+OwZtJBMqs+G4IxxzlLSQL8KckRzBNi8adF8rX7I
-         qbiBIaTGN8044pCGdhJRq6UgnIpT0fTcKXYE73LY2BW8Qyn4EYoDy4hBXWp2eyGLO7I+
-         vwBxMXqOGn4lic+RTEnooSBFit0zSQnf7a4ifdWw8wz95xtI3VGM264PjQjC8pM5caQl
-         Qjhw==
+        bh=qw8WAMaq0hxDQJid8co5ahbRiO70dGz1jFNt4OEXL2M=;
+        b=L3++e+/nrp1Y7T4Wex2UF4tih03/LHzF9UmKxuM5JRw2wQjybVFxr4d4Li+cTP3DOb
+         ks+/7HgyTXB7Tzqvf88Wsl1Ghvx7nfLm1VgnmkXYq9Dq9+HYaSO+o1p2LdLahXG0Xj/S
+         ioZhR5PE/E+AvaSvXDVuyk5zgQshdns8EW/B1b2tfr8+FDAWBM4iwc+wGZXvz+727Cx4
+         XCdc8nI5e0lN2ZFlJ8/A24QMxLMNRyEbXJI8OnMHUkfawyDXEGm58xkO09sIkrzSAYTe
+         ZIY1F1n9vj1iI8CUCbtnJ8gyhzI0Zi3Dj8w7sVmRRhTOJhnRnIMxird7CShhh6omG4f0
+         Ityw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796814324; x=1797419124;
+        d=1e100.net; s=20260707; t=1796814486; x=1797419286;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=6+gM4tSGND7maQcU83J2PJN0tLN65ma+VkTGu8LABwA=;
-        b=HLnwW5CmsSWivtg/U/ERNG8DukVpRsrhzurTWHLnhwMsVaTuLD4R8O/Jjwq/nKTILP
-         eRNoUoralWtLxQFwB49nlJ8sd8ZjXF14qns5CNQPDj8Egyj98q2lfDtkeh6HiudJGBka
-         UR1ty1DFKMZGakzc3cYnxJwc0Ip5lRFNafGV2Oy0/5KBRb4Y8ehKrsUfiEQ/4nyws3Jr
-         J8gNWohWLo7G9HDFvy6dh5F+F+imiZYt8NKhgDZl5Juqw1G4FzBs3R4fobqPiLz8usg8
-         q7pDCmAguU+4inaURvqE9IxpLbD6I6mSHFyIw2oKt2hbNjEWFUlNvQJ84mpXvgNH5KRR
-         AJbA==
-X-Gm-Message-State: AB4q+uH1wGvhG+u4hLKj2f1/+I/QDAhHW1Ul8H7FV8II88aDyDh2V8l6
-	4PPS8a59tI+9JZNitqH/qUxrZDgCDVHv0XxFkewI3Mh7/UHpc3CzIV4N2KBlJU6w
-X-Gm-Gg: AZFdTZcSqBx8F9eVd5NC2bTuOcX3jMSGT09S2mapLhV6Y+ZJfq6s7KkOeKF+kZlBsxH
-	L/qXpfPmTG1Gnp1rVckuIqXkTMnafodVaOP6qp8bHytpPAhZiwp7XRm99GI8xWNrfa4ECZCy4H8
-	ldO8QcM/y4rge0oT3UZr4Z7FnWfSMaV4M6iEM2CkX8tWJllTVRShuZa2aO+ogksPaFcQXAauFwB
-	8VJ/CZtGapGId8PDNqG8S5s1pdlevGcwPe1wQkV6y5KymJS7Abfe0Hg+QWaJFdMVtF48EUEc7cz
-	CedGpyLkpWpawOs/acuwLVRtbPKLhBWEuzj1MWOKHc/j5n0Jb/s9qdRrwAWZW74YkNfnUWV6dWi
-	8GXcsCEi61nSHa+zhheQ1eQx8CodhdfkJ6NxakDrh5GYDphsnMaeWWfkc+0p6oc8iGv1vHTP2Vm
-	9yZQN6EJ+mRTpCasGYhXZV3/WLpFBS8H97bh1DDr3UnRsXGZYXmwnWtAnt82Zi4Bfgc8OR9Z+Oi
-	5NIhWSeBnx8hkKW/ZFpQZNgF9WmEAzSceIVSQIb+Y2fKSEtejcDZ3gtyXv5wW2PqDYGp5cxUmOf
-	UWSj96mip0zLU5Soux4+Styj92979+t3PBum9Q9TdwK9XPJ50tO/6Q6cIQ==
-X-Received: by 2002:a05:6830:25c6:b0:862:9e84:85e7 with SMTP id 46e09a7af769-8643c4e8f4cmr1556134a34.17.1796814324250;
-        Wed, 09 Dec 2026 03:05:24 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:a::])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d9987f6sm2061170a34.25.2026.12.09.03.05.23
+        bh=qw8WAMaq0hxDQJid8co5ahbRiO70dGz1jFNt4OEXL2M=;
+        b=p0rFmDB1uQgZ5tdJqo0vtmTvdXD6yqJVLDCCaeqlTXg5RJedEE9r3zHj1gxl9oqt2k
+         frOU3DBZ38u7p6KmF2j6gTlPR5sPkSjiMGeK4Ys0tjqmLPUts10qCDl7kNW0c4mtiTXt
+         J5WjkLIy7kS/YhI6yajiqDGTxY9FG9yfVKVrCa8FfciTEls2koubXrjEmJ/W+dFdRQyF
+         ITaR770rOFDRht5t6xPlmo4hWlZM3D/4vHM/J45Qq2Z5w70MehZDpl/ZmDoRC4vPHSjh
+         +KGimJaf5Qfdkok9xCAJTED3HyC80xCc/wswlvApcl7RkiZsYRs0tO0mI2IuRsTYlidB
+         HffA==
+X-Gm-Message-State: APuU4Z8NO1UoBURfd2fZ4ylHUYzXzcjm4NI1mwtK1vahX5Srl3GQRrBY
+	G7O1XT05rhghXgB4Htv9MTGtXxchFM8FYhrBqb4FIy8tjEy+6mEm6H8eeMAUjAYH
+X-Gm-Gg: AZFdTZfr1g+0A4wfjwqRUdBOlIAepvbeIaTdPBfhMSLXD14vda1eOD7BigzmXU/gGhZ
+	GtPEFsD2K9W1axO4cMhCnOwZPWArKgIBXc7EGk1l9yX10rYH2nufUsm8XfpsUfIzhxs1gQmeEeL
+	piTZsGpsLKKK8IYKB+EGKSb1Po+ZlafV+7VmK7fnEXYxor/sGakkWkjshtk3DSKJS+22yjs0lq1
+	O2a4D262Wflh1T8AnTl/8CimwRRZqWCpCMSjUdsnqzbfeJCqTP3M4PC5f/fShphMeN9bg+Q3Ok/
+	9LKPJfHSgPWwVxCo4s+9QrN5zSoZ4wJZa148BMkRhEVaBx+Z48pdGvyBd/FksDGxL2QKx5Ylqe+
+	nNK41WB3kztk0cIeQdP23xMaBAlcZbhKfLlFzga43ZIdAyi+9TymatoLLShdjWp+a5FjaROrzv7
+	vN+jdUO0eP20Su5b9gjbZkOCv/PYAIwqyFQTUto5k/xOAMq5bVlvPSTiiO+XLGhmaSqoeWsp7I0
+	gNhoPK4JnGC1TJUCDKkHfygwThl4m5QLdDBu5FzrdM7DTGsszCLxOVfAebYK9U69YxM1JLC0ZSx
+	Kkyp/+ygIagPcFylRqdx2lymReMFUJ1nhEzPTKepDf6EW+BdYlVcE+98I54=
+X-Received: by 2002:a05:6820:f034:b0:716:ab86:59f6 with SMTP id 006d021491bc7-71c2977ae64mr1331613eaf.8.1796814486096;
+        Wed, 09 Dec 2026 03:08:06 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:43::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2acb87bfsm2196779eaf.9.2026.12.09.03.08.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:05:23 -0800 (PST)
-Date: Wed, 9 Dec 2026 03:05:22 -0800
+        Wed, 09 Dec 2026 03:08:05 -0800 (PST)
+Date: Wed, 9 Dec 2026 03:08:04 -0800
 From: Joshua Hahn <joshua.hahnjy@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Johannes Weiner <hannes@cmpxchg.org>, 
@@ -92,11 +92,12 @@ Cc: Johannes Weiner <hannes@cmpxchg.org>,
 	Maarten Lankhorst <dev@lankhorst.se>, Maxime Ripard <mripard@kernel.org>, 
 	Natalie Vock <nat@pixelcluster.dev>, Tejun Heo <tj@kernel.org>, Oscar Salvador <osalvador@suse.de>, 
 	Balbir Singh <balbirs@nvidia.com>, linux-mm@kvack.org, kernel-team@meta.com
-Subject: Re: [PATCH v9 RESEND 2/7] mm/page_counter: introduce per-CPU stock
-Message-ID: <20261209110439.3155944-7-joshua.hahnjy@gmail.com>
+Subject: Re: [PATCH v9 RESEND 5/7] mm/memcontrol: move memory stock to page
+ counters
+Message-ID: <20261209110615.3155944-8-joshua.hahnjy@gmail.com>
 References: <20261207141943.3506310-1-joshua.hahnjy@gmail.com>
- <20261207141943.3506310-3-joshua.hahnjy@gmail.com>
- <sashiko-outbox-256726@kernel.org>
+ <20261207141943.3506310-6-joshua.hahnjy@gmail.com>
+ <sashiko-outbox-256729@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -109,101 +110,121 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-256726@kernel.org>
+In-Reply-To: <sashiko-outbox-256729@kernel.org>
 
-On Tue, Dec 08, 2026 at 02:20:05PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] mm/page_counter: missing kernel-doc locking/lifetime contracts
->   on stock APIs
+On Tue, Dec 08, 2026 at 02:20:06PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] mm: cgroup v1 memory.max_usage_in_bytes can exceed memsw
+>   watermark
+> - [Medium] mm/memcg: memcg_charge_reclaim_options() ignores ancestor
+>   memsw.max limits
 > --
 > 
-> commit 6277a475ca37aa0c4aa34f7a5b1c5a4ba25f5de5
+> commit fbd33e92380b3bd9a744e50ac4e319e0d7dd158b
 > Author: Joshua Hahn <joshua.hahnjy@gmail.com>
 > 
-> mm/page_counter: introduce per-CPU stock
+> mm/memcontrol: move memory stock to page counters
 > 
-> This commit introduces a seven-slot per-CPU charge stock structure in the
-> page_counter layer along with drain, refill, and flush-check helpers
-> copied from memcg, without wiring them up yet.
+> This commit moves the per-CPU memory charge stock from memcg into the
+> page_counter layer and clamps cgroup v1 memory.usage_in_bytes to the
+> smaller of the raw memory and memsw counters.  It also adds
+> memcg_charge_reclaim_options() to avoid swapping when memory fails before
+> memsw under equal limits.
 > 
-> > diff --git a/mm/page_counter.c b/mm/page_counter.c
-> > index 5293460831f80..70d76689e3212 100644
-> > --- a/mm/page_counter.c
-> > +++ b/mm/page_counter.c
+> > diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
+> > index a146e54c6f9f7..2f29315b69fc3 100644
+> > --- a/mm/memcontrol-v1.c
+> > +++ b/mm/memcontrol-v1.c
+> > @@ -122,10 +122,18 @@ static unsigned long mem_cgroup_usage(struct mem_cgroup *memcg, bool swap)
+> >  		if (swap)
+> >  			val += total_swap_pages - get_nr_swap_pages();
+> >  	} else {
+> > -		if (!swap)
+> > -			val = page_counter_read(&memcg->memory);
+> > -		else
+> > +		if (!swap) {
+> > +			/*
+> > +			 * Both counters remain upper bounds on charged memory,
+> > +			 * but cached charges can make their raw values drift.
+> > +			 * Use the smaller value to preserve the user-visible
+> > +			 * memory <= memsw invariant.
+> > +			 */
+> > +			val = min(page_counter_read(&memcg->memory),
+> > +				  page_counter_read(&memcg->memsw));
+> > +		} else {
+> >  			val = page_counter_read(&memcg->memsw);
+> > +		}
+> >  	}
+> >  	return val;
+> >  }
+> 
+> [Severity: Medium]
+> Can memory.max_usage_in_bytes now exceed memory.memsw.max_usage_in_bytes?
+> 
+> mem_cgroup_usage() clamps memory.usage_in_bytes, but mem_cgroup_read_u64()
+> reads raw counter->watermark directly for RES_MAX_USAGE.  On the first
+> single-page charge in a cgroup v1 memcg, memcg->memory is batch-charged by
+> 64 pages while memcg->memsw is charged 1 page, breaking memory <= memsw.
+
+Makes sense, I missed that path. I'll add the min() fo the watermark
+path as well. Thanks!
+
+> Resetting peaks via mem_cgroup_reset() also sets memory.watermark to the
+> raw counter value, leaving memory.max_usage_in_bytes higher than both
+> memory.usage_in_bytes and memory.memsw.max_usage_in_bytes right after
+> reset.
+> 
+> > diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> > index 692349f70bb66..3d35b80569397 100644
+> > --- a/mm/memcontrol.c
+> > +++ b/mm/memcontrol.c
 > 
 > [ ... ]
 > 
-> > @@ -192,6 +219,121 @@ bool page_counter_try_charge(struct page_counter *counter,
-> >  	return false;
+> > @@ -2819,13 +2622,33 @@ static void memcg_enforce_high(struct mem_cgroup *memcg, unsigned int nr_pages,
+> >  		__mem_cgroup_handle_over_high(gfp_mask);
 > >  }
 > >  
-> > +void page_counter_drain_stock_fully(struct page_counter_stock_pcp *stock)
+> > +static unsigned int memcg_charge_reclaim_options(struct mem_cgroup *memcg,
+> > +						 struct page_counter *counter)
 > > +{
-> > +	int i;
+> > +	if (!do_memsw_account())
+> > +		return MEMCG_RECLAIM_MAY_SWAP;
 > > +
-> > +	for (i = 0; i < NR_PAGE_COUNTER_STOCK; i++)
-> > +		page_counter_drain_stock(stock, i);
+> > +	if (counter == &memcg->memsw)
+> > +		return 0;
+> > +
+> > +	/*
+> > +	 * With separate stocks, raw memory can exceed raw memsw, so memory can
+> > +	 * fail first even when equal limits leave no room for swap. Don't swap
+> > +	 * in that case, as if memsw had failed.
+> > +	 */
+> > +	if (READ_ONCE(memcg->memory.max) >= READ_ONCE(memcg->memsw.max))
+> > +		return 0;
+> > +
+> > +	return MEMCG_RECLAIM_MAY_SWAP;
 > > +}
-> > +
-> > +bool page_counter_stock_flush_required(struct page_counter_stock_pcp *stock,
-> > +				       struct cgroup_subsys_state *root_css)
-> > +{
-> > +	struct cgroup_subsys_state *css;
-> > +	struct page_counter *counter;
-> > +	bool flush = false;
-> > +	int i;
-> > +
-> > +	rcu_read_lock();
-> > +	for (i = 0; i < NR_PAGE_COUNTER_STOCK; i++) {
-> > +		counter = READ_ONCE(stock->cached[i]);
-> > +		if (!counter)
-> > +			continue;
-> > +		css = READ_ONCE(counter->stock_css);
-> > +
-> > +		if (READ_ONCE(stock->nr_pages[i]) &&
-> > +		    cgroup_is_descendant(css->cgroup, root_css->cgroup)) {
-> > +			flush = true;
-> > +			break;
-> > +		}
-> > +	}
-> > +	rcu_read_unlock();
-> > +	return flush;
-> > +}
-> > +
-> > +/**
-> > + * page_counter_refill_stock - return pages to a counter's stock
-> > + * @counter: counter to return pages to
-> > + * @nr_pages: number of pages to return
-> > + *
-> > + * If the stock cannot accept the pages, uncharge them from the hierarchy.
-> > + */
-> > +void page_counter_refill_stock(struct page_counter *counter,
-> > +			       unsigned long nr_pages)
 > 
-> [Severity: Low]
-> Should these new public stock helpers and the stock/stock_css fields in
-> struct page_counter document their locking and lifetime contracts in
-> kernel-doc, matching the rest of mm/page_counter.c?
+> [Severity: Medium]
+> Should this also check ancestor memsw.max limits instead of only memcg?
 
-Yeah, that sounds reasonable. I guess before they were internal to memcg
-but now they're exposed via the page_counter fields, so I'll document
-them in v10. Thanks, Sashiko!
+Yeah OK, I'll make that change in v10 too. Sounds reasonable.
 
-> page_counter_drain_stock_fully() mutates stock->cached[] and
-> stock->nr_pages[] without locking, so callers must hold
-> local_lock(&stock->base->lock) on the local CPU or guarantee exclusive
-> access (for example, from a CPU-dead hotplug callback).
+> Consider a cgroup v1 parent P with P->memory.max == P->memsw.max == L and
+> a child C with C->memory.max == L and default C->memsw.max
+> (PAGE_COUNTER_MAX).  Because memory_stock can cache pages not accounted in
+> memsw, C->memory.usage can reach L while P->memsw.usage is still below L.
 > 
-> page_counter_stock_flush_required() scans a potentially remote CPU's stock
-> under rcu_read_lock(), which relies on cached page_counter objects and
-> their stock_css remaining RCU-safe to dereference after css_put().
+> In try_charge_memcg(), charging C->memsw succeeds through P while charging
+> C->memory fails at C, so this check enables swap.  Because reclaim runs
+> before drain_all_stock(), vmscan swaps out C's anonymous pages and retries
+> without draining stock until P->memsw.usage reaches L.
 > 
-> Finally, whenever counter->stock is non-NULL, counter->stock_css must be
-> non-NULL, caller-pinned across page_counter_refill_stock(), and RCU-freed
-> with the counter.  Documenting these contracts helps prevent stock data
-> races or CSS use-after-free bugs in future controllers using these APIs.
+> Walking up parent_mem_cgroup(iter) from memcg and checking
+> READ_ONCE(memcg->memory.max) >= READ_ONCE(iter->memsw.max) would preserve
+> the hierarchical equal-limit no-swap behavior.
 > 
 > -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261207141943.3506310-1-joshua.hahnjy@gmail.com?part=2
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261207141943.3506310-1-joshua.hahnjy@gmail.com?part=5
 > 
