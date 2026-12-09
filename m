@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796783363;
-	b=kO+PYcL/P3o2uJ3qfPpSPLlr7PYJ9fQk4sXGkxG3KZbylS72n1tn/zM6U9xvNHiUj1yL
-	 IR17PnHecDRQT3etqAzF5UzsF+7TGPMncodruWzifCM3aB7R6oOUuPXSlwwxPuQTUHm9o
-	 SDzSYPg0n23Aio3yr7pzoTXNpAS4slcfMF4Ej8J7vqmY6sZgS4an62jEksiP6I7NH/xcq
-	 3+EeQhgxe14f1AbXPgJHrn14ucWUkUlwqk4H0PkNpn3ViCdDlINXgjDM96hpDueZggSy7
-	 dGqsKCi73EieZSLfcbn3bxeDTdKojCYll3EeDfAqm4MMHSLZcJB6G4h5zhmd6rPOfRg==
+	t=1796784026;
+	b=Pts3YvgL2ICWfIgt76vX+EtqOUObb5OeYFLS5NldaYsSlCHT6M+P1u763qWROtbpQJRy
+	 63/blk1nynM4gwi0Yoit/3+53XYxI7w/LZOo354HQxhi5wRItp0VOXpGsSXc9qIitXRY6
+	 XjOERTK9uPq8cYI4UPWEqSOwJ7KL2E1Wv3+NtXm61zMAy2TVQ0xcr5AODGS0smgCy0OZ6
+	 mGmCobgzMjPayuTz0LIGHdD5N9Mzb85IBACayrS2DxFqsbiEOc7YRbTbqPCzG0c2zx60y
+	 2L2+Dq/Cm9kktS/6PQ+W9qvh88839bSn4YmlCTpUdiO73CYV4uvax7OjFN4ObNS0GSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796783363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784026;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=ZjVjtKJvYqJ37YSGkXA6/FDRmfeD1p52YePldTTs5ew=;
-	b=R9cFovhVGzzs3seiiQJkxqclx4X9BjFnaAbZejdaa5deT3umK89P0xTT5sk0vrhaKaC9
-	 N5AqTGHIQ1SvUSwoKFhL+p0k/8n2twp6FLUf4FyVNTCr+Bvsp2+E1A3dBrbmIe1a+IBvA
-	 BsM/uYHuZtThNVncvJElbgAB4PcCwAW0O+ct3zOG0bKRanBfcv+8lt1gxfBT3dTNXghdK
-	 rIVH/v8fC6da9HE/WQzkAxwrFGmrb+a08LC2R02eLO/4kzsgCmSIwmkxBbotefqm+xXog
-	 xxcx4adJt+1WoX98Al3cg4zyU5fbx8gHdhR00gybHwHaZg0JlaVpXovfpppZDQYD8pg==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=L4Kv4JCAgmkADmLfPvE+1VQVpmf06KJtU6/0SudRikk=;
+	b=uc003CHosu2kUNXFXRjC+5l6KhUVS9SO57wCfa9LTqOoGgT13Lil6uTm6aDf7svrfEel
+	 Fcc/3p64IsAjG4Xl2pnW7uEfBjebVREsbM7GdSmaL3LDjXJg7vkBCSW1pCbYJ92/JE3/0
+	 MXhvT4SNfxzHiuKYj/PLQ/GDQPtkI6Wt/FuECzdpOYhqbR1m/gkLN2O/fQWwDRv6pyIV2
+	 8nlMJDXV78f9xvqBAX2pyQhNyfqtjmVH787IKCXyKAQWb8TgwS4zzQ7hyPRq2b5kio9yc
+	 VYSXfop3b5PIsujkzgexRfjMBiJphhoG8Zk9QQQ06SI16wvVl0o+Dl0b0osZFd9Jljg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mx24D9fY;
-	arc=none smtp.remote-ip=95.215.58.45
-Received: from mta1.migadu.com (out-45.mta1.migadu.com [95.215.58.45])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Pa15rC+n;
+	arc=none smtp.remote-ip=95.215.58.129
+Received: from mta1.migadu.com (out-129.mta1.migadu.com [95.215.58.129])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A777606A31D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 02:29:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A777606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F16A606A32D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 02:40:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F16A606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mx24D9fY
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Pa15rC+n
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=gwvdT4/9/rMhRjRoAO2qTRIwd1lMMeQwZxvdAcD9wSc=;
+DKIM-Signature: a=rsa-sha256; bh=T3BBgBxNmBIvSAecZ+/eC2nSEu56WaBEBhHN/0bEVWE=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796783360; v=1; x=1797388160;
- b=mx24D9fY+yt9ztphqwVLQ1G0sX0NkPPmL11dhxb0EAGJ9dEaVbAkKWYLWoHc4e2NDKgVoN2O
- iadJZs4st3GGBZx+uTLHrQRfAjfic74phd1P/wOY11dEqNaux3qaGwS1EgmQ0rojFIQoWCP/xyN
- ueUg1/poygsRcZm7yY0EuLyY=
+ t=1796784023; v=1; x=1797388823;
+ b=Pa15rC+nO5dpCFZSlt7F9HCEpCYzghYgq+Vy1tNyayHusBKstgE6GT8aSLXcincUW09gxLJJ
+ sr5QcY8+dAx3WKq3/8v1SAdtAFg2Km0h2kUxi2A9zzchCtgSyI1R3tGraAA5CadzXAVdHnfM3M3
+ BZ4bQivuhlAkcyFlNbpiCIaQ=
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id ea39f9c6386df981;
-	Wed, 09 Dec 2026 02:29:20 +0000
-X-Mizu-Trace-ID: ea39f9c6386df981
+Received: by smtp.migadu.com with ESMTPS id 727d988c073c4b73;
+	Wed, 09 Dec 2026 02:40:22 +0000
+X-Mizu-Trace-ID: 727d988c073c4b73
 X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=utf-8
+Message-ID: <c2e2eba0-75d7-41a8-a3a7-65bd41c473cc@linux.dev>
+Date: Wed, 9 Dec 2026 10:40:18 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -57,120 +57,121 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 1/3] mm/hugetlb_vmemmap: add arch hooks for live kernel
- page table replacements
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <sashiko-outbox-257883@kernel.org>
-Date: Wed, 9 Dec 2026 10:29:05 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Heiko Carstens <hca@linux.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Luiz Capitulino <luizcap@redhat.com>,
- "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org,
- linux-s390@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <A6551D6C-E468-4B32-9E43-615CD0F4C336@linux.dev>
-References: <20261208133219.1559914-1-hca@linux.ibm.com>
- <20261208133219.1559914-2-hca@linux.ibm.com>
- <sashiko-outbox-257883@kernel.org>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 11/14] cpuset: introduce local_partition_update()
 To: sashiko-reviews@lists.linux.dev
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
+ Waiman Long <longman@redhat.com>, Guopeng Zhang <guopeng.zhang@linux.dev>,
+ "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
+ <cgroups@vger.kernel.org>
+References: <20261208112928.753766-1-ridong.chen@linux.dev>
+ <20261208112928.753766-12-ridong.chen@linux.dev>
+ <sashiko-outbox-256746@kernel.org>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <sashiko-outbox-256746@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
 
-> On Dec 9, 2026, at 10:27, sashiko-bot@kernel.org wrote:
->=20
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] mm: document locking context for arch_vmemmap_replace_pte() =
-and
->  _pmd()
+On 12/8/2026 10:24 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] cpuset: duplicate validate_partition() in
+>    __local_partition_update()
+> - [Low] cpuset: inaccurate sibling exclusivity claims in commit message
 > --
->=20
-> commit 516ebddcf0ca81b19e74d12159882e4a56d09676
-> Author: Heiko Carstens <hca@linux.ibm.com>
->=20
-> mm/hugetlb_vmemmap: add arch hooks for live kernel page table =
-replacements
->=20
-> This commit introduces overridable arch_vmemmap_replace_pmd() and
-> arch_vmemmap_replace_pte() macros in include/linux/pgtable.h and =
-switches
-> HVO PMD splitting and PTE remapping/restoring to use them.
->=20
->> diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
->> index 66d369870a740..654486210ad6c 100644
->> --- a/include/linux/pgtable.h
->> +++ b/include/linux/pgtable.h
->> @@ -458,6 +458,22 @@ static inline void set_ptes(struct mm_struct =
-*mm, unsigned long addr,
->> #endif
->> #define set_pte_at(mm, addr, ptep, pte) set_ptes(mm, addr, ptep, pte, =
-1)
->>=20
->> +/*
->> + * arch_vmemmap_replace_pte() and arch_vmemmap_replace_pmd() are =
-called by
->> + * HugeTLB Vmemmap Optimization (HVO) to replace live kernel page =
-table entries.
->> + *
->> + * Architectures that do not permit direct valid-to-valid page table =
-entry
->> + * transitions (e.g. s390) must override these macros to perform the
->> + * replacement correctly.
->> + */
->> +#ifndef arch_vmemmap_replace_pte
->> +#define arch_vmemmap_replace_pte(mm, addr, ptep, pte) set_pte_at(mm, =
-addr, ptep, pte)
->> +#endif
->> +
->> +#ifndef arch_vmemmap_replace_pmd
->> +#define arch_vmemmap_replace_pmd(mm, addr, pmdp, ptep) =
-pmd_populate_kernel(mm, pmdp, ptep)
->> +#endif
->=20
+> 
+> commit 2874d6f22117f346cb22c4372c57a27a0b9a81a0
+> Author: Ridong Chen <chenridong@xiaomi.com>
+> 
+> cpuset: introduce local_partition_update()
+> 
+> This commit adds local_partition_update() and __local_partition_update() to
+> replace the partcmd_update handling in update_parent_effective_cpumask() in
+> subsequent patches.
+> 
+>> local_partition_update() computes the new effective exclusive CPUs
+>> with compute_excpus() as before. As in the old partcmd_update path, the
+>> sibling exclusivity check is only done for an invalid partition with an
+>> empty cpuset.cpus.exclusive under a valid parent, as a valid partition
+>> has passed it already. The check is done in local_partition_update()
+>> itself, as __local_partition_update() is also called for a cpuset.cpus
+>> change, where validate_change() has done it.
+> 
 > [Severity: Low]
-> Should this comment document the locking and execution contexts for
-> arch_vmemmap_replace_pmd() and arch_vmemmap_replace_pte()?
+> Are these two claims about the sibling exclusivity check accurate?
+> 
+> On cgroup v2, a cpuset.cpus change leaves exclusive_cpus unchanged
+> (xcpus_changed is false), so validate_change() -> cpus_excl_conflict() only
+> checks exclusive_cpus intersection.  When exclusive_cpus is empty, it never
+> checks sibling cpuset.cpus overlap.
+> 
+> Likewise, local_partition_enable() does not call is_user_xcpus_exclusive()
+> or cpusets_are_exclusive(), so a valid partition has not already passed it.
+> Commit "cpuset: revive invalid local partitions like new ones" later drops
+> this check from local_partition_update(), leaving the changelog inaccurate.
+> 
 
-No. Please ignore this. I don't like this suggestion.
+You are right, the reasons are wrong. A new partition does not do this
+check, and validate_change() does not check cpuset.cpus overlap on v2.
+The code just keeps the old behavior: only reviving an invalid partition
+without a new cpumask had this check.
 
->=20
-> The two hooks have asymmetric locking contracts that differ from
-> set_ptes() directly above, which requires the caller to hold the page
-> table lock.
->=20
-> vmemmap_split_pmd() calls arch_vmemmap_replace_pmd() under both
-> mmap_read_lock(&init_mm) and init_mm.page_table_lock, so overrides run
-> in atomic context and must not sleep or re-acquire
-> init_mm.page_table_lock.
->=20
-> vmemmap_remap_pte() and vmemmap_restore_pte() call
-> arch_vmemmap_replace_pte() via walk_kernel_page_table_range() with =
-only
-> mmap_read_lock(&init_mm) held and no page table lock, so concurrent =
-HVO
-> operations can run it in parallel on sibling PTEs in the same page.
->=20
-> Documenting these contracts, and that callers still handle deferred =
-TLB
-> flushing if an override does not flush implicitly, would help prevent
-> sleep-in-atomic bugs, deadlocks, or races in future arch overrides.
->=20
-> --=20
-> Sashiko AI review =C2=B7 =
-https://sashiko.dev/#/patchset/20261208133219.1559914-1-hca@linux.ibm.com?=
-part=3D1
+I will fix the changelog in the next version.
+
+> [ ... ]
+> 
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index 01bb93c7a2b37..46e6da07bfff7 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+>> @@ -2083,6 +2083,102 @@ static int local_partition_enable(struct cpuset *cs,
+> 
+> [ ... ]
+> 
+>> +static int __local_partition_update(struct cpuset *cs, struct cpumask *xcpus,
+>> +				    struct cpumask *excpus, struct tmpmasks *tmp)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	/* An invalid partition owns no CPU to give back */
+>> +	if (is_partition_valid(cs))
+>> +		cpumask_andnot(tmp->delmask, cs->effective_xcpus, excpus);
+>> +	else
+>> +		cpumask_clear(tmp->delmask);
+>> +	part_error = validate_local_partition(cs, new_prs, excpus, tmp->delmask);
+> 
+> [Severity: Low]
+> Does __local_partition_update() run validate_partition() a second time when
+> called from partition_cpus_change()?
+> 
+> Once commit "cpuset: use local_partition_update() to update local
+> partition" wires partition_cpus_change() to __local_partition_update(),
+> partition_cpus_change() already computes tmp->delmask and runs
+> validate_partition() under cpuset_mutex and cpus_read_lock.
+> 
+> Calling validate_local_partition() -> validate_partition() unconditionally
+> here repeats tasks_nocpu_error() and prstate_housekeeping_conflict() with
+> identical inputs, reversing commit 63572eb9ab96 ("cgroup/cpuset: Drop
+> redundant no-cpu check in partcmd_update with newmask").
+> 
+> When HK_TYPE_KERNEL_NOISE is enabled and the partition state differs from
+> its parent, the second prstate_housekeeping_conflict() also performs an
+> extra GFP_KERNEL cpumask allocation that could fail and spuriously return
+> PERR_HKEEPING after the first validation succeeded.
+> 
+
+Yes, it is validated twice for a cpuset.cpus change, but the result is
+the same, as both use the same inputs. It only costs one extra check.
+
+To keep this series easier to review, I'd prefer not to change it here.
+I will handle it together with the other cleanups in a follow-up series,
+where the validation in partition_cpus_change() will be removed.
+
+-- 
+Best regards
+Ridong
 
