@@ -1,54 +1,158 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.221
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796781444;
-	b=vJ8ispMKx50SF0gB26YCX/G4knz5GCO6PDjdIkG5wABB/fxF2PpsizKFEJEukCmF5KNu
-	 ZnIx0mlZXxhhMFZPv1WopxJOVnYFu2oXvCvkIpUrSzOPqoQV4SdR0oO5p7W0pm5bLk+7X
-	 gGUjO9/5zBhM3WK9BahZyXmYUFcT0AI//abPxFHOeK/lK9QiBb3SFn9MG2nxdVHLG3VVx
-	 rMUBziUi+PTM3L7pHDQH9wcD2wK0bxKjPRWrKb97ri88PGOC0WYAH+Q/VsAa0hy5k0Jfy
-	 kGEieEN8O0OuxxjDTEQVKBUCYQH+dTZ0rebJpU9qvDl6eYkosAZhB7Q2zTSGTkcEx0w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796781444;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=SPU0p2CoDzVMZiIU2vDwHmdvFUIWBqTwF9+GEDP7muY=;
-	b=DeEnpQsqca26/GA4buWBOhlJg9kXaHMtcH1+Nql3VPfek/yOw53Kf73TRxRt7xWD2tZw
-	 BlzJ4uEk6Se3txcH+JHO+sdqXdEIVXLzbuFOwX0V1rW3gZdK+5C8h7ayUg5jRj5gO15Wv
-	 Yv9dxaP0I37a6DNmN/Wyt+uw+QG3B3dIKVrvD3z0Iq4H7m54jAl0dHPrqxQELBvIjyY8Q
-	 9yhz+IvZ2EPtHaH12wYOkpnSOnuhDx9OshcKfTfCk1M00blee/OLnkNa5NEVrrQdWhiJU
-	 n2qeXMhMv6qExlCmhmHmtv99q057tPGDnOplFshp9GVDs5giN4c+r3mWX5+TWAa5wCw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="v4ZeH/EQ";
-	arc=none smtp.remote-ip=91.218.175.221
-Received: from mta0.migadu.com (out-221.mta0.migadu.com [91.218.175.221])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796781583;
+	b=PE4eG/rFqv5aKztmHA0GJhSrg38kXwaM6YjoqLgZtN45uA8zFRJGtyIdpjmafNxHWreO
+	 +cplegeQkvVUd9u0Xc1N52SwZoBYwsQlWu1d2UIBzkhMTmvkD1qUnxA2Nn8tUYeOt/2Uc
+	 DYr2cKxlqHUDb3Jm2J+WRmPdvuUoWlunND1TmRewOPh3klUrLeTSgIvVBk0xXnCD6k2ek
+	 881JYK8+rLKw8cSyG5O/uuLNtqPFyPwdu0YTEdWz1nP/GLnzQ6qctj8Q7twcxmvGykkd+
+	 VoxjiKrTWCyVsJF+ERHY3OKO3FruZ2eXulOemtr4wPYJIm9sDVA1U8rwpT1ysnKnC8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796781583;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-exchange-messagesentrepresentingtype:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-sharedmailbox-routingagent-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=8z2LgjGu5AiZRzg2oJLF97Qov6axpspJiISLDMSSZUw=;
+	b=GYLX/OGM3HwiTElgDRlhrwjoX5vDY2/XREtK2V6t/brSoPK6zGwIdwt4e75E/Fp2Nubd
+	 xoiEg7ZnU5GSypT56bZK/wEm9YU4bcdwAccvLFL7TP1jmH0hz2Njmjb+WTcUp8HvrdA1V
+	 75F9USRBLNuHM1xu0V0Y7rb3rGfxyFY+cJB0MXu/zgHjAGDC7y8EpSD+otSFHY9rDzY7q
+	 byPJdUJ0d5xY01t/yI1nbTM3zEGhxzjz258bsjIW1D6je8yxhujYqV1XnhTFGJApL2MlD
+	 EnsQcIGVtNgTvG+hexXMfUMZGT0eqA0Nf9/Xzh14etXiasPe197GOo4oRdtwfr5K55Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ne3x5ZH4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.38
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012038.outbound.protection.outlook.com [52.101.66.38])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB05B606A320
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 01:57:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB05B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1A4606A68F;
+	Wed,  9 Dec 2026 01:59:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB1A4606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=v4ZeH/EQ
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=uVRMpaueod6wBXN2RvoP6y6vWJ9eO6/1LA8eKPx+wn8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796781440; v=1; x=1797386240;
- b=v4ZeH/EQDgAthn6Y0A/RCLImdZFdcAXqNo5GnSOuj98hzoNGUTCdl8S2W9WVjmEEhYskqOb5
- whU4iUGkkxB2szaUcmB7z+dTTGnaVkT0D+9ATB+W0rnXKsF1zIkdocds55gNGR+US1OA7ugOCLn
- rlAlxOHgi9TGERxR9/KxFpJU=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 1facc6255e90d88b;
-	Wed, 09 Dec 2026 01:57:20 +0000
-X-Mizu-Trace-ID: 1facc6255e90d88b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <86aca336-0d10-4b46-8ce9-56888eb224e4@linux.dev>
-Date: Wed, 9 Dec 2026 09:57:12 +0800
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ne3x5ZH4
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rAwaRcBiwISWJW8E9Hdiqg2dYrXjmnUjz59zEPD3rT/vm4ik5/MwW8aK/G6tP7erTw8zVqrahYHvJmV+9C/ZD8YiuIWQ3LNwyWpMWjlSGTHZFppoFBNFiODlWoBP4aGmhMhRyXP7qsxWqNHx0LcoW4wGV3atthd+TLGCNnVcXZl85Q4vGsLteWy9nTd+koCogSliuexzvsHHL9wM06MrDo20tLWwA8hSFwfaaaIMFLqfm/XmgDxgu4PaZxF1NUOsf79DKzxJq7A6ytswf6I2xH4I0Te5w22Q30Ns+AO0DKnOmugWaTfmXz7GNyLA2nPfK2LPZTxsNGGQgt4g21Jfjw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8z2LgjGu5AiZRzg2oJLF97Qov6axpspJiISLDMSSZUw=;
+ b=XbiHS6G2EiB3eTeBPA5VRJA7zH3AGG861/XXsH962IwFHgLwIa+n2KhZJrLgZdIKQHqiTE07JfeUPUeDTj00cfPJQwqgiRWKYTX99slG3TIFaSWrzuXruwC5gLlbVy+pyUD2KBJkcNCuJ2J0GqQkj+XZGQy/ZTSrRGbFk5o3QXZ+9EftLy8BnEpewIIVS4Lj6aTpTXV0ZPiLGWPLP4t4xyueLvaaGybcSHNxQ7noPYGvvKu+0eOayWV6BtBKJVqXIa+Mmq5reZh3/0m2V7sGJ1FACqW8T5GgCT5FyJGYQqLx4LDhI+Ne5XXbUPo+wgdsMlCLirmk101LdxuMZ+7RbA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8z2LgjGu5AiZRzg2oJLF97Qov6axpspJiISLDMSSZUw=;
+ b=ne3x5ZH4KDqqb3HVxCkhdPOROJbvNbBR1P7najAfQt6Fbv2Z68r73ufUPiBkegygUYizFLp41fa8NkqmhXeCkIvKnZmBQzYJwuEa6yV57unVZGiry/pQASlTz5aKcL0e40fUMXl5fzCqKRc2QABgt5lFkhEaE0vSQ2ToMRoLYtvEckwu+OzMt8vsyKW0BZDUKWhRzEMtYi8RD81JF7ft0N+50LuDPHaBCvr2JU3ArWgpIaghrHVeIyOGfT7achHHl/fYUqpl+529vZaIGKZvEEgE/rZqWxhSso6RvuJYjDJZ6ANszc4mIw/7smvi3FjsATZGE8Zr8rOeSUUXvl+PzA==
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com (2603:10a6:20b:4e6::17)
+ by BR0PR04MB205366.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 01:59:35 +0000
+Received: from AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680]) by AS4PR04MB9338.eurprd04.prod.outlook.com
+ ([fe80::7c4c:9c56:8552:f680%7]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 01:59:35 +0000
+From: "Wei Fang (OSS)" <wei.fang@oss.nxp.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
+CC: "imx@lists.linux.dev" <imx@lists.linux.dev>, "Frank.Li@kernel.org"
+	<Frank.Li@kernel.org>, Netdev <netdev@vger.kernel.org>
+Subject: RE: [PATCH v2 net-next 14/14] net: enetc: convert the RSST to the
+ generic NTMP entry helpers
+Thread-Topic: [PATCH v2 net-next 14/14] net: enetc: convert the RSST to the
+ generic NTMP entry helpers
+Thread-Index: AQHdhh8xU1U31Ht7h0+IyTaYqirETrdSxL+AgAEw4MA=
+Date: Wed, 9 Dec 2026 01:59:35 +0000
+Message-ID:
+ <AS4PR04MB9338847590298E9DD4F47E7E88552@AS4PR04MB9338.eurprd04.prod.outlook.com>
+References: <20261207075107.1711731-1-wei.fang@oss.nxp.com>
+ <20261207075107.1711731-15-wei.fang@oss.nxp.com>
+ <sashiko-outbox-255952@kernel.org>
+In-Reply-To: <sashiko-outbox-255952@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-traffictypediagnostic: AS4PR04MB9338:EE_|BR0PR04MB205366:EE_
+x-ms-publictraffictype: Email
+client-request-id: 37ef58c2-c30e-4e4d-9aa5-395020baad60
+request-id: 1a75a2d2-960c-4acf-bddf-08df5598132b
+x-ms-office365-filtering-correlation-id: 1a75a2d2-960c-4acf-bddf-08df5598132b
+x-ms-exchange-sharedmailbox-routingagent-processed: True
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|19092799006|366016|23010399003|376014|1800799024|4143699003|11063799006|261009223027099003|6133799003|38070700021|22082099003|18002099003|261102123227099003|10067099003|56012099006|261021121427099003|261102130727099003|261021123027099003|261026121527099003;
+x-microsoft-antispam-message-info:
+ n49yZbNoaY6tWVtyBMeB3o/fosqKyOGACUHstgdQaej00mutU82/dlyCBZJU0WzPSQznBjiVWcZrQOdrBVBN/jdPzIHO7GIyoxfULEFJFuYVXDk3yzz68B5sjBdPqoH7OXok2jGHdHGfriJE0OhFZsqNLnAtRvN97vFIN9eYfutxyVXVKJMs+ZWRu/ghvXdPTnFLaKzeZTRw+7f2iuUqADTdzEYYS7PrQQmmgwBBA0AhEl+Uq7p+LrGR3+zHlnICbemYqT8bD5aVVe8KFc8eCP4FNkAeF1D6+Qy4zSGU93MqzGNqnHs2Pr2Q342cwnCKj/m8Y0OPc5p6s5liXKl0GniqeTfmxBGBAs9xTpgBkHwKZJ0N0hGqUd1hyVjdRJXZ9TScCksdT7j057Zj7KmQTbvo89uCZaF7HEV8xnLi7ReRd86dWpOEmNi6YJXgzmiqi0WSx9TPYwA4AJaHC1guKPEPBnA6FUAS/UAf1QYs+CFPtfwRbKPRzN5mdTdYx748bY9TGwUMq4HVMxUDEifXFvMP/cGwcTmH5eTklq366hRQg1HH6JCD6cteIsjnB4REIgYgbp2dQT73ZRBquqCl6JZHgwFK7ZFn6CHQ+RtrObzO21hjOPJPsXtyTiLlgOZ5161hlSPJbw+EvOB3vjOcBKIoGDbuvbfN+2/VPrHr/siBFKUva2By6UkP/nvYqNXw6raaYcH1ltFA40aOuyZCHx0Y/1ZoPSbbQrn89sQRsc8=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(376014)(1800799024)(4143699003)(11063799006)(261009223027099003)(6133799003)(38070700021)(22082099003)(18002099003)(261102123227099003)(10067099003)(56012099006)(261021121427099003)(261102130727099003)(261021123027099003)(261026121527099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?Q0RJS0Vpam5vdm53TGIxUkZYeE5LcDdCWlRQcTliZGtVRm1zd1Nlb2hhY0dh?=
+ =?utf-8?B?dHl0b0YxOWlKK2FkQ2I1cmFpc2V4Qld5R2FLZWI0bHE3emkvSkVLR2FQY3py?=
+ =?utf-8?B?d2NzK1UxUTJXNmd5QVVRVFJmRUQxOWUyRVN2RTRkVkJoK2kwQVp0VzJvWTVq?=
+ =?utf-8?B?RWU2U2ZPZDVlMkw0c252b1FJalNMMDgvZWZKMkx1aE83a3lJS0JjRy9tRkc2?=
+ =?utf-8?B?ZE12dDdxNi9CL1V4SU9JNllQUXRuVFowQ2FISGtsV0J2cE9FUlVBcUlEWm5Q?=
+ =?utf-8?B?R2s2T1A1RGhtSnRFMS92eTF2RUNBMmFvQUNXa3NRZzNXTVAyRytJZW94ZnFM?=
+ =?utf-8?B?eXVmTThoN0VFSFFISGFFTGVEZVBsekw2aEtocEV4QlRFcHRLUklaRHZ3WElU?=
+ =?utf-8?B?ajY4OEEzWWVuaEQ5dE10QjZVeStXa1g4NHNra2p5L2s3SzlseFZEYlV5MTlx?=
+ =?utf-8?B?QUVaN3FpUXB6NkU5WHJTMVY4MEp4N2lwbHppWFF6a2dGaWJ6WFNPRlVvTEpz?=
+ =?utf-8?B?Q05ya3VFcWdTMHYwWTA5cERPN3BDVmR4YUNYZXFxMjVUeVZIUXpiQmZHTzhp?=
+ =?utf-8?B?dmd2K2MyKzZCQ3A0SWZSUzgwZlIrUWZvT1lBbURQNmVnaU5Td1d6VEtJVG94?=
+ =?utf-8?B?WVRnU3dzNzNGZU9XMmxBTllrMkl5d3dYSU9TRTJROGlqMXpQZm15VVd1TFRt?=
+ =?utf-8?B?ZVZZVXZZOU5xSk1aaWgvdXlwcysvbDRrUjkzQ000UGxQeis0TG5zYisvTUJF?=
+ =?utf-8?B?cVFZU0c1bWpER2ZuZ1NXNGFIYkRRR0FDQ2E5Tmg3aXRHQU1pUEFNT25USWV1?=
+ =?utf-8?B?enVJTE0wdDdtQ08zR25sdVBjMmZnVEJKSE5YS09kNzNsc2ZPbTVmUitGaFZx?=
+ =?utf-8?B?WEYzdGQ1UnplYm1JVEdrTGgxbVEzcnpYUUduWmJFTnlzZWN4SktkcFVMTmNi?=
+ =?utf-8?B?QWJ3UThyM0t0VTRjaThoWHVKQWUrUzJKaTZHa1ZDZzJzV1lMa2lyallxZzVL?=
+ =?utf-8?B?R3NmY2d2blFGdHJIOHhUbEpOUm5YLy8zWWZmNG0xMXgxQlVtcm5tampNc1R2?=
+ =?utf-8?B?WHJycWVQSmx5TjloWUhiWGhEWjVJaFRWejNmVFFkblBabDUyQ0pEYkJCTmJs?=
+ =?utf-8?B?MzQxR1BUeFdjcCtvazU2SlowYVViZXFmMWQwR0xObnFBcXpLRUxKdENCR2Vt?=
+ =?utf-8?B?SVo4dHp1Skl2clBwZXFWcTg1VzVuRlNCVGpJNmF6aTdlSThPZWdRTGcyTE9O?=
+ =?utf-8?B?Z2haUEZMUzVoZjVlQlc2QVB5bUJhREtQQXB3VVYySE85cnM1UUUzblZGclRS?=
+ =?utf-8?B?YjBzWGt3U0ZyV2FIT3h3M2RWdTFnRHhyMG1SRGlZYjlCSk9vWjBlMTkrd2Fm?=
+ =?utf-8?B?cnVYbm5QZnZKN2VycE00bDNFQVRhS3paSVUxZ29lUlltd1ZEOFhwaFNCbmJD?=
+ =?utf-8?B?Rm1sWi8wcGpnSERmckJ0eStVWk1xY1B3UE91c2VsdWxKL0d4S3E2bS9EcmhJ?=
+ =?utf-8?B?b3NDdFR1bTZVdlFMaHNGb29TWUlHSllZTmZwd216SEhPcnBhT1JsR3NqcU42?=
+ =?utf-8?B?cE8yLzkwemRzTXdLUFdOWWJveHIycWZvblpBMTZBL3Z1SmMwSlJFWkNldkVK?=
+ =?utf-8?B?Z3BXclJxV0Q4dDRMZXZLZHpKZmZaZk1yV3h5alYzOWpoMEluOVZXNWlBdHdI?=
+ =?utf-8?B?QTdKYldneU9QaUxuQ3RlK2NoTUNDMndjNXh0OTBraVdWeGk0SGtxTkJLd2Ur?=
+ =?utf-8?B?T3hYNGFGVE1oSEluZHNNeG9JOW5ZWVc0RzdraVVhaUcrNkhXMGYyOG5jbjha?=
+ =?utf-8?B?OGNabllDMVRYekxOUTJUcDNZbWFuS1JGNWNFOXNnWUVsd1oyTUE4Y3hpdDh0?=
+ =?utf-8?B?ZmFDcDZ0aUZwQzVITEJiNk1VcDhjNEh2UnB3V055RlFoeWd2cjFsYUMrSlkw?=
+ =?utf-8?B?RDFYNURtSGQxSml5clFjcXJ1cUMxaE5TV1FUZ2RuazFXakJoa0NwWE93VzRq?=
+ =?utf-8?B?ZmgwVjFudE0wREJSWUk4cUR2dlV2ZS9pRnVpTXMyU1BBL1ZkeGxPME5QM0xO?=
+ =?utf-8?B?aE9ZWHFmTVRVWFJyWUVkcEpQWHA3NDVBaG9ROGl2aUdjaHdQb0hXb1FYSm4z?=
+ =?utf-8?B?SmtmNDFBOG5kQXIxRFdZOWhES3o5ajFJNE9pWDJ1SzZ1eXdac0srVVhwUjVE?=
+ =?utf-8?B?Z2NGWU84RTY3bE12QnlrQ1J4VVVSWFlvRlVFNTJBRlNPY1NScUVCa1hMWWw4?=
+ =?utf-8?B?ZW83NXFaQ0MzV2grSnRpV3lXS2FFa0dFcWhhZ3JGTWhZc2cxU2xOU2ZkTGx3?=
+ =?utf-8?Q?VgXvv1HGjZUNadguRU?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,123 +162,32 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 02/14] cpuset: introduce partition_disable()
-To: sashiko-reviews@lists.linux.dev
-Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
- Waiman Long <longman@redhat.com>, Guopeng Zhang <guopeng.zhang@linux.dev>,
- "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
- <cgroups@vger.kernel.org>
-References: <20261208112928.753766-1-ridong.chen@linux.dev>
- <20261208112928.753766-3-ridong.chen@linux.dev>
- <sashiko-outbox-256387@kernel.org>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <sashiko-outbox-256387@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AS4PR04MB9338.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1a75a2d2-960c-4acf-bddf-08df5598132b
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 01:59:35.4613
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: SKpRhJsd2HDaxYI3atIvVEulfSau7ckVYP78wSn1vSd7bUhb7aadLcgxVqtaC+riT1LANdO1dxaG/cCTIXE28Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR0PR04MB205366
 
-
-
-On 12/8/2026 8:08 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] cpuset: partition_disable() transiently exposes clobbered
->    prs_err
-> --
-> 
-> commit 3dbc6a51fb7c4ff96eaa92ed14fb93b679407dbc
-> Author: Ridong Chen <chenridong@xiaomi.com>
-> 
-> cpuset: introduce partition_disable()
-> 
-> This commit introduces partition_disable() to consolidate the state
-> updates, CPU reclamation, and hierarchy propagation performed when
-> disabling a local or remote cpuset partition.
-> 
->> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
->> index 503a8fdb32f50..c217520c0a903 100644
->> --- a/kernel/cgroup/cpuset.c
->> +++ b/kernel/cgroup/cpuset.c
->> @@ -1775,6 +1775,71 @@ static void __maybe_unused partition_enable(struct cpuset *cs, struct cpuset *pa
-> 
-> [ ... ]
-> 
->> +	spin_lock_irq(&callback_lock);
->> +	cs->remote_partition = false;
-> 
-> [ ... ]
-> 
->> +	partition_state_update(cs, new_prs, prs_err);
->> +	spin_unlock_irq(&callback_lock);
->> +	/* Only a valid partition has a sched domain to remove */
->> +	if (old_prs > 0)
->> +		cpuset_force_rebuild();
->> +
->> +	/* Propagate changes in the parent's effective_cpus down the hierarchy */
->> +	if (changed) {
->> +		if (!parent)
->> +			parent = &top_cpuset;
->> +		cpuset_update_tasks_cpumask(parent, tmp->new_cpus);
->> +		update_sibling_cpumasks(parent, cs, tmp);
->> +		/* The walk from top_cpuset may reach a remote cs and reset prs_err */
->> +		WRITE_ONCE(cs->prs_err, prs_err);
->> +	}
->> +	notify_partition_change(cs, old_prs);
->> +}
-> 
-> [Severity: Low]
-> Can concurrent readers of cpuset.cpus.partition observe a transiently
-> clobbered cs->prs_err during update_sibling_cpumasks()?
-> 
-> For a remote partition, parent is set to &top_cpuset and cs sits at
-> depth >= 2, so update_sibling_cpumasks() does not skip its ancestor.
-> When update_cpumasks_hier() descends to cs with cs->remote_partition
-> cleared, it overwrites cs->prs_err with PERR_NOTPART or PERR_INVPARENT.
-> 
-> CPU0                                    CPU1
-> partition_disable(cs, ...)
->    cs->remote_partition = false
->    partition_state_update(cs, ...)
->    spin_unlock_irq(&callback_lock)
->    update_sibling_cpumasks(&top_cpuset, ...)
->      update_cpumasks_hier(...)
->        WRITE_ONCE(cs->prs_err,
->                   PERR_NOTPART)
->        ... (sleepable task updates) ...  cpuset_partition_show(cs)
->                                            READ_ONCE(cs->prs_err)
->                                              <-- sees wrong error reason
->    WRITE_ONCE(cs->prs_err, prs_err)
-> 
-> cpuset_partition_show() reads cs->partition_root_state and cs->prs_err
-> without cpuset_mutex or callback_lock.  During the sleepable walk, or
-> when a child partition notification wakes userspace, a reader can see
-> the wrong error reason before the final WRITE_ONCE() restores it.
-> 
-> Skipping the prs_err overwrite for cs in update_cpumasks_hier() would
-> avoid exposing the clobbered value.
-> 
-
-This is an existing issue, not introduced by this patch. For a remote
-partition, update_sibling_cpumasks() walks the children of top_cpuset
-to update the siblings. It only skips cs when cs is a direct child of
-top_cpuset, so for a deeper remote partition the walk descends through
-its ancestor and reaches cs, whose remote_partition flag has already
-been cleared. update_cpumasks_hier() then overwrites cs->prs_err with
-PERR_NOTPART or PERR_INVPARENT. The baseline remote_partition_disable()
-does the same walk, and update_prstate() restores prs_err afterwards,
-so the same window exists there.
-
-The final value is correct, and only the error reason shown in the
-window may be stale. I don't see a clean way to avoid it in this
-series, as update_cpumasks_hier() does not know which cpuset started
-the disablement.
-
-In a follow-up series, which will be sent after this series is merged,
-I plan to stop using update_sibling_cpumasks() to update sibling
-partitions. The walk will then no longer reach cs, and this issue
-will go away.
-
--- 
-Best regards
-Ridong
-
+PiA+IGRpZmYgLS1naXQgYS9kcml2ZXJzL25ldC9ldGhlcm5ldC9mcmVlc2NhbGUvZW5ldGMvbnRt
+cC5jDQo+IGIvZHJpdmVycy9uZXQvZXRoZXJuZXQvZnJlZXNjYWxlL2VuZXRjL250bXAuYw0KPiA+
+IGluZGV4IDRlM2FhNDFhZTgyNmUuLjVkOGFkOTE3ODI1MTQgMTAwNjQ0DQo+ID4gLS0tIGEvZHJp
+dmVycy9uZXQvZXRoZXJuZXQvZnJlZXNjYWxlL2VuZXRjL250bXAuYw0KPiA+ICsrKyBiL2RyaXZl
+cnMvbmV0L2V0aGVybmV0L2ZyZWVzY2FsZS9lbmV0Yy9udG1wLmMNCj4gDQo+IFsgLi4uIF0NCj4g
+DQo+ID4gQEAgLTEwMDMsODIgKzEwNDQsMjcgQEANCj4gRVhQT1JUX1NZTUJPTF9HUEwobnRtcF9t
+YWZ0X2RlbGV0ZV9lbnRyeSk7DQo+ID4gIGludCBudG1wX3Jzc3RfdXBkYXRlX2VudHJ5KHN0cnVj
+dCBudG1wX3VzZXIgKnVzZXIsIGNvbnN0IHUzMiAqdGFibGUsDQo+ID4gIAkJCSAgIGludCBjb3Vu
+dCkNCj4gPiAgew0KPiANCj4gWyAuLi4gXQ0KPiANCj4gPiArCXJldHVybiBudG1wX3VwZGF0ZV9l
+bnRyeV9ieV9pZCh1c2VyLCBOVE1QX1JTU1RfSUQsIDAsICh2b2lkDQo+ICopdGFibGUsDQo+ID4g
+KwkJCQkgICAgICAgTlRNUF9HRU5fVUFfQ0ZHRVUgfA0KPiBOVE1QX0dFTl9VQV9TVFNFVSwNCj4g
+PiArCQkJCSAgICAgICAwKTsNCj4gDQo+IFtTZXZlcml0eTogTG93XQ0KPiBEb2VzIGNhc3Rpbmcg
+dGFibGUgdG8gKHZvaWQgKikgdW5uZWNlc3NhcmlseSBkaXNjYXJkIHRoZSBjb25zdCBxdWFsaWZp
+ZXI/DQo+IG50bXBfdXBkYXRlX2VudHJ5X2J5X2lkKCkgdGFrZXMgY29uc3Qgdm9pZCAqZW50cnks
+IHNvIHRoaXMgY2FzdCB0cmlnZ2Vycw0KPiBhIC1XY2FzdC1xdWFsIHdhcm5pbmcgKGZvciBleGFt
+cGxlIHVuZGVyIG1ha2UgVz0zKSBhbmQgY2FuIGJlIGRyb3BwZWQuDQo+DQogDQpXaWxsIGZpeCBp
+dCBpbiBuZXh0IHZlcnNpb24NCg0K
