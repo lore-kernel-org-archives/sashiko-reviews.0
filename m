@@ -1,93 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799293;
-	b=npf9ia9oOFhuV7ALcY7jtLYQASfpdcyicZ2IbuTbyU2iKO/+pH1hJXGikSZhJG3QhNE1
-	 zWsdC77O03r8H/mEh2PTPYwMC3YhO+KFYH5+dJrot5xqT2LYif+lY7OpGjbm2WLe4KPan
-	 PMfvZY2HUZdqY7amXv5rRGB4/lQRrrIEYBR+Z50BTX4pc0FzFMBR5+Gdc/imz7ylLs3FJ
-	 d2j6BytS+1rEKmgzkl6Fcyv/C+zhaa3ne7vpTmghv5/wtKnSS3Qgo67hzXU+mgZ3bxiiJ
-	 chDVSt2SamxLz87UYAFS3NDH//2qoI2lrIrn9Mn69zECK2VvCEb5ZXZfyH9XARb6CWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799293;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:Autocrypt:
-	 In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Language:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/36DKAdS/2QFuzxDVTAQkQf8pms6EWCFmIHwZGffnTw=;
-	b=C9RYkPew6Qlr4AFgR49EcfEOHM2X71nRgFKu354dNSCBrP05v+cCiAQxlXOpFWpL0kdY
-	 WeMIt/QOCfpFTHQ1M62PO625YzBhVnPeI3A4vO1j3MygGJMZXznHU4XKfaZYnjEeM6l9z
-	 A2DYviRHUO8kMeu7XC1ujEuOxneJZ3CEZmRFQNP2XiYsoZCGYxY9aMRWQkUYijgtImSPb
-	 1F7sFgPW5XvYRtorJpRSlIUcHj5zJ5t8j0esn0EZ/sdldgtMfYTQaYrATzSpc3ueW0Sj2
-	 evGTG4o9phalRY3pQyyLlhsKqg8xDfmGdcqw1wnN6SvJXOy7jhoTEWDqg/sNzpelFZg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bvTTpuun;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796799389;
+	b=EQ1AHHO3UYCgo6QMjGuWJQ3rxNZOp1yXcPGO4fh/wSUF3ucjOQkwOakPW1s1ZTce3S1y
+	 QlRpSZDCXc5FQva51uRUR0zlpqruOoDDCwRnM7gE23p5cZveWPxEmexMAlgGqxiWw82uP
+	 Bkp/504jq58b71mtQOK+G4Befqb7GPqUXFRsYggjXv1DUn02zhJqLhu9eYGL3fQbxZExJ
+	 KQPOZOoSlmxFi0VZwuFPke2PZkaPldFmPSgsWp2oAEBN6zE6bL3aYPfDFhqMJzxO8UTVp
+	 K5JnyPakJiYv5j8P1Y37NLsuEykvrdrHrGO1irVqsdFpxZCpAIPiAQWaHPSFycpRSvw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=IyeFRzg53inALHfBmS3zOSagg+hWunS5EHqr69T31/c=;
+	b=4Tkk5TK0UZa+Put4/7/IEaPjDvmWJPkHm2HfPSO/HTbB92tGBCwyP5OEr1rZggAdzJZP
+	 QHBKZ8Nt5ET+rRWy5mv/o37SUlBQQmkySDpC9k2J+U8N9PToFysZUITLUrTHTwpmOlW65
+	 NmsjFCDifWqGHuoZLs9CYPLNHMsZJPSu4Ut4ZRgTz+jIPdLvC0tEIzwsfhH18OEQ1f4ns
+	 Ien5dpPp58T9XQ/3pQhgfugLwZcsCEyR2x7FM9MiLp8VY1kxxlfxrRtcXZUli4+MpcQ6N
+	 OCuEZBZLpdPeSGb0efV0RAPDi2lqQQIbsnTIUyzXwr7Zp7uEajdhqQZSZwAJIfnhQuA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NXpGqyDE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A04606A31D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 06:54:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02A04606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 287F7606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 06:56:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 287F7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bvTTpuun
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796799292;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=/36DKAdS/2QFuzxDVTAQkQf8pms6EWCFmIHwZGffnTw=;
-	b=bvTTpuunuOj1Ccj/Yt2L0X7EDYPdkwE6qnvkB9UrBIbP4qhMFEp/U3/TrJGx1k5h33AOBL
-	aQkU1OxdenWmB5ZqMincsto2xs1ltmPECTV5c/kjzreHQiW0MoMIel9Gsium6zyCeUE78N
-	y2RhpZkQ3IsWcfHX+RpV0hy7n/oSLh4=
-X-MC-Rep: binary re single
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-629-IcQJgkFDNPmylrRtoxc5BA-1; Wed, 9 Dec 2026 06:54:48 +0000
-X-MC-Unique: IcQJgkFDNPmylrRtoxc5BA-1
-X-Mimecast-MFC-AGG-ID: IcQJgkFDNPmylrRtoxc5BA_1796799287
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4c6ed3aad4cso190409f8f.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 22:54:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NXpGqyDE
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b01cbdd3c5so4304771fa.2
+        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 22:56:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796799386; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PFT5kzykatP6c71e/A4NFudtKTN/nrtM2L+W9QqvvTMPG/FGWGtaXzhyYp8WK4m7B3
+         anoJkOS9XFHuU1qYnb+qnOTL6Yh9Ng3gR3NrDc6LW4DuVDjxwITsdHZ4BXbSwRe7b9qb
+         LyXQBd6PwEElmRH1wbQoGcu9lavrUcYnRvRXmg8YpwBT/Z6oW5UL5upVzhdyLWH33i2P
+         QgywJZyfDmGj8z4Qh9S4zL8h/FNqamX/KGCO//8i9pUuCicS3VhL9ADkSU/DbmbeJhK9
+         dzHZXPJRpOr6KnFVG2n1vV/cpOV0h0m/XBKa7hNQo7pkztV7Iqs9XdwCNmfua/6AaFPm
+         MGXg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=IyeFRzg53inALHfBmS3zOSagg+hWunS5EHqr69T31/c=;
+        fh=2uwjezdKYD4IG9SpDBRoZEISQzmsPlB6HNGNppYMrnY=;
+        b=cfCrKRyg451XvEs6xKb1tEfapwXcP6ZX6VDhVRtyxkpsyPEm6SMoyHjjoyktN/H/bt
+         71b4Wp2LPQE1MH2xQ6KjW1/XD9Kwmy6YgC4v8aZ93+F9OpMRcb/v5UkJQ1ftDxtMXpUi
+         NCwe3eQ80AhzRCVf28I14r6A2nbHBQDyDaxdJ8uu4L0++puT34g9sDuwUyTuHg7C47v+
+         E/PJOjXwmjs7lWB/kJTDTtkEoad8X6k7wJXTTrCvKd5dAD49cbuGw/qN6TBub3z9/b97
+         xpK0d9hrEyJPTpAxl1lym2nsH2obFNeuXg1Y/KSQf2gZI5aOCHWH1PUyaKm7xnPhovpN
+         KE1g==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796799386; x=1797404186; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IyeFRzg53inALHfBmS3zOSagg+hWunS5EHqr69T31/c=;
+        b=NXpGqyDEFpBLKSTVXjj2iaHtMFcB4i1UNEdBgM+KQEDWCu8qCEwvubVxFalZ/updxy
+         RcfjMsP4fsqEabeEHDKyvY5qvsgubX1K5eMwMzuASs6pbKjrv80dydNZULxjFYPFnoPI
+         fxpt7e3UYwxMWKX6zKtaM51i5SjLA0kGlCpeNBgkU/4bJXkT5EwqPrX5xDvU3LpKPnMM
+         LdIkSm+J5icEyNddiw/PBDx5/0lSWUYXRjafXfGvW+hj/71Jgcd1al/u2ugABzruJbBm
+         7sxvtLg3vBNgjHt2HsoIkpvS5Vc1BNK+hdJiom53lgtoG48907FCGEICdZnASDqnP/9X
+         2LiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796799287; x=1797404087;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/36DKAdS/2QFuzxDVTAQkQf8pms6EWCFmIHwZGffnTw=;
-        b=N5vUVGKrX93m1PO7hbg980daLKHWY0DJ52zVEawMouJqoKxAQbpgAVVJxm/7L6j3Yo
-         DSG135CDwkkH3RXB6dZZnE0IxDWR6r+7MOdTyHv1pw271LdQrJWSnsC4R8qfBqlqF+ig
-         1TeL7aaOS6/N9Nv71TEsrAo9xUeEosRtQJxqkfZuXVoaXvuzhstWE4zpZ7n4tVnv9Iy3
-         ooH3BqvjASuBXAiYtR4bGcZUuhKt0Q818UjLk6UMbKkPcyCAQsa5P3iF2MJvLQuexcFc
-         sQarjCUI5Be6xyLLzIAZmNTGYI4r0xtaAXQL8QZMzSQ1a6EJxgXWDXzkSK1PHQjpG6pZ
-         gZQA==
-X-Gm-Message-State: AB4q+uEAQrAIk3PzJW3nFLMbhulM5lKFAXHgWVL3oMk8gCuJyxMrUBf7
-	KMujDp4gNWImMEohWu24qbWWvj/gQK3QZg9wMjqsk2r8EVaBQ3eB8z999TSf60Xl2MfIEh8jmdS
-	+9UkPQAZWWnY4k/VwgvXmwkh1iUbnehqKnAvX+npzksv/xoDvG0OBXtB1SAx3oh/BvA4olw==
-X-Gm-Gg: AZFdTZeyKlEOREz0eJ+NY9uUZxfsduXOxjJa5S/MfkdtOe9073gwz2+2bJPecILgq48
-	YvYLWuFCAFhWZgc/C00gHhz3oGHIdq8hWVw4IgUvtnpFOroICfgmuhOEWuyqHTZhtvjrmiqhls+
-	2IObc8PPoKLpGlt4QUS9Qwczb5UnsINALcnT7TT3YY5KREBg3xlqSxOblnasAp2olMe4z9uS8IS
-	4Cc7UZwGWF2yne/WZT5VyNgp97Yy7bHGxmMXFNZjJ3TEgTc2zyahcK/wss4Lg2M8q+sGpCEo35s
-	gR/yWkZi7WlrY3nyj/URitaV9pMUxl97otS2tLm2gn0DIjvaPqMQgQ/0vJF/jXiztW+Umv0UgYF
-	BbRgUXxjl7H+ylXYjR5+t98N9tSXBESBr4vqhLrlBiV9P
-X-Received: by 2002:a05:6000:2b8e:b0:4ce:53bf:f78b with SMTP id ffacd0b85a97d-4e03fba2dc5mr1967024f8f.4.1796799286915;
-        Tue, 08 Dec 2026 22:54:46 -0800 (PST)
-X-Received: by 2002:a05:6000:2b8e:b0:4ce:53bf:f78b with SMTP id ffacd0b85a97d-4e03fba2dc5mr1967001f8f.4.1796799286553;
-        Tue, 08 Dec 2026 22:54:46 -0800 (PST)
-Received: from [192.168.0.9] ([47.64.115.217])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca73ffsm4304803f8f.7.2026.12.08.22.54.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 22:54:46 -0800 (PST)
-Message-ID: <c3ca5d41-d25f-4a61-903c-7060ceaf6a79@redhat.com>
-Date: Wed, 9 Dec 2026 07:54:45 +0100
+        d=1e100.net; s=20260707; t=1796799386; x=1797404186;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IyeFRzg53inALHfBmS3zOSagg+hWunS5EHqr69T31/c=;
+        b=TS1ogPxtszQ/XJMjudiQSjQTNC3je8iep0r67CN6nBPPMDoP1i2paU+fKmNpm8Um+8
+         8JT2t9v9gXQOUtcjOz1ZssmnXkLwYdegyI97b04pSZZ98e5JFKIN1VDWEpARAPlVcCCQ
+         se/1rmIA3XUKzrHO2WPG62Cb3tlOP4UwyEW7QanXay0Kh5vSxK+t8UtHokgQ7yJ8V9CM
+         bhemeqp1tgyJlGx+ssnla25IrNJdR0YvbDwaVBRJtAISgMtbJjxvkJVGSDcTFROcoVF3
+         mDHCNE6yUuN2A8WyxJOqLl/2/TPp8EJpuBGA5UrMh9zMDVf7senB8v+56OMmqfYE5Brh
+         LCPA==
+X-Gm-Message-State: AB4q+uHq9cKuY1DE/67uWGJnvJsswqowVLZSOzX0lP+yYteF/Q1MKX1h
+	vDDz7RODE/cTdNYUnNwsuTxmX/W/VtC1X90NmUjAt9Gv2iAv3apRcRvA3l5fpATPQ8obJ/kirPO
+	sBKehZjCyEU4v+KFV9LBwbHrlo2sPm9qm1GsLvthNag==
+X-Gm-Gg: AZFdTZd0yxPYt0553npjhibt0F9gJSdYH5rdT/Q1CKDOaEl6RkMbeeILlkGAw4KINfj
+	S2NLoVYRExADNNWCrdqya+euuNuqq5Oiya3L538LWVvZxne+HliQm41O6kUaF3Doj9LrQ8Wv6mx
+	F9pgOlh2M5EX/5EUeoW0drb8EjYake7ug5ZrMhes24Z0KkT/3Fkl5coktmEm/wn60RZ+8K/l4q1
+	LuG95BIjQ3lT1ncYPwXGI9tnRV7GmVMc3Pw1wOfWo8MCMQGJSQ+wkGqtAeDvNJvXjFWZSPHEBgu
+	wDOX6SeLBjaThBgYSsc1vfQ1uXLRX7hrCy0ViKB2BKhSUhIGW96GIsk5OFc0OJ50pzlwVJZqKhU
+	kiQNKJL0rEhs19sa7ts5y77wSBj+yx6nMLFAP5eSVA/UXGQeWog==
+X-Received: by 2002:a05:651c:a323:b0:3ac:f258:6199 with SMTP id
+ 38308e7fff4ca-3b0447e247fmr4073061fa.22.1796799386054; Tue, 08 Dec 2026
+ 22:56:26 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -97,142 +103,95 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/4] crypto: fips - Add back the lost key length check
- to the hmac(sha1) algorithm
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, Herbert Xu
- <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org,
- "David S. Miller" <davem@davemloft.net>
-References: <20261203093316.97847-1-thuth@redhat.com>
- <20261203093316.97847-3-thuth@redhat.com> <sashiko-outbox-247502@kernel.org>
- <bee89fd0-c158-4c5f-ae2d-6c32fa2b51f8@redhat.com>
- <20261208182708.GA2884396@google.com>
-From: Thomas Huth <thuth@redhat.com>
-Autocrypt: addr=thuth@redhat.com; keydata=
- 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
-In-Reply-To: <20261208182708.GA2884396@google.com>
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: TShpARoENMjxSQ4kUYrX45_7Pqp2NzGUlU8ul3OCeJU_1796799287
-X-Mimecast-Originator: redhat.com
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261207141250.120253-1-diangangli@gmail.com> <20261207141250.120253-3-diangangli@gmail.com>
+ <sashiko-outbox-254278@kernel.org>
+In-Reply-To: <sashiko-outbox-254278@kernel.org>
+From: Li Diangang <diangangli@gmail.com>
+Date: Wed, 9 Dec 2026 14:56:14 +0800
+X-Gm-Features: Aa3M54q0P-_B7ZEAiycvZ7Yb46GeC8oL3Tnm4-QCeIkVgVN6DxJ6N9H_YgTYh-w
+Message-ID: <CADPgJOt-CrCzoNa0O1Lfe4GVhTevK=ocuAjg=wDL=C2xFsojEg@mail.gmail.com>
+Subject: Re: [PATCH 2/2] ext4: use wakeup_flusher_threads_bdi() in ext4_nonda_switch()
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org, tytso@mit.edu, 
+	Diangang Li <lidiangang@bytedance.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Am 08.12.26 um 19:27 schrieb Eric Biggers:
-> On Tue, Dec 08, 2026 at 10:51:13AM +0100, Thomas Huth wrote:
->> Am 03.12.26 um 10:50 schrieb sashiko-bot@kernel.org:
->>> Thank you for your contribution! Sashiko AI review found 1 potential
->>> issue to consider:
->>> - [Medium] crypto: per-driver FIPS check in crypto_hmac_sha1_setkey()
->>>     skips HW drivers
->>> --
->>>
->>> commit d6b7b3a077cba610436db798132876d0dbc2035d
->>> Author: Thomas Huth <thuth@redhat.com>
->>>
->>> crypto: fips - Add back the lost key length check to the hmac(sha1) algorithm
->>>
->>> This commit adds a FIPS minimum key length check to
->>> crypto_hmac_sha1_setkey() so hmac-sha1-lib rejects keys shorter than
->>> 112 bits in FIPS mode.
->>>
->>>> diff --git a/crypto/sha1.c b/crypto/sha1.c
->>>> index 4fbf61cf03709..83eb405f011f0 100644
->>>> --- a/crypto/sha1.c
->>>> +++ b/crypto/sha1.c
->>>
->>> [ ... ]
->>>
->>>> @@ -122,6 +123,9 @@ static int crypto_sha1_import_core(struct shash_desc *desc, const void *in)
->>>>    static int crypto_hmac_sha1_setkey(struct crypto_shash *tfm,
->>>>    				   const u8 *raw_key, unsigned int keylen)
->>>>    {
->>>> +	if (fips_hmac_keylen_disallowed(keylen))
->>>> +		return -EINVAL;
->>>> +
->>>>    	hmac_sha1_preparekey(HMAC_SHA1_KEY(tfm), raw_key, keylen);
->>>>    	return 0;
->>>>    }
->>>
->>> [Severity: Medium]
->>> Does enforcing fips_hmac_keylen_disallowed() only in
->>> crypto_hmac_sha1_setkey() break hardware hmac(sha1) drivers under
->>> CONFIG_CRYPTO_SELFTESTS_FULL with fips=1?
->>>
->>> In FIPS mode, generate_random_hash_testvec() fuzzes keys of 1..80 bytes
->>> against hmac-sha1-lib, which now returns -EINVAL for keys under 14 bytes.
->>> Hardware drivers without CRYPTO_ALG_NEED_FALLBACK (e.g., caamhash.c) accept
->>> those keys, causing test_ahash_vec_cfg() to fail and alg_test() to panic.
->>
->> As far as I can see, my patches restore the behavior that we had in kernels
->> before 6.17, so this problem should have been there in the past already,
->> shouldn't it? If so, I wonder why nobody has reported this problem in the
->> past?
-> 
-> It apparently required booting the kernel with fips=1, loading a
-> hardware offload driver implementing a HMAC algorithm, *and* having
-> CONFIG_CRYPTO_SELFTESTS_FULL=y in the kconfig.  fips=1 and hardware
-> offload drivers are each their own niches, and each of those niches
-> tends not to bother enabling the full self-tests.  Some of the offload
-> drivers are not even tested or used at all.  So the intersection of all
-> those is quite tiny.
-> 
->>> Higher-priority hardware hmac(sha1) drivers also continue to accept short
->>> keys at runtime in FIPS mode.  Enforcing fips_hmac_keylen_disallowed()
->>> centrally in crypto_shash_setkey() and crypto_ahash_setkey() for hmac(...)
->>> algorithms would cover software, library, and hardware drivers uniformly.
->> Herbert, Eric, what do you think of this suggestion? Shall I also prepare a
->> patch that checks the key length in the generic crypto_shash_setkey() and
->> crypto_ahash_setkey() functions? Or should we check the key length in the
->> hardware drivers instead?
-> 
-> If your FIPS lab is fine with this patchset, let's just go with this
-> patchset for now.  It at least avoids adding even more overhead to
-> crypto_shash for algorithms that don't need it.
-Ok, then let's keep this patch set as it currently is. If someone runs into 
-the described scenario, we can still add more patches on top later.
+On Mon, 7 Dec 2026 at 22:46, <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] ext4: ext4_nonda_switch() widens writeback from superblock to
+>   shared bdi
+> --
+>
+> commit e5c32757866a933623c58ccc872c20024897572d
+> Author: Diangang Li <lidiangang@bytedance.com>
+>
+> ext4: use wakeup_flusher_threads_bdi() in ext4_nonda_switch()
+>
+> This commit replaces try_to_writeback_inodes_sb() with
+> wakeup_flusher_threads_bdi() in ext4_nonda_switch() so low-space
+> writeback is kicked asynchronously without blocking or taking s_umount.
+>
+> > diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
+> > index 07a62d8569d31..76822cb159b9a 100644
+> > --- a/fs/ext4/inode.c
+> > +++ b/fs/ext4/inode.c
+> > @@ -3323,7 +3323,7 @@ int ext4_nonda_switch(struct super_block *sb)
+> >        * Start pushing delalloc when 1/2 of free blocks are dirty.
+> >        */
+> >       if (dirty_clusters && (free_clusters < 2 * dirty_clusters))
+> > -             try_to_writeback_inodes_sb(sb, WB_REASON_FS_FREE_SPACE);
+> > +             wakeup_flusher_threads_bdi(sb->s_bdi, WB_REASON_FS_FREE_S=
+PACE);
+>
+> [Severity: Medium]
+> Does switching to wakeup_flusher_threads_bdi() widen writeback from this
+> superblock to every partition sharing the same physical disk?
+>
+> All partitions on a disk share one backing_dev_info via setup_bdev_super(=
+),
+> and wakeup_flusher_threads_bdi() sets WB_start_all on every dirty wb on
+> sb->s_bdi.  wb_check_start_all() then runs writeback with work.sb =3D=3D =
+NULL,
+> so writeback_sb_inodes() no longer skips inodes from other superblocks.
+>
+> On a multi-partition disk, buffered writes on a nearly full ext4 partitio=
+n
+> force immediate writeback on healthy sibling partitions across all cgroup
+> wbs, defeating delayed allocation and write coalescing while delaying
+> delalloc reclamation on the low-space partition.
+>
 
-  Thanks,
-   Thomas
+Yes, on a partitioned disk this will also kick WB_SYNC_NONE writeback on
+sibling partitions sharing sb->s_bdi.
 
+Since commit 3c4d716538f3 ("writeback: queue work on stack in
+writeback_inodes_sb"), fs-writeback assumes any work with work.sb !=3D
+NULL has s_umount held by a synchronous waiter. Doing async per-sb
+untagged writeback would need per-sb in-flight deduplication, passive sb
+pinning, and super_trylock_shared() handling in wb_writeback() just for
+ext4_nonda_switch(). Given this only triggers when free_clusters < 2 *
+dirty_clusters, flushing dirty pages on the same disk early doesn't seem
+worth complicating fs-writeback superblock lifetime rules.
+
+> Because wb_check_start_all() also leaves for_background and for_kupdate
+> unset, wb_writeback() does not yield to queued wb->work_list items such
+> as sync_inodes_sb(), and continued writes keep re-arming WB_start_all.
+>
+
+try_to_writeback_inodes_sb() -> __writeback_inodes_sb_nr() also leaves
+for_background and for_kupdate unset, and additionally sets
+tagged_writepages =3D 1 (write_chunk =3D LONG_MAX).
+
+Re-arming WB_start_all cannot starve wb->work_list either: WB_start_all
+is only cleared after wb_writeback() returns, and wb_workfn() ->
+wb_do_writeback() always drains wb->work_list before checking
+wb_check_start_all() again.
+
+So I'd prefer to keep this simple.
+
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207141250.12=
+0253-1-diangangli@gmail.com?part=3D2
