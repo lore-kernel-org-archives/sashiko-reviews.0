@@ -1,73 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849035;
-	b=5A4w+pW1m9vlVtFMyCvkjivctI7qAs8WUe/q28GaGDzCCmPiQ1NH9fXxDjNxbaYPcxAi
-	 BcWQa7Zx3nyrBc/u6Ks1T1rUUNlSpGcEe2TdYA5lm/NntDXJUOhNLAZSod+0ysQgZjgv1
-	 QuPq3I8RfvJZ0r0wKxqECNVQ09H2gn9k7lW3rLzeh7PDttX10QEubp4gNCZwgAKQ41m4W
-	 Bkfq+45j80dETlpFPVbenf6+otlOwxQyxGSrv/4OXmwk/TiwNjlFWTpRVvBYWI6yu/3c4
-	 njYFjZNyd1eNJlLIOfU774nmcF7LYUxpDrz9td2J8lDNZpv+BTJd/PlUI/Dwf3rnfiw==
+	t=1796849948;
+	b=Tu2kFhLQBupYxcFJyGRdzhc3xYcYkRzecVO51zT508PQZMOLco9yOtWPWxyeNb45Zqbu
+	 0ipYFj/LTyGBmTciEfgOr3I7wtkYl6DjgRMiFlgKeh0vQLlIijxlKYVsBNpbRYv3OZsti
+	 Iedwnd+BawnpzwtV9rOO19AdgyELKhoB6hIrcYFe2JY4R7wdetRwNbZ2510q7lPNEKBNO
+	 lg6A0NDIXYU6N0v+eMJ0cFM0/C3b+ePdR+lnazXS7MXU7w97RFywbMq/LfUirlqpvg1EE
+	 R43niFybDPjSYOzRdnlXYB6B9Zk0qYgvqFkBsiN9JbNgVanW/Ca9OPI9PeiIgAOzXPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849035;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=7nYDIqenWS2/sUWcUfl4YCGuAIiCzbpkumT8ZYXkyWo=;
-	b=zrFvPlITQeYg0mKADY7d/Y5lZBOUMH/31D9BrbwilUaSzMlkF64Whd1/WK5kf88+4UbE
-	 gL0TpLFgxjVbIYfV9YrjENzgduDU0mXVkjCm7RbHTORkELa+8YpIk4sTvQjxcSFMa46Ou
-	 JZvtFVnQ6iMRl4LajKhx5Yv+jBgGYXN0VR2jNL9HgwLsxikSoiWyzO2KotYYX1WZvsXue
-	 NIliql/1gopNYaAliZbkwr2mt/tgwCD/DMAPETfGI8XbuBpUIeItdHRx7HWrBc32ZzP93
-	 Rp6TSInmWDMGdo9JFKcPKH8pDgwHyyZEBLQEjCgQrw5YAV/X8jrcnPnfBgaZQjFn9Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849948;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=3c5pTjAClfsoeBzEGQW/TR08Yc8vtjg9AYXbCzXH80U=;
+	b=cphtTozsPINE280OMscmuUJTGh4sdDGl0nQQNsqjTBgYdMcR+XWAnbXhvBam8MyQotq2
+	 ziNVgkSSsa4u4hncDcyCa7C9f4mc+Ap66oFDh/sBuncw8ADbUUeTFJAmrJCQSbTFS8o9G
+	 d/Z9JKbCCH7+NYt9w4J9iLqSnZCvfyIFlsF6Y5dXns6oun3XOZ9YtYzsxASYF5x4b9tX5
+	 cHTZCyafFT5OCan6mBIkJzLAUcI12egXoEIBuuUDWAGJtVaC3KmcEMDa7J7SfrSU+tivb
+	 Vg//hLyNNmbNGPQYoQwTZnz3j63HOApMOmH1ClSW1WbV0UIS78DjXsSpci4p4zWHa8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGAFPD0F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQeexX6W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25142606A323
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 20:43:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E02D606A31A;
+	Wed,  9 Dec 2026 20:59:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TGAFPD0F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A61C31F0092B;
-	Wed,  9 Dec 2026 20:43:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQeexX6W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90E581F0092B;
+	Wed,  9 Dec 2026 20:59:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796849034;
-	bh=7nYDIqenWS2/sUWcUfl4YCGuAIiCzbpkumT8ZYXkyWo=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=TGAFPD0FXtXUgXGN8bX8KerFbVaF29FEgaaRSxbyJ1LYD18tbmm4tYzF4njUlWryk
-	 U490WnTMYArdZFXEj3ynru3Upor/VnwLJ+uq9hRzygjH9EtGb8UwJC7kgcChqYSaDQ
-	 No98NYKBsYNvYWlmZi3uo9ITn/ciobJpe81wahMXLutRWk0gmz3cqHAR7x3EWJ03Bi
-	 s7gZ1/WH6d1QvlPTSbMkjYvav4bZy/p49GQbVGCR04c7nQKhJYc//qp3GZpwcM9cb8
-	 C5zrgAJzCJ8uzJzs1NBBoejlb6lVC0aKHAoiILdbM6Em3uDaOcForti/GP2BVehGXZ
-	 CnhCDPbHW4zIg==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id E9520780043;
-	Wed,  9 Dec 2026 15:43:53 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 15:43:53 -0500
-X-ME-Sender: <xms:ib0Za7kMkBKNErNsRiKPCkZXcoksbTZzFcsJ4SgVWStpqsCUxJZK5w>
-    <xme:ib0Za5p03laL9ktlhkS2k_2sfDTdAG9TNCxA79WlI9KxW5umJBioCKCsGgs2Nezt_
-    Jiwjn4kxdEXPpsGu-H691VHTOpw3GJLTM4ZDLT_2PAtboI7WzGxf74-AA>
-X-ME-Proxy-Cause: dmFkZTFwDvz4vrRk4LUbBNktqqvH/ZjO6/xseSxGxntVRPFT6jnGrupsbMDB9JVwn49UkB
-    wqTqYyhtqKcf+M9EFevL18OjjIvxdHwPn+cW/q2Jt0M0U8+ny/gzA7l8bD14h5ysRgBLAC
-    cqdLreUBIcDz2nA3eBlZKVBROnt7zQ0EW5O3Ie3o7UI5usyqjS4PcV2j7xEvVY6QUvmrfO
-    hOFPNW3IS6/3CxgAFDQGi4haZon3IHft3boytgBcCBSZ1HX9jplxig1wsqPKy7LXKO+msj
-    97N7Nhuy1lR9oVb6K+QrwuVQY4KCz9otyX5Uceu+0WDV/0kBx72Xpcko3jUmxAoDQp+3Jr
-    F6Fi4xpGYg6oRxQmQRuz99yzrH/sl3Gg7cNYihT7AELmhPiuIOIae8AQglF7oH84z5ONBg
-    XxelJadDBWx4oVEODsrRTg5a3sOo7MtRXC7sMVXOfgmMsV18exdWYyvO0ai9ASo4Lp4clh
-    6JLbuxCj53jwaKqNvhKmkH/193Q8UcXMwKo3IvgwZbwy2ngDvvpv2zoX11H71YzB1HNKQC
-    dWiiBGDDEMYgO1gX2NzS9oG0T+S1xQsYtjb8BkS811kEnfrBPFIcW09eXurgzLcwFqNViH
-    YdUvhiaGEdph8cwZR7S1P3XaRMsHNW9bxo+tBfKkVDzPr2inabcgnwvZdT7Q
-X-ME-Proxy: <xmx:ib0Za462wV0fK7K2194VFYczc905fz9NMNSn6vEpij0S15kyPao_nw>
-    <xmx:ib0Za9mP11u9G1gKhXNUREFZHIePahqyk5IIJ8JkkPTcu-p3XjI1AQ>
-    <xmx:ib0ZaxSQ1NjdEzt50VgOrYX379rEFqZ-yN6rz1-FboCd4UNvLQHMgg>
-    <xmx:ib0Za0HAUFqmfcDNZNgULAFjzYcz4Tbxj2eJq8KXw0xsRdRWJp3DWA>
-    <xmx:ib0Za-EQfgFhWnR-l0735AZ41BshaLKHYaDstBNgd5rDyKBXn3Ycup_H>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id AC4EAF60088; Wed,  9 Dec 2026 15:43:53 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796849947;
+	bh=3c5pTjAClfsoeBzEGQW/TR08Yc8vtjg9AYXbCzXH80U=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=DQeexX6WtVm2cct9rdC3lZouNrbaWYMNSWNVPZyPRjk/jsHVqJxxBZ25/Cw4xklce
+	 5Uy3xgeqR+a8Oi5y24SX2nmJmQxgU4Pkxj6UD3j+ORdbmtCrEb9M8LmROeiC1rCt+u
+	 +sdKChEFfcAPOZ4z/R1F1qIz9pBPBf1aZY0n1kzp27KrVaqbUh63kqY7SFaadLdWoX
+	 p0fvHZrfmKvtNFK1vu/sbaChF9RIsA/RFIGxi87jBCHTAUj5o6Q/toAh2iRzw1VLbG
+	 2wf64mobJzy+bPMp6gX580eFeGkWMTf9NMCAbAiS465p9sBiooHqIoQolmIrRFnx31
+	 6V1jU5wOrArzA==
+From: Mark Brown <broonie@kernel.org>
+To: linux-sound@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Jaroslav Kysela <perex@perex.cz>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Sugar Zhang <sugar.zhang@rock-chips.com>, Takashi Iwai <tiwai@suse.com>, 
+ Markus Elfring <Markus.Elfring@web.de>
+Cc: sashiko-reviews@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>, 
+ kernel-janitors@vger.kernel.org, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>, 
+ Christophe Jaillet <christophe.jaillet@wanadoo.fr>, 
+ Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>, 
+ Michal Simek <michal.simek@amd.com>
+In-Reply-To: <920dbb55-2d41-4e12-b5a5-da3bef89020e@web.de>
+References: <920dbb55-2d41-4e12-b5a5-da3bef89020e@web.de>
+Subject: Re: [PATCH v3] ASoC: rockchip: pdm: Use devm_clk_get_enabled() in
+ rockchip_pdm_probe()
+Message-Id: <179683884670.65207.9312921433740578437.b4-ty@b4>
+Date: Wed, 09 Dec 2026 17:54:06 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,32 +69,46 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ARGbHQpDctHN
-Date: Wed, 09 Dec 2026 15:43:33 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: rostedt@goodmis.org, mhiramat@kernel.org,
- linux-trace-kernel@vger.kernel.org, bpf@vger.kernel.org
-Message-Id: <1796848784.1.25931.0@kernel.org>
-In-Reply-To: <sashiko-outbox-259578@kernel.org>
-References: <20261208213303.15984-1-mason@kernel.org>
- <20261208213303.15984-2-mason@kernel.org> <sashiko-outbox-259578@kernel.org>
-Subject: Re: [PATCH v3 1/2] fprobe: Use unique IDs to tell fprobes apart
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1162; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=QJNLP0Ck1qtVw5YX3HSQmCaNNc01L6sHq5LS6COnq1A=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlD4r5TW8O6xf3/f7z9ckr9yev1uO9l/bwWNG/ri1/b
+ V23X5ZR6ihlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEUpoZ/kd0TutfZ+C6QOK3
+ taaEerL5qTyBCb7xxhdYr0nFNL5q2sfIcI1voo7XwVmaMhvf3i//29cx+ff+xI1y8zuVXriXu9r
+ c5QAA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, Dec 9, 2026, at 3:02 PM, sashiko-bot@kernel.org wrote:
-> Can these u64 pointer casts perform unaligned 8-byte accesses on 32-bit
-> architectures?
-[ ... ]
-> On strict-alignment 32-bit builds, this triggers CONFIG_UBSAN_ALIGNMENT
-> warnings on fprobe entry and return and risks alignment faults.
+On Wed, 09 Dec 2026 12:23:30 +0100, Markus Elfring wrote:
+> ASoC: rockchip: pdm: Use devm_clk_get_enabled() in rockchip_pdm_probe()
 
-It can't fault.  32-bit riscv, powerpc and loongarch access a u64 as two 32-bit
-words, and the shadow stack is aligned for that.
+Applied to
 
-UBSAN does warn about it, for example on 32-bit riscv, and that's new in fprobe.
-But the function_graph tracer has the same warnings without this patch, because
-it also keeps u64s on the shadow stack.  It doesn't look worth a new version.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
--chris
+Thanks!
+
+[1/1] ASoC: rockchip: pdm: Use devm_clk_get_enabled() in rockchip_pdm_probe()
+      https://git.kernel.org/broonie/sound/c/9997ab0cb9fa
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
