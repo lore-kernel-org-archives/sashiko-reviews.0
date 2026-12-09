@@ -1,102 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796820608;
-	b=lWE+8OYKZ6intQxdhwnkTNT8gIzIpRH74bIHMLcJhrYiU1GcAl7cHqFwGirYTB0L3pVr
-	 sDKWAedYmzGafhXhOuQdPuqk58e6LleWMskQOwZnhtDGYLGaQ/5BwPOi241ofb1UW0Yez
-	 UxDXiFk2qQMdJn+pz9wipssebwdDpSX478N/VAv2LpnCre/R4z/ngdf6/zE7me5MkeaiQ
-	 kzHTOA3Ow9u5+8wP4MCwYXIda0xBPOFioSNtxRgUm+VmCWADqd0Xk18/Clq/9u7JujUql
-	 CQcIbkG8+Xf974o3U8eF9g9E2pVmwoi69Fi0xcbXg1KlNXIaKWKUkD6eyN8vMhEnSGA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820608;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:
-	 In-Reply-To:References:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KN4UwQRRKjY0hOAKmlGaVwEwpbU9rQq3CVmEmmqf5qo=;
-	b=WnpF3gyAX34rNTRNbWM2YX3PeYx4eB2xrUSMUWezRbkJbUNbnYDiI1YZtZS4O7smD1tY
-	 s3Vfrk4ImB8HyUeV3LAaVzmxoubQIDDpZ69A6JEhIP2RvXiFgWuZutHZMAuLO0+wY3kRy
-	 V3InXsogNPezsVCMsbBgD/YN5Oqlcmg4NP50kYQWIFTHIjZCLXz6qQNWoZwwa9uYMs08s
-	 7DOnEChDtJCnw3HnybkVEIgKOYhyirEV+Tt1w0S0WBD5ZicU1bre4RiwMPID7ExLsMuK7
-	 a67EfpsyLioqg7TuKrJzpeNJ19TLx1hry3I+NU/T5bjUDFjzTqPRx+IzIoVKVR21BjA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X3mZOw5W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.50
-Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796821121;
+	b=cFfe+F/WwQ9UGXL3Uner8XpGkRlk4JwI8BWQnuL+aCcD3FGCBVAL6zSCfJY0tzXCpzZc
+	 EYRu73fRnw1iF3mStlU6EcuPnaolPZnX7lR0ZFafIbvIUDtM0ch7vdnXGW6ap7fNB+7TS
+	 xOj605T6NtEHm+dtvoEjmW0dbWeQO/KxOf6YeMnU5O/sPdQDFHdciCSGYSe6KzXe6gA7f
+	 Q/E9/vC76sdwUuU8NMrwUU29m/4ZdHXFLdpbxRe6Sq23KvDrZLLrw1IGXaKx3haSl9eVj
+	 /OiTm5UChEDLMKi81bMUbvDGlLusCiumBVWmJx7IhcDFLlGYW0c0CWv21hCC0cDVjLg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821121;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Rspamd-Queue-Id;
+	bh=Iv+XT2GdutSiISy9eMuv2TiSj0WLxb3wVDhtFKX1c9E=;
+	b=tzdcYdDF7Y2xy9cUbpmkqnCmVPCwDRBFPssVbwlbCXg/AK5jnGhdmTqWxRjJlJzl9C2f
+	 a+co4Z2eSSP9EnIERObsfIixmT6m1lHvxVKJ02jPJkSxIPwMW6qmJENXbZVrGfD3X57AR
+	 vk0PJHfnkDHGr/hGXaGnjEOS0Tpn1ImzoryiM1Bz5zUJ2+P6igLEUkNvY2OKpJZgwH9g/
+	 mqHActNsJm5QKOGch1RnChpun/WhN8syx3sdZT/59v/TBkaMBaaZYePTjt4L/n/zcDt2G
+	 TUDdFcjdRVhpqdIhoLsX39thiV8gxsFflt4/Pjv16gBGltisQP6dRmQ7Ecy8kpGV9Pw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lIzIAKG7;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UIMe8+v3;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=nQXcMVMr;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YEqGsjr1;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92AFE606A6A0
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 12:50:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92AFE606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8279F606A32F
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 12:58:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8279F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X3mZOw5W
-Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-4b563403c7eso183175fac.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 04:50:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796820603; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DH43MgGjACtfYS3q9oBplAzIkkCTePzowOgZFaWAfRJPFuPC/m+qHOocCfgfbBcdI2
-         2yratpbcpHozmzI8e6sKlt2TGRaTz8CECqiOgpyRpDauX9JSWFzvoadv566FF6NJQ4Yp
-         PtkePmiZgM2giVmiIfLZ83MiyNNzxMnp01AFMGQX6DR8ZUbSQFhEwkQr7Oxdv41L6PaR
-         KesfgfOZ6/3ASbpE3hzk0W7pmYMzcLHAKvq6AwOlWnHQBBCfn2yzj3YD/VrZ6idBwoxE
-         E2wMTI/K0LtRvQ1ZYSUVTnRWJScLUDbNOaU4QwMBEolFtNdj1SpnV16aPTnwF7bHiIXT
-         G9ZQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:references
-         :in-reply-to:mime-version:from:dkim-signature;
-        bh=KN4UwQRRKjY0hOAKmlGaVwEwpbU9rQq3CVmEmmqf5qo=;
-        fh=fItrUtV5UsY1KSNx1ZNnzv3miYMbODbRRQWQ18AP5Zc=;
-        b=GA450SA+FDCbZyYB1CiVbI6G4KPtg9En+je0Ler2N1GvnG320O0M/jRBJ4nrsQVBQz
-         0mIqLzJ/44chu2MA96WYJD5f9pUP8IwUSFJ9pK4m/DkGSWcfylXMu08uEdGqHwWNziEi
-         Ak8d+ZdGgiZKYrCJ7XWPEmLymKpLwodqQ0xPgjOH2FGjSg2lOY5QnNlg5JsvVYAXbF0G
-         s+6XnOeTTyFKdBy1QGt/FuZV7mPw4TERuPsFffd4o4veI1uMOZNdLxcAD3aXZ6nG/8Ar
-         Laj1zCtSIU4FwbIIkTpSMfxqPwnAFnxn+uOgPovGSKb9ju7O1y8JksASnlNziA3djMpv
-         G+ww==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796820603; x=1797425403; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:in-reply-to:mime-version:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KN4UwQRRKjY0hOAKmlGaVwEwpbU9rQq3CVmEmmqf5qo=;
-        b=X3mZOw5WzAWjMW2hKbr5YuWfBrEsBL0co5SjpdEvWFd16QNul0lekz/uL3Fh8PplU5
-         77/soJdbCmuwAkgmpZx2gUJpc0JJFOU/rXmI9FVlESIOBzzJsFys1bbJBN5yChm9bnva
-         g0RiQRiIMJ2TAN5ArQiRuCrtaj6VkPyBmWNjGwVBKen8LEh3DBVPTtqJ1WTawbLoNo35
-         bItrUSnc+xJD5rHTQaZ7e8rfk8jLpBK7DJbSh3aaSim8ddGw2AQVEaEEVw3+OjE4vgl5
-         wiwG4wnr2YgsRTIKBCtwjd39bk8Mu9aRlNHb0jI0aTuYpGrxuR3tLqO5lbYAO8H9hUca
-         cukg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796820603; x=1797425403;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:in-reply-to:mime-version:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KN4UwQRRKjY0hOAKmlGaVwEwpbU9rQq3CVmEmmqf5qo=;
-        b=17w55gpPErxe+YyVPArP5lSsZp1uF34N3d6+uHvvZj+MzklDjjjyEagXElhqB0v5xk
-         C9cvZ4xxccunVmi+swILRK+Cu+epaWqBi1vZ2bVXOlFKzafGxNuhXjbgHCYb7YWquABZ
-         ofMDm9JBhwwAXsGHmhipI4Vb101P74jFQ1PEVgF53pSOscotgZIUwSwnI4c3Bp2SgU5t
-         ldUbcU96yGN7O6OCAvpSYov+HNNI3SCf+xiS9FFgNKdD1moCY0R7Ms4gSYXaeYa0xXRv
-         WoYtHq3DaR/LBd2i9pbUmFIhI+PSK3uxfGOir9cgK7zIc/lMqcS4oUgUN5EvxeI6te1b
-         S0BA==
-X-Gm-Message-State: APuU4Z8J3bjyKTEGM1MMdfHoKf8Cuz4k2kGDEk6EmtElelVQ3g9Zgf8A
-	uHKGUPAf2GZRW90zdvqB7Th9oCDgvxI58pWAfR09KFFlcJeqZBL/ISxZae/E10IuqMshz64UFn8
-	ML1rGeq/50D5pOP64gQcoi5o1cbh6xT1Osg8jyXs=
-X-Gm-Gg: AZFdTZdbKHtgBWMLhTzttux+Qw4Wl9IKiz08qpHwGB4MMOG9mk6bTt8BfTt+UU65nXj
-	EhVA/11RDRswUf1FHATjmKdv8zkG1MvhITDzIIcsRArk+5NumDfUMdLzEZUvJjwt75WmcQ/Y5xn
-	aK+bwTt93F8QhgCezibX+kEETtE9RizCCyp9GuNR5LN57rxxi83TU1Ed7M380ZQ/E/OI3MxqUy9
-	KtO1cIAM9Q9JRQMqyIqLBJo3nHAvfEfKeHSwTEXzFiM0LZMug6iE2mTqiV+XddCsWet5Hg7kjs6
-	ACYWsY65bgRoTOPjWhzogZgoWeQI8YgmttozyfiqpCFMxF6LwBOCt7uVcVVqpQtajKUrf1bi/9n
-	4wAOLZp1OrCLt/BM8tANpUnUGkg7Pnxpw3lgjGuU2IXbuTkHSfNxdu9ykuN81dC0Do/FHHg==
-X-Received: by 2002:a05:6808:309f:b0:4f5:98d:d1ae with SMTP id
- 5614622812f47-57f93f6f369mr2081943b6e.55.1796820602021; Wed, 09 Dec 2026
- 04:50:02 -0800 (PST)
-Received: from 320894214040 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 9 Dec 2026 04:50:01 -0800
-From: Brian Cosgrove <cosgroveb@gmail.com>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=lIzIAKG7;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UIMe8+v3;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=nQXcMVMr;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=YEqGsjr1
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id ED66B1F7FD;
+	Wed,  9 Dec 2026 12:58:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796821113; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Iv+XT2GdutSiISy9eMuv2TiSj0WLxb3wVDhtFKX1c9E=;
+	b=lIzIAKG7lr5p6B8uW/D/PPOgvwIeYj1GDjRaCTgIkxqFVqwNKUJGuHmIQRPWUvkTSHeBkN
+	NXVOle9tr6sFKa7J9M+FLUvygx7nhJuTvmb8jQ7GNiPy1Js1hw1Rrex5b5dTtFMIU9L6FA
+	jNHzRKmN9fKvycTxX9clHkaLHRgZBnQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796821113;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Iv+XT2GdutSiISy9eMuv2TiSj0WLxb3wVDhtFKX1c9E=;
+	b=UIMe8+v32D5kVeDOzK0M0WvCUOvl1ibUzQ+Fwty1wBPtSMgMtnRcvw3IxBCW5k8puKeX42
+	OzXkUOtQMwwKF+Bw==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=nQXcMVMr;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=YEqGsjr1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796821112; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Iv+XT2GdutSiISy9eMuv2TiSj0WLxb3wVDhtFKX1c9E=;
+	b=nQXcMVMrZ9ayZR0wcwfKvUkJ5KA10bHqoSE9RaSkecwJZbgpw7Tl2D3yAfgmvpDXKyA1jC
+	9/CrzXgxBe7W1LVQ36ekq5qM9PJcqw6kSP/gffPip5T2C64nqPv55KTcj3hj6QyON+cj3G
+	cDiSPkrGnW5quoVlvvCBnD1csFsO50E=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796821112;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Iv+XT2GdutSiISy9eMuv2TiSj0WLxb3wVDhtFKX1c9E=;
+	b=YEqGsjr1ROoVSnsIVQtMAUArcBRG0570iRwPFaLXxxJ6zCryYschT6ldOoWLRbJSTEY8Lw
+	Mws8NMlzClT6NGDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 67123134AB;
+	Wed,  9 Dec 2026 12:58:32 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id UN0qEHhQGWsDXQAAD6G6ig
+	(envelope-from <hare@suse.de>); Wed, 09 Dec 2026 12:58:32 +0000
+Message-ID: <ef9366e9-40ae-46ae-8d33-8887927447ce@suse.de>
+Date: Wed, 9 Dec 2026 13:58:31 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -106,86 +108,281 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <sashiko-outbox-258092@kernel.org>
-References: <CAGKCzNAPwjOex+WC-n8eZmZwyHCo59ZMH69qY9HyJPGBJh_GCg@mail.gmail.com>
- <sashiko-outbox-258092@kernel.org>
-Date: Wed, 9 Dec 2026 04:50:01 -0800
-X-Gm-Features: Aa3M54o6IEWpYftuWn_CbRgfKEyugZ2AIryLw32wCTbMY4gwn8bvdUJu34qcTOU
-Message-ID: <CAGKCzNBfrtn_qZmXLxAErW0C2nCsMWMfwAePDGHrmwMVnKrEMw@mail.gmail.com>
-Subject: Re: [PATCH] x86/kvmclock: Preserve the scheduler clock across hibernation
-To: sashiko-reviews@lists.linux.dev
-Cc: kvm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 09/15] nvmet-auth: parse dhchap key from configfs
+ attribute
+To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+ <20261208-dhchap-keyring-v4-v8-9-78b559207d47@kernel.org>
+ <sashiko-outbox-256489@kernel.org>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <sashiko-outbox-256489@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-5.10 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_SPAM(5.10)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-0.999];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	BAD_REP_POLICIES(0.10)[];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	MX_GOOD(-0.01)[];
+	R_DKIM_ALLOW(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[17];
+	FROM_HAS_DN(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:email,suse.de:dkim]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -5.10
+X-Spam-Level: 
+X-Rspamd-Queue-Id: ED66B1F7FD
 
-Hm yeah. The resume debug message can read the new clock with the old
-offset. I=E2=80=99ll move it after the offset update in a v2 of this patch =
-and give
-folks a few days to review v1.
-
-On Wed, Dec 9, 2026 at 12:05=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
-
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] x86/kvmclock: kvm_register_clock() logs before sched clock
->   offset restore
+On 12/8/26 1:42 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 6 potential
+> issues to consider:
+> - [High] nvmet-auth: ERR_PTR dereference in nvmet_auth_update_key()
+> - [High] nvmet-auth: unbalanced up_read() and unlocked key read in
+>    configfs show
+> - [Medium] nvmet-auth: nvmet_auth_update_key() returns error after
+>    committing key
+> - [Medium] nvmet-auth: key_revoke() in nvmet_auth_update_key() breaks
+>    shared ctrl keys
+> - [Low] nvmet-auth: configfs key show alters unset ABI and hides
+>    vanished keys
+> - [Low] nvmet-auth: nvmet_auth_update_key() revokes active key on serial
+>    match
 > --
->
-> commit 81330b49062cadd8fe7b2116439dd77575590448 <(757)%20559-0448>
-> Author: Brian Cosgrove <cosgroveb@gmail.com>
->
-> x86/kvmclock: Preserve the scheduler clock across hibernation
->
-> This commit saves the guest scheduler clock before hibernation and
-> recomputes kvm_sched_clock_offset on resume after re-registering the
-> primary CPU's clock page.
->
-> > diff --git a/arch/x86/kernel/kvmclock.c b/arch/x86/kernel/kvmclock.c
-> > index cb3d0ca1fa225..77fc35f764815 100644
-> > --- a/arch/x86/kernel/kvmclock.c
-> > +++ b/arch/x86/kernel/kvmclock.c
->
-> [ ... ]
->
-> > @@ -202,11 +207,13 @@ static void kvm_register_clock(char *txt)
-> >
-> >  static void kvm_save_sched_clock_state(void)
-> >  {
-> > +     kvm_sched_clock_saved =3D kvm_clock_read() - kvm_sched_clock_offs=
-et;
-> >  }
-> >
-> >  static void kvm_restore_sched_clock_state(void)
-> >  {
-> >       kvm_register_clock("primary cpu clock, resume");
-> > +     kvm_sched_clock_offset =3D kvm_clock_read() - kvm_sched_clock_sav=
-ed;
-> >  }
->
+> 
+> commit cb79dde9c5c8b45139dca31490ca654cf14dc769
+> Author: Hannes Reinecke <hare@kernel.org>
+> 
+> nvmet-auth: parse dhchap key from configfs attribute
+> 
+> This commit changes struct nvmet_host to store DH-HMAC-CHAP key serial
+> numbers instead of raw secret strings, looking up the keys via key_lookup()
+> when setting up controller authentication or reading the configfs attributes.
+> 
+>> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+>> index e1c60e5360a0d..bc645cccdd5cd 100644
+>> --- a/drivers/nvme/target/auth.c
+>> +++ b/drivers/nvme/target/auth.c
+>> @@ -19,54 +19,79 @@
+>>   
+>>   #include "nvmet.h"
+>>   
+>> +static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
+>> +				 struct key *new_key)
+>> +{
+>> +	key_serial_t old_key_id = 0, new_key_id = key_serial(new_key);
+>> +	struct key *key = NULL;
+>> +
+>> +	if (set_ctrl) {
+>> +		if (host->dhchap_ctrl_key) {
+>> +			if (host->dhchap_ctrl_key == new_key_id) {
+>> +				if (new_key)
+>> +					key_revoke(new_key);
+>> +				return 0;
+>> +			}
+>> +			old_key_id = host->dhchap_ctrl_key;
+>> +		}
+>> +		host->dhchap_ctrl_key = new_key_id;
+>> +	} else {
+>> +		if (host->dhchap_key) {
+>> +			if (host->dhchap_key == new_key_id) {
+>> +				if (new_key)
+>> +					key_revoke(new_key);
+>> +				return 0;
+>> +			}
+>> +			old_key_id = host->dhchap_key;
+>> +		}
+>> +		host->dhchap_key = new_key_id;
+>> +	}
+> 
 > [Severity: Low]
-> Can pr_debug() inside kvm_register_clock() log a backwards or wrapped
-> timestamp on resume?
->
-> kvm_register_clock() writes msr_kvm_system_time, switching CPU 0's pvti t=
-o
-> the new VM's clock, and immediately calls pr_debug() before
-> kvm_sched_clock_offset is updated.
->
-> With dynamic debug enabled for kvmclock.c and PVCLOCK_TSC_STABLE_BIT set,
-> vprintk_store() -> local_clock() -> kvm_sched_clock_read() subtracts the
-> stale pre-hibernation offset from the new clock value, recording a
-> backwards
-> or unsigned-underflowed timestamp for that message.
->
-> Updating kvm_sched_clock_offset right after the wrmsrq() and before the
-> pr_debug() would keep the resume log timestamp monotonic.
->
-> --
-> Sashiko AI review =C2=B7
-> https://sashiko.dev/#/patchset/CAGKCzNAPwjOex+WC-n8eZmZwyHCo59ZMH69qY9HyJ=
-PGBJh_GCg@mail.gmail.com?part=3D1
->
+> Should the equality branches skip key_revoke(new_key)?  Because serial
+> numbers are unique among live keys, revoking new_key invalidates the exact
+> key that host->dhchap_ctrl_key or host->dhchap_key continues to reference.
+> If an unlinked old key's serial is later reused for a newly created key,
+> this revokes the active key while returning 0, causing later authentication
+> to fail with -EKEYREVOKED.
+> 
+Fixed with the next version.
 
+>> +	if (!old_key_id)
+>> +		return 0;
+>> +
+>> +	key = key_lookup(old_key_id);
+>> +	if (IS_ERR(key)) {
+>> +		pr_warn("%s: failed to lookup old %s key %08x\n", __func__,
+>> +			set_ctrl ? "ctrl" : "host", key_serial(key));
+> 
+> [Severity: High]
+> Does key_serial(key) dereference an ERR_PTR here?  key_serial() only checks
+> for NULL, so passing ERR_PTR(-ENOKEY) dereferences key->serial instead of
+> printing old_key_id.
+> 
+> Since nvmet_auth_set_key() drops its reference with key_put(key) after
+> storing the serial, unlinking and garbage-collecting the old key makes
+> key_lookup(old_key_id) fail, oopsing while nvmet_config_sem is held for
+> writing.
+> 
+Fixed with the next version.
 
---=20
-Brian Cosgrove
+>> +		return PTR_ERR(key);
+>> +	}
+> 
+> [Severity: Medium]
+> Should this return 0 instead of PTR_ERR(key) when old_key_id is no longer in
+> the keyring?  host->dhchap_ctrl_key or host->dhchap_key has already been
+> updated to new_key_id, so returning -ENOKEY reports a configfs write failure
+> to userspace even though the new key is already installed and active.
+> 
+Yes, that's probably a good idea.
+
+>> +	pr_debug("%s: revoke %s key %08x\n", __func__,
+>> +		 set_ctrl ? "ctrl" : "host", key_serial(key));
+>> +	key_revoke(key);
+>> +	key_put(key);
+>> +	return 0;
+>> +}
+> 
+> [Severity: Medium]
+> Can calling key_revoke(key) here break active controllers that still use the
+> old key?  nvmet_setup_auth() now installs the shared struct key from
+> key_lookup() directly into ctrl->host_key and ctrl->ctrl_key, and
+> key_revoke() immediately marks it revoked and clears its payload.
+> 
+> If an administrator rotates a key during an in-flight handshake, or a host
+> authenticates an I/O queue (where nvmet_execute_auth_send() does not re-run
+> nvmet_setup_auth()) before qid 0 re-authenticates, nvme_auth_transform_key()
+> fails key_validate(key) with -EKEYREVOKED and tears down the controller via
+> nvmet_ctrl_fatal_error().  Unlinking the old key from the keyring or
+> deferring revocation until controller references drop would preserve the
+> soft-state behavior documented in nvmet_host_dhchap_key_store().
+> 
+Yes, that is true. However, that is by design; we need to keep 
+_existing_ authenticated connections (which we do), but new 
+authentications need to use the new key. But I've changed the
+key_revoke() to key_invalidate(), which does similar things but
+does not clear out the payload.
+
+> [ ... ]
+> 
+>> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+>> index ff3a8d74de599..c615c9a14b6c1 100644
+>> --- a/drivers/nvme/target/configfs.c
+>> +++ b/drivers/nvme/target/configfs.c
+> 
+> [ ... ]
+> 
+>> @@ -2234,15 +2235,28 @@ static struct config_group nvmet_ports_group;
+>>   static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
+>>   		char *page)
+>>   {
+>> -	char *dhchap_secret;
+>> +	struct nvmet_host *host = to_host(item);
+>> +	struct key *key;
+>>   	ssize_t ret;
+>>   
+>>   	down_read(&nvmet_config_sem);
+>> -	dhchap_secret = to_host(item)->dhchap_secret;
+>> -	if (!dhchap_secret)
+>> -		ret = sprintf(page, "\n");
+>> -	else
+>> -		ret = sprintf(page, "%s\n", dhchap_secret);
+>> +	key = key_lookup(host->dhchap_key);
+>> +	if (IS_ERR(key)) {
+>> +		page[0] = '\0';
+>> +		ret = 0;
+>> +	} else {
+> 
+> [Severity: Low]
+> Is this intended to change the output for an unset dhchap_key (and
+> dhchap_ctrl_key in nvmet_host_dhchap_ctrl_key_show()) from "\n" to 0 bytes?
+> Checking for !host->dhchap_key before key_lookup() would also avoid looking
+> up serial 0 and would let vanished configured keys report "<invalid>\n"
+> rather than looking unset while nvmet_setup_auth() still rejects connections.
+> 
+>> +		if (nvme_dhchap_validate_key(key))
+>> +			ret = sprintf(page, "<invalid>\n");
+>> +		else {
+>> +			ret = key->type->read(key, page, PAGE_SIZE);
+>> +			if (ret > 0) {
+>> +				page[ret] = '\n';
+>> +				ret++;
+>> +			}
+>> +		}
+>> +		up_read(&key->sem);
+>> +		key_put(key);
+>> +	}
+> 
+Fixed in the next version.
+
+> [Severity: High]
+> Is this an unbalanced up_read(&key->sem) and an unlocked key->type->read()
+> call (in both nvmet_host_dhchap_key_show() and
+> nvmet_host_dhchap_ctrl_key_show())?
+> 
+> Neither key_lookup() nor nvme_dhchap_validate_key() returns with key->sem
+> held, since nvme_dhchap_validate_key() releases key->sem before returning.
+> Every read of a configured key attribute therefore underflows key->sem.count,
+> causing any later down_write(&key->sem) such as key_revoke() to hang
+> permanently while holding nvmet_config_sem.
+> 
+> Because key->sem is not held across key->type->read(), nvme_dhchap_psk_read()
+> also calls user_key_payload_locked(key) without the lock and can race with
+> concurrent revocation:
+> 
+> CPU0                              CPU1
+> nvmet_host_dhchap_key_show()
+>    nvme_dhchap_validate_key(key)
+>      down_read(&key->sem)
+>      up_read(&key->sem)
+>                                    key_revoke(key)
+>                                      down_write(&key->sem)
+>                                      user_revoke(key)
+>                                        rcu_assign_keypointer(key, NULL)
+>                                        call_rcu(..., user_free_payload_rcu)
+>                                      up_write(&key->sem)
+>    key->type->read(key, ...)
+>      upayload = user_key_payload_locked(key)
+>      upayload->datalen             <-- NULL pointer dereference
+> 
+> Holding down_read(&key->sem) across validation and key->type->read() fixes
+> both the unbalanced unlock and the race.
+> 
+Fixed in the next version.
+
+Cheers,
+
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
