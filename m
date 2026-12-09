@@ -1,59 +1,32 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836423;
-	b=VFXoEkh0Lz5+LRmKkFkciWkdB2d7WG89jKOfGAcBlUPL2ohrR9ofcxvdkOV4SX8RlJ/z
-	 h6oMsk+1SpglegFZf5GbSSzIy/91xdxWv7HPbpgS0CRfAn7ORwdHt21BuAbUPnLI+D+Q2
-	 DzkbwcgIGMgGd3RloCaVP/QEsvtOI9TRQqaqmfKpfoeLUEICU+IPTbRN/TmJ8kPbcOwhM
-	 hYY+iL6lOyAf5V4FPTsvRSsuBA0MO47Ow4HMzJhmcB8F2Ui2pGwrXsu7rj4Rotd4IauJV
-	 J5f/t+9h9dDShnc87+DstnTUk6vuzpYgDKSFvuGFc43hC2Q18dpuue31lrL0dQUa02A==
+	t=1796836435;
+	b=UDRHYIJxLF0m5PFVsAYWWVAXYxen/LwAPqPcrLTmWD3vYjSrLlagTSk+aT83c90pb5kZ
+	 VQ0Jbzk1ObkMX/mJHI1vvoafyl51jWGLoUmbIZUtPD1f3gvzvPcXNcj53Kg/2bk2dmyLU
+	 V5y49lA3hks0TtJ64UQAvVkJEYO/SOkgONBrxbk/5lsOTEZZPw7e3PmEU2rC6N8JXMbku
+	 kQVdghaKWteQ+IB6z59MWgPfSNuGEWA32LB2M7pKflmn7url6JKT0BFji8NRDxxbxLjHA
+	 sXYycpdMoTJ+l/3lW0vY+zq2i4UsRLISRIdqIwBP3W8fU7z9K22RppVhOx7uXR9Hfbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836423;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wkmTmViChivNWc9Tyy4VeEQrJ0iGLXws4Clt30/QKx0=;
-	b=GAcQjMGUGanei7iaLwsPZ79wb7RFpqoCQay5qFyRHEVQ/v2jSGbts0mB0kIWLkXAmdhX
-	 0Ex2NvyVnYs6CPOncHHifZQIIEKy6WKMKHBbhqAsz6FrDxO1xBKRMVVGLek+NWCb1sIaQ
-	 sGFzOjgpM7DlB2A+ahwrSgU+aOatq7cPIFCf6UBBtT7CwI2ayYavRuGv53QYS/xOTk+7S
-	 5Z/0yNEkoJQ8tlmnqAhKfLamvPzYYRGPOZiFIu8Asvj6znmNfBFbNXoQ/gvBLLuYoOj7G
-	 PVg8rNSqRdpfqc+NhwwhsxA4p87or6JnXoZtPNn/mhlAPqTgQrwqgL3yRW+MaFXWfVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836435;
+	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
+	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=SnYOx/1dDna+5EVCMtg8ina+se242zLk3JpU/XAwmzg=;
+	b=iaqGcNo0PIYByfUHZPfO9GAqNbKtX4tKY5H+PNChQMIzkGLASAXizRZsgWLZeEWMAooe
+	 /img99awOwq/WnQVBL0rYLS5Ea0TIhuIsxv6GGgmRfQaWxeGyjysBw+P8t+tsWyk2N8LA
+	 C461E2hdsovUiUFCcR/VYuBiPnvWehJq6/zjz0EvYMgcOtr88npBrrntY7zDFRgyeu5fD
+	 hpKYqyHBzVxF1W3HeappxghAUMYVGFNnm9I4r9s4SqPC5eOoA6PV0axp5++rNJQr/irLy
+	 gjsZeJLlDeGAS2gNNoo71OlzdKD5CnmYZ+kJ2EvTTivswjh2xbvT18y7doyiByWBMBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m641Zcg9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E434606A31D;
-	Wed,  9 Dec 2026 17:13:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m641Zcg9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C6071F0092B;
-	Wed,  9 Dec 2026 17:13:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836423;
-	bh=wkmTmViChivNWc9Tyy4VeEQrJ0iGLXws4Clt30/QKx0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m641Zcg9XI4NFZH6o8Yw/cQUPLFd72Q8b7ql6uqiYVstWyCsAMsnOsmda60Ipbdd9
-	 O6Tfz4oTKg6YF+CGsdXZ9NPDY+7kHRcSjNUYj9HU7F561w0w8/PcKKbCze4epIpqVi
-	 N6nIABE9tQrBlymNjVo8D1RNBVOMzvqNLbYxY98zROqZBS+WQgCaogEDXmmp6pg4kl
-	 KjXt26dCuahCmHeKqyauB1Uw6/6w14JxLpA/Sl8rDWpoXXdYPceLDcB//vxxwQzJEr
-	 u1Cxc9jzNhRDM3ovIX54jS7LDPbmQh7CPdr/gZBYpN5cbirkX6m4p7N2UXKA3/0/Yh
-	 x2DHEfhM5HVRg==
-Date: Wed, 9 Dec 2026 18:13:38 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Jann Horn <jannh@google.com>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, selinux@vger.kernel.org, 
-	Kees Cook <kees@kernel.org>, linux-mm@kvack.org, linux-security-module@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, David Hildenbrand <david@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>
-Subject: Re: [PATCH RFC v3 13/26] apparmor: revalidate inherited files before
- taking exec_update_lock
-Message-ID: <20261209-obergeschoss-verheddern-altgedienten-35c879589291@brauner>
-References: <20261209-work-exec-update_lock-v3-0-c581732d7247@kernel.org>
- <20261209-work-exec-update_lock-v3-13-c581732d7247@kernel.org>
- <sashiko-outbox-259046@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23130606A31D;
+	Wed,  9 Dec 2026 17:13:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEF221F00936;
+	Wed,  9 Dec 2026 17:13:53 +0000 (UTC)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -63,14 +36,43 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-259046@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2] PCI: xilinx-nwl: Use devm_clk_get_enabled() in
+ nwl_pcie_probe()
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Markus Elfring <Markus.Elfring@web.de>, linux-pci@vger.kernel.org
+In-Reply-To: <sashiko-outbox-249989@kernel.org>
+References: <4d62f3cc-f1da-46ea-aab7-1c69770399b3@web.de>
+ <sashiko-outbox-249989@kernel.org>
+Date: Wed, 09 Dec 2026 22:43:49 +0530
+Message-Id: <179683642954.82809.15500767727734023391.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=436;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=Tlh2NVXw/JJHDTfnrJ+Ov/x3AZjH2tp44aruulKOOQQ=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGYxQdYMLpEdenjNRnu/+y0UwgN90tc31GRXHs
+ TXLf27u1T6JATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxmMUAAKCRBVnxHm/pHO
+ 9XtMB/9VrIDCK6XdJ6G1hVUbo7s0P9pYMvYAxtKgga+scSM69NK7SGq8s0jc+qE8EoIEpPemVK6
+ ZwPxlL0amgRsZkuJOH6kJ1xlts6sa5LeOeBNVySxnkCG6IxQm5kaG98ei33d3CpNn1e5BBkeW7S
+ pptuM37vfJIXRe9cW4IczTr4zazCuSkEsc+92dOvZSaOo+8FB3b/GZ1Cqb9A2Wav24W2pZyyP8b
+ ih62QuQo2kSoIffDqhXpCcUmXYvUgVfPxMtrOczadQnReXwXGTmaNm5eg/0lZ7aRJxJK8/qXZfD
+ w7POnZcZyFnCYbsORwT/YtlSpk2x2xieJECeFSZhAqhr4GgT
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On Wed, Dec 09, 2026 at 03:27:28PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Can closing inherited fds in apparmor_bprm_revalidate_files() before
-> calling aa_revalidate_tty() cause no_tty() to be skipped for an
-> unauthorized controlling pty slave?
+On 2026-12-04 14:37 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Low] PCI: xilinx-nwl: commit message lacks rationale and prose
+>   formatting
+> - [Low] PCI: xilinx-nwl: unused clk field retained in struct nwl_pcie
+> - [Low] PCI: xilinx-nwl: dropped error log on clock failure in
+>   nwl_pcie_probe()
 
-Same as for SELinux. revalidate_tty() has the same check on mainline.
+All are valid comments.
+
+- Mani
+
+
