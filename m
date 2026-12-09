@@ -1,58 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808586;
-	b=WWuYHnnN0dXPfU56jMsEn/COEpQq6/BkPcmfQq1Q6j6M9fMg6Q86UEmUEnCMFb8M+NLC
-	 swz6lSu/ErqI4ggSvNU0zFZxsQ2xkTNMLjPN4L1nTjCdaox/aE1+QWoXfWDUQ+oUm3f3f
-	 kZxDDIgxT+s/YhxsNR97zZi+aSwZ4+xHFDQoqa5fphYmHO79HhDndZ5bN9ZxKL932Qa9v
-	 RIZpBu5NvYD16jG8xYVW+trimoJbm9FEPKbzgc/yPlufsQ02woV1smpY7g+PuHBYy3utO
-	 tgMBLll5oshfqQgyHiyR9v2B5wm/pY9/r7F7N/nPcBp+r9FpYdlfS4CyAR/kJpMzeAQ==
+	t=1796808723;
+	b=SaVeJ2EVndWy5tyLTgq/xjcYOADcEl/DwhgwfiIdnwyivJTdkVzLEPQ1z8sxEPqnX5cL
+	 H/hyJ+fatha3fKrmAY5fzHi988pS5+luU9R3vVuZtrjxxiThYDaQvyCC7mx9ecdbKcnTx
+	 i4WVCOAlRnMBlQn5pgUDVLkgU3Z28g0g046DEbs+uh5V/HRUh6Y5R663SV54mfV84pEs6
+	 RzWwoSC+qypsVBRgVgw5WCHR2rZ+L5Sn7DJQWe+QncMKQoo/cuPo+JFh417q+MKtK2bEZ
+	 9HzXhydlFgKpYMibayLL3UyrbCn102PE2RXZc7szEmqEhP8GAsj1MvOiu6nCux+RSAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808586;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=IFSijaDrha19vOepSkJKUywAD4k0ElY5At1pXi++Fss=;
-	b=SVRN12GhcPuTn35s9spZWZJVml3PZUEwgseUMYKklCgM7yi0gOf3Niy+2yzUINB4bc6A
-	 B8HF70mZFeEIVYgZjsoHry9RLEX6QvtealM2z7JcMQm523ENNj+88RQJKCXRaH5QYKDJ7
-	 Cxj9VqRU3HGsrsTndGBeGV4tLrsQG297ZFiHqX/YPzEK7IKK2dWGYY0iwaiyrC6x3k7ka
-	 ICQp6mmOK11fNM3486QbO0k9mFDXfvKnvAHbh5J1swm5tuAC+JwBDDsotMR88CHOQmOeu
-	 SMr1tcEB1N5NCtFAVyqSwhGZ+UVQ4XZjFAH5MLJMSAjMXgWkjF1j3LhzTLb1ssklT3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808723;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pQkm9PqQpB70miAsgAJbeLaDsmflWYSQeX8G0b1kXOM=;
+	b=rcfWNGinKtWfguMc7FIJI0WKPwphBYVa6xHRQhVMxEcvvdfS4LDTb4aZ9D4+aMgVusq8
+	 UKbWmHfvLmrKX05tgVFI28OcpBJwNwhVl7frW4MkHzKALhKWMmW+vWPrxYFwOD7eSazCi
+	 1roqko+4Um0cIWnvJLkKy8Gd6uI/hzlELv2NdeojeZQ3Ur6TvwuoDnAXgld92SkO1x4Qj
+	 dfMCi7jIPvN1QEOuj+vKVg0qoQ1lnLQh7dBSbxihwxdEIeKik5EOTzcSSlBAbjqBRQ9Vx
+	 jARe68GBEmSvNJskI9Su7pXsofBfuUTIg6Mssw73fS8IaDgEaaXLXsV62cSk9tnyKxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Kaxk+sCX;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BM9an1zO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A49606A33F
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 09:29:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10A49606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04F8606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 09:32:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Kaxk+sCX
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id D47A3C08C90;
-	Wed,  9 Dec 2026 09:29:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CB9E3601DE;
-	Wed,  9 Dec 2026 09:29:42 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 20DBF11ED084E;
-	Wed, 09 Dec 2026 10:29:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796808582; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=IFSijaDrha19vOepSkJKUywAD4k0ElY5At1pXi++Fss=;
-	b=Kaxk+sCXAQklKkAteJqfSMwCg4OrnVvshPYMw8QxACPALbjBr56j8VvNeTVN2Cmi3akyU5
-	JuYdsgLt48DA3oSpgTF/o7g+2M9boHVrTQjT6MnE3ykBrrLftXduVsURRbbCcc9+NZDwBR
-	9goCSKKk+PyUGe0PGFmt5Ekkv2xsmB+gV480rV9ACz9xklYoRQvK8+M4oIyG4GZuzN9lQH
-	CIabjDJCAPBKQc8zTPqp+IPIeOvxAVXYfebt0uyNwNtLpsBsXa9ob13FeE+zwFtuNpTKF2
-	+uvHfhhxjlEK1U39HbxW6vOiDLOVRutAlcnkDv2S2d5SQOkGKn5RMhoiKT484A==
-Message-ID: <7ebfbc59-2ecb-4b38-9a57-3c78af5811d5@bootlin.com>
-Date: Wed, 9 Dec 2026 10:29:38 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BM9an1zO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2592A1F0092B;
+	Wed,  9 Dec 2026 09:32:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796808723;
+	bh=pQkm9PqQpB70miAsgAJbeLaDsmflWYSQeX8G0b1kXOM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=BM9an1zOtV8+wvfdG8k9RFRbOGBNG44H5JEywjj3kHks/gbB2QNAX3SjOQw+Bo+Gi
+	 G2GDIb5gSjGLy4nzBHsVYJT/jfMbIvoFV9fvpUMfKFofv2xYrMRGJzR38YygWspewd
+	 XVfgU9IvMM0eWvc0ma87P3FTcIFYTIziMvoqWjSsj4tWpK009S4aWZjbdTxAaun+AL
+	 YCRuSuzo5MPNnV7NAkei76ihrjZDS8tsUyGJz/QeeewYmRlUrjTf6UIPeeXth6xKEX
+	 QLhmuGlwBjzM9Gi/fw+/QxZVXnoP3IOCzGu/weBDxz9mFaXeW6dH6bg9Lx15cU5T5k
+	 ijBuubNCjhnyg==
+Message-ID: <b7f319ac-6a3b-42b7-9a54-36faa5b512e6@kernel.org>
+Date: Wed, 9 Dec 2026 10:31:57 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -62,90 +51,95 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Linux)
-Subject: Re: [PATCH v4 2/3] drm/panel: ilitek-ili9881c: Add support for
- two-lane configuration
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- robh@kernel.org, conor+dt@kernel.org
-References: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
- <20261208-feature_sfto340xc-v4-2-f1d2d843788f@bootlin.com>
- <sashiko-outbox-256926@kernel.org>
-From: Kory Maincent <kory.maincent@bootlin.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/shmem: skip fault-around during hole punch
+To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>, sashiko-reviews@lists.linux.dev
+Cc: Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Matthew Wilcox <willy@infradead.org>, Chris Mason <mason@kernel.org>,
+ Gregory Price <gourry@gourry.net>, linux-mm@kvack.org, kernel-team@meta.com
+References: <20261207230805.3005925-1-kas@kernel.org>
+ <sashiko-outbox-257649@kernel.org> <axide7USyCbBs4tV@shutemov.name>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
-In-Reply-To: <sashiko-outbox-256926@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <axide7USyCbBs4tV@shutemov.name>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On 12/9/26 01:20, Kiryl Shutsemau (Meta) wrote:
+> On Tue, Dec 08, 2026 at 11:08:20PM +0000, sashiko-bot@kernel.org wrote:
+>> Can __shmem_faults_blocked() return a false positive when a sub-page hole
+>> punch leaves [falloc->start, falloc->next) empty?
+> 
+> Yes. It only costs a skipped fault-around: shmem_fault() finds no hole
+> and maps the page. The single-page callers are not affected.
+> 
+> David, could you fold the fixup below into the patch?
 
+Done.
 
-On 12/8/26 16:40, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] drm/panel: ilitek-ili9881c: remote data-lanes overrides
->    2-lane panels to 4
-> - [Medium] drm/panel: ilitek-ili9881c: 3-lane DT falls back to 4 lanes
->    in probe
-> --
 > 
-> commit bbe12662b2a8e83d6d9ed6ebb47fce8eec47887c
-> Author: Kory Maincent <kory.maincent@bootlin.com>
+>> Does calling shmem_faults_blocked() in shmem_map_pages() introduce
+>> inode->i_lock contention on cached read faults during any fallocate()?
 > 
-> drm/panel: ilitek-ili9881c: Add support for two-lane configuration
+> shmem_fault() has taken i_lock on every fault during fallocate() since
+> f00cdc6df7d7 ("shmem: fix faulting into a hole while it's punched"),
+> against the same truncation batches. Fault-around now does the same,
+> once per fault-around.
 > 
-> This commit adds two-lane DSI support to the ILI9881C panel driver by
-> programming page 1 register 0xB7 when configured for two lanes, and reads
-> the lane count from the remote endpoint's data-lanes property with the
-> panel descriptor as a fallback.
+> A flag for a punch in progress would take both off i_lock during
+> preallocation. That is a separate change, but it seems worth doing.
 > 
->> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
->> index 0854c4cf7ebd7..f0fa2f995bbdc 100644
->> --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
->> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-> 
-> [ ... ]
-> 
->> @@ -3012,14 +3024,20 @@ static int ili9881c_dsi_probe(struct mipi_dsi_device *dsi)
->>   	if (ret)
->>   		return ret;
->>   
->> +	dsi->mode_flags = ctx->desc->mode_flags;
->> +	dsi->format = MIPI_DSI_FMT_RGB888;
->> +	ret = drm_of_get_data_lanes_count_remote(dsi->dev.of_node, 0, -1, 2, 4);
->> +	if (ret < 0 || ret == 3) {
->> +		dev_info(&dsi->dev, "No or wrong devicetree lanes number\n");
->> +		dsi->lanes = ctx->desc->lanes;
-> 
-> [Severity: Medium]
-> Should an explicit 3-lane remote endpoint fall back to ctx->desc->lanes?
-> 
-> drm_of_get_data_lanes_count_remote() only returns 3 when the remote
-> endpoint specifies three data-lanes.  On a 4-lane panel descriptor, falling
-> back sets dsi->lanes to 4 on a 3-lane host, either failing attach with
-> -EINVAL or driving an unwired lane instead of rejecting it or using 2 lanes.
-> 
-> Also, since port and data-lanes are optional in the binding, valid device
-> trees that omit them will log "No or wrong devicetree lanes number" on
-> every boot.
+> David, do you want that patch now, or should I put it on my backlog?
 
-Yes but either we report nothing if there is something wrong, or we 
-report it every times it's not described. There is no way to differ 
-between no data-lanes property or a wrong one.
-
->> +	} else {
->> +		dsi->lanes = ret;
->> +	}
-> 
-> [Severity: Medium]
-> Can this overwrite dsi->lanes to 4 on panels that only support 2 lanes?
-
-Yes, but I think the devicetree should prevail on the driver config.
-As data-lanes parameter devicetree was not parsed until now I don't 
-think will be a lots of it in the devicetree.
+Are we able to measure/do we even care?
 
 -- 
-Köry Maincent, Bootlin
-Embedded Linux and kernel engineering
-https://bootlin.com
+Cheers,
 
+David
