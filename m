@@ -1,85 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.98
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796800309;
-	b=PQLUvEmwZmtZDxI/o68fAXCnAqxZhVz/3vrE5b1s1eSam4hUbEKOsG5JKRXEGGlbEm51
-	 z5apbHg63fQkwKk/xQLu2QBB0TmZeQoUFLSS2KYBmo4yAlvY5U+QeY7W/09F4pAlkALbi
-	 do24TjXDSPJZmFnhnCbZg/R1uGxlnu83aJacwG4Z5C5ZaFEkEBoSl3nDXGhAmcASmABFI
-	 RsUvLYNxCutZxRh9M/0c+a9dp6Cz4g2LgiJBnLeGcLzpeEqs+ZKswTmLBwxty/yQuVHlC
-	 CzRGnR359RBRoTw3h7N3iSBRMWsarHBvGQv8e6jSv/uCBENo28Pu6P+ETyZp5CwGg8A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800309;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=RYuw+6F1IVreSvW1AOiq9GA/AXaOe3Bx7MS6+dshM1Q=;
-	b=HHQBUfWgWCqnvyMtNDA/DI8S+SyTyTHRp/UDzUI79G0b0VoOlWbuah8AzjvnOSNuTTDQ
-	 E1ty/lDkwS5SToSSPU+9+c5/m5c0STXlT9iLyho9F7JFH92WlSZk75Yd6mrGysLinwgvZ
-	 z484ZdW2AEjpWBXvcgL1NLkOrdjkxdDsB2M+zzP+u7MuQu5J6fVN/lNLJDTqm+ufiHgVS
-	 MdzLoBLd4zB/03DKLrliq2irhBlTMa9CMtjK4M/P9QWPALaqR+WYOlM48ldQUymedWj9v
-	 EFhCYFi/OiIE0XRVMwAMnVrorSDxrsLLqmun2mWRvX/dze3fT2C4WD91YXF9hzipM+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.98
-Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (mail-sh0chn02on2098.outbound.protection.partner.outlook.cn [139.219.146.98])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3E98606A334
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 07:11:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3E98606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=VRZfZo3qlQTajA8TJPoGovYdxtRYcwD93tO+OtHjGUS1Cp7BPt7qSJRlC3yEXIKAkoudH6Rn9a7IDNyMM6D8bBaJjdwzV6YpAgkqaM9c0puBzkoCDrYo42HHJhSBOZO9GHfSwyFfcelwoOVsynQgI6lNqX7+c7XfE0/1YFZUbCdGMDb40Bemlol7Nn1dplMDEsnzMAy9lX0j+MGV2hbvcflBroKJpUSImOwesXaIVEyvNSvWciZPfTkzhp3RGEPxaSHP6w3LovreJbQeLfW50dp6Axk5pX7Wt+1U/FkKflLWB7N5nxs3HmGuLVHN3aLCgkl8b+Y/dalvaxBdaNhpYA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RYuw+6F1IVreSvW1AOiq9GA/AXaOe3Bx7MS6+dshM1Q=;
- b=hj5iv2MDGu5ZJ3WFGVJGyXkmMfHIbSMeZFbCof4IYU0ZoYCUsU+FseoTfUjipwU423Np3sMUs6Mq3L+oYMRn4BicuYF9Q8Hr3M0eu9sPvyxhPLg506S2IF6ly3nKWWZQKVyorVYzsH4K0l4NdMtWCeo6drE2UVBpKpK54Y2czf7kqpyptshvLGwg0r2IS/E4a2LDZS0qroP5uyPuD7Pr1wxtm5n9Oxc5gI/iJxd+NomPafA+dd5O5IxxHgQYeBssSJLxwdp3WLnCT0BUJj3EpazPFuN+coBbqq6p5s8u4fmVo+JP9GmZhTm5IUTinaK6rrWmyhkJrGDXB4AFltgXKw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:17::5) by ZQ4PR01MB1217.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:13::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 07:11:36 +0000
-Received: from ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
- ([fe80::6bb4:b4cb:348:9af3]) by ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
- ([fe80::6bb4:b4cb:348:9af3%2]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 07:11:36 +0000
-From: Henry Qin <henry.qin@starfivetech.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: sashiko-reviews@lists.linux.dev,
-	Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 3/3] watchdog: starfive: Add jhb100 support
-Date: Wed,  9 Dec 2026 07:11:07 +0000
-Message-Id: <20261209071107.774-1-henry.qin@starfivetech.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <f01f8166-00d5-4fe7-b89d-902a0fddc680@roeck-us.net>
-References: <f01f8166-00d5-4fe7-b89d-902a0fddc680@roeck-us.net>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: BJSPR01CA0017.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:c::29) To ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:17::5)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796800366;
+	b=U3RLFYo15kr8gGEUneXwhGXi4PZ1/kLl8hVUFWX61tGZ2TLAd2TtLIL77wlwYTYndm+D
+	 zulmBovh3vMd7l3qiXzbB4uPwz+azNj90ZT8K0kk/tlH3LFl7B/jXji8Xy9iYIwaHYkQY
+	 qkRPlIkEmgjdY0pB3mb3BoCUfV+dQUe0oqo6kj7FKXa/KGt+c6oXwY9l5ZtfvkJSEkOKH
+	 PF7q13mP2ct+BGzrI31ViyClv1Tvg4r2vLcD8BuJOx9i+qoJ+W4OVqrpuedBMSlzTDXZD
+	 2tJ6vBSD93H8+VOWJC9rBnPizknJ7S3zqABIo8yceO3oCRAJxWJLeoF86NOnPje1/fQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800366;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=MhQmyTzvTCNq5H1BAUss3r5WiBANb1/kTtDBJcqkNlw=;
+	b=zbEbRCpkgM/8FGvrYs22YJY2rPr23JwczLlil7z74qWe4hI4xUP5WGJ+bcCdnY1BDI0t
+	 5oL0CnKI3rxyoxaKBhJ1VFTqkT6yjFtbiO8iorZIGNAyBdVav0LA/RCg3rRM7S08HcDXw
+	 vpDQfqRLb+w2Z9UBUpCKDVKG7ZHV6ki6CkfgCt1iJRp+0F+XgP12R4e9PJxIfwFVvMlSa
+	 vMTCQOwSErgDMTVjhluDgP6Qr39yfWfnr3hb0fSfhoXpoA/d7Z4ayyGGFt6/c0Y2eX99Y
+	 zB+zTA94upAeqjvF+gvFzyRJv9l6bWV0qabTIncBl43lVIqiR7zRXtHhgge+3QoApxA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=YURxtMDF;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8D219606A339
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 07:12:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D219606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=YURxtMDF
+Received: from [10.26.7.43] (unknown [4.213.232.21])
+	by linux.microsoft.com (Postfix) with ESMTPSA id DA0E820B7167;
+	Tue,  8 Dec 2026 23:12:41 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DA0E820B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796800362;
+	bh=MhQmyTzvTCNq5H1BAUss3r5WiBANb1/kTtDBJcqkNlw=;
+	h=Date:Subject:To:References:From:In-Reply-To:From;
+	b=YURxtMDF5jH8iutfZ/LSLLuOP43MQEx2Qc1NSNaZXoo2hG/j2GTVKKINTQj2yNjse
+	 JH1D3hBzl1j3dLil5YN/+syMWOXYT6bLSg/VCaCDvEMDYaJGkvfP+RS5secuRGwYsZ
+	 u3+sUwqiJgBnr00aJV/c10UcJ4A4JyibJfTznJtk=
+Message-ID: <e0770815-b50b-4037-8fe8-45bf423a536a@linux.microsoft.com>
+Date: Wed, 9 Dec 2026 12:42:42 +0530
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -89,85 +53,161 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZQ4PR01MB1282:EE_|ZQ4PR01MB1217:EE_
-X-MS-Office365-Filtering-Correlation-Id: dcda1d1e-67b6-4508-966e-08df55c3a986
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|52116014|1800799024|23010399003|366016|376014|261022105027099003|38350700014|10067099003|261028144727099003|56012099006|261009223027099003|261022075727099003|261026121527099003|261026140227099003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	KAmwu8/X0tUyIIpRGcNb75tfymjdwA5IqOcKLGKxnRfU1PmP+58nE+HhkPSlJ2DORo3dQzvcNMTUvQJYX3p1XdbpGanH5uAQtV9Vk+0ngS4HDO07uyqiyubhFPHi/o5VSpsOXAMSg8wwmtKdBaRRttVOe7D7lpa531HKQYLp0vKH2mIo2sl3N185+u+Uk7s9kTblVl+dl7du8UPeI6VD86Ev6Yo4Jxdbl0G6vqDOqv2v8vCeEH+/26is12VIZm/imwSJkA3BJsAZPMkReJFIfNSEUD8mkfoupJBHG2eoqtqhcc2+ZGBjWMz/kaUfZMm0LV2TgNgdxwDO2UkdeWlZhA0WSCoX4jELzz4QREMGx0yr4QIXK2/plUzkhfxH4et/Gn/1MOjMtLwJtxT+gs/DsRBflefKRNTMFIZyWpq9SPe/vkmiO1h1I0BP2ujgLIaz6Bi7aOkFwXF8dF+FUoDyaCkRlOVn521CHxFwXETl+z+XGQUgXAOejHQnmoyE1OgRWvUXNmgZHqfVdf6lv2r61HrtwUsVZrNBdMePgCS7ZgOslNvU978GUsh8s8zi8YYt
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(52116014)(1800799024)(23010399003)(366016)(376014)(261022105027099003)(38350700014)(10067099003)(261028144727099003)(56012099006)(261009223027099003)(261022075727099003)(261026121527099003)(261026140227099003)(22082099003)(18002099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?58QsBOVQz1uISnxj1xv1y1+6SUY2DhbI3eEBrUNzi2hk/B2FdCuRPNeKeo0R?=
- =?us-ascii?Q?No/Q5RhUfrsdaCtyBjMIxPvuSpFFXcKQED3GZ1l9ZGV4JOMzzT6XJ+aAoEp6?=
- =?us-ascii?Q?s1Td4QICTxNa+S5LlWzwWTvt9RFX6E+mblKAq9SBipdfZYFVwBwS6yAHozBs?=
- =?us-ascii?Q?96qxxGaBUvFQhc2TEOl6r6hOz1037vHZbeL6Gxalq0y9E/zSNIqkE5LCtDXb?=
- =?us-ascii?Q?+sFfPxlC+3UMLFiZvPcs59XF7b6X4qk5acZCPPXz9FrgnLp3ASLRzVMBz+Rc?=
- =?us-ascii?Q?HbbcbCZYWoCviETFVYMfhW7RjFI4n9LaF25iY8YNmbfrOr5ffe8w8NE3lvhT?=
- =?us-ascii?Q?mrci1/wLeOztbw/bJsF/2ngZwE0UM4SpZaopRv+b28f3JUdHfHgsirR5M3T1?=
- =?us-ascii?Q?/Sk//KoiL1LnRMHiRVN4JzciSQqGm5N98tU7zltu+c+NuZUyT8z/ssc0riP+?=
- =?us-ascii?Q?CFib6k1fadSPdxbizqOGto3JXamKqIfBECGUs0d/frFIojLMY9xzWA2uY/J+?=
- =?us-ascii?Q?aU2txsnMhkJ04896JGKxC1oVg4TXB10xgo+0iKx3+t2smfXUwic4UKXHooP6?=
- =?us-ascii?Q?0VKAqjYKLOJWd451HXR52QkiZMTRvXdbXXczmT1IYojSvI7Xom2zfhGAuMtV?=
- =?us-ascii?Q?ebWVL8d/BKzt+TGiBQcrS19KgpKYQ0LtE00ixa+3uqEpQ0sRxOwhH5b3z0BN?=
- =?us-ascii?Q?gXRo71OkGDAmHKKoU80JUK/+5DqHQYCXw9mxsSUdcG6TvtCHt4Ds+Wiaaqbb?=
- =?us-ascii?Q?UKAspMcscGu/zmPyuq/yD3ARBBQrF3FV47ecvBU980C1z7Nbz7Ax6eGfoXK1?=
- =?us-ascii?Q?iq10el8dxV7xQxMYrURi6bFxUC91BD7t4cg90gUXcjw/kVNFWGb4pVAbA7TQ?=
- =?us-ascii?Q?ZCs0UY5sSY8iPIobWixNDoFBmKtm40C1r6BWPH8dYZoO+M4fo9jBn2PAje5h?=
- =?us-ascii?Q?I54eD+vqysv5dcNxAfhCKE6j830Et5SComoybR4gRCauTwdCkqtzmiRyigcb?=
- =?us-ascii?Q?s/pxZK/8EsiUL4+Kn1Q5i/+w5g0S92VkFzzf+3hY9F0aAir/k7HOExx4DyJd?=
- =?us-ascii?Q?jgz2aaDhWzrIPmJIOWx8K6SMZamfghhyO4rKk89QcQosU94XPMaNHK10ZxAh?=
- =?us-ascii?Q?hrcpCmSWet0ApWPIbscfWmE43fU9OA7+Fiz57bvcbr0D3CKmxYaR3GpIhrdV?=
- =?us-ascii?Q?44gsWbSx+b8ZiU9udHXLdBBDl7FtHzuFtq2yfYwUzuZqaWYSdJKP3fPDoBxe?=
- =?us-ascii?Q?MxuGGrRlcgkimkfqDr0CsNWF/hDkFqObRSCTEFajTItEm83jX3JhGALwtgXh?=
- =?us-ascii?Q?tAt5KlTnkarlVq1xEGVJGyxtMt+XOxlFdqGQYd9ckQDVy7tKS3Q0zadklt7r?=
- =?us-ascii?Q?dA7mlSPV3gpoX0qrRgEMH+zZfbqZVySeHSR95pCOBwrbuKO9IUUM/B+Es8N2?=
- =?us-ascii?Q?fXCp68blTpVYci2U16lJW5LV5lEr46BK6RvvFH//xOlZcGNQWiJyvSGc6N9p?=
- =?us-ascii?Q?DUTlCocH4WEF90GPi4bV1kCPOKnFpRwn33P05d+H7LVYY6UioWqo/oXN+00B?=
- =?us-ascii?Q?3tLpsNKU5INx/2UnbRad//dd/KGJ6Oi+ijjm0ku7UoCLPz3dyupscX2iIWz6?=
- =?us-ascii?Q?fFEPBZjixD/ewpMz6lvhZuYclHbSVyjuFPNDZ2T7MA79wNRkSAtqHZpWiRCJ?=
- =?us-ascii?Q?GPWGgi/m743s1bp6gIWNke919FUG96ULzzIyp7EeCi3/8i/hSWR3USFAAVB+?=
- =?us-ascii?Q?Va0yU31CFntGim/q3OxVQjc05tak+ac=3D?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: dcda1d1e-67b6-4508-966e-08df55c3a986
-X-MS-Exchange-CrossTenant-AuthSource: ZQ4PR01MB1282.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 07:11:36.3079
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8NFPcICGwUbK0nPALQfk9uZZqAWBnb8X2/wlY/pPHFk6PeFFku6RiOrDZP90ZObGSsRYvgg8V55qLJUhyecs/vTt38aB5CpyzoCcLqq9S2g=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ4PR01MB1217
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v2] net: mana: Add CQE polling as first level TX
+ timeout recovery
+To: sashiko-reviews@lists.linux.dev, linux-hyperv@vger.kernel.org,
+ linux-rdma@vger.kernel.org
+References: <20261207054831.3262209-1-sahilchandna@linux.microsoft.com>
+ <sashiko-outbox-255827@kernel.org>
+Content-Language: en-US
+From: Sahil Chandna <sahilchandna@linux.microsoft.com>
+In-Reply-To: <sashiko-outbox-255827@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 12/8/26 07:52, Guenter Roeck wrote:
-> On 12/4/26 06:35, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 2 potential
->> issues to consider:
->> - [Medium] watchdog: starfive: starfive_wdt_start() discards wdt->reload
->>    on JHB100 resume
->> - [Low] watchdog: starfive: starfive_wdt_int_clr() writes RESTART before
->>    LOAD
->> --
->
-> Those look like valid concerns to me. Please take a look.
-
-Thanks, both are valid.
-
-- Low: introduced by my patch 3/3. The restart key reloads the counter
-  from LOAD, so LOAD has to be written first. I will move the restart
-  key write into starfive_wdt_set_reload_count() in v2.
-
-- Medium: not specific to JHB100. starfive_wdt_resume() is the only
-  caller that passes count != wdt->count to starfive_wdt_start(), and
-  start() then overwrites LOAD with wdt->count before enabling the
-  watchdog, so the saved remaining count is discarded on JH7110 as
-  well. I will look at it separately and send a fix as its own patch.
-
-Both will go out after the merge window has closed.
-
-Thanks,
-Henry
+On 08-12-2026 11:18, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] net: mana: time-only escalation in mana_tx_timeout() misses
+>   wedged EQ
+> - [Medium] net: mana: missing barrier in mana_tx_multi_queue_stalled()
+> - [Medium] net: mana: missing txqueue bounds check in mana_tx_timeout()
+> --
+> 
+> commit 117ab57c3c1c4a3ee361d4cf13e8cb6a1a682b81
+> Author: Sahil Chandna <sahilchandna@linux.microsoft.com>
+> 
+> net: mana: Add CQE polling as first level TX timeout recovery
+> 
+> This commit changes mana_tx_timeout() to schedule NAPI on the stalled TX
+> queue's CQ on a first timeout instead of immediately queueing a port reset,
+> escalating to a port reset if multiple queues are stalled or the same queue
+> times out again within 2 * watchdog_timeo.
+> 
+>> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+>> index 95bf153c3e1a8..7c08a49ae9f49 100644
+>> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+>> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+>> @@ -959,11 +959,37 @@ static int mana_change_mtu(struct net_device *ndev, int new_mtu)
+>>  	return err;
+>>  }
+>>  
+>> +static bool mana_tx_multi_queue_stalled(struct net_device *netdev)
+>> +{
+>> +	struct mana_port_context *apc = netdev_priv(netdev);
+>> +	bool queue_stalled = false;
+>> +	struct netdev_queue *nq;
+>> +	unsigned int i;
+>> +
+>> +	for (i = 0; i < apc->num_queues; i++) {
+>> +		nq = netdev_get_tx_queue(netdev, i);
+>> +
+>> +		if (!netif_xmit_stopped(nq) ||
+>> +		    !time_after(jiffies, READ_ONCE(nq->trans_start) +
+>> +					 netdev->watchdog_timeo))
+>> +			continue;
+> 
+> [Severity: Medium]
+> Does this need an smp_mb() or smp_rmb() between netif_xmit_stopped(nq) and
+> READ_ONCE(nq->trans_start)?
+> 
+> netif_tx_stop_queue() orders its trans_start write before setting
+> __QUEUE_STATE_DRV_XOFF, paired with smp_mb() in dev_watchdog().  Although
+> dev_watchdog() freezes queues first, mana_xdp_tx() does not check
+> __QUEUE_STATE_FROZEN and can call netif_tx_stop_queue() concurrently.
+> 
+> On weakly ordered architectures such as ARM64, the load of nq->trans_start
+> can be reordered ahead of nq->state, pairing a newly stopped queue with a
+> stale trans_start and falsely escalating a single-queue transient stall to
+> a full port reset.
+> 
+> [ ... ]
+> 
+Ack,addressed in v3.
+>> @@ -980,11 +1006,37 @@ static void mana_tx_timeout(struct net_device *netdev, unsigned int txqueue)
+>>  	if (test_bit(GC_IN_SERVICE, &gc->flags))
+>>  		return;
+>>  
+>> -	/* Note: If there are pending queue reset work for this port(apc),
+>> -	 * subsequent request queued up from here are ignored. This is because
+>> -	 * we are using the same work instance per port(apc).
+>> +	if (!apc->port_is_up)
+>> +		return;
+>> +
+>> +	tx_qp = apc->tx_qp[txqueue];
+>> +	last = READ_ONCE(tx_qp->txq.last_tx_timeout);
+>> +	WRITE_ONCE(tx_qp->txq.last_tx_timeout, jiffies);
+> 
+> [Severity: Medium]
+> Can apc->tx_qp[txqueue] read out of bounds here when apc->num_queues is
+> smaller than netdev->num_tx_queues?
+> 
+> mana_probe_port() allocates netdev->num_tx_queues up to
+> gc->max_num_queues_vport (up to 64), while apc->tx_qp only has
+> apc->num_queues entries (16 by default).  dev_watchdog() iterates up to
+> netdev->num_tx_queues rather than real_num_tx_queues.
+> 
+> During a detach/attach cycle lasting longer than watchdog_timeo,
+> mana_detach() stops and stamps trans_start on all netdev->num_tx_queues
+> queues via netif_device_detach() without disarming watchdog_timer, and
+> mana_attach() sets apc->port_is_up before netif_device_attach() wakes them:
+> 
+> CPU0                              CPU1
+> mana_detach(ndev, false)
+>   netif_device_detach(ndev)
+>     netif_tx_stop_all_queues()
+> ...
+> mana_attach(ndev)
+>   apc->port_is_up = true
+>   netif_device_attach(ndev)
+>     set __LINK_STATE_PRESENT
+>     netif_tx_wake_all_queues()
+>       /* wakes 0..num_queues-1 */
+>                                   dev_watchdog()
+>                                     /* skips woken 0..num_queues-1 */
+>                                     /* sees inactive queue i stopped */
+>                                     mana_tx_timeout(ndev, i)
+>                                       apc->tx_qp[i]  <-- out-of-bounds read
+> 
+> That reads past apc->tx_qp and dereferences a wild tx_qp pointer for
+> last_tx_timeout and napi_schedule(), causing memory corruption or a kernel
+> oops.  Checking txqueue >= apc->num_queues before indexing apc->tx_qp
+> prevents this.
+> 
+Ack,addressed in v3.
+>> +
+>> +	/* If more than one queue is stalled or if particular queue has been
+>> +	 * stalled again in less than 2 * timeout, progress to port level
+>> +	 * reset recovery.
+>> +	 */
+>> +	if (mana_tx_multi_queue_stalled(netdev) ||
+>> +	    (last && time_before_eq(jiffies, last +
+>> +	     2 * netdev->watchdog_timeo))) {
+>> +		/* Note: If there are pending queue reset work for this
+>> +		 * port(apc), subsequent request queued up from here are
+>> +		 * ignored. This is because we are using the same work
+>> +		 * instance per port(apc).
+>> +		 */
+>> +		queue_work(ac->per_port_queue_reset_wq, &apc->queue_reset_work);
+>> +		return;
+>> +	}
+> 
+> [Severity: Medium]
+> Can a single wedged parent EQ fail to escalate to a port reset here?
+> 
+> When a parent EQ loses its MSI-X interrupt, scheduling tx_qp->tx_cq.napi
+> drains the TX CQ once and wakes the queue, but does not recover the EQ.
+> If the queue then takes longer than watchdog_timeo (15s) to fill and stop
+> again, the next timeout arrives more than 2 * watchdog_timeo after last.
+> 
+> Because last_tx_timeout is overwritten on every timeout, time_before_eq()
+> stays false and mana_tx_timeout() keeps polling instead of escalating.
+> This regresses recovery into repeated 15-second TX stalls and leaves the
+> paired RX queue on apc->eqs[i].eq permanently dead, as RX has no watchdog.
+> 
+> Checking whether a normal EQ interrupt arrived since the last CQE poll (for
+> example via cq->dim_event_ctr, incremented only in mana_schedule_napi())
+> would detect an unrecovered EQ regardless of TX rate.
+> 
+Ack,addressed in v3.
