@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794540;
-	b=bCRARJD8g8+7DK15L6MPnkq6QXf8VUQACFDH6mHWXiZwN1AYpEbmSJGZ6mZbOgG31sBZ
-	 7RIwW4GuAz3sm13Tq6htFROqKIqXGB3CDSOdXQ8f84CUoPF5Fpp01ttwpLFmsP8D0xkCQ
-	 RLVhFE76FBuVFWGZVk2P40hWz82zZj2hyModkdR3vcXnYALouLe+zvdvEp6EU5hSYRBh6
-	 yU5jj8Dcns/zIWItgNRlRWkNmUuDZK3c3Yupuym8scuvjdZ8X5g8xdJGXPmupE8V/X5eF
-	 qEZTPS1qhLrlJxxZHTUUGAvefx1yi7Y5ieTHhVQL9LB1Vzjaj5jBQPpB7NHeoLSWLMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794540;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6dqjjX49FIUi1GHVmsUsEzp01O1KXrDuttcfNDioUFs=;
-	b=S/PMpyS3OyM5fY63Lg3KMVoBs/x6m7nFNC+4bdysYYcqJvWW8S61ZjXrILmvv80zllTn
-	 Es2ItQw1Z35XT6dKyiu/RW/faZceBpjyCX7sxWxeHCmOP8/Um6R4ODtJD6uJLOLTmUhGo
-	 0ggDGUQ+Nt39KBMU36xZiQtM9yamuNNgqeJwSTZGrmVskTA8MlJvtm+ioiG+ta1Voye4T
-	 EpddfMEjbcHL2jMWvkhGwq3GAXzJBf7ZZkglbVRnfsSiTSRj5alx7YfdOAzlqhXHXqIj4
-	 nbAqAM3f6iSGK4cFgCn4LR8cf3b3h5LgkfjfD0IiPt49fMUm9lxtXGhoCSOBAAsWPAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bEY9ehyu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796794645;
+	b=qIcCVeYWYJTodvQW8RkEcMZmYwXarThn/7R10zAQK7gttLXcC9+y85tPSb+LIukRuH5+
+	 ZBYG81oUWFAym/Qom1g09HwKBb+HPRbm8FJO4wxW/PMea2DEuwE9upOqw7xnbBh6LNljL
+	 lUVbZ64vu/wm8xFKR9Fw8UG2T4iQqb+E1NgFUu1+iDZoon5QVvvIpvWFpHVx0QxIfaPNU
+	 PyV1TSG/z+RFeYU9B0aFvXEJm+Bb6mky8WgP0Xi2VgJs2CssFk3hDpBkJAYZ4R63Vo8GO
+	 1yNhRM8Z/4wQajYqCn8UveUwh2/cB8brDa8izIUuxi2mtGTI6Y9pIHVW7Tt6LJU3NKw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794645;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rfQ9JQQy38vTcf9k0axOHUakF4u7x5ROmg9dPGEwja8=;
+	b=N5q0sDklYpffX8Ewk7uvUsZcOe+FzqgtZFCYa5KXj2VmHDMrt0SY4LBdZx9GC4GooDwM
+	 ZLEeoWpg91ZxuyU9zb6XILobTmV71TXhO2gQKTO3O4IGufWKXZl0TisKxo90Dr9ZwWo3s
+	 9Y9shN05ddynk1Ow5CskIAgpiBcsOzZwKbFcYHGIZe9GIeeiotHtGgZcrk8lrkTqmLqhC
+	 7gnUTThuiemhlMXMIL1QeHNkD2wzuP89pKvrBA6/ZlN7yyyjlnLWicDZxniiN5nEHg3pp
+	 F9VhbjiZIp1JJL+jN5A6iHU2Ozvx2uhxODzU04mMEui0YNwD/SDeKXg7sAEQUJTtIwg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jk0JJsUB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.48
+Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com [209.85.217.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2840606A31D;
-	Wed,  9 Dec 2026 05:35:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E8A606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 05:37:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33E8A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bEY9ehyu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01B021F0092B;
-	Wed,  9 Dec 2026 05:35:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jk0JJsUB
+Received: by mail-vs1-f48.google.com with SMTP id ada2fe7eead31-7cc0e865dd1so129011137.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 08 Dec 2026 21:37:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796794644; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gy2IK9ipwEgoAessxQBfohzP13A5kqY0tb4dZgQ/YZAz612vx6KJ0XQILSzYbXvRS/
+         xmN3o0/05cen9dkdtjf5kOf5HfVPOxQVMzsO1rx+AmCvQdCOIkuT1+KrgmLRrytzmYrz
+         CFUv6END7V9I2VP0uARopxM6pg18yosjgafHdDk2bKgRyrL4gHtnrjX9uLuzojHsb/38
+         NKftYHP4X9+Ky1gC+l3NQUu/TX9UO4qbfuRPq9QWwJfLBUMJdIBgsmRQZAYo3sNd8XWx
+         DLPcvOse90aZXjRGeJRbFQL3G9mhHEg5kzllQrpfw6lWTkP2ycskTVU45x/GVs/G9mzn
+         nbyw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=rfQ9JQQy38vTcf9k0axOHUakF4u7x5ROmg9dPGEwja8=;
+        fh=GA8UsA/+tooSqgMco1dK+kfPwRB9VfSLMpQm8uMl15Q=;
+        b=kXc4G5P/RghEJIx6JucqtEuUnuUjFXy8IE63TUM3bcy6w88w5aGi/Vcr3TqRbdvHD0
+         gxPez1ZRONnKnXFs7pXt5t6y8ftV3bwo0uWUlM3X0HAuoCcSpErUW5bSVffDiFs3UTQ3
+         v9tDKADuyM/XKxh+45hRaz0cC6Iau1r4DY9wh0zmG9A4qt5ZQCneLncXF8ri5olbwCf2
+         QyqmAuoxRBaMDVhGq17lK9Uff1xsAjjaeP8ISVM6++HakNvsqDkiTXtu8Q85+XQwGfg8
+         efq1I5XEzdHv8/KWt1PAB6KuFP7apUHH2vVQZNat4WZXl/FENOX1Geljlc6cDwxXODm0
+         3tBA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794539;
-	bh=6dqjjX49FIUi1GHVmsUsEzp01O1KXrDuttcfNDioUFs=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=bEY9ehyuTsQkUmpB/eeo+VrhHwJ1GnaPOSqinwh37OntpB5RIO9J64TUuksqavpRN
-	 Jfw0AhVkTJiFNr8MuvVnK27GrRhV1Ml/RBAXdUWpiiPoCo28IuAH7dcovc3tocnEKI
-	 /IDTF8arS+DJAP1s1LXSDygiwXnYsgCUdqHCBYSM=
-Date: Tue, 8 Dec 2026 21:35:38 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: sashiko-bot@kernel.org, linux-trace-kernel@vger.kernel.org, Masami
- Hiramatsu <mhiramat@kernel.org>, Matt Wu <wuqiang.matt@bytedance.com>,
- Shashank Mohan Jain <jain.sm@gmail.com>
-Subject: Re: [PATCH 2/2] lib/tests: add KUnit test for nested objpool pushes
-Message-Id: <20261208213538.4b14f8c011bf3043564a810f@linux-foundation.org>
-In-Reply-To: <sashiko-outbox-258055@kernel.org>
-References: <11c3ffcb95c54bd7a67b19d3f0ae678e.0@linux-foundation.org>
-	<11c3ffcb95c54bd7a67b19d3f0ae678e.2@linux-foundation.org>
-	<sashiko-outbox-258055@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1796794644; x=1797399444; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rfQ9JQQy38vTcf9k0axOHUakF4u7x5ROmg9dPGEwja8=;
+        b=Jk0JJsUBiz7pFHfv/Rkdt30uzrKhSvRoub1EudSW4xu7Q/vCz5yjXzL6QcFIKBAQL3
+         Hpg23+SHjmyJSxFC6fT1Gwd4A8LtUES4L4skO4j3+oUGmTQEHoA/f7qk9bPwGmDwR160
+         3o6e0tKV6oXv+mQtPGBcJQrunO4ruiYdbQhRWpdHboZadzykbK7tYqa19GgebU/+R3r3
+         2P0NtaQ7x0B5WYM5kezg6Rk21KrVxEr6RR2K9zlD57WCiCuCvUbnHGxpXTmgtdHMyLRW
+         yVWQ6wGr7Ebnw3ZjEg6At5nWFNxVnSjNQSpsG710nlVgtS/NvSQmQ7OYbqfTKQG7FyJj
+         MmLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796794644; x=1797399444;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rfQ9JQQy38vTcf9k0axOHUakF4u7x5ROmg9dPGEwja8=;
+        b=JQMtD2DObGrnJr7fhQf1u7hbasw22PXBkOOUjfdS5y3etDRLR7FpphUDCNrGBjGeAl
+         h/1PCa7vUWesEHPn+h5TUXLF3xa8+0nJF9kug7BNJSkkCXiQSi1ZV5RT1bqaC/oEmPwH
+         eKcEZC8CnQNCdRzdfwXKGBiXLyAAvqr0M/sX2DOL/V9/fUxBpDq4DHv5Yf5MGgUDwjI4
+         PmB8IdKmQg4oSJgqdB4yY0UbU9qn689LCE3KnghlwsV49tEoHkuWOewGI6KyO1IEpOXs
+         1RHJGfYjQMv/8yp1eD+OVfu9vfDWT300h4EBtRgNYmnPdnkUOzCf/Aendi2MWPL20U8b
+         g9pQ==
+X-Gm-Message-State: AB4q+uGTMcGpQJmzGxphw1APVnE2S0PJMtK90j7/QRsjpM4jMeSQBhtd
+	VxjxZHJH6ZG4I1jqjImXCKVLPLDST4F56M2xw+WZI1fB8mivjwG7q/sSXY+tSwzsFv5Ek9H2ng9
+	9WesIfAHdhctG4Z2cyedh2pZoO1wSSREIS3N3BBc=
+X-Gm-Gg: AZFdTZezFdYhTef7j4jZrG11BysMES7fgr5XKnSa4fvltFTpIuEy06DfVkkt0VWTdBZ
+	85SVyYXP/VDFivdQ56NrwX/Y/fXyopr/AxsfqAXKMed0dLbC0kfX4OlESn8DvTbgPeIjJ/CpyOa
+	eZQH5qd+y9+C+ZK97C1lRfQ8kmgdY3zkySoMJyQakoVrxezfUtCg3PgF6UjbpDcUPKRWFHCydJX
+	IoKQfZHv4mt49H8xQE/b85MmgLBGOl5yBKXDionHqB37TqfK/+z1oggCspkeSQv5l229XT8CqGT
+	X0mpEn0EcA5hyep41MYLhLx2YzSp8yIoezceWAekDhVuYnqOeoIoggNZuGxMXmIMrjuLkDaes8J
+	D9xkPI+Wsu98xbRwLueC2qf2GI20KtesWPMorlEcdvwL5l1bXgaAQtG82fUpQHWuqZJPPoLA0nS
+	t0jcCwq1WAEcMoO9BnkzmHHtDq9nb2oFFvm3a/ybYnlAmG77wjT8MomhEO/Ad/GpRNLfSNAGwoC
+	UODllZYWQOhmWqp16j8EfHkEMqoBSc=
+X-Received: by 2002:a05:6102:4410:b0:7a6:85d6:8ae0 with SMTP id
+ ada2fe7eead31-7db48ae0087mr627970137.1.1796794644172; Tue, 08 Dec 2026
+ 21:37:24 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,194 +104,109 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+References: <20261208-submit-mtd-partition-publication-v1-v4-0-75c711c0a746@gmail.com>
+ <20261208-submit-mtd-partition-publication-v1-v4-1-75c711c0a746@gmail.com> <sashiko-outbox-258057@kernel.org>
+In-Reply-To: <sashiko-outbox-258057@kernel.org>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Tue, 8 Dec 2026 22:37:12 -0700
+X-Gm-Features: Aa3M54rh3CchlkWBQN2gqr_aL2Db4P89WtthkYebWVwS8cGpdo2xAo5yzTG27lA
+Message-ID: <CADvTj4p6zk2XegJk7EdpfDzsgD7+dW8gc2EN7FQMwhWsJ8WF8g@mail.gmail.com>
+Subject: Re: [PATCH v4 1/3] mtd: serialize dynamic partition registration with removal
+To: sashiko-reviews@lists.linux.dev
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>, Richard Weinberger <richard@nod.at>, 
+	Vignesh Raghavendra <vigneshr@ti.com>, Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>, 
+	Luca Ceresoli <luca.ceresoli@bootlin.com>, Yuqiang Sun <izaiahsun@gmail.com>, 
+	linux-mtd@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 09 Dec 2026 04:54:47 +0000 sashiko-bot@kernel.org wrote:
-
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] lib/tests: missing CPU hotplug lock and pcpu check in
->   op_run()
-> - [Medium] lib/tests: op_fini() defeats teardown guard and risks lockup
->   or underflow
-> - [Low] lib/tests: OBJPOOL_KUNIT_TEST lacks HIGH_RES_TIMERS dependency
->   or check
-> - [Low] lib/tests: op_run() CPU ordering forces full-mask scan in
->   objpool_pop()
+On Tue, Dec 8, 2026 at 10:05=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mtd: BLKPG returns -ENODEV after add_mtd_device() publishes
+>   /dev/mtdX
 > --
-> 
-> commit 123b740545f7f5b5aa51b30b58d11e71cd473d8e
-> Author: Shashank Mohan Jain <jain.sm@gmail.com>
-> 
-> lib/tests: add KUnit test for nested objpool pushes
-> 
-> This commit adds a KUnit test suite for objpool pushes that nest on the
-> same per-CPU slot, using a pinned hard hrtimer to interrupt task-context
-> pushes.
-> 
-> Link: https://patch.msgid.link/20260928084125.67104-3-jain.sm@gmail.com
-> 
-> > diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-> > index 5db38ce48e83f..3382166ad6395 100644
-> > --- a/lib/Kconfig.debug
-> > +++ b/lib/Kconfig.debug
-> > @@ -3504,6 +3504,19 @@ config TEST_OBJPOOL
-> >  
-> >  	  If unsure, say N.
-> >  
-> > +config OBJPOOL_KUNIT_TEST
-> > +	tristate "KUnit test for nested objpool pushes" if !KUNIT_ALL_TESTS
-> > +	depends on KUNIT
-> > +	default KUNIT_ALL_TESTS
-> 
-> [Severity: Low]
-> Should OBJPOOL_KUNIT_TEST depend on HIGH_RES_TIMERS, or skip at runtime
-> when hrtimer_resolution > OP_TIMER_NS?
-> 
-> Default kunit.py runs enable KUNIT_ALL_TESTS without HIGH_RES_TIMERS.
-> Without high-resolution timers (or with highres=off), hrtimer_forward()
-> clamps OP_TIMER_NS (10 us) to one jiffy, cutting timer firings by 400x to
-> 1000x and risking spurious KUNIT_EXPECT_GT(test, ctx->nested, 0UL) failures.
-
-Without CONFIG_HIGH_RES_TIMERS the test'ss timer fires once per tick
-instead of every 10 microseconds, so each case gets a few hundred timer
-pushes instead of hundreds of thousands.  The test still passes if any
-one of them nests inside objpool_push().  Sashiko's cures would stop
-the test running in the default kunit.py build, so no change.
-
-> > diff --git a/lib/tests/objpool_kunit.c b/lib/tests/objpool_kunit.c
-> > new file mode 100644
-> > index 0000000000000..257d3e012c3cb
-> > --- /dev/null
-> > +++ b/lib/tests/objpool_kunit.c
-> 
-> [ ... ]
-> 
-> > +/* Runs when the case ends, also when an assertion aborted it. */
-> > +static void op_fini(void *data)
-> > +{
-> > +	struct op_ctx *ctx = data;
-> > +	int i;
+>
+> commit 1878fdb56937eefd0570b1ec8d82df58b012366b
+> Author: James Hilliard <james.hilliard1@gmail.com>
+>
+> mtd: serialize dynamic partition registration with removal
+>
+> This commit adds a partition_updates_allowed flag to struct mtd_master,
+> protected by chrdev_lock, so BLKPG ioctls are only accepted between the e=
+nd
+> of mtd_device_parse_register() and the start of mtd_device_unregister().
+>
+> > diff --git a/drivers/mtd/mtdcore.c b/drivers/mtd/mtdcore.c
+> > index b170c3144ca8f..3033e19ae35a8 100644
+> > --- a/drivers/mtd/mtdcore.c
+> > +++ b/drivers/mtd/mtdcore.c
+> > @@ -1180,6 +1180,10 @@ int mtd_device_parse_register(struct mtd_info *m=
+td, const char * const *types,
+> >               register_reboot_notifier(&mtd->reboot_notifier);
+> >       }
+> >
+> > +     mutex_lock(&mtd->master.chrdev_lock);
+> > +     mtd->master.partition_updates_allowed =3D true;
+> > +     mutex_unlock(&mtd->master.chrdev_lock);
 > > +
-> > +	for (i = 0; i < OP_NR_OBJS; i++)
-> > +		objpool_drop(ctx->objs[i], &ctx->pool);
-> > +	objpool_fini(&ctx->pool);
-> > +}
-> 
+> >  out:
+> >       if (ret) {
+> >               nvmem_unregister(mtd->otp_user_nvmem);
+>
 > [Severity: Medium]
-> Does objpool_fini() here defeat op_run()'s teardown guard and risk a hard
-> lockup or refcount underflow?
-> 
-> op_run() guards its drain loop with (int)(slot->last - slot->head) >= 0
-> because __objpool_try_get_slot() spins forever with local IRQs disabled
-> when slot->last falls behind slot->head.  objpool_fini() unconditionally
-> runs while (objpool_pop(pool)), hitting that spin on a regressed objpool.
-> 
-> If any poppable objects remain in the pool (for example, after a NULL
-> entry stopped op_run()'s drain loop early), dropping all OP_NR_OBJS
-> references leaves pool->ref at 1, so objpool_fini() underflows pool->ref
-> and skips objpool_free(), leaking the pool.
-> 
-> Calling objpool_free(&ctx->pool) directly once the workers and timer have
-> stopped avoids both problems.
+> Can setting partition_updates_allowed at the end of
+> mtd_device_parse_register() cause early BLKPG ioctls to fail with -ENODEV
+> after /dev/mtdX is already published?
 
-An objpool which left 'last' behind 'head' for good would already spin
-in the pops which the test does during the run.
+Yes, that is intended. With CONFIG_MTD_PARTITIONED_MASTER, the master
+is registered before parse_mtd_partitions(). If parsing then fails, for
+example with -EPROBE_DEFER, the error path removes the master with
+del_mtd_device(), which leaves its partitions in place. A partition
+added through BLKPG in that window would stay registered after the
+driver frees the master. Until registration has succeeded, BLKPG cannot
+know whether the master will be removed, so the update is refused, as
+it is once removal has started.
 
-> [ ... ]
-> 
-> > +	cpu = cpumask_first(cpu_online_mask);
-> > +	pcpu = cpumask_next(cpu, cpu_online_mask);
-> > +	ctx->cpu = cpu;
-> > +	slot = ctx->pool.cpu_slots[cpu];
-> 
-> [Severity: Low]
-> Does placing the remote popper after the pusher in CPU order make
-> objpool_pop() scan the rest of cpu_possible_mask on every pop?
-> 
-> objpool_pop() scans forward with for_each_possible_cpu_wrap() from pcpu,
-> so with cpu < pcpu it checks every remaining empty possible CPU slot
-> before wrapping to ctx->cpu.  With many possible CPUs or slow
-> instrumentation, pushing pop latency past 10 us starves OP_IRQ stock
-> during OP_TASK pushes and can fail KUNIT_EXPECT_GT(test, ctx->nested, 0UL).
-> 
-> Swapping cpu and pcpu when remote_pop is true avoids the full-mask scan.
+> add_mtd_device() calls device_register(&mtd->dev), creating /dev/mtdX and
+> emitting KOBJ_ADD before mtd_device_parse_register() finishes.  With
+> CONFIG_MTD_PARTITIONED_MASTER, this window spans parse_mtd_partitions()
+> (flash I/O and module loading), and even without it the master is publish=
+ed
+> before mtd_virt_concat_create_join() and register_reboot_notifier().
+>
+> CPU0                                CPU1 (udev / mtdpart)
+> mtd_device_parse_register()
+>   add_mtd_device(mtd)
+>     device_register(&mtd->dev)
+>   parse_mtd_partitions(...)
+>                                     open("/dev/mtdX")
+>                                     ioctl(fd, BLKPG, ...)
+>                                       mtdchar_blkpg_ioctl()
+>                                         return -ENODEV  <-- spurious fail=
+ure
+>   partition_updates_allowed =3D true
+>
+> Tools such as mtdpart invoked from udev rules do not retry -ENODEV, so
+> dynamic partition setup on boot or hotplug can fail even though device
+> registration succeeds.  Holding chrdev_lock across registration until
+> partition_updates_allowed is set would let early BLKPG callers wait for
+> registration to complete instead of failing.
 
-Correct.  A pop reads two words per empty slot, so that needs thousands
-of possible CPUs.
+Built-in drivers normally finish registering before userspace starts,
+so only a device registered later, with a caller that runs BLKPG as
+soon as it appears, can see this. Neither mtd-utils nor systemd's udev
+rules run mtdpart when a device appears.
 
-> [ ... ]
-> 
-> > +	if (remote_pop) {
-> > +		popper = kthread_create(op_popper_fn, ctx, "objpool_kunit_pop");
-> > +		if (IS_ERR(popper))
-> > +			kthread_stop(task);
-> > +		KUNIT_ASSERT_FALSE(test, IS_ERR(popper));
-> > +		kthread_bind(popper, pcpu);
-> > +		wake_up_process(popper);
-> > +	}
-> 
-> [Severity: Medium]
-> Can concurrent CPU hot-unplug pass nr_cpu_ids to kthread_bind() or
-> migrate the timer away from ctx->cpu?
-> 
+Waiting instead would mean holding chrdev_lock through partition
+parsing and the MTD add notifiers, which can attach UBI to a partition.
+Every ioctl on the master and its partitions would wait for that,
+including the MEMGETINFO that udev's mtd_probe issues on each new
+device.
 
-A failed KUNIT_ASSERT() kills the task, which cannot happen with the
-hotplug lock held.
-
-
-
-incremental fix:
-
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: lib-tests-add-kunit-test-for-nested-objpool-pushes-fix
-Date: Tue, 08 Dec 2026 21:19:19 -0800
-
-pick the CPUs before checking that there are two of them
-
-If a CPU goes offline while objpool_test_nested_push_remote_pop starts,
-the popper thread can be bound to CPU number nr_cpu_ids, which is not a
-CPU.
-
-op_run() checks num_online_cpus() first and picks the two CPUs later,
-after it has allocated the pool.  With one CPU left by then,
-cpumask_next() returns nr_cpu_ids and op_run() passes that to
-kthread_bind().  Sashiko pointed this out [1].
-
-Pick the CPUs first, and skip the case when there is no second one.
-
-Link: https://lore.kernel.org/sashiko-outbox-258055@kernel.org [1]
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Shashank Mohan Jain <jain.sm@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Matt Wu <wuqiang.matt@bytedance.com>
-
- lib/tests/objpool_kunit.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
---- a/lib/tests/objpool_kunit.c~lib-tests-add-kunit-test-for-nested-objpool-pushes-fix
-+++ a/lib/tests/objpool_kunit.c
-@@ -223,7 +223,9 @@ static void op_run(struct kunit *test, b
- 	int i, n = 0, cpu, pcpu, in_pool = 0, lost;
- 	struct op_obj *obj;
- 
--	if (remote_pop && num_online_cpus() < 2)
-+	cpu = cpumask_first(cpu_online_mask);
-+	pcpu = cpumask_next(cpu, cpu_online_mask);
-+	if (remote_pop && pcpu >= nr_cpu_ids)
- 		kunit_skip(test, "needs at least 2 CPUs");
- 
- 	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-@@ -256,8 +258,6 @@ static void op_run(struct kunit *test, b
- 		ctx->stock[obj->owner][ctx->nstock[obj->owner]++] = obj;
- 	}
- 
--	cpu = cpumask_first(cpu_online_mask);
--	pcpu = cpumask_next(cpu, cpu_online_mask);
- 	ctx->cpu = cpu;
- 	slot = ctx->pool.cpu_slots[cpu];
- 
-_
-
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-submit-m=
+td-partition-publication-v1-v4-0-75c711c0a746@gmail.com?part=3D1
