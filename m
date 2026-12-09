@@ -1,96 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796841435;
-	b=zm5Fedtz6IYfY7ZUjkBZnnqTrnFkv2CpScUa4ounLUefDIaA58UJr5R41b5eNZxMl/Bw
-	 +dG8amCijziwAGO7FtZoXVMr3FQ97uINiUqzB+wLQ1ilugKhmCg7otlWqyDRaBCKH/Vaq
-	 BoTjrtOUCydlr5gjjj7wXQx9WHvlDgM34ijJ8uvW+ZefekYbSjqc/Wz2fn9b8t+ebAs//
-	 YUY73Di8uO0iAbiM9eythMb2Ly2DLrid+Vo3blpcQXbEaBBFw5Ia8c46W8WDfj8MywmsY
-	 5Wvco/0B5BHSFWONF/XbKfdU5A3gXAFBqbSOUTFF1zpUpr+3LODZI5e263Y0beyknCg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841435;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=XQAHjssa6pdmuATnVp93KHQIe73jKLY/0r7SooBUxaE=;
-	b=k6KmD8oNkVuk3MjxKGMo0sZ1+g4XM6iTe+o/sCH6PEtuCQErEU6PQRx8q1RtPD/s+iNO
-	 TZM9R6DjCEZmBEJQCEjBsJ3b4LWXk2sTJThNCvYddmou+wKzQ6TqEnKQlz5vorRVfJZDN
-	 LimnQv5yu2E4TWAqxm7iA8FPUyYh+R19wbLF9u/129odcusfpU9URjIpA/VQX2BsttHHY
-	 p3Nd2N69WNZCBEyq6Yl2s6ZnQ2Md3MvyHPEnyGh57q2vgCHQoJAR4GLiGKD/e4RcsF5Np
-	 zXgFVy1nXhNLkFxOa9uIcdupBMzaR7uDB3HuoZtgHzQoxfuunVYJr77YwIKVZ/O8j/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nokia.com;
-	spf=fail smtp.mailfrom=nokia.com;
-	dkim=pass header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=iII3xgQk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.10
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010010.outbound.protection.outlook.com [52.101.84.10])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796842640;
+	b=KN0rh0F13+5Q1pCGBivbLtkfaONPcLqxDd6vuP6k6rH5iuk+E+MCxrHNCosbpu73hb7i
+	 LymFtLJ5UUYwnRWpVFpp/66HSmwsM3/IoEoH1qclvunwrkm4dYu3H6NYdeu6qAHcp4VhW
+	 YSPc6iss+SQZpqcIIdNRW+yQghcthtg0l2jYT4+OigoOvMj4MN86wPfTAcW1rbud/aPBP
+	 2IdDvM0MzO3t4Xk6acWtMayGU0pPcf6rmrizyEj9jQgNjID2+CxSvXUkq4q4UnK4exJaA
+	 e4/ioreA4h310XiMgXkJrSw/QyHTXVnCsZinKk3e+gZ2SZLmw0+48Enlm5DCl3+76Cw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842640;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=f4HOlXX3PUbZ/yXHNabBapaoTnAzKtwtqrtHgdgW0sQ=;
+	b=NvUkP0au7aPs7WhC31R92i8Wnb18EiyfQ0a2ZVxrUD1YAncg7LBMvE1ga08hc1HJQQ4J
+	 fQlC/aEPLE/5U5zcYZfl9OQE0jCRCzty5ugzvd1OCt6RVCOsOP06rb/bQMzXRzqzJThbC
+	 uutBwhfq2fP3mcN2JL+wq1ArZMC2QeWmrhavxSjbYdzoaHfKucktPu0TUl56R33Aw/OZ5
+	 8ud/on7hRWZUjvHYBRTBPiwci91Y7SfxAkqinwBYFX5e/XwbcZBAoxxJUMYf1BgLDdP2Q
+	 KnBTiTaWyNcvHjkvyC6g3Ipp25nT/qv/ywrDVdB26PGRhXUIeLL/Unm8L2IuIXSZHEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAYswej8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB0B2606A31A
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 18:37:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB0B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nokia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nokia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE8D606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 18:57:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=iII3xgQk
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kvKrM+QSHyaJiF10uromrIgSdjdnM6ImZlf8Rv6A/D6tv8aGYSODYty06uCu5pn/MYsINQjhAiJBHf8qznvCwkzk/K5hOA8E9u0PSz3sD8upmmYfKU5I4xdiwXtPVxXe/gHLbJ/dtWPiokz9d0Il16EGRP0e4tMWBNG2+jo6Q/oGv3bZnjYC7ornLMFTL9eTCsVXLrsqHjGil1huFZ2NtNrnBrcZtyUmGMUbE3hr+Fvngk6zA4FvfJo28PxJQzlutthpeQ8D7nADdsLVvZrSSSYSSRalfUE5mlZ/CtvACJGDrdw+LCfLFf+bnhk+B9uJMbW+CvYLcIpIVgS2t5J5xg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=XQAHjssa6pdmuATnVp93KHQIe73jKLY/0r7SooBUxaE=;
- b=LybqW0FepnjHKR8DrNmdAAHcWfOkQ7cNCyfos6aYMV4X6bs2JuTkmcOOzU4cINzKnSavj5ACxL+9ZDgxMwcYKiQ1Hpp1zxsoacsi6cFiXVd8WazUKfb+nrpOKjIO8KJJsWkLe6MIm73PIvRLc95spE7gvPFrarZYIXYdfGT9YdL+JPbNbEp08jZzCJO9fOqyZz1TqSXwrgrZeq55c2ezWA6mC1N63yfWdAH2f/MZE1HV3x55ivjIjAh7+JO7tMViQcbVAzW/+uNJzZGE8DNtmv15FNAEsQ/CHd0Kc2DGMWeKttbnFIRZuWmlwg3hEQ1yP3KknyRCi7E9sTv9T3PlQA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
- dkim=pass header.d=nokia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XQAHjssa6pdmuATnVp93KHQIe73jKLY/0r7SooBUxaE=;
- b=iII3xgQkxGmYYOIY6h0OZqNA1tkoMo6ZE1JQvfhnjy4JRnNjwJkdESKqzqAlWrQ24Chv0jh2GOEmkqS0LniTzPyw10Z2F3JNLq/1VRXlOvZ5KQLiqxf9QO8AJaMKSogzC4+QFQr6rUrSY9Ge3mWfLm3+MR4wOWZYEHTCs0QnoWn2NJZ3AUTkERjfuc/0lxGgVj5dhzb2zYwnaT+jlG+LQV9crkb4v8rXG29QnA+WLv6g9xu+uRoYxZY0tCh5wL02CL0lrl0SnAOd6bNs3FopzP4VpJnrzxpVluDuYvYtOBW/HW/Wp2Rus90K2uIoHwdo3IUWKb09tweol3nmbAMMhw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nokia.com;
-Received: from AS1PR07MB8901.eurprd07.prod.outlook.com (2603:10a6:20b:480::5)
- by WA4PR07MB691530.eurprd07.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
- 2026 18:37:11 +0000
-Received: from AS1PR07MB8901.eurprd07.prod.outlook.com
- ([fe80::66c4:2505:f3d:9e2f]) by AS1PR07MB8901.eurprd07.prod.outlook.com
- ([fe80::66c4:2505:f3d:9e2f%4]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
- 18:37:11 +0000
-Message-ID: <b9cdd806-f7be-4774-a5f6-8f582849a1b3@nokia.com>
-Date: Wed, 9 Dec 2026 19:37:03 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: kmemleak: Keep full physical address for OBJECT_PHYS
- objects
-To: Catalin Marinas <catalin.marinas@arm.com>
-Cc: sashiko-reviews@lists.linux.dev, Andrew Morton
- <akpm@linux-foundation.org>, Patrick Wang <patrick.wang.shcn@gmail.com>,
- linux-mm@kvack.org
-References: <20261203115429.2383861-1-stefan.wiehler@nokia.com>
- <sashiko-outbox-249738@kernel.org>
- <3b70b677-cc33-4b18-9e4c-725d4d87ddeb@nokia.com> <axhJlezd0M06BvR-@arm.com>
-Content-Language: en-US
-From: Stefan Wiehler <stefan.wiehler@nokia.com>
-In-Reply-To: <axhJlezd0M06BvR-@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0023.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:c9::9) To AS1PR07MB8901.eurprd07.prod.outlook.com
- (2603:10a6:20b:480::5)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAYswej8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70E6A1F0092B;
+	Wed,  9 Dec 2026 18:57:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796842639;
+	bh=f4HOlXX3PUbZ/yXHNabBapaoTnAzKtwtqrtHgdgW0sQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=TAYswej8pSU7ZsUGVZln4ZPcpIKMnda0ji58FvrqDYdW6zc0MfN6YRgBPJ/0xrNIu
+	 XxYmY3eCZtzO5Nqlm5/6fRb3DSqbYCvTV69vXaKefM1y4ad3Jh7ZJHsYXiuYY5bC0L
+	 SgiHbpkN8CT991n9zYSp4/froOWU04MUpXDocm8JTUHLrPs+rzLxitSwB2jXYhKJPe
+	 h5kC8pz7oey3a+CNjlVdQgGY6c6/dlfdBUKGiSO4AKSIz7pWSvR4yCtGm/RPknII6P
+	 nOwnBTu5vioSljOKMecQ3WnvowGBOJbH8O8h+LpgjLl/ZcRunKAdQeyyxCUZYkYydl
+	 VQkO1K7Wk+8Ew==
+Message-ID: <df97adb3-f6a8-4420-b78c-20e13aee8aaf@kernel.org>
+Date: Wed, 9 Dec 2026 19:57:14 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -100,87 +51,132 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AS1PR07MB8901:EE_|WA4PR07MB691530:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: fc8a0fb9-3df0-408f-887d-c04def70ad18
-request-id: 07c41311-4346-4887-962b-08df5623701a
-X-MS-Office365-Filtering-Correlation-Id: 07c41311-4346-4887-962b-08df5623701a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|56012099006|11063799006|4143699003|22082099003|18002099003|10067099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	LCFs57VQRrMLSg8Y4qsNDl4w4myyHKq0h2Ginjzig+bRxFpSLFP0VOZ/voNswayhwex5VYEDjMq1FfxxznuQM+E0+m6zs5W1YpTOo1/Zui3mNl4l/7BMzlNz3fhXPpU3iCZGhp2pTGXynYsXlgL/Ya1SuNRQDJyLykK9xZyXpMsL4TVzmlbkcwXrT8beXtlAKtPq04iyo0RpK0VVr3Le67Op+VCWi60dKPHa+cHBl/LIa4i6X+yL+r9zbHlqA4ONQLXLTsrBIcX44/4qnDERDK6YLPLHdnSZp8ZQU5g6cSGQvH2usFd4/Va0ROeT2k+j4z7eI86BUBdlsBmvRR3ZwnQ05YVLXQltJffHHiwa5zZuxxt7RHyAAIwdWznCQyC49GjLbrMV0XFKwcpJEPI4NEixmhCiY/tYk7RvXELQyl+ChYF7Mx6I1FCz0FZC/VcdyE25p//ENHNmJH1KuPX8yxVdkyKcZa5tNA013IuWUMJK73GjZEOBqs/6PQdOZ18/qb/GA3QWk2LreerXL1AcewTe61nNpb+tiNu9bTK7mHpbDVcdOdDVBIi4vi94MLdqB83oNJyO8/y2IAJOMJq8o0vw7Ioih+CsGHAv+9yg10l8DsFqd7NRxcq3Sg6497jd/vhqgxzfCH8o6SQxgv506kClNqppZruOo6qrUe6bReU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(56012099006)(11063799006)(4143699003)(22082099003)(18002099003)(10067099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?OUtxdGdUeGJsZWNDSzRVY2NjcThnWlVDZlVpSGlYQ1c5ckRsbkJSRFU5ZDRB?=
- =?utf-8?B?STRPU2F3N2pyYlFEWTdWMDZpL2pZczBuNXlVb1pOZmVUOWEyM0QxbnVEbGRn?=
- =?utf-8?B?cnpFdGRacjN4dk56SWFRenF2Rm9zUmQzdlNHK2ZxNnhrZDdLWVZHTFZnSFlC?=
- =?utf-8?B?YkhhYmcxdUE4bVYzZU9HQTRyU0QxejF6UldkMHk4YXRMWWlIMmphM0c1OU9D?=
- =?utf-8?B?VnZra0pyOGwrSk05OGh3QjN3YU9zcFpuckFpZG1BQ3pRTlR1RGYyam9WSGh3?=
- =?utf-8?B?QmdsOTBocHlYOFphZWkwVGNxd0VrbUczWjlOMHNwbHdzNWV6alhlNGdqeVg3?=
- =?utf-8?B?VWVsWkdmVWtVQ0R2TlpRRVUxQjZtbi9PdDNhWDhRU0kxLzBXWENwbkxWZDgx?=
- =?utf-8?B?VEJYWXFOYUI1TVBzQ0R1VXBvQ1ZtbDRSRHlpM1d6WUllN0JLVVNGZU9Ya1JH?=
- =?utf-8?B?OFpCN09SSjBablVTMSszTXlxNHgxTC9VeE16Z3B3REtrRUQyM25oaEtiMUYy?=
- =?utf-8?B?SjR3TzZDSVdUNXN5V1I3amxNNGJlVllEcUJVZ1JPeTgwbFZLUFZJeWVTeDFv?=
- =?utf-8?B?TDBjNnJPeC9HVmdlaVA3c0xRK2s0a0lSREhSRS9VZ2tTNUx1NTIxdFkyK1Jo?=
- =?utf-8?B?RWFrdmFyc01ZNlRVZVc3cFdiWTZ2aUw4bTJIMjlNeHduUGJ1bThSZVJaNjR0?=
- =?utf-8?B?OEF3dEZkSElSU1ZCU1lvNXk0ZWZUUzFpRStIdnRwZk5neUJIZU9FRnBpYVVH?=
- =?utf-8?B?UUVzZHJWOFV3b3gzTm9qZFEvOXZzNjJzeUdtdVlnaWlUVEQxcGRZN3ZXTEVY?=
- =?utf-8?B?WXc0NytJUVBld0dyb0dvRjZMWWxqbFVLMXR3WGk5ZVd5aEl0dU00VTAwaEVC?=
- =?utf-8?B?QU5pQUpOK3JsMVZiS01uQjM5SzZnY1JndmdVNlBSYkQwZlVEYnZwZlIrQkE3?=
- =?utf-8?B?alZsTi9ENGpwRllWYi9zS292b28xcURqSG9hN2NiSGNmcXlsS2toMUtUTmNN?=
- =?utf-8?B?Sm9KejRtdjZldTdUVVNWUk9OVnFOcWhlT2Y0YjNVYnRPbHBxbTRiSzE5MURK?=
- =?utf-8?B?ZEI3Zk83NEYyWVhnb25OcFBtYkZCbEpmZURUSUN4dFNZTkF6bVp3cGU5K1JE?=
- =?utf-8?B?ZXR4LytXVkVucU1vWllCK1pLdnQxU0paZXVKdjdFUE1oVXgrKzQ4SnNrYUhW?=
- =?utf-8?B?NlJxSm83QzcxeXo3MVM4Ri9ockx0Y1dyQTlMbmNTWVp5d05JNzhkVTZvR1dG?=
- =?utf-8?B?dDBPTEROMlcwVlVBWEdYK1ExUG9KTUh2S01TRjQvVkUzL0dROVRucDZQdWhE?=
- =?utf-8?B?Ym9sNlVQK0IwM2NxR0IyTVhYL0xpaXJqeGcvanh4bGF6RFVNWm9oWnk0MVdG?=
- =?utf-8?B?dVFjZ2NpelpqN1I4RGluTHIzVnlFd2taT1NHeUpFbWJsdGNqM1dBWFhxUENY?=
- =?utf-8?B?UW9ubTZabkhycXM4eGhHbS83TjllRjFJYW16cE1ySk51eUNZWVZkak9pWks1?=
- =?utf-8?B?aG42aDArYUp0SnllOWhnemZHZDQvZGRsZCszVVlMdldySXBQbER1K2RyZnZi?=
- =?utf-8?B?VXJ3MGlkVXUxSlM2bjV4aDlvc1FuVU0rY3dObnhNbFp3amNMRG0waGNvUkht?=
- =?utf-8?B?MXpNRTJyVmtiRWd5ZTFPalUvUjJxbVNaOEZKb1VHVFczS0hlNTBWMEl2SGhL?=
- =?utf-8?B?L1hGdHdCMmpCalZlQlFVUEtUVnVVd0IySGtIZzVCQUJjUXd3MitWR2VTSFlY?=
- =?utf-8?B?QjdSVUc5cDB3S1htTzlBSElGSHFKTTNqVU1zd3lTR2ErZ3N0QkNVbjRZck9C?=
- =?utf-8?B?cHRLV1RIL00wREw3TUVIOU9Dd1lTMFdWQ1lQRW5QK1UvT1d0a0FvQ04rbGJ6?=
- =?utf-8?B?N3krY3AvbjRMSG80YjVJNXErbmxDZVltaEsveVk3M1o4TWo0azNJa1FiUHUw?=
- =?utf-8?B?bDVkWHRKYkZlL3BtVU5yYndFbEMzWkQxMHQ1K1V4WHYyblF0VG5UT1RBeFhC?=
- =?utf-8?B?RWJhKzQ3L0UreWFZTXZrRDdsakRTVzV5KzFoZCtpQW1SNjFXS01DZ0phOEVS?=
- =?utf-8?B?UllzRG1vaW1CL0hIK0c3SFN6R2pXWHlUeTdwa09oNmxYMlBpcGp1WkpEMUFt?=
- =?utf-8?B?Mjc5UHdPejFFZFBMbGtIUTRFV1ZyaGwxakZwSnpSbjdxajNxS0lyQXkzQ1A2?=
- =?utf-8?B?bjNrTGRsbjVVMlE2UmtMMHByem94TTFjbnBEdGNBRTQ5QUxTS3BITllMMm5q?=
- =?utf-8?B?dlllVmtZT09STHlSV1V4S0Z6YnFZak9QYUIwZGsrdElpL1VQWXFmZjZLUXpw?=
- =?utf-8?B?bExMZkpNNmliLzVMSWU4MnNqZ05OdW9ISE9IaStPSFVpOXdtRlV0QT09?=
-X-OriginatorOrg: nokia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 07c41311-4346-4887-962b-08df5623701a
-X-MS-Exchange-CrossTenant-AuthSource: AS1PR07MB8901.eurprd07.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 18:37:11.5958
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZECf22z0r0Ot5gPW2xqpefc541HJJDpTzJAEH9e9W6EJMRlUqne08JEJblopNHbKshgPxtfICk9OmpND5gLMndG5TQX+Y7Gqkoo0SDOcgco=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: WA4PR07MB691530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/4] mm, page_alloc: honour defrag_mode in the bulk
+ allocation
+Content-Language: en-US
+To: sashiko-reviews@lists.linux.dev, Alexander Lobakin <alobakin@pm.me>,
+ Mel Gorman <mgorman@techsingularity.net>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ David Rientjes <rientjes@google.com>, Gregory Price <gourry@gourry.net>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Usama Arif <usamaarif642@gmail.com>
+Cc: "Harry Yoo (Meta)" <harry@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>,
+ linux-mm@kvack.org
+References: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
+ <20261208-page_alloc-sashiko-fixes-v1-2-ee7f3bb197d4@kernel.org>
+ <sashiko-outbox-259336@kernel.org>
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Autocrypt: addr=vbabka@kernel.org; keydata=
+ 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
+In-Reply-To: <sashiko-outbox-259336@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> I'm not too bothered about 4 byte saving for a debug tool. But I don't
-> like Sashiko's phys_addr_t point either for 'pointer' as it is also used
-> as a virtual address. Can we have some union:
+On 12/9/26 19:12, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm: alloc_pages_bulk_noprof() skips ZONE_DMA32 under
+>   ALLOC_NOFRAGMENT
+> --
 > 
-> union {
->         unsigned long pointer;
->         phys_addr_t phys;
-> };
+> commit bcb9e5780c28040c22e28d1a031b5556d5af6d0a
+> Author: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 > 
-> I haven't looked how it fits with the rest but on most 32-bit systems we
-> keep the current layout. arm32 with LPAE will have a gap of 4 bytes. The
-> arithmetics on 'pointer' remains 32-bit.
+> mm, page_alloc: honour defrag_mode in the bulk allocation
+> 
+> This commit adds a call to alloc_flags_nofragment() in
+> alloc_pages_bulk_noprof() so that bulk allocations set ALLOC_NOFRAGMENT
+> and ALLOC_KSWAPD the same way single-page allocations do.
+> 
+>> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+>> index aa905f8e48894..79c236636ca74 100644
+>> --- a/mm/page_alloc.c
+>> +++ b/mm/page_alloc.c
+>> @@ -5227,12 +5227,14 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+>>  		goto failed;
+>>  #endif
+>>  
+>> -	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
+>>  	gfp &= gfp_allowed_mask;
+>>  	gfp = current_gfp_context(gfp);
+>>  	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &gfp, &alloc_flags))
+>>  		goto out;
+>>  
+>> +	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
+>> +	alloc_flags |= alloc_flags_nofragment(zonelist_zone(ac.preferred_zoneref), gfp);
+>> +
+>>  	/* Find an allowed local zone that meets the low watermark. */
+>>  	z = ac.preferred_zoneref;
+>>  	for_next_zone_zonelist_nodemask(zone, z, ac.highest_zoneidx, ac.nodemask) {
+> 
+> [Severity: Medium]
+> Can setting ALLOC_NOFRAGMENT here cause alloc_pages_bulk_noprof() to
+> repeatedly fall back to single-page allocations even when ZONE_DMA32 has
+> plenty of free pages?
 
-Thanks, that is probably the cleanest solution; v2 is out.
+FWIW I don't think we care. Bulk alloc is designed to be fast if there's
+enough memory, and otherwise there's probably reclaim going on anyway so
+peak performance is off the table.
 
-Kind regards,
+> On CONFIG_ZONE_DMA32 systems with defrag_mode=0, alloc_flags_nofragment()
+> sets ALLOC_NOFRAGMENT when ZONE_NORMAL is preferred and ZONE_DMA32 is
+> populated.  The zone loop breaks on ZONE_NORMAL because
+> zone_watermark_fast() checks aggregate order-0 free pages.
+> 
+> If ZONE_NORMAL has no free pages for ac.migratetype and no free pageblock
+> to claim, __rmqueue_pcplist() fails with !nr_account and jumps to failed:
+> instead of trying ZONE_DMA32.  The fallback __alloc_pages_noprof() fails
+> rmqueue_pcplist() and rmqueue_buddy() on ZONE_NORMAL before using ZONE_DMA32.
+> 
+> Because ZONE_NORMAL stays untouched, each subsequent bulk call repeats this
+> 1-page return and three failed ZONE_NORMAL->lock acquisitions until
+> ZONE_DMA32 is drained.  Hot callers like __page_pool_alloc_netmems_slow()
+> then degrade to one 4KB page per call with lock contention on every packet.
+> 
+> Continuing the local zone loop to ZONE_DMA32 when __rmqueue_pcplist() fails
+> with !nr_account would preserve ZONE_NORMAL fragmentation protection while
+> still allowing bulk allocation from ZONE_DMA32.
+> 
 
-Stefan
