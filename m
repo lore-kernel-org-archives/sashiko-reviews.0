@@ -1,119 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820032;
-	b=u3NPNAeiXp4+z/q9BTxgbwBPgbKSr38A37JnShc3TKFV9YnLMNPGETDMirStesE4cREV
-	 SUaRcH5T8LMSEp1ynIA4iPEpJDigIDve3cNP6/GZkwkJscauJxko007G6WH9DyTKjKngF
-	 4jy4il5zBFDrfZ+7B37A9g43fN/3CXHy86Wri70QD1euDoKDDjaJKxKqpFNtDZkxgWW3v
-	 6OwUARbhWAlpH84XeRs50GJsEpyu8IuclKjpi9uj0Rn85NubXSpAjTKglcQeAOZa1rTBG
-	 vXexKSkb4gl6vMwmB3YwTK/QB6AczW5CFKeFUUYcokFzZbgNQLZdAy5G3JEOZEF+yNw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820032;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Spamd-Result:X-Spam-Score:
-	 X-Spam-Level:X-Spam-Flag;
-	bh=/yRRQxZGEwTQ72DSBl5zZmoZgUYizzYIVU48JJfyNXw=;
-	b=Nai/rOOIy0GaQIcQsmvqHA3cE+rKUDdPXAcXl5ilDQr9btiMuIyZP8qUxyDYNJRcVKp4
-	 lMMweGb9WF21nhm0egMkUyTCOLEUoCRuccn1bX/OYlbd1lNDBtK0u8FuKbucZH50VACmZ
-	 RPpvOWbytQQbXat/02na1NIei3F3FaIqaaXS6smM8jXNWOYawGhu6xguVYOr5qf2lgtxy
-	 J62I4KZ+pYC77Q4+w3SS4FiF0RRL82TtaggrzXBJZiZ4o9Kt0ZrUsgB9tjSfXP5A5N3L0
-	 PH0td9IsIEd8w517PKToOPMV5/vEVbQnlPg5Dn3DuJmXhb5OKkKOQSkBrPvsaizzJ7g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rGg11uNo;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UOAFXWKo;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Gt3ZFf1p;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=kr6Vw3Xl;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796820343;
+	b=fgsvr/1OkPUydWfPHwRBL5w1HOukRrcbDQxziC5DtslmXz4xc5L4mmwvdR445fhQy8sE
+	 5ZjQtyVwFl4tumZFFxMe/dTVycWP619TeoUrLbStMHoU9dJ+Mh9PxBfcYq1bzbsCSQ0Nh
+	 5S7a8kp94bwxQ3mccq+5s2Fr/3GUA6qRZYnrIbCgwCPl69bt4Ku2O9rHmQZ1v0AJUAE/G
+	 cXFNbYIPHAty3EWnLtYngaGWrx0YLi7e8tSGydhBJnlqUwU5nbWux2ol/Vkl3hPXuzQZz
+	 AJ1Jfc0W0ITj27I2MnMaP3vJuIgVlG9HVs04QqPgXlL/1uocHjSdUxOYDlwEpyGi8IQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820343;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=L9Rx7rRxzXoVxIqNFeppMrW7CSzFdQiIcha62cSoPDk=;
+	b=LM5rKTjUn6cX4Jv/t7ZsQbRBKzXdLKqkEQMgPckim+68Q7vuuUW4p4RPWpwQ1pAC/W6m
+	 7XtEfdxygrtzgSJGyTRX5PqA83yxHCuq8vYRUCBFlo+D6XKWiioBSr/EyaMTeOY3OqGS5
+	 ZkW7j331LVH7ASiJ2Vj/y4zwbmIqVgHuLjulkuPMtOKTjQpLpwIGo6D1UR0w1KSJWNoaY
+	 wlZ8PYBlVRFlhQcErJz1ga9zXx4kEeF281ela9x1cduXOBZJw8YFBqZCDpq1iaNgmfI2p
+	 SA+cBB2YbXUj7PTepG9xS3InJm3/sV3rl56jKL+LJImCR9OHjjEqGvzjRf0qVL18FhQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R19paWqv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F85606A31D;
-	Wed,  9 Dec 2026 12:40:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99F85606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D522606A330
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 12:45:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D522606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rGg11uNo;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UOAFXWKo;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Gt3ZFf1p;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=kr6Vw3Xl
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id C8C6B1FB38;
-	Wed,  9 Dec 2026 12:40:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796820029; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/yRRQxZGEwTQ72DSBl5zZmoZgUYizzYIVU48JJfyNXw=;
-	b=rGg11uNoWBGmNltHOWVOl/3owcjbRSO4XTE4jcTT2JctYfj4X1eXSisGP91yzieO5pHVxa
-	RY2qXJdSvyY1rTusu3JOiMCMIxvk4wRDyVUpU842aN32G5Y8bTyTzmCIeBCPfcoTE+T2cv
-	wZCFjR5puOzzjtr22n/vClnWyPEFWCo=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796820029;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/yRRQxZGEwTQ72DSBl5zZmoZgUYizzYIVU48JJfyNXw=;
-	b=UOAFXWKoWTJOcSYD6h50wV7ezdVIChc5yFTzW3N2oQZRbYmuxGQptdZxQzFKaxMm+qRhOq
-	mxtt/DZiIxxELxBA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796820027; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/yRRQxZGEwTQ72DSBl5zZmoZgUYizzYIVU48JJfyNXw=;
-	b=Gt3ZFf1pP2BFDJVSZ/qdirP1PjQsij06a13xQzYKGWdoVhd8rOnGviTBYRiiOg7re2hZgM
-	u78J/5HhMIcB3HFW8kn5/MckexQH8mWEYN4mJ7mDHm1nQfRIxG05hPx/FIgrCbESg3cibW
-	d2R4fdJjN3l5dGVMhC7flDo5OzR8ytI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796820027;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/yRRQxZGEwTQ72DSBl5zZmoZgUYizzYIVU48JJfyNXw=;
-	b=kr6Vw3XlJqfj2it5TLrpMTxeM4GvuK6T27djdqbaAg4AYOOr3hNbMVi5tOV5gwTHXQsubF
-	TGxLTgM9fFLcVTAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9A313134AB;
-	Wed,  9 Dec 2026 12:40:27 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id L7jsHDtMGWsqSgAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 09 Dec 2026 12:40:27 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 28369C9FCE; Wed, 09 Dec 2026 13:40:27 +0100 (CET)
-Date: Wed, 9 Dec 2026 13:40:27 +0100
-From: Jan Kara <jack@suse.cz>
-To: sashiko-reviews@lists.linux.dev
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Namjae Jeon <linkinjeon@kernel.org>, Sungjong Seo <sj1557.seo@samsung.com>, 
-	Yuezhang Mo <yuezhang.mo@sony.com>, David Howells <dhowells@redhat.com>, 
-	Paulo Alcantara <pc@manguebit.org>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Jan Kara <jack@suse.cz>, Andrew Morton <akpm@linux-foundation.org>, 
-	"Darrick J. Wong" <djwong@kernel.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>, exfat@lists.linux.dev, 
-	linux-mm@kvack.org, Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH RFC] mm/truncate: handle large folios in
- pagecache_isize_extended()
-Message-ID: <cnofr2t73j2gcqvxy6xdr6kxntveor6gskrp6o3wfglmapvwd3@b4srihynhybn>
-References: <20261208-isize_extended-v1-1-53c546980e16@kernel.org>
- <sashiko-outbox-258359@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R19paWqv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796820342; x=1828356342;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=+TeZC8fDzoidarwIrn/ZdYuXqUA7VXcsNozoYaSYPA8=;
+  b=R19paWqvDpUr2FA/fjBPqyK+iCKlHOmvdKgTU1YaSqDP4Bkfd2LKJKzT
+   IQQ3yd0LKr3KMLTR9jcOz1Dq9fhpbG2DTQnRVHGM3Qn2caIBXhHybKDn1
+   2FLZ0DP7FraZvGkArYF7t75zZhBfTFiGwHSlMkxf3hsU57LoYFVcAG/09
+   Mvq4RmLXTECvhvJNdZ8BQ7hvGnCpsP/7t+5jBlq+BCZttu1khadvfjwXT
+   XPT6L/Hx8yZG9X0WJ3HiEjRbAPEomhAd6lbWiFWq+Yk4EDQrBn92yc21X
+   qcj9JmOV7v9KZa5gpS3GPBqLCVl/U8NITUduwGGLpjUcSxQDFXDhI7FMA
+   w==;
+X-CSE-ConnectionGUID: IfTad+DpQr2HTOUfNVEZaA==
+X-CSE-MsgGUID: BhDtfp8BTGyW/SFPGhCqpg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="79555"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="79555"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 04:45:42 -0800
+X-CSE-ConnectionGUID: A2JdHTKqQxWCpvep8MpeLQ==
+X-CSE-MsgGUID: ebk/YtxISUCntrs4FbHLPQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15395861"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 04:45:41 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 9 Dec 2026 04:45:40 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 04:45:40 -0800
+Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.8) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 9 Dec 2026 04:45:40 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=i+gnrGz+lZoFB68t5fgeWjEanb3izNYc8x6iaX0cRwuXWhCQWMgjx4k6jN9ErnJJtUw+cNKHvaH95Rga4R2xH2+VSCs6axjuPiP/wRziuUPbnCe8Wl0y2QzyrGkPLVKtyRwgOSYYzEax81gtP6Ti3CX/1c1W1aa9Au8iBH+4zS3Rfj01T40ZXeH+9VbV3g+9EblOpaBXD5EeRtDvCBx4c1vnH+dXanPvxjVru6LpQwO+5C+pNL5mM0OKWbTUF4DcaO30DaTj6UACFREbWOkc1j0nX26TqeLJpBx1gHMkgkVa3/TC35VAHYMFFoL+h1dqFP219fyzevL+NBG6PcHhyQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=L9Rx7rRxzXoVxIqNFeppMrW7CSzFdQiIcha62cSoPDk=;
+ b=Rt80BCQ3NkbJ6EhsP63WPopUuvzaMPvgzDXnJdESDp9ssqe8SXw0eG5olSo7dlnPu7cLWBeY66ZQhsYHEjiuWSYMPrm3ntH63J+zyLO98NxDVilKN+wgvWL/KkBv8+eSaPszhfT8V8W7P7v1ZeqBf44PlxUGYdWlGcqH0NBM98GUBXkTKjZeQnXqI5EGbgPeN0cC9NA01YEJkI87whqxTVxd+lakDFUSc92Q1TivWWA81ud/aQ8Olw7GJAcDaHADXAMdv/cPRoPbzQA9JGQz32z2O80iL8X9SAiK4gsdLZ0OAxzoEIY3tWT6q7szpbMsFFGAn+QYTXn0zEbzBobxGw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from IA0PR11MB8380.namprd11.prod.outlook.com (2603:10b6:208:485::21)
+ by DS6PR11MB845826.namprd11.prod.outlook.com (2603:10b6:8:4c6::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 12:45:31 +0000
+Received: from IA0PR11MB8380.namprd11.prod.outlook.com
+ ([fe80::ea8e:eec4:f8d3:f95d]) by IA0PR11MB8380.namprd11.prod.outlook.com
+ ([fe80::ea8e:eec4:f8d3:f95d%5]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 12:45:31 +0000
+Date: Wed, 9 Dec 2026 20:45:24 +0800
+From: Chao Gao <chao.gao@intel.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <kvm@vger.kernel.org>
+Subject: Re: [PATCH v5 1/2] x86/virt/seamldr: Support large TDX module
+ binaries
+Message-ID: <axlNZF35dni-_72z@intel.com>
+References: <20261209083305.15163-1-chao.gao@intel.com>
+ <20261209083305.15163-2-chao.gao@intel.com>
+ <sashiko-outbox-258341@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-258341@kernel.org>
+X-ClientProxiedBy: SG2PR02CA0161.apcprd02.prod.outlook.com
+ (2603:1096:4:181::7) To IA0PR11MB8380.namprd11.prod.outlook.com
+ (2603:10b6:208:485::21)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -123,265 +133,77 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-258359@kernel.org>
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	URIBL_BLOCKED(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,sashiko.dev:url];
-	RCVD_COUNT_THREE(0.00)[3];
-	FROM_HAS_DN(0.00)[];
-	ARC_NA(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[20];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,sashiko.dev:url,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.80
-X-Spam-Level: 
-X-Spam-Flag: NO
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR11MB8380:EE_|DS6PR11MB845826:EE_
+X-MS-Office365-Filtering-Correlation-Id: ce5e554a-d1b1-4c52-c0f5-08df55f24f8d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|366016|23010399003|1800799024|11063799006|4143699003|261009223027099003|261021121427099003|261102123227099003|22082099003|18002099003|56012099006|261028144727099003|261026121527099003|261022075727099003|261022105027099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: rXLxcH6s1xBXs/76jyPVrm1W9PTwG6YHlV6Xg2+mQso10KR8R82h2c+5JctYg2Lx05sOMiAgc8IUDhqbNHFFbIlB5meQJV9k/yQ3dPyjHk6Lg474j/I1w11ANU2B7RhakPjJ1S5wPNv/il9YCJCCK7oYdMAaV+A4cguYraHQPE/YluozG9ZYb+1XZiBBW/N4Pf237Yi/AzDeBbgt2agnCz+S9VfKq+MA2wT+fK6yshSnTY03jzsY+Od6GWKIP0aiJr3Z8p3Qbx5FiLZXw7KsuyGUL4yDZFkR0TYfPAKIJwgAFNkGxVak9nNmRfmcuwpDBt9nfY69VQSf65Y3sz46tbBeSBazxcC/YmfRq5Xty51Vn3ptneeZ4oxttEJNwxzTEqR2tb3lY6C0FU5whpoj+EnFVRxRBrXglaG3GKDhZmnTMw5FEm9OFvbipcMNHYKOnarpaK8HMgwVRyNbqxm9mXD3Wb92arsSkEkvcggPzfXaZRa+5BeZVvstt8BkXX/GbhuSvC7Qpi6rc8WOvyPNoS8cJSceIlGAmGxnClsdODMTpMvgpML2AxI9XXs04daycahtgtYhNvOv/ArWNzXlDGWjfO6XuIXzypUC+Wk7iCO0y11HbD1k48bzrVl4MmtqPbVZDcUBnxz8ivOLuHFYRVmURDnsYwq8rPNzCxHxSWw=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR11MB8380.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(261009223027099003)(261021121427099003)(261102123227099003)(22082099003)(18002099003)(56012099006)(261028144727099003)(261026121527099003)(261022075727099003)(261022105027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?+VZdaU1J0bJTqttjQcrogFjq6157BJKCtb0gHeBhYZVlaxRhZzTrt0ivSaPe?=
+ =?us-ascii?Q?FPJUWTVtEqNUuonrfsnPKPrKQo/8jsoeBk9V+50bD9AV9zJ7IOBx8TRdbcD+?=
+ =?us-ascii?Q?/kYLil1EhuxVdYActGqxYFgtyg3Zg0BkFl7XiC/1PATbqNlAGqe7h8xnuL9O?=
+ =?us-ascii?Q?swz7eQMOLzJBfNS54arwXtyqmWXivwoCjtA27fWmoKqcNd4mdl980aTttR+T?=
+ =?us-ascii?Q?XWRqBic6bE9pK+xehSu/VMtBBywunnoq754LUccvth0zy3WQrdbiR2/+6Rkp?=
+ =?us-ascii?Q?z2m08BlSRlECpdPRn2tF4cHt+OwenVagv/+nDC1O1AI4NL6SjBw2NT1ThHAp?=
+ =?us-ascii?Q?MlaNcaoVZEbvlgOzy4MyURd7OR6R+8iI6D59LNdssEO/4yDIC/58LeksaBFj?=
+ =?us-ascii?Q?M3IVa0b/wwaZOBDedbG65JqnOnQGqazQxg4NSCcGuSjWLcIRKl0s5oyQ4Zw+?=
+ =?us-ascii?Q?jSp7bhFpkDn7ODPyvoVzDMP5KYVZg+WQIn4lYE0o1/+mpcP0/7dgscwBHaWZ?=
+ =?us-ascii?Q?a+eoMNXNWkgIfx3Dth5S887utdVfzK0ACdWFSFGpGzFurxL+D5xBBxesqEsS?=
+ =?us-ascii?Q?huVpyehvdvf05it9ffZnU6m6p9/bNq/41MrxIGsq2tFyc+/g7HDZs6uIYMKU?=
+ =?us-ascii?Q?UPNLRiyzFMIsvDwsT0cCJgK1zsefw0qjXmcoIB1Y++dPsGCNHPNTXDACdPlz?=
+ =?us-ascii?Q?5lbgIkkpQzDtBgpI7mYxYInTLPky2qaoFBOL0DeE4U0VfooMvfZYBM6l1rBF?=
+ =?us-ascii?Q?dZ52DLGiF45YMs2b9itIeoNiKeqWbZlXGDRlIr7Me7BCeQ1Jl/jOjFlK6Sam?=
+ =?us-ascii?Q?CSIAkR2FC670hOPwl1t1pwlzBoxmvIB+gnR/gxLMu3wrhKZFowKPJl1has+3?=
+ =?us-ascii?Q?u2QmQDpeaEPwyAGnHpWRQZDrAtKoNllyMlmfFdNhxbk6oP+pfAExPuIVPGQw?=
+ =?us-ascii?Q?8gevOrF2bohzbw/gIBwS5ybJ2TuYFJg9Dnte9pN9S88Ei+D5UTDonSgriH+l?=
+ =?us-ascii?Q?TgjLO9r/opmUPuLJwkcQfAFMN/BiK56lEOYVdBk1E6T2EeRLZ4JQPFbxkV6c?=
+ =?us-ascii?Q?gmVvJ7FcvU3szMFSaBw6z/wXDgMjEahfx9W+JwwFqltetgfbksqPLZNHqmqa?=
+ =?us-ascii?Q?IDdxn22OUVwX5sGqXBY9HwHpIpZK/vWwpSfOAZnXgjrwrrztybnIPAfZoV/t?=
+ =?us-ascii?Q?8dfR5J7hRhZWGrxCBqlQmNPX5lT9EJv+5X4VC7L6XSAsVG45qqsbkFPLhcxd?=
+ =?us-ascii?Q?cc8Ii8jSs/Z5zgh2zdIe3oXvSonsJpqOPl6jiDSdtGs0hkPosc63xjU5BBI1?=
+ =?us-ascii?Q?pvZCGrqqSw4IszfWt7i9oT44l/YlVnrtaUgIUKfHkfWkO3yZqtW3LP4UEpcx?=
+ =?us-ascii?Q?8VXl+QTkN1JMM5S6ghrwITfDBWHKa8saRIV41dkq/ssJH6jg7QObnAaGwrW6?=
+ =?us-ascii?Q?09Ct74Rp2xqhhBDWK1Ey3LOv5TG6fXnHkzmv6fgykih97Cu9wqmARSx4Mo4l?=
+ =?us-ascii?Q?PB/fhGWXLmuYQAGNHtQU4WWTjENjq40HYa62TVXbfZSxdO2y/uTF4mqI23BT?=
+ =?us-ascii?Q?h2krhhic7M+NABzomIeTdM3N828GvC0d1fgSZSIFIijhfYDU9xCsi/baNmzO?=
+ =?us-ascii?Q?sqejjsUmizVLMzmlPE1TZAJ3dkODexvHBP44A/uPRNBFkhDHnCkrrmeevdk6?=
+ =?us-ascii?Q?nW1JACY8cpYTPywgOx4ZZKbFCKqBxrgGbJblqaI+Jw8MnFGLRRnT35W/4hJP?=
+ =?us-ascii?Q?pYv/x3Rd/Q=3D=3D?=
+X-Exchange-RoutingPolicyChecked: BX02KOMlOaWkbflOPIL5NIgOc+/5Hq2S6jwEUg/ZLJcxRi7fvlwwGO/6sUgcMjVUoEsLMjIHzQyg8JG8n19g80P2U52CG4tlSXPf1Q9VOOMis9IhJKbvA2zEfc/Qzr1yN9l6m+DpIaael4sJMg2rIPUpPbNw9YUcpWObniRmXVbESvYpj8wjUvZrCqhwMbHF5BlMvbWj7Rm4A7CakOA1RA1uT4+f2dvwVLc+H9m7SkVnFULAf4CDTTaurD+DNrUNviplF2DEmuv1I09H5YqtagRT37/EEF0ZoEZAimaJLrc8wg20PKDQuN6Lp/rmzIpkZMk5o0f0A7e4Z3WK2EfRTw==
+X-MS-Exchange-CrossTenant-Network-Message-Id: ce5e554a-d1b1-4c52-c0f5-08df55f24f8d
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR11MB8380.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 12:45:31.7154
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Y1B/+Uj6k5Iimo3OC116ajUiV3lASRJOhA1ExH9PWa8tESF3bZRLORD5yIO0kVJ528+/c8RPaDEWRVT1HdGvPg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB845826
+X-OriginatorOrg: intel.com
 
-On Wed 09-12-26 09:13:48, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 6 potential
-> issues to consider:
-> - [High] afs: AB-BA deadlock between io_lock and folio_lock in
->   afs_setattr_success()
+On Wed, Dec 09, 2026 at 09:07:33AM +0000, sashiko-bot@kernel.org wrote:
+>> +/*
+>> + * The number of pages in 'struct seamldr_params'. The value is arbitrary
+>> + * and can be increased to fit larger modules.
+>> + */
+>> +#define SEAMLDR_PARAMS_NR_PAGES		16
+>
+>[Severity: Medium]
+>Can growing struct seamldr_params to 16 pages cause seamldr_install_module()
+>to fail with -ENOMEM under memory fragmentation?
+>
+>seamldr_install_module() allocates struct seamldr_params with
+>kzalloc_obj(*params).  At 64KB, that becomes a physically contiguous order-4
+>GFP_KERNEL request, which exceeds PAGE_ALLOC_COSTLY_ORDER.
+>
+>On a long-running TDX host where guest TD private memory is unmovable, if
+>direct compaction fails to form an order-4 block, even small module updates
+>under 2MB fail with -ENOMEM.  tdx_fw_write() then reports that as
+>FW_UPLOAD_ERR_FW_INVALID.
 
-Might need addressing in AFS, didn't look much into it.
-
-> - [High] mm: pagecache_isize_extended() races with mmap writes to zero
->   large folios
-
-This is preexisting and known issue. Basically the argument is that the
-syscall extending i_size didn't finish yet and so userspace should not be
-relying on file being fully extended (although it is true that some effects
-of the syscall such as i_size change can be already observed through e.g.
-statx(2)). It is a bit ugly but so far we got away with it...
-
-> - [Medium] mm/truncate: signed loff_t overflow in
->   pagecache_isize_extended()
-
-Yeah, I hate how these overflows complicate the code.
-
-> - [Medium] mm: pagecache_isize_extended() locks non-straddling folios
->   before size check
-
-Nice to fix - this is basically one of the comments I had as well.
-
-> - [Low] mm: stale pagecache_isize_extended() docs in netfs_library.rst
->   and ntfs
-> - [Low] mm/truncate: open-coded mapping_max_folio_size() in
->   pagecache_isize_extended()
-
-Yes.
-
-								Honza
-> --
-> 
-> commit cae16549a5b3547f994e720e8759c0ae8bd966c4
-> Author: David Hildenbrand (Arm) <david@kernel.org>
-> 
-> mm/truncate: handle large folios in pagecache_isize_extended()
-> 
-> This commit updates pagecache_isize_extended() to write-protect and zero
-> the post-EOF range of a large folio straddling the old i_size even when
-> the filesystem block size is at least PAGE_SIZE, and updates related
-> comments in exfat and netfs.
-> 
-> [ ... ]
-> 
-> > diff --git a/fs/netfs/misc.c b/fs/netfs/misc.c
-> > index 5465db834b949..6700d697ff44f 100644
-> > --- a/fs/netfs/misc.c
-> > +++ b/fs/netfs/misc.c
-> > @@ -610,11 +610,11 @@ void netfs_wait_for_put_ra_refs(struct netfs_io_request *rreq)
-> >   * and never dirties the folio, so it can't fool this check into skipping
-> >   * the zeroing the way it could fool the @exclusive false clamp.
-> >   *
-> > - * pagecache_isize_extended() can't be reused here: it is keyed on a
-> > - * sub-page block size (a no-op when the block size is >= PAGE_SIZE, as on
-> > - * network filesystems), runs after i_size is updated, can't honour
-> > - * @nowait, and doesn't wait for writeback.  Keep the two in sync if either
-> > - * is changed.
-> > + * pagecache_isize_extended() can't be reused here: it is keyed on the
-> > + * block size (a no-op when no folio can extend beyond the block containing
-> > + * the last byte of the old i_size), runs after i_size is updated, can't
-> > + * honour @nowait, and doesn't wait for writeback.  Keep the two in sync if
-> > + * either is changed.
-> 
-> [Severity: Low]
-> Should Documentation/filesystems/netfs_library.rst ("Clearing Stale Post-EOF
-> Pagecache") and the comment in fs/ntfs/file.c:ntfs_pagecache_extend() be
-> updated as well?  Both still describe pagecache_isize_extended() as a no-op
-> when the block size is >= PAGE_SIZE.
-> 
-> [ ... ]
-> 
-> > diff --git a/mm/truncate.c b/mm/truncate.c
-> > index bd571a7f46a19..513e3059bf893 100644
-> > --- a/mm/truncate.c
-> > +++ b/mm/truncate.c
-> 
-> [ ... ]
-> 
-> > @@ -896,22 +896,39 @@ EXPORT_SYMBOL(truncate_setsize);
-> >  void pagecache_isize_extended(struct inode *inode, loff_t from, loff_t to)
-> >  {
-> >  	int bsize = i_blocksize(inode);
-> > -	loff_t rounded_from;
-> > +	loff_t rounded_from, max_folio_size;
-> >  	struct folio *folio;
-> >  
-> >  	WARN_ON(to > inode->i_size);
-> >  
-> > -	if (from >= to || bsize >= PAGE_SIZE)
-> > +	if (!from || from >= to)
-> >  		return;
-> > -	/* Page straddling @from will not have any hole block created? */
-> > +
-> > +	/* Nothing to do if we are staying within the same block. */
-> >  	rounded_from = round_up(from, bsize);
-> > -	if (to <= rounded_from || !(rounded_from & (PAGE_SIZE - 1)))
-> > +	if (to <= rounded_from)
-> > +		return;
-> > +
-> > +	/*
-> > +	 * Nothing to do if no folio can extend beyond the first block boundary
-> > +	 * after the old i_size.
-> > +	 */
-> > +	max_folio_size = PAGE_SIZE << mapping_max_folio_order(inode->i_mapping);
-> 
-> [Severity: Low]
-> Could this use mapping_max_folio_size(inode->i_mapping) from
-> include/linux/pagemap.h instead of open-coding the shift?
-> 
-> > +	if (round_up(from, max_folio_size) <= rounded_from)
-> >  		return;
-> 
-> [Severity: Medium]
-> Can round_up(from, max_folio_size) overflow signed loff_t when extending a
-> file near MAX_LFS_FILESIZE?
-> 
-> On 64-bit filesystems that set sb->s_maxbytes = MAX_LFS_FILESIZE (such as
-> XFS), any old i_size in the final max_folio_size window below LLONG_MAX makes
-> round_up(from, max_folio_size) wrap to LLONG_MIN.  The <= rounded_from check
-> then succeeds and returns early, skipping folio_mkclean() and
-> folio_zero_segment().
-> 
-> The same signed overflow occurs in round_up(from, bsize) in the final block
-> and in folio_next_pos(folio) below when a folio ends at 0x8000000000000000ULL.
-> Using u64 for the rounded values and boundary comparisons avoids the overflow.
-> 
-> > -	folio = filemap_lock_folio(inode->i_mapping, from / PAGE_SIZE);
-> > -	/* Folio not cached? Nothing to do */
-> > +	/*
-> > +	 * Look up the folio containing the last byte of the old i_size.
-> > +	 * Nothing to do if there is no such folio.
-> > +	 */
-> > +	folio = filemap_lock_folio(inode->i_mapping, (from - 1) / PAGE_SIZE);
-> >  	if (IS_ERR(folio))
-> >  		return;
-> 
-> [Severity: High]
-> Does removing the bsize >= PAGE_SIZE early exit introduce an ABBA deadlock in
-> AFS between AFS_VNODE_IO_LOCK and folio_lock()?
-> 
-> AFS uses PAGE_SIZE blocks and enables large folios, so
-> pagecache_isize_extended() now locks the folio instead of returning early.
-> afs_wait_for_operation() invokes afs_setattr_success() before
-> afs_end_vnode_operation() drops AFS_VNODE_IO_LOCK, whereas reads acquire the
-> locks in the opposite order:
-> 
-> CPU0                              CPU1
-> ----                              ----
-> lock(AFS_VNODE_IO_LOCK)
->                                   folio_lock(folio)
-> folio_lock(folio)
->                                   lock(AFS_VNODE_IO_LOCK)
-> 
->  *** DEADLOCK ***
-> 
-> CPU0: afs_setattr() -> afs_wait_for_operation() -> afs_setattr_success()
->       -> pagecache_isize_extended() -> filemap_lock_folio()
-> CPU1: filemap_fault() -> netfs_read_folio() -> afs_issue_read()
->       -> afs_begin_vnode_operation()
-> 
-> Moving pagecache_isize_extended() from afs_setattr_success() to
-> afs_setattr_edit_file() (after AFS_VNODE_IO_LOCK is released, alongside
-> truncate_pagecache()) would preserve the lock order.
-> 
-> > +
-> > +	/* Nothing to do if the folio does not extend beyond that boundary. */
-> > +	if (folio_next_pos(folio) <= rounded_from)
-> > +		goto unlock;
-> 
-> [Severity: Medium]
-> Will calling filemap_lock_folio() before checking folio_next_pos() cause a
-> latency regression on large-folio filesystems?
-> 
-> Because mapping_max_folio_order() is MAX_PAGECACHE_ORDER (2 MiB on 4 KiB
-> pages), nearly every sparse write past EOF or extending truncate now blocks
-> on folio_lock() for the folio at (from - 1) / PAGE_SIZE even when it is
-> order-0 or ends at rounded_from.
-> 
-> In callers such as btrfs_setsize(), this runs while holding an open
-> transaction handle and root->snapshot_lock, stalling commits and snapshots if
-> the folio is under writeback or reclaim.
-> 
-> Looking up rounded_from / PAGE_SIZE (or pre-checking folio_next_pos() via
-> filemap_get_folio() before locking) would avoid blocking on non-straddling
-> folios.
-> 
-> [ ... ]
-> 
-> >  		end = min_t(loff_t, to - folio_pos(folio), folio_size(folio));
-> >  		folio_zero_segment(folio, offset, end);
-> >  	}
-> > -
-> > +unlock:
-> 
-> [Severity: High]
-> Can folio_zero_segment() here silently zero concurrent MAP_SHARED writes on
-> large-folio filesystems?
-> 
-> Callers such as iomap_write_iter() (XFS, ext4) and btrfs_buffered_write()
-> publish the new i_size without the mmap/invalidate lock before calling
-> pagecache_isize_extended().  With the bsize >= PAGE_SIZE guard removed, a
-> concurrent mmap write into a large folio can be overwritten with zeros:
-> 
-> CPU0                              CPU1
-> iomap_write_iter()
->   i_size_write(inode, new_size)
->   __iomap_put_folio(...)
->                                   MAP_SHARED write fault at >= old_size
->                                     page_mkwrite() -> marks folio dirty
->                                     stores user data into folio
->   pagecache_isize_extended(...)
->     folio_lock(folio)
->     folio_test_dirty(folio) == true
->     folio_zero_segment(...)       <-- zeroes CPU1's data
-> 
-> In btrfs_buffered_write(), the window spans the entire write loop because
-> i_size is updated in the first copy_one_range() while
-> pagecache_isize_extended() runs only after the loop finishes.
-> 
-> Pages at or beyond round_up(from, PAGE_SIZE) could not have been mapped before
-> i_size_write(), so zeroing past that boundary after i_size is published can
-> only clobber post-extension writes.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261208-isize_extended-v1-1-53c546980e16@kernel.org?part=1
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+I don't think this is a practical problem. Even if the allocation fails,
+the running TDX module is unaffected and the update can simply be retried.
