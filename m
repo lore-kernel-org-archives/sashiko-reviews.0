@@ -1,104 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828728;
-	b=fCObwOG9R229dMH8YWK3MkgNC+ym1aELYpFmJoaNLEokdP2NLT1Q3TzAfM4I94KbPGBw
-	 jylPv2186E+gYFsyNnUi7VOaGHG7SOMI7NYLqrEDwPkUiEz0NvOqpXdRo1SoS3Z9nwLpi
-	 AocGLOp3kVTeSxP28hkZybbYGb6X/v6POlXT/F+HGrT7SdOyozCDmFSqWQbOUQ1ms4rvz
-	 EQXMd35No2kdw7dKnVH2SD3tS/qeJXPhAQQxfNLbk6PK7SAO/8IFf4oLg79DSw06kFFf/
-	 5RmxZOS2Ktc6BTQQ0krY1Kj12cgJaTl53PdRCVQdVemWrUjTrTSHgSjDZgpwWBvSvnw==
+	t=1796830289;
+	b=cxOL4o0trKWe4ZHi2K1kZAEQhAnt+4hAgAl+anCs80B8pPyimv4urlV+xzp/sHBCR7RY
+	 CnehrBnQOk4AA42HpvK8DKVDH+RaTuU4UcfOgfjgcrNBzltwwVo4R/q32BY2+dbCgAJf3
+	 adBWJEdv4/8k6uOkDzTPf0nWVQML3OPR8H8VAUXP0aTAcIu5gcxbXJV6e8o99rRA4OXq/
+	 9xAwu3ORRN3s4caNEKGU6eGV3hxGnn/lknMm1/L+WEMxLUGUitJW0dsHX1nQ2G6hpAMqO
+	 Wby6FXIiDRL1rtOXDzk6RPn4Q4eWw0RRAKk3Xlr/1J5MPAhSppmceMbCrkE/8yAVXpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828728;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id;
-	bh=0CYVNZAgt9uYvZzLtCP9/zWVl6GJD8SKY6wr3t7zh7Y=;
-	b=ncs9uTgqQzSA84DoPlH5jkTLKYT1i7TxqWf5B73Bpoc87ljKVbmzJrcVH4psI9J6UfSd
-	 HEVDRocbaxMZR6wAyIySosjXFZiBVmVNHRUow9Viw+F/Av6w+83OhYJgTcMy9VF1tKZoG
-	 Yvpo57gKjPq7WbS2Y3tSn7GvR661z63cKKMyXZp2SLB+C1zGjiuCNZguLKjuLOFLoRIb/
-	 7ZkR3bBwuzGIpbP/7Om02oAIv3NkmJ07NqgACS0TFasQYRKI66zF37KIwVblRF09LOemq
-	 cA/kDEP5AxoHxfQA6OlUghPBD7j5oEAWj5cmLLvc0tGctdy/2r2jv/sxzIILlT6R1Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830289;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=UwGsRh9mQPfp4cbwxJjvFqyTBVHw/4QpUIKFsCuZnbQ=;
+	b=4yVX10NfYItxaa4xm4zDl6+9elmLs5Q77dwM7x/1f7mWt1uRSQCD2tSfT7By819DNwQm
+	 bsgwXoIlVsY7at9SkxJBX7QVdSX2NV6Avy8N8GBM69QySe0lSMZK9DWylH5vcYoaK4ZZ0
+	 I3zQagnHp0acyCqvf+EggqgoGaZWvVMdmdE37touWoIVN8Z9rchr85lNp6b16sxhuGyUn
+	 A51gGqyP3UTFum5YXe1t24iGzADvfk9YPrfEE0C4OnRPbGTwj+RofLV0zz1f8rA5ftcDV
+	 YlDtvLMoJ+dqXWe2qviAFb/0heor/+0sI0KUKLV55oyTJd5qlHAiu8z6sCwlmFICuTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=SCEzJVaT;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rFftjJMU;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kpyl8Qwb;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g4JKiHDV;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Qx6EXVEA;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D25606A32D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 15:05:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13D25606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4531606A32F
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 15:31:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4531606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=SCEzJVaT;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rFftjJMU;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kpyl8Qwb;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=g4JKiHDV
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 1B6E01FBBF;
-	Wed,  9 Dec 2026 15:05:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796828725; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0CYVNZAgt9uYvZzLtCP9/zWVl6GJD8SKY6wr3t7zh7Y=;
-	b=SCEzJVaT7D2UE3sN+7Qf3bAa87Ae6GlHwmMwkyqQylfRdLVobj2Mh97J/kYDSv/HEHeuHw
-	VaoaCpk33h8n47nARQ1fP0qK9A0oFehu9wG4mRvi2YP24XbJlY43mWXPHnGoLYt9Li+qQW
-	xdfU+/f2WYmmQJEC7wLqgtBRj/oNGcc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796828725;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0CYVNZAgt9uYvZzLtCP9/zWVl6GJD8SKY6wr3t7zh7Y=;
-	b=rFftjJMUnKZewrqk5DVmbobFUc+BB1oqIbJrgae9eSArgmoWLdznwi2WzImDT2TlZw35qN
-	3EBO2NZkoYJ9v0AA==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=kpyl8Qwb;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=g4JKiHDV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796828724; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0CYVNZAgt9uYvZzLtCP9/zWVl6GJD8SKY6wr3t7zh7Y=;
-	b=kpyl8Qwbja3SKRWjLlGTw1TvAryyVfpW71KcVYPx2Y69vgfdVhYSAuJ9noz8PKh91mAgNz
-	uXp2mf0c0SVA8564U0cNtN235ZVBmD1MT/s64dGf4XbDJbjZ0AQjBO43ta9sfhFrD4krx3
-	xmTihNu1wZx/a1Yqjumg7Asb4iIfEQQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796828724;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0CYVNZAgt9uYvZzLtCP9/zWVl6GJD8SKY6wr3t7zh7Y=;
-	b=g4JKiHDVfeVj8XYVrIYyjGMEMIwg9kCH3n2zZT34CdjSOC5VeCoNI3Ja/NN8etLuQ+rAqz
-	G5A28njDpkktMiCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B31A4134AB;
-	Wed,  9 Dec 2026 15:05:23 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 95fnGTNuGWvwZgAAD6G6ig
-	(envelope-from <hare@suse.de>); Wed, 09 Dec 2026 15:05:23 +0000
-Message-ID: <63e8b4c9-3c94-44f9-8ff1-eab73fc7e0ba@suse.de>
-Date: Wed, 9 Dec 2026 16:05:23 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Qx6EXVEA
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 4974E4E4192F;
+	Wed,  9 Dec 2026 15:31:27 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1E43F601DE;
+	Wed,  9 Dec 2026 15:31:27 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0C1D811ED1BB7;
+	Wed, 09 Dec 2026 16:31:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796830286; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=UwGsRh9mQPfp4cbwxJjvFqyTBVHw/4QpUIKFsCuZnbQ=;
+	b=Qx6EXVEASW2cwv6XE2tL1aONY7HxMtuVp0g1+IHSBs4fw9IHwjRJEqgDHptwumSfikkAS9
+	gkPHCX9dYD7yaUMK2ZSFpgLf+JfxldoDHfzlTVpMh3odlQt7EXJD98/otZwNuN6m9lj/uT
+	B8kOWBM/8sCaGYx4rIjGy1SyG8KE2r2ksLKGAnOxtGm8rtqePxg/YlulMsNkI1MtCgUGEI
+	qHeIryQsr8P+hv6ChwdfYNEZgdAmv3jpNS9gb+OdLL2VdReCLqY5KgG/M/0k1xaTUAHu+p
+	+yRK2gtuWdlDLp6D/25muGw8Cy1ebotZWdQT2ka9zZp7zmsRXXBURXsumTIzrw==
+Message-ID: <45728145-bf35-4d60-ad09-9ea27cc98d8c@bootlin.com>
+Date: Wed, 9 Dec 2026 16:31:24 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -109,266 +63,62 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 15/15] nvmet-auth: do not allow to change
- pre-provisioned keys
-To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261208-dhchap-keyring-v4-v8-15-78b559207d47@kernel.org>
- <sashiko-outbox-256543@kernel.org>
+Subject: Re: [PATCH iwl-next 2/2] igb: report the requested pause settings
+ when pause autoneg is on
+To: sashiko-reviews@lists.linux.dev
+Cc: intel-wired-lan@lists.osuosl.org
+References: <20261208151945.33686-1-maxime.chevallier@bootlin.com>
+ <20261208151945.33686-3-maxime.chevallier@bootlin.com>
+ <sashiko-outbox-259029@kernel.org>
 Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <sashiko-outbox-256543@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-13.50 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	MX_GOOD(-0.01)[];
-	RCPT_COUNT_TWELVE(0.00)[17];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:email,suse.de:dkim];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -13.50
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 1B6E01FBBF
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <sashiko-outbox-259029@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/8/26 1:58 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 6 potential
-> issues to consider:
-> - [Critical] nvmet-auth: unbalanced up_read() and unlocked read in
->    dhchap key show
-> - [High] nvmet-auth: ERR_PTR dereference via key_serial() in
->    nvmet_auth_update_key()
-> - [Medium] nvmet-auth: leak of generated key on -EPERM in
->    nvmet_auth_update_key()
-> - [Medium] nvmet-auth: nvmet_auth_update_key() rejects identical
->    pre-provisioned key
-> - [Medium] nvme-auth: key refcount leak in nvme_auth_extract_key() on
->    invalid key
-> - [Medium] nvmet-auth: nvmet_auth_update_key() blocks replacing dead
->    pre-provisioned keys
+
+
+On 12/9/26 16:20, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] igb: inverted pause advertisement mapping in commit message
+>   example
 > --
 > 
-> commit a3fd1ec2ca77be695eeb94884122d5543046962d
-> Author: Hannes Reinecke <hare@kernel.org>
+> commit b1fe9a398134646743a45e12a417aa1ab3285658
+> Author: Maxime Chevallier <maxime.chevallier@bootlin.com>
 > 
-> nvmet-auth: do not allow to change pre-provisioned keys
+> igb: report the requested pause settings when pause autoneg is on
 > 
-> This commit adds a force parameter to nvmet_auth_update_key() so that
-> replacing or clearing a pre-provisioned DH-HMAC-CHAP key fails with
-> -EPERM unless forced by nvmet_auth_clear_key().
+> This commit updates igb_get_pauseparam() to report hw->fc.requested_mode
+> instead of hw->fc.current_mode when flow control autonegotiation is
+> enabled.
 > 
->> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
->> index 3ee2b887d4dd3..2a8dcb199aca6 100644
->> --- a/drivers/nvme/target/auth.c
->> +++ b/drivers/nvme/target/auth.c
+>>  - locally, user asks pause RX on TX on, autoneg on
+>>  - We advertise Pause + Asym
+>>  - The peer advertises Asym
+>>  - We resolve to "rx on tx off"
+>>
+>>  - User changes pause settings to RX on TX off
+>>  -> this is what the HW already uses, we skip the reconfiguration, where
+>>     we should actually have reconfigured as we need to update our
+>>     advertisement to "Pause" only.
 > 
-> [ ... ]
+> [Severity: Low]
+> Are the Pause and Pause + Asym advertisements swapped in this example?
 > 
->> @@ -28,6 +28,8 @@ static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
->>   
->>   	if (set_ctrl) {
->>   		if (host->dhchap_ctrl_key) {
->> +			if (!host->dhchap_ctrl_key_generated && !force)
->> +				return -EPERM;
->>   			if (host->dhchap_ctrl_key == new_key_id) {
->>   				if (new_key && new_generated)
->>   					key_revoke(new_key);
-> 
-> [Severity: Medium]
-> Does this early -EPERM return (and the matching host->dhchap_key check
-> below) leak new_key when it was newly generated?
-> 
-> When userspace writes a raw DHHC-1 secret over a pre-provisioned key,
-> nvmet_auth_set_key() calls nvme_auth_extract_key() ->
-> nvme_dhchap_psk_create() first, which links a new key into nvme_keyring
-> with KEY_ALLOC_NOT_IN_QUOTA and no expiry.  Returning -EPERM without
-> calling key_revoke(new_key) leaves that key permanently linked in
-> nvme_keyring after nvmet_auth_set_key() only calls key_put(key), leaking
-> kernel memory and keyring entries until module unload.
-> 
-Already fixed with previous patches.
+> In igb_get_link_ksettings() and igb_phy_setup_autoneg() (following IEEE
+> 802.3), e1000_fc_full (RX on, TX on) advertises Pause only, while
+> e1000_fc_rx_pause (RX on, TX off) advertises Pause + Asym.  Changing from
+> RX on TX on to RX on TX off therefore updates the advertisement from
+> Pause to Pause + Asym, not the other way around.
 
-> [Severity: Medium]
-> Should the host->dhchap_ctrl_key == new_key_id check (and the matching
-> host->dhchap_key == new_key_id check below) run before returning -EPERM?
-> 
-> Right now, writing back the same pre-provisioned key description or serial
-> to configfs fails with -EPERM instead of succeeding as a no-op, breaking
-> idempotent configfs save/restore and making the identical-key check
-> unreachable for pre-provisioned keys.  On the host side,
-> dhchap_secret_store() only returns -EPERM when the serial differs.
-> 
-> [ ... ]
-> 
->> @@ -73,8 +77,8 @@ static int nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
->>   
->>   void nvmet_auth_clear_key(struct nvmet_host *host)
->>   {
->> -	nvmet_auth_update_key(host, false, NULL, false);
->> -	nvmet_auth_update_key(host, true, NULL, false);
->> +	nvmet_auth_update_key(host, false, NULL, false, true);
->> +	nvmet_auth_update_key(host, true, NULL, false, true);
->>   }
-> 
-> [Severity: High]
-> Can nvmet_auth_clear_key() trigger an invalid pointer dereference in
-> nvmet_auth_update_key() when a pre-provisioned key was already removed from
-> the keyring?
-> 
-> Because struct nvmet_host only stores key_serial_t without pinning the key,
-> a pre-provisioned key can be unlinked and garbage-collected before
-> nvmet_host_release() calls nvmet_auth_clear_key().  In
-> nvmet_auth_update_key() (from commit "nvmet-auth: parse dhchap key from
-> configfs attribute"), key_lookup(old_key_id) then returns ERR_PTR(-ENOKEY):
-> 
-> drivers/nvme/target/auth.c:nvmet_auth_update_key() {
->      ...
-> 	key = key_lookup(old_key_id);
-> 	if (IS_ERR(key)) {
-> 		pr_warn("%s: failed to lookup old %s key %08x\n", __func__,
-> 			set_ctrl ? "ctrl" : "host", key_serial(key));
-> 		return PTR_ERR(key);
-> 	}
->      ...
-> }
-> 
-> key_serial(key) only checks for NULL and dereferences key->serial on the
-> error pointer, causing a kernel oops.  Printing old_key_id instead (or
-> skipping key_lookup() when generated is false) avoids this.
-> 
-Fixed with previous patches.
+-ETOOMUCHPAUSE, swapped indeed. bah.
 
->> @@ -87,7 +91,8 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
->>   
->>   	if (!secret || !strlen(secret)) {
->>   		down_write(&nvmet_config_sem);
->> -		ret = nvmet_auth_update_key(host, set_ctrl, NULL, false);
->> +		ret = nvmet_auth_update_key(host, set_ctrl, NULL,
->> +					    false, false);
->>   		up_write(&nvmet_config_sem);
->>   		return ret;
->>   	}
-> 
-> [Severity: Medium]
-> Will passing force = false here (and in the replacement path below) leave
-> an nvmet_host stuck if its pre-provisioned key is revoked, expired, or
-> unlinked?
-> 
-> Since nvmet_host does not pin struct key, an externally managed key can
-> expire or be revoked or garbage-collected, after which keyctl update fails
-> and configfs reports <invalid> or an empty string.  Because
-> nvmet_auth_update_key() unconditionally returns -EPERM whenever
-> dhchap_key_generated is false, administrators cannot clear or replace the
-> dead key via configfs and must unlink the host from all subsystems and
-> recreate its configfs directory to recover.
-> 
-That is by design. pre-provisioned keys will not be removed from 
-configfs. But I'll check the return code here.
+given the confusion around pause already, it's worth a respin :)
 
->> @@ -98,7 +103,7 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
->>   		return PTR_ERR(key);
->>   	}
->>   	down_write(&nvmet_config_sem);
->> -	ret = nvmet_auth_update_key(host, set_ctrl, key, generated);
->> +	ret = nvmet_auth_update_key(host, set_ctrl, key, generated, false);
->>   	up_write(&nvmet_config_sem);
->>   	key_put(key);
->>   	return ret;
-> 
-> [Severity: Medium]
-> Does nvme_auth_extract_key() (called right above this hunk, added in commit
-> "nvme-auth: allow to specify the key by key serial") leak a struct key
-> reference when a numeric key serial fails validation?
-> 
-> drivers/nvme/common/auth.c:nvme_auth_extract_key() {
->      ...
-> 	if (!kstrtos32(input, 0, &key_serial) && key_serial > 0) {
-> 		key = key_lookup(key_serial);
-> 		if (!IS_ERR(key)) {
-> 			if (!nvme_dhchap_validate_key(key)) {
-> 				*generated = false;
-> 				return key;
-> 			}
-> 		}
-> 	}
-> 	/* Check if @input is a key description */
-> 	key = nvme_dhchap_psk_lookup(input);
->      ...
-> }
-> 
-> When key_lookup() finds a non-dhchap or revoked key,
-> nvme_dhchap_validate_key() fails and key is overwritten without calling
-> key_put(key), preventing that key from ever being freed.
-> 
-Already fixed with an earlier patch.
+Maxime
 
-> [Severity: Critical]
-> Are nvmet_host_dhchap_key_show() and nvmet_host_dhchap_ctrl_key_show()
-> (added in commit "nvmet-auth: parse dhchap key from configfs attribute")
-> missing down_read(&key->sem) before reading the key and calling
-> up_read(&key->sem)?
 > 
-> drivers/nvme/target/configfs.c:nvmet_host_dhchap_key_show() {
->      ...
-> 	if (IS_ERR(key)) {
-> 		page[0] = '\0';
-> 		ret = 0;
-> 	} else {
-> 		if (nvme_dhchap_validate_key(key))
-> 			ret = sprintf(page, "<invalid>\n");
-> 		else if (host->dhchap_key_generated) {
-> 			ret = key->type->read(key, page, PAGE_SIZE);
->      ...
-> 		up_read(&key->sem);
-> 		key_put(key);
-> 	}
->      ...
-> }
-> 
-> nvme_dhchap_validate_key() acquires and releases key->sem internally, so
-> both show callbacks run key->type->read() (which expects key->sem held via
-> user_key_payload_locked()) unlocked and then execute an unbalanced
-> up_read(&key->sem).  Because both configfs attributes use CONFIGFS_ATTR
-> (mode 0644), any unprivileged local user can corrupt key->sem (deadlocking
-> later key revocation or host teardown) or race with key updates to trigger
-> a use-after-free.
-> 
-Already fixed with an earlier patch.
 
-Cheers,
-
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
