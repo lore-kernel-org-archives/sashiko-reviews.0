@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796779563;
-	b=4GMq7SwxAEvnjLBWkFk8CfjII7SLitlG12097mqsFVSA5Uk0Jc0yXmk4m8bRKaD7WhMV
-	 GoTAmzddH7eD1Yd9LPpxQZqGtRkIEIwvYSHiZjzTGTsBwewvlWZIY0v3VOpb81t3K/lOc
-	 fuh2In/hqV2VUBM7Kf0HLRtsCBd1gWBCZ5ndnjwbR/zu+MmnLp9yOxKv7eBCHsUCyHNgf
-	 a8bqVJewQ9c5Y1Xua7l21Q49Ylz+tAPq4V7i9EKoRntoibW91xOwMjxsxGhxMMXBgsYHN
-	 HOcvu2TcINzr24lj+4PmwBrw8C8Cyjfz/FKlSkuHVmxto3133+NzM1b1eVgzrgKSk5A==
+	t=1796781444;
+	b=vJ8ispMKx50SF0gB26YCX/G4knz5GCO6PDjdIkG5wABB/fxF2PpsizKFEJEukCmF5KNu
+	 ZnIx0mlZXxhhMFZPv1WopxJOVnYFu2oXvCvkIpUrSzOPqoQV4SdR0oO5p7W0pm5bLk+7X
+	 gGUjO9/5zBhM3WK9BahZyXmYUFcT0AI//abPxFHOeK/lK9QiBb3SFn9MG2nxdVHLG3VVx
+	 rMUBziUi+PTM3L7pHDQH9wcD2wK0bxKjPRWrKb97ri88PGOC0WYAH+Q/VsAa0hy5k0Jfy
+	 kGEieEN8O0OuxxjDTEQVKBUCYQH+dTZ0rebJpU9qvDl6eYkosAZhB7Q2zTSGTkcEx0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796779563;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Y4f5zrtoKF1yoI/mvGmbrvefZ/mkFbpWAY6RbosqC2U=;
-	b=FWhVyGGfDc0MQJ4pjkik8rhAL4076pVCWiIzTSkpAIpOoghgGaV76GsseN1YADXwcUsz
-	 8N+5/6cpWW1cc4mooHk2QQLntUEIG5Kb8K0Tjrx1tgXBnxZ1nM5VBtujI+uoaYYxYPrMS
-	 EF0+VQNmcPB5GW72WeOCffMN3SYx1cB1OW3bJHfSMWadQPtsVBXINupg2NDxgz976oFUg
-	 DHb42jIUe3afbay1ZY7/9DkxGFWJcdMv4G+6M+xMsWJiY38G+g/P+tLcR3XHOY0M6TVdE
-	 L9H9nU/1yHpuk7VIzTJQVyEDDK922I29Z7Dud8pD9FKS9lgqQLq4A9ZjC58SfR3FiFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796781444;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=SPU0p2CoDzVMZiIU2vDwHmdvFUIWBqTwF9+GEDP7muY=;
+	b=DeEnpQsqca26/GA4buWBOhlJg9kXaHMtcH1+Nql3VPfek/yOw53Kf73TRxRt7xWD2tZw
+	 BlzJ4uEk6Se3txcH+JHO+sdqXdEIVXLzbuFOwX0V1rW3gZdK+5C8h7ayUg5jRj5gO15Wv
+	 Yv9dxaP0I37a6DNmN/Wyt+uw+QG3B3dIKVrvD3z0Iq4H7m54jAl0dHPrqxQELBvIjyY8Q
+	 9yhz+IvZ2EPtHaH12wYOkpnSOnuhDx9OshcKfTfCk1M00blee/OLnkNa5NEVrrQdWhiJU
+	 n2qeXMhMv6qExlCmhmHmtv99q057tPGDnOplFshp9GVDs5giN4c+r3mWX5+TWAa5wCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=vBq2zkz7;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="v4ZeH/EQ";
+	arc=none smtp.remote-ip=91.218.175.221
+Received: from mta0.migadu.com (out-221.mta0.migadu.com [91.218.175.221])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4E0606A32D;
-	Wed,  9 Dec 2026 01:26:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F4E0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB05B606A320
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 01:57:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB05B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=vBq2zkz7
-Received: from [IPV6:2a02:830a:f787:8f00:5035:7c75:a0f5:29c5] (unknown [IPv6:2a02:830a:f787:8f00:5035:7c75:a0f5:29c5])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 12D8A53403F2;
-	Wed, 09 Dec 2026 02:26:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1796779560;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=Y4f5zrtoKF1yoI/mvGmbrvefZ/mkFbpWAY6RbosqC2U=;
-	b=vBq2zkz7BBnYFSuSeB7GGqPvKGN9tZShwS2vQhZyKfvyMuUhT20Q8rplOuItRE7Qcs7e98
-	AxhCKsxmZ3U8FV3yXWVwYQxDYwc5bOF8fynsgDJYsrIdvAXcYZTSpak/9M4C0k9lAMcIlz
-	6IxPSvnQSfPDffhMzUA5Nlw+QujkmLQ=
-Message-ID: <927306e0-8b25-4fb7-812d-f1d0bb0ea7f6@ixit.cz>
-Date: Wed, 9 Dec 2026 02:25:59 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=v4ZeH/EQ
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=uVRMpaueod6wBXN2RvoP6y6vWJ9eO6/1LA8eKPx+wn8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796781440; v=1; x=1797386240;
+ b=v4ZeH/EQDgAthn6Y0A/RCLImdZFdcAXqNo5GnSOuj98hzoNGUTCdl8S2W9WVjmEEhYskqOb5
+ whU4iUGkkxB2szaUcmB7z+dTTGnaVkT0D+9ATB+W0rnXKsF1zIkdocds55gNGR+US1OA7ugOCLn
+ rlAlxOHgi9TGERxR9/KxFpJU=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 1facc6255e90d88b;
+	Wed, 09 Dec 2026 01:57:20 +0000
+X-Mizu-Trace-ID: 1facc6255e90d88b
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <86aca336-0d10-4b46-8ce9-56888eb224e4@linux.dev>
+Date: Wed, 9 Dec 2026 09:57:12 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -61,73 +59,122 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/10] arm64: dts: qcom: sdm845-shift-axolotl: Enable fuel
- gauge
+Subject: Re: [PATCH v8 02/14] cpuset: introduce partition_disable()
 To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org,
- conor+dt@kernel.org, lee@kernel.org
-References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
- <20261209-qcom-ported-fuel-gauge-v1-7-44e9c345ec53@ixit.cz>
- <sashiko-outbox-257799@kernel.org>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <sashiko-outbox-257799@kernel.org>
+Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
+ Waiman Long <longman@redhat.com>, Guopeng Zhang <guopeng.zhang@linux.dev>,
+ "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
+ <cgroups@vger.kernel.org>
+References: <20261208112928.753766-1-ridong.chen@linux.dev>
+ <20261208112928.753766-3-ridong.chen@linux.dev>
+ <sashiko-outbox-256387@kernel.org>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <sashiko-outbox-256387@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 09/12/2026 02:24, sashiko-bot@kernel.org wrote:
+
+
+On 12/8/2026 8:08 PM, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] arm64: dts: qcom: shift-axolotl min voltage exceeds
->    qcom_fg_gen3 cutoff
+> - [Low] cpuset: partition_disable() transiently exposes clobbered
+>    prs_err
+> --
+> 
+> commit 3dbc6a51fb7c4ff96eaa92ed14fb93b679407dbc
+> Author: Ridong Chen <chenridong@xiaomi.com>
+> 
+> cpuset: introduce partition_disable()
+> 
+> This commit introduces partition_disable() to consolidate the state
+> updates, CPU reclamation, and hierarchy propagation performed when
+> disabling a local or remote cpuset partition.
+> 
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index 503a8fdb32f50..c217520c0a903 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+>> @@ -1775,6 +1775,71 @@ static void __maybe_unused partition_enable(struct cpuset *cs, struct cpuset *pa
+> 
+> [ ... ]
+> 
+>> +	spin_lock_irq(&callback_lock);
+>> +	cs->remote_partition = false;
+> 
+> [ ... ]
+> 
+>> +	partition_state_update(cs, new_prs, prs_err);
+>> +	spin_unlock_irq(&callback_lock);
+>> +	/* Only a valid partition has a sched domain to remove */
+>> +	if (old_prs > 0)
+>> +		cpuset_force_rebuild();
+>> +
+>> +	/* Propagate changes in the parent's effective_cpus down the hierarchy */
+>> +	if (changed) {
+>> +		if (!parent)
+>> +			parent = &top_cpuset;
+>> +		cpuset_update_tasks_cpumask(parent, tmp->new_cpus);
+>> +		update_sibling_cpumasks(parent, cs, tmp);
+>> +		/* The walk from top_cpuset may reach a remote cs and reset prs_err */
+>> +		WRITE_ONCE(cs->prs_err, prs_err);
+>> +	}
+>> +	notify_partition_change(cs, old_prs);
+>> +}
+> 
+> [Severity: Low]
+> Can concurrent readers of cpuset.cpus.partition observe a transiently
+> clobbered cs->prs_err during update_sibling_cpumasks()?
+> 
+> For a remote partition, parent is set to &top_cpuset and cs sits at
+> depth >= 2, so update_sibling_cpumasks() does not skip its ancestor.
+> When update_cpumasks_hier() descends to cs with cs->remote_partition
+> cleared, it overwrites cs->prs_err with PERR_NOTPART or PERR_INVPARENT.
+> 
+> CPU0                                    CPU1
+> partition_disable(cs, ...)
+>    cs->remote_partition = false
+>    partition_state_update(cs, ...)
+>    spin_unlock_irq(&callback_lock)
+>    update_sibling_cpumasks(&top_cpuset, ...)
+>      update_cpumasks_hier(...)
+>        WRITE_ONCE(cs->prs_err,
+>                   PERR_NOTPART)
+>        ... (sleepable task updates) ...  cpuset_partition_show(cs)
+>                                            READ_ONCE(cs->prs_err)
+>                                              <-- sees wrong error reason
+>    WRITE_ONCE(cs->prs_err, prs_err)
+> 
+> cpuset_partition_show() reads cs->partition_root_state and cs->prs_err
+> without cpuset_mutex or callback_lock.  During the sleepable walk, or
+> when a child partition notification wakes userspace, a reader can see
+> the wrong error reason before the final WRITE_ONCE() restores it.
+> 
+> Skipping the prs_err overwrite for cs in update_cpumasks_hier() would
+> avoid exposing the clobbered value.
+> 
 
-Known issue, addressed by [1] which should land before this series and targets 
-stable.
+This is an existing issue, not introduced by this patch. For a remote
+partition, update_sibling_cpumasks() walks the children of top_cpuset
+to update the siblings. It only skips cs when cs is a direct child of
+top_cpuset, so for a deeper remote partition the walk descends through
+its ancestor and reaches cs, whose remote_partition flag has already
+been cleared. update_cpumasks_hier() then overwrites cs->prs_err with
+PERR_NOTPART or PERR_INVPARENT. The baseline remote_partition_disable()
+does the same walk, and update_prstate() restores prs_err afterwards,
+so the same window exists there.
 
-[1] 
-https://lore.kernel.org/r/20261208-sdm845-battery-min-voltage-fixes-v1-2-5146981795fd@ixit.cz
+The final value is correct, and only the error reason shown in the
+window may be stale. I don't see a clean way to avoid it in this
+series, as update_cpumasks_hier() does not know which cpuset started
+the disablement.
 
-[...]
+In a follow-up series, which will be sent after this series is merged,
+I plan to stop using update_sibling_cpumasks() to update sibling
+partitions. The walk will then no longer reach cs, and this issue
+will go away.
+
+-- 
+Best regards
+Ridong
+
