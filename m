@@ -1,45 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810964;
-	b=g+WNTIRVPM9vMKJT3jz+J4yM1nOuOw2O0lexxMBYEJfCkvVTCFw6eovTsi31UhzOr0oL
-	 8ZJxKW4r8hNKBG3iRK7STMzjDcSzXyDgBHZft/9WZoTPWcJxQF5wOtbBRTIbxh/QYt/iD
-	 67LrzXVBps6oJ3dkPpFa3S7/j4iT5URgzsqGFS0/OMuxxuO3Djd/XfaKcrTchyquWZNB6
-	 2NxNbOQWA1gQ8sIRdai5bWXsZt8SiqRxNY35pUQvXGPPvf6pC/Rg+6Bb5pbA/Bd6W16r9
-	 YtL/u4Nb1rbMUS17i3vZB80lahgAiMV5YM+OjqzEIB9N2XhpOSKb2hIVntOl/8iiYZw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810964;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=22+ooJ6YQP/z3PBz6a6UvFSjkfMMd05aPoblIC/6lD8=;
-	b=X9vP4VTtoL35DVKC5M9H71ZnCwUelaPh1iAG/WOScPe2ixYfTwEGDxxuVCqmv5H5GxGA
-	 T6mxtQUaUujUF/5ZSbzWGJx2AYhO0liZzDPO0F+dVDy6PguJaBkH+xOmHqAeTNcGMt0kg
-	 SFNB/yVwylyCd7H+YdwWptzBA9mblB/vOrUpMJiNPlCaUeO8OaEhav/igRgiYCFTINyJR
-	 kgOEMlNmOca0L41DLHzSVH9ZbAh6I+GiZ8ahQoncy5eCLbjHvPXjXBs6WABZm0SiDzLY/
-	 8/8iXbosy0JjoBWwUYWq0SF8dmjsIKrO6R9KSbyZETzwYoksXl8hwI0PJryMiSIWzZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 690BF606A31D;
-	Wed,  9 Dec 2026 10:09:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 690BF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id A2C1CC92FC; Wed,  9 Dec 2026 19:09:16 +0900 (JST)
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: virtualization@lists.linux.dev,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Eugenio Pérez <eperezma@redhat.com>,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH RFC net v12 0/7] more virtio-net csum hardening
-Date: Wed, 09 Dec 2026 19:09:05 +0900
-Message-ID: <20261209.rfcv12-reply-sashiko.zakinko@snowrabbit.org>
-In-Reply-To: <sashiko-outbox-257200@kernel.org>
-References: <20261207.rfcv12.87594.0.zakinko@snowrabbit.org>
-	<sashiko-outbox-257200@kernel.org>
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796811097;
+	b=1dQelzRLLcQ83HOi/NfpuG1DikvcI8L4wAlgkO7UuHbYL1v+8oF8amSLHUNPdyw3o5Ue
+	 vMGifgclZus5LnPFUgYn197SYw0WRPSs5Qrn0/bEHq5+mdNFczqs2UrO877bf94wF7X9p
+	 GYuChIXumEXdTpdPx7yw29PIiQPhHGF476YEGAr7kD7bb76nEKCJfCwNKZ1Q7ADu/vR8j
+	 MhearnRNaIRP5K9Y3km8grsQ5mBjtVm8Npjz9vd39054P9xEssMYRb3gJ/6Z7MUkzNvT+
+	 Mb6tp/DQOyNpzTOlNeuCFrik+gsocP90WEJ4Ue7I0SDgoPrEDc+t0NIVoPfO62/pu3A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811097;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=1+LmAfS8KZEsWFmUX8fiIKc082T76yqpN46TjU9az9E=;
+	b=iJ32lI4wZPUmU2wEMnqJBL1XeEShg+QHgrW1KMpPKauG9wmZ0pphNHp35nsYGWa2r77h
+	 WitphTm0l6DW+yvWHUOuNvc4qs6Onr3ViB03yLttp/fq4p5+z37aRVrr9s7oDU11S8Lzp
+	 NxtjcQN/BO3PlSrHH5no9F2wSoip5l/UJiNeoc5FS6ZSa+ds8ehSBWZc89mPNFtooOECN
+	 jEG3t/bY+dAxnCcz/b7eUFye02RIJbJit6idfzhzWMrI+Mlvg5II256a6OFCopt3VR7nR
+	 nJP27JcPpAB+aHnWwQIgnKDxPVXCVhik2qb4s6WqRvEk30shRW3kVRBMTw7BGFx984g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VxbTOUar;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.42
+Received: from mail-ua1-f42.google.com (mail-ua1-f42.google.com [209.85.222.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C341606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 10:11:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C341606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VxbTOUar
+Received: by mail-ua1-f42.google.com with SMTP id a1e0cc1a2514c-98301b325c4so205837241.1
+        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 02:11:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796811096; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QgrtNlGzUTUdfBnrGSiAr4gj4B92sk1gPHWW2Mdpwv1OpI7PhC3HgOQ/7bKGAOhpf5
+         qg7GzJJmyuMR8FKEb0x6xkf6vmqt5PUY64uH5Jv5TzkreypvIjYF0XZLRq1ZOWHvRCgH
+         4ioULm8qs5ToVEhWJ4kL/MtGOlCs4MptTy9rZs727QJMdbOQvDznRUhizwfXfIsYUSNW
+         SNKRJA11W4YeWCbG+HX/sknhYJ8obc587AVhgKwzylEpFwtARYy4e4k/qwV0P7/OYZ5M
+         C21n9aTW/t7ArRngMukF/+QYRnNYJKIvuaAhrumwAB3Qpl7SShL0EXGoprzULQBAQ1O+
+         XDEA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=1+LmAfS8KZEsWFmUX8fiIKc082T76yqpN46TjU9az9E=;
+        fh=V2p3blLqFzCeONeKtksP4UkIiIQmOCuayoRy4B+alTI=;
+        b=G7iYY4nLubDd8jAjn1UCY//0r5DZDV+4wtQYxL4K3b7U0Efr/V6w2lQQXKLCP7o7Ei
+         ccfeY6oF8xGrlWrdPPImYa9ovWtNYUJsyQbv3jednSQnvQUdFURqT5jukmwiJ7QoY3h4
+         CgfMZG40tbiRd7CePwaBEtWb/p2XNgqr+kFUN9frYWG2G6aa52aW9E6wwD6wW3Hp+xqz
+         Ya5ci0LHvyY0SySopbgouqfq7UjFdSP1Rw6EJg7KWdDriX6VNEK4lIamD9F4n6ZM16vq
+         EGyfUO+G8h6ye6DezrQtVr2oPNR7cNtUlRxc7o88Qi7FTmHwHrKhlH54fgoJX0Pj295S
+         fAsg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796811096; x=1797415896; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1+LmAfS8KZEsWFmUX8fiIKc082T76yqpN46TjU9az9E=;
+        b=VxbTOUarBB6S3S3WO4UN69Z9jeEXLk7nlsfCCGdugAOceCksuVDpoBqqV9kr2SJGLa
+         l+cq9LvkgzeUKcQgvGuxBQfXOybfoJreC+t2yk3CRRvJmetOwH95M5WcZGA2gvAfwjdN
+         U79tYQ9DJomQy/NOj9813wMcUXwfsFk5q7KOf6xazTOojIH8zb9EnegkBzcAUa36CAVL
+         cck37S1Nz0HAMRr6HOnKBCs1m+Dh6zutPsmeVULZ02waEjx6lV5JplRJJTdlY7ZUaRZf
+         kGCMsSk/kf04GBDjwVkx/rlpggfRLZBwrkpJuL5eVX0W/m2pCMS2b7m5zONLImIaFEpE
+         j8jg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796811096; x=1797415896;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1+LmAfS8KZEsWFmUX8fiIKc082T76yqpN46TjU9az9E=;
+        b=hysC7+gE7eudmVp3GDtcqyXhHAZ5xlq9bypGT4KMi1dA0RrL0vnul9JgD6pLQE1KRh
+         1Hqw+ch3XeGgOJiPERjhIBQjOJH/+WHkGtdHnpEMZhpg6A//4oGDS4NgcFGEhweBtZG2
+         VNh7nSvEuVEfvjE5hAjPa3FzMs9LEYjntjbmm9L3Xi2B8fqd8AmaJJfmdttsewvB80Xc
+         iUPH3rVcodoBC3Vb8BeJhvrXlwSPbJPwVKua3mGedGQVSOQmJ1Ak2IWUzF+YfznkhqAF
+         LAwm7Ss/uNxyVdbAVLOvDc8B+OGkAeJqX/RG1qgnRxhW1tzArcE1WftjEQYRcIEgSF17
+         k0Jg==
+X-Gm-Message-State: AB4q+uHjhP/6yim3h8vf95pD/t/ECLkHzBzSfGf/RQtx3VSvQwiyK++P
+	aIM44+69c5xr1xsgJoGQmcSHBvVbDJ8HW/ikIsYwPDrRwlhAbCrYqgzM6jMF/cx9ZO4FLqTEepv
+	1nx6JvwHS+LBT0TSJc8oSD+CPf1bAy3c=
+X-Gm-Gg: AZFdTZfxOnff/VTz/TK+NzLZUnyDXtj/Vy5KtESb2csdT331+K2aKVkZw18iB+tHPag
+	rZ+Yar7fCeBCsTiKmz3lSrrmVDjGvkUIhmJm+7h4062D1B8/hhpD7kbHflXKJxTmvxYyMVxsHUQ
+	jGkBJZb4DMeLkS6FEoKVMiBAjMujvv46RUWP0djr02H6EA4cPcZ84r8DGJ+CpYFGz/MAcSvkgas
+	J0gHouVZmaRy0eicgpH+e+RPDdI808Ije+afnriwFjCLm2bTNR60qID0OJ30PDZcPS9Uki3pNMU
+	P+l62KjwDtALhLrU1URf++RTlxB8Bm0UZ7kQQhLQVXTqoirbd+jfELl4FtOHLqdqZWxLYxdH3uf
+	DCzBQjDFZlwQKLXDUwqGgRMX5+OFcklwU5LtroaLj3hgLdXvEyqU1VvAjKymbS6wEbJdh9Xejm4
+	P2HFyw0AzrvVOnazQYAyQSt/jeGdgtWC/BIqjrvkqOM959p/+Wv2OIIIN6ogNKCdUBbO45hKe7N
+	V65cVYrljXmzBcLwsSMDIwA5LCBDAnz7Sq+juoxdzSQLNIYBPQh
+X-Received: by 2002:a05:6102:4414:b0:7c1:6de4:9f67 with SMTP id
+ ada2fe7eead31-7db48ae30e5mr717416137.2.1796811096215; Wed, 09 Dec 2026
+ 02:11:36 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -49,85 +105,126 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+References: <20261208-submit-mtd-partition-publication-v1-v4-0-75c711c0a746@gmail.com>
+ <20261208-submit-mtd-partition-publication-v1-v4-1-75c711c0a746@gmail.com>
+ <sashiko-outbox-258057@kernel.org> <CADvTj4p6zk2XegJk7EdpfDzsgD7+dW8gc2EN7FQMwhWsJ8WF8g@mail.gmail.com>
+ <87pkva4vvy.fsf@bootlin.com>
+In-Reply-To: <87pkva4vvy.fsf@bootlin.com>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Wed, 9 Dec 2026 03:11:25 -0700
+X-Gm-Features: Aa3M54oNE1xs_KRPneVIQRMfJYp0P2jeqI4sw3Jq8b6ndQ0YfOXu1PbwK1bt7jk
+Message-ID: <CADvTj4oi23AdneXwANTsxHYhGem+nRQqDPgQ-4bLv12KXgtvuQ@mail.gmail.com>
+Subject: Re: [PATCH v4 1/3] mtd: serialize dynamic partition registration with removal
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: sashiko-reviews@lists.linux.dev, Richard Weinberger <richard@nod.at>, 
+	Vignesh Raghavendra <vigneshr@ti.com>, Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>, 
+	Luca Ceresoli <luca.ceresoli@bootlin.com>, Yuqiang Sun <izaiahsun@gmail.com>, 
+	linux-mtd@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thanks. I went through these on net 6902a2bb708c, with v12 and with what
-will be v13, in an arm64 VM.
+On Wed, Dec 9, 2026 at 2:59=E2=80=AFAM Miquel Raynal <miquel.raynal@bootlin=
+.com> wrote:
+>
+> On 08/12/2026 at 22:37:12 -07, James Hilliard <james.hilliard1@gmail.com>=
+ wrote:
+>
+> > On Tue, Dec 8, 2026 at 10:05=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+> >>
+> >> Thank you for your contribution! Sashiko AI review found 1 potential
+> >> issue to consider:
+> >> - [Medium] mtd: BLKPG returns -ENODEV after add_mtd_device() publishes
+> >>   /dev/mtdX
+> >> --
+> >>
+> >> commit 1878fdb56937eefd0570b1ec8d82df58b012366b
+> >> Author: James Hilliard <james.hilliard1@gmail.com>
+> >>
+> >> mtd: serialize dynamic partition registration with removal
+> >>
+> >> This commit adds a partition_updates_allowed flag to struct mtd_master=
+,
+> >> protected by chrdev_lock, so BLKPG ioctls are only accepted between th=
+e end
+> >> of mtd_device_parse_register() and the start of mtd_device_unregister(=
+).
+> >>
+> >> > diff --git a/drivers/mtd/mtdcore.c b/drivers/mtd/mtdcore.c
+> >> > index b170c3144ca8f..3033e19ae35a8 100644
+> >> > --- a/drivers/mtd/mtdcore.c
+> >> > +++ b/drivers/mtd/mtdcore.c
+> >> > @@ -1180,6 +1180,10 @@ int mtd_device_parse_register(struct mtd_info=
+ *mtd, const char * const *types,
+> >> >               register_reboot_notifier(&mtd->reboot_notifier);
+> >> >       }
+> >> >
+> >> > +     mutex_lock(&mtd->master.chrdev_lock);
+> >> > +     mtd->master.partition_updates_allowed =3D true;
+> >> > +     mutex_unlock(&mtd->master.chrdev_lock);
+> >> > +
+> >> >  out:
+> >> >       if (ret) {
+> >> >               nvmem_unregister(mtd->otp_user_nvmem);
+> >>
+> >> [Severity: Medium]
+> >> Can setting partition_updates_allowed at the end of
+> >> mtd_device_parse_register() cause early BLKPG ioctls to fail with -ENO=
+DEV
+> >> after /dev/mtdX is already published?
+> >
+> > Yes, that is intended. With CONFIG_MTD_PARTITIONED_MASTER, the master
+> > is registered before parse_mtd_partitions(). If parsing then fails, for
+> > example with -EPROBE_DEFER, the error path removes the master with
+> > del_mtd_device(), which leaves its partitions in place. A partition
+> > added through BLKPG in that window would stay registered after the
+> > driver frees the master. Until registration has succeeded, BLKPG cannot
+> > know whether the master will be removed, so the update is refused, as
+> > it is once removal has started.
+> >
+> >> add_mtd_device() calls device_register(&mtd->dev), creating /dev/mtdX =
+and
+> >> emitting KOBJ_ADD before mtd_device_parse_register() finishes.  With
+> >> CONFIG_MTD_PARTITIONED_MASTER, this window spans parse_mtd_partitions(=
+)
+> >> (flash I/O and module loading), and even without it the master is publ=
+ished
+> >> before mtd_virt_concat_create_join() and register_reboot_notifier().
+> >>
+> >> CPU0                                CPU1 (udev / mtdpart)
+> >> mtd_device_parse_register()
+> >>   add_mtd_device(mtd)
+> >>     device_register(&mtd->dev)
+> >>   parse_mtd_partitions(...)
+> >>                                     open("/dev/mtdX")
+> >>                                     ioctl(fd, BLKPG, ...)
+> >>                                       mtdchar_blkpg_ioctl()
+> >>                                         return -ENODEV  <-- spurious f=
+ailure
+> >>   partition_updates_allowed =3D true
+> >>
+> >> Tools such as mtdpart invoked from udev rules do not retry -ENODEV, so
+> >> dynamic partition setup on boot or hotplug can fail even though device
+> >> registration succeeds.  Holding chrdev_lock across registration until
+> >> partition_updates_allowed is set would let early BLKPG callers wait fo=
+r
+> >> registration to complete instead of failing.
+> >
+> > Built-in drivers normally finish registering before userspace starts,
+> > so only a device registered later, with a caller that runs BLKPG as
+> > soon as it appears, can see this. Neither mtd-utils nor systemd's udev
+> > rules run mtdpart when a device appears.
+> >
+> > Waiting instead would mean holding chrdev_lock through partition
+> > parsing and the MTD add notifiers, which can attach UBI to a partition.
+> > Every ioctl on the master and its partitions would wait for that,
+> > including the MEMGETINFO that udev's mtd_probe issues on each new
+> > device.
+>
+> Do we agree that the patchset is fine as-is, or do you intend to send an
+> update?
 
-Patch 7
+Yeah, I think this one is fine as-is.
 
-NSH in front of the outer IP header of a UDP tunnel GSO packet is
-accepted by v12: virtio_net_l3_start() skips it for the tunnel checks
-too. In the VM the packet was dropped somewhere on the way out and I did
-not see skb_under_panic, so I could not confirm the double push, but the
-stack has no business accepting it. v13 skips NSH in
-virtio_net_csum_partial_ok() only, and the write fails with EINVAL.
-
-Patch 1
-
-The double free in vector_legacy_rx() is real; it was there before, and
-patch 1 is what makes it reachable. v13 drops the second
-dev_kfree_skb_irq(). I read this one; I did not run um.
-
-rx_csum_sw is a per-CPU counter in v13, summed in
-tun_get_ethtool_stats(), the way dev->core_stats counts drops.
-
-Patch 4
-
-The two bytes are real: hdr_len and the pull in
-__virtio_net_hdr_to_skb() both stop at the checksum field. v13 compares
-skb->len instead of pulling.
-
-The transport header: v13 unsets it when validation fails, instead of
-putting back the old value. For a fresh skb that is the same thing.
-
-bond or team over an IFF_TUN device, and ppp or teql with SOCK_RAW, are
-real as far as I can read; I did not set either up. v13 requires
-hard_header_len >= ETH_HLEN for has_eth, and without header_ops
-validates only when the network header is at offset 0. Otherwise the
-checksum is completed as before.
-
-For team changing its type under a sender, v13 has a new patch.
-team_setup_by_port() writes the fields with WRITE_ONCE(), and
-team_dev_type_check_change() calls synchronize_net() after the change,
-before the port is enabled. af_packet holds the RCU read lock from
-validation until the frame is queued, so no sender that saw the old type
-transmits through the new port. A bond closes the device across the
-change, which waits already. I could not hit the race itself. I changed
-the type of a team 100 times, alternating a GRE and a dummy port, while
-sending frames with a virtio net header through it, and saw no failures
-and no warnings.
-
-The VLAN one cannot happen: PACKET_VNET_HDR is refused with EINVAL on
-anything but SOCK_RAW, and only SOCK_DGRAM goes through
-dev_hard_header(). I found that when the test failed at setsockopt.
-
-Patch 5
-
-Both Medium ones are real. v13 returns 1 when
-virtio_net_tnl_set_outer_csum() had to complete the inner checksum, and
-clears skb->encapsulation then.
-
-Two Routing headers with segments left: v12 let the packet through, and
-v13 drops it. RFC 8200 4.1 allows a Routing header once at most. A first
-header with no segments left is skipped, and the checksum then comes out
-right.
-
-virtio_net_tnl_offsets_ok() now hands the outer network header it found
-to virtio_net_tnl_set_outer_csum(), which no longer walks the outer
-headers again.
-
-Patch 6
-
-This one is real. With v12, root in a user namespace opened the sysctl
-for writing and passed the fd to root in the initial user namespace,
-whose write turned validation off for that network namespace. In v13 it
-is read-only in a network namespace owned by another user namespace, and
-the open fails.
-
-virtio_net_hdr_validate_disabled() is now checked once, at
-virtio_net_hdr_to_skb_checked() and virtio_net_hdr_tnl_to_skb(); the
-helpers below them no longer check it.
-
-Showta
+>
+> Thanks,
+> Miqu=C3=A8l
