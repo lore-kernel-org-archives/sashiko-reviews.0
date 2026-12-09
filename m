@@ -1,88 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839940;
-	b=KIs6/zDwXoxUumGTyl8FVOxVpZpiUT5zY7bul2pazgJKozRAGoCNqhn7EHlQcmHhfPMb
-	 KyZlj8CIGkY+V2lS6WJUPJiRCbDWVmV7jJJqVPcCB5sA8zmOZemRr2F3WIP++WIyoqEbF
-	 PqM5yoV1mNvbdezF8wMbIkxBoFtkUCNYEIk65OyY/xtCpCgDUgNZU4ZuscD5gadF/etOi
-	 Za8RMRdYFrdAuGuNiSG4n6EF3t0WS/X9TSA1bII4V/yeM4VkycLlUxqPxX4K+nASFFrYp
-	 RIGtc72CfL6HX+/Qd41mm9fXyzPvVW280UWyUExRJhH+wyMBK7jxCFebtWtJ+gyy8wQ==
+	t=1796840268;
+	b=E7R0Ub5k9fcnDvOzghLwjN3vsQe+pnzvjGtuDn3RdSzW0M/iqXtzBcyC7SYTEKfvSRlP
+	 kPfkEZCsHRxOekjDNPIyoHSc4gIRYqE0ZdsekvJ/YX1t23djnlWH+D8zKUY9Jvo0ByAhv
+	 mOAJGsflSLql6qFYWUqjpx80vOohumyCcXuXiXwi6cZNn+OHy+WaJhI1dMF+gqgy3IK4V
+	 R9FQpsLZATFx0C9ENsy6T1aMjmXjp3Xr4UKD8IaBiJiq3EFabLLuIznImMZKOXFVrjHS1
+	 6r6dHgFvOEg3NlkSJWqScyjwsAuKSBY+/4cHWdDeRxH4MpGLX+I9g1OvE1OZ/ed4kyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839940;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=RoMt8NA02y3fdYf4YM3U6/pcJEs6xzFp3SdLP7a57v4=;
-	b=qc+kZzwDoJa3+wMHKrjWQbGXKGiyGzK24wzBhoZ9AtfWtkkVqLiw+gSh2K0HOIrN8lVu
-	 pJz6ptR/lvgteEC16/eURCJzM7gjOKINJMnSHFX+GF2E8URfevf6IaHj0jhPGOd13Kj+c
-	 SELYo757QMdG/J+KhO454yNuTEiN2M5Cgz8S6DxhEV3N3PVX7kUkcGchVAU62E7/rGRXl
-	 T85pqIcLiKzVfzD4cnsB4OAth1L0K0Juu8+Xtv/sYqxu/1ejdRU6LUUsnV/SOC67ba+Ly
-	 8D6wqFqMjzkuPV9JaNbrIu71C9WWzW8ec7HaNyadK8jtUEYQTJTsbcMdbuQF2ztflwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840268;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=EcmVLXbOnwmYxoRwB+VC4MyXRweVyJCvC2LVZ/IoEx8=;
+	b=3f8fDhE/HUpDjCFEu58SVMTgQzJCUYLsy/FvStatACezqgtrPCwPVYlkAjL3h8d2xk1V
+	 U0R2oYGzzB7JdSqHDAT35/eHtrJ+6JSMHIElkR4bvworW7WCqhtyxiLZi4KcFowInk52g
+	 5zZ85bNXQ/tCskxg23qjcbaX/Tykacc76G8G6uuD4eQwYVYSVq9vIdIx9hUh0N1C2yRKf
+	 BqN17mIu4oUrKJ7u86eAsf9vnkLI6+T2tTq3mdvvnw/3jmX7xPoGQwKfNkZsMuONJMydT
+	 jX9vtCyve8ItTFJZhipabH4Be7zwsatEW6QmslWXyc3vz7Ya1NaWLnNC2iyxSs5NRcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dD1OaRcB;
-	arc=none smtp.remote-ip=74.125.227.135
-Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZduNAWYW;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D161C606A325
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 18:12:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D161C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFDA8606A31A
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 18:17:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFDA8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dD1OaRcB
-Received: by mail-pj2-f7.google.com with SMTP id d9443c01a7336-2f0c72f9a1fso8703235ad.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 10:12:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796839939; x=1797444739; darn=lists.linux.dev;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=RoMt8NA02y3fdYf4YM3U6/pcJEs6xzFp3SdLP7a57v4=;
-        b=dD1OaRcBUsP8HTUmwEeAT5gI/7egUBx9pzbF1WkNhQYqme7ZJVQn4preKkkJ8zUhII
-         xWsr8cpovV/yO8JfwZY4elASZ8HOviXaMTODWNB7yS2+2FLeCYPD6qffJjhanOWgLCw+
-         uVTxfy7xse1o//V+eXMRowkswSoSk5Lh66CaVJ02pVsTV3gVamXhLBsQOW7pUdKIQGz/
-         m54xRKuotCKS2U5UZB9blE3T2KJw20na8gVrYhAJfd51duEUmBKs/JuPEJDrgv3NFl34
-         u4pdqNb8EZwQH9PgtnkJ/WMvOlQbTtWyMPKuUicArDFfaNsX+/VVUnOIUzeuy1o4okcx
-         evNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796839939; x=1797444739;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=RoMt8NA02y3fdYf4YM3U6/pcJEs6xzFp3SdLP7a57v4=;
-        b=RStQXloyxcj4FNfwZ68Pie6WNd8gmiXSNV+zJCZM04n2bfHVLmMVgtIbaIgqZBS42K
-         38jwjdRhmkdJ6JPRvoPMATx7eYxi7jw4X9agak2SrPgfr0kJVXcF8b5sFCiMZ4b5aL/u
-         IbHOXxi0PO+wbHyRAvX4xlMi28jmxDkeR7Yw1Y/I6N72zCD9k629cpBknu1YI7t7vE63
-         F6r1bNByejSVKakMs57E26wC75IGBHmnqj/NS93Ov91TAj/cWOxFFAVaxLZwnh3mDr1+
-         I53XC5Zyh1VGrMSKSVKgItH3alWj0vnK6+Z81z0me7+B+neqn8UkFVi8UBTfC2v9r+KT
-         cclg==
-X-Forwarded-Encrypted: i=1; AL+hErE+EwWo3oUbnBHVvzg73QVt+wlbP7//ZMYypBduds4fVyfYOsmGneZXP063/7JAJgIUhNHOaSr/SYjs6lJYTn0=@lists.linux.dev
-X-Gm-Message-State: AB4q+uH5GTvZBxytBgg8HRKXY3VPL1iM1gOprZdqEaP4C38uD4yJjPo2
-	To0WWwaoiToDRA5nslL3+BzuVylAKyEmhoyJqWv3eCgToR8GsysYAOqz
-X-Gm-Gg: AZFdTZcGy5MKQGy4zBdidlXjC7S4It2geu5+xW3LBba+DHuEqAnxcjfcueH0vDi6Smx
-	XwE6cUndlEPepXxme3TC7TDneAnpJMlkE095jTw2VHGunhHl30OXNcdasfR+cbBy1t476vDFeLD
-	ZEjSdncnCGbecJJAIBVT94bHKGaaU3WiXfKzthHJIhW1W2lQZNSaDkcq578eoGojOe3ii1kuEz4
-	zv4T2drzGJRRI84+Ag4SMd6WCGpbTKmFB7zSSovYMd3a2FoZD6yH1vhatfSavz/114QoC7mrZMZ
-	CIZi5PKFKd04l/0OA9+Iv9ZpWEIi3dV5inBH6YAHpvUs0JBAZ6rjQ+XFj0ljTz4PmTY/5roghHr
-	Vfnr4tIDkp7GRd+kI1yYX4v2tl90GDOvVuXG0gKLR7HQfRJn5cuuwhP3R4NicsS2ZAb8M/8JjPp
-	weA8RgAJQs6mB/OtYdjjvbU3BcY7X22QpEcYmGw8xlYiCMcakDuP0fZbhClFkNtjojG2G6v2RBO
-	XzEgHI5zkCm0Q58X+6podsP9JnNecOH1NT8Ul0sLG1imiQD/1Ek0mBeLJ/qLarnyGTrlPCEKG2J
-	/6MT7yiSwl867rWuWzL3P0kwM1oMUPnfPoW9TdVcFEa4lqOCDYjAtJwxCDQvsFCDJkfpagY09F0
-	5wv+rZscMsLZZl0HFZ5wWCXF1PrF91aGEXqis750vGfjzzHi5mDKVKlC7W57YzHM=
-X-Received: by 2002:a17:903:15c7:b0:2ef:e25e:e13c with SMTP id d9443c01a7336-2f42c34a4ccmr38929285ad.5.1796839938939;
-        Wed, 09 Dec 2026 10:12:18 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c58fdsm22260785ad.27.2026.12.09.10.12.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:12:18 -0800 (PST)
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Thu, 10 Dec 2026 05:05:44 +1100
-Subject: [PATCH] mm/damon/ops-common: make active filters follow MGLRU
- accounting
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZduNAWYW
+Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
+	by cmsmtp with ESMTPS
+	id bK8UxawQkyb4YbMEdx6WbP; Wed, 09 Dec 2026 18:17:47 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id bMEbxYjuYxnYNbMEcxrYPa; Wed, 09 Dec 2026 18:17:46 +0000
+X-Authority-Analysis: v=2.4 cv=UuVjN/wB c=1 sm=1 tr=0 ts=6b199b4a
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=wM3WAm_ECIvYFycARXcA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=EcmVLXbOnwmYxoRwB+VC4MyXRweVyJCvC2LVZ/IoEx8=; b=ZduNAWYWZ7FP
+	u5RPJvtWc4vsgHvKsN0cpsoWJZivlltHVBjTxTnY8ARacuMybmhi+jCkkWTFWCZO73fx91hQ8+J4x
+	QBoCJW9bS2nV8vr/EVPup+zjb28+wtBx+l0RtyUVLKrjmA3zJmVSICtcGeMSxuUVd9eiXS+OG4VLO
+	Rt0sWdEObU44aTMtBn3NWFuDZRjzAKaiylQUFRm77+C/FzasHjbY5FgKBDTy648tfE8bz5DJx7aAl
+	vg+xlVPR60JYjodqYj1cAPBlnQYUED/apfTAVGd214xFgLEhFcetppgaS1LIXhpYvyPcOrrf2nEUe
+	Q3wJgacMYkLZJiXUAM3A0g==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35780)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xbMEb-00000000M4u-2fAL;
+	Wed, 09 Dec 2026 23:47:45 +0530
+Message-ID: <6633145c-56f5-421b-bb06-906ffed85673@roeck-us.net>
+Date: Wed, 9 Dec 2026 10:17:44 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -92,98 +75,141 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] hwmon: Add Razer PWM PC Fan Controller driver
+To: Victor Chernyakin <chernyakin.victor.j@outlook.com>,
+ sashiko-bot@kernel.org
+Cc: linux-hwmon@vger.kernel.org, sashiko-reviews@lists.linux.dev,
+ Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+References: <sashiko-outbox-259015@kernel.org>
+ <SN1PR12MB2528BD6208DA401917D08CF7A5552@SN1PR12MB2528.namprd12.prod.outlook.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <SN1PR12MB2528BD6208DA401917D08CF7A5552@SN1PR12MB2528.namprd12.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-mm-damon-active-filter-mglru-v1-1-b58d16ab3f76@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6DIBCF4Vcxs+6kXlJa+ypNF4ADTiNoQEkT4
- 7sX6vI/Ofl2iBSYIjyrHQIljjz7HM2lAj1Kbwl5yA1t3YqmbWp0DgfpZo9Sr5wIDU8rBXR2Chv
- 2qhN1d+u1uD8gE0sgw98//3qfHTf1Ib0WszyUjIQqSK/HMjl3PSVjMfVwHD9ZmztqoQAAAA==
-X-Change-ID: 20261210-mm-damon-active-filter-mglru-9b360359c678
-To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Enze Li <lienze@kylinos.cn>, sashiko-reviews@lists.linux.dev, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Kairui Song <kasong@tencent.com>, sashiko-bot@kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- Randy Dunlap <rdunlap@infradead.org>, Yu Zhao <yuzhao@google.com>, 
- damon@lists.linux.dev, linux-doc@vger.kernel.org
-X-Mailer: b4 0.16.0
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xbMEb-00000000M4u-2fAL
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:35780
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 9
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfKoiLM93yQ8s0Z0WhmW1CYOokgeXDD2obzAaIyIev7lT8mnUgnNL3d/zHIQsSGQErJyvEhLSLFrATU0ZeQc4tuL2QmF0F67ujHFdzZRRc3jVB4JoxYCH
+ S8pIfj2j/6Xcdy+99gqVapP8FOp50lAijan2UR55R2/JiMztmtp4Zb/84lHwLNELp/Cw3jZby53vVS6jQ5UuSqMsRMzrAQo0wc7SEJ0ksPODszlFplgtNaw1
 
-Both the active probe filter and the DAMOS active filter test PG_active.
-MGLRU clears that bit when it adds a folio to a generation, so both
-filters miss folios that MGLRU counts as active.
+On 12/9/26 08:19, Victor Chernyakin wrote:
+>>> +static void razer_pwm_remove(struct hid_device *hdev)
+>>> +{
+>>> +	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
+>>> +
+>>> +	hwmon_device_unregister(d->hwmon_dev);
+>>> +	debugfs_remove_recursive(d->debugfs);
+>>> +	hid_hw_power(hdev, PM_HINT_NORMAL);
+>>> +	hid_hw_stop(hdev);
+>>> +}
+>>
+>> [Severity: Medium]
+>> Can dropping PM_HINT_FULLON before hid_hw_stop() cause a use-after-free on
+>> usbhid's URBs?
+>>
+>> During HID driver unbind or module unload with USB runtime autosuspend
+>> enabled, __device_release_driver() does not hold a runtime PM reference on
+>> the parent USB interface.  Calling hid_hw_power(hdev, PM_HINT_NORMAL) drops
+>> the interface usage count to zero and queues usb_runtime_suspend() on pm_wq.
+>>
+>> CPU0                              kworker (pm_wq)
+>> razer_pwm_remove()
+>>    hid_hw_power(..., PM_HINT_NORMAL)
+>>      usb_autopm_put_interface()
+>>                                    usb_runtime_suspend()
+>>                                      ...
+>>                                      hid_suspend()
+>>    hid_hw_stop()
+>>      usbhid_stop()
+>>        usb_free_urb(usbhid->urbin)
+>>                                        hid_cease_io()
+>>                                          usb_kill_urb(usbhid->urbin)
+>>                                            <-- use-after-free
+>>        usbhid->urbin = NULL
+>>
+>> hid_suspend() calls hid_cease_io() without taking usbhid->mutex or checking
+>> HID_STARTED, so usb_kill_urb() can access a struct urb that usbhid_stop() has
+>> already freed before clearing the pointer, risking memory corruption or a
+>> crash.
+>>
+>> Calling hid_hw_stop(hdev) before hid_hw_power(hdev, PM_HINT_NORMAL) keeps the
+>> USB interface active until usbhid_stop() has freed and cleared the URB
+>> pointers.
+> 
+> This initially seems plausible, but then isn't it a problem for almost
+> all USB HID drivers that call hid_hw_power(..., PM_HINT_NORMAL)?
+> This driver calls hid_hw_power(..., PM_HINT_FULLON) in probe() and
+> hid_hw_power(..., PM_HINT_NORMAL) in remove(), but is this any different
+> from the many drivers that make the same calls at the start and end of their
+> "write" routines? (e.g. appletb_kbd_set_mode() in hid-appletb-kbd.c)
+> It seems like for those drivers, a write followed by a device unload would
+> cause the same issue. I would expect the USB HID core to prevent this.
+> 
 
-Use the same reference count test as MGLRU's active page accounting for
-folios on a generation list and use PG_active for folios on the classic
-LRU. Test list membership, generation and references in one flags
-snapshot so a runtime LRU switch cannot mix the two representations.
-Skip isolated folios, which can retain PG_active for putback.
+Other similar drivers in drivers/hwmon/ don't implement calls to
+hid_hw_power(); they call hid_hw_open() and hid_hw_close() instead,
+which handles the hid_hw_power() calls. Would that be another option ?
 
-Signed-off-by: Aveline Noir <jm5905938@gmail.com>
----
-Reported for the active probe series:
-Link: https://lore.kernel.org/r/179649087812.104716.470941636811035781.b4-reply@b4
-
-Depends on MGLRU-FG v9 in mm-unstable.
----
- mm/damon/ops-common.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
-
-diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
-index adbdba6dc6da..da63f23ad1e1 100644
---- a/mm/damon/ops-common.c
-+++ b/mm/damon/ops-common.c
-@@ -5,6 +5,7 @@
- 
- #include <linux/hugetlb.h>
- #include <linux/migrate.h>
-+#include <linux/mm_inline.h>
- #include <linux/mmu_notifier.h>
- #include <linux/page_idle.h>
- #include <linux/pagemap.h>
-@@ -373,6 +374,20 @@ bool damon_folio_young(struct folio *folio)
- 	return accessed;
- }
- 
-+static bool damon_folio_active(const struct folio *folio)
-+{
-+	unsigned long flags = READ_ONCE(*const_folio_flags(folio, 0));
-+
-+	/* An isolated folio can retain PG_active for putback. */
-+	if (!(flags & BIT(PG_lru)))
-+		return false;
-+#ifdef CONFIG_LRU_GEN
-+	if (lru_get_gen_flags(flags) >= 0)
-+		return lru_refs_is_active(lru_get_refs_flags(flags));
-+#endif
-+	return flags & BIT(PG_active);
-+}
-+
- bool damos_folio_filter_match(struct damos_filter *filter, struct folio *folio)
- {
- 	bool matched = false;
-@@ -384,7 +399,7 @@ bool damos_folio_filter_match(struct damos_filter *filter, struct folio *folio)
- 		matched = folio_test_anon(folio);
- 		break;
- 	case DAMOS_FILTER_TYPE_ACTIVE:
--		matched = folio_test_active(folio);
-+		matched = damon_folio_active(folio);
- 		break;
- 	case DAMOS_FILTER_TYPE_MEMCG:
- 		rcu_read_lock();
-@@ -596,7 +611,7 @@ bool damon_ops_filter_match(struct damon_filter *filter, struct folio *folio)
- 			matched = false;
- 			break;
- 		}
--		matched = folio_test_active(folio);
-+		matched = damon_folio_active(folio);
- 		break;
- 	default:
- 		break;
-
----
-base-commit: adde64498788d76116b75a020aa7c0f8a58327f6
-change-id: 20261210-mm-damon-active-filter-mglru-9b360359c678
-
--- 
-Aveline Noir <jm5905938@gmail.com>
+Thanks,
+Guenter
 
