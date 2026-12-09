@@ -1,54 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796840723;
-	b=Ejf3spskt26qI89qpk369yCrmlYy9o+Joj1kBSG5/Tk6Wiq0XALm+REPy7wkPrrVZYIg
-	 z6+8fJIdPHY8cwkh4QmlqvKZs1VCGRhjzXQRmid4lG0gDWioCX3FiVDBRiokluNEZj6Qm
-	 pFP1p0BL/po0jdDeYtuEP7c4rZgUwr/R2f0leUx+KZMlZBEpsWuEFlr7RmGIeSLwbBuxn
-	 DKQWufLGFhaKzLM6qtGmplSxvGatYYDVu7ms63Eg3jpAO4+eaJLnlpKcE4ME8roF3cv3B
-	 3m6tGAon/OxRmxYjFoBx4LkXiXil+v8rr3qzib4DLPqQcT3bgag1akHlEEfemNE0Pfw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840723;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cy4TBFJuZByH5LBxCaaF61GGdnYjguvoZm4AIQCm+IU=;
-	b=WulNwJ7qraU14ri7ACVQ0o3KvHN4hNoJ0uoxxwWBUknOiI2IcpWYzcw7psUL2mAnR7/s
-	 dnf1oVp70AneLmkdIqjsxw2GyhZg4NLCs9+jg1+CDId4ZVADEv/urhubSoEmAjFvZtENY
-	 dIlVfme+/S5AnsRwWWVFS0Qwno4npd5oVdiFdOvolKMsZLv2cw8Sx2bWxOYOmauE433kg
-	 bIDVpd14BQk6iLQuKhGxeJE99phvjWmNs+ssu3ckJZtUa+PyBngZLsIf1DKpsaxP/6HeB
-	 oC+uPZRJb8Ply81O9K0/7nL3oyjTex/Z2ZvOVT6a23zT0z/pM/0wqLZdXKsKAp5PT1A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4C1kYcG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796841435;
+	b=zm5Fedtz6IYfY7ZUjkBZnnqTrnFkv2CpScUa4ounLUefDIaA58UJr5R41b5eNZxMl/Bw
+	 +dG8amCijziwAGO7FtZoXVMr3FQ97uINiUqzB+wLQ1ilugKhmCg7otlWqyDRaBCKH/Vaq
+	 BoTjrtOUCydlr5gjjj7wXQx9WHvlDgM34ijJ8uvW+ZefekYbSjqc/Wz2fn9b8t+ebAs//
+	 YUY73Di8uO0iAbiM9eythMb2Ly2DLrid+Vo3blpcQXbEaBBFw5Ia8c46W8WDfj8MywmsY
+	 5Wvco/0B5BHSFWONF/XbKfdU5A3gXAFBqbSOUTFF1zpUpr+3LODZI5e263Y0beyknCg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841435;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=XQAHjssa6pdmuATnVp93KHQIe73jKLY/0r7SooBUxaE=;
+	b=k6KmD8oNkVuk3MjxKGMo0sZ1+g4XM6iTe+o/sCH6PEtuCQErEU6PQRx8q1RtPD/s+iNO
+	 TZM9R6DjCEZmBEJQCEjBsJ3b4LWXk2sTJThNCvYddmou+wKzQ6TqEnKQlz5vorRVfJZDN
+	 LimnQv5yu2E4TWAqxm7iA8FPUyYh+R19wbLF9u/129odcusfpU9URjIpA/VQX2BsttHHY
+	 p3Nd2N69WNZCBEyq6Yl2s6ZnQ2Md3MvyHPEnyGh57q2vgCHQoJAR4GLiGKD/e4RcsF5Np
+	 zXgFVy1nXhNLkFxOa9uIcdupBMzaR7uDB3HuoZtgHzQoxfuunVYJr77YwIKVZ/O8j/g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nokia.com;
+	spf=fail smtp.mailfrom=nokia.com;
+	dkim=pass header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=iII3xgQk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.10
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010010.outbound.protection.outlook.com [52.101.84.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE444606A31A;
-	Wed,  9 Dec 2026 18:25:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB0B2606A31A
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 18:37:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB0B2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nokia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nokia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4C1kYcG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40A3B1F0092B;
-	Wed,  9 Dec 2026 18:25:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796840723;
-	bh=cy4TBFJuZByH5LBxCaaF61GGdnYjguvoZm4AIQCm+IU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c4C1kYcGI0iwaEZS2O8suS0SqG0FcJecfrySTWBvt8dvMDGre8dtW6kitS7tu1poR
-	 ctpY05XmWt9dnvF/HoWnJX7XSbusUsevMzwj+dSkdnHY8AMVnBwJXOXy0pbTQH0OXe
-	 SL433d5CFtblvefq5NZNLBenIc+z9PybkBiiH3QafXJiHkkipjUx8fc30ImiRTe6tN
-	 Rtwx4IdilBeNQTEVsMx2kzvBfx2TICgnQQulXcV04AQpbr6BFPW5WvvzKkgBdncv4H
-	 CsZuYnIpWmdPro3bVE6YI3dY1jDr236bq6Q+oco3GhYwI5YIhR/XxMGGmLUoFqzhaw
-	 8wNtaTNCSz2Lg==
-Date: Wed, 9 Dec 2026 18:25:20 +0000
-From: Conor Dooley <conor@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>,
-	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v6 1/5] dt-bindings: timer: Add SpacemiT K1 timer
-Message-ID: <20261209-footless-shampoo-b6f04a263783@spud>
-References: <20261209-spacemit-soc-timer-v6-0-88c540359468@linux.spacemit.com>
- <20261209-spacemit-soc-timer-v6-1-88c540359468@linux.spacemit.com>
- <sashiko-outbox-258107@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=iII3xgQk
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kvKrM+QSHyaJiF10uromrIgSdjdnM6ImZlf8Rv6A/D6tv8aGYSODYty06uCu5pn/MYsINQjhAiJBHf8qznvCwkzk/K5hOA8E9u0PSz3sD8upmmYfKU5I4xdiwXtPVxXe/gHLbJ/dtWPiokz9d0Il16EGRP0e4tMWBNG2+jo6Q/oGv3bZnjYC7ornLMFTL9eTCsVXLrsqHjGil1huFZ2NtNrnBrcZtyUmGMUbE3hr+Fvngk6zA4FvfJo28PxJQzlutthpeQ8D7nADdsLVvZrSSSYSSRalfUE5mlZ/CtvACJGDrdw+LCfLFf+bnhk+B9uJMbW+CvYLcIpIVgS2t5J5xg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=XQAHjssa6pdmuATnVp93KHQIe73jKLY/0r7SooBUxaE=;
+ b=LybqW0FepnjHKR8DrNmdAAHcWfOkQ7cNCyfos6aYMV4X6bs2JuTkmcOOzU4cINzKnSavj5ACxL+9ZDgxMwcYKiQ1Hpp1zxsoacsi6cFiXVd8WazUKfb+nrpOKjIO8KJJsWkLe6MIm73PIvRLc95spE7gvPFrarZYIXYdfGT9YdL+JPbNbEp08jZzCJO9fOqyZz1TqSXwrgrZeq55c2ezWA6mC1N63yfWdAH2f/MZE1HV3x55ivjIjAh7+JO7tMViQcbVAzW/+uNJzZGE8DNtmv15FNAEsQ/CHd0Kc2DGMWeKttbnFIRZuWmlwg3hEQ1yP3KknyRCi7E9sTv9T3PlQA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
+ dkim=pass header.d=nokia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=XQAHjssa6pdmuATnVp93KHQIe73jKLY/0r7SooBUxaE=;
+ b=iII3xgQkxGmYYOIY6h0OZqNA1tkoMo6ZE1JQvfhnjy4JRnNjwJkdESKqzqAlWrQ24Chv0jh2GOEmkqS0LniTzPyw10Z2F3JNLq/1VRXlOvZ5KQLiqxf9QO8AJaMKSogzC4+QFQr6rUrSY9Ge3mWfLm3+MR4wOWZYEHTCs0QnoWn2NJZ3AUTkERjfuc/0lxGgVj5dhzb2zYwnaT+jlG+LQV9crkb4v8rXG29QnA+WLv6g9xu+uRoYxZY0tCh5wL02CL0lrl0SnAOd6bNs3FopzP4VpJnrzxpVluDuYvYtOBW/HW/Wp2Rus90K2uIoHwdo3IUWKb09tweol3nmbAMMhw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nokia.com;
+Received: from AS1PR07MB8901.eurprd07.prod.outlook.com (2603:10a6:20b:480::5)
+ by WA4PR07MB691530.eurprd07.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 18:37:11 +0000
+Received: from AS1PR07MB8901.eurprd07.prod.outlook.com
+ ([fe80::66c4:2505:f3d:9e2f]) by AS1PR07MB8901.eurprd07.prod.outlook.com
+ ([fe80::66c4:2505:f3d:9e2f%4]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
+ 18:37:11 +0000
+Message-ID: <b9cdd806-f7be-4774-a5f6-8f582849a1b3@nokia.com>
+Date: Wed, 9 Dec 2026 19:37:03 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm: kmemleak: Keep full physical address for OBJECT_PHYS
+ objects
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: sashiko-reviews@lists.linux.dev, Andrew Morton
+ <akpm@linux-foundation.org>, Patrick Wang <patrick.wang.shcn@gmail.com>,
+ linux-mm@kvack.org
+References: <20261203115429.2383861-1-stefan.wiehler@nokia.com>
+ <sashiko-outbox-249738@kernel.org>
+ <3b70b677-cc33-4b18-9e4c-725d4d87ddeb@nokia.com> <axhJlezd0M06BvR-@arm.com>
+Content-Language: en-US
+From: Stefan Wiehler <stefan.wiehler@nokia.com>
+In-Reply-To: <axhJlezd0M06BvR-@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0023.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:c9::9) To AS1PR07MB8901.eurprd07.prod.outlook.com
+ (2603:10a6:20b:480::5)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,120 +100,87 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="yHPC6Afs0OS7fDOF"
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-258107@kernel.org>
+X-MS-TrafficTypeDiagnostic: AS1PR07MB8901:EE_|WA4PR07MB691530:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: fc8a0fb9-3df0-408f-887d-c04def70ad18
+request-id: 07c41311-4346-4887-962b-08df5623701a
+X-MS-Office365-Filtering-Correlation-Id: 07c41311-4346-4887-962b-08df5623701a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|56012099006|11063799006|4143699003|22082099003|18002099003|10067099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	LCFs57VQRrMLSg8Y4qsNDl4w4myyHKq0h2Ginjzig+bRxFpSLFP0VOZ/voNswayhwex5VYEDjMq1FfxxznuQM+E0+m6zs5W1YpTOo1/Zui3mNl4l/7BMzlNz3fhXPpU3iCZGhp2pTGXynYsXlgL/Ya1SuNRQDJyLykK9xZyXpMsL4TVzmlbkcwXrT8beXtlAKtPq04iyo0RpK0VVr3Le67Op+VCWi60dKPHa+cHBl/LIa4i6X+yL+r9zbHlqA4ONQLXLTsrBIcX44/4qnDERDK6YLPLHdnSZp8ZQU5g6cSGQvH2usFd4/Va0ROeT2k+j4z7eI86BUBdlsBmvRR3ZwnQ05YVLXQltJffHHiwa5zZuxxt7RHyAAIwdWznCQyC49GjLbrMV0XFKwcpJEPI4NEixmhCiY/tYk7RvXELQyl+ChYF7Mx6I1FCz0FZC/VcdyE25p//ENHNmJH1KuPX8yxVdkyKcZa5tNA013IuWUMJK73GjZEOBqs/6PQdOZ18/qb/GA3QWk2LreerXL1AcewTe61nNpb+tiNu9bTK7mHpbDVcdOdDVBIi4vi94MLdqB83oNJyO8/y2IAJOMJq8o0vw7Ioih+CsGHAv+9yg10l8DsFqd7NRxcq3Sg6497jd/vhqgxzfCH8o6SQxgv506kClNqppZruOo6qrUe6bReU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(56012099006)(11063799006)(4143699003)(22082099003)(18002099003)(10067099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OUtxdGdUeGJsZWNDSzRVY2NjcThnWlVDZlVpSGlYQ1c5ckRsbkJSRFU5ZDRB?=
+ =?utf-8?B?STRPU2F3N2pyYlFEWTdWMDZpL2pZczBuNXlVb1pOZmVUOWEyM0QxbnVEbGRn?=
+ =?utf-8?B?cnpFdGRacjN4dk56SWFRenF2Rm9zUmQzdlNHK2ZxNnhrZDdLWVZHTFZnSFlC?=
+ =?utf-8?B?YkhhYmcxdUE4bVYzZU9HQTRyU0QxejF6UldkMHk4YXRMWWlIMmphM0c1OU9D?=
+ =?utf-8?B?VnZra0pyOGwrSk05OGh3QjN3YU9zcFpuckFpZG1BQ3pRTlR1RGYyam9WSGh3?=
+ =?utf-8?B?QmdsOTBocHlYOFphZWkwVGNxd0VrbUczWjlOMHNwbHdzNWV6alhlNGdqeVg3?=
+ =?utf-8?B?VWVsWkdmVWtVQ0R2TlpRRVUxQjZtbi9PdDNhWDhRU0kxLzBXWENwbkxWZDgx?=
+ =?utf-8?B?VEJYWXFOYUI1TVBzQ0R1VXBvQ1ZtbDRSRHlpM1d6WUllN0JLVVNGZU9Ya1JH?=
+ =?utf-8?B?OFpCN09SSjBablVTMSszTXlxNHgxTC9VeE16Z3B3REtrRUQyM25oaEtiMUYy?=
+ =?utf-8?B?SjR3TzZDSVdUNXN5V1I3amxNNGJlVllEcUJVZ1JPeTgwbFZLUFZJeWVTeDFv?=
+ =?utf-8?B?TDBjNnJPeC9HVmdlaVA3c0xRK2s0a0lSREhSRS9VZ2tTNUx1NTIxdFkyK1Jo?=
+ =?utf-8?B?RWFrdmFyc01ZNlRVZVc3cFdiWTZ2aUw4bTJIMjlNeHduUGJ1bThSZVJaNjR0?=
+ =?utf-8?B?OEF3dEZkSElSU1ZCU1lvNXk0ZWZUUzFpRStIdnRwZk5neUJIZU9FRnBpYVVH?=
+ =?utf-8?B?UUVzZHJWOFV3b3gzTm9qZFEvOXZzNjJzeUdtdVlnaWlUVEQxcGRZN3ZXTEVY?=
+ =?utf-8?B?WXc0NytJUVBld0dyb0dvRjZMWWxqbFVLMXR3WGk5ZVd5aEl0dU00VTAwaEVC?=
+ =?utf-8?B?QU5pQUpOK3JsMVZiS01uQjM5SzZnY1JndmdVNlBSYkQwZlVEYnZwZlIrQkE3?=
+ =?utf-8?B?alZsTi9ENGpwRllWYi9zS292b28xcURqSG9hN2NiSGNmcXlsS2toMUtUTmNN?=
+ =?utf-8?B?Sm9KejRtdjZldTdUVVNWUk9OVnFOcWhlT2Y0YjNVYnRPbHBxbTRiSzE5MURK?=
+ =?utf-8?B?ZEI3Zk83NEYyWVhnb25OcFBtYkZCbEpmZURUSUN4dFNZTkF6bVp3cGU5K1JE?=
+ =?utf-8?B?ZXR4LytXVkVucU1vWllCK1pLdnQxU0paZXVKdjdFUE1oVXgrKzQ4SnNrYUhW?=
+ =?utf-8?B?NlJxSm83QzcxeXo3MVM4Ri9ockx0Y1dyQTlMbmNTWVp5d05JNzhkVTZvR1dG?=
+ =?utf-8?B?dDBPTEROMlcwVlVBWEdYK1ExUG9KTUh2S01TRjQvVkUzL0dROVRucDZQdWhE?=
+ =?utf-8?B?Ym9sNlVQK0IwM2NxR0IyTVhYL0xpaXJqeGcvanh4bGF6RFVNWm9oWnk0MVdG?=
+ =?utf-8?B?dVFjZ2NpelpqN1I4RGluTHIzVnlFd2taT1NHeUpFbWJsdGNqM1dBWFhxUENY?=
+ =?utf-8?B?UW9ubTZabkhycXM4eGhHbS83TjllRjFJYW16cE1ySk51eUNZWVZkak9pWks1?=
+ =?utf-8?B?aG42aDArYUp0SnllOWhnemZHZDQvZGRsZCszVVlMdldySXBQbER1K2RyZnZi?=
+ =?utf-8?B?VXJ3MGlkVXUxSlM2bjV4aDlvc1FuVU0rY3dObnhNbFp3amNMRG0waGNvUkht?=
+ =?utf-8?B?MXpNRTJyVmtiRWd5ZTFPalUvUjJxbVNaOEZKb1VHVFczS0hlNTBWMEl2SGhL?=
+ =?utf-8?B?L1hGdHdCMmpCalZlQlFVUEtUVnVVd0IySGtIZzVCQUJjUXd3MitWR2VTSFlY?=
+ =?utf-8?B?QjdSVUc5cDB3S1htTzlBSElGSHFKTTNqVU1zd3lTR2ErZ3N0QkNVbjRZck9C?=
+ =?utf-8?B?cHRLV1RIL00wREw3TUVIOU9Dd1lTMFdWQ1lQRW5QK1UvT1d0a0FvQ04rbGJ6?=
+ =?utf-8?B?N3krY3AvbjRMSG80YjVJNXErbmxDZVltaEsveVk3M1o4TWo0azNJa1FiUHUw?=
+ =?utf-8?B?bDVkWHRKYkZlL3BtVU5yYndFbEMzWkQxMHQ1K1V4WHYyblF0VG5UT1RBeFhC?=
+ =?utf-8?B?RWJhKzQ3L0UreWFZTXZrRDdsakRTVzV5KzFoZCtpQW1SNjFXS01DZ0phOEVS?=
+ =?utf-8?B?UllzRG1vaW1CL0hIK0c3SFN6R2pXWHlUeTdwa09oNmxYMlBpcGp1WkpEMUFt?=
+ =?utf-8?B?Mjc5UHdPejFFZFBMbGtIUTRFV1ZyaGwxakZwSnpSbjdxajNxS0lyQXkzQ1A2?=
+ =?utf-8?B?bjNrTGRsbjVVMlE2UmtMMHByem94TTFjbnBEdGNBRTQ5QUxTS3BITllMMm5q?=
+ =?utf-8?B?dlllVmtZT09STHlSV1V4S0Z6YnFZak9QYUIwZGsrdElpL1VQWXFmZjZLUXpw?=
+ =?utf-8?B?bExMZkpNNmliLzVMSWU4MnNqZ05OdW9ISE9IaStPSFVpOXdtRlV0QT09?=
+X-OriginatorOrg: nokia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07c41311-4346-4887-962b-08df5623701a
+X-MS-Exchange-CrossTenant-AuthSource: AS1PR07MB8901.eurprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 18:37:11.5958
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZECf22z0r0Ot5gPW2xqpefc541HJJDpTzJAEH9e9W6EJMRlUqne08JEJblopNHbKshgPxtfICk9OmpND5gLMndG5TQX+Y7Gqkoo0SDOcgco=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: WA4PR07MB691530
 
---yHPC6Afs0OS7fDOF
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+> I'm not too bothered about 4 byte saving for a debug tool. But I don't
+> like Sashiko's phys_addr_t point either for 'pointer' as it is also used
+> as a virtual address. Can we have some union:
+> 
+> union {
+>         unsigned long pointer;
+>         phys_addr_t phys;
+> };
+> 
+> I haven't looked how it fits with the rest but on most 32-bit systems we
+> keep the current layout. arm32 with LPAE will have a gap of 4 bytes. The
+> arithmetics on 'pointer' remains 32-bit.
 
-On Wed, Dec 09, 2026 at 06:21:23AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] dt-bindings: timer: spacemit,counter encodes policy and omits
->   two interrupts
-> - [Low] dt-bindings: timer: spacemit,counter ordered before standard
->   properties
-> --
->=20
-> commit c47eb93b38ed38e28cd07b98dfd99512680d204e
-> Author: Troy Mitchell <troy.mitchell@linux.spacemit.com>
->=20
-> dt-bindings: timer: Add SpacemiT K1 timer
->=20
-> This commit adds the Devicetree binding schema for the SpacemiT K1 and K3
-> timer block, describing its register range, clocks, counter selection
-> property, interrupt, and reset.
->=20
-> > diff --git a/Documentation/devicetree/bindings/timer/spacemit,k1-timer.=
-yaml b/Documentation/devicetree/bindings/timer/spacemit,k1-timer.yaml
-> > new file mode 100644
-> > index 0000000000000..9ff4768e93bd8
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/timer/spacemit,k1-timer.yaml
-> > @@ -0,0 +1,78 @@
->=20
-> [ ... ]
->=20
-> > +  spacemit,counter:
-> > +    $ref: /schemas/types.yaml#/definitions/uint32
-> > +    enum: [0, 1, 2]
-> > +    description:
-> > +      Counter used by this node. The block contains three identical co=
-unters;
-> > +      each counter has its own interrupt output, and the three match
-> > +      comparators of a counter share that output.
-> > +
-> > +  interrupts:
-> > +    maxItems: 1
-> > +    description: Interrupt output of the counter selected by spacemit,=
-counter.
->=20
-> [Severity: Medium]
-> As reported by Krzysztof Kozlowski on v5 [1], does spacemit,counter encode
-> driver selection policy rather than describing the hardware?
->=20
-> All three counters share one register range, clocks, and a single block-l=
-evel
-> reset (RESET_TIMERS1), so separate DT nodes cannot own the other counters.
-> Capping interrupts at maxItems: 1 omits two hardware interrupts from the =
-DT
-> ABI, preventing an OS from using multiple counters without breaking DTBs.
->=20
-> Unless hardware physically wires only one interrupt line, spacemit,counter
-> should be dropped and all three counter interrupts listed in interrupts,
-> leaving counter selection to the driver.
+Thanks, that is probably the cleanest solution; v2 is out.
 
-I was gonna say something along these lines too, but the description
-makes it sound like other nodes would use other counters - implying
-multiple dt nodes for the same peripheral which would be incorrect.
+Kind regards,
 
->=20
-> > +
-> > +  resets:
-> > +    maxItems: 1
-> > +
-> > +required:
-> > +  - compatible
-> > +  - reg
-> > +  - clocks
-> > +  - clock-names
-> > +  - spacemit,counter
-> > +  - interrupts
-> > +  - resets
->=20
-> [ ... ]
->=20
-> > +        clock-names =3D "func", "bus";
-> > +        spacemit,counter =3D <0>;
-> > +        interrupts =3D <23>;
-> > +        resets =3D <&syscon_apbc RESET_TIMERS1>;
->=20
-> [Severity: Low]
-> If a vendor-specific property is kept, should spacemit,counter be moved
-> after interrupts and resets in properties, required, and the example node?
->=20
-> DT schema conventions (dts-coding-style.rst and writing-schema.rst) place
-> standard properties without vendor prefixes before vendor-specific ones.
->=20
-> [1] https://lore.kernel.org/r/20261207-excellent-lovely-rook-dad16c@quoll
->=20
-> --=20
-> Sashiko AI review =B7 https://sashiko.dev/#/patchset/20261209-spacemit-so=
-c-timer-v6-0-88c540359468@linux.spacemit.com?part=3D1
-
---yHPC6Afs0OS7fDOF
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmdEAAKCRB4tDGHoIJi
-0u/+AQCfwHt8EFb6Z596bhiY27h+uTBXTfX/TrKCmuqkG5OFJgEA6UKP1bqueSn/
-RrUopIDyE3/Spkx7vM+IoVTUNFtgWgE=
-=FBQF
------END PGP SIGNATURE-----
-
---yHPC6Afs0OS7fDOF--
+Stefan
