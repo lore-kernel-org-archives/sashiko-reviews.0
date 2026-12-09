@@ -1,113 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837114;
-	b=nJViOYg1O7ILXDkdGQY5PdgYpgN5sskT8AVlum/ZUIr0QDQM8+yu5rS5uvcNMAhkp/w6
-	 zCiVrj5gV4IoVQ+GLFX72zDiSUJtyoHrbC5u8+u2tzs/RoyvBOAVuJ/5jNAQMbDLJRcUH
-	 yvQuTq3aYxUA1DctRCD5L75b0mriGgcF50UpceFJNXjo2wkSGBBcv7vTGVGnXmb6Kvmgs
-	 fjkihcQ3EYWhyhrKXGQD0XKtAY69MVmJV9UqwrQnxu2pfUPQFimk+N2fyLgdvUxF6PdnD
-	 WvCN5eQetpaTch9K7rZOZWwj73f6uUSC5ehcutOHRZM20Lsy3n+E8LneJ0qSfdpnJ6Q==
+	t=1796837142;
+	b=R792iGwGy7P7w30NcC7CpiqE4jkvl/J+6grXDNppTNbmK0qitTsXvhHGxCZlIbacSgNt
+	 C51fL8E/92x6EvX8nuGiDzArTTPQSP/Qnio6ybi0v1e+rYq8iVbiHjI8XRcf7LoGyvcFA
+	 0M0xmt6zsCd+Qd9qcmm5ZCV2WtPkP1e7FX7vxezI9VB8jrcQDAVTZBQd24xbyYc2OFdnA
+	 8/U1j2+/6s3UTLIuAK9KunM/jdjbDbK371Ya5j53fD6wZ2aEAWAd1G7CuRwT1GHonB9ix
+	 wmBLiry/AE6XggHCoegBpw8pFhwtXhaslxwR+0lggjTmkPUavP/SZ4Hj7GIaEDE/bPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837114;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:User-Agent:
-	 MIME-Version:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
-	 X-Mimecast-Originator:Content-Type:Content-Transfer-Encoding;
-	bh=77GVVakMujb3ZPjhCIO8O/MNTJq2Jq+D7Ofn/9GH/fk=;
-	b=Dwzv3moN3Ny/wlOJDtFX7lNp/Vv3t0LYeJjHqSj0dxv0aArpJB43ctzdf7DWi9nG4ikC
-	 mkRaviKGssSUKVdBxf1XNtvcs0qPcz+mgNGe8CEa5h18pP8DtI36NoaxxEUDjlg9hqMo0
-	 0soVzxbaQa1hCuHwhvDldWI0ycilpo5r/tojEBelZTLU01Uuc1h4zyTxklCeEUtkQaVSC
-	 wD1sD9B+L1WQe7Cpw9/iBzyYmbfhnVI0OkGmc+v2NVSj9e3ge6yOgk6vX5fzRIZfQg0Aj
-	 9dnGoSziPupArJBevtNdMhIAqHIZOohxteSOpEVwAWzNb0tVx9IMKb61WWXjtBTGltg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837142;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=Az7vEVG0qbe+oL1/yfot/EcFXRWkGa7QcPE1kX/z3oY=;
+	b=FEVgAgOzLwcLcXQoxnB1CWh+XlyMBakiGis+Gg4Rdwhp5lypZudJGppkm1ajcs1jghVL
+	 +/daL7D8aKenw2+vpsiCCcDxQ0BdCxg7FRhKOMXwcyaUyQexbPoHqYMslc/xRrpafuTai
+	 kQE4cMpKdpyWd9XztUcRzDKrPiKtUSkeQ0x+nrePr1fEEycG1k4GSqHOtHxxC2Vf706hI
+	 CxA9QmGzCZW+xXcKZXDomO+HiY4ztapEOiHNOZXbUkE7CSQ5fezPeU88St76YC1x8YTuJ
+	 YqT2ahUWPqMDOxktLIERudFjV0n+LJ1uRHXkmZ+aTticoBXdTalrS2n8tAmYiDfBk6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NhKrUzcL;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=tzSLuqc7;
+	arc=none smtp.remote-ip=209.85.128.172
+Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B818606A31D
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 17:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B818606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC34606A33E
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 17:25:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DC34606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NhKrUzcL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796837112;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=77GVVakMujb3ZPjhCIO8O/MNTJq2Jq+D7Ofn/9GH/fk=;
-	b=NhKrUzcLaMFo0R/00E8dgjdktDpUHVtufE5X+b8Ev5nhPS1StJEjbl6ms2s6gC4gytio6j
-	seEOeVazn+aev8EDV0xvBabX9moXxBD5VQQ6NXCTExXMF9h+u9JW7wxT7EXpTh0Gasb16l
-	xypIjRNKeH+f7834vPa64p8s6BzwNGY=
-X-MC-Rep: binary re single
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com
- [209.85.160.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-353-6CTGlCddM0OHxgFzgBFyfw-1; Wed, 9 Dec 2026 17:25:10 +0000
-X-MC-Unique: 6CTGlCddM0OHxgFzgBFyfw-1
-X-Mimecast-MFC-AGG-ID: 6CTGlCddM0OHxgFzgBFyfw_1796837110
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55d62b80650so24859291cf.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 09:25:10 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=tzSLuqc7
+Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b4d26094beso11954497b3.1
+        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 09:25:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796837141; x=1797441941; darn=lists.linux.dev;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Az7vEVG0qbe+oL1/yfot/EcFXRWkGa7QcPE1kX/z3oY=;
+        b=tzSLuqc7hv9FhjQf2C/aqBu8ToJ72aKRv1Uyw7ynQ2Oqs+bvwoLTJHiTxD5bSIS8MP
+         NnY4+O7czaJQFdUyASmhOOpMZyeb7cX9D7pH1jZZyv7GsP7h204xwdFg9L/4/zhSdwjQ
+         gAc4etgCkzIxcglczX/joD99Yw26oUK0+L1ec=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796837109; x=1797441909;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1796837141; x=1797441941;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NgOrU/OL0ZdDQy2baGUj9Ixy0fSEWt4xAQpIHfX2jT4=;
-        b=F4l1QTt3jD/VqR7KqhCXUGm/ytUx4lOSggwdcYM8sYmJz0oamDHHDdxfEqb4ZKdetm
-         rwVvLpxF/MFC9h6I5u/zcY6TGPzu9WkoT9OiiKJ5iE2ZwzUmXfAIeaRdj7tS/5r7+cgy
-         Br1/KT6tEAV3sTChyySpLjsGQHydNnBSNaPrj7wHHVIggGIsfVGTJLADAhDGwhMPJlpe
-         INsjvQCpO85ZobbAstKrFihsH65oNJXLuhlZg8ELLUq+AQNZ87mJ3kg3WUbyJzRxIRe3
-         rGDAR/e447FDkxxTvaKtinwgHtGYNSYNck0LdeieOGac3OhZugUmQCNsYtr7i+WEVWgx
-         /rkg==
-X-Gm-Message-State: AB4q+uEfhVnJrELevfrZp1sa7NB3xDpCK8qakQY13B0V11sAAukrMn1e
-	p1+RbQiNBsN86XKQKPZgzcQaLAVUbCstOv9bXzkFThTuQe7aJ6Abw1RbiLY/rCWzadlEBuCAToy
-	H7AYWAEIK49gB/l57JQBX2Jc7qzvcFb0c5185nal1h4jKIfzLvWlnYylDCNz/hbkrWSHTRQ==
-X-Gm-Gg: AZFdTZfl5joQPOhOBJLgYEXU9KRjE/QE380hsq61ETTvVlXAxLQ1XugNzpS67EAKzmN
-	PSEB/mhwK3+CvmQb/+prGVSDbhkTxolIU33fonPoIDbMMuCSSI0Leuh2bIbhVlgU5mlX3dy33yM
-	ES68Czptf2M89xUWG5CQWUhmUKGo6wm0W1ZnRLQE1xsUbk0CpP7iDngJ+YDzhC+kJmwM8D2oA+u
-	gJE21boYf+Xh04fwvg23j6LUre2Zs7+fc7kRexFC9smmiE9HD8wvxu9oYq74HXEOuZrANAHQcNE
-	pPttxlkGEXYurNMpQRnG2WcnIbwCs0Zb7yy89G3LNd6EYwsBhhNboouqx15exUzzdyEN4UadlxA
-	GoSbpQbuwgksQ6+WZiuCx1TWPaPv7Y84Ft9ulcJY6oo1AmaZlCc9plPeK/XkhTtM4zHMusOZbIo
-	LZajSDR8e1D6owDCcFGi+4J3FDjVGdLmBlLe7mDynYRCixJyiJ/FR8ftA0NkHYbn6BlsMUGnE=
-X-Received: by 2002:a05:622a:4296:b0:55d:2e32:fea0 with SMTP id d75a77b69052e-55e7da74da0mr51556171cf.67.1796837109364;
-        Wed, 09 Dec 2026 09:25:09 -0800 (PST)
-X-Received: by 2002:a05:622a:4296:b0:55d:2e32:fea0 with SMTP id d75a77b69052e-55e7da74da0mr51555241cf.67.1796837108664;
-        Wed, 09 Dec 2026 09:25:08 -0800 (PST)
-Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31484fesm22720346d6.19.2026.12.09.09.25.06
+        bh=Az7vEVG0qbe+oL1/yfot/EcFXRWkGa7QcPE1kX/z3oY=;
+        b=FGlNoOQvsDAg2L8qkKswRmJ6Eq8qiVbXsLRwRaMYLwsinxQtQJzcF2pCLz9cAW3kZ3
+         wsrUEwCvdWzzyMKbreFK7dmTR5CQSafAmN+MQD0a3hKIoNkKglrwGrIQsZi9GuchS85V
+         p8TpuzzUGttcKVnibPpv8YQLYRsPSNrHLTMHlFfTCDBrFmiUVZCRAvPYJIaAhuodWZT1
+         CYrZe2E46leLqXIc6pYToxIb7pu5kBSEcWv/QhVZqIy3+hqILVT65qd4Xg2KOXla/mcV
+         +lUcmgClPxNpeZjLqsFO/iwgovqzJ3J8sOxeAP4/AcAvwDIEMQA7Sj8SwAI1KY9W7YYH
+         WHxg==
+X-Gm-Message-State: APuU4Z/tUB+i7EgyQjP4Wnpff/urmBvrXkgxnpbCL3GftzYd4pz/j9RS
+	t7gd6TOoG3DRSm6b6KlpY9nuzCHAMsiNkOdXDSFZEqCEoU5y7TPRbqwEyfcVMxF2F31qJPsZEdU
+	ytNpSgF050rG8gMc=
+X-Gm-Gg: AZFdTZdF0TdXUk61dYJCNomMePZd5JrQIvsJJGXsCo8GKMNMrOXzISZV07sj1OWMkU3
+	KyaWsWDnH68Oq0y0uR3MME7TOu9BU9TwI5dtD+exGy/c27uzEd0V02oq8Gw/Kzhv/IGQ+EpOmSS
+	HT0tCC9YPCela4a31t0E8d6i7Q8j0Dsp2GxW6xYw0WihXmFFCC/m65+gMGvV2wnJfbIQHPKUWnX
+	/7b8JuehTgGW5eSO/dN0CYZWck9MVVHh+ZrzC2gT23Lygc/86QuEqBDsuI4rT6DP4p9jC9eWVYM
+	Exl6eTl49S23Wkdvr25iVEqGpT508VgIfHob9waoUi8G1B1XReUwDDhwyQT0kJDos4XSkhgDX+u
+	Se/Z9n86wX4wtxfEQ+9wuxZvZKnng2lKrD+AGICTsBG9GvzJCVGLGl+D0jdpQV+X/wdAUeXObKf
+	cUSD8CJTba5R41Y8czsvBksWU+9DFmuw7PN8isPoTfp+f90wBOKU1DTTHzF13bzn1xjxILYf9W/
+	fbit70uu1piT5ZRnD6zTnGOD/+garIVoVdcXPZXfns0+Tr9TurgY2l3i8L4UQ3xaKTGh7EjL3cZ
+	ZnHs9Fv4M8W0mcNB+Z5BDoiSF1jV3blpluPaSLE3Xk82VrLr6sereofSAka2/OaEdT26BWMT30I
+	Loz9mgSK2tM114F2w4hb8HBI5x9nHdd1qLxiAuxDu3Htby3G+umW6K+ELIW8F/MlYvQFc2pckr7
+	diRr+/M8Y19pn8A4C14ATiJ+yBnYn80DXAkxKSOj3HIUar5TmiKPHDT1ojq2cij7XuOJB0YvmaJ
+	2C1WS5j9cntkGEuxl3p
+X-Received: by 2002:a05:690c:c623:b0:8b4:c615:62fa with SMTP id 00721157ae682-8b735b8dbcdmr11569117b3.61.1796837141482;
+        Wed, 09 Dec 2026 09:25:41 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73690b611sm12398757b3.0.2026.12.09.09.25.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:25:07 -0800 (PST)
-Message-ID: <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
-Subject: Re: [PATCH v2] iommu/vt-d: Disable superpages on Haswell when
- integrated graphics is enabled
-From: Laurence Oberman <loberman@redhat.com>
-To: Tobias Laas <tobias.laas@posteo.de>, linux-block@vger.kernel.org, 
-	linux-ide@vger.kernel.org, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Cc: sashiko-reviews@lists.linux.dev, Johnathan Chan
- <johnathanc@novasilicon.dev>,  =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?=	
- <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu
- Lu	 <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu	
- <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel	
- <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe	
- <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>, Will Deacon	
- <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, Aigeus
- <info@aigeus.net>, 	regressions@lists.linux.dev
-Date: Wed, 09 Dec 2026 12:25:06 -0500
-In-Reply-To: <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
-References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
-	 <sashiko-outbox-256317@kernel.org>
-	 <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44)
+        Wed, 09 Dec 2026 09:25:40 -0800 (PST)
+Date: Wed, 09 Dec 2026 12:25:39 -0500
+From: Chris Down <chris@chrisdown.name>
+To: sashiko-reviews@lists.linux.dev
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Muchun Song <muchun.song@linux.dev>,
+ Harry Yoo <harry@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>,
+ Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org, axboe@kernel.dk,
+ urezki@gmail.com, willy@infradead.org, kernel-team@meta.com, tj@kernel.org,
+ mkoutny@suse.com
+Subject: Re: [PATCH] mm: page_alloc: support __GFP_ACCOUNT in the bulk
+ allocator
+In-Reply-To: <sashiko-outbox-258040@kernel.org>
+References: <6343f6e1254d75be39b27e612af5845b4a951ad5.1796704193.git.chris@chrisdown.name>
+ <sashiko-outbox-258040@kernel.org>
+Message-ID: <axmPE0p4ztR4jvFP@chrisdown.name>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -117,188 +107,53 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 7lFBR1mXRWEo2YqzNw0dpBJYiO90_mrnLZvEsVyfPfM_1796837110
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Wed, 2026-12-09 at 12:27 +0000, Tobias Laas wrote:
-> Intel Haswell client processors have two DMAR units, one for the
-> integrated graphics (dmar0) and one for all other devices (dmar1).
-> While
-> the latter supports superpages, they must be disabled when the
-> integrated
-> graphics is enabled to avoid DMAR faults. According to section 3.1 of
-> volume 1 of the Intel Haswell client datasheets (328897-010, 328901-
-> 006
-> and 329001-007), the BIOS is required to disable superpages in this
-> case,
-> but unfortunately some implementations don't.
->=20
-> This can result in DMAR faults like:
-> DMAR: DRHD: handling fault status reg 3
-> DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
-> 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
->=20
-> Before v6.13-rc1, the superpage level used was the smallest common
-> denominator across all DMAR units. Since the Haswell graphics DMAR
-> unit
-> reports SLLPS =3D 0, superpages were not used when the integrated
-> graphics
-> was enabled. In this case, the BIOS exposes two DMAR units; it only
-> exposes one DMAR unit when integrated graphics is disabled.
->=20
-> Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> changed this by determining the supported superpage level
-> independently
-> for each DMAR unit. So the non-graphics DMAR unit can now use
-> superpage
-> mappings even though the graphics DMAR unit does not support them,
-> resulting in the faults described above.
->=20
-> Various non-graphics devices can trigger these when intel_iommu=3Don,
-> including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM
-> guest,
-> an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device
-> 1f.2).
->=20
-> The issue becomes easier to trigger with commit 9b8b84879d4a ("block:
-> Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the
-> default
-> max_sectors limit from 2560 to 8192. Since a superpage mapping can be
-> used
-> for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers th=
-e
-> problem
-> on my system: the kernel fails to mount the rootfs (XFS) on a SATA
-> SSD
-> connected to the Intel AHCI controller due to DMAR faults.
->=20
-> The issue can also be reproduced with the following commands:
-> echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # v6.17-rc1
-> echo 64 > /proc/sys/vm/nr_hugepages
-> fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
-> =C2=A0=C2=A0=C2=A0 --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8=
- --ioengine=3Dlibaio
-> \
-> =C2=A0=C2=A0=C2=A0 --runtime=3D30 --time_based
->=20
-> Since passing intel_iommu=3Don,sp_off avoids the problem, disable
-> superpages
-> early during boot with a PCI fixup when a Haswell integrated graphics
-> device is present (with IDs from include/drm/intel/pciids.h ).
->=20
-> The issue appears to be limited to Haswell client processors: earlier
-> Intel Core generations do not support superpages in their IOMMUs,
-> while
-> both DMAR units support superpages starting with Broadwell.
->=20
-> Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel
-> Core
-> i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
->=20
-> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> Closes:
-> https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.dev
-> Reported-by: Johnathan Chan <johnathanc@novasilicon.dev>
-> Closes:
-> https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.intel.=
-com
-> Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-> Reported-by: Aigeus <info@aigeus.net>
-> Closes:
-> https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
-> Reported-by: Tobias Laas <tobias.laas@posteo.de>
-> Suggested-by: Bart Van Assche <bvanassche@acm.org>
-> Suggested-by: Laurence Oberman <loberman@redhat.com>
-> Link: https://askubuntu.com/q/1565093
-> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D220693
-> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D221545
-> Link: https://bugs.debian.org/1112627
-> Link: https://github.com/omacom/omarchy/issues/12550
-> Assisted-by: LLM
-> Signed-off-by: Tobias Laas <tobias.laas@posteo.de>
-> Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
-> Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
-> Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-> Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-> Cc: stable@vger.kernel.org
-> ---
-> Changes in v2:
-> - Fixed a logical error in the description identified by Sashiko AI
-> review
-> - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
-> =C2=A0 DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
-> =C2=A0 include/drm/intel/pciids.h as suggested by Sashiko AI review
-> ---
-> =C2=A0drivers/iommu/intel/iommu.c | 28 ++++++++++++++++++++++++++++
-> =C2=A01 file changed, 28 insertions(+)
->=20
-> diff --git a/drivers/iommu/intel/iommu.c
-> b/drivers/iommu/intel/iommu.c
-> index 5a2e705a2f2e..7c1ccaea7016 100644
-> --- a/drivers/iommu/intel/iommu.c
-> +++ b/drivers/iommu/intel/iommu.c
-> @@ -23,6 +23,7 @@
-> =C2=A0#include <linux/syscore_ops.h>
-> =C2=A0#include <linux/tboot.h>
-> =C2=A0#include <uapi/linux/iommufd.h>
-> +#include <drm/intel/pciids.h>
->=20
-> =C2=A0#include "iommu.h"
-> =C2=A0#include "../dma-iommu.h"
-> @@ -4143,6 +4144,33 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL,
-> 0x2e30, quirk_iommu_rwbf);
-> =C2=A0DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40,
-> quirk_iommu_rwbf);
-> =C2=A0DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90,
-> quirk_iommu_rwbf);
->=20
-> +#define INTEL_DEV_ID(_id, ...) (_id)
-> +static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
-> +=09INTEL_HSW_IDS(INTEL_DEV_ID)
-> +};
-> +
-> +static void quirk_iommu_no_superpage(struct pci_dev *dev)
-> +{
-> +=09int i;
-> +
-> +=09if (risky_device(dev))
-> +=09=09return;
-> +=09/*
-> +=09 * Haswell requires superpages to be disabled when
-> integrated
-> +=09 * graphics is enabled
-> +=09 */
-> +=09for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++)
-> {
-> +=09=09if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
-> +=09=09=09pci_info(dev, "Disabling IOMMU
-> superpages\n");
-> +=09=09=09intel_iommu_superpage =3D 0;
-> +=09=09=09break;
-> +=09=09}
-> +=09}
-> +}
-> +
-> +DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
-> +=09PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16,
-> quirk_iommu_no_superpage);
-> +
-> =C2=A0#define GGC 0x52
-> =C2=A0#define GGC_MEMORY_SIZE_MASK=09(0xf << 8)
-> =C2=A0#define GGC_MEMORY_SIZE_NONE=09(0x0 << 8)
->=20
-Hi Tobias,
+sashiko-bot@kernel.org writes:
+>Does adding __GFP_NORETRY to batch_gfp actually prevent the batch charge
+>from retrying?
 
-Reviewed-by: Laurence Oberman <loberman@redhat.com>
+The comment needs updating, but the code is correct. I'll do that in v2.
 
-Nice simplification using INTEL_HSW_IDS.=20
+>Does charging the entire batch in one obj_cgroup_charge() call bypass both
+>per-CPU charge stocks for batches of 50 or more pages?
 
-Regards,
-Laurence
+It does, but these requests get one page per call right now, and one trip
+to the page counters for a whole batch is still a lot cheaper than that.
+Here are accounted pages being allocated and freed in a four level deep
+cgroup, by one task and by two tasks on different CPUs (the guest only has
+two), in ns/page:
+
+               one task       two tasks
+    pages  before  after  before  after
+       32     140     42     141     42
+       50     161     45     160     50
+       64     164     45     162     48
+      100     175     43     176     47
+      512     270     42     270     46
+
+>Can objcg be freed while obj_cgroup_charge() blocks, leading to a
+>use-after-free or NULL pointer dereference in obj_cgroup_get_many()?
+
+This isn't new in this patch. __memcg_kmem_charge_page() and
+__memcg_slab_post_alloc_hook() also take their reference on the objcg from
+current_obj_cgroup() only after a charge that can sleep, so if this can
+happen, let's fix it for all of them in another series.
+
+(I also couldn't get it to happen under KASAN, but I digress.)
+
+>Should BULK_ACCOUNT_MAX_PAGES scale with PAGE_SIZE rather than being fixed
+>at 512 pages?
+
+Oh yes, I'll do that.
+
+>Does routing __GFP_ACCOUNT callers into the pcp_spin_trylock() loop cause
+>long preemption-off stalls when pages are zeroed inside prep_new_page()?
+
+That's what the cap is there for. Requests without __GFP_ACCOUNT are zeroed
+under the lock as well, with no cap at all. A call for 512 pages with
+__GFP_ZERO takes about 60 us here whether it's accounted or not. Preparing
+the pages after the unlock would be a change for every bulk request, so if
+we want to do that it's not urgent, and should go in another series anyway.
