@@ -1,95 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828079;
-	b=rVtB7HXk1Ye+RW5xaXzmieCE1QtxulSvkiUJBUQaidl3eX7xqk0RB9KkBDqdioqwVQdg
-	 or1PkNwViJVFG2ggWTUfHx3CxfYEROFZ/R03rcUtwdn083aKGvQ3IHbTwGcZPu8IVuGg7
-	 rUC9WmSSX+EnFc2UpqQCDY74j71FB/cvGZ60rsi+XRGl8lnClhZ7JgsSYFs57IJZ1Z2vM
-	 zUy2U7+nVzEU//o40tcV/6MziKxkWdMVNuR3f/MWTyLMKiiDQdHcAWJeg2CF1diknj7r3
-	 bZRU9yD13+r01Kla7t15zdLYgjMKgvJggWP61p85qzw8HDdg4g+oFvioPn/qnsOheKQ==
+	t=1796828448;
+	b=QDsZNcwwPivm0XyqSLYQ8Nob1qjFNu5JfC5O5ErX8Kbs98+Inct25CEgzekgAtpdix7a
+	 Q4y8UwXQBgaPohlo/8w2jJXS94os973Jd7sb5seJDpHFRzy+nPpZnck0U4Dtx5KluENfU
+	 SoMz+Idq/y5ch9/uIr67wtoWLb4hSOrGJQDmtB+DDyVQaQu0IMg42/nBNqfVAxMQ0I6JE
+	 XQ6zWfNd0hpVZf3sX34yFXBezgIZqrU8tGouVHfyIpua6fxMBTIpy0PlWQlD1akvKGd0z
+	 +sMQlIatDcfx1br8GqNAaV8CoFKm8fUlYovOSKDWVBei62spm7NNlwINjn7MzSi/4ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828079;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=ifZ8hsiWQzvv2SBYNTaEitV8xBPYG/nvoq14cOVBZd0=;
-	b=edH0hmjTMuFWOL1o8KGr7MdAW6zSncVz33H8jaX4ozEoXnhQCI1Z5qaxkHugkfJL0+ol
-	 f+h85SFRNuRQS2dMfsbkW5jkhvtsW8z8st2cy6+jLFqNDQ8gaMERmMv94ntb02AJcdyRM
-	 wvSB5zsS+cwoT1y5fPmeJMZI+Ufpzx090k/VWl2KZEsNBREA/1i4pj5FTnwtz5tabqd6d
-	 mA1JL0Mfb4CBKxgz89KklpGrnBf3s0D7SFacsIBTIjmMhSICTmvxLLDLXtqG9aHkApXX8
-	 vV6LurI3AEm1aFg7e+wATwVuAVKfF8HPCS/Wwnq5Sd3EgTyYh+afptl/kHRIvBEFGrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828448;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Server:
+	 X-Rspamd-Action:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Rspamd-Queue-Id;
+	bh=yDH36nP3mNrdmfjAGSMn15qh46HHBqPihSkbGI32MX8=;
+	b=n915uxyUncrNEpSxvkw+gYAegtQuw7U0UM80U71Q619t4t26418Ekii4+MOm2vEGsJlw
+	 jIDWU/Tb84bJ7KNBYVubqfGw8rjeTv/jpFbBrbbP8ODU35c7cZ+xBl7QJAqNAdZWQGVgg
+	 vWok8g63QYRHym274WU84O6+x3DGQL80C0K9FhH4YYg/3lMQssavK47H1HDKRtloMAuSZ
+	 i3ikQU68R6zhs90+xAxb809De4OLT6t5OE22lz3a8HTQdP59ai7o84+BxWfPp/nNmFRW0
+	 XO5iQoyBy1J/P6XBksF92QopXK3yjEjBQuq2+cZNXhXWDStVobEmwZAHObMdD6EELWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WbGk9b9B;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=XPkVr3Ej;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=I2qhH8zI;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JZWzwo3M;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=S5A42V89;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B226606A6AA
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 14:54:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B226606A6AA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35CE606A32D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 15:00:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F35CE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WbGk9b9B
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a018493d57so61465e9.0
-        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 06:54:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796828078; x=1797432878; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ifZ8hsiWQzvv2SBYNTaEitV8xBPYG/nvoq14cOVBZd0=;
-        b=WbGk9b9B6dL6iBuaQzoLql9wF1ge9Cmxu/jAGwWnm1IylrUF/I2TaCmOMujtwoKY9w
-         FSNQWfCwVR4/izCtEMZZ2Tl9YaXxgmfo9tjWcNJnkgCCZOGccZiZd5dgYfTqUgIj20CB
-         iA9GmSYAft/Om/BKBwk/4X4iQ0/FmoHNJ7HCvvrJ8pRd/OoK1MabIWbjLAqIifmcbiDv
-         zeqHAkN/nsabDgjhHyVEkiqFCEBQmt+cAIlwTjCELd/8gx4puQFvFmuRfrWJv/Z7P+TQ
-         3lArvBhLhjn2jFq5TKyqHGEE86IWmheiBbVXdBMHHystxpfSZuk/cFVOeiKWDiG7k4YS
-         1dxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796828078; x=1797432878;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ifZ8hsiWQzvv2SBYNTaEitV8xBPYG/nvoq14cOVBZd0=;
-        b=X15KO285v2eWmGk5GYwtZ0eaqGKkcI/9VyZrlYlSyAlMiDkFegGoj6HqdBD/dgS1YD
-         e3uJtpsnPYKjkOJNjgWjMNZ65LwbBVRIN/ajxuGe74CFcY8pKME+0kyKDdDg5m3sZXSW
-         P1k37n1NtTIZE8nLKP/ZSf/MgTNHgvJiXuXKrK+Wpm+T2/vkfpuiDXxzUl+n7lAoV5Cz
-         C/3L0Dodu/i8w4Q0QgEzeC4CPmkf5r2eFiU3jq/xiV9W49rbjmyaO/r0IorZDypamOgd
-         OxmZKUs/5BcK6rUSnUqXycL1j9SQzNfVzzNfl53EDIjFqTFl+pLjV96X2bPyeoFDHMpu
-         iP3A==
-X-Gm-Message-State: APuU4Z/EF26WLqwwsYxjfA6R/hhMJisUMC5/xVvtvISEoUqkyKux4LQb
-	wf2cNCNMWxGInaaNfTiPeL80TMrjM2DpGwdjjRev5to6sRWdioNcgSXbPSeTC3adFbDoW42iLi+
-	yHntYrA==
-X-Gm-Gg: AZFdTZcV+FfCkCpQWltl4fG7PfPmtXUCGfPVC2919FTpDPez2St7aZzkmiaolaUA7Fq
-	kZ2HOoo8nX7OZHF+4bCVub4lNy8rPp+4XHf1Fw0N/5D4JOP8QcCkanw9xoAzKEz+t7E3Tg1YMNK
-	TQIhMzmMeZWg9652YgJ81xwN4bcJgKzzKH4EcUfjAZZhDPeLBSTIii4IubocQ9/qfPhAGalYZ75
-	/1hIUTQkNdp/+0P42AGGPPByxbHwKHd8Q485zp+XPbSl8652yqW1NBldOaIL0u45ge9D8oVBCuB
-	R+QRdsO8iiaCIgP+XTKdhlqI4A1Chz525tqb6N+lIMHDBi2quB7GP5+o3M8AVhFqiFqBp80ADHS
-	FQ8vsmImjjXQG4YynqA9mWyJSw4SJBTDM7LMW4xQH9MGW0mKLdnVExjoddUfSk5/6zR48eQLjsZ
-	tbIgyRhB+YuYNwl5Cbqkn0v20E+ucwWUjlwThyDAZMUD+xeG4IhjUYHdDGJ50PnqpCBbZgQ+cYu
-	1XRYz2So9Z932hXxzMNedo+i+h6SNG9dL5yieED9FB22vJcWcTd3djG7kbUR9MNsHa7XSgcFoKR
-	8dcJUCzNs0IMyN1G65HVIPR/n1XN3ZSdkPp18U12kMucSbiTbZKhZ4JqTZnJ0gUymVXH3QesAlJ
-	e4euChvYXPWmXPRY=
-X-Received: by 2002:a05:600c:1d91:b0:4b6:24ca:8848 with SMTP id 5b1f17b1804b1-4bc0f775ebdmr485795e9.11.1796828077336;
-        Wed, 09 Dec 2026 06:54:37 -0800 (PST)
-Received: from google.com (250.192.189.35.bc.googleusercontent.com. [35.189.192.250])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f2468cfsm54199895e9.5.2026.12.09.06.54.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:54:36 -0800 (PST)
-Date: Wed, 9 Dec 2026 14:54:33 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-Subject: Re: [PATCH RESEND v3 2/2] dmaengine: qcom: bam_dma: Do not touch
- remote BAM in remove()
-Message-ID: <axlrqSHIV-EXtZV1@google.com>
-References: <20261209125839.203681-1-smostafa@google.com>
- <20261209125839.203681-3-smostafa@google.com>
- <sashiko-outbox-258788@kernel.org>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=XPkVr3Ej;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=I2qhH8zI;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JZWzwo3M;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=S5A42V89
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id E7B781F7E5;
+	Wed,  9 Dec 2026 15:00:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796828446; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yDH36nP3mNrdmfjAGSMn15qh46HHBqPihSkbGI32MX8=;
+	b=XPkVr3EjfqEZ4IiM0L9Eqf0Vxyn5Z/MGIAY2TA4FOX+Uoqe0Hyvj2qfoidadOkK3Dz8ybL
+	b8GBzbRgmtlN7CUoGMJG4hfFLgM4u49GHoQuCx9xBI//MSCc/PSYIE10Kbo+aZSl/PJUsF
+	etHdAM3oWPDriRhg1tV3RnjS2/DlR0s=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796828446;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yDH36nP3mNrdmfjAGSMn15qh46HHBqPihSkbGI32MX8=;
+	b=I2qhH8zIUDq3nvkXXhJECL6c04sqNivHgW6m2r83WbLCcWWJOkj02vlcMXMMu4QGV8hSHS
+	8fysRy5AAeFjGqDA==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=JZWzwo3M;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=S5A42V89
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796828444; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yDH36nP3mNrdmfjAGSMn15qh46HHBqPihSkbGI32MX8=;
+	b=JZWzwo3Mw2x5eIWbgcotXWhUK0glcdZAyIAKwa89eJblBpQtZ0neZVW+221/u4N10Xts+O
+	lvhbmUIUlRLePVBojK+HFYJQzfgdHS6u4p2fQyW51jeLZfjZjHNZ/iWV+F56sfxW5B7bL9
+	blzs+SbucjszkUR0D9jnzjVRsUX29kE=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796828444;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yDH36nP3mNrdmfjAGSMn15qh46HHBqPihSkbGI32MX8=;
+	b=S5A42V89UbEnYoWcK5/u8C/tQgb0q7ZgsQmpljNUBRZbn07fUA4LwRAg1D+EcciytthRLx
+	cJr1iqGgbDp5mdAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7AA74134AB;
+	Wed,  9 Dec 2026 15:00:44 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 2cF5FRxtGWvHYgAAD6G6ig
+	(envelope-from <hare@suse.de>); Wed, 09 Dec 2026 15:00:44 +0000
+Message-ID: <3c8f55ac-9d2e-4949-951b-e1acf5999d0b@suse.de>
+Date: Wed, 9 Dec 2026 16:00:44 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,69 +108,241 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 13/15] nvme-fabrics: allow to pass in keyring by name
+To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+ <20261208-dhchap-keyring-v4-v8-13-78b559207d47@kernel.org>
+ <sashiko-outbox-256555@kernel.org>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <sashiko-outbox-256555@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-258788@kernel.org>
+X-Spamd-Result: default: False [-13.50 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	MX_GOOD(-0.01)[];
+	RCPT_COUNT_TWELVE(0.00)[17];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:email,suse.de:dkim];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spam-Score: -13.50
+X-Spam-Level: 
+X-Rspamd-Queue-Id: E7B781F7E5
 
-On Wed, Dec 09, 2026 at 01:16:27PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] dmaengine: qcom: bam_dma: unchecked pm_runtime_get_sync() in
->   bam_dma_remove()
+On 12/8/26 1:58 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 6 potential
+> issues to consider:
+> - [High] nvme-fabrics: built-in fabrics calls modular
+>    nvme_validate_keyring()
+> - [Medium] nvme-fabrics: match_int() accepts trailing non-digits on
+>    keyring=%s
+> - [Medium] nvme-fabrics: request_key() cannot resolve built-in .nvme
+>    keyring by name
+> - [Medium] nvme-fabrics: opt_tokens replaces keyring=%d and drops
+>    NVME_TCP_TLS guard
+> - [Medium] nvme-keyring: nvme_validate_keyring() omits key_is_positive()
+>    check
+> - [Low] nvme-fabrics: nvmf_parse_options() masks request_key() errors as
+>    -EINVAL
 > --
 > 
-> commit 11ad438dfdb16977f2030eeb9345e3b2ddb284ed
-> Author: Mostafa Saleh <smostafa@google.com>
+> commit 9d5ffedd9f699454bee5d76e4d3ecc45a98bec36
+> Author: Hannes Reinecke <hare@kernel.org>
 > 
-> dmaengine: qcom: bam_dma: Do not touch remote BAM in remove()
+> nvme-fabrics: allow to pass in keyring by name
 > 
-> This commit skips clearing BAM_IRQ_SRCS_MSK_EE during bam_dma_remove()
-> when the BAM is remotely controlled or powered.
+> This commit adds nvme_validate_keyring() and updates nvmf_parse_options() to
+> accept a keyring name via request_key() in addition to a numeric serial,
+> moving NVMF_OPT_KEYRING from CONFIG_NVME_TCP_TLS to CONFIG_NVME_KEYRING.
 > 
-> > diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
-> > index a500e518e1497..3056fa20d29db 100644
-> > --- a/drivers/dma/qcom/bam_dma.c
-> > +++ b/drivers/dma/qcom/bam_dma.c
-> > @@ -1407,8 +1407,15 @@ static void bam_dma_remove(struct platform_device *pdev)
-> >  	dma_async_device_unregister(&bdev->common);
-> >  
-> >  	pm_runtime_get_sync(&pdev->dev);
-> > -	/* mask all interrupts for this execution environment */
-> > -	writel_relaxed(0, bam_addr(bdev, 0,  BAM_IRQ_SRCS_MSK_EE));
-> > +
-> > +	/*
-> > +	 * Mask all interrupts for this execution environment. A remotely
-> > +	 * controlled or powered BAM is left alone: it may be unclocked, and
-> > +	 * the only bits this driver sets in its mask are the per channel
-> > +	 * ones that bam_free_chan() cleared.
-> > +	 */
-> > +	if (!bdev->controlled_remotely && !bdev->powered_remotely)
-> > +		writel_relaxed(0, bam_addr(bdev, 0,  BAM_IRQ_SRCS_MSK_EE));
+>> diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
+>> index 7b6d6bb0c18e9..e1d55eec5107e 100644
+>> --- a/drivers/nvme/common/keyring.c
+>> +++ b/drivers/nvme/common/keyring.c
+>> @@ -216,6 +216,21 @@ struct key *nvme_dhchap_psk_create(const char *data, size_t data_len)
+>>   }
+>>   EXPORT_SYMBOL_GPL(nvme_dhchap_psk_create);
+>>   
+>> +int nvme_validate_keyring(struct key *key)
+>> +{
+>> +	int ret;
+>> +
+>> +	if (!key)
+>> +		return -ENOKEY;
+>> +	down_read(&key->sem);
+>> +	ret = key_validate(key);
+>> +	if (!ret && key->type != &key_type_keyring)
+>> +		ret = -EKEYREJECTED;
+>> +	up_read(&key->sem);
+>> +	return ret;
+>> +}
+>> +EXPORT_SYMBOL_GPL(nvme_validate_keyring);
 > 
 > [Severity: Medium]
-> Can bam_dma_remove() still write BAM_IRQ_SRCS_MSK_EE with bdev->bamclk
-> disabled if pm_runtime_get_sync() fails?
+> Can nvme_validate_keyring() accept a KEY_IS_UNINSTANTIATED keyring?
 > 
-> When the device is runtime-suspended, bam_dma_runtime_suspend() calls
-> clk_disable(bdev->bamclk).  If clk_enable() fails in
-> bam_dma_runtime_resume(), pm_runtime_get_sync() returns an error with
-> bdev->bamclk still disabled.
+> nvmf_parse_keyring() calls key_lookup() directly rather than
+> lookup_user_key(), and key_validate() only checks flags and expiry without
+> verifying key_is_positive(key).  Because key_alloc() publishes the keyring
+> in key_serial_tree before keyring_instantiate() runs, a concurrent caller
+> can store an uninstantiated keyring in opts->keyring:
 > 
-> On a locally managed BAM, this still writes BAM_IRQ_SRCS_MSK_EE while
-> unclocked, risking a bus stall or board reset.  Later in
-> bam_dma_remove(), clk_disable_unprepare(bdev->bamclk) also underflows
-> the clock enable count and triggers a warning.
+> CPU0                              CPU1
+> keyring_alloc() / sys_add_key()
+>    key_alloc()
+>    key_alloc_serial()
+>                                    nvmf_parse_keyring()
+>                                      key_lookup()
+>                                      nvme_validate_keyring()
+>                                    nvme_tls_psk_refresh()
+>                                      key_create_or_update()
+>    keyring_instantiate()
+>      assoc_array_init()  <-- races and overwrites keyring->keys.root
 > 
-> Checking the return value of pm_runtime_get_sync() to gate the register
-> write and calling clk_unprepare(bdev->bamclk) instead of
-> clk_disable_unprepare() on failure would avoid both issues.
+> If instantiation instead fails, key_gc_unused_keys() skips
+> keyring_destroy() for non-positive keys, permanently leaking the inserted
+> assoc_array nodes and linked PSK keys.  Checking key_is_positive(key) here
+> would prevent both outcomes.
+> 
+Fixed with the next version.
 
-This is the same point on patch#1.
-
-Thanks,
-Mostafa
-
+>> diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
+>> index 0dd7e5fd0711e..a7023c429718b 100644
+>> --- a/drivers/nvme/host/fabrics.c
+>> +++ b/drivers/nvme/host/fabrics.c
+>> @@ -684,6 +684,24 @@ static struct key *nvmf_parse_key(int key_id)
+>>   	return key;
+>>   }
+>>   
+>> +#if IS_ENABLED(CONFIG_NVME_KEYRING)
+>> +static struct key *nvmf_parse_keyring(int keyring_id)
+>> +{
+>> +	struct key *key;
+>> +	int ret;
+>> +
+>> +	key = key_lookup(keyring_id);
+>> +	if (IS_ERR(key))
+>> +		return ERR_CAST(key);
+>> +	ret = nvme_validate_keyring(key);
+>> +	if (ret) {
+>> +		key_put(key);
+>> +		return ERR_PTR(ret);
+>> +	}
+>> +	return key;
+>> +}
+>> +#endif
 > 
-> -- 
-> Sashiko AI review � https://sashiko.dev/#/patchset/20261209125839.203681-1-smostafa@google.com?part=2
+> [Severity: High]
+> Will vmlinux fail to link when CONFIG_NVME_FABRICS=y and
+> CONFIG_NVME_KEYRING=m?
+> 
+> NVME_FABRICS only selects NVME_KEYRING if NVME_TCP_TLS is enabled.  With
+> CONFIG_NVME_FABRICS=y, CONFIG_NVME_TCP_TLS=n, CONFIG_NVME_TARGET=m, and
+> CONFIG_NVME_TARGET_AUTH=y, Kconfig sets CONFIG_NVME_KEYRING=m while
+> IS_ENABLED(CONFIG_NVME_KEYRING) evaluates to true in both fabrics.c and
+> include/linux/nvme-keyring.h, leaving built-in fabrics.o with an undefined
+> reference to modular nvme_validate_keyring().
+> 
+> Using IS_REACHABLE(CONFIG_NVME_KEYRING) or selecting NVME_KEYRING from
+> NVME_FABRICS in Kconfig avoids the link failure.
+> 
+Fixed with the next version.
+
+>> @@ -705,8 +723,10 @@ static const match_table_t opt_tokens = {
+>>   	{ NVMF_OPT_NR_WRITE_QUEUES,	"nr_write_queues=%d"	},
+>>   	{ NVMF_OPT_NR_POLL_QUEUES,	"nr_poll_queues=%d"	},
+>>   	{ NVMF_OPT_TOS,			"tos=%d"		},
+>> +#if IS_ENABLED(CONFIG_NVME_KEYRING)
+>> +	{ NVMF_OPT_KEYRING,		"keyring=%s"		},
+>> +#endif
+>>   #ifdef CONFIG_NVME_TCP_TLS
+>> -	{ NVMF_OPT_KEYRING,		"keyring=%d"		},
+>>   	{ NVMF_OPT_TLS_KEY,		"tls_key=%d"		},
+>>   #endif
+> 
+> [Severity: Medium]
+> Does replacing "keyring=%d" with "keyring=%s" break userspace option
+> discovery on /dev/nvme-fabrics?
+> 
+> __nvmf_concat_opt_tokens() emits each opt_tokens pattern verbatim, so
+> tools checking /dev/nvme-fabrics for "keyring=%d" will no longer match
+> even though integer serial numbers are still accepted.
+> 
+Userspace will be fixed up.
+
+> In addition, moving NVMF_OPT_KEYRING out of CONFIG_NVME_TCP_TLS advertises
+> "keyring=%s" when CONFIG_NVME_TCP_TLS=n even though every consumer of
+> ctrl->opts->keyring still requires CONFIG_NVME_TCP_TLS (DH-HMAC-CHAP
+> hardcodes nvme_keyring_id()).  Because nvme_tcp_transport.allowed_opts
+> unconditionally includes NVMF_OPT_KEYRING while NVMF_ALLOWED_OPTS omits
+> it, TCP silently accepts and ignores keyring= when TLS is disabled while
+> other transports reject it.
+> 
+Kconfig selection has been fixed with updates to a previous patch.
+
+>> @@ -1001,17 +1021,28 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+>>   			opts->tos = token;
+>>   			break;
+>>   		case NVMF_OPT_KEYRING:
+>> -			if (match_int(args, &key_id) || key_id <= 0) {
+>> -				ret = -EINVAL;
+>> +#if IS_ENABLED(CONFIG_NVME_KEYRING)
+>> +			p = match_strdup(args);
+>> +			if (!p) {
+>> +				ret = -ENOMEM;
+>>   				goto out;
+>>   			}
+>> -			key = nvmf_parse_key(key_id);
+>> +			key = request_key(&key_type_keyring, p, NULL);
+> 
+> [Severity: Medium]
+> Can request_key() resolve the built-in ".nvme" keyring by name?
+> 
+> nvme_keyring_init() creates ".nvme" with a NULL destination keyring, and
+> keyring_publish_name() skips names starting with '.', so it is not linked
+> into any process or session keyring searched by request_key().  Passing
+> keyring=.nvme (the exact name reported by tls_keyring_show() in sysfs),
+> or a custom keyring linked only into ".nvme", fails unless userspace first
+> links it into its session keyring by serial number.
+> 
+Hmm. I'll have think on whether we should keep this patch, or maybe 
+removing it altogether.
+
+Cheers,
+
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
