@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.120.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830539;
-	b=rVpYeH/WM7I5EeQxZk9JtFUYsSLlTy+yITUii5RktyRlmtjEZnP9uwpqHo0o0F9/srrT
-	 NLeCwy1/4Skeond+2PLME/EurB1fZYWCtaDi1FVNTgeuJsU8YBGVq7dVlKfGQjhg1c2vu
-	 Fqs5KpQP57l8NolKXFLP0jJ0/DtJAxF5SScTWCi5L2SiXAbslJgMnZ7tyzQeyn1OsMG5N
-	 wfpm/UEPKJnFqFVJ+/HtRH/hd9gMWIIWTca4jOSMXFFIgGZwNL1s4oERanxaDhah+FLYh
-	 Y2KE9K3x/Fp1BSWxWPeF7BIiWHuDytXQEzXg93lo011k2t2vRFJf986OsB7BQRnC/YA==
+	t=1796831009;
+	b=fUwQVAiurbkY6MXQ1IRXBR08KxHHcVl6CoPHQp1wfIxw7fe4sgL46gNomYzHoJpWhxEI
+	 NTc6qNbUaKvgMz5ft5eKNFdAUU7P/IgRm1hLQ2da8CASWP7M5YE7RHjnp+661VuuUMjTq
+	 cIU2ii//L++iNLtTxNScl80XHRHm0wZULwcKwHsoXeZHpmPEA83mZb5WOiD4pYt/SbhOu
+	 aOVmcaSm4pdn88GQMuTY+qonujOhYIQV/FPZ1RzNrYhHaD9BQ6pOS6UHodHOw4jfG6ogS
+	 SbkhsjXpHnoy3CTrNROaK4S3qpSNaS3S19Q4JpwhqyP/woUV7hpxAZmLsJt3VQWHZsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830539;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-Id:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Spam_score:X-Spam_bar;
-	bh=iYE5DqWD4VcRAaBEbM6TvDC5z5juteUpTose1biIuE0=;
-	b=s6uqU8Vy1hm3LbHQffKhATQ2krUR/5Ops8RZwU1lBLX0UroMH0WYje/1Vw4XXcyKqlWR
-	 4PuHz2fg5QWuyn/aYISUQDR1u/BhKXMUpOq5KJ+wcZzDqXIApS98FpIFycBlvZWxS/UjM
-	 fNtpR0frqwSA3xokI6Hroxs3qW3oQCKwUNh8I10mWm1pXo9p3j95YvKwK6N8MIOOwgYgE
-	 FjvYdS8SL9OtDqtoPxz1M/uYN/BW3560FG1QMTu9mOgALVS0xnj/i5VNNEwTyfCFzCixY
-	 yE1KSqAKQuqkX5Uh48Ds6uQ2OFCetNPDNtKjiNJVFphb1LxQb8WsELLE8lOiS+lmbWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831009;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=zOfvxKG4mWLAp0duCPe9KAhfs/vydAKxkwbhjzYrp8s=;
+	b=Q2+NEmkSZV1b8P8C3N3JG5uUVwtG8mbsoPjTY/Ilmn2D6fssI+/grAGErcHH1+IeNpNL
+	 MrE7ip9/sZWFoMXnzdtIjW4BADNhs5lHm48A6FtQmE6Cm0340UGD0IxTD3bg2yCrWW8fE
+	 4fWKtpzZcrRVkSUI1/jpkAzSNGi2XXVUxQBHMmGcldNDRQQMwg6GSHlBN1RyALDOzTnHD
+	 1XkwGXZAcxZ3oYExUa00IEGTmyb1yHEjrrZuSg4lBtHwUdZytc2LvSbFm3BZ+Zq8mBxbe
+	 7bMkcHTG0zq5yAQpnYJA3yN+HzBA15v/99OvQ/td0i1XBUpGLaz0kOJgAW4l7n73GAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hugovil.com;
-	spf=pass smtp.mailfrom=hugovil.com;
-	dkim=pass header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=qVTaJkDs;
-	arc=none smtp.remote-ip=162.243.120.170
-Received: from mail.hugovil.com (mail.hugovil.com [162.243.120.170])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=XMA6tiHh;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 629F9606A338;
-	Wed,  9 Dec 2026 15:35:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 629F9606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hugovil.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hugovil.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2631606A32D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 15:43:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2631606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=qVTaJkDs
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hugovil.com
-	; s=default; h=Content-Transfer-Encoding:Mime-Version:Message-Id:Subject:Cc:
-	To:From:Date:subject:date:message-id:reply-to;
-	bh=iYE5DqWD4VcRAaBEbM6TvDC5z5juteUpTose1biIuE0=; b=qVTaJkDsXieZ5kfdjI1EoiEr/P
-	zHc2gM3sFwHayiEPNJI/o7MRidpNL4qUnTv+64HZ2bqa43HYlE8XByh2uM4Pnh320Hqf/mRuwSDJv
-	6b4NPB+piK/F/ivzLXJyUZDsRx9nnD/IPmIuhc/YkkmaY3PPCTNohKb+fVnfgBfynZIs=;
-Received: from modemcable168.174-80-70.mc.videotron.ca ([70.80.174.168] helo=chambers)
-	by mail.hugovil.com with esmtpa (Exim 4.98.2)
-	(envelope-from <hugo@hugovil.com>)
-	id 1xbJhh-000000008In-3zJQ;
-	Wed, 09 Dec 2026 10:35:38 -0500
-Date: Wed, 9 Dec 2026 10:35:41 -0500
-From: Hugo Villeneuve <hugo@hugovil.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: sashiko-bot@kernel.org, linux-serial@vger.kernel.org
-Subject: Re: [PATCH] serial: max310x: simplify clock management with
- devm_clk_get_optional_enabled()
-Message-Id: <20261209103541.07b80b35f971a2a4748abb3c@hugovil.com>
-In-Reply-To: <sashiko-outbox-246237@kernel.org>
-References: <20261202162824.34779-1-hugo@hugovil.com>
-	<sashiko-outbox-246237@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=XMA6tiHh
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 12403C08CA3
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 15:43:40 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E7C4F601DE;
+	Wed,  9 Dec 2026 15:43:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0672411ED1C2C;
+	Wed, 09 Dec 2026 16:43:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796831001; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=zOfvxKG4mWLAp0duCPe9KAhfs/vydAKxkwbhjzYrp8s=;
+	b=XMA6tiHhXDd8+HiSPr+HbSA+IWwEcgCuW+Ax4qyKlvER5ezpw7gKBM7PL5LOade2TqJUmB
+	jSH+2NgYlxdk7hGmR4TwoPdxL3vPC7jWPUV6m60QLNdVd+myC2jzC1bg0kYgSDoHa3r6CP
+	Xgah1tRCzSdIATjTpV/EOOgFDcQkbRj7louEGjQXEk+EtE7dukN96CzSjarpU7LHGUfMcx
+	ZkaPT+zfEzV3jtrLOiUm/PnYkuSofW4btUV1T3/azN/y8oIslV0vLpuzPs9ffq+HlYv/4Y
+	Ktuqm85pk/sJXRhzZvMAkRReIlfZcPlOu28au/AWbh8jJs+FC3bBBi9BcueN3g==
+Message-ID: <8c4c2d98-be7e-439a-bb55-fa51550edf36@bootlin.com>
+Date: Wed, 9 Dec 2026 16:43:20 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -63,82 +61,95 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH iwl-next 2/4] ixgbe: advertise symmetric pause only for
+ full flow control
+To: sashiko-reviews@lists.linux.dev
+Cc: intel-wired-lan@lists.osuosl.org
+References: <20261208154019.39592-1-maxime.chevallier@bootlin.com>
+ <20261208154019.39592-3-maxime.chevallier@bootlin.com>
+ <sashiko-outbox-259078@kernel.org>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <sashiko-outbox-259078@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Spam_score: -2.0
-X-Spam_bar: --
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, 02 Dec 2026 16:40:39 +0000
-sashiko-bot@kernel.org wrote:
 
-> Thank you for your contribution! Sashiko AI review found no new issues
-> in this patch, but noticed 1 related pre-existing issue it does not
-> introduce:
-> - [Critical] serial: max310x: use-after-free in max310x_remove() [1]
+
+On 12/9/26 16:40, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] ixgbe: X550EM setup_fc() callbacks still advertise Asym_Pause
+>   for full FC
+> - [Low] ixgbe: stale fallthrough comment in ixgbe_setup_fc_generic()
 > --
 > 
-> commit b2a072021bb98e40adfb8c4e05317de478392670
-> Author: Hugo Villeneuve <hugo@hugovil.com>
+> commit fd0106ac299e96ff49c50a5285ced2e20c43df17
+> Author: Maxime Chevallier <maxime.chevallier@bootlin.com>
 > 
-> serial: max310x: simplify clock management with devm_clk_get_optional_enabled()
+> ixgbe: advertise symmetric pause only for full flow control
 > 
-> This commit replaces devm_clk_get_optional() and manual clock enable and
-> disable calls with devm_clk_get_optional_enabled().
+> This commit separates ixgbe_fc_full from ixgbe_fc_rx_pause in
+> ixgbe_setup_fc_generic() so full flow control advertises symmetric pause
+> only, clearing the asymmetric pause bit.
 > 
-> > diff --git a/drivers/tty/serial/max310x.c b/drivers/tty/serial/max310x.c
-> > index de8a1f05cf30e..8a71127c29210 100644
-> > --- a/drivers/tty/serial/max310x.c
-> > +++ b/drivers/tty/serial/max310x.c
+>> diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_common.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_common.c
+>> index 3ea6765f9c5d8..001578327f9dd 100644
+>> --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_common.c
+>> +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_common.c
+>> @@ -207,8 +207,6 @@ int ixgbe_setup_fc_generic(struct ixgbe_hw *hw)
+>>  		 * through to the fc_full statement.  Later, we will
+>>  		 * disable the adapter's ability to send PAUSE frames.
+>>  		 */
+>> -	case ixgbe_fc_full:
+>> -		/* Flow control (both Rx and Tx) is enabled by SW override. */
 > 
-> [ ... ]
-> 
-> > @@ -2105,8 +2094,6 @@ static void max310x_remove(struct device *dev)
-> >  
-> >  		max310x_power(&s->p[i].port, 0);
-> >  	}
-> > -
-> > -	clk_disable_unprepare(s->clk);
-> >  }
-> 
-> [Severity: Critical]
-> This problem wasn't introduced by this patch, but can max310x_remove()
-> cause a use-after-free on struct max310x_port [1] by cancelling the
-> port work items before calling uart_remove_one_port()?
-> 
-> drivers/tty/serial/max310x.c:max310x_remove() {
-> 	for (i = 0; i < s->devtype->nr; i++) {
-> 		hrtimer_cancel(&s->p[i].tx_delay_tmr);
-> 		cancel_work_sync(&s->p[i].rts_work);
-> 		cancel_work_sync(&s->p[i].tx_work);
-> 		cancel_work_sync(&s->p[i].md_work);
-> 		cancel_work_sync(&s->p[i].rs_work);
-> 
-> 		if (test_and_clear_bit(s->p[i].port.line, max310x_lines))
-> 			uart_remove_one_port(&max310x_uart, &s->p[i].port);
->     ...
-> }
-> 
-> Because the UART port is still registered and the devm-managed IRQ is
-> still active when cancel_work_sync() runs, concurrent tty operations or
-> interrupts can requeue the work items before uart_remove_one_port()
-> completes:
-> 
-> CPU0                              CPU1
-> max310x_remove()
->   cancel_work_sync(&s->p[i].tx_work)
->                                   max310x_start_tx()
->                                     schedule_work(&one->tx_work)
->   uart_remove_one_port()
-> devres_release_all()
->   kfree(s)
->                                   max310x_tx_proc()  <-- use-after-free
-> 
-> [1] https://sashiko.dev/#/bug/linux-5f8166f2-80f6-4ce1-9c42-cff293ba7fbc
+> [Severity: Low]
+> This comment still says it falls through to the fc_full statement, which is
+> no longer true now that ixgbe_fc_rx_pause has its own break.
 
-This pre-existing problem has been fixed by Tapio Reijonen and has
-been submitted here:
+Missed the above comment, good point.
 
-https://lore.kernel.org/all/20261120-max310x-teardown-fixes-v1-1-eb52c8b612df@vaisala.com/
+> 
+>>  		reg |= IXGBE_PCS1GANA_SYM_PAUSE | IXGBE_PCS1GANA_ASM_PAUSE;
+>>  		if (hw->phy.media_type == ixgbe_media_type_backplane)
+>>  			reg_bp |= IXGBE_AUTOC_SYM_PAUSE |
+>> @@ -216,6 +214,18 @@ int ixgbe_setup_fc_generic(struct ixgbe_hw *hw)
+>>  		else if (hw->phy.media_type == ixgbe_media_type_copper)
+>>  			reg_cu |= IXGBE_TAF_SYM_PAUSE | IXGBE_TAF_ASM_PAUSE;
+>>  		break;
+>> +	case ixgbe_fc_full:
+>> +		/* Flow control (both Rx and Tx) is enabled by SW override. */
+>> +		reg |= IXGBE_PCS1GANA_SYM_PAUSE;
+>> +		reg &= ~IXGBE_PCS1GANA_ASM_PAUSE;
+>> +		if (hw->phy.media_type == ixgbe_media_type_backplane) {
+>> +			reg_bp |= IXGBE_AUTOC_SYM_PAUSE;
+>> +			reg_bp &= ~IXGBE_AUTOC_ASM_PAUSE;
+>> +		} else if (hw->phy.media_type == ixgbe_media_type_copper) {
+>> +			reg_cu |= IXGBE_TAF_SYM_PAUSE;
+>> +			reg_cu &= ~IXGBE_TAF_ASM_PAUSE;
+>> +		}
+>> +		break;
+> 
+> [Severity: Medium]
+> Should ixgbe_setup_fc_backplane_x550em_a() and ixgbe_setup_fc_x550em() in
+> drivers/net/ethernet/intel/ixgbe/ixgbe_x550.c also be updated for
+> ixgbe_fc_full?
+> 
+> Both callbacks still fall through from ixgbe_fc_rx_pause into ixgbe_fc_full
+> and advertise both symmetric and asymmetric pause in IXGBE_KRM_AN_CNTL_1.
+> On X550EM_a and X550EM_x backplane/KR adapters, full flow control remains
+> indistinguishable from rx-only pause on the wire and disagrees with what
+> ixgbe_get_link_ksettings() reports to ethtool.
 
-Hugo.
+Probably but I have no way of testing this :(
+
+better leave it out I guess ?
+
+Maxime
+
+> 
+
