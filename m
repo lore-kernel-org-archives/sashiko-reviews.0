@@ -1,63 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854296;
-	b=ltkADOaCoN5a9D9joBKZlEyz6HRkRg30SV386XVptNBKwiNgL5fuKKqzjjvYruwbCwIn
-	 xDP3QKG8JsLb6yLVZq6x8bCFwaDtMykiIAefyb9G78Y4TGck83uDTtB+bS6oAlWNr+dOy
-	 2ockgCDMXMq9l9mp4N1UN7KorO4KwdKuw23oFx6/CZUKXeO8+qR9YfxVcsLMvr9itpiFH
-	 l+leyFoJbT0yuuRaeElS1Z6Vn7Oy03ZXrUvMgURCq0QSRTSPDm5ePgrL7K0oJoNcYoua3
-	 GpjphNdYJBZe9krGyFUG0/G4zQig3BtLYHnWJWjhxM0OhCuO4UHzbxdNvxmHLpo017A==
+	t=1796854698;
+	b=vrWWUQPUkLay0mOcHZcHzOJtN4PqtTLg+9rxOqqs5eH9TFumyad6wy/Gtrt6rcvFunF+
+	 738haRiMx1XGtRMEZMOHgqMPEOn+bOfa+gubYtWIu6n2o4UV23iVHQv5QqemSayqheW7J
+	 x/M7OWS8Gchq5dojzCZFkO48d7gmYIRynTQ64NBPKtzjNiWOE3Ikf+TfqELs4R1HH2Go8
+	 QBkCnzXFKcHRH5AEuPwCnbe46V9b0GafiUOXRPBIaR0dahSCC+1bpxx7Qg3Ofl9Cc1tyk
+	 LJfL7oaZB+ncHxhWyuOYGntjLjYUb4BizhZRozl6hVrSYYqUJU9eqOxfOFUnKjREFGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854296;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-GND-Sasl:X-GND-State:
-	 X-GND-Score:X-GND-Cause;
-	bh=WWdWDBXASP9xaV+I4+tMlU9b6CITKmWdjxnTkLiyAMA=;
-	b=YJo5WJuVgN+H/Hb6yjGM8I2kkFtGZnGpUBMvmINia5BX+EBdYhmx7VZxZ6lIzYJLoC6+
-	 6Yv7LPCqijVrWYMA/efH6mSc7oP1vJFTqmqngdFRJvGShKgDX6nZrM4UBausKFLrudKVC
-	 /Dmdb4AnreYvzOaYYNMOIavycawd1NTMxdylweKY7KchsFDOdgujiBhwCXZLmBllI2o+o
-	 POyoyJwa1tY3Dj/Qik3x7osjcXK9XGppX5kA9mDuFlyOEUSjxFHJYjSo0hn+5kyJFzGRJ
-	 V0n6NBPbDrzoj359epP+pK0Tyk26w1a6MgRsd2MMWDS0tIIZoYA9+K8NtpXdkUW3n7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854698;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=SjrITBw9K5HMsEED2iCjCM49w31ZiQixyQShjQlOKM8=;
+	b=1f9Vn+5KyOkQjuI+tSOyDCc79FjtKwg5+fg8LwVpFKYA01jkRFccxziGCysBZKmnsaEY
+	 6lnTSiGL5bYDCcSoy2VmGzM9eukZ4lIjUTKtgSZ8Zez07seqwiJFPRsg1LYvUTqNFp7qe
+	 mgjcWAYTNc9SKUZbicE6pyK2OqleVxN3J7+cGOIav+BOx4ES6xNUi7DSD+AYbi6ZkVTGi
+	 Gxm9k9a2mxRcXZ+GcbTLQCvRbifQkzOqbthFVX0PYWjcIBnHrAKKaKiapcWJRq/F87Mds
+	 eCTqCP/Gggn5b/+d4pTc99OZUepk+LA0TQKGHclgnaTt1ZSpVoYFzLv829ghYW5KrDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a-marquet.fr;
-	spf=pass smtp.mailfrom=a-marquet.fr;
-	dkim=pass header.d=a-marquet.fr header.i=@a-marquet.fr header.a=rsa-sha256 header.s=gm1 header.b=WMZeA58j;
-	arc=none smtp.remote-ip=217.70.183.197
-Received: from relay5-d.mail.gandi.net (relay5-d.mail.gandi.net [217.70.183.197])
+	dmarc=pass header.from=szelinsky.de;
+	spf=pass smtp.mailfrom=szelinsky.de;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=N1ydBwG+;
+	arc=none smtp.remote-ip=85.214.127.56
+Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78801606A31A
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 22:11:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78801606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=a-marquet.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a-marquet.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4242606A329
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 22:18:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4242606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a-marquet.fr header.i=@a-marquet.fr header.a=rsa-sha256 header.s=gm1 header.b=WMZeA58j
-Received: by mail.gandi.net (Postfix) with ESMTPSA id 4E28F42B32;
-	Wed,  9 Dec 2026 22:11:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a-marquet.fr;
-	s=gm1; t=1796854287;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=N1ydBwG+
+Received: from localhost (localhost [127.0.0.1])
+	by szelinsky.de (Postfix) with ESMTP id 132BBE831AD;
+	Wed, 09 Dec 2026 23:18:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
+	s=mail; t=1796854696;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=WWdWDBXASP9xaV+I4+tMlU9b6CITKmWdjxnTkLiyAMA=;
-	b=WMZeA58jTb0cHp8yI49NgUFlRUHfTYgt+g8Iqx75tEPAw60NIyxoxhSR3PtCwaRq2vyjKt
-	GTLawOH6/A9xxEQ3enaa+WNRJmOcOebD774BPxl/0dEB1J7b6K5PTJ1tQizb1zzX2csVP7
-	URis2MMN8XeG2y8t+QlNiFbEvh1ef7ocR0J3JIlvFiOxoHUx6MatMUdMm3TSaLZ7cIg2pn
-	OZQhNfCWYcxyEf5mor5/k9S1PVB2ebI5LGVjw1ouS7IuMxigrOyouv/bx78+TS5Iq2RWLd
-	XAqhirx4UEnoqROwM6wLekZtwnu7o/BjNpgYVH7MY/2ogf5KQkxtKR354WZtwA==
-Date: Wed, 9 Dec 2026 23:11:23 +0100
-From: Alexandre Marquet <tb@a-marquet.fr>
+	bh=SjrITBw9K5HMsEED2iCjCM49w31ZiQixyQShjQlOKM8=;
+	b=N1ydBwG+SPm+++eyHwWcKM276CmuuhmaKBxd1SHNmzsdm0IVv1kH9v/7wGeSBMSGfgxZ/A
+	3oEi/W6/2Q0SyTLCbzQYvhHyoVQUeYoOvCl0nFTl9u1QfOacokAQX9MU82oTqaX27vTXOY
+	OtVcVoefG8XxX8quEjpCJohFdfIvNqfbEzRGd1toxQ7+jmCBG2ExCR6igx8ALXOmQYxlPT
+	R/Se5RwbnA+zGZV8BB3CBsw7CJOvemJ+IuwUQqrR+wYmVOfjoyVQrpR2XWH/qO46gTTHrJ
+	SxIw9IlHY6KqjdlS1qoEOnzUkRG/n9a/2xc5cwwSl/rW17GnoktrlIqRPsqsVQ==
+X-Virus-Scanned: Debian amavis at szelinsky.de
+Received: from szelinsky.de ([127.0.0.1])
+ by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
+ id 92Tn2oSqZJeX; Wed,  9 Dec 2026 23:18:16 +0100 (CET)
+Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
+	by szelinsky.de (Postfix) with ESMTPSA;
+	Wed, 09 Dec 2026 23:18:15 +0100 (CET)
+From: Carlo Szelinsky <github@szelinsky.de>
 To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v2 2/4] drm/exynos: exynos_dp: change poweron/off to
- encoder enable/disable
-Message-ID: <axnSC57jccI-6Hyu@laptop-218>
-References: <20261206-drm-misc-next-manta-auxbus-v2-0-390b739ce0db@a-marquet.fr>
- <20261206-drm-misc-next-manta-auxbus-v2-2-390b739ce0db@a-marquet.fr>
- <sashiko-outbox-252013@kernel.org>
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	Ross Cawston <ross@r-sc.ca>,
+	netdev@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v7 1/2] net: pse-pd: add devm_pse_poll_helper()
+Date: Wed,  9 Dec 2026 23:18:11 +0100
+Message-ID: <20261209221812.2048269-1-github@szelinsky.de>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-252452@kernel.org>
+References: <sashiko-outbox-252452@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -67,43 +86,24 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-252013@kernel.org>
-X-GND-Sasl: tb@a-marquet.fr
-X-GND-State: clean
-X-GND-Score: 0
-X-GND-Cause: dmFkZTGnaC4bSvZWIajRXSmLGUyo/zMhL198n1mgi7KqoNOLMJfitd6HcljywXqmKMe8S47Ruxq7H0r6YpRLZoaiH5mC39HQJAUXzYkKQHddBfo47FYZWyh8btWah9WewWQKwyuxJ455UmizPY/DwDyhjAaFg1cdTewghcgEuCTTW+Av5MPPRC1nCUOVNpcs239SuQVIm39WFNkAoJw4eSClccICE0dtsMFQqdj1Ph0Mn02xshCIlpYd3uMKFzeLbd1+zYaeiEsAem98NzxViL0vM17Msxh0+W1zxgj4Pfs8ozNIJTUFRXQ2kBqWt4pTYQy4CzVSeLcBpWgk+x24YL3xkzKDLB5g9OU6zPP8b00a7jGRQPfpPQBB2daxUaZnNzOfKja7jxJvpal0KoVJnXGYqK+caUEBmDM266Dve9vDCjVKkc9tePNMAfb7PJBigMqFgoa+k1Xeh5yHQAZwFC0BTJiR4TpF/ysYXd3Bd6InqUIdg4SLlUfKdlZr9v5Df2MCPTZjCpuzFQVoBvLfgJr55nUQJtGGI/cTF6Q2tMOGx/sHgwSYGYKrG4NTO/ggbLoxDHs+dAgIm1fz7K5OZ7rmSBVFtE5FssT1NWK99uF0B3qOKTG7RI0NhSQdtvhr4t6KqvQBmUt9uC6Gmr2joh7ef+5FEEQBt2V1qjmEdxgntjU8Xw
 
-Le Sat, Dec 05, 2026 at 11:57:41PM +0000, sashiko-bot@kernel.org a écrit :
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
+On Sun, 06 Dec 2026 13:38:21 +0000, sashiko-bot@kernel.org wrote:
+> Should devm_pse_poll_helper() be callable after
+> devm_pse_controller_register(), matching devm_pse_irq_helper()?
 
-It seems that all of that is covered in Marek Szyprowski's patch [1]:
+Both orders can work. With yours, the helper needs its own devm action
+to stop the poll. I keep this order: register starts the poll when all
+is set up, and unregister stops the IRQ, the poll and the LED work in
+one place, before it frees anything. Both drivers I will post use it
+this way.
 
-> - [Low] drm/exynos: exynos_dp: missing Fixes trailer for regression fix
+> Starting pse_poll_worker() inside pse_controller_register() also runs
+> before the driver can finish post-registration event configuration or
+> clear stale latches.
 
- - it includes:
-Fixes: 3424e3a4f844 ("drm: bridge: analogix/dp: split exynos dp driver to bridge directory")
-Fixes: 73f613908eb1 ("drm/bridge: analogix_dp: move platform and PHY power handling into runtime PM")
+A polled driver can set up its events and read the start state before
+register, or in setup_pi_matrix(). Both run before the first poll. It
+can also clear old events in its first map_event() call.
 
-> - [Low] drm/exynos: exynos_dp: inaccurate commit message failure site
->   and clock name
-
- - it better describes the failure and how it unfolds, and is more
- accurate on which clock is enabled (pipe clock);
-
-> - [Low] drm/exynos: exynos_dp: unused to_dp() macro left behind
-
- - it removes this macro.
-
-> [...]
-
-In view of all that, I would like to withdraw this patch proposal.
-
-[1] https://lore.kernel.org/all/20261119223843.3694307-1-m.szyprowski@samsung.com/
-
-Best regards,
---
-Alexandre Marquet.
+Carlo
