@@ -1,71 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796840268;
-	b=E7R0Ub5k9fcnDvOzghLwjN3vsQe+pnzvjGtuDn3RdSzW0M/iqXtzBcyC7SYTEKfvSRlP
-	 kPfkEZCsHRxOekjDNPIyoHSc4gIRYqE0ZdsekvJ/YX1t23djnlWH+D8zKUY9Jvo0ByAhv
-	 mOAJGsflSLql6qFYWUqjpx80vOohumyCcXuXiXwi6cZNn+OHy+WaJhI1dMF+gqgy3IK4V
-	 R9FQpsLZATFx0C9ENsy6T1aMjmXjp3Xr4UKD8IaBiJiq3EFabLLuIznImMZKOXFVrjHS1
-	 6r6dHgFvOEg3NlkSJWqScyjwsAuKSBY+/4cHWdDeRxH4MpGLX+I9g1OvE1OZ/ed4kyQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840268;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=EcmVLXbOnwmYxoRwB+VC4MyXRweVyJCvC2LVZ/IoEx8=;
-	b=3f8fDhE/HUpDjCFEu58SVMTgQzJCUYLsy/FvStatACezqgtrPCwPVYlkAjL3h8d2xk1V
-	 U0R2oYGzzB7JdSqHDAT35/eHtrJ+6JSMHIElkR4bvworW7WCqhtyxiLZi4KcFowInk52g
-	 5zZ85bNXQ/tCskxg23qjcbaX/Tykacc76G8G6uuD4eQwYVYSVq9vIdIx9hUh0N1C2yRKf
-	 BqN17mIu4oUrKJ7u86eAsf9vnkLI6+T2tTq3mdvvnw/3jmX7xPoGQwKfNkZsMuONJMydT
-	 jX9vtCyve8ItTFJZhipabH4Be7zwsatEW6QmslWXyc3vz7Ya1NaWLnNC2iyxSs5NRcQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZduNAWYW;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796840425;
+	b=CrCx71G/M+v/8ysZPmlKifEcvBbj+vlWLH4gGWaJpXIAKRvxZ7JK0BsucJ7a6Q7S0oe/
+	 SmQDFwqrwYk538xEDN5i/fSJDbse3ytLgRB1Z0G2yS1TYkXf4dgczuHfwk3Dy7P9bSElm
+	 /Ke5H/mBHt7scHycEof36xgW9PiRP9yMmaX/jVvDJ+yZuX4sUGqXwzpHUaH2OVd2wkEyQ
+	 hNSmOIr9XRlLRS28SB5/1WXfYwQxJuVjgy6i0f+fOdon+FBrOfhcXKGWANa+Js2Fkc1cN
+	 +AM+B0pegEG0uLAye4+wWHy2v72qcgz5YrJgjSmo3qjI9i9YHiCw2usCNk/qE/wHGoA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840425;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=GuuXKcMr+/8mUxFNbbUQGW2eybS4sIe/2iuRAsJyJhs=;
+	b=dl5ai8/x65ooOeehONTxKyDwt+RT8IL97PGFbeISCpB4PmmIlFywDjjLOZ5V6LdqjHNM
+	 /p38TTFWZFtdBvgQSCtrCI2uA6BFaWhRqQRdeJR7FiF+8ppYDwGBiintpCSWbjfufBVM7
+	 xOaMPPhwrUlCaHLxTieopd5zBV5MpmY+itJX3GKtwSNoudKfSrfK3+HiRBngOlXlDIfTV
+	 Vi4KE3JpZn8yFY6mNn0WE6sacMg2OEiF/TS8pyci4+Fd0OVggmmfpBDH88cw+cWpFS1vb
+	 G1Ts4+S1EYYVzIvxxWmrnJHjs+zhk+rTPYTFpt9ZG0xxxNi9FCczItAouzAEoKpcQxw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n7U485cf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFDA8606A31A
-	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 18:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFDA8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C5A606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed,  9 Dec 2026 18:20:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37C5A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZduNAWYW
-Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
-	by cmsmtp with ESMTPS
-	id bK8UxawQkyb4YbMEdx6WbP; Wed, 09 Dec 2026 18:17:47 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id bMEbxYjuYxnYNbMEcxrYPa; Wed, 09 Dec 2026 18:17:46 +0000
-X-Authority-Analysis: v=2.4 cv=UuVjN/wB c=1 sm=1 tr=0 ts=6b199b4a
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=wM3WAm_ECIvYFycARXcA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=EcmVLXbOnwmYxoRwB+VC4MyXRweVyJCvC2LVZ/IoEx8=; b=ZduNAWYWZ7FP
-	u5RPJvtWc4vsgHvKsN0cpsoWJZivlltHVBjTxTnY8ARacuMybmhi+jCkkWTFWCZO73fx91hQ8+J4x
-	QBoCJW9bS2nV8vr/EVPup+zjb28+wtBx+l0RtyUVLKrjmA3zJmVSICtcGeMSxuUVd9eiXS+OG4VLO
-	Rt0sWdEObU44aTMtBn3NWFuDZRjzAKaiylQUFRm77+C/FzasHjbY5FgKBDTy648tfE8bz5DJx7aAl
-	vg+xlVPR60JYjodqYj1cAPBlnQYUED/apfTAVGd214xFgLEhFcetppgaS1LIXhpYvyPcOrrf2nEUe
-	Q3wJgacMYkLZJiXUAM3A0g==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:35780)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xbMEb-00000000M4u-2fAL;
-	Wed, 09 Dec 2026 23:47:45 +0530
-Message-ID: <6633145c-56f5-421b-bb06-906ffed85673@roeck-us.net>
-Date: Wed, 9 Dec 2026 10:17:44 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n7U485cf
+Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-67ea52372f7so133918d50.1
+        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 10:20:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796840424; cv=none;
+        d=google.com; s=arc-20260327;
+        b=C3sZEP+NAbdMFyYM3zDdD7Br5qeyrR9G7fhmtSmzWFuxUmdRpjAvKuGyf2XUVD7QI8
+         uZCDhaOu1+RMYvc7iT4BqWGJXWg3UKW4hQnF43A/hdRLvQlhYzRS5T7Rsb4wpepJ2XNN
+         XuViPxoOwQlOSBqpRMb5WGBDgj/7JO6gtJ7vJhJRI03uQgm0N1qkAwUaMhPjtOQlV+Bg
+         bCo98uUlCO1XPJuUIRJgbAGFoSTleSK7CpZgqSyU6fj5+Eph9Ln5NwYDg7B6tfeW4C81
+         0shXg2I1UDgmzZ9z3GKMtQHOhitHk6+zxLt7T+UxLrsvt5wEqbsjyYz7MT67IrpNPln/
+         rkHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=GuuXKcMr+/8mUxFNbbUQGW2eybS4sIe/2iuRAsJyJhs=;
+        fh=ANUUZ29jJwC3/jqbyPu1XpxfoU796Ln+rNy54NtWt+g=;
+        b=bcjMcXmed99YVZ8ZBc44KBQty8XinWwnX2R06HxBMC+ok9W9Q3gbd2of5Z703frjZB
+         jy5JIjjCl59EjNji6UoDANlyWV5EBwg/JV1AM5zsAvzkvxPbm0Q3luV6nLFPAn9pH9I8
+         QIcCi3wx+PrSGNfsbWf4sZvBtWBmpYwJwAfl5UalFjYWal2CDOhfVzgBTEFY1sCfE6LD
+         UBDAvvQCrdxPg3yo+OC6lj1VKgam0vNKdqofrNtHwQd9OMXKS0n41uGonZ+YqF7opb8B
+         PweLl17ZWQLZxwl5pACb1ji0QwE/6H3kpaPjVOVDouJXOcD7mEKVmIzYRLF7ukLNa0CX
+         W3TA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796840424; x=1797445224; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GuuXKcMr+/8mUxFNbbUQGW2eybS4sIe/2iuRAsJyJhs=;
+        b=n7U485cfovczEX+u7OplQdGnOPO9QOTeboQnPFecsqqAuOibs/9KddMR+og9/NwqrE
+         8U+DabuOiguX8qMisnHdHjyh2rj89H8HbeE1RJjWxTemfkx6bD5t46DGnt65L7w8dDtV
+         lWYgJ8XKf0TDeRHcCk75XAs3Vhd7/MBFm3JcIFt7YlX2fDUMSyrTRvU5fRDat0Vg0TyN
+         c1yGRHj3xFXKGvjQtFvvYGUi7jLrDn6VkzIGRXOFYbFnYHSIDcXMqVGpnHO45XKaVhVp
+         ubAOo2rXq9F1LSNsDq53LpFgONvoHJ9eZRAAh8Z1ku/ygZYroel6iYhYHQTjLUo8+zve
+         ZmlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796840424; x=1797445224;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GuuXKcMr+/8mUxFNbbUQGW2eybS4sIe/2iuRAsJyJhs=;
+        b=Z54xjcgf2+D6JyyG/oh4sPe7vXTsZGFAw24OUIjHPLf7Bv76uNRm7TLuqJJLIACV72
+         3tbA8aJI07vRp8mJvyIM6KJrkBE62LBbmBrX23HmIpPEl26nuL+tc8RXOGgI2jc4Sdzy
+         3igaJ7S9RCrHbzqAl+h/dYx3r6AD95h7KjSHo8vph/hBmExFU4vByNjCoZf4r09a5ElT
+         ZOEXzem/nrOisFEWPoI0PihiZzqtMdFAtG6sxZkA6V6z2y283CQ8OQd1f7XTzqgoLB86
+         Drd/rcTpNLWHBCjxEznidJV6YSX+tQ33pGWVNHGdVdT7Wb1OKxuSrgWcQbE4ILnU77gX
+         qSFQ==
+X-Gm-Message-State: APuU4Z9sj+j3c4A3/LoRIU6lggjeXbh+owrh1djAeplnMNObM4s8CjVC
+	njV6PCLPhvM08+GN5fj3IWIaNaFCXDAJ9QwtYxuyFhRlWMxDNikBftWvaKzsc8pcrSKjd2hPzIq
+	Epj+D47XXwei7yZ+M5SRLhsQict3bnf6WaHPI
+X-Gm-Gg: AZFdTZcw3znnU7qx2aEalxItmm2pPZK0QYqsz14xeOyAIMfUhLjTxsoLEJQX/We6v7J
+	K/rOiIkPw8oxXw8qDn0KfY+53dUlHZySiXfw7EhyCTqWa0h7lqq3NgDUnBghZDnyrRSo9+QFfMJ
+	YtlzdZWn95CQiGagp/CKXkvqiZqk+16H0yruZjGyDw872BxYy1wQE3OwNdsXhbFxb+21P7H27tm
+	9dH7y0arPQmIPL0HpRlUVHLrpc3H0wtLTfpbfJL0WCMOQFwfEe90onO4h9Gf5qHEk9Vonc1zcem
+	j8Ww7BcOqvqZMZLSexFqjNk50hsy3ozgsL1reWur+/6eR3IzIxa1xyNrX4JmFYjZENEFLAPkqja
+	20MJc/xeS6y+h9BiDuAleKAlG/cBGVTCXrqNqHNFVwwaurL+MSnoKL47XuXbKe7Dh/Q==
+X-Received: by 2002:a05:690e:1189:b0:675:3507:46f7 with SMTP id
+ 956f58d0204a3-6803cb2fcfemr145125d50.30.1796840424099; Wed, 09 Dec 2026
+ 10:20:24 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -75,141 +103,92 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] hwmon: Add Razer PWM PC Fan Controller driver
-To: Victor Chernyakin <chernyakin.victor.j@outlook.com>,
- sashiko-bot@kernel.org
-Cc: linux-hwmon@vger.kernel.org, sashiko-reviews@lists.linux.dev,
- Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-References: <sashiko-outbox-259015@kernel.org>
- <SN1PR12MB2528BD6208DA401917D08CF7A5552@SN1PR12MB2528.namprd12.prod.outlook.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <SN1PR12MB2528BD6208DA401917D08CF7A5552@SN1PR12MB2528.namprd12.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xbMEb-00000000M4u-2fAL
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:35780
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 9
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfKoiLM93yQ8s0Z0WhmW1CYOokgeXDD2obzAaIyIev7lT8mnUgnNL3d/zHIQsSGQErJyvEhLSLFrATU0ZeQc4tuL2QmF0F67ujHFdzZRRc3jVB4JoxYCH
- S8pIfj2j/6Xcdy+99gqVapP8FOp50lAijan2UR55R2/JiMztmtp4Zb/84lHwLNELp/Cw3jZby53vVS6jQ5UuSqMsRMzrAQo0wc7SEJ0ksPODszlFplgtNaw1
+References: <20261209-slub-calculate-sizes-dead-return-v2-0-cb6b2be5e5db@gmail.com>
+ <20261209-slub-calculate-sizes-dead-return-v2-3-cb6b2be5e5db@gmail.com> <sashiko-outbox-259224@kernel.org>
+In-Reply-To: <sashiko-outbox-259224@kernel.org>
+From: Sang-Heon Jeon <ekffu200098@gmail.com>
+Date: Thu, 10 Dec 2026 03:20:12 +0900
+X-Gm-Features: Aa3M54qTVAEXyqTGwJUanrzKNGyPWNeAmwGP_UJep81VJQl4cAh5SjBWYV4quNI
+Message-ID: <CABFDxMEYr7P9-X719qrSr00yd==SwhsX3Sp90q1NhJEV4RKRWQ@mail.gmail.com>
+Subject: Re: [PATCH RESEND v2 3/4] mm/slub: copy only the requested size in kvrealloc()
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>, Harry Yoo <harry@kernel.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Christoph Lameter <cl@gentwo.org>, Danilo Krummrich <dakr@kernel.org>, 
+	David Rientjes <rientjes@google.com>, Hao Li <hao.li@linux.dev>, 
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>, linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/9/26 08:19, Victor Chernyakin wrote:
->>> +static void razer_pwm_remove(struct hid_device *hdev)
->>> +{
->>> +	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
->>> +
->>> +	hwmon_device_unregister(d->hwmon_dev);
->>> +	debugfs_remove_recursive(d->debugfs);
->>> +	hid_hw_power(hdev, PM_HINT_NORMAL);
->>> +	hid_hw_stop(hdev);
->>> +}
->>
->> [Severity: Medium]
->> Can dropping PM_HINT_FULLON before hid_hw_stop() cause a use-after-free on
->> usbhid's URBs?
->>
->> During HID driver unbind or module unload with USB runtime autosuspend
->> enabled, __device_release_driver() does not hold a runtime PM reference on
->> the parent USB interface.  Calling hid_hw_power(hdev, PM_HINT_NORMAL) drops
->> the interface usage count to zero and queues usb_runtime_suspend() on pm_wq.
->>
->> CPU0                              kworker (pm_wq)
->> razer_pwm_remove()
->>    hid_hw_power(..., PM_HINT_NORMAL)
->>      usb_autopm_put_interface()
->>                                    usb_runtime_suspend()
->>                                      ...
->>                                      hid_suspend()
->>    hid_hw_stop()
->>      usbhid_stop()
->>        usb_free_urb(usbhid->urbin)
->>                                        hid_cease_io()
->>                                          usb_kill_urb(usbhid->urbin)
->>                                            <-- use-after-free
->>        usbhid->urbin = NULL
->>
->> hid_suspend() calls hid_cease_io() without taking usbhid->mutex or checking
->> HID_STARTED, so usb_kill_urb() can access a struct urb that usbhid_stop() has
->> already freed before clearing the pointer, risking memory corruption or a
->> crash.
->>
->> Calling hid_hw_stop(hdev) before hid_hw_power(hdev, PM_HINT_NORMAL) keeps the
->> USB interface active until usbhid_stop() has freed and cleared the URB
->> pointers.
-> 
-> This initially seems plausible, but then isn't it a problem for almost
-> all USB HID drivers that call hid_hw_power(..., PM_HINT_NORMAL)?
-> This driver calls hid_hw_power(..., PM_HINT_FULLON) in probe() and
-> hid_hw_power(..., PM_HINT_NORMAL) in remove(), but is this any different
-> from the many drivers that make the same calls at the start and end of their
-> "write" routines? (e.g. appletb_kbd_set_mode() in hid-appletb-kbd.c)
-> It seems like for those drivers, a write followed by a device unload would
-> cause the same issue. I would expect the USB HID core to prevent this.
-> 
+2026=EB=85=84 12=EC=9B=94 10=EC=9D=BC (=EB=AA=A9) =EC=98=A4=EC=A0=84 2:02, =
+<sashiko-bot@kernel.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm/slub: kvrealloc_node_align_noprof() drops
+>   kasan_check_byte() guard
+> --
+>
+> commit 5f50febd27e53311ec4acf4542f11bb33db7b899
+> Author: Sang-Heon Jeon <ekffu200098@gmail.com>
+>
+> mm/slub: copy only the requested size in kvrealloc()
+>
+> This commit factors out realloc_orig_size() from __do_krealloc() and
+> uses it in kvrealloc_node_align_noprof() so the fallback path copies
+> only the requested size rather than ksize(p).
+>
+> > diff --git a/mm/slub.c b/mm/slub.c
+> > index 8e6e900fc39ba..187d43372d0c8 100644
+> > --- a/mm/slub.c
+> > +++ b/mm/slub.c
+>
+> [ ... ]
+>
+> > @@ -7272,10 +7284,10 @@ void *kvrealloc_node_align_noprof(const void *p=
+, DECL_TOKEN_PARAMS(size, token),
+> >               if (!n)
+> >                       return NULL;
+> >
+> > -             if (p) {
+> > +             if (!ZERO_OR_NULL_PTR(p)) {
+> >                       /* We already know that `p` is not a vmalloc addr=
+ess. */
+> >                       kasan_disable_current();
+> > -                     memcpy(n, kasan_reset_tag(p), min(size, ksize(p))=
+);
+> > +                     memcpy(n, kasan_reset_tag(p), min(size, realloc_o=
+rig_size(p, NULL)));
+> >                       kasan_enable_current();
+> >
+> >                       kfree(p);
+>
+> [Severity: Medium]
+> Does replacing ksize(p) with realloc_orig_size(p, NULL) drop the
+> kasan_check_byte(p) guard on this fallback path?
+>
+> When a caller passes a freed or invalid non-vmalloc pointer,
+> __do_krealloc() rejects it via !kasan_check_byte(p) and returns NULL.
+> kvrealloc_node_align_noprof() treats that as an allocation failure and
+> falls back to __kvmalloc_node_noprof(), which can reach this memcpy().
 
-Other similar drivers in drivers/hwmon/ don't implement calls to
-hid_hw_power(); they call hid_hw_open() and hid_hw_close() instead,
-which handles the hid_hw_power() calls. Would that be another option ?
+Right. I'd prefer kvrealloc() to return NULL in that case.
+26a5ca7a73be ("kasan, mm: fail krealloc on freed objects") explains
+why krealloc() returns NULL, and I don't see why kvrealloc() behaves
+differently. If so, should I make that change into a separate patch?
 
-Thanks,
-Guenter
+> Previously, ksize(p) checked !kasan_check_byte(p) and returned 0 even
+> under kasan_disable_current().  realloc_orig_size() omits that check,
+> so it now reads page and slab metadata and lets memcpy() copy freed or
+> out-of-bounds memory into n while KASAN checks are suppressed.
+>
+> Checking !ZERO_OR_NULL_PTR(p) && !kasan_check_byte(p) before falling
+> back to __kvmalloc_node_noprof() would avoid both the unguarded copy
+> and the fallback allocation and kfree(p).
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-slub-cal=
+culate-sizes-dead-return-v2-0-cb6b2be5e5db@gmail.com?part=3D3
 
+Best regards,
+Sang-Heon Jeon
