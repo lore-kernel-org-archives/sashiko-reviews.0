@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919536;
-	b=yKUGAHMYy7Q4NaA5S8CYTcVs1CWbZmaoCyHuN7eW5teuOmuDa6YLFNSTlFqaGRLv9pct
-	 jSNUsaNoBJEtLQ9Guj9Xjuprl8xo7VrIYEkqJKNyM1iGwfS31vAsUh3o+PxXluv7ZT4K+
-	 LER9CFjEGr3z2ZbY628jmwN5lgR7jfNGgOlmGVNLjyp2AnpdesyCQ/sSDJpC26ZyWu/1R
-	 09r14BmAvZeZpPsjmRnGEVQALOzAnaRfbx9qUyN5DfTLnGdgHVVuio8sGbWXUDG4PkNac
-	 vMfaliOvQOkCFlASYEkN2P7K3PtUOEjzTX23V/3BLAjX9j2sj72kR5Fwip/TjJd3ltw==
+	t=1796919832;
+	b=1nDtgfBhUFLDxvDPyes6JRmMlVufsuDeqMz0EzuaaueD7NgAbYZDVDYDGa4+M4RJmI2I
+	 O/eIXgY8cNY92eRYbj2aNocR4nq28wu3KiWPIqmml0/54lC1FL713/hMVSSIYV6X9dDFV
+	 9ZhFKHyMqX7czzl6X9mdPBiQsdYe1RpMrRgUN1x7knTHDgcBuP3bsAbodNlVDOpmvoJUX
+	 IgTjuWGG0RMMIL1xTVwjE5NTGX6kd9UE8U5j0q3XistNKRe0uNei5Crc8FZsuX/VedczW
+	 sSQZMOXvxjJ8UB7sx8epm8yEGrrJ3INYLga+BUfO0LB0u4TWxPBxYleWsP7hHqXvIqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919536;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Last-TLS-Session-Version;
-	bh=Moexxxpi4BDAZroXmIQ/7yh7bRZsQX3+h5Hlfss3R4k=;
-	b=2mBaqzPx82RHXX+1CnLqJwC5k+tLtbNqX/xcMDnhvaw4eSzGtfclBoyQbCEqjG9muLBg
-	 bvOFGhtuRCC2QsCtwUh0OC4N5otv2xRpY+gKj+/r64hRUY51HgtvlMlDrlZHIeHQZG7ai
-	 CvQay7gvasQyJ56Z0Ey3glFOOxIyQ6L2nt6mWpxwQAKJECrpUdZ4gNHyXWlBsZW1NCszK
-	 iYZxCPdrWPQ38XjyUlh8POq5PEYzilhqwx2xK5doBVEOx48uV7YBKSQwGLbD/64gjQLtD
-	 KxUFR0Rs11IyPkLDBfRoLNioItlSlhp1rJ+MZFyulWFKoqgBYBJDlNjXoCSC/+P+5BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919832;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=t7dQarNptav8dZzkw4VfVmXn0YlvEfUAMlbfM61bstE=;
+	b=QFB7yCMrPyCT1fPUGUEbqCeEhza0tLnEJYHmNvvlqgrzZJiXM2xbimI33kyub88aeRKt
+	 a7kx92Xg79WWQw2hzpD2UprqbCk+O/BDyUq5n/Usw+quc2fIrfy5uDmt4LGOzVGnUtnRZ
+	 ex8nkjqurcWOuq79z2QtX7IGmJzwiQOIjB4ILckQO8tlrjFdC+lbup9vw12jNeZchbyQa
+	 scnraeC1Ai7PmrDH2d/pkvt9N59MAeahN9SBKzTWwP788ZQ5ozGtjsfQfWHfsK7nBbB2i
+	 2fH4Si2BcCe2HB+d2BMUl2U3PKmeW5gm7rPJ3Nfm577Qz5F1/z4TAmIYHuq4Do5AyXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ijX5Sj00;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4A9606A338
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 16:18:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE4A9606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=aL2vWJZx;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 140A5606A31D;
+	Thu, 10 Dec 2026 16:23:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 140A5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ijX5Sj00
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id CC1C01A1A25;
-	Thu, 10 Dec 2026 16:18:53 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9FF0E60861;
-	Thu, 10 Dec 2026 16:18:53 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D5BC511ED1246;
-	Thu, 10 Dec 2026 17:18:43 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796919528; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Moexxxpi4BDAZroXmIQ/7yh7bRZsQX3+h5Hlfss3R4k=;
-	b=ijX5Sj005gKeD4pRrepBuevp3zlkjfiA+lbF+yGHlw+cyMOrDlueGUc/KZ56hGlhJJ/bwO
-	6FPs+0APXMgB+4gPub2PYYsyVpyN0WvnSVxJad7YnNgthXgJ05fxXJDU8ZnvzRihHiQekS
-	aGXI7st16sklG38v9SQQS9I2lixxLFS7juRky/Buw9CTmukjCkQIuxdVO4Ed5ehZnkTIVf
-	2iu8gEavWhFcVvj43AO4HjtV3JYtw/Tw+yNprOK4nvYs4AkLZPjavdO6BOzkwwiHptsLBh
-	fHC+mONSliOcIf9zs1RK2IhLyn5o6XsmyMTirzDvs6HUEhFag+Qo2mkQL1Sa3Q==
-Message-ID: <3884399f7311a308f861f66a920bc0e44b52b640.camel@bootlin.com>
-Subject: Re: [PATCH v3] mtd: spi-nor: Ignore octal PP bits on < JESD216C
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: sashiko-reviews@lists.linux.dev, Pratyush Yadav <pratyush@kernel.org>, 
- Michael Walle <mwalle@kernel.org>, Takahiro Kuwano
- <takahiro.kuwano@infineon.com>, Miquel Raynal	 <miquel.raynal@bootlin.com>,
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
-Cc: Nuno =?ISO-8859-1?Q?S=E1?= <nuno.sa@analog.com>, 
-	linux-mtd@lists.infradead.org, Thomas Petazzoni
- <thomas.petazzoni@bootlin.com>, 	gregory.clement@bootlin.com,
- maxime.chevallier@bootlin.com, 	thomas.richard@bootlin.com, Cheng Ming Lin
- <linchengming884@gmail.com>
-Date: Thu, 10 Dec 2026 17:18:40 +0100
-In-Reply-To: <sashiko-outbox-260820@kernel.org>
-References: <20261210102250.53510-1-paul.cercueil@bootlin.com>
-	 <sashiko-outbox-260820@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=aL2vWJZx
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6B4271476;
+	Thu, 10 Dec 2026 08:23:47 -0800 (PST)
+Received: from [10.0.130.28] (Suzukis-MBP.cambridge.arm.com [10.0.130.28])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 475323F632;
+	Thu, 10 Dec 2026 08:23:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796919830; bh=Puz7oXpkUZxpb+GUNvMlyYxGO7/cUzm30akpv5cIgt8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=aL2vWJZx8Vj+6/XddZbvM3laT+AzJv16RX59aTCUDj6tPg/3BVdoZR64cA6qHKh49
+	 1afEK3kwrnVDtsZ78O/A+3y2nsxYBut8Lx1w9ikI23MKvGXWfNDttwrBudaoPCegGn
+	 dRZtB2xZA9tQb2NYw6jx7LJrq49aqcqyTOUKubG8=
+Message-ID: <594f56be-f565-49b6-adc1-c73e0b53afde@arm.com>
+Date: Thu, 10 Dec 2026 16:23:47 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -79,55 +53,98 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 08/11] KVM: arm64: CCA: Advertise private memory
+ support for Realms
+Content-Language: en-GB
+To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
+ kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-9-steven.price@arm.com>
+ <sashiko-outbox-260906@kernel.org>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <sashiko-outbox-260906@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Sashiko,
-
-[...]
-
+On 10/12/2026 11:26, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] KVM: arm64: gmem_in_place_conversion bypasses non-Realm gmem
+>    guards
+> --
+> 
+> commit f07cf83458fcfcf458b5d19733e6cbdd6946cbb8
+> Author: Steven Price <steven.price@arm.com>
+> 
+> KVM: arm64: CCA: Advertise private memory support for Realms
+> 
+> This commit defines kvm_arch_has_private_mem() for arm64 to return true
+> for Realm VMs, which also enables gmem_in_place_conversion in generic
+> KVM.
+> 
+>> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+>> index 3ddeddfacd062..55673d08e3ebc 100644
+>> --- a/arch/arm64/include/asm/kvm_host.h
+>> +++ b/arch/arm64/include/asm/kvm_host.h
+>> @@ -1607,6 +1607,8 @@ struct kvm *kvm_arch_alloc_vm(void);
+>>   
+>>   #define kvm_vm_is_realm(kvm)		((kvm)->arch.vm_flavor == VM_REALM)
+>>   
+>> +#define kvm_arch_has_private_mem(kvm) kvm_vm_is_realm(kvm)
+>> +
+>>   #define kvm_has_mte(kvm)					\
+>>   	(system_supports_mte() &&				\
+>>   	 test_bit(KVM_ARCH_FLAG_MTE_ENABLED, &(kvm)->arch.flags))
+> 
 > [Severity: Medium]
-> Does checking sfdp_header->minor < SFDP_JESD216C_MINOR silently drop octa=
-l
-> page program support on JESD216C and JESD216D flashes?
->=20
-> Under JESD216, the top-level SFDP header minor revision stayed at 0x06
-> through JESD216C and JESD216D because the top-level header format did not
-> change.=C2=A0 Only the BFPT parameter header minor revision was bumped to=
- 0x07
-> (with its length extended from 16 to 20 DWORDs).
->=20
-> Spec-compliant JESD216C/D octal flashes such as the ISSI IS25WX01G report
-> sfdp_header->minor =3D=3D 0x06, so 6 < 7 evaluates true and skips the 1-1=
--8 and
-> 1-8-8 page program bits, regressing commit 68d7115d77a8 ("mtd: spi-nor: s=
-fdp:
-> get the 1-1-8 and 1-8-8 page programs from 4BAIT").
->=20
-> Gating on the selected bfpt_header from spi_nor_parse_sfdp() instead (via
-> bfpt_header->minor < SFDP_JESD216C_MINOR or bfpt_header->length <=3D
-> BFPT_DWORD_MAX_JESD216B, as spi_nor_parse_bfpt() does) would handle
-> JESD216C/D devices.
+> Does enabling gmem_in_place_conversion bypass the non-Realm guest_memfd
+> guard and let non-Realm VMs map private guest_memfd pages?
+> 
+> Defining kvm_arch_has_private_mem() sets gmem_in_place_conversion to true,
+> so kvm_gmem_prepare_memory_region() marks every guest_memfd slot
+> KVM_MEMSLOT_GMEM_ONLY.  The !kvm_memslot_is_gmem_only(new) guard in
+> kvm_arch_prepare_memory_region() then becomes dead code.
+> 
+> Binding a non-mappable, private-by-default guest_memfd (flags == 0) now
+> succeeds on non-Realm VMs instead of returning -EINVAL.
 
-This is BS.
+OK, but we established that (which you seconded here [0]), that this is
+a userspace issue with in-place conversion support.
 
-The minor revision in the SFDP table maps 1:1 to a JESD216 standard. A mino=
-r
-value of 0x6 means JESD216B.
+[0] https://lore.kernel.org/all/sashiko-outbox-229096@kernel.org
 
-So if a chip reports a minor of 0x6, it is not spec-compliant with JESD216C=
-,
-because the JESD216C standard mandates a minor value of 0x7.
 
-Therefore a "spec-compliant JESD216C/D with sfdp_header->minor =3D=3D 0x06"=
- is not a
-thing.
+> 
+> Because gmem_abort() and kvm_translate_vncr() call kvm_gmem_get_pfn()
+> without checking kvm_is_private_gfn(), non-Realm VMs silently map
+> KVM_MEMORY_ATTRIBUTE_PRIVATE pages instead of exiting with
+> KVM_EXIT_MEMORY_FAULT, contrary to the commit message.
 
-I believe your circuits are overheating, because the ISSI IS25WX01G is a
-JESD216E chip with a minor value of 0x09.
+Given none of the other VMs has private memory support, the GMEM
+attribute doesn't really matter. i.e., the attribute is simply a
+property of the Guest memfd and it only affects the VMM-Gmemfd
+interface.
 
-Besides, asking me to handle it through the BFPT table is just dissing your=
- own
-review on the v1.
 
-Cheers,
--Paul
+> 
+> For VM_PROTECTED_PKVM, binding a flags == 0 guest_memfd also succeeds
+> even though protected_pkvm_mem_abort() ignores guest_memfd and pins
+> userspace_addr instead.
+ >
+> Rejecting non-mappable guest_memfd slots for non-Realm VMs in
+> kvm_arch_prepare_memory_region() and checking kvm_is_private_gfn() in the
+
+Like we have established already, there is no non-mappable gmem with
+inplace conversion.
+
+> non-Realm gmem fault paths would preserve the non-Realm restrictions.
+
+May be this is a reasonable thing to do. Exit to the VMM if the
+kvm_gmem_is_private_gfn() and !kvm_arch_has_private_mem().
+
+Cheers
+Suzuki
+
+
