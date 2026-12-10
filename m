@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898068;
-	b=eVYvA6Lgc87/w0u0VmnXsJIcu1n2hI2tF32+hJP9V2bCQLFQU5hGZpTsAoaZyonCM9tI
-	 ONixizRBRG21TgXwoisv6SW+35wxsv/phQSu/L2CaH0ODDGsyipahN215rASEbG17k9dH
-	 +cUHntkxQigAHWXguT4tbE6qtflNx0Wd9FhsfqhqHYPoUDisENX9yJSJq6U+evWWOn0o+
-	 HEh/xg4FzQtepBpyLluf6a7fLUDrU6g7JdewIW+8mKBieX4sYkHoionM/uSloJiApayTp
-	 fW3o3wYIBwroh2EUx0DLeJgdc3DwKuBJi93hbZgGnvOGVAOOODySE7iH+C00bEeemCQ==
+	t=1796898069;
+	b=l349m7bzHKEvWeH4YAyOq9rmXTOKQzoQIzpWa4sVg3wADCRc94zB5yBflPK01CEbKhdX
+	 PFs6ayJGR+qssIx4DPeqCi713AjGAFzPlqYgUSW4AsnQAFCisCd2pKlJGbUyLVrlU48gG
+	 iv72EeR4GCkUQXBvwAIRm7ELvR5GLNiKKfl2dvL3FP+69vhyCpbR47JjJfQJ7B5+tV7eh
+	 KfCN0wyxejvcO6hN2LWA0OB5f+B2GrRRj7iIfH1BxBiNSghJA531gfseOdkXRmIV4alWT
+	 1v4uc874iuFQJK/Ouh+5sqyKSJ6VlpOTJ7x8oGOoYxWO3TxgsSvlx+RxiCUAFltBRIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898069;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=yL7iBqhVyg/q6y3vZP8RLxh6RA1o6jb+c5E4FnaPsN0=;
-	b=lRRxL8EhnF+iqTc5+uCRKr0Irh7Dqg8QhUrPsLeeEoUWflfDdgiJl0xRCd5Lms+snhZx
-	 Hu0Lcyi5OYqemGiYc//9byhY2jVd3Jx3OrR9PLckK/zNqmKAPkdOPUbyVxZZDL19eYLaf
-	 MBypUN4ASlpsDa6LgqXiQJs1ccMW3wK+In9granU611wNql+GHfbNCyR4TWyXIXtiHA53
-	 veiwI92IGqlKgV2UcdMEktMW3TPHAiAyfDECno007oDVUEeAjgSfXTFU72Wp/wYG+J3Xv
-	 CcQE3OTk7s9Q027DMcPYvY7ehDR7uoIsR4tITDoRbqglswxvfO/C9tRpTv4fLu+luvA==
+	bh=ZXsFyrRdPJPRPqXpK7sGZpdmeZwH86CpiEZOr9Qji4E=;
+	b=S6nj3oUOgtLdYGW645jlxcExHR7eVHLJvYWMWEEtjvBj+OiJKbcjr16XRNr6mi668i28
+	 5aMBymoXU4ngqsu3VxKSY3NSJYZvAdaSs3kyrOwOjfi+r0gTAyO+sjk8+OKkpRY1Rrggg
+	 wfJrnVw4Hx5MKuq6Jw+mL03/tlS27gGSUFPbqg375ajAa2s70kKt21RdYmcDl0J+M/IAr
+	 ZfDTotA73ckoDABJwtMazYsckiXDSIXU9MWSZYhz1sYUze+w5ItcdHoiYBAHL9X0v4rMq
+	 op/WTS4kexaUOLbfFnSk/pACm6l/UAmgpwKFKuASdjvbpYJ+Skv9XgnipXA5ux24lHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OHuwJwbG;
-	arc=none smtp.remote-ip=209.85.221.69
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DhGRaEnS;
+	arc=none smtp.remote-ip=209.85.208.72
+Received: from mail-ed1-f72.google.com (mail-ed1-f72.google.com [209.85.208.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ECFE606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 10:21:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ECFE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 570C9606A329
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 10:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 570C9606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OHuwJwbG
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4dddb4066baso520957f8f.0
-        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 02:21:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DhGRaEnS
+Received: by mail-ed1-f72.google.com with SMTP id 4fb4d7f45d1cf-6bb067d094fso949830a12.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 02:21:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796898067; x=1797502867; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1796898068; x=1797502868; darn=lists.linux.dev;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yL7iBqhVyg/q6y3vZP8RLxh6RA1o6jb+c5E4FnaPsN0=;
-        b=OHuwJwbGBXSbaRn2s9YDf86eRGMo3HlSO/6+H8oamlvC3amnsxGA3np1XHsfreBlFG
-         WqbgtQ6emM1wfq/d2YGM6f6LAlmZcFPYg+HVCcrQJs4P9SnSjtqKkWtalmYhlgqzls+d
-         haeIYOumXqrQgcZgU5a1ytV9Tt8K6ttBrrngmW48+H6nOvzq+twEQ1PEKJeDKnxzISme
-         G1w9vmLdlk17BWFWEbDZbHjee+qHYMHyINl0JezERnYSo0cfsD57P2lMuaUiGE3yAHnO
-         hZX15XL2rYiUqxZJYqvc2mB2i1FOOO3ICYUYcy3IgwoAVHWvbUp9nvumdMO49dZHCv/j
-         7aLw==
+        bh=ZXsFyrRdPJPRPqXpK7sGZpdmeZwH86CpiEZOr9Qji4E=;
+        b=DhGRaEnSLNv6Zy5hFFxAUFqqlBsBluWNlfnD9NPq9MdWCmVFo6wQFmoLrKKg703Fxx
+         RgUYIJ4e+xKYBY7mYypEzuvkMfljcK2IVD/A/n8+kAOmj1f2fOOR6G0fYLQbMlSlPvD5
+         4TTpDK1PiYZeDC3GWHGi4T2hcNw+glkmzfs0+ZBVGPHvnlLiHkT6ZKw9UKn83HdZBROH
+         XH94irzu/cRZ4vo1pO7fY5t1KEA/Q4x8O6rZTgKMBv1yoWLhss5GSYPSLVzp4mUnpLy6
+         QZLDOuZS/bzpDfMKQlKc8/dyYb/YQ46tDZV8iqfTt3lQBG8lYL7Jzp7K7CQtnptBxIYv
+         Yz4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898067; x=1797502867;
+        d=1e100.net; s=20260707; t=1796898068; x=1797502868;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yL7iBqhVyg/q6y3vZP8RLxh6RA1o6jb+c5E4FnaPsN0=;
-        b=rDCqijfez5UaMrX8+vZUmbMq+RbKn4EDgj+dCCmtYfHTgKGA8rrfQ2kizV2PXoyHgH
-         FANyHqXckqBpxE6QB6BekmYNaDDSUtZeJWLHesAcgoNN8ahcDDJRaGH0IVt37WFfA9oc
-         6T6OFIL8NERC958QnAypZ2AlNQig4RgSWpaAVDnlmn4JIsX2ev1IqEBdHZ913VOuQdB8
-         uKY6yq3FEhL+x6xSqcXuKmRm6H5kn5ydGNkfR6ZccouAzNLOPyps1gyzTxPwY/F/Jzvi
-         YjaR3GpS36ln9OgPh8SMECk/9mSAgZwMIp+IpggqnRTn4adHNmqZhQGJ/zwZPyJTn6fP
-         JewA==
-X-Gm-Message-State: AB4q+uE9j4I+arktiW0a4ErEFUT1qhXC0DUq8aMXwrZk+EEhKe8/LzoJ
-	CNtvURbfkznVFDEauR/ZvdZc/W+g1e2EkfljLSbj96gJvCbku2se0IukNgaG4ONL5SnKh1daXx7
-	gdoGEbnILXth2b+1GXtjKKrGZqwNM30V/SNIMyE4jr6qLWuFoMjg7EymM0Qhckn2EG6sgujXAf1
-	KzpRPibPfqXUOjNR34D7RXbHBz+ca6m8ryiI4EYNgz2OaTOhGgmtzWQofBa5M=
-X-Received: from wroi11.prod.google.com ([2002:adf:f30b:0:b0:495:fb6d:33f2])
+        bh=ZXsFyrRdPJPRPqXpK7sGZpdmeZwH86CpiEZOr9Qji4E=;
+        b=ueui3QeSy8sFuDUybYhNFyGJHxzuogwLJ5QCcyIhnY+rViHq0a9yEwHMMc7U51wBPH
+         LX5nbKBNAtaRknenKkK7Q8Vmz0qiIsCqwL77krqifivlMYfjr9rZ9Kfj+01vGmFdp914
+         IJc9PvOGt6GAT/DQhY8Qie30jef3FH+XgGefCIRmK3RyMibh3cScOyg/EqlvkmVvoWxN
+         yw0g5e0kexvb9IjTeUPMPPVhtkeV2N36kDh1GrldAhkNlT2QwrJaV5k07+gnlcfDHjIE
+         zrEh65jZXUgEXRua8klZ1djOTR6AzUfPLef8rnqbfUHHICreN1u02CWuUTWOjvaMBJtN
+         Qakg==
+X-Gm-Message-State: AB4q+uFCAMG79CmquPddVwLEDJ/CtjK6ukiY43YwYDGmvWABLPjTt2J+
+	30Cc9GD0dRa2R3MAHXm62Uzg8kvotcCBF/+Uqcr29MIzCPZDzcYCRYuvfynqT+lUacwHbN4Jyf4
+	gMoafPbBMA4RVuwtmkSK+CYYZhceLD2STTmP2kMukTwXNNxN8AP2HKSobcrgdoZ43GQVrVLBc9R
+	K8EobSBSP8fmKE7Vbk4XkFEJcUHxnJwKBlQ29QT0iCOvstC1VqMSSYATG/NHg=
+X-Received: from educ21.prod.google.com ([2002:a05:6402:1015:b0:6b9:36d1:45de])
  (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:4558:b0:48a:f4d4:e1f3 with SMTP id ffacd0b85a97d-4e1b93091bcmr2435677f8f.13.1796898066461;
- Thu, 10 Dec 2026 02:21:06 -0800 (PST)
-Date: Thu, 10 Dec 2026 10:21:04 +0000
-In-Reply-To: <sashiko-outbox-259318@kernel.org>
+ 2002:aa7:cd89:0:b0:6a9:8863:ada4 with SMTP id 4fb4d7f45d1cf-6bfd8af3153mr973741a12.3.1796898067522;
+ Thu, 10 Dec 2026 02:21:07 -0800 (PST)
+Date: Thu, 10 Dec 2026 10:21:05 +0000
+In-Reply-To: <sashiko-outbox-259334@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -78,29 +78,28 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-References: <20261209164840.1867875-1-jpiecuch@google.com> <20261209164840.1867875-4-jpiecuch@google.com>
- <sashiko-outbox-259318@kernel.org>
+References: <20261209164840.1867875-1-jpiecuch@google.com> <20261209164840.1867875-6-jpiecuch@google.com>
+ <sashiko-outbox-259334@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210102059.1814923-1-jpiecuch@google.com>
-Subject: Re: [RFC PATCH v2 3/5] sched_ext: Reenqueue IMMED tasks left behind
- by core-sched cookie matching
+Message-ID: <20261210102059.1814923-2-jpiecuch@google.com>
+Subject: Re: [RFC PATCH v2 5/5] selftests/sched_ext: Add immed_strand test
 From: Kuba Piecuch <jpiecuch@google.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: sched-ext@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 09 Dec 2026 17:51, sashiko-bot@kernel.org wrote:
-> dispatch_one() then sees local_dsq.nr == 1 and __scx_settle_pick() skips
-> it with core scheduling off, leaving the IMMED task waiting for prev's
-> slice (or until the watchdog aborts the BPF scheduler on SCX_SLICE_INF).
+On Wed, 09 Dec 2026 18:12, sashiko-bot@kernel.org wrote:
+> In run(), both the tracepoint and struct_ops bpf_links are attached before
+> fork_task() spawns the SCHED_FIFO spinner (rt_hog_spec), which loops forever
+> when period_us is 0.  If the parent is killed abnormally, the orphaned child
+> keeps spinning on sib_cpu while holding the inherited bpf_link references.
 >
-> Checking rq->scx.nr_immed && (verdict == SCX_DSP_PREV ||
-> rq->scx.local_dsq.nr > 1) in dispatch_one() would cover this without
-> adding a spurious irq_work self-IPI in __scx_settle_pick().
+> Because immed_strand_ops uses SCX_OPS_SWITCH_PARTIAL, once no SCHED_EXT
+> tasks remain the watchdog will not eject the scheduler, leaving it attached
+> and blocking subsequent sched_ext tests until the orphan is killed manually.
+>
+> Calling prctl(PR_SET_PDEATHSIG, SIGKILL) followed by a getppid() check right
+> after fork() would ensure the child exits and releases the inherited
+> descriptors if the parent terminates unexpectedly.
 
-This is already fixed on sched_ext/for-7.4-fixes by commit 5173b2965834
-("sched_ext: Fix a lone IMMED task waiting behind a kept prev"), which
-adds verdict == SCX_DSP_PREV to that dispatch_one() check. As noted in the
-cover letter, this series is based on sched_ext/for-7.5, which doesn't
-have for-7.4-fixes merged yet. Once for-7.4-fixes is merged, this case is
-covered without any change to patch 3.
+Valid finding, will address this in v3.
