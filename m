@@ -1,69 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796920070;
-	b=DFFo2iQsom9nyEWrFCr/d4OvEXnFngByedJSu4uL35Edjay7uAU1zp+bW8jxCFyKNxB7
-	 Va6nKBWdjzGUeYKXpMbRCuZGep3U10Qy7GqHzmHDoroJPN1ZZCqVQCUBETgMax04Oq+fk
-	 gA40sHEpRlkx8bjM8fq7Bv1FruxTIWvLIMFKERim6Zv8KQAurh+YEOrjTQJHfhfHL8c1o
-	 OuJqhor/nNo3SB08zYjAVH4py3vMzvLfBepw3siNww7pnv91hQiCcL6dKxs+aRL228+NH
-	 fi9IeRktsEsfPCKF2fIWpqUC1flL6oSY0RvlEWFdpQh6DQQQE3tTbV7COAF77nQbJUg==
+	t=1796921365;
+	b=dZSCI0DwRU82J6G6109qy0HfZMd35DgMuZT7GnWV6hm0kqBx0uFI2GZKxd0gnShORLjs
+	 KzP4/ckW2qExB9EdUaAz3U2OXiKr3nxjqc1SsONdLIEn/ZwJOJxPwNOD+xDhfo7FkuH1p
+	 uQMzDd0ULLFND8/FJw9V1Usuv+7hxlmCSB1z2KViqDLqwgUeeEYWbsSSeWP/1FIHjwrYO
+	 0OYNdQeV2h717m6sc/B0Mjn5BLG0uqusysWccDaWhQzqmuUyNKAX9Eu6VrTqz4aIjhJHq
+	 CYzFa8KjiqDZL2RGKmSHO7+EHV1DmCHYWHUF4gAh66Dy9nezkw0Z6YqNstoMnBMLH6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921365;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=s6k8OKonJCrw/RHSTaSJ9v12ymw1y1/DYdEl0TSHnAI=;
-	b=06HPKYRHwwe56rWtSeLmCxKtPFvU0jmf6rnDykCzYijuJrLkKxFHN1eD2MgcBdaqAadO
-	 Wxo2KcP3cMBXKvVTcQFB3hMIKvzy5HO8sjAhoRihlOo1nMO2merbFAFbU/1tq1NIoeuao
-	 bwu1y0Oa6hubhLhQt8BimwPT8UtFAQelPTqoxFyd3G07oSxjK8daW9K83MsCRyjQq6k0n
-	 VZ4wtVK6OtG9Baw2vhfgrlUMNGNO6jXvzFWr6riQDckZ1xzE8W0GEinlbN3Gbe8unLAw2
-	 1KMUik+MubaeCA8EP6AhipJpWQBWZBB8BtkcZeSko6IzLVYb0ZP7q3qZgrK4RBFsgEg==
+	bh=l0ij4RIXpVvqF14Ia9LAPwe/CzeqXZK/G21oT0ZibyU=;
+	b=rPnWrUli1zVDtgvAHCixgy5EqQQ3X3zpZ0Y9mTbHchLtrn4qqlEnYf1H9w4iUiIUKvKo
+	 npPG9AfYcjyefZ51JhUiJTSL18wr60vl3OurjyYtXO07GDUVCVrlhNThciAdD0Ptf7zeP
+	 CIiEKiENnw8DVb5HuyySihWMaFC8eZ7Hz6zh7MY/JP8z0GeHbjA6a7xMZfiQNBmAdHaVh
+	 yfY9jezdHZWtlwVIxvvsG8zg2ZhhryIWyBVE2/YpLqPvp9KEpmSPZXzbHzOtC86P62PhT
+	 fifv24XgiLPADo2Xi54nEdRRwDWq5MpoM7kIUHeyw17fsceinXLS3VFxMqU4yleBF5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tinpp1Wx;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YkwpFwo8;
 	arc=none smtp.remote-ip=185.171.202.116
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F173F606A335
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 16:27:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F173F606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B9B606A325
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 16:49:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73B9B606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tinpp1Wx
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YkwpFwo8
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E0292C026DF;
-	Thu, 10 Dec 2026 16:28:01 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 2B8A0C026F0
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 16:49:38 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2D95160861;
-	Thu, 10 Dec 2026 16:27:47 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 28D4211ED12CB;
-	Thu, 10 Dec 2026 17:27:43 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7E72A60861;
+	Thu, 10 Dec 2026 16:49:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B795611ED12B8;
+	Thu, 10 Dec 2026 17:49:15 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796920066; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796921358; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=s6k8OKonJCrw/RHSTaSJ9v12ymw1y1/DYdEl0TSHnAI=;
-	b=tinpp1WxV3b0uPVaJ6pmwp40QwyH97ontPuH2FSFD2uaCOWQTKkK1bJvOApDUgQpWxYijY
-	QA0eKDHmraoW13NFfNdDpezYOECCRLnJppOkLponE4e74BD4gC5V1GwdVlnkoZxJfLTU9W
-	ywR0RCn7f4ENlZK42PC6x82B7Tx/5RSt/2Pu3+k+Q4jdMBK+cwlmPEvsGgElKt/OJDuzkb
-	gZV4oP/NM7E4AuwdXTW13W2DonOfXPs7cnday1RMjx7TmI927t/7/UNOIbrBc2DE3RpuBK
-	AIhOgtyDIfBcrOdTRWNaGUxBTTQcyzHSsHAlEf8b0BWlC16cqdXlMwzyQLr2Ww==
+	bh=l0ij4RIXpVvqF14Ia9LAPwe/CzeqXZK/G21oT0ZibyU=;
+	b=YkwpFwo82Od33a/TtavYqH53oHHxad0kgIO5OsbQuw+jHxWze+XvRXuRSdkEd2sMxcozq6
+	CkQaRuvHQ6WgciSRfXGgcMAf9P4BTe5wvEgNBx1XD1Vc4qV/K6K5qShZqC606b+fUFOG6J
+	fFGupW6AOxcpzB5S792c44rzHhNVsS88JeDLvmmwAn5z5XF8qJg2K+L1Qk/Mkz9EerFup8
+	nK1BwtvIsjLbjmN1FKm0j8WEgAb5k7aV6LK+/N+Gr6WyxAdO+vCvjLpbLwyV63XZAyR66I
+	CLV6nbAZPSU3Qc3/RRjgCvkvGxLEVzvQarCri1Kz7M1N6mpdnxeTDI6ftV/wuA==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
  vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
 Subject:
- Re: [PATCH v3 06/21] phy: cadence-torrent: replace regmap with readw/writew
-Date: Thu, 10 Dec 2026 17:27:43 +0100
-Message-ID: <RuOfNt4sQgCv-otUw43b0Q@bootlin.com>
-In-Reply-To: <sashiko-outbox-261565@kernel.org>
+ Re: [PATCH v3 09/21] phy: cadence-torrent: use link lane count and mlane for
+ DP config
+Date: Thu, 10 Dec 2026 17:49:14 +0100
+Message-ID: <dkdgHliiQ6uHCFdD_hp-4w@bootlin.com>
+In-Reply-To: <sashiko-outbox-261626@kernel.org>
 References:
  <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-6-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261565@kernel.org>
+ <20261210-phy-cadence-torrent-ng-v3-9-2ccdd4be45dd@bootlin.com>
+ <sashiko-outbox-261626@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,132 +78,92 @@ Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Thursday, December 10, 2026 at 5:12=E2=80=AFPM, sashiko-bot@kernel.org w=
+On Thursday, December 10, 2026 at 5:40=E2=80=AFPM, sashiko-bot@kernel.org w=
 rote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] phy: cadence-torrent: dev_dbg() in tp_reg_read() floods polling
->   loops
-> - [Low] phy: cadence-torrent: commit message contradicts polling and
->   dev_dbg diff
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] phy: cadence-torrent: unlocked num_lanes read in
+>   cdns_torrent_phy_probe()
 > --
 >=20
-> commit 22cb993df8fa38a0ef873243534a1dcd32d2d435
+> commit 65157df11dfad0b222469fa6a4bd77da08644b89
 > Author: Benjamin Robin <benjamin.robin@bootlin.com>
 >=20
-> phy: cadence-torrent: replace regmap with readw/writew
+> phy: cadence-torrent: use link lane count and mlane for DP config
 >=20
-> This commit replaces the regmap and regmap_field register access layer in
-> the Cadence Torrent PHY driver with direct readw/writew and readl/writel
-> helpers, adds per-access dev_dbg() tracing, and embeds the refclk structs
-> in struct tp_data.
->=20
-> > use readl()/writel() for the 32-bit DisplayPort registers. Regmap-based
-> > polling (regmap_field_read_poll_timeout) is replaced by
-> > readl_poll_timeout().
-> >
-> > Each access is traced with dev_dbg to aid validation of the driver.
->=20
-> [Severity: Low]
-> Does this description match the diff?  The regmap_field_read_poll_timeout=
-()
-> calls on 16-bit CDB registers in tp_dp_configure_rate() and tp_phy_on() a=
-re
-> replaced by read_poll_timeout(tp_reg_read, ...), while readl_poll_timeout=
-()
-> only replaces regmap_read_poll_timeout() on 32-bit DPTX registers.
-
-Maybe the commit could be improved slightly to indicate that for polling
-DPTX registers, we are not using the helper functions and we are directly
-using readl_poll_timeout().
-=20
-> Because the four DPTX polling loops call readl_poll_timeout() directly
-> instead of tp_reg_dptx_read(), those reads are also not traced with
-> dev_dbg().
-
-We are not really interested of logging the polling of the DPTX registers.
-So this is fine.
-
+> This commit splits the Torrent link lane count into max_lanes and a
+> runtime-updated num_lanes, validates DP lane configuration against
+> max_lanes, and shifts outgoing per-lane DP register accesses by
+> link->mlane.
 >=20
 > > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
 dence/phy-cadence-torrent.c
-> > index 6f4a3579b0567..3aaf028e85389 100644
+> > index 383d834e70ea0..50f5b8442f5f3 100644
 > > --- a/drivers/phy/cadence/phy-cadence-torrent.c
 > > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
 >=20
 > [ ... ]
 >=20
-> > @@ -693,6 +519,109 @@ static const struct coefficients vltg_coeff[4][4]=
- =3D {
+> > @@ -1315,58 +1318,53 @@ static void cdns_torrent_dp_set_a0_pll(struct t=
+p_data *tp_data,
+> >  }
+> > =20
+> >  /* Configure lane count as required. */
+> > -static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *li=
+nk,
+> > -			   struct phy_configure_opts_dp *dp)
+> > +static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *li=
+nk, u32 num_lanes)
 >=20
 > [ ... ]
 >=20
-> > +static void tp_reg_write(const struct tp_reg_base *ctx, u32 reg, u16 v=
-al)
-> > +{
-> > +	u32 offset =3D reg << ctx->reg_offset_shift;
-> > +
-> > +	writew(val, ctx->base + offset);
-> > +	dev_dbg(ctx->dev, "write: 0x%08X =3D 0x%04X", ctx->block_off + offset=
-, val);
-> > +}
-> > +
-> > +static u16 tp_reg_read(const struct tp_reg_base *ctx, u32 reg)
-> > +{
-> > +	u32 offset =3D reg << ctx->reg_offset_shift;
-> > +	u16 val =3D readw(ctx->base + offset);
-> > +
-> > +	dev_dbg(ctx->dev, "read: 0x%08X =3D 0x%04X", ctx->block_off + offset,=
- val);
-> > +	return val;
-> > +}
->=20
-> [ ... ]
->=20
-> > +static void tp_reg_dptx_write(const struct tp_data *tp_data, u32 reg, =
-u32 val)
-> > +{
-> > +	writel(val, tp_data->base + reg);
-> > +	dev_dbg(tp_data->dev, "write (dptx): 0x%08X =3D 0x%04X", reg, val);
-> > +}
-> > +
-> > +static u32 tp_reg_dptx_read(const struct tp_data *tp_data, u32 reg)
-> > +{
-> > +	u32 val =3D readl(tp_data->base + reg);
-> > +
-> > +	dev_dbg(tp_data->dev, "read (dptx): 0x%08X =3D 0x%04X", reg, val);
-> > +	return val;
-> > +}
+> > +	/* update the number of used lanes */
+> > +	link->num_lanes =3D num_lanes;
 >=20
 > [Severity: Low]
-> Can the dev_dbg() call in tp_reg_read() flood the log during polling?
-> tp_dp_configure_rate() passes tp_reg_read to four zero-sleep
-> read_poll_timeout() loops (up to 5 ms each), and tp_phy_on() passes it to
-> two more.
+> Can updating link->num_lanes here race with the dev_dbg() loop at the end
+> of cdns_torrent_phy_probe()?
 >=20
-> With dynamic debug or DEBUG enabled, those tight loops emit an unthrottled
-> burst of messages that can evict earlier traced writes and distort timing
-> into spurious -ETIMEDOUT failures during DisplayPort rate changes.
+> Because cdns_torrent_phy_probe() prints tp_data->links[i].num_lanes after
+> devm_of_phy_provider_register() has already published the PHY provider,
+> the unlocked read can overlap with a consumer calling phy_configure():
+>=20
+> drivers/phy/cadence/phy-cadence-torrent.c:cdns_torrent_phy_probe() {
+> 	...
+> 	phy_provider =3D devm_of_phy_provider_register(dev, of_phy_simple_xlate);
+> 	...
+> 	for (i =3D 0; i < tp_data->nb_links; i++)
+> 		dev_dbg(dev, "%s (%d lanes)",
+> 			cdns_torrent_get_phy_type(tp_data->links[i].phy_type),
+> 			tp_data->links[i].num_lanes);
+> }
+>=20
+> CPU0                                 CPU1
+> cdns_torrent_phy_probe()
+>   devm_of_phy_provider_register()
+>                                      cdns_mhdp_probe()
+>                                        ...
+>                                          cdns_mhdp_link_training_init()
+>                                            phy_configure()
+>                                              mutex_lock(&phy->mutex)
+>                                              tp_dp_set_lanes()
+>                                                link->num_lanes =3D num_la=
+nes
+>   dev_dbg(..., links[i].num_lanes)
+>     <-- data race
+>=20
+> With fw_devlink=3Doff or fw_devlink=3Dpermissive, a DP consumer such as
+> cdns-mhdp8546 can probe and trigger link training before probe returns.
+> This causes a KCSAN data race when dynamic debug is enabled and can log
+> the reconfigured lane count instead of the probe-time count.
+>=20
+> Printing tp_data->links[i].max_lanes or moving the dev_dbg() loop before
+> devm_of_phy_provider_register() would avoid the race.
 
-If the user enable debug for that driver, he know what he is doing. Yes
-it might generate a few debug messages in that case, but it did not generate
-any practical issue during testing.
-=20
-> All six dev_dbg() format strings also omit a trailing newline, and
-> tp_reg_dptx_write()/tp_reg_dptx_read() format 32-bit u32 values with
-> 0x%04X instead of 0x%08X.
+This is very theoretical, and it is only a debug message. However, since
+the fix is very simple and does not impact anything, I will call
+devm_of_phy_provider_register after the dev_dbg() loop.
 
-This will be fixed in v4
-=20
-> Since readw()/writew()/readl()/writel() already provide rwmmio_read and
-> rwmmio_write tracepoints, dropping these dev_dbg() calls would also allow
-> removing the dev and block_off/reg_off fields from struct tp_reg_base and
-> struct tp_reg_field.
-
-We really care of logging the true register offset, not the hardware address
-which is not convenient for analysing purpose.
-The block_off/reg_off fields do not take any space in the structure (since
-there are holes in it), and the field is not accessed if DEBUG is disabled.
 
 =2D-=20
 Benjamin Robin, Bootlin
