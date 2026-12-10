@@ -1,54 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934336;
-	b=IycmtjJ+T3Z2cm229MZiShEuVWFp7BLRat0dlpz9YdLoaUlohaBiE9P4nmndigLfsV6a
-	 lb+3kCrjCiL9itXs4WzyqZshBQ0gCGTJfldQMN5eSsNwq1TtkOE5ZfB9xzdSJqE0vsS1h
-	 mwLH0rBOSGHpLl5Yj4SlK9D3xRbm6s77q89riiY5UBRWXyGSYpP5R1JemzGsuUXbq6wHe
-	 HRouA+ls76q5qJ3XdeMI4KpyTMSWKB9bSMykcQK1Ja3JHIJd0NgDXu7x970q8228hUf8u
-	 w3aDMM7Bm1xwN9GU678TU/NWg306Fo3/VF6ymgnCq3IPiBjijJLIstB64nYNUgJvPAg==
+	t=1796934691;
+	b=0RKmw9H5SmoYU9kGYrP6PVt5ScCd7yq3bKxNP1w4PccPDBlUYl+WiBQTd2GGNi1ToPDv
+	 m9YkDH7bYyD+UpqSOG38pFCcOeXCH8dXOPA2I1qwwj51Jk88zzXHGVbFieLmqEpQb3OLP
+	 P8yxhNYXn1uToMo27hO7qbMb6S1XOo4j/ndPq/H/Ak86fGq9W5OfN7aVW50gx+ixCrIrK
+	 jf151BNBeAd3sO6C8MvlH8t+FS3QZ78ErVEMUJoy1Rxon11r5a7DX4iR17tWkorL7ftyi
+	 b3Af1mWUw4Rt8x0SRIXE1qQ91/1QBKFCCoIoIBcgphjPMFQPlSXyn+sF6sXOEHa7Oow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934336;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934691;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=U5oKqReQ0Mc4UeD1TsUOPYNCONw3CPCS2i8+yx9V1HM=;
-	b=hKHuKA5bAefk08woGWhO88UxW1NUyViZ2x7+QU4N7vzhu49AY17dmFMArIjnNuWZd2NM
-	 fosTbsB9e/Dopbpztm7vphmJMajex7RNzNSqRpPzI7iNx5B10Ovtfyx/wQe7eQo195V0e
-	 K6lDdMjUmyQ/0t4YxG3ksjCyUAoguxDEEuwBrAApGFyhOUs+Pq3wHnnEJk34PRqxFy4nX
-	 REdlvDhRBP/WZMPxCmvv6rgMmc7PzjQwXfurdedIciTi7nwWsvzMiqAUKiPKMw7kT920I
-	 0FSr4rYdnPCbot8TxpI6DER+ZkJMGAVnvEdkIHakS+50ScZc6UTeBir8r/0ZW9S3ylg==
+	bh=Q8f0UmimG4BcCAWRa/PQS3BfNrZu0wF6NzNFcaugw/o=;
+	b=z3udyov30FkGAmjfHTarfp2gLstxf7onxL4ZwlxyxUfG5WhNbif1LLwQw5cIeddnau1f
+	 fqThk5KcT7QJO6VQuC+wlObAHxWo8aR9geVqU/A7YXK7pYE+row4A4HahYdHx3vW4Zohp
+	 e8wRkYVWoIg2lE3d4AerkBJlWiBqGCfKhKbMyzDCDqMxzTS9AbwkcaGZoBN3ZYNg+q60X
+	 gwsDt5VtI4lYJorLNmodMdfVp8j7u7/mS4baMarlwqlg00nZwQmj9F2ksiazNoJ7CB5ph
+	 imu3LTyvcqwVf4yt2BW6kUgk3UHchLfkRMeBsgPzckA7UETm4+qcs8cXnKDCQiIKCVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UixB5A9t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPD9pQ+j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A3E606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 20:25:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EC0D606A31A;
+	Thu, 10 Dec 2026 20:31:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UixB5A9t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43F8A1F00936
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 20:25:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPD9pQ+j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DFA51F0092B;
+	Thu, 10 Dec 2026 20:31:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934336;
-	bh=U5oKqReQ0Mc4UeD1TsUOPYNCONw3CPCS2i8+yx9V1HM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=UixB5A9tPbt86yZS4AgRBjQ4v0mngiA+VsIkg8hxFM/BXMGYtiZeacRCk0TqShoAh
-	 obr3aFM9AwtRJNBvR/kJelV6dz9M5nzskyydRictBon2MJG1R156owmGhv+XDosw5S
-	 VemETca/1V833dYOd4o4XRJXoN8LofujzKNDFcVFsWPRAm9QhNGDLHoE4zRglvgG3e
-	 y1WX+QxIYXopkjHPmFpegaV5ZHYtPXz30HmxotwGCiikkjQjIRpBvFWYRyKlEiqtAa
-	 H9dPQAj9JR9gwkL23CS1lid+Q8SWeQH2R2nLFcml/jc8FCoPCrQMr0VcJ79ADR9y2n
-	 TOwVXavT7URnQ==
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c55725f83eeso38032066b.0
-        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 12:25:36 -0800 (PST)
-X-Gm-Message-State: APuU4Z9uBkx/xWUf5eg+vaOA9aqJrhuIUBmr4ocUosfaxWgIPJ644jS5
-	ptY/aNq7VQQXJ35cUGci96VgKuJo/FJ2U4nAKo4Lz5yHY+y2Jm3Cz1E5EdCtdQrX1OliqKznFAZ
-	Js44gzgxWJN39iLIWJ4YOnmd3mWJV6+k=
-X-Received: by 2002:a17:907:3f82:b0:c50:d92b:6f40 with SMTP id
- a640c23a62f3a-c55d115fcd1mr24614566b.20.1796934335222; Thu, 10 Dec 2026
- 12:25:35 -0800 (PST)
+	s=k20260515; t=1796934690;
+	bh=Q8f0UmimG4BcCAWRa/PQS3BfNrZu0wF6NzNFcaugw/o=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=VPD9pQ+j1a0/ch1f8iHcKz4iLKU7TjPuz1zImuuLReJrf2+TfCSn+lb3u/ECFnLh4
+	 sEkyks0fm+vMEUFHLn2CZLuCiYFVCRp0xfkA6biSVfe9hNoBTox5tLioqoInCwVtGh
+	 f1CXtAEp4i4Z++7iaG9DuIMM1h048vLWXhci4wdS+K/8IFiVPwbw9PxklcA496zUir
+	 rdKm3Ti1GY0UrGCCrQPcmNCL5Ns7YR94byNnHzt1Kn/bk37vVtY2N5mthirQI3NsQV
+	 w69GSRwMBHjGhyEzkvL3Zjr7rU8v5R7NdxAWArc5yzWDFwGAPdlJHCkrAj27/qAWEp
+	 vzr8qPN+f5BJg==
+Message-ID: <65ffc03a-a6ba-4fe7-8c16-ec502b9afbe5@kernel.org>
+Date: Thu, 10 Dec 2026 21:31:23 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,84 +51,102 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210200303.769043-1-yosry@kernel.org> <20261210200303.769043-6-yosry@kernel.org>
- <sashiko-outbox-262011@kernel.org>
-In-Reply-To: <sashiko-outbox-262011@kernel.org>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 10 Dec 2026 12:25:22 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNogCQu3ARD2VLaaJO56aV3Uz_HJJBiSyEgqg2wT9oq7g@mail.gmail.com>
-X-Gm-Features: Aa3M54o2sZsW5O1Zkqq0M9lfRpoY7jZuBodTjhkLiKvuJYH6hxCygg51FrXnlPg
-Message-ID: <CAO9r8zNogCQu3ARD2VLaaJO56aV3Uz_HJJBiSyEgqg2wT9oq7g@mail.gmail.com>
-Subject: Re: [PATCH v2 4/4] KVM: SEV: Track ASID->vCPU instead of ASID->VMCB
-To: sashiko-reviews@lists.linux.dev
-Cc: kvm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/4] mm/memremap: call set_page_refcounted() after
+ preparing the new page
+To: sashiko-reviews@lists.linux.dev, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Jan Kara <jack@suse.cz>, Kiryl Shutsemau <kas@kernel.org>,
+ John Hubbard <jhubbard@nvidia.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Oscar Salvador <osalvador@suse.de>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org
+References: <20261209-set_page_refcounted-v1-0-9608eebc4f7d@kernel.org>
+ <20261209-set_page_refcounted-v1-4-9608eebc4f7d@kernel.org>
+ <sashiko-outbox-262001@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <sashiko-outbox-262001@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 12:23=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
+On 12/10/26 21:21, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] KVM: SVM: missing TLB flush in svm_leave_nested() exposed by
->   pre_sev_run()
+> - [Low] mm/memremap: missing Fixes trailer for zone_device_page_init()
+>   race
 > --
->
-> commit a6db5f8a139c980fe75cc472d917dc68e71fde03
-> Author: Yosry Ahmed <yosry@kernel.org>
->
-> KVM: SEV: Track ASID->vCPU instead of ASID->VMCB
->
-> This commit changes per-pCPU SEV ASID tracking in svm_cpu_data from
-> storing the last VMCB pointer to storing the last vCPU pointer.
->
-> > diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> > index 0b3f2244b7dbf..2a0275a8e5a22 100644
-> > --- a/arch/x86/kvm/svm/sev.c
-> > +++ b/arch/x86/kvm/svm/sev.c
->
-> [ ... ]
->
-> > @@ -3640,14 +3640,14 @@ int pre_sev_run(struct vcpu_svm *svm, int cpu)
-> >       /*
-> >        * Flush guest TLB:
-> >        *
-> > -      * 1) when different VMCB for the same ASID is to be run on the s=
-ame host CPU.
-> > -      * 2) or this VMCB was executed on different host CPU in previous=
- VMRUNs.
-> > +      * 1) When a different vCPU for the same ASID is to be run on the=
- same host CPU.
-> > +      * 2) When this vCPU was executed on different host CPU in previo=
-us VMRUNs.
-> >        */
-> > -     if (READ_ONCE(sd->sev_vmcbs[asid]) =3D=3D svm->vmcb &&
-> > -         svm->vcpu.arch.last_vmentry_cpu =3D=3D cpu)
-> > +     if (READ_ONCE(sd->sev_vcpus[asid]) =3D=3D vcpu &&
-> > +         vcpu->arch.last_vmentry_cpu =3D=3D cpu)
-> >               return 0;
-> >
-> > -     WRITE_ONCE(sd->sev_vmcbs[asid], svm->vmcb);
-> > +     WRITE_ONCE(sd->sev_vcpus[asid], vcpu);
-> >       svm->vmcb->control.tlb_ctl =3D TLB_CONTROL_FLUSH_ASID;
-> >       return 0;
-> >  }
->
-> [Severity: Medium]
-> Can switching to a vCPU comparison here skip TLB_CONTROL_FLUSH_ASID when
-> leaving nested mode via svm_leave_nested() on the same pCPU?
->
-> If userspace clears KVM_STATE_NESTED_GUEST_MODE via KVM_SET_NESTED_STATE
-> with AVIC inactive, svm_leave_nested() switches back to vmcb01 without
-> requesting a TLB flush.  Since root_mmu.root.hpa remains valid across
-> nested execution, kvm_mmu_reload() does not flush either.
->
-> Previously, the vmcb02 to vmcb01 pointer mismatch in pre_sev_run()
-> masked the missing flush in svm_leave_nested().  With vCPU tracking,
-> vmcb01 can resume L1 on the same pCPU with stale L2 TLB entries cached
-> under the active ASID, risking L1 memory corruption.
->
-> Calling nested_svm_transition_tlb_flush(vcpu) in svm_leave_nested()
-> would fix this as well as the pre-existing non-SEV case.
+> 
+> commit 0fe9df9c77058272dcc59ab1ebbe2655fbce9e20
+> Author: David Hildenbrand (Arm) <david@kernel.org>
+> 
+>> mm/memremap: call set_page_refcounted() after preparing the new page
+>>
+>> Let's just be consistent and prepare the pages before exposing them
+>> to speculative refcount users like GUP-fast. Nothing should be
+>> broken right now, so this is not a fix.
+>>
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> 
+> [Severity: Low]
+> Does this actually fix a GUP-fast FOLL_PIN race on large
+> MEMORY_DEVICE_COHERENT folios, rather than being a non-fix cleanup?
+> 
+> Unlike device-private folios, large MEMORY_DEVICE_COHERENT folios are
+> mapped by present PMDs (e.g. via migrate_vma_insert_huge_pmd_page())
+> and can be reallocated at HPAGE_PMD_ORDER via zone_device_page_init()
+> (as in lib/test_hmm.c:dmirror_devmem_alloc_page()).
 
-This is done by
-https://lore.kernel.org/kvm/20261012233638.2546339-2-yosry@kernel.org/.
+IIRC, no in-tree driver can trigger this.
+
+-- 
+Cheers,
+
+David
