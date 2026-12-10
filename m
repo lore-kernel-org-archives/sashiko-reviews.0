@@ -1,60 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938491;
-	b=VX21TKssZhl1nQOpmwMnxwNJmA5lY/hSasPvqW42Z+h2/3yGCnamATBlkPfwQiinxs/F
-	 I9XDI7+XdT4dCMGv3UpqtVfpgIenyEuNVXTJO3079HyxxqM05coyZPQC4jjXCsPtRdXrV
-	 kzcOWa6vKcNEfq8iQgtB9/+dmErKY0wF0oRjPVl/Y+LniimyytIpgcNGWEqhI7AYhx/dx
-	 FdCs8VrQkTILp1ezZwo4imZ3mIYGTgstgns08T0rRTFUG4v+49AKrZAFfb6/sbp/UUnbU
-	 SWsogBojm90n85zhERvFJv+Z8HzPkeyGR4lLw+nq9YDQLRyk8DMnv809yxITVITjBtQ==
+	t=1796938522;
+	b=P6XdIlp66NwIQfUcUT70XBfqPWcd+XgewugdGyWlnbaNeztpQwt8yCnd0p4aPMj0uKCH
+	 FIZakXQYUoJRZY3sg1Orm6XNxFDQT80G9jON6LEqFMIjHn8Mv2kWl+pE9uHiTaqGt/eQr
+	 WQvEqlmREft8ki21CP1HdTFHjsYKvE6c452OcCpghucuDnhW0PJbygg+URYpjUuZv6E0m
+	 wpIQHt2OQYnI4FB2R5GcYcwoQVdVDxo0C5wJryme0tzZrQDHd79lbXMDOuN780QcPmAgG
+	 1pVOWQQG4nbcWo4lcQin31aaFH/nhCZrKudkqxcjz0kNup6+bgJSPBW7REN08UqllMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938491;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=0D6VbjHt4WITIf3oU3VKmOTR8DaC9lEhThCLmvSCjGs=;
-	b=qG78ssOTl8Y/g8OYe0nkbhQTvvWJxcjGw1tQKDeufjwpBQfDHfidIQYaHfo3CYSAxB/Z
-	 j+ysW9tgFqhBBNdRoZW1Y91a02c37WyFTOUBhvI7oLIt57DdNSMRMTbq7rG1w06cwViQh
-	 2Xdre08g6UZrF3vGtk8UM/hirryxtq8uH5Rs7e8kTXnEV2oXwExt8XvZNN25DI3zlcHV7
-	 OQHhQXt1BLo0+esUxOtraTwY3/cT0NpxkQmdUVfRyS/l+2V0aF8LF1ZZaQvhV/bbR3gac
-	 aWTU63g0/tLwWMDwSnecEjWeLA3KEPH82a9U8E01L+wbDoSx+6sYfL+dV694pJSbuAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938522;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=slQuC3Cd3rRLcyUU3sPimJv2tBJWRpse2d2SbfucTx4=;
+	b=o4X5xd4e+Z8JatJ1gEzDxgc4frRHoTanR04URMSK1Qr8i4Q0YsZPe/YAzRlcXRw/lB7W
+	 FRHVDOxYsFxkiddwD0G0PNaM8K+nzb541CNZdKuOXkksC5kiyy7YtbM5Ao7rWQYaflcpl
+	 D90RVDkDhBlw7EqDGkPtewfZkCog6PqtwKjxYI0R3rc1oKvwZWcVMSIB00YjOUminEbGa
+	 USSH2Ts0JvQLASLdTvIFT+W0PCFp0APpGxL+vuaC2NTmwaA+EzHRpe6H2yB47C0mG/iSV
+	 zh+KJLeXujXMFTWgHDFFI5atHGhI0VJXDNf4Rj5HjMYMOxnfH8Wf5ayXgoIy3yiXOVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=oJcN82JV;
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TVzeNsgB;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114A3606A32E;
-	Thu, 10 Dec 2026 21:34:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 114A3606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46C7606A327
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 21:35:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A46C7606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=oJcN82JV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796938488; x=1797197688;
-	bh=0D6VbjHt4WITIf3oU3VKmOTR8DaC9lEhThCLmvSCjGs=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=oJcN82JV/nj5dYQHlcnk2Hr5Cn7ESuBF+WEMifGDjxG9xFYcSRpb5mj6NpNyuwBDS
-	 cpe0/cxxDbwNujDUrFPO3EDKLDXxAbUeEKujylIcuUXqrVUfKDuDGDoM3GJRrafiie
-	 CBZ3nMMAMSpiMcJgYcZRFtOK9G35w04mSOmLa0EBccMpxlXG1kM8wLiv54Js/DOktx
-	 megW8jb45qV1bhsI4IzHRzIggy0OdyAYnwxkkVbbiwNcSCpTBW4kSjRrxZ8EufpSNO
-	 SHqx5RAPdGxnnAj/rdw/ffQTfIZVxl8fVI/Zda/4vMbGpjy7IG8l3YcJZ5SOkLhTnF
-	 BkiPrsqPdw9KQ==
-Date: Thu, 10 Dec 2026 21:34:45 +0000
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=TVzeNsgB
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48e09aa5264so122009f8f.2
+        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 13:35:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796938520; x=1797543320; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=slQuC3Cd3rRLcyUU3sPimJv2tBJWRpse2d2SbfucTx4=;
+        b=TVzeNsgBj0qppL6/fRWNWZsBuwCGTXESwcv8Kx1tag31Zrf5hkBwYCRPdnGAGeMIys
+         5H/iKQHm3tTFi/+GcWCtantzvhmXPD9CSGlVV1cghoaxBB0i/7n9XNAr/qoPRPk7KPub
+         mFWq2l5vfK203H6mGkHAFEkdXuau4UnOnQT8kibNoPfupOoalUDlTMVcBXqYyhqXC4vU
+         FW2VQj/R2XkLMOYO9/CjbXYRsd2NSQhw+dktoMiBZDNgVAyEunW287VBpYiRrHFR7b/c
+         tkxXrVIckTKlZ4O0g34eZp5VlXZZijeiGSCJkz/0Jfp+DPymTT2L3wEBJCNsijo8Q3CG
+         qWFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796938520; x=1797543320;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=slQuC3Cd3rRLcyUU3sPimJv2tBJWRpse2d2SbfucTx4=;
+        b=DdrURUtnBy1hz+Toy8RsXqnNoAu2rmgPLQa3KyvBSJy/FN3SxNTyQIYEmWMAyIW5cu
+         r6oCje5cIDrKlYKHac5ZcoNq5BP/6qpp2YKBlhHT607XRrfTckBYBb5BIk0I7TCsN/ul
+         Cf7DPQ2eZVIPcwJLaulTN3foig1eBT96E2y7CSfNbsCXwtGauQ0gKrOAuZEIzFcyZp5N
+         GlAQe7ZuXkgZ36QQdyFGXR+UpofoP0+5i9U3jx4czYBU2ruFDGvqoFQ0REjUn0GX1qe/
+         LY7+7CRKOSa2y7SPDy66bG1XU7BqII04IT5ylOpByXmBUzKfRCpAK+1ijkcmSI8IwuQ1
+         O82g==
+X-Gm-Message-State: APuU4Z+wPTcf4t+iyNjpeTDFOhjkdM5r6UGJmR1JaKg/VHrf9BuBxi3S
+	x0EI4QbsPNNCuUjGP7O2s+r320IlmeDL6Ak24EkXcWaxO7bh5mkw+kju3TSuBPHySXYknEtFud9
+	9kKxeqK4=
+X-Gm-Gg: AZFdTZfd/IljS7A5Lk5uKbDWZ9Uses4I56pcHNN744CMCfdzOs+lvXL0KmqEj5aX1Fw
+	dzUrmwTxMzbRVVIdAodEgNGK6jKSlbbYH/xnkk/5gifOYjKWz8YvrsUxQmfFuLSGQdJ6d9mnNJ3
+	XB/5vLji1+aV87Ig+G1D9ci9TtuNe1JSOU0nOigqIDcYJCMC6hAIk505OBKk0IFpu98BBDoitOH
+	T2nQwR2N2OmlkG5XqqRgAPsExr7gANvrriI5YqvtR8JYkdBTKPrQlKc5MASECNHYOtxTxQFCdKU
+	UFwUHAJCdqKEb4ADjgVCbib8G8Jdj/f1hifwFfQYHsROfP2i7aVaEt7y3H+D7OtyUeEkbwWDlNN
+	XI+YfSsffdktMu8pWtPRAVu4UrUUJmjyeAS4NMSu/ab5DuDaxxiWjxMnt2kodliO4jvoSxuVo6Y
+	DsCKmuxAo4Tv+9YbVvFIYm9zfQ0mhYrb1nmDjRL468oewuaORwxDiBKwhuE+9VTtANswzSX7qfr
+	u6KcDjvtEf1aIMJtGZWhjnScNWkQRyZgmRqg4g7OqKlOKZwMvrkmAKi5K0PnEmCrYg222FQmENX
+	0ksE644b9eypZ5a8SOlRi4rhNoCs0X7ydfRw7WMO+swD3jx0xwt46Mmsv3asGFlyh/dNvbe35oG
+	tOxpwv4kgM5qGn6arpE7F4dSmkDFb9a0Qt+/p
+X-Received: by 2002:a05:600c:c173:b0:4bb:fb24:c500 with SMTP id 5b1f17b1804b1-4bc27b8fcb2mr10198225e9.20.1796938520058;
+        Thu, 10 Dec 2026 13:35:20 -0800 (PST)
+Received: from macbook.tail959722.ts.net (host-95-246-144-141.retail.telecomitalia.it. [95.246.144.141])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34243ce3esm1169185f8f.39.2026.12.10.13.35.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 13:35:19 -0800 (PST)
+Date: Thu, 10 Dec 2026 22:35:18 +0100
+From: Carlo Caione <ccaione@baylibre.com>
 To: sashiko-reviews@lists.linux.dev
-From: James Sawyer <jamessawyer@protonmail.com>
-Cc: James Sawyer <james@jamessawyer.co.uk>, virtualization@lists.linux.dev, kvm@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [PATCH net-next] vsockmon: require CAP_NET_ADMIN in the initial user namespace
-Message-ID: <_puDQeIwgodCW6SAAjv23NWSpjc-gIy5BdgDsCKPTHolvb4UUxnYRjJhShmsjxaMMzf8P5k5bsfBZiJf6qooZrXTIbH-lzhTytuLNusw9hE=@protonmail.com>
-In-Reply-To: <sashiko-outbox-260920@kernel.org>
-References: <20261209-vsockmon-init-cap-v1-1-42571eebe844@jamessawyer.co.uk> <sashiko-outbox-260920@kernel.org>
-Feedback-ID: 659972:user:proton
-X-Pm-Message-ID: 59c7f50007f3c7e726ac7f18320c04df90a1fbd1
+Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
+	robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+Subject: Re: [PATCH v2 1/3] arm64: dts: amlogic: s7: add the SCMI firmware
+ node
+Message-ID: <axsaSV8hdzM9GJ9Z@macbook.tail959722.ts.net>
+References: <20261210-upstream-s7-clk-dt-v2-0-1b6840d5905d@baylibre.com>
+ <20261210-upstream-s7-clk-dt-v2-1-1b6840d5905d@baylibre.com>
+ <sashiko-outbox-261409@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -64,173 +100,57 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-261409@kernel.org>
 
-
-This review arrived shortly before I sent v2, which only added the
-missing Signed-off-by, so the two code points still apply to v2.
-
-> [Severity: Low]
-> Moving a vsockmon device between network namespaces owned by
-> init_user_ns previously succeeded for root and will now fail.
-
-Correct, and intended. Without netns_immutable, a tap created by a
-privileged user could be moved into a namespace whose owner could not
-have created it, which reopens the hole. The v2 cover letter states the
-change. Root can delete the device and create a new one in the target
-namespace instead. If the commit message should spell this out, I'll
-add a sentence.
-
-> [Severity: Medium]
-> Can bare capable(CAP_NET_ADMIN) here be bypassed via a confused-deputy
-> write() on a NETLINK_ROUTE socket?
-
-Yes, I think the point is valid. capable() checks the task that calls
-write(), not the opener of the socket. netlink_capable() checks both,
-through file_ns_capable() on the socket's file and ns_capable() on
-current. ->newlink() does not get the skb (struct rtnl_newlink_params
-has no skb), so the driver cannot call netlink_capable() itself.
-
-I see two ways to do it properly:
-
-  a) a flag in struct rtnl_link_ops, checked in rtnl_newlink_create()
-     with netlink_capable(skb, CAP_NET_ADMIN) before ->newlink();
-  b) pass the skb, or the result of that check, in
-     struct rtnl_newlink_params.
-
-(a) keeps the check out of the driver and is reusable by any other link
-type that should be limited to the initial user namespace. Both turn a
-one-file fix into an rtnetlink change, so I'd like a maintainer's
-preference before sending v3. The exposure needs a privileged process
-that writes attacker-chosen RTM_NEWLINK messages to a socket it
-received from the attacker, which is narrower than the case v2 closes,
-but it lands on the same capture.
-
-Thanks,
-James
-
-
-
-
-Sent from ProtonMail, encrypted email based in Switzerland.
-
-On Thursday, 10 December 2026 at 11:37 AM, sashiko-bot@kernel.org <sashiko-=
-bot@kernel.org> wrote:
-
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] vsockmon: missing mandatory Signed-off-by trailer in commit
->   message
-> - [Medium] vsockmon: vsockmon_newlink() uses capable() instead of
->   netlink_capable()
-> - [Low] vsockmon: commit message contradicts netns_immutable impact on
->   init_user_ns
+On Thu, Dec 10, 2026 at 15:11:50 +0100, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] arm64: dts: amlogic: s7: sram@50f6000 omits no-memory-wc in
+>   secmon region
 > --
->=20
-> commit 0a2d58f2bd623148b3a821051ee1e69f1eeba8be
-> Author: James Sawyer <james@jamessawyer.co.uk>
->=20
-> > vsockmon: require CAP_NET_ADMIN in the initial user namespace
-> >
-> > vsock taps copy every packet the virtio, vhost and loopback transports
-> > send or receive to the vsockmon devices of every namespace that can rea=
-ch
-> > it, which by default is every namespace. Creating a vsockmon only needs
-> > CAP_NET_ADMIN in the caller's network namespace, which RTM_NEWLINK chec=
-ks
-> > against the namespace's owning user namespace. Any user gets that by
-> > creating a user namespace, so an unprivileged user can capture vsock
-> > traffic, payload included: host agents talking to guests over vhost-vso=
-ck,
-> > a guest's channel to its host, and other users' loopback streams.
-> >
-> > This predates vsock namespace support. Taps were global before it, and
-> > creating the device never required more than namespace-local
-> > CAP_NET_ADMIN, so the check that "CAP_NET_ADMIN is needed to sniff"
-> > appeared to give has not held since vsockmon was added.
-> >
-> > Commit 2388bb763e32 ("vsock: only deliver taps to namespaces that can
-> > reach the device") filters taps by vsock namespace mode, which protects
-> > local-mode namespaces. A new namespace is in global mode unless an
-> > administrator opts in to local mode, and global namespaces reach each
-> > other, so the default configuration stays open after that commit.
-> >
-> > Require CAP_NET_ADMIN in the initial user namespace to create a vsockmo=
-n,
-> > and mark the device netns-immutable so a tap created by a privileged us=
-er
-> > cannot be moved into a less privileged namespace afterwards.
-> >
-> > The only behaviour change is for a vsockmon created from a non-initial
-> > user namespace, which now fails with an extack message. Root in the
-> > initial user namespace, including privileged containers that share it,
-> > is unaffected.
->=20
-> [Severity: Low]
-> Is this statement accurate when dev->netns_immutable is set to true?
->=20
-> In __dev_change_net_namespace(), dev->netns_immutable unconditionally
-> rejects netns moves with -EINVAL, regardless of caller capabilities.
-> Moving a vsockmon device between network namespaces owned by
-> init_user_ns previously succeeded for root and will now fail.
->=20
-> >
-> > This issue was found and the fix written with AI assistance.
-> >
-> > Fixes: 0b2e66448ba2 ("VSOCK: Add vsockmon device")
->=20
-> [Severity: High]
-> This commit is missing a mandatory Signed-off-by trailer certifying the
-> Developer's Certificate of Origin.
->=20
-> > diff --git a/drivers/net/vsockmon.c b/drivers/net/vsockmon.c
-> > index 53fb76d574c6e..d7d3754ac3e7a 100644
-> > --- a/drivers/net/vsockmon.c
-> > +++ b/drivers/net/vsockmon.c
-> > @@ -95,12 +95,37 @@ static void vsockmon_setup(struct net_device *dev)
->=20
-> [ ... ]
->=20
-> > +static int vsockmon_newlink(struct net_device *dev,
-> > +=09=09=09    struct rtnl_newlink_params *params,
-> > +=09=09=09    struct netlink_ext_ack *extack)
-> > +{
-> > +=09/* vsock taps receive packets from every network namespace that can
-> > +=09 * reach the sender, and on kernels or configurations without vsock
-> > +=09 * namespace isolation that is all of them. Namespace-local
-> > +=09 * CAP_NET_ADMIN, which any user gets from a user namespace, must
-> > +=09 * not be enough to watch other namespaces' traffic.
-> > +=09 */
-> > +=09if (!capable(CAP_NET_ADMIN)) {
-> > +=09=09NL_SET_ERR_MSG(extack,
-> > +=09=09=09       "vsockmon requires CAP_NET_ADMIN in the initial user n=
-amespace");
-> > +=09=09return -EPERM;
-> > +=09}
-> > +
-> > +=09return register_netdevice(dev);
-> >  }
->=20
-> [Severity: Medium]
-> Can bare capable(CAP_NET_ADMIN) here be bypassed via a confused-deputy
-> write() on a NETLINK_ROUTE socket?
->=20
-> rtnetlink_rcv_msg() and rtnl_link_get_net_capable() only validate the
-> socket opener against the target netns's owning user namespace.  An
-> unprivileged user can open a NETLINK_ROUTE socket in a new user and net
-> namespace and pass that fd to a privileged binary in init_user_ns.
->=20
-> When the deputy calls write() with a crafted RTM_NEWLINK message,
-> NETLINK_SKB_DST stays unset.  netlink_capable() would reject it via
-> file_ns_capable() on the opener, whereas capable() checks only current
-> and registers a vsockmon in the attacker's netns to sniff global traffic.
->=20
-> Enforcing netlink_capable(skb, CAP_NET_ADMIN) instead, for example via a
-> flag on struct rtnl_link_ops in rtnl_newlink() or by exposing skb in
-> struct rtnl_newlink_params, would prevent this bypass.
->=20
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-vsockmon=
--init-cap-v1-1-42571eebe844@jamessawyer.co.uk?part=3D1
 > 
+> commit 33cdd9c318a380e85f7da9f51a1cacb6be520d2a
+> Author: Carlo Caione <ccaione@baylibre.com>
+> 
+> arm64: dts: amlogic: s7: add the SCMI firmware node
+> 
+> This commit adds the SCMI firmware node, its mmio-sram shared memory
+> region, and the SCMI clock ID header for the Amlogic S7 SoC family.
+> 
+> > diff --git a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
+> > index 64440df4f5426..69dec312e7d6e 100644
+> > --- a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
+> > +++ b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
+> 
+> [ ... ]
+> 
+> > @@ -109,6 +110,34 @@ xtal: xtal-clk {
+> >  		#clock-cells = <0>;
+> >  	};
+> >  
+> > +	sram@50f6000 {
+> > +		compatible = "mmio-sram";
+> > +		reg = <0x0 0x050f6000 0x0 0x100>;
+> > +		#address-cells = <1>;
+> > +		#size-cells = <1>;
+> > +		ranges = <0 0x0 0x050f6000 0x100>;
+> > +
+> > +		scmi_shmem: sram@0 {
+> > +			compatible = "arm,scmi-shmem";
+> > +			reg = <0x0 0x100>;
+> > +		};
+> > +	};
+> 
+> [Severity: Low]
+> Should sram@50f6000 set no-memory-wc?
+
+As long as Neil doesn't really want this I'm going to keep it as is:
+this follows the existing Amlogic SCMI shmem nodes (C3, T7) and the
+region is only accessed through the SCMI mapping.
+
+Cheers,
+
+--
+Carlo Caione
