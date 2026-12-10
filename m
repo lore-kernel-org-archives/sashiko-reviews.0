@@ -1,132 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796903040;
-	b=4sPhiZxqy8Pci3l7Rug7C8Qf1MUvsEenKoghazQC+gaDKHiA2G0SHetGtDeUuyoJkMto
-	 rP4FkY9lB/zlWowlq0cUX4J7iJqbZGwYES+lYZCmV15vjxj/KSMga5mIY0131MrHDWYNP
-	 uYFdxewmAhgTjjWvPxxuwtwmAE7/8VgSi5WevrLkpW7nYLaj4g0r7NeEtn4tFsE1qZGgE
-	 BPQ7jTJDsFp0LkV+4s7a2Wewj7cd2tlEVK00wQ9zYJ58jJtJ+HfyOdmXNMkjMO0xE4lt5
-	 mbv8hHV8k6rrXpMdR4eVGY4c+BTAXMxNWNbGIZp9Hw04zeGhoEirer0ShHIQy+qxMUw==
+	t=1796903170;
+	b=XP8+xp6h7NRhy/fMd4QfmzWtJnVVYcGqsfL/gDC5Ds89WZMw6y3Xci4MuyJ6Nyhq492E
+	 +PxQ8QtNCfNRiNCL73hZTyGqGEIw4wMEqkYGPmQF5DcyUBoba3h0ED6riNiJzDyxkPiVJ
+	 PGOK+5JrfyDqzEIOpLsV+ZCuRv25eHiBWB044vBHLsq7vbAxz5afgDJeLfZi3IoL7CbC2
+	 7VbP2mHgVUOb5sx0Lt1k9mGGMtQKiCqQgquKIKASIoiz4p+29gsSBYAEILi3xkbtTe8FW
+	 XynkRZi09yIzH3jOjI9R6Wvd7+Xl7tuFsuSdTGqM23nHbE05Se7iJyrUYOvDxSfXXkw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903040;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903170;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=Rt1AWJ91+KoSjLtNLqcUtf1HqKGKzGvLR6EABNj4s+0=;
-	b=iSPvII8g/8bAVqh0ZcBYjv87u+mOgM6uOU0Q20EIFpdk7WlCcyb7pRoFq1y5uNR7q00H
-	 dfphmMA9N0bTZKmdB6e/8YypMofxIFGLru3tf5budLe505KLNjVDjwRaIbgw29i7JBv/h
-	 fLMjRCMs9XQEJ1wE4PWdi+ONKueU+laB9d/T2nlJfYeaaTgkKY81BHCHMoe4u9Yuw8/8n
-	 zJnpSLScNJ7TkM9Y6Dm9BrDc6Ii9+N32ASkupDpHv+3NEFkBACIZmgPvevI4F3tc98Ne6
-	 quGeabG3y5h7+waGI3Vx6rOv0sbi1u5FmRxy69Y7gZjYyhy7Uota4vpgzrO/hAoutiQ==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=KLIMKpmX34a7BrF6Y9sfVA+Q5Jfbpe+u+oduDuG2hgk=;
+	b=IoFn4ZSsrh6EAP501GHxmPpcoJRWSYEO5jLEgnVGKoN77C6H+cLPzF6PFT4g1tJHlbv8
+	 xFciEiheg5p2pYh6ibQIWR3BP0mBs5DbmZc9aWZ6NnHkEKxGVyxf/3eMcNTVYdgeLmx4N
+	 dyCaOSE3uE84iFN3sYVgKw9FdUCTKks9vlvEQBBS9uhys6ltJQxiSvXdtBb6tX+EdbyzD
+	 Gd83mgtCMXsGfDbxbUpUVo4y+TsTCppz69NMNRE/VXSw5w2dYZYrkpXT0SHEWjebHS20r
+	 FcOYxyM7KTqMzMfxIaX6zpO7RemzeHs3V7hqfZ5n8vx9X8p8YqF+YBFW6sDlSC1D8LQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jGTkwg4R;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dfT5chkG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.41
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010041.outbound.protection.outlook.com [52.101.69.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A948606A31A
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 11:43:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A948606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 121BF606A32E;
+	Thu, 10 Dec 2026 11:46:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 121BF606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jGTkwg4R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796903039; x=1828439039;
-  h=message-id:date:subject:to:references:from:in-reply-to:
-   content-transfer-encoding:mime-version;
-  bh=Rt1AWJ91+KoSjLtNLqcUtf1HqKGKzGvLR6EABNj4s+0=;
-  b=jGTkwg4RpW9YCaZsBufYXbWylk/sspGzaGvpBx0fpEDF8cFN/1QJBp78
-   Nm2tpw04GkL0iIsbYaBRQ2JUxnEA75W5Zv1R1w2Mg+9GKOQebOJhq6kR9
-   Fauk/F3X8dxY6pS054TQI1Ybfos5d/W49iEvdF6qXrykDKQQoGufseX3h
-   YwxeLb8TunRWfaxCfZ2aO/iv5Gm19BvlLFtaVlJ1wPelA76n+uECQGVwA
-   W6/mWzZWtbS8OD9l4XfRByzGwXqlOb0u4FFn+f92MTro8B86f0ybxO2zp
-   fgkhgZCrZ1loHNn5ppzipJuiujrmL0i8HsozKrOpwW+uqHQyfDKwF6IzN
-   g==;
-X-CSE-ConnectionGUID: G2NWJLrhQiyEY+Zl5jTnLA==
-X-CSE-MsgGUID: mmquKZGOSP+SP1LRcLnBMg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5767032"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5767032"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 03:43:58 -0800
-X-CSE-ConnectionGUID: q/LeNe5XS5ag6sm2tIeuMw==
-X-CSE-MsgGUID: ZANrpKBETWGMDGc4qB6TKA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15592061"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 03:43:59 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 03:43:57 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 03:43:57 -0800
-Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.22) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Thu, 10 Dec 2026 03:43:57 -0800
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dfT5chkG
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tKdekjBjcgRCvG6cU3YmhRLzdi6+CEsk+wjSIqN3PkzDxT7a73J4qs72sUcUmYx+14jHYI8Y2Ns4YBR56tGATnLc3N+aq6YNUC5UKE/u5kVRDeDD/9VboBFW8yy/YXOSp9WFx5umImU8yrSWPrVBXYevdvc5zlCZvofkesj2zPK0aHXv85Io6H89Ix5O/CM2vIdgChNm/q8ONkaJCoorB4a80gmw/z+4UeI4wd2laCU9N1eqWvqgb20FmMLVx/CuRhqVNKVxIZj8+UlP6M9qrYPIKU4/smqOcXeu3fEpnJsxw9ANp5LQuN3XDFqvCHqO7xGc9oo6I9efcMxzkWhyGQ==
+ b=Ffq6Ml4NaebQ3ry7UR80ZllQtubcXPRfTDY7GWa3NDZfLExhAephFbEUa6d7ppORoJdTXi0PqSZ+SXJzpCWToF2ae0oSSf9tVLN/m3NrbqWaDytUgOZ6gePNEHuooVcBru/JtqNT4XZ14GoRWJ4M1yKxs3aj57h0Iby510o1L5jGBAG9ML3ZtY1ndz4ZnXZO2w8qFXIpwZHbEppNhPxmtanfMREtvieR3LxPFILZBI3oAeKHB6/oTytTtDlE+TzpcetibSf49Icsb11YHIe5qJMVxOEOWjDpLmq2djmyRENFFJ7qThzlqgIJhwiO+0wr+/QnEqDyQfoXwp2+FZY6lw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Rt1AWJ91+KoSjLtNLqcUtf1HqKGKzGvLR6EABNj4s+0=;
- b=q9MiQnWkX9A/B58TOzQfd7V3MDty6g+9wuwAeI7+r7eGI1YIl0dfcE2nb3SXlxCt8AyQEqlXRO231PzRYxDDozlex4qRqvSkKbZHetGXv8phMkuhVgQdjLec2sVhMyQ8K8zx/VUwPCNn9xtCUoPmLTDDvJ4FziTzc6oE8yHwSo8fz5MEWgvioauk37itj5C3OiRaX6SBadPTDvInPIu0tk9Rqb7PRn3vrCDQmKSAu0Vn6Jzo3o5GtGtf4zyI+DUvoFiTR1nqFp7xMsOAVUEYmVYiV4JEGjIUO92rE7o38rt0cudqZkGYURc2RBUwN8cCgQGcGl9hcsK4X4rN/ZFOzQ==
+ bh=KLIMKpmX34a7BrF6Y9sfVA+Q5Jfbpe+u+oduDuG2hgk=;
+ b=RipKwDM+VpZeqndu35Z0dc1aFZcCO/vOVMM6+I1ZlJC4oIUT9eX26dM7smijt75uKhS9iCMNCjeCPnhMkCIw6VkIiDHtmVNlAw4GQCpmmIc76sveipns4LHGZeUI7v9yibOvGBb7Z5HwtfEXfKAYS/zrxKvJQ9xieve1FbURoZ87CLYZG7anMy4V9XrhpFqwmV+PKFST1ZSsOTCRDyc8ZX0SaoAF2U1QAboqe7sOc3ndcvTX7S+etVz4lVQmoEh+tQmCFEru1WOSKP8B1HNTKfY/F7eB3yhGPZeHSOUlWUn0t3+os/3BcnCZroMHiM5m7ocO3afZ4wGevQ7lsWBmVQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KLIMKpmX34a7BrF6Y9sfVA+Q5Jfbpe+u+oduDuG2hgk=;
+ b=dfT5chkGlQfYuRa/4s6SUOQsn+k2rBtam4le+jhpUvMZI2SdB3DIchnKmL5Qg2rHkYMwEYKr5FanMXweQdmgeiQx+Qp7qmmIXGf5135HRdNSH5oqinn9Sn9nY79uDyFCP75D5GjGU/P4ormkhtajLUjEpUqvLeBYmjnqaIi0962FXQBn16VZvNyG25J+mT/m3nT7whz/nhkXXv9Grr+DHXFw49bLnHNYzwqm85wnmCfAvTQ1+75Hbii4S2wHYGuH39bMy+q/vz8A05hLS6iJmNqWuCqS1LzXi6PTHOvyjgSueIof++cP7FzjngKA4hx1ZbvIXdIQCNqMSNnKYg1haw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from LV2PR11MB148960.namprd11.prod.outlook.com
- (2603:10b6:408:40f::21) by IA4PR11MB9033.namprd11.prod.outlook.com
- (2603:10b6:208:566::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 10 Dec
- 2026 11:43:55 +0000
-Received: from LV2PR11MB148960.namprd11.prod.outlook.com
- ([fe80::9761:b20d:6f27:5460]) by LV2PR11MB148960.namprd11.prod.outlook.com
- ([fe80::9761:b20d:6f27:5460%5]) with mapi id 15.21.0709.009; Thu, 10 Dec 2026
- 11:43:55 +0000
-Message-ID: <87649c8f-81fd-4bcf-aae1-16b62ff1c7c0@intel.com>
-Date: Thu, 10 Dec 2026 17:13:48 +0530
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
+ (2603:10a6:20b:78c::16) by GV2PR04MB399010.eurprd04.prod.outlook.com with
+ HTTP via P2P; Thu, 10 Dec 2026 11:46:05 +0000
+Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
+ ([fe80::1cb3:7fae:cd68:6de]) by AMBPR04MB021426.eurprd04.prod.outlook.com
+ ([fe80::1cb3:7fae:cd68:6de%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 11:46:04 +0000
+Message-ID: <3f80316b-6f0c-442b-9bc0-e7dcc2777b7b@oss.nxp.com>
+Date: Thu, 10 Dec 2026 13:46:03 +0200
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 12/17] drm/i915/pipelock: Compute pipelock groups for
- DP tiled displays
-To: <sashiko-reviews@lists.linux.dev>, Suraj Kandpal
-	<suraj.kandpal@intel.com>, <intel-gfx@lists.freedesktop.org>,
-	<intel-xe@lists.freedesktop.org>
-References: <20261210064158.3725998-1-suraj.kandpal@intel.com>
- <20261210064158.3725998-13-suraj.kandpal@intel.com>
- <sashiko-outbox-260387@kernel.org>
-Content-Language: en-US
-From: "Nautiyal, Ankit K" <ankit.k.nautiyal@intel.com>
-In-Reply-To: <sashiko-outbox-260387@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0109.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1d1::15) To LV2PR11MB148960.namprd11.prod.outlook.com
- (2603:10b6:408:40f::21)
+Subject: Re: [PATCH 2/6] irqchip: Add NXP S32N79 MRU MSI controller driver
+To: sashiko-reviews@lists.linux.dev
+Cc: imx@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org, Frank.Li@kernel.org
+References: <20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com>
+ <20261204-b4-s32n79-mru-msi-v1-2-e66f9b0dfa79@oss.nxp.com>
+ <sashiko-outbox-249905@kernel.org>
+Content-Language: en-GB
+From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+In-Reply-To: <sashiko-outbox-249905@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: AS4P192CA0013.EURP192.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5da::18) To AMBPR04MB021426.eurprd04.prod.outlook.com
+ (2603:10a6:20b:78c::16)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -136,268 +100,228 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: AMBPR04MB021426:EE_|GV2PR04MB399010:EE_
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR11MB148960:EE_|IA4PR11MB9033:EE_
-X-MS-Office365-Filtering-Correlation-Id: 058f1bf9-c2ed-4af5-eeba-08df56b2deaa
+client-request-id: 287641ea-d068-4de0-b5aa-cfe1aa6eacce
+request-id: 2a55a71c-18e4-4a24-189e-08df56b32bf3
+X-MS-Office365-Filtering-Correlation-Id: 2a55a71c-18e4-4a24-189e-08df56b32bf3
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|5023799004|11063799006|18002099003|6133799003|4143699003|22082099003|261102123227099003|261009223027099003|10067099003|261026140227099003|56012099006|261022105027099003|261026121527099003|261022075727099003|261021121427099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info: Z7h17WhFeXOR8J0y9jdZNMLpzSj3MeCEjOVEOKLXjIyQaMvj79zJ0b8pEJ3lWa2MRyTA0xdH8twS83sumaYbtI/Ku94gahGotnOUS48uRnRELX5f8JVvkJPQXwU0R0Ho5YvxTNOPKXLcY8wNYQ22Q/qO4HhlgGS/eCKm6mc8iufs8+E3sGVunNyTU2Vkz6RzOjQM+gXf9k0rU+IQhdOcCPjxnzxJlsv/lrLNQNINbTqMwtu6cU5niU9NGxewrkaISTNYDMKrar5jBQVo9MSiJvmITkuHmqslSWyTYof4IQf5Im/RJxoEvAHdreyRU8NwSeFF5X1fyMB0MLZKUYLVvM/Upf2DB9GBaxqXRYdihWvhb2t4l8U0zGxxyBA5sQ8385Bnu7AJRtRaDb7/7fPhuU2+YgAhhzQ+lngs1uhZLL28CtF+hQQm4fv0T9BN3Cu5ZwCzcIEWO8ZnKttDTnb2Xb9xaRaEQpNOYk2rSl3eAaLoHXZCcJt8R6OHnvmR3JDgxR0PJ4s6NK+nTiaNMnZgygniWRAGZwEKeQoN7+0+WihgQ1xTRhRcmxB15YxHrXFWd7X/EqPXSYvrfoiFjKhEXT50FafhAuFcJr0dsFOnu7vsh7iI10/poYLrh8inVjNieshtO5snsws82W8vJJrI6tDVEttoW1Jrw5johbI8+8s=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR11MB148960.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(5023799004)(11063799006)(18002099003)(6133799003)(4143699003)(22082099003)(261102123227099003)(261009223027099003)(10067099003)(261026140227099003)(56012099006)(261022105027099003)(261026121527099003)(261022075727099003)(261021121427099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|19092799006|18002099003|22082099003|10067099003|261022113327099003|261009223027099003|261102123227099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261022075727099003|261026121527099003|4143699003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	U/uop8Yhf2h9RbhixRWm3PrbHexZ8Kv4r4zi8i4d18GqJzdbwt5XG7nuwP34hwd3fduY2iUBMEGuoHrHPow+fZWiDKqc06/wIHhVS3BRigq3Y0weVBAVJFUTUtjPc5/sDZ1v2LPHUcV7ByabK4kpBXLPo+vx11C4wPO7k5dPyiJH9jqnB7sWZQniigfXHzgoIxbqS8AyZzuc2t+AEGiqo/k6iOrUcrdk0AwXWbQXGTnu7TUsduBcSqriYew34qpI6FJxliJHXM/AXXWbqnIYOK0fw82xgo7zrxc0AD6AiEce41G0uT/IHiazz2Uqimd7NWC8qU3D2fieIkXU11z+MEQ3Jemy41Qwz6dIhotM2sSYbvdP3YWuTZyFGX+h5qWz0SgaMjD744Fz/viZThJnAwPc7ANbNvjCzhyFQmvqJOTvtKtZMUZ16icaw+dK2Vh2YgiQCq++WhUIK+MtlBzg3ImCPzImZuWMTSH6kbTTW9/gQavmOfkpsxb6eqGnnuLwR6aUSgXTWJAwfwg1bIEXztNoAbElIwUf+gAhPr7/FAPF8uU7S7reIWQfZ5CIdy5wuxPEDFPRkxlOkS5o0MRmW2zlNyZrlYzAEXdRCt2u5ZA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(19092799006)(18002099003)(22082099003)(10067099003)(261022113327099003)(261009223027099003)(261102123227099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261022075727099003)(261026121527099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?V3U2QnFVM2JkL0ZXcXAyUEsrWUhrTkI0ZGw4UDZMSWNOSGoyTTFoZndTazVm?=
- =?utf-8?B?a2VMOUJoMHlJSmlCZDhFWjFhU1JHUElIVjNJQXJicklzUXZVR0dBbzJUUTBl?=
- =?utf-8?B?SW1GZkxYVGU2U0Z0Y0ZDNlFFTlY2UXFwR016RHhhNFJVRUJZeWtVbE9HNkZE?=
- =?utf-8?B?UTZBc2pHMW5iKysvSTIyL2IvTUNsb3FROHBzNWtNTmROeGVncEpSeXBaN2VP?=
- =?utf-8?B?SDZYLy9RVkxEQjI2RDg2U2duRFhYTy8rMVBLSUpwTjdlbnNRU2Z1SzJnNVpn?=
- =?utf-8?B?aXFzcXhSb25kWk1kMW9LcWcyRlNubHJtUWQzdjZUd2RVZXU3TWtWKzNuYnM1?=
- =?utf-8?B?RXNNUmJzVEQ5NU0yRGN6K1pTOFhlZHpGT3B3YlhZZDh3ZTQ0SFlROVdqcG5j?=
- =?utf-8?B?Nm1BUHVmekZJMHNKeldtazNpc0twQUgxSjkyb0ZXMk4rK3hJRVY4N29Ba1lS?=
- =?utf-8?B?eXliK3pLbGVSeGhHZVg1QWF5UUxjQ2RSWVJqZE03cE5XN1RDZVZSNHBkb2Jn?=
- =?utf-8?B?UVd6MEtxVFR3UkMxQ3dBQW9vZDh2aGR6TmNsNk1pc1pyOS8wU2FqZ1VpMlFW?=
- =?utf-8?B?d1JDRWtJRVNyY0duMGNpWVdlWGkvbDhCNjV2eGl3ZUhkWHJ2alRVakpmWEYr?=
- =?utf-8?B?Vy83OHYxNmJGTWMwamxNU1lWY0pzTGtubWJSa09sMUgwQmp0aENkQWUrYzFp?=
- =?utf-8?B?WlFjTlNzMmExSVRsOHhoK1VsUHBGa2xELzlNd3B3Ly9TZXJCUzhRZWhGdlVK?=
- =?utf-8?B?N1g5VHRUUDRQeVBlNHpiLzJxY1ZDZlNWcmJLK1BNSlF1emZqdmZKVHI0YmVz?=
- =?utf-8?B?S0Jwd2xKNzhLL0F6NGRlQkhpMmpNUkZOZHczSTdhU2k2cGJVaWFYT2NGQlRt?=
- =?utf-8?B?K2FzaHRHNVlYVCtsQnI5ZWNwdndZWWFPSS9GT3Bkd1AxMHRoZVVxUXFsZWZS?=
- =?utf-8?B?eTkvMlRRdStKR3lEbW1EVzc0TkFkcUpucm9ERmVlYjRQM2pkWWd0U0xPMy9j?=
- =?utf-8?B?Q2JzU3A3ZU1SOG80Q1Z1VHBtaDV1ZkN6U0NmN1p3Q0NPSG8zNWt4VU0zVGpr?=
- =?utf-8?B?Qy8wZFNXVGF4Q1k3bmZURTZCdzBFdERJQThRakRLYzc2T3ljb3ZRT0VoOFdk?=
- =?utf-8?B?QjFFUi9ZZ29PdCs5UUgzTG96TW9ieUZ0ZlhmeUlKSFQ3dmhRL2s1TkYwT2dW?=
- =?utf-8?B?UEV2Tzc5bDRlSUVUTDB1OXlKVW5nZkZOcFM3d0FTU00vL3FSci9LbTlsUWRR?=
- =?utf-8?B?QWg5bWZibnBFdzlTVEUxYlFIcHYySGlyQ3IyenV1Qjg0VzFPT0ZPaURVNW1E?=
- =?utf-8?B?RWRONUQ4ekRpdWxJZEMzTHVzNWwzZTZzeUg0bjN1RnlxRldudmhaYVdZWFZt?=
- =?utf-8?B?SXdBWkoya0VnNHpaN3BzQm5DS1BSMjM2aHVOSHZKUUdYYitKTWdXcTAveWU3?=
- =?utf-8?B?ektUUVkvLzNtYVVHd1VtK25CcW9acE94NWI2ekZUU0lzZjdMWm5WYy9lLzh5?=
- =?utf-8?B?Q1JvTUdGTEJZS2lWUjlkelhvZmEreTMvWk1TWFVZS3RTRXVZcUpCRFZFV1hF?=
- =?utf-8?B?c0tBQlZTSEdvb3NoMlNucXNDcG5MbFMvSHlFV1dSd2hOdk1NK2YzU2lLRlpJ?=
- =?utf-8?B?NElQWEE5QWZucXhXczRZUXRwYXhxcUtBSEdWZ2hDRUYzWlZKeUo4TEJ1WkVV?=
- =?utf-8?B?Z0I5OUxrdXZleHh4dzlveXpiUVdZNkJyR0FadkdWY3JlNkNlY2pvR0gyaEdQ?=
- =?utf-8?B?V0J4OXJDM0tUNmM5TEhZN2tTcGtmdVBabTlIejBRclZDTVB2YlF5N1kwYWdE?=
- =?utf-8?B?VFRNV1FRVUdzSUsxc0swMVZ0YXd2N0JudjdTSVY1VHVoV1FsNHduQ25PT3Rt?=
- =?utf-8?B?RlQ2STlvMlc5cVpzTW1BUm52empnZkVBQWREbURqdnZlSWY5b0pTSW02aEN2?=
- =?utf-8?B?UGw4UU5mZVNhMXV2MWxDWjJMZ2RpdEJuMXFPbjRnYStjV1pwcGszSlc2L0po?=
- =?utf-8?B?WExCUzRRTEFRTjBFMXVCRXIrb0dFUVJkSHFHZDluOU1walk4NEJYOVVHTDBS?=
- =?utf-8?B?WnBHbGZDK1V2Zmoxa1o0M0VJWGsvMnVqdEhZTDFCNDN0SlN6bFp6SXBmVDBV?=
- =?utf-8?B?UXpTMEdqUys4Qk5zK2pveGV3Rm5zTEV5TjYzck1zSk13K2h5QjUvKzRkSWlR?=
- =?utf-8?B?Qk4xVDBTRFlBc3pZREhJaE15TUI0MEJkQU9KZG5ES0R6UHE0VkdzOFZtWXIx?=
- =?utf-8?B?aGF5eW9iY2lVcHlOUXk1VmlNSytFcE1kay80ODV4YTZDMS8zdDg0TVUreUZB?=
- =?utf-8?B?T3IyaHdqeVNiUUZoN21EYnVBNHFhS1VqLzdyMDVad1ZVZDFaWUFLV1J1QUJQ?=
- =?utf-8?Q?WKxPG6HZA+xOUpsI=3D?=
-X-Exchange-RoutingPolicyChecked: GqRxh7yRGtmWBFuVP5aFsA3ouEMNUKgOMSZpcdAnvedz+wxCd2falWy/3sBzvZqIGT3ywTjiG15UJ/PJqIbrXiF0KCI0LOBu0FyErf6v1DIB+YSwIjDye/O32j4Eotd1yDD/RKJUuvT0q0Um5XiVOwIbeSpmbIXx99hirxAVTdpkAgDngM7nXNaLaw/R4DqdiHPyN7CAbqZqvfkOJJADNFYeeLmmaMawfIjTmdS0mB9EL1S4bm4SzruWN1D6Qw4Mm61nD3y/1ajx/tgkWmzFpW5to0qx066PvTJaUBb9dApQoAjyMh941lmAPdUGgq9QPSiJ8dd34cWre2yoCPwGag==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 058f1bf9-c2ed-4af5-eeba-08df56b2deaa
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB148960.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OEFNQ2FtYk00djRpMitEOG9kVWljYnNVTUpacmxINHNuNmUyZUZYeWNPcXlP?=
+ =?utf-8?B?Y08rWDVnL0ViQ1dxK0hMZSsrZ3djb3RDZkVCZ2FiaGRFclFqWmE2SXVOcHdH?=
+ =?utf-8?B?bTR4STRBR01IK3QvY09MbHBWNDhqT1piNzVta2x4OTN0ei9UZk5qdFZhVFNv?=
+ =?utf-8?B?c1IyR0dOallXZ0FHTUFKNE5RK0VvZGZhZnNPMnlWb0d3SHFGQmg0Vm5HY2Mx?=
+ =?utf-8?B?ZlZUaGY5cWFhSWgxa1BuendneUdHLzJMa3Fybm5EZmVHYkRsUTgwNzdBRU4r?=
+ =?utf-8?B?KytOSzAycjl2OUlVV0JyNkZOYmFQWWVuS3BZY1N2SmRQKzdoQW53R3p6OUhE?=
+ =?utf-8?B?S2tpNm42ZjBtcjRRMlpybG5CTElMR01tU2luT3ovMngrbFpaYStaMXFrVksw?=
+ =?utf-8?B?Nkl6aURtRDB5bTZidThnQ01hUVJsOW9IS1dRWUJvZ045aEdGTkhHVXlEbFFh?=
+ =?utf-8?B?NmNaYTVudWVqOVZwRFZsZExOcEJkM0tZZUwwL2VMYU4vMXhsQzR4UlRpdXFp?=
+ =?utf-8?B?RUR2NEw2Ny9NWkhKVFlSelNWWEN4UGFvRjFUYndRbVcxQ2J0cEV1aHNwNXp0?=
+ =?utf-8?B?TGlST1p3NjdYRXlINURFV0krVWFSUGkwalFUYlVGdUJvWDQ3bmlSd1lyVjVt?=
+ =?utf-8?B?aUZTTkpkRHlSZVltYzQ1a2ZpaFVoTTM1R2Ercm1qL3RvSEhmd2JRVlBsb29l?=
+ =?utf-8?B?dkVnVGlvSFZzU2NhUFlldklSYVFyOWViT2NzQW1zaWRKVlV3anZidzVJa1RF?=
+ =?utf-8?B?Uk5XM05tUU5vZGxmM3pHeitxdkhYeEZKclFpQXpHUnB2eHFQU2phdHV4WnpC?=
+ =?utf-8?B?NU9GQjlHRE4vSWhaUnlYa09EWHVtOWZTZUo1QUF6ekZZdFgwSEtSM0FwVGg5?=
+ =?utf-8?B?emdGazBXYVdMWmE2eGZHbXBpYU1ES0dCMFpJR1RCUFJKUjJieGpKdk5VV3gv?=
+ =?utf-8?B?Z05nbmJ5TkdFKytSWlZyRUtZZGFYallNeXFWZGZydlBSL2RnNmJTOGJjbnVp?=
+ =?utf-8?B?VUNwT2VDNFdRdE9QQXRoTFllUVJ1bGluY3dzOFpBaVZZM3EvWm85blhuTlVt?=
+ =?utf-8?B?VDkzVWdyeTRMdmd5UEVjME0vSXNWd01sak1GemJCNTRMbnYyQzNLNEJRYzVR?=
+ =?utf-8?B?OU9nelZyeEZWYlBsd2lmRDFYWWZ2R0dESnJPalM2RTlJMFA1ZmRlSEprd0Uv?=
+ =?utf-8?B?TVdLTWpnSXROM2kzNlo5clArSk1QUFI4bnpSY20vWlpVeTNlOGplbnFTakIy?=
+ =?utf-8?B?Q25GV1pzQmpwV0pZNXRTQmk0c0FYQ25KckdqZ0tDZE4xVWhtcTFncVZRTm9H?=
+ =?utf-8?B?Sy9xUW5IN0k3ZUNpSG1KdHJ4YXFlc0I3YkY5dmlDbGg5Q3YxaXlZemxsajlj?=
+ =?utf-8?B?S2RUT04vVGtKeEVrRGxlRkFJK0JnV1FYci9XS294WUxvREJIdUpDNkMrSzZ5?=
+ =?utf-8?B?M0JLcVQxWFp3cVMwQUUyYW0xQjV2MHdQK2E3bkhJMDFjTHBhbEhuU1dLY244?=
+ =?utf-8?B?bEdvR1pmLzMzcW9TVDMxUmNFcXJybnpONmxadkZiT3djOEdGUGxXdWUvc0FF?=
+ =?utf-8?B?ZEpYbTZCMHF0cjgzdU1JK2M3VG5LNnljMzQyL1FrcGZ5VElUK3pRZ1NSM1B5?=
+ =?utf-8?B?dzZKekJ3dTdLcUlGekFzRFlkUGhBVHlYTXF5UkJOQkhzdDRqaGhZZVI5cGxz?=
+ =?utf-8?B?TGN0ZDNrcjZFaHBjNVpUeVhOMTZPTm1aSVhTeXhrZGFua0drNnE1bVBKaFZG?=
+ =?utf-8?B?a1BHdUNjZXpTMzVLR3F2SXZ0ckNyWGl0QmRFbk1iU2xOc1FnYkltM2ppaHJB?=
+ =?utf-8?B?RXdTd2ViVWRhaTVsRHdEN1BlbjBlZmMyZWcydzlBQm52VFkzS2t6V0pKTDlU?=
+ =?utf-8?B?QlphcGt2Ym53dGt2TkVLVHFuZC82cDQrRDFDZm5MdkE5OVR3dTljbVpyaXFC?=
+ =?utf-8?B?Q1F5MG9OU2FRNExkRCt5bU9lZmRNTlArZVZIaGVRY0dlWG5qMVpzeWlzWGJ0?=
+ =?utf-8?B?L3NwSjd3MWQyK3FCRXltait4SDZBYmd3VU5uaVdOdzZBUENvVThrdEU2UTRJ?=
+ =?utf-8?B?U2E2QSsxeDE4ekg0U2IwaDVncFR2R2RXYkdrQ21yR01xZ1djUmw3OE9Yc1Vi?=
+ =?utf-8?B?cGtiVzA4RXpFdm9UdGQ3dlVHUUxQU1VGYmRDaW1hems4S0JyRlMwbGFlUUJT?=
+ =?utf-8?B?bHREL2NsbUMyR2hFQVQySFlxRG44aFo1UXE5UkVobVBPMFoyRnRlVUZXOUMz?=
+ =?utf-8?B?SHdFelcxK2VrSm1iZVgwQkJ0OVZXdkNXK1pHVEpkRnJ6OTBTMTVMT0FjLzkr?=
+ =?utf-8?B?MlBDNW8vUkxScTJVQTJuYTcwVlovSEYzK05VSERhQmNMaWRLaHJRMklGZ3JT?=
+ =?utf-8?Q?SSrAQhzormYXJ/2A=3D?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2a55a71c-18e4-4a24-189e-08df56b32bf3
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB021426.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 11:43:55.0484
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 11:46:04.7490
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0T098GDFjIgKNuL0c9+Nqus5sD2zVXp/48d7HJSi7kLtxOJNbQHnHQF/9Z7eKybgl+oNBsxdy2rWylBgPU6CcCXpRrtVJNGUXohVsay/5Zk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR11MB9033
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: qeuxICN3oUXbrnF272AbSw6C7VmNuNxa8uS681JkaqJ+4Se54i6wbCqUbeNFUoBaF/aXZwyWZUlCeSTZDk+dOqXNfB8oUxXRd8IW7DHPRCw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB399010
 
-
-On 12/10/2026 12:44 PM, sashiko-bot@kernel.org wrote:
+On 12/4/2026 3:56 PM, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 4 potential
 > issues to consider:
-> - [Medium] drm/i915: intel_ddi_compute_config() connects idle TC PHY in
->    atomic check
-> - [Medium] drm/i915/pipelock: non-modeset sibling CRTCs included in sync
->    group
-> - [Medium] drm/i915/tc: intel_tc_port_link_in_tbt_alt_mode() ignores
->    lane fallback
-> - [Medium] drm/i915/pipelock: stale TC mode race in
->    intel_tc_port_link_in_tbt_alt_mode()
+> - [Medium] irqchip: irq-mru-msi: stale MRU_MBSTAT_MBS0 stuck after
+>   mru_chan_disable()
+> - [Medium] irqchip: missing readback after status clear in
+>   mru_msi_irq_handler()
+> - [Medium] irqchip: mru-msi enables channel before irq_startup()
+>   breaking redirect
+> - [Low] irqchip: irq-mru-msi: spurious irq_set_affinity() warnings on
+>   non-SMP
 > --
->
-> commit 68016713355e1177779da7010b22956b0a17c90f
-> Author: Suraj Kandpal <suraj.kandpal@intel.com>
->
-> drm/i915/pipelock: Compute pipelock groups for DP tiled displays
->
-> This commit computes pipelock sync groups for DP tiled displays on
-> platforms with HAS_PIPELOCK(), checking Type-C TBT-alt mode and port PLL
-> compatibility across tiles and disabling PSR, panel replay, and LOBF on
-> pipelocked transcoders.
->
->> diff --git a/drivers/gpu/drm/i915/display/intel_ddi.c b/drivers/gpu/drm/i915/display/intel_ddi.c
->> index 393a3ed79160b..36aab8ff87df9 100644
->> --- a/drivers/gpu/drm/i915/display/intel_ddi.c
->> +++ b/drivers/gpu/drm/i915/display/intel_ddi.c
+> 
+> commit 03fca14b0ce76bed8370472a06fe8f139d02a756
+> Author: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+> 
+> irqchip: Add NXP S32N79 MRU MSI controller driver
+> 
+> This commit adds an MSI parent irqchip driver for the NXP S32N79 Message
+> Receive Unit (MRU) blocks, exposing each MRU channel mailbox as an MSI
+> target and demultiplexing the shared per-MRU GIC SPIs.
+> 
+>> diff --git a/drivers/irqchip/irq-mru-msi.c b/drivers/irqchip/irq-mru-msi.c
+>> new file mode 100644
+>> index 0000000000000..13d184b2ca2c0
+>> --- /dev/null
+>> +++ b/drivers/irqchip/irq-mru-msi.c
+>> @@ -0,0 +1,402 @@
+> 
 > [ ... ]
->
->> @@ -4607,6 +4608,11 @@ static int intel_ddi_compute_config(struct intel_atomic_state *state,
->>   	if (ret)
->>   		return ret;
->>   
->> +	if (intel_pipelock_connector_possible(to_intel_connector(conn_state->connector)))
->> +		pipe_config->pipelock.tbt_alt_mode =
->> +			intel_tc_port_link_in_tbt_alt_mode(enc_to_dig_port(encoder),
->> +							   pipe_config->lane_count);
-> [Severity: Medium]
-> Should intel_ddi_compute_config() connect an idle Type-C PHY during
-> atomic check?
->
-> When a tiled DP connector on an idle Type-C port is checked via
-> DRM_MODE_ATOMIC_TEST_ONLY or a commit that fails later,
-> intel_tc_port_link_in_tbt_alt_mode() -> __intel_tc_port_lock() ->
-> intel_tc_port_reset_mode() flushes async display power work, blocks
-> TC-cold, enables TCSS power, claims XELPDP_TC_PHY_OWNERSHIP, and updates
-> tc->mode and pin configuration.  intel_tc_port_unlock() then queues
-> disconnect_phy_work for 1000 ms, leaving the idle PHY display-owned and
-> TC-cold blocked even though nothing was committed.
-
-Using mutex_lock(&tc->lock) instead of __intel_tc_port_lock() in 
-intel_tc_port_link_in_tbt_alt_mode() should take care of this.
-
-
->
-> [ ... ]
->
->> @@ -4699,9 +4705,18 @@ intel_ddi_port_sync_transcoder_mask(struct intel_atomic_state *state,
->>   		if (!crtcs_port_sync_compatible(ref_crtc_state,
->>   						crtc_state))
->>   			continue;
->> +
->> +		if (HAS_PIPELOCK(display) &&
->> +		    (!intel_pipelock_possible(crtc_state, to_intel_connector(connector)) ||
->> +		     !intel_pipelock_compatible(ref_crtc_state, crtc_state)))
->> +			continue;
->> +
->>   		transcoder_mask |= BIT(crtc_state->cpu_transcoder);
->>   	}
-> [Severity: Medium]
-> Can intel_ddi_port_sync_transcoder_mask() include a sibling tile CRTC
-> that is not undergoing a modeset?
->
-> If one tile shares a DP tunnel group with another connector,
-> __intel_link_bw_reduce_bpp() -> intel_modeset_pipes_in_mask_early() can
-> force a modeset on that tile alone after drm_atomic_helper_check_modeset()
-> completes, without pulling in the sibling tile via
-> intel_modeset_tile_group().  Because the non-modeset sibling skips
-> intel_modeset_pipe_config() and intel_modeset_pipe_config_late(), only
-> the modesetting CRTC updates its sync group, pipelock, and PSR/LOBF
-> state, producing a one-sided pipelock group (triggering a state-check
-> warning on sync_secondaries_mask or genlocking to a primary that still
-> has PSR/LOBF enabled and sync_secondaries_mask == 0).
->
-> In addition, pipelock.tbt_alt_mode is never read out in get_config, so a
-> non-modeset sibling whose last modeset ran before has_tile was set has a
-> stale false value and pipelock_dpll_hw_state() compares the wrong
-> icl_port_dplls[] slot.
-
-
-Userspace modesets both tiles together and intel_modeset_tile_group() 
-pulls in the whole group.
-
-A one-sided group needs the driver to force a modeset on a single tile, 
-for instance by link BW reduction in a DP tunnel group, with only one 
-tile tunneled.
-
-A tunneled tile is in TBT-alt mode on the TBT PLL, so it can't be 
-pipelocked with a non-tunneled one anyway.
-
-I think the tbt_alt_mode readout only matters in the same case, as 
-otherwise the tiles are always recomputed together.
-
-This is not specific to pipelock, port sync has the same exposure. So, I 
-don't think this needs handling here.
-
-
->
-> [ ... ]
->
->> diff --git a/drivers/gpu/drm/i915/display/intel_tc.c b/drivers/gpu/drm/i915/display/intel_tc.c
->> index f878494bcb388..a374829bf229f 100644
->> --- a/drivers/gpu/drm/i915/display/intel_tc.c
->> +++ b/drivers/gpu/drm/i915/display/intel_tc.c
->> @@ -1936,6 +1936,32 @@ void intel_tc_port_unlock(struct intel_digital_port *dig_port)
->>   	mutex_unlock(&tc->lock);
->>   }
->>   
->> +/**
->> + * intel_tc_port_link_in_tbt_alt_mode - check if a link enabled on the port uses TBT-alt mode
->> + * @dig_port: digital port
->> + * @required_lanes: lanes the link needs
->> + *
->> + * Unlike intel_tc_port_in_tbt_alt_mode() this returns the mode a link enabled
->> + * now would use. An idle PHY gets connected in that mode, the same way as when
->> + * enabling the link. With a link held, the PHY only switches to the target mode
->> + * when the link gets re-enabled, so return the target mode then.
->> + */
->> +bool intel_tc_port_link_in_tbt_alt_mode(struct intel_digital_port *dig_port,
->> +					int required_lanes)
+> 
+>> +static void mru_chan_disable(void __iomem *chan)
 >> +{
->> +	struct intel_tc_port *tc = to_tc_port(dig_port);
->> +	enum tc_port_mode mode;
+>> +     u32 cfg0 = readl(chan + MRU_CH_CFG0);
 >> +
->> +	if (!intel_encoder_is_tc(&dig_port->base))
->> +		return false;
+>> +     cfg0 &= ~MRU_CFG0_IE;
+>> +     writel(cfg0, chan + MRU_CH_CFG0);
 >> +
->> +	__intel_tc_port_lock(tc, required_lanes);
->> +	mode = tc->link_refcount ? tc_phy_get_target_mode(tc) : tc->mode;
-> [Severity: Medium]
-> Does the tc->link_refcount branch miss DP-alt lane-count fallback to
-> TC_PORT_TBT_ALT?
->
-> When a link is active (tc->link_refcount > 0), tc_phy_get_target_mode()
-> only inspects live HPD and ignores required_lanes.  If an active 4-lane
-> Type-C port is replugged or renegotiated to a 2-lane DP-alt sink (Pin
-> Assignment D) while cached link caps still allow 4 lanes, atomic check
-> sees DP-alt live HPD and enables pipelock assuming the PHY PLL.  During
-> commit, intel_ddi_post_pll_disable() -> intel_tc_port_put_link()
-> disconnects the PHY, and intel_ddi_pre_pll_enable() ->
-> intel_tc_port_get_link(dig_port, 4) -> tc_phy_connect() fails the lane
-> check and falls back to TC_PORT_TBT_ALT, leaving GENLOCK_ENABLE
-> programmed across a TBT PLL tile and a PHY PLL partner.
->
->> +	intel_tc_port_unlock(dig_port);
+>> +     cfg0 &= ~MRU_CFG0_MBE0;
+>> +     writel(cfg0, chan + MRU_CH_CFG0);
 >> +
->> +	return mode == TC_PORT_TBT_ALT;
+>> +     cfg0 &= ~MRU_CFG0_CHE;
+>> +     writel(cfg0, chan + MRU_CH_CFG0);
 >> +}
+> 
 > [Severity: Medium]
-> Can the Type-C port mode change between intel_tc_port_unlock() in atomic
-> check and intel_ddi_pre_pll_enable() during commit?
->
-> pipelock.enable is frozen in atomic check, while Type-C DPLL selection
-> remains live in commit via icl_update_active_dpll().  Because
-> intel_tc_port_link_in_tbt_alt_mode() drops tc->lock without pinning
-> tc->link_refcount, a Type-C mode change or TCSS connect fallback before
-> enable switches the active DPLL without re-checking pipelock:
->
-> modeset / commit_work                 kworker / firmware
-> intel_ddi_compute_config()
->    intel_tc_port_link_in_tbt_alt_mode()
->      __intel_tc_port_lock() -> DP-alt
->      intel_tc_port_unlock()
-> intel_ddi_compute_config_late()
->    pipelock.enable = true
->                                        HPD / TCSS changes (e.g.
->                                        firmware updates HPD after
->                                        another port disconnects)
-> intel_ddi_pre_pll_enable()
->    intel_tc_port_get_link()
->      tc_phy_connect() -> TBT-alt
->    icl_update_active_dpll() -> TBT PLL
-> intel_ddi_enable_transcoder_func()
->    writes GENLOCK_ENABLE               <-- mismatched PLLs
->
-> Programming GENLOCK_ENABLE across tiles on different PLLs violates the
-> same-PLL requirement and can stall secondary vblanks and flip_done
-> waits, with no recovery from __intel_tc_port_link_needs_reset() when a
-> port falls back to TC_PORT_TBT_ALT.
+> Can mru_chan_disable() leave MRU_MBSTAT_MBS0 latched after MRU_CFG0_CHE is
+> cleared?
+> 
+> If an MSI was pending at teardown or arrives before MRU_CFG0_MBE0 is cleared,
+> MBS0 stays set with CHE clear.  Because writes to channel registers are
+> ignored while CHE is clear, every sibling channel interrupt in
+> mru_msi_irq_handler() will fail to clear MBS0 and log an unexpected message.
+> 
+> Similarly, mru_msi_domain_alloc() enables the channel before
+> irq_domain_insert_irq() publishes the revmap entry, leaving a brief window
+> where a sibling interrupt can observe MBS0 set before the mapping exists.
+> 
+> Clearing MRU_MBSTAT_MBS0 while CHE is still set (or resetting the channel
+> with MRU_CFG0_CHR) and skipping disabled channels in mru_msi_irq_handler()
+> would avoid this.
+> 
+> [ ... ]
+> 
+>> +static int mru_msi_domain_alloc(struct irq_domain *domain, unsigned int virq,
+>> +                             unsigned int nr_irqs, void *args)
+>> +{
+> 
+> [ ... ]
+> 
+>> +     irq_domain_set_info(domain, virq, pos, &mru_msi_parent_chip, priv,
+>> +                         handle_edge_irq, NULL, NULL);
+>> +
+>> +     mru_chan_enable(mru_chan_base(priv, pos));
+>> +
+>> +     return 0;
+>> +}
+> 
+> [Severity: Medium]
+> Is it safe to enable the MRU channel in mru_msi_domain_alloc() before
+> irq_startup() has run irq_chip_redirect_set_affinity()?
+> 
+> When request_irq() uses IRQF_NO_AUTOEN, desc->action is installed while
+> effective_affinity stays empty and desc->redirect.target_cpu stays 0.  If a
+> mailbox write fires before irq_startup() (for example on a non-PVM PCI MSI
+> device), demux_redirect_remote() queues desc->redirect.work onto CPU 0.
+> 
+> If CPU 0 is offline (migrate_one_irq() skips unstarted IRQs),
+> irq_work_queue_on() warns and leaves IRQ_WORK_PENDING | IRQ_WORK_BUSY stuck
+> on offline CPU 0, dropping future redirected interrupts for that vector and
+> hanging synchronize_irq() or free_irq() in irq_work_sync().
+> 
+> Moving MRU_CFG0_IE control to irq_mask/irq_unmask (or
+> irq_startup/irq_shutdown) with MSI_FLAG_PCI_MSI_MASK_PARENT would keep the
+> channel masked until irq_startup().
+> 
+> [ ... ]
+> 
+>> +     for (chan = 0; chan < MRU_CHANS_PER_MRU; chan++) {
+>> +             void __iomem *mbstat = mru->base + chan * MRU_CH_STRIDE +
+>> +                                    MRU_CH_MBSTAT;
+>> +
+>> +             if (!(readl(mbstat) & MRU_MBSTAT_MBS0))
+>> +                     continue;
+>> +
+>> +             writel(MRU_MBSTAT_MBS0, mbstat);
+>> +
+>> +             pos = mru_mru2pos(priv, mru->index, chan);
+>> +             if (!generic_handle_demux_domain_irq(priv->domain, pos))
+>> +                     dev_err_ratelimited(priv->dev,
+>> +                                         "unexpected message on MRU%u channel %u\n",
+>> +                                         mru->index, chan);
+>> +     }
+>> +
+>> +     chained_irq_exit(chip, desc);
+>> +}
+> 
+> [Severity: Medium]
+> Does this writel(MRU_MBSTAT_MBS0, mbstat) need a readback before dispatching
+> and exiting the chained handler?
+> 
+> mru->base is mapped with ioremap() (PROT_DEVICE_nGnRE on arm64), so writel()
+> is posted.  For the last channel, or when demux_redirect_remote() redirects
+> the vector to another CPU, no further read from mru->base occurs before
+> chained_irq_exit() writes ICC_EOIR1_EL1 or ICC_DIR_EL1.
+> 
+> Because GICv3 system register writes are not ordered behind posted MMIO
+> writes, the level-high SPI can be deactivated before the clear reaches the
+> MRU, causing spurious SPI re-entries (or a lost MSI if a redirected handler
+> re-arms the endpoint before the clear arrives).
+> 
+> A readl(mbstat) right after the write ensures the clear has reached the MRU.
+> 
+> [ ... ]
+> 
+>> +             cpu = cpumask_local_spread(i, NUMA_NO_NODE);
+>> +             ret = irq_set_affinity(mru->irq, cpumask_of(cpu));
+>> +             if (ret)
+>> +                     dev_warn(dev, "MRU%u: cannot set the SPI affinity: %d\n",
+>> +                              i, ret);
+> 
+> [Severity: Low]
+> Will this log a spurious warning for every MRU on !CONFIG_SMP builds?
+> 
+> CONFIG_NXP_MRU_MSI does not depend on SMP, and on !CONFIG_SMP
+> irq_set_affinity() is a stub that always returns -EINVAL.  Guarding the
+> affinity setup with if (IS_ENABLED(CONFIG_SMP)) would avoid the boot-time
+> warnings.
+> 
+> --
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com?part=2
 
-The window (between check and commit) is small and applies to any TC 
-link, and if the TC mode changes during the commit the link most likely 
-gets retrained anyway.
-
-Maybe just add a TODO that the TC mode is only checked at atomic check 
-time, so the tiles could briefly end up on different PLLs?
+I'll address all four findings in v2 of the patch series.
 
 Regards,
-
-Ankit
-
->
+Ghennadi
