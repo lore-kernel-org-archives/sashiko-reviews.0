@@ -1,101 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916404;
-	b=UEnwWszsswJB88Qt9lWT5CSaPaWn5qL6bAJUtexwsa32q61wmyKzWIUi1D7ofu31pxbG
-	 ql0dwOV7zf5c0knlJgiGDrBpchpRqeS4bZswva01ay3o9cVGeI2fJhfrnEQaoMDh9EIXq
-	 XDAAgRg3OI2HXjWT/2OzAz0MCwt9WXsTlrTu0CYAxtWVOhnkM131nlytzwMMOvQCUUaWh
-	 Eph76qkrjsa/5NyxIzlYk5ENa4C8h0SKg8gP8mGIESapMYBJC8wJlv9lvHulunDG+3JoW
-	 izfvbCuI+XiRumKnJ43JXIhHL5s/vKEAAAlvO7z7JeUSozvWjMUsEkis86029DXPE7Q==
+	t=1796916793;
+	b=2bz248AifyUko5IMcvLfWCRJFURAeuaqT01QNY8Wq4Gy8p7unx3/1VW0aCbXO99OKHL9
+	 jIx5SkG0wk4Lvk9vO2UfbRKlUKnNczxDW4Arh9OgOPkXe7nBr0Wg36RoktQ6SOxK7yt59
+	 /BY/pgylugWY3kIQQ2ghKH1IEzliAH9Sg9IM7iaGPjDcBVVC4pd6iFDX3ZlbcL5Myb3Ps
+	 Y6N8GGJJFYBj7KGRk9272rmhnjSe3yKodrPHhOvK9ca2qsUSdYuDMNuDPbmyd7WkxXM51
+	 OKsdBdhDvrvhu83kFi9VbDlmnD2svubw9yuM7cFakCh4MypJR3rDHZRj59pNEgLGOSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916404;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=CqYJORQj7xevT2MZxyt7R2wdtmALBZE2/fRWurCI8ss=;
-	b=5senAgD2jhwNwBLTdOfsagjpaRdkiQYJOIhiFyNdjwAfUXkf6+rgh9WLapmWlI7w6l1n
-	 cItLGK3AQJZGMesyjBqoDh5IiGVAPkvelocoKbG1ZRpQoCGkoQVAxQXpd/s4vBwpSZh+h
-	 RUIcSXYqq7FAQYwnyhcdo98D/kaaPbEbBbBgIiC5xpdOX0+reQUNJC12Rnq4UFq2TAnw+
-	 ARrdlBk+ciEOFSTMR6RBu8iPa4rSoj3yk2Ena2puEbzZt75TC918WMfosN/nooAHpYcxG
-	 ue0fykVMjTsntwbt2Uvegx/XoTZdr+qq0XFDIfmHXDyhRDvfZK4z0DKkNlOEkMa9pWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916793;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=BqH83S2YoApdqrqh3x8lxwTnClwtBsgS6UNP3EL1Bj8=;
+	b=HDChnORJNVvoqaA4CvSFg3Ei+xQsnbFOU/TfG9sytWN9sGT7ckh7GcYLymVnm1OY1+Al
+	 tQJPyOez50LOCmQmQhBnBUy2hNqbfAE8Wt9fbPYtWkfgoAXV8U7cOPq5tdiBovOq93m3Q
+	 SlwMQHnn9RMMAKVlLOk7pDNOgJ3dXQOCmLGCbWyjpcN1e7BTxJkBAJpRUrFQ37hXRw78t
+	 oargRT0h/3TpW3e8OUyfEb4uAQBcX2az+TbZnL2qfdyb52K6ZaaN0iW4PjSYS4Bl8NW0N
+	 yz9pYvyOmwZqUTgivSNYjogZ6iSBIjo5YfAOwufgxgDu4GRNiKAKcpVEY61YV6+yoOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b5L0dQ6b;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFmb5EdQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC2D606A330
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 15:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AC2D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15065606A31D;
+	Thu, 10 Dec 2026 15:33:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b5L0dQ6b
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71ad047710aso1359914eaf.3
-        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 07:26:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796916403; x=1797521203; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CqYJORQj7xevT2MZxyt7R2wdtmALBZE2/fRWurCI8ss=;
-        b=b5L0dQ6bGiO6/qBb56bDkh6KO2AEIXR4GohOx1JiSVmAzJ0Stkaa4e5K4GBcQeUAS7
-         qrGfRwQfg/hRmwmMLBpA0upzuYuUANGq9LpIwgclrTw7333+k+jpG2yIJlVA1ntieU55
-         pr8QIu5cHCtFAH7vaJYgq+RygVDUspdAyNPROYZZVudT2PR2VTG9XQHdJPfUNTIDhBmy
-         r/CuybVjOZTsaew9Kpjm8Wad7nabsOfIA8tVIE5uwnCkxVbaW03cdqZHbsoBNmGrRMGz
-         ZDPDq06YgjmM+IDbm3WfEdCHzfc+11Dp0xOx/fy6TsFZvEzCv/Wk0NzOSGgv6O9UAEg3
-         qF+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796916403; x=1797521203;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CqYJORQj7xevT2MZxyt7R2wdtmALBZE2/fRWurCI8ss=;
-        b=nGlQdjv+DMcQmOc55ST6VbF4mVdXfQu1hSUSAgOY/Ul/QP4m7NIe51h56Y3Pki+RR/
-         H+b7ucUMZp0Mr6Tr+IEA8A2+x3Hk6A00YLblWUZ5DJzaaOPr2rl6KgWMQD0U125ZsWzL
-         VLjJmnZfor2tU2LZgs1wBZtMdL0NkqyaziukmWszcGhBBxDvnuuTebaYIOH75+cwNpGs
-         ptdPlz4VHmNlcQkZjHjFDkhX1g9KQNlQnBSv9HZAoKYC9aT9QTUQo+60BOdqSu1RjlzE
-         2P01wPAZKJ9QlbNmx3f2Unuz+v1ELt/uie9B+LV+tPLMz7YQg9WbPKYPXNz/6oWyKGvE
-         AJtQ==
-X-Gm-Message-State: APuU4Z9HRq4DW38+RI4ZjpLwtP1JqXPkFlyjwtlaxUbi8ILuwIXAarKJ
-	ZyOfCoEMoAY9AnuXU09m4lrOAAEyA2SQohFnJWpsWp1ujxPnQFJ/WQc6TKs7bg9G
-X-Gm-Gg: AZFdTZdSE2ZMF8SvjoFjOvpl7ENjABmAPYInTahxj20QmS1mGWMmlJ4MYoEOXMDkfmv
-	vuirrsbsqfaeOooSxArr581ewrTrGrR9B+pDXdqoNoVbygYjv22eArI1GM/YQU9nIeoadykzW7r
-	V4dgcZoJywgnTvRlA6yQzjgI/uzxagGJmUf1TmQp91orQHv5oBAF+W9YID5BFlJvaFn3/TrMMcY
-	kGbFmsSpu/9F18OkoTmMwL76/Y1ashVJI6AnuQl0wknejuexGBARIfr5zm2lFVafMuTDYHQQI7q
-	hfm5LhKd6e//akPhc5Mo3FFjeN8sK4IQUH7jLhdh1VPKNckRJPWYRe5AL2Epea73F3K82NUDofd
-	e3OOzud1O6NNKAj1G8L7792r5lDnFBZ5Ssuv5DRd9+B8drN/rfwAWWAzilg3e+rMJi1KVa+g8BM
-	+RyEAR7/IhmWZ1jynxgw8Td7Mz5PmCMFShlz07ACvhHczkNif3RUDwGzsy7iXUj/lyGonWSLiML
-	B49aNS5HwAkSndjtK/o8iU7+c15X/NwDJ0OyiqpNPq5ZTw6m5m0BAcxcencvR3rHW9iklWZRRtP
-	UZ/BWjIb8VTwIRIifHO8IVnZ5GXU31ASHfsRAgZyULL9HjP9BpmTIEfUXKeXP9KfSkXW6fU5pBh
-	6Yzpq4vg=
-X-Received: by 2002:a05:6820:3384:20b0:71a:e7ba:8ae8 with SMTP id 006d021491bc7-71c2964d658mr3788185eaf.1.1796916402567;
-        Thu, 10 Dec 2026 07:26:42 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:5a::])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ac90275sm5331574eaf.8.2026.12.10.07.26.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:26:42 -0800 (PST)
-Date: Thu, 10 Dec 2026 07:26:41 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Johannes Weiner <hannes@cmpxchg.org>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
-	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org, 
-	kernel-team@meta.com
-Subject: Re: [PATCH v3] mm/vmscan: don't demote in memcg limit reclaim while
- the node has room
-Message-ID: <20261210152612.3155944-15-joshua.hahnjy@gmail.com>
-References: <20261208121446.2571154-1-joshua.hahnjy@gmail.com>
- <sashiko-outbox-258715@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFmb5EdQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 765051F00A04;
+	Thu, 10 Dec 2026 15:33:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916792;
+	bh=BqH83S2YoApdqrqh3x8lxwTnClwtBsgS6UNP3EL1Bj8=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=iFmb5EdQooV9ch5hj0o47hDeCnUdji8b+aEmlQZYyHm58Q46bM8G5hHV0nsmTSLXE
+	 OHvlLj3Xsb+W4paMTJHNA9ZB9QycGDAErxPQ7BxZW6C8z+jXZAwEAcHaMdMDNAsOR3
+	 lOPhH0gyc6KLDjVu/D+xiz9+7CRtuEhm+EfPjZzfO1z+jdZ71Q6PrMkjyddM6xicv6
+	 TH2HHwOHicd5E4VX+7rJgUUpLymKFg9kz1nmb4d5ltwTI/GhlaPGDHQdkRi0NcCoUT
+	 HW76F/LK9Vd84E4XhByZLETD75D/fe9RHC5vx52a55g6ER9Ce4VJbVhUhiM/T2kV35
+	 MJ0hS/AviAqig==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id C6BF0198003A;
+	Thu, 10 Dec 2026 10:33:10 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 10:33:10 -0500
+X-ME-Sender: <xms:NcYaa7NXY5RwNgFLn9VyyxqXRPsfutAu8yr8KDrGSJwKo7wEY8gbyg>
+    <xme:NcYaawz9qV1dfkFG0BRZRR6NBJtE6kaDvP8ug3bb8M8QP0KfwR8m_6RmjzxnNDo-w
+    ffsDEsCxc7rGT9imzjRKfWn5qAyJO1FsV4Vsrt3CYdxyj-qdbJV9MHY>
+X-ME-Proxy-Cause: dmFkZTF2/6PXUMaJLtvqM+ujQ4Xov3c9sGmd4R0cmFF7VVLylTqo1BP2xRy/nqyI5Dsz7p
+    qhdWzUB4IP3d/YSuwSd6pS2PpBY4REAr0JcC8PoCPdhf1FpMsZW2NU/5O6mDb/vx5QDwnU
+    Z8Ohxrn2awIyl7TlZFKbih4XHRBbewPRuBFQKa0UANASS4vJ4cnhM6egoY3UCcKMZaOwQP
+    dGaqa4ifcfH8HT3UZJGHkctKEsM+puW/tpfnJs/DwMb2nTlkDjy9EXFGyf+iJTgZjc1zJT
+    CX3kV76IutwR2r3P1fpb3rCnXSbP/c26gVQK7UZPBSvlOhV5T7pnHdv/g8riRaNtRyePrG
+    IJRpN1WRcsrrHIkAx1BPfFZAUuF26I2X7X9GDA1Q6Fl6h+aGZ/wtOfZ4vDePL8ERhznbUs
+    vaWSjvMbQC2Yw7vPMSXvyfeg5lLDKER58J+GW6MvQLWOZkFtV3v9UVs0PEb47eZHCGwoY9
+    vr/QpggrLzrWnvS9TqYF55pEENB0b1fA4hobNyHgqRE9oHC2O8rm342gLuaXLvv9F2TCN9
+    64YZNctXOyME0CJgVMuXdb0QPVxR+1ImR1vdVMRm4swEwnvGyTNTG66OS9kznHmtTQE+IS
+    A4Wq9cD+lo8lOuNY2/LJKUVk6LUc+gIPnYg9Mhr4LcvsYMlFqrl0C4gkDWQA
+X-ME-Proxy: <xmx:NsYaa7iWG8t6ZiVUlCO1OBMKfYCXSOnUAiuOlcfLUKOs-loxcXxC1w>
+    <xmx:NsYaa7u9Ob1CmwAZ6Ctd5pSSJCQiV6ysftMScCxhIevcQFbUUEbE_A>
+    <xmx:NsYaa04lM81CVWSNsii_dI0eeSGZC1mxnW3bDdMioj49yT7eROQzow>
+    <xmx:NsYaa_NlID7j9iBYwdkPgFZH-QXEnjyILfuLAAmoNun1826a6eyosA>
+    <xmx:NsYaa6uJ3avFwDX3mv6k3ySaMWjxjCXB6rJsjPnF4AAGRfVGXJAhm301>
+Feedback-ID: i36794607:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 8D0F332A009E; Thu, 10 Dec 2026 10:33:09 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -105,74 +77,44 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-258715@kernel.org>
+X-ThreadId: A3ORITGpy1Lo
+Date: Thu, 10 Dec 2026 16:32:49 +0100
+From: "Arnd Bergmann" <arnd@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
+ "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
+Message-Id: <490102f0-0339-433a-93f9-f51913290b24@app.fastmail.com>
+In-Reply-To: <sashiko-outbox-261413@kernel.org>
+References: <20261210145406.2786343-1-arnd@kernel.org>
+ <20261210145406.2786343-2-arnd@kernel.org> <sashiko-outbox-261413@kernel.org>
+Subject: Re: [PATCH v4 1/4] arm64: kvm: save and restore ACCDATA_EL1 if used by host
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 09, 2026 at 12:14:58PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm: swap-margin mismatch in prefer_swap_to_demotion() and
->   get_swappiness()
-> --
-> 
-> commit 342369b54749f69e6b880ac45ce077ea64b4ede3
-> Author: Joshua Hahn <joshua.hahnjy@gmail.com>
-> 
-> mm/vmscan: don't demote in memcg limit reclaim while the node has room
-> 
-> This commit adds prefer_swap_to_demotion() to can_demote() so non-proactive
-> memcg limit reclaim skips demotion in favor of swap when a toptier node has
-> free pages above WMARK_PROMO plus one watermark step and the memcg has swap
-> space available.
-> 
-> > diff --git a/mm/vmscan.c b/mm/vmscan.c
-> > index 3db55735b8628..ddaca0d4806f0 100644
-> > --- a/mm/vmscan.c
-> > +++ b/mm/vmscan.c
-> > @@ -235,6 +235,37 @@ static void flush_reclaim_state(struct scan_control *sc)
-> >  	}
-> >  }
-> >  
-> > +/*
-> > + * Demoted folios stay charged, so demotion for a memcg at its memory limit does
-> > + * not reduce the memcg's usage. Prefer swap over demotions when the node has
-> > + * more free pages than the promotion watermark, plus one extra step. The extra
-> > + * step keeps a node that kswapd just balanced from counting as having room.
-> > + * Proactive reclaim and memcgs that cannot swap still demote.
-> > + */
-> > +static bool prefer_swap_to_demotion(pg_data_t *pgdat, struct scan_control *sc,
-> > +				    struct mem_cgroup *memcg)
-> > +{
-> > +	struct zone *zone;
-> > +	int z;
-> > +
-> > +	if (!sc || !cgroup_reclaim(sc) || sc->proactive || !memcg)
-> > +		return false;
-> > +	if (mem_cgroup_get_nr_swap_pages(memcg) <= 0)
-> > +		return false;
-> 
-> [Severity: Medium]
-> Can this threshold mismatch with MGLRU's get_swappiness() leave a memcg
-> unable to either swap or demote anonymous folios?
-> 
-> When a memcg approaching memory.swap.max has between 1 and MIN_LRU_BATCH - 1
-> remaining swap pages on a node with room, prefer_swap_to_demotion() returns
-> true and causes can_demote() to return false.  Under MGLRU, get_swappiness()
-> then disables anonymous scanning:
-> 
-> mm/vmscan.c:get_swappiness() {
->     ...
-> 	if (!can_demote(pgdat->node_id, sc, memcg) &&
-> 	    mem_cgroup_get_nr_swap_pages(memcg) < MIN_LRU_BATCH)
-> 		return 0;
->     ...
-> }
-> 
-> With swappiness at 0, try_to_shrink_lruvec() skips LRU_GEN_ANON and forces
-> all cgroup limit reclaim onto LRU_GEN_FILE, risking file cache thrashing on
-> mixed workloads.  Because anonymous pages stop swapping out, those remaining
-> swap pages are never consumed and demotion stays disabled.
+On Thu, Dec 10, 2026, at 16:13, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+>>  
+>> -	/* The host never uses ACCDATA_EL1 */
+>> -	if (!cpus_have_final_cap(ARM64_HAS_LS64_ACCDATA) || !ctxt_is_guest(ctxt))
+>> +	/* The hardware does not support ACCDATA_EL1 */
+>> +	if (!cpus_have_final_cap(ARM64_HAS_LS64_ACCDATA))
+>> +		return false;
+>> +
+>> +	/* Host context is unused without CONFIG_ARM64_LS64_ACCDATA */
+>> +	if (!IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) &&
+>> +	    !ctxt_is_guest(ctxt))
+>>  		return false;
+>>  
+>>  	vcpu = ctxt_to_vcpu(ctxt);
+>
+> [Severity: High]
+> Can ctxt_has_accdata() race with concurrent ID_AA64ISAR1_EL1 updates on VHE
+> and corrupt host ACCDATA_EL1?
 
-Ah yes, that's right. I'll address this in the next version.
-Thanks Sashiko!
+Right, the described race looks plausible, so I'll revert to the
+v3 version that did this in a more robust but slightly slower version:
+
+https://lore.kernel.org/all/f7f2033d-80c5-42d4-9e55-90f2589814a0@app.fastmail.com/#t
+
+     Arnd
