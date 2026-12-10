@@ -1,47 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934691;
-	b=0RKmw9H5SmoYU9kGYrP6PVt5ScCd7yq3bKxNP1w4PccPDBlUYl+WiBQTd2GGNi1ToPDv
-	 m9YkDH7bYyD+UpqSOG38pFCcOeXCH8dXOPA2I1qwwj51Jk88zzXHGVbFieLmqEpQb3OLP
-	 P8yxhNYXn1uToMo27hO7qbMb6S1XOo4j/ndPq/H/Ak86fGq9W5OfN7aVW50gx+ixCrIrK
-	 jf151BNBeAd3sO6C8MvlH8t+FS3QZ78ErVEMUJoy1Rxon11r5a7DX4iR17tWkorL7ftyi
-	 b3Af1mWUw4Rt8x0SRIXE1qQ91/1QBKFCCoIoIBcgphjPMFQPlSXyn+sF6sXOEHa7Oow==
+	t=1796934803;
+	b=ytLFzvIYwPKop2aW6VJH1FP30QFtRrufqXYgUlmGedYm80rsmuN2brda8sY2oq3j6wth
+	 KLxsO5CcC7/8DzX9p0fj7VGbyS48I7VwZQP9T9jt45BZJN2rW7tWp64Q25I6y3Gv1n5x1
+	 p+iR7mtWRzVWquWa4aeO/V53rMJ4pS3gxXl/t+r+2AnJb+/JCw+wKuWesBrjzjUj1IE6t
+	 0StNvmlNZ/KFxVQ728P4AQy9/xgkYL2NtAT6qfn5pJBcjPg4P9FKlLYs2muuq0s5eXme4
+	 9NN/lSpuHT3addgfTmf+IsXnXf2TPxwZypTuP/ZHCKT/buLUwCwiELCTqBPDmeQPF5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934691;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Q8f0UmimG4BcCAWRa/PQS3BfNrZu0wF6NzNFcaugw/o=;
-	b=z3udyov30FkGAmjfHTarfp2gLstxf7onxL4ZwlxyxUfG5WhNbif1LLwQw5cIeddnau1f
-	 fqThk5KcT7QJO6VQuC+wlObAHxWo8aR9geVqU/A7YXK7pYE+row4A4HahYdHx3vW4Zohp
-	 e8wRkYVWoIg2lE3d4AerkBJlWiBqGCfKhKbMyzDCDqMxzTS9AbwkcaGZoBN3ZYNg+q60X
-	 gwsDt5VtI4lYJorLNmodMdfVp8j7u7/mS4baMarlwqlg00nZwQmj9F2ksiazNoJ7CB5ph
-	 imu3LTyvcqwVf4yt2BW6kUgk3UHchLfkRMeBsgPzckA7UETm4+qcs8cXnKDCQiIKCVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934803;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
+	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
+	bh=nThykjzkZSF3etFZh+C8pTGkmss13UR5iVmr947HgI8=;
+	b=niOZhfdBgyI0Dqt6OdaXhYixaW+g3Zl8yEQWhiguyBsYCbLWjwak/w9WSs0JEQj9zaot
+	 HmqWe0iuDIDAatCDjicOdxcsQh3vlTZpdISLxakqBjEWKCyAmjAWHNDo1rGBbmAwzeBkV
+	 FSPxZOjBAPhe3YALQBwvdeFnyIb8AZmRbKJIei70w2UuUW4JqPRwbYgbcLLI6uZIqJCm5
+	 h2lD/FNkmpk6Uthn6Q+oVJ1IwH6zYhYhY4gsHRZLq7ebv+DBCD6YJoyJ8YPNuGvY7JiHx
+	 5yMeRJz/ndfF3qnT8tKB99UMWlho3JrKWe759sb2XrGhMaEqiG07OC0QYiGzGQCQ1EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPD9pQ+j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ote8YEd+;
+	arc=none smtp.remote-ip=74.125.227.131
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EC0D606A31A;
-	Thu, 10 Dec 2026 20:31:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CEE606A334
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 20:33:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4CEE606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VPD9pQ+j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DFA51F0092B;
-	Thu, 10 Dec 2026 20:31:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934690;
-	bh=Q8f0UmimG4BcCAWRa/PQS3BfNrZu0wF6NzNFcaugw/o=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VPD9pQ+j1a0/ch1f8iHcKz4iLKU7TjPuz1zImuuLReJrf2+TfCSn+lb3u/ECFnLh4
-	 sEkyks0fm+vMEUFHLn2CZLuCiYFVCRp0xfkA6biSVfe9hNoBTox5tLioqoInCwVtGh
-	 f1CXtAEp4i4Z++7iaG9DuIMM1h048vLWXhci4wdS+K/8IFiVPwbw9PxklcA496zUir
-	 rdKm3Ti1GY0UrGCCrQPcmNCL5Ns7YR94byNnHzt1Kn/bk37vVtY2N5mthirQI3NsQV
-	 w69GSRwMBHjGhyEzkvL3Zjr7rU8v5R7NdxAWArc5yzWDFwGAPdlJHCkrAj27/qAWEp
-	 vzr8qPN+f5BJg==
-Message-ID: <65ffc03a-a6ba-4fe7-8c16-ec502b9afbe5@kernel.org>
-Date: Thu, 10 Dec 2026 21:31:23 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ote8YEd+
+Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b52896ae66so75733a91.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 12:33:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796934802; x=1797539602; darn=lists.linux.dev;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=nThykjzkZSF3etFZh+C8pTGkmss13UR5iVmr947HgI8=;
+        b=ote8YEd+YE6qezOyMi4R49mC0Jfw4PxR/XJ1cju0/Qf2RT0TA4eJzAGQ7wy7otCNhY
+         lsOQbA72Iz0qPTvSg4lAqRfI06astUG3cUol0Ac5K3lGSJ70rBym0fpkGA990XNgDLQP
+         i9CSv0T3Qie62uHoomkZC/31T089Lmbl7UXICJTpNrWjRgItDys18JeXtgPkaIUWqE6o
+         4OZudHbUHq7+wsSviOfMAYu0WkTf4fK2s77JLaGqH8iGjaYDuW4s2NJ0JU2yxQ2c3Q8k
+         SNkUFrz2FYwzA7LWB/wvyDTxEs2os5D+ymhExqKZj6bm9AvZVDqb1i92ord6k3dK4nIn
+         TjZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796934802; x=1797539602;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nThykjzkZSF3etFZh+C8pTGkmss13UR5iVmr947HgI8=;
+        b=lgRTMSA0HsDCyvjvilH/Buy/B/6pirjKcLoI3Km7fjgnGgHs9I5917MAYNDGqPI3EW
+         v3/PRD9KO0+7YyaY+fv6XwX56Z4cWct0df8xi3Rzj75YLY0QBaKye7vWmRzLR8E6c0b9
+         Rrs/GHT00ueZyP9eUQh68nFwM0+SmYJ0RetZg0OZCEjjouAwihLqpuXhjlXXrDFP2eIk
+         b6a1IbyDyoPDJ5mSqIodolqSeRMPMU0RDAmoJ6VMlXwAa6tthlIsPxYyroDPbjLxt4sb
+         UCItsAGJRQxKQFSb1c4Cp440rV8utEdN/VDd60F3DkNEg3uHrJMw0MotC+dCQn7wQgFx
+         rWiA==
+X-Forwarded-Encrypted: i=1; AL+hErG8xNBX4n8BFHUHFWWNL0OeAUfHl8K90A2EblmmgQD/snVn1bQy9GezwmpLgoB9pfAitr5V5wsrEbxVYYzi9CA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uG4q8n1cY5k2aGtNDJdd3/aHJ6BaXMZcoz2mepdxWRGkem9om9V
+	4y9AJsNSkWwobFnDxZT2HTXchZNzeSLvMfc2EEzYOID3Gw1IteryQnRQ
+X-Gm-Gg: AZFdTZfZwiIlKt+7+P0bcY/bCIgnD3/yfvOpmZPq7dpg5XZEW6AEjV+b+zuD9IX6Xby
+	qHPsQFGUcxT8lF7HVfc+XLjkIbArlEMR5NJeMA5cwdCgnX3puZ5e47GJsIEU2d7ZPKwTBdgUXhh
+	EL6OBRszOqJSmx1mqtki8TQwj3mGOagLbA9iw4XtYJZnr5WGONPBfepTVE8r27N4rCUKGHJZnsA
+	30fDoKOXbQWi23YFf7SV+8WwmJ5/0XggSDM13W0hcthzXk+no4ZNI6cnFenEKP+bSQ9GXt6M3yT
+	cY1DzTtPWOBw1cIcSAdYCQYoene0GWDFwgSa19kGP3eomzffCKCx9CYu6xFumZU+UlTT99nR5JO
+	SfdRWlTpY+4ple9HB2p+e6q5btQdRIGhJDixLoryzG8Q0/nbxGmFiYntcYXq89ahKRjFzW8bHeK
+	qOH4DeypnPVaAvGeHGdb4iOydrfuIYtkZYFoLoQqGZWmbFCYsEuW9u43W+okk7HURFlX1z1HFpF
+	CMFYRNIL213drgFNnq5+xTphbD90Ap2/PXuVuU/8YN8dPQ5cs0iDGKiLVIhg1DmXsXPG8iDvSvw
+	3jt4CGqJ0Hlj9Uw+zKLTHrrwjsjC9oai3jlAmUvyQmb+ZXigYVMsSrpaqxrWP/0PSVz2KuGXmLu
+	8u1qpvWOrdElaJBVhFI9toBRtSKQR09Oz9e70xVPUzD5wRXzyrY1FGUC2L8SMCCkU
+X-Received: by 2002:a17:90b:390e:b0:3b5:c67f:1aad with SMTP id 98e67ed59e1d1-3b8ba6daadbmr212437a91.21.1796934802141;
+        Thu, 10 Dec 2026 12:33:22 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f293ad99sm115453b3a.53.2026.12.10.12.33.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 12:33:21 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -51,102 +89,55 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] mm/memremap: call set_page_refcounted() after
- preparing the new page
-To: sashiko-reviews@lists.linux.dev, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- Jan Kara <jack@suse.cz>, Kiryl Shutsemau <kas@kernel.org>,
- John Hubbard <jhubbard@nvidia.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Oscar Salvador <osalvador@suse.de>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org
-References: <20261209-set_page_refcounted-v1-0-9608eebc4f7d@kernel.org>
- <20261209-set_page_refcounted-v1-4-9608eebc4f7d@kernel.org>
- <sashiko-outbox-262001@kernel.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <sashiko-outbox-262001@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH] mm/mglru: clear the idle flag on explicit folio
+ accesses
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Fri, 11 Dec 2026 07:30:18 +1100
+Message-Id: <179693461861.2.10788659130882113571.b4-reply@b4>
+To: Kairui Song <ryncsn@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Barry Song <baohua@kernel.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>, 
+ damon@lists.linux.dev, "David Hildenbrand (Arm)" <david@kernel.org>, 
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>, 
+ Kairui Song <kasong@tencent.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ Michal Hocko <mhocko@suse.com>, 
+ Oleksandr Natalenko <oleksandr@natalenko.name>, 
+ Qi Zheng <qi.zheng@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
+ sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev, 
+ Shakeel Butt <shakeel.butt@linux.dev>, SJ Park <sj@kernel.org>, 
+ Steven Barrett <steven@liquorix.net>, 
+ Suleiman Souhlal <suleiman@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Yu Zhao <yuzhao@google.com>
+In-Reply-To: <CAMgjq7Cx0NRNQvqZ1jw-FuFnMbGLrUgKrTf_s6uwVPT8Vy=m6A@mail.gmail.com>
+References: <20261211-mm-mglru-clear-idle-v1-1-935825d3a967@gmail.com>
+ <e1103b8e-e943-4b95-a223-b68447a24da3@kernel.org>
+ <CAMgjq7Cx0NRNQvqZ1jw-FuFnMbGLrUgKrTf_s6uwVPT8Vy=m6A@mail.gmail.com>
+X-Mailer: b4 0.16.0
 
-On 12/10/26 21:21, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] mm/memremap: missing Fixes trailer for zone_device_page_init()
->   race
-> --
-> 
-> commit 0fe9df9c77058272dcc59ab1ebbe2655fbce9e20
-> Author: David Hildenbrand (Arm) <david@kernel.org>
-> 
->> mm/memremap: call set_page_refcounted() after preparing the new page
->>
->> Let's just be consistent and prepare the pages before exposing them
->> to speculative refcount users like GUP-fast. Nothing should be
->> broken right now, so this is not a fix.
->>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> 
-> [Severity: Low]
-> Does this actually fix a GUP-fast FOLL_PIN race on large
-> MEMORY_DEVICE_COHERENT folios, rather than being a non-fix cleanup?
-> 
-> Unlike device-private folios, large MEMORY_DEVICE_COHERENT folios are
-> mapped by present PMDs (e.g. via migrate_vma_insert_huge_pmd_page())
-> and can be reallocated at HPAGE_PMD_ORDER via zone_device_page_init()
-> (as in lib/test_hmm.c:dmirror_devmem_alloc_page()).
+Hi Kairui,
 
-IIRC, no in-tree driver can trigger this.
+On Fri, 11 Dec 2026 02:27:03 +0800 Kairui Song wrote:
 
--- 
-Cheers,
+> Hi, Aveline, I think we might still have missed the page table walking
+> part?
 
-David
+Ah, I missed that. Thanks Kairui :)
+
+> I'm thinking that with FG, will we be able to simply get rid of the
+> idle bit, set idle will be just a folio_inc_lru_refs with a special
+> flag as parameter (lazy promote that folio directly), just an idea,
+> will that work?
+
+One case I’m unsure about is an unmapped file folio that’s already in
+the youngest gen with refs at LRU_REFS_MAX. If I mark it idle and then
+do a buffered read, gen and refs both stay the same. I think I’d still
+need the idle bit, or something equivalent, to tell that it was read.
+
+Thanks,
+Aveline Noir
