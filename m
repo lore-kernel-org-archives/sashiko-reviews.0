@@ -1,95 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921880;
-	b=WKY1ebURA+otn3ObP9G9lYrUCW6kHqmNshHKmhrkac1HJiHTWgMYL3VAlKtwJHQcVwNG
-	 h4PSLbgS3DaujyuLn/VY/4VzQznzCfLBUCDtj3a+C3h2ZBteIEvQEUifBHU9w3tC5jzNb
-	 LvHGBRLiOSUYQqdPucK/67Ae+zfA05l2Y+53NN8tBfYtr9yDzfdRtX0/vKqmRqBXPKkm9
-	 +zy2g9kDzm1CUtPhbBmNrQKKr7YSWQnDZXlrmXBbmi6QdVYMbVAcI1T1A/dHOaG5U7PhR
-	 G2IM/FAmKsgauDBJ2PdnOwgfpgv3ZX+sV4I59qDH/IkEbicp43NG5fVJHl/s6gycw3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921880;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796921944;
+	b=WFKmhu74aN6rGRyawy9ccoxgLWqMmMQ4mYhUACCbbFPzfxG3/nGY1HF4lulftk7UC7h+
+	 OOBf8Pdqy3a0PlV70lBqEkmjlmdXIgPpWjMirKhRRxbB2Q5Xso4OmADhhc4GBc62f534a
+	 mC3qPgCs411xePSjYIGrfd2DqUCkO78DI4TTUiQ+ATJdwnX81zmaQkawhVY1jku7llZLi
+	 SitCV7CUZzd14Y1tZJQxRG0DbF8S1LFrlTlDAjVqoHycal3saCFSgUiVLOhBMvhElhuqo
+	 a5E+GRTa1d1NTl+lFRYYuPGCI0DX6nIa3Ho78aPmhKKR8yj8y+/6omAqllqTeWpwsjQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921944;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=Zk7jref8rH4Nk5+cwm4LgZRGVovVTD8ICV9PhgBibH8=;
-	b=FH82RzDKC0HX5Fby3Q2F/1npHZA4yQ6bhKLrMc+B1jerKcOFXYlUkt7BpPB6hlfOAO9R
-	 v76NGaiWBrE4ZJ4W6Z8OPX04+0VcE5DaK9XkxxZoW2m+E/SPz6fQTXF9PWp5HOGZ92iMC
-	 7AdhYa0V1tH+PqM13gFVaEQvoUgD/h7hCcFO3VUs+Ks2NDzftikEnCm1HA2nZSMxCxgoi
-	 aKo4XbHm2zO0PgEpVkJzBA6N6D+ATt1+CKX/5didBPj3OgN455UMBO3tu8g7pVl7uPhHz
-	 fYpx4L/e3bmUYam4fQkVBOTt1rHnsjvDOFfzGL7KYjPkyudaa9jmidJZyT7jFXyDvWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T9rE4+Q7;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8UBdr+WJjtyU1WtJATmLt4OoW+AUptufooNhj31mT7s=;
+	b=vgS1G68RxroRvqXktZm1BWoPM2W0U8l1artksOVDPVHXiQIWFr6ATe+ZHi46QRNAZyJj
+	 aK17evWm6togfUA++J2TucP/V/1OUtQdOxHKlqFCgZ6WFuXBD1p6oGs7w7L4EnThgBHfe
+	 CPyTyI1TxvRX4Wh0Ko2HBorEh9zBVJGSS7M8IH0Jurswjo3PhDOwRJXhCMi8XUigMf5JY
+	 s/6klqkbxCczK0zJ0+hho9JVNcGFf9uyKtXiYiJl+VrgADP/KZ7Ixj7zIfgliPxtG9SLf
+	 6eTT6dqX+WVETXBFRn+yzaBzi0tomA97+BDKB7mbcnY4Xu7Ocb99/lcb8/Ysj/FFisw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=plf4KdPt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B1B606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 16:57:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13B1B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14EFB606A687
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 16:59:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14EFB606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T9rE4+Q7
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so229125e9.2
-        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 08:57:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=plf4KdPt
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-55be673e029so325051cf.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 08:59:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796921940; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gTzLCj8x7ESNOqI2aFWawHby03HoVMQP0/O8uUYdSAzYhaqNflX/Rqir4egF4Wzje+
+         /eWv23TN1Baih3v0i6E6PoKQiXwAqp+sXAp1SOn5i8/HXisrQOuKoNHqK0iqRLGuSIUr
+         ofb1qhmBi/oCfReeh0LCfwAg598efBWEmOgdMrt9ibmC6jX+/WBTH3NptI9M1+2/3fvb
+         PqQhDG1UAzxkvUkgbZn1myaFomkbjGAgDGIVZG/esORpOH/RzqU9npu/ewGXRMRl0oGO
+         0ZzYqmOtancez83A9RxYRxIkE0KrR2fUCIhWLTY/6ZGzWI8D4Mr4HVbEkOx3iK+78aJy
+         6Vjg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=8UBdr+WJjtyU1WtJATmLt4OoW+AUptufooNhj31mT7s=;
+        fh=7F5LCuz1ulyPbPDX3o+Yeu4QFdaXespd7GocVR6xAFM=;
+        b=iJEeBvaUgQluODm2B7h05r7ot2nrLcBbAQ2spHASMhFCQv0t/k0Ht+nvGpLg4CIKpe
+         wRAqN9JIVmPtfv6s3nmsRRXb4eZMQMBw30cpCYpp2j74rb+HiLS89819xmXci9EHHFGc
+         TSrbjzv+8mG7gPZVamK8m8bySeTJAGN4duqx2Vawuut40V3uAj7rKycRPHFlxL8Avkyb
+         hBUHPXgmORgmfWaYPB6Kd5Dl5VlLOIpweyCZVylvNHBwncwamYIJ/pLqdNNMxV5pyO5x
+         QACw7Tsm00Ny/q12jk+Lly07zzWNS7QNZIZP74CKiK/9K9kxRdT285fv3/mjBiZqdDVo
+         CACw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796921877; x=1797526677; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zk7jref8rH4Nk5+cwm4LgZRGVovVTD8ICV9PhgBibH8=;
-        b=T9rE4+Q7Kdp3azqhKnqk1wnEaVqNSjo0dMjkNfwgMb10FKgQii2FstWSHtTuvYbrnj
-         BhGBHTB+YAb4bK4/ElDnFKQdMAIxCa8LpgN4bL8BtC3fMUuP6Id4iC8oSdk0N2kSRm1/
-         OSdtzFvkYzIfTElp7PxeimbG3wEXG0uGmx271N+EJZMOrhOosjuBo6AX83wHXwzPJ/4B
-         bOKoX2WnLbltz+WSowpxclrhJtJIr8eQG61un6/8ybJuvwK4dIK815IYGEag7gxPdzCo
-         tw3Orj8zP24u2RaXmDnSR/+vNKterG5sxwVmrMHiSWZxhdmEg0/2wEd7Wr/9HgNmw4aO
-         auKA==
+        d=google.com; s=20260707; t=1796921940; x=1797526740; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8UBdr+WJjtyU1WtJATmLt4OoW+AUptufooNhj31mT7s=;
+        b=plf4KdPtJIREWALzVqmxTX3wRd01BaXZBpf6nr8BoHGiZ76k8A9RcmPFEf5W+TF2eN
+         d873YA4FewtpoOnhUq3hMKejFhHOBmhGoBX/uME5lNd+YazgJQV0VHL8ypd71av4OHtq
+         ND60lMq4pq+VJzMCPXL6lxyNUjY6addqtZyxr9WYosyHcuRFCczmnrepZ7y/U4CT1fz5
+         MDlu7nq1ptzydTITcuH2pMPFQJz5mdhLwDKFXuIpVowPSdRn7H97YwMqArPREGxyBHu5
+         xAVClNZrx2YEvBGO3IpY9I0Bfhuvt4+xXvvuXHjHtxE2/8/CUNqfRJcHaPvggrdiEq/Y
+         +9lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796921877; x=1797526677;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Zk7jref8rH4Nk5+cwm4LgZRGVovVTD8ICV9PhgBibH8=;
-        b=y7O51Rhcpv8yIKinBml9zm9SzJQCf61Xz+24Tec1w9WS447j4o/dWLnHK3lHmb+VJa
-         EKjfdKxybgoXc51wUKVKLwkv6SytWCKm3nNWwwAHXJMG1QvYeMyF70HBdBIf3dQEccP7
-         hmh5Xb+OxHvKk9Au89JuaGZhnbfJKccMtzZ85WOAl0NFcKvzP8j/88vUq7keA7lBrrVJ
-         Ih8UelRypL97Pz4EvifgZ4ICGYIc8DmDz55ziNPgW76zZ8zkcWPFo9t2Txn9vyngRRZP
-         ZMG8chAsLnO1tiCM4to73GeAiqi2WxMzz0KioXN+XvpdWgUY+p9+hM/14SZpwzygGb1o
-         1kdA==
-X-Gm-Message-State: APuU4Z/sRUEfEmEi10EVcDkymyEpF2fg0tNR9qQj3JbkUqiXjcedn1iB
-	atqwByiSRMN+HU5Oe//+bme1K8VkLm2bVHgBRSDCEMJzf3Dc5B2TXrGtPzlJriPV
-X-Gm-Gg: AZFdTZelZFZNuZS94JokBu32PviUPkAFWhc0hLKZE9IpW/APnd7iqbEGQ3sQFiaj/VH
-	me+wLvGNl7DShjVlITiXuhHZ0IGPmqbepJrhFSkaNF/XwRpJrBmH8EnoqiXLXl1rHD7Bm56L/lw
-	K8jFW6jdyDqSiKYPTwpgA88CqIQ5iituOJpTaPdVpy/oLVbY0VZIpfXSZ8IdqafPhm0ni1/zf0z
-	4YZPTV6vMBA96hLeelD5XWaBSmJ6/7Vyu4o/kp7IHM3FCZL9jrCVX4ET865VYh/So+jjtgEo5o6
-	1FNYcLGBJ81bMIryhKCvLleUlI//DX45yAz+ScI0JYioAQEBPviQXh/Yvq+YSTNbd6ncloqIMed
-	82yz2Dq+3hakVR7UtBXFb22VLSvj3mZTSIRKPXkiEbnpLX3YsqjdOvA/+RFDH91iAYolB/fp4vm
-	YVBA1wHQ3X0qg6m+EIHnuIWO1NMRrzM4DI3rzb38zsdK3KN2ES9mSuZGRIG/0M8ci2bq6Ae6Bjy
-	pMj802uXXp4tBEc4IxE88YqoIrZvcVq/01uJr+ijdFo9Ekf433iZ2oh6GnXeCrovtfiaB48KfXy
-	HLBebfDsihtBFadQYCgNsjoImWcrgiFQuIYjbNzKok90AWeL0KcPS89NNhyQkRgHkdkuEGJrOU+
-	4NhJka3b2vyhFEpJ+LWuGoralTH+P
-X-Received: by 2002:a05:600c:c11b:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bc0ed2f058mr91728825e9.5.1796921877044;
-        Thu, 10 Dec 2026 08:57:57 -0800 (PST)
-Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2728498dsm1833555e9.15.2026.12.10.08.57.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:57:56 -0800 (PST)
-Date: Thu, 10 Dec 2026 17:57:55 +0100
-From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, 
-	conor+dt@kernel.org, Frank.Li@kernel.org
-Subject: Re: [PATCH v4 2/4] arm64: dts: imx8m{m,p}-verdin: Add camera
- connector nexus
-Message-ID: <ztvxjg2kyrrt3igtotouch3nrubbdtqz4dvbz6irkdpvg72km6@m3q6v4dwidpe>
-References: <20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com>
- <20261210-verdin-imx8mp-hmp-camera-ready-v4-2-cdd99c8793e2@toradex.com>
- <sashiko-outbox-261578@kernel.org>
+        d=1e100.net; s=20260707; t=1796921940; x=1797526740;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8UBdr+WJjtyU1WtJATmLt4OoW+AUptufooNhj31mT7s=;
+        b=Ygyzf61J51YD/Deql+YfCuoq7s2JCSYM5u1KAKbrOKrSdx2uXamqqLv6qf/v3MjGfl
+         gYaKl0nAlU01mZppyA0wGax6aCSOKFPuiUNYOGV5F5C65Fd1RDDusXY7GfTrGOeYYOek
+         DGjO0TeL5AU7/FprYxr7VQ+bItHYrEHdRDFHclORzw14zJawyTsDcGhsR85CnkVgTDV+
+         EII905dHUFIs0yLRJVFunQFsyS60d2bBYqORekg1/GzS3g4k79k39y2fEcPs0G2p7Vxm
+         deX14UuzWE0fUJ5kjyCfaxP/Dg8m01sG+heJamUrmOcJEPoRtmhB/nygoR6iSp8N2UkH
+         Ntzg==
+X-Forwarded-Encrypted: i=1; AL+hErGPIjwMaCmB/Hz2LlpCAKiRXx5G0fe3HPRp1khgfSI9nAN9z31gOeog/ufsoLWxv+0prAVVgZZ9+W2nfkfkVs8=@lists.linux.dev
+X-Gm-Message-State: APuU4Z9jhKOw0PNSSw/fPygW13nqJm7fFhntr+PP6jH7HhXRnIPuH0ie
+	K8I8rp9c2vr6OfcxJI196K0KSulj8aj8MXPsynBeqTHwpXhZpxDJSawZWx7Xy852/Y4lgTkGG8f
+	grQcft0BdiA50BJD6LLtF1TR4emMBySDbLnoIG1By
+X-Gm-Gg: AZFdTZc1t+hTzzrJP9jZk/7f7teKDp4GeMZ5LGY5BwlHz+u1tOMYmEZ6wP08REIVUk/
+	qQx3jpatFf7C8riBLxSOUMs7c2Ah5KYfmhhWTr/20Qk8ZjqM92FmxwjDzzVlRNj+8xHFJDLHiaa
+	wp5ntLbyKXEw7Qck4Fo/NBurRqoE/UfjtUQ4IbB5I8kJK7rMlUfWZ6ZNJofeS+hs+Uxkt6xfJj2
+	UySLqREh1amJkyETHh7rSfdws3Oe+WUqXUpvg10hhxUBLHzUbCHKW/cG2V49WHu+gf5mVOMZMRE
+	TbBfWsPLszL0xP7gtKT0ZCZehsKlb3wgD0Deeox1t1z9MOI5X/RN9LlKzcpdWElI2r8x9MdSvk+
+	HKQeYT5mGoCKi9mBeXD9id5m04cHOUs9ta5WbYDIqJx+AXIW9JhZqaj46aMkX9yN0pfl4p3t3s8
+	2NHJi3XOtDxShcGKzgNIHoWs4iqITqWbwGarbcmkvuL5/KVcmx
+X-Received: by 2002:a05:622a:a0e:b0:55e:36dc:c49e with SMTP id
+ d75a77b69052e-55e8bf4c7b5mr10707871cf.18.1796921938983; Thu, 10 Dec 2026
+ 08:58:58 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,91 +105,146 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-261578@kernel.org>
+References: <20261209020219.509452-1-surenb@google.com> <20261209020219.509452-4-surenb@google.com>
+ <sashiko-outbox-257902@kernel.org> <CAJuCfpH2ngdjc_sLtdYzSyb9c8DbkDXcCOD0b=tCfJJnL9VB2w@mail.gmail.com>
+ <4563b957-0c3e-4594-b7ef-25d1ae516710@linux.dev>
+In-Reply-To: <4563b957-0c3e-4594-b7ef-25d1ae516710@linux.dev>
+From: Suren Baghdasaryan <surenb@google.com>
+Date: Thu, 10 Dec 2026 08:58:47 -0800
+X-Gm-Features: Aa3M54qo8VZdibfZJldKbEIQUU33QO1rBZ1FP1wMs4PBbWk0d15nZmHeFzry0-w
+Message-ID: <CAJuCfpEB1Gxd1=Qx_yeeaPKdyPxZn1q-dROXDwowSDDoTaErdQ@mail.gmail.com>
+Subject: Re: [PATCH v2 3/3] mm/show_mem: avoid unsafe locking when reporting
+ allocation profiling
+To: Hao Ge <hao.ge@linux.dev>
+Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org, 
+	vbabka@kernel.org, hannes@cmpxchg.org, brendan.jackman@linux.dev, 
+	ziy@nvidia.com, bigeasy@linutronix.de, clrkwllms@kernel.org, 
+	rostedt@goodmis.org, pasha.tatashin@soleen.com, pyyjason@gmail.com, 
+	usamaarif642@gmail.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 04:16:52PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] arm64: dts: camera-connector-0 breaks fw_devlink GPIO supplier
->   resolution
-> --
-> 
-> commit 0abee0ad8aca800f34f61fd609e1dbfa7d013330
-> Author: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
-> 
-> arm64: dts: imx8m{m,p}-verdin: Add camera connector nexus
-> 
-> This commit adds a camera-connector-0 GPIO nexus node to the Verdin
-> i.MX8MM and i.MX8MP carrier board device trees, along with labels for
-> each module's CSI_1 receiver, capture engine, and I2C_4_CSI bus.
-> 
-> > diff --git a/arch/arm64/boot/dts/freescale/imx8mm-verdin-dahlia.dtsi b/arch/arm64/boot/dts/freescale/imx8mm-verdin-dahlia.dtsi
-> > index 3d0b149681310..a09e8e8b178b7 100644
-> > --- a/arch/arm64/boot/dts/freescale/imx8mm-verdin-dahlia.dtsi
-> > +++ b/arch/arm64/boot/dts/freescale/imx8mm-verdin-dahlia.dtsi
-> > @@ -4,6 +4,23 @@
-> >   */
-> >  
-> >  / {
-> > +	verdin_csi_1_connector: camera-connector-0 {
-> > +		compatible = "toradex,camera-connector";
-> > +		#gpio-cells = <2>;
-> > +		/*
-> > +		 * CAM_1_CON_RST       (pin 11) - Verdin GPIO_5_CSI (SODIMM 216)
-> > +		 * CAM_1_CON_PWRDWN    (pin 22) - Verdin GPIO_6_CSI (SODIMM 218)
-> > +		 * CAM_1_CON_IC_DETECT (pin 23) - Verdin GPIO_7_CSI (SODIMM 220)
-> > +		 * CAM_1_CON_PWRCTRL   (pin 24) - Verdin GPIO_8_CSI (SODIMM 222)
-> > +		 */
-> > +		gpio-map = <0 0 &gpio1 0 GPIO_ACTIVE_HIGH>,
-> > +			   <1 0 &gpio1 11 GPIO_ACTIVE_HIGH>,
-> > +			   <2 0 &gpio1 8 GPIO_ACTIVE_HIGH>,
-> > +			   <3 0 &gpio1 9 GPIO_ACTIVE_HIGH>;
-> > +		gpio-map-mask = <0xffffffff 0x0>;
-> > +		gpio-map-pass-thru = <0x0 0xffffffff>;
-> > +	};
-> 
-> [Severity: High]
-> Does adding camera-connector-0 with a compatible string break fw_devlink
-> supplier resolution for GPIO consumers referencing verdin_csi_1_connector
-> (here and in the other seven carrier dtsi files)?
-> 
-> Because toradex,camera-connector is not in of_skipped_node_table,
-> of_platform_default_populate() instantiates a platform_device for
-> camera-connector-0 that never binds to a driver.
-> 
-> In drivers/of/property.c, parse_gpio(), parse_gpios(), and
-> parse_gpio_compat() call of_parse_phandle_with_args() instead of
-> of_parse_phandle_with_args_map(), so fw_devlink links consumers to the
-> unbound camera-connector-0 device rather than gpio1 or gpio4.
-> 
-> With default fw_devlink=rpm and CONFIG_MODULES=y,
-> device_links_check_suppliers() defers overlay consumers with -EPROBE_DEFER
-> until deferred_probe_timeout expires (10 seconds by default, or never if
-> set to 0), and no supplier link is created to the real GPIO controller.
-> 
+On Wed, Dec 9, 2026 at 11:50=E2=80=AFPM Hao Ge <hao.ge@linux.dev> wrote:
+>
+> Hi Suren
+>
+> On 2026/12/9 11:05, Suren Baghdasaryan wrote:
+> > On Tue, Dec 8, 2026 at 6:43=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+> >>
+> >> Thank you for your contribution! Sashiko AI review found 1 potential
+> >> issue to consider:
+> >> - [Medium] mm/show_mem: atomic_cmpxchg() drops RCU guard protecting
+> >>   module strings
+> >> --
+> >>
+> >> commit 9f7a82c5b0cf4ca92c1acd3974b75c755f0e60e3
+> >> Author: Suren Baghdasaryan <surenb@google.com>
+> >>
+> >> mm/show_mem: avoid unsafe locking when reporting allocation profiling
+> >>
+> >> This commit replaces mem_alloc_profiling_spinlock in __show_mem() with=
+ an
+> >> atomic flag and skips trylocking alloc_tag_cttype->mod_lock in context=
+s
+> >> where unlocking the rwsem is unsafe.
+> >>
+> >>> diff --git a/mm/show_mem.c b/mm/show_mem.c
+> >>> index b938cbcd774a1..503c94faa0c00 100644
+> >>> --- a/mm/show_mem.c
+> >>> +++ b/mm/show_mem.c
+> >>> @@ -433,9 +433,14 @@ void __show_mem(unsigned int filter, const nodem=
+ask_t *nodemask,
+> >>>       printk("%ld pages hwpoisoned\n", atomic_long_read(&num_poisoned=
+_pages));
+> >>>  #endif
+> >>>  #ifdef CONFIG_MEM_ALLOC_PROFILING
+> >>> -     static DEFINE_SPINLOCK(mem_alloc_profiling_spinlock);
+> >>> +     /*
+> >>> +      * Prevents concurrent reports from interleaving. Use an atomic=
+ instead
+> >>> +      * of a lock to keep it valid in any context, including hardirq=
+, NMI,
+> >>> +      * and on PREEMPT_RT.
+> >>> +      */
+> >>> +     static atomic_t mem_alloc_profiling_busy;
+> >>>
+> >>> -     if (spin_trylock(&mem_alloc_profiling_spinlock)) {
+> >>> +     if (!atomic_cmpxchg(&mem_alloc_profiling_busy, 0, 1)) {
+> >>>               struct codetag_bytes tags[10];
+> >>>               size_t i, nr;
+> >>>
+> >>> @@ -462,7 +467,7 @@ void __show_mem(unsigned int filter, const nodema=
+sk_t *nodemask,
+> >>>                                                 ct->lineno, ct->funct=
+ion);
+> >>>                       }
+> >>>               }
+> >>> -             spin_unlock(&mem_alloc_profiling_spinlock);
+> >>> +             atomic_set_release(&mem_alloc_profiling_busy, 0);
+> >>>       }
+> >>>  #endif
+> >>>  }
+> >>
+> >> [Severity: Medium]
+> >> Can replacing spin_trylock() with atomic_cmpxchg() here cause a
+> >> use-after-free of module codetag strings (ct->modname, ct->filename,
+> >> ct->function)?
+> >>
+> >> Previously, spin_trylock() held an RCU read-side critical section acro=
+ss
+> >> alloc_tag_top_users() and the pr_notice() loop (disabling preemption o=
+n
+> >> non-RT and calling rcu_read_lock() on PREEMPT_RT), blocking free_modul=
+e()'s
+> >> synchronize_rcu() until printing finished.
+> >>
+> >> With atomic_cmpxchg(), a preemptible __show_mem() caller such as OOM
+> >> dump_header() has no RCU read-side protection once alloc_tag_top_users=
+()
+> >> drops alloc_tag_cttype->mod_lock:
+> >>
+> >> CPU0 (OOM dump_header)            CPU1 (delete_module)
+> >> __show_mem()
+> >>   atomic_cmpxchg(..., 0, 1)
+> >>   alloc_tag_top_users()
+> >>     codetag_trylock_module_list()
+> >>     ... collect module ct ...
+> >>     codetag_unlock_module_list()
+> >>                                   free_module(mod)
+> >>                                     codetag_unload_module(mod)
+> >>                                     synchronize_rcu()
+> >>                                     free_mod_mem(mod)
+> >>   pr_notice(..., ct->filename,
+> >>             ct->modname,
+> >>             ct->function)         <-- use-after-free
+> >>
+> >> Because those pointers reference string literals in the module's
+> >> MOD_RODATA section, free_mod_mem() unmaps them even if the module had
+> >> leaked allocations, causing a kernel paging fault when pr_notice() rea=
+ds
+> >> them.
+> >
+> > Huh, looks like the mem_alloc_profiling_spinlock was playing a hidden
+> > synchronization role here... Let me think how to fix this in a better
+> > way, so that synchronization is obvious and not hidden.
+>
+> Yes, I actually have a similar case here as well. Maybe we can combine th=
+em
+> and find an elegant solution?
+> https://sashiko.dev/#/bug/linux-69756363-bd2b-478b-b5b3-fd6eef91a578
 
-See my reply on patch 1, should be fine.
+Yes, I'll refactor alloc_tag_top_users() to be run under
+alloc_tag_cttype->mod_lock. That would be the cleanest way I think.
+Will post it today evening.
 
-> Similarly, gpio_shared_of_scan() in drivers/gpio/gpiolib-shared.c calls
-> of_parse_phandle_with_args() and skips targets without a gpio-controller
-> property, so shared GPIOs routed through this nexus are ignored.
-> 
-> Core OF fw_devlink GPIO parsing and gpio_shared_of_scan() should resolve
-> gpio-map via of_parse_phandle_with_args_map() before consumers use
-> verdin_csi_1_connector.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com?part=2
-
-Regarding the gpiolib stuff, here Sashiko did find a gap that a
-follow-up might want to address.
-
-We're not affected, because we don't share the GPIO routed through the
-nexus, but if people do start doing that,this gap needs to be closed.
-
-Kind regards,
-Ernest
-
+>
+> Thanks
+> Best Regards
+> Hao
+>
+> >
+> >>
+> >> --
+> >> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209020219=
+.509452-1-surenb@google.com?part=3D3
