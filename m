@@ -1,68 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906979;
-	b=AvUoInOQr2jEQvkOB1lF4BJzc59QdW7a9W15cw9H4g+x/ln7vAiml4GN7XC6FsLFG6pg
-	 Puspo8YKZKIK6jnwRQWDq0wWoX18sCCcbKA3y8JI2rqsLc5qd/XkBQzbOju+T/73ew0Jv
-	 0eKN0uDfWbIHRAqrPIM5qCM7h65sLU4CNlOxVv8w4k17Y669Hx8B36qrYEOL+awTB9VOc
-	 OHOeQ9DDc7mYtXBh3EtUr/S/4ogznXgDLxAnsI3kGmdIzoKdRnD57yALpM0WLCSZoNWJw
-	 FR4FbZxaI974pbmjPVLCpg15ChVOxR4HvtfD+Dl1uISCVJj4TDZzhQRxA0yyNNwvmfA==
+	t=1796907394;
+	b=qjwoqR1QsJDnReLzx11R9uZwv+KvpYMhL9L/QBhWZdWI3fGgN9lFSTJyAwS3y1oUR5ez
+	 xPPLWtnDk862cpjB/ai4iz+C6l7lAdW2or1cGv9lFStDOi2d80g5Q6eW+JQMEJFNL+fvu
+	 Cths0fvHjKPbP7xf0VliwUjJiC7f/YSgpoGx43MqEql16W0s00EQBbzfM6CV6fcEukWXD
+	 Jhpn33fXMZwdTUSm/fa3v6DpDOzZZxpsRBnmMzi405+/xvrHTreSsxiA/wB4U4GDZ46bV
+	 0PPejIJfWnUPvCyQnyfObcv5RKdFJJw4X8YkVlDM938UZ69WASBXODvsJ/LXJlUDiSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906979;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=SD0BxD6K+TIaOaHiURNn+ziAenYc7RTOOJg/ClE+HyU=;
-	b=UJruizo/M3/uGUHLwIc1YtyEzr1K8L4PitrXHCNvD7IVdSUcflGQGcRIRLHgvvXKqZbS
-	 cpz2koycEgbRwkuD3Xyasesb/Yz1hD++tfs8gmfAs8NqKg0V9sJroIrZ2SLKrjTeePuVr
-	 K8DLLPuKAUbMfmIlx2YabeTKaJaMX2c6BM+H9ue+Q9nSNYPGgYi4qtekpz1iusTNfkG0U
-	 h0JPbC6pORPsOcX46k9dl4w2wtqSyfnQy3y0eesZN0wDd/G+Edm2o3fo5WmpYOUB57Eb3
-	 vipAoqZKYpLOtRNw5QlgY3H0aOyJjJOWcA00G3c6Qm/gEfo+hAGMz/sW0beH9cRrXaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907394;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4x5X6VqoK8mLlKXPpqW/M3JYrZEibecAGvZkTsyEV7s=;
+	b=R1oQoGtyYuGULVspzohYOlJQUeqET4tbTEqCGRyw6045WcDqj+fITm5EyVekTIZfJWDt
+	 d1AC1UomU4LDrg5yIc8fcWCf3PCX2UsLJzvpiJF56HPkGPO139KE8Qqmo/ZZNnA4YBbyp
+	 XGTOn13riT9KFEow04bkEwbDaOUMICNy41/UcPAeSYZe836611QBC8uOXdGQ5Ecyxr/+P
+	 f9DO5UFu++n0bu2m1ymAYmgdSy7JJ6e397QI3dbjOFUipmA51Kx1y/8M++NPVvPYDfcZM
+	 c4zLas5ROHAAXKxFuWJCOyIGvnlA5GQKdqSIzUF6C4sI8gdvKBUyThRG1tAmMl+wBIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cFudUga5;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyCTcXP2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A696C606A325
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 12:49:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A696C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5049606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 12:56:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cFudUga5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796906980; x=1828442980;
-  h=message-id:date:mime-version:subject:to:references:from:
-   in-reply-to:content-transfer-encoding;
-  bh=SD0BxD6K+TIaOaHiURNn+ziAenYc7RTOOJg/ClE+HyU=;
-  b=cFudUga59dNmku0Y++Xg8262sQJi+o4Cu5NcIuKP1MSY4XiAPnJmcpUn
-   q/fKf+1edXFfVR6PtnrQKoRbbmhZ4vjSxzP9xq++x2+k2ESfvZV6aA+Tu
-   VzNMwYBhSQurIbEZk8Gj0HxDVmuuiJTABuZm8XNlNzefYOAIsSgSIE3uc
-   T0KnnHjAmqRcUltm1XSIr4h1d3YckcG6Y4z98gZW1/05kV4Wbkj+rETQB
-   tvEXZj5SUPIvkgVeJ5/ZSSeMSDuoOj85S4e5YyEGPRVDmaCj5Oo6pN3Wz
-   b6UcvA28PbdFJ4kx1ja245awslcRF7CGV1jIlgzNv9dKJUc4o+tKzVKBK
-   w==;
-X-CSE-ConnectionGUID: mCG7z+LiQ2GZ59TeVJql0g==
-X-CSE-MsgGUID: R39BwateQGunHqXk+ESQKA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5881187"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5881187"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:49:38 -0800
-X-CSE-ConnectionGUID: Vr+NOfFoRoOQLfewV2TMYA==
-X-CSE-MsgGUID: LmKoCb1yTVCjWh/UpgloJA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15468402"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO [10.245.244.3]) ([10.245.244.3])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:47:55 -0800
-Message-ID: <0eee5fea-23c3-419f-ad90-5d7ef3a180fe@intel.com>
-Date: Thu, 10 Dec 2026 12:47:54 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyCTcXP2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B50B1F00A07
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 12:56:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796907394;
+	bh=4x5X6VqoK8mLlKXPpqW/M3JYrZEibecAGvZkTsyEV7s=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=jyCTcXP2GNYzRSB23QQ6ORkCzp7VwN1nOzKUZkfk5ELi63txXco9iQyqShdLtn5fI
+	 GJaQ5tvbcjYqm+M4NyxEnaBvV6gIFqjSnTaDf1LWi3dEAL9RbMUs88t3C4vxc0YPxN
+	 cdpOGUu5trnRJ5BqrjBvm5/82Wjt0vUiF4JojcMFAmryDzjiMNAuFRMjNEodbT4eAM
+	 7kFl3J0EekbcKTOuXgTcV0OWkeq7plSvvKveXxbM9lrjK8tDJk+mSkvAzvd+uph7SR
+	 lltcaMKJkNJi6Ypb77jQqhyeSCXtiHXv+JRKDuF29j91fanQiUHMj/PEYWFMp4Dnk4
+	 fSByR8C2mTYjA==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c3b24a1eafso491352e87.2
+        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 04:56:34 -0800 (PST)
+X-Gm-Message-State: AB4q+uEg8R7+8SrMLgZs/1YIiAiIgeMsgxPVNusaAsZ81ghd7yQ+FRTB
+	YklgQWO1bOikjiyv6OkRJl4MnGTbHyn+nREEqTmSsOJQ5UntGXqBSSEr4PLsjZeofGPfaGtIk6I
+	k4SHbL0D4GW6wHfJY9CG7fThcJ+iEUpU=
+X-Received: by 2002:a05:6512:ba1:b0:5c1:4e30:7632 with SMTP id
+ 2adb3069b0e04-5c3b4b621a3mr1442527e87.26.1796907393329; Thu, 10 Dec 2026
+ 04:56:33 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -72,130 +58,97 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/xe/vm: destroy BO VMAs synchronously on unbind
-To: sashiko-reviews@lists.linux.dev, intel-xe@lists.freedesktop.org
-References: <20261210-xe-sync-bo-vma-destroy-v1-1-d87d6b4f8afd@intel.com>
- <sashiko-outbox-260976@kernel.org>
-Content-Language: en-GB
-From: Matthew Auld <matthew.auld@intel.com>
-In-Reply-To: <sashiko-outbox-260976@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <20261204140732.31223-1-jszhang@kernel.org> <20261204140732.31223-9-jszhang@kernel.org>
+ <sashiko-outbox-250237@kernel.org>
+In-Reply-To: <sashiko-outbox-250237@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 13:56:19 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnqUuTyFq8i4r3=xfeYcdDF1Mf5SRw63Jgm7VXoCA0xPg@mail.gmail.com>
+X-Gm-Features: Aa3M54q4BPEiFMSEq39K2ny5Aijdo96MtpkNNLyBzZ3cvjHMfZBfVeezGzFgt-s
+Message-ID: <CAD++jLnqUuTyFq8i4r3=xfeYcdDF1Mf5SRw63Jgm7VXoCA0xPg@mail.gmail.com>
+Subject: Re: [PATCH v4 08/13] pinctrl: berlin: add Synaptics SL2610 pin
+ controller support
+To: sashiko-reviews@lists.linux.dev
+Cc: Jisheng Zhang <jszhang@kernel.org>, devicetree@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, 
+	robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 10/12/2026 12:03, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] drm/xe/vm: vm->lock contention and TTM workqueue saturation
->    on BO unbind
-> - [Low] drm/xe/vm: missing Fixes trailer for BO VMA destruction race fix
-> --
-> 
-> commit 18037155ea589a8d5c3103601b4c2a1d0c9ee033
-> Author: Matthew Auld <matthew.auld@intel.com>
-> 
->> drm/xe/vm: destroy BO VMAs synchronously on unbind
->>
->> In vm_bind_ioctl_ops_fini(), unbinding a BO VMA attaches two callbacks to
->> the unbind dma-fence that execute on separate workqueues: vma_destroy_cb()
->> queues xe_vma_destroy_late() onto xe_destroy_wq, while user_fence_cb()
->> queues user_fence_worker() onto xe->ordered_wq (and syncobj out-syncs
->> signal directly from the fence callback). When userspace unmaps a BO,
->> waits on the out-sync, closes the GEM handle, and queries VRAM usage, the
->> two paths race:
->>
->>    CPU0 (user / ordered_wq)             CPU1 (xe_destroy_wq)
->>    ------------------------             --------------------
->>    /* unbind fence signals */
->>    user_fence_worker()
->>      /* signal */
->>    DRM_IOCTL_XE_WAIT_USER_FENCE returns
->>    DRM_IOCTL_GEM_CLOSE
->>      xe_bo_put(bo) /* kref 2 -> 1 */
->>    DRM_XE_DEVICE_QUERY_MEM_REGIONS
->>      /* BO still counted in used */
->>                                         vma_destroy_work_func()
->>                                           xe_vma_destroy_late()
->>                                             xe_bo_put(bo) /* kref 1 -> 0 */
->>
->> As a result, DRM_XE_DEVICE_QUERY_MEM_REGIONS intermittently reports
->> freed BOs as still occupying VRAM after GEM_CLOSE has returned.
->>
->> It doesn't look like we need the extra indirection and can destroy
->> BO VMAs synchronously, deferring only non-BO VMAs onto the unbind
->> fence. BO VMAs already have the fences attached to their dma_resv
->> by xe_pt_update_ops_run(), so TTM already keeps the backing store
->> alive until the GPU is done, while dropping the VMA's BO reference
->> upfront allows GEM_CLOSE to release the VRAM when the unbind fence has
->> signalled, giving more reliable VRAM usage reporting, especially for
->> single-process workloads.
->>
->> Alternative idea is some kind of extra flush when querying
->> DRM_XE_DEVICE_QUERY_MEM_REGIONS.
->>
->> Signed-off-by: Matthew Auld <matthew.auld@intel.com>
->> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
->> Cc: Matthew Brost <matthew.brost@intel.com>
->> Cc: Arvind Yadav <arvind.yadav@intel.com>
-> 
-> [Severity: Low]
-> This looks like a fix for a BO VMA destruction race present since the
-> initial driver import.  Should this include:
-> 
->    Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-> 
->> diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
->> index c774804ca5567..29b50eb30eb79 100644
->> --- a/drivers/gpu/drm/xe/xe_vm.c
->> +++ b/drivers/gpu/drm/xe/xe_vm.c
->> @@ -1368,7 +1368,14 @@ static void xe_vma_destroy(struct xe_vma *vma, struct dma_fence *fence)
->>   	}
->>   
->>   	xe_vm_assert_held(vm);
->> -	if (fence) {
->> +	/*
->> +	 * BO VMAs already have the unbind / TLB-invalidation fence(s) attached
->> +	 * to the BO's dma_resv, so TTM will keep the backing store alive until
->> +	 * the GPU is done. Destroy BO VMAs synchronously so the VMA's BO
->> +	 * reference does not race with userspace waiting on the unbind fence
->> +	 * and calling GEM_CLOSE.
->> +	 */
->> +	if (fence && !bo) {
->>   		int ret = dma_fence_add_callback(fence, &vma->destroy_cb,
->>   						 vma_destroy_cb);
-> 
+On Fri, Dec 4, 2026 at 5:51=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+
+> > +static int sl2610_pinctrl_probe(struct platform_device *pdev)
+> > +{
+> > +     struct device *dev =3D &pdev->dev;
+> > +     const struct berlin_pinctrl_desc *desc =3D
+> > +             (void *)platform_get_device_id(pdev)->driver_data;
+> > +     struct regmap *regmap;
+> > +     int ret;
+> > +
+> > +     regmap =3D syscon_node_to_regmap(dev->parent->of_node);
+> > +     if (IS_ERR(regmap))
+> > +             return dev_err_probe(dev, PTR_ERR(regmap), "Failed to get=
+ syscon regmap\n");
+> > +
+> > +     device_set_node(dev, dev_fwnode(dev->parent));
+> > +     ret =3D devm_add_action_or_reset(dev, sl2610_pinctrl_clear_node, =
+dev);
+> > +     if (ret)
+> > +             return ret;
+>
 > [Severity: Medium]
-> Can destroying BO VMAs synchronously here regress vm->lock contention
-> and saturate the device-wide TTM workqueue?
-> 
-> When userspace closes a GEM handle before unbinding, the VMA holds the
-> last BO reference.  Calling xe_vma_destroy_late() -> xe_bo_put() here
-> drops VM-private BOs to kref 0 under vm->lock in write mode, and
-> external BOs hit 0 in drm_exec_fini() under the same write lock.
-> 
-> In a VM_BIND batch unmapping many such BOs, ttm_bo_release() runs per
-> BO under vm->lock in write mode, running ttm_bo_individualize_resv()
-> and taking bdev->lru_lock and drm_vma_offset_remove().  That stalls
-> concurrent xe_exec_ioctl() submissions and pagefaults on the VM.
+> Can reusing the parent syscon node with device_set_node() and clearing it
+> in sl2610_pinctrl_clear_node() misreport the device modalias and race wit=
+h
+> driver binding to cause a NULL pointer dereference?
 
-Maybe, but we already do a bo_put() directly here, if the fence has 
-signalled, so not super convinced this is a big deal. If this is a 
-concern we could maybe check if the bo has been closed? For the case we 
-case about the unbind out-fence is waited on before the close, followed 
-by querying the VRAM stats.
+Eh seems esoteric.
 
-> 
-> Because xe_bo_put() now runs before the in-flight unbind fence signals,
-> dma_resv_test_signaled() in ttm_bo_release() returns false and queues
-> ttm_bo_delayed_delete() onto bdev->wq, where each worker blocks in
-> dma_resv_wait_timeout().
-> 
-> Since ttm_device_init() creates bdev->wq with max_active = 16 for the
-> entire device, unmapping 16 or more closed-handle BOs behind active GPU
-> work saturates bdev->wq and starves BO cleanup across all VMs.
+> > +
+> > +     return berlin_pinctrl_probe_regmap(pdev, desc, regmap);
+>
+> [Severity: Medium]
+> When pinconf map allocation fails for these BERLIN_PINCTRLCONF_GROUP
+> controllers, does berlin_pinctrl_dt_node_to_map() leak the reserved
+> pinctrl_map array and any previously duplicated config arrays?
 
-bdev->wq flow is specifically for object destruction, so not sure we 
-really need some intermediate queue in the middle.
+Look into this one.
 
-> 
+> drivers/pinctrl/pinconf-generic.c:pinconf_generic_dump_one() {
+>     ...
+>                 if (ret =3D=3D -EINVAL || ret =3D=3D -ENOTSUPP)
+>                         continue;
+>                 if (ret) {
+>                         seq_printf(s, "ERROR READING CONFIG SETTING %d ",=
+ i);
+>                         continue;
+>                 }
+>     ...
+> }
+>
+> Reading the pinconf-groups debugfs file will therefore print error messag=
+es
+> for every unsupported generic parameter on SL2610 groups and for all
+> parameters on legacy Berlin SoCs.
 
+Who cares.
+
+> > +static struct platform_driver sl2610_pinctrl_driver =3D {
+> > +     .probe =3D sl2610_pinctrl_probe,
+> > +     .id_table =3D sl2610_pinctrl_ids,
+> > +     .driver =3D {
+> > +             .name =3D "sl2610-pinctrl",
+> > +     },
+> > +};
+> > +module_platform_driver(sl2610_pinctrl_driver);
+>
+> [Severity: High]
+> Can unloading pinctrl-sl2610 or unbinding its platform device via sysfs
+> cause a use-after-free in bound pinctrl consumers?
+
+Just use .suppress_bind_attrs if the module is never meant to
+be unloaded after insertion. At least Sashiko will stop
+moaning about "unbinding from sysfs".
+
+Yours,
+Linus Walleij
