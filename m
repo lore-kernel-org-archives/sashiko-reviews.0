@@ -1,59 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894146;
-	b=yGkT9wiOrbiSrwzcEuGpp5kVMxTLKyC+qIJEnFrN+L9GzXo3mTZNwrrEQiswzreQ92zD
-	 bPkKfgr2x6wCk6GdWxPsWrighUACVja0fiJRbyXMxIE3SzW4zh62hWm/tdJRBu1WeoN1H
-	 rulxinAKkynmgR0dj4oJyqllmW2KuZDqt2L3+wOFJ/gEFS2xF3lefjlQa+hB5mdZtEIgO
-	 zYciUZ+uXyyAqUqDn0QcA/FWKV2yH3B31xvn9i2lYYXegwU2C6gmZLuUrjxbs/ELcxsuw
-	 m9WoipdR88OYiH3JdbGnfI9MXMXmEMvGK9QJ536PZ8ACE5HDl2M6hAjDIn1qHibnJpQ==
+	t=1796895012;
+	b=RUV8b5CVGI0OQxHYsOygehfZfXkTNqYyB3SS+YfpNNg3JfcD/hsbBadvP2HG1D6HLddm
+	 h6rHmY0ddacucl4oZBcQiGRu3BSyYKbNWWxB4VN1uFdoYRrmAbnhahToi0EuVGoePvSnl
+	 ni1o1TZSnIM9PMVscpzqsx8lnI8Au2ErvNGPElfFBejXhmEuOcjnYp95SxAGu8dQisgf3
+	 UeHxHC5+htoNZqyOWviNU6DbwVeBrkKQmVzaBxE4USl9r2OQ5/9raCxsMKiksSfgdFXaU
+	 xTC69RD5l3HkCkoSxusVkLpPwiLkFgNLscBljWESiWhMhFA25IVx5Hfz52tIZEdb2yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895012;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vo03055g8/o07eVoTut1UY4DCzCqjGWnGksjvSBk3wY=;
-	b=EIBC5/NWV2YH5b8blM9U9QqMd4qfMTKppRhCl04SVy9fl2XrMkFfbIPV9LGCCu5keAnH
-	 sjd2d4hksC5BMKZZe/WR30u/W5BTOvAkwThi7DxVGZ473W27w7JVnkrL9p75XptGC0U5g
-	 pIzkSve8fctBtbfRNy/h8Da2QAKgGkd6P24WzPFHbxY/4oh5fOqIJjap7//bEvg9hb4Fz
-	 oAXJBqF8W6mgo8EOQ8PByVckLTKdZzZkQ+/+VAZL9EiVKEmJ6Iknrz46csoXkU9BmEFUa
-	 5mkKBmW0uHdm+DA8YyXh7vnZPADr5PhhvAdUAq72yVA/poT1yaCPFoS4S9fFbm4Alxw==
+	bh=d6Z10OB69a0jJEesD74od+5XPkoco9a8hfw7JvZxGxg=;
+	b=bZTXUfDEml2KCpPwd+YyQ/wxokm4EmygFN9apMQO8r8EsevHzRhgwUO108ie6DOZOEfY
+	 XKhxIWmQ88VA0QWswtAFoMqZvW6kTDUGx34zJCxADjWC9l79Jj6QJvq9TFaCuE5SO5ffF
+	 VdKRPNzpYo/9wIzONXl/pV3XbJGGp8CoroOO5egmSazwZMJl42BR4z92IjgN6+qfnsBtb
+	 oshLEk0IrqMpqtzemIOdeJ/3p3yImmitF435j54rmZhjG6JULQYur5qHsobq6p1A2yqLG
+	 Dv1jirNNaEB4yWgkYpiyaKY4LX3EclTabvzd3/rZQjGxeDlCi4VkS5Gbh48gNTgTgZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBJfA2uv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJyJUsKX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A17606A327;
-	Thu, 10 Dec 2026 09:15:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DF06E606A31A;
+	Thu, 10 Dec 2026 09:30:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBJfA2uv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB441F0092B;
-	Thu, 10 Dec 2026 09:15:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eJyJUsKX
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9244F1F00A06;
+	Thu, 10 Dec 2026 09:30:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894146;
-	bh=vo03055g8/o07eVoTut1UY4DCzCqjGWnGksjvSBk3wY=;
+	s=k20260515; t=1796895012;
+	bh=d6Z10OB69a0jJEesD74od+5XPkoco9a8hfw7JvZxGxg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mBJfA2uvV62qcsgHsHXziAuEYLOqRvE+0qveDd0teQ3hlAcuyvVQflg6DThnzh4hU
-	 6sfagH2qp1H4gpx4VS7z6Bc1V3TcZ9j8ue2CKb8gTNqcichKRpw2G2ysTNOJV1JtSL
-	 V0LGFbjfIvBH05gMc301VtkEdoYEkEttGdpI0hmxT+I9hhv06RjpBVVlNB9Jx8vx/8
-	 Kvq9hLsunCFerzXv9nI3rIXHBaH5yJOCA+gxbFKD/6DJudAMNAEQRM008lMiRy76pQ
-	 NVZ1uy+CCcRMyjvymTSHMJIGidNV5b/SfX20OCvALZdItD1yS5PebTuE0Sb5Vevm8x
-	 hop9dHH3IkO9g==
-Date: Thu, 10 Dec 2026 10:15:41 +0100
-From: Andrey Albershteyn <aalbersh@kernel.org>
-To: Christoph Hellwig <hch@lst.de>
-Cc: sashiko-reviews@lists.linux.dev, 
-	linux-ext4 <linux-ext4@vger.kernel.org>, Eric Biggers <ebiggers@kernel.org>, 
-	Carlos Maiolino <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>, 
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com, "Darrick J. Wong" <djwong@kernel.org>, 
-	dsterba@suse.cz, tytso@mit.edu
-Subject: Re: [PATCH v21 21/23] xfs: check and repair the verity inode flag
- state
-Message-ID: <axmoLy21S_nwGk1F@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
-References: <20261207171031.147822-1-aalbersh@kernel.org>
- <20261207171031.147822-22-aalbersh@kernel.org>
- <sashiko-outbox-255396@kernel.org>
- <20261208075041.GH29399@lst.de>
+	b=eJyJUsKXhp0l/g0C3qxGDnaTYqd9RKPyJCB0SHkGts9QYGl7nWBGYybJHEbTI0U6X
+	 ojVZSDfYfuxMy/FMyKS3qyco+JkBqQR43Xwll/14l+x+sP0GH8skLc+kpU8rV9vhHV
+	 mVVkfrXnnIBoKeYyCVnGkfggpGH5DUipjOP6QL4Hd58gNINNTAvcQ+rJ7jvQsjSzKO
+	 Mlj++c54iUHL/Lc+RQSaofiKlDPRGUgSvpvLwEFYrb/pRjMEc80my9WAIb2vnhAPDe
+	 HfKDfgou2Il3BYCofkQc4Sxiu7CNpMIadfOHLEDhg/ZH/vnY0QpZ6alsVmuVxX8ghN
+	 fgKteK2sch8tw==
+Date: Thu, 10 Dec 2026 10:30:08 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: YuanZhe Liu <25031212351@stu.xidian.edu.cn>, 
+	linux-gpio@vger.kernel.org
+Subject: Re: [PATCH] gpio: viperboard: implement .get_direction()
+Message-ID: <irx4ye4pabhmrqzmmaxoxugndrhpwnasc3zzjh2kvq567h5evb@ikhp25gr6vow>
+References: <20261205165253.4264-1-25031212351@stu.xidian.edu.cn>
+ <sashiko-outbox-251752@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -65,76 +59,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208075041.GH29399@lst.de>
+In-Reply-To: <sashiko-outbox-251752@kernel.org>
 
-On 2026-12-08 08:50:41, Christoph Hellwig wrote:
-> On Mon, Dec 07, 2026 at 11:36:45PM +0000, sashiko-bot@kernel.org wrote:
-> > [Severity: Medium]
-> > Can swallowing -EFBIG here cause online repair to permanently strip fs-verity
-> > from valid large files?
-> > 
-> > On a 64K-page host mounting a 4K-block filesystem with a valid >4.4 TB
-> > fs-verity file, fsverity_init_merkle_tree_params() returns -EFBIG due to the
-> > sub-page verified-block bitmap limit (and 32-bit kernels return -EFBIG in
-> > xfs_fsverity_get_descriptor() past s_maxbytes, whereas xchk_dinode() only
-> > warns on isize > s_maxbytes).  Returning 0 with fsverity_get_info() still
-> > NULL makes xchk_inode_verity_broken() return true, so repair clears
-> > XFS_DIFLAG2_VERITY and S_VERITY and unmaps the Merkle tree and descriptor.
+On Sat, Dec 05, 2026 at 05:03:49PM +0000, sashiko-bot@kernel.org wrote:
 > 
-> Should we just prevent the mount in this case?
-
-The EFBIG and EINVAL both could mean corruption or runtime error. I
-looked into making fsverity more consistent with returning
-corruption vs runtime error codes but it doesn't seem to be that
-easily distinguishable. I decided to treat these as corruption and
-clear fsverity here as userspace won't be able to use this inode
-anyway if getting descriptor fails.
-
-I don't think there's clear condition in what case we should not
-mount (or I don't get it what case you're suggesting). Same for
-these key errors below/signing.
-
+> [Severity: Medium]
+> Should the WARN_ON(!gc->get_direction) regression be fixed in gpiolib
+> instead of working around it in gpio-viperboard alone?
 > 
-> > [Severity: Medium]
-> > Does this default branch abort inode scrub and repair on valid runtime
-> > conditions and on -EFSBADCRC?
-> > 
-> > xfs_fsverity_get_descriptor() returns -EOPNOTSUPP when sb_blocksize >
-> > PAGE_SIZE and propagates -EFSBADCRC from xfs_bmap_last_extent().  With
-> > CONFIG_FS_VERITY_BUILTIN_SIGNATURES, fsverity_verify_signature() can also
-> > return -EPERM, -ENOKEY, -EKEYREJECTED, -ENOPKG, -EKEYEXPIRED, or
-> > -EKEYREVOKED.  Any of these aborts xchk_prepare_iscrub() and aborts
-> > xrep_dinode_core() right after xrep_trans_commit() has committed raw dinode
-> > updates, skipping xrep_inode_problems(), xrep_inode_unlinked(), and
-> > xrep_inode_reset_dquots().
+> Commit 471e998c0e31 ("gpiolib: remove redundant callback check") removed
+> the !guard.gc->get_direction check in gpiod_get_direction() before calling
+> gpiochip_get_direction(), exposing its WARN_ON(!gc->get_direction) to
+> normal callers such as sysfs direction_show().
 > 
-> Same.
-> 
-> > [Severity: Medium]
-> > Can a concurrent open() repopulate post-EOF folios after
-> > truncate_inode_pages() and before xrep_inode_zap_verity() clears S_VERITY?
-> > 
-> > xfs_file_open() -> fsverity_ensure_verity_info() ->
-> > xfs_fsverity_get_descriptor() does not acquire XFS_IOLOCK or
-> > XFS_MMAPLOCK_SHARED (mapping->invalidate_lock), and drops XFS_ILOCK_EXCL
-> > before calling fsverity_pagecache_read() -> read_cache_folio().  Both
-> > xchk_prepare_iscrub() and xrep_dinode_core() sleep in xchk_trans_alloc() and
-> > dqattach before taking XFS_ILOCK_EXCL:
-> 
-> Looks like this needs a re-check once the ilock has been taken?
+> Because get_direction is optional, every other GPIO driver without it (for
+> example gpio-da9052 and gpio-vx855) still hits the warning.  Returning
+> -EOPNOTSUPP without WARN_ON in gpiochip_get_direction() fixes the core bug,
+> leaving this patch standalone without the Fixes: or Cc: stable trailers.
+>
 
-Not sure what to re-check here. The truncation happens in the
-beginning of scrub while it holds the XFS_IOLOCK, by the time we get
-to the xrep_inode_zap_verity() we now hold XFS_ILOCK. In zap_verity
-repair removes fsverity flag and extents. So, we can not truncate
-here, that's why it's done in xchk_prepare_iscrub()
+Sigh... Maybe it's time to accept the idea of reverting 471e998c0e31
+after all as it seems it's not possible to reliably provide
+.get_direction() for everyone. :(
 
-I left it like this for now as even if concurrent open re-reads
-the pages and then inode grows, the pages would contain fsverity
-metadata (which is fine??).
-
-hmm but this will probably expose the issue reported for iomap
-zeroing (so maybe it worth zero out the region in else branch)
-
--- 
-- Andrey
+Bart
