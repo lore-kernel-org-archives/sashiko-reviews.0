@@ -1,47 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869887;
-	b=hFWeCJx6KupWmXvj92gzCV4rSPN+sYwApbntppHYgYCJ6XHrR8d4vmjo7QvBwz1OnAzR
-	 dhp4/xhjG8XNXdYZgTryjQTTO8H5KdU9x51r2vlN0S0kxg97I6bHtE+3xQZVX70VO8KbD
-	 UFjwYIG6zXkkqkgy5O1euNpBjjQ5K0QsIwRG6cItmq4Nz2TNsSeKCHkqbDps/1cA1fmFO
-	 4R0STBoQezWbtqqjnzWTtV23TB4GW8GJV7TFgN+W5FRLhRJxrrCsnigbDwIEVhF2BKily
-	 bvKWe869+j4ZUETwO09oDTrAWr7psM4hN5o2+sk7N0uyH4KSH1sN2XlWsvbhcGtZG2A==
+	t=1796870068;
+	b=3uDfGAVft+Mq2BgYaqtpOyN2un3TWw63z/J7Xlu6vNMqddPUPKwo7cihqB2vRzvGEF1y
+	 0Hd+M+ZtMROPDduxXRAaP4WbXqayNGXo4VQWD172euA3CHR+y1NgWp+ZYuqctDjumpVNR
+	 ObzeSNAxrmFOzvk/cn47hnIKgQLjjUEZlV2iaESgQrLw9qFlRt8fWtX2hOlnpFpmv9jE+
+	 e2v28GN9Ew/3tLp2fCU9Epj2f+PDcxx5MJNC09fNI7sRyuy8XwkvLgWvi/ElaaLhG2A6i
+	 XzP2rxgfHrU2YGehDxUIqoOjJxuhNQz/VpjNjpFiDKwa3Ud1Xm3xqiz87X+X9+mlymg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869887;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=mvs+wiVXAhgvxmv4stKVZ/bI9b/6uSp3q3xK1EiB7w0=;
-	b=JZ1yklICeYzzglBjjmNMl2Awo1xi/ELWNjShgiKmtLkFbVeGfc7vYgy59XCuh7a6brLg
-	 jsRConGNAJW+r+XmaUiVccxCl4KnkGOURgUDxBvi6z9wzB0t9cQ5wsJl8DLAHdeUS+dtR
-	 iWWhZKpLoFJ8/q3yGszz+GZncCK1jfe7gysHEGrbmnsbSP7jIDDQT8TwjMxkWPNLEMQ3V
-	 m3EP1MettDYNuhE4+5vRhREYfpXGR3SLnyrUsW0c05urR+y00/mMFqaXW+adP914K7iaW
-	 3kU1D4gSPfwjz5kieCiFWnV8MwWlhFL3xdQ+v6Eq3mqKF6x0tWR8ph/hja+X/q/pk4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870068;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ogzGPug80b5+4S0NWRdsBdcWpbXDUrl+kyxItudjCYE=;
+	b=rg6X9cjdk9q3Pv6X5F9zrqab6WNnNMpuGvBR/HefXCh3zpvImIPr4mAgZNo2whHaT8gy
+	 r6Yy4qGtNdhCCFMqPY+yoaeT3p2kKkYcBCbdHK+Fl2ZJCItC6l3ctQqluR4fPP0oGMX88
+	 XjGFcFV+Twe7WVv59qDGivcIQEN3g/v8Gx+nBJGKkvnYhInQHgAXZHfIKNd1pGVv6rkcL
+	 LOBu7b1++Bw9q9dloR4hw1g+s81riYOEbuoIsWzEmsdh8szn7IqoIr5YKQeDwtCM6dEum
+	 JFyVYt4x08V2m3MHFx76drqMTHfTi2igDs05jihc7vCVsJ9GS9RAk//19UfK0yZ3UWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pldwXDsg;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3KtjUz5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07429606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 02:31:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07429606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01555606A31A;
+	Thu, 10 Dec 2026 02:34:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pldwXDsg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=mvs+wiVXAhgvxmv4stKVZ/bI9b/6uSp3q3xK1EiB7w0=;
-	b=pldwXDsgSFthkaU1gOAUvl0pEuFWcMPRnn05c2gWreiI220yRipxk/FC6GCKYB
-	N2Jwr1wxjKJ+uKJd4lK/rF1TvQ3PYgeXFPXnsxFoKTUG9YvHuxReBMSysgznAbBl
-	FWIHJFHzdIO4qHNCtWpns0bnxyC85ydRxuVbN6GwCdcow=
-Message-ID: <40c2b193-ad93-4a45-952b-7fca8e2cd3c1@163.com>
-Date: Thu, 10 Dec 2026 10:31:16 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3KtjUz5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540411F00936;
+	Thu, 10 Dec 2026 02:34:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796870067;
+	bh=ogzGPug80b5+4S0NWRdsBdcWpbXDUrl+kyxItudjCYE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=k3KtjUz5rfuWvCJJ5u4yUfzFHK34y7DUufTGucISj6Prl2ll7ocos5y5cARheAFMn
+	 wvg+9wjvXEwwWi4zKmprGKtKIuNpmN5l33wyu+zCX7P+BbaxmbDsRkFsXonbc2PphX
+	 B7xQxzWz16N26w3SCS9mmvqf0cG+ZIsreVc8IxpR+aKg9XyhFZ9VyJLVH8Ws/pxXn/
+	 HIK0fPjpzmatD1dsg5jdzoUSDaE7fr0mAE0GnO5ykX7ocgFl+ejd+EHq3RtwiXOtKW
+	 T86auo2VegodAgAz35vUAl/IXL9jW3/T7Un3iMbs+ju4TgqpImaX5IfGuCaCvgSgUT
+	 I29YNmnGm9SgQ==
+From: SJ Park <sj@kernel.org>
+To: Aveline Noir <jm5905938@gmail.com>
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Enze Li <lienze@kylinos.cn>,
+	sashiko-reviews@lists.linux.dev,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Kairui Song <kasong@tencent.com>,
+	sashiko-bot@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Yu Zhao <yuzhao@google.com>,
+	damon@lists.linux.dev,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH] mm/damon/ops-common: make active filters follow MGLRU accounting
+Date: Wed,  9 Dec 2026 18:34:09 -0800
+Message-ID: <20261210023410.94530-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210-mm-damon-active-filter-mglru-v1-1-b58d16ab3f76@gmail.com>
+References: 
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -51,85 +70,76 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] PCI: meson: Remove dangerous MPS configuration
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-pci@vger.kernel.org
-References: <20261210021300.1804221-1-18255117159@163.com>
- <20261210021300.1804221-2-18255117159@163.com>
- <sashiko-outbox-259987@kernel.org>
-Content-Language: en-US
-From: Hans Zhang <18255117159@163.com>
-In-Reply-To: <sashiko-outbox-259987@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:PygvCgA3mIX4DhprbWzeKw--.20530S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGryfXFWkJw17CFyUXry5urg_yoW5Gryrpa
-	y3Xw1kJFs3WF15JF4kC3yrWFy5tr95Ar4Sqw43KryUZF4Yk345JrZI9F4fGry8WrZ7ta42
-	qFWkCw17XrnYvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pKYLyiUUUUU=
-X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7BkjxmsaDvmh9gAA3B
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Hello Aveline,
 
-This is a false positive.  The Root Port MPS increase referenced by the
-commit message is provided by the prerequisite commit:
+On Thu, 10 Dec 2026 05:05:44 +1100 Aveline Noir <jm5905938@gmail.com> wrote:
 
-07558df913a0 ("PCI: Configure Root Port MPS after scanning its hierarchy")
+> Both the active probe filter and the DAMOS active filter test PG_active.
+> MGLRU clears that bit when it adds a folio to a generation, so both
+> filters miss folios that MGLRU counts as active.
+> 
+> Use the same reference count test as MGLRU's active page accounting for
+> folios on a generation list and use PG_active for folios on the classic
+> LRU. Test list membership, generation and references in one flags
+> snapshot so a runtime LRU switch cannot mix the two representations.
+> Skip isolated folios, which can retain PG_active for putback.
 
-That commit (already in pci/mps) adds pcie_bus_configure_default_mps()
-and calls it from pcie_bus_configure_settings() for PCIE_BUS_DEFAULT.
-pcie_bus_configure_default_mps() walks the hierarchy with
-pcie_find_smpss() to find the largest MPS supported by all devices, then
-pcie_set_hierarchy_mps() raises the Root Port and every device below it
-to that value.  So removing meson_set_max_payload() does not leave the
-Root Port at its 128-byte reset default.
+Thank you for this patch.  I agree making DAMON aware of and better act for
+MGLRU is a nice idea.
 
-pcie_bus_configure_set() returning early for PCIE_BUS_DEFAULT is
-irrelevant: with the above commit, PCIE_BUS_DEFAULT is handled by
-pcie_bus_configure_default_mps() before pcie_bus_configure_set() is ever
-reached.
+> 
+> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+> ---
+> Reported for the active probe series:
+> Link: https://lore.kernel.org/r/179649087812.104716.470941636811035781.b4-reply@b4
+> 
+> Depends on MGLRU-FG v9 in mm-unstable.
+> ---
+>  mm/damon/ops-common.c | 19 +++++++++++++++++--
+>  1 file changed, 17 insertions(+), 2 deletions(-)
+> 
+> diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
+> index adbdba6dc6da..da63f23ad1e1 100644
+> --- a/mm/damon/ops-common.c
+> +++ b/mm/damon/ops-common.c
+> @@ -5,6 +5,7 @@
+>  
+>  #include <linux/hugetlb.h>
+>  #include <linux/migrate.h>
+> +#include <linux/mm_inline.h>
+>  #include <linux/mmu_notifier.h>
+>  #include <linux/page_idle.h>
+>  #include <linux/pagemap.h>
+> @@ -373,6 +374,20 @@ bool damon_folio_young(struct folio *folio)
+>  	return accessed;
+>  }
+>  
+> +static bool damon_folio_active(const struct folio *folio)
+> +{
+> +	unsigned long flags = READ_ONCE(*const_folio_flags(folio, 0));
+> +
+> +	/* An isolated folio can retain PG_active for putback. */
+> +	if (!(flags & BIT(PG_lru)))
+> +		return false;
+> +#ifdef CONFIG_LRU_GEN
+> +	if (lru_get_gen_flags(flags) >= 0)
+> +		return lru_refs_is_active(lru_get_refs_flags(flags));
+> +#endif
+
+I feel like this is bit too much open-code of MGLRU internal.  I'm not sure if
+this is the best and recommended way, because I'm not familiar to MGLRU.  I'd
+like to hear what MGLRU maintainers think.
+
+> +	return flags & BIT(PG_active);
+
+Any reason to not using the simple and useful folio_test_active() helper for
+non-MGLRU case?  If there is no reason, can we check if MGLRU is not being
+used first, and just return folio_test_anon() output in the case?
+
 
 Thanks,
-Hans
+SJ
 
-On 12/10/26 10:21, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] PCI: meson: MPS drops to 128B by default; commit message
->    contradicts PCI core
-> --
-> 
-> commit 6c42a73e99382944de2c35cc8b598b7dbea39070
-> Author: Hans Zhang <18255117159@163.com>
-> 
-> PCI: meson: Remove dangerous MPS configuration
-> 
-> This commit removes meson_set_max_payload() and its related macros from
-> the Amlogic Meson PCIe host controller driver, stopping
-> meson_pcie_host_init() from programming the Root Port Max_Payload_Size
-> to 256 bytes.
-> 
->> The PCI core now increases the Root Port MPS as long as it remains
->> less than or equal to the MPSS of all downstream devices, so the
->> dangerous meson optimization is no longer necessary.
-> 
-> [Severity: Medium]
-> Does the PCI core actually increase the Root Port MPS under the default
-> pcie_bus_config (PCIE_BUS_DEFAULT)?
-> 
-> In drivers/pci/pci.c, pcie_bus_config still defaults to PCIE_BUS_DEFAULT.
-> In that mode, pci_configure_mps() skips the Root Port itself and only
-> lowers a Root Port MPS when a child has a smaller MPSS, while
-> pcie_bus_configure_set() returns early without changing MPS.
-> 
-> Without a prerequisite PCI core change or a boot parameter such as
-> pci=pcie_bus_safe or pci=pcie_bus_perf, removing meson_set_max_payload()
-> from meson_pcie_host_init() leaves the Root Port at its 128-byte reset
-> default.
-> 
-> On default boots with downstream devices supporting MPSS >= 256, this
-> drops MPS from 256 to 128 bytes and doubles TLP overhead on the 1-lane
-> link.
-> 
-
+[...]
