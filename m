@@ -1,58 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=161.97.139.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891725;
-	b=VJhNEW6h69+RKWEsH9k2WnsMijL+g7ZOXwOiRiiXLI1xREv/AbyE1tb7nrZUF29Eyeh6
-	 EjsJETfZpP/E/nF6fKZ4UsxPPc/gHo7ubuL9vYLBIjl+Ue25emIFeQNji1xW0ppELkOJy
-	 I7fY2vDb/ykp/XsqdiVZc+zKgNPiWm02jpnGcHbKHCda9TnI2XCwUNOFzoq1yG9CzbO2A
-	 C0uCVAyQ9KhpXBQBSjE6o8wOfyQ20a9ihU3/58/CN8Zu01brF0ahQqzUAbU1GIsQdPfKE
-	 w8sQr6Mhv2F7zD+Ie9RCMofkuGVCkrbMpKUHhzj9pXV9QKAkNxXHhGIExg/4xxiTFjg==
+	t=1796891947;
+	b=IGdv0IpwPJYhC0KP6UXT6QZJbTcO+1iylez8uEQxO5w6O55TUrfB0hXY5zBF3UmGGcgQ
+	 GD8cqS044+6o5Sv8cok9rqtIIpy7AdWMxEb6sVsOk1Fw15shMbyGqm+031Y3kZz85bQZC
+	 RvrK1mszMj5p1eqW4CAmGsNu7/zl+ZuZpNNXwtreXIobBsgXft/DxGJ0AyWS7V3gEq675
+	 BYAhBSVNVQq3AQeC/zn460TXnf7MForZgcdfynY5EPOpS+J1afModt3Pg//c3Xw7fQ65G
+	 dMP3DvN4+k+TPelcu2USswklYSUtcFkbMhaEt7PggSFyp9lOV8qjm5J1hiTRKXSlqiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891725;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=7Cep9E2q3Ofpm88LK1Cib1JsG9nbW2tyRw48qn48erg=;
-	b=QAXp2QevLcIl5x8X1FsJ8i9ftecXXcpYQvX5R1sgx0opC/fQGPZt+xgLVZBsE/9mvYZN
-	 UFz4GFPolNYF+7p9304+q5Ne4mMu12SwQOfloGrPUgKqqrx8JKe3Gj3ODqpi/z95gFhKu
-	 DDQGZXeRNFu2xQQliJSE7DBoOkf0v+eXkb2cvRl6MKHiF31KzUbRVb8AG6YhUAXNqo900
-	 ehn1uH7OknqlmNt2zar5dTqb+timYJG/+ekk8jv8IVwZQzDqR4S5qgm+LQ9HbDys5PCBc
-	 A488qw4RtPGDS8jJIBAeM5VfXS3LstYW7CLBF9ZB4ON8XlQ+Q/CbuMzXXaplSUv/55A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891947;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+TT25T6+lD6WsN7JfvcRWffKlPt4l0TPH1vaf50Jo00=;
+	b=2Cdgu+NdV144RjplEPaSFwalAZDFxopE40hYmqJ+sEKMgMgd38rCKQnpSV8VUwdZQQBf
+	 ifwqqUm1cfPPtcTPZbuThy4QFt3zKoFs76cZH68qKJ6HeIUrx0mGsj9SMd2OiBydgh6nP
+	 fkiEyYcsORm31EEFBy+yxUq3scl25I76aHKjfM26lica7Y+Je9rCtt6TIPmjRMwkmE0NN
+	 0K6gmSyIeMftwEjif7Az5LL/OOV8NbmRKHF24JcvQsN3PNe31qHhQz6ZDJowi+SmguQNl
+	 ZTFaq9J0E+ZJPJiF/2KUNY1hWVox8/JtUZOzl2BCRJkg0t9XMn/I09sIy4okwRovYWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ysbBcSz+;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=2yswVkHn;
+	arc=none smtp.remote-ip=161.97.139.27
+Received: from mail2.andi.de1.cc (vmd64148.contaboserver.net [161.97.139.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97BCA606A33E
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 08:35:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97BCA606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF92606A31A;
+	Thu, 10 Dec 2026 08:39:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFF92606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ysbBcSz+
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 38F79C08CB7;
-	Thu, 10 Dec 2026 08:35:37 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C4D4B604ED;
-	Thu, 10 Dec 2026 08:35:22 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9B6E011ED1BE6;
-	Thu, 10 Dec 2026 09:35:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796891722; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=7Cep9E2q3Ofpm88LK1Cib1JsG9nbW2tyRw48qn48erg=;
-	b=ysbBcSz+9oXcPVi6FNiUfqnTXC8q2Kihls/ro3cDPHZueXfwYpljlfwWQvP9YcepcKYVgx
-	5fmA6vLsnMJ9mrnRzhxAPfsVw/KROpfW9/f4bs/Z/7UVuv2gj5qCnPdN45Mx3F7BTnRcuS
-	Mepw98vjKHz1a73xfwNgz/lXX/XomTz2pUL9JCPJwpyBsJ4w9Lw3Jh/h7PDnL3yZ3134OS
-	1b9GMaxwJAg7eM8TFhQFMcMMN2wRDrcIpUtove2dbKgckbqduddE2V4Fp9JRF0rMKWkEHz
-	yzLIlWcHltAX/BVo2t2bFiPnR+CW2im4CJXOYVaWLVWy9mKOGhyhXiVDRaq1UA==
-Message-ID: <a7afba88-2c2b-4a83-b8cd-47c1a7ef06de@bootlin.com>
-Date: Thu, 10 Dec 2026 09:35:20 +0100
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=2yswVkHn
+Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
+	by mail2.andi.de1.cc with esmtps  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <andreas@kemnade.info>)
+	id 1xbZg8-00000004Ybs-1b0n;
+	Thu, 10 Dec 2026 09:39:04 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=+TT25T6+lD6WsN7JfvcRWffKlPt4l0TPH1vaf50Jo00=; t=1796891944; x=1798101544; 
+	b=2yswVkHnHfBeOKSO+S9oqUH1W9ZH039HbeqzriAIITxYoLl/y0pL8sWgxbcRTNt6loTdC14UYdu
+	miWkZ91iqT0Qlj0cATnQlzyhNDJEbtXPyjBDVrRCmoJ/PXMnS5x1Od1Psp/AlYkcnXHuO74FA8kUk
+	Z4TowKFQx+gcZ1Dm0eQafovzbZXlNitqggg+gMeVtQWYzkElBEaU902c88wV3D/VHrcGUckckA9Hk
+	wVpuJfI7I+FT9XuM6VAXUnkqzuOtuZftqLYOY7Ef1eOYFdHAxJAe1WfN4LCotb3E/5Jr+ZDQgtqmY
+	aydtm+JT4CA7Z4YzGOvIwDc4lRxH/XHVJXfA==;
+Date: Thu, 10 Dec 2026 09:38:46 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, imx@lists.linux.dev,
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
+ Frank.Li@kernel.org
+Subject: Re: [PATCH v3 2/5] ARM: imx: enable STOP-ON mode in idle if wakeup
+ requirements permit
+Message-ID: <20261210093846.6227ff4e@kemnade.info>
+In-Reply-To: <sashiko-outbox-259703@kernel.org>
+References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
+	<20261209-imx6-idlestop-v3-2-802ae284208c@kemnade.info>
+	<sashiko-outbox-259703@kernel.org>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -62,85 +71,71 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-next v2] igb: report the EEE LPI counters in the
- ethtool statistics
-To: sashiko-reviews@lists.linux.dev
-Cc: intel-wired-lan@lists.osuosl.org
-References: <20261209081232.54935-1-maxime.chevallier@bootlin.com>
- <sashiko-outbox-260497@kernel.org>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <sashiko-outbox-260497@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 
+On Wed, 09 Dec 2026 21:16:32 +0000
+sashiko-bot@kernel.org wrote:
 
-
-On 12/10/26 09:13, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] igb: E1000_TLPIC and E1000_RLPIC not cleared in
->   igb_clear_hw_cntrs_82575()
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] ARM: imx: undisclosed CPUIDLE_FLAG_OFF and i.MX6SLL limit for
+>   STOP ON
+> - [Medium] ARM: imx: imx6sx_enter_wait() returns -EBUSY without WFI
+>   fallback
 > --
 > 
-> commit 505a54dd1e0772009c8583f8d8cdb7a05a636ce8
-> Author: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> commit fbdefef46009e03369356dd0f8012adbee864487
+> Author: Andreas Kemnade <andreas@kemnade.info>
 > 
-> igb: report the EEE LPI counters in the ethtool statistics
+> ARM: imx: enable STOP-ON mode in idle if wakeup requirements permit
 > 
-> This commit adds the clear-on-read EEE Tx and Rx LPI counter registers
-> (E1000_TLPIC and E1000_RLPIC) for i350, i210, and i211 devices,
-> accumulates them in igb_update_stats(), and exposes them via ethtool
-> statistics as tx_lpi_count and rx_lpi_count.
+> This commit adds a STOP ON cpuidle state to imx6sx_cpuidle_driver for
+> i.MX6SLL that enters STOP_POWER_ON when no PLL-dependent peripheral
+> clocks are active, and falls back to shallower enabled states otherwise.
 > 
->> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
->> index 140013b96a833..32a5a532d5c2f 100644
->> --- a/drivers/net/ethernet/intel/igb/igb_main.c
->> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
->> @@ -7076,6 +7076,17 @@ void igb_update_stats(struct igb_adapter *adapter)
->>  		adapter->stats.b2ospc += rd32(E1000_B2OSPC);
->>  		adapter->stats.b2ogprc += rd32(E1000_B2OGPRC);
->>  	}
->> +
->> +	switch (hw->mac.type) {
->> +	case e1000_i350:
->> +	case e1000_i210:
->> +	case e1000_i211:
->> +		adapter->stats.tlpic += rd32(E1000_TLPIC);
->> +		adapter->stats.rlpic += rd32(E1000_RLPIC);
->> +		break;
->> +	default:
->> +		break;
->> +	}
->>  }
+> > diff --git a/arch/arm/mach-imx/cpuidle-imx6sx.c b/arch/arm/mach-imx/cpuidle-imx6sx.c
+> > index 83c5cbd3748e1..ce09452c2ca56 100644
+> > --- a/arch/arm/mach-imx/cpuidle-imx6sx.c
+> > +++ b/arch/arm/mach-imx/cpuidle-imx6sx.c
+> > @@ -33,13 +33,38 @@ static int imx6sx_idle_finish(unsigned long val)
+> >  static __cpuidle int imx6sx_enter_wait(struct cpuidle_device *dev,
+> >  				       struct cpuidle_driver *drv, int index)
+> >  {
+> > -	imx6_set_lpm(WAIT_UNCLOCKED);
+> > +	int ret;
+> > +
+> > +	if (index == 3) {
+> > +		if (imx6sll_check_pll_are_used()) {
+> > +			for (index--; index >= 0; index--)
+> > +				if (!dev->states_usage[index].disable) {
+> > +					if (!(drv->states[index].flags & CPUIDLE_FLAG_RCU_IDLE))
+> > +						ct_cpuidle_enter();
+> > +
+> > +					ret = drv->states[index].enter(dev, drv, index);
+> > +
+> > +					if (!(drv->states[index].flags & CPUIDLE_FLAG_RCU_IDLE))
+> > +						ct_cpuidle_exit();
+> > +
+> > +					return ret;
+> > +			}
+> > +
+> > +			return -EBUSY;
+> > +		}  
 > 
 > [Severity: Medium]
-> Should E1000_TLPIC and E1000_RLPIC also be cleared in
-> igb_clear_hw_cntrs_82575() for e1000_i350, e1000_i210, and e1000_i211?
+> Can returning -EBUSY here cause do_idle() to busy-spin at 100% CPU?
 > 
-> Because MAC software reset does not zero statistics registers,
-> igb_init_hw_82575() calls igb_clear_hw_cntrs_82575() on probe, resume,
-> and reset to flush all clear-on-read counters, including the
-> device-specific registers through E1000_LENERRS and E1000_SCVPC.
+> If states 0 through 2 are disabled via sysfs while state 3 is enabled and
+> a PLL-backed clock is active, the governor keeps selecting state 3.
+> cpuidle_enter_state() records the rejection without idling,
+> cpuidle_reflect() ignores negative returns, and do_idle() loops without WFI.
 > 
-> Without clearing E1000_TLPIC and E1000_RLPIC there, stale LPI counts
-> latched before probe (for example across a module reload or kexec) are
-> folded into adapter->stats.tlpic and adapter->stats.rlpic on the first
-> igb_update_stats() call, giving inaccurate ethtool LPI statistics.
+> Falling back to drv->safe_state_index (state 0) instead of returning -EBUSY
+> would avoid the busy-wait.
 > 
-> Since igb_down() calls igb_update_stats() before igb_reset(), flushing
-> both registers in igb_clear_hw_cntrs_82575() under the same MAC type
-> check avoids losing active-link counts and matches
-> igc_clear_hw_cntrs_base().
+If state 0 is disabled, why should a fallback to that be ok? I think it is the
+intended behaviour to do some busy-waiting then.
 
-Yes this is on purpose. Other i350-specific counters aren't cleared,
-if more needs clearing we should likely address that separately no ?
-
-for these LPI counters, that would mean adding MAC type checks to know
-which counters to clear or not...
-
-I'll let the maintainers be the judge on that :)
-
-Maxime
+Regards,
+Andreas
