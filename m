@@ -1,96 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918184;
-	b=A7j8cTJHAokgmPh2iX3YaJ8mEmMvctyPSUBSzArK5SQACj39uGaIDYksI1tGw2Xes/R0
-	 PMyigBpU7HtdIS/N8o905MSanTHjIJagn4E0B2v+4T+5mCjMoGv8tHAxvDoXDZGYU4lAH
-	 GE8WkhUPHE3gH1jrRNOkEKcxvXjCjvRraZHIDknNNxSzGQu2LPqa/DySuxdvfP64MFUb5
-	 kmAkAMk1ItVnLHB405E1WyjEHTpqed4YRDdTIsqVPUtbddpPuL7iYhkyM8uP8Zwp2y+zm
-	 uMZqHAS4vV+qT6X5hFYzgyRUyay5rcrlBwPfFCB815vsKf+p4lQ6OVOhLosIDdrvHSg==
+	t=1796919014;
+	b=A7NovxO/BwFt6e04FgQLJgTPd2FVSL+5faafVMqwYrYjcoZufEEnnbTn6adjSJ1hwWCC
+	 xPOjzk891/dUxiHlcW6f76JNM16/lD5u5v28KAW/c2h0dwg1g+tTpv6x5h3j2fi+IkhKP
+	 X9hDAUobXc1QqXuvhebeg+dNUlUDFJUbz8MJA9+I/r/h37nuJ/0RDXSrv391cXxG31m1e
+	 0bTKUK59oy6qsq05k5tJZLkd51CuNN1JJWxsgA5E/s2VDd2SzvFqk+nJXqrGD71J+/EZB
+	 rvtmHW2m0Ux5SqASfL3b8E4AR2V3Ccod350zWsEcC/2LDXzO9BkqCqCRFGrnHLfhxIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918184;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ezAGzFE/+7iR2nJfwPa28UdC10j6ApwkSEBPgDPGWb8=;
-	b=QvJhb7SKfM0yTSHsV7uw7pSLWJnIs+21GPZkW9K2PTYB+pTiS8Tyr0f7YNdB89mUXRug
-	 NDl970VUx72bi6tmstRDySFKC6ag2ULBCsQn/Q6XrgymDTMOPkTUp2bJFBYKL2mYbeZba
-	 nTdEC3AuBLWA91bM69b6LkPz9VjdzAAGIRddFbVFZ8VlqNwaGuyRnViaFZb3oXpqzRJXW
-	 QNb/dt/7rXwmNE4ewiQGwoy9U6vChXjpB4Q+9YjEttrFxHjktxXygViYgXnEIT7xnNThu
-	 NLOnLHGBP9jflN8XzjqvRuT7XOtarEPlCWZTLDSdJGMvb+8Dd8Ajb4WKCnlMixmb19g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919014;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=e6LhQZNZhNWDf722fZCC8UPcrYeGr9NW8VlWDkYXMkE=;
+	b=b/Nqxd46UDyfuPGbvqeSTsD2ijBtC3+VzUWnTNwNABryz1u2cGflzeWEPzaLrstYEG6S
+	 sEUMeG4eGvQ0YN5+hywUSawVywXWtagu/y2M4A/x5EtwMmgv49BOUyCBV+DRMu+plxKIZ
+	 C81dOuSjoM1+9nh+CqD8yfS9BZSXO8c6sEXAr0x9j4+U7XvDxqVpfRS1Jy0CMIu9YL9QX
+	 mg5z3FpQ4qLhC/SefsfqQX39nEMPiPAUAq4SSA7taGrd0m2S6iERhWPoDibN94Z6nPgcz
+	 vpZbw0wqwW7/6ryq7Pj7vWN8xbTnbFikFA9nRpPiGvAvMAXkNtxF9l5LqMNpYOCa5Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XEmgvfun;
-	arc=none smtp.remote-ip=209.85.161.44
-Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 190A5606A31A
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 15:56:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 190A5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AjPuFhmq;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4AD0606A31D;
+	Thu, 10 Dec 2026 16:10:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4AD0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XEmgvfun
-Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-71bf012f440so606092eaf.0
-        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 07:56:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796918183; x=1797522983; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ezAGzFE/+7iR2nJfwPa28UdC10j6ApwkSEBPgDPGWb8=;
-        b=XEmgvfunhKW3ITLTSdhNdo9tBcL1G6dawwgdgtHbl0WBLYdbyp3rdGMp8cO6osrJhJ
-         o/gzkac0/WqGFBGMmMQlmLrEo0FpkwoWnAC0Ik6utLBrMCkMAIA8JUfIMO0zN66dmxbu
-         n6MlKUmXRNlasoh0nJc0CNA+BSHCxgc6SgoG7NLLrUOcv06898+CNY85QttPYyFdzT6U
-         jTRLonceogCGyW4ntmqW63lLuU1nG7P/DNiI/YtvCGnixgmsknQfTubmzEzIcHFLGoVQ
-         OPw8dDHoGvKALCmAmmmioxlfo+qK+YuaaYqPbNkE9koXsYhl+1j9Q2qxQTU4blNZEviE
-         BYeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796918183; x=1797522983;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ezAGzFE/+7iR2nJfwPa28UdC10j6ApwkSEBPgDPGWb8=;
-        b=uKq2+7d6ZRauAL9TsqzKwRkiy1ec+w5el5xmnJux7aOVusDna8gAAsS8tO3FJyQ7mP
-         0YVcHTgX6qM3PSygRsFIL8s1RCCggTN142hXvI4O/hmOH5GY3y+IKFhZwdq+Jzfaw3Nz
-         vucqMa/wQyo95ekFNlJHA3jDj7RGVFhsZE/3HtH5y7a8AnshUBr5gmHItLRRi+JS25ov
-         tROeVooVLnzpcGcZxQJKK/AJrByPr/NCbuKRU+qugtTUBmjajjkGuV6NslFwtqKf6uin
-         eiweYh6lQgHVBAo0U4+LWQla/qtaVntRrp0sTh6vV7CibSYBhIxPZSYlOmsFCjlbLBNq
-         AZOQ==
-X-Gm-Message-State: APuU4Z8q8A0zAISXTf6rqKlw8/gkn51hEq924K6VAad+CUvPt/MGBLqT
-	oYw+R/KcuO7RikvHOVC+rvLpLd21WbPtyFfzAQQbWa+jPfo5Vn/6zNPxtVc9lL9w
-X-Gm-Gg: AZFdTZekKs12lSuXAIvOvIsSnk8SwwYrpZNLehvOlfPWmjLT9RA1JCWh4Gi1wkm90fH
-	D/Gjq3ykBT1a7yTEpD5JfFERuI5syPrG9qUB5a4S5Z4+Gp3oqx2ZdZQYaaUslihQDyL3yhDBO/d
-	37Xi3j1aMWY+uCL+G9lOJo+rkrvt6+s5yziz5gRQ657bhRmkJm5XDRzpeArCtjj4htZ1Sm8upc5
-	BNCV9hqamXOcFRgURb80mAjku7qyE/Vf4EqamRkObeHijc/UK2gqeDrQnQRCa3Mjds/EbXmd/0d
-	X6Qf7rB83rXykVF/7nDq8aq4sxFGuLzQSRtvN5ntpnzNu7/VTA+My2QzRYuKMC85kVa3yvkF5r7
-	NRwnxJNPhuq8anrOfd841DfObNjxcqmnKoeZOBMi/5LHhMBfvCWAPe9PVr4JL625f8tUJp4SicR
-	tTMv+M8WcIiXukTdXuKsNa+zW2hDb9/DdJSgPyQF5USf+ICDu7IkZ6jghNLcNoTqlkOOLBmyW6c
-	D5gmccT0IsF8ZeBzZGwfiyJpmbT2ZuIGqf2oSUd+11iKkJZTXvr847Gh9YLpY8ndpj5BnvDeLnI
-	LRRT58M5fXXUz6zTOBtwPg5RBvjr+1hzrInA7+2YcmD8Kx8RG3aw3o29Gc8=
-X-Received: by 2002:a05:6820:c44b:10b0:71b:82fc:ad8c with SMTP id 006d021491bc7-71c29bbe502mr3506517eaf.44.1796918182858;
-        Thu, 10 Dec 2026 07:56:22 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:1::])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ac90275sm5391351eaf.8.2026.12.10.07.56.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:56:22 -0800 (PST)
-Date: Thu, 10 Dec 2026 07:56:21 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, linux-mm@kvack.org, kernel-team@meta.com
-Subject: Re: [PATCH] mm/page_alloc: keep IRQs disabled across pcp refills and
- flushes
-Message-ID: <20261210154659.3155944-17-joshua.hahnjy@gmail.com>
-References: <20261209121436.2496758-1-joshua.hahnjy@gmail.com>
- <sashiko-outbox-261005@kernel.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AjPuFhmq
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 16F5B1476;
+	Thu, 10 Dec 2026 08:10:09 -0800 (PST)
+Received: from [10.0.130.28] (Suzukis-MBP.cambridge.arm.com [10.0.130.28])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 831AC3F632;
+	Thu, 10 Dec 2026 08:10:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796919011; bh=cxeSjybCneCAh+nm/4ko74xn66BbEa5RUNp87ivKo9I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=AjPuFhmqeM2RISvPquETRWAYVka14jZhfAsdcj5Qhhm/TS/A/+pn40TgxvjFzx4GU
+	 bT6F/RlgAd6TbCHYj0TZw40Xz8/5jd0E88x12ntu4pgqDIedc6Wc7rMlJgnE8CkIJS
+	 kzQFi/BN/OKQWOnStL+dwzcBBfUSBtcMGZxw5IcQ=
+Message-ID: <37432847-bd49-4271-a8aa-b72b25c00a4e@arm.com>
+Date: Thu, 10 Dec 2026 16:10:09 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -100,85 +53,141 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-261005@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 05/11] KVM: arm64: CCA: Add Realm RTT mapping and
+ invalidation helpers
+Content-Language: en-GB
+To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
+ kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-6-steven.price@arm.com>
+ <sashiko-outbox-260910@kernel.org>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <sashiko-outbox-260910@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 12:14:55PM +0000, sashiko-bot@kernel.org wrote:
+On 10/12/2026 11:30, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [High] mm: free_frozen_page_commit() breaks high == 0 invariants via
->   relock
-> - [Low] mm: rmqueue_pcplist() relocks with IRQs off for ALLOC_HIGHATOMIC
+> - [Medium] KVM: arm64: undelegate_range_desc() does not pin pages or
+>    retry on failure
+> - [Low] KVM: arm64: question on RMI_ERROR_RTT handling in
+>    realm_create_rtt_levels()
 > --
 > 
-> commit 26fae14f1e3f228032772bab36fb5c5d89d5e64c
-> Author: Joshua Hahn <joshua.hahnjy@gmail.com>
+> commit f92fcb86c7bc271e2ccca23700313a3b3e8e992f
+> Author: Steven Price <steven.price@arm.com>
 > 
-> mm/page_alloc: keep IRQs disabled across pcp refills and flushes
+> KVM: arm64: CCA: Add Realm RTT mapping and invalidation helpers
 > 
-> This commit drops and reacquires the per-CPU pageset lock with IRQs
-> disabled before PCP refills and flushes, and disables IRQs across nopin
-> PCP drains so that interrupts do not contend on a locked PCP and fall
-> back to zone->lock.
+> This commit adds RMI RTT creation and stage-2 unmap helpers for CCA Realms,
+> and moves rmi_addr_block_size_to_bytes() to include/linux/arm-rmi-cmds.h so
+> KVM can share it with the RMM driver.
 > 
-> > diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> > index aa1ed599c7c6b..b5a09f92be5ce 100644
-> > --- a/mm/page_alloc.c
-> > +++ b/mm/page_alloc.c
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index e20d71f5553f3..1f83b8390b280 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+>> @@ -16,6 +16,332 @@ u32 kvm_rmm_ipa_limit(void)
 > 
 > [ ... ]
 > 
-> > @@ -2903,6 +2943,8 @@ static bool free_frozen_page_commit(struct zone *zone,
-> >  		return true;
-> >  
-> >  	to_free = nr_pcp_free(pcp, batch, high, free_high);
-> > +	if (!pcp_spin_relock_irqsave(pcp, &flags))
-> > +		goto out;
-> >  	while (to_free > 0 && pcp->count > 0) {
-> 
-> [Severity: High]
-> Can dropping pcp->lock in pcp_spin_relock_irqsave() break the high == 0
-> invariant that a disabled or boot PCP is never unlocked while non-empty?
-
-Hi Sashiko,
-
-Yeah this is right. I think the fix is easy though, I can just flush the
-pcp with the lock held like we already do in mm-new.
-
-> [ ... ]
-> 
-> > @@ -3398,8 +3436,14 @@ static struct page *rmqueue_pcplist(struct zone *preferred_zone,
-> >  	 */
-> >  	pcp->free_count >>= 1;
-> >  	list = &pcp->lists[order_to_pindex(migratetype, order)];
-> > +	refill = list_empty(list);
-> > +	if (refill && !pcp_spin_relock_irqsave(pcp, &flags))
-> > +		return NULL;
-> >  	page = __rmqueue_pcplist(zone, order, migratetype, alloc_flags, pcp, list);
-> > -	pcp_spin_unlock(pcp);
-> > +	if (refill)
-> > +		pcp_spin_unlock_irqrestore(pcp, flags);
-> > +	else
-> > +		pcp_spin_unlock(pcp);
+>> +static int realm_create_rtt_levels(struct realm *realm, unsigned long ipa,
+>> +				   int level, int max_level,
+>> +				   struct kvm_mmu_memory_cache *mc)
+>> +{
+>> +	long result;
+>> +	phys_addr_t rtt = PHYS_ADDR_MAX;
+>> +	int ret = 0;
+>> +
+>> +	while (level++ < max_level) {
+>> +		if (rtt == PHYS_ADDR_MAX)
+>> +			rtt = alloc_rtt(mc);
+>> +		if (rtt == PHYS_ADDR_MAX)
+>> +			return -ENOMEM;
+>> +
+>> +		result = realm_rtt_create(realm, ipa, level, rtt);
+>> +		if (result < 0) {
+>> +			ret = result;
+>> +			break;
+>> +		}
+>> +
+>> +		if (RMI_RESULT_STATUS(result) == RMI_ERROR_RTT &&
+>> +		    RMI_RESULT_DATA_LEVEL(result) == level - 1) {
+>> +			/* The RTT already exists, reuse the granule at the next level. */
+>> +			continue;
+>> +		}
 > 
 > [Severity: Low]
-> Does rmqueue_pcplist() need to relock with IRQs disabled when
-> ALLOC_HIGHATOMIC is set?
+> This question rests on an RMM architectural detail that could not be confirmed
+> from the kernel source: can SMC_RMI_RTT_CREATE at level return RMI_ERROR_RTT
+> with RMI_RESULT_DATA_LEVEL(result) == level - 1 for any RTTE state at
+> level - 1 other than a table entry?
+
+No. For RTT_CREATE, the only reason why it would fail at the parent
+level is because there is an RTT already. If there was any other
+entry, (invalid or valid), the table would be unfolded to the next
+level with the new RTT installed.
+
+
 > 
-> When list is empty and ALLOC_HIGHATOMIC is set (e.g. high-order
-> GFP_ATOMIC allocations), __rmqueue_pcplist() returns NULL immediately
-> without refilling or taking zone->lock.  Gating refill on
-> !(alloc_flags & ALLOC_HIGHATOMIC) avoids this extra relock/IRQ toggle.
+> If so, realm_create_rtt_levels() skips creation, frees the unused granule, and
+> returns 0.  Both realm_unmap_shared_range() and realm_unmap_private_range()
+> then set next_addr = addr and retry the unmap without a retry bound, which
+> would spin indefinitely while holding write_lock(&kvm->mmu_lock).
+> 
+> [ ... ]
+> 
+>> +static void realm_unmap_private_range(struct kvm *kvm, unsigned long start,
+>> +				      unsigned long end, bool may_block,
+>> +				      struct kvm_mmu_memory_cache *mc)
+>> +{
+>> +	struct realm *realm = &kvm->arch.realm;
+>> +	unsigned long next_addr, addr;
+>> +	bool try_topup = may_block;
+>> +	long ret;
+>> +
+>> +	for (addr = start; addr < end; addr = next_addr) {
+>> +		unsigned long out_range;
+>> +		unsigned long flags = RMI_ADDR_TYPE_SINGLE;
+>> +		/* TODO: Optimise using RMI_ADDR_TYPE_LIST */
+>> +
+>> +		ret = rmi_rtt_data_unmap(realm->rd_phys, addr, end, flags, 0,
+>> +					 &next_addr, &out_range, NULL);
+>> +		if (WARN_ON(ret < 0))
+>> +			return;
+>> +
+>> +		switch (RMI_RESULT_STATUS(ret)) {
+>> +		case RMI_SUCCESS:
+>> +			ret = undelegate_range_desc(out_range);
+>> +			WARN_ON(ret);
+>> +			break;
+> 
+> [Severity: Medium]
+> Does this leave still-delegated pages unpinned when undelegate_range_desc()
+> fails?
+> 
+> rmi_smccc_invoke() only retries RMI_BLOCKED twice before returning it, and
+> rmi_undelegate_range() stops on any non-RMI_SUCCESS result expecting the
+> caller to leak pages that cannot be undelegated.
+> 
 
-In that case rmqueue_pcplist() returns NULL whether or not the relock
-succeeds, and the caller falls back to rmqueue_buddy(), so the result is
-the same :p
+This is not possible as the "unmap" is done under the write_lock mmu and
+serialises all unmap and "map" requests. So, we must not see
+RMI_BLOCKED.
 
-I think it's mostly harmless. The relock is indeed wasted work but only
-for high-order atomic allocations under memory pressure, and checking
-ALLOC_HIGHATOMIC in rmqueue_pcplist() duplicates __rmqueue_pcplist()'s
-policy so I would actually rather to just keep this as is.
+> Because this path only logs WARN_ON(ret) and kvm_realm_unmap_range_filter()
+> returns void, callers such as kvm_gmem_punch_hole() immediately free those
+> still-delegated folios back to the Normal-world page allocator.  Any later
+> host access to them will trigger a fatal Granule Protection Fault.
+> 
+> Should undelegate_range_desc() retry RMI_BLOCKED or pin the affected pages
+> with get_page() on failure, matching rmi_free_delegated_page()?
 
-Thanks Sashiko!
-Joshua
+When the "unmap" succeeds we should be able to UNDELEGATE the pages
+back. But as a safe measure, we should pin the pages on failure
+to undelegate.
+
+Suzuki
