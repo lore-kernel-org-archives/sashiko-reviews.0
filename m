@@ -1,97 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.19
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796903218;
-	b=pWIDN+q+6FZlDqOvyenF+0W8q7n+c2Gvo4Z2zwmU2yAtovkcyb9ZfdVvapfPgSgRF9Eu
-	 j18NF5qxJVUh5l8O3PlVlL1SbZ5TFrcgqNO4uTWRP4Dyu1MzegSBlsiI4fl0ztcHB83gV
-	 QLme4G68PnsJGre822+h9x3z2g1NbXovmIxgySSq2wghsNzim0PpwK/f9Yeg/gZrRaUKA
-	 4pjgyCn0xKMHdK/SRycak3aBwotKkVY5Yl/H3r3w3suWXItoct2HqDpZkX9A51WJt6GaH
-	 DM/WIPHsysnMqC8dhZpqbvUaPS14k2+uOGDRu9RiRSVLDCyb/lakglgwUzirIW+koRw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903218;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=PbBtjakX8I5htOtNrgBOuroE0N9aaTRG/YIeIOOACas=;
-	b=RM6cduVDBVB6aUKPbZADFpnXUQFpf0YkQQdwkIjLTDgGlDuSxLTL4AZOeJUmRnkAu0k8
-	 vsPiWjJG1lsejqaiz7y5SJCAQ3/o33r060KJZ/YagxYwD5xNuZFisd8uyRBaAWHAg0nFE
-	 wisue1O9l2OIHr9vqDMBqU1nGUO4a52rokkzatVXTpNhZCu5HD/punNlFgbugYFTa9HHA
-	 Sjk7LKMpToKKCJSQFWr7Yrl4YSU7KIaJuXfcSwixsgXSX8dV1UJA3vyCLuUSN2B2p2VQT
-	 U8jzHdxJUrnzG1UPi5cfwEx4CjsTdxLerp3AzkrBa3G4QB+eL2lqu8R6lppWj12TCsg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=sIUwkSvr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.19
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011019.outbound.protection.outlook.com [52.101.70.19])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796904474;
+	b=uIibhKYxcCnaMbR82PHw/PnwBTeoNlCg+EimBDwhDHPC1IQbbKOOHl/T9Og9AGifA/Ue
+	 kkX5MmSPQrCU0em9RHwpFTAtdyeXw7KfpjYqUXR/DxmEOMIhf/oIVnn3sEmoz0mqW72q3
+	 i66W15pMCgiKX3uAQzGljX8BMVQi2trEMALXwM5pEYp0pJar6o8IXdSj6q06xeYkSkTic
+	 w1pNxV7FDWc2428nPDzVNFUaTajzsqlPYI3FDnUBGJ7xcTHMWgPgh+6lFRXMzVmYF2+rc
+	 b47e7/rbkqJsYeTReHMzTRSnjzETAMWJ9g9ooV54FZIhd0V5zRTfAf6QLWZM/h/6lYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904474;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=6+nZdF8F8kmeU9pGmfQ+BLPe/fIdnSJlbSSELtApIDs=;
+	b=Wr42nE5zQgOSt7PD4iCzImTVLqHSmLAee2uQ5+n25cUoEwtxziunLm4N9bEcyWw5Luvk
+	 LxNVIpvi1HyWBfzDiwGOLkIJacZR+e+YHxCXzpCK4Fc0hA3cl0oIETaeWkTkhLoGuJGKH
+	 NOaPOL7oAJL+1wIK5/5ocb1W81aw4AEs8hbeXIw80y+glKXloy4tL824rIbhEBpf8TcMa
+	 P4inOvu0n0pnlc8qchK//bW8QWoLNuGJIoAx9Zr5jSgxkvGci5+xkErba9/+fsQsAYgcd
+	 yEEXxtIy15BMbslH++M/IO/Nul1i2BS4k8de05FEnzvmuouHKTaWFlO5DJe3l/VEfpw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UFJ1OGcR;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF8B1606A329;
-	Thu, 10 Dec 2026 11:46:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF8B1606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F873606A31D;
+	Thu, 10 Dec 2026 12:07:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F873606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=sIUwkSvr
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ymhNhZwhgL5GLZNR8mVSWhkjWFLZMFL0FhXfextYzwZdOQDxf9H/F6C552UeVnDVyoqLeWR3gJqfFRtrGwgnxqnct+gmsTZbsrDERnSxb3bWA0bb74Vap6HLJhbMbPD7emrk9IHbdDG98QyFS7zjtmBJfPAToKNdZre3w/1L09hJvYbhpdY6CH2qUvAu4Z9LXCWYvUgbEU0lflNWAJPXuE/sTWGpTqUgSC2S44C34RkH2VQBy90ktztxlqr2gBk9FjO0RFcF5fefk/3HUudhyIaV23DD8OV46PcyF5ygsxZomULN5p0ItkEC6HK4IKbPkt2Hm9JfXRW1VgGkC9Z38g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PbBtjakX8I5htOtNrgBOuroE0N9aaTRG/YIeIOOACas=;
- b=BRnG8obaskTjOh1AePyEdfK73hE3hwdrAQXwwugGqHnk5Fh+mWm5+vOlmPz6ZUSOksGYhXIbrq+W2k1uWrOUzTmFmNtk/4cW9sDkjbcAPJoDAKch4KHG81jbzeNWDP2C4xjWjcijMnbYSbOEC5lNukLr+Jm90+bUwQKKiW7sdUThXCnUZxBxW+0bk9N51X69TpCRaui6Fiy1ODobZZs7wZcuh32LFP3QbjnjU2+3C/U5ute7nlrg0/Mn8J/VBcfT1+sxfeQdmSujhLfGKaqqkDGnTkxoVg+sRqsCWUlipcrk/onEAVlyaQeCiXCj2ZVyuIDF0z4BaY993jc0JEFLqg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PbBtjakX8I5htOtNrgBOuroE0N9aaTRG/YIeIOOACas=;
- b=sIUwkSvrGrN96XB7FvzJzbsIh5Rkwo+EH1diivYGknUSPUePC/DHlW9t7sBX11hO24oAZkd6z/oLUGVTMvri2l7eawLz+W9z928cMKN/iIg5YfQjrh8gn5Ut4F9SeH9/M68POL4Nz9btagJjQsL+Wv31icWCx0yDdqH2bo86Gthov4DZyUV4pYexhUh8yJ7eeGCXlThi5TFqAIw5H0A8Ol0+bWUyg6HysVqgACfijS6L4pQ9mpFYDlRaH5YjFDe6O1W/6+eaBmcgu1+ozXHmqm6ZbaWgxxwredjWKXqaLyQlIwZ654KbtpOTGJq7IpAgQDvreTBdYjgNydfAIAKLbg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
- (2603:10a6:20b:78c::16) by DBAPR04MB7205.eurprd04.prod.outlook.com with HTTP
- via P2P; Thu, 10 Dec 2026 11:46:53 +0000
-Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
- ([fe80::1cb3:7fae:cd68:6de]) by AMBPR04MB021426.eurprd04.prod.outlook.com
- ([fe80::1cb3:7fae:cd68:6de%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 11:46:53 +0000
-Message-ID: <687dccf8-79b5-47ad-be1f-4e94d85a3650@oss.nxp.com>
-Date: Thu, 10 Dec 2026 13:46:52 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/6] dt-bindings: interrupt-controller: Add NXP S32N79 MRU
- MSI controller
-To: sashiko-reviews@lists.linux.dev
-Cc: imx@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org, Frank.Li@kernel.org
-References: <20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com>
- <20261204-b4-s32n79-mru-msi-v1-1-e66f9b0dfa79@oss.nxp.com>
- <sashiko-outbox-249852@kernel.org>
-Content-Language: en-GB
-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-In-Reply-To: <sashiko-outbox-249852@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: AS4P192CA0002.EURP192.PROD.OUTLOOK.COM
- (2603:10a6:20b:5da::9) To AMBPR04MB021426.eurprd04.prod.outlook.com
- (2603:10a6:20b:78c::16)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UFJ1OGcR
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 79BA94E418F9;
+	Thu, 10 Dec 2026 12:07:52 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 45E85604ED;
+	Thu, 10 Dec 2026 12:07:52 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5D13311ED1242;
+	Thu, 10 Dec 2026 13:07:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796904467; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=6+nZdF8F8kmeU9pGmfQ+BLPe/fIdnSJlbSSELtApIDs=;
+	b=UFJ1OGcR/oTVdnF3y1afZWEzIvNkHQEY/Qgx/V6pZqaaAZ0pwpJHIKFkDhqwmJi759wFOj
+	ShNzOTJZbpDXMp3TKfZYXF9al+zPXk9IXk2LdbUmVVZ8wXQg4UnjBBb5WrMukVECKJ3WuE
+	2hAnMYheTSIKUigH9stsJEEKo3L3X5xqxgyng2/SZxKwEg50HDi5xEBTo6hoU7DNbTsOO5
+	l5JkUxwn/qfSZtzHxUNMC4HN9nGJ2pQLEdKghXCrt2b5gVF8uPInUKN2RWodc9cD30SGxo
+	Isk/MOza8YQJ9dIFuBePio/wJz8MpAIevXJm6gvb0MJOfQDzfGgDY6yv9JXjsA==
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -100,154 +58,166 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: AMBPR04MB021426:EE_|DBAPR04MB7205:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 58a842dd-6fee-4385-b076-7887845d8414
-request-id: 121aa91c-c7df-4279-a01e-08df56b348fc
-X-MS-Office365-Filtering-Correlation-Id: 121aa91c-c7df-4279-a01e-08df56b348fc
-X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|376014|366016|23010399003|1800799024|56012099006|4143699003|11063799006|3023799007|22082099003|10067099003|261028144727099003|261026140227099003|261102123227099003|261021121427099003|261022105027099003|261021135927099003|261009223027099003|261021123027099003|261026121527099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	X4/niWN/OxjrTS/rzi9rV4w9iXXcnEwNTqejh+pPJOrLFf5cf73g34+PlRAmgZLcyCQq3egg1F3T09sK4DN1Y4jKtSA+QHxhQEi0sSeXOQLtTmrxMoazgi80vtw6KexQ5jnbukZd7G5H+mfC/JZI2I6urRhb9KPAdskI+83iMp6hx0VG6h8tKtQEsokH4IrPc4xY5VcZ/nISIouilSUvBUGFKBmtMHttjijQvvZaRLZhZxWPKMT8MvqUX5bQSWhhZNmZ9FLtSia9oiW1CUY7B67/2ZgU4+eesq7E6l6Zkoju2cjpD5No6EJvv25OWc76UVpEZlqIUHIwvCFbE3BZJfeFvJ+nC9YqRKUcWV9/SDQoqIruL7GE91vc18tEsqpLwyQPo05Kkcgd011aibMaH9G3kij+sW0fUE6wWTwuJ32qWpAPxgJespDFl6u97cg/EakWj/0J5iZLdS52Mrj01sDbe74hGrtqT9Mse6d1wK8qrQYzGCm/HQ1kyoMRHljEExRSjPGiVwThC+D3weW48HLopL9YMdgAFuUKPQvw4cuX5SNAUIrlP4kbz9hNOYsUH2CNa5NXef4wJkg7jriqTnXnZSJ5FQrd35raby1Odrk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(366016)(23010399003)(1800799024)(56012099006)(4143699003)(11063799006)(3023799007)(22082099003)(10067099003)(261028144727099003)(261026140227099003)(261102123227099003)(261021121427099003)(261022105027099003)(261021135927099003)(261009223027099003)(261021123027099003)(261026121527099003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dU5BVU12YjMzelUySGJyRElOOHRTdm96RTRsb05ObWd5U0FWdXY1L3dHTnRy?=
- =?utf-8?B?ZmQrN0gyTldaQTJiVzk2d0Fsa1hnYVVWOTY5bXZMOWhuSS93Z3Y2c1ovdlpG?=
- =?utf-8?B?SGdaM3MwcGgweEV0WVJvYWJrR2JvYkxvSG5jRUpSVjh1TkVuQ0xYMU05Rnl6?=
- =?utf-8?B?KzB4ZG5FYVNSSDZSZ1A4Q1JWSkdwS2ttUTN0UFRRY3pydkl0VDhWSU1nU0h2?=
- =?utf-8?B?N1dyMURQR2dGZytTc0xDK0wxMFdBZXJZNlEzcUt2SkJWdi9CWTZtMWFMTk9C?=
- =?utf-8?B?dXhBV2tQRjdlYVBzYXc0N2JjM2Z2WWRMYnFrWTF5Ri8yMW1SU3lCMlhLM2lq?=
- =?utf-8?B?Vk1DVm5sR0VqQ0VQYWNTTkp3STVQcXFXelAwZC9RWGg5M3NYQWhUZFdZckhZ?=
- =?utf-8?B?VnR5S1dBdDNCN2ZsWHg4dS81KzB1dnpScU92alVwU2ViSTN2U0Y5TXViVlhy?=
- =?utf-8?B?c3JIRllsL3pxNTRRcldKRWsvZzNGNWd4djNwaTN2NUtJNDFKS0pENCtHeGxE?=
- =?utf-8?B?cTUvV3pDakY4TlczRUo3RCtXVWpXYnpRVEpaejE1Yk1yQ1RNRmRZNDF0Y0Iy?=
- =?utf-8?B?OXA0VnRUOW9BWEFXbXcwYjFvZ3UwcktGZjY1QlJVbThFMHExb2p6KzhPcm9u?=
- =?utf-8?B?WEhpTUFHbW5aVlFrc3I1bHQ4dU5YMEVuRkNUaWRhZE91Qms2OUxqL25aMEc2?=
- =?utf-8?B?L1FtZVcwM0pDcy9kQ3YvY01OYTQ3VkphWk9icjFsbkdkclhkY3lNa3dMWSta?=
- =?utf-8?B?bkR4UExiU3hZRjVFbGhMOXJKUDNlNTlPR0tkeXhJYmxPYUFZa20rQUREV2xo?=
- =?utf-8?B?MUdKSWYvMTZFUS9vWUhvU01YZGhxMmt0SzlIYTlacWhYTGpCOTFPUHg1aTZi?=
- =?utf-8?B?VWJ1ME1tU3FGZngxcFlJT3U4YXltVmRxVHlPWVd4MExPWkhka1R4MlNGN0hM?=
- =?utf-8?B?MWs0cmNZbDdjZE1OTFY1dTVhOTkvbTQ4Y2g4LzE5UTBHMGttcC9Wc0N3b3NY?=
- =?utf-8?B?TjhYc1gzdTZKY3NZZy8ySXdYd0hoSXhCMzJxUDVnSnZ6OGhNUER2QWh0TERl?=
- =?utf-8?B?eUxpUmN6MW1RVzBEVnpLZ1RuOVRpdlowRmhCcTIzV3FUb2hjVWl0VjNJYTdN?=
- =?utf-8?B?SXUwUCtvSnRneXB6eWo3KzFJQXhMeEF4aFVxY3ZzWCt2NEJqejRhdlgwb253?=
- =?utf-8?B?MXc2dXF2eWFMMWo0QTBndVEyUDQ4WTY3NysrZ3NMOW56dFJOZ0FJMHowMzFK?=
- =?utf-8?B?VXhzcEV2blJJdGRLSEpZTkx0SUkvdzFVcnhDcWY2R2xSOHpLcHg5bmhxZ0tY?=
- =?utf-8?B?cmRTbVQwTHk5ZW90QXkyaE9nQlpaQ2ZBbEl1VjdVOGF0M0JDYWl6MmRDamIz?=
- =?utf-8?B?cDI0TDFQaFk1L3R1cXR0NVZBRzNud3N6YnJHT01hY3IyNDBFMnovNlRVQVNn?=
- =?utf-8?B?RFcrWG02UWtQYWZZd3QxYnFZeDJJZnBsa1hFVzlSay9QK05aL0doMklxN0dR?=
- =?utf-8?B?cTc5dFcwU3lzZlJUWUxXNnhSL2c2T2hacGVjdU9Nd1RIL2U0Q3o3VkdSTFVt?=
- =?utf-8?B?VDlFTnRzUDFWMkdhMm9uS00yRGVwa2xzQ0dramZBL3hKNzdyMVJ5ZXUxT2RF?=
- =?utf-8?B?WXhpak90dVdjVERnSUtnajlZNW1UZVN2K05kTW1QNXQ5aVg3aUNSSVdzNktz?=
- =?utf-8?B?T1hCc0MrS0JPSURjT0ZxSndSZ2VFQS9zSXp5RWZ1STZLRVBKcGVYK3ZkVjRV?=
- =?utf-8?B?Y1k0SHh0SmVmdTdLeGN6Q3NXT3liVUozczhweHZzcGlNVzA3Q1c1SkR3RnBT?=
- =?utf-8?B?WWxZQ1IzMys1N2NvVFhRQXY2WFFPSFpFdFpPWTFZMFNOVlFUL0NUQlh1Wi9U?=
- =?utf-8?B?TDB1c1habFVEZ0hGd0gyVm56WHVBOW4zSzROVjMrRy95cEJ4UlZ0c3hhaFdY?=
- =?utf-8?B?S2swOTdLc3pDenZNK1drTkxEV3NVWFkzdG5LeHpUR085TWU5aVk5eDFudDZw?=
- =?utf-8?B?Z3JmN1Uva3dneUxoZDB6NHRQVUNaSXcwdUVaak1Sc0M0MmYxbGttYmRmY1kw?=
- =?utf-8?B?ZUdtY1lyTzA3Nm1uWHA4VjZzS2RtWjJSL0RYR2lUcy9SelVEWWp0d0xkSU9G?=
- =?utf-8?B?bE16a0IvenlJSU5DalpMTTZodFJ6OElxWWVjUHVMKzBiWHhMd3E0TThwUzFH?=
- =?utf-8?B?d2RIMVBFWE0wSXk0czF0bW5hNzdoMjV5T0tPclNHZzNkajZzQ1k4a2w0Szhr?=
- =?utf-8?B?Q3Q1b3ozK0l0YjBXQnFwS1FrUXFmNytVdks5VlhVeHo4V1ltYXVLYTNYWnc5?=
- =?utf-8?B?aEdpOTNMM3NFeFVacDVvcnd4VWYwcVpaU1Y1Mm9mNXFSM1BVZXVFRVN3L1Jj?=
- =?utf-8?Q?G5uB/pVXeyGpKrlQ=3D?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 121aa91c-c7df-4279-a01e-08df56b348fc
-X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB021426.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 11:46:53.4299
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: TK90gEOlhmyk86u4IyrXFNI1j43X5SaBfRxUrnScNZhjlsF7G8lQ2gscMVpjcF1Cwj6/d54tDH9RhVoOz4S+c1FAGPhKVOsA7udoGtImWLY=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBAPR04MB7205
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 13:07:43 +0100
+Message-Id: <DNH1GYJGW2B4.6O5QWU2DDOYU@bootlin.com>
+Subject: Re: [PATCH v4 14/32] drm/bridge: ti-sn65dsi86: protect device
+ resources on unplug
+Cc: <dri-devel@lists.freedesktop.org>, <imx@lists.linux.dev>,
+ <Frank.Li@kernel.org>
+To: <sashiko-reviews@lists.linux.dev>, "Luca Ceresoli"
+ <luca.ceresoli@bootlin.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+X-Mailer: aerc 0.22.0
+References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
+ <20261125-drm-bridge-hotplug-v4-14-822722850492@bootlin.com>
+ <sashiko-outbox-233947@kernel.org>
+In-Reply-To: <sashiko-outbox-233947@kernel.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/4/2026 3:21 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
+On Wed Nov 25, 2026 at 7:16 PM CET, sashiko-bot wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
 > issues to consider:
-> - [Medium] dt-bindings: grouping independent MRU instances encodes OS
->   MSI-domain limit
-> - [Low] dt-bindings: nxp,s32n79-mru-msi: non-canonical property order in
->   example
-> --
-> 
-> commit f6243ae11f12c6552a692bda81a7f63a3e9dcb26
-> Author: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-> 
-> dt-bindings: interrupt-controller: Add NXP S32N79 MRU MSI controller
-> 
-> This commit adds a Devicetree binding schema for using NXP S32N79 Message
-> Receive Unit (MRU) instances as an MSI controller.
-> 
->> diff --git a/Documentation/devicetree/bindings/interrupt-controller/nxp,s32n79-mru-msi.yaml b/Documentation/devicetree/bindings/interrupt-controller/nxp,s32n79-mru-msi.yaml
->> new file mode 100644
->> index 0000000000000..a24dbe1bbd93e
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/interrupt-controller/nxp,s32n79-mru-msi.yaml
-> 
+> - [High] drm/bridge: ti-sn65dsi86: release action registered on wrong
+>   device
+> - [High] drm/bridge: ti-sn65dsi86: unprotected HPD and debugfs callbacks
+>   on unplug
+> - [Medium] drm/bridge: unchecked devm_add_action() in
+>   ti_sn_bridge_atomic_pre_enable()
+
+...
+
+>> @@ -1176,26 +1188,57 @@ static void ti_sn_bridge_atomic_enable(struct dr=
+m_bridge *bridge,
 > [ ... ]
-> 
->> +  reg:
->> +    minItems: 1
->> +    maxItems: 32
->> +    description:
->> +      Register space of each MRU instance, covering the channel control page
->> +      and the mailbox pages.
+>> +static void ti_sn_bridge_release_resources(void *data)
+>> +{
+>> +	struct ti_sn65dsi86 *pdata =3D (struct ti_sn65dsi86 *)data;
 >> +
->> +  interrupts:
->> +    minItems: 1
->> +    maxItems: 32
->> +    description:
->> +      SPI of each MRU instance, in the same order as the reg entries.
-> 
+>> +	if (!pdata->refclk)
+>> +		ti_sn65dsi86_disable_comms(pdata);
+>> +
+>> +	pm_runtime_put_sync(pdata->dev);
+>> +}
+>>
+>>  static void ti_sn_bridge_atomic_pre_enable(struct drm_bridge *bridge,
+>>  					   struct drm_atomic_commit *state)
+>>  {
+>>  	struct ti_sn65dsi86 *pdata =3D bridge_to_ti_sn65dsi86(bridge);
+>> +	int idx;
+>> +
+>> +	if (!drm_bridge_enter(bridge, &idx))
+>> +		return;
+>>
+>>  	pm_runtime_get_sync(pdata->dev);
+>>
+>>  	if (!pdata->refclk)
+>>  		ti_sn65dsi86_enable_comms(pdata, state);
+>>
+>> +	devm_add_action(pdata->dev, ti_sn_bridge_release_resources, pdata);
+>
 > [Severity: Medium]
-> Should each MRU instance be its own DT node rather than packing up to 32
-> independent instances into parallel reg and interrupts arrays?
-> 
-> Each MRU is an independent mailbox block with its own MMIO region and SPI,
-> and the example merges instances 16 MiB apart.  Grouping them works around
-> of_check_msi_parent() only parsing index 0 of msi-parent, whereas
-> writing-bindings.rst says bindings should describe hardware, not OS limits.
-> 
-> Encoding that limitation into the DT ABI prevents describing per-instance
-> resources such as clocks, power-domains, or resets, and forces rewriting
-> the reg and interrupts arrays when reassigning an MRU.  Modeling one
-> instance per node (like fsl,mu-msi.yaml) lets the driver aggregate them.
-> 
-> [ ... ]
-> 
->> +    msi-controller@40a40000 {
->> +        compatible = "nxp,s32n79-mru-msi";
->> +        msi-controller;
->> +        #msi-cells = <0>;
->> +        reg = <0x40a40000 0x40000>,
->> +              <0x40a80000 0x40000>,
->> +              <0x40ac0000 0x40000>,
->> +              <0x40b00000 0x40000>,
->> +              <0x41a40000 0x40000>,
->> +              <0x41a80000 0x40000>,
->> +              <0x41ac0000 0x40000>,
->> +              <0x41b00000 0x40000>;
->> +        interrupts = <GIC_SPI 705 IRQ_TYPE_LEVEL_HIGH>,
-> 
-> [Severity: Low]
-> This example places msi-controller and #msi-cells before reg and interrupts.
-> Per Documentation/devicetree/bindings/dts-coding-style.rst, reg should follow
-> compatible, then interrupts, then msi-controller and #msi-cells, matching the
-> order already used in the schema's properties and required lists.
-> 
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261204-b4-s32n79-mru-msi-v1-0-e66f9b0dfa79@oss.nxp.com?part=1
+> Does an allocation failure in devm_add_action() leak the runtime PM
+> reference and comms state?
+>
+> If devm_add_action() fails with -ENOMEM, ti_sn_bridge_release_resources()
+> is never queued, so a later ti_sn_bridge_atomic_post_disable() hits
+> WARN_ON(IS_ERR(dr)) in devm_release_action() and skips releasing the
+> resources.  Using devm_add_action_or_reset() would run
+> ti_sn_bridge_release_resources() immediately on failure.
 
-I'll address all findings in v2 of the patch series.
+This is theoretically true, but small allocations cannot fail in the
+practice, so I'm not going to introduce more complex code to keep track of
+a failure that cannot happen in the real world.
 
-Regards,
-Ghennadi
+However I'm switching to devm_add_action_or_reset(), because that's a very
+cheap change.
+
+>> +
+>>  	/* td7: min 100 us after enable before DSI data */
+>>  	usleep_range(100, 110);
+>> +
+>> +	drm_bridge_exit(idx);
+>>  }
+>>
+>>  static void ti_sn_bridge_atomic_post_disable(struct drm_bridge *bridge,
+>>  					     struct drm_atomic_commit *state)
+>>  {
+>>  	struct ti_sn65dsi86 *pdata =3D bridge_to_ti_sn65dsi86(bridge);
+>> +	int idx;
+>> +
+>> +	if (!drm_bridge_enter(bridge, &idx))
+>> +		return;
+>>
+>>  	/* semi auto link training mode OFF */
+>>  	regmap_write(pdata->regmap, SN_ML_TX_MODE_REG, 0);
+>> @@ -1204,17 +1247,21 @@ static void ti_sn_bridge_atomic_post_disable(str=
+uct drm_bridge *bridge,
+>>  	/* disable DP PLL */
+>>  	regmap_write(pdata->regmap, SN_PLL_ENABLE_REG, 0);
+>>
+>> -	if (!pdata->refclk)
+>> -		ti_sn65dsi86_disable_comms(pdata);
+>> +	devm_release_action(pdata->dev, ti_sn_bridge_release_resources, pdata)=
+;
+>
+> [Severity: High]
+> Should ti_sn_bridge_release_resources() be registered on
+> &pdata->bridge_aux->dev instead of pdata->dev?
+
+Yes, fix queued for v5.
+
+>> @@ -1475,7 +1535,7 @@ static void ti_sn_bridge_remove(struct auxiliary_d=
+evice *adev)
+>>  	if (!pdata)
+>>  		return;
+>>
+>> -	drm_bridge_remove(&pdata->bridge);
+>> +	drm_bridge_unplug(&pdata->bridge);
+>
+> [Severity: High]
+> Are ti_sn_bridge_hpd_enable(), ti_sn_bridge_hpd_disable() and status_show=
+()
+> still exposed to device resource accesses or runtime PM leaks on unplug?
+>
+> In DisplayPort mode with an IRQ, ti_sn_bridge_hpd_enable() takes a runtim=
+e
+> PM reference with pm_runtime_get_sync(pdata->dev) and accesses
+> pdata->regmap until ti_sn_bridge_hpd_disable() runs:
+>
+> drivers/gpu/drm/bridge/ti-sn65dsi86.c:ti_sn_bridge_hpd_enable() {
+> 	...
+> 	pm_runtime_get_sync(pdata->dev);
+> 	...
+> 	if (client->irq) {
+> 		ret =3D regmap_set_bits(pdata->regmap, SN_IRQ_EVENTS_EN_REG,
+> 				      HPD_REMOVAL_EN | HPD_INSERTION_EN);
+> 	...
+> }
+>
+> Neither HPD callback checks drm_bridge_enter(), and
+> ti_sn_bridge_hpd_enable() does not register a devres cleanup action for i=
+ts
+> runtime PM reference.  If the bridge is unplugged while HPD is enabled, t=
+he
+> runtime PM reference is leaked across device unbind (keeping regulators a=
+nd
+> refclk enabled), or a subsequent HPD disable accesses pdata->regmap after
+> drm_bridge_unplug() completes.
+>
+> Similarly, status_show() in connector debugfs calls
+> pm_runtime_get_sync(pdata->dev) and regmap_read(pdata->regmap, ...) witho=
+ut
+> drm_bridge_enter() and drm_bridge_exit() protection.
+
+Correct, adding drm_bridge_enter/exit() to ti_sn_bridge_hpd_enable(),
+ti_sn_bridge_hpd_disable() and status_show() too in v5.
+
+Luca
+
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
