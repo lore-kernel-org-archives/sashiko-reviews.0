@@ -1,101 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906574;
-	b=AXQIPr9JzGx4raoiY5VzgNMufsV+19oBHPwKLBmeG/LLksmTnggcYAoh+gGPxJijjHhG
-	 aNvuqQrp4QSqI663DTxIuQi38Zk6wF56qxW3NH1OjGFq/r3Gq/AjVJ1ItiYKhbEpYNIOf
-	 KZPB7W+XAETqaj9AWkIAUYp9qWLHTSoOZZOEJzKmOocCv+gMAC1UwbZHkJkIv1bqdJpbn
-	 UW5EvutK9GIZto1d/JmQ3gr76tLB8i98ScRy84s9WUkbGXOFbxaPB5SwArR9om6/b92Al
-	 jjx0UvYibf2SydSvUVEuz6sYJcKDbdzB6sVkqIAxxWJjouSIAb04oEv3z8twMYBy/sA==
+	t=1796906979;
+	b=AvUoInOQr2jEQvkOB1lF4BJzc59QdW7a9W15cw9H4g+x/ln7vAiml4GN7XC6FsLFG6pg
+	 Puspo8YKZKIK6jnwRQWDq0wWoX18sCCcbKA3y8JI2rqsLc5qd/XkBQzbOju+T/73ew0Jv
+	 0eKN0uDfWbIHRAqrPIM5qCM7h65sLU4CNlOxVv8w4k17Y669Hx8B36qrYEOL+awTB9VOc
+	 OHOeQ9DDc7mYtXBh3EtUr/S/4ogznXgDLxAnsI3kGmdIzoKdRnD57yALpM0WLCSZoNWJw
+	 FR4FbZxaI974pbmjPVLCpg15ChVOxR4HvtfD+Dl1uISCVJj4TDZzhQRxA0yyNNwvmfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906574;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=JHjVMkswrin8B/SVEMiVhw7UHyL3pi+v5KoNZ7qbWqs=;
-	b=yWeJzjZpvYYTX0teUrKW/8Ys2jsVGYeUQ3xHK+XELPxsseIVC6UQjceBmSim23IFvg8r
-	 56EqZ7gcpTjlC/MD6y5mY6Q+4GfOhpzSMzUMs4IHbT95DgcRcwhWmUI46oaKnRx8BZNsx
-	 nNClEXFYKE8YyObo4gC9kMm+MyXnZVKvq3iAoECNs4EFoMvKNS58yqcXlDMZYQK/kwjBE
-	 J4AVuNqwQSGt1fMdW/fHXj6EUmCRelQ8/sFmllN8eqOehyK+iHHIt7YMqdAHiu1bERXsP
-	 ejDeQDfrlxUFUHjq3yhlS0x/oYyUyAka2Pc/g+k8/JaZCfhtIVV2DQBHllZgwqlOuLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906979;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=SD0BxD6K+TIaOaHiURNn+ziAenYc7RTOOJg/ClE+HyU=;
+	b=UJruizo/M3/uGUHLwIc1YtyEzr1K8L4PitrXHCNvD7IVdSUcflGQGcRIRLHgvvXKqZbS
+	 cpz2koycEgbRwkuD3Xyasesb/Yz1hD++tfs8gmfAs8NqKg0V9sJroIrZ2SLKrjTeePuVr
+	 K8DLLPuKAUbMfmIlx2YabeTKaJaMX2c6BM+H9ue+Q9nSNYPGgYi4qtekpz1iusTNfkG0U
+	 h0JPbC6pORPsOcX46k9dl4w2wtqSyfnQy3y0eesZN0wDd/G+Edm2o3fo5WmpYOUB57Eb3
+	 vipAoqZKYpLOtRNw5QlgY3H0aOyJjJOWcA00G3c6Qm/gEfo+hAGMz/sW0beH9cRrXaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Fx9V5lF5;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cFudUga5;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A87BB606A32D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 12:42:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A87BB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A696C606A325
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 12:49:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A696C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Fx9V5lF5
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9LM8bs3495326;
-	Thu, 10 Dec 2026 12:42:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pp1; bh=JHjVMkswrin8B/SVEMiVhw7UHyL3pi
-	+v5KoNZ7qbWqs=; b=Fx9V5lF5rkrW0jTgc7f80Q6mbEIzbGLAEn8d8zFGaJCpz0
-	x2oE8VLdEYImDfUBiHG5GM+CHX7YvboHTCQ1y5vQhtlR7iqojMosuldvqdZTUqIt
-	y19d1jVmlzCaweX9P3kQSuHqFcUqGs2MQpM1BHETfKYakgpL3lQcReo7/OZl8LCn
-	vJpj3UIL34FJlNOUUqj/goStfBIGqk8TeiHjwnHq/2+/Ro3A5VI+bAkNIYbPVLdB
-	XWNuYij/GjgSpeFR9vhTInibmqo9slf8dMr1oI8zg8aGi+w0YMcgyPjy+4NHkF3i
-	gWbf94enAdjC2/dSqjLg7Gd3Klf+eS27baL3Gh5g==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qnmm0-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 12:42:34 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAC9Rum3523662;
-	Thu, 10 Dec 2026 12:42:34 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxusv3q-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 10 Dec 2026 12:42:34 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BACgWBJ18154178
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 10 Dec 2026 12:42:33 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 875E358061;
-	Thu, 10 Dec 2026 12:42:32 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id ECDEF5805A;
-	Thu, 10 Dec 2026 12:42:28 +0000 (GMT)
-Received: from osiris (unknown [9.68.31.201])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTPS;
-	Thu, 10 Dec 2026 12:42:28 +0000 (GMT)
-Date: Thu, 10 Dec 2026 13:42:26 +0100
-From: Heiko Carstens <hca@linux.ibm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-        Muchun Song <muchun.song@linux.dev>,
-        Oscar Salvador <osalvador@suse.de>,
-        David Hildenbrand <david@kernel.org>,
-        Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-        Luiz Capitulino <luizcap@redhat.com>,
-        "Liam R. Howlett" <liam@infradead.org>,
-        Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-        Michal Hocko <mhocko@suse.com>, Arnd Bergmann <arnd@arndb.de>,
-        kasan-dev@googlegroups.com, linux-mm@kvack.org,
-        linux-s390@vger.kernel.org
-Subject: Re: [PATCH v2 7/7] s390: Re-enable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
-Message-ID: <20261210124226.101196B24-hca@linux.ibm.com>
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
- <20261210115613.2684136-8-hca@linux.ibm.com>
- <sashiko-outbox-261060@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cFudUga5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796906980; x=1828442980;
+  h=message-id:date:mime-version:subject:to:references:from:
+   in-reply-to:content-transfer-encoding;
+  bh=SD0BxD6K+TIaOaHiURNn+ziAenYc7RTOOJg/ClE+HyU=;
+  b=cFudUga59dNmku0Y++Xg8262sQJi+o4Cu5NcIuKP1MSY4XiAPnJmcpUn
+   q/fKf+1edXFfVR6PtnrQKoRbbmhZ4vjSxzP9xq++x2+k2ESfvZV6aA+Tu
+   VzNMwYBhSQurIbEZk8Gj0HxDVmuuiJTABuZm8XNlNzefYOAIsSgSIE3uc
+   T0KnnHjAmqRcUltm1XSIr4h1d3YckcG6Y4z98gZW1/05kV4Wbkj+rETQB
+   tvEXZj5SUPIvkgVeJ5/ZSSeMSDuoOj85S4e5YyEGPRVDmaCj5Oo6pN3Wz
+   b6UcvA28PbdFJ4kx1ja245awslcRF7CGV1jIlgzNv9dKJUc4o+tKzVKBK
+   w==;
+X-CSE-ConnectionGUID: mCG7z+LiQ2GZ59TeVJql0g==
+X-CSE-MsgGUID: R39BwateQGunHqXk+ESQKA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5881187"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5881187"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:49:38 -0800
+X-CSE-ConnectionGUID: Vr+NOfFoRoOQLfewV2TMYA==
+X-CSE-MsgGUID: LmKoCb1yTVCjWh/UpgloJA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15468402"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO [10.245.244.3]) ([10.245.244.3])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:47:55 -0800
+Message-ID: <0eee5fea-23c3-419f-ad90-5d7ef3a180fe@intel.com>
+Date: Thu, 10 Dec 2026 12:47:54 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -105,55 +72,130 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-261060@kernel.org>
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: j1qGKCmJtHwrCNPIcIXBTN8mIJHk_yL1
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0OSBTYWx0ZWRfX+YFDBc1/J/Tl
- 2UMebTG3yxGcTR5F0SCmJZbQPppMSk1VzMvDt8tHLm6A16vy4qV7JyJ+dAWdJP1hbk9WyTr8adJ
- kdAOGPa2GIvRyUA+abT5pZl/Eps4M+HV6rzaBKvURZyX4HZMQYiR8aeDueU7HT5WUqCtf3m1uMS
- 7oaKL0f9//zTfBEl0vbzPd3Voi4/8uWlPvYM7TCvHpL9lPyJ37ZHiXfZYzEmghZY3GPp2h7rN14
- IpzDVuKJnx0q+UcphZbyueuzDhjps4zlaBIRf64AwjZhPkNK696bV8YjWR162Z9nhLCzqjbFGf5
- oIm68XYYKwzbbSkkeMPDHmUDw/c4zdTeMv6w1Q3w+nUh+kRl/sbZcGhPvmJpSnDhgplAHJf/Yh0
- xX+w/3c80HIpgqL0Yk3UtU8+Mvbh3lgoXhvmIrN45p5s6OGlWsctXEqh4bt1CPFPg75KWGyHI3I
- ROrITGv4bBM80cGFyCg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0OSBTYWx0ZWRfX9kDq3iJuREky
- z4JuvOlF60PJhKMX7Xu9mtAH61iP+AuqPVjOld9VRKtR1P04fSQrKvskYKjQWXNU+PJUZv3w57k
- gC3XvD89QNoLhjeKGWCO5i6kr2LxPss=
-X-Proofpoint-GUID: j1qGKCmJtHwrCNPIcIXBTN8mIJHk_yL1
-X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1a9e3a cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=QpjGfEcHD4Vtl20kbVcA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 clxscore=1015 suspectscore=0 spamscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100049
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/xe/vm: destroy BO VMAs synchronously on unbind
+To: sashiko-reviews@lists.linux.dev, intel-xe@lists.freedesktop.org
+References: <20261210-xe-sync-bo-vma-destroy-v1-1-d87d6b4f8afd@intel.com>
+ <sashiko-outbox-260976@kernel.org>
+Content-Language: en-GB
+From: Matthew Auld <matthew.auld@intel.com>
+In-Reply-To: <sashiko-outbox-260976@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 12:36:50PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] s390/mm: redundant flush_tlb_kernel_range() calls in HVO
->   after crdte/cspg
+On 10/12/2026 12:03, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] drm/xe/vm: vm->lock contention and TTM workqueue saturation
+>    on BO unbind
+> - [Low] drm/xe/vm: missing Fixes trailer for BO VMA destruction race fix
 > --
 > 
-> commit c91886297d70d1f258d3938885b0f8c74d74a0f5
-> Author: Heiko Carstens <hca@linux.ibm.com>
+> commit 18037155ea589a8d5c3103601b4c2a1d0c9ee033
+> Author: Matthew Auld <matthew.auld@intel.com>
 > 
-> s390: Re-enable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
+>> drm/xe/vm: destroy BO VMAs synchronously on unbind
+>>
+>> In vm_bind_ioctl_ops_fini(), unbinding a BO VMA attaches two callbacks to
+>> the unbind dma-fence that execute on separate workqueues: vma_destroy_cb()
+>> queues xe_vma_destroy_late() onto xe_destroy_wq, while user_fence_cb()
+>> queues user_fence_worker() onto xe->ordered_wq (and syncobj out-syncs
+>> signal directly from the fence callback). When userspace unmaps a BO,
+>> waits on the out-sync, closes the GEM handle, and queries VRAM usage, the
+>> two paths race:
+>>
+>>    CPU0 (user / ordered_wq)             CPU1 (xe_destroy_wq)
+>>    ------------------------             --------------------
+>>    /* unbind fence signals */
+>>    user_fence_worker()
+>>      /* signal */
+>>    DRM_IOCTL_XE_WAIT_USER_FENCE returns
+>>    DRM_IOCTL_GEM_CLOSE
+>>      xe_bo_put(bo) /* kref 2 -> 1 */
+>>    DRM_XE_DEVICE_QUERY_MEM_REGIONS
+>>      /* BO still counted in used */
+>>                                         vma_destroy_work_func()
+>>                                           xe_vma_destroy_late()
+>>                                             xe_bo_put(bo) /* kref 1 -> 0 */
+>>
+>> As a result, DRM_XE_DEVICE_QUERY_MEM_REGIONS intermittently reports
+>> freed BOs as still occupying VRAM after GEM_CLOSE has returned.
+>>
+>> It doesn't look like we need the extra indirection and can destroy
+>> BO VMAs synchronously, deferring only non-BO VMAs onto the unbind
+>> fence. BO VMAs already have the fences attached to their dma_resv
+>> by xe_pt_update_ops_run(), so TTM already keeps the backing store
+>> alive until the GPU is done, while dropping the VMA's BO reference
+>> upfront allows GEM_CLOSE to release the VRAM when the unbind fence has
+>> signalled, giving more reliable VRAM usage reporting, especially for
+>> single-process workloads.
+>>
+>> Alternative idea is some kind of extra flush when querying
+>> DRM_XE_DEVICE_QUERY_MEM_REGIONS.
+>>
+>> Signed-off-by: Matthew Auld <matthew.auld@intel.com>
+>> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+>> Cc: Matthew Brost <matthew.brost@intel.com>
+>> Cc: Arvind Yadav <arvind.yadav@intel.com>
 > 
-> This commit re-enables ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP on s390 and
-> implements vmemmap_update_pte() and vmemmap_update_pmd() using
-> ptep_replace_kernel() and pmdp_replace_kernel().
-...
+> [Severity: Low]
+> This looks like a fix for a BO VMA destruction race present since the
+> initial driver import.  Should this include:
+> 
+>    Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+> 
+>> diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+>> index c774804ca5567..29b50eb30eb79 100644
+>> --- a/drivers/gpu/drm/xe/xe_vm.c
+>> +++ b/drivers/gpu/drm/xe/xe_vm.c
+>> @@ -1368,7 +1368,14 @@ static void xe_vma_destroy(struct xe_vma *vma, struct dma_fence *fence)
+>>   	}
+>>   
+>>   	xe_vm_assert_held(vm);
+>> -	if (fence) {
+>> +	/*
+>> +	 * BO VMAs already have the unbind / TLB-invalidation fence(s) attached
+>> +	 * to the BO's dma_resv, so TTM will keep the backing store alive until
+>> +	 * the GPU is done. Destroy BO VMAs synchronously so the VMA's BO
+>> +	 * reference does not race with userspace waiting on the unbind fence
+>> +	 * and calling GEM_CLOSE.
+>> +	 */
+>> +	if (fence && !bo) {
+>>   		int ret = dma_fence_add_callback(fence, &vma->destroy_cb,
+>>   						 vma_destroy_cb);
+> 
 > [Severity: Medium]
-> Does this leave redundant flush_tlb_kernel_range() calls in generic HVO?
+> Can destroying BO VMAs synchronously here regress vm->lock contention
+> and saturate the device-wide TTM workqueue?
+> 
+> When userspace closes a GEM handle before unbinding, the VMA holds the
+> last BO reference.  Calling xe_vma_destroy_late() -> xe_bo_put() here
+> drops VM-private BOs to kref 0 under vm->lock in write mode, and
+> external BOs hit 0 in drm_exec_fini() under the same write lock.
+> 
+> In a VM_BIND batch unmapping many such BOs, ttm_bo_release() runs per
+> BO under vm->lock in write mode, running ttm_bo_individualize_resv()
+> and taking bdev->lru_lock and drm_vma_offset_remove().  That stalls
+> concurrent xe_exec_ioctl() submissions and pagefaults on the VM.
 
-It does, but this is accepted in order to keep the code clean.
+Maybe, but we already do a bo_put() directly here, if the fence has 
+signalled, so not super convinced this is a big deal. If this is a 
+concern we could maybe check if the bo has been closed? For the case we 
+case about the unbind out-fence is waited on before the close, followed 
+by querying the VRAM stats.
+
+> 
+> Because xe_bo_put() now runs before the in-flight unbind fence signals,
+> dma_resv_test_signaled() in ttm_bo_release() returns false and queues
+> ttm_bo_delayed_delete() onto bdev->wq, where each worker blocks in
+> dma_resv_wait_timeout().
+> 
+> Since ttm_device_init() creates bdev->wq with max_active = 16 for the
+> entire device, unmapping 16 or more closed-handle BOs behind active GPU
+> work saturates bdev->wq and starves BO cleanup across all VMs.
+
+bdev->wq flow is specifically for object destruction, so not sure we 
+really need some intermediate queue in the middle.
+
+> 
+
