@@ -1,123 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862788;
-	b=sg/rCGo9xRp7Ak+nRNVuWWkhztxZICW+LEju6lEulBeWh8zzRyr0BxYa0/lnJPhtgio/
-	 MbO2Req5giJaGIJvyPaJr7xuJQEmMRaVRhQbGENn7DWqEkdnqZ8JBxyZJ5EubRayTAE6A
-	 9yChv6ON4XUskEAfzVFf4/nbgHyuUecJjRl6eA8MGibS5lDDOGGE4kX79CHZHQkdljzZs
-	 SPIs88ab+Ab0MMey8zkQa/QGHuaiq2JrqWW2fC16Nlbc1xiYgZ3uZIShAEurAoNDkEWWc
-	 42VBfJjpLn+7/o7FzqJb5a7v8jtJ99dXcpSmaMXyZ195INXDODktAjZgM7KGqmZdWHA==
+	t=1796866246;
+	b=cEzrJOoOgIs7JoJvDIZ922q/2gpVmJQkXvXngKqHkTlID/BEkr1d4WdJWudVUrslOwJ6
+	 TdAO1vXCLeangIMgKuhjpLnG7n3mtD1j/5CQVEFvGE509pehNwTUy6goQcg4U7HLuu3vx
+	 h6QNqVJVVq8kKsTmUEKz4kqWVMq+B05FxL+aWrKWodbz/96T+gP211HA9bUaP8ZZyqxUX
+	 KANbqnN/qSBgMK+LGbcLHCyfLacjJ2fTIF6PSjNSh5KJ04jQft+drzgs3dHhYyweaGkSu
+	 csc1cn/fKfAuhupZNLUh70fC+wknrK31STFw0M86xHpOWuOkDThul1UA7wnk8FPQlWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862788;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=j2BlF3nvwxyhE9QQeOVbXNWG036+QY4z51etXsC2vP8=;
-	b=cEnh4pBLIa8aT1GJx7TpaiuzKwVywybtrK3x1g0+wAqV6zvtgThGXoz/8ieyWJluWeyY
-	 XA2IheTAyk2orVBLJf9kFUpVv2zzmWXxuggQyOGDxcoAqAm5I8APqjlpA0BvuuqgP4ej4
-	 nKZTysd0LY0HvWL1IpD5eJwSb+frmzTvue7Nk2o5wFqb0r/6hyaPX6NQIpj1a81xTc4rm
-	 geoIp2RsvrkMLk/i1vIbH9vhjalTsqeIQoYUO4LpKY/vJp4VExO+JhJJOHZrWDaYyB7JJ
-	 2nACKDbLK8KtwrIfWsezOA5UHi0te96mYgYMcu3Z2B9E0r6JCBRfe+S7AQTZ5skAvQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866246;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=WtSqcQwYRTQsQ2rJqbgtyPG0H3sy3IYTeONOqhsLqxc=;
+	b=Iit+9bJy4aDHoY9EMDFWMYJOvRbyLBLCGAA1qxpduIrF2Ku/Yx/zyPk5vlBExerhoSC1
+	 yc0tvSZR8Q11WGKbutiL2SQ+No9X2DvgjNm+n0jiPmxJL+5tz99sf4qRpEddHQY4C2wOD
+	 26VtNhegIDCOV7aT7KLZG7NbSs1/0zcbtiGJG5oroLCFKu/oz3jAs/9x8cikRF2Kfhrz7
+	 gk0xHJzkSvztUuC0zXdbdZ2p0FIlexNrq546QTq1X1UzYBM3FO4eQZsaZvunt7jJveYHM
+	 9yioGTebnzFpY/JKX05NnXULiQ6vmJwenw8k6QfNvLkfC+Rk7AtvAhgUX57HKn40MYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="irVw/n4K";
-	arc=none smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GeTvyRmH;
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48BDC606A698
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 00:33:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48BDC606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB5A2606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 01:30:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB5A2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=irVw/n4K
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-679a2b5fe87so1443717d50.3
-        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 16:33:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796862787; x=1797467587; darn=lists.linux.dev;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=j2BlF3nvwxyhE9QQeOVbXNWG036+QY4z51etXsC2vP8=;
-        b=irVw/n4KLwCk1ta4IZHOFFGY2AacA8eiEL6qW2dyXyppYbCWRkQCZ3j0yFXkcUHi9R
-         SPEZm7HAjqMvDCFR7cRU8uPpyqTN9oIrZn8ssW06Pwb/x/y5YfZNxWLARs091nCr6u5b
-         L25FBQrdocSa37j6/XtazUszZT8uvvVduXV9Y=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796862787; x=1797467587;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=j2BlF3nvwxyhE9QQeOVbXNWG036+QY4z51etXsC2vP8=;
-        b=KA6cCmMw/9klEUGlM8O+pNEaRfuKI99hwKT8E6b3yxbCA/W6uQAX2v8lwCMaHMR9Wq
-         OMElhoFQ5RFaKb7QkSP/Rv6sUWT3g7aee54d9yJL5Oo33T4UxfpAZMXHUhABQNao4IVC
-         2mkD8Jkg+qGuawn1xgUmsUI2Cz5dwsUfn0MdbqiTxNUfqLkBNoa1D+RjPETIsHJDt5Xc
-         PL1r9XS1DRAu0OkzijdU1pVKOwY2/PJ2PW+IYNnOBipd7F09S23M5Dl+okFIESgAMH4f
-         1UQDrfcick8eTLp0s9wg4WS+hA7tKQ3ki/DDyZ8qLrubs2ErNObTFo2/EbgkDVOyb5h1
-         IuEg==
-X-Gm-Message-State: APuU4Z/8qJt4kI7okdfhk51l4Cm0k0DVRXsVpLWTRNY+fekLSbqbTVSn
-	pJH9xJyLi06tv/ykQPBhijMwV1eQ81WOrOq7GOveo/oNlQoA5C6SAxlmN5tSKiLgFMI1O4XgMWQ
-	4H0GE9r9r1GTzq+c=
-X-Gm-Gg: AZFdTZfDxg6PKNiRYcJLeXacmxO0dhYUulII7X/dDMopKOy+Msv9z1YT8nMIode/pEe
-	aRBmDmLP1uZWNsvfIhNKJEtyVtQyKFfK943OCFn8BikuV4RCB4il0K2i4FEieG6KkDWR2qA5gLX
-	H0ZZhd68G/evoCl7lJL4c/VurIlJTRls9ClsuPGV58iVxkmR4G7LlphJ9PYA/3irNsgIBWsDS2S
-	7SVuH7fEpRczwvIIDUtiCaFXtNdTasOT0x388Yt1U+jKJin/2o5jclfrwrobZKz69MXxoC4Yvt/
-	LZ2s/l/ZSR28Df6oL5N1H0N4skUSBIHUjX/ADCyeTx9OVWs1Zv3T0wF4/tOIh77UMfwGHN9ntYH
-	2/CHIlvnwkcSM5+ex0uX4WlEXruxGMGVmeA0PSWdl7pFkmRHmnWDdHpokdGQMP5sRAJKBX041dd
-	G7o002MY4yG9FnifGWCnBB4BY6KVkQbW+Bh2CxmC5n5TJIxvktWTqKXB2idDb95Be0IP+jnTBtY
-	YGp17/FYxVAsfbdgVe1WByAGjipUktOKeV9TzLC23UV7MnsWxPRba6DkpuX1+Yq9cpEwSNEjs1K
-	hEd3UEjui7giWD2BkFwLIsS59I6bS5TVCPGzA+CfuuXVJMDZnW8VhjTpPOWpDI7T8TOXhKipup9
-	g9PCTw4tQzqFpON4R8wkSioi85N0sTEAj6xqaFpq/GwajuT6GnpHVBGEACZ9IJp9tmlIf7eJ/VK
-	fvolc+wklEtB9hBojVBIbcIuMfnhy4CfDRfbdcqEuSwGxg+/HO5XcdaOkAv3t5vk4SQPuInqKPF
-	3KZI8OvPcMdtUsvLEY=
-X-Received: by 2002:a05:690e:12c1:b0:67d:ac2c:4002 with SMTP id 956f58d0204a3-6802da8cbc1mr1610083d50.52.1796862787383;
-        Wed, 09 Dec 2026 16:33:07 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366dec83sm17441167b3.36.2026.12.09.16.33.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:33:06 -0800 (PST)
-Date: Wed, 09 Dec 2026 19:33:04 -0500
-From: Chris Down <chris@chrisdown.name>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>,
- Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
- Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>,
- Alexander Mikhalitsyn <alexander@mihalicyn.com>,
- Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
- Masami Hiramatsu <mhiramat@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- "H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>,
- WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Vincenzo Frascino <vincenzo.frascino@arm.com>,
- Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
- "Serge E. Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>,
- Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
- linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- x86@kernel.org, linux-s390@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3 2/4] mm/mseal: seal system mappings in
- __install_special_mapping()
-In-Reply-To: <sashiko-outbox-257990@kernel.org>
-References: <cover.1796692823.git.chris@chrisdown.name>
- <2541b1f4ed333c38072c7f25823e039bb3de9ea6.1796692823.git.chris@chrisdown.name>
- <sashiko-outbox-257990@kernel.org>
-Message-ID: <axnzQEhZXRQkQPEF@chrisdown.name>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GeTvyRmH
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796866242; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=WtSqcQwYRTQsQ2rJqbgtyPG0H3sy3IYTeONOqhsLqxc=;
+	b=GeTvyRmHdnzn6Jj3GDaToSZ7236pe8SSTqVVSbOYGi0Hd8O8EI5Ey9vfhqso9Ivio7BK7A5wCuCbkSDRgwt1aDHwsCARLmfMD7krQRbrDDq2o5qRxdlbsE1vg/TNCMOp7rvSNDSBUNVbeEasMHeHAtfalFa/ONcTZ5HTOy2LA/k=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R621e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XGuxsWw_1796866241;
+Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XGuxsWw_1796866241 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 10 Dec 2026 09:30:41 +0800
+Date: Thu, 10 Dec 2026 09:30:40 +0800
+From: Feng Tang <feng.tang@linux.alibaba.com>
+To: sashiko-reviews@lists.linux.dev, Bjorn Helgaas <bhelgaas@google.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Niklas Cassel <cassel@kernel.org>
+Cc: linux-pci@vger.kernel.org
+Subject: Re: [PATCH v2] PCI: Quirk devices with broken MRRS function under
+ PCIE_BUS_PERFORMANCE mode
+Message-ID: <axoAwETnjH_Lj9vP@U-2FWC9VHC-2323.local>
+References: <20261130154317.69012-1-feng.tang@linux.alibaba.com>
+ <sashiko-outbox-241520@kernel.org>
+ <aw5lRmuYWe_7Lqvd@U-2FWC9VHC-2323.local>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -127,17 +63,52 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+In-Reply-To: <aw5lRmuYWe_7Lqvd@U-2FWC9VHC-2323.local>
 
-sashiko-bot@kernel.org writes:
->As reported by Lorenzo Stoakes (ARM) on v1 [1], should
->config MSEAL_SYSTEM_MAPPINGS be moved from security/Kconfig to mm/Kconfig?
+On Tue, Dec 01, 2026 at 02:12:22PM +0800, Feng Tang wrote:
+[...]
+> > [Severity: Medium]
+> > Does pcie_find_sbmps() leave the Root Port's MPS larger than the
+> > endpoint's effective MPS when a broken_mrrs device sits behind an
+> > intermediate switch or bridge with a smaller pcie_mpss?
+> > 
+> > pcie_find_sbmps() only checks dev->pcie_mpss on the broken_mrrs endpoint
+> > itself, whereas the subsequent top-down walk in pcie_write_mps() clamps
+> > each device's MPS to min(mps, pcie_get_mps(dev->bus->self)).  If a Root
+> > Port supports 512B, an intermediate switch supports 128B, and the
+> > broken_mrrs endpoint supports 256B, the Root Port is set to 256B while
+> > the switch and endpoint are clamped to 128B, so the Root Port can still
+> > return 256B CplD packets that trigger Malformed TLP errors.
+> 
+> Thanks for the review, I think its possible, but it's fine. In the case
+> you mentioned, the device with broken MRRS does have the capability to
+> handle 256B CplD packet, and it may not trigger error, as it is capable
+> to handle 256B packet, and it already doesn't follow PCIe MPS/MRRS
+> strictly.
 
-Yes, that's still planned. It's left out of this version to keep the
-series down to the core (as the v3 changelog says), and will follow
-separately. The same goes for the identical comment on patch 4.
+I found a real PCIe switch which supports 2048B MPS. Also by searching on
+google, most of the mainstream PCIe switches supports 512B to 2048B or
+more MPS.
 
-Cheers,
-Chris
+But Sashiko is right, that it is still possible that a switch's MPS is
+smaller than MPS of a device with broken MRRS.
+
+> During the rework I thought about turning the whole Root Port's hierarchy
+> into SAFE mode once it finds a child with broken MRRS, which will
+> use the smallest mps under it. The shortcoming is if there is one 128B
+> mps device, the whole hierarchy will be set to 128B, causing unnecessary
+> performance decrease. It kinds of turns the pci_bus_config into a per-RP
+> settings. Is SAFE mode a good option here?
+
+I tried a similar approach to pickup the smallest MPS of a Root Port's
+hierarchy and set it to all devices (including Root Port itself) of
+the hierarchy, and it can also solve the issue.  
+
+Should I go this way and send a v3?
+
+Thanks,
+Feng
+
+
