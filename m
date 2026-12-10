@@ -1,54 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889059;
-	b=VJP7cCyMw0mQmeHzRE1ROu1qDPlQnXhHknyKoWuznARJc6OKxtH1R+yU1zbFb5RVOvOo
-	 y/guTYyrEpSH0QuJkf5wefgOkCrwhmbHE5SOUDnkgeHD7hdbbWcP4ClGPNWoMl6IRx3qy
-	 29ltobmyXuINESNWIvx+2sylW8Y3g/4+g0f+0FIa/OUf2ZFVKNTfsCrFL6cyrm23GaVCk
-	 TVnWBnD7jtGaGW6anye7FLYyVYRNYo7E4mkzOSmgIlcMzEsCqdBn/Vsu9N5bFBNSjtycs
-	 nVQvPpLHsB2OrLZmwE88kROc7+2L0iFRboqYg3U2/Zu13vSuI6fWkke1AEmJ/keHMCA==
+	t=1796889622;
+	b=Ip7hz+3LPfSczLGIVc8JwXYtcSNHBaff0ltcBBLtE8eM6X+DjirqVNBOfY6FsArwU1qc
+	 gkHd35k2x/O9Cl/u5C4Vr952ryMnp8bN04MoVchyZRP9qhiRXJYsRVmyAoFo+1bytJfh2
+	 BTyhBwrclozv1Z6Z1skL6ja446/4naJTN+zklbKsR6ytqZi4b+ZmBq46y34vknq4NChH0
+	 4WbKntVh0JqP7j1+4iKVIj81L1EZgu57r6YerEBiqCJv1t6a4WCtIfWyvIvwaOQQIdTNH
+	 ounD9+ok7pNygtoAqZ7NdGW51dARdaVZ/D20ktf8J5Djm09k6E+PIsKdhvAztZx00/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889059;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=hK3UEDVC+qmLpd5RgWucQ9+MKufHJhZT4+kuCvyXaRs=;
-	b=E4KPF6N0eMOp/yofSSG/88hXNaiTdsWE/vltKiktKePiDJXgzRRSZU1ezm3pbNGwUWMo
-	 3JFjElftQf8YzwvhK+48CeG/ZJQ/4mFKSg17PVwKtGp6EgHduExR2+Vvm5D42RqTkQsTa
-	 MOtos0MdqQT3RbktoT77u2X2tA3XZFYP7f8u2rKx3CqNSzyyiWtXgzZSK3TUXfjnC5HBJ
-	 5GPo68eDg8JO6CJUgUU5A/Vr/H/cyEjutgyh8X28eGVKq0kBggxIGjkGCAYbCX4y3Z1qv
-	 jFZslEjcBNJF3GcJU1oT7V42m5Lyihuh48xJtiBQu1CSgbYPyQUgsDUAWZOzs6ZW5GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889622;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
+	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IOBtkvMzCqrgvesoYKi8YqhWOISVMw19Q0LqENXs6Ew=;
+	b=TXrtGjI0aMv2625kpP0V0lxQkbTd8kdNsMv4FeLe67BuEZgTKwfPJ6IYkWnKorS/iURI
+	 NVzrWGIf7pZbQF2JNWvapJUt7r8RGUGJGWr7HEmHlaDBWV8DCxkieGUkMiljoAE4QYZyz
+	 nwtGX20C9UmtPIH/nqT+unPy9vqaij+ik5lJvT2BvNtKLeW0NGDo+R+A6gH0yRhsM2QGP
+	 5OdkukzP9vSptuCyeP1iIn9CQBis/4GcFyRQZToWXU9jqjFIIN7ztOTs6eyjnGHEnhPRx
+	 Pbrlph2DV0xK+JPhQT3RAANLRm6THLIzs3cg5y6kPfkeo6JH56xjJWEAmaJ6J6Iyuyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aaV8eT+H;
-	arc=none smtp.remote-ip=91.218.175.103
-Received: from mta0.migadu.com (out-103.mta0.migadu.com [91.218.175.103])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=OYLU17kM;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E098606A325
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 07:50:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E098606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63F72606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 08:00:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63F72606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aaV8eT+H
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=yBkq24ScVplpLG5YV9M5vsNnydg6wdDYiD6lG6r0zFM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796889056; v=1; x=1797493856;
- b=aaV8eT+HiEclTMKB63q5Mgy1q66+OLBTT+XaiEtApr/dcAwNakIJ7PJT1PR7N90gIPYsk53J
- NiziPSNyqVQINaUQKj8UlZKTW3NWJ8rpWPOnlXjZj592YTwJ75ABrvEvPYjuduCQ9uWtFqSfXIF
- ekh34+R4s2EQZLjasRRZBYfA=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 4f5dd82a3945d9e5;
-	Thu, 10 Dec 2026 07:50:49 +0000
-X-Mizu-Trace-ID: 4f5dd82a3945d9e5
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <4563b957-0c3e-4594-b7ef-25d1ae516710@linux.dev>
-Date: Thu, 10 Dec 2026 15:50:44 +0800
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=OYLU17kM
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 05EF3240107
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 09:00:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796889615;
+	bh=IOBtkvMzCqrgvesoYKi8YqhWOISVMw19Q0LqENXs6Ew=;
+	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=OYLU17kM+3vi5aOjajZWLkVZy2lyswZxMgiW7dyKNbCaalzPkxEgcXe6AgtW6dKsl
+	 1c6ZPa0SuJXztk2LHJEW9eibIbndiDkVdrzyS6rGD5cCSeT153wYzteadJgxxJL4SP
+	 EtI+j7aBmS0YcBAuUY5gw+4RT9nXgGSf3BeYghjlHAVpqXoto4+0Gc1yHZbt8b7NhO
+	 XO/1XIClcPpJLo2vXupOBLl4vJCQI9WN7SIMHtRpzWhWhe0BfgwzqdCqIFf3ZnjE0G
+	 q0ZZnFIBMlRoyEeKfteWM8LyJZPklUJOqjIlKI84IVj2Cf5OKWRA/Wb47Ivfzd5x7h
+	 5FbO9o00ENKMw==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jlQ9S4QQtz9rxB;
+	Thu, 10 Dec 2026 09:00:12 +0100 (CET)
+Date: Thu, 10 Dec 2026 08:00:14 +0000
+From: Tobias Laas <tobias.laas@posteo.de>
+To: Laurence Oberman <loberman@redhat.com>
+CC: linux-block@vger.kernel.org, linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev,
+ Johnathan Chan <johnathanc@novasilicon.dev>,
+ =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
+ Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu <baolu.lu@linux.dev>,
+ Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
+ Niklas Cassel <cassel@kernel.org>, Aigeus <info@aigeus.net>,
+ regressions@lists.linux.dev
+Subject: =?US-ASCII?Q?=5BPATCH_v4=5D_iommu/vt-d=3A_Disable_superpages_on?=
+ =?US-ASCII?Q?_Haswell_when_integrated_graphics_is_enabled?=
+In-Reply-To: <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
+References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de> <sashiko-outbox-256317@kernel.org> <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de> <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
+Message-ID: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,124 +78,159 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] mm/show_mem: avoid unsafe locking when reporting
- allocation profiling
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org,
- vbabka@kernel.org, hannes@cmpxchg.org, brendan.jackman@linux.dev,
- ziy@nvidia.com, bigeasy@linutronix.de, clrkwllms@kernel.org,
- rostedt@goodmis.org, pasha.tatashin@soleen.com, pyyjason@gmail.com,
- usamaarif642@gmail.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
-References: <20261209020219.509452-1-surenb@google.com>
- <20261209020219.509452-4-surenb@google.com>
- <sashiko-outbox-257902@kernel.org>
- <CAJuCfpH2ngdjc_sLtdYzSyb9c8DbkDXcCOD0b=tCfJJnL9VB2w@mail.gmail.com>
-Content-Language: en-US
-From: Hao Ge <hao.ge@linux.dev>
-In-Reply-To: <CAJuCfpH2ngdjc_sLtdYzSyb9c8DbkDXcCOD0b=tCfJJnL9VB2w@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Suren 
+Intel Haswell client processors have two DMAR units, one for the
+integrated graphics (dmar0) and one for all other devices (dmar1)=2E While
+the latter supports superpages, they must be disabled when the integrated
+graphics is enabled to avoid DMAR faults=2E According to section 3=2E1 of
+volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
+and 329001-007), the BIOS is required to disable superpages in this case,
+but unfortunately some implementations fail to do so=2E
 
-On 2026/12/9 11:05, Suren Baghdasaryan wrote:
-> On Tue, Dec 8, 2026 at 6:43 PM <sashiko-bot@kernel.org> wrote:
->>
->> Thank you for your contribution! Sashiko AI review found 1 potential
->> issue to consider:
->> - [Medium] mm/show_mem: atomic_cmpxchg() drops RCU guard protecting
->>   module strings
->> --
->>
->> commit 9f7a82c5b0cf4ca92c1acd3974b75c755f0e60e3
->> Author: Suren Baghdasaryan <surenb@google.com>
->>
->> mm/show_mem: avoid unsafe locking when reporting allocation profiling
->>
->> This commit replaces mem_alloc_profiling_spinlock in __show_mem() with an
->> atomic flag and skips trylocking alloc_tag_cttype->mod_lock in contexts
->> where unlocking the rwsem is unsafe.
->>
->>> diff --git a/mm/show_mem.c b/mm/show_mem.c
->>> index b938cbcd774a1..503c94faa0c00 100644
->>> --- a/mm/show_mem.c
->>> +++ b/mm/show_mem.c
->>> @@ -433,9 +433,14 @@ void __show_mem(unsigned int filter, const nodemask_t *nodemask,
->>>       printk("%ld pages hwpoisoned\n", atomic_long_read(&num_poisoned_pages));
->>>  #endif
->>>  #ifdef CONFIG_MEM_ALLOC_PROFILING
->>> -     static DEFINE_SPINLOCK(mem_alloc_profiling_spinlock);
->>> +     /*
->>> +      * Prevents concurrent reports from interleaving. Use an atomic instead
->>> +      * of a lock to keep it valid in any context, including hardirq, NMI,
->>> +      * and on PREEMPT_RT.
->>> +      */
->>> +     static atomic_t mem_alloc_profiling_busy;
->>>
->>> -     if (spin_trylock(&mem_alloc_profiling_spinlock)) {
->>> +     if (!atomic_cmpxchg(&mem_alloc_profiling_busy, 0, 1)) {
->>>               struct codetag_bytes tags[10];
->>>               size_t i, nr;
->>>
->>> @@ -462,7 +467,7 @@ void __show_mem(unsigned int filter, const nodemask_t *nodemask,
->>>                                                 ct->lineno, ct->function);
->>>                       }
->>>               }
->>> -             spin_unlock(&mem_alloc_profiling_spinlock);
->>> +             atomic_set_release(&mem_alloc_profiling_busy, 0);
->>>       }
->>>  #endif
->>>  }
->>
->> [Severity: Medium]
->> Can replacing spin_trylock() with atomic_cmpxchg() here cause a
->> use-after-free of module codetag strings (ct->modname, ct->filename,
->> ct->function)?
->>
->> Previously, spin_trylock() held an RCU read-side critical section across
->> alloc_tag_top_users() and the pr_notice() loop (disabling preemption on
->> non-RT and calling rcu_read_lock() on PREEMPT_RT), blocking free_module()'s
->> synchronize_rcu() until printing finished.
->>
->> With atomic_cmpxchg(), a preemptible __show_mem() caller such as OOM
->> dump_header() has no RCU read-side protection once alloc_tag_top_users()
->> drops alloc_tag_cttype->mod_lock:
->>
->> CPU0 (OOM dump_header)            CPU1 (delete_module)
->> __show_mem()
->>   atomic_cmpxchg(..., 0, 1)
->>   alloc_tag_top_users()
->>     codetag_trylock_module_list()
->>     ... collect module ct ...
->>     codetag_unlock_module_list()
->>                                   free_module(mod)
->>                                     codetag_unload_module(mod)
->>                                     synchronize_rcu()
->>                                     free_mod_mem(mod)
->>   pr_notice(..., ct->filename,
->>             ct->modname,
->>             ct->function)         <-- use-after-free
->>
->> Because those pointers reference string literals in the module's
->> MOD_RODATA section, free_mod_mem() unmaps them even if the module had
->> leaked allocations, causing a kernel paging fault when pr_notice() reads
->> them.
-> 
-> Huh, looks like the mem_alloc_profiling_spinlock was playing a hidden
-> synchronization role here... Let me think how to fix this in a better
-> way, so that synchronization is obvious and not hidden.
+This can result in DMAR faults such as:
+DMAR: DRHD: handling fault status reg 3
+DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f=2E2] fault addr
+0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
 
-Yes, I actually have a similar case here as well. Maybe we can combine them
-and find an elegant solution?
-https://sashiko.dev/#/bug/linux-69756363-bd2b-478b-b5b3-fd6eef91a578
+Before v6=2E13-rc1, the superpage level used was the smallest common
+denominator across all DMAR units=2E Since the Haswell graphics DMAR unit
+reports SLLPS =3D 0, superpages were not used when the integrated graphics
+was enabled=2E In this case, the BIOS exposes two DMAR units; it only
+exposes one DMAR unit when integrated graphics is disabled=2E
 
-Thanks
-Best Regards
-Hao
+Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+changed this by determining the supported superpage level independently
+for each DMAR unit=2E So the non-graphics DMAR unit can now use superpage
+mappings even though the graphics DMAR unit does not support them,
+resulting in the faults described above=2E
 
-> 
->>
->> --
->> Sashiko AI review · https://sashiko.dev/#/patchset/20261209020219.509452-1-surenb@google.com?part=3
+Various non-graphics devices can trigger these when intel_iommu=3Don,
+including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
+an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f=2E2)=2E
+
+The issue is more easily triggered with commit 9b8b84879d4a ("block:
+Increase BLK_DEF_MAX_SECTORS_CAP") 6=2E17-rc1, which increased the default
+max_sectors limit from 2560 to 8192=2E Since a superpage mapping can be us=
+ed
+for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers the=
+ problem
+on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
+connected to the Intel AHCI controller due to DMAR faults=2E
+
+The issue can also be reproduced with the following commands:
+echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+                                                # v6=2E17-rc1
+echo 64 > /proc/sys/vm/nr_hugepages
+fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
+    --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=3Dli=
+baio \
+    --runtime=3D30 --time_based
+
+Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
+superpages early during boot with a PCI class fixup when a Haswell
+integrated graphics device is present (using INTEL_HSW_IDS from
+include/drm/intel/pciids=2Eh )=2E
+
+The issue appears to be limited to Haswell client processors: earlier
+Intel Core generations do not support superpages in their IOMMUs, while
+both DMAR units support superpages starting with Broadwell=2E
+
+Tested on an ASRock H97M Pro4 mainboard (BIOS P2=2E30) with an Intel Core
+i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q)=2E
+
+Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+Reported-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+Closes: https://lore=2Ekernel=2Eorg/20260929151832=2E80069-1-johnathanc@no=
+vasilicon=2Edev
+Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+Reported-by: Aigeus <info@aigeus=2Enet>
+Closes: https://lore=2Ekernel=2Eorg/56ce85d5-e0b9-407c-9a86-708111a8a509@l=
+inux=2Eintel=2Ecom
+Reported-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
+Closes: https://lore=2Ekernel=2Eorg/5ad27a97aafbc08a8702d5b90d09cd59@poste=
+o=2Ede
+Suggested-by: Bart Van Assche <bvanassche@acm=2Eorg>
+Suggested-by: Laurence Oberman <loberman@redhat=2Ecom>
+Link: https://askubuntu=2Ecom/q/1565093
+Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D220693
+Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D221545
+Link: https://bugs=2Edebian=2Eorg/1112627
+Link: https://github=2Ecom/omacom/omarchy/issues/12550
+Assisted-by: LLM
+Signed-off-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
+Co-developed-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+Signed-off-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
+Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
+Reviewed-by: Laurence Oberman <loberman@redhat=2Ecom>
+Cc: stable@vger=2Ekernel=2Eorg
+---
+Changes in v4:
+- Resending because my email client broke the lines incorrectly
+Changes in v3:
+- Minor update of the loop to only call risky_device when there is a match
+  to avoid warnings for devices where the quirk does not apply
+  (identified by Sashiko AI review)
+Changes in v2:
+- Fixed a logical error in the description identified by Sashiko AI review
+- Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
+  DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
+  include/drm/intel/pciids=2Eh as suggested by Sashiko AI review
+---
+ drivers/iommu/intel/iommu=2Ec | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+diff --git a/drivers/iommu/intel/iommu=2Ec b/drivers/iommu/intel/iommu=2Ec
+index 5a2e705a2f2e=2E=2E4121656cb269 100644
+--- a/drivers/iommu/intel/iommu=2Ec
++++ b/drivers/iommu/intel/iommu=2Ec
+@@ -23,6 +23,7 @@
+ #include <linux/syscore_ops=2Eh>
+ #include <linux/tboot=2Eh>
+ #include <uapi/linux/iommufd=2Eh>
++#include <drm/intel/pciids=2Eh>
+
+ #include "iommu=2Eh"
+ #include "=2E=2E/dma-iommu=2Eh"
+@@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e3=
+0, quirk_iommu_rwbf);
+ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_rwbf);
+ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_rwbf);
+
++#define INTEL_DEV_ID(_id, =2E=2E=2E) (_id)
++static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
++	INTEL_HSW_IDS(INTEL_DEV_ID)
++};
++
++static void quirk_iommu_no_superpage(struct pci_dev *dev)
++{
++	int i;
++	/*
++	 * Haswell requires superpages to be disabled when integrated
++	 * graphics is enabled
++	 */
++	for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
++		    && (intel_iommu_superpage !=3D 0); i++) {
++		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
++			if (risky_device(dev))
++				return;
++
++			pci_info(dev, "Disabling IOMMU superpages\n");
++			intel_iommu_superpage =3D 0;
++			break;
++		}
++	}
++}
++
++DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
++	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
++
+ #define GGC 0x52
+ #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
+ #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
+--=20
+2=2E47=2E3
+
