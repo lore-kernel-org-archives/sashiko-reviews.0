@@ -1,70 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796921365;
-	b=dZSCI0DwRU82J6G6109qy0HfZMd35DgMuZT7GnWV6hm0kqBx0uFI2GZKxd0gnShORLjs
-	 KzP4/ckW2qExB9EdUaAz3U2OXiKr3nxjqc1SsONdLIEn/ZwJOJxPwNOD+xDhfo7FkuH1p
-	 uQMzDd0ULLFND8/FJw9V1Usuv+7hxlmCSB1z2KViqDLqwgUeeEYWbsSSeWP/1FIHjwrYO
-	 0OYNdQeV2h717m6sc/B0Mjn5BLG0uqusysWccDaWhQzqmuUyNKAX9Eu6VrTqz4aIjhJHq
-	 CYzFa8KjiqDZL2RGKmSHO7+EHV1DmCHYWHUF4gAh66Dy9nezkw0Z6YqNstoMnBMLH6g==
+	t=1796921788;
+	b=PUtOHjXlZBYgYqw0gIoaEAIanuPKW106l+fSDF0I60GdYXJ78k8EiheAKeqgu05SNEdj
+	 yMUGkNuE3XAX8JrGS06Xjv0hVUyEAUiwe6SyUQ+H6KXudRSsUDzYHjfLwbb0v6VEzE31p
+	 UBWUFqWQvRuu5+oChCcETuDgy1F4V2dW5+GDSMqMADsSI2mpL37hmHdKNhZNccgvGXEMC
+	 vKr5UvVssLcdq8RcIBWaDo3Zfia8hywEGVLlwldrNXe/9szjl+AF2AFLjAO2b1VFwuNtd
+	 by7z5xh/cSdajba6pgFHe29C2DuRXCSKxueglqltLKmfcp/NTIyd0mmUarCZk4Ex2Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921365;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=l0ij4RIXpVvqF14Ia9LAPwe/CzeqXZK/G21oT0ZibyU=;
-	b=rPnWrUli1zVDtgvAHCixgy5EqQQ3X3zpZ0Y9mTbHchLtrn4qqlEnYf1H9w4iUiIUKvKo
-	 npPG9AfYcjyefZ51JhUiJTSL18wr60vl3OurjyYtXO07GDUVCVrlhNThciAdD0Ptf7zeP
-	 CIiEKiENnw8DVb5HuyySihWMaFC8eZ7Hz6zh7MY/JP8z0GeHbjA6a7xMZfiQNBmAdHaVh
-	 yfY9jezdHZWtlwVIxvvsG8zg2ZhhryIWyBVE2/YpLqPvp9KEpmSPZXzbHzOtC86P62PhT
-	 fifv24XgiLPADo2Xi54nEdRRwDWq5MpoM7kIUHeyw17fsceinXLS3VFxMqU4yleBF5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921788;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=d4Mt/sB7uaxDrId6zl85UI9AIRBNAWRHAZX1aTroVg8=;
+	b=CMRcBqi6U9bQK1O8wybUO/bv/m/zna9e516OfgPgPH4UkKWDF9LBPoDHYqBDczqiU9hU
+	 i307iGLUPichOC1orH70HmQDXe+T3lEtbujxfR+Cfio3BsRiFfvXaJJuTvp5ZAtwnzN9h
+	 kyA9dgEEfL9y/ym/14BUtmk6fO63FrSH8mJAeA/q5ULYylKeVCSr2RghKVmDXqs5yRWpR
+	 E4OIvshFx4aYUdJIpv1xvIVdVBYoLZNfQTWhUZK/Q3Nnxu9u3bt5z1nuf7dkfzaedeIVi
+	 zfH0SOtG0oXlGQ0D8L1dOi744SAbYW7czsqnaBN9hMpfEVMO3rNWxAwx3YIOHTJ0iSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YkwpFwo8;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SoIMaDlX;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B9B606A325
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 16:49:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73B9B606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A9CD606A31A
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 16:56:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A9CD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YkwpFwo8
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 2B8A0C026F0
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 16:49:38 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7E72A60861;
-	Thu, 10 Dec 2026 16:49:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B795611ED12B8;
-	Thu, 10 Dec 2026 17:49:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796921358; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=l0ij4RIXpVvqF14Ia9LAPwe/CzeqXZK/G21oT0ZibyU=;
-	b=YkwpFwo82Od33a/TtavYqH53oHHxad0kgIO5OsbQuw+jHxWze+XvRXuRSdkEd2sMxcozq6
-	CkQaRuvHQ6WgciSRfXGgcMAf9P4BTe5wvEgNBx1XD1Vc4qV/K6K5qShZqC606b+fUFOG6J
-	fFGupW6AOxcpzB5S792c44rzHhNVsS88JeDLvmmwAn5z5XF8qJg2K+L1Qk/Mkz9EerFup8
-	nK1BwtvIsjLbjmN1FKm0j8WEgAb5k7aV6LK+/N+Gr6WyxAdO+vCvjLpbLwyV63XZAyR66I
-	CLV6nbAZPSU3Qc3/RRjgCvkvGxLEVzvQarCri1Kz7M1N6mpdnxeTDI6ftV/wuA==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SoIMaDlX
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so387765e9.0
+        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 08:56:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796921786; x=1797526586; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d4Mt/sB7uaxDrId6zl85UI9AIRBNAWRHAZX1aTroVg8=;
+        b=SoIMaDlXY6V/bJx6oMvispXU9kbE4MNsMDc6jCwPL7Rw0rPm5XoCyoL+A9iVx/6cn+
+         tOKSwgzZ+UwUJJ1pS8ScDem+hYpkgXhMy6iHynwjMTpq8QeUZpr9ZgjRpo0jCw2MKJBA
+         OleCNzmmGWu3YNNaD7D7P8mxcvlpLrQKDo1AlToJpeK7ue+WVD+wehEAeCCqIw31swuy
+         JJSjM2L/3/DRca8kn/cCiK3gEVFqpMXhM2RiHS3AUcRs2POnSNiwc6ZjMvrAhRGFtywc
+         IBVPMObCdbXTPSVXUOKI76puZmBczggnhBPJ0xffO+TqOkt2K1sCXiC7A6oXsJJXC301
+         LBNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796921786; x=1797526586;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=d4Mt/sB7uaxDrId6zl85UI9AIRBNAWRHAZX1aTroVg8=;
+        b=xcHlPKooMuZIje8PjuD9aZ5yoGEnD56co6HHl+CDrej7vlYI54muX9os8IlczsHmxk
+         KLn0T1KZMm0mDNapIS2IRf57gvQ3Ix2EI5q0qquIMtjYVrA4X/8Fn5sU2CnVisu4LywX
+         O7AXawycKr9appcmqN1Kvz78uxRUkWFwijgMcR+mCvlFUqVTz7miRLuTmoIIgL737DVV
+         xEjH3LCfld0iP27ESF4NapnV2VWbDJ9EmEquvCiku6y+uOew0ZWAl2kvAW/8+W99BANd
+         Q6HNrSoVY25NfXqkk4UBsSrKlYz8nKm/MMHZibFen7ELH3nRw4mWNCo0zChKTVMX2UNw
+         LwOw==
+X-Gm-Message-State: APuU4Z9GqFvuNmEI0tWQ1PNt+2qgNxg3JueGeVI9BSytfQEa5P5EFMUb
+	PszH7NEg6LIq7PEo4t0YGoWrgXqoewdsA23bz+D44LC/TglPEqe62TJd7sPGi66j
+X-Gm-Gg: AZFdTZf7L4qcLufkWJgVs3sPXr4E0K23UGxCvOKj/RNVsg5zLlz8WMqMOOcR2YZCTHN
+	0QTiJD5A9q5LZ854n4gfgDKUsiauBnq2N38cr1mtQ6tXxRoJH5Xhn8IdLFXrrD2p/AthwymNE2D
+	CLm+JplvlaM6GBfUvtW3IqBHscj+9+EXy3v8yymmEJnAjRZvjgbQIzU8CPiau72MexhM/LlAMfQ
+	JaJbBZtI4WJ56x/OwFzcRQ8+0Du1cAnu1W6VkqFBScRGp2xusDQTBqc6JYYAdOc4H/PtjvvwQMf
+	Q8cKVmymyXl43OnkSeTaEQa8Vm38tVFij2aZOTT8ZeurmMSLrmLejcqFUHriOpUs8dEoMf9J602
+	QG1ALZZbIbDvlXddVegQfcLMK5taQRYyZ23nDoTktDGRaOBWYyfJsQw/V9J/ca6V+LhJIq1U1/P
+	eOAP5qN1nKuuRJapU8TE8K5sxP3uuxRK6lWk/LZB1xdFX8bGeqBNguuHCl3Zbbq9TlqxL8CeItN
+	znUyMc8v1oDVgM+1/NzFI4ATKjHeBYFw275hQ5bflTs+31sMyG6I7PXUOFdPLjTVnMBQVFSqqET
+	t+KdMjnUtzArTFPZWeDAXKqvXwF1+JYt2iDTrQ7rrXX1Ngsg+Felsw32zbUMadHCSjvzaIMgUlD
+	SWEqSPUEVf/A4Wjephia4hQL1eIGa
+X-Received: by 2002:a05:600c:4f54:b0:4bb:d924:fc00 with SMTP id 5b1f17b1804b1-4bc0ed40223mr127991495e9.33.1796921786341;
+        Thu, 10 Dec 2026 08:56:26 -0800 (PST)
+Received: from ernest.hoecke-nb (248.201.173.83.static.wline.lns.sme.cust.swisscom.ch. [83.173.201.248])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0291f151fsm14692121f8f.39.2026.12.10.08.56.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:56:25 -0800 (PST)
+Date: Thu, 10 Dec 2026 17:56:25 +0100
+From: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v3 09/21] phy: cadence-torrent: use link lane count and mlane for
- DP config
-Date: Thu, 10 Dec 2026 17:49:14 +0100
-Message-ID: <dkdgHliiQ6uHCFdD_hp-4w@bootlin.com>
-In-Reply-To: <sashiko-outbox-261626@kernel.org>
-References:
- <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-9-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261626@kernel.org>
+Cc: devicetree@vger.kernel.org, imx@lists.linux.dev, robh@kernel.org, 
+	conor+dt@kernel.org, Frank.Li@kernel.org
+Subject: Re: [PATCH v4 1/4] dt-bindings: connector: Add Toradex camera
+ connector
+Message-ID: <3sdt7uhemzo2oiva3piagqfvkzz5axbc4h57gsreoqpvjdonsi@ihkograacajs>
+References: <20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com>
+ <20261210-verdin-imx8mp-hmp-camera-ready-v4-1-cdd99c8793e2@toradex.com>
+ <sashiko-outbox-261587@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -74,101 +99,102 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-261587@kernel.org>
 
-On Thursday, December 10, 2026 at 5:40=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] phy: cadence-torrent: unlocked num_lanes read in
->   cdns_torrent_phy_probe()
+On Thu, Dec 10, 2026 at 04:20:31PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] of: property: fw_devlink does not traverse gpio-map nexus
+>   nodes
+> - [Low] dt-bindings: connector: toradex,camera-connector uses base.yaml
+>   meta-schema
 > --
->=20
-> commit 65157df11dfad0b222469fa6a4bd77da08644b89
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: use link lane count and mlane for DP config
->=20
-> This commit splits the Torrent link lane count into max_lanes and a
-> runtime-updated num_lanes, validates DP lane configuration against
-> max_lanes, and shifts outgoing per-lane DP register accesses by
-> link->mlane.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 383d834e70ea0..50f5b8442f5f3 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
->=20
-> [ ... ]
->=20
-> > @@ -1315,58 +1318,53 @@ static void cdns_torrent_dp_set_a0_pll(struct t=
-p_data *tp_data,
-> >  }
-> > =20
-> >  /* Configure lane count as required. */
-> > -static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *li=
-nk,
-> > -			   struct phy_configure_opts_dp *dp)
-> > +static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *li=
-nk, u32 num_lanes)
->=20
-> [ ... ]
->=20
-> > +	/* update the number of used lanes */
-> > +	link->num_lanes =3D num_lanes;
->=20
+> 
+> commit f71219e77617983b4e772f46312d56eb51c457d2
+> Author: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+> 
+> dt-bindings: connector: Add Toradex camera connector
+> 
+> This commit adds a Devicetree binding schema for the Toradex 24-pin camera
+> connector, modeling its sideband reset, power-down, identification, and
+> power-control signals as a GPIO nexus.
+> 
+> Link: https://developer.toradex.com/hardware/hardware-resources/peripherals/toradex-camera-connector/
+> 
+> > diff --git a/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml b/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml
+> > new file mode 100644
+> > index 0000000000000..27fee3defde7e
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml
+> > @@ -0,0 +1,81 @@
+> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > +%YAML 1.2
+> > +---
+> > +$id: http://devicetree.org/schemas/connector/toradex,camera-connector.yaml#
+> > +$schema: http://devicetree.org/meta-schemas/base.yaml#
+> 
 > [Severity: Low]
-> Can updating link->num_lanes here race with the dev_dbg() loop at the end
-> of cdns_torrent_phy_probe()?
->=20
-> Because cdns_torrent_phy_probe() prints tp_data->links[i].num_lanes after
-> devm_of_phy_provider_register() has already published the PHY provider,
-> the unlocked read can overlap with a consumer calling phy_configure():
->=20
-> drivers/phy/cadence/phy-cadence-torrent.c:cdns_torrent_phy_probe() {
-> 	...
-> 	phy_provider =3D devm_of_phy_provider_register(dev, of_phy_simple_xlate);
-> 	...
-> 	for (i =3D 0; i < tp_data->nb_links; i++)
-> 		dev_dbg(dev, "%s (%d lanes)",
-> 			cdns_torrent_get_phy_type(tp_data->links[i].phy_type),
-> 			tp_data->links[i].num_lanes);
-> }
->=20
-> CPU0                                 CPU1
-> cdns_torrent_phy_probe()
->   devm_of_phy_provider_register()
->                                      cdns_mhdp_probe()
->                                        ...
->                                          cdns_mhdp_link_training_init()
->                                            phy_configure()
->                                              mutex_lock(&phy->mutex)
->                                              tp_dp_set_lanes()
->                                                link->num_lanes =3D num_la=
-nes
->   dev_dbg(..., links[i].num_lanes)
->     <-- data race
->=20
-> With fw_devlink=3Doff or fw_devlink=3Dpermissive, a DP consumer such as
-> cdns-mhdp8546 can probe and trigger link training before probe returns.
-> This causes a KCSAN data race when dynamic debug is enabled and can log
-> the reconfigured lane count instead of the probe-time count.
->=20
-> Printing tp_data->links[i].max_lanes or moving the dev_dbg() loop before
-> devm_of_phy_provider_register() would avoid the race.
+> Should $schema reference meta-schemas/core.yaml# instead of base.yaml#?
+> 
+> Using base.yaml# causes dt-doc-validate during make dt_binding_check to skip
+> the core DT binding meta-schema checks (such as cell, GPIO, phandle, and
+> keyword validation).  base.yaml# is reserved for generic common
+> consumer/provider schemas, whereas concrete bindings use core.yaml#.
+> 
 
-This is very theoretical, and it is only a debug message. However, since
-the fix is very simple and does not impact anything, I will call
-devm_of_phy_provider_register after the dev_dbg() loop.
+with core.yaml, dt-doc-validate fails with "'gpio-controller' is a
+dependency of '#gpio-cells'". A pure GPIO nexus has #gpio-cells but no
+gpio-controller, so it can only use base.yaml.
 
+Since the binding has been discussed before and was Acked by Conor, I
+think we're ok here.
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+> [ ... ]
+> 
+> > +properties:
+> > +  compatible:
+> > +    const: toradex,camera-connector
+> > +
+> > +  "#gpio-cells":
+> > +    const: 2
+> > +
+> > +  gpio-map:
+> > +    minItems: 1
+> > +    maxItems: 4
+> 
+> [Severity: Medium]
+> Will consumers referencing this driverless gpio-map nexus node stall or
+> defer indefinitely under fw_devlink?
+> 
+> While of_get_named_gpiod_flags() resolves gpio-map via
+> of_parse_phandle_with_args_map(), fw_devlink's GPIO parsers in
+> drivers/of/property.c (parse_suffix_prop_cells() and parse_gpio_compat())
+> call of_parse_phandle_with_args() instead.
+> 
+> Because a root-level toradex,camera-connector node has a compatible
+> property and is not in of_skipped_node_table, of_platform_default_populate()
+> instantiates an unbound platform_device for it, and consumers referencing
+> it via *-gpios or gpios get a managed device link to that driverless device.
+> 
+> This stalls consumer probes at boot until the deferred probe timeout expires
+> (10 seconds on modular builds), causes runtime overlays applied after
+> fw_devlink_drivers_done() to defer permanently, and leaves consumers without
+> fw_devlink links to the underlying GPIO controller.
+> 
+> Updating parse_gpio, parse_gpios, and parse_gpio_compat in
+> drivers/of/property.c to use of_parse_phandle_with_args_map() would resolve
+> the nexus to the real GPIO controller supplier.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com?part=1
 
+All the fw_devlink comments are accurate but stale, since a series
+fixing these problems was applied yesterday by Rob in his tree:
+https://lore.kernel.org/all/20261209173417.GA3758839-robh@kernel.org/
 
+Kind regards,
+Ernest
 
