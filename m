@@ -1,55 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893983;
-	b=sKKtCrgvXBsG7jm5IX2fBPPX957WaINnaqNVK4DfoqeIFd7OGKeXHPgW9f15DBmdOnK+
-	 i8E4sbGN5M7pfcxriXb8n27YRdVYFggQQY2g9RVV9SX/1oR28H5S3+bO8w9GTijMX+XpZ
-	 9HijhgOABt49+zwg/gWJGGn8tOkV+X1k+Rp++pFqiUL8QIQkNdp62Dn/NHwrf7BpTN0fV
-	 vjZlcHBj7NNowmnin0dlm4BlHmuleWN1In6yIRek40VOTGj5K0rCRgyY9/0Vw+TM5DRkN
-	 01yRGwTEHY71AAwOmlYbidpCfycb73afVxTPKaMesJjmju6Zwt+qTXpTeHxhpwPghSg==
+	t=1796894146;
+	b=yGkT9wiOrbiSrwzcEuGpp5kVMxTLKyC+qIJEnFrN+L9GzXo3mTZNwrrEQiswzreQ92zD
+	 bPkKfgr2x6wCk6GdWxPsWrighUACVja0fiJRbyXMxIE3SzW4zh62hWm/tdJRBu1WeoN1H
+	 rulxinAKkynmgR0dj4oJyqllmW2KuZDqt2L3+wOFJ/gEFS2xF3lefjlQa+hB5mdZtEIgO
+	 zYciUZ+uXyyAqUqDn0QcA/FWKV2yH3B31xvn9i2lYYXegwU2C6gmZLuUrjxbs/ELcxsuw
+	 m9WoipdR88OYiH3JdbGnfI9MXMXmEMvGK9QJ536PZ8ACE5HDl2M6hAjDIn1qHibnJpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893983;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=AxI/IOW/7Un+n5OmhuQ6teWP9uuKLd71kASzC79mhGA=;
-	b=GTF6zyyVeEIXXNj7mwOK/loQTuyyteIULUqOYxYQZAbamw1aQ0suW7uSRfPDLSwHis8r
-	 6vVFMR4O0GneFsdxDWFGuaj/jlMmtGmFunGixUpcn91TsjgBPPzlDin5qTDB9ngkKkB5F
-	 7+YNrI0xkMBLJDKc+Wm52EU8V7WhkEC+HtYRegoKx7BDieXfSzgMbQnCDWRWSsPUyAQ4a
-	 1RELanSrIfFAkX5WIQyMHZt9mpOZiVr1mgThcfEOuJVHaYZATiiUyWnv0J4Z7Pvk9pJlT
-	 15xScnrfjBsQTrzK5xRbqbHbiIe+vN7HIoXPw7NguEJu5r827Us6sv2/heu0hW599cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894146;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vo03055g8/o07eVoTut1UY4DCzCqjGWnGksjvSBk3wY=;
+	b=EIBC5/NWV2YH5b8blM9U9QqMd4qfMTKppRhCl04SVy9fl2XrMkFfbIPV9LGCCu5keAnH
+	 sjd2d4hksC5BMKZZe/WR30u/W5BTOvAkwThi7DxVGZ473W27w7JVnkrL9p75XptGC0U5g
+	 pIzkSve8fctBtbfRNy/h8Da2QAKgGkd6P24WzPFHbxY/4oh5fOqIJjap7//bEvg9hb4Fz
+	 oAXJBqF8W6mgo8EOQ8PByVckLTKdZzZkQ+/+VAZL9EiVKEmJ6Iknrz46csoXkU9BmEFUa
+	 5mkKBmW0uHdm+DA8YyXh7vnZPADr5PhhvAdUAq72yVA/poT1yaCPFoS4S9fFbm4Alxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Li1Tm+m4;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBJfA2uv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD0E7606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 09:13:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD0E7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A17606A327;
+	Thu, 10 Dec 2026 09:15:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Li1Tm+m4
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 58757C08CB7;
-	Thu, 10 Dec 2026 09:13:15 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id DA821604ED;
-	Thu, 10 Dec 2026 09:13:00 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7FFA811ED1CE5;
-	Thu, 10 Dec 2026 10:12:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796893980; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=AxI/IOW/7Un+n5OmhuQ6teWP9uuKLd71kASzC79mhGA=;
-	b=Li1Tm+m4m4SbmjMresz9GVuXQFTugMS7ajTPZNHetDZ6cO8uETQEN6shYhdyCNb6ph/HKC
-	w0hkHKt+wjYcltIxCRKlmR00DA5p3RHoGt007VaYV1r0FpRRipu+xp16YMufQjqu75vqsJ
-	cqfoRfTQzqZVJnD2DYU7JnwgneaOI34TimurJbDTWMrN4MSmoW/NooYE5ZL2Ci+Ubox4Zy
-	mqPIlqxcV2/+CIiEp5hZHqsy2Lqvu6B4q4bZgAe5+/aknoy/Z1PlwA9jWuEvL/56ri4Ifi
-	8sbyuGg/SWwpNdqq95D2Kiplmv1d3zHnk1KZsSdsILaX7ZG/lzkiQzxTeel1qg==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mBJfA2uv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB441F0092B;
+	Thu, 10 Dec 2026 09:15:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796894146;
+	bh=vo03055g8/o07eVoTut1UY4DCzCqjGWnGksjvSBk3wY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mBJfA2uvV62qcsgHsHXziAuEYLOqRvE+0qveDd0teQ3hlAcuyvVQflg6DThnzh4hU
+	 6sfagH2qp1H4gpx4VS7z6Bc1V3TcZ9j8ue2CKb8gTNqcichKRpw2G2ysTNOJV1JtSL
+	 V0LGFbjfIvBH05gMc301VtkEdoYEkEttGdpI0hmxT+I9hhv06RjpBVVlNB9Jx8vx/8
+	 Kvq9hLsunCFerzXv9nI3rIXHBaH5yJOCA+gxbFKD/6DJudAMNAEQRM008lMiRy76pQ
+	 NVZ1uy+CCcRMyjvymTSHMJIGidNV5b/SfX20OCvALZdItD1yS5PebTuE0Sb5Vevm8x
+	 hop9dHH3IkO9g==
+Date: Thu, 10 Dec 2026 10:15:41 +0100
+From: Andrey Albershteyn <aalbersh@kernel.org>
+To: Christoph Hellwig <hch@lst.de>
+Cc: sashiko-reviews@lists.linux.dev, 
+	linux-ext4 <linux-ext4@vger.kernel.org>, Eric Biggers <ebiggers@kernel.org>, 
+	Carlos Maiolino <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>, 
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com, "Darrick J. Wong" <djwong@kernel.org>, 
+	dsterba@suse.cz, tytso@mit.edu
+Subject: Re: [PATCH v21 21/23] xfs: check and repair the verity inode flag
+ state
+Message-ID: <axmoLy21S_nwGk1F@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+References: <20261207171031.147822-1-aalbersh@kernel.org>
+ <20261207171031.147822-22-aalbersh@kernel.org>
+ <sashiko-outbox-255396@kernel.org>
+ <20261208075041.GH29399@lst.de>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,137 +62,79 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 10:12:55 +0100
-Message-Id: <DNGXR4JE4B5P.35DC6K538Q9T2@bootlin.com>
-Cc: "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>, "Herve Codina"
- <herve.codina@bootlin.com>, "Christophe Leroy" <chleroy@kernel.org>,
- <linux-crypto@vger.kernel.org>
-Subject: Re: [PATCH] crypto: talitos/hash - Use CRYPTO_AHASH_BLOCK_ONLY API
-From: "Paul Louvel" <paul.louvel@bootlin.com>
-To: <sashiko-reviews@lists.linux.dev>, "Paul Louvel"
- <paul.louvel@bootlin.com>, "Herbert Xu" <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261209-talitos-hash-block-only-v1-1-3c9958bc5f17@bootlin.com>
- <sashiko-outbox-258868@kernel.org>
-In-Reply-To: <sashiko-outbox-258868@kernel.org>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208075041.GH29399@lst.de>
 
-On Wed Dec 9, 2026 at 3:02 PM CET, sashiko-bot wrote:
->
-> [Severity: Medium]
-> Should the ahash templates also set CRYPTO_AHASH_ALG_FINAL_NONZERO alongs=
-ide
-> CRYPTO_AHASH_ALG_BLOCK_ONLY?
->
-> Previously ahash_process_req() retained up to one full block across updat=
-e()
-> calls because commit 5e833bc4166e ("crypto: talitos - fix ahash for multi=
-ple
-> of blocksize") noted that the SEC hardware needs data to hash in the fina=
-l
-> descriptor.  Without CRYPTO_AHASH_ALG_FINAL_NONZERO, crypto_ahash_update(=
-)
-> flushes block-aligned updates immediately and leaves a 0-byte final().
->
-> On older SEC2 revisions (SEC 2.0/2.1), submitting a 0-byte final descript=
-or
-> risks hardware failures.  On both SEC1 and SEC2, block-aligned streaming
+On 2026-12-08 08:50:41, Christoph Hellwig wrote:
+> On Mon, Dec 07, 2026 at 11:36:45PM +0000, sashiko-bot@kernel.org wrote:
+> > [Severity: Medium]
+> > Can swallowing -EFBIG here cause online repair to permanently strip fs-verity
+> > from valid large files?
+> > 
+> > On a 64K-page host mounting a 4K-block filesystem with a valid >4.4 TB
+> > fs-verity file, fsverity_init_merkle_tree_params() returns -EFBIG due to the
+> > sub-page verified-block bitmap limit (and 32-bit kernels return -EFBIG in
+> > xfs_fsverity_get_descriptor() past s_maxbytes, whereas xchk_dinode() only
+> > warns on isize > s_maxbytes).  Returning 0 with fsverity_get_info() still
+> > NULL makes xchk_inode_verity_broken() return true, so repair clears
+> > XFS_DIFLAG2_VERITY and S_VERITY and unmaps the Merkle tree and descriptor.
+> 
+> Should we just prevent the mount in this case?
 
-AFAIK, this bug only happens on SEC1 hardware, not SEC2.
+The EFBIG and EINVAL both could mean corruption or runtime error. I
+looked into making fsverity more consistent with returning
+corruption vs runtime error codes but it doesn't seem to be that
+easily distinguishable. I decided to treat these as corruption and
+clear fsverity here as userspace won't be able to use this inode
+anyway if getting descriptor fails.
 
-> hashes (init + update(blocksize) + final) now take two hardware submissio=
-ns
-> instead of one, and SEC1 hits talitos_handle_buggy_hash() on every
-> block-aligned message instead of only empty ones.
->
-> Setting CRYPTO_AHASH_ALG_FINAL_NONZERO keeps the last block buffered in t=
-he
-> core and avoids needing message_size and padding_buf for non-empty SEC1
-> messages.
->
-> [ ... ]
->
+I don't think there's clear condition in what case we should not
+mount (or I don't get it what case you're suggesting). Same for
+these key errors below/signing.
 
-If I remember correctly, Herbert told me that CRYPTO_AHASH_ALG_FINAL_NONZER=
-O is
-not compatible with MD5. Maybe the flag can be used for the other algorithm=
-s
-except MD5, but we would still need the code to manually pad and append the
-message size in talitos_handle_buggy_hash().
+> 
+> > [Severity: Medium]
+> > Does this default branch abort inode scrub and repair on valid runtime
+> > conditions and on -EFSBADCRC?
+> > 
+> > xfs_fsverity_get_descriptor() returns -EOPNOTSUPP when sb_blocksize >
+> > PAGE_SIZE and propagates -EFSBADCRC from xfs_bmap_last_extent().  With
+> > CONFIG_FS_VERITY_BUILTIN_SIGNATURES, fsverity_verify_signature() can also
+> > return -EPERM, -ENOKEY, -EKEYREJECTED, -ENOPKG, -EKEYEXPIRED, or
+> > -EKEYREVOKED.  Any of these aborts xchk_prepare_iscrub() and aborts
+> > xrep_dinode_core() right after xrep_trans_commit() has committed raw dinode
+> > updates, skipping xrep_inode_problems(), xrep_inode_unlinked(), and
+> > xrep_inode_reset_dquots().
+> 
+> Same.
+> 
+> > [Severity: Medium]
+> > Can a concurrent open() repopulate post-EOF folios after
+> > truncate_inode_pages() and before xrep_inode_zap_verity() clears S_VERITY?
+> > 
+> > xfs_file_open() -> fsverity_ensure_verity_info() ->
+> > xfs_fsverity_get_descriptor() does not acquire XFS_IOLOCK or
+> > XFS_MMAPLOCK_SHARED (mapping->invalidate_lock), and drops XFS_ILOCK_EXCL
+> > before calling fsverity_pagecache_read() -> read_cache_folio().  Both
+> > xchk_prepare_iscrub() and xrep_dinode_core() sleep in xchk_trans_alloc() and
+> > dqattach before taking XFS_ILOCK_EXCL:
+> 
+> Looks like this needs a re-check once the ilock has been taken?
 
-Herbert, is there any way I can make this flag work with MD5? Maybe some cu=
-stom
-driver code in import/export function instead ?
+Not sure what to re-check here. The truncation happens in the
+beginning of scrub while it holds the XFS_IOLOCK, by the time we get
+to the xrep_inode_zap_verity() we now hold XFS_ILOCK. In zap_verity
+repair removes fsverity flag and extents. So, we can not truncate
+here, that's why it's done in xchk_prepare_iscrub()
 
->
-> [Severity: High]
-> Does keeping the driver-private struct talitos_export_state break
-> CRYPTO_AHASH_ALG_BLOCK_ONLY when the core exchanges state with the softwa=
-re
-> fallback?
->
-> When CRYPTO_AHASH_ALG_BLOCK_ONLY is set, ahash_prepare_alg() wires
-> export_core/import_core to ahash_export()/ahash_import() and clears
-> CRYPTO_AHASH_ALG_NO_EXPORT_CORE.  Virtual-buffer requests in
-> ahash_do_req_chain() then pass raw state to crypto_ahash_fb(tfm).
->
-> struct talitos_export_state is incompatible with standard core hash state=
-s,
-> and ahash_export() leaves hw_context unwritten past hw_context_size for
-> MD5/SHA1/SHA224/SHA256.  This corrupts digests, hashes uninitialized stac=
-k
-> bytes, and can return -EOVERFLOW or corrupt req_ctx on re-import.
->
-> Clearing CRYPTO_AHASH_ALG_NO_EXPORT_CORE also lets the generic hmac
-> template wrap unkeyed *-talitos hashes and import generic ipad/opad state=
-s
-> into talitos_export_state.  ahash_export()/ahash_import() and
-> halg.statesize need to use the standard core hash state format.
->
-> [ ... ]
->
+I left it like this for now as even if concurrent open re-reads
+the pages and then inode grows, the pages would contain fsverity
+metadata (which is fine??).
 
-I haven't investigated this in detail, but this seems like a pre-existing i=
-ssue
-?
+hmm but this will probably expose the issue reported for iomap
+zeroing (so maybe it worth zero out the region in else branch)
 
->
-> [Severity: High]
-> Can setting .cra_reqsize to sizeof(struct talitos_ahash_req_ctx) with
-> CRYPTO_AHASH_ALG_BLOCK_ONLY break generic hmac() wrapping of talitos hash=
-es?
->
-> Because CRYPTO_AHASH_ALG_NO_EXPORT_CORE is no longer set, hmac_create_aha=
-sh()
-> wraps unkeyed *-talitos hashes at priority 3100, shadowing both native
-> hmac-*-talitos (3000) and hmac-*-lib (300).  It computes parent cra_reqsi=
-ze
-> from alg->cra_reqsize (233 or 297 bytes after blocksize + 1).
->
-> When hmac(<alg>-talitos) is allocated, crypto_ahash_init_tfm() clamps the
-> spawned child hash reqsize up to HASH_MAX_DESCSIZE (365/369 bytes).
-> hmac_init_ahash_tfm() then unconditionally fails its reqsize check with
-> -EINVAL and leaks the spawned child transform and its module reference.
->
-> With CONFIG_CRYPTO_SELFTESTS=3Dn, the broken priority-3100 instance
-> permanently breaks all hmac(<alg>) allocations and leaks kernel memory on
-> repeated attempts (for example via AF_ALG).  This persists even if
-> talitos_export_state is converted to the standard core hash state format.
-
-I haven't investigated this in detail, but this seems like an issue outside=
- the
-scope of the talitos driver ? If I remember correctly, the core needs
-.cra_reqsize in order to allocate enough memory for a block buffer with
-CRYPTO_AHASH_ALG_BLOCK_ONLY at registration time.
-
-Thanks.
-Best regards,
---=20
-Paul Louvel, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+-- 
+- Andrey
