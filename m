@@ -1,73 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911918;
-	b=wgSUmoaR6S+Zwl4i96G1tPVuR0cJ10MMk1gIgceHv/nBuw50MTe9XxJ/5FLAmut+IMGn
-	 N62xprwNOE3nMkfu8j/0UMfoERZvauyrQVRImCWzkkiea1GeiV74rWlfBDkzpgMlcCnJ4
-	 kCnZK4y4Dabn1LXZxaYmu1KR5Cbisvkd3LNGKhZ4kMurrJ42n2Wn8TgrM8ZD9nwCDOsK1
-	 L38bbeFabl6hKhnYMj+kdheKnK8RdkBq9nKV1Hf/P4Qy4rqIsvK4JjN6ovbbHAMewEO28
-	 u1pETvB1cz0BNGc9lv4wuA0/jYb+u/KtD6xbcfhvt/8wmqMPXU4RP9w58oZndGy5qPA==
+	t=1796912663;
+	b=49LwECLwvOkpJcHJo7REmtfAv+WRZzUlQWYwv+138OJfWcyIi1614okmEpXhWQYUNAP7
+	 eynHe7kPfbFBrdmVHTgWzG+eToyzqhP7aRr6/TKfyE3AF6rTgRqfqmT5t+58Tgny7VMHE
+	 zBR1in1bc/nHDWSj4V7sfu1e0ZuJWA3FX/dO9KZ8TDpIvlvdxdh/bj1450hNs+m5dLZ85
+	 K7n3xUgjXrc259qgkB96pkz7zHvgMX/ysXQ1z5vHmtTLlRSnR93YVuxgu15e9TmONOrNn
+	 Ldv1QojNsFouPlrTW7lOrwft4UwIw5IBzvgc02L4fvOONbvI1h+RpBipXn1oOnMJUhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911918;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:
-	 References:User-agent:From:To:Cc:Subject:Date:In-reply-to:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=Wgr6iwMNpXp9JhQA42gpNZE33xNFxby6NaZFBhIXV0o=;
-	b=RbO7e7G+Nb1OdoabEJoY/mmdi2oaSNlF96Yq+iWFPVVRXyMSvtCCj/jujwfqI6wLmqfy
-	 VKLzqJXyr5FD9BNV36wwJ5gSX2K76dp7/egtJbUOPKoNOC7G4K1vigmu/1Ds03DQawS8s
-	 XDL/guKdsiefMBSE4Jk3WiCOprorNyvmYd5bDPWnM5Xz7WQHd1hWBszPw+/Gn0qEgU+0N
-	 sIyKIia9EIjbbHgeRUw3Pv9LwZRklw8Wn9lNeCyXa18rPrrsXQqkJG/sdAD1EHs56zXZL
-	 /L3E4I0cs5a5qKobhWG2TcHBvPcgoYOEOUQrN4d6quk6bYyRjOX33eJDC68YUFh+fSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912663;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Xn1MOU5Z6FqvfmU785OPNI6NrgiMTS1MwzmHBahp2t4=;
+	b=mPvtvFQGyD7ccB3v/4RPGvVVDSeNkeZ69KUkAtAojer7aUjxnViesmlc8FpbT8GIFA3D
+	 Lsr9g2JjN7qMfmXLFmmPFNxPMhJ3dzEfUPlUAHxnjYF5A/9eJkYwSIMcwtt+5YrwlP69w
+	 rh2qA1SaQWgqYR+x21TAumH3f1GRcluXbVNgiPJKpzeM34DNA4277LK9sklcji6uiWo4Q
+	 tVQhVJhcsXn3ZHHR0X0pz7xU7v6RFzxG0zAhEx1h36+nl9U9S1W+z/6bB/63dr0GukWZT
+	 ivgoseaCC4ZnRpfEjoci6YXFO9tCHe/zJ18bfb3hDYtQ9uhgqASTZdqpc531x20W6Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex-team.ru;
-	spf=pass smtp.mailfrom=yandex-team.ru;
-	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b="hn/UB2Kr";
-	arc=none smtp.remote-ip=93.77.172.5
-Received: from forwardcorp2e.mail.yandex.net (forwardcorp2e.mail.yandex.net [93.77.172.5])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JQMe1ixJ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DBF9606A325
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 14:11:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DBF9606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34794606A32D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 14:24:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34794606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=hn/UB2Kr
-Received: from mail-nwsmtp-smtp-corp-main-57 (unknown)
-	by forwardcorp2e.mail.yandex.net (postfix) with ESMTPS id 25E7CC0854;
-	Thu, 10 Dec 2026 17:11:47 +0300 (MSK)
-Received: from i115078296
-	by mail-nwsmtp-smtp-corp-main-57 with ESMTPSA id fBUTjC1ZNGk0-7uRY4pzp;
-	Thu, 10 Dec 2026 17:11:46 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
-	s=default; t=1796911906;
-	bh=Wgr6iwMNpXp9JhQA42gpNZE33xNFxby6NaZFBhIXV0o=;
-	h=Message-ID:Date:Subject:In-reply-to:Cc:References:To:From;
-	b=hn/UB2Kr3u8Ya2CgiTQNQ4j/T0A5MublbCDWXu2sb81AaxS08pLexKMJA1iGVHpTR
-	 QVSaD8NOU2txVBeO7OO/X+CyCSjuyFXvk3fZy81hg4VRWXQNSQmac+z/Iixwy2bFlK
-	 HK4K3c/ZRVK8M644+cBJzHSoPlKs3IDdrsXs4IWg=
-Authentication-Results: mail-nwsmtp-smtp-corp-main-57; dkim=pass header.i=@yandex-team.ru
-References: <20261210-efi-earlycon-v2-0-9d66cd4e5d4e@yandex-team.ru>
- <20261210-efi-earlycon-v2-3-9d66cd4e5d4e@yandex-team.ru>
- <sashiko-outbox-259860@kernel.org>
-User-agent: mu4e 1.10.9; emacs 31.1
-From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-To: sashiko-reviews@lists.linux.dev
-Cc: Ard Biesheuvel <ardb@kernel.org>, Ilias  Apalodimas
- <ilias.apalodimas@linaro.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Javier  Martinez Canillas <javierm@redhat.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime  Ripard <mripard@kernel.org>,
- David Airlie <airlied@gmail.com>, Simona  Vetter <simona@ffwll.ch>, Peter
- Jones <pjones@redhat.com>, Helge Deller <deller@gmx.de>, Hans  de Goede
- <hansg@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah  Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- linux-efi@vger.kernel.org, dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v2 3/3] video: aperture: hand off EFI earlycon on
- aperture ackquisition
-Date: Thu, 10 Dec 2026 16:45:16 +0300
-In-reply-to: <sashiko-outbox-259860@kernel.org>
-Message-ID: <86h5gluswz.fsf@yandex-team.ru>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JQMe1ixJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796912662;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Xn1MOU5Z6FqvfmU785OPNI6NrgiMTS1MwzmHBahp2t4=;
+	b=JQMe1ixJ3N0bYW8QfbAeomzd7xRjjACVdB27oJRI7OS05CWUSK9ZNmXLq9cSgHTADyb6hu
+	lZwl9W8XqvGLrBSikUCyBjmrq6/oa5tsc0l7sfHIkemM3BGOB090e9eCn4c/Xf5/ygyIiJ
+	5vTfPXeZGABEL41taxYTOXM6TinIhjM=
+X-MC-Rep: binary re single
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
+ [209.85.160.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-333-Z9M7-Lv1MOupz2bV8wQP2Q-1; Thu, 10 Dec 2026 14:24:19 +0000
+X-MC-Unique: Z9M7-Lv1MOupz2bV8wQP2Q-1
+X-Mimecast-MFC-AGG-ID: Z9M7-Lv1MOupz2bV8wQP2Q_1796912659
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-53661e036a2so39154561cf.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 06:24:19 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796912659; x=1797517459;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Xn1MOU5Z6FqvfmU785OPNI6NrgiMTS1MwzmHBahp2t4=;
+        b=EqhjTW9Uphd7U8EIfH3nyce3HeQT42EeztGDXa4w1gcz/MG0tnd+LkBeIk+BW/GPH3
+         dAi9nTKPb/1SKLOgDK7f6h2Om+xJ5SYDAi0BRYGLdKw64icnq5G2sqMQA+FIm0gs4UnK
+         GtGPZyurGQm+Q7gfP+h7on6nCwJ1Rr3CmLjgxCyJvKsKwUUILwVE+AQrU+sbI/sD4ybb
+         Rpft4mhJLHwHJ0fCsU/NdZF/KnR4XhnkJmNsvatzqWhXwiWDBPf4G7OwUW5drEgSyne8
+         yLJFBZy7X49P/T1I0cfu3VqvqXBAVHdOUHEw8GMl3Gh1tkM9evUdUA8fJeog4ikBkSjg
+         wJ3w==
+X-Forwarded-Encrypted: i=1; AL+hErERl7surTUODgKWYO9/DxIbORBgritQwITFEoQxNSdnvGA8+Z8Mo6+/2AtZCEstgtoX0m8hwZtpsxoOTY73cKM=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+aveffnQPR1sAiURQjg9E94pzp4v0s7Q2cEdvNRgYqVELLXZLc
+	neLaDTwCW0FJp4LbbJgbqRSOYuICMmxN+6uwL1wlrZC+KZAhOlNORSvanmcY1ZBN2Wx6mQDKc20
+	ZmOwZZ3iSbtBzPEJ7Z1WFF+H6Yb0a4wBWvAgc0v784gEPYtBZ4LVXOOrkD2/04OJ5jOx6aQ==
+X-Gm-Gg: AZFdTZeQq2MhHo7XfwX47yb1Sg64F4IStGQFYspXcHShILh6mqJhy5oRA/E74YO4kLk
+	GMeM2112ybrKsnLKIYC4cXUT1GtU4EXfVOPh33QM9lxVpndXXxenHrnOkDz7APSwoj71Zv9i7md
+	D1etsW96Sk8R2hJwISvsGKVCbdZccstZbkh+nCHAbhAZTgqaAEsOzSvS/zLhnt1ujiJfE6wyjTm
+	dk87vY6VO2Z6mo/2XrNz2c3zAcmDw6rkQsnAxBQ0XvmGuHqiBNI/cU9KQkFt3td/nzY6KE7NnUm
+	hxxZA7hfPhHvmfLwRq7tjFm2xPNPfdkEd+zPnaX6of923gl1OSKjFg4U8ruoS49zl/JynlGiMNr
+	VttX/RKfk+rFN+FqxLAUqawzSxpoHSpOyYwVs7BRVeWQQor8X6X1xrEXZyW4MlXSghc44o/bFf9
+	T+A+edgNljEJ7HBryBQma2dMa6M29w+XkbcLEiUIAh0IWwtLm0BokELWOBkYUNv1qc08xYjYg=
+X-Received: by 2002:a05:622a:4d93:b0:54d:812b:ac2 with SMTP id d75a77b69052e-55e7da2e746mr98043851cf.28.1796912659095;
+        Thu, 10 Dec 2026 06:24:19 -0800 (PST)
+X-Received: by 2002:a05:622a:4d93:b0:54d:812b:ac2 with SMTP id d75a77b69052e-55e7da2e746mr98042971cf.28.1796912658453;
+        Thu, 10 Dec 2026 06:24:18 -0800 (PST)
+Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c4b5725sm48274421cf.27.2026.12.10.06.24.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 06:24:17 -0800 (PST)
+Message-ID: <3d51f157ee18023bc3ac79a0496bae027fcac35f.camel@redhat.com>
+Subject: Re: [PATCH v2] iommu/vt-d: Disable superpages on Haswell when
+ integrated graphics is enabled
+From: Laurence Oberman <loberman@redhat.com>
+To: Tobias Laas <tobias.laas@posteo.de>
+Cc: linux-block@vger.kernel.org, linux-ide@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	sashiko-reviews@lists.linux.dev, Johnathan Chan
+ <johnathanc@novasilicon.dev>,  =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?=	
+ <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu
+ Lu	 <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu	
+ <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel	
+ <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe	
+ <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>, Will Deacon	
+ <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, Aigeus
+ <info@aigeus.net>, 	regressions@lists.linux.dev
+Date: Thu, 10 Dec 2026 09:24:16 -0500
+In-Reply-To: <F054EC73-3287-47BA-A4D9-5B77FFE62834@posteo.de>
+References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
+	 <sashiko-outbox-256317@kernel.org>
+	 <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
+	 <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
+	 <F054EC73-3287-47BA-A4D9-5B77FFE62834@posteo.de>
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,162 +121,46 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: -8uOf7MgvGZA5ClP_zbY-CNUZW__XtaFrSRca6i8Xu4_1796912659
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Thu, 2026-12-10 at 12:23 +0000, Tobias Laas wrote:
+> Am 09.12.2026 18:25 schrieb Laurence Oberman:
+> > Hi Tobias,
+> >=20
+> > Reviewed-by: Laurence Oberman <loberman@redhat.com>
+> >=20
+> > Nice simplification using INTEL_HSW_IDS.
+> Dear Laurence, dear all,
+>=20
+> thanks. The Sashiko AI review is really cool. It suggested me to
+> double check whether this many PCI fixups were needed, because they
+> were expensive. Knowing this simplification, I can see how some of
+> the other quirks could have been implemented differently, although
+> they may have been in place for a long time.
+>=20
+> In any case V4 has passed the Sahiko AI review. Do we still need
+> someone else to test the patch and add their Tested-by tag?
+>=20
+> Best regards,=20
+> Tobias Laas
+> > Regards,
+> > Laurence
 
-On 2026-12-09 at 23:15 GMT, sashiko-bot@kernel.org wrote:
+Hi Tobias,
 
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] efi: earlycon: CONFIG_EFI_EARLYCON does not select
->   APERTURE_HELPERS
-> - [Medium] video: aperture helpers unconditionally unregister EFI
->   earlycon
-> - [Medium] video: devm_aperture_acquire_for_platform_device() drops
->   earlycon on defer
-> --
->
-> commit 47f8be1a3372f6c828f6bf651b0eddf2ae6f9e68
-> Author: Mikhail Rudenko <xyzzy@yandex-team.ru>
->
-> video: aperture: hand off EFI earlycon on aperture ackquisition
->
-> This commit adds an opt-in handoff option to the EFI earlycon so that,
-> when used with keep_bootcon, the early console is unregistered once a
-> graphics driver acquires a framebuffer aperture or removes conflicting
-> devices.
->
->> diff --git a/drivers/firmware/efi/earlycon.c b/drivers/firmware/efi/earlycon.c
->> index 590578f149a6c..77c8acc2d68e8 100644
->> --- a/drivers/firmware/efi/earlycon.c
->> +++ b/drivers/firmware/efi/earlycon.c
->> @@ -14,15 +14,25 @@
->>
->>  #include <asm/early_ioremap.h>
->>
->> -static const struct console *earlycon_console __initdata;
->> +static struct console *earlycon_console;
->>  static const struct font_desc *font;
->>  static u16 cur_line_y, max_line_y;
->>  static u32 efi_x_array[1024];
->>  static u32 efi_x, efi_y;
->>  static u64 fb_base;
->>  static bool fb_wb;
->> +static bool fb_handoff;
->>  static void *efi_fb;
->>
->> +void efi_earlycon_unregister(void)
->> +{
->> +	if (!earlycon_console || !fb_handoff)
->> +		return;
->> +
->> +	if (console_is_registered(earlycon_console))
->> +		unregister_console(earlycon_console);
->> +}
->
-> [Severity: High]
-> Should CONFIG_EFI_EARLYCON select APERTURE_HELPERS so
-> efi_earlycon_unregister() is called when no firmware framebuffer driver
-> is built?
->
-> All calls to efi_earlycon_unregister() live in drivers/video/aperture.c,
-> which is only compiled under CONFIG_APERTURE_HELPERS.  Native DRM, fbdev,
-> and VFIO drivers do not select it, so without a firmware framebuffer
-> driver or VGA_CONSOLE the aperture helpers compile to empty stubs.
->
-> When that happens, earlycon=efifb,handoff silently leaves EFI earlycon
-> writing to the firmware framebuffer after a native GPU driver reprograms
-> VRAM.  Adding "select APERTURE_HELPERS if (DRM || FB || VFIO_PCI_CORE)"
-> to config EFI_EARLYCON, matching CONFIG_VGA_CONSOLE, avoids this.
+My Reviewed-by still stands for v4; the v3 change to only call
+risky_device() on a match looks good.
 
-Good finding! Will fix this in v3.
+An additional Tested-by is not strictly required, since your testing
+on the affected Haswell system is documented in the commit message.
+It would still be valuable if Johnathan, =C5=A0imon or Aigeus could confirm
+v4 on their systems, particularly the GPU passthrough case, as that is
+a different path from AHCI. Beyond that it is up to Lu and Joerg to
+pick it up as a fix for stable.
 
->
-> [ ... ]
->
->> diff --git a/drivers/video/aperture.c b/drivers/video/aperture.c
->> index 2b5a1e666e9b2..249b037562103 100644
->> --- a/drivers/video/aperture.c
->> +++ b/drivers/video/aperture.c
->
-> [ ... ]
->
->> @@ -240,7 +241,13 @@ int devm_aperture_acquire_for_platform_device(struct platform_device *pdev,
->>  					      resource_size_t base,
->>  					      resource_size_t size)
->>  {
->> -	return devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
->> +	int ret;
->> +
->> +	ret = devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
->> +	if (!ret)
->> +		efi_earlycon_unregister();
->> +
->> +	return ret;
->>  }
->
-> [Severity: Medium]
-> Can calling efi_earlycon_unregister() here permanently drop EFI earlycon
-> if the caller's probe defers or fails?
->
-> devm_aperture_acquire() registers devm_aperture_acquire_release() to roll
-> back aperture ownership on probe failure, but efi_earlycon_unregister()
-> cannot be undone.  For example, simplefb_probe() acquires the aperture
-> before simplefb_clocks_get(), which can return -EPROBE_DEFER.
->
-> If probe defers or fails, no graphics driver owns the display while EFI
-> earlycon is already gone, silently dropping subsequent boot and error
-> logs.
-
-EFI earlycon handoff is an opt-in debugging feature. No regression for
-existing use cases happens here. I'd prefer to stay simple and
-explicitly not try re-enabling earlycon in case of failed FB/DRM
-driver probe.
-
-Moreover, existing calls like sysfb_disable() are also irreversible. So,
-I think extra code complexity will outweigh benefits from handling
-failed probes, and leave this as it is now.
-
-
->> @@ -284,6 +291,8 @@ static void aperture_detach_devices(resource_size_t base, resource_size_t size)
->>  int aperture_remove_conflicting_devices(resource_size_t base, resource_size_t size,
->>  					const char *name)
->>  {
->> +	efi_earlycon_unregister();
->> +
->>  	/*
->>  	 * If a driver asked to unregister a platform device registered by
->>  	 * sysfb, then can be assumed that this is a driver for a display
->> @@ -349,6 +358,8 @@ int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *na
->>  	resource_size_t base, size;
->>  	int bar, ret = 0;
->>
->> +	efi_earlycon_unregister();
->> +
->>  	sysfb_disable(&pdev->dev);
->
-> [Severity: Medium]
-> Does calling efi_earlycon_unregister() unconditionally tear down EFI
-> earlycon when an unrelated secondary GPU probes?
->
-> Unlike sysfb_disable(&pdev->dev) and aperture_detach_devices(),
-> efi_earlycon_unregister() runs without checking whether pdev owns the EFI
-> framebuffer or whether any BAR overlaps fb_base.  The non-PCI helpers
-> above likewise ignore their base and size arguments.
->
-> On a multi-GPU system, probing a secondary PCI graphics driver will
-> prematurely unregister EFI earlycon and drop boot console output before
-> the primary display driver takes over.
->
-> Passing the claimed range or device to efi_earlycon_unregister() and
-> checking overlap with the EFI framebuffer would restrict handoff to
-> conflicting apertures.
-
-Ditto. For an opt-in debug feature, tracking FB ownership and PCI BAR's
-(including PCI fixups) is extra complexity without substantial benefits.
-As soon as we have any "real" FB/DRM device, earlycon has done its job
-and shuts down. But I'll reconsider this if a real use case comes up.
-
---
-Best regards,
-Mikhail Rudenko
+Regards,
+Laurence
