@@ -1,89 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919323;
-	b=k1ibByY+VuAbraszEQyY1fOHA4iZ4A99gUK4nbL5puI7xqnD7PjkT/xbZ98AUSbXWSFA
-	 afuWMB1ZVSToHmEDBZSNxvfwovJQ2O7JEN4NrszYDlxxz6hl1gbHq61/9GZg6VaDO6aPC
-	 uhD/vOSjSV4yGk9xT05QRHqgvc6v5zv+JF6jj3+Rsta501hwk0EsyxIPhqFs7/4BIn2ZB
-	 Qs2dcN2IGMv8cdqHiNFkxnHIyo1v4AFT68JkLRa3hxzP+x0DO/tSOurYaBgaewtAI03t2
-	 e0x0GZb0SqSL5Gn0T/mleEebwHFn5bF15VK7tScZII7BNFkpxqyiRMb5P7mDq9y6t0g==
+	t=1796919536;
+	b=yKUGAHMYy7Q4NaA5S8CYTcVs1CWbZmaoCyHuN7eW5teuOmuDa6YLFNSTlFqaGRLv9pct
+	 jSNUsaNoBJEtLQ9Guj9Xjuprl8xo7VrIYEkqJKNyM1iGwfS31vAsUh3o+PxXluv7ZT4K+
+	 LER9CFjEGr3z2ZbY628jmwN5lgR7jfNGgOlmGVNLjyp2AnpdesyCQ/sSDJpC26ZyWu/1R
+	 09r14BmAvZeZpPsjmRnGEVQALOzAnaRfbx9qUyN5DfTLnGdgHVVuio8sGbWXUDG4PkNac
+	 vMfaliOvQOkCFlASYEkN2P7K3PtUOEjzTX23V/3BLAjX9j2sj72kR5Fwip/TjJd3ltw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919323;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
-	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bVAi7LUKOd0+q+Zah3f2A6QVMrulfhQ5lbvutW9L+pg=;
-	b=ZrDyZ3kMqNWO6GTKnYjFdZQCGSC8yjlm0oa5ftbaea7zY1+xmSdnCti9iy0Yhbn9ky4r
-	 uTISBR65oEf03Cy+meutw89yUd0Hmy+pG0KOBL9fm59wX9Qc6UnMvske2LGXD9d4eYPoM
-	 DJO9HFiHa7I+dkLVIy+A94dityLYIfOORMtObTprrZlIUWbTl1gWm47+JTakzOnUIvALL
-	 r80kCvMZH5oKi0//neoqlD97gJofT+ZjL7/e5fkC/LGmCk61reElAOKbzHeTuC2KGaEtW
-	 u+hRJnaIed215EYAwt9w1dlGD1VcZYORNU8g8Gxt0iJYx+SktcpaJwI4TY2dhXWCgTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919536;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Last-TLS-Session-Version;
+	bh=Moexxxpi4BDAZroXmIQ/7yh7bRZsQX3+h5Hlfss3R4k=;
+	b=2mBaqzPx82RHXX+1CnLqJwC5k+tLtbNqX/xcMDnhvaw4eSzGtfclBoyQbCEqjG9muLBg
+	 bvOFGhtuRCC2QsCtwUh0OC4N5otv2xRpY+gKj+/r64hRUY51HgtvlMlDrlZHIeHQZG7ai
+	 CvQay7gvasQyJ56Z0Ey3glFOOxIyQ6L2nt6mWpxwQAKJECrpUdZ4gNHyXWlBsZW1NCszK
+	 iYZxCPdrWPQ38XjyUlh8POq5PEYzilhqwx2xK5doBVEOx48uV7YBKSQwGLbD/64gjQLtD
+	 KxUFR0Rs11IyPkLDBfRoLNioItlSlhp1rJ+MZFyulWFKoqgBYBJDlNjXoCSC/+P+5BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DwbzhmFH;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ijX5Sj00;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 648E8606A327
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 16:15:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 648E8606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4A9606A338
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 16:18:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE4A9606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DwbzhmFH
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so19453825e9.2
-        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 08:15:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796919321; x=1797524121; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bVAi7LUKOd0+q+Zah3f2A6QVMrulfhQ5lbvutW9L+pg=;
-        b=DwbzhmFHYRtkLCzu40e3duovidVB2QiXRiL0RE7sHSZPQ10qhCPMJLdFy4nuhZrCpt
-         YBMXAX643y6y/lnasGAF/h9rHy6Ga9/n2Px6KDHQfvl4xENf39WEXB8vpeyOXbu1gZy3
-         +p/xeGF0b+b/OTU45I/ykvWU6TPFFEoaM7DETEvcMBQgZR9h4erTgimkwmT0zWDzQAAM
-         KhnE3Q0aXDaWt5Frq2+6Hp3dOFMddPctiWe6K1QFG0AM7gum8NWVKQ3jyIwEAvxPWCCk
-         CAF0tEdCc4ryz7xs86h8QZ5R+CXxx5FIBdksJTpKmbSl9EzdKhjoedSrW0Q/Xv8oog8R
-         k2fg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919321; x=1797524121;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bVAi7LUKOd0+q+Zah3f2A6QVMrulfhQ5lbvutW9L+pg=;
-        b=R/c4FS8+PbwWp6PNtLd2ycJiZ+CkWvN/mC4ej7tu0pXGfv0OBX840jhDndLiJqY09+
-         YwsOU7PAuMKItE/Xyr2LnN4azFSBUDjnk5y8yVreiIxr1AHPV2uReBeXQik7WTRjrpY9
-         Deuk7G5zBxIfm4du6CmECwTsef1NEm8aJ9sz+hv2wfpLY2le4f5KJtRCzQMqndmSE8wz
-         Do2Ve45U11NdHqqkx6hLFBTWL/XsoguX12glRxuxaOkDSNYyH5/YSojy2mw0Z3UOV4CT
-         5MSIXasVMZowZ6gjybtSeIsxU+wBycOGJV7rF6weXmaeF+TfEWDLpzM2hd3lzzTx4WKn
-         JFmw==
-X-Gm-Message-State: APuU4Z/cwN2dn/LlMMA1qczftDCQkjNNKnUjeupuQb+L77EXtAuQ2SF1
-	CvelW0cIZgaQBv8CZazkFrCze1smW3LgtgjDoo56fDRP39ZoZIggWHeZJYJgVEfczFeeHCZjK9I
-	pwbSw
-X-Gm-Gg: AZFdTZfqzHi1cfY3t9AmhbQ+5s2h+qe1U5R4U1s53tepUrlV+EuM+G8QXR6Ry9uvnex
-	pLAH1J+FoEU8csmYz4onVhOJGbPeJeuoYLgKUdW9vpjCrSFwJBTGDPXRWQueWFpY0BsUIc0CGbE
-	nhtzRkxhABtyhdR1nuhlOOmmDGM1BEmbzPUMCdQ+iyTl9tm5p6KYHsdCsVA5iaa74nm9u4Gpnwn
-	x44bBcecFlw1aLCXHxG3hXfneg0y9JIMgYypTKCW3PSgecw5PqtCMnajN4fZMxUeYgf60Y6D8ts
-	RKOY9kIQoRBDteB6PAtB+HWo+9tZxCvB3AxrzfojljJEvPYfNNoS/uKIBunb3qPjF03XLcOWbGe
-	pWLGe6mFcR2LLYhI9cgkaNMNd5B9mzwqB9kY09Y0xaLOMWO9H+JJechN4dWqaWDg1Zq3j6YBQA/
-	MdhzcsMeWGq7P6fTp2PqdwRPbwOhn6Ya/lPcBrKUOJOQyec/h7OUHpArEtJUtWHyqf55dPjcF/H
-	pg6N1BR3re6x96kPawG9nzan+l3OEyKMVxTWFEWTyybpn91CtLddMcLu7auLlBvoR4vM1f/pnjg
-	ijlATTKTNFQZMXxXRYrYb+7TVNoM+E46etnx5wMN0kjEljJOKaPp5RDP/N3G5WysG19TEJgHcV9
-	+ldORiIgnCQ==
-X-Received: by 2002:a05:600c:83c7:b0:4bc:1ec2:10a3 with SMTP id 5b1f17b1804b1-4bc1ec21176mr34753085e9.14.1796919320568;
-        Thu, 10 Dec 2026 08:15:20 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:89c4:c895:3c9d:1268? ([2a01:e0a:106d:1080:89c4:c895:3c9d:1268])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a905444sm41058595e9.0.2026.12.10.08.15.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 08:15:20 -0800 (PST)
-Message-ID: <90f3977a-e7c5-47d4-ae2b-83dd3f169f58@linaro.org>
-Date: Thu, 10 Dec 2026 17:15:19 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ijX5Sj00
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id CC1C01A1A25;
+	Thu, 10 Dec 2026 16:18:53 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9FF0E60861;
+	Thu, 10 Dec 2026 16:18:53 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D5BC511ED1246;
+	Thu, 10 Dec 2026 17:18:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796919528; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Moexxxpi4BDAZroXmIQ/7yh7bRZsQX3+h5Hlfss3R4k=;
+	b=ijX5Sj005gKeD4pRrepBuevp3zlkjfiA+lbF+yGHlw+cyMOrDlueGUc/KZ56hGlhJJ/bwO
+	6FPs+0APXMgB+4gPub2PYYsyVpyN0WvnSVxJad7YnNgthXgJ05fxXJDU8ZnvzRihHiQekS
+	aGXI7st16sklG38v9SQQS9I2lixxLFS7juRky/Buw9CTmukjCkQIuxdVO4Ed5ehZnkTIVf
+	2iu8gEavWhFcVvj43AO4HjtV3JYtw/Tw+yNprOK4nvYs4AkLZPjavdO6BOzkwwiHptsLBh
+	fHC+mONSliOcIf9zs1RK2IhLyn5o6XsmyMTirzDvs6HUEhFag+Qo2mkQL1Sa3Q==
+Message-ID: <3884399f7311a308f861f66a920bc0e44b52b640.camel@bootlin.com>
+Subject: Re: [PATCH v3] mtd: spi-nor: Ignore octal PP bits on < JESD216C
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: sashiko-reviews@lists.linux.dev, Pratyush Yadav <pratyush@kernel.org>, 
+ Michael Walle <mwalle@kernel.org>, Takahiro Kuwano
+ <takahiro.kuwano@infineon.com>, Miquel Raynal	 <miquel.raynal@bootlin.com>,
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
+Cc: Nuno =?ISO-8859-1?Q?S=E1?= <nuno.sa@analog.com>, 
+	linux-mtd@lists.infradead.org, Thomas Petazzoni
+ <thomas.petazzoni@bootlin.com>, 	gregory.clement@bootlin.com,
+ maxime.chevallier@bootlin.com, 	thomas.richard@bootlin.com, Cheng Ming Lin
+ <linchengming884@gmail.com>
+Date: Thu, 10 Dec 2026 17:18:40 +0100
+In-Reply-To: <sashiko-outbox-260820@kernel.org>
+References: <20261210102250.53510-1-paul.cercueil@bootlin.com>
+	 <sashiko-outbox-260820@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,90 +79,55 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 02/14] ASoC: qcom: sc8280xp: cleanup the WCD headset jack
- on exit
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-References: <20261210-topic-sm8650-lpass-cpu-fixes-v1-0-b90ed214e5f3@linaro.org>
- <20261210-topic-sm8650-lpass-cpu-fixes-v1-2-b90ed214e5f3@linaro.org>
- <sashiko-outbox-261385@kernel.org>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <sashiko-outbox-261385@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/10/26 16:06, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] ASoC: qcom: qcom_snd_wcd_jack_cleanup() calls undefined helper
-> --
-> 
-> commit 28278701ae8d0e5e74a20ff8237e6ae2d4766a5f
-> Author: Neil Armstrong <neil.armstrong@linaro.org>
-> 
-> ASoC: qcom: sc8280xp: cleanup the WCD headset jack on exit
-> 
-> This commit adds qcom_snd_wcd_jack_cleanup() to detach the WCD headset
-> jack and reset jack_setup, and calls it from sc8280xp_snd_exit() for
-> links using WCD jack setup.
-> 
->> diff --git a/sound/soc/qcom/common.c b/sound/soc/qcom/common.c
->> index 9116297429ec3..5a4c4dd1cb1cc 100644
->> --- a/sound/soc/qcom/common.c
->> +++ b/sound/soc/qcom/common.c
->> @@ -521,6 +521,15 @@ int qcom_snd_wcd_jack_setup(struct snd_soc_pcm_runtime *rtd,
->>   }
->>   EXPORT_SYMBOL_GPL(qcom_snd_wcd_jack_setup);
->>
->> +void qcom_snd_wcd_jack_cleanup(struct snd_soc_pcm_runtime *rtd, bool *jack_setup)
->> +{
->> +	if (qcom_snd_is_wcd_jack_link(rtd))
->> +		qcom_snd_headset_jack_cleanup(rtd);
->> +
->> +	*jack_setup = false;
->> +}
->> +EXPORT_SYMBOL_GPL(qcom_snd_wcd_jack_cleanup);
-> 
-> [Severity: High]
-> Is qcom_snd_is_wcd_jack_link() defined anywhere?
-> 
-> It is neither declared nor defined in the tree, which breaks the build
-> whenever CONFIG_SND_SOC_QCOM_COMMON is enabled.  The link matching logic
-> is still open-coded in qcom_snd_wcd_jack_setup() and can be factored out
-> into a shared helper.
-> 
+Hi Sashiko,
 
-Exact, a change is missing in the previous patch.
+[...]
 
-Will fix
+> [Severity: Medium]
+> Does checking sfdp_header->minor < SFDP_JESD216C_MINOR silently drop octa=
+l
+> page program support on JESD216C and JESD216D flashes?
+>=20
+> Under JESD216, the top-level SFDP header minor revision stayed at 0x06
+> through JESD216C and JESD216D because the top-level header format did not
+> change.=C2=A0 Only the BFPT parameter header minor revision was bumped to=
+ 0x07
+> (with its length extended from 16 to 20 DWORDs).
+>=20
+> Spec-compliant JESD216C/D octal flashes such as the ISSI IS25WX01G report
+> sfdp_header->minor =3D=3D 0x06, so 6 < 7 evaluates true and skips the 1-1=
+-8 and
+> 1-8-8 page program bits, regressing commit 68d7115d77a8 ("mtd: spi-nor: s=
+fdp:
+> get the 1-1-8 and 1-8-8 page programs from 4BAIT").
+>=20
+> Gating on the selected bfpt_header from spi_nor_parse_sfdp() instead (via
+> bfpt_header->minor < SFDP_JESD216C_MINOR or bfpt_header->length <=3D
+> BFPT_DWORD_MAX_JESD216B, as spi_nor_parse_bfpt() does) would handle
+> JESD216C/D devices.
 
-Neil
+This is BS.
+
+The minor revision in the SFDP table maps 1:1 to a JESD216 standard. A mino=
+r
+value of 0x6 means JESD216B.
+
+So if a chip reports a minor of 0x6, it is not spec-compliant with JESD216C=
+,
+because the JESD216C standard mandates a minor value of 0x7.
+
+Therefore a "spec-compliant JESD216C/D with sfdp_header->minor =3D=3D 0x06"=
+ is not a
+thing.
+
+I believe your circuits are overheating, because the ISSI IS25WX01G is a
+JESD216E chip with a minor value of 0x09.
+
+Besides, asking me to handle it through the BFPT table is just dissing your=
+ own
+review on the v1.
+
+Cheers,
+-Paul
