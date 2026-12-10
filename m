@@ -1,68 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796940973;
-	b=2lfBvsOwiwyXBm5UIQI5h2oHr/CT9J8HWWD/qnVzeUDcVuvxIipoGvJ+UZ3uhysWM+Va
-	 GyvwhGoC4ey/R3KeuOmoetzjBDM8tqx8hmMVTZNEUnapc6wmZ+rOr4ls41oN+k5cPtvl+
-	 SYhL+AlP4wS0gHJ6CSi5vxyIpWP+5Nejm6m727wuwxnhsFOpQllviPDLQaijmHG8szF9b
-	 576EtmiJDmAYIqPl1TlrrGy09mtiRhYBNOb+iXiZY3fQ2/FzbcWx7gqhKiAbuWAidUXwE
-	 1Kzk97rltanLGI+kIMoBHi2IRlyl/IzgALUZ7QTXRM7ZeRnjEa9cZQMepg5ZnQHD2+w==
+	t=1796941669;
+	b=PzRtp4fpbSJQUGNWloMmd9g2pJJt2rEUeZcWogZHlTfdlCdNNe5QbqaekKAkmHz7CDP8
+	 tqQHU2qnuZsT/bfHsHMXKcGHu8oj4LQHz0DQNEMLPkOp7kqQa9JLjvdx95uVJ6Bn39sRQ
+	 1R8RuIrFIDwE5C0RemEHwsHLU+pWc3EtP6jodogsLcj326H1mf55zNYRJcHthIIIhuURq
+	 dSGilitaxHEzX/ep7aHczokUXgNHrNLxepfx1L5QSzOlMfhs9BplnmDHsbeq2a5AeyG4I
+	 ajEMm+l/ExhTvV6zcgc5RxIkIIaYOM8l4e0SlpvEMcf+n0I8sPLrctSn65IkwUrzXyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796940973;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=hwzFFEzTADMZzm9jDmU3nz7fSFMTXyAihZ8JpPbomM0=;
-	b=tLTvX1Vm1F5wGnhe9W/EjtWIPpkY3Sq3yXhtacbGsckcKP741ocsiRKL028+GlTS5oBO
-	 5IHmIOHYKO5PxvwlpgNDTVyFviU9fRHsF8rn3zNY2dVvNpzuntfVaqmfB6nY2YWcz6Bme
-	 ZXxTm3qP104dbAXYe5roba682bg96KfUJCko0ON6It6J2P42RVlbyr7NxGq3Cv0ahlglQ
-	 Dr0Sh8P5jPvMH+zGNzfHTUOFbJQ0i9H4QFWAFjUiwx5XtkK8XLrRwonnkyRbchcg8VNri
-	 PzSaFAynBIN3Dmd49YnBPXhzUCUbEo1YYYInpiwUUVBnqat1nk9M1ssmllraOH4kjfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941669;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=IL9w7vtzh3vFNHjeKCxjyfIzghdyDzq7L8ezBNW3Z/o=;
+	b=tpC+DSUf0UA2/aa9S7TaB9/qW+9PyMGYjngQ3L9tq/+2U512kBxv32x4mdOgNAyUm4aH
+	 93K8KMS1JZR7PFKiLQkD5TjjfQmlTbF04PRfeTeC2jnLQxwZr5dCvOY/hLzgt4vPOxuoQ
+	 YDG4VL0XzqkKWriJbVizzSeUPIvGuwre5ETDpH2YulXmezeRHSGliwzlla1nydbyZo7Jj
+	 B3tUr8IHEPUOWKQPXq7xVKpZ/n6E797qyNQEArurLdCB5xytoo7B7p/KRJUCOewuya+qh
+	 j15hwL2dNrX7dIJSiv7/dZ3ob2Ka2/+fkW95v3CXJtIa3P7/bTjT99PujTqlnPhMEZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W8T8YqI9;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3p4LTyr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D96606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 22:16:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D96606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A02B1606A325
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 22:27:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W8T8YqI9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796940972; x=1828476972;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=2q6DrHpnnTqM0zI8DUfpzOVCOvFQfB3wYOBJpfR/GDA=;
-  b=W8T8YqI9+PGU7jqc0x9LsdR0xF49lE3n9bDIhLyfhpueJc6Qg/QIlf6a
-   PVUb6tW4qk6vfevV18hMTprzgQhTrZPfSR5Cycs0BgAQta9kbOcOAaEr2
-   022DA1/buvSU9wZ5U6C2tN50rY6bDJjMG/pF2fhyhpM2t6N+e6HSUNLz8
-   O+RD8EeXwcXaYGEDo4MxTEBcKEPAw0Vt4fCC3adgZD7bFs7kOWQvnPPWP
-   2pSP6iocGjIPJWxon5BWgIJIq0hoQDKyv4DLCr49X4U/nWMbwUIHvXKao
-   TTtX0TpqgFZ0kx6Vm+w12N5S0XGzmz4nCiEBq+z6D6V+yj1LpttoFa1aC
-   w==;
-X-CSE-ConnectionGUID: zjaNfcIHTE2vzUlm9RWiIA==
-X-CSE-MsgGUID: cLgQuv2qRHmtcEWtGsZQZg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="98949"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="98949"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 14:16:11 -0800
-X-CSE-ConnectionGUID: DoOhgiH/RTK3NSKvDYr7Mw==
-X-CSE-MsgGUID: hbtllqqiSz+icXOJ40De5Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="7184851"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO [10.245.245.243]) ([10.245.245.243])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 14:16:11 -0800
-Message-ID: <cf3263a1-ffc9-4e4b-bd4b-d53498b388e5@linux.intel.com>
-Date: Fri, 11 Dec 2026 00:16:07 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3p4LTyr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29C021F0092B;
+	Thu, 10 Dec 2026 22:27:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796941669;
+	bh=IL9w7vtzh3vFNHjeKCxjyfIzghdyDzq7L8ezBNW3Z/o=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=O3p4LTyr58H7g5rYcLIHwdGkIxuMapwItU+8KeXFfOlPzKfmwOmwPYj0nABPk8Ujh
+	 B4F8bdlAZrcTPigzQIxs71Q14Y5TNGDNw1Tm9lcby12qzdhh83420AGOro8sSqbV5Y
+	 sPp7aVkFvjDcB4puI6mg605CHG6xDbeoaULF683ELv73NkjGtJca0kMP2bhgyfSOeH
+	 C0kxGFPTuxshZ2pGHfpnd/oKQa79NK9Gmgm4/jtY9X4D5G/MmHX7zoqInLNKnm8aK3
+	 mpS1A3NwJGeRZBaRVV4E/Hrjxhrn2FlVd9DyeDE8roYyXMu7doJlun8LMXlwKW3WLH
+	 CC5YER81JFnig==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 97627780043;
+	Thu, 10 Dec 2026 17:27:48 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Thu, 10 Dec 2026 17:27:48 -0500
+X-ME-Sender: <xms:ZCcba-Rr37iIzw_xx7CGj0lVKmUS835CwCTuX0GJcABw1ihSJMkd_w>
+    <xme:ZCcba-mbznt7DIiapNQ92JqU4RHAI0XYTzbegnNAT0_tYp9qW2zNszVBV11j2EbCU
+    dLmLWiYcLdRAdRzHWOyyDgua70zPnkwILidiCcCwW1O4VC6B8EYyzsj>
+X-ME-Proxy-Cause: dmFkZTGjqqz4WvV09mSQi/hEIANbVFQ0ZiY6Hl8xsMTMKZ4N7AvZS8wFgZWvSePMt03KpH
+    gODwTHBbFV42TrUrkEGm4d2Qqjg6E33u0bG65SM8OGl40FcKAQ1BM60ET7vKk5kVVhMNbX
+    HZFwSB+ZmAY4k+0IgQSsklh2QL7ltEQbGUcv6aScIICy8Jg9HTqtgl07+7+/47gq4lNMBl
+    Yps+2E6x7auYemduLyl1474G1UK10p4O28DLjwsQ0oqqarpoVNQoQxBBN36V9mJkn++/kY
+    nlWq+Tt2UBPab6Ib55Ncq6KmkLpMLoKWFmUkRLZyd/5maHfxJ6nB0iHZYkEID34fsEnVrh
+    auPj/X2w9l1vZcq+MD3jWv0gTUjszoeO6Iz+5TUYc2MMZwk5viC53i+GTm9o33OcjWqXl2
+    9tBKoZGtBQ4vZHrF7Qkf3ZtKBQGPio2SxF+FiQwl9/YFRk2/V9bSW9P9YhW3ZYjn3lb1vE
+    bThEDeuZ+PrTL4849JZZnplfb5SuEIij66Gvp16tiE2Oau2ZS3s0SsP7a/ACgDtZ72mYaA
+    KMfT+1Tavt2e0xXn+nQkSHEyhznWcZTONcclX+ZqqDoIZIGmwcQw2eH2e7v2KnWDYDikKD
+    MOe6wuTyuOlJlqDMzoNhQ6Ge2BfYRGNz02lyP1Plq4trXW+pXe8+x7n7yXxw
+X-ME-Proxy: <xmx:ZCcba9kveQNbOtOPuwWwZpUfVFoyDRBZNKJLK3qKTiR7fB84Z0ticg>
+    <xmx:ZCcba9JAOkMoBSlvlzMyUzlRiI_AmPJQmuPVgom4k2lDrIcyPpMVsA>
+    <xmx:ZCcbayz4Nq_CHaNzuWvLxE4RWLU3ETTTMtJmeFmzHBIil74vnNK40Q>
+    <xmx:ZCcba1sqwZ9YW05BCn1bCE0wXK7I3O2OFoz2qn8SFLmKdW36l0XSRA>
+    <xmx:ZCcbaxvTrru1umEMU7cRoPSsLWMnYYTi-rx1S5tN-PqUw92451PN2a0A>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 66A94F60088; Thu, 10 Dec 2026 17:27:48 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -72,87 +77,32 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] xhci: skip configure endpoint when dropping
- endpoints of a disconnected device
-To: Henry Tseng <henrytseng@qnap.com>, sashiko-reviews@lists.linux.dev
-Cc: Mathias Nyman <mathias.nyman@intel.com>, linux-usb@vger.kernel.org
-References: <20261208102213.14704-1-henrytseng@qnap.com>
- <20261208102213.14704-2-henrytseng@qnap.com>
- <sashiko-outbox-256218@kernel.org>
- <20261209101817.17330-1-henrytseng@qnap.com>
-Content-Language: en-US
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
-In-Reply-To: <20261209101817.17330-1-henrytseng@qnap.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Date: Thu, 10 Dec 2026 17:27:27 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-nvme@lists.infradead.org
+Message-Id: <1796935697.1.48498.0@kernel.org>
+In-Reply-To: <sashiko-outbox-261971@kernel.org>
+References: <20261210192717.31744-1-mason@kernel.org>
+ <20261210192717.31744-4-mason@kernel.org> <sashiko-outbox-261971@kernel.org>
+Subject: Re: [PATCH 3/3] nvme-tcp: stop sending after a truncated PDU
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On 12/9/26 12:18, Henry Tseng wrote:
-> On Tue, 08 Dec 2026 10:42:23 +0000, sashiko-bot@kernel.org wrote:
->>> xhci_check_bandwidth() already returns -ENODEV without issuing the
->>> command when the host is dying or being removed. Do the same when the
->>> device is in USB_STATE_NOTATTACHED, which usb_disconnect() sets on the
->>> device and all its children before their endpoints are dropped. The
->>> caller runs xhci_reset_bandwidth() on -ENODEV, and the rings of the
->>> dropped endpoints are freed by xhci_free_virt_device() after disable
->>> slot.
->>
->> [Severity: Low]
->> Is the commit message accurate about xhci_reset_bandwidth() running on the
->> disconnect path?
->>
->> usb_disconnect() calls usb_disable_device_endpoints() ->
->> usb_hcd_alloc_bandwidth(dev, NULL, NULL, NULL).  In that !new_config &&
->> !cur_alt branch, usb_hcd_alloc_bandwidth() ignores the return value of
->> check_bandwidth() and returns 0 without calling reset_bandwidth(), so
->> drop_flags stay in virt_dev->in_ctx until xhci_free_virt_device() frees
->> it.
->>
-> 
-> Right. After reading usb_hcd_alloc_bandwidth(), the disconnect path is a
-> special case. When the configuration is being removed, it ignores the
-> return value of check_bandwidth() and does not call reset_bandwidth().
-> The sentence in the commit message was based on the comment above
-> xhci_check_bandwidth(), which doesn't hold for this path. I'll fix it in
-> v3.
-> 
->> [Severity: High]
->> Can returning -ENODEV here defer ep->stream_info teardown to
->> xhci_free_dev() and call dma_free_coherent() in atomic context?
->>
->> Skipping the rest of xhci_check_bandwidth() bypasses the unlocked
->> xhci_check_bw_drop_ep_streams() cleanup, and xhci_reset_bandwidth() does
->> not free stream_info either.  If a device with bulk streams is
->> disconnected while usb_set_interface() is running, stream_info stays
->> attached until xhci_free_dev():
->>
-> 
-> This is not specific to this patch. xhci_free_dev() already frees
-> stream_info under xhci->lock when it is still set at that point. On the
-> disconnect path that can happen without this patch, for example when
-> xhci_alloc_command() fails in xhci_check_bandwidth().
-> 
-> Should this be handled in a separate patch? I don't have a clear idea
-> yet of how it should be fixed.
+On Thu, Dec 10, 2026, at 3:00 PM, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Should both stores to queue->wr_enabled use WRITE_ONCE()?
+>
+> nvme_tcp_queue_rq() reads queue->wr_enabled locklessly with READ_ONCE(),
+> while nvme_tcp_try_send() clears it under queue->send_mutex and
+> nvme_tcp_start_queue() sets it during reconnect after
+> nvme_tcp_error_recovery_work() has unquiesced the queues.
 
-yes, xhci_free_dev() should be reworked to locked vdev 'detach' and disable slot,
-and a unlocked free vdev part. Something like:
+Both stores can race with that READ_ONCE(), but it looks like
+WRITE_ONCE() wouldn't change what can happen.  The flag is one byte, and
+nvme_tcp_try_send() checks it again under send_mutex.  At worst, a stale
+read costs an I/O one retry.
 
-xhci_free_dev()
-{
-	cmd = xhci_alloc_command();
+I'll add them if the series needs a v2.
 
-	spinlock()
-	slot_id = udev->slot_id;
-	vdev = xhci_detach_virt_dev(udev)  // clear vdev from xhci_>devs[slor_id], sets slot_id = 0, etc
-	xhci_queue_slot_control(cmd, TRB_DISABLE_SLOT, slot_id)
-	unlock()
-	wait_for_completion(cmd->completion)
-	xhci_free_virt_device(vdev);
-}
-
-I'm looking at it, but patch started to grow too much.
-
-Thanks
-Mathias
-
+-chris
