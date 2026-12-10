@@ -1,70 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796923888;
-	b=FtM7CR1elfzziLkJZf11jFF2pRZLHex6KE7mY0XEjCWu5rx9ff5skP7jxKXgmnHZJGDg
-	 i4y9qD4G/36eiDdpq9WPR6ffIV0FyPBhTb9m0q/yxYiIeMGAVymygeVLKWP2NMj6n3OXa
-	 r4soWY2O2g4zgejN8IBWonHzU7FSqQ8Q8CeMWx2kwd+qE1rSBAnYwolb0K5QbamJBqK/u
-	 USN0KA+6LbNN1ikCiJ66aitpuhPr3kILdFiO6T61daFGtN0xWfwBIkEdpD4XQOtFSC5R3
-	 riVclO6jZBfX/1jP3xoamdc9FRkF0upkmP9qtDAAvnspNGgwhao5yAnm6E8ituV+CeA==
+	t=1796924087;
+	b=jn4dBV3Wwidch8oWEx8bVhDq9AIrosuR9TIowInJwk2GG6pyagcpNSvZEPyNMohuLo2S
+	 Ff2jRhXhAVzPmo4CQ2L/O/3o/Lrqbpib0Xc7CRHuPdLfh2UHZp9AUAodoqssFL7VkSne0
+	 UNUkwYWneDjNoON6SWzWUGp7xFn8+TWZO+pFT0FKrBqkhFD5S3CW9v+O23WjGTHVr0OI7
+	 UiaVl2voW0YxSsExAPAGR5SG7gnsEvSsebZ3o0TNFl0n6mzLglCqJzrp+t93iztJZmvro
+	 B8XqLCqal3Ko+7Qu6bS2MbXEiwvoE/rLag3Ne2M8CusRh2s+McUEmQbDyLhk31UuE7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796923888;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=mnS1dIhhsZtEQYKW+q8QSu4MWe528s4E/lNKKscM91w=;
-	b=BYZkcMMJ3jAFbr11B6IgP0dt1fitGcXXTCE1viwwPbuDcsO1VIgzarJPSRNXXc9XW611
-	 lje7x2paJrMISdLvbR5E5TW5TKLkqxW/F9U9z23pos2nR/+aFRf4oHNXORnH+gJdmREzj
-	 3qETRxPD5U+wBolTpiKfXTjZ0yD1VAuJyqdggBF85yP4F/kKZuePo8JCu6DAF4Nns2par
-	 ykHGtQ7cnp6R9OGKpHpS26ZAIfnn5x6XXd25um6tH8N0hT6tmjG/4n0Fm9SdH2AOdHdwP
-	 F2dxo9SE1YNpGjxQep+8uTmCaxKVWkWDZUCrRNWqzrOt248OeDfU+br2mFQZ7Pt4WOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924087;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=a5iK4NrWe34MZnRUeolk3cjhS1idanzvpHdoEay9/Cg=;
+	b=LDxgJEZC0aZSu6kX6oJh+ADdTdSxZOC0xb4YAQb9Isv51b5fx1mtyxOmbEp9OSfqE/Ip
+	 zXSGZxsJlxBToqpubzLNfZ46aQc2o3ELgjolQd3r72X4r/R+M/JdS+ju4LLe4QfToW/Tt
+	 TMojE1AViY0VOSIbgAG8HKRMP9Esy0NV53lF5M70febgCNtvcYcZPOqgCFtt5HjkCYsQw
+	 dwwmqdUFgQxGPq7FOka5iI/c9pnx0d+5Qlxo03VLj2anaQ3D4ION6cAgtu5jTh0eR780X
+	 +es9OHJenbCbouHpo4G/kqONgIqLbBatpGYwH89ubxpYr7Bf2f8iZtmtK4DOIUBVyiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FoeWpbKQ;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Iq/qRGKo";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B13BE606A31A
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 17:31:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B13BE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65546606A31A
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 17:34:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=FoeWpbKQ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 12B0A1A1A21;
-	Thu, 10 Dec 2026 17:31:26 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id DA5AC60861;
-	Thu, 10 Dec 2026 17:31:25 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4A70311ED1318;
-	Thu, 10 Dec 2026 18:31:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796923881; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=mnS1dIhhsZtEQYKW+q8QSu4MWe528s4E/lNKKscM91w=;
-	b=FoeWpbKQSSq+6uXDw+SGQT5UHuXpKQz7rC1SbCcI5ulTvlxHD4roolBQaNqCywFasPbPO+
-	ZdzaQ2hCgbWYgBCGf0w2w2J+DZU5XEH1uGaY3B5zwxXoYHTBT4rQgLY5ybEkmnQ7bMqwNx
-	lT1gOsYX/2P6CWBP9Lc9RJd//njHyYee+RZilnbh9WNNzuIkQJC+CHVILdaIYcNhPvTzIY
-	2I+f4bo8DJyZrIW2PBrWcYXvH1C20Y2UnJYLA8/WHUrshG9D+uibBW11rm4YQzUbJUGEcb
-	fJGdWR2uRhBCrYvRPj0spoHybzfFYiO8P8ApjPLjIIwgovDXZ9WFqS4U9n88zQ==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v3 11/21] phy: cadence-torrent: rework subnode parsing and lane
- validation
-Date: Thu, 10 Dec 2026 18:31:18 +0100
-Message-ID: <ih2vbs7IRUaBaE2l87SMVw@bootlin.com>
-In-Reply-To: <sashiko-outbox-261713@kernel.org>
-References:
- <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-11-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261713@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iq/qRGKo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECDB31F0092B;
+	Thu, 10 Dec 2026 17:34:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796924087;
+	bh=a5iK4NrWe34MZnRUeolk3cjhS1idanzvpHdoEay9/Cg=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=Iq/qRGKonDyJkyCC7eHJQ9I/JIgCnWdt9He2Jj7ajQ8OhmjEVhWK9bTi3++T4iysa
+	 NWmmkd88Q4sOrNP2EH+GMlEOqDS8hcut6thD5lpAbsDakZ9XOuf17fPBhZ/IeZOoGX
+	 se+QqQ4cDwqCu0zhMrxeyUUwg1WUrhuZQE34jJKGqXt+JTGcTKd2QytdvIFJz1ZUxA
+	 +BSHPAxu/6PjPvRQ4K7rAy+eYisSjMSZYZwb8BkYpIBCiFR9hNPNeD/U+lZm9SKRju
+	 /rYVD7KRVLSYqtY11IhMyPVtTeusFEdoEmd50W0GGwssjz9yrR35kzJ+ceKGlNUTLb
+	 fW+pGr+SXlvEQ==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id A1D9ECE096F; Thu, 10 Dec 2026 09:34:46 -0800 (PST)
+Date: Thu, 10 Dec 2026 09:34:46 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Michal Hocko <mhocko@suse.com>
+Cc: sashiko-reviews@lists.linux.dev, David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	David Rientjes <rientjes@google.com>,
+	Ben Gardon <bgardon@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>, linux-mm@kvack.org,
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH v3] mm, oom: move MMF_OOM_SKIP after page table releasing
+ in exit_mmap
+Message-ID: <dc25a189-620b-4a4b-99de-320fc705c56e@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261202212147.379270-1-mhocko@kernel.org>
+ <20261204090827.568530-1-mhocko@kernel.org>
+ <sashiko-outbox-251335@kernel.org>
+ <axbF1lkAO8Fo8bq-@tiehlicka>
+ <4dcd0d1a-808b-4822-8fab-411fcbae8d67@paulmck-laptop>
+ <axqbXhKs7_IlQuqb@tiehlicka>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -74,86 +71,148 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axqbXhKs7_IlQuqb@tiehlicka>
 
-On Thursday, December 10, 2026 at 6:11=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] phy: cadence-torrent: integer overflow in tp_set_used_lanes()
->   lane check
-> --
->=20
-> commit a24a9b1238e2c1abd7cd1bbefe12fac6023593e8
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: rework subnode parsing and lane validation
->=20
-> This commit extracts per-subnode PHY setup into tp_add_phy_from_of_subnod=
-e(),
-> replaces the total lane count check with available and used lane bitmasks,
-> moves max_bit_rate into struct tp_link, and maps the DPTX register resour=
-ce
-> once when a DP link is present.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index a9cc6fef87c7d..05ebed86c5dbd 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
->=20
-> [ ... ]
->=20
-> > @@ -2544,6 +2540,173 @@ static int cdns_torrent_clk(struct tp_data *tp_=
-data)
-> >  	return ret;
-> >  }
-> > =20
-> > +static int tp_set_used_lanes(struct tp_data *tp_data, u32 mlane, u32 n=
-um_lanes)
-> > +{
-> > +	u8 mask_available_lanes;
-> > +	u8 mask_lanes;
-> > +
-> > +	if (((mlane + num_lanes) > MAX_NUM_LANES) || num_lanes =3D=3D 0)
-> > +		goto invalid_lanes;
-> > +
-> > +	mask_lanes =3D GENMASK_U8(mlane + num_lanes - 1, mlane);
-> > +	mask_available_lanes =3D tp_data->init_data->mask_available_lanes;
-> > +
-> > +	if ((mask_lanes & mask_available_lanes) !=3D mask_lanes)
-> > +		goto invalid_lanes;
-> > +
-> > +	if (mask_lanes & tp_data->mask_used_lanes)
-> > +		goto invalid_lanes;
-> > +
-> > +	tp_data->mask_used_lanes |=3D mask_lanes;
-> > +	return 0;
->=20
-> [Severity: Medium]
-> Can mlane + num_lanes overflow u32 and bypass the lane validation here?
->=20
-> tp_add_phy_from_of_subnode() passes the u32 devicetree properties reg and
-> cdns,num-lanes directly to tp_set_used_lanes().  With mlane =3D 2 and
-> num_lanes =3D 0xffffffff, mlane + num_lanes wraps to 1, GENMASK_U8(0, 2)
-> evaluates to 0, and both bitmask checks pass.
->=20
-> The truncated u8 values on struct tp_link (mlane =3D 2, num_lanes =3D 255)
-> then cause out-of-bounds indexing into the 4-element lane register arrays
-> such as tp_data->reg_tx_lane_cdb[] in tp_phy_init().
->=20
-> Checking mlane >=3D MAX_NUM_LANES || num_lanes =3D=3D 0 ||
-> num_lanes > MAX_NUM_LANES - mlane avoids the wrap-around.
+On Thu, Dec 10, 2026 at 01:30:22PM +0100, Michal Hocko wrote:
+> On Mon 07-12-26 09:38:48, Paul E. McKenney wrote:
+> > On Mon, Dec 07, 2026 at 03:42:30PM +0100, Michal Hocko wrote:
+> > > Let me add Paul, see the question at the end please. I am leaving the
+> > > full report for more context.
+> > > 
+> > > On Sat 05-12-26 09:08:49, sashiko-bot@kernel.org wrote:
+> > > > Thank you for your contribution! Sashiko AI review found 1 potential
+> > > > issue to consider:
+> > > > - [Medium] mm: unconditional rcu_barrier() in exit_mmap() causes
+> > > >   host-wide IPI fan-out
+> > > > --
+> > > > 
+> > > > commit 9787fa5ac768ab0418163ad0ad5fc79777504b21
+> > > > Author: Michal Hocko <mhocko@suse.com>
+> > > > 
+> > > > mm, oom: move MMF_OOM_SKIP after page table releasing in exit_mmap
+> > > > 
+> > > > This commit moves mm_flags_set(MMF_OOM_SKIP, mm) in exit_mmap() to run
+> > > > after free_pgtables() and tlb_finish_mmu(), adding an rcu_barrier() for
+> > > > OOM victims before setting MMF_OOM_SKIP.
+> > > > 
+> > > > > diff --git a/mm/mmap.c b/mm/mmap.c
+> > > > > index 43e2a1ede9b84..754e3efa73666 100644
+> > > > > --- a/mm/mmap.c
+> > > > > +++ b/mm/mmap.c
+> > > > 
+> > > > [ ... ]
+> > > > 
+> > > > > @@ -1334,6 +1326,14 @@ void exit_mmap(struct mm_struct *mm)
+> > > > >  	free_pgtables(&tlb, &unmap);
+> > > > >  	tlb_finish_mmu(&tlb);
+> > > > >  
+> > > > > +	/*
+> > > > > +	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+> > > > > +	 * killer will only skip this mm if it's already freed all it can.
+> > > > > +	 */
+> > > > > +	if (mm_is_oom_victim(mm))
+> > > > > +		rcu_barrier();
+> > > > > +	mm_flags_set(MMF_OOM_SKIP, mm);
+> > > > 
+> > > > [Severity: Medium]
+> > > > Can calling rcu_barrier() unconditionally here cause host-wide IPI storms
+> > > > under memcg OOMs?
+> > > > 
+> > > > rcu_barrier() serializes on the global rcu_state.barrier_mutex, sends a
+> > > > synchronous cross-CPU IPI to every online CPU with pending callbacks
+> > > > (including nohz_full and rcu_nocbs CPUs), and flushes bypass queues,
+> > > > hurrying CONFIG_RCU_LAZY callbacks host-wide.
+> > > > 
+> > > > Because memcg OOM kills are not rate-limited and mark_oom_victim() sets
+> > > > MMF_OOM_VICTIM on every victim, an unprivileged workload in a
+> > > > memory-limited cgroup (especially with memory.oom.group=1) can trigger
+> > > > repeated host-wide rcu_barrier() waves as tasks exit.
+> > > 
+> > > Yes, this is quite possible.
+> > 
+> > True, although concurrent rcu_barrier() calls will share a
+> > single underlying rcu_barrier() operation.  See the use of
+> > rcu_state.barrier_sequence for more information on how this is done.
+> > 
+> > But to your point, an unprivileged user-level workload could cause a
+> > continuous back-to-back series of underlying rcu_barrier() operations.
+> > Which would not be such a good thing.
+> 
+> It is not like unlimited run but a group of thousands tasks being group
+> killed might exercise rcu_barrier synchronization and this is avoidable.
+> At least that is my understanding of the Sashiko concern. How much of a
+> real deal this really is I cannot really judge TBH.
 
-The user really should not put that in the DTS, however since the fix
-it quite simple, this will be fix in v4
+If a thousand rcu_barrier() calls happened at exactly the same time,
+with high probability there would be a handful (maybe as few as two)
+internal rcu_barrier() operations that would satisfy all the requests.
+Very large systems might see contention on rcu_state.barrier_mutex,
+but similar setups have passed muster on 1000-CPU PowerPC systems, so we
+have some reason for optimism.  (I am setting up rcuscale.c to test this.)
 
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Oddly enough, the most stressful situation is where there are zero
+RCU callbacks queued, because in this case each internal rcu_barrier()
+operation completes quickly, reducing the number of requests that each
+such operation services.
 
+> > > > This also runs when MMF_OOM_SKIP is already set (such as by
+> > > > oom_reap_task())
+> > > 
+> > > Yes, I will add the test. Adding a barrier when the oom_reaper wins the
+> > > race is pointless.
+> > > 
+> > > > or when free_pgtables() queued no RCU-deferred page-table
+> > > > frees.  Skipping rcu_barrier() in those cases, or using
+> > > > rcu_barrier_throttled(), would avoid unnecessary global barriers.
+> > > 
+> > > Paul, is using rcu_barrier_throttled generally recommended.
+> > > Documentation is not really explicit about that but talks mostly about
+> > > tests...
+> > 
+> > In another thread, there was concern about rcu_barrier() latency, and
+> > rcu_barrier() can be invoked directly from rcu_barrier_throttled().
+> 
+> Yes, that was latency (resp no fwd progress guarantee) in the oom
+> reaper. Here we are in the exit_mmap path which is not critical (for oom
+> victims) from that perspective. 
 
+Very good!
 
+> > But you are already invoking rcu_barrier() directly here, so presumably
+> > this is OK.
+> 
+> Yes.
+> 
+> > Also, please look carefully at the rcu_barrier_throttled() function.
+> > Is its brand of throttling really what you want in this case?  What
+> > it does is:
+> > 
+> > o	Loop until it has been 1/16th of a second since the last start
+> > 	of a throttled rcu_barrier() and this task successfully updated
+> > 	the start-of-throttled-rcu_barrier() time.
+> > 
+> > o	Each pass through the loop waits 1/16th of a second, then checks
+> > 	to see if some other call to rcu_barrier_throttled() invoked and
+> > 	completed rcu_barrier() in the meantime.  If this check passes,
+> > 	the rcu_barrier_throttled() does an early exit.
+> > 
+> > o	Upon exit from the loop, rcu_barrier_throttled() invokes
+> > 	rcu_barrier() and returns.
+> 
+> OK, thanks for the clarification. It seems to be overdoing for what I
+> really need here. Especially for the group kill I would be more than
+> fine to wait for the first batch of rcu callbacks. This should free up
+> just enough to not worry about delayed frees anymore. The problem is
+> that I have not enough information to make that decision at that time.
+> 
+> So is plain rcu_barrier acceptable considering that in a group kill
+> situation it might hit many tasks at the same time?
+
+It should be fine.
+
+And if we do hit scalability problems, we can apply the same techniques
+that we currently use for synchronize_rcu() scalability.
+
+							Thanx, Paul
