@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796904474;
-	b=uIibhKYxcCnaMbR82PHw/PnwBTeoNlCg+EimBDwhDHPC1IQbbKOOHl/T9Og9AGifA/Ue
-	 kkX5MmSPQrCU0em9RHwpFTAtdyeXw7KfpjYqUXR/DxmEOMIhf/oIVnn3sEmoz0mqW72q3
-	 i66W15pMCgiKX3uAQzGljX8BMVQi2trEMALXwM5pEYp0pJar6o8IXdSj6q06xeYkSkTic
-	 w1pNxV7FDWc2428nPDzVNFUaTajzsqlPYI3FDnUBGJ7xcTHMWgPgh+6lFRXMzVmYF2+rc
-	 b47e7/rbkqJsYeTReHMzTRSnjzETAMWJ9g9ooV54FZIhd0V5zRTfAf6QLWZM/h/6lYA==
+	t=1796904494;
+	b=XWkS1OyFG+AdTU1v/xKYy8qO6GcxAm/1j5BdyAjd8vlvlE6xZQSYMcaOmnNVoCGRaBIW
+	 9iRvBdFB6rWbX/ggU8zcywlA66zk9p3VOdq3k/khcA1sjYTs+16mrgvgOe1lKikIXzYVX
+	 FCFhRfE3/pAiD6MN1mzKwKNtIEghJ4lXUyFPKYrbz4OVugNzy7TBuhbY5UljaX+jwngcN
+	 E2bp1rNh69SC6VSk5PUBGp8DFNJZODEZjBfYQ52CRQXrS3Pz25/ZjhcvOc5c97lM2UZn1
+	 OTi0pv8Wb3E5OqsTpHyR/iNkNFMrY+5sExvqeI8vas4Y1iJEBM9XiUBoNJHI+ENqomg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904474;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=6+nZdF8F8kmeU9pGmfQ+BLPe/fIdnSJlbSSELtApIDs=;
-	b=Wr42nE5zQgOSt7PD4iCzImTVLqHSmLAee2uQ5+n25cUoEwtxziunLm4N9bEcyWw5Luvk
-	 LxNVIpvi1HyWBfzDiwGOLkIJacZR+e+YHxCXzpCK4Fc0hA3cl0oIETaeWkTkhLoGuJGKH
-	 NOaPOL7oAJL+1wIK5/5ocb1W81aw4AEs8hbeXIw80y+glKXloy4tL824rIbhEBpf8TcMa
-	 P4inOvu0n0pnlc8qchK//bW8QWoLNuGJIoAx9Zr5jSgxkvGci5+xkErba9/+fsQsAYgcd
-	 yEEXxtIy15BMbslH++M/IO/Nul1i2BS4k8de05FEnzvmuouHKTaWFlO5DJe3l/VEfpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904494;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=T9h1fPmd8Ztq0TXF7+k7f+IszXQjtD1TvfO9JoBpROY=;
+	b=f/++yEZANGfZp/3YBWWG75RidF38Ary4Kc8eZJhy2TU0JqTf6cUSR/amDTHRvRujiGBW
+	 F5FL4pGZEgZEuh1mvEIO2A58BK6xj9dQIBllak9L/yrJ1324OIvg8NfAR69bWeTXNsR7K
+	 9iOR8h9sOSaw4QnXYMdyaEFys6GnWncbEgBdE2vewhfCVxKkNrQxfv9hCEeQO+zXM+nSG
+	 nhxyJtvPaCpiSXJPXLJsjb/GkKn76XX16tXyFHME3yMJJwWQXNp4ASJqPNUdhWabIbpfT
+	 TfwewQEO3vJbNnqQSMCHGilsCvaPdMIy+r3SBGRHPpkKRZsOAEMZ5OQC1x33mPT1jOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UFJ1OGcR;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bkvqgmWq;
+	arc=none smtp.remote-ip=209.85.221.70
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F873606A31D;
-	Thu, 10 Dec 2026 12:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F873606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E39F6606A31A
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 12:08:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E39F6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UFJ1OGcR
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 79BA94E418F9;
-	Thu, 10 Dec 2026 12:07:52 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 45E85604ED;
-	Thu, 10 Dec 2026 12:07:52 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5D13311ED1242;
-	Thu, 10 Dec 2026 13:07:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796904467; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=6+nZdF8F8kmeU9pGmfQ+BLPe/fIdnSJlbSSELtApIDs=;
-	b=UFJ1OGcR/oTVdnF3y1afZWEzIvNkHQEY/Qgx/V6pZqaaAZ0pwpJHIKFkDhqwmJi759wFOj
-	ShNzOTJZbpDXMp3TKfZYXF9al+zPXk9IXk2LdbUmVVZ8wXQg4UnjBBb5WrMukVECKJ3WuE
-	2hAnMYheTSIKUigH9stsJEEKo3L3X5xqxgyng2/SZxKwEg50HDi5xEBTo6hoU7DNbTsOO5
-	l5JkUxwn/qfSZtzHxUNMC4HN9nGJ2pQLEdKghXCrt2b5gVF8uPInUKN2RWodc9cD30SGxo
-	Isk/MOza8YQJ9dIFuBePio/wJz8MpAIevXJm6gvb0MJOfQDzfGgDY6yv9JXjsA==
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bkvqgmWq
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4cb2e59c263so385281f8f.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 04:08:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796904492; x=1797509292; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T9h1fPmd8Ztq0TXF7+k7f+IszXQjtD1TvfO9JoBpROY=;
+        b=bkvqgmWqzL0MVOZSJNk1LLv1GqQX+BHJTFTBtiuzjAuFs+5zqI/76u6OFlGSeuKj5j
+         2UK7YWdC4DBQ0cBjgGrbhzOi9UhJq7eirne221opRwpYG7S02qDTTZtL9n9N/7aa/t8I
+         KCHULO4Q1s48ep71agOnpf6uN3G94zO3/tectF5g9T7Ofohkg6UdWVIArSAFjfqDm7ev
+         H3OeiqLTRJvDXLWBk+hCBW2/y3aMyCl274AESVQdVWRiTLnpcV/9EjXnOCCyq/XrtQDy
+         JSMZYVFB73tHkOBw8l1UKjokpj5VWeqeZ/OC9DVZ6B42Ls3LrJINGT+c4eTkMTF2/t21
+         mLYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796904492; x=1797509292;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T9h1fPmd8Ztq0TXF7+k7f+IszXQjtD1TvfO9JoBpROY=;
+        b=1m6Me7c9yMxlvOXfiMdVLwdX+2cjnj+qEOyu5Ul/VwTccVJ2yDCuMnHVSqF6xT3l5w
+         G8fKJ8Ccp11+TfMuSAaWNrN/WkSJvfWPZZ9xfMLvqign09cklS2U5k+0Z+yUfr6JlRdL
+         JkQ5YyqUoQFEsZPlfskxw85E3Vm7UxAmIe5RCS5MDOEJNFxUXzH4dMwS22L7KM5X7Qz1
+         01m3S9nS1fORBqJxMeSLZQ2vPGIe9lADnf0g9WffUZek7L1p5zX8vogJH2EvFWELilXm
+         44nJEi977sf/x6VPAiSaf77sEWYBddD8BlcZrQaqYzuGm3nX6+ohGB4mRaXZ0TqfxHrI
+         twvA==
+X-Gm-Message-State: AB4q+uFNMDjttJDE0TpO8uF+3AEben7D6gisFBImaS08RHt4JusfyCuw
+	eCpuNAc/0qjfhnhO5n8mx/cJTyXiKoSpcy2X/sTmIWAun37MyzicRPjkFr8nfwdmxhM35lJRedV
+	cj5BzbOwqPMVUGV6pQB3UOR2ezXI8A3tVDRkzr1YAcUu8Ajhg75QaNIThktZcw5lOxYuZkYy9Ei
+	yGFBrwTfjBoKZg0M3a34Vwtxi2SNkwzyGV+NqhoK91QRNHCuky9kpgj4Jj+6Q=
+X-Received: from wrpt7.prod.google.com ([2002:adf:f607:0:b0:4de:b7e5:500f])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a5d:5888:0:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4e047286791mr10840086f8f.31.1796904491952;
+ Thu, 10 Dec 2026 04:08:11 -0800 (PST)
+Date: Thu, 10 Dec 2026 12:08:11 +0000
+In-Reply-To: <sashiko-outbox-259419@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,165 +78,87 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 13:07:43 +0100
-Message-Id: <DNH1GYJGW2B4.6O5QWU2DDOYU@bootlin.com>
-Subject: Re: [PATCH v4 14/32] drm/bridge: ti-sn65dsi86: protect device
- resources on unplug
-Cc: <dri-devel@lists.freedesktop.org>, <imx@lists.linux.dev>,
- <Frank.Li@kernel.org>
-To: <sashiko-reviews@lists.linux.dev>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-X-Mailer: aerc 0.22.0
-References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
- <20261125-drm-bridge-hotplug-v4-14-822722850492@bootlin.com>
- <sashiko-outbox-233947@kernel.org>
-In-Reply-To: <sashiko-outbox-233947@kernel.org>
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261209184735.68735-1-jpiecuch@google.com> <20261209184735.68735-3-jpiecuch@google.com>
+ <sashiko-outbox-259419@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261210120743.2091197-1-jpiecuch@google.com>
+Subject: Re: [PATCH v2 2/2] selftests/sched_ext: Add core_forceidle test for
+ voluntary idle picks
+From: Kuba Piecuch <jpiecuch@google.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: sched-ext@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed Nov 25, 2026 at 7:16 PM CET, sashiko-bot wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] drm/bridge: ti-sn65dsi86: release action registered on wrong
->   device
-> - [High] drm/bridge: ti-sn65dsi86: unprotected HPD and debugfs callbacks
->   on unplug
-> - [Medium] drm/bridge: unchecked devm_add_action() in
->   ti_sn_bridge_atomic_pre_enable()
+On Wed, 09 Dec 2026 19:03, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Should tools/testing/selftests/sched_ext/config also enable
+> CONFIG_SCHED_SMT=y, CONFIG_SCHED_CORE=y, and CONFIG_SCHEDSTATS=y?
 
-...
+Makes sense, will add to tools/testing/selftests/sched_ext/config in v3.
 
->> @@ -1176,26 +1188,57 @@ static void ti_sn_bridge_atomic_enable(struct dr=
-m_bridge *bridge,
-> [ ... ]
->> +static void ti_sn_bridge_release_resources(void *data)
->> +{
->> +	struct ti_sn65dsi86 *pdata =3D (struct ti_sn65dsi86 *)data;
->> +
->> +	if (!pdata->refclk)
->> +		ti_sn65dsi86_disable_comms(pdata);
->> +
->> +	pm_runtime_put_sync(pdata->dev);
->> +}
->>
->>  static void ti_sn_bridge_atomic_pre_enable(struct drm_bridge *bridge,
->>  					   struct drm_atomic_commit *state)
->>  {
->>  	struct ti_sn65dsi86 *pdata =3D bridge_to_ti_sn65dsi86(bridge);
->> +	int idx;
->> +
->> +	if (!drm_bridge_enter(bridge, &idx))
->> +		return;
->>
->>  	pm_runtime_get_sync(pdata->dev);
->>
->>  	if (!pdata->refclk)
->>  		ti_sn65dsi86_enable_comms(pdata, state);
->>
->> +	devm_add_action(pdata->dev, ti_sn_bridge_release_resources, pdata);
->
 > [Severity: Medium]
-> Does an allocation failure in devm_add_action() leak the runtime PM
-> reference and comms state?
+> Can core_forceidle_enqueue() park parked_pid and flag a spurious forced
+> idle when sib0 is genuinely forced idle by sib1?
 >
-> If devm_add_action() fails with -ENOMEM, ti_sn_bridge_release_resources()
-> is never queued, so a later ti_sn_bridge_atomic_post_disable() hits
-> WARN_ON(IS_ERR(dr)) in devm_release_action() and skips releasing the
-> resources.  Using devm_add_action_or_reset() would run
-> ti_sn_bridge_release_resources() immediately on failure.
+> Because core_forceidle_ops does not implement core_sched_before(),
+> scx_prio_less() orders a waiting task ahead of a running one.  If sib1
+> runs pick_next_task() while parked_pid still has a small positive slice
+> left on sib0, sib1 picks busy_pid and genuinely forces sib0 idle.  If
+> parked_pid's remaining slice drains to 0 during IPI flight,
+> put_prev_task_scx() passes SCX_ENQ_LAST to core_forceidle_enqueue():
 
-This is theoretically true, but small allocations cannot fail in the
-practice, so I'm not going to introduce more complex code to keep track of
-a failure that cannot happen in the real world.
+The race is real. When sib1 forces sib0 idle while parked_pid still has
+slice left, dispatch_one() returns SCX_DSP_PREV without calling
+ops.dispatch(), whereas a voluntary idle pick always invokes
+ops.dispatch() on sib0 once parked_pid's slice has expired.
 
-However I'm switching to devm_add_action_or_reset(), because that's a very
-cheap change.
+In v3 I will gate parking parked_pid with SCX_ENQ_LAST on ops.dispatch()
+having run on sib0 for parked_pid since its last ops.running() (falling
+back to SCX_DSQ_LOCAL otherwise), so a slice that drains during
+forced-idle IPI flight is not mistaken for a voluntary idle pick in
+either Phase 1 or Phase 2.
 
->> +
->>  	/* td7: min 100 us after enable before DSI data */
->>  	usleep_range(100, 110);
->> +
->> +	drm_bridge_exit(idx);
->>  }
->>
->>  static void ti_sn_bridge_atomic_post_disable(struct drm_bridge *bridge,
->>  					     struct drm_atomic_commit *state)
->>  {
->>  	struct ti_sn65dsi86 *pdata =3D bridge_to_ti_sn65dsi86(bridge);
->> +	int idx;
->> +
->> +	if (!drm_bridge_enter(bridge, &idx))
->> +		return;
->>
->>  	/* semi auto link training mode OFF */
->>  	regmap_write(pdata->regmap, SN_ML_TX_MODE_REG, 0);
->> @@ -1204,17 +1247,21 @@ static void ti_sn_bridge_atomic_post_disable(str=
-uct drm_bridge *bridge,
->>  	/* disable DP PLL */
->>  	regmap_write(pdata->regmap, SN_PLL_ENABLE_REG, 0);
->>
->> -	if (!pdata->refclk)
->> -		ti_sn65dsi86_disable_comms(pdata);
->> +	devm_release_action(pdata->dev, ti_sn_bridge_release_resources, pdata)=
-;
->
-> [Severity: High]
-> Should ti_sn_bridge_release_resources() be registered on
-> &pdata->bridge_aux->dev instead of pdata->dev?
+> [Severity: Medium]
+> Can this strand unrelated SCX_ENQ_LAST tasks in SCX_DSQ_GLOBAL while their
+> CPU goes idle?
 
-Yes, fix queued for v5.
+Yes. With SCX_OPS_ENQ_LAST set globally, put_prev_task_scx() only sets
+need_resched when the task is placed on its local DSQ. I will enqueue
+unrelated SCX_ENQ_LAST tasks to SCX_DSQ_LOCAL in v3.
 
->> @@ -1475,7 +1535,7 @@ static void ti_sn_bridge_remove(struct auxiliary_d=
-evice *adev)
->>  	if (!pdata)
->>  		return;
->>
->> -	drm_bridge_remove(&pdata->bridge);
->> +	drm_bridge_unplug(&pdata->bridge);
->
-> [Severity: High]
-> Are ti_sn_bridge_hpd_enable(), ti_sn_bridge_hpd_disable() and status_show=
-()
-> still exposed to device resource accesses or runtime PM leaks on unplug?
->
-> In DisplayPort mode with an IRQ, ti_sn_bridge_hpd_enable() takes a runtim=
-e
-> PM reference with pm_runtime_get_sync(pdata->dev) and accesses
-> pdata->regmap until ti_sn_bridge_hpd_disable() runs:
->
-> drivers/gpu/drm/bridge/ti-sn65dsi86.c:ti_sn_bridge_hpd_enable() {
-> 	...
-> 	pm_runtime_get_sync(pdata->dev);
-> 	...
-> 	if (client->irq) {
-> 		ret =3D regmap_set_bits(pdata->regmap, SN_IRQ_EVENTS_EN_REG,
-> 				      HPD_REMOVAL_EN | HPD_INSERTION_EN);
-> 	...
-> }
->
-> Neither HPD callback checks drm_bridge_enter(), and
-> ti_sn_bridge_hpd_enable() does not register a devres cleanup action for i=
-ts
-> runtime PM reference.  If the bridge is unplugged while HPD is enabled, t=
-he
-> runtime PM reference is leaked across device unbind (keeping regulators a=
-nd
-> refclk enabled), or a subsequent HPD disable accesses pdata->regmap after
-> drm_bridge_unplug() completes.
->
-> Similarly, status_show() in connector debugfs calls
-> pm_runtime_get_sync(pdata->dev) and regmap_read(pdata->regmap, ...) witho=
-ut
-> drm_bridge_enter() and drm_bridge_exit() protection.
+> [Severity: Low]
+> Can read_schedstats() and write_schedstats() reuse file_read_long() and
+> file_write_long() from tools/testing/selftests/sched_ext/util.h instead of
+> reimplementing integer file I/O?  util.o is already linked into runner.
 
-Correct, adding drm_bridge_enter/exit() to ti_sn_bridge_hpd_enable(),
-ti_sn_bridge_hpd_disable() and status_show() too in v5.
+Yes, I will switch to file_read_long() and file_write_long() from util.h
+in v3.
 
-Luca
+> [Severity: Medium]
+> Does find_smt_pair() pick a sibling on the same physical core as ctrl_cpu
+> on SMT-4 or SMT-8 systems?
 
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Yes, stopping the parser at found == 2 only excludes pair[0] and pair[1]
+rather than the whole thread_siblings_list. In v3 I will record all CPUs
+from thread_siblings_list in a cpu_set_t and require ctrl_cpu to be
+outside that mask, skipping if no CPU on another core is available.
+
+> [Severity: Medium]
+> Can busy_st set busy_started before Phase 2 and let run() advance to
+> PHASE_2_VOLUNTARY_BUSY while sib1 is still idle?
+
+Yes, because worker_fn() writes to ready_pipe before blocking on
+wake_pipe and core_forceidle_running() sets busy_started unconditionally.
+In v3 I will start busy_st paused before parked_st (so parked_st's cookie
+does not delay it entering read()), clear busy_started before waking it,
+and gate busy_started = 1 on phase == PHASE_2_WAIT_BUSY in
+core_forceidle_running().
+
+> [Severity: Low]
+> Does calling write_schedstats(1) before SCX_OPS_OPEN() and SCX_OPS_LOAD()
+> leak the host-wide sched_schedstats change on open or load failure?
+
+Yes, both macros exit via SCX_BUG_ON(), leaving the if (!ctx->skel)
+cleanup unreachable and sched_schedstats modified on failure. In v3 I
+will drop the unreachable cleanup block and enable sched_schedstats only
+after SCX_OPS_LOAD() succeeds.
