@@ -1,69 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905056;
-	b=tXz8XhC0xN/341jJmuOuo9ksV5fmpNvbeE6VxtGzyCpr4SBNHPr8i8I2X85VqWzIGGOo
-	 hW0oFZoZeUBDD6TFjpX/vLkQaDVqfDmBvivUPEwZ8eifTAZqVdezSEYQoK4/0f3/bNxpD
-	 J2ctqBa7fOy6lWBFhW6xFAVQi4a/TEJ7NLTbdh6nwbAIqGx4XitCjJgANDd5LrWLeGdSq
-	 kehlrLCk+NnnFNkeXUq0760PJmSkR1o7rdONYUZIP98uE7wM00SOBg4eHPm3VDIlgG9b0
-	 lgppgsZWB2K/Yd0PTCnDvtD0MhugG96CqH8uL9UqA8hId+FOPIVqHspBH3YJ+dHO1pw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905056;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=fxwZSSlE8HG6Sx/VBdQHCOnXZgZpleWcIM86HfIep50=;
-	b=fvVzpadtPcLarsjHXdtUSFKQPYa3jy6dzHoZdCitI+O8pyIba8cDiMPlgf2o+bJi/5NK
-	 AS7H77wxYwcy+unSVV2NCKRMumZr2KwqStZf2LPxWq7Q0uClYhxKzePd3AimfbbCf9JEV
-	 d10AMOdlhfzrat8pQ5iA3VLDp4SX9olDnak5qHPfKgHvxY85prX/P/KLbZVyIz8TMNyku
-	 t7XBke1a8y4SkdOHZ7TGJfeifV0PBRTT4E+LChZFGVYPrqZARlVaNAxrJRJtMswy0CQDA
-	 TGZ3OQ6a2QBsDjO2V2H4dgEJja+n9PfbZ8xK9OJ9O8zE9eHVmeNMHb0bf2NgVT6XSZg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=goqVaDZ2;
-	arc=none smtp.remote-ip=160.30.148.35
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796905169;
+	b=tFTKtZKBRj1k0jfeA49elnEzZSI6TJzRlO0Sq82kb6XLIKFTwVwFqvQyou8OBv9ehM2V
+	 c5a3WEZyGOH96hV6svQDQerWN4VZ+SMl7bk3gHVCDVvu9XyEqFvDnagI6gYOiJx0MrHdB
+	 m5b8DxzOzfxSBDFu1EnfWoFZO56BEQjMBFp8w0UM9ar0ZSFb7qDJPOwK/Q5a0O9cZONJ0
+	 cx3BL8QDMDQnWZ6nUrEGo7wbnNGkw29L1OtF1DNMAUXY1nfk3iqr3yPK6VCVa8TTnSwHw
+	 nAe6nMwZYkX1qSfc7rhMbJd9gII1zleHBDpLRGEa3SgNGpsFrZPn4wlN+kuxuf8/hNw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905169;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Bp77UOQqtGxB3qoRV3OxMXclpCa9pd4ks7FB1FouRkU=;
+	b=KnP7zZz3y7sjFzPclLClR/sHH7jUCWUp3+WxS/0BOZvBs2zsHBSbrK0Z7FNutl8CBBdi
+	 WGrnghMY0aITATn2TJuj5Su1sXMsswNGeIlPj6h4ZE29B4sLDL15nLbxFUty9XxCw8f/n
+	 Iph6O/HRgP6/vJ+m5RsF7bb7J/mvPWrIpoZ/zfDAgLUvsHIDmyeMxA+tUerLUhBAe69hf
+	 rp9oOgM8yC7TezxvpqEI+xrWTlORLRcz6tPdiROUL3FrN9gpKDtmQQL8ImUcw8vVRTgAA
+	 C66kKLIwgy99PfuLakEvXwU3aXeuPevsAdxUiK9XBR7I+mWH6+w5PiUpwn2/NNAxutA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yPjQQj2U;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80342606A325
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 12:17:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80342606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF5A606A336
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 12:19:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBF5A606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=goqVaDZ2
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jlWtN3DLLz8Xrrn;
-	Thu, 10 Dec 2026 20:17:32 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796905052;
-	bh=uD/pco3QnwU6kHKZtTVgIpSFo1SGl0mOrzIFcLHHMhY=;
-	h=In-Reply-To:References:Date:From:To:Subject;
-	b=goqVaDZ2LXG++bDU7zvQ/t0w38JVUc7bPqAvl/x9MOEuXWSAb9yRir8zRmQYtPq2u
-	 gcAdPOQuheu5zrkfTlAQ0anqbdHNtWku1UjKM/pZoHog+OnQNsocC9X7IK/LB1Pw4e
-	 HdEnJfuTLdH52KI5JgTgEgKg5JsFM93JUIqEXU+o4RXtez7ob7Y888PqjBzmNRR1gQ
-	 9cY2o+oabnpSCpDkWE9gPKk5/tUFXAzgJs/TowybVPxDYNdho5O/oSec1nVdqp/tnK
-	 iNq6jWAVCXwSoErl/oYho8/He4t04/MZwKAcAP9kjd0i8l2FGUs83RhP7+tEaQC9v3
-	 NFa3axHP66UFQ==
-Received: from xaxapp01.zte.com.cn ([10.88.99.176])
-	by mse-fl2.zte.com.cn with SMTP id 6BACHN4f092648;
-	Thu, 10 Dec 2026 20:17:23 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp05[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Thu, 10 Dec 2026 20:17:26 +0800 (CST)
-X-Zmail-TransId: 2afc6b1a9856263-4803b
-X-Mailer: Zmail v1.0
-Message-ID: <202612102017264672Q0CKUcviAl-EzhBFaDdR@zte.com.cn>
-In-Reply-To: <sashiko-outbox-258945@kernel.org>
-References: 20261209221813508XoToKpfkxOEERQV7rRXNq@zte.com.cn,sashiko-outbox-258945@kernel.org
-Date: Thu, 10 Dec 2026 20:17:26 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yPjQQj2U
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f04b676219so3800125ad.0
+        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 04:19:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796905168; cv=none;
+        d=google.com; s=arc-20260327;
+        b=s2GzK95N+wM41jcbRz+OeklBUgWT4keeTZ8UZEz0JWkTnTZlcdW0CW/jiSRUAbP75f
+         GtYoNviL53nOKishf89StlLCCC3VpwF7Y9dVKx99k1BHD4bd4vjfmF3lTuS9GyrDWHaA
+         sJSE8X47WCFbmUVXESAQmHbwI09te4vAcH74CGQWsSYTv2chcoVLhacnlHxz8dky9bmF
+         EPZKIB6gw/zcsZhj6fTocrekzFwAXmWJegqrmb3Kzy4QfL+ldd8GX2c2XAtJ9NCJa6so
+         /DyP8/Cewb0yMt4Kv1jzn+eReNeAonlPAqISxz1OUj5dQbsJmQGi975RJDuDtLeGCJG3
+         lnOg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Bp77UOQqtGxB3qoRV3OxMXclpCa9pd4ks7FB1FouRkU=;
+        fh=j7qE0RlvzNR5Qm6xA4ehUDBqPqcz09gsE3Wa6zaxdUU=;
+        b=f2Co/f1FMfdSZXsVOij1sKVk+bUDFAkaySHYOPQLfPJxAMcm05uoPs4efo+q0kIddv
+         BRNIJJGWPUysh2paKTKsrthBFpbPut34zYNZGPrdE5EJxT9/8z0pQ4RNFkYt2zEMCmVe
+         qrR8Z1nVr0XvE7mGWh5FJ/dn2OU0RF/D+2Ui9j5HvRcjs1+Ia7aVR72NMtuARElZDVqi
+         PRwcaNbPoNnvEdP2Bq14846sKoMGcx+fBx7QjaayVDszGlZrcrXkREEZ+cODx05YWuYp
+         Xx9a4pqlLTR8BUWY1F6lf9/ZTJzKzf7TKXwOWMNs/cFZGErQlWLtcNixAamEYZRNktq6
+         7IpA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796905168; x=1797509968; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Bp77UOQqtGxB3qoRV3OxMXclpCa9pd4ks7FB1FouRkU=;
+        b=yPjQQj2U7xTQ9uBZ3XKyVaxj+Nh/ZtXety2mSPjwwOAwrNUhiiraAzHZcxzvwtmFmx
+         V9IO2cSrc2aiL7x7myHNxoIh94KrdRtg76OvkLA247IS9dM4JOg3pRCBa50P3mDRtFHq
+         tV0FeAoGEVeVFZ7fR9s30ImuodJDlnCtFdK6nG9CQt2eNPJZeKNMyyrDMQAdMwquHja5
+         ssvdCvbSiPITFC/9hN1Z2fhmESCmA2FMxGm8WXvSKojEh1jK/VVB+ZdAVRyXjRAf7bIl
+         fxPro0JvzeOrc22ActXUnQTL1dihDATGLL2dIWDTeShOr+zxzn7WmMrJ/lkm/ymeZdWP
+         aTXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796905168; x=1797509968;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Bp77UOQqtGxB3qoRV3OxMXclpCa9pd4ks7FB1FouRkU=;
+        b=HOt0ZYY1rXUIUZcBlA/f7L1zUplrLDijC3tR0kzW4gXXT9SIsM149RnfvzHVqrSTct
+         Azye19ggWJcCoAfoiCl7fDnnq24YGd3v51X1C3waDjxyXi/k5LgA5ODjfqqu/KnNoZub
+         U08gkuHuy/Xdl3vcYt8WFtg/CJoQbkeegcwQ43OiJOBDwighbC0er3Ob0EFX+/dYz5Ik
+         N5fTdnpFF8sXm5OjXafsv8t69Q0MSho6n+gFZbXxfulREruHSQz5YanJhEujnVLktn2y
+         NM9BIi/BCuCz9HKdHHor/IcepbxsbJbmX2ilPsufLFzekxtMH2TNFPv3jW++sIEOV1eS
+         qGnQ==
+X-Gm-Message-State: AB4q+uHSiv8uN3P/yt2/QBRFvJJNni9V/rmBB9S3Bbshc3aZ5dW2qm3f
+	BKuDWrYPxy16k3uVMNdQPzbJs1t3e5VWNmrNsVlsgKzDOEgZrinEwqCdOXdUVgJ7lMciUPdrhr2
+	NCEJ+YSpFeoZ7UVLPd2cmsclVoMfJMhG5hx8O
+X-Gm-Gg: AZFdTZeDlw+GvSVKgGK/UZ58F+c1BbSH8pFAM7+XFWkNrOakFDrrO0mtgtu3lPzKOy2
+	NjMUW7VBFVeZ3yojQ1UtalEmsAD4gNHitA8bwJpzdFguY1Y2NtSbHLXaR6WUEQGRzZWZx1pw9R3
+	B2NL7NjL6uMe174bNwN1Xcy/MZj7EeuKW7TaMDZy5cYnn3aqEgygqiizQsCvIY0W4lmOS5PPLtm
+	8UWEKM8doleyNioxkcp5toi+WFBpGE9eFOspcdn/48IU31Q5Vbs8ErZyumN+9aQcDyQQdHu3Ms8
+	aw32T55yBlDmM5VxDHecYYLZ+8G7mRw4AHr/JFjSIj/Tj8xCSX+MtMVGSDdksUtRMNSA06h+sGO
+	liiZgSxCsLnlwq16TblToTEqZsk6oUgT9eM+fiVFyFZXvKsT/HseBmqjkwJEygKDqNCTL5Ygng+
+	cqk85ZcUR/AqIjas6rS3BS2moXEDX2bABanjdviw8EBOQQmhf/QQ==
+X-Received: by 2002:a17:902:d54b:b0:2f0:7e65:bf0b with SMTP id
+ d9443c01a7336-2f42c57175amr65159305ad.24.1796905168153; Thu, 10 Dec 2026
+ 04:19:28 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -72,28 +102,24 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <sashiko-reviews@lists.linux.dev>, <linux-nvme@lists.infradead.org>
-Subject: =?UTF-8?B?UmU6IFtQQVRDSF0gbnZtZXQ6IHJlamVjdCBhbiBvdmVyZmxvd2luZyBTTEJBIGluIHRoZSBiZGV2IEkvTyBjb21tYW5kcw==?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6BACHN4f092648
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Thu, 10 Dec 2026 20:17:32 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B1A985C.001/4jlWtN3DLLz8Xrrn
+MIME-Version: 1.0
+References: <20261210114805.355101-1-phucduc.bui@gmail.com>
+ <20261210114805.355101-4-phucduc.bui@gmail.com> <sashiko-outbox-260966@kernel.org>
+In-Reply-To: <sashiko-outbox-260966@kernel.org>
+From: Bui Duc Phuc <phucduc.bui@gmail.com>
+Date: Thu, 10 Dec 2026 19:19:17 +0700
+X-Gm-Features: Aa3M54r_VEEQrTSijlaAHvZi4HYlSaAkqqvKxbGqD2UgTEpQOEPDGf8L0sYnh24
+Message-ID: <CAABR9nHTJHAQJGsX_FffhkBasPXqFkQiLYaZuk-4bnTu6PVxeA@mail.gmail.com>
+Subject: Re: [PATCH v5 03/10] ASoC: amd: raven: Use devm_pm_runtime_enable()
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-> Should req->error_loc also be set there alongside req->error_slba?
+> [Severity: Medium]
+> Can devm_pm_runtime_enable() leave mmACP_EXTERNAL_INTR_ENB disabled across
+> a re-probe?
 >
-> Does passing a non-zero length on nvmet_check_lba_range() before the
-> zone alignment check change the status for unaligned SLBAs in the last
-> zone?
 
-Both are valid.  I'll drop the ineffective error_slba assignment and
-pass 0 as the length to nvmet_check_lba_range() in the ZNS paths in v2.
-
-Thanks,
-Shao
+Vijendar Mukunda pointed out that this register write is redundant and
+can be dropped,
+so I removed it following his review.
