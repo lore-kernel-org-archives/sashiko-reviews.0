@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796931543;
-	b=38oKFC5XzevfmLIGI03iJX3VwiJZ0IsmR6wata2+kwpTf2xf2yrxRDm4yJ4+OGwTxh81
-	 kJnW8pOQQgZtxEludxaGV0NuEY8aff9Z5z7OX7SlskUDgatAlmpfQrXj/ak90Jki15ic2
-	 6Fus5cWeM2fuTfKqYHnnujrl0hXoFRAWk9cDc6Bd/rwXD+EvSiC3hXXRbv1W3L+Z6zJc2
-	 S5PNd540e9UgLljBRZjuMNHVYWHExp1lR8bl+gygY0rL5frb4X1ZHA6+MZdKnJ/cobmp5
-	 87KM+I9WXIxT9eAQfx8b5+XS1pmYTT8xzhsUYi6cvjnMjVuXVxEU3lUsJkzsJiCNAcg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931543;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=vhgp0nHdj01F7tAF7zMvTjhEbOrMk10sCtHu2RRezOc=;
-	b=1xwQr8lbME3jsBj++br9ATER0TDdoFGDL+d5dpszY+P4tLJHzTvUOy24n7lbMBgJYRx8
-	 Glb9O/DodEUDyNP2irNRwYzHNURJGuTCRBDnHbxXGhOtWkK5SgaiLUurNMWVQE4JEB4AS
-	 4Uv7jPV+VGeqp22BH9Vc/KA9dxf8Q9nfkWBW7dg0jW+0cn+7xhcGlqap50Z7Wcz8bLV85
-	 XKNnlEzv9gb23gRaGjXhfAJg/EVy0jb8ERSvODHqZxugNe/o6EDRi5tr/0GXSIH7VqduE
-	 jwQNIMjtXNFblHrKSEOf1w7g+zgu5suaLgn/Z2q99cbIcEBt8nDYuaiW2qaAZ9iHmSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=DegNNheM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796932791;
+	b=h2hvZqTUUmKChCw+lCNOAYBirrClsCd4+yjhTK0akIAFkD+Z+Y2JLQJOEAUGXPcC3t7W
+	 uBGIJunOaTbI2f7OiEbJ+pHDD5MDGpOvtR+uuNBY/MIthMHRC4usMll7RqmCLKfbMiH7H
+	 E0fjEUZogglMNDEok9WeyA0/iKY6crcGs1rrgrRKAgr0oEWROoF289arRXSvNRwZYj9Db
+	 yY+uV+0VJ21g6OYQT9z5WWM+CaFP4+nbDYDFWxeI/8aL7+OLUnXkqMwDjgUZx2lDlfTJ1
+	 UlxKulizHM1xaO3+DSVtJ+PivSqM1WePNRsgAXi8DQpCy4gmp7KH5PapOSbvKorna9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932791;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8FW3zMeXnsYZOZvW0sriwuEMQBXskXpwF/6uLDKj7pI=;
+	b=aK61wMI8ZiIOBuozAsuskZ126BtNf6Jif4TYc6j1Ra5bVXjqiyXg5V+eX6B/sAeY4Ogw
+	 rQ3Eu5vIgQeVAQ+SpXVjc1xL02XIjZRGhw/trvx6qNrEGtmbtju43JJVXOUjbBHZXRDXh
+	 1tjTCLfv3vEk6/2gg5oYUkfpyF3wmhRFaIeyBC1CcFyYAKLo25UnuOmYhYsZdvfISwsWg
+	 BBmO17b2upRwWHAwGJ6uxF4RLsEMY+aROYl/+7SU28jIqxpmLIvmUc/8UkViPNPbr1IsR
+	 qg7yRODzzampjy3deGzS4l7kv8RHdvmn/5cvuv95RdYmjQ63ixHe3reZhr//8w69Drw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hk5cyj5L;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4472C606A32D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 19:39:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4472C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 724F6606A68E
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 19:59:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=DegNNheM
-ARC-Seal: i=1; a=rsa-sha256; t=1796931539; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=A8qWRKvfsAE7CeO9ZKSmXUgDYp1Ch7FaLKfAcKOD1p74txDRG+lelaGtgtVMN0OBjCa23g8I3E4mWanGRllq0Q5EBq+AyDCHuPi2UBcRPpUO9hVDiVPJ5CrHlR+jMPKnusnPFcoyueBG15rxTXHepOz5qiSINF+W4DMy/s6B9ac=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796931539; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=vhgp0nHdj01F7tAF7zMvTjhEbOrMk10sCtHu2RRezOc=; 
-	b=XLLW5LGM6uLL5XJc6aax8EakNIAuioV5g0KTJkmZe8rDoIibmwYd+2KE0hn6uDn22cbvJmZkITwynzyqnI/0lvsosh54u+OV3XQEQfugaZWWnOVyPbAgUaWG3X96Uij1UJEbu355ILvSw8Je/6BKjDy/oYpmh7nchIJaRdmwX8o=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=DegNNheM/yA/GVZn9D5+xwbbr6X7mYNtc07fKm7Zpw2FJLnE/PLPgjqUjChSTO81vq6Yr4QWJxtR8FfHFoH1IMUfwaou3ft3ZPFo6RfNc4q6MVioPfhFH16ooEAcanNwbpRzngPcFpuJp5Qhw4MD2SUv0RzNDIxvRUWx+LDGxoshWMhmYjXqRwrqNAB13P2qHT94i4m3Bk95thC+WcP84cJea6u4EEdTq4kOXHL2aavXW0M5D6bo++Hbi5Cr+BDTqZ9c5qTgGR2OqT7ll4jFvT5r49k2jLblmE9QLKWjlvp8w4FxKPsADR6YKC0UG5cvEAEWyKfWgRnQ7fWuV1AxLg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=vhgp0nHdj01F7tAF7zMvTjhEbOrMk10sCtHu2RRezOc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796931537134720.8223015611047;
-	Thu, 10 Dec 2026 11:38:57 -0800 (PST)
-Message-ID: <cc0ebc21083dd340cc0e17d61f9533a8d237e183.camel@rong.moe>
-Subject: Re: [PATCH v8 12/15] HID: haptic: Decouple from hid-multitouch and
- support other devices
-From: Rong Zhang <i@rong.moe>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-In-Reply-To: <sashiko-outbox-261907@kernel.org>
-References: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
-	 <20261211-hid-haptic-kmod-v8-12-5cdd4ade6c42@rong.moe>
-	 <sashiko-outbox-261907@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 11 Dec 2026 03:33:53 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hk5cyj5L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABCB1F00A12
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 19:59:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796932791;
+	bh=8FW3zMeXnsYZOZvW0sriwuEMQBXskXpwF/6uLDKj7pI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=hk5cyj5LMpqaU3ldLHfhMZDQFuHFQSydksp/muardf3jKMm9aZhkhWuUO4b57gR1Z
+	 9wXtVKc0CtapfFJChKDdfVa7DbNUEw0CbvWFGy8JmYaqHg+Afj2TOAbGAjJdjTXKr4
+	 xsm9xiO9FX4OcXAIvJE2lm8mZaqt9lg8Tu34uWqoodCFCs954z2ZyJ5bA+9Yezof55
+	 WG1I2HpAFTybMcuGbtWB2sPIPMLKCrqTdmvabBFJ37QmpDsJM0NIXaUrX/ubUtzktg
+	 vzv4wFaFhLNuGLBFPIHA0uUkqeVym1I6I3Qci+TE0OTkCqXpTd/Q8PN8ZVSzZ61M1G
+	 IpasdTp4Gw5zw==
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c55ae474103so33505166b.3
+        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 11:59:51 -0800 (PST)
+X-Gm-Message-State: AB4q+uEAhud783ZPIgNX6PO7W6JOauVd7jePQ0xE2Z87TnknBLfu0MXI
+	+utLfr4INSgF86jkgMWQ0du9DGJ2NYlJ2oM39qghoLWiLNZNCDcsA0QgBjfoUeyreQzUVW6/zZS
+	V1RVNzc/XQBWFkgfpP7vWsk1d/wn5z7w=
+X-Received: by 2002:a17:907:9490:b0:c49:c76f:dad4 with SMTP id
+ a640c23a62f3a-c55d11a6cbdmr22187766b.31.1796932790013; Thu, 10 Dec 2026
+ 11:59:50 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -69,140 +58,92 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+References: <20261209194716.661271-1-yosry@kernel.org> <sashiko-outbox-261954@kernel.org>
+In-Reply-To: <sashiko-outbox-261954@kernel.org>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Thu, 10 Dec 2026 11:59:37 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOMRbeeAkjNZrg5P2fPTwSBvmRm9Am-rvWcijjY_wWasw@mail.gmail.com>
+X-Gm-Features: Aa3M54ourn1A03N1amiL7haWQJuD7tr3mDdcq7OnYr3jJHvcG-GKMRVZNczGeJA
+Message-ID: <CAO9r8zOMRbeeAkjNZrg5P2fPTwSBvmRm9Am-rvWcijjY_wWasw@mail.gmail.com>
+Subject: Re: [PATCH] mm: zswap: avoid OOM kills during zswap writeback
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Nhat Pham <nphamcs@gmail.com>, David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, 
+	Chris Mason <mason@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi All,
-
-On Thu, 2026-12-10 at 19:18 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] HID: haptic: hid_haptic_check_prerequisites() only checks
->   first report in hi
-> - [Medium] HID: haptic: hid_haptic_check_prerequisites() ignores
->   HID_QUIRK_MULTI_INPUT
-> - [Medium] HID: haptic: driver-chosen input_dev skips
->   manual_trigger_report app check
+On Thu, Dec 10, 2026 at 11:47=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm: zswap: shrink_memcg_cb() does not propagate -ENOMEM stop
+>   to callers
 > --
->=20
-> commit b21ea4d472c67f208856d17f35c9b4642eacc8d2
-> Author: Rong Zhang <i@rong.moe>
->=20
-> HID: haptic: Decouple from hid-multitouch and support other devices
->=20
-> This commit decouples hid-haptic from hid-multitouch so it can bind to
-> other haptic HID devices by falling back to matching the report
-> application or the first hid_input when no driver selects an input_dev.
->=20
-> Link: https://usb.org/sites/default/files/hutrr63b_-_haptics_page_redline=
-_0.pdf [1]
-> Link: https://learn.microsoft.com/en-us/windows-hardware/design/component=
--guidelines/input-haptics-implementation-guide [2]
-> Link: https://learn.microsoft.com/en-us/windows-hardware/design/component=
--guidelines/haptic-pen-implementation-guide [3]
->=20
-> > diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-> > index 45034a38a6c5f..5d736d9a9c678 100644
-> > --- a/drivers/hid/hid-haptic.c
-> > +++ b/drivers/hid/hid-haptic.c
->=20
+>
+> commit 142d2aca96a5ae0208a82d278bf53fadeec49d8d
+> Author: Yosry Ahmed <yosry@kernel.org>
+>
+> mm: zswap: avoid OOM kills during zswap writeback
+>
+> This commit adds __GFP_NORETRY | __GFP_NOWARN to swap cache folio
+> allocations during zswap writeback and returns LRU_STOP from
+> shrink_memcg_cb() on -ENOMEM to avoid OOM kills and hammering memory
+> cgroups at their limits.
+>
+> > diff --git a/mm/zswap.c b/mm/zswap.c
+> > index 7e580cd9c812d..cbaf928f869af 100644
+> > --- a/mm/zswap.c
+> > +++ b/mm/zswap.c
 > [ ... ]
->=20
-> > @@ -551,14 +552,54 @@ static int hid_haptic_check_prerequisites(struct =
-hid_device *hdev,
-> >  =09    !haptic->manual_trigger_report)
-> >  =09=09return -ENOENT;
-> > =20
-> > -=09if (IS_ERR_OR_NULL(haptic->input_dev))
-> > -=09=09return PTR_ERR(haptic->input_dev) ?: -EXDEV;
-> > -
-> >  =09/* Check the prerequisites only. */
-> >  =09if (!hi)
-> >  =09=09return 1;
-> > =20
-> > -=09if (haptic->input_dev =3D=3D hi->input)
-> > +=09/*
-> > +=09 * Honor the HID driver's choice.
-> > +=09 *
-> > +=09 * If the driver didn't choose an input device or failed its
-> > +=09 * prerequisites check, initialize the haptic device without the
-> > +=09 * integration with the driver.
-> > +=09 */
-> > +=09if (IS_ERR_OR_NULL(haptic->input_dev))
-> > +=09=09haptic->input_dev =3D NULL;
-> > +=09else
-> > +=09=09return haptic->input_dev !=3D hi->input;
->=20
+> > @@ -1259,10 +1265,15 @@ static enum lru_status shrink_memcg_cb(struct l=
+ist_head *item, struct list_lru_o
+> >                * Encountering a page already in swap cache is a sign th=
+at we are shrinking
+> >                * into the warmer region. We should terminate shrinking =
+(if we're in the dynamic
+> >                * shrinker context).
+> > +              *
+> > +              * Also stop hammering if the allocation is failing (e.g.=
+ hit
+> > +              * memcg limit).
+> >                */
+> >               if (writeback_result =3D=3D -EEXIST && ctl->encountered_p=
+age_in_swapcache) {
+> >                       ret =3D LRU_STOP;
+> >                       *ctl->encountered_page_in_swapcache =3D true;
+> > +             } else if (writeback_result =3D=3D -ENOMEM) {
+> > +                     ret =3D LRU_STOP;
+> >               }
+> >       } else {
+> >               zswap_written_back_pages++;
+>
 > [Severity: Medium]
-> Can hid-multitouch hijack haptic->input_dev when the haptic controller
-> belongs to a different application on a composite device?
->=20
-> On a device with a force-sensing touchpad and a haptic stylus under
-> HID_DG_PEN, hidinput_connect() maps input reports before output reports.
-> mt_touch_input_mapping() -> __hid_haptic_check_pressure_unit() then claim=
-s
-> haptic->input_dev for the touchpad before manual_trigger_report is set.
->=20
-> Because this branch honors haptic->input_dev unconditionally, the stylus
-> FF device gets attached to the touchpad with INPUT_PROP_PRESSUREPAD set,
-> leaving the stylus without haptic feedback.
->=20
-> Checking that the haptic reports belong to HID_DG_TOUCHPAD or
-> HID_HP_SIMPLECONTROLLER before letting hid-multitouch claim
-> haptic->input_dev would prevent this.
+> Does returning LRU_STOP here stop shrink_memcg() and zswap_shrinker_scan(=
+)
+> from continuing to hammer an at-limit memcg?
+>
+> LRU_STOP only ends the current single-node list_lru walk, and unlike
+> -EEXIST nothing is recorded in struct zswap_shrink_ctl.  In shrink_memcg(=
+),
+> the for_each_node_state(nid, N_NORMAL_MEMORY) loop keeps walking every
+> remaining NUMA node of the same memcg before swap_write_submit() runs.
+>
+> Because memory.max is cgroup-wide, each subsequent node with unreferenced
+> entries immediately hits the same -ENOMEM in try_charge_memcg(), repeatin=
+g
+> two direct-reclaim passes and a drain_all_stock() scan per node.
+>
+> In zswap_shrinker_scan(), if -ENOMEM occurs mid-batch after at least one
+> entry succeeded, shrink_ret is returned instead of SHRINK_STOP, so
+> do_shrink_slab() immediately invokes another batch on the same full memcg=
+.
+>
+> Recording an enomem flag in struct zswap_shrink_ctl would let
+> shrink_memcg() break out of its node loop and zswap_shrinker_scan() retur=
+n
+> SHRINK_STOP consistently with encountered_page_in_swapcache.
 
-Sigh, Sashiko keeps meeting trouble halfway. I'm really fed up with the
-egalax quirk.
-
->=20
-> [ ... ]
->=20
-> > +=09if (haptic->manual_trigger_report->application !=3D HID_HP_SIMPLECO=
-NTROLLER &&
-> > +=09    (hdev->quirks & HID_QUIRK_INPUT_PER_APP) && hdev->maxapplicatio=
-n > 1) {
->=20
-> [Severity: Medium]
-> Should this condition also check HID_QUIRK_MULTI_INPUT?
->=20
-> hidinput_connect() also creates separate hid_input devices per report ID
-> when HID_QUIRK_MULTI_INPUT is set, and drivers such as hid-multitouch
-> (with MT_QUIRK_FORCE_MULTI_INPUT) clear HID_QUIRK_INPUT_PER_APP while
-> setting HID_QUIRK_MULTI_INPUT.
->=20
-> On those multi-application devices, this falls through to list_is_first()
-> and attaches a Collection Logical haptic actuator to the first, unrelated
-> input device instead of the one matching manual_trigger_report->applicati=
-on.
->=20
-> > +=09=09struct hid_report *report =3D
-> > +=09=09=09list_first_entry(&hi->reports, struct hid_report, hidinput_li=
-st);
-> > +
-> > +=09=09/*
-> > +=09=09 * Some drivers manipulate hi->application and could potentially
-> > +=09=09 * cause double input devices for the same CA. If this is the
-> > +=09=09 * case, the second one usually has nothing to do with the
-> > +=09=09 * driver's input, so choose the first one instead by matching
-> > +=09=09 * the original application usage from the report.
-> > +=09=09 */
-> > +=09=09if (report->application =3D=3D haptic->manual_trigger_report->ap=
-plication)
-> > +=09=09=09return 0;
->=20
-> [Severity: Medium]
-> Does checking only list_first_entry(&hi->reports, ...) miss haptic
-> controllers in applications that are merged into another hid_input?
->=20
-> hidinput_match_application() appends HID_GD_SYSTEM_CONTROL and
-> HID_CP_CONSUMER_CONTROL reports onto an existing HID_GD_KEYBOARD
-> hid_input, behind its first report.  A Collection Logical haptic
-> controller there will never match here, so FF is never initialized.
->=20
-> Iterating over hi->reports with list_for_each_entry() to match
-> report->application would handle merged applications as well.
-
-Well, this makes sense.
-
-Thanks,
-Rong
+I think that's fine, this is not intended to be a hard stop. If it
+causes problems in practice we can revisit, but I don't think the
+complexity is warranted at this point.
