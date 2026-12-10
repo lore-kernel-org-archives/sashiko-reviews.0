@@ -1,128 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796879589;
-	b=2Kt1udcTVCFI/n6NoZ9UxWJWaRMSZnP0YGokK+MyzNu6Q8nuwxp1VsWQ+yCEOw7nSOht
-	 mXPRu/sbLKmqTI7D6hZjp5ovTDkI+scFzbxA4lTd9uaUri9MnoIECHX5IvFoObhkPw3pI
-	 oXbqEB97kCW0taaY5vtNrztAy/USZlk8jBE4Yd2cVSP3Z/lO1K2hXI5g7T8NbslAJqVPQ
-	 G5i0QjsnXwB8kt1EJr3HRiEomPmzN9+NIZ9UFBdXWD+ar7AS9Xc/WtAucSuip7opVhya+
-	 zzQKvcq24/eJrJDxbDKOCKWyWgS/zGQkki9ALH3VD2fdRs9D+uG4jeZ4JlAUzoUMOEw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796879589;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=2iHibn4lmY9IwrJVL/94ST/Sapz9feNTOkuzu9wW3pM=;
-	b=GULfgz8tihDoaB/rBeTrcDpJrxgMRmj/Me+nkSE9OWVvFufJ9Ci3uo7Lb+L0Fx1EUjKz
-	 Wbe3gpnSQgTHFXJeHuf76tdOGDPepqgdsQ3n2ELiIUNG0zl4Ha7ekBhQcB4Bz2eq7OmL1
-	 kWY+/f1gnu+7amJYBLL9BChslT+QhyUTEdSH8FfrWkjUVxgMKLQIzRD6KH2R6U+JCtZQ6
-	 y+NqF47HutGGPjtGAZMhFSTd9105vJ7IhzaUlAG4rm0TnuixOmFOcx3B4IFetZMVNnnoj
-	 kVgDpMQmR9PCMxd3M2cvu3G0h58Rutvfk1lcCKdtOw2h96DUeY9Kxz+Xakmm4cIB7kg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B21Wlepw;
-	arc=fail smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796881436;
+	b=oY3FIh/kMwmBYlkjrq48qVKbtia4XAJi9cowiYxqpuJMH9S8jU77L1KhnJNhoMT63DGM
+	 AxAUVcaKqs9z2Xzl1nFRnRnH7r/v+/s3mDmRkKoZ86hKxoyLyL+UUuZ7zvLQZsCneD4iw
+	 Rwh7F63l1Dmk49NzPx77fMmGaat7wE96b9jRCuJpjbi8fOQt+FOiOGoWcThCIfUpM7CHO
+	 7VltyBwrV36fatr8cfBiggOHIk0Ivi1tlWowf7Ai6qqKqsIo9ikc7c1yKwWzHgdpJ2YjG
+	 cs1iVui0dARlTLTN8GajGDJCuOfXVPXWOY7HVSd787BpWYIs4jtyoKo/CWNyFlvHd7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796881436;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=wOSlbAfIZxUTFoAeq53uAuFqh5L6/4SotO5JE1vD3Oo=;
+	b=1xh5XGVAITHAXUwBep2cJszVdSlVXy5FzrTC57Nfo06YUY0mtMBJ7xCuRH/Eq3LzR6jv
+	 UBm3TNB+WfmHUZJGOnya7yvetfuCcExkk5dguZBhMkQtOgClmCE/7WdlLIsdkvSFUnOJq
+	 F65csWSM32yn6yQTPz6n3xb7bNQOMkx7xQw66vYr+r1N8Qk/zSl5DQpH7bIUWE3s9w0NE
+	 uoGZaKG3NfkHn6O8Kh9pSthAz53LklGW4DUrsZX30qcaSU8YxbyLtOoe1Al+AMphlUwbH
+	 wuAUCxlXHs+jQte9vL7dIw7X9NLjxTsxiL+bQjuGxkmxV5dTsfk4hCBsw0AIUG+qWkw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="h7F/HG+i";
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01E9F606A31A
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 05:13:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01E9F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A59606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 05:43:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6A59606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=B21Wlepw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796879588; x=1828415588;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=2iHibn4lmY9IwrJVL/94ST/Sapz9feNTOkuzu9wW3pM=;
-  b=B21WlepwuQonTUgTeL1LiAE6yvsXA9wv/s+IB8SUhu4umkB1UtJj43ZW
-   jkD0wPdaTk3tOjjB9l+w32JleEsoP8ilK96FcWISEi0K7vSbPNnSa4jAf
-   9hYUsaNMIwBli8T4B5CHBNYto6apBkVYvrLChnNM2K0RzZX9bAB1COgIs
-   Az/rcAWJXurqEVSFniAvtXWH/vylFU4XHThfhB1fKpf2rFKvRLpcwCc2S
-   m2e3AwDTFLotEj0mGXelJs1bbboDEfzKkrKMfO6lqNygzOP1i9C+Edajs
-   vD9uZzYl5faJrQIpWOMBPrYMZPy9XULQdOoJOPEUssAxLNjy+AXPt6//+
-   g==;
-X-CSE-ConnectionGUID: YzovxHYdTtiz/bsxlZNjfQ==
-X-CSE-MsgGUID: JFqMDvwVSmWCs5H/ZlQq5w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5737507"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5737507"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 21:13:05 -0800
-X-CSE-ConnectionGUID: Spwjmhn5QJq2oTZePIAQsg==
-X-CSE-MsgGUID: 484iablgRESrwVELqljdew==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15500224"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 21:13:04 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 21:13:04 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 21:13:04 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.24)
- by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 9 Dec 2026 21:13:02 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Q742ac5lbayWZ8X2sLonixjgj2ab5BOmtGcksnbXF548xbov+2Ih4oEvchjg+L08C29rm6B31RWlJPUxmNOqajc6LnT3Mvv4E0ofe6a4UmWFOnxKlvt6+qcZpIUSExeAlfvBROe0S91Rv0nfuGzcm/f5/AL+69Dqg1Isw+D5+coZgx846x550wDSv2asR+n16JCJdT2KMgy3SBNFawgT6KrfcsNk3ve84vtNu1dn0A8BTi7+fZElEnZ/f1XpNggPD1kyhjnKVX3xJnuGTSMAoL0SG/dwS40Av8g7wrbh8SA7d5tqpi8qHT6Z8XnlpQ60zKHnZo2wj5J/0H8vqpTgWQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eJdu/FhXjLJ/kkHD6UibSo8uS0PW/QYBSTls4HgVqQE=;
- b=OCVN9jcpJ4Uwvhwl4wKP4V+0O29UwLW1qArM9tSbozrDD1cCQm6SM7sEhlbTRPtxDKcCT9E38IDCuCuBYe1eXAtdYXC/9+D9Bw5zWwY7FjNzpRsxNaL/8vvf3a0RpKLInOx8EhJjKfn4JTVVPYTvov1UiHFM4WpW24+N0dGGCp1ucP6CrIOzduj/2mcctZGNmnWZs4hIvHVgi5eRTfafgjpojAbxc5L8ER7RsyVP9TtP0i+93DuOPQXFOX5qotkaDSJrI9KGpwu3W6M1g9rvv/GsxPaJF5qz8Z+d2Tq4CvV1KVnh79oJGwzukLG9fk8VpW3DqM4tLfSbN8soDLa0XA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
- by SA2PR11MB5145.namprd11.prod.outlook.com (2603:10b6:806:113::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.11; Thu, 10 Dec
- 2026 05:12:59 +0000
-Received: from CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
- ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 05:12:58 +0000
-Date: Wed, 9 Dec 2026 21:12:56 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <intel-xe@lists.freedesktop.org>
-Subject: Re: [PATCH] drm/xe: Expose realtime exec queue priority to user space
-Message-ID: <axo02ApE4OGBSR4Z@gsse-cloud1.jf.intel.com>
-References: <20261210045107.556129-1-matthew.brost@intel.com>
- <sashiko-outbox-260219@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-260219@kernel.org>
-X-ClientProxiedBy: MW4PR04CA0363.namprd04.prod.outlook.com
- (2603:10b6:303:81::8) To CO1PR11MB4787.namprd11.prod.outlook.com
- (2603:10b6:303:95::23)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=h7F/HG+i
+Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	by cmsmtp with ESMTPS
+	id bKcyxb5tYyb4YbWwdxAljs; Thu, 10 Dec 2026 05:43:55 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id bWwcxgjA44QrnbWwcxf5GH; Thu, 10 Dec 2026 05:43:55 +0000
+X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b1a3c1b
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
+ a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=HzUCiqf4J5_GtvMh8O4A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10 a=nlm17XC03S6CtCLSeiRr:22
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=wOSlbAfIZxUTFoAeq53uAuFqh5L6/4SotO5JE1vD3Oo=; b=h7F/HG+iXkuj
+	60NplAonXtoczhCekEA6s4u+DYL0vBlnY3EuX0oBvp1P56YYbgN4DAgSiXkMVkf4dclPDD9Glw/3l
+	m3ixuC2d+WVR9RjQtKh4M97rg86Az36icGG49ka8ZVFISZkgzao65dS/HfwOkq98sLT/MIxEDg5+g
+	c8ho2fJaBOQ/amyQ7tGjWnhWbohrPjYPbhR+owQnEzsd2y8eIudVouH8JvYjN94+Kp4EjE+AexabJ
+	9PS4QYNz0WSTCpIp2+38Ucz8OVER2NUUSjEHeo1l4peHabspEGqc331AsD0+O5BrV8DhiHsqrWxFg
+	VEEw5MdXuEt67gs22HjuHA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:44168)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xbWwc-00000002FQ2-1SB3;
+	Thu, 10 Dec 2026 11:13:54 +0530
+Message-ID: <98d00949-8090-46f7-bf0b-a2adeb1318bb@roeck-us.net>
+Date: Wed, 9 Dec 2026 21:43:53 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -132,132 +77,212 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|SA2PR11MB5145:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7348262a-ee49-440a-2076-08df567c416f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|22082099003|18002099003|10067099003|261009223027099003|261102123227099003|261021135927099003|261021121427099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|4143699003|56012099006|5023799004|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: zCDC8VwnYoUtDnPUL3yZ+iJra5X1i21L9CCZJ6rQg4A4924s181EgJCdsI7dRs8Q/1YB39lUJY0rbej2vYlwM5oLa4Ck+/OQUCKNctmOVvX/ZqzFzVaLeItYryMcplDy0DoE1QNkAoz6+vrjuVn4IqHuwa/YpDs8TOFf4Saa6wyF2ia+JZ9liYAwRCrZKh1dDPBeBP4Q+qNmf4i5ZhrkC2yPlPhtGZ7DtzstLWHVwJYlqJ+e6TeiEtqFmwrx1NqQUjx23D853Bd85Cn/tBQpwWpmPk1KBIB/Gw0c4RRWQEXjrNM8ZKDV036N0z/rBvK9DlY79wIMdvfmQZy8YVK8VHXHaL5LK8YEFwdjQeTwzoracZ7aUM8derf0cfXS/kbmlUfVw9wG3uH0Mme+93WY2raDmchaNEldf+DBNoxLDWCWLYZkGI/u3Y2ttoif5pVBVZ8M1u1iXyd4PsbAc5S7LBYTemW3Hnup3afr02rg8Cuc5nMEPZRdJAfk1mRpBfP8azW4gpujigoF9fzbUkxDO/nDzcdxXcD6uSW8i4JCf9jsqZU+EDOAMWNyHN9fNZ/JK0OGk/TdZUYgZS+JBZh9OO69Va9NPC4XUY1t5WGPLvU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261009223027099003)(261102123227099003)(261021135927099003)(261021121427099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(4143699003)(56012099006)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?tzoUcOLhGSn/KniAdqUuoJjj2lBUcS2/lLg4lOmOwgTrMla/PdbkwPp3qh?=
- =?iso-8859-1?Q?DKA9Wr8tqvGtsm5/XuiY+pvzrqb4a/rcn7xFyHPT3QHk5HVEDSFI8TB84d?=
- =?iso-8859-1?Q?lZaQRFzQDDv2DMfLo63OLypKQJuOXupVPH90h7pBiDXCtbNbxWaGEXSPcL?=
- =?iso-8859-1?Q?tIni+0bh1CjWdkvczZbTEKqfZAIEF0i5Pbb4gNVI2JS8xKv4kWmv8nuLWD?=
- =?iso-8859-1?Q?TpZHWVAb/7KP1/Ogv3DFG4Lqq6UzEu4vApgwFO6AMxOPgiOCpf8ilrmF8w?=
- =?iso-8859-1?Q?yz3l58OunKPZNPS5RzdPsK7OVuz4XOmw8vxJx0i/NjLtl5FmhfcAli5YVK?=
- =?iso-8859-1?Q?kp34n8mNopK8vSDAQiHM56SHh+oK6BCIUOY+s3nyvGpsGqDPL3LcLhcD/5?=
- =?iso-8859-1?Q?DoD61D49iOGjGPtSSXo/ufH7OfivanVjv7L28L9U8Al4oaK0nb/qPGcpAn?=
- =?iso-8859-1?Q?akLWCA51UK6e2PEVMPTPyqm5/iFuspMkjtVGJi1a8fga6G4BQeWl91IHBH?=
- =?iso-8859-1?Q?FECgMR854IamnuWtvA4OM6YgsEVJfBU9eDiUOsGPH2d+8i7XL9dyrnBm9K?=
- =?iso-8859-1?Q?a5g3Pd5pEOXhcsNs5GmuEsNpUY7CylyhKBu0j2iZeFcPYkt4YbrtX3H75x?=
- =?iso-8859-1?Q?WCRay/OxFMY371UFRovatKpIstHKeHckMbZewjlrlVeWphepy5Fl+K3cSE?=
- =?iso-8859-1?Q?jreq320tfLnYvJY+GOBZnfT7Cahnt/iKB1+pO8/AmvY8y1M7/Mlvav33sB?=
- =?iso-8859-1?Q?+Uhq4litZtTgCAXWB1zI5vs1vDgm4GWfPEQQsBc6SbK/Exm6Z0RAgJdjIQ?=
- =?iso-8859-1?Q?G/Ob74lLxHzKmbNemMFH3If1ypTsZFJF1d/8L0l/XXn/K/dotFUtbGdETp?=
- =?iso-8859-1?Q?LgGAOZE7kphjekFChjGWbDg0suRHRj9O78lun1/pyE3GNQFXznHgaCLItL?=
- =?iso-8859-1?Q?FWd7XNo5BXx+BBVj0qJQ/7yI37XUO/Mj/ahXG+/sSmMk8B2aeTdFaxC8iM?=
- =?iso-8859-1?Q?cuX5B3385L3ECBy0xSqVPwgULsmC2Unh3c0sgVn4yKHpKetogZU6KwTnJ6?=
- =?iso-8859-1?Q?JEf2UPow4BXPMti9P3vvoXWcuk11bnjOF7gGDCsk1F4qlAtYN+8v6Vc02u?=
- =?iso-8859-1?Q?pNQeYz6ZgdmVFK2YZbssuwnGPGV+7rG3q2OAlJGMmQhwzSlkRJ+erEftcc?=
- =?iso-8859-1?Q?NdddY/LgN1SCQQ0fOJ3R0vhmo0OTGgHkpZpFr4VGXE2RwTrxTqfrFf7R6f?=
- =?iso-8859-1?Q?Nrtd/zO36+HBMAwtaS3hre0E5tSaivbv8v0V/P6TvfUUXao+HfHr5tNxVF?=
- =?iso-8859-1?Q?+9OOVlwfxtsXhzH18mp+tN9J6SZbD2niG0+m2+/PrpqAfJzRNmBQWkuqfd?=
- =?iso-8859-1?Q?IohocAZIq77pZJL5chEDF052lVWlzJNlVpRH4ZKGATR4hcT2B00GTuZ9Y0?=
- =?iso-8859-1?Q?FnyvTT53PI3V+RjH/aFSfG7XHw7VSHNHmIPwqxPr8nydHcOpg8s3Mbex06?=
- =?iso-8859-1?Q?oJTbZWPzhesjCk1y7lPM1EOtN/fuK4EBSoctaT+1GgiqPjTtT9RZl6il2G?=
- =?iso-8859-1?Q?IgmnPR57TzHe63BYHkUbFsZzbjHSxMbA4bUiWMf4vrkffh7QebNumhOdvD?=
- =?iso-8859-1?Q?HHiq8JSEjEH8ZF7VN+TX+TCKxRl3TzAcvcuRU/nNbvAobPMsEvYT6e6omx?=
- =?iso-8859-1?Q?orheqfkEmMyO5Mrv2X6CahPllv6wGCTunD1Y8pxwwtyDU2NZFBCp5P7NJM?=
- =?iso-8859-1?Q?DtTE7Xc7eDSlU/Q/VL0T8/eCBzcl9ZyFYlHhhmO7ydpqSUfWjr4DtRMkPD?=
- =?iso-8859-1?Q?hqJQCR6s7MeyDhh18s9dx9SlJpd2GrY=3D?=
-X-Exchange-RoutingPolicyChecked: Z1wMKRfFMviJAevOefyXp2mfzXQscRUqY7vgRLsZbNAfwKMrgJkG8Mb5dBNTjWRSQTJytTRgu7BmM7zCACV+N6MW1zbQEw5k5u8NvFbTyx4kcTJSmtnqSeFKJK5Ap0tgKTHBPUxBchNJg+k70TRoE2NV+fMw9NC1tDPlVUaVbIu9cnXR3We3h6WO63DL+U1VNqEQMg7iIJbEJdcddY1jkkMU5r8F7gBsHR0VegHN9WCCbsjpdzxcBhBSRlQfv7C6qzH2mPCtRncPs+LUZTYsfgRBLJ4jG1RnHDZFwgAiJW07eWL67OI4ZgRvauMBPEgDYFlPWGrhhr3VjZC3fLc+pg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7348262a-ee49-440a-2076-08df567c416f
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 05:12:58.4803
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: sIftMfcx1Xb+gLvR55hwrztqBCvpTKYjU+JZlbaKtbTqUYKVK45ItlwODGZp/M/cGwKXR8qDd+Nh6bmJDYaFcQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA2PR11MB5145
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] watchdog: ath79_wdt: convert to the watchdog core
+To: Rosen Penev <rosenp@gmail.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-watchdog@vger.kernel.org
+References: <20261210032653.175241-1-rosenp@gmail.com>
+ <20261210032653.175241-3-rosenp@gmail.com> <sashiko-outbox-260113@kernel.org>
+ <51e89cd8-7aa8-4e6a-8470-c92786447a73@roeck-us.net>
+ <CAKxU2N8wMGQxKo+KBU1MBpHhga9+t9wr5u6ab1y_5CO4tfRKUw@mail.gmail.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <CAKxU2N8wMGQxKo+KBU1MBpHhga9+t9wr5u6ab1y_5CO4tfRKUw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xbWwc-00000002FQ2-1SB3
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:44168
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfJIC1yqvqKgkjE1pjDZEvdhuRmCE/rlyyj3wrML8XDyqLS1EyZKV2lyJFnljF5SWoEcVtF37WW2tbwmixLcKvzqSONQjzAM4c+XUlD1uQtbkNDqGaXU2
+ k5YYS372o3na0M9eStWMauxlsPNzNbvU1m5Vn0wJXA0HhT4+gaAYeDdBclysF/PeBFyRxLUNt4GGPntOMzXeWL8XDMlnW7xGbbSoxJ8aw9FTcBBs2RrSKFAf
 
-On Thu, Dec 10, 2026 at 05:05:40AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] drm/xe: GuC blitter page-fault deadlock on pre-NVL USM realtime
->   copy queues
-> --
+On 12/9/26 20:29, Rosen Penev wrote:
+> On Wed, Dec 9, 2026 at 8:26â€¯PM Guenter Roeck <linux@roeck-us.net> wrote:
+>>
+>> On 12/9/26 19:52, sashiko-bot@kernel.org wrote:
+>>> Thank you for your contribution! Sashiko AI review found 2 potential
+>>> issues to consider:
+>>> - [Medium] watchdog: ath79_wdt_probe() unconditionally pings
+>>>     boot-enabled watchdog
+>>> - [Low] watchdog: redundant ath79_wdt_set_timeout() skips pretimeout
+>>>     invalidation
+>>> --
+>>>
+>>> commit c8ead65afb6cff991d31de86d5d70924e415be0b
+>>> Author: Rosen Penev <rosenp@gmail.com>
+>>>
+>>> watchdog: ath79_wdt: convert to the watchdog core
+>>>
+>>> This commit converts the ath79_wdt driver from a standalone miscdevice with
+>>> global state to the watchdog core framework with per-device state.
+>>>
+>>>> diff --git a/drivers/watchdog/ath79_wdt.c b/drivers/watchdog/ath79_wdt.c
+>>>> index 3c04fcd96beb8..4c73d32bf3b3e 100644
+>>>> --- a/drivers/watchdog/ath79_wdt.c
+>>>> +++ b/drivers/watchdog/ath79_wdt.c
+>>>
+>>> [ ... ]
+>>>
+>>>> +static int ath79_wdt_set_timeout(struct watchdog_device *wdd,
+>>>> +                             unsigned int new_timeout)
+>>>>    {
+>>>> -    if (len) {
+>>>> -            if (!nowayout) {
+>>>> -                    size_t i;
+>>>> -
+>>>> -                    clear_bit(WDT_FLAGS_EXPECT_CLOSE, &wdt_flags);
+>>>> -
+>>>> -                    for (i = 0; i != len; i++) {
+>>>> -                            char c;
+>>>> -
+>>>> -                            if (get_user(c, data + i))
+>>>> -                                    return -EFAULT;
+>>>> +    wdd->timeout = new_timeout;
+>>>>
+>>>> -                            if (c == 'V')
+>>>> -                                    set_bit(WDT_FLAGS_EXPECT_CLOSE,
+>>>> -                                            &wdt_flags);
+>>>> -                    }
+>>>> -            }
+>>>> -
+>>>> -            ath79_wdt_keepalive();
+>>>> -    }
+>>>> -
+>>>> -    return len;
+>>>> +    return ath79_wdt_ping(wdd);
+>>>>    }
+>>>
+>>> [ ... ]
+>>>
+>>>> +static const struct watchdog_ops ath79_wdt_ops = {
+>>>>       .owner          = THIS_MODULE,
+>>>> -    .write          = ath79_wdt_write,
+>>>> -    .unlocked_ioctl = ath79_wdt_ioctl,
+>>>> -    .compat_ioctl   = compat_ptr_ioctl,
+>>>> -    .open           = ath79_wdt_open,
+>>>> -    .release        = ath79_wdt_release,
+>>>> -};
+>>>> -
+>>>> -static struct miscdevice ath79_wdt_miscdev = {
+>>>> -    .minor = WATCHDOG_MINOR,
+>>>> -    .name = "watchdog",
+>>>> -    .fops = &ath79_wdt_fops,
+>>>> +    .start          = ath79_wdt_start,
+>>>> +    .stop           = ath79_wdt_stop,
+>>>> +    .ping           = ath79_wdt_ping,
+>>>> +    .set_timeout    = ath79_wdt_set_timeout,
+>>>>    };
+>>>
+>>> [Severity: Low]
+>>> Does ath79_wdt_ops need a .set_timeout callback?
+>>>
+>>> When wdd->ops->set_timeout is set, watchdog_set_timeout() skips clearing
+>>> wdd->pretimeout when wdd->pretimeout >= wdd->timeout.  Under
+>>> CONFIG_WATCHDOG_HRTIMER_PRETIMEOUT, lowering the timeout leaves a stale
+>>> pretimeout in UAPI reads and silently re-arms it if timeout is raised.
+>>>
+>>> WDIOC_SETTIMEOUT also calls watchdog_ping() immediately afterward, so
+>>> this duplicates the WDOG_REG_TIMER write.  Omitting .set_timeout while
+>>> keeping WDIOF_SETTIMEOUT lets the core update wdd->timeout, clear
+>>> out-of-range pretimeouts, and ping once.
+>>>
+>>
+>> Correct.
+> Removed.
+>>
+>>> [ ... ]
+>>>
+>>>> +    if ((ctrl & WDOG_CTRL_ACTION_MASK) == WDOG_CTRL_ACTION_FCR) {
+>>>> +            /* reload the timer with our timeout and let the core ping it */
+>>>> +            ath79_wdt_ping(&wdt->wdd);
+>>>> +            set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
+>>>>       }
+>>>
+>>> [Severity: Medium]
+>>> Should ath79_wdt_probe() skip calling ath79_wdt_ping() here?
+>>>
+>>> With CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED=n or
+>>> watchdog.handle_boot_enabled=0, this overwrites the bootloader's
+>>> WDOG_REG_TIMER countdown with the 15 s default.  If the bootloader armed
+>>> a longer countdown for userspace startup, this can trigger an early reset.
+>>>
+>>> WDOG_REG_TIMER is also modified even if devm_watchdog_register_device()
+>>> later fails.  watchdog_cdev_register() already schedules an immediate
+>>> ping when handle_boot_enabled is set and leaves the timer alone
+>>> otherwise, so setting WDOG_HW_RUNNING without pinging should be enough.
+>>>
+>>
+>> Also correct (unless there is a special reason to keep that, which should
+>> be documented).
+> Removed.
 > 
-> commit 43ad6c9f16d4d8f91e0574590f4b28cfe8e96b61
-> Author: Matthew Brost <matthew.brost@intel.com>
-> 
-> drm/xe: Expose realtime exec queue priority to user space
-> 
-> This commit renames XE_EXEC_QUEUE_PRIORITY_KERNEL to
-> XE_EXEC_QUEUE_PRIORITY_REALTIME and permits CAP_SYS_NICE callers to
-> assign it to user exec queues.
-> 
-> > diff --git a/drivers/gpu/drm/xe/xe_exec_queue.c b/drivers/gpu/drm/xe/xe_exec_queue.c
-> > index b1a8ef66ea474..5fdf560019794 100644
-> > --- a/drivers/gpu/drm/xe/xe_exec_queue.c
-> > +++ b/drivers/gpu/drm/xe/xe_exec_queue.c
-> 
-> [ ... ]
-> 
-> > @@ -784,19 +784,19 @@ struct xe_exec_queue *xe_exec_queue_lookup(struct xe_file *xef, u32 id)
-> >   *
-> >   * Returns the maximum priority level that can be assigned to an exec queues.
-> >   *
-> > - * Return: Maximum priority level (HIGH if CAP_SYS_NICE, NORMAL otherwise)
-> > + * Return: Maximum priority level (REALTIME if CAP_SYS_NICE, NORMAL otherwise)
-> >   */
-> >  enum xe_exec_queue_priority
-> >  xe_exec_queue_device_get_max_priority(struct xe_device *xe)
-> >  {
-> > -	return capable(CAP_SYS_NICE) ? XE_EXEC_QUEUE_PRIORITY_HIGH :
-> > +	return capable(CAP_SYS_NICE) ? XE_EXEC_QUEUE_PRIORITY_REALTIME :
-> >  				       XE_EXEC_QUEUE_PRIORITY_NORMAL;
-> >  }
-> >  
-> >  static int exec_queue_set_priority(struct xe_device *xe, struct xe_exec_queue *q,
-> >  				   u64 value)
-> >  {
-> > -	if (XE_IOCTL_DBG(xe, value > XE_EXEC_QUEUE_PRIORITY_HIGH))
-> > +	if (XE_IOCTL_DBG(xe, value > XE_EXEC_QUEUE_PRIORITY_REALTIME))
-> >  		return -EINVAL;
-> >  
-> >  	if (XE_IOCTL_DBG(xe, value > xe_exec_queue_device_get_max_priority(xe)))
-> 
-> [Severity: High]
-> Can exposing XE_EXEC_QUEUE_PRIORITY_REALTIME to user copy queues reintroduce
-> the GuC blitter page-fault deadlock on pre-NovaLake-S USM platforms?
-> 
-> xe_hwe_to_guc_class() only maps the reserved USM paging engine to
-> GUC_PAGING_CLASS when xe_guc_has_paging_engine() is true (XE_NOVALAKE_S+
-> with GuC >= 70.69.0).  On earlier USM platforms (such as LNL, BMG, PTL,
-> and PVC), tile->migrate->q still shares GUC_BLITTER_CLASS with user copies.
-> 
-> As noted in b4eecedc75c1 ("drm/xe: Fix potential deadlock handling page
-> faults"), GuC halts a class priority queue when its head cannot run.  A
-> CAP_SYS_NICE user copy queue at GUC_CLIENT_PRIORITY_KMD_HIGH shares that
-> queue with tile->migrate->q, so faulting copy jobs can stall fault handling.
-> 
-> Should XE_EXEC_QUEUE_PRIORITY_REALTIME be gated on xe_guc_has_paging_engine()
-> or !xe->info.has_usm?
-> 
+> Will resend in 24 hours (I think that's the policy).
 
-It should be gated on copy class and xe_guc_has_paging_engine or
-!!xe->info.has_usm, thus will be an odd quirk in the uAPI where copy
-engines may or may not actually we allowed to use real time. I think for
-expected use case we really only care about render engines but will
-confirm. We may want to consider expanding our query interface to report
-the max priority per engine class too if this varies.
 
-Matt
+I don't mind if you resend right away. I'd declare the policy for watchdog
+and hwmon to be "24 hours or until after the maintainer replied, whatever
+comes first". Actually, I don't even mind if people send new versions
+immediately after they get Sashiko's feedback - that saves me time,
+because I don't even have to look at that feedback.
 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261210045107.556129-1-matthew.brost@intel.com?part=1
+Thanks,
+Guenter
+
