@@ -1,54 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796877868;
-	b=vUrIflUo2udLdRuznPUsZAbAuug8sqJh2KriXyxTFeFqtnfP3dAlocvnIJGkYZfa3t1O
-	 DiqrrDUb7ad9IfRa/osgE4IgN31OHL5iyOYoL2UNvz3/Vhi7V3aIEKAByim9dK3uoXdR9
-	 d+fp1YhAVaiV4ZoMd4Eg22fw7UFSwJUBzhVoesgkJjMtDvzatnZCvg3iEvDr1lH6wG2IA
-	 yoZf0mOcM0Mn9uHwuIQ/7sF+Dyg5JGX9iyiHrked/9sSudZ4XCJ7G+hB+y19wq3nS6JuO
-	 V2P0oxPTcw/93K1w36+A1bMyCK+SBlFC79pLrmcwqWDyPatOYnpxqZTVZQmXdpQiV7A==
+	t=1796878450;
+	b=TVJq2Q/4uLPRgLUahvhTPvxjjPgFG/Gwo24lV+qHzz9bPJ1OI2xYOjEKpy3XcWFRBXC3
+	 p9T27DoZk1udjGEo314xlLodTgqrjoe9imj+bScPyj9EGM6NPWKMcKH0Eze6q/14ru2ur
+	 hLB06KgcQr2BBCDu0v87sAGptwFqjcUIeEB7CsrNqcTKP+8I658WwQqmggDJOM4La93R0
+	 YijQ+uCoaVRnOCzaPphpAr8FusepFOwZIapOpgLIEec266W+QRmvguduDRPqgbJqLOY2r
+	 13cxDK4uGMubPptD0wlEFZElswbQGYUG+PvT+cxSqRZrnDu09UEEVw87f77VP8mHMkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796877868;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NsTcs6wIJTidcuxe8rsBKBI+YftfwBeJoRbsVtJQN0o=;
-	b=Vgmtfv3Yg5+f+e9+X+W6qIcvkauV/6XyUk+B7G5As/VJWy7n3RGlxpnh4sRDRTUH8LFX
-	 HyyCFZVOeagByrYZ38z3UWr8o55WVA3H4FwrdxL04qJyr7WWfCeIInoX/XqPV6reZEaxG
-	 0Xwzry5jrboP3j1tER9WpGxFA6FSp/+GvxINWB4Krmdzf7ULT3NpF/mNPfpZiFdLFpcKX
-	 JTH8X+ZaAWT4XgabwJDeQvpSNyvKfvWcklq9BAVTxBTKkm0ON5hYsdTs9QWQ6c4g5wMzL
-	 10LHoQ6PXATg6LkczErcMhDnZWIXn4uURuSbMYtMoqfRFkZtguvBFjIN9MunGse1ZVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796878450;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
+	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
+	bh=GIF1lXGxfSHhQ9HYTb2cTeBop/Z9BenXKiWMHX6OaWY=;
+	b=cjsZqTJWwkyWcwg27PSY/KCnr3Gcadgkt6tjSaFHZJyNSjiednLaQcOEIkuqo1UEsuhQ
+	 znLwLNO9c/Ds77JZJxGv4a4GQr5hK+mEtsOwLWlCZ4B1qvP+GMiLPJr3a9KAM3zmeZW4m
+	 f5gQf9xFAQ02TlqihAhBlgoz6XqcdMlOKtVdQO8m32GPJfBd5BO+k1mTdx2sQSzB2Ig7o
+	 KE5r19oAu3Ku4t5tvM5Tby+3PbmHCbVZpM4OFE4fW91jB+QsX0CfBAMh2S5ZkEZvgiyu4
+	 gfddxgB9Ww7GQM6Ws8fs8fePpYd8INFKwJr/Qihhf4Z6e03BNjYqdZaC7TUgaw7FeJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/WbFceF";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vwUK2auJ;
+	arc=none smtp.remote-ip=74.125.227.138
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90030606A31A;
-	Thu, 10 Dec 2026 04:44:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B2B606A32D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 04:54:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9B2B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/WbFceF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E70611F0092B;
-	Thu, 10 Dec 2026 04:44:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796877868;
-	bh=NsTcs6wIJTidcuxe8rsBKBI+YftfwBeJoRbsVtJQN0o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=i/WbFceFSEDcDfKMf+VQO8nZPC7nEFijxFyRt7o9tXJ+rrGsqUHhOzXGb1M7OO90C
-	 wWtqrw7brFhqoEpsfuiWgNXYExjo2xQ/D6J01lI5bzMsf3cjh0ZZenakY4ATCj8hPt
-	 mBkBm+pv1dhwY7AuPGp5j1cgm45KRhI6X/nnr9xaXk5PUF1OI1nbPp+JTiC313jK9E
-	 KoN8B1hhzvRg19pJK/nf+2aX74jn1HR4tXG6DrQNTgV23dq56Anj+C1eNV5ryjcDRi
-	 MxiohnperUGkVKKIJH1fDn90iZGX6jaRcXB4v9cM8rV6EP8gadmMKWZ/Abb5whi4zE
-	 V1OVk0HMUMtkQ==
-Date: Wed, 9 Dec 2026 20:44:26 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: fsverity@lists.linux.dev, linux-ext4@vger.kernel.org,
-	Andrey Albershteyn <aalbersh@kernel.org>,
-	Christoph Hellwig <hch@lst.de>, dsterba@suse.cz, tytso@mit.edu
-Subject: Re: [PATCH] fsverity: Hold inode lock while building the Merkle tree
-Message-ID: <20261210044426.GA2228@sol>
-References: <20261209231745.53819-1-ebiggers@kernel.org>
- <sashiko-outbox-259867@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vwUK2auJ
+Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3b50fdbb269so321636a91.1
+        for <sashiko-reviews@lists.linux.dev>; Wed, 09 Dec 2026 20:54:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796878449; x=1797483249; darn=lists.linux.dev;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=GIF1lXGxfSHhQ9HYTb2cTeBop/Z9BenXKiWMHX6OaWY=;
+        b=vwUK2auJbp0irLH2tyMCjenpbfBASqr9sAnANWWBLlTDUZXZ/OMsw/Rk+5Jat+5eWD
+         sGkrcEXN1KTlICTP/Wkx5HTSOWbFmbiEbNxq0wxXIYoJrw/k1WrDbM0/8SbWuyPylfsP
+         ZNXjia9InYACidNv3ciwEs2WdBZ2uxuIG24bCxBycQOg/BOHR2xkEoKszoGt5vlIb2Qk
+         AO8aHbi/67WeRAKLrsN5SORzBHF4Ciiwy53dPLhfHU0Slus4dpXvvGY8QPfYEsSfBA6z
+         oi1N25FJ9q3B+kCsf2AwJd7Weos6+dlQg+kErQ8M7CRbVTu6Y/n/orRS6dcBeKRpRJfp
+         FE2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796878449; x=1797483249;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GIF1lXGxfSHhQ9HYTb2cTeBop/Z9BenXKiWMHX6OaWY=;
+        b=eDYLxaK9DguHAf6PFXdHl0Q/Uyahc++tLVNnU20Ym0EmrWDgn9VRQT4Ixrhw1Wd5TQ
+         9pKSmwEDw6qVI7IuO87mWT1VJQV1NR0WDhnvJAkaF+lXySmizNwdkRARuAkTpGF/rOZc
+         WOG8KOF2kpF0Vd+I/Ia/4tVO0fKvS45oucHIlJ4ALAKaJEcdlqxGuskIyofRZxmhXmOc
+         16d57DOKvbDK2qTFbSyH0ADvH9aur4c/d4AbDb70KdIRHG9cVtva46vNapj0QIRCbgdQ
+         yewKR8nEVZjnJsoN5a3K2C3C7h1bkATdJGQOcMiF8i6MMoL/e8upYWtb8San+ZAr1bdT
+         W2iQ==
+X-Forwarded-Encrypted: i=1; AL+hErEZXxRGC4ZRMdhPFTPtYvto0f27JHq1zPgb5qQemm0V13vAeHpvOgKRZNPDghjXD/YkvbYD66y+JaqfaZnvmy0=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGVYIL9KPpH663+i951b5EpeLxQRfEcJKbeH6CHpCWoicYtqtAh
+	o+nUFmpcmIlICKrgwk/LiiB7BTBYe2J6bKb65p3UAFQvYNnvVSCffLHZ
+X-Gm-Gg: AZFdTZcUsvgLr261INxV3uG3og3FFfRhTgQAhezxgeOunHxpsZAiyXOgrRe8/nYyRm4
+	g8urbNkrXnT9pN2+WoHHeemz395Nr8ytHqNYr4+Pupg/akPxyIFH6M3x9b32JC9wnjkrTCkALEk
+	xsdsInwcL8LDWmDGs8oJPstG+mZb6h3nEkQDcXRLThCKuOThV3VSqVdFtPQ2GYpIcq5s711F5U6
+	RiMMLXDRUE1Mb9F2xRUmdspXxUB43Z+KhJiq11ZL9xOKv4pPjTfUEJB8wqaawRMwUSeUY7WUtlZ
+	VcmPg7ltxA7LFwG1iiWVeT78c+vThJaDI0c3TWm03MmDou/78aUGx2GGzyRt8rnOgi/EiM7TdpO
+	Ao9FLmflG1dAj/SP92F/Xm8uCGJb1wKelKhLkyOjNTGWASHqcFR62gsq9ggrF5D52e0W1g0VsFd
+	qaQvmayLzFdpUrOW3CUdpK5aX4Ns0ir7ruKS9AWpN1lZm0GCyOU69Do0JxINBQAkLXpVnvWXwYk
+	hqZypD/yMzjhOCOpxiXEqmVKtASLa7xwWE5ORaF0qa8VE8ngyMJzB6rA1CRItFONDpRilQ3yZZp
+	o0hXZeuSjueQ7IR7sYU8FXcEF9GMVKdVJVlk2wnS5C/UDfmYb5QyD58QNmBpyqUPbFyqocF7nle
+	qb4R7vYEaSqcmnBg3PzI61eljSXGr4PahRSpMuzdXDqtUtmycReWS6W1g0IFJohg=
+X-Received: by 2002:a17:90b:5886:b0:3b3:fe22:2739 with SMTP id 98e67ed59e1d1-3b86f52fd95mr4563855a91.54.1796878449039;
+        Wed, 09 Dec 2026 20:54:09 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89f99b243sm904074a91.4.2026.12.09.20.53.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 20:54:08 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,89 +89,58 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-259867@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3] tools/mm: add a drgn script to show HugeTLB
+ reservations
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Thu, 10 Dec 2026 15:50:30 +1100
+Message-Id: <179687823067.2.17019287329055344427.b4-reply@b4>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Cc: Ackerley Tng <ackerleytng@google.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ David Hildenbrand <david@kernel.org>, Zhao Li <enderaoelyther@gmail.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Karl Mehltretter <kmehltretter@gmail.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, linux-debuggers@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ Michal Hocko <mhocko@suse.com>, Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@suse.de>, Omar Sandoval <osandov@osandov.com>, 
+ Mike Rapoport <rppt@kernel.org>, sashiko-bot@kernel.org, 
+ sashiko-reviews@lists.linux.dev, Usama Arif <usama.arif@linux.dev>, 
+ ye.liu@linux.dev, Jinmeng Zhou <zhoujinmeng@bytedance.com>
+In-Reply-To: <0b6577eb-f9cd-4494-8168-07252ad24c21@kernel.org>
+References: <20261210-hugetlb-resv-drgn-v3-1-01d0c5d08766@gmail.com>
+ <0b6577eb-f9cd-4494-8168-07252ad24c21@kernel.org>
+X-Mailer: b4 0.16.0
 
-On Wed, Dec 09, 2026 at 11:40:31PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: High]
-> Can an unprivileged user hold i_rwsem here long enough to pin
-> sb->s_vfs_rename_mutex across the entire filesystem?
-> 
-> build_merkle_tree() hashes every block up to inode->i_size without
-> skipping holes.  With PAGE_SIZE blocks and SHA-256, a sparse file only
-> writes about 1/128th of its logical size as Merkle tree blocks, so a user
-> with minimal disk usage can hold inode->i_rwsem for minutes to hours.
-> 
-> A concurrent cross-directory rename() on that file acquires
-> sb->s_vfs_rename_mutex in lock_rename() and then blocks uninterruptibly
-> on inode_lock() in vfs_rename() -> lock_two_nondirectories().
-> 
-> This stalls all cross-directory renames on the filesystem for all users
-> and triggers hung-task warnings (or panics with kernel.hung_task_panic=1).
-> A concurrent unlink() similarly pins the parent directory's i_rwsem in
-> vfs_unlink().
+Hi Vlastimil,
 
-I think we just have to accept this for now.  Being able to hold i_rwsem
-for a long time is still better than the status quo.  And other
-unprivileged operations like truncate(), fallocate(), and write() can
-hold i_rwsem for long periods, so this isn't unique to fsverity.
+On Wed, 09 Dec 2026 20:10:28 +0100 Vlastimil Babka (SUSE) wrote:
 
-FS_IOC_ENABLE_VERITY is also killable, of course.
+> The "below its minimum" part was a kernel bug, not a normal state, right?
 
-The fact that sparse contents are not treated any differently does make
-it quite a bit easier to issue a super long operation, though, which
-isn't great.
+Right.
 
-I think that ideally the Merkle tree building would have an optimization
-for sparse files.  And in addition to that, the Merkle tree should be
-able to be sparse itself like what XFS is doing.  (For ext4, f2fs, and
-btrfs it would be a non-forward-compatible on-disk format change.)
+> Will it be still useful in practice now that the bug has been fixed?
 
-> [Severity: Medium]
-> Will calling fsverity_create_info() with i_rwsem held deadlock against
-> request_module() when IMA is active?
-> 
-> With builtin signatures enabled and a non-empty .fs-verity keyring,
-> fsverity_create_info() -> fsverity_verify_signature() calls
-> crypto_alloc_shash() in pkcs7_digest() and crypto_alloc_sig() in
-> public_key_verify_signature() without CRYPTO_NOLOAD.
-> 
-> If the algorithm is not yet loaded, crypto_larval_lookup() calls
-> request_module() and waits for /sbin/modprobe to exit.  If modprobe mmaps
-> the target file (such as libc.so) with PROT_EXEC, IMA's
-> process_measurement() blocks on uninterruptible inode_lock():
-> 
-> FS_IOC_ENABLE_VERITY                /sbin/modprobe
-> --------------------                --------------
-> enable_verity()
->   inode_lock_killable(inode)
->   fsverity_create_info()
->     fsverity_verify_signature()
->       ...
->         crypto_larval_lookup()
->           request_module()
->             call_usermodehelper_exec()
->             (waits for modprobe)
->                                     ima_file_mmap()
->                                       process_measurement()
->                                         inode_lock(inode)  <-- deadlock
-> 
-> Both modprobe and the kworker waiting on it hang in uninterruptible sleep
-> until the FS_IOC_ENABLE_VERITY caller receives SIGKILL, stalling other
-> operations on that inode across the system.
+I think so. Even when the count is right, it might be still handy to be
+able to tell which file or private mapping is holding the reservation.
 
-Well, this is just yet another example of how the dynamic algorithm
-loading that the traditional crypto API does is so problematic (and why
-lib/crypto/ does not support it and just uses direct linking).  The
-policy cannot be that no crypto algorithms can be executed while holding
-the inode lock.
+> Which I'd say makes it a better fit for drng contrib directory, as we
+> discussed on v1?
 
-In this case, I don't think this is blocking, as the scenario is quite
-contrived.  For the deadlock to actually occur you'd need to be enabling
-fsverity on /sbin/modprobe or one of its shared libraries.  And it would
-require actually using the fsverity PKCS#7 misfeature (which the
-documentation discourages using), not having the needed crypto algorithm
-built-in, *and* also using IMA to measure the same file on mmap.
+That's the part I'm still unsure about... If only a handful of HugeTLB
+developers would use it, IMHO maybe it won't be a good fit for drgn too.
 
-- Eric
+> Yeah I don't think we add maintainers for single tool/ entries, sorry.
+
+Ah, I added that entry because I'd seen one for another tool. Some
+guidance on where these scripts belong and who maintains them would
+help here I think.
+
+Anyway I'll hold off on further changes from now on and I'll wait for 
+your opinions to decide whether to drop the script...
+
+Thanks,
+Aveline Noir
