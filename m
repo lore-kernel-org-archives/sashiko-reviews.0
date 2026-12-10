@@ -1,61 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897820;
-	b=07Dznirg/B/7VMCDAngjOXwq7XctFvvNQgioqMURYHdD+1EVLrflhRHO97cN+SaRb5fH
-	 oEOb4v4v8k0LgFoMUAGkFg28no+SK1bBGyd3IIR4+M/Tgh7jRfeFGnBRWaQtBA/TBlGMX
-	 oZetJU+3ArBb+WQq5MhhuT/tV2GJRkoqkZUcj5tovNUJcb+M5uv/I9xWByIULxXlkHISd
-	 SkRgf8azHiqIpfnulmoDXxYnUQj0aDl2GG8kgcSzGpwsYNxoLu8UHxrZDgZ+6zh9Ohmks
-	 wfwqlqoQu8Vz7mda1VOuBUJb8hvnatKALw/BeeuwtPeAdu2kHCHvEVQ8p/HWk8DtnbA==
+	t=1796898068;
+	b=eVYvA6Lgc87/w0u0VmnXsJIcu1n2hI2tF32+hJP9V2bCQLFQU5hGZpTsAoaZyonCM9tI
+	 ONixizRBRG21TgXwoisv6SW+35wxsv/phQSu/L2CaH0ODDGsyipahN215rASEbG17k9dH
+	 +cUHntkxQigAHWXguT4tbE6qtflNx0Wd9FhsfqhqHYPoUDisENX9yJSJq6U+evWWOn0o+
+	 HEh/xg4FzQtepBpyLluf6a7fLUDrU6g7JdewIW+8mKBieX4sYkHoionM/uSloJiApayTp
+	 fW3o3wYIBwroh2EUx0DLeJgdc3DwKuBJi93hbZgGnvOGVAOOODySE7iH+C00bEeemCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897820;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=FPnYrYNXWD7zqkoJrNniNxoY9c5MjClCJI3FLbzTvEE=;
-	b=5RdfY7YpurU0KOpejaoAOtHZnjy8esZLXtudBHsagANORBvmcpvBB1gzEIa4i97ie8f0
-	 DoGUTVu1+6RmgBEsLFyAs64yKajNMbioWr0EBNUZ94GBjdjwD30EbF6/FugHXKlKZHBR4
-	 mcwlfg+yTDXFAmqGZPNZJhKW2tEMyty0vNvk60CTxewTNLx6CUqRnKQrzkknPQ8b60nfY
-	 fu7Dlpvigcg8vsEVEiKjRUuxu2gNiqg4PAQteL0uxpCUgCDA0r9Or5m0v08s6QvIBjeA7
-	 nze1FvDWUZRbjyHUxbwi6cZlBBNfOwuep3SGFDbSkI00uZqRrVE0TPUmYR3LKhwx+9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898068;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=yL7iBqhVyg/q6y3vZP8RLxh6RA1o6jb+c5E4FnaPsN0=;
+	b=lRRxL8EhnF+iqTc5+uCRKr0Irh7Dqg8QhUrPsLeeEoUWflfDdgiJl0xRCd5Lms+snhZx
+	 Hu0Lcyi5OYqemGiYc//9byhY2jVd3Jx3OrR9PLckK/zNqmKAPkdOPUbyVxZZDL19eYLaf
+	 MBypUN4ASlpsDa6LgqXiQJs1ccMW3wK+In9granU611wNql+GHfbNCyR4TWyXIXtiHA53
+	 veiwI92IGqlKgV2UcdMEktMW3TPHAiAyfDECno007oDVUEeAjgSfXTFU72Wp/wYG+J3Xv
+	 CcQE3OTk7s9Q027DMcPYvY7ehDR7uoIsR4tITDoRbqglswxvfO/C9tRpTv4fLu+luvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QiZx0Qmb;
-	arc=none smtp.remote-ip=91.218.175.10
-Received: from mta0.migadu.com (out-10.mta0.migadu.com [91.218.175.10])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OHuwJwbG;
+	arc=none smtp.remote-ip=209.85.221.69
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB309606A33E
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 10:16:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB309606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ECFE606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 10:21:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ECFE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QiZx0Qmb
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=FPnYrYNXWD7zqkoJrNniNxoY9c5MjClCJI3FLbzTvEE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796897817; v=1; x=1797502617;
- b=QiZx0Qmbwc9pxdRVOjWDuxRZyBafYKwtSsQxHdT9/JtfkPqnTnK5nNqWIEQkjLB24v48BaBJ
- d0guqqupg01c8p/8m33N8+KGt/25RR+Te6FbEwG/TwUCBLXdJgnMQJuNv200Xkaz6WoH9qc/4Df
- cUjqQhs3k1rNKcVfsOfb2Xv4=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 3e474a7bdf0f8656;
-	Thu, 10 Dec 2026 10:16:57 +0000
-X-Mizu-Trace-ID: 3e474a7bdf0f8656
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso5381e87.1
-        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 02:16:57 -0800 (PST)
-X-Gm-Message-State: AB4q+uHrwlGhPvTjNS+Xs6hsG0/SJyObfiO6IRW9xHiaMdgh6oNlyGDR
-	faizh9CQ2sl2ZCftYFDOK/9bsMhGPS3EmUqYT2PFuOCR4KYZ8AAizwumPoXeYnc9dYcaRxU3YcX
-	7fEpKMDICnnxxCr0zflzH2pdeL1KTTHDb/NSpkvy2
-X-Received: by 2002:a05:6512:2313:b0:5c3:9bc3:cd29 with SMTP id
- 2adb3069b0e04-5c472a4318bmr81912e87.6.1796897816356; Thu, 10 Dec 2026
- 02:16:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OHuwJwbG
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4dddb4066baso520957f8f.0
+        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 02:21:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796898067; x=1797502867; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yL7iBqhVyg/q6y3vZP8RLxh6RA1o6jb+c5E4FnaPsN0=;
+        b=OHuwJwbGBXSbaRn2s9YDf86eRGMo3HlSO/6+H8oamlvC3amnsxGA3np1XHsfreBlFG
+         WqbgtQ6emM1wfq/d2YGM6f6LAlmZcFPYg+HVCcrQJs4P9SnSjtqKkWtalmYhlgqzls+d
+         haeIYOumXqrQgcZgU5a1ytV9Tt8K6ttBrrngmW48+H6nOvzq+twEQ1PEKJeDKnxzISme
+         G1w9vmLdlk17BWFWEbDZbHjee+qHYMHyINl0JezERnYSo0cfsD57P2lMuaUiGE3yAHnO
+         hZX15XL2rYiUqxZJYqvc2mB2i1FOOO3ICYUYcy3IgwoAVHWvbUp9nvumdMO49dZHCv/j
+         7aLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796898067; x=1797502867;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yL7iBqhVyg/q6y3vZP8RLxh6RA1o6jb+c5E4FnaPsN0=;
+        b=rDCqijfez5UaMrX8+vZUmbMq+RbKn4EDgj+dCCmtYfHTgKGA8rrfQ2kizV2PXoyHgH
+         FANyHqXckqBpxE6QB6BekmYNaDDSUtZeJWLHesAcgoNN8ahcDDJRaGH0IVt37WFfA9oc
+         6T6OFIL8NERC958QnAypZ2AlNQig4RgSWpaAVDnlmn4JIsX2ev1IqEBdHZ913VOuQdB8
+         uKY6yq3FEhL+x6xSqcXuKmRm6H5kn5ydGNkfR6ZccouAzNLOPyps1gyzTxPwY/F/Jzvi
+         YjaR3GpS36ln9OgPh8SMECk/9mSAgZwMIp+IpggqnRTn4adHNmqZhQGJ/zwZPyJTn6fP
+         JewA==
+X-Gm-Message-State: AB4q+uE9j4I+arktiW0a4ErEFUT1qhXC0DUq8aMXwrZk+EEhKe8/LzoJ
+	CNtvURbfkznVFDEauR/ZvdZc/W+g1e2EkfljLSbj96gJvCbku2se0IukNgaG4ONL5SnKh1daXx7
+	gdoGEbnILXth2b+1GXtjKKrGZqwNM30V/SNIMyE4jr6qLWuFoMjg7EymM0Qhckn2EG6sgujXAf1
+	KzpRPibPfqXUOjNR34D7RXbHBz+ca6m8ryiI4EYNgz2OaTOhGgmtzWQofBa5M=
+X-Received: from wroi11.prod.google.com ([2002:adf:f30b:0:b0:495:fb6d:33f2])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6000:4558:b0:48a:f4d4:e1f3 with SMTP id ffacd0b85a97d-4e1b93091bcmr2435677f8f.13.1796898066461;
+ Thu, 10 Dec 2026 02:21:06 -0800 (PST)
+Date: Thu, 10 Dec 2026 10:21:04 +0000
+In-Reply-To: <sashiko-outbox-259318@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -64,41 +77,30 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
- <20261210083513.2257593-10-fuad.tabba@linux.dev> <sashiko-outbox-260584@kernel.org>
-In-Reply-To: <sashiko-outbox-260584@kernel.org>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Thu, 10 Dec 2026 10:16:20 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTzEgZFRFd=M7JQxncLAJRBHTMByz+e2yS8o0V4aGq+x8A@mail.gmail.com>
-X-Gm-Features: Aa3M54rosr5JNanv71R4irhYiIxC4fqJvNXNqOJ0RWesORaeaKdRIN1BE3wprDc
-Message-ID: <CA+EHjTzEgZFRFd=M7JQxncLAJRBHTMByz+e2yS8o0V4aGq+x8A@mail.gmail.com>
-Subject: Re: [PATCH v3 09/18] KVM: arm64: selftests: Add pkvm_mem_share
- hypercall test
+Mime-Version: 1.0
+References: <20261209164840.1867875-1-jpiecuch@google.com> <20261209164840.1867875-4-jpiecuch@google.com>
+ <sashiko-outbox-259318@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261210102059.1814923-1-jpiecuch@google.com>
+Subject: Re: [RFC PATCH v2 3/5] sched_ext: Reenqueue IMMED tasks left behind
+ by core-sched cookie matching
+From: Kuba Piecuch <jpiecuch@google.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, 
-	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+Cc: sched-ext@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 10 Dec 2026 at 08:54, <sashiko-bot@kernel.org> wrote:
-[...]
-> [Severity: Medium]
-> Can PRESSURE_GPA exceed the VM's IPA space on 36-bit IPA hosts?
+On Wed, 09 Dec 2026 17:51, sashiko-bot@kernel.org wrote:
+> dispatch_one() then sees local_dsq.nr == 1 and __scx_settle_pick() skips
+> it with core scheduling off, leaving the IMMED task waiting for prev's
+> slice (or until the watchdog aborts the BPF scheduler on SCX_SLICE_INF).
+>
+> Checking rq->scx.nr_immed && (verdict == SCX_DSP_PREV ||
+> rq->scx.local_dsq.nr > 1) in dispatch_one() would cover this without
+> adding a spurious irq_work self-IPI in __scx_settle_pick().
 
-Right, the memslot needs a 40-bit IPA.
-
-[...]
-> [Severity: Low]
-> Should hugetlb_free_pages() subtract HugePages_Rsvd from HugePages_Free?
-
-Yes, HugePages_Free counts the reserved pages too.
-
-[...]
-> [Severity: Low]
-> Will GPA_BASE fail hugepage alignment when the default hugepage size exceeds
-> 1 GiB?
-
-Yes, it would.
-
-Cheers,
-/fuad
+This is already fixed on sched_ext/for-7.4-fixes by commit 5173b2965834
+("sched_ext: Fix a lone IMMED task waiting behind a kept prev"), which
+adds verdict == SCX_DSP_PREV to that dispatch_one() check. As noted in the
+cover letter, this series is based on sched_ext/for-7.5, which doesn't
+have for-7.4-fixes merged yet. Once for-7.4-fixes is merged, this case is
+covered without any change to patch 3.
