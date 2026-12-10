@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892649;
-	b=TLINcuR0DmXdQqAweZJsZfXegbEmzzqDmtpsDOsK5COKABaLiIJ3RMk+LIzky/XPAvZs
-	 qSb1tJjzstYGx6QXcragA819DfxQbuLFkZ8xv9lkxjWunm08YHBsZkxPgdLbi7em2BUBg
-	 /4uyCnLbNfyPFbJLlhY6q76UbAIWPGqMaxs0a+CI5eYQ+DNn0HEAMD/H1xxo7x2GB2Em1
-	 Qz9+2JkaijpmVw8fFbOWI/VjuNciHzLoPeH4f7f2pf6F7B+xgd6njh6GDrNoSRztw6aKN
-	 02uz48bHuCZX/1odcYfHkpUvB5yltqcbj1F8hZyUc0xlMOWHZhSggZ1bAtOneXfnNlA==
+	t=1796893983;
+	b=sKKtCrgvXBsG7jm5IX2fBPPX957WaINnaqNVK4DfoqeIFd7OGKeXHPgW9f15DBmdOnK+
+	 i8E4sbGN5M7pfcxriXb8n27YRdVYFggQQY2g9RVV9SX/1oR28H5S3+bO8w9GTijMX+XpZ
+	 9HijhgOABt49+zwg/gWJGGn8tOkV+X1k+Rp++pFqiUL8QIQkNdp62Dn/NHwrf7BpTN0fV
+	 vjZlcHBj7NNowmnin0dlm4BlHmuleWN1In6yIRek40VOTGj5K0rCRgyY9/0Vw+TM5DRkN
+	 01yRGwTEHY71AAwOmlYbidpCfycb73afVxTPKaMesJjmju6Zwt+qTXpTeHxhpwPghSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892649;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=27J+y7IvCIRk3GZHnOwGxqhmNz8VKm6LFapvNlEusX8=;
-	b=xea9SS+PtANtq00NHpLRI+IEW02gj2Hvuq0+xF/TAS8YiAJmPWUBAwcPXXsyEzPtBvdn
-	 4Qhb8nHZPlFbC0sL5cnF4JyXy/SISnhytF/hc5uGJOl3Y/p83RAvYxuebuRV+XNeJemrD
-	 CcWGEENcKGnYbGmZsR3Exnfg9183n2kCse1VpllGunbqwUJbtWCPC4axw9z7RIaGFXth2
-	 BrSSneBFILx3Je/0IWA7aPaSTMLo+1H0o7EUB9MhIv7HMo2lLqlELKRq8Vi4bXngWa911
-	 enoSgDUJ7bEmuf4yO/CEoFx58s8KHv6Ua2CtXHGsL6NfbbYAqDvmK40VNTLDHNJ3PSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893983;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=AxI/IOW/7Un+n5OmhuQ6teWP9uuKLd71kASzC79mhGA=;
+	b=GTF6zyyVeEIXXNj7mwOK/loQTuyyteIULUqOYxYQZAbamw1aQ0suW7uSRfPDLSwHis8r
+	 6vVFMR4O0GneFsdxDWFGuaj/jlMmtGmFunGixUpcn91TsjgBPPzlDin5qTDB9ngkKkB5F
+	 7+YNrI0xkMBLJDKc+Wm52EU8V7WhkEC+HtYRegoKx7BDieXfSzgMbQnCDWRWSsPUyAQ4a
+	 1RELanSrIfFAkX5WIQyMHZt9mpOZiVr1mgThcfEOuJVHaYZATiiUyWnv0J4Z7Pvk9pJlT
+	 15xScnrfjBsQTrzK5xRbqbHbiIe+vN7HIoXPw7NguEJu5r827Us6sv2/heu0hW599cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=j+9zGrfi;
-	arc=none smtp.remote-ip=91.218.175.89
-Received: from mta0.migadu.com (out-89.mta0.migadu.com [91.218.175.89])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Li1Tm+m4;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD72606A323
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 08:50:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AD72606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD0E7606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 09:13:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD0E7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=j+9zGrfi
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=27J+y7IvCIRk3GZHnOwGxqhmNz8VKm6LFapvNlEusX8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796892646; v=1; x=1797497446;
- b=j+9zGrfi5Xjun5mpewnYW2pg1YMu/MLKNvbopY5L9bY/AWbbRR5ykxLY/dAN+sOrw6IAnNU4
- HlXKUbuId/6MPhLPH8cBYpSeHWTGPfvi6EG8vYyUu/bPDjQ/nNHph2Ws62QKJeDco821Ecp3nXS
- FICc06EJYLtRHLNNxKQm/pJ0=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 2b24da352e2d701d;
-	Thu, 10 Dec 2026 08:50:41 +0000
-X-Mizu-Trace-ID: 2b24da352e2d701d
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c35549daeaso6024e87.0
-        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 00:50:41 -0800 (PST)
-X-Gm-Message-State: AB4q+uG4dhXrMVEwCka0oIFzFF1A6r9MsLA++jYtfLFyhiIgSIcDR0DD
-	YYO92huoIkgI8us5zhoY32Elrz8BNqs4EIsJqtGS279/JTV1ZpJhzSAYeUIR+jzfC4j5DDBJE7+
-	xIcRU0gCijmnv3Prt7JTmHxgw6eYjakEXHRuWXc/R
-X-Received: by 2002:a05:6512:3a93:b0:5c3:a201:eff6 with SMTP id
- 2adb3069b0e04-5c4e22f98ffmr57776e87.18.1796892640691; Thu, 10 Dec 2026
- 00:50:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Li1Tm+m4
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 58757C08CB7;
+	Thu, 10 Dec 2026 09:13:15 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DA821604ED;
+	Thu, 10 Dec 2026 09:13:00 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7FFA811ED1CE5;
+	Thu, 10 Dec 2026 10:12:56 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796893980; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=AxI/IOW/7Un+n5OmhuQ6teWP9uuKLd71kASzC79mhGA=;
+	b=Li1Tm+m4m4SbmjMresz9GVuXQFTugMS7ajTPZNHetDZ6cO8uETQEN6shYhdyCNb6ph/HKC
+	w0hkHKt+wjYcltIxCRKlmR00DA5p3RHoGt007VaYV1r0FpRRipu+xp16YMufQjqu75vqsJ
+	cqfoRfTQzqZVJnD2DYU7JnwgneaOI34TimurJbDTWMrN4MSmoW/NooYE5ZL2Ci+Ubox4Zy
+	mqPIlqxcV2/+CIiEp5hZHqsy2Lqvu6B4q4bZgAe5+/aknoy/Z1PlwA9jWuEvL/56ri4Ifi
+	8sbyuGg/SWwpNdqq95D2Kiplmv1d3zHnk1KZsSdsILaX7ZG/lzkiQzxTeel1qg==
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -64,29 +58,137 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
- <20261210083513.2257593-2-fuad.tabba@linux.dev> <sashiko-outbox-260561@kernel.org>
-In-Reply-To: <sashiko-outbox-260561@kernel.org>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Thu, 10 Dec 2026 08:50:04 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTwg25oERndxVjJwox1SAmaYyVWdMPydObu0XJjvDqW-bQ@mail.gmail.com>
-X-Gm-Features: Aa3M54p0-ToKMY9zmJnuorcXj2nY108PBLFwZVLMSGOuYhqX1kJGsYAhYDuqWxI
-Message-ID: <CA+EHjTwg25oERndxVjJwox1SAmaYyVWdMPydObu0XJjvDqW-bQ@mail.gmail.com>
-Subject: Re: [PATCH v3 01/18] KVM: arm64: selftests: Inject an abort before a
- vCPU's first run
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, 
-	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 10:12:55 +0100
+Message-Id: <DNGXR4JE4B5P.35DC6K538Q9T2@bootlin.com>
+Cc: "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>, "Herve Codina"
+ <herve.codina@bootlin.com>, "Christophe Leroy" <chleroy@kernel.org>,
+ <linux-crypto@vger.kernel.org>
+Subject: Re: [PATCH] crypto: talitos/hash - Use CRYPTO_AHASH_BLOCK_ONLY API
+From: "Paul Louvel" <paul.louvel@bootlin.com>
+To: <sashiko-reviews@lists.linux.dev>, "Paul Louvel"
+ <paul.louvel@bootlin.com>, "Herbert Xu" <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261209-talitos-hash-block-only-v1-1-3c9958bc5f17@bootlin.com>
+ <sashiko-outbox-258868@kernel.org>
+In-Reply-To: <sashiko-outbox-258868@kernel.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Thu, 10 Dec 2026 at 08:44, <sashiko-bot@kernel.org> wrote:
-[...]
-> [Severity: Low]
-> Should test_sea_before_run() call vcpu_assert_serror_pending(vcpu, false)
-> before kvm_vm_free(vm)?
+On Wed Dec 9, 2026 at 3:02 PM CET, sashiko-bot wrote:
+>
+> [Severity: Medium]
+> Should the ahash templates also set CRYPTO_AHASH_ALG_FINAL_NONZERO alongs=
+ide
+> CRYPTO_AHASH_ALG_BLOCK_ONLY?
+>
+> Previously ahash_process_req() retained up to one full block across updat=
+e()
+> calls because commit 5e833bc4166e ("crypto: talitos - fix ahash for multi=
+ple
+> of blocksize") noted that the SEC hardware needs data to hash in the fina=
+l
+> descriptor.  Without CRYPTO_AHASH_ALG_FINAL_NONZERO, crypto_ahash_update(=
+)
+> flushes block-aligned updates immediately and leaves a 0-byte final().
+>
+> On older SEC2 revisions (SEC 2.0/2.1), submitting a 0-byte final descript=
+or
+> risks hardware failures.  On both SEC1 and SEC2, block-aligned streaming
 
-Yes, the other cases check it. I'll add it if I respin.
+AFAIK, this bug only happens on SEC1 hardware, not SEC2.
 
-Cheers,
-/fuad
+> hashes (init + update(blocksize) + final) now take two hardware submissio=
+ns
+> instead of one, and SEC1 hits talitos_handle_buggy_hash() on every
+> block-aligned message instead of only empty ones.
+>
+> Setting CRYPTO_AHASH_ALG_FINAL_NONZERO keeps the last block buffered in t=
+he
+> core and avoids needing message_size and padding_buf for non-empty SEC1
+> messages.
+>
+> [ ... ]
+>
+
+If I remember correctly, Herbert told me that CRYPTO_AHASH_ALG_FINAL_NONZER=
+O is
+not compatible with MD5. Maybe the flag can be used for the other algorithm=
+s
+except MD5, but we would still need the code to manually pad and append the
+message size in talitos_handle_buggy_hash().
+
+Herbert, is there any way I can make this flag work with MD5? Maybe some cu=
+stom
+driver code in import/export function instead ?
+
+>
+> [Severity: High]
+> Does keeping the driver-private struct talitos_export_state break
+> CRYPTO_AHASH_ALG_BLOCK_ONLY when the core exchanges state with the softwa=
+re
+> fallback?
+>
+> When CRYPTO_AHASH_ALG_BLOCK_ONLY is set, ahash_prepare_alg() wires
+> export_core/import_core to ahash_export()/ahash_import() and clears
+> CRYPTO_AHASH_ALG_NO_EXPORT_CORE.  Virtual-buffer requests in
+> ahash_do_req_chain() then pass raw state to crypto_ahash_fb(tfm).
+>
+> struct talitos_export_state is incompatible with standard core hash state=
+s,
+> and ahash_export() leaves hw_context unwritten past hw_context_size for
+> MD5/SHA1/SHA224/SHA256.  This corrupts digests, hashes uninitialized stac=
+k
+> bytes, and can return -EOVERFLOW or corrupt req_ctx on re-import.
+>
+> Clearing CRYPTO_AHASH_ALG_NO_EXPORT_CORE also lets the generic hmac
+> template wrap unkeyed *-talitos hashes and import generic ipad/opad state=
+s
+> into talitos_export_state.  ahash_export()/ahash_import() and
+> halg.statesize need to use the standard core hash state format.
+>
+> [ ... ]
+>
+
+I haven't investigated this in detail, but this seems like a pre-existing i=
+ssue
+?
+
+>
+> [Severity: High]
+> Can setting .cra_reqsize to sizeof(struct talitos_ahash_req_ctx) with
+> CRYPTO_AHASH_ALG_BLOCK_ONLY break generic hmac() wrapping of talitos hash=
+es?
+>
+> Because CRYPTO_AHASH_ALG_NO_EXPORT_CORE is no longer set, hmac_create_aha=
+sh()
+> wraps unkeyed *-talitos hashes at priority 3100, shadowing both native
+> hmac-*-talitos (3000) and hmac-*-lib (300).  It computes parent cra_reqsi=
+ze
+> from alg->cra_reqsize (233 or 297 bytes after blocksize + 1).
+>
+> When hmac(<alg>-talitos) is allocated, crypto_ahash_init_tfm() clamps the
+> spawned child hash reqsize up to HASH_MAX_DESCSIZE (365/369 bytes).
+> hmac_init_ahash_tfm() then unconditionally fails its reqsize check with
+> -EINVAL and leaks the spawned child transform and its module reference.
+>
+> With CONFIG_CRYPTO_SELFTESTS=3Dn, the broken priority-3100 instance
+> permanently breaks all hmac(<alg>) allocations and leaks kernel memory on
+> repeated attempts (for example via AF_ALG).  This persists even if
+> talitos_export_state is converted to the standard core hash state format.
+
+I haven't investigated this in detail, but this seems like an issue outside=
+ the
+scope of the talitos driver ? If I remember correctly, the core needs
+.cra_reqsize in order to allocate enough memory for a block buffer with
+CRYPTO_AHASH_ALG_BLOCK_ONLY at registration time.
+
+Thanks.
+Best regards,
+--=20
+Paul Louvel, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
