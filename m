@@ -1,119 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910918;
-	b=FMC2PWQzr0ztiH1EdoKvneLyQVOuUVCgHfEnZbnHI5IKv70mUsWPC+yIB//59bmBPhuX
-	 /Jamhcfo2HROVQ0j2gm1utdD+u54cDI0USD+N0wdldT03zHyCzwXm3BbqxIyA14HugXkz
-	 YRV+VmXy2NZD3vxQ0/1xy9nheC2UBpku30E+ebYha6nnqqJJBtdn/L09y1R04kkjwdo7I
-	 GVTQvU8eNSMXjMI8LqRlgLA3zhhrxRM2Z5iKBjEPhr7QfbLMZdHUoK4DBjKRUvhFUje2b
-	 Mj67NHpPlG7JLviiUXhQ4LeJnt9BixNesLDmx+jcoE30zD3MnoPYyDpqmoN9xbwG2HQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910918;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=e0RGQ8Eei12ncDkhUS79jDtzdZUr0xB6fsUuJXWE3vI=;
-	b=yhNiWt82sK+ViUUDMsqI6GWz9xfHW6g48hGtyFAJFJgmXU/Yde/gPB14ju5aY+jt6jXf
-	 rra+YX5ownwfEVSVsI+7ub0Ev7kdtI4ejwNAZZhknhzM3lrJbs2plx+vI+i+c3hJVkWpI
-	 GK9V+UT22jOm5gArfJhLMKD0cGxStdNtUgytMQdJY1Z0DMFkAj+xD2RohdWTa5HLdlnLw
-	 LjT7QJvAwCkdeLe3JLw03L5CXvPSvqKsnkB1jbL2KDxcu2++WvDYlnx0812o8U8Ptb2UO
-	 lwNWXiCKmKUos9ptN1N6DOqS5vBwr5GHlpxuMY1DrNGfFSkYt429/3SirDrQEY0RkTA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZV8twIGz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DNPcIDAG;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.3
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796911590;
+	b=4g07XbopzSgbuGe+sgSGkGz6qFLyrCDzGdr9NynC3bi6DG4ZZs7/3IZM2mMdIQKhupNX
+	 QUfOS4L/1C5Pe1ayPO4WsjCfRN+0h1rTHlAwqaQFfXv/paXoI74GztwlEIqAh4mLS7jXj
+	 WTAYErLnn+lmJw7XdCkPSHw0HVGgZPCIDvTnCDI4zOV9qZelL2WemPRgfnfBM/2wNjGaY
+	 4oV9MUR+d2ZoLr06hYYB0evRby/BcWnvc6XxcJIu9Rv0qusyXiIiCv0ePhhAJPRJ1CjWu
+	 ldsFMQHdXQfW96TlTgh/m2jUFJZhTbmocgCDD+qsBIAGYmTC0uGi81f2vRTDoXKrpCw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911590;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ll3Rp2Z+hXCbUDeL6kBwwNpwdcfk+NyjgbT0TncZIY4=;
+	b=lrtgodXHG5dzMmqtR7fmp39oMXL1nLKvBLTSGTiIdJWei+FcCMAQsNp4ad220V6+DaNM
+	 7Tz8vOOs6AU8agb3mbugbJ7oRLm4EZWrzxUydBtbP7Gy4nAlmkcdBBCRINVVGCC6c5hhy
+	 PuztXwfZui/FRC08wM9RbaGq51sbQFPpPr4AqN3eEibjM42woPelYu22fo75RV4kSgrli
+	 Oycb3qUNsOuS6+q95a1C5UqaO2t0aEFogc4HgIxct5urNjbBsSTMmxDatwwkczeRrfMFG
+	 j2aqlbOKxR693IuIPy8Gzbv05zl/Db0ZLEglVglYpckplWc+eR65H+rA6kw0X6+AcUg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=SweDr0wK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.3
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011003.outbound.protection.outlook.com [52.101.70.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B30DF606A329
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 13:55:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B30DF606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7579606A31D;
+	Thu, 10 Dec 2026 14:06:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7579606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZV8twIGz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DNPcIDAG
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAJIdP2667661
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 13:55:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	e0RGQ8Eei12ncDkhUS79jDtzdZUr0xB6fsUuJXWE3vI=; b=ZV8twIGz38HLV38+
-	0fpYc0Oi3ExijaIC2XMZyJ1pmTnezF0PV/+wvr2+qUt4g2sisln4QEDTe9nd1LxG
-	LzydmpjY/Y4seVpt37LZqpK+OHopWLM0hpQwhA1Uvgk/0BK0UmHbVYwYmBzGLzrq
-	FoMkvBvpsTAGlSx7albMD5qqPN11vB0GsIwxOPqJQKk0RoEuLELrASG1nul5HOEj
-	BUmVmb6WeA+h506LUsXjg3A7FbhB7ILK1OYv2aSaE0Awp2CSC5Ac49TejGxYbpB6
-	rdyZN10fCH1od1WNvBtPE7XqKW/x7wpGrCMQJbdTn/C2jb53y44IPS6AGrPiaIDk
-	S6um6A==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jft7s0qt4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 13:55:16 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4b76a2b95so2770785a91.1
-        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 05:55:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796910916; x=1797515716; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e0RGQ8Eei12ncDkhUS79jDtzdZUr0xB6fsUuJXWE3vI=;
-        b=DNPcIDAG4sgJGEVWSvTnKbas782FnWaRlUWQWq+rnbafIR3ZRyFTebDPBmkNFciNG0
-         oeP2c7DnbfYGjSb2JYwnV+9LuEAT3xEwAlRIFEM5Az32x1iXDRFgEjJbSmfF7xEv94xd
-         /mGH82AoopdZJ+O0y7GGkeiqG1lYeCOvzDV4sClkgR/ZzTmFX1asWRk6XS12BJPU0pVc
-         4Q1mxPACtzeGNVLGikuQLdTwb3pqtEWagzAMj9iLVjBMVnO12tqAFAv42WoMzpC7E8GN
-         yNmXq41R7empuFlCvYs97OhQrd7I7EVfAxd1hJBZFgDwMmj41ZWkuuyTZGSHW75V71hO
-         GIqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796910916; x=1797515716;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=e0RGQ8Eei12ncDkhUS79jDtzdZUr0xB6fsUuJXWE3vI=;
-        b=Mvy7OeJgiSm9YO018fjczZmbzjJsfc7qlFN3DVAbxhX1w4Bkd/tTZylTrfMSFqHmsI
-         G4TTPeWKpEFWPtDexjfoMSpu16sdApLazsPXygMUWhAP0mqu3kHyI2hIh9tf+OHZqgjG
-         bSFLzL8CBkHv/B8tDAYdZkC5W35PVINHFLYzjbU13BP2cf7P2c/0RoCnBS8MDbS6UDqx
-         IEtBtPUeei08VyDHwOd5Uw+NgoQlxPCSqNQ7sjAO5KsNEtQQwk9Rk+3AqfE5nXNcR2Za
-         c6NpmMVN5ga67eaKr/vvXClypk+intEMYz4F9OR8EhQQn6n1hoQf7vw/4GspPOEiy4TO
-         QOhQ==
-X-Gm-Message-State: AB4q+uGrQyJ+2ZePovTTuSPkR/JeSCpVd2p7x2g1Q90ROjiI7m4g+bu/
-	WFi073aBaJoyEi6+rjp7K58DSISCNg6OCFC8311wM2znUpYagj6C/9ncSDmvgF+/VO00KdH4xKS
-	98oMUYZrPEB+JGkAMrofTF7hPDI6LVEkTy5DHs6W1JUrwmdb/Tk9sTJ9dAL6jrHoc2BWU4TT6wl
-	VYRxY=
-X-Gm-Gg: AZFdTZdGkZksdSwNlJIgq1Y/VHCsnLu57PZBN1v38rT9kZAWM4UjtO27ilmCieq/D9F
-	Anvr5EYkAL2FwqdujR1YIK4RP72+HucENXUBBXwitWljlgNtXGDACpV8y44MzBK9JjhmqNhRAMi
-	PMC39wAKTJ7khVHkVZi5nG251C7aG7dDy5RH5i5leokTeI3j4ZpjYS8G5mRGiSh3Xfu2F4Bn+go
-	vH/pLXlcROkeDH91R8tqn3VqUHvjzQivG7cGlwALOrsczlmwFdAkJvpp7HDYo/MJ6aC5Aqh46yA
-	9QoZlHXs5fLoPHungOkdyUN3b/UpAAvJwmIen21VQ49X/LInBHcB+i//rk1JRsw5TY7c+8ZxKgW
-	mQZlMmy7+m96W12etNjvjfQ4jxVn5pAbB4RC37pjsl2WzTnGaijqgiEhIn1Zn7bw/lOCnYnW0rD
-	YrIcA=
-X-Received: by 2002:a17:90b:1dce:b0:3b4:1934:721a with SMTP id 98e67ed59e1d1-3b86f55682dmr6424160a91.60.1796910915805;
-        Thu, 10 Dec 2026 05:55:15 -0800 (PST)
-X-Received: by 2002:a17:90b:1dce:b0:3b4:1934:721a with SMTP id 98e67ed59e1d1-3b86f55682dmr6424117a91.60.1796910915040;
-        Thu, 10 Dec 2026 05:55:15 -0800 (PST)
-Received: from hu-kamalw-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d39914bsm4255086a91.9.2026.12.10.05.55.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:55:14 -0800 (PST)
-Date: Thu, 10 Dec 2026 19:25:10 +0530
-From: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rtc@vger.kernel.org,
-        Alexandre Belloni <alexandre.belloni@bootlin.com>
-Subject: Re: [PATCH v2 2/2] rtc: qcom: rtc-glink: Add new driver to support
- alarms on Glymur & Hamoa boards
-Message-ID: <pvmsny2pn7av7tecyb4ig4dbp54vyaschoes75xr2rgaspsj3u@7i23lspdhow6>
-References: <20261103-rtc-glink-cleanup-v2-0-895eb6e8d890@qti.qualcomm.com>
- <20261103-rtc-glink-cleanup-v2-2-895eb6e8d890@qti.qualcomm.com>
- <sashiko-outbox-194313@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=SweDr0wK
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=b2HTDuXCl9DTFWXAF2TFYMFKCf213sSwqO+nqxZ1hBr5+Zmd/8t+vOPDf8zTifEgJhZbsLeJW+ziVFgapbuOUp7dvrrJGP7EBoU1Q/NBsXLZP3naJMiprFEcB/G+eagkn7Lom917jFNgtTnQHCHUPpfxdJ7RdcC+gxlm9H7OE87Gp3eY3xeArxUqHZY+pNt9msEPuAqjiUmC4RUPmKclXHd6d3n8fhu/PuPFuOtDRAbVVurfm4YFMkdzgMFiuh+obOrku3Tw1AcYq8quKQ0YUuwUBk5fYNzGh6kM/vGaPU6z4ndDXdyo6tTtg7zrKDurj9wu67LS6X1WUYTsQZy4ow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ll3Rp2Z+hXCbUDeL6kBwwNpwdcfk+NyjgbT0TncZIY4=;
+ b=gR3gdpUoLZp3Ed4qQB6RCcbKrfWi4kp6RNZHBaBX8aDHBPwva0DOgYcpU1MlmY7LNQlMMW7UThNsRyLygB5+o0JYZ5syJKdWLDggTtnIoyFmI32o67hrSZu5+cpij4EGoKtkHTUTflCfw3oEejHiQm3ZfyR0KnRRfmgJLCW0oukzkP8OL61X7ZW5mXf59pvPSnK4dkpy/RcrIP2futexS2EZ3uD5D1hQLVjK96q0X1mWDPBj2DDwmpV+KGDTA60d4lX/iYv9qNyXdummDszQ/D+41aLnnWpEyRnPkA0YDYL83PbvRHCS3S/X1m707K8zx+rU/h1V0YvePfm2Ks6ang==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ll3Rp2Z+hXCbUDeL6kBwwNpwdcfk+NyjgbT0TncZIY4=;
+ b=SweDr0wKE1wlanBbC7a+Vwpw+Q/Zd8bA4f2tQIDiQLackz2qTU8zeQF7i++U85SP1tlE49gZBfCabCveFJJFbNJz6HtRk53EbfosYnyb0AIGOWGAsir7KQ8lY5zC2L0HXlQZAp4Y9XNb0G1AdoEeITdpH57kZb6g0FPsGMRhtiRgmgidhOaP3AQXJ3SUvekRYYOtGjAWw7EzgFylciQVqZrcuvtkr0R9QTNNsXfsFX+y2H2AkDcwtzdiDnaPTE5QkCb4A+KD6NJaYihR0pNRTjAz0TxMejIs/9jHiisTEJ7a3avba94Cl6xdQxckkhsLXuK6DbQW3kSyHGxtV6GVWQ==
+Received: from GV2PR04MB11740.eurprd04.prod.outlook.com
+ (2603:10a6:150:2cd::13) by VI0PR04MB172310.eurprd04.prod.outlook.com with
+ HTTP via P2P; Thu, 10 Dec 2026 14:06:26 +0000
+Received: from GV2PR04MB11740.eurprd04.prod.outlook.com
+ ([fe80::ca5f:7e1c:a67a:a490]) by GV2PR04MB11740.eurprd04.prod.outlook.com
+ ([fe80::ca5f:7e1c:a67a:a490%6]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 14:06:26 +0000
+From: Claudiu Manoil <claudiu.manoil@nxp.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
+CC: "imx@lists.linux.dev" <imx@lists.linux.dev>, "Frank.Li@kernel.org"
+	<Frank.Li@kernel.org>, Wei Fang <wei.fang@nxp.com>, dl-S32 <S32@nxp.com>
+Subject: RE: [PATCH net-next] net: enetc: Add VF workaround for erratum
+ ERR053454
+Thread-Topic: [PATCH net-next] net: enetc: Add VF workaround for erratum
+ ERR053454
+Thread-Index: AQHdhylCHmPr+JPqeUGQnkJVoWjU9LdU1pCAgAFblPA=
+Date: Thu, 10 Dec 2026 14:06:26 +0000
+Message-ID:
+ <GV2PR04MB117400B01B1CE2DFE389EFB5096542@GV2PR04MB11740.eurprd04.prod.outlook.com>
+References: <20261208153150.2635334-1-claudiu.manoil@nxp.com>
+ <sashiko-outbox-259053@kernel.org>
+In-Reply-To: <sashiko-outbox-259053@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: GV2PR04MB11740:EE_|VI0PR04MB172310:EE_
+x-ms-publictraffictype: Email
+client-request-id: 8a225062-9662-4da6-b480-0df84ffb1e36
+request-id: 07238773-5f78-420a-5e3b-08df56c6c786
+x-ms-office365-filtering-correlation-id: 07238773-5f78-420a-5e3b-08df56c6c786
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|19092799006|1800799024|23010399003|376014|366016|11063799006|4143699003|6133799003|261009223027099003|38070700021|18002099003|22082099003|10067099003|56012099006|261102123227099003|261026121527099003|261022105027099003|261028144727099003|261021135927099003|261026140227099003|261022075727099003|261021121427099003;
+x-microsoft-antispam-message-info:
+ xGOprPKAlmp/qeXGMoVqpItfxkFgnkDI+AP9ElE0l7rqU9BL2ZkPXRaPAtU+uWRIJd1mUXA2nLG+Ge3+U0zn+u8uUmxRHgKOKgIt/sl7lRLaFb8UFY13DgZFZzLme9SlWOExUml3O8MR4j78QK78IVmyYPAg1X8DppBM/7uvV6+rcLiXfiptXIg3Edp3bmkI97fX4jG2lbgqBvr8iIK/R1gHEYKGtInOBMDIDc5CNkXLMj4pLGIOyhwaQ47+fflWIJ8n0EGcX+fmKqRuMSesHTfXtXa3gg2UWMjlVx5CyFPk5ZiAI/3HoyvoBN8Ia8Ucb9oTZYmlsu8QICFRPR590gBcg+sFkpSY8pHDf1rgV3tj6irGVARQQ7OsGMzP617H4r1EqNS4l0hIA58KbgT2opu8MCcB54G1NLzd1GIY/CxfPbibFQjZgXl1fehfH9OyLxTm0LDzc4uYWbtY426mbUTmr8WS+aaTvA0PNj+QAWkVVBFrR3UwFgQSTHhcF//YlsNDyhqmLLBqPh4Po4OEiZfzOj4xz+TKIg9HXOk4li9+6jAsLDPMiIZX45L23Xn5wQUYsfI7laUDLMC6ZkehLFZy/A9sxf3cLqPstaL2dTMcrVle1p+dTxcDjrgLUxBwvJvp/HbGR2Pb8Ag78f/w/0RUjqgjdd/VzJzlWHuRsgQrwDCae9R3caq5gOeM4OfPZHXhwLdKdTyBdn02ZwBjNG0GZr/zPuX5NBHtBnGaWJ4=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(23010399003)(376014)(366016)(11063799006)(4143699003)(6133799003)(261009223027099003)(38070700021)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261021135927099003)(261026140227099003)(261022075727099003)(261021121427099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?Yk9qQEXffA2jOd4OcFW57txJHad2RRDIREnwimn10c0vrhwkfKC2Ft3IXID6?=
+ =?us-ascii?Q?4dMn78kj0SSU/og7r4aDoldFFNvbjpAuVlDvJUKEt9NB7n1lkfAeQmSNFq+o?=
+ =?us-ascii?Q?7bKzQ/fAtTV6Z2A1EqC9jW0+5NpNupBQnAerjzTMJ97ytLXEelfJ0dxKGllK?=
+ =?us-ascii?Q?7K8Q/vxH29DgmkS3oGD3hARpEcDcFLP+CFUJo+8COSWX3HTodc0NnRyYTYkg?=
+ =?us-ascii?Q?xLYTc1vl0rxyfgQs39JIIDlvAvwlJSOhuFJS9jnA2gnvy46SyQxprh320MQW?=
+ =?us-ascii?Q?jAnWzZluMdy4nC33QdbDTafdrv/GAAXyNynSJ5kUIq00kApqzvPRN1awzj8S?=
+ =?us-ascii?Q?sh/om4+TIDuwMDyqRfyKnOI6X2Zfa78GqCmMSfb6cEF0ugBy3RLbJy/rp8tZ?=
+ =?us-ascii?Q?Rfc72jU8IsETWZKjiaxY6gmDbn/BuIQUbvISL4IDTC33YkudTfF0PUj+CzRC?=
+ =?us-ascii?Q?VWsumvz85zqGw7vHg5gm7b8PtVgdyuGR71xF1kJP1mT4ifEfBZb+rZQBWzgW?=
+ =?us-ascii?Q?PVvRbANDypKakG7QUI5IcTGrHfLLw04ACGty6src7fSnk6B0eEUJiTcj848p?=
+ =?us-ascii?Q?BbXk0c/+pxEEhKO5by6qrvibl3it1sPWpHM51NnK9uF83qGyaAOmDOewZ0o1?=
+ =?us-ascii?Q?XTGTbR9AY7CLzWk63Ri3jfgAG8JE6guLBY3Fopele/O4c/zUB2GXYRFLBHlq?=
+ =?us-ascii?Q?fW9vywHs3EkoiMJ6EKWYnIZBbtdE95yWC2aixaArYb6VHcehLD9xYWKAVAFN?=
+ =?us-ascii?Q?x/Ms1ssOlJiAhFIIXIsSRDJoFV8+lze35qWM8ikngK0TyjOXeubc0LfDO46b?=
+ =?us-ascii?Q?wpLAvI3Q/cutZl2GdmO4F3fSYoYo8QjYV1sbYj7o9NrZmFTyY27eAr1fanLP?=
+ =?us-ascii?Q?JM0AQ7TRb+pM66kbxgNyAapMNJMge3iZA/8oSMj/dY0s1Wq1SazHf6Cz6KYY?=
+ =?us-ascii?Q?ViEMbvsoisfDEYSMhTngebEC2AyGXy5TSLOsZvNtk3OFZVTxN1V+o2e4ES87?=
+ =?us-ascii?Q?Pbbhs+RJb5et+1mbfnJghMssX5slijXYpPK74l35Xd58vi/T5l4kB6XM8rFt?=
+ =?us-ascii?Q?lz3iCYquun9Vg5akVoYzctPNkTcvSq1Xa4zgFVhhCjkEvccL2fUyLcIKM9Oe?=
+ =?us-ascii?Q?Jk5mO3NhEp1EqpE9e6Eh/cufJYgXhqekF+yIEJyPw4LPW4q7hgsvwaq6kUEt?=
+ =?us-ascii?Q?xi/mpaxtnLXAN3t8NzVyUneerzTZWshhohaSnlxg1HXMVTSEtgU85YxOUxOf?=
+ =?us-ascii?Q?J5KxzGoGaUGWTSP7Zjj8CIDL3niQ/IQubHNp6aBBTprFUSVnAahqCnAsJhEl?=
+ =?us-ascii?Q?DwMhHGU4h/xUOuC1IeB79+Xwc4E95vRJI2vFuS5YvnMVgklA9bxrFdqaSWSB?=
+ =?us-ascii?Q?0q8TqVFs/Nh/4b9P77xBpG6OmuAUqcNzJlB9TkENogZDrCtNtWefK08UT5QC?=
+ =?us-ascii?Q?6SfZ9vgv/0+rmCuVXCrkQ4tzEe9R+YTGVE5uUmgcFoAoDNk/CHQDZe7GryZd?=
+ =?us-ascii?Q?+TcVBgd/FG6uPXx3mzFUMqz74gbSHM1+JsRH3Epnzm5YIPljS9QOse7bxIip?=
+ =?us-ascii?Q?Vnx9QXm/gFjnH/kZIySA6hMDEdY33cP/lUZE//kerGbUbNdDsYhnJZ1TfD26?=
+ =?us-ascii?Q?6mWP5dl3S7jv2SGKBk9CSu36fzjNSKEI3L5b9AG9/PLx3MPBhhfOPO8+8eka?=
+ =?us-ascii?Q?iPwFDPCWsQEBmQiDA9HjNHf/eI8Tp04pE1Vc7utxBJXJ2RhwhmWXkazIC6aM?=
+ =?us-ascii?Q?H8zew9QrQQ=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -123,521 +147,225 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-194313@kernel.org>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1NSBTYWx0ZWRfX92031LJqUcqQ
- pQnpRUzJgJvYrXkvlfgnfnsZdYlBPfi9Z3KUqn7Ed4CWJNMOtyIB/q85RROEFLNjKGHpi5DyF7C
- v4oTiQDY59emW+LeWZHcdBaPaDtO5NK3WDW1t6ja0e1mHG2Rg0c6wAe0WL4sBiIxs2Tiuc0Kal4
- 7LLjBugnB2RQjLHrdRwx4Be1Ym9JePPyxOkfjVFSF5U6RQH5C+Y8AnoFaIItt4xrpY0ECE2faYb
- c7TkXCAv0nptfuRobYa1vLyo0hUhsRXwNEajSvm/z6R8f9iYXSAZSRKiptD3sc2lNBWC7kZiZUl
- s/u1bMJe5DLVZt8MMjAmWctlzdFPBpdEV50hZ5O4HTmOaOWeFdScGAe0EF0c6mJQ631N927OQC4
- 5fe9DwuPOr9UQ+yN0ofDuoPH9BwTfDKywtqsWBQws4aWenF08COS3zvpZJUXv9qkoZ+FImC1Knm
- KP8f592WHO6AcswajXg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1NSBTYWx0ZWRfXxMlKtonSMQmA
- Plit9NTTaE7/lPIBL1pV5uFXxTm7rjUBVlFTsJ3azs4dBPnKaTMKm5UaV0Pq7nTwnRQGw2jUcd0
- qBMWjsXuJyG1N65ObH8IDvY11Z5KIL8=
-X-Proofpoint-ORIG-GUID: Ld_jsv7SqZPhvlR8RpZc2fxSLuoeNsLY
-X-Authority-Analysis: v=2.4 cv=FuaQbGrq c=1 sm=1 tr=0 ts=6b1aaf44 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=yMhMjlubAAAA:8 a=VwQbUJbxAAAA:8 a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8
- a=AoVSUlGLyKBQiAHhWGsA:9 a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
- a=iS9zxrgQBfv6-_F4QbHw:22 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-GUID: Ld_jsv7SqZPhvlR8RpZc2fxSLuoeNsLY
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 lowpriorityscore=0
- priorityscore=1501 malwarescore=0 clxscore=1015 phishscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100055
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: GV2PR04MB11740.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07238773-5f78-420a-5e3b-08df56c6c786
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 14:06:26.0826
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: dVj4ODoI0Y+Rz5LimRWt5P0+x5BwIsJ7IFU+fi1KEnhpN1Js05+5lqPXTLTSnFUIUWYRud69caNEcZ8fYru3CQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB172310
 
-On Mon, Nov 02, 2026 at 11:06:18PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 9 potential issue(s) to consider:
-> - [High] rtc: qcom-glink: permanent -EAGAIN wedge and races in qcom_rtc_glink_request()
-> - [High] rtc: qcom-glink: UAF and ERR_PTR dereference on qcom_rtc_glink_probe() failure
-> - [High] rtc: qcom-glink: u32 wrap-around in qcom_rtc_glink_get_alarm() and set_alarm()
-> - [High] rtc: qcom-glink: indefinite probe deferral in qcom_rtc_glink_probe() with PDR
-> - [Medium] rtc: qcom-glink: ignored status in qcom_rtc_glink_set_timer_value()
-> - [Medium] rtc: qcom-glink: unbalanced device_init_wakeup() on probe error and remove
-> - [Medium] rtc: qcom-glink: returning -EINVAL instead of -ETIME in qcom_rtc_glink_set_alarm()
-> - [Medium] rtc: qcom-glink: premature client unregister in qcom_rtc_glink_remove()
-> - [Medium] rtc: qcom-glink: wakeup race from deferring rtc_update_irq() to workqueue
+From: sashiko-bot@kernel.org <sashiko-bot@kernel.org>
+Sent: Wednesday, December 9, 2026 5:32 PM
+> To: Claudiu Manoil <claudiu.manoil@nxp.com>
+> Cc: imx@lists.linux.dev; Frank.Li@kernel.org
+> Subject: Re: [PATCH net-next] net: enetc: Add VF workaround for erratum
+> ERR053454
+>=20
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] net: enetc: SIBCAR/SICCAR restored too late after VF FLR in
+>   enetc_pci_probe()
+> - [Medium] net: enetc: pci_set_master() called before VF FLR in
+>   enetc_pci_probe()
+> - [Medium] net: enetc: VF FLR in enetc_pci_probe() lacks
+>   pci_cfg_access_lock()
+> - [Medium] net: enetc: ERR053454 workaround in enetc_pci_probe() misses
+>   PCI-core VF FLRs
 > --
-> 
-> commit 3cad1ec82d81d9d80a30f2fc1c26ef5d59d6afbe
-> Author: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
-> 
-> rtc: qcom: rtc-glink: Add new driver to support alarms on Glymur & Hamoa boards
-> 
-> This commit adds the rtc-qcom-glink auxiliary driver under pmic_glink to
-> support RTC time read/write operations and alarm notifications relayed by
-> remote firmware on Qualcomm Glymur and Hamoa platforms.
-> 
-> Link: https://learn.microsoft.com/en-us/windows-hardware/drivers/bringup/acpi-defined-devices
-> 
-> > diff --git a/drivers/rtc/rtc-qcom-glink.c b/drivers/rtc/rtc-qcom-glink.c
-> > new file mode 100644
-> > index 0000000000000..b1394b08e28d2
-> > --- /dev/null
-> > +++ b/drivers/rtc/rtc-qcom-glink.c
-> 
-> [ ... ]
-> 
-> > +static int qcom_rtc_glink_request(struct qcom_rtc_glink *rtc_glink,
-> > +				  void *data, size_t len)
-> > +{
-> > +	unsigned long flags;
-> > +	bool timed_out = false;
-> > +	int ret;
+>=20
+> commit be9ff4ab73bca3a0d38fc662d997935132ee96ed
+> Author: Claudiu Manoil <claudiu.manoil@nxp.com>
+>=20
+> net: enetc: Add VF workaround for erratum ERR053454
+>=20
+> This commit adds a workaround for erratum ERR053454 on ENETC v4 VFs by
+> saving ENETC_SICAR0 before the probe-time FLR and restoring ENETC_SICAR0
+> and ENETC_SICAR2 in enetc_configure_si().
+>=20
+> > diff --git a/drivers/net/ethernet/freescale/enetc/enetc.c
+> b/drivers/net/ethernet/freescale/enetc/enetc.c
+> > index e3aa117d323d5..7006bc0e33df2 100644
+> > --- a/drivers/net/ethernet/freescale/enetc/enetc.c
+> > +++ b/drivers/net/ethernet/freescale/enetc/enetc.c
+> > @@ -2548,6 +2548,10 @@ int enetc_configure_si(struct enetc_ndev_priv *p=
+riv)
+> >  		enetc_wr(hw, ENETC_SICAR0,
+> >  			 ENETC_SICAR_RD_COHERENT |
+> ENETC_SICAR_WR_COHERENT);
+> >  		enetc_wr(hw, ENETC_SICAR1, ENETC_SICAR_MSI);
+> > +	} else if (si->errata & ENETC_ERR_VF_CACHE_ATTR) {
+> > +		/* ERR053454: restore SIBCAR and SICCAR after VSI FLR */
+> > +		enetc_wr(hw, ENETC_SICAR0, si->cache_attr);
+> > +		enetc_wr(hw, ENETC_SICAR2, si->cache_attr);
+> >  	}
+> >
+> >  	/* enable SI */
+>=20
+> [Severity: Medium]
+> Is restoring ENETC_SICAR0 and ENETC_SICAR2 in enetc_configure_si() too
+> late after the FLR in enetc_pci_probe()?
+>=20
+> Right after enetc_pci_probe() returns in enetc_vf_probe(),
+> enetc_vf_get_revision() -> enetc_vf_get_ip_minor_revision() issues a
+> mailbox DMA from dma_alloc_coherent() memory while both registers still
+> hold the post-FLR reset values, risking a silent fallback to ENETC_REV_4_=
+1.
+
+False, the PSI-VSI mailbox is controlled by the SIMCAR register (offset 0x4=
+4),
+that is SICAR1, which is not affected by this erratum. So, the cache attrib=
+utes
+for the mailbox are configured correctly at this stage and the mailbox is
+functional (not affected by this erratum).
+
+>=20
+> In addition, si->ops->setup_cbdr() enables the CBDR before ENETC_SICAR2 i=
+s
+> restored.  Any probe error before enetc_configure_si() also frees si
+> without restoring the registers, leaving ENETC_SICAR0 clobbered for later
+> probes until a PF FLR.
+>=20
+
+I'm not aware of any issue if the CBDR is enabled before SICAR2 is restored=
+,
+since the CBDR is not used: there's no DMA until SICAR2 is restored.
+In case the VF probing fails before that I don't see any issue either. The =
+next
+time the VF probes the same steps are followed, and SICAR registers will be
+restored again for that VF.
+
+>=20
+> Restoring both registers right after pci_restore_state(pdev) in
+> enetc_pci_probe() would avoid all three issues and drop the need for
+> si->cache_attr and ENETC_ERR_VF_CACHE_ATTR.
+>=20
+
+Not necessary so far.
+
+>=20
+> > @@ -3717,12 +3721,18 @@ static void enetc_detect_errata(struct enetc_si=
+ *si)
+> >
+> >  int enetc_pci_probe(struct pci_dev *pdev, const char *name, int sizeof=
+_priv)
+> >  {
+> > +	bool is_enetc4_vf =3D false;
+> >  	struct enetc_si *si, *p;
+> >  	struct enetc_hw *hw;
+> >  	size_t alloc_size;
+> >  	int err, len;
+> >
+> > -	pcie_flr(pdev);
+> > +	if (pdev->revision =3D=3D ENETC_REV4 && pdev->device =3D=3D NXP_ENETC=
+_VF_DEV_ID)
+> > +		is_enetc4_vf =3D true;
 > > +
-> > +	/*
-> > +	 * Reinit the completion before request_pending becomes visible to
-> > +	 * qcom_rtc_glink_pdr_notify(), so a concurrent SSR down-transition
-> > +	 * can't complete() a stale completion that gets wiped out by
-> > +	 * reinit_completion() right after.
-> > +	 */
-> > +	reinit_completion(&rtc_glink->ack);
-> > +	rtc_glink->error = 0;
-> > +	rtc_glink->resp_valid = false;
+> > +	if (!is_enetc4_vf)
+> > +		pcie_flr(pdev);
 > > +
-> > +	spin_lock_irqsave(&rtc_glink->state_lock, flags);
-> > +	if (!rtc_glink->service_up || rtc_glink->timed_out) {
-> > +		spin_unlock_irqrestore(&rtc_glink->state_lock, flags);
-> > +		return !rtc_glink->service_up ? -ECONNRESET : -EAGAIN;
+> >  	err =3D pci_enable_device_mem(pdev);
+> >  	if (err)
+> >  		return dev_err_probe(&pdev->dev, err, "device enable
+> failed\n");
+>=20
+> [Severity: Medium]
+> Skipping the initial pcie_flr() for ENETC v4 VFs means pci_set_master()
+> now runs before the deferred FLR; can an un-reset VF issue stale DMA
+> before or during pcie_flr()?
+>=20
+> If the VF enters probe with leftover active rings (for example after
+> kexec/kdump or an unclean teardown), enabling PCI_COMMAND_MASTER
+> before reset lets it initiate DMA before and during pcie_flr(), risking s=
+tale
+> memory accesses or FLR pending-transaction timeouts.
+>=20
+> Reading ENETC_SICAR0 only requires memory decoding from
+> pci_enable_device_mem(), so pci_set_master() could be moved after the VF
+> FLR, with Bus Master cleared before pcie_flr() as
+> pci_dev_save_and_disable() does.
+>=20
+
+Seems more a theoretical case, I didn't encounter any DMA issue with curren=
+t
+approach. However, it's worth considering moving pci_set_master() until aft=
+er
+VF FLR for the erratum workaround as well.
+
+>=20
+> > @@ -3779,8 +3789,26 @@ int enetc_pci_probe(struct pci_dev *pdev, const
+> char *name, int sizeof_priv)
+> >
+> >  	enetc_detect_errata(si);
+> >
+> > +	if (is_enetc4_vf) {
+> > +		si->cache_attr =3D enetc_rd(hw, ENETC_SICAR0);
+> > +		si->errata |=3D ENETC_ERR_VF_CACHE_ATTR;
+> > +
+> > +		/* The FLR clears the PCI config space, so save and restore
+> > +		 * it around the reset, as the PCI core does.
+> > +		 */
+> > +		pci_save_state(pdev);
+> > +		err =3D pcie_flr(pdev);
+> > +		pci_restore_state(pdev);
+> > +		if (err) {
+> > +			dev_err(&pdev->dev, "VF FLR failed: %d\n", err);
+> > +			goto err_flr;
+> > +		}
 > > +	}
-> > +	rtc_glink->request_pending = true;
-> > +	spin_unlock_irqrestore(&rtc_glink->state_lock, flags);
-> > +
-> > +	ret = pmic_glink_send(rtc_glink->client, data, len);
-> > +	if (!ret && !wait_for_completion_timeout(&rtc_glink->ack, HZ)) {
-> > +		ret = -ETIMEDOUT;
-> > +		timed_out = true;
-> > +	}
-> > +
-> > +	spin_lock_irqsave(&rtc_glink->state_lock, flags);
-> > +	rtc_glink->request_pending = false;
-> > +	rtc_glink->timed_out |= timed_out;
-> > +	spin_unlock_irqrestore(&rtc_glink->state_lock, flags);
-> > +
-> > +	return ret < 0 ? ret : rtc_glink->error;
-> > +}
-> 
-> [Severity: High]
-> As reported by Sashiko on v1 [1], can a timeout in qcom_rtc_glink_request()
-> permanently wedge the driver into returning -EAGAIN for all subsequent RTC
-> operations?
-> 
-> When wait_for_completion_timeout() expires, qcom_rtc_glink_request() sets
-> rtc_glink->timed_out = true, and every later call to qcom_rtc_glink_request()
-> immediately returns -EAGAIN while rtc_glink->timed_out remains set.
-> rtc_glink->timed_out is only cleared in qcom_rtc_glink_callback() when a
-> response arrives while !rtc_glink->request_pending, or in
-> qcom_rtc_glink_pdr_notify() on a down-transition. If a request times out
-> because the message was dropped by firmware and no late reply or SSR
-> down-transition ever occurs (noting that Glymur sets pdr_available = false),
-> won't rtc_glink->timed_out stay true forever?
-> 
-> In addition, neither qcom_rtc_glink_callback() nor qcom_rtc_glink_pdr_notify()
-> clears rtc_glink->request_pending under state_lock. If the response or a PDR
-> down-notification arrives on another CPU right after
-> wait_for_completion_timeout() returns 0 and before qcom_rtc_glink_request()
-> re-acquires state_lock:
-> 
-> CPU0                                  CPU1
-> qcom_rtc_glink_request()
->   wait_for_completion_timeout() -> 0
->   timed_out = true;
->                                       qcom_rtc_glink_callback()
->                                         spin_lock_irqsave(&state_lock)
->                                         pending = rtc_glink->request_pending;
->                                         /* pending is true, consumes reply */
->                                         spin_unlock_irqrestore(&state_lock)
->   spin_lock_irqsave(&state_lock)
->   rtc_glink->request_pending = false;
->   rtc_glink->timed_out |= timed_out;
->   spin_unlock_irqrestore(&state_lock)
-> 
-> Because CPU1 already consumed the response while request_pending was still
-> true, no further response will arrive to clear rtc_glink->timed_out. The same
-> happens if qcom_rtc_glink_pdr_notify() runs with !up in that window and clears
-> rtc_glink->timed_out before CPU0 sets rtc_glink->timed_out |= true.
-> 
-> Also, in the early exit path of qcom_rtc_glink_request():
-> 
-> 	if (!rtc_glink->service_up || rtc_glink->timed_out) {
-> 		spin_unlock_irqrestore(&rtc_glink->state_lock, flags);
-> 		return !rtc_glink->service_up ? -ECONNRESET : -EAGAIN;
-> 	}
-> 
-> rtc_glink->service_up is re-read after dropping state_lock. If service_up was
-> false under the lock and qcom_rtc_glink_pdr_notify() sets service_up = true
-> before the return expression is evaluated, qcom_rtc_glink_request() returns
-> -EAGAIN instead of -ECONNRESET, causing qcom_rtc_glink_probe() to fail with
-> -ENODEV instead of -EPROBE_DEFER.
-
-ACK. Will clear timed_out after a bounded cooldown instead of latching it
-forever, and will drop the lock-free re-read of service_up.
-
-> 
-> > +
-> > +static int qcom_rtc_glink_set_timer_value(struct qcom_rtc_glink *rtc_glink,
-> > +					  u32 timer_id, u32 timer_value)
-> > +{
-> > +	struct qcom_rtc_glink_set_timer_req msg = {
-> > +		.hdr.owner = cpu_to_le32(PMIC_GLINK_OWNER_RTC),
-> > +		.hdr.type = cpu_to_le32(PMIC_GLINK_REQ_RESP),
-> > +		.hdr.opcode = cpu_to_le32(RTC_GLINK_SET_TIMER_VALUE),
-> > +		.timer_id = cpu_to_le32(timer_id),
-> > +		.timer_value = cpu_to_le32(timer_value),
-> > +	};
-> > +
-> > +	dev_dbg(rtc_glink->dev,
-> > +		"TX opcode=0x%x timer_id=%u timer_value=%u\n",
-> > +		RTC_GLINK_SET_TIMER_VALUE, timer_id, timer_value);
-> > +	return qcom_rtc_glink_request(rtc_glink, &msg, sizeof(msg));
-> > +}
-> 
+>=20
 > [Severity: Medium]
-> Does qcom_rtc_glink_set_timer_value() ignore firmware failure statuses
-> returned in struct qcom_rtc_glink_timer_resp?
-> 
-> The comment above struct qcom_rtc_glink_timer_resp notes that for
-> RTC_GLINK_SET_TIMER_VALUE, resp->value holds the pass/fail status. However, in
-> qcom_rtc_glink_callback(), case RTC_GLINK_GET_TIMER_VALUE falls through to
-> case RTC_GLINK_SET_TIMER_VALUE and unconditionally sets rtc_glink->error = 0:
-> 
-> 	case RTC_GLINK_GET_TIMER_VALUE:
-> 		fallthrough;
-> 	case RTC_GLINK_SET_TIMER_VALUE: {
-> 		const struct qcom_rtc_glink_timer_resp *resp = data;
-> 		...
-> 		rtc_glink->resp_value = le32_to_cpu(resp->value);
-> 		rtc_glink->resp_valid = true;
-> 		rtc_glink->error = 0;
-> 
-> And qcom_rtc_glink_set_timer_value() returns qcom_rtc_glink_request() directly
-> without inspecting rtc_glink->resp_value or verifying that the response opcode
-> matched the pending request. Should RTC_GLINK_SET_TIMER_VALUE check
-> le32_to_cpu(resp->value) and set rtc_glink->error = -EIO when non-zero, similar
-> to RTC_GLINK_SET_REAL_TIME?
+> Should the save/FLR/restore sequence be bracketed with
+> pci_cfg_access_lock(pdev), and should pci_save_state() be checked for
+> errors?
+>=20
+> pci_iov_add_virtfn() exposes the VF sysfs config file before probe runs,
+> and userspace config accesses only synchronize on pci_cfg_access_lock(),
+> not device_lock():
+>=20
+> CPU0 (probe)                      CPU1 (userspace / udev)
+> enetc_pci_probe()
+>   pci_save_state(pdev)
+>   pcie_flr(pdev)
+>     /* 100 ms FLR window */       pci_read_config()
+>                                     pci_user_read_config_*()
+>                                       /* block_cfg_access =3D=3D 0 */
+>                                       <-- reads discarded/reset config
+>   pci_restore_state(pdev)
+>=20
+> Concurrent sysfs config reads or writes during the FLR window can return
+> invalid data, trigger AER errors, or be lost across restore.  Ignoring
+> pci_save_state()'s return value can also proceed with FLR after an -ENOME=
+M
+> capability save failure, as netc_switch_reset() avoids.
+>=20
 
-ACK. Will check resp->value on SET_TIMER_VALUE and surface -EIO on failure
-instead of forcing success.
+Seems pci_save_state() may complicate things, though the return value is
+checked in very few places - other ethernet drivers mostly don't check it
+either. For the VF, pci_save_state() does few operations and should be
+fast anyway...
 
-> 
-> [ ... ]
-> 
-> > +static int qcom_rtc_glink_set_alarm(struct qcom_rtc_glink *rtc_glink,
-> > +				    struct rtc_wkalrm *alarm)
-> > +{
-> > +	time64_t alarm_t = rtc_tm_to_time64(&alarm->time);
-> > +	struct rtc_time now_tm;
-> > +	time64_t now_real, secs_until_alarm;
-> > +	u32 fw_current, fw_alarm;
-> > +	int ret;
-> > +
-> > +	ret = qcom_rtc_glink_get_time(rtc_glink, &now_tm);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	now_real = rtc_tm_to_time64(&now_tm);
-> > +	secs_until_alarm = alarm_t - now_real;
-> > +	dev_dbg(rtc_glink->dev, "set_alarm: now_real=%lld alarm_t=%lld delta=%lld\n",
-> > +		now_real, alarm_t, secs_until_alarm);
-> > +
-> > +	if (secs_until_alarm < 0)
-> > +		return -EINVAL;
-> 
 > [Severity: Medium]
-> Should qcom_rtc_glink_set_alarm() return -ETIME instead of -EINVAL when the
-> alarm time has already passed?
-> 
-> In drivers/rtc/interface.c, __rtc_set_alarm() reads the current time, checks
-> scheduled <= now, and then calls rtc->ops->set_alarm(). Because
-> qcom_rtc_glink_set_alarm() performs another GLINK round-trip via
-> qcom_rtc_glink_get_time(), the RTC second can tick past alarm_t during that
-> IPC call.
-> 
-> The callers of __rtc_set_alarm() in drivers/rtc/interface.c
-> (rtc_timer_enqueue(), rtc_timer_remove(), and rtc_timer_do_work()) check
-> specifically for -ETIME to expire the timer immediately via rtc->irqwork.
-> Returning -EINVAL causes rtc_timer_do_work() to drop the timer after retries
-> without firing it, leaves the next timer unscheduled in rtc_timer_remove(),
-> and fails 1-second UIE timers in rtc_timer_enqueue(). Also, if
-> secs_until_alarm == 0 when alarm->enabled is true, programming fw_alarm =
-> fw_current + 0 sets an alarm timestamp that expires before the remaining GLINK
-> requests finish.
+> Does putting the ERR053454 workaround only in enetc_pci_probe() miss
+> PCI-core-initiated VF FLRs?
+>=20
+> When VFIO resets the VF in vfio_pci_core_enable() before guest probe (or
+> userspace writes to /sys/bus/pci/devices/<vf>/reset),
+> __pci_reset_function_locked() falls through to pcie_reset_flr() without
+> saving ENETC_SICAR0, clobbering SIBCAR and SICCAR.
+>=20
+> When enetc_vf later probes, enetc_pci_probe() reads and writes back the
+> clobbered reset value, leaving the VF broken until a PF FLR.  Adding a
+> reset quirk to pci_dev_reset_methods[] in drivers/pci/quirks.c (like
+> reset_hinic_vf_dev()) would cover both PCI-core and probe-time resets.
+>=20
 
-ACK. Will return -ETIME when the alarm time has already passed.
+I need to investigate this method of resetting the ENETC VF based on a PCI
+quirk.
 
-> 
-> > +	if (secs_until_alarm > U32_MAX)
-> > +		return -ERANGE;
-> > +
-> > +	ret = qcom_rtc_glink_get_timer_value(rtc_glink, QCOM_RTC_GLINK_TIME, &fw_current);
-> > +	if (ret)
-> > +		return ret;
-> > +	if (fw_current == U32_MAX)
-> > +		fw_current = 0;
-> > +	fw_alarm = fw_current + (u32)secs_until_alarm;
-> > +	dev_dbg(rtc_glink->dev, "set_alarm: fw_current=%u fw_alarm=%u\n", fw_current, fw_alarm);
-> > +
-> > +	ret = qcom_rtc_glink_set_alarm_en(rtc_glink, 0);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	ret = qcom_rtc_glink_set_timer_value(rtc_glink, QCOM_RTC_GLINK_ALARM_TIME, fw_alarm);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	return qcom_rtc_glink_set_alarm_en(rtc_glink, alarm->enabled);
-> > +}
-> > +
-> > +static int qcom_rtc_glink_get_alarm(struct qcom_rtc_glink *rtc_glink,
-> > +				    struct rtc_wkalrm *alarm)
-> > +{
-> > +	u32 fw_alarm_time, fw_current, alarm_en;
-> > +	struct rtc_time now_tm;
-> > +	time64_t now_real, secs_until_alarm, alarm_real;
-> > +	int ret;
-> > +
-> > +	ret = qcom_rtc_glink_get_timer_value(rtc_glink, QCOM_RTC_GLINK_ALARM_TIME, &fw_alarm_time);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	ret = qcom_rtc_glink_get_timer_value(rtc_glink, QCOM_RTC_GLINK_TIME, &fw_current);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	ret = qcom_rtc_glink_get_timer_value(rtc_glink, QCOM_RTC_GLINK_ALARM_ENABLE, &alarm_en);
-> > +	if (ret)
-> > +		return ret;
-> > +	if (fw_current == U32_MAX)
-> > +		fw_current = 0;
-> > +
-> > +	ret = qcom_rtc_glink_get_time(rtc_glink, &now_tm);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	now_real = rtc_tm_to_time64(&now_tm);
-> > +	secs_until_alarm = (u32)(fw_alarm_time - fw_current);
-> > +	alarm_real = now_real + secs_until_alarm;
-> > +	dev_dbg(rtc_glink->dev, "get_alarm: now_real=%lld fw_current=%u fw_alarm=%u delta=%lld\n",
-> > +		now_real, fw_current, fw_alarm_time, secs_until_alarm);
-> > +
-> > +	rtc_time64_to_tm(alarm_real, &alarm->time);
-> > +	alarm->enabled = !!alarm_en;
-> > +	return 0;
-> > +}
-> 
-> [Severity: High]
-> What happens in qcom_rtc_glink_get_alarm() when fw_alarm_time is less than
-> fw_current, such as at boot when no alarm has been programmed (fw_alarm_time
-> is 0) or after an alarm has already expired?
-> 
-> Because secs_until_alarm is computed as:
-> 
-> 	secs_until_alarm = (u32)(fw_alarm_time - fw_current);
-> 	alarm_real = now_real + secs_until_alarm;
-> 
-> any negative delta underflows in 32-bit unsigned arithmetic and wraps to a
-> timestamp roughly 136 years in the future (exceeding rtc->range_max). During
-> devm_rtc_register_device(), __devm_rtc_register_device() calls
-> __rtc_read_alarm() and rtc_initialize_alarm(), which relies on comparing the
-> alarm time against now to ignore already-expired alarms. Wrapping expired
-> alarms into the future defeats that check and enqueues stale alarms into
-> rtc->timerqueue.
-> 
-> Conversely, in qcom_rtc_glink_set_alarm(), fw_alarm = fw_current +
-> (u32)secs_until_alarm can overflow 32 bits or land on the U32_MAX sentinel
-> when secs_until_alarm >= U32_MAX - fw_current.
-> 
+Thanks.
 
-ACK. Will compute secs_until_alarm as a signed 64-bit delta to avoid the
-unsigned wraparound.
-
-> > +
-> > +static void qcom_rtc_glink_alarm_work(struct work_struct *work)
-> > +{
-> > +	struct qcom_rtc_glink *rtc_glink =
-> > +		container_of(work, struct qcom_rtc_glink, alarm_work);
-> > +
-> > +	/*
-> > +	 * The glink client is registered, and can receive an unsolicited
-> > +	 * ALARM_EXPIRED, before the RTC device exists - e.g. if the board
-> > +	 * booted because of a previously armed alarm.
-> > +	 */
-> > +	if (!rtc_glink->rtc)
-> > +		return;
-> > +
-> > +	rtc_lock(rtc_glink->rtc);
-> > +	rtc_update_irq(rtc_glink->rtc, 1, RTC_IRQF | RTC_AF);
-> > +	rtc_unlock(rtc_glink->rtc);
-> > +}
-> > +
-> > +static void qcom_rtc_glink_callback(const void *data, size_t len, void *priv)
-> > +{
-> > +	struct qcom_rtc_glink *rtc_glink = priv;
-> > +	const struct pmic_glink_hdr *hdr = data;
-> > +	unsigned long flags;
-> > +	bool pending;
-> > +
-> > +	if (len < sizeof(*hdr))
-> > +		return;
-> > +
-> > +	dev_dbg(rtc_glink->dev,
-> > +		"RX opcode=0x%x type=0x%x owner=0x%x len=%zu\n",
-> > +		le32_to_cpu(hdr->opcode), le32_to_cpu(hdr->type),
-> > +		le32_to_cpu(hdr->owner), len);
-> > +
-> > +	if (le32_to_cpu(hdr->opcode) == RTC_GLINK_ALARM_EXPIRED) {
-> > +		schedule_work(&rtc_glink->alarm_work);
-> > +		return;
-> > +	}
-> 
-> [Severity: Medium]
-> Can deferring rtc_update_irq() to qcom_rtc_glink_alarm_work() race with system
-> suspend when RTC_GLINK_ALARM_EXPIRED arrives during suspend entry or
-> suspend-to-idle?
-> 
-> The GLINK RX callback runs from the IPCC interrupt handler
-> (qcom_ipcc_irq_fn() -> qcom_glink_smem_intr() -> qcom_glink_native_rx() ->
-> pmic_glink_rpmsg_callback() -> qcom_rtc_glink_callback()), and none of the
-> underlying IPCC, GLINK, or pmic_glink layers activate a wakeup source. When
-> qcom_rtc_glink_callback() only calls schedule_work(&rtc_glink->alarm_work) and
-> returns from the interrupt handler, pm_stay_awake(rtc->dev.parent) inside
-> rtc_update_irq() is not called until alarm_work gets scheduled and acquires
-> rtc_lock(rtc_glink->rtc) (which is also held by rtc_suspend() during
-> dpm_suspend()).
-> 
-> Since rtc_update_irq() is safe to call from hardirq context, checks
-> IS_ERR_OR_NULL(rtc), calls pm_stay_awake(rtc->dev.parent) immediately, and
-> schedules rtc->irqwork (which takes rtc->ops_lock itself), could
-> qcom_rtc_glink_callback() call rtc_update_irq() directly instead of bouncing
-> through alarm_work?
-> 
-
-ACK. Will call pm_wakeup_event() before scheduling alarm_work so suspend can't
-race the deferred IRQ.
-
-> [ ... ]
-> 
-> > +static int qcom_rtc_glink_probe(struct auxiliary_device *adev,
-> > +				const struct auxiliary_device_id *id)
-> > +{
-> 
-> [ ... ]
-> 
-> > +	pmic_glink_client_register(rtc_glink->client);
-> > +
-> > +	ret = qcom_rtc_glink_get_time(rtc_glink, &tm);
-> > +	if (ret) {
-> > +		pmic_glink_client_unregister(rtc_glink->client);
-> > +		if (ret == -ECONNRESET)
-> > +			return -EPROBE_DEFER;
-> > +		return dev_err_probe(dev, -ENODEV,
-> > +				     "RTC GLINK firmware is not available\n");
-> > +	}
-> 
-> [Severity: High]
-> On PDR-enabled platforms such as Hamoa (X1E80100), can returning -EPROBE_DEFER
-> here when ret == -ECONNRESET leave the driver permanently on the deferred
-> probe list?
-> 
-> In drivers/soc/qcom/pmic_glink.c, pmic_glink_probe() registers the rtc-glink
-> auxiliary device before pdr_add_lookup() completes and before __pmic_glink is
-> set, so pg->client_state is initially 0 and qcom_rtc_glink_get_time() returns
-> -ECONNRESET. On Hamoa (PMIC_RTR_ADSP_APPS), pg->pdr_available is true, so
-> pg->pdr_state only transitions to SERVREG_SERVICE_STATE_UP asynchronously in
-> pmic_glink_pdr_callback() from a QMI worker thread. Because
-> pmic_glink_pdr_callback() only notifies registered clients and does not bind a
-> device, it does not trigger driver_deferred_probe_trigger(). If
-> pmic_glink_pdr_callback() runs after device probing has settled, what will
-> re-trigger probing of qcom_rtc_glink_probe()?
-> 
-
-ACK. Will retry get_time() from a self-rearming delayed work instead of
-returning -EPROBE_DEFER.
-
-> > + +	device_init_wakeup(dev, true);
-> 
-> [Severity: Medium]
-> Does calling unmanaged device_init_wakeup(dev, true) here leak the wakeup
-> source on probe failure or when the driver is unbound in
-> qcom_rtc_glink_remove()?
-> 
-> Neither the error paths below nor qcom_rtc_glink_remove() call
-> device_init_wakeup(dev, false). Should this use devm_device_init_wakeup(dev)
-> instead?
-> 
-
-ACK. Will enable/disable wakeup symmetrically on every probe error path and in
-remove().
-
-> > + +	rtc_glink->rtc = devm_rtc_allocate_device(dev); +	if
-> > (IS_ERR(rtc_glink->rtc)) { +
-> > pmic_glink_client_unregister(rtc_glink->client); +		return
-> > PTR_ERR(rtc_glink->rtc); +	} + +	rtc_glink->rtc->ops =
-> > &qcom_rtc_glink_rtc_ops; +	rtc_glink->rtc->range_min = 0; +
-> > rtc_glink->rtc->range_max = U32_MAX; + +	return
-> > devm_rtc_register_device(rtc_glink->rtc); +}
-> 
-> [Severity: High]
-> As reported by Sashiko on v1 [2], can a probe failure after
-> pmic_glink_client_register() cause a use-after-free or an ERR_PTR dereference
-> in qcom_rtc_glink_alarm_work()?
-> 
-> Once pmic_glink_client_register() has been called, qcom_rtc_glink_callback()
-> can receive an unsolicited RTC_GLINK_ALARM_EXPIRED message and schedule
-> rtc_glink->alarm_work:
-> 
-> 1. None of the error paths after pmic_glink_client_register()
->    (qcom_rtc_glink_get_time(), devm_rtc_allocate_device(), or
->    devm_rtc_register_device()) cancel rtc_glink->alarm_work before devres
->    frees rtc_glink.
-> 
-> 2. If devm_rtc_allocate_device() fails, rtc_glink->rtc is assigned the ERR_PTR
->    before the IS_ERR() check and before pmic_glink_client_unregister() is
->    called. Because qcom_rtc_glink_alarm_work() only checks if
->    (!rtc_glink->rtc), a concurrent work execution will pass that check and
->    dereference the ERR_PTR in rtc_lock(rtc_glink->rtc).
-> 
-> 3. If devm_rtc_register_device() fails, pmic_glink_client_unregister() is not
->    called at all. Because devm_pmic_glink_client_alloc() was registered before
->    devm_rtc_allocate_device(), devres releases rtc_glink->rtc before removing
->    the GLINK client, leaving rtc_glink->rtc as a non-NULL dangling pointer
->    while callbacks and alarm_work can still run.
-> 
-
-ACK. Will hold the allocated RTC device in a local pointer and only publish it
-to rtc_glink->rtc once IS_ERR() has been checked.
-
-> > + +static void qcom_rtc_glink_remove(struct auxiliary_device *adev) +{ +
-> > struct qcom_rtc_glink *rtc_glink = dev_get_drvdata(&adev->dev); + +
-> > pmic_glink_client_unregister(rtc_glink->client); +
-> > cancel_work_sync(&rtc_glink->alarm_work); +}
-> 
-> [Severity: Medium]
-> In qcom_rtc_glink_remove(), pmic_glink_client_unregister() is called before
-> devres unregisters rtc_glink->rtc, and without clearing rtc_glink->service_up.
-> 
-> If an RTC operation or rtc->irqwork (scheduled by qcom_rtc_glink_alarm_work()
-> via rtc_update_irq()) runs while the RTC device is still registered, won't it
-> see rtc_glink->service_up == true, send a GLINK request whose response can
-> never arrive, block for HZ until timeout, and cause rtc_timer_do_work() to
-> bail out on -ETIMEDOUT without calling pm_relax(rtc->dev.parent)?
-
-ACK. Will force-complete any pending request under state_lock before
-unregistering the client.
-
-> 
-> [1] https://lore.kernel.org/r/20260806210934.485441F000E9@smtp.kernel.org
-> [2] https://lore.kernel.org/r/20260806210934.485441F000E9@smtp.kernel.org
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261103-rtc-glink-cleanup-v2-0-895eb6e8d890@qti.qualcomm.com?part=2
