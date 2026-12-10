@@ -1,73 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916793;
-	b=2bz248AifyUko5IMcvLfWCRJFURAeuaqT01QNY8Wq4Gy8p7unx3/1VW0aCbXO99OKHL9
-	 jIx5SkG0wk4Lvk9vO2UfbRKlUKnNczxDW4Arh9OgOPkXe7nBr0Wg36RoktQ6SOxK7yt59
-	 /BY/pgylugWY3kIQQ2ghKH1IEzliAH9Sg9IM7iaGPjDcBVVC4pd6iFDX3ZlbcL5Myb3Ps
-	 Y6N8GGJJFYBj7KGRk9272rmhnjSe3yKodrPHhOvK9ca2qsUSdYuDMNuDPbmyd7WkxXM51
-	 OKsdBdhDvrvhu83kFi9VbDlmnD2svubw9yuM7cFakCh4MypJR3rDHZRj59pNEgLGOSA==
+	t=1796916856;
+	b=x1BSwnYWQNcTD5Dou/aNZtiRafCKjOrCVFyZcLTwmOrB1b5dqmqxDxXqY5VNZZIuvkch
+	 KBv9jpaallDs0bKgfmIRtwgENMGRZLXiv3Kyer4U8cmJTe/IPUlzTdC74H60Ld62sREyQ
+	 MZKewvGhbRpyYa2ck5brcsSSmLN8WQkgwEAVeSRClcuYHzn3Rv1d1DjlfuKnhYgxexSLk
+	 kK4f2/W4EJezvNsY6o9ejswQH+EpQOJ0OQU1miGpuZeyUrzo72iIY1Frbje8QOK4VtF63
+	 eKq9qKgL8wtq7exXB1AnPDrYH0OisD7YcBDYmCXy5ichThtn55in/gpxATQjg3+lEWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916793;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=BqH83S2YoApdqrqh3x8lxwTnClwtBsgS6UNP3EL1Bj8=;
-	b=HDChnORJNVvoqaA4CvSFg3Ei+xQsnbFOU/TfG9sytWN9sGT7ckh7GcYLymVnm1OY1+Al
-	 tQJPyOez50LOCmQmQhBnBUy2hNqbfAE8Wt9fbPYtWkfgoAXV8U7cOPq5tdiBovOq93m3Q
-	 SlwMQHnn9RMMAKVlLOk7pDNOgJ3dXQOCmLGCbWyjpcN1e7BTxJkBAJpRUrFQ37hXRw78t
-	 oargRT0h/3TpW3e8OUyfEb4uAQBcX2az+TbZnL2qfdyb52K6ZaaN0iW4PjSYS4Bl8NW0N
-	 yz9pYvyOmwZqUTgivSNYjogZ6iSBIjo5YfAOwufgxgDu4GRNiKAKcpVEY61YV6+yoOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916856;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=aMS7CRcHOBn2i9WyEEgyeL6X7LVfZQIx+FzokffntGs=;
+	b=PjOaY6Dl3r6QVit9JJ1HvJ0DBtviiUeWSnTTrasYwdNd2pEpU5tNobLUwDe7hOgnO20h
+	 azaqKia8AgGxfF+gXvqjwXZTmgqaOQqachtMfHVDCh6qIjBBItWrn32EKrfKRDlTabxDo
+	 H/lmJWtxJguYHy5WrJSGIbZOWeLa5JvWORBrRUwWsOsMkuHvrZIlwG+ZZFPvfEZD0Wv/2
+	 ZMkwod6sYDVHzZRb2JIK5fYJZhdmqkS8Krx36PXU4DpkVMHwu5tfpQ8mZ9k2NEPB6LS+P
+	 xhalYzb8nexVwzgYW9Xllg7hyZZYFJTC77Sd8nl/dghhf8ljKJQg0+NVuDrl6Ue3OLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFmb5EdQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=dhkXv86t;
+	arc=none smtp.remote-ip=195.10.208.51
+Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15065606A31D;
-	Thu, 10 Dec 2026 15:33:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50453606A6AA
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 15:34:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50453606A6AA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iFmb5EdQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 765051F00A04;
-	Thu, 10 Dec 2026 15:33:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916792;
-	bh=BqH83S2YoApdqrqh3x8lxwTnClwtBsgS6UNP3EL1Bj8=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=iFmb5EdQooV9ch5hj0o47hDeCnUdji8b+aEmlQZYyHm58Q46bM8G5hHV0nsmTSLXE
-	 OHvlLj3Xsb+W4paMTJHNA9ZB9QycGDAErxPQ7BxZW6C8z+jXZAwEAcHaMdMDNAsOR3
-	 lOPhH0gyc6KLDjVu/D+xiz9+7CRtuEhm+EfPjZzfO1z+jdZ71Q6PrMkjyddM6xicv6
-	 TH2HHwOHicd5E4VX+7rJgUUpLymKFg9kz1nmb4d5ltwTI/GhlaPGDHQdkRi0NcCoUT
-	 HW76F/LK9Vd84E4XhByZLETD75D/fe9RHC5vx52a55g6ER9Ce4VJbVhUhiM/T2kV35
-	 MJ0hS/AviAqig==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id C6BF0198003A;
-	Thu, 10 Dec 2026 10:33:10 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 10:33:10 -0500
-X-ME-Sender: <xms:NcYaa7NXY5RwNgFLn9VyyxqXRPsfutAu8yr8KDrGSJwKo7wEY8gbyg>
-    <xme:NcYaawz9qV1dfkFG0BRZRR6NBJtE6kaDvP8ug3bb8M8QP0KfwR8m_6RmjzxnNDo-w
-    ffsDEsCxc7rGT9imzjRKfWn5qAyJO1FsV4Vsrt3CYdxyj-qdbJV9MHY>
-X-ME-Proxy-Cause: dmFkZTF2/6PXUMaJLtvqM+ujQ4Xov3c9sGmd4R0cmFF7VVLylTqo1BP2xRy/nqyI5Dsz7p
-    qhdWzUB4IP3d/YSuwSd6pS2PpBY4REAr0JcC8PoCPdhf1FpMsZW2NU/5O6mDb/vx5QDwnU
-    Z8Ohxrn2awIyl7TlZFKbih4XHRBbewPRuBFQKa0UANASS4vJ4cnhM6egoY3UCcKMZaOwQP
-    dGaqa4ifcfH8HT3UZJGHkctKEsM+puW/tpfnJs/DwMb2nTlkDjy9EXFGyf+iJTgZjc1zJT
-    CX3kV76IutwR2r3P1fpb3rCnXSbP/c26gVQK7UZPBSvlOhV5T7pnHdv/g8riRaNtRyePrG
-    IJRpN1WRcsrrHIkAx1BPfFZAUuF26I2X7X9GDA1Q6Fl6h+aGZ/wtOfZ4vDePL8ERhznbUs
-    vaWSjvMbQC2Yw7vPMSXvyfeg5lLDKER58J+GW6MvQLWOZkFtV3v9UVs0PEb47eZHCGwoY9
-    vr/QpggrLzrWnvS9TqYF55pEENB0b1fA4hobNyHgqRE9oHC2O8rm342gLuaXLvv9F2TCN9
-    64YZNctXOyME0CJgVMuXdb0QPVxR+1ImR1vdVMRm4swEwnvGyTNTG66OS9kznHmtTQE+IS
-    A4Wq9cD+lo8lOuNY2/LJKUVk6LUc+gIPnYg9Mhr4LcvsYMlFqrl0C4gkDWQA
-X-ME-Proxy: <xmx:NsYaa7iWG8t6ZiVUlCO1OBMKfYCXSOnUAiuOlcfLUKOs-loxcXxC1w>
-    <xmx:NsYaa7u9Ob1CmwAZ6Ctd5pSSJCQiV6ysftMScCxhIevcQFbUUEbE_A>
-    <xmx:NsYaa04lM81CVWSNsii_dI0eeSGZC1mxnW3bDdMioj49yT7eROQzow>
-    <xmx:NsYaa_NlID7j9iBYwdkPgFZH-QXEnjyILfuLAAmoNun1826a6eyosA>
-    <xmx:NsYaa6uJ3avFwDX3mv6k3ySaMWjxjCXB6rJsjPnF4AAGRfVGXJAhm301>
-Feedback-ID: i36794607:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 8D0F332A009E; Thu, 10 Dec 2026 10:33:09 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=dhkXv86t
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jlcFC1L35zNF;
+	Thu, 10 Dec 2026 16:34:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796916847;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=aMS7CRcHOBn2i9WyEEgyeL6X7LVfZQIx+FzokffntGs=;
+	b=dhkXv86t/UfgP1C4CqaemdlNwu1yGBg+cmg7LFsTWKIsgAKqa/EY1Ner7VFWQF0eGmwWeW
+	HwZMITfoOsUiW6N/c0kl1OKX4Ktfw80TxJfgLLHUTEWvr5F652EcaetRbghAM/n7z660Vf
+	cEGu5ZWoCq2wgXZ1RkaBKI9ErSXGottOWWZLQna03KE04/JvxDJeLxuj/npOBpqwcvuPTL
+	Gqq76WNN/vK6BclhBWsZRi7lxrVphfQ5Vh3QczjhZATnO9E5LKFyREZfqeJkLnxskCSx49
+	Ru3N/Rjuyq8dzhgErrrqBbKvfk1XAxu9pCk0vUn5WwApvg41AHsF+yC0bwZ78A==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	intel-wired-lan@lists.osuosl.org,
+	bpf@vger.kernel.org
+Subject: Re: [PATCH net v7 6/7] igb: resume the device before changing XDP or XSK settings
+Date: Thu, 10 Dec 2026 16:33:53 +0100
+Message-ID: <20261210153355.1911412-5-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <sashiko-outbox-246832@kernel.org>
+References: <20261202002317.3140591-1-antonio@mandelbit.com> <20261202002317.3140591-7-antonio@mandelbit.com> <sashiko-outbox-246832@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,44 +74,11 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A3ORITGpy1Lo
-Date: Thu, 10 Dec 2026 16:32:49 +0100
-From: "Arnd Bergmann" <arnd@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
- "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-Message-Id: <490102f0-0339-433a-93f9-f51913290b24@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-261413@kernel.org>
-References: <20261210145406.2786343-1-arnd@kernel.org>
- <20261210145406.2786343-2-arnd@kernel.org> <sashiko-outbox-261413@kernel.org>
-Subject: Re: [PATCH v4 1/4] arm64: kvm: save and restore ACCDATA_EL1 if used by host
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jlcFC1L35zNF
 
-On Thu, Dec 10, 2026, at 16:13, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
->>  
->> -	/* The host never uses ACCDATA_EL1 */
->> -	if (!cpus_have_final_cap(ARM64_HAS_LS64_ACCDATA) || !ctxt_is_guest(ctxt))
->> +	/* The hardware does not support ACCDATA_EL1 */
->> +	if (!cpus_have_final_cap(ARM64_HAS_LS64_ACCDATA))
->> +		return false;
->> +
->> +	/* Host context is unused without CONFIG_ARM64_LS64_ACCDATA */
->> +	if (!IS_ENABLED(CONFIG_ARM64_LS64_ACCDATA) &&
->> +	    !ctxt_is_guest(ctxt))
->>  		return false;
->>  
->>  	vcpu = ctxt_to_vcpu(ctxt);
->
-> [Severity: High]
-> Can ctxt_has_accdata() race with concurrent ID_AA64ISAR1_EL1 updates on VHE
-> and corrupt host ACCDATA_EL1?
+> Can removing an XDP program while the device is detached during PCI error
+> recovery cause a vmalloc out-of-bounds write when igb_io_resume() runs?
 
-Right, the described race looks plausible, so I'll revert to the
-v3 version that did this in a more robust but slightly slower version:
-
-https://lore.kernel.org/all/f7f2033d-80c5-42d4-9e55-90f2589814a0@app.fastmail.com/#t
-
-     Arnd
+Right, fixed in v8: igb_xdp_setup() only updates the software state after
+a failed resume, and PCI error recovery is left as it was.
