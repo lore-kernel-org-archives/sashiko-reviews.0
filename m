@@ -1,49 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919832;
-	b=1nDtgfBhUFLDxvDPyes6JRmMlVufsuDeqMz0EzuaaueD7NgAbYZDVDYDGa4+M4RJmI2I
-	 O/eIXgY8cNY92eRYbj2aNocR4nq28wu3KiWPIqmml0/54lC1FL713/hMVSSIYV6X9dDFV
-	 9ZhFKHyMqX7czzl6X9mdPBiQsdYe1RpMrRgUN1x7knTHDgcBuP3bsAbodNlVDOpmvoJUX
-	 IgTjuWGG0RMMIL1xTVwjE5NTGX6kd9UE8U5j0q3XistNKRe0uNei5Crc8FZsuX/VedczW
-	 sSQZMOXvxjJ8UB7sx8epm8yEGrrJ3INYLga+BUfO0LB0u4TWxPBxYleWsP7hHqXvIqw==
+	t=1796920070;
+	b=DFFo2iQsom9nyEWrFCr/d4OvEXnFngByedJSu4uL35Edjay7uAU1zp+bW8jxCFyKNxB7
+	 Va6nKBWdjzGUeYKXpMbRCuZGep3U10Qy7GqHzmHDoroJPN1ZZCqVQCUBETgMax04Oq+fk
+	 gA40sHEpRlkx8bjM8fq7Bv1FruxTIWvLIMFKERim6Zv8KQAurh+YEOrjTQJHfhfHL8c1o
+	 OuJqhor/nNo3SB08zYjAVH4py3vMzvLfBepw3siNww7pnv91hQiCcL6dKxs+aRL228+NH
+	 fi9IeRktsEsfPCKF2fIWpqUC1flL6oSY0RvlEWFdpQh6DQQQE3tTbV7COAF77nQbJUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919832;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=t7dQarNptav8dZzkw4VfVmXn0YlvEfUAMlbfM61bstE=;
-	b=QFB7yCMrPyCT1fPUGUEbqCeEhza0tLnEJYHmNvvlqgrzZJiXM2xbimI33kyub88aeRKt
-	 a7kx92Xg79WWQw2hzpD2UprqbCk+O/BDyUq5n/Usw+quc2fIrfy5uDmt4LGOzVGnUtnRZ
-	 ex8nkjqurcWOuq79z2QtX7IGmJzwiQOIjB4ILckQO8tlrjFdC+lbup9vw12jNeZchbyQa
-	 scnraeC1Ai7PmrDH2d/pkvt9N59MAeahN9SBKzTWwP788ZQ5ozGtjsfQfWHfsK7nBbB2i
-	 2fH4Si2BcCe2HB+d2BMUl2U3PKmeW5gm7rPJ3Nfm577Qz5F1/z4TAmIYHuq4Do5AyXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920070;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
+	bh=s6k8OKonJCrw/RHSTaSJ9v12ymw1y1/DYdEl0TSHnAI=;
+	b=06HPKYRHwwe56rWtSeLmCxKtPFvU0jmf6rnDykCzYijuJrLkKxFHN1eD2MgcBdaqAadO
+	 Wxo2KcP3cMBXKvVTcQFB3hMIKvzy5HO8sjAhoRihlOo1nMO2merbFAFbU/1tq1NIoeuao
+	 bwu1y0Oa6hubhLhQt8BimwPT8UtFAQelPTqoxFyd3G07oSxjK8daW9K83MsCRyjQq6k0n
+	 VZ4wtVK6OtG9Baw2vhfgrlUMNGNO6jXvzFWr6riQDckZ1xzE8W0GEinlbN3Gbe8unLAw2
+	 1KMUik+MubaeCA8EP6AhipJpWQBWZBB8BtkcZeSko6IzLVYb0ZP7q3qZgrK4RBFsgEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=aL2vWJZx;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 140A5606A31D;
-	Thu, 10 Dec 2026 16:23:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 140A5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tinpp1Wx;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F173F606A335
+	for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 16:27:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F173F606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=aL2vWJZx
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6B4271476;
-	Thu, 10 Dec 2026 08:23:47 -0800 (PST)
-Received: from [10.0.130.28] (Suzukis-MBP.cambridge.arm.com [10.0.130.28])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 475323F632;
-	Thu, 10 Dec 2026 08:23:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796919830; bh=Puz7oXpkUZxpb+GUNvMlyYxGO7/cUzm30akpv5cIgt8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=aL2vWJZx8Vj+6/XddZbvM3laT+AzJv16RX59aTCUDj6tPg/3BVdoZR64cA6qHKh49
-	 1afEK3kwrnVDtsZ78O/A+3y2nsxYBut8Lx1w9ikI23MKvGXWfNDttwrBudaoPCegGn
-	 dRZtB2xZA9tQb2NYw6jx7LJrq49aqcqyTOUKubG8=
-Message-ID: <594f56be-f565-49b6-adc1-c73e0b53afde@arm.com>
-Date: Thu, 10 Dec 2026 16:23:47 +0000
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tinpp1Wx
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id E0292C026DF;
+	Thu, 10 Dec 2026 16:28:01 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2D95160861;
+	Thu, 10 Dec 2026 16:27:47 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 28D4211ED12CB;
+	Thu, 10 Dec 2026 17:27:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796920066; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=s6k8OKonJCrw/RHSTaSJ9v12ymw1y1/DYdEl0TSHnAI=;
+	b=tinpp1WxV3b0uPVaJ6pmwp40QwyH97ontPuH2FSFD2uaCOWQTKkK1bJvOApDUgQpWxYijY
+	QA0eKDHmraoW13NFfNdDpezYOECCRLnJppOkLponE4e74BD4gC5V1GwdVlnkoZxJfLTU9W
+	ywR0RCn7f4ENlZK42PC6x82B7Tx/5RSt/2Pu3+k+Q4jdMBK+cwlmPEvsGgElKt/OJDuzkb
+	gZV4oP/NM7E4AuwdXTW13W2DonOfXPs7cnday1RMjx7TmI927t/7/UNOIbrBc2DE3RpuBK
+	AIhOgtyDIfBcrOdTRWNaGUxBTTQcyzHSsHAlEf8b0BWlC16cqdXlMwzyQLr2Ww==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
+ vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
+Subject:
+ Re: [PATCH v3 06/21] phy: cadence-torrent: replace regmap with readw/writew
+Date: Thu, 10 Dec 2026 17:27:43 +0100
+Message-ID: <RuOfNt4sQgCv-otUw43b0Q@bootlin.com>
+In-Reply-To: <sashiko-outbox-261565@kernel.org>
+References:
+ <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
+ <20261210-phy-cadence-torrent-ng-v3-6-2ccdd4be45dd@bootlin.com>
+ <sashiko-outbox-261565@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -53,98 +73,141 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 08/11] KVM: arm64: CCA: Advertise private memory
- support for Realms
-Content-Language: en-GB
-To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
- kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-9-steven.price@arm.com>
- <sashiko-outbox-260906@kernel.org>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <sashiko-outbox-260906@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 10/12/2026 11:26, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] KVM: arm64: gmem_in_place_conversion bypasses non-Realm gmem
->    guards
+On Thursday, December 10, 2026 at 5:12=E2=80=AFPM, sashiko-bot@kernel.org w=
+rote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] phy: cadence-torrent: dev_dbg() in tp_reg_read() floods polling
+>   loops
+> - [Low] phy: cadence-torrent: commit message contradicts polling and
+>   dev_dbg diff
 > --
-> 
-> commit f07cf83458fcfcf458b5d19733e6cbdd6946cbb8
-> Author: Steven Price <steven.price@arm.com>
-> 
-> KVM: arm64: CCA: Advertise private memory support for Realms
-> 
-> This commit defines kvm_arch_has_private_mem() for arm64 to return true
-> for Realm VMs, which also enables gmem_in_place_conversion in generic
-> KVM.
-> 
->> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
->> index 3ddeddfacd062..55673d08e3ebc 100644
->> --- a/arch/arm64/include/asm/kvm_host.h
->> +++ b/arch/arm64/include/asm/kvm_host.h
->> @@ -1607,6 +1607,8 @@ struct kvm *kvm_arch_alloc_vm(void);
->>   
->>   #define kvm_vm_is_realm(kvm)		((kvm)->arch.vm_flavor == VM_REALM)
->>   
->> +#define kvm_arch_has_private_mem(kvm) kvm_vm_is_realm(kvm)
->> +
->>   #define kvm_has_mte(kvm)					\
->>   	(system_supports_mte() &&				\
->>   	 test_bit(KVM_ARCH_FLAG_MTE_ENABLED, &(kvm)->arch.flags))
-> 
-> [Severity: Medium]
-> Does enabling gmem_in_place_conversion bypass the non-Realm guest_memfd
-> guard and let non-Realm VMs map private guest_memfd pages?
-> 
-> Defining kvm_arch_has_private_mem() sets gmem_in_place_conversion to true,
-> so kvm_gmem_prepare_memory_region() marks every guest_memfd slot
-> KVM_MEMSLOT_GMEM_ONLY.  The !kvm_memslot_is_gmem_only(new) guard in
-> kvm_arch_prepare_memory_region() then becomes dead code.
-> 
-> Binding a non-mappable, private-by-default guest_memfd (flags == 0) now
-> succeeds on non-Realm VMs instead of returning -EINVAL.
+>=20
+> commit 22cb993df8fa38a0ef873243534a1dcd32d2d435
+> Author: Benjamin Robin <benjamin.robin@bootlin.com>
+>=20
+> phy: cadence-torrent: replace regmap with readw/writew
+>=20
+> This commit replaces the regmap and regmap_field register access layer in
+> the Cadence Torrent PHY driver with direct readw/writew and readl/writel
+> helpers, adds per-access dev_dbg() tracing, and embeds the refclk structs
+> in struct tp_data.
+>=20
+> > use readl()/writel() for the 32-bit DisplayPort registers. Regmap-based
+> > polling (regmap_field_read_poll_timeout) is replaced by
+> > readl_poll_timeout().
+> >
+> > Each access is traced with dev_dbg to aid validation of the driver.
+>=20
+> [Severity: Low]
+> Does this description match the diff?  The regmap_field_read_poll_timeout=
+()
+> calls on 16-bit CDB registers in tp_dp_configure_rate() and tp_phy_on() a=
+re
+> replaced by read_poll_timeout(tp_reg_read, ...), while readl_poll_timeout=
+()
+> only replaces regmap_read_poll_timeout() on 32-bit DPTX registers.
 
-OK, but we established that (which you seconded here [0]), that this is
-a userspace issue with in-place conversion support.
+Maybe the commit could be improved slightly to indicate that for polling
+DPTX registers, we are not using the helper functions and we are directly
+using readl_poll_timeout().
+=20
+> Because the four DPTX polling loops call readl_poll_timeout() directly
+> instead of tp_reg_dptx_read(), those reads are also not traced with
+> dev_dbg().
 
-[0] https://lore.kernel.org/all/sashiko-outbox-229096@kernel.org
+We are not really interested of logging the polling of the DPTX registers.
+So this is fine.
 
+>=20
+> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
+dence/phy-cadence-torrent.c
+> > index 6f4a3579b0567..3aaf028e85389 100644
+> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
+> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
+>=20
+> [ ... ]
+>=20
+> > @@ -693,6 +519,109 @@ static const struct coefficients vltg_coeff[4][4]=
+ =3D {
+>=20
+> [ ... ]
+>=20
+> > +static void tp_reg_write(const struct tp_reg_base *ctx, u32 reg, u16 v=
+al)
+> > +{
+> > +	u32 offset =3D reg << ctx->reg_offset_shift;
+> > +
+> > +	writew(val, ctx->base + offset);
+> > +	dev_dbg(ctx->dev, "write: 0x%08X =3D 0x%04X", ctx->block_off + offset=
+, val);
+> > +}
+> > +
+> > +static u16 tp_reg_read(const struct tp_reg_base *ctx, u32 reg)
+> > +{
+> > +	u32 offset =3D reg << ctx->reg_offset_shift;
+> > +	u16 val =3D readw(ctx->base + offset);
+> > +
+> > +	dev_dbg(ctx->dev, "read: 0x%08X =3D 0x%04X", ctx->block_off + offset,=
+ val);
+> > +	return val;
+> > +}
+>=20
+> [ ... ]
+>=20
+> > +static void tp_reg_dptx_write(const struct tp_data *tp_data, u32 reg, =
+u32 val)
+> > +{
+> > +	writel(val, tp_data->base + reg);
+> > +	dev_dbg(tp_data->dev, "write (dptx): 0x%08X =3D 0x%04X", reg, val);
+> > +}
+> > +
+> > +static u32 tp_reg_dptx_read(const struct tp_data *tp_data, u32 reg)
+> > +{
+> > +	u32 val =3D readl(tp_data->base + reg);
+> > +
+> > +	dev_dbg(tp_data->dev, "read (dptx): 0x%08X =3D 0x%04X", reg, val);
+> > +	return val;
+> > +}
+>=20
+> [Severity: Low]
+> Can the dev_dbg() call in tp_reg_read() flood the log during polling?
+> tp_dp_configure_rate() passes tp_reg_read to four zero-sleep
+> read_poll_timeout() loops (up to 5 ms each), and tp_phy_on() passes it to
+> two more.
+>=20
+> With dynamic debug or DEBUG enabled, those tight loops emit an unthrottled
+> burst of messages that can evict earlier traced writes and distort timing
+> into spurious -ETIMEDOUT failures during DisplayPort rate changes.
 
-> 
-> Because gmem_abort() and kvm_translate_vncr() call kvm_gmem_get_pfn()
-> without checking kvm_is_private_gfn(), non-Realm VMs silently map
-> KVM_MEMORY_ATTRIBUTE_PRIVATE pages instead of exiting with
-> KVM_EXIT_MEMORY_FAULT, contrary to the commit message.
+If the user enable debug for that driver, he know what he is doing. Yes
+it might generate a few debug messages in that case, but it did not generate
+any practical issue during testing.
+=20
+> All six dev_dbg() format strings also omit a trailing newline, and
+> tp_reg_dptx_write()/tp_reg_dptx_read() format 32-bit u32 values with
+> 0x%04X instead of 0x%08X.
 
-Given none of the other VMs has private memory support, the GMEM
-attribute doesn't really matter. i.e., the attribute is simply a
-property of the Guest memfd and it only affects the VMM-Gmemfd
-interface.
+This will be fixed in v4
+=20
+> Since readw()/writew()/readl()/writel() already provide rwmmio_read and
+> rwmmio_write tracepoints, dropping these dev_dbg() calls would also allow
+> removing the dev and block_off/reg_off fields from struct tp_reg_base and
+> struct tp_reg_field.
 
+We really care of logging the true register offset, not the hardware address
+which is not convenient for analysing purpose.
+The block_off/reg_off fields do not take any space in the structure (since
+there are holes in it), and the field is not accessed if DEBUG is disabled.
 
-> 
-> For VM_PROTECTED_PKVM, binding a flags == 0 guest_memfd also succeeds
-> even though protected_pkvm_mem_abort() ignores guest_memfd and pins
-> userspace_addr instead.
- >
-> Rejecting non-mappable guest_memfd slots for non-Realm VMs in
-> kvm_arch_prepare_memory_region() and checking kvm_is_private_gfn() in the
+=2D-=20
+Benjamin Robin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
-Like we have established already, there is no non-mappable gmem with
-inplace conversion.
-
-> non-Realm gmem fault paths would preserve the non-Realm restrictions.
-
-May be this is a reasonable thing to do. Exit to the VMM if the
-kvm_gmem_is_private_gfn() and !kvm_arch_has_private_mem().
-
-Cheers
-Suzuki
 
 
