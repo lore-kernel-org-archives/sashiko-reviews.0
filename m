@@ -1,104 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796961320;
-	b=XL/zVX8RvRQor1mhpGIg55YDh/gOnIieiGe8CUaHguCTkrHkk1MMkjVInxcSusOYHHQU
-	 N9w4mcgNXF8LmLsFe78zib8pflhBu5CLlydTeu/SKiS5NJm91530gZeawVB+nGVGmeyWB
-	 c3bmOWaovZayXnMpgRrSuzrTOnYyrmnaOmvPTB+0BXokAgJzJcWnY4oLSs1EkCWuvJJ6x
-	 Rs35IOdMHhwOAuWEnT6PLhnCX5LazqAQ4V8Eiu73o1FcoKLAFGl0B2oS/BMZwcI1emsof
-	 U8X6dMyWktKDDV277pIVxQ9BH5CM0XGfep6MkHsPA0jm630zc9eaNJ7pBI2zySV2fPQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796961320;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796961624;
+	b=g7r8bift0Z4ZNwHFgREyOttHoNayhrIeSSjjknCMS1R3E3KwwBgGOmfuJnxB69cWlupR
+	 SUCCQwqPJLMarMN/R2GNlihBYcKz8QfIRfcvudXny193l+kxIKIxGyN2Q3zbH4oOGKcdM
+	 Us5ytqp/vR6Gk2fwAQxVmpXEDQQ9DqpmpUJDvYRwwDWW/qr3P3xHCd9/4oEOGgYc/fm6o
+	 CdPiE7JuEg7Gg4tHhTAzgH4pmO8eORXVPf5o7TvWprH6Lcazi1mSF23XRx2NJuFXzOQzm
+	 BvsLMuN1L5pXa2OKBs82/XVWXhtVD4KkzUuTGNv1kboA0x8HbDhwsRrJx1jsTap9j2Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961624;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=Hg4NV4BQ5Y6mNvT+hycAU0V9z82rgSDs8S0EjtJRO38=;
-	b=Ktj9C+bzpVzkwQhuGMVBbZqO74zKUi43XG6v+4o4jxLnTw2zkuNcoGNa9yaa0b4GEHTG
-	 +cH4UHC7HXnWET0VDB8qQO9WxArSvpyuTQHcbJtX7oC5JFLmAUy1btOWiJWsaGNpsN95L
-	 5R+XSDepemN6AQhymw7kUx1FLDLn9VdKzQ5feqvLXr4eCwV+kENLk5u0FCZ+mqxqs9K+h
-	 rG9S/NKEXOTGqlgEIzGio9nH/zebOedmXTJW7f25u67XbCG+fXtJE2EECpXpiLMKkyvxz
-	 h9FNnByNKPkglkNZ/HmV7dCJTRpv2+d3QQB0iGS7ITCwN03b9WXYsJ1ev4IolOo+jdA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="bWqe/DD2";
-	arc=none smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:
+	 In-Reply-To:References:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=5yW2cy3X7x7AvxB/wfNxD3GQWVv2PWTPSypfnybbRZY=;
+	b=XMAkBuhH5moWbAHi3WrAqTMvf40T3AmrT55fJwctnSctqTx7C686/7nZW4AfgZC3GSDf
+	 wHxioZ54LFOQ/tvckRFdzGVX7K8DchgHhhItU4JXEI8wOeIDZsKiqaPv9uMEPfTPHa+dY
+	 9ArHhXKvGk6Jz6P8J7Md4w8jawsKiX/ty9xgYKfNPnAbHpPKaGtVOPUa4OXtFAiwiqsOY
+	 Xlx74tzctccf5IV02q4whA4AzBOcTNPIikFqX2C05LLJWzEuL2Jg9no/bFZLOh/UCA8Hi
+	 Nqh2lJaz50srGTZinUsE8MzxQTRy/IzET+jJB+NEbr8A7JupM7itQDeDpbxLFCHgyoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iustk91N;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.176
+Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21715606A31D
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 03:55:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21715606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC20606A32F
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 04:00:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DC20606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=bWqe/DD2
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b10d24345dso4501937b3.3
-        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 19:55:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iustk91N
+Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-57e4bd7fb1eso208649b6e.0
+        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 20:00:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796961623; cv=none;
+        d=google.com; s=arc-20260327;
+        b=O2fL8Gx6SVb6ERzENyd4Ja0Qj4xj8YAA5zXpCuVbAzXZJ4dbzjhDFBLPTAj4+nC12m
+         WErO7I1Y4T/u26T2O+WQunR4pRyIVGu6oHMqW7/QLf3z5QirubHsGd+pOpd/jTsCcBfe
+         sclxI9xoZmmpOSt+G0PRGYEsW76NOcCchEEEvaB+c4Pab56Ai/cBi7pKqZ0lzEW4qZcc
+         c5NYRJRQ1kZdKUMxHEuDq8Zo6wpCIDAkSZiQf6WyKeAVZlelEWXpA4+xCboh/w1nA9Xp
+         31s0h9pDnZBskBeQV3YiABFUy4xv2HQ7bdIEudfHwYoVWIY6B1JBvLtjnWd7hZO8F0oq
+         4vfQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:mime-version
+         :from:dkim-signature;
+        bh=5yW2cy3X7x7AvxB/wfNxD3GQWVv2PWTPSypfnybbRZY=;
+        fh=9lL0hF0NMGethsOlsxoDeLBT8jtu7UHbhiekQ8TuZEc=;
+        b=Ea6xqUB+u9UVDh6ihV5wCsK197HMPbjs9TtUKxYzhopcUEoAj66EKM+HGxaisWiQcD
+         /ikgrRZi3xre1t3j69WOH0flFyeTx0hpV8fKEaMvtbrux8qTcNKcsGqK6XxZ06jOBESS
+         KgGtuT9OCxBk1+vWlwvM8fsx4POudSe/gOlrbQmtjbnjkzWgOPE/qTBRsFjoZONRgwfr
+         ABQVEVPox8p8Ya/0dJH9I2LnliDXD8HltIczget4ejzId40cI1Phc3K7LyZpvC8UP5Hq
+         bAKCLYEyCw9zwIExdGfpfq6r9vMWpXXK/tH93lNwxQa4TZzOaf6mmodC5Ci3I5/xzXvn
+         qTDg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796961319; x=1797566119; darn=lists.linux.dev;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Hg4NV4BQ5Y6mNvT+hycAU0V9z82rgSDs8S0EjtJRO38=;
-        b=bWqe/DD2ra6Z+101JdLpGujjSGvohx/3doBUSNpSKNuOybQvGCodKuwa9fjY76Blby
-         oW+Exe4PDulMLY3bas9KyTr62VI1oizKB3SovCcXJc2DGYXAFHduwHK64fEjXt7D0r2d
-         Ql2Hbb7uEcfc4Ztfc7FbbO8wRBP+BG3ecQg24=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796961319; x=1797566119;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796961623; x=1797566423; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :mime-version:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Hg4NV4BQ5Y6mNvT+hycAU0V9z82rgSDs8S0EjtJRO38=;
-        b=cy+nCkQdkEKhTlFIABgI94wY0AgtcJN/nJyd3MKv+6un9YQvkKCQ7UepTUW4ppcFB4
-         FtFThBq9Zv4pwOkHuhbQkgbRgyAYM22T39VFbEfU0hqZ/xSclIfiYG0NH4vFHrhc//TG
-         Qj4H0k7NPl7XBfJufYvTAz2Ms6snVrTcdVDPXdYKy1E+8C1LX/FhHGx/ZbhknY1VAOu0
-         9/9BZZlAHIeeZD580YsikJJFqfgE7YzAIZAvZsUfJSKbg31jxX1D9zyA7kXi+T3QZb6O
-         Tv9sBP6qg26hYJCJODsoeAPTFfmaKToWzgIo7dI+EsHsriq2qwYYSovOLlrNnCJXULcQ
-         rgAg==
-X-Gm-Message-State: APuU4Z+XuM6eKUt05GWd8oBgM6DmjKZFUkTXAwxdAyRpp+ieAGUE/Rh9
-	mVKBcEpVTIORXMGHXOuoktCNuDY0+urYXbDUtMOKG44+nXhLKjXEGBASjFRr8lpZK17PEeFliEp
-	7ofoFmO7POO0H
-X-Gm-Gg: AZFdTZfQ+nbpQEpruJffOyZ9jzDGlGBbUFUoXIlgUt2WNJcyhYme2dgPAvjaXgXh5zn
-	FswDgn43Uvddn6mjrfpN9SRqCZNlI+WVXQ168gfwA1vnMpaI7gatX19Z9rSI5cyJNNZZu1AxDtR
-	65XEa6CnGeaALq4SHBIRfpoDgizJ8ZX81sManXMcuhGm4gX6xf85ZtheJ419BwAZ17K2kjeiX5l
-	ICDrpEpPUoBT8MQC5Gd3pSw3M5wMxQoZwpD8B2lJ43N5rSa1W+7Zt+zNb/rf1ZhX0lczaGiZJfl
-	Zl9cZhetnI31nfA6tH8DVPCsR8FyIE3Z8X3UOZvixBaP1BokO4Rau5XlJ2RvkX383ZjjY6LEFJ8
-	92+T07tRbhrOgYr9TIEk7UVuKbKVqfno+tPk03zJKekJzaXUtX2CYtAlMJkp6bM99lvmVLPIQ1h
-	GRhgdBM3aSh66MSUo22XsdOyqyEqV/XXWSl5xhRlCgpFW0FoS7h7aEKrR7pGEaorSp0GblepDjU
-	2qnpQZ94evqPtcN9bMzQXB2i1y8OmJpHGn60kXVLVSMohYtSMME52oP8VeF+kxejDOtVGhCk4OU
-	YIJNGa/RPh8byUbggcmmJy2sqwmItUOstjitOlLRBxnTv2yeZ0GS/bP/PU3AxNsI0vAILUokhQI
-	CGyfHH4uj1DBhk4dJvLWLV116w46ORXg2yEr0wP7C4AdgrqZAPvkaKPci8E1PJ4qo8XBHnmm2zq
-	C5tr2Rh4cLkZE/omsoENro3ZetuBPmy15P7AfPmniaQt1YCBHeAcqOQip4PogaD0floZaAw7u6J
-	ibxI2PSJJ9vq1WYPno=
-X-Received: by 2002:a05:690e:4087:b0:679:932e:6bac with SMTP id 956f58d0204a3-680502342e5mr1006610d50.105.1796961318924;
-        Thu, 10 Dec 2026 19:55:18 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68050b94273sm667277d50.19.2026.12.10.19.55.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 19:55:17 -0800 (PST)
-Date: Thu, 10 Dec 2026 22:55:14 -0500
-From: Chris Down <chris@chrisdown.name>
-To: sashiko-reviews@lists.linux.dev
-Cc: Petr Mladek <pmladek@suse.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Sergey Senozhatsky <senozhatsky@chromium.org>,
- Steven Rostedt <rostedt@goodmis.org>,
- John Ogness <john.ogness@linutronix.de>,
- Geert Uytterhoeven <geert@linux-m68k.org>,
- Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
- Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
- Breno Leitao <leitao@debian.org>, Xuanqiang Luo <xuanqiang.luo@linux.dev>,
- kernel-team@meta.com
-Subject: Re: [PATCH v9 14/18] printk: Support setting initial console loglevel
- via console= on cmdline
-In-Reply-To: <sashiko-outbox-253313@kernel.org>
-References: <cover.1796617059.git.chris@chrisdown.name>
- <dc21472046df808e1897c1042ea1379816537df5.1796617059.git.chris@chrisdown.name>
- <sashiko-outbox-253313@kernel.org>
-Message-ID: <axt0IsJAYH38hv8E@chrisdown.name>
+        bh=5yW2cy3X7x7AvxB/wfNxD3GQWVv2PWTPSypfnybbRZY=;
+        b=iustk91NZkMXU7a4o3ISxmIvx/gmQ55B4Wfb0fAXqOHrkuvUwAVieeHSBj/m4ai5M4
+         tHgO/vNGJLupLPWkxcFMBJnYVklWQ8bl7RKtngXbnZwaq8iPh+SX7hwvfDFUAzY7yLpe
+         bbdP6Anq6ImftwpkQWNBkcvyJZjd39qaB5gUKKi6vVtbWci0Xo+Q4RR/gCpPMVbTPs3z
+         BJyK+K70iSCTOhYtNEPVD7BZhnfoYykT4fKA3MrTj7BD6fzEIjNaDXzz240Gj+RQC0eF
+         NZcovUxlV2O8UJoOADqvIBeilaJaHAVCtiM4Ya7M0JrwgGImdZ24iiTqFsJ7ZxoCx9Bo
+         VPAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796961623; x=1797566423;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :mime-version:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5yW2cy3X7x7AvxB/wfNxD3GQWVv2PWTPSypfnybbRZY=;
+        b=gDZVe1g2aq7e3fCu4rlVM5TmcOlJTD2wqV7e9fqGb1D9jMCSVvxD8ZCqji/i/N9dHv
+         jYki+4S/L58qMlgm8LNcxYiN1yNBraNbufDrYRwflVSbk87t0XgO5EcghBbNMsabKCA6
+         yWTrLAMiwFnkYQpEgz6ZujkRB8lsjlGXlv+3b82ixAR4pu4MLLby9ISKA+Kz7Bz18ncc
+         fbMrfOFnpOAU+tR2kPwYzNRaHnpYM6rSdu4afHymtY0IYb2XI5vc8/PckqOpMxv8xhxW
+         Q89t9YvppxtglngRWTpOhCiOHL9ke4TW9bXfVsToM5ibFtVIwbamYyYsFaNQFsL3pL7z
+         uDEQ==
+X-Gm-Message-State: APuU4Z+/WabHveWNBH2VknpMBVDW7TJdiSMPxCsez+sgYimo8SmcUJV6
+	JcZGp/9RIZZ3h0S7DANRq32F+6t8asDgcLfyUsPVlusN5KrujZ+Cb0icRA2ZuZawsBdj/1q3qyf
+	1S8OanFs86Qce3rLHw0mAuo54CjWTReY=
+X-Gm-Gg: AZFdTZfT5frZHMthtDAsTZeVtSQyd0EnycghgIzD1JUB5fgWL/7XQFci/sKlqumv9wH
+	LXPHJpeP9qtljUVnpCyzMgY+Ma8SPAc9dQUAa86e3vJUBt9DnpsR98wCbKKQhZV03/RnxSLTsyc
+	8Tjtz8S4tbKUMTahEiN6PGLGUW72/aFLhei1a9SGeETK6Vb7OE2h4UZY+bpj7/gsqVLZBJnTtUW
+	vdFXVEuYw9gA4mlJroUzVhBEH2/7wbzNT9yZltU2lwKKvbMa5Y78kM8EiQPZVV8I8Wz8tA8Q8ve
+	yij2onvcDohKlk3qHJEb2tJEJzRh2ke/L0b/jlAAIJt15DDHq5Yk1MNN2jR+KhqIrwdYRwrs6GM
+	Yy3Zxjk/F2KCbhqLZHZpsX/ptdzKpXhhya+mdj69LL2ybRMFoM6tcl9J40I31I5WMB/qS9g==
+X-Received: by 2002:a05:6808:4fca:b0:4f5:7723:4c9c with SMTP id
+ 5614622812f47-57fc62da35dmr1866972b6e.30.1796961623050; Thu, 10 Dec 2026
+ 20:00:23 -0800 (PST)
+Received: from 320894214040 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 10 Dec 2026 20:00:22 -0800
+From: Brian Cosgrove <cosgroveb@gmail.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -108,26 +105,29 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+In-Reply-To: <axrJ1cqPON3l743y@seanjc-mac.roam.internal>
+References: <CAGKCzNAPwjOex+WC-n8eZmZwyHCo59ZMH69qY9HyJPGBJh_GCg@mail.gmail.com>
+ <sashiko-outbox-258092@kernel.org> <CAGKCzNBfrtn_qZmXLxAErW0C2nCsMWMfwAePDGHrmwMVnKrEMw@mail.gmail.com>
+ <axrJ1cqPON3l743y@seanjc-mac.roam.internal>
+Date: Thu, 10 Dec 2026 20:00:22 -0800
+X-Gm-Features: Aa3M54qt6R1dgiEYzyTM-bsZfcl5Id_ZCnn3GPa6JPC3RG2izPS73t54RheUado
+Message-ID: <CAGKCzNB=rZx+T1Tc=Vv36-_cwcHCBw48zk0LM5eGMGvY-+qyCA@mail.gmail.com>
+Subject: Re: [PATCH] x86/kvmclock: Preserve the scheduler clock across hibernation
+To: Sean Christopherson <seanjc@google.com>
+Cc: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-sashiko-bot@kernel.org writes:
->Does adding loglevel:<N> to the ttyS console= options format break the
->earlycon console=uart[8250] alias?
+Hi Sean,
 
-Yes, it looks like it. earlycon gets the string before console_setup()
-strips the option.
+I tested your full v6 series by hibernating a guest and resuming it in
+a fresh QEMU process. With -cpu host,+invtsc, a three-second busy loop
+recorded 2.996 seconds of process CPU time after resume. With -cpu host,
+it recorded zero. I ran each case twice. On the unpatched base I got
+zero in both configurations.
 
-Let me rethink this for v10.
+That leaves the case where the guest uses kvmclock as sched_clock.
+Would you prefer a fix on top of your series or a standalone v2 against
+mainline?
 
->Can resetting found = false here leave an overlong loglevel option
->unstripped in options?
-
-Yes, also needs fixing for v10.
-
->What happens if a single console= stanza specifies loglevel more than
->once, such as console=ttyS0,9600,loglevel:3,loglevel:5?
-
-In v10 I'll strip every loglevel option whether or not its value is usable,
-and the last valid one will win.
+Thanks,
+Brian
