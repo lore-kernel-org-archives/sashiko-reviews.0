@@ -1,85 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005172;
-	b=OF3qYKH43F6vpnjQMJPMinKW6GQ1cmciPWQfp8QTsFj3u2tNaZ/YRQGyZeoPr3gIOa19
-	 1aKyx6oWxiEkgRN11hF5jBTD10AcNiRKG+SFBy/+v8/k9fcv1epw3kZA7+HRDVLpGbEXK
-	 S9cZNhKAb3ufweypZv1dz/GDYFS3yh/0aZUfHMnC0/CL+2KfkjfbSV2Uy5oc7iH6SYF/j
-	 yLzoMHrju8qi5Dk7JO6KAV2cOwEjhtEuh3oLL609CLTACTSj2iXiAfYDPcOLk/gyjK+pk
-	 Zxa9PZL8Vd1W3I6CVetLh7cd+kTeY1AVFRFWTTaEsBvKlt2f+zK6s7vB1Uyv9dITzng==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005172;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=U2tWnOgehxTlDlkoy4BDPGUFQuJJ6btb1a/9nK0OlHs=;
-	b=Eg9NFFcvvQ2isGPoH/1KaGYWdfC/VjAjVNULgxN0PfNnDMRYytqZUxfIan4hxMs8O7f6
-	 lbe7FwztJyVtT2+TIJeywxTpJ5gZ49KPCrP2n104yZzDdB4KuvqNmwbQgxnbNNqckHJsG
-	 Re5yDCNmna5YvnjytI26/qi6R8r+lFeTrM/IKjp/NnNPvl5int3IJ3esUS8CIwOmfeJfm
-	 JWecWyClHPx7+LnVa5k5jdldsN0JG8WfVBUAYw5KjEF5i4hsz3GlKLI76BS/q1RzJ2gVX
-	 1iIDPo2Xlo6diwfpDJYpJ8BlL0i5AtcZT+s9VcTnOmmgSXXOe+i3pXnPeJ59s8PFrPg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=msF97+iF;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797005410;
+	b=J5t5pgqh4Bn3ueyePJG2S0gVNN/7Pjt5PZhepKkUCgNCxiUf9Jr/eHh5LhtKKV73leww
+	 5r6Zi5hrdxRhuI//BQIXWaKR3GPlnKM6CNPNr6KewzSQY1ruzCszno8PwfU35lfaB2RUS
+	 +EJ0qaikXETxW0nblrO5t5RhsI7VspAa9VFGF9gPDjHOJXF50NaevYZQkRxeDWYuzLuA2
+	 vCL/xe3x95HGheTfbcDtTh/jWHtw+Hj6vZXd493mCMWgFXne4ciMTGFq6mOi8RUs5pJO1
+	 ZMLirjVrzDjpkprrCdLtrTbrbW8tPJMbBatgQAHABTzCBDvGayvFWkrwxZqcP8RREKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005410;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=Zn0XJeB6RsmbpXgk1+0KHUarBV2+4nXL0nkoRidkXwE=;
+	b=tU6eRv4JFmqt3XbVtcrMaGCM/sWhFuEVPVZLvRuiloVFcJRwdo8wG8MqjUU2VWM7pMpi
+	 6Tsd3o/KqPE9MzscKSvWnDg+rrSQNbFgoPta1L7o2BxImMaMxqES6nO27io9Z9mCklLuT
+	 0H/jrBD/QZQh9KBDV46XTa05DgwWqVJ3pPNcc6lRJt4lbMLif6taWORnSzYQsd/QYOJoV
+	 WH4Lm2r0Ux3MkLtQ5yY4pPPMCSVqSx4d3q/aDHUqJ2bD0Pg/eW6ikfdlTTFq0rNb0/bUV
+	 Ae930gLfi1BJmIfkpApwjqv4YhK8K9mxsx1K++iAFLnDHY8xR2aROUeQ4Z1wlINv88A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VC2moQ58;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC402606A697
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 16:06:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC402606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 034FE606A31A;
+	Fri, 11 Dec 2026 16:10:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 034FE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=msF97+iF
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55ca0025c1so213189866b.0
-        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 08:06:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797005164; x=1797609964; darn=lists.linux.dev;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=U2tWnOgehxTlDlkoy4BDPGUFQuJJ6btb1a/9nK0OlHs=;
-        b=msF97+iF7cyjcu0hXUWmy5TwvRCp3Z6CjNUshIu925De5+9Ze1YJAqnjWv0zSDcNnJ
-         CVhptC26ICLBwGn8eBD44esAKZ2urHUIk/679sQZV5rljbX3lmnmMCEkjg1AMm0GMLyi
-         OmmUic/BFe/NSvQ8kdg8urszNSUnpx3W74DyqXGI5nToOg7080g9CrfgNcIQnsWXZT64
-         h4gGObiwBXjKUZvTjkY+MM5VH8novJtZsMfRjR7CAOWJrIAMcVPGSrO7fHT2/TD5Bm9P
-         QktmHIIjW2p6c+l3vgO9ouyWymKynV72QewU6wPnSvPwS+FlqCs1Vz5wpaK4k59LCF4N
-         Oi8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005164; x=1797609964;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=U2tWnOgehxTlDlkoy4BDPGUFQuJJ6btb1a/9nK0OlHs=;
-        b=hpd6K8yNhjpi5lOVEU9AM9jz8oQ9vxkY4b25/W/orksi09zUjFcR4K1CkJuKTv0Zsf
-         y9xfRFaQw/6t8eq+1y/MtlYMtW9L/gMowWav5snBxeedixHOOiQFRA4VcmZ8n0AnCOCk
-         Xcp5oXlpufSMOTLUwKtw5teV/At3kLYugmIqMHH4MN8ZjTQxU7uGkffBeFmaX+7iN0Z1
-         NO4XTNhoUOHhoztnCcLqQVzT5OGXNiPEq5f8Wjr/DfL8qOeHb9AUvT6EA2XPMb+wXfL3
-         CeXSM7gu1iUwzpYaXIm03sSC9YMWtlDt3PfvyHfLtc41PvFe1p6eK7eSJIdCK8kJvVxI
-         cUbA==
-X-Gm-Message-State: AB4q+uE/isCXtw1zuW3nCcGRutnjYQmNBg9gZkkVZJITJvjwBlrWrRM1
-	0VR4zXeCuRZb7bntW1MHyGkAIC48uQNWXiUm491B2AMd2XyKNT4sPbZ2IPARZnKkLcZLJq5/Bt3
-	I8j0f
-X-Gm-Gg: AZFdTZfxsyupH29mk93xA6Why6zVtYXZsFninFh2lLiNUvNGVBTXPk2NdOk4IphkQbf
-	1CoYVATIZkZRMMVwKbVVMLDZZ3tUDfv7vIU3xxOZOH0yksjfTbPCaAaKjK8dX/eljT/ZqO4Z6oX
-	Syje7YqCxKPdm1fQgtPQqCTDND1VRDj9u17w7pbjAporeTgCMIB1tIdbSfVAXuWivzGtrae+OVg
-	e5PHca5IPcISonNF3VpiZjkW0t6F1Nu8y72Y4Vk2sjYYSi/IUHXAQj2k4PJq/U7QFHHN7+rRiW5
-	QU9s0mZHwmHB0mhK9Fysp+k+JVljOCz9wB5PjJW+4RuELQSaE8Pa6iRsw3P680h5MnoWDWlTP5T
-	f+Z1IvmF+dHUI2p6eg5zFLpBmobL0N9xYK7eSe6lUMxifJsNVs8wA7xkZ5wpvadcJOvgtQH8uJc
-	abvtEWStcMDnkWpgeS0lAD69jyR/WIkK2lOxlrL8UEu/twpucD8vSAOUXztXIRvKwTCjcB9Xe9L
-	q7Dvd07V+7i0hcyba93/p7hSECaAa2cqG0cY28tQUJ/mqELEPjspos7Qy1Wf2D5T1smVjTHOkm8
-	9ZS5yu0G7Q9xdc/XrLRitxwLcMQhv37P1eamsfDgPZIBhrNK
-X-Received: by 2002:a17:907:db03:b0:c50:79a1:2a9f with SMTP id a640c23a62f3a-c55d11f18a0mr226047466b.38.1797005164253;
-        Fri, 11 Dec 2026 08:06:04 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3496sm6045631f8f.18.2026.12.11.08.06.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:06:03 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=VC2moQ58
+ARC-Seal: i=1; a=rsa-sha256; t=1797005408; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=P+w/59MtQc7oi7CT8KcALFgEEifBIwrb/+o6LSYMi30k1IhKg/sGL4zEj+B0PB/JAZN1Rbl5Jy+jZrWhsvKXSTZ+4y54p5A7tNL3mEmub3ihUW5IKvH3vdLWhSybEEBqh7xjZoNxCFuLAaBwOhnlzkai23zqpYrbgr0Zzm4MoIY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797005408; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Zn0XJeB6RsmbpXgk1+0KHUarBV2+4nXL0nkoRidkXwE=; 
+	b=RJ4xA0ep43cDBRakig9lop8RltncMISL7iUpY711Bjv+qiR1nb/vx85/qMkG5wwq/+aJVpOPKXwsvexSzkHQ6UsLk2GDYvR1UuMDBRdhTeiw4sMRPgcO1l5BO2r2WyzMYbEAekkqicpTFHqZ8SWKLcasJiAk1tubyISXz6bR7dQ=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=VC2moQ5884fr2+DI+iwS6c46euQVb1FNUZgsYH/xjtUyfgi0CGowyivo+IZFflFnamF302cAX0Ta3Rtij12/eJ+XwYFrzb3RAUQcjAZbJwNADBFqNewmR6jt1wZmA7xjceNWun+zDvEx2bt0gAvxKxOn9xVCST6uecFB4gx7tU1uNaWSXrD58cMEFzjh+mmlGMtqGbAEsr/yWEV3kJykGRdtu6JABwBth0hxNODVCxqWsZRMMH7llJTyJGpDXZ8GN4y7PLXsKlJBjcMvm1vukYMnNu6cjScaxZE6KqfuDbcEA89YXNeIcxICpcUYp+5AMcs5h26dYKVg8TBxxexPlw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=Zn0XJeB6RsmbpXgk1+0KHUarBV2+4nXL0nkoRidkXwE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797005406237839.7076194261707;
+	Fri, 11 Dec 2026 08:10:06 -0800 (PST)
+Message-ID: <5e0a9d4aa07680096cc4593a150492f7c79e42dc.camel@rong.moe>
+Subject: Re: [PATCH v2 3/6] leds: multicolor: Adopt guard() for mutex
+From: Rong Zhang <i@rong.moe>
+To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-input@vger.kernel.org, 
+	linux-leds@vger.kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, 
+	roman.gushchin@linux.dev, sashiko@lists.linux.dev
+In-Reply-To: <20261211000300.2073871-3-aambrozewicz@nvidia.com>
+References: <20261210-leds-unregister-v2-0-aambrozewicz@nvidia.com>
+	 <20261210-leds-unregister-v2-3-aambrozewicz@nvidia.com>
+	 <sashiko-outbox-260834@kernel.org>
+	 <e24f31f58f16b5a664391af794f604e33856ddf5.camel@rong.moe>
+	 <20261211000300.2073871-3-aambrozewicz@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 12 Dec 2026 00:04:59 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -89,95 +72,43 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH RFT v4 02/14] clk: divider: Add
- CLK_DIVIDER_INVALID_ZERO flag
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Jian Hu <jian.hu@amlogic.com>, linux-clk@vger.kernel.org, 
- linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
- robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, 
- Jerome Brunet <jbrunet@baylibre.com>
-In-Reply-To: <sashiko-outbox-260948@kernel.org>
-References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
- <20261210-meson_refactor_n-v4-2-c9c808b4a7ad@amlogic.com>
- <sashiko-outbox-260948@kernel.org>
-Date: Fri, 11 Dec 2026 17:06:02 +0100
-Message-Id: <179700516262.4130260.2312329649953194583.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2436; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=tOa3oVuwdiBkydvmVBXcp8sZarOgKSQfDb06nCFFHv8=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNky8lnOt/8orjYTz5suZFH3U3NJ8g+3ssmrP/NNdmF3v
- P9P+rh4RykLgxgXg6yYIksNd7X4O0mtL7Om69yGmcPKBDKEgYtTACbyW5KR4WF1RftkOZkggReG
- 7BkrmyKLvl28dNn2yE3tKdNta3QsbjMyPOqeIdl1LmRfkd5RxkW1ITnvv141lX7ZYCrWt7Sh6u5
- SDgA=
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-On 2026-12-10 11:50:48+00:00, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] clk: divider: divide-by-zero in divider_get_val() on zero
->   recalc_rate
-> --
-> 
-> commit 24f67a187b3a43bff680836b43f4d947d5b64bf8
-> Author: Jian Hu <jian.hu@amlogic.com>
-> 
-> clk: divider: Add CLK_DIVIDER_INVALID_ZERO flag
-> 
-> This commit adds the CLK_DIVIDER_INVALID_ZERO flag so divider clocks where
-> a zero divisor is invalid return 0 from divider_recalc_rate() and -EINVAL
-> from divider_ro_determine_rate().
-> 
-> > diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
-> > index 731eb00f7bede..cc9f5cc67d4d3 100644
-> > --- a/drivers/clk/clk-divider.c
-> > +++ b/drivers/clk/clk-divider.c
-> > @@ -152,6 +152,9 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, unsigned long parent_rate,
-> >  
-> >  	div = _get_div(table, val, flags, width);
-> >  	if (!div) {
-> > +		if (flags & CLK_DIVIDER_INVALID_ZERO)
-> > +			return 0;
-> > +
-> >  		WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
-> >  		     clk_hw_get_name(hw));
-> >  		return parent_rate;
-> 
-> [Severity: High]
-> Can returning 0 from divider_recalc_rate() trigger a divide-by-zero in
-> divider_get_val()?
-> 
-> When clk_set_rate() updates an ancestor while a writable divider with
-> CLK_DIVIDER_INVALID_ZERO (or a writable divider beneath it) has a zero
-> divisor, clk_calc_subtree() stores 0 in child->new_rate and
-> clk_change_rate() then calls core->ops->set_rate() with rate == 0.
-> 
-> clk_divider_set_rate() passes that 0 directly to divider_get_val(), which
-> does not guard against a zero rate:
-> 
-> drivers/clk/clk-divider.c:divider_get_val() {
->     ...
-> 	div = DIV_ROUND_UP_ULL((u64)parent_rate, rate);
-> 
-> 	if (!_is_valid_div(table, div, flags))
-> 		return -EINVAL;
->     ...
-> }
-> 
-> On architectures that trap on integer division by zero (or with
-> CONFIG_UBSAN_DIV_ZERO), this causes a kernel oops.  On arm64 without UBSAN
-> trapping, div evaluates to 0 and _is_valid_div() accepts it when table is
-> NULL and CLK_DIVIDER_POWER_OF_TWO is unset, corrupting the divider.
-> 
-> Returning -EINVAL from divider_get_val() when !rate (or !div) avoids both.
+Hi Adrian,
 
-Yes I think this the proper way to deal with this. Make this a separate fix
+On Fri, 2026-12-11 at 01:03 +0100, Adrian Ambrozewicz wrote:
+> Hi Rong,
+>=20
+> On Fri, Dec 11, 2026 at 02:37:31AM +0800, Rong Zhang wrote:
+> > Usually cleanness is preferred over backportability, as it's always
+> > possible to submit a dedicated backport patch afterward. Thus, I'd
+> > suggest adding a v6.5+ version constraint to PATCH 4 with a comment
+> > separated by `---' stating that it will be backported to v6.1 in a
+> > dedicated patch.
+>=20
+> Thanks. I don't think a version limit is needed, because the build
+> failure Sashiko predicts does not happen: cleanup.h and guard(mutex)
+> have been backported to the older stable trees. include/linux/mutex.h
+> has DEFINE_GUARD(mutex, ...) at line 228 in v5.10.276 and at line 250
+> in v5.15.227 and v6.1.194. With patches 3 and 4 cherry-picked in that
+> order, drivers/leds/led-class-multicolor.o builds without warnings on
+> all three.
 
-Fixes: 9d9f78ed9af0 ("clk: basic clock hardware types")
+Thanks for the clarification. So LTS kernels seem to have backported the
+cleanup helpers. I personally don't use LTS kernels at all so I didn't
+verify that myself.
 
--- 
-Jerome
++CC Roman, the Sashiko list
 
+Apparently Sashiko threw false positives on backportability without
+correct verification. Perhaps it only checked the commits reachable in
+mainline but not the ones in the stable tree?
+
+Thanks,
+Rong
+
+>=20
+> So I plan to keep patch 3 and both stable tags unchanged in v3.
+>=20
+> Adrian
