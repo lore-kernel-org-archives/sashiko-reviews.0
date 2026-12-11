@@ -1,98 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796975697;
-	b=AP+uD62zeFs2ON/nehicUKLFQDanm+ClPnBKlqjw4o/g2Y3biuu1zH8qTzmwNiQlUlBL
-	 J71eD7iz297bHjQ8jd1xum91NOUTzNNtFtbjDpVR++L7KgX6ZD3Bl/BSFTxle4CZoWTAT
-	 2GG4zBZIHLXxXoP8QgxWPd22J+BFlwqP2vnm50hriuHlvlKX0F3ni7MUNeX2vVYMU19LC
-	 MRQd1U/aIml45wGbUj6dKk+y3JTFfzy2XmoZmgoNLlKgUpvz8lwEkQQxkKoXvSm99Ftzg
-	 1fKsQxos47PJu7v/fQKCjeAQ6IEg2daydjalJiQYr2+f3ObLTvyQhRmD5p9RejTq+8w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975697;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796977115;
+	b=lMdeKSQGtKgv45/wD7qEDbYH3t3ib0W3TQ+Gr0SnftGLCx+q8S38N4KsjjtyVt9rQZTx
+	 dUQWNdjY9TBEVqzYqgfuzk+fZkNppPsoHdx1v2ZtVy/lEFnfNccXtmyxzVx3kYwPh4D9s
+	 R/4Ytczn/cb3fsZXUPYVmQU2FdFBY2si8Eh0gBNi44ALao0nzWaeBotHaRcrnFP6O3qo/
+	 bbrdMBbXUAgZln9F3GovnakO7+mCZ9f5+aHqlUI1MJNQB6d/nIvzjJ/ZFIfk0LytZGrsJ
+	 YX/oQJBsSUY8246nb7KHlHPBKJBZrd+6EAeUq/vJmJ14ZB8gQmWM5Soit0YSJ/Ewa0w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977115;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=2enC2mmZC/EZCW7FNLuaoNuCZn4H2i43OGhGH7CuntA=;
-	b=ojm25xPZJkd059wIkV1Um0tmdeo+U0X2rERzwraIG2YtxcKQCYTIWv173cS5cPCfB0BH
-	 i15gZkXxAwedyrDYzSFnR9UIH1iZqzJwDj38BiNbp2ar+6/L7HJLpY4q1jf4l7biAZ2Fo
-	 7c4MI9axvb8lYyS3lz+EiKG6BipSdrtARFekt3Pypf35+aPPZ+vWK2efBu3NnyXg9je9b
-	 i4PnAqrbv/yoc+3vsLYFqfGVyYck/aREDBcB9ZC2mjxWhC/PbmVb2OLqEMS646b8Z9waH
-	 UOskevxiUj3525iVbBqix40LEFo9/1Ov+T4r8tH1nZn4QvzfkRSwyyiIxMsUGeme+7w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nmJ+78f3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.53
-Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=acJ5zfEsc3ug0gI/Y6Vo+NhJD0GUxXepH0hoacZxvqw=;
+	b=aNeBpeOHW7NdiGSMR3C1VvxXVN1JmsOwDxQZO22mghEg0bDvFhI/H0rIHXxPDwcwSz/1
+	 EJnz3KYqDOLYSXW9uTA/TBYFMS/S0pnzE/wjECvWUT5IYaXljO3YQb2Domq3Hpcj/KhBr
+	 aJ5boQJxLjjA3d8y+4IEAhhP9wNdjTEeNa8IEMFALo8O2Y/IR5wcyxXy6uFQv5EOLLSHO
+	 /9n6nh96hfEv+pQkDKcif+yA6wbvF9N58/p1yFdQ87DK5/RcjjQabije/MD1IKfebNHkA
+	 1AhdOL0gQTEgByvJX9rnsFLbZ+Ei2ipsNbmu6eSaLkRdQeP78Mtz2wKD+DiQ64OH1Zw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hWcEHHhE;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D06606A31D
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 07:54:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D06606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F1A606A32F
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 08:18:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56F1A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nmJ+78f3
-Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-8631e07b756so397389a34.3
-        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 23:54:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796975696; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MbLAV4s1N/OEV3dvAixwBpToF0G4M85JYjqlBSao0al1kaA9P59RFPsNlHAbUMYdGp
-         lKj1KE5fqHNX6cuONgIa1Ydk1fUniYmhzJOxR245Odw44ASdREotESYWizJIseLcsODp
-         sVZz7xikWUeOrx2mAUaCHZu5YrUuJb7OYuz9AbZyJXH4QAJS28kF38BP8OGBWDLD2T1N
-         bN7Sl7xwetaTGv9eA6FMNQFqnQmg7k4P0x2rXwAE47TvlbHsgywXIZvR6ZJYxb9C3D6U
-         ML1OrYLWEjIHFN5C3evH/VgweaP0aF6fjUDcymzoVNu+vig0w8IFtlWBBUO4F+6AlJy6
-         0mXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=2enC2mmZC/EZCW7FNLuaoNuCZn4H2i43OGhGH7CuntA=;
-        fh=uA360uvxR9S0K/Y4Lovo7aIaGlBwzVBnnb2BKWupr/4=;
-        b=RoRn7ihfTPjGh6eZOVTCw4xtFY+JY2T2u4yjwrL6tWj+i49fMP65neTyAtQe/NErnH
-         6xMfzLbH9x/zQ/OparjwCUT0+cgiL6un+6O1hnBzuDDV76A9LDOxgeE3UAdCf3EIZxin
-         8acGMsUM0CBLVUVPCGLBreKBOKniVNuCMAZ5PuIsPgM8wJi/Q2mppmIc00sxFa2C6q4A
-         cWoB2FfEAZs2xucbbIj4XUDasP0pX79Y9ftwkvbSs+0UeIKtT3zUj5RmibR++6xeHhkM
-         w6AME4jHDTmZxcEBmyO8yEfulv904907+N71mlGUUL7MKBO+/ky0C0S/JMrbLYxBxoha
-         z7CA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=hWcEHHhE
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so5776415e9.3
+        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 00:18:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796975696; x=1797580496; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2enC2mmZC/EZCW7FNLuaoNuCZn4H2i43OGhGH7CuntA=;
-        b=nmJ+78f30hPf8LqnwXVi3IRYxZj/I372EeuruP/TdZp+Mbr8gVHWVBuSsYYJLs+eNC
-         l5por9ZuA2VoMDRQ9eV/lrZjtyODAEQN79O4icdynDMDJoO2GY2YrTypPmJCnMWtDqhh
-         foGyx9rAHG3l1FWg/xT7iNEtzFbWfAS9Py5An5yqRb4fd4u68/kqX4mw+EavYC1DuKZI
-         763kitBLO5j0DvHZg+P35qj8ZpsCmbekMzJVQt9EabBiYWAhKjUEI5Sha+Y6gSwWc6Sd
-         Id4wSslz+eQagkgpcGnz2vogz05im87wUa9eQhNxwUGCdJUNqiiDZ5IsouNLhXwFtr8a
-         TWyw==
+        d=baylibre.com; s=google; t=1796977113; x=1797581913; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=acJ5zfEsc3ug0gI/Y6Vo+NhJD0GUxXepH0hoacZxvqw=;
+        b=hWcEHHhEKSe2IUrrCn1bF1qmUu/slDoJHYAf9HqwY1tzimR3nojA9pEJwm6/d3k9Sb
+         s7AAksBv/zBGE0qvG0p752U2pnCWgKARV3BRzaY6FnwyUmsdb1dPYLDWxoGxghhfWFgn
+         Kjp7H3OI/zO4JKns93ZY6c9uYzkrwlYFzHn5UaDR2FnBlKR1TYa9ffIPijazxzx0e7Ec
+         2DHqKnnZ8dGeWMaU7YIL5UUpEcYUrVw1l1orl4V/ikvGPajrJ9uq+xxZZEgq/J9yN+c+
+         4vfciKOTqMh3hxR9SQWrT5A1IyLjZxCqug7KakoF2Ylx1vo926zDIwfutr9kiKbQY/hZ
+         jkSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796975696; x=1797580496;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2enC2mmZC/EZCW7FNLuaoNuCZn4H2i43OGhGH7CuntA=;
-        b=gHJSHaeqwChDJGrzVrVJCXhU8q2tfWcy2G6CKf4YF1fI+g/ASiXHEAIruTlxSlJVML
-         aQJNllq+pHBUVMR4aE8DKIx41UCtzEVQQLdz475fUf+mskPBF9tyNLnbBl9IRRQhybwE
-         lhFw9zKDub+/I0jUd0Bk8nHcEUbYpTgYlss8wg3r/q7haXgcOK0FhxBLpCtYWCZ6VG4y
-         ACkcA3b7Mq7PGsIxMIe7tf8/t5uZXSEqXco114NgJzB19Rb/hSSszy4H9HLXD3V87R2Y
-         PpahJ6PbqxMC2LWFKI8QW5KphegfCNhs1D8AQjdkFOnSYxh+ItojFYT7cR0N7fPuyRYp
-         GPBQ==
-X-Gm-Message-State: APuU4Z/2YcM9KYPNghiZC0fqAgW3OjGOKVlFucDG7T9KXZPZFK/Lq0b2
-	JzxB8OLkGjeIRRCRz/0jJYMA6nhVT8a/0t4978yr532N90TNt8X8cuN2oNfrAVZH1ZAwtxS/RCc
-	PrwL3MQqWXit+8DRrA2FaarnDnZPa+qDzHGnouPIdww==
-X-Gm-Gg: AZFdTZeWT2Uut7c2tVrh9SSX5O4W7IGVgS96eDFoLAbV5buUoKGLc/7XWZMneKKrkBe
-	ysqfq0LNEj1Qfae2ZN9RRmvzpmKT6fwqWjURHWXHn83JEeSLoFGRf3elfsWP9bA3rGNk+Dz6wVk
-	0Tb0hFFHrYlrwcdPyiYzIkiX+w6lTz9Wavmzq3lKRlE8XGXicuf6NZaD9V+1LjAWpkk7C0mTKPQ
-	gs//HJtQq3HC3pStQJQ/YPAZ2cPxUR3aDg5UotjV8nz5WKcXO3G14bu7k2F+Lro73dOBDKYBj3N
-	NWCJ3un+J1zY/6hz532SRTChNZ1dPlNX9LUlCXCsV5luop6QBs4CfY9cJj0OpbiWo3yxb9aNGDF
-	88vXXBPrRdtFNLMH861R59RRjyHZ4P+/RsvRjFVg4DDyBj4S2sDRZUBP2753BCJqyOVs9JQ==
-X-Received: by 2002:a05:6830:4c0b:b0:81a:adf1:ae71 with SMTP id
- 46e09a7af769-8645be14e76mr2247900a34.4.1796975696387; Thu, 10 Dec 2026
- 23:54:56 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796977113; x=1797581913;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=acJ5zfEsc3ug0gI/Y6Vo+NhJD0GUxXepH0hoacZxvqw=;
+        b=eH5a1YUTow51PKN6zPzJ21I8gtOhex5B+pwX27u7PA4Zh0X0U4po6+EVgwUjXuk7+l
+         0pf/BmLcUW+9Rnn9RGbEiELwK36eAwbAYf/BqEMVgecJB6VnplPxFmeVX4SsOTOGBrFt
+         dLxuoHh7QxdaZ6awjqbK5MFHibZhPMTMa59VBd33EXehu+cbwgKAEcSh1AE50MeTjBVA
+         +uuCxmXH5go+W4zgNpkmu5nRvkJDmrLI7P3s0wLJAVD1vsY5hjrgvC02Tb4Fv06Ci+Kb
+         XFiX2iVYmM0MyTu8rExUtgiUyBXLX5DW7ZufFUYGyJbJr97orVzW/IV8pNC3LVBkF7Sc
+         Jx7w==
+X-Gm-Message-State: APuU4Z+X8nxulQC/BEH3EDuRP679poWtGOG9zmxoCdOnSmYM8duiTJTF
+	orvjioESn3fyD8QqvGCiEXA7yL/txubDEhE5sUOJqrrk7ACA0LbsUCOsm0onavms7z7SmC5YYZV
+	1PCEefYY=
+X-Gm-Gg: AZFdTZdaqI5W1s3wI7H3VPUo4YCr8u3pNLFgMiwnhM8at01fwSh2z48oAAWm2Ppo/Ud
+	QEoHpMU9pEgOGoQpPNEmm4S5nzUJWY0u5gZ2vr1PZEDs4ZeDfjwLHhXw549Vzb+DCk4uZdoGcmO
+	PxzurXzvljLP3QrY8T9HYeufi4Qol3OAsaYDql2pS+FbW8r/AqKJ8GCVgepW5qdKYa8U+Cjhw/5
+	W+9pes2aehksOM6Nn08KBG+Up8AgzaL9qObI9l2r9AsElw9yyQ9EK6+NlfcuYsUsfQ17Mtx6rDU
+	KErlWnG8ViMzrVNATEgjsBPmQUpKnY1FYB5Easxv/fZSfEE87vMo2QQMpEEJuGuRQTgiJzLx9xu
+	vWrDHSJtKDouryaPAAGHVvR7FfxMFPU2QRfdZZw588bnhNPB/eL6ORcQB4PwkaVDL4hg5a1FIQB
+	mhNZL6fycwvgdB22/Z3YyyNATeH7hEXT2jN9J3svqVjBClqn59++jLl2MDsgkcvBTPDnVKR6xMs
+	rBhbVk2YaOB/1MrXnMMsH8V+/dy69vKbrumSnzaDtCwKSdUG9gylMTdrDRDcxjrk4m4P5pJVaA2
+	wbCWj/AzsHkoMuHe5HKM4xIvt3ldXqUp7Doh00jO4FuvIumJQ1D3hKzwJW4X28BrW/e0rUZ8ZVY
+	a1/1GhKVoGmToH+/haS/tOudrATEMqdIY7reMmOSlE25u4FFI4iS+552Q+A==
+X-Received: by 2002:a05:600c:8b0e:b0:4bc:2bf9:ed2c with SMTP id 5b1f17b1804b1-4bc2bf9eeb5mr13237765e9.4.1796977112643;
+        Fri, 11 Dec 2026 00:18:32 -0800 (PST)
+Received: from macbook.tail959722.ts.net (host-95-246-144-141.retail.telecomitalia.it. [95.246.144.141])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a774a88sm35286815e9.5.2026.12.11.00.18.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 00:18:32 -0800 (PST)
+Date: Fri, 11 Dec 2026 09:18:31 +0100
+From: Carlo Caione <ccaione@baylibre.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
+	robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+Subject: Re: [PATCH v3 4/4] arm64: dts: amlogic: s7: use the real UART B pclk
+Message-ID: <axuxwt35ZKRKJM_R@macbook.tail959722.ts.net>
+References: <20261211-upstream-s7-clk-dt-v3-0-3ec9796b557b@baylibre.com>
+ <20261211-upstream-s7-clk-dt-v3-4-3ec9796b557b@baylibre.com>
+ <sashiko-outbox-262834@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -102,23 +99,48 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211071834.3327922-1-dreamdiagnosis@gmail.com> <sashiko-outbox-262800@kernel.org>
-In-Reply-To: <sashiko-outbox-262800@kernel.org>
-From: Eishun Kondoh <dreamdiagnosis@gmail.com>
-Date: Fri, 11 Dec 2026 16:54:45 +0900
-X-Gm-Features: Aa3M54pm-Ypo5VW5bZQDkXJMC3AW4Y8ceBzrFgiF69IZp_7XUAKKKMxQDDB0sQU
-Message-ID: <CAMyJkEKiYs+O=pA=FbAka4eO2RAGRNG2mRsXFFLrD21w_sirFA@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v2] bpf: Report RCU-tasks quiescent states in
- array and hash map alloc/free loops
-To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-262834@kernel.org>
 
-> - [Medium] bpf: missing cond_resched_tasks_rcu_qs() in
->   array_map_free_internal_structs()
+On Fri, Dec 11, 2026 at 08:01:32 +0100, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] arm64: dts: amlogic: s7: split uart_b pclk update breaks
+>   bisectability
+> --
+> 
+> commit 3cfb46a062e33ea06ba24375b62bcbf0141fcbf4
+> Author: Carlo Caione <ccaione@baylibre.com>
+> 
+> arm64: dts: amlogic: s7: use the real UART B pclk
+> 
+> This commit updates the uart_b node in the Amlogic S7 devicetree to use
+> CLKID_SYS_UART_B from clkc_periphs as its pclk instead of the xtal
+> placeholder.
+> 
+> > diff --git a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
+> > index d692b77acd325..80ab60c0eca11 100644
+> > --- a/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
+> > +++ b/arch/arm64/boot/dts/amlogic/amlogic-s7.dtsi
+> 
+> [ ... ]
+> 
+> > @@ -217,7 +218,7 @@ uart_b: serial@7a000 {
+> >  					     "amlogic,meson-s4-uart";
+> >  				reg = <0x0 0x7a000 0x0 0x18>;
+> >  				interrupts = <GIC_SPI 169 IRQ_TYPE_EDGE_RISING>;
+> > -				clocks = <&xtal>, <&xtal>, <&xtal>;
+> > +				clocks = <&xtal>, <&clkc_periphs CLKID_SYS_UART_B>, <&xtal>;
+> >  				clock-names = "xtal", "pclk", "baud";
+> >  				status = "disabled";
+> >  			};
+> 
+> [Severity: Medium]
+> Does splitting this update from commit "arm64: dts: amlogic: s7: add the
+> peripherals clock controller" break bisectability on S7 boards?
 
-Right, I missed this one. map_release_uref runs in process context
-(the hashtab uref walks already call cond_resched()), so it can sleep
-here too. I will add cond_resched_tasks_rcu_qs() in v3.
+It does not.
 
-BR, Eishun
+--
+Carlo Caione
