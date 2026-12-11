@@ -1,72 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796967097;
-	b=XqTYvpjz4VpPCldKPpYOzBx86W8qf7f3nGon+LlyE3sF4ZBipRvTyHX3EmAoBBIR17OD
-	 zDJFEmd5vA1QglU1vclAEiffTBKzd79fjCddvYGrsHbNrYYc9Rm6yrvYrUJLptvGt29fw
-	 xURedxySAyBVVia8bVQe89TgzafCwX+P+n6We8V7iuONyn1jyo2FJwJDFsh6LZ+STqmzF
-	 MPxArocLVcINV0eNLG1tyV0C8pS1HvP7U9yzgQJnsC/0mdboxw1OqfLAzn9Akt8w2Hmy7
-	 Ph9+CFt7IHlix9b/VsnAyxWVLg++/2T4UMYMfdsd6JKgnaJJrWBlfXgRB/WoB129Wkw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796967097;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:In-Reply-To:References:Date:Message-ID:User-Agent:
-	 MIME-Version:Content-Type;
-	bh=+XJKBHhffkAfMqZpOB3s/wokSkTG7UhoQwEpLZ3wEhI=;
-	b=EDHardLE73TITOqWW9TA5KrQ4KHJaxIzOOPkgOeDPj0TomgCNcofYcmAUOGrkTmPmGRN
-	 Q/HRZZ5A+VMFpRL1YQ/K4oYiy2QVpUTaXrzxX8GBd3t3jxMxqL9ZoKCYpulGSKFThlW4i
-	 1lCxhWxG+0DpYQ7zk7lOoZ/VuZwd8XnvN+hjRGjXyZsjArUMxpY/gYhbhiyO8gaPtha77
-	 J23vtw3iomHMJJmAQCTShYeK9kWiX+c+9n1vi32GIlc7CxyYMYsYnQ/T7AB101lUfB+R5
-	 /HReTBYa4TCS4OoEI2gjj4Ph1k8xAGhiZ0h5u6FOkNbc/GSRzuETB4xOx2aZjGLLoxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Ah1aA6Jl;
-	arc=none smtp.remote-ip=115.124.30.97
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796968677;
+	b=tSY5ZDre5V7mbify8kqEy+qdbZwPyZYDE7APTTAI8/TDbKO7jouZz8c8OYO56h1/GEfj
+	 iTXtH6mFjhnXHRUANIyJEenWq4/T8IbmHvwl+QGvQNWTHcT+2iB1SQUF8LY8F8KZ37CGA
+	 KGWUCGsnSIOYR5Wl+8b34lMiawJcksACecJQf9dZSXxRiHLbAfPwbhMzKXSOgnlTWsZbV
+	 9jWIqQHT7haLZdPIfBFDO9EMqV41e3OWNweNiIP7chsHnfodw0q5II5CM8fBP1FlR5MzG
+	 0BZuo7cCOPpivwewPzMOaEUCz+5tupaG+5M0HM4OAslbtaUSsfO96zJ37pCdb2XqJaA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796968677;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=CuIMhqHthlfDb8ihX9Y5WtWlOhGemzNAmQCe2dzsFxw=;
+	b=0lC1C1QX9/y4HfOCA9+khNUYhuq50jRol+Qyi9P7OvEoku6P0M3WfVf3PTEW64IipCPG
+	 6uZuYF5sSOiXPvDrfj0glEEM+zyezZNMgJklgOI1LphMbEzmz/md6wFeY2WIDe+A6t3Y/
+	 z71DsSUbDxv34OEJHVNa30cK+jJCCTdQN7KsjJDe73JYe0FbrQRQ/04sFFy1I3df/GLvJ
+	 8BmjNdkc94g4BvmZxfBrYbtoQtSxvkWn3EfhZbPdfG6WIq1Mu3dBFu9MxpvnKIJWUHNAO
+	 h6PoftARtKjOWUVdvBC7u8uXqx0czNiuZ/zaLk7c/oXDhuQ1Pp2vpWmrAGHsdnXdKag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXFZK7Pg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B52A606A31A
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 05:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B52A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29D7A606A327
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 05:57:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29D7A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Ah1aA6Jl
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796967094; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
-	bh=+XJKBHhffkAfMqZpOB3s/wokSkTG7UhoQwEpLZ3wEhI=;
-	b=Ah1aA6JlRlul0R8w0/5h3hp+RmtrWtQiloCgqVxlKeFH3xwAWCoCdqJn10Hp0B00YULEhX46RxvGdugQ6IT9F02VE5BhA6ZS6cyPMmYIL0aIQM45oXYxGjo3fXzAiIBOTD8RXd+Jg2+yIEigZuiEXWtBduZ7pGhM7z9fQO8TTxU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=21;SR=0;TI=SMTPD_---0XGyW83._1796967092;
-Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XGyW83._1796967092 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 13:31:33 +0800
-From: "Huang, Ying" <ying.huang@linux.alibaba.com>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev,  Johannes Weiner <hannes@cmpxchg.org>,
-  Dave Hansen <dave.hansen@linux.intel.com>,  Andrew Morton
- <akpm@linux-foundation.org>,  Michal Hocko <mhocko@kernel.org>,  Shakeel
- Butt <shakeel.butt@linux.dev>,  Qi Zheng <qi.zheng@linux.dev>,  David
- Hildenbrand <david@kernel.org>,  Gregory Price <gourry@gourry.net>,  Zi
- Yan <ziy@nvidia.com>,  Rakie Kim <rakie.kim@sk.com>,  Kairui Song
- <kasong@tencent.com>,  Barry Song <baohua@kernel.org>,  Axel Rasmussen
- <axelrasmussen@google.com>,  Yuanchu Xie <yuanchu@google.com>,  Wei Xu
- <weixugc@google.com>,  Baoquan He <baoquan.he@linux.dev>,  Baolin Wang
- <baolin.wang@linux.alibaba.com>,  linux-mm@kvack.org,
-  kernel-team@meta.com
-Subject: Re: [PATCH v2] mm/vmscan: don't demote in memcg limit reclaim while
- the node has room
-In-Reply-To: <20261210133942.3155944-14-joshua.hahnjy@gmail.com> (Joshua
-	Hahn's message of "Thu, 10 Dec 2026 06:32:48 -0800")
-References: <20261207085435.4189472-1-joshua.hahnjy@gmail.com>
-	<sashiko-outbox-256026@kernel.org>
-	<20261208111848.3155944-3-joshua.hahnjy@gmail.com>
-	<87se067kl4.fsf@DESKTOP-5N7EMDA>
-	<20261210133942.3155944-14-joshua.hahnjy@gmail.com>
-Date: Fri, 11 Dec 2026 13:31:32 +0800
-Message-ID: <87bj6s5qob.fsf@DESKTOP-5N7EMDA>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXFZK7Pg
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f47b6d9f93so3698325ad.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 21:57:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796968676; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Z+ZHKaxsDAiYMs4mjpuotFuJQwfVNlqP4RwNKiD91mgCvJBJIPF/5MflGWLPbth6or
+         BDBiXrpK15cF2cl5mjshQIAZWsfPLCyf+WDt8nQMCxrfDaZmw+Bk7lu3qukk8aAFU7wT
+         vv6SFde5Ob5G6+cnhS28txRhsEIZqwN0xdpsVS0GCHyK7eBJmu02rDf6sP2VwEyrRib5
+         DX8AKNqQsdQxcjktiOLEThz1gSEP98qCSLL6VbdlLSh4xJekWIcoWVPEtRNnTYB0S7A2
+         F0BC5RhZip3yjFUF5QIaed3/zdwrNisYNM+wOIzYFRWW2dm7fjAB3Wj3nHnRJkqH4fSd
+         9nAw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=CuIMhqHthlfDb8ihX9Y5WtWlOhGemzNAmQCe2dzsFxw=;
+        fh=j7qE0RlvzNR5Qm6xA4ehUDBqPqcz09gsE3Wa6zaxdUU=;
+        b=GGsvz2ptB8XjTzsyLyUuV7PCdezpBZYoONproDGlpOqawr4ZBHKJ1tNqdFs2eV01qn
+         QSd9cdWxtlu9HpLhDSQWZph1K1uh+uj6ZaTMwQLEBcFROIfG1yKAVcMZyQAAk771L7JD
+         YaKNx0bbVpfpTawcXJuv+dVm6DxPVQsXWSvGVynuDr++YRuXBmkE8HstHLC5ZCgtygx7
+         RXYHp69qFxMSYJeYPigJ8t71SeuL0N5qjq0kFTwXXzTzJ8NkgXpm3toKDQQ0H5X4SFNI
+         wFxNArO0k6ejAHAKebOb0mXiqhRAO3OulDzrPFOqgH3KhQP/nb/gwWgQnj+zzkLKLNAP
+         XyZw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796968676; x=1797573476; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CuIMhqHthlfDb8ihX9Y5WtWlOhGemzNAmQCe2dzsFxw=;
+        b=GXFZK7Pg9k60lzAnCMgbcKSC1NHDR+6czO2+Q2hYbfdNnjRXjgwJ2GAyjO/KGqJXAU
+         7shLJ+mlonJv/E79voSQHt1nSAUZCMYW33B4fshrqDNs/Ia66M76qK1RI76GyeXfP0EN
+         S8/7mpqfuK2faMQMrPEQLGaV3LEweM9BClLbBC90kxXjIWo5mbeQOrmCKM/8nAGW0SBs
+         WlcdH7XoIr9+XEWikTrwA4xDQnS1r87lpVSn20cg7/EcDcILndAmErus/V/3oQr0/W9O
+         38jT3KXFqZKpKFc3g9cVhsElq7SPu5F88ZxknlGwpq23yacqYGfIXYAytxvzzjsaQ1+5
+         sFJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796968676; x=1797573476;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=CuIMhqHthlfDb8ihX9Y5WtWlOhGemzNAmQCe2dzsFxw=;
+        b=Hr1qhZe+YA2FOHSPSvUSCET6kAtH44W0atiJoJVTAW1NxujOwfArRl3DlqqA/05QJG
+         iAjS2pHbOy8ouOQejUlHgmonlujkDaVVwNsejR7CSEDOC1w+O3ByuzMhkewfoSdXu/CQ
+         VWBv3bS35dRwvafGGd5O2JR+FbtIGM+i1fl6OWR+Pro75tUHRK1ZgSWkJLL+3HS1bplU
+         nVKVl6ezNCqcXgt06bLCV/D+NpI4tIePysbm4+va9aM+D4r+1hbGwrcvnGrrU3RlA7Yh
+         9JWMcTEfEsnl1mwtZ3KN2WIZBR8f2YpPQp3Gnf4otPH9HUSED4fnlp/KmyU6U6KcqbNU
+         4VkA==
+X-Gm-Message-State: AB4q+uFo/TCBTiD5bW1/Zcsw3tuUXWSRL9P0Yjrhpob+0k6rK+l7GxYE
+	52oAFQNcrYKKFCcjhK/o74VD9jWkghIR4bB5uspeZR7z2cdWrKWlXhP0nwmqBVVhXBOm/mTOoXL
+	YiDc7p2ykrTRUKSmrOK+PggJwd2pp6W4EsDhw
+X-Gm-Gg: AZFdTZcO98n4YR4A4Kb4z1pWcGu0HbJIXRVQXPHBGPpKj1hHqVjb6fu0+K9qe4yUNMj
+	3wltPDNJXhAqjtoK3kJ5f5/lyr0zlIQQK3Y0Zn92PRccoGVMQehUJ8vykFpUdktUzAvuUk225Hb
+	26JGdoo5o9l4aXpu6ztfAlf9VDYxGJC2qNu9LAtfgKzuzWjx9jpVlVRSnuG9eQB2ZJHrmxBFvhz
+	nyU+lhnX7ZTebSLCdoV5TuI+bGGD9OO0QOx+dLLguL6tnOLAhQayDi5oiEyV2fPVevNeu7PEkMl
+	3k3T3pgnytnNYlEUs004eT+0qvdAz0YLMl2kIuSh45aQXYCi/9K2GO8+yt8He80k8x8mxNcHQvu
+	3qyw1upOpX3wrpqcaqp8MbnHBZYfogup8VwrsUSXC5f2oShvYqyRaDJF+4znbGS39i98LbNpAxS
+	aBs3ILfbJSDZpivg90B5hFGhUsvqMH2/G5ylJ/jj9rekVppy77
+X-Received: by 2002:a17:902:ec81:b0:2ef:df75:337b with SMTP id
+ d9443c01a7336-2f47ba0afe3mr17085405ad.48.1796968676429; Thu, 10 Dec 2026
+ 21:57:56 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,167 +103,22 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ascii
+References: <20261209133851.1244-1-phucduc.bui@gmail.com> <20261209133851.1244-7-phucduc.bui@gmail.com>
+ <sashiko-outbox-258871@kernel.org>
+In-Reply-To: <sashiko-outbox-258871@kernel.org>
+From: Bui Duc Phuc <phucduc.bui@gmail.com>
+Date: Fri, 11 Dec 2026 12:57:44 +0700
+X-Gm-Features: Aa3M54qpxLwg7T2W-AbDRipv7Ps2hV4cZnWTqRtxQcvAOl2ritIXUKWVzFEHV68
+Message-ID: <CAABR9nFbmtFNtn_EswxEF-3sxFTVxW9BF6Sm9Nk9Q3ai-o9OiA@mail.gmail.com>
+Subject: Re: [PATCH v3 6/6] ASoC: fsl_micfil: Hold a runtime PM reference in
+ IRQ handlers
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Joshua Hahn <joshua.hahnjy@gmail.com> writes:
-
-> On Wed, Dec 09, 2026 at 07:35:35PM +0800, Huang, Ying wrote:
->> Joshua Hahn <joshua.hahnjy@gmail.com> writes:
->> 
->> > On Tue, Dec 08, 2026 at 08:54:48AM +0000, sashiko-bot@kernel.org wrote:
->> >> > v2 --> v1:
->> >> > ==========
->> >> > - Use a new iterator to check the limit against WMARK_PROMO + step,
->> >> >   rather than using pgdat_free_space_enough directly. Thank you
->> >> >   Ying for the suggestion!
->> >> > - Factored out the check into "prefer_swap_to_demotion()" to make it
->> >> >   easier to read.
->> >> 
->> >> [Severity: Low]
->> >> This isn't a bug, but the patch revision changelog ("v2 --> v1:") is in
->> >> the commit message body rather than below the "---" separator, so git am
->> >> will keep it (and the reference to the non-existent
->> >> pgdat_free_space_enough) in the permanent commit history.
->> >
->> > :p That's a mistake on my part. Forgot this wasn't a cover letter.
->> >
->> >> > +				    struct mem_cgroup *memcg)
->> >> > +{
->> >> > +	struct zone *zone;
->> >> > +	int z;
->> >> > +
->> >> > +	if (!sc || !cgroup_reclaim(sc) || sc->proactive || !memcg)
->> >> > +		return false;
->> >> > +	if (mem_cgroup_get_nr_swap_pages(memcg) <= 0)
->> >> > +		return false;
->> >> > +
->> >> > +	for_each_managed_zone_pgdat(zone, pgdat, z, ZONE_MOVABLE) {
->> >> > +		unsigned long promo = promo_wmark_pages(zone);
->> >> > +		unsigned long mark = promo + (promo - high_wmark_pages(zone));
->> >> > +
->> >> > +		if (zone_watermark_ok(zone, 0, mark, ZONE_MOVABLE, 0))
->> >> > +			return true;
->> >> > +	}
->> >> 
->> >> [Severity: Low]
->> >> Can the lockless watermark subtraction underflow here?
->> >> 
->> >> promo_wmark_pages() and high_wmark_pages() read zone->_watermark[] and
->> >> zone->watermark_boost without zone->lock or READ_ONCE(), while
->> >> __setup_per_zone_wmarks() updates WMARK_HIGH before WMARK_PROMO:
->> >> 
->> >> CPU0                                CPU1
->> >> prefer_swap_to_demotion()           __setup_per_zone_wmarks()
->> >>   promo = promo_wmark_pages(zone)
->> >>                                       zone->_watermark[WMARK_HIGH] = ...
->> >>                                       zone->_watermark[WMARK_PROMO] = ...
->> >>   high = high_wmark_pages(zone)
->> >>   mark = promo + (promo - high)       <-- unsigned underflow
->> >>   zone_watermark_ok(..., mark, ...)   <-- negative min, returns true
->> >> 
->> >> If watermarks are raised (e.g. via vm.watermark_scale_factor) so the new
->> >> WMARK_HIGH exceeds twice the old WMARK_PROMO, mark wraps past LONG_MAX.
->> >> __zone_watermark_ok() assigns mark to a signed long min, so the check
->> >> passes even with zero free pages and forces swap on an exhausted zone.
->> >> 
->> >> Separately, if balance_pgdat() decrements zone->watermark_boost between
->> >> the two helper calls, the boost is double-counted in mark.  Reading
->> >> _watermark[WMARK_PROMO], _watermark[WMARK_HIGH], and watermark_boost once
->> >> with READ_ONCE() and clamping the step at zero avoids both races.
->> >
->> > Ah yeah, I guess that can happen. Shouldn't be too hard to fix:
->> > unsigned long promo = promo_wmark_pages(zone);
->> > unsigned long high = high_wmark_pages(zone);
->> > unsigned long mark = promo + (promo > high ? promo - high : 0);
->> >
->> >> > @@ -250,6 +279,9 @@ static bool can_demote(int nid, struct scan_control *sc,
->> >> >  	if (nodes_empty(allowed_mask))
->> >> >  		return false;
->> >> >  
->> >> > +	if (prefer_swap_to_demotion(pgdat, sc, memcg))
->> >> > +		return false;
->> >> 
->> >> [Severity: Medium]
->> >> Can disabling demotion here reintroduce cross-tier LRU aging inversion
->> >> when the memcg already holds colder pages on lower-tier nodes?
->> >> 
->> >> prefer_swap_to_demotion() checks only the top-tier node's free watermarks
->> >> and the memcg's swap availability, without checking whether the memcg has
->> >> reclaimable pages on lower-tier nodes in allowed_mask.
->> >
->> > Yeah, this is on purpose. I mean, say there are reclaimable pages on
->> > the lower tier. This still doesn't change the fact that pages that
->> > should just get swapped out are spending extra time in the lower tier
->> > before getting swapped out. Also, for the case that I'm describing in
->> > this patch, the pages in the lower tier are only there because we are
->> > trying to manage a cross-node LRU when the entirety of the in-use memory
->> > fits in toptier.
->> >
->> >> When proactive reclaim or earlier kswapd pressure has already demoted
->> >> cold pages and top-tier DRAM later rises above WMARK_PROMO plus one step,
->> >> try_to_free_mem_cgroup_pages() still scans the local top-tier node first
->> >> and directly swaps out or evicts warmer top-tier folios.
->> >
->> > Yes, I think scanning toptier first is indeed a gap for this scenario.
->> > I do think that work to improve that (i.e. reverse that) is a good
->> > orthogonal effort.
->> 
->> Yes.  I think reversing node scanning order in shrink_zones() can help
->> when memory usage > DRAM and < DRAM + CXL, or right at the margin.  I
->> thought about it while reviewing your V1.  It surprised me that Sashiko
->> suggested that too!
 >
-> Hi Ying!
+> Checking IS_ENABLED(CONFIG_PM) && pm_ret <= 0 would still allow CONFIG_PM=n
+> while rejecting both suspended and runtime-PM-disabled states.
 >
-> Yeah, Gregory and Johannes were discussing this and I think we all
-> looked into it independently as well.
->
-> From what I found, one thing that I found was that memcg reclaim does
-> its best to pressure each node equally when the memcg needs to free up
-> space. This makes sense if each node should be treated equally, but once
-> we introduce tiers, I think maybe we need to revisit this.
->
-> The reason this matters for reversing the node scanning order in
-> shrink_zones() is because I think that alone doesn't really do much.
-> As I understand it, what we want is:
-> 1. Try to reclaim all the requested nodes from the lowest tier
-> 2. Reclaim remaining pages from the next highest tier
-> 3. Until we reach the toptier, and then we try again from the lowest
->    tier again
->
-> But instead what happens is when we get a request to free nr_pages,
-> we try to free the same number of pages from each node since we
-> ping-pong back and forth between the nodes up to 12 times.
->
-> 1. Reclaim N pages from node 0, and N pages from node 1
-> 2. Increase the value of N
-> 3. Go back to 1, up to 12 times.
->
-> If we simply just change the node scanning order, we would just switch
-> the order in step 1:
-> 1. Reclaim N pages from node 1, and then N pages from node 0
->
-> But it doesn't fundamentally change the fact that we're still trying to
-> free the same number of pages from both nodes.
-
-IIUC, **reclaim** N pages from node 1, and then **demote** N pages from
-node 0.
-
-We need to consider direct reclaim too, IIUC, which needs free space in
-node 0.
-
-> I think what we need is kind of a rehaul of the semantics for memcg
-> reclaim, that we should apply equal pressure to every node within a
-> tier, but we should be iterating across tiers first.
->
-> With that said I think that work could be orthogonal, it doesn't address
-> the problem that we're seeing here in this patch, which is that we're
-> wasting cycles demoting when all the memory fits within DRAM.
->
-> After writing all of this I'm realizing that I'm speaking only for the
-> classic LRU case. I'm not entirely sure about MGyiLRU, I think the
-> behavior is actually quite different there...
-
----
-Best Regards,
-Huang, Ying
+That makes sense.
+I'll update the IRQ_NONE condition accordingly in the next version.
