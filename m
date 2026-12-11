@@ -1,89 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991093;
-	b=czmAScvsnHTFladETcJh3314g5Y/jE5wmd6F+EQXOrkJY9tsdpNSzdwBq9shdAjgTFS3
-	 Ff5xkmwci8cyQXUr4rijKCkOvA3i4SCJabUcFEroMgKlg5VCYS1rbrJvDkVZEnGlJo6G3
-	 ee1sgnkKOreyirgadml2mgiCp3keFQPYFQCqrKuawIDUS/ApfXNgTccMFFiM/6p8ojUFo
-	 WGOKHQvuAvNSqHoMQbmrdQ+5JxpMofkrpBp7pniEPLjXAzLYs0Ub+eX3+NxZApCmEcaLj
-	 csircc0/H3uGPaQxoOp9PRcZMiv6wE5rCF3QSpQcDdVy1NUxZFg6wesUnj9YE98PAVw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991093;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.193
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796992121;
+	b=iqAFaU5S5k03P3JGTkESuWL0nyAsrMr8ufeerZDWWHDNuIzN4SisPpYVI3eEKTrLHCfi
+	 CHv5l44nnu85Yxaj58QZiHSHBQ74K9jbi8vRTDBfV1cXIXLNgkxP/xp40IZojhfWs/nYW
+	 9HzkRCB2NUSaGqFJwo1NH9pIGoljpzfkRHkES3iq7J3zPVhXizlccVZ74amSryDx2IM67
+	 G5gbkj/zMUIjK2OBJfoDAshhnxnx++WWcFL08X1uVxEtRD5QfoK3yah0Z11f6Q3Ar/CgZ
+	 Lu591HZlYTcWUrgGodSRtINlUaM7Iu8qiQis4tlLxx5C2jTdcSENV1kmOuUMGzgwt5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992121;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 In-Reply-To:References;
-	bh=DhaCiPXrdHquSjdFyCspMMM9jHqcmkjpwxHb+FbiCRw=;
-	b=pxpD9xSyqw2LMDBpB40PScgS1Af9SLVYQhA2puateH/vd7H7zaROxsSjWIPb3t9HzHLB
-	 ickQlaPmQ8yCc1LNsaiodcNGFhvbeOJp+VL/kGvTEqVlyE3z4KoQJ6AtWWCQCyQ8KCMwo
-	 Nlf2l0L0lEb3A5KWQiZrI8smkRpx6VxwqYMdaZwlgF8SVNCvXhaWL+qTOh0rPGt2GqbwB
-	 Je+/srPa/Oq3zEK5udWpzIsONBY0RDO9nHm81ZVRil+S4HZ6mGb7IqmSirNk5f6x61H9v
-	 uO6c2iV55Z5CF29QSBqIT3vc7AR8JPIzzcEwg7lm+1dsrFb4sGhcLhSpkxDQE6HrEBw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Wiy2PVBLIxRf56LeneP8XIIKi+xM44AEJZPuxxD7h2w=;
+	b=hRgF7TMGH986wDAYvWDo2r9w79+E1xp+3hhI7SKBIW2vkMfDUe7eXxZeagyO66Fcb8zR
+	 bQDrTrfEI9/3jAEuP1fhaSe57neMNTgheIUtvT+uNMVud+jf18vXP+wM5N2ChVa0i7WRs
+	 B7QDbE0KjenGbybltudHDYm2QtJrA/rkgxlMwC47rzFu1uYUIKdGOLwyjXdPRWVNwo08P
+	 yujKRCPa4IOLasaGF6opxXzeUcBq8KdTBDuJa1PywtvKls9o+rLQ9LEx+UXRgWV9BEynq
+	 q80ovIPy4hNZgX9ZOZkxNTxlA5XPdoGS8KQRQUrrwy2SvjcRS2xRljI5nCS1RHkinig==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lW1/9xrr";
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcQLAWgz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.193
+Received: from mail-oi1-f193.google.com (mail-oi1-f193.google.com [209.85.167.193])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC41606A68B
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 12:11:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FC41606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E330B606A68D
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 12:28:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E330B606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lW1/9xrr
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5235be7be9so95192866b.2
-        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 04:11:33 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcQLAWgz
+Received: by mail-oi1-f193.google.com with SMTP id 5614622812f47-4e4a4d77e5bso363149b6e.0
+        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 04:28:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796992120; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BNm1ljRzkQeBono6FWmRrxO/HlDSxvjZ/wjweHnjk1UE4Rdc0l/iX/1n/Uh1UaJ7BF
+         qFwGy3KG9IQkNxz0YXm6L0wot/yFHoMHp3pz40bxQJPquQ5NAa3eBkdbuIlCWm42efDp
+         dQ5qlfKnCziAT/Ym1xA485ztP7u6AXHTULcgAme53i7+wAmRJw0G4b2Uv5C3z/1ZhoPF
+         +g9lzrMynVmxNdJ6gVXBMy32VDN5C9nftukJqPTJ0LUUgz9rLBR+dOKees28IH0YojAV
+         iTfsUv0glfDuW60tA4whPgSObkNd6gKfuNOL4JorVMf9islLMNbwwzDtzAmY5bcOtCrV
+         fNGw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Wiy2PVBLIxRf56LeneP8XIIKi+xM44AEJZPuxxD7h2w=;
+        fh=/XafWwXInU6xSAMitUKTVJtcnn7zkW/jx5Qszu7SSug=;
+        b=ahTz0oZEWhqc1Vk4YEfZ4688UlnGf6n8j4YVz9+eUiM9ebsTgaT0SscNB4/ars7zlN
+         aINtUyZGSQlGpOjeuWrt8voPgYgBkVYnRsFyh1p1bib+g0B9XZS57/7w+IknkcZ8qdES
+         +vzYjD7RrBhdeCj5DQNb/PnEhVz0F2htERQhc10IY/ik4XEbM4Ba8as56HRjY4i1jxoK
+         GjGOOOiBHrk3cAZJ4IvM8B4zNVKexWJ4zoAOt3cP2iIug31+omFbcnL5Dmvvk6q5KwJc
+         IymzaR2NDV3kDPZXQXmxgvZru/71jCJLUWU4qaWMXxQi4UQeAqVzpNSmaxpjsV5K0OEL
+         x84Q==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796991091; x=1797595891; darn=lists.linux.dev;
-        h=references:in-reply-to:content-transfer-encoding:content-type
-         :mime-version:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DhaCiPXrdHquSjdFyCspMMM9jHqcmkjpwxHb+FbiCRw=;
-        b=lW1/9xrrLT8qSP6JCUAq4W8Cd87zaRRnvGUr9fOtGUHt7CyveKst+Fa3AGYkI2WjXx
-         I/gbrDp+toi0RQ1xu1fMbIhHM5vfrxbBMm/22Vag58AeMdTPHdxygD8bxVVZg5ZLDj5A
-         HhT/May5VA+g4SIOwKhe8lmjFh1zPHzX7TrLnPPPI2hMEt731cSHX5crlr6opgTH01Dd
-         aHwFJXNgZyqJdsot5aahqtg33rW+VsQYml940LVgvqfkPA3opMJM6no27bj1gm4b8WeA
-         wrI/4n31LMvSEWZPL1C5UPMm0GcplOBuVSat32tou9xqU51o8OCggLFmRhMDiI+g1LUV
-         I83A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796991091; x=1797595891;
-        h=references:in-reply-to:content-transfer-encoding:content-type
-         :mime-version:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796992120; x=1797596920; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DhaCiPXrdHquSjdFyCspMMM9jHqcmkjpwxHb+FbiCRw=;
-        b=wPi1/+zPK0UOWqZFXs06yXG1xNu51PaOMKgzcqgOF0sAVzJutRyyExkkTQHO/WYk55
-         IvAvvEeRgSmLtDpRo37Uu5HA90aWFLn7Y4el47M5SzQXiaHJXammgVTq4L0x36wagd0+
-         UvIDdeEBhCJbdIIYTOMrWPMQEv/OgRix5nybCJj/KYerwsek6OvZ0+4osVDR8dAlcFiR
-         grfqYtOXEecaG8S9Po/6xfBA4pn/Nsjalsc/4rvmDA6usmTrJ18pRMPOQ2N6ewLQBNPP
-         6r1r1+qEvm7xxo+HySVxCnZ+71NP8J1RL1B+SE0NrSeCfGiFugXHhUCR0wBwQAHCoWb+
-         b7/w==
-X-Gm-Message-State: APuU4Z/DBw4jAMQPfBQ5fARA36B7us14YJFF8gcjHT+RnqKbsFmWv8iU
-	bd0Gn9HF1gebbH76Ol1IUBJ4XhOfKyNS4tKpUsOmP/5h1UC9W86xd29jQqlCbjFDhho=
-X-Gm-Gg: AZFdTZffy1oxd/ubyVqNjjbZRHDq/YMREfW85pbI6hv9YsD97za9EkeARXPtZs3mp0I
-	JNhRNTaUpMFekt6ZjoKBS6HQU+TT2pNvGQCmzpwwivniqPyvVRy5FIL+EIn7Uh9f0SOceDgTLw4
-	uYylFAFSK29Tu49UHlZXKof6AmgRDwiDCt2Gv2y9OWIo7BhWchuJh5RSzza5QaqA0ZQkt2DWsIW
-	iMrwi2lLCoR5M4avoRWIJTbJVguQFBX78RdnacVcfrGI92NsJFCnmM+fe1jx5/2l8E8A87szTxD
-	fDJ/EpUDLeWDzce8OJbi3QHm70B9pSwjhmijZj2RG3dhfuBDbeI3xOtb4QfOYvSYrSwMjQGZMhl
-	Z5x1csEjciWLukUP7bJcEQYYzSBeJcigRuVxKfZdjVx3T5HNcaPlpM0nfKc9IEbWrDdN4USmb8w
-	iXU3txH5TmlP7NHje+eUytseD5Vj8Cyzdszc54HRaC15odpn677w2fBcZfaUJ3fy+Y5pRSWUA5z
-	iNmvASDk7DaTiHJSET0I5mSXcdl/QuJrWqaPup3Li/kV+tQJYsYSh7+3rMWF1dzEEsuSeT7WLNV
-	dGPbC5R8qQD0S+AqkDyB
-X-Received: by 2002:a17:907:8e88:b0:c55:cda4:af2f with SMTP id a640c23a62f3a-c55d1544355mr148308266b.47.1796991091230;
-        Fri, 11 Dec 2026 04:11:31 -0800 (PST)
-Received: from gmail.com ([79.137.174.228])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d094ff44sm77051066b.26.2026.12.11.04.11.29
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 04:11:30 -0800 (PST)
-From: Alexander Lopintsev <cldlss@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: intel-wired-lan@lists.osuosl.org
-Subject: Re: [PATCH net v4] iavf: restore queues after failed VF reset
-Date: Fri, 11 Dec 2026 15:11:22 +0300
-Message-ID: <179699108213.26732.12249007405899648204.iavf-v4-review-reply@gmail.com>
+        bh=Wiy2PVBLIxRf56LeneP8XIIKi+xM44AEJZPuxxD7h2w=;
+        b=YcQLAWgzwHOI82KZqPXKMNFkPjLXg3bVh6aUvt4pV9nmSg+8RY/BmlRHEtTvmUkCyL
+         4xTaF1Zpf6RkUDVdd+kF2oQm6PDB9IR7L7sb1GudDVf0TU1WmcqQ81XVKpoOnA2eMPmJ
+         3zgoHNnNB90Ifh8rjtWvaGmPkHOG6UpNElXJe/pDhCtmQqZBL/nU8StMaXxSkaZbREZm
+         dbmI2ggmD0lwruVxNiIsY2eYy52Fn0S8zRpKRyQrVY50JZyQ+tknXCuZaB4MKVm/dgJu
+         N3OGi1hNzqFZxVfgB783WP29E1V1Wfx6AgrO+ADutkIajeRQq2lcYtoyfocbSqUv5+YZ
+         vJ7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796992120; x=1797596920;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Wiy2PVBLIxRf56LeneP8XIIKi+xM44AEJZPuxxD7h2w=;
+        b=iLmKmp8todHH5Lw32qy0xcubxcAnvAFiIEkhpziljJclyJcc7hhUivIjDfOhqdg92+
+         EDumF4bEXoVdA8YBoVu4nH5PhRK+xNS3b6+AjWzTIEDIZpuXvkA9qjDmVwyDfw3JpISg
+         82dkrmU+PAqzo5dYY+A/oJ8t9SkEqcOlZaQTaZNZTqNMSl322sKWpw5A0q8m434wTz1P
+         mDJsgFQN3Gi/7QUQBcFsQENV5fw7nmf6AayQBmA4AQXnKhG1wR9zfWSlC7zk1q0Czo/+
+         adCiA+GHMAN0lUhdF+Ur+szcdpMCKMis7knkXWydsUYkISNLOL8fQP3YLwSwaxuFu9Cq
+         UZEg==
+X-Gm-Message-State: APuU4Z+rOlSxJzxjCqSYzXvIKIiVTNmlUJtLcL6rKOhVrF4+k8A/pthV
+	kdHCcP8a39jPfQS+EUFpRZ4yq+ZLILobdkXcuSX9Hbb2L4FAxG2cpof+Uw5sf2xeyjOmYpO4KeB
+	VO755DY3KvIThlgZTODb7EctE/85bMwPj9qTst+Weqw==
+X-Gm-Gg: AZFdTZddL25iG8T4am9pIEYyNfbtsa2AydxXUoG+GFk7lO9ju4EC2kb5CD9795XuHvz
+	OvJtP5oDrO47A5fdnQiH/MCZHpFe59ORzj9vA/tfBKvwlbL95CRfRaUQUD89A67t8JSCnjdbnWr
+	eC1OuJGBhx11uOimnTckLIHn++QekfwHeAHemLnOnl7FSzv86G9wQsy7+fqYqk9g/sk5EVQF11u
+	426bP6qsma0MDUutgS+4NWG02hnwGgcrrDeTb4GGI9HhiD+p19OjkUmjLqBBlUe2D1mNPJ4fWyi
+	kICRUSqvwOQV0weBvqmQocxX387uq5zfyzGixxu6hv7FGBK2FsetA8McOpkGLCvTCGX5ewWdqiv
+	O6gcGY9raR+l4mmfcm2reG5F4DHsJKTjeKLCW33wkQSlG34FY5Krsv9IKtHLtHv6x521e5vuwfQ
+	Z+k/PNvdzSxly1rrT1mVBxk5ZgyFAnEx9O6xfKtHPLNXTUC9itoXpI
+X-Received: by 2002:a05:6808:670c:b0:571:d883:d55a with SMTP id
+ 5614622812f47-57fcf4ef102mr978135b6e.34.1796992119822; Fri, 11 Dec 2026
+ 04:28:39 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,61 +103,24 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-In-Reply-To: <sashiko-outbox-262869@kernel.org>
-References: <179689058943.98344.10263372273141815599.iavf-v4@gmail.com> <sashiko-outbox-262869@kernel.org>
+References: <20261211115636.3076-1-dennylin0707@gmail.com> <sashiko-outbox-263344@kernel.org>
+In-Reply-To: <sashiko-outbox-263344@kernel.org>
+From: Hungyu Lin <dennylin0707@gmail.com>
+Date: Fri, 11 Dec 2026 04:28:28 -0800
+X-Gm-Features: Aa3M54okDBeqgnpOI9MgveACxmtdWI6z6I5_nhQTB1ncfk1So8GUy3nSI6CKC3g
+Message-ID: <CAGEkeHdc65tmWQ4C+pxsafQ=RMqTm9-yNHw+j-Nr0b05GhFmbA@mail.gmail.com>
+Subject: Re: [PATCH] usb: gadget: configfs: fix length of ext_prop data
+ written before the type
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-usb@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for the review. I prepared a narrow v5 candidate for the MAC
-retry issue. The other two observations remain open.
+On Fri, 11 Dec 2026 12:09:07 +0000, sashiko-bot@kernel.org wrote:
+> Does this need to update desc->ext_prop_len along with ext_prop->data_len?
 
-For MAC ADD retries, checking dev_addr did conflate two different cases:
-a synchronous ndo_set_mac rollback and an ordinary asynchronous retry.
-V5 passes the synchronous rollback address explicitly. The normal AQ
-dispatcher passes NULL, so a temporary hw.mac.addr/dev_addr mismatch no
-longer suppresses that retry.
+Yes, [1] does that around the whole chain, including this branch.
 
-For each eligible entry restored from the failed batch, v5 also updates
-the PRIMARY/EXTRA type. It uses the post-rollback dev_addr for synchronous
-errors and the current hw.mac.addr for asynchronous errors. The exact
-rollback address is excluded. Pending deletes and unrelated entries keep
-their existing state.
+[1] https://lore.kernel.org/linux-usb/20261211045558.71072-1-dennylin0707@gmail.com/
 
-I reran the same source-extracted C suite on Linux with GCC 13.3. Sent v4
-gives 109 passes and 9 expected assertion failures. V5 passes all 118
-assertions. All 104 carried-forward assertions pass on both revisions.
-ASan/UBSan report no diagnostics. The new checks cover asynchronous
-primary retry, stale PRIMARY flags, synchronous rollback and mixed
-failed batches. They use userspace kernel/PF stubs; they do not establish
-hardware filter programming or packet recovery.
-
-The v5 driver also passed iavf-only allmodconfig and allyesconfig builds
-with GCC 13.4, W=1 and -Werror for changed C files, without driver warnings.
-The native v5 kernel booted and iavf bound to an Intel Adaptive VF
-(8086:1889). The interface remained administratively down. Native MAC
-retry has not been tested on hardware. The earlier Ubuntu-backport A/B
-covered queue restart and has a different MAC API.
-
-The configuration replay concern is valid. This patch addresses queue
-restart after failed VF reinitialization and the MAC retry handling
-required by that recovery path. Complete VF configuration replay,
-including the pre-existing VLAN, FDIR and promiscuous-state gaps, is
-outside its scope and should be considered separately. Automatic queue
-restart can expose these existing gaps through iavf_disable_vf().
-
-The retry policy also remains unchanged. RTNL is released between
-attempts, but each attempt still performs allocations and IRQ
-synchronization. The fixed two-second interval does not prevent repeated
-inner diagnostics. V5 adds neither exponential backoff nor a retry cap.
-
-I would like to settle these two review points before posting v5 to the
-mailing list. Would you prefer separate changes for configuration replay
-and retry backoff, or should they be included in this recovery patch?
-
-V5 candidate and validation:
-https://github.com/alopintsev/iavf-recovery/tree/main/patches/v5
-https://github.com/alopintsev/iavf-recovery/blob/main/docs/validation-v5.md
-
-Developed with AI assistance (Codex).
-
-Alexander
+Thanks,
+Hungyu
