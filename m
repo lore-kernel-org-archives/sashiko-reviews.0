@@ -1,81 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015964;
-	b=a1s65+HzQbUC/C8ZB7gozeIoQXZT8KybfmCpHtLOAcG+FMa99+ImltClTxCgFFPpScoS
-	 H1jtD6Ld8gTLs7soGeek2egLwvGlSGwOAM7nXwbQeuHMTsfg2CtAqASnBpa9ogsjawoM8
-	 OhnxRWEbHBl14tyoSBYH1qKex+cvth47rM5EEx9KNDVwHxiCdfy4GygDjoUXwcXgNwflX
-	 BMBuXVrsd37KsHUmdaA8NDA7qjiTePRZ+BWkThbW36JtV+V9LcEgCV0rp5ZMT+MnPnfV9
-	 wNZDS7bIs6mz5VOWQZKZXTmq0y6EcEAVgNW3mvIPi+LnONz1uGJSDJagxT7sqgGAIJg==
+	t=1797016487;
+	b=5ZU/a03ibmEzSTnddqhE1vu63vuTBUYMVFQJumlInETb3BhpVaeGWC+Y+Yx8og1Bwwit
+	 GE5PLpA41HT9pD8NKQP33CccW5308mJlE1SnZKcFXT8FCVhBUe6PDLq/jXdyJiWXydESY
+	 37U1YCZIRAvr9MRvYmtWAth5HBDPvzqSSTlp81jeO7JNstuqkSJhg9KvYO1bmfKhO4Xv4
+	 LYxFfsgD0xCdeBvTab34SrDYdocYmAElU/LyJhNajQqiX5gr2tNVh34RF76wcYbCdoSsZ
+	 ZIBWC8uiy3hPShhpo2KYMxDiiVdqyob5O5SJC0H72HP6vPAb3stQPyMhWZyhrpdeKkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015964;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=N9ex26cjI/5mRojgufn80I+igKawlRwQ8Yghu9i8KqE=;
-	b=SZzC6Pt4jXHrzv/giMQ1aHeeBSdRxRKvCl+yRsDlUQtoNHjSY/UnTFiEFuSgWsiv/ejh
-	 5xVGBX2eprcDurbcM7IvrKTMj0rsbXvd2pNUtm6CpEvrxh1/UuACxt53L7sd4RLC/9kqd
-	 6BHOGU96t9z3LuNhRCVsA1W0mxNA6hqn/hEOs7gwPMeVasFLGHDSKToIi/t7v/3JJENC+
-	 nYSYeOmUH1DsO3XHKy0sNMK3Uf5A6MIDU8rVbwWl9Gy7XRF0rZKs04uBv0S/NtAMGtRe0
-	 ztqqcy5fJ3isY3RqScW21sR1ygBpCRR/p2B1oLo+rqPEsNCz500batDxsFFOTKbGdVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016487;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=hdrj8TI/n6e+xKlotBkzmicjstgXTdaNalFd5H3o4R8=;
+	b=dhyxQOoZrd5htxR6J3JCoYEdob/Ygr8jd4Ok4UVPn2K5vY2Efmz33qETzhI3om0DM8AU
+	 rP6CCrwpIPbFGvov3YeQ27We9E/fNmz9uBWraTvz+k+J47I4YK4n3bfQ/9zBcTWKeXaaE
+	 kZZRn05q2i2QCq8SLUYa4IcUwZ5pAFdcgiu9At3gOIVVIOrBmn7ZAb2kCaoqRVrHKkyBc
+	 /B/zpqy00ABjDO3JcAoCWiauwiC+1gcRKQXiHoFrJR/FIuRk5dBWhWleaxPI9ogGlWTJL
+	 Ot3xvR7vhQsmhlz2wvTsNpcJljWQ3dm8ZyS7J4aoBqpRIeSemeNX+fV5RCDIAogsV/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="f2P/CuBE";
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wAMu085F;
+	arc=none smtp.remote-ip=91.218.175.197
+Received: from mta0.migadu.com (out-197.mta0.migadu.com [91.218.175.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3675D606A31A
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 19:06:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3675D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 556A2606A33A
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 19:14:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 556A2606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=f2P/CuBE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797015964; x=1828551964;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=N9ex26cjI/5mRojgufn80I+igKawlRwQ8Yghu9i8KqE=;
-  b=f2P/CuBE9/kkz60PfjCNL/IRe5gW6hyuNST/lZvk5JldUShR9i+FxIGv
-   dOSHvodeIEItd9VuDnxPPe5Xq+uKxdPTmoPXsP4f6CREzQTFIZKx9TNev
-   btYKefehJhP65ZQa+DTiobnwR6CLevP+v3S/YzfLfM+PAIXTVUErfR/t6
-   Mao1tatcER5K6Sat5hiJAS01+99fJd9/0dz3hznJVwh6lpdeL5gV+3aJW
-   yMh2+HkLXik/C3e9+SE3IYv9LbuJjmhWSeFrcmhNa86WI9KtwMWq8GjW8
-   5b2mZXY+ZNdZrpX9eIc0Ohngb1d/GoKHab15xmY7II/OXwyULM6TeBSCx
-   Q==;
-X-CSE-ConnectionGUID: yGwsjGrGR9elERwWRXKC4Q==
-X-CSE-MsgGUID: ELgpi7DRSPGXo06bqSh1Qw==
-X-IronPort-AV: E=Sophos;i="6.29,94,1794873600"; 
-   d="scan'208";a="36755344"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 19:06:03 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:30412]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.41.20:2525] with esmtp (Farcaster)
- id ee42e471-8336-4192-8748-a3bb893ac83f; Fri, 11 Dec 2026 19:06:03 +0000 (UTC)
-X-Farcaster-Flow-ID: ee42e471-8336-4192-8748-a3bb893ac83f
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Fri, 11 Dec 2026 19:06:03 +0000
-Received: from dev-dsk-hagan-1f-c6b5e25f.us-east-1.amazon.com (172.19.159.5)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Fri, 11 Dec 2026 19:06:02 +0000
-From: "Craig I. Hagan" <hagan@amazon.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <intel-wired-lan@lists.osuosl.org>, <anthony.l.nguyen@intel.com>,
-	<przemyslaw.kitszel@intel.com>, <vitaly.lifshits@intel.com>,
-	<dima.ruinskiy@intel.com>, <hagan@amazon.com>
-Subject: Re: [PATCH iwl-net] e1000e: fix link stuck at 10 Mb/s after DMoff exit
-Date: Fri, 11 Dec 2026 19:05:57 +0000
-Message-ID: <20261211190557.24688-1-hagan@amazon.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-226237@kernel.org>
-References: <20261119221548.10466-1-hagan@amazon.com> <sashiko-outbox-226237@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wAMu085F
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=WFgWIg2XhId49X+cXOOgUHcJS0BjFTkd0IUmSkHd/AM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797016483; v=1; x=1797621283;
+ b=wAMu085FKKWlZv9lUEMzBStuDdh20OrFawXEfSB66Wn2OWBESgEHhRao0gjzZVKZv4ssrQmR
+ wK8PmQ8Gx4SHoNVOh8tM+j9Cs0NGCEvzt03ryNEmdqvBqnOs9WMogUs5hhDmPh2p3V9JJU8Ma3D
+ mo1q0lEZ5SEaNh1SpEmQG5DM=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 516a1f3ef9252357;
+	Fri, 11 Dec 2026 19:14:42 +0000
+X-Mizu-Trace-ID: 516a1f3ef9252357
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 11 Dec 2026 11:14:37 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: sashiko-reviews@lists.linux.dev
+Cc: Konstantin Khorenko <khorenko@virtuozzo.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Dave Chinner <david@fromorbit.com>, 
+	Qi Zheng <qi.zheng@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Muchun Song <muchun.song@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Harry Yoo <harry@kernel.org>, linux-mm@kvack.org, tj@kernel.org, 
+	mkoutny@suse.com
+Subject: Re: [PATCH v3 1/4] mm/shrinker: keep the per-memcg shrinker units in
+ an xarray
+Message-ID: <axxB5I0k3I5cuibu@linux.dev>
+References: <20261211-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v3-0-3681ba9901b2@virtuozzo.com>
+ <20261211-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v3-1-3681ba9901b2@virtuozzo.com>
+ <sashiko-outbox-264268@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -85,143 +71,76 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+In-Reply-To: <sashiko-outbox-264268@kernel.org>
 
-On Fri, 20 Nov 2026 22:15:58 +0000, sashiko-bot@kernel.org wrote:
-> [Severity: High]
-> This problem wasn't introduced by this patch, but can unlocked updates to
-> adapter->flags in e1000_intr_msi() and e1000_watchdog_task() cause a data
-> race [1]?
-[...]
-> [1] https://sashiko.dev/#/bug/linux-63b75aa0-7ff8-4f26-8fdb-d0ecb891cbfa
+On Fri, Dec 11, 2026 at 06:19:28PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mm: shrinker_units before objcg spills memcg_pn_read_mostly on
+>   PREEMPT_RT
+> --
+> 
+> commit aaa1bfb2ce070ffc610a85315402da799d0535d2
+> Author: Konstantin Khorenko <khorenko@virtuozzo.com>
+> 
+> mm/shrinker: keep the per-memcg shrinker units in an xarray
+> 
+> This commit replaces the per-memcg, per-node shrinker_info pointer array
+> with an embedded struct xarray in struct mem_cgroup_per_node, while still
+> allocating shrinker units up front.
+> 
+> > diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+> > index c0833d853da1d..1835c5ef63f31 100644
+> > --- a/include/linux/memcontrol.h
+> > +++ b/include/linux/memcontrol.h
+> 
+> [ ... ]
+> 
+> > @@ -83,14 +84,14 @@ struct mem_cgroup_reclaim_iter {
+> >   * per-node information in memory controller.
+> >   */
+> >  struct mem_cgroup_per_node {
+> > -	/* Set when the memcg is created, then only read. */
+> > +	/* Set when the memcg is created, then mostly read. */
+> >  	__cacheline_group_begin_aligned(memcg_pn_read_mostly);
+> >  	struct mem_cgroup	*memcg;		/* Back pointer, we cannot */
+> >  						/* use container_of	   */
+> >  
+> >  	struct lruvec_stats_percpu __percpu	*lruvec_stats_percpu;
+> >  	struct lruvec_stats			*lruvec_stats;
+> > -	struct shrinker_info __rcu	*shrinker_info;
+> > +	struct xarray			shrinker_units;
+> >  	struct obj_cgroup __rcu		*objcg;
+> >  
+> >  	__cacheline_group_end_aligned(memcg_pn_read_mostly);
+> 
+> [Severity: Low]
+> Does placing shrinker_units before objcg spill memcg_pn_read_mostly onto
+> a second cacheline on 64-bit CONFIG_PREEMPT_RT?
 
-Sashiko, 
+struct xarray contains a spinlock (mutex on RT) which is not read_mostly
+anymore. This xarray is mostly accessed during reclaim, right? We should put in
+some other cache block. Most probably not in memcg_pn_cold as many intel CPUs
+prefetch that one with the read mostly cache block.
 
-Apologies for the delay. The two writes in that condition are both under
-FLAG_RX_NEEDS_RESTART, which only e1000_es2_info (80003ES2LAN) sets.
-On I219 the interrupt handlers do not write adapter->flags and
-e1000e_enable_receives() does not clear FLAG_RESTART_NOW, so it cannot
-occur on the hardware this patch is for. This patch adds mac.dmoff_at_lsc
-and does not touch adapter->flags.
-
-For 80003ES2LAN, one way to address this may be to move the flag into
-adapter->state, which is already updated with atomic bitops, as in the
-diff below. e1000e_enable_receives() clears the bit before it re-enables
-receives, so an interrupt that lands in between leaves the bit set and the
-watchdog still schedules the reset.
-
-Unfortunately, I can't test this. The only hardware I have is I219,
-where these paths don't run. Someone who can test it on an
-80003ES2LAN should take it from here, unless people are willing
-to risk a compile only change. I am happy to coordinate if someone
-has the ability to test.
-
-Craig
-
---- a/drivers/net/ethernet/intel/e1000e/e1000.h
-+++ b/drivers/net/ethernet/intel/e1000e/e1000.h
-@@ -445,7 +445,6 @@ s32 e1000e_get_base_timinca(struct e1000_adapter *adapter, u32 *timinca);
- #define FLAG_MSI_ENABLED                  BIT(27)
- /* reserved BIT(28) */
- #define FLAG_TSO_FORCE                    BIT(29)
--#define FLAG_RESTART_NOW                  BIT(30)
- #define FLAG_MSI_TEST_FAILED              BIT(31)
- 
- #define FLAG2_CRC_STRIPPING               BIT(0)
-@@ -478,7 +477,8 @@ enum e1000_state_t {
- 	__E1000_TESTING,
- 	__E1000_RESETTING,
- 	__E1000_ACCESS_SHARED_RESOURCE,
--	__E1000_DOWN
-+	__E1000_DOWN,
-+	__E1000_RESTART_NOW
- };
- 
- enum latency_range {
---- a/drivers/net/ethernet/intel/e1000e/netdev.c
-+++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -1817,7 +1817,7 @@ static irqreturn_t e1000_intr_msi(int __always_unused irq, void *data)
- 			u32 rctl = er32(RCTL);
- 
- 			ew32(RCTL, rctl & ~E1000_RCTL_EN);
--			adapter->flags |= FLAG_RESTART_NOW;
-+			set_bit(__E1000_RESTART_NOW, &adapter->state);
- 		}
- 		/* guard against interrupt when we're going down */
- 		if (!test_bit(__E1000_DOWN, &adapter->state))
-@@ -1896,7 +1896,7 @@ static irqreturn_t e1000_intr(int __always_unused irq, void *data)
- 			/* disable receives */
- 			rctl = er32(RCTL);
- 			ew32(RCTL, rctl & ~E1000_RCTL_EN);
--			adapter->flags |= FLAG_RESTART_NOW;
-+			set_bit(__E1000_RESTART_NOW, &adapter->state);
- 		}
- 		/* guard against interrupt when we're going down */
- 		if (!test_bit(__E1000_DOWN, &adapter->state))
-@@ -3233,7 +3233,7 @@ static void e1000_setup_rctl(struct e1000_adapter *adapter)
- 
- 	ew32(RCTL, rctl);
- 	/* just started the receive unit, no need to restart */
--	adapter->flags &= ~FLAG_RESTART_NOW;
-+	clear_bit(__E1000_RESTART_NOW, &adapter->state);
- }
- 
- /**
-@@ -5235,12 +5235,11 @@ static void e1000e_enable_receives(struct e1000_adapter *adapter)
- {
- 	/* make sure the receive unit is started */
- 	if ((adapter->flags & FLAG_RX_NEEDS_RESTART) &&
--	    (adapter->flags & FLAG_RESTART_NOW)) {
-+	    test_and_clear_bit(__E1000_RESTART_NOW, &adapter->state)) {
- 		struct e1000_hw *hw = &adapter->hw;
- 		u32 rctl = er32(RCTL);
- 
- 		ew32(RCTL, rctl | E1000_RCTL_EN);
--		adapter->flags &= ~FLAG_RESTART_NOW;
- 	}
- }
- 
-@@ -5327,7 +5326,8 @@ static void e1000_watchdog_task(struct work_struct *work)
- 
- 					/* MAC exited DMoff; do a full reset. */
- 					if (!(pcim_state & E1000_STATUS_PCIM_STATE)) {
--						adapter->flags |= FLAG_RESTART_NOW;
-+						set_bit(__E1000_RESTART_NOW,
-+							&adapter->state);
- 						goto link_up;
- 					}
- 				}
-@@ -5425,7 +5425,7 @@ static void e1000_watchdog_task(struct work_struct *work)
- 			 * the Rx packet buffer.
- 			 */
- 			if (adapter->flags & FLAG_RX_NEEDS_RESTART)
--				adapter->flags |= FLAG_RESTART_NOW;
-+				set_bit(__E1000_RESTART_NOW, &adapter->state);
- 			else
- 				pm_schedule_suspend(netdev->dev.parent,
- 						    LINK_TIMEOUT);
-@@ -5453,10 +5453,10 @@ link_up:
- 	 */
- 	if (!netif_carrier_ok(netdev) &&
- 	    (e1000_desc_unused(tx_ring) + 1 < tx_ring->count))
--		adapter->flags |= FLAG_RESTART_NOW;
-+		set_bit(__E1000_RESTART_NOW, &adapter->state);
- 
- 	/* If reset is necessary, do it outside of interrupt context. */
--	if (adapter->flags & FLAG_RESTART_NOW) {
-+	if (test_bit(__E1000_RESTART_NOW, &adapter->state)) {
- 		schedule_work(&adapter->reset_task);
- 		/* return immediately since reset is imminent */
- 		return;
-@@ -6056,7 +6056,7 @@ static void e1000_reset_task(struct work_struct *work)
- 		return;
- 	}
- 
--	if (!(adapter->flags & FLAG_RESTART_NOW)) {
-+	if (!test_bit(__E1000_RESTART_NOW, &adapter->state)) {
- 		e1000e_dump(adapter);
- 		e_err("Reset adapter unexpectedly\n");
- 	}
+> 
+> Under CONFIG_PREEMPT_RT, spinlock_t embeds the 32-byte struct rt_mutex_base,
+> growing struct xarray to 48 bytes.  After the three 8-byte pointers,
+> shrinker_units starts at offset 24 and pushes objcg to offset 72, doubling
+> memcg_pn_read_mostly from 64 to 128 bytes per memcg per node.
+> 
+> Every folio charge reads pn->objcg via charge_memcg() ->
+> __get_obj_cgroup_from_memcg() alongside __mod_memcg_lruvec_state() reading
+> pn->lruvec_stats_percpu, so this adds an extra cacheline touch on the hot
+> charge path.
+> 
+> Placing objcg before shrinker_units keeps all four hot pointers on the first
+> cacheline, or moving shrinker_units into memcg_pn_cold keeps
+> memcg_pn_read_mostly to a single 64-byte cacheline on CONFIG_PREEMPT_RT.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261211-b4-prep-vstor-144717-per-memcg-shrinker-units-on-demand-xarray-v3-0-3681ba9901b2@virtuozzo.com?part=1
+> 
