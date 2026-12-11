@@ -1,99 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796994369;
-	b=lA/jHXXlXwDFaCcdtuLTjKK5Qw7wvet446n846exME9mc+6sT2N60MRZL6ICxWTNM3EA
-	 SPCuY/E8v0l5No6IWXQPFGb9OI1o3+BXVIOyZ22EpqoaTWR0l6GOs59UMTVjiIc/LhHCT
-	 3tdd2iPFZ4arsk6i8mrxHbs78H9s3Axk4GbPxywq9rijvZ5g7JJHJ/2mX8AReiR4Z9a50
-	 7rN0ehovtUNQ/1535DiuAHuOh0sMtqPwM4kp+hXl5WeH1mv9AGRZJ5PuOBqosCl9Lktwm
-	 NJ/ve+XaEDwNE4l8LrDu9iM/F42vGLyqyTFrc6dVqpozQCuqFW71s+hmkY+v9fFs9Sg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994369;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796994402;
+	b=2ULCU0mwaY40u92jbA4Po6p00lQwHETxhExcGzQ8GiO6n5/SJJxWX0EU1bSZx810qugK
+	 AXRxyfpfhuBCosWgLzGbpiCfeOYR2wRXhkQ5fsMliFO06EWjtBl60Ct4D4A2rNOqpmdhA
+	 cRUGRYSoIkrgBCsKzxT0RE6gU15PxtBJXUNPrvP0CcGhQH753XfYsLgdPsO7eC4nRtwnF
+	 dzB2sey8rPJfRrnyT5sVn4cV5zRXVy5nhSkNOFhJstp9qX/VUhV3Xg04zHev+K1EpHVIq
+	 HtxQ0z54ZOp52fZWuMrywkXr9Sz8vQZuNulOJb4gXnlOdzacrOa07GRqP46TR8AhliQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796994402;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=dCsfdreINm6yrMkSa35V5qmgRMDLvy+3oirXbdZA9iQ=;
-	b=Zd8am350N4JUctrrFxrEnzE494AsWWefxOCrsrAvveKKzr4AWDMvQZ7BBXU2T+5imf9q
-	 9C47Uyi7lbzQC4TQCUmL9BPcsWVC0Mxv/SkLft0YHVauE7wPwecDa0ZS0GmYJD+eXCe8T
-	 iiakUDSGJYgPNOCrJgltCskZwrcQoulOItMjc6DmpWspvh1YH5rkxLKfx9pt89U9ksI3g
-	 LwDaWbP8IK3J/NoFG0KkUfPEgFptH8nhyDCf1FIEblKt7IVi7b4CFBt7iUC3ACIBmAH+m
-	 aDIzRgyFXNBO7EcmP9Cgr3focKK2prrjIFibDQJU7eSVij2ZqE+dOtbamxGQTI0Cwvg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HSvL0B2i;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=J+JvA/iWW3INsVKPMKmnnrsmwdtfro1Y/NehQcOsTpc=;
+	b=xR4XsZEg4uI2LtZNM9ax3oW2shOgEK5nGT5eiOOUOFk17mikwwds6+wTGeqglxfTQsp8
+	 NjtAfGbdmVe1J5uw4IrPrGJKEpYwoiRjln8lV0RybqQnPtid29mxpZK0tV0MeH9VSkodd
+	 iTJ0BtymAJoaCF+Pr5NyMQ2benFq9+mbrZRHQP26l3Cz128GupibXd7bKFWmagrahVI+H
+	 6FicGley13gBTUXTZVj6IMogLGjYjxOBXSI/qlTpiwkZDXAJR0+NBz9+5iTYawuv9eLwZ
+	 vUtyqBfwmwWj0owKEJD8lZDMF0PB+7sRzDHMPBIJHs1mtIq7FVwP1WrJwOTXe95AYhg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=MfbC6fLf;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC392606A31D
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 13:06:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC392606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C1A606A33E
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 13:06:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C1A606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HSvL0B2i
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67990a45e02so648492d50.3
-        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 05:06:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796994368; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Chg5Otb4ElJ+8shkVTrs/ObidDUmY3P1yqsrg55DyPFHd4p7JcI+BNMKBHuIeeoaeS
-         T5JI+c4WQ7mgKSXmqYpQ2E+lO5TwedF7Q275AJuw2fiE5gr8LJxDDb8vugyyZgn62eVf
-         rIqvKIM9rxP1d5KIgLoNiFfwazAkdR/HVnVdcZN1k/71GKFG61kTP+PBdf6Flezbvjoc
-         3Gw/vnYBmFEVlS87HnZDk3Xy5LRbg6dpxXlJGpq/mRcuqL0J+oaCqP3WSZrP4U/GaX86
-         JM97lWhJhWJpy1AXuTpakJcKK6MPdkg3iyx3hdWOdRqwV+knjCUjRNbEoZRY6M3UXYHy
-         26JA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dCsfdreINm6yrMkSa35V5qmgRMDLvy+3oirXbdZA9iQ=;
-        fh=qIwY5C2F30xfLyuEXbewLzgOtQhPhAgj6wNTw39guz8=;
-        b=BepstRdbh3q/ExqM02g7V8vZ7hiNrI3XS3gM5Wx9NhG1H52XpF2MiOvWOiYoMX/Wc6
-         Tkr9zC/V66Z7fSffLuQUWQXAdizg3FHH1oRuwpzf6oNDiCm6eBxDIaABi6MfMQHkLCTX
-         X/3ZIVds72wxTy1LgJSe+LiyWg9+Omek45nByFmVC1lq3wkyfoXoZWAPwuqck62WtHuv
-         Igjv++pcxoEFBzLJgWGr5kjTjL5CT0yD0AaQtRdMwhbI57udx9Z/zof94jKDEj3h27oz
-         x5ODfhJ1DhzxdW0aMZdzUeuD3QU5POYfh3dya7F/diHrBvxe0DErrrcvtOjwZqbVN7GW
-         iOng==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=MfbC6fLf
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48e09aa5264so471203f8f.2
+        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 05:06:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796994368; x=1797599168; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dCsfdreINm6yrMkSa35V5qmgRMDLvy+3oirXbdZA9iQ=;
-        b=HSvL0B2ib4s9QSVWJhkTDJEgS29zRTcBDgm9ZHK9ndmXJ8plsdc+6Kjv1s1nBKLKWX
-         Zn8QWC00bUV4KcqH99INeasRojS+xlhK+nRtvDJEh6NFNFEm37f25fswWHaz34c0fOU/
-         vcHjfJp7RLOUCNQn8xqxgG5Sf/ziSwvU6npsP50qynsPoVFbH1mhRQQsxaX/o6JNuONX
-         XHdJF1PcScDL3fhhPH449dc8mK7h/ITHXP1czNLwMAdmBXVDk/Yi6LyB9dqW3VXdrNGU
-         cDXY37Z3tuw5mc7bFAd9833MyLnzkf7GafZf5YYuS1Fctc3kvYj/KoV3CoJDelVgp8Z8
-         Je4A==
+        d=blackwall.org; s=google; t=1796994401; x=1797599201; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :to:content-language:subject:user-agent:mime-version:date:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=J+JvA/iWW3INsVKPMKmnnrsmwdtfro1Y/NehQcOsTpc=;
+        b=MfbC6fLfz5lJBBgz8+wshaBaM0vvkZuO7+q7DyN++pk+LaPMo0ln/T9uVEudB5M4cR
+         XcDLc+rUAsXl4WBj1t8TMuDxE7+AvwKdiNccEJ7PgkywfzooP5J2D3d6derpnvn+VWmi
+         9+YddeJKJF4DqAntFgSAEC6w1XVJnshI7XK4OMf6sHmAGqnNZ8rJAetsCqdb/DYSmGHu
+         KUoKVkUWSKXwKd+wuICmrGGbtuhgXUie9GRsflUGsiZ5bkGbwZyK/hvLBbuMkEmm1VS1
+         QQOqoyGL8jUMgyeDUCr8y2+uyJq67Tmw+hS4EseoVXXy87ykw/867drEOjrsms+yixJ7
+         M1ng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796994368; x=1797599168;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dCsfdreINm6yrMkSa35V5qmgRMDLvy+3oirXbdZA9iQ=;
-        b=Zau7gaNWsrCYDLtrw8wje1MBishHJ7ay53msBuO01mIclZFilYJAdCikXeB6SGrEBc
-         FXH8mh1MlCCXACMpK8IGygesYvsqyuPYHrCYP0bpVQKa5NcdMhQ7X2O4zhgAezal3L+h
-         PzBacSTj9dqQvb5Uc7F+j7P79w6tBcrFx13ybyXQ+P9R9futmf+QWUU5ekvp14ARjun4
-         e9okIRR5l23Stt51hznZa41pLJvutIfsOT60JwukuuB1bw3Q+JA+zcq1rVsU1QwipdTN
-         gg2K0upeMPA3SibmbvjKnKw8esr4TA4wNJBjd8qfQxoV1ivHv1RjFLz/x+dLJXkr5vHM
-         Fu8g==
-X-Gm-Message-State: AB4q+uGEoQuo7Sc8T1MQ4LkFjvfGtEG5JS6dCtuRfjkOTzNmEofqjJOe
-	OR5WmpNV7/9Q7JOdgeMIi7bVun2SA+Om+vb+QCL7Iq7vtm7N3mNkCs8la38eopJd4qOIP6y09Gd
-	o+qzwKRwB1cpzWhyBa3X5S4SJzfwC4xMnQ5zHZftLcQ==
-X-Gm-Gg: AZFdTZdsKXGWkfKR1J0veMrOyO4qv4poVWssstHkAJYWgACGAgpQAxskth0Am5q01mB
-	Klq6UxyN4fzuZ8c+w4ySpDzjlBTSdfq47mAFf3o6eKVzeuxiMOrUnb9r8W8qVCHsxMmMoEAQwIS
-	ooFcdf7/um72MqBqaLTrSB8Trn6FtXCBEe7kxmvUpHUuhq+4Nfcak1lv2LB6jHlzmo4YM7heWte
-	KBTTNvMMBnA0hP2QCEQMiKCWtLIDIcUAOrfrTiRERdefsoQRyLrMrucos1LeS/BkrjJtG5KloUV
-	bkC2ooldWOFcdnjtzzB1PjYf/UwsOZ3/4svPL222m1WoTxfitfETcA3ZM/uLKqJTlPb69thkS5I
-	M5xHMOiGqOHK+x3IvG3CrcYoo1c4ujJkLpvT0Q1wijZcSSkK0ofQaScW9gh8=
-X-Received: by 2002:a05:690e:130e:b0:66d:1877:121b with SMTP id
- 956f58d0204a3-680500aa1a8mr2208948d50.32.1796994367701; Fri, 11 Dec 2026
- 05:06:07 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796994401; x=1797599201;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :to:content-language:subject:user-agent:mime-version:date:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=J+JvA/iWW3INsVKPMKmnnrsmwdtfro1Y/NehQcOsTpc=;
+        b=SehZwRwjm1kZP0NUaMkmpekSZHIgMhvJkPJTAX9lIcIYJlZ5ecaBwT2hP5sPzPAZFr
+         ShRVU0uQoDO+klS3j2CSLKJkzUcFX+q/yeGcKVeEiI2dwNb1k0JjhE8WX8FYn6wilnZM
+         zMaP/czVaBEQ5AUERoIKee+hl3T1Jmh+91uW2dGfuJRX4v6yWI8qyWJeO5f0TKA1COk3
+         hJwK7L4oi6cIK+jNNY2hSggIqUa+LvovuEuQezXBnRcWBgTfmHeO4XQzD5OM1DfUYFym
+         APgxDntGyeNdjmU+ium4czjj9RQor7T6Q1SQzOSKn+kc/I0QaWq9MUiZMcgxTOWhuRo2
+         mOiA==
+X-Gm-Message-State: AB4q+uEO0w58A/WZIxxB0e0/I04Xmb7KN9IWTxfhQQPRG7B17okCcQfg
+	oUYTmm2vpEXdy+Xe6Rtu6rrVQirxBw7rjGNTmwQl6/ef2mqHVq8Ndavz8HY8gkMYD5u6WQmjGwC
+	kBnOko9w=
+X-Gm-Gg: AZFdTZdIAyo7hGLGWQn2QiIp3uEbraC+Fc6sWmZpZtVQFioiFDrWIWsuDO5e2m5Fi2P
+	N/fNnjgplW0BaK/p+xuLece8HbYm8Y175FqgjPSo+BLJjCQY7E73/H8Kqg3g4Vrn8wsYkYoAFbS
+	AR+CxBzv9XUkFUi8PQG6I2C7QrVgJ2Oa/9QiQhoHcGyc9tRd3iQLwvllcAFNt2yjLw2qKe7m8DN
+	2xDVTyJnS41Ob5R+QjUdh0PyE53PBw7zQCrbD0ZaGMqJsK0jFsaGYZZlum9kpn7i3/VHdgYnV8h
+	nJOhgHkcOf/D9vnbENbAMUM5VtFko12vEqHDFr60hLaLoAB9SX26CwqSgpgMyjWHhWbRGdJg2AB
+	t0AneM+cra+YNEWPLLEGyzIneWu3FqlBevOFvRZE5ciD2O3+gISnsiASN90URS0eHzBxwXq5xgx
+	1227lJA+WU3BFNWVuVVvT2o3AvVmt+RMN8rt4L3PcKQS96KszY4A1/kgt8TM/vg/JpDfjt2t1gX
+	hI9BCTU094Fqx2tbeFcvO43H37bBA2G+tqAt+f3NjB6cPgFxIUGPUfULB6U32igIDKlPW3UcttN
+	di8y7H3nT4gV1Mz5FEhEejokT2H7xkJBx4TdJBy7VdJJP9Xqp8RJcJJzxz4=
+X-Received: by 2002:adf:e199:0:b0:4a6:4687:233e with SMTP id ffacd0b85a97d-4e33a14038amr4267856f8f.7.1796994400814;
+        Fri, 11 Dec 2026 05:06:40 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3422538c2sm5146318f8f.32.2026.12.11.05.06.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 05:06:40 -0800 (PST)
+Message-ID: <d111dfe3-6351-4b9f-8608-8ffd8e5fc222@blackwall.org>
+Date: Fri, 11 Dec 2026 15:06:39 +0200
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,43 +90,134 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210140734.994655-1-a.s.protopopov@gmail.com>
- <20261210140734.994655-2-a.s.protopopov@gmail.com> <sashiko-outbox-261260@kernel.org>
-In-Reply-To: <sashiko-outbox-261260@kernel.org>
-From: Anton Protopopov <a.s.protopopov@gmail.com>
-Date: Fri, 11 Dec 2026 14:05:55 +0100
-X-Gm-Features: Aa3M54ohLTyf6AddTCQjb1g624IXfKVK5qZRGvTaZEbefbylxpyraIux3ssaTXQ
-Message-ID: <CAGn_ityq62BLnTtafE51bHNAY1+Xd10VVeUdhNFnALLFFrTthA@mail.gmail.com>
-Subject: Re: [PATCH vfs.bpf 1/3] bpf: Let sleepable LSM programs read xattrs
- on more hooks
-To: sashiko-reviews@lists.linux.dev, Christian Brauner <brauner@kernel.org>, 
-	linux-fsdevel@vger.kernel.org, Daniel Borkmann <daniel@iogearbox.net>
-Cc: bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 05/15] bpf: generate direct-call images for mprog
+ chains
+Content-Language: en-US, bg
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <20261211123044.4037985-1-razor@blackwall.org>
+ <20261211123044.4037985-6-razor@blackwall.org>
+ <sashiko-outbox-263453@kernel.org>
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <sashiko-outbox-263453@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Bpf-side sashiko found some issues.
+On 11/12/2026 15:02, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] bpf: bpf_mprog_compile() leaves constant blinding enabled on
+>    kernel images
+> - [Low] bpf: bpf_mprog_image_free() removes ksym before execution RCU
+>    grace period
+> --
+> 
+> commit b658bb54302b57d435d0b803392b281cd6268235
+> Author: Nikolay Aleksandrov <razor@blackwall.org>
+> 
+> bpf: generate direct-call images for mprog chains
+> 
+> This commit adds bpf_mprog_compile() and bpf_mprog_image_free() to build
+> and tear down JITed direct-call wrapper images for mprog chains.
+> 
+>> diff --git a/kernel/bpf/mprog.c b/kernel/bpf/mprog.c
+>> index 1394168062e85..b756931a00c8e 100644
+>> --- a/kernel/bpf/mprog.c
+>> +++ b/kernel/bpf/mprog.c
+> 
+> [ ... ]
+> 
+>> +struct bpf_prog *bpf_mprog_compile(struct bpf_prog *const *progs, u32 count,
+>> +				   const struct bpf_mprog_jit_opts *opts)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	len = count * per_prog + 3;
+>> +	image = bpf_prog_alloc_no_stats(bpf_prog_size(len), 0);
+>> +	if (!image)
+>> +		return NULL;
+>> +
+>> +	atomic64_set(&image->aux->refcnt, 1);
+>> +	image->type = progs[0]->type;
+>> +	image->jit_required = true;
+>> +	insn = image->insnsi;
+>> +	*insn++ = BPF_MOV64_REG(BPF_REG_6, BPF_REG_1);
+>> +	for (i = 0; i < count; i++) {
+>> +		*insn++ = BPF_MOV64_REG(BPF_REG_1, BPF_REG_6);
+>> +		*insn++ = BPF_EMIT_CALL(progs[i]->bpf_func);
+>> +		*insn = BPF_JMP32_IMM(BPF_JNE, BPF_REG_0, opts->next,
+>> +				      len - 2 - (insn - image->insnsi));
+>> +		insn++;
+>> +		if (opts->on_next)
+>> +			*insn++ = BPF_EMIT_CALL(opts->on_next);
+>> +	}
+>> +	*insn++ = BPF_MOV32_IMM(BPF_REG_0, opts->end);
+>> +	*insn++ = BPF_EXIT_INSN();
+>> +	image->len = len;
+>> +
+>> +	image = bpf_prog_select_runtime(image, &err);
+> 
+> [Severity: Medium]
+> Should image->blinding_requested be cleared before calling
+> bpf_prog_select_runtime()?
+> 
+> bpf_prog_alloc_no_stats() sets blinding_requested via
+> bpf_jit_blinding_enabled(), which returns true when
+> net.core.bpf_jit_harden is 2 (or 1 without CAP_BPF).
+> 
+> Although the image has no user-controlled immediates, constant blinding
+> expands every BPF_JMP32_IMM verdict check into a 3-instruction AX
+> load/XOR/compare sequence on the hot path.  Its extra allocations can
+> also fail and silently demote the chain to the indirect-call loop.
+> 
+> [ ... ]
+> 
 
-These will be fixed for the next version:
+This is intentional: the image follows bpf_jit_harden like any jited
+program. Calls are not blinded so the cost is two ALU instructions
+per member and only with hardening on. If blinding fails to allocate,
+the wrapper runs the C loop. Since the image has no user controlled
+immediates, I can skip blinding for it if preferred.
 
-> - [Medium] bpf: bpf_fs_kfuncs_filter() breaks non-sleepable LSM async
->   callbacks
-> - [Low] bpf: bpf_lsm_func_proto() needlessly blocks non-sleepable
->   bpf_get_stack()
+>> +void bpf_mprog_image_free(struct bpf_prog *image)
+>> +{
+>> +	bpf_ksym_del(&image->aux->ksym);
+>> +	perf_event_ksymbol(PERF_RECORD_KSYMBOL_TYPE_BPF,
+>> +			   (unsigned long)image->bpf_func, image->jited_len,
+>> +			   true, image->aux->ksym.name);
+>> +	call_rcu(&image->aux->rcu, bpf_mprog_image_free_rcu);
+>> +}
+> 
+> [Severity: Low]
+> Does bpf_mprog_image_free() remove image->aux->ksym and emit the perf
+> unregister event before in-flight RCU readers finish executing the
+> image?
+> 
+> If a caller unpublishes the image and calls bpf_mprog_image_free()
+> without an earlier synchronize_rcu() (as expected for future TCX and
+> netkit users; XDP currently calls synchronize_net() first), CPUs can
+> still execute image->bpf_func after bpf_ksym_del().
+> 
+> Once aux->ksym is gone from bpf_tree, x86-64 ORC unwinding fails in
+> orc_bpf_find() -> bpf_has_frame_pointer(), marking unwinds unreliable
+> for livepatch and perf.
+> 
+> Calling bpf_ksym_del() early also does not skip the grace period in
+> bpf_prog_free_deferred(), since list_del_rcu() leaves
+> !list_empty(&aux->ksym.lnode) true.
+> 
+> Deferring the perf_event_ksymbol() unregister into
+> bpf_mprog_image_free_rcu() and letting bpf_prog_free_deferred() delete
+> aux->ksym keeps the symbol valid until execution ends.
+> 
 
-The 'High' all seem to be pre-exisisting, and we need to address them
-as a follow-up in a more general approach, as was asked by Christian
-in other thread in bpf list. (The "read-only hooks" added in this
-series remove the deadlocks which a program on the hook causes by
-itself.)
+Callers unpublish the image and wait for its readers before calling
+bpf_mprog_image_free. XDP does this with synchronize_net in
+xdp_mprog_publish and tcx/netkit already do with tcx_entry_sync.
+I'll make the requirement explicit in the changelog in the next version.
 
-> - [High] bpf: eCryptfs xattr reads deadlock on newly sleepable LSM hooks
-> - [High] bpf: overlayfs xattr reads bypass read_only_lsm_hooks via
->   inode_getxattr
-> - [High] bpf: read-only LSM hooks leave bpf_copy_from_user*() unfiltered
-> [...]
+Cheers,
+  Nik
 
-Cut off the full output, it can be found here:
 
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210140734.99=
-4655-1-a.s.protopopov@gmail.com?part=3D1
