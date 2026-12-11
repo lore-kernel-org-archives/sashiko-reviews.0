@@ -1,49 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984368;
-	b=0OxRdHYYlPSV+vfJ4TVOxPgQa2ygUTmuKGLQ7h1yVTRdjO7Lbn7Opmr87++74LQsMpdS
-	 ERJmBUSZSZBIa6yd8thmv/ACOxrxc1FoNXZmV6AZsBdzhsktQAMBIpZDug+CmJ4WeIzx2
-	 lsGxnaDr7M4hgv131vibBei0XiVi7pMIdC/5mTRJpTJ4QqW7wvHbOcurgzrIbd8kQVWhO
-	 QdEV0auqN8p/cHd+jSJ6xTc1ptJLzzAV1xkbn0tqRnCY5hA2c4Mi79oejQyXycdPcZMpu
-	 WFYsiXw0AP91CtQ0gPbMbipPcZUDNZmNRmogOjfeGqDqU9rCZSVrmrm91V412wOnMeQ==
+	t=1796985592;
+	b=cw8G2QdLKWFyaKc4pg5Q3rW9VcrobKBE3gjxWwx0aKcZom/3pv2kQfEZ6cSkwsSycbGH
+	 nkqBKsaFFEF1A/U5pK0DXLNT0FOPGWQzzkDbZAMZhnwUpdOFIvFyqBfytynRCwrzi/5Sg
+	 dzaHJvbSBjw5ewTxyCMLHEfuiBkKdlS3rYKrptNsJogPgK4mFd6WyiBLSqNoWfsw9yHmD
+	 2IBPjkJVA67tDa+fzyGSFXUeQL7s92u2rNGNEVLRgXaMHD3F5OvBSTjtzIADvecW720Lh
+	 VDqMGi7cNsUSs9bTdqTUyiZNrBQcTFcVNYtQXKtkS7C/d+yE1BFazmzhBAeLRbExKjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984368;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=osDdG7DH4Qz9+KHQUnDbp1DPAYO6rRUbPW1c13XWIH0=;
-	b=30oR9Fb+na7q28UytP19LhNMSW3HM1mt0/qZncgw1F6OEg0lrKqkvVF3kQx2x2M7C316
-	 b7lw0SFliwKSl1FpwU8d3ubcU0Oz9h5w6+YTIgKjcd/5Sphq32snyrCBaph8PNmpTSN8V
-	 f/gU9fUSNhkcPxt/gSPw7I/pTE7xk/ZwXO9lVx1U8ZMFEFhVRrSZZp1H10kNY43GZ4GZp
-	 n67eSOm6fJ7OaauAOaVt6OL5wB2+jiP+rWAKk+jByQi2bTAusyjTYte0y6mrZ9CfmAqvT
-	 bOb3HMojrPqA20BkLvyWuGI6QM+Nw+jt8F2OtqjQqxVQ+/rRpknNFmOdBLBtazF3UwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985592;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=stQRmzg5GOqAPNvafLmUsUj9gUZPifyNXmvn3omosS8=;
+	b=Z7753+2Gh+V1Qb1oCHnmqVAVN/Tpm2CxapNZbiv9lVfSOU/I+WOkcqru+Prcx7uFeFNM
+	 eWgwJdglrJwhDrUZpEFSoiGBZZA504Vhnr3ahoCYrJvQwgv0DlFVMxqQwnEquwcFPZjxq
+	 F2k3pphCP1blOw2Alr1+roS30EK+r2ZF9oXgaMZUM6gNS+CpND3IfAGVJKo1NLlqVy6OB
+	 kTs35h7429/s9aKKmTJ9gBvOJVFZ9nf+FN5ksgpmDIVTX1188ULd1TGkhd6ETC16+Uefh
+	 L+emMiDpRnObFDmLf0NLeNus9mzc0B9kS2vf+VKZTucj/PrMqfb4Ou8xddg7NItEHyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="i/Pm8HZ+";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 455AE606A31A;
-	Fri, 11 Dec 2026 10:19:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 455AE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hufT4Pvb;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEB95606A31A
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 10:39:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEB95606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=i/Pm8HZ+
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7F6D31476;
-	Fri, 11 Dec 2026 02:19:24 -0800 (PST)
-Received: from [10.57.33.3] (unknown [10.57.33.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5478B3F86F;
-	Fri, 11 Dec 2026 02:19:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796984367; bh=Vdw4QkG+IIYJETM1jfJOiqWKC9OyJVJAuzkZfwMYLXU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=i/Pm8HZ+8nzUbQT2ji04MhqOtLfVLcRsygV5d38/93uUTROT6mSGcji3kovTLv0Vp
-	 AbukL++rYYYFCIGyFx5iHvkY7Y3199p24zVGxVfNOSaHlRzWh6KPJP6EwSoad3yAP6
-	 sJV1vFbfjnshV6iVkcIym7hLCDCmh3X3OX/B3pDM=
-Message-ID: <978a0435-9b68-4b83-b9b1-689b4b508dcd@arm.com>
-Date: Fri, 11 Dec 2026 10:19:13 +0000
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hufT4Pvb
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 6173BC000A4;
+	Fri, 11 Dec 2026 10:40:04 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5C71860223;
+	Fri, 11 Dec 2026 10:39:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 59E1E11ED0058;
+	Fri, 11 Dec 2026 11:39:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796985588; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=stQRmzg5GOqAPNvafLmUsUj9gUZPifyNXmvn3omosS8=;
+	b=hufT4PvbnoM6tkcBPSO/4zxNV2IpYJDSnbzdahrMVU2dawUbCH1kt0IKB/di8w/Gsq/HWt
+	UgHHLBb/xIK2E2CzrR3D0CCBRvUAZul0TzUhQOgNWsNOXDGiJqJCFfSSdHVKLHLwu7SRuE
+	N+qrT+kowevHfEMGG1Nd6hh92qtiW+GYuvE4i+cnHOw03jm7DT9dq0dAlERKAIClUKfNhr
+	c4kb6bjJSCuNDVcdbYy26IkZoHy4S5S3VBfW051mt2kuzhOvski26uUaOAXQcaLbfWT23y
+	dXaRb/RPhNtuWC7RoKu+oMIEfi3+zSAnSz9SbEt/Br+ONOqnFjfj0PVVdEPXew==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Paul Cercueil <paul.cercueil@bootlin.com>
+Cc: sashiko-reviews@lists.linux.dev,  Pratyush Yadav <pratyush@kernel.org>,
+  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
+ <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
+  Vignesh Raghavendra <vigneshr@ti.com>,  Nuno =?utf-8?Q?S=C3=A1?=
+ <nuno.sa@analog.com>,
+  linux-mtd@lists.infradead.org,  Thomas Petazzoni
+ <thomas.petazzoni@bootlin.com>,  gregory.clement@bootlin.com,
+  maxime.chevallier@bootlin.com,  thomas.richard@bootlin.com,  Cheng Ming
+ Lin <linchengming884@gmail.com>
+Subject: Re: [PATCH v3] mtd: spi-nor: Ignore octal PP bits on < JESD216C
+In-Reply-To: <3884399f7311a308f861f66a920bc0e44b52b640.camel@bootlin.com>
+	(Paul Cercueil's message of "Thu, 10 Dec 2026 17:18:40 +0100")
+References: <20261210102250.53510-1-paul.cercueil@bootlin.com>
+	<sashiko-outbox-260820@kernel.org>
+	<3884399f7311a308f861f66a920bc0e44b52b640.camel@bootlin.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Fri, 11 Dec 2026 11:39:41 +0100
+Message-ID: <87ld5wnlsi.fsf@bootlin.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -53,239 +80,36 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-Content-Language: en-GB
-To: Kohei Enju <enju.kohei@fujitsu.com>
-Cc: Steven Price <steven.price@arm.com>, sashiko-reviews@lists.linux.dev,
- kvm@vger.kernel.org, kvmarm@lists.linux.dev, Oliver Upton
- <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-11-steven.price@arm.com>
- <sashiko-outbox-260928@kernel.org>
- <axqkM0kkCn7dYNfJ@FCCLS0092175.localdomain>
- <7ac0e7eb-41c2-4699-8a88-9c125390b8cb@arm.com>
- <axtMARp_JffnfwSk@FCCLS0092175.localdomain>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <axtMARp_JffnfwSk@FCCLS0092175.localdomain>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 11/12/2026 01:34, Kohei Enju wrote:
-> On 12/10 15:34, Suzuki K Poulose wrote:
->> On 10/12/2026 13:28, Kohei Enju wrote:
->>> On 12/10 11:39, sashiko-bot@kernel.org wrote:
->>>> Thank you for your contribution! Sashiko AI review found 3 potential
->>>> issues to consider:
->>>> - [High] KVM: arm64: realm_map_protected() undelegates granules it did
->>>>     not delegate
->>>
->>> Hi Steve,
->>>
->>> I tested this series on our hardware and believe this issue reported by
->>> sashiko is valid.
->>>
->>> Please see the details below.
->>>
->>>> [ ... ]
->>>>> +err_undelegate:
->>>>> +	/*
->>>>> +	 * Keep completed mappings: unmapping them would destroy their RIPAS.
->>>>> +	 * A range which cannot be undelegated remains owned by the RMM.
->>>>> +	 */
->>>>> +	phys_top = phys + ipa_top - ipa;
->>>>> +	if (WARN_ON(rmi_undelegate_range(phys, phys_top - phys))) {
->>>>> +		/* Progress is unknown, so pin the whole range. */
->>>>> +		for (; phys < phys_top; phys += PAGE_SIZE)
->>>>> +			get_page(phys_to_page(phys));
->>>>> +	}
->>>>> +	return ret < 0 ? ret : -ENXIO;
->>>>> +}
->>>>
->>>> [Severity: High]
->>>> Can err_undelegate try to undelegate a live granule that this call did not
->>>> delegate, firing a guest-drivable WARN_ON and leaking a folio reference?
->>>
->>> [Linux/KVM]
->>>     [  563.866697] ------------[ cut here ]------------
->>>     [  563.866726] WARNING: arch/arm64/kvm/rmi.c:838 at realm_map_ipa+0x464/0x598, CPU#49: CPU 35/KVM/5009
->>>     [...]
->>>     [  563.866965] pstate: 61402009 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
->>>     [  563.866970] pc : realm_map_ipa+0x464/0x598
->>>     [  563.866975] lr : realm_map_ipa+0x1dc/0x598
->>>     [  563.866979] sp : ffff8000f4ddb550
->>>     [  563.866982] x29: ffff8000f4ddb590 x28: fffffffffffffff5 x27: 0000086057fd8000
->>>     [  563.866989] x26: ffff082f95330ec8 x25: 0000000000000000 x24: ffff082f95330000
->>>     [  563.866995] x23: 0000000000000000 x22: 0000000107204000 x21: ffff8000f4ddb5f8
->>>     [  563.867001] x20: 0000086057fd9000 x19: 0000000107205000 x18: ffff8000a4b69060
->>>     [  563.867007] x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
->>>     [  563.867012] x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
->>>     [  563.867018] x11: 0000000000000000 x10: 0000000000000000 x9 : 0000000000000000
->>>     [  563.867024] x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
->>>     [  563.867029] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
->>>     [  563.867035] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000001
->>>     [  563.867042] Call trace:
->>>     [  563.867046]  realm_map_ipa+0x464/0x598 (P)
->>>     [  563.867052]  realm_mem_abort+0x284/0x3e0
->>>     [  563.867080]  kvm_handle_guest_abort+0x484/0x708
->>>     [  563.867085]  handle_exit+0xb8/0x208
->>>     [  563.867095]  kvm_arch_vcpu_ioctl_run+0x274/0xcc8
->>>     [  563.867100]  kvm_vcpu_ioctl+0x304/0x9d8
->>>     [  563.867128]  __arm64_sys_ioctl+0xd4/0x168
->>>     [  563.867146]  invoke_syscall+0xa8/0x130
->>>     [  563.867160]  el0_svc_common.constprop.0+0x4c/0x140
->>>     [  563.867164]  do_el0_svc+0x28/0x58
->>>     [  563.867168]  el0_svc+0x48/0x310
->>>     [  563.867186]  el0t_64_sync_handler+0xc0/0x108
->>>     [  563.867191]  el0t_64_sync+0x1b8/0x1c0
->>>     [  563.867199] ---[ end trace 0000000000000000 ]---
->>>
->>> [RMM]
->>>     SMC_RMI_GRANULE_RANGE_DELEGATE    86057fd8000 86057fd9000 > RMI_ERROR_INPUT
->>>     SMC_RMI_GRANULE_RANGE_UNDELEGATE  86057fd8000 86057fd9000 > RMI_ERROR_INPUT
->>
->> No, this is an RMM bug. RMI_GRANULE_RANGE_DELEGATE is supposed to skip
->> granules in the UNDELEGATED state. See Failure condition `state`, which
->> says:
->>
->> "While processing the target range, the RMM encountered a Granule whose
->> state is neither GRAN_DELEGATED nor GRAN_UNDELEGATED."
-> 
-> I'm not sure why we would expect the granule state to be in the
-> GRAN_UNDELEGATED (or GRAN_DELEGATED) here.
-> 
-> If another vCPU has already completed RMI_RTT_DATA_MAP for the same IPA
-> using the same PA, wouldn't the granule be in GRAN_DATA state, in which
-> case RMI_ERROR_INPUT from RMI_GRANULE_RANGE_DELEGATE is expected?
-> 
->>
->> The interesting question is, did RMI_RTT_DATA_MAP also fail ?
-> 
-> I didn't see RMI_RTT_DATA_MAP return an error for that IPA range.
-> 
-> However, realm_map_protected() explicitly handles RMI_SUCCESS with
-> out_top == ipa by setting ret = -EAGAIN and jumping to err_undelegate.
+Hi Paul,
 
-There are two things here :
+> This is BS.
+>
+> The minor revision in the SFDP table maps 1:1 to a JESD216 standard. A mi=
+nor
+> value of 0x6 means JESD216B.
+>
+> So if a chip reports a minor of 0x6, it is not spec-compliant with JESD21=
+6C,
+> because the JESD216C standard mandates a minor value of 0x7.
+>
+> Therefore a "spec-compliant JESD216C/D with sfdp_header->minor =3D=3D 0x0=
+6" is not a
+> thing.
+>
+> I believe your circuits are overheating, because the ISSI IS25WX01G is a
+> JESD216E chip with a minor value of 0x09.
+>
+> Besides, asking me to handle it through the BFPT table is just dissing yo=
+ur own
+> review on the v1.
 
-1. RMM must not return out_top == ipa if there already exists a mapping, 
-it should report the ranges that it matched.
+I'm happy to see that even Sashiko mixes SFDP and BFPT minors :-)
 
-2. Lets say the first CPU succeeded in the Granule delegate and is in
-the DATA_MAP. Since we use the write lock for faults, only one should
-proceed with the DATA_MAP and complete it before the lock is released.
-So, definitely the second CPU must not see the partial progress and
-hit a RMI_BLOCKED or RMI_BUSY. So the second CPU must observe GRAN_DATA
-like you said, but the RMM must behave as (1).
+I agree this report is wrong.
 
-
-> So reaching err_undelegate doesn't necessarily mean RMI_RTT_DATA_MAP
-> returned an error. The log doesn't show out_top, so I can't confirm
-> whether that was the path taken.
-
-
-
-Suzuki
-
-> 
-> Please let me know if I'm missing something.
-> 
-> Thanks,
-> Kohei
-> 
->> If so, that is again an RMM bug. i.e., RMM must skip if the RTTE entry
->> matches the oaddr the command is requesting (a race with multiple
->> vcpus faulting on the same address)
->>
->> (walk.rtte.state == RTTE_DATA
->> && walk.rtte.addr != oaddr_first)
->>
->> Otherwise, we hae a serious problem with the KVM RMM driver, trying to
->> map two different PAs to the same IPA.
->>
->> Suzuki
->>
->>
->>>
->>> These logs appear to confirm the issue reported by sashiko.
->>>
->>> How about limiting the undelegation range to [phys, delegated_phys) in
->>> err_undelegate, as shown in the following diff?
->>>
->>> Thanks,
->>> Kohei
->>>
->>> -----8<-----
->>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->>> index 8987f5058b55..2750ee38b32e 100644
->>> --- a/arch/arm64/kvm/rmi.c
->>> +++ b/arch/arm64/kvm/rmi.c
->>> @@ -748,7 +748,6 @@ static int realm_map_protected(struct kvm *kvm,
->>>           phys_addr_t phys = __pfn_to_phys(pfn);
->>>           phys_addr_t rd = realm->rd_phys;
->>>           phys_addr_t delegated_phys;
->>> -       phys_addr_t phys_top;
->>>           unsigned long ipa_top;
->>>           unsigned int retries = 0;
->>>           long ret = 0;
->>> @@ -830,14 +829,10 @@ static int realm_map_protected(struct kvm *kvm,
->>>           return 0;
->>>
->>>    err_undelegate:
->>> -       /*
->>> -        * Keep completed mappings: unmapping them would destroy their RIPAS.
->>> -        * A range which cannot be undelegated remains owned by the RMM.
->>> -        */
->>> -       phys_top = phys + ipa_top - ipa;
->>> -       if (WARN_ON(rmi_undelegate_range(phys, phys_top - phys))) {
->>> +       /* Only undelegate granules covered by this call's delegation progress. */
->>> +       if (WARN_ON(rmi_undelegate_range(phys, delegated_phys - phys))) {
->>>                   /* Progress is unknown, so pin the whole range. */
->>> -               for (; phys < phys_top; phys += PAGE_SIZE)
->>> +               for (; phys < delegated_phys; phys += PAGE_SIZE)
->>>                           get_page(phys_to_page(phys));
->>>           }
->>>           return ret < 0 ? ret : -ENXIO;
->>>
->>>>
->>>> In realm_gmem_abort(), two vCPUs faulting on the same unmapped private IPA
->>>> read the same mmu_invalidate_seq and serialize on kvm_fault_lock()
->>>> (write_lock(&kvm->mmu_lock), which leaves IRQs enabled):
->>>>
->>>> CPU0                              CPU1
->>>> realm_gmem_abort()                realm_gmem_abort()
->>>>     read mmu_invalidate_seq           read mmu_invalidate_seq
->>>>     kvm_gmem_get_pfn(..., &pfn)       kvm_gmem_get_pfn(..., &pfn)
->>>>     kvm_fault_lock(kvm)
->>>>       realm_map_protected()
->>>>         rmi_delegate_range()
->>>>         rmi_rtt_data_map()
->>>>     kvm_fault_unlock(kvm)
->>>>                                     kvm_fault_lock(kvm)
->>>>                                       realm_map_protected()
->>>>                                         rmi_delegate_range() fails
->>>>                                         rmi_rtt_data_map() -> out_top == ipa
->>>>                                         err_undelegate:
->>>>                                           rmi_undelegate_range() <-- WARN_ON
->>>>                                           get_page()             <-- leak
->>>>
->>>> Because CPU0's mapping does not increment mmu_invalidate_seq, CPU1 enters
->>>> realm_map_protected() for the already-mapped page and hits
->>>> delegated_phys == phys.  If an IRQ stops RMM before the first entry
->>>> (out_top == ipa), err_undelegate calls rmi_undelegate_range() on CPU0's live
->>>> granule.  That fails, triggers WARN_ON, and pins the page with get_page()
->>>> with no matching put_page(), leaking the page permanently and causing
->>>> __folio_has_outstanding_references() to fail later shared-to-private
->>>> conversions with -EAGAIN.
->>>>
->>>> In the recovery case noted in the comment (a granule left delegated after an
->>>> earlier err_undelegate failure), that earlier failure already pinned the
->>>> page, so a later retry either leaks that pin on success or pins it a second
->>>> time on failure.
->>>>
->>>> Tracking the range actually delegated by this call (or skipping
->>>> err_undelegate when delegated_phys == phys) avoids undelegating or pinning
->>>> granules that this invocation did not delegate.
->>
-
+Thanks,
+Miqu=C3=A8l
