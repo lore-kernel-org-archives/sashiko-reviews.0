@@ -1,53 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.245.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010504;
-	b=Y2WSMBrzfyzzPyx2DBK7rVlYaOZ5pMVTLpdiPoJoE9/ilXV+Pj2Zt4apv2zi6Ej2Fe+p
-	 Ye9NRDm8k9H4jjl0rAe0xWrwf4IiIsRsQ9djsWuM7twQrVz+EvM8kT7yhxJhqlwr0XywR
-	 ox68pFpsOhxWO04f7E5n8DBIV6JETqrAtiY+r9AyuHGvB/pBCNbMrXyygCl7Uha59FYAi
-	 S9wdbFhuowPQQNI2cRqUugAd8BRqYIlo/Kpt9PYOLpgrTeWvjt6gPngbGYSZ0/4HlfxO2
-	 H437ITfibp7IB/WKr1V+NDBXi1HMLIy981+Vsn0li6Xda2CbtjyTjZf/6PY4pP3FXvg==
+	t=1797010947;
+	b=Yi3A5DMiNLvr15Yf2cnEVEPGsSUlWAMmnPk4pPYWh2oX9QQ8PO7zZif1gLw1ekJNn3MS
+	 Eb5YI1tun5JR1AB2SF29BKo10Bs9jOQhzZnrjvOe1AMftUB8S1jbp5hRJM4+lKASo/DpY
+	 UWlck0CDBpujJt6hvIG1eApFyswv9HhwMfapjep/VTpZhVaH7cj3x4JgEbutSJP7Nn66d
+	 M/N+VvDiurwwgwZA1Ws34z2aYVnEvnvDJuHgoEdCTBo/UOInNEslOxM/U3kD4OHHiqOPc
+	 UgoZt20YTfr4xm9WZ/f2mggkq5kqUgeDAElK3u36YSWMCZEDvzgJxkyJKD3OmEY3rMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010504;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FMThQKrSHKrLCFt9NvuRnP/K9fRF8ohqYZYH3gathvs=;
-	b=FXHhrlJqNGD2R7bOP0B0agOmmzAq4zUXJMwWrBRt6oBnxUHuYX+MP57i+H3H3yWDV2FY
-	 d1WJsm+wzHQ7+wpYvhyMlStxSLKPLetOSVdCPkE8LzpeRYtw1mHkpfzQG6AoV/C9ThQ9y
-	 TilAErKIo3d4lmyW9sO3VzOzJE20fQqvNcQEVW7Q+8z9dJeD/dEiOWBwbG1up6rkP6zzk
-	 6ZEf9Ku6M3h1gJMpwZr2ECuDXJqydoru8Wa2fDcN3rTEB1IuGBXAec9y6I9QyZbLKjMUf
-	 uxhk1q7BmSyew+0JqKHKzQK+cKlEZnMVSw4ahsOm9/JkKI20rMIxOa2qDXhRoMJfAeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010947;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=A1AvzgvoPIL31cHNtwlTQ6GvdITIi4nYGcMtwp9BOKQ=;
+	b=j48aXIIDs2L55gQg9lXG5MD+znFXVW7xbBwgPKW/hm/5OL7U6v3sOObAbe62s6dc58Co
+	 FHGiO56xrB9CN2vJ2oeJ1ud14uKswJk1gDxzGNI/nqGziNd5GTezmQ3+4zRPCoc1/R4x9
+	 kcXUhu6YlRHKenoWkZRhO+LhJ13fcWvhTKTVVuJnv7WpEe3QiExmQ1BQZli+z3OCuNN+o
+	 HsVWwIagOedKdfP/jYEFcHDR0Qg0yAEV+q9zYsDbu+m1WPNE9tQofScLlIXRmI+qVQsFw
+	 EFDvWw6rNcaaPo8DROJxhl5v5kr6bl//ZS1J8QJEN3nr5zkj5iclMGcFOJpAyYqzvIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel-space.org;
-	spf=pass smtp.mailfrom=kernel-space.org;
-	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=mR2K21IF;
-	arc=none smtp.remote-ip=46.38.245.6
-Received: from mail.kernel-space.org (v2202511311555398556.powersrv.de [46.38.245.6])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DS17dogS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5B3F606A31A;
-	Fri, 11 Dec 2026 17:35:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5B3F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernel-space.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel-space.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CFD2606A31A
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 17:42:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=mR2K21IF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel-space.org;
-	s=s1; t=1797010500;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FMThQKrSHKrLCFt9NvuRnP/K9fRF8ohqYZYH3gathvs=;
-	b=mR2K21IFSQZhvtMAFkjHIBpMfXWlSOs6THBLplVIHjcp5GFSTk2OHA/a7nNQW+IFMRJRhM
-	+wjlR7eiLPiGBKAuC6nVu4gVQ27hyrmgdVSfOSZHNSPFcm95jgBirNoOgvJgHleKNGbk4z
-	2PCmDDuJZ7ajRfhDtPlcIPB7PPYw2mM=
-Received: from [192.168.0.2] (host93-7-32-195.dimensionesrl.eu [195.32.7.93])
-	by oreshnik (OpenSMTPD) with ESMTPSA id c06f3fd9 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Fri, 11 Dec 2026 17:35:00 +0000 (UTC)
-Message-ID: <25aff929-bc0a-4f55-89b0-e0f63965257c@kernel-space.org>
-Date: Fri, 11 Dec 2026 18:34:59 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DS17dogS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D36451F01563;
+	Fri, 11 Dec 2026 17:42:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797010947;
+	bh=A1AvzgvoPIL31cHNtwlTQ6GvdITIi4nYGcMtwp9BOKQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DS17dogSd34XXXcuff/Gt+tui1ubOMj7qBBNSb3v+yYyJeQ1hgrNCuy+RpaRZ8ZoT
+	 ApJSMOiduibK4ygGgSE5Bm8QSOP5t0PArrzcYVhTbIF+vainmAvfyo+6p77FuB0ZAi
+	 Xb7KBoYuOF3NBcofacpw+SLosJeh4t9zxFrA4542kTEDX0pblY6NWEC7UXV5vVTGeW
+	 wAU6DIsUwStQfYWp5Wj1YvBZs7aC7uG7jrHlokW39O9dHGqsdaRZW2LIxqtzO7ynee
+	 ev6fKWfh76Qo/+YfNCS315T4JPbLuX/pbX/hetQofVVRye0BISPYqA5ZVKV7D+rUOr
+	 Q0v2aHGNpEsiA==
+Date: Fri, 11 Dec 2026 17:42:25 +0000
+From: Harry Yoo <harry@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: kernel-team@meta.com, Sang-Heon Jeon <ekffu200098@gmail.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Michal Hocko <mhocko@suse.com>, Danilo Krummrich <dakr@kernel.org>, linux-mm@kvack.org
+Subject: Re: [PATCH v2] mm/slub: copy only the requested size in kvrealloc()
+Message-ID: <axwywTIDfWqBZ7cy@thinkstation>
+References: <20261211-krealloc-fix-v2-1-5529228a262c@kernel.org>
+ <sashiko-outbox-264122@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -57,54 +60,87 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dmaengine: edma: update email address
-To: Frank Li <Frank.li@oss.nxp.com>, sashiko-reviews@lists.linux.dev
-Cc: imx@lists.linux.dev, dmaengine@vger.kernel.org, vkoul@kernel.org,
- Frank.Li@kernel.org
-References: <20261211-master-v1-1-b489f1181e50@kernel-space.org>
- <sashiko-outbox-264106@kernel.org> <axwzAyJX9DKr1XqL@SMW015318>
-Content-Language: en-US, it
-From: Angelo Dureghello <angelo@kernel-space.org>
-In-Reply-To: <axwzAyJX9DKr1XqL@SMW015318>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-264122@kernel.org>
 
-Hi,
-
-On 12/11/26 18:29, Frank Li wrote:
-> On Fri, Dec 11, 2026 at 05:22:29PM +0000, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 1 potential
->> issue to consider:
->> - [Low] dmaengine: edma: original copyright years erased and replaced
->>   with 2026
->> --
->>
->> commit c95857822a20b52636e82a938703c03574cd9470
->> Author: Angelo Dureghello <angelo@kernel-space.org>
->>
->> dmaengine: edma: update email address
->>
->> This commit updates the company name, email address, and copyright year in
->> the file headers of the Freescale/ColdFire eDMA drivers.
->>
->>> diff --git a/drivers/dma/fsl-edma-common.c b/drivers/dma/fsl-edma-common.c
->>> index 513b0f4e5be21..afc330e1561f0 100644
->>> --- a/drivers/dma/fsl-edma-common.c
->>> +++ b/drivers/dma/fsl-edma-common.c
->>> @@ -1,7 +1,7 @@
->>>  // SPDX-License-Identifier: GPL-2.0+
->>>  //
->>>  // Copyright (c) 2013-2014 Freescale Semiconductor, Inc
->>> -// Copyright (c) 2017 Sysam, Angelo Dureghello  <angelo@sysam.it>
->>> +// Copyright (c) 2026 kernelspace, Angelo Dureghello <angelo@kernel-space.org>
+On Fri, Dec 11, 2026 at 05:28:14PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] mm: kvrealloc_node_align_noprof() drops kasan_check_byte() on
+>   fallback path
+> --
 > 
-> Suppose needn't update years. Do you change big part of code after 2017?
+> commit 2a320e25555f1a5a94d9c8f6e4c6ad16b610d9a8
+> Author: Sang-Heon Jeon <ekffu200098@gmail.com>
 > 
+> mm/slub: copy only the requested size in kvrealloc()
+> 
+> This commit changes kvrealloc_node_align_noprof() to determine the old
+> allocation size with page_size() or get_orig_size() instead of ksize()
+> when falling back to __kvmalloc_node_noprof(), so only the originally
+> requested bytes are copied.
+> 
+> > diff --git a/mm/slub.c b/mm/slub.c
+> > index d4a5985e8356d..e27a3f00a2951 100644
+> > --- a/mm/slub.c
+> > +++ b/mm/slub.c
+> > @@ -7249,10 +7249,19 @@ void *kvrealloc_node_align_noprof(const void *p, DECL_TOKEN_PARAMS(size, token),
+> >  		if (!n)
+> >  			return NULL;
+> >  
+> > -		if (p) {
+> > +		if (!ZERO_OR_NULL_PTR(p)) {
+> > +			struct page *page = virt_to_page(p);
+> > +			struct slab *slab = virt_to_slab(p);
+> > +			size_t old_size;
+> > +
+> > +			if (!slab)
+> > +				old_size = page_size(page);
+> > +			else
+> > +				old_size = get_orig_size(slab->slab_cache, (void *)p);
+> > +
+> >  			/* We already know that `p` is not a vmalloc address. */
+> >  			kasan_disable_current();
+> > -			memcpy(n, kasan_reset_tag(p), min(size, ksize(p)));
+> > +			memcpy(n, kasan_reset_tag(p), min(size, old_size));
+> >  			kasan_enable_current();
+> >  
+> >  			kfree(p);
+> 
+> [Severity: Low]
+> Does replacing ksize(p) here drop the kasan_check_byte(p) guard on the
+> fallback path?
 
-no, i roll back years so on a v2.
+Yes.
 
-> Frank
+> When CONFIG_KASAN is enabled and a freed or invalid pointer p is passed to
+> kvrealloc(), __do_krealloc() fails kasan_check_byte(p) and returns NULL.
 
--- Angelo
+Yes, krealloc does this and kvrealloc doesn't.
 
+> kvrealloc_node_align_noprof() treats that NULL as an allocation failure
+> and falls through to __kvmalloc_node_noprof().
+
+Good point.
+
+> Previously, ksize(p) checked kasan_check_byte(p) before reading page or
+> slab metadata and returned 0, so memcpy() copied nothing.  Without it,
+> this path reads stale metadata and, under kasan_disable_current() and
+> kasan_reset_tag(p), copies freed or reallocated memory into n.
+
+I don't think it's particularly useful to address in this patch as it
+requires KASAN and e.g. double free to reach this. And not copying
+anything in kvrealloc is not going to be fine anyway.
+
+So I think it's fine.
+
+> Checking kasan_check_byte(p) and returning NULL before falling back to
+> __kvmalloc_node_noprof() when !ZERO_OR_NULL_PTR(p) and size is non-zero
+> would keep KASAN use-after-free containment aligned with krealloc().
+
+I believe Sang-Heon is looking into follow-up on this.
+
+-- 
+Cheers,
+Harry / Hyeonggon
