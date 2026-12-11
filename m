@@ -1,54 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996611;
-	b=aXd8G88LwPfZs37CXDMUhMXOxth8h0iXiQdW2Jrcs+i6V5EyWaZ6YyLqlmfzUVZZuSHk
-	 9mn9jnzMUh5PvaGxh/kdRjcSLSsnsoetLQNIYYOX66nhxMxKasV9EJtpKe03LCpP96fj5
-	 22wuLBb7PmLjUVP0YOQ0EsrMXVnwzHSmeIWM+UtElh8ESZggV1gaYihzlWckq7tKtJ85l
-	 iQSlV1+CgPK+BOBYUWNlupXRBBGtMdkqR7FRp2+5pI1169UbjNfmOSKDx47IoOjunDZzl
-	 TvSp2dPW0Ru8f43RU9fwoP7matgw8LrqDSG+w+fkBOQEhx+dyupcPP5ztUSfSMNt0aQ==
+	t=1796996950;
+	b=UQAq6QayG6wbsLg8eIDesDAkFw1mdt8EOXYea3FcC8ey7NM4x1uxR012Za3Mg2HIYjIu
+	 AT0PiGvuUJjOXmcSrJJXbPVmwq6DvnqEv5wsehaMarrXT+QR1rrJ4NC7U+ITzLg4KzH7s
+	 DkXgg36eXt+pkefsJOA5RiGhylyCI7ZRwFDkHHQJ7wzmhrqcqIiYDbaf2h+RuCnVsxNFw
+	 4avrWPC9xRDztBb8E4ku9gpxYtGDKHHKJYX7Ko3U2k7kS625J1IqvamjtV3bCuqmkwhiw
+	 90XNWPUOnNLtb4hCoU+pe0ExRh/3hyi0cB4s6NhOF9I06TMgejavATkZl7wSmmi3PXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996611;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=d3Lp339xGUKiUgkMAnA6h/LaXCfzMMoAt3ITs8PoYTc=;
-	b=cvk9JVwDTEhdWqfLCPRTBnZfOpTIVOV0WiAMjPXoA8UIwzbhcpsGUMmICudiDQ227ilH
-	 eoqj1LhfuzbKAddpvSc4U1C4ogM5iVoYrZFpePqHpH1dPppJDgkz1//r0Bz3zLaFM3RZK
-	 rjs3O2ZUkwi0N9WqcsB2ap8LFxc9GeLVHSf+bk7YVK8+Vi2kCrrkSr/52ATzF+pnWTJB6
-	 cn2Dza4fXKKhhSiSvPRelCJ6uglyLM+9Bv/CMesxpo06QaN3jEo6n1sooVmlaCYRTcfBK
-	 qtdAtTyUNm9UA+p2m0Syw71nj68gs65NwsWCq9+q59zaEE+fRM6CJQIk8sEOkqNXD4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996950;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:Date:Message-Id:
+	 To:Cc:In-Reply-To:References:X-Mailer;
+	bh=Cmch//Mir/h/Si6gPZrWsquSHLQ2E9bsWSrdxdEbX1E=;
+	b=4nfVzpL0y8nmCTI4RKeb4z/wmUnih8bAJ5p1ZkMWBtexnC29SQBqES1WrEmVJ7uykJRy
+	 +6/CGZyZD8FngU35nHz+v0WZAMvBUQAEWBNo70sZzREGjC06TUDu8QsDXS9Tw783hwcDs
+	 1+3c/974bTXi/JOmumgd+XKnm00pswGl0Ywn1ZMa70KUz6Hed/c9nSGqlo+N4GH2aI8hR
+	 mQuVuh3AVIrsG9FPsYNgCQxIU6ivPzPXOpiv00haRqsx1I/sL8M5vEo+TF2lIHGunUoAu
+	 fARGgnRziuxpBLCK1pd1Fyaa/AoNJdRtI5nsPC/yTk2i0nKIJ+/Ke+9zOJjMjEKNL+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZssZi3B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uf7lyWFY;
+	arc=none smtp.remote-ip=74.125.227.132
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD20606A329
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 13:43:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F3DB606A329
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 13:49:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F3DB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZssZi3B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BE0E1F00A06
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 13:43:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796996611;
-	bh=d3Lp339xGUKiUgkMAnA6h/LaXCfzMMoAt3ITs8PoYTc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=NZssZi3BSAOtakGcKLMm4yCuu+nmrBYB5XhJWfWCv/FmnBE0xkq71PRomdWO0jG8x
-	 sOxYwlMG40n/MwZ30N0ybUPSgBhFaedyD7/OU87gXzzewC9zyiZsomqnaoJAzOIxji
-	 8M6acOYIgWzWKJzABbXIlqTQRMx/7XOlV+0UlkV3Q4IqO0s0lWe5sttf5Jd84MipJQ
-	 U7JJ7QzE0J4iuAfP1LE8t6g7dRjz5beCUXtGZ8Ch/AhHb2Wo7zR8Ic0jVcqG3n3Dnj
-	 LJBENB66ncWCTWEQkiq8zrGsuZupO5UAYfZU6bAQOUwQHEdXLUzi7ch5ZrfGI9HKvp
-	 f+0jK5pScGFSA==
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3afdc36f3abso8277391fa.0
-        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 05:43:30 -0800 (PST)
-X-Gm-Message-State: AB4q+uGdPyuglmGnjjBYQv9xpPgotlkWohMNSw8ADHB+0i6ArLTHoBe+
-	Znb/n2C3WgWnpxhs/an8lUyHOHJecXO4U22iH08OixtF9N9uvTFiWyukYUD9Z1l+QDLW7etQZjq
-	c3RV+WpgtfFZHc8Q5rI0YkewH2BMgA38=
-X-Received: by 2002:a05:6512:3f10:b0:5c3:3b88:33bb with SMTP id
- 2adb3069b0e04-5c505462068mr641057e87.4.1796996609747; Fri, 11 Dec 2026
- 05:43:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uf7lyWFY
+Received: by mail-pj2-f4.google.com with SMTP id 98e67ed59e1d1-3b426133d98so269102a91.1
+        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 05:49:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796996949; x=1797601749; darn=lists.linux.dev;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Cmch//Mir/h/Si6gPZrWsquSHLQ2E9bsWSrdxdEbX1E=;
+        b=Uf7lyWFYwHqj8QqMjLkp9aYWY6fRPKsXGsSHjzO+K0Vdbh/elgPgCIECOBYV8hoHJ9
+         A9CLbcWJ7hu/JQTTqmcYl9fohGA1rYVAdvXvKySNQb04Mx1qQJE2nO6C5mLcMNT3673l
+         MbO9D041g/+fdQ83j4SitxBfhcoUa6azU1C20mAXTPBQ5O8kCHBtYB1bRf49IT7/EzG/
+         kT2RGLO0doPcFusZA0r6P3fxfzZcWMoDONHou6TYyFBY2zcLvLzPJSL5xroDs5Exczav
+         h5UFhyuA9ijprg4JB5gbGiBcmzHhCks2uRHYN8MjT8N5ogvHE/Y0riqcxI4poYy7idjn
+         pe0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796996949; x=1797601749;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Cmch//Mir/h/Si6gPZrWsquSHLQ2E9bsWSrdxdEbX1E=;
+        b=XJd7kCHfOWKMHm6vldL4UJcjwk4kOLS3RAugzFcIodrg+Fa0zsLY7VdxbsoXmZZTRJ
+         GxSxpSUW1QPSt56FL2qcbLPXqIim8cuzfXry4GuUnr17bFkMH5TLViNES5hyh0fZ4Gu1
+         pEYBLfgXsJiua3NSpqaAC7xY7g2kcdPg8obHA4Nw+dsv//PqW0BH9z3DeiHntGeZUz+C
+         lQFkRlc3g2sE8VAtnJZIRTkimW2/AmuDKOamurTBk6CfQ9N1FgEt4r3/5X0gGrfmuu4x
+         nTbUUe49hipA4hogDVcTXFVc4rKXQR91b2nuI0b5xuJf4mlqjGkAof0/41O7ivy2KMeh
+         0Www==
+X-Gm-Message-State: AB4q+uHfr2EXDKeLLxsPmyPazTdu7fn7tzOZhm3QrT/j+yi9ob5XJMIG
+	1g0ASuGQ+yOr7fQo5HNVWrqG/t3Q0lHEHMy/6pY4CWMClinPVXQ6QR4S+4rnKp73arlu0Q==
+X-Gm-Gg: AZFdTZciDqzz/1doWJLsfihCyiJAjzdxysIKSKKX+8r0hcuwjgvpewNpW5agTc6dp4Q
+	AwewjXOTWVsAMqkM1wU2TZYM25YFqcZ1IgvT6MV52hXh0NUqXdwc1fK7cA6NcJSQc1QF3hf7Q5f
+	E8wSMB2q+emv6imMsM9e+mmN4Xqh12KnEPXtn8I4HIZRtGxuxXJp6NRYs0OUCjFLhwtV+eGxH4d
+	wSaJ12g4se/k9aU/R2GWRgcQNf8rIDrvuUXLjRximXCR8GtbZd6DMkhlnDyQjfwEqx8XTmBGmLs
+	X6C2gyQYfvm1AhKaMy4VaNxLTdLTXV0nj8FE4vo1b7AhlULn7duFw2m+OROd9M41aXF7VVSAOy3
+	Vbi8J5HyT1Cx9g600YpLzeIIAL+c9l1fc1mtyOvfFJrQ0fLWA1nmEpkaLKpD8fCi26iHHygdP72
+	5c6WSj0wmvmBlZe5+kQ+X6hWnpbitvrOktWeMPnpXmjpo4cAptOxUuHUsmfBtpKi13ehrul20f+
+	Ak9lQhtbEjPkja+asbEU+bJ9QVL0aGPszy05DLpkDfoknPnrWHuDrsATqWVH9plwCUfXTxNHXUC
+	nGi5C/+siy8qYwt7AbX5rWYfQ2+0DQkprVI0x5mqrFw+8fAotZZ02KlrN518eSWxGvzHIXzuuI2
+	l6ZhQb8Eryi2jl93DXsuXIgEeNRJFKb5C1k6aU7bH0jT3UeYMfmADd3Ou8H7vQw==
+X-Received: by 2002:a17:90b:2f07:b0:3b8:b7c8:a867 with SMTP id 98e67ed59e1d1-3b8ba8350dbmr2632543a91.35.1796996949323;
+        Fri, 11 Dec 2026 05:49:09 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4d577csm3837636a91.9.2026.12.11.05.49.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 05:49:08 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,57 +88,30 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205165253.4264-1-25031212351@stu.xidian.edu.cn>
- <sashiko-outbox-251752@kernel.org> <irx4ye4pabhmrqzmmaxoxugndrhpwnasc3zzjh2kvq567h5evb@ikhp25gr6vow>
-In-Reply-To: <irx4ye4pabhmrqzmmaxoxugndrhpwnasc3zzjh2kvq567h5evb@ikhp25gr6vow>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 14:43:16 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=MyyecUGziGZ-Lm+pEb1TdQsbnE8qvpnM_hm4mFL_6Wg@mail.gmail.com>
-X-Gm-Features: Aa3M54pe_1hmZ-r1U780jJ0jOThiBbQvlbaI8zHFEWxTbh54G7iClHVc4clbrOY
-Message-ID: <CAD++jL=MyyecUGziGZ-Lm+pEb1TdQsbnE8qvpnM_hm4mFL_6Wg@mail.gmail.com>
-Subject: Re: [PATCH] gpio: viperboard: implement .get_direction()
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, 
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>, linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 2/5] mm/damon/core: fix 32-bit overflow in intervals
+ score
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Fri, 11 Dec 2026 20:51:46 +1100
+Message-Id: <179698270693.6.13241478464934983537.b4-reply@b4>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, 
+ Enze Li <enze.li@linux.dev>, linux-mm@kvack.org, liujinlong176@163.com, 
+ liujinlong <liujinlong@kylinos.cn>, SeongJae Park <sj@kernel.org>
+In-Reply-To: <sashiko-outbox-262520@kernel.org>
+References: <20261211030914.2026084-1-liujinlong176@163.com>
+ <20261211030914.2026084-3-liujinlong176@163.com>
+ <sashiko-outbox-262520@kernel.org>
+X-Mailer: b4 0.16.0
 
-On Thu, Dec 10, 2026 at 10:30=E2=80=AFAM Bartosz Golaszewski <brgl@kernel.o=
-rg> wrote:
-> On Sat, Dec 05, 2026 at 05:03:49PM +0000, sashiko-bot@kernel.org wrote:
+On Fri, 11 Dec 2026 03:32:19 +0000 sashiko-bot@kernel.org wrote:
 
-> > [Severity: Medium]
-> > Should the WARN_ON(!gc->get_direction) regression be fixed in gpiolib
-> > instead of working around it in gpio-viperboard alone?
-> >
-> > Commit 471e998c0e31 ("gpiolib: remove redundant callback check") remove=
-d
-> > the !guard.gc->get_direction check in gpiod_get_direction() before call=
-ing
-> > gpiochip_get_direction(), exposing its WARN_ON(!gc->get_direction) to
-> > normal callers such as sysfs direction_show().
-> >
-> > Because get_direction is optional, every other GPIO driver without it (=
-for
-> > example gpio-da9052 and gpio-vx855) still hits the warning.  Returning
-> > -EOPNOTSUPP without WARN_ON in gpiochip_get_direction() fixes the core =
-bug,
-> > leaving this patch standalone without the Fixes: or Cc: stable trailers=
-.
-> >
->
-> Sigh... Maybe it's time to accept the idea of reverting 471e998c0e31
-> after all as it seems it's not possible to reliably provide
-> .get_direction() for everyone. :(
+> Splitting quotient and remainder with div64_u64_rem()
 
-I think in theory everyone should either implement it if they can
-determine it from hardware, or just return what is indicated by
-test_bit(GPIOD_FLAG_IS_OUT, &flags).
+Agreed. Note that max_access_events * goal_bp above can overflow too,
+e.g. 4 TiB with aggr_samples = 1000 and goal_bp = 5000, so it may be
+worth handling that as well while fixing this.
 
-The one valid case I can think of where the driver actually cannot
-return this is if the hardware has write-only direction registers.
-Even hardware which is input-only or output-only can return
-a constant.
-
-Yours,
-Linus Walleij
+Thanks,
+Aveline Noir
