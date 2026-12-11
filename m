@@ -1,66 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004561;
-	b=HHRCVfWaPgQdq1UHG2IStEe81Ecu55Br22f1IyRJ+BjIbi/iMIvOa/aH8ukLbyRe04Ms
-	 JhR0vTdwjLS2tHdlitt9VjZnpSRMPiwp9Ys9A06KHeo/97kM3lENcxDlocs0lwqYcZK+c
-	 Pp5AHVOza+iuK4b6UUJfNVK2DrdYFZlN/37d6XMT3n2xFTL4y8bNVuYm0YfY/e8uDnI2N
-	 O2owlzWjB4YLqe+8T5kJYgIf1sGmgoRO43Y/vbk5m/uJ6rLwASxYBN1m2CjtsNFCHd2fq
-	 O8aoAaHbeSDrnBaz97D/PySN7Dp4UbycsWXP4E/J7jasXB4o061iqUhcRexmuMObKLA==
+	t=1797005172;
+	b=OF3qYKH43F6vpnjQMJPMinKW6GQ1cmciPWQfp8QTsFj3u2tNaZ/YRQGyZeoPr3gIOa19
+	 1aKyx6oWxiEkgRN11hF5jBTD10AcNiRKG+SFBy/+v8/k9fcv1epw3kZA7+HRDVLpGbEXK
+	 S9cZNhKAb3ufweypZv1dz/GDYFS3yh/0aZUfHMnC0/CL+2KfkjfbSV2Uy5oc7iH6SYF/j
+	 yLzoMHrju8qi5Dk7JO6KAV2cOwEjhtEuh3oLL609CLTACTSj2iXiAfYDPcOLk/gyjK+pk
+	 Zxa9PZL8Vd1W3I6CVetLh7cd+kTeY1AVFRFWTTaEsBvKlt2f+zK6s7vB1Uyv9dITzng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004561;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=OcYS4j/m97PjT4OyhVqJWJulUpJyrcqO9QopD/6Uw9Q=;
-	b=v/mhXLIles1r3cqsCS5DXoIqWZ+Dmj//MSQt+R0gt1VETCqe0qCzpqXMfceumg49ZsJr
-	 CF/u2sA7VvkoFUL7JTbhh6anw4vUdyihol9CVACmGOLDhWLa4lPeATKqZuco4s6uaQTQV
-	 eV8kUTD6hPeqzZjULUI8Go/F1C8HAgRGnZWq8m1Q1qmX9HFbxjzA451p1Xz3u9URbHeDQ
-	 CRP1x2nrgBMBlL1sd2DcwuSV66kaRIHutQfBf1xdtvItM6QmClRiNlLzLl769WL/zm3kv
-	 T8jhGnCnhCAR9UhDd931ZEcg34m9HYPfMmyJCbGxSnY5Jt47SdpJUFl1tS3ck7oXolw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005172;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=U2tWnOgehxTlDlkoy4BDPGUFQuJJ6btb1a/9nK0OlHs=;
+	b=Eg9NFFcvvQ2isGPoH/1KaGYWdfC/VjAjVNULgxN0PfNnDMRYytqZUxfIan4hxMs8O7f6
+	 lbe7FwztJyVtT2+TIJeywxTpJ5gZ49KPCrP2n104yZzDdB4KuvqNmwbQgxnbNNqckHJsG
+	 Re5yDCNmna5YvnjytI26/qi6R8r+lFeTrM/IKjp/NnNPvl5int3IJ3esUS8CIwOmfeJfm
+	 JWecWyClHPx7+LnVa5k5jdldsN0JG8WfVBUAYw5KjEF5i4hsz3GlKLI76BS/q1RzJ2gVX
+	 1iIDPo2Xlo6diwfpDJYpJ8BlL0i5AtcZT+s9VcTnOmmgSXXOe+i3pXnPeJ59s8PFrPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqWnefEf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=msF97+iF;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7EA6606A31D;
-	Fri, 11 Dec 2026 15:56:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC402606A697
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 16:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC402606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqWnefEf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59FF31F01564;
-	Fri, 11 Dec 2026 15:56:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797004561;
-	bh=OcYS4j/m97PjT4OyhVqJWJulUpJyrcqO9QopD/6Uw9Q=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=MqWnefEfelfwcBdY2VQLENqx5HBVvMd0gEtGBczBkaShmxUlhXc1ZjjYP1lIn/9Hj
-	 4pVv9YgjfF6etm7suI5WM98w7JcvCGbOjJLz+PplZDth21Vu5Wrl0mqOzCanO6j4WJ
-	 ITI39HeyVvrv8+PxxNlG4GH1p2gYh2NZX1IiQPIt1SIq03qI4eq+tDtbSzasOGC6AP
-	 C6z1x5MJvUFw7ImSSDbc9Wb1iihmurpPxICFoqU95b8Ig0WjfaAJwkcxOulxsFlwxW
-	 9aO52mKbIyl0xacswSaQ1HRgIm31tnrITCmxIcoN+woTkZd7wFZMG9dIg22flUQH27
-	 Z6KA1s66E1Wdg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xc2yU-0000000ACMt-3pXj;
-	Fri, 11 Dec 2026 15:55:58 +0000
-Date: Fri, 11 Dec 2026 15:55:58 +0000
-Message-ID: <86o6arvmk1.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	"Oliver Upton" <oupton@kernel.org>
-Subject: Re: [PATCH] KVM: arm64: selftests: Don't test invalid values for NV's view of ID_AA64DFR0_EL1.DoubleLock
-In-Reply-To: <sashiko-outbox-263514@kernel.org>
-References: <20261211131212.2774048-1-maz@kernel.org>
-	<sashiko-outbox-263514@kernel.org>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=msF97+iF
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55ca0025c1so213189866b.0
+        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 08:06:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797005164; x=1797609964; darn=lists.linux.dev;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=U2tWnOgehxTlDlkoy4BDPGUFQuJJ6btb1a/9nK0OlHs=;
+        b=msF97+iF7cyjcu0hXUWmy5TwvRCp3Z6CjNUshIu925De5+9Ze1YJAqnjWv0zSDcNnJ
+         CVhptC26ICLBwGn8eBD44esAKZ2urHUIk/679sQZV5rljbX3lmnmMCEkjg1AMm0GMLyi
+         OmmUic/BFe/NSvQ8kdg8urszNSUnpx3W74DyqXGI5nToOg7080g9CrfgNcIQnsWXZT64
+         h4gGObiwBXjKUZvTjkY+MM5VH8novJtZsMfRjR7CAOWJrIAMcVPGSrO7fHT2/TD5Bm9P
+         QktmHIIjW2p6c+l3vgO9ouyWymKynV72QewU6wPnSvPwS+FlqCs1Vz5wpaK4k59LCF4N
+         Oi8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797005164; x=1797609964;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U2tWnOgehxTlDlkoy4BDPGUFQuJJ6btb1a/9nK0OlHs=;
+        b=hpd6K8yNhjpi5lOVEU9AM9jz8oQ9vxkY4b25/W/orksi09zUjFcR4K1CkJuKTv0Zsf
+         y9xfRFaQw/6t8eq+1y/MtlYMtW9L/gMowWav5snBxeedixHOOiQFRA4VcmZ8n0AnCOCk
+         Xcp5oXlpufSMOTLUwKtw5teV/At3kLYugmIqMHH4MN8ZjTQxU7uGkffBeFmaX+7iN0Z1
+         NO4XTNhoUOHhoztnCcLqQVzT5OGXNiPEq5f8Wjr/DfL8qOeHb9AUvT6EA2XPMb+wXfL3
+         CeXSM7gu1iUwzpYaXIm03sSC9YMWtlDt3PfvyHfLtc41PvFe1p6eK7eSJIdCK8kJvVxI
+         cUbA==
+X-Gm-Message-State: AB4q+uE/isCXtw1zuW3nCcGRutnjYQmNBg9gZkkVZJITJvjwBlrWrRM1
+	0VR4zXeCuRZb7bntW1MHyGkAIC48uQNWXiUm491B2AMd2XyKNT4sPbZ2IPARZnKkLcZLJq5/Bt3
+	I8j0f
+X-Gm-Gg: AZFdTZfxsyupH29mk93xA6Why6zVtYXZsFninFh2lLiNUvNGVBTXPk2NdOk4IphkQbf
+	1CoYVATIZkZRMMVwKbVVMLDZZ3tUDfv7vIU3xxOZOH0yksjfTbPCaAaKjK8dX/eljT/ZqO4Z6oX
+	Syje7YqCxKPdm1fQgtPQqCTDND1VRDj9u17w7pbjAporeTgCMIB1tIdbSfVAXuWivzGtrae+OVg
+	e5PHca5IPcISonNF3VpiZjkW0t6F1Nu8y72Y4Vk2sjYYSi/IUHXAQj2k4PJq/U7QFHHN7+rRiW5
+	QU9s0mZHwmHB0mhK9Fysp+k+JVljOCz9wB5PjJW+4RuELQSaE8Pa6iRsw3P680h5MnoWDWlTP5T
+	f+Z1IvmF+dHUI2p6eg5zFLpBmobL0N9xYK7eSe6lUMxifJsNVs8wA7xkZ5wpvadcJOvgtQH8uJc
+	abvtEWStcMDnkWpgeS0lAD69jyR/WIkK2lOxlrL8UEu/twpucD8vSAOUXztXIRvKwTCjcB9Xe9L
+	q7Dvd07V+7i0hcyba93/p7hSECaAa2cqG0cY28tQUJ/mqELEPjspos7Qy1Wf2D5T1smVjTHOkm8
+	9ZS5yu0G7Q9xdc/XrLRitxwLcMQhv37P1eamsfDgPZIBhrNK
+X-Received: by 2002:a17:907:db03:b0:c50:79a1:2a9f with SMTP id a640c23a62f3a-c55d11f18a0mr226047466b.38.1797005164253;
+        Fri, 11 Dec 2026 08:06:04 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3496sm6045631f8f.18.2026.12.11.08.06.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:06:03 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -69,96 +88,96 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev, kvm@vger.kernel.org, oupton@kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH RFT v4 02/14] clk: divider: Add
+ CLK_DIVIDER_INVALID_ZERO flag
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Jian Hu <jian.hu@amlogic.com>, linux-clk@vger.kernel.org, 
+ linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
+ robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, 
+ Jerome Brunet <jbrunet@baylibre.com>
+In-Reply-To: <sashiko-outbox-260948@kernel.org>
+References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
+ <20261210-meson_refactor_n-v4-2-c9c808b4a7ad@amlogic.com>
+ <sashiko-outbox-260948@kernel.org>
+Date: Fri, 11 Dec 2026 17:06:02 +0100
+Message-Id: <179700516262.4130260.2312329649953194583.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2436; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=tOa3oVuwdiBkydvmVBXcp8sZarOgKSQfDb06nCFFHv8=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNky8lnOt/8orjYTz5suZFH3U3NJ8g+3ssmrP/NNdmF3v
+ P9P+rh4RykLgxgXg6yYIksNd7X4O0mtL7Om69yGmcPKBDKEgYtTACbyW5KR4WF1RftkOZkggReG
+ 7BkrmyKLvl28dNn2yE3tKdNta3QsbjMyPOqeIdl1LmRfkd5RxkW1ITnvv141lX7ZYCrWt7Sh6u5
+ SDgA=
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-On Fri, 11 Dec 2026 13:30:17 +0000,
-sashiko-bot@kernel.org wrote:
-> 
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] selftests/kvm: guest_code() still asserts dropped
->   SYS_ID_DFR0_EL1 on EL2 VMs
-> - [Low] selftests/kvm: missing Fixes trailer for NV set_id_regs bug fix
+On 2026-12-10 11:50:48+00:00, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] clk: divider: divide-by-zero in divider_get_val() on zero
+>   recalc_rate
 > --
 > 
-> commit bb7fbc4758d3eb6ba16f4c983f127b017e9f12a1
-> Author: Marc Zyngier <maz@kernel.org>
+> commit 24f67a187b3a43bff680836b43f4d947d5b64bf8
+> Author: Jian Hu <jian.hu@amlogic.com>
 > 
-> > KVM: arm64: selftests: Don't test invalid values for NV's view of ID_AA64DFR0_EL1.DoubleLock
-> >
-> > Since 49da9872a6a6f ("KVM: arm64: nv: Don't erroneously claim
-> > FEAT_DoubleLock for NV VMs"), we accept userspace claiming that
-> > FEAT_DoubleLock is implemented even if we don't support it with NV
-> > (and blindly ignore the invalid value write).
-> >
-> > As a result, set_id_regs fails at the very first hurdle, once more
-> > proving that *nobody* runs these tests for real.
-> >
-> > Nonetheless, and in anticipation of even more brokenness, let's
-> > create differenciated check-lists for EL1 and EL2, and exclude
-> > ID_AA64DFR0_EL1.DoubleLock from the EL2 list.
-> >
-> > Similarly, ID_DFR0_EL1 is dropped from the EL2 testing, as we are
-> > not in the parallel universe where AArch32 and NV actually coexist.
-> >
-> > Signed-off-by: Marc Zyngier <maz@kernel.org>
+> clk: divider: Add CLK_DIVIDER_INVALID_ZERO flag
 > 
-> [Severity: Low]
-> This fixes a set_id_regs failure under nested virtualization.  Should this
-> include:
+> This commit adds the CLK_DIVIDER_INVALID_ZERO flag so divider clocks where
+> a zero divisor is invalid return 0 from divider_recalc_rate() and -EINVAL
+> from divider_ro_determine_rate().
 > 
->   Fixes: 49da9872a6a6 ("KVM: arm64: nv: Don't erroneously claim FEAT_DoubleLock for NV VMs")
->   Fixes: 2de21fb62387 ("KVM: arm64: selftests: Enable EL2 by default")
-
-No. selftests don't matter at all.
-
->
-> > diff --git a/tools/testing/selftests/kvm/arm64/set_id_regs.c b/tools/testing/selftests/kvm/arm64/set_id_regs.c
-> > index 1d2cc25cb3f4c..2d153c8e251ed 100644
-> > --- a/tools/testing/selftests/kvm/arm64/set_id_regs.c
-> > +++ b/tools/testing/selftests/kvm/arm64/set_id_regs.c
-> 
-> [ ... ]
-> 
-> > @@ -248,6 +259,24 @@ static struct test_feature_reg test_regs[] = {
-> >  	TEST_REG(SYS_ID_AA64ZFR0_EL1, ftr_id_aa64zfr0_el1),
-> >  };
+> > diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
+> > index 731eb00f7bede..cc9f5cc67d4d3 100644
+> > --- a/drivers/clk/clk-divider.c
+> > +++ b/drivers/clk/clk-divider.c
+> > @@ -152,6 +152,9 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, unsigned long parent_rate,
 > >  
-> > +static struct test_feature_reg test_regs_el2[] = {
-> > +	TEST_REG(SYS_ID_AA64DFR0_EL1, ftr_id_aa64dfr0_el1_nv),
-> > +	TEST_REG(SYS_ID_AA64ISAR0_EL1, ftr_id_aa64isar0_el1),
-> > +	TEST_REG(SYS_ID_AA64ISAR1_EL1, ftr_id_aa64isar1_el1),
-> > +	TEST_REG(SYS_ID_AA64ISAR2_EL1, ftr_id_aa64isar2_el1),
-> > +	TEST_REG(SYS_ID_AA64ISAR3_EL1, ftr_id_aa64isar3_el1),
-> > +	TEST_REG(SYS_ID_AA64PFR0_EL1, ftr_id_aa64pfr0_el1),
-> > +	TEST_REG(SYS_ID_AA64PFR1_EL1, ftr_id_aa64pfr1_el1),
-> > +	TEST_REG(SYS_ID_AA64MMFR0_EL1, ftr_id_aa64mmfr0_el1),
-> > +	TEST_REG(SYS_ID_AA64MMFR1_EL1, ftr_id_aa64mmfr1_el1),
-> > +	TEST_REG(SYS_ID_AA64MMFR2_EL1, ftr_id_aa64mmfr2_el1),
-> > +	TEST_REG(SYS_ID_AA64MMFR3_EL1, ftr_id_aa64mmfr3_el1),
-> > +	TEST_REG(SYS_ID_AA64ZFR0_EL1, ftr_id_aa64zfr0_el1),
-> > +};
+> >  	div = _get_div(table, val, flags, width);
+> >  	if (!div) {
+> > +		if (flags & CLK_DIVIDER_INVALID_ZERO)
+> > +			return 0;
 > > +
-> > +static struct test_feature_reg *test_regs;
-> > +static int nregs;
-> > +
-> >  #define GUEST_REG_SYNC(id) GUEST_SYNC_ARGS(0, id, read_sysreg_s(id), 0, 0);
-> >  
-> >  static void guest_code(void)
+> >  		WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
+> >  		     clk_hw_get_name(hw));
+> >  		return parent_rate;
 > 
-> [Severity: Medium]
-> Will dropping SYS_ID_DFR0_EL1 from test_regs_el2 cause test_guest_reg_read()
-> to fail on EL2 VMs?
+> [Severity: High]
+> Can returning 0 from divider_recalc_rate() trigger a divide-by-zero in
+> divider_get_val()?
+> 
+> When clk_set_rate() updates an ancestor while a writable divider with
+> CLK_DIVIDER_INVALID_ZERO (or a writable divider beneath it) has a zero
+> divisor, clk_calc_subtree() stores 0 in child->new_rate and
+> clk_change_rate() then calls core->ops->set_rate() with rate == 0.
+> 
+> clk_divider_set_rate() passes that 0 directly to divider_get_val(), which
+> does not guard against a zero rate:
+> 
+> drivers/clk/clk-divider.c:divider_get_val() {
+>     ...
+> 	div = DIV_ROUND_UP_ULL((u64)parent_rate, rate);
+> 
+> 	if (!_is_valid_div(table, div, flags))
+> 		return -EINVAL;
+>     ...
+> }
+> 
+> On architectures that trap on integer division by zero (or with
+> CONFIG_UBSAN_DIV_ZERO), this causes a kernel oops.  On arm64 without UBSAN
+> trapping, div evaluates to 0 and _is_valid_div() accepts it when table is
+> NULL and CLK_DIVIDER_POWER_OF_TWO is unset, corrupting the divider.
+> 
+> Returning -EINVAL from divider_get_val() when !rate (or !div) avoids both.
 
-They can't fail. There is no such thing as NV support for AArch32 at
-any EL.
+Yes I think this the proper way to deal with this. Make this a separate fix
 
-	M.
+Fixes: 9d9f78ed9af0 ("clk: basic clock hardware types")
 
 -- 
-Without deviation from the norm, progress is not possible.
+Jerome
+
