@@ -1,73 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990599;
-	b=uWsiAjlHwFdpbwk+lRtNdnEfURIi2+JiKZcRSF0DQYZcSKDZTwrCo60onqqw29+QjirP
-	 zKFfh1a06Ki6pkKWikhpSf95TSjbtXfY5XOiw/yLaikN66btTg0QD24RrTLcsfEpa41S6
-	 W3lIcblVaonip4Zc+DNFINg7SNZrEWb/7+82QCTTiLcb7FQhGcg3fASY23SqLBrl3Z+HR
-	 vF13BtkZ0wzonh1wHehUmSMMwQoYSdg+u2EXU77g/KUBxA1EUi9yBrM1082P6WTNKIWqh
-	 VMxrF1mv6uJ0pbTOvgzJkO1zGHhxMp7BwlI4KYTEO3vDJ0e1ajhOFYWYOu4xegNOz7A==
+	t=1796990979;
+	b=P552Ukfx+lXBu6glTvImnd5jkO2JIlM7runqniMgRN4dNXMdRHPAoF0v6gOYwTuEezoo
+	 VwyKyrMcKsy9ck1shk7dSa9DYVt1YNaXWS5ofsMid0ITDXKVZyEIDDh3VdhH7UTGWEmCg
+	 glBdI8Wk6JTVc6GuMZk/0g8e4khwS8L6VjGJQqGcZDr/1M2qeFR04Cu9tdvff2F0LGZOB
+	 PCG0/JYKqypRJGNL4zrRr8d9HNkFJIb2xLTMoKD5VaXp0xcaVrfkhPmCI//2AeUpR+IXe
+	 owdtgT8Dc0CyXXMugFeQe2UTC6ggyDRci4fHQViQaKghz5tIVY6sLKhNbXXlCFdSvag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990599;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=uNTDga+zuFwGVCUygX/ac0Z7M8nSPDVjqmdZAQrY6ZM=;
-	b=Yp68EHn35HrHGiHK+YDWLPX0Tkr0jX4nYjP/A1+mpotvQgqHbShfr4OGily8x7qkfyKL
-	 XVDWxdJoGCv1DWxu5J8D/+MQwUOzmH18qtKqwLNof2QnToTWi949W/P61/+W1mPrEtmm8
-	 6YWtJbGa80CKyuv0Ifch/22M/+eB1Bn0E00bdxmSPXtIkz1E2N6EkBlnDmmzzbFOVKT/I
-	 bTl7RYURa7L7IXJXuY9ubQafwvAc/VrWoSjvlnr44uPjy6AytGz3Ur6zdJcdwf5yi4kKb
-	 ny3tnTdrrenxz1gBIcNktKyaP2UoCan7M/xBIueAg9IhxauI/RWpHzhQUIG4A/ReZuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990979;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=VHmfWSGBZk+E9k3t12E3oWasWky1xCNxFVgJ3iEAU+o=;
+	b=NslV4me1OOp6/oSFLS59SMNmp/z3V9ZX6gmJnOC+rIRrafBa33jKyGo2ig8d26tyDguy
+	 kzf9ca3SxFBpORoMuLlTFZGXVTbH7QmvW4pGDac7XXZfudlznW6iCddGW6RfKEzy0h16I
+	 hUnNYcMJQoX+mu2zjFVTYMCSkiEe6a6/M89DQdZw7j2YPMLj74vQ4gnhsaG0EWDSbZk/o
+	 M1M7SlhyIbQiOlaB27wkCfiYC/TMltKUj6NMUZiWW3Hj/k1QnqExn1APB7nWuKW/dc9Hy
+	 QaPnaswu4WOs9Aep/PG4LUuEgdHaItwT15/m2lK7FHQ5Kd4eXwKPlvbXJ8ZPkEwp5Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2xi5Ubr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B06606A327
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 12:03:18 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="qe/5bfXj";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8912D606A329
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 12:09:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8912D606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2xi5Ubr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E25861F0093B;
-	Fri, 11 Dec 2026 12:03:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796990598;
-	bh=uNTDga+zuFwGVCUygX/ac0Z7M8nSPDVjqmdZAQrY6ZM=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=M2xi5Ubr2zWomuIbbIqDbX8Q8uAXR2VJWtMeMN2crE8uj6jz7McDEUpQL/F9V5a3/
-	 J6hROfp711YIU8COvqDr0XviuAoqr4tVjSZKkLJMZ4zmdgYEIfj88Owx9jspGCBp7g
-	 TMehXEabt7M48Oww6scjcDtG8i+PMtDUn2YN4S3XjfWVerYG79T2BtKcl9Tbb1xl3n
-	 X+Xi4nNcILIk7weh6NOXuPkbfalwRNMYaKGTr3YuHshpCgi8o1MNZo7oSJpI6/hhb/
-	 axmzmoH0HKxWhNQid8JXqYU+54a9NUuvnl6hZleZXABQcIdidSLsva81RX3nGZAeKv
-	 G9CKtQOPQUzhQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 35812198003A;
-	Fri, 11 Dec 2026 07:03:16 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 07:03:16 -0500
-X-ME-Sender: <xms:guYba1AaM6pUTwjeA7J5y4agE-8VaoM6Kc7My2k-E782JRVKkev8HQ>
-    <xme:guYba-XntN7Vk7njHMvDyI2gAi_RdJ5gRo6rq0LTMzCgGlAmU6KbiNgzUQ3MHRe_O
-    wT3fLVmNoYtmcYwqoCQhDbg58Xi-U5xFaINJGG0EdObSg1LWQz1yDnlnA>
-X-ME-Proxy-Cause: dmFkZTF0fqOLwLVITo65/U10GV6AjhM6fETOkFu1VpUahRKh4SjQrFHe1ik7h8Mi9r77Yf
-    r6V8QwNpIoNy6VAYhklzEqAW4Ypyq8KnBB4FsfEF0mU7xSo/PpnceyPW/SBTkKUtwR53qg
-    glAaD+1qlsfXpi28IfR/JGr6Gbf1XbSn2j5emZq3CPFJkxVGlSc837fgdvjyFozsxNBmqd
-    VCk7oso749CxCbq1CzGtc15Sc6UxZf4bDz/XH0/wEXlKFsIk024yTOU9VHU4SSsHb/Vj6j
-    v5ew13+uTvVzzRQrHEJfhuXEmlgwP/Y89SKxOchu1mzOIJzZ3wVruMCbRktHpC3vYx+pif
-    4WmaLf4+CzeuRcoCoMjXQLLAMiiWzanNG5lVzzR6mwE+GJlkyx+tktCfm6Wbu1kgLEpHpD
-    NFMPKWk872SXHykHzSKpIWO0oUqdL4UHmpMTxYjPkJbeDSa446xvucQ0/bB6ELlgfnDIJj
-    4UBKdnukVUBn5KcK2uSWrDJ2NfVzXccmVo4V3xq6MnjKaFX0CHjHXGPvGM/jQVRjcxdTO9
-    gbH5LxoblCJ3Bvn+EvYH85+Ig2oJoMJ2UJBjcKpUo19xA05iGi9czy0sZwU70OB1vDkvRj
-    IHr/3CyePcyl6ejrZP9OW28C1DYgWa0Hcy/DFdmi2mCMd+fZs1uGVea1sBwA
-X-ME-Proxy: <xmx:hOYba-1Kh0f8IwUjnvsfKIK-naZFLHbeLg6j5TdusVVjNugv_Yqcow>
-    <xmx:hOYba0wW2ZFKaI-QHvoTOrbo-kID6PWj5SMZ0wG8xLe8VYSkfTaFVA>
-    <xmx:hOYbawshSuLpBia40VcLbNr4nR4xUzdaoU_q-CX9Jdf9o-uuSd6jtg>
-    <xmx:hOYba2xjUdd0iC70NBXpJWAh_bZpCkD9vsmqwOCQuff9KfF2bTQTvQ>
-    <xmx:hOYbazAsAIPkHJEZh0A62JLsYozMDKI38Y1zx-_cxbJQSzKBRUodKo8S>
-Feedback-ID: i36794607:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id E0B8F32A009C; Fri, 11 Dec 2026 07:03:14 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qe/5bfXj
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A12AF1476;
+	Fri, 11 Dec 2026 04:09:33 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 593C53F632;
+	Fri, 11 Dec 2026 04:09:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796990976; bh=YjXjPgQP/SyIWZWJ9i0Lih8G6Jfv5qtr+qFhtLUda1I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=qe/5bfXjkCKPtG1RP2h7crk+xuH51a7vtYA90Qu8Y6IiikeMhbjOn4TkEnHiLNMkK
+	 WmDqtd7qFR84Q827MlrydNf8otXYMjN7/uzP00JqEgJsBgvYYW8yQMxVF7pb52mZgy
+	 KLRN1ErQ9xww1ZiJXPmQBhF7FuPUxKeIqyDWNyc8=
+Date: Fri, 11 Dec 2026 12:09:30 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+	linux-mm@kvack.org, Jan Kara <jack@suse.cz>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Harrison Crosse <harrison@crosse.dev>
+Subject: Re: [PATCH v2 1/4] mm: gup: handle fault retries in __mm_populate()
+Message-ID: <axvn-svUe8oGyRIU@e129823.arm.com>
+References: <20261210-infinite_mm_populate-v2-0-e895230d07d5@arm.com>
+ <20261210-infinite_mm_populate-v2-1-e895230d07d5@arm.com>
+ <sashiko-outbox-262960@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,74 +74,97 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Axe8Lkh99XnV
-Date: Fri, 11 Dec 2026 13:02:53 +0100
-From: "Arnd Bergmann" <arnd@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
- "Oliver Upton" <oupton@kernel.org>, "Marc Zyngier" <maz@kernel.org>
-Message-Id: <55455b56-6c5d-4d65-86d1-f1b72015424d@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-261427@kernel.org>
-References: <20261210145406.2786343-1-arnd@kernel.org>
- <20261210145406.2786343-4-arnd@kernel.org> <sashiko-outbox-261427@kernel.org>
-Subject: Re: [PATCH v4 3/4] arm64: add HWCAP3_LS64_ACCDATA
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-262960@kernel.org>
 
-On Thu, Dec 10, 2026, at 16:19, sashiko-bot@kernel.org wrote:
->
-> [Severity: Low]
-> Does the "Functionality implied by ID_AA64ISAR1_EL1.LS64 == 0b0011." wording
-> imply that FEAT_LS64_V (st64bv) is available to userspace?
-
-I would think that the architectural definition of st64bv is clear enough
-in saying that it is not permissible at el0. Leaving unchanged.
-
+On Fri, Dec 11, 2026 at 09:09:40AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm: __mm_populate() drains LRU batches on every 1-page retry
+> --
+> 
+> commit 7264aed69ec7da95b9655a8c5db717236d555331
+> Author: Yeoreum Yun <yeoreum.yun@arm.com>
+> 
+> mm: gup: handle fault retries in __mm_populate()
+> 
+> This commit tracks when __get_user_pages() drops mmap_lock in
+> __mm_populate() and retries a single page with FOLL_TRIED via a new
+> __populate_vma_page_range() helper.
+> 
+> > diff --git a/mm/gup.c b/mm/gup.c
+> > index 00e61a5aebcf7..077d2b7e71fc6 100644
+> > --- a/mm/gup.c
+> > +++ b/mm/gup.c
+> 
 > [ ... ]
->
->> diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
->> index 866385b490eb7..8f874e344e52d 100644
->> --- a/arch/arm64/kernel/cpufeature.c
->> +++ b/arch/arm64/kernel/cpufeature.c
->> @@ -3223,6 +3223,7 @@ static const struct arm64_cpu_capabilities arm64_elf_hwcaps[] = {
->>  	HWCAP_CAP(ID_AA64ISAR1_EL1, DGH, IMP, CAP_HWCAP, KERNEL_HWCAP_DGH),
->>  	HWCAP_CAP(ID_AA64ISAR1_EL1, I8MM, IMP, CAP_HWCAP, KERNEL_HWCAP_I8MM),
->>  	HWCAP_CAP(ID_AA64ISAR1_EL1, LS64, LS64, CAP_HWCAP, KERNEL_HWCAP_LS64),
->> +	HWCAP_CAP(ID_AA64ISAR1_EL1, LS64, LS64_ACCDATA, CAP_HWCAP, KERNEL_HWCAP_LS64_ACCDATA),
->>  	HWCAP_CAP(ID_AA64ISAR2_EL1, LUT, IMP, CAP_HWCAP, KERNEL_HWCAP_LUT),
->>  	HWCAP_CAP(ID_AA64ISAR3_EL1, FAMINMAX, IMP, CAP_HWCAP, KERNEL_HWCAP_FAMINMAX),
->>  	HWCAP_CAP(ID_AA64ISAR3_EL1, LSFE, IMP, CAP_HWCAP, KERNEL_HWCAP_LSFE),
->
+> 
+> > @@ -2050,16 +2063,31 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
+> >  		 * range with the first VMA. Also, skip undesirable VMA types.
+> >  		 */
+> >  		nend = min(end, vma->vm_end);
+> > -		if (vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT))
+> > +		if (vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT)) {
+> > +			retry = false;
+> >  			continue;
+> > -		if (nstart < vma->vm_start)
+> > +		}
+> > +		if (nstart < vma->vm_start) {
+> >  			nstart = vma->vm_start;
+> > +			retry = false;
+> > +		}
+> >  		/*
+> > -		 * Now fault in a range of pages. populate_vma_page_range()
+> > +		 * Now fault in a range of pages. __populate_vma_page_range()
+> >  		 * double checks the vma flags, so that it won't mlock pages
+> >  		 * if the vma was already munlocked.
+> > +		 *
+> > +		 * If we dropped the mmap_lock due to VM_FAULT_RETRY, retry only
+> > +		 * the faulting page with FOLL_TRIED, so the fault handler
+> > +		 * reports errors instead of making us retry forever.
+> > +		 *
+> > +		 * The VMA may have changed while mmap_lock was dropped.
+> > +		 * This is acceptable since this function looks it up again
+> > +		 * and populates the mappings currently covering the
+> > +		 * requested range, rather than preserving the original VMA.
+> >  		 */
+> > -		ret = populate_vma_page_range(vma, nstart, nend, &locked);
+> > +		populate_end = (retry) ? nstart + PAGE_SIZE : nend;
+> > +		ret = __populate_vma_page_range(vma, nstart, populate_end, &locked, retry);
+> > +		retry = !locked;
+> 
 > [Severity: Medium]
-> Should this arm64_elf_hwcaps[] entry be guarded by
-> #ifdef CONFIG_ARM64_LS64_ACCDATA, like the other Kconfig-gated features in
-> this table?
+> Does clamping populate_end to a single page on retry cause
+> __populate_vma_page_range() to drain per-CPU LRU and mlock folio batches
+> after every single retried page?
+> 
+> When mlock() on swapped-out memory hits VM_FAULT_RETRY, the 1-page retry
+> queues a single folio into mlock_fbatch, and __populate_vma_page_range()
+> immediately flushes it via lru_add_drain().  That acquires lruvec->lru_lock
+> with interrupts disabled for one folio instead of coalescing across the VMA.
+> 
+> The following loop iteration also re-enters __get_user_pages() for the rest
+> of the same VMA while still holding mmap_read_lock(), repeating
+> gup_vma_lookup() and check_vma_flags().
+> 
+> Hoisting lru_add_drain() out of __populate_vma_page_range() into
+> populate_vma_page_range() and once at the end of __mm_populate(), similar
+> to faultin_page_range(), would preserve batching across retries.
 
-I thought I had added this already. Fixed now.
+This seems fair enough and I think we don't need to call lru_add_drain()
+per each VMA too.
 
-> In the earlier commit "arm64: dynamically enable st64bv0 for SVA" in this
-> series, does deactivate_ls64_accdata() leak hardware SCTLR_EL1.EnAS0 and the
-> old PASID in ACCDATA_EL1 across exit() and execve()?
+I'll move lru_add_darin() out of __populate_vma_page_range() with
+another patch.
 
-> Because deactivate_ls64_accdata() clears SCTLR_EL1_EnAS0 only in
-> tsk->thread.sctlr_user without calling update_sctlr_el1(), software state and
-> hardware SCTLR_EL1 become desynchronized.
+Thanks!
 
-fixed
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-infinite_mm_populate-v2-0-e895230d07d5@arm.com?part=1
 
-> [Severity: Low]
-> In the earlier commit "arm64: kvm: save and restore ACCDATA_EL1 if used by
-> host" in this series, does ctxt_has_accdata() rely on an ARM64 architectural
-> guarantee that FEAT_LS64_ACCDATA implies FEAT_FGT and FEAT_HCX?
-
-yes, this is still fine based on the ARMv8.7 architecture definition.
-
-> [Severity: Low]
-> In the earlier commit "arm64: dynamically enable st64bv0 for SVA" in this
-> series, does the FEAT_LS64_ACCDATA section in
-> Documentation/arch/arm64/booting.rst omit HFGRTR_EL2.nACCDATA_EL1 (bit 50)
-> and HFGWTR_EL2.nACCDATA_EL1 (bit 50)?
-
-fixed.
-
-     Arnd
+-- 
+Sincerely,
+Yeoreum Yun
