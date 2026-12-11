@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.66
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797027235;
-	b=AdwXu3y9R8NsPvvVn+27jiA2+hr4PL/M0C6z09Q+dx7HIFshsNX4+LT2YdEbzNEgvABc
-	 beVsnty9cg2QhCQ0gjFxYwUmFjXmq2IMP3uy6D5Z0EXWvA+kttCUdxFRj9edvLsKBOd7K
-	 AfdCnjt4WOT8dosKQ0PuzI+/FMMksREV8eJKWPXQZyyzk9BUshr6YH89K1kGbPuFvXW2a
-	 2hsxbLT+IeAipmaJU3OwM0azX4V4JkU+wXSF6jrNbUr1gBJk+jvQzP+4WYJMW4Sbyln7L
-	 +5rnBK3+ERF3XreYhSyCCJLkTLFeam1UgsXVOXSIawXjBU/OAiCnGpZzM05S51Ukh4g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027235;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=nNZu9HQQn+kH/8Br345OYSPtsZZjUY2lyU2ei2zikHI=;
-	b=u7hZxzs1qtY3AADzmrzi5z34IBsWAGEmeTDqXAzodTfKn8d0hsSN4a22X/JnI3ahH7pD
-	 eox+LnrKDIqBvT7kAloy+lqD43X37d1zfDosjVy2LHZCyUsDR3ZtJqMauu84m/o9R5a9q
-	 Ai4+hg7idjUkg3RXb9a6RA/7ZhuCbDhJQx0S7zLfTHM89itRfAE6plyr/FVu+8P9nBQ61
-	 duec/FO1+FJCq2lrzyFH1PHaH0ZxQVQh7TOMw403DB5CNG7GvgGCQfbrdu9MinbS9vcCY
-	 SL12hLg1ytq+L0+2mZoWE9uz2zAkg5Upr6Jq7NlIAerFKvZbjcwODDWHQYaoj12JVKw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=URFq3Nt+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.66
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azolkn19011066.outbound.protection.outlook.com [52.103.23.66])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797027312;
+	b=yHmY2gDnnRHNEy0cgv9TZk0NP3BbnUWAaaTK2OjsC80kh+8WR990kUBX6QF3TGkjWdbP
+	 s9uR9qAHAN5xeoVubAo18yLZbHTGxztm4/Cifj2FLpE4l+C11Mdsd2DcxShOMH7tjDA8N
+	 RFc9YC4KcvCVRV/hmBqWGD1WJALM6is0jAxoJx+BOrETpi5EMnbMAYEi3cUm2IJBFgQq3
+	 du3GtreeHRP6k1aOm+EBtiYoKGg9CtjpYsQMGf20MSirc/Eu/X4F34VvXqX/ef34ERa/I
+	 ltg0LYiPyO7Lv05xELukN3VMOwhx1bT36WkYF31kZ0QH9mzbDqIe9VCjr6755pAoCXA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027312;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=1p/HkQQxKppsug9IU+ctdAGA/bxzdkT/ZkVgUV8yfac=;
+	b=Fl/iFWnj28MZYQO10Ls0LcnN45WYQwfhLQ6DdEGP4YTCyOxYT34mufqLDSG0ehD8r4dI
+	 LuHRGts/IjI/JKvMxBtdMczqHX/4RQ8NGXRmdXUjvBBsq19W4A1PE3UGp6HKZB/cwnef6
+	 JOaJOJDo/b1wLIYhctIkJYu0PrMuVs4uXWnfiNwArccaoTCBlV27HRErgjg3IPk5YFDA5
+	 6I9iWfsV7tr4eG8/WKQ8/NVnbEdX+WuZoHEb9eA7OczgllRtFO8edhvGjRuAHPvD+Tl40
+	 Cud5bdkdoLKHTVVYq8gDrD0yx1g5A31vQkAElJA8tg9UmeJuvdEr02F31TRoInTj+nA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=qBl0lRuo;
+	arc=none smtp.remote-ip=216.40.44.16
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0DA1606A31A
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 22:13:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0DA1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2951606A31A
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 22:15:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2951606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=URFq3Nt+
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bXgpuYkdpnQINu00+X25iyenqR+AXa4aCVZd06hpqIKL4aCzBlvGw8l64wtwJ93UULorMfUdKX4/mYglL+MhuDct+NDvrUWX7hrNUmMvHEik800tVSXdyyhWDoAiSHDmQKWYJPCpkDXrEeEwY37Wh2cfKyO+UdCPI2WOrDN3yq+lwtBK7/ZWELkolQzxIfMN3BI4P7EC89ekJKuGYPNKYtMNrl3vqhvwSzvoBxS6P4iV/7NIHtiokcOWNVnbZdJUEb1MS2SJioVQj30X3awvvlYzXdWfzR0LzI4A8WWIDXn8KrllTWCWgaC0N/NDD6L6gwtxja0bzaJurmEXYdFLww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nNZu9HQQn+kH/8Br345OYSPtsZZjUY2lyU2ei2zikHI=;
- b=TrVdLrX5kxrWLrndn+dVxWDqC5SMw+kpsFT4gE9V/HfMfs0lstTBrfP5MyXP9NkoNFA3txLsP6JG3j1KjoFgzZa8oNnAk+GO0FSQqPUE7mWvufSGeOVzsGn/Z5wT15/chouC6Qik7VnF48bbjSQesKoADB7vMYV+4kbj6H/2ivuy5V4oDXqNF1IQ+AJVC6q3nJ8kjCWA1uP4KT7SMYWv7VTall95jsH5tbrBIuMbnUopuwVo0063sFZkmdXXXJ6varTQ90egJC1fGYy4rEOkc6CqDseusvJq7KmjGFAFm6bsyryIkm5caX3sWAj5zlQavn9r6vLQfai9WYT/e95a0Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nNZu9HQQn+kH/8Br345OYSPtsZZjUY2lyU2ei2zikHI=;
- b=URFq3Nt+jMr3uaUdqJDR5ZS8bHABB5fnZ/Meak/2oQ5JFZheFuc0ojMna7YxMrdPItO5rg/NPtF6w3L72E1cEZvP5rMCB+sOZD5PkIGhMJ6sJomYZ8EI0S/+2tG+r0m9DGC4jhMs842zhoYdra6VX+MIiv1ZqfGG9TrHejL76tdCwXdj7oxnk/JB7x4uo47vwqPUremj5ZaNaX4Vp/KikROhjvPdBLmQnUO3yoat/20r3kU2QaPInNfV3yqMSQ7hxM/VQJ0/PEeQuKboLpwJvzMRa3zYJSBVRUrxfaHtCV6D3nC+ehEVkvPAkfC9CmiQ3nklNT6Af69c1QPt+cn7Gw==
-Received: from MW2PR12MB2523.namprd12.prod.outlook.com (2603:10b6:907:11::22)
- by PH8PR12MB6988.namprd12.prod.outlook.com (2603:10b6:510:1bf::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 22:13:52 +0000
-Received: from MW2PR12MB2523.namprd12.prod.outlook.com
- ([fe80::336b:c57a:e118:4352]) by MW2PR12MB2523.namprd12.prod.outlook.com
- ([fe80::336b:c57a:e118:4352%4]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 22:13:52 +0000
-From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-To: chernyakin.victor.j@outlook.com
-Cc: bentiss@kernel.org,
-	jikos@kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux@roeck-us.net,
-	sashiko-bot@kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v3] hwmon: Add Razer PWM PC Fan Controller driver
-Date: Fri, 11 Dec 2026 16:13:44 -0600
-Message-ID:
- <MW2PR12MB252305205E7C4CF851E6FB41A5532@MW2PR12MB2523.namprd12.prod.outlook.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <SN1PR12MB25287D77912BCCC50BB49423A5552@SN1PR12MB2528.namprd12.prod.outlook.com>
-References: <SN1PR12MB25287D77912BCCC50BB49423A5552@SN1PR12MB2528.namprd12.prod.outlook.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: CH5PR03CA0015.namprd03.prod.outlook.com
- (2603:10b6:610:1f1::13) To MW2PR12MB2523.namprd12.prod.outlook.com
- (2603:10b6:907:11::22)
-X-Microsoft-Original-Message-ID:
- <20261211221344.333734-1-chernyakin.victor.j@outlook.com>
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=qBl0lRuo
+Received: from omf16.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id 4151AC0B8C;
+	Fri, 11 Dec 2026 22:15:08 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf16.hostedemail.com (Postfix) with ESMTPA id F07442000E;
+	Fri, 11 Dec 2026 22:15:05 +0000 (UTC)
+Date: Fri, 11 Dec 2026 17:15:04 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Fengguang Wu <fengguang.wu@intel.com>,
+ Tom Zanussi <tom.zanussi@linux.intel.com>, Tom Zanussi
+ <zanussi@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
+ sashiko-reviews@lists.linux.dev, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] tracing: compare named histogram expressions
+ recursively
+Message-ID: <20261211171504.3b8aa53f@gandalf.local.home>
+In-Reply-To: <179654229702.483753.11725242665592417659@skku.edu>
+References: <179654229702.483753.11725242665592417659@skku.edu>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -101,137 +64,137 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW2PR12MB2523:EE_|PH8PR12MB6988:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4ab06422-c3eb-44d8-6efa-08df57d409ae
-X-MS-Exchange-SLBlob-MailProps:
-	obhAqMD0nT+6TxoHw5fNkboUl/ASnSn2Rece26Lj7Cap2aHtGhnLxFGDuXjpaibwyv9drDo1jFzRIgv70anLYVi+6MIZa2/uwYJU5l81+PfDB2X8CIoYOzqZxlQ7CuIa0rt1fDSdC3mxJMWPz+d2fAxaRNeFpRSQBsmW/u6oTcnjUy2ybvOYZ8GIusvRzU+NJWEoVzUj7flTNacp1KIfTfLelfISJC/O0iD/JAS595xoqHQaduZx5YGk3a+m2MazDvOAHiKSQ4XtWdXnw9ZQxAnOy0fM34XjlKQQyC0wBvQklwBq4OFnntdebEh5POm4MTy1SgNL/8epnsEXkwJPkFpLd5vEYDl9e9o727u8MZxJkbKoBpqvgQ9qfNEXRgAqVEF7+wOQTH/xVa7yQemRWtV2XkHe/bWtXwf62naeVaBJBdx4Q2JzA0z4YB0lrVfEyWWs7AYfV7HJkbSn9hwGF2vJ0NGuLUN57q533fA35/3+ucX6lyGFCCnkOh5Bk+NJFNULSvSCflphdEzMxMpHGCoqB8YiWiWyUe4nvmkkzXVGFHesQ5fi68zWkwhAwJELbR0HI0dEVE3Wu0HK1FvOBtEx6OVdOaTCNuB87fIoRZjf7MPF8lolhiFVFcQf3R8YLmP3nXryqeU2U/mn8kEVO/Np4FJorL0tzVhc7dEI0rxpa815h5gxRFdCtqJGsGQZvBLYmChgEZOY0esEYLB/X8QT0uz+WixDYiHQvf9yh5whIQRQAkknfqcJKWHCWUkKu5Z36zcIefxsSLQBdKvqZic0jsWuXA884kZsrMGOxx71IXCbJVK9OQGdfKFjVUfc
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|5072599009|51005399006|24121999003|15080799012|23021999003|24021099003|22091999003|260925184616899003|19110799012|8060799015|25010399006|4140399003|13031999006|440099028|3412199025|4302099013|12091999003|26121999007|10035399007|1602099012|40105399003|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?AjGTyZG/UG4zV3eBxANJtyrmKGdUBGiob4ruJh21n04mLxy11v3LcJLFFNj4?=
- =?us-ascii?Q?5VpDaPmvRq/ePpAAr8s5DdCmyawXLe1iXpZ24KwfDtQCpC/ilz203bJBG9NA?=
- =?us-ascii?Q?fF8+uOkzfxE3S7aYh9P4JDkR9K6HHb/t9Zkz3zGrQ9/K1Br8gag/+BQnOiec?=
- =?us-ascii?Q?w1JqHSSlBIfXGRcS8TN323d0dcQ0LyPcJEYEcJJftmsVwI0VZXo2guvvddNK?=
- =?us-ascii?Q?N/Xhy0NJuWQINeTkE2B5Ueja10V3PnATHgKRpVPydC6FSCNyH6JWbdsVmUBd?=
- =?us-ascii?Q?5NqxpGpWtRgQG6SfYAajk+jyo+t8dB0CNRWgxdmTd1JOjUdytF9f3mpq2ttX?=
- =?us-ascii?Q?6h+5XmurFR2/3KJksXWhOEWXOcM8L96yykGqYwcLHluMsIO8HPu/R0tWpD0+?=
- =?us-ascii?Q?3naUmlNTmLX9voHXTtt3W/6X96DYkxl+zl/n+wq1rmpyVB9IhCfcS0gbJR7k?=
- =?us-ascii?Q?igV0FdtWXOCp+J7adD2wSqXMQX0RAGKChHBjzF08QaIXN4LNwQzLTCo2PfOv?=
- =?us-ascii?Q?Wpv8m3Tz5MvoiEougOU4US7pLy5N2PooJU4se7ey0YognybwzzBo5N6pM4v7?=
- =?us-ascii?Q?3GApOFazbuzQ9GVo0d7tyRRAuFUu7QRBGGe6YwQKFZcb34ZcQ9Vbzuaoh50e?=
- =?us-ascii?Q?dvSUsQgRRSlAJz+A5O2vfW9Ms6zJZx2Mm3k+huTm9djHBiXB0gmMoGe1cSgg?=
- =?us-ascii?Q?16jAl8X3/HSoaX5yWeqbiGZPvsJwKeuNN8QJdk8onJS5vdMaTprYL+Tn+bcg?=
- =?us-ascii?Q?gyfj5Xng2ubGaUaKQr1QbIiET5zM7ysrjNzXOV1qZ+a4e0+TGU5Slc7r8IEc?=
- =?us-ascii?Q?7toPzIxx0vYvqBTRu5DB4IU1TcbrXAPfdtXEX7jIB4KZ/hbOLtV0BAGjAECw?=
- =?us-ascii?Q?AdR97MpCvkA/9vkEGlZpo0ShEzLQKmEq63vyqB7koeBEMGJiMrNXnTBcCoGK?=
- =?us-ascii?Q?2SIDjYGEKkRfsvIj/hR7In6uNdEUwbtADx8Bams9pIQ6/ZtwQr1/8lpOOwbE?=
- =?us-ascii?Q?3Lqf7hO8qUkjIad7frIY2IV6pxfU6qo999N4DwMnNj+QbTULmOcYDTaEl6Yo?=
- =?us-ascii?Q?PLFUxbwkk4CvIQlbDDw4ne8aMIfN6jDvQoS6SR0b921DNUBvE4MNRMKX9nMo?=
- =?us-ascii?Q?EIb5WaCqV7bt0nuBQ/N6zNJA3LRKboegcy+ub8H53PwFWMyU7gIWwCE=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?gfc0heZzC/vQW4Zi8sGdCA7zA5I8Ovtz8LC5qvnjjMoofEX965hJ9MnHSXXQ?=
- =?us-ascii?Q?q+D5Bq/8Za+BDQbDk6p4tfbdM90Qd9DXS/SsRWseOe6XuJfUfrFr2K9wJseh?=
- =?us-ascii?Q?ZpQBGrLy2Ur+AqyAJof3jjYDA2x8rxASPfwm1LNEBCEFNFEaJvaheqQjYElx?=
- =?us-ascii?Q?gSbvfLi34W+eihri54ZXVgWdoFxFp/XkF/Zmay66ZgPrckkqQAdG4GNQTb3/?=
- =?us-ascii?Q?jAI5G4EI3pkrk+ErUdGny19Q8Ood8BV6gjRGeBw0yHQb0K4qMROuKPW/eiex?=
- =?us-ascii?Q?5n1D50zVfKN0rGyiHNCVzBAYPi7IANyYi7aWumH+Wa6JQKlJ9ca87DdarEPf?=
- =?us-ascii?Q?E5eJOmxD/U0JKK2DjU/D3rXocmz6DYLqJ+SeePsnD8w9DNxHtOEkZhqu0B3T?=
- =?us-ascii?Q?coQMHEl2OLIlagY00jjpiF9FZKijgJj0ZzXdTHK8RylQRUdSf+KeBbde3Eru?=
- =?us-ascii?Q?HZfgz0PdN/P7Wmfv+83YlxwwAwJLnDxtIGYXC+XGJSOijuvXyJCA/NbcDBlM?=
- =?us-ascii?Q?ix+xPxvK5xddKQ05WAqF/riZJ+4ImOZK14rL8E7aQpZIynyrv24Ubj6mktX5?=
- =?us-ascii?Q?zpGGrU/4xflbNWPToqRFqwx9huGoAHV0lG876ruzAuZaJ/IPzalqcnMaEDNV?=
- =?us-ascii?Q?bAnBxmFhvM4dXEwv6aoCGbTC19aAf/ZLx0QziGieQHMdj9HuUiZ7A6QcSRsZ?=
- =?us-ascii?Q?AUdnYcDsVTdrsjaYEimPy5NJpzK95rV65Hn6stJQSCSKXcrBe4jgymBD/gP3?=
- =?us-ascii?Q?miJgxtFlY8X0Jeib+Sdi5XS8s2IV0zXIHG9zAhgXOch5pSfM1Xm8jIHqjFKh?=
- =?us-ascii?Q?rHXoLjSCd+tvEpG1uVbcF+DUz2FyZuMV9puuSrl3I39ERM3VhMwATOhzELSO?=
- =?us-ascii?Q?dCpGGyxlwszE1DH0ZjiLEzVR3p6VIxssf0AsfGswbT0KUk6w6LkTLbAK8BBR?=
- =?us-ascii?Q?qxwZibovam9XZIttPaQfpkBGIdbdeD6PXdblig03RrIG4NqL8p28BktA0HTg?=
- =?us-ascii?Q?Ku5snYEgq5ePNh3OoDpXxYnE6QLE6ebXNLOV++v8DfoMQm72/RIRPiDtqxmF?=
- =?us-ascii?Q?RjBp2/42dUQgyeZnMmHYkgEJOsZCdvUP6hLsS90MF2aHbEHjkHovH80bRkwq?=
- =?us-ascii?Q?bxG7ZrCOweXH+BIka6JNTXhInULldSXJKNXM/PhCJMIWEqKJwzX7xgVLtpHq?=
- =?us-ascii?Q?uTJ15lnbVv9kDqpWN/tSOTdGBRsolE0S/0W7km572r8vj+TuJ9oBzjSBC17v?=
- =?us-ascii?Q?4vDFw+G+1m990VI8ITboc+iYrWEcLj7Sq4TUkzHTUoaJLDk5VYW+89FiWmOn?=
- =?us-ascii?Q?GYzeV6kQP/qDW3jCyPTa9PSSq8pSFrM/DeAc49hqa5xNIgQnD8zuT6DetHyE?=
- =?us-ascii?Q?BkkxuPj4PrMfsVbDhjF7UWCbQLCbJrmrVMyKVK203dt5AQx+Fg=3D=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ab06422-c3eb-44d8-6efa-08df57d409ae
-X-MS-Exchange-CrossTenant-AuthSource: MW2PR12MB2523.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 22:13:51.9843
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6988
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: F07442000E
+X-Stat-Signature: ora5sbqpuzwgjud6xc9ezgf3yqjm334f
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18iZTVlMCEgIPtzAyxwIkRR5Ol7QLmhDdQ=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=1p/HkQQxKppsug9IU+ctdAGA/bxzdkT/ZkVgUV8yfac=; b=qBl0lRuoRsQd2fkCLstvDJXtt88fHqAoR9LTkKNXl5zKN8OwFU81VQafrOeaY0dFiGm7m8Z1NBQY6FIhFonXII5V6d4P1GEQKrn06NpPEiAnu9AK6fE0IatvJdUSse1Kpokh8oH1/Xg0hUFaWcT19LZUDm9pS4i8GPr1Hbmo6Ys=
+X-HE-Tag: 1797027305-288222
+X-HE-Meta: U2FsdGVkX19NLi7Lt0E7mntwqy/Pxh8wiDrgfAj1mqiQWd5m+k0FpK/qk3kBb7D4gA6/HfWqCTkoyrNPX3Mxbl8juf+qlmoNMiD6wisIhafcWdxo26eANBjTtCYMGPb89JdcZIx9I3xkcNcTSDH6ts6Uify6sMKfjNRf3Fume3acFSRe528a9a8DIlY0Fxz2fUS3ZFswHB1d4WUgo7c4ebojO0TMrkoD2tSQjzW3Bv52Ym5ACQfR0JEsl5YGsAeZlbr6+ssQKq/MQI+w7fXQoKUhJbYNhCrTUXXiRACVVYo9BSaMPrm7FIqywLPs//Z3
 
-> > >>> +static void razer_pwm_remove(struct hid_device *hdev)
-> > >>> +{
-> > >>> +	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
-> > >>> +
-> > >>> +	hwmon_device_unregister(d->hwmon_dev);
-> > >>> +	debugfs_remove_recursive(d->debugfs);
-> > >>> +	hid_hw_power(hdev, PM_HINT_NORMAL);
-> > >>> +	hid_hw_stop(hdev);
-> > >>> +}
-> > >>
-> > >> [Severity: Medium]
-> > >> Can dropping PM_HINT_FULLON before hid_hw_stop() cause a use-after-free on
-> > >> usbhid's URBs?
-> > >>
-> > >> During HID driver unbind or module unload with USB runtime autosuspend
-> > >> enabled, __device_release_driver() does not hold a runtime PM reference on
-> > >> the parent USB interface.  Calling hid_hw_power(hdev, PM_HINT_NORMAL) drops
-> > >> the interface usage count to zero and queues usb_runtime_suspend() on pm_wq.
-> > >>
-> > >> CPU0                              kworker (pm_wq)
-> > >> razer_pwm_remove()
-> > >>    hid_hw_power(..., PM_HINT_NORMAL)
-> > >>      usb_autopm_put_interface()
-> > >>                                    usb_runtime_suspend()
-> > >>                                      ...
-> > >>                                      hid_suspend()
-> > >>    hid_hw_stop()
-> > >>      usbhid_stop()
-> > >>        usb_free_urb(usbhid->urbin)
-> > >>                                        hid_cease_io()
-> > >>                                          usb_kill_urb(usbhid->urbin)
-> > >>                                            <-- use-after-free
-> > >>        usbhid->urbin = NULL
-> > >>
-> > >> hid_suspend() calls hid_cease_io() without taking usbhid->mutex or checking
-> > >> HID_STARTED, so usb_kill_urb() can access a struct urb that usbhid_stop() has
-> > >> already freed before clearing the pointer, risking memory corruption or a
-> > >> crash.
-> > >>
-> > >> Calling hid_hw_stop(hdev) before hid_hw_power(hdev, PM_HINT_NORMAL) keeps the
-> > >> USB interface active until usbhid_stop() has freed and cleared the URB
-> > >> pointers.
-> > > 
-> > > This initially seems plausible, but then isn't it a problem for almost
-> > > all USB HID drivers that call hid_hw_power(..., PM_HINT_NORMAL)?
-> > > This driver calls hid_hw_power(..., PM_HINT_FULLON) in probe() and
-> > > hid_hw_power(..., PM_HINT_NORMAL) in remove(), but is this any different
-> > > from the many drivers that make the same calls at the start and end of their
-> > > "write" routines? (e.g. appletb_kbd_set_mode() in hid-appletb-kbd.c)
-> > > It seems like for those drivers, a write followed by a device unload would
-> > > cause the same issue. I would expect the USB HID core to prevent this.
-> > > 
-> > 
-> > Other similar drivers in drivers/hwmon/ don't implement calls to
-> > hid_hw_power(); they call hid_hw_open() and hid_hw_close() instead,
-> > which handles the hid_hw_power() calls. Would that be another option ?
-> 
-> That takes us back to v2 of the patch and its races surrounding runtime PM:
-> 
-> https://lore.kernel.org/all/SN1PR12MB2528EBD01B6FF61D035BB5D2A5552@SN1PR12MB2528.namprd12.prod.outlook.com/
+On Sun,  6 Dec 2026 17:07:19 +0900
+Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
 
-Okay, seeing as swapping the order of hid_hw_stop(hdev) and
-hid_hw_power(hdev, PM_HINT_NORMAL) doesn't add any complexity to
-the driver, I've posted a v4 with that change just so the patch can move
-forward. I still think this is just a workaround though, and there's
-a deeper problem here that the USB HID core should be taking care of.
-I'd still like Jiri or Benjamin to weigh in on that.
+
+  tracing: Compare named histogram expressions recursively
+
+> diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+> index d4702ad4e003..94928d8f4919 100644
+> --- a/kernel/trace/trace_events_hist.c
+> +++ b/kernel/trace/trace_events_hist.c
+> @@ -92,6 +92,7 @@ typedef u64 (*hist_field_fn_t) (struct hist_field *field,
+>  				void *event);
+>  
+>  #define HIST_FIELD_OPERANDS_MAX	2
+> +#define HIST_FIELD_DEPTH_MAX	4
+>  #define HIST_FIELDS_MAX		(TRACING_MAP_FIELDS_MAX + TRACING_MAP_VARS_MAX)
+>  #define HIST_ACTIONS_MAX	8
+>  #define HIST_DIV_SHIFT		20  /* For optimizing division by constants */
+> @@ -6474,6 +6475,57 @@ static bool compatible_field(struct ftrace_event_field *field,
+>  	return true;
+>  }
+>  
+> +static bool compatible_optional_string(const char *str, const char *test_str)
+> +{
+> +	if (!str || !test_str)
+> +		return str == test_str;
+> +
+> +	return strcmp(str, test_str) == 0;
+> +}
+> +
+> +static bool compatible_hist_field(struct hist_field *field,
+> +				  struct hist_field *test_field,
+> +				  unsigned int level)
+> +{
+> +	unsigned int i;
+> +
+> +	/* Three parsed subexpressions plus one modifier or alias wrapper. */
+> +	if (level > HIST_FIELD_DEPTH_MAX)
+> +		return false;
+> +
+> +	if (field->flags != test_field->flags ||
+> +	    field->fn_num != test_field->fn_num ||
+> +	    !compatible_field(field->field, test_field->field) ||
+> +	    field->offset != test_field->offset ||
+> +	    field->size != test_field->size ||
+> +	    field->is_signed != test_field->is_signed ||
+> +	    field->buckets != test_field->buckets ||
+> +	    field->operator != test_field->operator ||
+> +	    field->constant != test_field->constant ||
+> +	    !compatible_optional_string(field->type, test_field->type) ||
+> +	    (!(field->flags & HIST_FIELD_FL_CONST) &&
+> +	     !compatible_optional_string(field->name, test_field->name)) ||
+> +	    !compatible_optional_string(field->var.name,
+> +					test_field->var.name) ||
+> +	    !compatible_optional_string(field->system, test_field->system) ||
+> +	    !compatible_optional_string(field->event_name,
+> +					test_field->event_name))
+
+There seems to be a lot more conditionals here than what was deleted. Never
+change something in a move. Always make it two patches. If you need to add
+more conditionals here, add that first as a separate patch. Then have the
+second patch do the move. This way humans can know what changed.
+
+In a move, the deleted part should be almost a 1 to 1 comparison with the
+added part (with the exception of changes needed for the move itself).
+
+-- Steve
+
+
+> +		return false;
+> +
+> +	for (i = 0; i < HIST_FIELD_OPERANDS_MAX; i++) {
+> +		if (!field->operands[i] || !test_field->operands[i]) {
+> +			if (field->operands[i] != test_field->operands[i])
+> +				return false;
+> +			continue;
+> +		}
+> +		if (!compatible_hist_field(field->operands[i],
+> +					   test_field->operands[i], level + 1))
+> +			return false;
+> +	}
+> +
+> +	return true;
+> +}
+> +
+>  static bool hist_trigger_match(struct event_trigger_data *data,
+>  			       struct event_trigger_data *data_test,
+>  			       struct event_trigger_data *named_data,
+> @@ -6481,7 +6533,6 @@ static bool hist_trigger_match(struct event_trigger_data *data,
+>  {
+>  	struct tracing_map_sort_key *sort_key, *sort_key_test;
+>  	struct hist_trigger_data *hist_data, *hist_data_test;
+> -	struct hist_field *key_field, *key_field_test;
+>  	unsigned int i;
+>  
+>  	if (named_data && (named_data != data_test) &&
+> @@ -6506,23 +6557,8 @@ static bool hist_trigger_match(struct event_trigger_data *data,
+>  	}
+>  
+>  	for_each_hist_field(i, hist_data) {
+> -		key_field = hist_data->fields[i];
+> -		key_field_test = hist_data_test->fields[i];
+> -
+> -		if (key_field->flags != key_field_test->flags)
+> -			return false;
+> -		if (!compatible_field(key_field->field, key_field_test->field))
+> -			return false;
+> -		if (key_field->offset != key_field_test->offset)
+> -			return false;
+> -		if (key_field->size != key_field_test->size)
+> -			return false;
+> -		if (key_field->is_signed != key_field_test->is_signed)
+> -			return false;
+> -		if (!!key_field->var.name != !!key_field_test->var.name)
+> -			return false;
+> -		if (key_field->var.name &&
+> -		    strcmp(key_field->var.name, key_field_test->var.name) != 0)
+> +		if (!compatible_hist_field(hist_data->fields[i],
+> +					   hist_data_test->fields[i], 0))
+>  			return false;
+>  	}
+>  
+
