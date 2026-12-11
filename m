@@ -1,111 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985806;
-	b=CEIOPs9FREm0yCw8MmCx4wNXD983k56L0DhEaoWF2IyoKL3JXJ5MCPeqWSB8yCEjd6vP
-	 u30YHxS/ld7YI1avAT8kofS1ImnO5uRvlQEFI/RR8FzQ8Y2u0vk999Oe6xqm4m9yEVASt
-	 N0DEkc4SM6LgQw8VjQS/E+UOn321CWgk5XWBwsMENjZF9KcwsKAd3sqBNXd3sHu1E9snU
-	 oya8pziym7hV6QU66B29J38PW6Jz0fKyf3blcwTM9MhZp+n0qv2Y8IomxnRjdkH4g8VXN
-	 Lz8kpgKFv0lHCWOMiRhAaEobXEvh/vHuO3rCeLzNcIYDp65WeOZPw0KkYmhz1xH0+yQ==
+	t=1796986125;
+	b=190rERKs/+Xt3x8wGLEO5oP0vWcg7NiaCqMgE8kSgJEaZscCysmCKLz6geSVODv4xOta
+	 v5lwjYVk0ZlpSXlHtjZZQwD3/BX01ifGNzAu7ADkutOCoSiDf3EMvkjIK9wTHzYmeJdak
+	 spGAAWjz/8BqYr6rA3S6H+lKD09ZuAygcQvY+0azrISH6rEJvEQkboi3IVy7p24WYK4JR
+	 SbrBxm9GvUHHC3WWVXSuGnS3DB8rmMdkxzzqiCpQm3jADvS160RneCPpcnStAVyzylvP5
+	 vkOuWmfdhH3oBYv5AgOBSGTVqM0uF4zkDKGOM17WWN+wcf3IUC+uvQq8GQq5pgXzHUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985806;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=/0tWPekjzjlVtj09F9bJZAbPJtV+2w9KzXZHrtrKgRU=;
-	b=3DPxXqUZBMJFzdc8WmaOLUkxzq1ajm9VGlIy+k3rjh2WIKqzvegc8z2QSY4zY/op9slH
-	 2vBSr5QePaKoPhpa0XLnU7S966GTg1r4DkW2QkVinfYzskl/UYQMSpM60r4Oxudps4zoR
-	 9Uu1q5FAqV0KUSMqJiAXNYuAt5IKSR+/eH8kXFa6kpVdoCzk62BSvKxsqiGaQCn1q9lOO
-	 9ZoX/X9aa8rKJ1wmFgLg5eq9A4PpayjXXfmRvwbmLtliG6xBB3tPN+J7PbOH8NrwUOGmt
-	 J7ECyhg9k3gr9AVBbVfZ+y2ypiv/4renhpzdN5EkvnZFDkDXsppqVE/G61IuVXKQeFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986125;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
+	bh=q2jS67pXBL/AQRu45c6tBAtMMmtTfnqYRm/yXPcXNho=;
+	b=naQlROEroVrPqpLfSbHUaCLp6HnHLvzR7GsQlvztJpoMIdas1o+CSptEzhEkRBj8KQzV
+	 0ElygIHWXxb12Os2D2j2Qe3cBmlS6kDClb5JPwRDvvdE4tDqgtu3gPZ9Ssz93Ujd+RYaM
+	 YH2wlnizIZkJG3Pp9zqmzEruH5tF44j6LMuYvb28PxUX/JMlUIY5rfkZGwElKuXwf8Xap
+	 vE7ON+nbz9LZwMLFUD0vMIHFjZbj8jTUITRR65W531MzwhNA/qPwvqggSlY9HUL2buK2g
+	 uqY4XnWIJZExSabTiaPJ5M7ZpN3OfYs5CNVZeYNhccqspSqRNqJL3XfmI8JpbIPnUoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=h71JtFjh;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2N9+B8kZ;
-	arc=none smtp.remote-ip=103.168.172.137
-Received: from flow-a2-smtp.messagingengine.com (flow-a2-smtp.messagingengine.com [103.168.172.137])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1IRlbIEO;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144CB606A339
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 10:43:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 144CB606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FFD606A325
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 10:48:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47FFD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=h71JtFjh;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2N9+B8kZ
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 05F0813803C6
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 05:43:24 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 05:43:25 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796985803;
-	 x=1796989403; bh=/0tWPekjzjlVtj09F9bJZAbPJtV+2w9KzXZHrtrKgRU=; b=
-	h71JtFjhjWHWX4N/lpmLuxxnPugGiyJNrWUTgKaJf1uFwadDpKIDOOEFnbwyT3U6
-	mlyQR7LuZKDjoqRzXNJrRPuGDwbyIRm0ckpQ7Ng362rSVTsXqQVDdftkMK48jIx5
-	fMkBebpR2nZKnleUPmdW2cyRFewJmsagzNZ0GUm+aWGCISbFZ5mJbhiVbs3FoIC8
-	1S2D7ACPBaQhVHmx4PR9ZJQa0CQyKOKdvzf3Ko8z2c6dQmqI8wQQf9CAE3/QqVW/
-	iMjrQw1zmbkFjFKuffp6xvzV2/u88ckKidIm9Aq5TKHcdo7745EPKG2MlZeVOGJ4
-	93E2MD2IZo9CmSVG90dUTg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796985803; x=
-	1796989403; bh=/0tWPekjzjlVtj09F9bJZAbPJtV+2w9KzXZHrtrKgRU=; b=2
-	N9+B8kZ0b6V4uplIzETKv8ie0FuRtuDDfhydRWwe75HVsS2CWSoSB+WnMZaUcwyf
-	BmQRv8x16te/aDJBD6N1yqK379y9u/TgdtvoBwsj9R4zCCqdg+HxITOD6QbIDCjN
-	OdMX1wSYaQvf9axrFIbBw1dJygEfkK4hPM9qzVi9og/l3C1TNPYGMGKz0yE8qAaw
-	jCqPn63tZyWEcDuvyCil3o9KlrAyrGQ/V/Iyg3ejt7MWvUsjPAX9l7/skFZEdtvk
-	gC7d66+zQQIz4sVdmOzL4ODfiPYnDHe3azyrVhbA6as3rLcONILdDUE2xZ8N9L/A
-	jV4vODPnHh6DtuzrWyJzQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796985803; d=fastmail.com;
-	mf=PGdlZXJ0dUBmYXN0bWFpbC5jb20+;
-	rt=PHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5kZXY+;
-	s=fm1:rsa-sha256:ZWLEJNk8ACqSdRPCYmWc/Ggr+WTmYTWuyP+xo3CzmmHYva6
-	yCz+E1frcNXVgVUVSU2b9mXcIdT4Gotn8P0Atr6rwTdMz8BjFy1CwhIarHe/CVYA
-	3BPWpUq3r61j4IGrKwmghaztnyGpAG/HBsJE3YSv+RamU3eyQyrSHyAw5oh2E6fy
-	hI+KFo/mdIz3Fh8b3qTfPbtBtF7k2HSugZr3vVZUF7sdBY5TvhBFxfX2UkOeJjMZ
-	2B0/MVmKQfcC8e7XvrmiRJn83JbwXlB0bZu2XHaD1LDfZfPaUJY2FpHsWWMx9mg6
-	Id/ymbHZK+JlnfFkAuEfeuq33Z6Ng7bW31Zf85A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:12ZGRr590ohrrgiW0KcrL5dbvk1P975PlXTL4sjP0vQ=:pK61iVwhan5GJ18z3tZ1hsHI1KscfE9KA+FLf31JWfo=;
-X-ME-Sender: <xms:yNMba2vudbS2SsQZSldLsHvW2kPZOTKTpCJktr0LokPKb9np5TF6zw>
-    <xme:yNMba2R5nToSXljdeAvN_KsXjH6-aLy6KZLsUM0mymXmyAQSKy9DqsPpdjTBOC_Gn
-    lwXahfGI6Q6GWmBSWNDFLM09Axgjjik4egm2yhi5hjTk0xJzgx1ytiD>
-X-ME-Proxy-Cause: dmFkZTGSpfuJEePYVmVPzKejszAn7Gmbg3CF0QX5pAJycG59cy3qd7S4cScXMdOhwp5QLL
-    arRtr0epB0/4ArzJz+4CRuZPfpnJp0ANueEK/58rWe24if7z60Jf1WB0hMLKVlzWm4EPlL
-    Nx+UTm3KJ9dDdcPDD+cbF3kj/P1JXYbe7q7H49vNGItsoIB4WkiE917ZJJ2rWtBGKpsXNY
-    +wmixbLU31WZ05Qa6GEbd8VHDwBlxOL+0ZOP3RYtHiTOSS9FIzp8frXf7C1iSE0a3LwGXp
-    XZttud8v6G+OvTPKztfBOVBjPMnK8w6wxw1AIjUAUKAV4C/k3qOQM/Ky4vWn0UwxYcsjZU
-    /9l2cbgEnW+0YG73roCNfMh8lKZa4JHHnFQaa2DzSQacaDv2jwDudE31NEnZ92DOTXVw1r
-    gdkenGXvdOiW5hFiEipkXUINvmv9ApmOn7gC2p3kK/2uLdeveD5Oz3km/p3tZ7sUr8gHcQ
-    j7J2guXyPpwNM+inncbkwii35QAjOHCqr4IX/cViLz8QoB4mvKdxv/hFAVPz3yLe1ohnMW
-    yvi5IVwVVYQRhlMnJtNpL5VCadBogBtYS3Mo459Xm6oOOjKQ29Y16GdXr74y9B/jlkbRCg
-    Q0+UMmSvE8L91rzmLoCOJpT5jqacrM7c8zLSpxfAYESOEsfYa57puPMDEz9g
-X-ME-Proxy: <xmx:ytMba81XzgQNbDTp0PzIFregVz3hB-eq6qDOPkVkBWSN3N446arlGA>
-    <xmx:ytMbayjeT3So2ZX8Gw1FxMI7lfHzf69cbVUn8UivRTawOlM3pRDJUw>
-    <xmx:ytMba4aaZExvf87GZ_78LMHSHR5pefaaY_O-1sMZEH2tKAzmqGQUSg>
-    <xmx:ytMba6QVX6wgiwkSJ0vKemqbGOS6D5STTOqSU6pWsyTeTZ-wH7KLVA>
-    <xmx:y9Mba6QwwhxEe-VYbSSF5cDaubwvINH__5UjqqLC2l3C3eoupsAyXwMj>
-Feedback-ID: ie0a04a87:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id A6A73F8009E; Fri, 11 Dec 2026 05:43:20 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1IRlbIEO
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id A3E421A1A4D;
+	Fri, 11 Dec 2026 10:48:43 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 795B660223;
+	Fri, 11 Dec 2026 10:48:43 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5835911ED04E6;
+	Fri, 11 Dec 2026 11:48:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796986123; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=q2jS67pXBL/AQRu45c6tBAtMMmtTfnqYRm/yXPcXNho=;
+	b=1IRlbIEO7HXNe1E4EW8NpXrmTDdU1Ah5vpjL//mXBERK/jyPi37FlIQmzYkd6tB07Xp8SC
+	gMd4aU37JiNpepBC6cfg0eAyAmdw3CVG74wZ1qLn4uBgv1oynDjVQXwQI9Rkbfn8WGkcRv
+	UJMurBwfkk3J7tZjhtLzqZio95E/nCjjFZVW8TT6PyN/zPTsuinI4DNfazyOzUkve2sXF7
+	sKZFib6BHIKIKOE+1RYuunwOMSOvvJ8YI1ME4o3G94xoaMyH0LgHnlSGq9Acug3rv8q/kl
+	eZZTIVAp+iMFyvHUqo3qqtF7NCbW2SXdV3WuU0jibcRfJBLtJQrA48gM9BtTIg==
+From: =?UTF-8?B?QmVub8OudA==?= Monin <benoit.monin@bootlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+Subject: Re: [PATCH 4/4] clk: metanoia: add MT2824 CFG gate driver
+Date: Fri, 11 Dec 2026 11:48:41 +0100
+Message-ID: <VvwQFzbvRaKU8zkPcbs02g@bootlin.com>
+In-Reply-To: <sashiko-outbox-260878@kernel.org>
+References:
+ <20261210-mt2824-clk-v1-0-3b9858947189@bootlin.com>
+ <20261210-mt2824-clk-v1-4-3b9858947189@bootlin.com>
+ <sashiko-outbox-260878@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -115,60 +71,116 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AbnzZLL-BB8w
-Date: Fri, 11 Dec 2026 11:43:00 +0100
-From: "Geert Uytterhoeven" <geertu@fastmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-clk@vger.kernel.org,
- "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
- "Ulf Hansson" <ulfh@kernel.org>
-Message-Id: <89bfd3da-7d35-4884-913a-aba91b0c4013@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-263100@kernel.org>
-References: <20261211100733.562390-1-geert@kernel.org>
- <sashiko-outbox-263100@kernel.org>
-Subject: Re: [PATCH treewide] pmdomain: Pass genpdspec to .attach_dev() callback
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri, Dec 11, 2026, at 11:33, sashiko-bot@kernel.org wrote:
->> --- a/drivers/pmdomain/xilinx/zynqmp-pm-domains.c
->> +++ b/drivers/pmdomain/xilinx/zynqmp-pm-domains.c
->> @@ -150,7 +150,8 @@ static int zynqmp_gpd_power_off(struct generic_pm_domain *domain)
->>   * Return: 0 on success, error code otherwise
->>   */
->>  static int zynqmp_gpd_attach_dev(struct generic_pm_domain *domain,
->> -				 struct device *dev)
->> +				 struct device *dev,
->> +				 const struct of_phandle_args *genpdspec)
->>  {
->>  	struct zynqmp_pm_domain *pd = to_zynqmp_pm_domain(domain);
->>  	int ret;
->
+On Thursday, 10 December 2026 at 12:07:34 CET, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] clk: metanoia: missing select REGMAP_MMIO for CLK_MT2824_GATE
+> - [Low] clk: metanoia: duplicate clk-gate implementation instead of
+>   generic helper
+> --
+>=20
+> commit ad2c4502639f588bd9ab03420015a6088fca8422
+> Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
+>=20
+> clk: metanoia: add MT2824 CFG gate driver
+>=20
+> This commit adds the peripheral clock gate driver for the Metanoia MT2824=
+ CFG
+> block, exposing active-high-disable gates derived from the PLL pclk/2 and
+> pclk/4 clocks through a fast_io MMIO regmap.
+>=20
+> > diff --git a/drivers/clk/metanoia/Kconfig b/drivers/clk/metanoia/Kconfig
+> > index 9f94e5f92203c..8ee66333b0b39 100644
+> > --- a/drivers/clk/metanoia/Kconfig
+> > +++ b/drivers/clk/metanoia/Kconfig
+> > @@ -10,3 +10,13 @@ config CLK_MT2824_PLL
+> >  	  MT2824 SoC. It provides the platform clocks derived from the
+> >  	  external reference and reports their rates from the hardware
+> >  	  configuration programmed by the boot firmware.
+> > +
+> > +config CLK_MT2824_GATE
+> > +	tristate "Metanoia MT2824 CFG clock gates"
+> > +	depends on CLK_MT2824_PLL
+> > +	default ARCH_METANOIA
+>=20
+> [Severity: High]
+> Does CLK_MT2824_GATE need to select REGMAP_MMIO?
+>=20
+> clk-mt2824-gate.c unconditionally calls devm_regmap_init_mmio(), which ha=
+s no
+> !CONFIG_REGMAP stub and links against __devm_regmap_init_mmio_clk() from
+> regmap-mmio.o.  Because REGMAP_MMIO is a promptless tristate symbol, buil=
+ds
+> with CONFIG_REGMAP=3Dn or CONFIG_REGMAP_MMIO=3Dn fail to compile or link.
+>=20
+With devm_clk_hw_register_gate_parent_data() as you suggest I can drop the
+regmap altogether.
+
+> [ ... ]
+>=20
+> > diff --git a/drivers/clk/metanoia/clk-mt2824-gate.c b/drivers/clk/metan=
+oia/clk-mt2824-gate.c
+> > new file mode 100644
+> > index 0000000000000..d9cc34eb63344
+> > --- /dev/null
+> > +++ b/drivers/clk/metanoia/clk-mt2824-gate.c
+>=20
+> [ ... ]
+>=20
+> > +static int mt2824_gate_enable(struct clk_hw *hw)
+> > +{
+> > +	struct mt2824_gate *gate =3D to_mt2824_gate(hw);
+> > +
+> > +	return regmap_update_bits(gate->regmap, 0, BIT(gate->bit), 0);
+> > +}
+> > +
+> > +static void mt2824_gate_disable(struct clk_hw *hw)
+> > +{
+> > +	struct mt2824_gate *gate =3D to_mt2824_gate(hw);
+> > +
+> > +	regmap_update_bits(gate->regmap, 0, BIT(gate->bit), BIT(gate->bit));
+> > +}
+> > +
+> > +static int mt2824_gate_is_enabled(struct clk_hw *hw)
+> > +{
+> > +	struct mt2824_gate *gate =3D to_mt2824_gate(hw);
+> > +	int ret;
+> > +
+> > +	ret =3D regmap_test_bits(gate->regmap, 0, BIT(gate->bit));
+> > +	if (ret < 0)
+> > +		return ret;
+> > +
+> > +	return !ret;
+> > +}
+> > +
+> > +static const struct clk_ops mt2824_gate_ops =3D {
+> > +	.enable =3D mt2824_gate_enable,
+> > +	.disable =3D mt2824_gate_disable,
+> > +	.is_enabled =3D mt2824_gate_is_enabled,
+> > +};
+>=20
 > [Severity: Low]
-> Should the kernel-doc comment above zynqmp_gpd_attach_dev() be updated to
-> describe @genpdspec?  Without it, W=1 and documentation builds will emit a
-> scripts/kernel-doc warning for the undocumented parameter.
+> Can this use devm_clk_hw_register_gate_parent_data() instead of a custom
+> clk_ops implementation and a single-register regmap?
+>=20
+> The generic clk-gate helper already supports struct clk_parent_data with
+> .fw_name, CLK_GATE_SET_TO_DISABLE for active-high-disable bits, and spinl=
+ock
+> serialization on a 32-bit MMIO register.  Using it would drop the custom =
+gate
+> wrapper and remove the REGMAP_MMIO dependency altogether.
+>=20
+Yes, using devm_clk_hw_register_gate_parent_data() will simplify the driver.
+I will do that.
 
-Thanks! (there just had to be one kerneldoc-enhanced callback ;-)
 
---- a/drivers/pmdomain/xilinx/zynqmp-pm-domains.c
-+++ b/drivers/pmdomain/xilinx/zynqmp-pm-domains.c
-@@ -146,6 +146,7 @@ static int zynqmp_gpd_power_off(struct generic_pm_domain *domain)
-  * zynqmp_gpd_attach_dev() - Attach device to the PM domain
-  * @domain:    Generic PM domain
-  * @dev:       Device to attach
-+ * @genpdspec: Power domain specifier used of looking up the PM domain
-  *
-  * Return: 0 on success, error code otherwise
-  */
+Best regards,
+=2D-=20
+Beno=C3=AEt
 
-Gr{oetje,eeting}s,
 
-                                                Geert
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
