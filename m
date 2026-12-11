@@ -1,65 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004108;
-	b=ht6fwRhQB+wjwRpmM+tf8DKIL1hVyH/PBk3b3ssYd1uAbfFYtg7rFzrM5GTI7DTQxLa5
-	 QcAW02j9YwZM/6N57OT3CjvEnfOi2GlHmg7bvPvBeLbSVOeB+gBRakFLMU6MZ/D5BxVwf
-	 4MmKi3FosUPCDBexhNOtyqwCa3y9lLUpdshxFonnvXWmem3HiFT8IQJTtM+Oc40AtdbU0
-	 OlMOC2P8SDNfA7M+jRK1gVjuKUydSQO9kwq0+TEINEtJMAOT8fQqNCLvutMYanRCA7BjJ
-	 cqt/l16KlP6S8sAtPVsaPcocLNIRsXSZw1zt2VldnSkxxXnRgAzPaf26XUthYPWgCBg==
+	t=1797004561;
+	b=HHRCVfWaPgQdq1UHG2IStEe81Ecu55Br22f1IyRJ+BjIbi/iMIvOa/aH8ukLbyRe04Ms
+	 JhR0vTdwjLS2tHdlitt9VjZnpSRMPiwp9Ys9A06KHeo/97kM3lENcxDlocs0lwqYcZK+c
+	 Pp5AHVOza+iuK4b6UUJfNVK2DrdYFZlN/37d6XMT3n2xFTL4y8bNVuYm0YfY/e8uDnI2N
+	 O2owlzWjB4YLqe+8T5kJYgIf1sGmgoRO43Y/vbk5m/uJ6rLwASxYBN1m2CjtsNFCHd2fq
+	 O8aoAaHbeSDrnBaz97D/PySN7Dp4UbycsWXP4E/J7jasXB4o061iqUhcRexmuMObKLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004108;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=yugAmlH1/kAmGVOw0OBy3ZvFq5+jeNP1X1xA25Bdy6I=;
-	b=gbEF2uisNHgX6B5F4skkdE/RuVE6H0URd0eWweWV0dz1lua831jy1s3jqwXSLYN7PWNE
-	 yIX5JhUIC/ieJMjatIrQYiXhZbRivlGZ9r4ak7biAwah19Gpye8CnP1zg9Kt0q6BeT1t3
-	 952rQqvFvxOixyobDaureGNf4ygwL6MXOgB62H4r2wRptSrdZDS6y4h9FLGknypUDDyFC
-	 al0/ruSl8fcsRrFy/5wmnHewjsvML3Oa/SQ6qAeOBy710T8u2LNmJJVY0OkUM2Z1YBPXm
-	 zXhkn107On/bBsnYD4OoCMHLfbO4WJKFGMB1dhZLkS2JDXGlfOGfhUqR2mr258Ty4eQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004561;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=OcYS4j/m97PjT4OyhVqJWJulUpJyrcqO9QopD/6Uw9Q=;
+	b=v/mhXLIles1r3cqsCS5DXoIqWZ+Dmj//MSQt+R0gt1VETCqe0qCzpqXMfceumg49ZsJr
+	 CF/u2sA7VvkoFUL7JTbhh6anw4vUdyihol9CVACmGOLDhWLa4lPeATKqZuco4s6uaQTQV
+	 eV8kUTD6hPeqzZjULUI8Go/F1C8HAgRGnZWq8m1Q1qmX9HFbxjzA451p1Xz3u9URbHeDQ
+	 CRP1x2nrgBMBlL1sd2DcwuSV66kaRIHutQfBf1xdtvItM6QmClRiNlLzLl769WL/zm3kv
+	 T8jhGnCnhCAR9UhDd931ZEcg34m9HYPfMmyJCbGxSnY5Jt47SdpJUFl1tS3ck7oXolw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="HccSU6/I";
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqWnefEf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80329606A31D
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 15:48:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80329606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7EA6606A31D;
+	Fri, 11 Dec 2026 15:56:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=HccSU6/I
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=yugA
-	mlH1/kAmGVOw0OBy3ZvFq5+jeNP1X1xA25Bdy6I=; b=HccSU6/IybQeWlFsGCb3
-	QeTe4VHQHnGkbHkBTyZpAu0cin3LGIVCL5ZaDVwfYd9r7cunUnepVt5kUk+a6fXb
-	9zD/y7xroJEL32XrpUjZ1Rm+8GI1EhHVna5jqxm2K6UrwvSU5J2XzalpC877i33d
-	UbSjpXdm7jIfo0uw/HzNifSHmMpcFk4QPIbwNOSvy83yJRTJ8L0xkDxVW8zZux3P
-	x9A2E+2pLkbfwGe4ib9iTgLNEXk1vxCG5+T//uusZFe7opaRK2mtBXby4+ND1zBu
-	PGKAPciz9kzgJQxSGbH9FV1YZWCAopXYnZFwBzRSdZ855jDmut7f2zVeYCxKuZhS
-	wA==
-Received: (qmail 1501274 invoked from network); 11 Dec 2026 16:48:24 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 11 Dec 2026 16:48:24 +0100
-X-UD-Smtp-Session: l3s3148p1@8xFRn11irNMujnvP
-Date: Fri, 11 Dec 2026 16:48:24 +0100
-From: wsa+renesas <wsa+renesas@sang-engineering.com>
-To: Biju Das <biju.das.jz@bp.renesas.com>
-Cc: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
-	"biju.das.au" <biju.das.au@gmail.com>,
-	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>
-Subject: Re: [PATCH v5 2/3] mmc: renesas_sdhi: Make tmpport2 register
- configurable per SoC
-Message-ID: <axwbSDhbZxokwcO8@shikoro>
-References: <20261211-sdhi_hs400-v5-0-d885ad14bdf6@bp.renesas.com>
- <20261211-sdhi_hs400-v5-2-d885ad14bdf6@bp.renesas.com>
- <sashiko-outbox-263839@kernel.org>
- <axwZGOaBVOhq2iGc@shikoro>
- <TYYPR01MB66033A8E888731D6FFA627B086532@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MqWnefEf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59FF31F01564;
+	Fri, 11 Dec 2026 15:56:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797004561;
+	bh=OcYS4j/m97PjT4OyhVqJWJulUpJyrcqO9QopD/6Uw9Q=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=MqWnefEfelfwcBdY2VQLENqx5HBVvMd0gEtGBczBkaShmxUlhXc1ZjjYP1lIn/9Hj
+	 4pVv9YgjfF6etm7suI5WM98w7JcvCGbOjJLz+PplZDth21Vu5Wrl0mqOzCanO6j4WJ
+	 ITI39HeyVvrv8+PxxNlG4GH1p2gYh2NZX1IiQPIt1SIq03qI4eq+tDtbSzasOGC6AP
+	 C6z1x5MJvUFw7ImSSDbc9Wb1iihmurpPxICFoqU95b8Ig0WjfaAJwkcxOulxsFlwxW
+	 9aO52mKbIyl0xacswSaQ1HRgIm31tnrITCmxIcoN+woTkZd7wFZMG9dIg22flUQH27
+	 Z6KA1s66E1Wdg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xc2yU-0000000ACMt-3pXj;
+	Fri, 11 Dec 2026 15:55:58 +0000
+Date: Fri, 11 Dec 2026 15:55:58 +0000
+Message-ID: <86o6arvmk1.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	"Oliver Upton" <oupton@kernel.org>
+Subject: Re: [PATCH] KVM: arm64: selftests: Don't test invalid values for NV's view of ID_AA64DFR0_EL1.DoubleLock
+In-Reply-To: <sashiko-outbox-263514@kernel.org>
+References: <20261211131212.2774048-1-maz@kernel.org>
+	<sashiko-outbox-263514@kernel.org>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -68,14 +69,96 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <TYYPR01MB66033A8E888731D6FFA627B086532@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev, kvm@vger.kernel.org, oupton@kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
+On Fri, 11 Dec 2026 13:30:17 +0000,
+sashiko-bot@kernel.org wrote:
+> 
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] selftests/kvm: guest_code() still asserts dropped
+>   SYS_ID_DFR0_EL1 on EL2 VMs
+> - [Low] selftests/kvm: missing Fixes trailer for NV set_id_regs bug fix
+> --
+> 
+> commit bb7fbc4758d3eb6ba16f4c983f127b017e9f12a1
+> Author: Marc Zyngier <maz@kernel.org>
+> 
+> > KVM: arm64: selftests: Don't test invalid values for NV's view of ID_AA64DFR0_EL1.DoubleLock
+> >
+> > Since 49da9872a6a6f ("KVM: arm64: nv: Don't erroneously claim
+> > FEAT_DoubleLock for NV VMs"), we accept userspace claiming that
+> > FEAT_DoubleLock is implemented even if we don't support it with NV
+> > (and blindly ignore the invalid value write).
+> >
+> > As a result, set_id_regs fails at the very first hurdle, once more
+> > proving that *nobody* runs these tests for real.
+> >
+> > Nonetheless, and in anticipation of even more brokenness, let's
+> > create differenciated check-lists for EL1 and EL2, and exclude
+> > ID_AA64DFR0_EL1.DoubleLock from the EL2 list.
+> >
+> > Similarly, ID_DFR0_EL1 is dropped from the EL2 testing, as we are
+> > not in the parallel universe where AArch32 and NV actually coexist.
+> >
+> > Signed-off-by: Marc Zyngier <maz@kernel.org>
+> 
+> [Severity: Low]
+> This fixes a set_id_regs failure under nested virtualization.  Should this
+> include:
+> 
+>   Fixes: 49da9872a6a6 ("KVM: arm64: nv: Don't erroneously claim FEAT_DoubleLock for NV VMs")
+>   Fixes: 2de21fb62387 ("KVM: arm64: selftests: Enable EL2 by default")
 
-> we need to define tmport2 in soc specific structure(sdhi_internal_dmac.c).
-> So, it must be in header file for sharing between 2 C files.
+No. selftests don't matter at all.
 
-Right.
+>
+> > diff --git a/tools/testing/selftests/kvm/arm64/set_id_regs.c b/tools/testing/selftests/kvm/arm64/set_id_regs.c
+> > index 1d2cc25cb3f4c..2d153c8e251ed 100644
+> > --- a/tools/testing/selftests/kvm/arm64/set_id_regs.c
+> > +++ b/tools/testing/selftests/kvm/arm64/set_id_regs.c
+> 
+> [ ... ]
+> 
+> > @@ -248,6 +259,24 @@ static struct test_feature_reg test_regs[] = {
+> >  	TEST_REG(SYS_ID_AA64ZFR0_EL1, ftr_id_aa64zfr0_el1),
+> >  };
+> >  
+> > +static struct test_feature_reg test_regs_el2[] = {
+> > +	TEST_REG(SYS_ID_AA64DFR0_EL1, ftr_id_aa64dfr0_el1_nv),
+> > +	TEST_REG(SYS_ID_AA64ISAR0_EL1, ftr_id_aa64isar0_el1),
+> > +	TEST_REG(SYS_ID_AA64ISAR1_EL1, ftr_id_aa64isar1_el1),
+> > +	TEST_REG(SYS_ID_AA64ISAR2_EL1, ftr_id_aa64isar2_el1),
+> > +	TEST_REG(SYS_ID_AA64ISAR3_EL1, ftr_id_aa64isar3_el1),
+> > +	TEST_REG(SYS_ID_AA64PFR0_EL1, ftr_id_aa64pfr0_el1),
+> > +	TEST_REG(SYS_ID_AA64PFR1_EL1, ftr_id_aa64pfr1_el1),
+> > +	TEST_REG(SYS_ID_AA64MMFR0_EL1, ftr_id_aa64mmfr0_el1),
+> > +	TEST_REG(SYS_ID_AA64MMFR1_EL1, ftr_id_aa64mmfr1_el1),
+> > +	TEST_REG(SYS_ID_AA64MMFR2_EL1, ftr_id_aa64mmfr2_el1),
+> > +	TEST_REG(SYS_ID_AA64MMFR3_EL1, ftr_id_aa64mmfr3_el1),
+> > +	TEST_REG(SYS_ID_AA64ZFR0_EL1, ftr_id_aa64zfr0_el1),
+> > +};
+> > +
+> > +static struct test_feature_reg *test_regs;
+> > +static int nregs;
+> > +
+> >  #define GUEST_REG_SYNC(id) GUEST_SYNC_ARGS(0, id, read_sysreg_s(id), 0, 0);
+> >  
+> >  static void guest_code(void)
+> 
+> [Severity: Medium]
+> Will dropping SYS_ID_DFR0_EL1 from test_regs_el2 cause test_guest_reg_read()
+> to fail on EL2 VMs?
 
+They can't fail. There is no such thing as NV support for AArch32 at
+any EL.
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
