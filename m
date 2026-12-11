@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796960179;
-	b=u+pJ9mW1otTDAnNWc3f5sN2d/MJ7MepYVvWTTItltkzUErKZC4jM11FzlPW+UaB9xjeW
-	 b91uh4SM9aI3hD6dbNU4xvc5Hf2NYruuyW5UJkZwk2Fe98qq/mNordoc4zuWIIxyKhmbs
-	 Txmzmy7UGfw1pYsV5RJ1vnnZVjicyVhyrjKnouOSnBfAARUYRqS/fMO5xqwU/WrcUsXhH
-	 uxh9Wk+IWw2itzxTH3Fk3Pp5th4jr2niUK0xevAzpw3XV9eAzt8YQ7hlF6oFywjSQ1CL9
-	 HHPTEXffsNg2jxJwJS3SaQtGfEd4fpzSEctwpNKiDfAYE6Q5fOhwMY6w37AS2kzaWQA==
+	t=1796960181;
+	b=BbXcyFI2/gmFLJHdgZDktRY7iihISIeVlTgCTSSmzjqL/BL1PYbw6bL4fcPJ2r4GCdp+
+	 2Br2rM0P0QbQIqslWbll43OlZxYxZ0TRoQXXvGQBrrmH320HDPQteqkxvvr7urlP8hFG/
+	 O0TzZtix7EDs4j1MDMbW0s4aZxDVTkhywm++oaLoleZqcbWy3MRTkNGv2JrkmKIWopiyj
+	 thPfCn4tgeS91MpI/2GI/PBDflAuFCedvWcAnyZ7/ABH4+LSqDJgHlNYpyhLbcSmSaQiG
+	 xh9GnKCUjW7Qd3hO0pVE8rhq/L/flUxcuZrnCpv2wDSRBadpXyD84Nq2G6eJo+RyyuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796960181;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
 	 Content-Disposition:User-Agent;
-	bh=HHBabYa3LfxTgXhHM3l2Rxxv9zBySO6HFCUn2743gI4=;
-	b=Mib6HvSH8awSNlRAM6Tlt0Y1L3UJFM81rF/mWtZMdg+Wg4/HjKJuVo9o/cCvcMggXBTZ
-	 zGi7U0E+al9oDlp4tM6DA4+jX/LTahAqJx5uDf4sz1GiIR2xi/VXItjFH2dLMg2Ic7gHH
-	 5ZJlUZ7s3Pmu4f4ds3hyLu1nbB2ybwdvHIWTymCmvoXsYtnHfFjbZ3/I6+GLGWI0sdupa
-	 g3A1Qf+k0n6xz4fpvwx74yiqMJ4QvH7D2k0uXTViDqK31rp9XI273lma2ocym2xyiIB0C
-	 IwVRcp5h5WY+k+azcPBr39HmQ3X+xVSyRofdYK5x3RlNupnNy1zx7rkU9Oj/Br6Pe+w==
+	bh=DKDKmYGMoaRAfx31mRs3Ez8nbtek47BTa5CnM70cTOM=;
+	b=b4JjFJKsE9ABGypqu3oY/R+5GeLTII/WoaOsZLG+m+XOG96k66ifX0M7AHVLzO4pJ1Cx
+	 AmzUXosG8ZUCEZsI/rNtWKLymHwOkJ2V2+h+0bhFBy6mmC0zw62ihLpg6XJEN948i/+b+
+	 uXYJYKBcLw2Fx8yJk6qoSGw+vIi1hCw3Z9BSYzLd0HnufFbYfA/jJDP/HzBWTWi//Yxil
+	 7mVU/+Hf9o3CUZTtN4yUDtyGv2orzIaOl0QDvYaqc555t/16hgQcUl69X3TcClkOiGtKG
+	 od7bIDPIV0cc4jLPhPqA5kn0XLFZEuDdVWtkFGYGgfwoIXRxqglYERbLMcwjsF4G+Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rpdYI4H4;
-	arc=none smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="KI7kN/35";
+	arc=none smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44520606A31A
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 03:36:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44520606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75922606A327
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 03:36:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75922606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rpdYI4H4
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b4d543b6b6so3191837b3.3
-        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 19:36:19 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=KI7kN/35
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b10d24345dso4415897b3.3
+        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 19:36:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796960178; x=1797564978; darn=lists.linux.dev;
+        d=chrisdown.name; s=google; t=1796960180; x=1797564980; darn=lists.linux.dev;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=HHBabYa3LfxTgXhHM3l2Rxxv9zBySO6HFCUn2743gI4=;
-        b=rpdYI4H47FwyaEW1BJErAd8ZYyV9Cceh14DiqIOLh2irCgboi48EXKj6lKzkmRU1sQ
-         0VvQx1xx80D0+fMSN92r3gkpkHNklaqA+htM7g9/jrvqNMlvYzT/wL/4VTM2zNDWES2u
-         SP4qWHCco0jJBcmYeDmK6Ne4/PqA6WM6LkJWs=
+        bh=DKDKmYGMoaRAfx31mRs3Ez8nbtek47BTa5CnM70cTOM=;
+        b=KI7kN/351QK6tbLKnkFtcAU6ZhtfBTYkYVwyeU3KMdb8t5PPdULgDgD5WOGdXD9jED
+         iFfv2m8ixG9fkrzkOoHqhkXSnpoxm2cXO3dGUu4AQedCBjRYJrK845nQIH7IQk8p/8iV
+         rrT33y/AAza3vi2WleBiZzqdJ+6LqDAbIxeIs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796960178; x=1797564978;
+        d=1e100.net; s=20260707; t=1796960180; x=1797564980;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HHBabYa3LfxTgXhHM3l2Rxxv9zBySO6HFCUn2743gI4=;
-        b=FXaJ9uwnveBkPK/hLMpVSYpZP/B+0gKM9YOWUDvvSJf21Qv0DN6EFU00OHalFEGu0R
-         ig9f1Aa+ybDA6nkYbe6FZeozBNlzAP6FRPVRhgwBTu9Zxv3QDfvHQluQylYcblIO5eV0
-         dGnC8y/D0KBsIE0063dXYEsMWNUtYoQGwzr8VmNNG3PWLVHdGUc/Hl4HunQF4mwf6mCo
-         n2NkupR+Otwp5jClv3RHJ5v7Yu10QiLw/4vjrSrnhH9GmaXQ5k+ijxpde09LnAitma/C
-         Wb8mLMUsgD0hA8LEb/11k/1admEm2mBgjWPOfF8lokkaDL7Ban2gBFB8V2RMgf6WHyhy
-         YSUA==
-X-Gm-Message-State: APuU4Z+6Bfzl/U5U1H7OL4xYKyo0gt92VFSyMopUGR2SjQVRYSHHcwF+
-	mgHmiEYyrbwxS/6C5d/tLz5wY1CbN/EMW+KFi4LwMUU43lSpJWxhcfaGoRhRlQOCLqzGH+zJvRf
-	rptZ7/nnZmJ8K
-X-Gm-Gg: AZFdTZeK022iShsHfifVRP3l/dlOT1CUeZPuyjBJWA3ywGabzL7PL62GqXuyEIKI55C
-	qIIFeM0GIFma88M5vVTFL8lp0mo1iKLiazVfjgJwxvnDXzAQq5zLiZia+YWGI52uJ1s4faLrbip
-	6q0Dab7c2s93JvMKy4e3KJozBZyPxC4uY/EV+wjQsIhUv93xv1CruyeFgqGFWY3Lug/E0b9D/I2
-	IaL14X0oH0tH6pDIGiiiYX/a95tZZanBPQ2Osl//BOujTqJlFzuhWnfskBxHK8rDCUEqNc1iSeW
-	+CO3gUZdPN/Vz40kyKrg2LVKQeK93SVq75zebNhQ2zz22yLI+TGAtsfDS7JdbUFIobpjcG1Q2rR
-	QDgn2tuvQQMXlRQJsyEG1A4DVpaB9rwd86/yqobG59ks9n6svSYXhKc1+xb5BnAoZSmrmgDTHlS
-	tW+GIl5/vVMFxKxf76ew9O6mfk97SpNUyWtk7sST9WbI/O1ZBFnqTVfyzhUFd00PgqHXjXREgX1
-	Ync7ol8pnBSaH+7lJWT+kGtKRauzbstgd3s1z1VWDWkS9agPCqHYjyrNFrCZKWM+D/WYhJ/G4N7
-	gWYValp8VXtIKO9kkBLrdqAiY13yCU26dsJ79I4c4JzHcGPPIJttCd454l6aB4mJ6U/D2Co1iGT
-	u57xIap1XLAZeGN7dnr2nRPBTu1DYUZ0q6ROhY/LAk3r0RthGtJVOk3Zt4iyPG96eHBAWr4Ul0y
-	NhGvnsbFmvmPTN970uaAhvVxDdb1Ag7FUXpGjuYmy9fPdmBcRY2rOu/k2IpO8y+gAizrtcsGhnm
-	SsT8DTiPAv56xFPczA=
-X-Received: by 2002:a05:690c:6e87:b0:8b7:5996:cda2 with SMTP id 00721157ae682-8b75eb2fdeemr5483837b3.101.1796960178322;
-        Thu, 10 Dec 2026 19:36:18 -0800 (PST)
+        bh=DKDKmYGMoaRAfx31mRs3Ez8nbtek47BTa5CnM70cTOM=;
+        b=dnDm6F+ycbu+kejHIWmEzlo3C4GCiHYXM05AoxcelOLmoSxxk2OjjlmZhUmhzIKFSu
+         Np1EKh6BUCTnsHvFjelUBbQQELzghPwfe8sZcSjUB1KchKpY/Lo2kvRYUM5HGIkfHifK
+         cFi5bZg2dLxdA5ygyT+HLkpeclrm2sbaTphmW9tPjo/USA4AvCmK3sBdol4MSilUM28r
+         C8g90LBgVcgZGhfQ9wFRwxLfp+bNeugQTRbcEZB42+o96fTt+h3jcRi8vJQ9vsex529v
+         Ezl8pz/yaMyOG+uDKA/EdjttRHQFsQrjDjM4c9GWurYDShSYnwWetKREivX6ipd540XH
+         JAWg==
+X-Gm-Message-State: APuU4Z8x9w/3ppGHIkm31/K9GbnptPU6quU+Bp1LHUtuJnEEoN+fKSgJ
+	atavjQLr8kRwJN0T873OkLw012aa9NHChWFShs3fv9BaxErCOJCJGbi8gHgwxgbBKRkkQJJzR+7
+	rbJojDKpH+iUG
+X-Gm-Gg: AZFdTZexgwoYQBh0bR7kV2biE2+fbdGiZtNCa/GFAbbrlchJfk2FGvLRDyDfI1U4+N8
+	TBSLUz04FA+5eGqu72OYe1v16E7Nkchi74XuxVjS3dtGa093XE9zWL9OUyynTxLlQ1KVzkGUDHP
+	9K9FTRDpOCeIo+dwNbwXlAnjQ4+25c26PYrOaqs6xBzi6buhwvbuWmeHPrjb6qPMw6gnq8YHs1G
+	3aqXYkjrXkHab7nMm7jQYLVqu+cb/m1Px1sNBR9qTT4fhzOvUTVCgj8Prvi1qf/V39N3Cflcuh+
+	VYP7wFOlTuB3U7YaILlSphW6aYaJ+0QjNOTqR1lbR/U9TiqLp2P010K2+GhichGxAn54hO9K2Ka
+	Ffe3Z58pNi/GaiBkImNb7FpL6STlEUXiYzqUA0jJeAD0rbWQ6xUk6JaWINGBRgIevd7k3zXWyTW
+	o6asfUI36QfWPla7aWzi/NROdGJfaI5un4nruLWN8WCt2Ufs+TTWMYqpvc4/n2YEVnueOmFcmmI
+	D9FZLsS5Pp+2EtUGUizJkCYGAfsRSNniaJQ51Gy/xHZ4lQKvk00mPnFlvcIUOW0/MLzasF/xFva
+	ssnhZ2xWXcvDWXjxDy9pmX0O0bhx5nkYy5mx1DMWS1MmAwcTScVdXm0+LtPe1M7muQ2DMuAJmB4
+	i4m/Ih7WLin8Ey71OC7GarmUwfJIjGhkyOBzz+H9YBtsbqwhcX00FSCcYc68bmU+tA3S1+6dkpj
+	rE2idjPB6CPZ5yZS6vw28sxrjBfRns2WJHJA2rd4xKJSIa4YzsbXRRXEofuiVhopN+Fzwq2jA7s
+	OJyQkE3nUqczMmz9gI=
+X-Received: by 2002:a05:690c:c511:b0:8ae:a0c0:4643 with SMTP id 00721157ae682-8b75eaf4655mr7018847b3.26.1796960180441;
+        Thu, 10 Dec 2026 19:36:20 -0800 (PST)
 Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6805056520dsm671323d50.0.2026.12.10.19.36.16
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ea5ff43sm5352807b3.1.2026.12.10.19.36.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 19:36:16 -0800 (PST)
-Date: Thu, 10 Dec 2026 22:36:15 -0500
+        Thu, 10 Dec 2026 19:36:19 -0800 (PST)
+Date: Thu, 10 Dec 2026 22:36:17 -0500
 From: Chris Down <chris@chrisdown.name>
 To: sashiko-reviews@lists.linux.dev
 Cc: Petr Mladek <pmladek@suse.com>,
@@ -92,12 +92,13 @@ Cc: Petr Mladek <pmladek@suse.com>,
  Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
  Breno Leitao <leitao@debian.org>, Xuanqiang Luo <xuanqiang.luo@linux.dev>,
  kernel-team@meta.com
-Subject: Re: [PATCH v9 06/18] printk: Introduce per-console loglevel support
-In-Reply-To: <sashiko-outbox-253281@kernel.org>
+Subject: Re: [PATCH v9 07/18] printk: Iterate registered consoles for delay
+ suppression decisions
+In-Reply-To: <sashiko-outbox-253301@kernel.org>
 References: <cover.1796617059.git.chris@chrisdown.name>
- <1ca260445f025f239da5e2991d44bbf5a7aa670b.1796617059.git.chris@chrisdown.name>
- <sashiko-outbox-253281@kernel.org>
-Message-ID: <axtvr25gWQdwHibM@chrisdown.name>
+ <1d31d23ffb33cc05170d84dcc2d688233f86b2d4.1796617059.git.chris@chrisdown.name>
+ <sashiko-outbox-253301@kernel.org>
+Message-ID: <axtvsVLQbXgNWUZW@chrisdown.name>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -112,26 +113,16 @@ Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
 sashiko-bot@kernel.org writes:
->Does returning LLS_LOCAL whenever con_level > 0 break callers that set
->console_loglevel to CONSOLE_LOGLEVEL_SILENT to suppress console output?
+>Should this loop skip unusable consoles with console_srcu_read_flags() and
+>console_is_usable()?
 
-It does for vkdb_printf(), which is the only place that does this. With
-LOGGING set in kdb, a legacy console with its own loglevel can print what
-kdb_msg_write() has just written to it a second time.
+Without this series printk_delay() doesn't look at the consoles at all, so
+a message is already delayed with console=null or while every console is
+suspended. This patch only stops delaying a message which every console's
+loglevel filters out.
 
-As far as I can see this already doesn't work for an nbcon console with a
-printer thread, because the thread prints the record after vkdb_printf()
-has put console_loglevel back.
+I'd like to keep it to that. The plan is to move the delay into the
+console flush paths [0], where it only happens for a console which is
+about to print the record, and that takes care of this case as well.
 
-Petr, John, I can think of two ways to handle it:
-
-1. Have console_effective_loglevel() use the global loglevel when it is
-   CONSOLE_LOGLEVEL_SILENT, so that 0 also silences a console with its own
-   loglevel. kdb then stays as it is and the same would then go for a 0
-   from loglevel=0 or kernel.printk.
-
-2. Leave this series as it is, and give kdb a way to store a record
-   without printing it, eg. a flag on the record like LOG_FORCE_CON. That
-   would cover the nbcon case as well, but it's a separate piece of work.
-
-I'd do 1 for v10 and leave 2 as a follow-up. What do you think?
+[0]: https://lore.kernel.org/r/aTw-nkRkuzQbFiLm@pathway
