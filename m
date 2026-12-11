@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.161.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797031666;
-	b=1/H2ajr7E5McwELPuUJaK+9xNylKT90fb8BbkxeoKR1JrgLJ1NcKJxtV/WYwkFqWLWdc
-	 skKDRgjZtCHgGJAUNI/8jvUI+/omRvxLsSrowTnRNwaV50YNCtqNgAfWq/8YgzcMPNTjv
-	 uNA0yBQkxTAlmm16V92bbfr35sm36yc2mGiRdH/5HeHcx9qSzkT7pNiIPezCBhfLgayWJ
-	 h4okVnkn1zejOdMP3UL424f7wyN6OcczEPJVFGtpHLsZd69BpFYoQPJBhuZXwdh9ShWgz
-	 /HPRLeNoa2rWy6MEa6uAZRtNSeGTdlU56+d+bFRr80dCA2E+RqA0RcYMQcSarBc5vcA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797031666;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=k2w7t5OnOQqaio1mpBswU2zCM/M84BExoXJo831hE9Q=;
-	b=d97Ed7MxYhTUoK+lQln9mRrbualHFC5374TXJ76BkZPov5qW+hXAHZuiKnuRD9hWlzle
-	 kKMXLH4L+sG+LC+AQMIWYRKyhMW81t/+W0sAzVJZj0Bv7IGifk7MZLylT4CJeY8aqVfgm
-	 aNJLtAIq0wD1QjWoTIrHPhBVM1bQVjpLEGJCSN5Z/4XPZDjEXozbfvVEN/mxaWnW9qaWF
-	 j97GXF4emSe9Vug1cBNOx7sposRpJ+5prz0QBLrd67QmSkXqinJ9xc+CicPfHpKcsE+dQ
-	 k8rYKiuEjaQlqsWHup8aMxVcR3strKsY8Gx+isnQBoCnErD/5GK2J80uqW+tB6kQeqw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Hx1L6yLs;
-	arc=fail smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797032464;
+	b=ujbdv5Ie+pTegNDkSQ6X5zt3PgQVLgtBRSZlGNWXXjz3/sRm0biwWqGTzrvKRzlOJ3v4
+	 0l/3M26ltQRmuXPHvULy1RjjOsvoIVN8yv76hLVGRogI86AEDQeY64vXyyREYLa4ZcTrk
+	 XCT4kgbGaelXvf9K3FEml3oG9OOUBITREvRqeaguWkMKt824CNRAgZGwmGF3GeYV4IC1W
+	 EEBNe4p3OIE7ZLkgR5wFY29wvEDSj/xUGlKkL/MQbZPV5JYZAlfysplDoX9XT5VKEr6N2
+	 1B9SN97W5vJ5GiidNCw15fCVmZ2ri33Zhy4vwEcowyqUgRqz33s/Q0gECBZgk3rjmVQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032464;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=OAGy6SBO98QCyKR2g1vzAnk54TA3b3HN/6hfuUiNL2c=;
+	b=Xg4MslTPJm/9XniCoiUS5eGR+NhApWLIlCv2TpPfduKunAiJJ4c8d6nTDVnsXnrsUQlJ
+	 B3HJkZBE2c1vTnsxr8yJMDNn781FnAzTynsXKi3n+4VKXMZFoBH5GEhhvo29ynohmjIwO
+	 P6x04hhRZsRu52kh4zZ/ufn+SVWZeO47R7PqATARu8p3hZBKPsUu1PvGEQoEYDeOUBSki
+	 iYiYo3QiNbDL5CNbQqRyNNIgAvBpP+sPls//HUksUohyOXvhNV1VSAJXNfmYsXNdON5yF
+	 ydlDqraz1fonHBBNnkjCs8Jooo7X8Hzu7wZorhxOIRrW9wlFDi+NdwwjsBDT67iP82g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3TKNZd3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25F4E606A31A
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 23:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25F4E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705A5606A31A;
+	Fri, 11 Dec 2026 23:41:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Hx1L6yLs
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-71c451c1efeso1053734eaf.1
-        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 15:27:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797031665; cv=none;
-        d=google.com; s=arc-20260327;
-        b=T4E9F2geH5Lph0WPzLfoEful25Jbq5ygpHIxmi7/YS3xvYZxlV7K9Ypyk4xewUhnz3
-         qu29aTU3YsBWD2f4nYS7nsr8r/Q1clQB6ssYChGfs6swVgJZQ77h+6E46hl0GNPsSIka
-         /y6gqyZt2jSr9VSHUfmtIdD/ST8vGkhGcHh1U0ywXuonR4YUmVrBGNtdbZJersfG4T9b
-         jsgXuKd27ddp9eEu+97TVoq/7NkWNyxtrqob0PGBsotvHDMqhshDv/gF87/iRmqHEdbz
-         nsN6SJS//aLvwR088liTMrJqxpmuzpXr3PDuI9GZFtoBzdbncXtlzsOpZjzXOsDDzh1q
-         VW+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=k2w7t5OnOQqaio1mpBswU2zCM/M84BExoXJo831hE9Q=;
-        fh=/qU+yrYvr4MDoF1NVWDDCongjaKy85ReHk7GnUSfThw=;
-        b=jct0u5DT3Zrbl5cUULhcKyFBZJOe+xWvouPngGNgHS8YJlzf0HJvwoSMMOyE0iqf4u
-         nEMmBvpcXyhrOHPKurUD6fg80O8MWrm9rlcQUR1u/VI2gYNHSnLo7DQuL3y+THo/BN8W
-         5bTDICpEJRcdwL1rMybfrgb0pfW7ZE9KSVUgkgl/dd1y5UItOE+WWWKRrYYLN2bSCuKF
-         ZDk+Unw0AgHVdj+4Spr44FcZWyAu1hLD3UyVXLm5uNQ8Ypuvw0TFUqHx53OyA9vQhzrj
-         MVVqRhqicfYRHgICT8tTFPpGpK7v7rqPXvvQA13twCc2GybXhKjx2mnEL44selqiUb7e
-         o95g==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797031665; x=1797636465; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k2w7t5OnOQqaio1mpBswU2zCM/M84BExoXJo831hE9Q=;
-        b=Hx1L6yLs+HGnaN4bqmzc/zlpH6ZXyNdzirO2si86JSxIwlQpIrvbRdqjBGsOBWXHKn
-         shQ7zsQv+yONtNauST21KmzWAMdO6+nv58GaZD9NhAfyrP6YwViZTIbg3NTEDgFjJipf
-         XE8JK3zS06jcFeCLIpr2f8OWYO5sDJstF03A20sHD2acIdpt0Aj6jAGl8XJ2GaKLTZ9r
-         q4gaGto22qp4UkWk50r15eUvVh50wo86hhawENePzIpZoK4em5mcJbl5kRhANwsEo675
-         /XLM1lyvCH+IpMl6ffbEyAQ56xglxYGHiMtijm6snE4qg69jg7M4yIhnXlERWO2n/zwa
-         Fk8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797031665; x=1797636465;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=k2w7t5OnOQqaio1mpBswU2zCM/M84BExoXJo831hE9Q=;
-        b=VSpYZk31w/mFUau1wOIkD+j4fyBX7UH1qbk16XvIL1OH2d4pmiKsdLwc4eYkUjmtMU
-         rj8owu03fG0bjotHnxaZJ1zMDiuI/dTp7gBaP4bbjwpgBMNGyUL2ss9fi689OVEvhsRm
-         RoWQqUqnbx9gDMq0pvNFH9Mztdb5cGZMBSWxTN4P3D3cYEznhrrumsu7djIiSkDfwhKF
-         pk7oIMS3SLLIi7j7hwoZjpcn9VOhxQoyBs7jyONBYT0t4TDM536fO3+WRv1FXny7A7VG
-         IIdpTFe/apBX+aFPOkHOzFwYp5U3uqSfPUFzq1fv/mES/39rRB7/C5W0aWtm5KSoO7MO
-         qZ9A==
-X-Gm-Message-State: APuU4Z+FzSgw3uMmh+JGtsSpDQHN7ksEz5k1Axkdt9I/envWyzx7Wk2Z
-	JQBwrqtBysJRuCcvO+KvpfmQdhoAE4J9il0NmDG5Jvwz9XZ3X+vBIrPxC5QV41pZSmtb8pTxZE8
-	raU2vUHmBanlEBpCqN3yCRDPgiQ2ZZ6+MBkVbC0zBD10Y/I02VgKF5cTR7Mk=
-X-Gm-Gg: AZFdTZdH1IK3eAEw/Oitr+GaOSB5oD4Iy3PMz8PNNrfUEHYM1wjqyN3xNJ8pZtvxqtt
-	I8In0Ncrvv7VueSbz1FaO4toCssCkoQW638FXsMkccuBh9HjCN0QPU0LD9ycHF+Cx9PjP7YZpIL
-	kEpw45s81Qz3oFKEw0viFcreppa/eWUGsn5trVfiptpNPExOPyjuyVUp8Ki+Xv05Ss1UNpwVjYu
-	OD2TJ5ATkfTGvbUfHc9iZw4xmtEnWYmGTMKj3QqkJ+v/jdn9O79JTQMeE0dumqDRMTr9x0OtoNl
-	kZAn2EhH2VBdZBy+nq2p520FzUWA49NrkneLABY9gCisVKJkDoucpbpC/DiDZ5XZAun/InWXM50
-	nRxPGlioiZ0cwJMHf7nbpFC8rNYeuUpCXWamtBFdr07ImPPpoxmz/dS8x6K3WZpVPL+MNsS9Id5
-	datt8tBwN9iqG1RsAdWPi5RJro+es=
-X-Received: by 2002:a05:6820:4d02:b0:71b:797d:614 with SMTP id
- 006d021491bc7-71c4cf8d162mr3345593eaf.77.1797031664612; Fri, 11 Dec 2026
- 15:27:44 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3TKNZd3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A48B1F01562;
+	Fri, 11 Dec 2026 23:41:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797032464;
+	bh=OAGy6SBO98QCyKR2g1vzAnk54TA3b3HN/6hfuUiNL2c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=B3TKNZd3LGRLhAch8LQlVTfclk8Hn9DpF+PmsgkzqvCMisBhXnCtx5ftl8P2/Iz6R
+	 vj8l9OaZzbJ3MlpGzGIBhI3N5x7JtYcHyOBX3P7Rl9WYHQ242/MV+DYMnubQigUbnf
+	 M+Xrg0/z3JMhTlZQfueyVBtJu4O9KeLGp9R2kF9pN1+rqpLOwg5fZbKUkRWsYwyg/3
+	 bzkhKX3hUtXLS/CnJKdFwzUvfybt+vw7qAadeMDArl9X0JYDczHkz9Lur/Xt+b0lk6
+	 AwWSxcXfrT/zQ1/3dQ9nNvamt+JPyrAx7afxtOFkCzAxK41zO6xLbvP74QXVhXa/Y+
+	 h5obgfl//5uLw==
+Date: Fri, 11 Dec 2026 17:41:02 -0600
+From: Rob Herring <robh@kernel.org>
+To: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
+Cc: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org,
+	imx@lists.linux.dev, conor+dt@kernel.org, Frank.Li@kernel.org
+Subject: Re: [PATCH v4 1/4] dt-bindings: connector: Add Toradex camera
+ connector
+Message-ID: <20261211234102.GA2438715-robh@kernel.org>
+References: <20261210-verdin-imx8mp-hmp-camera-ready-v4-0-cdd99c8793e2@toradex.com>
+ <20261210-verdin-imx8mp-hmp-camera-ready-v4-1-cdd99c8793e2@toradex.com>
+ <sashiko-outbox-261587@kernel.org>
+ <3sdt7uhemzo2oiva3piagqfvkzz5axbc4h57gsreoqpvjdonsi@ihkograacajs>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,44 +60,61 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209030522.1257086-1-jmoroni@google.com> <20261209030522.1257086-3-jmoroni@google.com>
- <sashiko-outbox-260021@kernel.org>
-In-Reply-To: <sashiko-outbox-260021@kernel.org>
-From: Jacob Moroni <jmoroni@google.com>
-Date: Fri, 11 Dec 2026 18:27:33 -0500
-X-Gm-Features: Aa3M54qYmX8bgjbrkXX20jU8oDEdgA_44Y4t_3POA1BiFENLBebyHpvQOG8hL4Y
-Message-ID: <CAHYDg1TFq=TW_9w2SECn-YA-ueX2SgVA1Q24Nx89dmD8ioCNnA@mail.gmail.com>
-Subject: Re: [PATCH iwl-net 2/3] RDMA/irdma: Wait for reset completion before
- releasing memory
-To: sashiko-reviews@lists.linux.dev
-Cc: intel-wired-lan@lists.osuosl.org, linux-rdma@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <3sdt7uhemzo2oiva3piagqfvkzz5axbc4h57gsreoqpvjdonsi@ihkograacajs>
 
-> [Severity: Medium]
-> Can setting rf->hw_reset_wait before idpf_idc_vport_dev_ctrl() cause a
-> 30-second deadlock on device_lock(&aux_dev->dev) if a CQP command times
-> out during probe?
+On Thu, Dec 10, 2026 at 05:56:25PM +0100, Ernest Van Hoecke wrote:
+> On Thu, Dec 10, 2026 at 04:20:31PM +0000, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issues to consider:
+> > - [Medium] of: property: fw_devlink does not traverse gpio-map nexus
+> >   nodes
+> > - [Low] dt-bindings: connector: toradex,camera-connector uses base.yaml
+> >   meta-schema
+> > --
+> > 
+> > commit f71219e77617983b4e772f46312d56eb51c457d2
+> > Author: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+> > 
+> > dt-bindings: connector: Add Toradex camera connector
+> > 
+> > This commit adds a Devicetree binding schema for the Toradex 24-pin camera
+> > connector, modeling its sideband reset, power-down, identification, and
+> > power-control signals as a GPIO nexus.
+> > 
+> > Link: https://developer.toradex.com/hardware/hardware-resources/peripherals/toradex-camera-connector/
+> > 
+> > > diff --git a/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml b/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml
+> > > new file mode 100644
+> > > index 0000000000000..27fee3defde7e
+> > > --- /dev/null
+> > > +++ b/Documentation/devicetree/bindings/connector/toradex,camera-connector.yaml
+> > > @@ -0,0 +1,81 @@
+> > > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > > +%YAML 1.2
+> > > +---
+> > > +$id: http://devicetree.org/schemas/connector/toradex,camera-connector.yaml#
+> > > +$schema: http://devicetree.org/meta-schemas/base.yaml#
+> > 
+> > [Severity: Low]
+> > Should $schema reference meta-schemas/core.yaml# instead of base.yaml#?
+> > 
+> > Using base.yaml# causes dt-doc-validate during make dt_binding_check to skip
+> > the core DT binding meta-schema checks (such as cell, GPIO, phandle, and
+> > keyword validation).  base.yaml# is reserved for generic common
+> > consumer/provider schemas, whereas concrete bindings use core.yaml#.
+> > 
+> 
+> with core.yaml, dt-doc-validate fails with "'gpio-controller' is a
+> dependency of '#gpio-cells'". A pure GPIO nexus has #gpio-cells but no
+> gpio-controller, so it can only use base.yaml.
+> 
+> Since the binding has been discussed before and was Acked by Conor, I
+> think we're ok here.
 
-This is true but was an intentional choice. It requires a malfunctioning
-device (a CQP command has to time out during probe), and only the
-first destroy in the unwind path waits for the timeout. The memory is
-then freed as it is today, so the series just adds the delay.
+Congrats on figuring out how to bypass most of the meta-schema. You must 
+use core.yaml and that will need to be fixed if it doesn't work. I'm 
+adding handling of gpio-map now.
 
-If we were to move hw_reset_wait=true to after idpf_idc_vport_dev_ctrl(),
-then we expose a small window where a verb could occur and time out
-before the flag was set, which is more of a fail open scenario.
-
-I'll add a note in v2.
-
-> [Severity: Medium]
-> Is calling complete_all(&rf->reset_comp) in ig3rdma_core_remove() too late
-> during idpf_remove() and idpf_shutdown()?
-
-True! It is obscure...like above, it requires a malfunctioning device
-(an earlier
-reset that never completed, or a CQP timeout during teardown) when idpf is
-unloaded, and the consequence is a bounded wait, but it is easy enough to fix
-by adding a new "WARN_REMOVE" event, so I'll roll that into v2.
-
-Thanks,
-Jake
+Rob
