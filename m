@@ -1,70 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990979;
-	b=P552Ukfx+lXBu6glTvImnd5jkO2JIlM7runqniMgRN4dNXMdRHPAoF0v6gOYwTuEezoo
-	 VwyKyrMcKsy9ck1shk7dSa9DYVt1YNaXWS5ofsMid0ITDXKVZyEIDDh3VdhH7UTGWEmCg
-	 glBdI8Wk6JTVc6GuMZk/0g8e4khwS8L6VjGJQqGcZDr/1M2qeFR04Cu9tdvff2F0LGZOB
-	 PCG0/JYKqypRJGNL4zrRr8d9HNkFJIb2xLTMoKD5VaXp0xcaVrfkhPmCI//2AeUpR+IXe
-	 owdtgT8Dc0CyXXMugFeQe2UTC6ggyDRci4fHQViQaKghz5tIVY6sLKhNbXXlCFdSvag==
+	t=1796991093;
+	b=czmAScvsnHTFladETcJh3314g5Y/jE5wmd6F+EQXOrkJY9tsdpNSzdwBq9shdAjgTFS3
+	 Ff5xkmwci8cyQXUr4rijKCkOvA3i4SCJabUcFEroMgKlg5VCYS1rbrJvDkVZEnGlJo6G3
+	 ee1sgnkKOreyirgadml2mgiCp3keFQPYFQCqrKuawIDUS/ApfXNgTccMFFiM/6p8ojUFo
+	 WGOKHQvuAvNSqHoMQbmrdQ+5JxpMofkrpBp7pniEPLjXAzLYs0Ub+eX3+NxZApCmEcaLj
+	 csircc0/H3uGPaQxoOp9PRcZMiv6wE5rCF3QSpQcDdVy1NUxZFg6wesUnj9YE98PAVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990979;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=VHmfWSGBZk+E9k3t12E3oWasWky1xCNxFVgJ3iEAU+o=;
-	b=NslV4me1OOp6/oSFLS59SMNmp/z3V9ZX6gmJnOC+rIRrafBa33jKyGo2ig8d26tyDguy
-	 kzf9ca3SxFBpORoMuLlTFZGXVTbH7QmvW4pGDac7XXZfudlznW6iCddGW6RfKEzy0h16I
-	 hUnNYcMJQoX+mu2zjFVTYMCSkiEe6a6/M89DQdZw7j2YPMLj74vQ4gnhsaG0EWDSbZk/o
-	 M1M7SlhyIbQiOlaB27wkCfiYC/TMltKUj6NMUZiWW3Hj/k1QnqExn1APB7nWuKW/dc9Hy
-	 QaPnaswu4WOs9Aep/PG4LUuEgdHaItwT15/m2lK7FHQ5Kd4eXwKPlvbXJ8ZPkEwp5Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991093;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 In-Reply-To:References;
+	bh=DhaCiPXrdHquSjdFyCspMMM9jHqcmkjpwxHb+FbiCRw=;
+	b=pxpD9xSyqw2LMDBpB40PScgS1Af9SLVYQhA2puateH/vd7H7zaROxsSjWIPb3t9HzHLB
+	 ickQlaPmQ8yCc1LNsaiodcNGFhvbeOJp+VL/kGvTEqVlyE3z4KoQJ6AtWWCQCyQ8KCMwo
+	 Nlf2l0L0lEb3A5KWQiZrI8smkRpx6VxwqYMdaZwlgF8SVNCvXhaWL+qTOh0rPGt2GqbwB
+	 Je+/srPa/Oq3zEK5udWpzIsONBY0RDO9nHm81ZVRil+S4HZ6mGb7IqmSirNk5f6x61H9v
+	 uO6c2iV55Z5CF29QSBqIT3vc7AR8JPIzzcEwg7lm+1dsrFb4sGhcLhSpkxDQE6HrEBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="qe/5bfXj";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8912D606A329
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 12:09:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8912D606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="lW1/9xrr";
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC41606A68B
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 12:11:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FC41606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qe/5bfXj
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A12AF1476;
-	Fri, 11 Dec 2026 04:09:33 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 593C53F632;
-	Fri, 11 Dec 2026 04:09:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796990976; bh=YjXjPgQP/SyIWZWJ9i0Lih8G6Jfv5qtr+qFhtLUda1I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=qe/5bfXjkCKPtG1RP2h7crk+xuH51a7vtYA90Qu8Y6IiikeMhbjOn4TkEnHiLNMkK
-	 WmDqtd7qFR84Q827MlrydNf8otXYMjN7/uzP00JqEgJsBgvYYW8yQMxVF7pb52mZgy
-	 KLRN1ErQ9xww1ZiJXPmQBhF7FuPUxKeIqyDWNyc8=
-Date: Fri, 11 Dec 2026 12:09:30 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lW1/9xrr
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5235be7be9so95192866b.2
+        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 04:11:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796991091; x=1797595891; darn=lists.linux.dev;
+        h=references:in-reply-to:content-transfer-encoding:content-type
+         :mime-version:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DhaCiPXrdHquSjdFyCspMMM9jHqcmkjpwxHb+FbiCRw=;
+        b=lW1/9xrrLT8qSP6JCUAq4W8Cd87zaRRnvGUr9fOtGUHt7CyveKst+Fa3AGYkI2WjXx
+         I/gbrDp+toi0RQ1xu1fMbIhHM5vfrxbBMm/22Vag58AeMdTPHdxygD8bxVVZg5ZLDj5A
+         HhT/May5VA+g4SIOwKhe8lmjFh1zPHzX7TrLnPPPI2hMEt731cSHX5crlr6opgTH01Dd
+         aHwFJXNgZyqJdsot5aahqtg33rW+VsQYml940LVgvqfkPA3opMJM6no27bj1gm4b8WeA
+         wrI/4n31LMvSEWZPL1C5UPMm0GcplOBuVSat32tou9xqU51o8OCggLFmRhMDiI+g1LUV
+         I83A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796991091; x=1797595891;
+        h=references:in-reply-to:content-transfer-encoding:content-type
+         :mime-version:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DhaCiPXrdHquSjdFyCspMMM9jHqcmkjpwxHb+FbiCRw=;
+        b=wPi1/+zPK0UOWqZFXs06yXG1xNu51PaOMKgzcqgOF0sAVzJutRyyExkkTQHO/WYk55
+         IvAvvEeRgSmLtDpRo37Uu5HA90aWFLn7Y4el47M5SzQXiaHJXammgVTq4L0x36wagd0+
+         UvIDdeEBhCJbdIIYTOMrWPMQEv/OgRix5nybCJj/KYerwsek6OvZ0+4osVDR8dAlcFiR
+         grfqYtOXEecaG8S9Po/6xfBA4pn/Nsjalsc/4rvmDA6usmTrJ18pRMPOQ2N6ewLQBNPP
+         6r1r1+qEvm7xxo+HySVxCnZ+71NP8J1RL1B+SE0NrSeCfGiFugXHhUCR0wBwQAHCoWb+
+         b7/w==
+X-Gm-Message-State: APuU4Z/DBw4jAMQPfBQ5fARA36B7us14YJFF8gcjHT+RnqKbsFmWv8iU
+	bd0Gn9HF1gebbH76Ol1IUBJ4XhOfKyNS4tKpUsOmP/5h1UC9W86xd29jQqlCbjFDhho=
+X-Gm-Gg: AZFdTZffy1oxd/ubyVqNjjbZRHDq/YMREfW85pbI6hv9YsD97za9EkeARXPtZs3mp0I
+	JNhRNTaUpMFekt6ZjoKBS6HQU+TT2pNvGQCmzpwwivniqPyvVRy5FIL+EIn7Uh9f0SOceDgTLw4
+	uYylFAFSK29Tu49UHlZXKof6AmgRDwiDCt2Gv2y9OWIo7BhWchuJh5RSzza5QaqA0ZQkt2DWsIW
+	iMrwi2lLCoR5M4avoRWIJTbJVguQFBX78RdnacVcfrGI92NsJFCnmM+fe1jx5/2l8E8A87szTxD
+	fDJ/EpUDLeWDzce8OJbi3QHm70B9pSwjhmijZj2RG3dhfuBDbeI3xOtb4QfOYvSYrSwMjQGZMhl
+	Z5x1csEjciWLukUP7bJcEQYYzSBeJcigRuVxKfZdjVx3T5HNcaPlpM0nfKc9IEbWrDdN4USmb8w
+	iXU3txH5TmlP7NHje+eUytseD5Vj8Cyzdszc54HRaC15odpn677w2fBcZfaUJ3fy+Y5pRSWUA5z
+	iNmvASDk7DaTiHJSET0I5mSXcdl/QuJrWqaPup3Li/kV+tQJYsYSh7+3rMWF1dzEEsuSeT7WLNV
+	dGPbC5R8qQD0S+AqkDyB
+X-Received: by 2002:a17:907:8e88:b0:c55:cda4:af2f with SMTP id a640c23a62f3a-c55d1544355mr148308266b.47.1796991091230;
+        Fri, 11 Dec 2026 04:11:31 -0800 (PST)
+Received: from gmail.com ([79.137.174.228])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d094ff44sm77051066b.26.2026.12.11.04.11.29
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 11 Dec 2026 04:11:30 -0800 (PST)
+From: Alexander Lopintsev <cldlss@gmail.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
-	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
-	linux-mm@kvack.org, Jan Kara <jack@suse.cz>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Harrison Crosse <harrison@crosse.dev>
-Subject: Re: [PATCH v2 1/4] mm: gup: handle fault retries in __mm_populate()
-Message-ID: <axvn-svUe8oGyRIU@e129823.arm.com>
-References: <20261210-infinite_mm_populate-v2-0-e895230d07d5@arm.com>
- <20261210-infinite_mm_populate-v2-1-e895230d07d5@arm.com>
- <sashiko-outbox-262960@kernel.org>
+Cc: intel-wired-lan@lists.osuosl.org
+Subject: Re: [PATCH net v4] iavf: restore queues after failed VF reset
+Date: Fri, 11 Dec 2026 15:11:22 +0300
+Message-ID: <179699108213.26732.12249007405899648204.iavf-v4-review-reply@gmail.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -74,97 +93,61 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-262960@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+In-Reply-To: <sashiko-outbox-262869@kernel.org>
+References: <179689058943.98344.10263372273141815599.iavf-v4@gmail.com> <sashiko-outbox-262869@kernel.org>
 
-On Fri, Dec 11, 2026 at 09:09:40AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm: __mm_populate() drains LRU batches on every 1-page retry
-> --
-> 
-> commit 7264aed69ec7da95b9655a8c5db717236d555331
-> Author: Yeoreum Yun <yeoreum.yun@arm.com>
-> 
-> mm: gup: handle fault retries in __mm_populate()
-> 
-> This commit tracks when __get_user_pages() drops mmap_lock in
-> __mm_populate() and retries a single page with FOLL_TRIED via a new
-> __populate_vma_page_range() helper.
-> 
-> > diff --git a/mm/gup.c b/mm/gup.c
-> > index 00e61a5aebcf7..077d2b7e71fc6 100644
-> > --- a/mm/gup.c
-> > +++ b/mm/gup.c
-> 
-> [ ... ]
-> 
-> > @@ -2050,16 +2063,31 @@ int __mm_populate(unsigned long start, unsigned long len, int ignore_errors)
-> >  		 * range with the first VMA. Also, skip undesirable VMA types.
-> >  		 */
-> >  		nend = min(end, vma->vm_end);
-> > -		if (vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT))
-> > +		if (vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT)) {
-> > +			retry = false;
-> >  			continue;
-> > -		if (nstart < vma->vm_start)
-> > +		}
-> > +		if (nstart < vma->vm_start) {
-> >  			nstart = vma->vm_start;
-> > +			retry = false;
-> > +		}
-> >  		/*
-> > -		 * Now fault in a range of pages. populate_vma_page_range()
-> > +		 * Now fault in a range of pages. __populate_vma_page_range()
-> >  		 * double checks the vma flags, so that it won't mlock pages
-> >  		 * if the vma was already munlocked.
-> > +		 *
-> > +		 * If we dropped the mmap_lock due to VM_FAULT_RETRY, retry only
-> > +		 * the faulting page with FOLL_TRIED, so the fault handler
-> > +		 * reports errors instead of making us retry forever.
-> > +		 *
-> > +		 * The VMA may have changed while mmap_lock was dropped.
-> > +		 * This is acceptable since this function looks it up again
-> > +		 * and populates the mappings currently covering the
-> > +		 * requested range, rather than preserving the original VMA.
-> >  		 */
-> > -		ret = populate_vma_page_range(vma, nstart, nend, &locked);
-> > +		populate_end = (retry) ? nstart + PAGE_SIZE : nend;
-> > +		ret = __populate_vma_page_range(vma, nstart, populate_end, &locked, retry);
-> > +		retry = !locked;
-> 
-> [Severity: Medium]
-> Does clamping populate_end to a single page on retry cause
-> __populate_vma_page_range() to drain per-CPU LRU and mlock folio batches
-> after every single retried page?
-> 
-> When mlock() on swapped-out memory hits VM_FAULT_RETRY, the 1-page retry
-> queues a single folio into mlock_fbatch, and __populate_vma_page_range()
-> immediately flushes it via lru_add_drain().  That acquires lruvec->lru_lock
-> with interrupts disabled for one folio instead of coalescing across the VMA.
-> 
-> The following loop iteration also re-enters __get_user_pages() for the rest
-> of the same VMA while still holding mmap_read_lock(), repeating
-> gup_vma_lookup() and check_vma_flags().
-> 
-> Hoisting lru_add_drain() out of __populate_vma_page_range() into
-> populate_vma_page_range() and once at the end of __mm_populate(), similar
-> to faultin_page_range(), would preserve batching across retries.
+Thank you for the review. I prepared a narrow v5 candidate for the MAC
+retry issue. The other two observations remain open.
 
-This seems fair enough and I think we don't need to call lru_add_drain()
-per each VMA too.
+For MAC ADD retries, checking dev_addr did conflate two different cases:
+a synchronous ndo_set_mac rollback and an ordinary asynchronous retry.
+V5 passes the synchronous rollback address explicitly. The normal AQ
+dispatcher passes NULL, so a temporary hw.mac.addr/dev_addr mismatch no
+longer suppresses that retry.
 
-I'll move lru_add_darin() out of __populate_vma_page_range() with
-another patch.
+For each eligible entry restored from the failed batch, v5 also updates
+the PRIMARY/EXTRA type. It uses the post-rollback dev_addr for synchronous
+errors and the current hw.mac.addr for asynchronous errors. The exact
+rollback address is excluded. Pending deletes and unrelated entries keep
+their existing state.
 
-Thanks!
+I reran the same source-extracted C suite on Linux with GCC 13.3. Sent v4
+gives 109 passes and 9 expected assertion failures. V5 passes all 118
+assertions. All 104 carried-forward assertions pass on both revisions.
+ASan/UBSan report no diagnostics. The new checks cover asynchronous
+primary retry, stale PRIMARY flags, synchronous rollback and mixed
+failed batches. They use userspace kernel/PF stubs; they do not establish
+hardware filter programming or packet recovery.
 
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-infinite_mm_populate-v2-0-e895230d07d5@arm.com?part=1
+The v5 driver also passed iavf-only allmodconfig and allyesconfig builds
+with GCC 13.4, W=1 and -Werror for changed C files, without driver warnings.
+The native v5 kernel booted and iavf bound to an Intel Adaptive VF
+(8086:1889). The interface remained administratively down. Native MAC
+retry has not been tested on hardware. The earlier Ubuntu-backport A/B
+covered queue restart and has a different MAC API.
 
--- 
-Sincerely,
-Yeoreum Yun
+The configuration replay concern is valid. This patch addresses queue
+restart after failed VF reinitialization and the MAC retry handling
+required by that recovery path. Complete VF configuration replay,
+including the pre-existing VLAN, FDIR and promiscuous-state gaps, is
+outside its scope and should be considered separately. Automatic queue
+restart can expose these existing gaps through iavf_disable_vf().
+
+The retry policy also remains unchanged. RTNL is released between
+attempts, but each attempt still performs allocations and IRQ
+synchronization. The fixed two-second interval does not prevent repeated
+inner diagnostics. V5 adds neither exponential backoff nor a retry cap.
+
+I would like to settle these two review points before posting v5 to the
+mailing list. Would you prefer separate changes for configuration replay
+and retry backoff, or should they be included in this recovery patch?
+
+V5 candidate and validation:
+https://github.com/alopintsev/iavf-recovery/tree/main/patches/v5
+https://github.com/alopintsev/iavf-recovery/blob/main/docs/validation-v5.md
+
+Developed with AI assistance (Codex).
+
+Alexander
