@@ -1,104 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003102;
-	b=u9k7C8j8kubTaSxMyyRJWgnOoS42pNWfwrsNknWc/Y9kdALgkiRfefIRG7CXw3eJedWP
-	 CBwc3boPjCnNet7KuFvjsbGXCX7560WclNiP1nyPiuy1Hy+hoDztnQZECGJfMDuhO+4Er
-	 LPWPNEzzjAW7RGAYoT9GLcy6kO7zr5cIro8pLCFBhkX9TKvCALNZ3kX5SHVL7cY1Q2bLt
-	 98uUKhTSvBpieRvCxxeB5XDOPI8SibdMZ09iZtus/FigF8x2ggAvxGZHKPRzWyNf3orud
-	 6X/Jh2xnxth1OEZngaqY+IQW1mWd2B1rd23tA26xfTVbdAm3V+w4qsqfOqpTjYhFaGw==
+	t=1797003402;
+	b=C2ReTGOGmexzH96f8AdzHWqVi9MpBcf7Y7Tg1wk9eieWxoJVCTLr2cCysWmA4KREOfuU
+	 7lTHku34sNz3/9vesYdnz2oupyw1sGs+JTntF8VwF0k3sG3j9QkrQAl3DLrWX0+86XaCz
+	 ROZApiKnyka2DXdQA12bI4RmDWq3Pu9XHcfBYGTD0IwBLOOkP+ik7VmVdfEihy0jUQvNq
+	 5p26HQkkvOKLqPza+ypMjkNkWnqbdeD2kdLpzi5v0XfiU5m2lDwsY1ZTVE0dtpgnIBjVj
+	 I0pu5vJ3OlvQmwIIrAbtlQ3kGUmnuV5JHj0748KhHoLglgfsrSfUknJhXPvYWsVgzVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003102;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=tGD/5TLDtkH5Q1FA3FfvvLd5phd5LZlwDpyyKUckTDs=;
-	b=3dSbtrQbHLZwZZwZGtCmNiAt57RBuGVt44uu+65IoCWtPygSmJVMXpAAKXZmYtzNDUnd
-	 yNxdwG2v01g3RsjuF+q5TsaUrfLRIDc6wCYN4D6lyJEHi0wscv1dGZavMpCRcp8Iq0O7r
-	 v6R4aI1UeNNc0RjvIKh1mlF4ZYM4ibHOT1ynbP6dMnAetsYO4z3P1rDJSvY8NvxHv7SjU
-	 BH6RO1F9ctF5KRVjdeq1zUH4P4JGK5J9McjqkLCZxIEARieLMOZ0pEEVwei89E2SAnBZq
-	 JiHxom4QFRSo6d4mnfsD1LnE54ia9gqfe3dwe3qwkcG/aLTn4l+B82oVsw1zn+FqmFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003402;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Gfm8P5rs9uvp62/zLHWZOEHDbV3IVDpyCYSg5qv2r/Q=;
+	b=egsQudjFNK1JzgrIK7sdeCPqFNcOkpwTtmphktqMuRe+8V3GyyRWT9yY49dzE9VVao95
+	 4uQfJuWjh9mZIEZifEPFAr3kzREpbTcrH9EPxbpvjxGaP587L3dNKIBpwCGadKH2rPIYb
+	 aO38G1+NG7+rG3qGhl6Oq6DA/IX0PB4gCtZtnXAkyAjP7I829E/bB7pSVRsy0B2G1xLWr
+	 vAB8O0YL2N+d3VMOqjh6RqzLW04u7DeVYsbg88und5X1BJGcwbu5OKaLEyWhKjKFdo3Df
+	 HWiRxWkn+N5axqJlC63C3HoV8c3OFz9744FaMFJwHEZ67mZ0y1pjmdGrgog+RWFbnfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Z2On73EZ;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=CRZHT9Gr;
+	arc=none smtp.remote-ip=212.27.42.4
+Received: from smtp4-g21.free.fr (smtp4-g21.free.fr [212.27.42.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ACA2606A334
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 15:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ACA2606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F8A606A31D
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 15:36:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0F8A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Z2On73EZ
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c4d28f75d62so169148166b.0
-        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 07:31:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797003101; x=1797607901; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tGD/5TLDtkH5Q1FA3FfvvLd5phd5LZlwDpyyKUckTDs=;
-        b=Z2On73EZ7YNv3Xdl5n32zjLbHS86A0rHxT+F6ZZybkCsr7WVp3GAococgohGfejIyf
-         go2dhDXk8kAa8oOZZ0j3I3rU/OeMDP0ZGMn6QST24+WUlZDDW10NcJDqbi2thdgXGA2q
-         +PVHv3zLeqzghM5K8brRA2A7HkO/MW1tjdjBgGpOz2jUR1rT9jrVISP3m0Cg+eEIq2/I
-         +qCXKeQQM4TLszfMBKXICgNC1PKEVMgcoIyoexzKgLqSJy7j3gmL8BoeHmE9wjg0N6kr
-         okyxuytHKx2vfkIcr7FGvLoWL0wpJlbiuHmiXhq7cSK6xJWZzWehOHpNkYxqTFBo993P
-         l0iw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797003101; x=1797607901;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tGD/5TLDtkH5Q1FA3FfvvLd5phd5LZlwDpyyKUckTDs=;
-        b=gyVB3DLryYjpM9YY55RVMw+h8p1I9cyBdNuKg33V7xrYnam5NBBMvdXYBhg39Oh4ib
-         Saa0MJek8B1pWm9WdhTpCJ+QoYngRkUTVbWg07dWSY3g/Uwu38BXR9j5P90Wy+RRagDM
-         Dv1zo5P/u8S8eRRJzXvs0Uub7m0p181TiktPp+SQbQy7B4LQgOqF4kLg/NLCXw5kaD1x
-         C+apELiArXVV8b771ZMDJHrZd9h3WlGjAcACkEG3whNMBbThoDueXbPJbT8BfJHPB3eX
-         ich0WX+9fSkzhk8uemoc2CNad37o3u67M9C+lA2To/B7RdTe7yuXJcOjBbYyOLv1YEoI
-         iJrQ==
-X-Gm-Message-State: APuU4Z+DkdQXsnRmCXKw+5wvb4pcwKV7L2UB/kOwYJ3F9LFixQ6vRsaW
-	b/B/o2j67GNUJs5PB3rMZS63NLelFk1LgMKzeS328kSD2u+BGVG/jyXazzN7IS8zCDpWmAjB34v
-	SB94a6Sw=
-X-Gm-Gg: AZFdTZe+5ddRT2bchfNQ/EKgzTQEGZmfV6p9IUG0lOae9GIHovzRhE6VGDc6qXrGqN2
-	FhYNR6vRCif0Xv6Wj7kM4bqUWjXd/AxUONO8kZ6TMHhvZeOx20W9/iMLIAp+E+MTN5ewkRc7Xp6
-	Ignta4TbqOLBxe9Voq0YlqcsEpZpHmqyRqaqYKIriMlfXLAN4D6+2+XCxC6gngP0L5O6xNiQlSD
-	jFQwOCR7pZ41Dlrjrd/AfdMAd2AWolfiCfrnaCx+wHKo7ho+5RLYeysSt/trV3eQ6tTvf88vbVf
-	otKSgtFs4EuxMxl4YTRAmIWMmfL3meZCqeprMjk3/rAgPC+4Wl7pgrbjrSGdA4ViXR+r8ZMXHXY
-	0Q8qGSd4KkLZhzBz7MB4YM5u81QDOl1LLbZDxCu1jqiCKY2rONPVsDwUOFgg6R2h6krPpSs57HI
-	B1in1KhCkNTKMzlV/Zv9kIInWbBCuAbt8jGH3v9FgKCRbCnf1MvrChZDWwhbX3ylIWLvVybpWeU
-	rCwPIrsytYu+cpgFjmdxI/yd8plVy/Cnfk4FWXEk2JAtFVyCml1CCjJCj4pDNl7nGazYlTE74GW
-	bAcZvqJt+U2myX/snLuX
-X-Received: by 2002:a17:907:2d2c:b0:c55:913c:f80b with SMTP id a640c23a62f3a-c55d1105179mr231275866b.22.1797003100786;
-        Fri, 11 Dec 2026 07:31:40 -0800 (PST)
-Received: from pathway ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3450sm6623634f8f.12.2026.12.11.07.31.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:31:40 -0800 (PST)
-Date: Fri, 11 Dec 2026 16:31:37 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: sashiko-reviews@lists.linux.dev,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
-	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
-	Breno Leitao <leitao@debian.org>,
-	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-Subject: Re: [PATCH v9 03/18] printk: Prioritise user-specified configuration
- over platform defaults
-Message-ID: <axwXWV7-9o0Jxhge@pathway>
-References: <cover.1796617059.git.chris@chrisdown.name>
- <835855888d2a418433150ff3776cc70567f4b241.1796617059.git.chris@chrisdown.name>
- <sashiko-outbox-253285@kernel.org>
- <axtvqwtVUCr2bBxf@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=CRZHT9Gr
+Received: from stf-laptop.peak-system.com (unknown [IPv6:2a02:8424:8fef:6e01:5381:8308:68f8:4012])
+	(Authenticated sender: stephane.grosjean@free.fr)
+	by smtp4-g21.free.fr (Postfix) with ESMTPSA id E892319F5A7;
+	Fri, 11 Dec 2026 16:36:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1797003400;
+	bh=Rky31v3iLDuDhMj2y4lK4xuhHJ28nAfo87cGo9MCud8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=CRZHT9Gr+BaBmyMZi+/tmPtefTDN45D6whqG2CzBU1HjSKQ8ZiXHGDjIbY3pYVpdU
+	 NngcVBto8nWJlThSYm5PPNu8sLxYFT27s7fkKHGIVVgKEb8jfAfxei4t3zm2GIeMA1
+	 zUL4Ti2Yg8gUGsW3Vu7bLxW92IOiIK7xMK4Y5i2d+KaxTsGypn1g1LDv4uUvQYpF45
+	 QL7RngF2xotZ5wMT0q8mHOrhRShemSeBiyPPC7xXlYucE2OofOUEFcogXcjsN+mwJ2
+	 bVxGYS6mNMaJ3YLqtti32Bgti2AxhYHawVr1ufrguhExtHq8q+HQ8CLpJ37sokvrF+
+	 J+toB0PicPMnw==
+From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
+To: sashiko-reviews@lists.linux.dev
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
+	linux-can@vger.kernel.org,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	s.grosjean@peak-system.fr
+Subject: Re: [PATCH] can: peak_usb: ignore the records of a channel that is not started
+Date: Fri, 11 Dec 2026 16:36:10 +0100
+Message-ID: <20261211153614.102422-2-stephane.grosjean@free.fr>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-254537@kernel.org>
+References: <20261207-peak_usb_not_started-v1-1-ba95ea384ee9@peak-system.fr> <sashiko-outbox-254537@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -108,40 +70,82 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axtvqwtVUCr2bBxf@chrisdown.name>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu 2026-12-10 22:36:11, Chris Down wrote:
-> sashiko-bot@kernel.org writes:
-> >Can this overwrite c->options when a braille console entry matches an
-> >already-added console?
-> 
-> It can, but I don't think skipping the update is the right fix. In
-> console=brl,ttyS0,57600o8 the options are the serial settings for the port
-> the braille device is on. When ttyS0 was already added, we drop the brl
-> part of that entry, because brl_options is only stored for a new entry. So
-> one gets a normal console on the braille port with or without this patch,
-> and the patch only changes its baud rate.
-> 
-> Petr's preferred console cleanup makes such an entry update brl_options
-> [0], and with that the braille console needs the options from the same
-> entry to come up with the right settings. So I'd rather leave this as it
-> is and get it right when rebasing onto the cleanup.
+On 07/12/2026 18:04, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] can: peak_usb: NULL deref and race on time_ref in timestamp
+>   decoders
+> - [Medium] can: peak_usb: missing release/acquire ordering on
+>   PCAN_USB_STATE_STARTED
+> - [Medium] can: peak_usb: synchronize_rcu() under RTNL in
+>   peak_usb_ndo_stop()
+> - [Medium] can: peak_usb: decode TS records before
+>   peak_usb_init_time_ref()
 
-I am a bit confused. What do you mean with "leave this as it is"? ;-)
-Do you want to remove this patch?
-Or do you want to keep this patch as is?
+All four are right. This v1 is superseded: as Marc asked, the fix is
+squashed into patch 8 of v10, which addresses them:
 
-I do not have strong opinion. The inconsistent handling of Braille
-consoles does not look critical. IMHO, there are only few users
-and they configure the serial port just for the Braille console.
+https://lore.kernel.org/r/20261211-canfd_check_channel_idx-v10-8-dae38e6429e4@peak-system.fr
 
-Anyway, there is a risk that this change might break some particular setup
-when the options on the command line are wrong. But the new behavior
-makes sense. And we should try this change in linux-next and some -rc phase, ...
+[...]
+> +		rcu_read_lock();
+> +		if (dev->adapter->ctrl_count > 1 ||
+> +		    test_bit(PCAN_USB_STATE_STARTED, &dev->state)) {
+>  			err = dev->adapter->dev_decode_buf(dev, urb);
+>
+> [Severity: High]
+> Can decoding multi-channel URBs before PCAN_USB_STATE_STARTED is set race
+> with peak_usb_init_time_ref() and dereference a NULL time_ref->adapter?
+[...]
+> [Severity: Medium]
+> Can timestamp records arriving on initial open also trigger a NULL pointer
+> dereference before peak_usb_init_time_ref() has ever run?
 
-> [0]: https://lore.kernel.org/r/20261111154816.71103-15-pmladek@suse.com
+Both come from the ctrl_count > 1 bypass added by this v1. v10 drops
+it: as in mainline, the RX callback only decodes the URBs of a started
+channel. peak_usb_init_time_ref() is only called by dev_start() when no
+channel of the interface is open, and peak_usb_start() sets STARTED
+after dev_start() has returned. So no URB is decoded before or while
+the time reference is initialized, and a reopen with a sibling already
+open doesn't reinitialize it.
 
-Best Regards,
-Petr
+The price is that the records of the siblings carried by the URBs of a
+channel being opened or closed are dropped, as in mainline. To keep
+that window as short as before, peak_usb_ndo_stop() now kills the RX
+URBs of the channel right after clearing STARTED, instead of letting
+them be dropped for a whole grace period (this v1 lost about 3 frames
+of a sibling per close; v10 is at the level of the code without the
+fix).
+
+[...]
+> +	synchronize_rcu();
+>
+> [Severity: Medium]
+> Should this use synchronize_net() instead of synchronize_rcu()?
+
+Yes, done in v10.
+
+[...]
+> +	if (!test_bit(PCAN_USB_STATE_STARTED, &dev->state))
+> +		return 0;
+>
+> [Severity: Medium]
+> Do the PCAN_USB_STATE_STARTED flag transitions need release and acquire
+> ordering?
+
+Yes. v10 adds smp_mb__before_atomic() before set_bit() in
+peak_usb_start(), and the RX callback and the decoders use
+test_bit_acquire(), so that a decoder that sees the channel started
+also sees what dev_start() did.
+
+v10 was tested on a PCAN-USB X6, a PCAN-USB FD and a PCAN-USB Pro FD
+(sibling channel opened and closed 480 times under traffic, 150 first
+opens of a device under traffic, data on all channels, rmmod with the
+interfaces up): no BUG/WARN. The races themselves were not reproduced.
+
+Thanks!
+
+Stéphane
