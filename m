@@ -1,89 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980009;
-	b=xxUOgPkocgkAIfxIdxCnLCHh+JJULqylaA0gmeqnI5ZNuztvbrwMDvAczk17u7bKKOD1
-	 S61PtMXSv6xNxEBsAYP0u4SybT3QIFmYLVELT6RtHYoyirRXWi0+opfE4DrJMeNUJYXxR
-	 Z+wJHQ7JxublppEcMZsOFRlxbNK6XWhx4w/HQbkUvcYQIdj6zkZNGRZg79mm4D28t93pI
-	 0FQSDJ4lTXxi5BzWg72ynaQnbkqt5m4DkCmTtUDW8BiGpqc7HYPIpD2IlpZSV8CkM+CfG
-	 EmJYZ6LEYDtoZambeP/lg9nOvgOQmWk9Jeb1atJ3voSUkmx73eZhrA1+D3A4lSwubaQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980009;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796980949;
+	b=gz6u9h4cYKUSVjCZSAHXpiR3Nn5dGJ1X2JY4iCxYB6aXeFQHWirQl3H/8qJlq+tWrxi2
+	 VEotTT3tfvS4FcfWIxSXtoeLD+S4e59detTBa0dPGt5UZP3y+nIrVv5qS/Sl0RfwJiu4h
+	 IiSHdiCaQP55Lr5yk7hWPwoS524q4oWoZ1GYCDMTAt096m90GKjoZhcK0ygn4gwM4Cws7
+	 i3f0aI/VJ4OTaeP2RKLfL81DQiQ5WT4FIXwNrc7n5MGKn91YEzaKKaQBUUnEXdNQwdJDF
+	 xK+tJBQDzCAFkk3TTeU1sxNx4AEUh2PUURvsw7AwqO/0UBiL4dFjwzG22C3aT+Zdrxw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980949;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
-	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=szJfH77vMdReth6277zzBWvKA1rPTcdrKk3Ylp0E0zQ=;
-	b=2BX4ILQmlvowUpo822zEVvAFMUJUOmOPPBc8ZSmDXG8dZMtsjaxttny/sm/hsUkaj+tg
-	 PM8Pe9jKdg6UyWTCoECWK4YUp0jyKlz4itUYQGMwENNkhXKxRgt+pxw3awLxEmUEzX+T6
-	 LUWjAlBISnBRxM9klp3Rz+hKCQi2YuStXxVtICWRP963WstLgFXjeP8IHq9Xniv+USG8w
-	 IQsulMYWKuVQjQuV79/KosoWNi5rInK/eUidrgnuK4boR49t4lnD2SkpuTLzdQoo92Vjg
-	 zJtbR/4jv6q7bI2s8eKEG02Wos62f9x9Zze9gGH2sWRCppeFYzLRnYD0zRx5mNz7ovg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="u/vylQep";
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Gd3YkXEhkOmOlgEfRaYq4ORaCa2YGkFNJCpq9AXRdpA=;
+	b=G9u46AsQhLrEW7q+kxnW/UlgbC1kriBeV2D+Gnu12rndjtL1Bw1ZHNbgRb6ymqFOZqtE
+	 3wdBx/QOSdj2AcnLErRajD7wHPxFSuR7KRpofCPWlLKuyDJ1muUHbmQcQdMKtl3E83KvI
+	 HnNfoEnhfh/0lt38X0hNW9nKeWKGs+fBS3l2/9qsd3jtpkc/9U64SB/M3ZasESULQobPF
+	 M38Z3PWkKSvZnUF65k2W5nJ0WM4DI6jkB05EFliKXnl32finCeFO6H5mnPsOePvRv95kg
+	 J7owY03qG68p4LGaixBaW3w0BHtBDTtE74ZUjajN0NGDk0sh2KC5W0lGnmk7+K1YqgA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyystmh7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.47
+Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED1BA606A325
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 09:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED1BA606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0262606A31D
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 09:22:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0262606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u/vylQep
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4aa5833c263so416590f8f.2
-        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 01:06:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dyystmh7
+Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-86156cf8a7eso347397a34.1
+        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 01:22:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796980948; cv=none;
+        d=google.com; s=arc-20260327;
+        b=q+B1Mi/Ys1TRMd8tkmzjtYN0Dgllitir7YLXtftEJmAII3+x+4qkdU5H7yYEjhMapU
+         VCqd7qF/t21F+zhDsz0oC3c0IVVWuApJVtJEouqb/FzPMtlvJf1NTezkU9JXQmwBgUmT
+         djM7gcWxQZPlOZJVMD8rIkt10jlwbvahfI+DWB/C4RIMvPsia3/x5GqHkPEF0SAWxSrU
+         c2EyRcKIatPsFRDfMBTKK1mJgvJkjsKhUJ6I+QObLP6zd8uWfYk7VCCSaDL5iOmW6ZBJ
+         WpOY0L6Wliupuq0t0aR+58fWUUqyjIxo1hFfGCVoZ0vZ8sUsIh5yXPcZhrrVMohQB03K
+         RmFg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Gd3YkXEhkOmOlgEfRaYq4ORaCa2YGkFNJCpq9AXRdpA=;
+        fh=uA360uvxR9S0K/Y4Lovo7aIaGlBwzVBnnb2BKWupr/4=;
+        b=OMrirO8WOx7L1BBp8BDsEKnDXxOcTGpWcOqcPu73d62+OBjLtwyxZcZV6lSyDYAP5k
+         k9z2i6IIL3HfbIa82IVdZu/fzVsgjK9G3+0n4biYDoCx26/Psy06Qy/M86lKXHfPwSQ7
+         C8qeVb/+IImHU0dKwa6fwPxXUDCHFeeQHcRGq3M4fWTwxQlXS8SSwA1yBygbketolKay
+         AZfj2f39W2Z3dV90Z7l2MXj/CXQcBXIgwJIXiydJvOcEWE9h3mANw9Tru7WWXedRWB+r
+         G3nKP+DNEO3XfrmTzmULh6cX7tyw7QuZwKDMQN40w7crJsBhPI0qRntGayXJSByxJtVc
+         f4jw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796980007; x=1797584807; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=szJfH77vMdReth6277zzBWvKA1rPTcdrKk3Ylp0E0zQ=;
-        b=u/vylQepoL0TGw/hjpeBTbo1lBeZJtewMSvdHuaBpvZeOOn6dfl7EquH/XU/7YPkvL
-         zdEufH9aPtTp0RhvYkruRVKTbU73VKqqXSBct7yBVGTWr8LUCr9yXRdwHn+EaVE/MEGN
-         l0+KkAcvMnvT9VVkrIynXfKEXwj2ABNgl5AvhJ0fKa59BnU9nWAHZCYCkwLHXb9aVP6x
-         TaHiLc73EWw5P69OWvi+D3uqW3zfXZI26GyFTGq+eRg66PoPj+jna74HCbWxGs/9LSGF
-         JecULFg5Dy7fvjF8wGagB0ouPVnxJvDu7OiLLLLU9T1m+6yUskIG+asyTnMV5P9Qhtj1
-         L53w==
+        d=gmail.com; s=20260707; t=1796980948; x=1797585748; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gd3YkXEhkOmOlgEfRaYq4ORaCa2YGkFNJCpq9AXRdpA=;
+        b=dyystmh7XltwG6ESE60ePiGKqakb7/+r91DHXula+tTaidbQ4Igwff5U+/hPoJCrAx
+         6hQR4BeU60y47+neK5PTLiXNWV66ckdOSgPTdhAdmE0Ve/QwPL7JiQ70yNxEnk/4R2NY
+         nSeDglpWnB2FMTVZQFcq0kUFiXeEi1QHohIdy36ACcyj1X5pD6KZsPqMHQt63GlZLIUQ
+         Y5vHIUm4lm1bkbvkDIuYUiE5hk6gC6Ssf+eCp0RfTRntB9ITL3U/+3V05NY1myoFeM3F
+         Z2VWBDlV4iLzTPgF9PVDMEOo9Vtpgqf6Zhagi90XNMui7Ao1hyWmAAMeac2HRMsA9MIO
+         vPdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796980007; x=1797584807;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=szJfH77vMdReth6277zzBWvKA1rPTcdrKk3Ylp0E0zQ=;
-        b=NfNICgXoOGJutTbAEKtX8zJlLNX5s13vw3xKaBAclRE7faxzD80BgcDzCRBlRRGINd
-         20zNJmOJTNO5AtvHRa2gHcTNCGt6I57AZOZpjQIrBRUJnMsAj1CP6XpdCj51MgPxfAYX
-         Aud/SqLzod9rXsqVySayHIrnidhn5mNZpkKBxY9+KUKpYWWm3tP1TYKQwNjxS7XWD43C
-         7/YnktvzhgXSXDF2zUuHqa05Lr75GNDJFrqEMLiOn20iIAcR9RDyrT90SlpVK++wnp7Q
-         oUGGcGTrDnM32HK82593TS0WhAmvq/kuDKpwOAs6cyqDlkihvK0o7HA6lLgAtiANjvZO
-         rh2w==
-X-Gm-Message-State: AB4q+uHX36AwNBNpiZW8g5wOKMqT/bMOIZqriTfyimnQUxRK+STLZ50b
-	UjvRLu06xRTdGlRBggbdZcb/TimHyDAWoZ21Pns5IfhVd7IJgDcy34vMe6TdDlwzQIGIWZ1clqm
-	38GZ6CaI=
-X-Gm-Gg: AZFdTZfESJoBQFRh5CJt+2G0A3pvwtao8/C4V5/Whg1Fwb0G1gKlvRj+NuR2RvwDRZf
-	MFf/QJr2Bddqc2ub4kWhvizXJNuC8K8JcoRvfflzkdrxxaDSMeWW+4ZpVWf7s1IJOru9+PRFRQl
-	ZRc4H0C5I+bCNIEMMHvd/f8wMjeHQ9V1f17rq+UdgfKmfn+0ioLn37SHpIbI5MfUUEpzE1+hEiF
-	TLX9cTZDTXOXP/7EM2V1BGxC6gWkqr7RmfwpXOoYAS+VbpmjScTVOQQhb59pbLNE6bKqswaOhCA
-	NEZ5gsJ7fXfs8BPraw/D2+i+NHHVaPIKWEv+gPQgSyUx3bNhyH0KTr2aVqsNcZNmKF7zpIjfCC0
-	WWd5oA5HUW2QYUGa/4jNQUSolAjSyDu0labsweNmmmOMURrBbDfb8y9SO/g5ymmXP6Kce2kvJL4
-	TQElYcjcB6zDxmBeK4gl/PfwW9vDaZxJ1CbOL9NxHdBdNKsk98b2THXtsVecstLnq3QsUhGq5z0
-	FrKDC69duc4oP3CoAGAkNgvVyGoGv5qiDzC84LQy8KcWAyEKewqzzzTOfTrBrkKapbHb+gFZ5pp
-	ohUpWoIZ0mVlcD6sJ1NbkjhotqAW+txG6apv3qe8vZJF9nC1MxoQCf1l/2UCKocjmOEQft7r82b
-	R4ftx/5GbZl2BzlqwDLwCxGYKTo6e
-X-Received: by 2002:a05:6000:2c0c:b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4e33ed50aa8mr2971600f8f.30.1796980006935;
-        Fri, 11 Dec 2026 01:06:46 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:1642:30f4:8fc:e2d2? ([2a01:e0a:106d:1080:1642:30f4:8fc:e2d2])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34225184dsm3393760f8f.31.2026.12.11.01.06.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 01:06:46 -0800 (PST)
-Message-ID: <0ff8c13e-3b2b-4aed-ae5d-03298bdbdbb9@linaro.org>
-Date: Fri, 11 Dec 2026 10:06:45 +0100
+        d=1e100.net; s=20260707; t=1796980948; x=1797585748;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Gd3YkXEhkOmOlgEfRaYq4ORaCa2YGkFNJCpq9AXRdpA=;
+        b=iElCyaELoPgn+6k2QRia7TdtfH6dEfzJuSP8RiKc0PSiHWMaGGB0h05kVHRiPholfq
+         h3Ie03Fz01vvw5axkOBjzJ+jadXaCkT1PPjGK+mo7Aal751f/ZZ+YNOHibeH1SDWLunq
+         tQFTG01wKLrTjpv8Qc1YdxP+THLVGp78dCBZ0OP2ZwcXKibEet/A+qMHbL/Il6RUw1fF
+         vTIhktnzfVEfeVA8dbq+6ItmSvUVEA3JJhUoXs/9gQaVIi73cZYa08Re1bgXHOWd61Mz
+         LIwAMBhKL8p9uEMPmCDEi8F/7FpFVVuMu9nF2fhV3nI9dRU/ESMOXilmrPdwQXKOy0qj
+         fw2A==
+X-Gm-Message-State: APuU4Z/TsEbbEyCTOA2T80YU0AxYAK/rwhBNmis1bOCKkTwVyn74eGSn
+	hUoPQ2LiNfiHq5qJpbNLDlHtNsBrO6zS4J4I+SqDYPeeAPgQo9Jkg5biqUsK69erEsgByt0gdLS
+	HbyZocn/VOHSK/hdD5jHTmsVvyemEPyTQybtc0ZPYIg==
+X-Gm-Gg: AZFdTZe78xtSXWOVim3lilDypfRRSeST979PvdN5HlQJ0fqWzfwHsedgV0W2sq1PRyD
+	zuuqr5ZjiH0SvyQbG2p7cKtibFd4EO6Qb6vBBEAKIzPQNZrjkSrNWvYkEfhIG/pAij4f1gLyESZ
+	EQLlPWVI5zRObLaRtiR0GVd5H3V7RQgAkC14yIxKyn05vg5w2ztPoHND1tY3K2V3BADqnB+MH9w
+	Tm0dJX4hBANSeo2tKvXsYdG2O4Eg+k/gW+0T5Xx3RmCFcDf6p9hzoLzIQHwPZ4OgDepE3JP8Dkq
+	AyUIR/2haz8QHsnk50/KBMdZuyeD4AhTek2CmA1lytu5n933xPFarb+lSMzdYuO5c+pvlI7d0kM
+	YDtHQoO4a3jHKq07IliHe7HIqil92FxMUoXUpDfwy0jLY9KUrnNuzph2JhR4I0YVUkhw1vw==
+X-Received: by 2002:a05:6830:25c1:b0:85f:6f:6c39 with SMTP id
+ 46e09a7af769-86460853311mr765554a34.13.1796980948005; Fri, 11 Dec 2026
+ 01:22:28 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,117 +102,22 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v3 3/3] usb: typec: qcom-pmic-typec: detach the port on
- shutdown
+References: <20261211085720.3408761-1-dreamdiagnosis@gmail.com> <sashiko-outbox-262970@kernel.org>
+In-Reply-To: <sashiko-outbox-262970@kernel.org>
+From: Eishun Kondoh <dreamdiagnosis@gmail.com>
+Date: Fri, 11 Dec 2026 18:22:16 +0900
+X-Gm-Features: Aa3M54qh6SAf1n_lZY2BMySjiWX8cLBWcfEdDI_7sJmhX4-0gxR3F0Rj2qz-L_c
+Message-ID: <CAMyJkE+gN2SaoREcapOAQ3cGoAe0QUcQLKekGyn06oPH9+FigA@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v3] bpf: Report RCU-tasks quiescent states in
+ array and hash map alloc/free loops
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-usb@vger.kernel.org
-References: <20261201-topic-tcpm-qcom-fixes-v3-0-8dca0188915e@linaro.org>
- <20261201-topic-tcpm-qcom-fixes-v3-3-8dca0188915e@linaro.org>
- <sashiko-outbox-242908@kernel.org>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <sashiko-outbox-242908@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Cc: bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/1/26 10:05, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] usb: typec: qcom: NULL deref in tcpm_vbus_change() on shutdown
->    with VBUS on
-> - [Medium] usb: typec: qcom: missing port_disable() on
->    qcom_pmic_typec_probe() error path
-> --
-> 
-> commit 4cd6e3b2d4452793cc04ed00c87bc010696a9646
-> Author: Neil Armstrong <neil.armstrong@linaro.org>
-> 
-> usb: typec: qcom-pmic-typec: detach the port on shutdown
-> 
-> This commit adds a port_disable callback to switch the Type-C block through
-> sink-only mode to disabled, and invokes it on probe, remove, and a new
-> shutdown callback.
-> 
->> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
->> index 58d1e6aae637d..be7508936796e 100644
->> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
->> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
->> @@ -132,6 +132,17 @@ static void qcom_pmic_typec_remove(struct platform_device *pdev)
->>   	tcpm->port_stop(tcpm);
->>   	tcpm_unregister_port(tcpm->tcpm_port);
->>   	fwnode_handle_put(tcpm->tcpc.fwnode);
->> +	tcpm->port_disable(tcpm);
->> +}
-> 
 > [Severity: Medium]
-> Should the error unwind path in qcom_pmic_typec_probe() also call
-> tcpm->port_disable(tcpm)?
-> 
-> tcpm_register_port() and qcom_pmic_typec_port_start() re-enable
-> TYPEC_MODE_CFG_REG after qcom_pmic_typec_port_probe() disables it, so a later
-> failure in probe leaves the Type-C block active presenting Rp or Rd with no
-> driver bound.
+You're right about the lock cost,
+so I'll batch it in the next version; the O(K^2) part shouldn't matter
+in practice,
+because the load factor keeps chains short
 
-Good catch, will add
-
-> 
->> +
->> +static void qcom_pmic_typec_shutdown(struct platform_device *pdev)
->> +{
->> +	struct pmic_typec *tcpm = platform_get_drvdata(pdev);
->> +
->> +	tcpm->pdphy_stop(tcpm);
->> +	tcpm->port_stop(tcpm);
->> +	tcpm_unregister_port(tcpm->tcpm_port);
->> +	tcpm->port_disable(tcpm);
->> +}
-> 
-> [Severity: High]
-> Can calling tcpm_unregister_port() on shutdown while sourcing VBUS to a sink
-> partner trigger a NULL pointer dereference in tcpm_vbus_change()?
-> 
-> tcpm_unregister_port() destroys port->wq and sets it to NULL before calling
-> tcpm_reset_port():
-> 
-> drivers/usb/typec/tcpm/tcpm.c:tcpm_unregister_port() {
-> 	port->registered = false;
-> 	kthread_destroy_worker(port->wq);
-> 	port->wq = NULL;
-> 	...
-> 	tcpm_reset_port(port);
-> }
-> 
-> When VBUS is enabled, tcpm_reset_port() -> tcpm_init_vbus() calls
-> qcom_pmic_typec_port_set_vbus(tcpc, false, false), which calls
-> tcpm_vbus_change(tcpm->tcpm_port) and passes the NULL port->wq to
-> kthread_queue_work(), crashing before tcpm->port_disable(tcpm) is reached.
-> 
-
-Posted fix in another serie
+BR, Eishun
