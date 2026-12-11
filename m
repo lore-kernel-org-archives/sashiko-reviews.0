@@ -1,100 +1,146 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.68
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797003582;
-	b=ek3zr0yr5xEGdIdPCsOoLo4zpjxhKA/VMJKvk7iweskQd/TSvp2sqn2xjIM6bkWivH4c
-	 hd9sG6lpKsewqrJqtSUhvQfq7smQbghkO6IEGxbmfQQne6LdpL/ZMnuCgK0y4BMMXQuig
-	 tLwbA8K45GBzxQP7u1HJk7pQgutlvFnyGMDXwC6ZPIp6fFtGg2sY5ZJvnbyxztfgbdzcy
-	 1Qizba3phdzLpJai22ODJLVm5lSBIUK/lYUxWqB0jWRjMO70CO46jh6dMW8kKmsYNqCPP
-	 z1bsrrPfoBJWWR5ARXUZkLThVZP2pwDl8VeWJftcL9s+Z+pEMmWKkMMjy181Gyw4gIw==
+	t=1797003907;
+	b=Ext6Ibc32ECKqatBG3Y2Us7LPz5gj8/baeI3eFT2Q3Efdx5YmojH20PIwB9J5St6WHMe
+	 ADMKZ/BU4gp03bW3Jd3xQ45Sn3rlopWNtwmsiI6ilfkYwVw5vodz8cDr6GYfwjtxqRyI0
+	 wvPjbxOCjQVP1XObBL4MNcDeD28vZ2YaPOqneB3K21sSyVlRGozVFhfTjwnw4chJSSE60
+	 covW2ZGyD9PqU3IP6sk9/ndHo4WM1/W8k4RKwchgwdkKrP/AtsDVvioqe9wFFmYJPOho1
+	 CobIiUyRy8xqdy9TlqaMmdSux8uKt78VoX61BdY+hFkVSONz60/OC72eLrYAXOF4mFQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003582;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3ORLfOo5rLN1zhfHyxn2hy6dNTaypnsOrxh6is3Z59A=;
-	b=oW89p7+Z25JL20/I1wWOknOMjGnL2//kjywia5cIrsrNoEkaDpnuNRzCK6QJrYQn4nlN
-	 +q982KYY/MJzAn1AD72yOjmM3NerqUeTgxKpcMF/RwiIHWgB/ZmdPfcyoYO+WCp4PxXi1
-	 NynPqv3P4r0YugFrQhR/EYqheb75mNm9J6pOogw6JcDj4YxeT0tE1DtbSsJZkiKl/kWQm
-	 1M1W24j4NyMOrU7LgHLcCsoZJeQWQgCQghE92BdYNWdbw63Lya2YyIaqG90+/dN/RFG0L
-	 HHjEGGKEFXs4JSpm9Kh/uyQoQ8No6d4L+c2nWXuthOU8Q4EgQp7fQRJ80trr6tqpj5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003907;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=L1FszWMmoRuBU4jd5H/vWodGqa1kczJFBDJ7DC8nOmA=;
+	b=sUbLpp0NfjqvnXMYpqFw/fyx1wYHcjH1zlSG04M4m5wtJ8A7QzcLjOIPf/HBxIoGoTis
+	 Zo0Dz+8pRNaO0zDsHIJ7ixHHdGim+bfulkjv4Zj88uAKg4n6B74LnIBLCpN1wBzfCltuB
+	 a2SN3+9mJaHmKDXrSzCA0DNZOfpQedw6bTiGFMo1QlGJmljZHRG6NXzCqGXuiwPjiZOL1
+	 /YLJsQLNmF2G4TbSj8V5n4tZhqd4qhW0plVRhlj2i4aW+s6cS+/CYD9sqf0nEZlyiUx3A
+	 JiUetCosnm6cVF43kPdmpyfHLpRxO6Hy3LCh9tfwV8gofENdJfY5UJJABFXbnseIQfg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=NheehdNz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=FsvH54p0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.68
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010068.outbound.protection.outlook.com [52.101.229.68])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD9C606A31D
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 15:39:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADD9C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52AF606A331
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 15:45:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B52AF606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=NheehdNz
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso796138f8f.2
-        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 07:39:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797003580; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XMjdzXtuVQKpnGIwUQwH09CBtUjtnZXop1AaqbAp7JHtXkY139if3vUKs6ZIihs5xi
-         YHbSH9jYPqN6GyEETf2pdmTcQFILwFqQJuB6XMqTr+F6hW6S52izCWnt+Vn2xZXFUGVP
-         XjNFykYFpuIttzIvnO3wnKhzHuClSU4xqvhBa2zihK35DjrwyZ6ptZVJiQk7LG9aIYEc
-         wr+bIbjA1sTYXi07ZLtXPoFyEpbRM5yVWCeLORspuna4x93ejU6NdG6z5BH/oonbqhjQ
-         rTxc2DOhslecfB0FOX/FujVT4KUrnH9Wri3eQZYoCbZLAlHOW8+FaQyGFxCpuWoKrhN8
-         P8Nw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=3ORLfOo5rLN1zhfHyxn2hy6dNTaypnsOrxh6is3Z59A=;
-        fh=O224eXYnidHt7/XCq9Whi7HPslFlh1Z19XSxdcqaNLM=;
-        b=JmjPQvaSyMLe2Sd7J2E2uAxKvSiNTHYjyiTrU6N91b5CExIJOVRnes3zv7fqkeAmmQ
-         HnvCeBfCTFQce6tpDHn0BJ7j8lHWUN7Zhujq4F2HJKODLbxiGMMfmGK4DCvzFwvL9xdj
-         S1t5jDUNW0VBnHa1hyh8iKnpdOTOI0Dj2AtaWGgU0W59yOfKhypbjGd3ZyRTOk1U0GVT
-         AUZpGpUTN6dX4SX7i0HoP2XiEuZAlWhDj11BCyU4vCGXw+eaL2jGr7btuZ1XYAr4EGRc
-         tvqIjT/SYTFyHyTqQM15ZyuFhhsqjQWFlM8bNA9ur40OTxvUOEGmz34oXgJ5XjPumO+Q
-         jqXw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797003580; x=1797608380; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3ORLfOo5rLN1zhfHyxn2hy6dNTaypnsOrxh6is3Z59A=;
-        b=NheehdNzk4tDMoHBzFQfaph/hy80D1e60K/2X2S9bfHKc5iF8GAx0ry1oBnKk7UlbD
-         ebKeq221Jw+PVq9C87lCBXYcWBV7GYOgLozhjitSFmDRekQnpBMpsrCnPhNYfGUwPDQA
-         /v2KtW8ngcrO3SFMCvl+i8/odmrH+ta+kkAFChStXj+/dA0B0vTjYEOjFpmYXoKIj8EA
-         UEOWIfMZ9+u0CKUZ+r6V7X+U8vF/oSe4E74ZbRy1uaqaewxYcrRwhqfn68YXJGbU7Iix
-         UiOPOIjNzCSQcVKAN22oKlr/2f48hlBKEPfr+SnKBD+ejj5L/m9lvTu4M1yn3aC0QdFc
-         dc1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797003580; x=1797608380;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3ORLfOo5rLN1zhfHyxn2hy6dNTaypnsOrxh6is3Z59A=;
-        b=K2kIA6waHKlEIqkUcy+EP/4mC5wIDkKrm/Ik/64QVfp0ziwUPJmy83J+293v3QLQRV
-         9NeKoAztAXQeEcWJsvRkddqomHuqn4YqMrNbduq43/ZyIA0DGVSjfCyR43UBARRUqtmB
-         asN32Q9khEid7lL2plzcCt5AyKlZUGawfMJg6e6UAri+Iw3X1qMbraFTZf2JBBBoU6cZ
-         fKRCCwd6YvaCuGnzfyAL0NIwQeJ0ge6vAq0gIhS9lP/ZVAyuTJQFLIlhGhrMb5J6+OPm
-         HRofMAEVRepgRcbcv5VQ2tsYe8b/3OVxEwg9iKVIDytSuPl+dAE+llKJmjgfgAYSjNuY
-         4wMA==
-X-Gm-Message-State: AB4q+uEL00KsDQCzClHNlF9upaje5iN+pEase9UO8BmX+j4/L5wX8rHM
-	IT6Un2ig5mmzCHs0PDX2lW+5onzifjFApKpXDqXNFm01MsdERGxGKtnXeL4d7Hk/zkXhx2y8WQt
-	0v1vB2rGvfluPstZCiKz/HqJY32NQBRagvXkak2Mdqy6pOYMz4xrYA4I=
-X-Gm-Gg: AZFdTZfZqohAu1oJx6NRDZpDXRBPIna2zeBtdsoqd5LAdvL/ivax/w2BoIx/nD7Vi4/
-	suZhtGUQ9UZW9DI8CJsr0phNLH22W04DBD572fVqNgbrjH95fG3vesF5xkJJ0//Zp6YISMP5yC4
-	8VGjObYodwBX0iZwoMc9r+Es9fWbyosOqQ1D/dXnNkdhar7s+FrPB3zgsQUZhfOrRRwsaiykUA/
-	TXMhjL0cuY1teANfHd9E8nyjw1oC99L3yLI70Cl/lbe2e+I7FJbq162E66+aYGGKsebqX8xa7lU
-	SAPYqOBWogGYK2flPeKe+iH8+oO59TsaKkDcm1dNurw31pvCg0F0mljVziGRQnxEklFfSXfwLOQ
-	nSeFkTV3UjwH1SW8z7Su+JJNBJCpYksYLxQD41YlxY/dD8n+VcbzEQE57JwJtDdtzSch1G8ml+R
-	1QLK2ywGs/iwLUtGLIqZgJRWfVnAGQZdUHN/hbpIl6u7MqBg1yA8NcYLk=
-X-Received: by 2002:a05:6000:2912:b0:4a9:dcdb:2e11 with SMTP id
- ffacd0b85a97d-4e33ec5962dmr6337665f8f.41.1797003580052; Fri, 11 Dec 2026
- 07:39:40 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=FsvH54p0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CrtggMyde4BMBAAuncXBGnzp//kbcyGvGiJND/8KiWQ3M3C0yLHsR745OiN5eC8ULJdExVQTFixT/es4egUVy76rqf6fe4KXIQLi0CSUdu1mfcvvZAWF8fwVqQYNoNiQ71IfAw5CdWTzgHQlADqJnUOu1H83JcYOzGD0XznwJ6L1EeMwHugNeql168LZH1YSxkw399wQrvvV3/90oaOgyN+sDcEt555kT+xQEmiXQdZM77DBYaj2Acs60jhr8brAwRFRImCIzmPFCJMN7uS00knP46Do6diofhHMXUlVhvlxLDvInBIvvToO2lBYYX5b29R+eivTH6MEL3ER0QifAA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=L1FszWMmoRuBU4jd5H/vWodGqa1kczJFBDJ7DC8nOmA=;
+ b=w26i5fKAzn1Mq+umLDO3M6S/tiAWgTA8L/wqbexnJtA64rYPn5LMKArX2JhJf6W0xKmkAE0EuGle2wZhSFvgVPWGYlYlMA/dVy3lmDtHosBstzkxmP8ORNitdWqdvypbtKadNqg1MX8l+mvY89TTDt4XvUHNslQE2snnsKPTurRA4K4flZnaSwdABrwQtmaG0nKIKqVBtnP6BFlv2ko2lel9V6j4dK0+x0OVPmsdDsNiwuBEthF+L+nQhPmFye899GHWkEjt7Rs58gbI9s/0z33EDgQziFxRd+amv91o1/TjW/siWvm1LA+IdhsGTJIbRn4hH7Jr0R+w8GxXFElpKA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=L1FszWMmoRuBU4jd5H/vWodGqa1kczJFBDJ7DC8nOmA=;
+ b=FsvH54p0hzqTiXNG7eT9Ik/05R5kFb6EoVtgPIL8CLaR15+54tfIJ3Il6OVXnZ6NbnQ92YaU25OUAmu1KBEIiAXChft1I9kvTTdNrK5EJmF+vDBA0guw7+p4x2Y8LsLZioXqopgOMOF7X8jQq0jOu3SMR3WVPctTQS1Y7/MbXYI=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by OS3PR01MB8194.jpnprd01.prod.outlook.com (2603:1096:604:174::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Fri, 11 Dec
+ 2026 15:45:01 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.011; Fri, 11 Dec 2026
+ 15:44:47 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: wsa+renesas <wsa+renesas@sang-engineering.com>,
+	"sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
+CC: "biju.das.au" <biju.das.au@gmail.com>, "linux-renesas-soc@vger.kernel.org"
+	<linux-renesas-soc@vger.kernel.org>
+Subject: RE: [PATCH v5 2/3] mmc: renesas_sdhi: Make tmpport2 register
+ configurable per SoC
+Thread-Topic: [PATCH v5 2/3] mmc: renesas_sdhi: Make tmpport2 register
+ configurable per SoC
+Thread-Index: AQHdiYOQpgDRHYXiwE6MjnMU+iml2rdX+Is0gAAAjbA=
+Date: Fri, 11 Dec 2026 15:44:46 +0000
+Message-ID:
+ <TYYPR01MB66033A8E888731D6FFA627B086532@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <20261211-sdhi_hs400-v5-0-d885ad14bdf6@bp.renesas.com>
+ <20261211-sdhi_hs400-v5-2-d885ad14bdf6@bp.renesas.com>
+ <sashiko-outbox-263839@kernel.org> <axwZGOaBVOhq2iGc@shikoro>
+In-Reply-To: <axwZGOaBVOhq2iGc@shikoro>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OS3PR01MB8194:EE_
+x-ms-office365-filtering-correlation-id: c41821cc-c393-43e1-cff1-08df579daf1d
+x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|10067099003|261009223027099003|22082099003|18002099003|261022105027099003|261026140227099003|261028144727099003|261021121427099003|261102123227099003|261022075727099003|56012099006|11063799006|4143699003|38070700021;
+x-microsoft-antispam-message-info:
+ fLCHvHtto6Mz5XHCjxsvAIF/uXDGtj61lLs6NyBAhSQzdCQLPucX3hL9Ish4Rjrt39tiwLe9CLAN5h3Ih/ugVYVLlL1BNWDBfX0BbrtUIcvO9V5ZeJ1fqdFrHoEM2kbYPOx2mXKN7xir61d5BgzwswaI9rzwjvmQ3qX2kEignJunwYOtjt/7ourc/iieQoksxlT6nduj6kGuukTLn/fC9jYNUpTnI7OMmVQ3SbhrJCyrA9UOf4EBejYXt6yEFjzObvmQNWvFKVAta2+GrGMLgfTSs3Xbt86v7PVtiSNqyylh2NbqSmrsASamIo2qemnnObQ7BFK15fDuGvsiN8LMZCKnJ6D+ZUwWXGpzlgIbJBaNc5XP/SSol9uBCc+F60hSlwfE9Eksc2TW6DdyFIpxmfzCvjpDIycxBjwUNq3dEkRBIRFq7U8yCZUr6Y9mfF1mgX5dqY+ivB0HqtJDajcCvY9phI6HW5xp/Q0bpyW9Y4Vbr+lbDE+3iWW+zcrmrRkEg+GH6AzVE02tZPgNaGMuaMVv8VLiLVVfTUkWEUtHmcwhMHf1kile5N1oW8Fe5Cv+SMfLy3wP/QHe9n3jAeZJ6Ow6Xtyubp2BwtQMMWkMVZ7xQiogiUivMzSBdurRVi1hQYs7ynMgbssJugpgCOLG6MBo/01fSs+53R/Fhgs0TdDvLXm21HE5obsJU/6mz3tUvZxUy94OwWzIQgF1Uros4pC8mK/SI2cWVWiGni2eJEU=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(10067099003)(261009223027099003)(22082099003)(18002099003)(261022105027099003)(261026140227099003)(261028144727099003)(261021121427099003)(261102123227099003)(261022075727099003)(56012099006)(11063799006)(4143699003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?L3MLd/ytWX99Z0U/0Tcz2dAb5tDW9N2Z2E1Iv0MRXGbW3vlYwcGb3PtqzjfZ?=
+ =?us-ascii?Q?vc+b3p2kEHfA2a9BH0l1pR6vUgBflnlaFyqJ92hHpo+1gBHZjqecn+PohOYj?=
+ =?us-ascii?Q?4nx7XKJ+vr+2orw6gP1OTDfDRnZuPFidtkzVvwzKgTA1cvAFEn8m7aDZ6P0h?=
+ =?us-ascii?Q?n0+RH6pVzQ89bI3ujF3Piw/p8EPH07w2x3D8qjSuFX272iXmH+vHZtdSZFRb?=
+ =?us-ascii?Q?ngcKivY8tgCYHHY8hL4Qmow22hQcpjdm3jE8pI+YFF5WI4N80lZmMeOyEq50?=
+ =?us-ascii?Q?HnCMMxkFzAD/n7UDylOD5id6BgZpObnFWpr/QJraCd5VEImxs2tVwEKianvd?=
+ =?us-ascii?Q?l9frZrRwa4N/y4T4bLZLCXRcWqzPQ30rXgLxmfiVwt6QQdmN93LaslzF3hp2?=
+ =?us-ascii?Q?jhYJTA0TURzLucmuFV380QuNeBU2CbYKvLcIBKyHU3rv2uw6peBi126JCpqn?=
+ =?us-ascii?Q?rNz/UKaM8Lef5YPK38mNTtZKV5p/xCml0Xe5ln5m4ah11JUWEaW6bjzuxiCc?=
+ =?us-ascii?Q?F8JWAfOGwkNox7iy6PSlaPke8MbjOyRNUGAvjPVNUBl3yKvi8Y6W2R80Iwvh?=
+ =?us-ascii?Q?iHE8R2qFlBJDJhcgbzFrMCKsxrN4YTIjQpTDtBP3df7Y8cuyB6wTAVG8LrWA?=
+ =?us-ascii?Q?3HF+ZCXibDJRzGv79hWzfNPacnKda1bqDslBK5OIX5kPbQhKUkKd+56Yy21+?=
+ =?us-ascii?Q?H9M0oyxspzuhLEFQrrIhmHewJkyMY7lksJ2rXE5ae3tpcrXBmV8v+0OHX2sF?=
+ =?us-ascii?Q?IH1U8bf0gsF5E0bSBbL1rLUmHs5YB9FWI8KUGr57Q5f0ik03k5Jf5wbaJJFE?=
+ =?us-ascii?Q?zGRNio/ArVr9vvWuTpLGV3UdzKBAoiTXEZ6p/01r41/IiPaEkYv2bYvcneQO?=
+ =?us-ascii?Q?S7Zg6TvsZDu48LILhyAO0m7YIIEm1s2FSWYtnLMFi3Z/1qM8BQFVZ4u3KSsZ?=
+ =?us-ascii?Q?28gKjkSesog3xMVMFv9o0v8sKyX8D9+qhFrRRxKvFec41mll7tlBJzGZ3kPL?=
+ =?us-ascii?Q?hCl1OGGmBFaJJJC05QV46gyTumbvCNcuJyNLmqWCDYS6QddZLUhu9mCyFrzm?=
+ =?us-ascii?Q?a8y3AeFMaUBkck84cUKWos5NJXaZNyZWD0NvfnDOz5usklYY2+ML4EQ5aROQ?=
+ =?us-ascii?Q?YqJFUMCD+2bqQvrgEueMzT2hKYKxTe7UGsMeEhH5S/pWq2drfzCYJktgoOxJ?=
+ =?us-ascii?Q?q3GdoUl0gK5uPQMENmznsgjmfSZ/ibdf0GSHHUNXEhvrKTGuSuTwO4xsmJO8?=
+ =?us-ascii?Q?u1ogotYdyV9/ndA6YKbhkruSwSfGG4uJRWZA8oNSRkFyTXqCSeB5Jq/phul2?=
+ =?us-ascii?Q?z+LNQaDMwU622hiyfo8xaIbfsw10/3ggd31VRzrSMkQ04fN0aGh9d+KwoNuQ?=
+ =?us-ascii?Q?a/dySvAomLCrmtG0wKZJHrRptfP7saco0MUkX4/YWwtg6Vr8XA2HrAiKVLia?=
+ =?us-ascii?Q?26Dgp0f79/XhJWlr2mlPucgHwXXzYbsp8LA5dLh2gHDwyRzHmIRvxkX0HYMX?=
+ =?us-ascii?Q?hd0kXAfAz3pBB74QP1goZ/vXBhev8jLihcvTSepk1eeMiS4fIJ3tR6U1z/vX?=
+ =?us-ascii?Q?unp0JFt1goUGwm8+W4BS23t+0QiAKZ9SjrGdY4xroPycwr8WNThUt+1s2zgm?=
+ =?us-ascii?Q?WbjOnCcSKqeuMI2CID7CFUy/tSDRg84djO/o7rpQzPBjpk7UQRKm9pz6Rqtx?=
+ =?us-ascii?Q?1vgPzxcZlYpp+tl2hOWYKcX4UOXCw/VOIvhYPGWRp8wmWY9ARwcalV128132?=
+ =?us-ascii?Q?wPZGW1jVMw=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,147 +150,99 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211124133.758578-1-neelx@suse.com> <sashiko-outbox-263436@kernel.org>
-In-Reply-To: <sashiko-outbox-263436@kernel.org>
-From: Daniel Vacek <neelx@suse.com>
-Date: Fri, 11 Dec 2026 16:39:28 +0100
-X-Gm-Features: Aa3M54qYZCJ6p4hi4LN9a_maeNCA7SbeQorjNWMkAoDeOKOzZdHSvmAnL2GGpvo
-Message-ID: <CAPjX3FdO2hhk9uhFb953mQJDZuBv8B1UrYXpbr_A3iofkN0iQw@mail.gmail.com>
-Subject: Re: [PATCH] fscrypt: Don't limit filesystem to 8 devices
-To: sashiko-reviews@lists.linux.dev
-Cc: Eric Biggers <ebiggers@kernel.org>, linux-fscrypt@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c41821cc-c393-43e1-cff1-08df579daf1d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 15:44:46.8918
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 1DIiFgyBXqXdkhIhVLpBvOIzp3Me6umTk79qhgA+4SpowHzOltU8lOp2g2Rz2rIdlIZVnRf+Pjb8X8BZNrFm1q8LJC3G/9N4hZWRSX3I54g=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS3PR01MB8194
 
-On Fri, 11 Dec 2026 at 13:50, <sashiko-bot@kernel.org> wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] fscrypt: missing struct blk_crypto_key forward declaration
->   breaks builds
-> - [Low] fscrypt: for_devices() lacks locking/no-fail docs and leaks
->   internal args
-> --
->
-> commit 39c25c3b529cd96bc5fe2a07deddb3c379449768
-> Author: Daniel Vacek <neelx@suse.com>
->
-> fscrypt: Don't limit filesystem to 8 devices
->
-> This commit replaces fscrypt_operations.get_devices() and its 8-device
-> stack array with a for_devices() iterator callback so filesystems can
-> walk their own block devices when setting up or evicting inline
-> encryption keys.
->
-> > diff --git a/include/linux/fscrypt.h b/include/linux/fscrypt.h
-> > index ecf825cafa6a7..815fcef509148 100644
-> > --- a/include/linux/fscrypt.h
-> > +++ b/include/linux/fscrypt.h
-> > @@ -52,11 +52,12 @@ struct fscrypt_name {
-> >  /* Maximum value for the third parameter of fscrypt_operations.set_con=
-text(). */
-> >  #define FSCRYPT_SET_CONTEXT_MAX_SIZE 40
+Hi Wolfram,
+
+> -----Original Message-----
+> From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+> Sent: 11 December 2026 15:39
+> To: sashiko-reviews@lists.linux.dev
+> Cc: biju.das.au <biju.das.au@gmail.com>; linux-renesas-soc@vger.kernel.or=
+g
+> Subject: Re: [PATCH v5 2/3] mmc: renesas_sdhi: Make tmpport2 register con=
+figurable per SoC
+>=20
+> On Fri, Dec 11, 2026 at 03:37:04PM +0000, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [Low] mmc: renesas_sdhi: duplicate unused TMPPORT2 macros in
+> >   renesas_sdhi_core.c
+> > --
 > >
-> > -/* Maximum supported number of block devices per filesystem */
-> > -#define FSCRYPT_MAX_DEVICES  8
-> > -
-> >  #ifdef CONFIG_FS_ENCRYPTION
+> > commit 58b63c602ec5d0fef64970532ed11a3172f24b64
+> > Author: Biju Das <biju.das.jz@bp.renesas.com>
 > >
-> > +typedef int (*fscrypt_device_key_func)(struct block_device *dev,
-> > +                                    const struct blk_crypto_key *blk_k=
-ey,
-> > +                                    void *mode);
-> > +
-> >  /* Crypto operations for filesystems */
-> >  struct fscrypt_operations {
->
-> [Severity: High]
-> Does this break the build when linux/blk-crypto.h has not been included
-> first?
-
-My bad I was building on v7.4-rc3 with additional patches on top of it.
-
-> include/linux/fscrypt.h does not include linux/blk-crypto.h or
-> forward-declare struct blk_crypto_key, so using it in the parameter
-> lists of fscrypt_device_key_func and for_devices() creates distinct
-> prototype-scoped types.
->
-> Because fs/f2fs/super.c never includes linux/blk-crypto.h,
-> f2fs_for_devices() declares a third incompatible struct blk_crypto_key
-> tag and fails to compile on the device_key_func() calls and the
-> .for_devices assignment.
->
-> Adding a file-scope struct blk_crypto_key forward declaration, or
-> passing a single opaque void *data pointer instead of blk_key and mode,
-> would fix this.
-
-I was already considering opaque void *args to address such an issue.
-I'll change it in v2.
-
-> [ ... ]
->
-> > @@ -181,20 +182,20 @@ struct fscrypt_operations {
-> >       bool (*has_stable_inodes)(struct super_block *sb);
+> > mmc: renesas_sdhi: Make tmpport2 register configurable per SoC
 > >
-> >       /*
-> > -      * Retrieve the list of block devices to which the filesystem may=
- write
-> > -      * encrypted file contents.
-> > -      *
-> > -      * This writes the block_device pointers to @devs and returns the=
- count
-> > -      * (between 1 and FSCRYPT_MAX_DEVICES inclusively).
-> > +      * Walk the list of block devices to which the filesystem may wri=
-te
-> > +      * encrypted file contents and call the given function on each su=
-ch
-> > +      * a device.
-> >        *
-> >        * If the filesystem is block-based and can use multiple block de=
-vices
-> >        * (other than block devices that aren't used for encrypted file
-> >        * contents, such as external journal devices), then it must impl=
-ement
-> >        * this function.  Otherwise it's not needed.
-> >        */
-> > -     unsigned int (*get_devices)(
-> > +     int (*for_devices)(
-> >               struct super_block *sb,
-> > -             struct block_device *devs[FSCRYPT_MAX_DEVICES]);
-> > +             const struct blk_crypto_key *blk_key,
-> > +             void *mode,
-> > +             fscrypt_device_key_func device_key_func);
-> >  };
->
-> [Severity: Low]
-> Should the comment on for_devices() document its locking, no-fail, and
-> error-propagation contracts for future multi-device filesystems?
->
-> Both callbacks passed by fs/crypto/block.c can sleep
-> (blk_crypto_start_using_key() acquires tfms_init_lock and allocates, and
-> blk_crypto_evict_key() calls blk_crypto_hw_enter()), so for_devices()
-> cannot hold spinlocks or rcu_read_lock() across device_key_func().
->
-> fscrypt_destroy_inline_crypt_key() ignores the return value of
-> fscrypt_for_devices() and immediately frees blk_key.  for_devices() must
-> not fail or skip devices on its own during eviction (including under
-> reclaim), or blk_key will be freed while still in use.
+> > This commit makes the tmpport2 bitmask configurable per SoC via
+> > platform and OF data so R-Car and RZ/G3L can use different HS400 bit de=
+finitions.
+> >
+> > > diff --git a/drivers/mmc/host/renesas_sdhi.h
+> > > b/drivers/mmc/host/renesas_sdhi.h index 4f8ed1d8efeec..a1e79cc847a34
+> > > 100644
+> > > --- a/drivers/mmc/host/renesas_sdhi.h
+> > > +++ b/drivers/mmc/host/renesas_sdhi.h
+> > > @@ -25,6 +25,8 @@ struct renesas_sdhi_scc {
+> > >  #define SDHI_CLK_MASK_DEFAULT		0x80000080ULL
+> > >  #define SDHI_MAX_DIVIDER_DEFAULT	512
+> > >  #define SDHI_SD_CLK_CTL_DIV1		0xff
+> > > +#define SH_MOBILE_SDHI_SCC_TMPPORT2_HS400OSEL	BIT(4) /* only for R-C=
+ar Gen3+ */
+> > > +#define SH_MOBILE_SDHI_SCC_TMPPORT2_HS400EN	BIT(31)
+> > >
+> > >  struct renesas_sdhi_of_data {
+> > >  	unsigned long tmio_flags;
+> >
+> > [ ... ]
+> >
+> > > diff --git a/drivers/mmc/host/renesas_sdhi_core.c
+> > > b/drivers/mmc/host/renesas_sdhi_core.c
+> > > index 17ac01ff5e82f..05ea1bb0dc6de 100644
+> > > --- a/drivers/mmc/host/renesas_sdhi_core.c
+> > > +++ b/drivers/mmc/host/renesas_sdhi_core.c
+> > > @@ -333,7 +333,7 @@ static int renesas_sdhi_card_busy(struct mmc_host=
+ *mmc)
+> > >  #define SH_MOBILE_SDHI_SCC_SMPCMP_CMD_REQUP	BIT(24)
+> > >  #define SH_MOBILE_SDHI_SCC_SMPCMP_CMD_ERR	(BIT(8) | BIT(24))
+> > >
+> > > -#define SH_MOBILE_SDHI_SCC_TMPPORT2_HS400OSEL	BIT(4)
+> > > +#define SH_MOBILE_SDHI_SCC_TMPPORT2_HS400OSEL	BIT(4) /* only for R-C=
+ar Gen3+ */
+> > >  #define SH_MOBILE_SDHI_SCC_TMPPORT2_HS400EN	BIT(31)
+> > >
+> > >  #define RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_1_8V	0x1
+> >
+> > [Severity: Low]
+> > Can SH_MOBILE_SDHI_SCC_TMPPORT2_HS400OSEL and
+> > SH_MOBILE_SDHI_SCC_TMPPORT2_HS400EN be removed from renesas_sdhi_core.c=
+?
+> >
+> > renesas_sdhi_core.c already includes renesas_sdhi.h, where both macros
+> > are now defined, and neither is used in this file anymore.  Keeping
+> > both copies risks a redefinition warning or divergence if one changes l=
+ater.
+>=20
+> I saw the same but I'd rather remove it from the header.
 
-This matches the former behavior. No changes here. This patch does not
-address such scenarios.
-We can take on this later.
+Oops, I accidently reintroduced in .c.=20
 
-> The comment should also note that for_devices() must stop and return the
-> first non-zero error from device_key_func().  Replacing blk_key and the
-> internal void *mode (NULL during eviction) with a single opaque
-> void *data pointer would also keep fs/crypto internals out of the
-> callback signature.
+we need to define tmport2 in soc specific structure(sdhi_internal_dmac.c).
+So, it must be in header file for sharing between 2 C files.
 
-Already done for v2.
+Cheers,
+Bijuy
 
-Thanks,
+=20
 
---nX
-
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211124133.75=
-8578-1-neelx@suse.com?part=3D1
