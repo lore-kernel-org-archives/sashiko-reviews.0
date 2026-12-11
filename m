@@ -1,118 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979928;
-	b=BsI45ZT15FgVGmEj/kYmHm24kEYfArE0t/aoDsyJfW4GZMfvgmjTHeCvXO5jKIntJE6l
-	 SBCSdDyEmHtrD/s9/V6N2erk29wm3+O94SJ9uAPIiN+xuUwr8IggVvcOM68Pe9tkpyHId
-	 3CfZ9qfVXmMr/qq13MQxRdLjDEpwt1z8BRKmWz8N6HTA2e5tHmvUgbXFdfgu5ifGpC3ZB
-	 r3x4DYLnkCMJatsh+tM1s3HG7gEgje/hCLmqt6/f1HdbKMQJlRbNNBTRr9/4m3jkgKqBQ
-	 Y6giHn8y/dhOlY4cjNb76fSsNbPGCu2d1k2JGFzpX1HZUK3+K+Uizk2jm5jLj4nVAiQ==
+	t=1796980009;
+	b=xxUOgPkocgkAIfxIdxCnLCHh+JJULqylaA0gmeqnI5ZNuztvbrwMDvAczk17u7bKKOD1
+	 S61PtMXSv6xNxEBsAYP0u4SybT3QIFmYLVELT6RtHYoyirRXWi0+opfE4DrJMeNUJYXxR
+	 Z+wJHQ7JxublppEcMZsOFRlxbNK6XWhx4w/HQbkUvcYQIdj6zkZNGRZg79mm4D28t93pI
+	 0FQSDJ4lTXxi5BzWg72ynaQnbkqt5m4DkCmTtUDW8BiGpqc7HYPIpD2IlpZSV8CkM+CfG
+	 EmJYZ6LEYDtoZambeP/lg9nOvgOQmWk9Jeb1atJ3voSUkmx73eZhrA1+D3A4lSwubaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980009;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DNgtnjp8B38Quun28G5wvJlkasJwsMYLgs77DU2bRHI=;
-	b=a3kdlP5DF46HoCaP3goZ23NSSLLwwYILtE5i/uR5cBovnlWdK9ntsmHv7rdkXbt/fYwh
-	 Y9QpS6CWtTqLyHhpvkAQlhY+ZcrYIvWYnNmNoSCLv4wWSU+T5ew6XpWXnt1PSwKIXNqYR
-	 Ku3LUMa6QpRi65L1PPAS7slby2h+8eywHS8kf98dA8UbSHxyP+z5P9Bs6mPfj/9AZidnw
-	 +U9y7PXuFlugJbbrBr0m6g1L24IvtyP2NVnW0S89OJfxvu4AjSZplQ849vRcB/EBcv2Da
-	 DwgtmtO7tFL0wIBLsSOZ3bwFYfHiPMMTwEJmOuBsU4lD+QpHmMzy81rIHmjkhUtEvFg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
+	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=szJfH77vMdReth6277zzBWvKA1rPTcdrKk3Ylp0E0zQ=;
+	b=2BX4ILQmlvowUpo822zEVvAFMUJUOmOPPBc8ZSmDXG8dZMtsjaxttny/sm/hsUkaj+tg
+	 PM8Pe9jKdg6UyWTCoECWK4YUp0jyKlz4itUYQGMwENNkhXKxRgt+pxw3awLxEmUEzX+T6
+	 LUWjAlBISnBRxM9klp3Rz+hKCQi2YuStXxVtICWRP963WstLgFXjeP8IHq9Xniv+USG8w
+	 IQsulMYWKuVQjQuV79/KosoWNi5rInK/eUidrgnuK4boR49t4lnD2SkpuTLzdQoo92Vjg
+	 zJtbR/4jv6q7bI2s8eKEG02Wos62f9x9Zze9gGH2sWRCppeFYzLRnYD0zRx5mNz7ovg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=to0Qklch;
-	arc=none smtp.remote-ip=74.125.227.128
-Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="u/vylQep";
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE81606A682
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 09:05:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AE81606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED1BA606A325
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 09:06:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED1BA606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=to0Qklch
-Received: by mail-pj2-f0.google.com with SMTP id d9443c01a7336-2f3d84bf925so394385ad.1
-        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 01:05:27 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=u/vylQep
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4aa5833c263so416590f8f.2
+        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 01:06:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796979927; x=1797584727; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=linaro.org; s=google; t=1796980007; x=1797584807; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DNgtnjp8B38Quun28G5wvJlkasJwsMYLgs77DU2bRHI=;
-        b=to0QklchRzWzNZIBkCWnRmgs2x4rAA92ZUV+OQ4NP7ffUCKX8Gba8t9Jt41Bp41s3a
-         ELbo5B0NI+DMJqrvVSMNcze0sKJLNuv4R3FxkK9DqKWIH/219rmwShffvKUMUaxdytmu
-         iclOHxn4+cf4SwNirloHd7WLUfGI92p9NvkJjA6qNYyLw6MEwPcX0sceG7u/JpSiMmlR
-         PltX3OfQysprgaEhA/2d50FVJiy8lVQWllWoPpQjmMf/uonSLrxHBndxj4kVFAphzpuW
-         T2fZvGoNHiTqnU7SRKm+VxfveJW4rZTNbTvJDC/Y5uag/xmqCVIY622Uv54agJTqpY6k
-         sCFQ==
+        bh=szJfH77vMdReth6277zzBWvKA1rPTcdrKk3Ylp0E0zQ=;
+        b=u/vylQepoL0TGw/hjpeBTbo1lBeZJtewMSvdHuaBpvZeOOn6dfl7EquH/XU/7YPkvL
+         zdEufH9aPtTp0RhvYkruRVKTbU73VKqqXSBct7yBVGTWr8LUCr9yXRdwHn+EaVE/MEGN
+         l0+KkAcvMnvT9VVkrIynXfKEXwj2ABNgl5AvhJ0fKa59BnU9nWAHZCYCkwLHXb9aVP6x
+         TaHiLc73EWw5P69OWvi+D3uqW3zfXZI26GyFTGq+eRg66PoPj+jna74HCbWxGs/9LSGF
+         JecULFg5Dy7fvjF8wGagB0ouPVnxJvDu7OiLLLLU9T1m+6yUskIG+asyTnMV5P9Qhtj1
+         L53w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796979927; x=1797584727;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DNgtnjp8B38Quun28G5wvJlkasJwsMYLgs77DU2bRHI=;
-        b=wvmda2kgsOTRHF+bJOzYXxx5GOboAVw7scwe5VTaMvJJDcvesa8geHFVU3uQqvCI5Z
-         +aBS08RQ4uqsEp2CHjojOEot95Kh8javqRAsLh6iimKpQUzxWdFiuUEVXOmbiDHpeM22
-         YDzY7wDvLXpwOjMhElxmEBOS+dAcUR3u4bd/frP2mWQR+ygPREUf4AbQYOjYMBvOiEEZ
-         kQz3lXSZXAixRyH1Pc/0Al298d1ggHs/k4z7XFSaEabGwMyy737MV90I8M7EIauRjuDb
-         Hp5qeUdq4qPg7QIlxoTC5UtoCC6mOfQTlmW0N6c26WW/EqvJusxpe5KjBK87zO4C4FXf
-         tXiA==
-X-Forwarded-Encrypted: i=1; AL+hErHHlivCszWMDGETRRrBuajhjBKc05YjinX4wiDnvaIBCxj3LIljHLsn21dAsrvhiJsmxOeTd/DgnbAhjcQlEBU=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHT7s8B3uNWNrgbYasMK8nFcDBeV89LZTYR/Pl15YqhzLTSsI9h
-	y7a7VVsCbaslgKcheAKSfBNeQBnUbZsVcVQJOMgDAacC92H6nHYe3Xqs
-X-Gm-Gg: AZFdTZcGofDPdbskn6w+ngYGrmoQIZzjw8MZBIQW0/SIifw0JvlHDDT0WGPwJ0i0uX3
-	6qJgzQMYSmQCqXO7TTVLB9v+cAc+/zLYCsV33K/R8qCbjeeyscHo7UhpfCv+qX1bZVSbz8xgLJT
-	rxh/F1C5WyV17+hL9zGdkNBiGHCgvexaNsWidG8rqYXQPMs3FBXlKxYbU/ssTn8cfkP6SDZsZlb
-	gXGPJWSVwovCTW5K4h/BYzcd+dYPTJSb5/m7mZ29TCXjAyYh7mDf4V30ov2rUf2WBB7VNCG19JN
-	yg4ATTxmwooUvzuZ5rkc6cFOUJXkXXz31LaEm6FYc9mxntU5CWVq3Vaqgfe0vOmgMknqRNgTySf
-	vs0LVYdrs5cjpq6q2ba3+X84AQk8sh/KBbVZEi1Qu2Dk47BRV+8S3RUYA6L5bO/KQr5oDpHYFdO
-	4HhXZUHvcZLbN2drFM1PQNOa4p6xZ5cQlhZNG/Vuk1RS1RwsRbyAI/152NQ+Vp93Ih1A92QCzgt
-	/487pq7VFUl+3B6BFpCUb+gyfNgzAza3EeeaMaTqdwr3TJHLCSaq7vRFYGT8kvP8ZBolrebs5px
-	AgVROwATNsInTwXXh6RPniNrnFcl+4m5HnYjMHKUREUcchvWojjT+MkI8mrJeGfkmMA=
-X-Received: by 2002:a17:90a:74f:b0:3b8:b72a:f171 with SMTP id 98e67ed59e1d1-3b8c2f673ddmr405698a91.16.1796979926787;
-        Fri, 11 Dec 2026 01:05:26 -0800 (PST)
-Received: from nzzhao-ThinkCentre-M760t.mioffice.cn ([43.224.245.179])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf508c5dsm2600469a91.15.2026.12.11.01.05.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 01:05:26 -0800 (PST)
-From: Nanzhe Zhao <nzzhao.sigma@gmail.com>
-X-Google-Original-From: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
-To: sashiko-bot@kernel.org,
-	sashiko-reviews@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jens Axboe <axboe@kernel.dk>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Minchan Kim <minchan@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Yosry Ahmed <yosry@kernel.org>,
-	Chengming Zhou <chengming.zhou@linux.dev>,
-	Chris Li <chrisl@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Ying Huang <ying.huang@intel.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Kanchana P Sridhar <kanchana.p.sridhar@intel.com>,
-	Wajdi K Feghali <wajdi.k.feghali@intel.com>,
-	Bala Seshasayee <bala.seshasayee@linux.intel.com>,
-	Nick Terrell <terrelln@fb.com>,
-	Barry Song <baohua@kernel.org>,
-	Tangquan Zheng <zhengtangquan@oppo.com>,
-	Bo Zhang <zhangbo56@xiaomi.com>
-Subject: Re: [RESEND RFC PATCH v5 2/4] zram: support compression at the granularity of multi-pages
-Date: Fri, 11 Dec 2026 17:05:13 +0800
-Message-ID: <20261211090515.771622-1-zhaonanzhe@xiaomi.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261205023024.3718932-3-zhaonanzhe@xiaomi.com>
-References: <20261205023024.3718932-1-zhaonanzhe@xiaomi.com> <20261205023024.3718932-3-zhaonanzhe@xiaomi.com>
+        d=1e100.net; s=20260707; t=1796980007; x=1797584807;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=szJfH77vMdReth6277zzBWvKA1rPTcdrKk3Ylp0E0zQ=;
+        b=NfNICgXoOGJutTbAEKtX8zJlLNX5s13vw3xKaBAclRE7faxzD80BgcDzCRBlRRGINd
+         20zNJmOJTNO5AtvHRa2gHcTNCGt6I57AZOZpjQIrBRUJnMsAj1CP6XpdCj51MgPxfAYX
+         Aud/SqLzod9rXsqVySayHIrnidhn5mNZpkKBxY9+KUKpYWWm3tP1TYKQwNjxS7XWD43C
+         7/YnktvzhgXSXDF2zUuHqa05Lr75GNDJFrqEMLiOn20iIAcR9RDyrT90SlpVK++wnp7Q
+         oUGGcGTrDnM32HK82593TS0WhAmvq/kuDKpwOAs6cyqDlkihvK0o7HA6lLgAtiANjvZO
+         rh2w==
+X-Gm-Message-State: AB4q+uHX36AwNBNpiZW8g5wOKMqT/bMOIZqriTfyimnQUxRK+STLZ50b
+	UjvRLu06xRTdGlRBggbdZcb/TimHyDAWoZ21Pns5IfhVd7IJgDcy34vMe6TdDlwzQIGIWZ1clqm
+	38GZ6CaI=
+X-Gm-Gg: AZFdTZfESJoBQFRh5CJt+2G0A3pvwtao8/C4V5/Whg1Fwb0G1gKlvRj+NuR2RvwDRZf
+	MFf/QJr2Bddqc2ub4kWhvizXJNuC8K8JcoRvfflzkdrxxaDSMeWW+4ZpVWf7s1IJOru9+PRFRQl
+	ZRc4H0C5I+bCNIEMMHvd/f8wMjeHQ9V1f17rq+UdgfKmfn+0ioLn37SHpIbI5MfUUEpzE1+hEiF
+	TLX9cTZDTXOXP/7EM2V1BGxC6gWkqr7RmfwpXOoYAS+VbpmjScTVOQQhb59pbLNE6bKqswaOhCA
+	NEZ5gsJ7fXfs8BPraw/D2+i+NHHVaPIKWEv+gPQgSyUx3bNhyH0KTr2aVqsNcZNmKF7zpIjfCC0
+	WWd5oA5HUW2QYUGa/4jNQUSolAjSyDu0labsweNmmmOMURrBbDfb8y9SO/g5ymmXP6Kce2kvJL4
+	TQElYcjcB6zDxmBeK4gl/PfwW9vDaZxJ1CbOL9NxHdBdNKsk98b2THXtsVecstLnq3QsUhGq5z0
+	FrKDC69duc4oP3CoAGAkNgvVyGoGv5qiDzC84LQy8KcWAyEKewqzzzTOfTrBrkKapbHb+gFZ5pp
+	ohUpWoIZ0mVlcD6sJ1NbkjhotqAW+txG6apv3qe8vZJF9nC1MxoQCf1l/2UCKocjmOEQft7r82b
+	R4ftx/5GbZl2BzlqwDLwCxGYKTo6e
+X-Received: by 2002:a05:6000:2c0c:b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4e33ed50aa8mr2971600f8f.30.1796980006935;
+        Fri, 11 Dec 2026 01:06:46 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:1642:30f4:8fc:e2d2? ([2a01:e0a:106d:1080:1642:30f4:8fc:e2d2])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34225184dsm3393760f8f.31.2026.12.11.01.06.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 01:06:46 -0800 (PST)
+Message-ID: <0ff8c13e-3b2b-4aed-ae5d-03298bdbdbb9@linaro.org>
+Date: Fri, 11 Dec 2026 10:06:45 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -122,84 +93,117 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v3 3/3] usb: typec: qcom-pmic-typec: detach the port on
+ shutdown
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-usb@vger.kernel.org
+References: <20261201-topic-tcpm-qcom-fixes-v3-0-8dca0188915e@linaro.org>
+ <20261201-topic-tcpm-qcom-fixes-v3-3-8dca0188915e@linaro.org>
+ <sashiko-outbox-242908@kernel.org>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <sashiko-outbox-242908@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Replying to the Sashiko review of this patch, which did not reach the
-list.  The quoted text below is from that review.
-
-> Can zram_bio_discard() free slots without holding their lock or destroy
-> live slots preceding the discard range?
+On 12/1/26 10:05, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] usb: typec: qcom: NULL deref in tcpm_vbus_change() on shutdown
+>    with VBUS on
+> - [Medium] usb: typec: qcom: missing port_disable() on
+>    qcom_pmic_typec_probe() error path
+> --
 > 
-> In the prologue, if index is unaligned and the window upgrades from
-> single-page to multi-page before slot_lock(zram, head), head remains equal
-> to index while page_size becomes ZCOMP_MULTI_PAGES_SIZE, computing a wrong
-> offset and advancing index across the next window.  In the main while loop,
-> head is computed locklessly and never revalidated after slot_lock(zram,
-> head):
+> commit 4cd6e3b2d4452793cc04ed00c87bc010696a9646
+> Author: Neil Armstrong <neil.armstrong@linaro.org>
 > 
-> CPU0 (discard at index=2)         CPU1
-> head = zram_slot_head_index(2)
->   /* multi-page -> head = 0 */
->                                   slot_free(0)
->                                   zram_write_page(2, PAGE_SIZE)
-> slot_lock(0)
-> page_size = PAGE_SIZE
-> slot_free(2)                      zram_read_page(2)  <-- unlocked free
-> index = 0 + 1  /* moves back */
+> usb: typec: qcom-pmic-typec: detach the port on shutdown
 > 
-> If the window instead upgrades from single-page to multi-page before
-> slot_lock(2), slot_free(2) frees table[0].handle without holding
-> slot_lock(0) and destroys live slots 0..1 before the discard start.
+> This commit adds a port_disable callback to switch the Type-C block through
+> sink-only mode to disabled, and invokes it on probe, remove, and a new
+> shutdown callback.
+> 
+>> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
+>> index 58d1e6aae637d..be7508936796e 100644
+>> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
+>> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
+>> @@ -132,6 +132,17 @@ static void qcom_pmic_typec_remove(struct platform_device *pdev)
+>>   	tcpm->port_stop(tcpm);
+>>   	tcpm_unregister_port(tcpm->tcpm_port);
+>>   	fwnode_handle_put(tcpm->tcpc.fwnode);
+>> +	tcpm->port_disable(tcpm);
+>> +}
+> 
+> [Severity: Medium]
+> Should the error unwind path in qcom_pmic_typec_probe() also call
+> tcpm->port_disable(tcpm)?
+> 
+> tcpm_register_port() and qcom_pmic_typec_port_start() re-enable
+> TYPEC_MODE_CFG_REG after qcom_pmic_typec_port_probe() disables it, so a later
+> failure in probe leaves the Type-C block active presenting Rp or Rd with no
+> driver bound.
 
-In the next version, I will change the locking scheme so that all slot
-operations unconditionally serialize on the naturally aligned head index:
-index & ~(ZCOMP_MULTI_PAGES_NR - 1).
+Good catch, will add
 
-But I want to clarify the scenario described above cannot occur under the
-swap subsystem.
+> 
+>> +
+>> +static void qcom_pmic_typec_shutdown(struct platform_device *pdev)
+>> +{
+>> +	struct pmic_typec *tcpm = platform_get_drvdata(pdev);
+>> +
+>> +	tcpm->pdphy_stop(tcpm);
+>> +	tcpm->port_stop(tcpm);
+>> +	tcpm_unregister_port(tcpm->tcpm_port);
+>> +	tcpm->port_disable(tcpm);
+>> +}
+> 
+> [Severity: High]
+> Can calling tcpm_unregister_port() on shutdown while sourcing VBUS to a sink
+> partner trigger a NULL pointer dereference in tcpm_vbus_change()?
+> 
+> tcpm_unregister_port() destroys port->wq and sets it to NULL before calling
+> tcpm_reset_port():
+> 
+> drivers/usb/typec/tcpm/tcpm.c:tcpm_unregister_port() {
+> 	port->registered = false;
+> 	kthread_destroy_worker(port->wq);
+> 	port->wq = NULL;
+> 	...
+> 	tcpm_reset_port(port);
+> }
+> 
+> When VBUS is enabled, tcpm_reset_port() -> tcpm_init_vbus() calls
+> qcom_pmic_typec_port_set_vbus(tcpc, false, false), which calls
+> tcpm_vbus_change(tcpm->tcpm_port) and passes the NULL port->wq to
+> kthread_queue_work(), crashing before tcpm->port_disable(tcpm) is reached.
+> 
 
-First, a swap discard is only scheduled when a cluster becomes completely
-empty, and setting CLUSTER_FLAG_DISCARD happens atomically under ci->lock:
-
-mm/swapfile.c:
-free_cluster(si, ci) {
-    VM_BUG_ON(ci->count != 0);
-    ...
-    swap_cluster_schedule_discard(si, ci);
-}
-
-While discard is scheduled or running, any allocation in this cluster
-must also acquire ci->lock and is strictly rejected:
-
-static inline bool cluster_is_usable(struct swap_cluster_info *ci, int order)
-{
-    if (unlikely(ci->flags > CLUSTER_FLAG_USABLE))
-        return false;
-    ...
-}
-
-Under ci->lock, if allocation runs first, ci->count > 0 prevents
-free_cluster() from being called (moving the cluster to nonfull instead).
-If free_cluster() runs first, the cluster is marked DISCARD and cannot be
-allocated.  Therefore, a zram write (which requires an allocated slot)
-and a discard on the same cluster can never run concurrently.
-
-Moreover, swap discards are issued by discard_swap_cluster() in
-SWAPFILE_CLUSTER units.  The start offset is always aligned to
-SWAPFILE_CLUSTER, which is a multiple of ZCOMP_MULTI_PAGES_NR.  A
-swap-driven discard never starts at an unaligned tail slot like index=2.
-
-I understand this race sequence was constructed by treating zram as an
-arbitrary raw block device.  However, the call stacks provided were
-incomplete, and the prerequisites were omitted.  Please provide complete
-concurrent call stacks in future reviews, as kernel developers always do.
-
-Furthermore, zram is almost exclusively used as a swap backend.  In the
-next revision, we will also explicitly guard multi-page writes with
-REQ_SWAP.  Please consider the swap subsystem framework comprehensively
-when providing review comments, rather than analyzing zram in isolation as
-a generic block device or a filesystem mount target, which is rarely done
-in real-world scenarios.
-
-Thanks,
-Nanzhe
+Posted fix in another serie
