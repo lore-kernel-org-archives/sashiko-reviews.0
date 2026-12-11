@@ -1,66 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992610;
-	b=JjjUkYqtDF+WmzuWtgf6+iScek8MY4/MHxXm/bFD4fbM8Pv9dI9IemK8ZABnz1SpjUy3
-	 T5FLh+yj1AnRY35Ei5k9fcbcDtWJwbISDjpKUqvvxk8grHEHyTiT8icaslhmYqgcDV+O0
-	 kr5WYE5ZUmm20wJ7cPnd/TO1f3gDd77Crt5pLYk+rCx2HSyYvEvr1iqb2+F+OCQxZchCJ
-	 M6+tEBDdWyyWzFNFq6S/Ay60fv06AmZP/Vs8+wnLDK5zhRM1GV9bLIUVAe2hIa2RLyfMd
-	 o15rPAG0odUpQGPCegJ02K1n1cjLHD64PV6swxxY2E0hJ06InRNZkNbjfL9tRP3HmVQ==
+	t=1796992935;
+	b=LBn/1Z4FBGAEDNxyiwz6s8rQsrADMQ5cmobXjmTVr41EwBvP1nRRL2XCSBKuSIzMcuZA
+	 cIv+HiqMjW7mnc2h7hl0OTGNRE/nwIqVZV3ZUMj6W2erg2inzBm+yX73FyfsgPBp1BO0D
+	 Sw0x81FGyrISO4DnW46//tNqnPPbnylPYNcdcx/sSwzNQ2pITqQdjqSXA+1GcxEpKdAGd
+	 gYIckSvsgWP37Squbbalwah12GHVIQyl7QwaFFTb+rLQtCna2zqrg+NX0LglTPgqJlkf7
+	 o20E+HOFyulcYkkPB6MK/rWW7Cv6FfgTq5lykX0QFlWURotCaqub1JrQMC9B1/sTMsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992610;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=uYW0tF+WkCN7sFPC8TOV1o8aisREaiPwslL/KHmq1Hc=;
-	b=Lilks6lBc+j73CuMFGkNHrtJ7aKSUh/oltTnbijYJ41Dfd6FVDwd3TXhNqKjTXG8L7Ff
-	 vbv3NbHAloACESLKh1jFAHvycVuOaLG9P67RIg1/L6SfFfmlBCvpPEHswc0dwubwI82yl
-	 FF7g58fz8VWOXaqReMIFiOnQWXaCbfuEVwAGb5zn5nUYmb+Cl5hfQpYpt7zg9aDW42peT
-	 Pn8i+XdnzUkhyZnBozpJMPrh/Hev+mkCP7/A730FoOLe0gDvTsSA7GQVZ7MwJdUy6ZLO7
-	 2DgPxiBNtLcyosfWchNjwCjkxEXtk0HRYgp/r4mVFm4Sy9Iix+2LaPyPw6e7FldTzXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992935;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=HLnFDN7zMWJ0gx4vBIBB9Vd+nFDJ7YuVmxCxtUiV+Lw=;
+	b=4kcjv37pVn9CM1TaWNjYVqloYpZFjTjzY2rXbidCbYoABASprLeCMxQBTeBu/VDQec+z
+	 AHUHBdcc4Xbo22jsvjllaU6bZl7hiovr5ZTmimuEq/AocrpvqKthsbWLh93DeeIgOQ/Sy
+	 n2qlaIZnnIpKgEoUXnyk+ViLo4g88hSfH7CIqgS8ucdBe0FiGluls63r7jGOIcg7ml/E4
+	 3BZpXbeGpQpJv5zSJAP+Yd07WBs8AAN6hc8jy9Oy/3I/UylXB+wrF+gvapZA3537aUEjD
+	 l7DxrK4caMNtA3LN9+Z2ZYIrB0n5eNclIogEXtMVGftlfj6m3qKYnqd5gl+RxqCvuNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rendec.net;
-	spf=pass smtp.mailfrom=rendec.net;
-	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=jXPknPxA;
-	arc=none smtp.remote-ip=80.86.107.70
-Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11DE660A3803
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 12:36:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11DE660A3803
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sD4yP9P8;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3105D606A325
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 12:42:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3105D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=jXPknPxA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1796992606;
-	bh=uYW0tF+WkCN7sFPC8TOV1o8aisREaiPwslL/KHmq1Hc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=jXPknPxAElxkiUSydk+jYa4bvSGu+elMEERLsxuuyGjofcJ86Vcx1Kn3DqO+xWWjt
-	 +Fn3I2M02VmwBgqq9mlXlC9Ij62yilZXroQkYY36RP44FnlXXLvRRoa8SjnFVtGNIb
-	 kbfcZD8AsqiOizuf4VbEsElvGvh6g6ij7NFmVboWSj/1hwNnh7baBdUO8pei4b/bWH
-	 iP780eN5RxYlx2+aAEqjG5fiTv2bSMqi6EY9RZhI5DNm4zUhKMK6UGL89IsmE5qftj
-	 xryzqxWd3YIdHXsgHS+SumKxldV9STWoa7f5CTgx7q4GFWfGMKUtvlpHZDPzekHf2+
-	 LFi1vOiIrD7Og==
-Received: from [172.16.1.1] (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id 39E711C01E4;
-	Fri, 11 Dec 2026 14:36:45 +0200 (EET)
-Message-ID: <34fdb63a31da639cdd60c4d8e1507637f3f8784c.camel@rendec.net>
-Subject: Re: [PATCH] PCI: dwc: Fix extraneous '\n' in dev_info() message
-From: Radu Rendec <radu@rendec.net>
-To: Jingoo Han <jingoohan1@gmail.com>, Manivannan Sadhasivam
- <mani@kernel.org>,  Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof
- =?UTF-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Rob Herring
- <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>
-Cc: linux-pci@vger.kernel.org, sashiko-reviews@lists.linux.dev
-Date: Fri, 11 Dec 2026 07:36:43 -0500
-In-Reply-To: <sashiko-outbox-262476@kernel.org>
-References: <20261210-dw_pcie-msg-v1-1-7022489631ad@rendec.net>
-	 <sashiko-outbox-262476@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sD4yP9P8
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 68ACC1476;
+	Fri, 11 Dec 2026 04:42:11 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 54E313F632;
+	Fri, 11 Dec 2026 04:42:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796992934; bh=vMxwiAkqFUpSA8pK/Md9k7xtGQq5ZviGTJ4eGCdKUD0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=sD4yP9P8yc6Obeib48YjOoLjh+PWJIOTHl8UZedXhiDSsNVX+1eqwBD2MrJwxU9Ei
+	 w9CvgfFADyHFfAdkOmnJzyXRv2ZLHbLYZVFdlQCqWANkL7s20qH7HAYxgpmNgw5NwI
+	 ojEj7X2anT9B99mBZtXSmYXgXF08k36p+7DCK/Gs=
+Date: Fri, 11 Dec 2026 12:42:08 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+	linux-mm@kvack.org, Jan Kara <jack@suse.cz>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Harrison Crosse <harrison@crosse.dev>
+Subject: Re: [PATCH v2 4/4] selftests/mm: add a test for populating a page
+ that cannot be read
+Message-ID: <axvvoD4uk4v2fif-@e129823.arm.com>
+References: <20261210-infinite_mm_populate-v2-0-e895230d07d5@arm.com>
+ <20261210-infinite_mm_populate-v2-4-e895230d07d5@arm.com>
+ <sashiko-outbox-262963@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -70,39 +75,85 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-262963@kernel.org>
 
-On Fri, 2026-12-11 at 03:22 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] PCI: dwc: missing Fixes trailer for dev_info() newline fix
-
-I was on the fence about adding a Fixes tag because this is just a
-cosmetic fix, and the driver works just as well without it.
-
-Please let me know if you want me to send a v2 with the tag, or just
-add the tag when you pick up the patch. There's already too much noise
-for a '\n' :)
-
-Thanks!
-
+On Fri, Dec 11, 2026 at 09:09:41AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] selftests/mm: commit message misattributes retry fix to previous
+>   patch
+> - [Low] selftests/mm: check() reports EXIT_SETUP as test failure instead
+>   of error
 > --
->=20
-> commit ed11935bb4af5537243f9a203a881364af2e5ab0
-> Author: Radu Rendec <radu@rendec.net>
->=20
-> > PCI: dwc: Fix extraneous '\n' in dev_info() message
-> >=20
-> > One of the dev_info() messages related to fixups has an extraneous '\n'
-> > in the middle, which makes it look ugly/confusing in the kernel log. It
-> > is also inconsistent with the other messages in the same code area.
-> > Remove the extraneous '\n'.
-> >=20
-> > Signed-off-by: Radu Rendec <radu@rendec.net>
->=20
+> 
+> commit 15299762538ab553714fa5ba54d577794ee25c4d
+> Author: Harrison Crosse <harrison@crosse.dev>
+> 
+> selftests/mm: add a test for populating a page that cannot be read
+> 
+> This commit adds the populate_eio mm selftest, which runs a minimal
+> in-process /dev/fuse server whose file fails reads of one page with -EIO
+> and checks that MADV_POPULATE_READ, mmap(MAP_POPULATE), and mlock()
+> terminate with the expected results rather than hanging.
+> 
+> > Without the previous patch, the mmap(MAP_POPULATE) and mlock() checks
+> > fail this way.
+> 
 > [Severity: Low]
-> This fixes the extraneous newline in dw_pcie_parent_bus_offset().=C2=A0 S=
-hould
-> this include:
->=20
-> =C2=A0 Fixes: 3b69e1d3815f ("PCI: dwc: Add dw_pcie_parent_bus_offset() ch=
-ecking and debug")
+> Should this reference commit "mm: gup: handle fault retries in
+> __mm_populate()" instead of "the previous patch"?  The immediately
+> preceding patch in the series is commit "mm: gup: make mmap_lock
+> acquisition in __mm_populate() killable", without which the retry fix is
+> already present and both checks still pass.
+
+Okay. I'll reparse commit message.
+> 
+> > diff --git a/tools/testing/selftests/mm/populate_eio.c b/tools/testing/selftests/mm/populate_eio.c
+> > new file mode 100644
+> > index 0000000000000..1099bd7eda9dd
+> > --- /dev/null
+> > +++ b/tools/testing/selftests/mm/populate_eio.c
+> 
+> [ ... ]
+> 
+> > +static void check(const char *name, enum call call, int mnt_fd, int expected)
+> > +{
+> > +	int sig = 0, ret;
+> > +
+> > +	if (!server) {
+> > +		ksft_test_result_fail("%s: not run, the FUSE server was killed\n", name);
+> > +		return;
+> > +	}
+> > +	ret = run_call(call, mnt_fd, &sig);
+> > +	if (ret == RUN_TIMEOUT)
+> > +		ksft_print_msg("%s: no return within %d s\n", name, TIMEOUT_S);
+> > +	else if (ret == RUN_SIGNALED)
+> > +		ksft_print_msg("%s: killed by %s\n", name, strsignal(sig));
+> > +	else if (ret == EXIT_SETUP)
+> > +		ksft_print_msg("%s: openat() or mmap() failed\n", name);
+> > +	else if (ret >= 0 && ret != expected)
+> > +		ksft_print_msg("%s: %s\n", name, ret ? strerror(ret) : "the call succeeded");
+> > +	ksft_test_result(ret == expected, "%s\n", name);
+> > +}
+> 
+> [Severity: Low]
+> Should EXIT_SETUP report an error with ksft_test_result_error() and return
+> early instead of falling through to ksft_test_result()?
+> 
+> do_call() exits with EXIT_SETUP when pre-test setup fails (openat(),
+> non-MAP_POPULATE mmap(), or die_with_parent()), so falling through to
+> ksft_test_result() reports an environment or setup failure as a failure of
+> the behavior under test.  Note also that die_with_parent() exits with
+> EXIT_SETUP, not just openat() or mmap().
+
+Fair enough just change with ksft_test_result_error().
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-infinite_mm_populate-v2-0-e895230d07d5@arm.com?part=4
+
+-- 
+Sincerely,
+Yeoreum Yun
