@@ -1,104 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796960195;
-	b=iMCIrGSx2KY1iu5+GqpJ3bkYYFoY/DCEFLHkShs19YJH3ftx0yLAUFirRUeVOGhNSMZf
-	 2NPBx4dZDfWzGUgu+hndy5mz21tjXPvNp0QolCO9nibblXB51+nVDHT6DQ57eFpXqAmQS
-	 RXQMLs8B0Fu6uCmreN61I+CTB77blK3BKOERmd8xL+U3nkrcl735UwRsKX8jqFrNJcSgk
-	 c723zaa4LJBprwwn13abMNxKl11cAnUid2+Z+aovpMQiK0OOSHDUk5mKph4SY/R66UQPy
-	 xdpfsE+Z+GdG8nmz6C5uizP0OOqJnH6VzKc8WtB/NqJx/hSLtc4r4m7ybjFHgzuofEw==
+	t=1796960242;
+	b=0IUAE3PbknKBnqWYqaG5okoSZgIRfS3eoWmIdNGvCqBN4ON9fSLEcMSxhGleI5wp0rWn
+	 wseMIXApfknINAWz9NFQZk++MLGkTrEan8KWNeJHDu81wsMjj/gm7tTAouuXtF2beH6Y2
+	 Q/rkwW0PU/vWR1MmlHgx5mjfFfBMrVMGGomEGIv8wbVMqHuQKA7NZ/OWTeVBfiILoPU12
+	 30Df+gFlUnYwmbR54oOuRYQ//QJBZag16xQNCyB9lsoL0nvBc+0m8hvIXKSAafX+a2i39
+	 SbzBPq8XogAD/NzIQ6AlJXJbxwFc8poewqFMS7vMchFG73Jw86NERZM5ccEd57ySExw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960195;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=fS3FsJ5Lv7ds5Du2n33p7jEvcw8DGYrOOs/eqKs/2rk=;
-	b=IDcl3og2iHq8R4lzdJW6kLFZihuaN9LDUppq9G4EhCOrfjTiT1q/4zlQ1kK/ojTjISHo
-	 HVfoohxl83ms2SiFEeKymCcY8L5oOWGb7LS0Lue8IMF3CmHgrAzPylEPP47d8osat/OfI
-	 KqM5rehecegY65kfhZp1HC2Onl9lDd6L+txI/ZLPQ8QO40UJxNe+JRhckme+JHVF+vEwb
-	 7+xsvBY6lrNUo/kK4jm/Dh+B+EqfoILUFBzFzmjMsTZB3OSDNohX+Ziv72/h+KWlqhYwp
-	 Il4/TUsqKQfiZUFKC3dh60LPZl7Tk/PzAdxt8tj1V2Lhf2Ttv+iFaXGY+WTEes1b4ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796960242;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=Ob2QcAIhb3ojpL3dwFdG+O7oxeyk3TWgU+IrRaB1G2k=;
+	b=eXLbcDrQuh1g+hb4Fn/YOIUa5uHI7udp5uLjUZplFZh04S7yKK/dYGEXT3phoMkkDE4L
+	 qiFoVlfVEOljoNcxe/F7TynI1Rya72mpN9hkMQ4mEIn6SMGw6uEI/KoMt9q165+FlKLcW
+	 0LDy5hDHNC7oGUlwAxUyAX3933iGmRaBVlsOo0OvTsxokdzxlxx9EMIm0tfDy0TNRcLzI
+	 TTgX/rI4rTbthyyt0sTK1B4GD2WZLFXZK9R3/QNILdBfRfsTUow/3TNrYWdUfMWBRQ2gE
+	 MPB/b239e9ioxcAa3FX1o1mUKI9h9Q60vred72/LAejD3N2IvwnUoZ9jv9ubvbBF5Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=aetsM182;
-	arc=none smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=5i1T1vj6;
+	arc=none smtp.remote-ip=35.89.44.35
+Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 065C6606A31D
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 03:36:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 065C6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D280A606A31A
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 03:37:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D280A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=aetsM182
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67db23d8892so297277d50.2
-        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 19:36:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796960194; x=1797564994; darn=lists.linux.dev;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fS3FsJ5Lv7ds5Du2n33p7jEvcw8DGYrOOs/eqKs/2rk=;
-        b=aetsM182LFBIT+y/RHDfwkQR9qycF1BRhOwvKNZzf4DLPw2JMMia+b7c67GeOtZlmm
-         fTX936bFfx3TL9CFscogskKKaaS2aPUzyPXj65SWYEaH/mWka+3TWCfzAZ2TJa5xkcHD
-         FJHjnK0i3dZQnXUeqpoBPCSmOAo5Xt3lSrlaY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796960194; x=1797564994;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fS3FsJ5Lv7ds5Du2n33p7jEvcw8DGYrOOs/eqKs/2rk=;
-        b=VafmNLqxip6rcP2TrOKcJQjtXmaYKnOzujxh3SeC38V/qAhmPbrPRqwfQU0JC7nn4R
-         ZocP1zDizjCzW7jc2e0vUJQ4AqiNPa2VyCXnnI7IbOtezJvOsta2jv6gpWWBC4rXqALk
-         JybNloC0FduxCI7jK/0RN6EjsdE12a9uqBJOFZ3jRYSYDScEfSQWdAQxrxt6sTMfFWKk
-         w44f2GxeVtPPoPRoShAUSf4eeVAsNm2LWJOWxGU69LzJB/XPzOnmBn6t1JuxbbCKXYTf
-         4k/NQcI0iRjL2E+vsp1WAg1aMYiAUbAkwse4UeLJ0rzcjcv6/jLNbnRub7H42BQiWbiQ
-         4OFA==
-X-Gm-Message-State: APuU4Z+adGmaCiU1zaBXwOi0xbVgdqwTVcxZwRMOgTCQv6sD8ApFGFA7
-	zMEz0Z+rPeJ08ZCqkapgBgJZurCDyheqh5i2XrPQfVE3aEbkRWtLQCIFY5Ez+3R1hOniuzBjtgB
-	wKFhBwA9W4v8K
-X-Gm-Gg: AZFdTZd07dNBfMjUzHJuKs/K6KiPO6ntsgfToxigBWmkdrbJRZ+G8e3YeLYpxWJ36c0
-	XGgh+F4SNRvtsBNxDfeaVGxMaDyA83zs0ozqinFTLMJ+E/F1VFR6XgY9zbpk3GIVIZK9yfkkwYP
-	JNIEId7AbZhcY5VYo09UB5qpz9n8RWHAGqLmlfIZCo1ItdtFPLy6Bxe1UP2xSeag03fes3q87Bi
-	OCDHAmr5b+Cxxnsu1HMfPeJom64oCHJMr8Halm7Sqz0Wj1Li7I5RhFDmke52TUulNUhfKZRxFRM
-	t7mU5CPdz7zpfQjV8auAPJCJQABfEnYYC/o/Q/Cptqgd5Hlo8DY+HaK5RtY6xCjJXPsUTMbBCBM
-	EMXG0T7tpPb9iWc3CDcHu+/Aip7bW+uJa2+bJtljmcS2nU6VOI6UqagMKwD/6n/8qkm4z42eBpk
-	n2PRgfBEjoQKn5s6Fe9H1Xzx32kaSNFoGwQ7EZQDbT4neagy6SGoWAMuc3k7ShwKrQzM62bOUeQ
-	b5cEBcM4SGJmSuysttSVxzlR/ial+wQ6E80gz1ZG7SbBydrkyizNk5rk7ljt/m7Xh4cC1zj8qDM
-	8aBir/vSQm77wuinH49DrpW/n/HkqNjsqOOvW69AucLEF8eYbRduzZjMA0k41QIxb3CKIx8jCZj
-	N/mRHtZBM5oro4fa/pH9QJDbGgmek1VSvPoIPMKtsDG0BCKHd7qBTbaUCTO+XAVI+v13G8TL62L
-	isFJkMNwQor+jLRZTjW0ZFdFdfyrf1k8xr2eQlxwBY7LKx8FVSmwtyFV5Q1x5fyp+Y+smyC7e8t
-	9PJ6oG3CqH4TIbRXiI=
-X-Received: by 2002:a05:690e:1918:b0:67e:64ae:90be with SMTP id 956f58d0204a3-6805014ec49mr1098573d50.66.1796960194019;
-        Thu, 10 Dec 2026 19:36:34 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68050a99c00sm650204d50.8.2026.12.10.19.36.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 19:36:32 -0800 (PST)
-Date: Thu, 10 Dec 2026 22:36:30 -0500
-From: Chris Down <chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=5i1T1vj6
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
+	by cmsmtp with ESMTPS
+	id be7BxeDbuX1kwbrRbxEkIj; Fri, 11 Dec 2026 03:37:15 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id brRaxjmrFhDA5brRaxJXVE; Fri, 11 Dec 2026 03:37:14 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b1b6fea
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=N54-gffFAAAA:8 a=1XWaLZrsAAAA:8 a=dz8BGjyFh5JLPOuFv_cA:9 a=CjuIK1q_8ugA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=Ob2QcAIhb3ojpL3dwFdG+O7oxeyk3TWgU+IrRaB1G2k=; b=5i1T1vj6H3TWyX9JodvI7t1JsY
+	KU/fhk9qMjkFMLmFHpUUH/LMO2vqa12ZHJFJmpgx2uYEujSAwF827t8c8V++kwKQ0H9qOl42t1CV4
+	TCMubVEj6hRDEjk59oZ7VZkOXMfX5XQ8rPYyErN0ehZtBPYaLcakGZT4D8WxDgDir+y7JDjsZI1Nq
+	gG1HA1a3eZFfzgu1uDB6t6NKkv1aELsGboNdxxV82YLMb82XnymxD9I1oVxP3CFormKaYbdPXXDFL
+	BjmY4hJtp8Wilj2wNr/IZd3/HtIv+SfVQAI0wClz14TsUvQQV0qmF00Bk/LlLxTOc+qPmN+yw+2wX
+	uIRqumew==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:57318 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xbrRa-00000000IIo-0qcA;
+	Fri, 11 Dec 2026 09:07:14 +0530
+Date: Thu, 10 Dec 2026 19:37:13 -0800
+From: Guenter Roeck <linux@roeck-us.net>
 To: sashiko-reviews@lists.linux.dev
-Cc: Petr Mladek <pmladek@suse.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Sergey Senozhatsky <senozhatsky@chromium.org>,
- Steven Rostedt <rostedt@goodmis.org>,
- John Ogness <john.ogness@linutronix.de>,
- Geert Uytterhoeven <geert@linux-m68k.org>,
- Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
- Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
- Breno Leitao <leitao@debian.org>, Xuanqiang Luo <xuanqiang.luo@linux.dev>,
- kernel-team@meta.com
-Subject: Re: [PATCH v9 17/18] printk: Deprecate the kernel.printk sysctl
- interface
-In-Reply-To: <sashiko-outbox-253307@kernel.org>
-References: <cover.1796617059.git.chris@chrisdown.name>
- <7ab03b2dd9ea37d81c47502b64bbd59c4b6a9eba.1796617059.git.chris@chrisdown.name>
- <sashiko-outbox-253307@kernel.org>
-Message-ID: <axtvvtUrDj1iA3eX@chrisdown.name>
+Cc: Bart Van Assche <bvanassche@acm.org>, linux-hwmon@vger.kernel.org
+Subject: Re: [PATCH] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
+Message-ID: <ef4eefea-727c-44fa-96e5-2f6c2fb5805a@roeck-us.net>
+References: <20261211031744.1496331-1-bvanassche@acm.org>
+ <sashiko-outbox-262482@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -110,28 +84,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+In-Reply-To: <sashiko-outbox-262482@kernel.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xbrRa-00000000IIo-0qcA
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:57318
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 3
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfK6WZ49hlXNMtoq1SFRti0YukJSLbx2i8yW9Dgvst5I7Z4p28w4JrpAlYww+diiKxtnhVZK/rVb+5W5hwKtprNdvCYklA9x8T1dmPxFmLrLqUrH3rh4B
+ QlOe1vi8bvdbP89V1npUx7F/Hds1enJYuh65yX/iLXps2+bPHYT20O2K103gXNPX4tEElFPuog0ICvwSa5iIDfaaL+QLDVFpe7REPKIIsqLzhO3Q1H7zMNZI
 
-sashiko-bot@kernel.org writes:
->Should this warning be guarded with SYSCTL_USER_TO_KERN(dir) so it only
->fires on writes?
+Hi Bart,
 
-v8 only warned on writes. v9 warns on reads as well because Joel asked for
-that [0] given that the sysctl is meant to go away entirely. It does mean
-that the first sysctl -a after boot prints the warning, though, and
-90f3c123247e ("panic: only warn about deprecated panic_print on write
-access") went the other way for panic_print a few weeks after that
-discussion, for the reason given in the report.
+On Fri, Dec 11, 2026 at 03:25:19AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] hwmon: commit message has Gerrit Change-Id and Author/Sign-off
+>   mismatch
+> --
+> 
+> commit 8d32d944f3a81a84b0d305a5fe91024d57abf327
+> Author: Bart Van Assche <bvanassche@acm.org>
+> 
+> > hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
+> >
+> > npcm7xx_pwm_fan_probe() declares a single stack buffer `char name[20]`,
+> > formats `"NPCM7XX-FAN-MD%d"` into it on every iteration of the fan
+> > module loop, and passes that pointer to devm_request_irq(). Because
+> > request_irq() stores the `devname` pointer directly in `irqaction->name`
+> > without copying the string, every loop iteration overwrites the buffer
+> > and returning from npcm7xx_pwm_fan_probe() leaves all eight
+> > `irqaction->name` pointers dangling on reused stack memory.
+> >
+> > Reading /proc/interrupts or /sys/kernel/irq/<irq>/actions later
+> > dereferences those dangling stack pointers and exposes corrupted stack
+> > bytes instead of `"NPCM7XX-FAN-MD0"`..`"NPCM7XX-FAN-MD7"`.
+> >
+> > Remove the stack buffer and allocate a persistent per-IRQ string with
+> > devm_kasprintf() inside the loop, returning -ENOMEM on allocation
+> > failure. Because devres releases resources in reverse registration
+> > order, devm_request_irq() frees each IRQ before devres frees the
+> > corresponding devm_kasprintf() string on probe failure or device detach.
+> >
+> > Developed and verified using Jetski (KUnit KASAN/PROVE_LOCKING tests
+> > on x86_64 QEMU, plus arm64, arm, and x86_64 builds with W=1,
+> > KCFLAGS=-W, sparse, smatch, and arm64 checkstack).
+> >
+> > Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
+> > Cc: stable@vger.kernel.org
+> > Change-Id: I5f234f7ffe0ec9cf924ef1d691f0fcafee4c0edf
+> > Signed-off-by: Bart Van Assche <bvanassche@google.com>
+> 
+> [Severity: Low]
+> Should the Gerrit Change-Id trailer be removed before upstream submission?
+> It triggers a checkpatch error, and Documentation/hwmon/submitting-patches.rst
+> requires patches to pass checkpatch --strict without errors or unexplained
+> warnings.
+> 
+> The Author email (bvanassche@acm.org) also differs from the Signed-off-by
+> email (bvanassche@google.com), which triggers a checkpatch warning and should
+> either be aligned or explained.
 
-Joel, Petr, would you rather keep the warning on reads, or do the same as
-panic_print? I think following panic_print is the safer choice, but it was
-your request, so I'd like to hear what you think first.
+I could take care of the Change-Id issue, but author and Signed-off-by:
+must match. Please fix and resend.
 
->Should Deprecated use a dashed underline instead of tildes, or be moved
->under Tunables?  In this document tilde underlines denote level-3
->subsections, so Sphinx nests Deprecated under the preceding
->Troubleshooting section.
-
-Yes, I'll give it a dashed underline in v10.
-
-[0]: https://lore.kernel.org/r/cgllbp7fdjyk6lcelxpooxkwir6bp4qgvavapdvy4i2ozn4kt5@ufikgdkym7jb
+Thanks,
+Guenter
