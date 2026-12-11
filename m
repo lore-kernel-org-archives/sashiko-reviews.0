@@ -1,99 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796965766;
-	b=3igvGvuv6I4aU+VmzjRkpMJmF42/H682aVQcp10d9Vw68K5LpDLvBHt80S4DGtdy6Dwk
-	 7dKw5LU1uVPjQ3v20mdvHShWSxfxQD2kr/CMtdFzmiUm+uZeJ9KHZTP3CWd1sXfJNVAhS
-	 ghi00x98U94KGntKPTbWT+g5htz7auPRfCp362G8/mbDFGbXUUf4rLd6HbAttQW5PRg/B
-	 clUuKcFWRsRWEY5+c7rQr73r0SGFOWRtdBwWbeV97Wq8XLn1zxwH26vXanJbLL5KCJtrb
-	 yAkmidn/9AQuWaFoA6LRMZE4mL0ZhUCjQNzaDRZ7ilIvCl06/qQ2SercMW2A4GWfvtQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796965766;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=bhTSthAz+Eub4OtTz9ufQ32XIlnQLp99snNecKkIeBo=;
-	b=0C+k30n8xNk2MNYgdkHI9TSFfvp9Vb0/p7sLCdyWx/a97UC7pJDdO141pLS4uk7fZ2I7
-	 xYUZXHXYmkhnDGo8rI4FSrTTswhZYsc0fT7TJ+6liU9/3eJzhS2hyHFC24IB1wgZHCr35
-	 gsNpVrUVOK0e3jGqnKGU4Ra4fVdOjb/ndgh5kJ3oQ5Vd24NET5R6XJLQaSGCrKttKwkG/
-	 oXuQpR0dFU2r8y9gfb2iBM870MjP/lkPBn1/lre19z68ZnHwAty57qzEZ3b/lqJIsLMXK
-	 4Obcp5dQVOCIuSIs7pbdKFwKeZTBfQ+gaTNTtId7ebpTSz1QUIf7FaLLlNG0rJxp6Xw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hyqyt+f6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.94
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796966797;
+	b=VonhncK5AG3k0a3+jTM1LjFnqxaOB7Y5BXoODluFL5kc7CGS46J7QobB6IhdEbj4b2aP
+	 qzeHf573GPhxclRHTryL80VUJVUQNqF7niNhlxBTQp1j+HVRcZu2GmLVeWN+jhAxGkHv8
+	 xJZbCzD+O7D0vaIoooy13zdja3Dc+Fj353TNVvFXVELmo6rAelc6C9Yw860KwgdxKx+PU
+	 74G/QeijaSh+lqS94xSzxpGBR59TETtwjNg1dAc4nvOfT0XMF4CGMhuZ39x4m7D8YJ9GZ
+	 XDKcqg5VvPaSRQ+Q9rGYLsJ1FCe7h+g+j56doNGNnRVwrt3WMVuUFObQvk8L3Pmjn/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796966797;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MXKzBSLHWvRKPdaBKA+XSpx4+IqAa/ipAtdxbUyQHhw=;
+	b=qd9r3G89DNEsjbobRKvbf3UVi2izCY8qrDjSluesFVGoSIDA5SRn9ayZuIseg5KKXTdj
+	 0RbGse/wczpgzrycUB99SguY/HViwRoL5go1LOBMwFFBuYco10OQMwRqnrRRIiPjx6CP1
+	 9W85CEaXfqDqo67qpfWcuEPCoc3ddFvNfaLVm+E/gNY2iB7fILsYJJhNcHDeZyeEZ4F4k
+	 ThTgUyU+oDw67Z415t7uNGeP5BZGml1zoGPl7w9pYOg+bfTvuv5qvmh4z8wGtP7ep+ppG
+	 gobdGZPIEMnJ/i4zGAFZMl/tydkc5HQJ0L72x3XzgBmBsLqQB3eDgSME72DAmjrnFfQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=flpeL7sB;
+	arc=none smtp.remote-ip=95.215.58.94
+Received: from mta1.migadu.com (out-94.mta1.migadu.com [95.215.58.94])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E928606A31D
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 05:09:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E928606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2050606A31D
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 05:26:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2050606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hyqyt+f6
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e23e2f6fb2so129923b3a.1
-        for <sashiko-reviews@lists.linux.dev>; Thu, 10 Dec 2026 21:09:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796965765; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VfhLiXmrkCmjf9X6Wqsk9AspPIVeR/EicSnY42HOraBSYYplDhS+yW0SKrxeKOzr0o
-         KRdgRetICdb4UMblaJpLFopIQTHvZkcjkAgyVGFChAZMyq/Qrf49wGSzeD851zMPPoed
-         YPHbkErH9Nl/h8I+D9TJKmGS08Wjj8d+nuxS8+iOl8UGHBBf+MWu2C5WA7J6XSrnc6P2
-         ZdepGZa8FZZ/faY+VBhBytQ2HsB5CsOCm8hjstFKjp3NMG1bnehY8d6g26iiJgqn1lpt
-         mWM+Q3jeVKZn6kdWwTPkN8sRMW2EzmGNNAA25PH8g1S/TNOKd37S5BPHnwRe7gZrUGWC
-         C6Lg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=bhTSthAz+Eub4OtTz9ufQ32XIlnQLp99snNecKkIeBo=;
-        fh=j7qE0RlvzNR5Qm6xA4ehUDBqPqcz09gsE3Wa6zaxdUU=;
-        b=GtHRqL6278ak5ER6/lbdpgvv5zpqbrrEltI6jAnv+Lnlcm2LF7Wn/RD2Zl2InWXevk
-         DZbrDMispVT37QKmvtL4qv4zQXn0mD3dySRLJv1sJI/OEBfynUdFO7pwFxdiwXOOMvXz
-         sdjy150ekRUyn5LPF9L7f5gU+WtcZvkm2gNjnr4jb3JS96oiKdHXzgWTZ/IObFCiECgy
-         25U7AuyEy/rYrP9tRLRj14lbR3bb4Yqjtfk6XvQbFtXaNhg7Ehe6bWSw7ILbnscJDMmR
-         HyqTqdoGB9wLRQqqVx9lKYsVzejD18YD3CqfV+fPArAtTAfAj18hucaUNxvzZlS4SS3x
-         90/w==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796965765; x=1797570565; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bhTSthAz+Eub4OtTz9ufQ32XIlnQLp99snNecKkIeBo=;
-        b=Hyqyt+f6tHIiE/7xMMEQS0M/na1Qu7Ifw0D7xHvfLx6fPqRZXrpPb/JyfR3BFdXumG
-         RR3GSrHBpIgZ91ZsvRhi5VnTUisBM3mjHdAo4ynimIKuvZuqQ8A7IQS8vpAQo8B3tofh
-         Wh2T0FK9J02Ubl7vGhuIiFQpmlxPerrbIufauiFGPH6pahSe2dpCWyyma9rh92KGwqsa
-         lFEOB+3RlxJOsocUw6Ic7diuk8Sqo2332j4pb0fpqnFgjFXOy7mI+2rK+hBgw14cGd3V
-         KyYsxVUF3gEaFtklLyb8bb5oEjJ30UWco4U3F+QMUewkawhALb97ghhzO1k7Gv393luj
-         D+Ew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796965765; x=1797570565;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bhTSthAz+Eub4OtTz9ufQ32XIlnQLp99snNecKkIeBo=;
-        b=zAy8V0hLWawl4gbKUMp9fDhIZIcTcJdsfEvxykETrLFj6utrQU4BDTnjTNLmyCLv8S
-         DcjZnLTrLRYMybGGu0GA51hVo2dBNXcRFNqp+GchB6XzUVqxkwKhZaHvWhPI2QBL6dz3
-         ye+ol+RtUSwOWy4KEjt+XZdugPuLnuTlRwDM6E2oTYwGgQw/dGs61DTn/yDZOuyyfAjp
-         W4Hmh/jw6K5L6IIRC+Zupk+DRaXCluN8L/S6qzO+hiOc6yXM3NKnaBndcbIYG+zgYeTU
-         ZzSGktSD56dFFfTwzlvHbd1gsd5xR/QWwO0O4eRCul7CdKKr2FIMCm0jXu5T1PWm6XP0
-         iUNg==
-X-Gm-Message-State: AB4q+uEvAdvKU7fI8PnjH5q8OSsN/I7iJJIlb888BMs6rBMEFTjybZ/X
-	pChm5ls5yThYBm3LrXH7xM/Nm2cdwBr5fwpE+Bk+4WlpKYMbzvg2qRpOtrkABZbDDYR6dkrcKXn
-	wATuYv0mbvu5BYvYkZIOe3zpGyaEOLoOt+g==
-X-Gm-Gg: AZFdTZe+LGIkj8sNXSQMCnKRBOZIlOeSRHlYv1ODQE3sMeQeveZbD2RKec9vsLHwJkB
-	n1wER5NxHqPPx2S/xNqVFNBYClG9OmteZxg+3ndypChyHZhZJ1Nf/B8Q9z8si1w1OCHXfS+FTSb
-	OEP/dqq1LFkjKj75e+Hhft0SFe0kfd8zeW2KiuM5Vj5Epu4mI/KaoaT2HrWXRrGhI5879L7yKT7
-	1vQjJZDjGUCfYfuRcuEi6VXxiBvTwLeCbBxsoM3MKitwXZeiVwQrSZ7ER3DQdOkG72/TdXs4ULR
-	mNEBUTuJL0baH3EO0tHoWw/6U5/qwLe6wE9y1OLJoFEt7yDE75QNvJX97x9TbTje4bvxVFXnoZR
-	zivB911Pkqe5f9i08wt2eJTDvs61owGHmwx0Spgi/L47/Ipx+Crj9LC0W/o8l8GBgvHaJNYAHBt
-	TvGSMTYZ9MkDhPIOJ98/0tkCtE5+sUBll6gq+pxNzOb5MUpIF4qg==
-X-Received: by 2002:a17:90b:2e03:b0:3b3:b0f4:1bf5 with SMTP id
- 98e67ed59e1d1-3b8ba801df0mr1167277a91.25.1796965765262; Thu, 10 Dec 2026
- 21:09:25 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=flpeL7sB
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=MXKzBSLHWvRKPdaBKA+XSpx4+IqAa/ipAtdxbUyQHhw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796966794; v=1; x=1797571594;
+ b=flpeL7sBKgGiUZxIvNhEyIMtxHj7v6RWqskqqeqqvHHorcObQGnGPdJjowfsP+DwLNSYCrSI
+ wx68tn4ogVLUhcH9d80Lh9YHSD9afXlST/OHg1bpb78/n1DE41Z8vwUDb0Sy8I6HVANevy5PYR9
+ T/ofrlJM/RXSvnpKAf0mqJGA=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id b473e0835e94c091;
+	Fri, 11 Dec 2026 05:26:34 +0000
+X-Mizu-Trace-ID: b473e0835e94c091
+X-Migadu-Flow: FLOW_OUT
+From: Lingxing Guo <lingxing.guo@linux.dev>
+To: sashiko-reviews@lists.linux.dev
+Cc: 
+ linux-ext4@vger.kernel.org, linux-trace-kernel@vger.kernel.org, tytso@mit.edu
+Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
+In-Reply-To: <sashiko-outbox-260645@kernel.org>
+References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
+ <20261210085302.1836366-1-lingxing.guo@linux.dev>
+ <sashiko-outbox-260645@kernel.org>
+Date: Fri, 11 Dec 2026 05:25:44 +0000
+Message-ID: <179696674423.3242124.11253238720207286699@linux.dev>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,22 +67,42 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209133851.1244-1-phucduc.bui@gmail.com> <20261209133851.1244-6-phucduc.bui@gmail.com>
- <sashiko-outbox-258864@kernel.org>
-In-Reply-To: <sashiko-outbox-258864@kernel.org>
-From: Bui Duc Phuc <phucduc.bui@gmail.com>
-Date: Fri, 11 Dec 2026 12:09:13 +0700
-X-Gm-Features: Aa3M54r06LCD15c7KfHqI7KTH8zf46uLC-HddfpfF9a2XA_uj29J9ShLP961nP8
-Message-ID: <CAABR9nGiJQsYH2MfJJmhFf0nQDo6st4EWDM1j=iS2x3aiqZQ9g@mail.gmail.com>
-Subject: Re: [PATCH v3 5/6] ASoC: fsl_micfil: Use devm_pm_runtime_enable()
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
-> - [Medium] ASoC: fsl_micfil: runtime suspend action registered after
->   shared IRQs
-> --
+Thanks for the review.
 
-Agreed.
-IRQs are generally requested after runtime PM has been enabled.
-I will update the code accordingly.
+> Does calling ext4_fc_mark_ineligible() before ext4_fc_eligible() introduce
+> global s_fc_lock contention on every non-extent metadata update?
+
+Repeated updates to an indirect inode can take s_fc_lock more than once
+in the same transaction. The lock is per filesystem. I haven't measured
+the contention. For FIFOs and device nodes, track_inode() already takes
+the journal-data fallback on a journaled filesystem.
+
+The ordering matters when two transactions overlap. If T1 is already
+ineligible and an indirect inode is dirtied in T2, tracking must advance
+s_fc_ineligible_tid to T2. Returning early on the mount flag would let
+cleanup for T1 clear the flag while T2 still needs a full commit.
+
+I'd keep the locked update in this patch. A fast path in the common
+helper would also have to account for callers that pass a NULL handle:
+sampling the running TID under j_state_lock doesn't pin the transaction
+after the lock is dropped. I'd consider a separate optimization if
+measurements show this lock is a bottleneck.
+
+> Can ext4_fc_is_non_extent_inode() race with ext4_create_inline_data() and
+> misclassify an inline-data inode as non-extent?
+
+Yes. A reader can see EXTENTS clear before INLINE_DATA is set. At that
+point the flags also describe a real indirect inode, so tracking has to
+allow for that case. In the interleaving you describe, this can count a
+NON_EXTENT event and force a full commit during inline creation. I'd
+keep that conservative fallback.
+
+The plain access to i_inline_off is a separate point. READ_ONCE() and
+WRITE_ONCE() could document the lockless access, but they would still
+leave the window between the two flag updates.
+
+Thanks,
+Lingxing
