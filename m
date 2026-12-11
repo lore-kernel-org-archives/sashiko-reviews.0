@@ -1,111 +1,173 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997115;
-	b=MUwEVDITVhIRQ96G33xMt47S7r7seJVwETiaDMcoNe17qZvqMnaSbX6ijP2oRdRLl0LA
-	 U66NMnX26BYqYu6M91LI5dvFa8PzozL8oDJHNZVpsFbqb2vIXanDgNJ2HQ1jsz2JyR6JF
-	 S0r1VX73LzhZQrAVUGKyhCNAVmMXpmZThlJ7Cr7Xe373oUMnvMUdunDx7BEZ041TCM/Jz
-	 LXfhn2vqM1yBlGPphbyGfCIxssycSJodzkbM8OpUMwUqbC/Fawq8AyhLuef3q11yxyhRP
-	 ob+PTf29WsF05hDlvHbdqvCl8xZidOV/04g/3Anqbp3mZPouPmysOpGxu3g8Q4xheWg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997115;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=JJzt0a4sxXXo/qK3dsSkHqv7ZvW73kHXiEqrGogvSNs=;
-	b=qvF7fUj+gHb3MMRUD+722E6bphDwAW0nY8uz3CKOPLGgX1rTWuMUbglAT1AxNMgogkyD
-	 rfiXrTR1Qf8Hy2JKplhdMyTKICUVq0xf+YRgCk8MI5TGkPVrfhm6UMxcIFoeNf17dGEzO
-	 g/QT9YMhRiTZf+Q1N9LZ1UJ09kGBGMh/OBGvebfpe/InpD/6hkjvQMd7iYaNUEdmo4ncI
-	 iMa4COBP+1CYiNCpzSRhhENwOf0P3h896I+GjrjF+iHkAAYmodXxWsEtw0JJMPtNCKmfm
-	 I7I5vzZ1f6icss+gq3pYsjinm51xamH7K4fkffJ58QN2PWDGztTTq+5KQ/XM7L+f2aw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oc2N5NF5;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Jd845F5n;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796997194;
+	b=c4kx7dAJkAQsUs/k9Owf5kAvfAmqYbW1hsM3MTp53vHqPqYlDQNhN2ZPvgRN8EygDSGs
+	 3kNAg2GtrPticeQG6UsF/kMJQ9iwKlhefVntTSBAW9/uvrFzCXTe6EqmX40B59E3cZzs2
+	 DOt7wnpQKCaCFp6ac1EvY03oPwIayWn0uMw54NWcLuvsYLEH8MNliPRQeV5nObabYblHK
+	 zuFfl5tRQCH8XHvd4+I/fYmbqhcEEI3bacWPPIpemeUynSu9Ia9wY1iOcxnoFSlC4wyEH
+	 /RTkfROWl04SGPnfNb/3X/st0BPJ1w+g9RSBYBZrgWVHbY+tnfPOcKMjGBm0jFSrJRQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997194;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:Subject:Thread-Topic:Thread-Index:
+	 Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=uKXLSqrDVoAHZoqxtOKqHCC6SBen7jPDjwfPH3A/6C0=;
+	b=CwKoqaHeAs+ZD3v6goSTRHj8W4GpwROh2NVyy5BjcVVgcmDfzeBUwSSJ7icrBK6eeOcE
+	 BdadANt/sfSj1/Pj2uIcBAPiEYG6QNGG7Z7L+LQ+ZN8nfKrlpwz2JL//T9V6/vtBb9aJQ
+	 1eqt6DoTYhnw91yrnrn+pKcvn8l6YgwcvHIp6YTXUD1YV+bnxL3n4ky3Ui15wXhUGacTp
+	 4mNJMaWcHD/tY/MyrvCxBh/wIjZz+1AlgX0Hwf/sNMST/jTC4lADTP6ita68IHyf014O3
+	 f46WYUOjdVDBquAFDvRrAPD8Z9j0B/z4rTWEB42tBFOfHBOdtD11mEOn+NWG2qVoucw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZpcDUz8D;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59F7C606A325
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 13:51:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59F7C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B98BA606A31D
+	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 13:53:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B98BA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oc2N5NF5;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Jd845F5n
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB8pVtR3513019
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 13:51:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	JJzt0a4sxXXo/qK3dsSkHqv7ZvW73kHXiEqrGogvSNs=; b=oc2N5NF5CkYmiNV4
-	ITXFDrNBx2Vk2xQyx0xjWEUeS8NIqZK62g6yHQcvVFokgEfBA2lFDdiDn8/XWse9
-	KtrqTScq1rcUTMD4iqaa3jzcij9p1RJ6RfOkSkhq6jpwSyziofPenSSmSpyqsOBe
-	759KqG8NE9wmzwfn4BOIQMaFMf93dSNnf6/Vth63/ZhPvLuqW/O2K3uyrHpSgN2l
-	X8sozJYLdr1DQSXrYux98vWR3k/6j/AcYX9bHvKA3ECkhtTMyEimE4K7W4ftOrPY
-	ZPh5kVAFB9I8Gmywb70QBHTEy0oXTYBrjqycjvGUfDlZvvaNimjwgk0KL1JtZeFU
-	GMDy4Q==
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2hdbfyh-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 13:51:53 +0000 (GMT)
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdd4dafdcf3so1200163a12.2
-        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 05:51:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZpcDUz8D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796997112; x=1797601912; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JJzt0a4sxXXo/qK3dsSkHqv7ZvW73kHXiEqrGogvSNs=;
-        b=Jd845F5ncKp32T9KFDfochnDW3MqcyZjjq7egMeuv1GtdjzcVjjw5F9CIkB/JvLD1y
-         MY08EH9BbPQegOX0XE+pb2It8P/WnUYT28zdDgu7785GuQID5Af8fLgU6+yqLccQyy7W
-         A2cd40EXjZFnhDxv5VWqqLw+R/9rYKK6efTP3Eu1Z0x1ytyRysbVRk8GT9AC78m6+Xi8
-         9NkfWYAJdDX00kADmXXAYE1pwSTmF+20KADrOY5mbPkC6zXdW1ZbSf0XRV2LGqn/0GeA
-         7uhNoH0nCAwNJ+hbuuURADIHVtnP/ykelJiSw3PfomXe1SSjyNY+iM5jzJnMFtg9YkF1
-         qScg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796997112; x=1797601912;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JJzt0a4sxXXo/qK3dsSkHqv7ZvW73kHXiEqrGogvSNs=;
-        b=SSggkns6T5YD8ynwMl4wckPCjCluIEwBcDGkYpk4VUKConU0dyfwnTMZmUE/tOK2Vx
-         a107iPV3xo8+48q8r3sELORpo0XWHrKIFsjankYR7K44fZu5E4HhRR8xVanlqgXvBa6J
-         LxNlXNwYUw8BIX6tdaZHH4t+IPOXCyM1SIf9pXWt150T0MLPcexO9Yy1huibWMDQbT04
-         77yPY9knZGqIhkQIZUZNM0RLc5EbRlxKnmAPFFXPfD64EOBMU67LYgbSRunKHvluQSC6
-         OxJFKTx6Twl1o+07oVy7Eqq8xjluM0Ptjq0xApKz/8ZDdPjRyX/6oCvRqv7t/6amSfQI
-         gdOA==
-X-Gm-Message-State: APuU4Z+JII4IgirgQGJdkCiYtmnmlgYs13Dzzv7oQo8oKMuI7OgXYifQ
-	kMsCWVrm6Bn5ZqsBazDHifPxXQhElvTkXrdW/IwfwW6yfTviCRDH4qSHWExAG4dODCzZ5xppfL+
-	WgdvoWjfAuGu9muLa8WagMdVD3FpJySXRXvLGFuRQFvx8qX141j7yu/XLRpsEUjrhF67/i0uzEo
-	DiwqU=
-X-Gm-Gg: AZFdTZcEw26Ou2v+mWNPLE6kauw21mYtMXeTwt7ZEkmkFm97DwkEliMCWqHvLiTbgM/
-	J3CM28sdnT514PQ8OlHWTTYdLZ9T2gXRiPUqAJmsEc44R7FICd/uc1VT6oj0uwWowA21QiMan61
-	9WQ9O/4o0T7uZf+oAYc2I8VuNM1Ne4rQsaJONnjFGW+WqDSA5DdeODjMhEe8TDmu8UOc46tRimi
-	OURrTPNW16vso5n8JUCzLdhdIPnsJqUP1fG8l/FUGBlfcIjh0WZzK/N3uzLHAc5wShAVz0JDi82
-	0Z1RhhyW85nccrEr4SuNoHOjZldQuIuaYgzrXb07Z6ykjbjV5fojHSbiuXyLo6/R+vl9+cWK4Bu
-	NEZPh9Nb1/OYBuv9Kt4QZTWh2H22Mhcd7QzTraGmK3D6wE25qTC18d8i9+E1KAtSDnDe5l1qhYp
-	8oOabZyzs=
-X-Received: by 2002:a05:6a20:e291:b0:3f9:e8f1:6985 with SMTP id adf61e73a8af0-41f3197d20cmr3207485637.24.1796997111593;
-        Fri, 11 Dec 2026 05:51:51 -0800 (PST)
-X-Received: by 2002:a05:6a20:e291:b0:3f9:e8f1:6985 with SMTP id adf61e73a8af0-41f3197d20cmr3207455637.24.1796997110917;
-        Fri, 11 Dec 2026 05:51:50 -0800 (PST)
-Received: from [10.92.195.53] ([202.46.23.19])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce19620b8dcsm1599279a12.11.2026.12.11.05.51.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 05:51:50 -0800 (PST)
-Message-ID: <d06af825-1ff9-4b6d-8128-0e687613c1f0@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 19:21:47 +0530
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796997194; x=1828533194;
+  h=from:to:subject:date:message-id:references:in-reply-to:
+   content-transfer-encoding:mime-version;
+  bh=uKXLSqrDVoAHZoqxtOKqHCC6SBen7jPDjwfPH3A/6C0=;
+  b=ZpcDUz8D+FbvMBT1VlzvcHRIeW42hTEeWEB9bdBg+/iM90wPuI+ZAE7m
+   2fqZ7dMCkL/8XGZ/5IpoqC8kFog8L+APwSz2fTrfHBYHcCAM0vPFu2dTg
+   pDL+qFT/MJu3VWJfQ54g06fUTZj2/dks3LbdwENtSUZbfcU6DGnRTh4x/
+   wmI501hpFAoFMyrlykkkvULwqY4AQsaSPLmCGxeW6T7EyjFRBT0gV8eMV
+   Bm6b4RgFHpM5q5vhOSs2uvY491v1LFGS2OIMfFZTmSvN4ypv8bDRlrvFH
+   Ba7nHzxokjfH4wXoKahf1HII3cVqdWZAU+TyXLW+TjdNjZmuHz177z3L4
+   Q==;
+X-CSE-ConnectionGUID: vsrxlr7OSN6ibL9ZzbAwCg==
+X-CSE-MsgGUID: s+hjMid4QIGZpPNJXeIjJg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5945016"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="5945016"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 05:53:13 -0800
+X-CSE-ConnectionGUID: Pd8VNBwhQL2kjb4U+0LuqQ==
+X-CSE-MsgGUID: bSHyOPnZTMiTtjuBujF5TQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="16442346"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 05:53:13 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 05:53:12 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 11 Dec 2026 05:53:12 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.17) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 11 Dec 2026 05:53:11 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=PnnEYPDElV4sSUY2xlbGLoP/sLq5JfOdSR7M85s6vDxVP4vP0rprkDJXJi8np0kK20BIuZ7uSL+CSr43nyyK4/0qGZdfT6TNIfTc+Yg6s+5RyJobgYeIE6gHasHYPFiRfRMzfZ30tsBbWjmVUj6YXX/r7/fa+v9drEpfefw1K+303hYxA48kgQ++lqDTe4Kz2/SvGPX52iiEHcuOllRmQGdGtkfYN6ju65M+RPc8l2BEjpHD+Sz0AvM0TUL9YLUadJl0sIkDJGwB7gi0IpE37Q5vN2Ro+0U3wyyxQozXeRlKPxfhwy94gGF0+/GGVgEjk22WLGFSvxHqfCXupE8Rug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=uKXLSqrDVoAHZoqxtOKqHCC6SBen7jPDjwfPH3A/6C0=;
+ b=hopXlo8Snhkgs7SjvbgusZJuZUWPRPv3A5katMxr/5CwHiziBav0lhMUTOO+LTU0Y49G8d+1uy/FyJFtY5MD4tn8WFfoVWzaR6/NlqTrOjBCtscQAXrjppvNNgairIQ300V9/f5I377JmuRGXpFxyp5g2nJzMBXnVsXn8Djb0hG5A4YzWZrwFuMBAjCJaFJYWv65eJMIlcA18P7gppFxX7uiebt2kqW5IbZkUaz7DorqsSFYC/U6Nn1K9OfOGl3s7TVDfR6klxzAe43KSrg8rzs/Ho3gg91+YJT29+gCL+6Qc+YsW15nHhjf7CN8bjK+PtWufbJq5immE2kSl1ZEmQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from MW4PR11MB6984.namprd11.prod.outlook.com (2603:10b6:303:22e::22)
+ by DM4PR11MB6095.namprd11.prod.outlook.com (2603:10b6:8:aa::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Fri, 11 Dec
+ 2026 13:53:02 +0000
+Received: from MW4PR11MB6984.namprd11.prod.outlook.com
+ ([fe80::924e:9c6d:73ec:27f2]) by MW4PR11MB6984.namprd11.prod.outlook.com
+ ([fe80::924e:9c6d:73ec:27f2%5]) with mapi id 15.21.0662.017; Fri, 11 Dec 2026
+ 13:53:00 +0000
+From: "Kubalewski, Arkadiusz" <arkadiusz.kubalewski@intel.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+	"intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>
+Subject: RE: [PATCH iwl-next v17] ice: add support for unmanaged DPLL on E830
+ NIC
+Thread-Topic: [PATCH iwl-next v17] ice: add support for unmanaged DPLL on E830
+ NIC
+Thread-Index: AQHdiAEFp7GXgDUW2kalZrwMPFUZHrdWhFWAgAFVAPA=
+Date: Fri, 11 Dec 2026 13:53:00 +0000
+Message-ID: <MW4PR11MB6984175A6765433213F63E499B532@MW4PR11MB6984.namprd11.prod.outlook.com>
+References: <20261209170838.657380-1-arkadiusz.kubalewski@intel.com>
+ <sashiko-outbox-261724@kernel.org>
+In-Reply-To: <sashiko-outbox-261724@kernel.org>
+Accept-Language: en-US, pl-PL
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: MW4PR11MB6984:EE_|DM4PR11MB6095:EE_
+x-ms-office365-filtering-correlation-id: 95ccf05b-bcd7-4e02-1926-08df578e119e
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|22082099003|38070700021|18002099003|10067099003|260925021911599003|260925022911599003|260925021311599003|261026121527099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261021135927099003|261009221727099003|261009220027099003|261009221227099003|261026140227099003|261009223327099003|261102123227099003|261028144727099003|261009223027099003|6133799003|11063799006|56012099006|5023799004|4143699003|3023799007;
+x-microsoft-antispam-message-info: KYcL0MxA97anIG9NXNJ+azujEbYV1YVUmbuCXk5TvBiBbg+sy6Klyg6/VhcPVm7REED4aHrcps/k9A4wCJJW8dBGyf8j0voUzRjyVw0c/p/DvwAU7/jwANrfz09xzqtdEVLVmb1MgwrMZq9HsPROP4sVdEsapi/l0tH2Ucb5/p+IC40+bVqqhTXZpk+httYJIM0C+YXFN1GzDqN9USPWlbrzqJ9i3uawm9ox4diqsqw+aDb7SF8qn/ItTdVDvr/BQkkaxjZUGB2PkhFR9CoUHGkjF8+87A4jnVFdjWHw0cyIUKcbn9dbPeu83CXIiUHD5jLdqtnO6PtUz8qwSZUhnNbyojF9VpeyIz4OITObh8zqa4n/0JyNLaaqyLP/dL9RtVxtN/4IhfGcltX9ABr9QMcM4Bo7dTxx59bGAFWiBIDDW+b3sp5KVfeEyv7UZzbkI9fVn19Z5aUSj+zUDew6qv2DQBPaRvld8cAIYFuOXUsXbwxTxU3HVlLLFX8g48wS6JKp0K/EKo/Fwpo9m0i9doMI4BI0YH6I5YU4czZY3clf3flAuyrxmDi0j9+OHKj9D4aageHBPvwrE9p61/7Hd5UJ413UJZnxgN/Dcm4OqHyKQyv4qwWcsdcGet3xYCoq50uTB3T4e7hD/vqzD9qYhy3g0HGCvf2roN6i3ObpmGM=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR11MB6984.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(22082099003)(38070700021)(18002099003)(10067099003)(260925021911599003)(260925022911599003)(260925021311599003)(261026121527099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261021135927099003)(261009221727099003)(261009220027099003)(261009221227099003)(261026140227099003)(261009223327099003)(261102123227099003)(261028144727099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(5023799004)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?pCF749IKzy4BNyl9xaVb8r38ugRsf7aSvkHUcNaxYy9D/res0+flqcBVD/14?=
+ =?us-ascii?Q?ikNs3Sfwi0gpkuBkEW4TZfPASNeTuNeA4K3TH3Cqc8D76cW8zu6UO99dbgls?=
+ =?us-ascii?Q?LsFc1RojsFuJGU9Vm7PPbqnkVV8LeBYSNl+WSVncaeXuQLzj2HAOCic+iPq2?=
+ =?us-ascii?Q?dNum+XpbgIY+5B2JWPjiC2fuWDMXxZ8r0sTWAVtPiOazB8fW4N23ajPBfhfN?=
+ =?us-ascii?Q?Ck0XSqw174L5Aq2qlCCLVMQSu1b/bjxaUD3Qfv4wkuLLeerhMdYyJek188+7?=
+ =?us-ascii?Q?dhXSKv9pQB8u8E5OzU9hSk9sQapG31O/zwyR4a5XKmvEOOFMXrXMnCImDTaU?=
+ =?us-ascii?Q?j8a6ylp8eswD554MHMSBfoPdnBtl0235VhUKZ9t9QZGjIa4tbjWw9F/2vIz9?=
+ =?us-ascii?Q?9i/4GsyiJ+awWryJsE/wsm0kBQpeSNFwSy1Pp16hgwhJCsWaLDR2RTNk2uYp?=
+ =?us-ascii?Q?UUGyUukxR63Ccr7yFw+w4iHPJaimIBtbKzy2uJC8bjFmgyXbHTFHLVowPFxi?=
+ =?us-ascii?Q?KIKrpPoG8+AoA9oZx9G1QpVfsuubbP8Fo4/fbbARXVqFkpWm9YJQ/Pr5CBOo?=
+ =?us-ascii?Q?qrFz424CAe7HjK0gFTlAmFrikqjZCOrPsIj2nC/LexfeA4DOX36Z7bIawYEf?=
+ =?us-ascii?Q?/aQC0PQXX6rNa2pzIKdnxIcxrq1J2XaqLvbU2oouyAT3x+dFjRGUN2cjjVo0?=
+ =?us-ascii?Q?VCftj2viXr2eEg+aOzHpvHgr4N3xvR3VlVu1tWwPWN0ir9rReDXwlrKHWxyF?=
+ =?us-ascii?Q?k0FWXD5mIkp9atto0GyGbCFX1Gumzp/q+ZKzloJWbYX8UbccIFGP7bNiDPIS?=
+ =?us-ascii?Q?t7RnLTcZUu85siGvjUM9GuatGKCSXnd5S0z42o2jqRpIk8Pw9vF7wpUc3VNA?=
+ =?us-ascii?Q?kqRNqLyF/nABzV8OOTLEQ5Oqpb9sXZDWvmBWmCq095yYRDxXAwFugaNKCwBr?=
+ =?us-ascii?Q?TsAf0TsrzUiyBnUicwEbA1j6yzdhoAvBWR8+0YtTobErO/hdwbOPvch2swWU?=
+ =?us-ascii?Q?qmY0CCwED2t3WV3uWZHj86T7um1YDdJ7jgvwvdmPfhOIXuPB1WmfJ1Dh7H8v?=
+ =?us-ascii?Q?bkqBLwUMZMQDiMdcfNAbUT897fN5RbA463Y1/EWGUrxa97Zks9GmAgFyp0Vr?=
+ =?us-ascii?Q?IZjcgXAXebVu6rMzjg7yNtX46V8DxCyHT/n+xqw2qiQloJcz8hoEzj70Y+vP?=
+ =?us-ascii?Q?AyPc5pIOojw2kup1hkYyDvS7luTpvP6Jy6goDLdia91GKUdazDHv5oT10raY?=
+ =?us-ascii?Q?maz06FtgkeJFM2zMU7PID4Uez9MwjnaXDYMSLc3CihZ6AMEQTLRPN0Z9kBb5?=
+ =?us-ascii?Q?zbxmrKCG1luA16mA3M6uiIwP8gXO1otY7MiT7djubX4RWyVeQex9f27m/N4J?=
+ =?us-ascii?Q?lVKT1W/JWyHrTMzE49sg0+l/sB7aQa19FJ/XYoFxHxNH55jK9V4hbWsplWsP?=
+ =?us-ascii?Q?LAwCohp0faw9Xrm7gQgmQ3tRNOmgc1V7z4FCUkkVpBl6jIR2BM2cI9vi4vBm?=
+ =?us-ascii?Q?8HxRNfRkLHoO4ea5Fz0tcyTfP9GJh0oXnFqNMoDHqsYIGXD96Jqh3NE+Euiq?=
+ =?us-ascii?Q?56wadYtc0S7Crs4kMvAcC2TbY2Wh3Si1OBkKb3dseAOMxK2VF3G0DoYDiqjf?=
+ =?us-ascii?Q?af9A9pVA0Q0s8TcHbkwJPPYhnoMFqhbNGbrqh+DhBN8QQO8iEEY5lXDHung/?=
+ =?us-ascii?Q?ZaDuiB6udd6BL8ZXwPfinfivuBQE/2uF3VPEJgAH502otJqfu7sEk22nLNP9?=
+ =?us-ascii?Q?XXuGdhxLf+3wOXo0hVD2bm+qWcei0V0=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -115,266 +177,259 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/3] powercap: qcom: Add SPEL powercap driver
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261206-qcom_spel_driver_upstream-v4-0-168697736e95@oss.qualcomm.com>
- <20261206-qcom_spel_driver_upstream-v4-2-168697736e95@oss.qualcomm.com>
- <sashiko-outbox-252407@kernel.org>
-Content-Language: en-US
-From: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
-In-Reply-To: <sashiko-outbox-252407@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: qhgK_jbsgWthcMGx2_TXZ9HKeCTiS1fK
-X-Authority-Analysis: v=2.4 cv=RYUFmFtv c=1 sm=1 tr=0 ts=6b1bfff9 cx=c_pps
- a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=ZPGVtmcL1YISHL4oZPUA:9 a=QEXdDO2ut3YA:10
- a=_Vgx9l1VpLgwpw_dHYaR:22
-X-Proofpoint-ORIG-GUID: qhgK_jbsgWthcMGx2_TXZ9HKeCTiS1fK
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA1NSBTYWx0ZWRfX7rMZZ7C6UDHu
- Fp7+q18VBw0ZD/0XyaVjQnuSzbKKWMY0uIx2vaLxy20umYrn23TGAm/vsLsoUkZLPeJbDNkwRVx
- O8qfgvNztYQYjcyng/lUR2deYBqIXFqbGgMDmk1q2o8LO+NUJytHqOPeCcaQNEJGOQjk2yDaneO
- /0CA5dbWpbrf8tMFAJz1pXWIROYRFWrDRMGyGr0gwRywsDbYx/ezVbGbMzu7xL/9pN2Gp/aPMfz
- sAK8nHhV6ihy5qmj/dbtvgXK1camWXtrKRJMNcwQ/dSZCgbhgqhMJh5pxupZX3WLK5sWZvEUyJc
- dYzTfE/SERVCuzx0OJ+PJUg2tSEp64MSEqphLf2jo5PEJ44nU5xneV8ZQSM0Np+Rh6rDm6khOcs
- t6VGc+auXrC1CHRozDgEgCVotg4zzf+z+gJKkXwyJMxQoozX34diM2ZZnVQee0UPU2NNltnoQjO
- olN6QmcI3DsKgH7k91Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA1NSBTYWx0ZWRfXzZa6DMIKTNnE
- ra0IMjx2A9MW0k552nC+HxRRcyH5wAJ8ltFbglSt2aKReKWDvwFnA9qqbZYX5+3WsuWy3BWCmDJ
- 4btFy73JqxrWQICCSX/Dubb+a94XMsc=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- impostorscore=0 adultscore=0 suspectscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110055
+X-Exchange-RoutingPolicyChecked: h+zYs2uzRc1r4BBSpVg6A2Zr/8aO+tADkYaYwEp2SnlwdWdfV4U844ABXcKG/63yq6qtJrEpDSXISCDQJV0c9UQZ3rUo5TNkd6/+YBznjSPnNqeDPHVHUDusdVzoircChY/Tc74Udr1EoE7j4fzk/7x8HiKWyFdx64juq0ZCxn9eXfbmx/GFzRLJ52k/LpIVZINapYjOoqS2t3O8D2xfF22id8zEgufVLGLT6JR3JkTHI0uNBVWtVBR39gZVQpPXD/MFi+HbcAyR+QtKXuWh3fRABBxt06rsyeb8PdH4IJ5mkrUszZoCckegTVbd9UtnBPPEOxQzTsGRe5aLwHMdAg==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR11MB6984.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 95ccf05b-bcd7-4e02-1926-08df578e119e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 13:53:00.1908
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: KSt3K67lbGzCR0E1GobxrFPPnxBsf2d68fRYGy4RDzi5TeivtYIfsyfgs2s4wXuW1yxMvYeA2UN5C1icg74iiRPmMZs7QDpNFv/DxVSJ2bM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB6095
+X-OriginatorOrg: intel.com
 
-Hi,
+>From: sashiko-bot@kernel.org <sashiko-bot@kernel.org>
+>Sent: Thursday, December 10, 2026 6:16 PM
+>
+>Thank you for your contribution! Sashiko AI review found 4 potential
+>issues to consider:
+>- [Medium] ice: unmanaged DPLL seeds lock state before enabling FW
+>  health events
+>- [Medium] ice: ICE_FLAG_DPLL set outside pf->dplls.lock in
+>  ice_dpll_init_unmanaged()
+>- [Medium] ice: ice_dpll_init_unmanaged() fails to sync prev_dpll_state
+>  on register
+>- [Low] ice: data race on pf->dplls.unmanaged between probe and service
+>  task
+>--
 
-On 12/6/2026 5:43 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 6 potential
-> issues to consider:
-> - [High] powercap: qcom: spel_get_max_energy_counter() returns U64_MAX,
->    printing -1
-> - [Medium] powercap: qcom: unpolled 32-bit energy wraps missed and
->    hidden by U64_MAX
-> - [Medium] powercap: qcom: spel_get_domain_limits() forces PL1 on all
->    domains
-> - [Medium] powercap: qcom: spel_write_pl_data() disables limit on small
->    non-zero values
-> - [Medium] powercap: qcom: spel_read_pl_data() ignores
->    POWER_LIMIT_ENABLE bit
-> - [Low] powercap: qcom: commit message omits driver architecture context
-> --
-> 
-> commit 27c9fc242efc3e52d0b94409cc2a59891fe940ac
-> Author: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
-> 
->> powercap: qcom: Add SPEL powercap driver
->>
->> The Qualcomm SoC Power and Electrical Limits (SPEL) provides hardware
->> based power monitoring and limiting capabilities for various power
->> domains including System, SoC, CPU clusters, GPU, and various other
->> subsystems.
->>
->> The driver integrates with the Linux powercap framework, exposing SPEL
->> capabilities through powercap sysfs interfaces.
->>
->> Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
-> 
-> [Severity: Low]
-> As reported by Daniel Lezcano on v3 [1], could the commit message be
-> expanded to describe the driver's architecture?
-> 
-> This adds a 949-line driver, yet the changelog omits the three MMIO
-> regions (config, constraints, nodes), unit exponent scaling, the Glymur
-> hierarchy, PL1-PL4 capability discovery, firmware notification on
-> time-window updates, 32-bit wraparound tracking, and hibernation support.
+Those are not valid cases, as explained each below.
 
-ACK
-
-> 
->> diff --git a/drivers/powercap/qcom/spel.c b/drivers/powercap/qcom/spel.c
->> new file mode 100644
->> index 0000000000000..56cf98bc54669
->> --- /dev/null
->> +++ b/drivers/powercap/qcom/spel.c
-> 
-> [ ... ]
-> 
->> +	reg_addr = sp->constraint_base + offset;
->> +	value = readl(reg_addr);
->> +
->> +	switch (pl_op) {
->> +	case PL_LIMIT:
->> +		value = FIELD_GET(POWER_LIMIT_MASK, value);
->> +		if (xlate)
->> +			*data = spel_unit_xlate(sd, POWER_UNIT, value, 0);
->> +		else
->> +			*data = value;
->> +		break;
-> 
-> [Severity: Medium]
-> Should spel_read_pl_data() check POWER_LIMIT_ENABLE before returning the
-> power limit?
-> 
-> zone_ops omits get_enable (so sysfs always reports enabled as 1), and
-> spel_write_pl_data() uses 0 to disable and non-zero to enable.  If
-> POWER_LIMIT_ENABLE is clear while POWER_LIMIT_MASK is non-zero, reads
-> report an active limit and saving/restoring it enables the constraint.
-> 
-> Returning 0 when !(value & POWER_LIMIT_ENABLE) would keep reads
-> consistent with writes.
-
-ACK
-
-> [ ... ]
-> 
->> +	switch (pl_op) {
->> +	case PL_LIMIT:
->> +		new_val = spel_unit_xlate(sd, POWER_UNIT, value, 1);
->> +		if (new_val > FIELD_MAX(POWER_LIMIT_MASK))
->> +			return -EINVAL;
->> +
->> +		FIELD_MODIFY(POWER_LIMIT_MASK, &reg_val, new_val);
->> +
->> +		/*
->> +		 * Enable/Disable PL based on the value:
->> +		 * - If value is 0, disable the PL (clear enable bit)
->> +		 * - If value is non-zero, enable the PL (set enable bit)
->> +		 */
->> +		FIELD_MODIFY(POWER_LIMIT_ENABLE, &reg_val, !!new_val);
->> +
->> +		writel(reg_val, reg_addr);
->> +		return 0;
-> 
-> [Severity: Medium]
-> Can a small non-zero power limit silently disable hardware limiting here?
-> 
-> spel_unit_xlate() uses DIV_ROUND_CLOSEST_ULL(), so any non-zero microwatt
-> value below half of one hardware quantum rounds down to new_val == 0.
-> FIELD_MODIFY(POWER_LIMIT_ENABLE, &reg_val, !!new_val) then clears the
-> enable bit and returns 0, removing the power cap instead of applying one.
-> 
-> When value is non-zero and new_val rounds to 0, returning -EINVAL or
-> clamping new_val to 1 would avoid disabling the limit.
-
-ACK
-
-> 
-> [ ... ]
-> 
->> +static void spel_domain_sync_energy(struct spel_domain *sd)
+>
+>commit 101ddcc1149dbb5694e13dfddd7c8e3864460092
+>Author: Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>
+>
+>ice: add support for unmanaged DPLL on E830 NIC
+>
+>This commit adds read-only DPLL subsystem support for E830 NICs with an
+>unmanaged ZL80640 CGU, exposing a single PPS DPLL with one input and two
+>output pins whose lock status is driven by firmware health status events.
+>It also moves pf->dplls.lock initialization to ice_init_dev() and adds
+>health_notify_rwsem to synchronize event delivery with teardown.
+>
+>> diff --git a/drivers/net/ethernet/intel/ice/ice_dpll.c
+>>b/drivers/net/ethernet/intel/ice/ice_dpll.c
+>> index 935b3a22b6e12..7298f4101681d 100644
+>> --- a/drivers/net/ethernet/intel/ice/ice_dpll.c
+>> +++ b/drivers/net/ethernet/intel/ice/ice_dpll.c
+>
+>[ ... ]
+>
+>> @@ -5536,6 +5669,110 @@ static int ice_dpll_init_info_e825c(struct
+>>ice_pf *pf)
+>
+>[ ... ]
+>
+>> +static int ice_dpll_lock_state_init_unmanaged(struct ice_pf *pf)
 >> +{
->> +	u32 value = readl(sd->status_reg);
+>> +	u16 code =3D ICE_AQC_HEALTH_STATUS_INFO_LOSS_OF_LOCK;
+>> +	struct ice_aqc_health_status_elem buff;
+>> +	struct ice_dpll *d =3D &pf->dplls.pps;
+>> +	int ret;
 >> +
->> +	/* The 32-bit counter wrapped since the last read; fold a full range in. */
->> +	if (value < sd->last_raw)
->> +		sd->cumulative_energy_uj +=
->> +			spel_unit_xlate(sd, ENERGY_UNIT, ENERGY_STATUS_MASK + 1ULL, 0);
->> +
->> +	sd->last_raw = value;
->> +}
-> 
-> [Severity: Medium]
-> Can 32-bit energy counter wraps be silently dropped between reads?
-> 
-> Wrap detection only runs on demand during energy_uj reads or hibernation
-> freeze, with no periodic polling.  If reads are spaced further apart than
-> one 32-bit hardware wrap period, the missed wraps are permanently lost
-> from cumulative_energy_uj.
-> 
-> Because spel_get_max_energy_counter() reports U64_MAX instead of the
-> translated 32-bit hardware range, userspace pollers also cannot tell how
-> often they need to sample to avoid missing wraps.
-
-Removed energy counter wrapping logic from driver. Energy counter wrap 
-is intentionally exposed via energy_uj + max_energy_range_uj (no 
-software accumulator), consistent with how other powercap drivers 
-already expose hardware energy counters.
-
-> 
-> [ ... ]
-> 
->> +static int spel_get_max_energy_counter(struct powercap_zone *pcd_dev, u64 *energy)
->> +{
->> +	/*
->> +	 * energy_raw is a software accumulator that never wraps at the
->> +	 * hardware's 32-bit range; report the true u64 range instead of the
->> +	 * hardware wrap boundary.
->> +	 */
->> +	*energy = U64_MAX;
->> +
->> +	return 0;
->> +}
-> 
-> [Severity: High]
-> Will returning U64_MAX make max_energy_range_uj print -1 to userspace?
-> 
-> powercap_sys.c formats the u64 result as a signed 64-bit integer:
-> 
-> drivers/powercap/powercap_sys.c:define_power_zone_show() {
-> 	...
-> 	if (power_zone->ops->get_##_attr) {
-> 		if (!power_zone->ops->get_##_attr(power_zone, &value))
-> 			len = sysfs_emit(buf, "%lld\n", value);
-> 	}
-> 	...
-> }
-> 
-> Because U64_MAX has bit 63 set, every read of max_energy_range_uj emits
-> "-1\n", breaking tools that parse it as an unsigned range.  Either
-> powercap_sys.c needs to use %llu first, or this should return a value
-> within S64_MAX (such as the translated 32-bit hardware range).
-
-ACK, max_energy_range_uj will report actual hardware wrap boundary and 
-will remove software accumulator and wrapping logic in driver.
-> 
-> [ ... ]
-> 
->> +static int spel_get_domain_limits(struct spel_system *sp, enum spel_domain_type domain_id)
->> +{
->> +	/* Enable minimum one constraint, detect the rest from hardware capabilities. */
->> +	int limits = BIT(POWER_LIMIT1);
->> +
->> +	for (int i = 0; i < ARRAY_SIZE(constraints); i++) {
->> +		const struct spel_constraint_info *ci = &constraints[i];
->> +
->> +		if (ci->domain_id == domain_id && sp->pl_capabilities & ci->supported_mask)
->> +			limits |= BIT(ci->pl_id);
+>> +	mutex_lock(&pf->dplls.lock);
+>> +	ret =3D ice_get_last_health_status_code(&pf->hw, &buff, code);
+>> +	if (!ret) {
+>> +		d->dpll_state =3D ice_dpll_health_lock_status(&buff);
+>> +		d->prev_dpll_state =3D d->dpll_state;
 >> +	}
+>> +	mutex_unlock(&pf->dplls.lock);
 >> +
->> +	return limits;
+>> +	return ret;
 >> +}
-> 
-> [Severity: Medium]
-> Why is POWER_LIMIT1 unconditionally enabled on every domain?
-> 
-> constraints[] only defines registers for SPEL_DOMAIN_SYS and
-> SPEL_DOMAIN_SOC, so forcing BIT(POWER_LIMIT1) exposes broken constraint_0
-> (pl1) sysfs attributes on all 11 monitoring-only domains, where every
-> read or write fails in get_pl_ops_offset() with -EOPNOTSUPP (-ENODATA).
-> 
-> For SPEL_DOMAIN_SYS and SPEL_DOMAIN_SOC, it also bypasses the BIT(0) and
-> BIT(4) capability checks, causing sysfs handlers and hibernation
-> freeze/restore to access PL1 registers even if hardware leaves those
-> bits clear.
-> 
-> Initializing limits to 0 is supported by powercap_register_zone() when
-> &constraint_ops is passed.
+>
+>[Severity: Medium]
+>Can unmanaged DPLL lock-status transitions be missed because this takes
+>its one-time AQ 0xFF22 snapshot before firmware health events are enabled?
+>
+>In ice_probe(), ice_load() runs ice_dpll_init_unmanaged() before
+>ice_init_devlink() calls ice_health_init() ->
+>ice_config_health_events(pf, true).  Any transition during that window is
+>lost, leaving pf->dplls.pps.dpll_state stale until another hardware
+>transition occurs.
+>
+>In addition, neither ice_devlink_reinit_up() nor ice_rebuild() ever
+>re-calls ice_config_health_events(pf, true), so a reset that clears the
+>per-PF health event mask (such as ICE_RESET_EMPR) permanently stops
+>unmanaged DPLL status updates until driver reload.
+>
+>Also, ice_dpll_is_unmanaged() does not check
+>ice_is_fw_health_report_supported(&pf->hw), unlike ice_health_init()
+>which gates ice_config_health_events(pf, true) on it.  Subscribing to
+>health events before seeding the unmanaged DPLL state on probe/reload and
+>re-subscribing in ice_rebuild() would close these gaps.
+>
 
-ACK
+Same as on v16. On driver load firmware sends the current statuses,
+including 0x601, once health events are enabled in ice_init_devlink(),
+which runs after ice_load() has fully registered the dpll, so the
+report goes through the regular notify path. Firmware keeps the health
+event configuration across PF resets. Firmware without health status
+reporting cannot pass the 0xFF21 detection check.
 
-Thanks,
-Manaf
+>[ ... ]
+>
+>> @@ -5699,6 +5983,53 @@ void ice_dpll_deinit(struct ice_pf *pf)
+>
+>[ ... ]
+>
+>> +static void ice_dpll_init_unmanaged(struct ice_pf *pf)
+>> +{
+>> +	struct ice_dpll *d =3D &pf->dplls.pps;
+>> +	bool notify =3D false;
+>> +	int err;
+>> +
+>> +	if (!ice_pf_src_tmr_owned(pf))
+>> +		return;
+>> +	err =3D ice_dpll_init_info_unmanaged(pf);
+>> +	if (err)
+>> +		goto err_exit;
+>> +	err =3D ice_dpll_init_dpll(pf, &pf->dplls.pps, true, DPLL_TYPE_PPS);
+>> +	if (err)
+>> +		goto deinit_info;
+>> +	err =3D ice_dpll_init_pins(pf, true);
+>> +	if (err)
+>> +		goto deinit_pps;
+>> +	set_bit(ICE_FLAG_DPLL, pf->flags);
+>
+>[Severity: Medium]
+>Can setting ICE_FLAG_DPLL outside pf->dplls.lock allow a concurrent health
+>event to pass a NULL d->dpll to dpll_device_change_ntf()?
+>
+>During ice_probe(), ice_init() clears ICE_SERVICE_DIS and starts
+>pf->serv_tmr before ice_load() runs ice_dpll_init_unmanaged(), so
+>ice_service_task() can run ice_dpll_lock_state_set_unmanaged()
+>concurrently:
+>
+>CPU0 (ice_probe)                    CPU1 (ice_service_task)
+>ice_dpll_init_unmanaged()
+>  ice_dpll_init_dpll()
+>    d->dpll =3D ...
+>  set_bit(ICE_FLAG_DPLL, ...)
+>                                    ice_dpll_lock_state_set_unmanaged()
+>                                      mutex_lock(&pf->dplls.lock)
+>                                      test_bit(ICE_FLAG_DPLL, ...) -> true
+>                                      mutex_unlock(&pf->dplls.lock)
+>                                      dpll_device_change_ntf(d->dpll)
+>                                        <-- NULL pointer dereference
+>  mutex_lock(&pf->dplls.lock)
+>
+>Because set_bit() and test_bit() are unordered and mutex_unlock() is a
+>release barrier only, on weakly ordered architectures CPU1 can observe
+>ICE_FLAG_DPLL set while loading a stale NULL d->dpll.  Moving
+>set_bit(ICE_FLAG_DPLL, pf->flags) into the pf->dplls.lock critical section
+>immediately below establishes the release-acquire ordering, matching
+>ice_dpll_deinit().
+>
 
-> 
-> [1] https://lore.kernel.org/r/92397fd7-e149-432c-9ec8-b2cd31af7f04@oss.qualcomm.com
-> 
+Not an issue. d->dpll is set before dpll_device_register(), whose
+create notification invokes ice_dpll_lock_status_get() under
+pf->dplls.lock. That lock is released before set_bit(ICE_FLAG_DPLL).
+The health event path tests the flag under the same lock, so seeing
+the flag implies seeing d->dpll. On probe no health event can arrive
+there at all, as events are enabled only after ice_load().
 
+>> +
+>> +	mutex_lock(&pf->dplls.lock);
+>> +	if (d->prev_dpll_state !=3D d->dpll_state) {
+>> +		d->prev_dpll_state =3D d->dpll_state;
+>> +		notify =3D true;
+>> +	}
+>> +	mutex_unlock(&pf->dplls.lock);
+>> +	if (notify)
+>> +		dpll_device_change_ntf(d->dpll);
+>
+>[Severity: Medium]
+>Can an ABA lock-status transition straddling dpll_device_register()
+>suppress dpll_device_change_ntf() and leave userspace with stale state?
+>
+>dpll_device_register() emits DPLL_CMD_DEVICE_CREATE_NTF by reading the
+>live d->dpll_state via ice_dpll_lock_status_get() without updating
+>d->prev_dpll_state:
+>
+>CPU0 (ice_probe)                      CPU1 (ice_service_task)
+>ice_dpll_lock_state_init_unmanaged()
+>  dpll_state =3D prev =3D locked
+>                                      ice_dpll_lock_state_set_unmanaged()
+>                                        dpll_state =3D unlocked
+>ice_dpll_init_dpll()
+>  dpll_device_register()
+>    create_ntf -> sends unlocked
+>                                      ice_dpll_lock_state_set_unmanaged()
+>                                        dpll_state =3D locked
+>                                        prev =3D=3D dpll_state -> no notif=
+y
+>ice_dpll_init_unmanaged()
+>  prev =3D=3D dpll_state -> no notify
+>    <-- userspace stuck on unlocked
+>
+>Because unmanaged mode has no periodic polling worker and firmware reports
+>transitions once, userspace netlink listeners remain stuck on unlocked
+>until another hardware transition occurs.
+>
+
+Not reachable. On probe health events are enabled only after the dpll
+is fully registered. Devlink reload does not make firmware report the
+status again, so during init only a real lock transition can arrive; a
+single one is caught by the compare at the end of
+ice_dpll_init_unmanaged(). The described sequence requires the DPLL to
+lose and regain lock within the few milliseconds of init, which cannot
+happen as relocking takes seconds.
+
+>[ ... ]
+>
+>> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c
+>>b/drivers/net/ethernet/intel/ice/ice_main.c
+>> index ca97908e43747..84f5fc2472040 100644
+>> --- a/drivers/net/ethernet/intel/ice/ice_main.c
+>> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
+>
+>[ ... ]
+>
+>> @@ -4761,8 +4758,11 @@ static void ice_init_features(struct ice_pf *pf)
+>>  	if (ice_is_feature_supported(pf, ICE_F_GNSS))
+>>  		ice_gnss_init(pf);
+>>
+>> +	pf->dplls.unmanaged =3D ice_dpll_is_unmanaged(pf);
+>> +
+>>  	if (ice_is_feature_supported(pf, ICE_F_CGU) ||
+>> -	    ice_is_feature_supported(pf, ICE_F_PHY_RCLK))
+>> +	    ice_is_feature_supported(pf, ICE_F_PHY_RCLK) ||
+>> +	    pf->dplls.unmanaged)
+>>  		ice_dpll_init(pf);
+>
+>[Severity: Low]
+>Is this plain write to pf->dplls.unmanaged a data race with
+>ice_process_health_status_event()?
+>
+>During ice_probe(), ice_init() enables the service task before ice_load()
+>calls ice_init_features(), so ice_service_task() ->
+>ice_process_health_status_event() can read pf->dplls.unmanaged
+>concurrently without a shared lock or READ_ONCE()/WRITE_ONCE().  Using
+>WRITE_ONCE()/READ_ONCE() or initializing pf->dplls.unmanaged before
+>ice_init() starts the service task avoids the race.
+>
+
+Not an issue. On probe no 0x601 event can arrive before
+ice_init_features() sets the field, as health events are enabled
+later, and the reader checks the status code first. On devlink reload
+the field is rewritten with the value it already holds.
+
+Thank you!
+Arkadiusz
+
+>--
+>Sashiko AI review * https://sashiko.dev/#/patchset/20261209170838.657380-
+>1-arkadiusz.kubalewski@intel.com?part=3D1
