@@ -1,58 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797075757;
-	b=S8WJpivYt3w8FiI1CNYNq5+AeY+HfwoujKSQrsmooXZm1XU3qII/VlHtomg7/t5g1Q9Q
-	 ZSmrq8FxPl1WYDBX9xKJe4pFA4aJ5Nf2XONhGmS2eFI433bZG4fxdMZWJHGGfLBmKlPgM
-	 Z4OAGDF6w4yCq2+j0tFpisvoaOzx0HwuwdQ3KhJoysWTZVfXFHTg2/zSb8EU1UR6/5fMf
-	 DAI9XM1IRhBAx9KmvHr9TykNt/RuEIfe2keTwpmo7rn7z6hdeCFJ/hjowXEYebanpp+re
-	 QmQXDW9VtR1umq8zl677l3ArpS7c+rxedhuB3WDm7BclAHyKepceXvX37YSFWRYx9kQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797075757;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=E/uoxfqVJu+9zZZn5dtvbmv0vrsVyvRS+xI8keLDZ8s=;
-	b=IKRY2DZvxQPGio6p4WR4UFPClSi3JgXpj0BA9U87nb/2+hePNIvHn6Ub+/XIzpFttK2C
-	 VCA6JChiBIiHFIvZMATps7lKih5zRz/NiMtQNfLrlqmrrfD8YRfRK0lHoDPxJIBUuljZq
-	 UyybUy4oQgtevwvgL8bLnUby++2dTR8L9X8/KV//AzKIHI4dm9bIz1wXeormHvWTvZhLz
-	 6ehDWA8R8y1v6IzOvefNj+2TdVRuiEYq1cO5GXVe6sImez32vdmFHHohXdEbllrNGy+Ll
-	 tKvJth5mDw9MOkQK9+F+7dL3TKfow+icmLPnzS6cnZF/a46C6y5F37qsFksNVAKq3hw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=in88n8Yx;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797078294;
+	b=acsg7LCpabzaPPgoDkv2vYFFhSr715Isvb4QX1sNVtWvyiluOcsWRKI9DB3tQE51MGQy
+	 EGRSMkh1KeOVAdeLFuCcDynKMEsQGFEXh+Be1l/Bb73Qdf6Mnwz1kQaeJ4+ww7SFg/IDg
+	 4Jwpzphii48jBbezuklIbVhApfrfuskodFZIdudJdnXAkKOJOlGJrL4/SfzpaMvOcDQCk
+	 IPyiZW/OTzdi8Jebc39vZNOaQjAtwa/N7dPSllp81X8/55lQlYrqxSWlkEuQznS50ttF5
+	 EfBESkQI1q8l8OKKv6G4zYVOo1qhWjxRDUKdlFE51s9sT8S+YPnbfN6FQw6rPbB7bQg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797078294;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=e6V02RGIoG0ldnLhGiOtrQZLrmrAOvA7YC/7nRwiyPQ=;
+	b=pRj8tIJSb6dhmiS93ZOJB+GfZZW/MhlyV4OdpcXlaKgNScLkEUBP16C/m94pt7qmtUFs
+	 qRj0NiEL1RQML9Npp1Ny6Xnw9I0dSmb34BFxztYIxQejVrqGwVa0P6/dk2z+C2tpKPd2k
+	 fRR0pAfEp4HYi6ZeNsXBzL29MP8Cb60l3/0NUQOi7g/nYNxLMiE/c1Buae0vH/UQuOG1J
+	 yUvrL4ITB6lplgzXb4XcXvgCMetfW1oL3aqTEod+sgtna5Md5i0OZYaFjJ7sWObOWBvJt
+	 kXbhtnR2B4Gn0s/KlUn+cltyPSwm3iwrdw42XXmCIc7WIEOBqlQXQBthwUQzZd1/q9Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BRvwSm+O;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C149606A327
-	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 11:42:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C149606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78970606A31D
+	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 12:24:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78970606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=in88n8Yx
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id CD5644E41987
-	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 11:42:33 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 905E960439;
-	Sat, 12 Dec 2026 11:42:33 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5777B11ED0055;
-	Sat, 12 Dec 2026 12:42:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797075753; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=E/uoxfqVJu+9zZZn5dtvbmv0vrsVyvRS+xI8keLDZ8s=;
-	b=in88n8Yx1fgRH4dJIwm0bO2ovXoLvFcctKNzIm2GD3bNdMyzf0eK9iSP7VmH90lqXLU1fB
-	KuJgtvjoaSTFu24xBVFHaf/Dw2DjQrPhAvmnwN36V+z8++SvJ6DmxIu4N/TWi0YGzj2YVV
-	jrM/yQY/bfX9LxyXihIe2diFOTHRv00mY0hnrSO3InZgGP1Jj1z5lpa1RijoLtsSUyp3rC
-	uKGQ1bv6pE3z090l4yX1sYuUAk/MWPQwFLtdHIuEp/c9c2omHVT9yTs46AeXd+e6Px0KrO
-	cRtXeKOBul8uOJRXDYDUHV2bdGuI2ZT7lp+XjcJzAYNmB5f/CXt5QDdg46bJrw==
-Message-ID: <b76cc85e-60aa-486b-85b4-0fbde6cff91a@bootlin.com>
-Date: Sat, 12 Dec 2026 12:42:31 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BRvwSm+O
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94ac21de8efso190216485a.0
+        for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 04:24:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797078293; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Qovgp19Yne2MQGQBVuCdlwnhaYtiy9bXbTWh6YchiAxT/P1PaTCKADswwnGyM/G2OG
+         UjC8f3XyRvUa6lsbvysOSpEnEZ9snxW1N6SjWn82lbMCCSVjzoKP8GHp4pzX3NovN0rK
+         tDWD8vCv/jn2YC5pHZSNzZA4+ZuRVd2KsyhMm1+tHZx7g0MGKmTniW1gYYMLUxMac7MK
+         FcVoVkfhf3HbnmcoGkYU6cJDdlKTkrqmLgAWKGKLHsFVpyyhDVZuKnnHcHSfDCsz5hjq
+         1zLfKGiB+LGCwHEF0YdFN7h4Xjwqy3lnnYRTLoT2LoQGt4viHj6igx3Feip/hg/Q/T/J
+         qBTw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=e6V02RGIoG0ldnLhGiOtrQZLrmrAOvA7YC/7nRwiyPQ=;
+        fh=Ie4Y0NmEhs5xtFRkSjDz8b+3SFLWlIPUUgca5oyWkEA=;
+        b=NbSzY5y8J2To+SJ2kZtcqaw8aIhgOZCrI3S7/DO6IAdcExg3uOo6QeIYxufkjhplSd
+         4usG1Bqkrfd53ye5qQ1WUeZQEetSbntX8N5M6Qy6Kra3sudRCwHkK3ddhjKJEifYf3hw
+         cVqQyOiR0zNkqrHr1wJZJ7GT9WGtQ6vE1bhakDkAUH2FyvhXPtNtj6zw56wC41Id8+6F
+         B8Ug7Pv0IYYMKIxql8zCUlkQGU4Miuo8oMdZ7F4GOwsxC2JdqSCUfYS8PqCl3tGOjMtD
+         V2wCZq3rNR/DQFwlHQGkk4b4Qv22RDuGFSYXhMFnNQWZcpSFQBjuXpxKNjA5kDoT2pPL
+         0BaA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797078293; x=1797683093; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=e6V02RGIoG0ldnLhGiOtrQZLrmrAOvA7YC/7nRwiyPQ=;
+        b=BRvwSm+Otl9wj3OHWkiTwLDSai+JTRFQk5wMLLeSw8Em3Ok6MGpUwwwE2u9B9FkWCO
+         ocK1Cb6S8+wtSGFC8dn5tUPfM+YugYKsnHCOCtnBZ/UCm6uD6jbojB9XTWpFfJnkbOYH
+         TUhblzLg6fXThXQ5mShLWCsdEfIjFCagorhhKYJK6g5b8oDJdVGj/OQ22q2el4oDzlp9
+         lVigq340S9oK1+T5i9WagyqUrNW4KqQTs1zBCxO36NGcPwk8gNL4C7o3nHTTetw6OVcP
+         U0xvX2fAAeVfEXjQ5xWmGKWu56Ye/9ImRylsfJmOl2XaspxgpTPtRegLrCYzVOzGkzhE
+         bPDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797078293; x=1797683093;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e6V02RGIoG0ldnLhGiOtrQZLrmrAOvA7YC/7nRwiyPQ=;
+        b=LdbtMINGneIs5Ecz80PAxwVWZ72xbpfqNF/rmGMvRwbbxVyZsW3KDbevQOje28RDFx
+         g3DjJHM27gBT5fuJo2N9pmUscGfoUtszwQbyp2ZvP4EZZ2ul40OoKJF9uBhzn47WoXTb
+         huCt7KhA4djx0vbvH7YvKIfnRQc6nCRsWUz2HQ0YaM4uizYOfs+j2NH1qDl0Csai4QVD
+         IUddaefZlB4d57mcn3mo9Pj/IR5tPjRCNJoKsRS1XyUgiDghZQi1Ulwh80iHddKvoCH6
+         LWinvvCaTrnqMixybIX8demYRQtUsHJKXkkJW8P7DYuGS+towu7hOk2FJpYM5VP7jtS5
+         9/jg==
+X-Gm-Message-State: APuU4Z/1oQ/82vko4RuhFZsfhmVqnYk9ubMqGYEJ0q0tBC4YMLnL3SMk
+	RbBX5uklrNSqXVcdlwgSkKfujCi7c2ajm5A7FutMdG8e+z7odwwJ8Ujeh88LIgf2765HfOiyvjl
+	Fixk6SE5WkzX/H/9AkKSukJgxw1mEp6+hLR7r4vJSvw==
+X-Gm-Gg: AZFdTZffMWv6N5SHZVzq24z2j23YNmmUDN45rgadBCrPaqivGO/+6UWI7H9gzSPdzPJ
+	s9iQ6UaMs854PRpy+lFldsZxopuCxZ6boFeOIUqVj+74aJw9II+SbkxsWAVv2vk6jjnXR+ZIRwF
+	kpMYoCoa5JpiXpLC06FWA/kGYKjPUke8ptUNQKpCpHxaTFQ5SitE5jSSjYh/O3pZ5jOifwJGJbH
+	v5HiyLJAvOrZXO1HOINywONrHWciqYUCjpEicc2J6z9xtk+JFc2hwiw+0MbhDnf1UW+WVTSBuFF
+	bW1WgyC8wfarPtn0SKQXAeLbNS/LH6kBj5y88ZOcFfXVjWIcuMhI3Z+eZrUpcWS6izWJ8QeuT2h
+	NR0JuywGUJcWYas5eOSrzkEtYq6+CFnD1gNvxOsuSKWJTiSp48yt0ldtODA==
+X-Received: by 2002:a05:620a:2995:b0:94a:cd45:78ee with SMTP id
+ af79cd13be357-94af8793786mr319944085a.21.1797078292650; Sat, 12 Dec 2026
+ 04:24:52 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -62,100 +103,73 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-next v2 2/2] igb: report the requested pause settings
- when pause autoneg is on
+References: <20261212103153.13627-1-physicalmtea@gmail.com> <sashiko-outbox-265441@kernel.org>
+In-Reply-To: <sashiko-outbox-265441@kernel.org>
+From: Jia Jia <physicalmtea@gmail.com>
+Date: Sat, 12 Dec 2026 20:24:16 +0800
+X-Gm-Features: Aa3M54pylKja8qu1VNeLAKWFKm7Km2Blnfstct-gdfceHU1Ni_mE9gJ0Ee4zYyM
+Message-ID: <CAJwVaM+vW=sTLY3+9K9RF=Vuw_jiruZ8z7trhsBAjDGb2Ctp+A@mail.gmail.com>
+Subject: Re: [PATCH] scsi: target: sbc: reject protected WRITE SAME before DIF processing
 To: sashiko-reviews@lists.linux.dev
-Cc: intel-wired-lan@lists.osuosl.org
-References: <20261211081844.185011-1-maxime.chevallier@bootlin.com>
- <20261211081844.185011-3-maxime.chevallier@bootlin.com>
- <sashiko-outbox-265205@kernel.org>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <sashiko-outbox-265205@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Cc: linux-scsi@vger.kernel.org, target-devel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
-
-On 12/12/26 09:19, sashiko-bot@kernel.org wrote:
+>
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] igb: igb_get_pauseparam() misreports unresolved
->   e1000_fc_default on SerDes
+> - [Medium] scsi: target: sbc: sbc_setup_write_same() leaves
+>   cmd->data_length mutated
 > --
-> 
-> commit 6ec1feefadc4c2e1afc86192ecfa60ddfc8adb43
-> Author: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> 
-> igb: report the requested pause settings when pause autoneg is on
-> 
-> This commit changes igb_get_pauseparam() to report hw->fc.requested_mode
-> instead of hw->fc.current_mode when flow control autonegotiation is enabled.
-> 
->> diff --git a/drivers/net/ethernet/intel/igb/igb_ethtool.c b/drivers/net/ethernet/intel/igb/igb_ethtool.c
->> index b1d991f1d1020..8f8c5354919c4 100644
->> --- a/drivers/net/ethernet/intel/igb/igb_ethtool.c
->> +++ b/drivers/net/ethernet/intel/igb/igb_ethtool.c
->> @@ -377,15 +377,21 @@ static void igb_get_pauseparam(struct net_device *netdev,
->>  {
->>  	struct igb_adapter *adapter = netdev_priv(netdev);
->>  	struct e1000_hw *hw = &adapter->hw;
->> +	enum e1000_fc_mode mode;
->>  
->>  	pause->autoneg =
->>  		(adapter->fc_autoneg ? AUTONEG_ENABLE : AUTONEG_DISABLE);
->>  
->> -	if (hw->fc.current_mode == e1000_fc_rx_pause)
->> +	if (adapter->fc_autoneg)
->> +		mode = hw->fc.requested_mode;
->> +	else
->> +		mode = hw->fc.current_mode;
->> +
->> +	if (mode == e1000_fc_rx_pause)
->>  		pause->rx_pause = 1;
->> -	else if (hw->fc.current_mode == e1000_fc_tx_pause)
->> +	else if (mode == e1000_fc_tx_pause)
->>  		pause->tx_pause = 1;
->> -	else if (hw->fc.current_mode == e1000_fc_full) {
->> +	else if (mode == e1000_fc_full) {
->>  		pause->rx_pause = 1;
->>  		pause->tx_pause = 1;
->>  	}
-> 
+>
+> commit 159903d83ad8a54ad365e5e1888bc73601dace7f
+> Author: Jia Jia <physicalmtea@gmail.com>
+>
+> scsi: target: sbc: reject protected WRITE SAME before DIF processing
+>
+> This commit rejects WRITE SAME commands with a non-zero cmd->prot_op in
+> sbc_setup_write_same() before DIF processing or backend execution.
+>
+> > diff --git a/drivers/target/target_core_sbc.c b/drivers/target/target_c=
+ore_sbc.c
+> > index d50be66d32b95..e8b4c17a7994f 100644
+> > --- a/drivers/target/target_core_sbc.c
+> > +++ b/drivers/target/target_core_sbc.c
+> > @@ -342,6 +342,11 @@ sbc_setup_write_same(struct se_cmd *cmd, unsigned =
+char flags,
+> >       if (ret)
+> >               return ret;
+> >
+> > +     if (cmd->prot_op) {
+> > +             pr_err_ratelimited("WRITE_SAME: Protection information no=
+t supported\n");
+> > +             return TCM_LOGICAL_UNIT_COMMUNICATION_FAILURE;
+> > +     }
+>
 > [Severity: Medium]
-> Can this misreport pause settings when hw->fc.requested_mode is still
-> e1000_fc_default?
-> 
-> igb_probe() sets hw->fc.requested_mode to e1000_fc_default, and an early
-> return on igb_check_reset_block(hw) in igb_setup_link() leaves it there.
-> On internal SerDes adapters, igb_config_fc_after_link_up() still updates
-> hw->fc.current_mode from autonegotiation and applies it to the hardware.
-> 
-> Because none of the mode checks match e1000_fc_default, igb_get_pauseparam()
-> then reports rx_pause = 0 and tx_pause = 0 while pause is active.  A later
-> ethnl_set_pause() call to disable pause (rx off tx off with autoneg on) then
-> sees no change and skips igb_set_pauseparam().
-> 
-> Falling back to hw->fc.current_mode when hw->fc.requested_mode is
-> e1000_fc_default would avoid this regression.
+> Does this error path leave cmd->data_length mutated by sbc_check_prot()?
+>
+> When WRPROTECT is set, sbc_check_prot() overwrites cmd->data_length with
+> sectors * block_size before this check runs.  On TCP iSCSI with Immediate
+> Data, iscsit_process_scsi_cmd() now sees cmd->sense_reason set and tells
+> iscsit_get_immediate_data() to drain up to cmd->se_cmd.data_length bytes.
+>
+> For a single-block WRITE SAME carrying 520 bytes (512 data plus 8 PI),
+> cmd->data_length shrinks to 512, leaving 8 unread bytes in the TCP stream
+> and desynchronizing PDU framing.
+>
+> In addition, iscsit_handle_scsi_cmd() still calls iscsit_allocate_iovecs(=
+)
+> after the CDB parse failure, so an inflated cmd->data_length from a large
+> sector count drives an oversized contiguous kmalloc.
+>
+> Restoring cmd->data_length and clearing the mutated protection fields
+> before returning, or checking protection support without mutating cmd,
+> would avoid both regressions.
+>
 
-The problem seems real, but I am not sure this is the correct solution though.
+Thanks for pointing this out; I'll fix it as suggested and send a v2
 
-Sahiko says :
-
-> igb_probe() sets hw->fc.requested_mode to e1000_fc_default, and an early
-> return on igb_check_reset_block(hw) in igb_setup_link() leaves it there.
-  
-Isn't this the actual problem ? I'm not familiar enough with these Intel chips
-and drivers, but couldn't we read the FC values from EEPROM even when the PHY
-reset is blocked ?
-
-It would be cleaner than doing a :
-
-  if (adapter->fc_autoneg && hw->fc.requested_mode != e1000_fc_default)
-
-I'll send a V3 with what I _think_ is better, let's see how this goes.
-
-Maxime
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212103153.13=
+627-1-physicalmtea@gmail.com?part=3D1
