@@ -1,54 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797070639;
-	b=X0DkCFNEbhgsSOZWE+TbaZDGi249Z4/A4l5xbGnjap7BBGRzr23aAXyEYsEaMd/RHrnM
-	 5F7uUZsP4ShMJW3Vri84v2i2TnfohtxNvHeOrsoV2TLfchcNlPUaXBBaGvT6o4Qelgzvb
-	 Y8FGKDvTL7YID/1v6Img+OzQE7/EKMEh38VXXjvTaqj72XxdYyNmpcjirXFpOIFY2aQHy
-	 QBlacHURCU2t0TwQkMoLLQiaAnPi0C5bbZzodohbJp6aLyjWJZwRNYleL7jjY3gHoslin
-	 LvhJzlqCkzMhk4yqNbF2C+eX8OUOM+ePuq1PjTMr+7CmqdCLm0fdeFuTKwzG+wupTPQ==
+	t=1797071070;
+	b=unD+4/Vhk7H4ZxQi05pLfG9VLlYu+wq0AWZV1Gh2jjpjbRyG0/sg4p/Gs+sUFzOZSMtg
+	 NnfBXjWPrxpfU34oRusL/h+hoPDrivYDJsD9MddcWFBs/xZDXKhm1HwTjDvHfdXwY2QW2
+	 o1lU7ChYHf+GrcAZAuqoVJmEFiaM4kFUb9OYYRBjFA3XgHHiceld4rpE5lWn5B0bWgI3I
+	 WTA74oHQmARknEoImkbxDq6BIZB1+WtNWWHOxY3TNOHKuRtyCQuGBolcI02H85Rh7jD5J
+	 i9e+djdSbVQAm+s67bz55z6ji9BEwQHcV4jt25dUW/8WkrVFJnwBm33Xv81QWiaRIbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797070639;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=H4svd7f2gXgex2AaelalPSN9Wpilx8kxVRoz9APycKw=;
-	b=NcQbRuUIo+s2M+Uh3O2q+rlHUFxMN+bXkLpxY6DKIpFiBb9xBzZBxKL4bRCyz1hfFlOf
-	 kByxHCqJKSPS/pnROZWDkGVX0WY02dXrRTbXu/fyHVNn94S69k6HHRK0ggwgE9YR+NOdk
-	 03sKPFyTec3zF6L1XaZiistWAhdNPX1zmVCDeJ056/R3zcryFKZ2u/AASWzPv1GFKPAt9
-	 kdA2MIBvzGpG0UaOgm7q7zFqhi2TwsVYhIi23jhAQrBY6FeUJBeWLVCYsrDI4iE0Xgz57
-	 lAvErxGLqeqUxYdm7+jSjobbt3dhs7CE9mNslvKghJBQySYBANiYeIALcNbOoOzeJrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071070;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4hYDgYXC1exBraC7LExANjehlyT+I5zWuC/1E74QvYs=;
+	b=1d38x4w8pJYyJhNg1UI63OneVrQtlC8D7L0G2m/vEGvKxbR7c09eRWx9K8biq7pwr5il
+	 WuKqP9AJZhC3XOE6xDJQTuImNObEzJ92WuYhCePaIW/U/Yh9B9omNuo/7mbskHV8rN1t1
+	 FpDrx5s+2cUJyHMKI7KbyONl69o7gg1IzjC/BTAlUIfmOHHK2S1z1fuCnZa18KwdallFX
+	 S5Kwm2Sgn36KwauLSsqFMqZh0zDoY6jF7eKRPwnKLJ72jl8uc6XhKgH7moH69Tsy8JKQz
+	 /BOmXBlqNuR4ZK2szhArGlhTHQ54F0LjXhvlAmuy+C4LJ2wbpMdS+psr/uXSmAJPliA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MO8zoWZh;
-	arc=none smtp.remote-ip=95.215.58.217
-Received: from mta1.migadu.com (out-217.mta1.migadu.com [95.215.58.217])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X8neW5LG;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B1E0606A31D
-	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 10:17:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B1E0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B88C606A325
+	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 10:24:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B88C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MO8zoWZh
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=7YEDbTu1dXhNJGIsuSW7wwBqBOafNEmtxq9o5XSGIkM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797070636; v=1; x=1797675436;
- b=MO8zoWZhzdDQkBRGH5wsn4BmLQrvi243alsdq4hMUAYq/zhBckwZvWEXPk/YohEkD6T9FV2k
- zp0K0sVWH2LVGvoHVSA/UNvJ29wG3+KlVbeuq6R1sfI/I7weH5+9y5x1UDEQsyW9m9S/vitfgSF
- 4G5zxviAbAINDru1NcE3tJlM=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id b2848ce290d2840b;
-	Sat, 12 Dec 2026 10:17:15 +0000
-X-Mizu-Trace-ID: b2848ce290d2840b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <e6cfd50d-d15b-4aef-b999-292e43477ac2@linux.dev>
-Date: Sat, 12 Dec 2026 18:17:06 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X8neW5LG
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1098050f8f.0
+        for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 02:24:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797071069; x=1797675869; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4hYDgYXC1exBraC7LExANjehlyT+I5zWuC/1E74QvYs=;
+        b=X8neW5LGQXDgZPQOf6s284Kz/XGDXNc8qUPLtvkepVAF6N+vJg4eSXFqWh+NzHrmAy
+         tiPbweHVj8vy4bnSe9Jl2LYQccIzGfIp3oSCi6p0fcylrCPmOIlfdC/XeCf0dsvEi3Xm
+         Gdh2TxmRy1LLnAB3ACvsnj93Cul6juJQUsR8qS/bNqOjEqxpG2Q/iMrew71bQJJEORA2
+         9UTcszHRd+C3ysz6AHnwISGkVxlxnf+bucxLbcN0+mfZ1pnyG7CURRT7hZATe+Njknpj
+         XKx3vkynj1PMWA/MbGNivfdKLbMDxhicLoZKE7QNqqqII9yUbG6r51X6rSS41elCDQHV
+         aL/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797071069; x=1797675869;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4hYDgYXC1exBraC7LExANjehlyT+I5zWuC/1E74QvYs=;
+        b=jgvRmNb0+5tNmWn/HMw+030vaGdH6uT1T6WU153oTMYfhtqdMOsoYKJVr7am8Z6AwL
+         NaxfFUFSdRhGNKsFwmdeIcUzIFlZwuIY5QRIAZkDACOPuvrt208pkf9LgYp1HsdmZ9wR
+         No10/v+tkeDgc9E+e7Q/IopFMo4FaXySR0ONzUslXGyrz0EDg8a3QH1tXVTgldDFqoPz
+         rDlWv7C1r3EXMquQphNU3TRam35M96pZ/eNPFxTYYVB3HFigqE0O86/zF2HsFod0oaFB
+         x7m/ESXjffdQIIZFWZjGAgbGH0YP/fjHQZgeKjm+J+KeTw8UIO0Imy61MemflRAY+bKH
+         CnuA==
+X-Gm-Message-State: APuU4Z9VWczBHvHt0l7GOAsylTRFFGEgqNo/RGb/mYllaHfwaKPSIl09
+	18Qvc7xwkND0tNZqVthRwj08IRzgLXrihc7jWAl94p4rZIwV4G/Q+Do4
+X-Gm-Gg: AZFdTZeGMO5CzjCp1hpHGUZh2c64akV6YW9X/JeUAQC/xbHpAGzAi18IjNolAibns5k
+	iELRDQMRMx8eXgabxFI141d5x1mJ0sAtDY3KEYc7rNSxEYK1qepIuQ4c2Gn6pr4tw3DLIlcBDzb
+	As2Eaeni34Y9Oa67oF9+dlh8CNIu6u5uhG7EpnjNZsbLHOxF75v4Bdp9pcKjIvXfPJiWOkhEgkc
+	iteXPYcprxuH76XK2si8JSgNumD33+exq8fjU2wxlXKD4KdfnCWWWuY5DNt79csU5SM6F/INat7
+	vrZNWqZkc6tv4xT7PrP5BN9z/oBTn6c2fBqWlMYcpgb9GmDEQISxllTTC9kemdu72m21T8CdQwk
+	J9mb3KSfSGA9CfJjmJwOyE+QyiSjPKL+NVBlc2tSHaDocxZ5kFxjjsQK5Bk8TYUKGowA8+C6Q65
+	ts5pEJfvrd9Gf8pfYSwhjc+qr5sdsBikiCEDGEtgbjZ/n+1AlXinuua04WzfOegUCiA9e70T75B
+	eZM5gPfKNcQd17ow/tqdu1mVMhxGHuke6fcTPhVmBKF65pbD+pnsduC9bCczyiPkGotvM/CSGNf
+	IBj2WnepysNPfLYukyqtjnlpF1Ax5jmC4U7LTZOSZaz/HwQkKjVkjL2V74yGb0eDVA==
+X-Received: by 2002:a05:600c:b90:b0:4bb:d8f0:2088 with SMTP id 5b1f17b1804b1-4bc3681ea4cmr13683105e9.4.1797071068495;
+        Sat, 12 Dec 2026 02:24:28 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7a178sm11685692f8f.22.2026.12.12.02.24.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 02:24:28 -0800 (PST)
+Date: Sat, 12 Dec 2026 10:24:22 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, "Nysal Jan K.A." <nysal@linux.ibm.com>,
+ Jeevitha Palanisamy <jeevitha@linux.ibm.com>, Samir Mulani
+ <samir@linux.ibm.com>, linux-mm@kvack.org, Madhavan Srinivasan
+ <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Nicholas
+ Piggin <npiggin@gmail.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Nathan Chancellor
+ <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, Bill
+ Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, Andrew
+ Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)"
+ <david@kernel.org>, Zi Yan <ziy@nvidia.com>, "Kiryl Shutsemau (Meta)"
+ <kas@kernel.org>, Kevin Brodsky <kevin.brodsky@arm.com>, Usama Arif
+ <usama.arif@linux.dev>
+Subject: Re: [PATCH v2 1/3] powerpc: Add support for 128-bit cmpxchg
+Message-ID: <20261212102422.3cbc31cc@pumpkin>
+In-Reply-To: <7eb47b74-a2ba-47ad-a092-6eba4c99b330@kernel.org>
+References: <20261210134202.1595683-1-nysal@linux.ibm.com>
+	<20261210134202.1595683-2-nysal@linux.ibm.com>
+	<sashiko-outbox-263549@kernel.org>
+	<7eb47b74-a2ba-47ad-a092-6eba4c99b330@kernel.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,217 +110,70 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 12/13] cpuset: use local_partition_update() to update
- local partition
-To: sashiko-reviews@lists.linux.dev
-Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
- Waiman Long <longman@redhat.com>, Guopeng Zhang <guopeng.zhang@linux.dev>,
- "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
- <cgroups@vger.kernel.org>
-References: <20261212035435.3880502-1-ridong.chen@linux.dev>
- <20261212035435.3880502-13-ridong.chen@linux.dev>
- <sashiko-outbox-265011@kernel.org>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <sashiko-outbox-265011@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
+On Sat, 12 Dec 2026 10:51:10 +0100
+"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
 
+> Le 11/12/2026 =C3=A0 14:44, sashiko-bot@kernel.org a =C3=A9crit=C2=A0:
+> >> @@ -163,12 +164,14 @@ config POWER8_CPU
+> >>   	select ARCH_HAS_FAST_MULTIPLIER
+> >>   	select PPC_64S_HASH_MMU
+> >>   	select PPC_HAS_LBARX_LHARX
+> >> +	select PPC_HAS_LQARX
+> >>  =20
+> >>   config POWER9_CPU
+> >>   	bool "POWER9"
+> >>   	depends on PPC_BOOK3S_64
+> >>   	select ARCH_HAS_FAST_MULTIPLIER
+> >>   	select PPC_HAS_LBARX_LHARX
+> >> +	select PPC_HAS_LQARX =20
+> >=20
+> > [Severity: High]
+> > Will unconditionally selecting PPC_HAS_LQARX on POWER9_CPU and
+> > POWERPC64_CPU crash Microwatt systems during boot?
+> >=20
+> > microwatt_defconfig enables POWER9_CPU, CPU_LITTLE_ENDIAN, and
+> > PPC_MICROWATT, while Microwatt lacks the quadword-load-store feature
+> > (omitted from arch/powerpc/boot/dts/microwatt.dts) and does not impleme=
+nt
+> > lqarx or stqcx. instructions. =20
+>=20
+> This is wrong.
+>=20
+> Microwatt _has_ lqarx and stqcx, see=20
+> https://github.com/OpenPOWERFoundation/microwatt/commit/4b2c23703c
 
-On 12/12/2026 12:28 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] cpuset: mid-walk hotplug revival corrupts subpartitions_cpus
->    and domains
-> - [Medium] cpuset: redundant cpumask and sibling scans in
->    cpuset_hotplug_update_tasks()
-> - [Medium] cpuset: dead cpumask walk and OOM disable in
->    cpuset_hotplug_update_tasks()
-> --
-> 
-> commit 041be5c4396ea279ce1619b10e47a37122ad362f
-> Author: Ridong Chen <chenridong@xiaomi.com>
-> 
-> cpuset: use local_partition_update() to update local partition
-> 
-> This commit replaces the partcmd_update handling of
-> update_parent_effective_cpumask() with local_partition_update() in
-> update_cpumasks_hier(), partition_cpus_change(), and
-> cpuset_hotplug_update_tasks().
-> 
->> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
->> index 543a8d696f05c..510c7dcf355f7 100644
->> --- a/kernel/cgroup/cpuset.c
->> +++ b/kernel/cgroup/cpuset.c
-> 
-> [ ... ]
-> 
->> @@ -4206,56 +4206,64 @@ static void cpuset_hotplug_update_tasks(struct cpuset *cs, struct tmpmasks *tmp)
->>   	static nodemask_t new_mems;
->>   	bool cpus_updated;
->>   	bool mems_updated;
->> -	int partcmd = -1;
->>   	struct cpuset *parent;
->> +	int old_prs;
->>
->>   	wait_attach_done_lock();
->>   	parent = parent_cs(cs);
->> +	old_prs = cs->partition_root_state;
->>   	compute_effective_cpumask(&new_cpus, cs, parent);
->>   	compute_effective_nodemask(&new_mems, cs, parent);
->>
->> -	if (!tmp || !cs->partition_root_state)
->> +	if (!tmp || !old_prs)
->>   		goto update_tasks;
->>
->> -	if (is_remote_partition(cs) && (cpumask_empty(subpartitions_cpus) ||
->> -				       (cpumask_empty(&new_cpus) &&
->> -					partition_is_populated(cs, NULL)))) {
->> -		partition_disable(cs, -cs->partition_root_state, PERR_HOTPLUG,
->> -				  tmp);
->> -		compute_effective_cpumask(&new_cpus, cs, parent);
->> +	if (is_remote_partition(cs)) {
->> +		if (cpumask_empty(subpartitions_cpus) ||
->> +		    (cpumask_empty(&new_cpus) &&
->> +		     partition_is_populated(cs, NULL))) {
->> +			partition_disable(cs, -old_prs, PERR_HOTPLUG, tmp);
->> +			update_partition_sd_lb(cs, old_prs);
->> +			compute_effective_cpumask(&new_cpus, cs, parent);
->> +		}
->> +		goto update_tasks;
->>   	}
->>
->>   	/*
->> -	 * Force the partition to become invalid if either one of
->> -	 * the following conditions hold:
->> -	 * 1) empty effective cpus but not valid empty partition.
->> -	 * 2) parent is invalid or doesn't grant any cpus to child
->> -	 *    partitions.
->> -	 * 3) subpartitions_cpus is empty.
->> -	 */
->> -	if (is_local_partition(cs) &&
->> -	    (!is_partition_valid(parent) ||
->> -	     tasks_nocpu_error(parent, cs, &new_cpus) ||
->> -	     cpumask_empty(subpartitions_cpus)))
->> -		partcmd = partcmd_invalidate;
->> -	/*
->> -	 * On the other hand, an invalid partition root may be transitioned
->> -	 * back to a regular one if its effective xcpus has an active CPU.
->> +	 * subpartitions_cpus is cleared when top_cpuset runs out of CPUs.
->> +	 * Nested partitions are left to local_partition_update().
->>   	 */
->> -	else if (is_partition_valid(parent) && is_partition_invalid(cs) &&
->> -		 cpumask_intersects(cs->effective_xcpus, cpu_active_mask))
->> -		partcmd = partcmd_update;
->> -
->> -	if (partcmd >= 0) {
->> -		update_parent_effective_cpumask(cs, partcmd, NULL, tmp);
->> -		if (is_partition_valid(cs) || (partcmd == partcmd_invalidate)) {
->> -			compute_effective_cpumask(&new_cpus, cs, parent);
->> -			cpuset_force_rebuild();
->> -		}
->> +	if (is_local_partition(cs) && parent == &top_cpuset &&
->> +	    cpumask_empty(subpartitions_cpus)) {
->> +		partition_disable(cs, -old_prs, PERR_HOTPLUG, tmp);
->> +		update_partition_sd_lb(cs, old_prs);
->> +	} else if (is_partition_valid(cs) || is_partition_valid(parent)) {
->> +		compute_excpus(cs, tmp->new_cpus);
->> +		/* Only try to revive an invalid partition with an active CPU */
->> +		if (is_partition_valid(cs) ||
->> +		    cpumask_intersects(tmp->new_cpus, cpu_active_mask))
->> +			local_partition_update(cs, NULL, tmp->new_cpus, tmp);
->>   	}
-> 
-> [Severity: High]
-> Can reviving an invalid sibling mid-walk repopulate subpartitions_cpus and
-> leave later partitions enabled with overlapping sched domains?
-> 
-> When hot-unplug leaves top_cpuset with no active CPUs outside
-> subpartitions_cpus, cpuset_handle_hotplug() clears subpartitions_cpus and
-> relies on it staying empty during the descendant walk to disable all
-> top-level local and remote partitions.
-> 
-> Disabling a valid top-level local partition P1 without exclusive_cpus now
-> clears P1->effective_xcpus.  An overlapping invalid sibling P2 visited next
-> then enters the else-if branch and revives via local_partition_update() ->
-> partition_enable(), repopulating subpartitions_cpus mid-walk.
-> 
-> Later valid partitions then see cpumask_empty(subpartitions_cpus) as false:
-> remote partitions skip partition_disable(), and local partitions return
-> early from partition_update() with unchanged effective_xcpus, leaving their
-> CPUs in top_cpuset.effective_cpus.
-> 
-> This triggers WARN_ON_ONCE(cpumask_intersects(seen, cpus)) in
-> generate_sched_domains().  Passing a boolean flag from
-> cpuset_handle_hotplug() indicating that subpartitions_cpus was cleared
-> avoids testing the mutable mask mid-walk.
-> 
+That (effectively) splits the opcode into two u-ops that get executed
+separately.
+I think that means that there are two separate 64bit bus operations
+done for the two halves.
+So neither lq nor stq are likely to be atomic w.r.t other cpu (etc).
+lqarx and stqrx can still be ok; a torn read might be problematic, and the
+first store would have to check the flag without clearing it.
 
-Thanks, this is a real issue. A partition revived in the walk may put its
-CPUs back to subpartitions_cpus, so the partitions visited later are not
-invalidated.
+OTOH if the cpu are never SMP it may not matter.
+(That may be true if the VHDL/verilog is intended for a low-spec cpu
+embedded in an fpga.)
 
-As Waiman suggested in v8, I'll add a flag that is set when
-subpartitions_cpus is cleared in cpuset_handle_hotplug() and reset after
-the walk, and check it instead of an empty subpartitions_cpus. While it
-is set, all the partitions are disabled and none is revived. The flag is
-also used in the WARN() of partition_disable(). Will fix it in v10.
+I didn't look at any release schedule - there might be implementations
+based on the 'code' before the above commit.
 
+David
 
-> [Severity: Medium]
-> Can calling local_partition_update() on every hotplug event disable a
-> healthy isolated partition on an allocation failure?
-> 
-> Because cpuset_handle_hotplug() walks descendants on both CPU and memory
-> hotplug whenever subpartitions_cpus is non-empty, every valid isolated
-> local partition under a root parent now calls local_partition_update() ->
-> validate_partition() -> prstate_housekeeping_conflict().
-> 
-> Under nohz_full with CONFIG_CPUMASK_OFFSTACK=y, a GFP_KERNEL failure in
-> alloc_cpumask_var(&full_hk_cpus, GFP_KERNEL) returns PERR_HKEEPING and
-> causes local_partition_update() to disable the healthy partition.
-> 
-> Separately, the earlier compute_effective_cpumask(&new_cpus, cs, parent)
-> result is dead for local partitions, yet compute_partition_effective_cpumask()
-> can still invalidate a child in place with PERR_NOCPUS before cs itself is
-> checked for disablement.
-> 
-
-The revalidation is intended, so that a local partition is checked with
-the same rules on all paths. An allocation failure in
-prstate_housekeeping_conflict() is reported as PERR_HKEEPING as before.
-The unused compute_effective_cpumask() at the entry will be dropped in
-v10.
-
->>
->> +	compute_effective_cpumask(&new_cpus, cs, parent);
-> 
-> [Severity: Medium]
-> Should the first compute_effective_cpumask(&new_cpus, cs, parent) be skipped
-> for local partitions to avoid redundant tree walks during hotplug?
-> 
-> On the local partition path, new_cpus from the entry call is never read
-> before this second call overwrites it.  For every valid local partition
-> under a valid parent, this runs compute_partition_effective_cpumask() twice
-> and compute_excpus() three times under cpu_hotplug_lock.
-> 
-> In addition, invalid local partitions without exclusive_cpus now call
-> compute_excpus() unconditionally before checking cpu_active_mask, scanning
-> all siblings in rm_siblings_excl_cpus() on every CPU or memory hotplug even
-> when their configured CPUs stay offline.
-> 
-> Computing new_cpus only on the non-partition and remote-partition paths
-> before this point, and checking cpumask_intersects(user_xcpus(cs),
-> cpu_active_mask) before compute_excpus() for invalid partitions, avoids the
-> extra traversals.
-> 
-
-Agreed, v10 will compute new_cpus only once. The active CPU check will
-also be dropped, as an invalid partition will be revived with the same
-checks as a new one.
-
--- 
-Best regards
-Ridong
+>=20
+> Christophe
+>=20
+> >=20
+> > With system_has_cmpxchg128() hardcoded to 1, kmem_cache_open() sets
+> > __CMPXCHG_DOUBLE and SLUB executes lqarx via arch_cmpxchg128() during
+> > boot, triggering an unrecoverable kernel-mode Program Check exception
+> > because emulate_instruction() rejects kernel-mode traps.
+> >=20
+> > Checking a runtime CPU_FTR bit populated from quadword-load-store in
+> > dt_cpu_ftrs.c and POWER8+ cpu_specs in system_has_cmpxchg128(), or
+> > excluding PPC_MICROWATT from PPC_HAS_LQARX, would avoid this regression.
+> >  =20
+>=20
 
