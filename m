@@ -1,91 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.167
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797094931;
-	b=F9PwY0nHOYj7oZkXwiGG1yqh7EBP91v5x30z94Jv/RkmG2EgrQn58gV0kxXO7ZO4+hA1
-	 VeWzwu6V/aiD8KA66J3sIYCp/oTUH+neXXSjblUc8nsF9TAbes1dCwHmLoCKR3fVg0cNp
-	 +PT4rnuCuks2mHVrxTvtTfBbpCKJ/sN2OnNS/3bwq3IovRp6jiCEQXSrTI3INjASTT8QG
-	 7YwzDgmUl7tA4kVCjgpA+tfJ5PfP/C+aLYhfYa8xhEtvqSsycU6VNlRHNCjAy0Tnahpo2
-	 ok+gHQzZNPiEKU6coDGivfJ03XetvrQ9kTGhIbX3ypSZV430rKoG4Td4teRNNa8yKZQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797094931;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797096251;
+	b=RsJSNWYN+TLMGlHM42eBobxTwLNzxg/pHBsg7S3gkIm5CrFpzHye00hZz9tWtqSsDn/2
+	 nXVE3eaD5/KdayEcyq05/IpR9kPlaiQbX89hm1S37Q+gC3rPndBvlgRqA0gqcA2YaNVDr
+	 etB8yH0lptoO4jeLXQ6YwYhZC+F7KOzXPpz6NotM548FsdYI77k0BD7wwJ2tfvEomNWog
+	 QRBtQntYFkzvdeH514nGdoDmmi6IY6Y7A4L+D0/SudNZnaC0a+qQ1sDpu7dAKnedYA7Or
+	 uIyoBV0V2vXL6jXSw/gnraez76yZSBbUzprZT1LOUHrr04z5qtcZ4bV3wSYACRzmk6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797096251;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=M3bjJFXcKVYSEapSN99Vl3RX2LtBSUA/jGQ6VYNvY4I=;
-	b=A1EC8IfmyiTDBqa49/4WJ6FpVZrbErN1A2AAKtOLoA+ZTQniUkRxiL+mNC9K5eCCdEVz
-	 cg9Gyn3jO1ZmFtEtXp7QmD0psduBqUx2GiG8xGXApVZ7aoj3UftgssyxtDUylISmMD6C+
-	 RunvKa7g6yYMO9/HRMlyZ+YgWgAPRkxqvog+yqSLngrN+ZfKGkux58tjGTebzDk4zvNgl
-	 fbnEM8E3W1HuRo1Tu0FTvFTSZWAa+tNL9zJDWPOTJ7Q48w17mr+QBpwXmuGyzxP0m6DKU
-	 IWpH0FBkdyIFS18rL4uRgsDxXY0NtkCGSZFMxypXzYih52UfIQNQBi5l0kScB6UJQxg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hartkopp.net;
-	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=BZtoDQyG;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="2scls/p3";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.167
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [81.169.146.167])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=/VMK/pCbI6T8aCMEnDNNQRGxfQjzNCYfdefSxwaP/PY=;
+	b=ATlxsxDSmgKfNyMoJbksOP5H9Zf7t+90wh3aqQ6SYzFERQs3FmQJoLAwWXejxY4PhX6x
+	 mBrvK6r6e2Jd9F6WBAWhh/Jhc9O8esqecrpZnQnqZ3W6Zh+NJEY2CePwJdqBqwz7g10jH
+	 hgLFW12ELHHMK7IVeyWmEDNDxUHeGIEdhH+E1K0irBH13FdHlTKel6IoX2kUXaic5m2uv
+	 kByaeLglx1R/YL4gwZaq0faGpCgxn4BXvgECqVIN3QO/bv93+hhW7OL4PF7O49iW4NBfr
+	 RkSBOFhn73kYkyZ0jlh/hX9ldiVgcxNQ/XZM6/aL4oXshFcX6hgkxlhbTLOmex5TfIA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=rtUFrlUx;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D2BE606A31A
-	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 17:02:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D2BE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6371E606A31D
+	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 17:24:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6371E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=BZtoDQyG;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=2scls/p3
-ARC-Seal: i=1; a=rsa-sha256; t=1797094900; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=m7j6M8u3zkAt2yEuDgUj05A5tw1AwJhyGnlsLTuN65KfQkc3g7JlU/5doR7O5ywYG4
-    3P9ABrC2hK/wBdBkm8MGv8RvqnU57g6Ffi7aQIp0+pQ4zZUGT2qvhQULdtTtxOc0o8Dh
-    XcQYJGhYebXm9wDlnhGkj75kQ/11FH0k2N/8Q4pBQahRD6WiE8ufzdgSAewh1p9zkBfm
-    X/BVCj3tTrT1fbjAe+6ngdmOeRBGbsUrwlzEAhJcSDr06p7JWSFXelIGYsqyukhSDJEs
-    9LjrZtv69kKHnmvdpjoU3hQ9VU6ZVtfyEdTnsfjM+sbvpN0Wmvpcw2U3XDPlfmjvClvj
-    bdNg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797094900;
-    s=strato-dkim-0002; d=strato.com;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=M3bjJFXcKVYSEapSN99Vl3RX2LtBSUA/jGQ6VYNvY4I=;
-    b=erVCFEffbX7W0eUIfSV/OUzXDiBfHlTdVuJKPkCJhGyTRtuO2Q5po+NQK2wbBHhoYu
-    3nnGcRlw94JN45mvuqrnj7UHKDx9L+whVPenDYHpXaYh2To8OdiopRIXQ5sPAUDtt260
-    +uYx15cN81iZby/LH7U+m54YZc6YoxnWz8HAzPknxVi0sg+Zh9OQnJDUKmdBn50C9Tju
-    C46cUCduEd+Wf4vA/7OPDEepEN/a8YLPEPiGesC7i9JIR5Nr4+pv2UQlHSdlNnOd+LGs
-    hTz+A9nlyDlhAffhcWeEdTZ6VESEsEhtV4ukDB8KZptP/HfXY9TxUIpYRxaOK4q+Vnjo
-    PmZg==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797094900;
-    s=strato-dkim-0002; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=M3bjJFXcKVYSEapSN99Vl3RX2LtBSUA/jGQ6VYNvY4I=;
-    b=BZtoDQyGlGV3R8Wi1yVIrOZA13bhkwe5sadGe61ze/ib5dirRgyQxtGh48SGcowWGb
-    rFAPMKDfQzxnRFwd5RyjpfFtdLMcurBi+tp7TYQIEDDEnM4ppsOjLDwm8Vs6gNadagyy
-    7qbCzxD69YHaBTsmzF4dzXINyRX+1nPCI4U97fiXUtrniQjROD8VGCOOjievrk8CqrT4
-    WUNwXWI8UMfXiSoIHSg2lycyJDiLKYeyezbZxKLgIGRRi6QdI4/hsCZt8RRVVYzjYtG+
-    EnUz1QenRAy35OndQ/qePvdyQEJ2qx8k3J5YPC3Lm14JtgebEAwLruBP+tnGqNIS9yYf
-    BJDQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797094900;
-    s=strato-dkim-0003; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=M3bjJFXcKVYSEapSN99Vl3RX2LtBSUA/jGQ6VYNvY4I=;
-    b=2scls/p341QaMZRfsBuieO/Lqbm8vbhjam7S+SBz35nlqnCWMEpwh0Cg8cXq/XSmJS
-    rEvfDDp6Nt7Rvs1dq5DQ==
-X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
-Received: from [IPV6:2a00:6020:4a38:6810::989]
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Kfdf2a2BCH1dO84
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Sat, 12 Dec 2026 18:01:39 +0100 (CET)
-Message-ID: <a0c50ecf-0b0d-49f8-9e0d-715f32f72a67@hartkopp.net>
-Date: Sat, 12 Dec 2026 18:01:33 +0100
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=rtUFrlUx
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id cMhnxdPvY4vCDcQpOxpxYu; Sat, 12 Dec 2026 17:24:10 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cQpNxiTNxDPUgcQpOx8FdB; Sat, 12 Dec 2026 17:24:10 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b1d833a
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=UqCG9HQmAAAA:8 a=13S_p6_lEBV_Y99yAqgA:9 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=/VMK/pCbI6T8aCMEnDNNQRGxfQjzNCYfdefSxwaP/PY=; b=rtUFrlUxQchO
+	Bl7eTjb/SMqfiRh69mkPIoikCE5RoPpwTA7J4WQaIVAxIKvSYLWUCCvHp008xIWsel3zxlvSwekdc
+	UdIGeK+WDr0fJItUlvD+8bXkbki2yiM3kRr8poESmf1JksUrrvzRGQfETnprqKQ2K4opRiiXsqxtG
+	ydFzeZ+0tCOiUjXR1gHuMsURauT8n0gNWepqtpJcdTqF2SKdifwrC7mTRlr6apMQa+QsurK5oqUFe
+	9GoZxutUF/YnIiDLV9PacTNITsqvYjB6HpxNZqgxokC3AjDBR53YOILvUXz7NzwAIe4OLPenVowql
+	uoot3B8w+ou+CdmrMrUbFA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:56082)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcQpN-00000001HUk-2ejI;
+	Sat, 12 Dec 2026 22:54:09 +0530
+Message-ID: <2a4eff64-01b5-4291-8434-32a94f07386a@roeck-us.net>
+Date: Sat, 12 Dec 2026 09:24:08 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -96,147 +77,150 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [can-next] can: bcm: add TX_TIMER_FORWARD for phase stable cyclic
- transmissions
-To: sashiko-reviews@lists.linux.dev, linux-can@vger.kernel.org
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
- Vincent Mailhol <mailhol@kernel.org>,
- Oleksij Rempel <o.rempel@pengutronix.de>
-References: <20261212162836.115647-1-socketcan@hartkopp.net>
- <sashiko-outbox-265787@kernel.org>
+Subject: Re: [PATCH v4] hwmon: Add Razer PWM PC Fan Controller driver
+To: sashiko-reviews@lists.linux.dev,
+ Victor Chernyakin <chernyakin.victor.j@outlook.com>
+Cc: linux-hwmon@vger.kernel.org
+References: <MW2PR12MB25233A60C1A04F42E3663EF7A5532@MW2PR12MB2523.namprd12.prod.outlook.com>
+ <sashiko-outbox-264680@kernel.org>
 Content-Language: en-US
-From: Oliver Hartkopp <socketcan@hartkopp.net>
-In-Reply-To: <sashiko-outbox-265787@kernel.org>
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-264680@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcQpN-00000001HUk-2ejI
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:56082
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 39
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfFasqYw9OmqeOgbfpmrfH9lq08HXQfioqTmxsonxZd48ry2mc3P7R7kjWvTd+k0lLDwU/QPQgMTpjKljEGge0G0BBw200mZK0Ez0OczcqFl/1KrRWvHm
+ qlYu2ZljQ97tymMaO1BotDnUA+E+GY2s0dvml4i76X/iaF8F/PKCUT3LGW4uQVA+7V7C+/bL9xzdSO6OHcUsgrF81akattAUShP7D4UVCAx2Xnf9rnuiZ3MN
 
-
-
-On 12.12.26 17:38, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] can: bcm: split-lock TOCTOU on TX_TIMER_FORWARD in
->    bcm_tx_timeout_handler()
-> - [Low] can: bcm: unlocked plain read of op->flags in bcm_proc_show()
+On 12/11/26 14:32, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] hwmon: missing hwmon_lock() serialization in
+>    razer_pwm_resume()
 > --
 > 
-> commit 0a85ae9ae92f638920ffd4dd9619da9ad6e70caf
-> Author: Oliver Hartkopp <socketcan@hartkopp.net>
+> commit 764848e2ced8c6e2c842d2f9cdfbfc893ae1c797
+> Author: Victor Chernyakin <chernyakin.victor.j@outlook.com>
 > 
-> can: bcm: add TX_TIMER_FORWARD for phase stable cyclic transmissions
+> hwmon: Add Razer PWM PC Fan Controller driver
 > 
-> This commit adds the TX_TIMER_FORWARD flag for BCM TX_SETUP to advance
-> the cyclic transmission timer with hrtimer_forward_now() from the
-> previous expiry instead of the current time, and marks such operations
-> with "fwd" in /proc/net/can-bcm/.
+> This commit adds a HID-based hwmon driver for the Razer PWM PC Fan
+> Controller, exposing fan RPM readings and PWM duty cycle controls over
+> sysfs along with firmware version and serial number attributes in debugfs.
 > 
->> diff --git a/net/can/bcm.c b/net/can/bcm.c
->> index f3d93a203071d..b0a9ad891961d 100644
->> --- a/net/can/bcm.c
->> +++ b/net/can/bcm.c
->> @@ -290,6 +290,9 @@ static int bcm_proc_show(struct seq_file *m, void *v)
->>   			seq_printf(m, "t2=%lld ",
->>   				   (long long)ktime_to_us(op->kt_ival2));
->>   
->> +		if (op->flags & TX_TIMER_FORWARD)
->> +			seq_puts(m, "fwd ");
->> +
->>   		seq_printf(m, "# sent %ld\n",
->>   			   atomic_long_read(&op->frames_abs));
->>   	}
+>> diff --git a/drivers/hwmon/razer_pwm_pc_fan_controller.c b/drivers/hwmon/razer_pwm_pc_fan_controller.c
+>> new file mode 100644
+>> index 0000000000000..df74b18b1ca40
+>> --- /dev/null
+>> +++ b/drivers/hwmon/razer_pwm_pc_fan_controller.c
 > 
-> [Severity: Low]
-> Is this unlocked plain read of op->flags a data race with bcm_tx_setup()?
-> 
-> bcm_proc_show() walks bo->tx_ops under rcu_read_lock() without holding
-> bo->conf_lock or op->bcm_tx_lock, while a concurrent runtime TX_SETUP
-> writes op->flags directly in bcm_tx_setup().  Because TX_TIMER_FORWARD can
-> be toggled on an active tx_op, a concurrent procfs read triggers a KCSAN
-> data race warning.  Using READ_ONCE()/WRITE_ONCE() on op->flags would
-> prevent it.
-> 
-
-Correct. Added READ_ONCE()/WRITE_ONCE() on op->flags in v2.
-
 > [ ... ]
 > 
->> @@ -507,7 +513,8 @@ static enum hrtimer_restart bcm_tx_timeout_handler(struct hrtimer *hrtimer)
->>   {
->>   	struct bcm_op *op = container_of(hrtimer, struct bcm_op, timer);
->>   	struct bcm_msg_head msg_head;
->> -	bool tx_ival1, tx_ival2;
->> +	bool tx_ival1, tx_ival2, forward;
->> +	ktime_t ival;
->>   
->>   	/* snapshot kt_ival1/kt_ival2/count under lock to avoid torn
->>   	 * ktime_t reads racing with concurrent bcm_tx_setup() updates
->> @@ -515,6 +522,7 @@ static enum hrtimer_restart bcm_tx_timeout_handler(struct hrtimer *hrtimer)
->>   	spin_lock_bh(&op->bcm_tx_lock);
->>   	tx_ival1 = op->kt_ival1 && (op->count > 0);
->>   	tx_ival2 = !!op->kt_ival2;
->> +	forward = op->flags & TX_TIMER_FORWARD;
->>   	spin_unlock_bh(&op->bcm_tx_lock);
->>   
->>   	if (tx_ival1) {
->> @@ -551,8 +559,19 @@ static enum hrtimer_restart bcm_tx_timeout_handler(struct hrtimer *hrtimer)
->>   		bcm_can_tx(op, NULL);
->>   	}
->>   
->> -	return bcm_tx_set_expiry(op, &op->timer) ?
->> -		HRTIMER_RESTART : HRTIMER_NORESTART;
->> +	if (!bcm_tx_get_ival(op, &ival))
->> +		return HRTIMER_NORESTART;
+>> +static int razer_pwm_resume(struct hid_device *hdev)
+>> +{
+>> +	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
 >> +
->> +	/* TX_TIMER_FORWARD: next expiry from the previous expiry (no drift by
->> +	 * callback latency), missed periods are skipped, not sent as a burst.
->> +	 * Default: next expiry relative to the current time.
->> +	 */
->> +	if (forward)
->> +		hrtimer_forward_now(hrtimer, ival);
->> +	else
->> +		hrtimer_set_expires(hrtimer, ktime_add(ktime_get(), ival));
+>> +	for (int channel = 0; channel < RAZER_PWM_CHANNEL_COUNT; channel++) {
+>> +		if (d->fan_type[channel] == RAZER_PWM_FAN_TYPE_4WIRE)
+>> +			(void)razer_pwm_set_pwm(d, channel, d->cached_pwm[channel]);
+>> +	}
 >> +
->> +	return HRTIMER_RESTART;
->>   }
+>> +	return 0;
+>> +}
 > 
-> [Severity: Low]
-> Can forward go stale between the first lock acquisition and
-> bcm_tx_get_ival()?
+> [Severity: Medium]
+> Can razer_pwm_resume() race with hwmon sysfs callbacks on d->report and
+> d->current_sequence_number?
 > 
-> A runtime TX_SETUP with SETTIMER and a non-zero interval (without
-> STARTTIMER) updates op->flags and the intervals without cancelling
-> op->timer, so it can interleave while bcm_can_tx() runs:
+> hwmon_attr_show() and hwmon_attr_store() serialize sysfs callbacks under
+> hwdev->lock, but razer_pwm_resume() calls razer_pwm_set_pwm() without
+> acquiring hwmon_lock(d->hwmon_dev).  When CONFIG_SUSPEND_FREEZER is
+> disabled, userspace tasks remain unfrozen during dpm_resume_end(), so a
+> fan[1-8]_input read can run concurrently with resume:
 > 
-> CPU0 (<softirq>)                    CPU1
-> bcm_tx_timeout_handler()
->    spin_lock_bh(&op->bcm_tx_lock)
->    forward = op->flags & ...
->    spin_unlock_bh(&op->bcm_tx_lock)
->    bcm_can_tx(op, NULL)
->                                      bcm_tx_setup()
->                                        spin_lock_bh(&op->bcm_tx_lock)
->                                        op->flags = msg_head->flags
->                                        spin_unlock_bh(&op->bcm_tx_lock)
->                                        ...
->                                        spin_lock_bh(&op->bcm_tx_lock)
->                                        op->kt_ival2 = ...
->                                        spin_unlock_bh(&op->bcm_tx_lock)
->    bcm_tx_get_ival(op, &ival)
->    if (forward)                      <-- uses stale TX_TIMER_FORWARD
+> CPU0 (resume)                     CPU1 (sysfs read)
+> razer_pwm_resume()
+>    razer_pwm_set_pwm()
+>      razer_pwm_send_report()
+>        hid_hw_raw_request(...)
+>                                    hwmon_attr_show()
+>                                      mutex_lock(&hwdev->lock)
+>                                      razer_pwm_hwmon_read()
+>                                        d->report = ...  <-- DMA buffer race
+>                                        razer_pwm_send_report()
 > 
-> This pairs the new interval with the old TX_TIMER_FORWARD setting for one
-> period, either violating the default one-interval gap after transmission
-> when clearing the flag or introducing a one-time phase shift when enabling
-> it.  Reading forward under the same op->bcm_tx_lock acquisition in
-> bcm_tx_get_ival() would avoid the mismatch.
+> Because hid_hw_raw_request() passes &d->report directly to usb_control_msg()
+> without copying, concurrent writes mutate a buffer actively DMA-mapped by
+> the USB host controller, causing DMA data corruption or interleaved control
+> transfers with sequence-number mismatches and spurious -ETIMEDOUT errors.
+> 
+> Factoring out an unlocked helper for razer_pwm_probe() (which runs before
+> d->hwmon_dev is registered) and taking guard(hwmon_lock)(d->hwmon_dev) in
+> razer_pwm_resume() would serialize these accesses.
 > 
 
-Right. v2 follows exactly this suggestion.
+Sashiko has a point. Please fix.
 
-https://lore.kernel.org/linux-can/20261212165633.74382-1-socketcan@hartkopp.net/
-
-pw-bot: cr
-
-Best regards,
-Oliver
+Thanks,
+Guenter
 
