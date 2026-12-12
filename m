@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797049572;
-	b=l9QwlUF6O7Z8hpiwFKRCWUowMWiBHL3skJ1KHtrujmYOXW1x3TRe2/vK+IW2uTt82nC4
-	 MniL8PWFg24vcau74piwfevD1EpIC40KM2LtNSU9hWCRzt0xqNX7ZInQgkhf1MOUKd6+F
-	 ryB8XPfNKzqiehxREzgYgSMiArLnt/UlfMH8njWdU/Zoze7g3HglltcFZLYq3CezY39W9
-	 kEhV8znobfllOHMKr0SzBnHEZ4J9LtMMW8OuQJLKooLfuqUZP/PdYPsm8GBuCOEdPNltV
-	 MJf6upJ0KitXrakRu/0ohsmDmljqZ9YXhsbtWmiJQWoQmaV8qXfm+cSoLYr3o9W3AwA==
+	t=1797049878;
+	b=i/sWRJj76AUs0CCZq2/3N9VBv84etcT3jMSrlTVepjv7nCWsfcpZTKXCJQrXhXJLN/C7
+	 qjkPWgW3PEP9X24Da/tMEtwCa24OGhq7CtGsWpWaKXTCl9NFeBQTiPJ30AHbzDqml/sCf
+	 KR6Fw+lFOSvlsVq0X8cPB0llSKLqVlx/CseoFG7KK9pulu7G8yCL2GLDBqTOrWwIroH7O
+	 P52f9FwMdveMDEZuF1Gsw7UMkNJyk437JKnBvEgSaTH/Fb0ERP/yR8SnxKOHp/Atz1Psi
+	 kA216JBgK5Usgy6vC0M53Ohe8m7rwhPIRmPGomB7wiwWepy1FFfya4j6BSkSeXEnRUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797049878;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Tj5lyCrmwFZnrFunHkzV8F1ZIdfhPBQ4/5XY3wdmKJw=;
-	b=PJzkpl1hmvUNRDj1Um3iGUhcaaMmK2UHsUxHFITxAEhrbIggAtK6PljRJW9OPbGEJvY0
-	 feBBVN3bf/IQ+YMMQ2yTJDekizg+P+Gen3ybMfSKiZ7hu+3XGihNnJoXvEDxcMomOhjii
-	 hPzcAdF4mjnlryVAddy0A+yzsIs1oLcP9IG3J7TjIoNh2t6Dt+NF5YRlCAmKLXNxHEVzs
-	 0MUpPsO38eE6NlNdnwF7pD0PxkmPOvtELuEJ4YVRPSzGaGqWRlSX4eE9NC0/NazsA1qMY
-	 Ut3Q/SkVwAzSnoBnqcuBeVnSSxwTdAW7JtyvxqHPLRKlTc+WGaG6PMvHEnMJfQMFp6w==
+	bh=/QC8/yQwYqNEyI1vpOWnPFdcfS5mtKSb8bGyCAW4CZg=;
+	b=QGChLvS9AoVp6C3cURcgG4NmwjpSwdWSS87n5CLV75tKIoMiAVVjdZ/t9ok4PaqFLYeH
+	 hyRNdzlluTqzk9DrHdRXOMESau50FZtzR5Gp7Ss37iBWsAZ2Ln4Qgc0pTi0KyekOrgJKg
+	 eVlBd+UkILFtAFPTQr2xLvu9qPWj9H3MtbBZS12F21IHsv4f4vJax08kBE9YsavzZMjXQ
+	 ++WSdX6qsHeCYh1uQqWYmsaqdRx9OfK5IcF6mfOhnp/Jp3/KfNtfGfQJZ/nTMIZSoqAS6
+	 L88E3rfNn1tIL5SF1btPGSmeD0IzFmgVUteYDUbcLU5v4RjZUXS3aCKXG5HKQr/pr3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o25W7sq7;
-	arc=none smtp.remote-ip=95.215.58.76
-Received: from mta1.migadu.com (out-76.mta1.migadu.com [95.215.58.76])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rja3wnyV;
+	arc=none smtp.remote-ip=91.218.175.225
+Received: from mta0.migadu.com (out-225.mta0.migadu.com [91.218.175.225])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B795B606A31D
-	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 04:26:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B795B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDD5606A31A
+	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 04:31:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EDD5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o25W7sq7
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rja3wnyV
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=ZbfrLDG/kITzIkRcAlTkObMWXosXxUr8sqzRWDfNkFo=;
+DKIM-Signature: a=rsa-sha256; bh=wDphdW3UI0GJDmC3+/p4q0CX8QPzWDJKQXtfLHwGahA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797049568; v=1; x=1797654368;
- b=o25W7sq77jB7sv8vJvKo0/P/4MSThRYT5zo7bjmOuKRM/2vCKgMx+tmQR2vWvKa+NSJOtZP2
- Qk+5eRfBQXfkOyhmxP61enYHGef3tB35a6e1kSGUkfdt4ZIZBUtplTsjqaMg88S+aOu2i7UsV+f
- dTwFqrQMMAxVo7HMYGFiS8Qg=
+ t=1797049875; v=1; x=1797654675;
+ b=rja3wnyVYc5hX7cZeAzUpX2YU8yaZIdfOwLCegEKNrRWl1nlzvdzT6aCUYk/7QZ27sZP6N/9
+ AUCt9rCzHbXvd3eZyM6CiwNDMCEQQHXJ/8Sw/dLUtaftxaSQkIJJQ0bnHjdEAY+6xMuxroJhUW5
+ b3746UvXOP95f6VoeN3+K2BU=
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 712f5b664aa3df96;
-	Sat, 12 Dec 2026 04:26:07 +0000
-X-Mizu-Trace-ID: 712f5b664aa3df96
+Received: by smtp.migadu.com with ESMTPS id 0e991ddb56b9f798;
+	Sat, 12 Dec 2026 04:31:11 +0000
+X-Mizu-Trace-ID: 0e991ddb56b9f798
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <a0f7172f-383e-4fcb-b8c3-090b86d70240@linux.dev>
-Date: Sat, 12 Dec 2026 12:26:00 +0800
+Message-ID: <129a7afb-d768-4208-829e-3bcbead886d5@linux.dev>
+Date: Sat, 12 Dec 2026 12:31:07 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,146 +59,149 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 02/13] cpuset: introduce partition_disable()
+Subject: Re: [PATCH v9 05/13] cpuset: use partition_disable() for remote
+ partition disablement
 To: sashiko-reviews@lists.linux.dev
 Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
  Waiman Long <longman@redhat.com>, Guopeng Zhang <guopeng.zhang@linux.dev>,
  "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
  <cgroups@vger.kernel.org>
 References: <20261212035435.3880502-1-ridong.chen@linux.dev>
- <20261212035435.3880502-3-ridong.chen@linux.dev>
- <sashiko-outbox-264995@kernel.org>
+ <20261212035435.3880502-6-ridong.chen@linux.dev>
+ <sashiko-outbox-264989@kernel.org>
 From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <sashiko-outbox-264995@kernel.org>
+In-Reply-To: <sashiko-outbox-264989@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-
-
-On 12/12/2026 12:14 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] cpuset: partition_disable() transiently exposes clobbered
->    prs_err
-> --
-> 
-> commit 615155e38b1d9b61997bef178b18991270144986
-> Author: Ridong Chen <chenridong@xiaomi.com>
-> 
-> cpuset: introduce partition_disable()
-> 
-> This commit introduces partition_disable() to consolidate updating
-> remote_partition, effective_xcpus, partition_root_state, and prs_err when
-> disabling a partition, returning its CPUs to the parent and propagating the
-> change down the hierarchy.
-> 
->> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
->> index 55d797d8977bf..cee437506e5c4 100644
->> --- a/kernel/cgroup/cpuset.c
->> +++ b/kernel/cgroup/cpuset.c
->> @@ -1783,6 +1783,71 @@ static void __maybe_unused partition_enable(struct cpuset *cs, struct cpuset *pa
-> 
-> [ ... ]
-> 
->> +static void __maybe_unused partition_disable(struct cpuset *cs, int new_prs,
->> +					     enum prs_errcode prs_err,
->> +					     struct tmpmasks *tmp)
->> +{
->> +	struct cpuset *parent = is_remote_partition(cs) ? NULL : parent_cs(cs);
-> 
-> [ ... ]
-> 
->> +	spin_lock_irq(&callback_lock);
->> +	cs->remote_partition = false;
->> +	/* Only give back the CPUs granted by a valid parent, it may have shrunk */
->> +	if (is_partition_valid(cs) && (!parent || is_partition_valid(parent))) {
->> +		if (parent)
->> +			cpumask_and(cs->effective_xcpus, cs->effective_xcpus,
->> +				    parent->effective_xcpus);
->> +		parent_changed = !cpumask_empty(cs->effective_xcpus);
->> +		partition_xcpus_del(old_prs, parent, cs->effective_xcpus);
->> +	}
->> +	/*
->> +	 * effective_xcpus may need to be changed. Skip it if exclusive_cpus is
->> +	 * empty, as reset_partition_data() clears it below.
->> +	 */
->> +	if (!cpumask_empty(cs->exclusive_cpus))
->> +		compute_excpus(cs, cs->effective_xcpus);
->> +	partition_state_update(cs, new_prs, prs_err);
->> +	spin_unlock_irq(&callback_lock);
->> +	/* Only a valid partition has a sched domain to remove */
->> +	if (old_prs > 0)
->> +		cpuset_force_rebuild();
->> +
->> +	/* Propagate changes in the parent's effective_cpus down the hierarchy */
->> +	if (parent_changed) {
->> +		if (!parent)
->> +			parent = &top_cpuset;
->> +		cpuset_update_tasks_cpumask(parent, tmp->new_cpus);
->> +		update_sibling_cpumasks(parent, cs, tmp);
->> +		/* The walk from top_cpuset may reach a remote cs and reset prs_err */
->> +		WRITE_ONCE(cs->prs_err, prs_err);
->> +	}
->> +	notify_partition_change(cs, old_prs);
->> +}
-> 
-> [Severity: Low]
-> Can concurrent readers of cpuset.cpus.partition transiently observe a
-> clobbered cs->prs_err while update_sibling_cpumasks() walks from top_cpuset?
-> 
-> When disabling a remote partition into an invalid state, partition_disable()
-> clears cs->remote_partition and publishes the invalid state before walking
-> from top_cpuset.  Since a remote partition sits at depth >= 2, sibling == cs
-> in update_sibling_cpumasks() does not skip it.
-> 
-> If its depth-1 ancestor expands effective_cpus, update_cpumasks_hier()
-> descends to cs and overwrites cs->prs_err with PERR_NOTPART or PERR_INVPARENT
-> before sleeping on task cpumask updates and notifying any invalidated child
-> partitions:
-> 
-> CPU0                                CPU1
-> partition_disable(cs, ...)
->    cs->remote_partition = false
->    partition_state_update(cs, ...)
->    spin_unlock_irq(&callback_lock)
->    update_sibling_cpumasks(&top_cpuset, ...)
->      update_cpumasks_hier(...)
->        WRITE_ONCE(cs->prs_err,
->                   PERR_NOTPART)
->        ... (sleeps updating tasks)
->                                      cpuset_partition_show(cs)
->                                        READ_ONCE(cs->prs_err)  <-- wrong err
->    WRITE_ONCE(cs->prs_err, prs_err)
-> 
-> Because cpuset_partition_show() reads cs->partition_root_state and
-> cs->prs_err without cpuset_mutex or callback_lock, a concurrent reader
-> (including a monitor woken mid-walk by a child partition notification) sees
-> the wrong invalidation reason until update_sibling_cpumasks() finishes.
-> 
 This was reported on v8 as well, see my reply there [1].
 
-This is an existing issue, not introduced by this patch. For a remote
-partition, update_sibling_cpumasks() walks the children of top_cpuset
-to update the siblings. It only skips cs when cs is a direct child of
-top_cpuset, so for a deeper remote partition the walk descends through
-its ancestor and reaches cs, whose remote_partition flag has already
-been cleared. update_cpumasks_hier() then overwrites cs->prs_err with
-PERR_NOTPART or PERR_INVPARENT. The baseline remote_partition_disable()
-does the same walk, and update_prstate() restores prs_err afterwards,
-so the same window exists there.
+On 12/12/2026 12:13 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] cpuset: transient prs_err clobber in partition_disable() visible
+>    locklessly
+> - [Low] cpuset: duplicate and early notify_partition_change() in
+>    partition_disable()
+> --
+> 
+> commit 2a0bf803723fddab68cd92a3a5fd03c85975e1dc
+> Author: Ridong Chen <chenridong@xiaomi.com>
+> 
+> cpuset: use partition_disable() for remote partition disablement
+> 
+> This commit removes remote_partition_disable() and converts its callers
+> to use partition_disable() directly.
+> 
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index 5fc666dcd5539..2bed7500aebd0 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+> 
+> [ ... ]
+> 
+>> @@ -2073,7 +2030,7 @@ static void remote_cpus_update(struct cpuset *cs, struct cpumask *xcpus,
+>>   	return;
+>>   
+>>   invalidate:
+>> -	remote_partition_disable(cs, tmp);
+>> +	partition_disable(cs, -prs, cs->prs_err, tmp);
+>>   }
+> 
+> [Severity: Low]
+> Does calling partition_disable() here emit an early and duplicate
+> partition notification?
+> 
+> partition_disable() calls notify_partition_change(), whereas
+> remote_partition_disable() did not.  When update_cpumasks_hier()
+> invalidates a remote partition via remote_cpus_update() (or when
+> update_prstate() disables one), notify_partition_change() now runs
+> inside partition_disable() and then a second time in the caller.
+> 
+> The immediate second cgroup_file_notify() call is not dropped: because it
+> falls within the rate-limit window, it arms cfile->notify_timer via
+> timer_reduce() and delivers a spurious second kernfs_notify() wakeup
+> about 10ms later.
+> 
+> Notifying inside partition_disable() also wakes userspace pollers before
+> callers finish updating cs->effective_cpus, cs->prs_err, or load-balance
+> state (and before update_cpumask() or update_exclusive_cpumask() copies
+> trialcs masks into cs after partition_cpus_change()), allowing concurrent
+> readers to see stale masks or error codes.
+> 
+> Note that commit "cpuset: use partition_enable() for remote partition
+> enablement" mentioned removing the redundant notification in
+> update_prstate() later, but both trailing notify_partition_change() calls
+> remain at the end of the series.
+> 
+> [ ... ]
+> 
 
-The final value is correct, and only the error reason shown in the
-window may be stale. I don't see a clean way to avoid it in this
-series, as update_cpumasks_hier() does not know which cpuset started
-the disablement.
+Yes, the remote partition is notified once more in partition_disable(),
+the same as a local partition, whose old partcmd_disable and
+partcmd_invalidate paths also notify inside
+update_parent_effective_cpumask() before the caller notifies again.
+cgroup_file_notify() is rate limited, so the second call is delayed by
+the timer but not lost, and the last notification is always sent after
+the final state is written.
 
-In a follow-up series, which will be sent after this series is merged,
-I plan to stop using update_sibling_cpumasks() to update sibling
-partitions. The walk will then no longer reach cs, and this issue
-will go away.
+The duplicate notification in update_prstate() will be removed in the
+follow-up series that simplifies update_prstate().
+
+
+>> @@ -3238,7 +3196,8 @@ static int update_prstate(struct cpuset *cs, int new_prs)
+>>   
+>>   	if (disable_partition) {
+>>   		if (is_remote_partition(cs))
+>> -			remote_partition_disable(cs, &tmpmask);
+>> +			partition_disable(cs, err ? -new_prs : new_prs, err,
+>> +					  &tmpmask);
+>>   		else
+>>   			update_parent_effective_cpumask(cs, partcmd_disable,
+>>   							NULL, &tmpmask);
+> 
+> [Severity: Low]
+> Can concurrent readers of cpuset.cpus.partition observe a transiently
+> clobbered cs->prs_err during partition_disable()?
+> 
+> CPU0                                  CPU1
+> update_prstate()
+>    partition_disable(cs, -new_prs, err, ...)
+>      spin_lock_irq(&callback_lock)
+>      cs->remote_partition = false
+>      partition_state_update(cs, -new_prs, err)
+>      spin_unlock_irq(&callback_lock)
+>      update_sibling_cpumasks(&top_cpuset, cs, ...)
+>        update_cpumasks_hier()
+>          WRITE_ONCE(cs->prs_err, PERR_NOTPART)
+>                                        cpuset_partition_show()
+>                                          READ_ONCE(cs->prs_err)
+>                                            <-- reads wrong error
+>          ... (sleeping task updates)
+>      WRITE_ONCE(cs->prs_err, err)
+> 
+> Passing a negative new_prs publishes the invalid partition state and
+> clears cs->remote_partition before update_sibling_cpumasks() walks down
+> from top_cpuset.  When update_cpumasks_hier() reaches cs, it overwrites
+> cs->prs_err with PERR_NOTPART or PERR_INVPARENT until partition_disable()
+> restores err after the sleeping task updates complete.
+> 
+> Because cpuset_partition_show() reads cs->partition_root_state and
+> cs->prs_err without cpuset_mutex or callback_lock, userspace can see the
+> invalid partition paired with the wrong error string instead of the real
+> error (such as PERR_HKEEPING).  Previously, remote_partition_disable()
+> saw cs->prs_err == 0 here and set PRS_MEMBER, so update_cpumasks_hier()
+> skipped that overwrite.
+> 
+
+This is the same issue as the one reported on patch 2. It is an existing
+issue, the baseline remote_partition_disable() does the same walk from
+top_cpuset, and the final value is correct. It will go away in the
+follow-up series, where update_sibling_cpumasks() will no longer be used
+to update sibling partitions.
 
 [1] 
-https://lore.kernel.org/cgroups/20261208112928.753766-1-ridong.chen@linux.dev/T/#ma3c28bab394fd73c106525c5bf69dd1761e88d66
+https://lore.kernel.org/cgroups/20261208112928.753766-1-ridong.chen@linux.dev/T/#m4594491364b12f15c6459d1d8f3fa8a54901a9ef
 
 -- 
 Best regards
