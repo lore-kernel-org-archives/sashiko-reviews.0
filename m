@@ -1,95 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797034251;
-	b=QQeR84ogO73jng0prxquvZartTHuc/D8ZWV40QZPdYmnADwGd0IqVIToBIViHfenbQ6f
-	 0oUz/5QedEVUdhDWCrWpHGuPN52/QRZTp6nyoEhW90+Z5zaynjMOYrOkJJwHBFwna6iuy
-	 lc3L/+MPtSx6iaFvWZYB2KxKk4txw6uernUICJnsjIgWgQRUVGT9P1brd47co9tpwKdZx
-	 GZcfUNKHxwCQYMyC1vYEMzlXE0SrXHt9ofMJG07Zc7qkrkWrCBiJEnnf0OuzDDKvtmsnd
-	 KuB67gPWMhKdYPs7VQMi4sombxpjWHYRc/XY+RLredCzKHdgJ51XiGR0BQR6n2HWocQ==
+	t=1797049572;
+	b=l9QwlUF6O7Z8hpiwFKRCWUowMWiBHL3skJ1KHtrujmYOXW1x3TRe2/vK+IW2uTt82nC4
+	 MniL8PWFg24vcau74piwfevD1EpIC40KM2LtNSU9hWCRzt0xqNX7ZInQgkhf1MOUKd6+F
+	 ryB8XPfNKzqiehxREzgYgSMiArLnt/UlfMH8njWdU/Zoze7g3HglltcFZLYq3CezY39W9
+	 kEhV8znobfllOHMKr0SzBnHEZ4J9LtMMW8OuQJLKooLfuqUZP/PdYPsm8GBuCOEdPNltV
+	 MJf6upJ0KitXrakRu/0ohsmDmljqZ9YXhsbtWmiJQWoQmaV8qXfm+cSoLYr3o9W3AwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797034251;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=LTYZRbqYtg6ujHQUwHnLE9iR+NoGUqjrF+3sFvx02G0=;
-	b=kXXqy1a99o+FLAnLW20C+kuifL8g56SrwPWp/HWFK/1vuJYuKP4rAPJtAcs7Se7WKDla
-	 A76Jg0U14m7TNFYsIGA5hpB4NmHrqx1CnZVeJ2dYjwPRgbA388BeASwqy+gMgqcMXE/Io
-	 N8MlE6FAoETeguLYVUD1+fNtk4p6fk4OShY1SqEnvzr8MuGxX7KbD0/3vsoduXfoycsY2
-	 n9Hq5NUTHSmxLtZl0+qwWTOApRlCXH7kPvJDReWvL7GEP3dHAKLqpakfSv5N33N5WtJKF
-	 fiTOIoaWDAFWZgxsi6kY4PYA63mdBKOkXekhT6KeilMFxBJDHW4Y+qzwG7wTlskauBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797049572;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Tj5lyCrmwFZnrFunHkzV8F1ZIdfhPBQ4/5XY3wdmKJw=;
+	b=PJzkpl1hmvUNRDj1Um3iGUhcaaMmK2UHsUxHFITxAEhrbIggAtK6PljRJW9OPbGEJvY0
+	 feBBVN3bf/IQ+YMMQ2yTJDekizg+P+Gen3ybMfSKiZ7hu+3XGihNnJoXvEDxcMomOhjii
+	 hPzcAdF4mjnlryVAddy0A+yzsIs1oLcP9IG3J7TjIoNh2t6Dt+NF5YRlCAmKLXNxHEVzs
+	 0MUpPsO38eE6NlNdnwF7pD0PxkmPOvtELuEJ4YVRPSzGaGqWRlSX4eE9NC0/NazsA1qMY
+	 Ut3Q/SkVwAzSnoBnqcuBeVnSSxwTdAW7JtyvxqHPLRKlTc+WGaG6PMvHEnMJfQMFp6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xAU4Y5Xp;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o25W7sq7;
+	arc=none smtp.remote-ip=95.215.58.76
+Received: from mta1.migadu.com (out-76.mta1.migadu.com [95.215.58.76])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF435606A325
-	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 00:10:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF435606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B795B606A31D
+	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 04:26:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B795B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xAU4Y5Xp
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f04bea9a93so13024105ad.3
-        for <sashiko-reviews@lists.linux.dev>; Fri, 11 Dec 2026 16:10:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797034250; x=1797639050; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LTYZRbqYtg6ujHQUwHnLE9iR+NoGUqjrF+3sFvx02G0=;
-        b=xAU4Y5XpBENM/rbDfo2VSolv0kl08ev4+3y317zPfAUk/CpDVvH/3QTSDbAD4mPCUp
-         8mTs9pZuvhOZuYkVp1zG88IdU9iM8uCP9ttU8wucQez4FJPmAIjd0Uo2grWfN8LBm3jo
-         ebUusTDnzHTzI0x61Ls6VxJxD00NcWd5iXSmiCWQASx9v3ER8SMzI6qIVZTH7q9emeFi
-         9Fa3fb8RWL0u0jcm6CW1J9ozeamFVGo3xHSzj1BheGOVFcRq8JFxqrsLpZKdqcImL54w
-         ltmW2XPlW3LiQhO5qaor/LxPLaiVdfbTJ27MzqtFmknFfdWRP4YF1GgKAKmGjbmlvYuz
-         02sg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797034250; x=1797639050;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=LTYZRbqYtg6ujHQUwHnLE9iR+NoGUqjrF+3sFvx02G0=;
-        b=WR5zNfkM0juuPd3ZZVyxmbAAFYqaGEhzWjXjvrv+hqLyi4HAwk3gzekncLzLMMHVbb
-         rTZqFAJ3UXY7VhkdtezLUmR6gYSYrJDMJ2zFnbR1c+JBygwpV90Lga4asFI8vLHYU4Q4
-         sfA4ta55kA2S6XlyAxPxY5q/hunkmtzPsBbFDg21U9tJJ7rh7EbmQi28XvZ2Uv7s6TrU
-         SgO6GalxsEb5vPCcjYR9gtmppOZPLN6QcYMIRuyseyBDOF4hYWItFTUXQBbszdf83BB4
-         /h3l7nyy8CQk0//S7XINCbmOKrboRSplKrSjqYEETq91c6aNWP25xVwa/yG7hBt69EL+
-         ClwA==
-X-Gm-Message-State: AB4q+uEUOAV6IwnvRC/7tkV5j+zemcwYfpnr2coA0BZlpNN9euKSeIdU
-	sYDjXsOGltXbawVbqUvrCav0I7KMJz60HSs+tVT2hIOwDqYp4IN768fdDRkH/x3b
-X-Gm-Gg: AZFdTZdT8e+uK+xj9mzrN27ZrB2O+EtyminzOCL3nKGop6pzbXYyg/9UO5mexQelrMW
-	AT66eUWkiV+2SKjOjfGjXoXgsIQ0+H4rNAnA0vFK4Eb1yI5dAMdzpSBCsdn/jasPirZDcjlqJgu
-	zl6I4QsvcUCrdoUA/MrBqsO9javGa4dwCxRmuDVb8ozOJJfCm7Ga9d6oWHoZtGZha5PsMi6iNTH
-	Lfq1LooGMwlXblq/Wy06HQ8yVROAIRjq9rCbRZjloczuUMb6aq7uUUM2G+uwwV/oLy4YVlBbacb
-	fVa3+JgTeJ/uY0CN5sLYFN8lqUUm5Hsxf0+1+YKkKl1MIFoQG2/QMP4L/ENqx5BkjbcMxTnW2up
-	4SeogWXDoFzcglxY2eWiwHvkYmJERij9s33t/bwMlx0hItOkObfepMfaxdbQBTjcy+4rGrHtolo
-	cHajA5SADwy/Kjsbl0+yfc44sjjb29Z+lN/9d/tGzgk2s9ADdd3dbYNUqpmpN9hrfCwfVHB2gU8
-	Wp8FJszcDgE+xGLfkuT47OBbKsKYlJtZ2SGM8AwhL1jQRRiM5g+lEHhLBNceIjHgxGwWQMEZnoo
-	X9sAcKkaPv73auhLUs6RkWCjK2bKRFEQjMVfiV6wLCsbTHKFSp64+YGZCgI=
-X-Received: by 2002:a17:902:f642:b0:2ef:cf8a:622f with SMTP id d9443c01a7336-2f47b7e1f53mr43900105ad.17.1797034249801;
-        Fri, 11 Dec 2026 16:10:49 -0800 (PST)
-Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d990f52sm27906615ad.31.2026.12.11.16.10.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 16:10:49 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Sat, 12 Dec 2026 09:12:31 +0900
-To: sashiko-reviews@lists.linux.dev
-Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
-	nvdimm@lists.linux.dev
-Subject: Re: [PATCH v1 06/14] cxl/extent: Handle DC Add Capacity events
-Message-ID: <axyRbyUE4RY_S01i@cxlqual>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-7-anisa.su@samsung.com>
- <sashiko-outbox-198300@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o25W7sq7
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=ZbfrLDG/kITzIkRcAlTkObMWXosXxUr8sqzRWDfNkFo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797049568; v=1; x=1797654368;
+ b=o25W7sq77jB7sv8vJvKo0/P/4MSThRYT5zo7bjmOuKRM/2vCKgMx+tmQR2vWvKa+NSJOtZP2
+ Qk+5eRfBQXfkOyhmxP61enYHGef3tB35a6e1kSGUkfdt4ZIZBUtplTsjqaMg88S+aOu2i7UsV+f
+ dTwFqrQMMAxVo7HMYGFiS8Qg=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 712f5b664aa3df96;
+	Sat, 12 Dec 2026 04:26:07 +0000
+X-Mizu-Trace-ID: 712f5b664aa3df96
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <a0f7172f-383e-4fcb-b8c3-090b86d70240@linux.dev>
+Date: Sat, 12 Dec 2026 12:26:00 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,601 +58,149 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-198300@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 02/13] cpuset: introduce partition_disable()
+To: sashiko-reviews@lists.linux.dev
+Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
+ Waiman Long <longman@redhat.com>, Guopeng Zhang <guopeng.zhang@linux.dev>,
+ "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
+ <cgroups@vger.kernel.org>
+References: <20261212035435.3880502-1-ridong.chen@linux.dev>
+ <20261212035435.3880502-3-ridong.chen@linux.dev>
+ <sashiko-outbox-264995@kernel.org>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <sashiko-outbox-264995@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 04, 2026 at 11:34:41PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential issue(s) to consider:
-> - [High] cxl/mbox: unrolled online tag groups in cxl_add_pending() on response failure
-> - [High] cxl/extent: unsynchronized nr_extents refcount and deferred release race
-> - [High] cxl/extent: missing intra-group overlap and region checks in cxl_add_extent()
-> - [High] cxl/extent: missing cxlmd device lock around cxl_dpa_to_region()
-> - [High] cxl/extent: UAF and NULL deref of cxled and mds in memdev_release_group()
+
+
+On 12/12/2026 12:14 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] cpuset: partition_disable() transiently exposes clobbered
+>    prs_err
 > --
 > 
-> commit f4748dabe1962c23e99c77520895fa0832cc59a0
-> Author: Ira Weiny <iweiny@kernel.org>
+> commit 615155e38b1d9b61997bef178b18991270144986
+> Author: Ridong Chen <chenridong@xiaomi.com>
 > 
-> cxl/extent: Handle DC Add Capacity events
+> cpuset: introduce partition_disable()
 > 
-> This commit implements the Dynamic Capacity Add Capacity event pipeline by
-> validating pending extents, grouping and sorting them by tag and sequence
-> number, registering tag_group, untagged, and extent devices under cxlr_dax,
-> and sending the CXL_MBOX_OP_ADD_DC_RESPONSE mailbox command.
+> This commit introduces partition_disable() to consolidate updating
+> remote_partition, effective_xcpus, partition_root_state, and prs_err when
+> disabling a partition, returning its CPUs to the parent and propagating the
+> change down the hierarchy.
 > 
-> > diff --git a/drivers/cxl/core/extent.c b/drivers/cxl/core/extent.c
-> > new file mode 100644
-> > index 0000000000000..8afb18e7ae5a2
-> > --- /dev/null
-> > +++ b/drivers/cxl/core/extent.c
-> > @@ -0,0 +1,513 @@
-> 
-> [ ... ]
-> 
-> > +static void dc_extent_release(struct device *dev)
-> > +{
-> > +	struct dc_extent *dc_extent = to_dc_extent(dev);
-> > +	struct cxl_dc_tag_group *group;
-> > +
-> > +	if (!dc_extent)
-> > +		return;
-> > +
-> > +	group = dc_extent->group;
-> > +	xa_erase(&group->cxlr_dax->dc_extents, dc_extent->dev.id);
-> > +	xa_erase(&group->dc_extents, dc_extent->seq_num);
-> > +	group->nr_extents--;
-> > +	if (!group->nr_extents)
-> > +		free_tag_group(group);
-> > +	kfree_rcu(dc_extent, rcu);
-> > +}
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index 55d797d8977bf..cee437506e5c4 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+>> @@ -1783,6 +1783,71 @@ static void __maybe_unused partition_enable(struct cpuset *cs, struct cpuset *pa
 > 
 > [ ... ]
 > 
-> > +static int cxl_validate_extent(struct cxl_memdev_state *mds,
-> > +			       struct cxl_extent *extent,
-> > +			       struct cxl_endpoint_decoder **out_cxled,
-> > +			       struct cxl_dax_region **out_cxlr_dax,
-> > +			       struct range *out_ext_range)
-> > +{
-> > +	u64 start_dpa = le64_to_cpu(extent->start_dpa);
-> > +	struct cxl_memdev *cxlmd = mds->cxlds.cxlmd;
-> > +	struct cxl_endpoint_decoder *cxled;
-> > +	struct cxl_region *cxlr;
-> > +	struct range ext_range = (struct range) {
-> > +		.start = start_dpa,
-> > +		.end = start_dpa + le64_to_cpu(extent->length) - 1,
-> > +	};
-> > +	struct range ed_range;
-> > +
-> > +	cxlr = cxl_dpa_to_region(cxlmd, start_dpa, &cxled);
-> > +	if (!cxlr || !cxlr->cxlr_dax)
-> > +		return -ENXIO;
-> 
-> [Severity: High]
-> Is device_lock(&cxlmd->dev) needed around the cxl_dpa_to_region() call here
-> (or in cxl_add_pending() before acquiring cxl_rwsem.region and
-> cxl_rwsem.dpa)?
-> 
-> In drivers/cxl/core/region.c, cxl_dpa_to_region() reads port =
-> cxlmd->endpoint, checks if (!cxlmd->dev.driver) return NULL, and then
-> dereferences port in cxl_num_decoders_committed(port) and
-> device_for_each_child(&port->dev, ...):
-> 
->   struct cxl_port *port = cxlmd->endpoint;
->   ...
->   if (!cxlmd->dev.driver)
->           return NULL;
->   ...
->   if (cxl_num_decoders_committed(port))
->           device_for_each_child(&port->dev, &ctx, __cxl_dpa_to_region);
-> 
-> Neither cxl_mem_probe() nor delete_endpoint() acquires cxl_rwsem.region or
-> cxl_rwsem.dpa when updating cxlmd->endpoint:
-> 
-> 1. During probe or re-probe, really_probe() sets cxlmd->dev.driver before
->    calling cxl_mem_probe(), while cxlmd->endpoint is still ERR_PTR(-ENXIO) or
->    NULL until devm_cxl_add_endpoint() -> cxl_port_add() assigns
->    cxlmd->endpoint = port.
-> 
-> 2. During unbind, device_unbind_cleanup() runs devres_release_all() ->
->    delete_endpoint(), which sets cxlmd->endpoint = NULL and drops the final
->    reference on endpoint->dev before clearing cxlmd->dev.driver.
-> 
-> In cxl_event_trace_record(), guard(device)(&cxlmd->dev) is taken before
-> cxl_rwsem.region, cxl_rwsem.dpa, and cxl_dpa_to_region(). Without holding
-> device_lock(&cxlmd->dev) in thecxl_event_thread() -> cxl_mem_get_records_log()
-> -> cxl_handle_dcd_event_records() -> handle_dcd_chain_event() ->
-> cxl_add_pending() -> cxl_realize_group() -> cxl_add_extent() ->
-> cxl_validate_extent() path, can a concurrent cxl_mem probe or unbind cause
-> cxl_dpa_to_region() to dereference ERR_PTR(-ENXIO), NULL, or a freed
-> cxl_port?
-> 
-Fixed in v2. handle_dcd_chain_event() grabs the memdev lock:
-guard(device)(&mds->cxlds.cxlmd->dev);
-
-so processing a DC event can't race memdev driver probe or unbind.
-
-Scanning get extent list to recover previously accepeted extents after a
-reboot runs under the cxl_rwsem.region and cxl_rwsem.dpa so no region
-detach or DPA reassignment can happen in the middle of the scan.
-> > +
-> > +	ed_range = (struct range) {
-> > +		.start = cxled->dpa_res->start,
-> > +		.end = cxled->dpa_res->end,
-> > +	};
-> > +	if (!range_contains(&ed_range, &ext_range)) {
-> > +		dev_err_ratelimited(&cxled->cxld.dev,
-> > +				    "DC extent DPA %pra (%pU) is not fully in ED %pra\n",
-> > +				    &ext_range, extent->uuid, &ed_range);
-> > +		return -ENXIO;
-> > +	}
-> > +
-> > +	*out_cxled = cxled;
-> > +	*out_cxlr_dax = cxlr->cxlr_dax;
-> > +	*out_ext_range = ext_range;
-> > +	return 0;
-> > +}
-> > +
-> > +enum cxl_extent_class {
-> > +	CXL_EXT_NEW,
-> > +	CXL_EXT_DUPLICATE,
-> > +	CXL_EXT_OVERLAP,
-> > +};
-> > +
-> > +/*
-> > + * Stage 2: classify @ext_range against extents already accepted on this
-> > + * cxlr_dax+cxled.  Walks cxlr_dax->dc_extents once: a stored extent that
-> > + * fully contains @ext_range means the device re-offered accepted capacity;
-> > + * a stored extent that only overlaps means an inconsistent offer.
-> > + */
-> > +static enum cxl_extent_class
-> > +cxlr_dax_classify_extent(struct cxl_dax_region *cxlr_dax,
-> > +			 struct cxl_endpoint_decoder *cxled,
-> > +			 const struct range *ext_range)
-> > +{
-> > +	struct dc_extent *entry;
-> > +	unsigned long i;
-> > +
-> > +	/* kfree_rcu() defers the free; hold RCU so entries stay live while walked */
-> > +	guard(rcu)();
-> > +	xa_for_each(&cxlr_dax->dc_extents, i, entry) {
-> > +		if (entry->cxled != cxled)
-> > +			continue;
-> > +		if (range_contains(&entry->dpa_range, ext_range))
-> > +			return CXL_EXT_DUPLICATE;
-> > +		if (range_overlaps(&entry->dpa_range, ext_range))
-> > +			return CXL_EXT_OVERLAP;
-> > +	}
-> > +	return CXL_EXT_NEW;
-> > +}
-> > +
-> > +/*
-> > + * Stage 3: allocate and populate a dc_extent for an already-validated,
-> > + * already-classified-as-new @ext_range.  Only -ENOMEM can fail here.
-> > + */
-> > +static struct dc_extent *
-> > +dc_extent_build(struct cxl_endpoint_decoder *cxled,
-> > +		struct cxl_dax_region *cxlr_dax,
-> > +		struct cxl_extent *extent,
-> > +		const struct range *ext_range, u16 seq_num)
-> > +{
-> > +	resource_size_t dpa_offset = ext_range->start - cxled->dpa_res->start;
-> > +	resource_size_t hpa = cxled->cxld.hpa_range.start + dpa_offset;
-> > +	struct dc_extent *dc_extent;
-> > +
-> > +	dc_extent = kzalloc_obj(*dc_extent);
-> > +	if (!dc_extent)
-> > +		return ERR_PTR(-ENOMEM);
-> > +
-> > +	dc_extent->cxled = cxled;
-> > +	dc_extent->dpa_range = *ext_range;
-> > +	dc_extent->hpa_range.start = hpa - cxlr_dax->hpa_range.start;
-> > +	dc_extent->hpa_range.end = dc_extent->hpa_range.start +
-> > +				   range_len(ext_range) - 1;
-> > +	dc_extent->seq_num = seq_num;
-> > +	import_uuid(&dc_extent->uuid, extent->uuid);
-> > +	return dc_extent;
-> > +}
-> > +
-> > +/*
-> > + * Stage 4: insert @dc_extent into the pending tag group.  All extents in
-> > + * one More-chain group share a UUID — enforced here as the group is
-> > + * either being created (first extent) or appended to.  On any failure
-> > + * the dc_extent is freed.
-> > + *
-> > + * Returns 0 on success, <0 on error.
-> > + */
-> > +static int cxlr_add_extent(struct cxl_memdev_state *mds,
-> > +			   struct cxl_dax_region *cxlr_dax,
-> > +			   struct dc_extent *dc_extent)
-> > +{
-> > +	struct cxl_dc_tag_group **group = &mds->dc_chain.group;
-> > +	int rc;
-> > +
-> > +	if (*group && !uuid_equal(&(*group)->uuid, &dc_extent->uuid)) {
-> > +		kfree(dc_extent);
-> > +		return -EINVAL;
-> > +	}
-> 
-> [Severity: High]
-> What happens if two extents within the same tag group have duplicate or
-> overlapping DPA ranges, or resolve to different cxl_dax_region instances on
-> the same DC partition?
-> 
-> In cxl_realize_group(), cxl_add_extent() is called for every extent in the
-> group before online_tag_group() is invoked:
-> 
-> 1. cxlr_dax_classify_extent() only walks cxlr_dax->dc_extents, which is not
->    populated until online_tag_group() runs after the loop finishes, and does
->    not check extents already staged in mds->dc_chain.group->dc_extents. If a
->    tag group contains duplicate or overlapping extents, both are classified
->    as CXL_EXT_NEW, onlined into cxlr_dax->dc_extents, and sent together in
->    CXL_MBOX_OP_ADD_DC_RESPONSE (which the device rejects per CXL r4.0 Section
->    8.2.10.9.9.3 after the group is already online).
-> 
-> 2. Multiple endpoint decoders on the same memdev can allocate disjoint DPA
->    ranges from the same DC partition and attach to different cxl_region (and
->    cxl_dax_region) instances. Even with cxl_check_group_partition() in the
->    subsequent commit "cxl/mem: Enforce tag-group semantics", two extents in
->    the same tag group that resolve to different endpoint decoders in the same
->    DC partition pass partition validation. In dc_extent_build(), the second
->    extent's hpa_range is calculated relative to the second region's
->    cxlr_dax->hpa_range.start, while cxlr_add_extent() only checks
->    uuid_equal() and does not verify (*group)->cxlr_dax == cxlr_dax. That
->    inserts the second extent into the first region's tag group and
->    cxlr_dax->dc_extents with an HPA offset relative to the second region, and
->    later release lookups in cxl_resolve_extent() will look in the second
->    region's cxlr_dax and fail to find it.
-> 
-> Should cxlr_dax_classify_extent() (or cxlr_add_extent()) also check against
-> extents already staged in mds->dc_chain.group->dc_extents, and verify that
-> (*group)->cxlr_dax == cxlr_dax?
-> 
-Fixed in v2. cxlr_dax_classify_extent() now checks for overlaps/dups
-across tag groups and tag_group_insert_extent() now checks that all
-extents resolve to the same cxl_region/cxl_dax_region
-
-> [ ... ]
-> 
-> > +/* Unregister every member; the group is freed with its last extent */
-> > +static void unregister_tag_group(struct cxl_dc_tag_group *group)
-> > +{
-> > +	struct dc_extent *dc_extent;
-> > +	unsigned long index;
-> > +
-> > +	/*
-> > +	 * Pin @group across the walk: unregistering a dc_extent drops its
-> > +	 * last reference and fires dc_extent_release(), which frees @group
-> > +	 * on the final nr_extents decrement.  Without the pin the next
-> > +	 * iteration's xa_find_after() dereferences a freed xarray.
-> > +	 */
-> > +	group->nr_extents++;
-> > +	xa_for_each(&group->dc_extents, index, dc_extent) {
-> > +		dev_dbg(&dc_extent->dev, "DAX region rm extent HPA %pra\n",
-> > +			&dc_extent->hpa_range);
-> > +		device_unregister(&dc_extent->dev);
-> > +	}
-> > +	dc_tag_group_del(group);
-> > +	group->nr_extents--;
-> > +	if (!group->nr_extents)
-> > +		free_tag_group(group);
-> > +}
+>> +static void __maybe_unused partition_disable(struct cpuset *cs, int new_prs,
+>> +					     enum prs_errcode prs_err,
+>> +					     struct tmpmasks *tmp)
+>> +{
+>> +	struct cpuset *parent = is_remote_partition(cs) ? NULL : parent_cs(cs);
 > 
 > [ ... ]
 > 
-> > +int online_tag_group(struct cxl_dc_tag_group *group)
-> > +{
-> > +	struct cxl_dax_region *cxlr_dax = group->cxlr_dax;
-> > +	struct device *parent = &cxlr_dax->untagged;
-> > +	struct dc_extent *dc_extent;
-> > +	unsigned long index;
-> > +	int rc = 0;
-> > +
-> > +	/*
-> > +	 * Seed nr_extents with the full group size plus a +1 pin held by
-> > +	 * this function.  The size counts every dc_extent that might
-> > +	 * decrement nr_extents on cleanup; the pin keeps @group alive
-> > +	 * across the body even if every dc_extent release fires in the
-> > +	 * unwind (e.g. a devm_add_action() failure with a single extent).
-> > +	 * The pin is dropped at the end of the function.
-> > +	 */
-> > +	xa_for_each(&group->dc_extents, index, dc_extent)
-> > +		group->nr_extents++;
-> > +	group->nr_extents++;
-> > +
-> > +	/* A tagged group parents its extents; untagged ones share @untagged */
-> > +	if (!uuid_is_null(&group->uuid)) {
-> > +		rc = dc_tag_group_add(group);
-> > +		if (rc)
-> > +			goto unwind;
-> > +		parent = &group->dev;
-> > +	} else {
-> > +		rc = cxl_dax_untagged_add(cxlr_dax);
-> > +		if (rc)
-> > +			goto unwind;
-> > +	}
-> > +
-> > +	xa_for_each(&group->dc_extents, index, dc_extent) {
-> > +		struct device *dev = &dc_extent->dev;
-> > +		u32 id;
-> > +
-> > +		device_initialize(dev);
-> > +		device_set_pm_not_required(dev);
-> > +		dev->parent = parent;
-> > +		dev->type = &dc_extent_type;
-> > +
-> > +		rc = xa_alloc(&cxlr_dax->dc_extents, &id, dc_extent,
-> > +			      xa_limit_32b, GFP_KERNEL);
-> > +		/*
-> > +		 * put_device() fires dc_extent_release().  On xa_alloc failure
-> > +		 * dev->id is still its invalid init value (0), but the xarray is
-> > +		 * declared XA_FLAGS_ALLOC1 so 0 is never a valid id and erasing
-> > +		 * it cannot remove another extent.
-> > +		 */
-> > +		if (rc < 0) {
-> > +			put_device(dev);
-> > +			break;
-> > +		}
-> > +		dev->id = id;
-> > +
-> > +		rc = dev_set_name(dev, "extent%d.%d", cxlr_dax->cxlr->id,
-> > +				  dev->id);
-> > +		if (rc) {
-> > +			put_device(dev);
-> > +			break;
-> > +		}
-> > +
-> > +		rc = device_add(dev);
-> > +		if (rc) {
-> > +			put_device(dev);
-> > +			break;
-> > +		}
-> > +
-> > +		dev_dbg(dev, "dc_extent HPA %pra (%pU)\n",
-> > +			&dc_extent->hpa_range, &group->uuid);
-> > +	}
-> > +
-> > +	/* Give the capacity back when the region goes away */
-> > +	if (!rc)
-> > +		rc = devm_add_action(&cxlr_dax->dev, dc_tag_group_teardown, group);
-> > +
-> > +unwind:
-> > +	if (rc) {
-> > +		/*
-> > +		 * Unwind every remaining dc_extent in the group.  The pin
-> > +		 * above keeps @group alive across this walk.  Onlined
-> > +		 * dc_extents are unregistered; pending ones were never
-> > +		 * initialized as devices.
-> > +		 */
-> > +		xa_for_each(&group->dc_extents, index, dc_extent) {
-> > +			if (device_is_registered(&dc_extent->dev))
-> > +				device_unregister(&dc_extent->dev);
-> > +			else
-> > +				cleanup_pending_dc_extent(dc_extent);
-> > +		}
-> > +		dc_tag_group_del(group);
-> > +	}
-> > +
-> > +	/* Drop the pin; if nothing else still references @group, free it. */
-> > +	group->nr_extents--;
-> > +	if (!group->nr_extents)
-> > +		free_tag_group(group);
-> > +	return rc;
-> > +}
+>> +	spin_lock_irq(&callback_lock);
+>> +	cs->remote_partition = false;
+>> +	/* Only give back the CPUs granted by a valid parent, it may have shrunk */
+>> +	if (is_partition_valid(cs) && (!parent || is_partition_valid(parent))) {
+>> +		if (parent)
+>> +			cpumask_and(cs->effective_xcpus, cs->effective_xcpus,
+>> +				    parent->effective_xcpus);
+>> +		parent_changed = !cpumask_empty(cs->effective_xcpus);
+>> +		partition_xcpus_del(old_prs, parent, cs->effective_xcpus);
+>> +	}
+>> +	/*
+>> +	 * effective_xcpus may need to be changed. Skip it if exclusive_cpus is
+>> +	 * empty, as reset_partition_data() clears it below.
+>> +	 */
+>> +	if (!cpumask_empty(cs->exclusive_cpus))
+>> +		compute_excpus(cs, cs->effective_xcpus);
+>> +	partition_state_update(cs, new_prs, prs_err);
+>> +	spin_unlock_irq(&callback_lock);
+>> +	/* Only a valid partition has a sched domain to remove */
+>> +	if (old_prs > 0)
+>> +		cpuset_force_rebuild();
+>> +
+>> +	/* Propagate changes in the parent's effective_cpus down the hierarchy */
+>> +	if (parent_changed) {
+>> +		if (!parent)
+>> +			parent = &top_cpuset;
+>> +		cpuset_update_tasks_cpumask(parent, tmp->new_cpus);
+>> +		update_sibling_cpumasks(parent, cs, tmp);
+>> +		/* The walk from top_cpuset may reach a remote cs and reset prs_err */
+>> +		WRITE_ONCE(cs->prs_err, prs_err);
+>> +	}
+>> +	notify_partition_change(cs, old_prs);
+>> +}
 > 
-> [Severity: High]
-> Can asynchronous execution of dc_extent_release() race on group->nr_extents
-> and group->dc_extents when a sysfs/udev reader holds a reference to
-> dc_extent->dev or when CONFIG_DEBUG_KOBJECT_RELEASE=y is enabled?
+> [Severity: Low]
+> Can concurrent readers of cpuset.cpus.partition transiently observe a
+> clobbered cs->prs_err while update_sibling_cpumasks() walks from top_cpuset?
 > 
-> 1. In struct cxl_dc_tag_group, nr_extents is a plain unsigned int modified
->    with non-atomic increments and decrements. Once device_add(&dc_extent->dev)
->    publishes the extent in sysfs and emits KOBJ_ADD, userspace (such as udevd
->    or sysfs readers) can hold a kobject reference across device_unregister()
->    in unregister_tag_group() or online_tag_group() unwind (or
->    CONFIG_DEBUG_KOBJECT_RELEASE=y can defer kobject_cleanup() to a delayed
->    workqueue). When that reference is dropped asynchronously on another CPU,
->    dc_extent_release() performs an unlocked group->nr_extents-- and checks
->    if (!group->nr_extents) free_tag_group(group), racing with sibling
->    dc_extent_release() calls and with unregister_tag_group() or
->    online_tag_group() and risking either a leaked group (and its
->    cxlr_dax->dev reference) or a double free_tag_group(group).
+> When disabling a remote partition into an invalid state, partition_disable()
+> clears cs->remote_partition and publishes the invalid state before walking
+> from top_cpuset.  Since a remote partition sits at depth >= 2, sibling == cs
+> in update_sibling_cpumasks() does not skip it.
 > 
-> 2. In online_tag_group(), if xa_alloc(), dev_set_name(), or device_add()
->    fails after device_initialize(dev), put_device(dev) is called and the loop
->    breaks to unwind:. If dc_extent_release() is deferred (for instance under
->    CONFIG_DEBUG_KOBJECT_RELEASE=y), the failed dc_extent is still present in
->    group->dc_extents with device_is_registered(&dc_extent->dev) == false. The
->    unwind loop then calls cleanup_pending_dc_extent(dc_extent) on that same
->    extent, decrementing group->nr_extents a second time and calling
->    kfree_rcu(dc_extent, rcu) before the delayed kobject release runs.
+> If its depth-1 ancestor expands effective_cpus, update_cpumasks_hier()
+> descends to cs and overwrites cs->prs_err with PERR_NOTPART or PERR_INVPARENT
+> before sleeping on task cpumask updates and notifying any invalidated child
+> partitions:
 > 
-> 3. Because xa_erase(&group->cxlr_dax->dc_extents, dc_extent->dev.id) is inside
->    dc_extent_release() rather than performed synchronously before
->    device_unregister() or put_device(), any deferred dc_extent_release()
->    leaves unregistered or failed extents visible in cxlr_dax->dc_extents where
->    cxlr_dax_classify_extent() continues to match them.
+> CPU0                                CPU1
+> partition_disable(cs, ...)
+>    cs->remote_partition = false
+>    partition_state_update(cs, ...)
+>    spin_unlock_irq(&callback_lock)
+>    update_sibling_cpumasks(&top_cpuset, ...)
+>      update_cpumasks_hier(...)
+>        WRITE_ONCE(cs->prs_err,
+>                   PERR_NOTPART)
+>        ... (sleeps updating tasks)
+>                                      cpuset_partition_show(cs)
+>                                        READ_ONCE(cs->prs_err)  <-- wrong err
+>    WRITE_ONCE(cs->prs_err, prs_err)
 > 
-Fixed in v2 by making teardown synchronous. cxl_rm_tag_group() erases
-and frees all members. nr_extents is a fixed count and there is no
-deferred dc_extent_release().
+> Because cpuset_partition_show() reads cs->partition_root_state and
+> cs->prs_err without cpuset_mutex or callback_lock, a concurrent reader
+> (including a monitor woken mid-walk by a child partition notification) sees
+> the wrong invalidation reason until update_sibling_cpumasks() finishes.
+> 
+This was reported on v8 as well, see my reply there [1].
 
-> > diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-> > index fea910e6c5108..18044f216de58 100644
-> > --- a/drivers/cxl/core/mbox.c
-> > +++ b/drivers/cxl/core/mbox.c
-> 
-> [ ... ]
-> 
-> > +/* Give @group's capacity back to the device with a Release DC response */
-> > +void memdev_release_group(struct cxl_dc_tag_group *group)
-> > +{
-> > +	unsigned long idx = 0;
-> > +	struct dc_extent *dc_extent = xa_find(&group->dc_extents, &idx,
-> > +					      ULONG_MAX, XA_PRESENT);
-> > +	struct cxl_memdev_state *mds;
-> > +	LIST_HEAD(acks);
-> > +	int cnt;
-> > +
-> > +	if (!dc_extent)
-> > +		return;
-> > +	/* A DC region is not interleaved: every member shares one memdev */
-> > +	mds = cxled_to_mds(dc_extent->cxled);
-> > +
-> > +	cnt = stage_group_release(group, &acks);
-> > +	if (cnt < 0 ||
-> > +	    cxl_send_dc_response(mds, CXL_MBOX_OP_RELEASE_DC, &acks, cnt))
-> > +		dev_dbg(mds->cxlds.dev, "Failed to release tag %pUb\n",
-> > +			&group->uuid);
-> > +	drop_extent_group(&acks);
-> > +}
-> 
-> [Severity: High]
-> Could dc_tag_group_teardown() -> memdev_release_group() dereference a freed
-> dc_extent->cxled or a NULL/freed mds if the region target is detached while
-> the endpoint and memdev are concurrently unbound?
-> 
-> When a committed region's target is detached via target0_store() ->
-> store_targetN() -> detach_target() -> cxl_decoder_detach(cxlr, NULL, pos,
-> DETACH_ONLY), __cxl_decoder_detach() runs under cxl_rwsem.region and clears
-> cxled->cxld.region = NULL via cxl_port_detach_region() -> free_region_ref()
-> -> cxl_rr_free_decoder(), and then cxl_decoder_detach() drops
-> cxl_rwsem.region before calling device_release_driver(&detach->dev).
-> 
-> If the endpoint decoder and memdev/PCI driver are concurrently unbound during
-> that window, cxld_unregister() calls cxl_decoder_detach(NULL, cxled, -1,
-> DETACH_INVALIDATE), sees cxled->cxld.region == NULL in
-> __cxl_decoder_detach(), and returns NULL without waiting for
-> device_release_driver(&cxlr->dev):
-> 
-> 1. In this commit, dc_extent_build() stores an unreferenced pointer in
->    dc_extent->cxled, so cxld_unregister() can unregister and free cxled while
->    device_release_driver(&cxlr->dev) -> cxlr_dax_unregister() ->
->    device_release_driver(&cxlr_dax->dev) -> dc_tag_group_teardown() ->
->    memdev_release_group() is still running and dereferences dc_extent->cxled.
-> 
-> 2. Even after the later commit "cxl/region: Read existing extents on region
->    creation" pins cxlr_dax->cxled->cxld.dev in cxl_dax_region_alloc(), that
->    reference only pins cxled and its parent endpoint cxl_port
->    (cxled->cxld.dev.parent), not port->uport_dev (&cxlmd->dev) or mds. Once
->    cxld_unregister() returns early, cxl_memdev_unregister() runs
->    cxl_memdev_shutdown() (setting cxlmd->cxlds = NULL) and cxl_pci unbind
->    frees mds via devres while memdev_release_group() calls
->    mds = cxled_to_mds(dc_extent->cxled) and dereferences mds in
->    cxl_send_dc_response().
-> 
-Fixed in 2 parts for v2:
+This is an existing issue, not introduced by this patch. For a remote
+partition, update_sibling_cpumasks() walks the children of top_cpuset
+to update the siblings. It only skips cs when cs is a direct child of
+top_cpuset, so for a deeper remote partition the walk descends through
+its ancestor and reaches cs, whose remote_partition flag has already
+been cleared. update_cpumasks_hier() then overwrites cs->prs_err with
+PERR_NOTPART or PERR_INVPARENT. The baseline remote_partition_disable()
+does the same walk, and update_prstate() restores prs_err afterwards,
+so the same window exists there.
 
-1) cxl_dax_region records the region's endpoint decoder with a
-reference when the dax region is allocated (DC regions are not
-interleaved), so the release paths no longer find cxled through
-dc_extents.
+The final value is correct, and only the error reason shown in the
+window may be stale. I don't see a clean way to avoid it in this
+series, as update_cpumasks_hier() does not know which cpuset started
+the disablement.
 
-2) We also need to hold a reference on the memdev. A reference keeps struct
-cxl_memdev but not cxlmd->cxlds, which cxl_memdev_shutdown()
-clears under cxl_memdev_rwsem when the memdev is deleted and cxl_pci
-then frees. The two paths that reach the mailbox after the detach has
-dropped cxl_rwsem.region, the region teardown's Release DC in
-cxl_dax_region_release_groups() and the existing-extent scan in
-__cxl_process_extent_list(), take cxl_memdev_rwsem for read and check
-cxlmd->cxlds before using it, similar to cxl_memdev_ioctl() does.
+In a follow-up series, which will be sent after this series is merged,
+I plan to stop using update_sibling_cpumasks() to update sibling
+partitions. The walk will then no longer reach cs, and this issue
+will go away.
 
-There's nothing we can do if the memdev has been deleted, so its groups are
-dropped without a Release DC command. Unbinding cxl_mem keeps cxlds, so a
-teardown happening concurrently with cxl_mem unbind still sends the Release DC.
+[1] 
+https://lore.kernel.org/cgroups/20261208112928.753766-1-ridong.chen@linux.dev/T/#ma3c28bab394fd73c106525c5bf69dd1761e88d66
 
-> [ ... ]
-> 
-> > +static int cxl_add_pending(struct cxl_memdev_state *mds,
-> > +			   struct list_head *pending)
-> > +{
-> > +	LIST_HEAD(accepted);
-> > +	int total_accepted = 0;
-> > +
-> > +	/*
-> > +	 * Held across validation, add and online so that cxlr_dax_unpublish()
-> > +	 * excludes a whole flush; cxl_dpa_to_region() also walks every dpa_res.
-> > +	 */
-> > +	guard(rwsem_read)(&cxl_rwsem.region);
-> > +	guard(rwsem_read)(&cxl_rwsem.dpa);
-> > +
-> > +	while (!list_empty(pending)) {
-> > +		struct cxl_extent_list_node *first;
-> > +		LIST_HEAD(group);
-> > +		uuid_t tag;
-> > +		int cnt;
-> > +
-> > +		first = list_first_entry(pending, struct cxl_extent_list_node,
-> > +					 list);
-> > +		import_uuid(&tag, first->extent->uuid);
-> > +		/*
-> > +		 * A null tag carries no allocation identity: surface each
-> > +		 * untagged extent as its own single-extent group rather than
-> > +		 * coalescing all untagged extents together.
-> > +		 */
-> > +		if (uuid_is_null(&tag))
-> > +			list_move_tail(&first->list, &group);
-> > +		else
-> > +			extract_tag_group(pending, &tag, &group);
-> > +
-> > +		/*
-> > +		 * Only a sharable allocation carries a meaningful per-extent
-> > +		 * shared_extn_seq; order those by it.  For non-sharable groups,
-> > +		 * the stable sort maintains arrival order.
-> > +		 */
-> > +		list_sort(NULL, &group, extent_seq_compare);
-> > +
-> > +		cnt = cxl_realize_group(mds, &tag, &group);
-> > +		if (cnt < 0) {
-> > +			drop_extent_group(&group);
-> > +			continue;
-> > +		}
-> > +
-> > +		list_splice_tail_init(&group, &accepted);
-> > +		total_accepted += cnt;
-> > +	}
-> > +
-> > +	list_splice(&accepted, pending);
-> > +
-> > +	return cxl_send_dc_response(mds, CXL_MBOX_OP_ADD_DC_RESPONSE,
-> > +				    pending, total_accepted);
-> > +}
-> 
-> [Severity: High]
-> Does cxl_add_pending() leave the onlined tag groups registered on the host if
-> cxl_send_dc_response() fails or refuses the extents?
-> 
-> In cxl_add_pending(), each group is onlined via cxl_realize_group() ->
-> online_tag_group() before cxl_send_dc_response(mds,
-> CXL_MBOX_OP_ADD_DC_RESPONSE, pending, total_accepted) is called.
-> 
-> Inside cxl_send_dc_response(), if kzalloc(pl_size, GFP_KERNEL) fails while
-> total_accepted > 0, it falls back to sending an empty response:
-> 
-> 	if (!response) {
-> 		struct cxl_mbox_dc_response empty = { };
-> 
-> 		/* An empty Release DC is invalid (CXL r4.0 Table 8-352) */
-> 		if (opcode == CXL_MBOX_OP_RELEASE_DC)
-> 			return -ENOMEM;
-> 		/* Refuse all extents rather than stall the device. */
-> 		return send_one_response(cxl_mbox, &empty, opcode, 0, 0);
-> 	}
-> 
-> That empty CXL_MBOX_OP_ADD_DC_RESPONSE tells the device that the host refused
-> all offered extents (and returns 0 if the mailbox command succeeds), or
-> send_one_response() can fail with a mailbox error. Because the tag groups
-> onlined during the loop are not unwound with rm_tag_group(), won't the host
-> keep those refused extents online in cxlr_dax->dc_extents and sysfs (and later
-> send CXL_MBOX_OP_RELEASE_DC for them during region teardown) while the device
-> treats the capacity as unaccepted?
-> 
-Fixed in v2.  The Add response is sent before any group is onlined;
-a group that fails to online is released with a Release DC; if the
-response itself fails every built group is discarded without being
-onlined.
+-- 
+Best regards
+Ridong
 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261104230445.66625-1-anisa.su@samsung.com?part=6
