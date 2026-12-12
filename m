@@ -1,44 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797055804;
-	b=aKaamTdJLNPIELlseq9lpoje7otaFB87vJfdBhOC9emyxIN0KzRHzbiNejJlxUBqP7vg
-	 4rwNiT5XePEQgjKUlELyhEtavEVQxV1tcrfoxA5PX11pml9Xt7oMo3W+cyWF1r0i9Gk/e
-	 K6p8QBy24PHeX/Bk7TIK2ctJO9BDBLOHP6MIfc7pKfQZ4C+lkVqOchg3rUbkBVue3F9/h
-	 EeM1Vd7xo5hAGogTZ21u9mtkmPKOU6WQNFNoGMIR4RFNF7fGpmhdfVkPMUXjLHNIykXaX
-	 g98jcOZG1bxozI8i+eDmcb7gaDwjWfRgDKk5PaoJkGdX8eR7TIUvjaUPGvxluHZPPfA==
+	t=1797063309;
+	b=HaBFU64aLH6wbS3b9Ql4YNAmwe0ye2MSiX5JoZaJDEfyhiy+D3vLH5zx06fV99hbUX18
+	 ojutI4doSiWhMC+h7C2V0qdZw1uYayjOB3nbthrMLv9+g5dF7N2hro45I2uFOR3zAKF/t
+	 HWzCjNj0L7dpzyneQVge9ks0S7ZX7T3kPEGKNsjRN4t1dWNYKv2M73Vmoc9zsp0181u2k
+	 eCETY02+DiPprOUNKeLgkTm50erZyWwCF98vJXQp7pTV8nyl1a2Ba+7XQ3SHZ/TV9Hg62
+	 J1igDmUTnhbThFp1qm4sTz6vzuqj6fuQFNvhjPyr2R/idyo9yhCdbCzBcBeZhaz7HpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797055804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797063309;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-Rspamd-Queue-Id;
-	bh=WFewEgmUlL/q32lSrwNlCHeIPmdQRaZpI13X9eBZh58=;
-	b=NF6kO8qRGjZYgTGQe3anTXhIXyTXwl37vRusYyaf9Tt4ElE5YN7p7taHwXslVaNZfYIP
-	 FoLreQyAH24GKKRrOsKuWcvVkp8Mwg0RZMARWuWV4V7Rf3Zs7pV+WK4qhZ3gGM5jlRJSR
-	 MARLKhec9kax2Ff8kepGnPJnL9HX5wWafrnmqtI0/EXnwBcFTdLZMdSttxjb5HLBLzOpC
-	 bhSnP1IZ9kXjGZaXx81nJ3uZpRA7PFWdlqIln3UXoQPfE5gqqwtBInHV/sG/A8Fz6ipC6
-	 l/rbJFbEMNU/u1c5sEcTkyH1kwmW46yB1nAT8cXVK6Py3fwI/C3ve8/mliWK4qCWSPA==
+	bh=ZgN96U+FeJeyhMyi8tMRnnUr1UJ2oiYEQwliVl8Hd/U=;
+	b=PpiSe5Xfm0RGptmYUpx6Whft3R97Hk5YAJ0Fyphy0qcRr4JpFSfrXV5nJfUtuyR9QddZ
+	 RzW8vbKcd0Gv19TUQtwSmJf1n0vkYnUNg64jopxdApEY2VeDZcsMlyJIHp/YF4KoO1+4a
+	 eiRBNHtGVu99yNtMpvX/CScjDUC7jwbvuOnBL2pIUDG/nj/0+CFcVLNz1vbnvvH2YphF0
+	 smUMnyU3xWJWq7Tw7G0YJH1iv8yedGr1pU6O+YLmD9MrsH7x14ayEpSBdSLqwVsleNEPL
+	 1PLPPO6hhE1hGJgYbNlmP0aWtj4fLkvJzlgWY7vMcYZ8zFKmJniuCvD4FHy147y/lHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=listout.xyz;
 	spf=pass smtp.mailfrom=listout.xyz;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FAE8606A31D
-	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 06:10:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FAE8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBC68606A31A
+	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 08:15:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBC68606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=listout.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=listout.xyz
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jmbdL65YtzKnD5;
-	Sat, 12 Dec 2026 07:09:58 +0100 (CET)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jmfPZ4F9fz8vYF;
+	Sat, 12 Dec 2026 09:14:58 +0100 (CET)
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=listout@listout.xyz
+	spf=pass (outgoing_mbo_mout: domain of listout@listout.xyz designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=listout@listout.xyz
 From: Brahmajit Das <listout@listout.xyz>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-usb@vger.kernel.org
@@ -50,12 +50,12 @@ Cc: Neill Kapron <nkapron@google.com>,
 	sashiko-reviews@lists.linux.dev,
 	syzbot+bf0634f9baaa60c04f8e@syzkaller.appspotmail.com,
 	stable@vger.kernel.org
-Subject: [PATCH v2] usb: gadget: f_tcm: don't hold tpg_instances_lock across configfs_depend_item_unlocked()
-Date: Sat, 12 Dec 2026 11:39:50 +0530
-Message-ID: <20261212060950.1928521-1-listout@listout.xyz>
+Subject: [PATCH v3] usb: gadget: f_tcm: don't hold tpg_instances_lock across configfs_depend_item_unlocked()
+Date: Sat, 12 Dec 2026 13:44:43 +0530
+Message-ID: <20261212081443.2018773-1-listout@listout.xyz>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212052340.1858591-1-listout@listout.xyz>
-References: <20261212052340.1858591-1-listout@listout.xyz>
+In-Reply-To: <20261212060950.1928521-1-listout@listout.xyz>
+References: <20261212060950.1928521-1-listout@listout.xyz>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -66,7 +66,7 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jmbdL65YtzKnD5
+X-Rspamd-Queue-Id: 4jmfPZ4F9fz8vYF
 
 usbg_make_tpg() calls configfs_depend_item_unlocked() with
 tpg_instances_lock held. When the target lives in another configfs
@@ -104,13 +104,14 @@ With tpg_instances_lock dropped, the function instance can be rmdir'ed
 concurrently, which unlinks it (clearing ci_group and cg_subsys) and
 may free the parent gadget. configfs_depend_item_unlocked() walks
 target->ci_group without any lock to find the target's subsystem and
-root, so it could dereference a NULL or freed parent. Use
-configfs_depend_item() instead, with the subsystem read from
-fi->group.cg_subsys under tpg_instances_lock: it is either NULL (the
-instance is already unlinked, so bail out) or the statically allocated
-usb_gadget subsystem. configfs_depend_item() takes the same configfs
-root inode lock and only looks the target up in the tree under
-configfs_dirent_lock, failing with -ENOENT if it is being removed.
+root, so it could dereference a NULL or freed parent. Add
+usb_gadget_depend_item() to the gadget configfs code, next to
+unregister_gadget_item(), which calls configfs_depend_item() on the
+statically allocated usb_gadget subsystem, and use it instead.
+configfs_depend_item() takes the same configfs root inode lock, does
+not look at the target's parents and only finds the target in the tree
+under configfs_dirent_lock, failing with -ENOENT if it is being
+removed.
 
 The legacy has_dep path (try_module_get()) does not take any configfs
 locks and is left unchanged.
@@ -131,6 +132,10 @@ Signed-off-by: Brahmajit Das <listout@listout.xyz>
 ---
 
 Notes:
+    v3:
+    - Add usb_gadget_depend_item() and use it instead of reading
+      fi->group.cg_subsys without configfs locking (reported by Sashiko).
+    
     v2:
     - Use configfs_depend_item() with the subsystem read from
       fi->group.cg_subsys under tpg_instances_lock, instead of
@@ -138,13 +143,59 @@ Notes:
       locks and can race with rmdir of the function instance and its parent
       gadget (reported by Sashiko).
     
+    v2: https://lore.kernel.org/all/20261212060950.1928521-1-listout@listout.xyz/
     v1: https://lore.kernel.org/all/20261212052340.1858591-1-listout@listout.xyz/
 
- drivers/usb/gadget/function/f_tcm.c | 58 +++++++++++++++++++++++------
- 1 file changed, 47 insertions(+), 11 deletions(-)
+ drivers/usb/gadget/configfs.c       | 20 ++++++++++++
+ drivers/usb/gadget/configfs.h       |  1 +
+ drivers/usb/gadget/function/f_tcm.c | 50 ++++++++++++++++++++++-------
+ 3 files changed, 60 insertions(+), 11 deletions(-)
 
+diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
+index 568b2a0a6df8..b14d726c8aff 100644
+--- a/drivers/usb/gadget/configfs.c
++++ b/drivers/usb/gadget/configfs.c
+@@ -2091,6 +2091,26 @@ void unregister_gadget_item(struct config_item *item)
+ }
+ EXPORT_SYMBOL_GPL(unregister_gadget_item);
+ 
++/**
++ * usb_gadget_depend_item - take a configfs dependency on a gadget item
++ * @item: item in the usb_gadget configfs subsystem
++ *
++ * For use by other configfs subsystems that need to pin an item of the
++ * usb_gadget subsystem, e.g. a function instance. Unlike
++ * configfs_depend_item_unlocked(), this does not dereference @item's
++ * parents, so it may be called while @item is concurrently being removed,
++ * as long as the caller holds a reference on @item; it then fails with
++ * -ENOENT. Must not be called with the configfs root inode lock held.
++ * Release the dependency with configfs_undepend_item().
++ *
++ * Return: 0 on success, negative errno on failure.
++ */
++int usb_gadget_depend_item(struct config_item *item)
++{
++	return configfs_depend_item(&gadget_subsys, item);
++}
++EXPORT_SYMBOL_GPL(usb_gadget_depend_item);
++
+ static int __init gadget_cfs_init(void)
+ {
+ 	int ret;
+diff --git a/drivers/usb/gadget/configfs.h b/drivers/usb/gadget/configfs.h
+index 3b6f5298b2e8..7abad1c72a66 100644
+--- a/drivers/usb/gadget/configfs.h
++++ b/drivers/usb/gadget/configfs.h
+@@ -5,6 +5,7 @@
+ #include <linux/configfs.h>
+ 
+ void unregister_gadget_item(struct config_item *item);
++int usb_gadget_depend_item(struct config_item *item);
+ 
+ struct config_group *usb_os_desc_prepare_interf_dir(
+ 		struct config_group *parent,
 diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
-index 3af28419a8bc..6bbff8a6b71b 100644
+index 3af28419a8bc..34676a39e020 100644
 --- a/drivers/usb/gadget/function/f_tcm.c
 +++ b/drivers/usb/gadget/function/f_tcm.c
 @@ -1664,6 +1664,7 @@ static struct se_portal_group *usbg_make_tpg(struct se_wwn *wwn,
@@ -166,12 +217,9 @@ index 3af28419a8bc..6bbff8a6b71b 100644
  	if (!READ_ONCE(opts->ready))
  		goto unlock_inst;
  
-@@ -1691,18 +1692,53 @@ static struct se_portal_group *usbg_make_tpg(struct se_wwn *wwn,
- 		if (!try_module_get(opts->dependent))
+@@ -1692,17 +1693,44 @@ static struct se_portal_group *usbg_make_tpg(struct se_wwn *wwn,
  			goto unlock_inst;
  	} else {
-+		struct configfs_subsystem *subsys;
-+
  		/*
 -		 * configfs_depend_item_unlocked() may acquire the configfs
 -		 * root inode lock when the target belongs to a different
@@ -190,27 +238,21 @@ index 3af28419a8bc..6bbff8a6b71b 100644
 +		 * the call and revalidate the slot afterwards.
 +		 *
 +		 * The instance may be concurrently rmdir'ed, which unlinks it
-+		 * from its parent (clearing ci_group and cg_subsys) and may
-+		 * free the parent gadget. So don't use
-+		 * configfs_depend_item_unlocked(), which walks
-+		 * target->ci_group without any lock. Instead read the
-+		 * subsystem now: it is either NULL (already unlinked) or the
-+		 * statically allocated usb_gadget subsystem, and let
-+		 * configfs_depend_item() find the target under
-+		 * configfs_dirent_lock, failing if it is being removed.
++		 * from its parent and may free the parent gadget. So don't
++		 * use configfs_depend_item_unlocked(), which walks
++		 * target->ci_group without any lock. usb_gadget_depend_item()
++		 * only looks the target up under configfs_dirent_lock and
++		 * fails if it is being removed.
  		 */
 -		ret = configfs_depend_item_unlocked(
 -			wwn->wwn_group.cg_subsys,
 -			&opts->func_inst.group.cg_item);
 -		if (ret)
-+		subsys = READ_ONCE(fi->group.cg_subsys);
-+		if (!subsys)
- 			goto unlock_inst;
 +		if (!config_item_get_unless_zero(&fi->group.cg_item))
-+			goto unlock_inst;
+ 			goto unlock_inst;
 +		mutex_unlock(&tpg_instances_lock);
 +
-+		ret = configfs_depend_item(subsys, &fi->group.cg_item);
++		ret = usb_gadget_depend_item(&fi->group.cg_item);
 +		/*
 +		 * On success the item is pinned by the dependency; on failure
 +		 * we no longer touch it. Either way the temporary reference
