@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797104938;
-	b=dWowXac2CAYj84xWD5vEf4Z8db9/O9BUJJa7JWRz0fTLrNBFozqmUcC0r1GyBvnUAPnK
-	 U98TKxegxjuZIpry1s6JZjZQxvVaziQ311IZEd6d957ZRwEn67ZyIbZ3Qa0KxxPQVWsrj
-	 haTYfBivSajFUQTItRU7TVa7vNeioA1GS2eti2nucirt+tAKk7hoLq3HP02neoC2LWL6G
-	 CQatgWOL2kZYSRD/+KPfVSmg3y8B6vvwWMUHIgiBR5y1GMEmTFLmW8eOKnKtY0rP9333p
-	 Qhwxf8hPwMrm0ZRGHrUxsNjZX42f/O8iQbKX06mrnUwOqBRsialEV4xSWLs8PpcwHwQ==
+	t=1797106299;
+	b=mWA2wghdBt0twNkmQmPrLn+pgDpmoC4aZTdy9yucPVGhah4fpSBLCA/m7J9u/k9qxeW2
+	 kX8R2KKc0j+6kjTPjzGLV76XcgmzvDKld+5VFjShvjdbSlV544Wa5yfPxUxuANtGBjCly
+	 TDQFwqHIL7Vh4Vlgn9ZNuXJXSk2u8ewKwQBTd1AVcuUsOq/dGT1e3+eTBQwbH0BRbkx1/
+	 w3jJXotzKBPK7ECxazqUQxikQFjsHn5GYxLfIvH0s36HrXI6MRLmDPYLOa+R222qnKDwd
+	 lD3ysALhBRuvoN9jJbXmhO9UfC74j0an9ez165ly77vdWtxlPk2tJXROq3gxBI/fyEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797104938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797106299;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,58 +15,58 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=40sponzbQIlqpiuUYhvulfFMpo07TbiY0koElqoq6Jw=;
-	b=sUw134d0S/GufQVUOxttXpCyG5eVYq84WviUDv5QT11Eqii4KcVZS4igAK3LekApX4cO
-	 ecvC2gynm67Xra8VddHQMWqZZYEaFUP98Zm9VU/r8n2mI0yBQ8ZmIIzDrpOKXgSxd6fsX
-	 3xnDvcR+0p+LewmfQKFxt3Cy801OlAlAvsImyxDARwWKL06wjHb/9Ajc8zIZvw8kxn0Mb
-	 S3t2h0bhEtjuOE2TKSK8bbBp98QQlLiciByjkrquwKkXoOTNDbG1dEfJEBibtnrhZ4dx2
-	 p5G0/Zve0mgm/2rUvzvTc/yaNXx1FPB2i7UZj0+nDKvNTTEXvKF/GW8tRotNbyPK7kQ==
+	bh=h73prjCqdbnFvJHAmZJCY/t2PXCMYQ7GSmZrue5ILfU=;
+	b=JlZPYU00IfpZdmIJ76hG5XD8KqYp63s5xVJts9NeQvfhGAc/2Bkw2gjlc+S+a+HRT036
+	 AZ/q3dKgpV4cLdZ0aGD0smp1pP6jnbHsAyMK1AYMtATpOVQMRCeR7y62pdOHI2GxqiU3O
+	 3F13uoA9NxnpQSDh5cccSXLHZsccNkhXo87QJiub++XNWYDamUsavrk3GjdWNrStr73PE
+	 aLjKH2s/lYw8zy3iuQsK54vD8YYvG05rtoD/i7PjLVa7hfUYIRdzmmsyOWAcMbuYpdgBv
+	 NznBrscXT37ut/WJTtY7Yl4PcNc5vD3Tcdh9U7FgDBjTcXOC7v3fjiZCOrDV2SooJ4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=UB4eGxeY;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="Yyz/z/EO";
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 825DB606A329
-	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 19:48:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 825DB606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B60DB606A325
+	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 20:11:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B60DB606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=UB4eGxeY
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Yyz/z/EO
+Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
 	by cmsmtp with ESMTPS
-	id cQvZxxjRVAR1icT5VxEBZT; Sat, 12 Dec 2026 19:48:57 +0000
+	id cAWxxb0I64vCDcTRRxqYZI; Sat, 12 Dec 2026 20:11:38 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id cT5UxIlKJdTimcT5Vx1vQd; Sat, 12 Dec 2026 19:48:57 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b1da529
+	id cTRRxx7OgI1BWcTRRxX4WF; Sat, 12 Dec 2026 20:11:37 +0000
+X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b1daa79
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
- a=VwQbUJbxAAAA:8 a=RW233cgQyt9mRvBOZSIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=8u7tZLbfe8Qi9xcGcoAA:9 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=40sponzbQIlqpiuUYhvulfFMpo07TbiY0koElqoq6Jw=; b=UB4eGxeYo/81
-	4i5Nq1nXvD7ZTMeL14J7J8p2mpvHHA/25bFaRqbEoV11Smt/Mes68I7QZX+JYn++T5pZ+fvjlM7qj
-	CZYOi9UM9Ki1IGbrUJA54FRDOE5MO+zzQyESnqA/PJtCxT3JEez1V6cIBduT5dg6ALPcdCNWbazOX
-	Z+lnfk/hEE4jRiML2j100lrDMkg5WI5ajj9MF4iG+tIkzOdOGLnFeaXgeNEe6ogC8OMm0sbNbnNVu
-	+zHD41YyNZaGY/OEzq29GqiOcw+kgnEe3B5LlJ1j/aZvswOO9Eav3WOpdXKdbEJJDOBCgcA4GqfxF
-	owh8LssYqYqiEO5LcWu6xg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33204)
+	List-Archive; bh=h73prjCqdbnFvJHAmZJCY/t2PXCMYQ7GSmZrue5ILfU=; b=Yyz/z/EOt6jd
+	jfp3gZWuhzDYmgSs0Gamt01rwvkBbzJ1gVonq1dXpBiTUgxLEtOJ+yQyhZ+CvktGR0j2Mzc3VQr2y
+	Y/kewyzm6UJ9HobDXvvLKA6zkUgtkXxx+c5z5xsCtI4JvDtY2vGAbB3u9fmXsCS6HwSYzn0EfByfY
+	Ne5X+veRjHC3VuvhQaodgeFvwz/Psuxa/66sdC/K9edvGy4UP3gEevOMb1WVtlEOq7LAsHRLAPU82
+	+tebenQ4LkmaKI3o/eO+GhWMxMgmMvIp+XmwOAcAx15VzcjB/bqoxxpqnJX9Yetw0YGCFyD+PPMNJ
+	IJVrRAPRueists9s+gw5LQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:42598)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xcT5U-00000002T4B-2snc;
-	Sun, 13 Dec 2026 01:18:56 +0530
-Message-ID: <22b52b80-4a95-478d-8f09-879093a33a53@roeck-us.net>
-Date: Sat, 12 Dec 2026 11:48:55 -0800
+	id 1xcTRQ-00000002dCH-3FaM;
+	Sun, 13 Dec 2026 01:41:36 +0530
+Message-ID: <fbed396e-a5b5-4b16-aefd-8aa50046f132@roeck-us.net>
+Date: Sat, 12 Dec 2026 12:11:35 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,15 +77,12 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/4] watchdog: histb: Add HiSilicon STB watchdog driver
-To: David Yang <mmyangfl@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-watchdog@vger.kernel.org,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261211223853.1543818-1-mmyangfl@gmail.com>
- <20261211223853.1543818-3-mmyangfl@gmail.com>
- <sashiko-outbox-264713@kernel.org>
- <3173f4e1-73b1-4c4f-b061-45bcb29534db@roeck-us.net>
- <CAAXyoMOgxv8=kVjs8v0KFT-nDiF3aTWYyjKnR=H1rbzm4Y91fw@mail.gmail.com>
+Subject: Re: [PATCH v2] hwmon: (acer-aspire14-ec) Add platform profile support
+To: sashiko-reviews@lists.linux.dev, Ethan Jimmy <duhxu0@gmail.com>,
+ linux-hwmon@vger.kernel.org
+Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
+References: <20261212191400.6926-1-duhxu0@gmail.com>
+ <sashiko-outbox-265957@kernel.org>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -131,9 +128,9 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <CAAXyoMOgxv8=kVjs8v0KFT-nDiF3aTWYyjKnR=H1rbzm4Y91fw@mail.gmail.com>
+In-Reply-To: <sashiko-outbox-265957@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - lists.linux.dev
@@ -142,56 +139,133 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xcT5U-00000002T4B-2snc
+X-Exim-ID: 1xcTRQ-00000002dCH-3FaM
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:33204
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:42598
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 6
+X-Email-Count: 5
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfEJc6vH9Af+0YtPVC+XGmZrYmNhgnxc9gssS6fkaQ1rvLWX80Rx2isF7HW/u6qxG3zJlD/jKyryDEntgnjYN47I8ke7N5axa4H7rkWH36sQcJ294f1XA
- p731O1wMcCCwLaP2XKIArI503dkvoyTxz+IATYtQ43mfJIlOfYnLD6GosmL5+OQ8/L+RM6G8VsrPWbi+PRA8gUDq6o4MlRm7NpvI4zGhVj2WjPJnq9qnKz80
+X-CMAE-Envelope: MS4xfHl3oqnLo9E/MXw3BUycovSEsWFJUeVpivf44UBSHxLAA2HM7gnMKRn15rh/FhuyzBiBKLZvQEdzoCeMWy5RBFoO0RlO6h/rMffdCwRs0TJPIAQkEWOk
+ qUW5TGKlGE4dcHiptphf65mOQvUoeyezwJw/N61ozibmtAmrSHNLgHV6fxS2+SbjjqB4AaNImkGCtZGnngc2fMc0K8x8c3ec4prvqTn+jvy9QiKk2HFbX7iT
 
-On 12/12/26 11:35, David Yang wrote:
-> On Sun, Dec 13, 2026 at 2:33 AM Guenter Roeck <linux@roeck-us.net> wrote:
->>
->> On 12/11/26 15:00, sashiko-bot@kernel.org wrote:
->>> Thank you for your contribution! Sashiko AI review found 5 potential
->>> issues to consider:
->>> - [Medium] watchdog: histb: rollover race in histb_wdt_get_timeleft()
->>> - [Medium] watchdog: histb: clk_enable() in atomic histb_wdt_restart()
->>>     risks deadlock
->>> - [Medium] watchdog: histb: clk_unprepare() on enabled clock during
->>>     nowayout unbind
->>> - [Medium] watchdog: histb: double clk_disable() in histb_wdt_stop()
->>>     during reboot
->>> - [Medium] watchdog: histb: TOCTOU race re-arms watchdog in
->>>     histb_wdt_set_timeout()
->>> --
->>>
->>
->> Too many issues reported by Sashiko for me to even look at details.
->> Please evaluate and fix, or explain as comments in the code why the
->> problems don't apply.
->>
->> Also, please consider using a less generic name for the series.
->> "STB" is way too generic, and the devicetree patches suggest that this
->> applies to a specific Hisilicon chip, not to all Set-Top-Boxes (assuming
->> that is what "STB" is supposed to mean).
->>
->> Thanks,
->> Guenter
->>
+On 12/12/26 11:23, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] hwmon: acer-aspire14-ec registers platform_profile directly in
+>    drivers/hwmon/
+> - [Low] hwmon: unconditional depends on ACPI narrows acer-aspire14-ec
+>    COMPILE_TEST
+> --
 > 
-> It actually applies to all Set-Top-Boxes, only the devicetree is
-> trimmed to one chip per request.
+> commit 875996e69dad10eac5ea77e4067bb6344e38755e
+> Author: Ethan Jimmy <duhxu0@gmail.com>
+> 
+> hwmon: (acer-aspire14-ec) Add platform profile support
+> 
+> This commit adds ACPI platform profile support (quiet, balanced, and
+> performance modes) to the acer-aspire14-ec driver, sharing a common HID
+> exchange helper serialized with the hwmon lock.
+> 
+>> diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
+>> index cd1478ada259c..287f8dcb24653 100644
+>> --- a/drivers/hwmon/Kconfig
+>> +++ b/drivers/hwmon/Kconfig
+>> @@ -68,11 +68,13 @@ config SENSORS_ABITUGURU3
+>>   	  will be called abituguru3.
+>>   
+>>   config SENSORS_ACER_ASPIRE14_EC
+>> -	tristate "Acer Aspire 14 AI EC fan sensor"
+>> +	tristate "Acer Aspire 14 AI EC fan sensor and performance profile"
+>>   	depends on HID
+>>   	depends on X86 || COMPILE_TEST
+>>   	depends on DMI || COMPILE_TEST
+>>   	depends on I2C_HID_ACPI || I2C_HID_OF || COMPILE_TEST
+>> +	depends on ACPI
+>> +	select ACPI_PLATFORM_PROFILE
+> 
+> [Severity: Low]
+> Does the unconditional depends on ACPI break COMPILE_TEST builds on
+> non-ACPI architectures and CONFIG_ACPI=n configurations?
+> 
+> The preceding lines allow non-x86 and non-ACPI build testing and list
+> I2C_HID_OF, which becomes unreachable without CONFIG_ACPI.  Gating
+> platform profile support on CONFIG_ACPI_PLATFORM_PROFILE (or splitting it
+> into an auxiliary driver) would preserve non-ACPI build coverage.
+> 
 
+ACPI_PLATFORM_PROFILE is a selected option, so a dependency won't work.
+At the same time, platform_profile_register() does not provide a dummy,
+so the dependency is hard.
 
-Please consider the same request made for the watchdog driver.
-Driver names should reflect chips, not a generic group of devices.
+The real problem is that the code is supposed to work with ACPI disabled,
+so the above is not acceptable. I would suggest to use something like
+
+	select ACPI_PLATFORM_PROFILE if ACPI
+
+and add IS_ENABLED(CONFIG_ACPI_PLATFORM_PROFILE) around
+platform_profile_register() and platform_profile_remove()
+in the driver (and make sure that it builds with CONFIG_ACPI=n).
+
+On a higher level, though: This is a HID driver. What does it
+have to do with ACPI in the first place ? The dependency on ACPI
+seems to be random just because [for whatever reason] platform
+profile support is restricted to systems with ACPI enabled. The
+actual platform profile support in drivers/acpi/platform_profile.c
+does not use ACPI at all and should, at least theoretically, work
+just fine without it.
+
+Maybe I am missing something, but this dependency on ACPI needs
+to be explained in the commit message and in the driver.
+
+> [ ... ]
+> 
+>> diff --git a/drivers/hwmon/acer-aspire14-ec.c b/drivers/hwmon/acer-aspire14-ec.c
+>> index 58a60f1c6d4d9..1fe2bb8703307 100644
+>> --- a/drivers/hwmon/acer-aspire14-ec.c
+>> +++ b/drivers/hwmon/acer-aspire14-ec.c
+> 
+> [ ... ]
+> 
+>> @@ -187,18 +282,30 @@ static int acer_aspire14_probe(struct hid_device *hdev,
+>>   	else
+>>   		hid_dbg(hdev, "initial fan speed %ld RPM\n", rpm);
+>>   
+>> -	hwmon_dev =
+>> +	data->hwmon_dev =
+>>   		hwmon_device_register_with_info(&hdev->dev, "aspire14_ec", data,
+>>   						&acer_aspire14_chip_info, NULL);
+>> -	if (IS_ERR(hwmon_dev)) {
+>> -		ret = PTR_ERR(hwmon_dev);
+>> -		hid_warn(hdev, "failed to register hwmon: %pe\n", hwmon_dev);
+>> +	if (IS_ERR(data->hwmon_dev)) {
+>> +		ret = PTR_ERR(data->hwmon_dev);
+>> +		hid_warn(hdev, "failed to register hwmon: %pe\n",
+>> +			 data->hwmon_dev);
+>>   		goto stop;
+>>   	}
+>> -	data->hwmon_dev = hwmon_dev;
+>> +
+>> +	data->ppdev = platform_profile_register(&hdev->dev, "acer-aspire14-ec",
+>> +						data,
+>> +						&acer_aspire14_profile_ops);
+> 
+> [Severity: Low]
+> Should the platform profile handler be split out into an auxiliary device
+> driver under drivers/platform/x86/ instead of registering it directly in
+> drivers/hwmon/?
+> 
+> Hwmon policy is to delegate secondary non-hwmon functions to auxiliary
+> drivers in their own subsystem directory (as drivers/hwmon/ltc4283.c does
+> for GPIO).  This would be the only driver in drivers/hwmon/ calling
+> platform_profile_register(), bypassing platform-driver-x86 review.
+> 
+
+I am ok with that in this case; an auxiliary driver would not add much if
+any value since the profile functions are not really device functions.
 
 Thanks,
 Guenter
