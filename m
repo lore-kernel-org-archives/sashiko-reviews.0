@@ -1,85 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797091288;
-	b=x/cFV3cw6/UtTuQsQ5DH7//vy44GwAcRl+5LV3+4nUKzHEQ61oKLrdYP1A6wGdRpBve/
-	 OuPV+zalww7jBzd4KC6zqw9oKpmxk0vIqI4cdhtJEnB4iKLy9ULsAoAejKhSixknIqe0V
-	 smGrF0btM5nd7CzeA4oHSWARMh6rIriRYnG9Pajh2GKOwFQeTCBh+GaHlUhpm/qc2LPFr
-	 bs8Ke/mS4AmcqK1x0yoqw7kUQx9iSfrVEVlVIb4ZFp/3unhETn1BSM/ibiHIncBve0UV7
-	 LbBjd9cXi3P2nadAQX/F4qPf0QfpW83OYMr0h1qgCSZF7d42047MF7f5D4r7+X43LsQ==
+	t=1797091787;
+	b=SS8psyF7kg0s1EDeQbcnsbTm9Sk5Kdl5evln5/m1yeWfysDWqqlQsyjyUDqqCJeiBhj9
+	 3Kjz2PLMFenXkZY14RmVroUmhBG0jBMJAxBlerwQqwenTw3BGrvxsYZg5Sj/Xw8mz4mFd
+	 dJSAXe50eWr6Z4Ez6UcZIKnLsADBy+vtimm104Xu5YV0W5c5uBCKL1zHxnEtATLCnVlW4
+	 jrdWvoPZqhbVxDX52uUwMVVfOlb2UvjoPfQh1gcD9y5FWu97/cRTELNhu9/GdAULHTbsx
+	 BmJ/U22eZmh9A849IzfDx3MOXNXtfl3L3F9nlQWPiULsTTydWPIumnW/FcGUAD4lOIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797091787;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
-	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=ynnELAAzkDCTfvfcC9K8I2Pp46JMtaAO5AZkMdvmP6Q=;
-	b=2F1m6KT/Cin4ep310q+/2ap8ZfwP9xQ1YdkHOfrSA6GJigPy8OJIU/ThYrgQokb0aeuu
-	 aqVFogsaeRlCzSrPWjYDj9HPugK6kpEhzR/JsHbd4S2TRc/nzAcTKQHRfnCjfzSSUpfBT
-	 +CLzzEAFh05ltaeTe5gHq8ifXguEbkZ/RXKb55l7+fXVXviRyJXPv1fizgecbqpn1JDpo
-	 YnWenvJloIffXedZYtc95RtQqtoU7MCCO8D/wGunJIA6U5D2MF5ORSRvoukb2yUrrMtAi
-	 ZrxF6mC5vUoC5zUC+dvqZYJ5j+QpR2b7XcTgEqPMyNoFCln4Gd4Htf553XPDTVMArRw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=grKvxRXhW30VSqJW+zhTjTB1bPMMHzFLtTu/mTUReFo=;
+	b=GnUG2MJKixdxEzVBRfE1dA7P28CgHQLResiYwjPSsFY9Qt5Y+3FUXHX4mUcqngMy7d7r
+	 k+KIOY3uSQ9UQuflQaknSw7rsGj2x2CvzCjJfEOtbeE3tldLaFs4xUEnnswJTHQ6zDnBS
+	 r9QKo/MIPQ5pns/J0QvklbZHMHIwqgwHqw0cnD3pnX/0eb09xqsuiIJ2dNqhLYba/kZyz
+	 0QAJhojirGFrivuwHE476xz7ExaZbmKOaAXXaL0qJOuQtu9eXDF2TasbEuyqYp3g+yIaD
+	 8WT3RvG2PYo1EwRH5vMmujMiJSknyL3s53Vim1GlfZ3xMhNngndhUIhC5rzXUoDMMZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oWjn0IzI;
-	arc=none smtp.remote-ip=74.125.227.132
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lREiImy4;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC9DE606A331
-	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 16:01:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC9DE606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFA6606A31A
+	for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 16:09:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DFA6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oWjn0IzI
-Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f0440f49f4so22563495ad.0
-        for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 08:01:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lREiImy4
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-491846221ffso1193535f8f.3
+        for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 08:09:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797091287; x=1797696087; darn=lists.linux.dev;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ynnELAAzkDCTfvfcC9K8I2Pp46JMtaAO5AZkMdvmP6Q=;
-        b=oWjn0IzI18ac21MHmNcfjZ17dEpy05JlGBKKRAIxgzRlfq7Vzw+pTpPES10pRXWr3Y
-         lUdpVG6Yo4VEBhUbOfryHLUesmX7Wun/tvhSJaOTvwC5XMMoMSFgPBmdpXRlJuq3/e16
-         f0c/SbCA8ARC3kE2qmPVnjaQvBt+I5AH0O1Pr6nX+4Ecy7v2PUzfBOxdFXKamLHBNAwb
-         m55/UpYpOl6hq28hY2oeIebanWPg3HvpmArBRxB38vzIcq7SkvSHR2xGNUs2gKYuKhdt
-         8TkVtP0jh4UHcqSvdjBssBnOvGPCMNRev/E+GIr2mNeX6OTKGwGt89K7nRGiBXXSB9pH
-         C3Vg==
+        d=gmail.com; s=20260707; t=1797091785; x=1797696585; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=grKvxRXhW30VSqJW+zhTjTB1bPMMHzFLtTu/mTUReFo=;
+        b=lREiImy4Eyz2MN6t1/dzrWZR1Y0mxzy16ABS9hZRJu1hF1hvUoyM4hg6B0eFjDJ63D
+         bGCQFZsDYB3dzw7nB20T159VYVqG9ceq8IGuC2C9weIYsjz8p2d10E0avNpDSOrUUccQ
+         9QxKeEhHohLlOL3sL5QK6e2H7grbR4Nc4De5Pp2G3ScNvK9KBQgugzPwszVvRokAR92k
+         EPIXt4Pj/qQNKFVIlzJq3XqpgXu8Fx1q50g0RTPWTN1gx8jOcU1/FlIMNpHsghinL42Y
+         M+uKYfGQuto9dJC0UeXLq0OL05AfKuOXA9jkiIhXoNirr1o3mVdJBf498PL0CvkIEG5s
+         4HLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797091287; x=1797696087;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ynnELAAzkDCTfvfcC9K8I2Pp46JMtaAO5AZkMdvmP6Q=;
-        b=UPE7Jc9nhnaav75kb42Msu4KluodQ1dV3CSBX9ib+F1tIJBtG4F5yYWvlWwQJAIGH9
-         1kYVntE+Abw8iMBonbyzDlxi3etVQ55rFp0OX9Mb+tLApfWtMrVQM3VYNpRRHqoigz8o
-         IqCf/SGhvDJVvZScgjz7GYX5FjvIUK74pErKjAJ/Bb1ETW7746fWwhFLv9b4LadV1pAK
-         mXtPeiS5+YMIb8AkUjIr5LVnGN3MOEqBAXwcmiMRsF6t3mTTPsw82D0q4Z8PEnJFrSPD
-         oD4K5LDIOl3z0DvgrZ1B4sAGz7BfZsxhJZLHhQ6HNWVu2wkO1T5B2udcf+nnq56jM/ad
-         t9lw==
-X-Forwarded-Encrypted: i=1; AL+hErHMfeOjBO8PzU8p3vEmre7vLGlGtshL45xHAgy/TcqFMDcorXWEygAeEU887IbM96AMXF+jHQcD3bC02/Wk4DE=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9m9GAN8X0ht3hsWGhDZIoCKSZFMaXvI793ElJQE1N8Dfh+kw24
-	Xrlyf5dzA3Pm7/8f1/nCyGAXQD/nDx/GGnZDZbeO0rhT/ssXo30bqVdO
-X-Gm-Gg: AZFdTZdXNHOaRzzvV1wSZeegDa0wwW8v+XD2kH+l0A440aWriK8fwHRHl0zPoaNkX4s
-	xQ7//Y3fBhsg9a2ZfxNUj/5ypkHTFm/HfJI8OWOEG5eLL0+kt+EggtKQQlA3VezceL1kGz5LNEm
-	1A9CTfEYikan3EDsUj6vrxUJCQ7y9W2HqNz6FbB6xAlqgQuoV4e1ojz6jbl8sJDHDbNf7tghssz
-	RagiAOeqiS2FJi0H7bxcff/hSS6OZfz+4+by08uAzGzjpL4RIads7lYbJcj0K488mOwM4YAlnP8
-	IZeab44Us5eRW/Q7jS3YhN157up2BM4grUmkmaULmp6pQwrLDfvuKww5vscBJyUsWnmf3V9X6Ba
-	Q/r+8e/C4DtLC2B1IsCeT+8a7L5Ckcu+XOUliP1keQRxWco8fgSgSQcSwdy2o5lv94GPfJHy4Pg
-	xfvlrnatwcW7e9SPayKsC8ZRmVULk8imDFYexOvvkdg+JPKvWwmVDaxJqMH9kERpsvyQiC33VuJ
-	ILRlBoaoVsoERxFkBN8I7I/lZEW8vzwLqfWf3JzDGaO3vtfRXJTJi5cGkQQxvLe8sk6QK16g4aG
-	v2Z8DxiNcBUPIQdn+hVaBF1WHYoPc8skz6DmVEIFky5svpLMcaNXynUGOeqZ7pDMUfBJxI8M01J
-	4R/OydOrIh0sZRaxOZqA7V7eY1x9jdGMSQPXYWBkd2yFw1P9dqRJTe0O1d/hklA==
-X-Received: by 2002:a17:902:d50b:b0:2e9:3dd0:c8d with SMTP id d9443c01a7336-2f4a93e8745mr11312985ad.14.1797091286949;
-        Sat, 12 Dec 2026 08:01:26 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3079f6esm5119075ad.24.2026.12.12.08.01.17
+        d=1e100.net; s=20260707; t=1797091785; x=1797696585;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=grKvxRXhW30VSqJW+zhTjTB1bPMMHzFLtTu/mTUReFo=;
+        b=2FJxAJMimWUUA9TxaERkCSut85XsI539lpqok9czOjR1TqI0caDHxX+zx0x2GsCHzn
+         0bwyf3mYz326DqvCoCw7Iy7GAX+LyyGXgOlgItg1bTfbHNHPp2KH2PH1AokE0hlvmCv4
+         bwLINJE0TVjtraByZQerfW0cZulgjyDJxYoMfFBj8XCHIexs4/cHKomX8/7KI3EruCUe
+         X/GUW+AiclQz5kanGBTYoof8mBuv/7S3vHPcaHwgoriYWG2/FLeySJyNzhITbfz9qjVl
+         Q/wKwlDasiMTVMC+WTXFS/dKGlva/s+3fgG7izrZJF+LX0Uh5kk//wjiNfM3RJdB9qc4
+         0NNw==
+X-Forwarded-Encrypted: i=1; AL+hErEW/V0qljWXK6yXTKDSRvMXkszh7u53wgvY0+DZCMF316MYJ+Df/SOPbIA8/ErbE0jx8eVflNhXgL5SHRNiwMA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFLfQH41AirHuq14BDcQwSvUNqEDPZGJuw2GqwSmQPzJ28awglB
+	UdLWwA+n3egSuk205GRMhCjzHhbEYI87mSZjN1guUJXaolEhxd9QofID
+X-Gm-Gg: AZFdTZfuyyXW+/vkl24yIfRGvbSlEys6wj4hiIb7/PZYx9UScvzj7RaisX3q4bET4w8
+	9nzknrIW2sRLPDlcJtdIGOu8IQeHe4+VXptUayIs7oN5bsdVhBqoIVDtKkT2K6OxcFVsg79luym
+	rrQPq5PbxuxktqMGeavVJjlgztEQvS+HY4gzSjiu3cmgwap69hNXiGy1q5JmNNiAhyV1FuOdzpB
+	DmSet5HrBkCmIgtcJ8RVB/loNvrKmKJCQD3YA2E1gfpXtsarJ+RPQlvMLlBv6haucXFF+cbSkKy
+	In7Y9iM8ICUpmf0LldfDz2RmuZQasGvja3nFndVqOll6/Az99l7adRTwtv1LYCLF35lB/wkpers
+	So03Ac/wDHJIbYsuDghMJzY3sul5DPGF241pM4As+74ONnvhyDYf38OzKNDGD+G+uW+fjLDsU2d
+	Me1lbw7wapPDcy0Cv+jGGO6Jz3EfoPbR835RSYw516FnPiSMKKyBxlWmxUmRqFpw5/JorL60Tvj
+	CLxJbs/kyspwIGnSoEAkcxRfgrYorxOkD9/EjyCuXKCMhaZNtftqd470YnEAtYFcFRVBpMF3+uZ
+	qOtFsdZqWm0tFrOxtG0Xw2bRvfzTTpQe5FP1CPtTsRfRZcUi7Sbgnw==
+X-Received: by 2002:adf:e001:0:10b0:4aa:812f:4cc6 with SMTP id ffacd0b85a97d-4e4e5a5217bmr2668176f8f.22.1797091785304;
+        Sat, 12 Dec 2026 08:09:45 -0800 (PST)
+Received: from center.. ([131.189.143.225])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b7ceasm13173310f8f.58.2026.12.12.08.09.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 08:01:26 -0800 (PST)
+        Sat, 12 Dec 2026 08:09:43 -0800 (PST)
+From: Orgad Shaneh <orgads@gmail.com>
+To: richard@nod.at,
+	miquel.raynal@bootlin.com,
+	dwmw2@infradead.org
+Cc: linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v2] jffs2: check the data CRC of a node in RAM, not through point()
+Date: Sat, 12 Dec 2026 16:09:41 +0000
+Message-ID: <20261212160942.141693-1-orgads@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-263333@kernel.org>
+References: <20261211114851.3803152-1-orgads@gmail.com> <sashiko-outbox-263333@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -89,34 +100,23 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH mm-hotfixes-unstable 2/2] mm/damon/paddr: return pfns
- covered address from damon_pa_phys_addr()
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Sun, 13 Dec 2026 02:59:08 +1100
-Message-Id: <179709114890.5.10327300832805629412.b4-reply@b4>
-To: SJ Park <sj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, 
- linux-mm@kvack.org, mm-commits@vger.kernel.org, 
- Ravi Jonnalagadda <ravis.opensrc@gmail.com>, sashiko-bot@kernel.org, 
- sashiko-reviews@lists.linux.dev, stable@vger.kernel.org
-In-Reply-To: <20261209142639.87202-3-sj@kernel.org>
-References: <20261209142639.87202-1-sj@kernel.org>
- <20261209142639.87202-3-sj@kernel.org>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-Hi SJ,
+> Neither physmap-core nor Octeon's flash_setup sets map->cached, so an
+> uncached AMD NOR no longer takes the mtd_point() path.
 
-On Wed, 09 Dec 2026 06:26:38 -0800 SJ Park wrote:
+Octeon's flash_setup sets it in mips-next: b28fa14015b4 ("MIPS: Octeon:
+flash: use the simple map accessors without a shared eMMC") sets
+map->cached to map->virt. With both trees the board takes the point()
+path again. The numbers were taken when cfi_amdstd_point() returned
+map->virt; it now returns map->cached, the same address, so the reads
+are the same. v3 says the board needs the mips-next patch.
 
-> Fix the issue by setting an upper limit of the physical addresses.  The
-> limit is set to the highest address that pfn-based conversion can be
-> done without the information loss.
+> The list of pointable MTDs also omits mtdram, phram (when cached),
+> slram, pmc551, and uclinux.
 
-Looks good to me.
+Right, I listed only the flash ones. Those are RAM-backed, where a
+buffer costs a copy that point() saves. v3 lists them:
+https://lore.kernel.org/all/20261212160922.141565-1-orgads@gmail.com/
 
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
-
-Thanks,
-Aveline Noir
+Orgad
