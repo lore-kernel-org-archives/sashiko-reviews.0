@@ -1,67 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179471;
-	b=bkr3V/Q74pVDrqbPZVl9B/NToBxdU+fosWJ311wr4mVySnvmKcrYJ20vHVWBNgAVB0tg
-	 149ffQ9dCEqQ9Xm9FZgsxNv0XLlifKdSssIIYqsTQkOgmH4JjsqUTsxEA8RSArQohwFVB
-	 ryNP4Raeq/1XYFz0uQAqzc3F4DzuovExgT1EpldXjbJQjEnxQ1NQZEOXS/VFE6Ob/tuWG
-	 3ioZ3gtADw5uL5t1MhjGAbr6K6fSZu7ZTT6EBeXQ635zvyHWkQi+mKzFyHpzMhwsventh
-	 Ct1p5h9dbrWsdm6BhVH41YCitYgqPdgRNNXNU4IssZU3C/l3U4yoNbmfxeXAIirIfOQ==
+	t=1797181656;
+	b=gPM0b/lvIXzucLTrrGy3lKkr6ubeQVXg8RVL8Suu7SLgnij77cNfQlMK6UZq3p0xv1TE
+	 hFXL3ohVoSHx5p8l60pTYaX7FfidRXdGZdpp0oHcMOwcSJpiSQcrUkt0JAE5tK+NuNEP1
+	 LZ5vObVGTPPiJeODbYJAuI62N2xsAZBbxD2sosOCeN/sCUTGku3aCMhMH1rKji+egXagP
+	 JSbax/C2oPIVzSF8RraN8wO8H69n1ftB5wVaWkP0bOOQFJr/uMaIECatC5dk6fY2XKxb0
+	 +bUO0Xz3xBzYQk6ZY+uK7VusOpuRvPvR9AfZk0WfFn17VInRXvtzYEGi9vCooAKEbcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179471;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Debian-User;
-	bh=4fyQ3O7T4QUm+FKZqCekgSQorPo9mPpl0Y4qGRCh4jk=;
-	b=I7nnNMrudvPP/OuGh1eZZ+kNADG313KRR9E0n7SzEeZJtasNbZYTlOCIWV/ujyHbODav
-	 70QYnDJ/P8+5XSyyHngSE+o/kCvFBmb3VFsC7rjR4ssjCvakKwTv0dfVE0bNNG7nlS8SC
-	 8q6jRAaESYqoVwhUIW05olUSRjnNaQ8ajPsjVRo0J8BdyJkHxkYrU8zAPJtJ63JSM0hLo
-	 qoCDZL3k5UUkFo3rD6az+bOPhYFVf+kRX0ZgSd1F5Vi18C2wUouq4HMdGn+qU4HwRMslo
-	 3jKNqQAGoR3xgTihCtbFXP9BAP89ra2DxyVIpFBOSA5WEnfYh9Ba3oxA/jxckOAnF+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181656;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=XgoWT1z5V1nIGuEyJutQza+2rAqr3tmTWHErV28iMvg=;
+	b=eFxmQzwRc/mvJODTdWfLXNq4QMy7Mtq9Gk/CIGT0HAPsMX9ZtZiqMtrabJMwtxasTlf8
+	 9dcVIbE3JzdwNar2XNVy/jT7JVMWgxYsIYVJMk5pOyE/507sRzliDAJ4LJdrOGUR9PJWV
+	 FUnUIJSwmMBqdQk3AxkXQjHplXSUga1kJjisfOLvC2lqeAvp/2tIpS5vBYY/18O0Oi8p8
+	 4VKRwDau5qi93SVWRwXSsdMlwfD8uSB1oOgqN/BLg1vMhQDpDrNrzFJUqy9SJrPlZoK5K
+	 e6mTBmTRXbSzP0cHeAek480iHoTQFXLHpknW7ukfdPsy1+c0067TS5CL2n+frEJWmcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=UkK2wEWM;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YE/EjGo/";
+	arc=none smtp.remote-ip=74.125.227.130
+Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7C1A606A31D;
-	Sun, 13 Dec 2026 16:31:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7C1A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 943A9606A331
+	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 17:07:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 943A9606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=UkK2wEWM
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=4fyQ3O7T4QUm+FKZqCekgSQorPo9mPpl0Y4qGRCh4jk=; b=UkK2wEWM1cEzGfliOygNfrMNUM
-	x/Ys5+AbHvc8VtduPPMuATsqIKlAw1OpHtc3Zxcq/Qr4Wr8riCGjfGWNV6i8hLGixA3lWSOW1gpSu
-	RQexfQUxMPVyOBloGRy8yW1rDpT5CvZE6HudUgGl1q9bB95bF1P1hcwvXLKPu2vtvcib/TeZ/kZOA
-	3ChM6Z1RR4YcTFTgMesv8NsN6w8z0Fc2uerysxubuqhQISMiVSyz3HBBIYsabcJ9SDfPgwUE+jPV+
-	+TRJFOSrRokBSycOyYpgpQrXemSDzoMD19x8Om55Ykt/mIey/TUpgrbwTEJDfd/96CNIMthnNe4QU
-	ecMmIz0g==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xcmTb-0032FN-0E;
-	Sun, 13 Dec 2026 16:31:07 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Guenter Roeck <linux@roeck-us.net>,
-	Maximilian Luz <luzmaximilian@gmail.com>,
-	Ivor Wanders <ivor@iwanders.net>
-Cc: linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: [PATCH v3] hwmon: (surface_fan) Expose fan1_min when minimum-speed command is supported
-Date: Mon, 14 Dec 2026 00:31:00 +0800
-Message-ID: <20261213163100.1193405-1-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YE/EjGo/
+Received: by mail-pj2-f2.google.com with SMTP id 98e67ed59e1d1-3b8af9b3a7eso1215007a91.0
+        for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 09:07:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797181656; x=1797786456; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=XgoWT1z5V1nIGuEyJutQza+2rAqr3tmTWHErV28iMvg=;
+        b=YE/EjGo/VSTXUArXHUwrlbObYzU13pyShnENdoXY0yRSZqDaiiB9vRHw9oVXCEcdSX
+         opI2QyM6w8M9MF4MehcF4GayqUnGSo7IGOOE48gTTe6xIr5jSnnDtyXUP1nSgJs0ayL8
+         R3UuZAZ3Lu9hQYgAtFQoBcoSdpPFocMsSWYU89ri504PJv7V8NZz5JI5QPnHE+6H/Eo3
+         e446oq+o3mSiWgolPcShR+aKM+dkgVosEAk+aYorXhrX6Csvfil2qKYRoVs54Jb3STGJ
+         xBiFoMTya3KPXD4CR8f0Oh1AQM/vk/XZSzpkCurhHbidxYoFk2uiy1oZxtD+ixO6VH0M
+         Gd8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797181656; x=1797786456;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=XgoWT1z5V1nIGuEyJutQza+2rAqr3tmTWHErV28iMvg=;
+        b=iUEy/0Oo78hEfS9D797/OSo8+s9iIs/P/LGDVod6wgJS5xirrk2waSBeXHZIzBDyhS
+         rkAYFn1iFGl7dbphWoSV21L3n69U4r4sKHWycMCkBLP7344yNbJxiuehunEo5oRLNgSW
+         JNIdnW2jd/+koALoaddTY/tkmqBXx2H7qdBc/lisw0g9u/rqVg3xQwPAhFF4+RjaRuig
+         W+VW2kst+AESGRQduHvAybJddY+3DliG59oTLmJ4Fm04Yqnlva7gj0qodJqeoFOux6of
+         9LpC5fuiqV0EXVuTTmAqyiUBu8JsRcUybOVtLnbOQ2slj1PWb3/Wc4pI21li+Tj/SIDi
+         FFiA==
+X-Forwarded-Encrypted: i=1; AL+hErHSeNKqucKTN+eATrCGsCvBTMUOsmR5NkWNKXiFe2zVPT3seQZ/CgSE9tF1RgAimiDKlOYP9dotGbOH6QJdrRQ=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGY6/1hf4QKRclQ8l12jnuzLvsFWmEX31pveg6byYU1i+a1tCgO
+	+p/tqK1q1q2p5BBR5CpwEWCHABEQdKiP4GS/jCSmF8OYA1Fz3UC/YviP
+X-Gm-Gg: AZFdTZdvMd6spAApduYQlrFHiy0f8Fd85o25DT5Ruq5uL+IZxnmPhS9QVCdAYAY9Y8d
+	GBt1zc0rmK+jEEaQVW5gU/T5VqcLU0VnVKkXWxsK3P+mDojpwm+8maoMiToZ44btP2pteHzN7eI
+	BZi6alYsHIOtPqqkBt5KkxNKgdaWCimBV8L1sF+g8EYVsuMl/FJGteyfpYOBtyyuzHs3mM0RgCC
+	81Pst3s7wGcbv/QTEyWuNMgRhMrionwDn+g3P9vzgQrNfir8H2niO98IszTYHQ8PK1q/grDos4a
+	aSNH2mWpdKkBM99+lfG+/gH5BvTOmMrqeiMd+YLS5+GasmdpT0xwnsKryj9FiuRSnMMJkfAm6bT
+	sOFPQGm2tXjrCtgfsK6Bbd+vAREkG79N6PPGBOohL7XTxmWqI490vDAvmU1YyYt3LqSaJPkB8tz
+	vHdEhYxTTUNHCXrHwLgkDLMEpiirnnAcjiknUbuKeWgG6eKrBj3ZbFr9a8Z+NU5kNllPcZ6Q+Za
+	w0wnUBCHzYhuOQn1N0OOeGi64pJaEDUN1YisbVxHxstJSnQwuh1IlkpcZ90Y2DkLBDJnTsjYS3E
+	G3xy/YhEgzIteRq9v3W0aIq+4QqaonjlIdFj9Dk1d0oNQrtrQegLznyVvYSeS2bKNYeml7MwjD0
+	+PU/jRuU/DEpvTzSpVz8GuQTBFHHxTEKNrxb66ohfokhkbzMLlVHn2AKH/f48xys=
+X-Received: by 2002:a17:90a:c884:b0:3b8:adaf:db13 with SMTP id 98e67ed59e1d1-3b8e9ff3ec2mr2566709a91.30.1797181655848;
+        Sun, 13 Dec 2026 09:07:35 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf5542b7sm12721784a91.17.2026.12.13.09.07.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 09:07:35 -0800 (PST)
+From: Aveline Noir <jm5905938@gmail.com>
+Subject: [PATCH v3 0/2] mm/hugetlb: fix subpool accounting of unbacked
+ charges
+Date: Mon, 14 Dec 2026 04:05:18 +1100
+Message-Id: <20261214-mm-hugetlb-subpool-pending-v3-0-a44500af0852@gmail.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -71,277 +93,66 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12Myw7CIBBFf6WZtRMtKo3+SuOCxxQw5RFojUnTf
+ xd05/LcnHs2KJQdFbh3G2R6ueJiqHA+dKCsCIbQ6crAToz3rL+g92hXQ8sssawyxThjoqBdMDj
+ oiQ/6qvlNSKiBlGly7298fPy4Xp6kllZshhSFUGYRlG2T98f/djNg3z+Qxe2EqAAAAA==
+X-Change-ID: 20261214-mm-hugetlb-subpool-pending-7df67d5d69ab
+To: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Usama Arif <usama.arif@linux.dev>, 
+ Karl Mehltretter <kmehltretter@gmail.com>, 
+ Ackerley Tng <ackerleytng@google.com>, Zhao Li <enderaoelyther@gmail.com>, 
+ Jinmeng Zhou <zhoujinmeng@bytedance.com>, 
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
+ Wupeng Ma <mawupeng1@huawei.com>, Lance Yang <lance.yang@linux.dev>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>, sashiko-reviews@lists.linux.dev
+X-Mailer: b4 0.16.0
 
-The EC FAN 0x0b command sets a minimum fan speed; 0 restores the
-default.  Expose it as fan1_min, gated by the has_fan_min property
-added by the platform/surface patch (Message-ID:
-<20261213055006.1963587-1-emfox@debian.org>).
+Hi Andrew, Muchun, Oscar,
 
-The EC keeps its own curve; reads return the last value written.
-FAN 0x17 has no response on the tested Surface Pro 8.  Values are
-clamped to 0..U16_MAX.
+On hugetlbfs mounts with size=, hugepage_subpool_get_pages() charges the
+subpool before the caller has global backing. Patch 1 keeps that charge
+out of the min_size= accounting until backing is obtained, so a failed
+reservation that overlaps a release on the same mount no longer leaves
+the subpool short of its minimum. Patch 2 drops the charge when
+alloc_hugetlb_folio() fails instead of leaking it.
 
-The floor is cleared when the driver is unbound and re-applied after
-resume or hibernation restore.
+v3 adds patch 2 for the pre-existing alloc_hugetlb_folio() failure leak
+that Sashiko pointed out on v2 [1]. With patch 1 alone, a mount with
+min_size= keeps its minimum while mounted, but the leaked charge still
+prevents the subpool from being freed at unmount, so the minimum stays
+in HugePages_Rsvd. Patch 1 has the same code as v2 and now carries
+Jose's Reviewed-by.
 
-Tested on a Surface Pro 8: writing 3000 reads back 3000; writing 0
-clears the request.
+This series depends on 92328f692775 ("mm/hugetlb: serialize subpool
+release with folio reserve restoration") in the mm tree, so please don't
+backport it to stable without that commit.
 
-Signed-off-by: Emfox Zhou <emfox@debian.org>
+Tests passed in x86_64 QEMU with KASAN, PROVE_LOCKING, DEBUG_VM and
+DEBUG_ATOMIC_SLEEP.
+
+[1] https://lore.kernel.org/linux-mm/sashiko-outbox-266563@kernel.org/
+
+v2:
+https://lore.kernel.org/linux-mm/20261212-hugetlb-subpool-pending-v2-1-1be9842c3842@gmail.com/
+
+Thanks,
+Aveline Noir
+
 ---
+Aveline Noir (2):
+      mm/hugetlb: exclude pending charges from the subpool minimum
+      mm/hugetlb: fix subpool usage leak on alloc_hugetlb_folio() failure
 
-Changes in v3:
-- Clamp fan1_min values instead of rejecting them.
-- Drop the redundant has_fan_min check now covered by is_visible().
-Link: https://lore.kernel.org/all/20261213155048.306862-1-emfox@debian.org/
+ fs/hugetlbfs/inode.c    |  3 +-
+ include/linux/hugetlb.h |  1 +
+ mm/hugetlb.c            | 92 ++++++++++++++++++++++++++++++++++++++++++-------
+ 3 files changed, 83 insertions(+), 13 deletions(-)
 
- Documentation/hwmon/surface_fan.rst |  19 ++++-
- drivers/hwmon/Kconfig               |   7 +-
- drivers/hwmon/surface_fan.c         | 117 ++++++++++++++++++++++++++--
- 3 files changed, 133 insertions(+), 10 deletions(-)
+base-commit: 596355856fa1c93be4a1f962f1a51e8de3b2f4be
+change-id: 20261214-mm-hugetlb-subpool-pending-7df67d5d69ab
 
-diff --git a/Documentation/hwmon/surface_fan.rst b/Documentation/hwmon/surface_fan.rst
-index 07942574c..fb2740dbb 100644
---- a/Documentation/hwmon/surface_fan.rst
-+++ b/Documentation/hwmon/surface_fan.rst
-@@ -5,7 +5,10 @@ Kernel driver surface_fan
- 
- Supported Devices:
- 
-+  * Microsoft Surface Pro 8
-   * Microsoft Surface Pro 9
-+  * Microsoft Surface Pro 10
-+  * Microsoft Surface Pro 11
- 
- Author: Ivor Wanders <ivor@iwanders.net>
- 
-@@ -13,7 +16,9 @@ Description
- -----------
- 
- This provides monitoring of the fan found in some Microsoft Surface Pro devices,
--like the Surface Pro 9. The fan is always controlled by the onboard controller.
-+like the Surface Pro 9.  The fan is normally controlled by the onboard
-+controller; on devices that support it, ``fan1_min`` can request a minimum
-+speed floor through the EC.
- 
- Sysfs interface
- ---------------
-@@ -22,4 +27,16 @@ Sysfs interface
- Name                    Perm    Description
- ======================= ======= =========================================
- ``fan1_input``          RO      Current fan speed in RPM.
-+``fan1_min``            RW      Requested minimum RPM floor, 0 = default.
- ======================= ======= =========================================
-+
-+``fan1_min`` is available only where the fan node advertises support
-+for the FAN 0x0b minimum-speed command.  It accepts a 16-bit RPM value; 0
-+restores the EC default.  Reading it returns the last value written by
-+the driver.  The floor is cleared when the driver is unbound and
-+re-applied after resume or hibernation restore; both are best effort.
-+No ``fan1_min_alarm`` attribute is provided: this is a control
-+setting, not an alarm threshold.
-+
-+The driver also binds on Surface Laptop 5/6/7 and Laptop Studio 2, where
-+only ``fan1_input`` is available.
-diff --git a/drivers/hwmon/Kconfig b/drivers/hwmon/Kconfig
-index 18c682e1a..066cef947 100644
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -2326,10 +2326,11 @@ config SENSORS_SURFACE_FAN
- 	  have a fan, like the Surface Pro 9.
- 
- 	  This makes the fan's current speed accessible through the hwmon
--	  system. It does not provide control over the fan, the firmware is
--	  responsible for that, this driver merely provides monitoring.
-+	  system.  On devices that support it, fan1_min can request a minimum
-+	  fan speed; the firmware still owns the fan curve.
- 
--	  Select M or Y here, if you want to be able to read the fan's speed.
-+	  Select M or Y here, if you want to be able to read the fan's speed
-+	  and, on supported devices, set its minimum speed.
- 
- config SENSORS_SURFACE_TEMP
- 	tristate "Microsoft Surface Thermal Sensor Driver"
-diff --git a/drivers/hwmon/surface_fan.c b/drivers/hwmon/surface_fan.c
-index aafb4ac92..863536cfc 100644
---- a/drivers/hwmon/surface_fan.c
-+++ b/drivers/hwmon/surface_fan.c
-@@ -9,6 +9,7 @@
- #include <linux/hwmon.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
-+#include <linux/pm.h>
- #include <linux/surface_aggregator/device.h>
- #include <linux/types.h>
- 
-@@ -18,15 +19,32 @@ SSAM_DEFINE_SYNC_REQUEST_CL_R(__ssam_fan_rpm_get, __le16, {
- 	.command_id      = 0x01,
- });
- 
-+SSAM_DEFINE_SYNC_REQUEST_CL_W(__ssam_fan_min_rpm_set, __le16, {
-+	.target_category = SSAM_SSH_TC_FAN,
-+	.command_id      = 0x0b,
-+});
-+
-+struct surface_fan {
-+	struct ssam_device *sdev;
-+	struct device *hdev;
-+	u16 min_rpm;
-+	bool has_fan_min;
-+};
-+
- static int surface_fan_hwmon_read(struct device *dev,
- 				  enum hwmon_sensor_types type, u32 attr,
- 				  int channel, long *val)
- {
--	struct ssam_device *sdev = dev_get_drvdata(dev);
-+	struct surface_fan *fan = dev_get_drvdata(dev);
- 	int ret;
- 	__le16 value;
- 
--	ret = __ssam_fan_rpm_get(sdev, &value);
-+	if (attr == hwmon_fan_min) {
-+		*val = fan->min_rpm;
-+		return 0;
-+	}
-+
-+	ret = __ssam_fan_rpm_get(fan->sdev, &value);
- 	if (ret)
- 		return ret;
- 
-@@ -35,14 +53,46 @@ static int surface_fan_hwmon_read(struct device *dev,
- 	return 0;
- }
- 
-+static int surface_fan_hwmon_write(struct device *dev,
-+				   enum hwmon_sensor_types type, u32 attr,
-+				   int channel, long val)
-+{
-+	struct surface_fan *fan = dev_get_drvdata(dev);
-+	__le16 value;
-+	int ret;
-+
-+	val = clamp_val(val, 0, U16_MAX);
-+	value = cpu_to_le16((u16)val);
-+	ret = __ssam_fan_min_rpm_set(fan->sdev, &value);
-+	if (!ret)
-+		fan->min_rpm = (u16)val;
-+	return ret;
-+}
-+
-+static umode_t surface_fan_hwmon_is_visible(const void *drvdata,
-+					    enum hwmon_sensor_types type,
-+					    u32 attr, int channel)
-+{
-+	const struct surface_fan *fan = drvdata;
-+
-+	if (type != hwmon_fan || channel != 0)
-+		return 0;
-+
-+	if (attr == hwmon_fan_min)
-+		return fan->has_fan_min ? 0644 : 0;
-+
-+	return attr == hwmon_fan_input ? 0444 : 0;
-+}
-+
- static const struct hwmon_channel_info *const surface_fan_info[] = {
--	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT),
-+	HWMON_CHANNEL_INFO(fan, HWMON_F_INPUT | HWMON_F_MIN),
- 	NULL
- };
- 
- static const struct hwmon_ops surface_fan_hwmon_ops = {
--	.visible = 0444,
-+	.is_visible = surface_fan_hwmon_is_visible,
- 	.read = surface_fan_hwmon_read,
-+	.write = surface_fan_hwmon_write,
- };
- 
- static const struct hwmon_chip_info surface_fan_chip_info = {
-@@ -50,18 +100,72 @@ static const struct hwmon_chip_info surface_fan_chip_info = {
- 	.info = surface_fan_info,
- };
- 
-+static void surface_fan_clear_floor(void *data)
-+{
-+	struct surface_fan *fan = data;
-+	__le16 zero = 0;
-+
-+	if (fan->min_rpm) {
-+		int ret = __ssam_fan_min_rpm_set(fan->sdev, &zero);
-+
-+		if (ret)
-+			dev_warn(&fan->sdev->dev, "failed to clear fan floor: %d\n", ret);
-+	}
-+}
-+
- static int surface_fan_probe(struct ssam_device *sdev)
- {
-+	struct surface_fan *fan;
- 	struct device *hdev;
-+	int ret;
-+
-+	fan = devm_kzalloc(&sdev->dev, sizeof(*fan), GFP_KERNEL);
-+	if (!fan)
-+		return -ENOMEM;
-+
-+	fan->sdev = sdev;
-+	fan->has_fan_min = device_property_read_bool(&sdev->dev, "has_fan_min");
-+	ssam_device_set_drvdata(sdev, fan);
-+
-+	/*
-+	 * Register before the hwmon device so that devres runs this after
-+	 * hwmon_device_unregister(): no sysfs write can re-arm the floor.
-+	 */
-+	ret = devm_add_action_or_reset(&sdev->dev, surface_fan_clear_floor, fan);
-+	if (ret)
-+		return ret;
- 
- 	hdev = devm_hwmon_device_register_with_info(&sdev->dev,
--						    "surface_fan", sdev,
-+						    "surface_fan", fan,
- 						    &surface_fan_chip_info,
- 						    NULL);
-+	if (IS_ERR(hdev))
-+		return PTR_ERR(hdev);
- 
--	return PTR_ERR_OR_ZERO(hdev);
-+	fan->hdev = hdev;
-+	return 0;
- }
- 
-+static int surface_fan_resume(struct device *dev)
-+{
-+	struct surface_fan *fan = dev_get_drvdata(dev);
-+	__le16 value;
-+	int ret;
-+
-+	guard(hwmon_lock)(fan->hdev);
-+	if (!fan->min_rpm)
-+		return 0;
-+
-+	value = cpu_to_le16(fan->min_rpm);
-+	ret = __ssam_fan_min_rpm_set(fan->sdev, &value);
-+	if (ret)
-+		dev_warn(dev, "failed to restore fan floor: %d\n", ret);
-+
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(surface_fan_pm_ops, NULL, surface_fan_resume);
-+
- static const struct ssam_device_id ssam_fan_match[] = {
- 	{ SSAM_SDEV(FAN, SAM, 0x01, 0x01) },
- 	{},
-@@ -74,6 +178,7 @@ static struct ssam_device_driver surface_fan = {
- 	.driver = {
- 		.name = "surface_fan",
- 		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
-+		.pm = pm_sleep_ptr(&surface_fan_pm_ops),
- 	},
- };
- module_ssam_device_driver(surface_fan);
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
