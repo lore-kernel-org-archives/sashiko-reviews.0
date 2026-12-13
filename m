@@ -1,89 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181706;
-	b=J9Og074TDAJgRlBdd4fn2LTjocPh10esmOSfdch4i6nMaeG/+oZp+V1yW2GB5vhd3qzi
-	 vD4gnZyeIrQu1p8ZZyjwBCtprzi+ardXboqfPH13myYmaroyF7fPheOpVG0YtFTrc5m3r
-	 xo279oOWd4C0y+VtJzz+MQKSya/VtFO6IdFD2N83MRFwoauFw5h1FS4X8dJzWkMWjOPnA
-	 My03GUV+I6an2Mz01xe/tZzUVKvrV7kMlRhfoHxEnOx3Utj2pXIcD7Y2oflGfn8xeV4hL
-	 adTksbB4w8oAAyUaNHCgtrV2YLpXHczw5uTFse6WDXZjWx+xT2V7hzF4EL3zx2q1XTQ==
+	t=1797181797;
+	b=Ek3cDhzfP9YGisQ58f2v+Vc4LlCbJDcDB3YPwNq+q7lJi/ZNsYwgwsiKg4g8N9C/f6cb
+	 boYKKhikXyq1Ur4aMNuRps0gNy2KtKRdOv6+0mk83b47gFWrgBtp3/AMCWuDREExEE5AB
+	 Uy+KesGQjhT0pqzvbg1iXdeQ/K2KykPHnIDv0b8XSAFxDzFWU+45kbsXsyccFAY5tvpiL
+	 kKO0Sy0a8a6PQ7bk5q9lSeuihJ73sEgPYkX6J6GIzJkQy0sZHDzhjfC/BgEKUGVwg4zld
+	 HC2CD2PHJZT6Fhvj3yDqRa8oYoZs9/tg2Uo1U+cIzXcuzPDivffB3eUOtsX4hIk716Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181706;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=+rpcXSQ+oXNp+22cpvD2yOzNg2xx7Q16Jd9OChgNl6o=;
-	b=gvcoYDXtq1lVjzvy73dFFW/V6AxapdguHUOqtShIh05k8+VctvtnF1ePHUpJUtyGXxdW
-	 bwfKrKAB2ltDKaLx+0f8pCp9iQGLGm+lXZ7zVuTomfcmt/XZAiPnUyAI1ty0HkgXdd0hs
-	 /EoOViiS9O/3eoSWyOuyPsPusTxcMxy9AqzHFZGPiDGdVdKZPNfH22fg9j6oleqAl8lz3
-	 8oLRYSWqMyBL1lbNL+CjkCLrW9BywckOIcfoj8OOX/LmIpUhtGnEbBEXKmMCThZVtFPZO
-	 jji+3PzVzLQejNj4ZlclpQuybJqwXyWOsBkiYJnhlcg0KBPwSatZHLKZyUJD45OVhWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181797;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=ByYT7FpvsKZcKydXcr5whnCb5ZKPyefioZy6MfCbOWk=;
+	b=RPiEsAsuDfSZd2aV9qccde1R2O2/sK8N/Y9jyn1x03jGQt6wAnL8RNaE+o8efmQtCJKe
+	 d03viBbyXJtyUYlg79VOQbui4LcDTNPWco7O+XSM3N+tf/L4bYu9f4daA9zzUSWplhfXw
+	 bG8fRXsIaSuA8N/yQvmOE1qdPO308E3BMA3RRrrwbjDnhhq3ggonsXrk0ZOmKlol+7Mf0
+	 OqWtzEf6In67aWZOj7nd6o8I4uoI2WC8mhTFB+Dw48R40T7JNIRfKgYXc/5KKtK4L/4pl
+	 +snS8BvKw6/BS2R0FBhoF7N3dis2rweMPSsz13fsBa1waUNeF7KodcJXcQdrgluFDYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qh/PXKfl";
-	arc=none smtp.remote-ip=74.125.227.132
-Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=tz5dgfq+;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63CCD606A31D
-	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 17:08:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63CCD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F507606A31D
+	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 17:09:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F507606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qh/PXKfl
-Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f04824c47bso8158485ad.1
-        for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 09:08:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797181706; x=1797786506; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+rpcXSQ+oXNp+22cpvD2yOzNg2xx7Q16Jd9OChgNl6o=;
-        b=qh/PXKflI0tV7qALR/GU73TWnW4PR5D89iq84P720KbhPOrhlWeUR/FwYBWsAgxgRC
-         X3YZxpoJ+/DZFx37L6zc2LM0Jto8NByNFmG3VyXXYxRtwj3oi9J2VStJc51A2wNeaNDa
-         z8GL1EwTGYCj3FpnR7omYNAPJIAUuv6iT0RycKqxPUESMmecr/JogUQVLrGGw0DVMAdC
-         eo79rB+SCf5sxzoRCUXUSuEBsw8uMKQQlWnfstG5vwx5aHlfYeU1BgJE4p5cIHtMZqLK
-         mWLlF8nDw867Nl6k/A313Y3Wci45H396mFGXw/wliAfdAppNfaNIVJWFpqSIT06UkxLk
-         gtTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797181706; x=1797786506;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+rpcXSQ+oXNp+22cpvD2yOzNg2xx7Q16Jd9OChgNl6o=;
-        b=rencmbpUjSzw+RYH+JYZDg3lSWq/Xp+DZ/n9f18zkYHfQHXqOOCyNv8Xn3ZE44BK/H
-         R1efydxTVa5CK5P/xKvIt+xXOXMVTo4pZwgRRj/8SUSgMpwM++rUQBlUkLPMDgnFlv3H
-         rZBVfxVzmoTfoWVa/5fMXtjwJnH2rAzFV8KqXlUeJ35m9UzNLr7Z/29cJZCaA+AxPueF
-         8cIZx7/PWhuAgc5LIbfUFAlkwWGG/j0FFX2u2SIJAhWDhUN+OWTi1Duw5NSSUuJYm3U5
-         HpnsdC1FK1dhR6/CbDb0SfzJS9Hwl5uAHmhklRtTunIHSswYt5eefXAXjE/WtxHT2mHj
-         WllQ==
-X-Forwarded-Encrypted: i=1; AL+hErE6MKHmzxzs2n/DSNqQpfNUxD+77nUvjxFtkqGqon1z0gbeM2vy9HqwM3UqhuTDGwMz3DFi9vWzIvl8GBTYWng=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+QE4mqkIgSQQr49W79cmwHAceieuMXBmEWBpKklmr20XmqJd6s
-	d9wvm9VTLkOL4vmCBf7vem01uxLdKzU5UQwbUYkuerLRmiaE2aYAAOo2
-X-Gm-Gg: AZFdTZdsZAH6GnwsinkTuMXSM0lQeghjHZROzxMfhxtu1uU9MTuwpSqKohntJagCk8+
-	NK8no+kmIzOXWeB2gRJ6JCjIep3/0MvFQYEgqhTFEheGZa8+vrKa0U3GV6h8jC9z7pQefDRQxkf
-	gezdtmn4aGTIytb91ZDrEemLF+D2yIZfhMU3hlA4yNoU/4Sq7PTshzzmoWyl1YG0J3jHjkYbZBr
-	ObPutXMGEcITDw0nCHcV69akhPJ6wAKS82IYzrrIzKbLrzDyH7ITfrBJGMhHjQpDUyi/tbeixeU
-	pzGMQZ5ejlgYZiRKP/29BameVzpj+8KiknN04dWa9cL2IBmqmzoAhlNdv2uG5+Yu8tiTT843xT3
-	QFFxYrkPnFmXZEJhQl34lybTaDdlkUr9dsIR9qTVE837jBI/zx89WiMAthAF7qsGtn0ALMjhVb4
-	aKI+N+VeI8VRGiPt3eZPb1ispc6bQdIyvGvx7Z8pusAEDOxmIzrGPWCg3mZ2cjUrmjtESrm/O/g
-	yCibghuEkdpyzoGVeSLK02XKng6cE2n4vVctfz4q9OAOXNG/a02IqKToPq8VoPTVKJcVaoNQA3q
-	M2UouSKB4fCLUWnvLtyT8iVaed1ff/FT7em/uzmgbW6jsVcsxS64k9GewgKrqd1tZQ/+6C7r3Wk
-	VtSddrKPtc28jPWiFNbjvA5msMopUO/v0CbfsYONNQC2gQ9AZOJd014Hb4an09g==
-X-Received: by 2002:a05:6a20:a122:b0:3e2:2234:62a with SMTP id adf61e73a8af0-42341f1c7c5mr3392144637.55.1797181705677;
-        Sun, 13 Dec 2026 09:08:25 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbda42asm1166104a12.16.2026.12.13.09.08.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 09:08:25 -0800 (PST)
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Mon, 14 Dec 2026 04:05:20 +1100
-Subject: [PATCH v3 2/2] mm/hugetlb: fix subpool usage leak on
- alloc_hugetlb_folio() failure
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=tz5dgfq+
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
+	by cmsmtp with ESMTPS
+	id ciFIxhEwb4vCDcn59xtuxl; Sun, 13 Dec 2026 17:09:55 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cn58xMIVPhDA5cn59xV6CS; Sun, 13 Dec 2026 17:09:55 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b1ed163
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=xNf9USuDAAAA:8 a=GF9jFtDx7QhhGnFNJvcA:9 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=ByYT7FpvsKZcKydXcr5whnCb5ZKPyefioZy6MfCbOWk=; b=tz5dgfq+kyDy
+	aXZDUYABJDAtsf7LHoPXk9r6UCTByEn0nBvMqrRLanGTUljwUWL8aiqLC0+dWER3xB/jkk6S8PEbx
+	gH6NzbIxlU9sP3i/kxtXGUHLs9lTmrDSZgiqjEnkgBBH2UZ9P4Sb7k3k31OK4dLHq2GopIVcst2YG
+	Nyr+6yzdiW+vii0BTBu3LjqrhkeO1y9uSTM0RHg259B5gyjcJQAVcAzyTY5HYE3HdrjF7mTEn0B99
+	aD76e7Pir1blr/a4qOCsicClCSgHWRNLo0WSJPIBarFNxYpPzm+T6hz7qtlKE3oz4H7+MynkCs1wa
+	CAbiBp7PCXxUAvR0tq7/og==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60742)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcn58-0000000458y-3ABk;
+	Sun, 13 Dec 2026 22:39:54 +0530
+Message-ID: <fc9999e4-59b4-488f-9990-c3f0a609c10d@roeck-us.net>
+Date: Sun, 13 Dec 2026 09:09:53 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,117 +76,150 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] hwmon: (surface_fan) Expose fan1_min when
+ minimum-speed command is supported
+To: sashiko-reviews@lists.linux.dev, Emfox Zhou <emfox@debian.org>
+Cc: linux-hwmon@vger.kernel.org
+References: <20261213163100.1193405-1-emfox@debian.org>
+ <sashiko-outbox-266975@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-266975@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-mm-hugetlb-subpool-pending-v3-2-a44500af0852@gmail.com>
-References: <20261214-mm-hugetlb-subpool-pending-v3-0-a44500af0852@gmail.com>
-In-Reply-To: <20261214-mm-hugetlb-subpool-pending-v3-0-a44500af0852@gmail.com>
-To: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Usama Arif <usama.arif@linux.dev>, 
- Karl Mehltretter <kmehltretter@gmail.com>, 
- Ackerley Tng <ackerleytng@google.com>, Zhao Li <enderaoelyther@gmail.com>, 
- Jinmeng Zhou <zhoujinmeng@bytedance.com>, 
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, 
- Wupeng Ma <mawupeng1@huawei.com>, Lance Yang <lance.yang@linux.dev>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>, sashiko-reviews@lists.linux.dev
-X-Mailer: b4 0.16.0
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcn58-0000000458y-3ABk
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:60742
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 3
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfOD1fBWzdWjP2/yUCcAkQ3MArl3b9ps6UJj9DdUg/8l0xkrO/pWVPUeCBYZEi21HmMvKQUBKcP6DtW0RtzEwhoStYz2ovRel/BEofZWRUoDXfIWldTmL
+ jc7HA3x2hUttPBZ47yl/Vyh56hdb/G2OxiJCte309hiRm7XJIqju7EJVoiSBuAL2D1NPG9PDsYLl9Q7PcF4B8ZYUUKLi1myJk55qSrTeqJC18VVxsn480Rlz
 
-A failed hugetlb fault without a reservation permanently consumes part
-of the mount's size= limit. Repeated failures make the filesystem look
-full: statfs() reports fewer free blocks and later faults get SIGBUS
-even though no huge pages are in use. The subpool is never freed on
-unmount, so with min_size= its minimum reservations also stay in
-HugePages_Rsvd.
+On 12/13/26 08:40, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] hwmon: surface_fan_hwmon_write() skips attr and has_fan_min
+>    validation
+> --
+> 
+> commit bb9a6cef8814e5853ce99fdbbe0c4837eab23129
+> Author: Emfox Zhou <emfox@debian.org>
+> 
+> hwmon: (surface_fan) Expose fan1_min when minimum-speed command is supported
+> 
+> This commit exposes a fan1_min sysfs attribute on supported Surface devices
+> to request a minimum fan speed via the EC FAN 0x0b command, clearing it on
+> driver unbind and restoring it on resume.
+> 
+> Link: https://lore.kernel.org/all/20261213155048.306862-1-emfox@debian.org/
+> 
+>> diff --git a/drivers/hwmon/surface_fan.c b/drivers/hwmon/surface_fan.c
+>> index aafb4ac92e6c6..863536cfc2c94 100644
+>> --- a/drivers/hwmon/surface_fan.c
+>> +++ b/drivers/hwmon/surface_fan.c
+> 
+> [ ... ]
+> 
+>> @@ -35,14 +53,46 @@ static int surface_fan_hwmon_read(struct device *dev,
+>>   	return 0;
+>>   }
+>>   
+>> +static int surface_fan_hwmon_write(struct device *dev,
+>> +				   enum hwmon_sensor_types type, u32 attr,
+>> +				   int channel, long val)
+>> +{
+>> +	struct surface_fan *fan = dev_get_drvdata(dev);
+>> +	__le16 value;
+>> +	int ret;
+>> +
+>> +	val = clamp_val(val, 0, U16_MAX);
+>> +	value = cpu_to_le16((u16)val);
+>> +	ret = __ssam_fan_min_rpm_set(fan->sdev, &value);
+>> +	if (!ret)
+>> +		fan->min_rpm = (u16)val;
+>> +	return ret;
+>> +}
+> 
+> [Severity: Low]
+> Should surface_fan_hwmon_write() validate type, attr, channel, and
+> fan->has_fan_min before calling __ssam_fan_min_rpm_set()?
+> 
+> hwmon_genattr() attaches hwmon_attr_store() even to 0444 attributes like
+> fan1_input, and hwmon_attr_store() calls ops->write without re-checking
+> permissions.  If root runs chmod u+w on fan1_input and writes to it, this
+> issues FAN 0x0b and sets fan->min_rpm instead of returning -EOPNOTSUPP.
+> 
 
-When the VMA has no reservation for the page, __alloc_hugetlb_folio()
-charges the subpool with hugepage_subpool_get_pages(spool, 1). If no
-subpool reservation was available (gbl_chg > 0) and the allocation
-fails, out_subpool_put leaves the charge in place, because it only
-handles gbl_chg == 0. The charge sits in pending_hpages on mounts with
-both size= and min_size=, and in used_hpages on size=-only mounts.
+Outch, that is a core problem. Don't fix in the driver. Turns out if can
+be used to trigger crashes for drivers with no write function because the
+core assumes that the permissions can not be overwritten by userspace.
+I'll have to fix that in the hwmon core code.
 
-Move the rollback of failed global reservations in
-hugetlb_reserve_pages() into hugepage_subpool_unuse_pages() and use it
-for this case too. The charge did not consume rsv_hpages, so no global
-reservation has to be returned. Zhao Li posted a fix for size=-only
-mounts [1]. The min_size= case, which Karl reported [2], is fixed here
-as well.
+> On devices where fan->has_fan_min is false, a non-zero fan->min_rpm also
+> causes surface_fan_resume() and surface_fan_clear_floor() to keep sending
+> FAN 0x0b on resume and unbind.
+> 
 
-Fixes: a833a693a490 ("mm: hugetlb: fix incorrect fallback for subpool")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/linux-mm/sashiko-outbox-266563@kernel.org/
-Link: https://lore.kernel.org/20260428113037.88766-2-enderaoelyther@gmail.com [1]
-Link: https://lore.kernel.org/20260923065714.20781-1-kmehltretter@gmail.com [2]
-Signed-off-by: Aveline Noir <jm5905938@gmail.com>
----
- mm/hugetlb.c | 36 +++++++++++++++++++++++++-----------
- 1 file changed, 25 insertions(+), 11 deletions(-)
+The problem here is that the code checks for min_rpm, not for has_fan_min.
+Any reason for doing that ?
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 2e43cd09be2c..615640c2b7d0 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -296,6 +296,26 @@ static long hugepage_subpool_commit_pages(struct hugepage_subpool *spool,
- 	return excess;
- }
- 
-+/*
-+ * Drop a charge that never obtained global backing. It did not consume
-+ * rsv_hpages, so there is no global reservation to return.
-+ */
-+static void hugepage_subpool_unuse_pages(struct hugepage_subpool *spool,
-+					 long delta)
-+{
-+	unsigned long flags;
-+
-+	if (!spool || !delta)
-+		return;
-+
-+	spin_lock_irqsave(&spool->lock, flags);
-+	if (subpool_tracks_pending(spool))
-+		spool->pending_hpages -= delta;
-+	else if (spool->max_hpages != -1)
-+		spool->used_hpages -= delta;
-+	unlock_or_release_subpool(spool, flags);
-+}
-+
- /*
-  * Subpool accounting for freeing and unreserving pages.
-  * Return the number of global page reservations that must be dropped.
-@@ -3384,6 +3404,9 @@ static struct folio *__alloc_hugetlb_folio(struct vm_area_struct *vma,
- 	if (map_chg && !gbl_chg) {
- 		gbl_reserve = hugepage_subpool_put_pages(spool, 1);
- 		hugetlb_acct_memory(h, -gbl_reserve);
-+	} else if (map_chg) {
-+		/* No subpool reservation was used, drop the charge. */
-+		hugepage_subpool_unuse_pages(spool, gbl_chg);
- 	}
- 
- out_end_reservation:
-@@ -7210,17 +7233,8 @@ long hugetlb_reserve_pages(struct inode *inode,
- 
- out_put_pages:
- 	spool_resv = chg - gbl_reserve;
--	/* Restore used_hpages for pages that failed global reservation */
--	if (gbl_reserve && spool) {
--		unsigned long flags;
--
--		spin_lock_irqsave(&spool->lock, flags);
--		if (subpool_tracks_pending(spool))
--			spool->pending_hpages -= gbl_reserve;
--		else if (spool->max_hpages != -1)
--			spool->used_hpages -= gbl_reserve;
--		unlock_or_release_subpool(spool, flags);
--	}
-+	/* Drop the subpool charge for pages that failed global reservation */
-+	hugepage_subpool_unuse_pages(spool, gbl_reserve);
- 	if (spool_resv) {
- 		/* put sub pool's reservation back, chg - gbl_reserve */
- 		gbl_resv = hugepage_subpool_put_pages(spool, spool_resv);
-
--- 
-2.56.1
+Thanks,
+Guenter
 
