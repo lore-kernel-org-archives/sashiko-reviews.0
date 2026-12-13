@@ -1,116 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.154.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797149535;
-	b=L0NirTeNx/+7tHHOpL+EA/gW3oAgYv04mg7pVcvv3c2B/Cz4uCnFDgbQGGtiCnmDGKJi
-	 Cu6V4ipesWAkh/x+mz2cHYPs0unM1skniUyvds3LyTApFDbZo+tic8uHpq0Cn5Qo4yF9n
-	 LmRqowzubGNZdPiPa8V+ejF4aL25dvNcHleBvD8stXT4hSs/acVyLI2RLkcJUQ6du3xTR
-	 WjvngdlmOydxc4ssMRsC5LIbrNvow9iiNEvkqrfK/gw9CssDXSR3Urnjz5K+QfYRNsX8F
-	 u5WCvGjLbGforZlwcvTZ3pHT9ElOtQlNPQPAueX0GXLAe9L3trjRjDALZpwOKbr/aww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797149535;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797150057;
+	b=FnMxxbeglj658hehtQNipvMKw7Js3vg9PvAGJE5cZgMfWXth7Ito2Q1qQSjSEohP/3uP
+	 26Pbuvsbpb410oWTHn2Fl1GK/Yt0hJKTZ5hmv+t7vP4Ajmga3E4Nht5gn9TRVZVG/Gr1Y
+	 B5+jl9VsiebNNoN0/xU8EpAvCVG5+PNjIlADCQCwnIDO3SjEi8puF/2Y0owmSN9gmC9Tn
+	 r6aivinaHemcrwk0GZVewkvZc830u8tpuQCbzPs0ecm9WCyRBLtayF/G6QyLP/nzK5UMe
+	 qwwUvIfX08q1/XmiJs7NotynVsF28PsnDP+xoAVgU7MmwWYt3eHfbXn+B3wRQ+je5pw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797150057;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 WDCIPOUTBOUND:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lXs0qNHiBl/euSaEfWsjBAJu4gL9fMY7pYXOOx25fFI=;
-	b=JqXL94AAao8tENR+BcFEB1wKdUuxlXdOtmOLhXuhlYAkHk6OiYcjS6y7Gs1SfUQCChyX
-	 0aZuUyKbovu5WvkesolFla85XAxZMZYr/CBbQtUX6yXGvOYjxLWr33BLVmna44ttQKqB4
-	 aM/suXbStYDStmsPvcZlyn5+i3xAOLvj7aUqCC9trsHb/KwwYDDVq5Jqz8reNu+vQh8LQ
-	 /BxYujnHlVq7b0sv69Cvwg/af7odI+SXFpMsO9VVhjqMQEX2lqwgiXPG17OHvPGNKGs86
-	 EsPa326a0lfgZ9vDxp6X9P364M/DX5FUxdBAP3+yD5v5JMJ/sJ2+E1vdoY+ALv4rgXQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wdc.com;
-	spf=pass smtp.mailfrom=wdc.com;
-	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b="Cf0IkpF/";
-	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=oYfEkJWe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.154.45
-Received: from esa6.hgst.iphmx.com (esa6.hgst.iphmx.com [216.71.154.45])
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=aro8+UyJY3j2zb8qP8VtU4mVoVhvsDIjvdaxjTjDVWw=;
+	b=u+QLwXdqlHF1KXn6ph8HlYP0PSl7VuzX0WTvB2ShdSvBrOZadqnYUXhjnBV1jPW1/btB
+	 p0kZpZcSVZjrE9xyNj6kF8i+yLlh3BYns4fQuCP36rxmEtcnNe2S+Uen7mDL8coUIiXUB
+	 Nqa4lniYCCzDyEj+El/MKwPfMdVPe9M19bHhUBhBBmkiGGgDI3Bxk5y0pNzcDouyfKcnw
+	 blZNRZEo78320mm9kNQIZsDbbq/sghpHFKlxeABHovxsA3YebYTIv+EOQVVjiyLvw661L
+	 62DXV5v2La0XZKD/TngvMoJkNVJLeNDHQgB8tCX0gDvgUt136ZN79eCRQsTh2Um+30g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OqKPVAnk;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF3A1606A31D
-	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 08:12:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF3A1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF35606A31D;
+	Sun, 13 Dec 2026 08:20:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FF35606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=Cf0IkpF/;
-	dkim=pass (1024-bit key) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=oYfEkJWe
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
-  t=1797149543; x=1828685543;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=3mfHv1vZfVFLSFLKRf/dMWs9HAgvA55KDaJkvNz/4xc=;
-  b=Cf0IkpF/+fH5KhVdZUUfHyMOTuVhpqyZkxn3i9+ytHr/+k6v3yERhcKt
-   fdVs7EhRhgPOoOBBNINvfocog58nnISFMuymR7hg/fsajWy32HMMvf3V0
-   xe/Dd2ZPecKriNlP9n0qV2eGxkWwtxmqpVc5wX8UqwXldB/B9PfPCr1fZ
-   QqVa9gIQfbdOsWWr0DQIKFjSsQrhFeyatMXOmNZySXJq9neHS4LS/GtOF
-   a7rUEgz8g7Dvm/qSJPztfDxqTXP713bh/yCwoqucKxQJluC3KorLfHxm4
-   LVsuFRTuDOrOjpcCpQXszB0oO2KG+JlqkrLbNAownDQkdumdVL1HIA62S
-   Q==;
-X-CSE-ConnectionGUID: ygw9288JT+WdvY8YVjgJvQ==
-X-CSE-MsgGUID: UhR+gyiPQdyeRKcx/LFD6Q==
-X-IronPort-AV: E=Sophos;i="6.29,97,1794844800"; 
-   d="scan'208";a="161568977"
-Received: from mail-westus2azon11010017.outbound.protection.outlook.com (HELO CO1PR03CU002.outbound.protection.outlook.com) ([52.101.46.17])
-  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 13 Dec 2026 16:12:16 +0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LPiWyXVtTO5V+RZ+++VaA0SdtB/D99tncvj7qa8AN5NzUEfIbF1foNJMoxj2GtACAyeOopgO5SaBtWyc1PIcTXRFpQYdeASOU4RJppnJ2H99zZX7PczngXJk4HLfH4tJmCTGDRmqenleq8ay+62TWDP1r/pl9ACXl/oTgpQW0gTjN2jlI9ZkUhFWr4LFtmIq3vV1qYmSRsynXZjlRIQ67T7jf/Qw3lAXout2C48N+yYMBFzylRyryx+ZM8za8oEGfpqISLfsjdxPFBMZMzOLUWkXzBUkK0xDi5spy1KRI1ANS8mmDxpRBt3Q5l7l2ipkbKoIgXq90LKDqYLPaa4GSQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lXs0qNHiBl/euSaEfWsjBAJu4gL9fMY7pYXOOx25fFI=;
- b=v3NjFUwP4vKDz2wjab9uBxiCmWWoHIV2d88mYXZYlvkJLuW66J3IiHEeR9+RRKgcnC4524MDUqSxgRdxCntYiBIQMLvAW7EGN/hZqTpP9F6jwRbr813J1MMjFK10BGGKupcltPmpV357FHgSw4RxpwpVyx67PauPyXqsebXXTuxOLs6K5pampRHUdLT9Y9bGroJUJ/qkoJ/f4S9hilDYsAWY8+9strPe0OeNPwIYC6K8dGBnvTVkJIOwfge4H48v7wBIZgC+8SY5SVykB3J7PH/wIXi5QkeISm10AP95u1iVorNwbzeaGncIgDciuXyI4wgRMqmtF+LXWBFWetlCKQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
- header.d=wdc.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OqKPVAnk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lXs0qNHiBl/euSaEfWsjBAJu4gL9fMY7pYXOOx25fFI=;
- b=oYfEkJWe1cMOW5ETULOaCKcS+fIAyq5DelDkmyImbNYk6INZdU0aJFN/OVw4i1KCpQ1SRPtSEG0Rxbo/aIyTQOs1SuBrbdTalHzWQvp0iC/F0OuLXp6gYnGHn30H7AbvvxI1w6wcbIlQKZOtiQOBusowhY/G2aVPMXPQ0RL/20s=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=wdc.com;
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14) by DS1PR04MB9605.namprd04.prod.outlook.com
- (2603:10b6:8:21c::17) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Sun, 13 Dec
- 2026 08:12:04 +0000
-Received: from SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85]) by SA1PR04MB10065.namprd04.prod.outlook.com
- ([fe80::9b98:bf8a:b0b1:ef85%5]) with mapi id 15.21.0709.009; Sun, 13 Dec 2026
- 08:12:04 +0000
-Date: Sun, 13 Dec 2026 17:11:59 +0900
-From: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-nvme@lists.infradead.org
-Subject: Re: [PATCH v2 5/5] nvmet-rdma: execute waiting commands in two
- batches
-Message-ID: <ax5RbXtqeYPXU_8v@shinmob>
-References: <20261212121201.1189846-1-shinichiro.kawasaki@wdc.com>
- <20261212121201.1189846-6-shinichiro.kawasaki@wdc.com>
- <sashiko-outbox-265531@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-265531@kernel.org>
-X-ClientProxiedBy: TYCP286CA0112.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:29c::7) To SA1PR04MB10065.namprd04.prod.outlook.com
- (2603:10b6:806:4dd::14)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797150056; x=1828686056;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=aro8+UyJY3j2zb8qP8VtU4mVoVhvsDIjvdaxjTjDVWw=;
+  b=OqKPVAnkz2ggtMV7L5tOD3l92pMb2OF9zEF6Tpn/SYyu2k8KLbuVwDBo
+   j2Bdc1Oq6UeVJ0/Csl4hItAInd/E2OFbuids0nvjH3IDbOSjA+/R8oHHM
+   Imy7aXlhr1o5VZhfVRxr4Gd7RDHBZkooYxw0wBk46yBJEKX47GWyu0YAr
+   Q9cBtM7UvUe2kNu6ZrIkDBkcy9AWsl4H7FTJMBBW4Kz2ZRuAHCTgtwz3B
+   ja3JEdC7lUj77ge0X2WemzX2+qaFfUKNhOrd+N/2NGEwEw7/AnSjWjSmH
+   +hvpOI0xsZYmWy82Db1kZG9xeQ46K9sJ/z8CVxFqVHdguEMUoFFPkph9w
+   w==;
+X-CSE-ConnectionGUID: ukEKUETZToSnGqczS4jIZw==
+X-CSE-MsgGUID: rctknWxLQ9auvhqPCdLLxg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6048580"
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="6048580"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 00:20:55 -0800
+X-CSE-ConnectionGUID: z6JJ2TvxT32mQZplExGYdQ==
+X-CSE-MsgGUID: ccm+LcyoShWxsHKrez6P7w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,97,1794902400"; 
+   d="scan'208";a="16102068"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 00:20:50 -0800
+Message-ID: <c42933be-35b5-4621-9981-a32dcb544230@linux.intel.com>
+Date: Sun, 13 Dec 2026 16:20:47 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -120,78 +72,213 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR04MB10065:EE_|DS1PR04MB9605:EE_
-X-MS-Office365-Filtering-Correlation-Id: b96de9e2-9325-4a2d-023e-08df58f0c5ed
-WDCIPOUTBOUND: EOP-TRUE
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|19092799006|366016|23010399003|1800799024|56012099006|11063799006|4143699003|18002099003|22082099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	ubgsb2E440xi1d4EIxs0P85foKPCpxLfGgtNWXIXpErcL6yQALMqiPmmWu0KhpeD4lMtbZuqwIEc7An0YE4q4VhJjvSmWMOQea4A3ZHpgol9vRTDCm4PXS+ggp9i8+/IEBSn/Ht0CnY0TCxYebI2EBrwHsLq7Nx233Q3pxoJJ0GSPQDHOY8lhbQ3a5gYf9S3aqZ762Inxyg4qaAGluy1OuBYAyXeRIKWxIawLEXc2bORxTGaHIR6GUR/WV0YH+cZXBxHCrnd2zjypttFJ+tDRbhCPpLyZA4HhVJlcYpyanJHBM98gYqhIjCiDsZNq+DjHfSv/k57rN2jhVaju/tVOLL/ired7vkiNDTIgndzABIC5wXVqgOiU+an2jQOyXcepEQaUYlu5xXTZmJyJTHZ72bt55SOCN7cJ5Hv5Awx4jFiDNGxkS+SDTwlaBSwrAHrYFlILf+TcG5wc1LzEtu+wKkwgkD4VTyga5j9hdy4ed23n5cZBmXHdIDCgWrpjfGsb3Sy4esGZkyEhlu369/XsDhSfZWjSW7v+qZPOyjKp6dvVIugnZTMjFJ1x/xoCm24l2u9/8VSRL+vSK0nVBGTHwEVCelzKK3Bn9IntKxiF7kfKXUMQAu4uL75byf5OqrqgWokOc1ZxCnm5wBlsSrjbfHFHiettOogjrmrAIeg+OI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR04MB10065.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(19092799006)(366016)(23010399003)(1800799024)(56012099006)(11063799006)(4143699003)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?qgW6jKSlUmB75jj9rvOHErn9TtDxKRyMBft81DWCyqLPBQlnYnKjukVzHIs/?=
- =?us-ascii?Q?yyEJKKbiFWR35KDWkVV17p6f1yuXk4DNOjEAeRAI5AbBHAusd7kpYqnFsO46?=
- =?us-ascii?Q?uU+BaVbfNc8UVrii/ayGj0J7SNjO8y/mMwdM4BpDJrjkL8JAlqo70t6+Gedf?=
- =?us-ascii?Q?Go1GRXssAVm1YbWQIKBX8uVMgIWmHZSOD2rH9ry984XnrNtmYhtRHKu4SVXX?=
- =?us-ascii?Q?CKPYS6fS+KxM6MaOB8MV+8Sh6Gjls4SM510yvf0H33wabcbPH8nHeXxuJjKm?=
- =?us-ascii?Q?U3NMV+b40Rem4gz9upuy6t1UVcYpZF5WltGRILTzipCfuW8uK5fG/dV5pSRa?=
- =?us-ascii?Q?0agxgpJpTR7/AZOCNXG5NtX+6Ytwoo5XWT6fCmwo5XKSKQaOpJN8LrTMA0RB?=
- =?us-ascii?Q?nDbgIZwAPkUS/EbV9GngSWwtrrsWbROygBBmj2wAiKkFrNwEAjrtS/OQiLKu?=
- =?us-ascii?Q?YrJ39e9A09uYuM7NdJ8OEZeGyaWYdM1BCdRc7f4QdlQdvImXzWvKGd1SZd+X?=
- =?us-ascii?Q?3UoHfHPf+Oj0igAmXRTlo2f7m6HbJRGFpyyycDjQDjCCJ9WveXEuEBmI3KDJ?=
- =?us-ascii?Q?kQ9pdKobUWUXLhUsfyFBlAKgx7+wQl8TPwaGVDc+JefgTcADhJqQY1kvr8pY?=
- =?us-ascii?Q?AMCKGquvxx/P8ro4h+s/M3RkTpo0tRguOmUjGvR0xD1g/CWzaikZ7edXisaK?=
- =?us-ascii?Q?h7vqwQjKZXS4mP52L+Io7t4gpS6Gzb4TV+EqDm9DL6sfyXrjM3Zp07y9nBSd?=
- =?us-ascii?Q?OUJ/cKxRFyAhGfEnvx+AR07Bf+nEdg/lkE+evLOpq3twtye2SWBf18G19z5L?=
- =?us-ascii?Q?9nOTCVhVH+r37gzIAJ/xGMWirSV83REx72Sr7NyvwnSUU5jwcpJS12dila6+?=
- =?us-ascii?Q?6jNFTmykf7PrWaMtj6qdKDnAoUIhTt77JBdyk/VxyP3mFHZ4xUvpq45pE1iL?=
- =?us-ascii?Q?U0AemKtW7oQw3d5m1ApRDajf+euQ007g9DJ56tqx25+Uxdj3qWtpUZql2oHa?=
- =?us-ascii?Q?je0VXnIl9iDxPfipQGAndk18xcsnPMy1gOkeKoBmH748k8wOd3bNndWP6zUu?=
- =?us-ascii?Q?RCC5Jhg1VmLwWRvZDgh4M/y5HvxRkAYczVaMVuq9oyxn+5SmRALQ6jzclUW+?=
- =?us-ascii?Q?u27MCNJgmxSMfbH7sEvMSTuZJ4NVqdLn/Vii2vu8WNmQW/b66x0vZi9f2gco?=
- =?us-ascii?Q?2V5aoQ96hpLjKiJnw/sjsxWK6btbz4v3tfuPAhtWQ77rnAItKnfXd6zDynfR?=
- =?us-ascii?Q?MLAymHmtpXeJNrEJWLq6EUfZXO0Jbm61+kI1aQDecLoTM2BH93kIvdZADNXA?=
- =?us-ascii?Q?OHL+BFgGB6beSwKYN67JtKwpNu4S1NtOshAY1rUfqMq615uFUs57gxPrnB09?=
- =?us-ascii?Q?gO07GZ4sRvA7hTsV3hgmlC2McJt3YMuC4+kllUt18nv3eTtcCa5Me8LY1zAl?=
- =?us-ascii?Q?L56oHyERkvfAyl8LMXForErXlHwCG3jZhSDxC1LmgvTpM1aDzMibFxiqBZ3Q?=
- =?us-ascii?Q?6CrauYTnDtnSO4n0e39Bs7iOxZX1a9EGwZ4/h/3307SZZEtg1M3ANQYDh/WH?=
- =?us-ascii?Q?C28xFGVPr14LM1X/e2Uf21q4S1dIUClJqd9D+Sl0lKFFcYv67Q74Uuer/p45?=
- =?us-ascii?Q?djnJU/eV//KMYX85y4jZaDcnMK84YzUJHwyKWXAC3l66E/nMX1IGkksJoem1?=
- =?us-ascii?Q?4ppVMfeiY87rS0xKBDdBR2o95SXEB+d5JrKtMjMNVikxKWjhavuo3ySN9lA+?=
- =?us-ascii?Q?ULPZTJPcYvKriUm0Ry1aGcje+8mCccY=3D?=
-X-Exchange-RoutingPolicyChecked:
-	mxciCt6/D4uE3tlkUq4/+xNrebCDPRAwYHfrlDOzEJ7irupdPb0ibZQkR4roZHFroMtJWACftkA/SkK1fzAC/ciA5TTI1Nxcij+scF+rgAjTGoNxzr6fRP0sZrEno2FR1UEtiz2uvB6JFJxW7utY5/vDHqhnynFPb7jJxZF6dOIOV9spD/GOMmf1eFITVdwyf57Nk968cCCGpeS7aE1np1vpv+SfeQyitLXCezan3tr8m7svAJTSB5Yv1r43aSjKPCX7G/A2ZJ2BRnAFaECJ62BUzTv0O+MG71wYQ/8NHAy8TLav5vmtBqr+XX1P+iPa8TTAb84T6jimJFl98PN+TA==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	s8G9kGqV/JQi9iDkoz3sYBb0qDy4pLR0/TJy6Ui5rKN3M0GWxpfa1pUJ9HYe3zLyEhjUJKkYDr+HNZPTam1GJFp5BaNFi1LIArC1wgx2TMfIgr+b0N8N+4ctrOjNQMkLZdH4ObWo+K5d6bdGJhXeL9gti1a3x6Ip+PKagaz9B9v76JsuYkSuKMLKPL0TW3zlDlp5c93TIw7dTgGDNkfa0tp/bkY08vslgHDREjo1yowp5p10aN4x/b0QnlRp4BKj5hcQoHBMd6ZGObki7hMgWMQudCppqqBdGbp8ERlZ8RZbir776yi7NIYDUfHBjNfntRG3TTaQSvhLZBoBgI/6SSr9gDMrYyHdiTpLPsOwYmfcVEYCOv+/uktMM28uHn3LlybNAV7B0A8qs3yGadGGRxq4+LqtZ6WWsIyxMcX7Xoo4ebFfyByk9Xb+Iz6iaL3oMTTyKFd+npVI1cpdJSHUOOPMmwbQpKfFhigpxjZn2pNZoYuE8635lgPCsFNjcBoHHfESAGU5osispRK7wgpU+P3RJinqD0xAwdsKyq2iQkODQfQMaoudLW+pwrAcbpUJHI2GI4twtySZiLr9E6Q7VZkvpnSXHYrgpMVZOow1kgtOxmpBVq77r7z7y3uE5r3G
-X-OriginatorOrg: wdc.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b96de9e2-9325-4a2d-023e-08df58f0c5ed
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR04MB10065.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 08:12:04.6927
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Yd7ziGSM5F6oxfWTjP24Snad7g4svQjY3Jkv1R1IzzzX4OzHwL84TocWd/WBnuDrDRVu/pLyVPtl+xxqaak6UQMMXcLSN2zA9fjHpq/tVXk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS1PR04MB9605
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, linux-block@vger.kernel.org,
+ linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev,
+ Johnathan Chan <johnathanc@novasilicon.dev>,
+ =?UTF-8?B?xaBpbW9uIFBvc3DDrWNoYWw=?= <70sp@protonmail.com>,
+ Thorsten Leemhuis <regressions@leemhuis.info>, Baolu Lu
+ <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
+ Niklas Cassel <cassel@kernel.org>, Aigeus <info@aigeus.net>,
+ regressions@lists.linux.dev
+Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when
+ integrated graphics is enabled
+To: Tobias Laas <tobias.laas@posteo.de>,
+ Laurence Oberman <loberman@redhat.com>
+References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
+ <sashiko-outbox-256317@kernel.org>
+ <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
+ <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
+ <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Dec 12, 2026 / 12:27, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] nvmet-rdma: Batch 2 Connect races with LIVE
->   nvmet_rdma_recv_done()
-> - [Medium] nvmet-rdma: establish work does not await async RDMA READ
->   Connect completion
-> - [Medium] nvmet-rdma: missing release/acquire ordering and WRITE_ONCE()
->   on queue->state
+On 12/10/2026 4:00 PM, Tobias Laas wrote:
+> Intel Haswell client processors have two DMAR units, one for the
+> integrated graphics (dmar0) and one for all other devices (dmar1). While
+> the latter supports superpages, they must be disabled when the integrated
+> graphics is enabled to avoid DMAR faults. According to section 3.1 of
+> volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
+> and 329001-007), the BIOS is required to disable superpages in this case,
+> but unfortunately some implementations fail to do so.
+> 
+> This can result in DMAR faults such as:
+> DMAR: DRHD: handling fault status reg 3
+> DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
+> 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+> 
+> Before v6.13-rc1, the superpage level used was the smallest common
+> denominator across all DMAR units. Since the Haswell graphics DMAR unit
+> reports SLLPS = 0, superpages were not used when the integrated graphics
+> was enabled. In this case, the BIOS exposes two DMAR units; it only
+> exposes one DMAR unit when integrated graphics is disabled.
+> 
+> Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> changed this by determining the supported superpage level independently
+> for each DMAR unit. So the non-graphics DMAR unit can now use superpage
+> mappings even though the graphics DMAR unit does not support them,
+> resulting in the faults described above.
+> 
+> Various non-graphics devices can trigger these when intel_iommu=on,
+> including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
+> an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
+> 
+> The issue is more easily triggered with commit 9b8b84879d4a ("block:
+> Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the default
+> max_sectors limit from 2560 to 8192. Since a superpage mapping can be used
+> for I/O requests when max_sectors ≥ 4089, this change uncovers the problem
+> on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
+> connected to the Intel AHCI controller due to DMAR faults.
+> 
+> The issue can also be reproduced with the following commands:
+> echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+>                                                  # v6.17-rc1
+> echo 64 > /proc/sys/vm/nr_hugepages
+> fio --name=sp --filename=/dev/sda --direct=1 --readonly \
+>      --rw=read --bs=2M --iomem=mmaphuge --iodepth=8 --ioengine=libaio \
+>      --runtime=30 --time_based
+> 
+> Since booting with intel_iommu=on,sp_off avoids the problem, disable
+> superpages early during boot with a PCI class fixup when a Haswell
+> integrated graphics device is present (using INTEL_HSW_IDS from
+> include/drm/intel/pciids.h ).
+> 
+> The issue appears to be limited to Haswell client processors: earlier
+> Intel Core generations do not support superpages in their IOMMUs, while
+> both DMAR units support superpages starting with Broadwell.
+> 
+> Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
+> i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
+> 
+> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> Reported-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Closes: https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.dev
+> Reported-by: Šimon Pospíchal <70sp@protonmail.com>
+> Reported-by: Aigeus <info@aigeus.net>
+> Closes: https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.intel.com
+> Reported-by: Tobias Laas <tobias.laas@posteo.de>
+> Closes: https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
+> Suggested-by: Bart Van Assche <bvanassche@acm.org>
+> Suggested-by: Laurence Oberman <loberman@redhat.com>
+> Link: https://askubuntu.com/q/1565093
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=220693
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=221545
+> Link: https://bugs.debian.org/1112627
+> Link: https://github.com/omacom/omarchy/issues/12550
+> Assisted-by: LLM
+> Signed-off-by: Tobias Laas <tobias.laas@posteo.de>
+> Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Co-developed-by: Šimon Pospíchal <70sp@protonmail.com>
+> Signed-off-by: Šimon Pospíchal <70sp@protonmail.com>
+> Reviewed-by: Laurence Oberman <loberman@redhat.com>
+> Cc: stable@vger.kernel.org
 
-I walked through the potential issues. At least the latter two items look real
-for me. Actually, the problem this patch tried to address happens only with the
-hosts that do not wait for the Connect response. It is rather minor and now I
-think it is out of the scope of this series. Will drop it in the next version.
+I would like to express my sincere thanks to everyone who helped report,
+test, root-cause, and ultimately put together this fix. Great team
+effort across the community!
+
+> ---
+> Changes in v4:
+> - Resending because my email client broke the lines incorrectly
+> Changes in v3:
+> - Minor update of the loop to only call risky_device when there is a match
+>    to avoid warnings for devices where the quirk does not apply
+>    (identified by Sashiko AI review)
+> Changes in v2:
+> - Fixed a logical error in the description identified by Sashiko AI review
+> - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
+>    DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
+>    include/drm/intel/pciids.h as suggested by Sashiko AI review
+> ---
+>   drivers/iommu/intel/iommu.c | 29 +++++++++++++++++++++++++++++
+>   1 file changed, 29 insertions(+)
+> 
+> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+> index 5a2e705a2f2e..4121656cb269 100644
+> --- a/drivers/iommu/intel/iommu.c
+> +++ b/drivers/iommu/intel/iommu.c
+> @@ -23,6 +23,7 @@
+>   #include <linux/syscore_ops.h>
+>   #include <linux/tboot.h>
+>   #include <uapi/linux/iommufd.h>
+> +#include <drm/intel/pciids.h>
+> 
+>   #include "iommu.h"
+>   #include "../dma-iommu.h"
+> @@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e30, quirk_iommu_rwbf);
+>   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_rwbf);
+>   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_rwbf);
+> 
+> +#define INTEL_DEV_ID(_id, ...) (_id)
+> +static const unsigned short intel_haswell_igfx_dev_ids[] = {
+> +	INTEL_HSW_IDS(INTEL_DEV_ID)
+> +};
+> +
+> +static void quirk_iommu_no_superpage(struct pci_dev *dev)
+> +{
+> +	int i;
+> +	/*
+> +	 * Haswell requires superpages to be disabled when integrated
+> +	 * graphics is enabled
+> +	 */
+> +	for (i = 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
+> +		    && (intel_iommu_superpage != 0); i++) {
+> +		if (dev->device == intel_haswell_igfx_dev_ids[i]) {
+> +			if (risky_device(dev))
+> +				return;
+> +
+> +			pci_info(dev, "Disabling IOMMU superpages\n");
+> +			intel_iommu_superpage = 0;
+> +			break;
+> +		}
+> +	}
+
+One minor suggestion: could we return early if
+"intel_iommu_superpage == 0"? For example:
+
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index 4121656cb269..2b9e6351d56f 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -4152,12 +4152,15 @@ static const unsigned short 
+intel_haswell_igfx_dev_ids[] = {
+  static void quirk_iommu_no_superpage(struct pci_dev *dev)
+  {
+         int i;
++
++       if (!intel_iommu_superpage)
++               return;
++
+         /*
+          * Haswell requires superpages to be disabled when integrated
+          * graphics is enabled
+          */
+-       for (i = 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
+-                   && (intel_iommu_superpage != 0); i++) {
++       for (i = 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
+                 if (dev->device == intel_haswell_igfx_dev_ids[i]) {
+                         if (risky_device(dev))
+                                 return;
+
+> +}
+> +
+> +DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
+> +	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
+> +
+>   #define GGC 0x52
+>   #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
+>   #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
+
+If you respin this as v5, could you also address the findings from
+"./scripts/checkpatch.pl --strict"?
+
+Thanks,
+baolu
