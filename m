@@ -1,87 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198416;
-	b=e/+5Wz8OtIgaidl6TGhM1jb9s4igVtvhCrKKwDTVeBwXjyFvN2JwItFsy5yPZIAoYtwI
-	 D1rnlptNp3cKQlyyN7ArKpYVaMzX9bL3QOFYCVZncjEWrCbdb6os+rV+6bh0y5flCx+a5
-	 reyJpAi/aYufw2c8BkUbVb/73nPKidHQB6Ah4h7A9BbKqN+2t26QF9ua/uNU4ZSvBf4yn
-	 Jq+1K70sj/IRvCzaeE2tX/hdsxSnLecaDyNnI9aiBsPtzXVOl8w0CKybutjI/wfUMjdli
-	 8/J6F8j3EchSxsAnPQDWfMSLk3yhouQfCV+m5E97fh1ER3vr2RO35JtOytkWByfHRig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198416;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=MOsj/BHLtQeTk8yh0SJjGxbnAbrU1zqKvt1055ZX7+4=;
-	b=E/DQVO4Fuv6Uj6Btdlol1UiR/PrDA8QUZJB0Av4yHum77JpRLgStnnV4GsmRN4YWdPfc
-	 CdyQ7GMQ2LrWwI3amqAN05LDMx0K0iC+eycqlyKKiVVY+nVu2NjfqsakYB9lZM1lnahaZ
-	 bQihujR2xLOQyMdTxR9BLshkUcooITgbAVU5Cje25b2HvgP/4qjezdrkXm0yhNOsoOTX9
-	 c/vSfOhyJIYkSskmmAcl/btGkxXt1M1VNHcR+QdiF8/b+eFvlxVn7GmQ/hV+4LtFzgJU3
-	 /JKN7RGCMXMcj2dEmKdLVDUkrlHn6D6U4vPrEtAvCOCrTNAqw1R3W26K4gZMYiHctcw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=blackwall.org;
-	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=KTnq7TOi;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797198432;
+	b=dLOKeuNg+fUMydz+uz41CeaZrVVnh8hc3nzHtrXrYRo4LvLtHRvowdGYnKFlXGjnU3px
+	 QM2kJ3fxG5PxtNA430FDSDEqxGWHNElLqBex+vjtQ4FickFiwtz9Di+osngM3e3gD/wSf
+	 MAnu4hSVPO9FZTi9HxgW8qdRKZRVMp8l+u3K98b7gTqCwf5/gIoe9+daI/DspAZLaRuKx
+	 b2peUlJ30c++An484emp4kG4k1y56qKPVvBOOji8TdVP5fAthj7YFBi4smbx3yECi6dEG
+	 Vb5DSk/Uh+tMC8hgym+pvpcGz4kOkRpjmSp4RqyFjr15bFlKwEedOjO9JwXkt2fmrFA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198432;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4orgav1hA+u80x8oOLzcwKVCjj9rm7KK39rOUDZqung=;
+	b=hIoeo7BJRedsy/QUgO+lxoj8ZmBb+czyJme9OwLE01grACwFFZ+3ueKfT7CRzvWuirMZ
+	 HEmccXEtelLLzWSEaQcGr01rtNjXxUwdO2g0v3IWViutmvMhqXbEYUNgyyFIU2P5njcW2
+	 MCxm87cXXxLScIU0W+YExGSeVdNCkaxm9qe44roz0P/j6fZkw0xwgHc7aMjTH3b72Z7X5
+	 L5TPQJ1TNNN1RhxuPJbLZp2TQo1TYHeTYgG5iPsV4ZVmepI9+DZ2/uIHMeV3XGxf26mBN
+	 vr3GJv9PtwcKmUBfENi8aduGVcKznJjk9B1gRDDQTtxZI1JMDjuvb5HIXBy2h/8QSIw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iav.lv;
+	spf=pass smtp.mailfrom=iav.lv;
+	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b="LPpX/p88";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92344606A32D
-	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 21:46:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92344606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88259606A31D
+	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 21:47:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88259606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=KTnq7TOi
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491846221ffso1787696f8f.3
-        for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 13:46:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797198415; x=1797803215; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :to:content-language:subject:user-agent:mime-version:date:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MOsj/BHLtQeTk8yh0SJjGxbnAbrU1zqKvt1055ZX7+4=;
-        b=KTnq7TOiLYVcwsvujTCUEV3qarDErDPThz1TuXpw1GKDPnCkwYxoMbs5CnFLV1gBDO
-         ycfK8iHOeN+K/75iLDxpHb/VMQ0ot9+VSKu/cWHbRIYzpcYmJ92c7BDCoSy4XPbq11iz
-         A0opK49mOCkOc9vQ5fgnzgzp8v17+WA2Jbr/9i7VuB2IL9LaIiy92JCRccZBD316FQO8
-         tirEM00hgfssxbABGQt4YDsCa6dXYXL8xXtNtIda4Sp4/Ic+iN1z+9rVUqqmlRDQgDwx
-         5LKA0h5ZV0+Sw5Mil8KHMDY14cijz24/nkGm9zuF5YfCw9NP08/zQekiYWxJ+petYT10
-         i96A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797198415; x=1797803215;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :to:content-language:subject:user-agent:mime-version:date:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=MOsj/BHLtQeTk8yh0SJjGxbnAbrU1zqKvt1055ZX7+4=;
-        b=fbrhcbQzMnWlMNAueO+mQZOkNu2LAs/cBjNXkr7A9aAimu9/4Gbcp4pi8WNyeRXIRR
-         6yPI0sPRA4nacawzISei93N+NRQv+F4oGfOmlBrzCLBGsnqdE/M/9Fwh1LlHf2FgBTES
-         GpWImvsa3le75JZ69AXRAnbRYHfEvNKoaqVZz9AjEdPCrvIgbG71rF3rsc00azPWB7TD
-         VsFkchEvolbU4IpwIYrejP2NcJnLqV7bXB4+TZraK6rPAYeEIT+ZSTfGk2TodKGU69ur
-         7pV5EGk/vo3L1aGZjP0Ea/57h+iurlacwUU5KxZRquxoT3ZI/yXxU5uXJm7ujrxM0ynh
-         nbPg==
-X-Gm-Message-State: AB4q+uHYquU4pZ1TEvPgfMLYjpfZxeaOwb0FIYym5qCuWqvxRDVyMBMl
-	H5BcFG1+IZeUmobWqTcA9ec4hemxjfFyM0cPtfEt/7afztdEcOoOJy3x0RvSRnIiV5I1c60jSLJ
-	O8uH7Djk=
-X-Gm-Gg: AZFdTZfmI4q1nHTlKn0n4j1yyh2Sv08LV9hNnf0LtGTLs9hQUVvNxg8HKW7BBGIndK9
-	a+U+ek8NFPceOsLBln60saWccMvKxQb64VyX8dnPUf7wthAhZJCBH9Za69A5xvklTHANrk45pji
-	s4a7Qq3y9rBMrpqxW6V/pbXnkO4V/w8iFT1kl8vYYMwOopSciOCB4HQ4LjK3CwF9S95fwX2txuy
-	J/G+D2BrboyBr1OAHAdxFEdtnhEOUXQ6YlGOa19Cg0MN5C5k9AdChu8OXOmzmegiSBQjFrapHCG
-	uYOWZloBQtmiYka2cMkJyv6xpbdyFrBFLxdgUr6+Ex7DM3fkH8DU8RJUlX779a3D3ouqClHrNtH
-	X8IDpDRW96aSMg5SJXqmXBla1PnGU+I5lWLEmzOfx1ty3pPJGaAHSjituU2qDSBSC9XGtVVk8Tx
-	3Z6w+5jDed0/rX1Lk2E8SvyM+fkkD5O5W4H/fLlUR/yb/HQqc/ufdVaENqtExMoF3+c+oqvfB5Y
-	XiELpusHRWQCNNpx9wd6kiMZabHaOYDjV7KAJggizxx4X+y/WYujmKjR9yagnklu2GtAT6I53Kt
-	HTlC8Xi7MqaCOvcT48jLX5rUTaaTnTDH6txDC3Ydj6g1DVfkFASYx4UkkEzfiXGYfHddDX9fyf7
-	EFblZ
-X-Received: by 2002:a05:6000:1885:b0:4de:e73b:d356 with SMTP id ffacd0b85a97d-4e4e5b465bbmr9675014f8f.26.1797198415042;
-        Sun, 13 Dec 2026 13:46:55 -0800 (PST)
-Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d6439a1sm6454135f8f.54.2026.12.13.13.46.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 13:46:54 -0800 (PST)
-Message-ID: <022c9308-4859-48f1-9480-82f5061dba09@blackwall.org>
-Date: Sun, 13 Dec 2026 23:46:54 +0200
+	dkim=pass (1024-bit key, unprotected) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=LPpX/p88
+ARC-Seal: i=1; a=rsa-sha256; t=1797198421; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=I42gsFfBqz/gBCZvMpujfABwKD7uzeGHv+AutHzZTP2Ukm+gtlkVJoYXo7OOcKpYZ4bX9qzwBR+gXY5HSIs/aQt5eGP+HwcQkJufDnPUMBs2ROLrWoOR+DT6ge4l0xFO3z6T3ax7gYikD/ANljRMWqB+GiGD3tQ1FUCmLZWP3wI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797198421; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=4orgav1hA+u80x8oOLzcwKVCjj9rm7KK39rOUDZqung=; 
+	b=dl8vRRAV+anHgXzFAsy54Q1gw8UMLvKQOtA8vlfGdxHLNhMffc+lMdgAt/oXkdAfOgUqoriAqpFpwmWkstrsiawVHIHwcTxKivGNC2EtheRX2pdTlGKQ5PCu1hXQE5cgXPMtht2gZaSjFkREeats2GW7Cus9Os6TnajyEcUG3KY=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=LPpX/p88dToUENMp2+x2yBES+5FO9eeDNeJ1EqTFCrIStFK6ARxphkL8rcrper/1oWUg3oXSL8GSVDh8Hadb8EdL9WHQGw9EX1tBX2aQu7kaSsa3TmNk3Xx79ihx/HNvdeX+ggg9mP8CHYCcFjsawVXxrSKBFVI+spKT3bhnric=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=4orgav1hA+u80x8oOLzcwKVCjj9rm7KK39rOUDZqung=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 179719841744373.66706331203636;
+	Sun, 13 Dec 2026 22:46:57 +0100 (CET)
+Date: Sun, 13 Dec 2026 21:46:56 +0000
+From: Igor Velkov <iav@iav.lv>
+To: sashiko-reviews@lists.linux.dev
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-serial@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, iav@iav.lv
+Subject: Re: [PATCH] serial: meson: Restore the port after hibernation
+Message-ID: <20261213-re-sashiko-meson-uart-pm-v1@iav.lv>
+In-Reply-To: <sashiko-outbox-267213@kernel.org>
+References: <20261213-b4-meson-uart-pm-v1-1-af88955dc669@iav.lv> <sashiko-outbox-267213@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,32 +64,25 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 11/12] selftests/bpf: test XDP multi
- attachments
-Content-Language: en-US, bg
-To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
-References: <20261213211334.3483437-1-razor@blackwall.org>
- <20261213211334.3483437-12-razor@blackwall.org>
- <sashiko-outbox-267286@kernel.org>
-From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <sashiko-outbox-267286@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 13/12/2026 23:27, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] selftests/bpf: xdp_redirect() redirects sync_rx() marker in
->    test_redirect()
-> --
-> 
+1 (startup() before the line settings): the serial core uses the same
+order on every open, uart_port_startup() calls startup() and then
+uart_change_line_settings(), and startup() set TX_INT_EN before this
+patch. Not changed here.
 
-I think this is fine as is unless I'm missing something. The marker
-follows the same redirect as the test frame so it should still order
-behind it. The check is meant to catch the wrapper passing a
-redirected frame and in that case the marker would be passed too and
-reach xdpm1's tc ingress after the test frame so the check should
-still fail. With the redirect working, I don't think anything is left
-queued at xdpm1's ingress to drain.
+2 (clocks): pclk, xtal and baud stay enabled, as before. The kernel that
+loads the image enables them when it probes the UART. Gating them in
+suspend is a separate change.
 
+3 (TX after a restore with no_console_suspend): right, the core skips
+start_tx() there; queued bytes go out with the next write. Not changed
+here.
+
+4 (start_rx() on a closed console): right. v2 will touch AML_UART_MISC
+and RX_INT_EN only for an initialized port, and reset the RX FIFO and
+clear the error bits before enabling the interrupt.
+
+5 (TX_EN): only startup() and the console setup write it, and nothing
+clears it; it read 1 after every restore here. Not changed.
