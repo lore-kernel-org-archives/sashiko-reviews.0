@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797198304;
-	b=tx7dWfk606AKAw409SPa+5/Csf0d51rCzHzfYhCbw6uBh7xFj8TG2t/ATbd7tTGVaUou
-	 qW6C9UhgfK5Y82E/kSZy2GQQhk4smOFY+J5b06CQBLUniXvO1zPZjn6A6uP4T3ICQKh7A
-	 ekNHUG47+O9xBq1ejlTtmWOu+4PRJM5k3rdVxSF9CB8KBX+DUdggRnmwz9iC5dpLX4f5M
-	 Nvn1eN4FiYHPmf3enJR//v/3sN81ViBhrQR7VlPysmxk0BE59gTjc5bZ5NXjFnjesh2v+
-	 CqCUaEjEXZiZ3Oc/kQaXtanpYA0TdkP/qvT+icBZVJTm5MoOm+GXpE3rqpIEWbJVFhQ==
+	t=1797198416;
+	b=e/+5Wz8OtIgaidl6TGhM1jb9s4igVtvhCrKKwDTVeBwXjyFvN2JwItFsy5yPZIAoYtwI
+	 D1rnlptNp3cKQlyyN7ArKpYVaMzX9bL3QOFYCVZncjEWrCbdb6os+rV+6bh0y5flCx+a5
+	 reyJpAi/aYufw2c8BkUbVb/73nPKidHQB6Ah4h7A9BbKqN+2t26QF9ua/uNU4ZSvBf4yn
+	 Jq+1K70sj/IRvCzaeE2tX/hdsxSnLecaDyNnI9aiBsPtzXVOl8w0CKybutjI/wfUMjdli
+	 8/J6F8j3EchSxsAnPQDWfMSLk3yhouQfCV+m5E97fh1ER3vr2RO35JtOytkWByfHRig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797198304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797198416;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:Content-Language:To:References:From:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=p5yTyzcW3dSyTXEfv/sWE4Bv3pWNiF3FhZIkJ/enckg=;
-	b=TVBP1oVXRB6A8+zt10/gR1PZgtBXBkrJs+t1doR3ocycM+RkOep4JoeUxy/Zss7yci74
-	 /cXmVv6j/61EqcVRPVfJ7DbpEqT2c7xswcb3PEy/ajhtkopICngTg8UqAm60jNuanQUEx
-	 NDmdc5UM/4dhsr0IxyoQ0yLrKzzvg6/t8xusABTKz/hiVDmqy2VaDSD7kC67P3nlRq2hg
-	 a1lREWl267ER2n6w07HTwgILvleCI9140wPW2t+S5Y8ruDQYZHORSEkSLhb5nVSYI1ifY
-	 fWMZY13gWUB0SlptJVwHP6rUYo/scoRAXWPqWjLVV/gJfbMw7rqv8vlnI5IjP2oCHDA==
+	bh=MOsj/BHLtQeTk8yh0SJjGxbnAbrU1zqKvt1055ZX7+4=;
+	b=E/DQVO4Fuv6Uj6Btdlol1UiR/PrDA8QUZJB0Av4yHum77JpRLgStnnV4GsmRN4YWdPfc
+	 CdyQ7GMQ2LrWwI3amqAN05LDMx0K0iC+eycqlyKKiVVY+nVu2NjfqsakYB9lZM1lnahaZ
+	 bQihujR2xLOQyMdTxR9BLshkUcooITgbAVU5Cje25b2HvgP/4qjezdrkXm0yhNOsoOTX9
+	 c/vSfOhyJIYkSskmmAcl/btGkxXt1M1VNHcR+QdiF8/b+eFvlxVn7GmQ/hV+4LtFzgJU3
+	 /JKN7RGCMXMcj2dEmKdLVDUkrlHn6D6U4vPrEtAvCOCrTNAqw1R3W26K4gZMYiHctcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=blackwall.org;
 	spf=none smtp.mailfrom=blackwall.org;
-	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=Ak+zxgG1;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=KTnq7TOi;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 838F0606A331
-	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 21:45:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 838F0606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92344606A32D
+	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 21:46:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92344606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=Ak+zxgG1
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so1689838f8f.0
-        for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 13:45:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=KTnq7TOi
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491846221ffso1787696f8f.3
+        for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 13:46:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blackwall.org; s=google; t=1797198303; x=1797803103; darn=lists.linux.dev;
+        d=blackwall.org; s=google; t=1797198415; x=1797803215; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:from:references
          :to:content-language:subject:user-agent:mime-version:date:message-id
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p5yTyzcW3dSyTXEfv/sWE4Bv3pWNiF3FhZIkJ/enckg=;
-        b=Ak+zxgG1vjT3tAXMsThlPSXrdHj6VMsVgArt8DXgw4O0wWmpbSDwjAx/r+ldZPG80+
-         iPwL3z0ZjSCDg2ud6GmOXQi46OVJys588Isynw3w5iNocf+SSIHC6zFP3pQNUu7tCU50
-         jkrqorOxKIgNZffsaGhJks2qKkuCjFhQ6EQxjCAI8zRoCopnxducRG7hz2RkXfm8DjnW
-         048VkHMdLd72g3OIwqWLWDSOb+UMt11bJvldskgMaLmuOC9UxG+/Lw3wp8f0FweHThRU
-         kjh4iyvMp/kpFhV82j7f3pAY50gLEzHcSGf1olDC6MGyJeCwI04Km8M+cBNeDXvTgz6w
-         4Q5w==
+        bh=MOsj/BHLtQeTk8yh0SJjGxbnAbrU1zqKvt1055ZX7+4=;
+        b=KTnq7TOiLYVcwsvujTCUEV3qarDErDPThz1TuXpw1GKDPnCkwYxoMbs5CnFLV1gBDO
+         ycfK8iHOeN+K/75iLDxpHb/VMQ0ot9+VSKu/cWHbRIYzpcYmJ92c7BDCoSy4XPbq11iz
+         A0opK49mOCkOc9vQ5fgnzgzp8v17+WA2Jbr/9i7VuB2IL9LaIiy92JCRccZBD316FQO8
+         tirEM00hgfssxbABGQt4YDsCa6dXYXL8xXtNtIda4Sp4/Ic+iN1z+9rVUqqmlRDQgDwx
+         5LKA0h5ZV0+Sw5Mil8KHMDY14cijz24/nkGm9zuF5YfCw9NP08/zQekiYWxJ+petYT10
+         i96A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797198303; x=1797803103;
+        d=1e100.net; s=20260707; t=1797198415; x=1797803215;
         h=content-transfer-encoding:content-type:in-reply-to:from:references
          :to:content-language:subject:user-agent:mime-version:date:message-id
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=p5yTyzcW3dSyTXEfv/sWE4Bv3pWNiF3FhZIkJ/enckg=;
-        b=UnUeKMuGpr1iIVRzf7MPX8mAiSahpnz5Cv85OGE6EKo2dUNAGvHwSJZCcO6lS1XZui
-         ej05DfN5AWcrjpkpkJHV7uUlEyp8ZBzNGZAfV38TKrFQean+30NE5X6Mz2h+Lf1H+A/r
-         EduUN+VxkZ8ab1dFlQwow29znQYMqqun4jqJK3VXSTbyrVWmgdKGioGRBcBcYxWw1rTC
-         QEHyhVmaTSxJsLwi1MqwESCBAj1p3N/bYTCpWjxwDua2wVenxMdwPJUpikneZXHFSzmy
-         6kt/BNMTW5eR36C0aoh/VRQtmP5o+i1UmkQNoMMKULOyPvbNTkG80/xWyjuv5mdIYYH8
-         6ktQ==
-X-Gm-Message-State: APuU4Z/Kkx5nBG/87BDIKxck4dLbH0WCXn8izkT/5anHrB66SorYCu6n
-	caeIi+mh+OsJeUwT3X+OByLtiHrQyQt3zOSt0GKlVHBM263uaKQAA1bpQHwtU2bjwoknwnDLI9U
-	oAdMlzAM=
-X-Gm-Gg: AZFdTZfdGL1sTLD1XZ65g5why3VdoeZyEqZzOGc+TPvUphXiny3BsFx2ULYklowTjw0
-	QpW0J8zxK5FZiJcPJswfJVBVHkm4/39Vlnt5lDNqPAEa5ba7WAMmrPTS2TEG55ch9klYlYMnoL+
-	88XLiATA9rNoiBNfQSwAI90+QxyWnZtcEsF5yBQQPG1XpR/18uAYmUbRvSMX4qMLJOetgZmMWf3
-	n+32fg6vCDfbjBILiLHxZPjNo/rQ3tcrlKco7LIOBy4WQQOhhJTtrigAo2EGzhgCgzB8yTFXeEa
-	gnphntomzFxBCJ27bJhnEGjzacO8y2UgUdTL1J6yZl/riuEShm37gXGQZgOPcQ/P4keX0/eT77G
-	XKp1at2fkcqSRKsrwSWZ5zd5hmyoJmsc6Ph66G+/j+Ys8hC8njcNT4Sd41+UZnjGV5kscALtyDK
-	7kIG6whlevMMu8t5/nKi4TEgQcPnIwnyFg+3GUcW3wZY6BnWKtVv7vIRwM+jucwEN/HeQHl4KTJ
-	mOu9v1ck3/iw0wm13hF11d35v56Fhe8rp+nGLs3Kru+wFzImk/9PiXQzrnldsgmJaEd2Hne/pEB
-	CDx0BbA+I6xeF1HS+mRbG6GW4YhfhIQBB0PC0H1lU/hOC/MAgoGXNlbdn7I=
-X-Received: by 2002:a05:600c:b90:b0:4bc:23ab:9b84 with SMTP id 5b1f17b1804b1-4bc368a5b6emr72311925e9.16.1797198302788;
-        Sun, 13 Dec 2026 13:45:02 -0800 (PST)
+        bh=MOsj/BHLtQeTk8yh0SJjGxbnAbrU1zqKvt1055ZX7+4=;
+        b=fbrhcbQzMnWlMNAueO+mQZOkNu2LAs/cBjNXkr7A9aAimu9/4Gbcp4pi8WNyeRXIRR
+         6yPI0sPRA4nacawzISei93N+NRQv+F4oGfOmlBrzCLBGsnqdE/M/9Fwh1LlHf2FgBTES
+         GpWImvsa3le75JZ69AXRAnbRYHfEvNKoaqVZz9AjEdPCrvIgbG71rF3rsc00azPWB7TD
+         VsFkchEvolbU4IpwIYrejP2NcJnLqV7bXB4+TZraK6rPAYeEIT+ZSTfGk2TodKGU69ur
+         7pV5EGk/vo3L1aGZjP0Ea/57h+iurlacwUU5KxZRquxoT3ZI/yXxU5uXJm7ujrxM0ynh
+         nbPg==
+X-Gm-Message-State: AB4q+uHYquU4pZ1TEvPgfMLYjpfZxeaOwb0FIYym5qCuWqvxRDVyMBMl
+	H5BcFG1+IZeUmobWqTcA9ec4hemxjfFyM0cPtfEt/7afztdEcOoOJy3x0RvSRnIiV5I1c60jSLJ
+	O8uH7Djk=
+X-Gm-Gg: AZFdTZfmI4q1nHTlKn0n4j1yyh2Sv08LV9hNnf0LtGTLs9hQUVvNxg8HKW7BBGIndK9
+	a+U+ek8NFPceOsLBln60saWccMvKxQb64VyX8dnPUf7wthAhZJCBH9Za69A5xvklTHANrk45pji
+	s4a7Qq3y9rBMrpqxW6V/pbXnkO4V/w8iFT1kl8vYYMwOopSciOCB4HQ4LjK3CwF9S95fwX2txuy
+	J/G+D2BrboyBr1OAHAdxFEdtnhEOUXQ6YlGOa19Cg0MN5C5k9AdChu8OXOmzmegiSBQjFrapHCG
+	uYOWZloBQtmiYka2cMkJyv6xpbdyFrBFLxdgUr6+Ex7DM3fkH8DU8RJUlX779a3D3ouqClHrNtH
+	X8IDpDRW96aSMg5SJXqmXBla1PnGU+I5lWLEmzOfx1ty3pPJGaAHSjituU2qDSBSC9XGtVVk8Tx
+	3Z6w+5jDed0/rX1Lk2E8SvyM+fkkD5O5W4H/fLlUR/yb/HQqc/ufdVaENqtExMoF3+c+oqvfB5Y
+	XiELpusHRWQCNNpx9wd6kiMZabHaOYDjV7KAJggizxx4X+y/WYujmKjR9yagnklu2GtAT6I53Kt
+	HTlC8Xi7MqaCOvcT48jLX5rUTaaTnTDH6txDC3Ydj6g1DVfkFASYx4UkkEzfiXGYfHddDX9fyf7
+	EFblZ
+X-Received: by 2002:a05:6000:1885:b0:4de:e73b:d356 with SMTP id ffacd0b85a97d-4e4e5b465bbmr9675014f8f.26.1797198415042;
+        Sun, 13 Dec 2026 13:46:55 -0800 (PST)
 Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm229416685e9.15.2026.12.13.13.45.02
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d6439a1sm6454135f8f.54.2026.12.13.13.46.54
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 13:45:02 -0800 (PST)
-Message-ID: <826cfcd8-e343-4bed-913d-e3d88451bf2d@blackwall.org>
-Date: Sun, 13 Dec 2026 23:45:01 +0200
+        Sun, 13 Dec 2026 13:46:54 -0800 (PST)
+Message-ID: <022c9308-4859-48f1-9480-82f5061dba09@blackwall.org>
+Date: Sun, 13 Dec 2026 23:46:54 +0200
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,38 +92,31 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 06/12] net: run the legacy XDP program after
- multi links
+Subject: Re: [PATCH bpf-next v2 11/12] selftests/bpf: test XDP multi
+ attachments
 Content-Language: en-US, bg
 To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
 References: <20261213211334.3483437-1-razor@blackwall.org>
- <20261213211334.3483437-7-razor@blackwall.org>
- <sashiko-outbox-267287@kernel.org>
+ <20261213211334.3483437-12-razor@blackwall.org>
+ <sashiko-outbox-267286@kernel.org>
 From: Nikolay Aleksandrov <razor@blackwall.org>
-In-Reply-To: <sashiko-outbox-267287@kernel.org>
+In-Reply-To: <sashiko-outbox-267286@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 13/12/2026 23:28, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] net: premature XDP dispatcher eviction of legacy prog in
->    xdp_mprog_install()
-> - [Medium] net: XDP dispatcher eviction and slot starvation in
->    xdp_mprog_reinstall()
+On 13/12/2026 23:27, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] selftests/bpf: xdp_redirect() redirects sync_rx() marker in
+>    test_redirect()
 > --
 > 
 
-The dispatcher is a best-effort direct-call cache. A program without
-a slot still runs only through an indirect call so none of these
-orderings changes what runs or what it returns. Both are one-off
-control-path transitions that already reconfigure the driver so an
-extra dispatcher update there is noise. Losing a slot needs a full
-dispatcher (48 distinct programs) and removals after a failed add
-are already imprecise upstream, e.g. a program attached to two
-devices while the dispatcher was full. In xdp_mprog_reinstall the
-current order is the cheaper one when the legacy program has a slot
-(a single update), reversing it would slow the common case to help
-the full-dispatcher one. IOW, I think the current state is ok.
-
+I think this is fine as is unless I'm missing something. The marker
+follows the same redirect as the test frame so it should still order
+behind it. The check is meant to catch the wrapper passing a
+redirected frame and in that case the marker would be passed too and
+reach xdpm1's tc ingress after the test frame so the check should
+still fail. With the redirect working, I don't think anything is left
+queued at xdpm1's ingress to drain.
 
