@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797120561;
-	b=y5qVflwj3/OCRIbaa1YFHjbbRltaxnOgPEZzwn8CPmOwXiCxj0/Nmhb2arMj8iq1otSG
-	 m+XBV0lB5J6xKAUXoPsYNuDJLu4u0WERzwjwuGdSBj4DP9CQxVjvfM4WtEwC7f1E+75+/
-	 j8jipS/HSGu41LgEHKygTQ4i9KQgyOFwzrYI0NWBC37wFoXLElkZgX8EILGyUx5J4QeMu
-	 R0cTDaYLx5ZW0qtlR7Zo3t8JgvsHzBnAsCgah6VSxPqEW+Nvde0N53OdATVu/fShj/Dl2
-	 szYEwdcjjjz/SZNsp5wC/VqphNkIFmDhBDfiarxLGKV/7ND4ZHgmgqEbqI8mYpWaXdA==
+	t=1797120646;
+	b=JZ9/vkGQJZxp/oJWeVjyN6HvXmkwNeMkLiSnWYcbgsPS2rbm6XKdk9s8PDqMTKoPC7tB
+	 CPPOclqmqGFRV7KmmUeD0TyVtjZbr1QDflxu1Th/APVepqquedThypouUMXmVzUYsPn/w
+	 mApBS3GvD4ROvne6M33EGZXNcBtOqEQpkG9L2tx8Li2/54tQN8IuC+LFj1OS+jE9ij3FU
+	 SlcQW4OtnFekUrjtK4Nrx8T4MzJwL5bouDAmRFylLUGAPyD+pE8zICLgA6Yg3yzdOmEy9
+	 8xZJeP3/QuUYdOPJ7LXjLpgYomYBvwqD4XDNTwLN3jyM7GIS/JSN2NaDMsPWV9yOh1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797120561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797120646;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,37 +15,37 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=G8IQCLl0RKwo2J108xO9VDNgKal/ggyZkb63suCoVFU=;
-	b=OgfERkuAPXAhAHQMO1Y41v+YgPjxgYbD+bTwEYEfdogzjKY11q+N7WFqYy1/dCwZHfLk
-	 hJqBlS+hIXiYFDnmLZqm9/FLNK2BRPC6L+cdqZZE2PWGWcrbdw+mzDwUYwLoPz3ct8psi
-	 O1aWhCsFPJk6FXgfyIn903kk+cNBA8cUJ5uJi6lxQ5gJxNDIMKexduzMvVSsUiNL++aXC
-	 CRMzGwA1DHwsfMt6uAQKm0CQrxQN8O67FN4scIHP42RA3xrLUvtzrfQtdtIllaQMT5f0r
-	 yye5IReeFra3JGTnNfRSclWmU8z/SbAzZVL2ZeJ6qCE0m4LdsPeQSi33V5btNzEocZw==
+	bh=RctEqU4sbnKIEAnTuvKumDobPixVENlDUYYQ0R75zoI=;
+	b=Cd+w/6RLW1YNxnF7YM5UbsUgYSGskYlh/42WQnOyleVg7WnyMcTToQbY4LI5re59qcK+
+	 +vs6YOD5Aq3SjbM9952BpCeUPj/ErXFH5ldiyoYV7A9Qnj6gTGbVpd8G/QrlgrWxQ1UPe
+	 kFxsnvorL40CVvXGBBOxiuT6vr2aV9oPM4ZIutUtfcWLdYUq9vWtq7wTiSol3B12jh5it
+	 Zzvdh8sTLtuFUTgPc6seS1k9s+HC0EqmbZe0d41lS4ImtIynGKzIW1Av5YHJW+2x1V8K5
+	 h9dYvfPHoxXCrQrdlK2uDZ760kDTahhKNFgoKunqESkBEa0W1rypS+HHsJO8zpPzqmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=bkX4UZEm;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ntDkXDlB;
+	arc=none smtp.remote-ip=44.202.169.32
+Received: from omta033.useast.a.cloudfilter.net (omta033.useast.a.cloudfilter.net [44.202.169.32])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D4C606A31A
-	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 00:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26D4C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D142A606A31A
+	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 00:10:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D142A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=bkX4UZEm
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ntDkXDlB
+Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
 	by cmsmtp with ESMTPS
-	id cSLExe8XeV16IcX9UxVo9d; Sun, 13 Dec 2026 00:09:20 +0000
+	id cSKpx2ysKB830cXAlxY7hI; Sun, 13 Dec 2026 00:10:39 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id cX9TxjzzSl0cZcX9TxN9OF; Sun, 13 Dec 2026 00:09:19 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b1de22f
+	id cXAkx5bcjkya2cXAkxMR48; Sun, 13 Dec 2026 00:10:38 +0000
+X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b1de27e
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=UqCG9HQmAAAA:8 a=QJHc0ukBaHxwdqhGkYwA:9 a=QEXdDO2ut3YA:10
+ a=pGLkceISAAAA:8 a=YlVwaGLO9uMKW45ZsHgA:9 a=QEXdDO2ut3YA:10
  a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
@@ -53,20 +53,20 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=G8IQCLl0RKwo2J108xO9VDNgKal/ggyZkb63suCoVFU=; b=bkX4UZEmLg27
-	57atGEU0BTBW0sTIEg4PYj9PaDjPu7Rx1qzowGqZ/V6QVgSYoz+6VylE/+cgBcS0DYjNVmnDpHBqf
-	KWi07swlI6x55aHEgPvNkW6CYpExrjCjANrIECMuXcUuYvIvwp2ODlvZD15s9xViPcH9vAJVgKeep
-	1KDNIgH4gfU1wdxWV08d+0xIxf6IEMPbf05pah9WLM/yVNRamiCFw6JhDKqJc6x6tEJmgdkwGbyUd
-	xjgY4uqHutfAn5SqFIw66FH1fjeFLLzTvIgdvn85FlGVgBmI45nC0D6U+F/xFojplrTaO8ghlQC9C
-	a2UZGZ3cKBfV0wUAMOD6DA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:46028)
+	List-Archive; bh=RctEqU4sbnKIEAnTuvKumDobPixVENlDUYYQ0R75zoI=; b=ntDkXDlB0mEJ
+	yNeF9OkcQ+xJzgXOYRufqdO4v1F7JIzJBJsufMZ2C8pdCAolEbb4sK2XzzmqoaZb+rDjjHFzY491Y
+	tDjLc4gwf2v+a8vRbuvOhNh41Hon2R0/wTk9PnMGosfZttKEvNPE+7sDKurM+qfa/f9+9+55XVML5
+	pGj8v7aVWxJuOVHyHmOiFzBBbXEx1uE9ui1+nEehoC8XnwCM7C3QhFudhh3IoH9rbRmKNM2Fsfp5c
+	jwv/hp5V8EFrm6l3VN5/2HOVVOVUemphZRpR7Lqh7jGsA56oGWfQm4jWpjaTrRTHUWtiea4GgiFCf
+	s9tAhdiSO/0pmqYFUc1C+A==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53322)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xcX9T-00000004NkM-1GwJ;
-	Sun, 13 Dec 2026 05:39:19 +0530
-Message-ID: <70bd4d8f-0d1b-4b5c-8303-3a5114ac673d@roeck-us.net>
-Date: Sat, 12 Dec 2026 16:09:18 -0800
+	id 1xcXAk-00000004OIu-0H5H;
+	Sun, 13 Dec 2026 05:40:38 +0530
+Message-ID: <d22a2bad-8d4d-4e1b-9d00-afe54931cdf4@roeck-us.net>
+Date: Sat, 12 Dec 2026 16:10:37 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,12 +77,12 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5] hwmon: Add Razer PWM PC Fan Controller driver
-To: sashiko-reviews@lists.linux.dev,
- Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Cc: linux-hwmon@vger.kernel.org
-References: <SN1PR12MB2528DA7C9D0B2771173955A6A5522@SN1PR12MB2528.namprd12.prod.outlook.com>
- <sashiko-outbox-266020@kernel.org>
+Subject: Re: [PATCH v6 2/6] watchdog: booke_wdt: report resets forced by the
+ watchdog
+To: sashiko-reviews@lists.linux.dev, Rosen Penev <rosenp@gmail.com>
+Cc: linux-watchdog@vger.kernel.org
+References: <20261212233710.415874-1-rosenp@gmail.com>
+ <20261212233710.415874-3-rosenp@gmail.com> <sashiko-outbox-266124@kernel.org>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -128,7 +128,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-266020@kernel.org>
+In-Reply-To: <sashiko-outbox-266124@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -139,142 +139,78 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xcX9T-00000004NkM-1GwJ
+X-Exim-ID: 1xcXAk-00000004OIu-0H5H
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:46028
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:53322
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
+X-Email-Count: 6
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfBgW/Qne18iitrSvAvWhmvxa2xZydrF1OTTbAJSuJnk3+wQxKQzNppmVfV0+Ns3Qx6FRNq7GqdcJCaNd5T3BgC9CzEbYjKiTtk/6mm1rjrQFrdEOqtFX
- 6wfVnT4Jr6FsugbLcMpzfTIzWSI8HNRFNeekxGR5cru3P0dvkhybpDJVQSqEzwQ+btMRZe7UAlmAw+XsXUvwYJhZQ/LhQ8N/oKPvIsi+1jE1yZx5eUQxN0LM
+X-CMAE-Envelope: MS4xfLcWDxlfNDz7J6WASwdY9VWw8dQkxT/WdtT8PMCayOGCp2W+c1HF/ahToVtMwKTNuE0fJ4FpGcWA/Au6Q4QZ47p0dXZB/0NEKSLHq3m0WUlcbiFMMwpN
+ WQFBlq8e9jftTt6c6Jwl3q2wWO/CmArTPasALklCxFwB8/rxPOGz85clgxF/e+ZGAPjTDDP7zgkPvSddPsc9w3G74+hgJmZwAKhtoquPFhzyF2UEEzZXDb/P
 
-On 12/12/26 13:10, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] hwmon: NULL/ERR_PTR dereference in razer_pwm_resume() during
->    probe
-> - [High] hwmon: use-after-free in razer_pwm_resume() during device
->    removal
-
-Guess that explains why using the hwmon subsystem lock is at least difficult.
-I don't have an immediate idea how to resolve this. Feel free to
-use a local lock after all, but add a comment explaining the reason.
+On 12/12/26 15:44, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] watchdog: booke_wdt: booke_wdt_init() misses offline or onlining
+>    CPUs
+> --
+> 
+> commit 95c8a9fad048f86efb31cf57de5effc56507b9e8
+> Author: Rosen Penev <rosenp@gmail.com>
+> 
+> watchdog: booke_wdt: report resets forced by the watchdog
+> 
+> This commit reads and clears TSR[WRS] across all CPUs during
+> booke_wdt_init() on non-Book3E-64 systems so the driver can report
+> watchdog-induced resets via WDIOF_CARDRESET.
+> 
+>> diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt.c
+>> index 993e811ff9d25..e9f049b2a883d 100644
+>> --- a/drivers/watchdog/booke_wdt.c
+>> +++ b/drivers/watchdog/booke_wdt.c
+> 
+> [ ... ]
+> 
+>> @@ -246,6 +261,20 @@ static int __init booke_wdt_init(void)
+>>   
+>>   	pr_info("powerpc book-e watchdog driver loaded\n");
+>>   	booke_wdt_info.firmware_version = cur_cpu_spec->pvr_value;
+>> +
+>> +	/*
+>> +	 * 64-bit Book3E clears TSR, and with it TSR[WRS], early during boot.
+>> +	 * TSR is per CPU, so check all of them.
+>> +	 */
+>> +	if (!IS_ENABLED(CONFIG_PPC_BOOK3E_64)) {
+>> +		bool reset = false;
+>> +
+>> +		booke_wdt_info.options |= WDIOF_CARDRESET;
+>> +		on_each_cpu(__booke_wdt_clear_reset, &reset, 1);
+>> +		if (reset)
+>> +			booke_wdt_dev.bootstatus = WDIOF_CARDRESET;
+>> +	}
+> 
+> [Severity: Low]
+> Can on_each_cpu() here miss CPUs that are offline or coming online
+> concurrently?
+> 
+> on_each_cpu() targets only currently online CPUs and does not serialize
+> against CPU hotplug, so a secondary CPU offline at boot (for example with
+> maxcpus=1) is skipped.  In arch/powerpc/kernel/time.c,
+> start_cpu_decrementer() leaves TSR[WRS] untouched on secondary bringup.
+> 
+> If only that skipped CPU recorded the watchdog reset, bootstatus misses
+> WDIOF_CARDRESET on this boot.  Because TSR[WRS] persists across normal
+> reboots, leaving it uncleared can also report a stale WDIOF_CARDRESET
+> after a later clean reboot once that CPU comes online.
+> 
+Nothing is perfect. Unless you have an idea how to resolve this, feel
+free to ignore.
 
 Thanks,
 Guenter
 
-> --
-> 
-> commit 24f77add989fc80a5a9bff84432eaca3679993b5
-> Author: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-> 
-> hwmon: Add Razer PWM PC Fan Controller driver
-> 
-> This commit adds a USB HID hwmon driver for the 8-channel Razer PWM PC Fan
-> Controller, exposing fan speed and PWM duty cycle controls along with debugfs
-> entries for firmware version and serial number.
-> 
->> diff --git a/drivers/hwmon/razer_pwm_pc_fan_controller.c b/drivers/hwmon/razer_pwm_pc_fan_controller.c
->> new file mode 100644
->> index 0000000000000..3bfc58beea016
->> --- /dev/null
->> +++ b/drivers/hwmon/razer_pwm_pc_fan_controller.c
->> @@ -0,0 +1,562 @@
-> 
-> [ ... ]
-> 
->> +static int razer_pwm_resume(struct hid_device *hdev)
->> +{
->> +	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
->> +
->> +	guard(hwmon_lock)(d->hwmon_dev);
->> +
->> +	__razer_pwm_resume(d);
->> +
->> +	return 0;
->> +}
->> +
->> +static int razer_pwm_probe(struct hid_device *hdev, const struct hid_device_id *id)
->> +{
-> 
-> [ ... ]
-> 
->> +	ret = hid_hw_power(hdev, PM_HINT_FULLON);
->> +	if (ret)
->> +		return ret;
-> 
-> [ ... ]
-> 
->> +	d->hwmon_dev = hwmon_device_register_with_info(&hdev->dev,
->> +						       "razer_pwm_pc_fan_controller",
->> +						       d,
->> +						       &razer_pwm_chip_info,
->> +						       NULL);
->> +	if (IS_ERR(d->hwmon_dev)) {
->> +		ret = PTR_ERR(d->hwmon_dev);
->> +		goto err_remove_debugfs;
->> +	}
-> 
-> [Severity: High]
-> Can razer_pwm_resume() dereference a NULL or ERR_PTR d->hwmon_dev during
-> probe?
-> 
-> __hid_device_probe() assigns hdev->driver before calling razer_pwm_probe().
-> When hid_hw_power(hdev, PM_HINT_FULLON) runs before
-> hwmon_device_register_with_info(), it calls usbhid_power() ->
-> usb_autopm_get_interface().  If the USB interface is runtime-suspended at
-> probe time, that synchronously invokes hid_resume() -> hid_driver_resume() ->
-> razer_pwm_resume(), which passes the still-NULL d->hwmon_dev to hwmon_lock()
-> and crashes in mutex_lock(&hwdev->lock).
-> 
-> Because hid_bus_type does not set .need_parent_lock and hid_driver_resume()
-> is not serialized against probe, a concurrent USB resume or reset_resume can
-> also call razer_pwm_resume() while d is NULL before hid_set_drvdata(), while
-> d->hwmon_dev is NULL, or while d->hwmon_dev holds an ERR_PTR on the probe
-> error path.
-> 
-> [ ... ]
-> 
->> +static void razer_pwm_remove(struct hid_device *hdev)
->> +{
->> +	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
->> +
->> +	hwmon_device_unregister(d->hwmon_dev);
->> +	debugfs_remove_recursive(d->debugfs);
->> +	hid_hw_stop(hdev);
->> +	hid_hw_power(hdev, PM_HINT_NORMAL);
->> +}
-> 
-> [Severity: High]
-> Can razer_pwm_resume() access d->hwmon_dev and d after they are freed during
-> device removal?
-> 
-> hid_device_remove() keeps hdev->driver set across razer_pwm_remove() and
-> devres_release_group(), and hid_driver_resume() is not serialized with
-> removal because hid_bus_type does not set .need_parent_lock.  hwmon_lock()
-> also takes no reference on d->hwmon_dev:
-> 
-> CPU0                                CPU1
-> hid_driver_resume()
->    razer_pwm_resume()
->      hwmon_lock(d->hwmon_dev)
->      razer_pwm_send_report()
->                                      hid_device_remove()
->                                        razer_pwm_remove()
->                                          hwmon_device_unregister(...)
->                                        devres_release_group() (frees d)
->      d->report = ...  <-- use-after-free
->      hwmon_unlock()   <-- use-after-free
-> 
-> This causes use-after-free accesses on both struct razer_pwm_dev and the
-> freed struct hwmon_device mutex.  Additionally, hid_hw_power(hdev,
-> PM_HINT_NORMAL) runs after hwmon_device_unregister(d->hwmon_dev); if the
-> resulting runtime suspend fails on another interface and usb_suspend_both()
-> rolls back, it synchronously calls hid_resume() -> razer_pwm_resume() with
-> the already-freed d->hwmon_dev.
-> 
 
