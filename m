@@ -1,102 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797120872;
-	b=zdDgCSRIZDUBZMUVs5P3pslEJZk2ulQtuOSLKtQLdvfE+pFbswUwk4Otf6/jPkuDG4iV
-	 zQT9BfI7totMavMlXkMbBuVNEJAN6/r9l4U1ZStFEYFTbTuogohjqXyryT06eO0P8dFI1
-	 6uNwCIfh3s96WLv/As888fntgfCzsSTEALszvak5XnoWlhPqpGhx9p/qFZxGA7pLGQOME
-	 WdhKyxGzgEAIqbllc9oxbKRiAHwpiLmbYnk4R0yaThRlQU9AVwrgEJggZhwuYx55EhN0g
-	 e4Dajg4cujaPyV5XKLn91gG5QWrRydpqZiNSbRvh7KuhpQOu8WoB8DRDbFkkZN7Dr4g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797120872;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Jg2DXeExyTjxKh2CZvzBfUvDcG+bUlAXqc+mHREnOUg=;
-	b=bqOc31kLcaR8fTXRN0XvY/IyzQg3YB0+1K6f850dDw/tupCAfI1yrJbpWPhhO2xd7tWr
-	 qNL7hwtoLQYmOP84lM5dSYtRAmjGzCRUj5fn1GaWcErginyA/dHZMmVjxDS/XaD9VM88Z
-	 uZfbL85n35DOLxFQGFcLFMUGV05UYK4CHCCOMZSc2cFhEBYB1BeaIUjp0NegwjhcIHdb0
-	 VpomWiSf0UfQLhm/D39iiC6VuvWZdZ3vC6inbclRQY0XUxJefFCM3r9IXs0cOQIZre46I
-	 hWC5/5bPafeOEX2MwsO3uGoMlliDzRbi6ssu+L6BfRhux0s6j59Jlt6VQ8YYOJcKQUQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avvk9Ryw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797120918;
+	b=KdthjmTx9I+kMfQ+Jjy6mYyLcZxjWhZTwewEVyfDTOhO1MCRkcwN1EAuiZXFu6nQF0Di
+	 kiioa0yGiJc7E49COuhQn8mYBvyl6N4+UJE8E+tmDY14UftGJmLMhxBgODK0/oheqP4pl
+	 ZaVOVx/CBFMnRJYBYOwtTKxHNsetSjn5poW0GfhLVxCP/KoMhIYbnG6mxJMwPepg81NED
+	 KuB1miiegkDt5GFQpbR7a7SIKmcHY63BrSaPC4eWszBanEowfWk9+MI8k9HOdFrGX4i9f
+	 u6LJetTInasI7kULdoeMussHtozmXZVdJGpkHVFOLI55tWO3ezCD2/5EkVo9vKkptUQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797120918;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=9HXabTrG9yMGhlW1yhWUAE2s6psJ3uVwTSH5Kgu2Yg8=;
+	b=DJxfVs/DrzgcxEvLKPSFYcnDcRrlreyCMj7EphEtgqKhJ5bmeyiMYFknoyra6zp/udQH
+	 CjrLfdXv8tBnIN23cz0S5b49iLMkFvTf6xQa4NmkzS+KYPZRk7KgdKj8o5kKOqusuQevd
+	 PUmExz6D6LOpt6hgxbJPacm3DOuwxD/Imb3AKtOQEdGbZV8cEuZCOhIq+ioyGbg7Y71jc
+	 M7AgrPD/23rFSvApgHDXvNGzX6i+7CUemn09xJ1gNrfHx+bYvdi5opXt9w0bHoRArA0cD
+	 3Pxin8LIgX2xVIFpOoAyWH94Q+Jx6SGFsXeArvnr3y/byLwzhKmmTQOPFUxsFxdPYUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=t8ASKiv1;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8539E606A31A
-	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 00:14:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8539E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9434E606A31A
+	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 00:15:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9434E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=avvk9Ryw
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so2419078a12.0
-        for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 16:14:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797120870; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RojK3EXBPuKvlykZJDobEN885jPeM1SWpMLf7WnLV2VhxaFIsYrgRVoBGNRmpjwA/i
-         Y1TSDZlh9x8aOESUT1+PtWGsxDR1722KGfX6l23A5sRL4mkR66Ib7ePnF2k5XEF9UW2q
-         4VuJSs6g6PD9OUSExxO5eTBteaBL2KxnbRRqLhsH/Rjbo3HrRW1wSZbirza5ALPgvH4Z
-         RZBZoQzB3HZSekS8BbtQuoVxoLoYEjgfsAUnUJnfU3fztdkk40Mb06tEdmaGB2ZpKlxd
-         95NbhIm0Nl2880fKm60M9QRYJniP54s9lfNVuy9o6r8r4cYa1xNEbpnDZhCsssEv/kJf
-         MJ/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Jg2DXeExyTjxKh2CZvzBfUvDcG+bUlAXqc+mHREnOUg=;
-        fh=zt2hjtFWVrBSbexOnXx/digRN2O0tNSOK4/ceCsrIlE=;
-        b=S5UIwKI1yGgQxrkeaSgnY0LFC6hjmwqX1xHDojQRUPnQlcTwl4ZEADKaC7FTPu8BMv
-         YUmV6XI8PAJZqqBLJsFJXeXn3J1WVtoQmh4dJ8e+iIDA/jGN4tH42yDE4vYMh98gkXm9
-         v0rPw4HnukyrG1h56j82ypdxWETz94KqFNNqId16hz0cQzvZiQEFtsGiexWA6Mrr3BOj
-         ZSh4B3RdIMtKdE0RTIQ2V4vcwl8X3tyF7npamXemvBUzmCCZn+aowZFVdoG6dSJLx4MI
-         cjMbMPSo6qe1c/R3M+yF1d4PwYMQ/tdanV/K0N72UxXvPnApo3XGhozYgqGDVsKfk+nR
-         RoAA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797120870; x=1797725670; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Jg2DXeExyTjxKh2CZvzBfUvDcG+bUlAXqc+mHREnOUg=;
-        b=avvk9RywwbdXAEm7nx2N19C/xYoXCLj5Yg62Yxrq9DwjISnIXwDgBYlFMP+5v/ELVp
-         27qlKUCOo9Pj1/4wW8dj8ThmXWF6fM+119SnVKtd9ssoPMgTP3ygAtjN1vANeM6k5ADo
-         DMEJIw9da4QuzkghLfqa3htsYfIzwwG+6+K7ubMLsYTmjIm3bioOYbBsCHOOeVWba1U7
-         mtYLtj9EErNU0ua76WSnVYTIMFc4UYEvKY2nZlLfBHdiqZWzrG0u3yBYie4OXgLXmrJ5
-         yEhJs+xQk0LyZWMqJ75pW7XXZSvFaeceEcFWjUwCfrJESujAdq6Nr2Q8zKhjjBINkN8J
-         80tw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797120870; x=1797725670;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Jg2DXeExyTjxKh2CZvzBfUvDcG+bUlAXqc+mHREnOUg=;
-        b=OOVbfgGUcTmW5ept+4Bit07G6zMe5OV/OJaZIqpYXzKJrVbwgQinR3xw7tL5UZqeES
-         nvI1r1S/ERsXgFA9hNO2hwO0pHvJ9Eem7ON+aCFNx+5JtIV8F+Jf0ZSZt7rPHDoVjuPn
-         apGagS1nYo3SiRV9XeXvQBxyNc3u3HKlQ8O7yuQxLL2zdUwqbMoFOO8QdRv5b7H08qAO
-         7tiAhHwcQIUlttNhRjItaqM98BgD0GvLc0VILvuxjCyrYwK+vOCb8I+J7M19c5PX7PmL
-         s3ZVHuPCMyYvdRgWPuInLE3Oe3JSDNyCoqeS9lJ08d2PiwQ/2Y0r/YtG6xPyTR4jgDt8
-         Cwbw==
-X-Gm-Message-State: AB4q+uFxP9nlgC9XcJ5kKG464CybO5/yVAm8LGT2dTY7J4cf3vdHpYCs
-	lv39MyLUSLfRwKGj/2EunjPUp1PusJkEpsJDI+0H4wvIUp6xR13b3bvee3IN9qSq29amGIUn0dr
-	VeP6yg4JRS8+JKQ9JArWeVTAEcgqt2HyZlg==
-X-Gm-Gg: AZFdTZeHNZtiRGF2konv808EdRFAo14xxPAKxzXMmM074q3VuBURa8LsXeSV0kXwgT4
-	KRy5nPUqCX2JXB8R7k+E9jAj6GY2hD1TVfG0ERRWaYpJmfWRYVf1BQlEUJ0wvnhp/WYFLaOAVKu
-	dF89kHAo2e/q9c0ghs5By7E2kAUnHhqYQkkEnQJ+9srMWkGKX7wMguOvMZqXe+mnN3ZPKK7pKPe
-	t6rPY8Yfl6BJFU3SAFqVSoRPvnfGxF5IUTkC1iYkzNdjXJn2Z3VfmhH/tgyPXXJe2IO3KSiGbA+
-	uRnh86w/TO9TEuwgQ7ll4GDGp8UDLHSnboKU6vvyrEkYxdvQrv21q0ZkeyRt82lqbVNYf6IStHX
-	QBnvpFU2NiC1QK9C8bU+vw8hynL82Sy19yyT4ponBbltWClLMO9w0iUHfn7L91JrruNh1x2efXA
-	8xciFW2dpVPVG1vygCiS57W6IjPfBA68s2ojjN+yrv+xwdS89VIsuV37s2FltQ8aTeOCV6L2TW1
-	Z1MlIRJC7p+chGyJCSlT3PcnIZ0sfDvOe84VXNC2uaxqZqHjKbGC5NXJdmOZcEbLAUnoy1CwKXt
-	w/Pv/QdR3RhYs7V3IHCcXGk/1iKqCZnr
-X-Received: by 2002:a05:6402:1d4e:b0:6bb:3e3f:52ec with SMTP id
- 4fb4d7f45d1cf-6c3c59f7756mr914444a12.22.1797120869823; Sat, 12 Dec 2026
- 16:14:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=t8ASKiv1
+Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
+	by cmsmtp with ESMTPS
+	id cTGGxAGY8OOJncXFExlwIe; Sun, 13 Dec 2026 00:15:16 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id cXFDxDa7l2M28cXFEx7mUs; Sun, 13 Dec 2026 00:15:16 +0000
+X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b1de394
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=PofIh8hO01kFWyy-:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=HB3ulUc76-aEOUHH9ioA:9 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=9HXabTrG9yMGhlW1yhWUAE2s6psJ3uVwTSH5Kgu2Yg8=; b=t8ASKiv1A3tW
+	AeYljHxBG01Q8FWWdrVgsraev/6zYa17Rg2b8M69bGG3ra5nVpXilgOHPMk9R6C/WIeINmu22mtFU
+	R22nAyZSxREmi4fkGSg8bDogBDLmPZvZHqvwS3ltnoXLsZ50KOh/tZT/+5KKMWBOthAauiyRvStlY
+	8j+1IjuSvyWzqp83BBRXd6XwqEhK5+eR1gzBw89dt8p1n+LQfNPTZr2Y+Ztu9X+hpsTjJjVebkwNR
+	PbGYs5Umyv+GpE2s4Zyrk6T8qBOBMiGIIDUz5M11kvTBMztwoUY0zSEEDzVl3FsI8IdBNiVRvH+xP
+	E3cSLOc1siWSzcXAzlZeFA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:41546)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xcXFD-000000002Jm-3CNf;
+	Sun, 13 Dec 2026 05:45:15 +0530
+Message-ID: <2b0cbb5c-b889-4c1d-ac06-64840b01e5bf@roeck-us.net>
+Date: Sat, 12 Dec 2026 16:15:15 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -106,57 +76,116 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212233710.415874-1-rosenp@gmail.com> <20261212233710.415874-5-rosenp@gmail.com>
- <sashiko-outbox-266125@kernel.org>
-In-Reply-To: <sashiko-outbox-266125@kernel.org>
-From: Rosen Penev <rosenp@gmail.com>
-Date: Sat, 12 Dec 2026 16:14:18 -0800
-X-Gm-Features: Aa3M54o1ebFmpxgv1m6rxWytc9d0kS1QVn51tbk9nncUdMnSLE1avx70QR25xfY
-Message-ID: <CAKxU2N82QoWn74UN9pzKDZU0efGF9ac4bm2Ncan2hBmBTmb4KA@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v6 4/6] watchdog: booke_wdt: wait for the other CPUs to
  update the watchdog
-To: sashiko-reviews@lists.linux.dev
+To: sashiko-reviews@lists.linux.dev, Rosen Penev <rosenp@gmail.com>
 Cc: linux-watchdog@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+References: <20261212233710.415874-1-rosenp@gmail.com>
+ <20261212233710.415874-5-rosenp@gmail.com> <sashiko-outbox-266125@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-266125@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xcXFD-000000002Jm-3CNf
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:41546
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 12
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfA49AlDKRLvXrGV2eHg6ae/nKuh4xFujNF6TXhpCn3eHAzuz/SckUtJT6Bli5pqQwogHvH53tIKvnxQH/VGDMXwfKfGb8XnJMU4ssEhWlnOjrcqs/wXa
+ 8FVbpA85TtgmXOstqqfHhCq6F0Ia07xDR44wtTq/NNHkCffFdyv8pihlzUFmnkVoYHL8cIaV1s/9fjyHRoJCt5JgugQ9JKUilpaYyuH7YKi6h+pa3HGVAhv5
 
-On Sat, Dec 12, 2026 at 3:44=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
+On 12/12/26 15:44, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
 > - [Low] watchdog: booke_wdt: missing Fixes trailers for non-waiting
->   on_each_cpu()
+>    on_each_cpu()
 > --
->
+> 
 > commit d592d6800c8d91ed16b99bde557484d4047a48a9
 > Author: Rosen Penev <rosenp@gmail.com>
->
-> > watchdog: booke_wdt: wait for the other CPUs to update the watchdog
-> >
-> > The driver sets up, pings and stops the watchdog on all CPUs with
-> > on_each_cpu(), but does not wait for the other CPUs. When the module is
-> > unloaded, it can be freed while another CPU has yet to run the function
-> > that stops the watchdog there, and start, stop and timeout changes can
-> > return before every CPU has them.
-> >
-> > All callers can sleep, so wait for all CPUs.
-> >
-> > Signed-off-by: Rosen Penev <rosenp@gmail.com>
->
+> 
+>> watchdog: booke_wdt: wait for the other CPUs to update the watchdog
+>>
+>> The driver sets up, pings and stops the watchdog on all CPUs with
+>> on_each_cpu(), but does not wait for the other CPUs. When the module is
+>> unloaded, it can be freed while another CPU has yet to run the function
+>> that stops the watchdog there, and start, stop and timeout changes can
+>> return before every CPU has them.
+>>
+>> All callers can sleep, so wait for all CPUs.
+>>
+>> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+> 
 > [Severity: Low]
-> This fixes a module-unload use-after-free and incomplete cross-CPU watchd=
-og
+> This fixes a module-unload use-after-free and incomplete cross-CPU watchdog
 > updates from non-waiting on_each_cpu() calls.  Should this include Fixes:
 > tags for the commits that introduced them?
->
->   Fixes: f172ddc61ad7 ("[WATCHDOG] Fix booke_wdt.c on MPC85xx SMP system'=
-s")
->   Fixes: fbdd7144cead ("powerpc/watchdog: Allow the Book-E driver to be c=
-ompiled as a module")
->   Fixes: 6ae98ed186cb ("watchdog: Propagate Book E WDT period changes to =
-all cores")
-Should I resend just for this?
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212233710.41=
-5874-1-rosenp@gmail.com?part=3D4
+> 
+>    Fixes: f172ddc61ad7 ("[WATCHDOG] Fix booke_wdt.c on MPC85xx SMP system's")
+>    Fixes: fbdd7144cead ("powerpc/watchdog: Allow the Book-E driver to be compiled as a module")
+>    Fixes: 6ae98ed186cb ("watchdog: Propagate Book E WDT period changes to all cores")
+> 
+
+I'll add that. No need to resend.
+
+Thanks,
+Guenter
+
