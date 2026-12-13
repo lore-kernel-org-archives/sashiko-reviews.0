@@ -1,72 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.32
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797120646;
-	b=JZ9/vkGQJZxp/oJWeVjyN6HvXmkwNeMkLiSnWYcbgsPS2rbm6XKdk9s8PDqMTKoPC7tB
-	 CPPOclqmqGFRV7KmmUeD0TyVtjZbr1QDflxu1Th/APVepqquedThypouUMXmVzUYsPn/w
-	 mApBS3GvD4ROvne6M33EGZXNcBtOqEQpkG9L2tx8Li2/54tQN8IuC+LFj1OS+jE9ij3FU
-	 SlcQW4OtnFekUrjtK4Nrx8T4MzJwL5bouDAmRFylLUGAPyD+pE8zICLgA6Yg3yzdOmEy9
-	 8xZJeP3/QuUYdOPJ7LXjLpgYomYBvwqD4XDNTwLN3jyM7GIS/JSN2NaDMsPWV9yOh1g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797120646;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=RctEqU4sbnKIEAnTuvKumDobPixVENlDUYYQ0R75zoI=;
-	b=Cd+w/6RLW1YNxnF7YM5UbsUgYSGskYlh/42WQnOyleVg7WnyMcTToQbY4LI5re59qcK+
-	 +vs6YOD5Aq3SjbM9952BpCeUPj/ErXFH5ldiyoYV7A9Qnj6gTGbVpd8G/QrlgrWxQ1UPe
-	 kFxsnvorL40CVvXGBBOxiuT6vr2aV9oPM4ZIutUtfcWLdYUq9vWtq7wTiSol3B12jh5it
-	 Zzvdh8sTLtuFUTgPc6seS1k9s+HC0EqmbZe0d41lS4ImtIynGKzIW1Av5YHJW+2x1V8K5
-	 h9dYvfPHoxXCrQrdlK2uDZ760kDTahhKNFgoKunqESkBEa0W1rypS+HHsJO8zpPzqmw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ntDkXDlB;
-	arc=none smtp.remote-ip=44.202.169.32
-Received: from omta033.useast.a.cloudfilter.net (omta033.useast.a.cloudfilter.net [44.202.169.32])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797120754;
+	b=y+IYFwQiVxYyAYG3VPUpvnBtdsmgX/zZSOCfThgmEi2pcevaBx5bGL/hiPaqlPd9Bnia
+	 yu1hhmixljlNNOSgnN9IBQLi+NqeO1dPlLzu1dZBrmgWBGJG80eOxxgxmDd2320kliRRg
+	 Cz+zj0Yf8tXaYnJUBneScBPVItWqjQcZCi60mBV7ouHUNmOvWnEpE1nYsJ7RjhLVu0FME
+	 cLtJ0gSMYsJS6JYFQ8miOeiH5xDe6oLWenJRl07XOu9PJ+NrufmIWqdkG7EoOGxzH2J0g
+	 lomrO+dfurgadMDH3Y6F/Kl7MFKTGaJF3v4DI6cll4Ht/9BHbmfZ/KYlv2/VAQ9y2tg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797120754;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=7DX13vs5PJ4AD6G3JUBFdxpquQULfrXYwbkjgZkis/k=;
+	b=4+2gEDDa4rJbSg8bw4PYar2D4LYl8oKUypSwyGV+mv6TQtkn2cg4xo0DHNWoZ20Yeuqk
+	 QDZqYJK35RW+KpktcDeP2XA1KTpQLOcvUnMlGlkJ50646VFmnAJRU/Qi/7NoheQuGNRcb
+	 U7v7CYjhK+yMsp4XVGYsEhGOuH32kPXh3ZW9H9rbezBTEnxiWIT9L95iobTZ2sMNWw2Z7
+	 pd0Lh9Zm7RGaUZJ7Md4FyKljnqKgpP5WKarvAntAqMJThY+shm2XdOnDLlIfgP1kilCSF
+	 /RmGxeKnTzOn7NA6sksT5qPZJjDeuNuC2MBz9rLKL0Vorag/3/ic1IfF1vz+pl8XbYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s3zi2Ytp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D142A606A31A
-	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 00:10:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D142A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041CC606A31A
+	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 00:12:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 041CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ntDkXDlB
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
-	by cmsmtp with ESMTPS
-	id cSKpx2ysKB830cXAlxY7hI; Sun, 13 Dec 2026 00:10:39 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cXAkx5bcjkya2cXAkxMR48; Sun, 13 Dec 2026 00:10:38 +0000
-X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b1de27e
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=YlVwaGLO9uMKW45ZsHgA:9 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=RctEqU4sbnKIEAnTuvKumDobPixVENlDUYYQ0R75zoI=; b=ntDkXDlB0mEJ
-	yNeF9OkcQ+xJzgXOYRufqdO4v1F7JIzJBJsufMZ2C8pdCAolEbb4sK2XzzmqoaZb+rDjjHFzY491Y
-	tDjLc4gwf2v+a8vRbuvOhNh41Hon2R0/wTk9PnMGosfZttKEvNPE+7sDKurM+qfa/f9+9+55XVML5
-	pGj8v7aVWxJuOVHyHmOiFzBBbXEx1uE9ui1+nEehoC8XnwCM7C3QhFudhh3IoH9rbRmKNM2Fsfp5c
-	jwv/hp5V8EFrm6l3VN5/2HOVVOVUemphZRpR7Lqh7jGsA56oGWfQm4jWpjaTrRTHUWtiea4GgiFCf
-	s9tAhdiSO/0pmqYFUc1C+A==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:53322)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcXAk-00000004OIu-0H5H;
-	Sun, 13 Dec 2026 05:40:38 +0530
-Message-ID: <d22a2bad-8d4d-4e1b-9d00-afe54931cdf4@roeck-us.net>
-Date: Sat, 12 Dec 2026 16:10:37 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s3zi2Ytp
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so2293920a12.2
+        for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 16:12:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797120752; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rr98WNyHk3qiEnS/N9bTZUG+W/A+x0ZY25Akx/Etqq/0xQYS7x7Mf8DIGt0EHnB27Q
+         UL4Gm9WoTtvUClqxYMt2lSex4LUfBmLH+AHPf5HKbZ/swyXVWM0ex0nzaDRjiuFzgFZ3
+         WkLhwUdL8W1QcwjQqzpCKXyM5Bj2jn5rhG2SVdnOL+T6IkNzbEQ+ks+WZgJ3B898CPct
+         QjIQIreQPpuzTNywlytS5eiKdrOjwSq2keCiJBA0NmPDmDRPLSdKZCuu3iS/1avCMOSc
+         bgAhaRBf4gEjoKWo3XLsoLV4dr6U6G97Hxm2j50uFkJL+uB/Wq3DbO0C1KMBeQe60OoE
+         lmVQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=7DX13vs5PJ4AD6G3JUBFdxpquQULfrXYwbkjgZkis/k=;
+        fh=H+gwCkcjSbequB1Ok3qiGVepWvNJo9Y477mtJdrNMpU=;
+        b=srdXqBJ6S2LQiV/nPX2X1uQyb634VqLWRP+eU723aAngCU7EVqHWBn5iwRC82Te2PD
+         uUvPGRPw0COAMX8Oib1GBW1FRU13IozJMBGQCJXXAFs3GH0mKrNup+LA6lDEKdMWj4wk
+         QWDqy8VJrY8P4fBhNWlI+66Lf+iE04VRhTbgjJbJjRfTC+WR1Hn52EFr8wlk0aVfy2X+
+         79fhKFZVLa5HoeOW7fYK07fKwfdLquLSMJEM25hEtCtI8YMM4c7sDziMfcOM4WbffymV
+         If1H235p+nh18V8Ow5PPho+kdoukem7AWX7Hl9SBMGHAr9Ph3UYXe+ekTq6ZT7IUpCdD
+         8amA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797120752; x=1797725552; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7DX13vs5PJ4AD6G3JUBFdxpquQULfrXYwbkjgZkis/k=;
+        b=s3zi2YtpOHiK5ydVQiXtxgo4OF5txWY6jXMIXQn/cdToYnE7lomDhiHraug/KfAoSu
+         nOIxx8GSqB5ncKk+skFPQuKRdfa6p/85tk5JICQIvzIW4FS3LCnmvHbOSCbL+ylLyrFn
+         jzGHevENWAoIf0EvrNvKaeRNJe0xoymXX40VPkDye/Nui2r0tjcPcpUZTyOaKuSJu1QX
+         hHC4KbHJ/JtUk7R0Y0eEYyuqSS2idyYvxUwaSvFV3oDU/5S2VzjSx6d6endoza8mn38W
+         54dfI3UexCdOj08UO259Mre5+ns/9L35w3Epy5lrbfhURk1uZqzknObT3xiH8bu9qy8e
+         9iXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797120752; x=1797725552;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7DX13vs5PJ4AD6G3JUBFdxpquQULfrXYwbkjgZkis/k=;
+        b=DwkPILTW7n0/bP/kZRn0iz2upXib67tQ/56SJXwRJ/E5jbVH9Xz3r2D5dqu1lbxwV7
+         4crLRy7u1S9Ge0CnkEzh+2Mj/vixew7g+5jCKDmrqbXvA1U4X+5PX0WeJiUvfMORreTF
+         NxScN1i14bSz36DEPQ3h83wQn8DEezeqPRFLWQWUj5p0E/tZ5Y/VoRRCIP3FwaggLz6U
+         i9LhHD9uuCdrVqyqTquoT17q4HSRcSRFmicOyCyH7vxUWBDyNaTciTYaGolNK6CsQB6q
+         tjyqqJLOnWxc/Y9anXS7wnJZbt2ttswI9hIezarHc6OiPhksNvBtsivODgb1FiAVWt0p
+         uvHA==
+X-Gm-Message-State: AB4q+uGgiLCEWyKLbCvreGR28Zutt207zWR1/FpjVLM6DyfElSzDCJ3A
+	RA8z6gdoSCA+cWEdRSHqgMYeSao6pWhtuc5sJBYeI+2a4XVbBjQ2UzB52zATHgZSQSvYLkHexPw
+	mPjLfl5X7F8jtYIkwm12tUrb5GIZjrNZL8FBn
+X-Gm-Gg: AZFdTZdNotKjCBZapdV1zpU9upvQmaZpxFiZMh0coJwqnLpetDJc3kXOyuiW8R+GHtW
+	i4+6AguA9Hf7mxTGe7fUdCdTNXLJlrfBMmLX2rcRTDiXbibxKy8noqTKShJ+JPH56lRurh7MSj8
+	ZTUvboLapAtUrqJQIhGBFV5Zha/4KITBk7Eto7BGYkKz1wip7QU14RXyai8/cvvGLx3M57KFWYS
+	NUhgNbgGmvgqZy54H4/95AAaHpx69iZ+wwjot9OJX3F32uJY7PxdFo5cQZ1ApzuTu6PWL70soE4
+	1TBRZFzF3pK4zePTOx6O4FaZfUigLXKxrz41dgqEp3i2GR5UEMgeDZHrUF9ndsidF4vmQlo4CJL
+	9u2W9PDblpZsjkIXVLBKIo/JuJkZj84QpMa1BMZ/k2jIv72ksvWjpUYeiyfSBCI52bXFSsNPC/J
+	89sBrOyBbgg0ziHa+uktQbuPF5QxhYRmvqbWt/VilcW5IDWQOmsDecXvJV+obZPH4HP7dTvnx05
+	iA1Gzh2t+XnlH8aF/KzdlDjsUYGi2sEwrUmykDjR1Bp0hvJvyB3bAWIqOledWBw8587LpSrUeEF
+	3t+c/NeWqqw7pjvYhEumIqOX6x8l784=
+X-Received: by 2002:a05:6402:50d1:b0:6b4:2806:b057 with SMTP id
+ 4fb4d7f45d1cf-6c36d212873mr1628861a12.35.1797120752172; Sat, 12 Dec 2026
+ 16:12:32 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,141 +106,87 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 2/6] watchdog: booke_wdt: report resets forced by the
- watchdog
-To: sashiko-reviews@lists.linux.dev, Rosen Penev <rosenp@gmail.com>
-Cc: linux-watchdog@vger.kernel.org
-References: <20261212233710.415874-1-rosenp@gmail.com>
- <20261212233710.415874-3-rosenp@gmail.com> <sashiko-outbox-266124@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-266124@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcXAk-00000004OIu-0H5H
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:53322
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 6
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfLcWDxlfNDz7J6WASwdY9VWw8dQkxT/WdtT8PMCayOGCp2W+c1HF/ahToVtMwKTNuE0fJ4FpGcWA/Au6Q4QZ47p0dXZB/0NEKSLHq3m0WUlcbiFMMwpN
- WQFBlq8e9jftTt6c6Jwl3q2wWO/CmArTPasALklCxFwB8/rxPOGz85clgxF/e+ZGAPjTDDP7zgkPvSddPsc9w3G74+hgJmZwAKhtoquPFhzyF2UEEzZXDb/P
+References: <20261212233710.415874-1-rosenp@gmail.com> <20261212233710.415874-3-rosenp@gmail.com>
+ <sashiko-outbox-266124@kernel.org> <d22a2bad-8d4d-4e1b-9d00-afe54931cdf4@roeck-us.net>
+In-Reply-To: <d22a2bad-8d4d-4e1b-9d00-afe54931cdf4@roeck-us.net>
+From: Rosen Penev <rosenp@gmail.com>
+Date: Sat, 12 Dec 2026 16:12:20 -0800
+X-Gm-Features: Aa3M54pVp6Ol-hyLFGjpeSqNeDlHPl5s0nG6kqWVpmTpk62-8qLWorioJycyWkg
+Message-ID: <CAKxU2N8GS6a2xXygugTZdtVHboA8po-y1k9tE=YodE0fx2jdeQ@mail.gmail.com>
+Subject: Re: [PATCH v6 2/6] watchdog: booke_wdt: report resets forced by the watchdog
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: sashiko-reviews@lists.linux.dev, linux-watchdog@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/12/26 15:44, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] watchdog: booke_wdt: booke_wdt_init() misses offline or onlining
->    CPUs
-> --
-> 
-> commit 95c8a9fad048f86efb31cf57de5effc56507b9e8
-> Author: Rosen Penev <rosenp@gmail.com>
-> 
-> watchdog: booke_wdt: report resets forced by the watchdog
-> 
-> This commit reads and clears TSR[WRS] across all CPUs during
-> booke_wdt_init() on non-Book3E-64 systems so the driver can report
-> watchdog-induced resets via WDIOF_CARDRESET.
-> 
->> diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt.c
->> index 993e811ff9d25..e9f049b2a883d 100644
->> --- a/drivers/watchdog/booke_wdt.c
->> +++ b/drivers/watchdog/booke_wdt.c
-> 
-> [ ... ]
-> 
->> @@ -246,6 +261,20 @@ static int __init booke_wdt_init(void)
->>   
->>   	pr_info("powerpc book-e watchdog driver loaded\n");
->>   	booke_wdt_info.firmware_version = cur_cpu_spec->pvr_value;
->> +
->> +	/*
->> +	 * 64-bit Book3E clears TSR, and with it TSR[WRS], early during boot.
->> +	 * TSR is per CPU, so check all of them.
->> +	 */
->> +	if (!IS_ENABLED(CONFIG_PPC_BOOK3E_64)) {
->> +		bool reset = false;
->> +
->> +		booke_wdt_info.options |= WDIOF_CARDRESET;
->> +		on_each_cpu(__booke_wdt_clear_reset, &reset, 1);
->> +		if (reset)
->> +			booke_wdt_dev.bootstatus = WDIOF_CARDRESET;
->> +	}
-> 
-> [Severity: Low]
-> Can on_each_cpu() here miss CPUs that are offline or coming online
-> concurrently?
-> 
-> on_each_cpu() targets only currently online CPUs and does not serialize
-> against CPU hotplug, so a secondary CPU offline at boot (for example with
-> maxcpus=1) is skipped.  In arch/powerpc/kernel/time.c,
-> start_cpu_decrementer() leaves TSR[WRS] untouched on secondary bringup.
-> 
-> If only that skipped CPU recorded the watchdog reset, bootstatus misses
-> WDIOF_CARDRESET on this boot.  Because TSR[WRS] persists across normal
-> reboots, leaving it uncleared can also report a stale WDIOF_CARDRESET
-> after a later clean reboot once that CPU comes online.
-> 
-Nothing is perfect. Unless you have an idea how to resolve this, feel
-free to ignore.
-
-Thanks,
-Guenter
-
-
+On Sat, Dec 12, 2026 at 4:10=E2=80=AFPM Guenter Roeck <linux@roeck-us.net> =
+wrote:
+>
+> On 12/12/26 15:44, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [Low] watchdog: booke_wdt: booke_wdt_init() misses offline or onlinin=
+g
+> >    CPUs
+> > --
+> >
+> > commit 95c8a9fad048f86efb31cf57de5effc56507b9e8
+> > Author: Rosen Penev <rosenp@gmail.com>
+> >
+> > watchdog: booke_wdt: report resets forced by the watchdog
+> >
+> > This commit reads and clears TSR[WRS] across all CPUs during
+> > booke_wdt_init() on non-Book3E-64 systems so the driver can report
+> > watchdog-induced resets via WDIOF_CARDRESET.
+> >
+> >> diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt=
+.c
+> >> index 993e811ff9d25..e9f049b2a883d 100644
+> >> --- a/drivers/watchdog/booke_wdt.c
+> >> +++ b/drivers/watchdog/booke_wdt.c
+> >
+> > [ ... ]
+> >
+> >> @@ -246,6 +261,20 @@ static int __init booke_wdt_init(void)
+> >>
+> >>      pr_info("powerpc book-e watchdog driver loaded\n");
+> >>      booke_wdt_info.firmware_version =3D cur_cpu_spec->pvr_value;
+> >> +
+> >> +    /*
+> >> +     * 64-bit Book3E clears TSR, and with it TSR[WRS], early during b=
+oot.
+> >> +     * TSR is per CPU, so check all of them.
+> >> +     */
+> >> +    if (!IS_ENABLED(CONFIG_PPC_BOOK3E_64)) {
+> >> +            bool reset =3D false;
+> >> +
+> >> +            booke_wdt_info.options |=3D WDIOF_CARDRESET;
+> >> +            on_each_cpu(__booke_wdt_clear_reset, &reset, 1);
+> >> +            if (reset)
+> >> +                    booke_wdt_dev.bootstatus =3D WDIOF_CARDRESET;
+> >> +    }
+> >
+> > [Severity: Low]
+> > Can on_each_cpu() here miss CPUs that are offline or coming online
+> > concurrently?
+> >
+> > on_each_cpu() targets only currently online CPUs and does not serialize
+> > against CPU hotplug, so a secondary CPU offline at boot (for example wi=
+th
+> > maxcpus=3D1) is skipped.  In arch/powerpc/kernel/time.c,
+> > start_cpu_decrementer() leaves TSR[WRS] untouched on secondary bringup.
+> >
+> > If only that skipped CPU recorded the watchdog reset, bootstatus misses
+> > WDIOF_CARDRESET on this boot.  Because TSR[WRS] persists across normal
+> > reboots, leaving it uncleared can also report a stale WDIOF_CARDRESET
+> > after a later clean reboot once that CPU comes online.
+> >
+> Nothing is perfect. Unless you have an idea how to resolve this, feel
+> free to ignore.
+Suggestion given was to implement cpuhp_setup_state which it did not
+want to do to avoid growing the series.
+>
+> Thanks,
+> Guenter
+>
+>
