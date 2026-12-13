@@ -1,76 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.3.242.97
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797193002;
-	b=Sfg1K66zlaTe8Tu9J3Tp8a0ALchuQS6c6LBBMmm1m51a5KRKTYfIXOVvLCDM30MBmMCW
-	 PnGUrzvEm+Ck2czGe2fl679T77QSZn146vtcKb8WUszVMWyagw04Uv1mlmgx4xFfoiwIy
-	 0hwIzB7+pMb6jhTR34gsOKjRFs3t8sb9pofSP/n04KNp5gxZ1BaH5/sfbl3bxwqil3RLn
-	 ShNMJ0dO846PaqUfN+YQkKaGHTE6R7k4rs0pQVW53dbrtpwzQ6OYL0W7pyjSZSRcxND2w
-	 t1RdoA71dg+hfK9qT42ywcwqmeJwCKozkJEvGo9CrZwP9eE14IOFEHU1CoaUL7xGc3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797193002;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CO-INDEX;
-	bh=KFJk3XMLf4d44U0/jOHxr6Si+vX8zmmjiUXwh97g6A0=;
-	b=KelwnvQAp1C4/0lxvIkGxHyxysy32O5NH6AyVTUvmX5Qj4zDFCyNMow1xU8GkXXfSLAQ
-	 DnBNbzkEcSQ82aCNuhdfnchD3v0ftEjMUMlbMZfcBpHIMLsV3R5dlydYzX+LnlM71ZjE5
-	 upzbhLGxUPpGGqUvODEGFfgbR+WiupxxaNrk7n0/xXxKX7NgIf4LCx4S3Ams3bEt0e2qp
-	 UDJVCqftJH0FGwsOgkbqsNewJVgPmSc/zpYe+X0TULFOOZo6ejyMJZBAtbs57FoHBeGy+
-	 Z1Z8ztnzp7NwFnL1s0bWGvgHNvLLCZjm4djxCwSBKnTfJQP1hBmD8QrEBPQh5VIcBvA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailfence.com;
-	spf=pass smtp.mailfrom=mailfence.com;
-	dkim=pass header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=bc8NiSYg;
-	arc=none smtp.remote-ip=212.3.242.97
-Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797194960;
+	b=2JGh+mL5YsCRWu4TVk40WtiSxA51KDtdzs+f9nzQ4HOJ7/aq86aqkx6GzZXAsPjjqhQk
+	 510j8T+oova1k0gvICCW1LAo5zA3nt7MhBPkHsDD8TFlmmH8mC9ayLZ6HpOnQSu7SLixG
+	 +nVdOfEmiKbh08pxtYzvIGyBy3c5BNxdNStbN0Nher7oXx7v4p2D3Y5C1QEW72Dct4tfz
+	 uUxnMavdHCddJLh3hGp8BQxCh5+T0y9OFJqEsO1PtegwW+pmIVwPkkgQyjLMYOh+dJQQ9
+	 cPzkXsuNru6TK1LF38Mw95YBl19g7oaQ4kBNbTCI+DqXtJZLY9ThFQWH81eWdslQE5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797194960;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=X5Q3AZJ1g8MssDOI46GYKIGO4gG0XvbATHSg+39G5kE=;
+	b=t0EvOFPux7F8gNnU1nqBSP+EF+HobGeb9zZZ03HtgthzDlqCDAB5DCwEiHSJHAIXTeHl
+	 cJTEMtn8e2M1z2Q1bMGYR3U7xoo8wLhyHML+uF8rUS4YlPord3yOMKWwDwHqaRVCb/PjR
+	 hjUCGGX/9WDs8jEgx/PTtbOdytM1c6A9EsomG7srOCpuYnVBX/KOtSgZOjOS8YnAvZ92y
+	 QagGr67DC7kTn3tcgNIdpLrUUQTxzj5m0CJOiiy1UILZTgGijm8TAALa/z+ed3Z4/sxAj
+	 Rm0PGaFJ+iKzqfL/Wq9yHCbNDkAuWzzE6qtFajmhQ1v1bVjW/x1IKsd3IbFQwbyI8Bw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Q4Uixyeu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.70
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azolkn19011070.outbound.protection.outlook.com [52.103.23.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21E0606A331
-	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 20:16:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D21E0606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailfence.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailfence.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC8C8606A327
+	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 20:49:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC8C8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=bc8NiSYg
-Received: from smtpauth2.co-bxl (smtpauth2.co-bxl [10.2.0.24])
-	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id 3A51029BF;
-	Sun, 13 Dec 2026 21:16:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1797192991;
-	s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com;
-	h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
-	bh=KFJk3XMLf4d44U0/jOHxr6Si+vX8zmmjiUXwh97g6A0=;
-	b=bc8NiSYgyt5KSntFqmfWgjolTipSmShkrdpelJjQ8nnsjPhUvioPn6Ohe79KyfRh
-	epUOwFnnS4fJpK35mKW0RbbLC/jBwqZ1BI9vCokj+91iOlzI/xxsQkNzAPGhh7i4mJc
-	qVW+d5XHC+rUqplcuBXj+FIb1AK+WpAAv/7QeHY9xDKlKDQdJOSavi5DteGKPsD/+QU
-	IHD7Ql8QYaDFvzj+egWiVVwk9IMVoqYcMjgsHJFS6vOk9ObjtFY0j7TbKUMmlgE/B1Q
-	KZXTedbLY4vR5/ExNuMB0db6CwDUov7o3H16JPAcmNu9H8CQKPuPJLt5EkfV+i41caS
-	eIvn+kYCkA==
-Received: by smtp.mailfence.com with ESMTPSA ; Sun, 13 Dec 2026 21:16:30 +0100 (CET)
-From: Brian Witte <brianwitte@mailfence.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Kees Cook <kees@kernel.org>,
-	Rik van Riel <riel@surriel.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Helge Deller <deller@gmx.de>,
-	Justin Stitt <justinstitt@google.com>,
-	Daniel Micay <danielmicay@gmail.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] selftests/exec: add an address randomization test
-Date: Sun, 13 Dec 2026 21:16:31 +0100 (CET)
-Message-ID: <20261213201612.113812-1-brianwitte@mailfence.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-258087@kernel.org>
-References: <20261208060257.644536-1-brianwitte@mailfence.com> <20261208060257.644536-2-brianwitte@mailfence.com> <sashiko-outbox-258087@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Q4Uixyeu
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hG8gAK/5d6bZ4nN5OyZDtyUSqgFDxBnz9ft5OZZap+ZPJJ7YJSWno6XPrCaZ4QrRPJVtWQaGQdtZ3EUj4kyh5YpD+/JAbIPskASMR8CbIqtmiPMVatd7gzYl3uQL3BnUjBlU7jvTFr9Lr9UxWj3xl9kOI/uOh0AXv2TrPxAgMXWYMq1o/PuI+5o9QAv9xG2n1KruSoSe1rPQR9ebEFYhX/287kJPYjSEyrwUikEfCItUgOpHd+h+fVJUIP4jMV+4C0KormRFiqaujRW41TTFzWLo80Akr0hsyhEZiaNPS2rRrWrPvSjS7XOlbax84Yhg4+2wK0ZXUORoeUeJjLpNwA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=X5Q3AZJ1g8MssDOI46GYKIGO4gG0XvbATHSg+39G5kE=;
+ b=Ct9mGI7FpzwjcCxmGOr7LwbmnSope3yOm/Byg2iDRcCCOdhfQkwT8ihb3S8sWWwQkWQSfLF9y/vaREQisVzT5zW7MngAauXMFKx+wcavMjW1LmSM5oUrs+srHMbu5vv23OINCHdgOLnaZHgyPe1AxaUx2+RJkG6bquunf6QaoDKxslWkWDwTDtxYExV2gwuCfhY7oY7maj9kSZqbe/PT032tf7ptSYMKd9ZLK4R9BQHThGdqLQvDIV07FCSnHz371FwREr1AUF9/Uudn4/nUk6zYnkj+u+KFak+GSjiEPjKE9EGcqP2SiSLH9Yz8qCyr7UlX20XDdfzelan11KghyQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=X5Q3AZJ1g8MssDOI46GYKIGO4gG0XvbATHSg+39G5kE=;
+ b=Q4Uixyeu8ZeGaMub5oMfctvvHU3XccCO2vc7QbLgkFoqmYJwXlr0czilTbC6+c6Qa1AO8Gp9Ev3XV5rU/b6lwwyaLlBDJBNX2B7ue9SojD3yQHvCd0Zxg9zqwLZArbiob3gORHE4bCQey6J0j3sdecP0KXXnWjVQG0+fGHp5J4mhjj1PnGulnwBI/KRGegpUOdcV0Jqvf72igKqO5DqTc3w1oO08iRNJjaBg6lEiyDxbPlXHaUaLs20hCw6nSEcYxrQR7wlcn9T3uOc38E/bsUTr3Z3HmwIvnsz6K44bskIRA6vcCEg6be0O4zLpjx0Vn1A71Osb4he94z+SiBE7yw==
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
+ by DS2PR12MB9640.namprd12.prod.outlook.com (2603:10b6:8:27d::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Sun, 13 Dec
+ 2026 20:49:17 +0000
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.013; Sun, 13 Dec 2026
+ 20:49:17 +0000
+From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+To: linux@roeck-us.net
+Cc: chernyakin.victor.j@outlook.com,
+	linux-hwmon@vger.kernel.org,
+	sashiko-bot@kernel.org,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v8] hwmon: Add Razer PWM PC Fan Controller driver
+Date: Sun, 13 Dec 2026 14:49:09 -0600
+Message-ID:
+ <SN1PR12MB2528E72DBFFEBF49A74B57BCA5512@SN1PR12MB2528.namprd12.prod.outlook.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <fbc79a9b-3542-40ff-b47d-e00a04fa6cfc@roeck-us.net>
+References: <fbc79a9b-3542-40ff-b47d-e00a04fa6cfc@roeck-us.net>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH0PR08CA0015.namprd08.prod.outlook.com
+ (2603:10b6:610:33::20) To SN1PR12MB2528.namprd12.prod.outlook.com
+ (2603:10b6:802:28::33)
+X-Microsoft-Original-Message-ID:
+ <20261213204909.471267-1-chernyakin.victor.j@outlook.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -80,80 +98,105 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CO-INDEX: iuisH7UHdKxY6azihV8HfAkbXxEpPSNabXWeu/j8XHA=
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|DS2PR12MB9640:EE_
+X-MS-Office365-Filtering-Correlation-Id: abfffbdd-7e58-4fc9-d47b-08df595a8d94
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|24121999003|22091999003|260925184616899003|5072599009|23021999003|15080799012|24021099003|4140399003|25010399006|51005399006|19110799012|8060799015|3412199025|440099028|4302099013|1602099012|40105399003|10035399007|26121999007|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?Xp0SGYkM67tYsWuC4BiEwyDuWyuGJUN7DQx8Oc/Wyc/nT5XpIQwlDmOGflVH?=
+ =?us-ascii?Q?QAvKcVSztPJ8xxg+wE3dkOPg+BBts0yS5Fx2e6JCuHlguUA9EBXRZvORUgSX?=
+ =?us-ascii?Q?7hPZzroC11fCqtmR68mj2z0KF7vmSW2QhGPgP5AnNRjSBiaPezCNDHPA+fF2?=
+ =?us-ascii?Q?9skEzqvHRoCIgEeUg9bEys3icX7CpJF/p+bHo1quD/EWasnOWjKxfcACR39u?=
+ =?us-ascii?Q?vRF4CN138nK8DKigwxj2LlYQZn14xZ1nFgZJWOJ8nWoaiwSXAzBbuvjeDcWh?=
+ =?us-ascii?Q?noxWG0zMwWZghGx7kQpnXwO8VrPTROKA/63LevIvK13B4j/eiidWThKDumcX?=
+ =?us-ascii?Q?KiosN5awQMgZ6x2oJWDvLfMWuyh+k0ctkNS3w2fCXMbHm4zE2uVeARg7P8B4?=
+ =?us-ascii?Q?KuMYhaMFIV7CLyjYU0jtGvqSOPuMkGAjmEGxBzvQu2X3OPVNXMcmHpSN98gv?=
+ =?us-ascii?Q?G5dp19AGTd2mCh2xoPXXwTZLr4zwaFLFU2tW/Cgn/68T0p5NnFTjghT02AQ4?=
+ =?us-ascii?Q?svOgSYBoqktyufvk6mtCmj8/9L4KKP6IUbSMaAevgNE1M1aOscUkZpxq8yX1?=
+ =?us-ascii?Q?EblLxFNgkPT+77hGt3dXQF8q+G6KVtfzhBh9w8bksuSxMq1LE8WQwkjIz83T?=
+ =?us-ascii?Q?yU9Qr6SWwvfDg4ILNYkwEdgdxT9iNuCtXsHELxAOW97q5zE2yevxOGTZjGwZ?=
+ =?us-ascii?Q?ICvTpNwY6ml/fxbJGD7NkH0a/ByEJUz61jz5SgF+S4f19ZjsmSJfb+Lxr7Zc?=
+ =?us-ascii?Q?qA+MSstLXRiP7qDQ2lgB/UD+QUFZBPy+Rl2bv1St+5qE+HlibHAf3RJptWer?=
+ =?us-ascii?Q?/cqEIM3krjQv87RjMYjZoP8PDe+eN7tQWbAE652aJFY8i4Xulm8eIBHWfCNI?=
+ =?us-ascii?Q?D9EXUgsel+CyfVx+r4ew8CCjRjN442Vvw3OXOJFDiF8mVsyJI3SesUV1GICD?=
+ =?us-ascii?Q?lXWE3UWfggYzlMYVBJlDLZjN+r+Pa+Lwd4kzHg5A2YuZUc/kbZKtfp18DXLx?=
+ =?us-ascii?Q?kNSozG4vhu/eNqz7mWsXgzNAxfrnUF1hxGPA5jV9bSDUCD6MxwEZXmlJx3dA?=
+ =?us-ascii?Q?KwO+cAThTJDz6s+GitJ5HkduGckxvXSvGwc40NXdb8tUlhGC+Og=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?m1HtlsIqtSzQVqqZxnIlUri7Jg5VohMhSngIH8Tij6hCZBj+5/q/+HRIE1Sv?=
+ =?us-ascii?Q?PNgVkqNA5+8oP/FkDiGiG/iIlJHaitzDSxHY/O4IF4lZb5Msc8ugDCvIzXBK?=
+ =?us-ascii?Q?4SoEEPt7DnG5iroZ5AcRn2UwVBIxQRyKmIppbvqQwpX7OFrBVNDk5tl8TuUt?=
+ =?us-ascii?Q?4JTVtmUs9noZjYqwGOTGo0VEaKSFyjXkYtXne7sFgjwlCaTUV2P51N81m5T1?=
+ =?us-ascii?Q?yBQbhoSpCIseyJklEKYWxAcXWAFOjMuAOoBI2qK0Q85ed6oOQangd3ppI6wW?=
+ =?us-ascii?Q?obPZb1paq5QhxH1sw7BsEoethrVr+T39iQ+pfNYEJdzSzVr0+gxvKgly1ltV?=
+ =?us-ascii?Q?rqNigwyE4QNo5DVtndmVLrE9BCYAswv2lNTFw0FaGZ8E34pC8PUa7diA5ke9?=
+ =?us-ascii?Q?l8MWEc7KDl//U3VT7uXUaqOzhUmoHkgeELvyj49MEv4AEymCDKWgS6n4aF7C?=
+ =?us-ascii?Q?2unp7dWW3CObVqQUznLTIuN17iF47JxnIL4Au52hNSunopsfaHm7qqI+7Tzj?=
+ =?us-ascii?Q?BTke5Tj/9Z3CZ3cnf692nkZeKmxQEcgS9nODZF6S6LR1Od5daxGpqNPKU66h?=
+ =?us-ascii?Q?YLArjM9fsWUc6xCfsUbWPsitjovuEiy0netBdnN4Ju6K/06mLmSDvSYOKYfB?=
+ =?us-ascii?Q?z2sTVBi98P9nPmEaInisTy6U3TbOg/A6qC3+98wvjWN6YMr23RkzuvNIk6BK?=
+ =?us-ascii?Q?vOqhRgOn/X+OJ/xavMVtHcSVT4VKTC7bpC7fwO9fnTHStv0NQop6rwIxrJtJ?=
+ =?us-ascii?Q?5BFI3UvGnIEov+ZsHWN62Piqxl42PBNZXiOKIUVFa+cWxoLsu9np9M4W0tUQ?=
+ =?us-ascii?Q?bK8enYCqgzojN/jgdC3L5igTH/ZYy10c6WTMDkUpXRKVLE+pUHn6quNzppuR?=
+ =?us-ascii?Q?8QY5WyYX14u4wKUg/sq+qjSYRf+W0prrFHSN6wUbRzBvOf5A7qomDRUpGo/i?=
+ =?us-ascii?Q?XKLaqQlDFkmDukO12C2WVPUP6BL5x+ZT01iz6AdigDVfsK4aT/bPJu06bEOi?=
+ =?us-ascii?Q?6cmKMTuHIQKaRxWwWI3GiltpHFIKG3vUO1Y41JMX76V8sNRp8WwPODgIple1?=
+ =?us-ascii?Q?26X1gp3yoDKuHFM/oQB+xsQkfhpkNbqNAlGLUDSzc9eKYu77h8HUptbfp7Fm?=
+ =?us-ascii?Q?pbfIte5XIwRtityGDXLciPtsT2956FfX393bpheBE4va2EmEXfo3NiIsWFiZ?=
+ =?us-ascii?Q?iED/CuNEKoxISJtGOdBza+5MRbX4heNuMjDz2NGhcwpEOigehS7P1VgZcHVF?=
+ =?us-ascii?Q?noMpBezYQ/BzYJaxB/NBUcCPc5olYFcNJAB6LJwHauUJTHaQYFzAPpcj1+45?=
+ =?us-ascii?Q?BkLhTeNiBE1uO9t0KuSs++qr2RMi8U7KH1Nr/bLFTKXV/Dogj6m47sf0rq3j?=
+ =?us-ascii?Q?N+tYeSN4p6RWhygkehrGkkOkWwXwUAWikVOuounhx8yanLYrwA=3D=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: abfffbdd-7e58-4fc9-d47b-08df595a8d94
+X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 20:49:17.0419
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB9640
 
-v3 will fix six of the seven; the timeout one depends on the target.
+> > > Because hwmon_lock() takes no reference on d->hwmon_dev,
+> > > hwmon_device_unregister() frees the hwmon_device while hwdev->lock is still
+> > > held, and devres_release_group() frees d while __razer_pwm_resume() is still
+> > > using it and issuing HID requests after hid_hw_stop().
+> > 
+> > This is a repeat of a problem reported on v5, see my response there [1].
+> > I don't think this is something a driver should be responsible for handling.
+> > 
+> > [1] https://lore.kernel.org/linux-hwmon/SN1PR12MB25288BFD12739FAAAB874D24A5512@SN1PR12MB2528.namprd12.prod.outlook.com/
+> 
+> Possibly, but it is what it is. Gemini suggests that we'll need another
+> lock to protect against the problem. Here is what it said:
 
-> Does RANDOM_MIN account for PT_LOAD alignment masking on 32-bit ARM and
-> MIPS?
+I want to elaborate my argument a bit:
 
-It does not. With 8 bits of mmap_rnd_bits, 4K pages and a 64K p_align,
-load_bias has 16 possible values. Chance of a false failure in 64
-samples:
+Even if we can, at great pain, handle this problem on the driver side,
+I don't think we should. If we genuinely care about it, we should fix it
+on the HID side, once and for all, for all the existing drivers and all
+the future ones.
 
-  RANDOM_MIN   false failure
-  16 (v2)      23.5%
-   8 (for v3)  1e-19
+In hwmon alone, it seems to be a problem with corsair-psu.c,
+arctic_fan_controller.c, nzxt-kraken3.c, and nzxt-smart2.c. I also see
+several drivers under hid/ with it. Even if we handle it in *this* driver,
+what about all of those existing ones? Surely we don't want to go and add
+this complicated "static mutex + hid_drvdata" dance to all of them?
+If everyone is using the interface wrong, it's a problem with the interface,
+not with the users.
 
-v3 will lower RANDOM_MIN to 8 and fix the comment, which only counts
-mmap_rnd_bits. In QEMU (multi_v7), 1000 execs gave exactly 16
-placements; the v2 check failed 7 of 40 runs, RANDOM_MIN 8 none.
+It may feel like we're knowingly merging buggy code, but I think that's the
+wrong way to think about it. The bug is in the HID core, it's already there.
+We're not adding any problems.
 
-> Can this compile-time check distinguish native x86 from User Mode Linux
-> (ARCH=um)?
+I'm open to changing my mind about any of this, but that's my current stance.
 
-No. arch/um does not select ARCH_HAS_ELF_RANDOMIZE, and the test is the
-same x86 binary on both. Under UML the executable never moved in 1000
-execs and v2 fails 6 cases; v3 will look for "User Mode Linux" in
-/proc/cpuinfo and skip them.
+> Thanks, and sorry that this is dragging along so much.
 
-> Can waitpid() fail here and leave status uninitialized?
+No worries! I want to do a good job, and if it takes a while, so be it :)
 
-Yes, v3 will check the return value as have_userns() does.
-
-> Could this fork+execve fan-out hit runner.sh's 45-second timeout on
-> slower targets?
-
-On a debug kernel under emulation, yes. Whole binary, worst of 5 or 10
-runs:
-
-  Cortex-A720                                 1.1 s
-  Cortex-A520                                 1.8 s
-  arm64, QEMU TCG                             9.9 s
-  arm32, QEMU TCG                             9.0 s
-  arm64, QEMU TCG, KASAN + UBSAN + lockdep     65 s
-
-(Cortex: a phone's 7.3 distribution kernel; QEMU: 7.4-rc6 with this
-series; all with the test as changed above.)
-
-runner.sh kills the last at 45 s; that is what --override-timeout is
-for, or exec/settings with timeout=180 if the default should cover it.
-
-Teardown still runs after that kill: each case has its own process
-group, so the case in flight finishes, and no aslr-tmp.* remained. Only
-the harness's 30 s per-case kill would skip it; the slowest case there
-took 2.2 s.
-
-I would keep one region per case: skips are per region (the heap at
-randomize_va_space=1, the ELF regions on UML), and shared samples would
-fold them into one result.
-
-> Will this skip message blame randomize_va_space when the architecture
-> lacks ARCH_HAS_ELF_RANDOMIZE?
-
-Yes, v3 will say which of the two is missing.
-
-> Should setid_ignores_addr_no_randomize also skip when no_new_privs is
-> already set in the test environment?
-
-Yes, v3 will skip it when PR_GET_NO_NEW_PRIVS returns 1.
-
-> Can these two tests silently pass on a nosuid mount without exercising
-> no_new_privs or user-namespace mapping checks?
-
-Yes: bprm_fill_uid() returns at mnt_may_suid() first, so from a nosuid
-/tmp both pass. v3 will skip them on a nosuid mount, and skip the
-fixed-placement tests when the region is not randomized at all.
-
-Brian
