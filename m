@@ -1,94 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.70
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797194960;
-	b=2JGh+mL5YsCRWu4TVk40WtiSxA51KDtdzs+f9nzQ4HOJ7/aq86aqkx6GzZXAsPjjqhQk
-	 510j8T+oova1k0gvICCW1LAo5zA3nt7MhBPkHsDD8TFlmmH8mC9ayLZ6HpOnQSu7SLixG
-	 +nVdOfEmiKbh08pxtYzvIGyBy3c5BNxdNStbN0Nher7oXx7v4p2D3Y5C1QEW72Dct4tfz
-	 uUxnMavdHCddJLh3hGp8BQxCh5+T0y9OFJqEsO1PtegwW+pmIVwPkkgQyjLMYOh+dJQQ9
-	 cPzkXsuNru6TK1LF38Mw95YBl19g7oaQ4kBNbTCI+DqXtJZLY9ThFQWH81eWdslQE5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797194960;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=X5Q3AZJ1g8MssDOI46GYKIGO4gG0XvbATHSg+39G5kE=;
-	b=t0EvOFPux7F8gNnU1nqBSP+EF+HobGeb9zZZ03HtgthzDlqCDAB5DCwEiHSJHAIXTeHl
-	 cJTEMtn8e2M1z2Q1bMGYR3U7xoo8wLhyHML+uF8rUS4YlPord3yOMKWwDwHqaRVCb/PjR
-	 hjUCGGX/9WDs8jEgx/PTtbOdytM1c6A9EsomG7srOCpuYnVBX/KOtSgZOjOS8YnAvZ92y
-	 QagGr67DC7kTn3tcgNIdpLrUUQTxzj5m0CJOiiy1UILZTgGijm8TAALa/z+ed3Z4/sxAj
-	 Rm0PGaFJ+iKzqfL/Wq9yHCbNDkAuWzzE6qtFajmhQ1v1bVjW/x1IKsd3IbFQwbyI8Bw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Q4Uixyeu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.70
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azolkn19011070.outbound.protection.outlook.com [52.103.23.70])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797194980;
+	b=Ge6Uy5SIjZc6l0/6GP9IZzc9XswPw7k4UtY8+7atygl/LlCnrSnOSzGwP2DQLYhX120I
+	 ForeG11dpmALYKCb27aX1OxKB4TXYyTBnqzm16IKNqsnk65JclP4lYMzXBzPSbl3Mtm9N
+	 KKDtwdANYM8K5pmCeYyWNMup+YOeDVZkE0X640ivkpvJV3eVlGzRMqs7XaKWxWEyWigLh
+	 OdPlznB6IJjsaj/G5Cj2/edkra+NZiI6T2Zm7ZCuzVCIq+NScKhazLJ2nI+fbudn2MlDG
+	 8ChUXsK0x3war8aQi53cwsiONFlYVNNmafDANmLtqrdSD/Fq/TPUAxt/PMtahsD7RNA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797194980;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-WP-MailID:
+	 X-WP-AV:X-WP-SPAM;
+	bh=pzkCmF/EPaJipH71zs4kcvdX5ybPrfI60rndzy8xbcE=;
+	b=HtxEOPQsZA/p4dQwA8HlGIHZzMDUSMCUPCNePWqX/OvNxKsZomdkDn5Hrx+trHgNdhX2
+	 EnYpU+VU/leZoUANH1bjPAQo6YGBQn/dn3AGKzqDuiMd57vOh7DWUqK0KAauLfcCpYPHW
+	 l/DCtdbS5g5TsXatWxx/1NP2IzByW8DO/h3EV3uL2x1fVIOU5e4CMIsLo7XYE0DAOOsV/
+	 zJh+bGS8a8E+VN1n7PNLNf6avy3DpQTBz2hFIpo4PHB5ruWc2Qr2/yciK/8eIOEmrZDWW
+	 1NrYGRvDJRokp5Dngp/aNI40oZV/DpDIRTD4V8ZHtiWpBSp9j/arVipXEVZbgGsvjGQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=n0YkHxoE;
+	arc=none smtp.remote-ip=212.77.101.11
+Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC8C8606A327
-	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 20:49:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC8C8606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD8B606A327
+	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 20:49:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD8B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Q4Uixyeu
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hG8gAK/5d6bZ4nN5OyZDtyUSqgFDxBnz9ft5OZZap+ZPJJ7YJSWno6XPrCaZ4QrRPJVtWQaGQdtZ3EUj4kyh5YpD+/JAbIPskASMR8CbIqtmiPMVatd7gzYl3uQL3BnUjBlU7jvTFr9Lr9UxWj3xl9kOI/uOh0AXv2TrPxAgMXWYMq1o/PuI+5o9QAv9xG2n1KruSoSe1rPQR9ebEFYhX/287kJPYjSEyrwUikEfCItUgOpHd+h+fVJUIP4jMV+4C0KormRFiqaujRW41TTFzWLo80Akr0hsyhEZiaNPS2rRrWrPvSjS7XOlbax84Yhg4+2wK0ZXUORoeUeJjLpNwA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=X5Q3AZJ1g8MssDOI46GYKIGO4gG0XvbATHSg+39G5kE=;
- b=Ct9mGI7FpzwjcCxmGOr7LwbmnSope3yOm/Byg2iDRcCCOdhfQkwT8ihb3S8sWWwQkWQSfLF9y/vaREQisVzT5zW7MngAauXMFKx+wcavMjW1LmSM5oUrs+srHMbu5vv23OINCHdgOLnaZHgyPe1AxaUx2+RJkG6bquunf6QaoDKxslWkWDwTDtxYExV2gwuCfhY7oY7maj9kSZqbe/PT032tf7ptSYMKd9ZLK4R9BQHThGdqLQvDIV07FCSnHz371FwREr1AUF9/Uudn4/nUk6zYnkj+u+KFak+GSjiEPjKE9EGcqP2SiSLH9Yz8qCyr7UlX20XDdfzelan11KghyQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=X5Q3AZJ1g8MssDOI46GYKIGO4gG0XvbATHSg+39G5kE=;
- b=Q4Uixyeu8ZeGaMub5oMfctvvHU3XccCO2vc7QbLgkFoqmYJwXlr0czilTbC6+c6Qa1AO8Gp9Ev3XV5rU/b6lwwyaLlBDJBNX2B7ue9SojD3yQHvCd0Zxg9zqwLZArbiob3gORHE4bCQey6J0j3sdecP0KXXnWjVQG0+fGHp5J4mhjj1PnGulnwBI/KRGegpUOdcV0Jqvf72igKqO5DqTc3w1oO08iRNJjaBg6lEiyDxbPlXHaUaLs20hCw6nSEcYxrQR7wlcn9T3uOc38E/bsUTr3Z3HmwIvnsz6K44bskIRA6vcCEg6be0O4zLpjx0Vn1A71Osb4he94z+SiBE7yw==
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
- by DS2PR12MB9640.namprd12.prod.outlook.com (2603:10b6:8:27d::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Sun, 13 Dec
- 2026 20:49:17 +0000
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.013; Sun, 13 Dec 2026
- 20:49:17 +0000
-From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-To: linux@roeck-us.net
-Cc: chernyakin.victor.j@outlook.com,
-	linux-hwmon@vger.kernel.org,
-	sashiko-bot@kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v8] hwmon: Add Razer PWM PC Fan Controller driver
-Date: Sun, 13 Dec 2026 14:49:09 -0600
-Message-ID:
- <SN1PR12MB2528E72DBFFEBF49A74B57BCA5512@SN1PR12MB2528.namprd12.prod.outlook.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <fbc79a9b-3542-40ff-b47d-e00a04fa6cfc@roeck-us.net>
-References: <fbc79a9b-3542-40ff-b47d-e00a04fa6cfc@roeck-us.net>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: CH0PR08CA0015.namprd08.prod.outlook.com
- (2603:10b6:610:33::20) To SN1PR12MB2528.namprd12.prod.outlook.com
- (2603:10b6:802:28::33)
-X-Microsoft-Original-Message-ID:
- <20261213204909.471267-1-chernyakin.victor.j@outlook.com>
+	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=n0YkHxoE
+Received: (wp-smtpd smtp.wp.pl 19468 invoked from network); 13 Dec 2026 21:49:30 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1797194970; bh=pzkCmF/EPaJipH71zs4kcvdX5ybPrfI60rndzy8xbcE=;
+          h=Subject:To:From;
+          b=n0YkHxoENcGNtLpFWp1IEvn85Yzw3n6dPDXMz9VYS64NuF7BDEicPpfi9ufNdX03N
+           fERQPtp0q1g4OcQeIwzr+5nt6rnOFuKb8sxJn6/tkh74VjaynKVeIlb5mJfagGbFyl
+           pjoJdaJfTrn06nB4oOj+w2V4zEL9aVAKKmjzrT8fCzoNcfqqJZvyK0s1OAxYszuxvo
+           XyirSr+GmrIskf1YQkIjsrY1Ed7cHefUUiVdoNRZaeSsc/0CNs1ewejN9nIb4hJx8u
+           tyuvcaoEAM7hlFBb1imEtt3ZXTDyvl+VfT8AP2WlSSN6DmaDE6qql13qOR+HwERMDy
+           0aYWToNo+RbKw==
+Received: from [192.168.3.224] (83.24.124.80.ipv4.supernova.orange.pl [83.24.124.80])
+          (envelope-sender <olek2@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
+          for <sashiko-reviews@lists.linux.dev>; 13 Dec 2026 21:49:30 +0100
+Message-ID: <93569a1b-ee9a-4212-964e-2a5cceff60c9@wp.pl>
+Date: Sun, 13 Dec 2026 21:49:29 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -98,105 +59,94 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|DS2PR12MB9640:EE_
-X-MS-Office365-Filtering-Correlation-Id: abfffbdd-7e58-4fc9-d47b-08df595a8d94
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|24121999003|22091999003|260925184616899003|5072599009|23021999003|15080799012|24021099003|4140399003|25010399006|51005399006|19110799012|8060799015|3412199025|440099028|4302099013|1602099012|40105399003|10035399007|26121999007|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?Xp0SGYkM67tYsWuC4BiEwyDuWyuGJUN7DQx8Oc/Wyc/nT5XpIQwlDmOGflVH?=
- =?us-ascii?Q?QAvKcVSztPJ8xxg+wE3dkOPg+BBts0yS5Fx2e6JCuHlguUA9EBXRZvORUgSX?=
- =?us-ascii?Q?7hPZzroC11fCqtmR68mj2z0KF7vmSW2QhGPgP5AnNRjSBiaPezCNDHPA+fF2?=
- =?us-ascii?Q?9skEzqvHRoCIgEeUg9bEys3icX7CpJF/p+bHo1quD/EWasnOWjKxfcACR39u?=
- =?us-ascii?Q?vRF4CN138nK8DKigwxj2LlYQZn14xZ1nFgZJWOJ8nWoaiwSXAzBbuvjeDcWh?=
- =?us-ascii?Q?noxWG0zMwWZghGx7kQpnXwO8VrPTROKA/63LevIvK13B4j/eiidWThKDumcX?=
- =?us-ascii?Q?KiosN5awQMgZ6x2oJWDvLfMWuyh+k0ctkNS3w2fCXMbHm4zE2uVeARg7P8B4?=
- =?us-ascii?Q?KuMYhaMFIV7CLyjYU0jtGvqSOPuMkGAjmEGxBzvQu2X3OPVNXMcmHpSN98gv?=
- =?us-ascii?Q?G5dp19AGTd2mCh2xoPXXwTZLr4zwaFLFU2tW/Cgn/68T0p5NnFTjghT02AQ4?=
- =?us-ascii?Q?svOgSYBoqktyufvk6mtCmj8/9L4KKP6IUbSMaAevgNE1M1aOscUkZpxq8yX1?=
- =?us-ascii?Q?EblLxFNgkPT+77hGt3dXQF8q+G6KVtfzhBh9w8bksuSxMq1LE8WQwkjIz83T?=
- =?us-ascii?Q?yU9Qr6SWwvfDg4ILNYkwEdgdxT9iNuCtXsHELxAOW97q5zE2yevxOGTZjGwZ?=
- =?us-ascii?Q?ICvTpNwY6ml/fxbJGD7NkH0a/ByEJUz61jz5SgF+S4f19ZjsmSJfb+Lxr7Zc?=
- =?us-ascii?Q?qA+MSstLXRiP7qDQ2lgB/UD+QUFZBPy+Rl2bv1St+5qE+HlibHAf3RJptWer?=
- =?us-ascii?Q?/cqEIM3krjQv87RjMYjZoP8PDe+eN7tQWbAE652aJFY8i4Xulm8eIBHWfCNI?=
- =?us-ascii?Q?D9EXUgsel+CyfVx+r4ew8CCjRjN442Vvw3OXOJFDiF8mVsyJI3SesUV1GICD?=
- =?us-ascii?Q?lXWE3UWfggYzlMYVBJlDLZjN+r+Pa+Lwd4kzHg5A2YuZUc/kbZKtfp18DXLx?=
- =?us-ascii?Q?kNSozG4vhu/eNqz7mWsXgzNAxfrnUF1hxGPA5jV9bSDUCD6MxwEZXmlJx3dA?=
- =?us-ascii?Q?KwO+cAThTJDz6s+GitJ5HkduGckxvXSvGwc40NXdb8tUlhGC+Og=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?m1HtlsIqtSzQVqqZxnIlUri7Jg5VohMhSngIH8Tij6hCZBj+5/q/+HRIE1Sv?=
- =?us-ascii?Q?PNgVkqNA5+8oP/FkDiGiG/iIlJHaitzDSxHY/O4IF4lZb5Msc8ugDCvIzXBK?=
- =?us-ascii?Q?4SoEEPt7DnG5iroZ5AcRn2UwVBIxQRyKmIppbvqQwpX7OFrBVNDk5tl8TuUt?=
- =?us-ascii?Q?4JTVtmUs9noZjYqwGOTGo0VEaKSFyjXkYtXne7sFgjwlCaTUV2P51N81m5T1?=
- =?us-ascii?Q?yBQbhoSpCIseyJklEKYWxAcXWAFOjMuAOoBI2qK0Q85ed6oOQangd3ppI6wW?=
- =?us-ascii?Q?obPZb1paq5QhxH1sw7BsEoethrVr+T39iQ+pfNYEJdzSzVr0+gxvKgly1ltV?=
- =?us-ascii?Q?rqNigwyE4QNo5DVtndmVLrE9BCYAswv2lNTFw0FaGZ8E34pC8PUa7diA5ke9?=
- =?us-ascii?Q?l8MWEc7KDl//U3VT7uXUaqOzhUmoHkgeELvyj49MEv4AEymCDKWgS6n4aF7C?=
- =?us-ascii?Q?2unp7dWW3CObVqQUznLTIuN17iF47JxnIL4Au52hNSunopsfaHm7qqI+7Tzj?=
- =?us-ascii?Q?BTke5Tj/9Z3CZ3cnf692nkZeKmxQEcgS9nODZF6S6LR1Od5daxGpqNPKU66h?=
- =?us-ascii?Q?YLArjM9fsWUc6xCfsUbWPsitjovuEiy0netBdnN4Ju6K/06mLmSDvSYOKYfB?=
- =?us-ascii?Q?z2sTVBi98P9nPmEaInisTy6U3TbOg/A6qC3+98wvjWN6YMr23RkzuvNIk6BK?=
- =?us-ascii?Q?vOqhRgOn/X+OJ/xavMVtHcSVT4VKTC7bpC7fwO9fnTHStv0NQop6rwIxrJtJ?=
- =?us-ascii?Q?5BFI3UvGnIEov+ZsHWN62Piqxl42PBNZXiOKIUVFa+cWxoLsu9np9M4W0tUQ?=
- =?us-ascii?Q?bK8enYCqgzojN/jgdC3L5igTH/ZYy10c6WTMDkUpXRKVLE+pUHn6quNzppuR?=
- =?us-ascii?Q?8QY5WyYX14u4wKUg/sq+qjSYRf+W0prrFHSN6wUbRzBvOf5A7qomDRUpGo/i?=
- =?us-ascii?Q?XKLaqQlDFkmDukO12C2WVPUP6BL5x+ZT01iz6AdigDVfsK4aT/bPJu06bEOi?=
- =?us-ascii?Q?6cmKMTuHIQKaRxWwWI3GiltpHFIKG3vUO1Y41JMX76V8sNRp8WwPODgIple1?=
- =?us-ascii?Q?26X1gp3yoDKuHFM/oQB+xsQkfhpkNbqNAlGLUDSzc9eKYu77h8HUptbfp7Fm?=
- =?us-ascii?Q?pbfIte5XIwRtityGDXLciPtsT2956FfX393bpheBE4va2EmEXfo3NiIsWFiZ?=
- =?us-ascii?Q?iED/CuNEKoxISJtGOdBza+5MRbX4heNuMjDz2NGhcwpEOigehS7P1VgZcHVF?=
- =?us-ascii?Q?noMpBezYQ/BzYJaxB/NBUcCPc5olYFcNJAB6LJwHauUJTHaQYFzAPpcj1+45?=
- =?us-ascii?Q?BkLhTeNiBE1uO9t0KuSs++qr2RMi8U7KH1Nr/bLFTKXV/Dogj6m47sf0rq3j?=
- =?us-ascii?Q?N+tYeSN4p6RWhygkehrGkkOkWwXwUAWikVOuounhx8yanLYrwA=3D=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: abfffbdd-7e58-4fc9-d47b-08df595a8d94
-X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 20:49:17.0419
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB9640
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] gpio: stp-xway: properly mask reserved gpio on ar10 and
+ grx390
+To: sashiko-reviews@lists.linux.dev, linux-gpio@vger.kernel.org
+References: <20261213202409.1152181-1-olek2@wp.pl>
+ <sashiko-outbox-267218@kernel.org>
+Content-Language: pl
+From: Aleksander Jan Bajkowski <olek2@wp.pl>
+In-Reply-To: <sashiko-outbox-267218@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-WP-MailID: b925b30dce8e72e44d43190da48a8583
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [ERNU]                               
 
-> > > Because hwmon_lock() takes no reference on d->hwmon_dev,
-> > > hwmon_device_unregister() frees the hwmon_device while hwdev->lock is still
-> > > held, and devres_release_group() frees d while __razer_pwm_resume() is still
-> > > using it and issuing HID requests after hid_hw_stop().
-> > 
-> > This is a repeat of a problem reported on v5, see my response there [1].
-> > I don't think this is something a driver should be responsible for handling.
-> > 
-> > [1] https://lore.kernel.org/linux-hwmon/SN1PR12MB25288BFD12739FAAAB874D24A5512@SN1PR12MB2528.namprd12.prod.outlook.com/
-> 
-> Possibly, but it is what it is. Gemini suggests that we'll need another
-> lock to protect against the problem. Here is what it said:
+Hi,
 
-I want to elaborate my argument a bit:
+On 13/12/2026 21:31, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] gpio: stp-xway: wrong phy4 shift in xway_stp_hw_init() masks
+>    wrong GPIOs
+> --
+>
+> commit 5419c702190cde85ff011c66f791f553b1b011aa
+> Author: Aleksander Jan Bajkowski <olek2@wp.pl>
+>
+> gpio: stp-xway: properly mask reserved gpio on ar10 and grx390
+>
+> This commit widens struct xway_stp::reserved from u8 to u32 and removes
+> the gpio < 8 check in xway_stp_request() so that hardware-driven GPIO
+> bits above 7 can be masked.
+>
+>> diff --git a/drivers/gpio/gpio-stp-xway.c b/drivers/gpio/gpio-stp-xway.c
+>> index 78d6c78d4aab5..942ccfc16e26a 100644
+>> --- a/drivers/gpio/gpio-stp-xway.c
+>> +++ b/drivers/gpio/gpio-stp-xway.c
+>> @@ -88,7 +88,7 @@ struct xway_stp {
+>>   	u8 phy2;	/* 3 bits can be driven by phy2 */
+>>   	u8 phy3;	/* 3 bits can be driven by phy3 */
+>>   	u8 phy4;	/* 3 bits can be driven by phy4 */
+>> -	u8 reserved;	/* mask out the hw driven bits in gpio_request */
+>> +	u32 reserved;	/* mask out the hw driven bits in gpio_request */
+>>   };
+>>   
+>>   /**
+>> @@ -152,7 +152,7 @@ static int xway_stp_request(struct gpio_chip *gc, unsigned gpio)
+>>   {
+>>   	struct xway_stp *chip = gpiochip_get_data(gc);
+>>   
+>> -	if ((gpio < 8) && (chip->reserved & BIT(gpio))) {
+>> +	if (chip->reserved & BIT(gpio)) {
+>>   		dev_err(gc->parent, "GPIO %d is driven by hardware\n", gpio);
+>>   		return -ENODEV;
+>>   	}
+> [Severity: High]
+> Does xway_stp_hw_init() also need to shift chip->phy4 by 17 instead of 11?
+>
+> drivers/gpio/gpio-stp-xway.c:xway_stp_hw_init() {
+> 	...
+> 	chip->reserved = (chip->phy4 << 11) | (chip->phy3 << 8) | (chip->phy2 << 5)
+> 		| (chip->phy1 << 2) | chip->dsl;
+> 	...
+> }
+>
+> Previously chip->reserved was u8 and xway_stp_request() checked gpio < 8,
+> so the shifted phy4 bits were truncated.  With this change, a lantiq,grx390
+> board setting lantiq,phy4 will reject requests for GPIOs 11-13 with -ENODEV
+> while leaving the PHY4 GPIOs 17-19 unmasked.
 
-Even if we can, at great pain, handle this problem on the driver side,
-I don't think we should. If we genuinely care about it, we should fix it
-on the HID side, once and for all, for all the existing drivers and all
-the future ones.
+Yep. This is another bug and it will be fixed in a separate commit.
+GPHY to STP GPIO mapping looks like this:
+vr9:
+phy1 -> GPIO 5-7 (swapped),
+phy2 -> GPIO 2-4 (swapped).
 
-In hwmon alone, it seems to be a problem with corsair-psu.c,
-arctic_fan_controller.c, nzxt-kraken3.c, and nzxt-smart2.c. I also see
-several drivers under hid/ with it. Even if we handle it in *this* driver,
-what about all of those existing ones? Surely we don't want to go and add
-this complicated "static mutex + hid_drvdata" dance to all of them?
-If everyone is using the interface wrong, it's a problem with the interface,
-not with the users.
+ar10:
+phy1 -> GPIO 2-4 (ok),
+phy2 -> GPIO 5-7 (ok),
+phy3 -> GPIO 8-10 (ok).
 
-It may feel like we're knowingly merging buggy code, but I think that's the
-wrong way to think about it. The bug is in the HID core, it's already there.
-We're not adding any problems.
+grx390:
+phy1 -> GPIO 2-4 (ok),
+phy2 -> GPIO 5-7 (ok),
+phy3 -> GPIO 8-10 (ok),
+phy4 -> GPIO 17-19 (wrong).
 
-I'm open to changing my mind about any of this, but that's my current stance.
 
-> Thanks, and sorry that this is dragging along so much.
-
-No worries! I want to do a good job, and if it takes a while, so be it :)
+Best regards,
+Aleksander
 
