@@ -1,93 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.3
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797139353;
-	b=xJpg7RDNSuYeIpwbazEzD9wAnutWKTBw1grWbiwcV6puNmFQYnexh39x1EMj0OiB3gU5
-	 Co2GkV/Xw0PikyakWosIfa4OLo+Y25643BRXHvVAC4XhFsoW8IfePWG+sT4QNgs6TqnAJ
-	 WGtO+ZnHZ+3Uulhb4LlnsnuVJBPNCbR5qb8KJaTpYgxk4R6LoarbZfQzI95WuJP51oA93
-	 +/4dTfjlatvpF2ECqrH5fWWbGAQKbinL+o3DCU+Di+Z50wGfU23Ad660rsuHL99yStZTl
-	 DFZXuBJ9xE/VUFG866hi9MzHj22iN0/ThhBJq6hE5Va6JTrCjDDVa5kJBkwBd7kH4iQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797139353;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=JrhLNR7pMLgv1lYYgQthvcFD/CgTEqpqVtrSsobyoTw=;
-	b=gByXT7wQ+h3/Vzk0RtMg1a+unvD7k3YHWEzYUFb965Z/D66VpKaNnCJaHz9BNRpwM99m
-	 nAQH3/uTR764W7M4f85N8uOWHzk0QyIW+bQAP5eRPdfreLvXxEyrRbbfqER/a3VOLwJoS
-	 ny89T45KtEkA1TkaBMBvtyXwc8EiBdyIeczaxgUpkY/SgvaMPo9NxZhMRr1myi+WE+BXD
-	 CdmBz4PG9rvluCpP62x74qKbn5SeklRBz5tniiP6pXkAYI3ERLvd+obZExyUl7DkQvT+W
-	 q1CjcQIG96zMp87nzZQRUBqL+axviJ3sYipAZz//FcFtynRS2Fm2H1wWTfP1G/YG4Gw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=D1+hxupS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.3
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazolkn19010003.outbound.protection.outlook.com [52.103.2.3])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797140541;
+	b=E2/EMDPNv5N4/L9huU2M5RrGLOkGM4rb9SLGmI9bJYpDzsLBLzWCTWM+smAFDsbM9LJl
+	 WVhYjZ/iwICMkRcI9anrkJW7cheTRRIkwhmeragRx5lrq2pRWNCq22CQlDS0ut8OutvdA
+	 kyCeXYbeTw1J6p+s67dMhH8+6fGbAZKdM1Ef9+qn42jjSgbglAE/cpK7dRxbhBZiIzmdx
+	 jtPieDsfq0M5WOvh5yGusAP5WfWq3PZKq+wfCYdRa6CNZd0QQNiVt1KNXGxKPZo39DOqq
+	 YQvrsfF23+JtdbL+W9+Up2y2xqK84ArdSZzrRKnqjNwg7RAH2jc8DYkF+FNe4wkHUoA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797140541;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lmZHP2mts48csVGlmRHJQO0dD/+aoYMiMKvqw1nfmxU=;
+	b=DQJJfd7f1vP/V+P39TvNAtjI1KcL3vRUg7c3osDGuhBEeqnuW4yGWZgIneyXEIdyNSfm
+	 MxLB9iBNQspCHUcGGEfA9uq+94M5ASpAt5f/GiKd6lEc0WHF4l45SC8QgTNhqG3BY+wq1
+	 v1lkBzEmJ1XG6qVG/A8JTzBMMlUJftCHUAX0eWpaT6RCg8LYFg1y8xhVC9xdGd+luJtWj
+	 5QujP/VPGC4V9pabrpLw6iJkcRf3WfUdxx02m+3rvAVlwrIhRU/KF8gJtyTavC9F/Gw3n
+	 R9MH8eXhoGo9DJUWKhgONI9iYCzHMnm2gSz+DieSLUDSjGlSCTrR+nU84II7VdaGRMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAE9BMac;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF1CF606A329
-	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 05:22:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF1CF606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D825C606A32C
+	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 05:42:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=D1+hxupS
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Du6kpB6My6nm8SRXIAKjxLng1J9N6a+ZA9dYZFwQ4cKYvR0MUal9VSoNBRQXwdbJ/gJJzWqEOwNdKzfsuBTGUgpLD2IFTLUyY6cSN1kv6nQvuebqXj524UV30HfmfzyH9Sn0TfsSI8wLfMXjj0xOT6gliaKELVi/4e5v5y+RcmQls0YnsD/KD299Js0CLeoq1qIHtgWxYQDA88vsn/gT6BMIaLJ4ukBjxAtxiZW6jmSfvTshUcTOctQ8vn9XD5oTEvv5gBRIymu5ZGiRHjZbHukvZzQFJvmrpVNFF+eM/YXPP1g7OJ9qSM9UXu1TL/mQt0NzGassvX7Km/x8EwGkeg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JrhLNR7pMLgv1lYYgQthvcFD/CgTEqpqVtrSsobyoTw=;
- b=x+BtQXOd7Qt7Im4D7uFfrXk99T1iBmjACuwR840Yn5DVQipxun5ZzDkYObY88fM9YL0j6AM6yNuex6c+XIojv722Hvx49kIwrRKyXFttXFE8y+rlJ/MWV/vMVCdfa5HWI2vfN6bdefVuEez0qH5t6uKIoQEpGL/9hTCUyxbWkCmiA514rYfeXLVmZoD/RXeQp+1fYJEtrcoO+MS3LoTqXz7bEOWAMUdapv3+vc0XHpndJXWS4aiHmsceEpJZjtqC3xuu6stULHxznFcXqReNTSbILmmxYMjUd120Mo7aUYotQmZPlQrHGSanmComGytv0oi6qseod3lUcZhkpqzAYg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JrhLNR7pMLgv1lYYgQthvcFD/CgTEqpqVtrSsobyoTw=;
- b=D1+hxupSkPSnCf06cFEa3t4HyeCgeTvCLAc265BflPejL+VYegAD5QUBd7zDRHaxnKqKJMZtTVD27kPUdyMot6aEi+b6OTWXX0sz8fcqEjncvoLjoMO8b2pBvqvFXr0exAfIM5Nl8sbrdXO+csV6ZvQh9dNJurMdoSiikKdXIliBYdNZOqqpJedSJqyVkliEqOpwJN1aXSFDVyh77uM/xhWuUTQoAot0++NE9tKCpZ0v7HNjYXn3oBBodtr/yy877IqiiMNkPxt1smZ530Fq6GL3H3oNSlGe7ntPg+UP0DM1ulgqShA+cNbn+kiGyN2Aw5VBwB6k3Ccy32baXt7RuA==
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
- by DM6PR12MB4338.namprd12.prod.outlook.com (2603:10b6:5:2a2::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Sun, 13 Dec
- 2026 05:22:30 +0000
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.013; Sun, 13 Dec 2026
- 05:22:30 +0000
-From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-To: linux@roeck-us.net
-Cc: chernyakin.victor.j@outlook.com,
-	linux-hwmon@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v5] hwmon: Add Razer PWM PC Fan Controller driver
-Date: Sat, 12 Dec 2026 23:22:19 -0600
-Message-ID:
- <SN1PR12MB252807AA350D1E2D729CB98DA5512@SN1PR12MB2528.namprd12.prod.outlook.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <6794b92e-f805-4f91-b6eb-cd3c76ffbc41@roeck-us.net>
-References: <6794b92e-f805-4f91-b6eb-cd3c76ffbc41@roeck-us.net>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: CH2PR14CA0028.namprd14.prod.outlook.com
- (2603:10b6:610:60::38) To SN1PR12MB2528.namprd12.prod.outlook.com
- (2603:10b6:802:28::33)
-X-Microsoft-Original-Message-ID:
- <20261213052219.417280-1-chernyakin.victor.j@outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAE9BMac
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DEF81F01563;
+	Sun, 13 Dec 2026 05:42:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797140541;
+	bh=lmZHP2mts48csVGlmRHJQO0dD/+aoYMiMKvqw1nfmxU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=SAE9BMacUg0htms5pwmQyA4B4cflsIlnH6J16Y3K9ihLPKJQcpTiNpLhRCM2oD2oi
+	 eV9RmfoNFmTM7duKArQ1jmv3C0kaL81uPzfU9irz9Y/22p4yTrbgrgyWm/o9oyZQY7
+	 ICWZfrCSE6y7GCVFaRu+Zgz90zuo/v8d6ER9MGHkcibfL4lzUi65CLhaIMcABSrYfo
+	 6BlFE8qi8/QrXHE3SsgmIE2DfibXFc2Wul1r4r/AX5G4hXiWviY6WNUy/LHodFzsm8
+	 bLkwP2Q2iVaJDVP5jE/YW2STvkbnyv/GP4CfCX29ilpmop042njc3GkvDb32jHO/SI
+	 9LLokLLfpsfzg==
+From: "Barry Song (Xiaomi)" <baohua@kernel.org>
+To: sashiko-bot@kernel.org
+Cc: akpm@linux-foundation.org,
+	axelrasmussen@google.com,
+	baohua@kernel.org,
+	baolin.wang@linux.alibaba.com,
+	baoquan.he@linux.dev,
+	david@kernel.org,
+	hannes@cmpxchg.org,
+	harry@kernel.org,
+	kasong@tencent.com,
+	liam@infradead.org,
+	linux-mm@kvack.org,
+	mason@kernel.org,
+	mhocko@suse.com,
+	mkoutny@suse.com,
+	muchun.song@linux.dev,
+	qi.zheng@linux.dev,
+	roman.gushchin@linux.dev,
+	rppt@kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	shakeel.butt@linux.dev,
+	tj@kernel.org,
+	vbabka@kernel.org,
+	weixugc@google.com,
+	yuanchu@google.com
+Subject: Re: [PATCH] mm/mglru: reparent without aging the parent memcg
+Date: Sun, 13 Dec 2026 13:42:15 +0800
+Message-Id: <20261213054215.61841-1-baohua@kernel.org>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+In-Reply-To: <sashiko-outbox-266146@kernel.org>
+References: <sashiko-outbox-266146@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -97,148 +81,212 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|DM6PR12MB4338:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4f73e1f5-ce33-4e3f-5ff1-08df58d913f3
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|22091999003|24121999003|19110799012|23021999003|8060799015|25010399006|4140399003|15080799012|41001999006|51005399006|5072599009|24021099003|260925184616899003|56899033|3412199025|440099028|40105399003|26121999007|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?twltoBgsrxTGTAxdRFG3gUm6SpNsdF63+Th1Nmje6ER6oQ8vYuBvn7+rL6lO?=
- =?us-ascii?Q?UGiafdRxgknEW4u2UJYprscY2Tq1+HPYy/awVlnYnx0cj/OKlNzQssPRfux+?=
- =?us-ascii?Q?qO1x1LQcoJMkOrWH1BbZjaWNv0oFJBJC5YwWD3wOzpXYXzGa2ju0iOYQNwbX?=
- =?us-ascii?Q?t4f5Fwyop7V8W1RC1P4SqbekZ+OsdogCe5DFSop3c2UfK1LTE2lUUTKcjuHP?=
- =?us-ascii?Q?SNTkz9QuZxlXB/APKKk9SOxM5TFYXPGBuRQAxMF47iBK8WlNsyaHpP5GDtz+?=
- =?us-ascii?Q?wtMtP5Z3oTP6ZzwHzhF2Vd+8re03PAg+cPKB+3AGpuTMZpgutcb4QefoVnsX?=
- =?us-ascii?Q?K7JLMnBk1nQ75KjkcvnNlecYhtb88xMPSqzVCfqSvioo68us9M2RhXQKj1DJ?=
- =?us-ascii?Q?kyVjMpE/irHsqtVNr8ud8FaMsygLT/tN7r80fS8j1U3s0Z8eqpbOXq8isLT3?=
- =?us-ascii?Q?/goxYPTFRwPJs7lAZw6ysycGGUX+Muma/QmVQAWRhYH9nGEI/ZrjAmxGllH3?=
- =?us-ascii?Q?4SujHClv9La5/OSbsHQhK0rFrpCOKXcoNnnjAyYWRUiUid7tSIpaoVHhjiU2?=
- =?us-ascii?Q?JHvIbrJElMrEUDdxAJ7zCB/15p7d+uzvkZbpDpV/ye1T3pyClVSSfxl5e5nJ?=
- =?us-ascii?Q?pUMmkmlBKRLuzzq3kc/5UAYLRNE7PS5y05PjeWQh/qZpbQ2eHRx3aQJl4sL4?=
- =?us-ascii?Q?aGJPMX/6mLGqeB1YRfbGuDlGHvVzX18v+mvvpwFBTkRUFxVqIevInXV87tk4?=
- =?us-ascii?Q?IiRBX6Ax1OZT76A4w9MMPSvKA+n6a1VCLneCNZV6i/kZ7hFMnB7/XBukg5BW?=
- =?us-ascii?Q?GleXxWdx11Mdsptv1tzxa5CNeG+QhbTMNXRw4ISBb66fR2BjSLOuFTA2My8q?=
- =?us-ascii?Q?/CTkYNuqeff5XCcCEe+Di5EJbHxlK4nPCGTGDnrfld0MInpAHrXp3B78l1Ca?=
- =?us-ascii?Q?OP/NYTm1FvFur/sSOTF+sgKodFl5sKF+ZAUp6CpfC0mFE30CrpkDivBC+/jh?=
- =?us-ascii?Q?DLNrBD0IPdu3MSu5sQDde6hhm40DBThlohnlUHLwxnA/o2aQhW9a0TDqAaZB?=
- =?us-ascii?Q?Tn/+hOnT4uzOpwRks5tzTCbS3QYGN6YToqe6whsil1OuAVN8KyI=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?LejEJ+nLgtCP8AKEhlClJLccAvoblMGf2TnZVMU5MFhXm2lTJF6N6h8xK/Tu?=
- =?us-ascii?Q?H5QhuJhhA5ZfNvqu1yRp0wCzFHX5d+zukhHCPDfX5/CTyWx1fILmsZWLMXb1?=
- =?us-ascii?Q?Uqbe/dolr0jlb+lPSuqOemOmOC8rgcO2ZPMyZUJZbVWnzFGyCdFwT8lvwNvg?=
- =?us-ascii?Q?1Lo1yQS0I3Ec7ObnJp1UOGBQjcRkwnKtob4vICe4ISR9MfEbFuvuNZqO3TBo?=
- =?us-ascii?Q?zi55n7aWHx4+y2CBqg/x3S3gA6OskioG8myCZ/ErPc+TdbqidyQvD+2v5LVC?=
- =?us-ascii?Q?dJj1m22hXoO2kPpBF02UvyoZc8BJui5nsYMofK5vGGgdq8Uxb+9T+PfASZ72?=
- =?us-ascii?Q?xJQec8RaqP+6uCHBPTYRQyUcdmatf8sj2svDrTQYEbfkgrMfN94hmYBGDT4F?=
- =?us-ascii?Q?Ye/tfdiBgGYfiIxr1bRmXR+WkVEKQGO7YZoLeSr4nh6PTMhi3Jvzog7KcWUN?=
- =?us-ascii?Q?HepsRKVfr+4BhZ3HVXbUqV6p4onnyRVT9pWyjofGDwzx43C1He0rPJp6GvrU?=
- =?us-ascii?Q?+CyTt13dznhdy/hNURoZDLdfMS/Yq9s9MSbwtD5w6wQtId7cXNUp5TgQ+aHY?=
- =?us-ascii?Q?oXfpRDLFsfTsP6NO1Oxfikv/DaByg9Y/urgTvVY/6W8QObchax1Gy8XcwEZ0?=
- =?us-ascii?Q?5oBMgFDRuNBvG6JYOLw635eCJnSqdJZfdiCggeyq5z2kbr/Z22NhUtqo9Gyw?=
- =?us-ascii?Q?lVqQ4mmnoeALecGGZq0r64tfxuKWnav4tr9W6JFzUND7naAO1xbTENRqzO27?=
- =?us-ascii?Q?o1K0v7Itext2oJa81ASYTCVN9CFGLYdqSxvz3I8Z6sLLoa1Gq07c9vwPv/b7?=
- =?us-ascii?Q?NBX+jUyvdgXdYL9vQt7rqcYjWke4297DnrrSs/ex+qW3f//bl4OH3FQRq5ct?=
- =?us-ascii?Q?Ayl72K+7OjCCVTMJrQ6sDTlhrT7rVfkRVrQ9+APFvfsSG6axE/S8KrcqT2Fo?=
- =?us-ascii?Q?QJ9grQaVshVMV3Y37xqImZHi/PbzxY/3kTONJFuNha8KgPR9KoBR2rtEFKzc?=
- =?us-ascii?Q?hw4hsRBfsFtyYvFCx008DJnlHeU2IChTyKQiAoDLr0lGIQLFzN4UoOszAAaR?=
- =?us-ascii?Q?lFEKhtbbL2y7T6RpAh9uUtaq7M8QS7ICYFnmjxwOXPyvGgOoHyPSQrS4NNmJ?=
- =?us-ascii?Q?xaQcA5hGGJEHL/5pcaW8pO3br3W9/gBbueSvfpwKeFEizlHk6dMyvmFHE86r?=
- =?us-ascii?Q?6im6OCQ0jLjXQZ54PDlU0xLwnKCVyh4nuW0T+b4Be8AnnFTb6Z7UWtvaKEO2?=
- =?us-ascii?Q?uK9GSGrtgYfzrzurDDtoNpLwfrYoGUMOyyPsHPCJzU4oC56zT3XsOuZLNrR/?=
- =?us-ascii?Q?1798EH110/tFOFzPqf9I2bqq06EnXAv/VmGNaR734jdZ6v6TEFgXySd5j9dR?=
- =?us-ascii?Q?ui+zU7/1oK0yk+Y/k2sq1cRpdr4IdaLizjrpUNDDSrzFupNVFQ=3D=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4f73e1f5-ce33-4e3f-5ff1-08df58d913f3
-X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 05:22:30.3858
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM6PR12MB4338
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-> >>> +static int razer_pwm_resume(struct hid_device *hdev)
-> >>> +{
-> >>> +	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
-> >>> +
-> >>> +	guard(hwmon_lock)(d->hwmon_dev);
-> >>> +
-> >>> +	__razer_pwm_resume(d);
-> >>> +
-> >>> +	return 0;
-> >>> +}
-> >>> +
-> >>> +static int razer_pwm_probe(struct hid_device *hdev, const struct hid_device_id *id)
-> >>> +{
-> >>
-> >> [ ... ]
-> >>
-> >>> +	ret = hid_hw_power(hdev, PM_HINT_FULLON);
-> >>> +	if (ret)
-> >>> +		return ret;
-> >>
-> >> [ ... ]
-> >>
-> >>> +	d->hwmon_dev = hwmon_device_register_with_info(&hdev->dev,
-> >>> +						       "razer_pwm_pc_fan_controller",
-> >>> +						       d,
-> >>> +						       &razer_pwm_chip_info,
-> >>> +						       NULL);
-> >>> +	if (IS_ERR(d->hwmon_dev)) {
-> >>> +		ret = PTR_ERR(d->hwmon_dev);
-> >>> +		goto err_remove_debugfs;
-> >>> +	}
-> >>
-> >> [Severity: High]
-> >> Can razer_pwm_resume() dereference a NULL or ERR_PTR d->hwmon_dev during
-> >> probe?
-> >>
-> >> __hid_device_probe() assigns hdev->driver before calling razer_pwm_probe().
-> >> When hid_hw_power(hdev, PM_HINT_FULLON) runs before
-> >> hwmon_device_register_with_info(), it calls usbhid_power() ->
-> >> usb_autopm_get_interface().  If the USB interface is runtime-suspended at
-> >> probe time, that synchronously invokes hid_resume() -> hid_driver_resume() ->
-> >> razer_pwm_resume(), which passes the still-NULL d->hwmon_dev to hwmon_lock()
-> >> and crashes in mutex_lock(&hwdev->lock).
-> >>
-> >> Because hid_bus_type does not set .need_parent_lock and hid_driver_resume()
-> >> is not serialized against probe, a concurrent USB resume or reset_resume can
-> >> also call razer_pwm_resume() while d is NULL before hid_set_drvdata(), while
-> >> d->hwmon_dev is NULL, or while d->hwmon_dev holds an ERR_PTR on the probe
-> >> error path.
-> >>
-> >> Additionally, hid_hw_power(hdev, PM_HINT_NORMAL)
-> >> runs after hwmon_device_unregister(d->hwmon_dev); if the
-> >> resulting runtime suspend fails on another interface and usb_suspend_both()
-> >> rolls back, it synchronously calls hid_resume() -> razer_pwm_resume() with
-> >> the already-freed d->hwmon_dev.
-> > 
-> > hid_hw_power() calls *our* suspend() and resume()? That's not at all what I
-> > intended, I thought it simply powered on and off the USB device.
-> > I guess I'll go and and change the hid_hw_power() calls into
-> > pm_runtime_{resume_and_get,put_autosuspend} calls on the usb_device of
-> > the controller then. I don't like it, but it should be the behaviour
-> > I intended.
-> > 
-> 
-> Honestly, I was never able to figure out how power management in the Linux kernel
-> actually works. Nowadays I pass the output of Sashiko back into Gemini and let
-> the two sort out the details. Let me know if you want me to do that with v6
-> (or v5) of your driver (Sashiko still isn't happy with it); it would either find
-> a solution while using the hwmon subsystem lock, of introduce a local lock if
-> that doesn't work. I could also do it with both v5 and v6, and we could then
-> decide which solution we like more. Let me know.
+On Sun, Dec 13, 2026 at 8:56 AM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] mm/mglru: reparented folios stall reclaim under swappiness 1 or
+>   200
+> - [Medium] mm/mglru: inc_max_seq() resets reparented gen timestamps,
+>   risking OOM
+> - [Low] mm: stale MAX_NR_GENS parent comment above
+>   __lru_gen_reparent_memcg()
+> - [Low] mm: lru_gen_seq_show() hides reparented folios outside [min_seq,
+>   max_seq]
+> --
+>
+> commit f9588881e71228b0df8c94ddec850a75b8979fe6
+> Author: Chris Mason <mason@kernel.org>
+>
+> mm/mglru: reparent without aging the parent memcg
+>
+> This patch removes max_lru_gen_memcg(), recheck_lru_gen_max_memcg(), and
+> the retry loop in memcg_reparent_objcgs() so child folios are spliced into
+> the parent without first aging the parent to MAX_NR_GENS generations.
+>
+> > diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> > index bb6d5e27d0e6d..f077e59a339fb 100644
+> > --- a/mm/memcontrol.c
+> > +++ b/mm/memcontrol.c
+> > @@ -297,18 +297,9 @@ static void memcg_reparent_objcgs(struct mem_cgroup *memcg)
+> >       int nid;
+> >
+> >       for_each_node(nid) {
+> > -retry:
+> > -             if (lru_gen_enabled())
+> > -                     max_lru_gen_memcg(parent, nid);
+> > -
+> >               reparent_locks(memcg, parent, nid);
+> >
+> >               if (lru_gen_enabled()) {
+> > -                     if (!recheck_lru_gen_max_memcg(parent, nid)) {
+> > -                             reparent_unlocks(memcg, parent, nid);
+> > -                             cond_resched();
+> > -                             goto retry;
+> > -                     }
+> >                       lru_gen_reparent_memcg(memcg, parent, nid);
+> >               } else {
+> >                       lru_reparent_memcg(memcg, parent, nid);
+>
+> [Severity: High]
+> Can skipping parent aging stall reclaim or cause premature OOM when
+> swappiness is 1 or 200?
+>
+> Under swappiness 1, steady file reclaim leaves the parent with 4 anon
+> generations and 3 file generations (min_seq[ANON] = max_seq - 3,
+> min_seq[FILE] = max_seq - 2).  Reparenting a child then splices file
+> folios into the max_seq + 1 slot, outside [min_seq[FILE], max_seq].
+>
+> In try_to_shrink_lruvec(), allow_drained_age is false for swappiness 1
+> and 200.  Once the in-range file generations drain, should_run_aging()
+> sees evictable_min_seq() pinned at max_seq - 3 by anon and calls
+> lru_gen_imbalanced(), which only checks [min_seq[type], max_seq].
+>
+> Because youngest and old are both 0, max_seq never advances.  Reclaim
+> stalls down to AGING_PRIORITY while running shrink_slab() and then swaps
+> anon pages despite clean reparented file cache.
+>
+> Under GFP_NOIO with low swapcache, can_reclaim_anon_pages() is false so
+> the lagging anon generation is never drained even at priority 0, risking
+> reclaim failure or premature OOM.  Swappiness 200 hits the symmetric
+> problem for anon folios.
 
-I just read the Sashiko comment under v6: turns out that PM-resuming
-a usb_device also PM-resumes all its interfaces, so v6 is still broken
-in exactly the same way as v5. >_<
 
-At this point I don't even know what a working solution looks like, so if
-you could try and get the bots to come up with one, that would be great :)
-(since v5 and v6 have the same problems, probably doesn't matter which
-one you base it on.) Thank you for offering! I feel like I'm just walking
-around in circles here...
+Seems reasonable for this extreme corner case. I guess we could slightly
+adjust lru_gen_imbalanced() to account for folios beyond max_seq as part
+of the youngest generation, allowing reclaim to trigger aging when
+necessary.
+
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 41777583a353..2b112969b7ac 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -5392,13 +5392,18 @@ static bool lru_gen_imbalanced(struct lruvec *lruvec, struct scan_control *sc,
+                swappiness = MAX_SWAPPINESS + 1;
+ 
+        for_each_evictable_type(type, swappiness) {
+-               unsigned long seq;
++               unsigned long seq = min_seq[type], end = seq + MAX_NR_GENS;
++
++               /* Reparenting may leave folios in generations beyond max_seq */
++               for (; seq < end; seq++) {
++                       long size = lruvec_gen_size(lrugen, type, seq,
++                                       sc->reclaim_idx + 1);
+ 
+-               youngest += lruvec_gen_size(lrugen, type, max_seq,
+-                                           sc->reclaim_idx + 1);
+-               for (seq = min_seq[type]; seq < max_seq; seq++)
+-                       old += lruvec_gen_size(lrugen, type, seq,
+-                                              sc->reclaim_idx + 1);
++                       if (seq < max_seq)
++                               old += size;
++                       else
++                               youngest += size;
++               }
+        }
+ 
+        /* the vast majority of pages sit in the youngest gen */
+
+
+>
+> [Severity: Medium]
+> When min_ttl_ms is enabled, can deferring parent aging reset the
+> timestamp of old reparented folios and trigger premature OOM?
+>
+> Previously, max_lru_gen_memcg() stamped lrugen->timestamps[next] at
+> cgroup offline time.  Without it, reparented folios sit in the
+> max_seq + 1 slot until later reclaim calls inc_max_seq(), which
+> unconditionally overwrites timestamps[next] with current jiffies.
+>
+> Once kswapd advances min_seq to that generation, lruvec_is_reclaimable()
+> reads the freshly reset timestamp and treats old reparented cache as
+> younger than min_ttl.  If no other memcg on the node passes the min_ttl
+> check, lru_gen_age_node() calls out_of_memory() despite old clean
+> reparented cache being available.
+
+This is not entirely new. Even without this patch,
+max_lru_gen_memcg() resets the generation timestamp at reparenting
+time, regardless of the actual age of the reparented folios.
+
+The current min_ttl protection already has rather coarse-grained
+semantics and does not strictly respect the age of individual memcgs.
+
+To better account for the age of both parent and child, we would
+have to adjust the parent's generation timestamps to take the older
+timestamps of the child into account. This seems rather ugly, and
+I don't think we want to introduce that additional complexity.
+
+>
+> [Severity: Low]
+> Does lru_gen_seq_show() now hide or mislabel reparented folios that land
+> outside [min_seq, max_seq]?
+>
+> For /sys/kernel/debug/lru_gen, lru_gen_seq_show() only iterates from
+> evictable_min_seq() to max_seq, omitting reparented pages in other slots
+> until aging catches up.  For /sys/kernel/debug/lru_gen_full, those live
+> generations have seq < min_seq[type] and are marked with the 'x' suffix.
+
+I don't think /sys/kernel/debug/lru_gen needs to reflect the exact
+state of the LRU generations at any given instant. This debug interface
+is inherently subject to accounting delays and transient inconsistencies.
+
+We already have this issue with reparenting. Even without this patch,
+nr_pages can be non-zero in generations outside [min_seq, max_seq].
+
+>
+> > diff --git a/mm/vmscan.c b/mm/vmscan.c
+> > index e504acfed3f68..490d11418098b 100644
+> > --- a/mm/vmscan.c
+> > +++ b/mm/vmscan.c
+> > @@ -4852,68 +4852,6 @@ void lru_gen_release_memcg(struct mem_cgroup *memcg)
+> >       }
+> >  }
+> >
+> [ ... ]
+> > -void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+> > -{
+> > -     struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+> > -     int type;
+> > -
+> > -     for (type = 0; type < ANON_AND_FILE; type++) {
+> > -             while (get_nr_gens(lruvec, type) < MAX_NR_GENS) {
+> > -                     try_to_inc_max_seq_nowalk(memcg, lruvec);
+> > -                     cond_resched();
+> > -             }
+> > -     }
+> > -}
+> > -
+> >  /*
+> >   * Compared to traditional LRU, MGLRU faces the following challenges:
+> >   *
+>
+> [Severity: Low]
+> The comment above __lru_gen_reparent_memcg() still says "The parent has
+> MAX_NR_GENS gens here, so every index is valid in it."  Should it be
+> updated now that the parent is no longer forced to MAX_NR_GENS?
+
+Sure, I can drop the following sentence:
+
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 41777583a353..9ead5f8dad32 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4895,7 +4895,7 @@ void lru_gen_release_memcg(struct mem_cgroup *memcg)
+  * it is on. Once min_seq passes that gen, sort_folio() puts the folio on the
+  * list for max_seq + 1, where it stays until the next aging. If that list
+  * were skipped, the folio would stay behind on a memcg that is about to be
+- * freed. The parent has MAX_NR_GENS gens here, so every index is valid in it.
++ * freed.
+  */
+ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
+                                     int zone, int type)
+
+>
+> --
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261213002133.71858-1-baohua@kernel.org?part=1
+
+Thanks,
+Barry
