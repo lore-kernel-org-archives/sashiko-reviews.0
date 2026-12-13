@@ -1,109 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797157894;
-	b=vumnZxcZsB7njWoKYwlk/PNnA8luP+b2hwWtr+VTXD7bPYbL6hCbgvPvlOYBDAEIQ3Xf
-	 4XgQSlm6ALgkL9Kkvr1dRkSAfSh/v7SNTbZ2HZzFaSKbdvJtXzKKDcI1pAy5aTm3mHl/m
-	 EG1Y9ml+xbNvglh/RteJTplmT7Nnu2v6OnfcXT3gL9zCMxjPE0Rt2zaf9fySv7TiSA9cK
-	 Bm/KzRXlNIF8q8W8WxYPu88i34c17/rRv/IVpJyuyeFKWY2EX1qk5ZcuNbLhrbdtjLLcT
-	 YA159NFItcSa6KAZVJUNc/JaPFus1QaLBw8tcimVjB7YA/ml/9yZQqyOZ5nVm4AKVIQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797157894;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6hBErixlBDxMIetTQwMTb1OhEiTXcN+OU/69saXbdmk=;
-	b=eMYLcZxBWUFiv66nWNXSkBREzl83QGCbT53e1EgiZyGvzwLsKH61Y8F9M2HeYwdWs34W
-	 qeOHXsIMrdMr8/nBTpI+2LXmfy+OLK/63zuTFhINmxHvzoBzOBnd2kpC2K35GzPKRXwzo
-	 uQaMXisnq2iM3FzCcekDtz+hZ2O8lEFfO0xZjAg+/DVDd/HSVnSmk7uJ8D556L+/5ekyu
-	 fgdxANu/TOooNytnGUHG8XSxjfBem9Uscc05BA1WGX102NmJm5V+V3JR8EL5B7SvvO9yQ
-	 JVdbKL47NbjZy5zo/WtujwH1Rgj4Ht/lX0aPhZ1otIqBjJMK5GRuXsnlh5S++xDGfmQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PGKhP3Et;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.26
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797174448;
+	b=Hn5Q8EmV54ei4uo9gjpqK3WZtseP+MXOXd/ew8qiPzGHHQOqdoZn+Dy42FXl3KGFOFQp
+	 C+ergmNJBqirvFdU2kl4WMqJ1Vsr+fBc8FFuLwikZQMiuuHHWx1bzAoANAl218C0rrC6F
+	 pq+gxtBEHIamMmLsJUeMYqTBjYpnFBHLq/iJDWDIYzW17zSkemhaodVspNdllTHlaWtpY
+	 rwE+otU6QSjRBcsvtavU0NhZGkG7uq5CUENzzRpmB/E60h0ESV9C+kfLIsPtrmmQ+V9Cn
+	 iFI7RBgRI3X16igPvbXb7kXU73tRKGPB3YsmW4hixGbJJP15LiiZIbBhanIA1uM7z4w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797174448;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=WPl6rqNucK0LPIMVnh+3EO2zw052YbN75uiWvvbg+wo=;
+	b=vxRkur7HqRJanL6KKIVe+7oxpDgNPlbAhAUBK1dUBYCRE6SCEv9sZ+Fm9/6TaTosjsQg
+	 ru3/TX+Suo+1KVlZtgryOCuOXaG3btv65uP4iu2D21xSMV/fka37ErbR7VV94QvV36bvA
+	 RGhHkTLIVBwmI3JztKS+eG54B50EuXQxJy2J9K7/gy7D3I3SPm6N/G8XX77D+81yIxbV1
+	 8979jgQdLhZJcrU7L3fM33eOwQkNTyOrgES7oaYz6VTFmz+UM7243VvH/UFc/XHNWwfkZ
+	 2EdkGQVEnfJRluGzsTh5nn6ru1jjXJTE4TngXZAG0qa1q4eyRPpVIvk52onRlXC5W/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=ngrK1sRs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.26
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazolkn19011026.outbound.protection.outlook.com [52.103.14.26])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49630606A686
-	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 10:31:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49630606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECE87606A329
+	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 15:07:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECE87606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PGKhP3Et
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so1208321f8f.0
-        for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 02:31:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797157892; x=1797762692; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6hBErixlBDxMIetTQwMTb1OhEiTXcN+OU/69saXbdmk=;
-        b=PGKhP3EtCeajeWWMeEo6svfRoLznimGPlhFPTQciD3ougKlEqEpI8BcGnIvGDVxgWo
-         5Xk3Bw/3JZkOcQ92s57QYntzPSAHtq7pKoQPjfo74kp3yC7uVdJF9ra0CgweLgTaSj4F
-         /nyBPmMnaxJrJHs18AMWMu4Uf1jhR9pcfCe4kkSDc2UZK9/jYlENlUO031kw943kwG0q
-         d0LKaVFrXbXYm0vSobSI6lMtmMz98dL4kpJSFcp9wc669Kuxf6LvieJh8Mv64gDaQE3E
-         uSZ7q40t4nPW/1TxSNENk6QDLRGe17l8zes3IHbwW1oe7azLQZU7WwqTcoe2DVgq+vl6
-         lnIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797157892; x=1797762692;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6hBErixlBDxMIetTQwMTb1OhEiTXcN+OU/69saXbdmk=;
-        b=yQh9wdRDbmZzdmvZiMy6JvxX6X2WACkENcC/VUNU7HkVaHHe+eiK6ZxyT9J4lNqgGM
-         4Nc07AAXXbXDlz9vLH1FmS0KAQWWNrUlAmpA1p+lpXLV4XkVHePNd6sxGSqdpwuwiJ5m
-         +QO2lNUyhhGZoDltxlin3iFQ+jEw/B5r1XnlT1grxQQDPQi4HLjbjUBxJVnnCI/ODbPN
-         axDH8B9+7u+xapQkhD9oh5UvRmUiLTITs14n3ZJcOqkeuyVfQ9oB9h/SyhlnYDigH0DQ
-         ayaL8Woj4F136Ab7wOR2BEatdgimzX0FeSYHKmq6TAdBJBolT3Jm+e/UxzYjALMSPhem
-         upMw==
-X-Forwarded-Encrypted: i=1; AL+hErF14o9F+R5SRLkaeL9hpuDsliXXfr/QOZoCxcL/5rqD0twys1GYyQHYwtxsj67f1VIDOIooSRLmPcPLQ2EaQL0=@lists.linux.dev
-X-Gm-Message-State: AB4q+uG85QgRNWbbX764BFnVDcQgzGQ0EYrzwrCnkA/4cYNacwBHE7Mt
-	RZCHhyJngs50iFZU9Me6xukPWzYUZbwM6p8YawEkDQaUvXMz45NGZ36S
-X-Gm-Gg: AZFdTZdBp3uBXzsja9Lfl88XkwrXvk0O7873XxFRcZKV46e6DfB9LAYN4668pkAMaT8
-	fp+1ueJnHp6fSCag0QgiF4dHPVIMEIpO9Aw0fwVd64Ggqv6FBk4h/9QkwsonCJ2gZBVztxezjvX
-	bMbT16GrAvly9C/zr+NS6exsXMIpHZrBLr5FvHZOqxk3+y43VZ18ddMnaEQbDDqSKeulB8N5M52
-	Avq4Vosf82eVJ5ZIym1/804NkW8AtXD1GbV95n8VpUAp55BlDSFELlxr/heea+qH+iB4/hbnsEe
-	A2K5FWaLn5Rq6vidaDNPZd//75kuvXKtbx14jFbhVAXBwlAA+TlKOXcTHz6yEH80popZEP0W6GT
-	HlG+0zVHyHpt/OiSCVbQwCuUyIAiYtTua5BWaVS7s8T+QuX14YBDed5dOqEMfKj5NawEfkjN4Pd
-	FvLQgq5b/f/HYAGi2q4XFEV8ZIBf6HQxgkE4nA3Im0/yglIT/iOh04Tv0++vM9tV9cyBh547RhF
-	QmR369sTd/7ImewXJy9A+MMJJw+i45xtj7jfMkYy6VVTMTpPum27e6eaAl/FPIRWggQpR5EI09d
-	g9rjt2H3o8zbnvQXvRF/HQim0EKtuVLvabhXuXtvcdV+RJls8DqXqoX+2fUtYlfXoQ==
-X-Received: by 2002:a05:6000:4912:b0:4e0:24a1:6428 with SMTP id ffacd0b85a97d-4e4b76c2c0cmr8446806f8f.26.1797157892493;
-        Sun, 13 Dec 2026 02:31:32 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64cc9ccf2sm2938441f8f.41.2026.12.13.02.31.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:31:32 -0800 (PST)
-Date: Sun, 13 Dec 2026 10:31:30 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Baolu Lu <baolu.lu@linux.intel.com>
-Cc: Tobias Laas <tobias.laas@posteo.de>, Laurence Oberman
- <loberman@redhat.com>, linux-block@vger.kernel.org,
- linux-ide@vger.kernel.org, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev, Johnathan
- Chan <johnathanc@novasilicon.dev>, =?UTF-8?B?xaBpbW9uIFBvc3DDrWNoYWw=?=
- <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu
- Lu <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Jason
- Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>, Damien Le Moal
- <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, David Woodhouse
- <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel
- <cassel@kernel.org>, Aigeus <info@aigeus.net>, regressions@lists.linux.dev
-Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when
- integrated graphics is enabled
-Message-ID: <20261213103130.4117b1ae@pumpkin>
-In-Reply-To: <c42933be-35b5-4621-9981-a32dcb544230@linux.intel.com>
-References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
-	<sashiko-outbox-256317@kernel.org>
-	<E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
-	<7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
-	<52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
-	<c42933be-35b5-4621-9981-a32dcb544230@linux.intel.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=ngrK1sRs
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UeC/tLDWXd0J7tI/lxWaow3DFkDX/zTaWBWPCodFntRLLFLZV1gzNCFZOYnIu5Z2CIqyVNvhnLE1JLmmFLltKWflqLMBsF31ogCS0uoYDpWFVn6ikj49zddypebHajGTHy0Kj0Ty8eDNjLpHi0w2R5JfReGHAuUg5qV45F4VSdXVd+fJFYwy/u9FaxElr8fmLK5hC+ZiblweWCX+WXjd6pOkh9j7REp7owOwcFRpeYhxdAJ0ndII+CUXck9mYwZq1T0t7cLjnVemTVv6iwwayKyKsn+CFS3RM0IIatk9rHgk/mMilwdxrRLJdLZKgp93GMm/n4cPaLNs289hhvvSLg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=WPl6rqNucK0LPIMVnh+3EO2zw052YbN75uiWvvbg+wo=;
+ b=FQvbA9tGb01I4Gj19eQjljy+miYUWF7w1c8LIgJz1wbAND29V78jAHpxORyYffWWj66PUYCJ4lt+NTnF7uGqAFIBxejgRwgQwSRKXEPqVv0K8avLXR9rEMu88HWOXpXvE7sVO8qbEx+vUHXZ2Wluyd0mR+Z7ypRAT52WITNtJYiWXB7g15IyIqZYohStyA+4UN/RAWT1Mhxg/ddeVRBq4+OLVtcYHeyH3nZndzGjRW0qaYiwrsp+VHXOGpHxLLTmctgUKOjTRMQaTqu7JdWwvH9+BgdrMpX2NofSj9wIsqj6iVExoPgVxsv3Fgk53xET9u4cUgBOMwHD/AjBK+LGcg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=WPl6rqNucK0LPIMVnh+3EO2zw052YbN75uiWvvbg+wo=;
+ b=ngrK1sRsJ99k1SvHzqqaeolzHs/ctd5NSs1o76STayeUbjiw2h5mt/Yi8NbXim27Tm4ouQHr/tFmNISbmmbmVpBm/nEARXDva6I50Ps8qZHIdU8h7NQsXqE35pR/nwBx8VoNi+FGJ3oNCyTb5jn5aRcEWbBBG7RS8Ie0XrDYWPpY4ZKjEkMaGTFi7fdiEnBm31O/0HAbCE4fpql5UOnDAbkmuhhlUb1eC9SI3zndRLML4G8pnWRxL10CDDWAnKPCnjzol/m+xnlvp+E/twsFtO03XbMs+C+1EOjV4U74fwqCyjZPdZC2PWAUDRBgzvO2m4fJb9PYNaXb5TXIl4oW6w==
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
+ by LV0PR12MB008041.namprd12.prod.outlook.com (2603:10b6:408:3f0::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Sun, 13 Dec
+ 2026 15:07:25 +0000
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.013; Sun, 13 Dec 2026
+ 15:07:25 +0000
+From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+To: linux@roeck-us.net
+Cc: chernyakin.victor.j@outlook.com,
+	linux-hwmon@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v5] hwmon: Add Razer PWM PC Fan Controller driver
+Date: Sun, 13 Dec 2026 09:07:18 -0600
+Message-ID:
+ <SN1PR12MB2528D7B5ED9D68D0FD57EAEFA5512@SN1PR12MB2528.namprd12.prod.outlook.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <4fb18a33-6a0b-43cc-8752-e7361b9dcc6f@roeck-us.net>
+References: <4fb18a33-6a0b-43cc-8752-e7361b9dcc6f@roeck-us.net>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH0PR04CA0053.namprd04.prod.outlook.com
+ (2603:10b6:610:77::28) To SN1PR12MB2528.namprd12.prod.outlook.com
+ (2603:10b6:802:28::33)
+X-Microsoft-Original-Message-ID:
+ <20261213150718.436082-1-chernyakin.victor.j@outlook.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -113,208 +97,137 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|LV0PR12MB008041:EE_
+X-MS-Office365-Filtering-Correlation-Id: 527987bc-f31b-497b-e2c5-08df592acbbf
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|15080799012|24021099003|4140399003|25010399006|51005399006|260925184616899003|19110799012|8060799015|5072599009|23021999003|41001999006|22091999003|24121999003|12091999003|40105399003|26121999007|3412199025|440099028|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?f8mkYRMluJP3FbxrqqkFD5pTTf1Fp3xakoTFsYDRlx5SoV5AOkaKblZICFRa?=
+ =?us-ascii?Q?nGJ/oIqFpXbgT6jOYUxtA2Om9SpM7ZIZ3Y07qSfhSLIJiQkGofOKSfLsoLxE?=
+ =?us-ascii?Q?LzbQ9bO9gb22TEz9NJxHoTAt/+Vd8+6WEHWY/HlcLYZ0aeL8DqaQ+kWbQQ08?=
+ =?us-ascii?Q?zrfGakWZurhy8GEbTW3/eUERvMK3JLuXBJwRBak/XD31ZWWhtXd/XLwFWv/O?=
+ =?us-ascii?Q?wpbOfVaxtmpXyr24ZQdWTFxiqryCerlF2qc9foEB3s/X56CjAGOvrG1lwjvY?=
+ =?us-ascii?Q?kfSyd+X7dF44Y/sWj7mh0sEYGVlqxJYm2qk7cEU2pt1bXJOiaCaBq4EjrXjy?=
+ =?us-ascii?Q?gVqcR6Wuhh7A3qu81WhvUbhNi4RQv7iUMK+n4mFblTZO7TOvkZWCpkHernxH?=
+ =?us-ascii?Q?A7KOfd8emCrGMjElI1huq4NvS+WuvIZxLsjJ1c295PNHy8++0U4mZesTlGI2?=
+ =?us-ascii?Q?8cavCv3SAJ1vqm4isl5EYXRKpv/9IxHKz81Z6+tJgoDqQJgSF0AyjYxo+1iK?=
+ =?us-ascii?Q?mQi3tmCyyetGtIdj50lHP+WMqo4HJuqI58FbMUv4SSyuaUdu4Y1McBIlWA8+?=
+ =?us-ascii?Q?DBWLOm+/hVuuwTH6bTsLg49EBFdegZf1HGCIt1cKa120WmA1SQJRWWIfGOIQ?=
+ =?us-ascii?Q?LAvaKGfFh/11oWyVQdgyB6AVcZX0rsjWy4MWcWJ7lj2Ihb9tQhcoSDyw2pXg?=
+ =?us-ascii?Q?JlvjFWgpGZPnYKXf27pziV0CA65as0Mw0PPhcWyMqAKWRco0FDjvFFaM2gKg?=
+ =?us-ascii?Q?gpvZZAX03muSzCBp4Ia3nyEHlZPdwVlO85xXlF6EupbhqArp/9W6VNejN/Ls?=
+ =?us-ascii?Q?0AxfAoWAAnDHOqTGGj/1JsBnOxsdgqNyOMiWBkM4mmafdDs191K6bhnXejLJ?=
+ =?us-ascii?Q?LVGcy2fQKOdV3E2iA4KCgllqWGD3Smuj7g/cPf/heP2iFuyCvEUWOT7Ty6FC?=
+ =?us-ascii?Q?ZflEMX/1FOD27u0jRDjq6M0frvfulcpQTW44tnJw4jofexU48geMsTri+kiu?=
+ =?us-ascii?Q?PbGNGBXI4ZzzR1rA0vrKiG0E2eXFyC+LFGWa7xM2tsygRcsNcA9hGYN2O1xU?=
+ =?us-ascii?Q?RI8CdJyyD38t7cwcmt1EKdRJAq8YPOc9DXFRKUIhYTEKdC3Mkc+jFRSV6wTj?=
+ =?us-ascii?Q?2XwQUtJ1mfS8?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?OTnD0XetpQN35R3SN2KyvCM8x9V4y+HTnNjGVXT8uUas8g5UUyPzRC+reDJi?=
+ =?us-ascii?Q?SW+6qKoXVVR+In6f2aT0iP+m1UZjKcKB8GO0ZZk3FlDVvIVLo/p8FLA4p3Fy?=
+ =?us-ascii?Q?k6gyn2MPtkA2us9ClGopDAD4n2z5pnh1qpG1RaOTQq9FbD98f9oSh8PnhMqo?=
+ =?us-ascii?Q?zd5P8iPxjXzdCXJNJKYUqDHLXptdsZzbxLuYmX906GAiJFJ6shlQ3/PAGUlJ?=
+ =?us-ascii?Q?ug8YinNnT6zE2tt+fwrNfpemY1YzfsQT01Ej23LvhGY4zXgFoYjHH+5Aqrbq?=
+ =?us-ascii?Q?RO1fWSSqXLr4Lfc9Lz7Lx6oJFeM8j3vPXIvHlstV8/p4WEsLkkOO7Ss+uO1v?=
+ =?us-ascii?Q?WNskalWFLezbVJ+A4NZEoYZeZtg66YzLXpgdAQjmbisZ5k9jEdjBL9AFyA2B?=
+ =?us-ascii?Q?1FAO5czZZ9r1ybWaKqlZpa16ccaStEd1RymNv4ajrC8QDQOna8eZKGdPMUKW?=
+ =?us-ascii?Q?zEIoapUvn7Kdy7rNBcmbNIBTvYKBZn1HBy75D/kQSFKktvIwGbOlgFYqWu5j?=
+ =?us-ascii?Q?F44XrBuk46SDsH+Pmq21aaI2enwCEEWHNCVk4MOsQKhohlnQ1dosqJCseRwc?=
+ =?us-ascii?Q?597dF5xtsF9eCwcrLKqRRZNkZaVYtIrO8w3SpI+mXdCxJNLQWD3Ll3T1LXCz?=
+ =?us-ascii?Q?ssirXUn3DIWZ5qB0XuczirFREd17w3/4BlMpuEszQgg5Jhzt3/V6mZnGRiBf?=
+ =?us-ascii?Q?MwGPAQMLgtFggC4e5nKxL5SsS5nmHnQNy5S1kcht4vIVCkkwxI9ZUvsUJOpd?=
+ =?us-ascii?Q?HnhwZFPCiVda3vZCYi4PoBE8w9zSF79MgS8c4kBLYlVgNvOVJvRd5ix+McDC?=
+ =?us-ascii?Q?q8P6QU5UNyshalrj5UQFnsE0p1FfhCdbuUxSAZ4mpG4R0d0AKwsIxW1U357X?=
+ =?us-ascii?Q?Pfo/HyzBKapemJJtBo/bqrzN3TEFyLPdifpRJ86gCRyA1oztvsUma6yXQu/d?=
+ =?us-ascii?Q?FelkPad/7+rKDVEHL0469XQkeyirEp368uhpe/q6VZlTBZsz6h8ZvzNkDHDe?=
+ =?us-ascii?Q?ta+PUIw2so2fa2ji12McQkrCSfy/cO5dHxAQxOVbkrBWBHQdOeADAjHTmZ9r?=
+ =?us-ascii?Q?VReRJAURce7+cv7dqxgNmnlxSk0TwAv2XaPP09msuy8DVSjK83AFfCKCrVJ2?=
+ =?us-ascii?Q?y6dwwZyp8QPNChjLn5cTSbxBNZeNXXr6VVowgUrsOp2cjtXgxCcbjimMA3Q3?=
+ =?us-ascii?Q?WIM+WLdZEwIVTa6jfOPJub+LDIu8obeot32au2w9fG/lQ8bxTc7OAVgM4ynd?=
+ =?us-ascii?Q?AwH2a3veOLshHbVi552ioQye77aWbb+ZmtYDJ/0XJA0xst+EQe+9OgA2w4l+?=
+ =?us-ascii?Q?5zuAssx90PhGm9zmfv4PPRFnNdzi7wrESO4JELsI2M+vRIDOBokYq3Igun6c?=
+ =?us-ascii?Q?QQPcL0d9y/eIamwWD9h8fh0LcQFjNb5rhihd9lw3DRTbeSvZ4g=3D=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 527987bc-f31b-497b-e2c5-08df592acbbf
+X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 15:07:25.4380
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR12MB008041
 
-On Sun, 13 Dec 2026 16:20:47 +0800
-Baolu Lu <baolu.lu@linux.intel.com> wrote:
-
-> On 12/10/2026 4:00 PM, Tobias Laas wrote:
-> > Intel Haswell client processors have two DMAR units, one for the
-> > integrated graphics (dmar0) and one for all other devices (dmar1). While
-> > the latter supports superpages, they must be disabled when the integrat=
-ed
-> > graphics is enabled to avoid DMAR faults. According to section 3.1 of
-> > volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
-> > and 329001-007), the BIOS is required to disable superpages in this cas=
-e,
-> > but unfortunately some implementations fail to do so.
-> >=20
-> > This can result in DMAR faults such as:
-> > DMAR: DRHD: handling fault status reg 3
-> > DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
-> > 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
-> >=20
-> > Before v6.13-rc1, the superpage level used was the smallest common
-> > denominator across all DMAR units. Since the Haswell graphics DMAR unit
-> > reports SLLPS =3D 0, superpages were not used when the integrated graph=
-ics
-> > was enabled. In this case, the BIOS exposes two DMAR units; it only
-> > exposes one DMAR unit when integrated graphics is disabled.
-> >=20
-> > Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> > changed this by determining the supported superpage level independently
-> > for each DMAR unit. So the non-graphics DMAR unit can now use superpage
-> > mappings even though the graphics DMAR unit does not support them,
-> > resulting in the faults described above.
-> >=20
-> > Various non-graphics devices can trigger these when intel_iommu=3Don,
-> > including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
-> > an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
-> >=20
-> > The issue is more easily triggered with commit 9b8b84879d4a ("block:
-> > Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the default
-> > max_sectors limit from 2560 to 8192. Since a superpage mapping can be u=
-sed
-> > for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers =
-the problem
-> > on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
-> > connected to the Intel AHCI controller due to DMAR faults.
-> >=20
-> > The issue can also be reproduced with the following commands:
-> > echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
-> >                                                  # v6.17-rc1
-> > echo 64 > /proc/sys/vm/nr_hugepages
-> > fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
-> >      --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=
-=3Dlibaio \
-> >      --runtime=3D30 --time_based
-> >=20
-> > Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
-> > superpages early during boot with a PCI class fixup when a Haswell
-> > integrated graphics device is present (using INTEL_HSW_IDS from
-> > include/drm/intel/pciids.h ).
-> >=20
-> > The issue appears to be limited to Haswell client processors: earlier
-> > Intel Core generations do not support superpages in their IOMMUs, while
-> > both DMAR units support superpages starting with Broadwell.
-> >=20
-> > Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
-> > i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
-> >=20
-> > Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> > Reported-by: Johnathan Chan <johnathanc@novasilicon.dev>
-> > Closes: https://lore.kernel.org/20260929151832.80069-1-johnathanc@novas=
-ilicon.dev
-> > Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-> > Reported-by: Aigeus <info@aigeus.net>
-> > Closes: https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@li=
-nux.intel.com
-> > Reported-by: Tobias Laas <tobias.laas@posteo.de>
-> > Closes: https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo=
-.de
-> > Suggested-by: Bart Van Assche <bvanassche@acm.org>
-> > Suggested-by: Laurence Oberman <loberman@redhat.com>
-> > Link: https://askubuntu.com/q/1565093
-> > Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D220693
-> > Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D221545
-> > Link: https://bugs.debian.org/1112627
-> > Link: https://github.com/omacom/omarchy/issues/12550
-> > Assisted-by: LLM
-> > Signed-off-by: Tobias Laas <tobias.laas@posteo.de>
-> > Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
-> > Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
-> > Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-> > Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
-> > Reviewed-by: Laurence Oberman <loberman@redhat.com>
-> > Cc: stable@vger.kernel.org =20
->=20
-> I would like to express my sincere thanks to everyone who helped report,
-> test, root-cause, and ultimately put together this fix. Great team
-> effort across the community!
->=20
-> > ---
-> > Changes in v4:
-> > - Resending because my email client broke the lines incorrectly
-> > Changes in v3:
-> > - Minor update of the loop to only call risky_device when there is a ma=
-tch
-> >    to avoid warnings for devices where the quirk does not apply
-> >    (identified by Sashiko AI review)
-> > Changes in v2:
-> > - Fixed a logical error in the description identified by Sashiko AI rev=
-iew
-> > - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
-> >    DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
-> >    include/drm/intel/pciids.h as suggested by Sashiko AI review
-> > ---
-> >   drivers/iommu/intel/iommu.c | 29 +++++++++++++++++++++++++++++
-> >   1 file changed, 29 insertions(+)
-> >=20
-> > diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-> > index 5a2e705a2f2e..4121656cb269 100644
-> > --- a/drivers/iommu/intel/iommu.c
-> > +++ b/drivers/iommu/intel/iommu.c
-> > @@ -23,6 +23,7 @@
-> >   #include <linux/syscore_ops.h>
-> >   #include <linux/tboot.h>
-> >   #include <uapi/linux/iommufd.h>
-> > +#include <drm/intel/pciids.h>
-> >=20
-> >   #include "iommu.h"
-> >   #include "../dma-iommu.h"
-> > @@ -4143,6 +4144,34 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x=
-2e30, quirk_iommu_rwbf);
-> >   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_rwb=
-f);
-> >   DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_rwb=
-f);
-> >=20
-> > +#define INTEL_DEV_ID(_id, ...) (_id)
-> > +static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
-> > +	INTEL_HSW_IDS(INTEL_DEV_ID)
-> > +};
-> > +
-> > +static void quirk_iommu_no_superpage(struct pci_dev *dev)
-> > +{
-> > +	int i;
-> > +	/*
-> > +	 * Haswell requires superpages to be disabled when integrated
-> > +	 * graphics is enabled
-> > +	 */
-> > +	for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
-> > +		    && (intel_iommu_superpage !=3D 0); i++) {
-> > +		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
-> > +			if (risky_device(dev))
-> > +				return;
-> > +
-> > +			pci_info(dev, "Disabling IOMMU superpages\n");
-> > +			intel_iommu_superpage =3D 0;
-> > +			break;
-> > +		}
-> > +	} =20
->=20
-> One minor suggestion: could we return early if
-> "intel_iommu_superpage =3D=3D 0"? For example:
->=20
-> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-> index 4121656cb269..2b9e6351d56f 100644
-> --- a/drivers/iommu/intel/iommu.c
-> +++ b/drivers/iommu/intel/iommu.c
-> @@ -4152,12 +4152,15 @@ static const unsigned short=20
-> intel_haswell_igfx_dev_ids[] =3D {
->   static void quirk_iommu_no_superpage(struct pci_dev *dev)
->   {
->          int i;
+> See below patch, to apply on top of v5. At least according to Gemini,
+> turns out the fix was quite simple. Please test, and feel free to append
+> to v5 and send as v7.
+> 
+> ---
+>  drivers/hwmon/razer_pwm_pc_fan_controller.c | 18 ++++++++----------
+>  1 file changed, 8 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/hwmon/razer_pwm_pc_fan_controller.c b/drivers/hwmon/razer_pwm_pc_fan_controller.c
+> index 3bfc58beea01..502c3b9a3da8 100644
+> --- a/drivers/hwmon/razer_pwm_pc_fan_controller.c
+> +++ b/drivers/hwmon/razer_pwm_pc_fan_controller.c
+> @@ -24,6 +24,7 @@
+>  #include <linux/hwmon.h>
+>  #include <linux/jiffies.h>
+>  #include <linux/module.h>
+> +#include <linux/pm.h>
+>  #include <linux/usb.h>
+>  
+>  #define RAZER_PWM_CHANNEL_COUNT		8
+> @@ -420,11 +421,6 @@ static const struct hwmon_chip_info razer_pwm_chip_info = {
+>  	.info = razer_pwm_hwmon_info,
+>  };
+>  
+> -static int razer_pwm_suspend(struct hid_device *hdev, pm_message_t message)
+> -{
+> -	return 0;
+> -}
+> -
+>  static void __razer_pwm_resume(struct razer_pwm_dev *d)
+>  {
+>  	for (int channel = 0; channel < RAZER_PWM_CHANNEL_COUNT; channel++) {
+> @@ -433,9 +429,9 @@ static void __razer_pwm_resume(struct razer_pwm_dev *d)
+>  	}
+>  }
+>  
+> -static int razer_pwm_resume(struct hid_device *hdev)
+> +static int razer_pwm_resume(struct device *dev)
+>  {
+> -	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
+> +	struct razer_pwm_dev *d = dev_get_drvdata(dev);
+>  
+>  	guard(hwmon_lock)(d->hwmon_dev);
+>  
+> @@ -444,6 +440,8 @@ static int razer_pwm_resume(struct hid_device *hdev)
+>  	return 0;
+>  }
+>  
+> +static DEFINE_SIMPLE_DEV_PM_OPS(razer_pwm_pm_ops, NULL, razer_pwm_resume);
 > +
-> +       if (!intel_iommu_superpage)
-> +               return;
-> +
->          /*
->           * Haswell requires superpages to be disabled when integrated
->           * graphics is enabled
->           */
-> -       for (i =3D 0; (i < ARRAY_SIZE(intel_haswell_igfx_dev_ids))
-> -                   && (intel_iommu_superpage !=3D 0); i++) {
-> +       for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
->                  if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
-	&&
->                          if (risky_device(dev))
->                                  return;
->=20
-> > +}
-> > +
-> > +DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
-> > +	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16, quirk_iommu_no_superpage);
-> > +
-> >   #define GGC 0x52
-> >   #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
-> >   #define GGC_MEMORY_SIZE_NONE	(0x0 << 8) =20
->=20
-> If you respin this as v5, could you also address the findings from
-> "./scripts/checkpatch.pl --strict"?
->=20
-> Thanks,
-> baolu
->=20
+>  static int razer_pwm_probe(struct hid_device *hdev, const struct hid_device_id *id)
+>  {
+>  	struct usb_interface *intf;
+> @@ -538,9 +536,9 @@ static struct hid_driver razer_pwm_driver = {
+>  	.id_table = razer_pwm_table,
+>  	.probe = razer_pwm_probe,
+>  	.remove = razer_pwm_remove,
+> -	.suspend = pm_ptr(razer_pwm_suspend),
+> -	.resume = pm_ptr(razer_pwm_resume),
+> -	.reset_resume = pm_ptr(razer_pwm_resume),
+> +	.driver = {
+> +		.pm = pm_sleep_ptr(&razer_pwm_pm_ops),
+> +	},
+>  };
 
+This solution is a bit questionable, since hid_driver's .driver member is
+documented as private in hid.h. However, I tried it, it does the right
+thing as far as I can tell, so... let's see if it passes Sashiko
+at least? Sent as v7.
