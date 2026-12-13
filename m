@@ -1,72 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797121032;
-	b=iveuDekc5BfdoVOL4EN/ZmZCyrXvCRaaXRpthtArqx41LjB2SzAMiXEiP7XXC6UZXvF8
-	 L/fwXadkELDC+RhkyXnoxpnhqKgC5huCFGx5kqXR43qQ4xnAbff9Zsfg/Il3G0MUTIgBK
-	 KcgT8omzjRW3tFCKnM/8M/gy6GrSlUeYBB4jop+FDzIFx5B8tXGkpaQcZc9RkyCUB2+Cd
-	 85TTbxole5jSjMs5VDfOObNK9EmVkMJDR8yKt+P71btroXzKMzGX+9BUX1wQvl+klWXBO
-	 A9W9iTpb8uZVtI4CxdBQuW3Xx2TxF3+NOYVkB7CWD55q1kCTH4re5AjKDJiV1GKWpAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797121032;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=QEn+44KuN1A7/yy+pdQnwEaDmQ4tztJ79rLNfdChSEo=;
-	b=AcyYfyqPdP/SJ8k/7BUTwQGjMYx8EAknTIatuf3BpdqZwqgW5Sv6rTMhRoT/3Bkq7Mcp
-	 w7hilGymuFgojiixOz92nS3GCSujIhbqc4+jm3Bpebjm8Olqlw5YS3LKd+chWIzgqAGq+
-	 2acdEHv8xfQcuQu12KcKKA2qXhfhN0hlVp7Wrc3jPu5dCdaQnxM0eLITKezdNxXBy5Ph2
-	 DZWMIUy7WQnAyzLgqRAdPxUqDcBRdjq6FsDyheF6jCOESKHevgaQVIxYrUerC6cCqlA9c
-	 p/fAEdLHAIoGSC5n1UY2QExphF3PasADu9rOOxSPUsRBn7aD+sp0wdsTBwUmnB3zIjA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ljnHqHjI;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797121035;
+	b=CoLGcdinbU+PWl9jDuB93uvPrf+oe5hS+PvrZbR3cP4vpOcLaH9hdISKG/LRmiaeUoig
+	 FIHKNvJ8NyNMsNTL9Xd6KWRIvxGFW6i00qmJoDPYjKrIjidFzkd2lGfbN7s0Tau9fmJHC
+	 ZiSYQlWCgTanpRAMVIGvaUJ0b03BxwdqL/LaNTzoIz1OO9+y5ydMKvseedbmSHRmShEdk
+	 8AN7DB/p52dycy7aAs1QaSdL51yYQlSPc1OKvDovwrvge9O7nwexMFpDdu7Tx1k2J31+K
+	 5aMy1+Ozi6VelGgZkI9fzNNtWOVGnn8YGgkGUD994+tK/LjCwjSs+7zopsCXvVEVj7w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797121035;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
+	 Received:From:In-Reply-To:References:Date:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=1kp/zyBBwMwxKoUboxwFFVC4RHgPriD+sgJLsaZF6nM=;
+	b=GjoT+f80AF/namwS+N96E4PGKe3t/mlgSHiFqUyn2MGSbdmfHmf/CV4Cd/enDzbjOAON
+	 HAhA36Lpb9WYFfMPMcet95lFQXQPIe8ThobFq4R+2bqgQa3nwM8lfQEJUicULli/mMifP
+	 HurGMADn8f9pOtBA72BK95jRm/jTd92XyaFyeRTRqB0srryhnmmlfTowbICZQEs/fu67W
+	 ANpbWwHDTRQPajI3n1mobT9YfU6dQDmzn/XbVp3RiKmmX0VrEBkLo2t9nQCQS5dF1UGK6
+	 y9zQDG8HfZNeNKBYNdDsuM14IIO0zH0dzXaWRz5GSxMYOeHSH3jiEwx3ukIo4ByXAhA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmHAjaUo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D604F606A325
-	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 00:17:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D604F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20832606A325
+	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 00:17:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20832606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ljnHqHjI
-Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
-	by cmsmtp with ESMTPS
-	id c9aux5QVtOOJncXH4xlwZR; Sun, 13 Dec 2026 00:17:11 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cXH4xxyPJuGcDcXH4xttYO; Sun, 13 Dec 2026 00:17:10 +0000
-X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b1de406
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=_jlGtV7tAAAA:8
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=ICbFEbdAleEOgLmxPR0A:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=QEn+44KuN1A7/yy+pdQnwEaDmQ4tztJ79rLNfdChSEo=; b=ljnHqHjI1JCp
-	ckK65qjkw0zjfu0xJ34egOYim6GLqnCxt4u3ATuMpZZCOLWGAKT/PaPOpFVj5bXIVHZ3N+017cUv1
-	afdJKNDLl0AXj5oHEpqi/vgVn3nTIgqXY7OPRfEAmmQUApb5PqdThgXzp40fxtFVEFUspD0HXXrut
-	5bOKaGOJXwRq7h1jdnm4TC2fFVkbjPWMJ7bgEKxSO5TkMZDAMfVnMPsZgpcYtrL+bhnbESWG3v7kL
-	Y+iz0UIOASYX35JPm205iKahihavdPQCGYvrj3y0aUDNxx3LvEhMdyoHoyEUhUztZqDHHOmAnTFjr
-	eniLTVUySVJatDTieuwYtQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:59378)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcXH3-000000003Vb-3AIC;
-	Sun, 13 Dec 2026 05:47:09 +0530
-Message-ID: <64a71274-6b29-4852-88da-caec6a9bbff5@roeck-us.net>
-Date: Sat, 12 Dec 2026 16:17:08 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZmHAjaUo
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b0d126f631so19057167b3.2
+        for <sashiko-reviews@lists.linux.dev>; Sat, 12 Dec 2026 16:17:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797121034; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OYmz0j9ELyYVL09pyLOOqpBr9ST4vpyJOx7fIxzF1lTm1JTWxuw3+QZLmN0gfUcW2F
+         YA/HNpibP3ItX9T4VOhFSt7MzL+F3RbTx2VgIuzmkvHKEeB85V2mPEXIywoSTmoGX2xG
+         I2mZpLPLuAtADPKPgm9cc+5OZ+rfDBBqvwszZBoS6NxA8USeYwwWwKDrDfCqj0+3GC2g
+         TF7Coo01gzB9h2qi5npQAf4EQE4ONApVxV5+cZV7tVURN0U2XiW+ERNH9mzFCpDK3Gcj
+         moFYHKQ2RANk58htyF3/kltirMD28pwBvjFCAvUNhOxwICVI5cVqpWzX5IprAA82fS4v
+         Rc1g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:from
+         :mime-version:dkim-signature;
+        bh=1kp/zyBBwMwxKoUboxwFFVC4RHgPriD+sgJLsaZF6nM=;
+        fh=MdFYD5YuG1iaRgxvL37aWntcQDxBJ7QWngs0hTTG3uc=;
+        b=Cyujy3ak5uOs056q6bmI+Zhf+4EPri/7tUh4I2SweVUoaIpb1ghTig0LHW/aqJoGAD
+         jj2H2+QQc2Wb2PZs8+qwvCEIQkciIj49lgGnfH16ydzA11QJaoQ4UNiyppt9T1tTZVh7
+         hvHt34O4sNVdZmKub0TN2jOpK3uMAI2BWA/5F7qgqIvr5ZnDGOXX8hA54E/uIQDjCZaM
+         I5ZQMpaLd7+tzZG/9bzGKiLRBg5eH5/48uinSVkJ4ZN6yoeovvyXSow7GDYszY9rIHjS
+         0dcfDBtw60c72Y3RT7GFwHbDWO4uWoYqm/obEmJomejRNMlBXLAJAGURMOOp4Uw0iPOO
+         ZHoA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797121034; x=1797725834; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1kp/zyBBwMwxKoUboxwFFVC4RHgPriD+sgJLsaZF6nM=;
+        b=ZmHAjaUoqWktS6s/iakRPOvvkahM1g5MUdow6bvgjOUVfmDzYQwXB4L5DTrBunUvhl
+         FGYghn2eZ7XrC+3SYyhIhQ8y76Gxh7xFKBb4mChvqzM7Sit80oqfGAs16rqYd+BIwQ4g
+         pFT+/ccNElDcUWBvlr7mMYX0j2Iq55AEXqB8as8vS1fQ/1CT4eQPnKn7DLskKftZV95L
+         JxbqIz/kucast8M4tlrcNvp+fjMyQtCO2TdoIEY5tOwlWmavzyWYAU9+FjZ1TEtjIsHM
+         d1bIHHMCJEaP2Qt7N8a58aE/U6tLw8fPn+X+jVo4EY3+Odh+5/0o9Qr4DumQX10H9pgv
+         a0Lw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797121034; x=1797725834;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1kp/zyBBwMwxKoUboxwFFVC4RHgPriD+sgJLsaZF6nM=;
+        b=eB+AmXgw2j3QEcVn/mxtv3bHTIPyYc5yJn0otlpgKEcI4dSR5mqD8q5KfmPsTWk89G
+         hQda7ToYDwgYaCL+GOyxCQmLOYhmXz5fDZqHk7M0HdSts1PAmNYFETPDy2x+FZGPOKBv
+         s5jVB/cQPD5bVaxM69FM3dLEFeScPeJ7l88pSyt7ree46Yfo+yx4/R3NWpfI+IEPMVVw
+         n5S6QVKHqubjTE3zvfffO8vUlg2PsbsO4Mc/ceYzP/aHbNSQUpUV3jooFd4A9NZGmkLZ
+         VcxW6XkMOMz0lrb9CXJax5XhMts4NRqQU3tdqeWnjOpu1MqLxav5LacdZM1GTwg+0rMt
+         E6Zw==
+X-Gm-Message-State: AB4q+uEjHCWdHN0xeo1/VfJ/5dmMlP2D58VW117hEgmpDy/LBYfICSyi
+	pXd8CE6clfLklfpwZEMnzOxNGoWGdediElZOvlfdEYP3xddWgtfNPaMdPE0i6e7BJTziN5MhYJK
+	pbm0fKtN49Mv4yY5ly+1Kw3XcVPizs6zCTg==
+X-Gm-Gg: AZFdTZfWTgYTWpGOF+QbtK8Pz7B76jQZ48mv1UVc/DRsnNZb8PeuRqXgREbO5JpFgSM
+	us1DXSB8+7HM+ocy0IL4skJX/jUb8C/m80FJASvWxDu2toThD1CXCjumo23BSOW6ZW2ocHxXERp
+	fPFGIqVMp65cu7Q/L813ubjpRRdQ0moEBqN8Hc9h0BuBVgOpZoaUfLZVW6CaRz/zgJV3RrqB5zw
+	bo2j9aK88v526lUyBFtMscSC4nznpKKnnSAwth9q0p1e31XJXX3vdpVOVU8gRHgbQB7wGBl/8kB
+	kqFF2FzaE8zTnIosMhKlbRpNaHjeQAw/LJNCieU64wvnRVJ+2yD/ZK0l8BWDqIyDbNLjeijz/Cq
+	FbFO8ozY3cMnEmFLehglJsrqZr12lR/FWF/nRRoEkwS9Pme84LMa936VlFlsdKC8BcpKYJNs3wN
+	3RKCFpzhjLtEvQ5eSZUTVWjWJ9CjigF2z+OageVrXKvzcE7R0CtSgKRByPBM292HhHO0lRdjaAx
+	NhiBI5nydi115r6kPFyKa2i0hTV4H+pkpCpKDkH/g==
+X-Received: by 2002:a05:690c:660a:b0:8b5:6873:52c2 with SMTP id
+ 00721157ae682-8b77719b607mr8074557b3.0.1797121034176; Sat, 12 Dec 2026
+ 16:17:14 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sat, 12 Dec 2026 16:17:12 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sat, 12 Dec 2026 19:16:27 -0500
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,157 +108,42 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 2/6] watchdog: booke_wdt: report resets forced by the
- watchdog
-To: Rosen Penev <rosenp@gmail.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-watchdog@vger.kernel.org
-References: <20261212233710.415874-1-rosenp@gmail.com>
- <20261212233710.415874-3-rosenp@gmail.com> <sashiko-outbox-266124@kernel.org>
- <d22a2bad-8d4d-4e1b-9d00-afe54931cdf4@roeck-us.net>
- <CAKxU2N8GS6a2xXygugTZdtVHboA8po-y1k9tE=YodE0fx2jdeQ@mail.gmail.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <CAKxU2N8GS6a2xXygugTZdtVHboA8po-y1k9tE=YodE0fx2jdeQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcXH3-000000003Vb-3AIC
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:59378
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 15
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfAB7xxS49C8IqmUUXZunel4L6P+k+5xuBeWAQ8ZjPAr68JYZD6/FmfhTxYlyftwKDueSS61aJweO47PZHxIcn81NWov7SslIRzJndWaBlOWPHTCEx5Kt
- Lt/ICaQVBIpJgVRL0fUN0cC456HvkKHndSrclAL3+kA3tLv7/MDOGmsCpfobRi8ZGR1nSwf50ANz11Psjyi1YFmfCD1dFJ3oMAC9H4TaecavEv10kWS1ODZ5
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Sat, 12 Dec 2026 19:16:09 -0500
+From: dormancygrace@gmail.com
+In-Reply-To: <sashiko-outbox-266085@kernel.org>
+References: <20261211-mt7620-ethernet-rfc-20261208-v4-0-9c7c415f278f@gmail.com>
+ <20261211-mt7620-ethernet-rfc-20261208-v4-1-9c7c415f278f@gmail.com> <sashiko-outbox-266085@kernel.org>
+Date: Sat, 12 Dec 2026 16:17:12 -0800
+X-Gm-Features: Aa3M54o6kNcL8xNUdq3jqwNe70V2-HyXZY4LYgPrMZWSmfrW0t74jd5Ng8n_K6I
+Message-ID: <CAKb52USXPWMAUmuCUtX9d9vF-42JHQeEB5mn=z_vNMb=t8eH+A@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next v4 1/5] net: ethernet: mtk_eth_soc: honour
+ the RX checksum feature flag
+To: sashiko-reviews@lists.linux.dev
+Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, 
+	conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/12/26 16:12, Rosen Penev wrote:
-> On Sat, Dec 12, 2026 at 4:10 PM Guenter Roeck <linux@roeck-us.net> wrote:
->>
->> On 12/12/26 15:44, sashiko-bot@kernel.org wrote:
->>> Thank you for your contribution! Sashiko AI review found 1 potential
->>> issue to consider:
->>> - [Low] watchdog: booke_wdt: booke_wdt_init() misses offline or onlining
->>>     CPUs
->>> --
->>>
->>> commit 95c8a9fad048f86efb31cf57de5effc56507b9e8
->>> Author: Rosen Penev <rosenp@gmail.com>
->>>
->>> watchdog: booke_wdt: report resets forced by the watchdog
->>>
->>> This commit reads and clears TSR[WRS] across all CPUs during
->>> booke_wdt_init() on non-Book3E-64 systems so the driver can report
->>> watchdog-induced resets via WDIOF_CARDRESET.
->>>
->>>> diff --git a/drivers/watchdog/booke_wdt.c b/drivers/watchdog/booke_wdt.c
->>>> index 993e811ff9d25..e9f049b2a883d 100644
->>>> --- a/drivers/watchdog/booke_wdt.c
->>>> +++ b/drivers/watchdog/booke_wdt.c
->>>
->>> [ ... ]
->>>
->>>> @@ -246,6 +261,20 @@ static int __init booke_wdt_init(void)
->>>>
->>>>       pr_info("powerpc book-e watchdog driver loaded\n");
->>>>       booke_wdt_info.firmware_version = cur_cpu_spec->pvr_value;
->>>> +
->>>> +    /*
->>>> +     * 64-bit Book3E clears TSR, and with it TSR[WRS], early during boot.
->>>> +     * TSR is per CPU, so check all of them.
->>>> +     */
->>>> +    if (!IS_ENABLED(CONFIG_PPC_BOOK3E_64)) {
->>>> +            bool reset = false;
->>>> +
->>>> +            booke_wdt_info.options |= WDIOF_CARDRESET;
->>>> +            on_each_cpu(__booke_wdt_clear_reset, &reset, 1);
->>>> +            if (reset)
->>>> +                    booke_wdt_dev.bootstatus = WDIOF_CARDRESET;
->>>> +    }
->>>
->>> [Severity: Low]
->>> Can on_each_cpu() here miss CPUs that are offline or coming online
->>> concurrently?
->>>
->>> on_each_cpu() targets only currently online CPUs and does not serialize
->>> against CPU hotplug, so a secondary CPU offline at boot (for example with
->>> maxcpus=1) is skipped.  In arch/powerpc/kernel/time.c,
->>> start_cpu_decrementer() leaves TSR[WRS] untouched on secondary bringup.
->>>
->>> If only that skipped CPU recorded the watchdog reset, bootstatus misses
->>> WDIOF_CARDRESET on this boot.  Because TSR[WRS] persists across normal
->>> reboots, leaving it uncleared can also report a stale WDIOF_CARDRESET
->>> after a later clean reboot once that CPU comes online.
->>>
->> Nothing is perfect. Unless you have an idea how to resolve this, feel
->> free to ignore.
-> Suggestion given was to implement cpuhp_setup_state which it did not
-> want to do to avoid growing the series.
+Hi,
 
-Let's just not bother and keep it as is. I'll apply v6 and add the suggested
-Fixes: tags to patch 4. No need to resend.
+> Can disabling NETIF_F_RXCSUM now cause HW-LRO-coalesced TCP frames to be
+> dropped when HW LRO flows are active?
+
+I could confirm the feature mismatch in v4. The driver can keep LRO
+enabled while clearing RXCSUM. The core dependency for GRO_HW does
+not cover LRO.
+
+In v5 I keep both features enabled while a rule is programmed. Without
+rules, disabling RX checksumming also disables LRO. Insertion checks
+the active LRO bit, and deletion still checks the capability.
+
+I exercised the feature and rule callbacks in isolation. On MT7620A
+the UDP socket received all valid test packets and none with a bad
+checksum in either mode. In a separate diagnostic build, I sampled
+eight descriptors with the L4-valid bit set per mode before GRO.
+All eight frames had CHECKSUM_UNNECESSARY with RX checksumming on,
+and none had it with RX checksumming off. This SoC has no HW LRO,
+so I cannot confirm the TCP loss scenario on hardware.
 
 Thanks,
-Guenter
-
-
->>
->> Thanks,
->> Guenter
->>
->>
-
+Gleb
