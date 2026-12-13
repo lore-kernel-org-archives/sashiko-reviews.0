@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797190934;
-	b=CcePe1tJSz5cth8PovHHpGE6kFOf5jR++3tcWd1j+PeV6Dbxkem75B2RS5R8ro5T0ocY
-	 TDXGjMKcpp0pPh2o4ORWre0ufvb+9gcY2EZPZwgLzIgW2/KHYcLbsINXTL9Ui8mtR7GYe
-	 mKQlx3af6jBfYYLouIQrpgq3DZYwKGmGyVy+rGXfFwLvRiSc1Tv2Y2Xjy5koj/ilxaC18
-	 yt+gwl8AOO+hl+JXyjQZxzzkOAJaO2DtSIVSLXMgvKAnzg6uUus7KR/3Xs0JBNR9W0wmQ
-	 3tVIfTHVJsiKcA3K+yF734LNFHPK/UVDKPbc0xivm4qIOg5rT7vBT/DZZtrUZSEBHWg==
+	t=1797191335;
+	b=5fY1j/arxJHX94k7Msvmg7RyT1gCwHqq0idkXWO3JDfQvhfj8G7OVTcz9dAyTPCjhxcm
+	 dtUCWrmMY1Mj4xzez7aCTzcMi2hLEPloQ4weym3P+eABw/7Lc1Pho75s1dlTsyfU/+5Xj
+	 5BcaMVoNhYsyirulbrpEtXlxh/VAAJwobyQ7pLM/qE66pvVljDO862AZa/Vr9o/AjGCLs
+	 Gif0Xu63UtOmR10XeJWopR9KljnS7yzhLYdXiWC7AvLtTJEJJ0YTiUClkRSVQn5dVvYJM
+	 Vw2g+E3MXEI03dogm984fa/+5W/qfim6FVehgj6uRzrE2d26YS1GwziyoMxOKkHgoOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797190934;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:X-Source:
-	 X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=IZrR4KMmYvz6wIaF/jceprnyhsjEAEhQDXq6BJYjwpk=;
-	b=xlFE2QL2pPd+8/+wLl1CH/ZMj6Akm9mbSC9NljsSWvrk7VkIQHo6koPZWmwUeAKcIp1u
-	 GHNiZQVC0cwAnMMgXjxNueXkb2gjJQtWm2Gu+PRx4a6Xh2b7Mm9fUuBL7mOWZRnDxooEf
-	 9cTcRQ0ZoY74Iudym5oDgFb05K8Xr1TRlTNXUrCklxAuUTG6iFNHK4NlEN7HRFrLNfxi/
-	 +y5cy2bFGWY7IaxGzHF1+v60qV71uiNKmxgha+j9UbjPWlZrfHfOgZV6rcoZWKHz4rCmj
-	 +EQOhPBB3Lz8dVmi5F/pQBk1cjRDQnA82sRmDehUgf6PJHg53U0qYyT9lDChqtpayCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797191335;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=e7LUnDhf208eLGnElm/xQ+iDiKDozVjf2xQmWgZ9DO4=;
+	b=2u3TG2VBMFddBTeWi5Hkjmk6q3XqBxvEgghveRfU1en8aPhmR/sp56r06AOAoyPxzAbi
+	 SvddmzRfqhjZYJETzJofNNgXSoNbM3+hlEZAa571qpXkwcVkULpr59mlxVin98PPbW5my
+	 jH0B4T67R2D8O9gRQ0N2G+PQX0l2obiFjSow0wR5/p2uUfVD2PW9vT04YBo1YHw3qcXIX
+	 f5nVE5Gpv9eEOv2qrk4BHfPckMCLeIbbdOmXxN/+M32yWeNoGg5/RVN4Y7t3ousSnjOsp
+	 B35d27KNYDu+OJVgD1wD0Ml8ZPPwyMwDH34Gt1n1GAki4db7y5Ccpkkp2K9jd+zzvog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZCgSNuWJ;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UwXK57le;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6gUzz3uO;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6498606A684
-	for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 19:42:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6498606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8285606A31D;
+	Sun, 13 Dec 2026 19:48:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8285606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZCgSNuWJ
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
-	by cmsmtp with ESMTPS
-	id ck7QxDQpUOOJncpSXxp73I; Sun, 13 Dec 2026 19:42:13 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cpSWx5VIFYsqScpSWxdFRp; Sun, 13 Dec 2026 19:42:12 +0000
-X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b1ef514
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=UqCG9HQmAAAA:8 a=PN0R7hEQWUzzIMu6twoA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=IZrR4KMmYvz6wIaF/jceprnyhsjEAEhQDXq6BJYjwpk=; b=ZCgSNuWJBa6f
-	Y5WVCTeNUaigequxRGjozPh2m9YphnY3Hr0lZl71z95ZS8X5Mo4UHz4edJu8nnDLQgup2bPSkGzFc
-	HqYF1hucL8FdwU6SGW25+/dTU9RLbtAZDz1QEXb16CImn22vlDdPakKLH5acXSF3kTo/OKm0zOulM
-	OOeJ2aJRqvx1kk1oZhEqcDhmbwmK4AIOf2naoOxW4WuezW1ivQEwDekAWW0mTxyeEO9Ys3mu1/iTP
-	dAcF5pSnSBMgBZ1iP0N+8f9l4EODF5Kbf6CzswlZqEogj7rEu0x0x9VD4yXgcO4tUsNxgyAlUZTR5
-	/TBJFAIUZVFiDHfeQA7Ukg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34238 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcpSV-00000000xF8-3GKr;
-	Mon, 14 Dec 2026 01:12:11 +0530
-Date: Sun, 13 Dec 2026 11:42:11 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Cc: sashiko-bot@kernel.org, linux-hwmon@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v8] hwmon: Add Razer PWM PC Fan Controller driver
-Message-ID: <fbc79a9b-3542-40ff-b47d-e00a04fa6cfc@roeck-us.net>
-References: <sashiko-outbox-267163@kernel.org>
- <SN1PR12MB25283B9E1DA1DFCDA3465901A5512@SN1PR12MB2528.namprd12.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UwXK57le;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6gUzz3uO
+From: John Ogness <john.ogness@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797191332;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=e7LUnDhf208eLGnElm/xQ+iDiKDozVjf2xQmWgZ9DO4=;
+	b=UwXK57leXYdLR+dqnuQ6CqWZ60tX2A0l8mJmtIkCbKU24YxFiEEFIPKMT1msyTHO1rDKy+
+	wwJ1ayo/wSNJYl5ajwjaEPyr0s6iRDx3pP1hmCWacBOt5gZNLc+v89qkxxRQ4jwcYQGXoN
+	jNFtfFfFr7EYKtoS/tQ7rPqwKrzNTmYpg2+qPMqqHMRpEhAIPJ2/SjWdbrrdoon5i6tfuZ
+	IjmNm++rYmmy56YwMXr3Axpx5B+utig6TS3pJGv0gl9/RNWJZZuoA3INikpBjY/QnBjZGL
+	Y1z3iSCY6RQ0x/jSNsn9BHmoU0xRCtq35KCEX6WAD0+FEhWeYNN9GBefJsNHIA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797191332;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=e7LUnDhf208eLGnElm/xQ+iDiKDozVjf2xQmWgZ9DO4=;
+	b=6gUzz3uO3Yiu+qY0QwqFsk8Qb515c/akMP9o8sFWRdtSDrCslVyM7Z4vhBPVK1MJd5NJ+v
+	erswZmD/3Dhy98Bg==
+To: Petr Mladek <pmladek@suse.com>, Chris Down <chris@chrisdown.name>
+Cc: sashiko-reviews@lists.linux.dev, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Sergey Senozhatsky
+ <senozhatsky@chromium.org>, Steven Rostedt <rostedt@goodmis.org>, Geert
+ Uytterhoeven <geert@linux-m68k.org>, Tony Lindgren
+ <tony.lindgren@linux.intel.com>, kernel-team@fb.com, Joel Granados
+ <joel.granados@kernel.org>, printk@lists.linux.dev, Breno Leitao
+ <leitao@debian.org>, Xuanqiang Luo <xuanqiang.luo@linux.dev>,
+ kernel-team@meta.com
+Subject: Re: [PATCH v9 04/18] printk: Pass the effective loglevel to
+ printk_get_next_message()
+In-Reply-To: <axwm0OuMqe9xqXSc@pathway>
+References: <cover.1796617059.git.chris@chrisdown.name>
+ <4e07ff0540a4d2ba36549cfd619ec77ba0a44102.1796617059.git.chris@chrisdown.name>
+ <sashiko-outbox-253276@kernel.org> <axtvrdTnNAbibY6V@chrisdown.name>
+ <axwm0OuMqe9xqXSc@pathway>
+Date: Sun, 13 Dec 2026 20:54:51 +0106
+Message-ID: <87bj6p9d24.fsf@jogness.linutronix.de>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -83,168 +81,42 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <SN1PR12MB25283B9E1DA1DFCDA3465901A5512@SN1PR12MB2528.namprd12.prod.outlook.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcpSV-00000000xF8-3GKr
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34238
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 4
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfBbzrNi67eicPZoUHkBaNzHpIu4nQXKspufiu14MHmkmNsxKWeu3Amzfj8bv5vWoJzFWmOeZsvotJ26iwc3+3hQWJ4xXgrkmoY09ayIpiVPMWo/hZHwC
- YSbP1XnugmGn+PegQs7FU1XzuGVeytG6bIb549FhakUj/jkNu7OW1hWfE6RpmQRZtYxiv8isL/KGRihWSYBzk0iLeW+/t2xykzRjRW84KezO4CXgEjx2vvS+
+Content-Type: text/plain
 
-On Sun, Dec 13, 2026 at 01:26:50PM -0600, Victor Chernyakin wrote:
-> > 
-> > Because hwmon_lock() takes no reference on d->hwmon_dev,
-> > hwmon_device_unregister() frees the hwmon_device while hwdev->lock is still
-> > held, and devres_release_group() frees d while __razer_pwm_resume() is still
-> > using it and issuing HID requests after hid_hw_stop().
-> 
-> This is a repeat of a problem reported on v5, see my response there [1].
-> I don't think this is something a driver should be responsible for handling.
-> 
-> [1] https://lore.kernel.org/linux-hwmon/SN1PR12MB25288BFD12739FAAAB874D24A5512@SN1PR12MB2528.namprd12.prod.outlook.com/
+On 2026-12-11, Petr Mladek <pmladek@suse.com> wrote:
+>> Petr, John, the callers pass the effective loglevel because of the
+>> discussion on v6 [0], so I'd like your view before changing it. As far as
+>> I can see the choices are:
+>> 
+>> 1. Petr's first variant from [0]: pass con->level, and have
+>>    printk_get_next_message() work out the effective loglevel after
+>>    prb_read_valid(), with a special value for devkmsg_read(). Patch 10
+>>    already reads console_loglevel there for the sysrq records.
+>> 
+>> 2. Keep passing the effective loglevel, and accept that a record stored
+>>    while a loglevel changes may be checked against the old one.
+>> 
+>> I'd go with 1, but please do tell me if you'd rather keep
+>> printk_get_next_message() away from the per-console level.
+>
+> I think about 3rd solution and passing struct console *con
+> in printk_get_next_message() instead. devkmsg_read() would
+> pass NULL which would mean no-suppress.
 
-Possibly, but it is what it is. Gemini suggests that we'll need another
-lock to protect against the problem. Here is what it said:
+The call paths leading up to printk_get_next_message() are quite
+complex. And even printk_get_next_message() is quite complex. My concern
+about passing struct console is that there may by temptations to
+conflate the pre-printk_get_next_message() preparation with the actual
+work of retrieving a message. In the referenced v6, we saw a little bit
+of that happening, which is what triggered my objection.
 
-Q: Would a local lock instead of hwmon_lock() be simpler?
-  
-A:  No. Switching from hwmon_lock() to a per-device d->lock inside struct
-    razer_pwm_dev would be more complex and does not solve the race in
-    sashiko.log (me: that was Sashiko's feedback) on its own:             
-  
-  • The root cause is not hwmon_lock(), it is that HID core's
-    hid_driver_resume() / hid_driver_reset_resume() do not serialize
-    against hid_device_remove(), which runs razer_pwm_remove() and
-    then immediately frees d via devres_release_group().
-  • Putting a mutex inside d still leaves a UAF window if
-    razer_pwm_resume() reads d = hid_get_drvdata(hdev) and gets preempted
-    before mutex_lock(&d->lock) while hid_device_remove() completes and
-    frees d.
-  • Closing that with a per-device lock would require dropping
-    devm_kzalloc_obj() in favor of kzalloc_obj() + kref + a static spinlock
-    around hid_get/set_drvdata() + a removed flag + redundant locking in
-    razer_pwm_hwmon_read() and razer_pwm_hwmon_write().
+If we can strictly limit @con usage to determining suppression, then I
+agree that passing @con into printk_get_next_message() makes sense. And
+a NULL for no-suppression is an appropriate solution. But please let us
+document that it is _only_ allowed to be used for suppression. I even
+suggest having @con passed on to suppress_message_printing() and never
+touched by printk_get_next_message().
 
-See below for the suggested changes. 
+John
 
-Thanks, and sorry that this is dragging along so much.
-
-Guenter
-
----
-Subject: [PATCH] hwmon: (razer_pwm_pc_fan_controller) Serialize resume against
- probe/remove
-
-hid_driver_resume() and hid_driver_reset_resume() do not hold hdev's
-device or input locks, so razer_pwm_resume() can race with
-razer_pwm_remove() (for example via hid_bpf_reconnect() ->
-device_reprobe() -> hid_device_remove() running concurrently with
-dpm_resume()). Clearing drvdata in razer_pwm_remove() does not wait for
-an in-flight razer_pwm_resume(), allowing hwmon_device_unregister() to
-free d->hwmon_dev while hwmon_lock(d->hwmon_dev) is still held and
-devres_release_group() to free d while __razer_pwm_resume() is still
-using it and issuing HID requests after hid_hw_stop().
-
-Add a static razer_pwm_pm_lock mutex to serialize hid_get/set_drvdata()
-and razer_pwm_resume() against razer_pwm_probe() and razer_pwm_remove().
-razer_pwm_remove() now clears drvdata under razer_pwm_pm_lock before
-tearing down hwmon, debugfs, and the HID transport, ensuring any
-in-flight razer_pwm_resume() finishes first and any subsequent resume
-sees NULL drvdata and returns early.
----
- drivers/hwmon/razer_pwm_pc_fan_controller.c | 27 +++++++++++++++++----
- 1 file changed, 22 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/hwmon/razer_pwm_pc_fan_controller.c b/drivers/hwmon/razer_pwm_pc_fan_controller.c
-index 8e2aab6663f0..90f418110ce5 100644
---- a/drivers/hwmon/razer_pwm_pc_fan_controller.c
-+++ b/drivers/hwmon/razer_pwm_pc_fan_controller.c
-@@ -16,6 +16,7 @@
-  * issues, one thing to check is whether your firmware version differs.
-  */
- 
-+#include <linux/cleanup.h>
- #include <linux/debugfs.h>
- #include <linux/delay.h>
- #include <linux/device.h>
-@@ -24,6 +25,7 @@
- #include <linux/hwmon.h>
- #include <linux/jiffies.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/pm.h>
- #include <linux/usb.h>
- 
-@@ -429,14 +431,24 @@ static void __razer_pwm_resume(struct razer_pwm_dev *d)
- 	}
- }
- 
-+/*
-+ * Serializes hid_get/set_drvdata() and razer_pwm_resume() against
-+ * razer_pwm_probe() and razer_pwm_remove(), since hid_driver_resume() and
-+ * hid_driver_reset_resume() do not hold hdev's device or input locks.
-+ */
-+static DEFINE_MUTEX(razer_pwm_pm_lock);
-+
- static int razer_pwm_resume(struct hid_device *hdev)
- {
--	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
-+	struct razer_pwm_dev *d;
- 
- 	/*
- 	 * hid_hw_power() can trigger a resume before probe finishes
--	 * registering hwmon_dev or while remove is tearing down the device.
-+	 * registering hwmon_dev, and remove can run concurrently with resume.
- 	 */
-+	guard(mutex)(&razer_pwm_pm_lock);
-+
-+	d = hid_get_drvdata(hdev);
- 	if (!d)
- 		return 0;
- 
-@@ -508,7 +520,8 @@ static int razer_pwm_probe(struct hid_device *hdev, const struct hid_device_id *
- 		goto err_remove_debugfs;
- 	}
- 
--	hid_set_drvdata(hdev, d);
-+	scoped_guard(mutex, &razer_pwm_pm_lock)
-+		hid_set_drvdata(hdev, d);
- 
- 	return 0;
- 
-@@ -523,9 +536,13 @@ static int razer_pwm_probe(struct hid_device *hdev, const struct hid_device_id *
- 
- static void razer_pwm_remove(struct hid_device *hdev)
- {
--	struct razer_pwm_dev *d = hid_get_drvdata(hdev);
-+	struct razer_pwm_dev *d;
-+
-+	scoped_guard(mutex, &razer_pwm_pm_lock) {
-+		d = hid_get_drvdata(hdev);
-+		hid_set_drvdata(hdev, NULL);
-+	}
- 
--	hid_set_drvdata(hdev, NULL);
- 	hwmon_device_unregister(d->hwmon_dev);
- 	debugfs_remove_recursive(d->debugfs);
- 	hid_hw_stop(hdev);
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+>> [0]: https://lore.kernel.org/r/Zz3P_vDLiNNCLCQR@pathway.suse.cz
