@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259127;
-	b=f9iwTNxaHwoBhAaY6jvwjR6Sx/+gUMbn06mNB48s5XukY2Pjv00O4OCfGDWVbyW/XL1j
-	 U4aWdPHYUvgm1AMEjR8SfXS+5Qjtv9uKUrbkwR6qB67sdJ4vujIj7dEZgST7lCya7PNEN
-	 kpBYi8JblTHdFhC1iVvi4Xi2Qiq9rahtNmIIHhetVSkVy9aLxNBrjltRb1epjhR2rwNAH
-	 qJ0Um1unJo0Z88sJakOwBFBObdAk6GJg7kx5Pe3YGnXkhhpuMhOGWUeVERiqaNMiYpsMC
-	 3FC7IPQLSYwjnE8WQ3ZRKawuHux05th4s1AUHJK2xp3YB5/Ka8ldZxyaO+QaKuhWd9w==
+	t=1797259128;
+	b=QeKGnPYPZRYgrhPPU/j3Hu+ouz4S17q3QFNNWajpd8ekJZOJc6By2p8eftsCd7bIC98a
+	 ZCKcVo6lmrDr+E2mw6h8xo0+ILsPcu2Akhu1u+qYy2xePhVthCoAozMhindJ1yR0WAU+6
+	 Z638CCJcakMs44cYk/xwQ8VJFmRoAAX/9h7W8S3RJ6HRVL+eAqoOOGz2tCT9UROFSGWh0
+	 noH10uVSXztXaRu8P+LRMcNep8OjARI3IlS3stgupKz91LrJVRF2wC9WGS5ZceM1RQzx7
+	 7832fYvDHzuYNHVI61+77Edhu9kIoSd/iRZCE6QJ+3oFg0V/nMGrzoT8fB42CLFlBmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259128;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=btJZoqyjjvnu9TTzmllpVxC6X+4wLqZBwl0SnoFwGp0=;
-	b=okUr6oacfAlRrrFuufvFi11kXqdvlgd/2/Y8g0T67unycvizJhoFP+upluaUv6lsbKhi
-	 QwPydODPD9k/I8ZM6yJcVFI/A02tM0r5XZBis5SJ1ny10e4R0oWd9d8PnHa8Wer+88sV0
-	 K7V9guGGK/6HVT3BXeOOBENsNCV47xajanbleV+kdA01DerbZJF2GKEZa3q4Oj7K97gv0
-	 OR/A9wDa/RSM87r9uevXWWOpyxxSXN5hVq9tmM+sSp5dPI5+vq7Hnt8LSMMquLxaF8PqK
-	 FKIbSx+uQIkAcz6GI9u/jR3ZdFmAP2HqcSCM+1F3cpwa/rHORkKYdTl8tzOELF/3RLA==
+	bh=NypAthREn0Ttx+rzM8vzwhMiXmCJunpb9Yk/4KEgWE4=;
+	b=m93bgon6keT2vZN5GSa/6iWIxFqJ8MY2v8pzgpVhehAa+tr2x2mCi8u6SpK6xDwo6Hqy
+	 TQ4utSTi5szLur9Tb77WTf5qTveHqWwTUpST7fzqoCPBAJHQbL8p46NeAM7HTo/4IBQl5
+	 GOW8pmdwKQGf4Y731tzR1efRfRYsSDkWT2EDzuCCyKYBHMVp9f/d9iC10vAYpOhQDMwop
+	 Ty6YF2WHNR8GRUTvM7qfocWe6f7IzRIkbSA8jSJnmjhynpjdQcK/JJzjrItGXdo/kLiTu
+	 wKEVSAlUlV5lEacIiuCQjZjuTygWPr0EuiuOOE0RhglKqAi4kE5AeI2Yu56toswDrXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=ORupQKzw;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DW4SZJhS;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752FB606A6A9;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 750F8606A69F;
 	Mon, 14 Dec 2026 14:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 752FB606A6A9
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 750F8606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=ORupQKzw
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=DW4SZJhS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797259119;
-	bh=btJZoqyjjvnu9TTzmllpVxC6X+4wLqZBwl0SnoFwGp0=;
+	bh=NypAthREn0Ttx+rzM8vzwhMiXmCJunpb9Yk/4KEgWE4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ORupQKzwLIb5zrgREVNPVbThGUx5bbwUYkVZCUbQtW1Z6uhGgO0TypAhJ8wYqiiwy
-	 CXZ+VwXdCiL7Vx1KnNJezSQl6+wtQCGhYQdnfTJ6BrtrkitlUxBOj6k2hzgJD12WFg
-	 xrZxbN7UM/vcmHMrdsmzZfsV7NZJmn3K1QFO5kS1ZhX2tsS36yYNiT8AF6UpVwp8vp
-	 GsyFf4OoWpITNvMzEs/pn1OT+TzmatKZSiNtCnm/pxpWThXIwB9exeLJKseLAmgDY+
-	 v2J0B2G4SMk85/O6AYlgmyZtoMZmvgoKR95r+vUXNUV13ypLHNUXTDaMpdkhxyzLGH
-	 8UM7FNzuwDOyw==
+	b=DW4SZJhSYqTMITrX4y9J09/zcr5pqzsIXsYggQ52XVtrRgj+QD5XzSqkpdzZfNpv8
+	 FaKrmFaA1cwIKIOOsRKm9zh6GeCIb1z+N1jaNkBKm+BlxCU2gVEHGO0ZekVDGYBThX
+	 09eWkH2ySrTZBxRzN8QIhRfe2uxZqG1g0N0VkadzpSrtvLXNs09AT6Nt2xAGNDYXO+
+	 CKf+sM2GSSbMA5zxdQt264f9b7/QaCyPdAq1SJcTpOlqg6zF8263macp42pq7qnXdx
+	 lEm5E7ERR0jLymXcrkSSLWQV2F/MKcYcwn041JnI9c9oLMDAVXmGHKIXMgyQx6/l+X
+	 rqjhAXvLVGcDg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qM5FgPzfZD;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qM1zhpzfvN;
 	Mon, 14 Dec 2026 09:38:39 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v15 22/58] cgroup/cpuset: Wait for an attach before rebuilding the sched domains
-Date: Mon, 14 Dec 2026 09:38:11 -0500
-Message-ID: <20261214143837.763930-10-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v15 15/58] sched/deadline: Record the root domain holding a task's bandwidth
+Date: Mon, 14 Dec 2026 09:38:07 -0500
+Message-ID: <20261214143837.763930-6-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-264150@kernel.org>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <816f204b3d3491943873c081697d2a23504bb7f6.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264150@kernel.org>
+In-Reply-To: <sashiko-outbox-264125@kernel.org>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <1c56881b365229a4c2f6ae9f92a3027db5231c9d.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264125@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -71,15 +71,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Should cpuset_full_lock() carry __acquires(&cpuset_top_mutex) and
-> __acquires(&cpuset_mutex), with matching __releases() annotations on
-> cpuset_full_unlock()?
+> Should this comment also mention dl_se->dl_bw_cpu?
 
-Yes. Before this patch, the two callers took cpuset_mutex through
-wait_attach_done_lock(), which carries __acquires(). cpuset_full_lock()
-carries none, so the analysis now sees these callers release locks they
-did not take. cpuset.c does not opt in to the analysis. The warnings
-show only with WARN_CONTEXT_ANALYSIS_ALL. v16 does not change this.
+Yes. sched_dl_overflow() writes dl_bw_cpu without the lock too. In v16,
+the comment will name it.
 
 Thanks,
 
