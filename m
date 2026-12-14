@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797259128;
-	b=iP/ehL4BBHjaaENB38cNk9YzCXLYRw1iv0TyrBjFz4k5FoKxwZAnmge7VU8IAIwl6Vna
-	 RbG7rgco2Jsy/kpZGDF4LShQRNyQ1QQBMR7tAqLbqUWDgWHi4O+bvO5FCcx+hGSINBwPo
-	 Ye0T38Gqdlv45IlbfnoWRtcJu21jemun6/nrW+kjJVk4jtdscskP7IuTcyWtForpU2jQf
-	 WARr1eTO0TmT0ICH0wux5gl4qtIdHOoym1/RC+wy+uRwHzhFroauTNvlkZeQNsD018j3y
-	 twcFByzoShBmsN1lzKShxUJLDx8fKiV7Ms9z1cv3m+fsLbXSOFoVEyZmMgrJ3ex7KFw==
+	b=EOnpLI/fYcBo/kL3BPChy1TPaNbLBvPXjAYPj7VZQdVtliCrXAFrwq2ze2y4LYzB32We
+	 +nCGLm4/7ujYuZWvQumG7/kK8kxAnOiFD0IljzDRwESaQJ5A2h9WOTREMb//EZbAg+oJF
+	 rioLoqAU3l4DQ1rNkqY+jB1z3NfRzocVAtHUz+r0XeWZhqYut8VVvp5zpyJ+E/cdm8dzb
+	 mMzuX/eHbyJNNHtKicel9dnYuIGn+NRlKxZSfKLxlxryBJfYHyBC4413Oh4wEfjxkeaHc
+	 EMhAmH93KNe9JaTgxpkzpOYaf9ibcjltjvBWvt0OQWYfQ97bITumh5M8fPxOi70Of9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797259128;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=c3Y2HSrsVj0I69aloLRV8qeQ9mh/Bk+IG6meOZGbWH0=;
-	b=EGnQ0YEf38MvMeZOW4Hty770gBIb0274Q89WP28qUDkNugttpxU+PHDGseavHrdJJWhF
-	 Ikf+TNo1IQyhfOMbwYjV7VaEbeHfwv+ogzZkJXOFmfRA3jM0BRzwy+30lPPltabkvnFsW
-	 /EC6s5PwWiMUwiNjcMHnlD2yzsy0iKuBpdsCtoMufl7DBsKQRiUlLydeSa2jq6Ik8KKh3
-	 HEjPZUZwlxJlCpJ84UeD/ADB993BQ3yGteDyc1//nZv9+91vWPtv73MZ+ntXs4FHBMNhB
-	 8CIW+CCbYN0/ZoejO30LODYyH+YGq05BZEvLfvMylmPZ7f51JIlRvZJUdZP60bMiY8w==
+	bh=mGz0zMxn5yldz+S2bvvsfQQKR0U19P/fQRujtc84s4w=;
+	b=J35DeGXyBmSdSP28aPKLH91CVEtGZVNgeqe838zNo4mTt/4oll6/uvZCcR91Qb0MWsAd
+	 Ia2isWx4vRe57nZLY1itBMypcJpriLcigKu9xPXhl7Mo6fNUqy+RcNgrdtvsdih6jkFQh
+	 lVfSTVCFxH0vN0+I8Zk6siC5G1FgZhh00xkIYkuLXQ1SGmXLJ5BZMGcv7yylvNb9MZPDp
+	 VDBUJkvTVtAwEj5dysUN9anl63cndgb2RygtgukxqBf2X8pU6ZjIKAlN5LRzgxqcByOZ5
+	 lafrfL9JtGYMwotDNow/5VcT2fY8pwIluLx1dFyerb2IP1cJfuxbVeSIlqQN+1O+gHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=WXNZvyT7;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=WCbYfcCX;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752C6606A6A8;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752A1606A6A7;
 	Mon, 14 Dec 2026 14:38:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 752C6606A6A8
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 752A1606A6A7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=WXNZvyT7
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=WCbYfcCX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797259119;
-	bh=c3Y2HSrsVj0I69aloLRV8qeQ9mh/Bk+IG6meOZGbWH0=;
+	bh=mGz0zMxn5yldz+S2bvvsfQQKR0U19P/fQRujtc84s4w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=WXNZvyT7/dVSYH0aPhP1W3C6uf33xQ+EIuiZuCEP+RERK2f8w6IM6kP/pIekKm7R/
-	 NTkpmZWt1pmSHooyIWVhfqQIYZB+fh/U4L9BeDheLcE5/JpZWOiYkCFcOAe7HqBYV6
-	 A2EO5lBK046rpNgqZBN5+543nFjNl1F8kpORgPnINN/o9myaLkuEgheoRGLUGxQW+o
-	 YUFgS0zbZ2YvJNEe8T7rC+AjRaWPKPBYYW3ytP7MmHGkgmTmfCR0VltTMuBhYE3+qC
-	 y85tmqVeKKxVipyCh0yfnOI6dIuUhBtaukjTehfa+pFrSrT5ENlFsltgZnknoJjir8
-	 X13xfLOj94yLw==
+	b=WCbYfcCXinGIxCgz8EuuERlsPCqa1AjhZudeucPuFjllPJjLAdfeNmqW61FpncAdb
+	 LKEkQTWZfic9iFj1mvBFJ+VNj/36/8Mtm8EvKmzLa3sE1eqYy0RxVB7iMC3wyxSDyX
+	 Ty2QzNsFexcJSCfHYcr6e6VZNFy9yMrTRukVPXYtufv/rj64S2t/PacW1JRIMOf+SL
+	 xOyT+o9bUDSl/Uxfl5zgGFG9byQVU2T+1vAvh745+vfCosQSTZF734Kq9q1hCE4/Kl
+	 Xfs0bZiWyqO1Sd3KpqmjwFoetkdhSVzCu85xBcsq2fGJ5jiGObcYJZzAJ3JUcXxXvI
+	 jMcipI3MmVByQ==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qM3b9yzfvQ;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qM2pC7zfvP;
 	Mon, 14 Dec 2026 09:38:39 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v15 18/58] selftests/sched: Test SCHED_DEADLINE bandwidth across a root domain rebuild
-Date: Mon, 14 Dec 2026 09:38:09 -0500
-Message-ID: <20261214143837.763930-8-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v15 16/58] sched/deadline: Admit a sleeping task in the root domain it runs in
+Date: Mon, 14 Dec 2026 09:38:08 -0500
+Message-ID: <20261214143837.763930-7-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-264141@kernel.org>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <267ad774e07957723d8cb5b27b60cfc5e42affea.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264141@kernel.org>
+In-Reply-To: <sashiko-outbox-264153@kernel.org>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <86f4bbe48d05343b030299fe3b825efa0db7c4b8.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264153@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -71,49 +71,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Should these three cases be added to deadline_bw_test.c instead of
-> adding a separate deadline_rebuild_test binary?
+> Can dl_task_admit_cpu() return a stale pre-rebuild dl_bw_cpu when
+> called locklessly from arm64 compat_elf_check_arch()?
 
-No. The three cases test one fix: "sched/deadline: Keep departing
-bandwidth across a root domain rebuild". They run alone in a few
-seconds. deadline_bw_test runs many more cases and takes much longer.
-Some helpers stay duplicated. v16 keeps the separate binary.
+Yes. This is known. The message of patch 27 states that
+compat_elf_check_arch() runs the span check with no lock on arm64, and
+that its window stays open. The cover letter lists it under Known limits
+(27). v16 does not change this.
 
-> Can sleeper() return while the child is still runnable, before it
-> enters pause()?
+> Can the plain reads of p->dl.dl_bw, p->dl.dl_bw_gen, and dl_bw_gen in
+> dl_task_admit_cpu() cause data races now that dl_task_check_affinity()
+> calls it?
 
-Yes. The child writes to the pipe before it calls pause(). The parent
-can then make it a deadline task while it is still queued. Its bandwidth
-then stays until its 0-lag time, and the next case can see it. In v16,
-sleeper() will wait up to 1s for the child to sleep (state 'S' in
-/proc/<pid>/stat), as deadline_bw_test does.
+Yes, on the two arm64 paths of the limit stated in patch 27. They hold
+neither mutex. In v16, dl_task_admit_cpu() will read the three with
+READ_ONCE(), as the other lockless reads of these fields do.
+kernel/sched is not built with KCSAN, so the marking documents the
+lockless read. The window of patch 27 stays.
 
-> Should test_move() skip rather than fail when set_deadline() is
-> rejected in the housekeeping root domain?
+The comment is wrong on one point. relax_compatible_cpus_allowed_ptr()
+reaches dl_task_check_affinity() under task_rq_lock(), so it also holds
+pi_lock. dl_add_task_root_domain() writes the record under pi_lock, so
+a rebuild cannot write it meanwhile. A rebuild can still change
+dl_bw_gen meanwhile. The conclusion of the comment still holds: read the
+record once. Patch 27 rewrites this comment. In v16, it will say that
+this caller holds pi_lock, and that a rebuild can still change dl_bw_gen
+meanwhile.
 
-Yes. The test checks the room in P, not in the housekeeping root
-domain. That root domain can refuse the task of 400ms. It returns EBUSY
-when it has no room. It returns EPERM when the test runs in a cpuset
-that does not span it. The case then fails where it should skip. In
-v16, the child will exit with its own status on EBUSY or EPERM.
-test_move() will then skip with a message.
+> Can a concurrent CPU hotplug cause __sched_setscheduler() and
+> sched_dl_overflow() to admit a task against different root domains?
 
-> Can pick_cpus() silently truncate /sys/devices/system/cpu/online or
-> /sys/devices/system/cpu/isolated when the sysfs output exceeds 4095
-> bytes?
+Yes. set_cpu_active() changes the active mask with neither mutex held.
+The two calls of dl_task_admit_cpu() can then pick CPUs of two root
+domains. The span check then tests one root domain, and the admission
+counts the task in the other.
 
-Yes, on a large system with a fragmented CPU list. The list is then cut
-without notice. deadline_bw_test reads the online list into 64 KiB and
-checks for a cut. It reads the isolated list into 4 KiB too, with the
-same problem. v16 does not change this. The v16 cover letter will list
-it under Known limits.
+In v16, __sched_setscheduler() will compute the CPU once, and pass it to
+sched_dl_overflow(). Both checks then use the same root domain.
 
-> Should setup failures be reported with ksft_test_result_error() rather
-> than ksft_test_result_fail()?
+> Can dl_task_check_affinity() inspect a stale root domain while a
+> sched-domain rebuild is in progress?
 
-No. These failures are rare: pipe(), fork(), or a write to a cgroup
-file. The other deadline selftests report them as failures too. v16
-keeps it.
+Yes. This is the window that the message of patch 27 states for
+relax_compatible_cpus_allowed_ptr(). It runs the span check in execve()
+with neither mutex, so a rebuild can run meanwhile. A failed check there
+ends in its WARN_ON_ONCE(). The cover letter lists the window under
+Known limits (27). v16 does not change this.
 
 Thanks,
 
