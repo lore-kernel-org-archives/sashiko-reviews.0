@@ -1,71 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797218157;
-	b=v2pZLqVAo3UMXHnT4nKPkSLLvEmwk2m6ivjQIxCwCViU/rVsUQJffVUEujzB0YpJaZTN
-	 Rmr9kbm/jiXeBf34/oD2Rofn2VnCU3zP5ljj2gCNJROMfeCQ5c2YMECCcYU9FUe5zbtW7
-	 v6ywrF92PV3krgC6pCSJooF0zrGwI+dfv6yP2aypuoozhP64k9Eo+giYVNs9J0hkFk7zb
-	 5V9fBebUdPIN5mIseUEwGlma5OOpIP73CZ+X9XCVVHLaVmdRKtGddL7W3iNFlD7QWh2Jq
-	 2AUoLvsah19b82+M+vtRALnreu25KOBDwt+25zocaCi5ZEgpF8bNLtoeZL6hjJJ9wLA==
+	t=1797219478;
+	b=rUGndDXyX71os63Nm8n3kf8qvD/oBEt9/O8hz9wyPYCiOkNccgnnlt40VnoSvhYQBYw2
+	 QnNwyBlnsquyt6CYni68gzARVEJnd5EIWUTD7SNJjaEiP17oc2THVPtQ2Vi6kTrfZ1KHz
+	 yMKYQGbFegqk6RYfTISvy/FlOFWovn6aIx+5b1UPPKYmQUaWNf+4WdqqiMpIy8GnbQUdM
+	 wtv/YqLLOIaixnSpeppCM2FXQuRFvSfBPMxyuLzMBPG9tSTMNPe5oQTnLjX/sntdRBNmF
+	 lOML7QtVF8aJshN51BM6oXPVG8LrdxK/cUErOMG4WAKRc46kRneFnP5AFKmJmZ5eQbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218157;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=fnHW+lswWTOUUnn2GUZXRAjY0HzguDwk4lRmpqiOX10=;
-	b=Gz0elnx8+LiuEti9/qdbcv3paBaUZ9iPyL6OScctDzz5bXvHy+14duA0voNhhPc9wXhl
-	 KOqX1Gptg4BazRHPkGt/zXTI9jW3cLqvxi+1biW9gOpOvApOdcs3doXGrcqKlfSc2b4+n
-	 atz+PdOORwDlQzUFe2isLm7hugPj6wU7RHGfzB0W1PH7esmefEGuIX3sMZQSgNB6MNyOf
-	 kanQqgTTz3KqJ9csk9qKvynN2SYsfBXyfoqeGyCmSQ5+uCr3xTEU//9rHrGFG/b3aUMeW
-	 CBf3TP/8kBeYotIaUtzEunoL3jwjcPDFHY3VYyAyB/HCM8/eVYBd2GW8cxAcIynOdEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797219478;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7ZvnGzp8OCiZ+JLrhqiwnbX8N+2D8k1mAy3cMZG/wPI=;
+	b=NGgd4gaUuPtak7SIAD8qRYJuSyEo5XIw3jyx0QE/ny8rl/6TnCil4G2YWn9G+pKTDiPl
+	 hhCP6kABuMISFQT2RWktYsnfutCTP3u7qNOoZ7EunVYNYv1/gaSL+nhz/BW0UJgvHzb/Z
+	 SUsN3igadx4rHqEN16K29tL7QFH29G6j8NvS+6V0ojAeStbgwBAlaN3f8eXOhCgdEKX+l
+	 GnsCtpzV6H4RDuH0eWqcivcTW8EPqb1jqjy1SyfIjfSXXI8V89ZtAC/3d1Xa8SBMbG4pK
+	 hzFZ+yQ/ZATceEJ/W5F0S81oEgnjBcnXDjFaRZWNho2UMj92ituBmjOusiZRaTTZFQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FAsUBcrk;
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MKYDDUll;
+	arc=none smtp.remote-ip=91.218.175.174
+Received: from mta0.migadu.com (out-174.mta0.migadu.com [91.218.175.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53ACF606A327
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 03:15:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53ACF606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88759606A32C
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 03:37:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88759606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FAsUBcrk
-Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
-	by cmsmtp with ESMTPS
-	id cv5HxtB5Oyb4YcwXdxbdAs; Mon, 14 Dec 2026 03:15:57 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cwXcxUK5IuGcDcwXcxMerk; Mon, 14 Dec 2026 03:15:56 +0000
-X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b1f5f6c
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=Ez5zhwj1nUogmxwm9jkA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=fnHW+lswWTOUUnn2GUZXRAjY0HzguDwk4lRmpqiOX10=; b=FAsUBcrk6wcQ
-	C67nZ1Y9e81Gds3wp/cm8kooe2q78U6WUTx6iAdXgxeoUQpVihWj3a3f0jPbK7hJA6YgiPXflajvV
-	CB8/OXOLzK/w9CPxEQYtE8HIJpjug0eQOTGulo0r7B6JWfFB4mwE1b8jijd2Tos4muGVI2MFkLqPP
-	raY6u7cHHOIUzu3Qd7vqCzYyT29tQDe/QHQekLQOKJqAct7yR8wm4pnZWtv/Lccu8KcnlVaCwl8EX
-	fU663HfnvL9s4S6eEJxjCx5zIDdL/0yxZTFYglY3EuYoUQnM0iotLEhUwVwAfVKcr1r81FfoHoEm9
-	0HITyRgHFyD4JpNX1Yrz2A==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:40902)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcwXb-000000003NK-3POT;
-	Mon, 14 Dec 2026 08:45:55 +0530
-Message-ID: <1fe5866b-4718-4ac5-9626-d853503fb99d@roeck-us.net>
-Date: Sun, 13 Dec 2026 19:15:54 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MKYDDUll
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=nDcKsKNicSsttMpwUNtx5YQyguLo5GWAek/cXIc/EsA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797219475; v=1; x=1797824275;
+ b=MKYDDUllLRaKmke1CaNeqCZsyAA5cCQ9Ne/3yRsVgGA4wP5eFn+Ps4fmujtpc1TsXkSvS2Gh
+ /E2xlMrR69wdBU8oRfhTE0wNgdlBhTIprEY5G+FVgaCaXt1/pEkjoDbmSWBSXT39Dv1tE5mLW2+
+ hcyLAm8YEzQOBDR9HDTqcu9c=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 243fe28b1c0713ab;
+	Mon, 14 Dec 2026 03:37:55 +0000
+X-Mizu-Trace-ID: 243fe28b1c0713ab
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <a0bcb212-514f-4ff2-9d37-031b5083424d@linux.dev>
+Date: Mon, 14 Dec 2026 11:37:49 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,112 +59,123 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] hwmon: (surface_fan) Expose fan1_min when
- minimum-speed command is supported
-To: Emfox Zhou <emfox@debian.org>
-Cc: Maximilian Luz <luzmaximilian@gmail.com>, Ivor Wanders
- <ivor@iwanders.net>, linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
- sashiko-reviews@lists.linux.dev
-References: <20261213163100.1193405-1-emfox@debian.org>
- <sashiko-outbox-266975@kernel.org>
- <fc9999e4-59b4-488f-9990-c3f0a609c10d@roeck-us.net>
- <3970fc1b-8609-46f6-a9e1-8f3e9019f653@roeck-us.net>
- <cdad1b2aca0d534a7cccc23b0934e5aa@debian.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <cdad1b2aca0d534a7cccc23b0934e5aa@debian.org>
+Subject: Re: [PATCH v10 02/14] cpuset: introduce partition_disable()
+To: sashiko-reviews@lists.linux.dev
+Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
+ Waiman Long <longman@redhat.com>, Guopeng Zhang <guopeng.zhang@linux.dev>,
+ "open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)"
+ <cgroups@vger.kernel.org>
+References: <20261212102341.44275-1-ridong.chen@linux.dev>
+ <20261212102341.44275-3-ridong.chen@linux.dev>
+ <sashiko-outbox-265445@kernel.org>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <sashiko-outbox-265445@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcwXb-000000003NK-3POT
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:40902
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 1
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfIe7b5EiNgc+wGlWcCqhd1ozrhg4dkk1FAdQwXK3Ih36SYOG8Cz1rwqeWj2yGB5DzEr9Ty8pLsg6LuPnBh7MacS95sAwGnaKsPh9hww01QBZ/erQl3d3
- du/IbkrpSahqopyDRIOBRefMlDPoCJIXy3MyXbihS5e1jARAWmgHAcclIDPrbglUZg6TD1PKdrrEho0iiY1MVTaULl3MmY0CjpARtzYARhTnLszkQEfr974m
 
-On 12/13/26 18:59, Emfox Zhou wrote:
-> On Sun, Dec 13, 2026 at 06:18:45PM -0800, Guenter Roeck wrote:
->> I didn't look into the code, but does that mean that min_rpm is
->> 0 until it is set by a write into a sysfs attribute ? That would be,
->> at the very least, undesirable. I guess it can't be helped if there
->> is no means to extract it from the EC. If it can't be extracted,
->> I don't think there is a reason to use has_fan_min. Instead, just
->> document that min_rpm can't be retrieved from the EC (or that it is
->> unknown how to do it), and that the limit can and should only be
->> updated if set from userspace. Checking for has_fan_min would be
->> unnecessary / pointless in this case because min_rpm != 0 would imply
->> has_fan_min.
+
+
+On 12/12/2026 6:58 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] cpuset: partition_disable() transiently exposes clobbered
+>    prs_err
+> --
 > 
-> After reading the code again, you are right: min_rpm is only updated
-> after a successful FAN 0x0b write, so it stays zero on devices that do
-> not support the command.  clear_floor and resume only need to check
-> min_rpm; I will drop the has_fan_min checks.  has_fan_min stays only in
-> is_visible().
+> commit 0537f78b26fdb41c928744ffb35a521eeb88d077
+> Author: Ridong Chen <chenridong@xiaomi.com>
 > 
-> I will send a v4 that only updates the documentation to say that the EC
-> cannot read the floor back, and that the cached value is the last value
-> successfully written through the attribute.
+> cpuset: introduce partition_disable()
+> 
+> This commit adds partition_disable() to consolidate the state updates, CPU
+> mask changes, scheduler domain rebuilds, and notifications performed when
+> disabling a local or remote cpuset partition.
+> 
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index 55d797d8977bf..cee437506e5c4 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+>> @@ -1783,6 +1783,71 @@ static void __maybe_unused partition_enable(struct cpuset *cs, struct cpuset *pa
+> [ ... ]
+>> +	spin_lock_irq(&callback_lock);
+>> +	cs->remote_partition = false;
+> [ ... ]
+>> +	partition_state_update(cs, new_prs, prs_err);
+>> +	spin_unlock_irq(&callback_lock);
+>> +	/* Only a valid partition has a sched domain to remove */
+>> +	if (old_prs > 0)
+>> +		cpuset_force_rebuild();
+>> +
+>> +	/* Propagate changes in the parent's effective_cpus down the hierarchy */
+>> +	if (parent_changed) {
+>> +		if (!parent)
+>> +			parent = &top_cpuset;
+>> +		cpuset_update_tasks_cpumask(parent, tmp->new_cpus);
+>> +		update_sibling_cpumasks(parent, cs, tmp);
+>> +		/* The walk from top_cpuset may reach a remote cs and reset prs_err */
+>> +		WRITE_ONCE(cs->prs_err, prs_err);
+>> +	}
+>> +	notify_partition_change(cs, old_prs);
+> 
+> [Severity: Low]
+> Can this transiently expose a clobbered cs->prs_err to concurrent readers of
+> cpuset.cpus.partition?
+> 
+> When a remote partition is disabled with a non-parent error such as
+> PERR_HOTPLUG, partition_state_update() publishes PRS_INVALID_ROOT or
+> PRS_INVALID_ISOLATED before update_sibling_cpumasks() walks from top_cpuset.
+> If a depth-1 ancestor's effective_cpus expands, that walk descends to cs.
+> 
+> In update_cpumasks_hier(), cs->partition_root_state is already non-zero and
+> its parent is not a valid partition root, so it overwrites cs->prs_err with
+> PERR_NOTPART or PERR_INVPARENT.  cpuset_partition_show() reads both fields
+> without cpuset_mutex or callback_lock:
+> 
+> CPU0                                      CPU1
+> partition_disable(cs, new_prs, prs_err)
+>    cs->remote_partition = false
+>    partition_state_update(cs, new_prs, prs_err)
+>    update_sibling_cpumasks(&top_cpuset, ...)
+>      update_cpumasks_hier(ancestor, ...)
+>        WRITE_ONCE(cs->prs_err, PERR_NOTPART)
+>                                            cpuset_partition_show(cs)
+>                                              READ_ONCE(cs->prs_err)
+>                                                <-- wrong error string
+>        cpuset_update_tasks_cpumask(...)
+>    WRITE_ONCE(cs->prs_err, prs_err)
+> 
+> While the sleepable walk runs (and even after notify_partition_change()
+> wakes monitors on any invalidated child partitions mid-walk), concurrent
+> readers of cs's cpuset.cpus.partition observe the invalid state paired with
+> the wrong error reason until WRITE_ONCE(cs->prs_err, prs_err) restores it.
+> 
 
-Also please comment in the code itself.
+This was reported on v8 as well, see my reply there [1].
 
-Thanks,
-Guenter
+This is an existing issue, not introduced by this patch. For a remote
+partition, update_sibling_cpumasks() walks the children of top_cpuset
+to update the siblings. It only skips cs when cs is a direct child of
+top_cpuset, so for a deeper remote partition the walk descends through
+its ancestor and reaches cs, whose remote_partition flag has already
+been cleared. update_cpumasks_hier() then overwrites cs->prs_err with
+PERR_NOTPART or PERR_INVPARENT. The baseline remote_partition_disable()
+does the same walk, and update_prstate() restores prs_err afterwards,
+so the same window exists there.
+
+The final value is correct, and only the error reason shown in the
+window may be stale. I don't see a clean way to avoid it in this
+series, as update_cpumasks_hier() does not know which cpuset started
+the disablement.
+
+In a follow-up series, which will be sent after this series is merged,
+I plan to stop using update_sibling_cpumasks() to update sibling
+partitions. The walk will then no longer reach cs, and this issue
+will go away.
+
+[1] 
+https://lore.kernel.org/cgroups/20261208112928.753766-1-ridong.chen@linux.dev/T/#ma3c28bab394fd73c106525c5bf69dd1761e88d66
+
+-- 
+Best regards
+Ridong
 
