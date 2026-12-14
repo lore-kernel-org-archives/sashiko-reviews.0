@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259129;
-	b=ib/Njw2YMdilL/iJH/1c5hYayB6MRoj+mRdNKKxZKPRi0R49t7GH/6SksaJ3tJ/1ZksH
-	 8WgskmGgqYuovUtwtbcazGo4iIarC2ZEiQ87l6AB3owevkkaNITaHhP+BnpzTaeFFXUea
-	 uluyq4MJQAWMIxBTeXBlQLA08C7qUiDqbO1Nyga1NNe/KMfS5JW797c5t8tmYFVTIIZjF
-	 +vXfPds2zP97Sg0yTlZsry28IsiBKHpwDvw6rOYoLBWRDq5RSOEfmJrWl+mmg4aQ8k+aW
-	 Qk5tB6sLkTvxXXSGEiL8ZV8rpCDkWOsQ3YzODiLbiFSucAlQb5fHxxrtFhq7UXdzxGg==
+	t=1797259126;
+	b=VJ1Hy0nQUkofhpyGZExGE3U8tti4KZG5xeK2Xgh7WjBAnMWjEjbxLSIy0mMIdMlvPyTv
+	 6pDK02P0dAz8NwoSIH3OF/pa44E1eiVZLXK6DPWS4Z4lOdPQc1qThOrViDSMMmKk3rW/r
+	 n/yATP0O5k4sNGDDllDknrbXsp35bKuB+QKSkwzWn2mI5+bkOJ5gncq9TC9Ub9RAK5VwO
+	 86zXsGMyfqusprQFKdx9Mfv4erIVronJIehKQz59zhXP1+JRYHAp2suRNbqG2ZciJGjAi
+	 lfiJlI8zX9+6eHVlxedpvcUniQlsVpKZH2W7cxbk/ALNLhZ7ROgs6WVDoUqcFoQV1Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259126;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PWiNnPckB5sfsu7GGwCemZhVGSgxP/iy0Kxv7f0BRqw=;
-	b=bwXh0s4GRvlpSuw+scFYuoBlaFLavQi6HCoAxLyB5/GXqHPiF4JhBIHvVqzxFYLVtxSo
-	 SQejPuUP9OksI9ogJbvLXYVQ8/Mm9F3Dz9XdysSHGfSEhIlj7w76iHAkmFNPvhWXBhRY2
-	 n51TI/k/iTaFubOvEgAa46eK91qmtAaMkRqqHt+Xsz+wkYrKCtMwg04LufjxY498Oc9Ok
-	 H83PYubRSIjRs4vF9jxevoPBSHIzSpvIolg1s/QFkcTsUdUUOZqT+OiFJrsSdSeLa7JZp
-	 bfIbvPnCzM/e9dU98erK5OoXLcsQA4fMMEwGcntMCVg6KRFkh3+JLt85b1jGLFby4hQ==
+	bh=BQtLe1DFdEmbpw5z2hopUpFlU235Mdo09WyZJ2+JhCc=;
+	b=FmsroR8f2HRESD0kEPE9If8duyb1RMPrO8MfoWYXpTNvchUKtSzss09a8m44KwBeH7W4
+	 Wt4UscdDhTVt0yCLW36tyYQR8qd/gAAeGx3adchPwEG9qQZvxCvaoi+CVG6oSanLzwnWk
+	 bSOoRwS38wNG1iwttJU+NrMnnu7NafUhz1jhDiNEzxc9TsYByHBYIyO59q6OmDS0VAEdO
+	 wxnX8kQGj6+YO0208x3HnKGH5cx806eEp7QI7+qxaTeNzM6yKhPtBHS1uFwQA9g2uMaQP
+	 XBArYHc7nbcF+qsMVNi/Yc1+tifnF55AG13xF5MtTnaUCYrMXJ/Xqba/4WzKlfyEnnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="h/k55KBd";
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=VyvACkVC;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB38360A261A;
-	Mon, 14 Dec 2026 14:38:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB38360A261A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF93606A32F;
+	Mon, 14 Dec 2026 14:38:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FF93606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=h/k55KBd
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=VyvACkVC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797259121;
-	bh=PWiNnPckB5sfsu7GGwCemZhVGSgxP/iy0Kxv7f0BRqw=;
+	s=smtpout1; t=1797259119;
+	bh=BQtLe1DFdEmbpw5z2hopUpFlU235Mdo09WyZJ2+JhCc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=h/k55KBdhzWVlQ4uZ1U2Elh0yYq1EY93+dXURKnAPnVcCAhE8GKeh4s01dSiKGiuA
-	 S1nRwrFRyVaQpzsrnO7ypn+reaSS48XNEIOEe6WbxlX5p1TOmNArZzefGO3eyd6+nK
-	 UPUwe4HA3nY92mvTvmr3NXBkI1e01Y9HFfa4J0fp2NE10Vz3lMAQPYnSlCjCNH5ja1
-	 1J0Bx57AWjRKbG2R/kV+ASTczScQGFsXMoh6ykW2S+UsTXUhjUVQpsyyqEPIskNBBj
-	 g98S6OUCecj8qRJcLSaOLiRQs823MKrdMTUbHKDcmyQza9DzKrloHd1+x2DQnomTj+
-	 73RcrL49abaiQ==
+	b=VyvACkVClIa1sD9xiGCuLD5mbW92kCHxJmWtEURh/dpKph3cl7qnHneIn0PY7sxV2
+	 uFKrShiywyje7AkwUCgPDod+U7OB8lrrzD5d9IhrcnRHHB2+pviTowWLCHP0Z8awbL
+	 UCV6YNODlr1xeIdhE627szx623+P9EmKH1Y86gbMlneQPKwsDsHizsj4l/T85ZrNKj
+	 A+bHdwai4ChowXl9qTRMn4K/NTLjHz3pUOM8nI0fkZ+0vdD/O8f01kZC+OiKejB6CT
+	 XqljV3SjGef9KY/YLcudpkbgBvzeyhMpoyTXjH+P8fzMKw+GP9zMiODxgLiSIcTg+4
+	 /p98zkDBPtHBA==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qP2rPjzgND;
-	Mon, 14 Dec 2026 09:38:41 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qM0P5MzfvM;
+	Mon, 14 Dec 2026 09:38:39 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v15 39/58] selftests/sched: Test the root domain of a task in deadline_bw_test
-Date: Mon, 14 Dec 2026 09:38:25 -0500
-Message-ID: <20261214143837.763930-24-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v15 09/58] sched/deadline: Keep the deadline of a departed constrained task
+Date: Mon, 14 Dec 2026 09:38:05 -0500
+Message-ID: <20261214143837.763930-4-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-264199@kernel.org>
-References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <83d38f03e3187414b938c8270f799ac72033abae.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264199@kernel.org>
+In-Reply-To: <sashiko-outbox-264127@kernel.org>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <40800c1040dfb412548a7c01675bbde1c113e346.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264127@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -71,62 +71,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Does this turn a probe() error into KSFT_SKIP?
+> Can inactive_task_timer() preserve a next-period deadline that
+> dl_task_timer() already replenished?
 
-Yes. In v16, hotplug_server_refused() will fail when probe() returns an
-error, before it checks for room.
+Yes, by reading. With an overrun, the 0-lag time comes after the next
+period. So dl_task_timer() refills the departed task first, with the
+deadline of the next period. The release then keeps that deadline, and
+sets the runtime to 0. A return in that period waits for the one after.
+Only the task itself loses runtime.
 
-> Can fallback_case() reuse cs_setup(), cs_make(), and cs_cleanup()
-> instead of open-coding the same cpuset setup and teardown for
-> deadline_bw_b, deadline_bw_b/c, and deadline_bw_q?
+v16 does not change this. The v16 cover letter will list it under Known
+limits, as a limit of patch 9.
 
-It could, with those helpers moved above it. This is a cleanup: what the
-case checks stays the same. v16 keeps it.
+> Does checking !p->dl.dl_runtime miss a PI-boosted constrained task
+> that still has its own static parameters, letting dl_release_params()
+> preserve the donor's deadline?
 
-> Is 90% runtime too tight for SP_ISO_WAKING when only two isolated CPUs
-> are present?
+Yes, the release keeps the deadline that the boost left. The test of
+dl_runtime is for a task boosted into the class, with no parameters of
+its own. This task has its own parameters. A deadline task deboosted
+inside the class also keeps the deadline of the boost. dl_next_period()
+then uses the task's own dl_period, not the period of the donor.
 
-Yes. With the default limits, one CPU holds the 90% task with almost no
-room to spare. Three setups leave less room: a lower
-sched_rt_runtime_us, a larger fair server, and CPUs of different
-capacity. There, the offline of the second isolated CPU is refused with
-EBUSY. The case then fails on a correct kernel. v16 does not change
-this. The v16 cover letter will list it under Known limits: the test
-assumes the default limits.
+v16 keeps it.
 
-> Does this pattern suppress the diagnostic message whenever a partition
-> becomes invalid?
+> Can keeping a future dl_se->deadline with dl_deadline == 0 break PI
+> boosting in update_dl_entity() when a departed task is boosted while
+> asleep?
 
-Yes. partition_has() finds "isolated" in "isolated invalid (...)", so an
-invalid partition prints no reason. The results stay right: the second
-call finds "invalid". Only the message is lost. In v16, partition_has()
-will match "root", "isolated" or "member" only when the file holds that
-word alone. The helper comes with patch 29.
+Yes. This is known. The cover letter asks Juri about it, in the
+questions on patch 9. A boost while the task sleeps leaves the kept
+deadline in place. The task can then wake up with it. v16 does not
+change this.
 
-> Will this return KSFT_SKIP without printing a reason if the isolated
-> CPU list overflows iso[]?
+> Does keeping dl_se->deadline indefinitely without expiring the old
+> period cause dl_check_constrained_dl() to spuriously throttle a task
+> that re-enters with a longer period?
 
-Yes. These paths skip without a message. They need a very long isolated
-CPU list, a cut path name, or a failed read of total_bw. In v16, each
-of them will print a reason.
+Yes. The kept deadline and the kept start of the period do not age. A
+return with a longer dl_period can then land in a constrained gap that
+does not exist. dl_check_constrained_dl() throttles the task until the
+kept start plus the new dl_period. Only the task itself waits.
 
-> Does gives_back_case() omit the live total_bw check after waking the
-> task?
+v16 does not change the code. In v16, the message of this patch will
+state it as a limit.
 
-Yes. The comment promises the check, and the code did not do it. In v16,
-gives_back_case() will read the totals after the move into B, and check
-them after the wakeup.
+> Can the kept dl_se->deadline pin unused bandwidth in dl_b->total_bw
+> when a sleeping task re-enters SCHED_DEADLINE and leaves without ever
+> running?
 
-The two smaller points are real. They change only the messages:
-- In v16, child_up() will get the name of the case.
-- cs_make() returns -1 and prints its own error. In v16,
-  gives_back_case() and partition_root_swap_gives_back_refused() will
-  not print a second one after it.
+Yes, until the next period of the kept deadline, and no longer. The task
+came back and was admitted. Its runtime is 0 in that period. For the
+0-lag rule, this is a task that used all its runtime: it holds its
+bandwidth until its next period. If that period has started,
+dl_time_to_zerolag() returns -1, and the release is at once.
 
-> Is is_isol() duplicating in_cpu_list(isolated, cpu), which is already
-> used in other cases?
-
-Yes, it gives the same answer. This is a cleanup only. v16 keeps it.
+v16 keeps it.
 
 Thanks,
 
