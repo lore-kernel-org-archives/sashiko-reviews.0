@@ -1,79 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234000;
-	b=0mmjFU/lDH6jHAroaUi61PQ99iubMewAD+y89xNdgHOnrOsdVXJMpyQuDS2Ny1EptDPE
-	 fFaInongH2u70IbFgAeMI5bMLelpooq/BgDD5pMRCcvQYiid5hrmhtZJl0qiplJGzLw+9
-	 XZtvPVKooiM6hFJkKbcyxhBAqDlfQM8J4B+o+/aypwywAgjoh9aIDBp+TW3HMoX/PofQj
-	 8nXSNn9GOxK0WMFO+tqD7HZGfqm8ukGDzoGlDvD8bne12l319t5CrbDj4zwWSSCLA5vot
-	 jNixCAQcmm6YUNA+dgcJhythdafO+XzZDmFPCYs0fe0eNISsFNYPzxYi8gX9POS25gQ==
+	t=1797234483;
+	b=1FjaQzcy0gm60VlOgTGjnr+LsRM6//Gw3VHkdBTFq+IRg85/Jh+ZfUZ5l8j273h6Z1cH
+	 QnjKtf7WicJeXCtpNT4v+bCCrHxGWn3hWjbSZB7OTU+2ckYzVKRP1QtjFwqy4k6spzVXj
+	 V+VG2UERTOeEwGDjRlD2t5sfIU3LfvebdehPyMq9rzeTnItZrB6Ju/jb8sfQGdK2TeeaF
+	 lsrKEwQHwqA0v1YfLr8VGEMqQ5szSuY+5wfn42iR6IhXiFD5FRYjU1s9zbVDWc4gwUfFm
+	 fiC/qiGzmO6/e365WFwbjpV40v6oLwV1jJjYbMlKHQL9kb3imD6PUZYYZqQ0pt/O8MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234000;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=MqIhkBIUZlfrHe4v7XdrxU0pOrS3oIEs68W+PrjNlZc=;
-	b=Mvn8gYQ13YltTw2cgJd5aGIO8qUXSEmJqkfsCZ1uvcCOdtrzZ5omXSUAACHLLrddVrAy
-	 IQ5mivuKPwn5pXkpd8EkGEp8jKnrV5dHhsFzQ9jYWm/uPZ04WKMd+uNRMPuqj3prPgJN+
-	 8BdzXvtALXifFTzwt4ip4Aumq2dIQ9TugXQx07D/IkggredwLAyNfn+e95l7hsVRE2eTN
-	 hgNBzPzG4PM7N5O1uj1VAENSu8dkv4bEPRvMLKcrzRvRg4ru4og5QZsYgTTqLjJcNrrPE
-	 D2BXAfAneMq85xeaEffni9gQLB3duu5J/J3x1bOrvxezmMIhOQKs5hEGcJUzubmGGfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797234483;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=Aq9bXm+A93OnMNDNzp7nDiCOUho1whz1xy/3ZHaitrY=;
+	b=xdKs8Wc6HQzOjp7X5G0x1XOF662UJTSAj230Mt1z2oMLeIeTRT4IsM8Z6e7ylL+5ww2A
+	 TpnOk2Lww5SZXXqwncDOyxu8O4UIpEbKX7sYuEppbmcni91IgYSenKVjxd5R5OLMZcKoj
+	 UktnVZtohTVIAiJ7cc3ogQowMInlWv2o+WWY34ybf38s0Y7fOiLzmRti0IJ/K0dwypi9f
+	 lmbM2XSNhpC+zC/67Rz8+bkWCHCCLX+e74o/IoPZHVoxGYZPNfzA0VtcLU2L7PkWqnPAO
+	 ioR1BzyzW5li5Z7EQOoWTSQATMO0l/7LzMjTv2VqsIAWDaBj3qhUPo7aPl8YuoL+QMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="xp/YUDMX";
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lst.de;
+	spf=pass smtp.mailfrom=lst.de;
+	arc=none smtp.remote-ip=213.95.11.211
+Received: from verein.lst.de (verein.lst.de [213.95.11.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B931F606A327;
-	Mon, 14 Dec 2026 07:39:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B931F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bombadil.srs.infradead.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xp/YUDMX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=MqIhkBIUZlfrHe4v7XdrxU0pOrS3oIEs68W+PrjNlZc=; b=xp/YUDMX+yMznt+CkRfRvlpBjQ
-	2bIztKTWIE87bPMfWp/iaGNb+AJceK9b+GHI0npiZjpf1iGESzJrEdFj+AVdMlTkapyfrFJ3qWF+T
-	Hssr5IAFtveKhQXuGBALgP8opIVK0xG6bwLwS7WbDDPo6rTYz/xx9CCgRC5cdVC2FuN+RVyl95aNO
-	8kN1JDBNCdFSAhkvRUV8iakM7YwNIiOBuHbzwOBVpqkO7zQpssPmA5J3VBWz8QH8hLj744HRSap22
-	pFveAsd4MixwuzN2thw7JUdLFsUhk4G43wuMJ8nIutwXWCj9oRnCb5aLhx3+oVwTkzxe3XW0nEWQy
-	+CXfJPhg==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd0f8-00000006Whq-3Z4f;
-	Mon, 14 Dec 2026 07:39:58 +0000
-Date: Sun, 13 Dec 2026 23:39:58 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Christopher Lusk <clusk@northecho.dev>
-Cc: sashiko-reviews@lists.linux.dev, Christian Brauner <brauner@kernel.org>,
-	Theodore Ts'o <tytso@mit.edu>, Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino <cem@kernel.org>,
-	Andreas Gruenbacher <agruenba@redhat.com>,
-	Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>,
-	Zhan Xusheng <zhanxusheng1024@gmail.com>,
-	linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org,
-	linux-mm@kvack.org, gfs2@lists.linux.dev, ntfs@lists.linux.dev,
-	exfat@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	ntfs3@lists.linux.dev
-Subject: Re: [PATCH RFC v4 3/3] iomap: don't stop zeroing for a fatal signal
-Message-ID: <ax-dTsRJog1QOGzu@infradead.org>
-References: <20261212-b4-ext4-eintr-v4-0-08bf52277046@northecho.dev>
- <20261212-b4-ext4-eintr-v4-3-08bf52277046@northecho.dev>
- <sashiko-outbox-266837@kernel.org>
- <CALgo1C8bp-fQrjqdJ-WUecztyA7T86N_+cuWwji1AdmzBeT3gw@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD68B606A31D;
+	Mon, 14 Dec 2026 07:48:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD68B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
+Received: by verein.lst.de (Postfix, from userid 2407)
+	id C320668BEB; Mon, 14 Dec 2026 08:47:59 +0100 (CET)
+Date: Mon, 14 Dec 2026 08:47:59 +0100
+From: Christoph Hellwig <hch@lst.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Andrey Albershteyn <aalbersh@kernel.org>,
+	linux-ext4 <linux-ext4@vger.kernel.org>,
+	Eric Biggers <ebiggers@kernel.org>, Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>,
+	fsverity <fsverity@lists.linux.dev>,
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
+	dsterba@suse.cz, tytso@mit.edu
+Subject: Re: [PATCH v22 12/26] xfs: introduce fsverity on-disk changes
+Message-ID: <20261214074759.GE8589@lst.de>
+References: <20261211233232.76047-1-aalbersh@kernel.org> <20261211233232.76047-13-aalbersh@kernel.org> <sashiko-outbox-264764@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -85,11 +54,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CALgo1C8bp-fQrjqdJ-WUecztyA7T86N_+cuWwji1AdmzBeT3gw@mail.gmail.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+In-Reply-To: <sashiko-outbox-264764@kernel.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
 
-On Sun, Dec 13, 2026 at 10:25:17AM -0500, Christopher Lusk wrote:
-> Carlos, Christoph: do you want that zeroing to stay killable?
+On Sat, Dec 12, 2026 at 12:14:51AM +0000, sashiko-bot@kernel.org wrote:
+> > + * fs-verity stores the Merkle tree and descriptor in the data fork past EOF,
+> > + * so reserve half of the signed 64-bit file offset space for them.
+> > + */
+> > +#define XFS_FSVERITY_MAX_DI_SIZE	(LLONG_MAX >> 1)
+> 
+> [Severity: Low]
+> Should XFS_FSVERITY_LARGEST_FILE_FSB() be defined in xfs_format.h when it
+> depends on MAX_LFS_FILESIZE?
+> 
+> fs/xfs/libxfs/xfs_format.h is a shared libxfs on-disk format header synced
+> with xfsprogs, and nothing else in libxfs uses MAX_LFS_FILESIZE.  Because
+> MAX_LFS_FILESIZE is a Linux VFS macro dependent on word size and PAGE_SHIFT,
+> it also diverges from XFS_FSVERITY_MAX_DI_SIZE on 32-bit architectures.
+> 
+> Moving XFS_FSVERITY_LARGEST_FILE_FSB() to a kernel-only header, or defining
+> it in terms of on-disk constants such as XFS_FSVERITY_MAX_DI_SIZE, would
+> avoid pulling a kernel VFS macro into libxfs.
 
-I'd rather not have it killable at least for now.
+Yes, I think we want a xfs-controller constant here, and have a
+static_assert it fits into the VFS constraints.
 
