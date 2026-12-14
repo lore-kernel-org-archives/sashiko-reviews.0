@@ -1,84 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797274270;
-	b=2W5PF8LoU8u/fpMhFqtrvlHpnKx3V7m2WAGpKsWDvGb4JFqQar8GessBUdfU9UgCOJe6
-	 BscDRCVbgS3RnBMBOZEmG0F7m2YqjZ27JV9Tds0YK3KkxkfDIeIqesjyaciC0YpQ9ylq0
-	 +OEqUJaj3NUFoQgQXVE7p2Y/JsH0HmwktP1rGCyXhrMbKbu2C/PulqQOBur5aQskx/1Da
-	 TQU5hT5OxNuiBiXBaq19Mr3KItPp1zLxr0IA0zp5yTWPM4kYIVIPxK/xmaX2qLTyRdTLU
-	 a8h4A8vgg6pNLsqqMk+gAkElUyqTTax4zVBmI9KgJF4dX2L22j4Ci9VULgF2qVy26fw==
+	t=1797275092;
+	b=EZhSybCLm/PZMJPO/gIy4HJR31u77QifLeqlRd2giM9Enk19eQFkccKVEyOjQpnLD3GC
+	 4tetP58sZLTyC/js3SuO+V/iggTkvIPAQfk2GTctLWIlGpFmHxPlwl07DkP4RdRJhqxps
+	 KVrs8pbJsyZnk18Iru+rN1n7FaePgvC6o8vz6ciizELfFNJMYxm5Rb4BD197iZl2tvls4
+	 Ncsf1R1qAyE9KzBSjJAuC14ZAaTH/zhWDJyXiqeeVArEs9MrV3dq54ZeqyD1dyPMNTjxk
+	 Oo/Y69atwXiNka7B6bQiGY0IGr4WQrKAy5dVY6KeXnkxYF+4jPfBT50MurMn7bE5kuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797274270;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=5Mg/5WofBIGT2WF2SZqSRFolmbXULBb6gh6VfJZKoDs=;
-	b=Wo9kVucc0yM1kPOm5hFCMtpQtSAuGIqgsEJvMmGguj89Yoaq7MsEEUogfqc8Ef02cjOE
-	 BMLRa28b9dReay72czMb4eKFsPDDmD1rYhfIIeGDkggezIH98uecwicAW3X0yrgXu5e41
-	 lTYHNcAQesSMDChxLp+KIXKM2LrA9wjDF6I6pF3LvqZkJ1yqtaP+JfHUypNs+sTsJ7Hg/
-	 gRbrb31YYWaECTXoNQXVY2aHV7Thrar2HeJJNYjXcfL9f31+ksHVFA50jEukhB4i/IUwG
-	 bAFXxlQtdczLrlxQMkgd/c078uPqqtgcrx0x9Ogg+hQUMqnvTg9lPi2H4+OvW/XmvZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275092;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zjWkeu5EvvlaTctRjHNVYiHsUz1TYCtAYyeK/M4ok2Y=;
+	b=5m/dbXpYcA0uAkuWMeu9oiWITa12/BsxnyyAg20wC9xKNsMsnQ/ZO0cPRR4aRKIxcXio
+	 +HueZTMIPx5DTCDgge/Hk+/Ph8rnwEQgjEL+844q0wGtTkdpfueDequ5AsYzYAtvrcwXG
+	 0bszsOY1+TDPGgQPDqnRXU3IcVDyN4ycChxuJEHbi+oKeA3buWJgWn+dx5zurs3i7Bgvq
+	 yspRpJguscFW0k/+o+heOACIYRhcmhGp9ctnDR2eQBwc50zyyS4k9TqTPfXq4RkBf5/+a
+	 Obt7MrTjdQcxiVAY+2p5MlRe1y+W86Z0t90Fj6xkzaBnWDX6ekwNwEF8is7FDRh+kOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=MLIkp+7f;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zwBowv4T;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fl9gnpQF;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03FA7606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 18:51:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03FA7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 792E8606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 19:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 792E8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=MLIkp+7f;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=zwBowv4T
-From: Nam Cao <namcao@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797274267;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fl9gnpQF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797275090;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=5Mg/5WofBIGT2WF2SZqSRFolmbXULBb6gh6VfJZKoDs=;
-	b=MLIkp+7fyQCq9GGFo+JR2jnibOUojxZSKxLZGzkAC1aFNNm6PsF52fAwMI9GydLNZEAzEa
-	iF1A4VbvFKUqXGR0KHFOrW09bgNT5vkv/ZnxbNwwprPkgTeIyh53A29rX4vsA2GpdGUcKt
-	wrRwevekl/aTm3XkYG4nhSDOYHfpyvBYxdr/VN49r2pWpH8Ghf8BdogqdCuOa0N2zs+1qf
-	4RUxR/u5TpSBqqpRHLtagBJmGKlJGz326HUyUp3biISyTsI+SUSciNYVApPLfl1vrmlOaF
-	3M+ho6u2Rjv3dtD1Ah3yBdioCvB+GNX5vZOu/FTPGLBzQ/DZ2yLlt42dkfIUVQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797274267;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5Mg/5WofBIGT2WF2SZqSRFolmbXULBb6gh6VfJZKoDs=;
-	b=zwBowv4TYxcF3y2qrv6SlDtj0CiV+GQy5LT57duE6Vapo58JCxTF8Gv8YNtY4P9CKF/B2/
-	Efyl4AX4pmgSTKAA==
-To: sashiko-reviews@lists.linux.dev, Steven Rostedt <rostedt@goodmis.org>,
- Masami
- Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Peter
- Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Arnaldo
- Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
- Mark
- Rutland <mark.rutland@arm.com>, Alexander Shishkin
- <alexander.shishkin@linux.intel.com>, Jiri
- Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, James
- Clark <james.clark@linaro.org>, linux-perf-users@vger.kernel.org, David
- Hildenbrand <david@kernel.org>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil
- Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Andrew
- Morton <akpm@linux-foundation.org>, linux-mm@kvack.org
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon
- <will@kernel.org>, Justinien
- Bouron <jbouron@amazon.com>, Balbir Singh <balbirs@nvidia.com>
-Subject: Re: [PATCH v2 4/4] mm: Generalize page fault trace points
-In-Reply-To: <sashiko-outbox-263691@kernel.org>
-References: <cover.1796911662.git.namcao@linutronix.de>
- <3b14a1e19d418ecbb9ffe01c45f7b638bf374727.1796911662.git.namcao@linutronix.de>
- <sashiko-outbox-263691@kernel.org>
-Date: Mon, 14 Dec 2026 19:51:05 +0100
-Message-ID: <87ld5rvgpy.fsf@yellow.woof>
+	bh=zjWkeu5EvvlaTctRjHNVYiHsUz1TYCtAYyeK/M4ok2Y=;
+	b=fl9gnpQFZhnwxlnAp9UDZRjluOtR5kFj/IRTLUtdn6jqrj+TH1EkMszm3U37bd9Yc+ZF70
+	HPtYrIN1gIMrbORJE2dwElpTW0CuD4jw9bKQw18CsXXm7xhvPb+XECFNzH2HDUSNNfYrEQ
+	YilrCfcDdkoU9ttSsBGDB0xxtoDgd7w=
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com
+ [74.125.82.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-321-Q5XliRHWOquSBNjda1Sv8A-1; Mon, 14 Dec 2026 19:04:48 +0000
+X-MC-Unique: Q5XliRHWOquSBNjda1Sv8A-1
+X-Mimecast-MFC-AGG-ID: Q5XliRHWOquSBNjda1Sv8A_1797275087
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386a65fca25so5305646eec.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 11:04:47 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797275087; x=1797879887;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zjWkeu5EvvlaTctRjHNVYiHsUz1TYCtAYyeK/M4ok2Y=;
+        b=WhWpt5iNq2cJot/2H47edhC7yDQqkCmj0/CY0jFXyu436WjeCrR5Vg8+YstyoOEsq2
+         lcyvXIaZg9Wm/ePUoxjs8c/6WM/Vg9zky47+pF/p9vtjIy8/g9XzMbsn//i5DN9mqRWl
+         Vi+dWTm/lRQRnKT+BXNJYjWE+Sp7D/noOLdhpCVE82i0lq3t/jELl2ZUTEg+mD8pNF75
+         uVhtseXdTh1fec3RpGAWK68nsmqRLAiAfm68fCr26L4ivDq4QQvRt/Y7EcrTcd7Ns8My
+         W04IVoLBd+u6855c5YMtxT/81uJAlCSmTV6MpZvrLbHdI8Xk9ay5sIPBl1+L6xZvVTK/
+         sMLw==
+X-Forwarded-Encrypted: i=1; AL+hErGujq1NTrBmBGvmxOxnsEJdFaEMGUPINabEz4vsyRDFovMtr37+QRX1p4uYBwZ4M63GSOKHJqVMXz7hLqyqSvA=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+rZJ4MpVVsUQV28jQbmKA8XhA3Sd2tQNFpHf9NlUlowfaMnzlQ
+	CaN2aUOhzYUzgrnHr9mCLs3pjSmmxmCtHYPOLW+l7Cu7K1CLDCc2BKAj5Zrm83JuMoqagB3ivVd
+	6dOFfu616C4ED7tje2NHVdJTVbhAS2ivHKW+K9Ij8+V3RKBIt3xvhQZL1ye3yPtuUlGNbtQ==
+X-Gm-Gg: AZFdTZc2PZGYGAkwKOaOG/0+QwBpbVLPPGurp4rNNTyjqYNO7kXTeWS2gWzM3qrTFgE
+	pczw6E+uj16rZVLQ8GiZm9NqsuBJNRFBXUUevieDwvHu+B24gfmpTTRc/inQjy3NhSrHLjXZun9
+	3So5IfQ58A3fQg23EnIHGoWfLPsCcs1awi5lxazoBoLReJIrIhUmWvN7MuXWI4NfW5DcFjoQtgu
+	FWmMhII9g2qZkLnIh3QI5IVTUVOtI559nL5J7QC8Z+n3RbHpfQfaBqOfbuB13g9p+b/ZEgIbrt1
+	sjTQwtL9kiEW6jIeXFh+vN/pIjyADngutvtV+I1RlyQk1UXyBCDnFh/T/Wf2Sm762Y8Jfrr0qOn
+	5ONtXI8B3kAUbD2gwVeCXQd1zzZtnupSFBCLhKiKPId0Ygf1S7r72A5acqrLmdDKW4+gI4dQfT6
+	v+HC6cAU80A47esh7hmEKOG6ITWUM1huTO7TzT9Z6tpRsCRHtfXREr5k/oUAJsM6qS6lh4AZk4q
+	RqmnXdb7w==
+X-Received: by 2002:a05:7300:6da8:b0:386:b26b:d67a with SMTP id 5a478bee46e88-389fc90ad5dmr7520038eec.12.1797275086485;
+        Mon, 14 Dec 2026 11:04:46 -0800 (PST)
+X-Received: by 2002:a05:7300:6da8:b0:386:b26b:d67a with SMTP id 5a478bee46e88-389fc90ad5dmr7520008eec.12.1797275085742;
+        Mon, 14 Dec 2026 11:04:45 -0800 (PST)
+Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d76efsm30280495eec.17.2026.12.14.11.04.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 11:04:45 -0800 (PST)
+Message-ID: <691caaea93878178f90805465a34c10e5f0d9538.camel@redhat.com>
+Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when
+ integrated graphics is enabled
+From: Laurence Oberman <loberman@redhat.com>
+To: =?UTF-8?Q?=C5=81ukasz?= Sobala <lsobala1@gmail.com>, Tobias Laas
+	 <tobias.laas@posteo.de>, Baolu Lu <baolu.lu@linux.dev>
+Cc: linux-block@vger.kernel.org, linux-ide@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	sashiko-reviews@lists.linux.dev, Johnathan Chan
+ <johnathanc@novasilicon.dev>,  =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?=	
+ <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, Bart
+ Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason
+ Gunthorpe <jgg@ziepe.ca>,  Joerg Roedel <joro@8bytes.org>, Damien Le Moal
+ <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, David Woodhouse
+ <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel
+ <cassel@kernel.org>,  Aigeus <info@aigeus.net>, regressions@lists.linux.dev
+Date: Mon, 14 Dec 2026 14:04:41 -0500
+In-Reply-To: <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com>
+References: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+	 <20261211230317.809355-1-lsobala1@gmail.com>
+	 <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com>
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -88,80 +119,87 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: i0n0P-XSYTPkCT5jBceRYpqFb-8Fr4BFvRbebvZayPw_1797275087
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-sashiko-bot@kernel.org writes:
-> Does moving these tracepoints into mm_account_fault() drop kernel-space
-> page faults and delay tracepoint emission until fault completion?
->
-> handle_mm_fault() only runs for user-space VMAs in current->mm.  On x86,
-> kmmio_fault() and do_kern_addr_fault() (including vmalloc_fault(),
-> spurious_kernel_fault(), and kfence_handle_page_fault()) never reach
-> mm_account_fault(), and RISC-V vmalloc_fault() is similarly skipped.
->
-> As a result, page_fault_kernel no longer traces kernel-space faults,
-> only successful kernel uaccess to user VMAs.  Valid x86-64
-> emulate_vsyscall_pf() user faults, atomic-context faults, VM_FAULT_ERROR
-> returns, and signal-aborted VM_FAULT_RETRY faults are also dropped.
->
-> Because mm_account_fault() runs at handle_mm_fault() exit, nested events
-> caused by resolving the fault (allocation, I/O, sched_switch) are
-> recorded before the fault event itself.  This also leaves blind spots in
-> the RV rtapp/pagefault monitor and lets blocking faults sleep first.
+On Mon, 2026-12-14 at 19:20 +0100, =C5=81ukasz Sobala wrote:
+> Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell
+> when
+> integrated graphics is enabled
+>=20
+> Hi Tobias, Baolu,
+>=20
+> (This refers to Baolu's suggestion:
+> https://lore.kernel.org/all/c42933be-35b5-4621-9981-a32dcb544230@linux.in=
+tel.com/
+> )
+>=20
+> Since the early return is being reworked for v5, one more case could
+> go into it. Some Haswell CPUs have integrated graphics but VT-d fused
+> off (e.g. i7-4700MQ). There the quirk has no effect, but as far as I
+> can
+> tell it would still log "Disabling IOMMU superpages". The same goes
+> for intel_iommu=3Doff.
+>=20
+> iommu_detected is set before PCI enumeration, and only if there is a
+> DMAR table and remapping is enabled, so this might do:
+>=20
+> if (!iommu_detected || !intel_iommu_superpage)
+> return;
+>=20
+> This is from reading the code (with help from an AI assistant,
+> Claude); I haven't tested it on such a machine yet (but I can).
+> It is only cosmetic, so feel free to skip it.
+>=20
+> Best,
+> =C5=81ukasz
+>=20
+> On Sat, 12 Dec 2026 at 00:03, =C5=81ukasz Sobala <lsobala1@gmail.com>
+> wrote:
+> >=20
+> > On Thu, 10 Dec 2026 08:00:14 +0000, Tobias Laas wrote:
+> > > Since booting with intel_iommu=3Don,sp_off avoids the problem,
+> > > disable
+> > > superpages early during boot with a PCI class fixup when a
+> > > Haswell
+> > > integrated graphics device is present
+> >=20
+> > Tested on a Lenovo G50-80 (Core i3-4030U, Haswell-ULT GT2
+> > 8086:0a16,
+> > Intel 8 Series AHCI 8086:9c03, Crucial MX500 SSD) with v7.4-rc6
+> > plus
+> > this patch, booted without sp_off. This is the AHCI case I reported
+> > in
+> > https://lore.kernel.org/all/CAMmVqTEg=3DiT5-MqKZpr3iKepk3RZH2qAUQJjB6ih=
+buFLbxAJBQ@mail.gmail.com/
+> >=20
+> > The quirk triggers ("pci 0000:00:02.0: DMAR: Disabling IOMMU
+> > superpages"). There were no DMAR faults or ATA errors using the fio
+> > reproducer (30 s, 12 GiB read at 411 MiB/s, err=3D0) or with a 4 GB
+> > write in 4 MiB blocks (dd bs=3D4M conv=3Dfsync). Before, large writes
+> > on
+> > this machine caused fault reason 0x0c on 00:1f.2, ATA link resets
+> > and
+> > ext4 corruption.
+> >=20
+> > Tested-by: =C5=81ukasz Sobala <lsobala1@gmail.com>
+> >=20
+> > Best,
+> > =C5=81ukasz
 
-That is true. But for users tracing page faults, those differences
-shouldn't matter. For architecture maintainers as Dave pointed out,
-there is plan to replace those with exception entry & exit trace points
+Hi =C5=81ukasz, Tobias,
 
-> [Severity: Low]
-> Will this early return leave both tracepoints permanently silent on
-> architectures that pass NULL for regs?
->
-> UML's only handle_mm_fault() caller in arch/um/kernel/trap-mmu.c
-> unconditionally passes NULL, so UML exposes page_fault_user and
-> page_fault_kernel in tracefs without ever emitting events.  Sparc32's
-> force_user_fault() in arch/sparc/mm/fault_32.c also passes NULL.
++1 to the iommu_detected check. On distributions that ship with VT-d
+off by default (CONFIG_INTEL_IOMMU_DEFAULT_ON=3Dn, e.g. RHEL), the
+message would otherwise be logged on every Haswell system with the
+iGPU enabled even though the IOMMU is not in use, which could be
+misleading when triaging unrelated issues. From detect_intel_iommu(),
+iommu_detected is only set when dmar_required() is true, so the check
+covers the default-off, intel_iommu=3Doff and fused-off cases.
 
-Yes, but these tracepoints weren't available for the two archs in the
-first places.
+Regards,
+Laurence
 
-> The comments in mm_account_fault() still state that a NULL regs only
-> skips perf event updates.
-
-Right. Will be updated in v3.
-
-> RV_MON_PAGEFAULT in kernel/trace/rv/monitors/pagefault/Kconfig also
-> remains restricted to X86 || RISCV.
-
-To be done later in the RV tree.
-
-> [Severity: High]
-> Isn't passing FAULT_FLAG_* as error_code a user-visible ABI break for
-> exceptions:page_fault_user and exceptions:page_fault_kernel?
->
-> Previously, error_code held the hardware fault code (X86_PF_* on x86
-> since d34603b07c42 ("x86, trace: Add page fault tracepoints") and scause
-> on RISC-V since a37c71ca412d ("riscv: mm: Add page fault trace points")),
-> printed as raw hex in include/trace/events/exceptions.h.
->
-> Passing internal enum fault_flag bits makes existing perf, trace-cmd,
-> and eBPF consumers silently misdecode every fault (on x86, bit 0 changes
-> from X86_PF_PROT to FAULT_FLAG_WRITE and bit 1 from X86_PF_WRITE to
-> FAULT_FLAG_MKWRITE).
->
-> enum fault_flag also exposes non-UAPI locking and retry state such as
-> FAULT_FLAG_VMA_LOCK while losing hardware details like X86_PF_PROT,
-> X86_PF_RSVD, X86_PF_PK, and X86_PF_SHSTK.
-
-Yes. But for tracing, that should be okay.
-
-> Keeping the existing exceptions:page_fault_* tracepoints in architecture
-> fault handlers, or adding new generic MM tracepoints with decoded flags,
-> would preserve backwards compatibility.
->
-> [Severity: Medium]
-> Can emitting these tracepoints after handle_mm_fault() sleeps race with
-> task priority changes in the RV pagefault monitor?
-
-RV does not handle such race. Additionally the patch does not make it
-any worse.
