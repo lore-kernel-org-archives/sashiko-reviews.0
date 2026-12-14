@@ -1,73 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255920;
-	b=qtyrCUB8NL4isQYmLnSTrxe8oSPQyx++00X9unYuzgTj84s7cFuX4iryjAgoQhJSqyPo
-	 qlImPq2fSvuVfIbQLkBiNe8DXmTAzEycQGf/c5kD7RGAWN9cmeJRENN9NtenekFRY+y9s
-	 8Dm6NjAmA2mDlJde6u0NgarKSx/dweo6V5/xL5GVptzWUMREn9JNGB80u1Rpb19vVl6+M
-	 hv9SDzdd1FZpztRM5IJQ96A1QjxVuEn1HPgncO4YsvrmXDbobyBf8YkhdnYSIob6IBbwG
-	 0fUxq7cpuZEE2A/3LK/tZ1ysr0/Z/JYNSb3q/7qZNYIFSeCDBMjwOtaTD4e66mMRbOw==
+	t=1797256312;
+	b=CJEQHbGbLseCpzsM39ejmdr6oEabl39BTanK8n/p73LgxCAIcxzc93IS8YzAIdgnWhJl
+	 PaKkmcTPcvdR61TOUl488O0+nXdi9UTjeLaeLZU6Aa8DvEReThxQNBGBRKETb2gDvaaXK
+	 a9aVfeTCAtk/jVWBgToqWfU3UOBn/J4e1zoxcwonm4vTb0G/C4GBHihi9D+iBzQbVYbKG
+	 Yex8egB2C2T8ZGQF76zjcE3Lk8cnQw+o1lld0K7Q0sktkwtLzkcrCvBSf5g6LJQQeorwQ
+	 3Qf5rHAWzrikDlQ5BAgw9vcCWkVYk9/9UgxEAOXMsXgy/cYv82DA2AbeCb5Miv++dQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255920;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=4HCUbrp3+/tBCWNFrHRwFmsBoUBulvdxvhULu4dsxLo=;
-	b=NX7OQYBYqI+mLiIXBN1x4EjcIUzRynd0yIZkfy4qhLoR3jd6lXRRZFuJqP+SZIjfx33v
-	 MmS8ZAQjsAaSjRiK/A3iPSSZyx641wLfCFJe+n/rWXkoej7oGneAxASbqv1tusj8KyhK7
-	 w9vzQJWf3ZXZPwWQ7jA+zAIv3hiQdiF0OcpH6psk+sdN7Yeq3GRVW91CDHk8nV1vzdZxl
-	 CXycf0ZWDy7jAX7XJDz4RGonEvyvuEHF7Q8Zaw9iSChmrTEr8iCN+YibeaMQs/B2zZ7Al
-	 hdJuElIx/ForQgtNH63/GC1nhb/hkHeZ3qXP9uKtgRG6RTnlblaZqhRss6vLzU62CEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797256312;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=4UH2wRbjimL5Tgl2X/eU0IBCoquKknfYuUB1/3YcHN4=;
+	b=vFYLSNNScIGjwsEf8UksPFE+Hkb6UPRmVubEEoL5FC01Z82ZDgaQum/RfkZsHCkgCIjZ
+	 KlWSqMw06evlcZU3VzzvMqQ9cns0wWclBiOzDZbiADMnKUKoCfYhDBYbDBgZp5SoWoOKW
+	 XZurGd4xqnpXjnimUCkHuQRKl5IcVoniHPbXXzRwTbXbZVDQSjyxCcS11lMBf9hA7jsE+
+	 oq7xmw75tN4AW3hSdOYOoVAmAclqTymGjswuPGX5LQL3c1hh2Ovs8fJmG2/XVUJFdwTIT
+	 tN/iHe6Oo76CrCFUEVVC5UzxlVz8+YghmXiMfZXZXBqK0AwNwPpRG3Eb7Yzcj+QwbVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cYDLoMXW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00649606A31D;
-	Mon, 14 Dec 2026 13:45:19 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="oJ2VU/TC";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60A80606A327;
+	Mon, 14 Dec 2026 13:51:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60A80606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cYDLoMXW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C1331F01563;
-	Mon, 14 Dec 2026 13:45:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797255919;
-	bh=4HCUbrp3+/tBCWNFrHRwFmsBoUBulvdxvhULu4dsxLo=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=cYDLoMXW6TwZX6h8CG69n8mwTvGHUTS8zbRwyvFWLGRD6hIaeHfvheNMqqa4dph1M
-	 Ff4LvhX9fMvAUzhJJEMnkLoLcuY/R9il0Vyerpb4Gg5uvxCXKOzZT1Ti/s693E+Hzi
-	 Sh05eFWQPDEaLHh82D0fiSqf5GXyEKvrc0pq5SMrxHgrzHdBQWd0jKuuSKOMXFEBkx
-	 Ll8Bgmj76O2uAbn6+UN3oF7TocaJY/V5vX4w32JFVq8ZT8xAEiGP9Jg6dN+xqpCi0l
-	 uJns3RApDE+yYvdDPhOnvsvWMFNztK84WQwlvoafIH16Fs51qXwsK4yzmPFK+KZVbW
-	 PJSlrmsD0V6PA==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 8AD991980050;
-	Mon, 14 Dec 2026 08:45:17 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Mon, 14 Dec 2026 08:45:17 -0500
-X-ME-Sender: <xms:7PIfa_FxTYcyUblt--Le22r0Ruiw9PtqRhja6dDDUlOlEUShisPQHg>
-    <xme:7PIfa3LdEhSmrpIoCVqJzhEj2RK4jF1xCcrGmn0iXcmPNOvwEuHhTumdtW-Ps_OmB
-    zzKAbl1fttC6yY7Hko0hETQA0UK1uqFhq4sqAfk6NsBg5LGaCSvvfiZLQ>
-X-ME-Proxy-Cause: dmFkZTEedO8T67icNVMhuEB5o05z+ktltzcRoU7f+jSsAyEh+fmnziEdSC8TlIHZuqwVYN
-    7q9Iua/gQ8bLKfdh5CDa10E6/ldmlpUiwFIGhXCIEkHU3F4x89a2mTDhmDUXRChBAjikWj
-    ZHiVBFuOl2qH7w+mtWj5gJLvnd0+85Geg5jqCZ1lWdK8O9jzWp3sYaaj7TlS2bEbOwebV5
-    EO4BIRYNM7fIm0Z10wD0DYk8RFLQcmPU+90GE+KKlUNc1qA6QgW+TOr6Bu4TkE5irZyYyf
-    joFUgyVawwn4I4eDcVoNCYVr28UkuoA7XPqpoSkHiJnwRVxuk2L0Bzt1OPpUFKr5GspqSv
-    iKBjtyF+EUzdtLlScA/36CSGFPhMRv2Gnk/yrmV+u20Q7AcvXq0c14oUUraE2+0TteYGAD
-    L5o9x78JD0xE+kjxHiSa1lApmqBNBCa5yLMyme4GaEcwLvhFZTeIeq49FishlPrZNaxb8W
-    8KinapGQ9q/ufxWR1hexvNB+kcdOwvi6NIeS2tX4bsFee4ae9q3pRPU9sWdDkmoxGwE5sW
-    x9Pf2ityq3WqeYZQQiYTrSFUn5tpMUXjuAE5IURg3gEzD0tUZnImfQhVbAP+krdnA2tcZL
-    4o8FNo+Bt7wJ0DONG4yp6B0YbeTyeqjS095t+WfaUyDep5NCi7BW7AeizikQ
-X-ME-Proxy: <xmx:7fIfayqUrFPTUEJrqCOomO0IG5AL1ZycRk1Xk-AqsxsF9kEy621eKg>
-    <xmx:7fIfay7WHq_Tzc25PHJa2aL6zn-Hx3mewbE1giy1qvAPDtNpEZ5zIw>
-    <xmx:7fIfa5dhOoYiRZnOmbkvQOpjy3HMq_J0r4tYnMe-U4Qntzb5bXTJkw>
-    <xmx:7fIfa36lbBLbimpOKW6PPc6aVTN1etOb_isOWVPbj2UediebLuY8vQ>
-    <xmx:7fIfawt_zpCAySS9YnGbUjFuJedbhFadXSCoTgTUBBeiMYwkQndHAxjL>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 0FFDC2F8005A; Mon, 14 Dec 2026 08:45:16 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oJ2VU/TC
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1BF48143D;
+	Mon, 14 Dec 2026 05:51:48 -0800 (PST)
+Received: from [10.57.34.193] (unknown [10.57.34.193])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 702663F632;
+	Mon, 14 Dec 2026 05:51:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797256310; bh=v0O21ridpYHfcp0tqWPZUjl9SaVWZlMt0HnSzW7pVII=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=oJ2VU/TCHmTso0CjM9HImWHqdaf+2V0uZKbQYo/KJXLBzM+aFHb0GeXIxL77LMyhb
+	 7b02lIIIIBX4Muk3qqcIzsdrplmuD470e6e0keP4In5iBXPz/4wesI8TNP5YIDmSWO
+	 jzCFR5q7gVb6Cjd0IF3Lbq1PyE2Wh1lIF4Y9GX4Y=
+Message-ID: <5f14f18a-c4bc-4409-8c13-594c7bb156a3@arm.com>
+Date: Mon, 14 Dec 2026 13:51:47 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,51 +53,150 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AIX5q7MTLBKN
-Date: Mon, 14 Dec 2026 14:44:55 +0100
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: sashiko-reviews@lists.linux.dev, "Eric Biggers" <ebiggers@kernel.org>
-Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
- "Ard Biesheuvel" <ardb@kernel.org>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- linux-crypto@vger.kernel.org
-Message-Id: <79c18633-f7e7-4b6f-8ea9-1d14292ca79a@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-268622@kernel.org>
-References: <20261214132952.11288-1-kaloz@kernel.org>
- <20261214132952.11288-4-kaloz@kernel.org> <sashiko-outbox-268622@kernel.org>
-Subject: Re: [PATCH 3/4] lib/crypto: mips: Fix Octeon SHA-512 on little-endian kernels
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 08/11] KVM: arm64: CCA: Advertise private memory
+ support for Realms
+To: Suzuki K Poulose <suzuki.poulose@arm.com>,
+ sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-9-steven.price@arm.com>
+ <sashiko-outbox-260906@kernel.org>
+ <594f56be-f565-49b6-adc1-c73e0b53afde@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <594f56be-f565-49b6-adc1-c73e0b53afde@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026, at 14:40, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] lib/crypto: mips: missing Fixes trailer for Octeon SHA-512 LE
->   fix
-> --
->
-> commit 81482049ac1e5d083981583d26281f35382ed6cf
-> Author: Imre Kaloz <kaloz@kernel.org>
->
->> lib/crypto: mips: Fix Octeon SHA-512 on little-endian kernels
+On 10/12/2026 16:23, Suzuki K Poulose wrote:
+> On 10/12/2026 11:26, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue to consider:
+>> - [Medium] KVM: arm64: gmem_in_place_conversion bypasses non-Realm gmem
+>>    guards
+>> -- 
 >>
->> COP2 takes the SHA-512 message as big-endian 64-bit words, but the
->> message words are passed in native byte order. Convert them, as the
->> SHA-1 and SHA-256 block macros already do.
+>> commit f07cf83458fcfcf458b5d19733e6cbdd6946cbb8
+>> Author: Steven Price <steven.price@arm.com>
 >>
->> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
->
-> [Severity: Low]
-> This fixes a bug in the Octeon SHA-512 block macros on little-endian
-> kernels.  Should this include:
->
->   Fixes: da3cd5d7a703 ("crypto: octeon - add instruction definitions 
-> for SHA1/256/512")
+>> KVM: arm64: CCA: Advertise private memory support for Realms
+>>
+>> This commit defines kvm_arch_has_private_mem() for arm64 to return true
+>> for Realm VMs, which also enables gmem_in_place_conversion in generic
+>> KVM.
+>>
+>>> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/
+>>> asm/kvm_host.h
+>>> index 3ddeddfacd062..55673d08e3ebc 100644
+>>> --- a/arch/arm64/include/asm/kvm_host.h
+>>> +++ b/arch/arm64/include/asm/kvm_host.h
+>>> @@ -1607,6 +1607,8 @@ struct kvm *kvm_arch_alloc_vm(void);
+>>>     #define kvm_vm_is_realm(kvm)        ((kvm)->arch.vm_flavor ==
+>>> VM_REALM)
+>>>   +#define kvm_arch_has_private_mem(kvm) kvm_vm_is_realm(kvm)
+>>> +
+>>>   #define kvm_has_mte(kvm)                    \
+>>>       (system_supports_mte() &&                \
+>>>        test_bit(KVM_ARCH_FLAG_MTE_ENABLED, &(kvm)->arch.flags))
+>>
+>> [Severity: Medium]
+>> Does enabling gmem_in_place_conversion bypass the non-Realm guest_memfd
+>> guard and let non-Realm VMs map private guest_memfd pages?
+>>
+>> Defining kvm_arch_has_private_mem() sets gmem_in_place_conversion to
+>> true,
+>> so kvm_gmem_prepare_memory_region() marks every guest_memfd slot
+>> KVM_MEMSLOT_GMEM_ONLY.  The !kvm_memslot_is_gmem_only(new) guard in
+>> kvm_arch_prepare_memory_region() then becomes dead code.
+>>
+>> Binding a non-mappable, private-by-default guest_memfd (flags == 0) now
+>> succeeds on non-Realm VMs instead of returning -EINVAL.
+> 
+> OK, but we established that (which you seconded here [0]), that this is
+> a userspace issue with in-place conversion support.
+> 
+> [0] https://lore.kernel.org/all/sashiko-outbox-229096@kernel.org
+> 
+> 
+>>
+>> Because gmem_abort() and kvm_translate_vncr() call kvm_gmem_get_pfn()
+>> without checking kvm_is_private_gfn(), non-Realm VMs silently map
+>> KVM_MEMORY_ATTRIBUTE_PRIVATE pages instead of exiting with
+>> KVM_EXIT_MEMORY_FAULT, contrary to the commit message.
+> 
+> Given none of the other VMs has private memory support, the GMEM
+> attribute doesn't really matter. i.e., the attribute is simply a
+> property of the Guest memfd and it only affects the VMM-Gmemfd
+> interface.
+> 
+> 
+>>
+>> For VM_PROTECTED_PKVM, binding a flags == 0 guest_memfd also succeeds
+>> even though protected_pkvm_mem_abort() ignores guest_memfd and pins
+>> userspace_addr instead.
+>>
+>> Rejecting non-mappable guest_memfd slots for non-Realm VMs in
+>> kvm_arch_prepare_memory_region() and checking kvm_is_private_gfn() in the
+> 
+> Like we have established already, there is no non-mappable gmem with
+> inplace conversion.
+> 
+>> non-Realm gmem fault paths would preserve the non-Realm restrictions.
+> 
+> May be this is a reasonable thing to do. Exit to the VMM if the
+> kvm_gmem_is_private_gfn() and !kvm_arch_has_private_mem().
 
-No Fixes tag on purpose: the Octeon SHA code is disabled on
-little-endian kernels since dd2a4edb26e1, and 4/4 is what enables it
-again, so no released kernel runs this path. The same holds for 2/4.
+There's two paths which we'd have to change gmem_abort() and 
+kvm_translate_vncr() (for nested). Both are paths which aren't taken for 
+realm VMs so the !kvm_arch_has_private_mem() test is trivially true.
 
+With that we end up with the below diff.
+
+But I'm still unsure if we actually want this behaviour. It's not as if
+a VMM is going to be able to do anything useful with these faults.
 
 Thanks,
-Imre
+Steve
+
+----8<---
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 5eab3195d73c..294955bca311 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -1860,6 +1860,17 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
+ 	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
+ 	smp_rmb();
+ 
++	if (kvm_gmem_is_private_gfn(kvm, canonical_gfn)) {
++		if (!result) {
++			kvm_prepare_memory_fault_exit(s2fd->vcpu,
++						      gfn_to_gpa(canonical_gfn),
++						      s2vi.vma_pagesize, write_fault,
++						      exec_fault, true);
++		}
++		kfree(mapping);
++		return -EFAULT;
++	}
++
+ 	ret = kvm_gmem_get_pfn(kvm, s2fd->memslot, canonical_gfn, &s2vi.pfn, NULL);
+ 	if (ret) {
+ 		/* If result is non-NULL this is a synthetic fault. */
+diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
+index 4d83281a7a28..50c26db8e36e 100644
+--- a/arch/arm64/kvm/nested.c
++++ b/arch/arm64/kvm/nested.c
+@@ -1615,6 +1615,12 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
+ 			return -EFAULT;
+ 		}
+ 	} else {
++		if (kvm_gmem_is_private_gfn(vcpu->kvm, gfn)) {
++			kvm_prepare_memory_fault_exit(vcpu, vt->wr.pa, PAGE_SIZE,
++						      write_fault, false, true);
++			return -EFAULT;
++		}
++
+ 		ret = kvm_gmem_get_pfn(vcpu->kvm, memslot, gfn, &pfn, NULL);
+ 		if (ret) {
+ 			kvm_prepare_memory_fault_exit(vcpu, vt->wr.pa, PAGE_SIZE,
+
