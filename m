@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242771;
-	b=fK9WjKMdzsstv+1q/WYjzHqCyyQ68zN09qHsA1IUY0SEyDVUrN6IYBZVSBWyIarsendq
-	 GpggehBb+httzpyw9EjhKBF7DjAh16u+m8v1cMozQjTmVR0OeX6RJc5mQ2gLmIXXqW1iV
-	 wDYkZVNJyZ/opQNL/VpEXNEV6bEN2dhvsgBB2qKLQCA03QIs6fHK8Zw6h5sOzXAnZXydd
-	 SzNkxqy3Uxd3gGWUCkOf6tMJm1sNIb78m6TBW3yc67y/MdqBH5QqucIZ3G3i5kKrihj/7
-	 HPe953AscVJzufgS8HSCLBQVSD2Uie0xgrP0OGsP6IG5DOibpEOYKIG3vfKjAHNf0sg==
+	t=1797243054;
+	b=m+3AwhW28Lg9VirJyuValFTp6AxkDAQfYXg9Iy64p0PD4FpPAYNyIIaesd05bAT7my1F
+	 Fidn/rVkiPqRu8InjvixaKejzaCfv+zMQtCwUpepwru4QM9wttx7jPuibG/WCjR8EUS1e
+	 PYNMDOPbt9gZKQZpma4Vn47TcZTSDE2VcFjBkJMjx4G3bsQHAgsdAmvB1xpRe2/HtBYDM
+	 zUAsea+osS5riTI4g98XzA9qxsx0nrmxhib2l3akwgWqzH99cbXyI2+loyAHVdS4RpjlO
+	 4W4fEvJcQzofqB/eZPwLNv3DG9XKpCISbaaL4lArOEB0f6A+weqN4S7jbTEx5Kjx9DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243054;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=PL6D2eIdVxBmNet1iLMaQWtsvIlT1vDZLRgGFwactck=;
-	b=RP0lAsixTOzeuM8s8QEZwm6FJgkc9h6mX6K+YM0L8FgPkIe5NJEsjIQqZh1qHW92Qae0
-	 L6SaSZvJU5LXZE2/d0wRW4+wIHoVuWheG04O5TP7FTZupJwu1lpqWKR9CjV9EXX7tiA/n
-	 AIzoTuMqCnhJXc5CBut1R3sFJ0iT0MBu1lzntduZy/T6ptvLVOcPeVqdY7U+rF30tw1JE
-	 Kn5GfRHmQ/31We3qXGfon6DlgA3uNYuqx6W06rrwQFpUq37YAXJWf4+Du53EbrZYPuMGL
-	 GpAg/AufVOfIwEcgreZ99G4jdGaWH9rK414i4JVS70JbZJR7s9UJRvh7SzQaNaM7puA==
+	bh=dkpsNBM2VtwmK1XCrNsqxFaMFI2qhpw3XS/xqiiEms8=;
+	b=nwYQKS8EE48tgWqhwgZsJXq3W9kZYQ3uK/dwU7rNF5rmavXm3N+m5p4RocV/9tno3o3a
+	 K7hsVmPikAolBxSrJSbdcWqs5BfY+jpVPlu3QoQpT4IjJ4KD3eye/bqhsZ/OOmzHN7p1J
+	 RjInt4MWhuUY1nULMDem2j2X3XpIUng9cSa/lowZGw4+jrisDWf8R0cyYIIZ7yrXYsuZj
+	 N6gCagUSTZWQPDVUFnfa645aA1ndAmRtUektI0zi2gxXhAZblQZ2G4ygPaheC+VPILPvv
+	 LK8yXY5vMsiabd7a93wq6fTFCDhBbpWhOamz+ziqoaXptk6MyzMLmGgDVApf+WY143Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YV3BCQkG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oh6N3EXp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 117B2606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 10:06:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC7B606A327
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 10:10:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YV3BCQkG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E0151F01563
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 10:06:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oh6N3EXp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 050161F01563
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 10:10:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242770;
-	bh=PL6D2eIdVxBmNet1iLMaQWtsvIlT1vDZLRgGFwactck=;
+	s=k20260515; t=1797243054;
+	bh=dkpsNBM2VtwmK1XCrNsqxFaMFI2qhpw3XS/xqiiEms8=;
 	h=Date:From:To:In-Reply-To:References:Subject;
-	b=YV3BCQkGY6UuFH8EICqH2TPPwF4fa2m9ZVUotvV0LN5U9kPz2etbJVkcZdZIsXq9M
-	 4vagp2ry42P25ONtQCS0MndbDm/D5SAqTRGMIuqU9VZN7QD+fcFCfxcEGxEEbPr9bN
-	 fFXL+MLjfxO83y+RJUeLhGZ+6Z2VUrhT2p3/cV/JaHibvmUpqRE3ureJyoTtKtPyqp
-	 jfMLclSh68z11Yr78zpO7YQg+XFVfg8EIeTKWC+AyteWDvTj7g4yLD+f8IfM9yCfr8
-	 0UaWFEIVTxck+CYWy//XaZ3xmIXtfIrAetoaa6qMT/8GG84VQN+MDn103K9+lLlYTT
-	 z9yh3bpcwPZdA==
+	b=oh6N3EXp9qyZHJD5WRkg37YK8kG72Dh7gM+qnJLel/4l17o6/aHkPou6ZMV0t+KOy
+	 9JoXxoLcUMFAOZe/MPDirQz5O23IGWfHiSPuRdeU+pCtuWqX4Xj/i+YDfAsGsZaOLl
+	 nxProS3skMp0kbyINlky4tvn3om39NXcc5netc6QKeGcSVeaEUZlnEkqsTRdmriLKC
+	 BluObH7dUP0Gkxpy/B2PmJj2MxfZ89KthCsbDo/xfSm/Rodx8iSKOsCdzwm9qh1wzt
+	 YiW86sKH5AQS/39JgOjZQjv+b5JzhR4fdf3ubwbFFNzJYnhzJRlJ9jiXSjDwhHTkJH
+	 wcnNXuu2TInrw==
 Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id A82E71980047;
-	Mon, 14 Dec 2026 05:06:08 -0500 (EST)
+	by mailfauth.ams.internal (Postfix) with ESMTP id 60EF5198004A;
+	Mon, 14 Dec 2026 05:10:52 -0500 (EST)
 Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Mon, 14 Dec 2026 05:06:08 -0500
-X-ME-Sender: <xms:j78fa6QmAzVWRkJA8u8BB3qKKIQTfDd3lrf3yynLGiDLpvC-KIZWMQ>
-    <xme:j78fa6mfzRks1dGuRbfYKUAbWLxsxz0aGKE_cvsHwVr4YquWYSALzw4WmOWKUwqnu
-    6XUD7JOfZSsnmfqusKyTeEm4BgDxwVRKioSEY2SCO6ifgYpEieM88hqKQ>
-X-ME-Proxy-Cause: dmFkZTGLCKOdFSOMGE9JgNCCRQ3HrsZsRDr+oY/U1IzqfGnXpUh8GaJ1YtL1doLJmjRP2f
-    6wj4eDVFPon70CdEqVdC4RnUg4Dt0rQPIVHjdifx9FSyGwC5dhtu1VhAZ8JmxvJ4xB2fmp
-    ge0QNrRlv/o2sKTX3DFLEVeI1Rue3gaMS87ida1A3fumcOqRkBf69meDgjPKzOvJxfqxTp
-    dsW3cw9Ecd20ilYwlZohPG0GL0nDCy8rPxzF9BHE12qZx62Z60KZlMkNxuas9RCizkCJou
-    wY9qF07u0MwNIxSyru3YnJWjPB6xBZ0ZncBTgYriwCNYfSzH7O6jFk0OtCWq8+dFdshtsT
-    zOYEqlZKql9OciEL4Y0QUsVP5nBhyDHMV24i75/pW4R8lfyYRv2tXe+6MqZVl83eEmVqGD
-    KbzrW99IqylP/lfqxv+JvJiw9FqNURMBlq3taQsmnJOnnlbpTLBdxYSWQBQh8qx+lXUXk2
-    Uowx59f9TSqTxxf8I0h2i5P/b8UxGsuPe7mI6YL8IMi8Kxp7cGy1FVcwRs1RlkFVualjqX
-    m0/k3vpo/bPnO+wBaG+9OUdycW0zX0q4eenkcVcwGIms6JmzaHRBm68Az2tsrzkob6DKk8
-    eaW7bLc9zD+NKDtPMVFUbGAHFmBOMLe5GLuW6fqWBLCPgdZVeh0UXBGVT6QQ
-X-ME-Proxy: <xmx:kL8fa5n4Y3XKUXK7M43bC9tTlMS6zqtZWYbIk5fIKKarevJeqNKErg>
-    <xmx:kL8fa5I6jkXGNirRaNCEU7pp0DavqmW7dD1bywqQApyqUbXFG_3mHA>
-    <xmx:kL8fa-zOWtyIJQyUOSPxwbVp43hisIuQ3ipRZnIMKp4oFhqwRaL4gA>
-    <xmx:kL8faxsa9IMEK499_DX_wBDemWgAjt0ppHmmeJ65F74ZzqyE8h4PTg>
-    <xmx:kL8fa9tnxS3p4sfMKGEqDhYZ2NYIcT497WwZOZRi9Oa4SmuQxOmcwBWP>
+  by ams-compute-01.internal (MEProxy); Mon, 14 Dec 2026 05:10:52 -0500
+X-ME-Sender: <xms:q8Afa6aACIQBWGFLeCxki5Gp_gkdtEmlGTEq-ZbOTvcjLJzA55T2KA>
+    <xme:q8Afa4O-ykNv0QCxmAb5MBaewFN7V3GZitaJA3srPXe8v8vMJBAxLjN8tHDOrAvCX
+    mVach6DAmVtIBljuB8SZ269Fzc6_isbnk9L9HTyS22dk8rc3nHJd2wX>
+X-ME-Proxy-Cause: dmFkZTE6QSHdl04LL9Hi5h7Avnc5lpwQir6EzbkFYw6UjxcucYyRpiPyI07JFPlSOz9/3v
+    tJF8mt8Iw01KNE5mIBxP7VHPKLXsIJsnBrg3zrNtavWSr1IR43ZhUEoOSCqYTVAw1tuRPb
+    DsCX9qaWV+O4A6xh9tgRFLYaJxT0PqlVMbN7+GeZKcOyjZ0p3eAyRqaV6zNsX3EiA98yhD
+    pvp4bAEqjkhgga6H8guf58zog5sGiEna/C5MLvNo2nX1l1OiZukS26pM6d56RKjRjixd/j
+    t9/xRqCWXEQ17lPUpWciBJQO0WNdhC/t6ir64itAwsf9Q1d1i9RuczV9/8RvFoWKKgoFtJ
+    EyQfKxgONm2LA/rxCRriwRnG6i1NTGpnQGwM5K+reIjlhghFQZEXkYNyAni5L9KAYJ362b
+    gNAda+SGMsvwVts6twVM2Z8uE8Oe6E/jxzpgF0ztw7qK+TLjMpIw1b87fVAyh5u9v+dmNk
+    Fr0AtjT4Eef5s65Sw6HAgFYfxS6nosODEGwnEUJ0VMRrOcvJjrg23pWkqKet3cC3kwiiOY
+    zBDa+ymigLONcKUTFNMv+GfxUWKGbnROjCdQebRFg4OihxeKFLc7Zb8NGUzyjJvT+2Wa0/
+    m4Fa/pTxgGGcZTnXCj98ustxiDQQEr9AOfWZSf4lpZS7OQOAJzDoJPsH3VCA
+X-ME-Proxy: <xmx:rMAfa-tPfz1OyaqClc8FgU9gcx41aGdH5Uwn1x2DNxX1enLwjA5lnQ>
+    <xmx:rMAfa3wUPqWUeECVMrNwpPRDLud20HgDXA6-61BLP95LCGOr0quD4A>
+    <xmx:rMAfa47Tumcfdoo_ikEPjZjRv2ktA7Xjhv8HhLmrjAxTGrKy64wQcg>
+    <xmx:rMAfaxWfV-HDtGhxd6pUGaDDxk6t7TJtx2BwH49tycccDNB3_N7U5Q>
+    <xmx:rMAfa02iFb3PUBUAhtJbsIvJ49hp8po_D674iQbLzIhBgH8zv21jsElV>
 Feedback-ID: ia3204a8f:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id B40FF2F8005A; Mon, 14 Dec 2026 05:06:07 -0500 (EST)
+	id 682B22F8005A; Mon, 14 Dec 2026 05:10:51 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
@@ -77,65 +77,82 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AJ_bx-0ZWkDw
-Date: Mon, 14 Dec 2026 11:05:34 +0100
+X-ThreadId: Auji5l6G9xUc
+Date: Mon, 14 Dec 2026 11:10:17 +0100
 From: "Imre Kaloz" <kaloz@kernel.org>
-To: sashiko-reviews@lists.linux.dev, linux-watchdog@vger.kernel.org
-Message-Id: <6c24344b-d739-40c0-88fa-771c453c47d9@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-268241@kernel.org>
-References: <20261214093753.18153-1-kaloz@kernel.org>
- <sashiko-outbox-268241@kernel.org>
-Subject: Re: [PATCH] watchdog: octeon-wdt: fix the period on CN30XX
+To: sashiko-reviews@lists.linux.dev, linux-pci@vger.kernel.org
+Message-Id: <b89a25c6-88ae-4370-b506-90ed9eccc4c2@app.fastmail.com>
+In-Reply-To: <sashiko-outbox-268227@kernel.org>
+References: <20261214093541.2800-1-kaloz@kernel.org>
+ <sashiko-outbox-268227@kernel.org>
+Subject: Re: [PATCH] PCI: Runtime-resume the bridge while rescanning a bus
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026, at 10:56, sashiko-bot@kernel.org wrote:
+On Mon, Dec 14, 2026, at 10:52, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [High] watchdog: octeon-wdt: wrong 0x80 divisor for CN30XX in
->   octeon_wdt_init()
+> - [Medium] pci: pci_rescan_bus() ignores pm_runtime_get_sync() failure
+>   before scanning
 > --
 >
-> commit 09bd9c5734a2fe492feb33e689344f6fd0d2edf3
+> commit 26f8cd5b2142d7c8f23bb8bf89bacad5b983ee49
 > Author: Imre Kaloz <kaloz@kernel.org>
 >
-> watchdog: octeon-wdt: fix the period on CN30XX
+> PCI: Runtime-resume the bridge while rescanning a bus
 >
-> This commit sets the watchdog clock divisor to 0x80 for OCTEON CN30XX
-> models in octeon_wdt_init().
+> This commit takes a runtime PM reference on bus->bridge across
+> pci_scan_child_bus(), pci_assign_unassigned_bus_resources(), and
+> pci_bus_add_devices() in pci_rescan_bus().
 >
->> diff --git a/drivers/watchdog/octeon-wdt-main.c b/drivers/watchdog/octeon-wdt-main.c
->> index d29a638998475..930c4a2180933 100644
->> --- a/drivers/watchdog/octeon-wdt-main.c
->> +++ b/drivers/watchdog/octeon-wdt-main.c
->> @@ -538,6 +538,8 @@ static int __init octeon_wdt_init(void)
->>  		divisor = 0x200;
->>  	else if (OCTEON_IS_MODEL(OCTEON_CN78XX))
->>  		divisor = 0x400;
->> +	else if (OCTEON_IS_MODEL(OCTEON_CN30XX))
->> +		divisor = 0x80;
->>  	else
->>  		divisor = 0x100;
+>> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+>> index d46c356871b27..589a4cfec83e2 100644
+>> --- a/drivers/pci/probe.c
+>> +++ b/drivers/pci/probe.c
+>> @@ -3518,9 +3518,18 @@ unsigned int pci_rescan_bus(struct pci_bus *bus)
+>>  {
+>>  	unsigned int max;
+>>  
+>> +	/*
+>> +	 * New devices are added active, which needs an active parent, but
+>> +	 * the bridge may have runtime-suspended once its last child was
+>> +	 * removed.  bus->bridge is NULL on an SR-IOV virtual bus.
+>> +	 */
+>> +	if (bus->bridge)
+>> +		pm_runtime_get_sync(bus->bridge);
+>>  	max = pci_scan_child_bus(bus);
+>>  	pci_assign_unassigned_bus_resources(bus);
+>>  	pci_bus_add_devices(bus);
+>> +	if (bus->bridge)
+>> +		pm_runtime_put(bus->bridge);
+>>  
+>>  	return max;
+>>  }
 >
-> [Severity: High]
-> Is 0x80 the right watchdog divisor for CN30XX?
+> [Severity: Medium]
+> Should pci_rescan_bus() check whether resuming bus->bridge succeeded before
+> scanning the bus?
 >
-> CN30XX uses the standard CIU1 watchdog block (CVMX_CIU_WDOGX()) driven by
-> the unscaled core clock from prom_init(), where the 24-bit counter
-> decrements every 256 (0x100) cycles like other CIU1 models.  Only CIU2
-> (CN68XX) and CIU3 (CN78XX) changed the prescaler to 0x200 and 0x400.
+> If resuming bus->bridge or its parent controller fails (for example, a power
+> domain callback returns an error), bus->bridge stays suspended.  Continuing
+> then issues config-space reads through a suspended bridge or unpowered
+> controller and still hits the inactive-parent failure in pci_pm_init().
 >
-> Halving divisor to 0x80 doubles timeout_cnt in octeon_wdt_init() and
-> octeon_wdt_calc_parameters(), so the watchdog fires at twice the
-> configured timeout (e.g., 120 seconds instead of 60).  On 500 MHz CN30XX
-> parts it also reduces max_timeout_sec from 5 to 4, giving an 8s period.
+> Because pm_runtime_get_sync() returns -EACCES when runtime PM is disabled on
+> bus->bridge, pm_runtime_get_active(bus->bridge, RPM_TRANSPARENT) or
+> PM_RUNTIME_ACQUIRE() can distinguish disabled runtime PM from resume errors,
+> drop the usage count on failure, and return bus->busn_res.start.
 
-The divisor is right for CN30XX. On a CN3010 (Netgear WNDAP330, 300 MHz)
-the CIU_WDOG CNT field, read back while it runs, drops by about 2343750 per
-second, which is one decrement every 128 clocks, not 256. With the old 0x100
-divisor the watchdog interrupt fires every 2.5 s for the 5 s period the driver sets
-up (8 interrupts in 20 s); with 0x80 it is 4 in 20 s. The clocksource on that board
-keeps real time, so the factor of two is in the watchdog counter itself.
+If the bridge cannot be resumed, the scan goes ahead exactly as it does without this
+patch, so a failed resume is no worse than today.
+
+pm_runtime_get_sync() takes the usage count on failure too, and the pm_runtime_put()
+after the scan balances it. With runtime PM disabled on the bridge (-EACCES) the bridge
+is not suspended, and scanning is the right thing to do.
+
+Skipping the rescan when the resume fails would change what a rescan does, so I would
+rather leave that to Bjorn. If he prefers PM_RUNTIME_ACQUIRE() here, as pci-sysfs.c
+already uses, I will respin.
 
 
 Thanks,
