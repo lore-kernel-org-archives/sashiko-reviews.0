@@ -1,72 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275766;
-	b=E6npAB6sXuqVv36JBeYiTYBCaSE1vk0imzXuab3SRA4VndWkn1RB2QYL+B22JBGjHg6P
-	 3rP1LVPhFfFyuqXipsorOsqyGzT9lc2poY7e6z+LC/XbMrfA6T2tzrxjFbe1pKTKzuAdm
-	 Ndm1/byzN4y69q7awfbiA/UA/XU6KWsrbFtK95M6KRJrBXRgnyxUG3XU+L17oGCGcm9MB
-	 n58V0uSlHaoHC+x+zKed0mmEEQYuO2U/ahLuMDoALGeGLxGfduh2US+aDl9glz6FgTpA4
-	 3LqbUljbT1GmrFdAsSdDBI2X5P2utOZCXmesfzV4jwETDAYIRVqdRBHFcZxquKj798w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275766;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
-	bh=uBwYAi8iioPVWxT4Rwr/FJFv+zgltJdbRp3e5x2wFVY=;
-	b=fhAX7p55OD76F5gsBzsOOUuxHJXY74FhU8+TW8WiAe9kVK5BrCKkq8yB8wmn0NgzPYiO
-	 mcs+d8/5O7PeKe88YXPSHomPHZ3SPPW/TyQy1afmvo2+vDSEZkhyFheEOlmARxGG5NrGr
-	 7Ft/lknE3BpwGbqJR6MOHNzQgCW4aUya+hCb7aG5B1/DaCr2L0WQidZUjOQz1G/ufdpir
-	 yIeTmnkfpSoor4MUnn0U1oMVpCAIKyGx5s93zH8+ydMZsPsafTPWm3/AU4rpJxmRgqMoK
-	 CN1/CTNb32LocYNeH/QU0NtqE8FxeW4dNtQx2nY8RJctNERiQ32Gs0vzMkEbtkkgU7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=MxFz8Z2C;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.99
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797277552;
+	b=xEzWFPPG51YlyYCKgn+Rmj1XKN1zV4PpzZGUhtQPJWNFjc31enqV0+/Egm/jCL8WM3Y+
+	 KTklh5Uagwgbi847NELNMo8TLWGE0FWtSqZ5/a7N38GQyftSn5ngkCWK16++rkkNRwObh
+	 0z25r+97pe7mDL09xzGu0Pvrv5+Dh54/uAZ7MTaR3WiuBuq1YuTAxPmdYctx75xnVI/Sq
+	 xBasL0YkFlklmO7e7EM4dPQtcKapXzmOEKum1j2yRv2IwTXosJwjmYu5wPBhUvGqclzZc
+	 /3iaXX7b21aGeZbmRJzzoRQjEKoCbYuQG9sfKB1wINA5fkVgwiOWnxpxxBMOhHXGrKg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797277552;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=oRYQiIUKYJjjh2nDJ8f4lZzFSwMhk1YE4Nk6RN3pKws=;
+	b=OY39+2uZlVu+zrA2xPOjZpsoPyeF1/FquB6k95rSw7upDMlz6uWXbz+LqkIuvedg0Hqg
+	 spVIDA3qoEjbTzFCNWBZKEJjkjhkBqpGT7nf7Tu96nUF9Wdstytf/nMdcw0qA5obaFiT7
+	 CcckIBKrhLAT53I0z/CEmoq0+SEMlJdXkzQpwh93P50h01LBYmfdT7Z7XmJvApRMjo8JX
+	 gaDy2vCits5oe9MRh+8fZ6PbaSrwTSZvtkC15ckuOxPVoeKUCj1KhE1rQPqnP0i1KbJ7U
+	 jcYppVlDobwbrxOKPwU9lVjD2xscX8kSeR3pJ8CalyYVmIyTG2zGzmrSmZfI0rxbnQg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=amperemail.onmicrosoft.com;
+	spf=pass smtp.mailfrom=os.amperecomputing.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.99
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11021099.outbound.protection.outlook.com [40.107.208.99])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B5E606A31D;
-	Mon, 14 Dec 2026 19:16:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56B5E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=MxFz8Z2C
-Received: from pps.filterd (m0109332.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGAx7j4154956;
-	Mon, 14 Dec 2026 11:16:05 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=uBwYAi8iioP
-	VWxT4Rwr/FJFv+zgltJdbRp3e5x2wFVY=; b=MxFz8Z2C12F9saD/UenEQ0m7Lnv
-	8vh+tEklgjhK1yV4ElQusVZrj94NEgrgmxC9+xqmzthIvn9/7o4NSXCf0MFy5hqc
-	wXgsRKkThkTOookDMqFvgc+TDGY6LvgWlnmNqM3cnZeEh+PZW0KmxF8UO67darmU
-	A7U6rUHnlItpk4F/9U9zld0STS9qBki2/n243RRqJLJg7cGTxfAEBOEJpllMNCPo
-	B2h6Vfpg0Ei96NkKS67PwGHLv7/2JQb419OOn7Ts53hI3MRS7paEja1Ei0tyDMyp
-	iaUeKo+2uZ3/VvKZi63hlQKrTTVLB6Z4ah7vs3yMew6N1TU3vGqVRGJM2nw==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh4vgu94b-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 14 Dec 2026 11:16:04 -0800 (PST)
-Received: from localhost (2620:10d:c085:208::7cb7) by mail.thefacebook.com
- (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Mon, 14 Dec
- 2026 19:16:03 +0000
-Date: Mon, 14 Dec 2026 11:15:58 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: <sashiko-reviews@lists.linux.dev>
-CC: <virtualization@lists.linux.dev>, "Michael S. Tsirkin" <mst@redhat.com>,
-        Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [PATCH net-next 3/3] selftests/vsock: use virtme-ng's ssh client
- on virtme-ng >= 1.41
-Message-ID: <ayBAbj8bsezauhoc@devvm29614.prn0.facebook.com>
-References: <20261207-vsock-vmtest-vng-v1-0-8eea9c753c97@meta.com>
- <20261207-vsock-vmtest-vng-v1-3-8eea9c753c97@meta.com>
- <sashiko-outbox-257785@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E49606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 19:45:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8E49606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amperemail.onmicrosoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=os.amperecomputing.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nyVm/1ejxX/p+rIylWJuag0Er75paOqWoO7mj5c84f3absf4qyh+PYThi9Dy/0GlsWjqp2UhiUIwKeYsoAXbazWRVNxrFEeCM4b/82K0imEjn1+ZBAZRZn2QnDcXOUDafipBlKZhGSlzINmKw8PaU7CxxEKgAfaO8U4KC6u1KYDAJk0sPCCNTW7tF6TicLa0Dhqj44D0SRMuobZaPIPFXzGclpB2M+oYxZ1DBIxwV0K7uGJHj8vBAzZF6I2NrwnjQAsQNsEtMJdzInK3wNY6z7ugVEYn0OVN54y7oGrD4Ke35+GbMxvVOr6tJa645ui9YwIKCecejoyzBnUMhDXyIg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=oRYQiIUKYJjjh2nDJ8f4lZzFSwMhk1YE4Nk6RN3pKws=;
+ b=v7ThZjY1CzpF8JYxg9YQr/9VQ6GOoRfU5dmgPuEx2WDRUluZXzECTIBohsLA+TpFRJzdrpccZknmpgA88BQrQBFZlmESmhic89w5vNVQfJiL5h0JmVWjMY+liUuqb4hyN8YEZI3mLwtEdNlB5te0jkS7rkD47s2Ldk4p3Kq8UE02+xViNgi8BKUgvFEW6Rao1aQAeCWcUeW6tb1x0TlOuvjXqw+C7ViuY/IX12HbzZYkyVfMxDQBY9bwakuN5AulMOqcRXsw1bC5EWAJuPS8ALvzWoN8/CTnKAnDLvaNgBx7GB6YzzYl1KNcinfnCMD33nKDG52eUJk3R3tw8KNyYg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=os.amperecomputing.com; dmarc=pass action=none
+ header.from=amperemail.onmicrosoft.com; dkim=pass
+ header.d=amperemail.onmicrosoft.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=amperemail.onmicrosoft.com; s=selector1-amperemail-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=oRYQiIUKYJjjh2nDJ8f4lZzFSwMhk1YE4Nk6RN3pKws=;
+ b=WhjMG0ZQ+EFUgnnwcyCyJ9fWvUPQbJQPs2UIduiSr/dpsTwFgj1gExB8GXmZOunCVsTW4gMeyb59bVFoB+c43dVqSUv0kQQ63f8yagtzD8pklw6Ihs1IOsHHU9UyCxiPedWIc3ZjiDtKoZX5DKfna+flE0x4No8pIF695mt+HeA=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amperemail.onmicrosoft.com;
+Received: from LY0PR01MB165754.prod.exchangelabs.com (2603:10b6:404:212::11)
+ by BY1PR01MB8993.prod.exchangelabs.com (2603:10b6:a03:5b5::19) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.9; Mon, 14 Dec 2026 19:45:47 +0000
+Received: from LY0PR01MB165754.prod.exchangelabs.com
+ ([fe80::76a1:3b69:a2fb:3b2b]) by LY0PR01MB165754.prod.exchangelabs.com
+ ([fe80::76a1:3b69:a2fb:3b2b%5]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 19:45:46 +0000
+Message-ID: <34f676d8-4730-4e4a-a85b-0da3482ee3c6@amperemail.onmicrosoft.com>
+Date: Mon, 14 Dec 2026 14:45:45 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] mailbox/pcc.c: ignore errors on type 4 channels.
+To: sashiko-reviews@lists.linux.dev,
+ Adam Young <admiyo@os.amperecomputing.com>
+Cc: linux-hwmon@vger.kernel.org
+References: <20261214160709.1203742-1-admiyo@os.amperecomputing.com>
+ <sashiko-outbox-268978@kernel.org>
+Content-Language: en-US
+From: Adam Young <admiyo@amperemail.onmicrosoft.com>
+In-Reply-To: <sashiko-outbox-268978@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: BN9PR03CA0236.namprd03.prod.outlook.com
+ (2603:10b6:408:f8::31) To LY0PR01MB165754.prod.exchangelabs.com
+ (2603:10b6:404:212::11)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,87 +97,158 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-257785@kernel.org>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA3NiBTYWx0ZWRfX9BHmGLdjSvbP
- 2Rf6//xIXFObw68BGwNW8bU5l8NVrFBhIHoqZxpMHpi1JCWdyzSsqWCtRGwDOPKrjogxNuAlNGb
- QjLhtLKqFj2wZBTx86Y065bHH69RTfM=
-X-Authority-Analysis: v=2.4 cv=GoHXaU1C c=1 sm=1 tr=0 ts=6b204074 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=xtH7KyWI9dI7BmFOsl-x:22 a=VwQbUJbxAAAA:8
- a=VabnemYjAAAA:8 a=2OKapmuFcw1fbSUyoOgA:9 a=CjuIK1q_8ugA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA3NiBTYWx0ZWRfXxRjB7aK6iNow
- AQvagiW726Lx9q9LxaCDe+fGx32cNqi80xXYVXyynwruWbakMM+zV0UTEYILFFgu9Y8UuIWrpkl
- 4X6V6W0/93WzT6T0N262lULdkbp7MzRmbf4EIEe++Zm9kAtt5nXW+zUIO31IPwlmSF7Cbw9WplJ
- r/1UKOvKbd+dVjc8QO8a20eSwwMq+YW+J0gRwBY2//pFPtbLpx4Injq+r2I9udgSOGJNYVBLTip
- 5Hng0su/0vjL+kCeag2r7djx6fGslr4/PYwXsiY2dNPa/AlglB14DNFfhUjwHFSdQt5YyEn65OR
- Xr5Q8O70LoTTGfCm1CpqpWMntBk0xBakm10gDVgzL2YcXU4GCKOdY+hA2ux/56Zw615tNNNACAL
- lPpWi6Mcb+fCEIgHERZfu+3JfP9ocb9vXQsYuEHxpwsh68KuUTNDZLdi42IBoMcznr1URZ2B5wD
- MCD2+yvlE2NpNHuJbKQ==
-X-Proofpoint-GUID: tnVg4d93k68fa73pN_S9i6pCzLH-TES3
-X-Proofpoint-ORIG-GUID: tnVg4d93k68fa73pN_S9i6pCzLH-TES3
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LY0PR01MB165754:EE_|BY1PR01MB8993:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9556c51c-fac3-4284-46c0-08df5a1ad908
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|10070799003|22082099003|18002099003|55112099003|10067099003|260925021311599003|260925021911599003|260925022911599003|261009223027099003|261021121427099003|261102123227099003|261026130827099003|261021123027099003|261026121527099003|261021130227099003|261022075727099003|261021133027099003|261022115727099003|261026135527099003|261026140227099003|261022113327099003|261028144727099003|261022105027099003|261021135927099003|6133799003|5023799004|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	hqkxMpZAbGqrNZXdDX0PticZMmzA5J+fwBLlaLkman2DawSTqpVJspYfgkdH8V2893wPa4nfXkXT0swyJ0+glEkTrdcHIuI9ornhxsBPbuN44X3//AuJYBfIBPxOhHzpazIY9j9CGLb3t+/1JOFLXOsm/3AWTIkUQ/fXBN/xRUfKUWuo67WrQ/iXemhVKrR5qtRjmqzUJ3kE3K/YO/h+rOLHIm+oVkz0fYpxci1svgxptI10EPYjmWQHjYOZ17PAUONazAVXQkrQ19EpIO/w3wGi1Acw0Nxty9Jd/3K1qRdsOAud5FtvJ03SvcA5gMiLut3DU/bA9kbWQKoMUOsieyXLtYjh4Zi+9JwV5zCA9Thulv9W1MGhEnG9um7sb19FxABIXmtyDSBAzry16VGYs/ackqEI432gZ8RI5t8QLBQt4NZbaDtPquc6RFseKxxABdA68vi1W9Xy0iYpsjKDue+x4N9+zUzP/O1t5BbPVtMMaieJXe2POyuUigNhLxXUP6ogP+6gVHTzg/Omwk+6ux/gaILKXzjj/uzYbEuyT+FZELsZF7LdRjPRRXe48RW2ckC5BR+VoXoDJs2zwHshmR4EYMoIWt8bCBxjFE8CINYJEmw/+RXc9r8HU3M/GF5p
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LY0PR01MB165754.prod.exchangelabs.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10070799003)(22082099003)(18002099003)(55112099003)(10067099003)(260925021311599003)(260925021911599003)(260925022911599003)(261009223027099003)(261021121427099003)(261102123227099003)(261026130827099003)(261021123027099003)(261026121527099003)(261021130227099003)(261022075727099003)(261021133027099003)(261022115727099003)(261026135527099003)(261026140227099003)(261022113327099003)(261028144727099003)(261022105027099003)(261021135927099003)(6133799003)(5023799004)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?alYremFLVVVKUzIySkN0U0ZBVDJvTTVhb0lINmdBdkh2aEZZWlMwOUx6THhw?=
+ =?utf-8?B?Z1JGSWt0d0tnQTI3RDNhZ1ZhdmVNRE43STZHcXpPOU5SZ1ZUWW1OTWlRYU9i?=
+ =?utf-8?B?aFM0WG1wQXYyb0lCWjZNYzV5clo1MS9WL2UzRDJqMG5pVGVHSUVCcllKUVI1?=
+ =?utf-8?B?NW5ISVBUQ1VialVHait3dDNySUhxb1hGeVV4V25UalVja21hMEhieHo3dVQr?=
+ =?utf-8?B?NldmZVl2bE5aNTVIa0NLdlpBUW5zelg5VG16RDNhRnNudnl4aUNnTHFYdWtP?=
+ =?utf-8?B?b2VxdzlzMldpU2RyNXpiOFpkUjVWUmM0dk52bTltLzhSR3RKRE9HS0VrVk9T?=
+ =?utf-8?B?akFPTitXNHZJYzlQTFdtN01KTU5YQ21heWxDbmh2cUk2dkd5SCtsMnYyWU5i?=
+ =?utf-8?B?bEorOVFYN1J4NEFFZFk0d3AvalVkSW9US3gyeDBrRGMwQWJXZHh1NHMzckpY?=
+ =?utf-8?B?cVBqbk9iMllOOWRQc1NmVFhNcy9YZVNVTEk4VlY0QXF6WnN0NStka0Q3SkJ0?=
+ =?utf-8?B?bmRrclVxMDFNUTYyd1Zxc1dkT2RkWGhycTZLRlJScTRwVkVhZURwVFlhZUdL?=
+ =?utf-8?B?V1RPeHE0ckNlOTg5NXNkRDc4dzZkZ1VUTGM1Qm1MZ0VBM3lVU0lJR290cFJ5?=
+ =?utf-8?B?OWhqelNzaWlUTVVkY1d4ei82emVzdEhuT2ZEdXRiUDVndGVsdlU4YnNPTGhK?=
+ =?utf-8?B?QUg4S1VUMGdGNVdieTJ1MFNLUXVOYkZWUEN6eFpxY0VBMVloUnhHUXJZTitW?=
+ =?utf-8?B?YzM2MDRVbnZQK2ZuK2J4dFpTV3l4YSsrcVM3VU56WEpFRVdlWHdYK2pyMFdI?=
+ =?utf-8?B?R2Z1dVlCWDJJVUZsNWU2czhNTmtCQ3V3TWZlb3hJbjBJdHR6dTRVQlFRTFhm?=
+ =?utf-8?B?cFpoWUZQN1F0SXAxSnZ4V1phdUlyektsYjU5eE1oKzd5Z2NhTXZkZzE1b0Rv?=
+ =?utf-8?B?TklIaFNWaVlQZ3Z5aW9TeE5IZEJIVDVBZUNFQWJPSUJRTkZRU2txU0puK3Q2?=
+ =?utf-8?B?a0p1enhUbG9hWDZWTWFZUHVQUmxDZklVanVUeWRnYVN1TjVZbWl3Q0FDNTFK?=
+ =?utf-8?B?Z2hBZWxDRWo2OHBJREdFMDFhQ3RNdldvRlJWMmQxdVZQWDR3amhvYllhTWZH?=
+ =?utf-8?B?b1B0Ri96aFN1RlYxZ09PV1J0VEp2eGJLdFdJR2NOaUdEeDB5Vm8xQzJsaG9Q?=
+ =?utf-8?B?N2kyVzRQVWVoWVBBY1ZPT0M2UE5ZVU9LOFpBZmxveVE3WE91b0c4bGdOSjRm?=
+ =?utf-8?B?bi8ybVQvMDRlQ1ZheVlTTnMreHNScEhLN1RqT1IyYlQ4MjlOa0E5S2ExcUNk?=
+ =?utf-8?B?STh3OCtiYW9CV1RHdHpUZ1RUVWVEMlhrMkdQdGwxS1BrNHFzRTIxd1FBYjFP?=
+ =?utf-8?B?LzVpdlZFYkFQZVB4QTFwRjZuN1lUL0p2OG1ONFFTWGV2ZGNlMDFxUUM3V2NQ?=
+ =?utf-8?B?N3pEV1BkOU9XUHJRVnpqTE9iK3FHWUMwV0J6NjVtbVJNOTJlQjdwVUxRMUtP?=
+ =?utf-8?B?RzJIcmVRTGV2TWJySk01ZnhuNmtIcFZFQXYvTGFmNHhNSnhjamNpTTlvTlBy?=
+ =?utf-8?B?NDBvYkJBaG8zc1V1bUUzVlBKcmcrM1A5UWNTMGNkRlo1OE4wb1RHSWdPWXdp?=
+ =?utf-8?B?STREZ2NlZXVLZitxZDBEUkxYRHRmY0FnblZLTEhkclF5MmRPQ09HT2RuMURY?=
+ =?utf-8?B?NHdENEhmdGYxNDNMV0ZlLzMvbWxiYkNYZFFhcTkxOUJSV21BcGtTQlJCZlFP?=
+ =?utf-8?B?SkJXTFFsRGhNdTQ1aHpsOEpwN2JsQzI3eDBnclZLMU9qM2N4NkNVRlowVjVy?=
+ =?utf-8?B?b3dzdkFvZ1FyVExkVjdSdUpMU2tROWo4WkFkN0JZczdzZXZxYWtKak4vQ3lm?=
+ =?utf-8?B?TWtVVXhtdWJZYlV3QXplNnpUb21PMmVwUTBsV1BtcnN3R2UrVlVhd0VBQlg1?=
+ =?utf-8?B?Ly9rQU5tM2NBeHJxVTVnd3EwRm1hWDBFNmNGT1RBbzlWaml6Zm5LY1Y0VE5R?=
+ =?utf-8?B?S1k0RDRlcGlXUXBDOUZsODdBUU9TeGV4VHpSQWdQSnNJWko4Zit2UmxBajB2?=
+ =?utf-8?B?YW01aDBpZXBSTWNSay9UNGtyZzRITU5VUlQ5UTlBTVhIRkFyUHZLaGt2d0dG?=
+ =?utf-8?B?Si9QWmhEeGUzZ3MrTkxodWxzSzkySHhBV3VZd3BPWFEwTVF5dlVrVHQ1WG5a?=
+ =?utf-8?B?QTA3b3duVGJEMEQ4VGs1ZkQzOFQ5MWJPYzZ6L01BSzBJSHZmeFFKMUxZb25Y?=
+ =?utf-8?B?elJrdHlobzlEU1ZWVFJXQ3lNU1g4MmNrS3Z0RCtIOXV2eUJrTExaQ2ZSTHFT?=
+ =?utf-8?B?Q1NubkZtN3MzY2tuUm5RYVk2aEZiODRjd1VUaW1vb3RFdUVYYWNXdkFlVWpv?=
+ =?utf-8?Q?1YBRlzuw4RKu5V0s3ggQsvwpfI2DB97ErQpCF6uVZWv2X?=
+X-MS-Exchange-AntiSpam-MessageData-1:
+	VziJT3Xqx0HrG4zZWXtJ/McodEbpGaLrGwS89JFFxWb7g/nl35lOv4kc
+X-OriginatorOrg: amperemail.onmicrosoft.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9556c51c-fac3-4284-46c0-08df5a1ad908
+X-MS-Exchange-CrossTenant-AuthSource: LY0PR01MB165754.prod.exchangelabs.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 19:45:46.7528
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3bc2b170-fd94-476d-b0ce-4229bdc904a7
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: SYJ/+sGaJVSJtguF8q4V4zL6ZJa51+CZHhZmBh97zKYfkZeN27tMc1wYvHEfITrr3PUyNeB2LZBnvSRv+wj2R2632lFwq4+M6e/W849Pjfu2k/nKAHnzVaHvjXLVVFB+
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY1PR01MB8993
 
-On Wed, Dec 09, 2026 at 01:19:43AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] selftests/vsock: vm_ssh() omits --user root for vng
->   --ssh-client
+
+On 12/14/26 11:15, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [High] mailbox: pcc: Type 4 error_status_register still parsed and
+>    mapped at probe
+> - [Low] mailbox: pcc: missing Fixes trailer for c45ded7e1135 in commit
+>    message
+> - [Low] mailbox: pcc: commit message ACPI spec URL links to Type 5
+>    instead of Type 4
 > --
-> 
-> commit 6ae1ec5ea042a72246ceac3a727c2c92d7e8c9d8
-> Author: Bobby Eshleman <bobbyeshleman@meta.com>
-> 
-> selftests/vsock: use virtme-ng's ssh client on virtme-ng >= 1.41
-> 
-> This commit switches vm_ssh() to use "vng --ssh-client" on virtme-ng >= 1.41,
-> skips generating a separate SSH key in setup_home(), and updates
-> vm_wait_for_listener() to pass its script as an argument instead of on stdin.
-> 
-> > diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-> > index ecc1206608615..e92a5a81539ae 100755
-> > --- a/tools/testing/selftests/vsock/vmtest.sh
-> > +++ b/tools/testing/selftests/vsock/vmtest.sh
-> > @@ -255,6 +255,22 @@ vm_ssh() {
-> >  
-> >  	shift
-> >  
-> > +	if use_vng_ssh; then
-> > +		# ssh(1) consumes "--", but --remote-cmd would pass it to the
-> > +		# shell, so drop it.  --cwd overrides the implied --pwd.
-> > +		if [[ "${1}" == "--" ]]; then
-> > +			shift
-> > +		fi
-> > +
-> > +		HOME="${TEST_HOME}" ${ns_exec} vng \
-> > +			--ssh-client "${SSH_HOST_PORT}" \
-> > +			--ssh-tcp \
-> > +			--cwd /root \
-> > +			--remote-cmd "$*"
-> > +
-> > +		return $?
-> > +	fi
-> 
-> [Severity: Medium]
-> Should this vng --ssh-client invocation also pass --user root?
-> 
-> vm_start() launches vng --run with --user root, configuring the guest SSH
-> server for root, while vng --ssh-client defaults to the invoking host user.
-> When a non-root user runs vmtest.sh on virtme-ng >= 1.41 (such as
-> vm_loopback), SSH authentication in vm_wait_for_ssh() fails and times out.
+>
+> commit d7b217c05e3ff24bae24fdcf1065789424aa26e7
+> Author: Adam Young <admiyo@os.amperecomputing.com>
+>
+>> mailbox/pcc.c: ignore errors on type 4 channels.
+>>
+>> THE ACPI spec states:
+>>
+>> "[The Error status register] Contains the processor relative address,
+>> represented in Generic Address Structure (GAS) format, of the Error status
+>> register. This field is ignored by the OSPM on slave channels"
+>>
+>> Referring to type 4 channels.
+>>
+>> https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/14_Platform_Communications_Channel/Platform_Comm_Channel.html#hw-registers-based-communications-subspace-structure-type-5
+> [Severity: Low]
+> Does this URL point to the Type 5 subspace section
+> (#hw-registers-based-communications-subspace-structure-type-5) rather
+> than the Extended PCC Subspaces (Types 3 and 4) section where the quoted
+> text appears?
 
-Not correct. In --ssh-client mode vng doesn't pass a user to ssh unless
---user is given, and takes it from the ssh config that the --ssh server
-side wrote instead. vm_start() passes --user root, so that config has
-"User root".
+Yes, that is the section above it.  If this gets resubmitted I will 
+change it.
 
-Both sides run with HOME=${TEST_HOME}, so the client reads the same
-$HOME/.cache/virtme-ng/.ssh/virtme-ng-ssh.conf that vm_start()'s vng wrote.
 
-Best,
-Bobby
+
+>> Signed-off-by: Adam Young <admiyo@os.amperecomputing.com>
+> [Severity: Low]
+> This looks like a bug fix for Type 4 slave channels.  Should this
+> include:
+>
+>    Fixes: c45ded7e1135 ("mailbox: pcc: Add support for PCCT extended PCC subspaces(type 3/4)")
+
+Would not hurt to add this.
+
+
+>
+>> diff --git a/drivers/mailbox/pcc.c b/drivers/mailbox/pcc.c
+>> index bbc6f0dfd2669..3cf7a6901b923 100644
+>> --- a/drivers/mailbox/pcc.c
+>> +++ b/drivers/mailbox/pcc.c
+>> @@ -273,6 +273,9 @@ static int pcc_mbox_error_check_and_clear(struct pcc_chan_info *pchan)
+>>   	u64 val;
+>>   	int ret;
+>>   
+>> +	if (pchan->type == ACPI_PCCT_TYPE_EXT_PCC_SLAVE_SUBSPACE)
+>> +		return 0;
+>> +
+>>   	ret = pcc_chan_reg_read(&pchan->error, &val);
+>>   	if (ret)
+>>   		return ret;
+> [Severity: High]
+> Does pcc_parse_subspace_db_reg() still validate and ioremap
+> pcct_ext->error_status_register for Type 4 slave channels at probe time?
+>
+> On firmware that leaves the ignored error_status_register GAS zeroed,
+> gas->space_id is 0 (ACPI_ADR_SPACE_SYSTEM_MEMORY) and gas->bit_width is
+> 0.  pcc_chan_reg_init() then returns -EFAULT, causing pcc_mbox_probe()
+> to abort initialization of all PCC channels.
+>
+> Even with a valid address and bit width, pcc_chan_reg_init() leaves an
+> unused MMIO mapping in pchan->error.vaddr.
+>
+> Skipping pcc_chan_reg_init(&pchan->error, ...) in
+> pcc_parse_subspace_db_reg() for ACPI_PCCT_TYPE_EXT_PCC_SLAVE_SUBSPACE
+> avoids both issues and leaves pchan->error.gas NULL, which
+> pcc_chan_reg_read() already handles by returning 0.
+
+This sounds like a hallucination:  has not showed up in my code reviews.
+
+pcc_parse_subspace_db_reg()  Does not pcc_mbox_error_check_and_clear.  THat is only ever called from  pcc_mbox_irq  which is triggered by the interrupt.  I think, if the above error is an issue, it has nothing to do with this patch.
+
+
+
+
+
