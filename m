@@ -1,122 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797225517;
-	b=Vu0OI8EzRHVdnFTqNiSLjvxll/a5pmVxhTrnB/vJWQowRNDMrdNCUv/sqy/bdpURT9Sl
-	 FwiP7ise8JcOw8hiZyH9AwaJ4WD6WjoMdRPYF6GIZGWGwD1ppVUsA2xtajfpaQ/AzMUeM
-	 K6U1wDdLZX+xC1Ej3ski44BmCOW/TaFUQb8okPwnKlixZPSGKQzFLHBnm4KknptimyMCU
-	 euj9j50V2SyB6hsu9L+EuQVX6Kit8qBIt/KfVZuhtG+cCXVKvEKukMvvdycXyYX82Uqyd
-	 D/jRMMfdg7DIRjkA0HTkGyi41OnkjDrO3m61MLbAkifxlFVlobm6rMNsE8skWg+Ft/g==
+	t=1797225740;
+	b=W1awjOWaKtjlOcZmIuy/2y8r5wU6nwfC0WUULQv/2DoCjL61+yRMAKFT46fXivIdKJAa
+	 sFNiQhd93A42pElMYJtQSqK/wLDW3Fkj5EFjHIZ9wfAicmAZmf0a4o9tizNywM/X43PkC
+	 kYCOzcf3jhP+StUqqbfY+cla/GsB1G9EHgi2pwKimR633bC34nbpWGoT9i65G35kela/Y
+	 8P6V4dMaARZFjrU2AboKKqlQiZlo0pE2BmzJu42UHFe6KcBpXJP8DpzHwpXJuGEaBVeIf
+	 +epi9opvmE/Rc+HydA9kBarKU/Tv6epBc+zn6CBDSP5ltqLTbm3GIloCmdj+HcP+3/g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797225517;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=2lBZ9hYaNCsVPFsyzbQx3QCgI4iXj0lzClofX8DiUWU=;
-	b=th+ofQz+sqbd+oLhAd1KtmxcF36y581XaZwlVbscCbrofJVmmdW+XpHVSoJT1qG18ai3
-	 P7U5K2o/lIN6LaXeT0JfJ0ZAcc4RVpZnIWi4ifAWczkuLttGWsZ7/Wph8u9ZUCk/qt34f
-	 AuVSsMW9Vxw1soH/N+e5SvOzjZCRWLPicVju1PMUEvxIi/2ChH/Z4ESCXPdMoYfZoWQDK
-	 WKlhjQUahevfnBvdEpjOznSKd+IuteE0wFBJ8xoz/pKGXc+rSV9TTvWB32FUSNGr1GlNH
-	 nrhoQSjfA3aCXeXj0wr+9iItZ0giJh3lLsLI4jX4C5N0BxYDvH44SZjXnwZR4DRrYAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797225740;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=6thAw4m+9y4yw0/dZ7bLlAvCR3tmRlaWUolLkwU0Unc=;
+	b=1cnna5IQkZnc7ANbBJz0SbsEjix3Bg+oUkW6y40ax6NNYx0ttEMKGbLoCOR0Mxl97mUO
+	 f6xpCQRMdY2DSAErK/B1nCxi+ZJCtjpX8VydPZrSB665TBdipJqJuCT+XYahCypmhiwtB
+	 LSYZd3XV87ka4B6vlWfj/Ws/cgALEl+gWYy4gmG//xGA5SRvejDYARb5+WKo6426+Z7bs
+	 wrInl1JY2b+JurDhqnSfmft1jkeUo0xdug1R+UdnWlQHgGU2x/VaeDxwFYzRJBKywwsSZ
+	 T/zG47XRlaPKrYtjjb+1tN+LOjoD04lHzL5mzcOBLNOOB9eaUUKFPlJ6zMcXDXc5Ezw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="HRD4/p4f";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XI7uxnPW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Ls/NHDq2";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5789606A331
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 05:18:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5789606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95569606A327
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 05:22:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95569606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HRD4/p4f;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XI7uxnPW
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3gCpC3803781
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 05:18:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	2lBZ9hYaNCsVPFsyzbQx3QCgI4iXj0lzClofX8DiUWU=; b=HRD4/p4f9kU46PGm
-	TK+lGsH+tohJoQgvwWcnk4CzQk3bXLOrug06lV01wB4f7UIVZ5TBtdac+ErtwE/q
-	ZxI7RKvy+3sPcoeex91qVIxKBbP9B+qKKZFJP2qRUA29UTBe85VGG3wUIuxPcQue
-	HDO2Z6LyqYCInp1hvZDGkis7stcYHaPtnB3yV3aKxB7BCPXBd2saDXQSS21hH9Gu
-	QVpYVUD8H/vQqyxJCvwXglWYj0Ij7a+V3gw3CYeU6eWFLW0g0qgukO+5nF0vxKhj
-	JlHATDT5xkj2+hH//Q9jfKnb87eC4ijCOxq7UbFvZdPUZMN/JSYSVVganvY5xrG8
-	Qxtdpw==
-Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jj5vsgnan-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 05:18:35 +0000 (GMT)
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b50256700cso41987767b3.3
-        for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 21:18:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797225515; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iZGh6GD6EcFCQ9QiZE1CtTQC9JBkwBWbGx7AykRm6Oj4V52NMTL8vBN+OUrWcN+vhV
-         BiCxaZJMWRhXATv0gCUrslfe9dbgXxpdAs65l7cZNHZADdytEAsDmp+e30B9WXNofLSo
-         JC0c2WnP5nE06RhjO6fTAybRP3nP82iDYN8bHBnV0Eekf7YzWt6TnkB/jgszw4OCj87U
-         VEX6nxoguaAu3a9cb5JVCQJKLCQUY439YNuhMzr7tj5DDfyjRB1yYWJMNIFq9jjGMWqJ
-         PXZUvzHrIHpXbpjY/6kKoY5YLlZBE8zA4+6mcBQuFW/gdBtAh+BN1B19DK6EBF0EkPxM
-         kylg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=2lBZ9hYaNCsVPFsyzbQx3QCgI4iXj0lzClofX8DiUWU=;
-        fh=xLMIvr/pz7G9CQ2ZglJuqJ3UVqzLRcz1lQUUc1vwAR4=;
-        b=jrG4wkD6nF6oVxmEkOsgPs2RbPm20aaOTNFGL4Qt4H1gSCOc0oLo5+txH33xJ1u5/R
-         DcnvX8yjPQg4PiUGHXy8knOZMM7jva5+6X1w/b3OEZSHSscVLovk9s5YMuGP1kKjRtG9
-         a98cyldPbjp9qV2EIZHKR+1sqYTot+mN2t70MfKxrNALqM5VvF2hHsNuktWvKW4pbaOk
-         F64Tk4EpdLIPncGFb41f/bbdmWypVj7PEyr5XgUutdDnEuU43yeXOlLA0Ppvdp7dUIn3
-         k9l5vUFQcny8hdBJOUjbikENCn6kJ3MtZU0ChP0FKP500aKazqIF4fb3HgAzHDydt2iX
-         99kg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ls/NHDq2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797225515; x=1797830315; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2lBZ9hYaNCsVPFsyzbQx3QCgI4iXj0lzClofX8DiUWU=;
-        b=XI7uxnPWtmQHfDMPJw5LSTYA4pGgNRsbJ2LEGq1UzkYphPHjMr6e19xGm40s9twGGl
-         V89RHLbDwnd/NMJrO4brIdZP39K4sdM0lwcoJY8qYLU8FIFKhF/sgXlZW3Mm5urJ9zfM
-         1M0gxLr+aqr4jqFjGcAU7RtfkHQzWMmtGTjeY//KyRCa16WmxhPhDBtkL7dol3QkIhBc
-         e/oXRQRHDH45ATHXi9UKfzJzKjEI/GhP6arOM5Y3eWUySeOSwjP7vZ0RBHyUQgXIOi+M
-         eJImmpkQL/Q5ZXUMV9KPbilEaG56m5ppqVb9xus1iqAt+QXHxUHsITfVSLbc5GsW/z9L
-         kRTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797225515; x=1797830315;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2lBZ9hYaNCsVPFsyzbQx3QCgI4iXj0lzClofX8DiUWU=;
-        b=vKC9VPfog+qmxEWUZIfRIm7+ThcrG4VujSnRnJg8Zyb+FXWlTHgVm6UgzSlOW7v9rq
-         icdSoXGJzOslOc7wou9FSCXDemt1/YsHKniEI7kGgtGSUl5e1Jw3nKOJg63UV/d7jSa9
-         pDMjBWYRdOsQLqDM2V+CRbLnCLzzxnl9xIJcolUTVBKeE2qA/+DRWmZWrjJfc9hu8Pm6
-         ciY4+cCHxWkZwygJTt2w9Yuoix2bkki7z5qGB4BmytCZSA1DPxPX6sWMcg4W3GwUkGLy
-         UfIBihAhmHQn97hKHaGmDmeQhtfIG2hcrvhHLnl57ZzyZ7YD3XGvLbDp+ocU2W59kqM1
-         E37w==
-X-Gm-Message-State: AB4q+uHFHy45rDn4WxfSldjrqDavHi5btY3+LM6uZNweG7g1cIbJTSUu
-	gZSJmuI8xLLcNBL6/VVy+yngIGzN/ND8NRK1Eicv7c5g2F8HSYMHydjPqnSwatMEjClbycVbsBI
-	D7mjlCfUugFTyiTDz1xEBjuzdMuQTgwUMHyAdO6MInjEzSf8OnUUKSeuOwaQQfaepvPU7krUNIS
-	QTCLlsbvFZazMZyiZkiHV8Zph5kY736pWQFxA1ltUKigdBA9U3oslt9Agh
-X-Gm-Gg: AZFdTZdPmSjst1ezh4x+mVy6HtKs7kr5noMhWV0Z0aXL1reJCq8hVzSEa9GC5u/pkql
-	Jl5f65rSB8oD4S2LCo0VpA8E0Jra0flc5eB89UUKwE3utjDZO2EDZkC6uOHh1Zx8xAauGOqPvXL
-	5aNcgXrX57rXJIEgD3DWd7aJJ18SOZclSjcYYyicx9t3JGU6S39THuKuMjHw==
-X-Received: by 2002:a05:690e:14c8:b0:680:67bd:e0ae with SMTP id 956f58d0204a3-68067bded69mr1983771d50.161.1797225515172;
-        Sun, 13 Dec 2026 21:18:35 -0800 (PST)
-X-Received: by 2002:a05:690e:14c8:b0:680:67bd:e0ae with SMTP id
- 956f58d0204a3-68067bded69mr1983743d50.161.1797225512824; Sun, 13 Dec 2026
- 21:18:32 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797225739; x=1828761739;
+  h=message-id:date:subject:to:references:from:in-reply-to:
+   content-transfer-encoding:mime-version;
+  bh=6thAw4m+9y4yw0/dZ7bLlAvCR3tmRlaWUolLkwU0Unc=;
+  b=Ls/NHDq2lg9DxzuRwovW78ifYu2c8LQ5/q1gplOWdGH+6b4FqmPyICwE
+   m+h16tuD0KdFXJxzW4cqRG3VhSusFv4LaEhIzjHnlryWVmLBryYVc6XQg
+   rCwKF1iWwRtpBO6G5Cw6FVqLC7okVC/bY7kQARFK/WO1WOLK7I26A0Lx3
+   VOt7gOQD5erP6xaC6IpMLDEV2wG1CCWQGPsxbFOtEyAZUouM+7eKOoOxj
+   XDSKOxsH819Mw9EmUGeORrmfoIGQFVoHy/HSK2t/xxQqTDXgcZdL9TtDi
+   A1ltnrsN19UxNy0HXzbjy/inkIuLvO/odGiLQq4fqdtYGlD32/ULR/Xgi
+   Q==;
+X-CSE-ConnectionGUID: WroRgLZdRS2663jiwoeWRg==
+X-CSE-MsgGUID: 8t+B+QAyS2WClLALOZnSAg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6184216"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="6184216"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 21:22:18 -0800
+X-CSE-ConnectionGUID: yvYZCTqCSdmoKepTqrTbOw==
+X-CSE-MsgGUID: blHz8Tx4Qzm4S+ucnf8Kug==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
+   d="scan'208";a="16474010"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 21:22:18 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Sun, 13 Dec 2026 21:22:17 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Sun, 13 Dec 2026 21:22:17 -0800
+Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.9) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Sun, 13 Dec 2026 21:22:17 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LZvOgdvN0OnrmKkYKwgqtMiR7ffgHfbUe4ZQsqjgapzCGy1rle3JIIgsWpazT+LtnsCTmq2C8CPj/2anIjwKiaiorL0GN+sKpbPUKO6uW3sq7Iy8c6lrq5u9ymK5TLlErS/Fa/4o0Kspn1or3FN9m6UQdbaEmBnhiIHQhdEFPWHx2Xio099i6dJiu8m6eQilBYIOqPkkGM3GQQ0A8Xxy1LJC8en0rRPfNSqPJzo600Yfe4j0AfDiuNutV3JTe0GffEUoafGoUp6HjQvyHBiPlwzubsVM1xV1zkrL90Q5BulXNEvSV+O95iO4whzxsGenkC0iDWqXhpEC+XUks3eoDw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6thAw4m+9y4yw0/dZ7bLlAvCR3tmRlaWUolLkwU0Unc=;
+ b=Ul3r+yyXMWe+zaTqkxpIrBIf0mIinWiDSNc8jRO3te6VHIqiwmd6vEm/EcLD1gcf/Xuy9JTYG6P0KP9SprbV/berJz21MYDxMpopsjw/DHYVEkGpKM4vbxGziNZITk/Ra+PkjxH5PClwldX6QO9+iZ/npJEDacY/ePDyr03CZ2TAiVTKwcp3JmQuvdEsOMIlN/6ZsIpMGZWzuLyceyDpOSB3RfxV8Zsob0Nvu+ojmn9wsgE1+8ygDKkNaqSB6H8nKOMEwpCH/A9AvAIOM9mf93gqCnKfWMD6fI64w/cH/WldqMD0I56WSimx/djP4WoIEv7k1kcpTvURs5koJEuQGA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from PH3PPF67C992ECC.namprd11.prod.outlook.com
+ (2603:10b6:518:1::d28) by PH8PR11MB6804.namprd11.prod.outlook.com
+ (2603:10b6:510:1bc::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Mon, 14 Dec
+ 2026 05:22:13 +0000
+Received: from PH3PPF67C992ECC.namprd11.prod.outlook.com
+ ([fe80::a673:e02e:5d92:5ee9]) by PH3PPF67C992ECC.namprd11.prod.outlook.com
+ ([fe80::a673:e02e:5d92:5ee9%8]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 05:22:13 +0000
+Message-ID: <4f140b6a-9eba-409d-975a-295e6e17efaf@intel.com>
+Date: Mon, 14 Dec 2026 10:52:06 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/6] drm/xe: Keep preempt timeout below job timeout for
+ non-LR exec queues
+To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
+References: <20261210120331.3741808-8-himal.prasad.ghimiray@intel.com>
+ <20261210120331.3741808-9-himal.prasad.ghimiray@intel.com>
+ <sashiko-outbox-261000@kernel.org>
+Content-Language: en-US
+From: Himal prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+In-Reply-To: <sashiko-outbox-261000@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5PR01CA0214.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:1f3::10) To PH3PPF67C992ECC.namprd11.prod.outlook.com
+ (2603:10b6:518:1::d28)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -126,232 +134,144 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211-safety_fix-v3-0-b083bfdba935@oss.qualcomm.com>
- <20261211-safety_fix-v3-2-b083bfdba935@oss.qualcomm.com> <sashiko-outbox-265208@kernel.org>
-In-Reply-To: <sashiko-outbox-265208@kernel.org>
-From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 13:18:21 +0800
-X-Gm-Features: Aa3M54oMwdeR9z6IyvmZ7NVLAppcKmnOUfgBFDUQYf5dh1VLwJsa_QKf2PNCQ-o
-Message-ID: <CAPTcHHQNuQPBm+2cXmkRFgcXHVw1eoyqYDn29-w_363FyUJaYg@mail.gmail.com>
-Subject: Re: [PATCH net v3 2/2] net: stmmac: fix MAC safety IRQ storm before
- handler registration
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyMCBTYWx0ZWRfX/kkPnXkFkLSE
- 4YH8GB22OoB1dfirF8RxlWlpmQJu16RvdjrEswytyA8I6xromJEgHB3P3H0OepVnj3kKXiTzoA/
- ByXvui9LeTH9PqxYAIOzRWUEOBZKUyM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyMCBTYWx0ZWRfX529Iqfo8UpK+
- DqbjSNnnoVaqXs7KVCmzEOE0GJh9/OVs+r9s4LWn8R5zTBX/m1xs/as2AledVaz+TdhZcGonVFG
- qtV2p5cl0ZxSTp13Dl5RpZ6871f59TuN0E92o2BdXR6CCNpvQ1/lnbx8gjlZG7FQEmFY6o04plf
- kbS9+v4R4uM86HuH/py8qHlh4uJ0kjhggIps0sCTiX70NIpoeXjBdbCjm2sSbAytf9qYABLVCu3
- KvczeHLqRaj2z536z0kcSzUtITQnepYd0KX9nhsEANjH5R4EgDTX2n5WUBE5HrgFgv7lR050kkj
- ukQZ040GExPVcD5iH86ZLDNhn5AKL9/rXS7olTD0+zBASU1r0D5Pveyd6NBRJk8bl5raMnaRjqn
- 7A66z1UZVBSUnfi6ONYiu+12kiV7dX+gyM3ua7nD/Gdq8HLCvJTPB8/VMWxp7cPShAa5zAmlx8E
- F1Jk1S0zHSwGi2iu7yQ==
-X-Authority-Analysis: v=2.4 cv=CI2/zhrD c=1 sm=1 tr=0 ts=6b1f7c2b cx=c_pps
- a=0mLRTIufkjop4KoA/9S1MA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yx91gb_oNiZeI1HMLzn7:22 a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
- a=gD_wtAUZ5gtBTBxIBoQA:9 a=QEXdDO2ut3YA:10 a=WgItmB6HBUc_1uVUp3mg:22
- a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-ORIG-GUID: MkOu5oGyXdbYXVXyl3abRxqzzlye_PW7
-X-Proofpoint-GUID: MkOu5oGyXdbYXVXyl3abRxqzzlye_PW7
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 spamscore=0 clxscore=1015 malwarescore=0
- lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140020
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH3PPF67C992ECC:EE_|PH8PR11MB6804:EE_
+X-MS-Office365-Filtering-Correlation-Id: 315f7dd4-0567-4a81-5f5e-08df59a235b1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|10067099003|261022105027099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261009223027099003|11063799006|56012099006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info: d3PYLUjOpumc/HXzwkPpNjdzv5ZyxRqv8d5EVzxXTydKxhyM2Gb8v+jpiw9yYP+SJjpZRssPMbEzSA0L6N0Q+IwSbQ+q/MLogb4uWnde8fkB0nfnnWlIBzmrd9FbaNYHHiTXiQ85wgNuyBNnLxZ5chYroAobnNDT8U0Z9SeX1EK5/FHissSRZu2ZdDV8UaeO9NDeySJBG+FPYLQGVYnKVpyzCniJdzm0RymHbBxnFzSp8gX36lf+cJBTXqjiOABLgfDLwr6q9S5sKQrS1KAB/ftBrO/hI1GCoPeEHl01D7NOQAjB+9B9mO3qjENOC6jj6sOMFDoJW89PrM+XQb1qqPTUdwo8xrJ+3OByrN9QrO3TtYgNel80xCGGwIRWPmB4ZXss2sxJKi+BbcOxwIlfzC1G7umfooWWevQ35OTiVrC19vOjDbHtFxWjp7UI8jjg+ia+8qkm3i7oU/Zs4FksMbD11GXv0AP101m8yrXsrHGuAOtZmHGBPL1EUwHpXdW09fa8z/UZVoWumqi59VaFLEj9MQ3+o8+mdY8XyUcHExmN8hxWGR9PHSP70dh7zveKoax8SpZRPH8YnTZrx3sAb1KU0J2cEBJDAicDa+bW3xcgEDkJDYecE/g2ymC9KIG90eIA/gD4ebIBgq3XVScJJPayOurhIO3rqDa28JB1QKQ=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH3PPF67C992ECC.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261009223027099003)(11063799006)(56012099006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RmIvcG9rVWw0TFk5Unhqb1VSUWdpZkwwLy9JVEt3S3JoM0NzSkV5aCtOWmFX?=
+ =?utf-8?B?ZVFMU1Rlb1Y2eUZqenlmUHhjaEo2ZmZwOFRlTW41dzdMQUNhelBhN2lhM1ZS?=
+ =?utf-8?B?a0VKU1JsNTdjT1hxOUdBTmtSQ2MxeWZqb0x3eVVHbEhvdmVmYTBJa21kWUVy?=
+ =?utf-8?B?Y09kR1ZWT3REQ3JPRUJjdHE0eVBicENoemk3R0lrRGRMZC93MzVjVEZqeHR5?=
+ =?utf-8?B?VXFHQ2d6TEhPckJ6T2xoVUVyZUlFMGk5dERWU2psZEh6ZklJQ0Y4am13YVpj?=
+ =?utf-8?B?RER6TG1oOUd6RDN1VU5iRjRwQ0NxVlJVSzNSMGFINU1ZS1QxazhMUnNGLzR6?=
+ =?utf-8?B?WnFpaVp1a0NaVzd5U1JXdmpEYzFYT25sTFFKRittZytvcE9GUEduTkkrM2px?=
+ =?utf-8?B?aCsvK0FBMUFQWUlXREMxM1RHYjJVVzdZYy9oOGtrMG9MU2p1bW0xK2RKRnor?=
+ =?utf-8?B?Z051V2lxNFlvMHlhdlFpdDNmSklVYnRWVm5yN084OHJXenV5dGc4S1pkMWRs?=
+ =?utf-8?B?UmNVUzFCd3F2aEpMRWlxNWtzV1J1TWJNcjNvNmxGQ2ZGSHVGcUVSc212Y2pZ?=
+ =?utf-8?B?M3lrWjdpU28ySDI0Zi85dThCTC9mcXNtT1FRRktoQ3BQK0I5QmtuR0lDQ0hJ?=
+ =?utf-8?B?eXkreDNlYWM0TzI2K2ZENGpvc0MxZlk4ZkhIY0dJaGY4TXVUbGNqNjhnNlNj?=
+ =?utf-8?B?Yjd2WFBWUGZRVG8zNXUwWWlEWk9jOFhHWk8yU2t6TzA0MFNyTnJnYVNnOXlp?=
+ =?utf-8?B?aTM5QTJlamc3U0x5d3ZoRlRabVV1Um5SY3orMVc1TWJvOGk5K29sTmRFVHZq?=
+ =?utf-8?B?a1BaU2RYa3BXSVh5bTk1b2tSTXJ4NHk4MGdINlV0am1sOTVEUVlqTXN6dFRN?=
+ =?utf-8?B?RTlydVZrNy9MeDdOVG15dFhTWENWYUVEUHhyQlc5N1UvSGl2bVZYMmlETG03?=
+ =?utf-8?B?K0NncVcxYzNEZCt1aEhMTzlDVHFRNjR0WmFFYUV3b3BuOE9yRlFld3h3NHFL?=
+ =?utf-8?B?dDViTnJaRUNaWVdkc3JYQjhDeXNMbUNFOStZOEJJZDZFeTVJWjRSeG12Um01?=
+ =?utf-8?B?RWx4c0xYMFFOdVFKcWFjK2xlM2xQT3ByZWFpTUdYa2R0UnZ3VGwzMWJtcit3?=
+ =?utf-8?B?K2ZzMDRqeENzWC9tMlZnL0hMV0JCTjZRRnRBOUlNMzlDbFVIWkRxRCtLYmdj?=
+ =?utf-8?B?MmtlR1lrMGY0VSs4RklURmJMQ3BEenlSdmlKR21oL3BYbVJCWkN3UzQvK3FN?=
+ =?utf-8?B?a2k1YzVDc3BTU09UWkhUV2k2Q3NacExKNGpIOXpOM1V5a1NRUmNEWm1BalBk?=
+ =?utf-8?B?WUR4Z242Nnhrc2hTTENrT05HdU0zZlAxOVByb2hmQ2N6dHRYdU92YzdJKzlV?=
+ =?utf-8?B?M2N6Wk1JNlJRMTdMWGEzSDQ2ZFpSZ01ZdUdRVUVHWlFHMUl5QWtiTEliMWRP?=
+ =?utf-8?B?czBpYjJ2R0NHMU1OWWNKRXI1Mmdxc0orMUJRS2o3aElDWVc3QUJiM0pyeWMx?=
+ =?utf-8?B?ZEZuNWhWQW9pT3FCdHdFbWdiOWtjV20xcUVXWkhWNXZYbkd4S2RvS2R6bGhn?=
+ =?utf-8?B?d3B4V090cWpBam5haTl4aUp1a09QbC9td0swNXJyTTNseTZYOFpta25ESjMw?=
+ =?utf-8?B?QkM2ejZraHUyT1dJVzBRVWNERXFRTGJHdDRCOEtnZFdKdFY3V0QzTy9YREN4?=
+ =?utf-8?B?YUVMTVQ0U2c3N2pVaGRhYWNsWERzZ2RIUWtQdVVRN2xUd2dBbjFoODdmaU1P?=
+ =?utf-8?B?N3NWK1JxWlk4U1krKzFnR0dMZmN2SXJmMDdrTDJkeDMwendBcDdxZWlrellZ?=
+ =?utf-8?B?bWZMN1JBU3cwcElNNGp4MWNEZkV4RXZIR3V0N2tuZlJMY2xPZmJZZ2R0MWo2?=
+ =?utf-8?B?Z09MS2o3bkQvQzlycjRNV29kL3QraG1VWjdOTkZtVUdVd3JwVEVhOG9lOHg0?=
+ =?utf-8?B?SS9XTXUxTW9JVTFnTHk0R2V4QnRhRkEveWhGbFdzTDlHcTc4VWg4WmZ6d2Vt?=
+ =?utf-8?B?aVBIM29Kak5la2V3cUFYcENFalJkQ0lRSlkrUnNqN0E0QzcwY1NpcFdrNkxw?=
+ =?utf-8?B?L0hoaG4rbzJrMnExZlF6VWNBSGp0WkpVK2RKZFRTYkhyNlFRZmxlK1NxMkpR?=
+ =?utf-8?B?UFMydWdiVHAxcmdxUXR6UHdzSDljbG5waXB5UXRnVFJOc2YxK2VldkcrNVpl?=
+ =?utf-8?B?OWtjNko5NER6c2dIcnhyZTBBaHVuYkhKekZic2lQaEI0T1N6cGQ2SXVTKzNK?=
+ =?utf-8?B?dUgyUTYxRTcrRDMybExLTXc3RU9XTm1heG1NczNNWk9ySTJyNzNzVWxBcWxN?=
+ =?utf-8?B?TzFqa3h2YTlQcjgzbDI0MXNPK3NUWmR4UEdiazlSZkJ0b2FUOW9LMTA5REdK?=
+ =?utf-8?Q?Ck7aYUAl661LvA9o=3D?=
+X-Exchange-RoutingPolicyChecked: Fk47Lk0srM/76lXxONktQX8GGI9N45/J2kz92lAf65/nzxZXosx6x7gotRDwlRNtswZQOpz6xUd8LNZzBW4GdBFyZDddqkC0b7PKnfsR3K9Mj+kx4qEsXIKiG+718xM0LUyQrcNaVfy4L04mfDYA+eznrBtxxz3RTu/8w7Rq48oMysX0YszucERvmtpsZl5X08xEUXFU2iPFlSB15qj8Xj7vRAI+H0nTWXhFcwg8C0Zv37UxR5yUiMXdqvM/FblaQwwtOEkO74ExaFn6jRCR/YoGy9H8dXUIHp44a0MHTqw19aam4tIDPu87dCUiuHzThPdgXdt2NZEJGQN2MPCVaQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 315f7dd4-0567-4a81-5f5e-08df59a235b1
+X-MS-Exchange-CrossTenant-AuthSource: PH3PPF67C992ECC.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 05:22:13.4084
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: jj40IdNR3aD414wTWWV3O3QkC6i+T4hFsjNPtIXz8XzwPdkEqg8dCn6NQQBlLVv8H9VS3IBZ706CtmxQwLIDSccqDX8YNLK7aLcAw78bbVk=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR11MB6804
+X-OriginatorOrg: intel.com
 
-On Sat, Dec 12, 2026 at 4:21=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] net: stmmac: unbalanced phylink_stop() on irq_error in
->   __stmmac_open()
-> - [Medium] net: stmmac: dwmac5_safety_feat_config() fails to drain
->   MAC_DPP_FSM_INT_STATUS
-> - [Medium] net: stmmac: safety_lock shares cacheline with hot priv->plat
->   pointer
-> - [Medium] net: stmmac: unconditional safety_lock in
->   stmmac_safety_feat_interrupt()
+
+
+On 10-12-2026 17:43, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] drm/xe: clamp math in __xe_exec_queue_alloc() mishandles 0 and 1
+>   ms timeouts
 > --
 >
-> commit 7f00a2fd5d71b8fd778769a100157864974e443f
-> Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+> commit f9006c34d2af8cfee72e749aca913ea62f0a8355
+> Author: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
 >
-> net: stmmac: fix MAC safety IRQ storm before handler registration
+> drm/xe: Keep preempt timeout below job timeout for non-LR exec queues
 >
-> This commit reworks DWMAC5 and DWXGMAC3 safety feature configuration to
-> disable and drain safety interrupt sources before IRQ registration,
-> re-enabling them on link up and suppressing them on link down.  It also
-> adds a spinlock to serialize safety register accesses with the interrupt
-> handler.
+> This commit clamps preempt_timeout_us for newly allocated non-LR exec queues
+> to stay at least min(1s, job_timeout_ms / 2) below job_timeout_ms, logging a
+> notice once when clamping occurs.
 >
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c b/drivers/net=
-/ethernet/stmicro/stmmac/dwmac5.c
-> > index 37e70b82c8b56..3804ce4a624da 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
-> > @@ -204,8 +204,42 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr=
-, unsigned int asp,
-> >       if (!asp)
-> >               return -EINVAL;
-> >
-> > -     if (!safety_feat_cfg)
-> > +     if (safety_feat_cfg) {
->
+>> diff --git a/drivers/gpu/drm/xe/xe_exec_queue.c b/drivers/gpu/drm/xe/xe_exec_queue.c
+>> index b1a8ef66ea474..196de68d9d8ef 100644
+>> --- a/drivers/gpu/drm/xe/xe_exec_queue.c
+>> +++ b/drivers/gpu/drm/xe/xe_exec_queue.c
 > [ ... ]
 >
-> > +             /* 2. Disable FSM parity/timeout and DPP */
-> > +             if (asp > 0x1) {
-> > +                     value =3D readl(ioaddr + MAC_FSM_CONTROL);
-> > +                     value &=3D ~(PRTYEN | TMOUTEN);
-> > +                     writel(value, ioaddr + MAC_FSM_CONTROL);
-> > +
-> > +                     value =3D readl(ioaddr + MTL_DPP_CONTROL);
-> > +                     value &=3D ~(EPSI | EDPP);
-> > +                     writel(value, ioaddr + MTL_DPP_CONTROL);
-> > +             }
-> > +
-> > +             /* All-zero cfg: disable-only path, return without re-ena=
-bling */
-> > +             if (!safety_feat_cfg->tsoee && !safety_feat_cfg->mestee &=
-&
-> > +                 !safety_feat_cfg->mrxee && !safety_feat_cfg->mtxee &&
-> > +                 !safety_feat_cfg->mrxpee && !safety_feat_cfg->prtyen =
-&&
-> > +                 !safety_feat_cfg->tmouten && !safety_feat_cfg->edpp &=
-&
-> > +                 !safety_feat_cfg->epsi)
-> > +                     return 0;
+>> @@ -237,9 +238,24 @@ static struct xe_exec_queue *__xe_exec_queue_alloc(struct xe_device *xe,
+>>  
+>>  	q->sched_props.timeslice_us = hwe->eclass->sched_props.timeslice_us;
+>>  	q->sched_props.preempt_timeout_us =
+>> -				hwe->eclass->sched_props.preempt_timeout_us;
+>> +				READ_ONCE(hwe->eclass->sched_props.preempt_timeout_us);
+>>  	q->sched_props.job_timeout_ms =
+>> -				hwe->eclass->sched_props.job_timeout_ms;
+>> +				READ_ONCE(hwe->eclass->sched_props.job_timeout_ms);
+>> +	if (!(vm && xe_vm_in_lr_mode(vm))) {
+>> +		u32 job_timeout_ms = q->sched_props.job_timeout_ms;
+>> +		u32 margin_ms = min_t(u32, XE_PREEMPT_TIMEOUT_MARGIN_MS,
+>> +				      job_timeout_ms / 2);
+>> +		u64 max_preempt_us = (u64)(job_timeout_ms - margin_ms) *
+>> +				     USEC_PER_MSEC;
+>> +
+>> +		if (q->sched_props.preempt_timeout_us > max_preempt_us) {
+>> +			drm_notice_once(&xe->drm,
+>> +					"%s: preempt_timeout_us %u too close to job_timeout_ms %u, clamping to %llu for non-LR exec queues\n",
+>> +					hwe->name, q->sched_props.preempt_timeout_us,
+>> +					job_timeout_ms, max_preempt_us);
+>> +			q->sched_props.preempt_timeout_us = max_preempt_us;
+>> +		}
+>> +	}
+> [Severity: Low]
+> Can this clamping math mishandle 0 and 1 ms timeouts?
 >
-> [Severity: Medium]
-> Should this also drain MAC_DPP_FSM_INT_STATUS when asp > 0x1, as
-> dwxgmac3_safety_feat_config() does for XGMAC_MAC_DPP_FSM_INT_STATUS?
+> When job_timeout_ms is 1 ms (the default CONFIG_DRM_XE_JOB_TIMEOUT_MIN),
+> job_timeout_ms / 2 truncates margin_ms to 0 and leaves max_preempt_us at
+> 1000 us with no margin below job_timeout_ms.
 >
-> Without reading and writing back MAC_DPP_FSM_INT_STATUS (as
-> dwmac5_handle_mac_err() does), any MAC DPP or FSM fault latched at boot
-> or during link down keeps MCSIS asserted in MTL_SAFETY_INT_STATUS and
-> DMA_SAFETY_INT_STATUS when stmmac_request_irq() runs, causing an
-> immediate uncorrectable safety IRQ and stmmac_global_err() reset.
+> When CONFIG_DRM_XE_JOB_TIMEOUT_MIN is 0 and job_timeout_ms is set to 0,
+> max_preempt_us becomes 0 and overwrites positive preempt_timeout_us values
+> with 0, which disables preemption timeout in GuC instead of clamping to 1 us.
 >
-Yes, this is needed.
+> When CONFIG_DRM_XE_PREEMPT_TIMEOUT_MIN is 0 and preempt_timeout_us is set to
+> 0 (disabled in GuC), the greater-than check is false and leaves an infinite
+> preemption timeout unclamped.
+>
+> Computing the margin in microseconds, treating preempt_timeout_us == 0 as
+> exceeding max_preempt_us, and clamping max_preempt_us to at least 1 us would
+> handle all three cases.
 
-> [ ... ]
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net=
-/ethernet/stmicro/stmmac/stmmac.h
-> > index fcc395321816f..ab593d251a23c 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-> > @@ -300,6 +300,8 @@ struct stmmac_priv {
-> >
-> >       struct stmmac_extra_stats xstats ____cacheline_aligned_in_smp;
-> >       struct stmmac_safety_stats sstats;
-> > +     /* protect safety register reads/writes */
-> > +     spinlock_t safety_lock;
-> >       struct plat_stmmacenet_data *plat;
->
-> [Severity: Medium]
-> Does placing safety_lock directly before plat introduce cacheline false
-> sharing with the hot read-mostly priv->plat pointer?
->
-> xstats is ____cacheline_aligned_in_smp and sstats is an exact cacheline
-> multiple (four unsigned long[32] arrays), so safety_lock and plat land on
-> the same cacheline.  In single-IRQ mode (priv->sfty_irq <=3D 0),
-> stmmac_interrupt() takes priv->safety_lock on every RX/TX interrupt,
-> dirtying that line against CPUs dereferencing priv->plat in stmmac_xmit()
-> and NAPI paths.  Moving safety_lock to a cold area of struct stmmac_priv
-> (for example next to sfty_irq) would avoid this.
->
-Ok, will move next to sfty_irq.
+All three cases require root to set extreme values (and the 0 cases also
+need non-default Kconfig minimums of 0); 
+a 0 job timeout is already non-functional for the scheduler, a 0 preempt
+timeout is an explicit root request to disable 
+preemption which the clamp intentionally doesn't override, and with a 1 ms
+job timeout the TDR fires on virtually any 
+job so the margin truncating to 0 has no practical effect, so I'd prefer to
+leave these as is.
 
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
-s/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > index 15a3fa41879c2..ea09994084ace 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
->
-> [ ... ]
->
-> > @@ -3152,8 +3186,10 @@ static bool stmmac_safety_feat_interrupt(struct =
-stmmac_priv *priv)
-> >  {
-> >       int ret;
-> >
-> > +     spin_lock(&priv->safety_lock);
-> >       ret =3D stmmac_safety_feat_irq_status(priv, priv->dev,
-> >                       priv->ioaddr, priv->dma_cap.asp, &priv->sstats);
-> > +     spin_unlock(&priv->safety_lock);
-> >       if (ret && (ret !=3D -EINVAL)) {
-> >               stmmac_global_err(priv);
-> >               return true;
->
-> [Severity: Medium]
-> Can stmmac_safety_feat_interrupt() return false early when
-> !priv->dma_cap.asp instead of taking safety_lock unconditionally?
->
-> In single-IRQ mode (priv->sfty_irq <=3D 0), stmmac_interrupt() calls this
-> helper on every RX/TX/MAC interrupt.  Because
-> stmmac_safety_feat_configuration() skips safety_lock when
-> !priv->dma_cap.asp, devices without FuSa support now pay an unnecessary
-> atomic spinlock (or rt_mutex on PREEMPT_RT) on every packet interrupt.
->
-Make sense, should return early when !priv->dma_cap.asp.
 
-> [ ... ]
 >
-> > @@ -4288,14 +4309,14 @@ static int __stmmac_open(struct net_device *dev=
-,
-> >
-> >       stmmac_init_coalesce(priv);
-> >
-> > -     phylink_start(priv->phylink);
-> > -
-> > -     stmmac_vlan_restore(priv);
-> > -
-> >       ret =3D stmmac_request_irq(dev);
-> >       if (ret)
-> >               goto irq_error;
-> >
-> > +     phylink_start(priv->phylink);
-> > +
-> > +     stmmac_vlan_restore(priv);
-> > +
-> >       stmmac_enable_all_queues(priv);
-> >       netif_tx_start_all_queues(priv->dev);
-> >       stmmac_enable_all_dma_irq(priv);
->
-> [Severity: Medium]
-> Will the irq_error path now call phylink_stop() without a matching
-> phylink_start()?
->
-> If stmmac_request_irq() fails during stmmac_open(), the irq_error label
-> still calls phylink_stop(priv->phylink) -> phy_stop() while the PHY is in
-> PHY_READY, triggering WARN(1) in phy_stop() and unbalanced
-> sfp_upstream_stop() / phylink_pcs_disable() calls.  Since nothing after
-> stmmac_request_irq() jumps to irq_error, phylink_stop() can be removed
-> from that cleanup path.
->
-This is a regression of moving stmmac_request_irq() ahead of
-phylink_start(), need to fix.
 
-> Also, the commit message does not mention reordering phylink_start() and
-> stmmac_vlan_restore() after stmmac_request_irq().
->
-Will add this information to commit message as well.
-
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-safety_f=
-ix-v3-0-b083bfdba935@oss.qualcomm.com?part=3D2
-
-pw-bot: cr
-
-Best Regards,
-Hongmei Xu
