@@ -1,91 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.61.253
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797209560;
-	b=ZeC5hGUU/NOnOxQiC2ZH9ylu7paislZG6v1Iog76g9EtQ6WcHWEl6pBceH/jIiLeqIWf
-	 RPFWw4muhfRDPDtEliB9w4uTQqqEaTqsXLIHGI06rqIS2MuubAELDPBXwv6AVIoHKEZm5
-	 d4apxWKyuKHEgla2foOICoeAkizYeRgpUgr0EZFpASqKaBcX0TxeTGfc7ll6bPgHvgCk3
-	 Xue+8EUgHHHQPjnXGoA3KUJk2MgHbofnQ1gMeKTkTweLP8kmP/g3UOQEyjfKibF2oPcxB
-	 DawcVferdnckXtI2W3TmsyYlDW1u+KQdv3xO3zvEmNJVj6T+ZymSXVRhcQ2Tg7Kfg6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797209560;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=23L+Q8R7+Znq1OsTesIHM/UWQtvGzPubTIvqSzajvGk=;
-	b=dF+4S+dX790qfalo8/SUw8mSFAf8QlsOHj9a8ObhKtePUegQgSkKCtCIPNvjicx7LhgG
-	 HK7weIWvWnN2kjNaSqeMeRVqgPgfrNPDwWHY5SffzMbQP41IR9eb5vMm5bECe7+butiQi
-	 cLOFmxayqc0dSq2SN0F6KN5PAOl52dhWC0nffZJFQtib4aLjkMS1tJ9VhvIxjLvlmrFtf
-	 aMqO+x4FAaQftqxTVioDXtNyN2buqS+W7EYCOqWCpqEnM8SEKqFuc3WcV7MRD7yrhCUjz
-	 6a4e5NYX5QA3sEAfGImmTAeLj0o2qEVu9CVNZ1JGYT3HS1qvSldg9cI/pOhlU8MkYHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=cx8kGOfP;
-	arc=none smtp.remote-ip=139.138.61.253
-Received: from esa8.hc1455-7.c3s2.iphmx.com (esa8.hc1455-7.c3s2.iphmx.com [139.138.61.253])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797211158;
+	b=vAvE2Be0daVKplWZhQY8P142bD0iPrPb6LycqouXEYkuwlTCWYmQnlpplYD3wtR1DVTp
+	 ev0DQC7eDsMfaYtLBUI2Euj3a/ncsqzg7QerLE0TxIkKgaNkN2g4pG5rYv20BdC7YcJKP
+	 hiGl2nC0jli1x9caVag/84pbXrsmVJedC8B2446WK3cGLI6HMf6NSRdxFpys9yV5emHRI
+	 ZHRtIzwKm7VrBpHn9hN4sPwpK4QEFLKiEemmmn6Df2zREkrp5nQKoCqbllT3oIu4uJJsy
+	 7mTQ7OrRFlZAW/pRmZWoAsMQ1JiJ0TIwGZeMh+ciT3xYQwnAWnAMUZoYNz1VJXPuQ8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797211158;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0XJLdVmSINGeGqscE5GeJkQmMmDLQsNEsJ5ZWDkM52I=;
+	b=giybsS5ZXGvfGoslOLDrzXZLENuH6eUiAWwJFFMF+76MBQk5MdALrpJYWFyaqPLWcGyV
+	 VMca3eT+03AnXeu7Bx/YDLSgaZvRur9mdh+7XM9uFyEPTTOwtG7pFXkTYL/p95RCLhr/S
+	 cJ+vDjRyBmDmO86tfuTlceXe4PDuphXj5fclPoHuHXuwbrpqpmLXAJ+Rhi8nwx3V/qdBl
+	 uF10ZJkRdas5r6QXm+xn/CIEwTyji23BQKr6LVd0M1U2olpiTU2Ht/HXMwQ/yw9/AiSfy
+	 E1Wxv6JweHtgzEvoc/qkcYbehtfWOjZak/loRlMuYDoCClMSxG0+D2tbRkVmsvyKHMw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tbvvppd1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886A4606A327;
-	Mon, 14 Dec 2026 00:52:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 886A4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 248E1606A329
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 01:19:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 248E1606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=cx8kGOfP
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1797209559; x=1828745559;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ItxzqPE5jW1tsZwmV4RJQB2AausvU4wBUO8XoCGl95Y=;
-  b=cx8kGOfPk4q4SgEryhqWOli/NtcOwJbtczQyILkF3+f4H1wEZpbcpfBB
-   /0dWqHur6+aA15f0YmQSdPBNlUtqwx1E7utzLHfkEsSDZ2yTuSQmXJPlU
-   CWd7+B2N4CzRo2VWzH2P+k/v2qGc+CWMZFP+7VBya+hE83GxKTcfUM4x3
-   k3y44yM38DnXuGZLVsacGTgzVrwvyrbRnRGn/gW8vJFAg0GkQQo59H231
-   3DufjHHGn57XYhtdEcYQ2BH3H2bO2aB3LCgUkPmBwiZot8x+KS3j5QVFq
-   MPRLatgA57ZybTmEehnnB2F7Nzq/Jm4TJLj0YqAFDgeK5y77NPwOo9XkQ
-   g==;
-X-CSE-ConnectionGUID: u0veH8UoSEy+wza5+IslhQ==
-X-CSE-MsgGUID: 3JzwsV8AQe2gX8Rh1VMCVA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="253253384"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794841200"; 
-   d="scan'208";a="253253384"
-Received: from gmgwnl01.global.fujitsu.com (HELO mgmgwnl01.global.fujitsu.com) ([52.143.17.124])
-  by esa8.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 09:52:31 +0900
-Received: from az2nlsmgm4.fujitsu.com (unknown [10.150.26.204])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mgmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 278654DCA;
-	Mon, 14 Dec 2026 00:52:32 +0000 (UTC)
-Received: from az2uksmom3.o.css.fujitsu.com (unknown [10.151.22.205])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2nlsmgm4.fujitsu.com (Postfix) with ESMTPS id D7D051000084;
-	Mon, 14 Dec 2026 00:52:31 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.5.68])
-	by az2uksmom3.o.css.fujitsu.com (Postfix) with SMTP id 8D76610001EC;
-	Mon, 14 Dec 2026 00:52:28 +0000 (UTC)
-Date: Mon, 14 Dec 2026 09:52:29 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-Message-ID: <ax86K7B-ehhL0TgU@FCCLS0092175.localdomain>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-11-steven.price@arm.com>
- <sashiko-outbox-260928@kernel.org>
- <axqkM0kkCn7dYNfJ@FCCLS0092175.localdomain>
- <7ac0e7eb-41c2-4699-8a88-9c125390b8cb@arm.com>
- <axtMARp_JffnfwSk@FCCLS0092175.localdomain>
- <978a0435-9b68-4b83-b9b1-689b4b508dcd@arm.com>
- <axvQfRDKtqaI9q7n@FCCLS0092175.localdomain>
- <dcf03baf-021b-4d22-9ccb-3b3d4d8c7e45@arm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tbvvppd1
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55e717f7c9fso28752671cf.1
+        for <sashiko-reviews@lists.linux.dev>; Sun, 13 Dec 2026 17:19:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797211157; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nLo7TKQCUUK7mm5HcUVVFcd69BuR6ROvFv4YEO3YGMy94DWQU38UucgWojtYM/7ZWF
+         6wU9mdELDPBTPY6dc/Bi5MDDyZCNIn6QTzKzKQ3w5oeqnNivoPrw53kcNFyS2+vGfu/Q
+         3zZUf5mGiGs31TMTQyU6nAowWkoT2zCHYCsKY98Rb2JOzM/0F6hqFa79MqNVqzAtnLge
+         CWStxIJqMErQzlHKkncIAhtR417WlxT7ZeljnYsNU4Ctiuf6s/YdkUW4N67maJUdhkiQ
+         bLp9UUBW/3+6L2i/LyuSM4uduZCk+yFlX4ZSinAHLhBrl57Cm3pHCqnsfOSMWKjlxaU9
+         Dl/w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=0XJLdVmSINGeGqscE5GeJkQmMmDLQsNEsJ5ZWDkM52I=;
+        fh=+Kn94FVzl6rE7mDhn4pFvEHlRshbQ57dQ5o19v04Oyg=;
+        b=MnVHoJRiMSoJbNruR63Sopm/XcwPlfoxZvnBioBST7wbqC+3HzENq3i9xW21eev6wi
+         N6/67dDHt5jhcl7zV1X6KUpbKR5CcbbUsIk1wcFelsgqi6MblTbESf1iCT9Y8Be2I17d
+         LW2VoyNL2CPQY8nxrNdcnTQW6dhgi/c2MpMyaKNF6eXWgc/VrFOGJ9aGPXWSYV/VZB3I
+         C7hOiyh1phnp0tF/RZDRVGuo9ZOEh5h4dMMPsNm8KaKHJRDlySoBF1OuMjcAp/PGm2vA
+         fgmBbfNRbwcVYzNrqU7nkt2watJdpS0pekhQrXAEJFLa2ahKfkSoEXWlg5IUZdV4HayW
+         anQw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797211157; x=1797815957; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0XJLdVmSINGeGqscE5GeJkQmMmDLQsNEsJ5ZWDkM52I=;
+        b=Tbvvppd1VsUJxaeo/HBMyrjhA0pdSJvocb9KQBnPmK3wQV5Clo0NsErLxW/nWXILy9
+         wAnCXPjb49k2OUE9y53wzD1g3cfSN4Pz/KYRaRrYnkveEyCeqpDBgrQsJCPYtc/LkUw+
+         g9PlUqP2/qNEMydUOVOs6kQlPNeSXoicDH7q3/v2FPsqYoCfSW3NORAcmz9YPSG55uqG
+         9cgRILOwyeH5vo6TjYCb6g/wge96H3IGG9dKblySEY9G7r7jbQKU5v34eYdw9smN+T9n
+         CzvyStmaGYsfVNoOmzCUS+HOXcrhDFOeIDJfize2BUVy4Kthkr6WlsUve3NpxQInEj7g
+         o0dw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797211157; x=1797815957;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0XJLdVmSINGeGqscE5GeJkQmMmDLQsNEsJ5ZWDkM52I=;
+        b=0IutjAGuGLv3R8T+vuYlvlgeNb8W2gQ1oBAvIzdMwwL+tlDgPZOdaUZYmrbQMY+pMt
+         qCHTmZzWFbBVrRb28BrB3dUF1O5T6lM3jBSA3/lwv059T9uGI8GyJP+FPRrnmJ3mYppJ
+         2J64xNK1zfZrJOzD9UtHUWvzrdSPgCjNXU273w4y3mveFdsqguY6zG2rTecHKartifZI
+         Av48d0WMa7WuD09mWJ8R9Ucv/mPEZb1iH/Ylwawux7ecnWeKSsxozGNPQU4IcXcrJ/r/
+         J7a3DP4KcUQlpkc3o6WeIVqna13HQTAvTOdBzFusopoIUkekRkEtyBvAbSnupcCTzAqB
+         stvQ==
+X-Gm-Message-State: APuU4Z9HY/BADD41wUXjwogyMsZaO4hB9SeqAJtTNYpnyyN9X+9Pb9kD
+	7+2YAYXvtBcnFWFVWZLG9H585F2RBxykL3ING+2AURQrGqPaPBCIdVMzrNRta4IRZaLrX/rd7K1
+	MSv622u9Ih+rwk6cIXfSszNrYtuSTD6QLX8Ra
+X-Gm-Gg: AZFdTZeJG6Gqv5IRy47BDAwMrbf0jBkbtd7c5L/d+ao9M/PGVQeEK5Vpm7EJATBzRI6
+	f5oTVaIqMuCiAfGk3Of6/8B836dwcIG2MMv1yPu/+VhZ9bc/1I3GYDfgfZHoKuvIEpjXHjvA8jE
+	S1rLQ0pgl+kqOjFlyNsNbsVB25XuZqTVohMFLMRI4nWWzO3LW+ASEXE3vHGTGOqs+ve0wfkHW2J
+	YD4sv8KgBiTvJukbNW+xFHtkZUlBHjBHMvLRuRmdruUUukiIJv3hOk7NQsVWMgwed+QjEb6XVC0
+	P/PZZqMhaMvjWcFBPbtbUN6xEPaacLEzNqVH1RE0kLnrLx9OlOQ6ovNDnNHEr1srM650u9gpXGu
+	+s3H6vh1WfPBwQ+n4NyK3itGvrDOkA5XsFeSJisQ=
+X-Received: by 2002:ac8:6101:0:b0:560:2272:5937 with SMTP id
+ d75a77b69052e-56022725d42mr28395141cf.31.1797211156975; Sun, 13 Dec 2026
+ 17:19:16 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -95,128 +103,136 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <dcf03baf-021b-4d22-9ccb-3b3d4d8c7e45@arm.com>
+References: <20261211102821.1874867-1-peteryin.openbmc@gmail.com>
+ <20261211102821.1874867-3-peteryin.openbmc@gmail.com> <sashiko-outbox-263188@kernel.org>
+In-Reply-To: <sashiko-outbox-263188@kernel.org>
+From: Peter Yin <peteryin.openbmc@gmail.com>
+Date: Mon, 14 Dec 2026 09:19:05 +0800
+X-Gm-Features: Aa3M54qLcTlOHaaO9ND4Jw62IvbgCZpM4UDtnCYrs3JThVetQoDLxT4EU6L2klM
+Message-ID: <CAPSyxFRUp7j6EYKj9Q4-mVUcMEjJsaAvyeUrac6B3SeWszxsGg@mail.gmail.com>
+Subject: Re: [PATCH 2/2] ARM: dts: aspeed: baliisland: add Facebook Baliisland BMC
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Steve,
+<sashiko-bot@kernel.org> =E6=96=BC 2026=E5=B9=B412=E6=9C=8811=E6=97=A5=E9=
+=80=B1=E4=BA=94 =E4=B8=8B=E5=8D=886:57=E5=AF=AB=E9=81=93=EF=BC=9A
+>
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] ARM: dts: aspeed: i2c1..i2c15 use clock-frequency instead of
+>   bus-frequency
+> - [Medium] ARM: dts: aspeed: i2c4 mctp@18 lacks mctp-controller on bus
+>   or muxes
+> - [Medium] ARM: dts: aspeed: mac2 rmii3 pinmux conflicts with GPIOC0 and
+>   GPIOD3
+> - [Low] ARM: dts: aspeed: standby-power-regulator uses deprecated
+>   non-generic name
+> --
+>
+> commit 43ccfd439058afd4ef61093ce0d6639ce2f1393a
+> Author: Peter Yin <peteryin.openbmc@gmail.com>
+>
+> ARM: dts: aspeed: baliisland: add Facebook Baliisland BMC
+>
+> This commit adds the AST2600-based device tree for the Facebook Baliislan=
+d
+> BMC and registers it in the Aspeed DTS Makefile.
+>
+> > diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-baliisland.dt=
+s b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-baliisland.dts
+> > new file mode 100644
+> > index 0000000000000..98a21271e3f73
+> > --- /dev/null
+> > +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-baliisland.dts
+> > @@ -0,0 +1,1232 @@
+>
+> [ ... ]
+>
+> > +     standby_power_regulator: standby-power-regulator {
+> > +             compatible =3D "regulator-fixed";
+> > +             regulator-name =3D "standby_power";
+>
+> [Severity: Low]
+> Should this node use a generic regulator-* name such as
+> regulator-1v8-standby instead of standby-power-regulator?
+>
+> Documentation/devicetree/bindings/regulator/fixed-regulator.yaml marks
+> non-generic node names as deprecated in favor of the regulator-* pattern.
+>
+> [ ... ]
+>
+> > +&mac2 {
+> > +     status =3D "okay";
+> > +     phy-mode =3D "rmii";
+> > +     use-ncsi;
+> > +     pinctrl-names =3D "default";
+> > +     pinctrl-0 =3D <&pinctrl_rmii3_default>;
+> > +};
+>
+> [ ... ]
+>
+> > +     /*C0-C7*/
+> > +             "SGPIO_I2C_MUX_SEL-O",
+> > +             "", "", "", "", "", "", "",
+> > +
+> > +     /*D0-D7*/
+> > +             "", "", "",
+> > +             "UART1_MUX_SEL-O",
+>
+> [Severity: Medium]
+> Does pinctrl_rmii3_default conflict with GPIOC0 and GPIOD3 on &gpio0?
+>
+> In drivers/pinctrl/aspeed/pinctrl-aspeed-g6.c, the RMII3 group claims H24
+> (GPIOC0) and E26 (GPIOD3), and aspeed_g6_pinmux_ops sets .strict =3D true=
+.
+> Once &mac2 probes, any GPIO request for SGPIO_I2C_MUX_SEL-O or
+> UART1_MUX_SEL-O fails with -EINVAL in pin_request().
+>
+> Switching &mac2 to pinctrl_ncsi3_default avoids claiming H24 for NC-SI,
+> and the E26/GPIOD3 conflict with RMII3RXER also needs to be resolved to
+> match the board wiring.
+>
+> [ ... ]
+>
+> > +/* I2C2 */
+> > +&i2c1 {
+> > +     status =3D "okay";
+> > +     clock-frequency =3D <400000>;
+> > +     multi-master;
+>
+> [Severity: Medium]
+> Should &i2c1 through &i2c15 set bus-frequency instead of clock-frequency?
+>
+> aspeed_i2c_probe_bus() in drivers/i2c/busses/i2c-aspeed.c only reads
+> bus-frequency and ignores clock-frequency, so all 15 buses remain at the
+> 100 kHz bus-frequency inherited from aspeed-g6.dtsi instead of running at
+> 400 kHz.
+>
+> [ ... ]
+>
+> > +/* I2C5, MCIO Buses */
+> > +&i2c4 {
+> > +     status =3D "okay";
+> > +     clock-frequency =3D <400000>;
+> > +     multi-master;
+> > +
+> > +     mctp@18 {
+> > +             compatible =3D "mctp-i2c-controller";
+> > +             reg =3D <(0x18 | I2C_OWN_SLAVE_ADDRESS)>;
+> > +     };
+>
+> [Severity: Medium]
+> Is mctp-controller missing from &i2c4 or its subordinate mux buses?
+>
+> In drivers/net/mctp/mctp-i2c.c, mctp_i2c_adapter_match() requires the
+> mctp-controller property on each OF-backed I2C adapter before
+> mctp_i2c_add_netdev() attaches a netdev.  Without it on &i2c4 or any of
+> its mux child buses, no mctpi2c network devices are created for mctp@18.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211102821.18=
+74867-1-peteryin.openbmc@gmail.com?part=3D2
 
-On 12/11 16:11, Steven Price wrote:
-> [...]
-> >>>>
-> >>>> No, this is an RMM bug. RMI_GRANULE_RANGE_DELEGATE is supposed to skip
-> >>>> granules in the UNDELEGATED state. See Failure condition `state`, which
-> >>>> says:
-> >>>>
-> >>>> "While processing the target range, the RMM encountered a Granule whose
-> >>>> state is neither GRAN_DELEGATED nor GRAN_UNDELEGATED."
-> >>>
-> >>> I'm not sure why we would expect the granule state to be in the
-> >>> GRAN_UNDELEGATED (or GRAN_DELEGATED) here.
-> >>>
-> >>> If another vCPU has already completed RMI_RTT_DATA_MAP for the same IPA
-> >>> using the same PA, wouldn't the granule be in GRAN_DATA state, in which
-> >>> case RMI_ERROR_INPUT from RMI_GRANULE_RANGE_DELEGATE is expected?
-> >>>
-> >>>>
-> >>>> The interesting question is, did RMI_RTT_DATA_MAP also fail ?
-> >>>
-> >>> I didn't see RMI_RTT_DATA_MAP return an error for that IPA range.
-> >>>
-> >>> However, realm_map_protected() explicitly handles RMI_SUCCESS with
-> >>> out_top == ipa by setting ret = -EAGAIN and jumping to err_undelegate.
-> >>
-> >> There are two things here :
-> >>
-> >> 1. RMM must not return out_top == ipa if there already exists a mapping, it
-> >> should report the ranges that it matched.
-> >>
-> >> 2. Lets say the first CPU succeeded in the Granule delegate and is in
-> >> the DATA_MAP. Since we use the write lock for faults, only one should
-> >> proceed with the DATA_MAP and complete it before the lock is released.
-> >> So, definitely the second CPU must not see the partial progress and
-> >> hit a RMI_BLOCKED or RMI_BUSY. So the second CPU must observe GRAN_DATA
-> >> like you said, but the RMM must behave as (1).
-> > 
-> > I agree with (2).
-> > 
-> > On (1), I agree that out_top must advance once the RMM has matched the
-> > entry. But TF-RMM checks for a pending IRQ **before** checking whether the
-> > first leaf entry matches the requested PA, so it can return RMI_SUCCESS
-> > with out_top == ipa even if the mapping already exists. My log doesn't
-> > show out_top, so I can't confirm that this was the path taken.
-> > 
-> > Does this make sense to you?
-> 
-> I've taken a look at this - and I think you're right there's a real 
-> issue here. Ultimately it comes from the loosening of the behaviour when 
-> the delegate fails - previously this code just returned assuming another 
-> CPU was handling it. Now we continue and try the map and get things in a 
-> twist if the map returns early.
-> 
-> Ultimately we should be holding a write_lock on mmu_lock so we can't 
-> actually race within the sequence (but we can have a pending fault from 
-> before the mapping, so we still have a minor race). Based on that we 
-> know that we only need to undelegate if we delegated in the first place. 
-> So we can use delegated_phys to decide whether to do the undelegate in 
-> the error path.
-
-Thanks for the explanation. This makes sense to me.
-
-> 
-> The upshot is I have the below patch. I don't have a good test case to 
-> trigger the problematic behaviour so it's possible I've still missed 
-> something, but the logic seems sound to me and it seems to work in the 
-> happy paths. Let me know if you spot anything or hit further bugs.
-
-Thanks, the following diff looks reasonable to me. I'll test this series
-again with the diff report whether it fixes the issue for me.
-
-Thanks,
-Kohei
-
-> 
-> Thanks,
-> Steve
-> 
-> ---8<----
-> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
-> index 9851ae67e4a2..a0d14441e092 100644
-> --- a/arch/arm64/kvm/rmi.c
-> +++ b/arch/arm64/kvm/rmi.c
-> @@ -753,11 +753,12 @@ static int realm_map_protected(struct kvm *kvm,
->         phys_addr_t phys = __pfn_to_phys(pfn);
->         phys_addr_t rd = realm->rd_phys;
->         phys_addr_t delegated_phys;
-> -       phys_addr_t phys_top;
->         unsigned long ipa_top;
->         unsigned int retries = 0;
->         long ret = 0;
->  
-> +       lockdep_assert_held_write(&kvm->mmu_lock);
-> +
->         if (WARN_ON(!IS_ALIGNED(map_size, PAGE_SIZE) ||
->                     !IS_ALIGNED(ipa, map_size)))
->                 return -EINVAL;
-> @@ -836,13 +837,15 @@ static int realm_map_protected(struct kvm *kvm,
->  
->  err_undelegate:
->         /*
-> -        * Keep completed mappings: unmapping them would destroy their RIPAS.
-> -        * A range which cannot be undelegated remains owned by the RMM.
-> +        * Only release unmapped granules covered by delegation progress.
-> +        * mmu_lock excludes other mappings until cleanup completes. If a
-> +        * previous fault already mapped the granule, delegation made no
-> +        * progress and there is nothing to undelegate.
->          */
-> -       phys_top = phys + ipa_top - ipa;
-> -       if (WARN_ON(rmi_undelegate_range(phys, phys_top - phys))) {
-> +       if (phys < delegated_phys &&
-> +           WARN_ON(rmi_undelegate_range(phys, delegated_phys - phys))) {
->                 /* Progress is unknown, so pin the whole range. */
-> -               for (; phys < phys_top; phys += PAGE_SIZE)
-> +               for (; phys < delegated_phys; phys += PAGE_SIZE)
->                         get_page(phys_to_page(phys));
->         }
->         return ret < 0 ? ret : -ENXIO;
-> 
+Thanks, I'll address this in v2.
