@@ -1,73 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249210;
-	b=3R92nNq2FxWrT8BOUunTNAtin88wXVegTivOVFtFUzJgbhkzpcbMOumNOxnm/b8LaUbU
-	 dAg5Eb/gE8j1V9PHUUJ+nHfJvxTF5QjFxo0T8Ok8zeHBNFS8rmRwrGztiSf3+ikvpble+
-	 l08k14TmcAt1a0zwGGCb7pJgICj7qRD75rwDVRTi0voYCVYfIwBkVT5mxzCvMmHfSIb7j
-	 tpF5TDdDZFLx+mDfTeEozIp8bwl22ZeR1NSkj+MGX4AO1TYNDRr88F0JI/UGnarvnQ3xn
-	 F/N7SRV9z7tAZsO6nTY2MyaDoFErOw7to1WmgZ0F2EmJali+MkG5FafoRamWWY4JDzQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249210;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=OIAibSUcgj/jpq80C0SPeWju8i9oBI+JJHmS8qsZB5A=;
-	b=WZY6ndosa4tXEMRIMnK8afWe1uyTefsgxJ9Mcx7zivKxYIigmBX+yAgc28K9PTEj0uVm
-	 q1ov4an1dJh+dadqKhvJ7f9tfcMI80VG2Wc5ag0BploCmzlMClQ4R9ZaVilmdzbWvAxgf
-	 +RxvxS0Eig7r8lVHDn1mDqP8d2VFKtRVVJmlw2WByXOKv8NsjS4J6+nHQ44kTyYWwq5Ao
-	 NVGzpLV+1EURLPgOIBvIlOlGSGndovm5EpxYI7nwKS1jCqw/SeH7f5aJOYGKunTI1CUl8
-	 dFwzKGLoVBTW7Dk1Nl6y5TmnX+Bt1nQL1eZeXLj+meq2otUk8ALtFTtjcarHrGXPS5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kac2lZaR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797249752;
+	b=BD4OfSTHJPYXQ525kZiY9+wyDoksiqsEMrqev//tB+xdp5ww547HLnD9gOpo/qFSjQWc
+	 UMVk8K2yY1+EB7b4GzoNd6IeoejL2tQ+VmZyJPxgrOkSRttTN6UCSMD4KZBouvKltHuaM
+	 vnapozxHEKAF35mI7YYHE5UXgrAw+d5jXSO3SvIm4KKtLRPTwEzZAdwFNPDCfmwEwSusH
+	 U6mx1zDDGgIIBWmgWRBX1K0TJaXgBMouxEhjlH9PPX/gizcUdUp9awOPJeaxX6/jLSzce
+	 kx6o9M7Ei//MupXwjfIO/c1AjX6B1jDoUOi40R7Sv4/sDiUuVjolbL3bRRdqKva6+aQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249752;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=tl8cpMigcLMl0U1t2lS3tw6zdNsDjq+kGwFPGeuz8ZE=;
+	b=Y4i6z6TAnH15fCg+xyLaN2GjvtERyO5B4n/BgqJJcsOSdkv7xLFyCAKWvm7KDKXTJUMI
+	 CTBpCxI4XUFFQQMo5rkNeapVnOEtKwA9gjqkcxbQMtPV3kvEOaHAxAwa00EBoZGKy4XhY
+	 ABomcNXnQV8jfTMBUV1YA7O1O8dZTGei3vRTVVyYGOPAZ8Gon87gT1oSqa5wOqe0vUUOn
+	 BbdFN3CENaj5HRfJBHpzMM0RlkFHDpVoRJQBEv8UtUCr4rvWjFverjkSHD1SEJi4XX9w6
+	 KKO6PJ2N+CpSMM11RidV2+Mly/TIbjwSRzpLOomFvNA4jZ0U19u8Ep46541GSZKRzzA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=eDVVfjvD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29093606A32D
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 11:53:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85759606A327
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 12:02:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85759606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kac2lZaR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 556AE1F00936
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 11:53:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797249209;
-	bh=OIAibSUcgj/jpq80C0SPeWju8i9oBI+JJHmS8qsZB5A=;
-	h=Date:From:To:In-Reply-To:References:Subject;
-	b=kac2lZaRqRP8OyHL7JF4Xeh5lUiuk6goVw/dAU0qZcfuGV860EPVX1zERNJE568ld
-	 Xssk3k+ia1v2NvUST3boSwtIx/WT9+WGNHtK4Bp3IGcRSRro3jxU5CUeGTAEsS2o1Y
-	 0VCaIYjmxBabpX4AJIbeTrA24E0vArvQxtn82NP3+tZAuMcG2aQkSccAHXiUIgXZfY
-	 60MyEGhr8tL3YSITZB7oNhiuKZM6zGqgIaXXY4Nu9qyb/rE9JKLryB8PXd8Ogpmr8r
-	 US5ipOVY/Q0BazEueqGwTCxevI9wSOa3ixW5FzOhKoM7o8ozQXC1i/AsrvHYHHrMNQ
-	 xCgvMxxk3X3Ag==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 685B1198003A;
-	Mon, 14 Dec 2026 06:53:27 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Mon, 14 Dec 2026 06:53:27 -0500
-X-ME-Sender: <xms:ttgfa5nWJ0ZSxIuM5vxDuCfJ-_O0qCm05jPbYPBdC6FVb4W0j8TNWg>
-    <xme:ttgfa_qoXgi8Qp_BOLdgyAgIEC6EqZxHfl6Kp7zPKItbapR0lCIoU3skdLB1jNLFA
-    CFU-gP9IKTJtskjxEPZKhko2SrOwPTzIfmbI5wkiTp9ANGysSLpmBkZ>
-X-ME-Proxy-Cause: dmFkZTFotv9Gn91G+opZT+yuW7RsO+TSAQDa2iFyFIDb4E0sPR/1WtMoRZbl5qAQ5bk+oi
-    knowcEE0qaOHpKgLWDWh3hltVPzFhGd8mkVkzazW0ZvRBm3xnv8cyqu8jJ0CcI0lkIeFW1
-    4G3IJZKA9thlhcuvdS2Sye4xCvaAj22wbYgoiYqokGPivItTXPQHxbAsCBmfRvpxr3jfQ/
-    wvSOg3npeVAh2RQCetR4i76hnyiS3McmPLmE5eUsQTQXD89aFd+oFT+decWCofJpU3GorT
-    10LtaK/qAetQrExnoscnxyxGSNAfuypalwl8RiBpOD4/IT4TH7AfkBdR0t+cHnB6nqNVdr
-    n/D3oTslfRmnO37d3RFhZGQVqgHs63L4/R/kOrWBJF9H96zVfjYZGHkaxbni55JjSNBjvM
-    PEq9gz3LuzfGFyKhfwG7Jm7393l6P4HtOTAAWazK09WAdbwnQ64BIMFJWm6gEP71+oLiYt
-    eHQRy3fEv1hjqqyME4Xl6B1Nxl6bxa2u4eQzB1QpTjpjLHcPQZP7mxy+UUyBvtXfc1HEWr
-    uht6tKrxoXKN22MTdicIoNFsBw0aYdtlyV3o1S4r+pqlf63a+jPEDFTBsdfMOz2ES1lS5y
-    Zxm7B1z62g9t5DBEnTrVds80MS0hdPYE0K28/lsgEiabiorOneDx5dgOO/NQ
-X-ME-Proxy: <xmx:t9gfa1YPPjMCAK8tr-U7ROzohBeU5cbMVrm5qmuoX0Aa92SVF2iw5A>
-    <xmx:t9gfawu3E-ijOkjKdsxUJUYIs6sNR_LTnWDz1svOSSuUfPaQJyXkkg>
-    <xmx:t9gfa3GEkapK7XM3xbnwity5FVKqlNjArHElMge4BSSWFJJEJ_lGtg>
-    <xmx:t9gfa7zh8CT52ZKrdzXhiFEHviq21z9sp-94UspVUxneKn-pKnD5GA>
-    <xmx:t9gfa2gNLXvwRLg5la4mkrYSXWvqhftBXNchV1UxXhYVzo8Hh9l7bRC_>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 25B172F8005B; Mon, 14 Dec 2026 06:53:26 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=eDVVfjvD
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c527383d51eso485882566b.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 04:02:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797249751; cv=none;
+        d=google.com; s=arc-20260327;
+        b=N1YnbsAvLoiC5B+Q6PDfO3EvxFAStU9x4Fbj524AG+HszdMy2tKRn+flwRgJ6MQZIx
+         PhhHIgbOHfvz48wm5f7JVpIpKTPR2deRqXb0QjRFIqiGLZk1IDmyu6XOHTn8/uWk5He/
+         u/HTv+YVukimpybxbVtDE5atY64tRdLGDDZR56+8huA0RmoQrs3QBFTnY+pTkX1fgTXY
+         8VLYG/Sz0wtVlS/OaMtszxnFud+t1HVNbUFLgQjJ2lEgqQVCNXunBi3EWb4havSeWFhf
+         Iu4Hk1sU0f2wxNIOWb5IT1JEht8cR/g/2pR1YXdzqgRDuKTUMl2H2ij4v6xsPSYgBunX
+         iNKA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tl8cpMigcLMl0U1t2lS3tw6zdNsDjq+kGwFPGeuz8ZE=;
+        fh=hR24CXWAuy23EkoeoPud2FCHcHpAVPyusII6WacEDJk=;
+        b=DEXRkYthYkwAy4q3uAc5+OjvcY81LfLdtKZ+aTU67GWUGIIHJgqSWVky3YmRL3riCN
+         2C5TC77bhPTDl7XZX6crMCM5kZtwz0KlYdMZmnqSYLxSkcsxgMm+6PZQNRPBKBXRywCf
+         pKbf0ARceUciWqND4WVgMTpDTknPTokBVqKrVydMlvrOyko3Tz6QbW+lr9QTD5wrR8p/
+         q2w9/IFl0XYHhuhsbiDyWjnitxh7Fto3aG7cqiJQfVvQeq02727R2rZ+w3Cthxes8t/J
+         qYwTw/LmNKi2LR4HTY8vVRywPwBWC2U49TDcJO7y0PQWWPi7qPxbhJ6cJTgenl20ZpI3
+         zTpg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1797249751; x=1797854551; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tl8cpMigcLMl0U1t2lS3tw6zdNsDjq+kGwFPGeuz8ZE=;
+        b=eDVVfjvDb6Zr+qqHr2JJh33uEadgYNgz+eNtXWz8xAWMnHActeej7/bxGYcOVbbSoT
+         mujUWL1YPZeWE4HDOAu092pIIZjqgh4x8vFhXcK9OjdJBGOhdedgao7wmiAxT7IfQqiv
+         dsILB6ee/7jyUhFz9ZphjxGobvJOvycuztPCDxn29+n1yutAgmH5C/6au2ObIS0hQLA8
+         Y+4adv0u7sstrvVJGDiR6fN7FucxCkwh9rGsqHECPhCXkk597+sHGA6kmrrWaSSNpG2S
+         1hITFg+1WP6Gem80+t5s74unEbhhUeV46F9pfTzxdBRsOfk6HeM+hj6H2p1YwdEPp5iT
+         mWkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797249751; x=1797854551;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tl8cpMigcLMl0U1t2lS3tw6zdNsDjq+kGwFPGeuz8ZE=;
+        b=Ec7u4vPVJzo1d7u1vPgaWTBfTpnr28dbc3wk7FOKx2S3MOhMrtlHSgcS6ASQXiYRFM
+         XcxUyNwjgfJjWGuqiXfaJR7P+LJTVCtSZRy5wFcVRtrtf1DgyYU2DdQanq7E/+s8rrn5
+         2sRUTjozHnd2cNDHIMf9p7E+rXhOke4hgS+RIKe/iw6KLz8lfRM/VNgvPBuGOVZixz/B
+         k1Of6c/7WsGWh/xr+QpL18e+mDcJ6L2FPHtPfN/io3NnCEr63aPMdvpCh0TJT65dYvRx
+         RRkaE6RKPSYovtGre+Crwnych9kmQQ7mCNeiNCibgC4+tmEOiR6zzOjNZRJ1ec1SYKE/
+         V9RQ==
+X-Gm-Message-State: AB4q+uHDDIEX9pMwMS2MtVrcovyxPXaudimtSrECwgO9QkIIRW6UhhbU
+	n8h4wz4066xDFGTQtvXlewYXKDSKpwPc7JkxJBXnnNEmhNvuyfCwyNDMFs5MT2sgfZdfXGXhmWU
+	we8sGcLHf8rwiGvT/Zq0ppoaunFqtkcCUG3vwwU221Q4pfs4YP9b5dlddWw==
+X-Gm-Gg: AZFdTZd4u87SPzvCptX/2/gW9WAanCgAp1S/xlzhHSMYQli3Vf5l2cupK8rjf3VtYge
+	qjoQbFs7wkWB50KvgTmmu9d02otRWoI4fz6xdmJCa42pLnQMGqrLckcZYKYk2Fk51lwqtrvC8nI
+	MOfwIybMaAuVcBA9SXsuLh2ZAsW8TpIznr3xfQkYcyh8mdAYejLW99FvN2k/GTKImtv8Qe0h9XD
+	3BcgxwKmy06KicOywt5ob7yfkI7g9hOPl+UQwpyh4ZXHcQwdwHzhPTTHiMnRQUczTzpZhjdiEwn
+	KIjy0UeZF8hK1QzxRtavhdZNAfSipCkUO3zzfyecApRc4cImPl9Ry5/CNIAMWwMIkmeR8P3nqVs
+	pHYXw/K2EQn0RI1qho3G8usrlp3O2rwxS1b77ucBeJzk6qII9Cr8mKdNlB+zzfAPpjUaVMjji/8
+	Pc3VAK/8tnnoUkebs=
+X-Received: by 2002:a17:907:6c17:b0:c2e:4397:7c82 with SMTP id
+ a640c23a62f3a-c55e9da1a06mr511254966b.6.1797249750776; Mon, 14 Dec 2026
+ 04:02:30 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,67 +104,151 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AIwb5l8H4bXs
-Date: Mon, 14 Dec 2026 12:52:51 +0100
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: sashiko-reviews@lists.linux.dev, linux-gpio@vger.kernel.org
-Message-Id: <12221111-c0d1-4212-8d46-2e1e58d5c00b@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-268485@kernel.org>
-References: <20261214114051.3127-1-kaloz@kernel.org>
- <sashiko-outbox-268485@kernel.org>
-Subject: Re: [PATCH] gpio: octeon: Expose lines 20-23 on CN30XX, CN31XX and CN50XX
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261214-hd3ss3220-irq-v1-0-47cf854dcb42@flipper.net>
+ <20261214-hd3ss3220-irq-v1-2-47cf854dcb42@flipper.net> <sashiko-outbox-268463@kernel.org>
+In-Reply-To: <sashiko-outbox-268463@kernel.org>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Mon, 14 Dec 2026 16:02:23 +0400
+X-Gm-Features: Aa3M54pDTMiAKwV9brUABToSSHrefuwJwr4WuvlsqPPtqQ3xXvJFG1df4t7Ztr4
+Message-ID: <CAKTNdwFnjhM0+M5C4xL8zSg-t3Wm6sSfx9CKEOYktkApEtEhmQ@mail.gmail.com>
+Subject: Re: [PATCH 2/2] usb: typec: hd3ss3220: Clear the interrupt status
+ before reading the state
+To: sashiko-reviews@lists.linux.dev, 
+	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
+Cc: linux-usb@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026, at 12:49, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] gpio: octeon: bit_cfg_reg() accesses MMIO past 0x100-byte DT
->   resource
+On Mon, Dec 14, 2026 at 3:43=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] usb: typec: hd3ss3220: probe race wedges falling-edge IRQ
+>   before request
+> - [Medium] usb: typec: hd3ss3220: hd3ss3220_irq() drops update and
+>   returns IRQ_NONE
 > --
 >
-> commit fcae4af853364f429e69f6c64081465ffefe951b
-> Author: Imre Kaloz <kaloz@kernel.org>
+> commit 1dafa449b7e37cb763bdf9c4037e63f153244c77
+> Author: Alexey Charkov <alchark@flipper.net>
 >
-> gpio: octeon: Expose lines 20-23 on CN30XX, CN31XX and CN50XX
+> usb: typec: hd3ss3220: Clear the interrupt status before reading the stat=
+e
 >
-> This commit increases chip->ngpio from 20 to 24 in octeon_gpio_probe() on
-> CN30XX, CN31XX, and CN50XX SoCs.
+> This commit reorders hd3ss3220_irq() and hd3ss3220_probe() so that
+> HD3SS3220_REG_CN_STAT_CTRL_INT_STATUS is cleared before
+> hd3ss3220_set_role() reads the attached state and updates the USB role
+> and VBUS.
 >
->> diff --git a/drivers/gpio/gpio-octeon.c b/drivers/gpio/gpio-octeon.c
->> index bfa1eaee5836f..f8fede47d943a 100644
->> --- a/drivers/gpio/gpio-octeon.c
->> +++ b/drivers/gpio/gpio-octeon.c
->> @@ -104,7 +104,11 @@ static int octeon_gpio_probe(struct platform_device *pdev)
->>  	chip->owner = THIS_MODULE;
->>  	chip->base = -1;
->>  	chip->can_sleep = false;
->> -	chip->ngpio = 20;
->> +	if (OCTEON_IS_MODEL(OCTEON_CN30XX) || OCTEON_IS_MODEL(OCTEON_CN31XX) ||
->> +	    OCTEON_IS_MODEL(OCTEON_CN50XX))
->> +		chip->ngpio = 24;
->> +	else
->> +		chip->ngpio = 20;
+> > diff --git a/drivers/usb/typec/hd3ss3220.c b/drivers/usb/typec/hd3ss322=
+0.c
+> > index f8204b4a9c0ba..e8b93da9f491c 100644
+> > --- a/drivers/usb/typec/hd3ss3220.c
+> > +++ b/drivers/usb/typec/hd3ss3220.c
+> > @@ -278,16 +278,17 @@ static irqreturn_t hd3ss3220_irq(struct hd3ss3220=
+ *hd3ss3220)
+> >  {
+> >       int err;
+> >
+> > -     err =3D hd3ss3220_set_role(hd3ss3220);
+> > -     if (err < 0)
+> > -             return IRQ_NONE;
+> > -
+> > +     /* Clear first, so that a change from here on asserts INT_N again=
+ */
+> >       err =3D regmap_write_bits(hd3ss3220->regmap, HD3SS3220_REG_CN_STA=
+T_CTRL,
+> >                               HD3SS3220_REG_CN_STAT_CTRL_INT_STATUS,
+> >                               HD3SS3220_REG_CN_STAT_CTRL_INT_STATUS);
+> >       if (err < 0)
+> >               return IRQ_NONE;
+> >
+> > +     err =3D hd3ss3220_set_role(hd3ss3220);
+> > +     if (err < 0)
+> > +             return IRQ_NONE;
+> > +
+> >       return IRQ_HANDLED;
+> >  }
 >
-> [Severity: Low]
-> Does exposing lines 20-23 access MMIO past the 0x100-byte DT resource
-> mapped in octeon_gpio_probe()?
->
-> In arch/mips/boot/dts/cavium-octeon/octeon_3xxx.dtsi, the
-> cavium,octeon-3860-gpio node declares reg = <0x10700 0x00000800 0x0 0x100>,
-> and octeon_gpio_probe() maps that window via
-> devm_platform_ioremap_resource() without checking resource_size().
->
-> Configuring direction on lines 20-23 calls bit_cfg_reg(), which returns
-> offsets 0x120-0x138 and extends the unreserved writes past 0x100 (already
-> present for lines 16-19).  MIPS64 ioremap returns a direct XKPHYS address
-> so this does not fault today, but the range is never declared or reserved.
+> [Severity: Medium]
+> If hd3ss3220_set_role() fails after INT_STATUS has already been cleared,
+> can this silently drop the state transition and misreport the handled
+> interrupt as IRQ_NONE?
 
-Right, and it predates this patch: lines 16-19 already use the XBIT_CFG registers
-at 0x900-0x918, past the 0x100 bytes the SoC device trees give the GPIO node.
-Nothing faults on MIPS64, but the window should cover them. I'll send a device
-tree fix for the MIPS tree that sizes the GPIO reg to cover the XBIT_CFG registers.
+True, but quite far fetched. It requires an I2C read to fail
+immediately after a write on the same bus to the same device
+succeeded, and the result IMO is not worse than what this code did
+before. So I'd rather not special-case it, as the complexity of
+retries would outweigh the benefits for this super-rare edge case.
 
+> Previously, an I2C read error in hd3ss3220_get_attached_state() left
+> INT_N asserted so level-low IRQs could retry.  Now INT_N is already
+> deasserted, leaving role and VBUS stale until the next event, while
+> returning IRQ_NONE makes irq_thread_fn() count it as unhandled.
+>
+> > @@ -512,10 +513,6 @@ static int hd3ss3220_probe(struct i2c_client *clie=
+nt)
+> >       if (ret < 0)
+> >               goto err_unreg_port;
+> >
+> > -     ret =3D hd3ss3220_set_role(hd3ss3220);
+> > -     if (ret < 0)
+> > -             goto err_unreg_port;
+> > -
+> >       ret =3D regmap_read(hd3ss3220->regmap, HD3SS3220_REG_CN_STAT_CTRL=
+, &data);
+> >       if (ret < 0)
+> >               goto err_unreg_port;
+> > @@ -528,6 +525,10 @@ static int hd3ss3220_probe(struct i2c_client *clie=
+nt)
+> >                       goto err_unreg_port;
+> >       }
+> >
+> > +     ret =3D hd3ss3220_set_role(hd3ss3220);
+> > +     if (ret < 0)
+> > +             goto err_unreg_port;
+> > +
+> >       if (client->irq > 0) {
+> >               ret =3D devm_request_threaded_irq(&client->dev, client->i=
+rq, NULL,
+> >                                       hd3ss3220_irq_handler, IRQF_ONESH=
+OT,
+>
+> [Severity: Medium]
+> Can moving hd3ss3220_set_role() between clearing INT_STATUS and
+> devm_request_threaded_irq() permanently wedge falling-edge interrupts?
+>
+> hd3ss3220_set_role() performs sleeping I2C, role-switch, and VBUS
+> regulator calls while client->irq is still disabled:
+>
+> hd3ss3220_probe()                 Hardware
+>   clear INT_STATUS (INT_N high)
+>   hd3ss3220_set_role()
+>     ...                           attach/detach sets INT_STATUS
+>                                   (INT_N pulled low, IRQ disabled)
+>   devm_request_threaded_irq()
+>     qpnpint_irq_unmask()          <-- clears LATCHED_CLR; INT_N stays low
+>
+> On falling-edge platforms like arch/arm64/boot/dts/qcom/lemans-evk.dts
+> (IRQ_TYPE_EDGE_FALLING on pmm8654au_2_gpios), qpnpint_irq_unmask() writes
+> QPNPINT_REG_LATCHED_CLR when enabling a disabled IRQ, discarding the edge
+> that occurred during hd3ss3220_set_role().
+>
+> Because the HD3SS3220 holds INT_N low until INT_STATUS is cleared, no
+> future falling edge arrives, leaving the port with stale role and VBUS
+> state and permanently losing further interrupts.
 
-Thanks,
-Imre
+The hardware is pretty clearly level triggering, so I'm unsure how
+well lemans-evk is working in the first place, and I don't have that
+hardware to test myself. I'd rather suggest fixing the DT instead.
+Adding Krishna, who added the trigger mode in lemans-evk DTS.
+
+Best regards,
+Alexey
+
+> Requesting client->irq before clearing INT_STATUS and calling
+> hd3ss3220_set_role() would avoid this unmonitored window.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-hd3ss322=
+0-irq-v1-0-47cf854dcb42@flipper.net?part=3D2
