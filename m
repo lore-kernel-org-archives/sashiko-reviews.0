@@ -1,82 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797234740;
-	b=qSQT0ciYr2YL72naeh8tM9OmvW43zOpIyVYEa+PkxVLiEAvQzD9Bzy284sSIU9Js6qpQ
-	 6lr017QDtVgHaAvbPIoLcvGlkuvuyWPoaHju8bISsaXb6pbRoOagVUqPRj2R4FMhWzcLU
-	 HnybrhvOpMVC0uY+nw8WSLhqw7io+FxRimQD41EEtH1WNsEqtlMhv0SjZYQIa2UPyxUXX
-	 OLiTD2Et1JMjhaOIA4F+w+6P+rJsIPhYWACKBJchYYIUAtmAZu5aYlfhgwIrQFXO6daM4
-	 XfdLVAN49mCi9MZYikGiLPeDrfWllU9u+sIaScU8ILWcMovfTIF/J2bHsi5ktv2vFlw==
+	t=1797235395;
+	b=HE160GVClbaRCzbZQkwY7Y6oT+lUaYdEjfUGuM+Vi2IA1Yfzxn6RXkwoBmQ/U8BiU/Ga
+	 z1MWDibu6EmlOben9bTuNBRoPaxalrcmtJQg7BXaSyozl/Z/Tf8wDOI2rD5VdJ39yAcU8
+	 kmSn5GEIW9W04r3z/07cRkPqtht69gOSJ/ArMqBtIy8awUyZqnMZQDN+QiMmYDoLrhnH7
+	 FaqJDSJGM9qqOg9EVZaHPwkcbyHWAe4lIEZgkI5zgegL9+BEUyDlodMQCTINkb5yCXzOw
+	 AXp2ADaU5j9zWmcot9wBctknM68lhUqRoq/pBaZ+IARAT6joX5w/ZHqxA7C2zLNmZ5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797234740;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=O5+xNlZ1xTo6Bq9wdv2oa83XQZEWYoR4AsDkgVf1Csw=;
-	b=SmSfSxf+GcWvScGTVtovkQ7LkQOhKlgba/xILzFVeLBTQqtpBYQZ7IMdUr+/ywKc3i8Y
-	 ERnucKEmYCmJ/Hm+aJHGDCKvQqVyO7Nt6HzCp9XGXgfkiztZETZRlVgsy1a4G6oyt1DVU
-	 tcoMAwt2IJFbaFSSO19LY49nt9BziYyMh15CMOtKcJrmdI2SVbrUdDBClC3Uq0k08BNSK
-	 lXyidY1MieSgM9C3lk1I+IeDn2skpkjwGy1Epikt49oeFrri+FwrbytTwhfp+rOBFM0Gn
-	 RvyBbFycvs2dgQ0RUn86ouoXT0ZI3q9Md0JO/hVPf0KaEFGTJgGOoqXcSII1oVMtjyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797235395;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=W/7rmRyZYV57evKvpC5nxKT/1XQvt0JzeKwMBjN7+n0=;
+	b=5DDunsmSoCdPawX8/2LvLjNUhARz/rYd9AE8VOJ2lwa9PlhcVRVQo17RM7zv+t20FaqA
+	 bDla13AFdGZ16Q+JCQaeEy0iKDm7fsb0KRT5Q+NY0m/TALNpc0gy7KXw/AOg8UOeCnFTQ
+	 pkMl3GhM+X/7PIXahSumOzoW5hzWPzZoeXM1SBgkXZK1T2wVSPRKPnmA1LUwwFt2n9ix/
+	 EZ+bnYsd04x0Fz1xLVQmSthQSMxMe6PhuufK8nQkOgVMUg3VlUMcJ+SX71f0fIVl5QYWL
+	 XT1SYsrgRZDuEUlxE2E1Gyjh4ejdkDE/L0Eln3U7Sn1MvdJMv9j2NR29X1vk+/sxghw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=oGPyca8x;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y+QRo4Ua;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA2A606A32E;
-	Mon, 14 Dec 2026 07:52:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DA2A606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEDD606A327
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 08:03:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFEDD606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=oGPyca8x
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7UmnP905183;
-	Mon, 14 Dec 2026 07:52:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=O5+xNl
-	Z1xTo6Bq9wdv2oa83XQZEWYoR4AsDkgVf1Csw=; b=oGPyca8xFUSq6CjV9pxii6
-	zmGZOGylxThb6kzum5I6cqTtNx9g/umibmHFRQziVwz0rTLR/j8ITZqoSb54qpgx
-	0R+xYkzVNvtsKBLROYF85qhH/tm+xuz3EH+ZcZAEonEiW2iIfy+0dcnmQgdh2QhD
-	322jJmtAQWCKTnzyn56LgpCCR90VXthe3hHD/bAUNteMEmAjNA+KNurxlYAJAB6G
-	FsBsr3ITvHTE0P+VMKxxhwaANJxlrhU+b1aYng5pYbyKvspDztnFV3QcjMv6JmGJ
-	0G/gxGDMQOd64k2hp5p//SsLkgHUfdVZNrQK5M5nXkAzJB8jyG22/wBSyYdHo1KQ
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjb7r57-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 07:52:18 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7YH46451745;
-	Mon, 14 Dec 2026 07:52:18 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhgkpm5kj-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 14 Dec 2026 07:52:18 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BE7qGb362783940
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 14 Dec 2026 07:52:16 GMT
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9A3D25805D;
-	Mon, 14 Dec 2026 07:52:16 +0000 (GMT)
-Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A13905805A;
-	Mon, 14 Dec 2026 07:52:13 +0000 (GMT)
-Received: from [9.123.8.4] (unknown [9.123.8.4])
-	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 14 Dec 2026 07:52:13 +0000 (GMT)
-Message-ID: <4564e16b-c4a2-4f55-a337-188e445a76e3@linux.ibm.com>
-Date: Mon, 14 Dec 2026 13:22:12 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y+QRo4Ua
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso309735e9.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 00:03:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797235393; x=1797840193; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=W/7rmRyZYV57evKvpC5nxKT/1XQvt0JzeKwMBjN7+n0=;
+        b=y+QRo4UaFLYKQ+3C09jGv+0ggCmIWDl3MC9gKclY0i3DrpEEn72FwuHzm1CMW73kK6
+         VyHFgJjTY6PdVPJ3/bH9/miKxzTipYyC9mmHcQhLxWtMVrolKLTW94Jkm2jTNeIK3dwm
+         v3Fq5VTFC0Bjnn4PWyOxeUTcIQ7q2guuGBaUJzz0z6unBFvXBMuoegIxQ6xFFea7pdqu
+         9EQeKg5UZAZ2TqPqqY+y6c6BRya/UbG+SaErOR0n1dSnrSUgrMDSt4xDus7GHEt3HfO8
+         oKGytnmz1S1GB4PLjH/BLz9KtVREVFS1GgqbQoA1rNliJvNHpmM6L8ep5pgZ/p0NwNmX
+         mvgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797235393; x=1797840193;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=W/7rmRyZYV57evKvpC5nxKT/1XQvt0JzeKwMBjN7+n0=;
+        b=QT6S+Avs2FlkABAktI4PX+FsvDLda7Iiz3tOpzZNkza4zZnrkOCaAEGqi9xRrTiQxl
+         5V+2scHmMEyDnVucMMiczKAyJxPcUxYKP6eJNqbEpwP1CBJzTPs5HXjqcRgzXhYnUi69
+         ffn4JEteiETVc7TLVdzWiMEYRZicIFsJZV3hadcZCQVmMegNqpzLBr56GaXQV76fBkph
+         FjJkqWHF7UgSAqJsADZZGQVAFO7jHwbxgo14NLJqife7lt4sFH0zvR1ZsxCGT+4kJRIR
+         hDqsRuUYO4AT9heaMBaUDdYYgOWtlBsz2aQprDbc0zfmMeJrA6pNs92rsz+Xyk4h5yXU
+         i58A==
+X-Forwarded-Encrypted: i=1; AL+hErGa614G/VZYlZ0l9fRiR870VUmYHJICLBsscWT0UvF47sP2lgpTK1m8/X/XWJ1qRG0JOACZcuvBFtRDNYmzpmk=@lists.linux.dev
+X-Gm-Message-State: APuU4Z84s3BMdLhes0YvNQZdpBqSM2eGcD9bVeEs8b3puv0bOiHzTSqs
+	gT0ptkY3n22D8EkQS5h29/tvSh7sVJKX9AHQOQI3GWmqPjLKRwUO01rd
+X-Gm-Gg: AZFdTZfgghGRxpL26o+Vm6Ee9w4xicMvGnap7e0cnQeKpCrh6lFUCbL9jpH0qQQIb2c
+	0lcrNuc/o4xEpulLCWvhUj1A+kxUxdjJwLABnyM1+R70Zpji7LyRLPmHXFB9up08iWw0KOmeLwL
+	1HHOYQZkAeKUVzAdSsNh6Y8Mc7+FXjAN/hPmZs960GGPncs6z8fx4YEhPVIaAfzAp//tOBUiAbX
+	zIGwROw17I7kMVd9H1B/ueSHlVFjwde92pyRP8wQJZ/Av63ZQxEXKXW77p0FEemJmJI6ZxySG/T
+	xIEjrR3d7b34sk7AMtDHPKQS5Z4F0TNOQtP18utRc1/sRpNAnYUCHm5tWPtYQtCgm+8Z77Oz8Ru
+	j6PMPBxFb9h0voskQCqSrLASYwk9hWdNt6kAgVxh4vSkbDyPuoT4DquO7GFcZTvG5XfQJaH+6/5
+	CgO8rsY/0gXOfVGJC7E4xJ75lZuxO4LoxEdJaK8r6UT/4SK9qmnV84EOrVGDQ1qhHESb53e5RXG
+	sjfir7JbSEk4ao6AExt7LOUJkCCDGEpBwHW0UKUp7ARacYLOL7jZuAtFaKUk0pvpCBr+QMs5gyq
+	A8so4nFZoWfjHyxcUwA3OVu+fxTMyBqVQLuql2GDrYoc/8btpJibchV5
+X-Received: by 2002:a05:600c:8b04:b0:4bc:1be9:99bc with SMTP id 5b1f17b1804b1-4bc31c2b332mr132219765e9.12.1797235392968;
+        Mon, 14 Dec 2026 00:03:12 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd84d3c197sm29913595e9.9.2026.12.14.00.03.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 00:03:12 -0800 (PST)
+Message-ID: <efeef8c6-e19e-4889-8904-ec86b1dd76c8@gmail.com>
+Date: Mon, 14 Dec 2026 09:03:11 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -87,92 +93,60 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net/smc: kill the SMC-D receive tasklet when
- terminating a link group
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org,
-        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>
-References: <20261211123156.43047-2-mjambigi@linux.ibm.com>
- <sashiko-outbox-265537@kernel.org>
+Subject: Re: [PATCH v3 2/2] mm/hugetlb: fix subpool usage leak on
+ alloc_hugetlb_folio() failure
+To: Aveline Noir <jm5905938@gmail.com>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Usama Arif <usama.arif@linux.dev>,
+ Karl Mehltretter <kmehltretter@gmail.com>,
+ Ackerley Tng <ackerleytng@google.com>, Zhao Li <enderaoelyther@gmail.com>,
+ Jinmeng Zhou <zhoujinmeng@bytedance.com>, Wupeng Ma <mawupeng1@huawei.com>,
+ Lance Yang <lance.yang@linux.dev>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
+ sashiko-reviews@lists.linux.dev
+References: <20261214-mm-hugetlb-subpool-pending-v3-0-a44500af0852@gmail.com>
+ <20261214-mm-hugetlb-subpool-pending-v3-2-a44500af0852@gmail.com>
 Content-Language: en-US
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-In-Reply-To: <sashiko-outbox-265537@kernel.org>
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261214-mm-hugetlb-subpool-pending-v3-2-a44500af0852@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: f3_mAAKBN1N6fasXXXDMrCxx0_0fH304
-X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b1fa033 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=ksHV0PUPtE9sE6q5wHAA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyOSBTYWx0ZWRfXyATOM85O7bfl
- CBMLWYQbAMzc9yv1q1pQVNn8pH25AY2fjHNRPzmZC8AVGrNulbPPbLuoB2ZwrY7GaKHgwgznCGI
- zHF5Gn8SiDYk3/Khqe5ymuh3az/HAz3AkV/w00Y7Jkh/4raSw6KNQZqZAEzNuyuua74BhKmY4/E
- tzsczIIgzLQvtDcljBPWhl5W+ZWvVad8cLCCAZDRLTDO8wHDWQv5pZzaVPp9jeLk6KtCRQOBAe9
- XxHy4WtmIZT4zFb6KMcaNx7pURfjTHb8iPCzBSOIPZMMCDxrRFdsOOhhuG9S063GqDjYKqmRGZP
- wXlN5twQRzTdpk6WManX5Z08/csz2Qo6MC8bPPwlsCWsPN/f2ghZixc+9//GJiLvBMM40Js/sEu
- BGivALM0lvXiYZeERH1oXMsgwVwr6wITykERxhj3xj5jxYCbXfCFZch9pcqu6kVpeXAZoFfndHB
- NdOfx16qF3e88Xcsx5w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyOSBTYWx0ZWRfX2vCUhY+anb8I
- CDgD6Po/qL0E+D+5Z0ZLc21DysOqTyjRPbaeNHRaA1W/oiD5gA/59KnblcU80qfyt2yruHg0RQq
- c9Tr9+4St5fFkWE8Da8OG/Md4LXgRMI=
-X-Proofpoint-GUID: f3_mAAKBN1N6fasXXXDMrCxx0_0fH304
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1011 lowpriorityscore=0 adultscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140029
 
-
-
-On 12/12/26 6:02 pm, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] net/smc: Fixes trailer cites 61f434b0280e instead of
->   5421ec281df9
-> --
+On 12/13/26 6:05 PM, Aveline Noir wrote:
+> A failed hugetlb fault without a reservation permanently consumes part
+> of the mount's size= limit. Repeated failures make the filesystem look
+> full: statfs() reports fewer free blocks and later faults get SIGBUS
+> even though no huge pages are in use. The subpool is never freed on
+> unmount, so with min_size= its minimum reservations also stay in
+> HugePages_Rsvd.
 > 
-> commit fc27867e53c6e95aa1e0b205c02ebdf85e117c27
-> Author: Mahanta Jambigi <mjambigi@linux.ibm.com>
+> When the VMA has no reservation for the page, __alloc_hugetlb_folio()
+> charges the subpool with hugepage_subpool_get_pages(spool, 1). If no
+> subpool reservation was available (gbl_chg > 0) and the allocation
+> fails, out_subpool_put leaves the charge in place, because it only
+> handles gbl_chg == 0. The charge sits in pending_hpages on mounts with
+> both size= and min_size=, and in used_hpages on size=-only mounts.
 > 
->> net/smc: kill the SMC-D receive tasklet when terminating a link group
->>
->> smc_conn_kill() waits for the SMC-D receive tasklet with
->> tasklet_unlock_wait() when a link group is terminated immediately, for
->> example when an ISM device is removed. That only waits for a running
->> tasklet and leaves a scheduled one pending. The connection is then
->> unregistered, which clears alert_token_local, so the later
->> smc_conn_free() on socket release skips tasklet_kill(). If the pending
->> tasklet runs after the socket has been released, it reads conn->killed
->> from freed memory.
->>
->> Use tasklet_kill() for the immediate termination as well. It runs in
->> process context under the socket lock, and a tasklet that has not
->> started yet returns immediately because conn->killed is already set. The
->> soft flag selected only between the two tasklet calls, so drop it.
->>
->> Found by manual code inspection, not from a reported crash. The race was
->> not reproduced at runtime and no selftest covers it.
->>
->> Fixes: 61f434b0280e ("net/smc: Resolve the race between link group access and termination")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+> Move the rollback of failed global reservations in
+> hugetlb_reserve_pages() into hugepage_subpool_unuse_pages() and use it
+> for this case too. The charge did not consume rsv_hpages, so no global
+> reservation has to be returned. Zhao Li posted a fix for size=-only
+> mounts [1]. The min_size= case, which Karl reported [2], is fixed here
+> as well.
 > 
-> [Severity: Low]
-> Should the Fixes: tag point to 5421ec281df9 ("net/smc: abnormal termination
-> of SMCD link groups") instead?
+> Fixes: a833a693a490 ("mm: hugetlb: fix incorrect fallback for subpool")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/linux-mm/sashiko-outbox-266563@kernel.org/
+> Link: https://lore.kernel.org/20260428113037.88766-2-enderaoelyther@gmail.com [1]
+> Link: https://lore.kernel.org/20260923065714.20781-1-kmehltretter@gmail.com [2]
+> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 
-Agreed. 5421ec281df9 is the right tag: it replaced the unconditional
-tasklet_kill() in smc_conn_kill() with tasklet_unlock_wait() on the
-immediate path, and smc_lgr_unregister_conn() already cleared conn->lgr,
-so smc_conn_free() returned early and skipped the kill from that commit
-on. 61f434b0280e only changed the early-exit predicate to
-!conn->alert_token_local and kept the skip.
+LGTM:
 
-Fixed in v2, which now cites 5421ec281df9.
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+
+
+-- 
+cheers,
+jose a. p-a
