@@ -1,72 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263071;
-	b=Ezx93sEgJ4YjmS6UbQvNKR7hqUjBNCuYHAEGC3Ccs84q124Z4OjZzN2Pyqfp0stVqjQH
-	 N6k7kwu2WdRZwTTYVVyO6rRQr2NH+fusun+GvBdupsIl6rTzR0T1IkReZ5f1t2BhlT9qM
-	 eL5JaD1SPg8dOtkekVheNEsxX0OlU4vR//0Q3e1CwHjfbFyWCUqtHuQZlznLGTHRClK+7
-	 NEs9Wk5E3lEVq562dmQOrsJlxaYBg40G58bXYjs1vMVcMYu5QBrD6fD483AHS55lhr2VD
-	 zx2JyZvyW9dPk4d3sOuuGFiVXSJIUYfSa/CWBfvfcaN0WUtVhlgn9x3x/SnaVZY97MQ==
+	t=1797263871;
+	b=4m7Ct5lOWZhtjDAB8W8cnd8UhQNDmKn/8fE0o7BX9CqkVyo80O2xN7osYIX6EdUjswgm
+	 smSbkOH+IVjq50jU5WPt2tg/eqeIXyMN5GCa3VEux0pFZ8lC3T9+fbRmeH9dhtZyPugNI
+	 Sr5dQygk5NRTwcosLJUA7mSaGT7Tcw8k0Gz46R8r2E3UFtV/pIN4S+7ygjeK+0XhEi3T9
+	 5GLLPEjwPP8aTAzB43SIinLPPTpk3WcVg6bXm91gScm7AZoMIv7xu9fab1sLLpEfCwGDz
+	 fHqNd0MqQk5R6A7g/1Y4xbWTnt1bfCx6iCQZInm1F9hGKqS1Lzb23hANPv85W858ENw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263071;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=fVNtVrVu+L+BKuBE5fJfSPvKmu0KZ5QO+UOuQpfyIiM=;
-	b=KDp1XgTOaVQgNDqiHwan8P5Skwjyv09V4icOHOxNuZFQpDzsZ3BMXPX5gdVS5cFJdCUl
-	 UtyV0f5FUQjOHWJHYLm9fJcI6W/vo/DHiaiZ3CNqAPs03REpQLpWLV0ziE6Tzj91xFk8T
-	 O9Pa+UYuboKd9imFXlTQ3RtCvUNrxKxLu/eW0zXW71Jc8EuOdvHQ5LbPj8tSVNZJNE1eB
-	 fepS+8VvaXNZrbl2x7Uc2MMZcl8Ug60tINleB50C5rV0JU3h2sNg2udJmnMakYXq2yYFc
-	 D0XH5Lr61cZcK+I5UNTjGhT47TlihnY+1GBdHeljaJ50XSJGh6LO3Kzok1EpiWJlQCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263871;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=b1srsjJ90BNF+WQxq+iwKDTXaz8yETUeH/kkYJAZLDY=;
+	b=Cy3ESSxJRSok2l7zlEGnTrrl90h2wGE/wozhCc8QyRABr60mDgrhQDgtt0gZqtx0tYth
+	 vK1WkqrSoX4q4bHebVAn6JydqMCKvW6XiPtPP6vmD255ULPl07/SnrzmgbcAqjGVDaJ5n
+	 yfx9CQ8uTLfU0jWr1VBJsUECjAZ0h6FmWqSU+NMuyxWWGm2vt8XOdrQ2ZHBvLzzgshs3j
+	 Fxw8WngRKroa6Ms8wIjesnP3l01rshKCYzVnXpX7sHhw0o8v+In26mOwuDUE7/lEig9OC
+	 fmx5KfWSoXDOnHkQisC9OdWQsU83QDYmH9cW9q8fJeL83cdlFZWRPZqyVh8c9k0m1fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=VOYuWg80;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=uxYSso2i;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E09606A32C
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 15:44:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E09606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F9AF606A334
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 15:57:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F9AF606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=VOYuWg80
-Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
-	by cmsmtp with ESMTPS
-	id d6dExzcmtX1kwd8DxxaluX; Mon, 14 Dec 2026 15:44:25 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id d8Dwxkh7euGcDd8DwxbCTg; Mon, 14 Dec 2026 15:44:24 +0000
-X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b200ed8
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=5KLPUuaC_9wA:10 a=M0FbrtG7MMAA:10
- a=VwQbUJbxAAAA:8 a=dZbOZ2KzAAAA:8 a=QR4q9WVQ5Kj3_om3XC0A:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=fVNtVrVu+L+BKuBE5fJfSPvKmu0KZ5QO+UOuQpfyIiM=; b=VOYuWg800gc4
-	Veb4SkNSfXHyYhlODEQCHc0ZSs1GIF8yfzfvUFVihs0H34hiPu1hPz0cgay+6wqKbPcM9+0DhcI0c
-	BJJmY2S0FIh2w1d6QpAeVroLpKUW+MEWcS1OqflldaVrlrXYDjeK2OVtoipqxVuMJniWmmIVxRvpP
-	zLIOKkf4xEkxELupXngWOGQsvlHc7yXn/NeXxWcQ/SFj1b5MhzwzUgUUB0kW6CMpW5KhrCc4zNikT
-	bO07Qam3n09w9dIwJtKL0GA6PUiwmCbiWnanfR0bRKf+rNq1nO/GGY2AqQFWKbwmlki+3+Tbz/jxo
-	Kl00v/OZBooZjB4i+pPETw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:60230)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xd8Dw-00000001zKh-0p5u;
-	Mon, 14 Dec 2026 21:14:24 +0530
-Message-ID: <4c96dcea-e934-4254-a93c-06a12af1f542@roeck-us.net>
-Date: Mon, 14 Dec 2026 07:44:23 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=uxYSso2i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797263871; x=1828799871;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=IvWiK7mWggrbKTj/ayjcqva3ZrvXzeYXHzKJjlpDvBM=;
+  b=uxYSso2iANkdbUA+AxWZa2hAsc0FqEozQAR7CSOlZ32LLFiSLEk9War5
+   sQA/VFjgqCaTHSuvaBFGAfjrDbk6v1UxA0qa0MrnFlu8ROvdRaKiE+mFw
+   iZ5WChLNSHYH8CCSD7djpvHON8eNyAyu8E3Z5ppDfUDfEd4AozDJnoZFf
+   3RpbsLQwIMz2q57VXmGHkMOAJ/VJp4H+bAxsoaoqZwP6T9NXoEWdfvu6I
+   ZR4d8iEvp8dcGI4dz9pl/tLhFVZf1OB7Kjm5gtRT/7XwQLQgWS5UKcVyh
+   HRjzyNl++6lUc1ddRHuP7xZdN8e2zpva7eLGcgytePk19Fr656+Oz/l1g
+   g==;
+X-CSE-ConnectionGUID: 8JQTadU1TYiaLmscfIxkuQ==
+X-CSE-MsgGUID: Tf2LqqdKQUmGoHtS+AWarQ==
+X-IronPort-AV: E=Sophos;i="6.29,100,1794898800"; 
+   d="scan'208";a="66880238"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 14 Dec 2026 08:57:50 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
+ chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Mon, 14 Dec 2026 08:57:49 -0700
+Received: from MON-LT-C78453.mchp-main.com (10.10.85.11) by
+ chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58 via Frontend Transport; Mon, 14 Dec 2026 08:57:48 -0700
+Date: Mon, 14 Dec 2026 10:57:46 -0500
+From: Charles Perry <charles.perry@microchip.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: Charles Perry <charles.perry@microchip.com>, <devicetree@vger.kernel.org>,
+	<robh@kernel.org>, <conor+dt@kernel.org>
+Subject: Re: [PATCH v2 1/2] dt-bindings: interrupt-controller: document
+ Microchip PIC64-HPSC/HX NVM intc
+Message-ID: <ayAR-j606mkPOnai@MON-LT-C78453.mchp-main.com>
+References: <20261203-linux-7-4-rc4-pic64hpsc-nvm-intc-v2-0-a2621f8147bd@microchip.com>
+ <20261203-linux-7-4-rc4-pic64hpsc-nvm-intc-v2-1-a2621f8147bd@microchip.com>
+ <sashiko-outbox-248412@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,140 +82,94 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: =?UTF-8?B?UmU6IFtQQVRDSF0gaHdtb246IO+8iGFkdDc0NjIpIEhhbmRsZSBUT0NU?=
- =?UTF-8?Q?OU_in_fan=5Fshow=28=29?=
-To: sashiko-reviews@lists.linux.dev, Syh-Xiong <1850029304@qq.com>
-Cc: linux-hwmon@vger.kernel.org
-References: <tencent_E2A7AEF30B13FDA29FA66EA8251472BEE308@qq.com>
- <sashiko-outbox-268697@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-268697@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xd8Dw-00000001zKh-0p5u
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:60230
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 12
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfBVehveSh+mAvRdfZN9RQ34Te0o84JWIphx2ja0qEfJRIeV3VoI1zEIeqgFwQJ1Z08P0kd5iqFEPN4DWgiAFQ9FKOTKO8cXqGTdd9AMIv7rD/VwABs6d
- 9FXVzEFMCMVBfWf54NtrOUmfBBiMtkPAaiGpqmczmSo7omeQPSkLT1+5NO3rIe2r5FkWJC1tdMAhawtMFVkXfbQUjn85CuWH7K4d8LfmY0exWrJFLD0Aw2M+
+In-Reply-To: <sashiko-outbox-248412@kernel.org>
 
-On 12/14/26 06:31, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] hwmon: adt7462: plain local copy in fan_show() leaves TOCTOU
->    race unfixed
+On Thu, Dec 03, 2026 at 06:43:50PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] dt-bindings: interrupt-controller: missing clocks in required
+>   and example
+> - [Low] dt-bindings: interrupt-controller: unused nvm_intc label in YAML
+>   example
 > --
 > 
-> commit 54ddfc64fddc5e2cccbb1d2df9500ecfdf785c37
-> Author: Syh-Xiong <1850029304@qq.com>
+> commit 9e5f8ce0d4261ff7f3496819912818d0d71a85de
+> Author: Charles Perry <charles.perry@microchip.com>
 > 
-> hwmon: ï¼ˆadt7462) Handle TOCTOU in fan_show()
+> dt-bindings: interrupt-controller: document Microchip PIC64-HPSC/HX NVM intc
 > 
-> This commit copies data->fan[attr->index] into a local variable in
-> fan_show() so both FAN_DATA_VALID() and FAN_PERIOD_TO_RPM() use the
-> local variable.
+> This commit adds a devicetree binding schema for the Microchip PIC64-HPSC
+> and PIC64-HX NVM interrupt controller.
 > 
->> diff --git a/drivers/hwmon/adt7462.c b/drivers/hwmon/adt7462.c
->> index 6b22b17b89ac0..6c4b8266a762a 100644
->> --- a/drivers/hwmon/adt7462.c
->> +++ b/drivers/hwmon/adt7462.c
->> @@ -1040,13 +1040,15 @@ static ssize_t fan_show(struct device *dev, struct device_attribute *devattr,
->>   {
->>   	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
->>   	struct adt7462_data *data = adt7462_update_device(dev);
->> +	u16 fan;
->>   
->> +	fan = data->fan[attr->index];
->>   	if (!fan_enabled(data, attr->index) ||
->> -	    !FAN_DATA_VALID(data->fan[attr->index]))
->> +	    !FAN_DATA_VALID(fan))
->>   		return sprintf(buf, "0\n");
->>   
->>   	return sprintf(buf, "%d\n",
->> -		       FAN_PERIOD_TO_RPM(data->fan[attr->index]));
->> +		       FAN_PERIOD_TO_RPM(fan));
->>   }
+> > diff --git a/Documentation/devicetree/bindings/interrupt-controller/microchip,pic64hpsc-nvm-intc.yaml b/Documentation/devicetree/bindings/interrupt-controller/microchip,pic64hpsc-nvm-intc.yaml
+> > new file mode 100644
+> > index 0000000000000..ca3e2a6a2491f
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/interrupt-controller/microchip,pic64hpsc-nvm-intc.yaml
+> > @@ -0,0 +1,62 @@
+> 
+> [ ... ]
+> 
+> > +  clocks:
+> > +    maxItems: 1
+> > +
+> > +  interrupts:
+> > +    maxItems: 1
+> > +
+> > +  interrupt-controller: true
+> > +
+> > +  "#interrupt-cells":
+> > +    const: 1
+> > +
+> > +required:
+> > +  - compatible
+> > +  - reg
+> > +  - interrupts
+> > +  - interrupt-controller
+> > +  - "#interrupt-cells"
 > 
 > [Severity: Medium]
-> Does a plain local copy of data->fan[attr->index] actually close this
-> TOCTOU race?
-> 
-> adt7462_update_device() updates data->fan[i] with a plain store under
-> data->lock and drops the lock before returning.  Without READ_ONCE() or
-> holding data->lock, the compiler can elide the local variable and reload
-> data->fan[attr->index] between FAN_DATA_VALID(fan) and
-> FAN_PERIOD_TO_RPM(fan), or tear the 16-bit access.
-> 
-> If a concurrent refresh writes 0 while an unprivileged user reads
-> fan*_input, reloading 0 for the division in FAN_PERIOD_TO_RPM() still
-> triggers a divide-by-zero oops.  This also leaves a KCSAN data race on
-> data->fan[attr->index] and on data->fan_enabled via fan_enabled().
-> 
-> Using READ_ONCE() in fan_show() paired with WRITE_ONCE() in
-> adt7462_update_device() (or holding data->lock across the update and
-> cached reads) prevents the compiler reload and data race.
-> 
-Yes, you'll have to use READ_ONCE/WRITE_ONCE to fix such races.
+> As reported by Conor Dooley on v1 [1], should clocks also be listed under
+> required and included in the example node?
 
+Yes it should probably be in required.
+
+The NVM interrupt controllers can be clock gated with bit in the system
+controller (RCSR.AF_NVM_CFG.NVM_LOWPWR). However I don't know yet if that
+will be exposed by the firmware.
+
+> 
+> This is a new binding for clocked SoC blocks with no legacy devicetrees,
+> so leaving clocks optional lets DTS nodes omit their input clock without
+> failing dtbs_check and leaves the property untested by dt_binding_check.
+> Adding clocks between reg and interrupts in both places fixes both.
+> 
+> [ ... ]
+> 
+> > +        nvm_intc: interrupt-controller@4001c020000 {
+> > +            compatible = "microchip,pic64hpsc-nvm-intc";
+> > +            reg = <0x400 0x1c020000 0x0 0x518>;
+> > +            interrupts = <80 IRQ_TYPE_LEVEL_HIGH>;
+> > +            interrupt-controller;
+> > +            #interrupt-cells = <1>;
+> > +        };
+> 
+> [Severity: Low]
+> Can the nvm_intc label be dropped here?  It is not referenced anywhere in
+> the example, which writing-schema.rst advises against and strict
+> scripts/dtc/dt-check-style flags as an unused label.
+
+Sure, I can drop the label.
+
+> 
+> [1] https://lore.kernel.org/r/20261201-civil-scrap-ac3460e2623c@spud
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261203-linux-7-4-rc4-pic64hpsc-nvm-intc-v2-0-a2621f8147bd@microchip.com?part=1
+
+-- 
 Thanks,
-Guenter
-
+Charles
