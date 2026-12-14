@@ -1,49 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237151;
-	b=hc6b8jTGb2dHRX48B73YTkuCLvjVRDVKbdAXpJ5cbDZ7wprI5MKafMn17fR3o/TQKQhn
-	 Ct9wkzBIX+k99o/luBbi5XYU+cmQKD1NP5r/cfMKLpmMse2/mBNKmwYMho1K/j1L04wF5
-	 HGfs8nfX9JEi01GT9nPj2MJr3bkmoRljquoQrKIsAjmqwTmIG2xQxgVKCICfjbe6mQF88
-	 bWCrdWwIOGwuxi7DET1lf22hapzfuMw2/6FO0nMCaKHAF1Myw9Ik261k6iZnv6puVj0Pr
-	 yLJ9CMlmbG82jrtj9X1182DN8q7NKzvdBqFz/f3WwW1WPPQctzsDJaHayZC1rawIz7w==
+	t=1797237608;
+	b=IW3K460IZBEUqN7mCy5TExuY6bE2NH0qs4YZs5A3oaBe2uLjeV4DGS/z8WSLVlNk5LIk
+	 w8EFl3MR44xM2Sr8NSb8G984+dqa4LuuZ3KLntGja+HiH12q/kP5uE7bekhLcfh7mqdfC
+	 Nk3oR4PgHnzHtFzJWdC5y9ybAaCWaLqntbhcN0jbRWUuszTVz6UjDLLxPnuORzcHMg64E
+	 euHC7052c4xL7Lh02dKzOsuTAYvlW+fHTIQZZgzEiFlovOsqwSC80qqHrh8/Pnr71KOPC
+	 04/E9mgK7yn7OOm30SPGsPQ/09M84NwC9l8kJcx8kaUbhCu6tQNGKHXYIVZtkYcHq1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237151;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=sXyS9kI71cq1DxaK00E1ji6Ukh2sJB0WxrMBKKLq6Lw=;
-	b=gnluwfF+2MVkBi0YAYRmh+u9phSqKVcM/PcW2N9xpy2izr2gmjDKGZNUZnlsCHi+4IB6
-	 K38LwuRZfM92cBUvwPzCvjtsBZhoVoiEEmeyPzQW6GWMlLPcFbDz7ftOCQHNi1VfCHCtp
-	 ZGiCvqidJA0jzdrvJ8xugsGE9+2+i3bDBbAOGSi1DJrixxHgsVrumz+lL+J0JSVUdfb5n
-	 gIj3NfWKJaQeJum5QUGQyjg9uWf+OGEQhfaJKe7dYueQdSSDNf4v28MOvStA04VWI3f95
-	 3xcSx5hkclrPgDJDLj7tYitgWANOSbrjShWIQhpwRgoQgDs7cZNo5mwPU5VYP6ASW/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237608;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=KaLfeJF9efnk4rqpJM08VL6lmuF5DmX4WtD4E4EQGOA=;
+	b=naqmAVe846q3onYDELJa+WkDvsGTcBFQJpwd7v9fdmhi/tIOdBnG2iWN6XoEb5xdBmvu
+	 38+mpdVlgM+HxbcpXrt9g8r3Dz/DIJXAf7sIKigiWZcSpTmxYVX7X9hCZGAJSHYA5P/g7
+	 deX9BCWQM6d1fit2cfRjbrWiEJkoXIx8klkTDoKxNlDMefdjngo8IkdJFUUCN7VAs39vt
+	 9mPqGrde0/oeUBBxtYEF/7HKbqOltVD3UIpfw6YjjXKaBM/SCt6dWCwqzpvoqyKPghTQ2
+	 SnrnXbWbe2kKSBUnmBoMbfSbGqxm46HQMTrGIaxUIXIDcUSs1l+kDLmyY2dvJY9EyUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SqwDt1GD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=y3ayzkr7;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82949606A327;
-	Mon, 14 Dec 2026 08:32:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82949606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 366A668CFE; Mon, 14 Dec 2026 09:32:27 +0100 (CET)
-Date: Mon, 14 Dec 2026 09:32:26 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: Andrey Albershteyn <aalbersh@kernel.org>,
-	linux-ext4 <linux-ext4@vger.kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>, Christoph Hellwig <hch@lst.de>,
-	Carlos Maiolino <cem@kernel.org>,
-	fsverity <fsverity@lists.linux.dev>,
-	Christian Brauner <brauner@kernel.org>, david@fromorbit.com,
-	"Darrick J. Wong" <djwong@kernel.org>, dsterba@suse.cz,
-	tytso@mit.edu
-Subject: Re: [PATCH v22 22/26] xfs: add fs-verity ioctls
-Message-ID: <20261214083226.GC9272@lst.de>
-References: <20261211233232.76047-1-aalbersh@kernel.org> <20261211233232.76047-23-aalbersh@kernel.org> <sashiko-outbox-264766@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F788606A31D;
+	Mon, 14 Dec 2026 08:40:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F788606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SqwDt1GD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=y3ayzkr7
+From: John Ogness <john.ogness@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797237605;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KaLfeJF9efnk4rqpJM08VL6lmuF5DmX4WtD4E4EQGOA=;
+	b=SqwDt1GDi+z+a6atMvMTp1KxBcvZuEEKHYnFeCjPG6gsoa2qC4QFIbV7PzoT3hphgOqiJc
+	GqUL8B9jD3tNaYWlmS3XLUBjpmFP2xTjaFZgB5hAfqkVrqkLM9xCzaOnZLeHbXtvOSikp9
+	MrC18V2HFxHU5L9zSF1hVIe24XqHHFLd/0mvjnE+VwIPn7DhsXzlCy2RFybzUUyXK3JuE4
+	y1k5NNSaHbKc8tasyyRrsd859ncGAl269QtRxttGIGn6o/WMDY6wBSAZxMJwSbgoa2EIxb
+	BtUqxDHmoKlB2O+h0rH88XW7aIcL2d2EA3+Fe+GePoo7YLuBTuVxpIY1L3HdwA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797237605;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KaLfeJF9efnk4rqpJM08VL6lmuF5DmX4WtD4E4EQGOA=;
+	b=y3ayzkr7Q8WXtf+YjIAYbHI7DP/KqUoMr6LSHB6OFANlGuTFg6Gvd00RFb4IThOsAFz2l1
+	iYf6IWl4jF0wKJCw==
+To: sashiko-reviews@lists.linux.dev, Petr Mladek <pmladek@suse.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Steven Rostedt
+ <rostedt@goodmis.org>, Ryan
+ Roberts <ryan.roberts@arm.com>, Breno Leitao <leitao@debian.org>,
+ printk@lists.linux.dev, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: Re: [PATCH printk v5 6/8] console: Support unsafe flushing for
+ panic/emergency restarts
+In-Reply-To: <sashiko-outbox-267784@kernel.org>
+References: <20261213041727.551897-1-john.ogness@linutronix.de>
+ <20261213041727.551897-7-john.ogness@linutronix.de>
+ <sashiko-outbox-267784@kernel.org>
+Date: Mon, 14 Dec 2026 09:46:05 +0106
+Message-ID: <87ik0wi7bu.fsf@jogness.linutronix.de>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -53,28 +77,52 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-264766@kernel.org>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Type: text/plain
 
-On Sat, Dec 12, 2026 at 12:16:09AM +0000, sashiko-bot@kernel.org wrote:
-> > +	case FS_IOC_ENABLE_VERITY:
-> > +		if (!xfs_has_verity(mp))
-> > +			return -EOPNOTSUPP;
-> > +		return fsverity_ioctl_enable(filp, arg);
-> 
+On 2026-12-14, sashiko-bot@kernel.org wrote:
+>> diff --git a/kernel/printk/nbcon.c b/kernel/printk/nbcon.c
+>> index 396fe87b309ef..7eaaeb37a3661 100644
+>> --- a/kernel/printk/nbcon.c
+>> +++ b/kernel/printk/nbcon.c
+>
+> [ ... ]
+>
+>> @@ -1483,6 +1486,12 @@ static bool nbcon_check_unsafe(enum pr_flush_reason reason, bool *allow_unsafe_t
+>>  	case PR_FLUSH_REASON_RUNTIME:
+>>  		/* Never unsafe flush during runtime. */
+>>  		break;
+>> +	case PR_FLUSH_REASON_RESTART:
+>> +		if (prio == NBCON_PRIO_PANIC)
+>> +			ret = (uf_policy & NBCON_UF_POLICY_PANIC_RESTART);
+>> +		else if (prio == NBCON_PRIO_EMERGENCY)
+>> +			ret = (uf_policy & NBCON_UF_POLICY_EMERGENCY_RESTART);
+>> +		break;
+>>  	case PR_FLUSH_REASON_HANG:
+>>  		/*
+>>  		 * Always unsafe flush and allow hostile takeover
+>
 > [Severity: Medium]
-> Can exposing FS_IOC_ENABLE_VERITY race with pNFS layout commits and persist
-> a stale desc->data_size on disk?
-> 
-> A pNFS client can hold an active write layout while inode->i_writecount is
-> zero, so deny_write_access() succeeds.  enable_verity() then snapshots
-> inode->i_size into desc->data_size and computes the Merkle tree parameters
-> before locking the inode or calling xfs_fsverity_begin_enable():
+> Should PR_FLUSH_REASON_RESTART also set *allow_unsafe_takeover when prio
+> is NBCON_PRIO_PANIC?
 
-Yes, this probably needs to break layouts.  With the inode locking
-in the core fsverity code this would need a method if we actually
-want to break them, alternatively we could just refuse the fsverity
-enable with an outstanding leases.
+@pmladek: What are your thoughts on this? I suppose for non-netconsole
+drivers, the policies can only be useful if hostile takeovers are
+included.
 
+>> @@ -1698,7 +1707,7 @@ static void __nbcon_atomic_flush_pending(enum pr_flush_reason reason, u64 stop_s
+>>  		if (!(flags & CON_NBCON))
+>>  			continue;
+>>  
+>> -		allow_unsafe = nbcon_check_unsafe(reason, &allow_unsafe_takeover);
+>> +		allow_unsafe = nbcon_check_unsafe(con, reason, &allow_unsafe_takeover);
+>>  
+>>  		/*
+>>  		 * Include consoles with unsafe write_atomic() implementations
+>
+> [Severity: Low]
+> Should the kernel-doc for nbcon_atomic_flush_unsafe() be updated to
+> match the new restart policy?
+
+Definitely! Will do for v6.
+
+John
