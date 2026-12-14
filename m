@@ -1,85 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272813;
-	b=Vb3UhFPGY4B7Sq65Q01MPROzzGMUTZcEVfnePOuI1YDneUrmAecgus/FvG1vIBWLhWV/
-	 qIGZgYvOKKT4Eulgpm+KdBUqbOBuTT7/mqFfCCzcBdGP1WicNM2Cw5xTrL7W1HKIYBuTj
-	 Xzh2IYda4nypKdwPK6RArUX0PfXgdTLeGlhd306yrtTjJBkLSc7e77Uf/PB3p6W54z5mY
-	 AwedntklXTpl/V2UKVt19Qh8C19M2IoN804X1UV9CBeqlGsz8BrF55xspPso/HIZxIgf/
-	 FXB9kBdGyJJGOI8ezMPOlsQ9f25XmxN3M61Qom7TKy57GQD8uBJpHO+VXzJNqLiXEEQ==
+	t=1797272830;
+	b=mNhtWxBjxKldHizDAb3VW3B/PK6UGUOiqquL9U0A30m1adc3Qx6CEBF/ULu4R31VgVGR
+	 1un+u+SJGYFZ9zg7tY9nG/yxZecOLR7j4e4Uc8ywqOzciZ4RXKHa1VsDo7P0gfWm2nhy5
+	 NGS07g6j39+H/bIVRQLePvA9PNZK+j2pqqVg+0EkL28+sbgup2ezg3bjlpPxj/5MfPcMS
+	 lYHiVxU7aSFJBPYh/oyL4b0yjndj0fUzxvRXLOsiVMn+UUs56itbtOj4WvwV5qsZtMEC+
+	 T6uCjGX9bMYhIFB53VFdFs2rXvxAw+HYbgY1HtENM/NQjlsfCqmvECaCxUp4xqgSgTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272813;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
-	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=ckjW7hYRzHawxhp02ZUNhu/Yliv08FXYBKXjXgVEusA=;
-	b=0zhGYGlODaTeudrfMLoUWGmTaPwvIJ5iLeYm8it84setHYtZWAqxio2t1bodrGWgLq+T
-	 Y8L9gQ6JqA5qs81NaQt5610jYnya4r8kyi6iXviJLb4TFZ8uTzcgkogQ0UFUPzRdbRKkR
-	 2WEovEjiGVzSI/RtZ9e+7ylr4uI5N6QaZYldxC2AjETyxeT8fKfZ7lhSLEnSqCE6dX8YB
-	 XBrUfYqWG/x4r7klw1zcCVVr9A3N8olY1X2cI2o3HXsqcgxpSowvQ62dsklhxLNXnzgN8
-	 NnFGxDXmpQa4WpwT6o/VG0y1EhVg/AglCF1+gKXC1OLv0sT16dsGgpTc2ptGiG4jhWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272830;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=NO+CLdpiOSFfiKA5XsR/410WlFJXbDLnfESvLM3TKFw=;
+	b=1VD0jzq6L532IdyTKdP2MinKRhDZGCkNfdRtk3gPzNHC9MucbGX+klxoQYuPjqFa4G6+
+	 WtAqsNS9gh0171Bulf3C9T24C432nSKF9W5BRa2feekwfRki1pzQu0fvXruqrii/wM/K3
+	 GPZIfqokzu0ZJRwY4BKmwbHgZAJSIgbonjLZt4m1LyffZCBkCXJPqAXBZHCseaktzvZ7/
+	 uFhEzDF028sJNvX5KPVobO5BbpNezuEi98VQcNwgirmRRa6RrvPe4ZuSYdP70dvvdhkYq
+	 5TsJAn75QKykiAAbfx7Zo83TiOI4rMBiX5Zx91dnf4lANIEfMAyy8+rbHbj3eJU26Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0tbqmFsd;
-	arc=none smtp.remote-ip=74.125.227.139
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=qMnoDjZr;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C755606A31F
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 18:26:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C755606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97658606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 18:27:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97658606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0tbqmFsd
-Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f19728fa01so28937565ad.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 10:26:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797272812; x=1797877612; darn=lists.linux.dev;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ckjW7hYRzHawxhp02ZUNhu/Yliv08FXYBKXjXgVEusA=;
-        b=0tbqmFsd2JPqjI32kL42g6Ljm6Cc1IpGGmcUDFZYnL/IZ0TXOtmacduRZ0SDiL5Lm8
-         ZUuEVLiBsO4QZ2OyAu/89Ni4eQAO/DCk/Yn5F8umrCyijbkUUilnPkPsdigPvMkC6Itk
-         XeKpK21uR96PkdnmFR9RFR4qasc8e6KrV2gzvGvEmvnFEqGf70NAxXT00jgonaPXH1yk
-         DXgNBt20Rty/rbqiVqSDSSs+GNSQ18bADa99MsMx6hHvJfGeB9PE9h5ICmu9iOhlkb14
-         kfeq89P3oUhijiWP2+bmXF1GIoRaEXV9eHhOQCP17TuSRi6KMAMZhrlWXQHoJW1ZvNRM
-         4yBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272812; x=1797877612;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ckjW7hYRzHawxhp02ZUNhu/Yliv08FXYBKXjXgVEusA=;
-        b=m5Cw9iQZRMJ1mP5dqMsQHBtZoQepNUIr5PBIV+i3Z78AnRIGXd5fWOSo8bvDIIcp1Y
-         ImX4DRv+THkyYAbim9kaVe/YfJNGArFOVFY4F3HyQu+ApnPewSMP8m70G3AWSo5Grfio
-         CStmSu6jUJfmKCkZKRc5UT/QFXf7bJq6s2D1vCAXRG0PytauCD8qmdfT0C5Hcg4tQfCR
-         KaRLHu3fSHDRqZmP0NqVTYv78JdVAP/3dEEZD97vzQl0VUVHfliEATsmNkLXn91Nk4/E
-         W0y6kuKYy/ULj8UxC1qC/kvLQsiUqLHZs3GNXCZDSxICv0W0jgVLEFZCqb7nQRbUCJKs
-         mv9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGEdg6Gf1QGZ17Gd5a9GPeB+oWTjHtZdGiYFqBC/Ulhog09h4HGGerD/KXLRrnsOwCTvL4mg6moJoQ2FXX8V+g=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/ioqLn2wvYiBjpd0kNIw4X5zVwGMvaTOWyNCC344ct37f/D60+
-	IbHc0xwD5QVGkBgQsVP23lTALUn/WUnUG7ls4sU4vCMVgb+GwvY3uUMf
-X-Gm-Gg: AZFdTZdND4cqRNl+NS+TIdH4VMIO2UhycoHQrv8V+HfI5qjoT5g5k3kitNIbogyHYTA
-	/EV9jH9fBEe1NNUm5ObR0wJGqE+yXQBO1FvuhLg8rjazwBwkaZFvNKnGqlySMdGkC6KIlvNwS/6
-	y5pGKQP+xTebD/fNU6jpviPxkKvLWfHv1WLe36EMHHD8soBK6Uen19s8tOdSXduxHoccFFWKSvx
-	grsQnGw6JTzZk+bG7yYrYioGhT/bGcKKYWwR0zal4Y8GwzEu/FQYgS3jZlC3ioaTl7N6eLNP4dt
-	1PBvMt747n1vIwV61W+pPhsxDdLMHEtWBd/1ROOA2xubf+uZo/DRlpXUpW5xqtOl1MfXKpzDEIq
-	FesOe1csXcV3aOjr5dMoHD6WoaedhuvRLElDSlwNY2vICIswKtTmBiDmTzM0rdwNumSGNUe/jAO
-	kCvcas0utsZq763q48XlpOVOQOb7BrGgm93g7y3g1bdCFM0bKauUMoi5PsketOnNhGpCn9V76ae
-	5qgIIKScQaCgSyZEZzDZiOL8ECJkQVh4UGHy8Bk6nSzXECxXvP81+DGBN/gsqT9IjbcPXUQvNAo
-	uY8gHERUxBNRndvzdr5FRlUOnuEvdiARZBPjmmVCRrs9JfAX+s6kgqze/VbfTTJWRcxaUZkDjXl
-	I2tC2j/a19zkQ8T3k3ahaf8kPjuHfLFMliPnYyxg2B+VGf+lHK7kDT2sd8Yt9kpg=
-X-Received: by 2002:a05:6a21:2c04:b0:41e:f90a:16d6 with SMTP id adf61e73a8af0-42341d1b25fmr6551248637.55.1797272811496;
-        Mon, 14 Dec 2026 10:26:51 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbda42asm4133066a12.16.2026.12.14.10.26.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 10:26:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=qMnoDjZr
+Received: from eig-obgw-6002b.ext.cloudfilter.net ([10.0.30.203])
+	by cmsmtp with ESMTPS
+	id d9WBxm3TXVK9UdAlRxnnOu; Mon, 14 Dec 2026 18:27:09 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dAlQxoqHKuGcDdAlQxexpu; Mon, 14 Dec 2026 18:27:08 +0000
+X-Authority-Analysis: v=2.4 cv=BbvY0qt2 c=1 sm=1 tr=0 ts=6b2034fc
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=xIrb1yMjnymGa9boBhoA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=NO+CLdpiOSFfiKA5XsR/410WlFJXbDLnfESvLM3TKFw=; b=qMnoDjZrpNAy
+	D7J96AN36sFJy3qXzDVhSjYNyCnLtdF3F1E10Ru5yGjV4RcsDAkdM4G3AVwH/pKx5Z1VQi52tXlUp
+	mRSbAqQcZZTX3nYBjxe38+kKUX42ZOlRKw3SFSHL9hk3up4fetoShnaarCmrIJYpPAU7QpzjgzmZT
+	cqH4wbp/5xRCE/67j+qOgDRRhMZKHAuXEqrGy+v0gLocWxLjiuL8PicovKOHh0UvWt2Ae2/1JaKVE
+	d+cOWT3M1pkZcu0FdlZDKaII1D6Uhw9qVsJcg9gMjrGxYWdIuw9p47y/AdrrUHX14lGBdML3Edscn
+	8/J2zyF98kJS/2wEuEo9qQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:50182)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdAlQ-00000003Dkh-1AGA;
+	Mon, 14 Dec 2026 23:57:08 +0530
+Message-ID: <226c0702-6239-4974-aeb0-24ad1bed460d@roeck-us.net>
+Date: Mon, 14 Dec 2026 10:27:07 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -89,33 +75,195 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] watchdog: sp5100_tco: stop active timer across system
+ sleep
+To: sashiko-reviews@lists.linux.dev,
+ Andrei Rusu de Castro <arc@empyreal.works>
+Cc: linux-watchdog@vger.kernel.org
+References: <20261214-sp5100-tco-sleep-4e81b2c9@empyreal.works>
+ <sashiko-outbox-269223@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-269223@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/2] selftests/damon: support 32-bit systems for
- access pattern age
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Tue, 15 Dec 2026 05:06:08 +1100
-Message-Id: <179727156873.93.13303082590960872007.b4-reply@b4>
-To: Enze Li <lienze@kylinos.cn>
-Cc: akpm@linux-foundation.org, damon@lists.linux.dev, 
- linux-kselftest@vger.kernel.org, linux-mm@kvack.org, sashiko-bot@kernel.org, 
- sashiko-reviews@lists.linux.dev, shuah@kernel.org, sj@kernel.org, 
- Shuah Khan <skhan@linuxfoundation.org>
-In-Reply-To: <20261214081531.501398-3-lienze@kylinos.cn>
-References: <20261214081531.501398-1-lienze@kylinos.cn>
- <20261214081531.501398-3-lienze@kylinos.cn>
-X-Mailer: b4 0.16.0
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdAlQ-00000003Dkh-1AGA
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:50182
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 34
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfIm+6wBUHaG/zuj1hiYK/dtHGppD31IaxOIwHR0ysG2ZJ++IIQHHDYfGUw1lH3IuY7jthe6/sEVONSgjlbkCvAW7wqN0Wsxh2QbLjouMImA9G4B1Yc+Q
+ aO7rm403G/dL//yaDqh7crXPmiNoJcPrFV5/UavuJyJsGifETONkM4sKQ4pGXWe0+RgGEdzRU9u7JHEPox3gsBRdpZOvs2N74kO6RZ6cNAx0HPB6BMQ2p4i5
 
-Hi Enze,
+On 12/14/26 10:07, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] watchdog: sp5100_tco: sp5100_tco_resume() omits non-efch_mmio
+>    PM re-enable
+> - [Medium] watchdog: sp5100_tco: sp5100_tco_reenable_mmio() ignores
+>    errors on resume
 
-On Mon, 14 Dec 2026 16:15:31 +0800 Enze Li wrote:
-
-> Use _damon_sysfs.ulong_max for the age maximum, as done for the size
-> maximum.
-
-Looks good to me.
-
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+Looks like real issues to me. Please address.
 
 Thanks,
-Aveline Noir
+Guenter
+
+> --
+> 
+> commit 4cffebfab03d68bb76615be8dd42491f17d30cc6
+> Author: Andrei Rusu de Castro <arc@empyreal.works>
+> 
+> watchdog: sp5100_tco: stop active timer across system sleep
+> 
+> This commit adds system-sleep suspend and resume callbacks to sp5100_tco so
+> an active watchdog timer is stopped before sleep and reconfigured and
+> restarted on wake.
+> 
+>> diff --git a/drivers/watchdog/sp5100_tco.c b/drivers/watchdog/sp5100_tco.c
+>> index 96ff3c5d116e3..c841eb7f680f9 100644
+>> --- a/drivers/watchdog/sp5100_tco.c
+>> +++ b/drivers/watchdog/sp5100_tco.c
+> 
+> [ ... ]
+> 
+>> +static void sp5100_tco_reenable_mmio(struct device *dev)
+>> +{
+>> +	void __iomem *addr;
+>> +
+>> +	if (!request_mem_region_muxed(EFCH_PM_ACPI_MMIO_PM_ADDR,
+>> +				      EFCH_PM_ACPI_MMIO_PM_SIZE,
+>> +				      "sp5100_tco")) {
+>> +		dev_warn(dev, "Memory region 0x%08x busy, timer not re-enabled\n",
+>> +			 EFCH_PM_ACPI_MMIO_PM_ADDR);
+>> +		return;
+>> +	}
+>> +
+>> +	addr = ioremap(EFCH_PM_ACPI_MMIO_PM_ADDR, EFCH_PM_ACPI_MMIO_PM_SIZE);
+>> +	if (addr) {
+>> +		efch_update_pm_reg8(addr, EFCH_PM_DECODEEN, 0xff,
+>> +				    EFCH_PM_DECODEEN_WDT_TMREN);
+>> +		tco_timer_enable_mmio(addr);
+>> +		iounmap(addr);
+>> +	}
+>> +
+>> +	release_mem_region(EFCH_PM_ACPI_MMIO_PM_ADDR, EFCH_PM_ACPI_MMIO_PM_SIZE);
+>> +}
+> 
+> [Severity: Medium]
+> Should sp5100_tco_reenable_mmio() propagate errors to sp5100_tco_resume()
+> instead of returning void?
+> 
+> If request_mem_region_muxed() or ioremap() fails (the latter without even
+> logging a warning), or if firmware locks EFCH_PM_DECODEEN_WDT_TMREN clear
+> (which sp5100_tco_setupdevice_mmio() checks by reading the register back),
+> sp5100_tco_resume() still programs tco->tcobase and returns 0.
+> 
+> When tco->tcobase maps EFCH_PM_WDT_ADDR with decode off, writes are dropped
+> while the PM core sees a successful resume.  On the alternate ACPI MMIO
+> window, skipping tco_timer_enable_mmio() risks starting the timer without
+> 1-second resolution and triggering an immediate reset.
+> 
+> sp5100_tco_resume() also skips the SP5100_WDT_DISABLED check that
+> sp5100_tco_timer_init() performs on SP5100_WDT_CONTROL.  Returning an error
+> from sp5100_tco_reenable_mmio() and checking SP5100_WDT_DISABLED before
+> programming tco->tcobase would report these failures to the PM core.
+> 
+>> +
+>> +static int sp5100_tco_resume(struct device *dev)
+>> +{
+>> +	struct sp5100_tco *tco = dev_get_drvdata(dev);
+>> +	u32 val;
+>> +
+>> +	if (tco->tco_reg_layout == efch_mmio)
+>> +		sp5100_tco_reenable_mmio(dev);
+>> +
+>> +	val = readl(SP5100_WDT_CONTROL(tco->tcobase));
+>> +	if (action)
+>> +		val |= SP5100_WDT_ACTION_RESET;
+>> +	else
+>> +		val &= ~SP5100_WDT_ACTION_RESET;
+>> +	writel(val, SP5100_WDT_CONTROL(tco->tcobase));
+>> +
+>> +	tco_timer_set_timeout(&tco->wdd, tco->wdd.timeout);
+>> +
+>> +	if (watchdog_active(&tco->wdd))
+>> +		return tco_timer_start(&tco->wdd);
+>> +
+>> +	return tco_timer_stop(&tco->wdd);
+>> +}
+>> +
+>> +static DEFINE_SIMPLE_DEV_PM_OPS(sp5100_tco_pm_ops, sp5100_tco_suspend,
+>> +				sp5100_tco_resume);
+> 
+> [Severity: Medium]
+> Does sp5100_tco_resume() also need to re-enable PM and PCI watchdog registers
+> for the sp5100, sb800, and efch layouts?
+> 
+> DEFINE_SIMPLE_DEV_PM_OPS wires sp5100_tco_resume() for S3 and S4 restore on
+> all layouts.  At probe, sp5100_tco_setupdevice() calls tco_timer_enable() to
+> set 1-second resolution, clear the disable bit, and enable MMIO decode (plus
+> PCI config decode on sp5100, which has no pci_driver to restore it).
+> 
+> Here, only efch_mmio re-enables PM registers on wake.  If S3 or S4 resets
+> those registers on sp5100, sb800, or efch, restarting the timer can arm it at
+> a shorter default resolution and trigger a spurious reset on wake, or leave
+> an active watchdog silently non-functional.
+> 
+
