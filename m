@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.234
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244007;
-	b=tL330KPt3VozU7LA/83TwdnO7CsXgoP8o71XDOWlD0rdbT2xWVtNf9Hyo3IwXqr0VRyz
-	 Kv3a/UaNk/Az5OtoEc3GlQyue+bIP+KQowulidbiAL3U8lTLSbt7/oD8KL4U2z9iLSpVn
-	 aNNhQyQKjQ2tgPYdjg8LJ1fPt6w/GNza02hZQq5xJxJ3bGvzLaB8ErWhxXrQ/KH9+JPC+
-	 Vdgg1FTFEMflpUEovtG2+7LR581Fa4X8oh7pf3Mu4Wj19D1t5GcdvZgCNlIrjUr1Mioje
-	 4SfnROuQiMZLlO2Gc3Xtz5mwmnhxxQG3+5cUV1SXUY9RM3HLMN2cxYOnRaOr2wMfuCQ==
+	t=1797247559;
+	b=poVXWWJkADgkNm1KyzV/YVCIhJHI5SzMLRF+0ZSuiS0Qh+T2dBZLTBIeQlFF9r9RBrHD
+	 kGTMHsdBoxiyswIA0oLi0FDTkV3bhAXIGpOLL4kHR9AAOhR2mIIpKxHHtWQjtLTYzU/9G
+	 M82/hXAcZRWn9sFaDFgz1oZJ/XIc8GNNqKMEm3RHpxKC+T6twJtHJUO+F22HPth/DeIPp
+	 HMui0xqJnEYIyvmwu9u3x/uxPrluz3eojRK3OfcMKdCqIZUMWv0TWESyDRUBpjY9btTGd
+	 xWVwPqnuxuAF9j/YvN5Vi33756zojgh55/yc5rw3Cke4cQ7/BfKUR8grHxDj10P18xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244007;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=kNfvYxlvX0GAzNHIxx3og5vnM7kamIzf7EKEBXCCmNY=;
-	b=q93abaMF3Ni94xdWN7Dzf1nJNAiS3xtSDTLd6Zme53Orq9d8bXWQgVo38LiecC/jyUZs
-	 pYco2bvGSijyFXhU2/qUmlXtp9lS83H9NYVfXwnS+zNO8VeQPuMACh/0W/IFWMBiauOnE
-	 AdeNFbHePImKytHq+YIlMk7fhfUhM/LJWHZDzcqinWi8G5TPjQdCk6YKjTEORuEVkLiMq
-	 15zAILcJP94TRyg+TxGJPHOz7VOgYC0INosiL+bZWaeDRSlmiNxnFG2/hhVgSZfrN8DTs
-	 YKDPUsrUiY23gYMxChPfdqCu4qoDPvZHABek24uBIWqzLvc0Z0Bdo8cCfjVesmaArrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247559;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cECThPxWU7yJBclZdqV2RLQCNH4Mj4jz4U9KSOhe7qg=;
+	b=3gdV1zXfdD6Hs7ZWLuaNEzzLaU8N2tROy1I/JSgEMl54JXrYW/SrK1ULd2eS6G6gT2pK
+	 SxBzhlxsfyUzI0rRrJuHSa8PfmYPvEtl9hHmIniHoCJF74SAs1prKoH/qIR4tMQv6ie5g
+	 /b6iV5Jovcmsjtd8WIylTtQSX/AA6ma1+uXwsGKOS0pndPgoSZm4hWNOPesVS7wHqkICs
+	 sX88VdNQgDVgBZBnMo4aRD8zWKc/R7kB8IMod7mop1S/pRKnPBkj5aqtqLMek8EspYNkh
+	 SGIivG3eMCRvOlMh9p4a1dadgDzy7e7yti2rooQVSwMIzRlkgZH/Y8oxIedCjj0AKIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="E/89QDic";
-	arc=none smtp.remote-ip=95.215.58.234
-Received: from mta1.migadu.com (out-234.mta1.migadu.com [95.215.58.234])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRfNqx+Y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64083606A32E
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 10:26:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64083606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE74606A68E;
+	Mon, 14 Dec 2026 11:25:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E/89QDic
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=/xkTYsbPA3O/7YH58l+Em6aPPSCid+9EQmp3AaBeCGI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797244004; v=1; x=1797848804;
- b=E/89QDic9S/gqa2ANR6/dO4aR0a55ISJe1mBacbNrHr31WJLOyjG9gwoQ34JedRt68p6BA4e
- uki8oC0R0v/RidCp/B6XFwm8uZK3ap8W2PxaDzuFhEWP7eOwMQEYLjrmLCii6G9szhPJTTH5IPf
- XuCUu2JmPNcSbLsVahMCtzUg=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 1ec19872495a8c59;
-	Mon, 14 Dec 2026 10:26:44 +0000
-X-Mizu-Trace-ID: 1ec19872495a8c59
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c35549daeaso10240e87.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 02:26:44 -0800 (PST)
-X-Gm-Message-State: AB4q+uEWVb0AUiELbZ/uTs3AFsSIlEs+sbXPuSTj0uuZR2FcsgD4lUuI
-	PwYbq43jdufVon2yiHG8nxeaF7qSHBuymzRVJPmQPAKzEvy84lvfb2QzWCAq+4chPhX/uGcByZd
-	2tRBUx5HX9GMIVjGiuMYFA1uiK7Bv4MDONRRlDzte
-X-Received: by 2002:a05:6512:2245:b0:5c5:f3b:a883 with SMTP id
- 2adb3069b0e04-5c511bd15c2mr128766e87.7.1797244003314; Mon, 14 Dec 2026
- 02:26:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZRfNqx+Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D6591F00936;
+	Mon, 14 Dec 2026 11:25:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797247559;
+	bh=cECThPxWU7yJBclZdqV2RLQCNH4Mj4jz4U9KSOhe7qg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZRfNqx+Yo7q1gKQIHsQF2Ayq2njwAm016JKVczPRRa8kkGTDR1bms1rsMEYZb3/Bz
+	 azfovqNPq++SxrBjSBxj1BY7OR7i8S0pZ2g9y5wtAKzy6ZasxucOT19IOOEjpgLG4C
+	 2eAk6hGysw9+dCCOaJBGpuF/FNUMtsiNePxzrNTSSNvXZSnfDaUAIhXm881Xmi7mnY
+	 kLFqeAhxFymIxJ2W9ZOOaJQag5ytgiZwqfpK9FnR9mJg6OpiCmD320TnJz7og0+bOs
+	 mszU4qd7d1GuYQfgb/Ni36s6jYsIQII/iL9e0YkAzdIMP75hFfp08zdAmqG0r5LZvQ
+	 cTcwtrJorxjrA==
+Date: Mon, 14 Dec 2026 12:25:53 +0100
+From: Andrey Albershteyn <aalbersh@kernel.org>
+To: Christoph Hellwig <hch@lst.de>
+Cc: sashiko-reviews@lists.linux.dev, 
+	linux-ext4 <linux-ext4@vger.kernel.org>, Eric Biggers <ebiggers@kernel.org>, 
+	Carlos Maiolino <cem@kernel.org>, fsverity <fsverity@lists.linux.dev>, 
+	Christian Brauner <brauner@kernel.org>, david@fromorbit.com, dsterba@suse.cz, tytso@mit.edu
+Subject: Re: [PATCH v22 12/26] xfs: introduce fsverity on-disk changes
+Message-ID: <ax_HDrws2kG5qDfv@aalbersh-thinkpadx1carbongen13.rmtcz.csb>
+References: <20261211233232.76047-1-aalbersh@kernel.org>
+ <20261211233232.76047-13-aalbersh@kernel.org>
+ <sashiko-outbox-264764@kernel.org>
+ <20261214074759.GE8589@lst.de>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -65,37 +61,47 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214093625.3652669-1-fuad.tabba@linux.dev>
- <20261214093625.3652669-17-fuad.tabba@linux.dev> <sashiko-outbox-268246@kernel.org>
-In-Reply-To: <sashiko-outbox-268246@kernel.org>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Mon, 14 Dec 2026 10:26:07 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTy3csOr5wEpGXP8bYjkPYX1w2-EqwsnZwytmj5afkMscQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qQ20TVRCa17cPlP6Gi_HXqWKWd9_BErkeaQ2mjjdVWXnBf6GA8cCDR8T0
-Message-ID: <CA+EHjTy3csOr5wEpGXP8bYjkPYX1w2-EqwsnZwytmj5afkMscQ@mail.gmail.com>
-Subject: Re: [PATCH v4 16/18] KVM: arm64: selftests: Add pkvm_exceptions debug
- and SError test
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, 
-	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214074759.GE8589@lst.de>
 
-On Mon, 14 Dec 2026 at 09:57, <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] KVM: arm64: selftests: off-by-one step guard in ss_handler()
-[...]
-> [Severity: Low]
-> Is the ss_idx <= NR_STEPS check in ss_handler() off by one?
->
-> The three stepped instructions populate ss_addr[0..2], leaving ss_idx at
-> NR_STEPS (3).  Allowing ss_idx <= NR_STEPS lets a spurious fourth step past
-> msr daifset, #8 write to ss_addr[3] without failing, and guest_single_step()
-> never checks ss_idx == NR_STEPS, so that extra step goes undetected.
+On 2026-12-14 08:47:59, Christoph Hellwig wrote:
+> On Sat, Dec 12, 2026 at 12:14:51AM +0000, sashiko-bot@kernel.org wrote:
+> > > + * fs-verity stores the Merkle tree and descriptor in the data fork past EOF,
+> > > + * so reserve half of the signed 64-bit file offset space for them.
+> > > + */
+> > > +#define XFS_FSVERITY_MAX_DI_SIZE	(LLONG_MAX >> 1)
+> > 
+> > [Severity: Low]
+> > Should XFS_FSVERITY_LARGEST_FILE_FSB() be defined in xfs_format.h when it
+> > depends on MAX_LFS_FILESIZE?
+> > 
+> > fs/xfs/libxfs/xfs_format.h is a shared libxfs on-disk format header synced
+> > with xfsprogs, and nothing else in libxfs uses MAX_LFS_FILESIZE.  Because
+> > MAX_LFS_FILESIZE is a Linux VFS macro dependent on word size and PAGE_SHIFT,
+> > it also diverges from XFS_FSVERITY_MAX_DI_SIZE on 32-bit architectures.
+> > 
+> > Moving XFS_FSVERITY_LARGEST_FILE_FSB() to a kernel-only header, or defining
+> > it in terms of on-disk constants such as XFS_FSVERITY_MAX_DI_SIZE, would
+> > avoid pulling a kernel VFS macro into libxfs.
+> 
+> Yes, I think we want a xfs-controller constant here, and have a
+> static_assert it fits into the VFS constraints.
+> 
 
-No, QEMU takes a fourth step exception after msr daifset, #8.
-debug-exceptions.c has the same check.
+hmm not sure I'm following, why do we want xfs-controlled constant?
 
-Cheers,
-/fuad
+The XFS_FSVERITY_LARGEST_FILE_FSB() is runtime check - how big of a
+file we can open while having enough page cache space for merkle
+tree to fit.
+
+The XFS_FSVERITY_MAX_DI_SIZE is the largest file size XFS supports
+on-disk for fsverity. We can have it on-disk, we know that it's not
+corrupt, but we can not open it (due to first constant).
+
+The first one is 64-bit/32-bit guard for page cache, what we can fit
+in there. This one don't need to be in xfs_format.h, it can be
+moved out from libxfs.
+
+-- 
+- Andrey
