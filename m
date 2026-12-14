@@ -1,73 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.54.90.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237608;
-	b=IW3K460IZBEUqN7mCy5TExuY6bE2NH0qs4YZs5A3oaBe2uLjeV4DGS/z8WSLVlNk5LIk
-	 w8EFl3MR44xM2Sr8NSb8G984+dqa4LuuZ3KLntGja+HiH12q/kP5uE7bekhLcfh7mqdfC
-	 Nk3oR4PgHnzHtFzJWdC5y9ybAaCWaLqntbhcN0jbRWUuszTVz6UjDLLxPnuORzcHMg64E
-	 euHC7052c4xL7Lh02dKzOsuTAYvlW+fHTIQZZgzEiFlovOsqwSC80qqHrh8/Pnr71KOPC
-	 04/E9mgK7yn7OOm30SPGsPQ/09M84NwC9l8kJcx8kaUbhCu6tQNGKHXYIVZtkYcHq1w==
+	t=1797237721;
+	b=j9T6ys02dd1a6t+2xMnazbHe4B9AUWT2SNRjyrtzPEJCRcuoZdXl93Blgj4lJiJuh5LZ
+	 Bad4y8p5TnhZz+6XR7MoX89adKbPlUbbsahJPRS3A5Dt62q5hVByl2LZ3GiE5apNY/7U4
+	 ShQ1UM/hbUQlBbeDKakbN9h7jZ3pRAMb3fDOb0F7c153Qpezck2QL+U/gKjDQfAsLabsA
+	 W4flI2m5F/96HG2hr7lI3oy/Q8RBrhBz2iUfHTP9kiBpuy1ePFtxOU/r4KTMa+fDiikPo
+	 CK0brkVKL5axWrfEiVexUoLXaT4xAxe0KVRFSTli2rRqaxQxvvO/OTjR7k435Fm0sbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237608;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=KaLfeJF9efnk4rqpJM08VL6lmuF5DmX4WtD4E4EQGOA=;
-	b=naqmAVe846q3onYDELJa+WkDvsGTcBFQJpwd7v9fdmhi/tIOdBnG2iWN6XoEb5xdBmvu
-	 38+mpdVlgM+HxbcpXrt9g8r3Dz/DIJXAf7sIKigiWZcSpTmxYVX7X9hCZGAJSHYA5P/g7
-	 deX9BCWQM6d1fit2cfRjbrWiEJkoXIx8klkTDoKxNlDMefdjngo8IkdJFUUCN7VAs39vt
-	 9mPqGrde0/oeUBBxtYEF/7HKbqOltVD3UIpfw6YjjXKaBM/SCt6dWCwqzpvoqyKPghTQ2
-	 SnrnXbWbe2kKSBUnmBoMbfSbGqxm46HQMTrGIaxUIXIDcUSs1l+kDLmyY2dvJY9EyUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237721;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=1nn9GjtxAMdxauSxDQH8d0Z+KaqmJL9HVHGoFAhuE8c=;
+	b=EYI3AbQ+0hxFj0F6rEPmA6g/vC4hYyMRpYawalduHw7z/EFmCB8jl3gzSGdD7GFflXCd
+	 3bZ+LtL8c+aRy4baBDbotsAMUSZ0kn335eUWzIf4RrrROPy3nwdfp9sn3nNxcwPaIITNx
+	 wx6aXn6wbXLrJze8DqJ13KsekXH/A/SQj2knuNZng8d3DvzlEgjgbJB1hvYNdBIDzLsUO
+	 mg7MGqCiB9K5T9E/0YY9TGqgjKZBxFlV05e3DKdoZZNtN3d4j+Pc/3Q9/VuH8vvgwRcLz
+	 qoBaVoEHYsG/iUS9p6J6p8ltIhHy7MLClSucfLl7/iA3jRWdz5Oq7XSXxgVmupM6V2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SqwDt1GD;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=y3ayzkr7;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=gECEyJqc;
+	arc=none smtp.remote-ip=207.54.90.48
+Received: from esa2.hc1455-7.c3s2.iphmx.com (esa2.hc1455-7.c3s2.iphmx.com [207.54.90.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F788606A31D;
-	Mon, 14 Dec 2026 08:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F788606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75439606A31D;
+	Mon, 14 Dec 2026 08:42:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75439606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SqwDt1GD;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=y3ayzkr7
-From: John Ogness <john.ogness@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797237605;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KaLfeJF9efnk4rqpJM08VL6lmuF5DmX4WtD4E4EQGOA=;
-	b=SqwDt1GDi+z+a6atMvMTp1KxBcvZuEEKHYnFeCjPG6gsoa2qC4QFIbV7PzoT3hphgOqiJc
-	GqUL8B9jD3tNaYWlmS3XLUBjpmFP2xTjaFZgB5hAfqkVrqkLM9xCzaOnZLeHbXtvOSikp9
-	MrC18V2HFxHU5L9zSF1hVIe24XqHHFLd/0mvjnE+VwIPn7DhsXzlCy2RFybzUUyXK3JuE4
-	y1k5NNSaHbKc8tasyyRrsd859ncGAl269QtRxttGIGn6o/WMDY6wBSAZxMJwSbgoa2EIxb
-	BtUqxDHmoKlB2O+h0rH88XW7aIcL2d2EA3+Fe+GePoo7YLuBTuVxpIY1L3HdwA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797237605;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KaLfeJF9efnk4rqpJM08VL6lmuF5DmX4WtD4E4EQGOA=;
-	b=y3ayzkr7Q8WXtf+YjIAYbHI7DP/KqUoMr6LSHB6OFANlGuTFg6Gvd00RFb4IThOsAFz2l1
-	iYf6IWl4jF0wKJCw==
-To: sashiko-reviews@lists.linux.dev, Petr Mladek <pmladek@suse.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Steven Rostedt
- <rostedt@goodmis.org>, Ryan
- Roberts <ryan.roberts@arm.com>, Breno Leitao <leitao@debian.org>,
- printk@lists.linux.dev, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: Re: [PATCH printk v5 6/8] console: Support unsafe flushing for
- panic/emergency restarts
-In-Reply-To: <sashiko-outbox-267784@kernel.org>
-References: <20261213041727.551897-1-john.ogness@linutronix.de>
- <20261213041727.551897-7-john.ogness@linutronix.de>
- <sashiko-outbox-267784@kernel.org>
-Date: Mon, 14 Dec 2026 09:46:05 +0106
-Message-ID: <87ik0wi7bu.fsf@jogness.linutronix.de>
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=gECEyJqc
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1797237722; x=1828773722;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=SeQGK6RYYgTAEPlhn69W9FicEhbg/ArckrFXYR1u+j0=;
+  b=gECEyJqcGXoHeZDfocL5DYkTi38UIzKoKcqnEeH8bA5xi5pafQNw3tx+
+   92c1xwOboZxPcAV03pTWvohZ/CAYjED4nzTC15OF9qoudpXVAJKs58MHy
+   TpKZ9AwEzdS9yLcAsxV3KBqRXGAoAXjQ9t5sh3J6Q42Zfg5ypf6O8YnBV
+   anoZ3L4rDPel1cS6ZJ8KVYj6NCD9wZACm24bsAuZoQtUY3PgIyF5Qgzt0
+   Eg1JrKC9uthNm9h4RNeu62ieIUF5ReiqAPupntYvc0wqWuPq1/hhE+Cgs
+   ugylUuSkxn9xkPPG0L4IwYBki47k4iMQJuxF5CuBriOKWEk+tAegjTd+i
+   Q==;
+X-CSE-ConnectionGUID: CA9/HoFdRZeCdzMWEWj+3Q==
+X-CSE-MsgGUID: b/qO5cpsQ+CjKDya42ePHw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="265359519"
+X-IronPort-AV: E=Sophos;i="6.29,98,1794841200"; 
+   d="scan'208";a="265359519"
+Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
+  by esa2.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 17:41:54 +0900
+Received: from az2nlsmgm1.o.css.fujitsu.com (unknown [10.150.26.203])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id C4EE71C00086;
+	Mon, 14 Dec 2026 08:41:52 +0000 (UTC)
+Received: from az2nlsmom3.fujitsu.com (unknown [10.150.26.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2nlsmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id 7DBDBC00FD1;
+	Mon, 14 Dec 2026 08:41:52 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.8.131.15])
+	by az2nlsmom3.fujitsu.com (Postfix) with SMTP id 44674101E512;
+	Mon, 14 Dec 2026 08:41:49 +0000 (UTC)
+Date: Mon, 14 Dec 2026 17:41:47 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory
+Message-ID: <ax-lrHjPPhcKQ5FT@FCCLS0092175.localdomain>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-11-steven.price@arm.com>
+ <sashiko-outbox-260928@kernel.org>
+ <axqkM0kkCn7dYNfJ@FCCLS0092175.localdomain>
+ <7ac0e7eb-41c2-4699-8a88-9c125390b8cb@arm.com>
+ <axtMARp_JffnfwSk@FCCLS0092175.localdomain>
+ <978a0435-9b68-4b83-b9b1-689b4b508dcd@arm.com>
+ <axvQfRDKtqaI9q7n@FCCLS0092175.localdomain>
+ <dcf03baf-021b-4d22-9ccb-3b3d4d8c7e45@arm.com>
+ <ax86K7B-ehhL0TgU@FCCLS0092175.localdomain>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,52 +96,75 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <ax86K7B-ehhL0TgU@FCCLS0092175.localdomain>
 
-On 2026-12-14, sashiko-bot@kernel.org wrote:
->> diff --git a/kernel/printk/nbcon.c b/kernel/printk/nbcon.c
->> index 396fe87b309ef..7eaaeb37a3661 100644
->> --- a/kernel/printk/nbcon.c
->> +++ b/kernel/printk/nbcon.c
->
-> [ ... ]
->
->> @@ -1483,6 +1486,12 @@ static bool nbcon_check_unsafe(enum pr_flush_reason reason, bool *allow_unsafe_t
->>  	case PR_FLUSH_REASON_RUNTIME:
->>  		/* Never unsafe flush during runtime. */
->>  		break;
->> +	case PR_FLUSH_REASON_RESTART:
->> +		if (prio == NBCON_PRIO_PANIC)
->> +			ret = (uf_policy & NBCON_UF_POLICY_PANIC_RESTART);
->> +		else if (prio == NBCON_PRIO_EMERGENCY)
->> +			ret = (uf_policy & NBCON_UF_POLICY_EMERGENCY_RESTART);
->> +		break;
->>  	case PR_FLUSH_REASON_HANG:
->>  		/*
->>  		 * Always unsafe flush and allow hostile takeover
->
-> [Severity: Medium]
-> Should PR_FLUSH_REASON_RESTART also set *allow_unsafe_takeover when prio
-> is NBCON_PRIO_PANIC?
+On 12/14 09:52, Kohei Enju wrote:
+> [...]
+> > The upshot is I have the below patch. I don't have a good test case to 
+> > trigger the problematic behaviour so it's possible I've still missed 
+> > something, but the logic seems sound to me and it seems to work in the 
+> > happy paths. Let me know if you spot anything or hit further bugs.
+> 
+> Thanks, the following diff looks reasonable to me. I'll test this series
+> again with the diff report whether it fixes the issue for me.
 
-@pmladek: What are your thoughts on this? I suppose for non-netconsole
-drivers, the policies can only be useful if hostile takeovers are
-included.
+Hello,
 
->> @@ -1698,7 +1707,7 @@ static void __nbcon_atomic_flush_pending(enum pr_flush_reason reason, u64 stop_s
->>  		if (!(flags & CON_NBCON))
->>  			continue;
->>  
->> -		allow_unsafe = nbcon_check_unsafe(reason, &allow_unsafe_takeover);
->> +		allow_unsafe = nbcon_check_unsafe(con, reason, &allow_unsafe_takeover);
->>  
->>  		/*
->>  		 * Include consoles with unsafe write_atomic() implementations
->
-> [Severity: Low]
-> Should the kernel-doc for nbcon_atomic_flush_unsafe() be updated to
-> match the new restart policy?
+I tested this series with the diff you proposed, booted Realm VMs
+several times, and I haven't encountered the issue so far. Given that
+the diff itself looks reasonable to me, I think it's okay.
 
-Definitely! Will do for v6.
+Thanks,
+Kohei
 
-John
+> 
+> Thanks,
+> Kohei
+> 
+> > 
+> > Thanks,
+> > Steve
+> > 
+> > ---8<----
+> > diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+> > index 9851ae67e4a2..a0d14441e092 100644
+> > --- a/arch/arm64/kvm/rmi.c
+> > +++ b/arch/arm64/kvm/rmi.c
+> > @@ -753,11 +753,12 @@ static int realm_map_protected(struct kvm *kvm,
+> >         phys_addr_t phys = __pfn_to_phys(pfn);
+> >         phys_addr_t rd = realm->rd_phys;
+> >         phys_addr_t delegated_phys;
+> > -       phys_addr_t phys_top;
+> >         unsigned long ipa_top;
+> >         unsigned int retries = 0;
+> >         long ret = 0;
+> >  
+> > +       lockdep_assert_held_write(&kvm->mmu_lock);
+> > +
+> >         if (WARN_ON(!IS_ALIGNED(map_size, PAGE_SIZE) ||
+> >                     !IS_ALIGNED(ipa, map_size)))
+> >                 return -EINVAL;
+> > @@ -836,13 +837,15 @@ static int realm_map_protected(struct kvm *kvm,
+> >  
+> >  err_undelegate:
+> >         /*
+> > -        * Keep completed mappings: unmapping them would destroy their RIPAS.
+> > -        * A range which cannot be undelegated remains owned by the RMM.
+> > +        * Only release unmapped granules covered by delegation progress.
+> > +        * mmu_lock excludes other mappings until cleanup completes. If a
+> > +        * previous fault already mapped the granule, delegation made no
+> > +        * progress and there is nothing to undelegate.
+> >          */
+> > -       phys_top = phys + ipa_top - ipa;
+> > -       if (WARN_ON(rmi_undelegate_range(phys, phys_top - phys))) {
+> > +       if (phys < delegated_phys &&
+> > +           WARN_ON(rmi_undelegate_range(phys, delegated_phys - phys))) {
+> >                 /* Progress is unknown, so pin the whole range. */
+> > -               for (; phys < phys_top; phys += PAGE_SIZE)
+> > +               for (; phys < delegated_phys; phys += PAGE_SIZE)
+> >                         get_page(phys_to_page(phys));
+> >         }
+> >         return ret < 0 ? ret : -ENXIO;
+> > 
