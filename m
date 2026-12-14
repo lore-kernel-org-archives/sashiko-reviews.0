@@ -1,130 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797228321;
-	b=Oh33h/1d5DwqZN7W5AQv4gHGbBE4oHexPOcUzafVAT7f+YXHi/+6ckgzJN8/rpNpBjEf
-	 C+raY2eHlZ3hZ3NO3sBrF5gSW31/1SmteNbUcMqhLu/QexqnxoQUqmZJhq1bBz3qteNUm
-	 Pv6aIua2UL5HbNGp64afvI8ll7p3FdSo1EHDypzCS/MzQVi5B6V9+6twfJkPSfAh9Sp3t
-	 JEkRAhdWfwgZeP+O0qVl/ImUid87SArr2RNWlbzm63dMxvcEFoWB+aREF7yBv4IIgUDan
-	 V8+pOkZtE7ILBxLnAqs+RcxHyT2aWKr1JKHythfuQi29bxxMFIe/s/jvIjfxiZSUghQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797228321;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=2uEDVnWrfn/M8mwnX6cNcuB2HDAp8kAKAcKQpid2wQI=;
-	b=mDmNi9oBibefMeNwQAescb6sZIZzfVkQ9CUe5GkCKj1OXkOy3YqQxtCXwhmvYTGrVQPF
-	 N7/tVoCYSEzCccf6nLXjrDGvg95dKZ62GAVVhszL5LqyW3RJ/uoJ6Wv3Uqs/+dbVOHGst
-	 7FoSdYG4YgLX+O1VeoigyloQ0A9PbEY+a57epSHe+CEZRI30weNBG1updXCBgVHs3lGKB
-	 xiEvzP3ddPyOOMlObb/bThIvGEs9xZOkejHZ0ItpktnVUC+53uPuqQjkV90CXyKUdQwTM
-	 EmTWZD+R0WComgrG6Hgpqutu1x32Tv9Z2uzaQT4Y7vkqIqlk76OojAmEeVVZOc9bVFw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NCUsw7Pm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797228433;
+	b=y+OKzP00w10Rj39dYC7XVdmmk9zfLQIzpe0e5I2XkqwGTfTneLVe9mNEwBxFIG70+DAf
+	 HcneoqnQou1bV1B6pNUlFg/UEQ0wHXiH/0t4NO4HSNWP84EA+VoP9cKdedin6JROP44FM
+	 FypDoVbBLDNgMTC8lxIKpp4Zl9pF/oiHSn8Zho/ZBNCCR8QLlCqROYkam9xveB99JZlrl
+	 QTsCMxz1sfFtAnAeEA3usYK6Ze6v61/bZWXZMDbzGBYcOggg9bi3LvgZ4Re5W2pPxLeov
+	 UUlGJ7+tEYONZ1VcDLlbel9gXfnqxRWKuLrIrb5GjH0jgMJ63qicYTAEo51xSGoHOow==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228433;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WwWv55+X9/q+bHYjct5KjWY9T58AaZjDJIvojFI7pCY=;
+	b=3oFRXozJCoIBikdK6wm9oEo8zjVmq/lhIHMA8yPZ7XNb9LHNu0atnUr++yCksAGs03yA
+	 nUiKglKboHzeZ5TaXihzUvwAQuARFt1IlXCCqnXb7MPkdO3DzgSfsTrRO2cXWg4ZLxZFG
+	 FANZKpiHTXT/BvfkY63rXKkzFFkDb2UAgRfT+C4N8pbb34yTDfzDetQe5rVOyBR7cb66t
+	 j4mto0T/zt66M3ecp2mAtW5tsU0R0Bx05z6GbonWHAGI1FEDq6HEM22XkgPQL8p0zZbfG
+	 Ic4LuUmjEcpHZWdOmooZIL74RKmPlD7eNZyN5OiaAllqpOhu7bZv7ghAlFMHCSoCVVw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANtJGNCU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8D3606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 06:05:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C8D3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500A3606A31D;
+	Mon, 14 Dec 2026 06:07:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NCUsw7Pm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797228321; x=1828764321;
-  h=message-id:date:subject:to:references:from:in-reply-to:
-   content-transfer-encoding:mime-version;
-  bh=2uEDVnWrfn/M8mwnX6cNcuB2HDAp8kAKAcKQpid2wQI=;
-  b=NCUsw7PmZwvWPIGUwi+yfpLjznjQDuDj8lnT6X0xFykd8IH+cqiFv4by
-   Yvtp/jAxWjyVL0jJzGn/ovlhNxEKxmINc+tLtA6/3Lx3iQ8AFED3V23oO
-   hFVga/GQgVGkYap59kKTjxzM5hNaToU0sOF8w+ZIssIZkhxwdSEYu5snD
-   PzYQ8CTxX5WakuIIecEPjcnE1tvvjFULa2fJPNbqDdAAlsJQiEZPOFpUH
-   sTXX261YYmS4qEq1Pgagq5Ca7C4xnzWS6IM6AOBbI75+a4u+mYBgbCPjP
-   DinVTXZ9fY1pcgNX+fbqd8UiodC1UIPtkbEs2UeGJMS4qZm/kK37RcJ03
-   w==;
-X-CSE-ConnectionGUID: l4LhA4HvTdGWp6y5T5a/ew==
-X-CSE-MsgGUID: JhJiG5FIQYK0BDAR9zVkDw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6163271"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6163271"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 22:05:20 -0800
-X-CSE-ConnectionGUID: 9aflXId2RJ2AIPRFfqt8JQ==
-X-CSE-MsgGUID: cWeRYAIOQjKDE1KwSQA4HQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16552570"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 22:05:19 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 13 Dec 2026 22:05:19 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Sun, 13 Dec 2026 22:05:19 -0800
-Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.18) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 13 Dec 2026 22:05:19 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WHLZcifsEddUYkrhDTOiC7Fbp10uy3LyoqLGGMrWmJn8yfLQ37eqW6TiFv/TKni4ZgYVQZ3eBJnwSNrdxp4QdIfd1uvWq2GNZew1JZZSaHufrsOxaPVWJJwtbHwf70fcEinF1bf5qfjeyKcyMU7tT6YS/e7R0cjYTcFsZUzFcGdFjD5HAElpjDSgdx9+qAiMA7W74Vv5s4q0s7ecH+l4c07rmWyr20xUGp3zYLGHkAWsp0pGGUeYiD/tfOFm5toJrqPQ6bRrApxQ8h+7cdR/Kbf56kcg22nWaVHh3zStB0JfpxNtjMDBoNpxYD//4rutHNT51O7CWuCjhDdifeDSTg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2uEDVnWrfn/M8mwnX6cNcuB2HDAp8kAKAcKQpid2wQI=;
- b=DYjjsSZrCxFB1GSGCN9dsjI9uHUNudKUCzPyjR0Ppq7cA+0Tl7LHOp5XAfwo+7lZ4p6UGwCJqrfD8vpbkEGfyCRigb9zZaATsZ0zBrGX24vyx0670iIs9sQfpSvLHN2S6TH3tUCcVRxj2cb8x7MdaF1gyfkFacgtLyo8uPrO9Xq0t8wMzVh1wyLP2clqwu0k9pqvtR6xsflzaOMM10yajKEeMqsBEZsmtUj90xxAW2Xx2JLnjjWIdQ3gfKXeny9qJOrwwZ/xy6z6l64TAkhpY2zeOeb5yNETNtd8DmlEf9wxecBllude8MO0UOHu/Yh2jq0vFGRq69dG+mj37nWDGw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA0PR11MB7862.namprd11.prod.outlook.com (2603:10b6:208:3dc::8)
- by LVXPR11MB9756.namprd11.prod.outlook.com (2603:10b6:408:389::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Mon, 14 Dec
- 2026 06:05:17 +0000
-Received: from IA0PR11MB7862.namprd11.prod.outlook.com
- ([fe80::3b4e:43a6:6e22:22f]) by IA0PR11MB7862.namprd11.prod.outlook.com
- ([fe80::3b4e:43a6:6e22:22f%5]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
- 06:05:17 +0000
-Message-ID: <6d46c31f-9e4b-44b9-9057-e2cd49756a44@intel.com>
-Date: Mon, 14 Dec 2026 11:35:09 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/1] drm/xe/cper: Add KUnit tests for CPER GUID
- mappings
-To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
-References: <20261211092339.2558368-3-mallesh.koujalagi@intel.com>
- <20261211092339.2558368-4-mallesh.koujalagi@intel.com>
- <sashiko-outbox-263066@kernel.org>
-Content-Language: en-US
-From: "Mallesh, Koujalagi" <mallesh.koujalagi@intel.com>
-In-Reply-To: <sashiko-outbox-263066@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0215.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1f3::19) To IA0PR11MB7862.namprd11.prod.outlook.com
- (2603:10b6:208:3dc::8)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANtJGNCU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D5D91F00936;
+	Mon, 14 Dec 2026 06:07:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797228433;
+	bh=WwWv55+X9/q+bHYjct5KjWY9T58AaZjDJIvojFI7pCY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ANtJGNCUw+xF5mZ3T+sPHZCTgK021e86GujUcikIE6SkqCGGXafZMRGGMSlzx9zkc
+	 HZOW1zTpDPutjj9MWjfNllDDPgFWdxQzJuuoTcUaYKKQ+Fb9wjpp1JjC8nOJbKrcML
+	 s/78Gtilc8N1RQRYUGoxoxgZSC50GtOKGDvwQJ2w9GPg6r1Rn5f0WNuJ51ixjLFdP4
+	 su8Q2jtCx+6FEmKVuy0DWdvW+Mge+28pkspJQsndEw/0xSYNpS+sWQy0Lal7ArMVoG
+	 GtYmYHvGiIhJCWbKFNH1PriwgvU+d7qqueGFLFLZHjHxf77S1lJkUXZ2nu8zgxNCxv
+	 1CpAasQM/IInw==
+Message-ID: <78c63f27-f729-432a-8df5-9b967b5ba844@kernel.org>
+Date: Mon, 14 Dec 2026 08:07:09 +0200
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -134,113 +51,110 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR11MB7862:EE_|LVXPR11MB9756:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5a798f15-08c6-4ef5-89e1-08df59a839da
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|22082099003|18002099003|10067099003|261022075727099003|261022105027099003|261026140227099003|261028144727099003|261009223027099003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: seBOnwAMN5gITyQIF4e7Fy8GakzloWwRWpQArbK2aLfTa00B9YaRepEZW8eGwCf/2lOx0PgsSU9PIoITvBbo87cpH9UeY/y8w2G4jvzyUK63i60t8cYmmK9vREIWIVma7AyKB3bTqu+bNmv37Lha2OLra9082YlcnEMrWu86yjM5TaNo8TPV11dlZve8BKeAodyhcPMFgkKReUEaFvkCdniaFoHFzDuYMZjX4Ra2bRxBrzvclSPR7yqEYH8hV2lOibovtqspvg5/lNwnE/wGT+nrcX9N6cob2fuSDFyWMyiicWMV53S32sk+inErjpn9Nxb57EH5iAjHVBawjCnoG5C7yoNd5duji3g66Hj75AAo4U4BjNsYIIRwCqZKPnjlbnbjdUWUjJ9mI/tmO7VdNNyEYWgT6lo07Kzua+pjJDT2pyp3sEcAcSyH6dTrHSvoBVZ8JbzRLfFXQWLtyDKbICGMh64tUdMXeKBXAd48EsKPqgiHw89o4vxHC9pImaeYKt47B+DVu00d4vRnsPmXg71kCOJvNYC0U7RrrjS1Obo6ZoB0OqX39WWDbQHrmbWcpWdFspb8LtMIVlXwCJk+ZP2Z2cO2ayuKcpA4bcvKVtr0AzsnxvvHhy810LCLgtkdMx0DLPibfGzMTJu7M5CenNgQqCvMi45M/qdZ6Swc8E0=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR11MB7862.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261022075727099003)(261022105027099003)(261026140227099003)(261028144727099003)(261009223027099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?L3VlK1hnRzQwZE5XeEtmd1UrTXZjaWh4dVVQWlFpcFRHdWZzUUhsMEM5dTdD?=
- =?utf-8?B?Uk9JRTBDZmYyaHd2ZGN3M3Y4MmlMWUlBYUZGOW1xeHhDbXE0RmxFUkNvbmdz?=
- =?utf-8?B?SUl4SEllZkVnSEg2U2Mvc3ZZZXBLUlE0TVJhVVU2bG1VV2RMQWUyMDBOTldM?=
- =?utf-8?B?QTV3NnZmY0F5cFdvMTR6QmV3SDJiSzh3N2ZOYjhYRXFXWDlKdUtRWmJHWGQ2?=
- =?utf-8?B?bGVjbDNrMmpiRHdxWHh6ZWJvSFJnUnNWYVFmaDFYTllweXcwWExuKzNDK2NN?=
- =?utf-8?B?ZFVTN3AxOWV5MmhwZkZONmsvWm9Mdm5lMldkZTdHU3MremxVZldpVDJoalR3?=
- =?utf-8?B?cGhyWkVYaDhBRzJtR01PV2NsNEhubzRkdnRHbXI0eSs5eGcrY1RqdlM3ZUdv?=
- =?utf-8?B?ekZDR3hjZ0hiSnAvTVdocGVzWTdtMXY4ZjZ0Zk82RWpPMng2SjgxTi9lajhK?=
- =?utf-8?B?TFo0NVFJVW9nOFlaaXRIZFlnZFE1cjgvdXFyNHZDVWdDNUtDVmRGT08wc3or?=
- =?utf-8?B?QVdvNElneDdqWHFzUWx1YXgwRU9hNjFnWU1ZWTFuQXBYb0ZqdzhaRTRRSEZU?=
- =?utf-8?B?QTQwUzdLOE40eVFhR2Y3bVRkc1FTcUVBL3AxTjJyTHVKdXErRlNobURoOXQ1?=
- =?utf-8?B?c2FUS0pUSXF5L2NqNVRDang4a09IaFpHczdXVml3VGxRSHhIMTlhVDdIejda?=
- =?utf-8?B?RGl3RHVCUWJoWTVYTlAzVXI4bnNpbUoyOVZhcDljTmRlZER6RklMcWVEVVpV?=
- =?utf-8?B?cUgzeE5US1VRRURXNjVHMzBXVGk1RTg1cDZncEV0SVRKbWdmZVJkZ0FYcGNG?=
- =?utf-8?B?WnVpNDNzOUd6a1cyYXhPVnNpMXk4bzVHYlZqWmtuYytqOWRUaS9hK2pQVEVG?=
- =?utf-8?B?MjBYWFU1UVR1WTQrRmlGelVDZU9Jb3phWEk2SnlRUDArT3BSc2ZxK3lrcXRm?=
- =?utf-8?B?K2hhcjhpRmtNUUVtejVKR3hWbG5INkZzWjBWbHZPWjlLSlpTdjc3MTRpeVZK?=
- =?utf-8?B?aUx2WTMzKy9pWlVqVzZBdmFKVVRNaHVaengrMEs0d0s5NkdsS0IyMFVxSm00?=
- =?utf-8?B?eWdFVDBSN2lNNVl2aVpIMWlzSVdjMDdHTXZ3VzlnOE5aTnVHL2tWc090b2Zj?=
- =?utf-8?B?VnN4RWNTZWNnOGpWWHE5cE1SZ29VV1ZyZm9IQmFRY2x1YkFTU09UbXVhK0tW?=
- =?utf-8?B?RTdhN1V2RmJkVXBxOXMwWHJQVXMzZnk2RTNTUDVYazVxcnZuSWpHMEpyMjVW?=
- =?utf-8?B?K1RFUlg0YXJTOTcrUmE4Mm8vT1B2NTc4MTJkNGhaODZoTUxEL1VJYld4WHNz?=
- =?utf-8?B?OE83TjIvcDdWSmpCOWNyZUt2b2M0UVBaZDcyK2lGTElPaTI2QkFzVE9pS2V5?=
- =?utf-8?B?VWV4aTUxUjM4bVAxb1lNak9KS0RuQ0Z3b3NESUhrcXF0cTZDeDJZQ3FlZldD?=
- =?utf-8?B?cmtSZzZ3VmRGMmkwdmdScU5TUmsrdzc2cGhiZmNhb0ZEMGtyNjJNMlhWNzRV?=
- =?utf-8?B?ZmcxancxT1dCMm9FamxFUFIyL0JjV3JiUmtHYktpVWU5WXlWVU1PQVBqUCtz?=
- =?utf-8?B?bWtSYWZSd3lQRHI3clRKaTE4cG04aFdOODVZTm5TZDJoOVFQRnpFWXpZTFBo?=
- =?utf-8?B?cTdrUW9raXI2L3JnTVptYlpWNmlpL2dVd1BTSkF5Wm8xNDhhVXpIK3YyWDNi?=
- =?utf-8?B?WUVPOVpwNVpoSC94SUNjRXFNMzR1WEh6RExncXI1Z2s1V2lTc1c1ZXoveXR4?=
- =?utf-8?B?WTYzQnVqV3UzaG1zeDM4N3liTkNnWGFkby9NdENlUUNLWUZrVVhuemUzUFhD?=
- =?utf-8?B?aVBMR3o1dCt1OEc2ZytUaUNRdzJHRFk3UEpMcHBaSkhhTkhkd1d0eURVK0JX?=
- =?utf-8?B?R1pHWkdjckE4cDZYUkh0bUZCSVFNcng2YUNOMWdmM0JiRTlYV3BZYUVuakZZ?=
- =?utf-8?B?UEVkNElJdWlzUkx3YWZHMXVvZWZZT0xsQTA2S2ZJUmZ1SldXSU9Kck45VVNJ?=
- =?utf-8?B?dXVpWnpnMFZoNzVQK01NbW1lcVAwWE1UTUpDMXFQM0haSWNBVll5UkpSQkF6?=
- =?utf-8?B?Tlh6bGZ1SUdkSjdrcEdIUklFaHd3R0ZGcW0yLzhCWHFqTDZYSWg5bXF0N1Bn?=
- =?utf-8?B?VUVCTnpHa0pkb281TDU0Qk5xNUdRZ1pWNkpiMm4rUXB0cjZORXNMY283RmVa?=
- =?utf-8?B?eVk0eEpkUGlmNlJ5NU5Xd2R1NFRNQS8zWXZwV1BaOEorNEsrQzBzMkpOZG9W?=
- =?utf-8?B?bGl2SEJ5TlNabkM3QzV1Vm5abnFGeXFLQ2JKbEJ6Ymt2YmozdmNPRXIxcU52?=
- =?utf-8?B?YXl3S0FhN3FyREJpMm00anVaUDhyVW1Oczg1eU9LMUI5Rlh6RTVXdmY5M0F2?=
- =?utf-8?Q?dPPgRB4JPXc5gttA=3D?=
-X-Exchange-RoutingPolicyChecked: TQB6TNE6vKt0m1K4bSJTUD67WsCVB15hG+Ao75NZAfUx/ShM0BnXDoRCozp9xAru8qw/4ywJvim5f49DlmHzTLZTstdLqROJG8OZiUmLWJjEkmHYw7+yRZf+h5N0JS6JSSizliSsCsGJ4e+wDJsHVO6b9Vckk7Iwez8wz0q+xPXR8KOH5vqs++oXlwYO4NRQWyVpH61E5TsMLYDW2S+A9HdIhsFOJacXF5S7GshGFjcAQxq37ecuF6ofbj3IzTmCU6TSV7AArwxQAzP6ftFXJx8oNZvbzt6rZm1n+CMc3AILU7tDhAnUUJkSIL71zsxnfU/3CeAXQbRV3bETL/BH8w==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5a798f15-08c6-4ef5-89e1-08df59a839da
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR11MB7862.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 06:05:17.3573
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0MsqesCqvRrJ0exr3f8fv0AvZmGSgoYn4QsomV9rTvoMybe0U4nKk00F4x8v6b/mwBjct3G0PMhcmMajKWEidfi4dzvJA0s0rcxYaFDV9Bk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LVXPR11MB9756
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 7/7] PCI: rzg3s-host: Fix NVMe resume errors after
+ s2idle
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-pci@vger.kernel.org, wsa+renesas@sang-engineering.com
+References: <20261208201605.4099948-1-claudiu.beznea@kernel.org>
+ <20261208201605.4099948-8-claudiu.beznea@kernel.org>
+ <sashiko-outbox-257430@kernel.org>
+Content-Language: en-US
+From: Claudiu Beznea <claudiu.beznea@kernel.org>
+In-Reply-To: <sashiko-outbox-257430@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+Hi, Mani,
 
-On 11-12-2026 03:46 pm, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] drm/xe: DRM_XE_KUNIT_TEST selects UEFI_CPER even in modular
->    builds
+On 12/8/26 22:38, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] PCI: rzg3s-host: s2idle awake path triggers MSTOP in
+>    rzg2l_cpg_resume()
+> - [Medium] PCI: rzg3s-host: s2idle awake path runs before
+>    host->suspended check
 > --
->
-> commit 2534ca9ca7aaca343dceb7a0a653ef1bd98b05c2
-> Author: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
->
-> drm/xe/cper: Add KUnit tests for CPER GUID mappings
->
-> This commit adds a KUnit test suite to verify that CRI PCI IDs and CPER
-> GUID table entries in xe_cper.c stay in sync, and selects UEFI_CPER from
-> DRM_XE_KUNIT_TEST.
->
->> diff --git a/drivers/gpu/drm/xe/Kconfig.debug b/drivers/gpu/drm/xe/Kconfig.debug
->> index c7a877cf63253..c3ee6f43561b2 100644
->> --- a/drivers/gpu/drm/xe/Kconfig.debug
->> +++ b/drivers/gpu/drm/xe/Kconfig.debug
->> @@ -77,6 +77,7 @@ config DRM_XE_KUNIT_TEST
->>           tristate "KUnit tests for the drm xe driver" if !KUNIT_ALL_TESTS
->>   	depends on DRM_XE && KUNIT
->>   	default KUNIT_ALL_TESTS
->> +	select UEFI_CPER if !X86 || ACPI
-> [Severity: Low]
-> Should this select be gated on DRM_XE_KUNIT_TEST=y?
->
-> UEFI_CPER is a bool symbol, so selecting it from tristate
-> DRM_XE_KUNIT_TEST forces CONFIG_UEFI_CPER=y even when
-> DRM_XE_KUNIT_TEST=m (as in drivers/gpu/drm/xe/.kunitconfig-display).
->
-> That builds UEFI CPER into vmlinux and compiles xe_cper.o and
-> xe_trace_cper.o into xe.ko, even though xe_cper.c only includes
-> tests/xe_cper_kunit.c under IS_BUILTIN(CONFIG_DRM_XE_KUNIT_TEST).
->
-> Using "select UEFI_CPER if DRM_XE_KUNIT_TEST=y && (!X86 || ACPI)" would
-> avoid forcing UEFI_CPER on in modular KUnit builds.
+> 
+> commit e11a4960c20e494518bbb2ee368245ad46f4f592
+> Author: Ovidiu Panait <ovidiu.panait.rb@renesas.com>
+> 
+> PCI: rzg3s-host: Fix NVMe resume errors after s2idle
+> 
+> This commit skips powering down and reinitializing the RZ/G3S PCIe host
+> controller during s2idle when pci_host_common_d3cold_possible() reports
+> that D3cold is not possible, and calls device_set_awake_path() so the PM
+> domain keeps the controller clocks enabled.
+> 
+>> diff --git a/drivers/pci/controller/pcie-rzg3s-host.c b/drivers/pci/controller/pcie-rzg3s-host.c
+>> index 97bd9f0128dfc..887bfeb54e836 100644
+>> --- a/drivers/pci/controller/pcie-rzg3s-host.c
+>> +++ b/drivers/pci/controller/pcie-rzg3s-host.c
+> 
+> [ ... ]
+> 
+>> @@ -1947,11 +1948,19 @@ static int rzg3s_pcie_probe(struct platform_device *pdev)
+>>   static int rzg3s_pcie_suspend_noirq(struct device *dev)
+>>   {
+>>   	struct rzg3s_pcie_host *host = dev_get_drvdata(dev);
+>> +	struct pci_host_bridge *bridge = pci_host_bridge_from_priv(host);
+>>   	const struct rzg3s_pcie_soc_data *data = host->data;
+>>   	struct rzg3s_pcie_port *port = &host->port;
+>>   	struct rzg3s_sysc *sysc = host->sysc;
+>> +	bool pme_capable;
+>>   	int ret;
+>>   
+>> +	if (pm_suspend_target_state == PM_SUSPEND_TO_IDLE &&
+>> +	    !pci_host_common_d3cold_possible(bridge, &pme_capable)) {
+>> +		device_set_awake_path(dev);
+>> +		return 0;
+>> +	}
+> 
+> [Severity: High]
+> Does keeping the controller awake across s2idle regress resume on RZ/G3S
+> and RZ/G3L?
+> 
+> On RZ/G3S and RZ/G3L (rzg2l-cpg.c), pci_aclk and the disabled no_pm clock
+> pci_clkl1pm share MSTOP(BUS_PERI_COM, BIT(10)), and the power domain sets
+> GENPD_FLAG_ACTIVE_WAKEUP.  With device_set_awake_path(dev) set, genpd
+> leaves pci_aclk enabled across s2idle and skips pm_clk_resume() on resume.
+> 
+> On s2idle resume, rzg2l_cpg_resume() -> rzg2l_mod_clock_init_mstop_helper()
+> calls rzg2l_mod_clock_module_set_state(clk, true) for the disabled
+> pci_clkl1pm, decrementing the shared mstop->usecnt and asserting MSTOP
+> once it reaches zero (first resume on RZ/G3S, second on RZ/G3L).
+> 
+> Because rzg3s_pcie_resume_noirq() also returns early when !host->suspended,
+> MSTOP stays asserted and downstream PCIe drivers resume against a stopped
+> controller.  A separate CPG clock driver fix was mentioned on the mailing
+> list, but it is not in this tree, so this patch breaks those platforms.
 
-Original works in both cases, so gating is not required (It's optional).
+There is a fix posted for this [1]. It is a clock controller specific fix. The 
+problem mentioned here may affect other devices as well. What is the procedure 
+in that case? Should I re-spin this patch once [1] is integrated?
 
+[1] https://lore.kernel.org/all/20261204094532.1052522-1-claudiu.beznea@kernel.org
 
-Thanks,
+> 
+>> +
+>>   	if (host->suspended)
+>>   		return 0;
+> 
+> [Severity: Medium]
+> Should the host->suspended check come before the s2idle check?
+> 
+> If a prior rzg3s_pcie_resume_noirq() failed, genpd_finish_resume() leaves
+> the PM domain clocks enabled while the error path asserts resets and keeps
+> host->suspended set.  Inaccessible downstream devices move to PCI_D3cold
+> in pci_power_up(), making pci_host_common_d3cold_possible() return false.
+> 
+> On the next s2idle, rzg3s_pcie_suspend_noirq() sets awake_path before
+> checking host->suspended, so genpd_finish_suspend() keeps the clocks
+> running for an already-suspended controller.  Checking host->suspended
+> first avoids walking the bus and lets genpd gate the clocks.
 
--/Mallesh
+Will take care of this in the next version.
 
->
+Thank you,
+Claudiu
+
