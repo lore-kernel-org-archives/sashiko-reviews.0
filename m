@@ -1,94 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.69.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797288617;
-	b=3G6nbm7F8PiJIZ9wSjhEVEMD7qeOUVm1MwVVVNT4mdcE+5C+IW8zzuSyBfmJdQ55WUlO
-	 UyQGXI0RYGYXmd2StI2JqoREv9IOtZxD/q1c2kzZnO2QYxBtkm+4efX0AbneiPOPN5n7E
-	 88z7fXRUwNzn8UwI4YQnokZ2+D4c1sGJZxttoLjptAF8uheh0wmzA6k5/Pn6W/dqQumX8
-	 UVjXZxAR51cbODCPbHSsD9iDy6GjhOjM5tvsfB7BJz3j11nrvnLiCdj94c4S1DZFHDl4/
-	 TH7QV3ttg9MlViP0hjWnX+zH+vilxsqkq1G0zhqtt1tAFeLq+N6b4Y66pTeDXX5Lyaw==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797288910;
+	b=UI+l98UVJ65lE8bfpcHt0+y4nparpLAHdFesiMausHzfhz1fdOqx31Cuv5sjlJSHWcgN
+	 8WnmvXIT8NyHhbzMI3aqJDfcj8V0Myq76Pp854UgZZQtQ0u5fA70Khu+mSePRc2jQ9izu
+	 tmC+LvAf57Z8Lj50SLPw8QHmzlbNDQEYKMTghyKypv4C/z3qnXQ2tFMyw6GF1TNZ1/os3
+	 74M7c91GDMoh5SOe4FhkVvuNw61Fp0biafN4cEhXLX1uMnIqS0ZNKaYsdIltm93pyQv9c
+	 JNeukt9KrIMJHIwdnuntv0GV/BpcXzNKI5ZREpRvWSz1H0tMPho1/DQ8m7dtJ/MiB8Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797288617;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=TiI5WfVsA2kWiUuk3CngC8R9xJSfaSm5aHaKZyDvB9I=;
-	b=hy+R7k6quR98Y7tuFLbTRv/lxCzB6ldwzwrcJKrRUBEpHUSxtM6uAgnoMZoiBt1KCTcq
-	 mh3oZ763OAivVW3zrDk5rKefU8Y62MQX+M/xvL/viHn2FkyC6551tZFH0c7QhHf5TbZOW
-	 ci0M0I0obAC0k5GGMnWU4gMF3WQK20qOwVYH9L05gCuBNO4JSJu/S11TDO7w7yNm+h6VJ
-	 lBilfVqizHVALyOo3qfhIqsdkDCAAsoMPps/BJXHyL8GJBdkczQYffHPn2281HYHiJCIc
-	 9zcCF7JLCb5gX+6JnTOqLP1+WvB36xRGDKRJJ2Oc0FisVLCylYKXjau0NA31d0ZDQKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288910;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=EPiw5Up7C216U4tU2Mo1WE/FzmXnfWyksvLhJwwuSNQ=;
+	b=xpHxHPPVjwMc+J5GzxRriEUxEo6s8pEx0X+4r8aJ9DBsMlQCdsWnzqx1BkfdHo4rjkAP
+	 9kqIIj7hqUXOWLmbEgC5aJUesiGcJqtSu7jFvCfvbJ7KbtIfYDKgoMR0hyYwNtaav2VAQ
+	 3rtfWcWgxrWdKiSvomVy4zvd6eWdsvAE6M85JHU3j/1uLyWhAWzE9Ntu/IG//w2y//UcI
+	 kD+tiQu646WjwBBn6+KrGdyimqwTtG1tsqTOXwmPIuJKyjt6cWF5vght0PpwK3F7mAHMx
+	 VCGMoUC5Wf427iJn4IdKZulFAD5uBPqo9I3d1mQHar/2aqbt63KEa8CIYIXhxcYeVpA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=fail reason="signature verification failed" header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="ec/J0wBO";
-	arc=fail smtp.remote-ip=52.101.69.36
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010036.outbound.protection.outlook.com [52.101.69.36])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N6HNQiYs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.50
+Received: from mail-oa1-f50.google.com (mail-oa1-f50.google.com [209.85.160.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE862606A329
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 22:50:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE862606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 400D5606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 22:55:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 400D5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ec/J0wBO
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AuWwr+QnrXA3whNXNehw+17APNb5QLdP6BSDrSu/DYvF4oLCqkKXwMeA2valXXm61Yw9au7RYm+c1gOPfqc+oJY3qVY3PSuj6+ChjyxAd/G9zHudJsyqibWuqo22ouHpGZE+6RbjxsfEbGFd38WXadX3aj7OPT5JKeXozS/VsDfnEK4Ehjq5ouAlEN71/jgAmPg7+iBoo/5oChk7R2cUhEF20adO13MsU1+LyXgUuGmeStsslumiIDra9tVb4uZkNJLCq8pIKP258Kc+izGbHDSTemvRhiMk+kr1FG2p7D04lfU4hbsKoV7TN4a2D/F6ipeVZb0y3uM3aMYdgP4mUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qjj0a1AZTrcLJc8Lpwyg5tESHpLr433/IuWWtWgZMI0=;
- b=qDCXRV293aJH77gFrcEVM4Kp+yaF94zcwbaC+A+8+8r7arciBD9atwlCkXG9y9Kc0HYDzHZ9IFhvqGos3lv+UTK1+vgeND93qYlPv2V2NX83DcojP6dQdtOhHMZAenptdXVJaOBvHOuMgU9WzUz9jVxz0FV7ztQKUWchZ8Q7z2vJxw5A15N3zN+6PoD+k4W/UANjHiPQLzjINqzuLjBMSX/oP0HV3EMFZiyZ1jAuLH/ouCfMdYMv404jnjFmjPepsZRkjRBfza8PnVXGrbiXkq8MUjhyYRPro48q6FOhRyu8OuN4mbABYj8DGzAKVIuOcPxxoX4dhcwOkqPGU71JlA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qjj0a1AZTrcLJc8Lpwyg5tESHpLr433/IuWWtWgZMI0=;
- b=ec/J0wBOyHCJs+813u7eJk6laU3eI0BM6+8R0OEKuilGAkAJUhZsyqJ0sK7M/G1yRa7qETlxhAsiuU6rqFjietcu3YQ8FtsgiCRg6kZ9UbLrFcTDZWNF61TJm0BSarhvpo1imobM0gQUYQNzbKl3uwLkyadZCvaSgcUH2wEXZA8peTizRYpBf45lkSxs2aoa0/lE3sBIyaBOn7IIFxPqzBIKP2FmjPP1J5P5eUyi+LuDIIYZVTOTk568JtrQ6OicW5YLXgtRtYHCGU4jdnE12xoC+a0vG/Y18xCNGCjhVBGi48sZBCuK6lnr4Kdj1UEy3+utRivWa//5k2Fql2jlzA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DB8PR04MB6986.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 22:50:12 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 22:50:12 +0000
-Date: Mon, 14 Dec 2026 17:50:05 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Amelie Delaunay <amelie.delaunay@foss.st.com>,
-	dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-Subject: Re: [PATCH v3 3/4] dmaengine: stm32-dma3: validate LLI pool
- allocations and fix cleanup
-Message-ID: <ayBynQQvlOVY5lu5@lizhi-Precision-Tower-5810>
-References: <20261208-dma3-fixes-v3-0-72c3911f23a4@foss.st.com>
- <20261208-dma3-fixes-v3-3-72c3911f23a4@foss.st.com>
- <sashiko-outbox-257037@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-257037@kernel.org>
-X-ClientProxiedBy: PH8PR22CA0001.namprd22.prod.outlook.com
- (2603:10b6:510:2d1::16) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N6HNQiYs
+Received: by mail-oa1-f50.google.com with SMTP id 586e51a60fabf-4a76f63b243so540111fac.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 14:55:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797288909; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EHw0keymZkJ7jqF7tBvi6VNWlGLoeLlPxCGp+0yXfoSpUxnxHfdIKWcQAO2S9mHzox
+         3E6aL53aTXdAMhtJ8gjULKYIfDeLGHi6gdTrVZgux6vQxwycEzzPAiloc5HWTT80jZNr
+         GHQqQqkS5tvRs3cE7AT/KCTF6w94bcM2Df1F+2WdGhw9JH3Ygtvjc68bCt9t/WnXVT7t
+         EtZuYAlx2lte0p9n08FF6Ui/fzs3eYJKSHCnsUJr9qjyVcelovW7PcKcwU1aTKax2VEk
+         tVLtgH9h49wd0gdtCA6h4MxuaELwTFVNLofZ4DcBfu5qitPtRwYgmf696EErTgsn9Xb5
+         AWJQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=EPiw5Up7C216U4tU2Mo1WE/FzmXnfWyksvLhJwwuSNQ=;
+        fh=/qU+yrYvr4MDoF1NVWDDCongjaKy85ReHk7GnUSfThw=;
+        b=D8j6Ps+8P6lBC/f+5n9pvbfc0btUHtj0bwTqI/2oNobmBR1BjFuH05tnqrVzuBnlpU
+         NRvmsg/CpII6UBHPgPIMCXm6P7N2QXnYjBKIIO/qQ2noAbCc3uyuuWiuwONaV5940a+X
+         QPjtnyjijsNajVWZcaqUg+8rCiwh4cvMX7/WE6EE/Q74WIDbjjJAi0r/KCNd4t59dS6c
+         SdTFGKcFwECAJHV1+gaL4eF4THpGJ49/1NcVGqXDelzz1j+xoZcbIL1A0cyM586vlmTb
+         paaYM3ru+oxBpkj8g4ABOAnZkuXPby2O6OcVEI2A3xDTi/4N3XyJCV9x1jzC04tiO5KJ
+         bwpw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797288909; x=1797893709; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EPiw5Up7C216U4tU2Mo1WE/FzmXnfWyksvLhJwwuSNQ=;
+        b=N6HNQiYsa9u9XXFOSBeL6SAHy08MV0U/dOCcIQb7o4ux60sdM9IIG5csWyCDZOuaWl
+         kgrzAa/ybPge65cktXGVKrWYmuT6MNrJ/zg2bgX2x1IpmMGW9LlqOGp6uY64xa3FOooo
+         8KpOx3h3jH7DHqFpKKJ3Ct29Y/OGoBxCU+YdHnv0OwaNa8BWsJKMEpcYOKwugvtoXUei
+         ct1qXxI6XOJqTOyC/ujjfQ+BxFV23nJmblN2GftnGr6Pi2MiRN+qzkd8jVRG16PERtLh
+         +Ebdqwk6hHVt4hcFOhw1DnbGeoqcIVk1BVZuHpSGPDuBJOFHQkhsisbYgfOR3/I0Vr/I
+         ZBYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797288909; x=1797893709;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EPiw5Up7C216U4tU2Mo1WE/FzmXnfWyksvLhJwwuSNQ=;
+        b=jxhsY10/UBLj8Apo37KoDzQI06t4J3GXi1XFLG7tUGK5ab5SlrhfBkdSELFK2dO/ds
+         G1ii01E5i36HUIs9lO6zAG+ofMMm7vBcO2dGw5zUyiZQU90ceh3aYsUDMSLKLH1Tf6IW
+         2pWArcGBeWmLrOE5DxJaAc5gxP0d3CO/maqVM2t2P60sWGG2Ivw5Ar+Ume1UyZk2tDsR
+         n8/cEpXW44dfSTF9BmnAoo1qQRIHli3y/EUQA9qMQP5jZJkcI038m1WxVjXblWIaGvlt
+         CZc8ZQLpfPgVtbHcPB62EAfj6U5Y0eAvQjbjfVvw3zxTrtaLAMRpyE0rRUMEz6j1zRT9
+         Ohwg==
+X-Gm-Message-State: APuU4Z+o2nZ+UEYWOHbjz/yS61RpZ15pg7DSMu21sl1G1sX6akYOEEw1
+	HdP4u4trwUm5teyjerNTl9QWWvK9JWScKvqe7qMNcxPSiz3envWo2x3/qSP6SlePbe8ZSZxsfxb
+	S+YtYKH4/8bhY/xXW9KYBNrO2iDHtpJhIty2UkqLI8vYkObghRfEPDDhq
+X-Gm-Gg: AZFdTZdtBnhX71ZWNsNMVvEt5rAXnyaKASV366x9WdsGVQFKWOdTzCumUTligNGDMEI
+	RDb0iPE9WL5GrmYzzONQzAzE6nCwlcO2I4YGIFIw6w4e6AZYbxLvzx5iKXP5+EctH99BoZUfm0M
+	Yi3Gvt8yYtSXseQVL9wIzTRNtgeVXYmr/seBRcoP3JyKFyiNy8rsqL/JXkzT5RxfuptfC+yzplQ
+	exX3j0GUV87GHqqtoEYEJj2WMBYuQntlY1HlE6TP3EbX/gkVOG3qkF1nr2DWT+HO9HNlwASzeYU
+	xpqjkQ7UlkrZtjcPoTU9JCK/EepdUEQpvO0MTVrQDBM/0MBk0l4XpL4cYUxzggGt3y412PcKIZQ
+	jgURW6dXOUCgWiRsJJIqOtubjknwdaaM35EGijHtkiIpmOlABi1VxbEnmEUXhYWYUapZJkbX/Wz
+	yVf+kYlh5u88oeNym45cFvADIKJoo=
+X-Received: by 2002:a05:6870:d8ce:b0:4f3:4d1f:367b with SMTP id
+ 586e51a60fabf-506568b00b1mr335993fac.17.1797288908769; Mon, 14 Dec 2026
+ 14:55:08 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -98,169 +103,57 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DB8PR04MB6986:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 201fc934-5079-40bc-aaa6-2b8875d8156c
-request-id: fd94ba13-a62c-42ce-de55-08df5a349cb8
-X-MS-Office365-Filtering-Correlation-Id: fd94ba13-a62c-42ce-de55-08df5a349cb8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|19092799006|18002099003|22082099003|261021121427099003|10067099003|261028144727099003|261026121527099003|261021123027099003|261102123227099003|261022075727099003|261026140227099003|261022105027099003|261022113327099003|261009223027099003|6133799003|4143699003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	9IKO8j254oSar0urIzObjepx4T9BoRBoIgiPjlkWEVl10xB2h8sfdmZ579vt4D5h0GBGeWdniKOKIzBVa0rh0hGy9rLspSD3ePVCur8EkNsmc8DXyzaN442wqZL9Dwakryx3Q/SHNeIRzd95n2129+l2YVUreSrG9EPDLxVOGdWOVkzS+VoDnhRnMzkBV0Z0ImJv8cUZIkl8TLcuMYe2ekJNDYmSnNjt7toyQ/pwUvkkdWsayzlOCvqkwFqAUbpllQOU758aeh5C8R0yH4ZACp0r/pX3A71khZEhvnvmroijYSoJqNYha6+XRbs71sOPJBC12SQnkFefbawlosn5qQdN0JNhgGJiMbhKuf+Uc+l/CLzT4klwHX1+s6rxGEqtxvcyqPaGqvRwPAO9k3tFWzPoRalXWCrjivW02TnN7DuCPSgvdV/XKDvXLaNwxhT6mXXRL8A46UUXK7AY+CXXONx09EzL8t/XiVvgFyJTlc7uY7q/ATrOibgaDhfNQC8ukxjCvY7emyuuMbn9kB4HkOnyScXYAgl+pKvndOc5JHsYARyZOd93+lGpjUEICbYO3prXqHy29qgofol/Pt2xznzo3BqdFQ+LXUA2D+wB6Zc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(19092799006)(18002099003)(22082099003)(261021121427099003)(10067099003)(261028144727099003)(261026121527099003)(261021123027099003)(261102123227099003)(261022075727099003)(261026140227099003)(261022105027099003)(261022113327099003)(261009223027099003)(6133799003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?iso-8859-1?Q?t6KwTIgMcpEfip4IxGa0VSuyvKNPTka+b1FDVPRiV5FCu94bY0Z7zgUfpl?=
- =?iso-8859-1?Q?9dAQXxRmbekHiLRO+X9lPJdXfh428lCNvqd4F79KvR2HrX6jVG1RJMrY5j?=
- =?iso-8859-1?Q?QvSUhydilCuK3FZxGCAe6rzjZkbLBipiEBS/YgwoXI/qdMunSkmk7TRL0A?=
- =?iso-8859-1?Q?IncfcjYGbCV/yoxK7LFcaLKUDFMgBRP96FDy8BLfhZ9qHEGeIYu2OGWGCY?=
- =?iso-8859-1?Q?fNCJLeFGxueyzCV3Tlw/mhZGrPV1cFf4UpDePJE5eQKDlyLb9RhkymY40F?=
- =?iso-8859-1?Q?DuFuGmkOWx9F2yk4fHuIYnlX40dVjfgR2JFlOJQre6qdAVhXLVm/znE3En?=
- =?iso-8859-1?Q?Ha8jzN2qmGr2ohu/JxtESVmEZzqUkDxphTV3FvC2rceTwzFWKJlGQJ6J58?=
- =?iso-8859-1?Q?mUD8ZLXH0zZUkgNmSkmnAa0N/ge37kNuPwkskLqGf9qWTvzqC3i1Z3NmIG?=
- =?iso-8859-1?Q?K8cMet048YUqm6Jjz5DAevrSSd0fyTrNUaKU+PzPSqQU9M4Pz7KcKAnMKg?=
- =?iso-8859-1?Q?bxydZCchFj6hjCrgD8N1VNrj3mabh88xLCDeW71xWu8dhBKhiJCs48wVgn?=
- =?iso-8859-1?Q?is+GGQcK5TQo/kwJz6++YkQdr29Or1XYYdzDI+BxviOMEz5rlu/23rC4GI?=
- =?iso-8859-1?Q?WIg8JW4nb3HanetN+6kfgAqISJpLGmLgi+l5LjgibH2W0kYTOyDFKn17aA?=
- =?iso-8859-1?Q?N08Drcav1YLKAoI0OP15jmA66mRKfh1Y6bJ41U4vBKCE17UMdn796X14nA?=
- =?iso-8859-1?Q?+n9NcXzZ1XMhmkWITdnjcUOSlqPIW/1/d0BgAPhspJfH0MP507/SevD3Py?=
- =?iso-8859-1?Q?eV9GpYTu+zbzaWRyNXU6U3n0Xfotnf2JlGpvR0j9/sOuOulEThuJGUuCgp?=
- =?iso-8859-1?Q?0yN7O/A+ytMXHkJfkySDXeAzROp9ATE2OjNe7vo129Mutsk9eFtNZ4DoWR?=
- =?iso-8859-1?Q?BDA3wTZfNhO+Yf4Xmy0W+aLKFIqrYB6/WwCI9shKPV+b3h9Mm3GPVBWvFO?=
- =?iso-8859-1?Q?8r6yRZchhvbagVINbEtiCr5KhyqyJEbUY2kVJV+qI3kdSZVwPLcYwmqaau?=
- =?iso-8859-1?Q?AF52lmK7il4goOZUAJlvqSWBxpbmcOYYYIfv7HXYEoFWICb0fYF1u4EgRs?=
- =?iso-8859-1?Q?EuJf4+spcHI7ASX/kgtxuZQb/gY5L7NACyYFVWk0C/l0K7tzJgsIV0iz2i?=
- =?iso-8859-1?Q?oDkcjSIqzUa1lLyEFbYpePsIeG3bJ1UDFFcqTAQtUlTBs3Fr91ue6z+Br+?=
- =?iso-8859-1?Q?oFtcqhIfcTKsIFFw4JlABdI09Dyt+ZbbtT8XZKFzE6Fut7r8TOyfltuxU6?=
- =?iso-8859-1?Q?X49WY+UjOeTHb5i7NL/iZAE1WezAalJsUKjJGZM/X1glpSRb8Mx2a0E1Zh?=
- =?iso-8859-1?Q?F1xjqx3KXfS/nkAyLBAFsM1YMtX4Ea8VOOelOXAVzuuq2oqZn7W0RUhWkg?=
- =?iso-8859-1?Q?+f71sBlz5L9QpwjewlQE18Ilkd22MZ/XVs1nlALTVDm0XUvucfYk/IZ8hc?=
- =?iso-8859-1?Q?wf6OrbccX/w6WK9KkIVGr+SXT5X/xrbaIBKNn595lFNnT8PR5noX9cUKai?=
- =?iso-8859-1?Q?lOShycTXRUXE4z5b3lCtVkgSDmkKb+EGw90NvtcaM1X1js8ZDlEtyJQUai?=
- =?iso-8859-1?Q?LbVulgoquwG5gMNJau6hb/PgdRcxi3uX1VW9ws5UUmnaMVydwA7RUu/L39?=
- =?iso-8859-1?Q?dVDZ/OA0DmqjRJ5dQYkW68RkeB6UFcWRXVq136fUhvhdyXNu3oPk+rJ91c?=
- =?iso-8859-1?Q?W8BZ05OuePn77xmzE/1KK3lFFtVKczN3lbh5eO7wJavy8HN0vMcuumUwlA?=
- =?iso-8859-1?Q?6KRDbteRzBjEk9lgWsi3Pj7RyCSRpVMIfYq2b/wyY//CWxbeQbqt?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fd94ba13-a62c-42ce-de55-08df5a349cb8
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 22:50:12.4862
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: uO38jIb/StqIRWgWAoCGX9P2AO4IX0TdqmUhy0gaAjVYkYixDo3tHlC02zhP6AY5UTq+eY6lgA0XVQ72wklFTI8q21ZY6gXqAjRL5rov1Hip5kK4/y2vJuVrXOfvqBW9
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR04MB6986
+References: <20261212022755.747945-1-jmoroni@google.com> <20261212022755.747945-2-jmoroni@google.com>
+ <sashiko-outbox-266218@kernel.org>
+In-Reply-To: <sashiko-outbox-266218@kernel.org>
+From: Jacob Moroni <jmoroni@google.com>
+Date: Mon, 14 Dec 2026 17:54:57 -0500
+X-Gm-Features: Aa3M54q3Ya6NPvuNylvKVq-S2pYmuqJs8nngMtOimAeSB0NSIHUB2wrJmKNhzI0
+Message-ID: <CAHYDg1QdTjMwayCb04jxvdorBte791epDNVE=SNKVCWvhqS-1Q@mail.gmail.com>
+Subject: Re: [PATCH iwl-net v2 1/3] idpf: reset the device before removing the
+ RDMA aux devices
+To: sashiko-reviews@lists.linux.dev
+Cc: intel-wired-lan@lists.osuosl.org, linux-rdma@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 08, 2026 at 04:33:56PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] dmaengine: stm32-dma3: window check wedges LIFO lli_pool and
->   breaks >128 LLIs
-> --
->
-> commit 4de97994c69cec1a46af746dcbb5e9a3cb3d9232
-> Author: Amelie Delaunay <amelie.delaunay@foss.st.com>
->
-> dmaengine: stm32-dma3: validate LLI pool allocations and fix cleanup
->
-> This patch checks that all hardware descriptors allocated for a linked
-> list in stm32_dma3_chan_desc_alloc() fall in the same 64 KiB CLBAR_LBA
-> window, updates the error path to free the descriptor that failed the
-> check, and simplifies swdesc->ccr initialization.
->
-> > diff --git a/drivers/dma/stm32/stm32-dma3.c b/drivers/dma/stm32/stm32-dma3.c
-> > index f7e3ad61c8237..afd6b61cbecdc 100644
-> > --- a/drivers/dma/stm32/stm32-dma3.c
-> > +++ b/drivers/dma/stm32/stm32-dma3.c
->
-> [ ... ]
->
-> > @@ -419,18 +420,38 @@ static struct stm32_dma3_swdesc *stm32_dma3_chan_desc_alloc(struct stm32_dma3_ch
-> >  							&swdesc->lli[i].hwdesc_addr);
-> >  		if (!swdesc->lli[i].hwdesc)
-> >  			goto err_pool_free;
-> > +
-> > +		last_alloc_idx = i;
-> > +
-> > +		if (i == 0) {
-> > +			base_addr = swdesc->lli[0].hwdesc_addr & CLBAR_LBA;
-> > +			continue;
-> > +		}
-> > +
-> > +		/*
-> > +		 * dma_pool boundary=SZ_64K only guarantees that one allocation does not span a 64KB
-> > +		 * boundary. It does not guarantee that all allocations of a given linked-list land
-> > +		 * in the same 64KB address window required by CLBAR/CLLR addressing.
-> > +		 */
-> > +		if (base_addr != (swdesc->lli[i].hwdesc_addr & CLBAR_LBA)) {
-> > +			dev_err(vchan_chan_dev(&chan->vchan), "LLI crosses a 64KB window (%pad)\n",
-> > +				&swdesc->lli[i].hwdesc_addr);
-> > +			goto err_pool_free;
-> > +		}
-> >  	}
-> > -	swdesc->ccr = 0;
-> >
-> >  	/* Set LL allocated port */
-> > -	swdesc->ccr &= ~CCR_LAP;
-> > +	swdesc->ccr = FIELD_PREP(CCR_LAP, 0);
-> >
-> >  	return swdesc;
-> >
-> >  err_pool_free:
-> >  	dev_err(vchan_chan_dev(&chan->vchan), "Failed to alloc descriptors\n");
-> > -	while (--i >= 0)
-> > -		dma_pool_free(chan->lli_pool, swdesc->lli[i].hwdesc, swdesc->lli[i].hwdesc_addr);
-> > +	while (last_alloc_idx >= 0) {
-> > +		dma_pool_free(chan->lli_pool, swdesc->lli[last_alloc_idx].hwdesc,
-> > +			      swdesc->lli[last_alloc_idx].hwdesc_addr);
-> > +		last_alloc_idx--;
-> > +	}
-> >  	kfree(swdesc);
-> >
-> >  	return NULL;
->
-> [Severity: High]
-> Can this window check and reverse-order rollback wedge chan->lli_pool on
-> 4 KiB page kernels and break valid transfers with more than 128
-> descriptors?
->
-> chan->lli_pool uses 32-byte blocks, which dma_pool_create_node() backs
-> with PAGE_SIZE pages (128 descriptors per page on 4 KiB kernels).  All
-> free blocks across pages share a single LIFO freelist (pool->next_block),
-> and backing pages stay in the pool until dma_pool_destroy().
->
-> If k free blocks (1 <= k < count) from a page in window A sit at the head
-> of pool->next_block while an active or reused descriptor holds the rest
-> of that page, index k gets a block from window B and jumps to
-> err_pool_free.
->
-> Freeing last_alloc_idx down to 0 pushes the window-B block first and the
-> k window-A blocks back on top, restoring the exact failing prefix.  Every
-> retry with count > k then fails with two unratelimited dev_err() messages
-> until smaller transfers drain the prefix or the channel is released.
->
-> Separately, stm32_dma3_chan_desc_alloc() permits up to CLLR_LA / 32
-> (2047) descriptors, so any transfer needing more than 128 descriptors
-> must span multiple 4 KiB pool pages and will fail whenever two of those
-> pages land in different 64 KiB windows.
->
-> Allocating each linked list as a single contiguous coherent buffer (or
-> backing the pool with a 64 KiB allocation) would keep all descriptors in
-> one window without poisoning a shared LIFO pool.
+> [Severity: Medium]
+> Does deferring idpf_vc_core_deinit() leave the PTP clock registered and
+> idpf_ptp_do_aux_work() running throughout the reset and indefinitely if
+> idpf_check_reset_complete() times out?
 
-If your hardware have such limitaion, I suggest this method to fix this
-problem, alloc a 64k/4k a single contiguous coherent buffer when alloc
-dma-chan. reject all request when need more than 64k/4k descriptors.
+Ack. I will call idpf_ptp_release() before triggering the reset in v3
+(where it previously ran inside idpf_vc_core_deinit()). It clears
+adapter->ptp so the subsequent call in idpf_vc_core_deinit() is a no-op.
 
-Generally, needn't so many desc in real case.
+> [Severity: Medium]
+> Can delivering IIDC_RDMA_EVENT_AFTER_RESET under
+> device_lock(&cdev_info->adev->dev) in idpf_idc_issue_reset_event() cause a
+> 30-second stall when irdma is unbound or unloaded during a reset?
 
-Frank
+This is intentional. To hit this, irdma has to be manually unloaded or
+unbound during the reset window after WARN_RESET. In that case, we'd
+rather let the destroy wait out the timeout instead of waking early and
+risking DMA-after-free. I'll note this in the v3 commit msg.
 
->
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261208-dma3-fixes-v3-0-72c3911f23a4@foss.st.com?part=3
+We want to keep using the IIDC_RDMA_EVENT_* mechanism rather than adding
+a completion to cdev_info just for this case. The event interface is
+already shared with ice (which reuses cdev_info across resets and will
+be fixed the same way), keeps the fix simple, and requires device_lock()
+to keep adev->dev.driver valid.
+
+The other two concurrent unbind cases (no vport bound, unbind before
+WARN_RESET) are pre-existing and not made worse by this series.
+
+> [Severity: Low]
+> Can a concurrent irdma bind miss this one-shot IIDC_RDMA_EVENT_WARN_REMOVE
+> event and stall idpf_remove() for 30 seconds?
+
+This requires modprobe/sysfs bind of irdma to land in the narrow window
+between WARN_REMOVE and idpf_deinit_task() during idpf_remove() _and_ a
+CQP destroy command to fail during immediate teardown. Even then, missing
+the event only adds a bounded 30s wait... the destroy then fails the same
+way it would have without the wait. I don't feel this justifies adding
+persistent removal state to cdev_info for an iwl-net fix.
+
+Thanks,
+Jake
