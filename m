@@ -1,100 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797270001;
-	b=Cmve9FZGnnRiB+J528eFcE7AkVydDiaaTCeH3JSS57bsnyW2cMlzkxv3nBP8eD3eEAuw
-	 lYBZ9WNPdF4+eQlwymKA71fC0ohglku7tHTaR+jgq0rAqpnBHXYcI3aDMzZE9LTQYxkEN
-	 bvFTxw/yXVxMRK2caiBcgdf1jfPrkoAvO8WSTZ3B4V503td2aghEOUioqqidgyGuA8zVF
-	 THH1YvKX9oLaeLmDmnIiLGnGKm8U6wKHm5wEu6ehYnIznqjhCsQ33SrmzIK2TQyxlfzA1
-	 LO5jlPlBF9tnVS4i/+tBGH0/PdEvHfdVnokfLmvO7DZMDTE+Lv/GQvdsItT85/0awRg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270001;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=tX5Kn/d9hZI19EVDNH3w4+LeYdoGZ7OIrY/OcwzfTWw=;
-	b=lOAq08x22ierwf86OVkg+EGFLgXZi53LlZUHU7V8jDbWgKP6ZXSSya/7UrjcVsas6hWW
-	 M8Z6/4G3qD0zj8AAGJFquIjJvp2H75/FgXOGQJ1ZoBx4leYLcCJMPH6lsdjMm0VXg/6Tb
-	 5L8qhMhjoHd6ovBAAufsEdnXqtYhInsFuGJx366OsoUUrF4KyeedoFnIRa3DaJ9nC9PPG
-	 tuMUjrRQbgRxBOFqmfZL8Jfp/U9YgN2/ChrlbnYKECoL7c1T6b0UTgBZBHABTGcjyoSHP
-	 u/d/YkISioVlsk6jcOX0wyFTWDcIyMPh/ia8MUcmlz3MnahWbeegJE4UM8Z8Zc+WSqw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KTUouyq7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.41
-Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797270844;
+	b=C50nAp+GBtfZf+e70DFojfeEVeczb+2kqf65AKKaCSxbGLi4hocKpMnQEQJC/fy3iNAv
+	 qclIhCdVUaLc5Us4JcGMRDUXE86yGQDWKirX+Odmvf6B1+FbEM9yFFLWOSu8sTX7prHUq
+	 MyIBCukYG98F+hp9BxHkegBi25GmmDl7kNS4hfjCnPTY64wr22P698c0lJNc/m/HQ6wt1
+	 SqQal8SNP41L0BchBpl3cFmYkmO32YDlFet/JptKalM4U4nJy12i/bnCTj+PnmUJKsOu/
+	 5pSvwhgY/pqwiM2HEODwbDE9Bz9htW1tx5vh6xkD2etyc0HgjMqfmyt/fBrY3tc9g4w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270844;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=JR9XqIXdXPR52kCJO8ODxVSXZj/Dk2B8fRKELkitb1Y=;
+	b=KfyI4efGkMkfazQVgQdO5ptLRUPCmCrkas1StaMJSyu3ZtN3OTbEjL4NzUJahlTA7LCv
+	 JupNqaYHTpU7q0WqdnUNKg4XKIgPFLn3QS5N8OJTKvTmSZMDseV5Yi/glcwHDUWhHmLCx
+	 nbK4Rz/01MVygX0NLPT7sGYfdpfgh98YQ5GMlmi1LG2Ic42Bhp0xNFj3MXEakK6JAnThQ
+	 GME0pUZQEbizpjEn2kWE/H7/EtK3u/gSUF2sMDuKL1EwnlpSFmwRRh57kQkptc14uvJtQ
+	 3AQC25d6Tpwwe+MZtS66U99iiNB1w9kGzXiUYGlXG2C/mgrncQJ56Fcu3mxl4QVVd+Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTX0tojV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 975A2606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 17:40:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 975A2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB92B606A31F
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 17:54:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KTUouyq7
-Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-71ba0a93dc4so76044eaf.1
-        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 09:40:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797269999; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KSri+MjW9AZRetezrGlkPBMh5/dZIezMrsRadCKS1YrukF1TUO5aJQEDZklVX9kli2
-         X1baVO038w5Jcq6SBXGN0e+5oliKFN3Q0nBcOfMrkkVGmvwY+7Hp0gbuMvoh/VmGX4n+
-         X3ZiqznyQn3sdm40oaLNNhZ0vac1l+9jxI9qZdaNNKbMMhGIN/YKICRnBS/7N7dXO1Em
-         F+Z7ASPgxzaCcBpv5bbUUOmcD4+/BfGOcuoqON4fVsSxT2B+5OcCBhZG0CqqXA9LPUOX
-         1mwfHcFeB4Qun77NPncEmDGpy8J4Di5kbTO7HuUNPTJBRU8yKRvtwDhyXTWGqZ3bSh7a
-         ptKw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=tX5Kn/d9hZI19EVDNH3w4+LeYdoGZ7OIrY/OcwzfTWw=;
-        fh=AoerlRDiTmlZYbLNNRMt8tl7d45/h4ixtrIZ5GdDFGg=;
-        b=P5a1T1yho1zISLejODxAFgeZHILC2MnUVGEEUwDqugjHBdnTUA9lGUvejAaP2qHRBj
-         g41J7ZEwZS2anLAfwHmDzQpEW9UUeM5R6M8RqPeFru2ClZ29XaVOICyaXqxrNbxZVIpW
-         vVCtX5muhct051mr3CVjgYa409eh3ZApIdnTERUB7AsMnJtJ4krikKdYa4SECIJFBEI/
-         DgrCoNenlUdbw36IfIh7Rt1gp4Ilzk4//CRHWLl6snFxnVfcju3Ei02/01dpadljK0n5
-         oe5jrzx6xbG3rVEKIo6CZ8LuzR1AwnuO6PhSFluTvhS5B4QvpRW6PBC6ZEITzmQ49wu5
-         02ag==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797269999; x=1797874799; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tX5Kn/d9hZI19EVDNH3w4+LeYdoGZ7OIrY/OcwzfTWw=;
-        b=KTUouyq7Q7wc4Mmkl3cTxIgX8mAh0wjptikmlfYch5G0bJL7xVarzitcjg21n7KNSC
-         /YPQdvvRHeG11TAkg5s2qyGD/GKtQ2bDQApTXyURd1DDIOFwv/aloMmPJph3ZAnJNSGJ
-         hLyMaWiux0Rmhn+8s7b868vM/cmd+raTUfgt9ZhCzVmHhquPWM1pol7Y0NGVt/0rmbar
-         pJqUKtZ83Ys4Z+TgJuVQrkToJimhjQ5PqPNAvSp8FhV3KVNygkCmEbYWgxzAjj+hjCSK
-         +PoaGhACx0tfJMsYsqheAhTnUNu0Sr8ydQK4ntECFvvebCd6/VaRGpSvcsK56LXG6oDl
-         P/zA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797269999; x=1797874799;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tX5Kn/d9hZI19EVDNH3w4+LeYdoGZ7OIrY/OcwzfTWw=;
-        b=YsNvAmhFEBYCbWcwbDoXLx11OCrwiuVIxjKmfE6JsQcVdBWuhkV0uVNOn2y0mpa+Lh
-         twCkPOIiVzctVGSruEIlpFPzss99oA2TbLklpcP+eprNGJKbXmwUMkuv5haEwWXUJBxn
-         g8YWWdFS0rDuyAoJo6wmIiHdoEg6LNKRghEAz9eorASgheSBSkxDg1CtIMmWhEIP49tl
-         iqXCy4SBWMEHCkagsMPjwHxQxURfAgP/y9FEDMfRT4n3ESzs6OVM1WjVUaeRtH1CnOX7
-         h3Eu3tiaDSwcwro223w3vNhdylIL2mr1bHJ5VjMkREMCfKKModY08uAuLChy55NvvuR6
-         W5jw==
-X-Gm-Message-State: APuU4Z8j0trcmPF+vYFjssdWx5THi8spZ5W+ArT7WKhwNti7tMtPaAJ6
-	Co71oyNoYjQAkk1AVxOYy4UZV+4eg+0UFmKJprSpeWWDKsayD2lOVL1pTAUg9MVF62Cut/fWr6Q
-	EGk0o1dVYOqaZx236FV0tFfcP2CknUAfhAA==
-X-Gm-Gg: AZFdTZdix5HCdYN++a2QC2gH4Lc5K+qv0yPi/7hRjEk8fnQP9uYCijbH+ToefZ2MOK9
-	JTOGB8Id5B28nH3J7SLM6ZoLyaiCI3hvUw3qauI5/btmWApEhyBue66xVG4nVzmbY1iMk+Vzo/z
-	EEamTX/bOo6Gg3H+K+jTpAf0GenfpgIYEgDdjEfLqE3V7LKC4mb3GGdkWKOzmwBMklOvObubYUU
-	HQdm4oz/idYZEYR+oHF92SdvGHPg5ZHMvM6BDqouVRQztq2AGkhFzum4AJzLvYaVpw5J6EolXyd
-	ntoRu6JKLY8ak2mOX0Hp3sdm5ZW0mUXgepYWs95tCfPQdqOp+t5YqVCdCD13WtkU4Mi7lAvY6F6
-	uIvuBqQnfHhYiHxjTXW+mWtaz8nPcuzSmlyA9OFdjs5bmb/9KwN6En1aCJcw+FaNCIG7dndmXAX
-	gAC5DrYm+QSZJHDOjwfNYJ2BjLNcQhlU82+T2QHN8Ko8xpTcDmcJPRQK0CvHA=
-X-Received: by 2002:a05:6820:c7d3:b0:71a:ed80:f0 with SMTP id
- 006d021491bc7-71c5b4ba555mr10323606eaf.2.1797269999502; Mon, 14 Dec 2026
- 09:39:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eTX0tojV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83D121F01565
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 17:54:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797270843;
+	bh=JR9XqIXdXPR52kCJO8ODxVSXZj/Dk2B8fRKELkitb1Y=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=eTX0tojVdIduRo8hZXH7NcMdr7eZWXhXu0pwe5+UOuitjt6dvERHTWix+2S2J65l8
+	 daHuwBHXFxvhYKuEwlBH8asau1CsuYP3Khtvp67SKcAsQ8nuIpJw0yYgZTSVtxuvvT
+	 FyvNkonaPEbtGVT9/J7IgwkoZcjxulDcDYZVkij0X9E6JazXd26DTqDrPEuCnmoC9Y
+	 tx4CZV/Zuu/c9FnLK+YFII+AAON4XAiu6tfGiNyS1St99hRf+fejCqds1UxfghyyVz
+	 z3tSS+BV2b5zoiPbCnysiKSxeEtGk50kTCWEsz45p69AFAFRjRNABUvaeSwBOHhhiS
+	 zuPpsz56lZKjw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id DC322780043;
+	Mon, 14 Dec 2026 12:54:02 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Mon, 14 Dec 2026 12:54:02 -0500
+X-ME-Sender: <xms:Oi0ga_YpzmDnv8o5-HbWT-QFgyyOpxo2ujBhhFV9L3-_fQnTA0aX0g>
+    <xme:Oi0ga5O10U831prNtiajGgGx1A4qizL6YicO05UPihkaCglMedr4-06KTeS2dI9dE
+    hPUlSkYhXM-UGi23VnelSJfwIDsdrFaO_Jq0bkeyhBSnOLz2ps6Meaj>
+X-ME-Proxy-Cause: dmFkZTGDmbUqGX7+/KhPnKcCscrF8WP2K7GcFNbh71Xrlk7sJzIrSVZNtQ2qmM8r73vaHF
+    cEBTw+S+FlbHkCXuXRurI63m7OYnlzg275A1+Xyiy/E08dJhBcHSEPpF6C3dEGfqAJllPk
+    k1jMMpjBEs5kCt3O/BHSbGQmbhgPbMLpYrag0daBJ6z7NXxAKvLc+NsW/kC/Z/FvS4d0YE
+    vE8EX/8Mbzso3Yxwihk/hhd0hEHAmYYO5ilwDYV2EiqrM8NmEXm0rYj4+2/fvOUvkMfbEM
+    33G7PbwYrqbdpvBIBL+RMLEtsmM67L5ziMEOZ5rY0xTiAnd8Kn/zmqDoLtnNdHiSMnefSQ
+    GS2SWtQ3bfPf12V76Jrl1w4ml8Sm6plXI7aKKCsw2n0Cno7KuRGV74g5/EsZDrMX7U2/s3
+    ZCRygfGme2LEiSpSNo+5LQaz01U7to4DVk+LuDuQkxtrZGn6qasITL5gvgI7cEK4e3Sx/+
+    9jJL/h/D45VbXAgLLOQcG8iPpARhMaF8la+Jb/t7Ww7FR8bJB7nMG9I8wOmcjsVzGhYWg2
+    xJ2VrBVndbZdkQvHH4DyNK5Ehn2ut2Usc534SHkMKi/+PSy0fHbXpmkk+QorikvapLYK3l
+    k55KyKMdhE/U+niyBZh879OwGQ7QOGAPANn8rE9NtDU59bu4F37enRMfsNVQ
+X-ME-Proxy: <xmx:Oi0ga7v1dp7LtNbM3hkvprqcp0AUASJ9Ms01yBqxDC8T2mrNQiXpcA>
+    <xmx:Oi0gawyOaKnvUjibCgjiu91kh5akGylinkAYkcqEOKc-Jd-psMvzOw>
+    <xmx:Oi0ga971x0e-k-Sx5boQ4nxc9lox2wBroVd_K815aegbr-AkIDwXTw>
+    <xmx:Oi0gayUbgxVtgX1Z8QwqaOn3ANKA-oemVKwBJY1iqCbdHwbq80diJA>
+    <xmx:Oi0gax3Vz0OkksXnCzF8w4rt5w4brJD1amcaTweXaPc7QkqJY3Wf5sf1>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 7A764F6008B; Mon, 14 Dec 2026 12:54:02 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,102 +77,41 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214160949.11959-1-alexander.deucher@amd.com>
- <20261214160949.11959-2-alexander.deucher@amd.com> <sashiko-outbox-268982@kernel.org>
-In-Reply-To: <sashiko-outbox-268982@kernel.org>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Mon, 14 Dec 2026 12:39:45 -0500
-X-Gm-Features: Aa3M54pYOqfXd6D3F7_HH6H_FZR2noeqKjYIHzro_kll-r-cfTCCSw0VPKpkfyY
-Message-ID: <CADnq5_MD-2UYAtM_REsDxRfnYAk_ZcFwR1hj=hdCuWa8vZYVdw@mail.gmail.com>
-Subject: Re: [PATCH 2/7] drm/amdgpu/sdma5: don't access registers in MQD setup
+X-ThreadId: ADLMOyl7ugJR
+Date: Mon, 14 Dec 2026 12:53:42 -0500
+From: "Chris Mason" <mason@kernel.org>
 To: sashiko-reviews@lists.linux.dev
-Cc: Alex Deucher <alexander.deucher@amd.com>, amd-gfx@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Cc: linux-xfs@vger.kernel.org
+Message-Id: <1797260338.1.12970.0@kernel.org>
+In-Reply-To: <sashiko-outbox-268731@kernel.org>
+References: <20261214091555.2643-1-mason@kernel.org>
+ <sashiko-outbox-268731@kernel.org>
+Subject: Re: [PATCH] iomap: don't report -EINTR from direct I/O to fserror
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 11:26=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] drm/amdgpu: sdma_v5_0_mqd_init() passes 0 to REG_SET_FIELD(),
->   wiping tmp
-> - [Low] drm/amdgpu: sdma_v5_0_mqd_init() drops IB_SWAP_ENABLE on
->   big-endian builds
-> --
->
-> commit f73d29d91f28dfd786c158f20b59b7b58eb0324a
-> Author: Alex Deucher <alexander.deucher@amd.com>
->
-> drm/amdgpu/sdma5: don't access registers in MQD setup
->
-> This commit replaces hardware register reads in sdma_v5_0_mqd_init() with
-> explicit field initialization for sdmax_rlcx_rb_wptr_poll_cntl and
-> sdmax_rlcx_ib_cntl.
->
-> > diff --git a/drivers/gpu/drm/amd/amdgpu/sdma_v5_0.c b/drivers/gpu/drm/a=
-md/amdgpu/sdma_v5_0.c
-> > index b5b347b7b17ec..4693e32d6c02c 100644
-> > --- a/drivers/gpu/drm/amd/amdgpu/sdma_v5_0.c
-> > +++ b/drivers/gpu/drm/amd/amdgpu/sdma_v5_0.c
->
-> [ ... ]
->
-> > @@ -946,8 +947,10 @@ static int sdma_v5_0_mqd_init(struct amdgpu_device=
- *adev, void *mqd,
-> >       m->sdmax_rlcx_rb_base =3D lower_32_bits(prop->hqd_base_gpu_addr >=
-> 8);
-> >       m->sdmax_rlcx_rb_base_hi =3D upper_32_bits(prop->hqd_base_gpu_add=
-r >> 8);
-> >
-> > -     m->sdmax_rlcx_rb_wptr_poll_cntl =3D RREG32(sdma_v5_0_get_reg_offs=
-et(adev, 0,
-> > -                                               mmSDMA0_GFX_RB_WPTR_POL=
-L_CNTL));
-> > +     tmp =3D REG_SET_FIELD(0, SDMA0_RLC0_RB_WPTR_POLL_CNTL, FREQUENCY,=
- 0x300);
-> > +     tmp =3D REG_SET_FIELD(tmp, SDMA0_RLC0_RB_WPTR_POLL_CNTL, IDLE_POL=
-L_COUNT, 0x40);
-> > +     tmp =3D REG_SET_FIELD(0, SDMA0_RLC0_RB_WPTR_POLL_CNTL, F32_POLL_E=
-NABLE, 1);
-> > +     m->sdmax_rlcx_rb_wptr_poll_cntl =3D tmp;
->
-> [Severity: Medium]
-> Should the third REG_SET_FIELD() call pass tmp instead of 0?  Passing 0
-> wipes out the FREQUENCY and IDLE_POLL_COUNT fields just set in tmp,
-> leaving both cleared to 0 in m->sdmax_rlcx_rb_wptr_poll_cntl and
-> misconfiguring SDMA WPTR polling cadence and idle poll thresholds.
->
+On Mon, Dec 14, 2026, at 9:39 AM, sashiko-bot@kernel.org wrote:
+>>  	case -EAGAIN:
+>> +	case -EINTR:
+>>  	case -ENOTBLK:
 
-This and sdma 5.2 are fixed locally.
+[ ... ]
 
-Alex
+> Can filtering -EINTR here hide real block-layer errors from already-submitted
+> bios?
 
+[ ... ]
 
-> [ ... ]
->
-> > @@ -957,8 +960,9 @@ static int sdma_v5_0_mqd_init(struct amdgpu_device =
-*adev, void *mqd,
-> >       m->sdmax_rlcx_rb_rptr_addr_lo =3D lower_32_bits(wb_gpu_addr);
-> >       m->sdmax_rlcx_rb_rptr_addr_hi =3D upper_32_bits(wb_gpu_addr);
-> >
-> > -     m->sdmax_rlcx_ib_cntl =3D RREG32(sdma_v5_0_get_reg_offset(adev, 0=
-,
-> > -                                                     mmSDMA0_GFX_IB_CN=
-TL));
-> > +     tmp =3D REG_SET_FIELD(0, SDMA0_RLC0_IB_CNTL, IB_ENABLE, 1);
-> > +     tmp =3D REG_SET_FIELD(tmp, SDMA0_RLC0_IB_CNTL, SWITCH_INSIDE_IB, =
-1);
-> > +     m->sdmax_rlcx_ib_cntl =3D tmp;
->
-> [Severity: Low]
-> Does this drop IB_SWAP_ENABLE on big-endian builds?  Previously
-> sdma_v5_0_mqd_init() read mmSDMA0_GFX_IB_CNTL, which
-> sdma_v5_0_gfx_resume_instance() configures with IB_SWAP_ENABLE under
-> #ifdef __BIG_ENDIAN.
->
-> Without setting IB_SWAP_ENABLE here, indirect buffer dwords fetched for
-> SDMA v5.0 MQD queues will not be byte-swapped on big-endian kernels.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214160949.11=
-959-1-alexander.deucher@amd.com?part=3D2
+> Because iomap_dio_set_error() uses cmpxchg(&dio->error, 0, ret), a later
+> storage error in iomap_dio_bio_end_io() (such as -EIO) is discarded, leaving
+> dio->error set to -EINTR.
+
+Yeah, but that -EIO is already lost today.  Without the patch there is
+an event, but it says EINTR, and it looks the same whether or not the
+disk failed.
+
+With the patch there's no event in that case, which is also what happens
+after an -EAGAIN today.  The I/O still fails, and a disk error that comes
+in before the -EINTR is still reported.
+
+-chris
