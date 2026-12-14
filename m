@@ -1,59 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281293;
-	b=gg1WeSCy7T7/RlQ9TMRGBbm6KuTfuPUUhtEkvs9Xg+OvV2FYydhwiCFxUopOsi6aOgE5
-	 1zjOS+uICULaUvMtec4ul8pOE8DjTmgL6Kp09VG1men3usI1J8stdpJbYip9EePa9S9NN
-	 qcWdEuPsSfeEP7vzygWQVV2V11F19S5YthWqVSYytndHIleJK06FXcPWhbiV/iYXTZvLy
-	 K+4IA5qLEO4hraeS1rNge4tYIHdaW4FcCzXgYeGtHCEVvQN5+K5NYL7CHDZo/ojgl6g2V
-	 01iXCLEs3Ci4HsGc3X2wYg5l+LBumI4Yj2KYnpg2wB12EfUFr8dL2Ft3qE4Q/wJt+Lg==
+	t=1797281567;
+	b=pwJuWbtDz4cWqtsE9oJq2NmnUsrV9wKttS8R0Awi6f8wp7IiMQoGOstqWW6CghPKee+e
+	 3ljZ7YLCkwNysoCJxrHSDTpY2oZyPgxo99xh8HAxXPQe7a3oHN37UqZHzOMh7ft73XTbF
+	 dXEa/7WOVYKw7fGUteIWmHsxHNgBvypC90ziavEAbQSzG5Frstnq1ZRVt+vpnMWSbZyH9
+	 6PPz7QunarVrOcRpBLlLr61lOhgVxKmodibmFRdhRUSbbIbrcK0KM+XUD2APwZ/6ZkUVT
+	 ECx2XUXCmRBBhBCLx2IlbMLQxnAEU5idouOfSNkyKkeqEH/c3xmcQG7DMyaA70vEwYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281293;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=8jKtIUniLBZkIaZZyXDYmsIKVn4KQenHCZylAfhQS9s=;
-	b=NxqTIyPDKU9lNqBwfUMITXPmPblWCBPzkTKer+/d1+t696G6C3PtCquoMvbpUo/zQinb
-	 AQVU21GVBwcnCQfXEJtx3wK1+XVYdRsb/eZf8evneTymBLQbSI/P1PDelXeTyhN2V+7pk
-	 FDMOBJLDl0Az+HiNnCN8pYXSHGsGoX0iaIjEKTPwBQAftl1tF24ZrADUWXg8MvQiCe/E3
-	 D8vyyZ1fYcCEilt2m3FejYabtHBotCfcfPlZLLyMRsYSo4Uix866So+pmk1v62QttEQYD
-	 qIXsbAvkCD+/TPoMQHfj3F4KorW2HbwzkTu3z51uDTOVephV1h7WiRjqOocI1uqp23w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281567;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=4t3RzClknk/XAEH2kBklGyAeNImdHeETtepD9+DZCjk=;
+	b=FBEE3rEHDZ4lMw42EgRSTWfGMUHaAWp8Ym8IpOAQ/kiZLz4pC5PKwYwzPuNYHF7Q3ubP
+	 qlHgqhiiZ66F+c9dgvV88vmYuF4jqHz1APwatBraIGM8EyiHGNegz3fHTynpnWyAJKRmk
+	 G8DfTqz9TYWICZbNIEXbAVbu0tIhcWHVUwnahlVKqe5jUXZ8QXxYVZ387qNfSLoA2VHMG
+	 XdHN/hN27ecaNDnnTIS+v5eWwJQGaWHOh9wexl6+J3HKly8VYYkEg2AgZPwC+V7YLw97s
+	 nbyn9OD+ZmobQrT6yK3UXjtyD2a8bU5+TVr79ZaOL786FLx24b9UrnRcQla9MJVa/rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dolcini.it;
-	spf=pass smtp.mailfrom=dolcini.it;
-	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=PkpUUwsH;
-	arc=none smtp.remote-ip=217.194.8.81
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfPnHarV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AB2606A33C
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 20:48:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15AB2606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D29DC606A33A
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 20:52:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=PkpUUwsH
-Received: from francesco-nb (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
-	by mail11.truemail.it (Postfix) with ESMTPA id E02F21F955;
-	Mon, 14 Dec 2026 21:48:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1797281283;
-	bh=8jKtIUniLBZkIaZZyXDYmsIKVn4KQenHCZylAfhQS9s=; h=From:To:Subject;
-	b=PkpUUwsHcl/UDJXW9cxM2H6fM1oL/xUZFqk/cV96u1L5qmlppB07veo3ozqBJzeCM
-	 KKOBiCavYG2E/LexwVJbSi01UNADQspKKRFqW/00G5wajQbaHF3kDlx9+vDx+43Nfw
-	 CgsokdmbgWhRWlPAHEZtJ6386kptAt9AwS/EUQ48zzlqq7eKifks/qyKSEa0te8ImV
-	 sG6Q2yMhkZGRoaz9cLgZr1Rf1wBpO74c3pfXffLibzEXxNScg+v7PpD64LHixdZn+/
-	 Ar73bXjl6aFmqhe4rhvnaowScCXKuPXIb7Dr5zVhH52oC81zU2BRfV11MxUeKwKtGW
-	 cfLDub8Nmd2rA==
-Date: Mon, 14 Dec 2026 21:47:59 +0100
-From: Francesco Dolcini <francesco@dolcini.it>
-To: sashiko-reviews@lists.linux.dev
-Cc: Francesco Dolcini <francesco@dolcini.it>, linux-usb@vger.kernel.org
-Subject: Re: [PATCH v1] usb: chipidea: fix race between probe and role switch
- requests
-Message-ID: <20261214204759.GA26834@francesco-nb>
-References: <20261214200759.6759-1-francesco@dolcini.it>
- <sashiko-outbox-269433@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfPnHarV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32BDC1F00936
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 20:52:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797281567;
+	bh=4t3RzClknk/XAEH2kBklGyAeNImdHeETtepD9+DZCjk=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=CfPnHarVbJuKAZdS4sKeR7x2Z3McN5RCWpmr8FLOhQT/b1fN9cfzmQ47jY/fIMhsK
+	 c8OX0+Y0qK2uZt6FQ3wkHZHK/8l7lA2qjvWM9OXWyU6sgJDNNjpzx9UsC7sIx/Kpq1
+	 elBw9DFs/ii+qjttEzoc9c4FhWRwM6Q7WbwE7vkMctW1q6u0GuPDJp7611L0JeC4O2
+	 hc6+LU9Hr+GdnDS2gO86j7ajKD4XmqzIaqg24qZGJaAesOfzowvSTzxSf9PGioiiDo
+	 2EyARGUlDccmiHmS7vuRMdnECh0wvlUruNe7XsLS4y4jyoFT1gr+FL4YKlHKv0CPTA
+	 yAG/pfPWtC+7Q==
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 6F7DE198003A;
+	Mon, 14 Dec 2026 15:52:45 -0500 (EST)
+Received: from ams-imap-19 ([10.64.2.39])
+  by ams-compute-01.internal (MEProxy); Mon, 14 Dec 2026 15:52:45 -0500
+X-ME-Sender: <xms:HFcga7D-JQhvA2uj80TICWUb-RCyJrkSCAnr-9QF87d6ikz1WIPCnA>
+    <xme:HFcga8VkzuBeRotqxo41HysvD8T7LtKCSqbGTZJzWx0GtttxkREF11_piro18qVnE
+    7ATlZYxHOfZgCinfiRLKXzKFkhpxuFBkHUL8TwIZTJyhRJpZ4XxeRU>
+X-ME-Proxy-Cause: dmFkZTEh5SgmghmgJ7DomOz3d9bDLUj07JWIdFUeVPfqodHIjU6I2wtkuUheqG3iuNqKBb
+    ksbC/FvTjL1AJQvB+Zhf/C3rzOC6A02y5rp7bJTTbT2k76nifTuypxEqEItXqf+O7T6XWU
+    A9K7XhgfIJS3/UOeWoEcw2JiqIHR0/ynf3BraMWhX8JxCYh7qnScTmpQwdd26jKPJz0gZH
+    OF9gisk/Fx5j3ZvRyY1sGIlHun5d7PibTOdtEsZV9Rcr0T8POCcvJwaG/TmIpee4NZIodx
+    /zz7DvgEbThEsfvvTd2RTvmWY0lN8g2t38boam68vrnsrPUjUdfXhixQ4y4I9mDcOpeNJF
+    oSue56q2RmuNrzPUFhDlzG3w0vu2ASiNZogysSCZw9DSNUtJWDn7wbDJduPyCdEU+tAsw3
+    gzNjSC/HHJf4U5P1HlHhAgBXSWcJLK1ylNs8vHJzrE2cxWTr5ouZxTu6nrbF5+rBL2/VSY
+    vSOkW8WIuwcMfsRBOCNjZnsiMot5SR0htj0dTJlx9XNyzRDom1+DyxQigSYFara2afya08
+    R7P8ULEThRGfSPWZSGoj2tqCdENvqO9vgsPkkafyo8dwKZLzF3Tdx1VHouHN9nNSNj2fZT
+    Kae2j+GhDoHyI9sB/j4xSe7hU+zbb4fgsEyGVCnSGxZvmXmoIIWQdOHUalAg
+X-ME-Proxy: <xmx:HVcga8nP_tHhhVFU4d_33CiIu96Kp98ZYYjnRkfAsYno1kag_hbL-g>
+    <xmx:HVcga7-PCj7qC9oEKUX2sr2oOHML-a0KwvGqaT-hWbAOpQvNUfzgTg>
+    <xmx:HVcgaynYi3tA89vISN0c0u3M6PezSDZDoE8_9baBgAxxJPnhvxmGXA>
+    <xmx:HVcgaw2gunXvZ0kxgY5MCR_URasHyvsunPy8fnLSucaMA5soUHl2Bw>
+    <xmx:HVcga1rhJwx4ABrkF3ArRkk7hZNq2oIsoggP6mOe9T6uRD4IMMe_8piw>
+Feedback-ID: ia3204a8f:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id EAB5B2F8005A; Mon, 14 Dec 2026 15:52:43 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -63,103 +77,98 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-269433@kernel.org>
+Date: Mon, 14 Dec 2026 21:52:22 +0100
+From: "Imre Kaloz" <kaloz@kernel.org>
+To: "Guenter Roeck" <linux@roeck-us.net>
+Cc: sashiko-reviews@lists.linux.dev, linux-watchdog@vger.kernel.org
+Message-Id: <a58dba6f-5452-4d4d-b156-a28a33e53ff8@app.fastmail.com>
+In-Reply-To: <2ba7685c-e084-40e7-be45-18653fec1b78@roeck-us.net>
+References: <20261214093753.18153-1-kaloz@kernel.org>
+ <sashiko-outbox-268241@kernel.org>
+ <6c24344b-d739-40c0-88fa-771c453c47d9@app.fastmail.com>
+ <2ba7685c-e084-40e7-be45-18653fec1b78@roeck-us.net>
+Subject: Re: [PATCH] watchdog: octeon-wdt: fix the period on CN30XX
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 08:27:41PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] usb: chipidea: ci_hdrc_probe() tears down resources with
->   shared IRQ active
-> --
-> 
-> commit cea0b5cc824f4af2a38d3ae634dd777619ba3a52
-> Author: Francesco Dolcini <francesco.dolcini@toradex.com>
-> 
-> usb: chipidea: fix race between probe and role switch requests
-> 
-> This commit delays usb_role_switch_register() in ci_hdrc_probe() until
-> after the initial role is started and the interrupt is requested, using a
-> new ci->use_role_switch flag for earlier checks.
-> 
-> > diff --git a/drivers/usb/chipidea/core.c b/drivers/usb/chipidea/core.c
-> > index 9d2e478340a97..97e5977bfda5d 100644
-> > --- a/drivers/usb/chipidea/core.c
-> > +++ b/drivers/usb/chipidea/core.c
-> 
-> [ ... ]
-> 
-> > @@ -1205,6 +1193,21 @@ static int ci_hdrc_probe(struct platform_device *pdev)
-> >  	if (ret)
-> >  		goto stop;
-> >  
-> > +	if (ci->use_role_switch) {
-> > +		ci_role_switch.set = ci_usb_role_switch_set;
-> > +		ci_role_switch.get = ci_usb_role_switch_get;
-> > +		ci_role_switch.allow_userspace_control = true;
-> > +		ci_role_switch.fwnode = dev_fwnode(dev);
-> > +		ci_role_switch.driver_data = ci;
-> > +		ci->role_switch = usb_role_switch_register(dev,
-> > +							   &ci_role_switch);
-> > +		if (IS_ERR(ci->role_switch)) {
-> > +			ret = PTR_ERR(ci->role_switch);
-> > +			ci->role_switch = NULL;
-> > +			goto stop;
-> > +		}
-> > +	}
-> > +
-> >  	ret = ci_extcon_register(ci);
-> >  	if (ret)
-> >  		goto stop;
-> > @@ -1228,7 +1231,6 @@ static int ci_hdrc_probe(struct platform_device *pdev)
-> >  stop:
-> >  	if (ci->role_switch)
-> >  		usb_role_switch_unregister(ci->role_switch);
-> > -deinit_otg:
-> >  	if (ci->is_otg && ci->roles[CI_ROLE_GADGET])
-> >  		ci_hdrc_otg_destroy(ci);
-> >  deinit_gadget:
-> 
-> [Severity: Medium]
-> Can ci_irq_handler() run against freed gadget endpoints and DMA pools if
-> usb_role_switch_register() fails?
-> 
-> Moving usb_role_switch_register() after devm_request_irq() routes its
-> error path (for example -ENODEV when CONFIG_USB_ROLE_SWITCH is disabled
-> with a usb-role-switch DT property) to stop: while ci_irq_handler() is
-> still registered as a devm-managed shared IRQ.
+Hi Guenter,
 
-We have `select USB_ROLE_SWITCH` in `config USB_CHIPIDEA`
+On Mon, Dec 14, 2026, at 18:55, Guenter Roeck wrote:
+> On Mon, Dec 14, 2026 at 11:05:34AM +0100, Imre Kaloz wrote:
+>> On Mon, Dec 14, 2026, at 10:56, sashiko-bot@kernel.org wrote:
+>> > Thank you for your contribution! Sashiko AI review found 1 potential
+>> > issue to consider:
+>> > - [High] watchdog: octeon-wdt: wrong 0x80 divisor for CN30XX in
+>> >   octeon_wdt_init()
+>> > --
+>> >
+>> > commit 09bd9c5734a2fe492feb33e689344f6fd0d2edf3
+>> > Author: Imre Kaloz <kaloz@kernel.org>
+>> >
+>> > watchdog: octeon-wdt: fix the period on CN30XX
+>> >
+>> > This commit sets the watchdog clock divisor to 0x80 for OCTEON CN30XX
+>> > models in octeon_wdt_init().
+>> >
+>> >> diff --git a/drivers/watchdog/octeon-wdt-main.c b/drivers/watchdog/octeon-wdt-main.c
+>> >> index d29a638998475..930c4a2180933 100644
+>> >> --- a/drivers/watchdog/octeon-wdt-main.c
+>> >> +++ b/drivers/watchdog/octeon-wdt-main.c
+>> >> @@ -538,6 +538,8 @@ static int __init octeon_wdt_init(void)
+>> >>  		divisor = 0x200;
+>> >>  	else if (OCTEON_IS_MODEL(OCTEON_CN78XX))
+>> >>  		divisor = 0x400;
+>> >> +	else if (OCTEON_IS_MODEL(OCTEON_CN30XX))
+>> >> +		divisor = 0x80;
+>> >>  	else
+>> >>  		divisor = 0x100;
+>> >
+>> > [Severity: High]
+>> > Is 0x80 the right watchdog divisor for CN30XX?
+>> >
+>> > CN30XX uses the standard CIU1 watchdog block (CVMX_CIU_WDOGX()) driven by
+>> > the unscaled core clock from prom_init(), where the 24-bit counter
+>> > decrements every 256 (0x100) cycles like other CIU1 models.  Only CIU2
+>> > (CN68XX) and CIU3 (CN78XX) changed the prescaler to 0x200 and 0x400.
+>> >
+>> > Halving divisor to 0x80 doubles timeout_cnt in octeon_wdt_init() and
+>> > octeon_wdt_calc_parameters(), so the watchdog fires at twice the
+>> > configured timeout (e.g., 120 seconds instead of 60).  On 500 MHz CN30XX
+>> > parts it also reduces max_timeout_sec from 5 to 4, giving an 8s period.
+>> 
+>> The divisor is right for CN30XX. On a CN3010 (Netgear WNDAP330, 300 MHz)
+>> the CIU_WDOG CNT field, read back while it runs, drops by about 2343750 per
+>> second, which is one decrement every 128 clocks, not 256. With the old 0x100
+>> divisor the watchdog interrupt fires every 2.5 s for the 5 s period the driver sets
+>> up (8 interrupts in 20 s); with 0x80 it is 4 in 20 s. The clocksource on that board
+>> keeps real time, so the factor of two is in the watchdog counter itself.
+>> 
+>
+> Not knowing anything about this board / CPU, I asked AI (Gemini Neon) to
+> evaluate it. Below is its answer. Please have a look, especially at the
+> suggested follow-ups at the end.
 
-> 
-> At stop:, ci_hdrc_otg_destroy() disables ci->irq, destroys ci->wq without
-> clearing it, and re-enables ci->irq before returning.  Next,
-> ci_hdrc_gadget_destroy() calls udc_stop(), which frees endpoints and DMA
-> pools without updating ci->role, before devres frees ci->irq:
-> 
-> CPU0 (probe unwind)               CPU1 (<hardirq>)
-> ci_hdrc_probe()
->   usb_role_switch_register() fails
->   goto stop
->   ci_hdrc_otg_destroy()
->     disable_irq(ci->irq)
->     destroy_workqueue(ci->wq)
->     enable_irq(ci->irq)
->   ci_hdrc_gadget_destroy()
->     udc_stop()
->       destroy_eps(ci)
->       dma_pool_destroy(...)
->                                   ci_irq_handler()
->                                     udc_irq()  <-- use-after-free
-> 
-> In OTG FSM mode, ci_irq_handler() can also queue work on the destroyed
-> ci->wq, or access registers after PHY shutdown.  Calling devm_free_irq()
-> before stop: on error paths after devm_request_irq() succeeds would avoid
-> running the handler during probe teardown.
+Thanks for digging into it, the eclock question is a fair one.
 
-To me this is an existing issue on the error path, nothing this patch
-specifically introduce with the re-ordering. 
+On this board the reported clock is right, and two things show it
+independently of the watchdog. The 8250 divisor is computed from the
+same octeon_get_io_clock_rate() (300 MHz), and the console runs at a
+real 115200 that the host decodes; with a clock off by two it would be
+garbage. And the printk timestamps of console-bound lines match their
+length at 115200 to within a few percent, so the CvmCount clocksource
+at 300 MHz keeps real time.
 
-Francesco
+Against that time base, with the unpatched driver (granularity 5 s)
+the watchdog interrupt comes every 2.5 s, 8 in 20 s, which is the
+24 per minute case in your list. With 0x80 it is 4 in 20 s. The CNT
+field read back while it runs drops by about 2343750 per second,
+which is 300 MHz / 128.
 
+On scope: OCTEON_CN30XX matches the CN3010 and CN3005 (0x000d02xx),
+not the CN3020, and the CN3010 is the only one of those I have. I'm
+happy to send a v2 that says it was measured on a CN3010 and spells
+out which parts OCTEON_CN30XX covers.
+
+
+Thanks,
+Imre
