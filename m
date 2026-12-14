@@ -1,79 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270927;
-	b=lMmQ9xcYUPm4xVua1+aYO2feiUb8Ri4eepeKYVHSSyH6sbo1RULhyzSDEf8NowmRIgMP
-	 S98UpNa6QQHYxSQ855jCWU13JvK4zWvimK4IITmdAsQavQy33Ob7Q952FKmsGS1ptZVC2
-	 7ij1VHcjRUubeSyNaUgSUnYUEzAcSeOSxT2ivGC+lT+aDQDLkfviOmJKYJF9n/5sy1/zC
-	 arIdp7vK1t/4ZDjNtpmuxHmVuQqpVw/QM5ZdwPGIJEEZY3Vdrrc2WHqaxsTkCiFnTk/MV
-	 Mc3Xp/ihUIhRaZYHfmjqt/MS71C/hEU3k+GhnKzWS0OjdAPyakZA/cSSA1Uag7AXXEA==
+	t=1797271222;
+	b=p8Yz7sI7TsQB6zHdOQif7BiqB77Y7YaM8EoygtgKBRWP4bTVKj3brQUxIaWqmOEAJtH3
+	 4GD7usyID6Vpcga9h1CDfuIRFbNtb4gZPoehh8jwmfFBG11J7Sz/ISZ+KYMOOIGS+mHS9
+	 gK6V85uI/L6+R0WgpYzjl1WYFFVZN3YCpxUQQS7fb054ihktPWVMxfCbxAUPKAVIIcy3T
+	 5D2b4ekYq0R1FH23cPgDQVo1jRzxF/EwZRuv3LMlpB7OuvenKqHCbvwRNdhI3VxdQWmnA
+	 DWtmkCUtJNlgKhlQ67RZ+RhojRyBoy8oO4UPbSuUGe6LSKXhk8+IpemgcLLjD6qsYbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270927;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271222;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:X-Source:
-	 X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=C0xJ+NqW3wAS2jhlY6fNOGBkQx2jJIpVm39uxJ372+w=;
-	b=NiMb4TpuLGkg82VwsHbV1PIV79TYnRPcq6sjkkSf5tlObYFQw1id/QK84bPaokGPFKtk
-	 CaPAZ8NZDS3ulHJlUDeCrtcmd5td6mXCEDABvpmXZKXc1pOWEWlRvgajo/h11OZ9+HvUA
-	 UCIhHZpTg0eZyvRBqFPyvodH72986Zd6Y6D3OCHt+NU5x9T3ovoZ1hohMoehpbgpGcqGX
-	 8j1ZXVe1qINgymnpvUvTTWcytwJnqoGBa2btYAjEuSUkix+Fjz+bC/IXIqDLGt/u8GYNn
-	 /HxXFlhH/OFwg/Bx81tTfRVToP1kxsZoimT4JaAm6wZUv8V1NvyTcSe9zdSssQGc/sQ==
+	bh=bg9eYc4JxRMIKVG0csVQR/3kcztU7sStE0FEYOXH4MQ=;
+	b=EXqAp0aZyuk914ngc5mCiozqqTCsB6sXkba6ZoiGC7VufAbnaEplCyyfHYNrFqj21fCl
+	 gkQ/M81Ga3jUVBGBPWzIPSLLzau9L7zGU806eGji2wYLmub//5pOl6Hb1zi2sBFodV1cp
+	 oylczxia6YPzgjDAIrGnqHg9R3OcHyf+Ne9MW+PsqclJJDjjREmo3H/n2CytVK2iZWWjo
+	 O/TLNK9hzFx0HFzD/8LYZh8GaXQxLk3UvU4sxmEgkv82O9JtTPrNfGS2noAS5U8Z+3u2P
+	 2gfCT6eZFd7NSPq60541Dhc5Jays9kaC1znM44PZFby86R/q+jHAeubkmVjhTZedLhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="BkBODX1/";
-	arc=none smtp.remote-ip=35.89.44.39
-Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b="V/z5/DtN";
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30BBB606A69C
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 17:55:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30BBB606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A95B606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 18:00:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A95B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=BkBODX1/
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=V/z5/DtN
+Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
 	by cmsmtp with ESMTPS
-	id d8v4xvkjpyb4YdAGjxhW5s; Mon, 14 Dec 2026 17:55:25 +0000
+	id d9S3xmeYK4vCDdALVx1lCo; Mon, 14 Dec 2026 18:00:21 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id dAGixE9xUdTimdAGjxqvFc; Mon, 14 Dec 2026 17:55:25 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b202d8d
+	id dALTxsAtII1BWdALUxLmaV; Mon, 14 Dec 2026 18:00:20 +0000
+X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b202eb4
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=7cdABMgxPKrNNfd1QGwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
+ a=IpJZQVW2AAAA:8 a=cSAr89xWK6P6ZLBlDc4A:9 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
+ a=IawgGOuG5U0WyFbmm1f5:22 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=C0xJ+NqW3wAS2jhlY6fNOGBkQx2jJIpVm39uxJ372+w=; b=BkBODX1/bKnh
-	rdHSGsPUxvrPbs/HTk+l+tl5feHbiNFB9wCttOys/0pqkAVzzV5FpWSddpgqBhvPW4QMzJZlvte33
-	1oRKd2Ew1IGOOWThulUnswm4tF3yVctZxqiosU3ZfT/pbHdNtlNVTKofpp0h2aQ9b+pOr8K+s4Tnt
-	sgM3ECpN0ZTEq/1LesF8kPtI3pUzl7gf5L1aDGqmXbjzT+7R8Fh1oBfX/fpZpWnw34cyK0zbycf0C
-	AIZug3m3n2n/GEru4rJVm1rBxJ0QW03QnJfeGBkGJu5uInBw1Nuo9m8wVWZacN089hJIIXeJ5Q+HB
-	aleB3RhFx2ysyaQvePdf0A==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:48462 helo=server.roeck-us.net)
+	List-Archive; bh=bg9eYc4JxRMIKVG0csVQR/3kcztU7sStE0FEYOXH4MQ=; b=V/z5/DtNBb5B
+	E3aFeOzkNhgiiswywFY4ePII2TQrsmO6uij6OqOPurjT2J5SMWu6RE7I/EOYwB86w70iMPMQhixSU
+	dxYWf04tLV3b8ZBkCV5MnrzEOl/F9ItRJFuvW2JzkncYcKo8aMr0aFj0AfFFBUm+R0t/kmOpOjgOD
+	1AsPpDJoutNHt+0yBZhg+5+0iHxcVPe1nPv4ZouCtykwf8r/UiucvG9dfFJTUCJZwSkjjyhPMtkSg
+	opBdjPtbx2nUvTbAOivByfNTTDCsd1d6JssYh0hwyVL4+2IRhG2v9gqLdyENKFHQx+g7iC5AOb5Rh
+	sVBcOSvdSTvq90VRYk//mw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:49216)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xdAGi-00000002zIU-2GeZ;
-	Mon, 14 Dec 2026 23:25:24 +0530
-Date: Mon, 14 Dec 2026 09:55:23 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Imre Kaloz <kaloz@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH] watchdog: octeon-wdt: fix the period on CN30XX
-Message-ID: <2ba7685c-e084-40e7-be45-18653fec1b78@roeck-us.net>
-References: <20261214093753.18153-1-kaloz@kernel.org>
- <sashiko-outbox-268241@kernel.org>
- <6c24344b-d739-40c0-88fa-771c453c47d9@app.fastmail.com>
+	id 1xdALT-000000032O1-1yWB;
+	Mon, 14 Dec 2026 23:30:19 +0530
+Message-ID: <fcf627d6-1b10-47a0-a437-4fde46d4577e@roeck-us.net>
+Date: Mon, 14 Dec 2026 10:00:18 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -83,10 +76,63 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <6c24344b-d739-40c0-88fa-771c453c47d9@app.fastmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 09/10] hwmon: (pmbus/lm25066) Export LM5066Hx config and
+ actions to debugfs
+To: sashiko-reviews@lists.linux.dev, "Julien Panis (TI)" <jpanis@baylibre.com>
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
+ <20261214-lm5066h-support-v1-9-d8d49ec150d3@baylibre.com>
+ <sashiko-outbox-268780@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-268780@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
 X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
 X-AntiAbuse: Original Domain - lists.linux.dev
@@ -95,159 +141,97 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xdAGi-00000002zIU-2GeZ
+X-Exim-ID: 1xdALT-000000032O1-1yWB
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:48462
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:49216
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
+X-Email-Count: 6
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfOqqFn+f+nUC4uzU0i1EnzWDoDGlnYmQuxsDcSyX/afkzphq6XgFiY5AvjKLyVav+Z7r9z/eMIi3vU7sF97dA4gcVu4fPqmwZmNHOFnTDgzY3Us6yP3+
- y35Rnjf2XgaRfp3wl5cbNw6Dufh0v4eYEISbORvL4KQkN+uj7p9qhEjWbl7/F6titH0vAZPfrzhFwPwP5p9TksJCSed2aXC4EmwFQzIr00Z2thaN08ozbfy6
+X-CMAE-Envelope: MS4xfFXIlq7IdhVv+9VyqzTkuiFvhO7IfUhR+HNZQSO/qEMsI/EEyZMCvw+2D7FaJmjIC3eQRNU+AuS3e6LI8nAOLHwj86ZO1eh2xvv6IZjipIebmKlur8Tq
+ 0SOh4JZpWfpjjNRqvIoWE08Y5bznesFOYZ4jhuHrxbr3Xvi4kLhx2xTsAnVcVs2vg4CxDVYHpkq16oLLhYbCloRjioBE/OCkqpCNRdmPT/4HVoq0PgRKk9Hr
 
-On Mon, Dec 14, 2026 at 11:05:34AM +0100, Imre Kaloz wrote:
-> On Mon, Dec 14, 2026, at 10:56, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [High] watchdog: octeon-wdt: wrong 0x80 divisor for CN30XX in
-> >   octeon_wdt_init()
-> > --
-> >
-> > commit 09bd9c5734a2fe492feb33e689344f6fd0d2edf3
-> > Author: Imre Kaloz <kaloz@kernel.org>
-> >
-> > watchdog: octeon-wdt: fix the period on CN30XX
-> >
-> > This commit sets the watchdog clock divisor to 0x80 for OCTEON CN30XX
-> > models in octeon_wdt_init().
-> >
-> >> diff --git a/drivers/watchdog/octeon-wdt-main.c b/drivers/watchdog/octeon-wdt-main.c
-> >> index d29a638998475..930c4a2180933 100644
-> >> --- a/drivers/watchdog/octeon-wdt-main.c
-> >> +++ b/drivers/watchdog/octeon-wdt-main.c
-> >> @@ -538,6 +538,8 @@ static int __init octeon_wdt_init(void)
-> >>  		divisor = 0x200;
-> >>  	else if (OCTEON_IS_MODEL(OCTEON_CN78XX))
-> >>  		divisor = 0x400;
-> >> +	else if (OCTEON_IS_MODEL(OCTEON_CN30XX))
-> >> +		divisor = 0x80;
-> >>  	else
-> >>  		divisor = 0x100;
-> >
-> > [Severity: High]
-> > Is 0x80 the right watchdog divisor for CN30XX?
-> >
-> > CN30XX uses the standard CIU1 watchdog block (CVMX_CIU_WDOGX()) driven by
-> > the unscaled core clock from prom_init(), where the 24-bit counter
-> > decrements every 256 (0x100) cycles like other CIU1 models.  Only CIU2
-> > (CN68XX) and CIU3 (CN78XX) changed the prescaler to 0x200 and 0x400.
-> >
-> > Halving divisor to 0x80 doubles timeout_cnt in octeon_wdt_init() and
-> > octeon_wdt_calc_parameters(), so the watchdog fires at twice the
-> > configured timeout (e.g., 120 seconds instead of 60).  On 500 MHz CN30XX
-> > parts it also reduces max_timeout_sec from 5 to 4, giving an 8s period.
+On 12/14/26 06:53, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] hwmon: pmbus: stale coefficients and limit cache after
+>    lm5066h debugfs writes
+> - [Medium] hwmon: pmbus: writable pmbus_addr debugfs file mutates slave
+>    address
+> --
 > 
-> The divisor is right for CN30XX. On a CN3010 (Netgear WNDAP330, 300 MHz)
-> the CIU_WDOG CNT field, read back while it runs, drops by about 2343750 per
-> second, which is one decrement every 128 clocks, not 256. With the old 0x100
-> divisor the watchdog interrupt fires every 2.5 s for the 5 s period the driver sets
-> up (8 interrupts in 20 s); with 0x80 it is 4 in 20 s. The clocksource on that board
-> keeps real time, so the factor of two is in the watchdog counter itself.
+> commit 717936bddfc50ce3872c5a59959becf7b1ba0f92
+> Author: Julien Panis (TI) <jpanis@baylibre.com>
 > 
+> hwmon: (pmbus/lm25066) Export LM5066Hx config and actions to debugfs
+> 
+> This commit exports LM5066Hx manufacturer-specific configuration
+> registers, send-byte action commands, and black box block reads through
+> debugfs.
+> 
+>> diff --git a/drivers/hwmon/pmbus/lm25066.c b/drivers/hwmon/pmbus/lm25066.c
+>> index 1100d30fdcea0..59bcc9b4f2561 100644
+>> --- a/drivers/hwmon/pmbus/lm25066.c
+>> +++ b/drivers/hwmon/pmbus/lm25066.c
+> 
+> [ ... ]
+> 
+>> +static int lm5066h_debugfs_set_byte(void *data, u64 val)
+>> +{
+>> +	struct lm5066h_debugfs_entry *entry = data;
+>> +
+>> +	if (val > U8_MAX)
+>> +		return -EINVAL;
+>> +
+>> +	guard(pmbus_lock)(entry->client);
+>> +
+>> +	return pmbus_write_byte_data(entry->client, 0, entry->reg, val);
+>> +}
+> 
+> [ ... ]
+> 
+>> +/* Writing any value to an action attribute executes the command */
+>> +static int lm5066h_debugfs_exec(void *data, u64 val)
+>> +{
+>> +	struct lm5066h_debugfs_entry *entry = data;
+>> +
+>> +	guard(pmbus_lock)(entry->client);
+>> +
+>> +	return pmbus_write_byte(entry->client, 0, entry->reg);
+>> +}
+> 
+> [Severity: Medium]
+> Can writing device_setup1, device_setup2, or adc_config_2, or triggering
+> restore_factory_defaults or restore_user_all, leave the driver's scaling
+> coefficients and limit cache out of sync with the chip?
+> 
+> lm5066h_setup() computes the shunt-scaled direct-format current and power
+> coefficients in data->info once at probe time from those three registers.
+> Changing them via debugfs without refreshing data->info mis-scales hwmon
+> current and power reads by up to 10x and writes wrong limit thresholds.
+> 
+> In addition, restore_factory_defaults and restore_user_all do not call
+> pmbus_clear_cache(), so pmbus_core keeps returning stale cached limit
+> values until they are rewritten.
+> 
+> [ ... ]
+> 
+>> +	LM5066H_DEBUGFS_RW_BYTE("pmbus_addr", LM5066H_PMBUS_ADDR),
+> 
+> [Severity: Medium]
+> Should pmbus_addr be read-only (LM5066H_DEBUGFS_RO_BYTE) instead of
+> writable?
+> 
+> Writing to LM5066H_PMBUS_ADDR changes the chip's target address without
+> updating client->addr or coordinating with i2c-core, which breaks
+> subsequent driver transfers to the stale address and can collide with
+> another device on the bus.
+> 
+I don't see the value of this attribute in the first place. The device
+I2C address seems obvious.
 
-Not knowing anything about this board / CPU, I asked AI (Gemini Neon) to
-evaluate it. Below is its answer. Please have a look, especially at the
-suggested follow-ups at the end.
-
-Thanks,
 Guenter
 
----
-# Analysis of AI Code Review vs. Submitter Feedback on `octeon-wdt` CN30XX Divisor
-
-## Context
-
-Patch under review (`watchdog: octeon-wdt: fix the period on CN30XX`, by Imre Kaloz):
-
-```c
-	if (OCTEON_IS_MODEL(OCTEON_CN68XX))
-		divisor = 0x200;
-	else if (OCTEON_IS_MODEL(OCTEON_CN78XX))
-		divisor = 0x400;
-+	else if (OCTEON_IS_MODEL(OCTEON_CN30XX))
-+		divisor = 0x80;
-	else
-		divisor = 0x100;
-```
-
-- **AI review claim (`xxx.md`, `[Severity: High]`):** CN30XX uses the standard CIU1 watchdog block (`CVMX_CIU_WDOGX()`) driven by the unscaled core clock from `prom_init()`, where the 24-bit counter decrements every 256 (`0x100`) cycles like other CIU1 models; only CIU2 (CN68XX) and CIU3 (CN78XX) changed the prescaler to `0x200` and `0x400`. Halving `divisor` to `0x80` doubles `timeout_cnt`, firing at twice the configured timeout (and reducing `max_timeout_sec` from 5 to 4 on 500 MHz CN30XX parts, giving an 8 s period).
-- **Submitter's response:** Disputes the review, stating that on a CN3010 board (Netgear WNDAP330 at 300 MHz) the `0x80` prescaler is correct.
-
----
-
-## 1. Where the AI Reviewer Got Its Information
-
-Every claim in `xxx.md` is inferred directly from the existing Linux kernel tree and git history, **not** from a Cavium CN30XX Hardware Reference Manual (those HRMs are NDA-gated and not public/in-tree):
-
-- **"CN30XX uses the standard CIU1 watchdog block (`CVMX_CIU_WDOGX()`)"**:
-  Derived from `arch/mips/include/asm/octeon/cvmx-ciu-defs.h:76-89`, where `CVMX_CIU_WDOGX()` only special-cases `OCTEON_CN68XX` (CIU2) and `OCTEON_CNF75XX`/`OCTEON_CN73XX`/`OCTEON_CN78XX` (CIU3); CN30XX falls into `default` (CIU1). Likewise, `union cvmx_ciu_wdogx` (`cvmx-ciu-defs.h:162-174`, and historically commit `c5aa59e88fe41` where `cn30xx`..`cn68xx` all aliased `struct cvmx_ciu_wdogx_s`) shares the same 24-bit `cnt` / 16-bit `len` bitfield layout.
-- **"driven by the unscaled core clock from `prom_init()`"**:
-  Derived from `arch/mips/cavium-octeon/setup.c:715,734-746`, where OCTEON I (CN3XXX/CN5XXX) sets:
-  ```c
-  sysinfo->cpu_clock_hz = octeon_bootinfo->eclock_hz;
-  ...
-  octeon_io_clock_rate = sysinfo->cpu_clock_hz;
-  ```
-- **"decrements every 256 (`0x100`) cycles like other CIU1 models. Only CIU2 (CN68XX) and CIU3 (CN78XX) changed the prescaler to `0x200` and `0x400`"**:
-  Extrapolated directly from the unpatched code and comment in `drivers/watchdog/octeon-wdt-main.c:530-549` and Cavium's git history:
-  - `4c076fb41ac93` (original driver, 2010): hardcoded `>> 8` (256) with comment `"decrements every 256 cycles"` and `"maximum timeout of 2^32 * io_clock"`.
-  - `0cd4e7a918863` (CN68XX support, 2017): added `divisor = 0x200` for CN68XX.
-  - `1d1821b20d4a3` (CN78XX support, 2017): added `divisor = 0x400` for CN78XX.
-
-  A telltale sign that this came purely from the code rather than hardware docs is that it says `"CIU3 (CN78XX)"` changed the prescaler—mirroring `octeon-wdt-main.c`'s `OCTEON_IS_MODEL(OCTEON_CN78XX)` check rather than `OCTEON_FEATURE_CIU3` (which also covers CN73XX and CNF75XX).
-- **The 500 MHz / 8 s period math**:
-  Pure arithmetic from `drivers/watchdog/octeon-wdt-main.c:449,545-549`:
-  - At 500 MHz with `divisor = 0x80`: `((500_000_000 / 128) * 5) >> 8 = 76293 > 65535`, dropping `max_timeout_sec` from 5 to 4 (`timeout_cnt = 61035`).
-  - *If* the real hardware prescaler is `0x100`, `61035 * 256 * 256 / 500e6 = 8.0 s`.
-  This arithmetic is accurate, but strictly conditional on the premise that CN30XX hardware really uses a `0x100` prescaler.
-
----
-
-## 2. Take on the AI Review
-
-- **What it got right (raising the question):**
-  Questioning an unexplained change to a 15-year-old Cavium-authored hardware constant is legitimate. Cavium engineers wrote and maintained `octeon-wdt-main.c` (and supported `CVMX_BOARD_TYPE_CN3010_EVB_HS5` in-tree) without ever special-casing CN30XX. Architecturally, it would also be surprising for CN38XX (`0x000d00xx`) and CN31XX/CN3020 (`0x000d01xx`) to use `0x100`, CN3010/CN3005 (`0x000d02xx`) to *halve* it to `0x80`, and CN50XX (`0x000d06xx`) to go back to `0x100`.
-- **Where it fell short (classic AI-review failure mode):**
-  It committed **circular reasoning**—treating the unpatched driver code as hardware ground truth to "prove" a hardware bugfix wrong—and asserted its conclusion with unwarranted certainty (`[Severity: High]`) as if it had verified the CN30XX silicon specification. Without access to the CN30XX HRM or hardware, it should have asked for justification and measurements rather than declaring that CN30XX definitely decrements every 256 cycles.
-
----
-
-## 3. Take on the Submitter's Feedback
-
-Empirical results on real hardware shouldn't be dismissed—CN30XX (`0x000d02xx`, matching CN3010 and CN3005, not CN3020; see `arch/mips/include/asm/octeon/octeon-model.h:245-267`) is a distinct die, and an undocumented silicon quirk or HRM difference is possible.
-
-However, observing that `0x80` gives the expected period on a single board (Netgear WNDAP330 at 300 MHz) is not yet sufficient on its own to apply `divisor = 0x80` to all `OCTEON_CN30XX` SoCs, because a 2x discrepancy on one board has another plausible root cause:
-
-1. **Wrong `eclock_hz` from the WNDAP330 bootloader:**
-   On OCTEON I, Linux never reads PLL multiplier registers; `octeon_io_clock_rate` comes solely from `octeon_bootinfo->eclock_hz` (`arch/mips/cavium-octeon/setup.c:715,745`). If the vendor U-Boot on WNDAP330 misreports `eclock_hz` by a factor of 2 (e.g., 150 MHz instead of 300 MHz—easy to happen with a 25 MHz vs. 50 MHz reference clock), `timeout_cnt` will be half of what it should be. Changing `divisor` to `0x80` in `octeon-wdt` would paper over a board bootloader bug while breaking CN30XX boards whose bootloaders report the true `eclock_hz`.
-2. **Measurement ambiguity in `octeon-wdt`'s 3-stage countdown:**
-   Measuring via userspace reboot timing can be skewed by the IRQ -> NMI -> soft-reset staging (`countdown_reset = periods > 2 ? periods - 2 : 0` at `octeon-wdt-main.c:447`, and `octeon_wdt.timeout = timeout_sec` at `octeon-wdt-main.c:557`), although those quirks tend to make timeouts *longer*, not shorter.
-
----
-
-## 4. Recommended Follow-Up Checks to Ask the Submitter
-
-A few straightforward checks on the WNDAP330 can settle this conclusively:
-
-1. **Verify `eclock_hz` matches reality on the board:**
-   - Check what clock rate the kernel logs at boot (`octeon_bootinfo->eclock_hz` / CPU clock).
-   - Time `sleep 60` against a wall clock. `OCTEON_CVMCOUNT` (`arch/mips/cavium-octeon/csrc-octeon.c:138-142`) uses `octeon_get_clock_rate()` directly, and the UART FDT `clock-frequency` (`arch/mips/cavium-octeon/octeon-platform.c:911`) uses `octeon_get_io_clock_rate()`. If `sleep 60` takes 30 s or 120 s wall-clock time, `eclock_hz` from U-Boot is wrong.
-2. **Measure the raw hardware period directly via `/proc/interrupts`:**
-   - With `divisor = 0x100` (unpatched) and `/dev/watchdog` closed, `octeon_wdt` logs `Initial granularity 5 Sec` and pokes the watchdog on every period IRQ. Comparing `grep octeon_wdt /proc/interrupts` 60 wall-clock seconds apart isolates the hardware prescaler from userspace/countdown logic:
-     - **24 interrupts/min (every 2.5 s)** while `sleep 60` takes 60 s -> confirms a real CN3010/CN30XX hardware prescaler of `0x80` (128), justifying the patch (with this measurement documented in the commit message).
-     - **12 interrupts/min (every 5.0 s)** -> confirms `0x100` is right and the discrepancy came from elsewhere.
-3. **Clarify scope in the commit message:**
-   - If confirmed as a real hardware difference, state whether it is backed by the CN30XX HRM or empirical measurement on CN3010, and note that `OCTEON_CN30XX` matches CN3010/CN3005 (not CN3020).
