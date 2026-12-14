@@ -1,130 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.2
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797230404;
-	b=jRSizCZKET22yp/acRhvoPKzNgSHPS3xaBXO6kUo4HOuIzyZZIKAP/bdNnypkiO5UaGU
-	 77z+DlqtxfrxaNyz4ZsVdbqLpSFu06OgLNrnqeQPDT9baqmiBCiCvEbe2Fc03dcdiPlxT
-	 puO+tNQhze/epa6Gxmd1Ul3xRGhX794/Yf6u1PqxW8II4o1IVpYNyclAzyHdoQ6eC/OyV
-	 Qr6O71+YzWTZ00dDfGbyYr0vC75sOjgXvjdelLdUszV24v5yJmSfP4GbTyO/mn5PtSbNX
-	 kZTCYcJ8ccHPOcVc9xuIXWM1wAoDuJMSYoKMjC6KhPnu8wbCkVMNr1zYRbGfSy1nAsA==
+	t=1797231170;
+	b=MOK4Rw7pUjh2QQWV6LLEuoqtXImXXHI3Mb/poojwi3udMncNjZtXsZiEIDCUK89kAZbM
+	 T+6bSqu9gbLJJv9C6H2otgJ/Bj1EdqfeJ7sq9qGcwbPXT9HsF2M8IwLd6SIwDfSRgIVs6
+	 yaAPfDZw0WcRgBANj6j8JUds92qPZQ7AFTv1+LhOPQv6OCu7v8AoyQ249CfDVIDyd4Bow
+	 zNB54vNgVbS+RDCAos++HaPUa7huJPa56+miRvqGJb7ttt64zmoruFu9vqt+OkiBe8z9c
+	 IolUPtLGcv8pvlFPiDjCTGHIndQPF81baBt28k+apTvR8k1SdxZv8IfFkZkiF1LwBQw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797230404;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797231170;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=qXMdStzlm/aXQj5mZTkoE/ITirNtlITIjwAIUKulQnA=;
-	b=SK8XVi5J8UZbkQK9lJAqeI5CL+evZZTttNSah+1+aV6T4w3LtU3mDPLtQ7zlftCVGgnv
-	 EIi/eUMsFkiIaDL4gzpZSqf1IMNlZmWrvxlW7uXkWqlk5AzYu5n+5mLs+AUKhTGrkDnGH
-	 I1YCrvBxbjNPkOTH8T3w6LPx+QoI5oQVDPvmJzc3h9ZwPO2YdD3u0Prdl+GN7nAOn9M7d
-	 8TiVNiw1a1+k23X0sgwiw9S0t974D05PQCRsTzWIRPCAB9TKPVjXzNUJ1717W6gYtGPTg
-	 sk9jxb29Sigli/2XaCUKhGyyM12q7ZYnoR8e2EXHKU6wKua1+Qf617YLjk/FiQhCXsA==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=S9DUfKhleGRRZfddNLbOHDPxY+1CRTKwN4dexu8bP0s=;
+	b=0lRW76aDv1qSazZcZb84/JKzsLE2F3/wFIp6s1gvrLIWbW5fOwXO6IMgV/PSSupciP9z
+	 jHP/ZtDTY5FrwqMbRcK8xXr1luvWpNH2+WGYc0WKIud6MNXI2rR7nY2o6qqZxzhyWQ3ky
+	 syQwoMxLW6dkMP8IntUq4v4oXNMWRdSdl1NCq0snIRPSelxMXjQzVFltFAj9uInYzsOF0
+	 kSTm70LnSVCoGy5z/KIsad4CbMUO97fvwLnI2Km372nNnulaOEH/glVEN4uuNqmm2bphg
+	 tWfD4sOb9kxMdIj0rnem8jNJ78JfJ3BMfLxfhHG3x8FDLndVkVxY7aVlJsxWAjBoMoA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jqvbg++f;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ff3DjWMn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.2
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011002.outbound.protection.outlook.com [40.107.208.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F0E7606A331
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 06:40:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F0E7606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D26606A31D;
+	Mon, 14 Dec 2026 06:52:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7D26606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jqvbg++f
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797230401; x=1828766401;
-  h=message-id:date:subject:to:references:from:in-reply-to:
-   content-transfer-encoding:mime-version;
-  bh=qXMdStzlm/aXQj5mZTkoE/ITirNtlITIjwAIUKulQnA=;
-  b=jqvbg++fFpXCH8XUlQmtJ4rrLfbpdzXchXC99f47CrPK34mGasFI4G6c
-   GtCXxXhrdRLyhZdhCBplGNvhYCbFutc4lehh7FWnNUzuQmydEwDxEWSR/
-   D5LWzoCx5S9LxmX+pwzJ3UJ7k5dazabu4Wmj4ykFZHzZAAyvyufxtdIsp
-   dInGvKpktMOvnOKZE9KJx5TcE0zDVStqRUElVdMFkIUWNG2TJUUi1iKWD
-   D5mMj6BBTYYuRteZdaq9rI/l+Iy/lSC54vqCkrgbzw34YBYqlOeiY08QN
-   /L7Zgvmj9R92pAbFwohBu4OhGq0LOSrm2seCY7AK3MoWF5OnligGdgbA5
-   g==;
-X-CSE-ConnectionGUID: 9tcUXB/XTkSP5vRztVCUvw==
-X-CSE-MsgGUID: J1GY8ZigSJqmgXYLBXUp9g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6190015"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6190015"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 22:40:01 -0800
-X-CSE-ConnectionGUID: YXYEuv++QKKH1Ldbsas+JA==
-X-CSE-MsgGUID: V2zkDKlkR2S67/mzrJTwRg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="17132041"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 22:40:00 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 13 Dec 2026 22:40:00 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Sun, 13 Dec 2026 22:40:00 -0800
-Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.44) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 13 Dec 2026 22:39:59 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Ff3DjWMn
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QLb5Zo7qw1AD5tshFeuPUHtnBTB0znBP4jhD/mE178sR8kROyhNNwZDLFBoe//S49+lh63BZT4wD+B6J+0ZeIle8bkrA15u6be20srrR/hJ66s1EpELwvIP9fH3zpsixBqynZUYCBijJHER1z9aXzoDI7kWv/EwlMt1zJUzdyMwy9WbLNt/8jBpLzyrJGyACk3JHUeR+M1kjg/H9HThh18V2G3/ajh1MndO8uYn7FI8wdN8EtIA34KoH8/RM7g2PP1aXwB/OPoBJDVOIf+SfjHBWNcrdKnKvsGqqABQx/OvNwR9xjPcj9yilYRs8BNBW4wt9i9abMlxi4LL8A+I3EQ==
+ b=kiVl7DMpqY32qr0lfJrhXBzMmqOtvBzs3MFRDvmzxo0GNFKmCYThuwcDccgHXv+gH+zBsTQlgYXW9iAci2NfxpuUzGfqXB/ruu6rlj6Abb3qwFmWVCCCXsWTqD0NuyislJxLBgqbWTWOyGIuDwepZLRhDCPKf9ACrvkCCY02i8dy+HtSdWKBSIXY51xs41kMfZLebwynKCW6H3WfwkeJ0690spQh56jnaDJyafvxQhcUM2cOg95rmYXkak+kTO/UuA+XABO7rRgt0nw7oM38BERa6G7aBOYFhMxdiIcqmM7RvhCykJAJaXn7ooaaOPwn+7B2GW24sPVAFqfte4Amzw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qXMdStzlm/aXQj5mZTkoE/ITirNtlITIjwAIUKulQnA=;
- b=bSnuNoh0sqMnEtNb6/gM8yPf9OHgvLYNNlHowEFNvfGu/fadCa7lPDRiwX3tfTso79VT+XCIkGT3vKwAts8trn+GIXK0UzozmXlYVooQvPfsZmnsWZfz5CMP671hD/UqIAxFQ0jUlf3tQD8sl+SvH1S8M4nvbatXi0owH9OYeC9A05a99wOCNdESWpjfM2/mA20Vq6kaWovZDb1tnJcFeV561mESV32Xf14f31msxza6+BZ3a4B/OE3l+52b6TKI70jPxwsQB7R2wkV6g/gdMAC22xVshE2/uSglBwuG9r3KsblPaj7X0AqMH0ctSiQK9WENCn9r5gnDTKl/38eZPw==
+ bh=S9DUfKhleGRRZfddNLbOHDPxY+1CRTKwN4dexu8bP0s=;
+ b=QwoO0rVGh05GY1zWLXNwUVGeZeE77oirHYtiMpUPbO7HgoqVycrtpnp0RxA6tdBVpxTVjSExmOp2UxjKIVMkEpxzKm0U7XV+up7rPwOvzo0n8CBMyo8ysA8BVXauQ69rdnCSZhoDfFZPa7wAbLqOavUlK4L7qtW5NoWO/TRhsO2FSW9V8rF9U/D3DvZOTkNY1zew0vR8MH7EqiXnL9wjIBFUYWmTl9M55oC49CXttAKNOCLY5ATI/SSa+83Ux8sDtHwbpyxKc5wC2JeYKPQsWXI2BxA4JmrSfhnRXPUO4pwengx/me3acS3l20kbijoM9LomvIYGU/96WzOsR03F8A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=S9DUfKhleGRRZfddNLbOHDPxY+1CRTKwN4dexu8bP0s=;
+ b=Ff3DjWMnK0HbLgvaZ6yp9k7uLrEmEwhr/pGjBGV7tuTuuYv7/L+YCiAaxRKJ2LtlxOpyw8F8LE/BJZqJzu9ogeknNlv98Q2JdbA2fvCEHsG4kN2ZB2skhAbBIT8nrdHMl1L9sMZwT2H1kEf3nKBk2F585QvKnG54oZ3nwD8j4qmfaYjH50XsSI0fDZ4UvoW7iiDgE1TbewdTeS9u8IQke5TcL7D4573HmYcATbdoIHHYKxo89PyX2IAhmsGxxoWZHonZDRuDZJnTtlFUp8ly55LmW13XmOghe9pLbEtzrEuVUYLvXLq552rWG6wVpgexle7OxLFKjWI8B5eAeknf1g==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from PH3PPF67C992ECC.namprd11.prod.outlook.com
- (2603:10b6:518:1::d28) by PH3PPF3DE9570BE.namprd11.prod.outlook.com
- (2603:10b6:518:1::d18) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 14 Dec
- 2026 06:39:54 +0000
-Received: from PH3PPF67C992ECC.namprd11.prod.outlook.com
- ([fe80::a673:e02e:5d92:5ee9]) by PH3PPF67C992ECC.namprd11.prod.outlook.com
- ([fe80::a673:e02e:5d92:5ee9%8]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 06:39:54 +0000
-Message-ID: <a8c971fa-ec3b-40ea-8879-abe9c59592d5@intel.com>
-Date: Mon, 14 Dec 2026 12:09:47 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 6/6] drm/xe: Add a Kconfig default preempt timeout for
- compute engines
-To: <sashiko-reviews@lists.linux.dev>, <intel-xe@lists.freedesktop.org>
-References: <20261210120331.3741808-8-himal.prasad.ghimiray@intel.com>
- <20261210120331.3741808-14-himal.prasad.ghimiray@intel.com>
- <sashiko-outbox-261128@kernel.org>
-Content-Language: en-US
-From: Himal prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-In-Reply-To: <sashiko-outbox-261128@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0012.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:174::7) To PH3PPF67C992ECC.namprd11.prod.outlook.com
- (2603:10b6:518:1::d28)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14) by CH3PR12MB8331.namprd12.prod.outlook.com
+ (2603:10b6:610:12f::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Mon, 14 Dec
+ 2026 06:52:45 +0000
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.013; Mon, 14 Dec 2026
+ 06:52:45 +0000
+Date: Mon, 14 Dec 2026 17:52:39 +1100
+From: Alistair Popple <apopple@nvidia.com>
+To: Amit Prasad <amit@modal.com>
+Cc: sashiko-reviews@lists.linux.dev, nvdimm@lists.linux.dev
+Subject: Re: [PATCH v2 1/2] fsdax: check the mapped length for all
+ dax_iomap_direct_access() callers
+Message-ID: <ax-QkV11-bHXryqT@nvdebian.thelocal>
+References: <20261203022139.1022927-1-amit@modal.com>
+ <20261203022139.1022927-2-amit@modal.com>
+ <sashiko-outbox-247022@kernel.org>
+ <CAOZ=hg6csukHEbzx7y+OxJE0owuDf3eK=AAvKahjD1Yw7jE4Ww@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAOZ=hg6csukHEbzx7y+OxJE0owuDf3eK=AAvKahjD1Yw7jE4Ww@mail.gmail.com>
+X-ClientProxiedBy: SY5PR01CA0053.ausprd01.prod.outlook.com
+ (2603:10c6:10:1fc::8) To SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -135,229 +100,169 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH3PPF67C992ECC:EE_|PH3PPF3DE9570BE:EE_
-X-MS-Office365-Filtering-Correlation-Id: 177e06a1-a6e4-4932-86df-08df59ad0fbb
+X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|CH3PR12MB8331:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0d06435c-eb15-427f-be10-08df59aedbb9
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|23010399003|1800799024|366016|4143699003|5023799004|11063799006|6133799003|261021121427099003|261021123027099003|261009223027099003|261022075727099003|261022105027099003|22082099003|18002099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: PI1PiiGM+zXhtAxSBDdZ4s1s2iZhGMg9uk0CilWsgjApfTXuMi8whs4Uc29/z75DRq+4G7nQjY60v5m2Ovd1tJBJ/wHAXuyIJCerXmxeeXG0haSlTXZWhHjZl/jr0VCMcBabgIbnJG8Gt5i7n5pdEDicM9SECpW6AGaAy9HjKsznt1HCWTH8P/Wx6PMq3+6vuMlPo3PMiANDlcH45ZA8rHSzZ7S9inargUbs0a0ALzQdU/jDumU30OTCbKn3lBkfSHSGTQ1DUlmt0oEFFQ7Z8kjm3nW8vMdHlqGkRpGMdikTTrlStnlkhk75DBLjdNEQmwrVy0Xvk6secxwg7eakSLbj9y6R1WJuHhy2J4wBibdQ/pWT9jBic0vJhRf0JQ/KYulW9L40PX6bDxpoeGoBs4gFHi5VmKVmv2wyZVMGlcgPni6I0Rr3TpJvoSJ2y8SPY1yZYPrtTXM0Eid9ItDpKiR2VgP5/p12tsmxTpzoLbiKqUjwBF4x1jd17emB/iLS4v3e4h2o/HbkOsJwTh15pKWGjODMKx+722ixfRjJYOIpn2ECiZmdDmlYiSOVz/rngbZCnR6OQxCby1X5IpAS1nSy3EW0teGBq0q2VX/JS7gGOJnr9YRXoz8ppUwvnFRRHT1GIR2zzaGgzqRjsIq9du8eWPTiRThzKegjl/vapME=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH3PPF67C992ECC.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(4143699003)(5023799004)(11063799006)(6133799003)(261021121427099003)(261021123027099003)(261009223027099003)(261022075727099003)(261022105027099003)(22082099003)(18002099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|56012099006|4143699003|11063799006|6133799003|22082099003|18002099003|261022075727099003|261028144727099003|261102123227099003|261021121427099003|261026121527099003|261009223027099003|261022105027099003|261026140227099003|261022113327099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	HVmgeNAJIWA7O9aIf6pfWwDKFzjFXzG69pZbLNdUrMzWBdxxnDfKXkaXGv4YfXcTMSZ0m++t81k0qBBgWapFSs+FWZS66395zLTXO8woqTZphjyIoMqwIX8oDwftLatuUcZohaBG1mGTdDu991kxx6B6WWjKSUPVNK4Xzg9/3ZbrVOK37RYEF9l0zDdgZ6i6qNpPjMlztwAYXk4a/1QMu7fFuo+EQ4LPIwT5xzeRnoYyjNc604qpak3YIrA02fCmP3fClJ1hZrYVJR0m8i79jhQVBGuSBPnqPYBOcX5cMbe2QLneUZceiK1i984pqUxBiRbKH/hGHm2Zm4CuG5MIBX+Hkctq9tXCXJ7CFnC1g1q2uneL09DJIyqbUgSzArp7Lsyra4RxwErEOjw2VsowUv4mPKq+SVIjQ6RxyWko7Jdr6i/uUzbdzHqgBPXAFjqUlC0DigQKH4YzkOtjNROGaZJ2PwBWyeYywr6snJe3/mR5sL+r0h1GRcXGoI1ey5wauzD5XtuDw8YXrEcYV5DXTtLm9ZJjclrT0W1ZaiAtAscMrysXKshPXcTBShaecwiyAY72vGr2x5qPI5dXcu8/JiARrnqtb1ZdnxidL4mO8HjNKsO5ie8N6/HsqTd6aA6lIt6UU9v92UaG40cM34HtU5RD4Aqon4/VmByRFMYAi4Y=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(56012099006)(4143699003)(11063799006)(6133799003)(22082099003)(18002099003)(261022075727099003)(261028144727099003)(261102123227099003)(261021121427099003)(261026121527099003)(261009223027099003)(261022105027099003)(261026140227099003)(261022113327099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QTBvTkp1ZU13Z1l0aFlQY3lMNktnOEp4ZlN6NnRWREF6SW5IbDkyK3h6T1F2?=
- =?utf-8?B?UE8vTnJWWTBPR3NEdk8yVXNDb3E2VGNZYzQzeFJBSFdETmVKQlZPcWJBMEhr?=
- =?utf-8?B?Ly9vYmtweTB2WnU1VlJvbW5yaDBkZWZXaTh5eW0zUGJKd1YwaFVFeVQzNTkx?=
- =?utf-8?B?ZGRGaHFnbzRJVEY2UWVBV092NEpTVHZ3R2UzN1pqTElKakJHdG9WWWI4RUlj?=
- =?utf-8?B?WXRaalNQTEk5dkZQVkhlR2l1bjFFay9jbEpxcHhzT2R2NWhwSEtqTWV4Rjhv?=
- =?utf-8?B?S2ZsZWZIa25TT3czTWpEeDdibHlwQVRTdUtJSVgrSHNoS2F6Y0NBci9IVTZU?=
- =?utf-8?B?OFdjeTdQbWhzZ292UXlLNlBUNlE4aXZRS1gwT0haMEdXNHBGL0xHTDUvUHhR?=
- =?utf-8?B?Zm5tY21qZytkaEY1Rk0rWkFlaXNVeHhxWERDNEpaOEs3K3Vzd3R4WWIxZUk4?=
- =?utf-8?B?RGdCbjRIYnUvSlh2V0NUWUhOMnVuKzA0czZ6ZGVxdnlUcExITk4zU3Z1Z29P?=
- =?utf-8?B?MFg3Q1RGZEYxUlFVVHUyTTFQTHJpT2FML2pJa2V0RXUyTk9pdXh0eEgwOVB3?=
- =?utf-8?B?UWx6WmFwa2NZMFVtZlplRFQzb3JzTTk2bWRuaGJpbGRWL0tCMU9vdG8zU051?=
- =?utf-8?B?eWtuaEZGQm5GZjZpRjVsT1VuMHkyTXRLL2YwNnkyUmRyZ2xhWGJ1dUNSczRH?=
- =?utf-8?B?RSt1Yk02SGh0MGVGTnlENmc3MFdkMUZVa1FidUFJQS9jRmF2dnhaenh2QW91?=
- =?utf-8?B?RXNOS2Z5T1lLa1JBUkhFekZuODY4SzY1N053K3IrM0dNT0taUXMvYTh0LzR2?=
- =?utf-8?B?SEtValNWcnNXSk80c0FadE0rZ3Bid3RZeHc4TitxTjJsQldJNnduamp1MElW?=
- =?utf-8?B?am8xdXZySThrNGhTbENjNzNnZzhwUGw3QytLSjBoR2FzUHo1RGZjcjZ6REZv?=
- =?utf-8?B?QUFDYUtRVzExaVMvVDFGaEtEeVloNVNSL3I0WHlrT3dDMzVKcERkblc4c3Zv?=
- =?utf-8?B?TUk1NTF3NmFVanZtTCt0Y3lRYjNRdFFOeWdUSDliUTYyZ2svVmNybGJGZGsr?=
- =?utf-8?B?NytCdmE3UkE0K0g1WXVtUXF6V3ZmYnVGN2owUGJkc0s2SXBjYkxzODdQSGk4?=
- =?utf-8?B?MlNFak84cVlJSGl4NHI4YksvQ3RYenJjdGM4cWtvbTFKeWpkVXBVSUhFTWh1?=
- =?utf-8?B?RzNRUXRsR014MlFHWWEreTRLVGxJTWMxNEt1dWtpYzk2dHZNVGttME9KTFpW?=
- =?utf-8?B?T1VQRUM5cllQNUt5ZExzblJtSFRadWRsRWFtMWsxelVUVXovMVVITjBacFND?=
- =?utf-8?B?dmlFVzEvdkIxd0N5WmdHZWhlc1o2dHVjU1Bubk5xNFhrSzIyQW9OWkNOSGtv?=
- =?utf-8?B?Rm5xY3VXeUFyemp3bVAycUx0U2NNaVNHQitiK0U5cWt3NHA4MTkwWHJCQjM4?=
- =?utf-8?B?bXUrd0xTa3BNdU9UMC8rcWNCSU94aUMvbFNZbjFvWXFWcVlPRHYrMVJoNzhp?=
- =?utf-8?B?ZVpUQWVkcFJUZ2lZMWZKYS9yTXFLeGZuWnM3MkZ1NXVDWHhZY3IyQVo1NHNE?=
- =?utf-8?B?eW5pUE9YRDJqYm5LZTU0UldJRHY0UDNjd3BqWEYwZkZSN1cxSUJhellldFpD?=
- =?utf-8?B?a2ZLKzNtc0RVWUsyL0IvSUtCaVN2ZENQSklZSHM5RCtEY2NMR0FzRjZZSzh2?=
- =?utf-8?B?U1dzcVorUi9lTEh5c1JxbDFDeFR1cVlrQnJkRXdBcGtCL0tCQjkyUEg3NWxj?=
- =?utf-8?B?c01QSDJtcllMeTliaU16cmNqS0RGUENZcHR0R0x6UStzZXZFVXoyMEVoSXlZ?=
- =?utf-8?B?dGJ5WlpRRWRoOEVhZlBNdE12d1pkQ21DaUZNWWVRR0xjNnkvTjZDcVQwMEtp?=
- =?utf-8?B?cmNuRDR6UTMwNGVWM3J5eHBUK1FXdEdaTzZXZnhFRFpXbzllZW81QzBUTGpK?=
- =?utf-8?B?bDNKUTJLYWIySEtEQllIU3VOQlNLUi8vRVUzckpIOU50b3ZJd1BCUGNPTkd0?=
- =?utf-8?B?Qy91NThDYWZGdmlJdDQwNWlnSTNleWRobXFuazcxNnZCaC9aK25qTTl1ci9m?=
- =?utf-8?B?ZWZ0cGl5WFZpd0Y1cTdVL0c5bHYyc1FUM2VseWZLWUZXMHRCZnJSWmZkSkN4?=
- =?utf-8?B?dWJQTStqa2gydks3MUVhZm1sQ0xnUVBnN0M1K0UxeTR3RWJZTG9pbkFLVU1D?=
- =?utf-8?B?b0o1MWo4blh2SnNJOG9xWGlKeUpaaTlQcTRLMHlVbFhacDBJTURDWmRETTdv?=
- =?utf-8?B?K2xzN1Z0WDFOSWZIOER3d3VNczc0OW9SRjR0N1RFV1hmSUR4ZnY0V2FnQm00?=
- =?utf-8?B?OXZBeFdQTURaTTVSKzQxdzNna1MvM2J5S0trMmtBcWRqWWtqZi90WG1sMjJk?=
- =?utf-8?Q?+ARxNSc/32l7GHmI=3D?=
-X-Exchange-RoutingPolicyChecked: foY8pdb/uq0LBXrurs22KgMt1bMVnQ4C9LeG1C8cY2QWEzYZLQeu9z+W4LWaa/3LVY5Xxofys4f1RVz5rsoeSk3ODK0NCCSjoxv8gFfFAQYQck5/EfX6snUIBdCoviVaVf94kQXqZMgOxr8Hrrn9RZqChJ7SuVgfYzNLSneuyzQieL9QZc8l9pQ22cf6ZIWzph4WDdVvns8B1XvqlC6V5n9jY6+KlqWJIK1ktZNQb13m+MFooPoOM3cOiO0ZFEdmMIqn/j1Yra+UBxOaKGPjMcZcc3rmVoEGTO2gSnwZjADYcxrG9xZTRfM+xINM/ExPhjs+snPXDjerJ4FhYpYREA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 177e06a1-a6e4-4932-86df-08df59ad0fbb
-X-MS-Exchange-CrossTenant-AuthSource: PH3PPF67C992ECC.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NzRkV0Y1ZktGQ01QVmEzZE5lY2ExZ09yRFV4Nmc4VmRoRDc1VklTVEtPNHhT?=
+ =?utf-8?B?T0g5K1lpWEZXZ3lYU1B0T3lrZWoxUzAveG96dzBlQmFGQXVSYURDOFNhajA1?=
+ =?utf-8?B?dzJDV2ExYnF2N1YrSk9zMGdTckJlcjlwSXRoVHhsK052VGpJTEdhK1JzVzFu?=
+ =?utf-8?B?N1V0NWNhT3JrTVhNaHl5SC9Ta2hYcGwzMXZxbUt4eVFQQnJrTlBtSFllMit0?=
+ =?utf-8?B?TGFsaklIUzN1NDZnZjNFVUhGZU5MRW8zTFZ0ZlBTZWVFZnM0R0xvY0lYeWtY?=
+ =?utf-8?B?Rk5jdHVJSWt2Vnozckk2Vm5oeXZ6U2xuQi8yWk1jYXpzK3B4dW1ZcHBEV1NF?=
+ =?utf-8?B?VmU1RXdOai9xUmsyZlV3RE9mUklTdEZEUnpsNmRZMmFpbGVTWDdQbXR4V3ps?=
+ =?utf-8?B?aDE1dWZRdldaK0k2V3pZRW1ZN01ScXNid1VzRG1tZFUzVmU0TW45SzU2aVFZ?=
+ =?utf-8?B?V3RTVkZsRkdHeWZkVlNoVVhjdldScDNxOHRUdFgvaGJxY1VDRlpGUVNJV21h?=
+ =?utf-8?B?RktFUVdrL0hwckdpZUZRcmRsdVdvSWdQam9zMUs1T1FrUE92bDVjSGp5cXFK?=
+ =?utf-8?B?UzBzb3owOGZxZndiL29ESWR0cDkvdVFIKzYxZjYycHlCV0IxSER0Uk52QWdx?=
+ =?utf-8?B?Z3B3U3llL3BhaWV3c2hvanplVTY3S0tXSlRoTEZUZ0JZU05vZXZqUUh1eHQ0?=
+ =?utf-8?B?UGFkYi9MVGJvdEJnK05WT0FQRytnV2VUcDFLSUphbGpXR2ltR1dMdmdnMWJ0?=
+ =?utf-8?B?NW9RekhkUElneUZwakNLU0drb0dyT2Jlc1dCZzFoNkNyMHdNdy9SZXpvMkF3?=
+ =?utf-8?B?VWdlNFlLeC96QTZTTUptb1pra3piTktyZzFQYXFMVEM2bmIrT3hNb0NaRUpU?=
+ =?utf-8?B?S2hIY2lrQy9NNmo2MUpWRkJEU1paMjdYSE03cDlrTC9HamhGWUZzM2J4Z3BY?=
+ =?utf-8?B?R1lmcjN5dndNcXdsNEk1QWJQNG9WT2lLcFhvc3dqSnQwMXpucXVsT3c0WFNp?=
+ =?utf-8?B?aGkwMUZCcVlqSzVMNVJwYjRQUkV4TTlnVzc4QnB1VlAyTzJkcEVJbENWc3Jx?=
+ =?utf-8?B?aUFDRkZWS2FpeXV6K2ZLZU5KN1N4T1pMcFdDdHZHQVIxZ2N5VnFzelZzNWNL?=
+ =?utf-8?B?cUdjYWtSd0E0RkFVaUw2aDJ0UU9FeGVnNXlZSUJESkVMOExuYmRkbjdNblps?=
+ =?utf-8?B?T2ZSR2k1NnQ2eFdXMlBQQU95MnJySTM3SWpiNGRIS1BvRnVBc1lLRXB0YUpn?=
+ =?utf-8?B?djZHcDFGR3FkVjkyRFB4TCtXUm9hL0FHMW5PdS9lbExiR0tkK3ErekE2Zmtx?=
+ =?utf-8?B?NHMxNjg3VGQyQjlpakNPNFJpWHd3bDdmOElpS1hLbENsMzdERGNhTUp2YU53?=
+ =?utf-8?B?UmlabUs3cGl5S2liNHYycFoxTUNhVVo4RVMySHQzRmlGKzB6OVVyNmhlTG40?=
+ =?utf-8?B?aXhwQVRnYnp4alBlVUlsZGY5REZVd2d0Y0lNRFM5c01Wb0xxb3BwQk9MTjA4?=
+ =?utf-8?B?K2REZkQxUERhMXBuSkhQNFlLbDJoODBJVFRqNlVQSFZuSEQ4UFg2TEV2ajB6?=
+ =?utf-8?B?eFRWRGpCVEJlVnJ1LzYwRTVvNjR4ek1oWFBkSFNFQTI4QUFka1p0aVFBMjdp?=
+ =?utf-8?B?LzUvU09WT3dEMHlhMmE3K0U5bGhMVGZRcHFIQVJZUjl2dUFrNmk0RXFCWHJ2?=
+ =?utf-8?B?dlpHaHVnVndHSG00WFNURERSYU1QREkyc3NPMjdpOXZOOUE5TDdkOFU4U3hF?=
+ =?utf-8?B?WnoxMzYwN3lVbmdzamdSbXU0bEE5WStPRmtBbVQyVlpaMk5OTnNrejI4N2w0?=
+ =?utf-8?B?ekJDbW5kMG5kRjM3QXRQcDNqMUpWbmhWbk10WnpKR3c2enJoTFlYeEtwM0Ry?=
+ =?utf-8?B?eVZPN2lPcmxrMlBVMXVqcE9DUytjbkRjTzRiRkd3RjBOeTRVMzVzOG5OV1V5?=
+ =?utf-8?B?TjFHbEc0RkJOWnUybEs1UThBTTdpZ3dYMlVUcmxxU0s5MGJiZHRkUjJueUxx?=
+ =?utf-8?B?bm9lUVZub1RpSExXZ2JpOTYvQ0tEUks0V291dWxoRnJ4OXZEVnFJQmhQQlkr?=
+ =?utf-8?B?ZHBBYjg3aWhQaXkvR3F2ME96YkxKWU9keXVXc1FRbHFjZHFQQXJOWjh2b2RI?=
+ =?utf-8?B?SkxmWld0a3hKOGRFY0h5a1BqK0FsRXhuUkE3R3VjTk55QWYxeXJJY0txUTJY?=
+ =?utf-8?B?WTlXMXgydTBEUzJ4MmkxbTFZV0VjLzBWSGdINHcxWHNXOFJDS3NDWmhxcHVz?=
+ =?utf-8?B?VDduM0JoYnMycU03RnJWTUIvVCtncXpueDhuV0JCT04rZXp2Z0lRekZnZUJm?=
+ =?utf-8?B?V3FSTFlla2lyaElBMjJ6SWxoeEc4ZEc0T0tzUEM5TFRxUUwzOVhYZz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0d06435c-eb15-427f-be10-08df59aedbb9
+X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 06:39:53.9412
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 06:52:45.7831
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jtRMIwZ5quI/Sf6YLKfsgF4lVu6UuDeJRt1mBSyEjHreOjBQ4nkjXyK2nmJ8etybtfckqAnVqJRPSdaJhsGdYdTiDelVtKDXDTmELXBDvVg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3PPF3DE9570BE
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: OMrs+3syCFt7HdDIZpYLwIokfoeD+gHF2VcsXyc4HBTRwocfP6FBDgPnh1r7VZ4qQQ5sYcluM9iITOFLFhW3rw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8331
 
+On 2026-12-03 at 18:49 +1100, Amit Prasad <amit@modal.com> wrote...
+> On Wed, Dec 2, 2026 at 9:41 PM <sashiko-bot@kernel.org> wrote:
+> > [Severity: High]
+> > Can a PMD-sized copy-on-write fault with a short source map commit an
+> > uninitialized 2MB CoW extent into the inode data fork when
+> > dax_iomap_copy_around() fails?
+> >
+> > In dax_fault_iter(), dax_insert_entry() associates the newly allocated
+> > destination CoW PFN and installs it into mapping->i_pages before calling
+> > dax_iomap_copy_around().  When srcmap maps less than PMD_SIZE (such as
+> > across a device-mapper target boundary), dax_iomap_direct_access() now
+> > returns -EINVAL, causing dax_iomap_copy_around() to fail with -EIO and
+> > dax_fault_iter() to return VM_FAULT_SIGBUS without copying the source
+> > data:
+> >
+> > fs/dax.c:dax_fault_iter() {
+> >     ...
+> >         *entry = dax_insert_entry(xas, vmf, iter, *entry, pfn, entry_flags);
+> >
+> >         if (write && iomap->flags & IOMAP_F_SHARED) {
+> >                 err = dax_iomap_copy_around(pos, size, size, srcmap, kaddr);
+> >                 if (err)
+> >                         return dax_fault_return(err);
+> >         }
+> >     ...
+> > }
+> >
+> > Because dax_iomap_pmd_fault() advances the iomap iterator whenever the
+> > return value is not VM_FAULT_FALLBACK, it advances iter by PMD_SIZE on
+> > VM_FAULT_SIGBUS:
+> >
+> > fs/dax.c:dax_iomap_pmd_fault() {
+> >     ...
+> >                 ret = dax_fault_iter(vmf, &iter, pfnp, &xas, &entry, true);
+> >                 if (ret != VM_FAULT_FALLBACK)
+> >                         iter.status = iomap_iter_advance(&iter, PMD_SIZE);
+> >     ...
+> > }
+> >
+> > xfs_dax_write_iomap_end() then receives written == PMD_SIZE and calls
+> > xfs_reflink_end_cow() instead of xfs_reflink_cancel_cow_range(),
+> > remapping the uncopied CoW extent into the file and corrupting 2MB of
+> > file data (while on a failed PTE CoW fault, written is 0 so
+> > xfs_reflink_cancel_cow_range() frees the CoW block that dax_insert_entry()
+> > already installed into mapping->i_pages).
+> >
+> > The follow-up commit "fsdax: iterate over short dax_direct_access()
+> > ranges" updates dax_iomap_copy_around() to iterate over short srcmap
+> > mappings, but this commit is tagged for stable and leaves the fault error
+> > path in dax_fault_iter() and dax_iomap_pmd_fault() broken whenever
+> > dax_iomap_copy_around() fails.
+> >
+> 
+> I can reproduce, though the second patch I proposed resolves this.
+>
+> Alistair -- any opinion on cc-ing stable on that second patch? Alternatively,
 
+My thoughts on that were it was somewhat too large/complex for stable, and that
+returning the error is ok in the sense it is just making previously incorrect
+behaviour obvious and is still a better outcome than data corruption.
 
-On 10-12-2026 18:46, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] drm/xe: default 7.5s CCS preempt timeout inflates RCS TDR
->   hold-off
-> - [Low] drm/xe: docs omit 5000 ms floor for compute job_timeout_ms
-> - [Low] drm/xe: 32-bit signed overflow in hw_engine_init_early() timeout
->   calc
-> --
->
-> commit c792ce4c6c941ad2a1b90cfa46a5b925c968f99c
-> Author: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
->
-> drm/xe: Add a Kconfig default preempt timeout for compute engines
->
-> This commit adds CONFIG_DRM_XE_PREEMPT_TIMEOUT_CCS (defaulting to 7.5s)
-> and uses it as the initial preempt timeout for compute engines, and for
-> render engines on GTs without compute engines, along with a derived
-> default job timeout.
->
->> diff --git a/drivers/gpu/drm/xe/Kconfig.profile b/drivers/gpu/drm/xe/Kconfig.profile
->> index dd3985e502b8a..acb10f80c6081 100644
->> --- a/drivers/gpu/drm/xe/Kconfig.profile
->> +++ b/drivers/gpu/drm/xe/Kconfig.profile
-> [ ... ]
->
->> @@ -52,6 +53,25 @@ config DRM_XE_PREEMPT_TIMEOUT
->>  
->>  	  The range userspace may write via sysfs is bounded by
->>  	  DRM_XE_PREEMPT_TIMEOUT_MIN and DRM_XE_PREEMPT_TIMEOUT_MAX.
->> +config DRM_XE_PREEMPT_TIMEOUT_CCS
->> +	int "Default preempt timeout for compute engines (us, jiffy granularity)"
->> +	default 7500000 # microseconds
->> +	range DRM_XE_PREEMPT_TIMEOUT_MIN DRM_XE_PREEMPT_TIMEOUT_MAX
->> +	help
->> +	  Initial preemption timeout (in microseconds) for the compute engine
->> +	  class, and for the render engine class on GTs without compute
->> +	  engines, used instead of DRM_XE_PREEMPT_TIMEOUT.
->> +
->> +	  Compute contexts using thread-group preemption can only be
->> +	  preempted once the dispatched thread groups complete, so a short
->> +	  timeout resets well behaved compute work under concurrency.
->> +
->> +	  The default job timeout of these engine classes is this value plus
->> +	  1s, capped at DRM_XE_JOB_TIMEOUT_MAX.
-> [Severity: Low]
-> Does this help text (and the commit message) omit the 5000 ms floor
-> enforced in hw_engine_init_early()?  When DRM_XE_PREEMPT_TIMEOUT_CCS is
-> set to 4000000 us or less, the initial job_timeout_ms stays at 5000 ms
-> rather than the preempt timeout plus 1s.
->
-> [ ... ]
->
->> diff --git a/drivers/gpu/drm/xe/xe_hw_engine.c b/drivers/gpu/drm/xe/xe_hw_engine.c
->> index 7f304b9fe0e1c..4ac844e9658f1 100644
->> --- a/drivers/gpu/drm/xe/xe_hw_engine.c
->> +++ b/drivers/gpu/drm/xe/xe_hw_engine.c
-> [ ... ]
->
->> @@ -545,14 +546,26 @@ static void hw_engine_init_early(struct xe_gt *gt, struct xe_hw_engine *hwe,
->>  	hwe->engine_id = id;
->>  
->>  	hwe->eclass = &gt->eclass[hwe->class];
->> +	/* Without CCS, compute workloads run on RCS */
->> +	compute = hwe->class == XE_ENGINE_CLASS_COMPUTE ||
->> +		  (hwe->class == XE_ENGINE_CLASS_RENDER && !CCS_INSTANCES(gt));
->>  	if (!hwe->eclass->sched_props.job_timeout_ms) {
->> -		hwe->eclass->sched_props.job_timeout_ms = 5 * 1000;
->> +		/* A compute job may wait out another context's preempt timeout before running */
->> +		hwe->eclass->sched_props.job_timeout_ms =
->> +			compute ?
->> +			min_t(u32, XE_HW_ENGINE_JOB_TIMEOUT_MAX,
->> +			      max_t(u32, 5 * 1000,
->> +				    DIV_ROUND_UP(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS, USEC_PER_MSEC) +
->> +				    XE_PREEMPT_TIMEOUT_MARGIN_MS)) :
->> +			5 * 1000;
-> [Severity: Low]
-> Can DIV_ROUND_UP(XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS, USEC_PER_MSEC)
-> overflow signed 32-bit long on 32-bit builds?
+> I suppose we could add a check like this in dax_fault_iter(): 
+> +       /* Fall back if the source does not map a whole PMD. */
+> +       if (pmd && write && iomap->flags & IOMAP_F_SHARED &&
+> +           dax_iomap_direct_access(srcmap, pos, size, NULL, NULL))
+> +               return VM_FAULT_FALLBACK;
+> 
+> i.e. if dax_iomap_direct_access() returns -EINVAL because of a partial PMD,
+> then ask the caller to try again falling back to PTEs.
 
+This still leaves a few cases unhandled. Specifically if the subsequent
+dax_iomap_copy_around() returns a failure for some reason it leads to the
+same problem sashiko reported as dax_fault_iter() returns something other than
+VM_FAULT_FALLBACK.
 
-Only with a Kconfig value close to INT_MAX, but it costs nothing to
-avoid. Will switch to DIV_ROUND_UP_ULL() in the next revision.
+Admitedly that is also a pre-existing problem, but as you can reproduce would
+you mind testing the below fix instead which should be more suitable for stable.
 
->
-> USEC_PER_MSEC is 1000L and DRM_XE_PREEMPT_TIMEOUT_MAX has no upper range
-> bound in Kconfig.profile.  If DRM_XE_PREEMPT_TIMEOUT_CCS is configured
-> within 998 of INT_MAX, adding 1000L - 1 overflows at compile time,
-> breaking CONFIG_WERROR builds or wrapping to a negative value that
-> saturates job_timeout_ms to XE_HW_ENGINE_JOB_TIMEOUT_MAX.  Using
-> DIV_ROUND_UP_ULL() avoids the overflow.
->
->>  		hwe->eclass->sched_props.job_timeout_min = XE_HW_ENGINE_JOB_TIMEOUT_MIN;
->>  		hwe->eclass->sched_props.job_timeout_max = XE_HW_ENGINE_JOB_TIMEOUT_MAX;
->>  		hwe->eclass->sched_props.timeslice_us = 1 * 1000;
->>  		hwe->eclass->sched_props.timeslice_min = XE_HW_ENGINE_TIMESLICE_MIN;
->>  		hwe->eclass->sched_props.timeslice_max = XE_HW_ENGINE_TIMESLICE_MAX;
->> -		hwe->eclass->sched_props.preempt_timeout_us = XE_HW_ENGINE_PREEMPT_TIMEOUT;
->> +		hwe->eclass->sched_props.preempt_timeout_us =
->> +			compute ? XE_HW_ENGINE_PREEMPT_TIMEOUT_CCS :
->> +			XE_HW_ENGINE_PREEMPT_TIMEOUT;
-> [Severity: Medium]
-> Does raising the default CCS preempt_timeout_us to 7.5s inflate RCS TDR
-> recovery latency on GTs with CCS engines, even when no compute workload
-> is running?
->
-> job_held_off_by_preemption() unconditionally pulls the CCS preempt
-> timeout into RCS TDR checks:
->
-> drivers/gpu/drm/xe/xe_guc_submit.c:job_held_off_by_preemption() {
->     ...
-> 	if (q->class == XE_ENGINE_CLASS_RENDER ||
-> 	    q->class == XE_ENGINE_CLASS_COMPUTE) {
-> 		struct xe_hw_engine_class_intf *eclass = q->gt->eclass;
->
-> 		preempt_timeout_us =
-> 			max3(preempt_timeout_us,
-> 			     READ_ONCE(eclass[XE_ENGINE_CLASS_RENDER].sched_props.preempt_timeout_us),
-> 			     READ_ONCE(eclass[XE_ENGINE_CLASS_COMPUTE].sched_props.preempt_timeout_us));
-> 	}
->     ...
-> 	return ktime_us_delta(now, job->held_off_since) <= preempt_timeout_us;
-> }
->
-> With RCS job_timeout_ms still at 5.0s, an unstarted RCS job hits TDR at
-> 5.0s, takes XE_FORCEWAKE_ALL and captures a manual engine snapshot in
-> guc_exec_queue_timedout_job(), then sees 5.0s <= 7.5s and rearms for
-> another 5.0s, doubling GT reset latency from 5.0s to 10.0s.
->
-> On SR-IOV VFs, a hung RCS shader that does not context-switch keeps its
-> LRC ctx_timestamp stuck, so check_timeout() clears job->held_off_since
-> at 5.0s and then credits only 5.0s against the 7.5s threshold at 10.0s,
-> rearming a third time and delaying recovery from 10.0s to 15.0s.
+Thanks!
 
-It does, and it is a conscious tradeoff.
+---
 
-GuC may serialize RCS and CCS, so a not started RCS job can sit
-behind a CCS context for up to the CCS preempt timeout. If the RCS
-TDR did not account for that, a job that is only waiting would be
-reported as hung and trigger a GT reset, which is the false positive
-this series fixes.
+diff --git a/fs/dax.c b/fs/dax.c
+--- a/fs/dax.c
++++ b/fs/dax.c
+@@ -1866,13 +1866,14 @@ static vm_fault_t dax_fault_iter(struct vm_fault *vmf,
+        err = dax_iomap_direct_access(iomap, pos, size, &kaddr, &pfn);
+        if (err)
+                return pmd ? VM_FAULT_FALLBACK : dax_fault_return(err);
 
-You are right that if no CCS context is active, a not started RCS job
-at 5s is a genuine hang and the hold-off only delays recovery. The
-driver cannot reliably tell the two apart at TDR time. Checking
-whether a CCS queue is currently busy races with a CCS context that
-held off the RCS job for most of the window and completed just before
-the TDR fired; the RCS job is then not yet scheduled and would be
-reset spuriously. Tracking per-GT CCS activity over the job's wait
-window would close that, but adds bookkeeping to the submit and
-completion paths only to shorten recovery of an already hung job.
+-       *entry = dax_insert_entry(xas, vmf, iter, *entry, pfn, entry_flags);
+-
+        if (write && iomap->flags & IOMAP_F_SHARED) {
+                err = dax_iomap_copy_around(pos, size, size, srcmap, kaddr);
+                if (err)
+-                       return dax_fault_return(err);
++                       return pmd ? VM_FAULT_FALLBACK :
++                                    dax_fault_return(err);
+        }
 
-The extra latency is bounded, because the DRM scheduler always rearms
-with sched->timeout
-
-Admins who prefer faster recovery over compute preemption latency can
-lower the CCS preempt_timeout_us via sysfs, which shrinks the
-hold-off accordingly. Making the hold-off depend on actual CCS
-activity, and checking the timeout before the forcewake and capture
-in the TDR, can be done as follow-ups.
-
->
-
++       *entry = dax_insert_entry(xas, vmf, iter, *entry, pfn, entry_flags);
++
+        folio = dax_to_folio(*entry);
