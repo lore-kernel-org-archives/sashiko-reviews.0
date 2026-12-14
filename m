@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271934;
-	b=nzaESNPY7ZgxMJrAshjuUuEa9sFz51xl76jCpmN13/HXbWOJu3f/7ylVpNkunarrM/C7
-	 xKbzwwL3+QQP6edAOdsuYbOEuorisYCBx98IC1Z6XEQsrO71wCUuFUT7wQ5iUOGRpBRCq
-	 LTDEgCWRhmD0CzLIwgLoRALP4s2PpjD+QcNgVSr2xTbyKbUt3GAhnc4zv2LIaqDPR+4ic
-	 QoqoGco4RNQZJXIM+6lcGHlOS7x2Y6iRxpODZygixegNXHgd2H8Jzon1oRCcwP53+qU49
-	 YDwX4TWHIFiMuY7kE86mLUPZ0o1MWRcT2NvGaCCG0qSkT97gvgGCNdu/Beb+4rCXR2g==
+	t=1797272046;
+	b=zDAZRNJ2RE2o4TBQoLhQ5jvLusUbG5iTYfZoDLMOofH7kZdTwYxKFWr0NsV94kt6xctF
+	 I7HmwwoARIIst9vz31zf7P+pkoyFptWApk8TcGdASSrCPy8cPEpqrC1qyz+U0ZzV7cd1P
+	 nleg9K+X2mxh1grMHUoY4WbDWU8EJRo3oSUM6YcW2n1awPHVe0sy5YxpchN/kM+N4wuQg
+	 +4iVPkJO4ity8dz4Nx0R4dwLpzpkDRWnbH1Do1/UFo/JT84AgMwqMxg5aoNysw3jBlEFN
+	 JU3OTm6OSPwDO+PDImZiq3bPR8+AoS4eJRuw51/51KMTkuhA/dwv8w5fd+Q8ZRsYIsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272046;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,57 +15,57 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=KJ8kNfh9y55V1NUmiJZqx8fZUOB57kR7f33h2V76dyY=;
-	b=K91DEMa7ZFXeiVuC+Og14yGIqKx4YbISIAbYixfRczAYRBP9YEqEXn3sX63TmFkOtGy5
-	 A/K/GgNqV+vr+dXaoeGWhY6yodYFeG2Vfj6DZctu73OoneY4o7nv7+ELCRggonlK8jVZG
-	 qq+BKkTSiF0gF8jM5C9rb1NHIaYd2sGh5ur/IxEGmoW4XizONI/hgiLZ1S1U5/SlaLEM/
-	 CIos4MFK/ucO/RXU2AjT5w6IyD66fQrcgaGjmKRnhYIRQKy5ts3oGHtfGD60WOreQs/OM
-	 HirIXwyDoFaYuYOUa4xAtCNyOxp+O0J2Qj+w5zumdI9h9Zq8ydsqS3WVsYWDJgEFyqw==
+	bh=BR1tcEcg0JrykwQXgX7yAtTlh//iFL86nWKTJPFD6A8=;
+	b=Md0LoVfGq6OjCo/lt/JR+mDmxcJGQVXxWdc8qOcmvsX9MQg0feJIyqKyW8tW2Pfm3ktf
+	 sKKpGCL5TyfzX6XoWswQ4kx8vQKppTK1otCKN3bV+/fSTczyUu+CFnmRP9Nqp5Eil9/xx
+	 Tu9wzCMi5oK0dR1DANRQwp7YPsgSp5pynTSo89He/FZfXLtcpfuVXmAYM255tYUrp/z6H
+	 fHTtemjVzatxRr+19D6XgqtMoUczVjS9t05Ij4J9v5BfxyRT/7VTu4k8OJLza+ey7DE8h
+	 g6JjDdIyLjjQC0g5MbONMckwd34qL/xo0W805uezNydGqgZ5oYp01KLSDJepTQEX1Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=uVtVX5R8;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FTuAawBu;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57B42606A338
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 18:12:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57B42606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EABA4606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 18:14:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EABA4606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=uVtVX5R8
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=FTuAawBu
 Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
 	by cmsmtp with ESMTPS
-	id d5o2xl4HlV16IdAWzxgU9o; Mon, 14 Dec 2026 18:12:13 +0000
+	id dALHxmxt64vCDdAYnx1ugj; Mon, 14 Dec 2026 18:14:05 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id dAWyxsTxkI1BWdAWyxM3w2; Mon, 14 Dec 2026 18:12:13 +0000
-X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b20317d
+	id dAYmxsWmzI1BWdAYmxM6VI; Mon, 14 Dec 2026 18:14:04 +0000
+X-Authority-Analysis: v=2.4 cv=a8Yw9VSF c=1 sm=1 tr=0 ts=6b2031ec
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=BbyR_qLwAIE10cYx0eIA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=9vAAiP6mDO7mXrMIJ18A:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=KJ8kNfh9y55V1NUmiJZqx8fZUOB57kR7f33h2V76dyY=; b=uVtVX5R8EQDr
-	724C9OCsjyj1/h/556nz3HlHpgzaBpuvzXTszNqUR0uR//FuCXAv688ij7kdpvVEbVk0qsQxfKGo7
-	bT0AkTxZJt352flgHToQFgy3DkqyAKQ7cSab9h8ENQ2koiHfnOscc43kbOw5rTPlW4I4P2PVWoVUB
-	yiVYc/ImO2/7Jyj4tst62EOnGstwO1rhNhMatauZosS+D/JppI803iLjS5w3RbfrH2as2ZozPShj3
-	L64wPqbfAeN52wDVomxTVrp6ZxJ++ogzlfbnaoJ1lWFxsEeS2/hzG8X4aXvl7d14zfeeS0Xhc/W5z
-	v0qhYM4ee5zwtZkmKx1CFw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:59018)
+	List-Archive; bh=BR1tcEcg0JrykwQXgX7yAtTlh//iFL86nWKTJPFD6A8=; b=FTuAawBuh4qb
+	UVHRHrv8DKEDdQwrfg1Va9kWKPAk/s/NefZUeulorAaihFcLldq2SVdJ+At3egdFKXOZDvLUxlUZ7
+	ElJlhHeCAw0IlwsGhuNjL7wYwPeOf8nnxnlLh8e9MLhNVd/fGbfdIYb8oFwCIWSrriIA52Gp4pKZQ
+	iMzCVu4Yqjx8OVT4huX9x2MLBKlCNzNC4R0yW2OAdWQAyjMtNv3HaIUGZZ9jkrvWf/78JdaC0e3x1
+	pMSyfAAfpybhRbe2meJuq9ZGsl3VYzHvIC5jQIsj/pyJVnVu1VFtHWfEuRf5E8JWYTFKGwDEUk7du
+	VhJTXcSqORjd+i8WRVJScA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:57262)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xdAWy-000000036y2-1zHo;
-	Mon, 14 Dec 2026 23:42:12 +0530
-Message-ID: <4c6ca573-eb15-4563-9947-560f9b872548@roeck-us.net>
-Date: Mon, 14 Dec 2026 10:12:11 -0800
+	id 1xdAYl-0000000386d-40mb;
+	Mon, 14 Dec 2026 23:44:03 +0530
+Message-ID: <b28c77bd-973f-4f9e-9c16-0e84e3836c15@roeck-us.net>
+Date: Mon, 14 Dec 2026 10:14:03 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,11 +76,12 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] LM5066Hx hotswap controller support
-To: sashiko-reviews@lists.linux.dev, "Julien Panis (TI)" <jpanis@baylibre.com>
+Subject: Re: [PATCH v3 0/4] Add Raspberry Pi RP1 ADC support
+To: sashiko-reviews@lists.linux.dev,
+ Cheng-Yang Chou <cheng-yang.chou@linux.dev>
 Cc: linux-hwmon@vger.kernel.org
-References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
- <sashiko-outbox-268783@kernel.org>
+References: <20261214165301.24998-1-cheng-yang.chou@linux.dev>
+ <sashiko-outbox-269111@kernel.org>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -126,7 +127,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-268783@kernel.org>
+In-Reply-To: <sashiko-outbox-269111@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -137,40 +138,32 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xdAWy-000000036y2-1zHo
+X-Exim-ID: 1xdAYl-0000000386d-40mb
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:59018
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:57262
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 10
+X-Email-Count: 13
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfLYLK0A0SaBubmSy0WVZlJU4S0ALvqLLF7Rj58rAGfHBT4aP4rSaYXWuHU/fWe6vG0jA6rlrmbHMW3JQ6xt/9CFhukbMawRYnvTCEG06egS12hrN2sJB
- TwRtfdeogXDODM7yrKVpUt9jCB3drKQldZFeXk5hHcofmWe1wMaVMPI27A1WHBHwbdXlU47gRBRPZucvwsld57FE5PbfFRV4obXxCSnnt3HdwAl3CbENKS5s
+X-CMAE-Envelope: MS4xfMPDP5elhj1N6jueo+34f7IzKae6bOXCVeq6IPmfGQViS48w5bmYtwW18BYQ2iYtv+PhKJ8lXDes26jPqywVKdoYtjcurY5t6Om+TDYTtzCkUwwsQPF/
+ 2zWZZu5MDorVNqVZlsK9jmKLS8qjn4lDrCQddnKxKIp7dsaeXi2IRzL8Ir/WSSqwz23KuQ5oWv3+tIuh3bRsyRsuDmNvTatFzPCDnKqKMhp6jsDtY7pcHyaV
 
-On 12/14/26 06:54, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 10-patch series:
+On 12/14/26 09:07, sashiko-bot@kernel.org wrote:
+> Sashiko has finished reviewing this 4-patch series:
 > 
-> - Patches 1, 4, 6, and 8: no issues found.
-> - Patch 2 ("hwmon: (pmbus/lm25066) Do not scale telemetry with a..."): 2
->    potential issues (2 Low)
-> - Patch 3 ("hwmon: (pmbus/lm25066) Fix VAUX to VIN telemetry con..."): 1
->    potential issue (1 Medium)
-> - Patch 5 ("dt-bindings: hwmon: ti,lm25066: Add LM5066H1 and LM5..."): 1
->    potential issue (1 Low)
-> - Patch 7 ("hwmon: (pmbus/lm25066) Add support for LM5066H1 and..."): 5
->    potential issues (3 Medium, 2 Low)
-> - Patch 9 ("hwmon: (pmbus/lm25066) Export LM5066Hx config and ac..."): 2
->    potential issues (2 Medium)
-> - Patch 10 ("docs: hwmon: lm25066: Document the LM5066H1 and LM50..."):
->    1 potential issue (1 Low)
+> - Patches 3 and 4: no issues found.
+> - Patch 1 ("dt-bindings: hwmon: Add Raspberry Pi RP1 ADC"): 1 potential
+>    issue (1 Low)
+> - Patch 2 ("hwmon: Add Raspberry Pi RP1 ADC driver"): 1 potential issue
+>    (1 Low)
 > 
-> Detailed reviews have been sent as separate replies to patches 2, 3, 5,
-> 7, 9, and 10.
+> Detailed reviews have been sent as separate replies to patches 1 and 2.
 > 
-Please address those issues.
+Both issues seem real to me. For the driver concern, if the current
+divisor is correct, please add a comment into te code explaining it.
 
 Thanks,
 Guenter
