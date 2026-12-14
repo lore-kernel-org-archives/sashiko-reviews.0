@@ -1,111 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.88
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797243392;
-	b=jM/RO0lhxdMr1/BiLxPdr40cGZbReJXx62ZdVvWWBH4qL6TSzZat9aEMUcSwqEoUw+sj
-	 HMlaopSHxGXruDQjYgjXPleaT0JyJhS1cWVirpm66pGhQBTNo5YDR2nY43NfJbtBodyJ/
-	 nR/7MLGYecQLzwmZz43kdrZ9WYnk7YJnm1YLlwwJUcF/CYmFZs4stzbMt0WGQH2vPtRtV
-	 agcgu3lcNBMZO1WrHAbE7vten08re+srD5w9Q2aBDMf0hgWjN5IKQt59YtjWu0YddqfZs
-	 IOZGLhalDAZuThWpUf8PxHX77W6ro39DofvCYqcOdUguAQ8UmRqrt8AEWHSRu831zbQ==
+	t=1797243753;
+	b=3uQTQDJY91Jf/xrMs7ZBP9dbIVE/WuntstdtUpXHVTGDQzEPNUtGErM7GeGiXlGVg/66
+	 sIpEV0tWEULEvO1sIW3EI0VcWnZCXXWziGZP965l/EiTJEMt9HakMRipFxa+aFDwH6lzS
+	 KCtI6PAWME3SFaAqNUDi07SKDt76+kIG5N8zirpbrqJRT1obGeVMWr4xakGHd1J1jdqnO
+	 /veODctBOZxr2CgquFEvoMKyxWU6egzJr8ja0gTjrlLUTuLd/GzgC7XvtlpMAn9ExiDld
+	 wY5ZAsT4VtBqfeV+xYrEt/gWcD1ljkYdvMQ9pyj/JfEEI1HA/F8ZPp9Rzpwtg5oAGLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797243392;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=EkywlCuKJI8jtEa3ZccbUVwoO1e1zFzHLuwLXQFsJ8E=;
-	b=GZ3J7FNoNmRR2kTOx8/W9l+bm6CYNvQEBCOwq1leunJ0Z8z4QxxVzwJ6ODdgajYrWSKQ
-	 jkkUMSL6ZCicJ0I4mpemqrRXZTVxdaHiD/gBig0mRDO64tPY7Dpn+V0/yfAs7bPSw9Ybq
-	 JADWE3cgTzV0mBOtFv/LokEN2Vm7aOQWxmw8Tbny1nQvmh2wbl6fpDAc2CFKBddd3cQLu
-	 Hojd44FnI8JlwHQOnO5rQ+jeZh8P3XQVTBNRNQkWY0Mdph5vrnsy7J0imT0fTweUCCDZQ
-	 0HoFxlhVcSk0k1YEnFW3bg+bo9pa98piUHq9SQObfIgG1ZyFOS9i9DvwG+pGBpIhIUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797243753;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=7QYQjlhzxyBtJgD0qeQJidhSElsAq305RVIyVcUdmgo=;
+	b=niLC4T0xs1cZ9BM7T5cK4XxGG+ssaJR8BT5z6AUdu88GdM2NGePqUeHn4lDIYfh8auDQ
+	 yMuel7CfSujwut0FEzxEL0IvtBdS2VJvsp5ZkihWmd7x65jy4zad0L+78YlpKZTpvKb6s
+	 KS94Lzi7DK1heUWkBIl+4wGRw2zHT/6pidxV6osDCe3GcRrpNlCs+Jb7x0gKQ/98BXTus
+	 HiWNuo1ASHVrKxa1JiIUQJeL4EkoO8O4C3eeDu2yJELLKMzJyKlRpMBBTu1aN4zgY1DiH
+	 aAMhViU+/l9MVttwnEAlY9XZa60GySJuyoG/RqJJHgG/bjVBONQh5Uuuj7Xe6V0Fa6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="P/PeQIW6";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=P7IilwjM;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DZVCRIV3;
+	arc=none smtp.remote-ip=91.218.175.88
+Received: from mta0.migadu.com (out-88.mta0.migadu.com [91.218.175.88])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED0C606A32E
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 10:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ED0C606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D6A4606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 10:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D6A4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=P/PeQIW6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=P7IilwjM
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7V29s681389
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 10:16:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	EkywlCuKJI8jtEa3ZccbUVwoO1e1zFzHLuwLXQFsJ8E=; b=P/PeQIW6awRgY8wO
-	l7mKaloT9zEGEesBZURxQRh9S+CAWGuX75AwkUODtlgADanGOesti4Gd/PFGUnOq
-	KS+q7jUKcECUcb/6bHxNCNM/kl8NY4N/UgQvtwNQRsXLlKG3lEC81MLsyY0gGgWW
-	pziH2OzMpJ0BOvkdcX5dfj1ygZPlT4Sld8qwnlckF0wQAtb/ZjYG7k6cfWchtXEL
-	oWj4H1HLJM0z0YH4JU+RgzimiGC54Ut+w8HA4qqEMJuARY7pK0XIMWWRlHhjsawh
-	Aq+C1qg2ccu+rHqqN2ll4ZZacuzl5+pGvTzAiaDlBm64ko5yJBcPRk90i+/KTo6x
-	Bg0Qdg==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyhkwfs3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 10:16:30 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f17b9759d2so18656375ad.3
-        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 02:16:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797243389; x=1797848189; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EkywlCuKJI8jtEa3ZccbUVwoO1e1zFzHLuwLXQFsJ8E=;
-        b=P7IilwjMNl2+Sz8TSUGkC+4e4OUaMSjhS8RqMhrp/sMobq5ZB95nwLiP/3d/alzqXg
-         rdX/uGQOIyUHcjnGfy3WwWkz5JJQjTsIHB+51icZeSA3Ed1NYlZTPAkMVbrzygNnKf1E
-         /QEO8eyyAqsXx3XZTbQZTwP99Z9iKH8n4yVijEl3J629dNVGyqTHEcSXwoOajt8JN373
-         cD2dlgQn8s+jxmpfg963NYBr+L5COXrMSftdFvDIzpytSc8hVUG03ZoLjwOAmcTFEmkx
-         R2cQQBBe1nC4cEDN+vA14KjZrus2yH+SUMupAAK9FMC3Wc8zlEMATH/6xSLvy1XJfQz2
-         ngWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797243389; x=1797848189;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EkywlCuKJI8jtEa3ZccbUVwoO1e1zFzHLuwLXQFsJ8E=;
-        b=x0Dl+hpX2P/Vo3pWzfZfG3yX8t/LLSO61pIIiLZT/F/4pYFLHcNdRkajXPL2+pVFkV
-         K0WQQh2X2CvfSKKSRauMuqep7QvgZPE7phX+lbPYlbLdCNMMH062Kr/1e7wnqHza1hS9
-         hLNvygoV9uh/VylmzwwlpH6DhnUuOuJGLW+lXM56/F+27py1Jo9U2d6oGOmiLHSq7qJI
-         olfsuzltWqufyEFRE+VRWhTLp3daNwssljC3tQoN8rPGHMVT0HnMLan4D2OQTIYTlxI8
-         jjJHGiWuDXbu9vUAPGGkRKi5URcRcfjT3QpJljFbDTsiA+rTvW8U+OL+mxtU8oIrUHRz
-         b/6Q==
-X-Gm-Message-State: AB4q+uGafnE+hvXLp5LqTGk0tilc6l9Zb90kNH0samqTyoZq6DXx2dKT
-	SbyqzaJspKKLhIW5liLkaa5qpAfS0vniuaYY0YsFwQ2DEBpz7fI01OsJ17AYLLVkLRzgaWeHPWc
-	wvVRtHME3h647czKjcDUkqNIJi68AdBRIzAiDjeEeRYbNzWHEEFbxwIYCLFt6PwcO5IO+NKjqRb
-	uLja8=
-X-Gm-Gg: AZFdTZcBQRpk0hCTjHIkaeUtZiXTZ/AjsboLXQZF3EQsU3Gf5d417NWQYGN7L+0mwOY
-	f1VJH2TTgQBn9EzJOGQH7EkeQ/KdaZZ0PnWdBoPWMeDmKq7P5yIsrUwBjZoi8/bd/jJGJsbCLlN
-	EnKcmiM5hlfsNtGMgpFMAFOGSYTFgFsxCqpi45Gj4nqMrYwtK0jvZYAMZCEnrc6nWJrJAUYXzyw
-	uxP85FFpr8/Uij6ZqFRiuvcdTnyLCIEmKUMqaifhzFzWaJ2hAIuQoZGKPUbl465p2D9pnveoBP7
-	RoNJwmg/+umYmTJ1r4WumBnSTC5bRJNxpfdBr5TVr7tWVvZjhGOvX5a47zt7R+Yb0JQ0wV6HDTa
-	LoRlU35VAkEgdYH48TwzpEBsRr48yUT/nPhixFYgdEnj2uW++TWQJcMsy+0W/439NzZas4Hf7YV
-	rZbMplAg==
-X-Received: by 2002:a17:902:cf42:b0:2f0:a113:4e46 with SMTP id d9443c01a7336-2f49f57793dmr49572045ad.48.1797243389469;
-        Mon, 14 Dec 2026 02:16:29 -0800 (PST)
-X-Received: by 2002:a17:902:cf42:b0:2f0:a113:4e46 with SMTP id d9443c01a7336-2f49f57793dmr49571795ad.48.1797243388863;
-        Mon, 14 Dec 2026 02:16:28 -0800 (PST)
-Received: from [10.218.31.237] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b717dcsm39326295ad.48.2026.12.14.02.16.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 02:16:28 -0800 (PST)
-Message-ID: <fff81e44-0296-421e-9911-3f98715db9a0@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 15:46:25 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DZVCRIV3
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=ew5h5FvSojB9GHtxlTQ1LFRjxSY58s2g1t4A+iyvqI4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797243750; v=1; x=1797848550;
+ b=DZVCRIV3gxrKp9eq4Lu/wuq55gHVWQGwEZCZgJ50KPiEZ1S+pBmURjpAOSlrCskqIx0mi8r5
+ MWoyTEGjdA0Aal1a70q64RdqORNOhYufGlvq164rfUBt5bZFyqMcfBX+Vt3v9HAxT+V6K8vwBaL
+ XSPLxqLgzRwEBHR/2xsCVkKA=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 8ac2aef65867bb39;
+	Mon, 14 Dec 2026 10:22:29 +0000
+X-Mizu-Trace-ID: 8ac2aef65867bb39
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso10484e87.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 02:22:29 -0800 (PST)
+X-Gm-Message-State: AB4q+uEU8DtD053HnY4ta6xxNEbRvlBkTXmzz8LRgjuUEP3k0AkIp4wp
+	ywbj4m/5AE9D7h1TCoJU43H4PLI1elEEDPMfnuARmPgv5lQG3o199VEv6gbB4uh0KrIRAeniWvv
+	qxYFqeyqYcVjxIW8Knxt5yz9WxWmeNT5NZFZkze/d
+X-Received: by 2002:a05:6512:3d8f:b0:5c3:8538:f97 with SMTP id
+ 2adb3069b0e04-5c5132e33b6mr144713e87.17.1797243748729; Mon, 14 Dec 2026
+ 02:22:28 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -115,159 +65,42 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 3/3] net: wwan: qcom_bam_dmux: enable QMAP if
- supported by the modem
+References: <20261214093625.3652669-1-fuad.tabba@linux.dev>
+ <20261214093625.3652669-16-fuad.tabba@linux.dev> <sashiko-outbox-268235@kernel.org>
+In-Reply-To: <sashiko-outbox-268235@kernel.org>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Mon, 14 Dec 2026 10:21:52 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTyM_YMRJ2wzxibV55UktBpdGjbj=7aoCDc01axdaUkJRw@mail.gmail.com>
+X-Gm-Features: Aa3M54oAdyV5gAchi8ZZFVKZaB2hFLQvytHxJrt6Wqv6gOHm8RiQwxdKG7yyl5M
+Message-ID: <CA+EHjTyM_YMRJ2wzxibV55UktBpdGjbj=7aoCDc01axdaUkJRw@mail.gmail.com>
+Subject: Re: [PATCH v4 15/18] KVM: arm64: selftests: Add pkvm_lifecycle
+ teardown test
 To: sashiko-reviews@lists.linux.dev
-Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-References: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com>
- <20261203-qcom-bam-dmux-qmap-v1-3-abc2e80a03af@oss.qualcomm.com>
- <sashiko-outbox-250167@kernel.org>
-Content-Language: en-US
-From: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
-In-Reply-To: <sashiko-outbox-250167@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MCBTYWx0ZWRfXzn3mZL34Rjgp
- gwgs3pzxBhf868z6IoNORt/Bvi3jL+OQW3w8crl3N0tWF+On9xykqak7hQz+Eq7uFE2KtEj3K8/
- AbGcYKiQqKOjtopEK2iOmO0ZqVUXo30=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MCBTYWx0ZWRfX2a5IvSWRq9n9
- k96+TYWPEYGShUBjojyvY9rcISSE5mt6bcJtK2p59c/xnU4RycsJFhy2CTV5DhvWwdV57fjsR5L
- qFiTOYpQft7ZGUY9NZugAqn72LvvRs0nB6FfSspBzdQvNvIP8zEsTt/U0C5xm0p4VGh2xDAgDLp
- wwWx2JCkGUghMThDrCpYpQ84kvLeg1QPT+3NDjFPpTGyBMbjopnTBcP3liWMoGTxuOzhXwY+1UI
- Ggov5+IXwFPz4uEQ6eNyI27RfPPon6pk09z1/ClpANsSfbRLGdcUCMIxFWrylB9KoIp+2Sy2uya
- qOrQNFPUCJcSBhzif7MZLqcW2ZS1hAetTDaXxAH2gkE52Bj2eyjLngo5b/hfr75dHyJ1D7APjeG
- /80FAO0aCUf9VdWGYXfBGH4ZAEdtheAE+XwIBrGug+j0O569h36CoZm0mYNCOutAJ1kq+Ki0r2i
- cgKtk1+XrNVeZrne3Aw==
-X-Proofpoint-GUID: CDy86nNBQthSoFzvNi35a2MgZs_jwVtW
-X-Authority-Analysis: v=2.4 cv=Uo72pOwB c=1 sm=1 tr=0 ts=6b1fc1fe cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=yhpQA4cfRt0H1_Ql6vAA:9 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-ORIG-GUID: CDy86nNBQthSoFzvNi35a2MgZs_jwVtW
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 malwarescore=0 impostorscore=0 phishscore=0
- clxscore=1015 priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140040
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org, 
+	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
+On Mon, 14 Dec 2026 at 09:54, <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] KVM: arm64: selftests: unsigned underflow in run_vm() masks
+>   VmLck drop
+[...]
+> [Severity: Low]
+> Can unsigned underflow in run_vm() mask a drop in VmLck during vcpu_run()?
+>
+> Both locked and pkvm_host_locked_vm() are size_t.  If a kernel bug unpins
+> pages during vcpu_run() and VmLck drops, adding the wrapped difference
+> shrinks p->locked so free_vm() still matches at teardown.  On the first run
+> in create_vm(), wrapping from 0 also passes the non-zero p->locked check.
+>
+> Similarly, locked - pkvm_host_locked_vm() in free_vm() wraps if VmLck
+> increases across kvm_vm_free().  Asserting after >= locked in run_vm() and
+> locked >= after in free_vm() would catch both directly.
 
-On 04-12-2026 09:41 pm, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] wwan: qcom_bam_dmux: remote_channels published before
->    remote_qmap
-> - [Medium] wwan: qcom_bam_dmux: unconditional QMAP OPEN may break Raw-IP
->    userspace
-> --
->
-> commit 062c491a01057c87d44c5e0253e74c1080c4ce69
-> Author: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
->
-> net: wwan: qcom_bam_dmux: enable QMAP if supported by the modem
->
-> This commit records whether the modem sets BAM_DMUX_OPEN_QMAP in each
-> channel's OPEN command and sets that bit in outgoing OPEN commands for
-> those channels.
->
->> diff --git a/drivers/net/wwan/qcom_bam_dmux.c b/drivers/net/wwan/qcom_bam_dmux.c
->> index a7d05b1b8b123..9e82a30b16a68 100644
->> --- a/drivers/net/wwan/qcom_bam_dmux.c
->> +++ b/drivers/net/wwan/qcom_bam_dmux.c
-> [ ... ]
->
->> @@ -247,6 +251,8 @@ static int bam_dmux_send_cmd(struct bam_dmux_netdev *bndev, u8 cmd)
->>   	hdr->magic = BAM_DMUX_HDR_MAGIC;
->>   	hdr->cmd = cmd;
->>   	hdr->ch = bndev->ch;
->> +	if (cmd == BAM_DMUX_CMD_OPEN && test_bit(bndev->ch, dmux->remote_qmap))
->> +		hdr->signal = BAM_DMUX_OPEN_QMAP;
-> [Severity: Medium]
-> Can unconditionally setting BAM_DMUX_OPEN_QMAP break existing userspace
-> that uses plain Raw-IP directly on wwanX without attaching rmnet?
->
-> If QMAP-capable firmware starts QMAP framing as soon as it receives
-> BAM_DMUX_OPEN_QMAP rather than waiting for QMI WDA configuration,
-> bam_dmux_cmd_data() will tag incoming frames as ETH_P_MAP and drop them
-> without an rmnet rx_handler, while TX still sends unframed Raw-IP.
->
-> If firmware keeps Raw-IP active until QMI WDA enables QMAP, documenting
-> that in the commit message would clarify compatibility; otherwise this
-> may need to be gated on rmnet attachment or an opt-in control.
+The wrap is correct. p->locked is still the net of what the VM's runs
+added, and free_vm() fails on a mismatch in either direction.
 
-Echoing bit 1 in the BAM-DMUX OPEN command does not switch the channel
-framing on its own. The channel continues to carry Raw-IP unless
-userspace configures QMAP via QMI WDA. I will clarify this in the
-commit message in v2.
-
-Thanks,
-Vishnu
-
->
-> [ ... ]
->
->> @@ -548,13 +554,17 @@ static void bam_dmux_cmd_open(struct bam_dmux *dmux, struct bam_dmux_hdr *hdr)
->>   {
->>   	struct net_device *netdev = dmux->netdevs[hdr->ch];
->>   
->> -	dev_dbg(dmux->dev, "open channel: %u\n", hdr->ch);
->> +	dev_dbg(dmux->dev, "open channel: %u (signal %#x)\n", hdr->ch,
->> +		hdr->signal);
->>   
->>   	if (__test_and_set_bit(hdr->ch, dmux->remote_channels)) {
->>   		dev_warn(dmux->dev, "Channel already open: %u\n", hdr->ch);
->>   		return;
->>   	}
->>   
->> +	/* Use QMAP on our side of the channel only if the remote supports it */
->> +	assign_bit(hdr->ch, dmux->remote_qmap, hdr->signal & BAM_DMUX_OPEN_QMAP);
-> [Severity: Medium]
-> Can bam_dmux_send_cmd() miss BAM_DMUX_OPEN_QMAP because remote_channels
-> is published before remote_qmap is updated?
->
-> When the modem opens multiple channels at startup, an already-running
-> bam_dmux_register_netdev_work() scans dmux->remote_channels with
-> for_each_set_bit() without locking or acquire ordering:
->
-> CPU0 (RX DMA callback)              CPU1 (kworker)
-> bam_dmux_cmd_open()                 bam_dmux_register_netdev_work()
->    __test_and_set_bit(ch,
->      dmux->remote_channels)
->                                        for_each_set_bit(ch,
->                                          dmux->remote_channels, ...)
->                                        register_netdev(netdev)
->                                        ...
->                                        bam_dmux_netdev_open()
->                                          bam_dmux_send_cmd()
->                                            test_bit(ch, remote_qmap) == 0
->                                              <-- omits BAM_DMUX_OPEN_QMAP
->    assign_bit(ch,
->      dmux->remote_qmap, ...)
->
-> The same reorder can happen on weakly ordered ARM/ARM64 systems because
-> neither bitmap update nor for_each_set_bit() provides release/acquire
-> ordering.  This leaves QMAP disabled on the channel despite modem
-> support.
->
-> Testing remote_channels first, updating remote_qmap before setting
-> remote_channels, and pairing smp_mb__before_atomic() with smp_rmb() in
-> bam_dmux_register_netdev_work() would ensure remote_qmap is visible
-> before netdev registration.
-
-bam_dmux_cmd_open() runs in the RX DMA tasklet with interrupts enabled
-and updates the bit on the next instruction after setting
-remote_channels. Even if register_netdev_work is already running on
-another CPU for an earlier channel, alloc_netdev() and register_netdev()
-(which acquires rtnl_lock and notifies userspace before ndo_open() can
-be called) take orders of magnitude longer and include full memory
-barriers, so bam_dmux_netdev_open() cannot observe a stale value.
-
-Thanks,
-Vishnu
-
->
+Cheers,
+/fuad
