@@ -1,115 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797275092;
-	b=EZhSybCLm/PZMJPO/gIy4HJR31u77QifLeqlRd2giM9Enk19eQFkccKVEyOjQpnLD3GC
-	 4tetP58sZLTyC/js3SuO+V/iggTkvIPAQfk2GTctLWIlGpFmHxPlwl07DkP4RdRJhqxps
-	 KVrs8pbJsyZnk18Iru+rN1n7FaePgvC6o8vz6ciizELfFNJMYxm5Rb4BD197iZl2tvls4
-	 Ncsf1R1qAyE9KzBSjJAuC14ZAaTH/zhWDJyXiqeeVArEs9MrV3dq54ZeqyD1dyPMNTjxk
-	 Oo/Y69atwXiNka7B6bQiGY0IGr4WQrKAy5dVY6KeXnkxYF+4jPfBT50MurMn7bE5kuA==
+	t=1797275766;
+	b=E6npAB6sXuqVv36JBeYiTYBCaSE1vk0imzXuab3SRA4VndWkn1RB2QYL+B22JBGjHg6P
+	 3rP1LVPhFfFyuqXipsorOsqyGzT9lc2poY7e6z+LC/XbMrfA6T2tzrxjFbe1pKTKzuAdm
+	 Ndm1/byzN4y69q7awfbiA/UA/XU6KWsrbFtK95M6KRJrBXRgnyxUG3XU+L17oGCGcm9MB
+	 n58V0uSlHaoHC+x+zKed0mmEEQYuO2U/ahLuMDoALGeGLxGfduh2US+aDl9glz6FgTpA4
+	 3LqbUljbT1GmrFdAsSdDBI2X5P2utOZCXmesfzV4jwETDAYIRVqdRBHFcZxquKj798w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797275092;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:User-Agent:MIME-Version:X-Mimecast-Spam-Score:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=zjWkeu5EvvlaTctRjHNVYiHsUz1TYCtAYyeK/M4ok2Y=;
-	b=5m/dbXpYcA0uAkuWMeu9oiWITa12/BsxnyyAg20wC9xKNsMsnQ/ZO0cPRR4aRKIxcXio
-	 +HueZTMIPx5DTCDgge/Hk+/Ph8rnwEQgjEL+844q0wGtTkdpfueDequ5AsYzYAtvrcwXG
-	 0bszsOY1+TDPGgQPDqnRXU3IcVDyN4ycChxuJEHbi+oKeA3buWJgWn+dx5zurs3i7Bgvq
-	 yspRpJguscFW0k/+o+heOACIYRhcmhGp9ctnDR2eQBwc50zyyS4k9TqTPfXq4RkBf5/+a
-	 Obt7MrTjdQcxiVAY+2p5MlRe1y+W86Z0t90Fj6xkzaBnWDX6ekwNwEF8is7FDRh+kOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797275766;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
+	bh=uBwYAi8iioPVWxT4Rwr/FJFv+zgltJdbRp3e5x2wFVY=;
+	b=fhAX7p55OD76F5gsBzsOOUuxHJXY74FhU8+TW8WiAe9kVK5BrCKkq8yB8wmn0NgzPYiO
+	 mcs+d8/5O7PeKe88YXPSHomPHZ3SPPW/TyQy1afmvo2+vDSEZkhyFheEOlmARxGG5NrGr
+	 7Ft/lknE3BpwGbqJR6MOHNzQgCW4aUya+hCb7aG5B1/DaCr2L0WQidZUjOQz1G/ufdpir
+	 yIeTmnkfpSoor4MUnn0U1oMVpCAIKyGx5s93zH8+ydMZsPsafTPWm3/AU4rpJxmRgqMoK
+	 CN1/CTNb32LocYNeH/QU0NtqE8FxeW4dNtQx2nY8RJctNERiQ32Gs0vzMkEbtkkgU7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fl9gnpQF;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=MxFz8Z2C;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 792E8606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 19:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 792E8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B5E606A31D;
+	Mon, 14 Dec 2026 19:16:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56B5E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fl9gnpQF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797275090;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zjWkeu5EvvlaTctRjHNVYiHsUz1TYCtAYyeK/M4ok2Y=;
-	b=fl9gnpQFZhnwxlnAp9UDZRjluOtR5kFj/IRTLUtdn6jqrj+TH1EkMszm3U37bd9Yc+ZF70
-	HPtYrIN1gIMrbORJE2dwElpTW0CuD4jw9bKQw18CsXXm7xhvPb+XECFNzH2HDUSNNfYrEQ
-	YilrCfcDdkoU9ttSsBGDB0xxtoDgd7w=
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com
- [74.125.82.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-321-Q5XliRHWOquSBNjda1Sv8A-1; Mon, 14 Dec 2026 19:04:48 +0000
-X-MC-Unique: Q5XliRHWOquSBNjda1Sv8A-1
-X-Mimecast-MFC-AGG-ID: Q5XliRHWOquSBNjda1Sv8A_1797275087
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386a65fca25so5305646eec.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 11:04:47 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797275087; x=1797879887;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zjWkeu5EvvlaTctRjHNVYiHsUz1TYCtAYyeK/M4ok2Y=;
-        b=WhWpt5iNq2cJot/2H47edhC7yDQqkCmj0/CY0jFXyu436WjeCrR5Vg8+YstyoOEsq2
-         lcyvXIaZg9Wm/ePUoxjs8c/6WM/Vg9zky47+pF/p9vtjIy8/g9XzMbsn//i5DN9mqRWl
-         Vi+dWTm/lRQRnKT+BXNJYjWE+Sp7D/noOLdhpCVE82i0lq3t/jELl2ZUTEg+mD8pNF75
-         uVhtseXdTh1fec3RpGAWK68nsmqRLAiAfm68fCr26L4ivDq4QQvRt/Y7EcrTcd7Ns8My
-         W04IVoLBd+u6855c5YMtxT/81uJAlCSmTV6MpZvrLbHdI8Xk9ay5sIPBl1+L6xZvVTK/
-         sMLw==
-X-Forwarded-Encrypted: i=1; AL+hErGujq1NTrBmBGvmxOxnsEJdFaEMGUPINabEz4vsyRDFovMtr37+QRX1p4uYBwZ4M63GSOKHJqVMXz7hLqyqSvA=@lists.linux.dev
-X-Gm-Message-State: APuU4Z+rZJ4MpVVsUQV28jQbmKA8XhA3Sd2tQNFpHf9NlUlowfaMnzlQ
-	CaN2aUOhzYUzgrnHr9mCLs3pjSmmxmCtHYPOLW+l7Cu7K1CLDCc2BKAj5Zrm83JuMoqagB3ivVd
-	6dOFfu616C4ED7tje2NHVdJTVbhAS2ivHKW+K9Ij8+V3RKBIt3xvhQZL1ye3yPtuUlGNbtQ==
-X-Gm-Gg: AZFdTZc2PZGYGAkwKOaOG/0+QwBpbVLPPGurp4rNNTyjqYNO7kXTeWS2gWzM3qrTFgE
-	pczw6E+uj16rZVLQ8GiZm9NqsuBJNRFBXUUevieDwvHu+B24gfmpTTRc/inQjy3NhSrHLjXZun9
-	3So5IfQ58A3fQg23EnIHGoWfLPsCcs1awi5lxazoBoLReJIrIhUmWvN7MuXWI4NfW5DcFjoQtgu
-	FWmMhII9g2qZkLnIh3QI5IVTUVOtI559nL5J7QC8Z+n3RbHpfQfaBqOfbuB13g9p+b/ZEgIbrt1
-	sjTQwtL9kiEW6jIeXFh+vN/pIjyADngutvtV+I1RlyQk1UXyBCDnFh/T/Wf2Sm762Y8Jfrr0qOn
-	5ONtXI8B3kAUbD2gwVeCXQd1zzZtnupSFBCLhKiKPId0Ygf1S7r72A5acqrLmdDKW4+gI4dQfT6
-	v+HC6cAU80A47esh7hmEKOG6ITWUM1huTO7TzT9Z6tpRsCRHtfXREr5k/oUAJsM6qS6lh4AZk4q
-	RqmnXdb7w==
-X-Received: by 2002:a05:7300:6da8:b0:386:b26b:d67a with SMTP id 5a478bee46e88-389fc90ad5dmr7520038eec.12.1797275086485;
-        Mon, 14 Dec 2026 11:04:46 -0800 (PST)
-X-Received: by 2002:a05:7300:6da8:b0:386:b26b:d67a with SMTP id 5a478bee46e88-389fc90ad5dmr7520008eec.12.1797275085742;
-        Mon, 14 Dec 2026 11:04:45 -0800 (PST)
-Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76d76efsm30280495eec.17.2026.12.14.11.04.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 11:04:45 -0800 (PST)
-Message-ID: <691caaea93878178f90805465a34c10e5f0d9538.camel@redhat.com>
-Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell when
- integrated graphics is enabled
-From: Laurence Oberman <loberman@redhat.com>
-To: =?UTF-8?Q?=C5=81ukasz?= Sobala <lsobala1@gmail.com>, Tobias Laas
-	 <tobias.laas@posteo.de>, Baolu Lu <baolu.lu@linux.dev>
-Cc: linux-block@vger.kernel.org, linux-ide@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	sashiko-reviews@lists.linux.dev, Johnathan Chan
- <johnathanc@novasilicon.dev>,  =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?=	
- <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, Bart
- Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>, Jason
- Gunthorpe <jgg@ziepe.ca>,  Joerg Roedel <joro@8bytes.org>, Damien Le Moal
- <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>, David Woodhouse
- <dwmw2@infradead.org>, Will Deacon <will@kernel.org>, Niklas Cassel
- <cassel@kernel.org>,  Aigeus <info@aigeus.net>, regressions@lists.linux.dev
-Date: Mon, 14 Dec 2026 14:04:41 -0500
-In-Reply-To: <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com>
-References: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
-	 <20261211230317.809355-1-lsobala1@gmail.com>
-	 <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com>
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44)
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=MxFz8Z2C
+Received: from pps.filterd (m0109332.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGAx7j4154956;
+	Mon, 14 Dec 2026 11:16:05 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=uBwYAi8iioP
+	VWxT4Rwr/FJFv+zgltJdbRp3e5x2wFVY=; b=MxFz8Z2C12F9saD/UenEQ0m7Lnv
+	8vh+tEklgjhK1yV4ElQusVZrj94NEgrgmxC9+xqmzthIvn9/7o4NSXCf0MFy5hqc
+	wXgsRKkThkTOookDMqFvgc+TDGY6LvgWlnmNqM3cnZeEh+PZW0KmxF8UO67darmU
+	A7U6rUHnlItpk4F/9U9zld0STS9qBki2/n243RRqJLJg7cGTxfAEBOEJpllMNCPo
+	B2h6Vfpg0Ei96NkKS67PwGHLv7/2JQb419OOn7Ts53hI3MRS7paEja1Ei0tyDMyp
+	iaUeKo+2uZ3/VvKZi63hlQKrTTVLB6Z4ah7vs3yMew6N1TU3vGqVRGJM2nw==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh4vgu94b-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Mon, 14 Dec 2026 11:16:04 -0800 (PST)
+Received: from localhost (2620:10d:c085:208::7cb7) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Mon, 14 Dec
+ 2026 19:16:03 +0000
+Date: Mon, 14 Dec 2026 11:15:58 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <virtualization@lists.linux.dev>, "Michael S. Tsirkin" <mst@redhat.com>,
+        Eugenio Perez <eperezma@redhat.com>
+Subject: Re: [PATCH net-next 3/3] selftests/vsock: use virtme-ng's ssh client
+ on virtme-ng >= 1.41
+Message-ID: <ayBAbj8bsezauhoc@devvm29614.prn0.facebook.com>
+References: <20261207-vsock-vmtest-vng-v1-0-8eea9c753c97@meta.com>
+ <20261207-vsock-vmtest-vng-v1-3-8eea9c753c97@meta.com>
+ <sashiko-outbox-257785@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -119,87 +76,87 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: i0n0P-XSYTPkCT5jBceRYpqFb-8Fr4BFvRbebvZayPw_1797275087
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-257785@kernel.org>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA3NiBTYWx0ZWRfX9BHmGLdjSvbP
+ 2Rf6//xIXFObw68BGwNW8bU5l8NVrFBhIHoqZxpMHpi1JCWdyzSsqWCtRGwDOPKrjogxNuAlNGb
+ QjLhtLKqFj2wZBTx86Y065bHH69RTfM=
+X-Authority-Analysis: v=2.4 cv=GoHXaU1C c=1 sm=1 tr=0 ts=6b204074 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=xtH7KyWI9dI7BmFOsl-x:22 a=VwQbUJbxAAAA:8
+ a=VabnemYjAAAA:8 a=2OKapmuFcw1fbSUyoOgA:9 a=CjuIK1q_8ugA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA3NiBTYWx0ZWRfXxRjB7aK6iNow
+ AQvagiW726Lx9q9LxaCDe+fGx32cNqi80xXYVXyynwruWbakMM+zV0UTEYILFFgu9Y8UuIWrpkl
+ 4X6V6W0/93WzT6T0N262lULdkbp7MzRmbf4EIEe++Zm9kAtt5nXW+zUIO31IPwlmSF7Cbw9WplJ
+ r/1UKOvKbd+dVjc8QO8a20eSwwMq+YW+J0gRwBY2//pFPtbLpx4Injq+r2I9udgSOGJNYVBLTip
+ 5Hng0su/0vjL+kCeag2r7djx6fGslr4/PYwXsiY2dNPa/AlglB14DNFfhUjwHFSdQt5YyEn65OR
+ Xr5Q8O70LoTTGfCm1CpqpWMntBk0xBakm10gDVgzL2YcXU4GCKOdY+hA2ux/56Zw615tNNNACAL
+ lPpWi6Mcb+fCEIgHERZfu+3JfP9ocb9vXQsYuEHxpwsh68KuUTNDZLdi42IBoMcznr1URZ2B5wD
+ MCD2+yvlE2NpNHuJbKQ==
+X-Proofpoint-GUID: tnVg4d93k68fa73pN_S9i6pCzLH-TES3
+X-Proofpoint-ORIG-GUID: tnVg4d93k68fa73pN_S9i6pCzLH-TES3
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
 
-On Mon, 2026-12-14 at 19:20 +0100, =C5=81ukasz Sobala wrote:
-> Subject: Re: [PATCH v4] iommu/vt-d: Disable superpages on Haswell
-> when
-> integrated graphics is enabled
->=20
-> Hi Tobias, Baolu,
->=20
-> (This refers to Baolu's suggestion:
-> https://lore.kernel.org/all/c42933be-35b5-4621-9981-a32dcb544230@linux.in=
-tel.com/
-> )
->=20
-> Since the early return is being reworked for v5, one more case could
-> go into it. Some Haswell CPUs have integrated graphics but VT-d fused
-> off (e.g. i7-4700MQ). There the quirk has no effect, but as far as I
-> can
-> tell it would still log "Disabling IOMMU superpages". The same goes
-> for intel_iommu=3Doff.
->=20
-> iommu_detected is set before PCI enumeration, and only if there is a
-> DMAR table and remapping is enabled, so this might do:
->=20
-> if (!iommu_detected || !intel_iommu_superpage)
-> return;
->=20
-> This is from reading the code (with help from an AI assistant,
-> Claude); I haven't tested it on such a machine yet (but I can).
-> It is only cosmetic, so feel free to skip it.
->=20
-> Best,
-> =C5=81ukasz
->=20
-> On Sat, 12 Dec 2026 at 00:03, =C5=81ukasz Sobala <lsobala1@gmail.com>
-> wrote:
-> >=20
-> > On Thu, 10 Dec 2026 08:00:14 +0000, Tobias Laas wrote:
-> > > Since booting with intel_iommu=3Don,sp_off avoids the problem,
-> > > disable
-> > > superpages early during boot with a PCI class fixup when a
-> > > Haswell
-> > > integrated graphics device is present
-> >=20
-> > Tested on a Lenovo G50-80 (Core i3-4030U, Haswell-ULT GT2
-> > 8086:0a16,
-> > Intel 8 Series AHCI 8086:9c03, Crucial MX500 SSD) with v7.4-rc6
-> > plus
-> > this patch, booted without sp_off. This is the AHCI case I reported
-> > in
-> > https://lore.kernel.org/all/CAMmVqTEg=3DiT5-MqKZpr3iKepk3RZH2qAUQJjB6ih=
-buFLbxAJBQ@mail.gmail.com/
-> >=20
-> > The quirk triggers ("pci 0000:00:02.0: DMAR: Disabling IOMMU
-> > superpages"). There were no DMAR faults or ATA errors using the fio
-> > reproducer (30 s, 12 GiB read at 411 MiB/s, err=3D0) or with a 4 GB
-> > write in 4 MiB blocks (dd bs=3D4M conv=3Dfsync). Before, large writes
-> > on
-> > this machine caused fault reason 0x0c on 00:1f.2, ATA link resets
-> > and
-> > ext4 corruption.
-> >=20
-> > Tested-by: =C5=81ukasz Sobala <lsobala1@gmail.com>
-> >=20
-> > Best,
-> > =C5=81ukasz
+On Wed, Dec 09, 2026 at 01:19:43AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] selftests/vsock: vm_ssh() omits --user root for vng
+>   --ssh-client
+> --
+> 
+> commit 6ae1ec5ea042a72246ceac3a727c2c92d7e8c9d8
+> Author: Bobby Eshleman <bobbyeshleman@meta.com>
+> 
+> selftests/vsock: use virtme-ng's ssh client on virtme-ng >= 1.41
+> 
+> This commit switches vm_ssh() to use "vng --ssh-client" on virtme-ng >= 1.41,
+> skips generating a separate SSH key in setup_home(), and updates
+> vm_wait_for_listener() to pass its script as an argument instead of on stdin.
+> 
+> > diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
+> > index ecc1206608615..e92a5a81539ae 100755
+> > --- a/tools/testing/selftests/vsock/vmtest.sh
+> > +++ b/tools/testing/selftests/vsock/vmtest.sh
+> > @@ -255,6 +255,22 @@ vm_ssh() {
+> >  
+> >  	shift
+> >  
+> > +	if use_vng_ssh; then
+> > +		# ssh(1) consumes "--", but --remote-cmd would pass it to the
+> > +		# shell, so drop it.  --cwd overrides the implied --pwd.
+> > +		if [[ "${1}" == "--" ]]; then
+> > +			shift
+> > +		fi
+> > +
+> > +		HOME="${TEST_HOME}" ${ns_exec} vng \
+> > +			--ssh-client "${SSH_HOST_PORT}" \
+> > +			--ssh-tcp \
+> > +			--cwd /root \
+> > +			--remote-cmd "$*"
+> > +
+> > +		return $?
+> > +	fi
+> 
+> [Severity: Medium]
+> Should this vng --ssh-client invocation also pass --user root?
+> 
+> vm_start() launches vng --run with --user root, configuring the guest SSH
+> server for root, while vng --ssh-client defaults to the invoking host user.
+> When a non-root user runs vmtest.sh on virtme-ng >= 1.41 (such as
+> vm_loopback), SSH authentication in vm_wait_for_ssh() fails and times out.
 
-Hi =C5=81ukasz, Tobias,
+Not correct. In --ssh-client mode vng doesn't pass a user to ssh unless
+--user is given, and takes it from the ssh config that the --ssh server
+side wrote instead. vm_start() passes --user root, so that config has
+"User root".
 
-+1 to the iommu_detected check. On distributions that ship with VT-d
-off by default (CONFIG_INTEL_IOMMU_DEFAULT_ON=3Dn, e.g. RHEL), the
-message would otherwise be logged on every Haswell system with the
-iGPU enabled even though the IOMMU is not in use, which could be
-misleading when triaging unrelated issues. From detect_intel_iommu(),
-iommu_detected is only set when dmar_required() is true, so the check
-covers the default-off, intel_iommu=3Doff and fused-off cases.
+Both sides run with HOME=${TEST_HOME}, so the client reads the same
+$HOME/.cache/virtme-ng/.ssh/virtme-ng-ssh.conf that vm_start()'s vng wrote.
 
-Regards,
-Laurence
-
+Best,
+Bobby
