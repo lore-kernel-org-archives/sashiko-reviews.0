@@ -1,61 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.244
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239004;
-	b=wv3kWZSmuqxyd6Ilz/njog/siv4avmkzcyxErjQodoGQXl3VZaDZ96IjHAqizpB8HYgU
-	 hkPBi4lBZoI+gAQrvbWvYUJxkkt0EcrU6y+nyDnsdi6YJ0CokSKQoAFUHLEik37X/mO9K
-	 OtCGuaSxLnc8a8sGQ+nVnAja58jj84f6+Oi9SeTK6AG4v6u5l+eM9ISAii+lgVdgC9aYU
-	 4Zw6W2dBLW3w41BS2V+aVgyLyUBrV/MwfydKpymYqTyACNO8Re7KPh+o1bEO6I0VEhSbg
-	 de1/MjK0DiA69hZDgnEzQUYL+YfuIfCj8ho++DN5FZ00/DKmwecvyc92+z6Rbq8g7nQ==
+	t=1797239166;
+	b=anO1KnYPWkmhaglHjO7LPHpinqTzhSmX7b7S8eX6EexRjI0argVRfIlWfj9V1/h35201
+	 AcREHwlagLbDq353nmmqOId5uyyc01Dwz32I+OhvQkXXI4rRQD4LRphqeSn+M65JbAEAu
+	 94hkvp8AGMayuoiRbJJvNi0yF+JF6alR/FUzkkqdnDGDkTm5SS4zHXFFwZMPV3S9sp242
+	 djNc+eggW0Xv6VT0A3zm3sAaPWsmbpswR0sQWl8TfjUCd1qmXXTUpxYIh5mLyhb6GWj8G
+	 aSQ/TIjNyuK85jA1h6QKENmX7xuLl5L77JA+cX4pM2CLa2FnIEEdLYy5IMBb39GaQBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239004;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fD4suG9oWa/AcRdKfJgdGM5zEUV67LtPVp1qkWDppyQ=;
-	b=1ldCIgm8bV722llnBVz8MD2LCgyfSoJTWEKgu10qrhAcWBt9h2pq7vBWHtkqKA5zu1cN
-	 EyEj7MZAgl5uM5ioPsruK7Y/EXhXQQSL2xSxGbz/2p/0f1urtO5qUkK4+6mDasG5xjhmy
-	 n2poxBLEeKCY6l/LcQftybvjdM/wg8thnTjMyPHAEYIAVqiNldxQhPWsh7XPk/vFBO3Tp
-	 0W8EpzPnPcm8G4cjBpMVYkrepOrPI5sE0k1ln+bY7eWoUJOh6LUomby1+7afqPm/9g/p1
-	 zossbnyqgzfPAwK/SNgjUPrZ+hprC0ivBzg9r/pOOCjeMEkVBdBh5FIN9fn3sF+4KVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239166;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3kuRewjSYYwqur7wEQiOjlhZn44LUm+zMz3WOmkrcPI=;
+	b=AQkuJS9/sZGOdq/7mJJuWja8zsKborXcSMSO75rdczWbvcqiZuMbtxvXuIqlBSjIAhso
+	 lPAo/6FqI7WeCcJJXOBv7upU04ewvOLbDzU4mnqlvrmztSp70nh58zGosewN33EzmyNVV
+	 9Vea+bf8TjvTgzZ9Ogyqna6wi/Lvvvy24l4vulkDr7CIBerUkaPjRC6z1J4U0FEZoFVxy
+	 UNLXWfxvJz287WZQKmx1ZMBncmN2psbJqq97BidKaeOM0H4MhFM228Pan4/NbMFJfy32u
+	 Y1rB0N5vYLkIFuRpoQ7CKDadKJdyDGyi/Ly2dIy7IDxf1u3/Glg/XVvNoIAId/JNjjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vYIwqbD2;
-	arc=none smtp.remote-ip=95.215.58.244
-Received: from mta1.migadu.com (out-244.mta1.migadu.com [95.215.58.244])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IN+Q4uIu;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 814A6606A329
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 09:03:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 814A6606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F7CA606A329
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 09:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F7CA606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vYIwqbD2
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=fKiSXFK7+JOOro+nc99jz8SHU7xbFu2XFBt7nP8GuQg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797239001; v=1; x=1797843801;
- b=vYIwqbD2prX69ZX3qSMsTnxhKDM82ELIYJ8TTKp7z9AplF7xz647APh8X4BEamiXS2DMbw9/
- W+ds8DzAk/PdVGzwcfbJosTw1vkLIyRKvPRH0eagGIjdogB2Z4IbU8Vm631YnHdOa00qtDmKv3k
- VcdnxObMKTTuj3sSBrDOpaCA=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 024b5006e77e2c52;
-	Mon, 14 Dec 2026 09:03:21 +0000
-X-Mizu-Trace-ID: 024b5006e77e2c52
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 14 Dec 2026 17:03:10 +0800
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IN+Q4uIu
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6c30ea07359so2217999a12.2
+        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 01:06:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797239164; x=1797843964; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3kuRewjSYYwqur7wEQiOjlhZn44LUm+zMz3WOmkrcPI=;
+        b=IN+Q4uIuZjssrcM9e04/5WZcb2GFR7UXHP6ugcWuJ34GaB6iSTbr9AimGO8st0+YRn
+         9v0QZJdafE9pETpTCCZ47PdGEm1dXm2Oxz/gAA1l54cmbyl+b0d216Ta+qDmkLaik+RX
+         RyyojFQv61597js83j+LFu26qrOcI/j0ZPAM2KDJY2vCQVn3z+OOWwNtkE1cF0E+UT2c
+         t0gIuSyw/Jl6+eFDmT08wDinxnOSC/hW5Zk8nOYYkq0xB4R5+nh12JEfb/4dIYHKDf/o
+         Tmmwt4+Zs9IhdUQaUMJ4Bxmr46H94/vF/4YTvRleqTncu1aBnD3mrTSv265sAiIbKraC
+         ImBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797239164; x=1797843964;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3kuRewjSYYwqur7wEQiOjlhZn44LUm+zMz3WOmkrcPI=;
+        b=tmScCJlOL4K4mKBTrrIHWw2n29kpuWUxnLCA2Jk/DbpgZ87IWNNqtKfIJhe9Q7S33H
+         eEBN4pefw3L80D04Vp9yYv38n1A3aALGIpRE0qJKfM6Iu1lfQZLIBMOMpHamCJXkB2Oc
+         P3WAJzQhd2Pl3LR3STg/uHhhBSOQBnjHIUgkODwkHtzOtn0fxCgYxJpEYcih0SVCETWg
+         mNJO9DvcuEynFo/fSAET2Z73EQheuED9QuuYhZn1uMWdf9MMsROmlE4/SGr9kezxrKKS
+         CINwio3fh99LA5PTZQzqY5KP2GEBZg8a1788n3SmqKM77GYeEmjJLPQGjTaQs++3r3MT
+         ci2g==
+X-Gm-Message-State: AB4q+uEzDT7jSXU7QtXMS7K/1ZgpAAIEyToI0uvUZfZFWB3WveQoUn6k
+	1nNm88upX/UHvUGJoG4rhtxeYZZpRObVLUApos/KsYiMxAx/7pTmPkgqOpK3EBYe
+X-Gm-Gg: AZFdTZfoV2fkARTDZNooGzWVs4An1rSQ8HshgFDLREGG3OeNyrCApsn9j0v5i258jwc
+	0hVFKWlTiqHk3D9qhD95L0ie504gU7JBJOS4tSySYT7MWDiesyyfGMZ3OigspVREeMyqZRXKX0N
+	2uN/kTSGoleSPVYBJZHN6/877lfk0qTy8JyClDh0R8Jx2rms/nByUusW4IUC5ArYrwz8VD7nUbs
+	gHRd2lBaIgl6QFAXbO81NxnnIkn7WwmeHrJhXHFSXzwcB+E5uAqoSrCQbUJylnXXwhtYfA3y4C4
+	EO9MieyiWwa1R1vHu90oT5+FTZkoIxKMz/i4XunX3ERkgjLk7h6hqRofMkCfHpqpGexbKgDeW4h
+	hwRM1jWbWB+i6fHOBUH+MiaWtYM+aKCtzEXye9d1zMYMJmvpBXyVp494aMqfB1hDxuuel+jolfQ
+	k/xzasKUUDGj6LHz8ifbBrMIaQoMRv8m8hKOjT1RR33oG3zoMO4x639fX+V2sBGmLpqv/PNhee2
+	C2yg5qiQ+aKPK05505QVYS0dENO2JQJ3lOLwhk7IGLuNUG1onumWIhmdpJjtFpcEVbAcA==
+X-Received: by 2002:a05:6402:2753:b0:6b7:8ace:4be0 with SMTP id 4fb4d7f45d1cf-6c36bea92f2mr2952728a12.15.1797239163670;
+        Mon, 14 Dec 2026 01:06:03 -0800 (PST)
+Received: from milan ([2001:9b1:d5a0:a500::24b])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40acba171sm1924237a12.1.2026.12.14.01.06.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 01:06:03 -0800 (PST)
+From: Uladzislau Rezki <urezki@gmail.com>
+X-Google-Original-From: Uladzislau Rezki <urezki@milan>
+Date: Mon, 14 Dec 2026 10:06:01 +0100
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
-	robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v2 2/4] hwmon: Add Raspberry Pi RP1 ADC driver
-Message-ID: <20261214164925.b452@ccyhp.duckdns.org>
-References: <20261213171445.85910-1-cheng-yang.chou@linux.dev>
- <20261213171954.86438-1-cheng-yang.chou@linux.dev>
- <sashiko-outbox-267092@kernel.org>
+Cc: "Uladzislau Rezki (Sony)" <urezki@gmail.com>, linux-mm@kvack.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baoquan He <baoquan.he@linux.dev>,
+	David Hildenbrand <david@kernel.org>
+Subject: Re: [PATCH] mm/vmalloc: Fix __GFP_NOFAIL retry after mapping failure
+Message-ID: <ax-xeXV4iji5BvIJ@milan>
+References: <20261213181635.2596444-1-urezki@gmail.com>
+ <sashiko-outbox-267152@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -67,190 +100,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-267092@kernel.org>
+In-Reply-To: <sashiko-outbox-267152@kernel.org>
 
-Hi sashiko-bot,
-
-On Sun, Dec 13, 2026 at 05:34:03PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] hwmon: rp1-adc: precision loss from integer mV truncation in
->   rp1_adc_read()
-> - [Medium] hwmon: rp1-adc: missing RP1_ADC_CS_READY wait in hw_init()
->   and read()
-> - [Low] hwmon: rp1-adc: missing ADC and temp sensor disable on suspend
->   and teardown
-> - [Low] hwmon: rp1-adc: use pm_sleep_ptr() instead of pm_ptr() for
->   rp1_adc_pm_ops
+On Sun, Dec 13, 2026 at 06:55:24PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm: unconditional vunmap_range() on __GFP_NOFAIL retry causes
+>   TLB IPI storms
 > --
 > 
-> commit e76205717117c771a43ece61b38edb92b92b6b21
-> Author: Stanimir Varbanov <svarbanov@suse.de>
+> commit b9d1603083b337bbcc7556648ddc86e8b6a6847c
+> Author: Uladzislau Rezki (Sony) <urezki@gmail.com>
 > 
-> hwmon: Add Raspberry Pi RP1 ADC driver
+> mm/vmalloc: Fix __GFP_NOFAIL retry after mapping failure
 > 
-> This commit adds a hwmon driver for the 12-bit SAR ADC and internal
-> temperature sensor in the Raspberry Pi RP1 I/O controller, along with its
-> Kconfig/Makefile wiring, documentation, and MAINTAINERS entries.
+> This commit adds a vunmap_range() call in __vmalloc_area_node() before
+> retrying __vmap_pages_range() on __GFP_NOFAIL allocations so partially
+> installed PTEs are cleared before the next attempt.
 > 
-> > diff --git a/drivers/hwmon/rp1-adc.c b/drivers/hwmon/rp1-adc.c
-> > new file mode 100644
-> > index 0000000000000..251d8ef968d1e
-> > --- /dev/null
-> > +++ b/drivers/hwmon/rp1-adc.c
-> > @@ -0,0 +1,243 @@
-> 
-> [ ... ]
-> 
-> > +static int rp1_adc_read(struct rp1_adc_data *rp1, int channel, int *mv)
-> > +{
-> > +	u32 regval;
-> > +	int ret;
-> > +
-> > +	writel(RP1_ADC_CS_AINSEL_MASK << RP1_ADC_CS_AINSEL_SHIFT,
-> > +	       rp1->base + RP1_ADC_RWTYPE_CLR + RP1_ADC_CS);
-> > +	writel(channel << RP1_ADC_CS_AINSEL_SHIFT,
-> > +	       rp1->base + RP1_ADC_RWTYPE_SET + RP1_ADC_CS);
-> > +	writel(RP1_ADC_CS_START_ONCE,
-> > +	       rp1->base + RP1_ADC_RWTYPE_SET + RP1_ADC_CS);
-> > +
-> > +	ret = readl_poll_timeout(rp1->base + RP1_ADC_CS, regval,
-> > +				 regval & RP1_ADC_CS_READY, 10, 1000);
-> > +	if (ret)
-> > +		return ret;
+> > diff --git a/mm/vmalloc.c b/mm/vmalloc.c
+> > index ad519419664b4..03ebac479ce77 100644
+> > --- a/mm/vmalloc.c
+> > +++ b/mm/vmalloc.c
+> > @@ -4153,8 +4153,11 @@ static void *__vmalloc_area_node(struct vm_struct *area, gfp_t gfp_mask,
+> >  	do {
+> >  		ret = __vmap_pages_range(addr, addr + size, prot, area->pages,
+> >  				page_shift, nested_gfp);
+> > -		if (nofail && (ret < 0))
+> > +		if (nofail && (ret < 0)) {
+> > +			/* Remove PTEs before next repeat. */
+> > +			vunmap_range(addr, addr + size);
+> >  			schedule_timeout_uninterruptible(1);
+> > +		}
+> >  	} while (nofail && (ret < 0));
 > 
 > [Severity: Medium]
-> Should rp1_adc_read() and rp1_adc_hw_init() wait for RP1_ADC_CS_READY
-> before starting a conversion?
+> Can this unconditional vunmap_range() on every 1-jiffy retry cause TLB
+> shootdown IPI storms under memory pressure?
 > 
-> rp1_adc_hw_init() enables the block and returns without polling
-> RP1_ADC_CS_READY, and rp1_adc_read() reprograms AINSEL and asserts
-> RP1_ADC_CS_START_ONCE without checking that the ADC is idle.  If a read
-> runs right after probe or resume, or after an earlier read timed out while
-> a conversion was still in flight, START_ONCE can be ignored or disturb the
-> active conversion, causing rp1_adc_read() to return a stale or
-> wrong-channel reading from RP1_ADC_RESULT.
+> For GFP_NOFS | __GFP_NOFAIL or GFP_NOIO | __GFP_NOFAIL callers, page-table
+> allocations in __vmap_pages_range() can repeatedly return -ENOMEM while
+> reclaim is in progress, even before any PTE is installed.  vunmap_range()
+> still walks the full range and calls flush_tlb_kernel_range().
 > 
-> Polling RP1_ADC_CS_READY in rp1_adc_hw_init() (propagating any timeout
-> from probe and resume) and before programming AINSEL in rp1_adc_read()
-> would ensure the ADC is ready before each conversion.
+> On x86 without INVLPGB, flush_tlb_kernel_range() sends a synchronous IPI to
+> all CPUs (escalating to kernel_tlb_flush_all() above 132 KiB) up to HZ times
+> per second per retrying task.  When mapping fails partway through a large
+> allocation, clearing all installed PTEs also forces every retry to redo them.
+> 
+> Tracking mapping progress to resume from the failed address, or skipping
+> vunmap_range() when nothing was mapped and unmapping only the mapped prefix,
+> would avoid these TLB shootdowns and repeated rework.
+> 
+This is the plan. As of now it has to be fixed first.
 
-The RP2040 ADC has the same registers, and its datasheet [1] (4.9.2)
-says READY goes high a few cycles after CS.EN is set. v3 will poll it
-once in rp1_adc_hw_init() and return the timeout from probe and resume.
-
-But rp1_adc_read() does not need it. Every read ends with READY set, and
-a conversion takes about 2 us, so READY is only low at the start of a 
-read if the ADC is stuck.
-
-[1] https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf
-
-> 
-> [ ... ]
-> 
-> > +	regval = readl(rp1->base + RP1_ADC_RESULT);
-> > +	*mv = rp1->vref_mv * regval / RP1_ADC_RAW_MAX;
-> > +
-> > +	return 0;
-> > +}
-> > +
-> > +static int rp1_adc_read_temp(struct rp1_adc_data *rp1, long *val)
-> > +{
-> > +	int ret, mv;
-> > +
-> > +	writel(RP1_ADC_CS_TS_EN, rp1->base + RP1_ADC_RWTYPE_SET + RP1_ADC_CS);
-> > +
-> > +	ret = rp1_adc_read(rp1, RP1_ADC_TEMP_CHAN, &mv);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	/* T = 27 - (ADC_voltage - 0.706)/0.001721 */
-> > +	*val = 27000 - DIV_S64_ROUND_CLOSEST((s64)(mv - 706) * 1000000, 1721);
-> > +
-> > +	return 0;
-> > +}
-> 
-> [Severity: Medium]
-> Does truncating the ADC result to integer millivolts in rp1_adc_read()
-> introduce avoidable error in temp1_input and in[0-3]_input?
-> 
-> Because the temperature sensor slope is -1.721 mV/C, up to 1 mV of
-> downward truncation becomes up to +581 mC of upward bias on temp1_input.
-> At 3.3 V vref, 1 ADC LSB is 0.806 mV, so adjacent 12-bit codes collapse to
-> the same millivolt value (for example, raw codes 875 and 876 both truncate
-> to 705 mV and report 27581 mC instead of 27507 mC and 27038 mC).
-> 
-> Keeping vref in microvolts from devm_regulator_get_enable_read_voltage()
-> in rp1_adc_probe() and scaling in microvolts with 64-bit rounded division
-> would preserve the full 12-bit resolution for temperature and remove the
-> downward bias on voltage inputs.
-
-Right, for example raw values 875 and 876 both give 705 mV. v3 will
-keep vref in microvolts and round instead of truncating.
- 
-> [ ... ]
-> 
-> > +	rp1_adc_hw_init(rp1);
-> > +
-> > +	hwmon = devm_hwmon_device_register_with_info(dev, "rp1_adc", rp1,
-> > +						     &rp1_adc_chip_info, NULL);
-> > +	return PTR_ERR_OR_ZERO(hwmon);
-> > +}
-> > +
-> > +static int rp1_adc_suspend(struct device *dev)
-> > +{
-> > +	struct rp1_adc_data *rp1 = dev_get_drvdata(dev);
-> > +
-> > +	clk_disable_unprepare(rp1->clk);
-> > +
-> > +	return 0;
-> > +}
-> 
-> [Severity: Low]
-> Should RP1_ADC_CS_EN and RP1_ADC_CS_TS_EN be cleared on teardown and
-> suspend?
-> 
-> rp1_adc_probe() enables the ADC block via rp1_adc_hw_init() without
-> registering a devm cleanup action, and rp1_adc_read_temp() sets
-> RP1_ADC_CS_TS_EN without ever clearing it.  In rp1_adc_suspend(), gating
-> rp1->clk without first clearing RP1_ADC_CS leaves the analog ADC and
-> temperature sensor bias circuitry powered when RP1 is not powered off, and
-> the same happens on driver unbind or if hwmon registration fails.
-> 
-> Registering a devm_add_action_or_reset() callback right after
-> rp1_adc_hw_init() to write 0 to RP1_ADC_CS, and clearing RP1_ADC_CS in
-> rp1_adc_suspend() before disabling the clock, would power down the analog
-> block cleanly.
-
-Yes, v3 will clear CS in suspend before gating the clock, and on unbind
-through a devm action.
-
-> 
-> [ ... ]
-> 
-> > +static DEFINE_SIMPLE_DEV_PM_OPS(rp1_adc_pm_ops, rp1_adc_suspend, rp1_adc_resume);
-> 
-> [ ... ]
-> 
-> > +static struct platform_driver rp1_adc_driver = {
-> > +	.probe = rp1_adc_probe,
-> > +	.driver = {
-> > +		.name = "rp1-adc",
-> > +		.of_match_table = rp1_adc_match_table,
-> > +		.pm = pm_ptr(&rp1_adc_pm_ops),
-> > +	},
-> > +};
-> 
-> [Severity: Low]
-> Should this use pm_sleep_ptr(&rp1_adc_pm_ops) instead of pm_ptr()?
-> 
-> DEFINE_SIMPLE_DEV_PM_OPS() only populates system sleep callbacks gated on
-> CONFIG_PM_SLEEP, so with CONFIG_PM=y and CONFIG_PM_SLEEP=n, pm_ptr() keeps
-> an all-NULL rp1_adc_pm_ops struct referenced and prevents dead-code
-> elimination.
-
-Good catch, will switch to pm_sleep_ptr().
-
--- 
-Cheers,
-Cheng-Yang
+--
+Uladzislau Rezki
