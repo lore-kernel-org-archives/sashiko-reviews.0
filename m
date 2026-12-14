@@ -1,94 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.101.70.39
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797280598;
-	b=s0//vYknbIckI4jillkI3AD3vexuLlhb+yCP0cxUwCts54JpWgGEUs3ZWJaIT5IxCTtl
-	 UIorGBx6ea2fWlpHNL+DaIuVANd7mibZMu8bDEhKKwt1xCw9SxtJFxMhYISgoKPl1iCj/
-	 yQcPFDHjlt6DEuhyjEYoSDP/mU4sFHGRi1ghO6ub4F5DoWMu3piMOiFP1t2U3jmBZVxRB
-	 sv9YiNKwNR68Qb8i82xAz8neADQTnFe3y9ESk5lR1JoUGOiWF5s1qfXDXIGKUe6cKlYpQ
-	 cabBXSpm9LeMF/YgwdiYuUvpx+6E9rJA3HGux7ycugHoS4sYit8GseJC1KMX21tMkUw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280598;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZeSVuKTvLb89hBXnLnDv+eGCnRQbfvO8Xb0RBjUM96E=;
-	b=W3LuS/hOamX6cjyKzrwZX4AQLAGkrAdwo/wH5jjWFQqWyZS8Gc5aXbrJ1OccJdDuyReF
-	 yBWi3ejiX63p5+6V2SFgNS1MooQqnsKesAhlrSXJJTFbhIpEeFMByShyE8JdeM6c4oQqu
-	 tzRl6RbxDMKntnRLiueCtyJ3OHVujKhY0bf3OSU2k78eVALjdv4CnClpGVeGG5KrIP57E
-	 TD4kxrOTrKpIwcPYk8/Rs59xN6anZv/bne9GIFY+2iF5bs4KrvmuKGjT5Voc5mVjf3mij
-	 SHhNUhN7pYrFUQhJqf29XRCkiPa1Au51MiPA75WLNFwtf1j/pmKUHYaj4B0iWYzJ3Gw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=fail reason="signature verification failed" header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=mHeA1qM7;
-	arc=fail smtp.remote-ip=52.101.70.39
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011039.outbound.protection.outlook.com [52.101.70.39])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797280747;
+	b=2jyJrZOG1vxz5nk+uMJxk0tgAdAQO5BDtcjWtbL9iFH26/JdDFCIr6bIvoPRZZWhad6r
+	 TKwrKcJCAf2tbUPQOXAlCR1cn3TaCwhwLTwkFNuMo415TlSawmffJJPTy+JtXuOB/Xv6O
+	 nzlOSxU+EO0L18tHex5i82fNzsusU/WOw4rC2tBtJqnxKI5uRs16NwlLzJDBcrIJRngjq
+	 l+9+4zH3dh+T9IQhYcU0S/zlKqwGX6GLXbFY43w/cuRTtO8+Oxuzp/jchVKxbLC4OTeXJ
+	 +VRfsuso3JHE4QC9mWdAwfhrw9A1LD+VT0wLETdK7fXc66PhIhx1WWcZrOJSLfZ5KVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280747;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=41kV/bqJ1TTKUqjNlTcBAQA3DG+GfUaT80WOVqELO/A=;
+	b=w/Dql9Iu6suw8azFeW/XGhoLq9IgydYPnqgwu/zwWTHm3P8k9ORMMZbN/DSI02VBZrii
+	 Yxq98vh5Xyc+MWoI1nYtOOUMyUSWz4pBbvwBN7omh1ZjuOBAKCA0fC1E/vyM04DH9mCA8
+	 XMHe3tiqbKRUcgHhisblrWo01/3gD+Yc0LYRki/4A4LP1pzZM6OYEEDevMXZe6XUAu31Q
+	 Pc5kDoocK45nAVDgKyfxpYW+oEM25AJGknw79IbF+BKA53KyvBeAjWtmaf8P3PzXMJgDN
+	 n1xit70pXIca33UkNEMCpkGdgoSkhuPmACF0eiH+IdNM0hGG3/XUDdZIjOPfJn0/DLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BX69hCXQ;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF6D606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 20:36:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF6D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3662E606A321
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 20:39:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3662E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=mHeA1qM7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=L9YS5LkfEj1/hvW5PUnT+N7YrvnfKy6fm7+CqTTSlNEpBeq4W/onNKa+a/HIyUXnb6fHMTiJPos/knrK0Cb9J9dcyvCuC1v/fdtWhlanv4ytFsvTjagCnbqS0MQwgKAoyafBwYAWAbbYpaFQlDt90jSk3XGh8qyqMQTBl5ylcPeIQqYLEzPdFA/nehBBm9kAxlU1Hc8pbUYfMkF3AtdiK4fyYK34+WSCxi08e7Z6zcGTjdDuVyAlySAmjEkiTiwbt3BfS2IC6ua2Wo+sjsKel0EsCJ3lQX8XnoWhEmEiXNRL+QZEEjDleMuDDVNtkNRFJyICmQHpKVuV4wyWBwWzVQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JawjPxef4qgJlssa8jCCm5biJAz+0amEDqBicyxvJZU=;
- b=Juf7rdM1cC679vj3tYjo+96Kq+gJeaOv1jQC8+OkglFQJhAUM896/TlwP3xxCkg/46853ISiYlzYy1QP1qyWui+xO3N/ZwUpEDVVPo6sFrGJ+jrdVHFIXgwU/4kBBEkp9+m0QS/IRAo14LcGti2p0AcKQi86JX6w3BEpHjF3ZF3x5YHqIiDBHHg7YmcNuJVz+wk51L/7l49OPyYtVKlgnWpI9NLMtLmuICfzBIbAOx3mnDFmUddJJsvLA1BH/b5+8fW0RbjStgjfA3WPUEhjaD0lO7e301KIPs47z+EsvG8HaCt4i+McjUHkMN7276+Ue3u6tcgE+60yg6fcUYinpA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JawjPxef4qgJlssa8jCCm5biJAz+0amEDqBicyxvJZU=;
- b=mHeA1qM7OerameNPrs/H+iWDq+MfLW3oJQ43UCFim5g8lPC1Z3ujurbiD2twJfdW3aXzydEWe2KEu6FA3SCXY63dUselrUGet+NRM3iiYuEbJ3iwHOI+zodEva4eDEDd9fC4E78JyyMI2WggI9DZK/jYbAOJw/XMD/Tzx+/a5x/MasXSXtsejGDIWBw59/nnX9tSJrT6xjcGghzEAQTYYdHEycvBRmGMQP7aVEhpHrsXSN6FSWbm8ktT8HdKLxtbGT0eUxTvrAe2s/zmw7ur1hzdYTLoHaSWkM6VTs65tECMK00n/eXWsTSgY/XDUhzWorghckFelx9z8pgwXCLWew==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VE1PR04MB7264.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 20:36:31 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 20:36:31 +0000
-Date: Mon, 14 Dec 2026 14:36:25 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BX69hCXQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797280746; x=1828816746;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=41kV/bqJ1TTKUqjNlTcBAQA3DG+GfUaT80WOVqELO/A=;
+  b=BX69hCXQK/xGcJjsZ4XG+T+sWmpXSMp2v1fezQ7daP/QIRbxf1y43P+H
+   hKT1YfvLRmk6qJSVVUxVHPrycu/3GO6rAHyCvahyUS6i3yauJpu5ke9RC
+   Jp+DDCiHXd3e6ufDPJjiwLFPpO4lY/Qu6vclmaLfNSCgib/Eitsu5uvpy
+   eWwb8DeCinkGX+xL0Hua3rSpZ0dmqrFyVny4i/aXcMFSs5B7vtiqdoXT7
+   eWfF7SXFHA24ImPuOVlzKtul59Nv64mtHj1rHhf5JPErHooHU6aQKlN6W
+   C5zkPYhs+DidHPTQ0tFMYugbcIQKNrVckjCS1zDsqsPPtQNmiEYsL/XHS
+   Q==;
+X-CSE-ConnectionGUID: P7Hg2MF0RouQgV/uDS4n7Q==
+X-CSE-MsgGUID: JvA3d+khTNGyn+9WVpCmsg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6334585"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6334585"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:39:05 -0800
+X-CSE-ConnectionGUID: 00qqEevvTNGCjHwYHeNj9Q==
+X-CSE-MsgGUID: CJkt3YAtSjWgyv0mevnmvQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="16951552"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:39:03 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 14 Dec 2026 22:38:59 +0200 (EET)
 To: sashiko-reviews@lists.linux.dev
-Cc: Sai Sree Kartheek Adivi <s-adivi@ti.com>, dmaengine@vger.kernel.org,
-	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
-	vkoul@kernel.org, Frank.Li@kernel.org
-Subject: Re: [PATCH v14 12/20] dmaengine: ti: k3-udma: pin owning module
- while glue clients hold a udma_dev
-Message-ID: <ayBTSb6i5eL51JSx@SMW015318>
-References: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
- <20261212-dma-upstream-v13-v14-12-016c68ce1fba@ti.com>
- <sashiko-outbox-264549@kernel.org>
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-264549@kernel.org>
-X-ClientProxiedBy: CPBP307CA0005.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:1::8)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+cc: linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+    amd-gfx@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
+    intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH v3 09/16] PCI: Do not release resources with children in
+ pci_release_resource()
+In-Reply-To: <sashiko-outbox-269384@kernel.org>
+Message-ID: <e3592c2f-8d71-4666-d35a-4ea463d43bc5@linux.intel.com>
+References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com> <20261214193310.1954-10-ilpo.jarvinen@linux.intel.com> <sashiko-outbox-269384@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -98,209 +80,79 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VE1PR04MB7264:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 1c9ad4b8-86cd-4ea5-bde7-93d508f75c2e
-request-id: 53e0f6aa-1e2a-453a-d228-08df5a21efce
-X-MS-Office365-Filtering-Correlation-Id: 53e0f6aa-1e2a-453a-d228-08df5a21efce
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|19092799006|22082099003|18002099003|10067099003|261026140227099003|261021123027099003|261021121427099003|261022105027099003|261026121527099003|261102130727099003|261022075727099003|261009223027099003|261028144727099003|261102123227099003|6133799003|56012099006|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	cuVpeU5aTIgTRSS/LL1FEVFkav3wEXsLusCjM8pXvVKR87OVe+88oygWqlm3s6rvMgOKbRB+pbeDhmDWUTOoCaInMPO8CTAkel/rKrQqaCLYC/9V40xhjTvq4Ds48MBjvgpOQf0i+RBhI3AF/Dql2gnQQlTjEVtdLG1jbNNUuDDeakjlIeqKbfs6bp6wlYrlZHCI1GuzRz23H0gSAVDjYhUS6awWs0cAaTeLisohum3qwaX2UwQAVddcGf14kUi9tVMdlYi4rDs6ht4SQHtdwZj9qdmhahmvVnBobenMDIo3foDAfAO9RkowgcV9Jvh8fULZpuz0a2eOM4c5F8VgcWjXK9LoTJNz0EwLDHAjQx5Uxkk/11lLHx3U2GHCc8wNMCXc1Esm2BlccxhgHfUJsVeyzIiSfCo2M/XNVuky04KeFAkPl/bfByO7vP3ygudP0iUML2TPZZix5bRtym1LP1vDhbXyhWp8S4sC1801Fv87EFz23YJavsl8AHD94HteRHfUHVufFmL9cHWDjNBafiaIIdQt5aIFE35+8sbOhIve0Evjbe6lloK0naiWRjL8s/fNONknKN3G+XJmg29UxGr6+/jKHKipZrbp6GbP8F0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(19092799006)(22082099003)(18002099003)(10067099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261026121527099003)(261102130727099003)(261022075727099003)(261009223027099003)(261028144727099003)(261102123227099003)(6133799003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?iso-8859-1?Q?GFLLpxnSf1du94o2kzY7XSWLl+hE26uTE2LXKmf3QrfAa8N6oAl3TSQOH1?=
- =?iso-8859-1?Q?tFTcLt8Tkp4oHknL8s15zm2KPrGUXOQZUj7/lD2TIX8ciyC5zYXesXnrOr?=
- =?iso-8859-1?Q?0RDqzu2Ooi+45gaKKDb08n3AAOcyq4iKNhDQPxwLKRraIrIn4QF4Zv2l7W?=
- =?iso-8859-1?Q?NrD8UW6A22XnCxcvYIuzwACe+0UqOnlKb8Wo5E8IW5lx/BYM59Sn17a+zp?=
- =?iso-8859-1?Q?WruU+89WkqEOsU87122zNUjM/5tMhYXJfAEkGLdaLWUn7oIaX6QfyfynCt?=
- =?iso-8859-1?Q?4pMPvErvSya0TNyFhQN5HQEUf1BWW3pKAmOASatHe5LNVYNXc+1Fq4eXA7?=
- =?iso-8859-1?Q?v4gn8Vu1DfygtDAXx/ADPaTtTvhVp+NJ/DfA/2NiRsaKQNhuoKrMeBXQsV?=
- =?iso-8859-1?Q?VAGlxr/J8GdOBYH5hHdoank7rQNGjf+etaqp8le2CkGJMrGImXwnJpHQi0?=
- =?iso-8859-1?Q?SpdznUc/s/H8uFZeI1d9IwuI6QyjALzeOUGkjh5O+CxygytlYYF5uPwISa?=
- =?iso-8859-1?Q?vfaaNsYKYfKlfv3GKYUO39RXdyBc6jJvWKp1vDvJOBGxWuQn9hr2dMWXY6?=
- =?iso-8859-1?Q?IWFE872OGkCKVPGhhpNW643ORtwN6WU00WDk0o2mceGGAckc5UJmmhD/gP?=
- =?iso-8859-1?Q?C6UUVIOQ84NT3wji2Tl0UFbY7tS5fY6xD+j6CYFNqG6rCLhCcyAl6kt408?=
- =?iso-8859-1?Q?gioec/FsEkq4yls21vF66hBBjS+fGlXCoGw+6vHV/dNQrZ4BHxky7Vhqs0?=
- =?iso-8859-1?Q?2vSJe4bqfyWZ3FpTcrhEwzJ5vip/SD/x9pwr0Sw2nk5AmyVEVDF4FLRkKy?=
- =?iso-8859-1?Q?IgwyHFVZ6X8c/Tg2tlMEm6FmTcxVRsfWaVjVEC8P/dTZ4LveVxGXctp+WV?=
- =?iso-8859-1?Q?GycqccANzZZC1tS50Fr3Cqsp1t0oDisTx8HEM78OzeSuCMbC7LddlQUxrT?=
- =?iso-8859-1?Q?4yC4NSj30taTbL8ovYH2S4fL0kNkykPIo7MRN7NtKK1lJtpdzZS17upDLR?=
- =?iso-8859-1?Q?i3guF9grui7gqQOvJqhxm/dTRcW3Z17fIZl5vzXi2R+1f7qI+vWWk+ryf9?=
- =?iso-8859-1?Q?/Fy4XYg5p56ujyI1M8i3yOcFlA3lt5utsQ67vZkOnWD4Fk+n4bT/Pt5cSf?=
- =?iso-8859-1?Q?qWEI+bE8tc+8dKr1dti2fEiitlAZUrtAm8sd7U3pbgGoQ8n+ngsiWJdvZJ?=
- =?iso-8859-1?Q?ra/8ZpeZYKTmIBSIVCLw54xmKg7Jkx+h6vA0d8SDEim5bwkDh0K5eNPHJf?=
- =?iso-8859-1?Q?tqOny7XEppwqQ5SNtEobfOcIzbelwQKZZSpIvsfDVr0JEkbGYjPGiO1/h9?=
- =?iso-8859-1?Q?bZsDnVlCHNHYdL7/RMYPbHsAVhwHqam61qGnReLEg+OqveHy7R6XI9xOhY?=
- =?iso-8859-1?Q?xo6N/t5wah4yAqDa/ojwLa23q+7y8oLq8Xu5VoZMWNXv0PniYgru/98/9C?=
- =?iso-8859-1?Q?FDsvFV3dejEbDMUtx5Qqrp70loTKH1UikM3ibyGCTpT4jAUrerkqs70VIc?=
- =?iso-8859-1?Q?bFAwhnFAOIrtb7NEjO1NUfisWbB9CNeE5iVcuvBWo9DaDe52IDxkU9o/HH?=
- =?iso-8859-1?Q?k2QHjMcjW9Mj9d7WzJs2OVmm4kTz7CRcRzS4JGQicyUZ+N0Rv+tgPY7YyD?=
- =?iso-8859-1?Q?+hvn3O+kFy9msr50s9DRMrRybUfbmSIDmY478QmXTCTHNF6EbJrf4tdqtj?=
- =?iso-8859-1?Q?4I3YCf+keOEu2c1ZfaRoGtSXwaqrKch8EnPIdyRUHHfiaAfLTnmDJrYL0E?=
- =?iso-8859-1?Q?5aIkdF7ySaPjpaZIjgMRN9f4+qgXZf3N4cvD2QXCytXMreykwzFRJhy37N?=
- =?iso-8859-1?Q?IRu34xtuCxyVliO/HWq9dH5zVirHuTt9H7z5LiBs3m3NLHgx54qr?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 53e0f6aa-1e2a-453a-d228-08df5a21efce
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 20:36:31.5870
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: wWWNTf3AK7CbxLT6ltmVSoqPhh44BG6K3GADGc2gn5fIoS7e/IFsz86t58Kjag2uAspzqA81vWOgDQhb/JNyTORxdFSke4ib6W3LKekXjhM1QFyF52mms6/vvOQUZiZH
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VE1PR04MB7264
+Content-Type: multipart/mixed; boundary="8323328-1128544652-1797280739=:44090"
 
-On Fri, Dec 11, 2026 at 08:33:00PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] dmaengine: ti: k3-udma: race in of_xudma_dev_get() without
->   device_lock()
-> - [Medium] dmaengine: ti: k3-udma-glue: double module_put() on repeated
->   channel release
-> - [Low] dmaengine: ti: k3-udma: dead ddev.owner assignment in
->   udma_probe()
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
+
+--8323328-1128544652-1797280739=:44090
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+
+On Mon, 14 Dec 2026, sashiko-bot@kernel.org wrote:
+
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] PCI: missing Fixes trailer for pci_release_resource() bug fix
 > --
-
-Please check these problem
-
-Frank
->
-> commit 1485198a9ca5f63f6104b4b1778e85909884fc4b
-> Author: Sai Sree Kartheek Adivi <s-adivi@ti.com>
->
-> dmaengine: ti: k3-udma: pin owning module while glue clients hold a udma_dev
->
-> This commit sets ud->ddev.owner in udma_probe(), takes a module reference
-> in of_xudma_dev_get() with try_module_get(), and adds xudma_dev_put() to
-> release it when glue clients release TX and RX channels.
->
-> > diff --git a/drivers/dma/ti/k3-udma-glue.c b/drivers/dma/ti/k3-udma-glue.c
-> > index f10f61a40f914..34b282d9a727a 100644
-> > --- a/drivers/dma/ti/k3-udma-glue.c
-> > +++ b/drivers/dma/ti/k3-udma-glue.c
-> > @@ -466,6 +466,9 @@ void k3_udma_glue_release_tx_chn(struct k3_udma_glue_tx_channel *tx_chn)
-> >  		device_unregister(&tx_chn->common.chan_dev);
-> >  		tx_chn->common.chan_dev.parent = NULL;
-> >  	}
-> > +
-> > +	if (!IS_ERR_OR_NULL(tx_chn->common.udmax))
-> > +		xudma_dev_put(tx_chn->common.udmax);
-> >  }
-> >  EXPORT_SYMBOL_GPL(k3_udma_glue_release_tx_chn);
+>=20
+> commit eb92f8dc53560eb23b7c0b72bd6243a40db8b374
+> Author: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+>=20
+> > PCI: Do not release resources with children in pci_release_resource()
 > >
-> > @@ -1258,6 +1261,8 @@ void k3_udma_glue_release_rx_chn(struct k3_udma_glue_rx_channel *rx_chn)
-> >  		device_unregister(&rx_chn->common.chan_dev);
-> >  		rx_chn->common.chan_dev.parent = NULL;
-> >  	}
-> > +
-> > +	xudma_dev_put(rx_chn->common.udmax);
-> >  }
-> >  EXPORT_SYMBOL_GPL(k3_udma_glue_release_rx_chn);
->
-> [Severity: Medium]
-> Should common.udmax be set to NULL after xudma_dev_put() in both
-> k3_udma_glue_release_tx_chn() and k3_udma_glue_release_rx_chn()?
->
-> am65_cpsw_nuss_free_rx_chns() releases rx_chn->rx_chn without clearing
-> the pointer.  If am65_cpsw_nuss_update_tx_rx_chns() removes RX channels
-> and returns early on a TX init failure, a later remove or ethtool -L
-> retry calls k3_udma_glue_release_rx_chn() a second time.
->
-> Because rx_chn->common.udmax is still non-NULL, the IS_ERR_OR_NULL()
-> guard at the top of k3_udma_glue_release_rx_chn() is bypassed and
-> module_put() runs twice for a single try_module_get(), underflowing the
-> k3-udma module refcount or dropping another client's pin.
->
-> > diff --git a/drivers/dma/ti/k3-udma-private.c b/drivers/dma/ti/k3-udma-private.c
-> > index 44c097fff5ee6..2f40dc1b01a73 100644
-> > --- a/drivers/dma/ti/k3-udma-private.c
-> > +++ b/drivers/dma/ti/k3-udma-private.c
-> > @@ -48,16 +48,35 @@ struct udma_dev *of_xudma_dev_get(struct device_node *np, const char *property)
-> >  	}
+> > pci_release_resource() releases the resource using release_resource()
+> > which detaches the resource from the resource tree together with its
+> > descendants. The descendants remain attached to the released resource
+> > and keep their addresses. Once the resource is assigned elsewhere, the
+> > descendants may end up outside of their parent, corrupting the resource
+> > tree.
 > >
-> >  	ud = platform_get_drvdata(pdev);
-> > -	put_device(&pdev->dev);
-> >  	if (!ud) {
-> > +		put_device(&pdev->dev);
-> >  		pr_debug("UDMA has not been probed\n");
-> >  		return ERR_PTR(-EPROBE_DEFER);
-> >  	}
+> > None of the callers wants that. pbus_reassign_bridge_resources() only
+> > releases bridge windows that have no children. The BAR resize rollback
+> > releases the children before releasing the resource itself. The BARs
+> > released before BAR resize, however, are released even if they contain
+> > regions requested by a driver, and the resize may then move such a BAR
+> > from underneath those regions.
 > >
-> > +	/*
-> > +	 * Callers keep using ud (via function pointers stored in it, e.g.
-> > +	 * ud->psil_pair) after this call returns, bypassing the dmaengine
-> > +	 * core's own try_module_get() protection. Pin the owning driver's
-> > +	 * module here so it can't be unloaded out from under a live glue
-> > +	 * client; xudma_dev_put() releases it.
-> > +	 */
-> > +	if (!try_module_get(ud->ddev.owner)) {
-> > +		put_device(&pdev->dev);
-> > +		return ERR_PTR(-ENODEV);
-> > +	}
-> > +
-> > +	put_device(&pdev->dev);
-> >  	return ud;
-> >  }
-> >  EXPORT_SYMBOL(of_xudma_dev_get);
->
-> [Severity: Medium]
-> Can of_xudma_dev_get() race with driver unbind and trigger a
-> use-after-free on ud or ud->ddev.owner?
->
-> of_find_device_by_node() only pins struct platform_device; it does not
-> serialize against driver unbind or probe teardown.  Since ud is
-> devm-allocated and device_unbind_cleanup() frees devres before clearing
-> drvdata under device_lock(&pdev->dev), rmmod k3-udma can race with it:
->
-> CPU0                              CPU1
-> of_xudma_dev_get()                rmmod k3-udma
->   of_find_device_by_node()          delete_module()
->   ud = platform_get_drvdata(pdev)     driver_detach()
->                                         device_lock(&pdev->dev)
->                                         device_unbind_cleanup()
->                                           devres_release_all() (frees ud)
->                                           dev_set_drvdata(dev, NULL)
->                                         device_unlock(&pdev->dev)
->                                       free_module()
->   try_module_get(ud->ddev.owner)  <-- use-after-free
->
-> The same missing lock lets of_xudma_dev_get() observe ud and pin the
-> module right before udma_probe() fails in of_dma_controller_register()
-> and frees ud, returning a dangling pointer.
->
-> Holding device_lock(&pdev->dev) across platform_get_drvdata() and
-> try_module_get() would serialize against both paths.
->
-> [ ... ]
->
-> > diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
-> > index 8a8e2b5e0f473..1df869ecab2cb 100644
-> > --- a/drivers/dma/ti/k3-udma.c
-> > +++ b/drivers/dma/ti/k3-udma.c
-> > @@ -2693,6 +2693,7 @@ static int udma_probe(struct platform_device *pdev)
-> >  	}
+> > Use release_leaf_resource() in pci_release_resource() to return -EBUSY
+> > if the resource has children. Remove a BAR that cannot be released from
+> > the saved resources so that the BAR resize rollback leaves it alone, an=
+d
+> > fail BAR resize if it is the resized BAR.
 > >
-> >  	ud->ddev.dev = dev;
-> > +	ud->ddev.owner = THIS_MODULE;
-> >  	ud->dev = dev;
-> >  	ud->psil_base = ud->match_data->psil_base;
->
+> > pbus_reassign_bridge_resources() checks for children without holding
+> > resource_lock, so a child may still appear before the release. Remove
+> > such a bridge window from the saved resources too so that the rollback
+> > does not release the resources underneath it.
+> >
+> > __assign_resources_sorted() releases the resources it assigned when
+> > rolling back an assignment. Nothing can be assigned underneath them yet=
+,
+> > so the release is not expected to fail. Should it fail anyway, keep the
+> > resource assigned like the resources that do not need to be released.
+> >
+> > As the release can now fail, log both outcomes.
+> >
+> > Signed-off-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+>=20
 > [Severity: Low]
-> Is setting ud->ddev.owner needed here?
->
-> dma_async_device_register() unconditionally sets device->owner from
-> device->dev->driver->owner (already THIS_MODULE via
-> module_platform_driver()) before platform_set_drvdata() exposes ud.
->
-> struct dma_device documents @owner as automatically populated by the
-> core, so this assignment (and the corresponding commit message claim) can
-> be dropped.
->
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com?part=12
+> This fixes pci_release_resource() detaching resources with children and
+> the unlocked res->child check in pbus_reassign_bridge_resources(), both
+> introduced in commit 8bb705e3e79d ("PCI: Add pci_resize_resource() for
+> resizing BARs").  Should this include:
+>=20
+>   Fixes: 8bb705e3e79d ("PCI: Add pci_resize_resource() for resizing BARs"=
+)
+
+I don't know a case with the current code that would trigger this, thus=20
+the tag was not included.
+
+This is more preparation for future when lots of things can happen that do=
+=20
+not today (so this acts as an added sanity check).
+
+--=20
+ i.
+
+--8323328-1128544652-1797280739=:44090--
