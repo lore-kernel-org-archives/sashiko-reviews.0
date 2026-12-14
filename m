@@ -1,91 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258981;
-	b=vAP4Xgqy5gzNxn6RLmDhZtJPUNUVskvs2tFzdC/Ay2HCifXXXoXdY9/74vTqA3Tzwoqq
-	 ERHcL9w0mCIm0rAafuIjYekYpIMErAA6NH/ShFS5RBszjZa/TklR86XXrTq1mlGd3swup
-	 w9T33yeqX7abghlE6Q7c2a4WT+VZKy6/kLHzm/OS7TcpvdRRyd4kV0QoBYjP4979RcA3U
-	 B7RvCbQ3Qt0qBXXoLW+peAHtjlljui2+LvGhxBDeZZM7qDrlp0YjQcW1eHZdt5uYcpzvT
-	 I7nPycR04TJJYr+8ZRK2M0ljpTbrysiUaB5P37Q2W4HsclC37b2lNELtMcUfuLooCKA==
+	t=1797259126;
+	b=MJv8tSLbWdDpUfGsgkrdGEkRhZr0HxFFIzfcHDQB+W25iFVFn6/v72Qn6L98D40Hd8ig
+	 G0zt4jpDHVUeksphGVIFSnAdxUUIRqIFbyENVJFvqKnVlGf78rhGBH7nVGk9I9vk6VlI7
+	 oikmUwcwfkTGjNrRnjzIT4Nc8XWVCvwB5wP6Hhuyt4RYV0ObYCbj3CysTBKJY57UFTBJ7
+	 BN6RUoZ7y+PDJk/zy+bt63L6IEb6N1fSBoXj5q+3xUhG92uU/e9dLzbHACEehe+yZSp7L
+	 E/I6rFOi2nZkRfXUHIkw+BsEeuZmlTnduxmo1T/j+dh+Vos8bs9M4dActjHWhdzWDrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258981;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259126;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=f9VnXgsHwKCWhV2l8S2bNgq/4HJ6qmXYJrh6XUqi0No=;
-	b=utHttFxdSh8PIGONOCzK55ga4iJV2Oy+U7ggIsubpOPbyOIxKiHcU/4et0HAukDIRMKU
-	 KzXhtny4yYMYPeKRzqhpaj3WjdFy6qrjC69DGgZg3w3ttUsfD+PDDNhE6oQQBokK/gMio
-	 mwc3dKmVh8NuOHB/kRXMXuozgYQl4QMzClFOZrsTG3AYuMRUldgpfCbvw+4VnWTF2xDi6
-	 yqwG+yNoyg4xAlu6dAzljQ5hBineXI5BZNOENoxqXnWXvHPtFaWXyLNTYJP6SceKQhl4+
-	 4FWSoLnwFSvHPwxtx2vAqEcVM2gfqPYADA4gdcpnBjU3uCoX9oVMv0KJ1A6ws1RAsHQ==
+	bh=7/EbD8rF9Di1tFSIzD3oKOeb9N51KHkLxys52xH6bps=;
+	b=bCZnIsCmiKITDie4917HV1E8ezI9jA6or81KaKaynm9XEeiWcPrHnS3LBFj69u0Bz3+8
+	 KA2fMO/LLlOwOWFOOmXHOzQfe7tW56Xkbg5i5iotS9M9cJ9AXiJIFZbIEzr20nHaZLp3G
+	 km6wH8vyAHC1KoA3Fivnt8msl/fBD+X//s3WPvLHpO7UzkkLforMUVOCnLlbMDrUWaAZy
+	 baSYe1F7cCEfTONVMP7BxW/n9JQS2kKU0ubTkw/4aKHcQrqD/abnfLj7A6pzGJ5YN7qdb
+	 a+oZqaZnZpz2Q5jGXc+QAPVqiay3htsmMDvRtuaU+lFkCtOsEzBqK3DwzxDU4s9qDHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="z8Jj4/Xm";
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=prHfLKkk;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23D06606A31D
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 14:36:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23D06606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF5A606A32E;
+	Mon, 14 Dec 2026 14:38:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FF5A606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8Jj4/Xm
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8c5ebbc5150so2312031b3a.3
-        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 06:36:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797258980; x=1797863780; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=f9VnXgsHwKCWhV2l8S2bNgq/4HJ6qmXYJrh6XUqi0No=;
-        b=z8Jj4/XmaJpLXzMb4J1MEbzV4aSQcQ1NPILzS0Nqcre9JDf6F3jUmuOPf6MOWav2k2
-         rxRxEabrUSq94NMZY2g+E/pf4NCXyCe1VsP/iOhK+zg+9+WhWfoNYBQB2kSeuZZTNJtM
-         UJsoEVhB70wWKHyHTCqJJHVtjXP7QpgG5nyiOuYydvlEsYrTtF6r8PV9azb6d7Qpaq4J
-         2lpYOhBmByJkM3A7zfUZ5GRZqZyuo3X71mOy8b/qvSRQ0xKCJ+XWcu33E2WuobSV9Fbk
-         DgFql3huqXOOWrZi0tmfPFdjD3AnODbZn7F6eJfiQ/ARNkaSz86d7k91enbDswJW8d6Q
-         7PmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797258980; x=1797863780;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=f9VnXgsHwKCWhV2l8S2bNgq/4HJ6qmXYJrh6XUqi0No=;
-        b=bU26pD9k/ybvrcy9pQDBEWgXt3DIP2ustMOiiS1UKsw/S7j1LFCO/0yS0IVIP3qhlJ
-         KtpHAA1shTY5o/21YaBP0g1gKWTJ2vrwtnNlTwPTiDvnjXQ2jI0ChXgKM+HefcPJ8tvj
-         pmzPsAkr53mYL5iDNpacVRGWN1M2/Qv6Z3ervaSF8QMFmD98j+Z8GewaN/23PP2E0+/1
-         Rpir2ZTG72chreCTctmUx8J6JQo+1BsuuQr0sOtP7ma8zOyHqjgf0ifSvst2IK4WUZ2f
-         UntZsVuseYO/eKE3wGp0NnYHe30+Lzooy2LvBWsGqKTAORwLw3qrJDhA5DN7LvA9N1cC
-         etBw==
-X-Gm-Message-State: AB4q+uFDYcGC89q54rkpFnPtvnUBgICy2BTnBX5GR8S5yiua4oN/51ov
-	6U10dM/BA+LBN6U/WoNxCtXGKrGELBpOp5GA5hkNo6jIMuhSnYr02vgW5hE+zftV
-X-Gm-Gg: AZFdTZdaqznqNlp0WD7qdslfzMdLypSfChM2WOPRvIdRpMSbl79NT/FXFHcNAe1+9V+
-	JeSlNlEQli9TDjDGU+KzUDT/pXB5rqFmL/soZPVdjGNiyMaP5iIherc3ESp0vD6x4Z8piD1hQ3n
-	w3xQEeuH5qAJORWP3nTh8yHbr6wBZTyTagdziMSUAkt5MBA9Cy4UUrEJiygpKetY9WlvJH2ucA8
-	+pj9upLV3sbRv4SrRyqGnVdZLpcVYJoaC19y8AbBHK4wmHM2QcM9cOM8v5n3pjWAvBbElIZZ8Dj
-	WLXbjDve3rq2tiD2kGO74UkSCiXWKOnkL1l/Sft4wV2/GEwBK1NrGDX7r7hlF245aLbPDAM9b3j
-	wBfPdzVqozVwowMKghNOL+l5sKzvpLbyI7hi8NdoY4ppD07nhrJ3llShZ2W1z7o5xd5aYQr5ve0
-	f03RK7lHSFib5NU/pbBIb68wtpeLpc946FaQ3FZSiB1gJUoFGe4l6pkAEJs2ThL+cTy/24yEIbp
-	Ox0EvnpRSXCNH3Eo5V5hkQ3WQVPWQUPyrBtD62s4u+0LpPNk3NMnJnAc5L+qAsXw1CxyFUu/82F
-	REq9FsNbPoJIN4BPfslcZ0dk0KCjqROwvMBgzDiGQa4SFjZ6R/Hyw9e/8l2eGD8=
-X-Received: by 2002:a17:90b:390e:b0:3b4:889:883a with SMTP id 98e67ed59e1d1-3b8ea030b48mr5018368a91.66.1797258980325;
-        Mon, 14 Dec 2026 06:36:20 -0800 (PST)
-Received: from localhost.localdomain ([182.220.65.167])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90b9cb2sm10750821a91.0.2026.12.14.06.36.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:36:19 -0800 (PST)
-From: Chanho Park <parkch98@gmail.com>
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=prHfLKkk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1797259118;
+	bh=7/EbD8rF9Di1tFSIzD3oKOeb9N51KHkLxys52xH6bps=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=prHfLKkkhatAOstAC9tvn0SLYdoh8nsGhfeKSuAZJW11vfpYM2LS013bQCGVdLDIq
+	 TKY5++QKv5FUmC7J6V0eQ359EyL5hquXuVk87EpGpljVrxOb1BvKbWrZzk1Ub35P7S
+	 qqq6xH1wDMpjjX8kJMyPFke7y+ngAsnn8bbDxOXh4/8Z4nE532hnr+IJ32lHB3tuob
+	 RlkoL4UWM6YG16LfJCrwr8+krKwzqOqrbtObYObdWB+wpLxNC79VO5mHM4Y+WLJS6L
+	 2yNm0dyc6Y0jTXUZqjEc1v+cx4OGrA3OHQVPvCsRth3TZU+RVtJGDWFx4o06Lg8JaO
+	 fA5hFBD05vXhw==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jp2qL5szgzfQR;
+	Mon, 14 Dec 2026 09:38:38 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-scsi@vger.kernel.org
-Subject: Re: [PATCH 4/6] scsi: ufs: exynos: Gate Auto v9 HCI clocks while the core clock runs
-Date: Mon, 14 Dec 2026 23:36:17 +0900
-Message-ID: <20261214143617.637310-1-parkch98@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-268568@kernel.org>
-References: <20261214-exynosautov9-ufs-host-v1-0-e191348a384b@gmail.com> <20261214-exynosautov9-ufs-host-v1-4-e191348a384b@gmail.com> <sashiko-outbox-268568@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-rt-devel@lists.linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v15 02/58] sched/deadline: Hold a reference on the deadline donor of a boosted task
+Date: Mon, 14 Dec 2026 09:38:03 -0500
+Message-ID: <20261214143837.763930-2-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-264111@kernel.org>
+References: <cover.1797008330.git.mathieu.desnoyers@efficios.com> <76e70e9d1ade105c3d65bce68ac3f2891f58a0fe.1797008330.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-264111@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -97,21 +71,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 01:15:59PM +0000, sashiko-bot@kernel.org wrote:
-> Should the POST_CHANGE / PRE_CHANGE ordering apply to all Exynos variants
-> rather than being gated on EXYNOS_UFS_OPT_HCI_NEEDS_CORE_CLK?
+> Can dl_set_donor() leave a non-deadline task in dl_sched_class with
+> dl_se->pi_se pointing to itself?
 
-Exynos7 and FSD also have gateable core clocks. However, the clock
-definitions alone don't tell us whether the vendor HCI registers
-remain accessible with core_clk off.
+By reading, the steps hold, under two conditions. First, the fallback
+must make p the donor of O. That needs DL_DONOR_TRIES failed reads in a
+row, each one because another CPU changed the donor of p. Second, O must
+then block on a lock that p holds, while p waits on a lock that O holds.
+That is a deadlock.
 
-I've only reproduced the shutdown hang on ExynosAutoV9, where reading
-HCI_CLKSTOP_CTRL after disabling core_clk stalls the system. I'd like
-to keep the ordering change local to ExynosAutoV9 for now so we
-preserve the existing sequence on the other platforms.
+For a PI futex, the chain walk finds the deadlock and returns -EDEADLK.
+remove_waiter() then sets the donor of p again, from its own top waiter.
+So the state does not last. A kernel rt_mutex does not detect the
+deadlock, but the kernel is then deadlocked anyway.
 
-If testing confirms the same constraint on other SoCs, we can revisit
-the common ordering in a follow-up patch.
+So this is a short-lived state, on a deadlock only. v16 does not change
+this.
 
 Thanks,
-Chanho
+
+Mathieu
