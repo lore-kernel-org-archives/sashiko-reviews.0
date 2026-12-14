@@ -1,83 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797278675;
-	b=3nFEdFFFp6YBz1dcn2OG8UHfyDUlhX2zmlXi33vdmFVVyxzOuj/veuNtmxUSurp5m39L
-	 KLld42Hbg/a4PsHidkSIBWcAOC1rUolohale9giHQIKRDQYFNOFvtmnpYpwaCEBFNRCWh
-	 Hl7XycQItr/UxtxJzVpgx0Kh48uNuA2uEVo6nOYqiF3ox4ZTyq2hnjGVJpiLLCEIvU1qA
-	 MukC6jR1+/qu3BLqqFMLr1VhcEesMKk6mQa3KpNdGy2h4YdlqCUMGHdecw/o0fQMEX0Ao
-	 1ivuacQKpDVtCFGGW0FMtQNe5apt+EF5rd2eNiQTN16KOshQJZK2b0OOFG/bW1Uwbew==
+	t=1797278734;
+	b=4G6to7avv9yvCj6j2zZe09Vv9/Aq/+m3ZVvNjdy3sZEtMR28Jc3PBwap7lirNYxy1myJ
+	 xWWjqSyziAoQZiv52ssxb6Te3mg93Ug8lrL7kUcd9cREdq/GPeTUTgJZBeRL0YP0LiU1d
+	 YOC4o8V03wzBtiYVqK2dER775SZuHIr9LSNwgZxq9kjcUSU0E50+v3Xhx+3N61jK8JEGc
+	 7D5cu+mRZlSi88hQA1YQFI4bzUSpgQYbzCuI2HaiJAkmK1iaMARECSR6LruVkfOwj5g8K
+	 hYNaqTCnqr9POaEy1zprja/BN3R1Uoo+sDk0T6n3qhxBMhTIMhgzXLKnHvEGhV9GJHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278675;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=fZghGsueidqBYMLTM759kcJPjHCFGpEs0gKa0b/9uts=;
-	b=17GJcj2BJD5IfY8R3IPpqQFngpjRXLK8TUhZj0pKQ6nEqRF8j8k88aHOxqIE62ILrBld
-	 fyzGPn0EyH1fhJdW0lw7VzuwMcvzhT7G6oUzW4Cd09Y3fEguVuEX3KJytm/riOA4a/q0W
-	 IOys5V53dwwmAa2kQlgolGcyNrBuEXpPjZeezail5EZjKS2I0wnc7Sh94wxrDyWEXO/Qw
-	 EXqCG7lXw00vF4hovPrYRCUEwwRDIU/AOmtl5oLuI5lq6MmbAV2bctHZDg7ej5zNC9s3V
-	 9WgplRUj4sv54vtgWDwOJfsDsBqIzVsMHF0PPa8OzAHFZ7bPBCyj+LGYLZi3tXgqSTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797278734;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=75sLLlsZFL3cCqqjssQgzP+uReW7NJTL3vquTNmde7A=;
+	b=pEQ5pY/Y3APRjlwxljHvAo/xrmCRjueDfTPosNqo5vDZtYFLm8tCMVVZasxMNhqZsPBB
+	 8AmIrvIVv+szwZZ35agPOe2F7flVBWFDgwe+w9fn8FItrYgNjrTjfSxoDDCq18feFK9wc
+	 WXe0A3uF44goXXW+yp006C9TK/eWW6BtX04Q5Y1LRJ2Y2coj0Sp0G1aidkyFrYn/cFx48
+	 9Wb5Y2EcoAlgAgYAarJ7kcmUpg7oC+WHJECZme6U+BHvzTqztwbMjkgxtRCdhwbcWeIVo
+	 ycD6Ir0pNnwj5fqoBq41WnoU21jB4NuNKlsR8Z7uM+4Ybv/Oc6S9srNl5ELv8LHwtcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bdPNWjuS;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BwvkSO7O;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QuJpkRqH;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11391606A31D;
-	Mon, 14 Dec 2026 20:04:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11391606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECCA1606A31D
+	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 20:05:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECCA1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=bdPNWjuS;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BwvkSO7O
-Date: Mon, 14 Dec 2026 21:04:30 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797278672;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fZghGsueidqBYMLTM759kcJPjHCFGpEs0gKa0b/9uts=;
-	b=bdPNWjuSY/RTbs0/2guXsO+cMC2SLXrhHOq7TixnWG04JdCeSNOfJP4PPO9F1yfsJDd1+7
-	NMOwHZd3hFdIvoTuIZgpXKvFmUnzgMbXULv8dhGONh8C5bzPmYOp9uxMTmmFy89DCgsp6a
-	d6UUEAVuv/csbxUwcyv9LW1Vl9qr80I+Fpgqwb0TIDg5f5Ezoi2tBjrCu7St11RQ8jxrH6
-	y8fbpUnWGAQfM95+cat0UQZBvOkNrhC6+uvEuYl4QPw4gPkxs+ZTZoAZhr2DnB1uaVMkGH
-	23JmKhZVvdp+tdKuBlvh5whqL1GtGMgIOc2oiDHUriJmYcz17H7+4UWyfagwnw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797278672;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fZghGsueidqBYMLTM759kcJPjHCFGpEs0gKa0b/9uts=;
-	b=BwvkSO7O1duwa+pVR1Y5JB+dYMPJrzJaTM+y+PRft1rTmuN41yN6FeEZAcq8gH335q+NRh
-	qfpwTpXqHtiGWoBg==
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QuJpkRqH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797278734; x=1828814734;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=75sLLlsZFL3cCqqjssQgzP+uReW7NJTL3vquTNmde7A=;
+  b=QuJpkRqHn4+FM5wbB2OPa8vl8RFvC+khuTy+l1u1AiRR4StgaV+jccrp
+   aQPvJDhOBjrF5G1A64GATHHXhxcYeIWLBNOHbZNwD+fG8SB1Z8nL7UPgn
+   bBSZqOzA9s+3WlThwswjRBXv9t03qEBgC16+AUS3JC1y1c4z2lU+RKCTr
+   DJNe6UMzp8WzSSZXNKTUTU1QElQG+zKg8ZkLlvQNkYTsrU+d2813FzwaT
+   qDgj0febWZ/RJteEUlHR0DwwQINZRzj45inQ/MAFJOb+lpttTswvcvCT2
+   7zq/BziGGqslBJdrDfvBerEqf3ZZ6ciFwSfOKoS+vfoWsBqxefn1BqY1G
+   Q==;
+X-CSE-ConnectionGUID: voFpAL5uRK+up9V7Vbw8Zg==
+X-CSE-MsgGUID: O5d572A1RPC/LgayoDbSXw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6237884"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6237884"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:05:33 -0800
+X-CSE-ConnectionGUID: tc6nCGokR/OkaNHekdpO5w==
+X-CSE-MsgGUID: B2TvC3TiS8uip8gRXg/Ntw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="16675426"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.177])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 12:05:29 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Mon, 14 Dec 2026 22:05:26 +0200 (EET)
 To: sashiko-reviews@lists.linux.dev
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Emanuele Rocca <ema@debian.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 03/11] kconfig-audit: Add the configuration checker
- code
-Message-ID: <ayBLzl6zyYe1uLR6@lx-t490>
-References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-4-darwi@linutronix.de>
- <sashiko-outbox-250775@kernel.org>
+cc: linux-pci@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+    amd-gfx@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
+    intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH v3 15/16] PCI: Keep the range of fixed resources when
+ releasing them
+In-Reply-To: <sashiko-outbox-269389@kernel.org>
+Message-ID: <a7aa9c61-e81c-6a9b-5966-2993d29e752b@linux.intel.com>
+References: <20261214193310.1954-1-ilpo.jarvinen@linux.intel.com> <20261214193310.1954-16-ilpo.jarvinen@linux.intel.com> <sashiko-outbox-269389@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -87,78 +80,106 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250775@kernel.org>
+Content-Type: multipart/mixed; boundary="8323328-665571494-1797278726=:44090"
 
-On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
->
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
+
+--8323328-665571494-1797278726=:44090
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+
+On Mon, 14 Dec 2026, sashiko-bot@kernel.org wrote:
+
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] PCI: released fixed BARs omit IORESOURCE_UNSET, bypassing
+>   mapping guards
+> - [Low] PCI: preserved start on fixed BAR release can wrap in
+>   pci_resize_resource()
+> --
+>=20
+> commit 45b5b55b9ed7f1aaa22e4f07420455740a24b3c0
+> Author: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+>=20
+> PCI: Keep the range of fixed resources when releasing them
+>=20
+> This commit changes pci_resource_post_release() to return early for
+> IORESOURCE_PCI_FIXED resources, preserving their start/end range and
+> flags instead of zeroing the range and setting IORESOURCE_UNSET.
+>=20
+> > diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
+> > index 17b0ecf44826f..effddf7ca252b 100644
+> > --- a/drivers/pci/setup-res.c
+> > +++ b/drivers/pci/setup-res.c
+> > @@ -492,6 +492,10 @@ static void pci_resource_post_release(struct pci_d=
+ev *dev, int resno)
+> > =20
+> >  =09pci_info(dev, "%s %pR: released\n", res_name, res);
+> > =20
+> > +=09/* Keep the range so that the fixed resource can be claimed again *=
+/
+> > +=09if (res->flags & IORESOURCE_PCI_FIXED)
+> > +=09=09return;
+> > +
+> >  =09res->end =3D resource_size(res) - 1;
+> >  =09res->start =3D 0;
+> >  =09res->flags |=3D IORESOURCE_UNSET;
+>=20
 > [Severity: Medium]
-> Does KernelConfigFile.parse() reject valid Kconfig hex values that omit the
-> 0x prefix?
->
+> Can omitting IORESOURCE_UNSET and keeping res->start non-zero here let
+> callers map a detached fixed resource?
 
-The kconfig-audit tool just cares about whether the symbol is boolean or
-not, so the current parsing code was doing more than needed.
+This is plain wrong.
 
-I've simplified the .config symbol parsing into either BooleanSymbol or
-OtherSymbol.  This avoids all the hex/int parsing landmines.
+UNSET would invalidate res->start (make it a pseudo address), and nothing=
+=20
+would clear that flag either (which would make sashiko complain about that=
+=20
+problem).
 
->
-> [Severity: Medium]
-> Should _map_pattern_rules() skip symbols that already have an exact
-> SymbolRule?
->
+> __pci_do_resource_release_and_resize() releases sibling fixed BARs or ROM=
+s
+> sharing the bridge window with a resized BAR.
 
-You're correct here. For below policy:
+This is not a realistic case.
 
-  rules:
-    - name_pattern: CONFIG_FOO.*
-      expected: disabled
-      severity: high
+> When reclaiming a fixed
+> resource fails in pdev_assign_fixed_resources(), pci_resize_resource()
+> still returns 0 with res->parent left NULL.
+>=20
+> Mapping helpers such as __pci_ioremap_resource() and pci_iomap_range()
+> check IORESOURCE_UNSET or !start instead of res->parent, so callers can
+> map a physical range that now belongs to another BAR or device.  For a
+> detached fixed ROM, pci_map_rom() similarly maps the unclaimed range.
 
-    - name_pattern: CONFIG_FOO
-      expected: enabled
-      severity: low
+It must be pre-existing problem, PCI_FIXED resources never should have=20
+UNSET but in practice this is just among bogus corner cases sashiko comes=
+=20
+up.
 
-    - name: CONFIG_FOO
-      expected: neutral
-      severity: low
-
-with CONFIG_FOO=y, both pattern rules matches the symbol, and
-_map_pattern_rules() will report a conflict and exit with os.EX_DATAERR.
-
-That's the case even with the exact rule override above.
-
-I've modified _map_pattern_rules() to exit early if an exact rule exist for
-the symbol in question.  This fixes everything cleanly.
-
->
-> [Severity: Medium]
-> Can _find_pattern_rule_issues() silently pass an expected: enabled
-> PatternRule when zero matching symbols are enabled in .config?
->
-> matched_symbols is set to True before skipping symbols overridden by an
-> exact SymbolRule or a higher-priority PatternRule.
->
-
-That is by design, to let exact rules override patterns with expected
-enabled.
-
->
 > [Severity: Low]
-> Will args.config.resolve() break piped inputs such as /dev/stdin or shell
-> process substitution like <(zcat /proc/config.gz)?
->
+> Does preserving a non-zero res->start break pci_resize_resource() when th=
+e
+> target BAR itself has IORESOURCE_PCI_FIXED set?
 
-You're correct.
+Yeah, right. ...I actually knew it's gonna suggest this one. :-D
 
-I was using args.config.resolve() to show the _absolute_ .config file path
-in error messages. Thus, making the report clear from Yocto or Debian
-packaging scripts logs.
+> Neither pci_resize_resource() nor __pci_do_resource_release_and_resize()
+> rejects a fixed BAR.  After releasing resno, pci_resize_resource_set_size=
+()
+> calls resource_set_size(res, res_size), which computes res->start +
+> res_size - 1 assuming res->start was zeroed.
+>=20
+> With res->start kept non-zero, this mutates the fixed BAR's end address a=
+nd
+> can wrap resource_size_t so res->end < res->start, leaving a detached,
+> corrupted resource after pci_resize_resource() returns 0.  Should
+> pci_resize_resource() reject IORESOURCE_PCI_FIXED resources up front?
+>=20
+>=20
 
-I've now used args.config.absolute() instead, and it shows the absolute
-.config path without breking estoeric inputs like /dev/stdin or shell <().
+--=20
+ i.
 
-Thanks!
-Ahmed
+--8323328-665571494-1797278726=:44090--
