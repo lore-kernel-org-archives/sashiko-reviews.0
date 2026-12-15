@@ -1,87 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360734;
-	b=4mnizXjOj9WbmKOcB5uR8BqOdvbMFQzXr5ExFFMX2lsufK7aO83l2mLMqTu8rg33hVw8
-	 41bGQxAVZPKHddMFfA1ySJPM0h/skDAyb7AelXTpJDQt8a+1MALEQgPyYQduGAHwpo+Xw
-	 MICKGzId7JDnlp4/wUXZEPJkfWqkX9P0N/n1OtBZdj4RVw2yQa7JttCvD+kWjbR3vxUy1
-	 ELwFuwsyNZhGvEOW0F5VuRRth29ENqh3qS+WQpif64Z33JauZgjPq3Bf7mZrM83gQSiZ+
-	 sAJ/mxWXLmDKWqM37dIQrLrkSlp57gefsm77CpfhjyY9+LA6nPuVREPJjo3gLCl3P5g==
+	t=1797360907;
+	b=GXEQsDjufFqRoIfGhR0mZDRoRsR3cFARxAeb0YnCU4T5d2NiN97GLGtjQcVyNYikhNKh
+	 TtvEyjvYGMNyRdqulhzk0lekA4MElInlbBI8DXAht0PL9KniGq5JmAc/DGfDBFUH1OHBI
+	 ue/HB98Q1AxnUWv2z7bXNiqgB8qRUW5azFek04iKjDbQB/y827Zv04+E9dlg+NO9OrZR/
+	 eAAmuo5W3jN7bvmHMXVjAdEHvDXNttzRKIIz0NO4vQKwFK7PrMeiZ8osVZUUCfZnjrw5N
+	 IKGwT/pK12R2PhzflY0cUH+15OVNpf88BeB52dpFqOVsuXqEkB0BD90KC1qajI1y1mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360734;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=LIHLG8dvgJzUjX1vlbo2ujq0oXMHbaQrLDHBoAowk9E=;
-	b=DHttJTHCwu6Xsu5ugEmolLE8AeiT7H9DIhuFgUB/xr6I0ErmYB8yDmHhQR7RKwY6mrFl
-	 hv7UZ/XZot74nuNKgBhMsk1UBwZMitmEn27aQwC0FLZ9lyxJPb5ZYQBy6dAWjCLf3CtJk
-	 lAAOQ8F0WaUW01pT3QjjDVGkEvKh6GXWxPdXUHKU7BMLRI/KYX5DWpcRpNKWITT1qsx7F
-	 v7asIacARxb6QEj7pGeUFJWYno2akPfnjbP1kGPKxHCJiO4Iz2svOnYHU0+FFYWwdyZBZ
-	 7H+htF9CEIKca3iyx1BRIllf8iFH6w7pElZkBddqZrd6pTqU5JqSLwtYhSsknBNq4Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360907;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=oLmRbT4sRSDUR2LxLZVmypf/dCmt5/kxXjIA/Z8ebhc=;
+	b=X7JY+xk7l+gNZODuW2T2m4owwBs2Zwgr+2ZsB5TAQ/VMYceZao4yS3K8LKY7E5LtIzgS
+	 kkHWJs9T/X4g61+41tC9F3lA9fW1PhI+5U8zQEb9FyIwgR/0BQpHcB3Htg/7RTlhYMXYi
+	 JHtZt/qXXXw6pw4qVyGmP9n22QClK2/ssPjAfIICZWqlZy0eAOAccSAZ563ItyD1wr2+I
+	 sOp7QjVZpeXe+fSvAW0x2L9gCp1Fpprd0ODifT3cekIbKCZBB98j2FQDphp8AwGdkeagU
+	 rh3NLj074ffmfdHOL/jZRfOlbWBNMqnZbY/0eIp3PQWvab7d5P76Y0AWBYQjA2sH4YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgRb5Qyb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaLCQo8a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67806606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 18:52:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B0F7606A32C;
+	Tue, 15 Dec 2026 18:55:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgRb5Qyb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B0371F00936;
-	Tue, 15 Dec 2026 18:52:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaLCQo8a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06771F0156C;
+	Tue, 15 Dec 2026 18:55:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797360734;
-	bh=LIHLG8dvgJzUjX1vlbo2ujq0oXMHbaQrLDHBoAowk9E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DgRb5QybNyh/CvMkufHP+TN/xFA6VbVwbmM2+5aRMLXHeqxxjG4LV1GOPKgzXiUfs
-	 GcAto7bhpPrc6VIKbP/lqYOVqMOjXjS0cIP5AjY0bo1j6HrNFKaVcaZv+wfU2vl/nN
-	 iKX+RijbtuDhn02fHP71Du0tb80dKucXb3jCAO1nBxJf50RMHWE2E7V6ueALCGxUzu
-	 CIaOIgOG3TuelYEDly2la2ERuCb8AAPVGiHRYNiCqYZMWpPLSw/4VjdFHrs/4I5MV/
-	 kge3Nd05WkuVBQbhsM6PD30my+26EO5QCAepdDFEzi3qk905iwT5xAnWQcRrJg2xE2
-	 asaxBaMdgLPNQ==
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 25EB1198003A;
-	Tue, 15 Dec 2026 13:52:10 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 13:52:11 -0500
-X-ME-Sender: <xms:WYwha7-MfP2pkC5dyhaWSWQ3ysChAaGu7vg30HJSrlLhmTtfI_E3cg>
-    <xme:WYwha-DKTQutDEf58vcjNl9jAJWmdAnNAy2vJuVL6hefyxGDoQN8Rrq24Y9m7Xkfw
-    563hx2jw77e-4cSg_9M-1i-tYSSibDM3TYAMHCwBKA2gBFFE-ZD_AEl>
-X-ME-Received: <xmr:WYwha1v4HBHFNyNEr3swRdmtgLpgU7qsxmoo14HtV2apToYK5Md7vIsqIg>
-X-ME-Proxy-Cause: dmFkZTEfLOkzw6bIVY3NJBhbnJsrnQts/AemBB/M0TSHTbfs+vO7YdgA0jB8rRx4SA5GIp
-    dUec90O7spBqOaWK7STd1Y4ecRUpTislm2G6VT6BxsRkp1urpdmtHC2QunrRBmDyav1BiO
-    FjIorADqzz6Pr4+Mz0UhYPnQL7WoWMU6+MQ8jcoc9hvyuWJFBPlqb2ggKu5b76+eYUteOI
-    yiNtJp54Nfsd2Z/tC77Gpcnqwdrw8nPgZ0oY0CABQtYbiIV2FTOaYEospf7u4KBtMPT+We
-    nIxOpGnp3rHPQZDrhwunZcDI7lSkJFFnMcTlOGCojX0+dLqj1KseSUqKyRwvEzurAN5aVu
-    HU4V1Sj4TygWwVBxv1J8wSy5i52ASNTAt+U9T//u2HJvvo3UjlpO4e5cf/Di7sS0rfiqP9
-    xjlLYaa9fZtnyuuewf6Y0bnbKna/KZSwp6FtGWKVnn9yfPLAwOv8i+f1smUScPY4Rb7cB6
-    82cE93Oj1msoQORRVRanrBsPGt5LjkrI9NOYjXzVATAx3vrPpXy48/bk7IUKA/zGf2Jqby
-    FeZ0ovBlLNeJC2OJtif13wrolBEDLOLsnyNAplNzqgD7PhlOFpIR003S0244uEgVS9x+f2
-    AGeIDQHa+QYE12zX7Bj1L2F2edDjVhZ406nXJJUDGQMsgthgSKp4WKHj8AtA
-X-ME-Proxy: <xmx:WYwha2H5EiY0w8tA1x5nvFGjDS9fSN011JuzY-0m2-IjQlQNj9cMsQ>
-    <xmx:WYwha49bVlvuZCsDSUnPB2uCIavO0Lms9Q0WpTbWGtYh5DDT25lkvw>
-    <xmx:WYwha0NbnUq8bo_-V-JvNuDr1wvBlSe_eAltWZICxg7tPu3-i0nPvQ>
-    <xmx:WYwha2i00yYeNwUS3TFyfHTXF3CkVausq_I6ojSeXg8YRbHH_9yymQ>
-    <xmx:WYwha7TcEwoZnkyEh90WmcjdvLtqq49xZuVV2YgEjQSNtxXR4TWW4ffl>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 13:52:08 -0500 (EST)
-Date: Tue, 15 Dec 2026 10:52:07 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Song Liu <song@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Joe Lawrence <joe.lawrence@redhat.com>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	live-patching@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH 2/2] objtool/klp: Add test for ThinLTO-promoted .cold
- subfunctions
-Message-ID: <ayGMPw_Unw1nUMa_@shutemov.name>
-References: <20261214193703.143922-1-kas@kernel.org>
- <20261214193703.143922-3-kas@kernel.org>
- <sashiko-outbox-269373@kernel.org>
+	s=k20260515; t=1797360906;
+	bh=oLmRbT4sRSDUR2LxLZVmypf/dCmt5/kxXjIA/Z8ebhc=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=OaLCQo8aaVHIZ+XSpvPsd90xhxof0I0LYkNYR4EQnsXxBicTU9ZjG4qTofq2dlLbR
+	 ZhVSE6JglBTnMFbfoRGgqryso2k9onf3pqm1Wq+an4oJ6E8yPP0Zp1yDncFUJmV3TV
+	 Lq5mF2XaKbNCx9Tu02C2xGa+c1OiqPJ+F7yhtrQMFNTfRxaF18bOuKUOfXPcl6TyT8
+	 qXVqRZvAZlqR7SBjpu0IVCZTaiYuSOdU9RpF4cr93zMFteEaeiWStaUKFMHUur1uvT
+	 wOnwtRBcZXY5ME3jGM9D36yrSKe3EsNdblMEE5sUIeAXzP269LpC49HGOSguazmUrl
+	 osT+vyeoJaiyA==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 8855BCE0C3B; Tue, 15 Dec 2026 10:55:06 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:55:06 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Florian Westphal <fw@strlen.de>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	sashiko-reviews@lists.linux.dev,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	NeilBrown <neil@brown.name>, mt4022@columbia.edu,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	linux-crypto@vger.kernel.org, tz2294@columbia.edu,
+	"David S. Miller" <davem@davemloft.net>
+Subject: Re: netfilter: nf_tables: Illegal reinsertion into hashtable without
+ RCU grace period
+Message-ID: <3bd50b56-3e27-44f4-be7e-181be8056988@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <axka6jsj0el_pMLF@gondor.apana.org.au>
+ <179685458474.34864.12946282341720380272@noble.neil.brown.name>
+ <ayDa6MPH1bHBJ05h@gondor.apana.org.au>
+ <ayDgAKDznx-wGogi@gondor.apana.org.au>
+ <ayD6e6pN6vv1jyGS@gondor.apana.org.au>
+ <sashiko-outbox-270234@kernel.org>
+ <ayEDZ35tX7MUB-3q@gondor.apana.org.au>
+ <ayFT6yHcVClppNif@strlen.de>
+ <8a824877-1e18-4995-80ea-5a9ee602eafd@paulmck-laptop>
+ <ayGAasH-MOW2J7Oq@strlen.de>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,24 +89,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-269373@kernel.org>
+In-Reply-To: <ayGAasH-MOW2J7Oq@strlen.de>
 
-On Mon, Dec 14, 2026 at 07:44:09PM +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Will hardcoding -plugin-opt=-split-machine-functions cause this test to
-> silently skip on newer LLVM/lld toolchains?
+On Tue, Dec 15, 2026 at 07:01:14PM +0100, Florian Westphal wrote:
+> Paul E. McKenney <paulmck@kernel.org> wrote:
+> > > rhltable_remove(C_rename) from b1
+> > > // Entry is gone, lookup asking for C_oldname OR C_newname
+> > > // won't find it.
+> > > swap(chain->name, trans->name)
+> > > rhltable_insert_key(C_rename) -> b2
+> > > 
+> > > Where in this sequence would a synchonize_rcu() help?
+> > > 
+> > > I don't see it.  I'll check if this can be resolved with a sequence
+> > > counter bumped during chain rename plus retry or fallback to a list walk
+> > > (chain rename doesn't change the chain list, only the rhltable) for the
+> > > readonly dumpers / get requests.
+> > 
+> > The usual reason that synchronize_rcu() helps is that it prevents a
+> > single reader from seeing the entry in both places.  Instead, a given
+> > reader either: (1) Sees the element in the old location, (2) Doesn't
+> > see the element at all, or (3) Sees the element in the new location.
 > 
-> Upstream LLVM renamed that plugin option to -function-splitting=all, so
-> newer ld.lld versions reject -plugin-opt=-split-machine-functions and
-> build_thinlto() fails into probe_skip.
+> I thought 2) was the issue.
 > 
-> Commit 2b358510d5cc ("kbuild: AutoFDO: Update split machine function
-> argument for upstream rename") updated scripts/Makefile.autofdo to probe
-> -plugin-opt=-function-splitting=all with a fallback to the old flag.
-> Doing the same here would keep the test running on newer toolchains.
+> > Without that synchronize_rcu(), a reader might find the entry in its
+> > old location, be carried by that entry to its new location, and then
+> > miss everything that followed that entry in its old location.
+> 
+> I see, so it narrows the problem down (can't find C_rename while it
+> hasn't been re-added yet, while as-is we could also miss a lookup for
+> 'foo' when 'bar' is relinked to the 'baz' location.
+> 
+> I'll add a seqcount_mutex_t for this; the rename is rather esoteric
+> case, readers can read_seqcount_begin() and fall back to slow
+> list walk for the very rare case of
+> "got -ENOENT-while-parallel-rename-in-progress."
+> 
+> I think that resolves this completely, including issue (2).
 
-Right.  v2 tries -function-splitting=all first and falls back to
--split-machine-functions, as scripts/Makefile.autofdo does.
+From what I can see, that would take care of things.  Caveat:  I am not
+all that familiar with the code in question.
 
--- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+							Thanx, Paul
