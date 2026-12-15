@@ -1,73 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332832;
-	b=COy2DB76/2WMzhABzqCUDvnVNhMKx8NQ35sn1dd/uGq6Kbqa9xl5haDwc717fFegGP0K
-	 Ai7dAsgx6LTuSydglPXbZ5eC4sfkRWv5e06oL29Nz3a3Ji3RXQDzTjY+kok57C8Ypp3H4
-	 Zj5tdZD3ilNlOynMc5fTox2cO3FYlOCphcZ56NtG7cEn/XJgu9FWMlAFr00mKZ0QaMeMF
-	 0PSOaY0TqR562MQdotgHBBHzWD3l5vdnlB9tvwuIo6tFKEdEfC/U9Vm0euisZg+13Z7Lm
-	 EduUI1/B8wycN4yibYo4VpqCFQdBDtC+PZtUk774JMGTaDO2oQdlT6NRF7hfzlJmoAw==
+	t=1797334458;
+	b=DdcuWDTgm9EoXaGYfNigIyJdvOLcj8p2bOcUW0LPYJS0Chq4kCPRPhqXm4bqfR/9CSDE
+	 EBwenw+qx6q2uPNtH0miUjRGYm0UCKBV7axBgmO+ASL5OFzO3TwPhcIqYShZBybbQGEsS
+	 U+dfXu/r6dOCC3Z7w3QWvFEwrjRZ2sadKNANIrnWEQo14bGFd992VDh9z/Fr3Dj1eIPQt
+	 ayC9/wEsflLTrofBws1WJj3S9p9JWms0HJ+DM0ky/LPFA4fVf0M3GlO43mifXPxIqx84z
+	 BnyF/i/8h2EZxFSTrt4S9ke2aE+J9QVqm3vO8rCHi9APnhayDfvVmqdTskicHM0sZgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332832;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:
-	 References:User-agent:From:To:Cc:Subject:Date:In-reply-to:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=32wNroKOPYYtoqdg3DQEGlMFB6Xlg6WE2OOjVJyPl5s=;
-	b=vLc4vfpwGWIcg+nrxFSAgmLIHPU6iP70dldJm+XTZWkfx6/iF6wh98Yci2lLr5UlPIrK
-	 bS87KcdhBxTf//Np5NCmuzCaWEPdagzW2QnnMBW3H14BZsi9H4ZfMpd83LVuGYuMVFlDC
-	 uhmLoU65UTHXkCqnBjzDQpx1ljpOqQu4kor+pNzRrqIg/0NXtcM0MSX5IC2Rt4cFzFsjD
-	 BoDEciS2zITfzMcIcFCNJ+IJSisPARpcIG29kV8uG8yRwEgbX/yTo/DP+BWlytVIruVxy
-	 YldmVoxhlt8ACWSBQ+80gpEI6Cq+cfwBwiKSdPIKZ3ysWvaM6U8reyg7D9NoXiwXR1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334458;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=6zMbE03fDwyuGWuyqQIgD93qMjGj9Zhc1x3LDX8t0Tc=;
+	b=a8yZLw6YAsbFDmGUhpxR5TtFKkjOKr7ZQkKg6OZDwM3I0MLvdlxzEQt1dkgCfeltityD
+	 NjslnaNMrjf5/s8An2JYlnP8X7SZ9Lhsi6MtMwZEbBBijXwCwm8TuNBQqLIwAbajlon4V
+	 pZhxDPcm2NPKOw6drZuhkad0159sfQKrMV85lDpdB0q8Xghs2Xu4LBfs8U5js074dxrFy
+	 eX64lJAsY2s8lhYFktFIDDBYRS/dpGCPD9hZN/K2n6fDC/nfeczmsiZuZl/Mh3zOte+Wq
+	 ZMWuDnv+4Nar+UeICz8N9LOr9B5vLEN1HCLSNbwrQNvEOgaT4OYvpYzsuVyHOhVQAsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex-team.ru;
-	spf=pass smtp.mailfrom=yandex-team.ru;
-	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=hfhZEGpw;
-	arc=none smtp.remote-ip=93.77.172.5
-Received: from forwardcorp2e.mail.yandex.net (forwardcorp2e.mail.yandex.net [93.77.172.5])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=X3j6qDtX;
+	arc=none smtp.remote-ip=113.46.200.225
+Received: from canpmsgout10.his.huawei.com (canpmsgout10.his.huawei.com [113.46.200.225])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B88606A33B
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 11:07:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77B88606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B704606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 11:34:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B704606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=hfhZEGpw
-Received: from mail-nwsmtp-smtp-corp-main-66 (mail-nwsmtp-smtp-corp-main-66.yp-c.yandex.net)
-	by forwardcorp2e.mail.yandex.net (postfix) with ESMTPS id 34A5EC07CF;
-	Tue, 15 Dec 2026 14:07:04 +0300 (MSK)
-Received: from i115078296
-	by mail-nwsmtp-smtp-corp-main-66 with ESMTPSA id x6Wk9m1soW20-2FPSQmGY;
-	Tue, 15 Dec 2026 14:07:03 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
-	s=default; t=1797332823;
-	bh=32wNroKOPYYtoqdg3DQEGlMFB6Xlg6WE2OOjVJyPl5s=;
-	h=Message-ID:Date:Subject:In-reply-to:Cc:References:To:From;
-	b=hfhZEGpwpZ0caFdlu4oNG1bCOIih4/4uWvPxKUxVyV2MHJ8PGXPr3oQLfU04FO4/9
-	 utoWr1kVqaGD7RgQ38QyT+qUBMMcMfJ1b90bPLVtzEO6O7/juMUZKkOtZSDMgIelsU
-	 wWtThdUuGobxBecAPC7dx23OuMLxxii+vGMGCqfg=
-Authentication-Results: mail-nwsmtp-smtp-corp-main-66; dkim=pass header.i=@yandex-team.ru
-References: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
- <20261214-efi-earlycon-v4-4-b4b2bb62a6e4@yandex-team.ru>
- <sashiko-outbox-268760@kernel.org>
-User-agent: mu4e 1.10.9; emacs 31.1
-From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-To: sashiko-reviews@lists.linux.dev
-Cc: Ard Biesheuvel <ardb@kernel.org>, Ilias  Apalodimas
- <ilias.apalodimas@linaro.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Javier  Martinez Canillas <javierm@redhat.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime  Ripard <mripard@kernel.org>,
- David Airlie <airlied@gmail.com>, Simona  Vetter <simona@ffwll.ch>, Peter
- Jones <pjones@redhat.com>, Helge Deller <deller@gmx.de>, Hans  de Goede
- <hansg@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah  Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- linux-efi@vger.kernel.org, dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v4 4/4] video: aperture: hand off EFI earlycon on
- aperture acquisition
-Date: Tue, 15 Dec 2026 13:57:55 +0300
-In-reply-to: <sashiko-outbox-268760@kernel.org>
-Message-ID: <868q1q950s.fsf@yandex-team.ru>
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=X3j6qDtX
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=6zMbE03fDwyuGWuyqQIgD93qMjGj9Zhc1x3LDX8t0Tc=;
+	b=X3j6qDtXvR/6zmbNqTRMM/XkTjSmITr92OCin1bx/bxbkBKTjvf8sx0Jk5MTkL/wWaIT6DOhv
+	hl0tqXSqIJVxNlQGIRGDGE5FSfo1gxYlG9Xh+xflH2YSBOvCNHuTc6B7smw/FjvWWrAvF6I5xG3
+	1EQbBO0LyMftkLj1VFvX++M=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jpZfD3mXDz1K97L;
+	Tue, 15 Dec 2026 19:32:36 +0800 (CST)
+Received: from dggpemr100005.china.huawei.com (unknown [7.185.36.162])
+	by mail.maildlp.com (Postfix) with ESMTPS id 4DBE140578;
+	Tue, 15 Dec 2026 19:34:08 +0800 (CST)
+Received: from whupemq100015.china.huawei.com (7.152.185.230) by
+ dggpemr100005.china.huawei.com (7.185.36.162) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 15 Dec 2026 19:34:08 +0800
+Received: from [10.174.177.171] (10.174.177.171) by
+ whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 15 Dec 2026 19:34:07 +0800
+Message-ID: <d94626be-d3cc-474f-aea2-7431badcb504@huawei.com>
+Date: Tue, 15 Dec 2026 19:34:06 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,194 +66,81 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] ubifs: cancel write-buffer timers before stopping
+ background thread
+To: <sashiko-reviews@lists.linux.dev>, Ziheng Wei <zihengw03@163.com>,
+	"Richard Weinberger" <richard@nod.at>
+CC: <linux-mtd@lists.infradead.org>
+References: <710c7f02-46fe-43d3-8725-e3e5d4ac68ec@huawei.com>
+ <20261215080850.363967-1-zihengw03@163.com>
+ <sashiko-outbox-270190@kernel.org>
+From: Zhihao Cheng <chengzhihao1@huawei.com>
+In-Reply-To: <sashiko-outbox-270190@kernel.org>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ whupemq100015.china.huawei.com (7.152.185.230)
 
 
-On 2026-12-14 at 14:47 GMT, sashiko-bot@kernel.org wrote:
 
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] video: aperture: unconditional efi_earlycon_unregister()
->   drops primary earlycon
-> - [Medium] video: devm_aperture_acquire_for_platform_device() drops
->   earlycon on defer
-> - [Low] efi: earlycon: APERTURE_HELPERS select omits PCI resize and MFD
->   callers
-> - [Low] efi: earlycon: TOCTOU race and repeated lock in
->   efi_earlycon_unregister()
+在 2026/12/15 16:20, sashiko-bot@kernel.org 写道:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] ubifs: redundant open-coded hrtimer_cancel() loop in
+>    ubifs_put_super()
 > --
->
-> commit 52a01639d0eaaab59f5948c31c4728591d7e32de
-> Author: Mikhail Rudenko <xyzzy@yandex-team.ru>
->
-> video: aperture: hand off EFI earlycon on aperture acquisition
->
-> This commit adds an opt-in "handoff" option to earlycon=efifb and
-> unregisters the EFI earlycon when a graphics driver acquires a firmware
-> framebuffer aperture or removes conflicting devices.
->
->> diff --git a/drivers/firmware/efi/Kconfig b/drivers/firmware/efi/Kconfig
->> index 29e0729299f5b..3dcfcd64b1f32 100644
->> --- a/drivers/firmware/efi/Kconfig
->> +++ b/drivers/firmware/efi/Kconfig
->> @@ -219,6 +219,7 @@ config EFI_DISABLE_PCI_DMA
->>  config EFI_EARLYCON
->>  	def_bool y
->>  	depends on SERIAL_EARLYCON && !ARM
->> +	select APERTURE_HELPERS if (DRM || FB || VFIO_PCI_CORE)
->>  	select FONT_SUPPORT
->>  	select ARCH_USE_MEMREMAP_PROT
->>
->
-> [Severity: Low]
-> Does gating APERTURE_HELPERS on (DRM || FB || VFIO_PCI_CORE) miss other
-> callers of the aperture removal helpers?
->
-> When those options are disabled, CONFIG_APERTURE_HELPERS stays unset and
-> the aperture removal helpers compile to no-op stubs.  Resizing a VGA BAR
-> in __resource_resize_store() then skips efi_earlycon_unregister() before
-> clearing PCI_COMMAND_MEMORY, leaving earlycon writing to a relocated BAR.
-
-This is an explicit operation by user, not part of a normal system
-initialization. It beyond the scope of this series.
-
-> ls2k_bmc_probe() in drivers/mfd/ls2k-bmc-core.c also calls
-> aperture_remove_conflicting_devices() without depending on DRM, FB, or
-> VFIO_PCI_CORE.
-
-Yes, it does, but with DRM=n && FB=n, ls2k_bmc_probe() will fail to set
-up any display device, so EFI_EARLYCON will not conflict with it.
-
->> diff --git a/drivers/firmware/efi/earlycon.c b/drivers/firmware/efi/earlycon.c
->> index 4ff21ee4a0526..1ec2bfd42bf05 100644
->> --- a/drivers/firmware/efi/earlycon.c
->> +++ b/drivers/firmware/efi/earlycon.c
->> @@ -14,15 +14,25 @@
->>
->>  #include <asm/early_ioremap.h>
->>
->> -static const struct console *earlycon_console __initdata;
->> +static struct console *earlycon_console;
->>  static const struct font_desc *font;
->>  static u16 cur_line_y, max_line_y;
->>  static u32 efi_x_array[1024];
->>  static u32 efi_x, efi_y;
->>  static u64 fb_base;
->>  static bool fb_wb;
->> +static bool fb_handoff;
->>  static void *efi_fb;
->>
->> +void efi_earlycon_unregister(void)
->> +{
->> +	if (!earlycon_console || !fb_handoff)
->> +		return;
->> +
->> +	if (console_is_registered(earlycon_console))
->> +		unregister_console(earlycon_console);
->> +}
->> +
->
-> [Severity: Low]
-> Is there a TOCTOU race between console_is_registered() and
-> unregister_console() here?
->
-> Both functions acquire console_list_lock() separately, and the aperture
-> callers do not serialize efi_earlycon_unregister().  Two concurrent callers
-> can both call unregister_console(), causing the loser to log a duplicate
-> "disabled" message and clear CON_ENABLED before returning -ENODEV.
->
-> Because earlycon_console is never cleared after handoff, every later
-> aperture helper call still takes console_list_lock().  Serializing the
-> check and unregistration under console_list_lock() (or a local mutex with
-> a handoff-done flag) would avoid both issues.
-
-This is completely benign and fixing it isn't worth additional code
-complexity.
-
+> 
+> commit 75a806c6ba28682acf7306c9c227421f9b65b988
+> Author: Ziheng Wei <zihengw03@163.com>
+> 
+> ubifs: cancel write-buffer timers before stopping background thread
+> 
+> This commit extracts ubifs_cancel_wbuf_timers() and calls it before
+> stopping the background thread in mount_ubifs(), ubifs_umount(), and
+> ubifs_remount_rw() so armed write-buffer timers are canceled before
+> tearing down mount state.
+> 
+>> diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
+>> index d0c9a09988bc7..b6e62bcaef6a2 100644
+>> --- a/fs/ubifs/super.c
+>> +++ b/fs/ubifs/super.c
+> 
 > [ ... ]
->
->> diff --git a/drivers/video/aperture.c b/drivers/video/aperture.c
->> index 2b5a1e666e9b2..249b037562103 100644
->> --- a/drivers/video/aperture.c
->> +++ b/drivers/video/aperture.c
->
-> [ ... ]
->
->> @@ -240,7 +241,13 @@ int devm_aperture_acquire_for_platform_device(struct platform_device *pdev,
->>  					      resource_size_t base,
->>  					      resource_size_t size)
->>  {
->> -	return devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
->> +	int ret;
->> +
->> +	ret = devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
->> +	if (!ret)
->> +		efi_earlycon_unregister();
->> +
->> +	return ret;
->>  }
->>  EXPORT_SYMBOL(devm_aperture_acquire_for_platform_device);
->
-> [Severity: Medium]
-> Can calling efi_earlycon_unregister() here permanently drop EFI earlycon
-> if the platform driver defers or fails probe?
->
-> devm_aperture_acquire() registers a devres action so aperture ownership is
-> rolled back on failure, whereas unregister_console() runs
-> efi_earlycon_exit() and unmaps efi_fb with no way to restore it.
->
-> For example, simplefb_probe() calls this helper before
-> simplefb_clocks_get(), simplefb_regulators_get(), and
-> simplefb_attach_genpds(), which can return -EPROBE_DEFER.  If probe defers
-> or fails later, no driver owns the display while earlycon is already gone.
+> 
+>> @@ -1669,6 +1674,7 @@ static void ubifs_umount(struct ubifs_info *c)
+>>   	list_del(&c->infos_list);
+>>   	spin_unlock(&ubifs_infos_lock);
+>>   
+>> +	ubifs_cancel_wbuf_timers(c);
+>>   	if (c->bgt)
+>>   		kthread_stop(c->bgt);
+> 
+> [Severity: Low]
+> Can the open-coded hrtimer_cancel() loop in ubifs_put_super() be removed
+> now that ubifs_umount() calls ubifs_cancel_wbuf_timers(c)?
+> 
 
-This is an opt-in debugging feature. In cases like you describe, the
-user can fallback to pre-existing keep_bootcon behavior.
+I think sashiko is right.
+> fs/ubifs/super.c:ubifs_put_super() {
+> 	...
+> 		} else {
+> 			for (i = 0; i < c->jhead_cnt; i++)
+> 				/* Make sure write-buffer timers are canceled */
+> 				hrtimer_cancel(&c->jheads[i].wbuf.timer);
+> 		}
+> 	}
+> 
+> 	ubifs_umount(c);
+> 	...
+> }
+> 
+> In ubifs_put_super(), that loop runs after kthread_stop(c->bgt) and
+> bypasses wbuf->io_mutex and cancel_wbuf_timer_nolock(), right before
+> ubifs_umount(c) cancels the timers again.
+> 
+> Calling ubifs_cancel_wbuf_timers(c) before kthread_stop(c->bgt) in
+> ubifs_put_super() and dropping the redundant else branch would remove the
+> duplication and keep the timer-before-bgt teardown order consistent.
+> 
 
->> @@ -284,6 +291,8 @@ static void aperture_detach_devices(resource_size_t base, resource_size_t size)
->>  int aperture_remove_conflicting_devices(resource_size_t base, resource_size_t size,
->>  					const char *name)
->>  {
->> +	efi_earlycon_unregister();
->> +
->>  	/*
->>  	 * If a driver asked to unregister a platform device registered by
->>  	 * sysfb, then can be assumed that this is a driver for a display
->> @@ -349,6 +358,8 @@ int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *na
->>  	resource_size_t base, size;
->>  	int bar, ret = 0;
->>
->> +	efi_earlycon_unregister();
->> +
->>  	sysfb_disable(&pdev->dev);
->>
->>  	for (bar = 0; bar < PCI_STD_NUM_BARS; ++bar) {
->
-> [Severity: Medium]
-> Should efi_earlycon_unregister() check whether the device or address range
-> actually conflicts with the EFI framebuffer before dropping earlycon?
->
-> In aperture_remove_conflicting_pci_devices(), sysfb_disable(&pdev->dev)
-> only disables sysfb for the primary framebuffer parent and
-> aperture_detach_devices() checks BAR overlap, yet
-> efi_earlycon_unregister() runs unconditionally.
->
-> On a multi-GPU system, probing a secondary GPU or binding a secondary VGA
-> device to vfio-pci in vfio_pci_vga_init() then silently drops the primary
-> EFI earlycon with no replacement console.
->
-> aperture_remove_conflicting_devices() and
-> devm_aperture_acquire_for_platform_device() similarly ignore (base, size),
-> so acquiring a non-overlapping range such as VGA_FB_PHYS_BASE in
-> vga16fb_probe() also drops earlycon.
->
-> Passing the physical range to efi_earlycon_unregister() and checking
-> overlap against fb_base (per PCI memory BAR or against sysfb_parent_dev()
-> in the PCI path) would restrict handoff to conflicting apertures.
-
-This is too much complexity for a debugging feature. Also, as said
-above, the user can fallback to pre-existing keep_bootcon behavior.
-
---
-Best regards,
-Mikhail Rudenko
