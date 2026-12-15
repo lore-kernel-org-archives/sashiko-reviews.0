@@ -1,83 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356360;
-	b=SLVc2tbOqRPz5SJHUoZK9mi53v4sPcj//QR/XWk0e6bem+vCjb8XMDU0GO6YE9/SDJjN
-	 HELBv2YSW4gaKcH9gxLaBh8CDmeooLRh35yRdomaDe21dzG6RCcj7UboeLz5LXmjmp94a
-	 PYxL/OEoZQmZ/WJROvWcsTxSe9WbYI5ZB7YNkzQY43yvLVuowJxAmJRW9CN74GF4pqsQQ
-	 pC2GlU70cXAY+UM5B96iRCP0gQ+iADOycLieNwApctpdkEtQyIXGUZYqa1B5nyDQFxgvf
-	 hADthSftSoIaDjnVl2HLS1gnI4PAy8ZEChLR7TRtb4O+8kH411nf11pt//UWjUIaOLA==
+	t=1797356555;
+	b=B496y1RuBY2CaLGUFWyv4xnm/zj3X+AH2DBBz/0sfYkMs4vI4uMH2R/elkgsnV80Ngrn
+	 4XJBaCJnqDEFjAVuccetMSDkJ4aVaoauB8ps12h1XicRcajV4xBaTMh+Y7zuSg4VUomae
+	 SHIFtwjs3wgDd3Qad2RMJKOA9izHceRjpKSZ2vgP0/+kQEWsWeH+im873wLmeDorNpPLh
+	 e0doVawkGGYt/hL9h50M1bf1bUSYTME5RQweLJMODV8Kl0eZjaUcQMRHaGlcI5p1dPdBQ
+	 kApS/k96MIMmZMo/98MbV+rh777Jso+xAB5edLFCPbLHQvZITIsa/uDb5+0eLC3MlQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356360;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=uSpj2ZVJZLT9xwxyX2HGJX59ccSe5kvqqoJTm+5ViRA=;
-	b=EkSvPWK4Gjod4LAJ8A124f4wEjMfoaIJIOeK2jDT/VRz4b8WCTDBs7YtVRCUAFROjdF1
-	 cuOSnFYqIJftRHJwY4zi1HE/mc5qLlc7br6xIxovdixbuRJzRJ9yfgWRoNWVXbAXhxDZK
-	 veZfecq/cl1KgcOM5zvEO9HtdRadjsaKK3U2LGXDS2wUrjh/GpQaswl+t/V/ZbOWDfFyb
-	 Hq4JsqbR97wF+QdJ12KHniLAROlz3qKjxpUM4NkEnDsxmwhmDuHRLyaarilgZcsglWkft
-	 YeT9iTEfypPTd/8TZIG+aY2CkfpOgLvcFzDfVHPsaf5mV5ViwM6CyjZSi+i52eNW39w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356555;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=2rFdJAyThN+HaMmRclPNrQcA8peImyBLmH5waNnSHjE=;
+	b=BkZPqzuz/iEGNqeJZGON3/3xJQTTt7At1b8nRyzgmggPK+0LCg9gCWN3nl7geO+Y+wMk
+	 /tlEH/Fwg7xqWxCIKm+fkH/uBy6nOUklI7TZ8DRhXs8hDQVmderv6zyP3qgj9VUfduJ7q
+	 YOAIVKRzMcwd14F+7vABGKC95EqmOp6StxgNtjGYRpIgQBcd0fd6CaFHTc8HDvfVRTwru
+	 bCZ+3oP4SgPOhMKwKWX+esDPyVV/QEclqGM+SfPpWKcu/eNhwGYsz4oVT5r1GFpe0v8aT
+	 akjIK+Rz5H44idSG7qJUvhLFQxgu33O5qfm20lI/i3H6EGVUQuWQqSB6tWrvswmn4fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DtLH3OoQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Z8jBrsPh;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16AC2606A31D;
-	Tue, 15 Dec 2026 17:39:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE38606A321
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 17:42:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FE38606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DtLH3OoQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE2B61F00936;
-	Tue, 15 Dec 2026 17:39:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797356359;
-	bh=uSpj2ZVJZLT9xwxyX2HGJX59ccSe5kvqqoJTm+5ViRA=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=DtLH3OoQyd6x/7XMxYK0LENwoKxXbysnwAx19Fo8rHE7VULLmK8RA9rMy3rVEvdrL
-	 FlRsLcBm+RpFD7TotnK/FptFF3QzQjFDCT4fRsfj+smuAL44MHpBq/1TfCGPk/22pD
-	 tlTnkV105c8nJsy668XUEEk5JZDfF+9uTYtIQ6jOqNPlDn/WJNZOlKghozlt0JFLwG
-	 891bomLrG3rcDONcVyTqPwkjSS5wqahiqJPCMprcL5AcLp7+z3Td4FQ18yS3DJiPCn
-	 gJ8gIdAafSihPRt8AX5FAk32RzuC1LQpbuF+YOctfEQkXSpFIqYRZNkGHbzRFwbMod
-	 M4Q7MXljRxTNw==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 9EC16CE0C3B; Tue, 15 Dec 2026 09:39:19 -0800 (PST)
-Date: Tue, 15 Dec 2026 09:39:19 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Florian Westphal <fw@strlen.de>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	sashiko-reviews@lists.linux.dev,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	NeilBrown <neil@brown.name>, mt4022@columbia.edu,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	linux-crypto@vger.kernel.org, tz2294@columbia.edu,
-	"David S. Miller" <davem@davemloft.net>
-Subject: Re: netfilter: nf_tables: Illegal reinsertion into hashtable without
- RCU grace period
-Message-ID: <8a824877-1e18-4995-80ea-5a9ee602eafd@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <axjtnx02H2-ZAZ_6@gondor.apana.org.au>
- <axkYSTrGDgppjQvU@gondor.apana.org.au>
- <axka6jsj0el_pMLF@gondor.apana.org.au>
- <179685458474.34864.12946282341720380272@noble.neil.brown.name>
- <ayDa6MPH1bHBJ05h@gondor.apana.org.au>
- <ayDgAKDznx-wGogi@gondor.apana.org.au>
- <ayD6e6pN6vv1jyGS@gondor.apana.org.au>
- <sashiko-outbox-270234@kernel.org>
- <ayEDZ35tX7MUB-3q@gondor.apana.org.au>
- <ayFT6yHcVClppNif@strlen.de>
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Z8jBrsPh
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c84abcb549so884428f8f.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 09:42:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797356553; x=1797961353; darn=lists.linux.dev;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=2rFdJAyThN+HaMmRclPNrQcA8peImyBLmH5waNnSHjE=;
+        b=Z8jBrsPhZD/CbvqPAkSfmy7MukhCDNV2kNpd9DWEVaA1AVnoa8alFO/azxCkDuKd5i
+         8LOZkid6ODd0Ck2AP2v4b8BlAoZEIy9SKeA4bKa6zndcD7Tdj3hHHGxvuDgISwfaO7KI
+         pA5FzzuzeoolKrVAxU65ux7zUdDC3JFtDemP0pLefOjRK4Bpp/0YD+J7bKdS+SpehiDC
+         w9u5tq7BHdWmhKn9pCYUaAwJKtR0HILtDYzESY2hTZd2a5XLJ6qg/SkGV3uoOFbaJh6i
+         cWD5YTOzzZ6dVILm79tSy2EgrO4RYmFwFDTUp1ZQtCFWvDKEmopNBy0LJWobH1PdYMhA
+         SKkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797356553; x=1797961353;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2rFdJAyThN+HaMmRclPNrQcA8peImyBLmH5waNnSHjE=;
+        b=rrBeEJMP+RrUAs0ViqZKSWYu5ULGd4eAZ+kAylwGUllQBk4vP34Z52UpS4IZkqlbZL
+         67m/POklMVc2z/Y4VtSa84FdIecoEBkImJyhoxEhdgEVOReuxLWczpsjCV8SM64L1yg+
+         rKW7Rk/dFLs/zyAZEPw97gkpIKL1DHc1JN3dWKZ4PzNvsRfCcoYtx6P9zoFhtYhLbO+P
+         3fxVDiyrv2nIcALc/OMWzJKhkodSJ2iLWtoGu/Ail6ldOXovuH3BJaGWajTketcqF5+A
+         1CPyE9PgmTJwTcd2jwdrcctsOnD8c4aXDkAYSqHHBjEQf/qjV1UUGe0cD8WMVFW+KO9Z
+         1hAg==
+X-Gm-Message-State: AB4q+uEIpq9dVP5KVMcQlVjLu9gg3p+MidMV/spiASvnXcOAxyA3ggKr
+	xZR2yS/yXrwav1VeqTEnyB4c9uS2EFsbUfKapfltcmNbWXQXzaixCbqiia2QiP0jR9lmsf3HqeK
+	/pC6vcmwsMw==
+X-Gm-Gg: AZFdTZeYrFY4TzIlBpGm5Kf59qtv+LknKAj2cG0ubgGW7MgDB6akEUYOWYm0oENvGbL
+	Trm+lsFYtFI+VGA22FqmX4oDx/oiozozBx2lgwD+9c7aS8sJttdpl+LfibmL/Fad6wvyn0KdBhI
+	8OrQNm3XfJ3B2SVa4J5BSD5Aqtzr53bNWzblQ2Ne8BUqkxojSAH5OgdrsUJl9nwegrJnlhxqDN1
+	QiOxMBW0J5NFAmJVYND95WasDwrFw+quoIEhYPXYseZYJ/NsvNefHpV7WKsSs6vsu5MyD+jRFj8
+	WKZZNTbPJbu7dn+lU4osni65kOMEUSskv+47jjKkvgrVSp5McBcD7u0wre47/DX95jc807iIny2
+	RmyTEg1PrFmcJYJ6MKegmgNTQxUnc8f7OmOCx8HI1uUyYXQC2/V/80ioAds8kkFQsbEBSkJGjS2
+	Eacr11LxfJ49J8vO2HMldLeLQqA9iqkSMadMMkDgzV6o9usGi4nuXiMUre9aH4ooJe4E6PPpi8s
+	M7uc8+qvB7gaMvnwQuK+ahjdY/wdR12rAFz3xCqElTzgucCEtFSMlW+LujNdepf1Pu2APuyl0FK
+	l9H/4rrCwnnD07nd6OL2KsIJa/cvoQtKxj83SbM1GkJnLUTMME5lyy4=
+X-Received: by 2002:a05:6000:4308:b0:4ab:f5b0:a7f9 with SMTP id ffacd0b85a97d-4e921964553mr5895424f8f.4.1797356553507;
+        Tue, 15 Dec 2026 09:42:33 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f295914sm4659947f8f.53.2026.12.15.09.42.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 09:42:33 -0800 (PST)
+Message-ID: <35708262e48ff4d4812986af169bf209b1e0e798.camel@linaro.org>
+Subject: Re: [PATCH v4 7/7] thermal/drivers/samsung: acpm-tmu: honour low if
+ unpolled
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Date: Tue, 15 Dec 2026 17:43:09 +0000
+In-Reply-To: <sashiko-outbox-270643@kernel.org>
+References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
+	 <20261215-b4-acpm-tmu-irq-storm-v4-7-46402d9fa4d8@linaro.org>
+	 <sashiko-outbox-270643@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9+build1 
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -87,81 +102,84 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayFT6yHcVClppNif@strlen.de>
 
-On Tue, Dec 15, 2026 at 03:51:31PM +0100, Florian Westphal wrote:
-> Herbert Xu <herbert@gondor.apana.org.au> wrote:
-> > On Tue, Dec 15, 2026 at 08:46:05AM +0000, sashiko-bot@kernel.org wrote:
-> > > 
-> > > [Severity: Medium]
-> > > Can this also cause lockless nf_tables chain lookups to spuriously fail
-> > > during a concurrent chain rename?
-> > > 
-> > > In net/netfilter/nf_tables_api.c, nft_chain_commit_update() handles a
-> > > chain rename by calling rhltable_remove() on trans->chain->rhlhead,
-> > > swapping the name, and immediately calling rhltable_insert_key() on
-> > > table->chains_ht with no intervening RCU grace period.  Lockless RCU
-> > > readers such as nf_tables_getchain(), nf_tables_getrule(), and
-> > > nf_tables_dump_rules() traverse table->chains_ht via rhltable_lookup()
-> > > without commit_mutex:
-> > > 
-> > > CPU0 (nf_tables_getchain)         CPU1 (nft_chain_commit_update)
-> > > rhltable_lookup(&table->chains_ht)
-> > >   walks bucket b1
-> > >   inspects C_rename (mismatch)
-> > >                                   rhltable_remove(C_rename) from b1
-> > >                                   swap(chain->name, trans->name)
-> > >                                   rhltable_insert_key(C_rename) -> b2
-> > >                                     (overwrites rhead.next)
-> > >   follows C_rename->...rhead.next
-> > >     into bucket b2
-> > >   hits NULL, returns NULL         <-- misses unmodified C_other
-> > > 
-> > > Without the nulls marker retry loop, rhltable_lookup() stops at the end of
-> > > bucket b2 instead of retrying b1.  Queries for an unmodified chain in the
-> > > same bucket as the renamed chain then return -ENOENT or omit rules in
-> > > nf_tables_dump_rules().
-> > 
-> > Hi Florian:
-> > 
-> > You are not allowed to remove an entry and then reinsert it into
-> > the same rhashtable without an RCU grace period.  This can cause
-> > concurrent readers to miss entries.
-> 
-> Not following.  How would synchonize_rcu help here?
-> 
-> rhltable_remove(C_rename) from b1
-> // Entry is gone, lookup asking for C_oldname OR C_newname
-> // won't find it.
-> swap(chain->name, trans->name)
-> rhltable_insert_key(C_rename) -> b2
-> 
-> Where in this sequence would a synchonize_rcu() help?
-> 
-> I don't see it.  I'll check if this can be resolved with a sequence
-> counter bumped during chain rename plus retry or fallback to a list walk
-> (chain rename doesn't change the chain list, only the rhltable) for the
-> readonly dumpers / get requests.
+On Tue, 2026-12-15 at 13:09 +0000, sashiko-bot@kernel.org wrote:
+>=20
+> > @@ -522,23 +525,28 @@ static int acpm_tmu_program_thresholds(struct the=
+rmal_zone_device *tz,
+>=20
+> [Severity: Medium]
+> Can arming FALL[0] on unpolled multi-probe zones cause a continuous
+> spurious IRQ stream that prevents runtime suspend?
+>=20
+> On GS101, each CPU sensor group shares one INTEN mask across multiple
+> probes while reporting the hottest one.=C2=A0 When an unpolled zone stays
+> above low (e.g., user-space thresholds below the 70 C switch-on trip),
+> cooler probes keep firing FALL[0] at 12-16 IRQs/s.
+>=20
+> Each dropped IRQ wakes acpm_tmu_thread_fn(), runs two busy-polling ACPM
+> IPCs (ops->clear_tz_irq() and ops->read_temp(), both spinning via
+> udelay(20) in acpm_dequeue_by_polling()), and resets the 100 ms
+> autosuspend timer set in acpm_tmu_probe().
+>=20
+> At a 62.5-83.3 ms inter-IRQ period, the 100 ms timer never expires, so
+> acpm_tmu_runtime_suspend() never disables priv->clk while the zone stays
+> above low, causing sustained idle power drain.
+>=20
+> Extending acpm_tmu_handle_irq() with sensor->hw.fall_low > -INT_MAX also
+> adds the extra busy-polling ops->read_temp() IPC to firmware-forced
+> BIT(8) interrupts on unpolled zones when high =3D=3D INT_MAX.
 
-The usual reason that synchronize_rcu() helps is that it prevents a
-single reader from seeing the entry in both places.  Instead, a given
-reader either: (1) Sees the element in the old location, (2) Doesn't
-see the element at all, or (3) Sees the element in the new location.
+Yes.
 
-Without that synchronize_rcu(), a reader might find the entry in its
-old location, be carried by that entry to its new location, and then
-miss everything that followed that entry in its old location.
+This only occurs on unpolled multi-probe zones with a lower bound active
+(such as a user-space threshold below switch-on).
 
-One way to avoid this synchronize_rcu() is to use list_nulls.h, so that
-the reader can see that the entry got moved to a different bucket (and
-thus retry the search). In addition, make sure to move the entry to the
-head of its destination list.
+I'll add a back-off (something like park FALL[0] after a dropped IRQ and
+poll via delayed work at 250=E2=80=93500 ms until temp <=3D fall_low). I ha=
+d dismissed
+that before due to then delaying low detection by this back-off window.
 
-The advantages of using the synchronize_rcu() are: (1) Readers don't
-need to retry, and (2) Readers are guaranteed to reach the end of their
-search in finite time.  In other words, this is the classic tradeoff
-between read-side and update-side overhead and latency.
 
-							Thanx, Paul
+>=20
+> [ ... ]
+>=20
+> > @@ -673,18 +681,21 @@ static bool acpm_tmu_handle_irq(struct acpm_tmu_s=
+ensor *sensor, bool *notify)
+> > =C2=A0	}
+> > =C2=A0
+> > =C2=A0	/*
+> > -	 * Ignore BIT(8) (forced enabled by firmware for slot 7) and parked
+> > -	 * FALL[0]. clear_tz_irq() clears every pending bit of the group,
+> > -	 * including any crossing latched after the regmap_field_read() loop,
+> > -	 * so on an unpolled zone check the temperature to catch a cleared
+> > -	 * RISE[0].
+> > +	 * BIT(8) (forced enabled by firmware for slot 7) and FALL[0] land
+> > +	 * here. Every probe raises FALL[0] on its own, also while the zone i=
+s
+> > +	 * still above low; and clear_tz_irq() clears every pending bit of th=
+e
+> > +	 * group, including crossings latched after the regmap_field_read()
+> > +	 * loop. On an unpolled zone, read the temperature to filter FALL[0]
+> > +	 * and catch any cleared crossing.
+> > =C2=A0	 */
+> > =C2=A0	if (sensor->enabled && sensor->hw.unpolled &&
+> > -	=C2=A0=C2=A0=C2=A0 sensor->hw.rise_high < INT_MAX) {
+> > +	=C2=A0=C2=A0=C2=A0 (sensor->hw.rise_high < INT_MAX ||
+> > +	=C2=A0=C2=A0=C2=A0=C2=A0 sensor->hw.fall_low > -INT_MAX)) {
+> > =C2=A0		ret =3D ops->read_temp(priv->handle, priv->mbox_chan_id,
+> > =C2=A0				=C2=A0=C2=A0=C2=A0=C2=A0 sensor->group->id, &temp);
+> > =C2=A0		*notify =3D ret ||
+> > -			=C2=A0 temp * MILLIDEGREE_PER_DEGREE >=3D sensor->hw.rise_high;
+> > +			=C2=A0 temp * MILLIDEGREE_PER_DEGREE >=3D sensor->hw.rise_high ||
+> > +			=C2=A0 temp * MILLIDEGREE_PER_DEGREE <=3D sensor->hw.fall_low;
+> > =C2=A0	}
+> > =C2=A0
+> > =C2=A0	return true;
+>=20
+> [Severity: Low]
+> Should the RISE[0] check right above this hunk gate on
+> sensor->hw.rise_high < INT_MAX instead of sensor->hw.inten?
+
+Makes sense, fixed in v5.
+
