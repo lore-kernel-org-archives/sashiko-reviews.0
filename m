@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797322297;
-	b=W0O7HzqzLb2VMr7GxR2pFBw7hQtChE05lOYlpYJxt3236EXPKW2bfhcbDMiN9QIv6j+S
-	 5YAQx+ZpVFVKjjzIPWJipylxglEKkpSQxyOX6qgY3uQbaxot2d2hXvMq9djg7kiupBD3a
-	 QCCgrcYo0l3N1/mI5TvRcjBtUirbVTsz483+sLqQZOLevW8ZXxkkkZ0giOzUQ46N9GSNH
-	 GJrVPYA3XMQfnF91b9jj7YmZBRdB+qODNBJOMwQS6ASbx6EfIyRwLVOFKh1SSs3KY+gbG
-	 t8s8bkYXoky7hf+dtR93cTT+gOJNvWDriMFEr7OLGm31CL1ck2F/FzCw0a0XjMeMWFg==
+	t=1797322459;
+	b=cC0VZdptBqpFW8cyO9BjWwuSKCTu/aFf9VTuo6t76pO0Vjp5YjKhG3Ifch2pTy10U4CH
+	 F+j5LWsNq6sAnEc8U8GlSmhTvtMmZlDiV9q81qCihBcyPV9HTO7X6XKd3Ma1B2gSPShOK
+	 yeFK632PE0l9YvExFFY9TKUDAK1Qifo8f9CumytdAPpUFwyYZacRDFEtjfCmS1TB0FBKS
+	 8Li5LF6b8zZGbRz8p4LG6YPwPBUT6dComRdx381kuJ+Q/zwz6Q9G8Y6d7oA34JwtkPOyC
+	 m3mODG4GVXXRKCvwOGCCwFW6+bBK/u11csMR94PvlnFEGT2RdWUSvxgMcgnt1zpOzsw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322459;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=oVYeg2FSOivEKaU0amXO375RpNZZDtWvMUB4T7GvUzI=;
-	b=bIlJtab+wkT4UfQadi2wcAFT3GrGca0/V6n6u0nHBE4Gw/Y3OOkFtaeL2u4IzeyMTJZR
-	 +3ZT8cy14YcTQI1fbrUkzfGy0CfYrwA/zOJEzs8ftiLW6hTfi+rc5/BpJIxlA5No4ZcB0
-	 rPrTbwl4qBZ2KUPZsCkiUoMX1tJkqsNFdVvZJNxX7x5vyYhQWAsaDSZwDayTFrQ+hf4kp
-	 9Aaadvnsm+RaxORBEkldSXFVWcKOaXpCi/Qy63vVFm0byZKT6v5EAx7IKCU1jOQ9fJxGa
-	 TmMVt61kdr/4mfgdOGLCTMMRKQDyPmMFL2l4GK9y3puU3oGXGWFBL/jQHmUtnoPvpBg==
+	bh=BFt1Tlq3amOT+gfLUxSuphnCOEdRxEMjWezXDBy4dyg=;
+	b=UoFHjW6o6AMYA3M10Xm42DYgeAbkbWfB4zI1JUl0s8mRpUj5KomUGuIRqROYhQXHbG/4
+	 PMeT1tXcp6uSmRnZi4k5KTVXEAy/WjmbZBA9qA/KRI7PT/RIb6MJh5yFhB207+ro73QfH
+	 epIa9NVt4zu6bFcti8Owm8/i8H4J8e/7ytPTVy77I4KyRi1cop76l4whaALhBELlGGebf
+	 TRy5RIp5kJ1Cqe2YqXMUn2klO2sNttb3pxUNvqmee/9N5uHw10WqcFc3vBtqoh3irgRYe
+	 aXmzu6TKfhneuZP/5q27BJfCb+LfNEXDXyi+FrkxsLFCRDJso+iDWsFx9DCCMX1ha1Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FGpURNyf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aIEZvBLc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B00CE606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 08:11:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B00CE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91354606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 08:14:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91354606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FGpURNyf
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd82ab7a80so32775e9.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 00:11:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797322295; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aIEZvBLc
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1e18e2faso35375e9.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 00:14:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797322457; cv=none;
         d=google.com; s=arc-20260327;
-        b=OhRNdGtja7lPfvP6mdTzcG6V6q/0z0u75HEqkot38tKkPizH1kNywBWJzi4IOP5PC/
-         eVkB7eEGkntesGzKM3pZpiJgtXu4wZzZVIbDTZMMncLRQkcCrHgicIw8tRrToPyjqZE6
-         2plIb/HVW5niNb2czBi4KUm/pX/owpfr3plhibcrzHC/EasMwdYuPo5TxWxB4JGSWjqE
-         bXtYW/1ucnvy/agZ/JjbKuk9eePNsx7kWvHJbVmyzSQyJ/Yi8/MMdsT4DXzTF4kHI+rm
-         1aMSG/gmfYn4T3l44TnYj1OTw//gM437cdjB5M7822guFhjLFAvKvcAdnhzYWoYyGJ0y
-         EWUg==
+        b=sVxttMz6i+WvZCUpZgzka/xEwA0MLVyt1DCqp8fj+1bSaKZGMNRq37dvSsEaqUKRUQ
+         NGnsOJstv4Xfk8p3wf2Hj03lOVpj98ne4Hy2POXHLf5nf55wstxoGS6EkXL62XQtVRo3
+         Hr3DwPdITOdIs3KoXOfx/c9Yhm+8HhM8P9SgXuMBE10lDPuMTYPnFDUXdiR+2DBzM6Pk
+         wHGYONrUCsFILKk13/yo7aGjggs42xmHWxtY3HhE1sBHdUEa9LOUkOHGLkPxkp7T/vwx
+         bqa2PJoWbuB4Nmx0kVnh8Xiy68s57bkfeFc0DEmJytHgmfkIYYRR7dZETpBWPudEbzL8
+         GDPA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=oVYeg2FSOivEKaU0amXO375RpNZZDtWvMUB4T7GvUzI=;
+        bh=BFt1Tlq3amOT+gfLUxSuphnCOEdRxEMjWezXDBy4dyg=;
         fh=fkqWaVmoqWWS6TKQ1ZDQwqMAcuRqmpkpmIVpGLcFNc8=;
-        b=Pqq0wzWs18L24iedm8o45GbKQqIqnmQ56es8a3PA7SUKZkV/yQGZyDqCzCiKqy4ewe
-         goWsXi/w6IiCp1DMm11xnZ9kDnPRWEKoBNY8Nxjm2S1RNGWA4/HKBEaQocctId0XbAgJ
-         +6QttqduKeBjV4E5rBUyc3llqg2Zv+OyicCsc30ntb4ODe4oIJ50H8bhJbcbRB3tkvS2
-         ekvztjZ8ToveZ0OvqVq6mlkensd+IwYQHsaqwPBqNxhRwEPExHcruImoFKXoevEbAdTN
-         V+sX6lqsj6nNjj5bO1eQotTp7MxLzHrmuCSwSHX5hPdERxCK2Kj7iRW5OeGgpbmdPe9B
-         Thkg==;
+        b=cFKyanuso516FRW0Mgt+EdNNwGXkE/Kt+Y/Ampk6vLcDG4CeBi3qAFaslVY1+PjrvP
+         Mdf86A60n8A1F8bwTxAyLHJpAUOUQv4lFdREb8HWOSinbO3PJmR2W9nTaUA8bhMAXgAQ
+         kDtHvnzjpXPipVs25hdWY/eNuhHgEhSC0+GJLF+6hFTakfJG2dZJfCHgDCIycUDtHscL
+         JsKcAkhBwN+5oyMmGU6LPRMMdeC9YwJ20Ib/t6On2DqQkLwQ6leTTzAUzNEpNptukj/d
+         aRZzoAvkwJcQYQ8SBogp/Ps8DBW+JnWlLcsO4X8sG4L0I/qiirO7SnbLiGYIRkQjVIhM
+         9jcg==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797322295; x=1797927095; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797322457; x=1797927257; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=oVYeg2FSOivEKaU0amXO375RpNZZDtWvMUB4T7GvUzI=;
-        b=FGpURNyftvRWbmqnKso2qotIs/qy1iD/+Ys8CVwLsFYTcuw61VjYU1f6bALnM4z786
-         6w/YrX/sINVhOLS7mkYhCjDHqKTgbnMXmkIkpW4+PUCQ9srlQLsIxbWK9SiXXyjgrwKQ
-         /T1qTrw5FNyEPY/UACnjeUoAD9J/bN0QH4bnqoi5ncf/HMsJ0zr9Rj55JjIEHb7U2Zzt
-         oO3hQESZNAJSVu1BmmdNQbKFyVFsKepU5Qco6t8vU7mDO72hYc76e5hdLdK/OnDwe1gm
-         EIaLeKE0riJXwdnEpzXaBA/SwRUJE8f+X8VXU5RbA4Y4Hr0sYQKKlQAlJ3v62G1SFWMA
-         LSsQ==
+        bh=BFt1Tlq3amOT+gfLUxSuphnCOEdRxEMjWezXDBy4dyg=;
+        b=aIEZvBLc0FWWfyQIBzmGxuVc4scRy01YPbzZqpebeCHW7ucxKLPQ21E+6hAPsYsSQq
+         SzP5a84B04Elt7NOtfn/BtEBw89DjVcII7mJj/9Uo4Hb+41GVlAPXXLmwOlQe1z9KShF
+         ap+oS4fVmpt0tX/e1v30DcrnNIHPpJM/zURP8goWcb7k5nwU8AT+9gMiq54segLybgfS
+         zC2GWHRvwhvFbcwCH569yPbZumWHGmTtYiCEYh0yM/FEV3Myq6Ss402orV/K+LsTUCrt
+         AZMlpKR3muOGdbTqD0WXyRxeG+Wz5zcjgVrvy16IgYe50EVKSOQDvPNvo1UQCj89Zw+V
+         tGVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797322295; x=1797927095;
+        d=1e100.net; s=20260707; t=1797322457; x=1797927257;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oVYeg2FSOivEKaU0amXO375RpNZZDtWvMUB4T7GvUzI=;
-        b=IdSKCcIdh5eq2hdFYCTOjPAcvf264yQmpNriVKTMDQTbqT9Jt6+dMuFC+AI0EPp9dH
-         AzZSh5k8wPMra3otx5vjb0cW5g4RsC7v3SgYUd8QxFP94nss1VABP9qI1AKS0Xt1Z8ig
-         Juhvmj3lOdnH3Tp0DHVD9ejQdxy0j6PrOMqOQHMZsAaGmuVTN7RSoyV2jqa9ry0GKFMQ
-         8YMW6ssz2vrtCR9iOd0kM23feqIs4vlFPetq7aELu+g5OvxuVfwT8wYXLKqv61W6obt1
-         DZXbRudKy276Y/m49RIizRgLpJBGzkOJgrOg+/E/Dsf/OpLNEf7jvl3YDOMeWjZpRCti
-         syzg==
-X-Gm-Message-State: APuU4Z95YI6ELWuh0F0ddH7v35s2/piSS5793nBN0VKlN/gJ/vz+dOhN
-	lbEWS5TlPYWN8tbnl6CyK85qzHZ9wFYWcy0WpeuG2LEkuMVJwJ63Xe+yn4dhvHBdRdPhz0wAzrB
-	S98UJKfHuzumOzYrHhn+Y/fHV2AHsJC9NyOCxbiMArdfv6qS5BiuT+BIcAio=
-X-Gm-Gg: AZFdTZdaLOSSLTLeUDSH2aInpl6viK+BPvQFgubM7N0GTlfXBP8a4JhJpbm+8jETpjx
-	QWxr8P7aS1XtJekFERruyFMGMDdBjT/hPI2CSsKAg2iikH+Bim2TPnVPEthF6nEjyMr9btw1Dik
-	8yXGIzx6k2lFg3n2YYOhZxy0N3njAeqXWoRoDXrXkLvwDo4X4ogjdWxl3+gmKK8qSrgEG22ym/3
-	ihLwQXInPyZmfomFwqSVw9ckn1mlyRYuFC9t07YruXSdq5O99qvKKatLOvK7DOjH4I40/GREViM
-	/U0wNkEh+uEi8h8ATSSGg6tLOzLx26jKDmE+HjEOl7MH4pe9vRNqKNxIFwqeecZ1hNh7A7MNag8
-	tCddDhCuiiUPSaCvxdjKpg87AV17s7UVIJbSdOd+RpCnA1lSl7UPlARHenKTT5ULsYq/BWh7oe+
-	9IXJCpiSEQfCA8/hA=
-X-Received: by 2002:a05:600c:37cb:b0:4a1:e384:5e12 with SMTP id
- 5b1f17b1804b1-4bd8aed26c7mr350325e9.7.1797322294092; Tue, 15 Dec 2026
- 00:11:34 -0800 (PST)
+        bh=BFt1Tlq3amOT+gfLUxSuphnCOEdRxEMjWezXDBy4dyg=;
+        b=h9AbvgpJ7k9uBJQ/RMTdWKEJOagPeZAXMxRc2WaAxly+OkbpY3pGm0Imnff9cAmUtE
+         IBcT7iwS3hxSP2a4XCvxgYZaBLFPQr+G10V5+sOoK0EF7Yi/JxQQJ/nFevP+FI50zqi1
+         IqizE9cwP9/nOxpklqP9Gg9Uq9VRMfH762NpG3qlRzseGGXb3eFS3FE0I5fUVgP2xCQn
+         dv7rzGnsVNW2LIP36CrnhXGHexqVi05n+SgEH9jMeO9g0Wzff3ci7Miqfsyiio+0APow
+         mIs1yboV8DYtOkNwJbrJBQm+eMDwetSkHSPtkiBwcbuDmBflvDbY3zo0yyOE00E8k5CM
+         RVmA==
+X-Gm-Message-State: APuU4Z97kqykd10n7nG30y2UnwLsmEXqJSKvXTB3K3b+vgpbAAAKFLjV
+	+lyqwYV+xkc9yYArDp5Ho+9XoOlgoAzQlTYobJK0CAfFk8lMZUQeNj1u4g3OkePheRegHsY9SAX
+	db0W+fmqLZzFTg8Rtco2zRKYTGV60zKVa0d3UX6knvPZlazAUylAypt/o7NM=
+X-Gm-Gg: AZFdTZdL7pG54kE0mkzQf9MCuIeQkKv/s1JyX9Ko8zALhrqkYRh9jD7GUUEzFMoptnw
+	atl4inRr7saFSGdKDeKQmOvCdAB1fApg+rqcV4NVK/dBfhCfHyIDg2rCjP8/7WrGNmG7fYp6tKm
+	VHK3pC3cKBMxJDVFYz/HhJt629TGN5JDAduvlYdVnffd+dJWDJSmA1eF6t2YKnOI1OjaE/RFH1b
+	/RLhfRwgEaoPE3H9o2z9oSUISQhFpjuTawfg6tUDnY+I4YQoZFimR0ZwpvSItfq39wn6qjFragi
+	219dY8lRAQEWXr6So3aJNA3vIUUEWmy/O6AR3KWybNVCsmEsJnaK+2plZqdmneAHL+OUuJyOigR
+	s8E+11aeeLWOJH10+lMbvwUfYehBH3MtcnKKHWwIdFXqPJsBgi9rNhOvJ2b/eTqT6kXAGnOFkvG
+	gq+e4DJQg6J9osRnHWBgLsIwIjRMpldmwFcco=
+X-Received: by 2002:a7b:cb43:0:b0:4bc:2104:45a0 with SMTP id
+ 5b1f17b1804b1-4bd8aefc82emr209445e9.23.1797322456300; Tue, 15 Dec 2026
+ 00:14:16 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -105,14 +105,14 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 References: <20261212010810.3436586-1-namangulati@google.com>
- <20261212010810.3436586-6-namangulati@google.com> <sashiko-outbox-266166@kernel.org>
-In-Reply-To: <sashiko-outbox-266166@kernel.org>
+ <20261212010810.3436586-8-namangulati@google.com> <sashiko-outbox-266168@kernel.org>
+In-Reply-To: <sashiko-outbox-266168@kernel.org>
 From: Naman Gulati <namangulati@google.com>
-Date: Tue, 15 Dec 2026 00:11:21 -0800
-X-Gm-Features: Aa3M54rv5WZQc3u0bhsRStAuh2UA9zE6Nd2gBcJY6MlB1FLd7ggFYArWC0-Dp5E
-Message-ID: <CAMP57yUKzFCg_1hM8RUuQuQzoJxiM=esmFOEagbCFxhaxqkbRA@mail.gmail.com>
-Subject: Re: [RFC net-next 5/8] net: netdev_dma: Add the netdev_dma page-pool
- hugepage memory provider
+Date: Tue, 15 Dec 2026 00:14:03 -0800
+X-Gm-Features: Aa3M54rHcriTiCPKP0rigJVQE9GcNFpbmtp64Pn6a38vyV9KtIs0d6pFIb_qBMM
+Message-ID: <CAMP57yUAVWU5qdffMTsya8PvBVjpSvRESPoYcTcw3KKft3aXTA@mail.gmail.com>
+Subject: Re: [RFC net-next 7/8] net: netdev_dma: follow the page pool to
+ another NUMA node
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-mm@kvack.org, Jesper Dangaard Brouer <hawk@kernel.org>, 
 	Ilias Apalodimas <ilias.apalodimas@linaro.org>, "David S . Miller" <davem@davemloft.net>, 
@@ -129,189 +129,66 @@ Content-Transfer-Encoding: quoted-printable
 
 On Sat, Dec 12, 2026 at 5:12=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [High] net: netdev_dma: orphaned chunks stay pinned and bypass reclaim
->   cap
-> - [Medium] net: netdev_dma: dma_unmap_page_attrs() called under
->   priv->lock
-> - [Medium] net: netdev_dma_get_pages() lacks order-9 backoff and shares
->   priv cacheline
-> - [Low] net: idle chunk on priv->partial not retired in
->   netdev_dma_release_netmem()
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] net: netdev_dma: old-node chunks remain on orphaned list
+>   after node change
 > --
 >
-> commit 51528f095e25f151ee20d54ee30402bf8f8699a0
+> commit c5448850b960f74fb1eeb265fd2ac96aad6e06d8
 > Author: Naman Gulati <namangulati@google.com>
 >
-> net: netdev_dma: Add the netdev_dma page-pool hugepage memory provider
+> net: netdev_dma: follow the page pool to another NUMA node
 >
-> This commit adds the netdev_dma page_pool memory provider, which allocate=
-s
-> and DMA-maps 2 MiB blocks and splits them into pages of the pool's order,
-> controlled by the net.core.netdev_dma_provider sysctl.
+> This commit records the NUMA node on each netdev_dma chunk and on
+> netdev_dma_priv, and removes old-node chunks from the partial list when t=
+he
+> pool moves to a new node so they are unmapped and freed once unused.
 >
 > > diff --git a/net/core/netdev_dma.c b/net/core/netdev_dma.c
-> > new file mode 100644
-> > index 0000000000000..28ea6b8b3a9d8
-> > --- /dev/null
+> > index 3d3cea1e8f0dc..544b6e775ce84 100644
+> > --- a/net/core/netdev_dma.c
 > > +++ b/net/core/netdev_dma.c
-> > @@ -0,0 +1,506 @@
 >
 > [ ... ]
 >
-> > +static void netdev_dma_retire_chunk(struct page_pool *pool,
-> > +                                 struct netdev_dma_chunk *chunk,
-> > +                                 struct list_head *dead)
-> > +{
-> > +     struct netdev_dma_priv *priv =3D pool->mp_priv;
-> > +
-> > +     lockdep_assert_held(&priv->lock);
-> > +     list_move(&chunk->list, dead);
-> > +     netdev_dma_unmap_chunk(pool, chunk);
-> > +     xa_erase(&priv->chunks, netdev_dma_chunk_key(chunk->base));
-> > +}
+> > @@ -278,7 +290,7 @@ static noinline void netdev_dma_reclaim_orphans(str=
+uct netdev_dma_priv *priv)
+> >               if (!first)
+> >                       first =3D chunk;
+> >               list_move_tail(&chunk->orphan_list, &priv->orphaned);
+> > -             if (!chunk->mapped)
+> > +             if (!netdev_dma_chunk_usable(priv, chunk))
+> >                       continue;
+> >               for_each_set_bit(idx, chunk->orphan,
+> >                                netdev_dma_chunk_pages(chunk)) {
 >
 > [Severity: Medium]
-> Can calling dma_unmap_page_attrs() on a 2 MiB chunk under priv->lock stal=
-l
-> NAPI refills and concurrent releases behind IOMMU unmap contention?
+> Can unusable old-node chunks on priv->orphaned starve orphan reclamation =
+on
+> the new node?
 >
-> In drivers/iommu/iova.c, IOVA_RANGE_CACHE_MAX_SIZE is 6 (128 KiB on 4-KiB
-> granules), so a 2 MiB unmap bypasses the per-CPU IOVA rcache and falls
-> through to free_iova(), acquiring the domain-wide iovad->iova_rbtree_lock=
-;
-> in strict IOMMU mode it also runs synchronous hardware IOTLB invalidation=
-.
+> netdev_dma_change_node() takes old-node chunks off priv->partial but leav=
+es
+> them on priv->orphaned, and netdev_dma_release_netmem() keeps appending t=
+hem
+> without checking netdev_dma_chunk_usable().  Each skipped chunk in
+> netdev_dma_reclaim_orphans() still counts against NETDEV_DMA_RECLAIM_MAX =
+(8).
 >
-> Because netdev_dma_release_netmem() calls netdev_dma_retire_chunk() under
-> spin_lock_bh(&priv->lock) (and netdev_dma_add_chunk() also unmaps under
-> priv->lock on failure), NAPI netdev_dma_get_pages() and remote releases
-> block with BHs disabled across the unmap.  Could unmapping retired chunks
-> be deferred to netdev_dma_free_chunk() outside priv->lock, synchronizing
-> with netdev_dma_scrub() via RCU or an in-flight unmap counter?
+> With 8 or more old-node chunks ahead of new-node chunks, a reclaim pass
+> scans no usable chunk and leaves priv->partial empty.  Because
+> page_pool_refill_alloc_cache() waives only one mismatched-node page per
+> refill, this forces repeated 2 MiB chunk allocations and DMA mappings.
+>
+> Detaching old-node chunks from priv->orphaned in netdev_dma_change_node()
+> and gating priv->orphaned insertion in netdev_dma_release_netmem() on
+> netdev_dma_chunk_usable() would keep priv->orphaned limited to usable chu=
+nks.
 
-Yes this is doable; I will address it in a subsequent revision.
-
->
-> [ ... ]
->
-> > +static void netdev_dma_put_free_page(struct netdev_dma_priv *priv,
-> > +                                  struct netdev_dma_chunk *chunk,
-> > +                                  unsigned int idx)
-> > +{
-> > +     lockdep_assert_held(&priv->lock);
-> > +     __set_bit(idx, chunk->free);
-> > +     chunk->nr_free++;
-> > +     if (!chunk->mapped)
-> > +             return;
-> > +     if (list_empty(&chunk->list))
-> > +             list_add(&chunk->list, &priv->partial);
-> > +}
->
-> [Severity: High]
-> Does unconditionally inserting a chunk at the head of priv->partial via
-> list_add() prevent chunks with orphans from draining and retiring?
->
-> Because netdev_dma_pop_free_pages() always allocates from the head of
-> priv->partial, a heavily orphaned chunk placed ahead of healthy chunks is
-> preferentially re-issued instead of reaching netdev_dma_chunk_unused().
-> That keeps its pages pinned and keeps the 2 MiB block DMA-mapped over
-> externally referenced pages (for example from splice() or
-> TCP_ZEROCOPY_RECEIVE).
-
-This is not a bug IMO. Several orphaned pages belonging to the same
-chunk will mean fewer stranded chunks overall because of pending
-orphaned pages.
-
->
-> In addition, netdev_dma_release_netmem() orphans pages with external
-> references without reclaiming them, and even with follow-up commit "net:
-> netdev_dma: reclaim orphaned pages", capping each reclaim pass at
-> NETDEV_DMA_RECLAIM_MAX (8) chunks lets 8 still-pinned or wrong-node chunk=
-s
-> at the head of priv->orphaned hide reclaimable chunks behind them.  Each
-> time those 8 chunks rotate to the head while priv->partial is empty,
-> netdev_dma_get_pages() allocates another 2 MiB chunk, allowing unbounded
-> kernel memory retention far past the peak active usage documented in
-> Documentation/admin-guide/sysctl/net.rst.
-
-Leaving wrong-node chunks on priv->orphaned after a node change is a
-real bug (also flagged on patch 7); I'll detach them in
-netdev_dma_change_node() and only insert usable chunks. Also perhaps
-switching to a limit on number of orphans checked instead of chunks
-would avoid the mentioned scenario while keeping the work bounded.
-
-
->
-> [ ... ]
->
-> > +static unsigned int netdev_dma_get_pages(struct page_pool *pool, int n=
-id,
-> > +                                      gfp_t gfp, struct page **pages,
-> > +                                      unsigned int nr)
-> > +{
-> > +     struct netdev_dma_priv *priv =3D pool->mp_priv;
-> > +     unsigned int n;
-> > +
-> > +     spin_lock_bh(&priv->lock);
-> > +     n =3D netdev_dma_pop_free_pages(priv, pages, nr);
-> > +     spin_unlock_bh(&priv->lock);
-> > +     if (likely(n))
-> > +             return n;
-> > +
-> > +     return netdev_dma_add_chunk(pool, nid, gfp, pages, nr);
-> > +}
->
-> [Severity: Medium]
-> When a NUMA node is fragmented and 2 MiB allocations fail, can retrying
-> netdev_dma_add_chunk() on every refill without backoff degrade the
-> fallback path and the buddy allocator?
-
-Yes some backoff might provide relief; I omitted it for simplicity in this =
-RFC.
-
->
-> For pools with pool->p.order > 0, __page_pool_alloc_netmems_slow() return=
-s
-> only one page and leaves pool->alloc.count at zero, so every slow-path
-> page allocation re-enters netdev_dma_get_pages(), takes priv->lock, and
-> runs up to three zonelist scans in mm/page_alloc.c.  Each failing order-9
-> check in get_page_from_freelist() also sets ZONE_BELOW_HIGH on zone->flag=
-s
-> (adjacent to zone->lock), shrinking pcp->high to high_min across all CPUs
-> on that zone even when order-0 memory is plentiful.
->
-> Also, struct netdev_dma_priv packs priv->lock and priv->chunks into one
-> 64-byte cacheline, so remote CPUs doing the lockless xa_load() for
-> fallback pages in netdev_dma_release_netmem() bounce that cacheline
-> against NAPI's spin_lock_bh(&priv->lock) in netdev_dma_get_pages().
->
-> [ ... ]
->
-> > +     if (netdev_dma_chunk_unused(chunk) &&
-> > +         (priv->dead || chunk->nr_orphans ||
-> > +          !list_is_singular(&priv->partial)))
-> > +             netdev_dma_retire_chunk(pool, chunk, &dead);
-> > +     spin_unlock_bh(&priv->lock);
->
-> [Severity: Low]
-> Can a previously retained unused chunk stay pinned on priv->partial once
-> another chunk returns to the list?
->
-> If chunk C2 becomes unused while C1 is full (not on priv->partial),
-> list_is_singular(&priv->partial) keeps C2 as the sole spare.  When a page
-> from C1 is later returned, netdev_dma_put_free_page() inserts C1 at the
-> head of priv->partial, and netdev_dma_release_netmem() only tests
-> netdev_dma_chunk_unused() on C1.  Since netdev_dma_pop_free_pages() takes
-> from the head, C2 can sit unused and DMA-mapped at the tail indefinitely
-> while steady-state traffic runs out of C1.
-
-Yes possible, minor issue that can leave 1 chunk allocated for longer
-than we'd want.
-
+This is valid, will make this change in a subsequent revision.
 
 >
 > --
 > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212010810.34=
-36586-1-namangulati@google.com?part=3D5
+36586-1-namangulati@google.com?part=3D7
