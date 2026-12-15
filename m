@@ -1,109 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.21
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797328633;
-	b=PFMmXAD2odE4AKshBiNdf8K8QQNnA1c4IoWceiXsN2gJTeDYkWKAfAjkNlII+AzXpNqE
-	 nc6sIzo3LOACobfabDi0Q5vlbU5z/ucXhkccoE/Hf8B0L/vfCFhUReOB2rVRx+ImIYSdD
-	 SDyegUc4sl9ZAwkx/ii553NWokOqVbIV3ovNTzO3UTN6vo2jjNMAKp+dzqzQkXHie4Yb9
-	 yleVxSeP79tTZceHWeQ0dq88Gs28QFBETfEpEV6fN/jRqBkglLkbsjhmkWrfiCgcKVjl6
-	 hhKFvpqqPdkWIZWw27RBwMU66uWB6Uwu0yyIDSwWH3gSuy3ORT/uA15pxx5atEshTkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328633;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ggIOgCFK1AyWmtrlmGVgKlcufnn/7BitHL3eltgXvUQ=;
-	b=gPUlHNjION7uKBg7vUwa1ibjjljhKG5PjGZxCFZLuH1It2C4YH5n1hmVzpXJHzIVH2HF
-	 F5YqYkqksmwT/mH5SQznD2vQ77zTCmNwZX0E84sW9OdH6eemkleiJYOKK8srUyiaxZGiK
-	 MSACs6McgBqlmayJf30U+UKCZAFGzsUirREKd/xIEirqeD2W28LBTI5CCjWf9XDDn38eN
-	 +5w7zHNOZn49QVFffm+bni94YehKJLZyGyvjlJG4jXy1XKcsCTniGMStbBZgKf4DMZRFH
-	 ybiqt918VSq0n7r8+KD6OP/d7qZ2/SfaSwWYQiRHdvOeWtYQ4H16Bevm3yhw7LI4y4w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JF1AktQL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.21
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010021.outbound.protection.outlook.com [52.101.201.21])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797329239;
+	b=41tWbpYG8BcQQvH5z2mMl4I4y05CPUUhCQpIpI2slogNrMWSUB3LctNbOhXufdlNB2BW
+	 TH/WEhWH9d84WQHr7vsPd+OJUDWZk70t0Eof2qaoTrwWWVSh9ntrOR00yzrTZFWqR/waw
+	 cfJRJNLaPlibFlICiwRyqSJDSD/2+BhH9myXbEGHkxFyHgSCeO3OxNY4Dc3Y7XPx6nvm+
+	 N37JM3by67a0dm3CJa1aei7I+lgLHYna33sZ6bhQrxK+USVFPnR1a4hC1CnVzDExKlOYm
+	 iZRcfAUXGM7ix0TMrRP8i9l2TAdKosYtTWHbd9L84sThsN5NUJM3uZbgb6pEmh4wyvQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797329239;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
+	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=04Zy1Y/NH3l+A8vfrnIbqwP8CVRDmfX6A3pVNEea7ow=;
+	b=OpZzUMvOqxVB3N7YE7MRCNcYMAlDCEIPnoNzBfa8brcNEbtdSs8vKskhbpw0wmaMmFQa
+	 SPGzvd8BMs+s9ecp0c//3o/Vjx5k8YaPv4Lc9DFEcu8V/qmbX5zwPAG3XDlfA1AvSbF7D
+	 mh2NvKfvdVGa1X5Nh/qWTbe47LjhGxOyeujGnBu8EGl+wa5iHIixIvvS/3fOUA5FjvS+S
+	 l1M6MsQmjV+wtVqMSM1wVoblpVsuzEcMsFJXN1oksfBlzjFHybE6yAOFCf4QdB20HOaHd
+	 zmwY3L8WOLM9nDm+2De6Cgm/qp5qYT5sGsOuZq3jeHR5i1uXXmPnNk85VqYRlN2DMiA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Rf1ZfEuA;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A02606A322
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 09:57:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2A02606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B38606A326
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 10:07:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B38606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JF1AktQL
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GJPd0cg0nkotDL3gVWePdb2AM8cRifjNQ2KkyswcKIZ0P/GKTcdn3hL5USfLYTkG6tiBTPus3xNHhtrM1tkXo0E9aOszSQRiCzdg22364yg7CBDZ2v0umxvbyfCva7stMvBhntdolmWfG3+OemfTai1BIBDs1rb1KrfuJyUnLpN3k3eEJfn6g5Iq7svFhimc/T5SypJ7ZqiRDDMKSbB7YUYRoxE0BMuUYbmFg3IurP9Plq/BT35F7/MNJ7XfRBWwnqK18tuMWVCdHNY8Mkjl8aS0R7R922NXESbvj59ZEG2terEt+gbwyPqvRrF6PnMOdlHxH9GJHqI54HbD59H3QA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ggIOgCFK1AyWmtrlmGVgKlcufnn/7BitHL3eltgXvUQ=;
- b=I2zPIdEZd/aHMAzRnb4jMrgIoa0kRw00nNzTJ9oQRSLOJevnSS2zldcQbO4hQSmw/YYuA/Zz4CZfcl40wmgphV+sQGpTk6Y38LVKTKiohetTW22sPOwPFBYhk2HPQkokcKG4ZYVeas9s5weYpUWOrdlHR8JXQJWt8yg+LB1MffNMx9zBcatC6vzD0oi/Vk3pGh7dZPioftEWwmEqSBzTmwOUReXkMTFmfJ6wmaV7uc9jQIOCGp1TcqUumhKMzzI160IN75IfD3qhyqdly/ePHyyMDTWMO9CwBgxdceGliyQnLx6UzQOiWMbAVaMHu5bkmgGaCd0X6WdLysw4DTautg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ggIOgCFK1AyWmtrlmGVgKlcufnn/7BitHL3eltgXvUQ=;
- b=JF1AktQLHhhLEb4fe6hi3JoBsYvrmS3RuJ4fgCiTkcLCzzRbIyxa3HB4z8e+EwnMsNF+0KekqwWFxMzTsXeP5GPdcnoshqJU/FHLKqRWa5b+EbO2Zc2QkVH83Krfv2ENbQuc1uLxQ3tNMWhJp8wUAzhe5d3DaNec/P+gFWNrwUsi+51vRe8eba2cDyAOChqdPz8CjPIH4yskrmZMAxohshITPyWv6JaloULONqzME1QXHWt0O0mS1DffLrbpxVB22StQPlnJu9/l1sIIpohGNeWX/zOnYNGoZtxjazavfuJ81npgvW3Hl6n95uQYYQJzLawpPPDCNmfGEJaawLhUmA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
- by CY8PR12MB7681.namprd12.prod.outlook.com (2603:10b6:930:84::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 09:57:07 +0000
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0%6]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 09:57:07 +0000
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D. Jones" <luke@ljones.dev>,
-	Denis Benato <denis.benato@linux.dev>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	David Lee <david.lee@trailofbits.com>,
-	Rong Zhang <i@rong.moe>,
-	James Ye <jye836@gmail.com>,
-	Armin Wolf <W_Armin@gmx.de>,
-	Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>,
-	linux-input@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 5/5] leds: multicolor: Adopt sysfs_emit_at() everywhere
-Date: Tue, 15 Dec 2026 10:56:39 +0100
-Message-ID: <20261215-leds-unregister-v3-5-aambrozewicz@nvidia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261215-leds-unregister-v3-0-aambrozewicz@nvidia.com>
-References: <20261215-leds-unregister-v3-0-aambrozewicz@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TL0P290CA0004.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:5::17) To PH7PR12MB5974.namprd12.prod.outlook.com
- (2603:10b6:510:1d9::19)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Rf1ZfEuA
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 43F5D4E419C6
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 10:07:17 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 012A360080;
+	Tue, 15 Dec 2026 10:07:16 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id ABCCF103C1972;
+	Tue, 15 Dec 2026 11:07:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797329236; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=04Zy1Y/NH3l+A8vfrnIbqwP8CVRDmfX6A3pVNEea7ow=;
+	b=Rf1ZfEuAKNmp6mHz7Y9FYwVvNGEo7O7e3d5Sb3krIiYlEx2CVIK/s3Rs36P6iCHANA2DxG
+	E5mEOgLRAQIeU6ClghHD82GSxM4X/WiXmidyWh4oUB52oTXxWR3mv8/NFlWWenaHkp0nmc
+	HpMIBKBWyP9l6onifs6nEMd0hwxjuTsqU7jIePYJG+1POSFJ+ZcHGO1ZLg4TqQDfM6aGTk
+	aN9Oo3hC2QgVWngFvUc6AtTdpiGKsNppNBWYv1zvHjpvXp3jD9skYlHymMvHbJ7GTSmFOP
+	bEXFsE9Si1D1ZJ4TO151J9wi0mKg1BPLdjIy3i6EzktccFy8tU0VdNAC0wrT9w==
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -112,137 +58,150 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|CY8PR12MB7681:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6639d82f-4061-4104-c92d-08df5a91c78e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|22082099003|18002099003|261028144727099003|10067099003|261026140227099003|261009223027099003|261022105027099003|261021123027099003|261022075727099003|261026121527099003|261021121427099003|261102123227099003|6133799003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	jLlptXxdClkf9j6Ca/iqgzssPo100OA4/xXh2qAmMXRErIuPcGTVba2Uf2iVLwdd7BRrZZ0HqIrLGinstYMooYBhF9u3iBKnLMLQ7pTnbQuVgCkdH7MdBDi28yxdksznrylXj/PMKDEkUqduP4HHJ8MtveXHnyxmCV8nimjJk6UgAYXmCcbzL+WOtnskj6x9aGt5y+D/ykJq1J0tm+gLPFDKSen+MfYkqvF0GGSBsHoeJFNX97mChdpfR3yFPdoA9WkNGs6C/ulKlC+tTpfFkTgzauZNoH5tWGXwwNPl7jOgII9YvNyiqAuw3KpLbX+Hh/XOdUwXzePVEXcTGIAhByaw5BbLf+bxuAYrTnKYXAoTuWpUuLf7tTGpbVMo7K5CnTO8he9zVFL3uYO/Rpbzw+6X6t5juaxA6tKUQSiVN0XHDN/4I9t4B+kT6/nWf4vdbdfkmsa+ru09LY0ZngPiELZkMy7M5OSy4CxpmUIqhBB/ppwc/QICiuVhTDYAWQsf4Jwv0OA8Wm4k22b1eVr836walhDYPsrcAgwTkv0o3XWEfloYyfMIGuxg/Swc9Q9/4pD+XKChLwOzClPHFWILF53tr7BzXJevw6h7unFF3JGlHEMilKp+6M23zgJ7/1TSXu6JN3AeRkQ4iGphsofQfmy9M9UZ/8w2r6rQPKyQvdQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(22082099003)(18002099003)(261028144727099003)(10067099003)(261026140227099003)(261009223027099003)(261022105027099003)(261021123027099003)(261022075727099003)(261026121527099003)(261021121427099003)(261102123227099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?yK4R60eI6pjJG/wnSrsUqaNvw6TLxw/yyRZlk4x0fOqQssLf4KlORC9XLVYc?=
- =?us-ascii?Q?/xs5AmYJHGbBdjDwAz41zNkWEsGfiSqVgPsq10xKYBzYa8KkuXwp9MkYza/M?=
- =?us-ascii?Q?F6RBOusnLDtcySFMBshvpC1NK+OoXAFthtoG/SfjPRw9W4hyo70ERGFZp5ss?=
- =?us-ascii?Q?NGtTKc7xMdQuFFIZBDyLYB2nTYieEi8XrdBUz1Ll5EDvPRK4EK/fM6F6oChh?=
- =?us-ascii?Q?y5UpG4cJoA8dXYdc8GP6uc4FTbAIgCTmbCDwjz+tXhvD6kKdZ38fsKfcxk3I?=
- =?us-ascii?Q?0TblrgV0IDV2PVnrW+0MsRrf/kbwy/nEUP7Z2GCt1Ng9CyZU1BGRl3g+J9UC?=
- =?us-ascii?Q?Nf5BGlRVZvMS9vPhHes13zuGzJqcFUaHEb9sN9QL27+PepRvsCOOESsU6nwI?=
- =?us-ascii?Q?cwxxXbbxIhKI18nzdSctBV31UlRI7tzzX/WFVLafkjBmhv4qBbHc0cAe/glx?=
- =?us-ascii?Q?Y95JjzGpf/Dl92TJfsF+qrTC7EGTSQwz3S6lKp1R+nlPhVAOms1IxEn2SDl0?=
- =?us-ascii?Q?NXUSDtKpVLHRnRDoLYn9yfX+TePsHiaqL4egArle8mjEQ0GtWhSWS3yvx2wa?=
- =?us-ascii?Q?9Vrf2GHs3DUbjOuXN7g9WzQwOnnebUMU9bTdyiVY2JQipgq/eXPIHSfgZ9NI?=
- =?us-ascii?Q?Q4xsczn+HuXAiU9cWOtKJi6THCBA7Erk9S6K6AsbHpBkj8TrT/3cYajc7XSO?=
- =?us-ascii?Q?YqhdCHbYsQl4ONlXKEZY1GKlc9CG2NgpdUFEV7XAzRp2CB0esa5ZOnYRNvB2?=
- =?us-ascii?Q?Jz3InTwp64UjPbja7MKPTJcWtHAnLgPL9U19oJFsTUU/FtUbNXdifToP4FW0?=
- =?us-ascii?Q?vP30BUJcCd82hkGpBJ7l/iG12mOHVnhTItAd208IXKdAMarbQ5s9csWs5tkb?=
- =?us-ascii?Q?Mi6x2K9FnZfC1DrLnZGoxwTXAIFsdbP6gE5aiZAevdGoQ3lb4gRUFqVCvqKb?=
- =?us-ascii?Q?w650pDffALcREaGbHw34F04rJhNS1GQvXw+LlpOZHGAlrNsLn3AkSpZsQoke?=
- =?us-ascii?Q?8phQdKe9MS5ZTp8roykLe2zRSsSYIVpebpoUZVdenYG+HiRxMnw/2AAy7UtL?=
- =?us-ascii?Q?mVAXjY8a6fO9tSMAaa5JNNBKd8/U2BOBFOwwfvHivO19kn1ZYPGQmmsftTOt?=
- =?us-ascii?Q?1Ml7UUWLJORsqjvvvZTuazWka4hvvtdFVaO/+oxL8260A0QwfQATwbhXdlP0?=
- =?us-ascii?Q?t253MNRIuZjk1tBNuDZs/IKgvg5y3jZcjWVW1cf/1UQSxpiN0iLpVYTxrgKI?=
- =?us-ascii?Q?VqNS8tpGQZe2MTHukaA0QfZO5OLr0a1SSOg/vBVIm3ACnC0Be0EmktvQkqFc?=
- =?us-ascii?Q?nBpS/tLwdoBfmiiY6r4N6F3pZYeZ7Af4kExnAWfbSi951phNRNAi7bH9p1sh?=
- =?us-ascii?Q?7QEYs/nZwmlWHA5nyUQitIm/HJ3fis9xq8qBhsImfJTzobDOF3400HHFL9Wq?=
- =?us-ascii?Q?bh3MbQUTkUsVGacw11RR56oO+FmHf0an7UIcaYS/7oeqgETs0d9B9fz+PL7+?=
- =?us-ascii?Q?ooKR4wn2ZaMtlYeJNGrQYkEJe7/cRiO51iBv0f4YAAGO2uTZ0fC6Vw4wbwfc?=
- =?us-ascii?Q?LMY/2K67PoR/3Yf0ALpHvDfGOzYpJccA+AMHF5eAEbj53qnmmcn2g4AbK67M?=
- =?us-ascii?Q?DujLc8zHJYuQ7yBVzXewduyU04NyZajJc6PoWms+o3i1qw7RvJtOO3kV9wzu?=
- =?us-ascii?Q?leeANUsE7imTiVEeflD2VeeDq+spOOMAdxgSmpBdq1VXOC98CuJ/ljMq0Tc9?=
- =?us-ascii?Q?59N3ZDAwkQ=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6639d82f-4061-4104-c92d-08df5a91c78e
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:57:07.5512
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: SIhlAgi2TREzLzbcNngC9v5FVk9FDmMl6v+d4iLmtnpAQO+7c0ucz+NWWBOitUYUYLg0xGIO+swwxpgnYKHi/Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7681
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 11:07:13 +0100
+Message-Id: <DNL81FBPTCQD.2DRDD8Y20OX20@bootlin.com>
+Cc: <sashiko-reviews@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <devicetree@vger.kernel.org>, <robh@kernel.org>, <conor+dt@kernel.org>
+To: "Kory Maincent" <kory.maincent@bootlin.com>, "Luca Ceresoli"
+ <luca.ceresoli@bootlin.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH v4 2/3] drm/panel: ilitek-ili9881c: Add support for
+ two-lane configuration
+X-Mailer: aerc 0.22.0
+References: <20261208-feature_sfto340xc-v4-0-f1d2d843788f@bootlin.com>
+ <20261208-feature_sfto340xc-v4-2-f1d2d843788f@bootlin.com>
+ <sashiko-outbox-256926@kernel.org>
+ <7ebfbc59-2ecb-4b38-9a57-3c78af5811d5@bootlin.com>
+ <179726874485.265576.1906484425266749163.b4-reply@b4>
+ <78e5978f-5200-4eb4-b611-71a03bba13d3@bootlin.com>
+In-Reply-To: <78e5978f-5200-4eb4-b611-71a03bba13d3@bootlin.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Rong Zhang <i@rong.moe>
+On Tue Dec 15, 2026 at 10:43 AM CET, Kory Maincent wrote:
+>
+>
+> On 12/14/26 18:19, Luca Ceresoli wrote:
+>> Hi K=C3=B6ry,
+>>
+>> On 2026-12-09 10:29:38+01:00, Kory Maincent wrote:
+>>> On 12/8/26 16:40, sashiko-bot@kernel.org wrote:
+>>>
+>>>> Thank you for your contribution! Sashiko AI review found 2 potential
+>>>> issues to consider:
+>>>> - [Medium] drm/panel: ilitek-ili9881c: remote data-lanes overrides
+>>>>     2-lane panels to 4
+>>>> - [Medium] drm/panel: ilitek-ili9881c: 3-lane DT falls back to 4 lanes
+>>>>     in probe
+>>>> --
+>>>>
+>>>> commit bbe12662b2a8e83d6d9ed6ebb47fce8eec47887c
+>>>> Author: Kory Maincent <kory.maincent@bootlin.com>
+>>>>
+>>>> drm/panel: ilitek-ili9881c: Add support for two-lane configuration
+>>>>
+>>>> This commit adds two-lane DSI support to the ILI9881C panel driver by
+>>>> programming page 1 register 0xB7 when configured for two lanes, and re=
+ads
+>>>> the lane count from the remote endpoint's data-lanes property with the
+>>>> panel descriptor as a fallback.
+>>>>
+>>>>
+>>>> [ ... ]
+>>>>
+>>>>
+>>>> [Severity: Medium]
+>>>> Should an explicit 3-lane remote endpoint fall back to ctx->desc->lane=
+s?
+>>>>
+>>>> drm_of_get_data_lanes_count_remote() only returns 3 when the remote
+>>>> endpoint specifies three data-lanes.  On a 4-lane panel descriptor, fa=
+lling
+>>>> back sets dsi->lanes to 4 on a 3-lane host, either failing attach with
+>>>> -EINVAL or driving an unwired lane instead of rejecting it or using 2 =
+lanes.
+>>>>
+>>>> Also, since port and data-lanes are optional in the binding, valid dev=
+ice
+>>>> trees that omit them will log "No or wrong devicetree lanes number" on
+>>>> every boot.
+>>>
+>>> Yes but either we report nothing if there is something wrong, or we
+>>> report it every times it's not described. There is no way to differ
+>>> between no data-lanes property or a wrong one.
+>>
+>> We shouldn't all of a sudden start logging something when the property i=
+s
+>> missing, which was silent so far. And there are ways to differentiate
+>> missing-property from invalid-value, just not from the
+>> drm_of_get_data_lanes_count_remote() API. Unless another API does that,
+>> you'd have to check for property existence and correctness separately.
+>>
+>> Also a probe should be silent in the "probe OK" cases, so dev_info() sho=
+uld
+>> be used rarely.
+>>
+>> I think the right thing to do here is:
+>>
+>>    if (property not present)
+>>        use ctx->desc->lanes
+>>    else if (property value absent or illegal)
+>>        log an error, use ctx->desc->lanes (*)
+>>    else if (property value > ctx->desc->lanes)
+>>        log an error, use ctx->desc->lanes (*)
+>>    else
+>>        use property value
+>>
+>> (*) in principle here we should dev_err() and return an error; but if th=
+ere
+>>      are dts files around with such values, that would create a probe
+>>      regression; I think it would be OK if all in-tree dts are legal, th=
+ough
+> Ok, but for that I will have to duplicate the code of the
+> drm_of_get_data_lanes_count_remote() function which looks not good:
+>
+> endpoint =3D of_graph_get_endpoint_by_regs(port, port_reg, reg);
+> remote =3D of_graph_get_remote_endpoint(endpoint);
+> of_node_put(endpoint);
+> ret =3D of_property_present(remote, "data-lanes")
+> of_node_put(remote);
+>
+> Maybe we could rather modify the drm_of_get_data_lanes_count() to check
+> if the property is present and return -ENODEV if that's not the case.
 
-Most multicolor LED attribute's show callbacks use sprintf(), which is
-not aware of PAGE_SIZE. It also assembles the string in an quite
-inefficient way, where the whitespace separator is appended by another
-conditional call to sprintf().
+Sure (or maybe -ENOENT?), but first you'd have to check all callers,
+recursively, to ensure such API change does not break something.
 
-Adopt sysfs_emit_at() in every show callback, which emits the content
-and whitespace separator at once. Once finished, the last whitespace
-separator will be replaced with a line break, eliminating the said
-conditional branch.
+Otherwise duplicating the code, or adding a new API with better error
+reporting, would be necessary.
 
-Note that mcled_cdev->num_colors <= 0 has been rejected during
-registration, and a !CONFIG_SYSFS cannot reach the relevant callbacks,
-so rewinding the buffer after the loop is always safe.
+>
+>> Unrelated to your patch, but out of a quick look I think the
+>> drm_of_get_data_lanes_count_remote() kdoc is wrong. It says [0]:
+>>
+>>    | * Return:
+>>    | * * min..max - positive integer count of "data-lanes" elements
+>>    | * * -EINVAL - the "data-lanes" property is unsupported
+>>    | * * -ENODEV - the "data-lanes" property is missing
+>>
+>> But it actually returns -EINVAL if the property is missing, via
+>> drm_of_get_data_lanes_count -> of_property_count_u32_elems [1].
+>>
+>> Can you double check whether I'm correct, and if I am send a patch fixin=
+g
+>> the kdoc?
+>
+> I already have sent a fix for that:
+> https://lore.kernel.org/lkml/20261208150657.357452-1-kory.maincent@bootli=
+n.com/
 
-Signed-off-by: Rong Zhang <i@rong.moe>
-[aambrozewicz@nvidia.com: dropped the <linux/sysfs.h> include and the sentence on it; commit 97893d4e6f5a ("leds: multicolor: Constify sysfs attributes") added it]
-Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
----
- drivers/leds/led-class-multicolor.c | 22 +++++++---------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
+Ah, good, thanks! I just reviewed it.
 
-diff --git a/drivers/leds/led-class-multicolor.c b/drivers/leds/led-class-multicolor.c
-index fa39e615ed5c..b1b2fe271dfd 100644
---- a/drivers/leds/led-class-multicolor.c
-+++ b/drivers/leds/led-class-multicolor.c
-@@ -60,12 +60,10 @@ static ssize_t multi_max_intensity_show(struct device *dev,
- 
- 	for (int i = 0; i < mcled_cdev->num_colors; i++) {
- 		max_intensity = led_mc_get_max_intensity(mcled_cdev, i);
--		len += sysfs_emit_at(buf, len, "%u", max_intensity);
--		if (i < mcled_cdev->num_colors - 1)
--			len += sprintf(buf + len, " ");
-+		len += sysfs_emit_at(buf, len, "%u ", max_intensity);
- 	}
- 
--	buf[len++] = '\n';
-+	buf[len - 1] = '\n';
- 	return len;
- }
- 
-@@ -118,14 +116,10 @@ static ssize_t multi_intensity_show(struct device *dev,
- 	int len = 0;
- 	int i;
- 
--	for (i = 0; i < mcled_cdev->num_colors; i++) {
--		len += sprintf(buf + len, "%d",
--			       mcled_cdev->subled_info[i].intensity);
--		if (i < mcled_cdev->num_colors - 1)
--			len += sprintf(buf + len, " ");
--	}
-+	for (i = 0; i < mcled_cdev->num_colors; i++)
-+		len += sysfs_emit_at(buf, len, "%u ", mcled_cdev->subled_info[i].intensity);
- 
--	buf[len++] = '\n';
-+	buf[len - 1] = '\n';
- 	return len;
- }
- 
-@@ -142,12 +136,10 @@ static ssize_t multi_index_show(struct device *dev,
- 
- 	for (i = 0; i < mcled_cdev->num_colors; i++) {
- 		index = mcled_cdev->subled_info[i].color_index;
--		len += sprintf(buf + len, "%s", led_get_color_name(index));
--		if (i < mcled_cdev->num_colors - 1)
--			len += sprintf(buf + len, " ");
-+		len += sysfs_emit_at(buf, len, "%s ", led_get_color_name(index));
- 	}
- 
--	buf[len++] = '\n';
-+	buf[len - 1] = '\n';
- 	return len;
- }
- 
--- 
-2.43.0
+Luca
 
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
