@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347135;
-	b=Wu+Ja+OhyppVQdhtTrHhkxe6huvCyrz1bNhvDtTMdZqGgJs/XL5z2xNQPtwKQYNZrTwR
-	 24gTOl6BD9JQ5DRv6H32uNANeebKtkUkd6w9AeInMH6q83IpZoX32QKoAKM/CC2DsQopG
-	 Tvo6oUmSDcfor5dS/c3+jAeXArnS2d3M925QtARiUsPsiZo9I5Q9iOK8PR0tUsu7q/TeA
-	 H2HOhW3DAFzVKbfUnHt/n5Seop6Z3JdEP02yPs3/tUyAju8fhOnnUCYxunf1an2jHyk5L
-	 lnw0CKUBPjFRMILsQyoJI1XLbGBp46WBR2+l1vfjxz6k4ob89potruQaVmCxGRoTJJg==
+	t=1797347192;
+	b=L6OT8UkRpSU8tpInToSMsSZxpzjslAKPIFXy9oKfeZxMM39Rm0QxgoXq1DIn7jL/4vPd
+	 ycdnxzjFnDL7StWEyBgkqxnBihfc4PYd1nbFrjhV/NCRGBes0kQ4RuVXPtBqKNhAeNGU9
+	 EbTf1IRSuoOrQZtGLEvWUD83ns5Lrq+JIxVTpkajbgBnYKqxX35sFtDJTMSviv8YCkpWP
+	 HE656O7UlBaSUQI19SrfboZ4niyTP9wqn8KNe8ll+pAZWGgbrbxKJVdxnbJ24/jsJqduK
+	 FsLZJUVYhFYr9+8UMRWC46etBcghol1ovXQz3bNNKPjnzlygrNkAK9eS7SXCXQyvsTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347135;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=n5tdaPDAG5SLEI+mmyyvcgSCroKULgcaBZnV4af+Z4M=;
-	b=RB8XnO7uXwCGkbbjUOQVdQgVtRdTi8AQZkNfaTWuf7GJUA8iIhlc3k45yuZixNN/jKxr
-	 J1mxuzlODDorYVyRaCVIzyz3GdmoK32OkreV3dr4GtHLDyVOQd3Js5PSZ6QaljeMUq1o0
-	 tc9c8DsA40nxGBYJHQMLbbmq7H+BLOkcR2gifZV1d79EY06hQH3vOcX9rPnTI7PELSxRT
-	 lErR7VHcOPmJuFlzFePgA1YPT9HVCd6nYFJVZLAEkKoeD+C8DSSqcK8EhJFohAEEM5sHc
-	 qFpIF5XqLXs5KHUeASnOSzyPP6a9iPKEiDR4oLJ0oiJeaX1VK/rgdqcBRGtJ+1niiaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347192;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=KlQslheEb/4CI5mPctFgloLt3UQwQq0lT1eT0u1a1tU=;
+	b=AJvUc/z3OrMRJP3x9wRg8VkHTv976yI4RXTw5jgA5rHj6mux8HJyKWTlaqasS8EZO78Z
+	 uqdCHJg/44YZgAu7wBl9lTUBwjwm3goD0adLc/6mBUJOouBQlZzFl4k1H1cMNZdD6Ct7Z
+	 IbU2LRXh8YLSE0wwAT8kmx7apGXKLMBk/h4M7w1YlqcvfqUfvGvK+4sfINWUTa9//xsEG
+	 ti4HPbc2BnJHWfOhXWW5lGVy/ilfoGkwsqkhsE3cPYnGXPCGK3QvAXVojNsaWwgHrr297
+	 1kod1+hz31PS3oqaDFBuJ0lekCPKi3M6uhmXxzsz1mdmFi/faEJauQohdNw54Ueef1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R0/FW6mE";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZgR3R51x;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DFA0606A322;
-	Tue, 15 Dec 2026 15:05:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4E80606A337;
+	Tue, 15 Dec 2026 15:06:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4E80606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R0/FW6mE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37ECD1F01566;
-	Tue, 15 Dec 2026 15:05:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797347135;
-	bh=n5tdaPDAG5SLEI+mmyyvcgSCroKULgcaBZnV4af+Z4M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R0/FW6mE0QL7MOdA5YTmLpvLf5DXDks80xRojxuX86xe2Cs3j+W9Yuv/+W1ffSDaR
-	 OuIJJ9a1ZhiefhQzE5x+PQFJe+qAldEsS6a1h7kwQTJOm9l4aO5aiimlpXYh4e38k+
-	 eeAZC+iGBxoFBhASJym2stWTJqpLBIbqVj7EXWNESABc43JhOasEz7J1frVyVoKfiw
-	 sNXJCqKUa0DMpvT0lVQuiAzUEd6Gon3K3WdfjiFgRPoOWbvW37g0t89QD0T1gTaf2v
-	 vbsNvG7W3gWDhE6nIMFhlZNA/DiZHhWkBB/JFEvcu9Fk2bgkIYygvL/iFf/zdbs7DO
-	 PiGxOx3jiOm5Q==
-Date: Tue, 15 Dec 2026 17:05:29 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Michael Margolin <mrgolin@amazon.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-rdma@vger.kernel.org
-Subject: Re: [PATCH for-next 1/7] RDMA/core: Rename Completion Counters
- object to Completion Actions
-Message-ID: <20261215150529.GD32164@unreal>
-References: <20261208163818.18476-1-mrgolin@amazon.com>
- <20261208163818.18476-2-mrgolin@amazon.com>
- <sashiko-outbox-257107@kernel.org>
- <20261209074326.GA7800@dev-dsk-mrgolin-1c-b2091117.eu-west-1.amazon.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZgR3R51x
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0FUN604891;
+	Tue, 15 Dec 2026 15:06:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=KlQslh
+	eEb/4CI5mPctFgloLt3UQwQq0lT1eT0u1a1tU=; b=ZgR3R51xqjhTQqpyR0yBa/
+	AzCAMOs6xPvCJDzNGPgWWPwdBYqvhR1vnUXYodSFkCYAaztOiRFCY2hCjtjxhdDk
+	L9aJVItM3/dmtmHzg89OeF+MdIht/1VnKBp2wfRob+/goGGst2ew2TOcUUI8i4ua
+	PYp2U/Wp4VX7GLr9Oj2JhNqjfzEUNke2kl5u7Lq/B/7q6g1d8Rbd3wjYsESSGw+J
+	GSV5V6MRF96ob5FB9OTQKqKc39UIeAjC10c4oaXK3Fw/FakR6v+Q+SbYlzoIsSgO
+	5AcuzcUN3D5N5uvUEzBtuMNqw9vFPK3l8eHDIJf7KkwZ5jOr6Dd8XKQfm+cAtyBg
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfw82fj-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 15:06:30 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4f1k3615213;
+	Tue, 15 Dec 2026 15:06:29 GMT
+Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h1una-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 15:06:29 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
+	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFF6Raf63570408
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 15:06:27 GMT
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 396985805E;
+	Tue, 15 Dec 2026 15:06:27 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 31ED358045;
+	Tue, 15 Dec 2026 15:06:26 +0000 (GMT)
+Received: from [9.61.48.250] (unknown [9.61.48.250])
+	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 15:06:26 +0000 (GMT)
+Message-ID: <3cd63fc3-fade-40c5-b791-2ca212ee772a@linux.ibm.com>
+Date: Tue, 15 Dec 2026 10:06:25 -0500
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -60,110 +85,88 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 4/7] s390/vfio-ap: Hold a private NIB page reference
+ when a reset is unconfirmed
+To: "Jason J. Herne" <jjherne@linux.ibm.com>, sashiko-reviews@lists.linux.dev,
+        linux-s390@vger.kernel.org
+Cc: Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Anthony Krowiak <akrowiak@linux.ibm.com>,
+        Jared Rossi <jrossi@linux.ibm.com>
+References: <20261211183954.526982-1-jjherne@linux.ibm.com>
+ <20261211183954.526982-5-jjherne@linux.ibm.com>
+ <sashiko-outbox-264467@kernel.org>
+ <1da9a6bb-9b21-4baf-be7d-a6d18a9972c2@linux.ibm.com>
+From: Matthew Rosato <mjrosato@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <1da9a6bb-9b21-4baf-be7d-a6d18a9972c2@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261209074326.GA7800@dev-dsk-mrgolin-1c-b2091117.eu-west-1.amazon.com>
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b215776 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=dzqxYXk-TiCgdiES:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22
+ a=pWi8DQ0vJmBH9ZHm6jwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: j3kStm99Fq6R0N20ZLKYBG7QUmzPZa5h
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfXwK8leBbo2F9j
+ B9uNOBGpKCiFFdk7PQzjPeHyYlNGthiD5Ir7oD5B/DQW1y9DOC+Ooz48nfSZmI0tRRHIRrXx5DX
+ XlAwj6eAMDCKE+/12LIpDAi9tiPNHwg=
+X-Proofpoint-GUID: j3kStm99Fq6R0N20ZLKYBG7QUmzPZa5h
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX1Fy9fWzLzzNS
+ 7thclECP1jeGf/iKsNUZwbVtIceGovlVF/892MVKFhQmwKwFefWVZ+gHRgZh5x7KAal11glyp13
+ ocu6RFpmwVlGs7Le/uYPh5PYM/QkkRVBXv1E7NUeo5R2YKYFwm1KN3SEDjqeHZuhypRbW6W5q9e
+ luCMT2lpMkdeJ7Q9G+vM6yEb3NtvlSfJ4O8GUnmjPbzqzphS5Xfma8PGOth4n+/iDZptZDs0mlY
+ YHbsLpCDKObsbCkW7GP0CP6uJXw35iyq8ig0uqYl0SP/Zr10D74LoqAxoB1wQl9f/H3CmBl/EO0
+ vMbZol2H/xFeQYBrv4SUUX03KCPiPlNKSxOZuUDY8e12s3XJY+LsG9lfRPmoEUOjbfm15n7nG5o
+ im4VjtGdikHBX28D6lOiX3sLngId9cFHeMyzO8cWDcMjv8JCb2+zsvS7xpqsTojNn74f/ckJhp7
+ 7AZc6z3boPtKoSGhKpA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1011
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150059
 
-On Wed, Dec 09, 2026 at 07:43:26AM +0000, Michael Margolin wrote:
-> On Tue, Dec 08, 2026 at 04:55:26PM +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [High] RDMA/uapi: renaming shipped 7.3 UAPI identifiers breaks
-> >   userspace builds
-> > --
-> > 
-> > commit 85366bca0ab4421a001ad86d5e2e88f202d7a5fe
-> > Author: Michael Margolin <mrgolin@amazon.com>
-> > 
-> > RDMA/core: Rename Completion Counters object to Completion Actions
-> > 
-> > This patch renames the Completion Counters uverbs object, driver ops, and
-> > UAPI identifiers to Completion Actions so that counters become one action
-> > type within a generic completion action object.
-> > 
-> > [ ... ]
-> > 
-> > > diff --git a/include/uapi/rdma/efa-abi.h b/include/uapi/rdma/efa-abi.h
-> > > index 2094b4bcc5cf2..ff927e1945f27 100644
-> > > --- a/include/uapi/rdma/efa-abi.h
-> > > +++ b/include/uapi/rdma/efa-abi.h
-> > > @@ -168,8 +168,8 @@ enum efa_mr_methods {
-> > >  };
-> > >  
-> > >  enum efa_comp_cntr_create_attrs {
-> > > -	EFA_IB_ATTR_CREATE_COMP_CNTR_COMP_BUFFER = (1U << UVERBS_ID_NS_SHIFT),
-> > > -	EFA_IB_ATTR_CREATE_COMP_CNTR_ERR_BUFFER,
-> > > +	EFA_IB_ATTR_COMP_CNTR_CREATE_COMP_BUFFER = (1U << UVERBS_ID_NS_SHIFT),
-> > > +	EFA_IB_ATTR_COMP_CNTR_CREATE_ERR_BUFFER,
-> > >  };
-> > >  
-> > >  #endif /* EFA_ABI_USER_H */
-> > > diff --git a/include/uapi/rdma/ib_user_ioctl_cmds.h b/include/uapi/rdma/ib_user_ioctl_cmds.h
-> > > index 3e482a4338f9d..b8bd331e8ef9a 100644
-> > > --- a/include/uapi/rdma/ib_user_ioctl_cmds.h
-> > > +++ b/include/uapi/rdma/ib_user_ioctl_cmds.h
-> > > @@ -57,7 +57,7 @@ enum uverbs_default_objects {
-> > >  	UVERBS_OBJECT_ASYNC_EVENT,
-> > >  	UVERBS_OBJECT_DMAH,
-> > >  	UVERBS_OBJECT_DMABUF,
-> > > -	UVERBS_OBJECT_COMP_CNTR,
-> > > +	UVERBS_OBJECT_COMP_ACTION,
-> > >  };
-> > 
-> > [ ... ]
-> > 
-> > > diff --git a/include/uapi/rdma/ib_user_ioctl_verbs.h b/include/uapi/rdma/ib_user_ioctl_verbs.h
-> > > index 0abcbf1c39734..63734ca155182 100644
-> > > --- a/include/uapi/rdma/ib_user_ioctl_verbs.h
-> > > +++ b/include/uapi/rdma/ib_user_ioctl_verbs.h
-> > > @@ -312,13 +312,13 @@ enum ib_uverbs_comp_cntr_modify_op {
-> > >  	IB_UVERBS_COMP_CNTR_MODIFY_OP_INC,
-> > >  };
-> > >  
-> > > -enum ib_uverbs_qp_attach_comp_cntr_op {
-> > > -	IB_UVERBS_QP_ATTACH_COMP_CNTR_OP_SEND = 1 << 0,
-> > > -	IB_UVERBS_QP_ATTACH_COMP_CNTR_OP_RECV = 1 << 1,
-> > > -	IB_UVERBS_QP_ATTACH_COMP_CNTR_OP_RDMA_READ = 1 << 2,
-> > > -	IB_UVERBS_QP_ATTACH_COMP_CNTR_OP_REMOTE_RDMA_READ = 1 << 3,
-> > > -	IB_UVERBS_QP_ATTACH_COMP_CNTR_OP_RDMA_WRITE = 1 << 4,
-> > > -	IB_UVERBS_QP_ATTACH_COMP_CNTR_OP_REMOTE_RDMA_WRITE = 1 << 5,
-> > > +enum ib_uverbs_qp_attach_comp_action_op {
-> > > +	IB_UVERBS_QP_ATTACH_COMP_ACTION_OP_SEND = 1 << 0,
-> > > +	IB_UVERBS_QP_ATTACH_COMP_ACTION_OP_RECV = 1 << 1,
-> > > +	IB_UVERBS_QP_ATTACH_COMP_ACTION_OP_RDMA_READ = 1 << 2,
-> > > +	IB_UVERBS_QP_ATTACH_COMP_ACTION_OP_REMOTE_RDMA_READ = 1 << 3,
-> > > +	IB_UVERBS_QP_ATTACH_COMP_ACTION_OP_RDMA_WRITE = 1 << 4,
-> > > +	IB_UVERBS_QP_ATTACH_COMP_ACTION_OP_REMOTE_RDMA_WRITE = 1 << 5,
-> > >  };
-> > >  
-> > >  #endif
-> > 
-> > [Severity: High]
-> > Does renaming these UAPI enum tags and constants in place break userspace
-> > builds against updated kernel headers?
-> > 
-> > Although the numeric IDs are unchanged, these UAPI names already shipped in
-> > Linux 7.3 via b3818ea4ad1e ("RDMA/core: Add Completion Counters support"),
-> > c1c13e596f65 ("RDMA/core: Expose Completion Counter capabilities to
-> > userspace"), and 0e8e94c15091 ("RDMA/efa: Add Completion Counters support").
-> > 
-> > Removing UVERBS_OBJECT_COMP_CNTR, the comp_cntr method and attribute enums in
-> > ib_user_ioctl_cmds.h, ib_uverbs_qp_attach_comp_cntr_op in
-> > ib_user_ioctl_verbs.h, and EFA_IB_ATTR_CREATE_COMP_CNTR_* in efa-abi.h breaks
-> > compilation of existing userspace such as rdma-core against newer headers.
-> > 
+
+>> [Severity: High]
+>> Can unprivileged VFIO userspace still leak unbounded host memory and
+>> bypass
+>> RLIMIT_MEMLOCK via VFIO_IOMMU_UNMAP_DMA and VFIO_DEVICE_RESET?
+>>
+>> vfio_ap_leak_aqic_resources() takes a permanent reference on the whole
+>> backing folio (including 1MB or 2GB huge pages) and immediately calls
+>> vfio_unpin_pages(), which refunds RLIMIT_MEMLOCK in
+>> vfio_unpin_page_external().  Because KVM only intercepts PQAP(AQIC)
+>> and not
+>> PQAP(RAPQ) or PQAP(ZAPQ), a guest vCPU can keep the queue busy or
+>> resetting
+>> across the ~100ms retry window in unmap_iova() -> vfio_ap_irq_disable(q,
+>> true), or across the 2-second timeout in apq_reset_check() during
+>> VFIO_DEVICE_RESET.
+>>
+>> Neither path clears the queue from shadow_apcb or the guest APCB, so a
+>> non-root VMM can map a new folio, re-enable AQIC, and repeat until
+>> host RAM
+>> is exhausted.  While earlier discussion noted this as deferred to
+>> follow-up
+>> work, both paths remain reachable without elevated capabilities, and
+>> VFIO_DEVICE_RESET is not subject to the VFIO DMA-unmap unpin requirement.
+>>
+>> [ ... ]
+>>
 > 
-> Agreed that renaming keeping binary compatibility is acceptable.
-> https://lore.kernel.org/all/20261126161723.GU774860@unreal/
-
-Michael, you are right. "Although the numeric IDs are unchanged" - this
-is the most important part of sashiko response.
-
-Thanks
-
+> Addressed in my reply to Sashiko's V2 comments.
 > 
-> Michael
-> > -- 
-> > Sashiko AI review � https://sashiko.dev/#/patchset/20261208163818.18476-1-mrgolin@amazon.com?part=1
-> 
+Looking back at that comment, I agree doing it elegantly could be
+complicated, but I wonder if a simple "quick" fix would be to put a sane
+upper-limit on how many times we let this leak occur before we simply
+stop allowing VFIO to acquire new resources at all for the mdev?  That
+allows room for the error to occur naturally but could put guardrails on
+runaway userspace?
+
+
