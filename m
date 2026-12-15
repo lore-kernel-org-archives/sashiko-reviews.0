@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326863;
-	b=zxo3QVo6vRwoZ0WcrzmJ91jB/6jXqQv4+x6LTrba/8WjJk/I80TZZNhRvkUqrtB/A7pZ
-	 AWBvO2wEafF4Sha2ylMNXFOQH/d+rxM2lsrSmNxQ9vuMy5X1Syn3Eu094pme7FHRvWHDM
-	 1eqeLKKZ30f0Di9XwLnAsApu02OgaCXJxTO7g6OAIpouBGj/8p2t0hGrYDbS6kAIw3zYp
-	 dKcq3U7WQNdqJdAI4cI93dK7Tc5ab10RffQ8X80WHTqq73/yOMUvHyoF3iuqLhFPZ2Wup
-	 GLBFsx5jYdbr03nEk+pD7dqlY3WSXVhob20p9rgJwK0HqkJIapCOailYKthULGj8ifQ==
+	t=1797327017;
+	b=cMVDPnXH3DHq1K7g3Ruv5c9D8xVDT+ryc3Y/MgGsy+2HCXsQzbuaPzTyKcPMgNLL/gOY
+	 fXSt/44dfztMF19qSXXwVvScDylZ+yP9WkrBRwwrNU/xLrZD2Ger6KBNZ4uhDXyILNJK/
+	 KJLFpK+pnXJrMr+/IXbzD2sMWN+F2Irs6ptlth9X9Fh3OhvMCZa2+sbdujqDNBtBKH6zX
+	 jRJeqczi4FOnb/XMWjh8XQjqiRO+QAaA2JpqBzuLVNhsJxs7dqqI0VxIgQwCeOeXd6GK9
+	 atZCbHbrsIJTlJBtnhyWXSk3feo2RYYtcpq/xGrHZhjy8ds+QsFyRXCkLn4WMc/iQKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326863;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=cTH0dbmw/sHlvj6G/Cn/1DBnlyQlPiiEWMNnIMjSOPo=;
-	b=afIdGQ7PTps3uFZ9yL6YJHSTixSE/d663ePO3sXvorCMg0BM+GzWGlEK/2kkm1bD0nnH
-	 abeMduY/hQtk2SykIc8HjoReFOgILPHC436qIy+pxc84h+rQZjPvq+1Ym9jsyXeunRu0X
-	 4ono+ibv3fWbDNnzxuw0UgHS9DYlsY2zAfrb2GcjS07diSGxhA9+lUy3gMiAqYJUAmEze
-	 XI3tajpxpUFiP8ApHa8FN/bWy3nxIdxYCHhYMgoJpEgeKIO0hoPbY6x22sJJphxtLx+0B
-	 S6GU4pFjko+Oejh9ehLIpWo6Piz4d7MqVv1DkcVZyrwhSo+yVIo+NrgOXUaL3XrAenA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797327017;
+	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:DKIM-Signature;
+	bh=Q20NgBIp8kxYa6oNEo3TEEJPhTUb9/tExVhnWZpB2xE=;
+	b=zvelGg833R1WKwxLGlW+ElZwLyWYTiMAaoNneNmC8CeECta1yh0ZqI/8MxZCiv2VviT+
+	 ZWAZCxJ5zlJaZZLrfMzzmzutzphKz2CbNyNa3f7yyz3AHPq0YLOzW7Gjx5vCHg2XKk+72
+	 39DhT9asyKH1LivBtreB5w8yy8bl4Xbjc5qxqkbCVbxLQ3s8K16h4au8EyY7QbBsYppt5
+	 9U586aIicE2FZkHZOeflNWyH5p1La+QTgqxcbKUNpJy+LmHWjVT+zWpt9LkIuto3QUymH
+	 Bc8MV00j0rlCOoPZt1y1tfTbew25QO+wUZ4ja6ZFbjq7dWshkNqWBWwLnU9Dn7QNfyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VKXshHm5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03EE606A324;
-	Tue, 15 Dec 2026 09:27:42 +0000 (UTC)
+	dmarc=pass header.from=baidu.com;
+	spf=pass smtp.mailfrom=baidu.com;
+	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=gMFGdFAh;
+	arc=none smtp.remote-ip=180.76.5.236
+Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id 7B65B606A321
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 09:30:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B65B606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VKXshHm5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B32B21F00936;
-	Tue, 15 Dec 2026 09:27:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797326862;
-	bh=cTH0dbmw/sHlvj6G/Cn/1DBnlyQlPiiEWMNnIMjSOPo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VKXshHm5kD018A9H43GoMDbeCrdKYYsRrEqKg3tBCveeuVvDMainRmZqlt6gk/n7T
-	 vfh2LizxX8aoWN4TxeJtSncfscRWR1I4A13jg3idI0C18vqMZI+BjlJxbV231TTzCj
-	 GXIV10wVidZqGcfhSO5uoGLIz6mrRl74OQbqt7PlZ1bAypBBs9IXhGEyBHMHc/ybq6
-	 hwFgRKMAeavRuxIZ0zC1yh8F0gr5Lmwh6PXfcPA+/9SY0CO9RhS9g6DT3gtqCh+jrs
-	 VDLa0zjuO3kwcU7Qkw/c6X+zf6HAKzTXZMjn3KF6YWXVsiMll1EbDm9MicWdYqeqtR
-	 OLySK9gjdRp1Q==
-Date: Tue, 15 Dec 2026 11:27:38 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Stefan Metzmacher <metze@samba.org>
-Cc: sashiko-reviews@lists.linux.dev, linux-rdma@vger.kernel.org
-Subject: Re: [PATCH 0/3] RDMA/cma: reject a pending IB/RoCE connect in
- rdma_disconnect()
-Message-ID: <20261215092738.GB32164@unreal>
-References: <cover.1796215022.git.metze@samba.org>
- <sashiko-outbox-245836@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=gMFGdFAh
+X-MD-Sfrom: zhangyili01@baidu.com
+X-MD-SrcIP: 172.31.51.15
+From: Yili Zhang <zhangyili01@baidu.com>
+To: <sashiko-bot@kernel.org>
+CC: <linux-security-module@vger.kernel.org>, <sashiko-reviews@lists.linux.dev>
+Subject: Re: [PATCH] apparmor: fix out of bounds read in unix mediation for short addresses
+Date: Tue, 15 Dec 2026 17:29:58 +0800
+Message-ID: <20261215092958.84504-1-zhangyili01@baidu.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <sashiko-outbox-270096@kernel.org>
+References: <sashiko-outbox-270096@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,27 +51,23 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-245836@kernel.org>
+Content-Type: text/plain
+X-ClientProxiedBy: bjkjy-exc8.internal.baidu.com (172.31.50.52) To
+ BJKJY-Exc19.internal.baidu.com (172.31.51.15)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
+	s=selector1; t=1797327007;
+	bh=Q20NgBIp8kxYa6oNEo3TEEJPhTUb9/tExVhnWZpB2xE=;
+	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
+	b=gMFGdFAhRhbzJJjjVv5HEijEf/vux6Odq7trT5cbBItf+TVwBroTd5dJy2ZI9ooOo
+	 4ZO9+aAN8E3W8DUGvGfCPTu1iKswFz1g7qVoOjuq55W0wzzUaPDILamQDYeT+6NMDX
+	 dsJcTtt3PqTYAwqjb8Tv5gs1U8epu3GmqmrFNKPox6mx5k0T+pOngF3CTW0V7sSBEp
+	 fC535BA8+SYVCotS1ndbs+yQPc/6G+QZH2b2RTUEYr3xAZXVFr+Fysqblk1g6myTvW
+	 9IxL3DoAR0Wfz1L+0EB1G3OATCGIRYz4h4Xs+X2C8NZRpRBNsxblSTTh/bOp2SYkUi
+	 SsysXjdgPrpMA==
 
-On Wed, Dec 02, 2026 at 01:02:23PM +0000, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 3-patch series:
-> 
-> - Patch 1: no issues found.
-> - Patch 2 ("RDMA/cm: add ib_cm_reject_pending_connect()"): 1 potential
->   issue (1 High)
-> - Patch 3 ("RDMA/cma: reject a pending IB/RoCE connect in rdma_d..."): 4
->   potential issues (1 High, 2 Medium, 1 Low)
-> 
-> Detailed reviews have been sent as separate replies to patches 2 and 3.
+Sorry for missing that upstream already handles this. The issue should only
+occur on Ubuntu 24.04 with the noble 6.8 kernel - I can still reproduce
+the bug on 6.8.0-149-generic. 
 
-Stefan, any feedback?
-
-Thanks
-
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/cover.1796215022.git.metze@samba.org
-> 
+Please disregard this patch.
