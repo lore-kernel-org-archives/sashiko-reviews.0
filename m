@@ -1,131 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797348367;
-	b=icZypuilYCDsSSatMMSOx0gv9mA/HeK1AAFkxthYHAn28ijj0pfd/Pefhu/VHXCo3FYV
-	 HaoATDc0e9aE7AKFPuzspWTTnat2ja5aeDlPLLLzL9lYuWSDZattU7qDmJ/+f23LkV0Bp
-	 i+FsncTVrxqU2mWbOvWxsvNfVaD2fXHxfjsUPR/f4JzUzJ2Svl2I73PfHD2nDTcU4tmLZ
-	 YsDCSwTt59GjNjK/4pjm7aAEVXNzv6qhA8E36Jx9SidVgl20KUHcaEyIh8nTMr3rqHSMu
-	 LOuk5L2sMzgTBJL2/mcv1Gnw/lb2P86sEXul0J7z5L5CgbIp95HhU+AGdvICLiYGjcw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348367;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
-	 References:From:Content-Language:CC:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=Zv/34rrUESVYS4qYJTJRE/Cb2PcYSXae8HSGRzCNjPc=;
-	b=PsRqBQed1yfdSir4uBSTKotpnfYTd6c/+i5vF+pTzF1UwK8ZRpNXBYmYJqS3VAu+YvJu
-	 PGtG9y0KbXcZwUHH703YGcBLTPC/3P2IoXWR1NBYSGcqUuuhyO2Jvk8YGY3NljVddndLz
-	 CUYiJ0OS9lOeOgdH23peKn1ygsTmc8gwhjwWUmiiIQgZRPVz8FmZWd33Uthi3KOCZmaT5
-	 Fmsi4omjx0ZwgPAoC4Stk9+c1qc5bPvx3QvkqtThTafp9eehCfh2VTvDxGIv/ffZ+HmE0
-	 tROiC2Dh4HHtqHD89xXFxGNLCzRrlCdCu9/zWXIAs5iZZidiHm7DnrjYqYUzGwzY9zw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DDt77ap9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797348492;
+	b=146YKomdMkSiwPy835f/45QAeXSjnVjEc6XlUYNBhQbQALCYvHnUeRfC+DUjnhd43m1T
+	 m4vE8NnowHXoFRTGiXDIXZe9od5ydSOvD7rhQ55+PpiKbfVsq1Sbpwu30AFnCxidf/oIm
+	 pcPzy2ld3hjCigddavnMgiFd0a8y3Boe7OEKGE5mCKV9+OyVVksXPGrP+SxPlMdSBg+Lb
+	 WSENyHsvT2r1E37Kh76EC2ykyaJT4gxqnph0hM/e/7scfiYFeyVGVf2/fDPEzdTTewZmY
+	 akUFLusPpsNmLTQqJwBBdjcEKxcAtUodAfgC21UqeydJMkbdRfFuFxWHRb5GxHzCgzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348492;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=xZqQvUceyiSdQTdOQgge9iiD3gaUedM3mwvRHh+kT0A=;
+	b=aVrBvZFwbo9wI9NHBsaQ2kF2SQB/XipZ1D5BNXNYYR4SiDq0bSADp6+YvMt6F6+YB3e+
+	 jMohySVocWInGy4NddvaABI7UOvjeq/82Osq8xCstyRojSaL31cWeOVTHKpaKnJ519rZt
+	 B/jLU6NDXI0kbKUBQ5CJT0TLZorP6QRwKUSczO0I6lQgqoMLRjA9GmoeE5cnBe2aRZowu
+	 cOM+01eRK9XWvVPqtCnCWmDPQ5s0qqXsEin0UjVvFdYO+jiQn1nGwhphEZPfcVXFhoK0G
+	 0vEdwT7xQvJRc7D1wnWE1Bf7FKVmPYwwZtfOQ6On1nVFAV6VdS32g+E9MSfH9wDJjOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=LqXueyLQ;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8C6606A31F
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 15:26:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E8C6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8025E606A322
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 15:28:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8025E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DDt77ap9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797348367; x=1828884367;
-  h=message-id:date:subject:to:references:from:cc:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=Zv/34rrUESVYS4qYJTJRE/Cb2PcYSXae8HSGRzCNjPc=;
-  b=DDt77ap9jl/Dc2UAZ5R2sji9J3Il1OfTO1B0UL119WL0m993V6vPwCie
-   /Df18ao1w7DC8MNlH07KrEwybXv/r4KT+LFGC6THZ4e0cB74PXVnDqHyy
-   xZpo8aGgz8rhMH+35N0W0KB/lW+i2bXRg/rrkk/gYIzDlJgOXd73IWuIC
-   APLxEi+lCZQFVFU97AlvRcnbpOzQJTmZFs6+mjSoideSkOn2e0bSdaSga
-   58eXEanzeMO3/APB3GRfAf4QSrd5kGG3r7kqLnlqTf4P4YfFCnMp9xlSU
-   s9U8RZGwoLdkYhrpWZOQL+XykN9azYKftVPxzUOokUfSI8I6AHmGQOKx/
-   w==;
-X-CSE-ConnectionGUID: Mft+wyhCQGW5GxV/usc+dg==
-X-CSE-MsgGUID: okC+JFHcRcWNMG8XJeA2iA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6351202"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6351202"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 07:25:44 -0800
-X-CSE-ConnectionGUID: NprAEK4XSwmh7GeCbsfb7g==
-X-CSE-MsgGUID: SrX+IBkHScG4PgIUSDl09A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16811326"
-Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
-  by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 07:25:44 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 07:25:44 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 07:25:44 -0800
-Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.21) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 07:25:43 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BX/vDLhrNy84Ob4WMiJILobtrvc0XUAVBF3s8DxlgBpMIovYjPZA1jl8PNn1TON9dRkfCRPcLvWy4kAs6Valsk56FCwNpMR3irvI/naSjEzMhoYrsbjwrrxM4tIYpYmXCohNPiTLBBilWW1Jqo+HIrHfJCADqBWrc+mznaCDftEBFRE3f/ss3PrH1gz6xL+vDLRAufDi3aEgiM0oir5SxwO+GZy4SLpymzlSh0XiA6xUV55alXyLcPruKMYSy596Ysmos5L98ygjlf2qwPYmt46zve1ZEPTdxD/M6mnRqdhS47OYdJdl4JijxJcWahCqb+gb7ekOzV/pc40o+y805g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Zv/34rrUESVYS4qYJTJRE/Cb2PcYSXae8HSGRzCNjPc=;
- b=Jo2FIauzSyt8gg9ZBWN3xaLZkbjYbRqscCmIz+R9oUU5xwSp80RYPj5ZDG4OdLpmN34ayzgeorGSDp/e1l8jNAVcHx3g9L6dEgF/HDEenpCxMvqRUqwNaszRHZeNKTb89JKAD6Ns5Je0piOb7fey21M2NHjLu9VopVcSSYDv3jPPB+VVDPZ44BXxLYu8Mm7XddzcM2c/5P89eCVCnyFzINWmoKnIhKJTuIHU1ea54GH+1Oa3J0wQYL5BUGYL/nQFT/6PBqHuOBtgxvzIbp5xKKT27OZuEJuM5uV4ZCG8avrkat+koMZHBwZus75uaS/bfzbdJNNgYypeEg5ontL32g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS0PR11MB8718.namprd11.prod.outlook.com (2603:10b6:8:1b9::20)
- by EAYPR11MB461652.namprd11.prod.outlook.com (2603:10b6:303:2fe::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
- 2026 15:25:41 +0000
-Received: from DS0PR11MB8718.namprd11.prod.outlook.com
- ([fe80::6aa:411d:4bfa:619c]) by DS0PR11MB8718.namprd11.prod.outlook.com
- ([fe80::6aa:411d:4bfa:619c%6]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 15:25:41 +0000
-Message-ID: <80e524f3-eab3-477f-821f-c0578b2aab62@intel.com>
-Date: Tue, 15 Dec 2026 16:24:42 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH iwl-next v5 2/4] idpf: enforce strict ordering on BE when
- reading XDPCQEs
-To: <sashiko-reviews@lists.linux.dev>
-References: <20261215150523.1754126-1-aleksander.lobakin@intel.com>
- <20261215150523.1754126-3-aleksander.lobakin@intel.com>
- <sashiko-outbox-270933@kernel.org>
-From: Alexander Lobakin <aleksander.lobakin@intel.com>
-Content-Language: en-US
-CC: <intel-wired-lan@lists.osuosl.org>
-In-Reply-To: <sashiko-outbox-270933@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DB9PR01CA0010.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:1d8::15) To DS0PR11MB8718.namprd11.prod.outlook.com
- (2603:10b6:8:1b9::20)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=LqXueyLQ
+Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
+	by cmsmtp with ESMTPS
+	id dS8Rxqe1aVK9UdURmxvf6z; Tue, 15 Dec 2026 15:28:11 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dURlxhA7ShDA5dURmxO3eY; Tue, 15 Dec 2026 15:28:10 +0000
+X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b215c8a
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=IpJZQVW2AAAA:8 a=yzz1ATAVpvI6BLhTNdMA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=IawgGOuG5U0WyFbmm1f5:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=xZqQvUceyiSdQTdOQgge9iiD3gaUedM3mwvRHh+kT0A=; b=LqXueyLQU5Mw
+	sXUibSURXlKrWuFY2nFVE9EC8LXEsbPVG3JasLhXkiNkNylheSB36crjIlMS+9uQEkXX5MDsvYlI7
+	JTnVmyn+TgLLcG+Tt8V1f88Rm4kfeqbzcihz5HC181sSmTqByQ4RJoVezedfMFGWk2q3KO0EBiXAw
+	Aevu9uhmkpgLQBB0nYSRz5rLEkmnOQTKOgDpAorJNSUvWu4Sxc/BrQ78uXx62+1gH/BKj6IoYHhbi
+	vNwYi5Xj6ZI5e5jRJgeCOH4ZgUWpvYIRO9q8qOtEPBpZwSjxs6SSrttVeIvHDfnCWYOerFeYmKaLR
+	GgLPL8JXtGFZ5ZfTI2oX+g==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:44442)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdURk-00000000G4Z-2UAc;
+	Tue, 15 Dec 2026 20:58:08 +0530
+Message-ID: <aee05dd1-9baf-4a6d-917e-4884571a2321@roeck-us.net>
+Date: Tue, 15 Dec 2026 07:28:06 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -135,138 +76,257 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR11MB8718:EE_|EAYPR11MB461652:EE_
-X-MS-Office365-Filtering-Correlation-Id: dada2188-4d07-48c0-5bcc-08df5abfad9f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|10067099003|261009223027099003|261026140227099003|261022105027099003|261026121527099003|261028144727099003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info: j7GsMxgYXuqIBWmLCPKUiSG+jxKZPQRb8DlYFyYDOJ4a2XnCgPlTfbz4BbSZCAXarMNzo41zNLTR70ZKvxMz4B3UZy1Ai/bBTeD+tPPMzeJP/cDW/tLMDWpchI5TravUVMG4BFPkpU2B0uFGF4mtIMS5AhxaoFnzGqgMqmyH5ttKyCnlZP8Ve5CNvCLwuJ9+SefZVa6F4tW6b0d+m6mm2dAiGv8qLKjwXSayFw2OJwGXkaeuJ469IUxPelFC67pxB5kVNWql73zpltUF2Rv6XNNVFpNhn3F4vJ0lRV4PUfDKoT3kchmPu7CsgBIGrfbfIxNdK5UYgPi+m/cwhkSsABuAYrlthLFSkSwhQSQszYCvbEUuGvEW8MuAwdwTpWSweNGqKzf44GrECrkkNFahvU4ErRv1iVAQXjT2qya4Z3VaDJZdoZss8yIbC014tFEuxpgM9Zoc20/03C3sT1EdiMdiJFyKkigJkmptATQKsJuXRH7MMhU8eLldZ6wyeLmnqWqLAvndWSYN9oXsOKmQwgPj2ZLWg8n5I1o4M1eo1TG8ayDP66DmmI6MC5S9mxxnsnC4Bc/aDaXkRW31BJOY4nRzMEURExmx319Ws/FrpEUtNi1QP3QHSouHiWvKM4O4XZblOu+bQ/qi58/bfNK7YCuVvqyjMDjpr7RO79GF+BA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR11MB8718.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(261009223027099003)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YUh5S2ZlSUZLVi9vNjRlc0JkbmtBTFJmUzBYMmxMWk9nekxkTDRGZ2o1d080?=
- =?utf-8?B?ZkF4Lyt6cVZvZFJmNVRtWXFGaTBlWmRIRjJBdmdPaFE5MFk2MEtLYUhjNDZF?=
- =?utf-8?B?V2xyZnRPSXRKcWowbEFoSVM3RVl6SXhQNFZyd1B0MDQ5V255MzNnZ1Q0NnVv?=
- =?utf-8?B?ZElLUmZwd2phQnZpK1NFOG92aldGRDNWUkYrQzZWYm1RcHo2dHFqYWJNNzE5?=
- =?utf-8?B?QnpyZ0dnNzR1NXpnMlpBb1VJc3lhNy8yVXcvdGlaQjFlNG05L0UydUlSWVZj?=
- =?utf-8?B?VGtDeThrK1FnbDhBR2l4NEJZeHlDU1BLMnRGZnhpQ1VjaFoyejhCL2xzMVRV?=
- =?utf-8?B?TzByOXNIMXUzY1NlVWd0YnZXZ0MvWlRIamI0MWk1WFdIMjl5Qm5HTVFvM0RZ?=
- =?utf-8?B?TktEOXVDVnhaZko1VFN6R0RBcHFlcVpQQThrc1J5UkVYaHlzZnpjanNCS2VH?=
- =?utf-8?B?UjhpMmVRVElrRTI3bHRaTTIvdG5IMTN4YW5oY0s1dTFURVljWDlCbDYyb0ZP?=
- =?utf-8?B?UC9ITDBUZ1JPSldEc05RaEExTjB0NjRVSTlyTE5lRkZOeWhrUjlwZzNMaG5U?=
- =?utf-8?B?eTd0TlltNjAyUEhwYjBJQnJmL2dkWHNDYmdhQTNta3BHTmRUd25GTGdRSEkr?=
- =?utf-8?B?elNJa1VjdGo1anJ5cXp4NWcwQ1A4MGhiNmF5SE5VbzlRaDdlKzd2VDFuNXNt?=
- =?utf-8?B?RjB2RkJuWndIbTh5OURiTThJQXhTWTk2QU5tSk5DdzJ6L296QmdDbUFBS0pE?=
- =?utf-8?B?NUwvM2Izd2ZnVERJU1hoaFcra3FDRUdWRENWYzUySnBCRkkvU2p5bHRCWmRs?=
- =?utf-8?B?VTNzVnNUSHlmU3ZMYjh0Y1VxZEt6dXIvTTV0OGhBaXpWM0RnWWdrWjR4dGVV?=
- =?utf-8?B?cnVkbVh1ZGdVY3VlRTJYL2VQcFptZ0NEdUxlbnFqWnJmUG80RUZKZWR0ZER5?=
- =?utf-8?B?N2ZlWk5uTk9TWCtCVDVLWUNKQWU4ZnV3WlpwNVNiUVdMaWV1VjNRM1lxK09v?=
- =?utf-8?B?QnpKYzVVSlpTallaQUk3SE5lTGpIa085ZnRESHRraUhKSVB5NnplTzk0ZFp6?=
- =?utf-8?B?VEtDdG1LMmFQR0ZFUmRaQzJBem9XT1BoQlluSXMzSXlBMGozbE5JOWxFM3k2?=
- =?utf-8?B?Q3FvYmxvQmdpV3dQekJkNkQ2NkNqS3BaVjNkQkp6TzZRbDFzUGhVeG83RVFu?=
- =?utf-8?B?WnZRSi9pR0w4cnptUkI3dmNodzN2ZGxNTXMvWVRoL3I5RFVXVytQKzZ1Snlv?=
- =?utf-8?B?Z0dTczIyYTd6UG1NbmxHRkswaUsvZ3dFM0lUOEl5R1hwb05mRTZPRGc4VVIv?=
- =?utf-8?B?V2VTTGZnMy8zVFRKRkNPNmpPSzFMMklwZXpGdzAyVkJtSDhlRGQwSWltdTIy?=
- =?utf-8?B?cExUUXBzYWxYdktOWithK0hFTDl5bXJ1M3hTMTRhVElrQ0dJWHlLekFIKytv?=
- =?utf-8?B?eERHVkNiV2ZURGlDZ2hYaWE3QmFGdHZVRjJxOWpyUmJFNkhnQ3V4Rlhid0Zk?=
- =?utf-8?B?cjNNS1FNK0lyOG9qOWVJVTl1RkNycFJhT0g5UmtkdnQ0Y2RjSWNlS0hpY0Q3?=
- =?utf-8?B?MHlUdGhDVE1RVkVtakdSd1Z6emxBZ3c5Mmh1cktUYUJIT3A3bVRDQjJQUFhE?=
- =?utf-8?B?ZGxUS3RXa2NJcWM5bnNMOEtwZjRjVE14K0xSSWc2NjNpeHAxcmRnV211Vmcv?=
- =?utf-8?B?N3puQXlZV3kwaE1saXpjRGpYR0xZaS9UMmtiZGxoTDA3RUZnTUFINmRGRTZw?=
- =?utf-8?B?eHlqK2RYWW4rNHRncGdpYk84OVhCUWhzOVNxcEJRQlBWQ29ERVduN1B1elpj?=
- =?utf-8?B?MVFDeHB5VzF4NFI2bUtzTjFXSlpnb3dMRmVBa1RRMWIyeHpKSEVTS0UvSUtY?=
- =?utf-8?B?SlR5enNLUFMvMklqZ3ZKRnpQVFN0eTFzVzU2cndsUGdGSEhIUjVxL3d0WUVh?=
- =?utf-8?B?NmhLZ2lSaVUxTnhJV3NRdFBub001a3ovRkNiU3FCc3J2WXVvTTRDUWJNZlJo?=
- =?utf-8?B?S2dKc29zbVVUODRoOVBpYi9XdWhua3gra2c0SFVkUkVHK01wdmk0QVAyQVZ2?=
- =?utf-8?B?cFpUNVJZT2pEUnRNaElaWmJOZnUyTFUrc2tZNEZPL3JBV0V5ZmRmUW1MU2F5?=
- =?utf-8?B?b2JPMWZ1UkFubERhOVVPQ1RIUmYrTWpFYTROQ0tFTEpJSlNSUXhRZ1hlR2tV?=
- =?utf-8?B?NjRMQmJBZHBmbXdTd29SbElMbmxzUW8xOGZUMXNJT0hHc0ZJVXpVRFRMVWFs?=
- =?utf-8?B?L0puc2FmdU14WnRTUWh5Y2Znb2VQQWhZRU9XckpvWTFuZXZyYVBwNFg4UWMz?=
- =?utf-8?B?ZXJEcXc2NEgwWWNVQkVjbWNDb211WCs1R2JRdjhKZ3lOdGdGYVRvcDVxZWRl?=
- =?utf-8?Q?g466G/Em2NQUcbXE=3D?=
-X-Exchange-RoutingPolicyChecked: eYYIvVA7qvdO7LGz31UM5+qDppfGJX1QLSW5ibh32QNzpCbxdXoiMmjLBaGZcw0SVZG0/r6123/oUDA9UywZ6VjSV0D1jIqb6PnrB11wbGDPAWziB+3GpjC6kWnKGey8SFMxuCH3hSJnxkgEYHGP9dQKifMrCXa6lZtqaH/NH4rui+OQoO7S/eEJRJ59ME7toJSffpkZOwD8rh8hAOvJRUfkZnN+w8/bbi/r1k8rPycjUFAwl9aZ15dGvlbdDC9swS9EWmUy0xrGpEEszpNiCesDXvnYSHXV/RBZ0h91GVQwMjVKP97mA9IchVT5mHqgk2GzuhFQJY3Td/eB9N0nwg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: dada2188-4d07-48c0-5bcc-08df5abfad9f
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR11MB8718.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 15:25:41.2973
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9bsXEeKx8lqSAYKSC3/AbV1iROMVG70bizRfgBz/0Z0lNqmCUfyatGCTiJ8ZbF75Stk1ppkKSMKRokUbKtugjFexPWi9wagfrs+/g9/bJ/4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: EAYPR11MB461652
-X-OriginatorOrg: intel.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/10] hwmon: (pmbus/lm25066) Add support for LM5066H1 and
+ LM5066H2
+To: Julien Panis <jpanis@baylibre.com>, sashiko-reviews@lists.linux.dev
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
+ <20261214-lm5066h-support-v1-7-d8d49ec150d3@baylibre.com>
+ <sashiko-outbox-268782@kernel.org>
+ <9ca66c2c-d4d9-43fa-9d3b-5804c09392e7@baylibre.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <9ca66c2c-d4d9-43fa-9d3b-5804c09392e7@baylibre.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdURk-00000000G4Z-2UAc
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:44442
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 5
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfAc4xKRc6e3p3h74lEf8uDvXBE70431vq1W0CJ5jXhOgLvdP+1Mo56ZGJ38tERh2lTBpMhyVv8LghgIR2obnr4rexZ89dklr9SxtCk8Pm44O09mXyp9c
+ pXKBGv54eBY+vV6SJsS9ly2ZVjJVxj2qnzftgd9/j0Jk55bx0dPS29HjYiOMSlFi25cnhhIdL3M4CF9vmEHn/2QezVKRPgs5gX57mVikyALBm7GBOgFFA9m+
 
-From: Sashiko-Bot <sashiko-bot@kernel.org>
-Date: Tue, 15 Dec 2026 15:18:45 +0000
+Hi Julien,
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] idpf: missing READ_ONCE() on DMA loads in
->   idpf_xdp_parse_cqe()
-> --
+On 12/15/26 06:54, Julien Panis wrote:
+> On 12/14/26 15:54, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 5 potential
+>> issues to consider:
+>> - [Medium] hwmon: (pmbus/lm25066) unscaled b offset in lm5066h_pin_coeff
+>>    for 10/12.5 mV
+>> - [Medium] hwmon: (pmbus/lm25066) 0xa0-0xa4 collision in
+>>    lm5066h_read_word_data()
+>> - [Medium] hwmon: (pmbus/lm25066) wrong write order in
+>>    lm5066h_set_current_limit()
+>> - [Low] hwmon: (pmbus/lm25066) lm5066h_setup() writes registers before
+>>    DT validation
+>> - [Low] hwmon: (pmbus/lm25066) missing Kconfig update for LM5066H1 and
+>>    LM5066H2
+>> -- 
+>>
+>> commit bd790abae4761912cfb4201a1d9127d6061f41ed
+>> Author: Julien Panis (TI) <jpanis@baylibre.com>
+>>
+>> hwmon: (pmbus/lm25066) Add support for LM5066H1 and LM5066H2
+>>
+>> This commit adds PMBus support for the TI LM5066H1 and LM5066H2 hot-swap
+>> controllers to the lm25066 driver, including their conversion coefficients,
+>> min/peak/average telemetry registers, and device tree properties for current
+>> limit and ADC full-scale range.
+>>
+>>> diff --git a/drivers/hwmon/pmbus/lm25066.c b/drivers/hwmon/pmbus/lm25066.c
+>>> index e6617f47ca84e..8f0fba02fe469 100644
+>>> --- a/drivers/hwmon/pmbus/lm25066.c
+>>> +++ b/drivers/hwmon/pmbus/lm25066.c
+>> [ ... ]
+>>
+>>> +/* Input and output power, indexed by ADC full scale range and current limit */
+>>> +static const struct __coeff lm5066h_pin_coeff[2][LM5066H_CL_COUNT] = {
+>>> +    /* ADC full scale range = 1 x VCL */
+>>> +    {
+>>> +        [LM5066H_CL_10MV]  = { .m =  4256, .b = 6690, .R = -3 },
+>>> +        [LM5066H_CL_12MV5] = { .m =  3404, .b = 8003, .R = -3 },
+>>> +        [LM5066H_CL_15MV]  = { .m = 28370, .b = 4699, .R = -4 },
+>> [Severity: Medium]
+>> Should b be scaled down by 10 (669 and 800) for these two R = -3 entries?
+>>
+>> pmbus_reg2data_direct() computes (Y * 10^-R - b) / m, so changing R from -4
+>> to -3 requires dividing both m and b by 10.  Compare the 2x FSR entries at
+>> R = -4, where b is 6692 and 7998.  Leaving b unscaled inflates the offset by
+>> 10x, shifting power readings down by about 1.4 W (10 mV) or 2.1 W (12.5 mV)
+>> on a 1 mOhm shunt and shifting written power limits up by 6 to 7 counts.
+>>
+>> [ ... ]
 > 
-> commit ffbadf67d15e5a9c30f4c9ab6c5f7e9765bf6dc4
-> Author: Alexander Lobakin <aleksander.lobakin@intel.com>
+> The values are the datasheet's, verbatim: SNVSCT1A lists m = 4255.5 x
+> RSNS, b = 6690, R = -3 for 10 mV and m = 3404.4 x RSNS, b = 8003, R = -3
+> for 12.5 mV, consistently in the READ_PIN, READ_PIN_PEAK and READ_POUT
+> tables. I agree they look odd: they are the only entries with an offset
+> of 6 to 8 counts, all the others are below one count.
 > 
-> idpf: enforce strict ordering on BE when reading XDPCQEs
+> I checked them on an LM5066H1EVM (250 uOhm shunt, 48 V, 4.5 A load),
+> comparing READ_PIN with READ_VIN x READ_IIN converted from the same raw
+> readings, at every 1 x VCL current limit:
 > 
-> This commit changes idpf_xdp_parse_cqe() on Big Endian builds to read
-> qid_comptype_gen first, validate the generation and completion type, and
-> issue dma_rmb() before reading q_head.
+>      current limit      PIN / (VIN x IIN)           PIN / (VIN x IIN)
+>                                  published b                    b / 10
+>      10 mV                0.981                    1.018
+>      12.5 mV             0.967                  1.022
+>      15-25 mV          0.942 to 0.977 (0.958 on average)       -
 > 
->> diff --git a/drivers/net/ethernet/intel/idpf/xdp.c b/drivers/net/ethernet/intel/idpf/xdp.c
->> index 1d8ed7ac3e178..48320ea004dfb 100644
->> --- a/drivers/net/ethernet/intel/idpf/xdp.c
->> +++ b/drivers/net/ethernet/intel/idpf/xdp.c
->> @@ -236,8 +236,7 @@ static int idpf_xdp_parse_cqe(const struct idpf_splitq_4b_tx_compl_desc *desc,
->>  #ifdef __LIBETH_WORD_ACCESS
->>  	val = *(const u32 *)desc;
->>  #else
->> -	val = ((u32)le16_to_cpu(desc->q_head_compl_tag.q_head) << 16) |
->> -	      le16_to_cpu(desc->qid_comptype_gen);
->> +	val = le16_to_cpu(desc->qid_comptype_gen);
->>  #endif
->>  	if (!!(val & IDPF_TXD_COMPLQ_GEN_M) != gen)
->>  		return -ENODATA;
->> @@ -247,7 +246,13 @@ static int idpf_xdp_parse_cqe(const struct idpf_splitq_4b_tx_compl_desc *desc,
->>  				IDPF_TXD_COMPLT_RS)))
->>  		return -EINVAL;
->>  
->> +#ifdef __LIBETH_WORD_ACCESS
->>  	return upper_16_bits(val);
->> +#else
->> +	dma_rmb();
->> +
->> +	return le16_to_cpu(desc->q_head_compl_tag.q_head);
->> +#endif
->>  }
+> With the published offsets, the 10 and 12.5 mV points line up with the
+> other thresholds. With b / 10 they would sit about 6 % above them. The
+> board only develops about 1.1 mV across the shunt at 4.5 A, far below
+> the datasheet test conditions, so this is not conclusive, but it does
+> not support changing the datasheet values either. I will keep them in
+> v2 and ask the datasheet owners to confirm; I will send a fix if they
+> turn out to be a typo.
 > 
-> [Severity: Medium]
-> Can the compiler still split or reorder these descriptor loads without
-> READ_ONCE()?
+>>> +    if (new2 != *setup2) {
+>>> +        ret = i2c_smbus_write_byte_data(client, LM5066H_DEVICE_SETUP2,
+>>> +                        new2);
+>>> +        if (ret < 0)
+>>> +            return ret;
+>>> +        *setup2 = new2;
+>>> +    }
+>>> +
+>>> +    if (new1 != *setup1) {
+>>> +        ret = i2c_smbus_write_byte_data(client, LM5066H_DEVICE_SETUP1,
+>>> +                        new1);
+>>> +        if (ret < 0)
+>>> +            return ret;
+>>> +        *setup1 = new1;
+>>> +    }
+>> [Severity: Medium]
+>> Can writing DEVICE_SETUP2 before DEVICE_SETUP1 transiently activate a stale
+>> current limit on a live rail?
+>>
+>> When LM25066_DEV_SETUP_CL_CFG is already set with a 10..22.5 mV threshold in
+>> DEVICE_SETUP2 and probe reconfigures to 25 mV or 50 mV, clearing
+>> LM5066H_DEV_SETUP2_CL first immediately exposes the old LM25066_DEV_SETUP_CL
+>> bit until DEVICE_SETUP1 is written (or permanently if that second write
+>> fails).  For example, switching to 50 mV with a stale 25 mV bit can trip
+>> overcurrent protection on a live rail.
+>>
+>> When *setup1 has LM25066_DEV_SETUP_CL_CFG set and new2 clears
+>> LM5066H_DEV_SETUP2_CL, writing DEVICE_SETUP1 first while DEVICE_SETUP2 still
+>> overrides it avoids the intermediate state.
+>>
+>> [ ... ]
 > 
-> On the __LIBETH_WORD_ACCESS path (enabled on weakly-ordered little-endian
-> targets such as arm64 and riscv), *(const u32 *)desc is a plain load.
-> Because upper_16_bits(val) is only read after the early returns, the compiler
-> can split or sink the upper 16-bit load with no dma_rmb().
+> There is an intermediate state, but it can not trip the rail: it only
+> exists when moving from a DEVICE_SETUP2 threshold (10 to 22.5 mV) to the
+> 25 or 50 mV setting of DEVICE_SETUP1, and the stale DEVICE_SETUP1 setting
+> that shows through is then 25 or 50 mV, i.e. always above the old
+> threshold. In the example, the threshold goes from at most 22.5 mV to
+> 25 mV and then 50 mV. What can happen is the opposite: going from
+> 22.5 mV to 25 mV with a stale 50 mV bit briefly loosens the limit to
+> 50 mV.
 > 
-> On the Big Endian branch, desc->qid_comptype_gen and
-> desc->q_head_compl_tag.q_head also omit READ_ONCE(), allowing the compiler
-> to tear or reload qid_comptype_gen between the generation and
-> completion-type checks.
+> Still, there's no reason to allow either, so v2 will write first whichever
+> register does not select the threshold yet: DEVICE_SETUP1 first when
+> moving from a DEVICE_SETUP2 threshold under register control to 25 or
+> 50 mV, DEVICE_SETUP2 first otherwise. Your suggestion alone would not be
+> enough: coming from pin control with a stale DEVICE_SETUP2 field (it can
+> be stored in the EEPROM), writing DEVICE_SETUP1 first would enable
+> register control with that stale, possibly lower, threshold. Writing
+> DEVICE_SETUP2 first is the right order in that case.
 > 
-> A stale q_head causes idpf_xdpsq_poll() to miscompute done_frames, making
-> idpf_xdpsq_complete() prematurely unmap and free in-flight DMA buffers and
-> underflow xdpsq->pending.
+>>
+>>> +        ret = lm5066h_set_current_limit(client, cl, &setup1, &setup2);
+>>> +        if (ret < 0)
+>>> +            return ret;
+>>> +    } else {
+>>> +        cl = lm5066h_get_current_limit(setup1, setup2);
+>>> +    }
+>>> +
+>>> +    if (!of_property_read_u32(client->dev.of_node,
+>>> +                  "ti,adc-full-scale-ratio", &val)) {
+>>> +        int new2 = adc2;
+>>> +
+>>> +        if (val == 2)
+>>> +            new2 |= LM5066H_ADC_CONFIG_2_FSR_2X;
+>>> +        else if (val == 1)
+>>> +            new2 &= ~LM5066H_ADC_CONFIG_2_FSR_2X;
+>>> +        else
+>>> +            return dev_err_probe(&client->dev, -EINVAL,
+>>> +                         "invalid ADC full scale ratio: %u\n",
+>>> +                         val);
+>> [Severity: Low]
+>> Should both DT properties be parsed and validated before writing hardware
+>> registers?
+>>
+>> If ti,current-limit-microvolt is valid and ti,adc-full-scale-ratio is not,
+>> lm5066h_setup() returns -EINVAL after lm5066h_set_current_limit() has already
+>> modified DEVICE_SETUP1 and DEVICE_SETUP2 without rolling them back.
+>> Similarly, if the second write in lm5066h_set_current_limit() fails, the first
+>> register write is left modified on the device.
+>>
 > 
-> If 32-bit descriptor writeback is atomic as assumed for little-endian,
-> le32_to_cpu(READ_ONCE(*(const __le32 *)desc)) avoids both the #ifdef split
-> and load tearing; otherwise READ_ONCE() is needed on all descriptor loads.
+> Agreed for the first part: v2 will parse and validate both properties
+> before any register access, so an invalid device tree leaves the chip
+> untouched.
+> 
+> For the second part I will not add a rollback. A failed SMBus write at
+> probe time means the bus or the device is not working, so a rollback
+> write would most likely fail as well, and probe fails anyway. The next
+> successful probe rewrites both registers from the device tree. With the
+> new write order (see the previous point), the first write alone never
+> changes the active threshold to something else than the old or the new
+> one either.
 
-The writeback is atomic, I'm wondering: since when do we need
-READ_ONCE() for descriptors? It's been 11 years since I'm in networking
-and I can't recall a single driver, it's coherent DMA after all.
+That all makes sense. Please add comments to the code explaining your
+reasoning so we know the context if/when Sashiko complains again.
 
 Thanks,
-Olek
+Guenter
+
