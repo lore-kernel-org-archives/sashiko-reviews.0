@@ -1,102 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357362;
-	b=KeNdW3V7z53pRu1yhpO5rxVJKfgNMiU0/MaZOOUYqXf1Hv4WH4LCbc+ovnXeoEWPHeKe
-	 fjHcef83WCe7LXwugLTJ7xThCPGqnbc6ii6R3KqopxYIPxG+L01H5EWEoHyQbrbZtvUAh
-	 HM+J0kT+HvjPHXonHDwuVLZdkEmTMGLKYTIRMbNaMR+8XMPW7pxeQlXLfTh1ylkX2+NFb
-	 UMph4N6/M60d/cOQmhoezHQBq1kXaqvESEYMxQlNW493mnO/kZZllhFIDI8iVgX+j9bof
-	 3TD6+nAGWvjVMnOP/ZA2jBYwQ2OI7+fsj4maErVPGt7weUbOoy9xzDFOYu/ALASx55Q==
+	t=1797357690;
+	b=CKLsDS26GfAWlFghfelTCsF/IeSxZO1kClDrEwC2EIekifreeQPUjMKXZOT5j1oHGGLu
+	 M54+w7csxEGBmPEXbr3byc1vHbMQScRhnYCctRPxQfrM8+qeZSC2nusHQWYijJNY37zf4
+	 YhSCe1b1NzWOBf7B+ai8m7rn01hVLeIqnRO7bw98VJXJtSuaMiWezHYCTkkbr7Kgycynp
+	 CmM8+JVJROGi96Wbv+IY7j1NTodj803/zd4FfRTkAZilwN9G4O+gDpkrKlUfCr6aGoXah
+	 5oFLdvq8TEWsj5+5X2U53hOst+u6P6d/zgX9zWWE5WVXu8yTts4QLLmgnvCfekyp5mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357362;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=OLOFeYTMUkhr9UGvDp86Rs2OB2rzwVE6LXJfuPIgqts=;
-	b=Tog7msJ1RqheKbofKuKgcg7J8di32TVd3Uvwhj9L817uq1W81TGCI2I01BgzznZhrddi
-	 gXhmHEC5qUTglMV1S9KaLKyz6GGlr57txmorLvNpPr3CYNf6wzF47RGY9fHqTAhQlyK0c
-	 +U5Re15M3323mUVL9R0VdKQl1D+/2D2hrU6d5vbf5vp78ltZWL26jg5YiNF6K1URtye+U
-	 MMhkn+4eYjQCPkW0jRtfhU6TNT5iQivfKZXPROZTs1aOOMfc3CJ9pswnC7U0C7T/zNgL0
-	 LbU51bU9QormtzSG5hVLoSKrhgM0RcC1v8HE0/w//QEuiGNml8pstzc78B0zONgl9qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357690;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xuvCrIocI4BJ8SFHNV8v3QLmtPVmKNe6L7U1UiPH2K8=;
+	b=f4mk6SG4fEaHwd63DuPiBKqq7LW6KruaTSBRD0rtyj+EMkTTVNpdCV6DLsRANWEq5cgF
+	 nN6y8CSL2hhKlQrzaShWms4DfB+nqNNw7resdA2BHcHvzf/wbx6ned7Y1JjBky8aSO8ZF
+	 OuW4LhueFSvvcfdrWEk5oIFSueju7BvH2HWmdp9B9sO8Ghah1XxJuNybTblOe39aE5FtS
+	 Db9rsn6boVniH4WR/ltBYIi4aN0r66XJmaXX9xtXkzX9SBs4RQTl4FePApcy/M3Z2k4LI
+	 yLNCoyDXsrO9lsg0NBOylkWGnap4VYBvFoC3z8tcrFyWv+vV1PcV03lF/F7PZ9kKb/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="p/JHREgK";
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=strlen.de;
+	spf=pass smtp.mailfrom=strlen.de;
+	arc=none smtp.remote-ip=91.216.245.30
+Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D581606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 17:56:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D581606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p/JHREgK
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f048bc09d7so82825ad.0
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 09:56:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797357361; x=1797962161; darn=lists.linux.dev;
-        h=content-type:mime-version:references:message-id:in-reply-to:subject
-         :cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OLOFeYTMUkhr9UGvDp86Rs2OB2rzwVE6LXJfuPIgqts=;
-        b=p/JHREgK3Dj91FPKOUfL+Chv8ggPpp1SF+lSgfAlGG7ZiuZuowj5empj071wP5DINF
-         pI6ps9iFv19giC9hXb9RW6ySwgYYSVRXYiQF+zb6FUcB9/M806ew3UPVtlf+fBV56nF3
-         1g2sC/Ow+zEil5zeeXo/UBkgkBjTwx0yMR3Sm9dcahiSfLXFLCgCHapt6wOe/Fbwi4s9
-         IKfTz1fMIIH5zRv/Mt7LfCvgPq4/XsbWqSKYC+HyMC69LaPF0aKXHdhOKIUzhyo86LqY
-         GQfPIWlinPCJs8PD8coRWnevBZ0xJytXwhYUl7WKcP2GLa6qSMkfQ5U+rAaEpqJxEbWO
-         aPfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797357361; x=1797962161;
-        h=content-type:mime-version:references:message-id:in-reply-to:subject
-         :cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OLOFeYTMUkhr9UGvDp86Rs2OB2rzwVE6LXJfuPIgqts=;
-        b=QjVpgX6cptTDbM++QifKXA2Lz5R2DlmDl2HrflYpSE0eBphzZGI7jwNc0ouw2EDeS8
-         0hk1omeA0IKMF1Z1fer8sPy7UfRB2b7+DeDp8A3MzcOHQ6ENwjHaJd+bGQTk4YmNivK/
-         MSzsQmEkp5Fsh6Gi3zpSJflJB29EdXUX3Ue/eWs0szjfbGM+dwdNU5gbc1NFvVSxxhRv
-         kZ6cjUti+nHcwd8cJgLunY0PERItrramfvdxSJb7G4m6ZNm78/joHeo1hO7zISDOIXd3
-         2/ylVVobTTicSKMBnhyZ+xQuxcDScQy3E3w3hDhQ5QZnai8IMiSZuz1bCA8UfI8NoYiN
-         Etjw==
-X-Gm-Message-State: AB4q+uGLS4ylgsYrRoipJ6BaeVODKzIUzlItZK+Pg8zx2jx9cXAJtyZY
-	3ne74QltoWDxOtlZeX514t/Q8fXSV57Vpwj8wm/kW0S4MxtSMx7wd61NEAdz1LcV+pVfQwI21U0
-	i3zBduQFX
-X-Gm-Gg: AZFdTZdLeNBS8bRvZy81wg0BGL+UCYfPyubv1kFpwKkLIhwhyR9LwTNTLduuWImbBjh
-	yAuQr5UNGnPz6QpUikn54EzmasHsdfswIYEkb4DoLZAGVkyE/cNF9/EsyUBDmJuILRJVt/2yNo0
-	WqI7RHbFwxOVFbFppZ8b149Smdo2yCKNMOZ1Fv8TvRebZpngRPSdk85EOUAlPZjjE8zTJhlcZub
-	h2Tc3PiM9fK8ZjXw4J6f6pRoON9WCrK+5OZnuNiiTXnnQoLSc6LoC+HOEa7r666+V1LlDQKhkg+
-	eOYr9JhgieMMtE9xVBod4qa6u0b30DdIS3snW9Vv3z2L6rP1o3YFfn/4ERjzR6aupRumETCMrs8
-	cym+Vtq/+STSy8KlSEgUooUOhHM1zClTU/wQAOdRgqF/CCWhWzCpdDOR15ZI6ioHJaOYghe0yqv
-	wPTEyPRICT/Gps8YHdRHqRXgi3YXwMJwLNZBp/ll2P0jjlmj2bR17VMMtGSrN7QFAII4xSciU+3
-	/yE9V3vf1syDit2ZRurbe5OWqqYq+6Mx7OyT++57CaneOWkaTPPtNzAYxjB8AvFgn7VUJvwiMbv
-	gh/h/lgwNw78o/taKC+lob9zPZx/3x1xN8hXHNr1KCKrNlyiAz5JASySnxgkUaEdlK7iHKvrZ/U
-	vIWnsLDVspklfLWLL2zfCdBcYU9/cZR+ov3Q2kPkAA5wC9DN2umSTH7yS0Mdk8hwdh46w5ROArk
-	xz8IEG7u+4TmrETYYBu3GSyaavvyw6s3dOASz3fhk8TV0GGEfMgh6riTefaiMi6/7pWtk=
-X-Received: by 2002:a17:903:11cd:b0:2ef:ff51:d7de with SMTP id d9443c01a7336-2f51ec693c6mr319095ad.10.1797357360747;
-        Tue, 15 Dec 2026 09:56:00 -0800 (PST)
-Received: from [2a00:79e0:2eb4:9:689b:aba7:7cd3:97e9] ([2a00:79e0:2eb4:9:689b:aba7:7cd3:97e9])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703c94sm2711099b3a.15.2026.12.15.09.56.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 09:56:00 -0800 (PST)
-Date: Tue, 15 Dec 2026 09:55:59 -0800 (PST)
-From: David Rientjes <rientjes@google.com>
-To: sashiko-reviews@lists.linux.dev
-cc: Andrew Morton <akpm@linux-foundation.org>, 
-    "David Hildenbrand (Arm)" <david@kernel.org>, 
-    Vlastimil Babka <vbabka@kernel.org>, Christoph Lameter <cl@gentwo.org>, 
-    Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-    Sarthak Sharma <sarthak.sharma@arm.com>, 
-    Johannes Weiner <hannes@cmpxchg.org>, 
-    Suren Baghdasaryan <surenb@google.com>, 
-    Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-    Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
-    Roman Gushchin <roman.gushchin@linux.dev>, linux-mm@kvack.org
-Subject: Re: [patch v3] mm: page_alloc_bench: add synthetic benchmark for
- the page allocator
-In-Reply-To: <sashiko-outbox-266058@kernel.org>
-Message-ID: <24fd9239-5c80-ba12-e715-f96a01eb6dde@google.com>
-References: <f0b77945-c1d9-cdce-3c7b-0940a7432111@google.com> <sashiko-outbox-266058@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD2C606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 18:01:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAD2C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=strlen.de
+Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
+	id 46D0C60844; Tue, 15 Dec 2026 19:01:20 +0100 (CET)
+Date: Tue, 15 Dec 2026 19:01:14 +0100
+From: Florian Westphal <fw@strlen.de>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	sashiko-reviews@lists.linux.dev,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	NeilBrown <neil@brown.name>, mt4022@columbia.edu,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	linux-crypto@vger.kernel.org, tz2294@columbia.edu,
+	"David S. Miller" <davem@davemloft.net>
+Subject: Re: netfilter: nf_tables: Illegal reinsertion into hashtable without
+ RCU grace period
+Message-ID: <ayGAasH-MOW2J7Oq@strlen.de>
+References: <axkYSTrGDgppjQvU@gondor.apana.org.au>
+ <axka6jsj0el_pMLF@gondor.apana.org.au>
+ <179685458474.34864.12946282341720380272@noble.neil.brown.name>
+ <ayDa6MPH1bHBJ05h@gondor.apana.org.au>
+ <ayDgAKDznx-wGogi@gondor.apana.org.au>
+ <ayD6e6pN6vv1jyGS@gondor.apana.org.au>
+ <sashiko-outbox-270234@kernel.org>
+ <ayEDZ35tX7MUB-3q@gondor.apana.org.au>
+ <ayFT6yHcVClppNif@strlen.de>
+ <8a824877-1e18-4995-80ea-5a9ee602eafd@paulmck-laptop>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -106,20 +75,42 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <8a824877-1e18-4995-80ea-5a9ee602eafd@paulmck-laptop>
 
-On Sat, 12 Dec 2026, sashiko-bot@kernel.org wrote:
+Paul E. McKenney <paulmck@kernel.org> wrote:
+> > rhltable_remove(C_rename) from b1
+> > // Entry is gone, lookup asking for C_oldname OR C_newname
+> > // won't find it.
+> > swap(chain->name, trans->name)
+> > rhltable_insert_key(C_rename) -> b2
+> > 
+> > Where in this sequence would a synchonize_rcu() help?
+> > 
+> > I don't see it.  I'll check if this can be resolved with a sequence
+> > counter bumped during chain rename plus retry or fallback to a list walk
+> > (chain rename doesn't change the chain list, only the rhltable) for the
+> > readonly dumpers / get requests.
+> 
+> The usual reason that synchronize_rcu() helps is that it prevents a
+> single reader from seeing the entry in both places.  Instead, a given
+> reader either: (1) Sees the element in the old location, (2) Doesn't
+> see the element at all, or (3) Sees the element in the new location.
 
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] mm: page_alloc_bench forced on under KUNIT_ALL_TESTS without
->   KUNIT_CASE_SLOW
-> - [Low] mm: TOCTOU race on num_online_cpus() in
->   page_alloc_test_remote_free()
-> - [Low] mm: cacheline false sharing in page_alloc_thread and
->   page_alloc_ctx
-> - [Low] mm: contiguous kcalloc() for ctx.threads in
->   page_alloc_run_concurrent()
-> --
+I thought 2) was the issue.
 
-This is all good feedback, will address in v4.
+> Without that synchronize_rcu(), a reader might find the entry in its
+> old location, be carried by that entry to its new location, and then
+> miss everything that followed that entry in its old location.
+
+I see, so it narrows the problem down (can't find C_rename while it
+hasn't been re-added yet, while as-is we could also miss a lookup for
+'foo' when 'bar' is relinked to the 'baz' location.
+
+I'll add a seqcount_mutex_t for this; the rename is rather esoteric
+case, readers can read_seqcount_begin() and fall back to slow
+list walk for the very rare case of
+"got -ENOENT-while-parallel-rename-in-progress."
+
+I think that resolves this completely, including issue (2).
