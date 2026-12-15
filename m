@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.190
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304302;
-	b=cM8XvGUnEAwC+/39VOPh//qmeRU6MoI2iWX/FyVoHcICdPIAUf19ZbZGPUkL3fvFrVxX
-	 +eDtEgxcyO0VFus1g8cgIWKrYJnc/DbakoBIWBSAv4sYHHRWjboeKEDg3VJa0NdYUXTBH
-	 5l4hZop2WWw2XxonutEBR2S/etvvWaOkmDYUhLYwLN5dXFAeEAeCuVxzBNJc4oJOjx+LP
-	 xIePEaCjMcdLt9fPe4YkVlqVHAPFnLTDKNsGVrKqMXLKZpjX4ssnxYivTdk2c/f/+XWO6
-	 M+akS4q2z4j/681obtAvRkDQb1zLWchDUSGJuM0yiZscJFHOZgos27n651+V00Y15Ng==
+	t=1797305292;
+	b=pO8nBBU+IX2CtrKDJvfUJ8obkvQ8bVvbT2uGq9RG2sxr3cQXBEvk0jenAA9PFz5cy2E9
+	 /BfJhdEfzMzCR087oW2C1DIcmD69o06dNT/Wl4mJRLmgXqF0wglaWlNM+FHtoT/CC7KeP
+	 WJ/FE8FA5xACg5ohnqdx96Ul/R0y0Qhg+fdcbfYgA4ocNzN630WddeqiCtdtHM/qT/ms4
+	 UUUDcyHCJbEto9F7+bEbB+2s6E7pe4mtk1nduQ9OyefE0172T4jWEJfrgWbTmBhGnAyMQ
+	 N1AYSjrAi0r78yKkJWJjKKVhZ/te6Evkv06MoaoMAJPNBBVyVIu46NXllfLJGqJdSkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304302;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797305292;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=JOoH10xMapv2RChwSNGV4n0wpCIfCNlHICKS01LELio=;
-	b=OT7tE1azT6E/EP80/8o1xyl65LW3vglKiuhdxiT+kOMM03qKxDwRxJlKbsmhQ2DvJvnK
-	 B/XnrtfztrDVuf1TvyYFpHQlTyb/vSdESKUbqYdR42/xaU/LdLv322w3uVT2qCeXI8DJ1
-	 XtSFxrfn8qkHPLZ9UKcOxF8b3xF24B5G5ARb2hMt2LqheJWEvgcPNHJhWUlsvU/G2KuA/
-	 r/5RDbxQ/HEp4ncK1xWlPl/ZRwQpyQ8JKnFH2qPXWR6lKPKAE2piXmU/2s5ilnCCyIMW8
-	 bwMg6kAW3TT6Lz5w2ovbhhKL9XSnI6phcfzDA/wPUNuqfBUdWXnX1B4uAbGUBy75InQ==
+	bh=F+t9lYOgUo/pZpTOUPjT8THCza6ZGiAcd2Ez92o6CYQ=;
+	b=dCMhwDh8hoqYjXhRY21lF2NpQFAmAc4d86cfgp+DYVAAJTVFvnAtGsJpDg82e1j0EzTL
+	 m1hwo6DRUe35+xxRlssM1UJMLFSTDkG0NSvG+u35r5g7LtFwOg3fSYrtdIHXwdneupBHN
+	 8Has33yBgVjOmTCOf/PIryTMzhvi/aX5XYv6Hq8aSOJ9cwgHrw8E7Wb5oyR4vM8hiIkZ2
+	 j6XJTgGKVOVz6AL5ZnU0jXApN9cEXhBAomzyebqe9BGzrTCzZk0M0UJQ8JhPWeeUoY/0D
+	 ++TZvHH2kyK5x/zF3gBWYcGHS4zvksviaWQxka5eMwVKNJKZJyN2GAi2Vcu15AonV+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Kasbju9j;
-	arc=none smtp.remote-ip=95.215.58.190
-Received: from mta1.migadu.com (out-190.mta1.migadu.com [95.215.58.190])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V46KmYqJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE56606A31F
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 03:11:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BE56606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26CD4606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 03:28:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Kasbju9j
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=SOOqF/dOcHmah1/7rfjAA6bAXOyMrt7xMsSWjSTe74Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797304299; v=1; x=1797909099;
- b=Kasbju9jVfqknU8cGqdHwGujJ5vF+H/f2v91HTtYH/hm0PU9FUObjb65b0VPFufWPRLguFpu
- GVaVXr46rQRKMB6q2fLcIg9FOqbcTEzzw0ekuhEkEEsNIWYsuOm1s8ZkgsfC+gFpWcbg3wSMEP7
- T08nEH9oEqAcCqoJwNRT/TOI=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 110016b36a2fd03b;
-	Tue, 15 Dec 2026 03:11:39 +0000
-X-Mizu-Trace-ID: 110016b36a2fd03b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <dd179b65-872d-43fa-9011-bb05427cb3d5@linux.dev>
-Date: Tue, 15 Dec 2026 04:11:34 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V46KmYqJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE63C1F01570
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 03:28:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797305291;
+	bh=F+t9lYOgUo/pZpTOUPjT8THCza6ZGiAcd2Ez92o6CYQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=V46KmYqJ64+M4MPv5NDVqD0JOZq976qIQe7Wq1eVsxmVIiZBctFia0Ym+2z2Q7+cx
+	 yNwaANKqRiMUS/DYdm+AxTr2QEaMnkxop0kgjceTG2hIh/upf8gPo6g368+TErm0xP
+	 cGVXLSp1w0pRnmY3h9uI7EiQFmnF6lm7k9761tTAdwtqFv7r+afgPPgkU5IYKRkkFf
+	 VH3NszRvQTH7ioI9GQkvV4dSggZCwM3Iq4D/YQthyoBdrhFPvNKkoES3cx576Z8ouY
+	 +Cuymhu+IKptSRazG+uR+8NKDFKE/pZ6MINV8DFYG7+HRIZc2Y1oKomxQvAQwzimbk
+	 PpUGadWnJyxTA==
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9497a167a6aso77425185a.1
+        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 19:28:11 -0800 (PST)
+X-Gm-Message-State: APuU4Z+LMdoF47D79TCyQotlP/x21RKOEdeQVF/Zv1SZnBfmdiTFrvmJ
+	Nad4S73oHK8w695XRDGL+wtsrjC4J9PLwfKXUSOLI0+1HRTkqGtdBz+fT4NkVLFoPlspJPWbh6R
+	JXmXTZgyMlRTnIJevk/V7aaX18BRqDUw=
+X-Received: by 2002:a05:620a:440b:b0:94a:9a16:e3e6 with SMTP id
+ af79cd13be357-94ca9355a82mr385719485a.26.1797305291230; Mon, 14 Dec 2026
+ 19:28:11 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,139 +58,131 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v19 01/20] HID: asus: size feature reports from the HID
- report descriptor
+References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com>
+ <20261211072047.1868714-4-chenhongfeng0212@gmail.com> <sashiko-outbox-265159@kernel.org>
+In-Reply-To: <sashiko-outbox-265159@kernel.org>
+From: Barry Song <baohua@kernel.org>
+Date: Tue, 15 Dec 2026 11:27:59 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4z9QNCEuR-NUL9dVr7d8CWuR+OfbYJLrUFZymfjYsanow@mail.gmail.com>
+X-Gm-Features: Aa3M54pVu5CnzT7PgSCRkvW7bcDUgFcQbYP9gi3thZMaLKfJePiErwFcellKKWQ
+Message-ID: <CAGsJ_4z9QNCEuR-NUL9dVr7d8CWuR+OfbYJLrUFZymfjYsanow@mail.gmail.com>
+Subject: Re: [RFC PATCH 3/4] zram: batch statistics updates when freeing slots
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-input@vger.kernel.org, dmitry.torokhov@gmail.com
-References: <20261215025046.275202-1-denis.benato@linux.dev>
- <20261215025046.275202-2-denis.benato@linux.dev>
- <sashiko-outbox-269902@kernel.org>
-Content-Language: en-US
-From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <sashiko-outbox-269902@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Jens Axboe <axboe@kernel.dk>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>, Yosry Ahmed <yosry@kernel.org>, 
+	Wenchao Hao <haowenchao@xiaomi.com>, Wenchao Hao <haowenchao22@gmail.com>, 
+	Hongfeng Chen <hongfengchen@xiaomi.com>, Chris Li <chrisl@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-On 12/15/26 04:08, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] HID: asus: report type mismatch in asus_has_report_id() and
->   asus_report_len()
-> - [Low] HID: asus: redundant kzalloc() and dead min_t() clamp in
->   asus_kbd_init()
+On Sat, Dec 12, 2026 at 3:21=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] zram: unlock slot before deferred zs_free_batch() in
+>   zram_slot_free_range()
 > --
 >
-> commit 06b825670c4b47d940bb2d55975d1567c02f38f6
-> Author: Denis Benato <denis.benato@linux.dev>
+> commit c3e441ee88f0ece5cd0c2b945cef9a1bbd53b909
+> Author: Hongfeng Chen <hongfengchen@xiaomi.com>
 >
-> HID: asus: size feature reports from the HID report descriptor
+> zram: batch statistics updates when freeing slots
 >
-> This commit introduces asus_report_len() and asus_kbd_get_report() to size
-> feature report transfers from the HID report descriptor instead of hardcoded
-> lengths, and updates asus_kbd_set_report() to zero-pad short payloads to the
-> declared report size.
+> This commit updates __slot_free() to accumulate statistics updates in a
+> struct slot_free_acct and defers committing them to
+> slot_free_acct_commit() after freeing a slot or range of slots.
 >
->> diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
->> index e41874df54003..c5faffbccf0be 100644
->> --- a/drivers/hid/hid-asus.c
->> +++ b/drivers/hid/hid-asus.c
-> [ ... ]
->
->> +static size_t asus_report_len(struct hid_device *hdev, u8 report_id)
->> +{
->> +	struct hid_report *report;
->> +
->> +	report = asus_find_report(hdev, HID_FEATURE_REPORT, report_id);
->> +
->> +	return report ? hid_report_len(report) : 0;
->> +}
->> +
->>  static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t buf_size)
->>  {
->> +	size_t hw_len;
->>  	int ret;
->> -	struct hid_report *report;
->> +
->> +	if (!buf || !buf_size)
->> +		return -EINVAL;
->> +
->> +	hw_len = asus_report_len(hdev, buf[0]);
->> +
->> +	/* The payload (including the report ID) must fit the device report. */
->> +	if (!hw_len || buf_size > hw_len)
->> +		return -EINVAL;
-> [Severity: Medium]
-> Can this cause a regression on devices that declare report 0x5a, 0x5d, or
-> 0x5e only as an Input or Output report rather than a Feature report?
-
-
-To my knowledge no such device exists.
-
-
-> Since commit 62fc76876294 ("HID: asus: Do not send feature reports larger
-> than declared"), asus_kbd_set_report() fell back to buf_size when no feature
-> report existed and capped longer payloads.  Now asus_report_len() returns 0
-> for missing feature reports, causing callers to fail immediately with -EINVAL.
->
-> Meanwhile asus_has_report_id() still matches Input and Output reports even
-> though its callers only gate feature-report paths.  On the ASUS T90CHI dock,
-> where report 0x5a is an Input-only item, asus_initialize_reports() now logs
-> -EINVAL warnings on every probe and reset_resume.
->
-> Similarly, an XG Mobile interface declaring 0x5a without a 0x5e feature
-> report now fails asus_probe() via err_stop_hw.
-
-Again, impossible. An only three models of xg mobiles with this protocol
-exists and none of them is missing either 0x5a nor 0x5e.
-
-I'm not fixing a problem that doesn't exists.
-
-> Commit "HID: asus: add support for ROG Ally handhelds" later adds a !hw_len
-> fallback in the report helpers, but asus_kbd_init(), asus_kbd_get_functions(),
-> and mcu_request_version() still return -EINVAL when asus_report_len() is 0
-> and asus_xgm_led_set() still checks ret against asus_report_len().
+> > diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_dr=
+v.c
+> > index 3413ed45fcc46..184eae3486d20 100644
+> > --- a/drivers/block/zram/zram_drv.c
+> > +++ b/drivers/block/zram/zram_drv.c
 >
 > [ ... ]
 >
->> @@ -681,19 +768,20 @@ static int asus_kbd_init(struct hid_device *hdev, u8 report_id)
->>  		return ret;
->>  	}
->>  
->> -	u8 *readbuf __free(kfree) = kzalloc(FEATURE_KBD_REPORT_SIZE, GFP_KERNEL);
->> +	u8 *readbuf __free(kfree) = kzalloc(hw_len, GFP_KERNEL);
->>  	if (!readbuf)
->>  		return -ENOMEM;
->>  
->> -	ret = hid_hw_raw_request(hdev, report_id, readbuf,
->> -				 FEATURE_KBD_REPORT_SIZE, HID_FEATURE_REPORT,
->> -				 HID_REQ_GET_REPORT);
->> +	ret = asus_kbd_get_report(hdev, report_id, readbuf, hw_len);
->>  	if (ret < 0) {
->>  		hid_warn(hdev, "Asus handshake %02x failed to receive ack: %d\n",
->>  			 report_id, ret);
->> -	} else if (memcmp(readbuf, buf, sizeof(buf)) != 0) {
->> -		hid_warn(hdev, "Asus handshake %02x returned invalid response: %*ph\n",
->> -			 report_id, FEATURE_KBD_REPORT_SIZE, readbuf);
->> +	} else {
->> +		cmp_len = min_t(size_t, sizeof(buf), hw_len);
->> +		if (memcmp(readbuf, buf, cmp_len) != 0) {
->> +			hid_warn(hdev, "Asus handshake %02x returned invalid response: %*ph\n",
->> +				 report_id, (int)cmp_len, readbuf);
->> +		}
->>  	}
-> [Severity: Low]
-> Does asus_kbd_init() still need to heap-allocate readbuf or clamp cmp_len
-> with min_t()?
-
-The need is not strict, but the code looks better this way IMHO.
-
-> asus_kbd_get_report() already allocates its own hw_len-byte DMA bounce
-> buffer and copies min(buf_size, hw_len) bytes into the caller buffer, while
-> asus_kbd_init() only inspects sizeof(buf) (16) bytes.  Using a stack buffer
-> u8 readbuf[sizeof(buf)] avoids the extra kzalloc() and -ENOMEM path.
+> > @@ -2875,6 +2895,7 @@ static noinline void zram_slot_free_range(struct =
+zram *zram,
+> >                                         unsigned long offset, unsigned =
+int nr)
+> >  {
+> >       struct zs_handle *handles[ZS_FREE_BATCH_MAX] __uninitialized;
+> > +     struct slot_free_acct acct =3D {};
+> >       unsigned int i, n =3D 0;
+> >
+> >       zram_stat_add(zram, ZRAM_STAT_NOTIFY_FREE, nr);
+> > @@ -2887,7 +2908,7 @@ static noinline void zram_slot_free_range(struct =
+zram *zram,
+> >                       continue;
+> >               }
+> >
+> > -             handle =3D __slot_free(zram, index);
+> > +             handle =3D __slot_free(zram, index, &acct);
+> >               slot_unlock(zram, index);
+> >               if (!handle)
+> >                       continue;
+> > @@ -2901,6 +2922,7 @@ static noinline void zram_slot_free_range(struct =
+zram *zram,
+> >               zs_free(zram->mem_pool, handles[0]);
+> >       else if (n)
+> >               zs_free_batch(zram->mem_pool, handles, n);
+> > +     slot_free_acct_commit(zram, &acct);
+> >  }
 >
-> Also, asus_kbd_set_report() already rejects buf_size > hw_len with -EINVAL,
-> so hw_len >= sizeof(buf) is guaranteed here and cmp_len is always sizeof(buf).
+> [Severity: High]
+> Can unlocking the slot before zs_free_batch() race on
+> zram->table[index].handle with concurrent I/O?
 >
+> __slot_free() clears the slot's flags and size, but leaves
+> zram->table[index].handle allocated until zs_free_batch() runs.  Calling
+> slot_unlock() before zs_free_batch() exposes that half-freed slot to
+> concurrent zram_submit_bio() callers, such as a non-exclusive O_RDONLY
+> open of /dev/zramN (which swapon's O_EXCL open does not block):
+>
+> CPU0                                  CPU1
+> zram_slot_free_range()
+>   slot_trylock(zram, index)
+>   __slot_free(zram, index, &acct)
+>     clear_slot_attr()
+>   slot_unlock(zram, index)
+>                                       zram_bio_read()
+>                                         slot_lock(zram, index)
+>                                         read_from_zspool()
+>                                           zs_obj_read_sg_begin(handle)
+>   zs_free_batch(..., handles, n)
+>     __zs_free_one(pool, handle)
+>       record_obj(handle, 0)
+>                                           zs_obj_read_sg_end(handle)
+>                                             handle_to_obj(handle) =3D=3D =
+0
+>                                             get_zspage()  <-- crash
+>
+> In this window, read_from_zspool() sees the flags cleared while
+> zs_handle_is_allocated() is still true, and enters read_compressed_page()=
+.
+> When __zs_free_one() zeroes the handle, zs_obj_read_sg_end() decodes
+> obj =3D=3D 0, crashing in get_zspage() and leaking the zspage read lock.
+>
+> A concurrent write or discard taking slot_lock() in the same window frees
+> the handle and double-decrements ZRAM_STAT_PAGES_STORED.  Deferred
+> zs_free_batch() then crashes on the zeroed handle, frees a newly written
+> handle (use-after-free), or decodes a same-page element as a handle.
+
+This seems to be exactly the same issue as in patch 2/4. Once we
+fix the locking in patch 2/4 as suggested in [1], this issue should
+be resolved automatically.
+
+- [High] zram: slot unlocked before deferred zs_free_batch() in
+  zram_slot_free_range()
+
+[1] https://lore.kernel.org/all/CAGsJ_4yEz_+6iJx8Y9C2WY-dwk56Djc=3Dg6au1F19=
+wk8DyUu6iw@mail.gmail.com/
+
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211072047.18=
+68714-1-chenhongfeng0212@gmail.com?part=3D3
