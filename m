@@ -1,74 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331743;
-	b=UzgWEDlczUfoYJvVRIbuj04YixijqC50l2DstUZbUChaRkiRYt9QGq1TSVj0CtCCO/FZ
-	 YQK1ilJIv+MrMPDiTOuvh1tmM1p43VG2dLbQAn1OgMhf+3IwgmWrBzdGa1ZXkh5fRZCWx
-	 lzizSUM25AfdmykLCAshrS+2WCg5HGwAUvVN41EpamOhB2EJzv8ucCK2aq11oiHiJyUeb
-	 qnztbl80GekFbGjzEvxNcndBMQOIhD6lTwlYZ1bGW1iESTsZm3TIZI1ySZUF46TBcaraA
-	 Xzaqr//xJvyLHXwNuWxs9kpd9Iwd74jw7SlPUy44N4wlP4PAikOZeSKEJW+jquH/Zdg==
+	t=1797332219;
+	b=AU7p1/7MA3oAkgwzs2xiq5HYo0nvHRym8o/UnuITt78W1QXOELgCGe6cyQ9PLRpB/iNh
+	 nKueAIrPNqGmyFb2theOyubV/mEDZSJ6VniMe10tNnJQQokkFKULh/ZjlghatxIWmUnxZ
+	 rC4UmCUuvtTNfFJjGhm9heVXuu1h8TvTIYFdqzJE0E2mJe85aQBdNfNLM4+13CGiWmSuK
+	 LOQvVpYEl4mBnAOnFcTwIoablh1X9fWE+MPI6Ep5oo30nNbWEcTiUUn1YM3Lq4IdxEVXF
+	 2ro/SCQQv5SZtCISDKE0qEvnP+vYxiEz9KZ6Hh8/hXp56ZU18HlvwoDqxdZOvLbZTrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331743;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=t1Xg28/sbDTUAafg//zXcxhZnec6GfIr9eqIe3ggr24=;
-	b=oaYyy2VVtHGWAcZMIKWOfkj9rMlzVzIrfMZRkFeaLmgWWneSW9coljdxv5taXphGMsa0
-	 SgqTNTSZkDpq/aoaMgZz4npxQ5oAC5rvCXF+26WuMKTQ8ADcikXa018xaZL5Ij5TNz0VW
-	 RQ0upUNJP0Vfd1RKwzUAcHcqtLK66nb2IXoIcK4S3mEP61m+cpP1wV9+QFLG3TEihDJBa
-	 mXqj9o/3MHfwgDvZWmRrBYGSTRvJjrQQGF6DqGZlswvCKOxU+HFsKPjfU4GJ+PqtEXL/Y
-	 dGL8cwYsIXfq7iLCxroZ6I3rvqNKHvn3ztHk9nQvvJ9MWVrI8dTX1F6lCvYucKmzTWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332219;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:
+	 References:User-agent:From:To:Cc:Subject:Date:In-reply-to:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=4PJDwTeZeu1UXM0Rn/fiVqQEWxaeGEqTM3M5UIgH26M=;
+	b=2ojtQMQZXb6/nZdC2yNdQLO0Tt+mCPwkWlnnlkW+IdqnQh45/A37Zoxq2v+ghh7MKdEf
+	 Oim/8KkUJohqWwaFPuDff6kaxpGiQWc1KoiPGTJfu5tK3Vs092QTnj4mUmOXbhhNC2Yec
+	 8jbOyjqZpl205zsW5zfjXlXU40TE8R45kKfG5WaNUPVEHkIFs8kQqv/QIN+0TWbjz0GS6
+	 iI+13clhikc98Rfg0oA0sNaa1GzNwfGzsUX172d/8CngJqEZZC6/OWgVQzm4Y2j3/fwPE
+	 AsuFZW6eNNw1eN6BBr9bNpI+TWR28ZAFbftDqLYd+mzwqb7AgeGC2vLkCa58T5kn1Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=csail.mit.edu;
-	spf=pass smtp.mailfrom=csail.mit.edu;
-	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b="bexwW/oi";
-	arc=none smtp.remote-ip=128.30.2.78
-Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
+	dmarc=pass header.from=yandex-team.ru;
+	spf=pass smtp.mailfrom=yandex-team.ru;
+	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=ULkggLlr;
+	arc=none smtp.remote-ip=178.154.239.207
+Received: from forwardcorp2d.mail.yandex.net (forwardcorp2d.mail.yandex.net [178.154.239.207])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8A8606A681;
-	Tue, 15 Dec 2026 10:49:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F8A8606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA670606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 10:56:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA670606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=bexwW/oi
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=t1Xg28/sbDTUAafg//zXcxhZnec6GfIr9eqIe3ggr24=; t=1797331743; x=1798195743; 
-	b=bexwW/oiJ2U5vzExdz8pt1r18NkPWr1KFgSy2NPeScGaiHf4HADiObpKJ8BS99MVo/rySbZTkG8
-	hRIiaRB9ZLdsWDBiuHX0riWOqKOIdR7nIdZ+Rce7Tjz2jS8oeEi8xz8X8XMXo/DX6Mb6ytdtPR3FO
-	g7UPxze+1fSoM94vXhUb8Qf2lQ3Xf/NLqmD3nI5JeN3Vm06PsNLAiU1zWifwU05U9BhGO36F46Eae
-	y04QbUvoZGdX9bZN1pTjUi+8j3TASEJF2uxtOnlzfNhgSRc/AjbeDR53VT6dbecSJbHzhz25BbgyU
-	pUerLZapP6rSPCCvsJJ+0x8fq28wYibpEd+Q==;
-Received: from [167.220.238.95] (helo=csail.mit.edu)
-	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.95)
-	(envelope-from <srivatsa@csail.mit.edu>)
-	id 1xdQ5c-009CBF-NK;
-	Tue, 15 Dec 2026 05:49:01 -0500
-Date: Tue, 15 Dec 2026 16:18:52 +0530
-From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
+	dkim=pass (1024-bit key, unprotected) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=ULkggLlr
+Received: from mail-nwsmtp-smtp-corp-main-57 (mail-nwsmtp-smtp-corp-main-57.yp-c.yandex.net)
+	by forwardcorp2d.mail.yandex.net (postfix) with ESMTPS id 4E89680236;
+	Tue, 15 Dec 2026 13:56:54 +0300 (MSK)
+Received: from i115078296
+	by mail-nwsmtp-smtp-corp-main-57 with ESMTPSA id ouVCMD1ecW20-YLPeSIRu;
+	Tue, 15 Dec 2026 13:56:53 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
+	s=default; t=1797332213;
+	bh=4PJDwTeZeu1UXM0Rn/fiVqQEWxaeGEqTM3M5UIgH26M=;
+	h=Message-ID:Date:Subject:In-reply-to:Cc:References:To:From;
+	b=ULkggLlrEYtOtXYZ6n+oYteA1VNP4J/4Nfafgh5Lv3UhRHOj5COdUHkHyG/aOnknx
+	 7mgGL0kTR1/lCOMXaz0xpk5L+OqOEYsFUxcgRQmxJGmkpoKfX0+ho9GwMxCE+3ggbF
+	 15OsRdvBJASnPplo2mbCmtwO2WCnnFPHNWu15M+A=
+Authentication-Results: mail-nwsmtp-smtp-corp-main-57; dkim=pass header.i=@yandex-team.ru
+References: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
+ <20261214-efi-earlycon-v4-2-b4b2bb62a6e4@yandex-team.ru>
+ <sashiko-outbox-268767@kernel.org>
+User-agent: mu4e 1.10.9; emacs 31.1
+From: Mikhail Rudenko <xyzzy@yandex-team.ru>
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-leds@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	linux-s390@vger.kernel.org, lee@kernel.org,
-	wsa+renesas@sang-engineering.com,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	anup@brainfault.org, tglx@kernel.org, ptsm@linux.microsoft.com,
-	ssengar@linux.microsoft.com, tgopinath@linux.microsoft.com
-Subject: Re: [PATCH v2 03/15] riscv, cpu/hotplug: Update name & callbacks to
- match their hotplug states
-Message-ID: <ayEbFIgTHfxD_H0A@csail.mit.edu>
-References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
- <20261208-fix-cpuhp-state-names-v2-3-c358f263e6de@csail.mit.edu>
- <sashiko-outbox-255990@kernel.org>
+Cc: Ard Biesheuvel <ardb@kernel.org>, Ilias  Apalodimas
+ <ilias.apalodimas@linaro.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Javier  Martinez Canillas <javierm@redhat.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime  Ripard <mripard@kernel.org>,
+ David Airlie <airlied@gmail.com>, Simona  Vetter <simona@ffwll.ch>, Peter
+ Jones <pjones@redhat.com>, Helge Deller <deller@gmx.de>, Hans  de Goede
+ <hansg@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah  Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ linux-efi@vger.kernel.org, dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v4 2/4] fbdev: acquire firmware framebuffer apertures
+ before mapping
+Date: Tue, 15 Dec 2026 13:41:34 +0300
+In-reply-to: <sashiko-outbox-268767@kernel.org>
+Message-ID: <86cxr295hq.fsf@yandex-team.ru>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -78,42 +77,88 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-255990@kernel.org>
+Content-Type: text/plain
 
-On Tue, Dec 08, 2026 at 08:39:47AM +0000, sashiko-bot@kernel.org wrote:
+
+On 2026-12-14 at 14:48 GMT, sashiko-bot@kernel.org wrote:
+
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] riscv: commit message falsely claims teardown callback rename
+> - [High] fbdev: simplefb: AB-BA deadlock on -EPROBE_DEFER after early
+>   aperture acquire
 > --
-> 
-> commit ccef3973b878f1e200f1b27cc068bfc53d5ce6ee
-> Author: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> 
-> riscv, cpu/hotplug: Update name & callbacks to match their hotplug states
-> 
-> This commit renames the RISC-V cpuinfo hotplug state name from
-> "riscv/cpuinfo:starting" to "riscv/cpuinfo:online" and renames its
-> startup callback from riscv_cpuinfo_starting() to
-> riscv_cpuinfo_cpu_online().
-> 
-> > riscv, cpu/hotplug: Update name & callbacks to match their hotplug states
-> 
-> [ ... ]
-> 
-> > Also, rename the registered CPU hotplug startup and teardown callbacks
-> > to match the states that they are associated with.
-> 
-> [Severity: Low]
-> Is this description accurate?  riscv_cpuinfo_init() registers a single
-> hotplug state and passes NULL for the teardown callback, so this patch
-> only renames the single startup callback riscv_cpuinfo_starting() to
-> riscv_cpuinfo_cpu_online().
-> 
+>
+> commit ff5bac122dfe845475322e1f30a173cf4e789057
+> Author: Mikhail Rudenko <xyzzy@yandex-team.ru>
+>
+> fbdev: acquire firmware framebuffer apertures before mapping
+>
+> This commit moves devm_aperture_acquire_for_platform_device() ahead of
+> framebuffer mapping in efifb_probe() and simplefb_probe() so each driver
+> claims its aperture before mapping the range.
+>
+>> diff --git a/drivers/video/fbdev/simplefb.c b/drivers/video/fbdev/simplefb.c
+>> index 60e5dcec201ff..f682ead384bf6 100644
+>> --- a/drivers/video/fbdev/simplefb.c
+>> +++ b/drivers/video/fbdev/simplefb.c
+>> @@ -599,6 +599,12 @@ static int simplefb_probe(struct platform_device *pdev)
+>>  	par->size = info->fix.smem_len;
+>>
+>>  	info->fbops = &simplefb_ops;
+>> +	ret = devm_aperture_acquire_for_platform_device(pdev, par->base, par->size);
+>> +	if (ret) {
+>> +		dev_err(&pdev->dev, "Unable to acquire aperture: %d\n", ret);
+>> +		goto error_fb_release;
+>> +	}
+>> +
+>>  	info->screen_base = ioremap_wc(info->fix.smem_start,
+>>  				       info->fix.smem_len);
+>>  	if (!info->screen_base) {
+>
+> [Severity: High]
+> Can acquiring the aperture here introduce an ABBA deadlock between
+> device_lock(&pdev->dev) and apertures_lock when probe defers?
+>
+> simplefb_clocks_get(), simplefb_regulators_get(), and
+> simplefb_attach_genpds() run after this point and can return -EPROBE_DEFER
+> on Device Tree systems.  When probe defers, really_probe() runs
+> devm_aperture_acquire_release() while still holding device_lock(&pdev->dev).
+>
+> If devm_aperture_acquire_release() reads ap->dev before a concurrent native
+> GPU driver enters aperture_detach_devices() and clears ap->dev, the two
+> paths lock in opposite orders:
 
-Agreed. I'll drop the mention about teardown callbacks in this patch in the next
-version.
+Thinking more of it: this deadlock scenario is preexisting, requires
+very specific configuration (-EDEFER when probing simplefb leading to
+devm_aperture_acquire_release() with concurrent GPU driver probing at
+the same moment), and the time window is tiny. I'll reduce possible ways
+to trigger it by moving devm_aperture_acquire_for_platform_device()
+after call which can return -EDEFER, but fixing the root cause belongs
+to a seperate patch.
 
-Regards,
-Srivatsa
+> CPU0                              CPU1
+> ----                              ----
+> lock(&pdev->dev.mutex)
+>                                   lock(&apertures_lock)
+> lock(&apertures_lock)
+>                                   lock(&pdev->dev.mutex)
+>
+>  *** DEADLOCK ***
+>
+> CPU0: __device_attach() -> really_probe() -> device_unbind_cleanup()
+>       -> devm_aperture_acquire_release()
+> CPU1: aperture_detach_devices() -> aperture_detach_platform_device()
+>       -> platform_device_unregister() -> device_del()
+>
+> Both simplefb and the native GPU driver hang during boot, and any later
+> driver acquiring apertures_lock blocks as well.
+>
+> Moving clock, regulator, and genpd acquisition ahead of
+> devm_aperture_acquire_for_platform_device(), as simpledrm_device_create()
+> does, avoids publishing the aperture across -EPROBE_DEFER since none of
+> them use info->screen_base.
+
+
+--
+Best regards,
+Mikhail Rudenko
