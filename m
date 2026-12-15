@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797375481;
-	b=rMlJZoS4uUw/jHuDQSJcPgJF/ZfN6MWueRGWydl7dDn303ToyWMbikfHySfNNhAhcDiQ
-	 nDBuN93a88CXx+OGbztrM1aDBX/2HqJg/hsigbArUt5+51td3Lv/WN2dP5wCxADGhoaP4
-	 3SPgC884LAIzGCgHQjAbRgk0dCQKx8MT1jkLIuwEjLjyHy8ah4el8gpskZKGogdPMEF1w
-	 v4YIOX8ViSULFYMT6H4bnCyEiG8/tXjP4iA8kRfN31A+xNtlRk0sC8Rl2njz0uO4T5Mel
-	 mCMNgVvaYnjrYpHKJnQcAN8Q3t8RHBy8JdTIgnMo1xyCM8spZI6cIhjMgja3ZNoM8NA==
+	t=1797377972;
+	b=APgxEwjEAAHoeiDRfbbXrPhsZSwSzrGFkBq/8Mliq9634B6sDLBZHOIMoikvqWC4GZdL
+	 xUF5KZNHoc1oQa9QUUN1pFm9lc4/wjTpBBbqj3sZ963ppz/tTGBGqS+lE5+hI4JgYhhPH
+	 1ihsCUhqVQFXXdiVnlbFGWpfi/Yze6xW8tC9813L+RF7DOWkVRoPv1eE/n/HSslSvOCyp
+	 bm4iuFChHN+ddjwKQbkUDvHUs/u13eNoEJ/3+9CbCrNkAlgbs1LMRUx16zjqZA93NqY6T
+	 k2NtNZiUODleUkdAPcTmTn7DwIntYHkWd7XJEv49H6SwGCXqdiJn5UTE5OayKMcIeQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375481;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=vNOtch7uwydcV9RTzP5VbY/Af5UtrnMvZIUp3SMTKVQ=;
-	b=jPjAa7pzmW6nC7052wB/fIrATuHMoaLLQCxIpUjFv3CagsuMjH9KpVBH5xWHkRXUN38B
-	 gjgUlS1pTRjmhKRJwkv8Vct3UMYtG19iyE1cCvmkDRpSljfXoj5SaiSzXdwS6JGdOcyeE
-	 A9vYE7eOm+jVcyhK6HEegFzGJQo77N2mruikoEYDsKbLIbkE2ipnBzZFZFeBGu/uRWYrH
-	 fZyjh0BmrfM68ozp5bWmY/INZxH8nizAtYMhu1ex1mqXyZo9RMJh0R1n3vf7ohcynYXQJ
-	 rx+wfVDuEyWwPQfmrj4cwq17E9Fn10n8aAVM/Txm8sW5EyHZSfjUm3N086gqC+F/ceQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377972;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-GND-Sasl:X-GND-State:
+	 X-GND-Score:X-GND-Cause;
+	bh=syfW5EpBQ+BjrjqJMjxv1oyYd8YA6SXTmYXN+4r5rrw=;
+	b=fqkDSfxMoc3QklHHlA/2RrSUSXAY9tZwgjk/JuAetsQTU/4r9SNefMKZeZZrTGGro6/9
+	 /SBEOY6S/ANv7vl29joYP5PjZUXI2DZz7FewqDgUqD1oTIUkiQsZDFQZqCgt12UY7p5eK
+	 8iFdwVj+dfrivVFFU7e0empJ+FGYM+bjnleTfFbZ6h8XqDpkLXaPhcaSy2HX+x0ZUVgFC
+	 qUDCMh5ump+KkBpAf5W+zNRJVyJpm598LjyDOP8/IIJqhDTynYJ7Oml7uXOTQzJZPOrIl
+	 JAx/IuC4DAxJAGfVj5uGxduoEJvZv1QpAPNzaRZdW4hue6m/zaDpxGT6GtTfNuCAOWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="evHfSvM/";
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=yai.se;
+	spf=none smtp.mailfrom=yai.se;
+	dkim=pass header.d=yai.se header.i=@yai.se header.a=rsa-sha256 header.s=gm1 header.b=gNEPV+GS;
+	arc=none smtp.remote-ip=217.70.183.197
+Received: from relay5-d.mail.gandi.net (relay5-d.mail.gandi.net [217.70.183.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A44E2606A31F
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 22:57:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A44E2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A33606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 23:39:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00A33606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yai.se
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=yai.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=evHfSvM/
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id AA1154E419C8;
-	Tue, 15 Dec 2026 22:57:57 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 67E3C60498;
-	Tue, 15 Dec 2026 22:57:57 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0D54D103C1D99;
-	Tue, 15 Dec 2026 23:57:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797375472; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=vNOtch7uwydcV9RTzP5VbY/Af5UtrnMvZIUp3SMTKVQ=;
-	b=evHfSvM/KfZJkZCOvNTFsfXyuhFphzq6pEJocApGxnPNDaOZKMt/GpAzTEOCVqCK4SzPTD
-	zpg1Rmmpdqag9p5Ajj77YY0MXbfBjFres3C3qjD3iYyS+xXq0mTx8Dc8n6GRNdx3Ovoeta
-	KIrXAuSoeTVIcx5DTIKLju6IEKVfukftSvJcKIcRGQAOe37Oh9nagA46XwtvchoVuoYkMM
-	nswDfoyOPwqhk3ouOOpZK9y/ag/l76Vy4Wf8eJBk15xVnzUZf3dTwCGRTFc92yiHNjHGvL
-	hKVvPg3eqJpaFovMYC5z5MN3eOiJaEll1y9aA3qoIs3on0m5Bh+aNFtYUPvYHw==
+	dkim=pass (2048-bit key, unprotected) header.d=yai.se header.i=@yai.se header.a=rsa-sha256 header.s=gm1 header.b=gNEPV+GS
+Received: by mail.gandi.net (Postfix) with ESMTPSA id 335C23E80E;
+	Tue, 15 Dec 2026 23:39:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yai.se; s=gm1;
+	t=1797377964;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=syfW5EpBQ+BjrjqJMjxv1oyYd8YA6SXTmYXN+4r5rrw=;
+	b=gNEPV+GSCZ5MqstcW6kcBftwOkoiCfkAS0Jg9E/0z00N8c/UQLjIaXvy/CuJr562VxesXu
+	JpsaePOJtzhQJrE7WOmgwsZpsupLmmWSNTuY2TdeD3Vvr8rhkb9NMHpoXgwaPK/85tw6HI
+	0rQsQolV1T1X9nCthZ39UWLYF8vGV7D7JJTGIe9kgsc4tRjwIu5MfMqb/ilA9ir6SyWh7W
+	sDZZbE6rkQfMzcM/LTfxacoUQPjEHe5m/98jl5bYY3njZ/I/uuW89JLJ5kDdYKxTTWwxg8
+	3uKOZtktAjiz7U8r0RC4L91HB03XXtYXsuAnwCNoicfBsPKOqNPVWXr0aaITnA==
+Date: Wed, 16 Dec 2026 00:39:23 +0100
+From: Patrick Boettcher <p@yai.se>
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, linux-xfs@vger.kernel.org
+Subject: Re: [PATCH] xfs: attach dquots before joining the inode in
+ xfs_trans_alloc_inode
+Message-ID: <20261216003923.18d06751@yaise-pc1>
+In-Reply-To: <sashiko-outbox-271589@kernel.org>
+References: <20261215231734.1290225-1-p@yai.se>
+	<sashiko-outbox-271589@kernel.org>
+Organization: YAISE SASU
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,36 +68,48 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 23:57:50 +0100
-Message-Id: <DNLOFG7G2KTB.UPO5VYSML6FO@bootlin.com>
-Cc: <linux-watchdog@vger.kernel.org>
-Subject: Re: [PATCH v6 5/6] watchdog: w83627hf_wdt: Remove manual watchdog
- refresh
-From: "Paul Louvel" <paul.louvel@bootlin.com>
-To: "Guenter Roeck" <linux@roeck-us.net>, <sashiko-reviews@lists.linux.dev>,
- "Paul Louvel" <paul.louvel@bootlin.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com> <20261215-w83627hf_wdt-improvements-v6-5-5c8f4498d1aa@bootlin.com> <sashiko-outbox-271079@kernel.org> <ae11c167-bc3f-485f-8ceb-dcf943b9b285@roeck-us.net>
-In-Reply-To: <ae11c167-bc3f-485f-8ceb-dcf943b9b285@roeck-us.net>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: quoted-printable
+X-GND-Sasl: p@yai.se
+X-GND-State: clean
+X-GND-Score: 0
+X-GND-Cause: dmFkZTFBCG35krhgtFF7WwX7UmWa8mgab1it4mGgFXvfXp4O/dVuU3QVKbaDNPVUhJL5lH2stbFR16T0UraF/R97GWDIXY68f3wev99ekiXHfPYxMmc+Nsac4i/hyaSeGCr5TYu7cSrMpzqE2cUSumiQM3qqEummDXsNQw0vOWW3fKso/XJcubDJGv1DE2lBTyL/vQ7hwaIE1uOd1/3zWEbkusmH6nql7edU7vcf6DQP4YmMnuQoYLnTn591sUIWEuI7l/L1vnhF/eTKnp+Lqo4IPFx7dVhkpVwMAuesL0z6CkZRvnNxCV/ueG4rF/mikokIUzEMPFbPvKFQJJEB56snSLTyVxBlNHeHv+UFajQWAoGJClPi7dXBhLClIyW6xpnIHzqgqbYV/oBsvJSBinIE1Svyy/PU9wZUn+rQKi0bMWoUCvWBywxuTuWKl4nhTwQ+W7xFYkIw6LvtPm1N8uxbnbC2LS1Huc+WPVFEo3z/jGkU13+7gRlGjkXie/htm0SStkogoJN4HMwSoPZC1ElqTZn3/DkCLN9ci1QK7q/FI5w2aXfj/+ryGEZgBSdl43j0I7P4bJROekJm5VfOP5zzaodZ6gDjaAVRXdganVKu2eLsSVGiWM2/Yg59BCbsv/Q3hS7Ix41jYIwDOceBYZ9pEmlg3ZTuBlAIk3KXLsX/a6drwA
 
-On Tue Dec 15, 2026 at 6:05 PM CET, Guenter Roeck wrote:
-> Sorry, I guess I wasn't clear enough with my suggestion.
+On Tue, 15 Dec 2026 23:31:33 +0000
+sashiko-bot@kernel.org wrote:
+>> Fixes: f273387b0485 ("xfs: refactor reflink functions to use
+>> xfs_trans_alloc_inode") Cc: stable@vger.kernel.org
+>> Signed-off-by: J=C3=A9r=C3=B4me Bertorelle <jerome.bertorelle@vsora.com>
+>> Signed-off-by: Patrick Boettcher <p@yai.se> =20
 >
-> The idea was to keep the module parameter but not use it and
-> instead display a warning if it is set (possibly only if
-> HANDLE_BOOT_ENABLED is disabled).
+>[Severity: Low]
+>Should the Fixes tag cite 3a1af6c317d0 ("xfs: refactor common
+>transaction/inode/quota allocation idiom") instead?
 >
+>Commit f273387b0485 ("xfs: refactor reflink functions to use
+>xfs_trans_alloc_inode") only converted reflink callers and did not
+>modify fs/xfs/xfs_trans.c.  The join-before-dqattach ordering in
+>xfs_trans_alloc_inode() was introduced when that helper was added:
+>
+>  Fixes: 3a1af6c317d0 ("xfs: refactor common transaction/inode/quota
+> allocation idiom")
 
-After re-reading your reply, your suggestion was clear. I skimmed it too
-quickly.
 
-Thanks,
---=20
-Paul Louvel, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+The ordering in xfs_trans_alloc_inode() does come from 3a1af6c317d0,
+but at that commit every caller attached the dquots before calling it:
+xfs_attr_set(), xfs_iomap_write_unwritten() and xfs_free_file_space()
+(for xfs_unmap_extent()) all call xfs_qm_dqattach() first.  The
+xfs_qm_dqattach_locked() in the helper therefore found the dquots
+attached and never dropped the ILOCK.
 
+The first caller that relied on the helper to attach them was
+xfs_reflink_allocate_cow(), converted by f273387b0485; before that it
+attached the dquots before joining the inode.  That is the path we hit.
+
+Both commits are in v5.12, so the stable range is the same. =20
+
+Carlos, I can add a second Fixes: line for 3a1af6c317d0 if you prefer.
+
+--
+Patrick.
