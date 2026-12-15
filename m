@@ -1,98 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356555;
-	b=B496y1RuBY2CaLGUFWyv4xnm/zj3X+AH2DBBz/0sfYkMs4vI4uMH2R/elkgsnV80Ngrn
-	 4XJBaCJnqDEFjAVuccetMSDkJ4aVaoauB8ps12h1XicRcajV4xBaTMh+Y7zuSg4VUomae
-	 SHIFtwjs3wgDd3Qad2RMJKOA9izHceRjpKSZ2vgP0/+kQEWsWeH+im873wLmeDorNpPLh
-	 e0doVawkGGYt/hL9h50M1bf1bUSYTME5RQweLJMODV8Kl0eZjaUcQMRHaGlcI5p1dPdBQ
-	 kApS/k96MIMmZMo/98MbV+rh777Jso+xAB5edLFCPbLHQvZITIsa/uDb5+0eLC3MlQw==
+	t=1797356640;
+	b=32YQ96KLXL6XygaVIpM3j6Iv5QgCEKQhnj9S1NhMpjXREcXdAIoDZglIl1uUqlkVzPRS
+	 dX1fxzpqYUT7aNABjs86mYb2T4SZlnN1BlBDZxjg6FFsKr2YSrkAPcuGicxxCy7QjsSXm
+	 DAseJA9qj5cAqf2xJxT0HXNlOA3MwPSivFBEloM+XkcORFqdwlXYOyu+AXmH9r9BAEWRZ
+	 wm3DuhFzLJQkC8mCrewfVNF+k6i35e43jI0ULxvKI6I6TMTYtSRQkHb/Ei23plUgbFgDx
+	 tw8/w4CdsWXDkN9Fpo7f8Y0Ga9eFklUEXvfhmbXRRY+f621Ni4w6bb0F0EhzROwcajg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356640;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=2rFdJAyThN+HaMmRclPNrQcA8peImyBLmH5waNnSHjE=;
-	b=BkZPqzuz/iEGNqeJZGON3/3xJQTTt7At1b8nRyzgmggPK+0LCg9gCWN3nl7geO+Y+wMk
-	 /tlEH/Fwg7xqWxCIKm+fkH/uBy6nOUklI7TZ8DRhXs8hDQVmderv6zyP3qgj9VUfduJ7q
-	 YOAIVKRzMcwd14F+7vABGKC95EqmOp6StxgNtjGYRpIgQBcd0fd6CaFHTc8HDvfVRTwru
-	 bCZ+3oP4SgPOhMKwKWX+esDPyVV/QEclqGM+SfPpWKcu/eNhwGYsz4oVT5r1GFpe0v8aT
-	 akjIK+Rz5H44idSG7qJUvhLFQxgu33O5qfm20lI/i3H6EGVUQuWQqSB6tWrvswmn4fg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=OYXiCRutA0+v27e2++8coK5TS1M561gT0bbJJ1ntQHE=;
+	b=sZpPvQCPuuCgY9h6f8q1+3UiS2vNX5anHRDmCTMSFgjS+10p6qFvctJZDPW7+EUhb3JI
+	 1rBPRRjIxVh0HbxjKLs7hbxVhlgAQx3vASow+KOkLhzg2udBOC0XKPxBaAI3wzx6tHrYC
+	 tjFwtezh+t9DWFbuqCpYkE/d/R2LHwodpbaBNif7p+L35Osk3MjHzKAs6ysmdHy2OQKjs
+	 QYWtb2jpbOcu0hiny7kocvPX1p3lxOOT2QXjKaOmMMbActO0X5hsURaOiK0V7ayF7G3Qk
+	 LZppXjn17TYbAjam4TFYyG6kalhq9wfVtJ33kC9h2izziyJ0TSwCw2aXOm0HQV7SKWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Z8jBrsPh;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MJKHjypf;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE38606A321
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 17:42:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FE38606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E57C606A680
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 17:43:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E57C606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Z8jBrsPh
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c84abcb549so884428f8f.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 09:42:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MJKHjypf
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so9769555e9.2
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 09:43:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797356553; x=1797961353; darn=lists.linux.dev;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=2rFdJAyThN+HaMmRclPNrQcA8peImyBLmH5waNnSHjE=;
-        b=Z8jBrsPhZD/CbvqPAkSfmy7MukhCDNV2kNpd9DWEVaA1AVnoa8alFO/azxCkDuKd5i
-         8LOZkid6ODd0Ck2AP2v4b8BlAoZEIy9SKeA4bKa6zndcD7Tdj3hHHGxvuDgISwfaO7KI
-         pA5FzzuzeoolKrVAxU65ux7zUdDC3JFtDemP0pLefOjRK4Bpp/0YD+J7bKdS+SpehiDC
-         w9u5tq7BHdWmhKn9pCYUaAwJKtR0HILtDYzESY2hTZd2a5XLJ6qg/SkGV3uoOFbaJh6i
-         cWD5YTOzzZ6dVILm79tSy2EgrO4RYmFwFDTUp1ZQtCFWvDKEmopNBy0LJWobH1PdYMhA
-         SKkg==
+        d=gmail.com; s=20260707; t=1797356638; x=1797961438; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OYXiCRutA0+v27e2++8coK5TS1M561gT0bbJJ1ntQHE=;
+        b=MJKHjypfTQ0nbiGs0PMp5NCrEOEIOeQb551/Hj8lE4o0rwlp0MH03uyDx5Lu1zQb4y
+         0TS0dbZ2PZksdHANEvOGeF9gn11u1xtSPheSdjc8AN/AeoN35395YgOH8hVkwxKt4ORz
+         Cg9lTl3XIq6ickA8FtSd5tFcULm99UlfPY5s7v+JvsBRq8oD59zuSzaKTFyjB2n5Ce71
+         zwNdSQx8NR2hsD4koX5xfFwXtdDGQu6leSYIoUaJQ29nnvuab3fr5rmgkQ2EKSffDYyW
+         dJA5woBPyYcUolzmzzgaIwmnPSnDbp2dYDhKuiz+mPtyhor0v9v23P25xgmLizMf2B/I
+         GqMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797356553; x=1797961353;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2rFdJAyThN+HaMmRclPNrQcA8peImyBLmH5waNnSHjE=;
-        b=rrBeEJMP+RrUAs0ViqZKSWYu5ULGd4eAZ+kAylwGUllQBk4vP34Z52UpS4IZkqlbZL
-         67m/POklMVc2z/Y4VtSa84FdIecoEBkImJyhoxEhdgEVOReuxLWczpsjCV8SM64L1yg+
-         rKW7Rk/dFLs/zyAZEPw97gkpIKL1DHc1JN3dWKZ4PzNvsRfCcoYtx6P9zoFhtYhLbO+P
-         3fxVDiyrv2nIcALc/OMWzJKhkodSJ2iLWtoGu/Ail6ldOXovuH3BJaGWajTketcqF5+A
-         1CPyE9PgmTJwTcd2jwdrcctsOnD8c4aXDkAYSqHHBjEQf/qjV1UUGe0cD8WMVFW+KO9Z
-         1hAg==
-X-Gm-Message-State: AB4q+uEIpq9dVP5KVMcQlVjLu9gg3p+MidMV/spiASvnXcOAxyA3ggKr
-	xZR2yS/yXrwav1VeqTEnyB4c9uS2EFsbUfKapfltcmNbWXQXzaixCbqiia2QiP0jR9lmsf3HqeK
-	/pC6vcmwsMw==
-X-Gm-Gg: AZFdTZeYrFY4TzIlBpGm5Kf59qtv+LknKAj2cG0ubgGW7MgDB6akEUYOWYm0oENvGbL
-	Trm+lsFYtFI+VGA22FqmX4oDx/oiozozBx2lgwD+9c7aS8sJttdpl+LfibmL/Fad6wvyn0KdBhI
-	8OrQNm3XfJ3B2SVa4J5BSD5Aqtzr53bNWzblQ2Ne8BUqkxojSAH5OgdrsUJl9nwegrJnlhxqDN1
-	QiOxMBW0J5NFAmJVYND95WasDwrFw+quoIEhYPXYseZYJ/NsvNefHpV7WKsSs6vsu5MyD+jRFj8
-	WKZZNTbPJbu7dn+lU4osni65kOMEUSskv+47jjKkvgrVSp5McBcD7u0wre47/DX95jc807iIny2
-	RmyTEg1PrFmcJYJ6MKegmgNTQxUnc8f7OmOCx8HI1uUyYXQC2/V/80ioAds8kkFQsbEBSkJGjS2
-	Eacr11LxfJ49J8vO2HMldLeLQqA9iqkSMadMMkDgzV6o9usGi4nuXiMUre9aH4ooJe4E6PPpi8s
-	M7uc8+qvB7gaMvnwQuK+ahjdY/wdR12rAFz3xCqElTzgucCEtFSMlW+LujNdepf1Pu2APuyl0FK
-	l9H/4rrCwnnD07nd6OL2KsIJa/cvoQtKxj83SbM1GkJnLUTMME5lyy4=
-X-Received: by 2002:a05:6000:4308:b0:4ab:f5b0:a7f9 with SMTP id ffacd0b85a97d-4e921964553mr5895424f8f.4.1797356553507;
-        Tue, 15 Dec 2026 09:42:33 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f295914sm4659947f8f.53.2026.12.15.09.42.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 09:42:33 -0800 (PST)
-Message-ID: <35708262e48ff4d4812986af169bf209b1e0e798.camel@linaro.org>
-Subject: Re: [PATCH v4 7/7] thermal/drivers/samsung: acpm-tmu: honour low if
- unpolled
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Date: Tue, 15 Dec 2026 17:43:09 +0000
-In-Reply-To: <sashiko-outbox-270643@kernel.org>
-References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
-	 <20261215-b4-acpm-tmu-irq-storm-v4-7-46402d9fa4d8@linaro.org>
-	 <sashiko-outbox-270643@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+        d=1e100.net; s=20260707; t=1797356638; x=1797961438;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OYXiCRutA0+v27e2++8coK5TS1M561gT0bbJJ1ntQHE=;
+        b=qUJ5GX+13T6ifylt6icBOImdp3fzXqa9W8F/LNAfjzlu5fpdExikuekrw219hpZKdb
+         n7Xd0GfFuSgnAdDddnOETA/hWXBgCe2m0HREnx7jL2u1ja84f37Va8ry+cuTWREcAniI
+         IPYdRgfSI6+SVzPqIrAWWf6ToeJgDYgvZQect5i423Xncx6GFEH33u/8XMo9ryXkgmPI
+         p8wBvg0VZ4O8ugGewhEmDeu72OYnooMBcNkcQMQk6b9HZL8uxhxvxi9WS0kpO911LSi2
+         YMhO9zFPrS1Eu50bTOVQRV/F9+nO8uZwZIvGX2YY3apySIFwe1lBdrLvB4lc0c7GD2U9
+         0QVw==
+X-Gm-Message-State: AB4q+uF03OSSGE5d6nS+SlMqHFrHJJbByULH6FOAv/45zNpe1mvv7b6M
+	oESX8ApM0nA9hp342rtobtpvyTsNiGIQ6W30uGWcSyPmGg+dEcYFgYoLaeCqL52qu3U=
+X-Gm-Gg: AZFdTZfMV+3IwaYRgb5ntDr8kSbU70pIxIdtp6b/SQtuLIQsK5hGQyizY6irGzckTeo
+	0MoiB3eADtRBFPU8TPH+GbuTLa1UY5kV1kksCp2iKihN0OnMloRxqfLHiEhbArjkHtlGadm9WJD
+	Cu9f29b6If5kLxPaO4tYjlgLl5NvMiHktbO4oprE3Rf3Q+HBMwuNG6eMTJsXqkB0Z+UMbrovvlO
+	/tmxXniSUqHwypqLTxW32XeKXm8/hDTn+Cy/VpccR/BxFSO198pFKOs6d26k76obNc2w6SxqZIW
+	jcaJwRzOEpNdNjNx3WnHvQIAVZozuy+PBlotQv+EcTVpICz9e8V3W58REJJ74BzNLVN99EqFgiJ
+	fPAeND/c/06xJ8QC4K299/2xB3heZXAM1cdUsi/0uzU7RHiUz85BHrxcwmeIQKIjuWwGCMBsMta
+	mtYzmGU3humpFqNMCCXa+DKPUFEBp19N9JpHGakCOUVWYQuIc7M7DJctMX/3b+oyrYfXcFIzrs5
+	I4U1KNMDqbfL/hb+8JwofOS7tDeUuSx61FyNZUbUKrS6lwRmj7zJ75rmKivnw/0bKICkkJv51Ia
+	OF5TvMaxFRWh+mibTGju+oRBY+ogDoCJ3GWVxhcR1S2yiUlGKrcdIffj6jnhYPnA7dXT1SWvqyP
+	pXR/l4z7Qv8Qt
+X-Received: by 2002:a05:600c:b8d:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bc368171bdmr211904275e9.1.1797356637567;
+        Tue, 15 Dec 2026 09:43:57 -0800 (PST)
+Received: from [192.168.1.107] (122.37.152.10.bcube.co.uk. [152.37.122.10])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9286ea0fsm2263295e9.1.2026.12.15.09.43.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 09:43:56 -0800 (PST)
+Message-ID: <c7d021f7-e450-4fcf-b313-8c639cb17639@gmail.com>
+Date: Tue, 15 Dec 2026 17:43:54 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -102,84 +90,134 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-
-On Tue, 2026-12-15 at 13:09 +0000, sashiko-bot@kernel.org wrote:
->=20
-> > @@ -522,23 +525,28 @@ static int acpm_tmu_program_thresholds(struct the=
-rmal_zone_device *tz,
->=20
-> [Severity: Medium]
-> Can arming FALL[0] on unpolled multi-probe zones cause a continuous
-> spurious IRQ stream that prevents runtime suspend?
->=20
-> On GS101, each CPU sensor group shares one INTEN mask across multiple
-> probes while reporting the hottest one.=C2=A0 When an unpolled zone stays
-> above low (e.g., user-space thresholds below the 70 C switch-on trip),
-> cooler probes keep firing FALL[0] at 12-16 IRQs/s.
->=20
-> Each dropped IRQ wakes acpm_tmu_thread_fn(), runs two busy-polling ACPM
-> IPCs (ops->clear_tz_irq() and ops->read_temp(), both spinning via
-> udelay(20) in acpm_dequeue_by_polling()), and resets the 100 ms
-> autosuspend timer set in acpm_tmu_probe().
->=20
-> At a 62.5-83.3 ms inter-IRQ period, the 100 ms timer never expires, so
-> acpm_tmu_runtime_suspend() never disables priv->clk while the zone stays
-> above low, causing sustained idle power drain.
->=20
-> Extending acpm_tmu_handle_irq() with sensor->hw.fall_low > -INT_MAX also
-> adds the extra busy-polling ops->read_temp() IPC to firmware-forced
-> BIT(8) interrupts on unpolled zones when high =3D=3D INT_MAX.
-
-Yes.
-
-This only occurs on unpolled multi-probe zones with a lower bound active
-(such as a user-space threshold below switch-on).
-
-I'll add a back-off (something like park FALL[0] after a dropped IRQ and
-poll via delayed work at 250=E2=80=93500 ms until temp <=3D fall_low). I ha=
-d dismissed
-that before due to then delaying low detection by this back-off window.
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 3/4] libbpf: Check enum bpf_features when a
+ feature probe fails with -EPERM
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <20261215-token_narrow-v1-0-be792d64622b@meta.com>
+ <20261215-token_narrow-v1-3-be792d64622b@meta.com>
+ <sashiko-outbox-271124@kernel.org>
+Content-Language: en-US
+From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
+In-Reply-To: <sashiko-outbox-271124@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
 
->=20
+
+On 12/15/26 4:54 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] libbpf: probe_kern_percpu_data() warns on EPERM and re-probes
+>   PERCPU_ARRAY
+> - [Low] libbpf: concurrent feat_in_kern_enum() calls can clobber cached
+>   features
+> --
+> 
+> commit 9e61d6a92ba62afaf0d0a8df1c56c1a3a4e2c0d8
+> Author: Mykyta Yatsenko <yatsenko@meta.com>
+> 
+> libbpf: Check enum bpf_features when a feature probe fails with -EPERM
+> 
+> This patch falls back to checking enum bpf_features in vmlinux BTF when
+> post-token feature probes fail with -EPERM under a BPF token, caching the
+> BTF lookup results in a process-wide array.
+> 
+>> diff --git a/tools/lib/bpf/features.c b/tools/lib/bpf/features.c
+>> index 639c2c2ef79da..a0a36dd3847e1 100644
+>> --- a/tools/lib/bpf/features.c
+>> +++ b/tools/lib/bpf/features.c
+> 
 > [ ... ]
->=20
-> > @@ -673,18 +681,21 @@ static bool acpm_tmu_handle_irq(struct acpm_tmu_s=
-ensor *sensor, bool *notify)
-> > =C2=A0	}
-> > =C2=A0
-> > =C2=A0	/*
-> > -	 * Ignore BIT(8) (forced enabled by firmware for slot 7) and parked
-> > -	 * FALL[0]. clear_tz_irq() clears every pending bit of the group,
-> > -	 * including any crossing latched after the regmap_field_read() loop,
-> > -	 * so on an unpolled zone check the temperature to catch a cleared
-> > -	 * RISE[0].
-> > +	 * BIT(8) (forced enabled by firmware for slot 7) and FALL[0] land
-> > +	 * here. Every probe raises FALL[0] on its own, also while the zone i=
-s
-> > +	 * still above low; and clear_tz_irq() clears every pending bit of th=
-e
-> > +	 * group, including crossings latched after the regmap_field_read()
-> > +	 * loop. On an unpolled zone, read the temperature to filter FALL[0]
-> > +	 * and catch any cleared crossing.
-> > =C2=A0	 */
-> > =C2=A0	if (sensor->enabled && sensor->hw.unpolled &&
-> > -	=C2=A0=C2=A0=C2=A0 sensor->hw.rise_high < INT_MAX) {
-> > +	=C2=A0=C2=A0=C2=A0 (sensor->hw.rise_high < INT_MAX ||
-> > +	=C2=A0=C2=A0=C2=A0=C2=A0 sensor->hw.fall_low > -INT_MAX)) {
-> > =C2=A0		ret =3D ops->read_temp(priv->handle, priv->mbox_chan_id,
-> > =C2=A0				=C2=A0=C2=A0=C2=A0=C2=A0 sensor->group->id, &temp);
-> > =C2=A0		*notify =3D ret ||
-> > -			=C2=A0 temp * MILLIDEGREE_PER_DEGREE >=3D sensor->hw.rise_high;
-> > +			=C2=A0 temp * MILLIDEGREE_PER_DEGREE >=3D sensor->hw.rise_high ||
-> > +			=C2=A0 temp * MILLIDEGREE_PER_DEGREE <=3D sensor->hw.fall_low;
-> > =C2=A0	}
-> > =C2=A0
-> > =C2=A0	return true;
->=20
+> 
+>> @@ -829,15 +842,71 @@ static struct kern_feature_desc {
+>>  	},
+>>  	[FEAT_PERCPU_DATA] = {
+>>  		"kernel supports percpu data", probe_kern_percpu_data,
+>> +		.kern_enum = "BPF_FEAT_PERCPU_DATA", .map_type = BPF_MAP_TYPE_PERCPU_ARRAY,
+>>  	},
+> 
 > [Severity: Low]
-> Should the RISE[0] check right above this hunk gate on
-> sensor->hw.rise_high < INT_MAX instead of sensor->hw.inten?
+> Does probe_kern_percpu_data() still warn on -EPERM and cause
+> feat_probe_token() to re-probe BPF_MAP_TYPE_PERCPU_ARRAY?
+> 
+> Unlike probe_kern_fd_array_cnt() and probe_ldimm64_full_range_off(),
+> probe_kern_percpu_data() does not guard pr_warn() against -EPERM when map
+> creation fails:
+> 
+> tools/lib/bpf/features.c:probe_kern_percpu_data() {
+> 	...
+> 	if (map < 0) {
+> 		pr_warn("Error in %s(): %s. Couldn't create simple percpu_array map.\n",
+> 			__func__, errstr(map));
+> 		return map;
+> 	}
+> 	...
+> }
+> 
+> Because it returns -EPERM for both map creation and bpf_prog_load(),
+> feat_probe_token() cannot tell which one the token denied.  When
+> PERCPU_ARRAY is denied, it still loads vmlinux BTF and calls
+> probe_token_map(), repeating the syscall and causing extra warnings.
+> 
+> Conversely, when PERCPU_ARRAY is allowed and only SOCKET_FILTER is
+> denied, probe_token_map() creates and closes a second PERCPU_ARRAY map
+> even though probe_kern_percpu_data() already verified it.
+> 
+> [ ... ]
+> 
+>> +/* Check if the kernel lists a feature in enum bpf_features of its BTF */
+>> +static bool feat_in_kern_enum(enum kern_feature_id feat_id)
+>> +{
+>> +	static enum kern_feature_result res[__FEAT_CNT];
+>> +	const struct btf_type *t;
+>> +	struct btf *btf;
+>> +	bool found;
+>> +	int i;
+>> +
+>> +	if (READ_ONCE(res[feat_id]) != FEAT_UNKNOWN)
+>> +		return READ_ONCE(res[feat_id]) == FEAT_SUPPORTED;
+>> +
+>> +	btf = btf__load_vmlinux_btf();
+>> +	t = btf_find_feat_enum(btf);
+>> +	for (i = 0; i < __FEAT_CNT; i++) {
+>> +		found = btf_enum_has(btf, t, feature_probes[i].kern_enum);
+>> +		WRITE_ONCE(res[i], found ? FEAT_SUPPORTED : FEAT_MISSING);
+>> +	}
+>> +	btf__free(btf);
+>> +	return READ_ONCE(res[feat_id]) == FEAT_SUPPORTED;
+>> +}
+> 
+> [Severity: Low]
+> Can concurrent callers of feat_in_kern_enum() clobber the cached results
+> in res[]?
+> 
+> Each bpf_object has its own obj->feat_cache without a global lock, so two
+> threads loading separate objects with BPF tokens can enter
+> feat_in_kern_enum() together before res[] is populated:
+> 
+> Thread 1                            Thread 2
+> feat_in_kern_enum()                 feat_in_kern_enum()
+>   READ_ONCE(res[id]) == FEAT_UNKNOWN
+>                                       READ_ONCE(res[id]) == FEAT_UNKNOWN
+>   btf = btf__load_vmlinux_btf()
+>   WRITE_ONCE(res[i], FEAT_SUPPORTED)
+>                                       btf = btf__load_vmlinux_btf() -> NULL
+>                                       WRITE_ONCE(res[i], FEAT_MISSING)
+>                                         <-- clobbers cached results
+>   READ_ONCE(res[id]) -> FEAT_MISSING
+> 
+> Because feat_in_kern_enum() does not bail out when btf__load_vmlinux_btf()
+> fails (for example on transient ENOMEM or EMFILE), Thread 2 unconditionally
+> overwrites every entry with FEAT_MISSING, permanently breaking later
+> feature checks in the process.
+> 
+> Concurrent first-time callers can also load vmlinux BTF more than once and
+> create a data race on res[] with non-atomic READ_ONCE()/WRITE_ONCE()
+> accesses.  Serializing the one-time initialization and avoiding caching on
+> a NULL BTF load would prevent both issues.
 
-Makes sense, fixed in v5.
+Going to fix these in v2 as well.
+
+> 
 
