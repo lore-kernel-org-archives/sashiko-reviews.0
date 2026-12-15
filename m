@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797299604;
-	b=MMdo9sc2sjnwqoZPGrGcXW2Hbntkm7+LZ/Bpa3bpzpLFnwQlkz0cf0ZmUxqMxkbhe6vj
-	 GjbH6V9Fx+vxAaUUp/hmy246GTRnZyftSgcvjxoI0qPydMrFqaP12lMmJXPsccxDx6gkH
-	 V+vdMGQBbKeesJcxOUlRVrS1mV0gYOfa53VWDWNZvQZOYYEGbespVVDs+BL10tYPIcAb9
-	 Um3ln8PYxAyKB0cyhXyaXClxwO6NIaN51sDJu7AgPdJTcOKORq8cqY0Hy/Za51sQPE+5u
-	 j/SVC8wlN1RZZ6YtEYQI1OlJfzByxXysvFKm/zyNuw5MOybk8nU9yH93GXcFMHgAgsA==
+	t=1797300622;
+	b=0UVWnmnsbr19FlAV6foorhsPVizouqm4ZJ1Z/FTWQyrwEM5EqRaIafPuNTtK6Tf3Fq7v
+	 qs9P9I0sZA6vfvpy2dXJ0px62+BeK49bjkqKG933Ssjn7JDvVh6m5fWgVT0yg5EV2zCMu
+	 ArHwqZ173n6kDI1jlmXTekwFUMYc1uRS81UFrepgYNfleL8vYz2m60We6lSBYHm5x+9IH
+	 9VBENQ8RbVbLPWZYlNGmsLIoyDM7+j3Ox1fXWRM2Xo5E+IzDRmh0BADrJw8MUxl+IbLsh
+	 ddzhQ3nMQOkWKnISgBrt29m17aXS7Jy5sQtPXNQVGiTei7+BOozUBSGk3Ffo2DFZgkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797299604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797300622;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=R7Xzok8GcAt74xllcDq73k1CdP2YJ5HFpNmX1ih1z44=;
-	b=Wnwatcmw4Vf0x4tYR68KYl1DraxFtBIJ6Cx9tKxbYLg1L1ZA7I6ywqA7Yj67p35GPGkr
-	 PvbsR++GEIUzSzfJG/axbXMcxeKI517ROBPUnZFuivSgYsvhTHN3aXYLvzlo4adwDIoNu
-	 4wqGoSm9oQbc7vXKNKQ5RL0Dc5zhJRNcOEW3swVn5190jvPdX3TtImc3lEabFxRkXUZho
-	 U6mak/vXy4wBjOS5u0/w+bTg2kdnKLmiZ7TPjpv1mRJ2KE/3i+rrrTc9zuJF09PbFIwKc
-	 fNuOIX4XdPMreATgAD4G/BVebvAl1bWlhPvykT9w7YQaYeeNdk6iDQHtfZuvHBfGKaA==
+	bh=hE7tTbFSlQ98r2jI5050TEI/OXMC8WLLz3cMBM6Y3o4=;
+	b=ZVulDKaiIxjq7Is1LVQ/fS+pzVnP5hqjM66lDisfAdl3gAOFPorTsNbIEdjVVAEV7jVk
+	 SiTN7Bifaz/IPy2oiGc+RE6HatuJpneBk484APeit18+y2Y/kyCwpnIN/32IDk5HZnVMM
+	 efUW4NblhZeWI7+2vyB57t9aJAF3WU9gKo83r76GvZaYcSeFZ/EnGIzJm4j8RYfhGsjsb
+	 jVWGMtHTwdRiDIqfWMH3Ah/+xVczR54Cy6kqX4So1ONNSKl1m72y/z2VP76yzVCTguAcQ
+	 Kq3tqD2hfXIMRKFSo1M8TiII4hW7k87DxuXNNE57yiiWqefvmDZuz0PWEHRg2mXhLDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DPjkb/1l";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KRrT03/v";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C159606A31D;
-	Tue, 15 Dec 2026 01:53:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D5C606A31D;
+	Tue, 15 Dec 2026 02:10:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPjkb/1l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF5C91F00936;
-	Tue, 15 Dec 2026 01:53:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRrT03/v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D7E31F00936;
+	Tue, 15 Dec 2026 02:10:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797299603;
-	bh=R7Xzok8GcAt74xllcDq73k1CdP2YJ5HFpNmX1ih1z44=;
+	s=k20260515; t=1797300621;
+	bh=hE7tTbFSlQ98r2jI5050TEI/OXMC8WLLz3cMBM6Y3o4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DPjkb/1lwYe0VFdNJFaiqWqfjMurY71H7jQBaCFMQ7ItwoIrcR5IYLOpvfCFE3iem
-	 g8y3NL7DbGwWXakD1QyQdnDjmZrovqJ26pLP2gzEcTTGd5E21CAFuClsaQNiDNAV5a
-	 pNXD60En0GDNbO1oKWzwpWMvoUcn5wT3yLsen9A5YCP94Foaa2szwugL4IcQcWV8Ns
-	 g0dRll/JOkf1lj7klSdMqN2CEp86/gBVAYYxojv1TajNi8qwDXnJiPQhV++eXIwmox
-	 8Qi+42KBapYW4et3bwIcAMueD2AWn78hYoP8BOHlOPCk0sUsRPb4AhztiTrUsjR+gX
-	 +KaRng+KbUWZg==
-Date: Mon, 14 Dec 2026 17:53:22 -0800
+	b=KRrT03/v7JL7ZAjvuOAdYXMUWUwiGrxGJFt7d/OP4cehtXQrr/ccai33Hhubc1CF7
+	 2OyqhYY25QZHeGbLOGJxwMERc2TE7ElRerAKUUfN2f/+CpZaNvn2r3QZTPeTuIH50e
+	 U97ZOQrcNdwcXLqfQCDVXJFk0OMiH3S6L42ohLJ9DYadTA49UIUoguFC3GnSOXBq9X
+	 Y8zevpXwAna07nc07HnMcIVi+pfcFCX3K99wr6iNsR0W/qGZaoB/tn8BbCl3gc8Fti
+	 DyiIQ4X2nQklJz4qJKZumon/Yq14wx8Yai507WhTatCwXZLpRehbK7/fAjrX7E0oy1
+	 TBxfu+xXRLQSQ==
+Date: Mon, 14 Dec 2026 18:10:20 -0800
 From: Drew Fustini <fustini@kernel.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v14 2/5] riscv_cbqri: resctrl: Add cache allocation via
- capacity block mask
-Message-ID: <ayCdkkm0RmmFj72I@thelio>
+Subject: Re: [PATCH v14 5/5] riscv_cbqri: Add CBQRI capacity allocation
+ platform driver
+Message-ID: <ayChjN8glrlwHnOi@thelio>
 References: <20261211-dfustini-atl-sc-cbqri-dt-v14-0-bd3fd85c9eff@kernel.org>
- <20261211-dfustini-atl-sc-cbqri-dt-v14-2-bd3fd85c9eff@kernel.org>
- <sashiko-outbox-264939@kernel.org>
+ <20261211-dfustini-atl-sc-cbqri-dt-v14-5-bd3fd85c9eff@kernel.org>
+ <sashiko-outbox-264936@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -60,89 +60,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-264939@kernel.org>
+In-Reply-To: <sashiko-outbox-264936@kernel.org>
 
-On Sat, Dec 12, 2026 at 03:34:32AM +0000, sashiko-bot@kernel.org wrote:
+On Sat, Dec 12, 2026 at 03:28:17AM +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Medium] riscv_cbqri: missing smp_mb() between rq->curr store and
->   __switch_to_srmcfg()
-> - [Medium] riscv_cbqri: resctrl_arch_set_cdp_enabled() returns -ENODEV
->   not -EINVAL
-> --
-> 
-> commit 7a17f0fc6c4716d2989be472c281b621a814493b
-> Author: Drew Fustini (Tenstorrent) <fustini@kernel.org>
-> 
-> riscv_cbqri: resctrl: Add cache allocation via capacity block mask
-> 
-> This commit wires RISC-V CBQRI capacity controllers into the resctrl
-> filesystem for L2 and L3 cache capacity allocation, including CPU hotplug
-> domain management and task/CPU RCID/MCID tracking.
-> 
-> > diff --git a/arch/riscv/include/asm/qos.h b/arch/riscv/include/asm/qos.h
-> > index cf19e8438bb93..33ee49625a6ab 100644
-> > --- a/arch/riscv/include/asm/qos.h
-> > +++ b/arch/riscv/include/asm/qos.h
-> > @@ -24,7 +24,7 @@ static inline void __switch_to_srmcfg(struct task_struct *next)
-> >  	u32 thread_srmcfg, default_srmcfg;
-> >  
-> >  	thread_srmcfg = READ_ONCE(next->thread.srmcfg);
-> > -	default_srmcfg = __this_cpu_read(cpu_srmcfg_default);
-> > +	default_srmcfg = READ_ONCE(*this_cpu_ptr(&cpu_srmcfg_default));
-> >  
-> >  	/*
-> >  	 * RCID and MCID inherit from cpu_srmcfg_default independently.
+> - [Medium] riscv_cbqri: cbqri_capacity_of_cache() skips offline clusters
+>   at boot
+> - [Medium] riscv_cbqri: devm_ioremap_resource() violates permanent
+>   mapping lifetime
+[..]
+> > +	if (!found)
+> > +		return dev_err_probe(dev, -ENODEV,
+> > +				     "no online hart reports an L%u cache with a cache id for this node\n",
+> > +				     *cache_level);
+> > +
+> > +	return 0;
+> > +}
 > 
 > [Severity: Medium]
-> Is an smp_mb() missing between updating rq->curr and reading
-> next->thread.srmcfg here?
+> Can cbqri_capacity_of_cache() miss capacity controllers for clusters whose
+> harts are offline at boot?
 > 
-> In fs/resctrl/rdtgroup.c, __rdtgroup_move_task() and rdt_move_group_tasks()
-> update the task via resctrl_arch_set_closid_rmid(), execute smp_mb(), and
-> then check task_curr(tsk) to decide whether to send an IPI.  That Dekker
-> protocol pairs with a full barrier between RCU_INIT_POINTER(rq->curr, next)
-> in __schedule() and __switch_to_srmcfg() during switch_to().
+> When booting with maxcpus=1 on a multi-cluster or per-hart L2 system,
+> offline harts have no populated cacheinfo during device_initcall, so
+> cbqri_capacity_probe() fails permanently with -ENODEV for their caches.
 > 
-> On RISC-V, switch_mm() is skipped when switching between threads sharing an
-> mm or to kernel threads, and membarrier_arch_switch_mm() is conditional.
-> Under RVWMO, the load of next->thread.srmcfg can therefore be reordered
-> ahead of the store to rq->curr:
+> cbqri_resctrl_pick_caches() snapshots cbqri_controllers once at
+> late_initcall.  When those harts are later brought online via CPU
+> hotplug, cbqri_attach_cpu_to_all_ctrls() finds no controller for their
+> cache ID and leaves them permanently outside resctrl control.
 > 
-> CPU0 (resctrl move)               CPU1 (__schedule)
-> resctrl_arch_set_closid_rmid()
->   WRITE_ONCE(tsk->thread.srmcfg)
-> smp_mb()
->                                   READ_ONCE(next->thread.srmcfg)  <-- stale
->                                   RCU_INIT_POINTER(rq->curr, next)
-> task_curr(tsk) -> false
->   (no IPI sent)
->                                   csr_write(CSR_SRMCFG, stale)
-> 
-> The task then runs with the wrong RCID until its next context switch; during
-> rdtgroup_rmdir_ctrl(), closid_free() can immediately reuse that RCID for
-> another group while it is still active in hardware.  Adding smp_mb() before
-> reading next->thread.srmcfg on the switch_to() path would establish the
-> required pairing.
+> Since cache_of_set_id() in drivers/base/cacheinfo.c derives DT cache IDs
+> purely from static DT CPU and cache nodes, sharing an OF cache-ID lookup
+> helper would allow cbqri_capacity_of_cache() to resolve cache_id
+> regardless of which harts are online at probe time.
 
-The read of next->thread.srmcfg is already in mainline from the merged
-Ssqosid code. This patch only changes the read of the per-cpu default
-next to it. The window is narrow and srmcfg is only stale until the next
-context switch. I don't think that justifies a full barrier on all harts
-when Ssqosid is enabled. This issue is not likely to be serious on real
-systems.
+This is a known limit of the initial support.
 
+> > +static struct platform_driver cbqri_capacity_driver = {
+> > +	.probe	= cbqri_capacity_probe,
+> > +	.driver = {
+> > +		.name		= "cbqri-capacity",
+> > +		.of_match_table	= cbqri_capacity_of_match,
+> > +		.probe_type	= PROBE_FORCE_SYNCHRONOUS,
+> > +		/*
+> > +		 * The controller is registered permanently into the
+> > +		 * CBQRI core for the life of the system. Block unbind
+> > +		 * so userspace cannot leave a dangling controller.
+> > +		 */
+> > +		.suppress_bind_attrs = true,
+> > +	},
+> > +};
+> 
 > [Severity: Medium]
-> Should resctrl_arch_set_cdp_enabled() return -EINVAL instead of -ENODEV when
-> CDP is not supported?
+> Does devm_ioremap_resource() leave a dangling ctrl->base pointer if this
+> platform device is ever unbound or removed?
 > 
-> rdt_get_tree() -> rdt_enable_ctx() propagates this return value directly to
-> userspace mount(2) when mounting resctrl with -o cdp or -o cdpl2.  Returning
-> -ENODEV causes mount(8) to report that the resctrl filesystem type is not
-> configured in the kernel rather than rejecting an invalid mount option,
-> unlike x86's resctrl_arch_set_cdp_enabled() which returns -EINVAL.
+> riscv_cbqri_register_cc() keeps info.base permanently with no
+> unregistration path, and include/linux/riscv_cbqri.h requires the caller
+> to keep base mapped for the life of the system.
+> 
+> Setting suppress_bind_attrs only hides sysfs bind/unbind on this driver.
+> Unbinding a managed fw_devlink supplier (such as an interrupt controller
+> or clock on a vendor cache node) still triggers
+> device_links_unbind_consumers() -> devres_release_all(), unmapping base.
+> 
+> Because ctrl->base remains live in cbqri_controllers, any subsequent
+> resctrl MMIO access, such as reading /sys/fs/resctrl/schemata, will fault
+> on the unmapped pointer.
+> 
+> Using non-devm request_mem_region() and ioremap() and releasing them only
+> on probe error paths before riscv_cbqri_register_cc() succeeds would
+> satisfy the permanent lifetime contract.
 
-The mount fails in both cases and only the errno differs. I can change
-it to -EINVAL if I end up respinning the series.
+Not a problem. The driver is built-in and sets suppress_bind_attrs.
 
 Drew
