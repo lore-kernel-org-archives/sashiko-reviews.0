@@ -1,82 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344496;
-	b=O9bVBboEFZYf4OszY3tcbz5anlYvB8AqxAhkHrNGZljr3F6cd6QHRvDlPbRe6t3dJ1ZO
-	 JXA0p6QYhGaqlAxA6CHcROcTaRMY8hwda/OiPr4AqBPmQhmLqOxv7zZ1AEXlKAEytRiVC
-	 GkOWD7Ih4ACpe9ZpIBEJU2EO2I6T0CswzNdr+pc54RtDbjtce4nMzupQdZaRGyhUnB/+M
-	 1GBfNOTo1KhMY1vY66TSmgDzYBEfNL/DZf6RyeiRFhXr7NfvRWqPwVUnPNZsH6uY8O1kK
-	 vsyeLG9k3hF/GlInD5NqXJfMTLkZPI4BDO/OQeM7mUndSa7laCkCL4LD1yKDdSsHgUA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344496;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=+DVNpYza3ELpSnhGxT193yVXhzr54mTdOg5Bvf/mE5c=;
-	b=zaSetUdFXhkX/CvN79yFMwnHqMXL4vJmSGIgdunCdw3oj2+5J6y0l2g2eJuqK8jnbJUW
-	 vOv1nO4t9BhDmxetdK08tTNCA31afr2dTxl4jfcNoIZ2saUDLS7NE6CedtmajAbMQUB0I
-	 O2LlmdR+8NU8ZIINTtx0qW3vwLOLPi/NeR/PiIfpCf4mTnxBcL7zHq/R/I7znb1CFzGPP
-	 9qqhiygSwjmOB+ur/lJxE6dknx/5DBJvTGrMsT19hyVobCaafHCiDNMTvl1fEdDcnh5T2
-	 JLnPrBx2tzkyO+DHlYZH4/IfQn4jlBaPFiNAFu/0DYn5Fmo7nM/K6zvX2u3OgIgp6Cg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QllTrSEk;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797344838;
+	b=IojodZac8Gy8DOhfvJ+TjmT8MkKh1UNEhjgS6m0Z9Wfzmjiw9WxNexNK0csMZIxmUkAm
+	 B1wkknyarLuZEFnj2XD5n2j08l2ZpWT2ROxSODKm3PjSvccaqqSxO6H++PARtNCUxHGvY
+	 78HcdY2yRPFpTK1DLuYMqlDIJe969ZR7JXAweH7jKAUGO1CNGlD5Ts6PJk6hjfWlGRpgt
+	 hfzggC1RwWyWsmuW+5uON2W70xyKqlh6Etj4He6iNHahE4cOkKGRE9N2rQ0xLsh/A8a+Y
+	 DJ7dX+FT6z4xTyoh18dm/baq0m9HAdmulz9A+HExCNhxl5EQcGqdO8ffhbPKFo/7eUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344838;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=esRMkwJxKodaER636y5/GzUhxctBsrzdztBOaTYo6Qc=;
+	b=AQ8GZf4yXYhBU0iaO+XFY+3r6x5gml7a5RaOkx5v9BVybso5hmsKRf+NFomheYBiwm4t
+	 C5oGTzhu2U+Kv9fA6PVUNXbVAzwDJrqtWpBdz1RHJ8uwbkfVKqoZw1QLLXNB9PWjzkUJ1
+	 HbuvjFOWdwvGJlHmD2sMN725S8MXApNVJcReHc0vDcedJrRXwZQfxtcy0Rfk++8OmXDNm
+	 ux6pnuLQN+Xlv3MHPnGTT8dHD9WKYlINglzQxaKbejm0u1JPBDTiR0TqaCcDqqYwCOr4E
+	 6TTIgf1aBQ0Ic9nEBT1S6LNb9ttv9ekRQk8VWeW33v/pUAXgf0DmOJYpLiy1hh7EHRA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVlMImCR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA7C2606A327;
-	Tue, 15 Dec 2026 14:21:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA7C2606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FA5606A326
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 14:27:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32FA5606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QllTrSEk
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0PM4607554;
-	Tue, 15 Dec 2026 14:21:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=+DVNpY
-	za3ELpSnhGxT193yVXhzr54mTdOg5Bvf/mE5c=; b=QllTrSEkjFp87bC2MGIH7r
-	daf1d7OW4BhVpupHzflovOEKGlY3xLWdukH9jnABStUBbhEFwJ/rszwl/DGfpBFE
-	KXqJVjBtSi2Ux4vQT81nbEvEkmp3bcK8eGmg6TFNaoCdbaChzIZce3uu48IO+94g
-	E9QvXnQ5NCOkzhMnCIalmJVFpvj+gPCY6o8+FIi2GbIyHAq6uEuRneAP9ZETuNXA
-	uQX1TW6odWVwz1VWLVQLAc5f84h2Pps7zmO23SJOff04K4IXJWPhfyuiFlV9TVGf
-	ECFkfv6kY/15JZpc6S7Y/e+LojwdNvr2fqDnOAZ1IOalfDSY4iVbmHwWwKipYvqg
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbf630-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 14:21:34 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4Lrn1379055;
-	Tue, 15 Dec 2026 14:21:34 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtghj84-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 14:21:34 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFELWGN7799478
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 14:21:32 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B15A058056;
-	Tue, 15 Dec 2026 14:21:32 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 67D8B5805A;
-	Tue, 15 Dec 2026 14:21:31 +0000 (GMT)
-Received: from [9.61.55.191] (unknown [9.61.55.191])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 14:21:31 +0000 (GMT)
-Message-ID: <b694f7c1-091c-4cc4-971f-16d348e9c781@linux.ibm.com>
-Date: Tue, 15 Dec 2026 09:18:39 -0500
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVlMImCR
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b0dba37a7fso8259077b3.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 06:27:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797344837; cv=none;
+        d=google.com; s=arc-20260327;
+        b=reO+Q6M69L4i//qJ3H5uwktabqG+/qO486LBwIUu1srQ3Wi8VOd8eh8HUlikczRmzH
+         J5rWdibPcIN6NKrbhy8gSivNCm748rwjCKM+PVwzRDpu2a7OKUmf9pg477uZMNH+GDQZ
+         IZFe/BB/57ZiJH8DwpSbfwyWl7SpmKgmQKrGXa1c/Kn5KNGRtBbiFqSRx6nGbia1eegR
+         iiUkrvtvKnb3oHVKVQO35AqdDa19hBlJryE3KZUhrGBoqKKeSa/sHZnp9C/YPvKM/ANf
+         rOwWgFZ9WRBFJXp7ys+S2z72pHlV2/A0ns2SXMQV49slD2ZVmQGASfzeCLXhHOIsJ0IT
+         Ql6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=esRMkwJxKodaER636y5/GzUhxctBsrzdztBOaTYo6Qc=;
+        fh=Ly3aJG2LNnBX2DZ3HKkzH3naRE9hlWkB0INiQusanZ8=;
+        b=jOzca8Iw8Zubb1yvEQjOkHCb1eB5PYngvfwxczh1eAqSZTw7sh5lLI9M/iB1BMf+IW
+         7H1DorGlduXpoAI6JNeW/dDwngcjFr0a+3R6vsLrdaFX+ixZpPBlb6rcq7Ak2ZVrMLs2
+         GwxvwuMmpgk5ejUZlQ77sIFKwKXQMDyYU+Bs77z9IRFO319fz8v1JviZbpLtJUXdPuBD
+         bgQsrNQVnlni6JsfuUthwH9hae0tS8+gtW6xoSaJEN+a6bo4Q3VWfKaZ20rmzUylMJb0
+         JE0d1K9nBjZ2qGbuUSK2+ZjTvnGCF5cnycv1ec6YLNn/AAuTkZoifP17XGsZJWBoN5hV
+         xS7g==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797344837; x=1797949637; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=esRMkwJxKodaER636y5/GzUhxctBsrzdztBOaTYo6Qc=;
+        b=IVlMImCRK6H8p2SOCY7eZxvWDfWMQigT3CrpZLpiodpbh7O1t814dpKyULmTdZ9Hcp
+         +SP/+Adq/YbJ2B4TJOIXvtT7s9iEbVcAu9ERA8RzbE2nYHUrkwp5lvqfsIV+pKe/08AQ
+         eGbKvgk+e27x1knspe4ILapJR1fbvShAb5F+rlrKkbZZyiQbrXevR3pWE9RLRT6JxxsU
+         ETtWFyDXotiGaQCh2ptduR9ilowHdWLJ6vm7hztLiv2b4ejPX1Df4OcTL/YY1cD16QBD
+         MwoNhHWrWaCQwDYerc6I8v+q+ArMEYjEAg4EkO4mzzwn8pILNKdx5dP7DbVegajMRmHa
+         B+CA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797344837; x=1797949637;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=esRMkwJxKodaER636y5/GzUhxctBsrzdztBOaTYo6Qc=;
+        b=vYI2xkmykKndrG7Y4lIj98HVOoN2LTqnFmFoTvdYaIqpUi3ceHTDu73sx66vbX1DB8
+         7rBAWlEcqf0VP7xHNb240iwXXLOdvJN5EbGWcbYydZ/o5jU0Ey4RNgz8zru2CEQeh5h3
+         +PdYRa07tZTJRsca+chAmQkJZWH056PEM5meugKJzqPryqeul4XwtliStv0td3BrmmgE
+         rBNJWM3CsaaBRh68cA3P5vC/4wv0YCcZz3RwHmfW5LpQJnnyb6DCa8fjPq1x8wr4lXED
+         38INrAO/XDmRQmVzIdUHgAzocbuWoAr/yyUUHe+18/lSXtKbZoP4u/opmc5T66Ga5/ui
+         WRBg==
+X-Gm-Message-State: AB4q+uHQefo7a/bDLJetFDPJ5iHroSrZCTnA8jgLaRZqsTrQA5la9PGT
+	d3hJYV8ozhNGC+xFgdhjmzk1pxNYxqtKCexrfJezmEV29VGdNPOCWbV1LFIuXJsOvL5Y7kFBge/
+	xFLMLIMRL7Roza3AYYWJk5NXk7EwMQjODpCo=
+X-Gm-Gg: AZFdTZc3+ot7NiBFMAg6g6rOyfP0hf6v0DHYxFXFCwbgsk9VzRBABX1zzUY8R7Smiks
+	RDXxSB81y5DedPI6U/noQBel8c3FNavfbgHNqmNdl1uBHuA1bJaz2s7Sgm1D7A2CVKPdOVYlspa
+	Hf+YC6gDYw/IAxonUHYVe/zZKHgiLUYBiyNYh442z6zCQtPVlgOZRn+wum0HWBsvjVMXo65m5+i
+	P4UgSHL3UgCzGYij13bc76UGDnq88XuHIOyQlSdvEN7JtNApOKqZeJSvrjGr4JhrtHAJtfuPKjl
+	u5MYPEb+bEU4Nsr/U5SuSPPa3RpmtSxiRvDUDk/pQIe/MSlD9jIKFxVBptYLuMSmeCI9oUBVbpf
+	AE+7nqLdN6g9Gx4oTc03/qtFnrVGYDKAwEasJe4oGH24ad6w6pwaQnWEFF4ByVFuF2HUfa8AXEs
+	6h67wKb6CycKLh4Nl182rorFPCVewBhaGv4JKj
+X-Received: by 2002:a05:690e:4147:b0:67d:a0e0:1c8 with SMTP id
+ 956f58d0204a3-68093bf56b4mr818810d50.40.1797344837148; Tue, 15 Dec 2026
+ 06:27:17 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -86,150 +103,38 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: "Jason J. Herne" <jjherne@linux.ibm.com>
-Subject: Re: [PATCH v3 3/7] s390/vfio-ap: bound the wait for queue reset
- verification
-To: sashiko-reviews@lists.linux.dev, linux-s390@vger.kernel.org
-Cc: Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Matthew Rosato <mjrosato@linux.ibm.com>,
-        Anthony Krowiak <akrowiak@linux.ibm.com>,
-        Jared Rossi <jrossi@linux.ibm.com>
-References: <20261211183954.526982-1-jjherne@linux.ibm.com>
- <20261211183954.526982-4-jjherne@linux.ibm.com>
- <sashiko-outbox-264413@kernel.org>
-Content-Language: en-US
-In-Reply-To: <sashiko-outbox-264413@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-ORIG-GUID: GFBQTCdy3l-yTE0F0NC6dSZWlrRl2sP8
-X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b214cee cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=SZTgAjRbwaVq7k_z1ewA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NSBTYWx0ZWRfX8GLI9fi1tTKM
- i4q10yEK8ip32Dn9xQeCxvUBTi6pT+qWu95pFMZpQW+aPQdtexgJ5bst7VNWAX7yW9vOiISRDFI
- nKDxoIBAMfoDlzFGXT691NRYTZH9DBJ9W+cGbkn8LdxLa6wWP93eUFM0WIaORwsZ6g+et9dvAsm
- Fm1TG3gz8epH/HUXjMWFLiuA3bSe6P1cSpS5BhSQfPxR/9Jc2J/8VlWMobDe7dz52KECGo4bmBo
- YCIFNEP9kGPr4n/zWj9mtlcqQQ/8OnCOXYkNrUbkyE0YifNEhnnYXgLIoyrZ8KIKg582E0Vn0Rv
- qmwcCZqZOQlFZkwrC+eTr3E7CM8SLD1l6W+m/1UMjt8IXAoJ7fp7Grc189X1OXkR0gS67xA2+k2
- 1/6McpNFhlR3vfu+Dbv6+yfb0YJp1Kjp6e0ktT1eQJveUYZXkB2GvK10JvRW3VvHpbzdwJViXc/
- gf9ksroL2cOaKpBuKzA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NSBTYWx0ZWRfX9NUvGBdBigjy
- U0uOVgsekTipnkdrN6o+/qBhO+MZIUQsGV6d4ZecGUXClMWxHu9V790ymjGSSWUq82Vii7JjxJ+
- fz6RutFCtYji2D5IfPKqPrjjFa8hQWY=
-X-Proofpoint-GUID: GFBQTCdy3l-yTE0F0NC6dSZWlrRl2sP8
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150055
+References: <20261215-musb-sunxi-unbind-v3-0-b3c338e97f5f@gmail.com>
+ <20261215-musb-sunxi-unbind-v3-1-b3c338e97f5f@gmail.com> <sashiko-outbox-270100@kernel.org>
+In-Reply-To: <sashiko-outbox-270100@kernel.org>
+From: Rajan Yadav <rajanyadav0307@gmail.com>
+Date: Tue, 15 Dec 2026 08:27:05 -0600
+X-Gm-Features: Aa3M54qZTCVDnJvahOvvx_VRGhQgizU3bq4YFQ4txmdwAD8ZhfCCIMA0RGkvKeQ
+Message-ID: <CANxy8yTQMV1n8Qnx4Du-QnsHhxvQQKkeYMsFYvSdqCCoBcfNDQ@mail.gmail.com>
+Subject: Re: [PATCH v3 1/3] usb: musb: sunxi: Unregister the generic PHY after
+ dropping its reference
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-usb@vger.kernel.org, linux-sunxi@lists.linux.dev, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Content-Type: text/plain; charset="UTF-8"
 
+> Should the Fixes tag reference 744543c599c4 ("usb: musb: sunxi: Add support
+> for the Allwinner sunxi musb controller") instead?
 
+The unbind crash is a regression from 498dbd9aea20. From 6ed05c68cbca
+(v4.14) until 498dbd9aea20, sunxi_musb_exit() released the PHY
+reference, so unbinding the glue did not hit this use-after-free.
+498dbd9aea20 removed that, and a bisect lands on it.
 
-On 12/11/26 2:31 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] s390/vfio-ap: sie_page2 GISA freed while unreset queue may
->    still reference it
-> - [Medium] s390/vfio-ap: apq_reset_check() overwrites failed retried
->    ZAPQ with NORMAL
-> --
-> 
-> commit 38248c6e2c48304369e45fbc0e9dc274b6758226
-> Author: Jason J. Herne <jjherne@linux.ibm.com>
-> 
-> s390/vfio-ap: bound the wait for queue reset verification
-> 
-> This commit adds a 2-second timeout to apq_reset_check() so queue reset
-> verification does not spin indefinitely, leaving AQIC resources leaked and
-> recording a non-zero status on timeout.
-> 
->> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
->> index dfb3928d4dc2b..14c2d630d5930 100644
->> --- a/drivers/s390/crypto/vfio_ap_ops.c
->> +++ b/drivers/s390/crypto/vfio_ap_ops.c
-> 
-> [ ... ]
-> 
->> @@ -2002,6 +2003,30 @@ static void apq_reset_check(struct work_struct *reset_work)
->>   			vfio_ap_free_aqic_resources(q);
->>   			return;
->>   		}
->> +		if (ret == 0 &&
->> +		    q->reset_status.response_code != AP_RESPONSE_RESET_IN_PROGRESS &&
->> +		    q->reset_status.response_code != AP_RESPONSE_BUSY &&
->> +		    q->reset_status.response_code != AP_RESPONSE_STATE_CHANGE_IN_PROGRESS) {
->> +			/* Tapq rc is 0, and the last zapq was accepted. */
->> +			memcpy(&q->reset_status, &status, sizeof(status));
->> +			if (q->saved_isc != VFIO_AP_ISC_INVALID)
->> +				vfio_ap_free_aqic_resources(q);
->> +			return;
->> +		}
-> 
-> [Severity: Medium]
-> Can this overwrite a failed retried ap_zapq() status with AP_RESPONSE_NORMAL
-> and treat an unzeroized queue as reset?
-> 
-> The retried ap_zapq(q->apqn, 0) at the bottom of apq_reset_check() stores
-> its raw status in q->reset_status without validation.  If it fails with a
-> code outside the three excluded above (such as AP_RESPONSE_DECONFIGURED)
-> and the next ap_tapq() returns AP_RESPONSE_NORMAL, this branch matches.
-> 
-> Previously, breaking out preserved the non-zero ZAPQ error so the queue
-> stayed non-passable and callers returned -EIO.  Now the memcpy() overwrites
-> q->reset_status with AP_RESPONSE_NORMAL, frees AQIC resources, and leaves
-> the unzeroized queue passable to a guest.
-> 
-> Checking q->reset_status.response_code == AP_RESPONSE_NORMAL and validating
-> the retried ap_zapq() status would prevent this.
->
+You are right that the probe error path is older: it has had the wrong
+order since 744543c599c4. If there is a v4, I will add a second Fixes
+tag for it. The maintained stable trees have both commits, so they get
+the patch either way.
 
-Unlikely race, but yes, valid. zapq short-circuit logic will let me 
-clean up this messy if statement, and the logic from 
-vfio_ap_mdev_reset_queue() can be stuffed into a helper function used 
-both here and after the zapq in vfio_ap_mdev_reset_queue().
+> Can the usb_phy field now be removed from struct sunxi_glue?
 
-Fixed for v4.
+Yes, it is only used in probe now. I kept it so this stable fix stays
+small, like the mediatek fix 9e849380e3f8, which also kept its field.
+It can be removed in a later cleanup.
 
->> +		if (elapsed >= VFIOAP_RESET_TIMEOUT) {
->> +			/*
->> +			 * Reset timed out. The queue could still be active so
->> +			 * leak AQIC resources rather than risk wild DMA write.
->> +			 */
->> +			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: leaking NIB page to prevent host crash\n",
->> +					    AP_QID_CARD(q->apqn),
->> +					    AP_QID_QUEUE(q->apqn));
->> +			memcpy(&q->reset_status, &status, sizeof(status));
->> +			if (!q->reset_status.response_code)
->> +				/* Record BUSY status so queue is not passable. */
->> +				q->reset_status.response_code = AP_RESPONSE_BUSY;
->> +			return;
->> +		}
-> 
-> [Severity: High]
-> Does timing out here allow kvm->arch.sie_page2 to be freed while the
-> unreset AP queue still holds the physical address of its GISA?
-> 
-> In vfio_ap_irq_enable(), ap_aqic() programs both h_nib and aqic_gisa.gisa
-> (from &kvm->arch.sie_page2->gisa).  On timeout, vfio_ap_mdev_unset_kvm()
-> ignores the -EIO from vfio_ap_mdev_reset_queues(), clears matrix_mdev->kvm,
-> and lets kvm_arch_destroy_vm() unconditionally kfree(kvm->arch.sie_page2).
-> 
-> A later interrupt from the active queue can DMA into that freed and reused
-> host page.  If reused memory matches at the GISA IAM offset, hardware can
-> link it onto the GIB alert list where process_gib_alert_list() dereferences
-> container_of(gisa, struct sie_page2, gisa)->kvm.
-> 
-> This also contradicts the commit message's claim that resources are never
-> freed for a queue whose reset is unconfirmed.
-> 
-
-Addressed in my reply to Sashiko's V1 comments.
+Thanks,
+Rajan Y.
