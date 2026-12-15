@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344319;
-	b=cmoeR8VMjVTvV6gSn3VnDU6TVNr/bFz9sLHwV01jgJLcqH1UktL22Yn8n2AyKmZ7XEfX
-	 YfZUzxUXqN7RVdEgErhUx2W2g7XWol/53EnnrXVxqyW+fu8QpqY94nq7U3GCu9dJiL+CB
-	 7VSqvGAziELUHjZJD65VvM9pPrCrsPCbA/jAL9aaMcqLbSVpGZKHHI3eGgBL6faUABEQF
-	 gHUlKrw18AR+17Lp9rba1UqbqcfKp3GUgGt1LvI/15SNF3C5NAJ8hicvcW7PrXFlD1pzc
-	 Q7My7u0oZrQ4ourQwy7z73h2KoFrOV/z3fm0KBEuC2lp73D0jre8jjKe3ertm+NC+lA==
+	t=1797344351;
+	b=NNTEoHVJSolgoSjCfq4XuZs0qWAGNm84R8jAJMIlnQGh+TUPDXqLQMtrjkgRd1wAQ86Z
+	 xKZRN5SWMn7ZWWXHPG74qYtfYNR/xQJce1ens/RsjsIvFp+Ed/n+5JWcAfpAvLm91ArKv
+	 PsgE9yDO/lL58Dbe2T1khS06djd8RsJfsbKxesMbOwPZHiOMgD1CC7/ci+gN29cBTHBER
+	 geORBAabxLVITQSvcAooEO1gXcRoqBYHWElWPSrwrsBeVrajrM/tOrf0P9rr+KYbKm7nC
+	 geISuU7zrhxdIcJHqkA9P7WllyTkpJWCCadyvcXtL1NuhnY5Zozb1e4t3VzHtoEByyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344351;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KZzWXQ6BOd8YWqPyV57nwfuGYJ72L+NOsKAePIFgoAA=;
-	b=BKk0vE4Hx2NKMo/EJn3hZxY+ysmZYisyR5oK8RYkSKBzg99IASUNB07FoybRj/HvsFAk
-	 f7VlmBpaUidA5/Da1SMs9gZR7zjJPIZ72H2nJT5KLy4amJNTu8cuQGoPiBTzLtR7sASgw
-	 dMjieAhMnChrOGeDcbaYdB/fWIh2/+A5z/0G6KHk6SDTtHYX686t9hgAorVYvvKe8as8R
-	 zxLWdcfo3YA9DCfQ78pggSu5xiTyPf8jUUYcuZAvBOZEe5XR7tNNYE4M4pnIJQIox0Yq5
-	 fCtqncQGhMTLr9T9eBfQvosPTJfiPAjy6+UgLmzRJSA1a0CLqmVdtEVz1Z0uc9cZP4A==
+	bh=O8j9i6zPI9xXWkW9f6753qjmJ7EXz3ebaI36XugMNn4=;
+	b=FvWwSyZxtZ7nfOM/NmKIA0Ita0PK7B2fY5MWOOWiMQYGgNRcqm821GbIjtIn1p2cr3PI
+	 C6dr4C0NFz6iguJp3+dLB7QiMxAC3J12BjfjjGa8xHz8aphgTgMNRMiby7E37ihLZpTBI
+	 oKIzL9U8qb+G1u+KkeiyTI5Nm+wCcGw9c/3+Fd0Ir847OE4pxbdk+8Ul62xljoonp8VlZ
+	 GPyLurR/MYHispiXMBzY/1wm61La4d9q5n0T/ukLqc7Lkf+kuhGgkLxeZwSUqZdhCqJH+
+	 xRFu0jXUH0548BPGM5cgSjIV+ZMJ0SqOJRpChwHzrBOAZZCzzVChnrUQmzw4TX223/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="p949kff/";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=U9AicKVO;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E03B606A680
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 14:18:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E03B606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F1C606A680
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 14:19:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85F1C606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=p949kff/
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso7671415e9.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 06:18:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=U9AicKVO
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so7735275e9.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 06:19:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797344318; x=1797949118; darn=lists.linux.dev;
+        d=linaro.org; s=google; t=1797344350; x=1797949150; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KZzWXQ6BOd8YWqPyV57nwfuGYJ72L+NOsKAePIFgoAA=;
-        b=p949kff/Q/MUGN/484h6+vbmTZ6QPuWi+Dii1y5xuNWQJLmLU8/sspg/n5TtzEo0XC
-         b9+Z2PI1OKBlpKOXmic9JLvWhx821f4bOk25BzFAYuR6XqSHiI+rGRcMHbnY0XqL1IQU
-         7xpWAwsMZ/mgHFuxd2rEOcpdjsRD5B2rhuSz17BXI93BsWj0la1At/L9V5fAiKTE+MML
-         lafl9TlqQYuG6VDLZ42OrzkKiIl822Ls0uz01he4cX6TW1KV6llT2phwWHCe+fH2MWfQ
-         fsIhBJo2WKnDdJGs6E4N30jeRE54/L7Vk29L5a8x+JGf3KMAqynvkta6TCdCxe28UEe+
-         TpIA==
+        bh=O8j9i6zPI9xXWkW9f6753qjmJ7EXz3ebaI36XugMNn4=;
+        b=U9AicKVOb/MnQCaHVpYdudNsYRcJIUOs/AcaQ5mS5dnSI1yvwRcK3hGGc+1w+PoUFb
+         /p+Nw54RrTj61qCRaWKsn70ilfELwnrN4jcY9t7gSwKQC/c0xYeLaEBopkC2L5Egacz6
+         JZlMmqlaTfQ+D4vf10qIuEv/TydzFSrMrcHJ6WrkKQ3Hkm0tXDGqMbeY18e3vybFSyLd
+         xUNZmDquIglIfbNPXYW4xuNfH1fMLqdiJgvpaLA3qd8wBlkKxw5s3S3rMiHB2BtjjZmz
+         eUS3q1CqsNXkS/VKZ3B8I4i9jW6jnw3DIxF8Dk7WYrLs/NdGgDainJ4yWDkfOA76dz3M
+         Yk3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797344318; x=1797949118;
+        d=1e100.net; s=20260707; t=1797344350; x=1797949150;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KZzWXQ6BOd8YWqPyV57nwfuGYJ72L+NOsKAePIFgoAA=;
-        b=G2FUxHYKGzzHFPQj30n9F5Gdofy8Q77MmpY2VfYt89kXY3QYHpurXlkPLnoqaqsED7
-         MyYGTNJgQ+YqT2o2NnAF0VxaQKXvvt6dDas5hhqXAzu0KIarFCxe9ewK8qushYEjrd48
-         wNaijx5zlko7CF5d/D9Ot8lmwLD2mykMzrFwAfixMMJe8BQstOkkHNMJiarJ3dROeok5
-         B2jzmJ3MTkGTqfZjLblzckYmDUBcFpCW2wKVptepK3er1j0MhDUeEo/dJNsbc65Q3+4H
-         QHpkhZ8YnCAw3dypSS6mwmnqb5uh6THAqc/K3XVKoirHB3Kt//keVwigDaKTpUcJMnoE
-         Me+g==
-X-Gm-Message-State: AB4q+uE4iTr9aH3IKaoKAufQiN3BEkxESAdFoUXbtjTn+XcBKRPQvhCu
-	rYQTrzQcErcv2W0cFoI8zEfr7QGqCFBDo86cul/mJEgdarBK85tm3r4Kl4gZiuA23/IMBheTMQL
-	m/6i20zBfCg==
-X-Gm-Gg: AZFdTZfiLDwvD33acapHOIbgMakHeCLqwEC1f2rZunrGhQPZ6YVrigH7DcywCsR5g2c
-	OeNzopW8xYGYV9t7oMMByNp2ycatjkdrxKrz3Z7aR+sY48gCMkgkn9LMapnzP7m8BRkluli3qQl
-	BWdd2zLofsuqDhjKXtrlP25oyzYutAtsJ0zdFrG5X0Ob4tBqFVDwEJ12Em5EJy93DimXcusHQxu
-	gKsaMs6rXn3bxBIx2F5h+e/LrjLGMi9CuOe46zMyk7N8bqXiUEAQ4VvwdyJaEglh53KILRWaS6V
-	UXQ1HHTeqMskdVE/4lApJutg5uCkeUq3BUw3mzfC/sQqCX/jJhEtcDT92tkunxoGXKT2HvJ+6Rj
-	NtLsXGRWTncy+4lwKBqNNDcStzJrWf4KDE5W9rT/1sUiiYjn5IdxSkdoeKeCVyVXHeKXt1BMVqC
-	Xjrm5KjOUZoGdUyZ6Rmkd/QhJE7/tqbKKWWG5347XDrGFoJqyLbBVSpZjegErScQruE0v3r1ErY
-	RYncrQMvivTtLU9Rhyhk+u/k87TLiaLYIssaCsU6rq5a95v+eWGL10Gzry5AHBts//pwiw371Am
-	LpykZ2K1g6J20Oaarm+bRisZZ1ue6hEQew==
-X-Received: by 2002:a05:600c:3f08:b0:4bd:83a7:2fec with SMTP id 5b1f17b1804b1-4bd8c4ec3bemr38904425e9.25.1797344317839;
-        Tue, 15 Dec 2026 06:18:37 -0800 (PST)
+        bh=O8j9i6zPI9xXWkW9f6753qjmJ7EXz3ebaI36XugMNn4=;
+        b=tTxdc/lNKh/oMQMbNkEWFnFSV9R3QfnGt/DLzHgUK0tqcJjW0eUdNtZfkOJrOhrpIU
+         bBGB1ArCZW5wRgCedBoT+evTpJ5dL4CEKsRFcHQQNlXpira8w0oc/+BBTi886g7/Ey1R
+         RgAG6qwANx6Yw89urlltXj8R439hhVxhco2TtluCCvFKZd7+Fw77RpG98VVN+OU5To8D
+         3pyMVe6ses4nBdRBPBfVRgXIxuw+IYL5t1sQLIOyzW/WlBhaapkHYtiC/tULzCckV0Qu
+         PGCgpI7T2CFzcp5BKWme95tT4KCHXf0V4vZijY/8BInBkSm7QeNL0k5h8oZO2XnceLHi
+         ou2Q==
+X-Gm-Message-State: AB4q+uHnNsyq61ErRFFOe3eOsCbiaBWvlkqMSabEjaBvQUrhShMOucxJ
+	ltjsZCAwCP8XgFaK/yn6BiSDOjfJNvv4gmfKdNGJ8OulYNRA2QzgI7fq37GVk+BbjT20DCwzZe8
+	4MfRB0KALFw==
+X-Gm-Gg: AZFdTZe8E6BYqVGk03Cs43uQAhteSe9HWM5uMKvNdnydScmSBR1kObH8Vu43OeuiCVz
+	gW1sxpOMQp3kQZcRwr0JMyBVbfChn5cOoWnrTRY7duxLpSxbqbR7ve5MvROkuQ3nQxRu0VmEdXc
+	mQrIoL7Ec7ijaEe91Ml1Be35u51aX7MohPpQVek0c+9eJgN5OI6AokguqNZM8JdE0YfnOTcwgXQ
+	9+qGMRoY4D1f9fjjeGQt+2zTWkjvrGD6ijsT98CUWcxYoigJ0MxBbUWMlo+DpLxpgfxtpyONbRf
+	ctmkgbsHsXxMN2IT71MCDdIQhJM6xJNlcw1WTBfqooPKKxnUuSa0k7xtvC6bH6UO5GkiIk/eHKY
+	3RqNjwhqNb/lBk/ewrztkiKKIbY4NoQ+EjdDctkojQPopMf/XxqDVxNQdnSDYavUfeeRBgrXCI6
+	XGafC81XdFxB1cDHGgqWUcqMGf3sHuuQBnGi30jvJwrITIN2dfaWNPejKE2DSXI/eEzZj95jgNZ
+	yWGTyEBHmn/2TxDTLD3SBrHchbY29QsGqZY0jIWK2eIZgMN69XkGVuyowCo9zsxBXq8jX9zgaF/
+	c2YPVq7emArGEf4O1rXloPzVLKRMyoaB3A==
+X-Received: by 2002:a05:600c:4692:b0:4ba:73f:ef5 with SMTP id 5b1f17b1804b1-4bc368d5174mr190452435e9.34.1797344349832;
+        Tue, 15 Dec 2026 06:19:09 -0800 (PST)
 Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcaf37sm56700585e9.11.2026.12.15.06.18.37
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95edc69e9sm3935723f8f.35.2026.12.15.06.19.09
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 06:18:37 -0800 (PST)
-Message-ID: <b7fb3273-b33f-41cf-a1d5-0b924fa5d3bf@linaro.org>
-Date: Tue, 15 Dec 2026 14:18:36 +0000
+        Tue, 15 Dec 2026 06:19:09 -0800 (PST)
+Message-ID: <f4b8ced5-42af-4e9e-ad68-0acb4da36a57@linaro.org>
+Date: Tue, 15 Dec 2026 14:19:08 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -92,91 +92,84 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 36/36] perf test cs-etm: Test decoding with a CPU
- filter
+Subject: Re: [PATCH v3 23/36] perf cs-etm: Fold packet state into the trace ID
+ queue
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-perf-users@vger.kernel.org
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-36-ded477841da5@linaro.org>
- <sashiko-outbox-268892@kernel.org>
+ <20261214-james-coresight-jit-v3-23-ded477841da5@linaro.org>
+ <sashiko-outbox-268866@kernel.org>
 Content-Language: en-US
 From: James Clark <james.clark@linaro.org>
-In-Reply-To: <sashiko-outbox-268892@kernel.org>
+In-Reply-To: <sashiko-outbox-268866@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 14/12/2026 15:35, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] perf test: cpu_filter.sh hardcodes CPUs 0 and 1 without topology
->    check
-> - [Low] perf test: cpu_filter.sh missing libopencsd feature skip check
+On 14/12/2026 15:26, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] perf cs-etm: unrelated cs_etm__pop_heap() change omitted from
+>    commit message
 > --
 > 
-> commit 885a27d045ab13e413208695ea61e6b90bf183b3
+> commit 120fb963a89a5a094d7e5113db33a18df461a957
 > Author: James Clark <james.clark@linaro.org>
 > 
-> perf test cs-etm: Test decoding with a CPU filter
+> perf cs-etm: Fold packet state into the trace ID queue
 > 
-> This commit adds a CoreSight shell test that records cs_etm trace on CPU 0
-> and verifies that perf script with -C 1 produces no samples while -C 0
-> produces samples only on CPU 0.
+> This commit removes struct cs_etm_packet_queue and moves its
+> packet_count and cs_timestamp fields into struct cs_etm_traceid_queue,
+> updating the decoder and frontend helpers accordingly.
 > 
->> diff --git a/tools/perf/tests/shell/coresight/cpu_filter.sh b/tools/perf/tests/shell/coresight/cpu_filter.sh
->> new file mode 100755
->> index 0000000000000..2758b917acb5f
->> --- /dev/null
->> +++ b/tools/perf/tests/shell/coresight/cpu_filter.sh
->> @@ -0,0 +1,48 @@
->> +#!/bin/bash -e
->> +# CoreSight CPU filter (exclusive)
->> +
->> +# SPDX-License-Identifier: GPL-2.0
->> +
->> +# If CoreSight is not available, skip the test
->> +perf list pmu | grep -q cs_etm || exit 2
-> 
-> [Severity: Low]
-> Should this also check that perf was built with libopencsd support?
-> 
-> In a default perf build without CORESIGHT=1, perf list pmu and perf record
-> succeed on CoreSight hardware, but perf script fails in the
-> cs_etm__process_auxtrace_info_full() stub and aborts the test under bash -e
-> instead of skipping.
-> 
-> Adding "perf check feature -q libopencsd || exit 2" (as in
-> tools/perf/tests/shell/lib/coresight_exception.sh) would skip when OpenCSD
-> decoding is unavailable.
+>> diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
+>> index 02daade57840a..c4794c525a1e9 100644
+>> --- a/tools/perf/util/cs-etm.c
+>> +++ b/tools/perf/util/cs-etm.c
 > 
 > [ ... ]
 > 
-
-Not consistent with the other tests.
-
->> +echo "Recording..."
->> +taskset --cpu-list 0 perf record -o "$tmpdir/data" -C 0 -e cs_etm//u -- \
->> +	true > /dev/null 2>&1
->> +
->> +# Only CPU 0 has trace, so -C 1 filters out every buffer
->> +echo "Decoding CPU 1..."
->> +perf script -i "$tmpdir/data" -C 1 -F cpu > "$tmpdir/cpu1"
+>> @@ -2693,6 +2645,7 @@ static int cs_etm__pop_heap(struct cs_etm_auxtrace *etm, u64 timestamp)
+>>   	struct auxtrace_queue *queue;
+>>   	struct cs_etm_queue *etmq;
+>>   	struct cs_etm_traceid_queue *tidq;
+>> +	u64 queue_time;
+>>   
+>>   	while (1) {
+>>   		if (!etm->heap.heap_cnt)
+>> @@ -2706,15 +2659,11 @@ static int cs_etm__pop_heap(struct cs_etm_auxtrace *etm, u64 timestamp)
+>>   		etmq = queue->priv;
+>>   
+>>   		/* Don't go further than the trace timestamp or collection time */
+>> -		if (etm->has_virtual_ts) {
+>> -			if (etm->heap.heap_array[0].ordinal >= timestamp)
+>> -				break;
+>> -		} else {
+>> -			/* MAX_TIMESTAMP implies no time on AUX samples, don't use it */
+>> -			if (timestamp != MAX_TIMESTAMP &&
+>> -			    etmq->buffer->time >= timestamp)
+>> -				break;
+>> -		}
+>> +		queue_time = etm->has_virtual_ts ? etm->heap.heap_array[0].ordinal :
+>> +						   etmq->buffer->time;
+>> +		/* MAX_TIMESTAMP implies no time on AUX samples, don't use it */
+>> +		if (timestamp != MAX_TIMESTAMP && queue_time >= timestamp)
+>> +			break;
 > 
 > [Severity: Low]
-> Can hardcoding CPUs 0 and 1 cause false failures on single-CPU or sparse
-> topologies?
+> Is this cs_etm__pop_heap() change meant to be part of this commit?
+> 
+> It does not touch packet_queue or cs_etm_traceid_queue, and the commit
+> message does not mention it.  When etm->has_virtual_ts is true,
+> cs_etm__flush_events() passing MAX_TIMESTAMP now skips the break check
+> instead of comparing heap_array[0].ordinal against timestamp.
+> 
+> The moved comment about MAX_TIMESTAMP implying no time on AUX samples
+> also does not match the has_virtual_ts path, where queue_time comes from
+> heap_array[0].ordinal.  Should this hunk be split into a separate commit
+> or described in the commit message?
 > 
 
-Doesn't exist in practice.
-
-> On a single-CPU system, perf_session__cpu_bitmap() rejects -C 1 because
-> nr_cpus_avail is 1, so perf script fails and aborts the test under bash -e
-> instead of skipping with exit 2.  Pinning and recording on CPU 0 also fails
-> if CPU 0 is offline, excluded from the current cpuset, or has no ETM.
-> 
-> Enumerating available CoreSight CPUs (for example via
-> /sys/bus/event_source/devices/cs_etm/cpu*, as in test_arm_coresight.sh) and
-> skipping if fewer than two are available would avoid this.
-> 
+Will fix.
 
