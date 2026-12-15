@@ -1,104 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797329690;
-	b=epBeKwYxAqNAIR0zU1djiFG4VtYsOs323aEGdWOzj3a1lkstF2QUVDh4xaSzq/tS35h9
-	 MOL2El2KidkwRXM8g7MgYuAi1ZzqryUrS6Dtpkt54NgeKsBOGwymXNTrT1WInXGel7yaK
-	 J1WmRnymJjK6GUCUQ3E9bsnW5jDWRlQf9fzLMWVHx0oDwOjjv8YbFZ8lNRteW9/rD/EV8
-	 jEdXXZsolbmgGquxycX5uM4tfAqy5t36yJqA2AHYTbujYaedyi3useHL2xcNGwleYdHl0
-	 C0EZ+qntkD4JI8q2wo7goHR6gnra/TGpF2OUcDL+95cWt/MR/7D6DVnQ9Kl/7APNdzQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329690;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797330572;
+	b=1ny9dhc3m6tc9jc55LXj0wjlnJKWxU9m4R7Vw9hVRC9ZNbRQ14h4XrggYVfcPipFLAlc
+	 sgf9gnRqzX+DCNeQk9h6niYEkvfJu9cuaQ5kGMcxPZWOJrfPorvaOx/fxR3GkyPNCiXc8
+	 G9lB9mJ35GsQWvVbUjpIWgk5NsgHutMSCN7OkPXN24SWbsQlRXGGBEKthrtkBzeHupJq8
+	 eTfBo9LcWwUx3Cg2y1sI3AtOSIRzZuo2yfu/XzTz+P4lbV/4Tc+o7YVnAdA2HYhGkyUJn
+	 ivDq/hgALqNdsivtvem0W11o0ztf1s5J3j8raokeaLfw32KMoQcSOmALppvohQmZW1A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330572;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
-	 Received:In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=ZiFbbRj7dN5Zd+i8GUj1bgVC4ayXqOYfOEYBZblMQpk=;
-	b=H0u/J9hsUqy6ShQLTYhfdzw934i3Vh1QqVzH3pUYKrdljVulA75kSflbjB46J1n6biwA
-	 QYa4RVGR1+PmvsZGSGQmY6/4x/3lFJFQDEsm3ybvXIgUYaIJuWVY86mYu52K2UchWNSQe
-	 IfmVbk0FgLumFeSH6iA4kn0NvB1V5wZQQF3athCp8UVriiuqxZPM26ExyCjoPM/j8t0NV
-	 CR6oOV6ouKdsVRVJcL0VH4wS7/m0jE+eCh448uIz/8xInU1m2MotfkefnR2v42iN/vibS
-	 kk8qkSUZ/4qU7e8iaUaDt4lSmrj9DMBG34wvjlZW69xqrizeUL2WtU1EZDBOJav78BQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aUQJWEHU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=XNH335COaut2DmQYgIrHzh4FRZ9+t41nWtFyvmeO8yg=;
+	b=qICJdjx2+9rvYtjM3WF68Zim9ILgCP0lQf+C/mCXVfGXG1nLxr9giL2145/txS1VYCqh
+	 OoIhAW6cfUEPTnkzkw2AASeZOyXxe52dWa0T43Yr+JPvmsF6AM/KZNJMqKUjA+WTKAonL
+	 StMsuo4f+14Xy5xy6YtyHC5S+CWoLg1Tz4oiBOVd93RPCPgPSfQRB7g2Hd4+6UeuLbR6x
+	 tN8gKkbMEfkqCpV3IVOXRkgKgLHe6PedhfzBCw+EbZ6+hFulTlgRV6SBh/P1gBLZB1U0/
+	 0WBAdQD3wQYZerBBWivJiMyJyBW53uR6uRwLXV9jUS2DO8o3agsFNjFYOE4a3sLqv2w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Udfxcc2n;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA23606A33B
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 10:14:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FA23606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D25606A326
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 10:29:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07D25606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aUQJWEHU
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b360828905so5149767b3.2
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 02:14:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797329689; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bBDmJp6L+yiKcK8aXKKB4/7H70xfhdYR/hRSoGR5izbDXCOBJjQiMcveStXx+xT1uL
-         vD5g44AUnf55A3E8o3iYe4vnc+nfrDVEd57of6GgW6dJ1mtS9HEtTVeL2ZNiHbRGJu16
-         iREYjC5qfvYk4bho4ne6QyMYCscU5wnqPBl2zyMpUPqHZno/EXlREHaJ9KoesQ1HYKGt
-         I24IKX3ApGvsgv63O0rYuj9YuLhLCPCKelcp6uwOf4cMl6sdIpX1VzeWac06uqunif3G
-         liWBBL2Zj4C8LqSO2NKxkerhxfwv4FMgBNO4QkTTJ6XaiQ4THKEzHcIiBXdh4isZ+U4B
-         ysLg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=ZiFbbRj7dN5Zd+i8GUj1bgVC4ayXqOYfOEYBZblMQpk=;
-        fh=MdFYD5YuG1iaRgxvL37aWntcQDxBJ7QWngs0hTTG3uc=;
-        b=bKjbnCcUQlTP0X7qPVhxBvz6Ft6YYQ7sf0aksZtlOB6UaiXNL4ce0h6YqsXD8+Uvnm
-         Z0PIzpKhDzYF1JkdT9q0xahjVCdbqw7FAykroxrl6Kv4KIY0hGreVTtCdcoV5Zv9+vl7
-         5N2ZPROowE20Pq42KotHshuGjGRLaMEODYmOVUPD2QMTZvTKQhURpZrYi9Rc68zTc0LH
-         4+0KO6x7bBhljY3SPAB9QYJdxIY6dtsDsPehJNyJ/9TEgmpnZu7926JVLPtqBBbG1oEg
-         ezFvM9kC6Ah2MypEUtv0k9/FnkSRL2AiugT/Nu0vUKWb4rLPG4ENIywOemxICl5nArry
-         mxCw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Udfxcc2n
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso5659705e9.3
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 02:29:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797329689; x=1797934489; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ZiFbbRj7dN5Zd+i8GUj1bgVC4ayXqOYfOEYBZblMQpk=;
-        b=aUQJWEHUbdwbg33QzIYphWFuumAqrxmVBKI0etWx5+Pz+Hv+2ELjDcnaV4jAA5LZia
-         5v6E0fk17UYydwT0C5vqA+lRKK6MtPMhxVFceI5A5Mz+vDsln9yDZsazdNEECA9irQ3k
-         HQJJp1KadRoJFM4oEqaqSkYruSkVlBKq5XRm7BC7v2kraVUljMp5jblqVNGU4JA0vGtF
-         PTGoJ1GXq2QJ1nJCJ1WKbzkQ+RLAr4/h6bqY159Kerd13QZBCKFBXNz7+cs4KTGRtsAb
-         k7XvGMvMR88keyzwHe3y6dqab+D6ceaWLnzep/K/mDGBPZwPCyRAElEMXsgzA2aVWPtS
-         +08g==
+        d=baylibre.com; s=google; t=1797330569; x=1797935369; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XNH335COaut2DmQYgIrHzh4FRZ9+t41nWtFyvmeO8yg=;
+        b=Udfxcc2n/0eh1qC055B7S58yrZ1MVQm4gyCKaFLtHfPsiFtS3DhAPJw7ALIvG6ViFi
+         uw8i/CbFYcmE82c4otfilbV49ejq2w1WpIeSGGbiDkK9ns14l5nY8Lw0DBSxQJZcPXrg
+         AJIsH5YTQWY/tkcl19sKfd905TPJ/+D9E6V+aVGDNaIc7o6MYFkn4QuBlaWiHINezkOp
+         GUOScOFY9BKTs9G2xRIkAy7BdESKCy07b8V/dNwx25BO3R1G44Q2nWea8UNeF1YcEQ82
+         22n1qjfmZQmCIDjPZsJUNIUexeEO3Vf9S2oMmA6dgLRFvCcfDklOUdMnRdJj5SoT4Ibc
+         uEbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797329689; x=1797934489;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ZiFbbRj7dN5Zd+i8GUj1bgVC4ayXqOYfOEYBZblMQpk=;
-        b=n7E1aBOqar2cK196NopNNzffbPTkR6UrjMY45niS7K/LN8ZqFXFtEymsiFqnAHi3SJ
-         DrtIS5Hfa3IF/f44wZHmvoDL//uRF7cjQd4fzdFKTe00Eft+hvdS+jzzchstsjY4Yf2D
-         aJANIqqJNjPYRX0GWZE9kZAJt82YjL6rdWXrcBSxcn2qyTmQxPaEnw7bXuvOSwt42Ea9
-         VQkSYTQkbhM1pJrf5J+uEp4O+Xbl2ldpsqnt0wU2cbvG+7X+3ZOtRwWEP8YR2w2Fbi3r
-         tYIq75BKAQtolUhZ1DHoy3cjRJfM/rfP6Lpo8rRdhEjDe+kVrZooiTqkuL+VqtGBHZ3W
-         exIg==
-X-Gm-Message-State: AB4q+uEcbsCnfVCtEkBUZmqGo+Rt+hvFpHEwkFELNjW7Z4oi0Eqycb2T
-	8wLOEtPjTdlvXs3JtP6JUJMBxI9uU2XbQe5UKd4eZxQPfuaRihh/m5BRxJYJUwp0ccCTD5QnzWC
-	qnJw3gtqM+hcmGBMPxc5UOOWFJ6d+jZipxX54
-X-Gm-Gg: AZFdTZf+kDwcuJ2Z4cgNoJcqzdphHZw13ZajaKgfe5zaY0T6cDLRZSIZFaJAAOQGYoA
-	aOFR5TrzEpxXWntYRKtDwf0Lt2aV0hhzDHDjudJR3Td201IsvA5oST992+Juyw/aT7c227GRUo6
-	9G9fBjX0gwF0vsqVQsDmRZtQfA5b1BqLjGA2H0d+fIf4yzu+Jn/bccQ+9EANKkCT4FfStoHSNB5
-	p57Vg5B/l7FuLm5fI1Pett4jLFgBnTmBBa+T45uy5EgQ7rRWV7uyRhWyFM79G3PX+Xdk012jE3b
-	A6GlVTthYwrkjPC5Y6gDNvejByh8j6lqJUug+s67LArlbkzN1djW48DHCGQ/arHThKr+ntPDnwi
-	0rzd/SF2EXEFjSCPVH/QBCWU2RqTFR9AEJ20/1ZglKk9AMVQwgRVtXTAqFF+QfPVtiGOWBEnVGM
-	+30t/16b8ntkolV0X8oG3ysYGeuidw3to9Qh2SAQO7mYRgLhQQmwU5QYaIu/jbqZOoodUrPR3TB
-	CVKPh0rcuF89TqQsA3UzJBQAo+j24J3PLqaYewOTw==
-X-Received: by 2002:a05:690c:e3e4:b0:8b7:aff9:7e4b with SMTP id
- 00721157ae682-8b7aff98425mr1430717b3.78.1797329689704; Tue, 15 Dec 2026
- 02:14:49 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 15 Dec 2026 02:14:49 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 15 Dec 2026 04:14:21 -0600
+        d=1e100.net; s=20260707; t=1797330569; x=1797935369;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XNH335COaut2DmQYgIrHzh4FRZ9+t41nWtFyvmeO8yg=;
+        b=Klvb21LRfxCZe9dfh43CChazBOrh+lfZ8rKM/s1N6Nb+6UjzZL/LwKb1qtUwE5ER0l
+         yIWw60P02gomkGNz6R0CopOK8kMERr04rlajOnYZZPnjhpR7tiZxlWluO+VONzgR4SlC
+         EmESs0+RMF6NWFC9bT8cWMhvvE3/YMWMwLquvhI7rispnQV9l/DLgiSx3jR3yW79EuUk
+         7W+EnDKkDZurZ22hUIPEiaQyCPxCcsuVD7hseFekGel3lAjWASFl3GB7R2hgymZyUBb0
+         GFhZjYbt4QhW2mmZdMCLaOGAIVgRf0YtfIM06rlrIY+wiepza2xvlPOrF9vFwHPhnEAU
+         m3Gw==
+X-Forwarded-Encrypted: i=1; AL+hErE+2Fb4n8BhM9hpAWjLnJ1FCKGPpwFYXYRx3LVgK9QurOm9mdoTgn8Lu9A6yIKV8aFuuW4v4QRBJCWrzkGsVTU=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8/+XSlVxXu/lR1TrGmTS7pQ+IFv/A7nFk0MWCkeOMewt04/lKM
+	y1+GE+JBENjf3i7Sz1inOceW3rHCKOf3wY63vyjiSDBc6dN214odsbBu7YZWOxwuKWo=
+X-Gm-Gg: AZFdTZdGSabo8QgLaE3SlJtqPLjrtpUqIcov8oY6JjAH6mAz680UQfob4uElUl+I1iL
+	hE6lM1w7888fZ2vcXdK3yoKi/X13x7JN4M1C+02d0KKheksglbiapPUD8bNZdwN8eGhqa4Uo0cL
+	pbkPDPJqohMLKgiWwtoDKhOume6bDfYD9yEnquRmYq4m2DKaCTvGQaPl9xPbbOEYLbYP0I1qdT6
+	zmx6XGdynK4SW/yv24OOjS1yIpugvMmZtfZGfUQphH6pA/0pD7sxkFVxR21n73RYk7mE/KJ13+p
+	em+3WwSDYKUs86f6ACfczyFLfl2KMv+EN8WCBecu9bUXrOjswjUzBKerSYTG3tJpgxKfY40Tm0+
+	/2gihd5jDi6Q7h/5U7xTWhgua1ObpO0mJkahyDA5TIiiO9Y1TeuIrIkf9vDPDaufPRhjiJLaOQR
+	j1Z4VJwj+67z+KUqHYz4YzZPow9Gxt5BG3O4A5l3XPEIkS7ypJUTb1PoTv7hcRUgllzOrXVdlat
+	rfxbZ6bpyWYAioUsMO6Qwh3ebnkY487rbiS439fnQ8RvRCqm5s+tH4j8cJ5RyTgeAg2YpaW8VGI
+	JnMquwraeAXbNxlWB8IIphOjjDcjzO2dwn0DFI4mLGG7FPUvXeW3S09RBaSck8jSyWYfJxEB+EB
+	6JIJcaD61fNsMUAncLOHYtBLnSlqwpqrCMXYf0W3I4ASk2OGysjdU5g5oe5bPJEWcu0EqfctHJU
+	ASR+6AUdY0
+X-Received: by 2002:a05:600c:620e:b0:4bc:39de:955 with SMTP id 5b1f17b1804b1-4bd8c2ef6b1mr29102525e9.23.1797330569274;
+        Tue, 15 Dec 2026 02:29:29 -0800 (PST)
+Received: from ?IPV6:2a02:842a:aa82:f701:d0cf:8b55:c45a:2d6c? (2a02-842a-aa82-f701-d0cf-8b55-c45a-2d6c.rev.sfr.net. [2a02:842a:aa82:f701:d0cf:8b55:c45a:2d6c])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8911sm38629615e9.4.2026.12.15.02.29.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 02:29:28 -0800 (PST)
+Message-ID: <d09728c0-1e92-4047-90a3-a9a61ed64dad@baylibre.com>
+Date: Tue, 15 Dec 2026 11:29:26 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -108,58 +94,109 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Tue, 15 Dec 2026 02:14:20 -0800
-In-Reply-To: <sashiko-outbox-269637@kernel.org>
-References: <20261213-mt7620-dsa-rfc-draft-20261208-v5-0-04f79bebed10@gmail.com>
- <20261213-mt7620-dsa-rfc-draft-20261208-v5-8-04f79bebed10@gmail.com> <sashiko-outbox-269637@kernel.org>
-From: Gleb Pesin <dormancygrace@gmail.com>
-Date: Tue, 15 Dec 2026 02:14:49 -0800
-X-Gm-Features: Aa3M54qclsx08o46BoS1PSRVDsS13YR2-EbRS2IA2f7XibLCZVEJ-QYbMlVBw60
-Message-ID: <CAKb52USkXjdjzV2_kqOhNj4=1ogUt1nm1U76B3aSxYSxEYxBVg@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next v5 8/8] net: dsa: mt7530: add the MT7620
- integrated switch
-To: sashiko-reviews@lists.linux.dev
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, 
-	conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 09/10] hwmon: (pmbus/lm25066) Export LM5066Hx config and
+ actions to debugfs
+To: Guenter Roeck <linux@roeck-us.net>, sashiko-reviews@lists.linux.dev
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
+ <20261214-lm5066h-support-v1-9-d8d49ec150d3@baylibre.com>
+ <sashiko-outbox-268780@kernel.org>
+ <fcf627d6-1b10-47a0-a437-4fde46d4577e@roeck-us.net>
+Content-Language: en-US
+From: Julien Panis <jpanis@baylibre.com>
+In-Reply-To: <fcf627d6-1b10-47a0-a437-4fde46d4577e@roeck-us.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Hi,
+On 12/14/26 19:00, Guenter Roeck wrote:
+> On 12/14/26 06:53, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 2 potential
+>> issues to consider:
+>> - [Medium] hwmon: pmbus: stale coefficients and limit cache after
+>>    lm5066h debugfs writes
+>> - [Medium] hwmon: pmbus: writable pmbus_addr debugfs file mutates slave
+>>    address
+>> -- 
+>>
+>> commit 717936bddfc50ce3872c5a59959becf7b1ba0f92
+>> Author: Julien Panis (TI) <jpanis@baylibre.com>
+>>
+>> hwmon: (pmbus/lm25066) Export LM5066Hx config and actions to debugfs
+>>
+>> This commit exports LM5066Hx manufacturer-specific configuration
+>> registers, send-byte action commands, and black box block reads through
+>> debugfs.
+>>
+>>> diff --git a/drivers/hwmon/pmbus/lm25066.c b/drivers/hwmon/pmbus/lm25066.c
+>>> index 1100d30fdcea0..59bcc9b4f2561 100644
+>>> --- a/drivers/hwmon/pmbus/lm25066.c
+>>> +++ b/drivers/hwmon/pmbus/lm25066.c
+>>
+>> [ ... ]
+>>
+>>> +static int lm5066h_debugfs_set_byte(void *data, u64 val)
+>>> +{
+>>> +    struct lm5066h_debugfs_entry *entry = data;
+>>> +
+>>> +    if (val > U8_MAX)
+>>> +        return -EINVAL;
+>>> +
+>>> +    guard(pmbus_lock)(entry->client);
+>>> +
+>>> +    return pmbus_write_byte_data(entry->client, 0, entry->reg, val);
+>>> +}
+>>
+>> [ ... ]
+>>
+>>> +/* Writing any value to an action attribute executes the command */
+>>> +static int lm5066h_debugfs_exec(void *data, u64 val)
+>>> +{
+>>> +    struct lm5066h_debugfs_entry *entry = data;
+>>> +
+>>> +    guard(pmbus_lock)(entry->client);
+>>> +
+>>> +    return pmbus_write_byte(entry->client, 0, entry->reg);
+>>> +}
+>>
+>> [Severity: Medium]
+>> Can writing device_setup1, device_setup2, or adc_config_2, or triggering
+>> restore_factory_defaults or restore_user_all, leave the driver's scaling
+>> coefficients and limit cache out of sync with the chip?
+>>
+>> lm5066h_setup() computes the shunt-scaled direct-format current and power
+>> coefficients in data->info once at probe time from those three registers.
+>> Changing them via debugfs without refreshing data->info mis-scales hwmon
+>> current and power reads by up to 10x and writes wrong limit thresholds.
+>>
+>> In addition, restore_factory_defaults and restore_user_all do not call
+>> pmbus_clear_cache(), so pmbus_core keeps returning stale cached limit
+>> values until they are rewritten.
+>>
+>> [ ... ]
+>>
+>>> + LM5066H_DEBUGFS_RW_BYTE("pmbus_addr", LM5066H_PMBUS_ADDR),
+>>
+>> [Severity: Medium]
+>> Should pmbus_addr be read-only (LM5066H_DEBUGFS_RO_BYTE) instead of
+>> writable?
+>>
+>> Writing to LM5066H_PMBUS_ADDR changes the chip's target address without
+>> updating client->addr or coordinating with i2c-core, which breaks
+>> subsequent driver transfers to the stale address and can collide with
+>> another device on the bus.
+>>
+> I don't see the value of this attribute in the first place. The device
+> I2C address seems obvious.
+>
+> Guenter
 
-> Does mt7620_setup() leave priv->ports[port].isolated and
-> priv->ports[port].pvid stale across a DSA tree teardown and reprobe?
+I agree.
+This PMBUS_ADDR is writable through smbus and can be configured
+when ADDR0/1/2 pins are open. But, as mentioned by the bot, this
+generates inconsistency and potential issues that are not worth it.
+This will be removed in v2 then (the address can still be configured
+by hard-wiring ADDR0/1/2 pins).
 
-Thanks. I reset the cached isolation and PVID state during setup.
-A full reprobe allocates fresh private data. I also reproduced stale
-isolation across bridge leave and join without a reprobe. I split out
-a fix to refresh isolation on join and clear it on leave.
-
-> Can taking priv->reg_mutex in mt7620_mib_update() at 50 Hz stall MIB reads
-> past the 44 ms CPU-port wraparound window?
-
-The MT7620 counters now use a soft hrtimer and the statistics lock
-for MMIO reads, independently of reg_mutex. Polling follows user
-links, with a final sample on the last link down. In three successive
-3 s windows I saw 0, 150 and 0 callbacks with no link, one link and
-no link respectively.
-
-On a WE826-T2 I measured a maximum callback interval of 31.199 ms
-during 42 successive FDB dumps of 628 entries each. The CPU port and
-frame engine agreed on 240000 frames. The board has two connected
-100 Mb/s ports. Longer delays remain possible at higher load.
-
-> Can freeing a VLAN slot without clearing MT7620_VTIM(slot) leave duplicate
-> VID entries in hardware?
-
-I now invalidate unused VTIM slots with VID 4095 and publish the VID
-after writing the VLAN entry. I checked re-adding VID 200, exhausting
-the 15 usable slots and reusing a freed slot for VID 4094.
-
-> Should NET_DSA_MT7530_MMIO also imply MT7620_EPHY alongside
-> MEDIATEK_GE_SOC_PHY?
-
-The MMIO switch now implies MEDIATEK_FE_SOC_PHY, the symbol used by
-the standalone PHY patch.
-
-Thanks,
-Gleb
+Julien
