@@ -1,75 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324372;
-	b=RJ9fZwWT6JYGROa/Mv6Eg9nkUFykjtlA5N4V5ZcGyq3ehIbSbchI9gfOg5oqCBkeqN1l
-	 YUtbxtV/GQ4a5W+DJkQAX6xxyu395B8Kx8Q9WY2Y8sMhqw8USB/YhGYpY6b1BhWWVjneG
-	 rvFmUmL2kL9swwy+s65LBXVRPwsV0+asQr7IqSGR4ssDP/si/v1wc9cnOdeDHK2aH3Y3c
-	 CWRO2D8S6I9K61NRFK/gJOIA1udHreMpPJ3IXjWBGIZRy6DRmqZGKJRE2sYULB6A6iwEx
-	 WsHLAZeEMZ3CbFdIZJj9xjOxRCAcu3UCtvyBGnQQMEUlpDwykIS4pFuKddv2+thPS9A==
+	t=1797324729;
+	b=taNng8hUc/ktMvJwocQJMAxVJGFIbLlgBA5bKYKM5TalSH7KmwjyIhMm9QJ6d0vuoHLN
+	 60H93JzxNFspV4JM/zxmMzOcqcGye2zDbiefW47lYoSX1mXDkvKQQm5HSrsLnSftWvuRX
+	 /H4R/LSxsmWqAjKdvToGVLQGnzxUGcWQUKnB0AB2LvmjRXT8YF5LP45v+j4LZxZmfLrgR
+	 1Hm04yY8o6OUgpdXBq2mYLjTOSPM0MSjfGFBtgdJyfkoDQmuymRMOJ+ITQ/ciIg5R+Vkf
+	 ZiRL9J/PlXEY/AFN0qmRgjodjk3Vk6ngOYknf98Pxz+1EjmXTwFoGL20ojZFpocrNvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324372;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:CC:
-	 Subject:In-Reply-To:References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JhHW9mdiy9DOrkrtz5Vq5pngLx+gHYcRSR3PckXdpmo=;
-	b=RlfsWB3zqFc3v68s333sgJrsww3WJPqdIJdUhDb1FOssWFnAA5n2E+ugXPMeCA+TVyS6
-	 jrH3f75steiIVlh8NVLOOrugi6X2bzIkSj5n5uLZkolpICGc1COI69LPGsf0nr3mnUeiG
-	 Vr6cJrhDVIDYSfAHnkrui/h2CjBDGJ5N/HPYLSiKdXopzwtIka2h0AApEcQRa4+znBZtB
-	 3NTk/xT+SG7jX1VDwq9wRmlofV/HcWQvBHvAZGsHe4LSEvr9tH5aKTjw1JEzS9d0r+D5d
-	 AiSwgQo8tdkMHDzP5VZ4tw44plnAnmAMAzptm700oBLw7G47uaHrkSYvi1iOtrDnCeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324729;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=z5TB+TEWQRxh6hJKf1SoLSsfQiy+Y5SLobiREiQu2w4=;
+	b=cOOfkj+oiJufAP2dghTZz5LWzAJ1c9t3x1ZrvwKX9B1LqwxSM6/w1EC2I6RohdFAO/nf
+	 4gCbZIH8/FVl47QFAmOn0ClHEkZFi2yQNQyUGf3/q22V8Np/5NLA7fdt7igniiP64biOw
+	 qPLkJpL6JxCSteUmhy747ZZTQ6r803t0Q85X4yW8JpNyJ1HPth7R96BB/3HojlxE/61F6
+	 IY1jQPVmBAkP3yDBPJssyth/p3C6GCQmypbTQ17H4Kcu1APv2n1NjniSOJzshV297iPVD
+	 +dWG88bhx40ssYj27pwRbp+KKnDdPOH+myrdASeQl92JTNb/V2Ztw5j6GLkQJ09G1pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=D9qq3cj1;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j3lBDMGn;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G6VoNFNQ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 751D3606A326
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 08:46:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 751D3606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0BD3606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 08:52:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0BD3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=D9qq3cj1
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id AD75C240104
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 09:46:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1797324368;
-	bh=JhHW9mdiy9DOrkrtz5Vq5pngLx+gHYcRSR3PckXdpmo=;
-	h=Date:From:To:CC:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=D9qq3cj1hIsecfgtDtNeQZspMb1HNvXPaevxWF0HXYzvkZXuc8MPcx924G+AsT8pw
-	 JwZrvfg/73+E4ZTnCpu6OU5c3D/FpLP5hMACYN9kWlDQ7a45KthHQIAo+ka7xFvCLn
-	 W7fx3IZsPAjPGyjohQ9O4DwFJKW95UxtSWP4c6jzT/DicRRr4a7Zwo/4XK6rD/2UTG
-	 oWMo5zLiUDjNBSpvWyNhROIV4bHoQ2ydSWPTRHzXZG2PnKDJPfSffaFY8VlOX5cv+o
-	 VJmMPkW8vjeTy4g7ZDrXqvNe82JB02aqDsOu7WYXaLxh9NCPGkSNaH8YN+rfAFe+iJ
-	 wN6D55fV1RYNQ==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jpVy41cGVz9rxF;
-	Tue, 15 Dec 2026 09:46:04 +0100 (CET)
-Date: Tue, 15 Dec 2026 08:46:07 +0000
-From: Tobias Laas <tobias.laas@posteo.de>
-To: Laurence Oberman <loberman@redhat.com>
-CC: =?UTF-8?Q?=C5=81ukasz_Sobala?= <lsobala1@gmail.com>,
- Baolu Lu <baolu.lu@linux.dev>, linux-block@vger.kernel.org,
- linux-ide@vger.kernel.org, iommu@lists.linux.dev,
- linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev,
- Johnathan Chan <johnathanc@novasilicon.dev>,
- =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?= <70sp@protonmail.com>,
- Thorsten Leemhuis <regressions@leemhuis.info>,
- Bart Van Assche <bvanassche@acm.org>, Lu Baolu <baolu.lu@linux.intel.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Damien Le Moal <dlemoal@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- David Woodhouse <dwmw2@infradead.org>, Will Deacon <will@kernel.org>,
- Niklas Cassel <cassel@kernel.org>, Aigeus <info@aigeus.net>,
- regressions@lists.linux.dev
-Subject: [PATCH v5] iommu/vt-d: Disable superpages on Haswell when integrated
-In-Reply-To: <691caaea93878178f90805465a34c10e5f0d9538.camel@redhat.com>
-References: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de> <20261211230317.809355-1-lsobala1@gmail.com> <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com> <691caaea93878178f90805465a34c10e5f0d9538.camel@redhat.com>
-Message-ID: <1D6C3FC3-9A6D-4D4B-A8D9-1FC7F3D0B8A6@posteo.de>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j3lBDMGn;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G6VoNFNQ
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF53TDk145010
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 08:52:07 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	z5TB+TEWQRxh6hJKf1SoLSsfQiy+Y5SLobiREiQu2w4=; b=j3lBDMGnNBbgvh/F
+	CK1XrxyyIq/ytZMWDEiYTDm7hDHy/0vbhAETmE+oXJgBs+BOzEjfbrhDXgyZiSIE
+	6jPVTUGysCuRH7Xa9t8DeUQ0Vf8slmP92HsTqtKpNatkB1igDevIc0XcFnVe/Pm/
+	nwRbznljhExBaS+SBwlGvOhwwr2kDGcU8SIEhLdAgAkvI/kqNOXNJfjmPhw4lImz
+	IbR8iWNvMa4BJpu3RfP+GN/kgUbnpMnPhFE1OZHAsiDr4EDyTgfbQwmT7/I6qGvT
+	eRl9+fFdCcO/EwJxn59vxC29AkGwxpjfAT9P7/CX91cMu16ZCCO7jd7oWy9NGYn8
+	wrYI4g==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjy2mguhk-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 08:52:07 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3869865a304so1177763eec.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 00:52:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797324726; x=1797929526; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=z5TB+TEWQRxh6hJKf1SoLSsfQiy+Y5SLobiREiQu2w4=;
+        b=G6VoNFNQlW9QOJOUCpIJEN76FixUd2X21dgd1lNaQx0QuE70UfsTw71qeFdYsLIBhJ
+         AxqeCmgh2MbQcg/gUTLsKMu9Pc4JNKY9Z4YvSImnWXdvT2OUHyE7yQl+zGrqYVQljaMG
+         UyRJsOR2Gigz5myp/2dhUzapgHK4HAKOsrLl4ar3DqfHqWkiAOmNHLKw7OqJzLrFU0PS
+         AZlj5lR/Mh4OBEMFVmkV6GFCZ/DPNeKh0+NwXTentdTQBzNXrLR8KHzFyeX1dHqtCRSD
+         6E0r17VJ6MspVF1ntwHVdMihQCCGqg5me+xBc5fO/al4ewBaxgkPjsUbAkME+DZWzyaR
+         Co7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797324726; x=1797929526;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=z5TB+TEWQRxh6hJKf1SoLSsfQiy+Y5SLobiREiQu2w4=;
+        b=sZ/0X+1xg82jgS5gZPDl3VZi+Rnh7kx7MtTrAR+qGK9kkewMfGmf1JkQfaNppTfSqL
+         UXLBNR/cGGp//Uh8+LFN336GYAPwD7//2Qmp9t39PM4ZDvL2RGSAUrGfCUYwMyMJvMGg
+         xzCK7yxPnxz+OuD+YHP1Xu7xdsxAs1I/1jSOez/Fc03776IZxDP1wmWTDhjY9cOJmySy
+         /ubwl5eZ4Z+Aw+FJso2dYbcy7So6uhrj56kfJ0qf+BkWfJj4KOhQLhJ/jSbmzPgu/3T5
+         tQ8YReIe6RZX6iHDC21u9UFna5cjG15UI9uq7O6R9ToR+aW8G+Cu+o1F0FI4uBQTXaEl
+         EeMA==
+X-Gm-Message-State: AB4q+uHdRQyKkA5pW59aRO2o6Hp8rbxrz86nZKRZJL1AfUSES9Iniw3z
+	m4wCWRTombWB873RTRhiHTBNrqQzAveYweEtdSY62yRlSykePaG26kxYLMzx+uzKqSVyA8OB8Fw
+	sGcZNSMapspCBf4anjJiVuCmvuzHlSmTlHtpZ0Uu5aNXI6S/Mnsi/cca71DspNSiqQtUngCJKwE
+	SGZBk=
+X-Gm-Gg: AZFdTZdSzNNnU39pST6yFvMGqizj/zV7Yj68Kpt4pcH+4nmoMTV4CLjys07II5BSzsl
+	W0YYQIEyaHCH9VWqXG6VmWOS4ctgpPlZvJ5HIH01EgS86MtljRN2wp5TtK9L7eXg4kDJAHi0Qtb
+	puTLVaUNnA37FfvxegSwvAvRHKEOiDY2U8OI/g/V8hRxreOiMx1qpv8djZFV6Gm9tLffl58YCzl
+	QuqyOhPohhr+dVrHdg5L/qKd+pLbGlo2zgPyobVEt63kS1B3V6j8j6GwkTYG3Kk+28GsIOGrMsn
+	NzhiGTbgk+VZALOkcFyDWe6S+L29zuBppqZDl0hdADI/fx/AQxoz8djho1cXsDOBm5bJ6V0n88h
+	mBG4O4uVFabX4gROZptdngReHtv+P+E9KgrP7JfT9cez8qV/EOT3MF4sfo7bqtwIojF3K9uWdwC
+	1ttsWl1dWO+doWQCePZQWq9fOZRyv8SWXbnkntM9ib
+X-Received: by 2002:a05:7300:8ba9:b0:387:27c3:7fae with SMTP id 5a478bee46e88-389fc9756d3mr10878901eec.30.1797324726172;
+        Tue, 15 Dec 2026 00:52:06 -0800 (PST)
+X-Received: by 2002:a05:7300:8ba9:b0:387:27c3:7fae with SMTP id 5a478bee46e88-389fc9756d3mr10878879eec.30.1797324725534;
+        Tue, 15 Dec 2026 00:52:05 -0800 (PST)
+Received: from YUANJIEY2.ap.qualcomm.com (i-global254.qualcomm.com. [199.106.103.254])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a9308esm3002547eec.28.2026.12.15.00.52.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 00:52:05 -0800 (PST)
+Date: Tue, 15 Dec 2026 16:52:00 +0800
+From: yuanjiey <yuanjie.yang@oss.qualcomm.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v2 4/6] drm/msm/a6xx: free the preemption and
+ pwrup_reglist buffers on destroy
+Message-ID: <ayD_sKHHlL97UG0f@YUANJIEY2.ap.qualcomm.com>
+References: <20261215-dpu_unbind_rebind_display-v2-0-c54133fdf882@oss.qualcomm.com>
+ <20261215-dpu_unbind_rebind_display-v2-4-c54133fdf882@oss.qualcomm.com>
+ <sashiko-outbox-270217@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -79,178 +122,159 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-270217@kernel.org>
+X-Proofpoint-GUID: S4HxEJ1YuneJO_iIQNcRAzxSYEPnAgnc
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzNSBTYWx0ZWRfXyvGsbecxuXyP
+ RlEIdtMoZds9ArlqNa3ZYE7bDPZpWtArNOLJrI/KEEP43WkP7uZmi3ahssG2gQMPSQclxmOF9Ra
+ DdtJqCo1Zbdcsl6hLEukbqgVApQoqCLHLMQMBxMGSEA78FdmpUeiGQK2JC5MQf2cz2xDpWQbTW+
+ BHUOhyZglcw1aipac90hiPp7DeuNF4T5rD+7uHIYDj1Xr2narKFEg9mEiNUeNtlClGV0g4wyYl7
+ ITqDPbNbCp1X9GShuU0vPwFnoBW0lry4G27sE9So4jHDdfwyPGvCznRHMHcRnDd7QXmcG/rOzfM
+ UxYqkax4IOFFJEKpnYnlqlVfeGKQLP7pWwNFiTX8g3Up8FW7FWEIGT6XoMUoyff4YHNg2Vmbf3K
+ 28K6Y7M29n09mvuUVpippy6QCdWEYBJUj2Knc0Qm5J3N3YMid8fNHr6nLMywnjlQ7cOggwLVvXB
+ tiOtEDef0LCC12WKL6Q==
+X-Proofpoint-ORIG-GUID: S4HxEJ1YuneJO_iIQNcRAzxSYEPnAgnc
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzNSBTYWx0ZWRfX4iw5LcPTYtr2
+ Acnuc5ByTJTyR1sexYafBIDZBykeUZgA8INiHfB88fU2VLTEqba1lGwyw1mvkPZeLPQNKraHBF0
+ 80osCI+osuMf6wOHNymHbybNTOx4VBQ=
+X-Authority-Analysis: v=2.4 cv=BZlNQbt2 c=1 sm=1 tr=0 ts=6b20ffb7 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
+ a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=V9B4jxtMo4bz0mkpIjAA:9
+ a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10 a=scEy_gLbYbu1JhEsrz4S:22
+ a=GvGzcOZaWPEFPQC_NcjD:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 bulkscore=0 clxscore=1015 adultscore=0 spamscore=0
+ suspectscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150035
 
-Intel Haswell client processors have two DMAR units, one for the
-integrated graphics (dmar0) and one for all other devices (dmar1)=2E While
-the latter supports superpages, they must be disabled when the integrated
-graphics is enabled to avoid DMAR faults=2E According to section 3=2E1 of
-volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
-and 329001-007), the BIOS is required to disable superpages in this case,
-but unfortunately some implementations fail to do so=2E
+On Tue, Dec 15, 2026 at 08:33:25AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] drm/msm/a6xx: a6xx_destroy() frees BOs while worker and IRQ
+>   are still active
+> --
+> 
+> commit 98e6962edbf79e0cae21d36d98f3aeef899f82b1
+> Author: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
+> 
+> drm/msm/a6xx: free the preemption and pwrup_reglist buffers on destroy
+> 
+> This commit frees all preemption buffers and shuts down preempt_timer in
+> a6xx_preempt_fini(), calls it alongside releasing pwrup_reglist_bo in
+> a6xx_destroy(), and avoids re-allocating pwrup_reglist_bo in
+> a6xx_ucode_load().
+> 
+> > diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+> > index 32d09626d379d..dfdcf6c99f0b4 100644
+> > --- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+> > +++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+> 
+> [ ... ]
+> 
+> > @@ -2364,6 +2367,8 @@ static void a6xx_destroy(struct msm_gpu *gpu)
+> >  	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
+> >  	struct a6xx_gpu *a6xx_gpu = to_a6xx_gpu(adreno_gpu);
+> >  
+> > +	a6xx_preempt_fini(gpu);
+> > +
+> >  	if (a6xx_gpu->sqe_bo) {
+> >  		msm_gem_unpin_iova(a6xx_gpu->sqe_bo, gpu->vm);
+> >  		drm_gem_object_put(a6xx_gpu->sqe_bo);
+> > @@ -2376,6 +2381,8 @@ static void a6xx_destroy(struct msm_gpu *gpu)
+> >  
+> >  	msm_gem_kernel_put(a6xx_gpu->shadow_bo, gpu->vm);
+> >  
+> > +	msm_gem_kernel_put(a6xx_gpu->pwrup_reglist_bo, gpu->vm);
+> > +
+> >  	a6xx_llc_slices_destroy(a6xx_gpu);
+> >  
+> >  	adreno_gpu_cleanup(adreno_gpu);
+> > diff --git a/drivers/gpu/drm/msm/adreno/a6xx_preempt.c b/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
+> > index 1ce224a347cc2..35f6204f47619 100644
+> > --- a/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
+> > +++ b/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
+> > @@ -368,8 +368,18 @@ void a6xx_preempt_fini(struct msm_gpu *gpu)
+> >  	struct a6xx_gpu *a6xx_gpu = to_a6xx_gpu(adreno_gpu);
+> >  	int i;
+> >  
+> > -	for (i = 0; i < gpu->nr_rings; i++)
+> > +	if (a6xx_gpu->preempt_timer.function)
+> > +		timer_shutdown_sync(&a6xx_gpu->preempt_timer);
+> > +
+> > +	for (i = 0; i < gpu->nr_rings; i++) {
+> >  		msm_gem_kernel_put(a6xx_gpu->preempt_bo[i], gpu->vm);
+> > +		a6xx_gpu->preempt_bo[i] = NULL;
+> > +		msm_gem_kernel_put(a6xx_gpu->preempt_smmu_bo[i], gpu->vm);
+> > +		a6xx_gpu->preempt_smmu_bo[i] = NULL;
+> > +	}
+> > +
+> > +	msm_gem_kernel_put(a6xx_gpu->preempt_postamble_bo, gpu->vm);
+> > +	a6xx_gpu->preempt_postamble_bo = NULL;
+> >  }
+> >  
+> >  void a6xx_preempt_init(struct msm_gpu *gpu)
+> 
+> [Severity: Medium]
+> Can recover_worker() still access the freed preemption and pwrup_reglist
+> BOs while a6xx_destroy() is tearing them down?
+> 
+> When a preemption is in flight at unbind, adreno_unbind() calls
+> adreno_system_suspend(), which times out with -EBUSY, resumes the DRM
+> scheduler, and still proceeds into a6xx_destroy() with the GPU active.
+> timer_shutdown_sync() prevents preempt_timer from re-arming, but it does
+> not flush gpu->recover_work or stop gpu->worker, which is only destroyed
+> later in adreno_gpu_cleanup() -> msm_gpu_cleanup().
 
-This can result in DMAR faults such as:
-DMAR: DRHD: handling fault status reg 3
-DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f=2E2] fault addr
-0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
 
-Before v6=2E13-rc1, the superpage level used was the smallest common
-denominator across all DMAR units=2E Since the Haswell graphics DMAR unit
-reports SLLPS =3D 0, superpages were not used when the integrated graphics
-was enabled=2E In this case, the BIOS exposes two DMAR units; it only
-exposes one DMAR unit when integrated graphics is disabled=2E
+I think this is a separate, pre-existing issue rather than something introduced
+by this patch. this should be fixed by other new patch.
 
-Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-changed this by determining the supported superpage level independently
-for each DMAR unit=2E So the non-graphics DMAR unit can now use superpage
-mappings even though the graphics DMAR unit does not support them,
-resulting in the faults described above=2E
+Thanks,
+Yuanjie
 
-Various non-graphics devices can trigger these when intel_iommu=3Don,
-including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
-an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f=2E2)=2E
 
-The issue is more easily triggered with commit 9b8b84879d4a ("block:
-Increase BLK_DEF_MAX_SECTORS_CAP") 6=2E17-rc1, which increased the default
-max_sectors limit from 2560 to 8192=2E Since a superpage mapping can be us=
-ed
-for I/O requests when max_sectors >=3D 4089, this change uncovers the prob=
-lem
-on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
-connected to the Intel AHCI controller due to DMAR faults=2E
-
-The issue can also be reproduced with the following commands:
-echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
-                                                # v6=2E17-rc1
-echo 64 > /proc/sys/vm/nr_hugepages
-fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
-    --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8 --ioengine=3Dli=
-baio \
-    --runtime=3D30 --time_based
-
-Since booting with intel_iommu=3Don,sp_off avoids the problem, disable
-superpages early during boot with a PCI class fixup when a Haswell
-integrated graphics device is present (using INTEL_HSW_IDS from
-include/drm/intel/pciids=2Eh )=2E
-
-The issue appears to be limited to Haswell client processors: earlier
-Intel Core generations do not support superpages in their IOMMUs, while
-both DMAR units support superpages starting with Broadwell=2E
-
-Tested on an ASRock H97M Pro4 mainboard (BIOS P2=2E30) with an Intel Core
-i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q)=2E
-
-Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-Reported-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
-Closes: https://lore=2Ekernel=2Eorg/20260929151832=2E80069-1-johnathanc@no=
-vasilicon=2Edev
-Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
-Closes: https://lore=2Ekernel=2Eorg/56ce85d5-e0b9-407c-9a86-708111a8a509@l=
-inux=2Eintel=2Ecom
-Reported-by: Aigeus <info@aigeus=2Enet>
-Closes: https://lore=2Ekernel=2Eorg/4jYFZS1pGVz2ScQ9@mailsubfra1001=2Eprot=
-onmail=2Ech
-Reported-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
-Closes: https://lore=2Ekernel=2Eorg/5ad27a97aafbc08a8702d5b90d09cd59@poste=
-o=2Ede
-Reported-by: =C5=81ukasz Sobala <lsobala1@gmail=2Ecom>
-Closes: https://lore=2Ekernel=2Eorg/CAMmVqTEg=3DiT5-MqKZpr3iKepk3RZH2qAUQJ=
-jB6ihbuFLbxAJBQ@mail=2Egmail=2Ecom
-Suggested-by: Bart Van Assche <bvanassche@acm=2Eorg>
-Suggested-by: Laurence Oberman <loberman@redhat=2Ecom>
-Suggested-by: =C5=81ukasz Sobala <lsobala1@gmail=2Ecom>
-Suggested-by: Baolu Lu <baolu=2Elu@linux=2Eintel=2Ecom>
-Link: https://askubuntu=2Ecom/q/1565093
-Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D220693
-Link: https://bugzilla=2Ekernel=2Eorg/show_bug=2Ecgi?id=3D221545
-Link: https://bugs=2Edebian=2Eorg/1112627
-Link: https://github=2Ecom/omacom/omarchy/issues/12550
-Link: https://github=2Ecom/omacom/omarchy/issues/14160
-Link: https://lore=2Ekernel=2Eorg/03b47c34-ba4b-e91a-21a9-086dffdf8dce@yaw=
-k=2Eat
-Signed-off-by: Tobias Laas <tobias=2Elaas@posteo=2Ede>
-Co-developed-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
-Signed-off-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
-Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
-Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail=2Ecom>
-Reviewed-by: Laurence Oberman <loberman@redhat=2Ecom>
-Tested-by: =C5=81ukasz Sobala <lsobala1@gmail=2Ecom>
-Tested-by: Johnathan Chan <johnathanc@novasilicon=2Edev>
-Cc: stable@vger=2Ekernel=2Eorg
----
-Chnages in v5:
-- Move the early return from the for loop to a separate if statement for
-  better readability (suggested by Baolu Lu)
-- Skip the quirk if no iommu was detected to avoid a misleading log entry
-  (suggested by =C5=81ukasz Sobala)
-- Add =C5=81ukasz Sobala's report
-Changes in v4:
-- Resending because my email client broke the lines incorrectly
-Changes in v3:
-- Minor update of the loop to only call risky_device when there is a match
-  to avoid warnings for devices where the quirk does not apply
-  (identified by Sashiko AI review)
-Changes in v2:
-- Fixed a logical error in the description identified by Sashiko AI review
-- Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
-  DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
-  include/drm/intel/pciids=2Eh as suggested by Sashiko AI review
----
- drivers/iommu/intel/iommu=2Ec | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
-
-diff --git a/drivers/iommu/intel/iommu=2Ec b/drivers/iommu/intel/iommu=2Ec
-index 5a2e705a2f2e=2E=2Ed4a9301c0cac 100644
---- a/drivers/iommu/intel/iommu=2Ec
-+++ b/drivers/iommu/intel/iommu=2Ec
-@@ -23,6 +23,7 @@
- #include <linux/syscore_ops=2Eh>
- #include <linux/tboot=2Eh>
- #include <uapi/linux/iommufd=2Eh>
-+#include <drm/intel/pciids=2Eh>
-
- #include "iommu=2Eh"
- #include "=2E=2E/dma-iommu=2Eh"
-@@ -4143,6 +4144,37 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e3=
-0, quirk_iommu_rwbf);
- DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40, quirk_iommu_rwbf);
- DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90, quirk_iommu_rwbf);
-
-+#define INTEL_DEV_ID(_id, =2E=2E=2E) (_id)
-+static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
-+	INTEL_HSW_IDS(INTEL_DEV_ID)
-+};
-+
-+static void quirk_iommu_no_superpage(struct pci_dev *dev)
-+{
-+	int i;
-+
-+	if (!iommu_detected || !intel_iommu_superpage)
-+		return;
-+	/*
-+	 * Haswell requires superpages to be disabled when integrated
-+	 * graphics is enabled
-+	 */
-+	for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++) {
-+		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
-+			if (risky_device(dev))
-+				return;
-+
-+			pci_info(dev, "Disabling IOMMU superpages\n");
-+			intel_iommu_superpage =3D 0;
-+			break;
-+		}
-+	}
-+}
-+
-+DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL, PCI_ANY_ID,
-+			       PCI_BASE_CLASS_DISPLAY, 16,
-+			       quirk_iommu_no_superpage);
-+
- #define GGC 0x52
- #define GGC_MEMORY_SIZE_MASK	(0xf << 8)
- #define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
---=20
-2=2E47=2E3
+> CPU0                              CPU1
+> adreno_unbind()
+>   adreno_system_suspend() -> -EBUSY
+>                                   <softirq: a6xx_preempt_timer()>
+>                                     msm_trigger_recovery()
+>                                       kthread_queue_work(recover_work)
+>   a6xx_destroy()
+>     a6xx_preempt_fini()
+>       timer_shutdown_sync(...)
+>       msm_gem_kernel_put(...)
+>       preempt_bo[i] = NULL
+>                                   recover_worker()
+>                                     a6xx_recover()
+>                                       ...
+>                                       a6xx_preempt_record_reset()
+>                                         preempt_bo[i]->size <-- NULL deref
+>     adreno_gpu_cleanup()
+>       msm_gpu_cleanup()
+>         kthread_destroy_worker(...)
+> 
+> This causes a NULL pointer dereference on a6xx_gpu->preempt_bo[i]->size
+> and use-after-free writes through the unmapped vmap pointers.
+> 
+> In addition, gpu->irq is registered with devm_request_irq() and stays
+> enabled throughout a6xx_destroy(), so a6xx_preempt_irq() ->
+> a6xx_preempt_trigger() can still dereference unmapped BO vmaps and
+> program unmapped IOVAs into active CP hardware.  Because
+> adreno_system_suspend() calls resume_scheduler() on -EBUSY, the DRM
+> schedulers and ring hangcheck timers also remain active until
+> msm_gpu_cleanup() tears down the rings.
+> 
+> Disabling gpu->irq and draining gpu->worker and the ring schedulers
+> before freeing the BOs would close this teardown race.
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261215-dpu_unbind_rebind_display-v2-0-c54133fdf882@oss.qualcomm.com?part=4
