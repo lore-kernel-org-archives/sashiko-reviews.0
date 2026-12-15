@@ -1,71 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342120;
-	b=XWMPiUu+dt64Mm6DXrOB7aTeDaUBEcXyOXp4ZY+Qd/205FFhW0raIONEcBBZCc6YLvq/
-	 rpT/hrdjXnvzMo/9O4NUtaliHhZv/sHxcaCpXmxJFWiqK1Y/Z5BqAoVR4H2uWeRnoCFHM
-	 3jMCF7i6/xLbJTSkOyb0KqRoQLLeqhVElnehNZWI/8iOPtWpJ4b4yToeX3N6br51gOBRf
-	 CnKwDQ+8nRRmILxE9Nk0s1is0TowY1PtHr34QXp/s1djyIVYwLdwHOtamgwiisBeheoRT
-	 qaXPT8kUO8cQt+JJ5u+feJk3G5/Y9qeeAg0YWDlJgCrKB+WbSO9jIK2+hQaJz8fCq9w==
+	t=1797342576;
+	b=FPZ0x9HbVCWrxNIDifRr3Lx0G8EChtFLhpyxuNH/YhhMeaTiBFc5Acs9wJLdckzAXhS/
+	 gYIn3Xi08j5+CRA1ZkTNEumYWSUI1d40RR+O/eYnriGcO4wLoZyVDC/6l6Ep18g/yvxRi
+	 6VStUEMKLDnQOgdO7Gjn0O6AnlCgCTKT3iVJvqFxGIhy2pBWrZI46BY0aTH9ZJkBckAkg
+	 +5w8RwXt4Dqj6NXixXS66zJhQIOYCUG73N5F5w/v6EXxs2Xti0GnwFwSQ5zuRuFjGNSr8
+	 i8yW6OFxIDLpWaji60u5vedHDj6e0V44B5hkRfX8Oqmla+1l76EopcI+x7SG2DJPhnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342120;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342576;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TRGy/FqJYbmDbvMGRek8CZJr9xP7a+HNXWFLMX1jNEI=;
-	b=Kbr+kp3mSGTAMJRqeYD8/DbqhucJu/XjfRl05rWbltShTiOWv+iO6RWdd9lCHfOo+f3C
-	 x1N1QjoQxmJ05WIkxylNvLlkXnweGcYIZeA235+GyZtNDmG43SWMrOSS8URxbytYgMxl/
-	 4mF1l5X0MFO184yM9zwXd8X5dqWBPWYTvbGUrQ9MQLxojPFqS8cNN9sw5Ow5rAarK66Eq
-	 CJD+WJlHFNa+ld8X48T7CCB10hmzO1F06Z7RfpudjxeMCjv47KxPeBzMXpopBbrWEScek
-	 XpflUGpWSlvAxUjbfNldb92kU/22bWqkxUmNelLutH+CJBbPBztryasdNNm/xujKXkw==
+	bh=lexwGFY100x9sSOH+fngIoPjOJzKXk4I4eYMRycIua0=;
+	b=oIv2dF/PufwbawP5c5RWRq9e/e1bUdQjIZ1CGcn9++sMsWGjrhJAw+TTOOxgJ+xegG8g
+	 5jWhLM2zsMGbZJowxsMXoMyscwgooi/Mm6DFnRcI7Wma9VXPh7/lY64xHsL6FVtVLRaF9
+	 aLX2k7unoA3OoaPL5k6xxaYPT+svd06xIIS1C56rdASJwM/P1t4UJQw9vcahpzVvrH7ZH
+	 IGvOdZT//v4joU5QF8u8hLkyBUGiBvR/XmT0alzHTKUdNBSaNdZehvuURIFyqwHV3wpTx
+	 XyLXoQg3gVzJy6wXe81tnS5zv8xYisVFepHbpyltHRp6WKgFSXemIJPnlPPUJgWyrYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nxuKYi5u;
+	arc=none smtp.remote-ip=95.215.58.204
+Received: from mta1.migadu.com (out-204.mta1.migadu.com [95.215.58.204])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABBB606A324;
-	Tue, 15 Dec 2026 13:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ABBB606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 4569b0aef88d11f19a56ed5b684f684d-20261215
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NO_NAME, HR_CTE_7B, HR_CTT_TXT
-	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME, HR_LANG
-	HR_MAILER_MTBG, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
-	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_PRE_RE, HR_SJ_WS, HR_TO_COUNT
-	HR_TO_DOMAIN_COUNT, HR_TO_NAME, HR_TO_NO_NAME, IP_TRUSTED, SRC_TRUSTED
-	SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS
-	DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD, CIE_GOOD_SPF
-	GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:611b0692-2d17-4a0a-ad96-fa6d7b0a1735,IP:10,
-	URL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:5
-X-CID-INFO: VERSION:1.3.19,REQID:611b0692-2d17-4a0a-ad96-fa6d7b0a1735,IP:10,UR
-	L:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:5
-X-CID-META: VersionHash:7db8b62,CLOUDID:48e91fbb603aecd79fad4c56586862c4,BulkI
-	D:261215171216SDZEQX7Z,BulkQuantity:3,SF:17|19|38|64|66|78|80|81|82|83|102
-	|127|153|841|865|898|1209,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,Fil
-	e:nil,RT:nil,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DK
-	R:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 4569b0aef88d11f19a56ed5b684f684d-20261215
-X-User: lienze@kylinos.cn
-Received: from [192.168.3.106] [(111.193.136.161)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 509101218; Tue, 15 Dec 2026 21:41:46 +0800
-Message-ID: <51ae30b1-5b28-413c-8a8d-e55c2a9c5347@kylinos.cn>
-Date: Tue, 15 Dec 2026 21:41:41 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18CE606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 13:49:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E18CE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nxuKYi5u
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=9PI8Km1XSAcAeoW/+qp3/qT3yCA5QblyxofHWOOassA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797342574; v=1; x=1797947374;
+ b=nxuKYi5uqt7uQWrsM0Spje7XJWUqkL7RYyWt7KjFm1r6BkvphWVtwVBo8Xy6yZrx0L8pI+Ht
+ Cd/VLk0YiuDwa2l0xFHWofifbGzNig8AOiCtBVDxW/OHiTFg2Z40N+18cFPRbpM8BA4EXusKInL
+ PjjjCzNz+UrNrepH3diBEyyo=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id ad0b44913483068b;
+	Tue, 15 Dec 2026 13:49:32 +0000
+X-Mizu-Trace-ID: ad0b44913483068b
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Quentin Perret <qperret@google.com>
+Cc: sashiko-reviews@lists.linux.dev,
+	kvmarm@lists.linux.dev,
+	Oliver Upton <oupton@kernel.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH v2] KVM: arm64: Retry a protected guest's fault when a pin returns -ENOMEM
+Date: Tue, 15 Dec 2026 13:49:26 +0000
+Message-ID: <20261215134926.3646380-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <CAPwzONnJ6PiChq-mSSEhJaF6XuEovSsZbeTcXjgaSkSAQ8+nAw@mail.gmail.com>
+References: <20261215091156.2373660-1-fuad.tabba@linux.dev> <sashiko-outbox-270294@kernel.org> <CA+EHjTxXu1ft5J-Nb8-LeTTk95aooJ6EadYqt=6HHkwVc=_U9A@mail.gmail.com> <CAPwzONnJ6PiChq-mSSEhJaF6XuEovSsZbeTcXjgaSkSAQ8+nAw@mail.gmail.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -75,79 +69,68 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] selftests/damon: skip drgn-dependent tests when drgn is
- missing
-To: sashiko-reviews@lists.linux.dev, Enze Li <lienze@kylinos.cn>,
- sj@kernel.org, shuah@kernel.org
-Cc: damon@lists.linux.dev, linux-mm@kvack.org
-References: <20261215090246.686895-1-lienze@kylinos.cn>
- <sashiko-outbox-270278@kernel.org>
-Content-Language: en-US
-From: Enze Li <lienze@kylinos.cn>
-In-Reply-To: <sashiko-outbox-270278@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi sashiko,
+Hi Quentin,
 
-On Tue, Dec 15 2026 at 9:12:02 AM +0000, sashiko-bot@kernel.org wrote:
+On Tue, 15 Dec 2026 12:28:43 +0000, Quentin Perret <qperret@google.com> wrote:
 [...]
-> 
-> [Severity: Low]
-> This fixes a bug where both selftests fail instead of skipping when drgn
-> is absent.  Should this include:
-> 
->   Fixes: 4ece01897627 ("selftests/damon: add python and drgn-based DAMON sysfs test")
->   Fixes: 10725cd2b09a ("selftests/damon: test no-op commit broke DAMON status")
-> 
+> The original discussion was about the VMM giving pinned memory to a
+> pVM, but I think Sashiko's comment here is a bit different.
+>
+> Running out of memory budget under memcg, or running out of
+> non-moveable pages in the system isn't something we can blame on the
+> VMM. We really shouldn't livelock the vCPUs in this situation, IMO.
+> So, unless there is a better way to differentiate the reasons why we
+> got -ENOMEM back from pin_user_pages(), we can't just outright repaint
+> it to 0...
 
-Thanks for the catch!  I'll add these Fixes tags in v2.  I noticed
-that you've pointed out similar omissions in a few of my recent
-patches, so I'll double-check the trailers before sending patches in
-the future.
+Yup... I missed this.
 
-[...]
-> [Severity: Low]
-> Can drgn_available() silently skip tests even when drgn is installed, if
-> the which binary is missing (as in minimal containers or initramfs
-> images)?
+We could make GUP return -EBUSY when a folio is left unmigrated, and
+-ENOMEM only when an allocation fails. KVM would return to the guest
+only on -EBUSY, wdyt:
 
-Hmm... Yes, indeed.
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 82917dc9465ac..6b559886aae9e 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -1875,9 +1875,9 @@ static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
+ 		kvm_send_hwpoison_signal(s2fd->hva, PAGE_SHIFT);
+ 		ret = 0;
+ 		goto dec_account;
+-	} else if (ret == -ENOMEM) {
++	} else if (ret == -EBUSY) {
+ 		/*
+-		 * GUP returns -ENOMEM when it can't migrate a folio for a
++		 * GUP returns -EBUSY when it can't migrate a folio for a
+ 		 * long-term pin, e.g. while another vCPU is pinning it.
+ 		 */
+ 		ret = 0;
+diff --git a/mm/gup.c b/mm/gup.c
+index 2b405cce2ca5c..1b9264ccfa27d 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -2377,10 +2377,13 @@ migrate_longterm_unpinnable_folios(struct list_head *movable_folio_list,
+ 			.reason = MR_LONGTERM_PIN,
+ 		};
+ 
+-		if (migrate_pages(movable_folio_list, alloc_migration_target,
+-				  NULL, (unsigned long)&mtc, MIGRATE_SYNC,
+-				  MR_LONGTERM_PIN, NULL)) {
+-			ret = -ENOMEM;
++		ret = migrate_pages(movable_folio_list, alloc_migration_target,
++				    NULL, (unsigned long)&mtc, MIGRATE_SYNC,
++				    MR_LONGTERM_PIN, NULL);
++		if (ret) {
++			/* A positive value is the number of folios left unmigrated. */
++			if (ret > 0)
++				ret = -EBUSY;
+ 			goto err;
+ 		}
+ 	}
 
-> 
-> When which is absent, subprocess.check_output() raises FileNotFoundError,
-> and the bare except turns that (or a KeyboardInterrupt) into False.
-> Using shutil.which('drgn') is not None avoids the external which binary,
-> the subprocess, and the bare except.
+I'll send this as v3, with the mm change as its own patch.
 
-Truth be told, I'm not familair with shutil.which(), but I'll try it,
-and if it works well, I'll switch to it in v2, so that we don't depend
-on the external which binary at all.
-
-[...]
-> [Severity: Low]
-> Should drgn_available() be checked before starting kdamond rather than
-> inside assert_ctxs_committed() (and after kdamonds.start() in
-> sysfs_no_op_commit_break.py:main())?
-> 
-> Right now both tests write sysfs and start kdamond before checking for
-> drgn, so if kdamonds.start() or kd.commit() fails (for example without
-> root privileges or when another kdamond is running), they exit with 1
-> instead of skipping.
-> 
-> In sysfs.py, placing the check inside assert_ctxs_committed() also
-> repeats it on all four calls and exits before reaching the non-drgn
-> test_memcg_filter_memcg_path_staging() subtest.
-> 
-> Checking drgn_available() once upfront in
-> sysfs_no_op_commit_break.py:main(), and in sysfs.py:main() after
-> test_memcg_filter_memcg_path_staging(), avoids mutating sysfs just to
-> skip and preserves non-drgn coverage.
-
-Nice!  I hadn't thought about kdamond failing to start before we even
-get to the drgn check.  I'll move both drgn_available() checks into
-main() in v2.
-
-Thanks,
-Enze
+Cheers,
+/fuad
