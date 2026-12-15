@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797362668;
-	b=0/7JLKvc31p/c5pbqVvff/NIu5ICGGsIyp8sfhG8khgWGdANEJsYEcHA7DSrdRzMGRf6
-	 5XtZ/JBob5NMsEj4+qeurhcKBPIXnHe3wkMywdfRC1rptS9fDi1l1CfFU9za0oiGj3yxl
-	 Kqb2yOUgGQeHcNZ0yED8yOio+SOh+kGi1/bSjlfm3v14vMjNTH5mRo9CJ/WI9OWrcJ1y8
-	 RsXHS4hC5DefCo707FXc7erJbCStnini0zYJCDWoysxQGw/DmJOAqaB6UJZRsi9elo2qu
-	 k21yGiMUCUvn69Ic93eEr/MxUwUWn3UbwAsZQN9DWq/2sE5aOGy8Lud4i0avYn/B+Lw==
+	t=1797362754;
+	b=lLqDEzfk1Sl7cTco8OF+BCYYanf85ohY0qETE4eJnYac+UsIoRgBo9UN+IP3B+fgly8w
+	 0dnCD6OKtOCqG3i7bjaXIlrqDGX85klsYw4wSCzyLWPIxNcn15rHXTOl1cjUJb6wEDThd
+	 3Wgt37acPeC2wFUD8BUvMwlJkrX2kylboDLkfiE3Zwxmu9SskdGL5xme7n2HkW+pI0348
+	 dP/WVDLkQo4vinWKffUY9W5E6ICjDRnpUiXqEopfbciYa5Ko+/JB9/Swsrug0X7ovW3n7
+	 CUWO0MZsjrYTLUeTVJm4mazKRhsSfYRwBNWRMg3SQVMwOqK+4ouwH2h9R8QQRTcpKlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362668;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EmHJbsTxKLyFMkUPEWufarWpiOrDLJO7VJ/thz5F71U=;
-	b=kYMwdldHYXcOg9VQZOplW5x1RqdjEkb+TwDLIjb7QNDWocTD0sN0cndr09/uC6Et9nvm
-	 7zGOeqRSy1Rz6N/5Web4NwRYTDdP0nzHug+07H7EiefQCTzmRsjbFj/DDBz9SF/9jaE7+
-	 9JROxN1S4tnMHvTNAr1I/5NQgqDP7gUHYohdEoUsIG4q+JuqNp7LLrPWMUEvCkfc57dGJ
-	 mCGYNokOCoYytw/kvurWyLwwd7/TOWV+NEXMU8QDA9hf1yONmQAuRVpU52rHMX8pEn5Y2
-	 owOXgoLQHkKj+M6I6Ks9cZOsJmEzTdEpNFQ8SPpb7lnksMxeHDEVnoDDKhZ8wHoCKhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362754;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=UCsFmvA0G9jkvrJb0DK3lMNl0weIMjTIqKN84coN1qw=;
+	b=C0W6vt7eiDr0n3DY5jdsvEatqFro9C2Qnx/TMhRQOuXIOeyPK51vrfvHMSS3Pq4KwSay
+	 l4dImnrqJkbD0dkOkzIuLvnAK4WAI/k4Cn1lHf44LwUsujCdCIUEAtL0krQoMrp9sTWKH
+	 mcXoDYy/5chOPSmpRO/PA7T0X2wDEMRcjjmBk8cA0JX76GJQ0xP4JmlQFbIJtoaiwYcb3
+	 WPueh0sp6jHxxNyCivZz+PQ6fc+RTp0EQbTAsMolRHyvlcWfW61rVM7IW10pzckRIncXD
+	 YEzjl8yrkqnfStzqd8gk0kEgvgdIRCTBG6jE7Cu/ty/CbJ+Sc3EZBUKPRQrPf8AnRLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUhcVwcJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRjw1oi4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D9DC606A327
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 19:24:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A465606A33B;
+	Tue, 15 Dec 2026 19:25:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUhcVwcJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 290791F01566
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 19:24:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRjw1oi4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE48D1F00936;
+	Tue, 15 Dec 2026 19:25:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797362668;
-	bh=EmHJbsTxKLyFMkUPEWufarWpiOrDLJO7VJ/thz5F71U=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YUhcVwcJotG5D6VLNRxQun5j1g3kwp0rkGCQfYwtNiiznIkVBsnfRshIFkZFWHUSq
-	 2QHL2h1WnUOwL3mQwq8cyYdwrp8CfMOMJCzQpYvAMKsiI8iEcEYOdQS2exKmKqpkaN
-	 5IyxDA5b0hQOOAaeUMrJ2xn6eIQjgRsOFZmcKJEhtDMF8Dnive5qD5AgTC7rScYBUY
-	 4I2DPhHDD7RcgIIEqFaF7DHuNfdgXmDKmlhBUzVyMW8Eg8vEc6daWAWsvWBbjO4T5U
-	 bH345DsGcQ8LyFni+jDLjCea8W/PzM3RtmL/J1kw1O5xWCvyrHEw6huFmYKnN0GdRx
-	 f36owWAbo3bXw==
-Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7dbbe2c9569so341028137.2
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 11:24:28 -0800 (PST)
-X-Gm-Message-State: AB4q+uF7/vziGGwwbXxKHBRfPBGU5eatLna1y3SJj4theb1qwq7vzeTZ
-	yS2M1xUwvrl5z7dpBfj264kn0dfx7p4fECLjw3mptvkwYiuPXqwHdyJF6U3XkE1HEeoHXh3GQCa
-	sUm8EP9m3TJ/KP27F/FNnu9oexfI/+Kc=
-X-Received: by 2002:a05:6102:2926:b0:7db:ea6:922b with SMTP id
- ada2fe7eead31-7dbd0267bd5mr253907137.21.1797362667496; Tue, 15 Dec 2026
- 11:24:27 -0800 (PST)
+	s=k20260515; t=1797362753;
+	bh=UCsFmvA0G9jkvrJb0DK3lMNl0weIMjTIqKN84coN1qw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mRjw1oi4JdDignxaDzaX1/e9ltf+aCYxIh+uIJEbYY+hZLhwWepDL8Vvl7G2j66gG
+	 NwuZGcz3KaLSlunk5nHcXyQE34lT0SwM4yvEI6HDH68iTIaS5bXrFreOlPiLHXE6vj
+	 PgWoBOZnWvYZNapl7x0Iw6A8Hf9Bgh1JuaHrrJK+tLGVSll9pDEsNQftli9adbmOYB
+	 rm8R+Ko4X2pXyI/VkwT4xpNrycKNkgOqas97Fbrofvk8d0KxX+GGbqs5kEEhmLaSBb
+	 9vMdd7JMxJMNYSd24PaooZo8XLAzj6Rmlj85CVhziC76KMdBsNyVnyuMsKpXr1d/7M
+	 0jfXPMhemZwZw==
+Date: Tue, 15 Dec 2026 21:25:48 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-rdma@vger.kernel.org
+Subject: Re: [PATCH rdma-next] RDMA/rxe: serialize the request queue peek in
+ get_req()
+Message-ID: <20261215192548.GF32164@unreal>
+References: <20261209083010.315263-1-mjambigi@linux.ibm.com>
+ <sashiko-outbox-258321@kernel.org>
+ <723b86b6-59c1-4cf6-a40e-5594e9b946a8@linux.ibm.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,38 +58,120 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215131554.799168-1-liuxiang.277@bytedance.com>
- <20261215131554.799168-3-liuxiang.277@bytedance.com> <sashiko-outbox-271323@kernel.org>
-In-Reply-To: <sashiko-outbox-271323@kernel.org>
-From: Barry Song <baohua@kernel.org>
-Date: Wed, 16 Dec 2026 03:24:15 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4xFeUb9aR1zXYTywD5=uROeWxOnraw3ic8o-bjGC1mG5w@mail.gmail.com>
-X-Gm-Features: Aa3M54o60tp7rgY5YMvQCw4TcVvUoMllKih8RL0o7cHVNz7ae_pFgy2IE7TBC8E
-Message-ID: <CAGsJ_4xFeUb9aR1zXYTywD5=uROeWxOnraw3ic8o-bjGC1mG5w@mail.gmail.com>
-Subject: Re: [PATCH v2 2/3] mm/mglru: drop set_initial_priority() from lru_gen_age_node()
-To: sashiko-reviews@lists.linux.dev
-Cc: Xiang Liu <liuxiang.277@bytedance.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Kairui Song <kasong@tencent.com>, Bo Zhang <zhangbo56@xiaomi.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Yu Zhao <yuzhao@google.com>, wang lian <lianux.mm@gmail.com>, linux-mm@kvack.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <723b86b6-59c1-4cf6-a40e-5594e9b946a8@linux.ibm.com>
 
-On Wed, Dec 16, 2026 at 3:22=E2=80=AFAM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] mm/mglru: premature OOM regression before priority cap in
->   lru_gen_age_node()
-> - [Low] mm/mglru: inaccurate commit message and misleading Fixes tag
-> --
+On Wed, Dec 09, 2026 at 02:53:09PM +0530, Mahanta Jambigi wrote:
+> 
+> 
+> On 09/12/26 2:32 pm, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 2 potential
+> > issues to consider:
+> > - [Medium] RDMA/rxe: get_req() adds repeated req_pkts.lock irqsave
+> >   acquisitions
+> > - [Low] RDMA/rxe: mismatched syzbot extids in Reported-by and Closes
+> >   trailers
+> > --
+> > 
+> > commit fb34cfedb6da7220816fd0757a133c43242841b2
+> > Author: Mahanta Jambigi <mjambigi@linux.ibm.com>
+> > 
+> >> RDMA/rxe: serialize the request queue peek in get_req()
+> >>
+> >> rxe_resp_queue_pkt() links request packets with skb_queue_tail() under
+> >> qp->req_pkts.lock, while get_req() peeks the same queue with skb_peek()
+> >> without the lock. syzbot reported a KCSAN data race on qp->req_pkts.next
+> >> between the producer and the consumer:
+> >>
+> >>     KCSAN: data-race in rxe_receiver / skb_queue_tail
+> >>
+> >>     write: skb_queue_tail <- rxe_resp_queue_pkt <- rxe_rcv
+> >>     read:  skb_peek <- get_req <- rxe_receiver
+> >>
+> >> Take qp->req_pkts.lock around the peek. The lock serializes the access
+> >> and also publishes the skb and its rxe_pkt_info, which are initialized
+> >> before the packet is queued.
+> >>
+> >> The queue lock is the one skb_queue_tail() and skb_dequeue() already
+> >> take, so get_req() adds one lock/unlock per request on the receive path.
+> >> A lockless load of qp->req_pkts.next would still race with the locked
+> >> insert and would need producer-side release publication.
+> >>
+> >> I reproduced it with a KCSAN kernel on rdma/for-next (based on v7.4-rc2)
+> >> and rxe SEND traffic: the unfixed kernel reports the race across roughly
+> >> 2.9M messages, while the fixed kernel reports none and unrelated KCSAN
+> >> reports still fire.
+> >>
+> >> Reported-by: syzbot+96410bbea3c2f06f292f@syzkaller.appspotmail.com
+> >> Closes: https://syzkaller.appspot.com/bug?extid=6399057c18cbdc3e3605
+> >> Fixes: 8700e3e7c485 ("Soft RoCE driver")
+> >> Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+> > 
+> > [Severity: Low]
+> > Do the Reported-by and Closes trailers refer to two different syzbot
+> > reports?  Reported-by has extid 96410bbea3c2f06f292f, while Closes has
+> > 6399057c18cbdc3e3605, which could close an unrelated bug or leave the
+> > intended one open when this patch is merged.
+> 
+> The two hashes are different identifiers for the same report. The
+> syzbot page for extid 6399057c18cbdc3e3605 gives exactly
+> Reported-by: syzbot+96410bbea3c2f06f292f@syzkaller.appspotmail.com;
+> the Reported-by hash is not the extid. No trailer needs to change.
+> 
+> > 
+> >> diff --git a/drivers/infiniband/sw/rxe/rxe_resp.c b/drivers/infiniband/sw/rxe/rxe_resp.c
+> >> index 1b7f317372259..3b312a9b15639 100644
+> >> --- a/drivers/infiniband/sw/rxe/rxe_resp.c
+> >> +++ b/drivers/infiniband/sw/rxe/rxe_resp.c
+> >> @@ -58,8 +58,11 @@ static inline enum resp_states get_req(struct rxe_qp *qp,
+> >>  				       struct rxe_pkt_info **pkt_p)
+> >>  {
+> >>  	struct sk_buff *skb;
+> >> +	unsigned long flags;
+> >>  
+> >> +	spin_lock_irqsave(&qp->req_pkts.lock, flags);
+> >>  	skb = skb_peek(&qp->req_pkts);
+> >> +	spin_unlock_irqrestore(&qp->req_pkts.lock, flags);
+> >>  	if (!skb)
+> >>  		return RESPST_EXIT;
+> >>  
+> > 
+> > [Severity: Medium]
+> > Does locking qp->req_pkts.lock in get_req() add more than one
+> > lock/unlock per request on the receive path?
+> > 
+> > For multi-packet RDMA reads, read_reply() sends one MTU chunk and
+> > returns RESPST_DONE while leaving the request skb queued.  do_task()
+> > then loops back into rxe_receiver() -> get_req(), taking
+> > qp->req_pkts.lock with IRQs disabled on every chunk.
+> > 
+> > Even for single-packet requests, cleanup() still acquires the same lock
+> > in skb_dequeue(), and do_task() runs a trailing get_req() to see the
+> > empty queue.  Each extra acquisition contends with RX softirq enqueues
+> > in rxe_resp_queue_pkt().
+> > 
+> > Dequeuing the skb once in get_req() via skb_dequeue() (as
+> > rxe_completer() does in COMPST_GET_ACK) and caching it in qp->resp
+> > until cleanup() or drain_req_pkts() would fix the race with a single
+> > lock acquisition per request.
+> 
+> On the lock frequency: correct, get_req() is called once per MTU chunk
+> for a multi-packet read (read_reply() returns RESPST_DONE with the skb
+> still queued), and there is also cleanup()'s skb_dequeue() and the
+> trailing empty get_req(). The commit message's "one lock/unlock per
+> request" should have said "per get_req() call".
+> 
+> I kept the lock as the minimal fix: it is the queue's own leaf
+> spinlock, already taken by skb_queue_tail()/skb_dequeue(), and the
+> critical section is a single skb_peek(). Dequeuing once and caching
+> the skb in qp->resp would reduce the acquisitions but changes skb
+> ownership and the cleanup/drain/replay paths, so it belongs in a
+> separate change rather than this race fix.
 
-Yep, I've checked Sashiko's comment, and there's nothing wrong
-with the code here. We just need to squash this patch into
-patch 3/3, making it a two-patch series.
+There is same patch in the ML.
+https://lore.kernel.org/all/20261209131052.1265957-1-omermetekaya0@gmail.com/
 
-Thanks,
-Barry
+Thanks
+
+> 
