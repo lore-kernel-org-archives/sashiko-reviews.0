@@ -1,93 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341461;
-	b=b87vGY4EbpchqM7URw1PGGpeVO8TRKxuEpgOtnMsAL2UQuFRtdWhGsW4NBKlakryxDmp
-	 Y46Vc020I5/ErF2NyjMB1OedvpieEGYraU17Y/O0pDMP+zy/vnkDdk7AuF5i/JzcWMhZ3
-	 a0DIAgKgA1lICP6a2BpGgw4/Ky/7V424PE0rZTl5ixFYlG1p89jaWiXHsq6I1KiS+Q4Dc
-	 94OirGwrFvOnQsZjgtBan2NWD2gqTtPjedvDGsP9T5r4/RCWNVgtdWKDnBnF2psZJKjzk
-	 zFyWhXzgRUKnblTOiv3J5MpVURmDkbf9FoynOfymqXDIlfsfWPDdzsXIAiaB9CAKqNA==
+	t=1797341783;
+	b=B+Xc0VmKxZG+UGaRztW8mYmFHfQPdktWAvTBFRWQpAVbNXO0FsJkp8vERBzNChvLI0Ic
+	 s+AeF8yDU7YeLjGb70dtIOauzn9eryptCvis6+KDNcbqxYWYdFuV659sCByHXebBxLTXt
+	 jB8x0ChgzGuwEgsYWJso9TdiEm1gPLmJNLKK04oRAYtUrpl2oAqYSyETnwB9oQpZcUurA
+	 g0+eC0CHvPfvqzap6uUg6UOu2/OtAisLA6WcEAWj2OVZEtnwP6Lml0GtPIw9fZk+jYtVn
+	 ikdSJfnsOe3JtZtjNkExg5r0x+BU2oEqOZVV2eHvyvpvGbBbBB32d4XgG9+3unrWcXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341461;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gC8S8XlkDj7vjxKPSEEkEeTJfyZ7WQBZUwf1PnjvB/0=;
-	b=pvx8uDd0edobk6qfBgd+lTVAgqQzDf7Vp518fLiDuQi9siWanoWBGy2/UC77zchFFzXG
-	 om/+I/J1ZU5h2UjXV61jmWmq2YsZEKcFSxDcSRYLkf3Km3zvYyGzRe7ReogeGsKm3lc1G
-	 4K4XoHbcmLbMhM6ITseIJ9VjmIpxLrLdHNVVVz1HyXpWu1wrP38j7Yn3+e8vYh5XEmPAh
-	 ToYi74JJuA7eGMhsLiAdjpSEbZtCsiDdiZmNBJKMZ/3k0ExMjk+r43bG7tMZzkdkkc6A0
-	 Vu2RRIdY0+/BSSJEPZx4tj3geyhlBMkQ3NI5IRBoucqcrsk6vE203xVBNxNK4AMUhRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341783;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
+	bh=2Tcwh7lVj4/f5Xzq9cYB6fXtfDyqRp0UZlvprhHARPo=;
+	b=Cn5/sZ2vaXKHbpqMmN7tH9q4HDUwTNIjgGdzvuRdSutqEHfrVLOq73vHPpA7INxpH8ro
+	 8AAYtlMNewxNqDAGESmR4RTKm/qKgMSnJnvCSgg/qAm7C2ErjzVWWXihokEh1lZ0PScFu
+	 nfrdZJ7bvGSPTfebCuMrnXt4EfrI3kG7YJC9iI1uMW6bJQPso0+wbDdy3gEcsnfTks3+q
+	 XV9RlEKF+rrw32QvuRQehJ2YDcYU8cLTjQ/oK3hBJ1k1SeaA65sMVELwM5KCzlhDOeOX4
+	 avOFnhw3CGdQzBF2XTcGywoi5GTdFTPQkyeOWvbN4KBX9EcrA+gNmj/Fa6Xatj9W4FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YwoCX8Yy;
-	arc=none smtp.remote-ip=209.85.167.50
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zAn8gZ8c;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B0D606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 13:31:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B0D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3382F606A326
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 13:36:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3382F606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YwoCX8Yy
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso481204e87.0
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 05:31:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797341459; x=1797946259; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gC8S8XlkDj7vjxKPSEEkEeTJfyZ7WQBZUwf1PnjvB/0=;
-        b=YwoCX8YyMOfp4xvlCUPOYhHA+pUiydw4dzTTdflA6FXl+Yy4sO94pXHydjws0uhqwS
-         CeRHhrhvxeGxf+BxM7loPfTyujwSuuFp/aS7W2TSR7pWxxb74ckHaL4JfQkccy9eZglz
-         mLSneef0FxjmdSWKt1N/Q7b6uqfIaKygpwBCpRN3xNn41fLFTc8R10eQRr9A9zH79S97
-         9qaxozTlyt3jjneuRIfsBUm0DmU7mC7reH41ggqxtFggjlq+c/aSlQGtsbo33xft0Oto
-         YjoYqKmNJ3DleL0rzax5Xde0k5zS0nlx9mWhXKZEhspty4tF9kSYhGzlAMbsdgbHRGHK
-         O0hg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797341459; x=1797946259;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gC8S8XlkDj7vjxKPSEEkEeTJfyZ7WQBZUwf1PnjvB/0=;
-        b=WxpuaShck1INdupKFHm9hGboOMb+63VO7/A/Tt3lEuBPPdi25aVuYd6U9cQpyy96OM
-         FqqtmtO9oI15Se8nACyMLqAZ0s5FotEjzjnnxEND4FAeVz3oICkaMV/aJTFNRCY7InqT
-         cNdTeHGCfqdlmPJhxLxgT/gQZxgiImDVBeM7SlS12rKWDkAA6Iz7QYCiWNI81Bj6TnDz
-         dHqdcWvz9A9L9g49wDcFIZ0Kj1SMWusxPkgcIvTTKE+FNXMu81rLxSHBmjwBV0WpFB48
-         DntnFbWv0PHR8qw+8q5MXyIIdA0XjLuMVT28Nu3n8ZJv2a+GgfzuwYJJKkegc44cbK0o
-         +UjQ==
-X-Gm-Message-State: AB4q+uHvMsQjzgfdRfYtVCIBMiMkW8elsut3mJd79TicC1/Otpvdu9vq
-	ELOeg52QZTFrVjfL86K4j21Mj9Xvp+YXQsjj0sTBAXZKjhbGulG5WrgNah31HLAJ
-X-Gm-Gg: AZFdTZdEH7eHjPA3a/FoRGIjFO1r76knX12uvwsOZ5imgWgSh2ZVa5x1FHV4o54iAdL
-	yHmr6D2syC9HIUCkiqlbfQg4y+u8eMdMPdErdGZXE1iT2qSla5KX1t5ZhUg/8OwuHnmeerHU7Xy
-	QlO2saqDkphgL5HKRsNYJR3cqULSu0sI3UWeujoXTgsINGehNAcglxEVDn9SOz5mKMzAuv8XLJ6
-	Ar689hPkS/yThEyJCN6Pa94PI03hnynj73lk5nIN+5fE6v7l/+a6l//moOlUvRG01eyTbxNEHom
-	JhvksMl3Pn3sXz8Mw70zpf2LQXEfODmJZpPjw2cBPkqAL4UOb6pHflgNrFENGQ16/ktuELCeuGh
-	4QcM42E+KQMucD1d4yfz80uc127Xd6DwwJ0yEeLiqWRhZ0PFDyiAyyU2Z/srItNxv92/FP9Fvxv
-	QZQq8UVse5gQ5Rwn9zJCNh/UUj9mPubMcprdr+18Scsgl/3eUkhGTDYZ722XqN2jVA+ZeTYj38M
-	I3XvHSV81X24uCKyCgBuRIy67R0X0+o4Bf9gnb+6cyds8IG0MwsHleLk5KPNYe2M9RR/+XLmna8
-	LAYVG/h44201gpRMADxkTEc0zKR7p6VzYCOu/2BpndPQSsNYrTnfbLHu8uYGiZNM+zZ8AOIi4Mh
-	N4R3vx/H0P+W4KS8q/pFdPg==
-X-Received: by 2002:a05:6512:4024:b0:5c1:ad16:20fe with SMTP id 2adb3069b0e04-5c518979e6bmr2558682e87.46.1797341459072;
-        Tue, 15 Dec 2026 05:30:59 -0800 (PST)
-Received: from localhost.localdomain (nat-239-161.ksat.no. [192.146.239.161])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040bc67sm464537e87.50.2026.12.15.05.30.58
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 05:30:58 -0800 (PST)
-From: Odin Bjerke <od.bjerke@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zAn8gZ8c
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 0A493C08CBD;
+	Tue, 15 Dec 2026 13:36:38 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 534B960080;
+	Tue, 15 Dec 2026 13:36:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 90308103C1BAB;
+	Tue, 15 Dec 2026 14:36:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797341776; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=2Tcwh7lVj4/f5Xzq9cYB6fXtfDyqRp0UZlvprhHARPo=;
+	b=zAn8gZ8cDlRi+iprOkqiJvDGVOv5jPIX1f6CDeaKSAqn+AA+QUSOKrZY+pJN0KqAmmLEPs
+	+WaoygmhiNlN6WO5JOoqo+Vqo11A6iqJDFJe/z82jJyZoKNmF3LE4iyfq2TAIe+Hvd5Aq+
+	w4VqovqGgt+p9iRdkN0MMc9M2tol9N15IHL75HRrTYqdXSlwIkAHOJdRjEGQG/ao+ooPwt
+	cTrF3sGfalkQPOBYn7uOTz7FAaiLxJAjCCxwRBMId6TrDP2EMImAe6xxuZC/zfZCothTiV
+	9NoiIJZzw28bKa6jBxAfTOKBH8N/efOEctMFkJ4LWsvInjjttGO1m/DB8M3KMA==
+From: =?UTF-8?B?QmVub8OudA==?= Monin <benoit.monin@bootlin.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: Odin Bjerke <od.bjerke@gmail.com>,
-	linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] arm64: probes: Reset BTYPE when simulating an instruction
-Date: Tue, 15 Dec 2026 14:30:51 +0100
-Message-ID: <20261215133053.12464-1-od.bjerke@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <sashiko-outbox-270444@kernel.org>
-References: <20261215104727.74721-1-od.bjerke@gmail.com> <sashiko-outbox-270444@kernel.org>
+Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+Subject: Re: [PATCH v2 3/4] clk: metanoia: add MT2824 PLL driver
+Date: Tue, 15 Dec 2026 14:36:14 +0100
+Message-ID: <zW9OJuGQT2W71_DGKbjbBA@bootlin.com>
+In-Reply-To: <sashiko-outbox-268931@kernel.org>
+References:
+ <20261214-mt2824-clk-v2-0-ef58d51270ff@bootlin.com>
+ <20261214-mt2824-clk-v2-3-ef58d51270ff@bootlin.com>
+ <sashiko-outbox-268931@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -97,47 +71,91 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, 15 Dec 2026 11:00:44 +0000, sashiko-bot@kernel.org wrote:
-[...]
-> [Severity: Medium]
-> Should update_pc() be marked __always_inline or __kprobes?
->
-> Plain inline does not force inlining, so under -Os or instrumentation the
-> compiler can emit an out-of-line copy into probeable .text.
-[...]
-
-Not new: the handlers already called instruction_pointer_set(), which
-update_pc() still does, and simulate_ret() calls get_x_reg(). Both are
-plain static inline, so marking update_pc() alone wouldn't close it.
-If they need __always_inline, that's a separate change.
-
+On Monday, 14 December 2026 at 16:50:50 CET, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] clk: metanoia/ inserted out of lexicographical order in
+>   drivers/clk/Makefile
+> - [Low] clk: metanoia: mt2824_pll_recalc_rate() drops remainder before
+>   DSM addition
+> --
+>=20
+> commit 1e5be472718ce7d9e9d7fcac91345ab3e69828af
+> Author: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
+>=20
+> clk: metanoia: add MT2824 PLL driver
+>=20
+> This commit adds the read-only PLL clock provider driver for the Metanoia
+> MT2824 SoC, reporting pclk, pclk/2, pclk/4, and pll-out3 rates from
+> hardware registers.
+>=20
+> > diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
+> > index 52d138d4ffc88..c42ca55035cc1 100644
+> > --- a/drivers/clk/Makefile
+> > +++ b/drivers/clk/Makefile
+> > @@ -142,6 +142,7 @@ obj-y					+=3D imx/
+> >  obj-y					+=3D ingenic/
+> >  obj-y					+=3D keystone/
+> >  obj-y					+=3D mediatek/
+> > +obj-y					+=3D metanoia/
+> >  obj-$(CONFIG_ARCH_MESON)		+=3D meson/
+> >  obj-y					+=3D microchip/
+> >  ifeq ($(CONFIG_COMMON_CLK), y)
+>=20
 > [Severity: Low]
-> Can unconditionally clearing PSR_BTYPE_MASK here turn a probed simulated
-> instruction on a guarded page into a synthetic BTI landing pad?
-[...]
+> Should metanoia/ go after meson/ here?  This section of drivers/clk/Makef=
+ile
+> asks to stay sorted lexicographically by directory path name.
+>=20
+Ok I will fix that (letters are hard...)
 
-Yes, BRK is compatible with any BTYPE (on hardware, a BR to a guarded
-BRK traps). That isn't new, though: a stepped instruction runs in the
-XOL slot, which isn't guarded, and simulate_nop() has cleared BTYPE via
-arm64_skip_faulting_instruction() since commit ac4ad5c09b34 ("arm64:
-insn: Simulate nop instruction for better uprobe performance"). This
-patch makes the other handlers match.
-
+> [ ... ]
+>=20
+> > diff --git a/drivers/clk/metanoia/clk-mt2824-pll.c b/drivers/clk/metano=
+ia/clk-mt2824-pll.c
+> > new file mode 100644
+> > index 0000000000000..108216babbb70
+> > --- /dev/null
+> > +++ b/drivers/clk/metanoia/clk-mt2824-pll.c
+>=20
+> [ ... ]
+>=20
+> > +static unsigned long mt2824_pll_recalc_rate(struct clk_hw *hw,
+> > +					    unsigned long parent_rate)
+> > +{
+>=20
+> [ ... ]
+>=20
+> > +	fvco =3D div_u64((u64)parent_rate * fbdiv, refdiv);
+> > +
+> > +	if (FIELD_GET(MT2824_PLL_DSMEN, cr1)) {
+> > +		u32 frac =3D FIELD_GET(MT2824_PLL_FRAC_MASK, cr2);
+> > +
+> > +		fvco +=3D div_u64((u64)parent_rate * frac, refdiv << 24);
+> > +	}
+>=20
 > [Severity: Low]
-> Should simulate_br_blr() set PSTATE.BTYPE instead of clearing it when
-> system_supports_bti() is true?
-[...]
-> Because simulate_br_blr() already decodes xn and distinguishes BLR from BR,
-> it could set PSR_BTYPE_C for BLR (matching setup_return() in signal.c),
-> PSR_BTYPE_JC for BR x16/x17, and PSR_BTYPE_J for other BR registers.
+> Can truncating these two divisions separately under-report fvco by 1 Hz?
+>=20
+> When MT2824_PLL_DSMEN is enabled with refdiv > 1, the remainders dropped =
+by
+> the integer and fractional divisions can add up to 1 Hz, propagating into
+> the output rate.  For example, parent_rate =3D 25 MHz, refdiv =3D 3,
+> fbdiv =3D 100, frac =3D 0x800000 yields 837499999 Hz instead of 837500000=
+ Hz.
+>=20
+> Capturing the first remainder with div_u64_rem() and adding (u64)rem << 24
+> to the fractional dividend avoids the precision loss.
+>=20
+Good point, I will handle the remainder of the first division.
 
-Not as suggested: a BR in an unguarded page sets PSR_BTYPE_JC whatever
-the register, so PSR_BTYPE_J would make an indirect tail call from code
-built without BTI into a BTI library get SIGILL. Nor does this patch
-drop a check: the stale BTYPE is normally 0b00, as the BR is reached in
-sequence.
+Best regards,
+=2D-=20
+Beno=C3=AEt
 
-Thanks,
-Odin
+
+
