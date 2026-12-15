@@ -1,83 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360907;
-	b=GXEQsDjufFqRoIfGhR0mZDRoRsR3cFARxAeb0YnCU4T5d2NiN97GLGtjQcVyNYikhNKh
-	 TtvEyjvYGMNyRdqulhzk0lekA4MElInlbBI8DXAht0PL9KniGq5JmAc/DGfDBFUH1OHBI
-	 ue/HB98Q1AxnUWv2z7bXNiqgB8qRUW5azFek04iKjDbQB/y827Zv04+E9dlg+NO9OrZR/
-	 eAAmuo5W3jN7bvmHMXVjAdEHvDXNttzRKIIz0NO4vQKwFK7PrMeiZ8osVZUUCfZnjrw5N
-	 IKGwT/pK12R2PhzflY0cUH+15OVNpf88BeB52dpFqOVsuXqEkB0BD90KC1qajI1y1mA==
+	t=1797360992;
+	b=AbNE0jm8/WZNfPZCllikVxHxVcBvt+X2tdXO5uUK53ngZKBXVJQh/20tUbX1MEMmCK2l
+	 BmbjoSogSLsr1ZZ6PmG7QcA6rmnI7zFhHsQ7UtgZ8tN0fIz9Qf4wMjBgRX0+F/VsActjV
+	 RENqSAArYRcK7THw4H7iKYb+h/64k7mVC249KJxLU6ch4LBC8rRqHlf1TfdpO4wS2XRFe
+	 kFEjhiuJxxS+pC2QF4f6dTIxhxUVA09j1TMast4/oxLav9xJB8txgpvrfdhUuYrIsvvx3
+	 0GjHGaYl1W2A/NLn2zWppgpOQ8LbYWe8mBKztFgs9OyaLBjC+IkOBxEUH/Tf7iz/4bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360907;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=oLmRbT4sRSDUR2LxLZVmypf/dCmt5/kxXjIA/Z8ebhc=;
-	b=X7JY+xk7l+gNZODuW2T2m4owwBs2Zwgr+2ZsB5TAQ/VMYceZao4yS3K8LKY7E5LtIzgS
-	 kkHWJs9T/X4g61+41tC9F3lA9fW1PhI+5U8zQEb9FyIwgR/0BQpHcB3Htg/7RTlhYMXYi
-	 JHtZt/qXXXw6pw4qVyGmP9n22QClK2/ssPjAfIICZWqlZy0eAOAccSAZ563ItyD1wr2+I
-	 sOp7QjVZpeXe+fSvAW0x2L9gCp1Fpprd0ODifT3cekIbKCZBB98j2FQDphp8AwGdkeagU
-	 rh3NLj074ffmfdHOL/jZRfOlbWBNMqnZbY/0eIp3PQWvab7d5P76Y0AWBYQjA2sH4YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360992;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=msORS2yZG/EpMgaoans/PdlyjA4gM0vsaDHaOxCNg80=;
+	b=udRaClyi7U8WyqPyI34WeNNntSkAlxVi1fe1/oZNZ2EfDn2g+ykKJmVJRK/efzgjGa/j
+	 Xo/G82CEGlHiSkuP/L2vdVwp1iZ8DvPj40Ex+tVkblX173xn3+IFxFYvQMo0QiM/di5Ve
+	 GrJddbZRGkPv4gUll4bwi6eSvxHxYpUT2TA1EPqHqCcIPNdvezpoA0ao49k/LAafe07yL
+	 IgrsjNOuRITWDsXUg2Iyk9SgxvcqhNCDwjFDf99S8A0vVXt4gjACeliR1mndUR8rF6uBe
+	 VZo5dETsLR+EEjsvcQI6PmihfBu0pVfZsrgQXJGAtVB396k+/iyopxLLEQLyfVV0EPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaLCQo8a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jnsgW/hC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B0F7606A32C;
-	Tue, 15 Dec 2026 18:55:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DFE606A31D;
+	Tue, 15 Dec 2026 18:56:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaLCQo8a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06771F0156C;
-	Tue, 15 Dec 2026 18:55:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jnsgW/hC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18EAE1F00936;
+	Tue, 15 Dec 2026 18:56:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797360906;
-	bh=oLmRbT4sRSDUR2LxLZVmypf/dCmt5/kxXjIA/Z8ebhc=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=OaLCQo8aaVHIZ+XSpvPsd90xhxof0I0LYkNYR4EQnsXxBicTU9ZjG4qTofq2dlLbR
-	 ZhVSE6JglBTnMFbfoRGgqryso2k9onf3pqm1Wq+an4oJ6E8yPP0Zp1yDncFUJmV3TV
-	 Lq5mF2XaKbNCx9Tu02C2xGa+c1OiqPJ+F7yhtrQMFNTfRxaF18bOuKUOfXPcl6TyT8
-	 qXVqRZvAZlqR7SBjpu0IVCZTaiYuSOdU9RpF4cr93zMFteEaeiWStaUKFMHUur1uvT
-	 wOnwtRBcZXY5ME3jGM9D36yrSKe3EsNdblMEE5sUIeAXzP269LpC49HGOSguazmUrl
-	 osT+vyeoJaiyA==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 8855BCE0C3B; Tue, 15 Dec 2026 10:55:06 -0800 (PST)
-Date: Tue, 15 Dec 2026 10:55:06 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Florian Westphal <fw@strlen.de>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	sashiko-reviews@lists.linux.dev,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	NeilBrown <neil@brown.name>, mt4022@columbia.edu,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	linux-crypto@vger.kernel.org, tz2294@columbia.edu,
-	"David S. Miller" <davem@davemloft.net>
-Subject: Re: netfilter: nf_tables: Illegal reinsertion into hashtable without
- RCU grace period
-Message-ID: <3bd50b56-3e27-44f4-be7e-181be8056988@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <axka6jsj0el_pMLF@gondor.apana.org.au>
- <179685458474.34864.12946282341720380272@noble.neil.brown.name>
- <ayDa6MPH1bHBJ05h@gondor.apana.org.au>
- <ayDgAKDznx-wGogi@gondor.apana.org.au>
- <ayD6e6pN6vv1jyGS@gondor.apana.org.au>
- <sashiko-outbox-270234@kernel.org>
- <ayEDZ35tX7MUB-3q@gondor.apana.org.au>
- <ayFT6yHcVClppNif@strlen.de>
- <8a824877-1e18-4995-80ea-5a9ee602eafd@paulmck-laptop>
- <ayGAasH-MOW2J7Oq@strlen.de>
+	s=k20260515; t=1797360992;
+	bh=msORS2yZG/EpMgaoans/PdlyjA4gM0vsaDHaOxCNg80=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jnsgW/hCSbuj/dqrgg/ad76pquviLboVlGBmZ764u2EtplqOvcFGyLOvuA6BaRTeX
+	 X04BO67c6muS3UsSU3cWAvv9hLzM+2iPhinUxt6u+tL3JgOU6rgBBLGKr6SsNyisau
+	 HI0IMySjszty7zpu6SJoFIK5DvOnj+m+yewL6nwTzG9rwM5v3dw1NIY9Dh+79xe5KZ
+	 /6KFnz7Wfys3IbpDcvJYUa1P2nZy7HpYrRQIrdhwprhdzNZoY87X+Q9tkj383n6gjf
+	 WukZD1S2WpizfjMcdqXCsBjjdFA1pD++9/vBlv/w3bjzpggDuqnOWq2fjKf6/LDF6a
+	 UcjJlgMUgixfw==
+Date: Tue, 15 Dec 2026 13:56:31 -0500
+From: Sasha Levin <sashal@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-cifs@vger.kernel.org
+Subject: Re: [PATCH] ksmbd: give global_ft.lock its own lockdep class
+Message-ID: <ayGNXy1jnQqIxIY4@laps>
+References: <20261215184623.1475736-1-sashal@kernel.org>
+ <sashiko-outbox-271282@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -87,48 +56,18 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=us-ascii; format=flowed
 Content-Disposition: inline
-In-Reply-To: <ayGAasH-MOW2J7Oq@strlen.de>
+In-Reply-To: <sashiko-outbox-271282@kernel.org>
 
-On Tue, Dec 15, 2026 at 07:01:14PM +0100, Florian Westphal wrote:
-> Paul E. McKenney <paulmck@kernel.org> wrote:
-> > > rhltable_remove(C_rename) from b1
-> > > // Entry is gone, lookup asking for C_oldname OR C_newname
-> > > // won't find it.
-> > > swap(chain->name, trans->name)
-> > > rhltable_insert_key(C_rename) -> b2
-> > > 
-> > > Where in this sequence would a synchonize_rcu() help?
-> > > 
-> > > I don't see it.  I'll check if this can be resolved with a sequence
-> > > counter bumped during chain rename plus retry or fallback to a list walk
-> > > (chain rename doesn't change the chain list, only the rhltable) for the
-> > > readonly dumpers / get requests.
-> > 
-> > The usual reason that synchronize_rcu() helps is that it prevents a
-> > single reader from seeing the entry in both places.  Instead, a given
-> > reader either: (1) Sees the element in the old location, (2) Doesn't
-> > see the element at all, or (3) Sees the element in the new location.
-> 
-> I thought 2) was the issue.
-> 
-> > Without that synchronize_rcu(), a reader might find the entry in its
-> > old location, be carried by that entry to its new location, and then
-> > miss everything that followed that entry in its old location.
-> 
-> I see, so it narrows the problem down (can't find C_rename while it
-> hasn't been re-added yet, while as-is we could also miss a lookup for
-> 'foo' when 'bar' is relinked to the 'baz' location.
-> 
-> I'll add a seqcount_mutex_t for this; the rename is rather esoteric
-> case, readers can read_seqcount_begin() and fall back to slow
-> list walk for the very rare case of
-> "got -ENOENT-while-parallel-rename-in-progress."
-> 
-> I think that resolves this completely, including issue (2).
+On Tue, Dec 15, 2026 at 06:54:09PM +0000, sashiko-bot@kernel.org wrote:
+>Thank you for your contribution! Sashiko AI review found 1 potential
+>issue to consider:
+>- [Low] ksmbd: lockdep_set_class() races with proc_show_files() on
+>  global_ft.lock
 
-From what I can see, that would take care of things.  Caveat:  I am not
-all that familiar with the code in question.
+This is a real (pre-existing) issue, and I'll send a patch for it in a bit.
 
-							Thanx, Paul
+-- 
+Thanks,
+Sasha
