@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346489;
-	b=5M6yOS9SdIJxpfJmBSoBPrnseVIDriG9HXgS9JQNYJuKkmdzHMytYMHT8OJBLcxBK70S
-	 6skrnjY9z6DO3GjrjnwHnPMxLMeiWihry1Cc5pfKnP40lI54d8peN1uPWYrGfN1A9sOXu
-	 /OjLakec+fXEhqmLHtb2KUmQr3GU3N2TnpnEUeQ1WNH2Bph6zCJiOnloAl142xe1CuwNY
-	 GNDH9wNiDscTT+yFvuDl7/irg+AlOVLkcMehkXqedCQ4ToFNhJZKY3Ed+9KN7UR7PI8B5
-	 SIFd4p9dRHTC/hMpdpCWeANk0AHkw/UxFCrvAFwTHmpGZknSFvsRW9WRb2bpqOFtH0g==
+	t=1797346913;
+	b=X+O2wAEtCmSdqofd4ZtVd8aa4j4nhi/k7UymfAEqCHkW6kTIPYmFMEM8Y3oE8Zp8dwje
+	 neBYv0r4yvgOMwC7TOKNltDpaTUPTiTOIjfDW3dGkNVAsxpW3RriNJMfv0EHuHqNTijqy
+	 nAbUp5ZU60YikVhs9oraIcnRY4lgksFAu0j0oE/y85B9f+9BFxiEPlr5bwwWTKwd4rZXn
+	 PmGnm0G0BZc1I8EVLnmef3sxLnK6J/5+U1QgW+KNWC7SYoylefaBORbER+J5zv/bhJs5E
+	 n6BCeTULQKnNS1Ia5AoQNM+sHrl/peqpgDinycWf3wyAI6W7RQTCpqgdYjTxfJgXLcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346489;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=C/laEuXxsRVEoDFRrwWNHsD6GwhhvdTz1aEeUimenqI=;
-	b=yLk1SK8vF+xeY5gW2QI5UkMcz/lnY3ikq2Tr2Q3qIKYE/GGSSUSmQLypU62k0rN3ywon
-	 V69KlLUDMibo0+fogl/+p0HpUr35nTJjXkwVnRLRE9xxv1EUXAGqgU144l8HuItSkB62u
-	 BgMMQFGE1hqomva4p+3QcsPF8a8a1NR/QSBpNKprMygMeKdqplvwsNGZHR1PLZuRkGoEx
-	 whKRFZ/hH9ewxmU6a1ngA8RYtMurOAuTEcik0TznxLAfDU90MEEqmzkOEbOKoIhs8lvcZ
-	 L2W80igbipjFRwxbPogrbDwQbywLN4t7zKptoBlt1CokOwMHDvF7qEezO0XdGhB7T+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346913;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ylKa1o+jY92Z+sx9JbNaCaFMM8OAM/GQeAQ7l1pg49Y=;
+	b=RxrZbhJpdsIwxtEnofRg7BoDXNpdCV98TtPeZrNKM1DJGtt0GS6crWt8Dd8nR0Wf/BT9
+	 yGX93X7EIkDMBwwqAfEErApCyk7ba8A1oTZeB5QW3h8drLrtbaY8iUo5fMt/RfDU2+7f8
+	 K5WSPWRIrUrO1fsCi9sY6XgU0g7Bozy0hAw8WZeHxcV9o0z8WdInqF2DTSQXOzEBLNwon
+	 MODiCPP3qQ2giZo+YSQ5vu0CFmlxqqw3PgMPhM4RR/6gr3aI6CV5p00sEEFjcO8RqRrKL
+	 uaFzCTuDhm7BYcSBgbyoczCTab+0c/zvbi2I8dM9+zIIcnM7BWcGKBjlE/tbFU5gZDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jLsRi9sm;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbWBA1Jv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D402606A31F
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 14:54:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D402606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A68A606A31D;
+	Tue, 15 Dec 2026 15:01:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jLsRi9sm
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so892526f8f.0
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 06:54:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797346486; x=1797951286; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C/laEuXxsRVEoDFRrwWNHsD6GwhhvdTz1aEeUimenqI=;
-        b=jLsRi9sm30gJ0/B3QWxdCKKfGVvdWRayV7qyLD/0/ZGI8Nvn4VdLlgLMURdXjYT0X5
-         ajGQcBhVy7qvBohMhqu2ank5ZDDxdB8zggA350KgxMhPHn2I/8WtXeFsRKvvqQfYz7TE
-         JCgwH4tn5UfsIQ2zYqqvYUoCAMrzx0ywemE+KOKyF2Yiy+PJXahewZIHK/WXefTCA4FJ
-         BC+rZQta11VYPfv1m0A8CzQGux6gkDH4gqGSAHcDS4gQesAt5EIFEnHNGVml+O/YYI3/
-         diA4ezO0xR3ToDNLmsBMWCit/iQc+2QsasW/S1+Fgo7W4fshMsKidhjbyXntF94sa+WI
-         8SCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797346486; x=1797951286;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=C/laEuXxsRVEoDFRrwWNHsD6GwhhvdTz1aEeUimenqI=;
-        b=JnFULwKUc7oesoP7Gb38JXsbHZuNuTltp8RXqXAKcLHW93AxN4GWhfyUuXVHbARCkN
-         iJZttaejOyNIa+Q0HM97zhlYHPXPaakSuvHOIEzlw14ENdrwljOAYDTser5rV+gXTI0O
-         Ol/XxseHkyHKVus9WH21YtFWHYAxq8PJut9JWC5RdEI8qn0Griu0na0yeTWhXoPHgKCd
-         lg+9l3/wd/dyDhYBwDOTLUTh7Qn0JHNFY0/GV8bs8ZYjv4sB9Bckzj7x5QKeZqlFgSmJ
-         muJvlbHHhJuMgPyix4YHyKONLvATtbvZ3J+myn9RTGUwoW0TXjr28cT307Mg5e+S7PhJ
-         ujXg==
-X-Gm-Message-State: AB4q+uFqQYmo6JliACfkm/pKlhd1iHPI60FZqN2iFoHHb8vZn5jFC920
-	Y3faPhK03XMRl4FSH/DAAcw+zBwtJC+CMiivW6ddx0k1OZCe7x1tA9B6jY0EnSfU5//NzJVo0Bf
-	MdvoT
-X-Gm-Gg: AZFdTZer8sFXPlBycJAqDTHBqmhVctRqUlUuEK6HIfSQCvyRmeUqB+lcuvmKp0Lk9JS
-	QKJNL1JJsLcpgkGEwy4vaNAOaIpIiMj/9GYw7O3QhfYBvvgbmGHchsGA0Wj7WIH8Q9w9LKirsej
-	Vvhk3/KVkEqCnV4Z7niKeB3UEEP6GD/df/wB+G9XtWMZmBY+rzAjZMJLnLrwsTt3qFZd0cJTiTF
-	nrTTEVfnWUSotshZ9Y2PzNAwR7ou+JqeD94QY4ok28xrAfs+ctSAkP7wjaxmZm7pnpgZv3iwCqE
-	M4wbBAoo0nBwu/tZvjYYaeud8wKEFbDGVR7otrgom2ufQ0Oq5EjUvDZZ/oKOiy3h6HdQgaffxBu
-	+CwylfHn0hOHkV4z7B7ZIEHCh0xuw893hOQ0rEUeCRuyEMN7qshcaP+Kl0aAY5b1Sc+38QNV/pI
-	Zcx2Shp8hJJaEqhXdcZxELbBbfbmkBEpGmYS5WUCA3SUztBDlbGHlPGVQtNNHiWuPC+8n/l/uGF
-	KDlszRl9Hv/bSVPMR1Ta+oYx0pfqtXC9PtalSidzICxa+DtS8grEAhZcd0ihIsvuSkz8f2yuJIo
-	RedSqqTbGourhkVspsV15UFTr6X3fYQKCO7s6aCYQ/xLdpVgcXOgyIYVs08szEN94qGaOq/ZibL
-	aK7NMCIJ42Z2tQGJVKSiSydnD3jLazMmUWGnMQrEeACE64dKXFPom2tOEzMLquXaSQRdr+114JK
-	i4bX3HHTm4
-X-Received: by 2002:a05:6000:603:b0:491:cd7:e96b with SMTP id ffacd0b85a97d-4e90502fa22mr5728417f8f.15.1797346486525;
-        Tue, 15 Dec 2026 06:54:46 -0800 (PST)
-Received: from ?IPV6:2a02:842a:aa82:f701:d0cf:8b55:c45a:2d6c? (2a02-842a-aa82-f701-d0cf-8b55-c45a-2d6c.rev.sfr.net. [2a02:842a:aa82:f701:d0cf:8b55:c45a:2d6c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e8f59aasm4199649f8f.30.2026.12.15.06.54.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 06:54:45 -0800 (PST)
-Message-ID: <9ca66c2c-d4d9-43fa-9d3b-5804c09392e7@baylibre.com>
-Date: Tue, 15 Dec 2026 15:54:44 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZbWBA1Jv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C7E91F01564;
+	Tue, 15 Dec 2026 15:01:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797346913;
+	bh=ylKa1o+jY92Z+sx9JbNaCaFMM8OAM/GQeAQ7l1pg49Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZbWBA1Jvou3J4UkLnXL8EHtymeuukOa2fz3OR+FWanxALdWI+7IKv07DhSr0Z1qAR
+	 CdTIvqENOrXM5XCvWNIT2LuO1pFCN3Ou07gsmgANgfZggO5kKdgAebr7PQIrt/zZ7Q
+	 wh4tPovO5zeTFwxLyeOW8pak5UjXcY6/mOB6tNROms8LAcuv0vek4sRBCfpFchqAP7
+	 qYgYRfPUmAJ242iR88bZRLshh7MKvu3cPh10m5azaJ1wuq69YNICyDiV1SEvEnqdWe
+	 lBDLwmbQjAC8QFXXlt4xz3CLFORL9z7G4XqJZKwpx4oMQOfuQ8EHWMb4D1/we/88iv
+	 xXytoSk9ktEkQ==
+Date: Tue, 15 Dec 2026 15:01:49 +0000
+From: Lee Jones <lee@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Olivier Louvignes <olivier@mgcrea.io>, mfd@lists.linux.dev
+Subject: Re: [PATCH v3 2/7] mfd: axp20x: Add support for the AXP2101
+Message-ID: <20261215150149.GD4353@kernel.org>
+References: <20261205153625.21329-1-olivier@mgcrea.io>
+ <20261205153625.21329-3-olivier@mgcrea.io>
+ <sashiko-outbox-251722@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,184 +58,77 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/10] hwmon: (pmbus/lm25066) Add support for LM5066H1 and
- LM5066H2
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
- <20261214-lm5066h-support-v1-7-d8d49ec150d3@baylibre.com>
- <sashiko-outbox-268782@kernel.org>
-Content-Language: en-US
-From: Julien Panis <jpanis@baylibre.com>
-In-Reply-To: <sashiko-outbox-268782@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-251722@kernel.org>
 
-On 12/14/26 15:54, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [Medium] hwmon: (pmbus/lm25066) unscaled b offset in lm5066h_pin_coeff
->    for 10/12.5 mV
-> - [Medium] hwmon: (pmbus/lm25066) 0xa0-0xa4 collision in
->    lm5066h_read_word_data()
-> - [Medium] hwmon: (pmbus/lm25066) wrong write order in
->    lm5066h_set_current_limit()
-> - [Low] hwmon: (pmbus/lm25066) lm5066h_setup() writes registers before
->    DT validation
-> - [Low] hwmon: (pmbus/lm25066) missing Kconfig update for LM5066H1 and
->    LM5066H2
+On Sat, 05 Dec 2026, sashiko-bot@kernel.org wrote:
+
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] mfd: axp20x: axp2101_cells causes NULL deref in child supply
+>   probes
+
+Please review, explain or fix the Sashiko review(s).
+
+If this is a set, this request includes the other patches too.
+
 > --
->
-> commit bd790abae4761912cfb4201a1d9127d6061f41ed
-> Author: Julien Panis (TI) <jpanis@baylibre.com>
->
-> hwmon: (pmbus/lm25066) Add support for LM5066H1 and LM5066H2
->
-> This commit adds PMBus support for the TI LM5066H1 and LM5066H2 hot-swap
-> controllers to the lm25066 driver, including their conversion coefficients,
-> min/peak/average telemetry registers, and device tree properties for current
-> limit and ADC full-scale range.
->
->> diff --git a/drivers/hwmon/pmbus/lm25066.c b/drivers/hwmon/pmbus/lm25066.c
->> index e6617f47ca84e..8f0fba02fe469 100644
->> --- a/drivers/hwmon/pmbus/lm25066.c
->> +++ b/drivers/hwmon/pmbus/lm25066.c
+> 
+> commit 604a700c88e3e9ee6f1abdc0134b583430769798
+> Author: Olivier Louvignes <olivier@mgcrea.io>
+> 
+> mfd: axp20x: Add support for the AXP2101
+> 
+> This commit adds AXP2101 PMIC support to the axp20x MFD core, including
+> its regmap tables, interrupt chip, power-off sequence, and MFD cells for
+> regulators and USB/battery power supplies.
+> 
+> > diff --git a/drivers/mfd/axp20x.c b/drivers/mfd/axp20x.c
+> > index 4d770e7187160..96828e1e97838 100644
+> > --- a/drivers/mfd/axp20x.c
+> > +++ b/drivers/mfd/axp20x.c
+> 
 > [ ... ]
->
->> +/* Input and output power, indexed by ADC full scale range and current limit */
->> +static const struct __coeff lm5066h_pin_coeff[2][LM5066H_CL_COUNT] = {
->> +	/* ADC full scale range = 1 x VCL */
->> +	{
->> +		[LM5066H_CL_10MV]  = { .m =  4256, .b = 6690, .R = -3 },
->> +		[LM5066H_CL_12MV5] = { .m =  3404, .b = 8003, .R = -3 },
->> +		[LM5066H_CL_15MV]  = { .m = 28370, .b = 4699, .R = -4 },
-> [Severity: Medium]
-> Should b be scaled down by 10 (669 and 800) for these two R = -3 entries?
->
-> pmbus_reg2data_direct() computes (Y * 10^-R - b) / m, so changing R from -4
-> to -3 requires dividing both m and b by 10.  Compare the 2x FSR entries at
-> R = -4, where b is 6692 and 7998.  Leaving b unscaled inflates the offset by
-> 10x, shifting power readings down by about 1.4 W (10 mV) or 2.1 W (12.5 mV)
-> on a 1 mOhm shunt and shifting written power limits up by 6 to 7 counts.
->
-> [ ... ]
+> 
+> > @@ -1222,6 +1308,21 @@ static const struct mfd_cell axp813_cells[] = {
+> >  	},
+> >  };
+> >  
+> > +static const struct resource axp2101_usb_power_supply_resources[] = {
+> > +	DEFINE_RES_IRQ_NAMED(AXP2101_IRQ_VBUS_PLUGIN, "VBUS_PLUGIN"),
+> > +	DEFINE_RES_IRQ_NAMED(AXP2101_IRQ_VBUS_REMOVAL, "VBUS_REMOVAL"),
+> > +};
+> > +
+> > +/* No driver handles its fuel gauge yet. */
+> > +static const struct mfd_cell axp2101_cells[] = {
+> > +	MFD_CELL_NAME("axp20x-regulator"),
+> > +	MFD_CELL_OF("axp20x-usb-power-supply",
+> > +		    axp2101_usb_power_supply_resources, NULL, 0, 0,
+> > +		    "x-powers,axp2101-usb-power-supply"),
+> > +	MFD_CELL_OF("axp20x-battery-power-supply",
+> > +		    NULL, NULL, 0, 0, "x-powers,axp2101-battery-power-supply"),
+> > +};
+> 
+> [Severity: High]
+> Can registering these power-supply cells trigger a NULL pointer dereference
+> in axp20x_usb_power_probe() and axp20x_power_probe()?
+> 
+> Both drivers match the cell names via platform_match()'s name fallback when
+> of_driver_match_device() fails, and then dereference
+> of_device_get_match_data(dev) without checking for NULL.
+> 
+> This triggers on an AXP2101 with interrupts at this commit, before the
+> supply drivers add the AXP2101 compatibles (breaking git bisect or
+> cross-tree merges).  Even after they add support, omitting either optional
+> DT subnode leaves dev->of_node NULL and hits the same oops.
+> 
+> Adding NULL checks on of_device_get_match_data() in both probe functions
+> before registering these cells would prevent the crash.
+> 
+> -- 
+> Sashiko AI review � https://sashiko.dev/#/patchset/20261205153625.21329-1-olivier@mgcrea.io?part=2
 
-The values are the datasheet's, verbatim: SNVSCT1A lists m = 4255.5 x
-RSNS, b = 6690, R = -3 for 10 mV and m = 3404.4 x RSNS, b = 8003, R = -3
-for 12.5 mV, consistently in the READ_PIN, READ_PIN_PEAK and READ_POUT
-tables. I agree they look odd: they are the only entries with an offset
-of 6 to 8 counts, all the others are below one count.
-
-I checked them on an LM5066H1EVM (250 uOhm shunt, 48 V, 4.5 A load),
-comparing READ_PIN with READ_VIN x READ_IIN converted from the same raw
-readings, at every 1 x VCL current limit:
-
-     current limit      PIN / (VIN x IIN)           PIN / (VIN x IIN)
-                                 published b                    b / 10
-     10 mV                0.981                    1.018
-     12.5 mV             0.967                  1.022
-     15-25 mV          0.942 to 0.977 (0.958 on average)       -
-
-With the published offsets, the 10 and 12.5 mV points line up with the
-other thresholds. With b / 10 they would sit about 6 % above them. The
-board only develops about 1.1 mV across the shunt at 4.5 A, far below
-the datasheet test conditions, so this is not conclusive, but it does
-not support changing the datasheet values either. I will keep them in
-v2 and ask the datasheet owners to confirm; I will send a fix if they
-turn out to be a typo.
-
->> +	if (new2 != *setup2) {
->> +		ret = i2c_smbus_write_byte_data(client, LM5066H_DEVICE_SETUP2,
->> +						new2);
->> +		if (ret < 0)
->> +			return ret;
->> +		*setup2 = new2;
->> +	}
->> +
->> +	if (new1 != *setup1) {
->> +		ret = i2c_smbus_write_byte_data(client, LM5066H_DEVICE_SETUP1,
->> +						new1);
->> +		if (ret < 0)
->> +			return ret;
->> +		*setup1 = new1;
->> +	}
-> [Severity: Medium]
-> Can writing DEVICE_SETUP2 before DEVICE_SETUP1 transiently activate a stale
-> current limit on a live rail?
->
-> When LM25066_DEV_SETUP_CL_CFG is already set with a 10..22.5 mV threshold in
-> DEVICE_SETUP2 and probe reconfigures to 25 mV or 50 mV, clearing
-> LM5066H_DEV_SETUP2_CL first immediately exposes the old LM25066_DEV_SETUP_CL
-> bit until DEVICE_SETUP1 is written (or permanently if that second write
-> fails).  For example, switching to 50 mV with a stale 25 mV bit can trip
-> overcurrent protection on a live rail.
->
-> When *setup1 has LM25066_DEV_SETUP_CL_CFG set and new2 clears
-> LM5066H_DEV_SETUP2_CL, writing DEVICE_SETUP1 first while DEVICE_SETUP2 still
-> overrides it avoids the intermediate state.
->
-> [ ... ]
-
-There is an intermediate state, but it can not trip the rail: it only
-exists when moving from a DEVICE_SETUP2 threshold (10 to 22.5 mV) to the
-25 or 50 mV setting of DEVICE_SETUP1, and the stale DEVICE_SETUP1 setting
-that shows through is then 25 or 50 mV, i.e. always above the old
-threshold. In the example, the threshold goes from at most 22.5 mV to
-25 mV and then 50 mV. What can happen is the opposite: going from
-22.5 mV to 25 mV with a stale 50 mV bit briefly loosens the limit to
-50 mV.
-
-Still, there's no reason to allow either, so v2 will write first whichever
-register does not select the threshold yet: DEVICE_SETUP1 first when
-moving from a DEVICE_SETUP2 threshold under register control to 25 or
-50 mV, DEVICE_SETUP2 first otherwise. Your suggestion alone would not be
-enough: coming from pin control with a stale DEVICE_SETUP2 field (it can
-be stored in the EEPROM), writing DEVICE_SETUP1 first would enable
-register control with that stale, possibly lower, threshold. Writing
-DEVICE_SETUP2 first is the right order in that case.
-
->
->> +		ret = lm5066h_set_current_limit(client, cl, &setup1, &setup2);
->> +		if (ret < 0)
->> +			return ret;
->> +	} else {
->> +		cl = lm5066h_get_current_limit(setup1, setup2);
->> +	}
->> +
->> +	if (!of_property_read_u32(client->dev.of_node,
->> +				  "ti,adc-full-scale-ratio", &val)) {
->> +		int new2 = adc2;
->> +
->> +		if (val == 2)
->> +			new2 |= LM5066H_ADC_CONFIG_2_FSR_2X;
->> +		else if (val == 1)
->> +			new2 &= ~LM5066H_ADC_CONFIG_2_FSR_2X;
->> +		else
->> +			return dev_err_probe(&client->dev, -EINVAL,
->> +					     "invalid ADC full scale ratio: %u\n",
->> +					     val);
-> [Severity: Low]
-> Should both DT properties be parsed and validated before writing hardware
-> registers?
->
-> If ti,current-limit-microvolt is valid and ti,adc-full-scale-ratio is not,
-> lm5066h_setup() returns -EINVAL after lm5066h_set_current_limit() has already
-> modified DEVICE_SETUP1 and DEVICE_SETUP2 without rolling them back.
-> Similarly, if the second write in lm5066h_set_current_limit() fails, the first
-> register write is left modified on the device.
->
-
-Agreed for the first part: v2 will parse and validate both properties
-before any register access, so an invalid device tree leaves the chip
-untouched.
-
-For the second part I will not add a rollback. A failed SMBus write at
-probe time means the bus or the device is not working, so a rollback
-write would most likely fail as well, and probe fails anyway. The next
-successful probe rewrites both registers from the device tree. With the
-new write order (see the previous point), the first write alone never
-changes the active threshold to something else than the old or the new
-one either.
-
+-- 
+Lee Jones
