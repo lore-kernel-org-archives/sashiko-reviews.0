@@ -1,71 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357690;
-	b=CKLsDS26GfAWlFghfelTCsF/IeSxZO1kClDrEwC2EIekifreeQPUjMKXZOT5j1oHGGLu
-	 M54+w7csxEGBmPEXbr3byc1vHbMQScRhnYCctRPxQfrM8+qeZSC2nusHQWYijJNY37zf4
-	 YhSCe1b1NzWOBf7B+ai8m7rn01hVLeIqnRO7bw98VJXJtSuaMiWezHYCTkkbr7Kgycynp
-	 CmM8+JVJROGi96Wbv+IY7j1NTodj803/zd4FfRTkAZilwN9G4O+gDpkrKlUfCr6aGoXah
-	 5oFLdvq8TEWsj5+5X2U53hOst+u6P6d/zgX9zWWE5WVXu8yTts4QLLmgnvCfekyp5mQ==
+	t=1797360691;
+	b=sQQidrntc/1ZCOCg4vi4ZzYbWLcLrQh2bxcG/2rf1tHjREdMk/MUmdkOf9vrbMvk06dH
+	 fPLAtmlFqQOVmNPQKqHfaJZYoN53CYj9YTyM65kZv78dc11geki01rkfMYtP1w2MneXJj
+	 INKwdya+Tq3GNCh6eGChhvyKGNM0PgiLaVdGWWzTMXML0jWJEkoQfGljCMQa1EbUZNCqw
+	 6W2pjdvvKvmORJxrED0ft0dnKHBul84Xp6aHG/LxjjAgJ5AQ/GouMmSMjSg97dxUqaRKr
+	 CeBr3prS6fUNeZW4WyH/Dgjc224QVBhJgYrJ4ZeZVYEaiF3Oui4SGOPerRirh64qOYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357690;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xuvCrIocI4BJ8SFHNV8v3QLmtPVmKNe6L7U1UiPH2K8=;
-	b=f4mk6SG4fEaHwd63DuPiBKqq7LW6KruaTSBRD0rtyj+EMkTTVNpdCV6DLsRANWEq5cgF
-	 nN6y8CSL2hhKlQrzaShWms4DfB+nqNNw7resdA2BHcHvzf/wbx6ned7Y1JjBky8aSO8ZF
-	 OuW4LhueFSvvcfdrWEk5oIFSueju7BvH2HWmdp9B9sO8Ghah1XxJuNybTblOe39aE5FtS
-	 Db9rsn6boVniH4WR/ltBYIi4aN0r66XJmaXX9xtXkzX9SBs4RQTl4FePApcy/M3Z2k4LI
-	 yLNCoyDXsrO9lsg0NBOylkWGnap4VYBvFoC3z8tcrFyWv+vV1PcV03lF/F7PZ9kKb/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360691;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=fgYbFfcWTRwWuRwGblD00FztHEPW3ZqQIEg4pKXu6Ig=;
+	b=wWtuJQFgVQkQVnKepcVUbZZUFdam4jZTLLbM7YYl1FUDyPSeWafWbQ4yAHA4ILe4uorT
+	 3E150igXDVD8zz1FkWeRre+A5qDtRf9E2KhEAbJVgWYZoQlFtyW9JexgKhMPBWStZ8a/Q
+	 LuqX48rkMGcBUk6+zpNJOPKyqduOft5etZTOEerpsQiTjy6f1CXy9REyQMpTHh8Q+VrZF
+	 E/VopDHFFnlSzMWaz4G+/mU46wpP6mtk4mWezQYxTTLsSvtfpzz/2ue5IvEbcxZIyh1EB
+	 t3wKBAGRrUjPAcTMWY8i/b/XHzjCCbu0GsQW+iqsl3a7MDV2Tjv65mf4WlasAZqiygw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=strlen.de;
-	spf=pass smtp.mailfrom=strlen.de;
-	arc=none smtp.remote-ip=91.216.245.30
-Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBsd9SK6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD2C606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 18:01:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAD2C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=strlen.de
-Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 46D0C60844; Tue, 15 Dec 2026 19:01:20 +0100 (CET)
-Date: Tue, 15 Dec 2026 19:01:14 +0100
-From: Florian Westphal <fw@strlen.de>
-To: "Paul E. McKenney" <paulmck@kernel.org>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	sashiko-reviews@lists.linux.dev,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	NeilBrown <neil@brown.name>, mt4022@columbia.edu,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	linux-crypto@vger.kernel.org, tz2294@columbia.edu,
-	"David S. Miller" <davem@davemloft.net>
-Subject: Re: netfilter: nf_tables: Illegal reinsertion into hashtable without
- RCU grace period
-Message-ID: <ayGAasH-MOW2J7Oq@strlen.de>
-References: <axkYSTrGDgppjQvU@gondor.apana.org.au>
- <axka6jsj0el_pMLF@gondor.apana.org.au>
- <179685458474.34864.12946282341720380272@noble.neil.brown.name>
- <ayDa6MPH1bHBJ05h@gondor.apana.org.au>
- <ayDgAKDznx-wGogi@gondor.apana.org.au>
- <ayD6e6pN6vv1jyGS@gondor.apana.org.au>
- <sashiko-outbox-270234@kernel.org>
- <ayEDZ35tX7MUB-3q@gondor.apana.org.au>
- <ayFT6yHcVClppNif@strlen.de>
- <8a824877-1e18-4995-80ea-5a9ee602eafd@paulmck-laptop>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 171EC606A31F;
+	Tue, 15 Dec 2026 18:51:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBsd9SK6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5C7A1F01564;
+	Tue, 15 Dec 2026 18:51:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797360690;
+	bh=fgYbFfcWTRwWuRwGblD00FztHEPW3ZqQIEg4pKXu6Ig=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HBsd9SK6LU0eHshLqJRW6nfOb5AL+LLcVtJcsRjK6ukpq5dR4u8UBMPYan4uaRKjV
+	 dXMHkxxpzuI0vppAjHgtwhmTXotCXaeWjZIqC62qXGqd9PZnkjRH2XAlrT+py4/lfb
+	 rUx3FT5+S0bGYdImqWsXNFnoNxkddptP4m0r1aZHZKkGXyhE9Rpnk/iduFfrkfjigH
+	 8UJsQYUvDlNrimRt74TCwuvWw9A/rQlaF/pS4XBKvr+ECVoGnIMTQ3KczAC0wJKvrI
+	 1+s90pgkZ9tx06AZFU2X/Y/QNXfQQtd13E7KFDJMAQmsY9PvdIBsDW0DA1y4DZIHmc
+	 iDJzGCAyCAuog==
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 63C90198003A;
+	Tue, 15 Dec 2026 13:51:26 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 13:51:28 -0500
+X-ME-Sender: <xms:LYwha99jIoNHtut395jhmyeq6RfGKAu65lZX7EMH199UMMR82lu1bg>
+    <xme:LYwhayKnX0o_h5WBQN4XMFKAjI5tRJduWEyg6S861jNZkEWz4vkb7mv4QDU453mW2
+    QAu5q3OELBjU1e5LaqM0gY90Tqz2r0gERJ8fgAYBi5kxRs19zNWiZtK>
+X-ME-Received: <xmr:LYwhawf5-P6__9fg5-54X_CV4pQoHnDJva5T9iATm7JSatU0LXrWTpz0Tw>
+X-ME-Proxy-Cause: dmFkZTF7xBAM2jWlXhLYdC5WsPx+9R5qBG2XUezO1luUn5DP1Anqld9ldcE50q/xTPM3Kd
+    8b7dQeX3vVZFvSlcnF8E/LUzv/c6OSRzainILjnBSKmVzvhY1XvK+s37CH6tKOXM2yjdw3
+    X2a4co1WFy6Fh68UTThTuD4UlK/NOFpTBYufmJG8S6Fox2p6ELEgOhJJ1M56lvonw4Rvcn
+    1Q7GoAU4qjy4/rjLwMYUSsLe3IYr6Adtte1gMErvsT8ZLJxJ1kXdE+I4eLDMAkeqgGdin3
+    MgrdCpiO3RCeRFW+v0Kk8uGiC+ZaCUSSlaTN/OZVLSYfmfFkdSLeuFttQ9tHd1NwPyETjR
+    tQ8zNyt7WnLPsgo+llR3wsVhR+CcREinEkwb55sllwjI+9c+zq467gGvtUa/ME6gI3jl+G
+    eGVvcMthenoA7s3Rv/U2B0WwD7+3ldAlh1LZGw0udXbJEloTwnDJVF9ThHf5wS9Zg3ps+i
+    WZW6lv67naY+nkYRdkA60NtpRghe/Hy3gs2eOPKvzbgNbTvF4wDiFwGy6VMXdq3oaWX5+2
+    4bH3+81dmMaVCaYQsCpZW209ZukFPNU2dYETTscZBf8FHBbFM3GSasn4eaMVPZbGza+05z
+    q2ORtruFUul4yLPVh45HFLwDJOObQ/EnoWzAyPgPNCtXMjgRBmSsb8BQ9vWw
+X-ME-Proxy: <xmx:LYwha_aoavrUCMc_yrdnlk0zTbg6o5jSWGvnHdGOFwUmHjkRUChLIw>
+    <xmx:LYwha2BttoHWzOOpOEyx5NNwv6aujHNpp_jSql5oJw8i5ZsVPlD1uA>
+    <xmx:LYwhayLZOUvoP44YIRjyckUKPuhgAVmBstFjpNZlgvmMd0kH-eI8Iw>
+    <xmx:LYwha9rkzw4Mia40JVb8z2-6r_iJUz_WUe0RhxIWOG1GIsN1EKLclQ>
+    <xmx:LYwha7PzKeG07BJkzSkJq-Al2_2qC43mmyfNjGQBs3gzFErwi65N5hZS>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 13:51:25 -0500 (EST)
+Date: Tue, 15 Dec 2026 10:51:24 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Song Liu <song@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Joe Lawrence <joe.lawrence@redhat.com>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	live-patching@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH 1/2] objtool/klp: Demangle Clang .cold subfunction names
+Message-ID: <ayGGdDgjFnMvKiGY@shutemov.name>
+References: <20261214193703.143922-1-kas@kernel.org>
+ <20261214193703.143922-2-kas@kernel.org>
+ <sashiko-outbox-269379@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,40 +92,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <8a824877-1e18-4995-80ea-5a9ee602eafd@paulmck-laptop>
+In-Reply-To: <sashiko-outbox-269379@kernel.org>
 
-Paul E. McKenney <paulmck@kernel.org> wrote:
-> > rhltable_remove(C_rename) from b1
-> > // Entry is gone, lookup asking for C_oldname OR C_newname
-> > // won't find it.
-> > swap(chain->name, trans->name)
-> > rhltable_insert_key(C_rename) -> b2
-> > 
-> > Where in this sequence would a synchonize_rcu() help?
-> > 
-> > I don't see it.  I'll check if this can be resolved with a sequence
-> > counter bumped during chain rename plus retry or fallback to a list walk
-> > (chain rename doesn't change the chain list, only the rhltable) for the
-> > readonly dumpers / get requests.
+On Mon, Dec 14, 2026 at 07:47:54PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Does demangling foo.llvm.<hash>.cold here drop the .cold suffix and make
+> it collide with its parent foo.llvm.<hash>?
 > 
-> The usual reason that synchronize_rcu() helps is that it prevents a
-> single reader from seeing the entry in both places.  Instead, a given
-> reader either: (1) Sees the element in the old location, (2) Doesn't
-> see the element at all, or (3) Sees the element in the new location.
+> demangled_name_len() truncates at ".llvm." and returns everything before
+> it, so both foo.llvm.<hash> and foo.llvm.<hash>.cold now get STT_FUNC and
+> demangled_name "foo".  By contrast, non-promoted foo.cold keeps "foo.cold".
+> 
+> If a split static function is unpromoted in orig (foo and foo.cold) and
+> ThinLTO-promoted in patched (foo.llvm.<hash> and foo.llvm.<hash>.cold),
+> find_twin() via same_file() rejects the global promoted parent and matches
+> orig foo to patched foo.llvm.<hash>.cold instead.
+> 
+> Because calculate_checksums() and create_klp_sections() skip cold
+> subfunctions, the modified parent function is silently omitted from
+> .init.klp_funcs.
+> 
+> Even when both sides are promoted, find_twin() and find_twin_positional()
+> do not separate cold subfunctions from parents, so modifying or
+> resplitting a promoted function can fail correlation or cross-pair hot and
+> cold symbols.
+> 
+> Also, llvm_suffix() returns ".llvm.<hash>.cold" for cold subfunctions,
+> which never matches the ".llvm.<hash>" entry in suffix_map during
+> find_twin_suffixed().
+> 
+> Preserving ".cold" in demangle_name() so foo.llvm.<hash>.cold demangles to
+> "foo.cold" would keep cold subfunctions distinct from their parents.
 
-I thought 2) was the issue.
+Right, both reproduce, and both end the same way: the changed foo is
+reported as a new function and is not in .init.klp_funcs, so it does
+not get patched.  For the second I used a foo that is no longer split
+in the patched build.  In orig the parent and its cold part both
+demangle to foo, and the patched parent pairs with neither.
 
-> Without that synchronize_rcu(), a reader might find the entry in its
-> old location, be carried by that entry to its new location, and then
-> miss everything that followed that entry in its old location.
-
-I see, so it narrows the problem down (can't find C_rename while it
-hasn't been re-added yet, while as-is we could also miss a lookup for
-'foo' when 'bar' is relinked to the 'baz' location.
-
-I'll add a seqcount_mutex_t for this; the rename is rather esoteric
-case, readers can read_seqcount_begin() and fall back to slow
-list walk for the very rare case of
-"got -ENOENT-while-parallel-rename-in-progress."
-
-I think that resolves this completely, including issue (2).
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
