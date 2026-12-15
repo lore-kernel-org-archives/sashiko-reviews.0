@@ -1,86 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294466;
-	b=ZrR1IQF24uyCOrNxvOPuYzKD851D4j7dcaE3SJkWgnue8cuJMOmxboLpZCo4m6yK3bYW
-	 vcLCK8+ZnO8ASVV+1i711OOfj+pI7EM3OHg/G9Rq33tN2SeFhhtFd/IfFTil/NVPbxJJd
-	 sYoIM7lDgn016YkZ9TOw9+cc+n6m4/UzP2Y0t0xlmzEe3dT3y/BQP3Xf6cYM/XF96NpbV
-	 OoHDSJlZkLuSYZ+B0GvdfX3w9Rs9+h8X14XSPH/BWDXF/b7TH4Ha3+jWXsXjmh9zHdzNs
-	 zWXa3xIXh3aQUccJSGaSwLXr+als/OWbwisVjJAN0pHjJ8Af9k9ib7i75+Psu8jY4bw==
+	t=1797294908;
+	b=yMhkf4K4M0CgvoYhmj+aSOYwUk6aiZ53WaboeeAmD0I3k292G3DjeVyja4pHExSEnJRx
+	 wdIT5DXcMLWaX98/hepidvvulFES92chzi8yjBUugzzK5jXpe7DlDHiwJLemepKOAANuF
+	 vjQN1wiH0kcri/dkATIMOpkkSAaTFjbU9de19OiRj/Vlb/zdYip4XEcCCL7AdRJWfuQ4o
+	 mZquGFS8iGWWrpdwEldr6pDQAI56s4CzvFVVkdhlUZr4HQjBWHCg0gGQq6mdDERgQnDIi
+	 MLFVCHz8kfqT5W9hOfzXVN543z7mALNdj+tNFepXyIoovUcn7CpVsTEJczNlzaw43qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294466;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=JChx6Gc/MgvPT5iK+Et+dIlaoUahMrMPSXePW8XeyQg=;
-	b=5TvYQ2Cs2tpcDhTzv3PTqSv7u4TcVrq5C85yWsbCTDhelW4nMZA/Yha87NXaQfAouw90
-	 t2pF0bTMXBPq9fMYYhp5z+WzjaJEFAmw0aC1FDTtMpuC1rJ8W5eiKDYyhVX/374bfN+fn
-	 3eC1brw75bjfaH3OpsjUikV9rgoGcVX9ylUvDjSIDaLI6vdU6UYdZhrvFctm8mnvHI8Iy
-	 ec4srEjNO4DQuuZIAYxyAzYQPtQPYZg7+/jY3s69tVc00ftj/J7Uob9A3nwKA5mDWN1pL
-	 yE64xxYdzNU5/RKEd/s5gLtrKFaWcgEpS5xDTHLmItN/n4lGyk1VBm+gSiOVy8QnPCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294908;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=fV2WxYsfbBI9IWy0RG7co0vnZ6kMWJBDRUGiY3J0XHU=;
+	b=XkRc57a/1WhZl8Tdz0+ncqbtqRA9l15kAAxyWF5QECn3VxFNMF1IBJ922H7QZOZj4G3A
+	 c1zTkZNQunFvyZt0bz6VAewc63mhuAeQDvIUkblYnNOssM2EOFZk5mSJefE+3WfIxObhY
+	 zk1ilB0r2vaxcUkMRCNEUtcnKg4+2DhwwciwKNhFGrc4vyUEaiKOJYj7nQpkE8JofUcHT
+	 nPtfMNeJUeIg1sNh6rjTKX+aXaoukvnxospZJMwTpXAvQgq+nX+5ToJv9lrJf3q1wwrto
+	 EKsBxsQ3RJxvogs1XpqcL22xbRzB3Py7s3uaSccc8Cq8vOPnL8g06bMIYjeKRJ9eCMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gsBz7zET;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=XsCK4bU6;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383AC606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 00:27:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383AC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25261606A321
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 00:35:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25261606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gsBz7zET
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so224171c88.0
-        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 16:27:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797294465; x=1797899265; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JChx6Gc/MgvPT5iK+Et+dIlaoUahMrMPSXePW8XeyQg=;
-        b=gsBz7zETQiclgR5XoXtAC5/NyIi2sF1RIOFLium5V/eTg6XXXXF9PWVrYxNjfZ91AP
-         TbymOQbrBy6hv8KMQjH8Zhs5Tuxv5uEDmZ9QXQpsRjwhBzvWluryNeNeLat2593SBHFI
-         0l8G/nmX0VG6RoTEg1jq6XL+r+FPyO636V8cbvvQma5vP4qYpOPfqHp1/av29zkktTbd
-         tLd9tCKgIbKMN/hagXQe0SpKJ13iA/4u6XZ6lXQJLbzeSDbs9Go0YK1V66BUoHcIu5Tb
-         RSOsi9Ta2EWNFxgcTx8rjE2mG9PqrypfYAcn8kzicSDmxN5SwdcUjmK5V3aC3jlrMxWP
-         mzkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797294465; x=1797899265;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JChx6Gc/MgvPT5iK+Et+dIlaoUahMrMPSXePW8XeyQg=;
-        b=YoaPdr3O/KKfNmHRirBgTXjjOcrOJHCGpd85SVp/ZoyIZbiW8fvIHmBKnUb+meFv9a
-         gKmo2NNbpphXQfL7ckxh2a57mwN/B73ntjDb6X8sll1Z/D+HN2djszJWF4+Tr8OeCwb8
-         Gk1oF7y5pG8uxQkkNarepgk60Ek3ZPnZ4y7h26+LCRdHm69MtuZ07nq3B9DGhXgkSHAC
-         nYJloXDxSEBe8Fv9/ZfLWrBpg6RnOg9MPBLCl1gvbnhmTlcJV1lsUmDI5v5gj3ouHgRT
-         4Bpp/XwtNSLDCoIqIwGx3VZ+dvpHqfyM7f5TJ5QN6pPPXH/GaAYY302rDhp1N5gz2nGi
-         JyMw==
-X-Gm-Message-State: APuU4Z9mFuCgRPeO8MmuBUjMezKHxbmQHoHxz6JYgahCzcZZNIIRR7MI
-	0beuXWcDbrvxItmmuYRSL4VPBuuoD55ju1FvA/bZ/VmJ04yanJlas2JzbalfhQ==
-X-Gm-Gg: AZFdTZcf+Kr/u/BqHdTdx3fP3Ztr/eNhBNkOzVxSrOBtt6PSkplZGaakicn262VlMVf
-	wveBMi01ztU07ZuW2N8HivNQ8WXAJIfeR8g+wgf8xY0WzZsA7rv88Mp2qZPnjYog72lS1RMo7WG
-	uk0de35fyOt3d0c3kAalqL8BGy9EbZ1wT9D4xRFsdCUEmA1Z/yzOrHW2xT+EOLVPqteIadG7aie
-	7YhnI5wbtRWijynvpMaYe+WxDTal/MZ4UW/KpbvWwcFlJh70bg631dJgv+MiEx98dmYFd+SYrV1
-	Harq2ECFOhL/I8X4lv7duQKGQ0JXEctDAKiB0SBumthFFofEdchvYBH5yFdgq8FJDsf5ggMbiz2
-	WiS/6nTnGRSa2z0dpv6bLa+f0VstmzqAgMcpYG5NMpmpXk+acJs65cJTPuDuDtJl0pVKkRpvhS4
-	7Yw+xsfZLaK5bEjZ7vfV0CEejnWYuDID2YiZGi4fVwfgkEk35uHibxwcYw5OEjexxCXvaBqIUFh
-	xzBFgmcNQ0rIBJedrKkmRyLXGRg8cDpScYPy+fg8VMJp6zcwLdL3e78kxlvJlzYqTThe3o6a3R/
-	f+a+ObGCLKTXe1HcQGErC5wwaz1K/Lf0XzpJlXvU9WZGVSfl71HJ6tJn
-X-Received: by 2002:a05:7022:294:20b0:16c:3408:760b with SMTP id a92af1059eb24-1b6252db734mr6175502c88.32.1797294465190;
-        Mon, 14 Dec 2026 16:27:45 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841f8cb3sm369611c88.15.2026.12.14.16.27.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 16:27:44 -0800 (PST)
-Message-ID: <0762bbb6-cb7a-4b25-8a87-603b6b4bc795@gmail.com>
-Date: Mon, 14 Dec 2026 16:27:43 -0800
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=XsCK4bU6
+Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
+	by cmsmtp with ESMTPS
+	id d9mAxmObqV16IdGVWxjKnt; Tue, 15 Dec 2026 00:35:06 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dGVVxc9ZKxnYNdGVVxQJSX; Tue, 15 Dec 2026 00:35:05 +0000
+X-Authority-Analysis: v=2.4 cv=UuVjN/wB c=1 sm=1 tr=0 ts=6b208b39
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=mth1fMoncvclo8bLa-MA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=fV2WxYsfbBI9IWy0RG7co0vnZ6kMWJBDRUGiY3J0XHU=; b=XsCK4bU67qAO
+	yZ47IbxYjaWaQag7aSwDmbTu/+IBFOiBxh72raeuWwtxDuoKt4meNuwk7x52itnLJctVDOwubzouL
+	+MCQW3j22TVzv3AOV0SlJ2ZmFPejzEH88+YkDPcksWjjjjTzz2ft4HTuC5NL0b2AiHMIGbzAl+RU0
+	CT3c9OswSkePch95AqizXYOym5JsYP4VNB68Eip37KKWRCSJjR1jq+3gb3Eb0YajcWyeVJXy+F0Ko
+	WpQgLGuH6EK8tRncqh74aQal8D9I13b6WDX4DbcbpHj1j7tplWB02beQIEK3FGkjNGH9DMCwBxkhv
+	XXBMMk0dEPk5rO55MxCXJA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:47348)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdGVV-00000001hpm-0ito;
+	Tue, 15 Dec 2026 06:05:05 +0530
+Message-ID: <a4f53184-0270-462b-b6e5-b1ad610caa5f@roeck-us.net>
+Date: Mon, 14 Dec 2026 16:35:03 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,76 +76,166 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] tracing: Batch evaluation maps by trace system
-To: sashiko-reviews@lists.linux.dev
-Cc: "open list:TRACING" <linux-trace-kernel@vger.kernel.org>
-References: <20261214173817.4179345-1-f.fainelli@gmail.com>
- <sashiko-outbox-269201@kernel.org>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <f.fainelli@gmail.com>
-In-Reply-To: <sashiko-outbox-269201@kernel.org>
+Subject: Re: [PATCH] watchdog: octeon-wdt: fix the period on CN30XX
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, linux-watchdog@vger.kernel.org
+References: <20261214093753.18153-1-kaloz@kernel.org>
+ <sashiko-outbox-268241@kernel.org>
+ <6c24344b-d739-40c0-88fa-771c453c47d9@app.fastmail.com>
+ <2ba7685c-e084-40e7-be45-18653fec1b78@roeck-us.net>
+ <a58dba6f-5452-4d4d-b156-a28a33e53ff8@app.fastmail.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <a58dba6f-5452-4d4d-b156-a28a33e53ff8@app.fastmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdGVV-00000001hpm-0ito
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:47348
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfJ4J9itupP8vv37QJ+bi6nXojYc201uD9OSom3S7jv66Om2TfNmYc/x9lnAb1D76dmYRLHWOvLfc81d6whZtPoRaIWbTDcn/9QYRyvuSEcf140YBjU7O
+ UbAEbVjCV9kDnlhab/1Yh+ceQ+o/VzzlXGNPjh+BNJsxhcf28iHk25hBhgD2VEME3GtkNEoQ8sJwCmHsDFnalhK/LOlhdO95QG8Hyw0W03t3yHJwOY69tDyS
 
-On 12/14/26 09:49, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] tracing: update_event_printk() early return aborts batched eval
->    maps
-> --
+On 12/14/26 12:52, Imre Kaloz wrote:
+> Hi Guenter,
 > 
-> commit 2c6968a5c9a38cfab07d5e8e18852380e2a5cee1
-> Author: Florian Fainelli <f.fainelli@gmail.com>
+> On Mon, Dec 14, 2026, at 18:55, Guenter Roeck wrote:
+>> On Mon, Dec 14, 2026 at 11:05:34AM +0100, Imre Kaloz wrote:
+>>> On Mon, Dec 14, 2026, at 10:56, sashiko-bot@kernel.org wrote:
+>>>> Thank you for your contribution! Sashiko AI review found 1 potential
+>>>> issue to consider:
+>>>> - [High] watchdog: octeon-wdt: wrong 0x80 divisor for CN30XX in
+>>>>    octeon_wdt_init()
+>>>> --
+>>>>
+>>>> commit 09bd9c5734a2fe492feb33e689344f6fd0d2edf3
+>>>> Author: Imre Kaloz <kaloz@kernel.org>
+>>>>
+>>>> watchdog: octeon-wdt: fix the period on CN30XX
+>>>>
+>>>> This commit sets the watchdog clock divisor to 0x80 for OCTEON CN30XX
+>>>> models in octeon_wdt_init().
+>>>>
+>>>>> diff --git a/drivers/watchdog/octeon-wdt-main.c b/drivers/watchdog/octeon-wdt-main.c
+>>>>> index d29a638998475..930c4a2180933 100644
+>>>>> --- a/drivers/watchdog/octeon-wdt-main.c
+>>>>> +++ b/drivers/watchdog/octeon-wdt-main.c
+>>>>> @@ -538,6 +538,8 @@ static int __init octeon_wdt_init(void)
+>>>>>   		divisor = 0x200;
+>>>>>   	else if (OCTEON_IS_MODEL(OCTEON_CN78XX))
+>>>>>   		divisor = 0x400;
+>>>>> +	else if (OCTEON_IS_MODEL(OCTEON_CN30XX))
+>>>>> +		divisor = 0x80;
+>>>>>   	else
+>>>>>   		divisor = 0x100;
+>>>>
+>>>> [Severity: High]
+>>>> Is 0x80 the right watchdog divisor for CN30XX?
+>>>>
+>>>> CN30XX uses the standard CIU1 watchdog block (CVMX_CIU_WDOGX()) driven by
+>>>> the unscaled core clock from prom_init(), where the 24-bit counter
+>>>> decrements every 256 (0x100) cycles like other CIU1 models.  Only CIU2
+>>>> (CN68XX) and CIU3 (CN78XX) changed the prescaler to 0x200 and 0x400.
+>>>>
+>>>> Halving divisor to 0x80 doubles timeout_cnt in octeon_wdt_init() and
+>>>> octeon_wdt_calc_parameters(), so the watchdog fires at twice the
+>>>> configured timeout (e.g., 120 seconds instead of 60).  On 500 MHz CN30XX
+>>>> parts it also reduces max_timeout_sec from 5 to 4, giving an 8s period.
+>>>
+>>> The divisor is right for CN30XX. On a CN3010 (Netgear WNDAP330, 300 MHz)
+>>> the CIU_WDOG CNT field, read back while it runs, drops by about 2343750 per
+>>> second, which is one decrement every 128 clocks, not 256. With the old 0x100
+>>> divisor the watchdog interrupt fires every 2.5 s for the 5 s period the driver sets
+>>> up (8 interrupts in 20 s); with 0x80 it is 4 in 20 s. The clocksource on that board
+>>> keeps real time, so the factor of two is in the watchdog counter itself.
+>>>
+>>
+>> Not knowing anything about this board / CPU, I asked AI (Gemini Neon) to
+>> evaluate it. Below is its answer. Please have a look, especially at the
+>> suggested follow-ups at the end.
 > 
-> tracing: Batch evaluation maps by trace system
+> Thanks for digging into it, the eclock question is a fair one.
 > 
-> This commit batches contiguous runs of trace_eval_map entries for the
-> same trace system in trace_event_update_all() so update_event_printk()
-> and update_event_fields() scan each event once per run instead of once
-> per map.
+> On this board the reported clock is right, and two things show it
+> independently of the watchdog. The 8250 divisor is computed from the
+> same octeon_get_io_clock_rate() (300 MHz), and the console runs at a
+> real 115200 that the host decodes; with a clock off by two it would be
+> garbage. And the printk timestamps of console-bound lines match their
+> length at 115200 to within a few percent, so the CvmCount clocksource
+> at 300 MHz keeps real time.
 > 
->> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
->> index 0d4195b43208e..8b8d1086dfccf 100644
->> --- a/kernel/trace/trace_events.c
->> +++ b/kernel/trace/trace_events.c
+> Against that time base, with the unpatched driver (granularity 5 s)
+> the watchdog interrupt comes every 2.5 s, 8 in 20 s, which is the
+> 24 per minute case in your list. With 0x80 it is 4 in 20 s. The CNT
+> field read back while it runs drops by about 2343750 per second,
+> which is 300 MHz / 128.
 > 
-> [ ... ]
+> On scope: OCTEON_CN30XX matches the CN3010 and CN3005 (0x000d02xx),
+> not the CN3020, and the CN3010 is the only one of those I have. I'm
+> happy to send a v2 that says it was measured on a CN3010 and spells
+> out which parts OCTEON_CN30XX covers.
 > 
->> @@ -3629,8 +3629,16 @@ static void update_event_printk(struct trace_event_call *call,
->>   			continue;
->>   		}
->>   		if (isalpha(*ptr) || *ptr == '_') {
->> -			if (strncmp(map->eval_string, ptr, len) == 0 &&
->> -			    !isalnum(ptr[len]) && ptr[len] != '_') {
->> +			for (i = 0; i < nr; i++) {
->> +				struct trace_eval_map *map = maps[i];
->> +				int len;
->> +
->> +				if (*map->eval_string != *ptr)
->> +					continue;
->> +				len = strlen(map->eval_string);
->> +				if (strncmp(map->eval_string, ptr, len) ||
->> +				    isalnum(ptr[len]) || ptr[len] == '_')
->> +					continue;
->>   				ptr = eval_replace(ptr, map, len);
->>   				/* enum/sizeof string smaller than value */
->>   				if (WARN_ON_ONCE(!ptr))
-> 
-> [Severity: Low]
-> Does the return after WARN_ON_ONCE(!ptr) now abort substitution for all
-> other batched maps in call->print_fmt?
-> 
-> Previously, update_event_printk() ran once per map, so returning when
-> eval_replace() failed only abandoned that map.  Now it receives a whole
-> same-system run at once, so returning leaves later valid maps in the
-> batch unreplaced in call->print_fmt for userspace tools like perf.
-> 
-> Since eval_replace() returns NULL before modifying ptr, saving its
-> result in a temporary pointer and falling through to skip_more on NULL
-> would skip only the failing token while continuing the scan for the
-> rest of the batch.
 > 
 
-Agreed this is a valid concern, addressed in v2.
--- 
-Florian
+Please do.
+
+Thanks,
+Guenter
+
