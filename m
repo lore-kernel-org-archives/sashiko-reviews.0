@@ -1,99 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797345060;
-	b=dEeNBgCbXUfcSQK88XqC5UeM7eF/vrdt6q5mQu1K5ypD6iMiEGM5oIoAjxiEGuSKG+9k
-	 YR8BZqzfkZI57WIV2cyVDlXYa8Q27jHhgRK6RhRjgcrH7piO3KRU0/Fdg9YGC88BxDnVw
-	 E3lpL3mP+KtFKpRj7Pvi45SwoZXaImTff9yeydit+NaVh6ynrJwl9ycwmikLEkdIWxayb
-	 DYFF0E8l5LSdvlcqnQEVtkLfzvrk/wb14KkwflbD4ikkstyNI7Ks0fs3ct4gm0m0OqnHh
-	 MofSR4XcoiXhqNoY9H1/AjHxkWaw2uK62HOHp8JSKEg4hDzWm5upOZfnwJkKwjYiRMA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345060;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797345587;
+	b=hymyPmvwrtVPhFGUF+nDKCEKeVGTb8RWDZ6AJWXydGnXh2jh3xhqv70hhupOqv4XzTx3
+	 MxYB78KtHrLXxDECEqeG/v8kedpFTaQjpGppFkcQG+YeVzYb5B3WwCaSCRIA9zWK9TQRU
+	 gmlylvzhzOEMpKMCZP7QvlDBtHZUNwPO7FxOXE/xJw54S17btEgRrU++VKG/GfYy9wYRr
+	 zq1KUwoBPhmNC3ZFyojc9yBCcHHHftgYE3EFzQDF6LnWhcnDlcG/2v+GeCHnXkhUvpGua
+	 CxJ9BuJaJtAJfQBQSUfIy9sPDtX9z+df1BmfknBzDMamZJDFWdINKY3ZGOLyMcTohow==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345587;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=ysIryp+uLrmpOK3QiyL8pmwMxKUW8VZIXmZSLKIjciI=;
-	b=vt7eGvL7qCyMWvQZ36JB1Kz1tXkzmXcQoAsLQvgxvt39aQdh3DZ7u4+5xQSZZ28nvJ+w
-	 o+bFtZsKog3Y6GiexkROlmOuAW8LygV9zePm76lG9HutK3Q4EZvGfwdyURXCFRXIBiLWO
-	 o8URRWyUdJFeeAW4BzmHPRHm9aoVCA3cnkObOZS1Lb/KZRkopRIj9RvfDnHTJE0Rc6rKG
-	 SpgYCvliEBVB6KYSAUv0eGYtp45wKcXtwNyB7NOITvJubNoO/VtyDj0sITSuou9O6RkV4
-	 TavoXy3DNXqT/zhkJhkMgPkG/50NOxuM4HAwjnO1nH1Ob3bRWHM7xNJ4POpBUDyt/AQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U9d+VOni;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DU4BQobLkaVdxpN30QBUdJjrw++NVSh/JaJ5VcnX8s0=;
+	b=AC1IGiYhmArXo6X0E2JpbIlk+vV/pPAupKULrfZvjx0dJqxNSPoI4D9I5NJR3veLXaNg
+	 Cq1xxhpz9UltEMRbNleIbhFJD5Lzc8e0rlMrLfiWbKrDr9FSnjb0Z4QzUlvDF6qxZzMtk
+	 WZATDReHkuvNmxR5BigXXtQZLGBfGeMwHN/Tf89C65aoAXbfwigiuCfRJEndp32a+UJMe
+	 d1Ezt16eGtP5o4ZUpCN632pzhlVT+VmU8nkinrvnFylNseGCLhuqXfsq6+X+mKZUG9XmH
+	 MKev+3vPEGem8IRXLy3yg02Bjf+7rY3koTJxeDmaKY+Z3scCCK4p0yGDscY09Ghrfag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ENihhGlr;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B996606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 14:30:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B996606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30092606A33C
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 14:39:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30092606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U9d+VOni
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b5981c4834so8380357b3.2
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 06:30:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797345059; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Z3EmmkIt/vywlhzXRDDT24pVnq/KiOuKClXoJFLS7RUQe4iJqpMDVkXefNilvo4Tjr
-         blEyfAzrYSN2mUQAQ05Zq253ykyTGgFTpXw2EqWqSnF89ZyjOYDBwzbwpPqVKAndooyN
-         3WNKAsnUq0blmupG6KD1NdPDta7oepwQBSVuCH0UWvHqSnyfq0Bzc2AphxAAzUohpNu8
-         RhzPQYSRkmC14z2JGD/pvC4gS6vWojpz09kbXJQOmBcusiVumHDpdbuxM6y3IjQrZ707
-         dgbqdZbxlaYlFSh/ABEp8OD62/jklIHW7MMexdLb55XPaYj00r0EJtupXYE/98pFhjUs
-         9NTw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ysIryp+uLrmpOK3QiyL8pmwMxKUW8VZIXmZSLKIjciI=;
-        fh=Ly3aJG2LNnBX2DZ3HKkzH3naRE9hlWkB0INiQusanZ8=;
-        b=YAYowIDL/lcAS4dSJBnZew0HTtkBOPhy48xKhYhp3tSOjQOmQvQZFT/ufOV2ltv1JJ
-         fpbuEv9sIUP4hRkAA495TB3nWr7n0ALmpzTO8vZ7FeSwtCjBDJvbgk1NIdv2M9+hEwD0
-         vFqZFgK9/TbenwxDPVsC5FW4Q8I42uXGq3JIqHWwz988Rv8b32g2Nt0sNfEq/r980NKw
-         ojGzMIji4F7Fp/U4+DfqctDQ5ByHcbwnwasWwmHhJraibAJIq/pz/Ua37G3Wmr3LJBKg
-         sbP/LJ3HUdAxeHMYw8dLkpZYYyf4pPGC4svWJe+NArZYNoYWXtBdowG4sdZg8Bfnh/a6
-         F/rg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ENihhGlr
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-491846221ffso611770f8f.3
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 06:39:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797345059; x=1797949859; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=baylibre.com; s=google; t=1797345584; x=1797950384; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ysIryp+uLrmpOK3QiyL8pmwMxKUW8VZIXmZSLKIjciI=;
-        b=U9d+VOni2ZtA4Ha4X82WNdeJ9YN4LkKq2dCrBQv4tGoHWsQ4VSWyDgLVHjvEB9wMWZ
-         wTVx5WlBnNHmHQ5PXA4b4FjCej3eADA8ZHUztp916NJquoyfVeZQpmKdic+P1zlS8e5+
-         sUR+tSZScIRu1+VmCKOws3kVd8Yk2ey0acQYII8jVKPrLZSoSkjlNDULKFeyCq3i4N5v
-         nOyCQWem4Mj3rou95wt+aKoRggDTooLoVu4UZDWDAO7JAVPRLjdo8KdEvFxRUQpGKZiL
-         TTBHVajfQqekcjsURuUaXn+WCSu0NXlmtwARUAifdftM1QppHVxCXc3vmjQ7CndaHIsO
-         axRw==
+        bh=DU4BQobLkaVdxpN30QBUdJjrw++NVSh/JaJ5VcnX8s0=;
+        b=ENihhGlrZEa3zlSxaf3RIvrSRaudhWuU3c5RQN6OhzGD88yvw4+3wnIvEV9cdWfuxT
+         ot/WG+6qsOM7E3tKlzLuLKxLvGxo+TRZWv8ZQYZsVgeUxzta2/3xqmtpa7/tjwL1epT+
+         2pM09ruPMbcoucL1Y2Ic4FrJthvh1YiBGYnjpx8MkDO5so7xnXqzor6XTHFZ1uX0d/4b
+         6hxX/WYpkbnk0T3nPScQsSRKFlK/R1FlRIye+VF5MpRBzcunCs8cuHin9zqqepBUVsyy
+         Xxrzk/L7KVZak6x3PRzvns9qRYH2d+nc429DPq4tovEaifz/Uf0dRXm/wqAayf9o+UsM
+         yaug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797345059; x=1797949859;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ysIryp+uLrmpOK3QiyL8pmwMxKUW8VZIXmZSLKIjciI=;
-        b=KwoCN6sm1+UodCFlrOCfm3pHhuWaLFokegvjYYTGdSp7wiz/YnImLyMpMdrq8U/06e
-         CQiQginzD7jATYjemfZ3P3P1aa6mLCSPV69Bhu+v8D4oi3W3ZFiBOLd1ThPJ8gT9wNCr
-         /Wi5ZpZzwctrxn3XsYMOgGWB4+xgdM90ZWf70nPD8eQS8PzAQIP/uTsi0wHavUyJLis3
-         IanQIZsWr5C934fgIHSBDIQ/4FAFai32SNmHdQdXpdp2mC3+ljI/bVUyabGT8M1Ue5qA
-         JlGRURxgPGyf/zNm6XmyQtlDRH7plIRACsgqxKtRSohgOGMBUSuWaTusDo98M8pw0tf7
-         vjcQ==
-X-Gm-Message-State: AB4q+uEsuQsedz/LPpDiSgxnXKK5sxvHzPqGeo3o+9vsO7HqsEO+qQRJ
-	vijq+fQCrv3xD4Qjyu/8oaGJsw5D86xt8xxcx4YW/tfs+MQFMTz2NosVvfLA8WDXRlVz+yd1sYn
-	IU0Fbd+8T/KVeY7cXbzt3YlFkJlrH3xol1nQdiQ==
-X-Gm-Gg: AZFdTZf2BUbE/WK2FbJtBpcz6cAEeSZPEhQMgiVq0NhDsIKsbX+tQOv4HOODVC5IDn5
-	1SP2lV7TgfVprvq/Gv1bDondrkKIgRrZaxJvSwQSS6DtZCPlvx5fXSVR+fCsiite9lIhiH0Malh
-	Jr5IUHauPxapvnDB2B/iASFHF12fXsHv9baNekesG2v/Vug8wtXnS9DRUW+idYQZc8EGEqqDSKy
-	yEcgqdVh1BDHF7IdtjB59iXDY3e/edmvjYUUKEAMHx68mmAEO6Uq7szDDLFRyW5/NyDNcnX4lra
-	ullNA9lEyJV7Uczc1C3Ou2Sw5sJePuGpcvSMRlo4+yfpCTCF9cl1oRAa34eQsJNtkWCxD8hVULf
-	Unj1fjes1/bIYM0yzCfHo4LMxN+flchtwVz7lnzHEI8iIL51F1ANUGoF2XjR6EKByt/wYZFiSfq
-	fHFPrgtHaYl5KktTykO3hKkSNQ5OFtPXo9+O83
-X-Received: by 2002:a05:690e:4785:20b0:67d:a4e2:eccd with SMTP id
- 956f58d0204a3-68067e47beemr2716333d50.101.1797345058879; Tue, 15 Dec 2026
- 06:30:58 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797345584; x=1797950384;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DU4BQobLkaVdxpN30QBUdJjrw++NVSh/JaJ5VcnX8s0=;
+        b=zpuTPv1QIn5w/VsttOGfmRXXjWHMh+d/c12MQtsdWPbrRt+lot/r15MN+yRV69Au1o
+         JQoor7V6/28Sx5bKEtes/0HS1HqWyeDJnKcTEtX0BA9vH6jYF30O4hhZJnoSxkj+fXiy
+         NF08KxEZ4IfYADctvYgulxwcq8/wnVx+VN1hK01yk5Jt3DLFCCHE7FQiUBKXyb4gQVnE
+         eQMiximP6YI1xixPwYCMtbyH6cJ3ww7f9i/Ns/KMPXcblcom2NtanSa7pYuGLa69UNCV
+         CsbtWxhXnpUDgEwSdNUM/TKE9dXFuPSReLrD1y6EwJI88/W/o+abBbNmnLDO0ppUc3Oc
+         3bpg==
+X-Forwarded-Encrypted: i=1; AL+hErEjx6X4zx6qGWkw4BVey1kV6+locrZk4QwJjH1K8vmOq2FK3A7c3j0LsP2l6XG0Pq8ZrjRlwKlBxsBFxzDAa4o=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHlik/YTBqHRYGeURTWCb8+PuoZJ0NmR+WlU+3FmVjWVLnat2AQ
+	lcKN8cRu5dXpwdgV9oInnb/kddxFffXYFi4rkvJy7of+BDLkUjBBm6UD6HDpr2/LxkWEqnFms0Q
+	DO+mL
+X-Gm-Gg: AZFdTZcuDNj2E671BUGffvRegi1aMUhjbYR28eGgugH0uTsNNpWk09aixVWkhy560ym
+	dbK/CbIIFCO/fy1PbGvoUZL5ry+htB5ni+gAYC7WvpXY4I1+1dOYI7fWnIFOYEbVDycYiJKsL6f
+	6prhhru0wQ4bNwK/HMm6x1ULLO0U89iGJiDRankv0t2w7fs5cfPEp04rcseS6K8DdGHi9NlIiub
+	4Qy7JGcj6lqefNR90C1/i3xtCCL/rFwj5Z7QjG0aDks+1UwR2uRN3HE0zfPd0vry0cyuvOdNGlV
+	IZwdqg6rGp3kaieC0UuRajOjULhjwTlUr9AZ94EImnieDkPS/fMTGjQEEdt00TuMxqci/23nxh7
+	WQ8c35PNFagqOI7J9b5L4vskFnXmGmOhIjTGl1fS/TkSmcyWBL8ca7G+JYVVAQVPr1uwL+KhfGK
+	EwnCNWETDl2ZLyBa/6VvYf2dN+yO6pv5m7fJUAE8q265YAp98B1B23kTBYi5ARt3lXXL/5PNN9G
+	wv/YasWsc7CQwKbAdqs8hg1iEULsdC4JlIQKkpDjF1rHLcrG/E0b6sMpStfpj3FTPJBxIrDJPUU
+	LddO8P+fZUQ04NIJP/MI6L82oVm5s6HfoSahJxpGj3SZGVnymTxTf4StV9YCUmDi3E/fE/9lCKM
+	afoXxZXWR2m9BIGXwJ8uPcImE65GbFi/qA5IXkxcoxy4EyA6lb6Wm6zsS6waNCZl9XtDaX629t7
+	4IrwE+CQiL
+X-Received: by 2002:a05:6000:5c1:b0:490:9fe2:6a39 with SMTP id ffacd0b85a97d-4e923ed9738mr4266193f8f.20.1797345584537;
+        Tue, 15 Dec 2026 06:39:44 -0800 (PST)
+Received: from ?IPV6:2a02:842a:aa82:f701:d0cf:8b55:c45a:2d6c? (2a02-842a-aa82-f701-d0cf-8b55-c45a-2d6c.rev.sfr.net. [2a02:842a:aa82:f701:d0cf:8b55:c45a:2d6c])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e8f5807sm4229921f8f.22.2026.12.15.06.39.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 06:39:44 -0800 (PST)
+Message-ID: <86e9c473-a8a2-4c39-9ce0-ac92d880ca72@baylibre.com>
+Date: Tue, 15 Dec 2026 15:39:43 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,40 +95,51 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-musb-sunxi-unbind-v3-0-b3c338e97f5f@gmail.com>
- <20261215-musb-sunxi-unbind-v3-3-b3c338e97f5f@gmail.com> <sashiko-outbox-270115@kernel.org>
-In-Reply-To: <sashiko-outbox-270115@kernel.org>
-From: Rajan Yadav <rajanyadav0307@gmail.com>
-Date: Tue, 15 Dec 2026 08:30:47 -0600
-X-Gm-Features: Aa3M54oG5-tmSfxidTGByEXqVc9pGCwc3lMTDoyZZvDykak-vfaG4LRwvYDC8Qk
-Message-ID: <CANxy8yRuC+B9ZxQ_H0RQYUGDAsudnEiZRAAtOt3JL0-jYrRs0w@mail.gmail.com>
-Subject: Re: [PATCH v3 3/3] usb: musb: sunxi: Unregister the extcon notifier
- in sunxi_musb_exit()
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-usb@vger.kernel.org, linux-sunxi@lists.linux.dev, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/10] LM5066Hx hotswap controller support
+To: Guenter Roeck <linux@roeck-us.net>, sashiko-reviews@lists.linux.dev
+Cc: linux-hwmon@vger.kernel.org
+References: <20261214-lm5066h-support-v1-0-d8d49ec150d3@baylibre.com>
+ <sashiko-outbox-268783@kernel.org>
+ <4c6ca573-eb15-4563-9947-560f9b872548@roeck-us.net>
+Content-Language: en-US
+From: Julien Panis <jpanis@baylibre.com>
+In-Reply-To: <4c6ca573-eb15-4563-9947-560f9b872548@roeck-us.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-> Can rebinding musb-hdrc leave glue->flags stale and out of sync with
-> EXTCON_USB_HOST?
+On 12/14/26 19:12, Guenter Roeck wrote:
+> On 12/14/26 06:54, sashiko-bot@kernel.org wrote:
+>> Sashiko has finished reviewing this 10-patch series:
+>>
+>> - Patches 1, 4, 6, and 8: no issues found.
+>> - Patch 2 ("hwmon: (pmbus/lm25066) Do not scale telemetry with a..."): 2
+>>    potential issues (2 Low)
+>> - Patch 3 ("hwmon: (pmbus/lm25066) Fix VAUX to VIN telemetry con..."): 1
+>>    potential issue (1 Medium)
+>> - Patch 5 ("dt-bindings: hwmon: ti,lm25066: Add LM5066H1 and LM5..."): 1
+>>    potential issue (1 Low)
+>> - Patch 7 ("hwmon: (pmbus/lm25066) Add support for LM5066H1 and..."): 5
+>>    potential issues (3 Medium, 2 Low)
+>> - Patch 9 ("hwmon: (pmbus/lm25066) Export LM5066Hx config and ac..."): 2
+>>    potential issues (2 Medium)
+>> - Patch 10 ("docs: hwmon: lm25066: Document the LM5066H1 and LM50..."):
+>>    1 potential issue (1 Low)
+>>
+>> Detailed reviews have been sent as separate replies to patches 2, 3, 5,
+>> 7, 9, and 10.
+>>
+> Please address those issues.
+>
+> Thanks,
+> Guenter
 
-Yes. glue->flags have not been reset on child unbind since the driver
-was added (744543c599c4), and a rebind gets no fresh cable state. In
-current kernels this cannot be hit, because binding the child again
-fails with -EEXIST. Patch 3 makes the rebind work, so it can be hit if
-the cable changes while the child is unbound.
+Will do.
+All questions/suggestions without answer can be considered as already
+accepted and will be implemented in v2.
+I am going to send answers for some of these questions.
 
-This series fixes the crash, the failed rebind and the PHY power count
-(patch 2). I would like to keep it small for stable and send the state
-sync as a separate patch: clear the per-bind flags in exit() and on the
-init error path, and read the host state with extcon_get_state() after
-registering the notifier.
+Thanks.
 
-Tested on the K5C with v7.4-rc7: child rebind in host mode, OTG with
-Gadget Zero, and a test DT that shares PHY 0 with EHCI0/OHCI0. Not
-tested: a cable change while the child is unbound (the K5C has no ID
-pin), or a real board that shares PHY 0.
+Julien
 
-
-Thanks,
-Rajan Y.
