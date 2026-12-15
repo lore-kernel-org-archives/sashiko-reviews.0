@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797334969;
-	b=e2/bHrmpFgs9eFW9igk6YfJ8b1LypQN9fwwRUKKb0dPS4PjXr/xsYnXV5CIafSgYkgt5
-	 X27NSi3EHbspoKzzUsDREkGXaiN4Nfd82nhZthbhgC6yBxTDRsUe74p8zm0/klyPVVcxy
-	 uV3zY9oB2KacTW8KxH0hSZV9UpSI5F1zg4BcZsKCrTFcN7hq/7x4XaQjNib5jJ0k4ntq8
-	 MOwbyV6KbbxlgMt/eqH7dNl0HVXJW4J0wPqhFLTvii9VNEfR039960Qq5bBdowauzyb0k
-	 JrucQWsG/YHSRW6cC3+h4JBuXJ3frTr/sHTwynXyo/QKVGxwWru7/jhOMKRP+gkodng==
+	t=1797335011;
+	b=ZQ556YLX3eDP7HDoSk0Aj7aI8NAii2N8dbT4qZs2QHUBQnQMvpmdRjZY3o7qel+0z25Q
+	 jlO170XSU/B0WbHkP6yv4LQaY+3yNMPK9NMi24csWNufeJtnajtUzMxzMREgdQSc2KxbM
+	 4LLRyd89q3R90A3ytO1pLfZJ30aEjlbVpp8crDWEhkR6y+WcX2EUVLfFXgEdk04d8MMEj
+	 TtoiMHFwh0vsybDrjRE6BOSdKobNTCiXlS/11X/vFLuESavrsNqNdsuvjM5uvPdOvxgX9
+	 Uc1W2RvA7NhlDb2POWSBRlU0o0GZQy/3Hcur3vxI5WFdNOGilFUtEhaFpGKQS/Q9RCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335011;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=/Lm/cxP70JnfPzILv8ZkKmFJRUEw7SaDJJ5HfhR1ylI=;
-	b=3qu8Ydp+QN9zmnmzpf0q58CKX2WI3EuBaSfuP93z7geeXMJ5RYi2fVLInuBRlBTHTVWi
-	 9fksSvhVeGnSKu2J85jltsteZN9VAds5fONM98+wQqWIoRTNQJ3B/5qVc2InQk2oSC3UN
-	 bIrmcqN1mrqJl2+uWbxxTrj26mZrclY9XNUiv4/GHPr3u9yNyAm+LlI9XIbKI0bWiHjga
-	 9AccJ05DWcxAiGmJk3bTcmYvfhyBGqrA9Hf4lKLaVwu/YumEsNrapMCoxv450SBLwmdsf
-	 QQYk6bRF7N9IsYqpyA7qFhJlT//Fl4Lh98x1/a6bIFZy3/iLs9cO2F1SO6rCeY9xmFQ==
+	bh=FHPK1QV6db9hIFe+8WnirTlw602hFY7nw2XrzzvL8Vs=;
+	b=DgEEy2t1w+0ucn4S6Sidxb0ZGkJCEvJK6vGLkeru7MKaYi9OpTO4j/c5WVvZjyhdD/hs
+	 7Y6xX/TU9NLyfuwgbahfUiqcV3qZT1b3TGmDRhNoymASiTKuCSZ1haE9YFbAM4kieliv3
+	 BQMSMNJZjEFWgB4yn8MWpxNsK3LCHF/JYQym4u4PxOcP6/p0/OQnUC56AL0/fsnO05Jvf
+	 hdGSPqfl1nPItwi4mmkXXXvLCsG2frxDB6Xkj8563oKCstv2Cj50HUdfSeEySZzINYZmz
+	 YzAthPAyZ7WViqBaCFKMqXfzt9R6I7LxznQ2HfWOQzNINl78L01UU/GwwFfLJOcmTQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ut8ifHH0;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rsKH1WYs;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA1B606A31F
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 11:42:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA1B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4084B606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 11:43:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4084B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ut8ifHH0
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4aa5833c263so449689f8f.2
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 03:42:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rsKH1WYs
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so4272555e9.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 03:43:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797334968; x=1797939768; darn=lists.linux.dev;
+        d=linaro.org; s=google; t=1797335010; x=1797939810; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/Lm/cxP70JnfPzILv8ZkKmFJRUEw7SaDJJ5HfhR1ylI=;
-        b=Ut8ifHH021R22aFgzEBhKRQAVcvkJ412c2X9mQPBVguvaCeOufH3C5fDsCPkTn1MFO
-         6w9Irv1lyPVkR9SLgJ6rRoEoX6mJ4b6lZfaGfvq9oTHEIeJEfQrpswsS9T7WS33ihMaP
-         dB8vVcKxvD7fRQe4qhuuz4QFvk0l7xrqtjxE6LcnYkDbN0/XpqGdgmk282IYXxGKqmcC
-         SmboRxwzEJMEGc7HuQ8BZ7fn1ljDmp5YqLk5CAz/uxCtagaAKePljxVBEN6BgSgaL936
-         L8hA1PEcHc9kNSqY9y2pa524Rt4seVx6WaXt7dX/JbNPeHfsuStuLyGAGuEn+8pUQ9eK
-         M/VQ==
+        bh=FHPK1QV6db9hIFe+8WnirTlw602hFY7nw2XrzzvL8Vs=;
+        b=rsKH1WYser1duT4KWm1r5VwdH/6cBaMKCN294EXARdEyqky0Wqzm+K9G2Pck382r5k
+         Wc/CqW6ZG1oXHXg2Oqe1irH2hddkbEj0bQtQGeK3uwfMcPOz21VkZesZ4QEgy1SbDb9Z
+         YD/uKX5OPc9/m29vUSGjzPvExbjvU4LOPNkfmkg0C965WVpcEioX6l0XxpbZ+TPFH5uZ
+         55UPXXYlC01bJ9y/mSYbhq3S0CtXX7KKpa6b3ddIeYZkHmi4EmPcXfL0GDOn+CAXZWev
+         zIgNrhpbbofQIPoJLwYCd7BLKDkvFnGRmFf/0/j121G0bZSi2Wap3NQ6d1VPeFGMfcOT
+         OTAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797334968; x=1797939768;
+        d=1e100.net; s=20260707; t=1797335010; x=1797939810;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/Lm/cxP70JnfPzILv8ZkKmFJRUEw7SaDJJ5HfhR1ylI=;
-        b=wi9P01RhTQLqGPj1n6WINuOSQSndHKSNYkhKn7as6IPrTpOCvsRt0MUqXms6g8bJEx
-         NQ1gy+l/Hu22MNTHmyD7DrDqvE2NmzEf55svhHJDikxf9XD/P6gmPoUn7UKj3ZzbSBJT
-         Mo7/HsxDfZxnoLZC9WmZek1tHKyiP7oPZH4jXZyznuWQM7qkHAyq4FW9Dn8MvvyojRIQ
-         LHtmtpW6y8UN6yjvVLNWE2NRihFf/tZSChq8HCjz6wkC2enHiE8w+aWJuDkZHleq+MwM
-         HiVhb0ruq2ayppF5yPuhqyDHTtF72JkEvYSOWclBCM8SVqdeBMEwpA+HLnBx/qch1G/K
-         g3cA==
-X-Gm-Message-State: AB4q+uGT/6cfMam2iHkl6lpRjIIlDJkIwdpPTv1Dfm9UYHzKu4F9XuWB
-	Biay0n/fDIjd27mPN4sTBa6M4//uRfI82cV5KFlIlpPqVBfKl6s31cMqyNUtG5xA5RsJVQ99Bfe
-	j2B9GqSu4lg==
-X-Gm-Gg: AZFdTZdp6GBOWP0SKEm4wP3hv2cZ4kMrraRBiRtMRZLumuTtJZZwmaP8tKBvIIv7pjr
-	r+cpv6AJ6UMBYkxnOb48Ov56O4l51pnxjuF0G2nb++b0pss/9DRWpnG/9GfGoa+ayPpYn+ByI84
-	27GaSaIIj6kcHdOOhZ9ElA6/WiuXwrHiuNVvEvxZICOHW8kSGyndSxwZyUeHqSTGnG1/Hf30wOD
-	Y+LbhKW1yhkDTfLEYSVu8XzueGkzAwhSQLtkk8p4tLZlPfhEM/4qA3JDUwHTbSbgQd8owF74ji8
-	AR5NqltbUI5QbvopZMKCJYlLEBrQXXoiShl5+W+VNrrc/jjBGARvYPmF4YwRlLbyDzX/C3ipUCS
-	Yz7DaHCSq0Zl1ANBk1XnqK09CU1olxFfKKmJ1qqcDze30+BSdI1PstC6OCdbTH5fpBSjxw8XzWG
-	m1P0Ruas+kPVRBz0zbkfA6aoI2Vm+PDuEfRm8FIMQSvlAWB+S56d+rtWQWehBoz9SIAUuPmbMfz
-	XDoYc6eyDmFIvoSIIWz6Mnt/xQ/06tcf4pKKlV7ZOBdgd+aPlOepSw1oeRTiBlmMi80AFASDpkj
-	jJdU1aN1eDc0JOjRKzO/gCzEt78M/lfbJM0=
-X-Received: by 2002:a05:600c:3e19:b0:4bd:8110:259f with SMTP id 5b1f17b1804b1-4bd811027fbmr118002455e9.31.1797334967714;
-        Tue, 15 Dec 2026 03:42:47 -0800 (PST)
+        bh=FHPK1QV6db9hIFe+8WnirTlw602hFY7nw2XrzzvL8Vs=;
+        b=Fqy3mfJ5urqyn2V8p7AmjH/+PA48iFmxLSkSVK/pEOS9Kci0ErEBM5WgQm6LjwRt+w
+         gbyJJEYbEwzvEWTdwxJouBD771WivTVAPr9cFqtXkbEL5ivYjuHo3Z9dus9NU0wmcyKa
+         Cvl8LBSQ98/eflZtPsqgZ/ggyO80VZWG8IUlZqaNrQbziXmgAG66ZZwV0466cOWzeF2E
+         1XeWjNep5AOWN3LaXySwJ1zZcXLDfMRvGi4aoMxFdfn9uxoQan/98gH49Kl3Ur/0Aps5
+         w8hNF+hL2Cdfg2DVbTjMFvBLXcoz5ogu2DMcNYiks8g2qCeI6Kp4tP4yAZTDvk9OXjPz
+         zqZg==
+X-Gm-Message-State: AB4q+uFw406mpsqbZ95mJ9cImGlfwLJTOfkgGqHhZpk1Wc79M9DTbvUU
+	c1K45a/8+GgUTU+0Tq1C3kUG4tHwY+Nxw9bwJzKhTUUBV1SdiOfVtf6F56unkmgl2sP6klAREF1
+	emhSAVtqohw==
+X-Gm-Gg: AZFdTZe9yyH5f6JCHiVhumYMPJkL3uRn20Yey01aE3SwcvSzKI0t0Za23Sh47H6XthR
+	xl87auMDzHKdORKBXV+XYnPvZeWOazhyQimZFcT05F95Vo/D4W1nZbJOgc2BkzKXMggjHGbxqJJ
+	BV8+cg2F69fIp6nTXadTmsWDR4svIVq+pQiJ1lQk0Sg8tJWWs8BOhfazwnmNS2GVmJywDgM6nJ0
+	skEM2sCYp4BWeT9pR5lnX231xC5W93ulHsVGXG9aSmvbLf/tQg0Tdy9ckWB2FXXaxB8jAP/cV3f
+	unrGBe3X1tFtx9a6WXbjdkN1Q+0PI3kdkRSbRi1ftDYrf6Pq5tnaCvqEELKhQREgCJX7PY92fNE
+	gugZOdcC3ZJHjqgLsiXNR9JEAvuQopHWt3K4G/dnbrmrPJkWikuzGcFzXYWU1CXOsAAQ+cgyWdH
+	2ISaAJ43kw6Kar1GLD/xRiE1eEUb3Ynj9yH4A94h7X5GTFeZgc8SUv772Tx89YJrVxy7YIgEo6e
+	7Li78lAWOC+vTal65WYtIuW+Rjnyk/kiXySC4dQgrQY5+p3TKaW496CMZ3ii16ntKzkZYtlYRdx
+	3mA+h3J9S1SVc/uCWsYDb2YWH0b26szU7w==
+X-Received: by 2002:a05:600c:3e0f:b0:4bd:8846:fc42 with SMTP id 5b1f17b1804b1-4bd8c4ec53emr35254895e9.20.1797335009752;
+        Tue, 15 Dec 2026 03:43:29 -0800 (PST)
 Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b2dfe1sm250236215e9.4.2026.12.15.03.42.47
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95edc7070sm3254380f8f.42.2026.12.15.03.43.29
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 03:42:47 -0800 (PST)
-Message-ID: <9d4d3c62-1366-42e2-833d-2466d6f59a15@linaro.org>
-Date: Tue, 15 Dec 2026 11:42:46 +0000
+        Tue, 15 Dec 2026 03:43:29 -0800 (PST)
+Message-ID: <9118f139-715e-4a96-b797-2ad3216054c8@linaro.org>
+Date: Tue, 15 Dec 2026 11:43:28 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -92,80 +92,76 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 14/36] perf cs-etm: Handle PERF_RECORD_SWITCH events
+Subject: Re: [PATCH v3 17/36] perf cs-etm: Use time from Perf samples
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-perf-users@vger.kernel.org
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-14-ded477841da5@linaro.org>
- <sashiko-outbox-268846@kernel.org>
+ <20261214-james-coresight-jit-v3-17-ded477841da5@linaro.org>
+ <sashiko-outbox-268862@kernel.org>
 Content-Language: en-US
 From: James Clark <james.clark@linaro.org>
-In-Reply-To: <sashiko-outbox-268846@kernel.org>
+In-Reply-To: <sashiko-outbox-268862@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 14/12/2026 15:21, sashiko-bot@kernel.org wrote:
+On 14/12/2026 15:25, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] perf cs-etm: guest switch events pollute machines.host thread
->    table
+> - [Low] perf cs-etm: cs_etm__synth_events() unconditionally sets
+>    PERF_SAMPLE_TIME
 > --
 > 
-> commit 2dcb87a803d25f82908e457233c512122a128689
+> commit f9a68ac805c2ba22aabe976158ee183f299479fd
 > Author: James Clark <james.clark@linaro.org>
 > 
-> perf cs-etm: Handle PERF_RECORD_SWITCH events
+> perf cs-etm: Use time from Perf samples
 > 
-> This commit adds handling for PERF_RECORD_SWITCH events in CoreSight ETM
-> decoding and also associates sample->pid and sample->tid on
-> PERF_RECORD_SWITCH_CPU_WIDE events.
+> This commit uses the timestamp from AUX records for synthesized samples
+> when virtual trace timestamps are unavailable, replacing
+> latest_kernel_timestamp.  It also replaces timeless_decoding with
+> has_timestamps and initializes both timestamp flags together while
+> respecting --itrace=Z.
 > 
 >> diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
->> index a604b1a5d3ab0..32a2f4a32e85e 100644
+>> index 374375b7c55a1..80fcdda324a5b 100644
 >> --- a/tools/perf/util/cs-etm.c
 >> +++ b/tools/perf/util/cs-etm.c
->> @@ -3038,12 +3038,25 @@ static int cs_etm__process_itrace_start(struct cs_etm_auxtrace *etm,
->>   }
+> 
+> [ ... ]
+> 
+>> @@ -1905,10 +1925,7 @@ static int cs_etm__synth_events(struct cs_etm_auxtrace *etm,
+>>   	attr.sample_type = evsel->core.attr.sample_type & PERF_SAMPLE_MASK;
+>>   	attr.sample_type |= PERF_SAMPLE_IP | PERF_SAMPLE_TID |
+>>   			    PERF_SAMPLE_PERIOD;
+>> -	if (etm->timeless_decoding)
+>> -		attr.sample_type &= ~(u64)PERF_SAMPLE_TIME;
+>> -	else
+>> -		attr.sample_type |= PERF_SAMPLE_TIME;
+>> +	attr.sample_type |= PERF_SAMPLE_TIME;
 >>   
->>   static int cs_etm__process_switch_cpu_wide(struct cs_etm_auxtrace *etm,
->> -					   union perf_event *event)
->> +					   union perf_event *event,
->> +					   struct perf_sample *sample)
->>   {
->> +	int ret;
->> +
->> +	ret = cs_etm__associate_tid(etm, sample->pid, sample->tid);
->> +	if (ret)
->> +		return ret;
->> +
->>   	return cs_etm__associate_tid(etm, event->context_switch.next_prev_pid,
->>   				     event->context_switch.next_prev_tid);
->>   }
->>   
->> +static int cs_etm__process_switch(struct cs_etm_auxtrace *etm,
->> +				  struct perf_sample *sample)
->> +{
->> +	return cs_etm__associate_tid(etm, sample->pid, sample->tid);
->> +}
+>>   	attr.exclude_user = evsel->core.attr.exclude_user;
+>>   	attr.exclude_kernel = evsel->core.attr.exclude_kernel;
 > 
 > [Severity: Low]
-> Should cs_etm__process_switch() and cs_etm__process_switch_cpu_wide() skip
-> guest events with perf_event__is_guest(event) before calling
-> cs_etm__associate_tid()?
+> Should PERF_SAMPLE_TIME only be forced when etm->has_virtual_ts is set?
+> 
+> For older per-thread perf.data files recorded without -T (before commit
+> "perf cs-etm: Always enable Perf event timestamps") and without virtual
+> trace timestamps, cs_etm__resolve_sample_time() maps the missing AUX
+> time to 0 and perf script prints 0.000000 instead of omitting the time.
 
-Existing issue, and we don't care too much about guest decoding yet.
+Edge case with no harmful effects anyway.
 
 > 
-> perf_session__deliver_event() calls auxtrace__process_event() before host
-> and guest machine selection, so guest switch records (such as those
-> injected by perf inject --guest-data) reach these handlers and get
-> inserted into machines.host.
+> Since attr.sample_type already copies evsel->core.attr.sample_type &
+> PERF_SAMPLE_MASK, setting PERF_SAMPLE_TIME only when etm->has_virtual_ts
+> is true would keep timestamps whenever either source is present.
 > 
-> If a guest TID collides with a host TID whose PID has not been recorded
-> yet, machine__update_thread_pid() refuses to overwrite the non-negative
-> PID later, leaving that host thread with the wrong PID and maps during
-> CoreSight ETM decoding.
+> At this commit (before commit "perf cs-etm: Decode in order of Perf
+> samples"), cs_etm__flush_events() also still walks !etm->has_timestamps
+> queues sequentially via cs_etm__process_timeless_queues(), so enabling
+> PERF_SAMPLE_TIME here emits non-monotonic timestamps across CPU queues.
 > 
 
