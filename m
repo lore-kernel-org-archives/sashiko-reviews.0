@@ -1,92 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.104
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797319046;
-	b=qAZwdw8d0fZBaEByDXo/W4vFXbEPXm7yZWKlJbqqz1jSRBRwkeklRfyorR2wqd3+jZcZ
-	 rc3p0Oqr/EIAcnMZu/fPiawcNz1FvHUH4EZ2ApMtf0Q/l/fDX5wAeD7FkWlADt6dn6gll
-	 6bQsfu6UtFw+C3cYEMUXQarwFqdUbVG38T3ON0dRm0IvzMzpYITm0eNXfluW85Y9qLVG4
-	 Kql7vcxSmv+3kGSF6zvbBUdNQUG+PeMG55fqwn8pxz8Kl29M+kziBGxHT7NJXvdWqtH5J
-	 Os9gsgimkmfI+FqyJtyjY2nJ9HRisE4aT0JxbiP+7k4GYADnLmGMqgpzeIBbyjLHA2Q==
+	t=1797322297;
+	b=W0O7HzqzLb2VMr7GxR2pFBw7hQtChE05lOYlpYJxt3236EXPKW2bfhcbDMiN9QIv6j+S
+	 5YAQx+ZpVFVKjjzIPWJipylxglEKkpSQxyOX6qgY3uQbaxot2d2hXvMq9djg7kiupBD3a
+	 QCCgrcYo0l3N1/mI5TvRcjBtUirbVTsz483+sLqQZOLevW8ZXxkkkZ0giOzUQ46N9GSNH
+	 GJrVPYA3XMQfnF91b9jj7YmZBRdB+qODNBJOMwQS6ASbx6EfIyRwLVOFKh1SSs3KY+gbG
+	 t8s8bkYXoky7hf+dtR93cTT+gOJNvWDriMFEr7OLGm31CL1ck2F/FzCw0a0XjMeMWFg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319046;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xPNnyXGlTgMX8paAYPGUBa5wagqboZFWVH1geLYnjZc=;
-	b=VuDbQeUZd1nm3rjT0AikCOq3MEx3Py/c5HN88OPEkDHVAN/WmTO/p6d06qEcZZnIXB7e
-	 F/BN+Dx9twS9drSrSRcmKDAiJUPR2OVbeN18fH6vJcoN00k8PMl88MyASZS4mgNaZcrrw
-	 Z+4HaqMjRzQlmC55H/+nkH4mny0b/l3uDOHWpO5l0VE4pf68G8EXEw7gL07xLroxqUy6D
-	 q6zGhogK/d1VihqV+FcqlrIJJ0Kj9aRkcy6O1xDj+LOd8yQZYtfoBUhLcoh7d8d8cPlws
-	 os0IJ4jjWLhvMVnrm7A7SFaNkyWEpZeGZZRmK/cM8wQN846yDKgu64qa6+4EA3Nncfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322297;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=oVYeg2FSOivEKaU0amXO375RpNZZDtWvMUB4T7GvUzI=;
+	b=bIlJtab+wkT4UfQadi2wcAFT3GrGca0/V6n6u0nHBE4Gw/Y3OOkFtaeL2u4IzeyMTJZR
+	 +3ZT8cy14YcTQI1fbrUkzfGy0CfYrwA/zOJEzs8ftiLW6hTfi+rc5/BpJIxlA5No4ZcB0
+	 rPrTbwl4qBZ2KUPZsCkiUoMX1tJkqsNFdVvZJNxX7x5vyYhQWAsaDSZwDayTFrQ+hf4kp
+	 9Aaadvnsm+RaxORBEkldSXFVWcKOaXpCi/Qy63vVFm0byZKT6v5EAx7IKCU1jOQ9fJxGa
+	 TmMVt61kdr/4mfgdOGLCTMMRKQDyPmMFL2l4GK9y3puU3oGXGWFBL/jQHmUtnoPvpBg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=J2pN+VGv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.104
-Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022104.outbound.protection.outlook.com [52.101.126.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FGpURNyf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9238606A322
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 07:17:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9238606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B00CE606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 08:11:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B00CE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=J2pN+VGv
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VHCnO2ASOqCFZiqMe3LF4Oj65hcf1XNClqh1zlbfkDxTGNhVoFd3+EeqkBIsbESbgMmUIZpOjLi9KgAlHlZDswthZp3VlPreFSMKRbfYjGnpbmFPhHt4Lkixdt0FSx5cfc/sqiVrPPCvmJgXDMzpjU76MmKJQ5C6P47lKA6pU1JOPJJSHcd6KntxPmBrlusiWlymDjrK3joR27zC1WZi+2tPu1wGyvGlKNnJQY1LyhzNr76UfMjV8h3d39sRAPh6VdBt/xRusNsnqH0u9YdHKgtvVoBpbs5cnRvk2UX5rTUzFncIRoGlJM7mRE2gtpvV5jH8s0XjWvbvjKXoWkKCFQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xPNnyXGlTgMX8paAYPGUBa5wagqboZFWVH1geLYnjZc=;
- b=Yok5pfRvx/ZFZLRw0H24dWrOi7KyCmCFlEOukgjBI7LlrNk/nihta+sq/ldH1ARnjwg2iogJyy/UUiNZ9zGxcuO5t0IPpHlqBcWV5xnsJm62oRwOVOEUAYeJL0tFqD1YvnNsNYLgnhdoJZsQaUO80QIUubOqkB4O9PkjUV5DJ1OB5o0QcrlkQfk1iqauOQacptCXWapN2xKs+WHfluDlYlIffqMYtz/MNq4wspfORAdIDAdYaTWycDG/eD/jX9GBQbybum0peMR5yAd7pHsyxBVAtVeBUAUsXEz+sCEVxrwc5hpND/IczItCce5dQKmbLYDWWtdnM0YJrBUzcOdBlw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xPNnyXGlTgMX8paAYPGUBa5wagqboZFWVH1geLYnjZc=;
- b=J2pN+VGvJdQFA3Wr4CaD9HKOAJws24UgmxaIRWq83w9LvuGBNc2zTAlE8mP8nFPpPtAcbfIsODdlVpJQxi+dK/hqHGTFMFmUGnHWINUfDCEp9AHWi/pArluPziWTMB2I8oYnwUqk0bk13+jlnv5BCM/2Np+5L+pbZUGpB0XYLpoHyv5cK9fzxBxf0LKewN9tK9mXHuptBBnYdkg7O1BaM/rISKC8MDUfNW3X9dFbnzNp33GI1T06pE6JpIyq4zd8gzoyjpF0V2xI2RqT+bk3CEIMQKTwoAWjD2vd9tRbQkJj2lE3E/Ynq/NFzvZZiis7yKFKzOGqNABKAb40YK4qug==
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
- by SEYPR03MB7561.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 07:17:21 +0000
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506%4]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 07:17:21 +0000
-Message-ID: <a56189ec-1ea2-4488-859e-75857589653a@amlogic.com>
-Date: Tue, 15 Dec 2026 15:17:19 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFT v4 07/14] clk: meson: c3: Model the PLL pre-divider as
- a divider clock
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- neil.armstrong@linaro.org
-References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
- <20261210-meson_refactor_n-v4-7-c9c808b4a7ad@amlogic.com>
- <sashiko-outbox-260935@kernel.org>
-From: Jian Hu <jian.hu@amlogic.com>
-In-Reply-To: <sashiko-outbox-260935@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SI3PR03CA0001.apcprd03.prod.outlook.com
- (2603:1096:4:297::16) To KL1PR03MB7149.apcprd03.prod.outlook.com
- (2603:1096:820:ca::7)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FGpURNyf
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd82ab7a80so32775e9.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 00:11:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797322295; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OhRNdGtja7lPfvP6mdTzcG6V6q/0z0u75HEqkot38tKkPizH1kNywBWJzi4IOP5PC/
+         eVkB7eEGkntesGzKM3pZpiJgtXu4wZzZVIbDTZMMncLRQkcCrHgicIw8tRrToPyjqZE6
+         2plIb/HVW5niNb2czBi4KUm/pX/owpfr3plhibcrzHC/EasMwdYuPo5TxWxB4JGSWjqE
+         bXtYW/1ucnvy/agZ/JjbKuk9eePNsx7kWvHJbVmyzSQyJ/Yi8/MMdsT4DXzTF4kHI+rm
+         1aMSG/gmfYn4T3l44TnYj1OTw//gM437cdjB5M7822guFhjLFAvKvcAdnhzYWoYyGJ0y
+         EWUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=oVYeg2FSOivEKaU0amXO375RpNZZDtWvMUB4T7GvUzI=;
+        fh=fkqWaVmoqWWS6TKQ1ZDQwqMAcuRqmpkpmIVpGLcFNc8=;
+        b=Pqq0wzWs18L24iedm8o45GbKQqIqnmQ56es8a3PA7SUKZkV/yQGZyDqCzCiKqy4ewe
+         goWsXi/w6IiCp1DMm11xnZ9kDnPRWEKoBNY8Nxjm2S1RNGWA4/HKBEaQocctId0XbAgJ
+         +6QttqduKeBjV4E5rBUyc3llqg2Zv+OyicCsc30ntb4ODe4oIJ50H8bhJbcbRB3tkvS2
+         ekvztjZ8ToveZ0OvqVq6mlkensd+IwYQHsaqwPBqNxhRwEPExHcruImoFKXoevEbAdTN
+         V+sX6lqsj6nNjj5bO1eQotTp7MxLzHrmuCSwSHX5hPdERxCK2Kj7iRW5OeGgpbmdPe9B
+         Thkg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797322295; x=1797927095; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oVYeg2FSOivEKaU0amXO375RpNZZDtWvMUB4T7GvUzI=;
+        b=FGpURNyftvRWbmqnKso2qotIs/qy1iD/+Ys8CVwLsFYTcuw61VjYU1f6bALnM4z786
+         6w/YrX/sINVhOLS7mkYhCjDHqKTgbnMXmkIkpW4+PUCQ9srlQLsIxbWK9SiXXyjgrwKQ
+         /T1qTrw5FNyEPY/UACnjeUoAD9J/bN0QH4bnqoi5ncf/HMsJ0zr9Rj55JjIEHb7U2Zzt
+         oO3hQESZNAJSVu1BmmdNQbKFyVFsKepU5Qco6t8vU7mDO72hYc76e5hdLdK/OnDwe1gm
+         EIaLeKE0riJXwdnEpzXaBA/SwRUJE8f+X8VXU5RbA4Y4Hr0sYQKKlQAlJ3v62G1SFWMA
+         LSsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797322295; x=1797927095;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oVYeg2FSOivEKaU0amXO375RpNZZDtWvMUB4T7GvUzI=;
+        b=IdSKCcIdh5eq2hdFYCTOjPAcvf264yQmpNriVKTMDQTbqT9Jt6+dMuFC+AI0EPp9dH
+         AzZSh5k8wPMra3otx5vjb0cW5g4RsC7v3SgYUd8QxFP94nss1VABP9qI1AKS0Xt1Z8ig
+         Juhvmj3lOdnH3Tp0DHVD9ejQdxy0j6PrOMqOQHMZsAaGmuVTN7RSoyV2jqa9ry0GKFMQ
+         8YMW6ssz2vrtCR9iOd0kM23feqIs4vlFPetq7aELu+g5OvxuVfwT8wYXLKqv61W6obt1
+         DZXbRudKy276Y/m49RIizRgLpJBGzkOJgrOg+/E/Dsf/OpLNEf7jvl3YDOMeWjZpRCti
+         syzg==
+X-Gm-Message-State: APuU4Z95YI6ELWuh0F0ddH7v35s2/piSS5793nBN0VKlN/gJ/vz+dOhN
+	lbEWS5TlPYWN8tbnl6CyK85qzHZ9wFYWcy0WpeuG2LEkuMVJwJ63Xe+yn4dhvHBdRdPhz0wAzrB
+	S98UJKfHuzumOzYrHhn+Y/fHV2AHsJC9NyOCxbiMArdfv6qS5BiuT+BIcAio=
+X-Gm-Gg: AZFdTZdaLOSSLTLeUDSH2aInpl6viK+BPvQFgubM7N0GTlfXBP8a4JhJpbm+8jETpjx
+	QWxr8P7aS1XtJekFERruyFMGMDdBjT/hPI2CSsKAg2iikH+Bim2TPnVPEthF6nEjyMr9btw1Dik
+	8yXGIzx6k2lFg3n2YYOhZxy0N3njAeqXWoRoDXrXkLvwDo4X4ogjdWxl3+gmKK8qSrgEG22ym/3
+	ihLwQXInPyZmfomFwqSVw9ckn1mlyRYuFC9t07YruXSdq5O99qvKKatLOvK7DOjH4I40/GREViM
+	/U0wNkEh+uEi8h8ATSSGg6tLOzLx26jKDmE+HjEOl7MH4pe9vRNqKNxIFwqeecZ1hNh7A7MNag8
+	tCddDhCuiiUPSaCvxdjKpg87AV17s7UVIJbSdOd+RpCnA1lSl7UPlARHenKTT5ULsYq/BWh7oe+
+	9IXJCpiSEQfCA8/hA=
+X-Received: by 2002:a05:600c:37cb:b0:4a1:e384:5e12 with SMTP id
+ 5b1f17b1804b1-4bd8aed26c7mr350325e9.7.1797322294092; Tue, 15 Dec 2026
+ 00:11:34 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -96,142 +104,214 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|SEYPR03MB7561:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: fdf907c8-661f-4d06-88ac-9f47f3db8d1e
-request-id: 3d17398e-5170-43f2-1f87-08df5a7b75d1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|1800799024|56012099006|11063799006|4143699003|261009223027099003|22082099003|18002099003|260925022911599003|260925021311599003|260925021911599003|261021121427099003|261102123227099003|261028144727099003|261021123027099003|261026140227099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	+IBVs6+ZGKjHkAG992HYFsFKTmC2MvPeC4aPtYbCMD9GtJF/Tf/QNa/Dw/EL8exT1DZedo96nkbIbxA1dUDa7+M3Tjgnw5tsUti840LrilD6z3bTA/K/BS3ozC9tYW4xrK5M0bkM0AyWp9W5VAVrqoD/Mp8vT002rqk3NZCnqufRqTc6A4y/K4Ujv44mgchScTBo+avgEdZYETCoUi1C2n0L2S+97HT1mfgaZCW1bJVfF3Bz8in6D3bp6UXDONG/ywusOS9YCbJYbEzFnQ/q4qxYUWnlGa77PHTc3yVpL/j1f4iv678tF5loBYt01hVhFMHPxUAkmJhovuLMVNyrnC+foEbNzBBQR+L/0L0gCErcqooDE2sW5BGUJl3/q61Ir97yiUGFRUKO788VjAQ5Y7olRC8xi2doJqk70AOh9gGJa5gwGhlImp4A0P6p/KBCpHTNfv25oFJ4VvnW+Mxps939Ov2KDOSXKqyE84tLROjhKF2tu6/Vt78XqNjwxxPYvO81jYi3+3S6cLc+8VF//zu5Jv6NzslH0sdwa0adbIv+X3eBkKWlofwZrdXW4KqoO/x10/riXE3ABEpWTTdzg/fAS/qyltMOutPRPk5DtZE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(56012099006)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(260925022911599003)(260925021311599003)(260925021911599003)(261021121427099003)(261102123227099003)(261028144727099003)(261021123027099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VUZjRGxvV0lkL2ZSK0g0UEwwOGtoYW1oRkdyUElkd1kwSzZSQ0FpajBBVHp1?=
- =?utf-8?B?dldsaStxQjJLVTg5aTI4aE4xRlRCOUMxR0JFeVZ1bkI4KzBVMkNhYktHRDE1?=
- =?utf-8?B?LzJkYUdGQy9NSXJMNjFId09VSm85VGY3UWRqb1IrcGRmVEJ3KzZkalJZb3l3?=
- =?utf-8?B?QXMrbjBPeUQzSGlxL1lENE1lVUJwQUptaFZEcHgrcW16Z3NTMnBHS01QUEdF?=
- =?utf-8?B?RUprN1BsVUMrbzJBcEMzWHpDZCtuZ0VkdjNVMnpWSlZ1SzdycGw2VjVMcDFx?=
- =?utf-8?B?b2I3SC9xNDVtNUFVYTFvN0FoSy9CRURpb1dJR1JXS09JNU9id3EvbWJ1MnMx?=
- =?utf-8?B?Y0cvTDN1VnZab1VhdDJOWkVyUlk1UVdLd0YwU01CWHVQUU5nOUVtcUFOdVFG?=
- =?utf-8?B?bjV3ekR1RTNlTHBVYUp4UWNYdVZhNVVreDgwNjhKVXF3OFIzTTBCTi9SeVJW?=
- =?utf-8?B?TU5MNFBTWTQ5Z0N1MmhCVUh6UmtxdEtubldLMFNFRExGSEh3UkphWDRYTlZD?=
- =?utf-8?B?b2FDU0IxTEh3SEV1M0E5b1N0bFhScG1ESW9VMnNucFQ0bGpIcUYzVEpISE9H?=
- =?utf-8?B?VTI3RXpNK1hkNExJVlBiR0FZZ0F5YVRHblZ4KzF4MFk3VUZNclJkS1FIb2pN?=
- =?utf-8?B?Y0wyQ2ptZjRlajExazB3MEp3UFlHby9GVURyQm1tVnBZbDlnV2FtalI0UXJR?=
- =?utf-8?B?cnRvcEZpd0RvdjFwNlFBWnJ1Smt2bXZ6d3YwanJ4aUFDRmRNNXFmR1pBdHk2?=
- =?utf-8?B?YzhzbXFHWXZKb1hhWnlzNmFwMTNRZGczYTBRcjBHdkNpUzdKaG1CbVM2SmtB?=
- =?utf-8?B?emh2RmF5aUR5Y1hTWVlZVjFuaW0weUJOV2RYMDRHZk9PZngxOTd5VTM3N0Rr?=
- =?utf-8?B?YWc2aXRDT2FnVnFYY003aU93UnNEZTV6V0h5cU10TGZKMENhVC83VEJwMkN2?=
- =?utf-8?B?NDVsNTBJS3dNZXdadTQ0TVhPZko4R3VQaUdkYzZla2lEbUxMRzd5VVN0Vmdx?=
- =?utf-8?B?cU9GM2N4MjMvR1djSHdNMlZDUisyT2hML1FGaDRSV2FtTm5xWWZzZytRQ2lS?=
- =?utf-8?B?YS85ZU1KQjBKZmxqN0Vla1FxTFJ2dVJlbHRKdnBSWVErOFhjUi9MUkIyWSt6?=
- =?utf-8?B?SVJnSzRIblE0b0dCLy9KNjlFOE5WL2ZqSVN0bzJWQ2ZxMGN5eTRyZThEelZB?=
- =?utf-8?B?ajJPSnB3T3YrVzNmQllWSVhiMFhhUWlyeFp0RjlCZTFSNi8zZ1VUaGQxYnQz?=
- =?utf-8?B?dkppWEZsTW5aWE9QbGQ5Skt5OW9GN3RTR1RyZnZ0R2N3N2xGekc5WjU0NGt5?=
- =?utf-8?B?aTAzSEdvbnFRaDBicWtKc29CNThZNGs0Z2R0dFRXWXNPQnJ2TE5uSXZvT3BP?=
- =?utf-8?B?eDNYeHNleEpKR0dLQlBkM0ZSckcwMTFiSi9JY1A1QjNLVlR0QjdNVzF2ZXl1?=
- =?utf-8?B?TUM1dStuTkkrb0prUUEwUUgrM0FiSCtiSTA2b2tLb2R4R3l5QmNrYnNmU3R3?=
- =?utf-8?B?Q3lWNi9JaUZSVTNPS2dXY0diaTRRUVJ6Tzg5c3JoakZPUnpmNWJNejZvendH?=
- =?utf-8?B?aVk2V0IzNnAwenpibXZHU1c2WEpDMkd0NGlxTmlVUU5sd0w3VEcvQzZYREJa?=
- =?utf-8?B?R1ZHbjlXd25GN3lKRUVjRXhyZW9SRGNXMkVOT05FS1diR2sySjJqcGg0N2t1?=
- =?utf-8?B?cnVtN053d0oxZmJxR0VmTE1zdTFkcjlsczltZnVHbm9OcThpS1hwSWthaWk2?=
- =?utf-8?B?VHBVcGdxeENGN2xpZldWRUJkL3Q0ZlR3MU50ZmxOa2JiK25ONnZBUE9uN2Nx?=
- =?utf-8?B?WVZVcWNydDVZUkpVSTZtc1FMNFNvNG5JYkIwb3phTWpYTUJjOXViSmNlZ0dC?=
- =?utf-8?B?K1RaNDBETHJKNGJGWVlhcGVlcUQ3VEl2VWVraVFPUERoWjJZOVVYUDlaVkFs?=
- =?utf-8?B?NzQ5Lys2dCtRZHhSZzRwbzFkN2lVM1AyM3FFUG94T3duclMwdkdjU2FVL0N6?=
- =?utf-8?B?amdBdVdnV3A1TW5RS1BNdkhiRGVOM2IzSWJPTytUVVFac3JUakM2dkpMV1lC?=
- =?utf-8?B?YmV5QVpPQ2lQRXhqZDRLVExjVUxYSitaaFh0KzQyVmpWeWdoY3JBK2lVVGVR?=
- =?utf-8?B?YlRuTEpaNHQ1NTZIRW9aWEpab1c1dFVtSWczS0dRN25zZENBM3o5TmhheXpx?=
- =?utf-8?B?L0ZKc1g4eWRQOWgxeHN4dUc3MHRrMWM5T2srSmx3bHJCc0ljRzZ2cGRKNjZz?=
- =?utf-8?B?d1QyM2xnWkdjV05jOGg3SnhTSWt0Q0djNDBtU1plakMvejBpUGEydTc3eDM1?=
- =?utf-8?B?akNMRmNjMUNWcWNpaTRzYTlScmxuRkFLUENnWi9VVnhJaTdhcWdqUT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3d17398e-5170-43f2-1f87-08df5a7b75d1
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 07:17:21.5479
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: enrd67FN8Q2FC/87D51IZeqp5xYKoZ/YXDXYXKKl6VK/3epX4HaYS3zButjFuwDwv4Pt8Yl+jsFxgVlCp5+DwA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR03MB7561
+References: <20261212010810.3436586-1-namangulati@google.com>
+ <20261212010810.3436586-6-namangulati@google.com> <sashiko-outbox-266166@kernel.org>
+In-Reply-To: <sashiko-outbox-266166@kernel.org>
+From: Naman Gulati <namangulati@google.com>
+Date: Tue, 15 Dec 2026 00:11:21 -0800
+X-Gm-Features: Aa3M54rv5WZQc3u0bhsRStAuh2UA9zE6Nd2gBcJY6MlB1FLd7ggFYArWC0-Dp5E
+Message-ID: <CAMP57yUKzFCg_1hM8RUuQuQzoJxiM=esmFOEagbCFxhaxqkbRA@mail.gmail.com>
+Subject: Re: [RFC net-next 5/8] net: netdev_dma: Add the netdev_dma page-pool
+ hugepage memory provider
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-mm@kvack.org, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+	Mina Almasry <almasrymina@google.com>, Willem de Bruijn <willemb@google.com>, 
+	Luigi Rizzo <lrizzo@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-On 12/10/2026 7:43 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] clk: meson: c3: 1-entry prediv table reports n>=2 as 0 Hz and
->    drops n>1
+On Sat, Dec 12, 2026 at 5:12=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] net: netdev_dma: orphaned chunks stay pinned and bypass reclaim
+>   cap
+> - [Medium] net: netdev_dma: dma_unmap_page_attrs() called under
+>   priv->lock
+> - [Medium] net: netdev_dma_get_pages() lacks order-9 backoff and shares
+>   priv cacheline
+> - [Low] net: idle chunk on priv->partial not retired in
+>   netdev_dma_release_netmem()
 > --
 >
-> commit eb6a4d6108872708c017932af1a289ecf826d098
-> Author: Jian Hu <jian.hu@amlogic.com>
+> commit 51528f095e25f151ee20d54ee30402bf8f8699a0
+> Author: Naman Gulati <namangulati@google.com>
 >
-> clk: meson: c3: Model the PLL pre-divider as a divider clock
+> net: netdev_dma: Add the netdev_dma page-pool hugepage memory provider
 >
-> This commit removes the dedicated n parameter from the C3 GP0, HIFI, and
-> MCLK PLL DCOs and models each pre-divider as a separate divider clock.
+> This commit adds the netdev_dma page_pool memory provider, which allocate=
+s
+> and DMA-maps 2 MiB blocks and splits them into pages of the pool's order,
+> controlled by the net.core.netdev_dma_provider sysctl.
 >
->> diff --git a/drivers/clk/meson/c3-pll.c b/drivers/clk/meson/c3-pll.c
->> index dd047d17488c1..d1f53f1c7c981 100644
->> --- a/drivers/clk/meson/c3-pll.c
->> +++ b/drivers/clk/meson/c3-pll.c
->> @@ -230,6 +230,30 @@ static struct clk_regmap c3_fclk_div7 = {
->>        },
->>   };
->>
->> +/* Force the pre-divider at 1 to minimize PLL jitter */
->> +static const struct clk_div_table c3_pll_prediv_div_table[] = {
->> +     { .val = 1, .div = 1 },
->> +     { /* sentinel */ }
->> +};
->> +
->> +static struct clk_regmap c3_gp0_prediv = {
->> +     .data = &(struct clk_regmap_div_data) {
->> +             .offset = ANACTRL_GP0PLL_CTRL0,
->> +             .shift  = 10,
->> +             .width  = 5,
->> +             .table  = c3_pll_prediv_div_table,
->> +             .flags = CLK_DIVIDER_INVALID_ZERO,
->> +     },
->> +     .hw.init = &(struct clk_init_data) {
->> +             .name = "gp0_prediv",
->> +             .ops = &clk_regmap_divider_ops,
->> +             .parent_data = &(const struct clk_parent_data) {
->> +                     .fw_name = "top",
->> +             },
->> +             .num_parents = 1,
->> +     },
->> +};
+> > diff --git a/net/core/netdev_dma.c b/net/core/netdev_dma.c
+> > new file mode 100644
+> > index 0000000000000..28ea6b8b3a9d8
+> > --- /dev/null
+> > +++ b/net/core/netdev_dma.c
+> > @@ -0,0 +1,506 @@
+>
+> [ ... ]
+>
+> > +static void netdev_dma_retire_chunk(struct page_pool *pool,
+> > +                                 struct netdev_dma_chunk *chunk,
+> > +                                 struct list_head *dead)
+> > +{
+> > +     struct netdev_dma_priv *priv =3D pool->mp_priv;
+> > +
+> > +     lockdep_assert_held(&priv->lock);
+> > +     list_move(&chunk->list, dead);
+> > +     netdev_dma_unmap_chunk(pool, chunk);
+> > +     xa_erase(&priv->chunks, netdev_dma_chunk_key(chunk->base));
+> > +}
+>
 > [Severity: Medium]
-> Can c3_pll_prediv_div_table with CLK_DIVIDER_INVALID_ZERO cause valid
-> hardware pre-divider values to be reported as 0 Hz?
+> Can calling dma_unmap_page_attrs() on a 2 MiB chunk under priv->lock stal=
+l
+> NAPI refills and concurrent releases behind IOMMU unmap contention?
 >
-> In divider_recalc_rate(), _get_table_div() returns 0 for any register value
-> absent from c3_pll_prediv_div_table, not only 0.  If the bootloader leaves
-> n in 2..31 on c3_gp0_prediv, c3_hifi_prediv, or c3_mclk_prediv, the PLL
-> reports 0 Hz until clk_set_rate() rewrites it to 1.
+> In drivers/iommu/iova.c, IOVA_RANGE_CACHE_MAX_SIZE is 6 (128 KiB on 4-KiB
+> granules), so a 2 MiB unmap bypasses the per-CPU IOVA rcache and falls
+> through to free_iova(), acquiring the domain-wide iovad->iova_rbtree_lock=
+;
+> in strict IOMMU mode it also runs synchronous hardware IOTLB invalidation=
+.
 >
-> Previously, meson_clk_pll_recalc_rate() returned 0 only when n == 0.
-> Forcing the pre-divider to 1 also drops previously reachable n = 2 and
-> n = 3 ratios on the integer-only c3_mclk_pll_dco (which has no fractional
-> divider), a behavioral change not mentioned in the commit message.
+> Because netdev_dma_release_netmem() calls netdev_dma_retire_chunk() under
+> spin_lock_bh(&priv->lock) (and netdev_dma_add_chunk() also unmaps under
+> priv->lock on failure), NAPI netdev_dma_get_pages() and remote releases
+> block with BHs disabled across the unmap.  Could unmapping retired chunks
+> be deferred to netdev_dma_free_chunk() outside priv->lock, synchronizing
+> with netdev_dma_scrub() via RCU or an in-flight unmap counter?
+
+Yes this is doable; I will address it in a subsequent revision.
+
+>
+> [ ... ]
+>
+> > +static void netdev_dma_put_free_page(struct netdev_dma_priv *priv,
+> > +                                  struct netdev_dma_chunk *chunk,
+> > +                                  unsigned int idx)
+> > +{
+> > +     lockdep_assert_held(&priv->lock);
+> > +     __set_bit(idx, chunk->free);
+> > +     chunk->nr_free++;
+> > +     if (!chunk->mapped)
+> > +             return;
+> > +     if (list_empty(&chunk->list))
+> > +             list_add(&chunk->list, &priv->partial);
+> > +}
+>
+> [Severity: High]
+> Does unconditionally inserting a chunk at the head of priv->partial via
+> list_add() prevent chunks with orphans from draining and retiring?
+>
+> Because netdev_dma_pop_free_pages() always allocates from the head of
+> priv->partial, a heavily orphaned chunk placed ahead of healthy chunks is
+> preferentially re-issued instead of reaching netdev_dma_chunk_unused().
+> That keeps its pages pinned and keeps the 2 MiB block DMA-mapped over
+> externally referenced pages (for example from splice() or
+> TCP_ZEROCOPY_RECEIVE).
+
+This is not a bug IMO. Several orphaned pages belonging to the same
+chunk will mean fewer stranded chunks overall because of pending
+orphaned pages.
+
+>
+> In addition, netdev_dma_release_netmem() orphans pages with external
+> references without reclaiming them, and even with follow-up commit "net:
+> netdev_dma: reclaim orphaned pages", capping each reclaim pass at
+> NETDEV_DMA_RECLAIM_MAX (8) chunks lets 8 still-pinned or wrong-node chunk=
+s
+> at the head of priv->orphaned hide reclaimable chunks behind them.  Each
+> time those 8 chunks rotate to the head while priv->partial is empty,
+> netdev_dma_get_pages() allocates another 2 MiB chunk, allowing unbounded
+> kernel memory retention far past the peak active usage documented in
+> Documentation/admin-guide/sysctl/net.rst.
+
+Leaving wrong-node chunks on priv->orphaned after a node change is a
+real bug (also flagged on patch 7); I'll detach them in
+netdev_dma_change_node() and only insert usable chunks. Also perhaps
+switching to a limit on number of orphans checked instead of chunks
+would avoid the mentioned scenario while keeping the work bounded.
 
 
-The bootloader and the kernel pll follow the same rule: the valid value 
-for N is fixed at 1.
+>
+> [ ... ]
+>
+> > +static unsigned int netdev_dma_get_pages(struct page_pool *pool, int n=
+id,
+> > +                                      gfp_t gfp, struct page **pages,
+> > +                                      unsigned int nr)
+> > +{
+> > +     struct netdev_dma_priv *priv =3D pool->mp_priv;
+> > +     unsigned int n;
+> > +
+> > +     spin_lock_bh(&priv->lock);
+> > +     n =3D netdev_dma_pop_free_pages(priv, pages, nr);
+> > +     spin_unlock_bh(&priv->lock);
+> > +     if (likely(n))
+> > +             return n;
+> > +
+> > +     return netdev_dma_add_chunk(pool, nid, gfp, pages, nr);
+> > +}
+>
+> [Severity: Medium]
+> When a NUMA node is fragmented and 2 MiB allocations fail, can retrying
+> netdev_dma_add_chunk() on every refill without backoff degrade the
+> fallback path and the buddy allocator?
 
-I mentioned in the cover letter that for most PLLs, N=1.
+Yes some backoff might provide relief; I omitted it for simplicity in this =
+RFC.
 
+>
+> For pools with pool->p.order > 0, __page_pool_alloc_netmems_slow() return=
+s
+> only one page and leaves pool->alloc.count at zero, so every slow-path
+> page allocation re-enters netdev_dma_get_pages(), takes priv->lock, and
+> runs up to three zonelist scans in mm/page_alloc.c.  Each failing order-9
+> check in get_page_from_freelist() also sets ZONE_BELOW_HIGH on zone->flag=
+s
+> (adjacent to zone->lock), shrinking pcp->high to high_min across all CPUs
+> on that zone even when order-0 memory is plentiful.
+>
+> Also, struct netdev_dma_priv packs priv->lock and priv->chunks into one
+> 64-byte cacheline, so remote CPUs doing the lockless xa_load() for
+> fallback pages in netdev_dma_release_netmem() bounce that cacheline
+> against NAPI's spin_lock_bh(&priv->lock) in netdev_dma_get_pages().
+>
+> [ ... ]
+>
+> > +     if (netdev_dma_chunk_unused(chunk) &&
+> > +         (priv->dead || chunk->nr_orphans ||
+> > +          !list_is_singular(&priv->partial)))
+> > +             netdev_dma_retire_chunk(pool, chunk, &dead);
+> > +     spin_unlock_bh(&priv->lock);
+>
+> [Severity: Low]
+> Can a previously retained unused chunk stay pinned on priv->partial once
+> another chunk returns to the list?
+>
+> If chunk C2 becomes unused while C1 is full (not on priv->partial),
+> list_is_singular(&priv->partial) keeps C2 as the sole spare.  When a page
+> from C1 is later returned, netdev_dma_put_free_page() inserts C1 at the
+> head of priv->partial, and netdev_dma_release_netmem() only tests
+> netdev_dma_chunk_unused() on C1.  Since netdev_dma_pop_free_pages() takes
+> from the head, C2 can sit unused and DMA-mapped at the tail indefinitely
+> while steady-state traffic runs out of C1.
+
+Yes possible, minor issue that can leave 1 chunk allocated for longer
+than we'd want.
+
+
+>
 > --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com?part=7
-
---
-
-Jian
-
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212010810.34=
+36586-1-namangulati@google.com?part=3D5
