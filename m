@@ -1,80 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356640;
-	b=cCmprdcppZGh2zpTg6ofAx2zYvquBUZCOz1UtyNTtSx7f6NXA7cxZ+KmPVwgRhTPISD9
-	 C2w1mbULrD62ATwKZcejqT0uW476eDxnUToXiaVpU572F4+DTXdthNu6eI6R5uHOTfxPO
-	 pqCte7c40kT4p4AlRYpcWZdNU4q5/eHTbuGKZ9ihmhadzw4qeEkEUefoB4BUWXpOy/EP9
-	 D1uwTgBBQz8K6LSfUDqRc5tljSvf5HcI5XZCOP+D3xEGGxJhw7V9REDgdFMsCsWJUcVms
-	 +0pwWDvTH1Bj5HPpjRXM0LM+HWwRk1Tvy7cob3ANYOzNtxqcHE+AS/iiIBFyJkBl01w==
+	t=1797356667;
+	b=PHKxcLKTPqugiZ2/ANitOclRvZYzh/flpJnyqoTMg2CAjp03oGJ9tj+zRkNcEImHaHT2
+	 8tGlhuBTNPnwrUcjzctglrkNjA/JIq5AtRu+DGRPK9FVC9H8wBEpPMzR2+f6yq2uRs6Lz
+	 YUsgU/P+KxrLt1xuACKBQvQXfth2N8KowzrVR9DwyVCG/P42BlQk2eAmMjbI/4P3+j4wE
+	 s9DwQzMJM6AvIAXwddcyRDLnKgwKQ98PUAk+LJSZeiKRxg52ZcUu7xy37d4rjHS684utO
+	 KhlqpFplKuqJaDVT1OBzChR2OWF1m0bfkPNEmifPuNLQL5kzpmUzNzMjVqoqEyfcM9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356640;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=H8sOieW4HbHyYOXFbHOaqv8J6qai5l5n3SE0MGdjuko=;
-	b=jy9oh3Q8BWa2KryqCt24lAp15bglPKekPkiYlSVrhEbSwOmzZYXEt8f5ZihX71kQpia2
-	 wmhEXuOZejpHffaI0lFWnML0aWAezsagc/bX9fUSaaDTSfblebDtqnyoo2xlbsnVWh+VC
-	 U/CQsjiB4ImGfi093hycX7giqu5YdquKTXFugpXEFb0VIlX00HiAO5FRez3MusrXjk2nw
-	 X7kDrRdnJFtIEqFU8lduXB/ccnPUeLDBtpMhEs2vQ1xO/N65QdUTOZC9aIcopzDn9JtLU
-	 maEZjZfArkOhRE2lR/K0F4zUlq4G9XwbYH0fr0WsoYE0aP8d8l9eI6tZF59M6ZSnWHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356667;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=V9tSwsu8PvRVwvxzp+n/xW9l82ZvjuWRNWPxPmRZqPU=;
+	b=3JOIgECwxTqJWaYXJYgEC5Q/8pHkh0U34aejCbqHv2xGpVHxD6gbYiuIbar+oQrBnpGa
+	 11AP/BueewuwuXUko7lUFNc8BAXFq8xB0CmA3mpCEGlSpkOIybLfox8Q5jaLu8lLc6ClH
+	 C5eKKgGrzKye7CryFEGPJ+kMnNSRX92yXjpgDVeeElHFeaXs+3Sc2eQ+I93gv6TeBDNNL
+	 ypjs0JWK+O7qEDV5pVVLXpqyhbTCWNavW3RUFSieJIFMqEkAs6z3MTjtvOyct9ARlkHXV
+	 66A3k7BN92Y31UccxvidvmhLrD7vKNgQ/Ijky2lJiatdVbXBBUm9mqIvYsLNVN+IcWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ut3gzfTF;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g5vQGgHm;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4115606A687
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 17:43:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4115606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D37E606A31F
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 17:44:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D37E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ut3gzfTF
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
-	by cmsmtp with ESMTPS
-	id dT4WxrXUe4vCDdWZCxBGbb; Tue, 15 Dec 2026 17:43:58 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dWZBx4UNAYsqSdWZCxVeXl; Tue, 15 Dec 2026 17:43:58 +0000
-X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b217c5e
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=xNf9USuDAAAA:8
- a=nGYPxU5S1NsEpa-GCqcA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=H8sOieW4HbHyYOXFbHOaqv8J6qai5l5n3SE0MGdjuko=; b=ut3gzfTF3FSwFY4kNuxysEgx59
-	1UXHgqNGFrs1qnvMOxF+2L1LTkD2nylA/K/tU/KO8zTXATSgqNTlPx6F7gemMMtBSCg2GmX5lfxdY
-	02FyMROK0ApJ0o4RSsv6RwEIyn/Ktp98Uhv69ETbU5NxPnYwLVwisO0enY0qfGlr2aCzjq9o/m58+
-	pt4/jxKDOL8VReYP/mwaJ5MNHC54R7/BE2A8C2RzPw/kY9WJ1KSn6F405mzvHEgqahmDWCM0BSz5N
-	Qexf+62YWVxkWb3xFA4ikyQLUDxHQk9pBhM+59YOW4ivCAf8yZXzj4qoWpP/dj6dMx8tXSLbZppH+
-	INIRVryA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34662 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdWZA-00000001Rtb-0QVp;
-	Tue, 15 Dec 2026 23:13:56 +0530
-Date: Tue, 15 Dec 2026 09:43:54 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Emfox Zhou <emfox@debian.org>
-Cc: Maximilian Luz <luzmaximilian@gmail.com>,
-	Ivor Wanders <ivor@iwanders.net>, linux-hwmon@vger.kernel.org,
-	linux-doc@vger.kernel.org, platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v4] hwmon: (surface_fan) Expose fan1_min when
- minimum-speed command is supported
-Message-ID: <50d2d7e7-a752-4940-87e3-b762b69aeae0@roeck-us.net>
-References: <20261214050526.924043-1-emfox@debian.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g5vQGgHm
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a32576da88so717022f8f.3
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 09:44:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797356665; x=1797961465; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=V9tSwsu8PvRVwvxzp+n/xW9l82ZvjuWRNWPxPmRZqPU=;
+        b=g5vQGgHm8CXlhR6OQueLwZVroqC44bWwP+3r3vOofQ4BPQ/scxcHHq2v42FXGhy+2k
+         p2ycFoj5wLiTeFLNXzTrBKo5H9Gy9RByF6J9o2aRnUj2LCe85IzWlG+UMSQi18cGuDQ8
+         51kR5ZQPxetPUMv7nIEoHsN0b3LPOtiwIxzvOhXdOIOzdmqzDCP22xSoLENfUbsJfhZI
+         IlrtfY0zXSRoVV1ugfPTshJBwtMEX0lNADJPx3Z/hpjsffka3iag5lKRj6TZ5pBEcjYg
+         /VDpq0z+LQkDVFPpbUyXk/SF50mW7dgEbMiRMFXjIPXDlIFOgwQS2qewoHKzbKUqi23u
+         4GnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797356665; x=1797961465;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V9tSwsu8PvRVwvxzp+n/xW9l82ZvjuWRNWPxPmRZqPU=;
+        b=gp9/el/iJg8u9sIwlWR2X1du1+6OZwhq2NJSNBVuTdqekWfI/dSvwNN3Kp+30VXY0i
+         +0Euu0qN6iG7dvXtPijAAKJbJRKCXIWk8zHnEaeo7mv85k9NhF/PkDyrMcI0bWWgAwni
+         jT2RJPudHG+Jx5Vc9lM4surWh18a4Hy7cMrCF0ruPj1NECURO6UHp9+WPudvF+FQL1QG
+         RzwWEeMi7TVV0jg88WYrGgZ0CKtgpKG9DQH+t2rq4ECE7Y+nTG+UUqWK+snGvoXyFE9/
+         PZuEBlyYOCE16LmyxylrxDUpse6L72TnWrl9uiLSun/8bgqdkfYyz9dtQCCOKRmGfYK5
+         zxlw==
+X-Gm-Message-State: AB4q+uE0sMVc7D4OheT29HOJXgEhsx/uVV6slHkV3jNfwv85fRfj3RuV
+	QlShmIqGIqPwwe8PryLLERC7Fh6HjJG8IEfXrMwUct2/vQuh0SycLTHMrEQVXICW91g=
+X-Gm-Gg: AZFdTZfcWR7qQVZtZh3F84MmFrtmZMoHXw9TGDd76YSOmqvyNVCNxvyQdVMEZn7cc3O
+	evYvaXBM5fxQlOhEdTWb6uJPMkwpJmRMOoZOkIPGGLrDH5tg1gMcM6oiG44zmpYBLQQESbBC1D6
+	ygZDNhdCGdP49hJQmkzH4lZQHX0+v1wbW8xI2DA0TWSbtjTmHFz9dKPfs9qLQjJcsp4MRROMZ18
+	Txk0NmL+CU8EI4JjVpUd1crbCZjPPJ8DDkaF8hckZj29IvmoB7F4hBIYAQZiXLKFIFq3O/A+ikD
+	XV6ojbqYL95wAhF0lTJVpkRT6oUUkUVLSrnfhSzmVzyPNbldigZoomAJdKP/nNJiyF/92xXVsS5
+	e/WwcdnhBUePegBVUjB8sFMJrP7Ai7jxbzCCQw65XJ+hjqlApJyvx55a24m8e08iRni8XK6XGbS
+	MDnXNU0hCejlMjks2GnPowXGxeNZE0xPJSjfh3nlQXCL9kYNr6KBFMo6o7prkwBVaFb0SutTZjj
+	GcAK3Yovw/qWq+CusA1cVUs7ch/9k4VjTjgrG0CisSWT0/o+t2MhAiQJxw6edHnknm4jjkUGuHc
+	awEGGTP6jF6aH7/7eTW1qnOSfGxdgG1ULrqDxCytA6cDtZdVbmcaKs+zkX/OVrTaiKU=
+X-Received: by 2002:a05:6000:188e:b0:497:9e2a:b1e with SMTP id ffacd0b85a97d-4e55a8ce61amr19753518f8f.9.1797356664875;
+        Tue, 15 Dec 2026 09:44:24 -0800 (PST)
+Received: from [192.168.1.107] (122.37.152.10.bcube.co.uk. [152.37.122.10])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f295279sm4538805f8f.50.2026.12.15.09.44.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 09:44:24 -0800 (PST)
+Message-ID: <6771c80b-0c4a-41d2-9363-3ad072803591@gmail.com>
+Date: Tue, 15 Dec 2026 17:44:23 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -84,51 +89,64 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214050526.924043-1-emfox@debian.org>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdWZA-00000001Rtb-0QVp
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34662
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 67
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfBvGOHULmsGg0lBz2LHekAqZCMseRQEyFtfun83d/+SzN+Zl+3Jrb+H95C1af9AX6xcz7lFGU8vH4GtTco5bNcSqBWWn8TkgVYp5r11AsevoclVEnQAO
- PJ9HwID//1OAwMMWGepPNSGaqrtqOHRr490Hx9GmjjzHR2xkN2F/ijtE5IeXNllrcTcy9mRYnMQt900oryRFLDoyG/kEqD2FOMb4j4aEpFeVCFnEJgxygX2M
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 4/4] selftests/bpf: Test object loads with a
+ narrow BPF token
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <20261215-token_narrow-v1-0-be792d64622b@meta.com>
+ <20261215-token_narrow-v1-4-be792d64622b@meta.com>
+ <sashiko-outbox-271122@kernel.org>
+Content-Language: en-US
+From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
+In-Reply-To: <sashiko-outbox-271122@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 14, 2026 at 01:05:26PM +0800, Emfox Zhou wrote:
-> The EC FAN 0x0b command sets a minimum fan speed; 0 restores the
-> default.  Expose it as fan1_min, gated by the has_fan_min property
-> added by the platform/surface patch (Message-ID:
-> <20261213055006.1963587-1-emfox@debian.org>).
-> 
-> The EC keeps its own curve; reads return the last value written.
-> FAN 0x17 has no response on the tested Surface Pro 8.  Values are
-> clamped to 0..U16_MAX.
-> 
-> The EC cannot read the floor back; fan1_min returns the last value
-> successfully written through the attribute, and is 0 until then.  The
-> floor is cleared when the driver is unbound and re-applied after resume
-> or hibernation restore.
-> 
-> Tested on a Surface Pro 8: writing 3000 reads back 3000; writing 0
-> clears the request.
-> 
-> Signed-off-by: Emfox Zhou <emfox@debian.org>
 
-Applied.
 
-Thanks,
-Guenter
+On 12/15/26 4:53 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] selftests/bpf: missing FEAT_PERCPU_DATA skip in
+>   obj_narrow_percpu
+> --
+> 
+> commit fe545c1d83f7aa8cf14dd1006d96590acbb08ed2
+> Author: Mykyta Yatsenko <yatsenko@meta.com>
+> 
+> selftests/bpf: Test object loads with a narrow BPF token
+> 
+> This commit adds two selftest subtests (obj_narrow_pre_token and
+> obj_narrow_percpu) in token.c to verify loading BPF objects with a
+> narrow BPF token that only allows CGROUP_SKB egress programs and array
+> maps while unprivileged BPF is disabled.
+> 
+>> diff --git a/tools/testing/selftests/bpf/prog_tests/token.c b/tools/testing/selftests/bpf/prog_tests/token.c
+>> index b16b9b4d3d456..c326ee1040dc2 100644
+>> --- a/tools/testing/selftests/bpf/prog_tests/token.c
+>> +++ b/tools/testing/selftests/bpf/prog_tests/token.c
+> 
+> [ ... ]
+> 
+>> @@ -1307,4 +1383,8 @@ void serial_test_token(void)
+>>  		if (kptr_restrict_orig[0])
+>>  			sysctl_set_or_fail("/proc/sys/kernel/kptr_restrict", NULL, kptr_restrict_orig);
+>>  	}
+>> +	if (test__start_subtest("obj_narrow_pre_token"))
+>> +		subtest_narrow(userns_obj_narrow_pre_token);
+>> +	if (test__start_subtest("obj_narrow_percpu"))
+>> +		subtest_narrow(userns_obj_narrow_percpu);
+>>  }
+> 
+> [Severity: Low]
+> Should obj_narrow_percpu check feat_supported(NULL, FEAT_PERCPU_DATA)
+> and call test__skip() when per-CPU global data is unsupported?
+
+yes
+> 
+> With net.core.bpf_jit_enable=0, per-CPU global data is rejected with
+> -ENOTSUPP, yet feat_probe_token() falls back to enum bpf_features in
+> vmlinux BTF after -EPERM and treats it as supported.  skb_percpu then
+> fails narrow_load instead of skipping, unlike test_global_percpu_data().
+> 
+
