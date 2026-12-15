@@ -1,51 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=118.143.206.90
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340179;
-	b=lUOlaXyugTNLgAQJB2bMfETu6lq/zOBDPlylKoaYblXidJn1vY7cQJoLpEHPAsgxrjtD
-	 mtg/0VmE6QbcVxJiEIRs5IwsQ29T4Ww4R2znuPKPdGqh2Ie8ySOgm91LNq7wxjSWnPR8h
-	 pL1ha2wrSOkBgTz4C0035R7DRL4yHPUhuEXHFR2cTlmxaT5Q8/Y9ydBynYJK/G3/P8WfZ
-	 Fh1Zp9Q8kLI4712VJmwhzXjALHZ/YM7YxETTY4ApTEKWrvRaVxWgdGkE4gTuyhTfHacib
-	 SPgGdWHC7SR2pWBmsF3POKGTULo0ALhxVKYiq0DaHNMqJfVXu+RK2bkVTq1RQbIwIAg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340179;
-	h=DMARC-Filter:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=3IucjyJPxDW8fIK4mIm9/GuOfmwFfaGhPRfCfMs3Kgc=;
-	b=Uuzz3pN6lkL+/cESvQXUs8Byo4GtcWQrCh9IIiaU2zhNi3la1smsJxloq8XPAv1foVxX
-	 /1e0F8bZ2jSWkfTOrDz1W4Zlll7TXdkdACpoDEy1iyOMvkQ2Wq+V3KdHyo+npS3bMHIyz
-	 novtsF9CTI2cEhfjxFjCPvWo+2/Ex0ykM+lrJtp5Se4b21iwTEKezLKkK4gSGeSLH5XKa
-	 iQvWo25PJmXjLmj9GPrF/gsugLDy1ZMT0kWoApPDkuH1ysQdauwW2w2OMRgGUmHSnyZW4
-	 JGziBNVZRM9lj7QUdhqXyvN3xqGshBWE+EwE58pV/4OMSW6aagDETu7ZksEUoClqcXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xiaomi.com;
-	spf=pass smtp.mailfrom=xiaomi.com;
-	arc=none smtp.remote-ip=118.143.206.90
-Received: from outboundhk.mxmail.xiaomi.com (outboundhk.mxmail.xiaomi.com [118.143.206.90])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CB2CD606A324;
-	Tue, 15 Dec 2026 13:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB2CD606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=xiaomi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaomi.com
-X-CSE-ConnectionGUID: Z8I9BJ51RlGQfXSt5Sj5oA==
-X-CSE-MsgGUID: wBv8PbXtTZyCfqCS8TTqPQ==
-X-IronPort-AV: E=Sophos;i="6.29,103,1794844800"; 
-   d="scan'208";a="172953695"
-From: Hui Dong <donghui@xiaomi.com>
-To: <linux-rt-devel@lists.linux.dev>, Matthew Wilcox <willy@infradead.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-CC: <linux-mm@kvack.org>, Andrew Morton <akpm@linux-foundation.org>,
-	<linux-kernel@vger.kernel.org>, <sashiko-bot@kernel.org>,
-	<sashiko-reviews@lists.linux.dev>, <tianxiaobin@xiaomi.com>,
-	<xiaoyaoli@xiaomi.com>, <ningzuobin@xiaomi.com>, <ningbo1@xiaomi.com>
-Subject: [RFC PATCH v4 1/1] mm/filemap: wait for the xarray lock instead of spinning on a frozen folio on PREEMPT_RT
-Date: Tue, 15 Dec 2026 21:09:27 +0800
-Message-ID: <20261215130927.1586-2-donghui@xiaomi.com>
-X-Mailer: git-send-email 2.53.0.windows.2
-In-Reply-To: <20261215130927.1586-1-donghui@xiaomi.com>
-References: <20261210114352.2936-1-donghui@xiaomi.com> <sashiko-outbox-263293@kernel.org>
- <20261215130927.1586-1-donghui@xiaomi.com>
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797340301;
+	b=nj2sRFOinA3TK0SO0fS5GajyTAGhNcQe5EfXpd2QxQGlqdTjY/KPXeyU4VFfvD471c0W
+	 mKVcZ6x4XsPLKiY/OGrXA6x/I/6aMwCA+ZTZRNrsDyIe8FeRBbrpvJgyB9Y62HqIMyFxk
+	 R439oOyoQEtPYzu1wBQEMQ4eU7XKEiX/+aONoaGTsls3NPhMi2J+GXc3I60BA4mhhH6ne
+	 BxI7AR7G0Hb51wycmq37HbC4ogUnFP43jKKwmhJ9pHSgMg6+tg6kkko74QZ6JxelzJv0j
+	 vQBK36QJ3y0L4xsGcruHyTP+RkFItIfcnukpl2X5Jpb/+tcD1EyBYuAj5TPn99rp1GQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340301;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=1TT1cPjd62IyXBAFLHTtDYNzsEXX/mTnbFKJQLvsP40=;
+	b=mFZdYfJ0U4s0GXjPs3q1xR7lBa7fHsSbfJNgK1Ab8Jokz7o7c5bQZ3GAchbDWK6++1sM
+	 r2vRZAhc+/pDmQkd+vs7suLiRHmMOpKKrHRBqw2ZAqIYKxBOFHwVzXbyzXpP/MD9R3Hht
+	 yYMrAYiq7rk+Xqqak+yrW7rCXu4JmPlLCe+7H96D8Y2ViSMru6Emy/xcr92Q8Ar/2inWB
+	 PptqHhIjRGtY3e+bV2Q6xr7lpq1gbhtXac+NjWU1ILO+qlVYmpsRF+jbjeQqohBhX00Bg
+	 +ZuV2QDfynhiqA84yJ7S+x3+36xTPNTxlv6aoXQWJdG3y0Ih2zsCGvELJv+bGf8JYRA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Oo0AaQmE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ACDE606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 13:11:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ACDE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Oo0AaQmE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797340301; x=1828876301;
+  h=message-id:date:subject:to:references:from:in-reply-to:
+   content-transfer-encoding:mime-version;
+  bh=1TT1cPjd62IyXBAFLHTtDYNzsEXX/mTnbFKJQLvsP40=;
+  b=Oo0AaQmEK9ChJOnigXTH8GiFyw/uSJiZyjFZi4SJILYcZVh+ziL8HQEx
+   VzsJaL1TvjQ1QZ7wb8sQe2vVD271iqBkelaZ7iA2Lkh7qU9ZEwyKCDPYl
+   H4/UgQ4ACYm+SRU1zUH4F9TvcbHWusK1H0HKJDM2rcX++0k0XfkQDrnwd
+   yqK8J2n2fI7Ovs8yaNhqnB9vmscXmgYRVp/rAiYLImfn34O+gFd0V1vlR
+   eREerPN3nhxrOf9BNeSC78341OuvgtWcu6KNKGr3v5e3INXHa1NBPJx/e
+   UyfBhg55kykOLuIl41ymD6Rzn18t373MlcBe10UjFjGpHAQHsInWl+Pe2
+   g==;
+X-CSE-ConnectionGUID: l+7hm1lMSW29WlifaQXNuQ==
+X-CSE-MsgGUID: 3vVRjAdjTLuVVYOIWk6oZg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6391243"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6391243"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:11:41 -0800
+X-CSE-ConnectionGUID: USEfYxVlRAiDX1AWgoInbg==
+X-CSE-MsgGUID: qZD0+70QT/K5kbquch2u8g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="17660454"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:11:41 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 05:11:40 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 05:11:39 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.59)
+ by edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 05:11:34 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MyMA2+yTJhqLYo02VGZC/Ymw/3oAVN6hbb7WxxHMP0F006O3gzB+E8elLUdSWl2ps54obLUIOdTSSI836wV2oZTJaW7qhawdBWxFAsrDR6GLrYaSuGkq7a4d6JA/mQPLjXgn3DAwVYbRm0wyMWYJDe7kk7kcCPjmTp0lN9ewxmnYD3O67rA+h+qD6oFyfk/dR/9Z5T0sDKn3hZSwLpFLO1OgQLR0DHLU3pcFmrtZgKEDPm7NwUwKt8efJ2ZnZM1BHcGbRxaxMsyuMVfe4/xWkF8RjqrJywMsl9JHsz0QB+dodUWxXpiVs38fDDrpCvQ64rPQhjQoTrkd4g49Odq94w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1TT1cPjd62IyXBAFLHTtDYNzsEXX/mTnbFKJQLvsP40=;
+ b=NfF4L11Z85iXuoSKXYxbTiGB23gHvMYc03A0bnJ01POr4Y444gU+2uKVjfvRTR3sge9gUckK2+XJ6eCB7zT2ZhLPtvSZH5VjU8lxXqhRzdpOeenbXyoRCDz2XQitzsNGbpX5O20/amMVHb4GXAWUfqJUxiSOQjO2kD5im9EGjSfL6oOH9bNvsgd58FZGy+8qHTC6nT8TR814MUYa4WIdqBWJKyieNM2cR26couecilfmH0zA5ker6ObfzYG1bx7Dj7tgr9MO9kSxYhPqEYxfed8mSIVgaV9ObZ4GcexwoyrByFrPSY+Cdg3re0+TG7HUZyUDoBM6SslRC+yf6Qk+oA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from LV2PR11MB148960.namprd11.prod.outlook.com
+ (2603:10b6:408:40f::21) by SA3PR11MB9487.namprd11.prod.outlook.com
+ (2603:10b6:806:47e::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
+ 2026 13:11:28 +0000
+Received: from LV2PR11MB148960.namprd11.prod.outlook.com
+ ([fe80::9761:b20d:6f27:5460]) by LV2PR11MB148960.namprd11.prod.outlook.com
+ ([fe80::9761:b20d:6f27:5460%5]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
+ 13:11:28 +0000
+Message-ID: <bcc8f410-47e8-4dba-9cee-f332e9220e8d@intel.com>
+Date: Tue, 15 Dec 2026 18:41:21 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 12/18] drm/i915/pipelock: Turn PSR, panel replay and
+ LOBF off on pipelocked CRTCs
+To: <sashiko-reviews@lists.linux.dev>, Suraj Kandpal
+	<suraj.kandpal@intel.com>, <intel-gfx@lists.freedesktop.org>,
+	<intel-xe@lists.freedesktop.org>
+References: <20261215032321.1614255-1-suraj.kandpal@intel.com>
+ <20261215032321.1614255-13-suraj.kandpal@intel.com>
+ <sashiko-outbox-269936@kernel.org>
+Content-Language: en-US
+From: "Nautiyal, Ankit K" <ankit.k.nautiyal@intel.com>
+In-Reply-To: <sashiko-outbox-269936@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5PR01CA0069.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:1b7::13) To LV2PR11MB148960.namprd11.prod.outlook.com
+ (2603:10b6:408:40f::21)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -55,234 +136,135 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: bj-mbx09.mioffice.cn (10.237.8.129) To YZ-MBX13.mioffice.cn
- (10.237.88.133)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV2PR11MB148960:EE_|SA3PR11MB9487:EE_
+X-MS-Office365-Filtering-Correlation-Id: bd7a2c57-73fd-44f5-6fb8-08df5aacedcc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|261021121427099003|261022075727099003|261022105027099003|261026140227099003|261026121527099003|261009223027099003|56012099006|261028144727099003|261102123227099003|11063799006|5023799004|4143699003|10067099003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info: PWvP0SAKQCde6egqBbTTf+uYnxt9+sdhLA04jo8WilvHWq9Rh2ocy32j5ufDJ6Pv3iNMqCvvDZmlxl/uoO+vMI5pPAECWt2q/VaKwwC4OBmg79wxhRvH7PyU0XU1yPsFgGAkTowgkqG3U6MkcNTBxmBjCYyGg835yAzpxty1O9bJBB0igdnk2kxwic3WvNQqD+0wIDL0nBZNJcN0aPA4H7O6IK0M7lsQj1D1U/buApOasgI28KP78P9Blglr/2Qx3CuHloEIruxCT154biozYMy8UbIDR4scWX0pgQg6qQRhQz+KsVV9SGnIEkmvqnQwAJ5MXi3RB41WktH/X7wiKsttp2F7Hs55qsXIcbqwOGcUPkXdx0OBkwzKwQgIYU9qzexwzDNbVAnZpL9F8UcSZKRu3cp4lyNfeuJRDWQLxcmeZ/lWT5LwPJHtGghYoiqp9sHV8VCP5qkDujEt1Wg4ZMhC3IfXJ8MeFdgKhH1AkWFHyvlDLTPGeDtBLDXFI1N3hKqvscPnSuZHSsisCKT+WcDDYouiIv53G7gtHccCYlNZFNPjys1exMeou05TVEyafNIlnvDO7M2GVSHCdelaHZH5wMqkOBaJNJFgayMhbJ52brZRVSi7cCpbAVuBYyWM
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR11MB148960.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(261021121427099003)(261022075727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261009223027099003)(56012099006)(261028144727099003)(261102123227099003)(11063799006)(5023799004)(4143699003)(10067099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bzNvYi9MMUFKMnVNS3dKSXlFZFRyd0RrUld1TG9JaXhTTXFEN1ErMmd5UHZz?=
+ =?utf-8?B?cGhkd3lJZTRUNHNSNENRaTlacnhKSU5pc0R5Q3JGc2FKbjc4SnRjZVVENzJC?=
+ =?utf-8?B?L1JlRllhdVNrSzQrRWVtbnlRSWhINGw5WmMyU0o4UXpaVlVmNi9OS3lVcG5z?=
+ =?utf-8?B?WnloSjE5YklMREVvVjgxbkRPcnk3RzB0SllqYmFNUzFKTnZxVXJyaHR3VDJ6?=
+ =?utf-8?B?NWlrMC9ndE13SWF0K2JPWGRPNWJxZ3lRcDBQOUllY3BIS1VORDc0THlUM3M4?=
+ =?utf-8?B?RElQZ3RRVFFEQjY5YUJITSttbGlFSXlGOXJ5WmducWx3YlcvU2Rxd1YvY2Vw?=
+ =?utf-8?B?eDl2SmFTbXZ2VHY4QTlYUzhFM3UzTEluNkloSFpzUnVhSEdOc016ZXpEUy9k?=
+ =?utf-8?B?OEtrSS9ZYjlwb0s0UGtmbzdvMVA4ejd4Yy9KcEp4N0dRV3oweXNOTTRUUzRo?=
+ =?utf-8?B?OXZXUEZkRzF6Q056bkNUMmY5blNRd2dpb0w5dU9uUS8wd3M2V3R4cHFyMjZ1?=
+ =?utf-8?B?djk5d0NtYkZJYkpzQjRlZ056TlY4dW1LM2liTEFTYUxQc0FGZ2VQYTlRaHN4?=
+ =?utf-8?B?RzhxVmV6U1dxQkVpaUNlKzhYRVk3K1lSR1hOK25EQnVVYncvdzg2S3NFTlEw?=
+ =?utf-8?B?aGdmVnRNbmpaaDRPYkJORGl3U1JramVuU3lhdENEV05GeUNKdUgrT1JVUmtM?=
+ =?utf-8?B?WUZpYWZkQlRWc2F4QjRIMG1BM3V1czY1NHZiRlpNUk9qVzkybWpoZy94bW5O?=
+ =?utf-8?B?ZndFZ2JVQU9JTEVBY0JpeU90U0p0czM0MkRMQjB0ckZoSFZWRVNIT0w3KytT?=
+ =?utf-8?B?cFVxZm91TUI0d05yWlIyN3pweWVKMDhYbFdvQWNLdHUrd25lYlVVODI3bVlI?=
+ =?utf-8?B?TGN3QlBqM0s5VkxUVUpvbk9VQllneUNYcGRiMm9TMm4rbWl0c1ZnNGd2Rjdy?=
+ =?utf-8?B?cHpHK0hJNzQxK0N5djdTK3JHTXQvdEpZM1kydmk0VmpaZ2duNnRSdFQ3NU81?=
+ =?utf-8?B?aFA5VWhkMExmVVpEVmtKSkdCRnpPU0R2TjU4K1ozbTdkM08ra3h6NzN5S3Fu?=
+ =?utf-8?B?bENDMUJHWCtFZmY4dTlmeVpoc2pNdVZiZklneVRsK2NLSGlMTFlNMDk2UjQv?=
+ =?utf-8?B?ZXdhbC8zT0l4Tm5acWY5VFdIN1lveiszeFVpc3REQW1qRDRZdHpZbS92Zmxm?=
+ =?utf-8?B?YWFKNURVZm8ydE80Vm4rR09KMjhQdVdxakxCRW5QNzExRllLQ0JCaXVqQkpt?=
+ =?utf-8?B?TVdnemg2NWk3N21uVTVaUWJNNHI5c1FrOTdBZmt4ZjVkOU9qOE5OaGZFQUlr?=
+ =?utf-8?B?bTR0aTRUZEVxRU9YYTJKQVplQWwwaW9qYzVLSFBMMDNDK2RLN1FwRk9Tbklo?=
+ =?utf-8?B?cjhYOVM3cTVha3pLcTFzQjFWNlpKU29XWFkyaWNiSGI1ekZNazh1K0RWRlhN?=
+ =?utf-8?B?Qmxob2pscTU2dHJHRXJpTkpEdXFMSzIwS2g2bnc2WlExNGFLQWlVL0hKZ0lN?=
+ =?utf-8?B?aG9zTEJTVDdzR3A4c3o3c2UvQjdPU2V5T2l5YkNQV0Q5dkJwdXFzVHJyQUlH?=
+ =?utf-8?B?MVhJUTZ0eXR1RWd0NmhSNzZBbm0zMEsvS3JMd0tZbEV4SmlyMlpieU5BUWxJ?=
+ =?utf-8?B?K2NOcmhGcVBReE1SNysrY2JaOHZSZkJaaWM1RjRleUtZYTZ2RE53RjhxejQ2?=
+ =?utf-8?B?NEZuUzh2NkJubm5ULzJkaVFtUmsrWkIvMDZSWEQwcVEzSkx2RmlYeU1PUG9h?=
+ =?utf-8?B?R2h4TEx1TDN2cWovTU93bFNIeG9LZ1BraEVGcURFdjJWeEZjNDE2TCtWZzNB?=
+ =?utf-8?B?V3c1R1NPTk5laHJJUXVYdEpjZ2V3K3g3bjNKN2M0WGVmenkzOStKRkUrRnpT?=
+ =?utf-8?B?Z3BVTVBvbjFTeWVVQTZjeDhtQTNvS2RFVDV2SVRRRlQ4b2NPNkp0RG1lYUFM?=
+ =?utf-8?B?SXZOYktJU1hMbGl2QmlQUnZOVG5wTzhHRFNEemlCVG1Od2w5bVVESkEvKy9n?=
+ =?utf-8?B?dnN2VDJsU1FRZkkrTTFSS0ZwRVU2RVJIbXJDWGpYa25qMnRkeVBIckFsTzBG?=
+ =?utf-8?B?bk0rN1hNTXZ1VURTRXVGSVNJeFpqek9IVk1KUXNoRXlEMUFzaUsxR0pCaXgr?=
+ =?utf-8?B?WmFRNGdJbFQ0VHJ6WUxzeFBEYTFhcklPbFZmaDdEVHlPYXB3Tzlob3ZCUzF5?=
+ =?utf-8?B?M2MwUWtvYjVTbDVRcWUvYVFpZmlzSGVXcUZ3UWJSdW11TnA1Z1c5SzE3c0ZM?=
+ =?utf-8?B?dFFTQm9FSWZaaGFTWjNwVEdpK25aeTFneTNLWi94KzViRVlpelhwbWZzVHcy?=
+ =?utf-8?B?SEVQMkZZMjFCZmlhTmxrM2RDRGVKSkFOeVQ0VC9rLzYwVFNYOEZnYms3ak5s?=
+ =?utf-8?Q?7uSGx17LHgcsgk5k=3D?=
+X-Exchange-RoutingPolicyChecked: POGvsBY4yf69NfK0IVX9aSC1z6J+rcqegTUdunpLTPBv9pEXxQe/6urndGiXnRnFrRvulCoNjKkpomjvBpe3NZGj+ioBq4lPnNafu0sYJaWstbpWpFu6Myfv4xKmgazZzJljVIUDvIm5PMG2A8Re98jyb34KYUJcJf2QEyC/jOcT4iPnQ5fDtQDV7BRmN9PenboUbHCyuoXD9roW6HDXKV5x3aEPIHAmKHgggM35coFRblPMVAfjoyIs4nLp3OcgGtExsNjra967clLYxqYUqDJ4ZHgmeJUlgGtiLpf02dIjwQ79dgOpNiGa/+XpSi1FextdIFHMEl/LLDj4xqc+tA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: bd7a2c57-73fd-44f5-6fb8-08df5aacedcc
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR11MB148960.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 13:11:28.1059
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: sH+E9nKMVz6KBc0LKoCstJz4ayiDGFqsdgPopfF39sDevWTN0HRqu2G2IfJZWca29aV4+yZ/qR3rSL1ui0T9+8DI6iCHy+Td/wPdcyVTQao=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR11MB9487
+X-OriginatorOrg: intel.com
 
-Reclaim and migration freeze a folio's refcount while it is still in
-i_pages, under the xarray lock, until it is deleted or replaced.  Without
-PREEMPT_RT that window runs with interrupts disabled, so the lockless
-lookups that fail folio_try_get() on the frozen folio retry only a few
-times.
 
-On PREEMPT_RT, xa_lock_irq() is an rt_mutex that disables neither
-interrupts nor preemption, so the window is preemptible.  A SCHED_FIFO
-reader can preempt the SCHED_NORMAL holder (reclaim, kswapd) mid-window and
-retry on the frozen folio: it never sleeps, so it never joins the rt_mutex
-wait list and priority inheritance cannot see it.  A SCHED_FIFO task on
-another CPU blocking on the same xarray lock boosts the holder to the
-waiter's FIFO priority; the holder and the spinning reader are then
-equal-priority FIFO tasks on the same CPU, and SCHED_FIFO does not
-round-robin equal priorities, so the holder never runs again.  The reader
-also keeps its RCU read side open, which stalls grace periods.
+On 12/15/2026 9:09 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] drm/i915: stale DP_SDP_VSC state left after late PSR/PR
+>    disable
+> --
+>
+> commit f64113d252ae0555f9856f73aa9898b385b46587
+> Author: Suraj Kandpal <suraj.kandpal@intel.com>
+>
+> drm/i915/pipelock: Turn PSR, panel replay and LOBF off on pipelocked CRTCs
+>
+> This commit adds an intel_pipelock_enabled() helper and uses it to disable
+> PSR, panel replay, and LOBF during late config on pipelocked CRTCs.
+>
+>> diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
+>> index 6c68d63a2c550..dd660cee387ab 100644
+>> --- a/drivers/gpu/drm/i915/display/intel_psr.c
+>> +++ b/drivers/gpu/drm/i915/display/intel_psr.c
+> [ ... ]
+>
+>> @@ -4727,6 +4728,16 @@ void intel_psr_compute_config_late(struct intel_dp *intel_dp,
+>>   	int vblank = intel_crtc_vblank_length(crtc_state);
+>>   	int wake_lines;
+>>   
+>> +	if (intel_pipelock_enabled(crtc_state) &&
+>> +	    (crtc_state->has_psr || crtc_state->has_panel_replay)) {
+>> +		drm_dbg_kms(display->drm, "PSR condition failed: Tiled display with pipelock\n");
+>> +		crtc_state->has_psr = false;
+>> +		crtc_state->has_panel_replay = false;
+>> +		crtc_state->has_sel_update = false;
+>> +		crtc_state->enable_psr2_su_region_et = false;
+>> +		crtc_state->enable_psr2_sel_fetch = false;
+>> +	}
+>> +
+>>   	if (intel_psr_needs_alpm_aux_less(intel_dp, crtc_state))
+>>   		wake_lines = crtc_state->alpm_state.aux_less_wake_lines;
+>>   	else if (intel_psr_needs_alpm(intel_dp, crtc_state))
+> [Severity: Medium]
+> Does clearing has_panel_replay here leave DP_SDP_VSC enabled in
+> crtc_state->infoframes.enable with a stale Panel Replay VSC SDP?
+>
+> During intel_dp_compute_config(), intel_psr_compute_config() runs before
+> intel_dp_compute_vsc_sdp().  On a Panel-Replay-capable DP SST tiled display,
+> that enables DP_SDP_VSC with a Panel Replay VSC header (revision 0x6, or 0x7
+> with VSC colorimetry) before late config turns Panel Replay off.
+>
+> At modeset enable, intel_dp_set_infoframes() clears VIDEO_DIP_ENABLE_VSC_HSW
+> but then calls intel_write_dp_sdp() for DP_SDP_VSC.  Because DP_SDP_VSC is
+> still set in infoframes.enable, hsw_write_infoframe() re-enables it and
+> transmits the stale Panel Replay VSC SDP while Panel Replay is disabled.
+>
+> Clearing DP_SDP_VSC or recomputing the VSC SDP after turning Panel Replay off
+> would avoid programming stale SDP state.
 
-Make a failed folio_try_get() sync with the xarray lock before retrying: the
-reader blocks on the rt_mutex, priority inheritance boosts the holder, and
-the retry sees the final state of the slot.  This is the same fallback
-mnt_get_write_access() uses for mount_lock.  The lock is taken only on
-PREEMPT_RT and only in a preemptible context: an atomic caller such as the
-non-sleepable page-cache readers behind bpf_dynptr_from_file() and
-build_id_parse_nofault() must not sleep on the rt_mutex, so it keeps
-retrying, exactly as it does without this patch.
+This is not specific to pipelock.
 
-These four loops are the only ones in mm/filemap.c that go back to the same
-index after a failed folio_try_get(): filemap_get_entry(), find_get_entry(),
-filemap_get_folios_contig() and filemap_get_read_batch().
-next_uptodate_folio() steps to the next entry instead, so it needs no
-change, and ksm_get_folio() has no mapping to wait on.
+The VSC SDP goes stale whenever intel_psr_compute_config_late() turns 
+PSR/PR off.
 
-Each loop also tells lockdep up front with filemap_lock_annotate_xa_lock()
-that it may take the xarray lock.  The annotation fires under exactly the
-same condition as the lock above, CONFIG_PREEMPT_RT and preemptible(), and
-that gating matters twice over.  On a non-RT kernel the lock is compiled out,
-so the lookup never takes it and there is no ordering to prove: an
-annotation there would assert a dependency the code never creates.  And it
-would not be harmless either, because might_lock() marks the class as used
-with interrupts enabled while the same xarray lock is taken from bio
-completion in __folio_end_writeback() with interrupts off, which is exactly
-the inconsistent lock state lockdep reports.  find_get_entry() is annotated
-by its callers, ahead of rcu_read_lock(), so gang lookups do not re-run the
-annotation for every entry.
+I am working on a fix to compute the VSC SDP in the late config instead, 
+which takes care of this case as well:
+https://patchwork.freedesktop.org/patch/780007/?series=181589&rev=1
 
-Tested with a deterministic in-kernel reproducer that forces the race: a
-SCHED_FIFO reader is woken inside the freeze -> removal window and looks up
-the frozen folio through each of the four loops, while a second SCHED_FIFO
-task blocks on the xarray lock and boosts the holder.  Without the patch the
-reader spins forever in every loop; with it, every window hit took the wait
-path (87k-396k hits per loop), the longest wait was 100 us, and no reader
-spun.  A 7.4 hour run under continuous reclaim completed with no stall and
-no warning, and a PROVE_LOCKING kernel that took the wait path several
-hundred thousand times reported no lock-order problem.
+Regards,
 
-Signed-off-by: Hui Dong <donghui@xiaomi.com>
----
- mm/filemap.c | 64 ++++++++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 60 insertions(+), 4 deletions(-)
+Ankit
 
-diff --git a/mm/filemap.c b/mm/filemap.c
-index 5895c9a7b..7d31857b6 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -1913,6 +1913,46 @@ EXPORT_SYMBOL(page_cache_prev_miss);
-  * folio_put().
-  */
- 
-+/*
-+ * PREEMPT_RT: whoever freezes a page cache folio (step A above) holds the
-+ * xarray lock until the folio is deleted or replaced and unfrozen.  Without
-+ * PREEMPT_RT that lock disables interrupts, so the lookup loops below that
-+ * retry on a frozen folio end quickly.  With PREEMPT_RT the holder can be
-+ * preempted by the very task that then retries here, and a retry loop that
-+ * never sleeps is invisible to priority inheritance: the holder may never
-+ * run again.
-+ *
-+ * So on PREEMPT_RT, when folio_try_get() fails in a preemptible context,
-+ * lock the xarray once before retrying: the reader blocks on the rt_mutex,
-+ * priority inheritance boosts the holder, and the retry sees the final
-+ * state of the slot.  An atomic caller (for example a non-sleepable BPF
-+ * program reading the page cache) must not sleep on the rt_mutex, so it
-+ * keeps retrying, exactly as it does without this patch.  The lock is rare,
-+ * so the loops tell lockdep up front
-+ * with filemap_lock_annotate_xa_lock().
-+ */
-+static inline void filemap_lock_xa_lock(struct xa_state *xas)
-+{
-+	if (IS_ENABLED(CONFIG_PREEMPT_RT) && preemptible()) {
-+		xas_lock_irq(xas);
-+		xas_unlock_irq(xas);
-+	}
-+}
-+
-+/*
-+ * Tell lockdep up front that a lookup loop below may acquire the xarray
-+ * lock on PREEMPT_RT.  Annotate only there and in a preemptible context:
-+ * on !PREEMPT_RT the helper above is compiled out, and the xarray lock is
-+ * taken with interrupts disabled there, so an unconditional might_lock()
-+ * from a process context would trip the IRQ-state usage check.
-+ */
-+static inline void filemap_lock_annotate_xa_lock(struct xa_state *xas)
-+{
-+	if (IS_ENABLED(CONFIG_PROVE_LOCKING) &&
-+	    IS_ENABLED(CONFIG_PREEMPT_RT) && preemptible())
-+		might_lock(&xas->xa->xa_lock);
-+}
-+
- /*
-  * filemap_get_entry - Get a page cache entry.
-  * @mapping: the address_space to search
-@@ -1930,6 +1970,7 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
- 	XA_STATE(xas, &mapping->i_pages, index);
- 	struct folio *folio;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- repeat:
- 	xas_reset(&xas);
-@@ -1943,8 +1984,10 @@ void *filemap_get_entry(struct address_space *mapping, pgoff_t index)
- 	if (!folio || xa_is_value(folio))
- 		goto out;
- 
--	if (!folio_try_get(folio))
-+	if (!folio_try_get(folio)) {
-+		filemap_lock_xa_lock(&xas);
- 		goto repeat;
-+	}
- 
- 	if (unlikely(folio != xas_reload(&xas))) {
- 		folio_put(folio);
-@@ -2125,8 +2168,10 @@ static inline struct folio *find_get_entry(struct xa_state *xas, pgoff_t max,
- 	if (!folio || xa_is_value(folio))
- 		return folio;
- 
--	if (!folio_try_get(folio))
-+	if (!folio_try_get(folio)) {
-+		filemap_lock_xa_lock(xas);
- 		goto reset;
-+	}
- 
- 	if (unlikely(folio != xas_reload(xas))) {
- 		folio_put(folio);
-@@ -2165,6 +2210,7 @@ unsigned find_get_entries(struct address_space *mapping, pgoff_t *start,
- 	XA_STATE(xas, &mapping->i_pages, *start);
- 	struct folio *folio;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- 	while ((folio = find_get_entry(&xas, end, XA_PRESENT)) != NULL) {
- 		indices[fbatch->nr] = xas.xa_index;
-@@ -2214,6 +2260,7 @@ unsigned find_lock_entries(struct address_space *mapping, pgoff_t *start,
- 	XA_STATE(xas, &mapping->i_pages, *start);
- 	struct folio *folio;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- 	while ((folio = find_get_entry(&xas, end, XA_PRESENT))) {
- 		unsigned long base;
-@@ -2308,6 +2355,7 @@ unsigned filemap_get_folios_contig(struct address_space *mapping,
- 	if (*start > end)
- 		return 0;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- 	for (folio = xas_load(&xas); folio; folio = xas_next(&xas)) {
- 		if (xas_retry(&xas, folio))
-@@ -2323,8 +2371,10 @@ unsigned filemap_get_folios_contig(struct address_space *mapping,
- 		if (xa_is_sibling(folio))
- 			break;
- 
--		if (!folio_try_get(folio))
-+		if (!folio_try_get(folio)) {
-+			filemap_lock_xa_lock(&xas);
- 			goto retry;
-+		}
- 
- 		if (unlikely(folio != xas_reload(&xas)))
- 			goto put_folio;
-@@ -2378,6 +2428,7 @@ unsigned filemap_get_folios_tag(struct address_space *mapping, pgoff_t *start,
- 	XA_STATE(xas, &mapping->i_pages, *start);
- 	struct folio *folio;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- 	while ((folio = find_get_entry(&xas, end, tag)) != NULL) {
- 		/*
-@@ -2432,6 +2483,7 @@ unsigned filemap_get_folios_dirty(struct address_space *mapping, pgoff_t *start,
- 	XA_STATE(xas, &mapping->i_pages, *start);
- 	struct folio *folio;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- 	while ((folio = find_get_entry(&xas, end, XA_PRESENT)) != NULL) {
- 		if (xa_is_value(folio))
-@@ -2504,6 +2556,7 @@ static void filemap_get_read_batch(struct address_space *mapping,
- 	if (index > max)
- 		return;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- 	for (folio = xas_load(&xas); folio; folio = xas_next(&xas)) {
- 		if (xas_retry(&xas, folio))
-@@ -2512,8 +2565,10 @@ static void filemap_get_read_batch(struct address_space *mapping,
- 			break;
- 		if (xa_is_sibling(folio))
- 			break;
--		if (!folio_try_get(folio))
-+		if (!folio_try_get(folio)) {
-+			filemap_lock_xa_lock(&xas);
- 			goto retry;
-+		}
- 
- 		if (unlikely(folio != xas_reload(&xas)))
- 			goto put_folio;
-@@ -3266,6 +3321,7 @@ loff_t mapping_seek_hole_data(struct address_space *mapping, loff_t start,
- 	if (end <= start)
- 		return -ENXIO;
- 
-+	filemap_lock_annotate_xa_lock(&xas);
- 	rcu_read_lock();
- 	while ((folio = find_get_entry(&xas, max, XA_PRESENT))) {
- 		loff_t pos = (u64)xas.xa_index << PAGE_SHIFT;
--- 
-2.25.1
-
+>
