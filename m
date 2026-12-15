@@ -1,115 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353779;
-	b=Xk0/D/OEGX0kYHINKN8luwsIrqaNL/OF7B3xx02HTD5jvj6bT9Txl+m3Q+eczalr5RO9
-	 btyszOWRVgUqHjdhXWiuKGLeQRMG9LESs/4Z761q6O5muLEpOnNdgSZOEeLObho4OARb4
-	 hVYqsStjvYoqJnDARKnoKKqTCY2mJUg8P+jDeD6Ga1ORBM8QPLXPZbX05Hr1YFSS6hrvl
-	 WmuaxM5HuRaFhxP/eEGg0ny+d4/OTUk+IRKQwJBNowP7iXjLw77/BvdY7+O0XQ04Why8V
-	 rPo9VSIwjOYye6d61ITPxEGQw4LoVkZLK/JsyRZIBBytiJp5NvkfTO99/47xdTe450w==
+	t=1797354369;
+	b=spo056MgDf3A8xrVuC3bsa3mR2XtrQm9HK4NFjEtqN5CnHj/oLIaqNPix7RfemhMMSiQ
+	 B9brwD8wsD2X9zaiAxfQPeKoSBsHp2GUxnpX3vj6IbY6RqyIVcikW8UbwJIP29Fb6dxdz
+	 Bjo+3SYKjgekJeLYSA18B06bUEeo6fv8PPj+AiKbK4hsIDkgqGL8TAaZm4S/GI/2cfLeX
+	 fdvb12xq0yqkZndCiSjdS4XacvzxWxIRiprnbhj4XHW8Xfl11F4lWD58uFTL7264cZAx9
+	 fFn4ZdoVyBzn23R+2j9VPsPWxlVB9SncQ4v4PAGZnjvcaAtYN0IdiVxXf2DAy5ijcyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353779;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=kG8Lpuu7aC1LbhTpySlZjdZ4P53GWxg3pbb1FpquZmI=;
-	b=zSbBtwAXLqsUzX3Tung/LvuKnjWTC0/knjDkHCmH1lMLNPbSH7byXYjSaMcOgTDuDNnq
-	 HvT4N7beexlhrpO18EvTcnUAdGbccGPv6K5uomxj2xI3eFICYZ+6IP/Gu4s5hnQat/pAr
-	 X94SYaZ3dqTiTH1UVUGtGFhDgS0OdBKMgTE7yDZP7ZZPWFUhAmai9E5dwzPzOqiXfsMbx
-	 1FcHLBxbYbtjKdJ52gwAvZEPnwcGFWTxHATLkRvalL5cgsq4wzGKzSkckYxrKrM/KwOvM
-	 +CRhGRwSgAYDlgNIIGuI1I58kSKj3OkGKYrWIaNtbXhF2Y5LtAB2fw1E5+r6DlqfW9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354369;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=TJX/XIKCsi3daiBjv8ak3RxeTwcwG5PZFxjb3yglzr0=;
+	b=rSGQs1tBvG5gudjnXYyhlatDypxiY7juvdqDqwOqmLHJJ7DWTOgJ9HL41k9x1IWy0UZY
+	 sPuj8OI5k+yhzRbGtb8TbNaxuyKQZV1+bT47CjoSv0zbynpCnjXqUs4ZoWueqYR9bYWQx
+	 8p+ruuRCwL9DCz97c/QpVzfUPilvVx+Qgg8Fdmdk+PKGDdwwxp4E8ihvGZF3If0F3vOMA
+	 pCvU4IpWrtoFzupz0dv/1GwHqgSGtDl/089UFgDxCHKYZqeKlMoGTNU2bYaT26ok8Qdbd
+	 n+XAXNZzmHr4h5y9AAX8MGozD6prZ3KsqR3eelQ60tM22xrtsL5nI1ukQpLwcErv1WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="XJ/9cehT";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dI9nbYqf;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZW25DyD+;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE57E606A31F
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 16:56:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE57E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C515606A31F
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 17:06:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C515606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XJ/9cehT;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dI9nbYqf
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1sNM3493753
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 16:56:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=kG8Lpuu7aC1LbhTpySlZjdZ4
-	P53GWxg3pbb1FpquZmI=; b=XJ/9cehTrbjIMx4bFl7G6jntIwh0pweH0cr6wwU1
-	6465HVpKHXdYStSyVZjqqpX0ZoIEFzi+XItye7eLYlGWhRWdF9CIvzuK+JV/+niF
-	nMbx5h2DAaExkF8l9CleU2K5Rk+UVVJj8Wy3jGT9gRLlbTujsSOh1F2AMJaRTw2J
-	xsTuaOmxloPgjoVea6TPDLFmBEMUMdBJ/4OZ5rhX85zMtxWXgav7DGjJt7sWAu8l
-	KJYgkSXEMM6NtGNF5lpX8OfGbGJGcKnnrHME804z5ajuSxDxV+9NIWeSmMVL67h8
-	j4nH0PqXkMSv/qzaiIVshyIHse3+IWa7//KNFWzeaVs0DA==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjvjabhgp-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 16:56:17 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7db39149cc5so181976137.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 08:56:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797353777; x=1797958577; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kG8Lpuu7aC1LbhTpySlZjdZ4P53GWxg3pbb1FpquZmI=;
-        b=dI9nbYqf2vRMveCrPWEo5bhOcIb6Kj86RJfM0+0g44e2i+BC+wEy6QuZ8GZXwt/+VA
-         9wyxe7zbOz1sxZMQV3pg7Rmppt8hNhbwxEtO9/jT0e3Fn1M7yFYRUSu6ny9MazyB3M7d
-         fE+yPrLXs070I1h1f7fYJz4LBqFiKE34QRsYLG8mnGqW+cWB67TCv4AqdfF65hB3RM5M
-         0fVbCJ2PTB6DdoHidAALXGoDyEuFi/9UybPmUfHCYEuFr9mt5Wg3GF4lxM0u8Gp+UE8x
-         6cYiW1RggppsvQu+fQCMJBFGv/bdn3L3GK8KFmGV4C2XaPTxMl2Vlcxmtya45zV05sXF
-         zLPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797353777; x=1797958577;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kG8Lpuu7aC1LbhTpySlZjdZ4P53GWxg3pbb1FpquZmI=;
-        b=phUT0DiChihqPZQfRPEWZj2WLXiTXcwfFMNIbI8Fr+0g/7Ec40vpXD4aVhi5X2NG1r
-         E+z3vE/n4OBxPhNwbMsFTh+pZypJIQ5Odw3nOJdSeOVT9QyYCiYKMYF/V3DFHt59Wa/F
-         EG6Apyh638TRj68NKKQ9GXkrXPEghGP653RjT7r7m1HqTG+wbW0CuYG0IWZ76bB2jUI5
-         F50MOdxzvjr2KAh4KIrcZlPWYGSNYhTdpq44NslbzzCEqHRNoBF093hIEb8Jm3iFKNcv
-         ICFri1OGdTkgGZDG13m1RB1hf7pGeP5sV5gBkzFQ2+264AKkERpGtC0yhgCp3qt3fWNd
-         1CtA==
-X-Gm-Message-State: AB4q+uGqXfrLoBwPl9ZneMwD8KzmFgt8NFsjPFynsRQXH17RBKFkWHFI
-	cC5+aZfQD7hUw3QFwBWTiCuNBVEOPkNMsmywEGC3Xi2Qb6HSuxgjZztsvngf687jRqL2anp3b55
-	G/MZ7V29Z9yI59+Ciox1aoBHqblYx7XH7PRkcd5gxZyxUYTzT2DbCeSn6qVD37pZk/C9BPj9JMA
-	YV8mU=
-X-Gm-Gg: AZFdTZesigQYmCOpxBwR2Vvs15An2KEKitW7brgB/08gCA3mb33hdJsCOlRl+nZOQAv
-	7F6sCtTSsm8Y+MWdwb+cUmPWzDzRLUfr972pPMgg7sPGqU+O5EjUjUXbRxu53BBCBZZ/r3jFVyj
-	IqAhEAywFqqvJRqKRX0GSa8SUkHVv77F/cUI/e6hMJyfur6CumT8pxVWdrh/jmN2rctMOvxG+lO
-	yQrXNjuKUaXCQMFNTpK/puTHuiYyAJth8hA0A1UuGYbZUrJPTF9ozYp/94Jql9rdR1DmOvFEv36
-	MQi6AgInNeDGW1YXtKp7wWNy1ekDrmBNh4BSr8h1HfmFJ2OrMr3QuUfDALKCte2TFn+sNDMcDYm
-	CsxJO6whhhXY6qj7y8YHRHQ4zMW9V9OvYYN9CPSKFlaWA5xvhbKbjzWjWPGF1M0Nwj1HYl3qsq1
-	X0R/hJAnCscEzTE9il/mYlGWqHwYvswnt8HRIqAh3Gu4pBbsH8gakKc5tzZc3VcKDFKBYm4sB/
-X-Received: by 2002:a05:6102:4421:b0:7db:1584:4987 with SMTP id ada2fe7eead31-7dbbf2c77admr1217668137.8.1797353776710;
-        Tue, 15 Dec 2026 08:56:16 -0800 (PST)
-X-Received: by 2002:a05:6102:4421:b0:7db:1584:4987 with SMTP id ada2fe7eead31-7dbbf2c77admr1217639137.8.1797353776185;
-        Tue, 15 Dec 2026 08:56:16 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c540400a76sm599349e87.43.2026.12.15.08.56.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:56:15 -0800 (PST)
-Date: Tue, 15 Dec 2026 18:56:11 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH v3] dt-bindings: power: qcom,rpmhpd: drop duplicate
- defines
-Message-ID: <z7vhzdf4enomk4v3gtdpopd7ni4bxayjxn6kvxof6phwnqctfy@e3agr2hni723>
-References: <20261215-rpmhpd-drop-v3-1-5926e23c4f8f@oss.qualcomm.com>
- <sashiko-outbox-271023@kernel.org>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZW25DyD+
+Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
+	by cmsmtp with ESMTPS
+	id dVshxsGjTV16IdVyUxpTWC; Tue, 15 Dec 2026 17:06:02 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dVySx3TAZqJ31dVySxVujC; Tue, 15 Dec 2026 17:06:01 +0000
+X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b217379
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=P-IC7800AAAA:8 a=K9xxgefYot6iG7ZX4WIA:9 a=QEXdDO2ut3YA:10
+ a=d3PnA9EDa4IxuAV0gXij:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=TJX/XIKCsi3daiBjv8ak3RxeTwcwG5PZFxjb3yglzr0=; b=ZW25DyD+mSCx
+	yXi/LybcnMDfZKXIxiC0Wuv8OfRNzoc43W9WIsxx4W7bh+1q5YhfHEC8V1aYQAMdKodjxqHyy5yQw
+	UMzDNZfgRa82kwkmz6NX3RZZ3VSHLWWZPmvOxg+In+G5F36d0O7gk2Uwvk3rP8/EHyKNfaJ+sZscz
+	pcfDPy0ZoedOOhduZ8Brpp18bOJ+J7MDHgqOucaJ/MjONAz/9i8fO/qIco7kvWfSKl191XP27+4Zc
+	3SMEIfueLRq0KNjKZDPaxSbNkizBXWZRYuciqlemZx8C4IGkoYpMtLD58k0XpisnIvv9OE1WQCR5G
+	xPm6G3vuMw/yEHCKH5Cb8A==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:55894)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdVyR-00000001AkU-2nor;
+	Tue, 15 Dec 2026 22:35:59 +0530
+Message-ID: <ae11c167-bc3f-485f-8ceb-dcf943b9b285@roeck-us.net>
+Date: Tue, 15 Dec 2026 09:05:58 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -119,47 +76,188 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-271023@kernel.org>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2NyBTYWx0ZWRfXzW6G1xxMTkCl
- QIxce8u/GLQhBcl3787ei+WS2mlJ3csfwNj8bwrSM5gCMPQamJfpDI6cLCkscgPjDBY4FuRGKV2
- 4GmEhs7q7H78pBCCJ0N8D2jxBIHw12k=
-X-Authority-Analysis: v=2.4 cv=ba/+w+PB c=1 sm=1 tr=0 ts=6b217131 cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=VwQbUJbxAAAA:8
- a=raaNJEsRUGMlEI5x2OMA:9 a=CjuIK1q_8ugA:10 a=ODZdjJIeia2B_SHc_B0f:22
-X-Proofpoint-ORIG-GUID: 3n_j2mVTTwDhkC_iRvdoWZvP-x8RBrHt
-X-Proofpoint-GUID: 3n_j2mVTTwDhkC_iRvdoWZvP-x8RBrHt
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2NyBTYWx0ZWRfX0S1nLnb8/2gT
- 61SmVGxC2ZndIn1gqTmjStAM3Y/Bdje5Yn0I+nCATb2VWlj2ejrTQN/4RCKUqPZt/KNIV+GPU6V
- 01/5hnWffIukUkUBUmH8Eg1p15DMVqFzv6UxoxQ3XWqjarCkvZhQ2s+pbDQx9DzlaqZOsEz651N
- Kx6l/bozoHGHiAI+aGuq6FPNsfPGVew/LEloP8QfME59AIRT2AJFRRkGV+zT1TECX0t7erpO9BQ
- GtKURFtsyYDmndoO5c+Iay0zwtOIsKOzq0BgFYF+ic8vOqP/oByNA/2bxecZYQI4higRJKU0bZy
- +OyE54smvbY425gzHGxswS9YOWXtB0GN8uRuKXPKH3MitNp1qlp09taIpFXzVlhnb2wDRGdDVms
- du9E81Lyw8tA51jVzW6dSu38XLCgkaTffKsagw/Ia8RV1zFWn1MfopCOxL2vVaDia2njfA1Upip
- tVWn7VjpBRgLq9kw20g==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 phishscore=0 malwarescore=0
- priorityscore=1501 suspectscore=0 bulkscore=0 spamscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150067
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 5/6] watchdog: w83627hf_wdt: Remove manual watchdog
+ refresh
+To: sashiko-reviews@lists.linux.dev, Paul Louvel <paul.louvel@bootlin.com>
+Cc: linux-watchdog@vger.kernel.org
+References: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com>
+ <20261215-w83627hf_wdt-improvements-v6-5-5c8f4498d1aa@bootlin.com>
+ <sashiko-outbox-271079@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-271079@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdVyR-00000001AkU-2nor
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:55894
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 3
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfNXwiS0pwEtoN4a0F7QxikFVFzUXmM2ZAD1qamWbcFJbX91MXxu2ld0RZW+Umd5a5g9i9S3RRxOi5bBY4UDb8lwFaHwtJrZ8zoyZgYCWRV1fCdpNbq5b
+ tiYa2ZG9J5o4+luX71sFqlU+cHdGQkhqy6DyY7xaQyH3ExjOVoPCLgr/i8YzsBZfC4JyoBTsMGiweAHDkYzkPdiGzPyIa2OukNMf2xvBps/M6Lr0hDwWTkMr
 
-On Tue, Dec 15, 2026 at 03:56:32PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] dt-bindings: qcom,rpmhpd: deleting SM8250-SM8550 macros
->   breaks source ABI
+Paul,
 
-There is no ABI change, these defines are legacy and they are not used
-by any DT anymore. The existing DTs were converted to RPMHPD_* values.
-
+On 12/15/26 08:36, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] watchdog: w83627hf_wdt: removing early_disable breaks ABI and
+>    boot stop
+> - [Medium] watchdog: w83627hf_init() clears minute mode without
+>    refreshing timeout
 > --
+> 
+> commit b2ab0ec9c88bfa71cbdd27f561b66c8749bbff64
+> Author: Paul Louvel <paul.louvel@bootlin.com>
+> 
+> watchdog: w83627hf_wdt: Remove manual watchdog refresh
+> 
+> This commit removes the early_disable module parameter and the manual
+> timeout refresh from w83627hf_init(), relying on WDOG_HW_RUNNING and the
+> watchdog core keepalive ping instead.
+> 
+>> diff --git a/drivers/watchdog/w83627hf_wdt.c b/drivers/watchdog/w83627hf_wdt.c
+>> index 58b2e14cd534d..5fc8d48e4fb35 100644
+>> --- a/drivers/watchdog/w83627hf_wdt.c
+>> +++ b/drivers/watchdog/w83627hf_wdt.c
+>> @@ -59,10 +59,6 @@ MODULE_PARM_DESC(nowayout,
+>>   		"Watchdog cannot be stopped once started (default="
+>>   				__stringify(WATCHDOG_NOWAYOUT) ")");
+>>   
+>> -static int early_disable;
+>> -module_param(early_disable, int, 0);
+>> -MODULE_PARM_DESC(early_disable, "Disable watchdog at boot time (default=0)");
+>> -
+>>   /*
+>>    *	Kernel methods.
+>>    */
+> 
+> [Severity: High]
+> Does removing early_disable break userspace ABI and boot-time watchdog
+> stopping?
+> 
+> early_disable has been a module parameter since commit be281588d0bb
+> ("watchdog: w83627hf_wdt: Add early_disable module parameter").  Dropping
+> it makes modprobe fail with -ENOENT whenever /etc/modprobe.d passes
+> early_disable, preventing the driver from loading.
+> 
+> Setting WDOG_HW_RUNNING also does not replace early_disable=1, which
+> stopped a BIOS-enabled watchdog until userspace opened /dev/watchdog.
+> With WDOG_HW_RUNNING set, watchdog_cdev_register() keeps the hardware
+> armed and pins the module with __module_get().
+> 
+> If handle_boot_enabled is false or open_timeout expires in
+> watchdog_worker_should_ping(), the machine will now reset where
+> early_disable=1 previously kept the watchdog stopped.
+> 
 
--- 
-With best wishes
-Dmitry
+Sorry, I guess I wasn't clear enough with my suggestion.
+
+The idea was to keep the module parameter but not use it and
+instead display a warning if it is set (possibly only if
+HANDLE_BOOT_ENABLED is disabled).
+
+>> @@ -260,17 +256,8 @@ static int w83627hf_init(struct watchdog_device *wdog, enum chips chip)
+>>   	}
+>>   
+>>   	t = superio_inb(data->sio->addr, data->reg->timeout);
+>> -	if (t != 0) {
+>> -		if (early_disable) {
+>> -			pr_warn("Stopping previously enabled watchdog until userland kicks in\n");
+>> -			superio_outb(data->sio->addr, data->reg->timeout, 0);
+>> -		} else {
+>> -			pr_info("Watchdog already running. Resetting timeout to %d sec\n",
+>> -				wdog->timeout);
+>> -			superio_outb(data->sio->addr, data->reg->timeout, wdog->timeout);
+>> -			set_bit(WDOG_HW_RUNNING, &wdog->status);
+>> -		}
+>> -	}
+>> +	if (t != 0)
+>> +		set_bit(WDOG_HW_RUNNING, &wdog->status);
+>>   
+>>   	t = superio_inb(data->sio->addr, data->reg->control) &
+>>   	    ~(WDT_CTRL_MINUTE_MODE | WDT_CTRL_RISING_EDGE_KBD_RESET);
+> 
+> [Severity: Medium]
+> Can clearing WDT_CTRL_MINUTE_MODE without reloading data->reg->timeout
+> cause a premature reset during boot?
+> 
+> If the BIOS armed the watchdog in minute mode with a small counter value,
+> clearing WDT_CTRL_MINUTE_MODE without rewriting data->reg->timeout shrinks
+> the remaining time by 60x.
+> 
+> watchdog_cdev_register() only arms the keepalive timer when
+> handle_boot_enabled is true, and runs it asynchronously via hrtimer and
+> kworker.  When handle_boot_enabled is false, wdt_start() never refreshes
+> data->reg->timeout, leaving the 60x-shortened countdown active.
+> 
+> The later commit "watchdog: w83627hf_wdt: Add minute mode counting" in
+> this series stops clearing WDT_CTRL_MINUTE_MODE in w83627hf_init(), but
+> this commit breaks bisectability unless the timeout is still refreshed or
+> WDT_CTRL_MINUTE_MODE is left untouched here.
+> 
+
+Hmm, yes, it is necessary to keep this here ? A previous timeout of one minute
+would now be one second, which is really not desirable.
+
+Thanks,
+Guenter
+
+
