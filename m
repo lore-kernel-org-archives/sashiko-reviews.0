@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363432;
-	b=G/erBzFvSg3lNsIT3p8Ls/kdcmB9xpQ3hNI+JJJEiGrIxsYJ7e8YXCo/rxrfrxi1Xktu
-	 jiNV/NmANhuQYQ4hhmWrkfwawoIlHV52oqMwlC/cXuDzZMks24zsj4xyRe1dgnW1VS/xQ
-	 LwDbs69wkAYPgyFRgHMyzxisrVtMfW/DSry6gx3Bcw/QAFmiJVMPUQifwtNWTxLkGG5ou
-	 fhkaiFwYaJ7YC7RuDjPt3Qhv+hOIxZ8rzlCFhTcXGbWDAff4NDZV6vJ5f4pzIU+CLXgN1
-	 fp2IcJc2IOqfZLpvdSzcPh1tk8HebWHW/1/8QoOcTFz+TCyR8CxFJouyA0qxLGf6W7w==
+	t=1797364087;
+	b=3oNt6wGvXj/dr2DvGT5ePnWSuFR6lp7pSRiy7XQZ1IKsWmUoXMt8KuByTy3iQ+QJN2xp
+	 1EXKtRXJgpV2789ex//Mpa1zCq0+M35j4P7+V4uD1IfRN3H/wjicunXUjRajFzZvEdUpq
+	 8F77K/8fPjDQotD7pxwg6uyhNc+Vzbyhc9pWG4/O86SEM+5CZ2wqJseOh/jDv1Os+RUlg
+	 2yOf1qUcodLJZ4dciyp3pK5n7lMfmwRcuKessRkw2NIrLembnAR1bbYE3ctD/tLld5g7s
+	 6Xc1TR6QnLa4bOFBxQnqjCfrV6s+8d/Oy5TYAsJog30qqddlrTQaLTxfktAgT7BlPrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364087;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=r3G9x9QCvAP4sv9WUsTFR0pY5yMOfgUHNL5j6ReGKAA=;
-	b=Zl94Gh8cHffz7WuJkHsVOZlQgaSOTl0GGV3L5WsNKooVQUrDwZNy/hXq+vy9RzuibcRo
-	 PXSy+iZZRlwkvSeIopvcHoJXUL3iB8RZo5JclzQ1zFGIxH+UdU4HIp28kEMW0F5gzC1Ku
-	 Rf7isPOtjOfsxptgIVfxBa132NMaT9wh3innFtorADdBdiNw35iEyrYgU7cspaRSCPl/B
-	 dDL2XqOqa+iAlTm2QZ15oe4H/Y47gCLTCxa9qJuA7kmIToe5KiEVQUHvcrKyWvW7YRa1v
-	 gkv3z/xixYYyKJIfsPsTAVpbF2nCp+IBpa3eSbY4PpO2NO8ICerRUBVbrBtD2ae5a2g==
+	bh=0vCnhF2nkXG6yOxl46V6wPnnFcBqCmLl22vueOCNvys=;
+	b=WIPYIRJrV5KoyNmAXuDF0Y4YeKir85EMdsoWyWricbi/7d3CyySAVupc1ZKtrJeF9mcW
+	 Qyc4IgSRUAEoeXDFfIfJcv4YOkscj5qnhALMnqCNUjaBHCg1d5Z3kDtLsXk/lyJnlyAhA
+	 xo6uZQokSPl6tvXagZmFqAPTksZImaZJ7YculJthOLtRnUiXEPM0y+gW9c97uQjW/7dD/
+	 T0nzcyzVhP/Wb6yDIOp3BSjrj/b4Ap0VzrSaeHxmshFAHN7LvyDT+dVmHCd70r4nSsxIx
+	 KO4hNNHloh3fR+zMXw+BKLn6/lnXIrw6+gZXGMmiDAuTBiQ2utCEU08AncwfOMnhmhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zbt0xWs2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTlCcdON;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1792E606A31D;
-	Tue, 15 Dec 2026 19:37:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B48606A31F;
+	Tue, 15 Dec 2026 19:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zbt0xWs2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF3EC1F00936;
-	Tue, 15 Dec 2026 19:37:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KTlCcdON
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AB4B1F00936;
+	Tue, 15 Dec 2026 19:48:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363431;
-	bh=r3G9x9QCvAP4sv9WUsTFR0pY5yMOfgUHNL5j6ReGKAA=;
+	s=k20260515; t=1797364086;
+	bh=0vCnhF2nkXG6yOxl46V6wPnnFcBqCmLl22vueOCNvys=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Zbt0xWs2yectMpDw6mn0BRU0q+bslGqGLVz+1bjTm3PcLRWdG3o2rWCvt5yQJF8KE
-	 gfQjiWRGbq7Na7+Wp05quhf9k0wdNNGE/4Hk0vYMgEuYaeahgrcRkxy0o0uaaeuwtI
-	 YWwdw6dQ1IkE3ME0ZomBLiI9EyPcBx+DAsvEXNFsAy8SLbyFRMkMWl+k8VbnVvsu90
-	 5nAAdzgr+r37g6cG6DDnAm6roBSuS3Sfh2J2N5yPvYne8jm5tUkeWJObRiZBq7Bpid
-	 ybD9G3ahtsvcIAtJnIffL3pXU6s9BmEDPFcEd/au09Ze9JkiToUFVq0RHc0VpUR+et
-	 9UDLZLnGcvdrw==
-Date: Tue, 15 Dec 2026 19:37:08 +0000
-From: Conor Dooley <conor@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: shravan kumar <shravan.chippa@microchip.com>,
-	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH 2/2] dts: riscv: microchip: add initial DT for Motor
- Control Kit
-Message-ID: <20261215-charting-pedicure-161617a3bd90@spud>
-References: <20261215103242.1039298-1-shravan.chippa@microchip.com>
- <20261215103242.1039298-3-shravan.chippa@microchip.com>
- <sashiko-outbox-270401@kernel.org>
+	b=KTlCcdONhxc54GXGNUqyAkum/bp9CXiSBLfH8iMKzt0Q9Z7cxDGYDf1Gjr1xZaots
+	 lhxsHIeTPoc4nReiW3xnvQ0Vg1epcD/RJky3WCShtNnE9d4tTDcByTVeN9XQesZKWn
+	 9Sqpi8TYNZtrAfrZ+j6+/zXPpegcrMTMXhGBPiglO6nM0vpPmLZj4rgGEqbYSwuAPC
+	 b/qKV55B4YQ6aUJIHCdU94Xtk1SunumjHYTtMDFxOEI2L7Bt5xFLUzHHtisAS53b+m
+	 Iq9yNm4Lf7kgLUnRsRPxCYDwAbqc7kqDkHfqRV6q2dNKxB2TA/ouwLmhaeKsmGZAVP
+	 tAvNm2IolYcew==
+Date: Tue, 15 Dec 2026 19:48:04 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Volker Diels-Grabsch <v@njh.eu>
+Cc: sashiko-reviews@lists.linux.dev, Mimi Zohar <zohar@linux.ibm.com>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Dan Williams <djbw@kernel.org>, keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+	nvdimm@lists.linux.dev
+Subject: Re: [PATCH] KEYS: encrypted: Add soft dependency on aes
+Message-ID: <20261215194804.GB3183571@google.com>
+References: <ayGJVuk8EZ_9y6We@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+ <sashiko-outbox-271276@kernel.org>
+ <ayGVlxJxiM6HTS8d@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,50 +64,33 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="iKPsVSdnvP7WES0K"
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-270401@kernel.org>
-
---iKPsVSdnvP7WES0K
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <ayGVlxJxiM6HTS8d@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
 
-On Tue, Dec 15, 2026 at 10:41:45AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [Medium] riscv: dts: microchip: deprecated LED label causes color to
->   be ignored
-> - [Low] riscv: dts: microchip: deprecated #address-cells/#size-cells on
->   flash@0
-> - [Low] riscv: dts: microchip: redundant status okay and mpfs.dtsi
->   properties
-> - [Low] riscv: dts: microchip: mpfs-motor-control-kit.dtb unsorted in
->   Makefile
-> - [Low] riscv: dts: microchip: DTS override/property ordering and EOF
->   blank lines
+On Tue, Dec 15, 2026 at 08:31:35PM +0100, Volker Diels-Grabsch wrote:
+> Correct. aes-neonbs on arm and arm64 is registered with module_init()
+> and is only loaded through request_module() for "crypto-cbc(aes)",
+> which crypto_larval_lookup() skips once aes.ko has registered
+> cbc-aes-lib.
+> 
+> Alas, I have no arm64 setup to confirm this.
+> 
+> The suggested "pre: crypto-cbc(aes)" does work with kmod 31 and dracut
+> 060 on x86, but the review of the 6.18.y version found a second gap in
+> the list there, so I will not go on with soft dependencies.
+> 
+> v2 will remove the allocation from init_encrypted() instead: the IV
+> size and block size it reads are AES_BLOCK_SIZE for "cbc(aes)", and
+> without it the module no longer depends on the cipher being available
+> at load time.
 
-Additionally,
-Applying: dt-bindings: riscv: microchip: document Motor Control Kit
-Applying: dts: riscv: microchip: add initial DT for Motor Control Kit
-/stuff/linux/.git/rebase-apply/patch:89: new blank line at EOF.
-+
-/stuff/linux/.git/rebase-apply/patch:219: new blank line at EOF.
-+
-warning: 2 lines add whitespace errors.
+Yes, the runtime query of AES's block size using a "cbc(aes)" instance
+is very silly, since it's just the constant AES_BLOCK_SIZE (16 bytes).
+If fixing that is enough to solve this problem for now, that sounds
+good.
 
-Thanks,
-Conor.
+(Of course, encrypted-keys will later be converted to use the AES-CBC
+library, which eliminates the problematic dynamic loading by name too.)
 
---iKPsVSdnvP7WES0K
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayGW5AAKCRB4tDGHoIJi
-0rtyAQCyyGBnwhdcMg3G7GgpHDqOZGToGO9KkThQQpjr475r8QD8CgrNzV4tPqUs
-RKH1no43vTz3rsiZMdP/3+Gm3k6Iewg=
-=6bdN
------END PGP SIGNATURE-----
-
---iKPsVSdnvP7WES0K--
+- Eric
