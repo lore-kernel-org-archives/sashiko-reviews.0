@@ -1,92 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.82
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797324735;
-	b=cjrcaSLjzsP/2ZMB7c04p+ITUwHeG3D530yi4HnGHWk51M7xGn2uQHD2HKwXD9bOJM9K
-	 6eRkLa2CyJ6a/MInOOLQm6lORc+T777lsrDxlUPOfJYJWY/m8BUy2n7y7RpQ1lq7twp75
-	 v7P+9n8jadmDbr4R1VpTdfIY/Z+crV69w2N2nNL/s6xfF8wO11+YAtleaBth0B385Jft6
-	 HLoqAYf/iaFivURZWRnCiqdjtqu9aDUIrvqzoXFmZ50CQ7BtMneLcjCC3TindVaYJLKG/
-	 I2D2SFZsz/t/XFJ1DmBeu3mZRTk0b1lMN614r7tIr9vtYU4eQc7b/yqgibXZtrSX/fg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324735;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lbjmDOrHPhW9079I9MWm7BnDxqVSfM4BWbTlQaP8R0E=;
-	b=P6JEZAb7krfXLs8F769Ny98F5L2+77VIntVEtU9GUYeGIC3RfXfABcNirF2Nmi5CIEJI
-	 Aco66wMgXHA7M2KxJyvKhg+IxKF42Eivwo7OLEv8aWVtRtjXs8hMNxE5y1s3XZuAwR1W1
-	 iChAjurGtU3dA6wQgTfmqEQg8hxcqsMISC6Ti2yiPoVDj1dbjGEWposEh+SZ9xBCqESmK
-	 u07iMgJEhmADIazKu4EUfY15A7YIrGk1Lf0yfNTHTbD+h9aiWIq40yHATWDW/vdbKO1ys
-	 QalAYM38aR+enjV6LKKlDg03USzGWyVl6wzqqrHbSpBGThcB+blTRKUol+R/IcZqUuw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=lPVZ8skX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.82
-Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023082.outbound.protection.outlook.com [40.107.44.82])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797325408;
+	b=zFwqLSE7hqkzU089X/UbqYpdqT65nkhfC8gdZ+D62Dz5vxrGFoc2UnGhOU82FF0S+ydM
+	 wPVRV5cxwJl9+yGyzmxb6Bl4Aub3rTT2Z+r/cqFtqkz2vRDLY656ayrgIIpzRBThPeqNy
+	 OP57mbdsLLMYSQbOR0z72i8cNy5UIUAhR6LFuO1T48sVyJy1XlOX6Vc9ZbSO7TlHEBtbI
+	 Rt8IWOG28wfi+i0AGqbRRem5N6JMd+E+jV0uCHZgxu1FaMbDkVoMHf/xf5nlMssyFoFMl
+	 ejxe6skTH6LKS1QDa157RprKO604ojQ+qCpqwTtnWIR5AaLs0/V+D93Fetl0HNLsEJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325408;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=svnu5VigDwNjDGwITmiaRdJ7j9NeYYkrgSiSDU1M8so=;
+	b=03x01SAafre1L2hp/SQ6UCyyNHgRs+FtQAha9GE8SLZ8ZxUYqDrYHCmo4oFGNxkPftX+
+	 d12iTcNlwxHTrOLM9Zcsy5jzmdKqgJsq6ZfJNuBvmCEhG1UmdLTNdLZnKQfs0UQGnkeXM
+	 4TvFYBc5BR4lbqKQnCB41mLBSh+dkVBJuEdyu+utDXfs2EHNN8UfKrQAwC9qsz6MpjMoH
+	 Pbv7aGX4R5ksZJbWcqYPELNdOdxlGMgGgGl5koUl+uAvE8MmUOS1KKUWTi82uKYw78c+o
+	 0pLd101aAweKq1M5sLcsi4J7Zfr0a0gU6HzZlz8D/je4JAEFkcaWDwJB3DRlycbrICw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=AOWrdI6m;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB0F4606A31F
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 08:52:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB0F4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E0F606A31D;
+	Tue, 15 Dec 2026 09:03:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98E0F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=lPVZ8skX
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LsP6JJwQJcdc3tYGx28ssQjGNVyUAAUkIFnudp+QP+u3FjLTeWSHBYA6ai9WC7Z4Srq8Stk8sU/MLqVVfq7PLLDJXi7KYSKU6rSvCBrVrg9X49H/kVfQ+RyLh4ZoX7pLgEAHcwqLjQ+TFeywXeexeb/chZjGy3FUaYQsrCEGDMHU9iAco+mks5wK5D/tA1YH8EzXn5DNSV9o2XiHzuTmc1FZybf9wkle5OK7mW85hUgcLu0APX6I0I8Kz46+OjM8oeZNoaf7tTtJ9MKGgM+/MxMy+1lovyE1CgwMwg/n2DFcMTk2E4MMwDMuI/U3RBmP0FeRBlVFNGX7/XY6k5Rw+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lbjmDOrHPhW9079I9MWm7BnDxqVSfM4BWbTlQaP8R0E=;
- b=ASm518+Ib55vit52oeH123zQ4tP9PGzvDt4fHy7+l4wW0Sb1oT/Op0eOhOy64tyHOKaLxGHQrhpWPDXfuTez7rZPS+x1LD2OzdpVhM83ktvhf2ZHaX15Kr1iOOX3Doa2siqTM9A77MDw6/Dvgo1aw8odLB4YK1j/OF/ZvAjf7ksh3sVuAzCqIpTqwi13GmVw3MfOUsEkYyhRXwBMbt2PND38mRT1G8nMWOg28/0r+JKGl5qXLPxlFoyUQq9UVJJG71jLMoSpka4A4y1Wmmwx7BJHUn5Gz2fSl308mjdV7xJiUxDFdIB3PDe7piRXnJHpqW2OwtwU0OgF4lksB4Fi3g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=lbjmDOrHPhW9079I9MWm7BnDxqVSfM4BWbTlQaP8R0E=;
- b=lPVZ8skXMhDPLPkp/DPTayxI+IWTsae9nq9T67blK3YZ+cT4Eb+S5T2gEj3NiDRGQpy8NiEH8ktf6BhvLZ3Uo3IKW7A5qSehHmq9TBcMaxSDFPQU1cjaNxUGDhW/nsZql0HlmFv5KGhsHTQydilvKh20CfbyoUndDilmK4MfDQzjT8ZJ0+GoVpHC+OaINQK9Rc5F5Jst+ef8voohsgqzafuDDeCjEKCrmZPrJhrN+wq+CE5oQGTn5bKUeOsUvTgPB9yDfPwPJPpAoQbXgDc4ZRFEkvDH7yJ9eAi5nOTiwOISnHVF+Jhh7LWpJNS/w74l3H7qadOvE6VYqLAT4nRO1w==
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
- by SG2PR03MB6586.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 08:52:07 +0000
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506%4]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 08:52:07 +0000
-Message-ID: <b824def1-386b-4510-a6ff-a76857b65baf@amlogic.com>
-Date: Tue, 15 Dec 2026 16:52:04 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFT v4 09/14] clk: meson: g12a: Model the PLL pre-divider
- as a divider clock
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
- neil.armstrong@linaro.org
-References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
- <20261210-meson_refactor_n-v4-9-c9c808b4a7ad@amlogic.com>
- <sashiko-outbox-260945@kernel.org>
-From: Jian Hu <jian.hu@amlogic.com>
-In-Reply-To: <sashiko-outbox-260945@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SL2P216CA0165.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:1b::15) To KL1PR03MB7149.apcprd03.prod.outlook.com
- (2603:1096:820:ca::7)
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=AOWrdI6m
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=svnu5VigDwNjDGwITmiaRdJ7j9NeYYkrgSiSDU1M8so=; 
+	b=AOWrdI6mnrg4YpcF9sdoI6EWYpSdFbdvyYeJkzj4Mx0TSRj+lUuu9GR71vX6zSmcC7ZBvTIfbpn
+	vZRJDtrHnz95D4jkKrKi8xSYd3rU3FVC1YJ80kfvAXbxvQGF4xnCNb7G6ipM5Nk4GKYWjx6WkEL7R
+	A65jn34hP/sMSZnCBUkgTxemVJlXolGD43/04X0Jue+Nf2F/Srn7IhEl4VilfiFG6evHZkNGiSAPG
+	QMCf/KuaWpwLPeqIdoXtsvy6Yo+wZJ7g/PZq4HzM54swm1YCgUBfvrpm7Au+bgLtbPQl9CZVJbPeP
+	0YZEfc418BVLLdQp7xUHRCqTsTPcdYVz2qbg==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xdORG-00000009PYd-3vGv;
+	Tue, 15 Dec 2026 17:03:15 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Tue, 15 Dec 2026 17:03:14 +0800
+Date: Tue, 15 Dec 2026 17:03:14 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: sashiko-reviews@lists.linux.dev, Marco Elver <elver@google.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Dmitry Vyukov <dvyukov@google.com>, Ian Rogers <irogers@google.com>
+Cc: NeilBrown <neil@brown.name>, mt4022@columbia.edu,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	linux-crypto@vger.kernel.org, tz2294@columbia.edu,
+	"David S. Miller" <davem@davemloft.net>,
+	"Paul E. McKenney" <paulmck@kernel.org>
+Subject: perf/hw_breakpoint: Illegal reinsertion into hashtable without RCU
+ grace period
+Message-ID: <ayECUlpdbZSIAOCp@gondor.apana.org.au>
+References: <20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu>
+ <20261122-bpf-rhtab-irqs-disabled-v2-2-207aedcc2215@columbia.edu>
+ <axjtnx02H2-ZAZ_6@gondor.apana.org.au>
+ <axkYSTrGDgppjQvU@gondor.apana.org.au>
+ <axka6jsj0el_pMLF@gondor.apana.org.au>
+ <179685458474.34864.12946282341720380272@noble.neil.brown.name>
+ <ayDa6MPH1bHBJ05h@gondor.apana.org.au>
+ <ayDgAKDznx-wGogi@gondor.apana.org.au>
+ <ayD6e6pN6vv1jyGS@gondor.apana.org.au>
+ <sashiko-outbox-270234@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -96,127 +91,75 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|SG2PR03MB6586:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: e5c95e3f-493d-416c-bb56-0dc48e05333b
-request-id: a491b613-b9ec-4c56-35f3-08df5a88b298
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|56012099006|11063799006|4143699003|18002099003|22082099003|261028144727099003|261026140227099003|261022105027099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	d1+CkUcRDsmTNSjwmUK2bTD3kmjK2zIyhmkJ/KEQOzNev6Nwisyli8nBWc6L2kxetGM71+NnRJo2mEKgbjacMDoFZtfZ4E0Ps6tBe4ktgWc18/axVK4/KBmt1xa+EX3b1lsNyn6xZhuBa4KXq+SlyK6kJAnzLqZjoT0z9ZHJ8z2SN4A/BIkW6Mh7Q3paUvmzP81poLA1vTrmftltBDOV0+W6UbjaClYHsEjqHGjMuFdxUMlobcRn4eIcC6hSJb8OEH+o8zW1hxJk1YnEFkRtVxCKsQMXbKptwgPhqfeLIoPLZQOaQPmosDMk8Kh9hsyRp/2XDvDB+4mhP2mFRwAUXQclGgNKz9Z7iDlZUhUskMs/5RQX1oTrSOXyP0pXFFVw7U5ISxVXzACEVamNERROBWotTrKLLPWQSgwIxYZGobVNa1Cn0DZuLI03UZNgnjmbbU7Ucs6Kv99p0i5ngMO4ly0i6ZSI29ihU/76JH+/5BcFCyWafsLFgliodqO8FlWF1ZOFt7uQFLsMCF7M3f9MyEK44howP53OjBFHFYMsUUnPpP4T3QT2DsRxsDGwmsskoKhKiNwd0iQ5ul1/WZ6CD9LRrcjaaVekLxzABVtRihg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(56012099006)(11063799006)(4143699003)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261022105027099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cmFOZmNrMXMvQVBMWlAyQWJpQzI4OGNLanIyK1V5b0dwUXE0V01lTHFraE92?=
- =?utf-8?B?cjV0MFNmdE5IQjduRzN0MWI4WnFCdmJyelpabERlcWdqL2V3VTRNOWEvUXlV?=
- =?utf-8?B?amh4dlZwa3NZOUZxclI3ejJWUktTbktGMEJrTkpJY3F4ekVHdytETnVNeTVx?=
- =?utf-8?B?OEZjUXUvVnc3Y081OGFyYVQrK1pBazhtV0pramF5VFVTN3JBeWU4ZnZsNVJP?=
- =?utf-8?B?Ync0RVVHdGtMaWM0OXd3cVA3aitHZmkxYWNLM21iaUtadzVab0RMN0xzTjZT?=
- =?utf-8?B?VDNBWTlnTWJoYlZWL3RsSWVJcVhxSGVlVW1PZm9IczcySkRCWDRmSjVSTG9K?=
- =?utf-8?B?ck5JNWdDWUlTcW5qcWRicXExL3VEeE1ZTzl4RHk2VjJvQ3J5MHNwT3hKTGtV?=
- =?utf-8?B?VWtGUE56TUdaU3ZVb3pEeXNaOEJQNjB2UE42M3FaaE1EblQyWFN3aUgzVmFi?=
- =?utf-8?B?U1Z1bUFlZU1BZlkzUGVIbzkyVXhDQ3dkUmdLVTJFckcxVTBoSTUxSGZIMVNC?=
- =?utf-8?B?S096QWNqVXZDUGE0RUY5VC8yeUl1S2duT1c2dWtJc3VFK1lZZlQvQ2ZLOEYr?=
- =?utf-8?B?V2ZNL1o2NnJyL09PaUw4bjl1RU5LWCtHQUxGOWVMSGY4cmRpanBvVGhhN3U0?=
- =?utf-8?B?ZXdHZ0ZETlhKVGRQOXpubEtXMGJzMTlXL3VhdFUrWGRPYkh4b2grTVFsR01n?=
- =?utf-8?B?eVgwRFdIaGovSlB4ZmczYmU4QmkwQVJETkdBU0ZWTDdnT0QzQllzTDR1SGlC?=
- =?utf-8?B?SGVyVC8vL3hXR3pjTWdGSkI3R0loc3luc2pDYmhuMGRSM1dqVjdiZS9lY1JU?=
- =?utf-8?B?d2NwUkk3M3F4VytTaFFBVUZIUU9vb1RqV09VTGFMdktBWmJvK2R4NjFVUHEy?=
- =?utf-8?B?WFJHKzRWL3VLT3IrbWtDU2tqczFNMG1qK29lenFNd1pITGd4bjR3RWlBWmdP?=
- =?utf-8?B?QS8yY1NyaGRSaGhvVTZkYnRkUGt1ZFNPdUVTT1hoV1pVYmx2OTBKVjZEeDc3?=
- =?utf-8?B?RC83VkZrSEdzNUtVd2Vpd29mTytvdE9sMW8wTnpjOEVvTWR3cWZXWXk1TVFP?=
- =?utf-8?B?SS9kT2xVWDcyYUdaRkpBMU1oZkNpZUtwb28vYjdoY09ISVA5UDVHK1J6S2Fp?=
- =?utf-8?B?V2J3MjhZNVRqaU5WaGpTUk9qMVU2L2ZPS0dtT09BU1JRMzhscXZJSmg3Mjdk?=
- =?utf-8?B?NlJiTVZVYi9YRHJzY1YwV3hsanhURWpqTlZ6UXlwWXRFaUZNNmhEWm50eGJj?=
- =?utf-8?B?TitiT01DMDIvaG00VmJqMEwxWGIzTHVYVHlNcDRnNmNqbHhHNDRDMDV5WFhz?=
- =?utf-8?B?dDZYdit3QnNDWWpYRFhhVGVzcHJFdjh0SFVPaFRFMGdpZGoxOURUdC9JZTE0?=
- =?utf-8?B?aVBtV2RHSnBZc3Y3V2VydGpENEZyeWFoeWtFLzMyMjJEUU1SNDVPS0ZaTXVk?=
- =?utf-8?B?OURBa0hYVnJROCsvdUl0K0tDcHFHWG9mYjljU242U0YwK3MwUFRmWmlCQWtP?=
- =?utf-8?B?WldJWkR2ZEpNVTNEazdxOTNWclhWYkNOWkNTbXVKWCszUnpvZ2VaRXZCSFpO?=
- =?utf-8?B?NFRucGQ5aDBKU0V2MFpicHBLbHBmWXFqYmZrTGdIdGdiaUthL0xHQ2E4REV3?=
- =?utf-8?B?d00vVVMvcmNweWc3MjBtNEd6RVN0eEp1S1RlanQydjI1STE5WVNqTUVRL25y?=
- =?utf-8?B?elY2OFhCTG5PUUh1YkNiME9nYk83Z09OVlFrTnlxSm1aK1VDOVpxVC8vYWlN?=
- =?utf-8?B?SVltK3V3T2xJMlczZ21CNEl4M2lTTnlvTmRUYUsvRGQrS0hEc2VjOEZsMVRp?=
- =?utf-8?B?Wk5ybmJJVE5XeW1GZVRvT09ndmN5dUR3QUtzNW1iVG96U01JTmJxZUl3NnhK?=
- =?utf-8?B?VElqL211L3dZNlJnWkpBcEdLRWNtcFJWZklTZG9MNTkzb3REcTVGRXpyOW0w?=
- =?utf-8?B?UUthTTRtRmNOR21KRDNLR1dJa0JwS2k3aUFXV2pqUjk0OXFBb09OWG1sV2Jr?=
- =?utf-8?B?T1c0Y2VqNStKUm9yZnMrblhXcVcxZjhuUU51WmVOamV2UjFEMm1yZTRvS0hx?=
- =?utf-8?B?ZWZTSWZ4SjJrN2tTcUhmWWJ5UGhvMzB2RExML1FkWCtLb0pVKzY1aXlwSVNp?=
- =?utf-8?B?d0lmR1NDRVUrZnlzMHZaVUZjTG05bmdmUjNQbStUekRabkxHYXIwRlpjZVlt?=
- =?utf-8?B?cnJmeWdheFh2d1JhMERNV09lR3d5UGUzYktNZ3BSc29rSU9vWTlNVXJrMmk5?=
- =?utf-8?B?dWhIekY5ajEybDc3VmExOFFJZzRjeDN1Z2NGSmRjNm9NbUwwbFN6V29WYTgw?=
- =?utf-8?B?UzE1bjdtVGtrYm9waEFib2wxbjJuK0NFNHIrNGdsK2NFOHpPVXlydz09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a491b613-b9ec-4c56-35f3-08df5a88b298
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 08:52:06.9775
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 79AGCnItY31icV8clR2T4LBVpSlcRHRkkpR8ka6Ch6fajc2iXCRPrjlYzSqaJylZ1Ix93WdN6lE3vaEYhGWQLg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SG2PR03MB6586
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-270234@kernel.org>
 
-
-On 12/10/2026 7:47 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] clk: meson: g12a: removing PLL n breaks clk_set_rate() until
->    later patch
-> - [Medium] clk: meson: g12a: wrong zero-divisor flag on g12a_hdmi_prediv
-> --
+On Tue, Dec 15, 2026 at 08:46:05AM +0000, sashiko-bot@kernel.org wrote:
 >
+> [Severity: Critical]
+> Can removing the nulls marker check cause an out-of-bounds atomic write in
+> hw_breakpoint via task_bps_ht?
+> 
+> In kernel/events/hw_breakpoint.c, __modify_bp_slot() calls
+> __release_bp_slot() and immediately calls __reserve_bp_slot(), removing
+> and re-inserting bp->hw.bp_list in task_bps_ht without an RCU grace
+> period.  Because bp_constraints_lock() only takes target->perf_event_mutex
+> and a shared read lock on bp_cpuinfo_sem, distinct tasks T1 and T2 run
+> concurrently on task_bps_ht.
+> 
+> During a resize where old_tbl->buckets[b1] holds bp1 (for T1) followed by
+> bp2 (for T2, which already holds hw_breakpoint_slots_cached(type)
+> breakpoints):
+> 
+> CPU0 (T2: reserve_bp_slot)        CPU1 (T1: modify_bp_slot)
+> __reserve_bp_slot()
+>   task_bp_pinned()
+>     rhltable_lookup(&task_bps_ht)
+>       walks old_tbl->buckets[b1]
+>       inspects bp1 (mismatch)
+>                                   __modify_bp_slot(bp1, ...)
+>                                     __release_bp_slot(bp1, ...)
+>                                       rhltable_remove(bp1)
+>                                     __reserve_bp_slot(bp1, ...)
+>                                       rhltable_insert(bp1) -> new_tbl[b2]
+>                                       (overwrites bp1->...rhead.next)
+>       follows bp1->...rhead.next
+>         into new_tbl->buckets[b2]
+>       hits NULL, checks new_tbl
+>       returns NULL (misses bp2)   <-- spuriously returns 0 slots
+>   passes slot-limit check
+>   toggle_bp_slot()
+>     bp_slots_histogram_add(..., hw_breakpoint_slots_cached(type), +1)
+>       atomic_inc_return_relaxed(&hist->count[new_idx])
+>         <-- out-of-bounds write
+> 
+> Without RHT_NULLS_MARKER, __rhashtable_lookup() cannot detect that it
+> jumped to new_tbl->buckets[b2] and misses bp2.  task_bp_pinned() then
+> returns 0, bypassing the slot-limit check in __reserve_bp_slot().
+> toggle_bp_slot() subsequently indexes hist->count[] past its end with no
+> upper-bounds check, corrupting adjacent global .bss or heap memory.  An
+> unprivileged local user can trigger this via
+> perf_event_open(PERF_TYPE_BREAKPOINT) and
+> ioctl(PERF_EVENT_IOC_MODIFY_ATTRIBUTES).
 
-[ ... ]
+Awesome!
 
-> +static struct clk_regmap g12a_hdmi_prediv = {
-> +     .data = &(struct clk_regmap_div_data){
-> +             .offset = HHI_HDMI_PLL_CNTL0,
-> +             .shift  = 10,
-> +             .width  = 5,
-> +             .flags  = CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO,
-> +     },
-> +     .hw.init = &(struct clk_init_data){
-> +             .name = "hdmi_prediv",
-> +             .ops = &clk_regmap_divider_ro_ops,
-> +             .parent_data = &(const struct clk_parent_data) {
-> +                     .fw_name = "xtal",
-> +             },
-> +             .num_parents = 1,
-> +             /*
-> +              * Display directly handle hdmi pll registers ATM, we need
-> +              * NOCACHE to keep our view of the clock as accurate as possible
-> +              */
-> +             .flags = CLK_GET_RATE_NOCACHE,
-> +     },
-> +};
-> [Severity: Medium]
-> Should g12a_hdmi_prediv use CLK_DIVIDER_INVALID_ZERO instead of
-> CLK_DIVIDER_ALLOW_ZERO?
->
-> With CLK_DIVIDER_ALLOW_ZERO, _get_div() maps an uninitialized zero
-> pre-divider (for example on headless boot before DRM configures HDMI) to
-> a divisor of 1.  That causes g12a_hdmi_prediv to report 24 MHz instead of
-> 0 Hz (and divider_ro_determine_rate() to succeed instead of returning
-> -EINVAL), so g12a_hdmi_pll_dco and its children report a bogus non-zero
-> rate whenever m or frac is non-zero.
->
-> Previously, meson_clk_pll_recalc_rate() returned 0 Hz when n == 0,
-> matching the hardware encoding where N = 1 is divide-by-1 and N = 0 is
-> invalid.
+So Sashiko found an actual user doing something that is already
+illegal.
 
+You cannot remove an entry and then reinsert it into the same
+rhashtable without waiting for an RCU grace period.  In the
+unlikely event that the entry goes into the same chain, a
+concurrent reader can end up missing everything else on that
+chain.
 
-Yes, It should be CLK_DIVIDER_ALLOW_ZERO.
+But it is true that my patch will magnify this race 1000 times
+so I will hold off on it until this and other similar bugs have
+been fixed first.
 
->
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com?part=9
-
---
-
-Jian
-
+Thanks,
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
