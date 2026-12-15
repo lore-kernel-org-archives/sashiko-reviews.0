@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354520;
-	b=nSVzQEZyxuuprNRlCK7OQ/hNH3cMItP2RusqLasPW4ubUT6Cw/uOjiPqANM42XZrzqef
-	 NXFrcpkGtdQ7i+uFDVjov6QdUiTnuaXEm2aEbyej788sR2fi/o/bu5cOeSkbADgZCoIA7
-	 WHOoO4gTjHX61AKKw6IB/UkPufdZX6TfXfEN29Yy6HTwqSnR+B8aoLdXH3KsTTJejbBQ+
-	 t7mGswgQlgWHCGfh40heETU61kg/PVsuSyIJo/5ZnC6Sd6EeB9IW7L+6mtmmR6dggUdc5
-	 W7W3hOPmfLXAeYRaR+g3XMXcRVTNEW/BybiEVIwrJgaLPTE54WO7SctD/KocwoQPRnQ==
+	t=1797354566;
+	b=vT/SICtR68oIvXagPsVHMQRwXf7PWpEbAC7Oppo2F10xnGnsIPKcLJy3kDe5lkIHX5Oz
+	 H1O4uvRU/V65Nx5BwRXCCPDClS1uCuUsgUA+b/KNxFoegqCRJx/NRcJDnKFlM1R4TSoGS
+	 UWJNYxwepYIHJogGKUcWhkKy4xYqRn4FWiK03wf+AqlJHvyNj3k4UNAavEcaCe4LXujm7
+	 WMTbAh4hguj21gALIJBQBWAyUtim5dAKLjrswYaiCe2iPOfIsWkn+UadpLeNlrfs5KW7v
+	 J5a32/DChLpG2+bcy58tIhJ/bpruBH+dakbmAyPxT54q1vwMUT/2hAx8lQkBGFPjEwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354566;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
@@ -15,57 +15,57 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=+VOPUMHzrRatCC+FCpjzrq5SWgaY5F7St0BnMNi+Xwk=;
-	b=DTJa5f/xs2cgj4XVSO+rtCIIVBmuHwPNw4fAqzJHJSVnjKGNv2WtPQMMLhaWJhxhtyOm
-	 Hi7m9euExkW6kFnxWJhGaxgDU/d93gD2chk+d4bIDSq5/sV46uCEGHIsCgiTQ5tOE26hQ
-	 pYeSCg6m4ygtyULSRm8a/izU+3c/4cRRVP4ELFbq59YpvcD8UKiHjIGWt4RqGFSpDivIH
-	 IxnF8CMpO8jy5mHLgySf1PYiitvvvaOBjt7Kwwd9LQHO9neDv9LLGDJ4fJmTvHS9LAQET
-	 feHu5rg6Ugf8cABKqlCPMTklPj8cKyt6ezQX4GKRCaqALRTgFuxVjkJsvKTT3RpJC7g==
+	bh=yry3/KvD1mWxQXoS0YVPb846vsLFUe6JSdTlT9tk9OE=;
+	b=o4iFAS8msG8sDN57ht+fCxWWQEqxDDlRjYrmIIFzX7GEvpfe61/MRnLeZgqTxmH8besg
+	 5uQ5XHmIjZKCXEBn8MvLBy4V/yDyTfnugNQ43QwxVMKW5Ee0JMK6gfsrqxpeyuC8fmPYM
+	 +jryVwtvaHixOeVYGFfLsgyJ9AGiFrWPJGYAvnyZQaGKh33gtHXMaIqoEhKX4ddjoAmu2
+	 CtaqxaIm8FhZVQ5hNNBwR5kgvo9xG6WfJkXPnFr7fF2e+J1OP1dDx9/RYK0+aXi+3KqPt
+	 5Pg56RjXzBVUh5IkC5njUnsqnm35Pokwxh4t+nZIxkobHDEpCnfSAg7fq4C7wLwVkfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=roeck-us.net;
 	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Jm0qCuSk;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=MnPhRYMW;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48532606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 17:08:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48532606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E5C606A32E
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 17:09:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55E5C606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=Jm0qCuSk
-Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=MnPhRYMW
+Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
 	by cmsmtp with ESMTPS
-	id dU1vx5oPtX1kwdW0vxlMIU; Tue, 15 Dec 2026 17:08:33 +0000
+	id dT4Wx7ue4AR1idW1gxYeS9; Tue, 15 Dec 2026 17:09:20 +0000
 Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
 	by cmsmtp with ESMTPS
-	id dW0ux3a4DYsqSdW0uxUqO3; Tue, 15 Dec 2026 17:08:33 +0000
-X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b217411
+	id dW1fx0pV62M28dW1fxLju8; Tue, 15 Dec 2026 17:09:19 +0000
+X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b21743f
  a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=fe9vA0yKKkNas3LgZBYA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+ a=owH0C2jtlIO8wVsunm8A:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
 	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=+VOPUMHzrRatCC+FCpjzrq5SWgaY5F7St0BnMNi+Xwk=; b=Jm0qCuSkY8u9
-	7Zpxuastw7nAHgwgAGP7EC9/+Xg1vEwxdZRnFfya3QfRUJo6UeLahb0Pb0wxhLG9H3GrFIxqdPnUw
-	fKDH+MJ/uYA6vqd+G5uoVZApy3DyRXww0WynXsJhlHN2CB4cyMGiLsHBk2ExxPTwgRoF+vjijAN4A
-	6eyTXX1UM6/ydTh1z5ZroWf+tlBcmr3pvo3RDFcSxC+tADOgTQYI5VCNUXqd8oWdPEDOpij2sZUYN
-	Tn1TI2UUbE1Y0rfTRnlIrB0alo+aEinhwANpul9F/4mIueVMs+wvuIcEetmB+kZIWuVsqlBOBWSmx
-	7q0JWnS7xlhJS4rM91Qylg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:37714)
+	List-Archive; bh=yry3/KvD1mWxQXoS0YVPb846vsLFUe6JSdTlT9tk9OE=; b=MnPhRYMWkP85
+	1zoK5SX7e3NxF3VfafLzHH4M7KiUQbUEZQ1YWnOTK2Ppq2IjbC8inYvlDvWsg0TLxvIvXThDEo6di
+	pFjXwCe5hktCj4LrIUqZiEIyPESD4MGe22NEVq0JLyzJcHCff8IE/F+fdn9yy7++RK4J+zXpy4jXx
+	P502IwbRQO87DtYXJpD+uKLWoMUWVQEvatyB7ujM2tTLMZWzZJPYEH609XgezkizBcvuNi8gRuviG
+	q2fieVVgPqJbE4ZYdHctqgHJR0gVYM7sbKIs+IPbsHZA/zJDHuFnJ3e4kQmwx//523/ixkD5HlX9H
+	hCEafFr+l4HrfJlVr3hc7Q==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:36860)
 	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <linux@roeck-us.net>)
-	id 1xdW0t-00000001BqR-2Qi1;
-	Tue, 15 Dec 2026 22:38:31 +0530
-Message-ID: <f857bf80-1b3e-43ae-a8df-a92cce40df1f@roeck-us.net>
-Date: Tue, 15 Dec 2026 09:08:30 -0800
+	id 1xdW1e-00000001CAT-31J7;
+	Tue, 15 Dec 2026 22:39:18 +0530
+Message-ID: <ba294eb7-8abd-420c-9586-5cde2b74cca2@roeck-us.net>
+Date: Tue, 15 Dec 2026 09:09:17 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,13 +76,12 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 2/6] watchdog: w83627hf_wdt: Convert to platform driver
- model
+Subject: Re: [PATCH v6 6/6] watchdog: w83627hf_wdt: Add minute mode counting
 To: sashiko-reviews@lists.linux.dev, Paul Louvel <paul.louvel@bootlin.com>
 Cc: linux-watchdog@vger.kernel.org
 References: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com>
- <20261215-w83627hf_wdt-improvements-v6-2-5c8f4498d1aa@bootlin.com>
- <sashiko-outbox-271082@kernel.org>
+ <20261215-w83627hf_wdt-improvements-v6-6-5c8f4498d1aa@bootlin.com>
+ <sashiko-outbox-271086@kernel.org>
 Content-Language: en-US
 From: Guenter Roeck <linux@roeck-us.net>
 Autocrypt: addr=linux@roeck-us.net; keydata=
@@ -128,7 +127,7 @@ Autocrypt: addr=linux@roeck-us.net; keydata=
  F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
  FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
  np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-271082@kernel.org>
+In-Reply-To: <sashiko-outbox-271086@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -139,29 +138,35 @@ X-AntiAbuse: Sender Address Domain - roeck-us.net
 X-BWhitelist: no
 X-Source-IP: 108.223.40.66
 X-Source-L: No
-X-Exim-ID: 1xdW0t-00000001BqR-2Qi1
+X-Exim-ID: 1xdW1e-00000001CAT-31J7
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:37714
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:36860
 X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 7
+X-Email-Count: 11
 X-Org: HG=direseller_whb_net_legacy;ORG=directi;
 X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfFjIJsATpSYIn7+92FvhwHLaxfozH5FcmzngchjzDssIGbpPdNcV1VfyTctp+6dOgVcxmoN+nQYov2Ayd7hA2K5M96kH56VloiclmmYX/i0l+V3O2ype
- sZ4HP7sq6Xw4kK59jVY7vjF3Vlr6NGAOVVRxoqG7PLvzH1re8Va+bGRJMAluEmM1zMteEjtFyBsC/9uVNZ8HcnKoAhbUHNUd5al7z1NkqdzwKrz2xZQOW7nu
+X-CMAE-Envelope: MS4xfLwaXrLBPp5/x3OYcjeFcLdxzaWEkH2uwYrdVytWOR9olkUbVX2dWjhxbx9aeuL3MMWFSQGYCUpmBouQw3+m9ukQLQJcjlTKpBukicIQaODldjGz+E91
+ U+bdIEpF1u25ACI0UDyLpPs6Wd/JT4WjgfaBQB2LaTL7j5G9EjlqmWfvfHlqiaWrpHQ9OE3+13xurmKL/U1mtni2d+NFtG3kUupEFhW5GwEXeTtwiRSLkPiV
 
-On 12/15/26 08:37, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
+On 12/15/26 08:38, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
 > issues to consider:
-> - [Low] watchdog: w83627hf_wdt: GCC W=1 -Wformat-truncation warning in
->    wdt_probe()
-> - [Low] watchdog: w83627hf_wdt: redundant initialising dev_info() in
->    wdt_probe()
+> - [Medium] watchdog: w83627hf_wdt: wdt_get_time() uses cached
+>    minute_mode flag
+> - [Medium] watchdog: wdt_set_time() updates control mode before timeout
+>    register
+> - [Low] watchdog: data race on minute_mode in wdt_stop() via reboot
+>    notifier
+> - [Low] watchdog: __stringify(WATCHDOG_MAX_TIMEOUT) emits literal (255 *
+>    60)
+> - [Low] watchdog: outdated w83627hf_wdt max timeout in
+>    watchdog-parameters.rst
+> --
 
-I agree. Please fix. If you want to keep the first log message,
-please at least make it dev_dbg().
+I agree. Please fix.
 
 Thanks,
 Guenter
