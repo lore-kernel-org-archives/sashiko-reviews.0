@@ -1,96 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797289346;
-	b=fnoGxFdPAfIXvqgU/xKzpknsOJSNnaX0+H3dfFpdCIVvV+Pez2eBvNK30gcdBmEAOTHv
-	 0zX7/b8rzk4gWt343xx2PYhwLih1CUCCKYIm9u4rRdlw6BfMvQN+GnizHg5EobJz18gR2
-	 rveFtW+iVWZgP/s7MOs6TeppJOxIzRg36q0EAQyIqi8ShD/Nyb5JlmFcJ+drvSJwlE9gy
-	 doawJJp4BgWAll8MqqGJ/BoKQwo6VfiINmeH1YepR1qVOscE454Lx3/HK657W+kSeUs40
-	 qJvRz98Ef0F2h0sbPUAHl2fHxXhGPIdFTFy24zfKgrPtwWcigOlKeHk1IIg1PGN2jrA==
+	t=1797294466;
+	b=ZrR1IQF24uyCOrNxvOPuYzKD851D4j7dcaE3SJkWgnue8cuJMOmxboLpZCo4m6yK3bYW
+	 vcLCK8+ZnO8ASVV+1i711OOfj+pI7EM3OHg/G9Rq33tN2SeFhhtFd/IfFTil/NVPbxJJd
+	 sYoIM7lDgn016YkZ9TOw9+cc+n6m4/UzP2Y0t0xlmzEe3dT3y/BQP3Xf6cYM/XF96NpbV
+	 OoHDSJlZkLuSYZ+B0GvdfX3w9Rs9+h8X14XSPH/BWDXF/b7TH4Ha3+jWXsXjmh9zHdzNs
+	 zWXa3xIXh3aQUccJSGaSwLXr+als/OWbwisVjJAN0pHjJ8Af9k9ib7i75+Psu8jY4bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797289346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294466;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=kg1YxJOjEGHL8qnqABZhxJBbzLyPtP8lzfJDcx4O3r4=;
-	b=G9f3GBQBES4A0e5vITWpFN5pJSFv7nTITG7YFdhnCCJiXoMRKIyzjufx7ysglNI707iF
-	 bO+pg4klr8VsVFGKZYHOHAMkSXhh4BMueLbJ2/F5uKkSQrg/VwNWVAnxy4fevlmhTNKiV
-	 rEt8gHByGXG2fxoo61b99oJ0+K1K6cg3NgpZWGoHaXpuIMcQNJyseKXMv7l/7kPMgK4in
-	 2SmrhdG2fdei7wxqCWaia4HXbyAt+xlDngVPJgfaj7D4TyC99goUduLLV1LoPs6RQy+mA
-	 V18uh1hGiaKDv8+W1XC5xpVHjP5XNlCEfZSjltUM9M4m2kZKugsz7ON5OqCir78virg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=JChx6Gc/MgvPT5iK+Et+dIlaoUahMrMPSXePW8XeyQg=;
+	b=5TvYQ2Cs2tpcDhTzv3PTqSv7u4TcVrq5C85yWsbCTDhelW4nMZA/Yha87NXaQfAouw90
+	 t2pF0bTMXBPq9fMYYhp5z+WzjaJEFAmw0aC1FDTtMpuC1rJ8W5eiKDYyhVX/374bfN+fn
+	 3eC1brw75bjfaH3OpsjUikV9rgoGcVX9ylUvDjSIDaLI6vdU6UYdZhrvFctm8mnvHI8Iy
+	 ec4srEjNO4DQuuZIAYxyAzYQPtQPYZg7+/jY3s69tVc00ftj/J7Uob9A3nwKA5mDWN1pL
+	 yE64xxYdzNU5/RKEd/s5gLtrKFaWcgEpS5xDTHLmItN/n4lGyk1VBm+gSiOVy8QnPCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YVH3jUz0;
-	arc=none smtp.remote-ip=209.85.217.42
-Received: from mail-vs1-f42.google.com (mail-vs1-f42.google.com [209.85.217.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gsBz7zET;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4D5606A322
-	for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 23:02:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E4D5606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383AC606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 00:27:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383AC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YVH3jUz0
-Received: by mail-vs1-f42.google.com with SMTP id ada2fe7eead31-7db17787a16so8946137.3
-        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 15:02:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gsBz7zET
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so224171c88.0
+        for <sashiko-reviews@lists.linux.dev>; Mon, 14 Dec 2026 16:27:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797289344; x=1797894144; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kg1YxJOjEGHL8qnqABZhxJBbzLyPtP8lzfJDcx4O3r4=;
-        b=YVH3jUz0eOGnvL/psdaZriU77BHDu82iUTenqU/DnRTaAKcRBYdB+W2r08nSmRcoj9
-         sm6NhFFZZ0i/Azu4b2N/vTItiNnZ5rIF3xVx0M1Ajv5Q8e+qy2FYly2CBURdF+3rSrxc
-         FIqKlBOYOt+PC06uAs8lwq7s+qfZ4py3ITnT7aEn/d+zc7ZtM6zNY5/uzc4DP5acka3A
-         V8H7v5nIIYhQEYDlTlrcNsSZW5+xDrNnQnfx+okYLrgvGlOTfF9PZ/KPPCj6fu15oAsh
-         X1NXh6a+8WrzZb6RSz8Xd+iSizNRpQoTWssB1BNLRe/iTXyJ+yfnAO1fzPeDoWxhQLnl
-         CCWQ==
+        d=gmail.com; s=20260707; t=1797294465; x=1797899265; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JChx6Gc/MgvPT5iK+Et+dIlaoUahMrMPSXePW8XeyQg=;
+        b=gsBz7zETQiclgR5XoXtAC5/NyIi2sF1RIOFLium5V/eTg6XXXXF9PWVrYxNjfZ91AP
+         TbymOQbrBy6hv8KMQjH8Zhs5Tuxv5uEDmZ9QXQpsRjwhBzvWluryNeNeLat2593SBHFI
+         0l8G/nmX0VG6RoTEg1jq6XL+r+FPyO636V8cbvvQma5vP4qYpOPfqHp1/av29zkktTbd
+         tLd9tCKgIbKMN/hagXQe0SpKJ13iA/4u6XZ6lXQJLbzeSDbs9Go0YK1V66BUoHcIu5Tb
+         RSOsi9Ta2EWNFxgcTx8rjE2mG9PqrypfYAcn8kzicSDmxN5SwdcUjmK5V3aC3jlrMxWP
+         mzkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797289344; x=1797894144;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=kg1YxJOjEGHL8qnqABZhxJBbzLyPtP8lzfJDcx4O3r4=;
-        b=MMD67KPSM+CnFTQXJ0vNid88tB8IomgZei1PMDvJqRDbEF6Jzw6f9qXh+euWbxhaVP
-         Iy7BU4q7X2YZkmszBUi8aH/q90Z1jkm28jFGJfMQWuAsynVSHXr59vroGm2NFAcSa/mZ
-         al9WP9dIyZcZvQUa9+Y2yFRO/8wqGVW2w4VCW324pozN74RkkJaYD+FBwazAKOtk/Gr2
-         ui7hiU3CZvgioWNPkvIBmtGYS0sLQnkihMETCUgQotzXHijhLFHtoitfRHVUEUDiTko2
-         tAZuO2o7QVMbTeNNrSiDFRD/RNBzaFhywOJKL9uov1ZxdsPclm4yrXnzvbODSfCjSmsm
-         ELmg==
-X-Gm-Message-State: AB4q+uH0TdybYPAQE9BUA6GQBGdYmD78e+nW2lInygmNRayiVnJlUBPl
-	J+oQ/LzzKkcx3gQwwcEdgzD3Q1ZZrKANlUXglPLnbMSEhmS9ka7qJNoUfJhF4hxG
-X-Gm-Gg: AZFdTZc6R4SodBU8PVMCSbRJUUUxC/pvaOHjK6BCyaXyidoahhThezPfoJ2JnLuxUll
-	LQtZDEFwiMK0af6/51dwuf3HQQac8L0/4WjSH5MPmGJlbmHTiHoh4psoOFDC0ryRl7XiPGuaL5x
-	YsxapJQOefDShpJZ8OMjCs3D1h/1Okq2CmvHMQxHSwGqcKK6mlX+gmoNcdpMgJbdBvkQs5vBpsQ
-	qkyZ0YEmzXZRpm2Y/svAveCLcgiTlR6XLJbtF7EUvwNTlPNJk5kmuH3yUrYqED+Fk01JqvG61xN
-	dT8x0Cc5TYGvjfZ/6nzcZyYxSGsHjbBgWlpjyqTT0Y//48EaGXKq2sTByoTUFU1jo9V5PH7q+qu
-	P/BRpQDjlwwRCyBvk8AWebS8DFGgxUssfh82V7r4J56LmbynRmKSliIxCfyQXtqbr5pjGICDxXE
-	5vxrQUEe1mKUqHW+J0HQOy0xJ5hxMx/8c5tKGvKBMtVs4/hAm0KDdLhwFNYW5ziCHHvKfGICkYp
-	IvpT1Aa/dVVT9tYrjn+yqnGGAsV9R2+DoRKue7U2GGA8p4eb9hsinP4oMxiSAQ8Q7j0DCR2t/dT
-	CfO9bXYPROFCJ5DNi9KpIJMS2WSv/q79qplOI5csdIu3TVnUGru8K9nfJDw=
-X-Received: by 2002:a05:6102:54aa:b0:7a5:7282:1994 with SMTP id ada2fe7eead31-7db8df1edcemr3528595137.7.1797289344058;
-        Mon, 14 Dec 2026 15:02:24 -0800 (PST)
-Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924235d0f4dsm2909466d6.8.2026.12.14.15.02.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 15:02:23 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Tue, 15 Dec 2026 08:04:01 +0900
-To: sashiko-reviews@lists.linux.dev
-Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
-	nvdimm@lists.linux.dev
-Subject: Re: [PATCH v1 12/14] cxl/region: Read existing extents on region
- creation
-Message-ID: <ayB14fMTs0fZXALa@cxlqual>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <20261104230445.66625-13-anisa.su@samsung.com>
- <sashiko-outbox-198302@kernel.org>
+        d=1e100.net; s=20260707; t=1797294465; x=1797899265;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JChx6Gc/MgvPT5iK+Et+dIlaoUahMrMPSXePW8XeyQg=;
+        b=YoaPdr3O/KKfNmHRirBgTXjjOcrOJHCGpd85SVp/ZoyIZbiW8fvIHmBKnUb+meFv9a
+         gKmo2NNbpphXQfL7ckxh2a57mwN/B73ntjDb6X8sll1Z/D+HN2djszJWF4+Tr8OeCwb8
+         Gk1oF7y5pG8uxQkkNarepgk60Ek3ZPnZ4y7h26+LCRdHm69MtuZ07nq3B9DGhXgkSHAC
+         nYJloXDxSEBe8Fv9/ZfLWrBpg6RnOg9MPBLCl1gvbnhmTlcJV1lsUmDI5v5gj3ouHgRT
+         4Bpp/XwtNSLDCoIqIwGx3VZ+dvpHqfyM7f5TJ5QN6pPPXH/GaAYY302rDhp1N5gz2nGi
+         JyMw==
+X-Gm-Message-State: APuU4Z9mFuCgRPeO8MmuBUjMezKHxbmQHoHxz6JYgahCzcZZNIIRR7MI
+	0beuXWcDbrvxItmmuYRSL4VPBuuoD55ju1FvA/bZ/VmJ04yanJlas2JzbalfhQ==
+X-Gm-Gg: AZFdTZcf+Kr/u/BqHdTdx3fP3Ztr/eNhBNkOzVxSrOBtt6PSkplZGaakicn262VlMVf
+	wveBMi01ztU07ZuW2N8HivNQ8WXAJIfeR8g+wgf8xY0WzZsA7rv88Mp2qZPnjYog72lS1RMo7WG
+	uk0de35fyOt3d0c3kAalqL8BGy9EbZ1wT9D4xRFsdCUEmA1Z/yzOrHW2xT+EOLVPqteIadG7aie
+	7YhnI5wbtRWijynvpMaYe+WxDTal/MZ4UW/KpbvWwcFlJh70bg631dJgv+MiEx98dmYFd+SYrV1
+	Harq2ECFOhL/I8X4lv7duQKGQ0JXEctDAKiB0SBumthFFofEdchvYBH5yFdgq8FJDsf5ggMbiz2
+	WiS/6nTnGRSa2z0dpv6bLa+f0VstmzqAgMcpYG5NMpmpXk+acJs65cJTPuDuDtJl0pVKkRpvhS4
+	7Yw+xsfZLaK5bEjZ7vfV0CEejnWYuDID2YiZGi4fVwfgkEk35uHibxwcYw5OEjexxCXvaBqIUFh
+	xzBFgmcNQ0rIBJedrKkmRyLXGRg8cDpScYPy+fg8VMJp6zcwLdL3e78kxlvJlzYqTThe3o6a3R/
+	f+a+ObGCLKTXe1HcQGErC5wwaz1K/Lf0XzpJlXvU9WZGVSfl71HJ6tJn
+X-Received: by 2002:a05:7022:294:20b0:16c:3408:760b with SMTP id a92af1059eb24-1b6252db734mr6175502c88.32.1797294465190;
+        Mon, 14 Dec 2026 16:27:45 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841f8cb3sm369611c88.15.2026.12.14.16.27.44
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 16:27:44 -0800 (PST)
+Message-ID: <0762bbb6-cb7a-4b25-8a87-603b6b4bc795@gmail.com>
+Date: Mon, 14 Dec 2026 16:27:43 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -100,273 +90,77 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-198302@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] tracing: Batch evaluation maps by trace system
+To: sashiko-reviews@lists.linux.dev
+Cc: "open list:TRACING" <linux-trace-kernel@vger.kernel.org>
+References: <20261214173817.4179345-1-f.fainelli@gmail.com>
+ <sashiko-outbox-269201@kernel.org>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <f.fainelli@gmail.com>
+In-Reply-To: <sashiko-outbox-269201@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 04, 2026 at 11:36:43PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential issue(s) to consider:
-> - [High] cxl/mbox: per-extent DPA filtering in cxl_read_extent_list() splits tag groups
-> - [High] cxl/mbox: cxl_release_recovered() releases already-onlined DPA capacity
-> - [High] cxl/region: race in cxl_region_add_existing_extents() on concurrent detach
-> - [Medium] cxl/mbox: missing end < start check before range_contains() in extent scan
+On 12/14/26 09:49, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] tracing: update_event_printk() early return aborts batched eval
+>    maps
 > --
 > 
-> commit 6931a3e5d551f78995bded312bdac1337c547e3c
-> Author: Ira Weiny <iweiny@kernel.org>
+> commit 2c6968a5c9a38cfab07d5e8e18852380e2a5cee1
+> Author: Florian Fainelli <f.fainelli@gmail.com>
 > 
-> cxl/region: Read existing extents on region creation
+> tracing: Batch evaluation maps by trace system
 > 
-> This patch reads pre-existing accepted dynamic capacity extents from the
-> device via CXL_MBOX_OP_GET_DC_EXTENT_LIST when probing a cxl_dax_region. It
-> filters extents by the endpoint decoder's DPA range, stages and onlines
-> recovered tag groups without sending an Add response, and gates new extent
-> add events until the initial scan completes.
+> This commit batches contiguous runs of trace_eval_map entries for the
+> same trace system in trace_event_update_all() so update_event_printk()
+> and update_event_fields() scan each event once per run instead of once
+> per map.
 > 
-> > diff --git a/drivers/cxl/core/mbox.c b/drivers/cxl/core/mbox.c
-> > index c3236fe9e7c5e..a18b41ff5d232 100644
-> > --- a/drivers/cxl/core/mbox.c
-> > +++ b/drivers/cxl/core/mbox.c
+>> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+>> index 0d4195b43208e..8b8d1086dfccf 100644
+>> --- a/kernel/trace/trace_events.c
+>> +++ b/kernel/trace/trace_events.c
+> 
 > [ ... ]
-> > @@ -1627,6 +1641,10 @@ static int cxl_realize_group(struct cxl_memdev_state *mds, const uuid_t *tag,
-> >  	mds->dc_chain.group = NULL;
-> >  	if (tag_group)
-> >  		discard_tag_group(tag_group);
-> > +err_release:
-> > +	/* A fresh group is simply left out of the Add response */
-> > +	if (existing)
-> > +		cxl_release_recovered(mds, tag, group);
-> >  	return rc;
-> >  }
-> >  
-> > @@ -1686,11 +1704,14 @@ static int cxl_validate_group(struct cxl_memdev_state *mds, const uuid_t *tag,
-> >   * list.
-> >   */
-> >  static int cxl_add_pending(struct cxl_memdev_state *mds,
-> > -			   struct list_head *pending)
-> > +			   struct list_head *pending, bool existing)
-> >  {
-> [ ... ]
-> > @@ -1727,11 +1748,13 @@ static int cxl_add_pending(struct cxl_memdev_state *mds,
-> >  		shareable = cxl_group_is_shareable(mds, &group);
-> >  
-> >  		if (cxl_validate_group(mds, &tag, &group, shareable)) {
-> > +			if (existing)
-> > +				cxl_release_recovered(mds, &tag, &group);
-> >  			drop_extent_group(&group);
-> >  			continue;
-> >  		}
-> >  
-> > -		cnt = cxl_realize_group(mds, &tag, &group, shareable);
-> > +		cnt = cxl_realize_group(mds, &tag, &group, shareable, existing);
 > 
-> [Severity: High]
-> Could calling cxl_release_recovered() on all validation and realization
-> failures release DPA capacity that is already online on the host?
+>> @@ -3629,8 +3629,16 @@ static void update_event_printk(struct trace_event_call *call,
+>>   			continue;
+>>   		}
+>>   		if (isalpha(*ptr) || *ptr == '_') {
+>> -			if (strncmp(map->eval_string, ptr, len) == 0 &&
+>> -			    !isalnum(ptr[len]) && ptr[len] != '_') {
+>> +			for (i = 0; i < nr; i++) {
+>> +				struct trace_eval_map *map = maps[i];
+>> +				int len;
+>> +
+>> +				if (*map->eval_string != *ptr)
+>> +					continue;
+>> +				len = strlen(map->eval_string);
+>> +				if (strncmp(map->eval_string, ptr, len) ||
+>> +				    isalnum(ptr[len]) || ptr[len] == '_')
+>> +					continue;
+>>   				ptr = eval_replace(ptr, map, len);
+>>   				/* enum/sizeof string smaller than value */
+>>   				if (WARN_ON_ONCE(!ptr))
 > 
-> During recovery (existing == true), cxl_add_pending() processes groups
-> sequentially and onlines valid groups into cxlr_dax->dc_extents. If the
-> device's extent list contains a subsequent group whose tag is already
-> committed (cxl_tag_already_committed() returning true in
-> cxl_validate_group()) or whose extent DPA range duplicates or overlaps an
-> already-onlined dc_extent:
+> [Severity: Low]
+> Does the return after WARN_ON_ONCE(!ptr) now abort substitution for all
+> other batched maps in call->print_fmt?
 > 
-> drivers/cxl/core/extent.c:cxl_add_extent() {
-> 	...
-> 	switch (cxlr_dax_classify_extent(cxlr_dax, cxled, &ext_range)) {
-> 	case CXL_EXT_DUPLICATE:
-> 		...
-> 		return -EEXIST;
-> 	case CXL_EXT_OVERLAP:
-> 		return -ENXIO;
-> 	case CXL_EXT_NEW:
-> 		break;
-> 	}
-> }
+> Previously, update_event_printk() ran once per map, so returning when
+> eval_replace() failed only abandoned that map.  Now it receives a whole
+> same-system run at once, so returning leaves later valid maps in the
+> batch unreplaced in call->print_fmt for userspace tools like perf.
 > 
-> both error paths invoke cxl_release_recovered(), which sends
-> CXL_MBOX_OP_RELEASE_DC for every extent in the failing group. Wouldn't that
-> release physical capacity on the device that backs an active, already-onlined
-> dc_extent on the host?
->
-Fixed in v2: a recovered extent whose tag is online on another region or
-its range overlaps/duplicates an online range is dropped with dev_err
-instead of being released. Release DC in cxl_release_recovered() is only
-called for malformed extents that don't overlap with any currently
-onlined range.
+> Since eval_replace() returns NULL before modifying ptr, saving its
+> result in a temporary pointer and falling through to skip_more on NULL
+> would skip only the failing token while continuing the scan for the
+> rest of the batch.
+> 
 
-> > @@ -2439,6 +2471,180 @@ int cxl_dev_dc_identify(struct cxl_mailbox *mbox,
-> >  }
-> >  EXPORT_SYMBOL_NS_GPL(cxl_dev_dc_identify, "CXL");
-> >  
-> > +/*
-> > + * Stage the device's extents inside @dpa_range on @existing.  Returns
-> > + * -EAGAIN if the list changes while it is being read.
-> > + */
-> > +static int cxl_read_extent_list(struct cxl_memdev_state *mds,
-> > +				const struct range *dpa_range,
-> > +				struct list_head *existing)
-> > +{
-> [ ... ]
-> > +		for (int i = 0; i < nr_returned ; i++) {
-> > +			struct cxl_extent *extent = &extents->extent[i];
-> > +			struct range ext_range;
-> > +
-> > +			ext_range.start = le64_to_cpu(extent->start_dpa);
-> > +			ext_range.end = ext_range.start +
-> > +					le64_to_cpu(extent->length) - 1;
-> > +			dev_dbg(dev, "Processing extent %d/%d %pra (%pUb) seq %u\n",
-> > +				current_index + i, total_expected, &ext_range,
-> > +				extent->uuid,
-> > +				le16_to_cpu(extent->shared_extn_seq));
-> > +			/* Another region's, or an unmapped partition's: not ours */
-> > +			if (!range_contains(dpa_range, &ext_range))
-> > +				continue;
-> > +			rc = stage_pending_extent(existing, extent);
-> 
-> [Severity: Medium]
-> What happens in cxl_read_extent_list() if the device returns a malformed
-> extent where extent->length is 0 or start_dpa + length - 1 wraps around u64
-> such that ext_range.end < ext_range.start?
-> 
-> Because range_contains(r1, r2) only checks r1->start <= r2->start &&
-> r1->end >= r2->end, cxl_extent_dc_partition() explicitly guards against
-> ext_range->end < ext_range->start before calling range_contains(). Without a
-> similar check here, an extent with ext_range.start >= dpa_range->start (even
-> in a higher DPA partition) and a wrapped ext_range.end <= dpa_range->end
-> passes range_contains(dpa_range, &ext_range) and is staged onto existing.
-> 
-> If that malformed extent carries a UUID matching a valid tag group on this
-> region, extract_tag_group() will merge it into that group in
-> cxl_add_pending(), causing cxl_validate_group() to fail and
-> cxl_release_recovered() to release the entire valid group via
-> CXL_MBOX_OP_RELEASE_DC. Should cxl_read_extent_list() check
-> ext_range.end < ext_range.start before calling range_contains()?
-> 
-Handled by cxl_validate_extent() when the recovered extent is built. 0
-or wrapped length is refused with -EINVAL and its tag group is released
-as a whole.
-
-> [Severity: High]
-> Also in cxl_read_extent_list(), can filtering individual extents by
-> dpa_range before assembling tag groups split a multi-extent tag group that
-> spans or straddles the endpoint decoder's DPA boundary?
-> 
-> When cxl_read_extent_list() skips individual extents with
-> !range_contains(dpa_range, &ext_range), only the in-range subset of extents
-> is staged onto existing. When __cxl_process_extent_list() subsequently calls
-> cxl_add_pending(mds, &existing, true), extract_tag_group() forms each group
-> from only that pre-filtered subset:
-> 
-> 1. For a non-shareable group (or a shareable group whose in-range extents
->    happen to carry shared_extn_seq 0..k-1), cxl_validate_group() and
->    cxl_realize_group() will succeed and online a truncated tag group,
->    committing the tag UUID host-wide so the remaining extents cannot be added
->    elsewhere.
-> 2. For a shareable group whose in-range subset is missing earlier sequence
->    numbers, cxl_check_group_seq() fails and cxl_release_recovered() sends
->    CXL_MBOX_OP_RELEASE_DC for only the in-range subset, violating CXL r4.0
->    Section 8.2.10.9.9.4 which requires shared tag groups to be released as a
->    whole.
-> 
-> Should all extents be staged first (or grouped by tag first) so that a tag
-> group only partially contained in dpa_range is detected as a whole?
-> 
-In v2 a tag group is recovered whole; a partial-overlap extent fails
-validation and the whole group is released back.
-
-> > diff --git a/drivers/cxl/core/region_dax.c b/drivers/cxl/core/region_dax.c
-> > index 790176a8aaddc..816386301b80e 100644
-> > --- a/drivers/cxl/core/region_dax.c
-> > +++ b/drivers/cxl/core/region_dax.c
-> [ ... ]
-> > @@ -79,6 +81,15 @@ static struct cxl_dax_region *cxl_dax_region_alloc(struct cxl_region *cxlr)
-> >  	cxlr_dax->hpa_range.start = p->res->start;
-> >  	cxlr_dax->hpa_range.end = p->res->end;
-> >  
-> > +	/*
-> > +	 * DC regions are not interleaved; the probe-time scan uses this decoder
-> > +	 * and may outlive its attachment to the region, so hold a reference.
-> > +	 */
-> > +	if (cxlr->mode == CXL_PARTMODE_DYNAMIC_RAM)
-> > +		cxlr_dax->cxled = p->targets[0];
-> > +	if (cxlr_dax->cxled)
-> > +		get_device(&cxlr_dax->cxled->cxld.dev);
-> > +
-> >  	dev = &cxlr_dax->dev;
-> >  	cxlr_dax->cxlr = cxlr;
-> >  	cxlr->cxlr_dax = cxlr_dax;
-> > @@ -153,6 +164,42 @@ DEFINE_FREE(unpublish_cxl_dax_region, struct cxl_dax_region *,
-> >  		put_device(&_T->dev);
-> >  	})
-> >  
-> > +/*
-> > + * Runs from cxl_dax_region_probe().  The region's parameters may not be
-> > + * read here: a concurrent detach clears p->targets[] under cxl_rwsem.region
-> > + * before it waits for this probe.  Use the decoder recorded at allocation
-> > + * instead; cxlr_dax holds a reference on it.
-> > + */
-> > +int cxl_region_add_existing_extents(struct cxl_dax_region *cxlr_dax)
-> > +{
-> > +	struct cxl_endpoint_decoder *cxled = cxlr_dax->cxled;
-> > +	int rc;
-> > +
-> > +	rc = cxl_process_extent_list(cxled);
-> 
-> [Severity: High]
-> Can a concurrent region detach or reset while cxl_dax_region_probe() runs
-> cause cxl_region_add_existing_extents() to race with decoder reuse, memdev
-> teardown, or cache invalidation?
-> 
-> In cxl_decoder_detach(), __cxl_decoder_detach() runs under cxl_rwsem.region
-> write lock, disables the decoder, and clears cxled->cxld.region = NULL and
-> p->targets[0] = NULL before dropping cxl_rwsem.region and calling
-> device_release_driver(&detach->dev) -> cxlr_dax_unregister(), which waits on
-> device_lock(&cxlr_dax->dev) for cxl_dax_region_probe() to finish. Because
-> cxl_region_add_existing_extents() passes only cxled to
-> cxl_process_extent_list() and runs without cxl_rwsem.region held across the
-> scan, it looks like several races can occur once __cxl_decoder_detach()
-> drops cxl_rwsem.region:
-> 
-> 1. If cxled is reattached to a new region (cxlr2 / cxlr_dax2) while the old
->    cxlr_dax1 probe is in cxl_read_extent_list(), cxl_add_pending() ->
->    cxl_realize_group() -> cxl_add_extent() -> cxl_validate_extent() resolves
->    start_dpa via cxl_dpa_to_region(cxlmd, start_dpa, &cxled) to cxlr_dax2
->    without checking that cxlr->cxlr_dax == cxlr_dax1. Because existing is
->    true, cxl_validate_extent() bypasses the extents_scanned gate and
->    online_tag_group() attaches devres actions to cxlr_dax2->dev before
->    cxlr_dax2 has probed, causing really_probe() on cxlr_dax2 to fail with
->    -EBUSY ("Resources present before probing") and leak the tag groups.
-> 2. Similarly, cxled->dpa_res can be freed and reallocated to a different DPA
->    range via cxl_dpa_free() / cxl_dpa_alloc() before
->    __cxl_process_extent_list() (or one of its -EAGAIN retries) reads
->    cxled->dpa_res under cxl_rwsem.dpa, causing it to scan and release
->    extents in the new DPA range via cxl_release_recovered().
-> 3. Once detach_target() clears cxled->cxld.region = NULL, a concurrent
->    memdev/PCI unbind running cxld_unregister() -> cxl_decoder_detach() sees
->    cxled->cxld.region == NULL and returns NULL without waiting for
->    cxlr_dax1's probe. Holding get_device(&cxled->cxld.dev) only pins the
->    decoder device, not cxlmd->cxlds, which cxl_memdev_shutdown() sets to
->    NULL before cxl_pci devres frees mds while cxl_process_extent_list() is
->    dereferencing cxled_to_mds(cxled).
-> 4. During commit_store() reset (or cxl_decoder_detach()),
->    cxlr_dax_unpublish() clears cxlr->cxlr_dax = NULL before waiting for
->    cxl_dax_region_probe() (and in commit_store(), before
->    cxl_region_decode_reset() invalidates CPU caches). When the in-flight
->    scan sees !cxlr->cxlr_dax, cxl_validate_extent() returns -ENXIO and
->    cxl_realize_group() calls cxl_release_recovered(), sending
->    CXL_MBOX_OP_RELEASE_DC while CPU caches may still hold dirty lines or
->    before the region teardown has finished.
-> 
-> Should cxl_region_add_existing_extents() pass cxlr_dax into the scan, verify
-> under cxl_rwsem.region and cxl_rwsem.dpa that cxled->cxld.region ==
-> cxlr_dax->cxlr and cxlr->cxlr_dax == cxlr_dax, and avoid calling
-> cxl_release_recovered() when aborting due to a concurrent detach/unpublish?
-> 
-In v2 the region and DPA read locks are held from the list read
-through online; the decoder is from the cxl_dax_region's new reference;
--ENXIO if it left the region.
-
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261104230445.66625-1-anisa.su@samsung.com?part=12
+Agreed this is a valid concern, addressed in v2.
+-- 
+Florian
