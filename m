@@ -1,73 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352867;
-	b=CenHMZzk2thQpJRvbkPB6RVmOElhrQ6TvCpb7KLoO8VOxLjwSTEC8ap1fA31qxvRPwR/
-	 GKcJ+aFiw7WwibQLZ2HR0ctSoyB/YZA8PWf/6mnap4p1mPt9JPpJH52xB9V3N5M8KVXyp
-	 QVIVHZNT7jgJgVoKG+1amhjMw6z/S3JRowEVH2ZR+8258TlNaiH49aMomkrof6X070hJt
-	 S66V2zhpn1fEKwKNIynRUnmRh2L1o9CFma39yyUM6aXcxrOKC6dMWfQ9XtS1SsbKolvKv
-	 tFDKAkscHC3vOmFOpv74MYe7yBYU16xA7xlcm2uRpFrp4M2PEY1ZnvUglUyy7ryyiVg==
+	t=1797352999;
+	b=NicafcoNeEDljSGcnJJoaj9+dZQi6IXO7TspoiJpwEFeF1czoDhFM4NOTGyoChvqgype
+	 PRTN4NdsTOuCqwkcxv77HYaCt1+TO9D7MUwlYj9BsnK/GtAsG/8r4Jeog3SLugDtfupLL
+	 Gr/GUkYfVdTWoeRYzNIaZbVWLpp1hMZml6yk1Tn6cpk2hHBYmQo8HWsCjCGKZ4UjbyZZQ
+	 iMFkm8EvoE1s5GgWmSjtw5hCgF9Dr5g1n130cOEHEr47FgDqMx/XPcpncyPi50WPkssj9
+	 XCV1Vb9bZ8yDLs7EvMW7gfmNBKGJsnubT+aj8f7Y7gUc9UwYVNcUsGjIFXZJ2nxOxCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352867;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=wmWFUWhruXF/Bhq2pre41CK0wf8OLRdiCIjgUxdLM3E=;
-	b=Mz/VVQ+6fWwHOfNoVTbptKfrSJ8kuwCJhN3Q4pdaCxzZjmrOx/uKX6avaGDSTI/B9q+F
-	 4Ftw87ap8bZa0cWPQ9v4SQ9DV26LLxeImFjUyAgATBMvNOE597i9ie2xbQYLt6CqyyFfC
-	 GQVGRRJ6rLZnk62ClzS02hf+v7SQrTowcfk19IBiZKaILM4Od3U+Ex/FTOoFctWsyUNMw
-	 1jY846k+TA49xEHFi3Qe4nhLQy5GtsGR759XW25mTm9oa8e21AIbs7G53YldbeYLN3/Wx
-	 G1dKc2GMYZPY2I58e2fNEnwHFsHx/MLlWfh1cKHj8AI/IBOlqrKYkOK0vCQ72dEqPow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352999;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1IUNxR1mxt4GD7pPE/rGN4XZhkJkzNLYE1oCGQCsPOU=;
+	b=G0MUP7Fl4/orkR0CMkcV4C3GdYoKq7rE3C9cSUSPGd/mGABHY/w5SrBYihhXzO7WYzHA
+	 Dr2C5jhqfY7qcOsuwI1XTT8i9+YBQu3uTBLi3fHDVRzkdKNwej5Ui5NF2vq1JPXy0tqgf
+	 Iqfz7nkWLfIEk1Cqi7kaZuIr70BnedjgsV3d6d+V5HS1VX9LlCp1U8vsac9Rbi+YlNaGJ
+	 jyTyLn//PI5bEiqT+rVlfiGpTxAWnHcEmVXtzjTIkVrRm/hW7K6EbAZKWPNyhFvKoD83s
+	 3nSaH+B9Djj+MmMSMOREYCXiCMtsm9hxDtPIusCuCAg33zy46GETLucqarabGGtB8rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="GCL51sX/";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=N8BpM2KH;
+	arc=none smtp.remote-ip=91.218.175.112
+Received: from mta0.migadu.com (out-112.mta0.migadu.com [91.218.175.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E029E606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 16:41:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E029E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E51606A322
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 16:43:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96E51606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GCL51sX/
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 6A04CC07284;
-	Tue, 15 Dec 2026 16:41:21 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A3DC960080;
-	Tue, 15 Dec 2026 16:41:04 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CE334103C1470;
-	Tue, 15 Dec 2026 17:40:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797352860; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=wmWFUWhruXF/Bhq2pre41CK0wf8OLRdiCIjgUxdLM3E=;
-	b=GCL51sX/UW31vgZcSbKEqWLJpU7dcPalvurEva/B4d53aOvekxzwO/IjFn/e3o7OYQpfzL
-	0g+qC28AY0elueV14maoa7tGRUJ41y5IbpLPHnXjnzLWwUnxGeevWvApn3ZN1rHGzSWNwh
-	nLWn3SWl2r6jtVlZxNEiwXb5Z0OWZpZIRVyVu9q+kKLJxGzyaa8InaMKjNmt2g0YRbtRQK
-	skfU53Sfbl6jdfH+9pbPcvfaOn8UlgERNW4n05bNd+3al24l/Dv9LKIHKqJlFTP4kPXp4V
-	MMQLKWWzbLLuQtndfMbXBb85ft1kjFzs/k+9CuHXe4g2Z2UrJAPi36Rfil6alA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: sashiko-bot@kernel.org
-Cc: "Lee Jones" <lee@kernel.org>,  "Richard Weinberger" <richard@nod.at>,
-  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Jacky Huang"
- <ychuang3@nuvoton.com>,  "Shan-Chun Hung" <schung@nuvoton.com>,  "Hui-Ping
- Chen" <hpchen0nvt@gmail.com>,  linux-mtd@lists.infradead.org,
-  sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v2 10/10] mtd: rawnand: nuvoton: Grow controller subpage
- buffer for larger chips
-In-Reply-To: <sashiko-outbox-261033@kernel.org> (sashiko-bot@kernel.org's
-	message of "Thu, 10 Dec 2026 12:27:48 +0000")
-References: <20261210120417.2190495-1-lee@kernel.org>
-	<20261210120417.2190495-11-lee@kernel.org>
-	<sashiko-outbox-261033@kernel.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Tue, 15 Dec 2026 17:40:55 +0100
-Message-ID: <87pkv2fqeg.fsf@bootlin.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=N8BpM2KH
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=zyXMMvpNw8N9jcfXUyKhRluTY61tkDWmWX+qsg/7IwU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797352996; v=1; x=1797957796;
+ b=N8BpM2KHGTFAzIa8Xj24uLWVHKoGrLlHacEKJiOZm2BqAs6iR1QyRsVjHrC0n05W0tfffKm4
+ EVtSw9Jd3CGslm8+a1de0Q0LzTvBu4ugl/kT9U6NG7CDxilMb9jgSW80T35ov4Gp2r+XmaTgESh
+ kPEIzfOgHzVTNwU31uD4LHjM=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id fc7784fe9687c164;
+	Tue, 15 Dec 2026 16:43:16 +0000
+X-Mizu-Trace-ID: fc7784fe9687c164
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 15 Dec 2026 08:43:13 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: sashiko-reviews@lists.linux.dev
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, 
+	kernel-team@meta.com
+Subject: Re: [PATCH] mm, swap: don't retry swap table allocation from reclaim
+ context
+Message-ID: <ayFtdREbk3S8tmlJ@linux.dev>
+References: <20261214141729.2689622-1-joshua.hahnjy@gmail.com>
+ <sashiko-outbox-270785@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,95 +68,99 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-270785@kernel.org>
 
-On 10/12/2026 at 12:27:48 GMT, sashiko-bot@kernel.org wrote:
-
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mtd: rawnand: nuvoton: GFP_KERNEL under controller lock
->   inverts fs_reclaim
+On Tue, Dec 15, 2026 at 02:17:39PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] mm: swap_cluster_populate() drops kswapd wakeups under
+>   PF_MEMALLOC
+> - [Low] mm: swap: missing Fixes trailer for swap_cluster_populate() bug
+>   fix
 > --
->
-> commit ffe48388e93b5a611502ca00e434741b73ba0e12
-> Author: Lee Jones <lee@kernel.org>
->
-> mtd: rawnand: nuvoton: Grow controller subpage buffer for larger chips
->
-> This commit replaces the unconditional per-chip devm_kzalloc() of
-> nand->buffer in ma35_nand_hwecc_init() with a size-tracked
-> devm_krealloc() under nand->controller.lock so the shared buffer only
-> grows when a larger-page chip is attached.
->
->> diff --git a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c b/dri=
-vers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
->> index 1a36b227ddeb2..b11833638e9d1 100644
->> --- a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
->> +++ b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
->
+> 
+> commit 0b9629062542401e122a1ce0703d3cc1eddb60e1
+> Author: Joshua Hahn <joshua.hahnjy@gmail.com>
+> 
+> > mm, swap: don't retry swap table allocation from reclaim context
+> >
+> > When swap_cluster_populate() can't allocate a swap table atomically, it
+> > drops the cluster locks and retries with GFP_KERNEL. Every caller of
+> > shrink_folio_list() runs with PF_MEMALLOC set, though. In that context,
+> > apart from waking kswapd, the retry can't do better than the atomic
+> > attempt:
+> > - Both attempts pass __GFP_HIGH | __GFP_NOMEMALLOC, so they get the same
+> >   min / 2 watermark and no access to the PF_MEMALLOC reserves.
+> > - __alloc_pages_slowpath() gives up before direct reclaim and compaction
+> >   when PF_MEMALLOC is set, to avoid reclaim recursion.
+> >
+> > In theory, another task (e.g. kswapd) can free pages in the meantime,
+> > which would let the second attempt succeed. But in a VM with
+> > vm.defrag_mode=1, none of the ~160k fallback attempts under PF_MEMALLOC
+> > succeeded.
+> >
+> > Skip the retry under PF_MEMALLOC and put the cluster back on the free
+> > list, as the existing failure path does. Callers outside of reclaim are
+> > left unchanged and keep the fallback.
+> >
+> > Previously, the futile second attempt was made without __GFP_NOWARN,
+> > and at Meta this led to O(100k) warnings per day across the fleet.
+> >
+> > Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+> 
+> [Severity: Low]
+> This fixes spurious page allocation failure warnings introduced when
+> dynamic swap table allocation was added.  Should this include:
+> 
+>   Fixes: 07adc4cf1ecd ("mm, swap: implement dynamic allocation of swap table")
+> 
+> > diff --git a/mm/swapfile.c b/mm/swapfile.c
+> > index bad1e45878cc6..759bb5746aa11 100644
+> > --- a/mm/swapfile.c
+> > +++ b/mm/swapfile.c
+> 
 > [ ... ]
->
->> @@ -238,9 +239,19 @@ static int ma35_nand_hwecc_init(struct nand_chip *c=
-hip, struct ma35_nand_info *n
->>  	struct device *dev =3D mtd->dev.parent;
->>  	u32 reg;
->>=20=20
->> -	nand->buffer =3D devm_kzalloc(dev, mtd->writesize, GFP_KERNEL);
->> -	if (!nand->buffer)
->> -		return -ENOMEM;
->> +	mutex_lock(&nand->controller.lock);
->> +	if (mtd->writesize > nand->buffer_size) {
->> +		u8 *buf;
->> +
->> +		buf =3D devm_krealloc(dev, nand->buffer, mtd->writesize, GFP_KERNEL);
->> +		if (!buf) {
->> +			mutex_unlock(&nand->controller.lock);
->> +			return -ENOMEM;
->> +		}
->> +		nand->buffer =3D buf;
->> +		nand->buffer_size =3D mtd->writesize;
->> +	}
->> +	mutex_unlock(&nand->controller.lock);
->
+> 
+> > @@ -591,6 +591,16 @@ swap_cluster_populate(struct swap_info_struct *si,
+> >  					      __GFP_NOWARN, true))
+> >  		return ci;
+> >  
+> > +	/*
+> > +	 * Under PF_MEMALLOC, the fallback can't reclaim and has the same
+> > +	 * watermark as the atomic attempt, so it is unlikely to do better.
+> > +	 */
+> > +	if (current->flags & PF_MEMALLOC) {
+> > +		move_cluster(si, ci, &si->free_clusters, CLUSTER_FLAG_FREE);
+> > +		spin_unlock(&ci->lock);
+> > +		return NULL;
+> > +	}
+> 
 > [Severity: Medium]
-> Can calling devm_krealloc() with GFP_KERNEL while holding
-> nand->controller.lock invert locking order with fs_reclaim?
->
-> When swap is enabled on an mtdswap device backed by this controller,
-> reclaim synchronously writes out pages through mtd_queue_rq(), which
-> takes chip->controller->lock in nand_get_device():
->
-> CPU0                                CPU1
-> ----                                ----
-> lock(&nand->controller.lock)
->                                     lock(fs_reclaim)
-> lock(fs_reclaim)
->                                     lock(&nand->controller.lock)
->
->  *** DEADLOCK ***
->
-> CPU0: ma35_nand_hwecc_init() -> devm_krealloc(..., GFP_KERNEL)
-> CPU1: pageout() -> swap_writeout() -> ... -> mtd_queue_rq() ->
->       mtdswap_write_block() -> mtd_write() -> nand_get_device()
->
-> This triggers a lockdep circular dependency warning, and can deadlock if
-> reclaim writes to an already-registered sibling chip while another chip
-> is being probed under memory pressure.
->
-> Using GFP_NOIO for devm_krealloc() avoids entering reclaim I/O under
-> nand->controller.lock.
+> Does skipping the GFP_KERNEL retry under PF_MEMALLOC drop kswapd wakeups
+> during reclaim?
+> 
+> The atomic swap_cluster_alloc_table() call omits __GFP_KSWAPD_RECLAIM, so
+> previously the GFP_KERNEL fallback was what called wake_all_kswapds() in
+> __alloc_pages_slowpath() before bailing out on PF_MEMALLOC.
+> 
+> Reclaim paths such as try_to_free_mem_cgroup_pages() enter
+> shrink_folio_list() with PF_MEMALLOC set without waking kswapd themselves.
+> Under vm.defrag_mode=1, when free movable base pages stay above WMARK_HIGH
+> but whole free pageblocks are exhausted, kswapd and kcompactd stay asleep.
+> 
+> Repeated swap_cluster_populate() failures in folio_alloc_swap() then force
+> THP splits (-E2BIG) or fail order-0 swapout (-ENOMEM), which can cause
+> premature cgroup OOM kills despite free swap space.
+> 
+> Passing __GFP_KSWAPD_RECLAIM (for example GFP_ATOMIC | __GFP_NOMEMALLOC |
+> __GFP_NOWARN) in the atomic attempt would preserve kswapd wakeups under
+> the held cluster locks.
 
-This deadlock can only happen during probe, after first chip has
-registered and before second chip is registered (tight window) in cases
-where that second chip would be bigger, with an mtdswap configuration
-already set in this short time frame, under heavy memory pressure.
+I think this is valid i.e. skipping wakeup of kswapd, particularly on
+vm.defrag_mode=1 hosts. Also its suggestion to change the first allocation to
+use GFP_ATOMIC seems like the right thing to do. Though page and slab allocator
+has moved away from "lack of kswapd-wakup gfp flag means no spinning" model but
+I don't see any reason for the first allocation to skip kswapd wakeup.
 
-Said otherwise: not practically reachable.
-
-One may want to clear that lockdep warning though, but I'll take the
-patch nevertheless.
-
-Thanks,
-Miqu=C3=A8l
