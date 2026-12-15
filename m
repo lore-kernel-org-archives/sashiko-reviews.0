@@ -1,86 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797356640;
-	b=32YQ96KLXL6XygaVIpM3j6Iv5QgCEKQhnj9S1NhMpjXREcXdAIoDZglIl1uUqlkVzPRS
-	 dX1fxzpqYUT7aNABjs86mYb2T4SZlnN1BlBDZxjg6FFsKr2YSrkAPcuGicxxCy7QjsSXm
-	 DAseJA9qj5cAqf2xJxT0HXNlOA3MwPSivFBEloM+XkcORFqdwlXYOyu+AXmH9r9BAEWRZ
-	 wm3DuhFzLJQkC8mCrewfVNF+k6i35e43jI0ULxvKI6I6TMTYtSRQkHb/Ei23plUgbFgDx
-	 tw8/w4CdsWXDkN9Fpo7f8Y0Ga9eFklUEXvfhmbXRRY+f621Ni4w6bb0F0EhzROwcajg==
+	b=cCmprdcppZGh2zpTg6ofAx2zYvquBUZCOz1UtyNTtSx7f6NXA7cxZ+KmPVwgRhTPISD9
+	 C2w1mbULrD62ATwKZcejqT0uW476eDxnUToXiaVpU572F4+DTXdthNu6eI6R5uHOTfxPO
+	 pqCte7c40kT4p4AlRYpcWZdNU4q5/eHTbuGKZ9ihmhadzw4qeEkEUefoB4BUWXpOy/EP9
+	 D1uwTgBBQz8K6LSfUDqRc5tljSvf5HcI5XZCOP+D3xEGGxJhw7V9REDgdFMsCsWJUcVms
+	 +0pwWDvTH1Bj5HPpjRXM0LM+HWwRk1Tvy7cob3ANYOzNtxqcHE+AS/iiIBFyJkBl01w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797356640;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=OYXiCRutA0+v27e2++8coK5TS1M561gT0bbJJ1ntQHE=;
-	b=sZpPvQCPuuCgY9h6f8q1+3UiS2vNX5anHRDmCTMSFgjS+10p6qFvctJZDPW7+EUhb3JI
-	 1rBPRRjIxVh0HbxjKLs7hbxVhlgAQx3vASow+KOkLhzg2udBOC0XKPxBaAI3wzx6tHrYC
-	 tjFwtezh+t9DWFbuqCpYkE/d/R2LHwodpbaBNif7p+L35Osk3MjHzKAs6ysmdHy2OQKjs
-	 QYWtb2jpbOcu0hiny7kocvPX1p3lxOOT2QXjKaOmMMbActO0X5hsURaOiK0V7ayF7G3Qk
-	 LZppXjn17TYbAjam4TFYyG6kalhq9wfVtJ33kC9h2izziyJ0TSwCw2aXOm0HQV7SKWw==
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=H8sOieW4HbHyYOXFbHOaqv8J6qai5l5n3SE0MGdjuko=;
+	b=jy9oh3Q8BWa2KryqCt24lAp15bglPKekPkiYlSVrhEbSwOmzZYXEt8f5ZihX71kQpia2
+	 wmhEXuOZejpHffaI0lFWnML0aWAezsagc/bX9fUSaaDTSfblebDtqnyoo2xlbsnVWh+VC
+	 U/CQsjiB4ImGfi093hycX7giqu5YdquKTXFugpXEFb0VIlX00HiAO5FRez3MusrXjk2nw
+	 X7kDrRdnJFtIEqFU8lduXB/ccnPUeLDBtpMhEs2vQ1xO/N65QdUTOZC9aIcopzDn9JtLU
+	 maEZjZfArkOhRE2lR/K0F4zUlq4G9XwbYH0fr0WsoYE0aP8d8l9eI6tZF59M6ZSnWHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MJKHjypf;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ut3gzfTF;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E57C606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4115606A687
 	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 17:43:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E57C606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4115606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MJKHjypf
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so9769555e9.2
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 09:43:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797356638; x=1797961438; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OYXiCRutA0+v27e2++8coK5TS1M561gT0bbJJ1ntQHE=;
-        b=MJKHjypfTQ0nbiGs0PMp5NCrEOEIOeQb551/Hj8lE4o0rwlp0MH03uyDx5Lu1zQb4y
-         0TS0dbZ2PZksdHANEvOGeF9gn11u1xtSPheSdjc8AN/AeoN35395YgOH8hVkwxKt4ORz
-         Cg9lTl3XIq6ickA8FtSd5tFcULm99UlfPY5s7v+JvsBRq8oD59zuSzaKTFyjB2n5Ce71
-         zwNdSQx8NR2hsD4koX5xfFwXtdDGQu6leSYIoUaJQ29nnvuab3fr5rmgkQ2EKSffDYyW
-         dJA5woBPyYcUolzmzzgaIwmnPSnDbp2dYDhKuiz+mPtyhor0v9v23P25xgmLizMf2B/I
-         GqMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797356638; x=1797961438;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OYXiCRutA0+v27e2++8coK5TS1M561gT0bbJJ1ntQHE=;
-        b=qUJ5GX+13T6ifylt6icBOImdp3fzXqa9W8F/LNAfjzlu5fpdExikuekrw219hpZKdb
-         n7Xd0GfFuSgnAdDddnOETA/hWXBgCe2m0HREnx7jL2u1ja84f37Va8ry+cuTWREcAniI
-         IPYdRgfSI6+SVzPqIrAWWf6ToeJgDYgvZQect5i423Xncx6GFEH33u/8XMo9ryXkgmPI
-         p8wBvg0VZ4O8ugGewhEmDeu72OYnooMBcNkcQMQk6b9HZL8uxhxvxi9WS0kpO911LSi2
-         YMhO9zFPrS1Eu50bTOVQRV/F9+nO8uZwZIvGX2YY3apySIFwe1lBdrLvB4lc0c7GD2U9
-         0QVw==
-X-Gm-Message-State: AB4q+uF03OSSGE5d6nS+SlMqHFrHJJbByULH6FOAv/45zNpe1mvv7b6M
-	oESX8ApM0nA9hp342rtobtpvyTsNiGIQ6W30uGWcSyPmGg+dEcYFgYoLaeCqL52qu3U=
-X-Gm-Gg: AZFdTZfMV+3IwaYRgb5ntDr8kSbU70pIxIdtp6b/SQtuLIQsK5hGQyizY6irGzckTeo
-	0MoiB3eADtRBFPU8TPH+GbuTLa1UY5kV1kksCp2iKihN0OnMloRxqfLHiEhbArjkHtlGadm9WJD
-	Cu9f29b6If5kLxPaO4tYjlgLl5NvMiHktbO4oprE3Rf3Q+HBMwuNG6eMTJsXqkB0Z+UMbrovvlO
-	/tmxXniSUqHwypqLTxW32XeKXm8/hDTn+Cy/VpccR/BxFSO198pFKOs6d26k76obNc2w6SxqZIW
-	jcaJwRzOEpNdNjNx3WnHvQIAVZozuy+PBlotQv+EcTVpICz9e8V3W58REJJ74BzNLVN99EqFgiJ
-	fPAeND/c/06xJ8QC4K299/2xB3heZXAM1cdUsi/0uzU7RHiUz85BHrxcwmeIQKIjuWwGCMBsMta
-	mtYzmGU3humpFqNMCCXa+DKPUFEBp19N9JpHGakCOUVWYQuIc7M7DJctMX/3b+oyrYfXcFIzrs5
-	I4U1KNMDqbfL/hb+8JwofOS7tDeUuSx61FyNZUbUKrS6lwRmj7zJ75rmKivnw/0bKICkkJv51Ia
-	OF5TvMaxFRWh+mibTGju+oRBY+ogDoCJ3GWVxhcR1S2yiUlGKrcdIffj6jnhYPnA7dXT1SWvqyP
-	pXR/l4z7Qv8Qt
-X-Received: by 2002:a05:600c:b8d:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bc368171bdmr211904275e9.1.1797356637567;
-        Tue, 15 Dec 2026 09:43:57 -0800 (PST)
-Received: from [192.168.1.107] (122.37.152.10.bcube.co.uk. [152.37.122.10])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9286ea0fsm2263295e9.1.2026.12.15.09.43.55
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 09:43:56 -0800 (PST)
-Message-ID: <c7d021f7-e450-4fcf-b313-8c639cb17639@gmail.com>
-Date: Tue, 15 Dec 2026 17:43:54 +0000
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ut3gzfTF
+Received: from eig-obgw-6004b.ext.cloudfilter.net ([10.0.30.210])
+	by cmsmtp with ESMTPS
+	id dT4WxrXUe4vCDdWZCxBGbb; Tue, 15 Dec 2026 17:43:58 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dWZBx4UNAYsqSdWZCxVeXl; Tue, 15 Dec 2026 17:43:58 +0000
+X-Authority-Analysis: v=2.4 cv=PIAP+eqC c=1 sm=1 tr=0 ts=6b217c5e
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=xNf9USuDAAAA:8
+ a=nGYPxU5S1NsEpa-GCqcA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=H8sOieW4HbHyYOXFbHOaqv8J6qai5l5n3SE0MGdjuko=; b=ut3gzfTF3FSwFY4kNuxysEgx59
+	1UXHgqNGFrs1qnvMOxF+2L1LTkD2nylA/K/tU/KO8zTXATSgqNTlPx6F7gemMMtBSCg2GmX5lfxdY
+	02FyMROK0ApJ0o4RSsv6RwEIyn/Ktp98Uhv69ETbU5NxPnYwLVwisO0enY0qfGlr2aCzjq9o/m58+
+	pt4/jxKDOL8VReYP/mwaJ5MNHC54R7/BE2A8C2RzPw/kY9WJ1KSn6F405mzvHEgqahmDWCM0BSz5N
+	Qexf+62YWVxkWb3xFA4ikyQLUDxHQk9pBhM+59YOW4ivCAf8yZXzj4qoWpP/dj6dMx8tXSLbZppH+
+	INIRVryA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34662 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdWZA-00000001Rtb-0QVp;
+	Tue, 15 Dec 2026 23:13:56 +0530
+Date: Tue, 15 Dec 2026 09:43:54 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Emfox Zhou <emfox@debian.org>
+Cc: Maximilian Luz <luzmaximilian@gmail.com>,
+	Ivor Wanders <ivor@iwanders.net>, linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org, platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v4] hwmon: (surface_fan) Expose fan1_min when
+ minimum-speed command is supported
+Message-ID: <50d2d7e7-a752-4940-87e3-b762b69aeae0@roeck-us.net>
+References: <20261214050526.924043-1-emfox@debian.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -90,134 +84,51 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 3/4] libbpf: Check enum bpf_features when a
- feature probe fails with -EPERM
-To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
-References: <20261215-token_narrow-v1-0-be792d64622b@meta.com>
- <20261215-token_narrow-v1-3-be792d64622b@meta.com>
- <sashiko-outbox-271124@kernel.org>
-Content-Language: en-US
-From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
-In-Reply-To: <sashiko-outbox-271124@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214050526.924043-1-emfox@debian.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdWZA-00000001Rtb-0QVp
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34662
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 67
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfBvGOHULmsGg0lBz2LHekAqZCMseRQEyFtfun83d/+SzN+Zl+3Jrb+H95C1af9AX6xcz7lFGU8vH4GtTco5bNcSqBWWn8TkgVYp5r11AsevoclVEnQAO
+ PJ9HwID//1OAwMMWGepPNSGaqrtqOHRr490Hx9GmjjzHR2xkN2F/ijtE5IeXNllrcTcy9mRYnMQt900oryRFLDoyG/kEqD2FOMb4j4aEpFeVCFnEJgxygX2M
 
+On Mon, Dec 14, 2026 at 01:05:26PM +0800, Emfox Zhou wrote:
+> The EC FAN 0x0b command sets a minimum fan speed; 0 restores the
+> default.  Expose it as fan1_min, gated by the has_fan_min property
+> added by the platform/surface patch (Message-ID:
+> <20261213055006.1963587-1-emfox@debian.org>).
+> 
+> The EC keeps its own curve; reads return the last value written.
+> FAN 0x17 has no response on the tested Surface Pro 8.  Values are
+> clamped to 0..U16_MAX.
+> 
+> The EC cannot read the floor back; fan1_min returns the last value
+> successfully written through the attribute, and is 0 until then.  The
+> floor is cleared when the driver is unbound and re-applied after resume
+> or hibernation restore.
+> 
+> Tested on a Surface Pro 8: writing 3000 reads back 3000; writing 0
+> clears the request.
+> 
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
 
+Applied.
 
-On 12/15/26 4:54 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] libbpf: probe_kern_percpu_data() warns on EPERM and re-probes
->   PERCPU_ARRAY
-> - [Low] libbpf: concurrent feat_in_kern_enum() calls can clobber cached
->   features
-> --
-> 
-> commit 9e61d6a92ba62afaf0d0a8df1c56c1a3a4e2c0d8
-> Author: Mykyta Yatsenko <yatsenko@meta.com>
-> 
-> libbpf: Check enum bpf_features when a feature probe fails with -EPERM
-> 
-> This patch falls back to checking enum bpf_features in vmlinux BTF when
-> post-token feature probes fail with -EPERM under a BPF token, caching the
-> BTF lookup results in a process-wide array.
-> 
->> diff --git a/tools/lib/bpf/features.c b/tools/lib/bpf/features.c
->> index 639c2c2ef79da..a0a36dd3847e1 100644
->> --- a/tools/lib/bpf/features.c
->> +++ b/tools/lib/bpf/features.c
-> 
-> [ ... ]
-> 
->> @@ -829,15 +842,71 @@ static struct kern_feature_desc {
->>  	},
->>  	[FEAT_PERCPU_DATA] = {
->>  		"kernel supports percpu data", probe_kern_percpu_data,
->> +		.kern_enum = "BPF_FEAT_PERCPU_DATA", .map_type = BPF_MAP_TYPE_PERCPU_ARRAY,
->>  	},
-> 
-> [Severity: Low]
-> Does probe_kern_percpu_data() still warn on -EPERM and cause
-> feat_probe_token() to re-probe BPF_MAP_TYPE_PERCPU_ARRAY?
-> 
-> Unlike probe_kern_fd_array_cnt() and probe_ldimm64_full_range_off(),
-> probe_kern_percpu_data() does not guard pr_warn() against -EPERM when map
-> creation fails:
-> 
-> tools/lib/bpf/features.c:probe_kern_percpu_data() {
-> 	...
-> 	if (map < 0) {
-> 		pr_warn("Error in %s(): %s. Couldn't create simple percpu_array map.\n",
-> 			__func__, errstr(map));
-> 		return map;
-> 	}
-> 	...
-> }
-> 
-> Because it returns -EPERM for both map creation and bpf_prog_load(),
-> feat_probe_token() cannot tell which one the token denied.  When
-> PERCPU_ARRAY is denied, it still loads vmlinux BTF and calls
-> probe_token_map(), repeating the syscall and causing extra warnings.
-> 
-> Conversely, when PERCPU_ARRAY is allowed and only SOCKET_FILTER is
-> denied, probe_token_map() creates and closes a second PERCPU_ARRAY map
-> even though probe_kern_percpu_data() already verified it.
-> 
-> [ ... ]
-> 
->> +/* Check if the kernel lists a feature in enum bpf_features of its BTF */
->> +static bool feat_in_kern_enum(enum kern_feature_id feat_id)
->> +{
->> +	static enum kern_feature_result res[__FEAT_CNT];
->> +	const struct btf_type *t;
->> +	struct btf *btf;
->> +	bool found;
->> +	int i;
->> +
->> +	if (READ_ONCE(res[feat_id]) != FEAT_UNKNOWN)
->> +		return READ_ONCE(res[feat_id]) == FEAT_SUPPORTED;
->> +
->> +	btf = btf__load_vmlinux_btf();
->> +	t = btf_find_feat_enum(btf);
->> +	for (i = 0; i < __FEAT_CNT; i++) {
->> +		found = btf_enum_has(btf, t, feature_probes[i].kern_enum);
->> +		WRITE_ONCE(res[i], found ? FEAT_SUPPORTED : FEAT_MISSING);
->> +	}
->> +	btf__free(btf);
->> +	return READ_ONCE(res[feat_id]) == FEAT_SUPPORTED;
->> +}
-> 
-> [Severity: Low]
-> Can concurrent callers of feat_in_kern_enum() clobber the cached results
-> in res[]?
-> 
-> Each bpf_object has its own obj->feat_cache without a global lock, so two
-> threads loading separate objects with BPF tokens can enter
-> feat_in_kern_enum() together before res[] is populated:
-> 
-> Thread 1                            Thread 2
-> feat_in_kern_enum()                 feat_in_kern_enum()
->   READ_ONCE(res[id]) == FEAT_UNKNOWN
->                                       READ_ONCE(res[id]) == FEAT_UNKNOWN
->   btf = btf__load_vmlinux_btf()
->   WRITE_ONCE(res[i], FEAT_SUPPORTED)
->                                       btf = btf__load_vmlinux_btf() -> NULL
->                                       WRITE_ONCE(res[i], FEAT_MISSING)
->                                         <-- clobbers cached results
->   READ_ONCE(res[id]) -> FEAT_MISSING
-> 
-> Because feat_in_kern_enum() does not bail out when btf__load_vmlinux_btf()
-> fails (for example on transient ENOMEM or EMFILE), Thread 2 unconditionally
-> overwrites every entry with FEAT_MISSING, permanently breaking later
-> feature checks in the process.
-> 
-> Concurrent first-time callers can also load vmlinux BTF more than once and
-> create a data race on res[] with non-atomic READ_ONCE()/WRITE_ONCE()
-> accesses.  Serializing the one-time initialization and avoiding caching on
-> a NULL BTF load would prevent both issues.
-
-Going to fix these in v2 as well.
-
-> 
-
+Thanks,
+Guenter
