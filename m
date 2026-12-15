@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797334920;
-	b=P6NQ1hQzQix0V9Jz/P7mhKhLPpX9c4fcd6Wu9tSOemHRX1mU982SJUYLMyGt5hoa1BM2
-	 7ch23dQnaPTTwpi4nBwi/vyuCFYnhflg93dolRmJOIIkKQrF/AevNw8hLg6QJpOChCnrj
-	 bWdTwyaSt3oytod8pewAKUc+8u3UdlqMcBvB5PMdEMWazmoSeBacXlUGgkbN/CpCYdIu8
-	 DfVALzriTcTg85LH19FAwx0/pSGUXs/By9w1CD51douS14wPoLNAJaLWZ+KISTivb3OTd
-	 y7iMefLI9gxB0J2eEK5PMi94e5Y9qre4WTEpKQH7gJl+PcmK5D2nH9HmBmMZWxxmPLA==
+	t=1797334969;
+	b=e2/bHrmpFgs9eFW9igk6YfJ8b1LypQN9fwwRUKKb0dPS4PjXr/xsYnXV5CIafSgYkgt5
+	 X27NSi3EHbspoKzzUsDREkGXaiN4Nfd82nhZthbhgC6yBxTDRsUe74p8zm0/klyPVVcxy
+	 uV3zY9oB2KacTW8KxH0hSZV9UpSI5F1zg4BcZsKCrTFcN7hq/7x4XaQjNib5jJ0k4ntq8
+	 MOwbyV6KbbxlgMt/eqH7dNl0HVXJW4J0wPqhFLTvii9VNEfR039960Qq5bBdowauzyb0k
+	 JrucQWsG/YHSRW6cC3+h4JBuXJ3frTr/sHTwynXyo/QKVGxwWru7/jhOMKRP+gkodng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334969;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=zn2QkwsuNeS6YI80LtoF+wIjKIyoUZ20Vy+USzrVWFA=;
-	b=tX3RmKeTaf+vMyV2f18em+AALsm2Uq47O1bQd0hpTAo/a0h5t54gHwEk9x7Age9B7VNW
-	 uiqTy+TZVphTS1i/K2Oy3tZA8iqHK3Sv9xCH0F8FOMTvgHDt4gFVZDXTu7Yc3XpXrOwG4
-	 ZoOSElXQmZe5FnxeHiisjwFLB0OnoSEKjFOpDe+DNyB+htVtgUMs9PXmxyQ06/5NJlg+L
-	 Fwwbg+nmKiC2wYFvorDZreYVXKPu8bf5RYjNWXE1M93XmbKh23a6Q0XsfBIlybM0GJ+B6
-	 1aA/8BK+nHUVTH7kbEcmwMamQ2ErHeFKZZbBwh93S0pvqX2kdGazWP1YKnl6b1IUdZQ==
+	bh=/Lm/cxP70JnfPzILv8ZkKmFJRUEw7SaDJJ5HfhR1ylI=;
+	b=3qu8Ydp+QN9zmnmzpf0q58CKX2WI3EuBaSfuP93z7geeXMJ5RYi2fVLInuBRlBTHTVWi
+	 9fksSvhVeGnSKu2J85jltsteZN9VAds5fONM98+wQqWIoRTNQJ3B/5qVc2InQk2oSC3UN
+	 bIrmcqN1mrqJl2+uWbxxTrj26mZrclY9XNUiv4/GHPr3u9yNyAm+LlI9XIbKI0bWiHjga
+	 9AccJ05DWcxAiGmJk3bTcmYvfhyBGqrA9Hf4lKLaVwu/YumEsNrapMCoxv450SBLwmdsf
+	 QQYk6bRF7N9IsYqpyA7qFhJlT//Fl4Lh98x1/a6bIFZy3/iLs9cO2F1SO6rCeY9xmFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rV8m7ZhJ;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ut8ifHH0;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3EDE606A31F
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 11:41:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3EDE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA1B606A31F
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 11:42:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA1B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rV8m7ZhJ
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso689285f8f.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 03:41:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ut8ifHH0
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4aa5833c263so449689f8f.2
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 03:42:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797334918; x=1797939718; darn=lists.linux.dev;
+        d=linaro.org; s=google; t=1797334968; x=1797939768; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zn2QkwsuNeS6YI80LtoF+wIjKIyoUZ20Vy+USzrVWFA=;
-        b=rV8m7ZhJOdIe2hzKhNTAhVBDI/4z/ylZ4e/VvD92AhY1j+aaIh19aUd9nYEbsAAMpk
-         czYCkC2NusJLtEvHyy1OakxEl7uErlLg0g7uNzpVh5QhVK65YEWcVlidTCcSqAwAjeWJ
-         Xv2+HsQMEAXcQcINLfuTGp9HyqxiMVpxzTQTQ4QCYq5T2C7k5ygrfnqwcE8/3vIBnXYW
-         3yh6bbwfcBS5lY9269neY3VDJAkKh136T5vr0aibzV+RLtRrJ9koOQHQTwmu/XJVihC8
-         gLMGOqvUtoG2z6WRAVSexby3RaGGeDZMXsIFS7X+3YT8V1ugSVzpIAoDTzGtXpnFJXU2
-         Y5xA==
+        bh=/Lm/cxP70JnfPzILv8ZkKmFJRUEw7SaDJJ5HfhR1ylI=;
+        b=Ut8ifHH021R22aFgzEBhKRQAVcvkJ412c2X9mQPBVguvaCeOufH3C5fDsCPkTn1MFO
+         6w9Irv1lyPVkR9SLgJ6rRoEoX6mJ4b6lZfaGfvq9oTHEIeJEfQrpswsS9T7WS33ihMaP
+         dB8vVcKxvD7fRQe4qhuuz4QFvk0l7xrqtjxE6LcnYkDbN0/XpqGdgmk282IYXxGKqmcC
+         SmboRxwzEJMEGc7HuQ8BZ7fn1ljDmp5YqLk5CAz/uxCtagaAKePljxVBEN6BgSgaL936
+         L8hA1PEcHc9kNSqY9y2pa524Rt4seVx6WaXt7dX/JbNPeHfsuStuLyGAGuEn+8pUQ9eK
+         M/VQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797334918; x=1797939718;
+        d=1e100.net; s=20260707; t=1797334968; x=1797939768;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zn2QkwsuNeS6YI80LtoF+wIjKIyoUZ20Vy+USzrVWFA=;
-        b=hh6FXp7FpfmDhyS0zK0WwIQofqZGeQ1eSsxCBTG9vrRID00Qx7EQSAwrMMvrdJCl4c
-         C0xZfBKfzD1MRP+CjKGZFIEPdwt/ZB2JA3xm/UdQc94GAG8qeOCN3ew2hC/6nvx5Yv/j
-         ZTaN+uHR4g3wIQhY/T77FCsz1aXQgdKvxwQ+ET2meuVnwoVTNdSVKAa/hWbYnZ0LRYjm
-         scJj+od6tODunXzC7QZR66GsWEWl1XKJuRanIvYuKJlFPjvcBFunyR3S8h5R9WNQYF8z
-         JcEd9uWS7uKYpN81TOJldzTLONYp6w1p+tElp+Y6My5zmgeK+17hrv7tfAwqLDp0WrLy
-         V4Iw==
-X-Gm-Message-State: AB4q+uF3AQHV7M7EmKWafGXor3oeLScyYKNcKGx5M/T2mo6sNovl5b7P
-	kMN4CWXS5fs348TejRaRtoz/v8kkGZrotS3RY6ulob31pDh98JezLjwPrcerFuV8VzxpnDBTzy/
-	i1ezNsamyCw==
-X-Gm-Gg: AZFdTZeaxMIoxNi3RxEVPv4FjPL4aX23K7hHcI1N+jqcdYaKzxBl4ijktsajOsxLPpU
-	IicqubUSHybv4Mm9jZyWxLtWcVIC6EN09VJgZsZx8+x3OT2b2uDYSHtSTNZ1bJttExrQwqpAh0/
-	B+MQxexmm8U2/bvVKO+r+SzUHAXuELj0kLvvJgZX1wk0TMdgfKZCMx5UAhk8LzMO1TDUAZ0s9d8
-	ty4GwkxrDvUjb5RSAqMCrAcSarEMWVMHZWwye2CNqp1rAHYgHVL1lwwPfxYNwjBFSjkldJlbn2o
-	xvU0F+i0nDoI+u9F65mFSXm3slPoVuZKprkS9bHcBbRDuAWeLtt/7xlBLpQWhcKTXjebFu7YcWC
-	a0aRaO4WYu/aLlDo43idnAppCaCDrMjtslQTfMr6bxBdcSK7ROL96P10L3lG78IkfMuL6tDkI4R
-	wllALi3IXCFPujVUCFK2nO4Rv4/k+bSncZOj5IFeSryRgYtX9BOhcJpNxH/ddz4NFF776RhZYp3
-	wEFp3EwfzQPdnF31YkK3S9iv/mxWK9McmvQmUxtiq1EKEkgdqIRhsHHS4aTQ1Q6HKRKQjxx/CRT
-	Mw9c9kHvVAsMq+5z/LciUWwdzNnRwtEXHg==
-X-Received: by 2002:a05:6000:481a:b0:4e9:2177:955a with SMTP id ffacd0b85a97d-4e9217796b7mr3967052f8f.11.1797334918185;
-        Tue, 15 Dec 2026 03:41:58 -0800 (PST)
+        bh=/Lm/cxP70JnfPzILv8ZkKmFJRUEw7SaDJJ5HfhR1ylI=;
+        b=wi9P01RhTQLqGPj1n6WINuOSQSndHKSNYkhKn7as6IPrTpOCvsRt0MUqXms6g8bJEx
+         NQ1gy+l/Hu22MNTHmyD7DrDqvE2NmzEf55svhHJDikxf9XD/P6gmPoUn7UKj3ZzbSBJT
+         Mo7/HsxDfZxnoLZC9WmZek1tHKyiP7oPZH4jXZyznuWQM7qkHAyq4FW9Dn8MvvyojRIQ
+         LHtmtpW6y8UN6yjvVLNWE2NRihFf/tZSChq8HCjz6wkC2enHiE8w+aWJuDkZHleq+MwM
+         HiVhb0ruq2ayppF5yPuhqyDHTtF72JkEvYSOWclBCM8SVqdeBMEwpA+HLnBx/qch1G/K
+         g3cA==
+X-Gm-Message-State: AB4q+uGT/6cfMam2iHkl6lpRjIIlDJkIwdpPTv1Dfm9UYHzKu4F9XuWB
+	Biay0n/fDIjd27mPN4sTBa6M4//uRfI82cV5KFlIlpPqVBfKl6s31cMqyNUtG5xA5RsJVQ99Bfe
+	j2B9GqSu4lg==
+X-Gm-Gg: AZFdTZdp6GBOWP0SKEm4wP3hv2cZ4kMrraRBiRtMRZLumuTtJZZwmaP8tKBvIIv7pjr
+	r+cpv6AJ6UMBYkxnOb48Ov56O4l51pnxjuF0G2nb++b0pss/9DRWpnG/9GfGoa+ayPpYn+ByI84
+	27GaSaIIj6kcHdOOhZ9ElA6/WiuXwrHiuNVvEvxZICOHW8kSGyndSxwZyUeHqSTGnG1/Hf30wOD
+	Y+LbhKW1yhkDTfLEYSVu8XzueGkzAwhSQLtkk8p4tLZlPfhEM/4qA3JDUwHTbSbgQd8owF74ji8
+	AR5NqltbUI5QbvopZMKCJYlLEBrQXXoiShl5+W+VNrrc/jjBGARvYPmF4YwRlLbyDzX/C3ipUCS
+	Yz7DaHCSq0Zl1ANBk1XnqK09CU1olxFfKKmJ1qqcDze30+BSdI1PstC6OCdbTH5fpBSjxw8XzWG
+	m1P0Ruas+kPVRBz0zbkfA6aoI2Vm+PDuEfRm8FIMQSvlAWB+S56d+rtWQWehBoz9SIAUuPmbMfz
+	XDoYc6eyDmFIvoSIIWz6Mnt/xQ/06tcf4pKKlV7ZOBdgd+aPlOepSw1oeRTiBlmMi80AFASDpkj
+	jJdU1aN1eDc0JOjRKzO/gCzEt78M/lfbJM0=
+X-Received: by 2002:a05:600c:3e19:b0:4bd:8110:259f with SMTP id 5b1f17b1804b1-4bd811027fbmr118002455e9.31.1797334967714;
+        Tue, 15 Dec 2026 03:42:47 -0800 (PST)
 Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e97176e7b5sm2159639f8f.20.2026.12.15.03.41.57
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b2dfe1sm250236215e9.4.2026.12.15.03.42.47
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 03:41:57 -0800 (PST)
-Message-ID: <42061847-813c-47de-bccb-b79c5de086e1@linaro.org>
-Date: Tue, 15 Dec 2026 11:41:57 +0000
+        Tue, 15 Dec 2026 03:42:47 -0800 (PST)
+Message-ID: <9d4d3c62-1366-42e2-833d-2466d6f59a15@linaro.org>
+Date: Tue, 15 Dec 2026 11:42:46 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -92,96 +92,80 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 09/36] perf cs-etm: arm-spe: Use arch timestamp in HW
- tracers
+Subject: Re: [PATCH v3 14/36] perf cs-etm: Handle PERF_RECORD_SWITCH events
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-perf-users@vger.kernel.org
 References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-9-ded477841da5@linaro.org>
- <sashiko-outbox-268839@kernel.org>
+ <20261214-james-coresight-jit-v3-14-ded477841da5@linaro.org>
+ <sashiko-outbox-268846@kernel.org>
 Content-Language: en-US
 From: James Clark <james.clark@linaro.org>
-In-Reply-To: <sashiko-outbox-268839@kernel.org>
+In-Reply-To: <sashiko-outbox-268846@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 14/12/2026 15:17, sashiko-bot@kernel.org wrote:
+On 14/12/2026 15:21, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] perf: forced JITDUMP_USE_ARCH_TIMESTAMP breaks 32-bit compat ARM
->    jvmti
+> - [Low] perf cs-etm: guest switch events pollute machines.host thread
+>    table
 > --
 > 
-> commit 55e187ac9f2f3e27e8a3a3e7cb9e08173fbdcf7f
+> commit 2dcb87a803d25f82908e457233c512122a128689
 > Author: James Clark <james.clark@linaro.org>
 > 
-> perf cs-etm: arm-spe: Use arch timestamp in HW tracers
+> perf cs-etm: Handle PERF_RECORD_SWITCH events
 > 
-> This commit sets JITDUMP_USE_ARCH_TIMESTAMP=1 during CoreSight ETM (on
-> arm64) and Arm SPE recording initialization so that JIT dump records use
-> architectural timestamps matching the hardware trace.
+> This commit adds handling for PERF_RECORD_SWITCH events in CoreSight ETM
+> decoding and also associates sample->pid and sample->tid on
+> PERF_RECORD_SWITCH_CPU_WIDE events.
 > 
->> diff --git a/tools/perf/arch/arm/util/cs-etm.c b/tools/perf/arch/arm/util/cs-etm.c
->> index 84a5d7392a5fa..d061173e581c3 100644
->> --- a/tools/perf/arch/arm/util/cs-etm.c
->> +++ b/tools/perf/arch/arm/util/cs-etm.c
->> @@ -909,6 +909,14 @@ struct auxtrace_record *cs_etm_record_init(int *err)
->>   		goto out;
->>   	}
+>> diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
+>> index a604b1a5d3ab0..32a2f4a32e85e 100644
+>> --- a/tools/perf/util/cs-etm.c
+>> +++ b/tools/perf/util/cs-etm.c
+>> @@ -3038,12 +3038,25 @@ static int cs_etm__process_itrace_start(struct cs_etm_auxtrace *etm,
+>>   }
 >>   
->> +#if defined(__aarch64__)
->> +	/* The JVMTI agent only supports arch timestamps on arm64 */
->> +	if (setenv("JITDUMP_USE_ARCH_TIMESTAMP", "1", 1)) {
->> +		*err = -errno;
->> +		return NULL;
->> +	}
->> +#endif
+>>   static int cs_etm__process_switch_cpu_wide(struct cs_etm_auxtrace *etm,
+>> -					   union perf_event *event)
+>> +					   union perf_event *event,
+>> +					   struct perf_sample *sample)
+>>   {
+>> +	int ret;
 >> +
->>   	ptr = zalloc(sizeof(struct cs_etm_recording));
->>   	if (!ptr) {
->>   		*err = -ENOMEM;
->> diff --git a/tools/perf/arch/arm64/util/arm-spe.c b/tools/perf/arch/arm64/util/arm-spe.c
->> index 8d6a2bde28922..186e0d3c7f7bc 100644
->> --- a/tools/perf/arch/arm64/util/arm-spe.c
->> +++ b/tools/perf/arch/arm64/util/arm-spe.c
-> 
-> [ ... ]
-> 
->> @@ -521,6 +522,11 @@ struct auxtrace_record *arm_spe_recording_init(int *err,
->>   		return NULL;
->>   	}
+>> +	ret = cs_etm__associate_tid(etm, sample->pid, sample->tid);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>>   	return cs_etm__associate_tid(etm, event->context_switch.next_prev_pid,
+>>   				     event->context_switch.next_prev_tid);
+>>   }
 >>   
->> +	if (setenv("JITDUMP_USE_ARCH_TIMESTAMP", "1", 1)) {
->> +		*err = -errno;
->> +		return NULL;
->> +	}
->> +
->>   	sper = zalloc(sizeof(struct arm_spe_recording));
->>   	if (!sper) {
->>   		*err = -ENOMEM;
+>> +static int cs_etm__process_switch(struct cs_etm_auxtrace *etm,
+>> +				  struct perf_sample *sample)
+>> +{
+>> +	return cs_etm__associate_tid(etm, sample->pid, sample->tid);
+>> +}
 > 
 > [Severity: Low]
-> Can unconditionally forcing JITDUMP_USE_ARCH_TIMESTAMP=1 in
-> cs_etm_record_init() and arm_spe_recording_init() break 32-bit compat
-> Arm workloads using libperf-jvmti.so?
+> Should cs_etm__process_switch() and cs_etm__process_switch_cpu_wide() skip
+> guest events with perf_event__is_guest(event) before calling
+> cs_etm__associate_tid()?
 
-Extremely unlikely to be used.
+Existing issue, and we don't care too much about guest decoding yet.
 
 > 
-> When a 64-bit arm64 perf binary records a 32-bit compat Arm child, the
-> child inherits JITDUMP_USE_ARCH_TIMESTAMP=1 and overwrite=1 prevents
-> overriding it to 0.  In tools/perf/jvmti/jvmti_agent.c,
-> get_arch_timestamp() only handles __aarch64__ and returns 0 on __arm__.
+> perf_session__deliver_event() calls auxtrace__process_event() before host
+> and guest machine selection, so guest switch records (such as those
+> injected by perf inject --guest-data) reach these handlers and get
+> inserted into machines.host.
 > 
-> jvmti_open() warns when perf_get_timestamp() returns 0, but still sets
-> JITDUMP_FLAGS_ARCH_TIMESTAMP and writes zero timestamps for every JIT
-> record.
-> 
-> When perf inject -j later passes 0 to tsc_to_perf_time() on arm64
-> (where cap_user_time_short is set), (0 - tc->time_cycles) & tc->time_mask
-> wraps around and silently injects bogus future PERF_RECORD_MMAP2
-> timestamps.
+> If a guest TID collides with a host TID whose PID has not been recorded
+> yet, machine__update_thread_pid() refuses to overwrite the non-negative
+> PID later, leaving that host thread with the wrong PID and maps during
+> CoreSight ETM decoding.
 > 
 
