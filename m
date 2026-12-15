@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363194;
-	b=0PcazvEZpd6EnIQwh0hjhALrqlx8f7OSX5WIGoVtgvu3tZ2DmoWXLXZmBa9nHgtnZLxt
-	 VSffZ/aNJ+W96TJyzExCDlr0pVO2Qwnsz/EZhroYfUJ5CINTHbYc5TYTebsDGmVuqqlOZ
-	 W7D65Q8/Srm8sH3qSZ7uP9V+VS9ZW/NRJ5JUgcZYId3nNEV0RvH8OW2OzC/A7l1z9OR7i
-	 /et/EgMKvS2mg7ONbOOE5xwQDbxnQpcnKcjGR4tKvGc3VxdkrWygx7ceJ9vvHJok0EsVZ
-	 U2gc8gBuTdmdEPrg338K4WZC662CHNObEmZMYWM7bqMtfKOVypbhpC57C2UYNBUeqzQ==
+	t=1797363432;
+	b=G/erBzFvSg3lNsIT3p8Ls/kdcmB9xpQ3hNI+JJJEiGrIxsYJ7e8YXCo/rxrfrxi1Xktu
+	 jiNV/NmANhuQYQ4hhmWrkfwawoIlHV52oqMwlC/cXuDzZMks24zsj4xyRe1dgnW1VS/xQ
+	 LwDbs69wkAYPgyFRgHMyzxisrVtMfW/DSry6gx3Bcw/QAFmiJVMPUQifwtNWTxLkGG5ou
+	 fhkaiFwYaJ7YC7RuDjPt3Qhv+hOIxZ8rzlCFhTcXGbWDAff4NDZV6vJ5f4pzIU+CLXgN1
+	 fp2IcJc2IOqfZLpvdSzcPh1tk8HebWHW/1/8QoOcTFz+TCyR8CxFJouyA0qxLGf6W7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363432;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mUysZWtJd+QKJtj1/arPvZvz2tgZOv2dBnhvH1DtaOA=;
-	b=KELTQyU5N6J1UeFmx/LkXEhMH1/Oh+pROsPrZOu97HIUVDd3vch0+P1DNEfikaMP51jr
-	 B/gSkdWJ80FjLHxNadPZgqT9c3F9ew8upo0Oi4D2WKFFfKF5AHPOWj7nM+6y8baRKdwK2
-	 3fzAhDO4of3O7xyhw/gxOBLB426BUiQV+xAXL0L1Ul8MSwajCsFnps0sCUWzdT/RrGXDM
-	 Eodb9+OxCFVpEtnjHG3ag/zIJmWl+fhlE33G2OtsxUEHkr98k8e4GWlzI2VilnhqcbTZ7
-	 FJpM8IzKVqzwiEB+nGjcKBaxIhjjsh7TZfa9Z6VpZBT5Q1DTd3sORaRdpzjejpQu1Fw==
+	bh=r3G9x9QCvAP4sv9WUsTFR0pY5yMOfgUHNL5j6ReGKAA=;
+	b=Zl94Gh8cHffz7WuJkHsVOZlQgaSOTl0GGV3L5WsNKooVQUrDwZNy/hXq+vy9RzuibcRo
+	 PXSy+iZZRlwkvSeIopvcHoJXUL3iB8RZo5JclzQ1zFGIxH+UdU4HIp28kEMW0F5gzC1Ku
+	 Rf7isPOtjOfsxptgIVfxBa132NMaT9wh3innFtorADdBdiNw35iEyrYgU7cspaRSCPl/B
+	 dDL2XqOqa+iAlTm2QZ15oe4H/Y47gCLTCxa9qJuA7kmIToe5KiEVQUHvcrKyWvW7YRa1v
+	 gkv3z/xixYYyKJIfsPsTAVpbF2nCp+IBpa3eSbY4PpO2NO8ICerRUBVbrBtD2ae5a2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtT4Hotv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zbt0xWs2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 242F3606A327;
-	Tue, 15 Dec 2026 19:33:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1792E606A31D;
+	Tue, 15 Dec 2026 19:37:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EtT4Hotv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01E9F1F01564;
-	Tue, 15 Dec 2026 19:33:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zbt0xWs2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF3EC1F00936;
+	Tue, 15 Dec 2026 19:37:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363193;
-	bh=mUysZWtJd+QKJtj1/arPvZvz2tgZOv2dBnhvH1DtaOA=;
+	s=k20260515; t=1797363431;
+	bh=r3G9x9QCvAP4sv9WUsTFR0pY5yMOfgUHNL5j6ReGKAA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EtT4HotvMOEJb+mn6tLl+FwVfRoyjSuhqOJGeKCRq/yVZT5RRukWTPNhvz3SEHdBt
-	 MlUb412kFzDKAtzNxxu8aq9qvtcX6L2ETORyNKtTvvuCwyfeFqFseNdQnpWY1HGQOL
-	 8fsXgSa4+VDOsVSCak+HPyulLv2sA0ELCusVEG5eOWxg70aK8BWYOC7soONpBb7HVy
-	 Mr5pN+iC8CrVFWlNH6CtgSOba/grrq+FE83bXKm3YtCzewKqWAsC/sq2gaolx5PH57
-	 wAcWmLyoiEIkVGT3ZD95tQyTTxa8QsMaJRdgMmwnBmaLoUEP7pcB8CMZvlf/H+VwL6
-	 PNwoR9t6Tr0nw==
-Date: Tue, 15 Dec 2026 21:33:09 +0200
-From: Leon Romanovsky <leon@kernel.org>
+	b=Zbt0xWs2yectMpDw6mn0BRU0q+bslGqGLVz+1bjTm3PcLRWdG3o2rWCvt5yQJF8KE
+	 gfQjiWRGbq7Na7+Wp05quhf9k0wdNNGE/4Hk0vYMgEuYaeahgrcRkxy0o0uaaeuwtI
+	 YWwdw6dQ1IkE3ME0ZomBLiI9EyPcBx+DAsvEXNFsAy8SLbyFRMkMWl+k8VbnVvsu90
+	 5nAAdzgr+r37g6cG6DDnAm6roBSuS3Sfh2J2N5yPvYne8jm5tUkeWJObRiZBq7Bpid
+	 ybD9G3ahtsvcIAtJnIffL3pXU6s9BmEDPFcEd/au09Ze9JkiToUFVq0RHc0VpUR+et
+	 9UDLZLnGcvdrw==
+Date: Tue, 15 Dec 2026 19:37:08 +0000
+From: Conor Dooley <conor@kernel.org>
 To: sashiko-reviews@lists.linux.dev
-Cc: Thomas Fourier <fourier.thomas@gmail.com>,
-	"open list:AMD PENSANDO RDMA DRIVER" <linux-rdma@vger.kernel.org>
-Subject: Re: [PATCH net] RDMA/ionic: sync the page table for the device after
- filling it
-Message-ID: <20261215193309.GG32164@unreal>
-References: <20261209145029.96219-2-fourier.thomas@gmail.com>
- <sashiko-outbox-258990@kernel.org>
+Cc: shravan kumar <shravan.chippa@microchip.com>,
+	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+Subject: Re: [PATCH 2/2] dts: riscv: microchip: add initial DT for Motor
+ Control Kit
+Message-ID: <20261215-charting-pedicure-161617a3bd90@spud>
+References: <20261215103242.1039298-1-shravan.chippa@microchip.com>
+ <20261215103242.1039298-3-shravan.chippa@microchip.com>
+ <sashiko-outbox-270401@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,45 +59,50 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="iKPsVSdnvP7WES0K"
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-270401@kernel.org>
+
+--iKPsVSdnvP7WES0K
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-258990@kernel.org>
 
-On Wed, Dec 09, 2026 at 03:05:49PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] RDMA/ionic: ionic_pgtbl_init() maps uninitialized buffer
->   before filling
-> --
-> 
-> commit 90cb8b5a2eb7a1c060422e1a9583c5e4ab281c90
-> Author: Thomas Fourier <fourier.thomas@gmail.com>
-> 
-> RDMA/ionic: sync the page table for the device after filling it
-> 
-> This commit adds a dma_sync_single_for_device() call in ionic_pgtbl_init()
-> after populating buf->tbl_buf.
-> 
-> > diff --git a/drivers/infiniband/hw/ionic/ionic_pgtbl.c b/drivers/infiniband/hw/ionic/ionic_pgtbl.c
-> > index e74db73c92464..86dd621223e59 100644
-> > --- a/drivers/infiniband/hw/ionic/ionic_pgtbl.c
-> > +++ b/drivers/infiniband/hw/ionic/ionic_pgtbl.c
-> > @@ -135,6 +135,10 @@ int ionic_pgtbl_init(struct ionic_ibdev *dev,
-> >  	if (rc)
-> >  		goto err_unbuf;
-> >  
-> > +	if (buf->tbl_buf)
-> > +		dma_sync_single_for_device(dev->lif_cfg.hwdev, buf->tbl_dma,
-> > +					   buf->tbl_size, DMA_TO_DEVICE);
-> > +
-> >  	return 0;
-> >  
-> >  err_unbuf:
-> 
-> [Severity: Medium]
-> Should buf->tbl_buf be populated before calling dma_map_single() instead of
-> adding a trailing dma_sync_single_for_device()?
+On Tue, Dec 15, 2026 at 10:41:45AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issues to consider:
+> - [Medium] riscv: dts: microchip: deprecated LED label causes color to
+>   be ignored
+> - [Low] riscv: dts: microchip: deprecated #address-cells/#size-cells on
+>   flash@0
+> - [Low] riscv: dts: microchip: redundant status okay and mpfs.dtsi
+>   properties
+> - [Low] riscv: dts: microchip: mpfs-motor-control-kit.dtb unsorted in
+>   Makefile
+> - [Low] riscv: dts: microchip: DTS override/property ordering and EOF
+>   blank lines
 
-The answer is yes.
+Additionally,
+Applying: dt-bindings: riscv: microchip: document Motor Control Kit
+Applying: dts: riscv: microchip: add initial DT for Motor Control Kit
+/stuff/linux/.git/rebase-apply/patch:89: new blank line at EOF.
++
+/stuff/linux/.git/rebase-apply/patch:219: new blank line at EOF.
++
+warning: 2 lines add whitespace errors.
 
-Thanks
+Thanks,
+Conor.
+
+--iKPsVSdnvP7WES0K
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayGW5AAKCRB4tDGHoIJi
+0rtyAQCyyGBnwhdcMg3G7GgpHDqOZGToGO9KkThQQpjr475r8QD8CgrNzV4tPqUs
+RKH1no43vTz3rsiZMdP/3+Gm3k6Iewg=
+=6bdN
+-----END PGP SIGNATURE-----
+
+--iKPsVSdnvP7WES0K--
