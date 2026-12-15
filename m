@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797322459;
-	b=cC0VZdptBqpFW8cyO9BjWwuSKCTu/aFf9VTuo6t76pO0Vjp5YjKhG3Ifch2pTy10U4CH
-	 F+j5LWsNq6sAnEc8U8GlSmhTvtMmZlDiV9q81qCihBcyPV9HTO7X6XKd3Ma1B2gSPShOK
-	 yeFK632PE0l9YvExFFY9TKUDAK1Qifo8f9CumytdAPpUFwyYZacRDFEtjfCmS1TB0FBKS
-	 8Li5LF6b8zZGbRz8p4LG6YPwPBUT6dComRdx381kuJ+Q/zwz6Q9G8Y6d7oA34JwtkPOyC
-	 m3mODG4GVXXRKCvwOGCCwFW6+bBK/u11csMR94PvlnFEGT2RdWUSvxgMcgnt1zpOzsw==
+	t=1797322786;
+	b=gSTizhQR8ZWo0C6+yCl13f26aVikyJqJd9zIEqweYmVcbg9kYpZ7ESZ9dQKBpR8hf64N
+	 XPzs2Zejgp532bZn9F0WSd4lESdSdQO7oA2rQ6Gbbf9oyiOAz0CnUPEp23CoF+JZgFQSu
+	 T7DpbVXZ7LhYol+5kCs3O7YmFg+Lh3FOlXK3UDFYYWgatePdSXvMPQqd+Tua4vC1xIu8W
+	 AZDFdw6lgfug1uFF9pxrgkHNKlLQbfXZWgQbVPBTK6NXd6AUM18UQ2JhZWDSHMTFqBiKq
+	 Ic/SLmh4k2iEaEJAEXte8Gyga9j1Lb8WTYYjhDhT7DzH8ms0yxnkSxHZmvaj+24XBOg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322459;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322786;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=BFt1Tlq3amOT+gfLUxSuphnCOEdRxEMjWezXDBy4dyg=;
-	b=UoFHjW6o6AMYA3M10Xm42DYgeAbkbWfB4zI1JUl0s8mRpUj5KomUGuIRqROYhQXHbG/4
-	 PMeT1tXcp6uSmRnZi4k5KTVXEAy/WjmbZBA9qA/KRI7PT/RIb6MJh5yFhB207+ro73QfH
-	 epIa9NVt4zu6bFcti8Owm8/i8H4J8e/7ytPTVy77I4KyRi1cop76l4whaALhBELlGGebf
-	 TRy5RIp5kJ1Cqe2YqXMUn2klO2sNttb3pxUNvqmee/9N5uHw10WqcFc3vBtqoh3irgRYe
-	 aXmzu6TKfhneuZP/5q27BJfCb+LfNEXDXyi+FrkxsLFCRDJso+iDWsFx9DCCMX1ha1Q==
+	bh=W6v48FtWUP1jKcoff5pLMLAkcfGIZ589WTW1tJ0NDVI=;
+	b=02KkZq5b2l1/J2pYT/AQImOIXs84h956VeyKbADl88+aGgfTqL2tLvZStzmj9b4/2h5p
+	 a+mbOxiPX5S8Y5nRUBd9yC69yO7eYm/yXQ7LKPcSr1RaiXtd3za6lxzDvPPvu3F/QrA8K
+	 s1h6DHWvsh42GYSotYhrG6PVXKjNzAyFheDZPoUgCMk+DVJMZbeOuTgShyWHThUNebLFG
+	 AIffNCRMM+IIy6BWPe7Bjf5+WKOFGHW2NFHyNhHK78/DKc3cBp3qtRhidaV2wngxSeQwA
+	 Iz5avnWQMX/J8TRRX0i+z2RYPqqbD6R8N+teecbUAV+aTDHt8LMmUbjzusL4Zl2b+4g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aIEZvBLc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="dWA/hwyG";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91354606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 08:14:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91354606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D038F606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 08:19:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D038F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aIEZvBLc
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1e18e2faso35375e9.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 00:14:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797322457; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dWA/hwyG
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd82ab7a80so33295e9.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 00:19:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797322784; cv=none;
         d=google.com; s=arc-20260327;
-        b=sVxttMz6i+WvZCUpZgzka/xEwA0MLVyt1DCqp8fj+1bSaKZGMNRq37dvSsEaqUKRUQ
-         NGnsOJstv4Xfk8p3wf2Hj03lOVpj98ne4Hy2POXHLf5nf55wstxoGS6EkXL62XQtVRo3
-         Hr3DwPdITOdIs3KoXOfx/c9Yhm+8HhM8P9SgXuMBE10lDPuMTYPnFDUXdiR+2DBzM6Pk
-         wHGYONrUCsFILKk13/yo7aGjggs42xmHWxtY3HhE1sBHdUEa9LOUkOHGLkPxkp7T/vwx
-         bqa2PJoWbuB4Nmx0kVnh8Xiy68s57bkfeFc0DEmJytHgmfkIYYRR7dZETpBWPudEbzL8
-         GDPA==
+        b=o4pquRjBKEMNA8PUg1VWmvH0Gt8aRopfXALJlTpM8fsPjTf2Ec7acjQf+GNAFK1f7S
+         OfTQJWQTxHmpR/SIVDkCak47Rohh0A9jvdn10vcxvbP9eGeTln26LBvl/PKu6ybkgqDt
+         StaIuAh8D9qSbEaebm+tPhIStynYm7LpUlehIlg2rrn7bpfvAsVDz37Gq+qSncUfAoer
+         xLaCtVnjmNO1jdiudz2he1LBTFNHtE+Ie2kXZ/m8dpcndZ1bIMqWx3wOJQU6XO6LqiWr
+         MnhOMdJmUsOkqnL5f7Tus8NNm3ZLmGvG+PVzOsG81cmNUuqDTGugA97FtmulohDnC0Xj
+         cGqg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=BFt1Tlq3amOT+gfLUxSuphnCOEdRxEMjWezXDBy4dyg=;
+        bh=W6v48FtWUP1jKcoff5pLMLAkcfGIZ589WTW1tJ0NDVI=;
         fh=fkqWaVmoqWWS6TKQ1ZDQwqMAcuRqmpkpmIVpGLcFNc8=;
-        b=cFKyanuso516FRW0Mgt+EdNNwGXkE/Kt+Y/Ampk6vLcDG4CeBi3qAFaslVY1+PjrvP
-         Mdf86A60n8A1F8bwTxAyLHJpAUOUQv4lFdREb8HWOSinbO3PJmR2W9nTaUA8bhMAXgAQ
-         kDtHvnzjpXPipVs25hdWY/eNuhHgEhSC0+GJLF+6hFTakfJG2dZJfCHgDCIycUDtHscL
-         JsKcAkhBwN+5oyMmGU6LPRMMdeC9YwJ20Ib/t6On2DqQkLwQ6leTTzAUzNEpNptukj/d
-         aRZzoAvkwJcQYQ8SBogp/Ps8DBW+JnWlLcsO4X8sG4L0I/qiirO7SnbLiGYIRkQjVIhM
-         9jcg==;
+        b=ERQrjfwdgkpRbCW3ZSeu6FzsypxMnq1YprzOW7YhHqAp1uXRR/s9GfnTi7qAakg18E
+         vRHy/cEmFQqK7DGMRoV6UPhdDEhmdlQUfFwJOUgZ5F/IcpdMBzmB3HknqwC9dNbzAfos
+         rAcLKDqprw4RKdk07tgtoCZxz1hTEj80iHeZeyO8dm57VGOClHPGaH/hJSMA8zVI+sZ5
+         +rHHYX/kZ3oG5nSYIdu7dTNnLDwop1IgFRzT7U2j4l2NitBK/3vPCW4KzU/UHyqKs3QT
+         CHkLC8r5DzCU15IuANRI6SIaw/5nu0VmDUryswiypmwL8CnKltORThtO2sZHL7q0wtHr
+         ZDKw==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797322457; x=1797927257; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797322784; x=1797927584; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=BFt1Tlq3amOT+gfLUxSuphnCOEdRxEMjWezXDBy4dyg=;
-        b=aIEZvBLc0FWWfyQIBzmGxuVc4scRy01YPbzZqpebeCHW7ucxKLPQ21E+6hAPsYsSQq
-         SzP5a84B04Elt7NOtfn/BtEBw89DjVcII7mJj/9Uo4Hb+41GVlAPXXLmwOlQe1z9KShF
-         ap+oS4fVmpt0tX/e1v30DcrnNIHPpJM/zURP8goWcb7k5nwU8AT+9gMiq54segLybgfS
-         zC2GWHRvwhvFbcwCH569yPbZumWHGmTtYiCEYh0yM/FEV3Myq6Ss402orV/K+LsTUCrt
-         AZMlpKR3muOGdbTqD0WXyRxeG+Wz5zcjgVrvy16IgYe50EVKSOQDvPNvo1UQCj89Zw+V
-         tGVA==
+        bh=W6v48FtWUP1jKcoff5pLMLAkcfGIZ589WTW1tJ0NDVI=;
+        b=dWA/hwyGkyJTs9cCEWbQpMVjLYMPidnkCvuwhF3Jit44Yj77akTagZbPZuP78Ji3oW
+         47OnOP/zwg1Yl2Tvmow4UtmXt4WMSHqUiXe4PEoHYjNcL6a+kwmZqbDWhJM0+hOTxNlb
+         AM1PsVrfeaojVGKSkFFzs4IWBS3HNoEFOA5yomIJbsXX/qo7TMlrBvjaQgSWXedCQgMU
+         fIrF/Zr0WWjvLJ3EcsRdja23W0CFGP5UGrdOo9d7Ibn1RPr7ZjCp1olqaMn60p6Mvcn2
+         3DPvY3BWowwzU9pWU2hcbJy0ef16rLF8g6o6k/Y+n18NX0Siu7/6MiQc8TDTI9IOZ9dQ
+         Ke/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797322457; x=1797927257;
+        d=1e100.net; s=20260707; t=1797322784; x=1797927584;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BFt1Tlq3amOT+gfLUxSuphnCOEdRxEMjWezXDBy4dyg=;
-        b=h9AbvgpJ7k9uBJQ/RMTdWKEJOagPeZAXMxRc2WaAxly+OkbpY3pGm0Imnff9cAmUtE
-         IBcT7iwS3hxSP2a4XCvxgYZaBLFPQr+G10V5+sOoK0EF7Yi/JxQQJ/nFevP+FI50zqi1
-         IqizE9cwP9/nOxpklqP9Gg9Uq9VRMfH762NpG3qlRzseGGXb3eFS3FE0I5fUVgP2xCQn
-         dv7rzGnsVNW2LIP36CrnhXGHexqVi05n+SgEH9jMeO9g0Wzff3ci7Miqfsyiio+0APow
-         mIs1yboV8DYtOkNwJbrJBQm+eMDwetSkHSPtkiBwcbuDmBflvDbY3zo0yyOE00E8k5CM
-         RVmA==
-X-Gm-Message-State: APuU4Z97kqykd10n7nG30y2UnwLsmEXqJSKvXTB3K3b+vgpbAAAKFLjV
-	+lyqwYV+xkc9yYArDp5Ho+9XoOlgoAzQlTYobJK0CAfFk8lMZUQeNj1u4g3OkePheRegHsY9SAX
-	db0W+fmqLZzFTg8Rtco2zRKYTGV60zKVa0d3UX6knvPZlazAUylAypt/o7NM=
-X-Gm-Gg: AZFdTZdL7pG54kE0mkzQf9MCuIeQkKv/s1JyX9Ko8zALhrqkYRh9jD7GUUEzFMoptnw
-	atl4inRr7saFSGdKDeKQmOvCdAB1fApg+rqcV4NVK/dBfhCfHyIDg2rCjP8/7WrGNmG7fYp6tKm
-	VHK3pC3cKBMxJDVFYz/HhJt629TGN5JDAduvlYdVnffd+dJWDJSmA1eF6t2YKnOI1OjaE/RFH1b
-	/RLhfRwgEaoPE3H9o2z9oSUISQhFpjuTawfg6tUDnY+I4YQoZFimR0ZwpvSItfq39wn6qjFragi
-	219dY8lRAQEWXr6So3aJNA3vIUUEWmy/O6AR3KWybNVCsmEsJnaK+2plZqdmneAHL+OUuJyOigR
-	s8E+11aeeLWOJH10+lMbvwUfYehBH3MtcnKKHWwIdFXqPJsBgi9rNhOvJ2b/eTqT6kXAGnOFkvG
-	gq+e4DJQg6J9osRnHWBgLsIwIjRMpldmwFcco=
-X-Received: by 2002:a7b:cb43:0:b0:4bc:2104:45a0 with SMTP id
- 5b1f17b1804b1-4bd8aefc82emr209445e9.23.1797322456300; Tue, 15 Dec 2026
- 00:14:16 -0800 (PST)
+        bh=W6v48FtWUP1jKcoff5pLMLAkcfGIZ589WTW1tJ0NDVI=;
+        b=sSaKJW4K1tmz2Lo0frlHnHBieMkBocBRkwb0f2GCUT1G7aNwM83j2RNJzqX47DPjud
+         8tW57r8jXnBJXwTCzG6g6L5eyVEGya76S0lpSuVIhqkgO0lyzd3feazWA0uXuKoLcixT
+         HyWU57TNqylY01ssauSgfIuTWToOn8GgBpocLYyYyNge7Wm4bm0raUlhKn7orG9bCVIH
+         sZiKPBM/54gJW+ZDv2tRBpsHIKqxYkTUBwiurj6a5IdzKvl/ByeB7Mc+QgQeehYVeyti
+         XzszgO3NIsk86g/+Yww+o58bHBfwuvBGMAgxRdkf6JEAYHIZgb26cAJFPy/Mderh4dUs
+         /NFQ==
+X-Gm-Message-State: APuU4Z9FWmCMFLFxwobBgop7jp7d4u+i3V5nKPEy6mSh0CpDhvzDed9H
+	i3uh7cu/xSyMKIUWv1jcHeKRSDKNBxakrFlFLksJrGdZGvwzkHlqCsoqPi7CDv6uZ3ahiTWxE48
+	TcB64mXSQ2/fXHj5Y2S3yYxVk4EoSBKGpj92mxHneTbuDQG7jN4ur8eVGN6g=
+X-Gm-Gg: AZFdTZeiRX9hU8XIaetA7ehdRl7B+smAO0hAPk3VvEbkWiytg4HyM7f/qH32qqwvHzA
+	ArMB4LrVeXPExhGMOWsZ+whInr718je4hpSDzAv+mZ0x3kqtsUtJo89k0A05tMkEnIJqW6z40L1
+	lCA+z8+cKno5q8WrNNsSiaQbn0F0S5V1JmhbbXMbXoDjALKAiBeGIiEcu11vZ95uLtyTuOqe8LH
+	rSC9OUJApQNipJ56aydd9vlLBnO+/sdD/1ENd2TQyhlFxuFgkoi2GAErEPB45PLfZcsH0ncXahy
+	0/QUaqRZQaVAVYz7mVcsFiYy0AT79BK9M0UXZq+jHB1zlV/jDtSLIqsmkP29uwZIrBmUivxxUGO
+	0A3+PkSIXQDaLEfjwoFN8Kdjk2X4jD7tkSonLxfOivMATQqcHKcytwLfRCTbGreQid/lBJGYeyE
+	+BG81Kiwc0+Otv5g==
+X-Received: by 2002:a7b:cb46:0:b0:4bd:8970:f12b with SMTP id
+ 5b1f17b1804b1-4bd8aef8d2fmr222035e9.26.1797322783736; Tue, 15 Dec 2026
+ 00:19:43 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -105,14 +105,13 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 References: <20261212010810.3436586-1-namangulati@google.com>
- <20261212010810.3436586-8-namangulati@google.com> <sashiko-outbox-266168@kernel.org>
-In-Reply-To: <sashiko-outbox-266168@kernel.org>
+ <20261212010810.3436586-7-namangulati@google.com> <sashiko-outbox-266167@kernel.org>
+In-Reply-To: <sashiko-outbox-266167@kernel.org>
 From: Naman Gulati <namangulati@google.com>
-Date: Tue, 15 Dec 2026 00:14:03 -0800
-X-Gm-Features: Aa3M54rHcriTiCPKP0rigJVQE9GcNFpbmtp64Pn6a38vyV9KtIs0d6pFIb_qBMM
-Message-ID: <CAMP57yUAVWU5qdffMTsya8PvBVjpSvRESPoYcTcw3KKft3aXTA@mail.gmail.com>
-Subject: Re: [RFC net-next 7/8] net: netdev_dma: follow the page pool to
- another NUMA node
+Date: Tue, 15 Dec 2026 00:19:31 -0800
+X-Gm-Features: Aa3M54p4XdEBVJ64LnlbtUlAJppCZl7n7Q-Q0H2aGqvEg3RTYEqdxYOQwYCI2Fo
+Message-ID: <CAMP57yXHuqD01iXwdqFDpSgYqqWwJVKwSiqJxBMqoXB=ccDAHA@mail.gmail.com>
+Subject: Re: [RFC net-next 6/8] net: netdev_dma: reclaim orphaned pages
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-mm@kvack.org, Jesper Dangaard Brouer <hawk@kernel.org>, 
 	Ilias Apalodimas <ilias.apalodimas@linaro.org>, "David S . Miller" <davem@davemloft.net>, 
@@ -129,66 +128,156 @@ Content-Transfer-Encoding: quoted-printable
 
 On Sat, Dec 12, 2026 at 5:12=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] net: netdev_dma: old-node chunks remain on orphaned list
->   after node change
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] net: netdev_dma: netdev_dma_reclaim_orphans() collapses
+>   refill batching
+> - [Medium] net: netdev_dma_reclaim_orphans() lacks backoff during
+>   fallback refills
 > --
 >
-> commit c5448850b960f74fb1eeb265fd2ac96aad6e06d8
+> commit 500952530a962efa6026e292aa6f51d58cf72594
 > Author: Naman Gulati <namangulati@google.com>
 >
-> net: netdev_dma: follow the page pool to another NUMA node
+> net: netdev_dma: reclaim orphaned pages
 >
-> This commit records the NUMA node on each netdev_dma chunk and on
-> netdev_dma_priv, and removes old-node chunks from the partial list when t=
-he
-> pool moves to a new node so they are unmapped and freed once unused.
+> This patch tracks orphaned pages per chunk and links chunks with orphans =
+onto
+> a list in netdev_dma_priv.  When priv->partial is empty,
+> netdev_dma_pop_free_pages() scans up to eight orphaned chunks under priv-=
+>lock
+> to reclaim pages whose refcount has dropped back to one.
 >
 > > diff --git a/net/core/netdev_dma.c b/net/core/netdev_dma.c
-> > index 3d3cea1e8f0dc..544b6e775ce84 100644
+> > index 28ea6b8b3a9d8..3d3cea1e8f0dc 100644
 > > --- a/net/core/netdev_dma.c
 > > +++ b/net/core/netdev_dma.c
 >
 > [ ... ]
 >
-> > @@ -278,7 +290,7 @@ static noinline void netdev_dma_reclaim_orphans(str=
-uct netdev_dma_priv *priv)
-> >               if (!first)
-> >                       first =3D chunk;
-> >               list_move_tail(&chunk->orphan_list, &priv->orphaned);
-> > -             if (!chunk->mapped)
-> > +             if (!netdev_dma_chunk_usable(priv, chunk))
-> >                       continue;
-> >               for_each_set_bit(idx, chunk->orphan,
-> >                                netdev_dma_chunk_pages(chunk)) {
+> > @@ -242,7 +252,53 @@ static void netdev_dma_put_free_page(struct netdev=
+_dma_priv *priv,
+> >               list_add(&chunk->list, &priv->partial);
+> >  }
+> >
+> > -/* Take up to @nr free pages, using up the first chunk on @partial fir=
+st */
+> > +/*
+> > + * Reclaim orphans that only the provider still references. Scan a few=
+ chunks
+> > + * with orphans and stop at the first one that gives a page back.
+> > + */
+> > +static noinline void netdev_dma_reclaim_orphans(struct netdev_dma_priv=
+ *priv)
+> > +{
+> > +     struct netdev_dma_chunk *chunk, *first =3D NULL;
+> > +     bool reclaimed =3D false;
+> > +     unsigned int i, idx;
+> > +     struct page *page;
+> > +
+> > +     lockdep_assert_held(&priv->lock);
+> > +     /*
+> > +      * Go around the list: a chunk that was looked at moves to the ta=
+il, so
+> > +      * the next pass starts after it, and this pass ends when it is b=
+ack at
+> > +      * its first chunk.
+> > +      */
+> > +     for (i =3D 0; i < NETDEV_DMA_RECLAIM_MAX && !reclaimed; i++) {
+> > +             chunk =3D list_first_entry_or_null(&priv->orphaned,
+> > +                                              struct netdev_dma_chunk,
+> > +                                              orphan_list);
+> > +             if (!chunk || chunk =3D=3D first)
+> > +                     break;
+> > +             if (!first)
+> > +                     first =3D chunk;
+> > +             list_move_tail(&chunk->orphan_list, &priv->orphaned);
+> > +             if (!chunk->mapped)
+> > +                     continue;
+> > +             for_each_set_bit(idx, chunk->orphan,
+> > +                              netdev_dma_chunk_pages(chunk)) {
+> > +                     page =3D netdev_dma_chunk_page(chunk, idx);
+> > +                     if (page_ref_count(page) !=3D 1)
+> > +                             continue;
+> > +                     __clear_bit(idx, chunk->orphan);
+> > +                     chunk->nr_orphans--;
+> > +                     netdev_dma_put_free_page(priv, chunk, idx);
+> > +                     reclaimed =3D true;
+> > +             }
+> > +             if (!chunk->nr_orphans)
+> > +                     list_del_init(&chunk->orphan_list);
+> > +     }
+> > +}
 >
 > [Severity: Medium]
-> Can unusable old-node chunks on priv->orphaned starve orphan reclamation =
-on
-> the new node?
+> Can stopping netdev_dma_reclaim_orphans() at the first chunk that yields =
+a
+> page collapse the PP_ALLOC_CACHE_REFILL batching down to a single page?
 >
-> netdev_dma_change_node() takes old-node chunks off priv->partial but leav=
-es
-> them on priv->orphaned, and netdev_dma_release_netmem() keeps appending t=
-hem
-> without checking netdev_dma_chunk_usable().  Each skipped chunk in
-> netdev_dma_reclaim_orphans() still counts against NETDEV_DMA_RECLAIM_MAX =
-(8).
+> When priv->partial is empty and the first scanned chunk on priv->orphaned=
+ has
+> only one reclaimable orphan, netdev_dma_pop_free_pages() pops that page a=
+nd
+> returns n =3D 1, leaving priv->partial empty again.
 >
-> With 8 or more old-node chunks ahead of new-node chunks, a reclaim pass
-> scans no usable chunk and leaves priv->partial empty.  Because
-> page_pool_refill_alloc_cache() waives only one mismatched-node page per
-> refill, this forces repeated 2 MiB chunk allocations and DMA mappings.
+> netdev_dma_get_pages() returns on any non-zero n without calling
+> netdev_dma_add_chunk(), and netdev_dma_alloc_netmems() consumes that page
+> right away, leaving pool->alloc.count at 0.
 >
-> Detaching old-node chunks from priv->orphaned in netdev_dma_change_node()
-> and gating priv->orphaned insertion in netdev_dma_release_netmem() on
-> netdev_dma_chunk_usable() would keep priv->orphaned limited to usable chu=
-nks.
+> The next RX allocation then re-acquires priv->lock and rescans priv->orph=
+aned,
+> multiplying contention with remote CPUs in netdev_dma_release_netmem().
+> Passing nr into netdev_dma_reclaim_orphans() and reclaiming across chunks=
+ up
+> to NETDEV_DMA_RECLAIM_MAX until nr pages are free would preserve batching=
+.
 
-This is valid, will make this change in a subsequent revision.
+This is a valid issue, can be fixed by scanning up to nr orphans. Will
+do in a subsequent revision.
 
+>
+> [ ... ]
+>
+> > @@ -253,6 +309,8 @@ static unsigned int netdev_dma_pop_free_pages(struc=
+t netdev_dma_priv *priv,
+> >       dma_addr_t dma;
+> >
+> >       lockdep_assert_held(&priv->lock);
+> > +     if (unlikely(list_empty(&priv->partial)))
+> > +             netdev_dma_reclaim_orphans(priv);
+> >       while (n < nr && !list_empty(&priv->partial)) {
+>
+> [Severity: Medium]
+> Should netdev_dma_reclaim_orphans() back off after an unsuccessful scan w=
+hen
+> chunk allocation is falling back to the slow path?
+
+As flagged in the other patch, a backoff could help in theory and was
+left off for simplicty in this revision. I will apply this for a
+following revision if I can reproduce these spikes.
+
+>
+> Under memory fragmentation, netdev_dma_create_chunk() fails immediately
+> because its order-9 allocation omits reclaim and compaction, so
+> netdev_dma_alloc_netmems() falls back to __page_pool_alloc_netmems_slow()
+> while priv->partial remains empty.
+>
+> With no cooldown or backoff, every subsequent slow-path refill re-enters
+> netdev_dma_reclaim_orphans() and scans up to NETDEV_DMA_RECLAIM_MAX chunk=
+s
+> under spin_lock_bh(&priv->lock).
+>
+> For high-order pools (pool->p.order > 0), __page_pool_alloc_netmems_slow(=
+)
+> returns one page via __page_pool_alloc_page_order() without refilling
+> pool->alloc.cache, repeating the 8-chunk scan on every slow-path allocati=
+on.
+>
+> That causes NAPI latency spikes and priv->lock contention with remote CPU=
+s in
+> netdev_dma_release_netmem().  Adding a backoff or cooldown after an empty
+> reclaim pass would avoid rescanning on every fallback allocation.
 >
 > --
 > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212010810.34=
-36586-1-namangulati@google.com?part=3D7
+36586-1-namangulati@google.com?part=3D6
