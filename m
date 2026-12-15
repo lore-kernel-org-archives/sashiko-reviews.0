@@ -1,72 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354792;
-	b=rYqF5JtCWty/Rov9VlsCDPcEfy8WFEBy8uq9ZgJP5mSCZOGLebsQYYaeYb1Aj2Ax8HWc
-	 Rafq5aaEYFq1Xo+h3WUW8OeHecy8qtDLuz7P8Xbxt/7c9dF4NNGH98cgPRI0/zqXCOVf1
-	 vsuyXpNv4e2Wy0MsoZQIvRij/nBnWoAIr9bsIDDRtZTeasoiFZbN/Bi3oP47HpE/Ska/t
-	 nQO+hsL/C7iRlfpTsa2lhLUjTOLGFiSAjKDOUtOKpm7cWkFb+rus65hEerIcqhlweaboX
-	 3ObCfEzqKUUY6rxME8BdqgtvISOjfi6/iF5V4VFQGwtqpFVyzrm6Ng9LdUf2xa8q6IA==
+	t=1797355109;
+	b=eH8I4dirXUTtb42PHsFhvLWoEVt+jANogvgSnKOvFOTHGAg2nKRJipZ/k7bNFunSiGZL
+	 Y9A5UmlOMPtF0wgqfJEo/sQs6DtSTJXxXZQXgCxQkS11OyllSCKnJzGPGhVR0KlfzVSH2
+	 OjRUND8bu/+4Yi3QnfVGIVyRtfk73LUlLXtCb/5mFJkWCUsXajixYRTJ1SgUXxLMfWP0v
+	 0F+BoD8HcBjRd8uE32V5an2KPMSYb4Wnpjtcr1Y5LPLwwpJpYCY6RaPD3402KOinRRxyZ
+	 uChf4b8cGd/sZGEDij3iWoj+zouetEse1n8a2ZUZJYfRDTRq7woFeoaONuWPcTGIrPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354792;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:
-	 References:Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=fMiZ7Gr0wgXa9kAq080X4JDQygY2SfJQmThNVRciNps=;
-	b=1YzgZtiuQESg+NgqTYVR5wY4lKdbneycESRjmHG/uCIzdGJSjNyua4DLVOka1mRLU2y2
-	 H3FPxti5cs4jd+ee98uzyTXvLp1rcQ2+8clQtDsrZ2XcyKPneKb1r5I/zdPVULYK4JxPy
-	 SQPU1FWMZokaKMUiaDdBxPf8yWi6q1C8I8Ig46rlLSjlAmmmFImzYS5lhqJAxzHP/J8jv
-	 TMX5RNG+A5wo3375RWrAOdNbrx5kCdUON0xQGLF3hEyK49o9PItX3N7NriA/mexv5VpL1
-	 C9cHG5+b5HpdA+RgMBTSItn/+CxzkSLETFv3tnLibk+bU+KuBgLtvBHU/ShFjqUUvIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355109;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=WvoBDGrlKEammA12OnBbvv+ypcT4cdOA/LHqKOsXeJE=;
+	b=1DRH2G9LkCXmRAJM4m7H4yfPujBbf+A2rOW43grAxFqsuxEbtd78LfUILAW/yRFaqQrB
+	 VFDuAQzyRTWJv2NyOzTqoCsOTvk1zV9ULW74gPpZrNUhBanOPJFEaC/hW5VfGNkZ+gttr
+	 WwU96m+md++9TxmWHqqSKl2n0wOtqtraIK+N542Q/KO/z7+K03qUjJDS/pO789WRzruYz
+	 OqmQvmLlFiZCU2JYmsG+FJHocFesj8LzBHcA749Wg6tS4biEpzU8axiVmMrcivgUJaNCp
+	 MIyBSj6bciZvjudI1OCPvN2D89DTKD9B28RZwXuLeNPMHcVIvkx2T+k4foU4f55KDsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=DDYF+Q7W;
-	arc=none smtp.remote-ip=35.89.44.35
-Received: from omta36.uswest2.a.cloudfilter.net (omta36.uswest2.a.cloudfilter.net [35.89.44.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ji5gap2T;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA6E3606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 17:13:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA6E3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3AC0606A31F
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 17:18:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3AC0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=DDYF+Q7W
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
-	by cmsmtp with ESMTPS
-	id dBQ5x1HqEX1kwdW5PxlP5c; Tue, 15 Dec 2026 17:13:11 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dW5Oxt88rkya2dW5OxaZaB; Tue, 15 Dec 2026 17:13:10 +0000
-X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b217527
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=P-IC7800AAAA:8 a=2j8RyKrM-my2R47OHogA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=d3PnA9EDa4IxuAV0gXij:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:References:Cc:To:From:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=fMiZ7Gr0wgXa9kAq080X4JDQygY2SfJQmThNVRciNps=; b=DDYF+Q7Wg+ve
-	kdaqQl8EHRZn46KEsPIciAsZFC+5vJLeCtZ0I88Lflvftb8qyV7tSsFiSEsgof7FP2PvqEANYvmpK
-	DUW87GFDIKyDgHvBcX2gJg/GCh0VYb1fzurkD7+AbZ+7Qa5bzVfmExU5RQU8bpfJqkHjIhqwHNxx/
-	Xaawl9JGS6ikmuWSFXRqWJwsSfvTW9r48ZGbBXCzg31eYVlDtPN1GWpsDHjo4VozvWJVqhIlqHNqX
-	IX99GR2Fs+J655XdauU75wvCeFfF1dA3iPLTubG3594EkA9ApZ1k1zn/FRCm09GiLe3/wvQ0Hij6K
-	vYS35mp9nWV8W2vtxqfnMw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:37918)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdW5N-00000001Dh4-2jKG;
-	Tue, 15 Dec 2026 22:43:09 +0530
-Message-ID: <9a3d6c83-171a-40b8-ab2d-a4631941f766@roeck-us.net>
-Date: Tue, 15 Dec 2026 09:13:07 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ji5gap2T
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so8575895e9.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 09:18:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797355107; x=1797959907; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WvoBDGrlKEammA12OnBbvv+ypcT4cdOA/LHqKOsXeJE=;
+        b=Ji5gap2T39zelwt128/edYbTvpiCk+PFdBC0VeyzNH2K7nU0f0y+tRBt+I+0OGwEe3
+         FyFX1GjAg1kqrYUeECc5z8w8XscEzHdDM/7T4tEqXgwiTl0cjkboCpjTOfA3rlhVKiO7
+         1/oDXAS4y+VIdz43/PDKh2gh3MPfyGM/gNZQVsL1ZyYXVOwtlqTn79rxZEyMiESxrmGF
+         yklXKJBsZsT0eBz+F0Qwt1fmWyqy/OGr0KpFAcnrtJxOQYYgg0Yfj2JYQHHCQ+ci0Yf7
+         ExleAyZL0TYfvoDIRACJb6T1tHyalCZHOiuUKgMHVdSOIIhMK6xEDNFpCdLYU45gUwLN
+         DAJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797355107; x=1797959907;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WvoBDGrlKEammA12OnBbvv+ypcT4cdOA/LHqKOsXeJE=;
+        b=SWlQi5O/Zf/XAwa6sm7vM4eNTeN7SkqWyeBt54ZJocXE6QWobf5DjENFJxCzO9e26t
+         iL4JJhfYb40cb/Il7MjKlxyJMGBpug/O4UJSZjsCy33K4F2mdaqK0N3JylkgTbY5VOOM
+         HKAx14UKjZ6XMug2LPeGcXyV3pXqRVqYiTkU42mHZo7wRKlGH2OtlzG/HRrf62oUPoQI
+         NBpcRABQxuGUv2rEzoTVIsRJO4z9DUj5cSQne413jkNy28Zpp7VBzi1OSWk3gzctLbBK
+         O2E9iSofayMnCRy5A+5RL1yvzwdVgwkONKfLmcaUCqk+Ik7RMun+0TchRZZw0YIeGJae
+         NcBw==
+X-Gm-Message-State: AB4q+uGgypVLUSkJz6n87IEofa3H4h6drXAAp9ZndIDeqrJu9Gs5iHty
+	80Vgj1+0UhENo2CVYca4amQ0+B1GTN6gm35YcOlSLUJRiNAfo59w+ZARAdhyzIi62tM=
+X-Gm-Gg: AZFdTZej7j2aTvdgzDeufQp0Z6wc0WV1AqPXJEkAsLjKxWUXuWsd8LHHbE7R73XgdGU
+	lmKtBs9hjtoxxSDqGA7rlWpfI+/24t+2tT/i70pS4cmhkUEqxSIKicua/CKTYzNR8ZrHQCOTrL1
+	YG5W/Bhu4tWyQ7rT3jdluyLoTpVzVAJLVL5yzcL4GeUEUxPl1f4OXADt01lI3YA5oFHLxy5+upm
+	1NZoThKsgRR3NGM9hsWYlEXUng7/IMoEP4uO1M9UpvwouPsof/4huGgW5lqrkS5+4gbR1TMTQnJ
+	pGwaxCuqttKC+DDHJy+olACHFmlyIRodLdVguKMZDcXST/ivZcA84S/WIwLvyHaAuQOYLyEXSsN
+	hsUoDshr4BsadHnuKkJW8ulbBjLdFh8wpoC9N28nYp1ORbfaJOpwyIP9efDwqM7V5U9TVHFpqQ7
+	trghdXbb1CjWW2Df1l2YgC/fERk1TNh0xKRGhaia3Hh00VpTse9M5MbTXdpHtMhcWuUaRYNOEf8
+	vAyU+Xvmn/h4tkhGzX5dHBRv8uUmITiFZgcdbbT/KgY1kd/v8p5khpWn6YhNq0ShdJYB4CYR9mY
+	9XreVhRHEjyTpcj3cVTPlCEzbUGQqkXiKRSTnyzGwHJMSBhHXDjzwE631r/mg1Wr6Sk=
+X-Received: by 2002:a05:600c:4e08:b0:4bc:2d18:a4a with SMTP id 5b1f17b1804b1-4bc368921aamr190742275e9.18.1797355106583;
+        Tue, 15 Dec 2026 09:18:26 -0800 (PST)
+Received: from [192.168.1.107] (122.37.152.10.bcube.co.uk. [152.37.122.10])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm127661105e9.15.2026.12.15.09.18.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 09:18:26 -0800 (PST)
+Message-ID: <0342db30-e6a9-4012-ac97-8587a04bb768@gmail.com>
+Date: Tue, 15 Dec 2026 17:18:21 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,151 +90,71 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 5/6] watchdog: w83627hf_wdt: Remove manual watchdog
- refresh
-From: Guenter Roeck <linux@roeck-us.net>
-To: sashiko-reviews@lists.linux.dev, Paul Louvel <paul.louvel@bootlin.com>
-Cc: linux-watchdog@vger.kernel.org
-References: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com>
- <20261215-w83627hf_wdt-improvements-v6-5-5c8f4498d1aa@bootlin.com>
- <sashiko-outbox-271079@kernel.org>
- <ae11c167-bc3f-485f-8ceb-dcf943b9b285@roeck-us.net>
+Subject: Re: [PATCH bpf-next 1/4] bpf: Add per-CPU data, fd_array and arena
+ features to enum bpf_features
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <20261215-token_narrow-v1-0-be792d64622b@meta.com>
+ <20261215-token_narrow-v1-1-be792d64622b@meta.com>
+ <sashiko-outbox-271112@kernel.org>
 Content-Language: en-US
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <ae11c167-bc3f-485f-8ceb-dcf943b9b285@roeck-us.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdW5N-00000001Dh4-2jKG
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:37918
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 15
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfAcbwOlU9GR1AcF1W1JXdSZpMgFkUmGLcZT8Ka5FyDHOceKSz6b7tYYBR6uxrF++HES9MDUo7bLRHEVi4Lw4YDYXmnfKDivOnQwMZdGiqe9KcvwTwYSM
- v0Q/LCISWcTK7H13+r5RAhnrdx2qd4/3X+LUB+I2aZe9BN9WjWmxXFa/bBqY9y+ybMxGzlf+l9nKMg5r7KfBsKSm3opYBisBx1MhBX9B2HwlC3oROeA7PzGG
+From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
+In-Reply-To: <sashiko-outbox-271112@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 12/15/26 09:05, Guenter Roeck wrote:
-> Paul,
+
+On 12/15/26 4:50 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] bpf: BPF_FEAT_PERCPU_DATA unconditionally advertised in enum
+>   bpf_features
+> --
 > 
-> On 12/15/26 08:36, sashiko-bot@kernel.org wrote:
->> Thank you for your contribution! Sashiko AI review found 2 potential
->> issues to consider:
->> - [High] watchdog: w83627hf_wdt: removing early_disable breaks ABI and
->>    boot stop
->> - [Medium] watchdog: w83627hf_init() clears minute mode without
->>    refreshing timeout
->> -- 
->>
->> commit b2ab0ec9c88bfa71cbdd27f561b66c8749bbff64
->> Author: Paul Louvel <paul.louvel@bootlin.com>
->>
->> watchdog: w83627hf_wdt: Remove manual watchdog refresh
->>
->> This commit removes the early_disable module parameter and the manual
->> timeout refresh from w83627hf_init(), relying on WDOG_HW_RUNNING and the
->> watchdog core keepalive ping instead.
->>
->>> diff --git a/drivers/watchdog/w83627hf_wdt.c b/drivers/watchdog/w83627hf_wdt.c
->>> index 58b2e14cd534d..5fc8d48e4fb35 100644
->>> --- a/drivers/watchdog/w83627hf_wdt.c
->>> +++ b/drivers/watchdog/w83627hf_wdt.c
->>> @@ -59,10 +59,6 @@ MODULE_PARM_DESC(nowayout,
->>>           "Watchdog cannot be stopped once started (default="
->>>                   __stringify(WATCHDOG_NOWAYOUT) ")");
->>> -static int early_disable;
->>> -module_param(early_disable, int, 0);
->>> -MODULE_PARM_DESC(early_disable, "Disable watchdog at boot time (default=0)");
->>> -
->>>   /*
->>>    *    Kernel methods.
->>>    */
->>
->> [Severity: High]
->> Does removing early_disable break userspace ABI and boot-time watchdog
->> stopping?
->>
->> early_disable has been a module parameter since commit be281588d0bb
->> ("watchdog: w83627hf_wdt: Add early_disable module parameter").  Dropping
->> it makes modprobe fail with -ENOENT whenever /etc/modprobe.d passes
->> early_disable, preventing the driver from loading.
->>
->> Setting WDOG_HW_RUNNING also does not replace early_disable=1, which
->> stopped a BIOS-enabled watchdog until userspace opened /dev/watchdog.
->> With WDOG_HW_RUNNING set, watchdog_cdev_register() keeps the hardware
->> armed and pins the module with __module_get().
->>
->> If handle_boot_enabled is false or open_timeout expires in
->> watchdog_worker_should_ping(), the machine will now reset where
->> early_disable=1 previously kept the watchdog stopped.
->>
+> commit e99b95a94230c2dcf898f499c5d8b4ed2d27fc99
+> Author: Mykyta Yatsenko <yatsenko@meta.com>
 > 
-> Sorry, I guess I wasn't clear enough with my suggestion.
+> bpf: Add per-CPU data, fd_array and arena features to enum bpf_features
 > 
-> The idea was to keep the module parameter but not use it and
-> instead display a warning if it is set (possibly only if
-> HANDLE_BOOT_ENABLED is disabled).
+> This commit adds four entries to enum bpf_features in kernel/bpf/verifier.c
+> so that libbpf can detect per-CPU global data, fd_array_cnt, exclusive map
+> checks in fd_array, and full-range arena offsets via kernel BTF instead of
+> probing with a SOCKET_FILTER program.
+> 
+>> diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+>> index 7ed3721194b23..8dad1c45e80ec 100644
+>> --- a/kernel/bpf/verifier.c
+>> +++ b/kernel/bpf/verifier.c
+>> @@ -56,8 +56,12 @@ static const struct bpf_verifier_ops * const bpf_verifier_ops[] = {
+>>  };
+>>  
+>>  enum bpf_features {
+>> -	BPF_FEAT_RDONLY_CAST_TO_VOID = 0,
+>> -	BPF_FEAT_STREAMS	     = 1,
+>> +	BPF_FEAT_RDONLY_CAST_TO_VOID	= 0,
+>> +	BPF_FEAT_STREAMS		= 1,
+>> +	BPF_FEAT_PERCPU_DATA		= 2,
+> 
+> [Severity: Medium]
+> Should BPF_FEAT_PERCPU_DATA be advertised unconditionally in
+> enum bpf_features?
+> 
+> bpf_check() emits enum bpf_features into vmlinux BTF unconditionally, so
+> BPF_FEAT_PERCPU_DATA is advertised even when per-CPU global data is not
+> supported.  percpu_array_map_direct_value_addr() returns -EOPNOTSUPP on
+> architectures without per-CPU JIT support or when CONFIG_BPF_JIT=n.
+> 
+> Even on supported architectures, bpf_do_misc_fixups() sets
+> prog->jit_required = true, so bpf_fixup_call_args() rejects the program
+> with -EINVAL when CONFIG_BPF_JIT_ALWAYS_ON=n and net.core.bpf_jit_enable=0
+> at runtime, which a static BTF enum value cannot reflect.
+> 
+> As a result, libbpf (in bpf_object__create_maps()) and BPF CO-RE programs
+> checking BPF_FEAT_PERCPU_DATA will falsely treat per-CPU global data as
+> supported, autocreating .percpu maps and failing on load with -EOPNOTSUPP
+> or -EINVAL instead of falling back cleanly.
 > 
 
-Maybe just something like
-
-	if (early_disable && !IS_ENABLED(CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED)) {
-		pr_warn("The early_disable module parameter is obsolete and no longer supported.\n");
-		pr_warn("Please enable CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED in your configuration.\n");
-	}
-
-in the init function.
+Good point, but I think it's fine to advertise unconditionally,
+otherwise we are bringing to much complexity into libbpf to
+probe this feature reliably.
 
