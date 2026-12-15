@@ -1,100 +1,183 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797338483;
-	b=HK5XnkxdSgIl1pXEiyMubg4Q3V/n/jLJ0RpEEhXMHlJOJsuTfS3mELTIbd0hgonMwOwC
-	 4KN13E5bQm4YEWXWL/mhCbec0htfLb7K4aYLpA/q4MmY+Ptr0rutQLxtdgG9ulG5zv1r7
-	 UlCy+xcoD/hQm7Gld/eWB5Ty3O0ifBX8o7S2mueKxYyw2eFal0hGI6Ezvd68aZseB0hwO
-	 3GC8gQ/9PAYKlm+4TknOkKew6fvQOiGyMa41B4847FcowG+l/2mYVZn18LLUv2hdyLUMN
-	 mfTOt/ZDr9ub0qTXvqpow7FPHq0L/cbIruDkO8i90oPIDMn8ezRZXYqEPch5nxuZ6ew==
+	t=1797339120;
+	b=10PqbfUxchpvIst/ojXbelPXU9DW1/NttXkKMSmuaqkUgWmv9mp3ppiSiFTn7zF6lncY
+	 1jvAy952wyh4M3pKBpsElTbxnwtOhMVamZClQy5wwVK3qRi1ARRqyuJV3rdBTb2hr4LEW
+	 /dsQPPu3Cmh1W6S0seulJ34j9ySoqTs0F4raNQVBoFKygpbba5x+sL9WaPg2/igKNQkI/
+	 Ph0uJ6Z+z/v2sWjP3X2KtOpWMGNjDwf6RcknX7fwCbNE4FHt8qhOfTAUTMe7ZA02K2Mx5
+	 PVnTOfFnwOLipxVv1f3J7vqA5+3Uan4i3b8DP0d6bb9NdEEyxfyJCXwZGyxeuDACXGw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338483;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=AEx7G0M0STstsSQHRMrn2xDwMUHTKgPxqXFYzJDrNEI=;
-	b=QM2h8rmtUSK+v85S3MCoolkCsOAnsxAz91E/GkIhfnHzTsJFTvITwEX4aCEJCS+jICbv
-	 TOPxg2Wn8ZqDQhzCwiKMfqx5ilQTCZtxU55ayMXAVWO04+zmkpycTHSsw8JTmLsNCLhm3
-	 f3PBnBXP5q/sClWNzbpkRiaPaWMszVYfUC0KA7mv+0P9ceyvlmXPCamqfWTQA3YxIq4hw
-	 w5E5izdJwxLvE4miMZzESPlw+L7jpxW6toSCpHQWoWm5zqbROMAHJQMEwHVmpjcIHzoom
-	 7wQu4w7Zve74kSEi6Fnv+eZgs50DGLNIGyDCPppi1oX31AlYUX1R9V+ng88LkA1OWDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339120;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=O+grAj5vtFY0GF807VnAqjkDyWU0AFndXa6GQRa2rUw=;
+	b=aflpWrxIySX09QmfnMdiCSJzahun3MWUM8voHGO7MrE/jKdG4B0yO8/jRAslWG+0hAdy
+	 neKxKSwqkN++pOllAF8IVzURfjLf+WSKe45XASY3qcwX2tDItO/RAuJYFmNfMT3uM0ZEY
+	 2V+v96BAebBpJNVNpyS+RR6bBZWKWEJD+UFQq2mzoBM96l+C7KJzEOJbna5MZZxiccQrJ
+	 ObfcD5hqxj6yVBfYzyomMS9Bfk5sdlAhHLDgE2st2jmOyWmYy8yEBM+G37+PcfXRlFdYQ
+	 1R0ez616VjsRLIxxb/bp7LgtTxWnJx5JIcMRKZuuP0HLHqjxZOAk11cbO2YQlH+0qWQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZDz0LEma;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jw4zZqXj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA10606A31D
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 12:41:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABA10606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50CC8606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 12:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50CC8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZDz0LEma
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-55eaf398dd6so4231321cf.2
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 04:41:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797338482; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Rh4iH1moqM904FmvpxB96/heAZpIJfYgStrCeLDDCxYvo+0/tnQH0TuS59cQ+r50DN
-         Sf0PcPwzz74suLMqm2cSOykUt3NaA6hdl/79OMnWpsNY2/0kGRyopOokDTfZ8twlmKNj
-         Ge/ZFFsOe7FDNPckRIFKmy3KyfSxSALXWX8Ua8363E4tJCNSf3aoWmEsAqiE6V+WMUhE
-         50/Sp6waPrWpK9PnaNtJcXQcb6LafBfpD036N6jvO3YAnYZZSUqaBX3FTpcQ0PDzH8Ww
-         2kSPJiL9beYeUfHHnB2Je1Ljo7+ouTWLHR/ktZ6JkzzidQgHRqfhzmZk0VbeIhjNjcs+
-         NGxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=AEx7G0M0STstsSQHRMrn2xDwMUHTKgPxqXFYzJDrNEI=;
-        fh=ovoIV3eSQ8lwoP46mLx/1hpCZWJRZmZt86CkqVtrYmc=;
-        b=O/e7wMh6Bko8AHBetQSdYCQR4m/DHHzEMBSKmzm9IMqKEcGXYhgXSUuqnSJCM5nv3B
-         T8FO5d/VaLTcQPGUQdxTCiM4Nnm/X2dWYvYojvvlCv0OH/ozGb6wfT0jPc4NHNrDLRPR
-         eTmpvvzrIkoDJPuEjBAcYX0pzN4bJE6PSUM9rWMXyurKvbfM7JaER2F4WMB3dO1kLCOb
-         9BnDSstIRUgP+/RLHbcQheuEeRRVOUIQ2wwf1OgeRWgxR/dHtHeUOu9enfrVyjXKy1To
-         nCfXpdDFc8oKc9JO/BmQrP7tdOxX3KHhGVGbSRBvd/3MLK1l5hFqQjxkzTtX2avfhjxI
-         0PiQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jw4zZqXj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797338482; x=1797943282; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AEx7G0M0STstsSQHRMrn2xDwMUHTKgPxqXFYzJDrNEI=;
-        b=ZDz0LEmaAbtd0lKCxFCzVPV/aqBmWVz1Khj/GC87g9qL/v16Eb1qzuaKsdWFVAvcAP
-         tXkI4kKLTnd0g7jUFzaeSO1rIkhnNSbWuqC14KxQgbNOUdKTD+qkJnjf9l6TAWy2qnbx
-         vNIoQF8XdHppuel1qemWyffSDu9MSg17j+L6s6GeoTKI5K29JLC3znJV9TjOzb9AgJGN
-         PKsLPSssCvZP/oYCj5KJwySUFCzXDzi40+AtaccTy2k7DDEbTFMTMg9zmmSRbFie2psi
-         W3J4K6fRGg7yNYUrtp3akv3+o8KVCK80KNIVE7pJUQEnQslAEjwzGQ1E8vzFdkTRldHG
-         3fTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797338482; x=1797943282;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AEx7G0M0STstsSQHRMrn2xDwMUHTKgPxqXFYzJDrNEI=;
-        b=CEUy4lWcPpLVGMjocVOc6Fleqzbau3Ij/edzgV9s3A3duBZ44e+dGcoLj/r34mZWR1
-         5IMHlq1IwzY8reOst5+bTGWYTszNQ63hw7X56iEW+6b+pk4QvCR0wS72l7g0mnmkcH7d
-         7ggQC4CTL4etmMKFB9D422tzFoE7D6dWou3xttlHkOYzREFIxCCMw52mBacHXSkY22uK
-         O0D8FECbb9oJursxjj0/ZPY92RHDPtOsRHXB3OghONCBKyoOQ7K9V1xo9OqzCsv90rqD
-         9g4dIr73mEv7TggFv7AGphmq+GpU5N/2NgKyDU08RwHtgG3vXqsGLW4dAxHorCTNLbBu
-         WiYw==
-X-Gm-Message-State: AB4q+uEJZWy9vztHRKLninIZF+u3nwt2Wa0d7R6jbUim2m/jKEKX2gZm
-	CVsZCRUsrf/i+AbZKvwmnF1Rp8+3EDY1s42nlQB5G1+M7dgTX8KPJHzQtaGLUzSf2ARZ69xN/6W
-	4HsNq5zvWjVhnGWYX+p8WkWOx3BpOQKhh9A==
-X-Gm-Gg: AZFdTZf1U6oA7pb1PZbxHvU0by+Ednc09tJHwe7/e3nllKOOHv6vA+T+DJbzHNYuzKV
-	JcEv3vGLLkE63+NZBtXRqTac1t8l1LjdU0bar/ZmGgqSmacDTfyS6dt2QHRdIlbVk4sfQDqbCN9
-	p+/s+oqAnqN2bJ0xcxSMhZMoYYT4lKuYNvwkAftDkC8WMLxgkEeMyfm4YomXgXlSgo4sLbz6GwG
-	OOBk/N8K7BA6UwBfsl/Pvbo21vAaFeBfgCWgjA9O8u/latJ3jAFWfsSBsW3zAohAgR8CEKqSLnk
-	LGifZv/+rq7CSrSLoZuhuNUg7oR8N1sxyQGBx3I59V1rrI4XO9H94TDoFJZ9ebrD1bLGTacLE5Z
-	dXJ9Cvc2hLmax5dBWN9LCcus16VY1wIe87ieICRfxmYXRtC/n6sckK5JulTZEGpoShm6TVVVP6s
-	ggvEBpdwI2w6B75H6j
-X-Received: by 2002:a05:622a:353:b0:55c:9b4f:f35f with SMTP id
- d75a77b69052e-55eab5b3069mr169132701cf.49.1797338481482; Tue, 15 Dec 2026
- 04:41:21 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797339120; x=1828875120;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=O+grAj5vtFY0GF807VnAqjkDyWU0AFndXa6GQRa2rUw=;
+  b=jw4zZqXjWouHWaFvNpoCdU+mebTQRhN2XhS2scFkYmKHIqfKvQSK7mzw
+   i23ok622UgQlRLdPWtedQ92y/I51s4CFoyuJnXTpNKTHUnhgZaCTJd34v
+   Kb64OksZ1tJlwgzNlfnBzE7F+wA0cqgNGG2bKblI//yz1k74Cb+bUktG3
+   zOKHDjrX/VDTxdHx+y1N2XZ56WOU7WY8Iit3/xj2aVinNlbCK5+BSSGwp
+   6WztE7+Ek6CXZs61Tws/TX/Sujccsrse+XJpasMTeg6dsG3ILHyHEOg8W
+   XreYoqQZFiGLvI3wALMb/Ht139Wl8lp2qEBN4rDHx+UVvO00HPLUaXhoH
+   Q==;
+X-CSE-ConnectionGUID: CJx+swlbR+eVkHYqtyRDQg==
+X-CSE-MsgGUID: TUL0Z2VwRe61EMgK6HBk1A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6341905"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6341905"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:51:59 -0800
+X-CSE-ConnectionGUID: kBB/vPC9TfKUngr5euO6sg==
+X-CSE-MsgGUID: TNvvYkFvQcm6Pb24/wXofw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16938400"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:51:58 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 04:51:57 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 04:51:57 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.4) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 04:51:57 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MpBCXvRO9Kn4+6AS/YzPKzWfUfyRD840nkpPgwIuJ2MiDnBcC9jl35Lmef8oikulfD6/jkBbqZ8WNC30nK7vfWcZ2o/V4Oy1Zqxdr0HnnnTHQAyZO9BTSrLY77zPLkUWF+DfTjvfjDtOAyVyva+5NUMTmzv84rlW4ov0G+Di6bOcrMnUSY56TyYOVFX6T8r+TcOOfqJgUCBrdux/WY80cIdqKq2YhVtEtCQ59S3MU6f6HNC59CIqgBjWSsyJf0yuYtklI84oi5zvX1btG3I4vwl8ceMIAkW8DRo8AuINCmJEIKrsmQ+Mv6qToKQwOCyuivyln4PIVWLljkydDld2tQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=O+grAj5vtFY0GF807VnAqjkDyWU0AFndXa6GQRa2rUw=;
+ b=qSxGVAVrH6LMMKmZCFyLbbrB1HeTvtHrYPyTWdO1o2JD0M+5aGV1/QrLnocIpdhHRvZwWJnZYyIkBuvDHQZfu+AHtHrj7aa/h8oHY+V029W+C+0eMRae3CClWeCZ+qFUIfI+qUIg63MKSYIhTck7Pc+ymE4PCxgjCScQOQjLOlZFsoJOhqU2806Y76iZ5uxKRM8CpHjo8tUIPXcX1f2agSrReNkbmfYzoES5lM9zc0d/T36QA0eUdxINwfbuxnn573O9c+qdBNM1fhHgHlkiAESyr6ocmET/vTEOeOK68enJSZLh+6LBjN/6PBU2INdDDooyPtlUcpIdQfL5+S5QDg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from SJ2PR11MB8424.namprd11.prod.outlook.com (2603:10b6:a03:53e::10)
+ by SJ5PPFD56E32CC2.namprd11.prod.outlook.com (2603:10b6:a0f:fc02::859) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Tue, 15 Dec
+ 2026 12:51:55 +0000
+Received: from SJ2PR11MB8424.namprd11.prod.outlook.com
+ ([fe80::3df:33f9:59a1:da76]) by SJ2PR11MB8424.namprd11.prod.outlook.com
+ ([fe80::3df:33f9:59a1:da76%3]) with mapi id 15.21.0688.013; Tue, 15 Dec 2026
+ 12:51:54 +0000
+From: "Liao, Bard" <bard.liao@intel.com>
+To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>,
+	"sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
+CC: "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+	"vkoul@kernel.org" <vkoul@kernel.org>, Pierre-Louis Bossart
+	<pierre-louis.bossart@linux.dev>, Mario Limonciello
+	<mario.limonciello@amd.com>, "Dommati, Sunil-kumar"
+	<Sunil-kumar.Dommati@amd.com>, Venkata prasad Potturu
+	<venkataprasad.potturu@amd.com>, Syed Saba Kareem <Syed.SabaKareem@amd.com>,
+	"Poojitha.N@amd.com" <Poojitha.N@amd.com>, Bard Liao
+	<yung-chuan.liao@linux.intel.com>
+Subject: RE: [PATCH v9 15/24] soundwire: amd: guard IRQ work with
+ interrupt_enabled and clear STATUS
+Thread-Topic: [PATCH v9 15/24] soundwire: amd: guard IRQ work with
+ interrupt_enabled and clear STATUS
+Thread-Index: AQHde/E/KvjxTuoLl0Cdmb4GUHOCQ7c88ceAgAAkHICAIRWDcA==
+Date: Tue, 15 Dec 2026 12:51:54 +0000
+Message-ID: <SJ2PR11MB8424CB448DA14B8864EA4275FF5F2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+References: <20261124085033.682755-1-Vijendar.Mukunda@amd.com>
+ <20261124085033.682755-16-Vijendar.Mukunda@amd.com>
+ <sashiko-outbox-230818@kernel.org>
+ <76a41227-d450-49a0-919f-156da89c43d1@amd.com>
+In-Reply-To: <76a41227-d450-49a0-919f-156da89c43d1@amd.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SJ2PR11MB8424:EE_|SJ5PPFD56E32CC2:EE_
+x-ms-office365-filtering-correlation-id: 26f0f245-c1d8-4b1e-3d36-08df5aaa327f
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|22082099003|18002099003|38070700021|10067099003|56012099006|261102123227099003|261028144727099003|261021123027099003|261026121527099003|261022075727099003|261022105027099003|261026140227099003|261009223027099003|261021121427099003|5023799004|4143699003|11063799006;
+x-microsoft-antispam-message-info: odgE06OUBhfRmCphT2WP8mxK4a9b2/ZER3ZVtQ8+wAyKlqvDbrtejbuCsFh5OZJg83Sye9aDJqPe4NcM79JLuBQboe3wShJahUCQqCD0SehoQJbwwRxwFjvxbpI8sS4PqHDY5eKMMfObZnWzfVr3PCMcLfBkaFqt+ln4IN+N692SXLDK4WWpxjMo5+BLZjh7rIRL6QPA81SxU/lW54eDzMGI2MZktXBI+pahaFSPJQMYTQlWzqHivBvxJvg+hni2oMCJPtJFw+BYY4ryNroHIpnhxXtn2uVLWI7atucb2dxsglYHpNgsBUXz6tRfG1GKzSqV40u7rTGzKHqsUhR/pIkWZ/wMg1F/u58gag3R5qCz+i3WBi8FnkNlgnXZSfGGBbf2bfxtbwnAU44kv/dS7Ohg9AV4A8PesHKza7/XFrLPjTfqX5tBghxG+K4LOmIvuacemqWN0jgKS1pNh58Aas7bYWtizsKlXjpVvW0eRejVr6Wd4uXg+o+lINBVF2/HnPMGJ4YEOFhjlZk2CmslIWB1d6uBkgg6KtEroelyd9EQJdikR9d92r4rneEjZf0deXNqbAorPfEUbiQ+VL6ulffxz9bZcHpRj1HD9Cd3F+l7P2TmCYwA/prkuvHH+Tf+WOU0dvVWxIA8P1hpq81j6SlWnYrjVOYSu66bru7kKMQCkRIVpJEBE76WNmwxZo/SKfBKOETHnMJNqHJbvm6k1m5HD6OiHYZV3MeDYrY29H4=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8424.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(22082099003)(18002099003)(38070700021)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261021123027099003)(261026121527099003)(261022075727099003)(261022105027099003)(261026140227099003)(261009223027099003)(261021121427099003)(5023799004)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?qs9NtwlgI3vaV3/WehoUk9gCymTv4eGjIMvwRoWUHS6zq4ymVEMsSVFpz9?=
+ =?iso-8859-1?Q?00Dj+DrT+YnbX0AXeat0QQrPVcoj2UlsXYnUT8zPCTPJm5bkDibcavtFfl?=
+ =?iso-8859-1?Q?ME+r/+KQkbIb0PKgd2vZLfX2FJ+FuA86N71H7GW1fMZc0JHweU4AXS6wj3?=
+ =?iso-8859-1?Q?2o8xNfUB89W+hRLAm3G9eF6QBuTbZkRdlNjB+TBXALEeATlMQs+r0ohO2U?=
+ =?iso-8859-1?Q?cl7phl3SsC/EP7xn8VhFiw60KGbvt41T15hVNeInlOFNWPw69DgjQQybrc?=
+ =?iso-8859-1?Q?l3LoEbN9YTmyHbkVZxOyhrxTtOqdurQcL16qT9yTx9P9tYvPHUi/kUfsyX?=
+ =?iso-8859-1?Q?AQ/cuyFlD8cO/fVZ4O8rpAZsaJGIgil8eqYmFwlCysf50bA5xYxUStkfkr?=
+ =?iso-8859-1?Q?04+liZfsA+azwyB6VPmKW35NsulNj9SuJgkMtrQLGR7gG9hAXosCMiQwJl?=
+ =?iso-8859-1?Q?piq4knayiFAqN7DbESVHP9ZSov3+8K41gq9sn19NuIh2433oFLLbspQw+V?=
+ =?iso-8859-1?Q?Io/VbDAlEF268VsldFRWt3m/+YdL4R0Be3P5Km+whv6xSqaaEQ4zzoZeNp?=
+ =?iso-8859-1?Q?Eb0yvba5JQRAGLyVq4IxCGpEmTrURwtjYe35+GrznvHdJ7493zIBqP/yXj?=
+ =?iso-8859-1?Q?KqDdPnUJx88JSZI7FjNPuEqWVWqLTnBHGtjCEZbRjXueX801L7AGoGPA+F?=
+ =?iso-8859-1?Q?JjrGbuiSfzzV5DIQcXDPe1vTO278LMKUORNj89+Xyz2VhLHBEo+XfS37X0?=
+ =?iso-8859-1?Q?KqXODkWnQdhbhkX7sK0UGh9gZb9L3OkSa/jeUXDsDpHGTa5y8fIbXiV/eY?=
+ =?iso-8859-1?Q?fxhHnxIWGqFs9ZA1L7POSKqs9ElCmknwjUTlOghOGC5GTCnDjLPGTmOWbt?=
+ =?iso-8859-1?Q?+qYF/kHFfA3FHObFw1+cK2VUEgC1v0vl+i6e4jWwi3Wx0r6aBTMsAfo4GK?=
+ =?iso-8859-1?Q?38vh6G92KhYOGnafAtt0X7WVVjzPnKRp/gyhIGEAMEOJD7IWmdmw8NurTY?=
+ =?iso-8859-1?Q?tZDqjXx8FVoqMW9uYvskOncvGH0CNqCowMD6p7bizp1ZXnJ8xvK6t59DaA?=
+ =?iso-8859-1?Q?EfZxNgWGCCgbJIk1+VZ4NHcoW2hMdUt/qjMK9vwAJXU7AJiv9eQao43eNV?=
+ =?iso-8859-1?Q?K2VFxs9y4eLJkmTaOYi2pnf+bX8/pRmjSHWu2bFL5kM3/3q9KVCC5YOyrd?=
+ =?iso-8859-1?Q?8YlRG+dHf0fecdYT5HuSZ/aJcOqXDqXuegWofFSeqdbEUEN85xi4cR5gsr?=
+ =?iso-8859-1?Q?cRpqwWK1hW2kPwvDoJyCIeXmWErnv6muAyf38UbXTdVv/CSkIxS7HAjZhB?=
+ =?iso-8859-1?Q?G3iCIpsOxHCvF/ErWlTOyWxOgfO60ecfhw8mwlX1fMfLV/m0Zf2Bv2yR0w?=
+ =?iso-8859-1?Q?quvCt1ubhkFMVmqU056+TiRShYKUYktbP28RlI+aFjdXuU+3jfaoGxspqW?=
+ =?iso-8859-1?Q?50U6rhlVf1Mh6M1KxH0/JnjzYNMagfLVzZdn+womT11SjIJQdDIt1BppDC?=
+ =?iso-8859-1?Q?0hlGRSz2Of0kUlWGDBW2lVRhf49qfSf1UL89swJHxPlHw3CayPksEmHpLa?=
+ =?iso-8859-1?Q?TFDcArDL+f9x1Je6/vE9fnsfiCFkxp8nZq8/3CCXhN+hwPrTcCuX3PA8e6?=
+ =?iso-8859-1?Q?TWSFlqo5JzS2sgxsLS583UUieMfi94oV9xsPXb2Sm6HMnJOQ2vwIThuuB4?=
+ =?iso-8859-1?Q?TX1hX1zj95pQuUfhe/8Un0gU4fBwovtfKKJZMwGes1ZutXZ7X1Ni0uBSH2?=
+ =?iso-8859-1?Q?PfEJhndT4ssfMP5oBluj8jwE2k5YQOJu0eM0n8wIKANahI?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,106 +187,237 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-sdhi_hs400-v6-0-03c8ec67199b@bp.renesas.com>
- <20261214-sdhi_hs400-v6-3-03c8ec67199b@bp.renesas.com> <sashiko-outbox-269267@kernel.org>
-In-Reply-To: <sashiko-outbox-269267@kernel.org>
-From: Biju Das <biju.das.au@gmail.com>
-Date: Tue, 15 Dec 2026 12:41:10 +0000
-X-Gm-Features: Aa3M54ownGpLQMb3fDMP74Ni70ttDm9r7bGiaC5dED1BtNEiS2Siynsb7lU2zlc
-Message-ID: <CADT+UeAB_p5uaj9fTC1DFJycGEavNpF+K7pPviNDEoAqRBBwgQ@mail.gmail.com>
-Subject: Re: [PATCH v6 3/3] mmc: renesas_sdhi: Add RZ/G3L HS400 support
-To: sashiko-reviews@lists.linux.dev
-Cc: wsa+renesas@sang-engineering.com, linux-renesas-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-Exchange-RoutingPolicyChecked: ABBpeFG2oAu/c6wv3qWVh/tPzq9T/N3pnTzTzHTgV/LUBERFzfdzXZMzNfVOvUuDKGhAaOgw1fH8ifok6lZ37mu+HowkTZKEhVXsZ27FM2uYDPiNADHdVV11ElEST5NQb3MKYHr5B3R+lb9abLtzdB5PbLEJOwUymYXz722j7QNUAPXz96x3Nov7m2+nG/I593aunPblgP57T9/t9u50JitfwnjJhB28E5V/Zy5RumPczUz2cwl3jw3lBEcZ33IQ6rR8zgUuMlFzM/hQ33OwqA9GF57ZGUsIlzfJUPHF+vuRFkrdRaotO0/8BkXawlFPQec3k7e2Ot6HiIx9vJau+w==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8424.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 26f0f245-c1d8-4b1e-3d36-08df5aaa327f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 12:51:54.7054
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: +DPyCwkQqX7zlCPH9mRfpugdhv8qHjlTChqqigzSzybZcYpXZ/sy3SoLSG7ke38+zZ/VH/P0PyNTP8sJPEMLQQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPFD56E32CC2
+X-OriginatorOrg: intel.com
 
-Hi Wolfram,
 
-On Mon, Dec 14, 2026 at 6:38=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] mmc: renesas_sdhi: asymmetric mmc_doing_tune() bypass breaks
->   HS400 retuning
-> --
->
-> commit 3e342f71fed57a33d965d56f76eb955060cd052f
-> Author: Biju Das <biju.das.jz@bp.renesas.com>
->
-> mmc: renesas_sdhi: Add RZ/G3L HS400 support
->
-> This commit adds HS400 support for the RZ/G3L SoC by introducing the
-> TMIO_MMC_HS400MODE2 flag, programming SDm_SCC_HS400MODE2, and tracking
-> active HS400 hardware state for clock and divider handling.
->
-> > diff --git a/drivers/mmc/host/renesas_sdhi_core.c b/drivers/mmc/host/re=
-nesas_sdhi_core.c
-> > index 0e105512babac..f9a7aff6a7e3e 100644
-> > --- a/drivers/mmc/host/renesas_sdhi_core.c
-> > +++ b/drivers/mmc/host/renesas_sdhi_core.c
->
-> [ ... ]
->
-> > @@ -149,14 +150,22 @@ static unsigned int renesas_sdhi_clk_update(struc=
-t tmio_mmc_host *host,
-> >       unsigned int freq, diff, best_freq =3D 0, diff_min =3D ~0;
-> >       unsigned int new_clock, clkh_shift =3D 0;
-> >       unsigned int new_upper_limit;
-> > -     int i;
-> > +     int i, max_shift;
+
+> -----Original Message-----
+> From: Mukunda,Vijendar <vijendar.mukunda@amd.com>
+> Sent: Tuesday, November 24, 2026 7:28 PM
+> To: sashiko-reviews@lists.linux.dev
+> Cc: linux-sound@vger.kernel.org; vkoul@kernel.org; Pierre-Louis Bossart <=
+pierre-
+> louis.bossart@linux.dev>; Mario Limonciello <mario.limonciello@amd.com>;
+> Dommati, Sunil-kumar <Sunil-kumar.Dommati@amd.com>; Venkata prasad
+> Potturu <venkataprasad.potturu@amd.com>; Syed Saba Kareem
+> <Syed.SabaKareem@amd.com>; Poojitha.N@amd.com; Bard Liao <yung-
+> chuan.liao@linux.intel.com>
+> Subject: Re: [PATCH v9 15/24] soundwire: amd: guard IRQ work with
+> interrupt_enabled and clear STATUS
+>=20
+> On 24/11/26 14:48, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [Medium] soundwire: amd: race re-enabling IRQ masks in
+> >   amd_disable_sdw_interrupts()
+> > --
 > >
-> >       /*
-> >        * We simply return the current rate if a) we are not on a R-Car =
-Gen2+
-> >        * SoC (may work for others, but untested) or b) if the SCC needs=
- its
-> >        * clock during tuning, so we don't change the external clock set=
-up.
-> >        */
-> > -     if (!(host->pdata->flags & TMIO_MMC_MIN_RCAR2) || mmc_doing_tune(=
-host->mmc))
-> > +     if (!(host->pdata->flags & TMIO_MMC_MIN_RCAR2))
-> > +             return renesas_sdhi_clk_get_rate(host, priv->clk);
-> > +
-> > +     /*
-> > +      * hs400_complete() runs while the core is flagged as tuning, but=
- the
-> > +      * HS400 divider bypass needs the parent rate to be reselected.
-> > +      */
-> > +     if (mmc_doing_tune(host->mmc) &&
-> > +         !((host->pdata->flags & TMIO_MMC_HS400MODE2) && priv->hs400_a=
-ctive))
-> >               return renesas_sdhi_clk_get_rate(host, priv->clk);
->
-> [Severity: High]
-> Does this asymmetric mmc_doing_tune() bypass break HS400 retuning on
-> RZ/G3L?
->
-> During mmc_retune(), host->doing_retune stays set across
-> mmc_hs400_to_hs200(), mmc_execute_tuning(), and mmc_hs200_to_hs400().
-> At the start of mmc_hs400_to_hs200(), mmc_set_clock() lowers the clock
-> to hs_max_dtr while ios.timing is still MMC_TIMING_MMC_HS400.
->
-> Because ios.timing has not changed yet, renesas_sdhi_set_clock() leaves
-> priv->hs400_active true, so renesas_sdhi_clk_update() drops priv->clkh
-> from 600 MHz to 200 MHz (50 MHz bus clock).  When mmc_hs400_to_hs200()
-> later switches to MMC_TIMING_MMC_DDR52, priv->hs400_active is cleared.
->
-> The subsequent mmc_set_bus_speed() call before tuning then hits the
-> mmc_doing_tune() early return and stays at 50 MHz.  mmc_execute_tuning()
-> calibrates HS200 taps at 50 MHz, and renesas_sdhi_hs400_complete()
-> applies them before jumping to 150 MHz, causing CRC and data errors.
->
-> Also, renesas_sdhi_hs400_complete() calls renesas_sdhi_set_clock()
-> directly instead of tmio_mmc_set_ios(), so tmio_mmc_max_busy_timeout()
-> is not updated after the clock jump, leaving max_busy_timeout 3x too larg=
-e.
+> > commit 4a620e80f932c593cc068162973ef08fa381e1c4
+> > Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+> >
+> > soundwire: amd: guard IRQ work with interrupt_enabled and clear STATUS
+> >
+> > This commit adds an interrupt_enabled flag to struct amd_sdw_manager to
+> > prevent queued IRQ work from executing while interrupts are being disab=
+led,
+> > and clears stale status registers before enabling interrupts or re-armi=
+ng
+> > ACP6.3 wake delivery.
+> >
+> >> diff --git a/drivers/soundwire/amd_manager.c
+> b/drivers/soundwire/amd_manager.c
+> >> index f3e9614b9ac82..9f6b3366abbed 100644
+> >> --- a/drivers/soundwire/amd_manager.c
+> >> +++ b/drivers/soundwire/amd_manager.c
+> > [ ... ]
+> >> @@ -135,6 +138,26 @@ static void amd_disable_sdw_interrupts(struct
+> amd_sdw_manager *amd_manager)
+> >>  {
+> >>  	u32 irq_mask;
+> >>
+> >> +	/*
+> >> +	 * Clear the flag before updating hardware masks. Work items already
+> >> +	 * queued but not yet started will see the flag false at entry and
+> >> +	 * return early; work items already running will complete their curr=
+ent
+> >> +	 * invocation. Callers that need to ensure no instance of
+> >> +	 * amd_sdw_irq_thread() is executing on return must follow this call
+> >> +	 * with cancel_work_sync(&amd_manager->amd_sdw_irq_thread).
+> Once the
+> >> +	 * mask registers are written, the ACP hardware will not assert any =
+new
+> >> +	 * SDW interrupt.
+> >> +	 *
+> >> +	 * ACP_EXTERNAL_INTR_CNTL is the top-level gate: clearing it here
+> >> +	 * stops interrupt delivery to the CPU. An in-flight
+> >> +	 * amd_sdw_update_slave_status_work() on the SDW_SLAVE_ATTACHED
+> path
+> >> +	 * may re-write ACP_SW_STATE_CHANGE_STATUS_MASK_0TO7 and
+> _MASK_8TO11
+> >> +	 * after this function returns, but that work never touches
+> >> +	 * ACP_EXTERNAL_INTR_CNTL, so the gate remains closed and no
+> interrupt
+> >> +	 * can reach the CPU.
+> >> +	 */
+> >> +	WRITE_ONCE(amd_manager->interrupt_enabled, false);
+> >> +
+> >>  	mutex_lock(amd_manager->acp_sdw_lock);
+> >>  	irq_mask =3D sdw_manager_reg_mask_array[amd_manager->instance];
+> >>  	amd_updatel(amd_manager->acp_mmio,
+> ACP_EXTERNAL_INTR_CNTL(amd_manager->instance),
+> > [ ... ]
+> >> @@ -1481,6 +1516,9 @@ static int __maybe_unused
+> amd_suspend_runtime(struct device *dev)
+> >>  				return ret;
+> >>  		} else if ((amd_manager->acp_rev =3D=3D ACP63_PCI_REV_ID) &&
+> >>  			   amd_manager->wake_en_mask) {
+> >> +			writel(0x00, amd_manager->mmio +
+> ACP_SW_STATE_CHANGE_STATUS_8TO11);
+> >> +			writel(0x00, amd_manager->mmio +
+> ACP_SW_STATE_CHANGE_STATUS_0TO7);
+> >> +			WRITE_ONCE(amd_manager->interrupt_enabled, true);
+> >>  			mutex_lock(amd_manager->acp_sdw_lock);
+> >>  			val =3D sdw_manager_reg_mask_array[amd_manager-
+> >instance];
+> >>  			amd_updatel(amd_manager->acp_mmio,
+> > [Severity: Medium]
+> > Can an in-flight amd_sdw_update_slave_status_work() re-enable
+> > ACP_SW_STATE_CHANGE_STATUS_MASK_0TO7 and _MASK_8TO11 right before
+> > amd_suspend_runtime() re-opens ACP_EXTERNAL_INTR_CNTL for ACP6.3
+> wake?
+>=20
+> No code change required; marking as false positive.
+>=20
+> The amd_deinit_sdw_manager() call shown in the reviewer's trace is
+> removed by patch 18 of this series ("soundwire: amd: drop
+> amd_deinit_sdw_manager() in POWER_OFF suspend"). With the full series
+> applied, the AMD_SDW_POWER_OFF_MODE path in
+> amd_acp63_sdw_suspend_runtime() is:
+>=20
+> acp_disable_sdw_interrupts(amd_manager);=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0 // close gate, MASK =3D 0
+> cancel_work_sync(&amd_manager->amd_sdw_irq_thread);=A0=A0 // drain irq_th=
+read
+> cancel_work_sync(&amd_manager->amd_sdw_work);=A0=A0=A0=A0=A0=A0=A0=A0=A0 =
+// drain sdw_work
+> amd_sdw_clock_stop(amd_manager);=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0=A0=A0=A0=A0=A0 // stop clock
+> acp_disable_sdw_manager(amd_manager);
+> acp_sdw_wake_enable(amd_manager, true);=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=A0=
+=A0=A0=A0=A0 // set wake bit only
+> =A0...
 
-How to reproduce the above issue with retuning? Plese let me know.
+Do you mean amd_disable_sdw_interrupts() / amd_disable_sdw_manager() /
+amd_sdw_wake_enable()?
 
-Currently HS400 Works on G3L. Not sure how to reproduce the issue mentioned=
- by
-Sashiko.
+> =A0/* ACP6.3 wake reopen: */
+> =A0writel(0x00, STATUS_8TO11);
+> =A0writel(0x00, STATUS_0TO7);
+> =A0WRITE_ONCE(interrupt_enabled, true);
+> =A0ACP_EXTERNAL_INTR_CNTL |=3D mask;
+>=20
+> cancel_work_sync(&amd_sdw_work) at line 1466 waits for any running
+> amd_sdw_update_slave_status_work() to complete and cancels any pending
+> instance. After it returns, no kworker can overwrite the MASK registers.
 
-Cheers,
-Biju
+That is true, but the problem is what the work does *before*
+cancel_work_sync() returns. If amd_sdw_update_slave_status_work() is
+already running on the status[0] =3D=3D SDW_SLAVE_ATTACHED path when
+amd_disable_sdw_interrupts() writes 0 to the MASK registers, it can
+still write AMD_SDW_IRQ_MASK_0TO7/_8TO11 back afterwards (in the retry
+loop at the end of the work), and cancel_work_sync() only waits for
+that to finish. The comment this patch adds to
+amd_disable_sdw_interrupts() describes exactly this case.
+
+After that, nothing in the POWER_OFF_MODE path rewrites the MASK
+registers. amd_sdw_wake_enable(true) is a read-modify-write that only
+sets BIT(16), so the state-change masks written by the work are kept.
+On ACP6.3 with wake_en_mask set, the gate in ACP_EXTERNAL_INTR_CNTL is
+then reopened and interrupt_enabled is set back to true, so non-wake
+state-change and PREQ interrupts are unmasked while the manager is
+disabled.
+
+So it doesn't look like a false positive. Either checking
+interrupt_enabled in amd_sdw_update_slave_status_work() before
+unmasking, or explicitly writing MASK_0TO7 =3D 0 and MASK_8TO11 =3D
+AMD_SDW_WAKE_INTR_MASK before reopening the gate in the ACP6.3 block,
+would close it.
+
+> The two-step drain (irq_thread first, then sdw_work) also covers the
+> chain case where a running irq_thread schedules amd_sdw_work just before
+> completing.
+>=20
+> When the gate reopens, MASK_0TO7 =3D 0 and MASK_8TO11 =3D
+> AMD_SDW_WAKE_INTR_MASK
+> only (set by acp_sdw_wake_enable()). The clock is stopped before gate-ope=
+n
+> so no STATUS bits can be set by hardware, and STATUS registers are
+> explicitly cleared to zero immediately before gate-open.
+>=20
+> As additional defenses: the SoundWire clock is stopped before the
+> gate reopens, so no PING frames are sent and STATUS bits cannot be
+> set by hardware after gate-open; and STATUS_0TO7 and STATUS_8TO11
+> are explicitly cleared to zero immediately before the gate reopens,
+> removing any stale bits from before the suspend.
+>=20
+> >
+> > The comment in amd_disable_sdw_interrupts() notes that an in-flight
+> > amd_sdw_update_slave_status_work() on the SDW_SLAVE_ATTACHED path
+> may
+> > overwrite ACP_SW_STATE_CHANGE_STATUS_MASK_0TO7 and _MASK_8TO11
+> after
+> > amd_disable_sdw_interrupts() clears them, and relies on
+> > ACP_EXTERNAL_INTR_CNTL staying closed.  However, in
+> AMD_SDW_POWER_OFF_MODE
+> > on ACP6.3 with wake_en_mask set, amd_suspend_runtime() then preserves
+> > those mask bits and re-opens the top-level gate:
+> >
+> > CPU0                                  kworker
+> > amd_suspend_runtime()
+> >   ...
+> >   amd_deinit_sdw_manager()
+> >     amd_disable_sdw_interrupts()
+> >       interrupt_enabled =3D false
+> >       ACP_EXTERNAL_INTR_CNTL &=3D ~mask
+> >       MASK_0TO7 =3D 0
+> >       MASK_8TO11 =3D 0
+> >                                       amd_sdw_update_slave_status_work(=
+)
+> >                                         MASK_0TO7 =3D AMD_SDW_IRQ_MASK_=
+0TO7
+> >                                         MASK_8TO11 =3D AMD_SDW_IRQ_MASK=
+_8TO11
+> >   amd_sdw_wake_enable(..., true)
+> >     MASK_8TO11 |=3D AMD_SDW_WAKE_INTR_MASK
+> >   interrupt_enabled =3D true
+> >   ACP_EXTERNAL_INTR_CNTL |=3D mask  <-- non-wake IRQs unmasked while
+> suspended
+> >
+> > Because amd_sdw_wake_enable() performs a read-modify-write on
+> > ACP_SW_STATE_CHANGE_STATUS_MASK_8TO11, the non-wake state-change
+> and PREQ
+> > interrupt masks written by the worker remain enabled once
+> > amd_suspend_runtime() sets interrupt_enabled back to true and re-enable=
+s
+> > ACP_EXTERNAL_INTR_CNTL, allowing amd_sdw_irq_thread() to process non-
+> wake
+> > interrupts while the manager is disabled and clock-stopped.
+> >
+> > Checking READ_ONCE(amd_manager->interrupt_enabled) in
+> > amd_sdw_update_slave_status_work() before unmasking, or draining
+> > amd_sdw_work before clearing the mask registers in
+> > amd_disable_sdw_interrupts(), would avoid this race.
+> >
+>=20
+
