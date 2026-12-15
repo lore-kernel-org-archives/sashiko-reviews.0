@@ -1,87 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344932;
-	b=RoRIWC18oeTWvFfAcgZRpPQ0BQNtpDwpD7ZiD4ks0AMF+kqpJuYILXObtNGpZdv0h66y
-	 J3fcKRGamOvY4uqTvqm8vB7dkKsJ4Z+JE3ozQFxptHlXf3xSzoklFLq+7QVUd0bxiuApI
-	 +UAQvNqXaRaMkoYkpEDRvXKXmR6ZnoYXHSErtfMCA6GMMeej+m1WWokhPeQuiu4nXBHJW
-	 JT7k/DwLiWztMd4+qwGEX//j1e7er9RWASV3oHi2RZ7bcWyR5kGFv6chPJEM0mOvH4IbN
-	 QBDjKGbzbxxgBgkwLL0ncLMKq+w3C1Jw/tTXsbA241Z2Rx1AreyINY4l/ZXrFt5R17A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344932;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797344978;
+	b=pWbG1tEF06rlgYqS4FjE/r0cHvdw79xafTOTAMi3aCD9tWTO0lMaabIdslHtAdjYxdQ0
+	 HfiLgIo4GUt/7DGesR05KFw6IgyUdosDRW7Me79/7j28CxGIq6vecklTpiO5HC+RFJwOj
+	 LqGntQeEzPSyhJ3s9L4EdcGsRu1ofLzPSBfyfSq0eSGgpxURzYZUo9NWRW8rGHrxKrl9Y
+	 Ab9wJ99Izfg7pE4eXPvi/QrcyH4mnEkVrVepv4dS8JO7U8KfHHB0OfLtaHq3MtRy7+o0N
+	 tlWJOdC80Nkcym02Wz23MQ9G6shHs7Kms0z8hdf3GZdTkK+2UA78gev74YLz6/Mnmqg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344978;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=iHMS1NNXX4GVjBJ+w1qvyIUDGOSA9kXqcR41cauL1QI=;
-	b=FOyFV570U1/aM1SNvn/b7e9p6EXpAkyhOvgS2212x+dru1au2liin1PijwsyRE2DeNPT
-	 HKw82V7YzohjhQKx8ClXL3I+leG80zfVbnryUtURWJ1ShJ8W8F2kIADmVsFJ3CxsbtRQm
-	 3dgUzBNt8r7gIUxdcMsQp+OO35oniG3u1KwAuIby0rzWGOdSn6MsEyC7YmE631306VGrD
-	 9UdOUSmNEkkI2xxHlPZLy/atSwmqasdr5iMhHhSfqb3mbqcWj8ZMJZa5QhwPs2PUwLbkE
-	 +MEmh9kA7BRNGYyEVgOlSmwiKCmKs3S2LNaZSd345sXyRinGR/JtTvof87/w09USiIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WpIIDvBB;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=j8EnzSGyoQeEck0bWBRDgRSUS6/ah//cUd54gubywOQ=;
+	b=mupx/Epe+nb9kRXzm1KsSZ2/sZZsKsjtD1wivnXrZ+azcks3GnyDHAz5B+nQWK28HT7G
+	 TcEZHRE13YChR/LKjZDYowaadzuSHFEpb/DJ8bpkimfTPm7den0a3kuxIQ6nYh/WbaRoD
+	 X0Wn0N+AaU5Vuntyfg05/4hAu2AHV510QIQ2G/tIFg5VQhn46i6edxIIHK3MADpUv5DoX
+	 ni2KnUXE54Ot7UIG7oYUTTiZ0b0yrXpSGUr1hex+QrYQelydqsqEyGdjwlL3RxJdQqAm7
+	 8KU/6X2Tbczl1rx6G9cEvOAZA9HDEdlhgv7Y62u0tYv4ifX6P5IUZXMQepqHerhF6FQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KzEzgm6O;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6094606A31F
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 14:28:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6094606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48726606A31D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 14:29:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48726606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WpIIDvBB
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ea2128ddc9so14321f8f.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 06:28:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KzEzgm6O
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b4d5e645d1so6070477b3.1
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 06:29:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797344977; cv=none;
+        d=google.com; s=arc-20260327;
+        b=r+y2iha9uni+uFzP4E/6IlyvwEftaO4jFcEhSc8Ov8x0cxMyGT8voLzyUbPfBbCw7Z
+         hi+VMI4o1GZZ+3/tLXCMKhdP2jvqrvlFKaSR+TrCxUXEpI7oQMxV11YaTG7Ni/eiyPMy
+         6yHJEsgC/LknJow217Ml4yW8W/zp44XO0/WUpGQcvbJ/KN0+BQGA/pWIyiQvOxzi2cKE
+         V2zgrNjuvRBpjGt6eD9xiQyC3rC5GQfQFEkrD7PkUNVMqveBBa1YrksgjiuyxNtVNj+1
+         +fUo7MGz9cozIR5D+iDfMbNo4EA4sdyZi/2J1HZHcAycKaQX6S0um7nk1uIIzdkpW223
+         neBw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=j8EnzSGyoQeEck0bWBRDgRSUS6/ah//cUd54gubywOQ=;
+        fh=Ly3aJG2LNnBX2DZ3HKkzH3naRE9hlWkB0INiQusanZ8=;
+        b=i0Dpk++gamEjocUWEzQRluuqZHKPgF5141HIS5Gw1AbgHWDIjD7bBn1Q2WVWYChBDy
+         9ciO2ZImJgWh61a1NOynXktKb9BjD80692ZRzJdAwfTBBhkFlwJg+wNNU+12ZY8+8GaJ
+         mNKovrjloUUXHcgA69ULK4BEl+dU/kT2fFcEZt+AF2WEfU+3bbbc2WQiuvoRgRuxYLOJ
+         qMAPtnddMJvHhcQ0jQKbNk1ns/PmS2GmjnugmMYdh6kGohb2YyQJOQzSnKLMULHfSgBw
+         oZ9hv/BhJFaTHioJzAgxtaQoTfm7CIlOGOjkMHirSv7ODERSj6Jo7TwpfrdmHwp9+ffF
+         WDeg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797344930; x=1797949730; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797344977; x=1797949777; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iHMS1NNXX4GVjBJ+w1qvyIUDGOSA9kXqcR41cauL1QI=;
-        b=WpIIDvBBD1XTfwxflrnDQie7fT+VNsYrxZiqWhMs0WVZ0XWiHaP9GoW9GcBTDs/RGb
-         IVnCyxk0Kr1ktgcLFDCEbeqJA4MbugcVouR6jseLIc4izV/P9TlpfEb2pP/rpNfg6sjs
-         GCKHvCeh1Mw2qw40Ag39a0r7rvDE1NieZ1GWsDmQsQ1P7OSRVJ4eR/RM9zz4BgIVHOQI
-         EGKR/F272vLo0bSr+2NVB9XUgSr5ck1+sfp3ep43E1KkjbARTN6Dksi+CmMN5goKzRP6
-         ILg+xXUvP/Lk487JdyQ1oNVHXHu1MDbMWwDL1fB4WvpyxEM4mmsQbURuTQl1xusV/nnw
-         eAsQ==
+        bh=j8EnzSGyoQeEck0bWBRDgRSUS6/ah//cUd54gubywOQ=;
+        b=KzEzgm6OpFr14N4dSvmrTCyPsuoCDWDOwoTNL3N9NKJQk5uL4KFMqwwBNRLXSJQ8BI
+         2MkLYyiMw+RpQtH9rSfFYQXZYxTPAMeSnJA+gQPB65xYjsmRDXB/7aCSsWDKtRNGsPPg
+         4IYtphUWpJusK+EACOrEEy0WLSWJkflLJaKkqOjQufFMXxl6BBcsEwdvCMsaYUZlnigH
+         s6azX02pdv5pZ55bk5CmGbC31gEhRRbr+hp6gBs6NTvoZLC9TCBlR/ylYJnW+vVz3jG0
+         E9jMwTLai2t98PxSUDjFs1eC3ysv6QrdsuI9NNfqo6uHeBOlk5t//QlXHksOwN1Qi5km
+         sS2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797344930; x=1797949730;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iHMS1NNXX4GVjBJ+w1qvyIUDGOSA9kXqcR41cauL1QI=;
-        b=opMbX7jRAtXnW99WjFm6d+wSy8l//chGvs0SYfLsCn/SsXm8aiDFA1Z5EJ7TWy1TH8
-         YJxtMstYuCIeyWyiQKpKqc+wcEP6e+dgRljnz3jeGRm5eRyeWNRdeOi1TXgpEK2zY5pq
-         VkSgyoExpWr1WYTpS4YEbHOFnoPnOpQCQH0CoIan8JZX6LTfT4QAT3VosGa37semfLvn
-         +xRJQJalpuyolr8JPo3N1pbo//NTvRU72hjLfYFRYPgpoTJXtwpp3toeJbmTfZ3BJkJz
-         d0e3L5pUbw8x1wTuyW0UB614EpPv6lFjLAz4O9yHcc8No868se11LWE2oQU4PmubdZLt
-         4i3A==
-X-Gm-Message-State: AB4q+uGISJO+6Y6oBcsXcJDOas0t5jF7zocysWvPvla08JL5JKbuNwoO
-	g830N5bxWKGVu3XNn0QLeI3kxiXwbuVhSIB/KYZTimqhJJw/VyXXPSVtfNqgXT5nDG+4ro+Vk8b
-	/DyqtJceSaw==
-X-Gm-Gg: AZFdTZfT40M/PXnS3/ePhagH+nwXRZypM0KM2xml4HnT5BZQgWKTN5ZtGTKtpNWcIzw
-	eijwyja9ilV0WVxtk70q8uxMMmiS+mfjTC4PGLEq38qeSyC6patmEMBBoBs5Ua0wEdFj/UtD2OX
-	K6kH3nIRVaLPTn1hBVeL2tVWIHlkSMl/2CWX+DPML38Q6D/vzKLjQDjU0ASgoyvFqnXRaVoPXQx
-	kCAwV3ZnUc1UIjQ+XcOxJiwRvSlZv4L+Zt9n4gU4PUdsfUgDQT/9m3kmmWgEHAv0b7LTrl0LdBS
-	wA1f4tVeCAWgpFhe4VOvNapaGZnQ3DxuegpU6PX4k0fsRMiweHXTmuruKE0mnJTiP9g90Q+e2yx
-	rD5NmsWtl/72dIiLZ7dAlozMqPWi9qHKvkzxkFEOj1WnOXvmmpUT21IihjMDsz1uYYL+failXR1
-	PQHT0vTH4wfKuJ7ih32FaBaLq3zyiI8IoBvtc1bOqtyDnS5MERD4EGx1OYI+R/gM49hDNmvL4bf
-	k38RwJSUlNEYLnwbAnGHJMuM9qoXvAS5Hs6wmI9rm+OD/GhxH+TwPgZhR2NgM+1rCEUjfQe6j5Y
-	qQZVeKlKpdwZCdFzqA7UXYwFB0Q9ZBYLNA==
-X-Received: by 2002:a05:6000:2003:b0:4d3:292:215e with SMTP id ffacd0b85a97d-4e557c7fbcamr17087203f8f.13.1797344930100;
-        Tue, 15 Dec 2026 06:28:50 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e977cf782asm3912842f8f.6.2026.12.15.06.28.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 06:28:49 -0800 (PST)
-Message-ID: <49fe9cd3-9b02-486d-bf7e-937cc0019b0f@linaro.org>
-Date: Tue, 15 Dec 2026 14:28:48 +0000
+        d=1e100.net; s=20260707; t=1797344977; x=1797949777;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=j8EnzSGyoQeEck0bWBRDgRSUS6/ah//cUd54gubywOQ=;
+        b=L0Oq1vKMB2k99QZ+bTzub9i8f7VYWyXU6TKmA4jfF5pFhgKlFJqJYwKqYqrUzbHfJA
+         a8CMPrbOP3vTSip8nxgijcjI17fD7nF4cZ16uAON6h1sAyKY8M8POAXMDg++OcIWaKJg
+         84dUG486V204d4I9zKFx6xJHF3H6Y4DLKilm8PZc16RhH9yiQBCgnTlt6rFc7lAsT0Z4
+         gwZnb0pcwG0ZPs4BMcs6AWdLREe0n4E31fu8IP45JOsUD5Sbmf3rCyiE+VVVtleUNIeP
+         rCjquPCllPTh7fupIcXSwcGOcAATcAsuzfn6HR5uHSq5GpT7jNVJ8wdRDmFDvWbflC8L
+         ee2A==
+X-Gm-Message-State: AB4q+uEP10bJBI3d7+TPdpHWY+jJyOQtUk2KLgEkeDR5cge2wBY9yszI
+	GQjq6ZGYoVCWKJhRhIvaurQ32qpNLsO0TJfvMbwa93g/trXC6teAHYp9LRkiS6KtOcB282c2XeI
+	jXZI0DzjgzAKx5RzBFqQrmjns+zC4RLcyzJXsaA==
+X-Gm-Gg: AZFdTZdQ32FZNeNdYipQ31YvxWop1cOKqdyzGawhKFXb1YqX+4xbUsIJX8RJ0k8bdw7
+	x1lORKtuA77um1w327OkkbDn4OZsDb7Al2MQs8Qz2n3sBIszoFG3RR+iluuLZHNYu5/Mv04hI3d
+	/1APAXY6PgfWVMznblKPi7rboBBJDFNtzfgSe/Oly6Ykx6MqjmqFkJHJxD9BlaXRTYHrHneBU56
+	aVgtbqDc+ljTLiOQkwmOvf1jiW6SZnwgFg7xU1Y3BLPTC9/oo1QQdZ9DLYnsDB3H65DK5S3DgxI
+	huYKR/TT/KCpFV21nGnZ/od/yrwKY5jZRHl8Hs5nLtsqWge2pr9jmvDAW/2ABmS/CQdelFD71rw
+	XFA97gNTC8NqUIyxfs+Bxi1WcXaN13PcgmwIwmOTLOf9uUnlbD4zsltZ17K1Uxj6LoOoWC9LEFs
+	KVnAJEqpXs54iuMMpVkqHJAQgro14gus+RoSxG
+X-Received: by 2002:a05:690e:c45:b0:67d:e4c3:d835 with SMTP id
+ 956f58d0204a3-68093bf7b30mr833417d50.38.1797344977273; Tue, 15 Dec 2026
+ 06:29:37 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,150 +103,29 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 30/36] perf cs-etm: Invalidate OpenCSD's cache on MMAPs
+References: <20261215-musb-sunxi-unbind-v3-0-b3c338e97f5f@gmail.com>
+ <20261215-musb-sunxi-unbind-v3-2-b3c338e97f5f@gmail.com> <sashiko-outbox-270112@kernel.org>
+In-Reply-To: <sashiko-outbox-270112@kernel.org>
+From: Rajan Yadav <rajanyadav0307@gmail.com>
+Date: Tue, 15 Dec 2026 08:29:25 -0600
+X-Gm-Features: Aa3M54qdHl1RliTo4Tkw9hXB3kgjinU3HJc-FP190HBroiXW1RBzIIjVBRjC6Xs
+Message-ID: <CANxy8ySJ6QMkxQcMx3pwYKRwj79m-XfDRzOmAuRywMmjomqEXA@mail.gmail.com>
+Subject: Re: [PATCH v3 2/3] usb: musb: sunxi: Clear the PHY_ON flag in sunxi_musb_exit()
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-perf-users@vger.kernel.org
-References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-30-ded477841da5@linaro.org>
- <sashiko-outbox-268894@kernel.org>
-Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <sashiko-outbox-268894@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Cc: linux-usb@vger.kernel.org, linux-sunxi@lists.linux.dev, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Content-Type: text/plain; charset="UTF-8"
 
+> Can leaving SUNXI_MUSB_FL_VBUS_ON set in glue->flags cause a spurious
+> phy_power_on() on rebind?
 
+Yes, if the port left host mode while the child was unbound:
+VBUS_ON is not cleared when the child unbinds. It has the same cause
+as your review of patch 3, so please see my reply there.
 
-On 14/12/2026 15:36, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] perf cs-etm: missing cache invalidation for kernel
->    code-modifying events
-> - [Medium] perf cs-etm: redundant cache invalidations in
->    cs_etm__process_event()
-> - [Low] perf cs-etm: cs_etm__process_event() gates MMAP cache flush on
->    has_virtual_ts
-> - [Low] perf cs-etm: cs_etm__process_event() flushes cache on MMAP_DATA
->    events
-> --
-> 
-> commit d864f02c4f22dca364dff0faea458f245a50aee2
-> Author: James Clark <james.clark@linaro.org>
-> 
-> perf cs-etm: Invalidate OpenCSD's cache on MMAPs
-> 
-> This commit adds cs_etm_decoder__invalidate_cache() and calls it across all
-> active queues in cs_etm__process_event() on PERF_RECORD_MMAP and
-> PERF_RECORD_MMAP2 events when virtual timestamps are enabled.
-> 
->> diff --git a/tools/perf/util/cs-etm.c b/tools/perf/util/cs-etm.c
->> index a77a48c22396d..3d5d8b1aacc24 100644
->> --- a/tools/perf/util/cs-etm.c
->> +++ b/tools/perf/util/cs-etm.c
->> @@ -2682,6 +2682,25 @@ static int cs_etm__process_switch(struct cs_etm_auxtrace *etm,
->>   	return cs_etm__associate_tid(etm, sample->pid, sample->tid);
->>   }
->>   
->> +static int cs_etm__invalidate_cache(struct cs_etm_auxtrace *etm)
->> +{
->> +	unsigned int i;
->> +	int ret;
->> +
->> +	for (i = 0; i < etm->queues.nr_queues; i++) {
->> +		struct cs_etm_queue *etmq = etm->queues.queue_array[i].priv;
->> +
->> +		if (!etmq || !etmq->decoder)
->> +			continue;
->> +
->> +		ret = cs_etm_decoder__invalidate_cache(etmq->decoder);
->> +		if (ret)
->> +			return ret;
->> +	}
->> +
->> +	return 0;
->> +}
->> +
->>   static int cs_etm__process_event(struct perf_session *session,
->>   				 union perf_event *event,
->>   				 struct perf_sample *sample,
->> @@ -2723,8 +2742,21 @@ static int cs_etm__process_event(struct perf_session *session,
->>   		break;
->>   	}
->>   
->> -	if (sample->time && sample->time != (u64)-1)
->> -		return cs_etm__pop_heap(etm, sample->time);
->> +	if (sample->time && sample->time != (u64)-1) {
->> +		ret = cs_etm__pop_heap(etm, sample->time);
->> +		if (ret)
->> +			return ret;
->> +	}
->> +
->> +	/*
->> +	 * Invalidate _after_ popping and decoding. Perf only updates the map
->> +	 * after returning from this function, so that way decoding doesn't pull
->> +	 * the old map back into the cache again.
->> +	 */
->> +	if (etm->has_virtual_ts &&
->> +	    (event->header.type == PERF_RECORD_MMAP ||
->> +	     event->header.type == PERF_RECORD_MMAP2))
->> +		return cs_etm__invalidate_cache(etm);
-> 
-> [Severity: Medium]
-> Should this also invalidate OpenCSD's cache on PERF_RECORD_TEXT_POKE,
-> PERF_RECORD_KSYMBOL, and PERF_RECORD_BPF_EVENT?
-> 
-> machine__process_text_poke() overwrites kernel instructions in place via
-> dso__data_write_cache_addr(), and PERF_RECORD_KSYMBOL /
-> PERF_RECORD_BPF_EVENT add or replace executable BPF JIT and trampoline maps
-> without emitting MMAP/MMAP2 records or a context switch.  Without
-> invalidating on those events, OpenCSD can continue decoding stale cached
-> kernel instructions.
-> 
+This patch fixes the stale PHY_ON flag, which drove the PHY power count
+to -1, so host mode never powered the PHY on again. With it, the glue's
+PHY reference stays balanced.
 
-Will fix.
-
-> [Severity: Low]
-> Is gating cache invalidation on etm->has_virtual_ts safe when AUX buffers
-> are ordered by etmq->buffer->time?
-> 
-> When etm->has_virtual_ts is false, cs_etm__pop_heap() still orders buffers
-> against MMAP timestamps via etmq->buffer->time.  If an address-reusing MMAP
-> lands between two buffers without a context switch, cs_etm_decoder__reset()
-> only sends OCSD_OP_RESET, so OpenCSD can serve stale cached instructions for
-> the next buffer if OCSD_OP_RESET does not flush its memory-access cache.
-
-OpenCSD clears its caches on context switches automatically, which is 
-the best that can be done without proper timestamps.
-
-> 
-> [Severity: Medium]
-> Does this trigger redundant O(MMAPs * CPUs) cache invalidations during
-> startup synthesis and MMAP bursts?
-> 
-> Synthesized startup MMAP/MMAP2 records arrive after
-> cs_etm__process_auxtrace_info() allocates all CPU decoders, with
-> sample->time == 0.  Because cs_etm__invalidate_cache() sits outside the
-> sample->time guard, every synthesized MMAP loops over all nr_queues decoders
-> to invalidate empty caches.
-> 
-> In addition, cs_etm__invalidate_cache() does not track whether a queue has
-> decoded since the last flush, and cs_etm__end_queue() leaves etmq->decoder
-> non-NULL, so back-to-back MMAPs and post-EOF MMAPs keep invalidating clean
-> or finished decoders.  Moving invalidation inside the sample->time block and
-> tracking a per-queue dirty flag cleared on flush and in cs_etm__end_queue()
-> would avoid this regression.
-> 
-> [Severity: Low]
-> Can this skip non-executable mappings marked with
-> PERF_RECORD_MISC_MMAP_DATA?
-> 
-> When tracing with attr.mmap_data enabled (for example --call-graph dwarf),
-> frequent data mappings carry PERF_RECORD_MISC_MMAP_DATA while executable and
-> jitdump mappings do not.  Filtering out PERF_RECORD_MISC_MMAP_DATA avoids
-> flushing every queue's instruction cache and forcing unnecessary
-> __cs_etm__mem_access() refills on data maps.
-> 
-
-The rest are premature optimisations.
-
+Thanks,
+Rajan Y.
