@@ -1,87 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344374;
-	b=GORRFoSEjvljm4H/gHTZTkzkrxvOLMrezcRFqmOY/xiRfX3PCJ23Utvfc1cIn9mk980z
-	 Vg+PCM8y4YkvquUhjr4okmx2KjhyrSaR7cSFs33bnIXbS/E6dzCaM5bUtva9yNazFUxOY
-	 p8+EoRhuG1P3krp1UmRj3Pcav3/Hx5jCxS6/818eFkFRUNPjJawZeEAbY78bxe3z23LcD
-	 E6ijLV6C4x3Nx3UnI0gT2+LLpKMCKTVyAv/UaERbLSQY5+7LlGaG0iPOsN3amW+abziwe
-	 Qsqb3A4rRm2BM0/gzq6kO/uQ2CQWCD+T9QhoO/T5xeh+x4bkHcSDOUdqzPG+UmBVcRg==
+	t=1797344444;
+	b=5cz6qzr6OG4bsuRk1hrtpqz5E1qbANNgWSYqiObo/75J5Cv7d1UrebnGbWJtSTngqNvh
+	 73mJMnWJ4PxChvxEpU9eElhjNvCHzmlRfxBCUfkL6PsoYZi7TP50woHx1KfWIhwxkvqXY
+	 TS/ulLPLrd3t0N88Ot/uToOnn9YPtYRzvem9yCKUJNQ8/ThWF89jlEpyT7OF5Ajkpjdlu
+	 CXCvAFdAp9r8JNasOMzkQzjaxMUjGFUvPYTJLTFzHdWgDGu/2cEyAOST0xEM0BUQUtlUb
+	 60em5d4G1sqGX+3QC7YdSFa1DrjeOXcRjC5Uyzkrp3/KSpYo+d1wOynf2Xa2QFQOi6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344444;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=bYIALdZRtg4n/dHttvW+OAjwo7gz9vEHmaaIZARSJY8=;
-	b=AZEtNkPhZaHU6iqwfuLXkifrBLbC91oyFWGdxNOvNXzGbBnVsdsMrtn+RwKxcW4+ftWx
-	 w8wU+7C05EU5Tb8t2Up1+88YZf5s2PsK7dmgUVEH63rFoB+9OdBSrwAG+jOzowWml5AMm
-	 no0waTjSbEIGVsqL/9ueMtb54ip2pu+8d19/rZVoMf8HvhgqF1HdPLXlWgSsdYBd1MSLO
-	 Ojch9QNZaAo8smil/nXpGbKExG7vcue4BxnMHFEaEeH0ETvBliFG6uCvl3InXqWOLW6Xq
-	 nbCurBLpRjrENOOyZwEpj5Mog4WuZ69ysn0Kl4Z/leaD+jJHb3r4LVxcijrSf4FUjrw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=JW6Hnr3h+bi0vkwRUGYsTb/eXOrKpwRZpU7ZrsfOrNQ=;
+	b=EIwgswhYTRoZLjALPPwhrMPXwxCBHhlMOW/AmxODWZ7b61Bp1dBmT8wmQhWavk9jbi4O
+	 W9brmvqz5iMtMlS8ftcsVs+T2EYdaK8aM3R4p+bSF5hvOkXZcoIDuqtxhaNAhnWAf4Sc1
+	 KBYnzccSsoIGoC7IbZuwRAGbold7SdW80ais7hId1rbp+IYJ2DtuCl51Rykb3ecDUjWIf
+	 UxxaDs6a11oG4LUw0JhD8wO75DeSOnotmk72/V3dUd4krw+ocBxtALUGvPmx/MfTlWIXv
+	 BzzumdIZbHj3XO/pHmB9mSB12cFo1GgAA8rJ7jgkVOkfIu7Djh3ZcFfXg8K7yDBvOew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=S0TNTBx0;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=SCc2SYHw;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB046606A324
-	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 14:19:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB046606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C3B606A31F
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 14:20:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7C3B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=S0TNTBx0
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso468719f8f.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 06:19:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=SCc2SYHw
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so5610285e9.3
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 06:20:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797344372; x=1797949172; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bYIALdZRtg4n/dHttvW+OAjwo7gz9vEHmaaIZARSJY8=;
-        b=S0TNTBx0CiEA/ZXxPc6v7aX/eIvVVF+Y8v4hRYIe93xyvwz3o/Bw8LRd6IeoDHV4rA
-         39jpNzGJT6JaDeii37NTO7HDc96C57yrjYqiKWYZOGJuyFuAxK4Abp4cxl9ed41zSEXf
-         pZh3QX9suR9O2RS4YapGvYieF2dfsUcdsEu2of6Sipj4wm8EwJPAtNfmzrDddq+ChXoB
-         ENZ9ZEY+1oxZlHpItF6uHVTIhMKwV7Q657DiiKYBT49sxuJZFemJ6gvy6Nh/nfGMdj8F
-         OlMyIFSR0TPQ76gLgAw/KXyZyMvu3gxhFkPkDtGMzjzHGoOYJ5qz+VHoYgzZAf2Gmg1K
-         waHw==
+        d=pereq.eu; s=google; t=1797344442; x=1797949242; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JW6Hnr3h+bi0vkwRUGYsTb/eXOrKpwRZpU7ZrsfOrNQ=;
+        b=SCc2SYHwKiFt8Xl/X+e+bIyTH1XrnZbpXguw9+TB9e8yN9X8YUuE3jsh1LZAaVX3w+
+         liXeLrnZSE3+3ejv5rYsxRTYMx7FJzL7zptQqnmW+FL5Pktgm6sGQXRtGSUYG+cY1mKW
+         qiK1aHKvNdp6D64jlZuu+2aj9R3Vb5iiTRra/NkhVO2NXyH9CGbqupzwVzmeGoE5R56c
+         LnlQuIGUCad2hZ7FWLgqud9O3DfwrJPdq/kjorWrilr1zZPVaTbjtCLHZdlPEhXxyRcU
+         9Tmt22FdbF/u2iUj9yTs+NBEaI4fjIurjmtcdGYsqeDYbQV3uguNMxDvapbnHwaCHZMe
+         VcTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797344372; x=1797949172;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bYIALdZRtg4n/dHttvW+OAjwo7gz9vEHmaaIZARSJY8=;
-        b=YpUYaGUdcz1STkNbn0qyHGaG/7vtitXxhRAsI84090Pwaw72Gh2XhqFS1CJkbMfZwc
-         sq/qItGgCPv7iFxC8OyAsrCyMrxab/sFzLboCfPKszRHGacS40BpCkHO9GMgjgQAn9MO
-         vgzqMgFoi4/e0t1HVK0DWsAYBlwONHnD0H2yq708smKnTVUObsjUDjPmXSimUXYgmQ4e
-         FlDZKsUke/dRXY/J5xM0MFqQ8UuZVs7kU1I3yvuo2aE847o603NRxZIiwDftv8YS4Rdd
-         ENT2inWDsLiafoqtuFOTM3MJqtCI4h048fXvE8t2w5I3OHItv/btfbOqHn8bsqd0Sl6N
-         mPZg==
-X-Gm-Message-State: AB4q+uHjW5+tbppCkKeM1UmeRKB5jzfF3lSZqvzLa1KGGlqmpa7fkjY5
-	XpKZm+1z3ATFYNYBQwKUdrk3E+L4vEYwlaLpZGqfZn9FlOzFCMB6ZsJ7BGNaXn259silOQ93G68
-	ody7yXQjHwQ==
-X-Gm-Gg: AZFdTZcwfJB/XsHSvH2AfklOHhPKaAFhwCg7TDNQdvQFA0seq3ZIzn+SWmQ7zOYGOzf
-	QQrK2ywaagQ3C15SUo48W/wZ+jHY5h3X8YNM8ZkyyOj+v9YRbNqScZ2lppfHZeMCwPFsUVxV4aJ
-	y4+f2aY7X0w3AUBzxIbwQTaNqMuM2iAxKRLOX+7IcHzWoCHJ2HKnugUoLgVkEglVl9lQBjF8AcH
-	mXQIxIz41FlFtCg3XsIvmKk1fZVCfhBDkAqJ+1gG9PgwnI4Z6qEFIjCkS84zgjqeTUMKl+XiD4s
-	injr6TJ48yFvCHET5h1PSuuXnFtfbXzrCjDuBMkDMv1NVvhw2pqYZezi/FuGNuYUJuyXUlooNrU
-	qh/uQodChQOdSgFIqxjw24B+4w7IXq4dz116RzYXw9QzsN2AUlnBa1aMzu8O+Up4cCBRu8M2BHh
-	WV6Hh+3IoA9Ggd/O8VuiEQlQ//DDm8b6wD1AYXYfeRIDnhSOEycdIIjWZggCKP/gsmlrDgx1523
-	eag7A8ZszkcMjj7fPpOZ+OMRQIZ8YKfrcLrQ4dGTrXWZ9mMloRouo2RCOOzS4mBFDLYsF3Qsb+6
-	MoldHC3A6SJfa/HpqLt+ZVphHRHulxvxWg==
-X-Received: by 2002:a05:6000:22c4:b0:4ab:f0ca:853e with SMTP id ffacd0b85a97d-4e923632fa3mr3654116f8f.10.1797344371527;
-        Tue, 15 Dec 2026 06:19:31 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e8f59aasm4029788f8f.30.2026.12.15.06.19.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 06:19:31 -0800 (PST)
-Message-ID: <28c42cc3-574f-4227-a1e5-dde903b34fab@linaro.org>
-Date: Tue, 15 Dec 2026 14:19:30 +0000
+        d=1e100.net; s=20260707; t=1797344442; x=1797949242;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JW6Hnr3h+bi0vkwRUGYsTb/eXOrKpwRZpU7ZrsfOrNQ=;
+        b=HV/3UcRj/xr03DziPJKdb2t6YkDcmnZomKwHuHTi4NZy3o3mfFt+02qF4j2fIvPPj4
+         /s9llFLmSD+vfj+NN0I2ETTYK+lCMmeLdl75nIfXWSB8LiM8m3iLVFNUtL/4oYv1Pto1
+         56DTDhjnjRbtVBPq541HBbpTsziuy/WjqTVSX7/WOz/AjJlwmV+TXLDN96i+zSEXa+6e
+         kjJ6dnFHcS6Ec6qfsCRfo/rGxomvoFv38uynNlgZcvuGloTLrGN0zpQD98DorFYutmsR
+         jBq2+Wci54/BVI/PFuMUIhvkzwHHsVlx72Mpm883mW5nVIsaIi6xcEeis/545z7WHKHC
+         nrwA==
+X-Gm-Message-State: AB4q+uHj0hLnLnSiSB7GZEEEdwIUlDudhOARunft5BU1I2vDIUPjb5r6
+	wimewoaGatQ7TEqz02e5iJP2ucU/4tiZgQroo7kyBwfY/1saZODe6MsUIS6VE6gHu+mhBFdFPfX
+	w7ZiLkso=
+X-Gm-Gg: AZFdTZcUjapLRwjrrcxI2DSlruv4BNlKKkcfsEl4OoBwZu7lDXQv5iWudFElZn4A9Yx
+	Ot8zi9UeoqCk7BWlZQ1YltZBY06PVsLIEmOZ5D37u/jOWjrRwI1yMOE0jitjKOHk7fHOQORpCXf
+	OXKtGfH1PDJ9kFj2mj2yxHADDq5Qa+RbxI4C3JOUTfFxEhIbzPlMdB7Wyl0mNO4DXHTWVPV9CAf
+	TL0MMwcqCN1cnsI7ToHkRdsI3DN1CIFg2K7ZTaUVzKe7E/IN5BGrfhwmeGOYrGlmukVv4PZyDfz
+	XfHw+qiAkdBG6FBW4Yr59ZhyFpTdMvrERdrbeYuaBJn+5HrVh9yEIPZYACSZC4o1jfQzaENDxsG
+	nzU0/6JfRrZ1OupiUPueVpjBIQoEegd2GHU6iSN1ya4HpUphj5bxzB6detzgEAP6lMj188yZYVJ
+	c8NW5yZlAErqjw8yHA5MMcyI3Kxs5Ob5fkcNqNgK+AgkOuaiccx3hd5t8nuPvevm/a3MBYxLSaW
+	+1wapU1huiuUe1Cb9zF/aqVizelXMa5BkOLnRU22RReI+t1S8TAhSYVbnZFH3cFI/btKQxywZR2
+	aDYVlfCzXA4m/4zw94yNdJD7jL9BtqoHKQLV6dc/QQ==
+X-Received: by 2002:a05:600c:1987:b0:4bd:8377:c249 with SMTP id 5b1f17b1804b1-4bd8377c3c6mr117859265e9.3.1797344441851;
+        Tue, 15 Dec 2026 06:20:41 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfcaf37sm56818155e9.11.2026.12.15.06.20.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 06:20:41 -0800 (PST)
+Date: Tue, 15 Dec 2026 17:20:37 +0300
+From: Dan Carpenter <dan@pereq.eu>
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
+	Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+Subject: Re: [PATCH 1/2] KVM: arm64: nv: Make a shadow stage-2 fault retry
+ after a stage-2 TLBI
+Message-ID: <ayFMtRG7m8iAv48T@stanley.mountain>
+References: <20261215-s2-fill-race_send_v2-v1-0-0f8d4bef3e4d@pereq.eu>
+ <20261215-s2-fill-race_send_v2-v1-1-0f8d4bef3e4d@pereq.eu>
+ <sashiko-outbox-270569@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,78 +99,13 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 03/36] perf cs-etm: Fix kcore argument in disassembly
- script
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-perf-users@vger.kernel.org
-References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-3-ded477841da5@linaro.org>
- <sashiko-outbox-268816@kernel.org>
-Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <sashiko-outbox-268816@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-270569@kernel.org>
 
+A lot of good points.  I'm not going to fix issue about the global
+mmu_invalidate_seq counter, but the rest is valid...
 
-
-On 14/12/2026 15:09, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] perf cs-etm: TraceDisasm.run() fails to block
->    PERF_SYMBOL_VMLINUX for kcore
-> --
-> 
-> commit 39684f243770ed4a3ee6dfa0b63001dbe147bd36
-> Author: James Clark <james.clark@linaro.org>
-> 
-> perf cs-etm: Fix kcore argument in disassembly script
-> 
-> This commit stops TraceDisasm.run() from passing -k/--vmlinux to
-> perf.session() when the path points to a kcore file, so perf decodes
-> using the recording's kcore_dir instead.
-> 
->> diff --git a/tools/perf/python/arm-cs-trace-disasm.py b/tools/perf/python/arm-cs-trace-disasm.py
->> index 7cf0af5d27805..c74f42837eb8d 100755
->> --- a/tools/perf/python/arm-cs-trace-disasm.py
->> +++ b/tools/perf/python/arm-cs-trace-disasm.py
->> @@ -381,7 +381,10 @@ class TraceDisasm:
->>                   "sample": self.process_event,
->>                   "itrace": self.options.itrace,
->>               }
->> -            if self.options.vmlinux:
->> +            # Perf can't load kcore as a vmlinux, and it already decodes
->> +            # --kcore recordings with the recorded kcore, so only objdump
->> +            # needs it.
->> +            if self.options.vmlinux and path.basename(self.options.vmlinux) != "kcore":
->>                   session_kwargs["vmlinux"] = self.options.vmlinux
->>               try:
->>                   self.session = perf.session(perf.data(input_file), **session_kwargs)
-> 
-> [Severity: Low]
-> Does omitting the "vmlinux" keyword argument still let pyrf_session__new()
-> pick up PERF_SYMBOL_VMLINUX from the environment?
-> 
-> When invoked via perf script -k perf.data/kcore_dir/kcore, cmd_script()
-> exports the path into PERF_SYMBOL_VMLINUX before executing the script,
-> and pyrf_session__new() falls back to it when vmlinux is omitted:
-> 
-> tools/perf/util/python.c:pyrf_session__new() {
-> 	...
-> 	if (!vmlinux_str)
-> 		vmlinux_str = getenv("PERF_SYMBOL_VMLINUX");
-> 	if (vmlinux_str && vmlinux_str[0]) {
-> 		psession->vmlinux_name = strdup(vmlinux_str);
-> 	...
-> }
-> 
-> That still sets symbol_conf.vmlinux_name to kcore, which prevents
-> __perf_session__new() from loading the recording's kcore_dir and fails
-> kernel trace decoding.  Passing session_kwargs["vmlinux"] = "" for kcore
-> would skip the getenv() fallback while leaving psession->vmlinux_name
-> NULL.
-> 
-
-Will fix.
+regards,
+dan carpenter
 
