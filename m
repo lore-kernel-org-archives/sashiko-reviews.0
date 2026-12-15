@@ -1,83 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366520;
-	b=IhlwWm5gv0y6x2Vy8AOLtIIzXJ87xKcLq4hk4bxImdY4/HEAlVT2ifG6RrKz5qgAgMn6
-	 ttC4Xt9HyaBfv4QiMmIReCIO/H5H/xN0TLxqXFM2u6hk2p+oAIzYu9b+HH2e8Qt/o8yej
-	 ImPVwGWQyBPm6o2IX6DaNrzdrhay/2P6foBhK9IVlpetVwW+QFoUpJjgC2xQ1DnflAYFs
-	 j8FPjGBe2bst97fUQROZ8oTVH0I9FC9uTgimfySwtW7eTPL5qd73/WwNaSF/Y8yDJV9RV
-	 SjyPFIqS3BKIqdyKOJg488EPBfDlIbvWZQ19C964FNgfvE+mFatrSQljrC1KbCni1aA==
+	t=1797366907;
+	b=NNNpSsLmc5YCqnXCAFhltTznIphSEGn9i2xsIw+hkmelUiBp5MnfOYRrkgBbQnYGcRRQ
+	 Yep5EklQtK2OAQBHD65Jrf6um7TLettVnRTjaB5jaCJvSa6W0v4TV5BHCce8Px3lVmvHj
+	 LB9qkYqcvrFfKr8+OzSeS25rapHMXcQuoISJ255SIPuewmvWAc0Ijro2KXbfcxUdFg9DS
+	 bhUq7xCP2owiSm7pE3mViEiA9HfIPSAANnvCeGF2kRwotcNNdLA3aeCqr/B//V5Av81XC
+	 nhXOB1u073ukKUKd078aGFpDZ+AnmF0PkRyePdHyYGn3DpLWMd9akhKWCVhXEYj0xFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366520;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=IVqHswGuW3Nv33NF+lCZJ/GiRRhR14+LG4kMfEcdXy0=;
-	b=TlN2G/7gbOrP/7RH1gKyQ2qO+s7rrWTugGQUqOTa4TBfCPlqzo9QRFhj8Re43I7u8bKw
-	 FZilxVf9DJAqbsE83XiUPbJ3gzH4ck+i2fWBVmqrpKWGd6wUpD/Ro3E/DSzBLkp2LFtPY
-	 vzZhzA+7ETJLfh/TfRg/lMFtEnnPEnAoG2nTOO81tisYNc7cz1qntNuYkuqyXKXqGHrP1
-	 jqG38EOZ89yMS8RFK5oIlPeJHKE5un7TKRg2JZtr+vb2DXmozeFTdO2sO761Ql7yrAsQE
-	 iluNrjm5/dJm8XJP8oFcqXvSWq6PuOShrAk9ABCZkHgU1pgeDAm8w23eu1JDhcclkRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366907;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=0IFlTP0pGWXY/GuqkawHAojNY5OWrBvSJlMMLtq5kdM=;
+	b=PtzTxpu62iRNZnERhhat8PMIjKij5shLUFxF8M4mdeQV6ywZb1Jg25xMShKP3fvKtiXq
+	 EB2O1eTDT5ocfZ6k7LW49I0hU/3QIZa4CkePCrrreeWSSmkXXQFgJ3k4fy0zp3sxx70XF
+	 LBB9zZRLL8TAdXMw+1hu6I5Pe6bmdGOxcd3f/OaXyuEZ+h23uhyZZYB/Ff1S3NRthsFy1
+	 nRJt4tvbbIk0I/I5kDsiP1spfC8FWRt2qc/uizPl5TRhJx0simstd36U/w/zpruek7xeT
+	 FG67opo0HMITZmnlhM/8oRsU1n/uh3gfWj/XFk+tQ+Pl9yf53sVniIVs81ZM/vuHFzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zpeJuq4k;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NMe440Qq;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UnDYRii1;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBA6606A31D;
-	Tue, 15 Dec 2026 20:28:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BBA6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B31B6606A33D
+	for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 20:35:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B31B6606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zpeJuq4k;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NMe440Qq
-Date: Tue, 15 Dec 2026 21:28:35 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797366517;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IVqHswGuW3Nv33NF+lCZJ/GiRRhR14+LG4kMfEcdXy0=;
-	b=zpeJuq4kEvkn8a9xwm2FR+6FcAnX/9wFdnzI0+nyman5JiHSmiNLkvriA1hlWcDtCeYYtO
-	XtEuNz9ROIgB0KrC60FkJaUze1Uxhw23flMFePS1YFN7AulrQG0q3nHtOQORPUF52NlOJ2
-	Ql/wxHoUYTaMsbtXGbIPK2jPxzGAsZCKwbU73HyaGX1El+PPCPwOvfeRqfTIngpaIy4gr8
-	AJbKuvCCQhczJC651SIAj1TNPJy5GS1SQQm9sFhWzEg2fvxziDm/uTlFdTBkVnxFTkII/0
-	epWbbS1agyRMiKntuXL2gtx69N49/393rXYaqr5A/z4NcUxDRto9VFZDQMFTzg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797366517;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IVqHswGuW3Nv33NF+lCZJ/GiRRhR14+LG4kMfEcdXy0=;
-	b=NMe440QqacLALZk4+isrtXhy4ygdfQYFt6PGhShEcHsNvryrzCYzGiTSY+OgRYTh4waaEw
-	YCcmmetQEFBdKtDg==
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Emanuele Rocca <ema@debian.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 05/11] kconfig-audit: Split policy schema for
- component reuse
-Message-ID: <ayGi80k39ghtnqxV@lx-t490>
-References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-6-darwi@linutronix.de>
- <sashiko-outbox-250777@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UnDYRii1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797366904; x=1828902904;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=0IFlTP0pGWXY/GuqkawHAojNY5OWrBvSJlMMLtq5kdM=;
+  b=UnDYRii1cOOKB7J/2jt2Q/Pp1IawYC2C/+OGAhRG5ji3303BBga6ymzE
+   FNyXq7aCCAXMVP6dkXw6rTnKM6qT2v9i2nzaLTJCKrJ6zWspmHaSHjwrD
+   w5LHfT3m1mFDMx8BrJpFPHFSDGu6Gn8yswpzyRuuZFZVWBV9hmTIWp7xc
+   4VcIxBgHQL1FMr6+mhZ1fLIpIzOGWpJQa2f1x9F8VQqi+07AoMnnWeZf+
+   OiMiom3uS4aGnEkwJQvBkX6WavrIctbtuCkR5vbBdT1tOaeio+K09C3xT
+   lIv44xNDTDOcFKRvL56iqepa2CJtdTSgpKEWjK6MRKXcjUlBQFqKqxRxU
+   g==;
+X-CSE-ConnectionGUID: 9/RnJNBfQdGaFXxQ7wClLA==
+X-CSE-MsgGUID: DNooDU6bTza+Fmr6AYXF5w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6362212"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6362212"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 12:35:03 -0800
+X-CSE-ConnectionGUID: uTcbzyi6RWCtFaj4y5tQsQ==
+X-CSE-MsgGUID: CAtbZq7zStybSTuH0jhg7w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="16919563"
+Received: from soc-cp83kr3.clients.intel.com (HELO [10.122.184.203]) ([10.122.184.203])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 12:35:03 -0800
+Message-ID: <f11d9017-c6c9-4925-950f-290046599e1e@intel.com>
+Date: Tue, 15 Dec 2026 14:35:01 -0600
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -87,51 +72,70 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250777@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 08/14] perf/x86/intel/uncore: Program upper dword in
+ generic ops
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-perf-users@vger.kernel.org
+References: <20261215193523.985078-1-zide.chen@intel.com>
+ <20261215193523.985078-9-zide.chen@intel.com>
+ <sashiko-outbox-271411@kernel.org>
+Content-Language: en-US
+From: "Chen, Zide" <zide.chen@intel.com>
+In-Reply-To: <sashiko-outbox-271411@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
 
->
+
+On 12/15/2026 1:58 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] perf/x86/intel/uncore: missing Fixes trailers for MMIO
+>   upper-dword truncation
+> --
+> 
+> commit 79809a662badc99a3574e5cb7f24b6b23f0714a7
+> Author: Zide Chen <zide.chen@intel.com>
+> 
+>> perf/x86/intel/uncore: Program upper dword in generic ops
+>>
+>> Generic MMIO and PCI {enable,disable}_event() callbacks only write to
+>> the lower 32 bits of counter control registers, truncating DMR MMIO
+>> events that use config bits 32 and up, and forcing extra custom ops
+>> on other types that support 64-bit registers.
+>>
+>> Add uncore_box_has_ext_event_ctl() to check whether a box supports
+>> upper control dwords: event_mask_ext indicates that the type supports
+>> it, while ctl_offs8 serves as a safety guard against clobbering
+>> neighboring registers on 4-byte stride units.
+>>
+>> Add uncore_{pci,mmio}_{write,clear}_event_ctl() helpers and use them
+>> in the generic PCI and MMIO ops to safely write and clear the upper 32
+>> bits. Fixed counters keep the plain 32-bit clear in the MMIO disable
+>> path, mirroring the fixed counter special case in the MMIO enable path.
+>>
+>> This fixes the truncation on DMR MMIO, allows custom ops like
+>> spr_uncore_pci_ops to be dropped, and handles 64-bit control registers
+>> in a generic way for any type that sets both ctl_offs8 and event_mask_ext.
+>>
+>> Signed-off-by: Zide Chen <zide.chen@intel.com>
+>> Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+> 
 > [Severity: Low]
-> Should validate_yaml() also catch jsonschema.exceptions.RefResolutionError?
->
-> Draft7Validator.check_schema() only validates metaschema grammar, so $ref
-> targets are resolved lazily during schema.validator.validate().  Because
-> RefResolutionError does not inherit from ValidationError, a broken $ref
-> escapes with a traceback and exit status 1 instead of os.EX_DATAERR.
->
+> This fixes upper-dword truncation for DMR and SPR/EMR/GNR CXL MMIO uncore
+> PMU types that set event_mask_ext while using the 32-bit generic MMIO
+> enable callback.  Should this include:
+> 
+>   Fixes: 6daf2c35b835 ("perf/x86/intel/uncore: Add IMH PMON support for Diamond Rapids")
+>   Fixes: 66e2075426f3 ("perf/x86/intel/uncore: Add CBB PMON support for Diamond Rapids")
+>   Fixes: f8a86a9bb5f7 ("perf/x86/intel/uncore: Support HBM and CXL PMON counters")
 
-Now fixed in v3.
+Fixes: tags are not intended here. This patch is infrastructure
+enablement to make generic discovery helpers capable of 64-bit writes,
+not a standalone bug fix.
 
->
-> [Severity: Low]
-> Can resolving rule_schema_f and self.schema_f independently break $ref
-> lookup when schema files are symlinked?
->
-> If policy-v1.yml or rule.yml is individually symlinked to a different
-> directory or basename (as in Nix or symlink-farm packaging), resolving
-> rule.yml relative to base_uri in _create_validator() will miss the
-> preloaded store key and fall back to remote loading, failing validation.
->
-> Resolving self.schema_f.parent once and deriving both URIs from that
-> directory would keep base_uri and the store keys aligned.
->
-
-No, this will just lead to useless code complexity.  That is, it's not a
-supported use-case.
-
->
-> [Severity: Low]
-> Will jsonschema.RefResolver and the resolver= argument emit deprecation
-> warnings on jsonschema >= 4.18.0?
->
-
-Duh, jsonschema 3 has different APIs from jsonscheme 4 here :(
-
-Debian Bullseye and the like ships jsonschema 3, while newer distros ship
-jsonschema 4.  I'm researching a clean solution.
-
-Thanks,
-Ahmed
+The actual fixes are already tagged in Patch 05 (DMR stride) and Patch
+14 (DMR threshold). Furthermore, this patch depends on Patch 04
+(ctl_offs8) and Patch 05, so tagging it with Fixes would break stable
+backports.
