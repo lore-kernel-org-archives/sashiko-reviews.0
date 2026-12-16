@@ -1,72 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797460592;
-	b=JBTWhrxibCzT9MmKEC73TZ1AAbGby0o6bTGFnx2LK6UqZqHqWTOh8gvjvU6g7CgUrVs1
-	 ++ESXHpSMPJXRG8SkZ9PNYtf9q7x81tedx5DmLL2f7ynGj3UYq2OclHux0Do2gJ6WN2EM
-	 XxhczFl/dhGGNCVVMXgHTaBa8fi4jVYrkyKLHuQusm75SxmKjx5GDKzjjMyOkoXATzm4+
-	 lIzwSP1fpIpVL1E8R2ucSDPkd9AnJDBwBoJTE9BhM5r7a52EMew03G1SoMw6FvxsZN4CZ
-	 +uOU8+HLaslgIbTG4jqML6YgEtJt27eeDJMgS0g5RsywkHtpBe1Wr3HYmESuncUbvHw==
+	t=1797461506;
+	b=c9pRU0tZYDKxCXvs04bI+UWJ/RvbFre/X6UaqWBZPAXl/EuRHKdun+/QfCRG/MH2ukU5
+	 D9XX8nquUlh2BwOtK7MKkezLYIGKa6LzPMpno6ErIFrtuiaJeu2UIWMPWfaAlpfr/6B17
+	 KfpJIprmv1VGXebjmKYr8FLbAOWLnJZBrR+ffGF4Lqn6+tvZlnNLiWNZohB1NJtuvCR8C
+	 coku4l/tShuGWbR2bob5AdiWxSHzAGW4OMIdz7F6XXz+WjMJRbXZCnsAX3QQNFQpo6xEU
+	 a2RGmVBVUKs5tbTb5gDapWmstn/SwXtNxn1hpNbATQL2k+DwsS9CmLSSxIzQBTybk5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797460592;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=oJcCnsVwprwTvEfKNBEDYBr07OkeJ8DWvP6Uz3is18s=;
-	b=DuhHdHlCTIjTV+faqrMpIbmJXFctVizECDFgSS+OfRJ1HK8E1sMrMpUBNRsg4+JXLK+6
-	 T09f4uWyBLJV2gRj+mJYVssUchcuef5hXrC94z+nFQUfVtYR7r18ztgTAv98V4L0+G/h6
-	 9LHaq51wNSRCertiwI9EOY8nZbjpxuuZm95NHXQ17rv1xvlt0TJlFpeJfvJ5LhQcvl2cL
-	 0YawODF3eDULJPMyThdvz3eDeLC2tQfM2F21ngNremrUh8PJxIL2ZXTeyYdsFrNWpU01T
-	 ptCIeNVjd5IFlEtKKrIJzQyps9DRuydAErg7bvrBoUHdDuGjn307S7SrEtouo85Y9BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797461506;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EC2GB1f106BfADBGx/xIrVKFfrOK4G7KxCymjWHQEkc=;
+	b=NlLC1rL3nQXxGz/vglgq8muD3oNC9ilHChb8cVOVn4AAI7cU+NgyMkfZMr90uDXMN961
+	 qE5hso3HVEEP5whwRHjzBc38CVCsX4JuaBYtLN0IFu8LL4sZKBsMn4T1kfROsWVkI3L40
+	 bzN/+w+VkLBtgyXtXKDq/K51/1r2lETJUI0W9QZ2HRUJMJxewvgnX9ruP7zqQxEhYwfDU
+	 mLIfjEzzIJfOswE81UR3jgKBdjE9IBFiBosy6oCLmnbJhUF1VtyqLJMuCaXj69VEeVQoF
+	 hWcYQYDe8FSPcpbBQXIoFMCZ9yg0NxYGucZsxWfGTJHLckk1vW4NRVgFlEEK77u2LHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=sj3wV0Oh;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYaJUwSA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF53606A320
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 22:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDF53606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 78739606A321;
+	Wed, 16 Dec 2026 22:51:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=sj3wV0Oh
-Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
-	by cmsmtp with ESMTPS
-	id dvATxzCusV16Idxblx1Tz0; Wed, 16 Dec 2026 22:36:25 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dxbjxSHKxdTimdxbjxwtQL; Wed, 16 Dec 2026 22:36:24 +0000
-X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b231268
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=fmpRZj5W7RirD4coWK0A:9 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=oJcCnsVwprwTvEfKNBEDYBr07OkeJ8DWvP6Uz3is18s=; b=sj3wV0OhLTye
-	1wRgiw9LWpYbJfDW85S7FWbAKorYXZSPfOXkl5zELK7YZbteuSAUkFndNqivI9Tgaq6UrSYuM2SM0
-	Fy6nVO0829naYCEvKpOsUcTSwRJW4ZtLyouHYF65FO+fO3dfVMrcTOuGGQLSr3akynkx88wr6hF9y
-	c+dEWrhhCv5zxJtPT7B475002pitj3Z51KGJMCMFAjyRHBNJI/k4WhJKu4WkrJFB5oaLXQhr/UVGR
-	cFGoRioqhV/5uCkhSGhpyIvQ1/Vtk48zSen5qZT6atUckM+BnQ72/28VCoyJUhPCbcCObmVAUmXTL
-	Z99n0+2bEA2z6TJZGPqpFg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:40006)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdxbi-0000000244j-39re;
-	Thu, 17 Dec 2026 04:06:22 +0530
-Message-ID: <48094146-51f8-48e5-98eb-8dfcfd687058@roeck-us.net>
-Date: Wed, 16 Dec 2026 14:36:21 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYaJUwSA
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8E4481F00936;
+	Wed, 16 Dec 2026 22:51:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797461506;
+	bh=EC2GB1f106BfADBGx/xIrVKFfrOK4G7KxCymjWHQEkc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eYaJUwSABZkNo75wjBZ3VZljpFRTyZXGb1RtxhtS70HK4s659beyoVK+iMP1tYxsx
+	 mQtnSwGIPBlT/yMOCgFUNMZy1ohK9oT1JJxHphCTlyI8r6Bi0D/96KzIle3ADru2Cy
+	 k6X/3YeSczlZSh5NWjRmhTI3etDQxuyTh8oP0UA3lxHKT7lFhYifzy9/lwvxkaP7Bv
+	 zIjkrUGEqIBMPfKcryYsq02nKZzzhuu3skZ6XTGC0CW76q6STJcdfU0VBHsC/45tZK
+	 gPhiGJYRlsyMYXFOuEUDVNRuhM9E/E7hMT6jJ1K5hZf0Gn/WmVp5y8H+VbOXjgdGLn
+	 kcjU0kTToUW7w==
+Date: Thu, 17 Dec 2026 00:51:42 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v3 15/37] tpm2-sessions: Reject mismatched response
+ session attributes
+Message-ID: <ayMV_gkD8ctYjSHF@kernel.org>
+References: <20261216210111.2704474-1-jarkko@kernel.org>
+ <20261216210111.2704474-16-jarkko@kernel.org>
+ <sashiko-outbox-273978@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -76,217 +80,13 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] hwmon: (nct6683) Register pwm attributes through the
- hwmon core
-To: sashiko-reviews@lists.linux.dev,
- Darren Horrocks <killallthehumans@gmail.com>
-Cc: linux-hwmon@vger.kernel.org
-References: <20261216203352.18448-1-killallthehumans@gmail.com>
- <20261216203352.18448-3-killallthehumans@gmail.com>
- <sashiko-outbox-273845@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-273845@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdxbi-0000000244j-39re
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:40006
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 3
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfLioYDQDcuXJPmaBJnawDIhFHgt+U3pzEXWPE158rQwYnDQ84NnXZRww65SyqagOct1Ocep8v6ObOO/TFYPTkqH3B20gXBn7n28PSioz89jvBk7eL2Dz
- fCL4NNd+ZcYRh3X/syI6/X8zSlG794fC+JSoJAVj6VEFIZiNIXCT3ozyCgYwTTi2TY8YLndkLfuCfCYO5T1trrwqI74RtjdisNwOA+6jOXZ4PTjSHWE6/8mS
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-273978@kernel.org>
 
-On 12/16/26 12:42, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] hwmon: nct6687dr_auto_channels_temp_read() sign-extends bit 31
->    on 32-bit
+On Wed, Dec 16, 2026 at 09:40:36PM +0000, sashiko-bot@kernel.org wrote:
+>   Fixes: 1085b8276bb4 ("tpm: Add the rest of the session HMAC API")
 
-No quick idea how to fix this. Maybe restrict NCT6683_NUM_REG_MON
-to 31 on 32-bit platforms ? It is a bit hacky, but I'd be ok what that.
+Added.
 
-Thanks,
-Guenter
-
-> - [Low] hwmon: nct6683_probe() gates curve attr group on have_pwm not
->    have_curve
-> --
-> 
-> commit 6ab1d568a410bda9675ee2e8815ff917215c332c
-> Author: Darren Horrocks <killallthehumans@gmail.com>
-> 
-> hwmon: (nct6683) Register pwm attributes through the hwmon core
-> 
-> This commit moves pwmN, pwmN_enable and pwmN_auto_channels_temp from the
-> driver's custom sysfs attribute templates into the hwmon core via
-> hwmon_device_register_with_info(), leaving only the NCT6687D-R fan curve
-> points and step times in the extra attribute group.
-> 
->> diff --git a/drivers/hwmon/nct6683.c b/drivers/hwmon/nct6683.c
->> index 041d9cc9a866a..29a491abc38a0 100644
->> --- a/drivers/hwmon/nct6683.c
->> +++ b/drivers/hwmon/nct6683.c
-> 
-> [ ... ]
-> 
->> @@ -1227,17 +1153,14 @@ static u32 nct6687dr_src_read(struct nct6683_data *data, int ch)
->>   	       nct6683_read16(data, reg + 2);
->>   }
->>   
->> -static ssize_t
->> -show_pwm_auto_channels_temp(struct device *dev, struct device_attribute *attr,
->> -			    char *buf)
->> +static int nct6687dr_auto_channels_temp_read(struct nct6683_data *data,
->> +					     int ch, long *val)
->>   {
->> -	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
->> -	struct nct6683_data *data = dev_get_drvdata(dev);
->>   	u32 src, channels = 0;
->>   	int i;
->>   
->>   	mutex_lock(&data->update_lock);
->> -	src = nct6687dr_src_read(data, sattr->index);
->> +	src = nct6687dr_src_read(data, ch);
->>   	mutex_unlock(&data->update_lock);
->>   
->>   	/* Bit n of the source register selects monitoring channel n */
->> @@ -1252,7 +1175,8 @@ show_pwm_auto_channels_temp(struct device *dev, struct device_attribute *attr,
->>   	if (src)
->>   		return -ENODATA;
->>   
->> -	return sysfs_emit(buf, "%u\n", channels);
->> +	*val = channels;
->> +	return 0;
->>   }
-> 
-> [Severity: Low]
-> Can assigning u32 channels to long *val emit a negative value on 32-bit
-> architectures?
-> 
-> nct6683_setup_sensors() allows up to NCT6683_NUM_REG_MON (32) temperature
-> channels, so bit 31 of channels can be set.  Previously
-> show_pwm_auto_channels_temp() formatted channels with "%u\n", whereas
-> hwmon_attr_show() sign-extends long val to s64 and prints "%lld\n".
-> 
-> On 32-bit platforms where long is 32-bit signed, a mask with bit 31 set
-> would be reported as a negative number (for example -2147483648 instead
-> of 2147483648).
-> 
-> [ ... ]
-> 
->> @@ -1428,29 +1339,11 @@ static umode_t nct6683_pwm_is_visible(struct kobject *kobj,
->>   	struct device *dev = kobj_to_dev(kobj);
->>   	struct nct6683_data *data = dev_get_drvdata(dev);
->>   	int pwm = index / NCT6683_PWM_TEMPLATES;	/* pwm index */
->> -	int nr = index % NCT6683_PWM_TEMPLATES;		/* attribute index */
->>   
->> -	if (!(data->have_pwm & (1 << pwm)))
->> +	if (!(data->have_pwm & BIT(pwm)) || !(data->have_curve & BIT(pwm)))
->>   		return 0;
->>   
->> -	if (nr >= 2) {	/* fan curve */
->> -		if (!(data->have_curve & BIT(pwm)))
->> -			return 0;
->> -		if (nr == 2)	/* pwm_auto_channels_temp */
->> -			return (data->src_writable & BIT(pwm)) ? attr->mode : 0444;
->> -		return (data->curve_writable & BIT(pwm)) ? attr->mode : 0444;
->> -	}
->> -
->> -	if (data->have_fan_ctrl & BIT(pwm))
->> -		return attr->mode | 0200;
->> -
->> -	if (nr == 1)	/* pwm_enable */
->> -		return 0;
->> -
->> -	if (data->customer_id == NCT6683_CUSTOMER_ID_MITAC)
->> -		return attr->mode | S_IWUSR;
->> -
->> -	return attr->mode;
->> +	return (data->curve_writable & BIT(pwm)) ? attr->mode : 0444;
->>   }
-> 
-> [Severity: Low]
-> Should nct6683_probe() now gate nct6683_pwm_template_group on
-> data->have_curve instead of data->have_pwm?
-> 
-> Now that every attribute left in nct6683_pwm_template_group is hidden
-> unless data->have_curve has the channel bit set, nct6683_probe() still
-> sizes and registers the group based on data->have_pwm:
-> 
-> drivers/hwmon/nct6683.c:nct6683_probe() {
-> 	...
-> 	if (data->have_pwm) {
-> 		group = nct6683_create_attr_group(dev,
-> 						  &nct6683_pwm_template_group,
-> 						  fls(data->have_pwm));
-> 		if (IS_ERR(group))
-> 			return PTR_ERR(group);
-> 		data->groups[groups++] = group;
-> 	}
-> 	...
-> }
-> 
-> On boards without NCT6687D-R fan curves, this allocates persistent devm
-> memory for 16 template attributes per PWM channel and registers an
-> entirely hidden attribute group.  Checking data->have_curve and passing
-> fls(data->have_curve) would avoid the unused allocations.
-> 
-
+Br, Jarkko
