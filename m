@@ -1,94 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414325;
-	b=Iitu07kwPV183C7oXuiqZSkTxVEZaRCF1Bv49ybmLS4EZtnmfVcV9ayGQYDGbwj4kSMx
-	 xDBbwAWnIkhu0e1rE9dZUDFWPKzjHw1UnU24Xdrx5qJyZ0X2s8xqg3NIyUCy0WvVnesmJ
-	 +BUq1gMCMTjO4GiDnRR1DZNyR9lXiq/lOP5gOSQ2VUOEJ7ER5JTLIf6RDYm5Vw6HVomov
-	 3GizTNtOTxmP/byeT8kyxvk3kGoz7crdI0HrmizQ13qqXA7dNZ+kz3jpoQC/sHqcP5xSg
-	 yaji/PKq+LuONqLfbGpq+LEJulOqlPrkZ3GVXZeloJ52CgDAj7wpdli/NzwUx5s9+jA==
+	t=1797414815;
+	b=0kiU4u/hVg5nUUDNL3CUrIDJ67BMEs5h8RBKpdLXhBxorkeKWViCdqiP/uFyQ9VWI97t
+	 B2+qQ+2MLRbmalvvzk5vS94tGrhrAsfkjdqIMFQMJcz70Idb4G/T/9VW7BX4Nm1EyZkjn
+	 AuFd38oY5HMgL7fr3pGAUGS21EIbfaSDnDN7iBfICNFypWUqLJdBBh6o1qdXUrzNltErC
+	 6a9R7qtWBP08+xS9X3NsrZG+5E9dlBnoy7RRwyoXOEhLWAOYCqaxiDQ+wqJbLbensuOTW
+	 +N8hw1DVMK0jcEP6enx1xFi1P1hcdeTXcy1G40HRVtZbS6ADxty3QZ6pybL8uDMGn3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414325;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ru7wpn04Arf/TKNw9gpXPwBJh5DATcbWJ7WyRV/28VY=;
-	b=VIKU+m9ias70rxwXe1ikckF10BryNHBz9/zYKSLKwttXIgChYnteHseUHig10FfCcPvy
-	 8BuJiqFIDG7hU9t3hrHCrT8cb+IdZt3aq50YpOzuOvzBe8bGOx79YM1U/0Loez7aOXG87
-	 WLayCNim9xDIRw0BF0wPkZrBSgoDbXuTaSw38czWhVlrPcac4re0jBfTZfH9ykhhibHkl
-	 eY2XRisyYiuSiyaQxUqS93bnWV+zjJDgc0VOlZ1/kLyP/x0oU6jcVd4VE4Zu4lnLxYUJ8
-	 9Wemzc55YWoVI13JE+Y7E2y1rTwA+6KpJNpmW5nFhZEVdy/OhzjJ3o9dwfIYS+5AxfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414815;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=3gerrhQ/TNZ4e3qok5tvtt4a9ZEUP6o/wtYA2W+g9PI=;
+	b=jBQNDGS0Ut/Shu45fMZZEOUhPkNwnEvvFseyxEzVTKo20/+Q4jTifHcpFTIBvIKdj2sa
+	 Q8oFqqDS15vg0XecZMbDED0v+tn2fVAtRCqq+pVJ1UAPOehMCSa+t7Sn9LITucAafg9ig
+	 ovVzQ3ZCVWY6sX3kNAKERcqywc0/9Bptjj1lxOfV2JEHBtiM9X88N60QjzQLE/JYz1eN/
+	 ZCJwL+qT8CXr4zwDFxm+C+vJEsgUrrtpSHFzFhXoJ/GW0lo7XoR5qMCypTT0AxyblRjQH
+	 E6saPvRHagTu5RWWiqkUEa/WXqVhuSDpMHfnu8gBT1WdsPoJ2bVfymmIuulk8r4UzhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=toyIzw+E;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=cXiCk6en;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA7B606A320
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 09:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AA7B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9237F606A31F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 09:53:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9237F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=toyIzw+E
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-49412eb1474so1041071f8f.3
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 01:45:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797414323; x=1798019123; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Ru7wpn04Arf/TKNw9gpXPwBJh5DATcbWJ7WyRV/28VY=;
-        b=toyIzw+EgXIAgWFgnPeZObrGFFm5+7/ab+l+DGtDyvpAyzH5b528HMkVB6Xx1+sAEs
-         XngOVS+hhnImRX+T916cpojUJe32Ja4mwuHk4SC6WQIXnWCQVx34GiLkpRx5ujyr0rc3
-         NcY0jv42S2LUHJLZlxOCA37hrgP40u4/ESm1dK9S1k3/ooxaji6io8Tm9aTzRzFEYjY4
-         Pt8ticFcTz2I+5FTp/IQFzaIhqH1ffF3/hH6BGisD0zccZ7q4vDvk8hTyPvla64wSi1J
-         +utQMLZx3vuK2C4lWxGb+CqW881eGXzF0doGP2He6I0nbBV7rogZpIdBFG4AY9Jn4osz
-         eJrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414323; x=1798019123;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ru7wpn04Arf/TKNw9gpXPwBJh5DATcbWJ7WyRV/28VY=;
-        b=GsWv2CjRRcQkfJFPD44C3519wQIfCn/IMgNtzLrPtTuvmhHigYvJD1J6cjW5nfD0cd
-         XVF7k8dgoyqNteA0JB9xIqUKYBlzcDCyTcInAf0ejbH8RsZhkW/tOqZRtgb5tfDbaDIB
-         tdMfdlvxwFec+zIE32WdifRDjAHHtEzkDxos0oXowmUwoaXu51fJhi/g4doFgxPs1DCH
-         4poFTizqUFQ8Q7YsrccgYeIMQEo1O4Wt/FNEPj8ZPyq279TJit2eP32siBlnocchuGbD
-         7FXdWwCO+UCtk3RyKkWF/oN0KWOQ2UeP3BEX884WAEBinvAYLb/blzBF7z4vBbhTQRvt
-         dZyQ==
-X-Gm-Message-State: AB4q+uHH+c2CqvKmTOx15JDWyXU5O+kZpfqMu+SQeMMwZhUa49su4vUb
-	egkdVkRhGORP5BfX3aLox5vqBBv4KPXvviY+YPpp4CZoDvInUVzoo4E1LiDA4r0l
-X-Gm-Gg: AZFdTZevXxvQU5KkE8enB032m0J8iS36A+eD+vsaCdh3BhDn6JmeVuDJtjNR5bg4QO7
-	1csb46rss2y9ZTgBIR/Hkz3FoeXds2nz/mb8SrBO2D/kJTon9RujT6YaD+RFTm+UFuMQVt377np
-	KO9avNtBAFF+m0rjEbN6chJ40DvY1tn61osR93nXCp+C4QE6p1uq7Uyt2PynOBllKFvnRVSsB9y
-	RPwknndDKjmssxs3HlH7QPk6PaNHnwntuABM8HkVZsIMiBQqAGO4YaVwdqBLUbcBMgToi8eL6xn
-	YniY4Q36x+JNo1pZbNxg+J/R2gZ6BuU2RZbR/19/29B+aw3JTR2DfVuCZp6d52w+teQov2tBgBE
-	hW982c+oNuoK/XGKQ5zJIk//UZufJJEVzWPWf0Bdl2gtk9viswVLNWKgDI401COV75AVBTxZQp6
-	zbqO8bUhdeWxaTqYJSYAJPrDtpxh8e0vdJXgpDcEeDrui4oMFPMuVM4SUlgwLHd5vYeFeE0c2bD
-	k31gp/7YnNeHrCCjYbIFZwbrMzX8+XAfsvAIIPgbgi3Nqhoh5FVx6U7bPkphPwUpM5fpz9fa58T
-	ElKstzfAhnQGCAHJoeMInP8=
-X-Received: by 2002:a05:6000:1a8b:b0:492:b1c5:6db4 with SMTP id ffacd0b85a97d-4ea5c13c731mr3468323f8f.26.1797414322555;
-        Wed, 16 Dec 2026 01:45:22 -0800 (PST)
-Received: from krava ([2a02:8308:a00c:e200::25dc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e7f7sm4329675f8f.9.2026.12.16.01.45.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:45:22 -0800 (PST)
-From: Jiri Olsa <olsajiri@gmail.com>
-X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
-Date: Wed, 16 Dec 2026 10:45:20 +0100
-To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org
-Subject: Re: [PATCH bpf-next 2/6] bpf: Allow dereference of
- BTF_KIND_LOC_PARAM address
-Message-ID: <ayJdsFJUGKa9An9A@krava>
-References: <20261214213350.856157-1-jolsa@kernel.org>
- <20261214213350.856157-3-jolsa@kernel.org>
- <sashiko-outbox-269506@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=cXiCk6en
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id B0BE01A1ADD;
+	Wed, 16 Dec 2026 09:53:32 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8492160887;
+	Wed, 16 Dec 2026 09:53:32 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F387C103C1C5C;
+	Wed, 16 Dec 2026 10:53:26 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797414811; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=3gerrhQ/TNZ4e3qok5tvtt4a9ZEUP6o/wtYA2W+g9PI=;
+	b=cXiCk6enukBdpTyL9Lze2KrZ4JuSy7JB/LRk7Ih1rs5yDCXf8DG9v6I3qYQmdMIDZ5h/r3
+	7Gni4ogEQfSLyuYHQd40z1B4uZpn6T+HP/hur6ka8/wtErYUgDl/tuNAXS1TwuR0uq8a4w
+	dq9iWIYcYEpk5ubtgqTaE4NkZUhz1hZIgf+EHaLiyNLYMLzoxsNRv+p8Jc/WonWA1xLhkg
+	6EmbHaMy9FDmJ4bm3zRu9iXxUlIz8JWOX6SSJ+f3xVACR3Sq0SPcZ1Ato4tZ5b9E1QzDlS
+	K1rzTyKb341BwmeiO+LQ3yONfPV0dcQDUSdKJ4/9Aybinb6yA5zatey2lBubRg==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Lee Jones <lee@kernel.org>
+Cc: sashiko-bot@kernel.org,  Richard Weinberger <richard@nod.at>,  Vignesh
+ Raghavendra <vigneshr@ti.com>,  Jacky Huang <ychuang3@nuvoton.com>,
+  Shan-Chun Hung <schung@nuvoton.com>,  Hui-Ping Chen
+ <hpchen0nvt@gmail.com>,  linux-mtd@lists.infradead.org,
+  sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v2 10/10] mtd: rawnand: nuvoton: Grow controller subpage
+ buffer for larger chips
+In-Reply-To: <20261216091508.GK87716@kernel.org> (Lee Jones's message of "Wed,
+	16 Dec 2026 09:15:08 +0000")
+References: <20261210120417.2190495-1-lee@kernel.org>
+	<20261210120417.2190495-11-lee@kernel.org>
+	<sashiko-outbox-261033@kernel.org> <87pkv2fqeg.fsf@bootlin.com>
+	<20261216091508.GK87716@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 10:53:26 +0100
+Message-ID: <875wwtft61.fsf@bootlin.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -98,56 +78,49 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-269506@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Dec 14, 2026 at 09:43:25PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] bpf: Fixes trailer cites 33c5a3278bdb instead of a3df11403e8c
-> --
-> 
-> commit d070ab1cda43f5da86b9ec9724d843414b81ed67
-> Author: Jiri Olsa <jolsa@kernel.org>
-> 
-> > bpf: Allow dereference of BTF_KIND_LOC_PARAM address
-> >
-> > The BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST location describes
-> > a parameter whose value is an address. Many inlined calls instead
-> > take the value of a global or static variable, so the parameter
-> > has to be read from the memory at the variable's address.
-> >
-> > Allow the BTF_LOC_PARAM_DEREF flag for the address location to
-> > describe that, so pahole can emit such parameters instead of leaving
-> > them without a location.
-> >
-> > As with the register dereference, the size is the size of the value
-> > stored at the address, so it does not determine the number of value
-> > words. The address is stored in one or two words regardless of size.
-> >
-> > The section name is allowed for the dereferenced address as well.
-> >
-> > The 7.4 kernel rejects the dereferenced address as invalid, so BTF
-> > generated by newer pahole that emits it fails to load there. Allow it
-> > in 7.4 as well, so it stays compatible with such BTF.
-> >
-> > Fixes: 33c5a3278bdb ("btf: Extend UAPI to support BTF location (inline site) info")
-> > Cc: stable@vger.kernel.org
-> > Suggested-by: Alan Maguire <alan.maguire@oracle.com>
-> > Signed-off-by: Jiri Olsa <jolsa@kernel.org>
-> 
-> [Severity: Low]
-> Should the Fixes tag point to a3df11403e8c ("bpf: Verify BTF_KIND_LOC_PARAM
-> vlen, flags") instead?
-> 
-> btf_loc_param_check_meta() in 33c5a3278bdb ("btf: Extend UAPI to support BTF
-> location (inline site) info") did not validate p->flags.  The
-> switch (p->flags) allowlist that rejects dereferenced address locations was
-> introduced by a3df11403e8c ("bpf: Verify BTF_KIND_LOC_PARAM vlen, flags"):
-> 
->   Fixes: a3df11403e8c ("bpf: Verify BTF_KIND_LOC_PARAM vlen, flags")
 
-yes, it's better, will change
+>> >  *** DEADLOCK ***
+>> >
+>> > CPU0: ma35_nand_hwecc_init() -> devm_krealloc(..., GFP_KERNEL)
+>> > CPU1: pageout() -> swap_writeout() -> ... -> mtd_queue_rq() ->
+>> >       mtdswap_write_block() -> mtd_write() -> nand_get_device()
+>> >
+>> > This triggers a lockdep circular dependency warning, and can deadlock =
+if
+>> > reclaim writes to an already-registered sibling chip while another chip
+>> > is being probed under memory pressure.
+>> >
+>> > Using GFP_NOIO for devm_krealloc() avoids entering reclaim I/O under
+>> > nand->controller.lock.
+>>=20
+>> This deadlock can only happen during probe, after first chip has
+>> registered and before second chip is registered (tight window) in cases
+>> where that second chip would be bigger, with an mtdswap configuration
+>> already set in this short time frame, under heavy memory pressure.
+>>=20
+>> Said otherwise: not practically reachable.
+>>=20
+>> One may want to clear that lockdep warning though, but I'll take the
+>> patch nevertheless.
+>
+> Thank you Miqu=C3=A8l.
 
-jirka
+I actually faced the same issue in my Cadence fixes series. The locking
+approach proposed by the LLMs (in my case as well) is the wrong one. The
+good way to handle this situation is to mimic what other drivers do,
+like the sunxi driver: register all the chips at once after they have
+all been scanned. This way we no longer have any race with chips
+starting to being used while controller-wide ressources (such as this
+buffer) are being modified. No need for the controller lock for that.
+
+If you don't mind, I implemented this approach both for the Cadence and
+the Nuvoton drivers in my series, so I will drop patch 10/10 from this
+series and apply the other approach instead. I believe it's a better
+appproach which also prevents these (unreachable) lockdep warnings.
+
+Thanks,
+Miqu=C3=A8l
