@@ -1,73 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412650;
-	b=FvwObobw9BciSkHfkffGuz9Gj1/FxRiyJAd3BPKRMIf0Co+jzNoP/RcYLXN+gZJTdk7Y
-	 DmGGwRm6e8IwdzkCzHYRksafQXK5mqeovV/mdfSiv9Uks14QIHUuHPiMi+tErLgm/aVCU
-	 5o81Lyv5RnjmNISgfNga4YtdSbngL0iLxXyrcVrLhVtujYJdYRfmp+HksLhpVxC12dsTe
-	 cEQ3BxGd5au26LC5SDdGcsahpfU8QND0SLYboiG/zfm8d61eFALucnvgZ8i2nuy9Vz0oP
-	 HZtVgTkk9TM1L/+NVsVBFMpNyxSG0eGH4EgbIXJ3wiWoPwGIVMqkRxzqyATh+EWUbiw==
+	t=1797412880;
+	b=jPfb5LJ1JxfzZutBY1k3WYWCr16UgwX3Zxoi+uncoJR90fYZ9gEy4sQsHzwA1M9FEpzH
+	 XZ6eq4JtKLDWY0e3piNQdN+YsuABhNQYHS8KUKkNmX8w2sG6Jov6bXsEjEk2Z4fcEyu+2
+	 XbZUZIBY2BTF+gl/lwsx+O8HJnStv6KKJ/fHlX8tTQ6MNnUUCH19Lr60ag41pp5CKdEpV
+	 rG+ASXgy0GC0TeBIsjl6TLg3hwQ544PsXrwF7nBD0fJw9TMyCSfDdLPnXFBbbCs/nihdj
+	 v+lZsTtjWJ6abE8aU17CqLghvP9JZ4bkwR8+t3nPCnlte5qBM8pyd+9BX9iFfIGcREg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412650;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=Ee0VoMY3T3T+nryh0427Ngd8Yzon8mdgNCueDajBQ6s=;
-	b=SHGR0VpAvv2LwrYvsOVE3Y9ji8DLSvdehb0xKa1GTOpix4+8ANqi7SsvLyS4UY+Rjp+H
-	 G5RrtwPP26eZrSPy81suWYEaYZ+DtuIKeRaUp7gMY6lbb88CLfu113j6eGQUVTsVFotLq
-	 tXV1msumcy13j/37n2AzLiGY2WAdPF0/yVhltFfIvfiIADOo305zLYJ3pOEvLysSEStxV
-	 tbXvHbpN7ENpR0nFdZn+l5ky19VOLiTPuu2XGOOXJUNnsvXiCisCbQEbCOXs1YyQSjJAR
-	 Lt1FIRy/v5jgRWPLfZ2wFBHssLJKB6UmuQXbWnYjbFzhGq7XpnNC02NHOtkqYetuUoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412880;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 In-Reply-To:Organization:References:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Bh6if9a1f9xjMjqSTu5B5HyLn1+BwAnbJD5AoYeu6cQ=;
+	b=5jQTiWHgKjkBUTC47V3Rqiy5GQmyJehGjtqfIjBH/VPEUMLvJZu0E+R6LH4N7LHfm53g
+	 xtFI+u4dSfBLUijaLi8hYP3U39TTBwK0O1LCUuhjv6LFEA5kL92/RYYpxhaqY+XXd8SPQ
+	 Qe//LArBCwNECr0NeZmmipwSkpQF1uBbKVaYrGAd/8vMIFRjel5HToM+g8lLrcHtVCyuF
+	 eD0AojGU3PEJ41GrI5UOFPz2M80JAtVr4sucIiE5M82aXve7kYvaUja3cjbsazx1l1w4l
+	 abvkq5/WMG3wAIrys9wnne9gwLpWkvpWXiBj2R0di2oLTK81jFZtL6WA/mZvhQUgBMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jThKCuAs;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BpqfRIB7;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15840606A31F
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 09:17:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15840606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23D50606A31F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 09:21:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23D50606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jThKCuAs
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 43A191A1AD3;
-	Wed, 16 Dec 2026 09:17:28 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1049860887;
-	Wed, 16 Dec 2026 09:17:28 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 457E0103C1ED1;
-	Wed, 16 Dec 2026 10:17:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797412647; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Ee0VoMY3T3T+nryh0427Ngd8Yzon8mdgNCueDajBQ6s=;
-	b=jThKCuAsgK8L2T0LUeKcEjUs220QZdd+A9IZP5XhiJAvCyVy6/+J2XKrhkeezI7MrHFOrb
-	Mkw+b+zcY2uEoQX953cTtI4Ruo825MJ/8e3uY7l3fD0NoFqtjodYrQuURO6WcXyVBvxGrk
-	hPqIpDiRaBbq8kJhHhukG7lX49YDec3JrFB4JjA1KXuZGwZO6RQD1dG44ytFJbYBPz/nVU
-	L/4LtcaSEDFd17SD4VSr0i7+KlJiIZKcJkQloRX/iB3Jo72ndbqH9eOGeQLSyqu2NoMmXj
-	sPK52RpDiToNi+w4+HSSTDE7ewiItOivDwrPPg4NCI+cKdcjDwRIGOb1niy7qg==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: sashiko-bot@kernel.org
-Cc: "Richard Weinberger" <richard@nod.at>,  "Vignesh Raghavendra"
- <vigneshr@ti.com>,  "Niravkumar L Rabara"
- <niravkumarlaxmidas.rabara@altera.com>,  "Piotr Sroka"
- <piotrs@cadence.com>,  sashiko-reviews@lists.linux.dev,  "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>,  linux-mtd@lists.infradead.org
-Subject: Re: [PATCH v4 3/4] mtd: rawnand: cadence: Size the bounce buffer
- correctly
-In-Reply-To: <sashiko-outbox-260957@kernel.org> (sashiko-bot@kernel.org's
-	message of "Thu, 10 Dec 2026 11:55:45 +0000")
-References: <20261210-perso-upstreaming-rawnand-fixes-v4-0-242fb5974d29@bootlin.com>
-	<20261210-perso-upstreaming-rawnand-fixes-v4-3-242fb5974d29@bootlin.com>
-	<sashiko-outbox-260957@kernel.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 16 Dec 2026 10:17:22 +0100
-Message-ID: <87ecbhfuu5.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BpqfRIB7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797412880; x=1828948880;
+  h=from:to:cc:subject:in-reply-to:references:date:
+   message-id:mime-version:content-transfer-encoding;
+  bh=Bh6if9a1f9xjMjqSTu5B5HyLn1+BwAnbJD5AoYeu6cQ=;
+  b=BpqfRIB7ti6usNwMWMm84YrBbP9ld3iTvAmaEa9UXOAYeiruwuzGFiuR
+   yV7AGGaukvzFHjPk9mGqUbvO1UVTDVDaqSao6P9b7KZy+ftQO7Tj3C/zy
+   5CzLAYNqK3Nx0Y3ap5lr9oECI+d1gRU98LDeL3ldGTcDouyLNk+uB1vhs
+   nXFMtflfqT7BHNeLU9LY0jXQ65+s8Ez5nAuSBzPLFPYABXmSaYQkZg0XU
+   LEgosMnPk26kMsstjNByshnLgfmWUoqAjAzFRXaXglAbSV/5Jzew1i6DK
+   CH60T/ynaGQTFOfDft/FYX0qKu7h3AUg0zs0EHZLbj+laBlTh9KHtUAz5
+   Q==;
+X-CSE-ConnectionGUID: Vr/Wdju5SuGD+lF5NmqI8Q==
+X-CSE-MsgGUID: SAlvUyk3SyuPpF0nSbaoBg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6484868"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6484868"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:21:19 -0800
+X-CSE-ConnectionGUID: KEJOwaiUS3a2Eke9cXgc6g==
+X-CSE-MsgGUID: janIQq72RYumjvVDPVQo0A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="17530103"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.20])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:21:18 -0800
+From: Jani Nikula <jani.nikula@linux.intel.com>
+To: sashiko-reviews@lists.linux.dev, Ville Syrjala
+ <ville.syrjala@linux.intel.com>, intel-gfx@lists.freedesktop.org
+Cc: intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH v2 3/4] drm/xe: Enable unclaimed register detection on
+ xe for pre-LNL/BMG
+In-Reply-To: <sashiko-outbox-270999@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
+ 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
+References: <20261215153745.13501-1-ville.syrjala@linux.intel.com>
+ <20261215153745.13501-3-ville.syrjala@linux.intel.com>
+ <sashiko-outbox-270999@kernel.org>
+Date: Wed, 16 Dec 2026 11:21:15 +0200
+Message-ID: <3a4ef0ea7ac958577cdd3c5c8d6f440893d24d73@intel.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -79,108 +86,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
 
-On 10/12/2026 at 11:55:45 GMT, sashiko-bot@kernel.org wrote:
-
+On Tue, 15 Dec 2026, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] mtd: cadence: unzeroed bounce buffer from kmalloc() and
->   krealloc()
+> - [Low] drm/i915/display: hardcoded i915.mmio_debug=3D1 log on xe
 > --
 >
-> commit 686f327e0aa0852d6da6601e7d733f0a012b4498
-> Author: Miquel Raynal <miquel.raynal@bootlin.com>
+> commit 551f687e3ae133b914b11ea64a3db049b8ca867b
+> Author: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
 >
-> mtd: rawnand: cadence: Size the bounce buffer correctly
+> drm/xe: Enable unclaimed register detection on xe for pre-LNL/BMG
 >
-> This commit reduces the initial bounce buffer allocation in
-> cadence_nand_init() from 16kiB to 2kiB + 64B and resizes it via krealloc()
-> in cadence_nand_attach_chip() before BBT scanning, removing the post-init
-> kzalloc() reallocation.
+> This commit enables unclaimed MMIO register detection on xe for pre-LNL/B=
+MG
+> platforms by selecting tgl_mmio_funcs in intel_de_init(), while explicitly
+> keeping it disabled on Battlemage.
 >
->> diff --git a/drivers/mtd/nand/raw/cadence-nand-controller.c b/drivers/mt=
-d/nand/raw/cadence-nand-controller.c
->> index 346d4775f6ef5..49c500118819e 100644
->> --- a/drivers/mtd/nand/raw/cadence-nand-controller.c
->> +++ b/drivers/mtd/nand/raw/cadence-nand-controller.c
->> @@ -2973,8 +2973,17 @@ static int cadence_nand_attach_chip(struct nand_c=
-hip *chip)
->>  	chip->ecc.read_oob_raw =3D cadence_nand_read_oob_raw;
->>  	chip->ecc.write_oob_raw =3D cadence_nand_write_oob_raw;
->>=20=20
->> -	if ((mtd->writesize + mtd->oobsize) > cdns_ctrl->buf_size)
->> +	if ((mtd->writesize + mtd->oobsize) > cdns_ctrl->buf_size) {
->> +		u8 *buf;
->> +
->> +		buf =3D krealloc(cdns_ctrl->buf, mtd->writesize + mtd->oobsize,
->> +			       GFP_KERNEL);
->> +		if (!buf)
->> +			return -ENOMEM;
->> +
->> +		cdns_ctrl->buf =3D buf;
->>  		cdns_ctrl->buf_size =3D mtd->writesize + mtd->oobsize;
->> +	}
->>=20=20
->>  	/* Is 32-bit DMA supported? */
->>  	ret =3D dma_set_mask(cdns_ctrl->dev, DMA_BIT_MASK(32));
->> @@ -3139,7 +3148,12 @@ static int cadence_nand_init(struct cdns_nand_ctr=
-l *cdns_ctrl)
->>  	if (!cdns_ctrl->cdma_desc)
->>  		return -ENOMEM;
->>=20=20
->> -	cdns_ctrl->buf_size =3D SZ_16K;
->> +	/*
->> +	 * Allocate a scratch buffer for the identification phase which already
->> +	 * covers the typical case of a 2kiB pages chip. This buffer can (only)
->> +	 * grow when chips with a bigger geometry are attached.
->> +	 */
->> +	cdns_ctrl->buf_size =3D SZ_2K + SZ_64;
->>  	cdns_ctrl->buf =3D kmalloc(cdns_ctrl->buf_size, GFP_KERNEL);
->>  	if (!cdns_ctrl->buf) {
->>  		ret =3D -ENOMEM;
->> @@ -3197,13 +3211,6 @@ static int cadence_nand_init(struct cdns_nand_ctr=
-l *cdns_ctrl)
->>  		goto unmap_dma_resource;
->>  	}
->>=20=20
->> -	kfree(cdns_ctrl->buf);
->> -	cdns_ctrl->buf =3D kzalloc(cdns_ctrl->buf_size, GFP_KERNEL);
->> -	if (!cdns_ctrl->buf) {
->> -		ret =3D -ENOMEM;
->> -		goto unmap_dma_resource;
->> -	}
+>> diff --git a/drivers/gpu/drm/i915/display/intel_de.c b/drivers/gpu/drm/i=
+915/display/intel_de.c
+>> index ed91e70fdabb1..fd6c1ed26ad40 100644
+>> --- a/drivers/gpu/drm/i915/display/intel_de.c
+>> +++ b/drivers/gpu/drm/i915/display/intel_de.c
+>> @@ -627,12 +627,20 @@ void intel_de_init(struct intel_display *display)
+>>  		else
+>>  			display->mmio.funcs =3D &i9xx_mmio_funcs;
+>>  	} else {
+>> -		if (DISPLAY_VER(display) >=3D 30)
+>> +		/*
+>> +		 * TODO: On BMG FPGA_DBG_RM_NOCLAIM is stuck on
+>> +		 * while PG1 is disabled. Thus unclaimed register
+>> +		 * detection will give false positives while DC5/6
+>> +		 * is possible. For now disable it altogether.
+>> +		 */
+>> +		if (display->platform.battlemage)
+>> +			display->mmio.funcs =3D &i9xx_mmio_funcs;
+>> +		else if (DISPLAY_VER(display) >=3D 30)
+>>  			display->mmio.funcs =3D &ptl_mmio_funcs;
+>>  		else if (DISPLAY_VER(display) >=3D 20)
+>>  			display->mmio.funcs =3D &lnl_mmio_funcs;
+>>  		else
+>> -			display->mmio.funcs =3D &i9xx_mmio_funcs;
+>> +			display->mmio.funcs =3D &tgl_mmio_funcs;
 >
-> [Severity: Medium]
-> Does removing this kzalloc() leave uninitialized kernel memory in
-> cdns_ctrl->buf?
+> [Severity: Low]
+> Should intel_de_arm_unclaimed_mmio_detection() use display->drm->driver->=
+name
+> instead of hardcoding i915.mmio_debug=3D1?
 >
-> With cadence_nand_init() using kmalloc() and cadence_nand_attach_chip()
-> growing the buffer with krealloc(..., GFP_KERNEL), bytes that are never
-> overwritten remain uninitialized.
->
-> On a raw page+OOB write in cadence_nand_write_page_raw(), memset() is
-> skipped when both buf and oob_required are set.  Since trailing OOB bytes
-> past writesize + ecc_size + avail_oob_size + bbm_len are never populated,
-> cadence_nand_cdma_transfer() DMAs uninitialized slab bytes to NAND flash.
->
-> Switching the initial allocation to kzalloc() and passing
-> GFP_KERNEL | __GFP_ZERO to krealloc() would preserve zero-initialization.
+> Selecting tgl_mmio_funcs sets unclaimed_mmio_check on pre-LNL/BMG xe
+> platforms for the first time.  When an unclaimed access is detected with
+> mmio_debug=3D0, intel_de_arm_unclaimed_mmio_detection() logs "Please use
+> i915.mmio_debug=3D1 for more information.", even though the module parame=
+ter on
+> xe is xe.mmio_debug.
 
-This is hallucinated.
+Let's care about this for intel-display.ko.
 
-First of all, if there was a problem with uninitialized bytes, we would
-face it at runtime every now and then, zeroing at probe time would only
-cover a single case.
-
-But more importantly, the bytes that are not covered are not covered
-because they are ECC bytes, and those are written by the ECC engine and
-not by the NAND controller. Bytes beyond the writesize+oobsize boundary
-do not matter anyway since the callbacks are page oriented.
-
-This analysis is therefore incorrect and I will ignore it. There may be
-issues in the callbacks, but if there are, they are completely
-orthogonal to those fixes and are not even uncovered by these fixes.
-
-Thanks,
-Miqu=C3=A8l
+--=20
+Jani Nikula, Intel
