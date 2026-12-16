@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432603;
-	b=G9LLvfo+r+5C7jBlyeIxubDjy9RY/zqgtj1HTgM8JmqUJYqbblbhTS4pxDJBzRj3F/JB
-	 ckl5+ztV9vW2Ngq9A/8MiPsvTNXY7I7x9WHnvhzAKZ4yCJ7nsrcCNV7FeZTwSwm6tb0VH
-	 tGAiGPvjbkB0iS9KmTH2DsJ3NfKQFlXkiN+PRO7qtjeP8BH68IY4HctuPRh2x56gOX5fk
-	 ZgJZ91zVsQgtMjN4N76bAwPjubS3wnTnK/MIka8y2lFKRDjYzq4UmLs1JpK3CRQHoi5AS
-	 gpxI+jUB0hLmrw6LWrtS+rcGVagf2C5hYMdgP5E7XD4usb+ylKJlenR/isAQJEf+Adg==
+	t=1797432841;
+	b=xgC0u/O7VMSnd0pYP91VuK5xEmMUFQFIAJRqZxLwAts0FRGHmS8Rppz8V5XFACW7EaE9
+	 3aO7d3yqWhYko9qDiFm+Tg4urxwLw43GNr9M6hBQoPH67r3bLrDmf1oOy53R2vFFU6BhY
+	 HQ6AtEyUSnS/SVsWErnSrICUWYOi38hbcnaRcbTxaQdcp+bfi5L0yXN8JFDpfD2tCR3ET
+	 mQLokrpzBbZDrEpoi+pIZcsQKfI6vWDyd/2GRW0lDjDSNe/5Y/ufygVM1hJbuWrMcaA0o
+	 XteRR0F0vwNAORQEIkQbViOk2IpWt0JiPUPZ279X6j3KuZxbdHBREgCKk2wI0+xE+fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432603;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fDR8kv+NJHw2kUCODfUk2VDMinJzxsqQxV03985KnzI=;
-	b=jfFm48z6bsplFMQJ7NN1hcHXAFxVl5o4EzLN90XxEPgECBMsLNmTI2g30H7epIVNmtxi
-	 YtrgS1GpC8QVlSSl/nfBNwyYoj6kMTDET7n4JcM+xBgZQmSd0/Ejr9IvjkIjGr1rvb+XC
-	 /mx+xjwH4LYUzilK5C7oiUsu6L/GIqlet3pU9n4OIK4O7GVg9rEVF9TFG0TD5763GKAki
-	 SBeT0Gf91RS7HX7PKwJLKlcxHRWlaN4qguR8jHXEPYRh0qeAZ9TgcGdEu/6xgIUQSzNw5
-	 xIuS576HW/Lady9btunH76gPj0FTLuHmDhZjInLTysLZ8WHV3bBkBz3jEivl3EZQL0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432841;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=QbBPszxxR302XS9uA52AEavj0xNfhRvm2c6Uu3BAOCs=;
+	b=Vp7fD5yjngsJ7O9hP0Q3/n09tgFNH4Ypy2fCd6QCYNYnRMGwFm7TNCY81YFUMkoQAGSa
+	 Pl8xm9+HO+gYnf2sLFrgw0vQDx47Jsa03u6aoJEwMvc0Mk3pxXJAO1EUYWbjLbwJOEM2o
+	 SidFcndl9V+lobIUASp8fRB+W9Vs+zgMSJuzCWgp3fMKCFL837IlJacfvznIuIxRAuDwE
+	 yBMcFUSzIDjzoUrqeHztLV6UcxRPbRpOWjf8G+PNoWCm/gFvwDqPtZLIturPmHAi+Qn7I
+	 ZXoOlpJSlcUDxNqyno+l7J1mPOFKje5wbwGTqjkGR4WZdkvWCtSHZQyQpnzVM4zpIvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGm5AoSB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=HUTb9kCG;
+	arc=none smtp.remote-ip=35.89.44.33
+Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4614A606A327
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 14:50:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B65F8606A329
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 14:54:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B65F8606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGm5AoSB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE5571F01566
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 14:50:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797432602;
-	bh=fDR8kv+NJHw2kUCODfUk2VDMinJzxsqQxV03985KnzI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ZGm5AoSBjNtNKX71rwyluntkcoMAKxMyRB4OBKLoKaCf0+cr8eHYWg4n5RHN+0mxe
-	 rAxIVTEqRdf2KBkptQcqe9vTC8heufhuEQwmMW5otk56zuS8O2LjQtD6XfzeKAZeKZ
-	 2T05eOIKQjCMTGzNqR+tXKPMeZQlSFvUSeQU9dAhGju7nUbSp0T0vhAjAAVq0myvgF
-	 TxhSJ7wCxr1ZlI0hL0C8a70HXUEKYWZwHgUwSHQzDc6wux3UEJ7rtRafkB7wixqW1c
-	 f/L02hmoxv+tnNRCfImT2lMR6XtzV1v1BHRth0pVXtXa2I+7P/okRcbCnMGszEXRyv
-	 Ddx56AQEm2bbg==
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c51a145899so116537e87.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 06:50:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFCSEQe0tSDLgN2kJnyqU2iCmy/0c2RK2t0MQILideFN+q2rAkhdPxYAET10gDlilLQGVGL6/MDJOqkKu4f52s=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEcPEcTlj+qMnvUx3O0zGFmV5Gk4XueH9C6lT7km5uR3oz9Qvqq
-	hOZOZNFT7BVzgvaNAL3lxqqOdnTom2pcVN/VF5QLDYshEaBEwIgseYVXcwFqY/gx9pxOgUy9CKU
-	AmVOyJqOjHRFnOEvMFANRkLIQ6/OtGdI=
-X-Received: by 2002:a05:6512:31ca:b0:5c1:a96d:911e with SMTP id
- 2adb3069b0e04-5c5554ffd37mr74810e87.5.1797432601203; Wed, 16 Dec 2026
- 06:50:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=HUTb9kCG
+Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
+	by cmsmtp with ESMTPS
+	id dfFLxAiNrAR1idqOFxgcT0; Wed, 16 Dec 2026 14:53:59 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dqODxLDWvDPUgdqOExvY3G; Wed, 16 Dec 2026 14:53:58 +0000
+X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b22a607
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=dZbOZ2KzAAAA:8 a=L9xicBeP6TiYQNflbtUA:9 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=QbBPszxxR302XS9uA52AEavj0xNfhRvm2c6Uu3BAOCs=; b=HUTb9kCGsX2P
+	RI/6i7I7gYxBCrMgjoAHucNEEaBi3KLRDpRYBDlKRTOPil8RKqMP0L4jbOslssal1Lp11YuwEnz5t
+	LDzeUcc7pGxGqhwMFXgocdvmt5CjHRLXgi2q+qPHzK62ftaKuqsenqEzXKhijPWsIvuLFwBu3VRQX
+	vk7vQpU6h2k49s/tMjWwKOfQ+IBmvKjHwUIibGYCMRZrgnKriO9jXTNZEN9c87b9ClF1ZyyPrCj+/
+	7Ywc7dLVAK5rYzyJieywTeH/t/K0t8rzJNFkFeRXVoHvLRH9XoiQyuISkP5kV7gZoMFjhN1poFEBd
+	w6uK5wrtLVaHZHr3Dy5Crg==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:44374)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdqOC-00000002bTr-2gLj;
+	Wed, 16 Dec 2026 20:23:56 +0530
+Message-ID: <7f76edba-0ed7-44da-ad08-391e59ae78a8@roeck-us.net>
+Date: Wed, 16 Dec 2026 06:53:54 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,94 +76,194 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <6061971.DvuYhMxLoT@rafael.j.wysocki> <sashiko-outbox-273021@kernel.org>
-In-Reply-To: <sashiko-outbox-273021@kernel.org>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 16 Dec 2026 15:49:48 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gTEVbzWRBKbWNa5sShsGO3rNntu5=gEwJUmhU4CkSv8g@mail.gmail.com>
-X-Gm-Features: Aa3M54r218ns4A_HMGAGX5reBkgEcL92JUB5dgfYTJFfUeGsKDT4ZQ9JMvI350k
-Message-ID: <CAJZ5v0gTEVbzWRBKbWNa5sShsGO3rNntu5=gEwJUmhU4CkSv8g@mail.gmail.com>
-Subject: Re: [PATCH v2] PCI: acpiphp: Add requisite locking to acpiphp_enable_slot()
-To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: Linux PCI <linux-pci@vger.kernel.org>, sashiko-reviews@lists.linux.dev, 
-	ACPI Devel Maling List <linux-acpi@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] hwmon: (ds1621) convert to hwmon info API and
+ regmap
+To: sashiko-reviews@lists.linux.dev, Miao Tianzhong <3514767322@qq.com>
+Cc: linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+References: <20261216-ds1621-v1-v2-0-1d1a96cfb392@qq.com>
+ <20261216-ds1621-v1-v2-2-1d1a96cfb392@qq.com>
+ <sashiko-outbox-272462@kernel.org>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-272462@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdqOC-00000002bTr-2gLj
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:44374
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 48
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfNGxTokO1Fai10ews4VnuqOCJStr21DqoMMyHOAhh+mB1ofFK5xI6zVBaeBy4JrUn2yyf27vRrS5Ds18vUBvNdSkorFLbeINeJBrPGzO1CiGmPOzNPIg
+ ik/OZKzE3kEOkNlz1sEB1u5X7i141owHwD6AWDGKdnyOSIieVL8uDt4U5P7CgbA+4+NjAR75jfqkrnLUzCP8FJlv+U+cKEto2zypcJqrMnwdvQ4BwHharONP
 
-On Wed, Dec 16, 2026 at 1:38=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] PCI: acpiphp: AB-BA deadlock between sysfs kn->active and
->   acpi_scan_lock
+On 12/16/26 00:13, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] hwmon: (ds1621) missing select REGMAP in Kconfig breaks
+>    !CONFIG_REGMAP builds
+> - [Medium] hwmon: (ds1621) ds1621_clear_alarms() can clear newly latched
+>    unreported alarm
+> - [Low] hwmon: (ds1621) commit message falsely claims baseline used a
+>    fixed delay
+> - [Low] hwmon: (ds1621) patch mixes API conversion with unrelated bug
+>    fixes
 > --
->
-> commit 26dd6834230f5881fbf0563a4ed5e6fb644636f3
-> Author: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
->
-> PCI: acpiphp: Add requisite locking to acpiphp_enable_slot()
->
-> This commit acquires acpi_scan_lock around the slot enable path in
-> acpiphp_enable_slot() so that acpi_bus_scan() is called with
-> acpi_scan_lock held.
->
-> > diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/a=
-cpiphp_glue.c
-> > index fc95d5814ecb0..95fb75bf576ba 100644
-> > --- a/drivers/pci/hotplug/acpiphp_glue.c
-> > +++ b/drivers/pci/hotplug/acpiphp_glue.c
-> > @@ -978,19 +978,28 @@ void acpiphp_remove_slots(struct pci_bus *bus)
-> >   */
-> >  int acpiphp_enable_slot(struct acpiphp_slot *slot)
-> >  {
-> > +     int ret =3D 0;
-> > +
-> > +     /*
-> > +      * Ensure proper synchronization with ACPI device enumeration and
-> > +      * system suspend-resume.
-> > +      */
-> > +     acpi_scan_lock_acquire();
-> >       pci_lock_rescan_remove();
->
+
+Still some work to do. Please implement bug fixes first, in separate patches,
+followed by the conversion.
+
+Thanks,
+Guenter
+
+> 
+> commit 79a5f1f7603e4fb4087fc29140ffa6bf78d09d70
+> Author: Miao Tianzhong <3514767322@qq.com>
+> 
+> hwmon: (ds1621) convert to hwmon info API and regmap
+> 
+> This commit converts the ds1621 driver to regmap and
+> devm_hwmon_device_register_with_info(), replacing its private cache, mutex,
+> and custom sysfs attributes.  It also propagates I2C errors, polls the NVB
+> bit after nonvolatile writes, and adjusts how alarm flags are cleared.
+> 
+>> The conversion also fixes a few things. Alarm flags are read from the
+>> chip before they are cleared, and only the reported flag is cleared once
+>> the temperature is back within range. I2C errors are returned to the
+> 
+> [Severity: Low]
+> Should the bug fixes and behavioral changes be split out from the regmap
+> and hwmon info API conversion?
+> 
+> Documentation/hwmon/submitting-patches.rst asks not to mix bug fixes,
+> cleanup, and functional changes in a single patch.  Separating the signed
+> alarm comparison fix, alarm-clearing changes, I2C error propagation, and
+> NVB polling from the API conversion makes review, bisection, and
+> backporting easier.
+> 
+>> caller, and writes to the nonvolatile registers poll the NVB bit instead
+>> of using a fixed delay; the DS1721 has no NVB bit and is skipped.
+> 
+> [Severity: Low]
+> Is "instead of using a fixed delay" accurate?  The baseline driver does not
+> wait or delay after writing nonvolatile registers, so NVB polling is newly
+> added rather than replacing a fixed delay.
+> 
+>> diff --git a/drivers/hwmon/ds1621.c b/drivers/hwmon/ds1621.c
+>> index 9c4590efee7a7..a13b3e0acff19 100644
+>> --- a/drivers/hwmon/ds1621.c
+>> +++ b/drivers/hwmon/ds1621.c
+> 
+> [ ... ]
+> 
+>> @@ -153,216 +226,311 @@ static void ds1621_init_client(struct ds1621_data *data,
+> 
+> [ ... ]
+> 
+>> +static int ds1621_clear_alarms(struct ds1621_data *data, unsigned int conf,
+>> +			       unsigned int mask)
+>>   {
+> 
+> [ ... ]
+> 
+>> +	new_conf = conf;
+>> +	if ((mask & DS1621_ALARM_TEMP_LOW) && (s16)in > (s16)min)
+>> +		new_conf &= ~DS1621_ALARM_TEMP_LOW;
+>> +	if ((mask & DS1621_ALARM_TEMP_HIGH) && (s16)in < (s16)max)
+>> +		new_conf &= ~DS1621_ALARM_TEMP_HIGH;
+>> +	if (new_conf == conf)
+>> +		return 0;
+>> +
+>> +	err = regmap_update_bits(data->regmap, DS1621_REG_CONF, mask,
+>> +				 new_conf & mask);
+> 
 > [Severity: Medium]
-> Can acquiring acpi_scan_lock here cause an ABBA deadlock with sysfs
-> kn->active?
+> Can this regmap_update_bits() call silently clear a newly latched alarm
+> before userspace ever sees it?
+> 
+> When userspace reads hwmon_chip_alarms, ds1621_read_alarms() passes both
+> DS1621_ALARM_TEMP_HIGH and DS1621_ALARM_TEMP_LOW in mask even if only one
+> bit was set in conf.  If only the high alarm was set and has returned
+> within range, new_conf & mask is 0.  Because DS1621_REG_CONF is volatile,
+> regmap_update_bits() re-reads the hardware register and clears both bits
+> in mask, wiping out a low alarm latched by the chip after the initial read.
+> 
+> Clearing only the bit(s) that changed, such as with
+> regmap_clear_bits(data->regmap, DS1621_REG_CONF, conf ^ new_conf), avoids
+> touching the other alarm flag.
+> 
+> [ ... ]
+> 
+>>   static int ds1621_probe(struct i2c_client *client)
+>>   {
+> 
+> [ ... ]
+> 
+>> +	data->regmap = devm_regmap_init(dev, &ds1621_regmap_bus, client,
+>> +					&ds1621_regmap_config);
+> 
+> [Severity: Medium]
+> Does SENSORS_DS1621 in drivers/hwmon/Kconfig need select REGMAP?
+> 
+> When CONFIG_REGMAP is disabled, struct regmap_bus, struct regmap_config,
+> REGCACHE_MAPLE, and devm_regmap_init() are not declared in
+> include/linux/regmap.h, so building ds1621.c fails.
+> 
 
-It would have been too easy.
-
-The simplest way to avoid this deadlock I can think about would be to
-use mutex_trylock() on acpi_scan_lock and return -EBUSY to user space
-if the lock is not available.
-
-This should not happen very often, so maybe it is acceptable.
-
-All of the alternatives I thought about so far look quite invasive to
-me, so please let me know what you think.
-
-> Writing to /sys/bus/pci/slots/<sun>/power invokes acpiphp_enable_slot()
-> under the attribute's kernfs active reference.  In the reverse order,
-> PCI root bridge hot-remove holds acpi_scan_lock across cleanup_bridge(),
-> which removes the power attribute and waits in kernfs_drain():
->
-> CPU0                              CPU1
-> ----                              ----
-> lock(kn->active)
->                                   lock(&acpi_scan_lock)
-> lock(&acpi_scan_lock)
->                                   lock(kn->active)
->
->  *** DEADLOCK ***
->
-> CPU0: power_write_file() -> enable_slot() -> acpiphp_enable_slot()
-> CPU1: acpi_device_hotplug() -> acpi_pci_root_remove() -> ... ->
->       cleanup_bridge() -> acpiphp_unregister_hotplug_slot() ->
->       kernfs_drain()
->
-> The SLOT_IS_GOING_AWAY check runs only after acpi_scan_lock_acquire(),
-> so it cannot break the deadlock.  This wedges both the sysfs writer and
-> acpi_scan_lock, blocking later ACPI hotplug, PCI rescan/remove, and
-> system suspend/resume, and triggers a lockdep splat under CONFIG_LOCKDEP.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/6061971.DvuYhMxLo=
-T@rafael.j.wysocki?part=3D1
