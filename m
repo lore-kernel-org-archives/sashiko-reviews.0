@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797453161;
-	b=qalUjvWTFUWk0BnkDBmfzT7WPWe0dv1Zi7n3lK6aZ+Na23vhgVNDkZ7K68FxJQ2B+6j1
-	 Q86SvjiQv0Hs8142nx2qKyRrMwoCaM2I//JZWf4Ef2uZX03S54on3yAXD2/BqRhpSt+ii
-	 yleXddMiQhL8z0Fi5WObtgaw5otTRRQHgNhVh9YF4rP4XvaCINGTxPa28xzmtdGRGrVM4
-	 yL9gaz0UPkCQtiZ9ahyrfqRNEPJnPysTVkfKT6ogcjs+jXQbDXG8MvzbwH/w1OnvokDNQ
-	 MVMch2fASNa8QtbJTSfMnXzS1LLiIxYOOj66ncY1bpDIAbDassqYuEAqL6fhHg+aoAw==
+	t=1797453416;
+	b=o7oU7jybZZpzDVnfIEOz9jsoOuSKU8Y/WIpjHbTCKl8c9zWAWXUX3ThIPZ2uRZtzn3D1
+	 5ju0J3fzGD31jv9+BqvGbihOPj2lopFTWqsRY8ij+eHmraGhSpNtVetYopOE2VttcqqDh
+	 w7Q/Sc9i3fRWWEnPU05P7rltfJwOlcuCReeT1Pjm1tIOp1bjP6lxKYVoGkTK6SjWKvsXN
+	 OP1wcNkr7QXlDHqVSiODC8SRvO1Mh0ED0+2NFP+B+5kxtSXfjgyuo+hcVhICCpjf/Bbhg
+	 f4uHEtR6g53xesHQaZOMLmzWNtY35s4GWeHAlCE2y/ESEfu10lVnbCpFxjc+Av1FDCg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453416;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=eIHf5EBr4qPzFMo+Yx/qHG0L2PYJDumxQTAt8Qy1wB0=;
-	b=JjAe22APzI0MfWAlb0HSVbRRwuNK3Z66dFNWGVjFupuh823tllANhxWsjBYTNCdZ6Qlo
-	 rzsrLrlV4+31vM57vXZVVMQ4YF9yS7ygp/TOa3xQnJMOZNhSxid+O3DyZmmRFPmliCjE+
-	 /exQw0GMG4DP0DCBcrT3EIqB202IVE/M3KOz67pqnZ5JrFvBMoT+sbi3NUoCrAj50hYQo
-	 mZu6jtuR/wSGkQIOmbweqygNgZoD8YwQBTSzAjhMgHO3JBl8FaCHiXev3jkdpRM914oS5
-	 z6wymaToRrWZYi6QfS/YFjxYrnumYRKo6uKWmq/vERa/95g23Ftx00cgaDTUlA8ttEg==
+	bh=ysHqMnSYwnTl8W0aMCm8QP6Ghcr3iIe9HZf3Zq3Fg5U=;
+	b=yIzXgqc2HQYwZj9zGkHfMlDOmkOKKSEgZp3w4/O2efe8hkqfoZf4s4Cr1xAcP/GlYTKt
+	 bj5wDtWGSZGR0sgxx3YkGmJMlK/Jqbb/D0bRsr11CGR4mXUPIEo4Jd2//0HxxpkTbsi0V
+	 IBkWgjC6XpMFaVQRq7U7Xa5k/1YBZ1Ysl1n6VunPqGslzX9BRu8FDaZEjxrsMndZqQypN
+	 nxavaNjiRnyuM+enMyz1Ss3hoJokesY53kNPIeEbL1sdI2AzqBqBBG0PuDissi4ryPqHR
+	 c05RiAuTZBnGfLErAWlVxdHDqKpZ1HJ/NiiuYr1Y+h59dEP+LpVNfEoSnMshbQzjz7A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S1RdsI1x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CQKhdHx4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.52
+Received: from mail-ua1-f52.google.com (mail-ua1-f52.google.com [209.85.222.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A63606A69A
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 20:32:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28A63606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86538606A69F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 20:36:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86538606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S1RdsI1x
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b7c4178744so11409167b3.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 12:32:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797453160; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CQKhdHx4
+Received: by mail-ua1-f52.google.com with SMTP id a1e0cc1a2514c-9a103509210so531998241.0
+        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 12:36:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797453414; cv=none;
         d=google.com; s=arc-20260327;
-        b=I/rc97pQFqOfT3HyBQhmlREPoYVVGohpgw+t/mWftzN29gfnQsH90j1dTnRpv4c+5u
-         Nuf12bF6YygkFGNd9+dKtDq48dYSBeldPaOlTWToMKchMNVGrwkmIPXOZpJsVULwiN4k
-         NmbXKDC1bgEAaRPOOhmDDq/pom6yNqfiIPYVglZXmZwfkUs8zbJt7VDKs7UEF9ZReLaa
-         JVW76PNWGyzviyhLbIUyEH9bgaKjX1a+1yyg6q1RXVdmRdWr0Njo5tE4cwdGuiZTnWn+
-         FZp+7E2mkCWMbWJCPQ/iIOBaGZIFu84upuI3Nwj3J/LdJ62JxwDHvnidtwHX78tNUMC7
-         jpHg==
+        b=khOjhxRiLBGRZFD1sxytPEywcf0BjJQHYnLSDqXNJVpo5bZDtY4Q9LjDRNweMFNpx3
+         WZpPcpMj5I0VtlkAsMSlPoArbR6PkIGS/fjL5wq7X3gajXBUPCJVhsnCnvdSMlivnrTU
+         drxC0/TYgGrPz/geTF0LEsmtsK/MEEJ3nS5tHCI3+h961PxV8Dz6lkb+gOLpApqbSYfJ
+         qX2dcDOPRyvNp7ooXXJYUvXPfogSzWQsmDVj6UZ/NqW1ny8u7PnfiF304YUrX6uGMVGq
+         4BdJ2ruIhiIPEXGQ1zYP5oWTK1E4dVTkH72zz8HVD/Tza561/aosm/Eq+6e/dhkYORv9
+         JBJA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=eIHf5EBr4qPzFMo+Yx/qHG0L2PYJDumxQTAt8Qy1wB0=;
-        fh=bN3WHTlzXcVIr2RkgMpk3NXK/DwXOefqRaFpMbeYf7s=;
-        b=RFDIsyUgshByN6faViTUG8v+X21S5kZZH3z6WO6z0Myv1asi3MS9vQ1Dj2UnVKMal0
-         FL/nHkV3W/I0kxabuwh2e5CQJCxuIQs9OJ2Sp0IFkkard/sQyeNIw7eyqyczGjq+1/IQ
-         gBXKIBNJWjzR2JgnOrAwVKa3+X7QyHJo8/KMb/+JUDITLB37f6AjpoNiQxjfGXGXK+qJ
-         Z3QNMx4xlbYOzKabtaMKLFTlITOrQEyij80dIFx2ww3f/LGgM+asDlIQWXOzBqHMVhrC
-         7OM4o6NtpPkJbXys9MD3Ko1QQv9gVAy8vd05cW52MZoM2rh4+1yIf20jm62SoFI8yrqm
-         E4dQ==;
+        bh=ysHqMnSYwnTl8W0aMCm8QP6Ghcr3iIe9HZf3Zq3Fg5U=;
+        fh=DHjdiazyXdowSKc8QFJ0cQPiw6JytCzKGsbsz5/ouWo=;
+        b=aMu0nKFvAEDvwDrQFJCsxvr1rwgAdjCQTfmLWplsGIMbS7g44ou8M1lDo7btS0J9iN
+         vYNdQkiqDoVPzAlEWhhTB2kkR8Sv8Escc2xiybaLYXmNFmh/P3974l5R+QPxrRIVr7m4
+         woeVsK/OiXrzOvG3aE8lF+CLKZC03jMMAwJRXfgfw0EUPrt35Nncyw5xyjVPbeUYeAXH
+         VLzvjU0vTnjFXdyH5DewXSKJGy0pyrOoMpBbUX3VPAx6La+NgOpXco6RIgrGVDCv0/+B
+         72GcYZIK4YpafT93KR2UgpUFALQMbzcc1lvM6aTMoMd6spQJEVSVLbMdHYXQqov1cNID
+         ZH0Q==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797453160; x=1798057960; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797453414; x=1798058214; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=eIHf5EBr4qPzFMo+Yx/qHG0L2PYJDumxQTAt8Qy1wB0=;
-        b=S1RdsI1xYI946Wyi7rRJfodYsz8Nt3VZoZGmo3ReKDSunfBJF+03hRDv2HRe0s4SPQ
-         P7L+lxtxHomx85pcWSLvFoy7TSkiqU4dAw/3nwGnEuszTHiuBS8yS7lPiHHCifLSROp9
-         UJEGgcl01doq2+qYILECYJ2OTHUe7jG8AxYFaxHOJE6Prx57Fb0+yn27dh8QFXrrlcyN
-         zJ+0CRIc43isVHFEvaoT7njtOgu5uHSUebiL69oPj/gdimq1rcCsvLgW755+/mO+g5BV
-         o4orP9VMp1fCvqe04qGkvDEJaAWDzMcubRONaH2vPoscon5BF48b0J58C3/SUHbTmGIk
-         3uuQ==
+        bh=ysHqMnSYwnTl8W0aMCm8QP6Ghcr3iIe9HZf3Zq3Fg5U=;
+        b=CQKhdHx4ySPNhnxNtjAjPBXgfQIvYF4iplqLHj1KyiBjLAclN0dw9/V9D3ybjfwzbN
+         lq+fhPto6jhc4e1zm8aSwpUqTaQe9F+43ZtuwK/WsNSIvD94r1UjXdQJUuhK69qefCJZ
+         5L7LhiijMENoPm3NTFkJAoSFKfLhOZij783aA3buqlZ6e9+qlk5juRlZoTMymTYbikMi
+         9s6wy003hkhiRdLOw+3shEW+jfgLAMOqtnNV7fm2/6E2nhNvD5IAPWdGedGRqQK+JAxI
+         Lfhy2yq4BsSLkDowIVXzlOcAK/MWxrqGiYF5uRQmTNCrHyJjXk0fhn1BCPuy3zSiYyM1
+         2dAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797453160; x=1798057960;
+        d=1e100.net; s=20260707; t=1797453414; x=1798058214;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eIHf5EBr4qPzFMo+Yx/qHG0L2PYJDumxQTAt8Qy1wB0=;
-        b=FpTM6lS4aeiZ4mCC5HZyrtBL70h3bMzifLaSmbsGekw0TbftoR8vEm8CuXqZUEnshz
-         xlvk74zPNd9NdpxZrtW9zcHV4g9hZ4fXXRGWgBdyB+tyvoCkyYhDhdifwV9zDUclHouu
-         Wl/m5PeoABkOoLY+dptBqeXyN32LcHW7tUK4RoIRyyB3VY5xjcKCxCfWJt/xs2GssVhu
-         KrSwoUnDRXq6Y/t42U6zyu6sN5IBDp97y7VBGeFXVPeT8HMO4ZQVC3G4o0W6r6M2/L40
-         yGR8R0To6D1mB58Idn163ThleOSq2gtoC9884pDJoghM87DcKkQ2NRhJcGMIkZkOGqgS
-         /iNA==
-X-Gm-Message-State: AB4q+uEMPK6zdlrV02PGv5LAXGhE9aVbPOG33Qk31l37wmxJuylWUOS/
-	lkkZ0sdIDJhl4yRJUOBaqV+u6PZr3hXbY0n19tIV0YKti2rjLNjr/qXKbY4fwzmUFANn7awyZeW
-	rcGFbaXqN2i6jHZDoXLPCKMt82LKRXkmvBqEyCSU=
-X-Gm-Gg: AZFdTZfra1e7s5FwkNJNNuiCe2Lw+7c8hP3K9Ti6V/kGG+9LuH2u3d33YqTKJJI4v7J
-	4po1gCQudrVo+3BMih350MHj0KwBz13GevLycliulZ0D6ffC2QW4kkiUWD39v0FFzyt6YEkCiaq
-	KIQA1SITmEa3EFi3wq7AzpZOm04LaOtNtt7DD5j4ogCPUMCXR24/sb9JiVNDfIpssutLPtYLQcl
-	FOU1BMmSOH9+XawF8GVqxzAeWccelnUBg8RzEj/8WG8cdZajjQ8ucY7RodTaRCsh29t6aduQiu8
-	ciWFc0tIR0bmqRWkYG3Q9r7oP/gtI9siKpouRrwTtlyE37skOpuQ9254aw1PaZQTdqptQsGNIGE
-	pe1LTxR7dXQggI76GgPRD57fQIpvqOnlr1fdvvv8cVGH+PGr4l0U6SrSPZ3rSmR0QoyLkDurrst
-	dXBGjhhJCIKGK++hE0rKBxFi5UL0DZSnltoaVg
-X-Received: by 2002:a05:690c:a858:20b0:8b7:c136:fa9b with SMTP id
- 00721157ae682-8b7c1370675mr7809257b3.79.1797453160001; Wed, 16 Dec 2026
- 12:32:40 -0800 (PST)
+        bh=ysHqMnSYwnTl8W0aMCm8QP6Ghcr3iIe9HZf3Zq3Fg5U=;
+        b=PU+FT05sSSGXqIZfT12y6Y7s+tF3IpYL4/19zEeus3Jb/KWA/Sf26lgjin5Xfz+vgH
+         B/YEDd9w80neWSzs9bvmrGW8W5RS3jUGdeyXxaOHprB51Jc0Ch8M9gMAvy4/DF1O2Tkc
+         5+wLCi5JsPtQxMMc15UeF1HVLUt+faKgEQgsCrgnt9OgkvulDsLFJADlEIv2TaAX86HX
+         M5039KADddc1zb7dnTAdDGm8q6Z6gA5beyRzySNXz6e4k7pwtPHPSSh4VGX4EksoUdzF
+         gNstt8iZxMumK3a6MU3ZTxLuFzjczq1KSyFBvEBCDha8efkwrLMvcPsSyMOLWnJwipVh
+         xP2g==
+X-Gm-Message-State: AB4q+uHCkf768YKg3PqHI8AcTBIW/7hug/EqN0WgAXrM8Js4bUhsp5V9
+	DDCRDLWVThWO+m4TRSZdqCBNao+iv/psuuz/0CmL4QrFIQu16dyL0CMOqBTouddhZgiyMs3dLQ0
+	akzx881t3+2EnYTI0tNCWtus3ACi1xR/nA8mdygEAOQ==
+X-Gm-Gg: AZFdTZeDnwHkAzJdQIlo1D/B6s2R2ZfqrN71JIYE9jfMCd3mPIYwrT5l35AI1NIzn+f
+	/a9Hes5yAStk0qPHkyCOxyt6UNy26YRSBw64k3NEA1JxKN/8maNNlTyAzT27dVojlYyQ616XG/9
+	jtHm+F0nDtCxfHf6qcnH4bV5nZvKQ1rahK8OGOkEt45oL8NrxhdCuxtHVb724hVZAqXPZSrx9vU
+	Xl2CUWsvAsc3mWyu2h9bHuPf59STOqFWdaqz+Pn5S+XF/zNyx2dgJxQXtJWTbFjnuSlz5UJj1wX
+	gOxukAQ6/aYFG++nNam0j6B+maqqNhK1LUOggQEbCO1iIBshHikvYXnhnr03IN/y/nO4REmE+2N
+	Dp/Wpr4UZGpKQIfZNIpDjCRfkD05UmUZVpBrLtYoM2+EQ2AWAi5nnHWhPI+grqOWhdGfLkb8k5d
+	HLpHLYj/JkV2fEik0HU6ysN0vRtBaVop/62p0ymaG+Tb24strzsZU7QNQtuesg39zYH9xAB5zJz
+	M6rAO0ab+wwg19IcXzK85OGJU1X/1eZhVNcdgqGfDUFX1DLahbX
+X-Received: by 2002:a05:6102:418e:b0:7db:2399:bf17 with SMTP id
+ ada2fe7eead31-7dbd2521ca5mr1631653137.10.1797453414392; Wed, 16 Dec 2026
+ 12:36:54 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,36 +105,126 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-drm-print-rd-mostly-v2-0-64906b347d03@gmail.com>
- <20261216-drm-print-rd-mostly-v2-2-64906b347d03@gmail.com> <sashiko-outbox-273787@kernel.org>
-In-Reply-To: <sashiko-outbox-273787@kernel.org>
-From: jim.cromie@gmail.com
-Date: Wed, 16 Dec 2026 13:32:11 -0700
-X-Gm-Features: Aa3M54rtFSfpqbFRBfSyABQQlH2ZGtgMLOEAZXHehJhU1cHkbKVGwsl8QFZqYgk
-Message-ID: <CAJfuBxwi-NWhprhnFTjL_Mz9TAoUDeQdnU2ZU8196p+GBmk=sQ@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] drm/print,dyndbg: restore __drm_debug to uint from ulong
+References: <20261215-submit-sun8i-rxall-v1-v6-0-784f50f01fcb@gmail.com>
+ <20261215-submit-sun8i-rxall-v1-v6-2-784f50f01fcb@gmail.com> <sashiko-outbox-273692@kernel.org>
+In-Reply-To: <sashiko-outbox-273692@kernel.org>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Wed, 16 Dec 2026 13:36:42 -0700
+X-Gm-Features: Aa3M54rkIFzmApGfcyOuZVkiSeZYQ9NPTW3nj86H-h9Z7I83UoNnEq9YlAkQcVo
+Message-ID: <CADvTj4p1ShYbO=+G=gXf4qmT7Er0McYEiPTaOzy2sJ=K-_4XPA@mail.gmail.com>
+Subject: Re: [PATCH net-next v6 2/7] net: stmmac: dwmac-sun8i: deliver RX
+ checksum errors to the stack
 To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org
+Cc: linux-sunxi@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 12:57=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+On Wed, Dec 16, 2026 at 12:05=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
-> >  #if !defined(CONFIG_DRM_USE_DYNAMIC_DEBUG)
-> > -module_param_named(debug, __drm_debug, ulong, 0600);
-> > +module_param_named(debug, __drm_debug, uint, 0600);
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] net: stmmac: sun8i_dwmac_rx_status() fails to discard
+>   RDES0_SA_FILTER_FAIL
+> --
+>
+> commit b089b8c61ae82996e7a720e7ed61adb9e2f2f270
+> Author: James Hilliard <james.hilliard1@gmail.com>
+>
+> net: stmmac: dwmac-sun8i: deliver RX checksum errors to the stack
+>
+> This commit enables RX error forwarding on dwmac-sun8i and adds a per-MAC
+> RX status decoder so frames with IP or transport checksum errors are
+> delivered to the stack with CHECKSUM_NONE instead of being dropped.
+>
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/driver=
+s/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> > index fdd0f53b41232..90acbec394d4b 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+>
+> [ ... ]
+>
+> > @@ -1086,6 +1083,83 @@ static const struct stmmac_ops sun8i_dwmac_ops =
+=3D {
+> >       .set_mac_loopback =3D sun8i_dwmac_set_mac_loopback,
+> >  };
+> >
+> > +static void sun8i_dwmac_rx_error_stats(struct stmmac_extra_stats *x, u=
+32 status)
+> > +{
+>
+> [ ... ]
+>
+> > +     if (status & RDES0_SA_FILTER_FAIL)
+> > +             x->sa_filter_fail++;
+>
+> [ ... ]
+>
+> > +}
+> > +
+> > +static int sun8i_dwmac_rx_status(struct stmmac_extra_stats *x, struct =
+dma_desc *p)
+> > +{
+> > +     const u32 csum_mask =3D RDES0_IPC_CSUM_ERROR | RDES0_PAYLOAD_CSUM=
+_ERR;
+> > +     const u32 dma_errors =3D RDES0_DESCRIPTOR_ERROR | RDES0_OVERFLOW_=
+ERROR;
+> > +     const u32 wire_errors =3D RDES0_CRC_ERROR | RDES0_MII_ERROR |
+> > +                             RDES0_RECEIVE_WATCHDOG | RDES0_COLLISION =
+|
+> > +                             RDES0_LENGTH_ERROR;
+>
+> [ ... ]
+>
+> > +     if (unlikely(status & (RDES0_ERROR_SUMMARY | wire_errors | dma_er=
+rors))) {
+> > +             sun8i_dwmac_rx_error_stats(x, status);
+> > +             if (status & dma_errors)
+> > +                     return discard_frame;
+> > +             /* An unexplained error summary is not a checksum verdict=
+. */
+> > +             if (!(status & wire_errors) &&
+> > +                 (!(status & RDES0_FRAME_TYPE) || !(status & csum_mask=
+)))
+> > +                     return discard_frame;
+> > +     }
 >
 > [Severity: Low]
-> Should this patch also document drm.debug in
-> Documentation/admin-guide/kernel-parameters.txt?
+> Should sun8i_dwmac_rx_status() discard frames when RDES0_SA_FILTER_FAIL
+> is set?
 >
-> This changes the drm.debug parameter from ulong to uint when
-> CONFIG_DRM_USE_DYNAMIC_DEBUG is disabled.  Because kernel-parameters.txt
-> already has a drm.edid_firmware entry for the drm module, drm.debug shoul=
-d
-> be documented there too (format, behavior, and applicable architectures).
+> sun8i_dwmac_rx_error_stats() counts RDES0_SA_FILTER_FAIL in
+> x->sa_filter_fail, but RDES0_SA_FILTER_FAIL is omitted from dma_errors
+> and wire_errors.
+
+AFAICT we don't actually enable source address filtering on sun8i.
+
+sun8i_dwmac_set_filter() programs the unicast and multicast address
+lists using sun8i_dwmac_set_umac_addr(), which sets MAC_ADDR_TYPE_DST
+for the additional address slots. I don't see anywhere that we
+configure these slots for source address filtering.
+
+> When RDES0_SA_FILTER_FAIL is set alongside RDES0_FRAME_TYPE and a bit in
+> csum_mask, sun8i_dwmac_rx_status() increments x->sa_filter_fail and
+> falls through to return csum_none, delivering the frame to the stack
+> instead of returning discard_frame.
+
+That is what the decoder would do given that combination of status
+bits, but I'm not aware of a configuration in which the sun8i hardware
+would actually report that combination.
+
+> If hardware sets RDES0_SA_FILTER_FAIL without RDES0_ERROR_SUMMARY, the
+> error block is skipped altogether, bypassing both x->sa_filter_fail
+> accounting and frame discard.
+
+The existing ndesc_get_rx_status() decoder also only accounts for
+RDES0_SA_FILTER_FAIL when RDES0_ERROR_SUMMARY is set and doesn't
+independently discard frames based on RDES0_SA_FILTER_FAIL.
+
+An address filter indication by itself isn't evidence of a malformed
+frame or a checksum error.
+
 >
-
-drm.debug is documented via MODULE_PARM_DESC (and DRM is tristate);
-
-IIUC, kernel-parameters.txt is primarily for builtins
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-submit-s=
+un8i-rxall-v1-v6-0-784f50f01fcb@gmail.com?part=3D2
