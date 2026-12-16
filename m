@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418946;
-	b=Fv5tpCyDDQzqtyWB5Rqo/ZC9ohSkRgcaS1uutgkz5rmpKJQjDyYlDfdtG0mBIk2tRJ/q
-	 QL64EGn3dqFz6CkRtL7ycfRc0DVsR7TBX8RIEY3jhhTkHX2f7HBPVzOWubQCxILoknCO/
-	 8O4D8uwyl0Hbd8o6nbqLjpBINJaIiKp+4uttCfQkDqctBBIhRC8n1Lpy6OmEj2HLadNmL
-	 a7n+FLd25WzP9xNUfmsan+3TRoFDXAbq60knGpA9aUlDczQBlgZb0IPS5W3bix+IzkGVt
-	 mqYpe+S4jdiRJn2s0PDDXLGKP0Mw+U0bl+vRM670nOB8Sk8o03toHhZqNwe3umFjiYw==
+	t=1797419665;
+	b=Uj5mV3LzklQZ/AmPdqnHyh6okJM//pEgg0LrQphted9e2KfaoSaWBI+yevIZTV9WHthb
+	 yzN9MRK1APJ3i4edj4v9atsnQsTZCKclaXS67xCFMYGFj1GacgASvlQYl07Pw+HPH4LjY
+	 1MXufU8+EpQxuJISvfjC40bfd/EM+zmhj78MOJ2iZS8ZTbbpjLOK3gmrb0mGSnbzyHLNo
+	 coVrWZ8GOAKiHku8OulPB22JePxy2lABZ4Z8X6pGFh9F5elrQsDezPkDtfPO+N9QPgil9
+	 /M1YCiv03yWwRDjKryd5HlOfkLXEskNzUvglHhxGQ9CGiHia1voaZeGLqWNvsnoP7+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419665;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=eHONZ1CNpZt+ouY1wsxi9454hxsA1FHu7oGyY4ctm04=;
-	b=PtSLx2zCktxB6aP6UXFlNeunTvHeg8SXwWLIw2NloiMinCryVWbdWw4K5E/bUP7xOZq/
-	 dYwiCS+pnWTUto6v6lJtlProgMyZrQ4kbsgnHfL3u0JXAIXEy2lBn9wd5HKaw3YyZY08F
-	 7gBTfyEaNPBq16N8lqaUJVcqFwf4aoFnwbPWy1TEUIJ+BmY9r9ZgAXTdjbBlNVx9xnOCD
-	 9NxGZB5uzqaAMA8Ao6YAgH4VJ6jdiHk/cFd7h3mER9iFQGb47PNb/vCJ+mo0xS1pFHeP4
-	 Buu2wgABekiaR3nio7U57qlHL8NqRgmMXMBy+reb7VB8MC+j4yr/1Nz1MW9cjkEEaJQ==
+	bh=q8hHJWP5LUE+9XytqrxJVlkmcnbFq/hU6NoQnruQWG8=;
+	b=KIdR+CG8oMSgAV4yT+UB7WKwBwNQ5egp61WaLWmiSv3/D+2nbzvXQis2nZWp4BxmkoEn
+	 CkQTxDl3Xm7yvTLZ2+33qF1VT/cpGy4fxf84aIN0WcN/Q8WAAeRn2IyM3PFj954xCY5L6
+	 crFA5AX9L650XCTF1mG63s49cS9WSq2k/pn/uDyCothxbfrjhsQT4nbLawTsbNcvEH5jN
+	 bIEeiJoRZNk6n6GbZarkyoYUEvEdAtg9AMBn0ABMY0viTDxXENela2nDIXWHMXGjYGZnd
+	 nJALarlXCjXR51uQlLgQz7YdqEtjqsuAk9Q7FFSmF6Go0IcRqLKVl6aJjgqi06FKpFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=motor-comm.com;
 	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.99
-Received: from out28-99.mail.aliyun.com (out28-99.mail.aliyun.com [115.124.28.99])
+	arc=none smtp.remote-ip=115.124.28.193
+Received: from out28-193.mail.aliyun.com (out28-193.mail.aliyun.com [115.124.28.193])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842FE606A31F
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 11:02:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 842FE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0222606A32F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 11:14:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0222606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436261|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00639145-0.00056044-0.993048;FP=16030475173746581106|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kPNgfYK_1797418936;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kPNgfYK_1797418936 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0641108-0.000121976-0.935767;FP=771057517983712370|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kPEeuyO_1797419650;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kPEeuyO_1797419650 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 19:02:17 +0800
-Message-ID: <2d089820-fce8-4a22-9970-1ed6f5380ded@motor-comm.com>
-Date: Wed, 16 Dec 2026 19:02:15 +0800
+          Wed, 16 Dec 2026 19:14:12 +0800
+Message-ID: <e16beebb-315e-4df6-904b-1e8923c6b35c@motor-comm.com>
+Date: Wed, 16 Dec 2026 19:14:09 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -46,287 +46,360 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v19 6/6] net: dsa: motorcomm: Add support for
- Motorcomm YT922x
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
- <20261215064004.2133749-7-kyle.switch@motor-comm.com>
- <sashiko-outbox-272329@kernel.org>
+Subject: Re: [PATCH net-next v30 3/3] net: phy: Add driver for Motorcomm Quad
+ 2.5GbE phy
+To: sashiko-reviews@lists.linux.dev, devicetree@vger.kernel.org
+Cc: robh@kernel.org, conor+dt@kernel.org
+References: <20261214104254.2019202-1-kyle.switch@motor-comm.com>
+ <20261214104254.2019202-4-kyle.switch@motor-comm.com>
+ <sashiko-outbox-270406@kernel.org>
 Content-Language: en-US
 From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <sashiko-outbox-272329@kernel.org>
+In-Reply-To: <sashiko-outbox-270406@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
 
-On 12/16/26 14:40, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 8 potential
+On 12/15/26 18:43, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 9 potential
 > issues to consider:
-> - [High] net: dsa: yt922x_dsa_port_change_mtu() rejects standard and
->    raised MTUs
-> - [Medium] net: dsa: yt922x_dsa_port_change_mtu() clobbers global MTU
->    registers
-> - [Medium] net: dsa: yt922x_port_up() unconditionally enables FC_AN and
->    LINK_AN
-> - [Medium] net: dsa: yt922x_port_up()/down() trigger W1C FORCE_OP via
->    RMW
-> - [Medium] net: dsa: motorcomm: yt922x_pcs_get_state() ignores USXGMII
->    an_complete
-> - [Low] net: dsa: yt922x_dsa_teardown() unregisters unregistered devlink
->    resources
-> - [Low] net: dsa: motorcomm: commit message contradicts diff ops and PCS
->    modes
-> - [Low] net: dsa: motorcomm: missing reg_lock unlock on error in
->    yt922x_pcs_config()
+> - [High] net: phy: motorcomm: yt8824_probe() returns 1 on sibling ports,
+>    failing probe
+> - [Medium] net: phy: motorcomm: yt8824_utp_shared_group() hardcodes
+>    10g-qxgmii base 0
+> - [Medium] net: phy: motorcomm: missing WA in
+>    yt8824_config_utp_init_paged()
+> - [Medium] net: phy: motorcomm: per-UTP register 0x3d0 skipped on second
+>    port of pair
+> - [Medium] net: phy: motorcomm: stale pause flags in
+>    yt8824_read_status_paged()
+> - [Medium] net: phy: motorcomm: bad unwind in
+>    yt8824_power_on()/yt8824_power_down()
+> - [Medium] net: phy: motorcomm: mdio_lock held across sleep polling in
+>    YT8824 reset
+> - [Low] net: phy: motorcomm: wrong kernel-doc name above
+>    yt8824_soft_reset()
+> - [Low] net: phy: motorcomm: duplicated PMA/SerDes wrapper in YT8824
+>    reset/power paths
 > --
 >
-> commit a0b8450e03332149e6d559f962528bc0670169ac
+> commit 4126933a592f78c84b1404bc31e28877bd1c21ee
 > Author: Kyle Switch <kyle.switch@motor-comm.com>
 >
-> net: dsa: motorcomm: Add support for Motorcomm YT922x
+> net: phy: Add driver for Motorcomm Quad 2.5GbE phy
 >
-> This commit adds DSA switch and PCS support for the Motorcomm YT9224
-> switch to the motorcomm driver, along with shared speed and chip
-> detection updates.
+> This commit adds support for the Motorcomm YT8824 quad-port 2.5G PHY to the
+> motorcomm driver using the phy_package helpers for shared register spaces.
 >
->> New functionality:
->> - Add four dsa_switch_ops for the YT9224.
->> - Implement a full phylink_mac_ops set (mac_config, mac_link_up,
->>    mac_link_down, mac_select_pcs).
->> - Add a new PCS driver in pcs-922x.c supporting SGMII, 1000BASE-X,
->>    2500BASE-X and USXGMII.
+>> diff --git a/drivers/net/phy/motorcomm.c b/drivers/net/phy/motorcomm.c
+>> index 958ea615678cd..10b289d299bd5 100644
+>> --- a/drivers/net/phy/motorcomm.c
+>> +++ b/drivers/net/phy/motorcomm.c
+> [ ... ]
+>
+>> @@ -3659,126 +3998,1942 @@ static int yt8821_resume(struct phy_device *phydev)
+> [ ... ]
+>
+>> +static int yt8824_sds_isolate_and_softreset_paged(struct phy_device *phydev)
+>> +{
+>> +	int old_page = YT8824_RSSR_UTP_SPACE;
+>> +	int val = 0;
+>> +	int ret = -1;
+>> +
+>> +	old_page = phy_select_page(phydev, YT8824_RSSR_SERDES_SPACE);
+>> +	if (old_page < 0)
+>> +		goto err_restore_page;
+>> +
+>> +	/* sds softreset and disable isolate */
+>> +	ret = __phy_modify(phydev, MII_BMCR, BMCR_RESET | BMCR_ISOLATE,
+>> +			   BMCR_RESET & ~BMCR_ISOLATE);
+>> +	if (ret < 0)
+>> +		goto err_restore_page;
+>> +
+>> +	/* For operations on the SerDes address space, the lock must be held
+>> +	 * throughout the entire process to prevent other PHY operations from
+>> +	 * mistakenly switching the address space to UTP, since the four PHYs
+>> +	 * share the bit that switches the address space.
+>> +	 */
+>> +	ret = read_poll_timeout(__phy_read, val,
+>> +				(val < 0) || !(val & BMCR_RESET), 50000, 600000,
+>> +				true, phydev, MII_BMCR);
+> [Severity: Medium]
+> Does holding phydev->mdio.bus->mdio_lock across read_poll_timeout() stall
+> every unrelated device on the MDIO bus during SerDes soft reset?
+>
+> Because sleep_before_read is true with a 50 ms interval and 600 ms timeout,
+> mdio_lock stays held for at least 12.5 ms on every reset (and up to 1.2 s if
+> a timeout triggers the retry path via yt8824_restore_working_status()).  The
+> same pattern is used in yt8824_extern_sds_softreset(), so each 10g-qxgmii
+> port holds mdio_lock across sleep polling three times during phy_init_hw().
+>
+> Since priv->shared_lock already serializes sibling YT8824 ports, the SerDes
+> MII_BMCR write can use phy_modify_paged() and the reset poll can use
+> read_poll_timeout() with phy_read_paged() so mdio_lock is released between
+> sleeps.
+>
+> [ ... ]
+>
+>> +/**
+>> + * yt8521_write_page() - write reg page
+>> + * @phydev: a pointer to a &struct phy_device
+>> + *
+>> + * Returns: 0 or negative errno code
+>> + */
+>> +static int yt8824_soft_reset(struct phy_device *phydev)
 > [Severity: Low]
-> Does the commit message match the diff here?  yt922x_dsa_switch_ops
-> populates seven callbacks rather than four (also adding .port_max_mtu,
-> .port_change_mtu, and .teardown), and both pcs-922x.c and chip.c also
-> implement PHY_INTERFACE_MODE_100BASEX.
->
-next patch will update the commit message.
->> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
->> index 5a811b53ad0a1..c4f928748cda1 100644
->> --- a/drivers/net/dsa/motorcomm/chip.c
->> +++ b/drivers/net/dsa/motorcomm/chip.c
-> [ ... ]
->
->> @@ -2692,6 +2711,539 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
->>   	.setup			= yt921x_dsa_setup,
->>   };
->>   
->> +static int yt922x_port_down(struct yt921x_priv *priv, int port)
->> +{
->> +	u32 mask;
->> +	int res;
->> +
->> +	/* mac force down */
->> +	mask = YT922X_PORT_LINK | YT922X_PORT_RX_MAC_EN |
->> +	YT922X_PORT_TX_MAC_EN | YT922X_PORT_LINK_AN;
->> +	res = yt921x_reg_clear_bits(priv, YT922X_PORTn_CTRL(port), mask);
->> +	if (res)
->> +		return res;
->> +	/*
->> +	 * Need force op to make soft configuration effective
->> +	 * FORCE_OP is write-1-to-clear (W1C)
->> +	 */
->> +	mask = YT922X_PORT_FORCE_OP;
->> +	res = yt921x_reg_set_bits(priv, YT922X_PORTn_CTRL(port), mask);
->> +	if (res)
->> +		return res;
->> +
->> +	return 0;
->> +}
-> [Severity: Medium]
-> Can yt921x_reg_set_bits() skip the write to YT922X_PORT_FORCE_OP here and
-> in yt922x_port_up()?
->
-> yt921x_reg_set_bits() calls yt921x_reg_update_bits(), which reads the
-> register and skips yt921x_reg_write() when the value is unchanged.  If
-> this W1C bit reads back as 1, the strobe write is elided and the port
-> configuration will not take effect; the preceding RMW also omits
-> YT922X_PORT_FORCE_OP from its mask, so a read-back 1 would be written
-> back prematurely during the config update.  Issuing an explicit
-> yt921x_reg_write() avoids RMW write elision.
+> The kernel-doc comment above yt8824_soft_reset() names yt8521_write_page(),
+> which triggers a W=1 scripts/kernel-doc prototype mismatch warning.  The
+> kernel-doc headers for yt8824_utp_power_on() and yt8824_utp_power_down()
+> also use a colon instead of a hyphen before the short description.
 >
 > [ ... ]
- From my perspective, there's no problem — this bit is self-clearing to 0.
->> +	/*
->> +	 * Self-negotiation: the LINK/AN bits in ctrl are set based to inband.
->> +	 * Forced mode: set LINK, keep the AN bit at 0 and clear it via the mask
->> +	 */
->> +	if (pp->serdes && pp->inband) {
->> +		ctrl |= YT922X_PORT_FC_AN | YT922X_PORT_LINK_AN;
->> +	} else {
->> +		ctrl |= YT922X_PORT_LINK;
->> +		mask |= YT922X_PORT_FC_AN | YT922X_PORT_LINK_AN;
->> +	}
-> [Severity: Medium]
-> As reported by Jakub Kicinski on v17 [1], should YT922X_PORT_FC_AN and
-> YT922X_PORT_LINK_AN depend on more than pp->inband?
->
-> yt922x_pcs_config() sets pp->inband from neg_mode &
-> PHYLINK_PCS_NEG_INBAND, which is true for both
-> PHYLINK_PCS_NEG_INBAND_ENABLED and PHYLINK_PCS_NEG_INBAND_DISABLED, and
-> ignores permit_pause_to_mac.  Enabling FC_AN unconditionally overrides
-> manual pause settings (ethtool -A) and breaks SGMII/USXGMII pause
-> resolution; for PHYLINK_PCS_NEG_INBAND_DISABLED, BMCR_ANENABLE is cleared
-> while FC_AN and LINK_AN are still enabled and YT922X_PORT_LINK is
-> omitted.  In pcs-921x.c, yt921x_serdes_config() gates pause
-> autonegotiation on neg_mode == PHYLINK_PCS_NEG_INBAND_ENABLED,
-> permit_pause_to_mac, and interface != PHY_INTERFACE_MODE_SGMII.
->
-> [ ... ]
->
 will fix in next patch.
->> +static int yt922x_dsa_port_change_mtu(struct dsa_switch *ds, int port,
->> +				      int new_mtu)
+>> +	mutex_lock(&priv->shared_lock);
+>> +	if (priv->package_mode == PHY_INTERFACE_MODE_INTERNAL) {
+>> +		ret = yt8824_utp_set_pma_test_mode(phydev,
+>> +						   MDIO_PMA_10GBT_TESTMODE_1);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_utp_softreset_paged(phydev);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_utp_set_pma_test_mode(phydev,
+>> +						   MDIO_PMA_10GBT_TESTMODE_NORMAL);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +	} else {
+>> +		ret = yt8824_utp_set_pma_test_mode(phydev,
+>> +						   MDIO_PMA_10GBT_TESTMODE_1);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_sds_isolate_paged(phydev);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_utp_softreset_paged(phydev);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_utp_set_pma_test_mode(phydev,
+>> +						   MDIO_PMA_10GBT_TESTMODE_NORMAL);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_sds_isolate_and_softreset_paged(phydev);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +	}
+> [Severity: Low]
+> This isn't a bug, but yt8824_soft_reset(), yt8824_power_on(), and
+> yt8824_power_down() each duplicate the same internal/external PMA testmode
+> and SerDes isolation sequence, differing only in the UTP operation and
+> rollback.  Guarding only the two SerDes calls with package_mode !=
+> PHY_INTERFACE_MODE_INTERNAL in a single shared helper would remove over a
+> hundred lines of duplicated control flow.
+>
+> [ ... ]
+>
+>> +static int yt8824_utp_shared_group(struct yt8824_shared_priv *priv, int addr)
 >> +{
->> +	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
->> +	struct dsa_port *dp = dsa_to_port(ds, port);
->> +	int frame_size;
->> +	int index = 0;
->> +	int data = 0;
->> +	int res;
+>> +	int base;
 >> +
->> +	frame_size = new_mtu + ETH_HLEN + ETH_FCS_LEN;
->> +	if (dsa_port_is_cpu(dp))
->> +		frame_size += YT921X_TAG_LEN;
+>> +	if (priv->package_mode == PHY_INTERFACE_MODE_INTERNAL)
+>> +		base = 4;
+>> +	else
+>> +		base = 0;
 >> +
->> +	/*
->> +	 * The final frame_size only supports multiples of 1024,
->> +	 * and larger than 2048.
->> +	 */
->> +	if ((frame_size % 1024) != 0 || frame_size < 2048)
+>> +	if (addr < base || addr >= base + YT8824_UTP_SHARED_GROUPS * 2)
 >> +		return -EINVAL;
-> [Severity: High]
-> Does this alignment check break default 1500-byte MTU setup and prevent
-> every MTU increase from succeeding?
->
-> During probe, dsa_user_create() calls dsa_user_change_mtu() with
-> ETH_DATA_LEN (1500), which passes frame_size 1526 on the CPU port and
-> fails with -EINVAL; DSA then rolls the conduit MTU back to 1500, dropping
-> full-size tagged frames.  At runtime, dsa_user_change_mtu() calls
-> port_change_mtu() with the same new_mtu on both the CPU port
-> (new_mtu + 26) and the user port (new_mtu + 18), which differ by 8 and
-> can never both be multiples of 1024, so no MTU increase (including
-> port_max_mtu = 9190) can succeed.  Rounding frame_size up to at least
-> 2048 and to a 1024-byte multiple for the XGMAC watchdog register would
-> allow valid MTUs to work.
->
->> +	mutex_lock(&priv->reg_lock);
->> +	res = yt921x_reg_update_bits(priv,
->> +				     YT922X_JUMBO_CTRL_REG,
->> +				     YT922X_JUMBO_SIZE_M,
->> +				     YT922X_JUMBO_SIZE(frame_size));
->> +	if (res)
->> +		goto out;
 >> +
->> +	if (port == YT922X_SDS0 || port == YT922X_SDS1) {
->> +		if (port == YT922X_SDS1)
->> +			index = 1;
->> +
->> +		/* bit4: means the configuration has taken effect */
->> +		data = ((frame_size / 1024) - 2) | (1 << 4);
->> +		res = yt921x_reg_update_bits(priv,
->> +					     YT922X_XGMAC_WATCHDOG_REG(index),
->> +					     YT922X_XGMAC_WDOG_M,
->> +					     YT922X_XGMAC_WDOG(data));
->> +	} else {
->> +		res = yt921x_reg_update_bits(priv,
->> +					     YT922X_GAC_GLOBAL_REG,
->> +					     YT922X_GMAC_GLOBAL_M,
->> +					     YT922X_GMAC_GLOBAL(frame_size));
->> +	}
-> [Severity: Medium]
-> Can a per-port MTU change clobber the global frame-size registers for
-> other ports?
->
-> dsa_user_change_mtu() calls port_change_mtu() for the CPU port first
-> (including the 8-byte tag) and then for the user port (without the tag),
-> so the user-port call immediately overwrites YT922X_JUMBO_CTRL_REG (and
-> YT922X_GAC_GLOBAL_REG if the CPU port is a GMAC port) with a smaller
-> frame_size, and lowering any port's MTU shrinks the limit for higher-MTU
-> ports.  Tracking per-port frame sizes and programming the global
-> registers with the maximum across ports would avoid silent packet drops.
->
-> [ ... ]
-
-I completely agree with your opinion. The next version will fix this issue:
-
-it will not use multiples of 1K as the check submission,
-
-it will also support non-integer-multiple inputs, and it will adopt the
-
-CPU port's default maximum MTU, supporting MTU configuration only
-
-for user and DSA ports.
-
->> +static void yt922x_dsa_teardown(struct dsa_switch *ds)
->> +{
->> +	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
->> +
->> +	dsa_devlink_resources_unregister(ds);
->> +
->> +	if (priv->mbus_int)
->> +		yt921x_mbus_int_cleanup(priv);
+>> +	return (addr - base) / 2;
 >> +}
-> [Severity: Low]
-> Is dsa_devlink_resources_unregister() needed here?  yt922x_dsa_setup()
-> never registers any devlink resources, so this teardown call is unpaired.
-okay,will remove unuse code.
->
->> diff --git a/drivers/net/dsa/motorcomm/pcs-922x.c b/drivers/net/dsa/motorcomm/pcs-922x.c
->> new file mode 100644
->> index 0000000000000..74994fd02ec70
->> --- /dev/null
->> +++ b/drivers/net/dsa/motorcomm/pcs-922x.c
->> @@ -0,0 +1,304 @@
-> [ ... ]
->
->> +	case PHY_INTERFACE_MODE_USXGMII:
->> +		res = yt921x_intif_read(priv, addr, YT922X_PCS_LINK_CTRL,
->> +					&link_ctrl);
->> +		if (res)
->> +			goto err;
->> +		state->link = FIELD_GET(YT922X_PCS_LINK_STATUS, link_ctrl);
->> +		state->an_complete = FIELD_GET(YT922X_PCS_AN_COMPLETE,
->> +					       link_ctrl);
->> +		res = yt921x_intif_read(priv, addr, MII_LPA, &lp);
->> +		if (res)
->> +			goto err;
->> +		if (state->link)
->> +			phylink_decode_usxgmii_word(state, lp);
->> +		break;
 > [Severity: Medium]
-> Can yt922x_pcs_get_state() report a USXGMII link up at 10 Mbps
-> half-duplex before in-band autonegotiation finishes?
+> Can yt8824_utp_shared_group() fail with -EINVAL for 10g-qxgmii packages
+> strapped to a non-zero base MDIO address?
 >
-> phylink_decode_usxgmii_word() does not check MDIO_USXGMII_LINK and
-> decodes a zero MII_LPA word as SPEED_10 and DUPLEX_HALF while leaving
-> state->link set.  If YT922X_PCS_LINK_STATUS is polled high while
-> YT922X_PCS_AN_COMPLETE is still 0, phylink_resolve() brings the link up
-> immediately and will not re-invoke phylink_link_up() once state->link
-> stays true, leaving the MAC stuck at 10 Mbps half-duplex.
+> Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml allows package
+> reg values from 4 to 31 (base + 4) in 10g-qxgmii mode, which
+> of_phy_package_join() stores in phydev->shared->base_addr.  Hardcoding base
+> to 0 rejects any member PHY at MDIO address 4 or higher and breaks
+> yt8824_config_init() on all four ports; deriving base from
+> phydev->shared->base_addr - 4 would support non-zero strapping.
 >
 > [ ... ]
-The next version will add a check for auto negotiation completion.
 >
->> +	mutex_lock(&priv->reg_lock);
+This will be optimized to identify the first two ports and the last two 
+ports of the PHY 8824.
+>> +	if (priv->utp_shared_initialized[grp])
+>> +		return 0;
+>> +
+>> +	ret = phy8824_page_write_with_lock(phydev, YT8824_RSSR_UTP_SPACE);
+>> +	if (ret < 0)
+>> +		return ret;
+>> +
+>> +	/* idle err detect enable */
+>> +	ctrl = YT8824_IDLE_DETECT;
+>> +	mask = YT8824_IDLE_DETECT;
+>> +	ret = ytphy_modify_ext_with_lock(phydev,
+>> +					 YT8824_IDLE_CTRL_REG,
+>> +					 mask, ctrl);
+> [Severity: Medium]
+> Is YT8824_IDLE_CTRL_REG (0x3d0) skipped on the second port of every UTP
+> pair?
+>
+> Register 0x3d0 is in the 0x0..0x9fff per-UTP private extended space rather
+> than the 0xa000+ pair-shared top extended space, so the early return on
+> priv->utp_shared_initialized[grp] leaves YT8824_IDLE_DETECT unconfigured on
+> half the ports.  It is also written after yt8824_config_utp_init_paged()
+> has cleared BMCR_PDOWN and reset the UTP; moving this write into
+> yt8824_config_utp_init_paged() avoids both issues.
+>
 > [ ... ]
 >
->> +	addr = yt922x_sds_phyaddr_get
->> +		(priv, port, YT922X_PHY_REG_TYPE_MII);
->> +	if (addr < 0)
->> +		return addr;
-> [Severity: Low]
-> Does this error return leave priv->reg_lock held?
+will fixed in next patch.
+>> +	/*
+>> +	 * No SerDes isolate workaround here: this runs only from
+>> +	 * yt8824_config_init(), before the shared lane is active, and
+>> +	 * yt8824_soft_reset() at the end of config_init applies the full
+>> +	 * isolate/softreset sequence. Do not call this outside the
+>> +	 * config_init path without adding the workaround.
+>> +	 */
+>> +	ret = phy_modify(phydev, MII_BMCR, BMCR_PDOWN, BMCR_PDOWN);
+> [Severity: Medium]
+> Can yt8824_config_utp_init_paged() toggle BMCR_PDOWN and BMCR_RESET while
+> sibling ports are already active on the shared 10g-qxgmii SerDes lane?
 >
-> Although currently unreachable because the earlier
-> yt922x_sds_phyaddr_get() checks the same serdes_mask before locking,
-> returning directly here bypasses mutex_unlock(&priv->reg_lock) and
-> creates a latent deadlock if yt922x_sds_phyaddr_get() later validates
-> reg_type.  Setting res = addr and jumping to err (or resolving the MII
-> address before locking) keeps the lock balanced.
-will fix in next patch.
+> In phylib, phy_attach_direct() and phy_mii_ioctl() invoke phy_init_hw() ->
+> yt8824_config_init() independently per port, so port 0 can already be live
+> when port 1..3 initializes or resets.  Both the BMCR_PDOWN write here (which
+> also omits MDIO_PMA_10GBT_TESTMODE_1) and the BMCR_PDOWN clear and
+> BMCR_RESET at the end of yt8824_config_utp_init_paged() bypass the SerDes
+> isolation workaround enforced by yt8824_soft_reset(), yt8824_power_on(), and
+> yt8824_power_down().
 >
-> [1] https://lore.kernel.org/r/20261110232653.2437215-1-kuba@kernel.org
+> [ ... ]
+It won't affect other ports, as they operate on independent MII register 
+spaces.
+>> +	if (phydev->autoneg == AUTONEG_ENABLE && phydev->autoneg_complete) {
+>> +		ret = genphy_c45_read_lpa(phydev);
+>> +		if (ret < 0)
+>> +			return ret;
+>> +	}
+>> +
+>> +	if (!phydev->link) {
+>> +		if (phydev->autoneg == AUTONEG_ENABLE) {
+>> +			phydev->speed = SPEED_UNKNOWN;
+>> +			phydev->duplex = DUPLEX_UNKNOWN;
+>> +			phy_resolve_aneg_pause(phydev);
+>> +		}
+>> +		return 0;
+>> +	}
+>> +
+>> +	ret = phy_read(phydev, YTPHY_SPECIFIC_STATUS_REG);
+>> +	if (ret < 0)
+>> +		return ret;
+>> +
+>> +	val = ret;
+>> +
+>> +	yt8821_adjust_status(phydev, val);
+>> +
+>> +	if (phydev->autoneg == AUTONEG_ENABLE)
+>> +		phy_resolve_aneg_pause(phydev);
+> [Severity: Medium]
+> Can phydev->pause and phydev->asym_pause remain stale as true on half-duplex
+> or down links?
 >
+> genphy_c45_read_lpa() unconditionally assigns phydev->pause and
+> phydev->asym_pause from MDIO_AN_LPA without checking link or duplex, and
+> phy_resolve_aneg_pause() only updates them when phydev->duplex ==
+> DUPLEX_FULL.  When a partner advertises pause on a 10/100M half-duplex link
+> (or when link drops with autoneg_complete set), phy_pause_str() and MAC
+> adjust_link callbacks see stale pause flags; clearing phydev->pause and
+> phydev->asym_pause to false before phy_resolve_aneg_pause() prevents this.
+>
+> [ ... ]
+okay, will update this in next patch.
+>> +	} else {
+>> +		ret = yt8824_utp_set_pma_test_mode(phydev,
+>> +						   MDIO_PMA_10GBT_TESTMODE_1);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_sds_isolate_paged(phydev);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_utp_power_on(phydev);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_utp_set_pma_test_mode(phydev,
+>> +						   MDIO_PMA_10GBT_TESTMODE_NORMAL);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +
+>> +		ret = yt8824_sds_isolate_and_softreset_paged(phydev);
+>> +		if (ret < 0)
+>> +			goto retry;
+>> +	}
+>> +	return 0;
+>> +
+>> +retry:
+>> +	/*
+>> +	 * If the PHY up operation succeeds but the subsequent operation
+>> +	 * fails, revert to the default state.
+>> +	 */
+>> +	r = yt8824_utp_power_down(phydev);
+>> +	if (ret >= 0 && r < 0)
+>> +		ret = r;
+>> +	ret = yt8824_restore_working_status(phydev, ret);
+>> +	return ret;
+>> +}
+> [Severity: Medium]
+> Does the shared retry path in yt8824_power_on() violate the BMCR_PDOWN
+> workaround when an earlier or later step fails?
+>
+> If setting MDIO_PMA_10GBT_TESTMODE_1 or yt8824_sds_isolate_paged() fails,
+> or if yt8824_sds_isolate_and_softreset_paged() fails after TESTMODE_NORMAL
+> has already been restored, jumping to retry calls yt8824_utp_power_down()
+> outside TESTMODE_1 or SerDes isolation and then issues a SerDes soft reset
+> even when the channel was never isolated.  yt8824_power_down() has the same
+> unwind problem in reverse.
+>
+> [ ... ]
+okay, will use yt8824_power_down() instead of yt8824_utp_power_down().
+>> +	phy_package_lock(phydev);
+>> +	if (phy_package_probe_once(phydev)) {
+>> +		/*
+>> +		 * First port to probe: run DT validation exactly once and
+>> +		 * record the outcome under the package lock, so siblings can
+>> +		 * observe it before the lock is dropped.
+>> +		 */
+>> +		ret = yt8824_phy_package_probe_once(phydev);
+>> +		shared_priv->package_validated = ret ? ret : 1;
+>> +	} else {
+>> +		/*
+>> +		 * Another port has already consumed the once bit and recorded
+>> +		 * its validation result under the package lock. Reuse it
+>> +		 * verbatim: a recorded failure is permanent until the whole
+>> +		 * shared package is torn down and re-allocated, so there is no
+>> +		 * per-port retry here.
+>> +		 */
+>> +		ret = shared_priv->package_validated;
+>> +	}
+>> +	phy_package_unlock(phydev);
+>> +
+>> +	return ret;
+>> +}
+> [Severity: High]
+> Does yt8824_probe() return 1 on sibling ports and fail their probe?
+>
+> After the first port validates the DT and stores 1 in
+> shared_priv->package_validated, ports 1..3 take the else branch and return
+> 1.  phy_probe() treats any non-zero return as an error, re-asserts reset,
+> and leaves ports 1..3 unbound; normalizing positive package_validated back
+> to 0 avoids this.
+okay,will fix this in next patch.
