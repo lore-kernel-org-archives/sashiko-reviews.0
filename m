@@ -1,87 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456005;
-	b=1uzlIsEbdYlsxwsax7Ge7wBOXWIKEw0bxEkcIKDEvAlRIr1cA0pxkX5uMa3EdvDy/cvY
-	 /VAIvygcgylVTtGPIgc+1BaCyfcoXuriGSltk1S6a66JGqEomhPaB7ZLeSHvJ3RWMwYAV
-	 6YRm8AQ36nGQybdgL9tjubFSPRelBo+8Z8pf0XbGaqQ7TLkDKsWHjb7w8VmFtdHVTdQlZ
-	 Hxb0b0IeBRRQAz2lf39qJnvvKVS4wEG90t6mUecxWkev/2zFUQFhcQnbry8R9h7xokkj2
-	 8cGEz96p3ieyf3FxsiMfkvugfYk4nctXcTpjtKqRyjRewjhOQw4MrrVU8BNFjY1t5qw==
+	t=1797456478;
+	b=h6SQqYGeHRR+OG/CzgrMPqt8MgcMkVew9hn04LfJdH4SGT1vQ+JFklCnUxC8wQ+TmB07
+	 BqfnX9K7C0e8bv7wzBIMlU/AsU3NqV6z9dUhljyW+5bTR+vpWOzli6MabvDuus41Vlpq4
+	 89brb7YHBZnTvddL5uEI8MOVVquT5sLKViXoXt1Q/owfJEuwbLT5GRygiIlogWPCwtyZd
+	 JEsG3OBH2hmz5+HxDIIwpoeaxJ7GeqeQ/LlhxnRfUuxdIyfizYoAfDnyotWO721Xs+UXp
+	 vAIIcKtbrKCft6CO/As3YeoZQJNJ7ikbhgzeB/VRDcFIgL199kb44IGNsM2CCWycwXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456005;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=GU44Pv5UuM/z8/d1LTyejf3Gk4Zyr/P96XrH0mIM9Mg=;
-	b=rjJQ8mgqKequCDY4QpJNibvWo53nhkZePtbt6Ihlp6rfn1Z/IKL1fCaM0tDUDog10Y1h
-	 6dHiWS1D/bSGfVK94tXKU0uXEJZuLqjJ33YHJc7ttjKTb5k9w3MbyNHiJrJM3utQ8QPO/
-	 b7K6We9473G38n3CGqA2rJ8LvKZawR/qz4OmzPTBvTfof6kcvw74x7ueTRYdgLg2McXUw
-	 cXZr/7/hopqs1gVgwdOerZT5sqRxo9a9r5lTU3s8zjbukAuJqCk/viu9uVOpYEUpm2cwH
-	 yKLeIfAiHKIpBf80ga1afqF5FHfYob/zzNESdKB7RXdUeCxchJWAUnuNaOZ1uQbXqtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456478;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version;
+	bh=tGYx3OUvTUJoqMLfheZ/Ukj48GkiID3gZU8fKAFmZN8=;
+	b=vktIE+/VrrMsc1dIanP0dZ89WbSmHQc1GzECF2ZxOCiEOxTJw0OxiqHS7Trr3yyXTm7d
+	 UmeN+HL8/Fn5mzRM0lQD/DqsckxsZhKUuZqho7MFNNc+xrotjR1RdckKAlVLPZpLJzHkw
+	 xaBl9b1k4q6cUNeSNyu8+CC2P4AtK6x79kyQBH/1aRk9o0ZP+PH+YHGwVPZGmhsgLk9aW
+	 4MdEpoT7mPwkYnIWecMW65SBDZKsaba0szP3/aJ2UihgeAVKXKB4eBJyVtK6FIeOnv9fx
+	 sC1ezr2XxDrJBe4kXaO7xYZpmJlVw/hyg0wFSZ7bjAui4ORr2DiugtH/lF1e61Okv8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=0Znc2qxC;
-	arc=none smtp.remote-ip=209.85.210.43
-Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="XT/l1vVr";
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7992B606A33F
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 21:20:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7992B606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79211606A329;
+	Wed, 16 Dec 2026 21:27:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79211606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=0Znc2qxC
-Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-865799869e1so1731613a34.3
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 13:20:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797456000; x=1798060800; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GU44Pv5UuM/z8/d1LTyejf3Gk4Zyr/P96XrH0mIM9Mg=;
-        b=0Znc2qxCnwO2wXWdm7thclcufic67ccfqI4G1RCRkrC2kIM7wHeFxQx/B6j0oC/M71
-         FTU0KENvbqvP/higC+5yQLWaMVEX7oOU1R1x5c4T6j2x9iteoSLGUs2gMbT4Mkeq87J9
-         rZvePfMEek+IL9MjDem68mhiR+PxTKG6S5PqKJ5Vc6JmiRiqWHIHzhVBhSlZwrCxcL4E
-         eM3V2h/8TB/74B66bBHnRw4TNuMaBsO5DCTqNK20iGyicMoWcCy7OHZ/sNayjh3/igL7
-         WD2Evb9qkI2yKU7FAsG81yrvhXOL/Q1CXQk7guvzLMmV+oCSeAnq+tvtwItjaKs+8yrY
-         qZXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797456000; x=1798060800;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GU44Pv5UuM/z8/d1LTyejf3Gk4Zyr/P96XrH0mIM9Mg=;
-        b=szjkhFv7f1q6dVVa+EaQUgM2iaoSRvFlvWvi6X7si1x8Y7k5zjaJQx7aVV/0FTrytq
-         Hw6hFMdHdkOzwamGKYKGMCRzWhpdAGK5tL25f3rmZz3pjaA9R8wzqgCEWwNHEsQmpvOK
-         VZkUaGgkbMHlbASUfRXf6IaRtRXSAOa75vGG/pKXr3BLBDtAM9qiMRxfb9NWkaq9EM3i
-         FUhdVmFEvY31nn66Vq5mFqlKXe2S5owYZT11Dxp14k01tKe6uHPuq9boEyDgFVAuusBa
-         2A/FIH7lqkZF/4LVEe9NFQj3PEKs4a3rR83hkr5y5MZC8uaC/v2+Di8/91nj8be11DGE
-         +qYQ==
-X-Gm-Message-State: AB4q+uE45psEtoi4qoAmFV9E759qXGzA3wxVfjDVwKYmTWUhTYOiw5KG
-	TzVK2LlV94ZAk504WI/tdfSO4xzknZ8ebYoLlKWNY03AoEyVd3oyilSGbmkEQtFO3C8FfRpl1mT
-	UIp9XVnY=
-X-Gm-Gg: AZFdTZfZukFeo+Q1D3CoOlSAdgwnZwiEUb9WtUso0Ci50nmG9QSpPBbQ1tmgwnuU5n6
-	GWMJUzKiBzwBaW8xpiM2RNYtjrj4Eb3m3IH7T3zl3mG30+/K+DG1nEQHLxN8FZOxbB1QgfaiVs6
-	rWh2m2dklgwYNpyqXamcPAHD0rWK4OJIR8EdjZ4a5FkNwmhMZKh0zpuhV8Q2e/KEYtyshaVWX7c
-	NX9ssYpC1goeV2pPq/xfQ3SyKt619cO8MvRfjtBy73U6IIPSwycfln1gZ30uAAN+REk69ayIQ8M
-	cNFyLYvckqMkijPoPqFp1f4kIOozX74ROYGN6obFuumNeLr/11bGhBBqy+p8B0z4VAC2+YY/gPp
-	g9aBkeI8OppukUpFmM8sgZ0gw5GWvNHE0ouvhxztPfmnCYCSuxbfy4Q8SzZaxvYttD1yXNui/N7
-	Ekt1O+gujBpzH0M9XIIyseORzakkc8FIs/K5UPIOp6hdK/mlWsMJWlTY2i8V+sFLT2Vtxxte6hn
-	zknq/hYNTUJ4xzBZeMuovMvCUcPbVFEjIiTkufyUmVVIerj4eIkMiYy+VR2EmAPcn9/cGkQteWO
-	ALqqxm3oPpMfJOgFSCowYrZyZ1VH7iczb4Z+qthov2uxBg5GKzNZMw==
-X-Received: by 2002:a05:6830:3916:b0:864:4c58:7c97 with SMTP id 46e09a7af769-8661c7f34e2mr3038583a34.0.1797456000400;
-        Wed, 16 Dec 2026 13:20:00 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8659617c87esm6807309a34.11.2026.12.16.13.19.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 13:20:00 -0800 (PST)
-Message-ID: <08675199-6bd7-466d-9671-3664fac5b018@riscstar.com>
-Date: Wed, 16 Dec 2026 15:19:59 -0600
+	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=XT/l1vVr
+Received: from pps.filterd (m0109332.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGK7KmQ2352219;
+	Wed, 16 Dec 2026 13:27:55 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=tGYx3OUvTUJ
+	oqMLfheZ/Ukj48GkiID3gZU8fKAFmZN8=; b=XT/l1vVrhddOnEyBpjCk4B4nB/L
+	pcWeo/Uh80XBdMlr+q7Pf9a81TBKyoda27+jg3EImzw7QPA8XqmzRbv9uZVEHsfQ
+	4zvgGVKPPTSup+C06oaJk25TzOFatRHOZLI0TPls40LoOHFxPRv4r4N02R6W39Yp
+	oGqThtX24E9MXwA/Hujhx5iZLbmxw/sDF9qE6uWR5lkCYC+4l4qx5v31FsQv1k+D
+	dDtVVEIqf/LX9Y3PW25TRRfdoWH5Ku6OWWYmd/6Z2upfLAxicvlmDgUVA/31j/K/
+	2SbRz9Qt63m9oXq9BsiLoBJ8ZixUkpVU8/laZW42rAJ1Z7zXOii6wnba9gA==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jk8h3kbh3-8
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 16 Dec 2026 13:27:55 -0800 (PST)
+Received: from localhost (2620:10d:c08b:7f::c847) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Wed, 16 Dec
+ 2026 21:27:54 +0000
+Date: Wed, 16 Dec 2026 13:27:54 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <virtualization@lists.linux.dev>, <kvm@vger.kernel.org>,
+        "Michael S.
+ Tsirkin" <mst@redhat.com>,
+        Eugenio Perez <eperezma@redhat.com>
+Subject: Re: [PATCH net-next v9 5/7] vsock/virtio: support guest device
+ network namespace
+Message-ID: <ayMCWv717svBWDrH@devvm29614.prn0.facebook.com>
+References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
+ <20261214-vsock-guest-ns-v9-5-6b4dce2b822a@meta.com>
+ <sashiko-outbox-271963@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,144 +78,197 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 2/2] PCI: of: update PCI function ranges dynamically
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-References: <20261216205544.2437831-1-elder@riscstar.com>
- <20261216205544.2437831-3-elder@riscstar.com>
- <sashiko-outbox-273897@kernel.org>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <sashiko-outbox-273897@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-271963@kernel.org>
+X-Proofpoint-ORIG-GUID: 18hi5toSTUiIj68KUvfvURX76mZ04Y6E
+X-Proofpoint-GUID: 18hi5toSTUiIj68KUvfvURX76mZ04Y6E
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4NSBTYWx0ZWRfX6Zyonb6KO2Zy
+ 3OXv4scPseT8vRfnLPFWzKE/WBaR3IBLQzkKz2+zDBTvGFgZ/yUbHbY0y5qIb1fL3yyup6wRMWv
+ 7dboqjGJDFf/IP2eTIfIqg6/gwBtdz1NLorIxLJaxbhLbm6EQvPvl6G8SfD/jIQ2qqtkan5fCpk
+ 5jcjkqlKB3fJtNj4tVEVCoJIrb34l+1w3GPwK8TExN7xAIkkxG4Yi0Al8Dpc72ZCHJS8L8GROx2
+ Gr2ZTbR615O4RJSeUQT6cnah2S0gBcVA3mTAzLgXIVrWsGJ5+xm+k7xd5W49dQ2S1nHI5FKzKA3
+ XpmCVjHCHRgKTvqaqSNcnJdDOb0ea76b/jotyAQrgUe3ZqZ5QQX9Kowyh5LBeGqccxWdAhIc0Sr
+ blpYJNQDq1qyApl73qJXhlof2xu85OIUXA6RuNo5I3h8gEj/2wdbLBAAwWsMdMDqup/d9+TphlB
+ vUg/b9O0J1w9fO7uvVQ==
+X-Authority-Analysis: v=2.4 cv=QaHzLcbv c=1 sm=1 tr=0 ts=6b23025b cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=xtH7KyWI9dI7BmFOsl-x:22 a=VwQbUJbxAAAA:8
+ a=VabnemYjAAAA:8 a=wj4hh0zSqpuIzP7FobUA:9 a=CjuIK1q_8ugA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4NSBTYWx0ZWRfX37pn9C3YDDsC
+ aiTs0+JwnW1H/WKTvuMxQIbxP9x4dm/h/0HYaxcV08qG/0ho6F6w21XiT4yYAQsSQ/eNfz1SPKN
+ +gnTXZalVenR2kY9dZck0S7PM8JdAWU=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
 
-On 12/16/26 3:09 PM, sashiko-bot@kernel.org wrote:
+On Wed, Dec 16, 2026 at 03:24:00AM +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 3 potential
 > issues to consider:
-> - [Medium] PCI: of: commit message contradicts unconditional ranges
->    overwrite
-> - [Medium] PCI: of: zero usable BARs installs empty 1:1 ranges property
-> - [Medium] PCI: of: of_update_property() leaks deadprops and breaks
->    node/overlay teardown
-
-Summary on this is that I'd prefer respond to all three
-of these reports, but not until *after* this series
-is accepted.
-
-The first is a minor update to a patch header (and could be fixed
-by the maintainer).  The second is a scenario I do not expect to
-occur, and the third is likely to not matter.
-
+> - [Medium] vsock/virtio: recv_listen() ignores send_response()
+>   -ENETUNREACH race
+> - [Medium] vsock/virtio: swept TCP_CLOSE sockets resume sending after
+>   g2h reassign
+> - [Medium] vsock/virtio: virtio_transport_send_skb() taps queued TX into
+>   new netns
 > --
 > 
-> commit e2a1185fc03225ae76c6bfde36d502530f6b1091
-> Author: Alex Elder <elder@kernel.org>
+> commit 7685a963d8bc235d7bcdda52dd30a2795faa2cb8
+> Author: Bobby Eshleman <bobbyeshleman@meta.com>
 > 
-> PCI: of: update PCI function ranges dynamically
+> vsock/virtio: support guest device network namespace
 > 
-> This commit updates of_pci_make_dev_node() so that a PCI endpoint with a
-> pre-existing devicetree node and a "pci-ep-bus" child gets its ranges
-> property dynamically populated from the assigned BAR resources.
+> This commit enables network namespace assignment for the virtio-vsock
+> guest-to-host device, routes RX and tap traffic using the assigned
+> namespace, and gates TX and handshake completion on device reachability.
 > 
->> The exception is that if a PCI function's ranges property already
->> specifies a value (i.e., it's not just "ranges;"), that value
->> is preserved rather than being updated.
+> > diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
+> > index 1ddb6839a8fbe..ba90815362120 100644
+> > --- a/net/vmw_vsock/virtio_transport.c
+> > +++ b/net/vmw_vsock/virtio_transport.c
+> > @@ -150,7 +150,9 @@ static int virtio_transport_send_skb(struct sk_buff *skb, struct virtqueue *vq,
+> >  	if (ret < 0)
+> >  		return ret;
+> >  
+> > -	virtio_transport_deliver_tap_pkt(skb, NULL);
+> > +	rcu_read_lock();
+> > +	virtio_transport_deliver_tap_pkt(skb, vsock_g2h_net_rcu());
+> > +	rcu_read_unlock();
+> >  	return 0;
+> >  }
 > 
 > [Severity: Medium]
-> Does this paragraph still match the code?
+> Can virtio_transport_send_skb() leak queued TX payloads from an isolated
+> local-mode namespace into the newly assigned namespace's vsockmon taps?
 > 
-> of_pci_make_dev_node() does not check whether ranges already has a value
-> and unconditionally calls of_pci_update_endpoint_node_ranges(),
-> overwriting any existing ranges property.  The leftover "Otherwise" in the
-> comment above that call has the same mismatch.
-
-I agree, this paragraph no longer matches the code and it should
-be removed.
-
+> When the TX virtqueue is full or tx_lock is contended, TX packets from a
+> local-mode namespace net_A sit on vsock->send_pkt_queue.  Because
+> vsock_g2h_net_assign() swaps vsock_g2h_net without purging queued SKBs,
+> virtio_transport_send_pkt_work() drains them after the device moves to
+> net_B and tags the tap with vsock_g2h_net_rcu() (net_B) instead of
+> sock_net(skb->sk):
 > 
->> diff --git a/drivers/pci/of.c b/drivers/pci/of.c
->> index 03181e472f77b..48d2d249af8c9 100644
->> --- a/drivers/pci/of.c
->> +++ b/drivers/pci/of.c
+> CPU0 (kworker)                    CPU1 (VSOCK_CMD_DEV_NETNS_SET)
+>                                   vsock_g2h_net_assign(net_B)
+>                                     vsock_g2h_net_swap(net_B)
+>                                     vsock_g2h_reset_unreachable_sk()
+> virtio_transport_send_pkt_work()
+>   skb = dequeue(send_pkt_queue)   /* skb->sk belongs to local net_A */
+>   virtio_transport_send_skb(skb)
+>     virtio_transport_deliver_tap_pkt(skb, vsock_g2h_net_rcu())
+>       <-- taps net_A payload into net_B's vsockmon devices
+> 
+> If net_B is init_net, an unprivileged user with a global-mode userns and
+> vsockmon device can capture private TX data from net_A, and the stale
+> packets are also still transmitted to the host after the move.  Passing
+> skb->sk ? sock_net(skb->sk) : vsock_g2h_net_rcu() to
+> virtio_transport_deliver_tap_pkt() avoids cross-namespace tap delivery,
+> and dropping unreachable queued SKBs on reassignment stops stale TX
+> transmission.
+
+Using sock_net(skb->sk) if available sounds reasonable to avoid the tap
+issue, will do in next rev. I don't think we have to worry about the
+queued pkts reaching the host after a net ns reassigment though... if
+the socket had access when the pkts were queued, then it is within
+policy to send them. We could add SKB purging, but this is more
+complexity with no real security win IMHO.
+
+pw-bot: cr
+
 > 
 > [ ... ]
 > 
->> @@ -742,20 +745,100 @@ void of_pci_remove_node(struct pci_dev *pdev)
->>   	of_node_put(np);
->>   }
->>   
->> +/* Returns true if the ranges property was added or updated successfully */
->> +static bool of_pci_update_endpoint_node_ranges(struct pci_dev *pdev)
->> +{
->> +	struct device_node *np = pci_device_to_OF_node(pdev);
->> +	struct property *prop;
->> +	u32 *value;
->> +	u32 size;
->> +
->> +	prop = kzalloc_obj(*prop);
->> +	if (!prop)
->> +		return false;
->> +
->> +	value = of_pci_build_prop_ranges(pdev, &size);
->> +	if (!value)
->> +		goto err_free_prop;
->> +
->> +	prop->name = kstrdup("ranges", GFP_KERNEL);
->> +	if (!prop->name)
->> +		goto err_free_value;
->> +	prop->length = size * sizeof(u32);
->> +	prop->value = value;
+> > diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> > index 027fe41c676aa..c8049dd80cbcd 100644
+> > --- a/net/vmw_vsock/virtio_transport_common.c
+> > +++ b/net/vmw_vsock/virtio_transport_common.c
+> 
+> [ ... ]
+> 
+> > @@ -317,6 +320,9 @@ static int virtio_transport_send_pkt_info(struct vsock_sock *vsk,
+> >  	if (unlikely(!t_ops))
+> >  		return -EFAULT;
+> >  
+> > +	if (!vsock_g2h_reachable_sk(vsk))
+> > +		return -ENETUNREACH;
+> > +
+> >  	src_cid = t_ops->transport.get_local_cid();
+> >  	src_port = vsk->local_addr.svm_port;
+> >  	if (!info->remote_cid) {
 > 
 > [Severity: Medium]
-> What happens here if the endpoint has no usable BARs (for example, when
-> BAR assignment fails and clears res->flags)?
-
-I honestly did not expect to reach this point if the
-endpoint has no usable BARs.
-
-> of_pci_build_prop_ranges() still returns a non-NULL 192-byte buffer with
-> *count set to 0, so this installs a zero-length ranges property.
-> of_translate_one() treats empty ranges as a 1:1 identity mapping, silently
-> producing bogus addresses for a pci-ep-bus child.
+> Can a socket reset to TCP_CLOSE by a namespace move resume sending
+> control packets if the g2h device is later moved back to a reachable
+> namespace?
 > 
-> Checking for !size and jumping to err_free_value would avoid both the
-> empty property and the unused allocation.
+> vsock_g2h_reset_unreachable_sk() sets sk->sk_state = TCP_CLOSE while
+> leaving sock->state as SS_CONNECTED.  Once the device is reassigned back
+> to init_net (or another namespace reachable by vsk),
+> vsock_g2h_reachable_sk() returns true again, so callers that do not check
+> sk->sk_state, such as vsock_shutdown() or
+> virtio_transport_notify_set_rcvlowat(), pass this guard and transmit
+> VIRTIO_VSOCK_OP_SHUTDOWN or VIRTIO_VSOCK_OP_CREDIT_UPDATE to the host
+> from the dead socket.
 
-This is a simple and reasonable workaround for this
-possibility.
+This is also true of unplug/plug. This should be a separate fix for the
+shutdown/credit update paths.
 
->> +
->> +	/* The property value needs to be in big-endian byte order */
->> +	while (size--)
->> +		cpu_to_be32s(value++);
->> +
->> +	/* of_update_property() consumes the allocated property */
->> +	of_update_property(np, prop);
+> 
+> [ ... ]
+> 
+> > @@ -1758,7 +1772,14 @@ virtio_transport_recv_listen(struct sock *sk, struct sk_buff *skb,
+> >  	if (virtio_transport_space_update(child, skb))
+> >  		child->sk_write_space(child);
+> >  
+> > -	vsock_insert_connected(vchild);
+> > +	if (!vsock_maybe_set_connected(vchild)) {
+> > +		release_sock(child);
+> > +		/* Only reached for g2h, whose send_pkt() ignores the netns. */
+> > +		virtio_transport_reset_no_sock(t, skb, sock_net(sk));
+> > +		sock_put(child);
+> > +		return -ENETUNREACH;
+> > +	}
+> > +
+> >  	vsock_enqueue_accept(sk, child);
+> >  	virtio_transport_send_response(vchild, skb);
 > 
 > [Severity: Medium]
-> Does calling of_update_property() directly leak the previous ranges
-> property on PCI remove/rescan cycles?
+> Should virtio_transport_recv_listen() check the return value of
+> virtio_transport_send_response()?
 > 
-> of_pci_remove_node() returns early for static devicetree nodes without
-> OF_DYNAMIC, leaving stale BAR ranges attached.  On each re-enumeration,
-> __of_update_property() moves the prior ranges property onto np->deadprops,
-> where it is never freed since of_node_release() skips static nodes.
+> If a g2h namespace assignment lands after vsock_maybe_set_connected()
+> releases vsock_table_lock, the sweep resets child to TCP_CLOSE and the
+> new reachability check in virtio_transport_send_pkt_info() makes
+> virtio_transport_send_response() fail with -ENETUNREACH:
 > 
-> If the pre-existing node came from a devicetree overlay, replacing ranges
-> outside the overlay's changeset also breaks of_overlay_remove() (returning
-> -ENODEV in __of_remove_property() if the overlay added ranges, or
-> triggering unexpected-property errors in of_node_release()).
+> CPU0 (rx_work)                    CPU1 (VSOCK_CMD_DEV_NETNS_SET)
+> virtio_transport_recv_listen()
+>   vsock_maybe_set_connected(vchild)
+>     /* TCP_ESTABLISHED, linked,
+>        vsock_table_lock released */
+>                                   vsock_g2h_net_assign()
+>                                     vsock_g2h_net_swap()
+>                                     vsock_g2h_reset_unreachable_sk()
+>                                       child->sk_state = TCP_CLOSE
+>   vsock_enqueue_accept(sk, child)
+>   virtio_transport_send_response()
+>     -> -ENETUNREACH (ignored)     <-- no OP_RESPONSE or OP_RST sent
+> 
+> Because the error is ignored, the host gets neither OP_RESPONSE nor
+> OP_RST and hangs until connect_timeout expires, while accept() wakes up
+> to return the dead child socket as SS_CONNECTED.  Sending
+> virtio_transport_reset_no_sock() when virtio_transport_send_response()
+> fails and avoiding enqueuing a reset child would prevent the peer from
+> hanging.
 
-I do not expect this situation to occur on our target
-RB3gen2 system.
+This is expected, since it is the same behavior as if device unplug
+occurred in the same window. The peer will eventually timeout. We could
+modify the handling of virtio_transport_send_response()'s failure to
+attempt reset_no_sock(), but I'm not sure its really worth the
+complexity when peer timeout ends up in the same end state as OP_RST
+would.
 
-I have prototyped wrapping the update to the devicetree
-property in an overlay changeset.  I am prepared to send
-that for review at some point soon, but it intrudes on
-the current series quite a bit, and I didn't want to
-introduce it yet.
-
-					-Alex
+Best,
+Bobby
