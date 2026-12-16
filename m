@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417236;
-	b=x1oQ7jfeno3gxKpzY6N5+kcvMqnXEPYzE1NWNUXYPMxiN3rCsIUK0qurWY7BwgoQcE/y
-	 LHF5W8Njx+xclRIwWegfND2uw3R9R26HWxvz/mBK8W0QvBP8no/zDxQO3YkCS0GGSxvZ1
-	 MRVGD/rPSr6Asioif8O9kFDWbaGHXe7eF1NLPbL15jLeBZaWBMkz0rS/kgnJgD6w0f2Q/
-	 0Yac+GmJeODnAV6aJv4e7I0AQpPVrEqP/w++x67lRzQ2m0EaaZ9tXHvqib2nrCpd2Ythy
-	 p/MoJ2W5ksEZQ48KXJ5fejU825zgnEe7H3UGCQm2kUT2iKgm+pw7kyTrf7obGJ3+5FA==
+	t=1797417331;
+	b=c0oprwQmYkuPuB6Z705qJPmqDbfPNsIriePpJ/AZxeB36JoHM26rxdgUDcnRXp18RCzd
+	 J1aHpY+aSLH40y4O+3fJJ1yH3Rb2Z6XMvOjF6Xa1d+/nJgHQjPKP0/eR+uw6yCaB9ZFue
+	 tqZu8+dWuKztuhNQhrwa2b64HSkdT0+c4Xo/vRw8y33egcSfwyhdXePOMRdGLusfOm+Zu
+	 q7M9i78PTWLM9yFPnEoSxrT8P8n0wNOj7cuOmP4cejp47YUlGoH6AruwYbiS9kBNjMRU3
+	 SKQmmQxQEqduwueI64PebulbzZXwZfq6VA65F5g9cq2DJVA9kNS9v1cZiZrVrEZEI5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417331;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vaQ1vOPZxLP5Mf8PFsZcofvY4byZlwwcBI/vJ2BhMtI=;
-	b=uFOVLKqoyND4yUGkJGXMkMYQNFBC+5bVasbcbBXg1Yzvfm0Xr9dYneFcy30SnB6GdJ+K
-	 /XnfXcebs6KklSJWaEG3Evhff4dBz8w7KmJ4faUfZMbBX9Oa3l20Ga3wCaCAlap7LpTQt
-	 83oWeSVlzk9d8dG67pVyydo0hLtFsBGgkA+7+pYI+EIf1eFnPrSuEojaANH/lkr0wRNzB
-	 CR5uH7wwB88Q9xN3Wve2vKH+hHmZguMHTPfAuNztdw6fMEUu/42nGzHVccii6+Kg7vWMq
-	 A7X2V0yz8HCsAnfrrxMYI3A2+DwsQU00idQYeY65ELYwVgK9GYMQkJFgGlnzoTwRZNQ==
+	bh=16kBBg4G+nSImP0BnT73pyG2O/cMyEn9FMdU+dBnQQw=;
+	b=AjYi+5CUQlQ6SrgJW/R30dLmC17nmSKheuIengiegwimLdA5pQq3A+ZL/lS3GBiiO7J3
+	 0YlGzsfJZpLVAsGZ4Qrh22NL86/yacVQbieedK2KbvBrXm7CfrvaWM/OREYRKqs22IxCu
+	 uaa40mxglNBEQUKzICQjUNPSc+x7Ci40ui4oL/DcFhqsniQI5RZQ3alck2ep+OWRpIdXj
+	 yREzaX/pORloTxMMj0gJTyUPQl8kMDTv/GolfDhTx4zDYBIpifFywbzSiZE5fshDdhFc4
+	 X6oqh+z4YVgF+S+CQx8EAPUO64o7hubKBUmxmmwoQLE18sdEuwXdVlISgQ31WHQIEiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=motor-comm.com;
 	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.100
-Received: from out28-100.mail.aliyun.com (out28-100.mail.aliyun.com [115.124.28.100])
+	arc=none smtp.remote-ip=115.124.28.101
+Received: from out28-101.mail.aliyun.com (out28-101.mail.aliyun.com [115.124.28.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE00C606A324
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 10:33:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE00C606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7771B606A320
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 10:35:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7771B606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1108314|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00711095-5.51385e-05-0.992834;FP=5468066989789293830|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kPFMaly_1797417224;
-Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kPFMaly_1797417224 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2651438|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.012889-0.000133709-0.986977;FP=13256098442417315344|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kPHDWVZ_1797417317;
+Received: from 10.10.26.192(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kPHDWVZ_1797417317 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 18:33:45 +0800
-Message-ID: <ee9b9dc8-0ea2-4133-baf2-7e7dd071190f@motor-comm.com>
-Date: Wed, 16 Dec 2026 18:33:43 +0800
+          Wed, 16 Dec 2026 18:35:20 +0800
+Message-ID: <53629829-d1ef-4957-8cbb-11c3e9f357e2@motor-comm.com>
+Date: Wed, 16 Dec 2026 18:35:17 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -46,48 +46,77 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v19 3/6] net: dsa: motorcomm: use GENMASK_U32()
- for mbus phy_mask
+Subject: Re: [PATCH net-next v19 5/6] net: dsa: tag_yt922x: add support for
+ Motorcomm YT922x tags
 To: sashiko-reviews@lists.linux.dev
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
 References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
- <20261215064004.2133749-4-kyle.switch@motor-comm.com>
- <sashiko-outbox-272326@kernel.org>
+ <20261215064004.2133749-6-kyle.switch@motor-comm.com>
+ <sashiko-outbox-272328@kernel.org>
 Content-Language: en-US
 From: Kyle Switch <kyle.switch@motor-comm.com>
-In-Reply-To: <sashiko-outbox-272326@kernel.org>
+In-Reply-To: <sashiko-outbox-272328@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
 
 On 12/16/26 14:40, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] net: dsa: motorcomm: inaccurate build-time check claim in commit
->    message
+> - [Low] net: dsa: tag_yt922x: yt922x_tag_xmit() wraps skb->priority >= 8
+>    modulo 8
 > --
 >
-> commit 8b17415f8be22f13406e6d02b55f7d821457c2df
+> commit 9c5d4949613aae974c206280919d91cd749d40f8
 > Author: Kyle Switch <kyle.switch@motor-comm.com>
 >
-> net: dsa: motorcomm: use GENMASK_U32() for mbus phy_mask
+> net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
 >
-> This commit replaces (u32)~GENMASK(max_ports - 1, 0) with
-> ~GENMASK_U32(max_ports - 1, 0) when initializing mbus->phy_mask in
-> yt921x_mbus_int_init().
+> This commit adds a DSA tag driver for Motorcomm YT922x switches using
+> the 8-byte ETH_P_YT921X tag format, and adds Kyle Switch as co-maintainer
+> for the Motorcomm DSA driver.
 >
->> Use GENMASK_U32() instead, which yields a u32 and makes the intended
->> 32-bit width explicit. The cast can then be dropped. GENMASK_U32()
->> also lets the compiler reject out-of-range masks at build time.
+>> diff --git a/net/dsa/tag_yt922x.c b/net/dsa/tag_yt922x.c
+>> new file mode 100644
+>> index 0000000000000..f4dd736cb7f54
+>> --- /dev/null
+>> +++ b/net/dsa/tag_yt922x.c
+>> @@ -0,0 +1,128 @@
+> [ ... ]
+>
+>> +#define YT922X_TAG_PRIO_M	GENMASK(12, 10)
+>> +#define YT922X_TAG_PRIO_EN	BIT(13)
+>> +#define  YT922X_TAG_PRIO(x)	(FIELD_PREP(YT922X_TAG_PRIO_M, (x)) | YT922X_TAG_PRIO_EN)
+> [ ... ]
+>
+>> +static struct sk_buff *
+>> +yt922x_tag_xmit(struct sk_buff *skb, struct net_device *netdev)
+>> +{
+>> +	unsigned long ports;
+>> +	__be16 *tag;
+>> +	u16 ctrl;
+>> +
+>> +	skb_push(skb, YT922X_TAG_LEN);
+>> +	dsa_alloc_etype_header(skb, YT922X_TAG_LEN);
+>> +	tag = dsa_etype_header_pos_tx(skb);
+>> +
+>> +	tag[0] = htons(ETH_P_YT921X);
+>> +	ports = dsa_xmit_port_mask(skb, netdev);
+>> +	/*To fill in the case where the port index is not 0 */
+>> +	ctrl = YT922X_TAG_PRIO(skb->priority) | YT922X_TAG_FORCE_DST |
+>> +	       YT922X_TAG_PORTS(ports >> 1);
 > [Severity: Low]
-> Can GENMASK_U32() actually reject out-of-range masks at build time here?
+> Can YT922X_TAG_PRIO(skb->priority) silently wrap skb->priority values >= 8
+> modulo 8?
 >
-> In yt921x_mbus_int_init(), max_ports comes at runtime from
-> priv->series->max_ports, which is set from the hardware chip ID in
-> yt92xx_register_switch().  Because max_ports - 1 is not a compile-time
-> constant, GENMASK_U32() cannot enforce its build-time checks here.
+> YT922X_TAG_PRIO_M is 3 bits wide, so FIELD_PREP() masks skb->priority to
+> its low 3 bits while unconditionally setting YT922X_TAG_PRIO_EN.  A
+> privileged caller setting SO_PRIORITY to 8 encodes priority 0, demoting
+> high-priority traffic to the lowest hardware queue.
 >
-> Out-of-range values are only caught by the runtime check right above it.
->
- From my perspective, once the max_ports check is fixed, this issue will 
-no longer exist.
+> Mapping through netdev_get_prio_tc_map() when traffic classes are
+> configured and clamping to 7 with min_t(), as lan9645x_xmit() does, would
+> avoid the wrap.
+
+Can  this version be left unmodified?
+
