@@ -1,74 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459723;
-	b=Z/TujO2/L6HVHBLnqjSOry6aTH6c2Eu9SDAxY42piMSeCrbTSWOvyz0cDHTSajtFaD4n
-	 WrDL8xTnqNNrW7XeQoDYcw0v7CoPJT+EoGDxtVpUzRBrS+Ad+fQAlnHMaIixOCfw44GHq
-	 nhHJvTafedgHYJN8yZkiQZfjpic6ynZn5wldNCe+U9pec8ZxTtI6R75xsqdtVmDuld75G
-	 TTflWhzbGN+1hYPEQUXyAib2B/HNsFw3y2frILYJKacyKZo4VHsqCOwKro3g84hURCAvl
-	 8SOGJpnpEWw8OT2mnSGvYKSGgjPvqZBu3+peD60ZiOOsNtIkkO8UtyQf6O1IH97V7mQ==
+	t=1797460001;
+	b=PPDf59DuSwOm2kHIrg15YzfEmmmNOmjfOg6Tbdl0mvFJQpSSJWe3oj7yrKs2Or9WefyS
+	 Qp+x03qbhUKDaGl2FAbFOALRkC/UtQdaWwITZPpaxG7wTNgt/oEzevRobXbqupmv0vi6A
+	 k+3CtXtjWhSg+/Bz1vgyJK3Bee1rhvIFyxVE4/9MfmBTYHmZKwaOiKi80wwe3lz7b90jt
+	 UmKs+n91EFri/wjnETyAN8xZkuyEqUps558J4eC40KSkVxvS3molK9ZpzjVNWO7FGcMFd
+	 3DaHdJOocSQFwE03Nq/r/y/W1F4IGulzQMv8e7PURte+73UQwRKZGNgpwxw+bo0ha4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459723;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=PB2pE3JnNZkXEMgq2XJtNgDbAeg2IjmhH4iU8xQatbg=;
-	b=VuGCYoDpoVQZwuqcwJ2Hr9LXsY4wu6ifFCl0LRbqu1+5Gjuuoas9mk7OsKgc1O8/mtO8
-	 whq7znQ2I4us1f2So2GGqvMH45BqijEHJ2ONTQHrtxH97PksGa5S+Ds/UItafQBQTVFIv
-	 E2/3s7NSoMHAPsuvXKotd7pzeAdHZpWRNxEsKwr53/08JuFDU6/ki7CIN7Z/eFSdODDN5
-	 86r5YEwM+03S2x8dZsm4WtJl9BC+cjgR8JUBlvBIF7iXKLnUOudSaBu5r4ycNErakyC4Y
-	 FW5aU3zmfj9jX6sCVX635x7DKbob9DO4mzPp3LiieSdAxrKes+veh7LC32tzK0r5MBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460001;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CBp2IXOWlNXNvst2bh8XD5vE/sdKwiQXb6dTxBzfiD0=;
+	b=dh0U8hNTj26wpDGSFYolBgf2voT/8TLUdRExtLPlHfGA6iGpAyubFENqO/94abSAZ56a
+	 X2zRk0USmPWyFQIpgetT9bjdYPNvwDP+x2vbj3NBPwmiI2BDWmIhEGaCP8gKHH/5Fnj7k
+	 h7kFYpHlvJ3XaaxIV5DRjS1icAi9iShsM8wfdUQLvMaTkqQp4MnSTGbKaU3cIlmPbnHq0
+	 8fnAJQwuDc9HBPTlmzh5MvC5wFMNCAz0tujjWNNsd/Jhi+RBw0v5qQrXG5F1hIwg5qdWB
+	 jOcFu4DQVPL2A1QqnPxalMKGOws5sCOJ1WkoffG6zCt/72Ptu77bzQyenWhG8KWt7bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GdOdd5lB;
-	arc=none smtp.remote-ip=209.85.214.199
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=JjGf19Hb;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F373B606A321
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 22:22:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F373B606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FBDD606A32E;
+	Wed, 16 Dec 2026 22:26:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FBDD606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GdOdd5lB
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f17334f36fso785965ad.3
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 14:22:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797459721; x=1798064521; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PB2pE3JnNZkXEMgq2XJtNgDbAeg2IjmhH4iU8xQatbg=;
-        b=GdOdd5lBazhfbfcZr5VvKC9zV3G9cPgk+dSPzJeMPGRxfqLKK9YHhRRV62PpwFacMQ
-         Bjxtqp40MWcl4w1SwvgHE1SVp50aqq3+Y/MULOm8ruSBR1IsylkeZGrcw23WnZ9vD+2O
-         EPkLCWNlP3V2XDNwLBQmNDXSRaF+wN4VXaGrqL1DewOjXgbcIM55uXlTfw8ESB7vMigl
-         arnEoO0ii3wHTZuG5H4i0N8/Zjyet/Q/QGtcucv0XK7TrIkmueupkGpLsMc/jgw8313p
-         shxVEr4zwk7zGFi3k6q0Buf0Zc+cBwRdcliYd6Krh//uivKz89zocGSc4hWsCPG6EFbd
-         nf8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797459721; x=1798064521;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PB2pE3JnNZkXEMgq2XJtNgDbAeg2IjmhH4iU8xQatbg=;
-        b=U3gNT9WbJtJQCZBcraaYiorOqK3MrtbQm/ldyLY10U7vGWfmNvLxgPSebZIbddAtkk
-         5+lKLRHgv6VxmFzXJl1BEMTCdkGVoOw5+AgcisZBhT5OHz0T3JuTLtLqCVA/nBxq3rM7
-         uL+SMHaMgI4fZFue4062FbKHWDb7ysQmIiTIlmIQkPf8yLbUJLI85vBSEm7jrlphYrPz
-         MapABs1YfGRlExMDUYWXG6VX3/DHsjMhHoOXeh4egom6Tx8Di+ELsBO2LKhn0zqcIy7l
-         XeBby8M/Ze3EZhmYNsPCx6V9RwhdbIUgZ4TWaPwJSmypXJ+LH1xqLrugap7vC7oL2HF0
-         9/4w==
-X-Gm-Message-State: AB4q+uEEK9zFq2EYaNTxi9kni+clWC49DwDmNAIxY2UE5Uz7zeYugAx7
-	9w3mPvHXI5G4grurnBDrTelfIDBB8/Y5OQb20+QCrs2R5t3gtIZRSsJHmeFiEnvIK8Hcn58HNP5
-	8aik0rRQEqN/XWsma1YtA6DhZcjrcSyp5X1ZFOtasLytJBtG5qq1eC0aioHxe/GqcaUCVTv+G1M
-	5Eh6cEEIuzoXRG9lwu5oObuJMIDwCVCw4NKdDuz2u6105AmqZk
-X-Received: from plbju17.prod.google.com ([2002:a17:903:4291:b0:2e8:4252:d40c])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:2349:b0:2f2:dc2:368c
- with SMTP id d9443c01a7336-2f51f1b6dfcmr42443495ad.6.1797459721043; Wed, 16
- Dec 2026 14:22:01 -0800 (PST)
-Date: Wed, 16 Dec 2026 14:22:00 -0800
-In-Reply-To: <sashiko-outbox-257790@kernel.org>
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=JjGf19Hb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1797459994;
+	bh=CBp2IXOWlNXNvst2bh8XD5vE/sdKwiQXb6dTxBzfiD0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=JjGf19HbVkDirhxfNUH98oSRvrW5YW4D7kDsX+ty1BPh8o2KNykoJ9ed4b6rPHYht
+	 wIvcQYE+a0c+zjBxWqxXA+MbMn8xoVrSpLm+DtbUnDyDZi0VgcCsDoVE3Atl7bpncb
+	 KMJuJ8Auq98/0+WhAAUyfWUC9iJQzz5802Ug/WsdWnz65mtmOgFJ6aZCLnLVtdt2iR
+	 Z1EkJ9i6amdZJwaeZjpLfwS5hSUJRyOnPt2gnkEHiOhf3jXv6xG1p6kzmHcDwGYQZS
+	 9BwFvpeRmQUdRRQ4hCMJ4Iv/V2f+135XtoA/hKyer6I7SWpvMVjRqCgU75A+Dp3vyc
+	 aBttfXh69vyHw==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6L0YrdzhWp;
+	Wed, 16 Dec 2026 17:26:34 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-rt-devel@lists.linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v16 09/58] sched/deadline: Keep the deadline of a departed constrained task
+Date: Wed, 16 Dec 2026 17:25:58 -0500
+Message-ID: <20261216222630.904622-4-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-268847@kernel.org>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <9bc3e33d5f205d12642c5f5ee30e646e8a80ef6b.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-268847@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,127 +68,72 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-11-yosry@kernel.org>
- <sashiko-outbox-257790@kernel.org>
-Message-ID: <ayMPCA_Q9EQyeYGu@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v4 10/27] KVM: SVM: Use a static ASID per vCPU
-From: Sean Christopherson <seanjc@google.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Yosry Ahmed <yosry@kernel.org>, kvm@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Critical] KVM: SVM: stale freed ASID left in vmcb01 after SEV
->   migration in guest mode
-> - [Medium] KVM: SVM: SEV migration vCPU creation fails when
->   fallback_asid is 0
-> - [Low] KVM: SVM: svm_vcpu_create() returns -EINVAL on ASID exhaustion
-> --
-> 
-> commit d9f6165e294d302816bbdc6d0c5f63c0adf94706
-> Author: Yosry Ahmed <yosry@kernel.org>
-> 
-> KVM: SVM: Use a static ASID per vCPU
-> 
-> This commit replaces dynamic per-CPU ASID allocation on SVM with a static
-> per-vCPU ASID backed by a global TLB tag pool and a shared fallback ASID.
-> 
-> [ ... ]
-> 
-> > diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> > index 3707ba70c801a..730da91665d30 100644
-> > --- a/arch/x86/kvm/svm/sev.c
-> > +++ b/arch/x86/kvm/svm/sev.c
-> > @@ -2035,6 +2035,11 @@ static void sev_unlock_two_vms(struct kvm *dst_kvm, struct kvm *src_kvm)
-> >  static void sev_vcpu_migrate_asid(struct vcpu_svm *dst_svm,
-> >  				  unsigned int asid)
-> >  {
-> > +	/*
-> > +	 * Free the (potentially non-SEV) ASID on the destination vCPU before
-> > +	 * setting the new SEV ASID.
-> > +	 */
-> > +	free_asid(dst_svm->asid);
-> >  	dst_svm->asid = asid;
-> >  }
-> >  
-> > @@ -4890,7 +4895,7 @@ void sev_init_vmcb(struct vcpu_svm *svm, bool init_event)
-> >  	svm->vmcb->control.misc_ctl |= SVM_MISC_ENABLE_SEV;
-> >  	clr_exception_intercept(svm, UD_VECTOR);
-> >  
-> > -	svm->asid = sev_get_asid(vcpu->kvm);
-> > +	WARN_ON_ONCE(svm->asid != sev_get_asid(vcpu->kvm));
-> >  	svm->vmcb->control.asid = svm->asid;
-> >  	vmcb_mark_dirty(svm->vmcb, VMCB_ASID);
-> 
-> [Severity: Critical]
-> Can this leave a freed non-SEV ASID in vmcb01->control.asid if a
-> destination vCPU is in nested guest mode during SEV migration?
-> 
-> If userspace puts a destination vCPU into guest mode (e.g. via
-> KVM_SET_NESTED_STATE) before invoking KVM_CAP_VM_MOVE_ENC_CONTEXT_FROM,
-> sev_vcpu_migrate_asid() returns its non-SEV ASID to the global pool while
-> sev_init_vmcb() updates svm->vmcb->control.asid, which points to vmcb02.
-> 
-> Because this patch removes the svm->asid != svm->vmcb->control.asid sync
-> in svm_vcpu_run(), leaving guest mode later runs vmcb01 with the freed
-> ASID while pre_sev_run() tracks flushes under sev_get_asid().  Another VM
-> can allocate that ASID on the same pCPU, causing cross-VM TLB aliasing.
-> 
-> Should SEV migration reject destination vCPUs in guest mode (or leave
-> nested mode first), or update vmcb01 directly?
+> Can keeping dl_se->deadline here cause task_non_contending() to pin
+> unused bandwidth in dl_b->total_bw?
 
-The former.  Allowing SEV+ to use nested is silly, and allowing copyless migration
-of any VM, SEV+ or otherwise, with destination vCPUs in L2 is flat out ridiculous.
-Note, disallowing nested for SEV+ VMs wouldn't help since the destination isn't an
-SEV+ VM at the time of migration.
+Yes, until the next period that the kept deadline and the new parameters
+give, and no longer. The reply to this question on v15 still holds: for
+the 0-lag rule, the task used all its runtime in that period. If that
+period has started, dl_time_to_zerolag() returns -1 and the release is
+at once. In the next version, the message of this patch will state it as
+a limit.
 
-I'll slot this in.
+> When a throttled constrained task with a runtime overrun leaves
+> SCHED_DEADLINE before dl_next_period(), does dl_release_params()
+> preserve the next period's replenished deadline?
 
-diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-index fd5fecc053c3..cb07f6ae0bce 100644
---- a/arch/x86/kvm/svm/sev.c
-+++ b/arch/x86/kvm/svm/sev.c
-@@ -2142,18 +2142,24 @@ static void sev_migrate_from(struct kvm *dst_kvm, struct kvm *src_kvm)
- 	sev_clear_asid_vcpu_tracking(dst->asid);
- }
+Yes. This is known. The cover letter lists it under Known limits. Only
+the task itself waits one more period.
 
--static int sev_check_source_vcpus(struct kvm *dst, struct kvm *src)
-+static int sev_move_enc_context_check_vcpus(struct kvm *dst, struct kvm *src)
- {
--	struct kvm_vcpu *src_vcpu;
-+	struct kvm_vcpu *src_vcpu, *dst_vcpu;
-+	bool is_sev_es = sev_es_guest(src);
- 	unsigned long i;
+> Does checking !p->dl.dl_runtime miss a PI-boosted constrained task
+> that still carries its own static parameters?
 
--	if (!sev_es_guest(src))
--		return 0;
--
--	if (atomic_read(&src->online_vcpus) != atomic_read(&dst->online_vcpus))
-+	if (is_sev_es &&
-+	    atomic_read(&src->online_vcpus) != atomic_read(&dst->online_vcpus))
- 		return -EINVAL;
+The reply to this question on v15 still holds. The test is for a task
+boosted into the class, with no parameters of its own. A deadline task
+deboosted inside the class also keeps the deadline of its boost. The
+next version keeps it.
 
--	kvm_for_each_vcpu(i, src_vcpu, src) {
-+	kvm_for_each_vcpu(i, dst_vcpu, dst) {
-+		if (is_guest_mode(dst_vcpu))
-+			return -EINVAL;
-+
-+		if (!is_sev_es)
-+			continue;
-+
-+		src_vcpu = kvm_get_vcpu(src, i);
- 		if (!src_vcpu->arch.guest_state_protected)
- 			return -EINVAL;
- 	}
-@@ -4909,6 +4915,8 @@ void sev_init_vmcb(struct vcpu_svm *svm, bool init_event)
- {
- 	struct kvm_vcpu *vcpu = &svm->vcpu;
+> Can a departed constrained task wipe its kept deadline with zero delay
+> by bouncing through an implicit SCHED_DEADLINE reservation?
 
-+	KVM_BUG_ON(svm->vmcb != svm->vmcb01.ptr, vcpu->kvm);
-+
- 	svm->vmcb->control.misc_ctl |= SVM_MISC_ENABLE_SEV;
- 	clr_exception_intercept(svm, UD_VECTOR);
+Yes. The release with the implicit deadline cleared the kept deadline.
+A return with the constrained parameters then started a new period at
+once, as without this patch.
 
+The next version will keep the deadline, and the start of its period, of
+an implicit deadline task too. Back with an implicit deadline, a wakeup
+after the kept deadline starts a new period, as in the class.
+
+> Can preserving a future dl_se->deadline while zeroing runtime and
+> dl_deadline break priority inheritance for a sleeping task?
+
+Yes. This is known. The message of this patch states both cases as
+limits: a boost while the departed task sleeps, and a return before the
+kept deadline, which gives no runtime until the next period. The next
+version does not change this.
+
+> Because dl_release_params() discards dl_period while keeping
+> dl_se->deadline indefinitely, does mixing an expired deadline with a
+> longer new dl_period affect other tasks beyond the noted
+> self-throttling?
+
+For the bandwidth: see the first question above. The task holds it
+until the kept start of its period plus the new dl_period, and no
+longer. A return after that releases it at once.
+
+For the blocked task: yes, by reading. The kept deadline makes it look
+like a task in its constrained gap, so dl_check_blocked_params() leaves
+it unchecked. Its waiter keeps the old deadline. This follows from two
+stated limits. The message of this patch states that the kept deadline
+does not age. The message of "sched/deadline: Check the new parameters
+of a task blocked on an rt_mutex" states that a task in its gap is left
+to its wakeup, and that before this series every blocked task kept an
+unchecked deadline until its wakeup. The next version does not change
+this.
+
+Thanks,
+
+Mathieu
