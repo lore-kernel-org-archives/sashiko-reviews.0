@@ -1,122 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797416794;
-	b=0xgAqlwegbHHYJOZC8KCe3UkdP2kgt7JKM5A04YHtOt/KG1405stTObYXSA90d5oS5Vk
-	 9Rrjdhzzz6v+IUs4RgFph57c319+u5CZLmnWdoxaryp8zv7jk+0OMUe2zgF4uM7TFHHgS
-	 +iuhZbmnWCxCfVBYibqiuAZGMCzpCB/OQSLIWZtQ2JAGJ54ZpiicVbiUK3zVuDHth+s5n
-	 Q4amwJ/e3xE5UXAO46vygtRGjpn2dgjqIfqZdB1Lp+yV8u1k1UIMH9W3jZYd/0WDt8pq8
-	 lBLPBTbkCIwCmfALeur2bjtIUhdeD4e8u3/4jPFT1qHObHuGHAklH4s7G8woMw2exnQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416794;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797416905;
+	b=RMiBaovBKj2PNt2tMMMZX+5ilt+cb970Zgf0FK6i5EP0fw6i/wB2hk0ixf544m11Sqrt
+	 bo3vQjqKBVWYQA+f+jGLOYJzLaBbevZNS2CeO3fxw4qqrK4Wss8c4+6h1FnP6YcV48kA/
+	 PZTli5boWSLA7Ua2OGTrbgHXFcONHjTQ/XXwv//9iA0TGM3R/7uMk0iaTogYlX1Yy0m8f
+	 GS9bgNy047xXAvcQY8Yi8crzlU8vjU6ClzVt/igndE4oVOXA1IODZ92jO1UjgZ+19xkYn
+	 qW9yLEDfeLQvGD4xBS0LzqRmlaqmKNhb51JSlqOfbXGFMbCZoeB3P3YQUUyTmitW49w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416905;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=GE7QlQPDbbE7ezVxb7aHf6/lA9YYo1WXQfTpE1IKBfI=;
-	b=Fpk78vKNAOBBtWQxlH1PLLRSyz4sDj2Dnfrs6Rh6bJo1vyQ9VK0e50JuM9J5fnnq/huQ
-	 RTfd9TRcSNe+28laz5YorK+Vl/+3vnjfoKghWVft24Q5UcIc8sa/8I0KCi7j78YTuoSUI
-	 p7rHxEQGvjzKW1u2xBl5rxTD8YjTZLrvwZBHVcMiPdMwIYvsjQK+0cp1W11+MavenV/om
-	 t0fVhbE7lpMkZ8dQvAcZycdxwYkH5il+ltVyiVoZF/8hZnmqTsqPi+nj8hqElmjfulYKR
-	 7jWFAhC8Jcp2XXpA0aK3Tg/qanUUci2tyDmCuAijn1p+TQc9XbL+gjc8TyKybig7Q4A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JS20TwUv;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NrBaG9hg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	bh=Tu3hOENP38gKRfLocZiiSgiTKlCWk3Yrzwiv5YCifug=;
+	b=ziRQ/cyYGHWfbebyyOYZIyaIJozh9iMUTE129te75pECJwp+kpakAt9rzea1vZt2o7yq
+	 Wi2zn5yrUIaWrf7nWtxI7gGLVg70XP85oddGJBDBivhIIfAfmmzQX0J5NXtGgq9jXwWLt
+	 ABrRptuASEoSKLQhGgvZ0nJyLHOlNpl2FNq0PYaMXxX1gVSaSkJZsyZaUn1mZd/RWIgVu
+	 6jfPjvVxPQgLk+eUyGm6y0GLUsKkWFuhHE8M7/exVkgt4JNT234UyLXBaZLXgIv2SeIMH
+	 sOB+sDY1PZMffZqd2G7joPAZ2AD/9jmMDpYAVK0CvcgSSsCh/BxBQipWiHSROOXGSgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="aAY71kp/";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC53F606A321
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 10:26:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC53F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 261C6606A321;
+	Wed, 16 Dec 2026 10:28:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 261C6606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JS20TwUv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NrBaG9hg
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8Ztqo2965111
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 10:26:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	GE7QlQPDbbE7ezVxb7aHf6/lA9YYo1WXQfTpE1IKBfI=; b=JS20TwUvUOKlqLw+
-	9MkYyPWJgc2luHrF+kni2tRKaLqhWWi3IVJhmoWhWLJHQi1dxosDKYgJvK0PO4wr
-	NsclJ77o6fGR1rB62lbK5EFCSOTdsPoUHT1/8UbtNP6NPtffRzMZ3OPyMCVT+6or
-	caliSI/fTI630PAYRT64RKhbXQhnag+t1hBc0DU93CZVp5ukC8b/X5F99daTsDMN
-	TkN+js6DYnh8vJqECHJ0PkZvM/YnUkjnZ1vbPpB2Bhk6f78ugRx6CqVu5H6Tnei0
-	qEtDACel+jBYfyRO73PjEa9kN13tr7hB+JctgkgCCqU8pCJ503o+wtBt1qfzoY/z
-	nNiFcQ==
-Received: from mail-yx1-f69.google.com (mail-yx1-f69.google.com [74.125.224.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkq9a8gj4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 10:26:33 +0000 (GMT)
-Received: by mail-yx1-f69.google.com with SMTP id 956f58d0204a3-68095460c3cso2491640d50.2
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 02:26:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797416792; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EWTXapqGQD52FqpRaf4dfuDXs9mmxBYIgpUUm7+fD89WtSdbNGYQfla7PQzFFuyUpS
-         RM7gWnLyJdzGtQZ0NwVwFMxztG+l87n0/FWewnSjluVuUTtAuikUfiYat4gD7xQ9+a5L
-         VTn0gh/b0YO3rVSfyKcqo8duADPt4Xq8Q8xi/b2E5HpU/AYas1UaFhd3FyuLvJ2Jh7D5
-         BbVBjsAaCc7SHji7LYYw7b47REvaghLpn0FHZt/pK3FPvEPGFNHJPa8+I1THawYJtRDH
-         XXR0wVLYHarhJRYQpSWODHB4c/u17OLEQHefuVkcKzJ9qkOYoF5iylSp1hBEPzJYu8sJ
-         fPUw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=GE7QlQPDbbE7ezVxb7aHf6/lA9YYo1WXQfTpE1IKBfI=;
-        fh=+Kn94FVzl6rE7mDhn4pFvEHlRshbQ57dQ5o19v04Oyg=;
-        b=JmkFQ+qnAgdlWcXhoObtu3tDWe3JScK6txy8zv8gAaXZjY0nnGbwLhuFFJ6J4fhFJ+
-         FykGKuESpYXNARcx4StJnGzP7FEAo6BLZmdLFefbJxOaxYyPfpu11h6alEtswTcjDL+T
-         w05bx7vrcm3DG1lBxTwqgizO/Y7W1CtulI2/UAW+nJsO07UiooPDbogVmIsCDP2AA9Qp
-         l6suClQtN4SVgjYffhxiEjjq8+wN6M+qe/rqjfxCXxi101o+cMZtw5nIjdsNoaHv9+At
-         xEG8sqHNUevQzjujlwuVeReVohY15N6dsAdYNC1ZUKEHgGpGy7b4ivftE/ASmVz6rLcm
-         FWzw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797416792; x=1798021592; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GE7QlQPDbbE7ezVxb7aHf6/lA9YYo1WXQfTpE1IKBfI=;
-        b=NrBaG9hgfxy2oXGbJqCz8F4unyOi0yI7dt4/cC7/t9EwkhV7nBVldaj305n8E6JGtO
-         3Wok4hmjLOV/vciO7zsRx9ldlnD0qfRHfzEeIRhsUp+/564J8lJFKTDq8amnxbxSKIXk
-         Mim2sT0ejrlEngvblyxbHvmn8wgdGUzVtougYlY08w/VBbDFUeNXg2sZPwDLXqTdlQHy
-         yNOQGCbgNKHBIUhuuHVTentH3z88o0vb6KvgVflUjCwnMfID623K9pXOFDyOyUrAxhew
-         dZ5WKPlzYjCtqPC+XrdvhooHXHkok6hEmYuDoYlaer9w7u2hppf/sI1KQlIeOCvepdzQ
-         fFDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797416792; x=1798021592;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GE7QlQPDbbE7ezVxb7aHf6/lA9YYo1WXQfTpE1IKBfI=;
-        b=yim+PiB/lnNJHplKYR/cgLChwdKHvNFS+Rfxnu1vrr7Q2kszntA8PqotPamR/RnWa4
-         hSV5sXCfkKGHmPry3mMHYtVoTTqLSxYlq0fDNJ34PdaWRx6DkRFfvuLAyOp/MD3A9v4p
-         F4Ts8JHyhljEGwIMWobjfmb0sGo+kHztvHWTAlT/IxZvXUP2BKeHmbKNkOxxE0E86rrP
-         t37yJ0Nn/YTR0d2WUBOtRO500stW9Pd+eaYwOzdBGK89etcGbcCe5MssQVi5fpD6iWNd
-         jh1upOYmmQxiuoQPk3Pb96Z6jbq7TzJ36x7B4qUeF+3u+CkylwJVaQNTXd5t+tf1HACe
-         9WsA==
-X-Gm-Message-State: AB4q+uE1L6QvE9MZN6GGvqvnooKbYpyL58u0XK3XMMa5B35ZYnj992+H
-	N2g+FTiflm+ZJIOzIqmgMQav3Ms/X4H3p0MH39FCsFsXn5AKbbQVwnG76OVlM+U8nv+CYW3WIj3
-	pLH9a3dG6J+rWdYPE2ugPGNfTTZRPL6Isrgyg969n1vK7MMVLLDv1U4e89n59YG85eZ9sDPQbOy
-	w5LN+t4MGDIF4KuKqOM5o2r8j2AUN8GpTQTltM5hCywnHKIwS3Fq1qyvr+
-X-Gm-Gg: AZFdTZdmJv2XSqYdmE42mps2tJVgYbBRm36cKAnqsG/GAvrH+iva3V+dje0YX/n2HwY
-	SzSYaO/RQaoG4TCK8DcIl5E4bnq9sTloPHumaZ9NduXmiXh6oJLVo2Q/KG7oB2TcrvXvsgXhhfU
-	3/HxWC6x/C+QHicAq8huOPLWUkV3lf1ut4jl9qv8yxi6d1yzxi3WHJDrwMYN60GSmrMUxt
-X-Received: by 2002:a05:690e:4085:b0:680:962a:da70 with SMTP id 956f58d0204a3-680a5a7de14mr829579d50.49.1797416792001;
-        Wed, 16 Dec 2026 02:26:32 -0800 (PST)
-X-Received: by 2002:a05:690e:4085:b0:680:962a:da70 with SMTP id
- 956f58d0204a3-680a5a7de14mr829572d50.49.1797416791412; Wed, 16 Dec 2026
- 02:26:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=aAY71kp/
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8UGSg3191016;
+	Wed, 16 Dec 2026 10:28:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=Tu3hOE
+	NP38gKRfLocZiiSgiTKlCWk3Yrzwiv5YCifug=; b=aAY71kp/UtSwOwXkKXsLMP
+	rCHQYfVUoOPVw5LPko+1RijL7vJpO76ke22bC17Hk9S3LLyCrxozlSfC+3LDRNQ9
+	k67YwbK/eYzZYGgCj046wEf20WkySHt+TLWoAy7lsiaY48Y1s3MSxM4pMq35+dUm
+	+RJ1a4WXfMzU2XIovrv4zhj/YwDf1mNf2F8SBMdbprEU9a689ehiA3K0P1T3YzIB
+	z56qOiwpUrYxeHtr/ZQ4X7sB+iwG/slE9rmZGs/kjiIDeDNLs9wwhtSA/DhGjJ1E
+	4a1nlkKhHNbztrrwqe4bBD4kSt/tt3FE33Hkr1v2/to0x2LRF3Ov5uJ8L+X+BtWA
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwd8k9-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 10:28:03 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8JNiw3073950;
+	Wed, 16 Dec 2026 10:28:03 GMT
+Received: from smtprelay03.dal12v.mail.ibm.com ([172.16.1.5])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvf8nk5-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 10:28:03 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay03.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGAS18K7733874
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 10:28:01 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 908EB58052;
+	Wed, 16 Dec 2026 10:28:01 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 70F0158056;
+	Wed, 16 Dec 2026 10:27:55 +0000 (GMT)
+Received: from [9.67.109.149] (unknown [9.67.109.149])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 10:27:55 +0000 (GMT)
+Message-ID: <cb00facc-589c-42bb-b47c-23cd3a2cba6e@linux.ibm.com>
+Date: Wed, 16 Dec 2026 15:57:53 +0530
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -126,228 +86,303 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-nvmem-byte-mask-for-split-macaddr-v7-0-4dfa1b4e15d3@oss.qualcomm.com>
- <20261216-nvmem-byte-mask-for-split-macaddr-v7-1-4dfa1b4e15d3@oss.qualcomm.com>
- <sashiko-outbox-272218@kernel.org> <CAPTcHHS2cPDOtvKRYb_QfAPiA2q6c43RLOorfse+hsOd+KdTdA@mail.gmail.com>
-In-Reply-To: <CAPTcHHS2cPDOtvKRYb_QfAPiA2q6c43RLOorfse+hsOd+KdTdA@mail.gmail.com>
-From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 18:26:20 +0800
-X-Gm-Features: Aa3M54qocjoFU7gWBNirPPfjcra_NnIJuEZfEZjFj4-I6KrgtYuY7l6_v_uHk6Q
-Message-ID: <CAPTcHHR7TY6hw3jjT5EJ9NisN7NGP9oLaveBza28sDJdwaMvbQ@mail.gmail.com>
-Subject: Re: [PATCH v7 1/3] dt-bindings: nvmem: layouts: add Qualcomm EUI-48
- address layout
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Authority-Analysis: v=2.4 cv=CIi/zhrD c=1 sm=1 tr=0 ts=6b226759 cx=c_pps
- a=J+5FMm3BkXb42VdG8aMU9w==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yOCtJkima9RkubShWh1s:22 a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
- a=71OFxRoDBIG-50CFt80A:9 a=QEXdDO2ut3YA:10 a=Epx66wHExT0cjJnnR-oj:22
- a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-ORIG-GUID: rGJYrHFTId9Tj-Bys8daVH8r_v6wRzqb
-X-Proofpoint-GUID: rGJYrHFTId9Tj-Bys8daVH8r_v6wRzqb
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfX1Bh3jrgdBjQn
- mxQT1y9lSVoGmXatMm8RpwQYmfAqpINw5dJ3TYdgRvM/cR7hfG6RokdED4frmyA9QadESBpPaq7
- 4+CbQiBWsNG/ADk8Flnwnl9Zw6AUeXc=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfX8Mo1XoTUiWtg
- OEZCLQpP55Pv9i1CFaDxXNnLbJ9uymJ6ByIsUujWnRm00m5LNrQupFlYTJdXZuaz8f+KRW7GYx+
- K5mtJ0/AkAmbWsxJ4RK4//bjxPN7HJAbPKKuwDL8dj/UBLO2GOEvaNWyS4AVt65VLzieygB+mFu
- FovB7hZailwrl+YY5gxRpTHMPAfWnCSFPNKWhS1w5J+2L8p/kHCfUkjLLx36AShuWJPD4pICWLj
- GpORjdDkoQm4obh0Ef3ajwi8ucx5d6/fzZmdydB75g0TF5g3CdrR9Ba0mT8knOBg7NJtQzhQwDC
- z6+UkOTsYMLUmNQvBk8LPd186+PhqdgcKOMouVGAINQ5lSC9r2cKwDIHtYQpimO/kF6wxow79xx
- skQ/YwV+yzIBnG7SJpNlZPeO5T3K3OuudRwH9OcGKGlyIwQwEOgH/b279aFAuC0XOX3J/+gm7S8
- 21J4jM4UoWS/MArgzsw==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 7/9] pseries/plpks: add HCALLs for PKWM wrapping key
+ life cycle management
+To: sashiko-reviews@lists.linux.dev, keyrings@vger.kernel.org
+Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+        mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu,
+        James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
+        zohar@linux.ibm.com, linux-security-module@vger.kernel.org,
+        nayna@linux.ibm.com, rnsastry@linux.ibm.com
+References: <20261215084516.445037-1-ssrish@linux.ibm.com>
+ <20261215084516.445037-8-ssrish@linux.ibm.com>
+ <sashiko-outbox-270292@kernel.org>
+Content-Language: en-US
+From: Srish Srinivasan <ssrish@linux.ibm.com>
+In-Reply-To: <sashiko-outbox-270292@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b2267b4 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=oqk6mDfpkv__PDQ_JFsA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: MDVYBlra2cv0TvI-vCZsTVqwxsZq201A
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfXyG3lDw/KnKXA
+ aqRyavjFvQ6jJFbQIyFxvIcnCtrZSFTUxbVrYqdQUipYMGibSfx8bqpuf1RX6eIGo1Jt7wAVmL8
+ WATVKSeLH42ZpxTD+EaYw7H4yan+WCo=
+X-Proofpoint-GUID: yN57_UZQ4q3jgHo6NBr5xlrxriyglEuF
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfX42CbL6OygAQK
+ hUrct59OwT1zULJuGSmZsUun3OL3V5jhgBN9lYxgFlgJpjljEq2EFjjqwYdJHM3Kj3eU2FfDVHh
+ pVnSBel+XBj56Cg6wx6QJJcw7WwOM6rP9vkAl+dZtTYfYAWZEhLc8jypGd5XDDbTfw/ePLd4bqM
+ /mArmM+dngnYa5MELa9h7ystDcwUKagpU08g5iXHo8TbavsJL3UMl2WRFzAoFHWqedaDnJOMHov
+ x/ovtPWP3gP+4Tlgq2XKKeE8o58P3SzyW5S0Vd72/ZtAI6JKvlmWUKQPUgC9lA3HuTeeWPplc/r
+ 2wL/CEmK4aSvXfoMYp6x0I2QfcgJQb/0YoyWLbL9SXMczjYNNqK9cdSPvDzTgbwtvwHkEP8qqRb
+ 4Q63Gbj8vDP7HJicAu0QLetKKsGrQAnklIJzsSVuj3DrUMl6+lPHqCrnTvRKMiAMlrLn20g97DH
+ WWNHg/I/1Nq81rZV0tQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 clxscore=1015 bulkscore=0 phishscore=0
- suspectscore=0 malwarescore=0 adultscore=0 spamscore=0 impostorscore=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160041
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160039
 
-On Wed, Dec 16, 2026 at 3:53=E2=80=AFPM Hongmei Xu <hongmei.xu@oss.qualcomm=
-.com> wrote:
->
-> On Wed, Dec 16, 2026 at 1:55=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
-> >
-> > Thank you for your contribution! Sashiko AI review found 3 potential
-> > issues to consider:
-> > - [Medium] dt-bindings: nvmem: EUI-48-only layout blocks other QFPROM
-> >   cells
-> > - [Low] dt-bindings: nvmem: undocumented and 0-7 capped cell
-> >   unit-address suffix
-> > - [Low] dt-bindings: nvmem: contradictory zero-fill wording for
-> >   qcom,byte-mask
-> > --
-> >
-> > commit 6aa91820e2623026d6e7d1522205c8531e3829cd
-> > Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-> >
-> > dt-bindings: nvmem: layouts: add Qualcomm EUI-48 address layout
-> >
-> > This commit adds the DT binding schema for the Qualcomm EUI-48 address =
-NVMEM
-> > layout, registers it in nvmem-layout.yaml, and adds the qcom,nord-qfpro=
-m
-> > compatible to qcom,qfprom.yaml.
-> >
-> > > diff --git a/Documentation/devicetree/bindings/nvmem/layouts/nvmem-la=
-yout.yaml b/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.ya=
-ml
-> > > index 3825070606511..66ebda995c58f 100644
-> > > --- a/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.ya=
-ml
-> > > +++ b/Documentation/devicetree/bindings/nvmem/layouts/nvmem-layout.ya=
-ml
-> > > @@ -21,6 +21,7 @@ oneOf:
-> > >    - $ref: fixed-layout.yaml
-> > >    - $ref: kontron,sl28-vpd.yaml
-> > >    - $ref: onie,tlv-layout.yaml
-> > > +  - $ref: qcom,eui-48-addr.yaml
-> > >    - $ref: u-boot,env.yaml
-> >
-> > [Severity: Medium]
-> > Does making qcom,eui-48-addr a top-level nvmem-layout prevent other QFP=
-ROM
-> > cells from coexisting on the same qcom,qfprom node?
-> >
-> > An NVMEM provider allows only one nvmem-layout container
-> > (of_nvmem_layout_get_container()), making qcom,eui-48-addr mutually
-> > exclusive with fixed-layout.  Because every child is restricted to an E=
-UI-48
-> > cell without properties like bits, other QFPROM cells cannot share the =
-node.
-> >
-> > Carving out a sub-range qcom,qfprom node (as in the 8-byte efuse@360d43=
-20
-> > example) collides with qfprom_probe()'s exclusive MMIO request on a ful=
-l
-> > QFPROM node and creates a synthetic node solely for a driver.  Supporti=
-ng
-> > fixed cells alongside masked EUI-48 cells would avoid this ABI restrict=
-ion.
-> >
-> As previously also commented:
-> 1. For nord SA8797 SoC, the efuse@360d4320 node is a dedicated 8-byte
-> slice mapped solely for the two Ethernet MAC cells. No other consumers
-> need cells from this region, so the carved-out approach is clean. If
-> in the future someone wants to map a broader qfprom region e.g.
-> @360d0000~@360d5000 which contains the efuse@360d4320 node, they
-> should split the region, skipping efuse@360d4320-360d4328 region.
-> 2. Supporting fixed + masked cells in one layout requires more complex
-> design in driver and not needed in fact because this qcom,eui-48-addr
-> driver is a  small 8 bytes region dedicated for the MAC address
-> selection, no consumers that require combing with other property (like
-> bits). If this is really needed in the future, a separate patch would
-> be needed to implement it.
->
-Had a double investigation about this, EUI-48-addr cell actually
-doesn't have to mutually exclusive with fixed-layout cells, there is
-no technical limitation. Should allow the co-existence with
-fixed-layout cells like bits, label, etc.
-e.g. below layout should be allowed.
- nvmem-layout {
-    compatible =3D "qcom,eui-48-addr";
-    #address-cells =3D <1>;
-    #size-cells =3D <1>;
-eth0-mac@0 {
-        reg =3D <0x0 0x6>;                # OK
-    };
-    eth1-mac@0,1 {
-        reg =3D <0x0 0x7>;
-        qcom,byte-mask =3D <0x5f>;        # OK
-    };
-    some-data@8 {
-        reg =3D <0x8 0x2>;
-        bits =3D <0 8>;                    # should aupport as well
-    };
-};
+Hi,
+thanks for the review.
 
-But cells with both bits and qcom,byte-mask properties set is not
-allowed, qcom,byte-mask property and bits property still mutually
-exclusive.
-e.g. such cell is not allowed:
-eth0-mac@0 {
-        reg =3D <0x0 0x6>;
-        qcom,byte-mask =3D <0x5f>;
-        bits =3D <4 4>;
-    };
-
-Regards,
-Hongmei Xu
+On 12/15/26 2:50 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 8 potential
+> issues to consider:
+> - [Medium] pseries/plpks: missing flush confirmation on revoke and
+>    unrevoke
+> - [Medium] pseries/plpks: 64KB order-4 alloc in
+>    plpks_is_wrapping_key_revoked()
+> - [Low] pseries/plpks: plpks_get_object_labels() leaks raw format,
+>    returns count len
+> - [Low] pseries/plpks: plpks_get_object_labels() aborts on short OS
+>    object labels
+> - [Low] pseries/plpks: plpks_get_object_labels() lacks H_CONTINUE
+>    progress check
+> - [Low] pseries/plpks: plpks_get_object_labels() over-allocates and
+>    churns buffers
+> - [Low] pseries/plpks: _plpks_get_config() sets revokesupport before
+>    validation
+> - [Low] pseries/plpks: data race on revokesupport in _plpks_get_config()
+> --
 
 
-> > > diff --git a/Documentation/devicetree/bindings/nvmem/layouts/qcom,eui=
--48-addr.yaml b/Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48=
--addr.yaml
-> > > new file mode 100644
-> > > index 0000000000000..fe5cb0a3bafef
-> > > --- /dev/null
-> > > +++ b/Documentation/devicetree/bindings/nvmem/layouts/qcom,eui-48-add=
-r.yaml
-> >
-> > [ ... ]
-> >
-> > > +description:
-> > > +  Layout for reading 6-byte EUI-48 addresses (Ethernet, Wi-Fi, Bluet=
-ooth)
-> > > +  from Qualcomm QFPROM. Each cell node declares the physical offset =
-via reg.
-> > > +  An optional qcom,byte-mask property selects which physical bytes c=
-ontribute
-> > > +  to the 6-byte output address; selected bytes are compacted in asce=
-nding
-> > > +  bit-index order and unset positions are zero-filled. Without qcom,=
-byte-mask,
-> > > +  reg[1] contiguous bytes are read and the remaining output bytes ar=
-e
-> > > +  zero-filled.
-> >
-> > [Severity: Low]
-> > Should "unset positions are zero-filled" say "remaining output bytes ar=
-e
-> > zero-filled" instead?  Unset bits in qcom,byte-mask are skipped during
-> > compaction rather than zero-filled in place, and only trailing output b=
-ytes
-> > are zero-filled as described under qcom,byte-mask below.
-> >
-> Yes, change to"remaining output bytes are zero-filled" is more accurate.
+Valid, to be addressed in v8 (only hardening fixes though):
+- [Low] pseries/plpks: plpks_get_object_labels() aborts on short OS
+   object labels
+- [Low] pseries/plpks: plpks_get_object_labels() lacks H_CONTINUE
+   progress check
+
+Not changed:
+- Flush confirmation on revoke and unrevoke is not needed.
+- I don't see the remaining findings as bugs in this series, so I'm 
+leaving them as is.
+
+
+Thanks,
+Srish
+
+
 >
-> > [ ... ]
-> >
-> > > +patternProperties:
-> > > +  "^[a-z][a-z0-9-]*@[a-f0-9]+(,[0-7])?$":
-> > > +    type: object
-> > > +    description: EUI-48 address cell
-> >
-> > [Severity: Low]
-> > What does the optional (,[0-7])? unit-address suffix denote here, and w=
-hy is
-> > it capped at 0-7?
-> >
-> > In fixed-layout.yaml that suffix encodes the 0..7 bit offset for the bi=
-ts
-> > property, but this binding operates on whole bytes and has no bits prop=
-erty.
-> > In the example, eth1-mac@0,1 selects byte 0 (bit 0 of 0x5f), so the suf=
-fix
-> > only acts as an undocumented disambiguator.
-> >
-> > Capping it at 0-7 also rejects a ninth overlapping cell at the same bas=
-e
-> > offset even though qcom,byte-mask is 32 bits wide.  Documenting the
-> > unit-address convention for overlapping cells without the 0-7 cap would
-> > avoid this mismatch.
-> >
-> Yes, this need to be clearly documented.
-> > --
-> > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-nvmem-=
-byte-mask-for-split-macaddr-v7-0-4dfa1b4e15d3@oss.qualcomm.com?part=3D1
+> commit 1b065aff58c72be2be1845e8c9a8cadf4e391dc7
+> Author: Srish Srinivasan <ssrish@linux.ibm.com>
 >
-> pw-bot: cr
+> pseries/plpks: add HCALLs for PKWM wrapping key life cycle management
 >
-> Best Regards,
-> Hongmei Xu
+> This commit adds hypervisor call definitions and PLPKS wrapper functions
+> for revoking, unrevoking, deleting, and checking the revocation state of
+> PKWM wrapping keys, as well as retrieving object labels via
+> H_PKS_GET_OBJECTLABELS.
+>
+>> diff --git a/arch/powerpc/include/asm/plpks.h b/arch/powerpc/include/asm/plpks.h
+>> index 8b2ffb27db5a6..707c9ce14365e 100644
+>> --- a/arch/powerpc/include/asm/plpks.h
+>> +++ b/arch/powerpc/include/asm/plpks.h
+> [ ... ]
+>> @@ -123,6 +124,20 @@ int plpks_wrap_object(u8 **input_buf, u64 input_len, u16 wrap_flags,
+>>   
+>>   int plpks_unwrap_object(u8 **input_buf, u64 input_len,
+>>   			u8 **output_buf, u64 *output_len);
+>> +
+>> +int plpks_revoke_wrapping_key(struct plpks_var *var);
+>> +
+>> +int plpks_unrevoke_wrapping_key(struct plpks_var *var);
+>> +
+>> +int plpks_del_wrapping_key(struct plpks_var *var);
+>> +
+>> +int plpks_is_wrapping_key_revoked(const struct plpks_var *var);
+>> +
+>> +int plpks_get_object_labels(u8 **output_buf, u64 *output_len,
+>> +			    char *comp_prefix);
+> [Severity: Low]
+> Should plpks_get_object_labels() avoid exposing the raw hypervisor wire
+> format and overloading output_len as an entry count?
+>
+> In the sibling plpks_wrap_object() and plpks_unwrap_object() APIs,
+> output_len is a byte length, whereas plpks_get_object_labels() stores
+> the number of matching labels in output_len and discards
+> output_buf_offset.  Callers receive raw H_PKS_GET_OBJECTLABELS records
+> embedding the file-private struct label_attr without a byte-length bound
+> or documented layout.  Returning parsed entries (for example via struct
+> plpks_var_name_list) or exposing an explicit count and byte length would
+> keep the internal wire format inside plpks.c.
+>
+>> diff --git a/arch/powerpc/platforms/pseries/plpks.c b/arch/powerpc/platforms/pseries/plpks.c
+>> index d5adc563f71f0..1338f264cce5f 100644
+>> --- a/arch/powerpc/platforms/pseries/plpks.c
+>> +++ b/arch/powerpc/platforms/pseries/plpks.c
+> [ ... ]
+>> @@ -315,6 +336,7 @@ static int _plpks_get_config(void)
+>>   	signedupdatealgorithms = be64_to_cpu(config->signedupdatealgorithms);
+>>   	wrappingfeatures = be64_to_cpu(config->wrappingfeatures);
+>>   	wrapsupport = config->flags & PPC_BIT8(PLPKS_WRAP_INTERFACE_BIT);
+>> +	revokesupport = config->flags & PPC_BIT8(PLPKS_REVOKE_INTERFACE_BIT);
+>>   
+>>   	// Validate that the numbers we get back match the requirements of the spec
+>>   	if (maxpwsize < 32) {
+> [Severity: Low]
+> Does _plpks_get_config() leave revokesupport set to true if the
+> subsequent configuration validation checks fail?
+>
+> When any validation check returns -EIO during pseries_plpks_init(),
+> initialization aborts before PLPKS is set up, yet
+> plpks_revoke_is_supported() still returns true and bypasses the support
+> gate in plpks_revoke_wrapping_key() and plpks_unrevoke_wrapping_key().
+> Assigning revokesupport only after validation succeeds avoids leaking
+> stale state on the error path.
+>
+> [ ... ]
+>
+>> @@ -910,6 +929,23 @@ bool plpks_wrapping_is_supported(void)
+>>   }
+>>   EXPORT_SYMBOL_GPL(plpks_wrapping_is_supported);
+> [ ... ]
+>> +bool plpks_revoke_is_supported(void)
+>> +{
+>> +	return revokesupport;
+>> +}
+> [Severity: Low]
+> Is there a data race on revokesupport between _plpks_get_config() and
+> plpks_revoke_is_supported()?
+>
+> CPU0                                 CPU1
+> used_space_show()                    plpks_revoke_wrapping_key()
+>    plpks_get_usedspace()                plpks_revoke_is_supported()
+>      _plpks_get_config()                  return revokesupport;  <-- data race
+>        revokesupport = ...;
+>
+> _plpks_get_config() runs at runtime without locking whenever userspace
+> reads /sys/firmware/plpks/config/used_space, doing a plain store to
+> revokesupport concurrently with plain loads here.  Using
+> READ_ONCE()/WRITE_ONCE() or initializing capability flags only once at
+> boot avoids KCSAN data race reports.
+>
+> [ ... ]
+>
+>> @@ -1205,6 +1241,475 @@ int plpks_unwrap_object(u8 **input_buf, u64 input_len, u8 **output_buf,
+> [ ... ]
+>> +int plpks_revoke_wrapping_key(struct plpks_var *var)
+>> +{
+> [ ... ]
+>> +	rc = plpar_hcall(H_PKS_REVOKE_OBJECT, retbuf, virt_to_phys(auth),
+>> +			 virt_to_phys(label), label->size, objrevokeflags);
+>> +
+>> +	pseries_status = rc;
+>> +	rc = pseries_status_to_err(rc);
+> [Severity: Medium]
+> Should plpks_revoke_wrapping_key() and plpks_unrevoke_wrapping_key()
+> call plpks_confirm_object_flushed(label, auth) after the hcall succeeds?
+>
+> Every other persistent object mutation in plpks.c
+> (plpks_signed_update_var(), plpks_write_var(), plpks_remove_var(), and
+> plpks_gen_wrapping_key()) waits for non-volatile flush confirmation via
+> plpks_confirm_object_flushed().  Returning immediately risks losing a
+> revocation or unrevocation across an unexpected crash or power loss
+> before the hypervisor finishes flushing the policy change.
+>
+> Note that plpks_confirm_object_flushed() already returns a Linux errno,
+> so its return value should not be passed through pseries_status_to_err().
+>
+> [ ... ]
+>
+>> +int plpks_is_wrapping_key_revoked(const struct plpks_var *var)
+>> +{
+> [ ... ]
+>> +	rc = plpks_read_var(PLPKS_OS_OWNER, &read_var);
+> [Severity: Medium]
+> Can calling plpks_read_var() here trigger costly 64KB allocations and
+> unnecessary zeroing on every revocation check?
+>
+> plpks_is_wrapping_key_revoked() only inspects the 4-byte policy returned
+> alongside -EPERM, yet plpks_read_var() unconditionally allocates
+> kzalloc(maxobjsize, GFP_KERNEL) and wipes it again in kfree_sensitive().
+> On PLPKS v3 systems with large object support, maxobjsize is 0xFFFF
+> (65,535 bytes), which is an order-4 allocation on CONFIG_PPC_4K_PAGES
+> (exceeding PAGE_ALLOC_COSTLY_ORDER) and can fail with -ENOMEM under
+> fragmentation, breaking wrapping key deletion.  Even with 64KB pages,
+> every check zeroes 128KB of memory unnecessarily.
+>
+> Passing a small scratch buffer directly to H_PKS_READ_OBJECT when only
+> the policy is needed would avoid this.
+>
+> [ ... ]
+>
+>> +int plpks_get_object_labels(u8 **output_buf, u64 *output_len,
+>> +			    char *comp_prefix)
+>> +{
+> [ ... ]
+>> +			continuetoken = retbuf[1];
+>> +
+>> +			labels_count = retbuf[0];
+>> +			if (!labels_count) {
+>> +				kfree(labels_buf);
+>> +				labels_buf = NULL;
+>> +				/* H_CONTINUE with no labels cannot progress */
+>> +				if (rc == -EAGAIN) {
+>> +					rc = -EIO;
+>> +					goto out_free_output_buf;
+>> +				}
+>> +				break;
+>> +			}
+> [Severity: Low]
+> Can plpks_get_object_labels() loop until memory exhaustion if H_CONTINUE
+> does not advance continuetoken?
+>
+> The loop checks for labels_count == 0 on H_CONTINUE, but overwrites
+> continuetoken with retbuf[1] without verifying that retbuf[1] is
+> non-zero and different from the previous token.  A non-conforming
+> hypervisor returning H_CONTINUE with labels_count > 0 and a zero or
+> repeated token would grow *output_buf via krealloc() on every iteration
+> until allocation fails or OOM is triggered.
+>
+> [ ... ]
+>
+>> +			output_buf_len += PLPKS_OBJLABEL_BUF_SIZE;
+>> +
+>> +			tmp_buf = krealloc(*output_buf, output_buf_len,
+>> +					   GFP_KERNEL);
+> [Severity: Low]
+> Does plpks_get_object_labels() unnecessarily churn labels_buf and
+> over-allocate *output_buf?
+>
+> labels_buf is allocated with kzalloc() and freed on every H_CONTINUE
+> iteration instead of being reused across the loop.  In addition,
+> *output_buf grows linearly by 4KB on every non-empty batch before prefix
+> filtering and is never shrunk when *output_len > 0; on a keystore with
+> many objects from other components, this wastes physically contiguous
+> kmalloc space and causes quadratic spare-byte zeroing in __do_krealloc()
+> when init_on_alloc is enabled.
+>
+> Allocating labels_buf once before the loop and growing *output_buf only
+> when matching entries need space avoids both issues.
+>
+> [ ... ]
+>
+>> +				if (label_len < sizeof(struct label_attr) ||
+>> +				    labels_buf_offset + obj_label_entry_size >
+>> +				    PLPKS_OBJLABEL_BUF_SIZE) {
+>> +					rc = -EIO;
+>> +					goto out_free_labels_buf;
+>> +				}
+> [Severity: Low]
+> Should an OS-owned object with a label shorter than
+> sizeof(struct label_attr) be skipped rather than aborting the entire
+> enumeration?
+>
+> H_PKS_GET_OBJECTLABELS returns all PLPKS_OS_OWNER objects, while struct
+> label_attr is a Linux-internal convention rather than a PAPR minimum
+> label length.  If any non-Linux or hypervisor-provisioned OS object has
+> a label shorter than 16 bytes, returning -EIO here discards all
+> previously matched labels.  Once the buffer bounds check passes,
+> advancing labels_buf_offset and continuing would skip non-matching short
+> labels cleanly.
+>
