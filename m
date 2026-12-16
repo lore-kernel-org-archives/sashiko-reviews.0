@@ -1,80 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412880;
-	b=jPfb5LJ1JxfzZutBY1k3WYWCr16UgwX3Zxoi+uncoJR90fYZ9gEy4sQsHzwA1M9FEpzH
-	 XZ6eq4JtKLDWY0e3piNQdN+YsuABhNQYHS8KUKkNmX8w2sG6Jov6bXsEjEk2Z4fcEyu+2
-	 XbZUZIBY2BTF+gl/lwsx+O8HJnStv6KKJ/fHlX8tTQ6MNnUUCH19Lr60ag41pp5CKdEpV
-	 rG+ASXgy0GC0TeBIsjl6TLg3hwQ544PsXrwF7nBD0fJw9TMyCSfDdLPnXFBbbCs/nihdj
-	 v+lZsTtjWJ6abE8aU17CqLghvP9JZ4bkwR8+t3nPCnlte5qBM8pyd+9BX9iFfIGcREg==
+	t=1797413017;
+	b=oO1YtYjaRL8m6+v+Wh0+OBsfI5waSOzZttlgUkBFAWfJnntSTdPI4x0he/DcnKyukllw
+	 4XST2CusKFSSkuZP0Aw9r+JgcXWvUBHU/Zr5ikF8SZKnCO2H1EIhEl9+YXJiGAcCnxz2U
+	 3B/Apn4jHfX+Ntwb/iiQ6BWbaDaLdOnyxLYQ2TWF7YM4VzaGWNOTXpQUwdlYuELthFCFM
+	 qUt7zDbqBtcDGqfjSDQxgOZqJuFNDMyTKP+cMOhRNw44KY9wSrzwvQ47msphHqjzYNQ0C
+	 iyHn7YVBWGi3iWbt8SDQ+7+Yaa6v7NGw8rE/pbjGJf++E0BgWfF364AsKAbizglAUTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413017;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 In-Reply-To:Organization:References:Date:Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=Bh6if9a1f9xjMjqSTu5B5HyLn1+BwAnbJD5AoYeu6cQ=;
-	b=5jQTiWHgKjkBUTC47V3Rqiy5GQmyJehGjtqfIjBH/VPEUMLvJZu0E+R6LH4N7LHfm53g
-	 xtFI+u4dSfBLUijaLi8hYP3U39TTBwK0O1LCUuhjv6LFEA5kL92/RYYpxhaqY+XXd8SPQ
-	 Qe//LArBCwNECr0NeZmmipwSkpQF1uBbKVaYrGAd/8vMIFRjel5HToM+g8lLrcHtVCyuF
-	 eD0AojGU3PEJ41GrI5UOFPz2M80JAtVr4sucIiE5M82aXve7kYvaUja3cjbsazx1l1w4l
-	 abvkq5/WMG3wAIrys9wnne9gwLpWkvpWXiBj2R0di2oLTK81jFZtL6WA/mZvhQUgBMQ==
+	bh=Eh1k0fGBO80fthXEQk7F4Fus8+N26uCeMx5zY7JZIn8=;
+	b=K1DSMFAKebFLviOEtMfB/A40DHMNL4jWvKnue8pN9eKMR4mG4P7j+gAfHQGuc99q4WcY
+	 uR5p04Fc4U3NH5rAn8EC9hq3rB9IjZcuJCKeaQcqD7z/6bftvCTxWuQaur8SWnQ7M3jsr
+	 HSiZcFXYcZu+oHHAQjN4/XY9fnOSIKkYjvH4fDqXJrj/39CZzNY0LhpVWVkUQZ88TDHs8
+	 AXsIlLezcuP8XLX+1ASDlfOfUY8eMhC4ywrD5/LCF3dXewl8/au4VCenooDCQTu4U9Ubj
+	 FdjruGg7MpwQRLgLnexNyksbwft/cuf0GkQ7pO2cQtLpLQ1vZONelZHqA1HDB8RBXlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BpqfRIB7;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZEVlxVyi;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23D50606A31F
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 09:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23D50606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F19F606A31F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 09:23:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F19F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BpqfRIB7
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZEVlxVyi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797412880; x=1828948880;
+  t=1797413018; x=1828949018;
   h=from:to:cc:subject:in-reply-to:references:date:
    message-id:mime-version:content-transfer-encoding;
-  bh=Bh6if9a1f9xjMjqSTu5B5HyLn1+BwAnbJD5AoYeu6cQ=;
-  b=BpqfRIB7ti6usNwMWMm84YrBbP9ld3iTvAmaEa9UXOAYeiruwuzGFiuR
-   yV7AGGaukvzFHjPk9mGqUbvO1UVTDVDaqSao6P9b7KZy+ftQO7Tj3C/zy
-   5CzLAYNqK3Nx0Y3ap5lr9oECI+d1gRU98LDeL3ldGTcDouyLNk+uB1vhs
-   nXFMtflfqT7BHNeLU9LY0jXQ65+s8Ez5nAuSBzPLFPYABXmSaYQkZg0XU
-   LEgosMnPk26kMsstjNByshnLgfmWUoqAjAzFRXaXglAbSV/5Jzew1i6DK
-   CH60T/ynaGQTFOfDft/FYX0qKu7h3AUg0zs0EHZLbj+laBlTh9KHtUAz5
-   Q==;
-X-CSE-ConnectionGUID: Vr/Wdju5SuGD+lF5NmqI8Q==
-X-CSE-MsgGUID: SAlvUyk3SyuPpF0nSbaoBg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6484868"
+  bh=Eh1k0fGBO80fthXEQk7F4Fus8+N26uCeMx5zY7JZIn8=;
+  b=ZEVlxVyiUP80zMc+G6kBdcjkCa6oTHl/Rwqb5gbL5/w6YOcknOyGlkvf
+   h0g5ZUge1X+V0E9dVecbOYNQVNsRyofp9dxfMSolQVEuwE2oB/scrErxE
+   mhaMyytUdmsO9ICTFn/H5SxS1Ioaahkq8ww07WIlBH3zgE+HOAR+CXWC1
+   gU4VqBkRIBiMNRQ+98WRFsBG+A0HwQ9rCHudUalQdpWHnl4g/1kfpjG/h
+   8oa08/m0aBfoiHrYI4tHsdPFEfZftv81SXmQT/YSho/lrHugx/QqTJ3m3
+   aGtty2iKuBGUXyLrFtPootbcakZh8huSr0ORUS8RD+DSu0ryXufscWXoh
+   g==;
+X-CSE-ConnectionGUID: Zcy/vOjkRL6D3YYqCtw9HQ==
+X-CSE-MsgGUID: Yw8XZFQiTpyQ8PQ9Fw3FtQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6513252"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6484868"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:21:19 -0800
-X-CSE-ConnectionGUID: KEJOwaiUS3a2Eke9cXgc6g==
-X-CSE-MsgGUID: janIQq72RYumjvVDPVQo0A==
+   d="scan'208";a="6513252"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:23:37 -0800
+X-CSE-ConnectionGUID: 18l/9TeNRAuKXN0c6bd/Zw==
+X-CSE-MsgGUID: qkuHjzicQByuoVxgyH907Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17530103"
+   d="scan'208";a="17380259"
 Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.20])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:21:18 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:23:35 -0800
 From: Jani Nikula <jani.nikula@linux.intel.com>
-To: sashiko-reviews@lists.linux.dev, Ville Syrjala
- <ville.syrjala@linux.intel.com>, intel-gfx@lists.freedesktop.org
-Cc: intel-xe@lists.freedesktop.org
-Subject: Re: [PATCH v2 3/4] drm/xe: Enable unclaimed register detection on
- xe for pre-LNL/BMG
-In-Reply-To: <sashiko-outbox-270999@kernel.org>
+To: Ville =?utf-8?B?U3lyasOkbMOk?= <ville.syrjala@linux.intel.com>,
+ sashiko-reviews@lists.linux.dev
+Cc: intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH v2 1/4] drm/i915: Call
+ intel_display_driver_mmio_suspend_late() during system suspend
+In-Reply-To: <ayFsQFmGmkQkJxy3@intel.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
  6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
 References: <20261215153745.13501-1-ville.syrjala@linux.intel.com>
- <20261215153745.13501-3-ville.syrjala@linux.intel.com>
- <sashiko-outbox-270999@kernel.org>
-Date: Wed, 16 Dec 2026 11:21:15 +0200
-Message-ID: <3a4ef0ea7ac958577cdd3c5c8d6f440893d24d73@intel.com>
+ <sashiko-outbox-271007@kernel.org> <ayFsQFmGmkQkJxy3@intel.com>
+Date: Wed, 16 Dec 2026 11:23:33 +0200
+Message-ID: <97cf0961d06fcdf912640f8f67f2199390ee907d@intel.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -87,61 +86,64 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, 15 Dec 2026, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] drm/i915/display: hardcoded i915.mmio_debug=3D1 log on xe
-> --
+On Tue, 15 Dec 2026, Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com=
+> wrote:
+> On Tue, Dec 15, 2026 at 03:49:08PM +0000, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue to consider:
+>> - [Low] drm/i915: intel_display_driver_mmio_suspend_late() runs on
+>>   suspend failure
+>> --
+>>=20
+>> commit 5f7e7b2fb964ed53c7fa880f79ea6a16325b5232
+>> Author: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
+>>=20
+>> drm/i915: Call intel_display_driver_mmio_suspend_late() during system su=
+spend
+>>=20
+>> This commit adds a call to intel_display_driver_mmio_suspend_late() in
+>> i915_drm_suspend_late() to align system suspend with runtime suspend.
+>>=20
+>> > diff --git a/drivers/gpu/drm/i915/i915_driver.c b/drivers/gpu/drm/i915=
+/i915_driver.c
+>> > index 017871b9aaa2d..0fbde92b5eaf2 100644
+>> > --- a/drivers/gpu/drm/i915/i915_driver.c
+>> > +++ b/drivers/gpu/drm/i915/i915_driver.c
+>> > @@ -1137,6 +1137,8 @@ static int i915_drm_suspend_late(struct drm_devi=
+ce *dev, bool hibernation)
+>> >  	if (!dev_priv->uncore.user_forcewake_count)
+>> >  		intel_runtime_pm_driver_release(rpm);
+>> >=20=20
+>> > +	intel_display_driver_mmio_suspend_late(display);
+>> > +
+>> >  	return ret;
+>> >  }
+>>=20
+>> [Severity: Low]
+>> Should intel_display_driver_mmio_suspend_late() be skipped when
+>> vlv_suspend_complete() fails?
+>>=20
+>> When vlv_suspend_complete() returns an error, i915_drm_suspend_late()
+>> rolls back display suspend via intel_display_driver_pm_resume_early()
+>> but still falls through here.  Because suspend is aborted, the paired
+>> intel_display_driver_mmio_resume_early() does not run.
+>>=20
+>> If an unclaimed access is latched, intel_de_arm_unclaimed_mmio_detection=
+()
+>> logs a misleading suspend error, enables oneshot reporting, and clears
+>> display->mmio.unclaimed_mmio_check despite the rollback.  By contrast,
+>> i915_pm_runtime_suspend() returns early on failure and skips this call.
 >
-> commit 551f687e3ae133b914b11ea64a3db049b8ca867b
-> Author: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
->
-> drm/xe: Enable unclaimed register detection on xe for pre-LNL/BMG
->
-> This commit enables unclaimed MMIO register detection on xe for pre-LNL/B=
-MG
-> platforms by selecting tgl_mmio_funcs in intel_de_init(), while explicitly
-> keeping it disabled on Battlemage.
->
->> diff --git a/drivers/gpu/drm/i915/display/intel_de.c b/drivers/gpu/drm/i=
-915/display/intel_de.c
->> index ed91e70fdabb1..fd6c1ed26ad40 100644
->> --- a/drivers/gpu/drm/i915/display/intel_de.c
->> +++ b/drivers/gpu/drm/i915/display/intel_de.c
->> @@ -627,12 +627,20 @@ void intel_de_init(struct intel_display *display)
->>  		else
->>  			display->mmio.funcs =3D &i9xx_mmio_funcs;
->>  	} else {
->> -		if (DISPLAY_VER(display) >=3D 30)
->> +		/*
->> +		 * TODO: On BMG FPGA_DBG_RM_NOCLAIM is stuck on
->> +		 * while PG1 is disabled. Thus unclaimed register
->> +		 * detection will give false positives while DC5/6
->> +		 * is possible. For now disable it altogether.
->> +		 */
->> +		if (display->platform.battlemage)
->> +			display->mmio.funcs =3D &i9xx_mmio_funcs;
->> +		else if (DISPLAY_VER(display) >=3D 30)
->>  			display->mmio.funcs =3D &ptl_mmio_funcs;
->>  		else if (DISPLAY_VER(display) >=3D 20)
->>  			display->mmio.funcs =3D &lnl_mmio_funcs;
->>  		else
->> -			display->mmio.funcs =3D &i9xx_mmio_funcs;
->> +			display->mmio.funcs =3D &tgl_mmio_funcs;
->
-> [Severity: Low]
-> Should intel_de_arm_unclaimed_mmio_detection() use display->drm->driver->=
-name
-> instead of hardcoding i915.mmio_debug=3D1?
->
-> Selecting tgl_mmio_funcs sets unclaimed_mmio_check on pre-LNL/BMG xe
-> platforms for the first time.  When an unclaimed access is detected with
-> mmio_debug=3D0, intel_de_arm_unclaimed_mmio_detection() logs "Please use
-> i915.mmio_debug=3D1 for more information.", even though the module parame=
-ter on
-> xe is xe.mmio_debug.
+> I've been tempted to just kill the entire vlv_suspend_complete() error
+> handling. It should never happen so it's just dead code that complicates
+> things for no good reason.
 
-Let's care about this for intel-display.ko.
+Agreed. And for the same reason the failure handling is bound to be
+untested garbage.
+
+BR,
+Jani.
+
 
 --=20
 Jani Nikula, Intel
