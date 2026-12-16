@@ -1,47 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418227;
-	b=KhGEEoRDugKAAeGmbDqvQ4lfovX5Ub+BWsNh79yivxQUR480EO5EU/gIRr895M+7jojD
-	 C58wpYc3QWgEkkt5Bp3RN181ldSUgCfYh7U92Yrn1htf514fnFI6p9Ta6INgJF9C72b2W
-	 v35BNaWB1czfqh/zVGYkTjyRc3t99UPqRmX21F18wjd5lUo4JCMMRdYhe0JMlM06FItmP
-	 yFZTutWS4thqPHJX77GLjoeLIyQ7HMuOlWkRWu2+dFNDLsxeElmQR/IOfZiFyMog/oHrS
-	 piETJF+l/lFoZrDuBrpy3m7jVOtF8O2sv3P3Yivn4Q73eNcZclv6ZK5wKKCKDfDhpwQ==
+	t=1797418796;
+	b=f4vWqEsGUeAYdrW6oGCaHrqpSUjxE7ErIPW1mlSCcKTthsaIbnt4I3Fz/VeI39YDankJ
+	 fo07h9dWJ0EAW2vg6H6erEp41wa+2D9pKn1qPBsLrJZPR4wDqQqRqcpPR62yG45ny/xRs
+	 rq/UsWBWSDLDadHwbejQCJcaUyJOqebGgPznTamJRwb0TmWS3KesNZuD3avW03M8Do9MF
+	 NYNlipUxugcl4DRBfI3BnBHxM0G24kKMFAqv3K2kNApMvghzewzxRZymNP1iotWHMavNw
+	 rPPfS4vnHZqAkPO43qVXmPQGqSCKaNa22eL2T2XU+PvAc5RMIvYsKT4Yjy4KGMXrtjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418227;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:References:From:Cc:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=b6YttK4aVbGEKH3P6e+kBpOz9IcGq4oaujtGZLKZXoM=;
-	b=HhTGLd9aTLD4bdaof3cYym2CV65qxN+Pt7z3ubNSYOpd2aqzhE7pY6q2FYyLcUrV7rKH
-	 Pzyy/Ka811fbXmhFdUSq9/jjepNeMfGdKIy/KEHk4URAo1u9Jiyf0JmAhgFYeSzx8AMMx
-	 lMijZDTbTJewZNjcal2HhbShk+ZD2GG3XMFzRPqGh0lMu3bLJKzbmBpJCDFBff0BSxLIs
-	 +105PLFG7MhDBfqtSaEAXUlhOoIa8MfqXKw5caY40qhI4GmrahK1X50dWTqoQfEoKKjBy
-	 wuZy7gCh2/EBszZEuqItzTRBR1rA13cXtc/JYLU6PNiv4rtDBWigQnpyocE/dUjXa7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418796;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=6exmdErWg68f2BBR7qd0vyxxf/cMltqTG7vIQPLtaBI=;
+	b=f8/yjpUN+gC2A9JJ0RNQPw5KFGUOFLoE6r6+zOiadtz/qm+D5m2vsYg5p/eoTb46QS11
+	 cc33eXjfQyWkWRgp19//n0zOuXMxkyu4HboPYdNMT+5+QQvZqxx+mLAYcWw0TsRaWcJNG
+	 AOIy/Rr+ySBnnCMN0pbkkBtLLzTC1ptQ0pRmdwTf13k2o9IbQsnj4SlpYVsGvoyvmb3cw
+	 kquKxqCB8a8NJ8LbFSjGQzy/uFvVPca5CLi7D8lyLNbwHvtUlWhn+43HAkiDCAO8jFViT
+	 Okn39rjjxi+ZcPVpKZZNu6AkZQJpOBMFO2DBKx83PkOE9VytjAQw1fTqaFAF+r7Mycg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mPeV21S5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UbfLXuWn;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264BC606A320;
-	Wed, 16 Dec 2026 10:50:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3AB6606A33B
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 10:59:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3AB6606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mPeV21S5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2132F1F00936;
-	Wed, 16 Dec 2026 10:50:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797418226;
-	bh=b6YttK4aVbGEKH3P6e+kBpOz9IcGq4oaujtGZLKZXoM=;
-	h=Date:Subject:To:References:From:Cc:In-Reply-To;
-	b=mPeV21S57OyWf4kjd+MNnOoakY9ZDR6K3XH8nwLvx/WmLpOki91VX7rwG2isWWca4
-	 +sX33VleavViA3L6zCvW8BPDHIqWyqOJAGDyDnMKZw/91w+/hTpfK24Z7e0Ufv5SJw
-	 yVUIgjuulpF26Wz6D5taLkKeHE6R3R5aVpchEk+v33odzSAkf/+zENNNul6YlGLvT8
-	 EiAb3OnNzhGlE2p6vhKdY9c+W1WihFSqPt2yhfRbklv+GoW66BnTo/XdHXqdSF/hww
-	 J+RSHt56L9IgMKNsYik23dEVz7HDXH9tM30TuU9VXvviC0U2B0pRVvLFVJPFAyeh7y
-	 0nAyefvRQvHeA==
-Message-ID: <ecd411a4-6822-4dcf-92f4-59aac3698577@kernel.org>
-Date: Wed, 16 Dec 2026 11:50:24 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UbfLXuWn
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so12367425e9.0
+        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 02:59:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797418794; x=1798023594; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6exmdErWg68f2BBR7qd0vyxxf/cMltqTG7vIQPLtaBI=;
+        b=UbfLXuWnxl4/bcPXSC6qYm+wMP1C0sDfwVf9gxYoF4YKUNlPCYMvj+fs64mQZ1Ettd
+         StuwloPvdiJDCuqbfAT5hVlcw9wyBt6aqE3YNWHUzqEACvzNJQCYDjGMjeKub+M8Uxze
+         en/5zffshfCghsrPIt+0LQ1Q4wvxn3JqxtoAXK3n0uk/+viBrc18sLJmk0VtGh4Z9cvK
+         pN3YU1u7MQwrRrySoIlY0Y9glgDsav5ucFBlVaxtdCMvQ6dY06hwNbBcZCJCSP9Bajei
+         LvYn5/FD2dcnU3QcBT3XiNLQ3hv+zGOh7AU1mD8I1N/0oTv4N7CPhfM8+9S9Q6MUGD6G
+         uYuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797418794; x=1798023594;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6exmdErWg68f2BBR7qd0vyxxf/cMltqTG7vIQPLtaBI=;
+        b=tObfcAN09va6KTQmGd0hHjOoMeoWwrM04qOGfBwgRDbSEgh0RLdik6vw5d3tFvqwyR
+         liLWm0yhKb+9av4ltEa38iT/4AqakzFrPGLCunErfvB25avPHx+h+d7juMGPz+o4hXiF
+         CdhksZxtkG6IZ6CYspKkXCClRSVit4L2CfKcYWsEf+HPDNRnJvk/8G5gKZ8qPpI/hE+S
+         NUe4fuP3tTqYQs7t8zbXirPy5dVmYoahHeT2gd25VArW/cbJIGghMpdKI+c//KVYFF3T
+         MVMKEtvKuntx5wYEQEmNxPiYIulD/qWsrncE8nt5IVXf5zgIaeBSlnuYNsN7rHPjtQCo
+         x3HQ==
+X-Gm-Message-State: AB4q+uFnC42SZcsiJsewLMULuz1OVSyo90OINbAzTG7Hmq44WBcm3rgi
+	vLQhBnHsNq5FnvaNd0nm0Y0H0vrR03AZJv25Xs1CyCHZ6VvokU9wro1DpLJAfN8N8eY=
+X-Gm-Gg: AZFdTZdJ5UZs4qxugA+bzJqjDB3S+eutkqm+NWkoDyW7R0/YcGYtKX72l+s9iT5oasi
+	mRB30PIfXu28Vk9LsgAO2pu7FvmMFkpHXliaOb+yXIUjae16S+URfsyNwcfxIDE+Wl1JiNiarMD
+	VbmuCnRxaclDm3Cp5BIyDrdY1/ZHk/YfVd3ozTzuAo4xyBPkzQw6vhJf9pZxLULVcfZG1AbS6Y5
+	/+4jI6QNlJsCZ1qzpceEnKwjp8iOx22wrUryH00R/hrY3kXO9OccnGw9kp2u5msyBXBmSKdB59F
+	roBBIRXeHdrFbMNsKy+LTLkIYEgxtLM5VGfWNYCIjZAWud7k/kuRevRiVmAwmQjdS0586GiL6Cx
+	hNxoUkyoEDIHYCjOYNTSCWbr6qzwh1K7hW3vA54/rBxqIUgL9McWYKylvB0P5a48AZ5Mi6GDdqp
+	5Kzw8bM2aYnT0T9X4fLkAl+XC644ZZLFmhb8YiN1d9xMyz8fNlcMsDQVPhiKqL/2PWkNXAPoEHs
+	1jegpmxsznJf8IA5FIbTvIPfLoIxYcaxOhRU8E9v78Wx8YpyCnVwFdLowuHCiAkAQ18GaqvVLsV
+	8zwvI+vKgDY4VC6NrsZEqs07oopqgon7nmi94BWqW+nnQgqLr9RO
+X-Received: by 2002:a05:600c:474a:b0:4bc:2433:520c with SMTP id 5b1f17b1804b1-4bd936cc65fmr33365015e9.25.1797418794205;
+        Wed, 16 Dec 2026 02:59:54 -0800 (PST)
+Received: from pathway.suse.cz ([176.114.240.130])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c8d4sm182648105e9.4.2026.12.16.02.59.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 02:59:53 -0800 (PST)
+Date: Wed, 16 Dec 2026 11:59:51 +0100
+From: Petr Mladek <pmladek@suse.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: sashiko-reviews@lists.linux.dev,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
+	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
+	Breno Leitao <leitao@debian.org>,
+	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
+Subject: Re: [PATCH v9 14/18] printk: Support setting initial console
+ loglevel via console= on cmdline
+Message-ID: <ayJvJ51_WsJ769ZF@pathway.suse.cz>
+References: <cover.1796617059.git.chris@chrisdown.name>
+ <dc21472046df808e1897c1042ea1379816537df5.1796617059.git.chris@chrisdown.name>
+ <sashiko-outbox-253313@kernel.org>
+ <axt0IsJAYH38hv8E@chrisdown.name>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -51,106 +107,85 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH mptcp-next v3 2/5] mptcp: reject MP_JOIN earlier
-Content-Language: fr
-To: sashiko-reviews@lists.linux.dev
-References: <20261215-mptcp-reset-mpj-early-v3-0-51bcb67cec7f@kernel.org>
- <20261215-mptcp-reset-mpj-early-v3-2-51bcb67cec7f@kernel.org>
- <sashiko-outbox-271223@kernel.org>
-From: Matthieu Baerts <matttbe@kernel.org>
-Cc: MPTCP Linux <mptcp@lists.linux.dev>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <sashiko-outbox-271223@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axt0IsJAYH38hv8E@chrisdown.name>
 
-On 15/12/2026 19:21, sashiko-bot@kernel.org wrote:
->> @@ -1613,6 +1615,22 @@ chk_join_nr()
->>  	fi
->>  
->>  	with_cookie=$(ip netns exec $ns2 sysctl -n net.ipv4.tcp_syncookies)
->> +
->> +	# The early reject is racy: if missed, the join is rejected after the
->> +	# SYN+ACK, as on old kernels without this counter, except with cookies.
->> +	if [ "${disallowed}" -gt 0 ]; then
->> +		count=$(mptcp_lib_get_counter ${ns1} "MPTcpExtMPJoinDisallowed")
->> +		if [ -z "${count}" ]; then
->> +			syn_rej=$((syn_rej + disallowed))
->> +			[ "${with_cookie}" = 2 ] ||
->> +				syn_ack_nr=$((syn_ack_nr + disallowed))
->> +		elif [ "${count}" -lt "${disallowed}" ]; then
->> +			syn_rej=$((syn_rej + disallowed - count))
->> +			syn_ack_nr=$((syn_ack_nr + disallowed - count))
->> +			disallowed=${count}
->> +		fi
->> +	fi
+On Thu 2026-12-10 22:55:14, Chris Down wrote:
+> sashiko-bot@kernel.org writes:
+> >Does adding loglevel:<N> to the ttyS console= options format break the
+> >earlycon console=uart[8250] alias?
 > 
-> [Severity: Medium]
-> Can this elif branch mask a broken early MP_JOIN rejection path across
-> all join_disallowed tests?
+> Yes, it looks like it. earlycon gets the string before console_setup()
+> strips the option.
 > 
-> When ack_nr is 0 (for example, "single subflow, limited by server" in
-> subflows_tests(), where pm->accept_subflow is initialized to false), no
-> other subflow is completing a handshake in parallel, so early rejection
-> cannot race.
-> 
-> If subflow_token_join_request() ever regresses to post-SYN+ACK rejection
-> while MPTcpExtMPJoinDisallowed still exists and reports 0, count <
-> disallowed rewrites the expected counters to match late rejection and
-> every join_disallowed test silently passes.
-> 
-> Gating the elif branch on [ "${ack_nr}" -gt 0 ] would keep the race
-> tolerance for multi-subflow tests while requiring early rejection when
-> ack_nr is 0.
+> Let me rethink this for v10.
 
-Yes, I can do that in a v4.
+It seems to be a rabbit hole:
 
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
+There seems to be two main code paths:
 
+A. earlycon= command line parameter with some value is
+   handled by:
+
+    + param_setup_earlycon()
+      + setup_earlycon()
+	+ register_earlycon()
+	  + parse_options()
+	    + uart_parse_earlycon()
+
+  I think that we could call find_and_remove_loglevel_option() either
+  in parse_options() or in uart_parse_earlycon():
+
+     + The value can be stored in struct earlycon_device *device,
+       similar to device->baud.
+
+     + The option should get removed because the "buf" is later
+       passed to to match->setup(&early_console_dev, buf) in
+       register_earlycon(). Where match->setup() is newcon->setup().
+
+
+B. "earlycon" parameter without any value might by handled via:
+
+     + early_init_dt_scan_chosen_stdout()
+       + of_setup_earlycon()
+
+   We might want to call find_and_remove_loglevel_option() in
+   of_setup_earlycon() and store the value in early_console_dev.level
+   similar to early_console_dev.baud.
+
+   My concern is that the "options" buffer, in
+   early_init_dt_scan_chosen_stdout() commes from the DT framework.
+   I am not sure if we are allowed to modify it. I guess that the same
+   entry might later be need also by console= parameter.
+
+   A solution might be to copy the *options string into some static
+   buffer, e.g. add "char options[128]" into
+   struct earlycon_device early_console_dev.
+
+   Note that there might be only one early console registeted, see
+   the "if (console_is_registered(&early_con))" check at the beginning
+   of of_setup_earlycon().
+
+Alternatively, we might ignore "earlycon" until anyone is really
+interested into this feature. I hope that "earlycon" is used only
+for debugging problems during boot and nobody uses it in production.
+The per-console loglevel feature is less important here.
+
+> >Can resetting found = false here leave an overlong loglevel option
+> >unstripped in options?
+> 
+> Yes, also needs fixing for v10.
+
+Great catch!
+
+> >What happens if a single console= stanza specifies loglevel more than
+> >once, such as console=ttyS0,9600,loglevel:3,loglevel:5?
+> 
+> In v10 I'll strip every loglevel option whether or not its value is usable,
+> and the last valid one will win.
+
+Sounds good.
+
+Best Regards,
+Petr
