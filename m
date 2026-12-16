@@ -1,52 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797439189;
-	b=yFkOKClOU6mTp2zlp0WMAosg/EVZYZDZ19+2pGflAGEvqgL/p238jIGpsie4JlsUf1lZ
-	 /h2/J/b3wqAIP5CBbSZJHSg32Z+HNNzBa0a/JawEm3nTXU4CBETAjGUL5YCacFU1aC3LO
-	 JIZJF6+X3aRWwHlH2JeIryFAGSxkPQ4Ve+1osnprW6yNmq4rjm5RYk9OaTcbP4FZVV6LM
-	 0bumgIGHzPCwjXH9PQn5QOW18XWZbuRdz651/k1f165ExfKo+Cqu1flhYPUBZnE3n89Jq
-	 rsJWi/b8t2yAnDrGtzhEKFZYy2CuUR8siNStf6r+K93h/G8btV2AIG/F8D34n9kVlvQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439189;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
-	bh=byQQXMxqMvBMCArQK+WnIclpXDQLRMDbbQ7P8BdRaP8=;
-	b=MThv+LANPwWaGU3zVqbcz9k8zDkepDjq844B89rQTPIYMhkQ5aEH4DwDfOk61M987hsT
-	 D9LXdWsbMH4KvwCGHWGFbG1R8YIGl1J/gtzKT6UQsZs9IgUM7ZdSXrA+6GtI1QAkBzgUA
-	 W3Ewr2+pP/OzNDbeogWXJGL8EYS2Z3eIqk/Zo5wW/xWAkDoe+Rj7kP5MPphcnOMuu9eUA
-	 Y2hYTcoz5EAj/CbxH14kr3baglBDTY0hlvYf+nFNkZ8doWbv+tAkUhN2TCoAkzoJSHt/D
-	 pudQEqbgpedJPgqo5hNBy2Cc3ztF7uiaz0AFKthV5xLPFVjY2C2ncB8qwXrj3nErgCw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PGXHLYU4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797439313;
+	b=KHCa2dsZmeGOClzIvED8hlFz0BEQJN1v2rbq6+BHcCiWqG9Dww2snIMUNUOMO1YnaAtQ
+	 BNPMZltT9Z4GnJVpvtRKyJYRKNvX+byELbYv92GtgEW5deKlpXZy6olCcZJYhjqut4pUm
+	 pPV2CuIpNJIcWU18hwXo0ED2PFo39/ls5ii+J/zHcQ+J3hrwP7mH3b/Q9avnHJ1epevOX
+	 4i/ioptkxI2QNh3XpiivSjUyEkiombCCTL2Pxr2ircGZyCzvXOfNzjLiLxBxsMnuUBlSw
+	 tgU62N5iAWYipcFL4UeAaJjjd1CdbpDur6a7b3TpUm5sen55FVSklPZBQOHr/ArOBsg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439313;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
+	bh=li025e/CRsq21EXe73bL11gSzoOI8IK2T+jTdYLjF3M=;
+	b=azMkyQyNTGsYq/SPh99G/QqoaGat655NWCnOWVSXm4Hxl4V9vER9NFVLmWdeRWBqPrKX
+	 njsMVXBxeUdVVuvOuEzpdLE52Y/YMEA1vtVVNhLvPo6o1rz8kn/5i+HZ2MNVDe5agQQ/L
+	 mdDFcYldO7XfC5Vl+7YsOMnqqZVDtPwC4evvCQRRjxqo8pS9BPCBGHjNrs3JyJYrf4RQF
+	 wCOMKe36JZoZnhm2d7KKCQmsC8MHY0E3gAPoQkdM719PHYOTOvhTuLDyzOFj9Y+dsLOee
+	 zOWi4DK4iwJ8ySzh/aWMf/e9aPtwbs3psHoLBiIv0Dn/cgfgV6I50nvzlSRa9tna8NQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1EX3oteu;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31707606A322
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 16:39:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31707606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60821606A320
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 16:41:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60821606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PGXHLYU4
-ARC-Seal: i=1; a=rsa-sha256; t=1797439180; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=jsfI9BTFu5DPw+B6BBCDnFtSUyR7yVIIzxXZj1y/XmjUHpxLeTnVjcTl00nl87fsASI8YWzw90G0tfotati2Wlqp9BjjworXcJwNRk5NihlHxW0iGpPGW7gd/bM7ulfyc2LVpOHTcNjhUfgJ9pSNsnkwsaMLoqaGuBnKDCXC6co=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797439180; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=byQQXMxqMvBMCArQK+WnIclpXDQLRMDbbQ7P8BdRaP8=; 
-	b=XiQYZLWOjGbLIFpTpZJSpvIepEg9XMR5uap86AhkPTFclmZQ8rzMU048f9dClsbg5feNqVh+HXRhv/A1PdmM0fgiLr6byHCPiyvJOCQg8APNIjJeSexcWXGfvX9KC2QFq33mpYsjMuHMLOq/I+xx+PQZnhbCW12sWwKVJ4ahDkI=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=PGXHLYU47R4XJZNGV7zU+WrV2MmxswgVDEa1N7+uG37Cei2YLh+vC6EdcGc/DhnGIcHKfDpGObZLvMOFUTNZu9Plx84EtNvvTtKJ5ZuoXWlMbyrb4opqirPcjT7y1logM6Ioz6WGIikdpPJGkJ5WP5aVOtOGXL1iPp2UCU88Ff/669yLjQlPeoTvA8uJVOb4fgm+OwhpaptY3wEHKIf9mKfguS64HNgXRAcysYhEyzA0FGBm2A1Y+GcnkKn7NAoLa7cGSbX5o8NDabDudou3Eeuhkg8Pcb7F1k13pyHlad/yOzFmONCthq5C+iqJAR0HrWjK+HZDDDgQSJiarOSnPg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=byQQXMxqMvBMCArQK+WnIclpXDQLRMDbbQ7P8BdRaP8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797439176779808.1755888796471;
-	Wed, 16 Dec 2026 08:39:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1EX3oteu
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 087F04E419EA;
+	Wed, 16 Dec 2026 16:41:52 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CAC3060887;
+	Wed, 16 Dec 2026 16:41:51 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A0E56103C1D74;
+	Wed, 16 Dec 2026 17:41:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797439310; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=li025e/CRsq21EXe73bL11gSzoOI8IK2T+jTdYLjF3M=;
+	b=1EX3oteuVCqXR7ohWovdR1FBRPTb4oy9yQfd4ZuvQV8As2V/fUthVYrCJZi0ghAlCNPjmc
+	6nC/agvKc7n0ck7qF6Le1EYMK9/uQVYJvVVNfWbvyVDgEPsDp8LGbnIZ/MHpIXNDRt8m7c
+	PxrV0OhV+r8YyCTYHZVKbdUCvA2p37dKhkumxqesNqc3cfQECwb313Q9BB2iLp4G+hrNgN
+	8qQAjn2Vxrab1N6u3sbANYWwbN/u9zaFTgbZQ6/02ilUG3hXNlfXExBvD8FYNLn9WwyJLI
+	TENHATBUsQTNwoUot17E3evQuNrw/S68pVqBjcWHxe1pOaLX8MRg9VT0g2TSaQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: sashiko-bot@kernel.org
+Cc: "Pratyush Yadav" <pratyush@kernel.org>,  "Michael Walle"
+ <mwalle@kernel.org>,  "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,
+  "Richard Weinberger" <richard@nod.at>,  "Vignesh Raghavendra"
+ <vigneshr@ti.com>,  sashiko-reviews@lists.linux.dev,  "Thomas Petazzoni"
+ <thomas.petazzoni@bootlin.com>,  "Steam Lin" <STLin2@winbond.com>,
+  linux-mtd@lists.infradead.org
+Subject: Re: [PATCH v2 05/13] mtd: spi-nor: winbond: Add support for W25H12RV-M
+In-Reply-To: <sashiko-outbox-272831@kernel.org> (sashiko-bot@kernel.org's
+	message of "Wed, 16 Dec 2026 11:02:50 +0000")
+References: <20261216-winbond-upstreaming-spi-nor-w25h-v2-0-3be65906a0e1@bootlin.com>
+	<20261216-winbond-upstreaming-spi-nor-w25h-v2-5-3be65906a0e1@bootlin.com>
+	<sashiko-outbox-272831@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 17:41:46 +0100
+Message-ID: <87h5gd6uut.fsf@bootlin.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -56,55 +75,21 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 2/5] leds: trigger: Do not attach a trigger to an
- LED being unregistered
-From: Rong Zhang <i@rong.moe>
-To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, 
- Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
- Corentin Chary <corentin.chary@gmail.com>, 
- "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- David Lee <david.lee@trailofbits.com>, Rong Zhang <i@rong.moe>, 
- James Ye <jye836@gmail.com>, Armin Wolf <W_Armin@gmx.de>, 
- Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>, 
- linux-input@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
- linux-leds@vger.kernel.org, sashiko-reviews@lists.linux.dev, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261215-leds-unregister-v3-2-aambrozewicz@nvidia.com>
-References: <20261215-leds-unregister-v3-0-aambrozewicz@nvidia.com>
- <20261215-leds-unregister-v3-2-aambrozewicz@nvidia.com>
-Date: Thu, 17 Dec 2026 00:39:24 +0800
-Message-Id: <179743916473.769291.4173192690376603419.b4-review@b4>
-X-Mailer: b4 0.17-dev-a1972
-X-ZohoMailClient: External
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Adrian,
+On 16/12/2026 at 11:02:50 GMT, sashiko-bot@kernel.org wrote:
 
-Thanks for working on this.
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] mtd: spi-nor: winbond: missing w25q128_fixups for
+> W25H12RV-M
 
-On Tue, 15 Dec 2026 10:56:36 +0100, Adrian Ambrozewicz <aambrozewicz@nvidia.com> wrote:
-> Registering a trigger can attach it to an LED on leds_list with a
-> matching default. led_classdev_unregister() removes the LED's trigger
-> before taking it off leds_list, so a trigger registered in between stays
-> attached to the freed LED.
-> 
-> Refuse a non-NULL trigger in __led_trigger_set() with -ENODEV once
-> LED_UNREGISTERING is set. Callers hold trigger_lock, under which
-> led_classdev_unregister() sets the flag before removing the trigger, so
-> an earlier attach is removed there and a later one refused. Skip an LED
-> being unregistered in led_match_default_trigger() too, so
-> led_trigger_register() does not write its flags while
-> led_classdev_unregister() reads them unlocked.
-> 
-> [...]
+No, already answered.
 
-Reviewed-by: Rong Zhang <i@rong.moe>
+> - [Medium] mtd: spi-nor: winbond: missing SPI_NOR_QUAD_PP flag for
+>   W25H12RV-M
 
--- 
-Thanks,
-Rong
+Fine like that.
 
+I don't plan a v3.
