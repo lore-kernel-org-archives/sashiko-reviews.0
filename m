@@ -1,95 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420725;
-	b=1/Nct1SroDRJDJ2kpNXDXEnxljOWZx3VYRTGm1uAv6bgKdGM76KWoH25hYTn4UIvM4t8
-	 0u5tlUn9TPlbRmD1GjUsoB0vT24HcNB8v0VAXSveGXNYSWiVlX4MltAWSD51uQ3rZ7v0H
-	 Xt4yzlPlVCD9Y+m4kkJqf5hVvMTwa85CpYslldDSeoms7VutL9w9K1F12PrvaK2UM4Jjm
-	 2QMPev0z4KPVBVgEbbwVFoCDYwbjQpdightc/6SsyIPo8AXxTr29VEcDjRGAof79S8cZL
-	 ex3DCKM9D3uAsGs4vI9ertzFA191rw6x7rGssCN2kg/sS6EBXUaAQHDLgQULMw+nRWg==
+	t=1797421158;
+	b=iyhaxlNnU/cj3tZOKAopOckQkio1SnsrR/jQULwaIaFkUGLZFldPGDP1Z3obVpD+DAgN
+	 EOsRwxrogg+HRtXauJC1OSBCi6SKIVBMo7UoZwcwcCyAmyBvI8G3msVCDov1l5kPxpTtB
+	 mnEsXXOX7nSwRTeUOGPaBVVjj96GfdnYMbeVFoqa8t3l16GAmewJJ4bgyR/T0agaDzXNZ
+	 PBgbppLjeHzkAXrBSjZBqj9UIrxsADZnZcimq9sDScoquWnHsfftazSynoPQVOSxggXCo
+	 5yzRjIBKUZ+yCekDtzixv7c4daftoRiwyGp54tsuLAIBVen0tKsmmYRk/cjnr16Kt5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420725;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=FPu6Aas8q1blRPM4bIkAEMMhhoxYQ5BEn+BDYbAbV6w=;
-	b=Ae9gS31Crh61XioVfvAxJW5S+V9Vga2S4Megpt2lObMkuitAsC1cUpPaPw0l63GLCA+m
-	 8EYjh22/ZSaXkrlXvMwinWXIEfQE2g2gVMX4O624aXsG7LLqIxtCVlV+RuyT3ReNVh5kr
-	 Fi7BCf4lyWBiedKKkn7Ogad5N6PqQS/+jkl3Xpjz56FvhM7quxDRdKaal9ksPxizOWVXA
-	 Ylguk97mLevhu3qErbEDau25pyOJ6KSllwrmB7TsuEoALCkcAKIjZQVQlV35yDvxvVsbm
-	 tvlrXJObbZTIsHdZNoUHkddKnt/P4Cf1qM7W3IutzPBomHcHjZ28Af3YGA1eqtbaG6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421158;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=nEAAs9YLeu2fpMv4KDwg2bHKpkeKmucAjIeu7oP4z/w=;
+	b=Z+gMEL1qpsRbpaaWP0rMn4liIPp/XQUSH2FYgjhMuJf0ZdKZnHWsBQkQzC3SCTfbr0Ej
+	 OzfujP3SxXacLG2Q6qRZHIZHJyMTPjaFPPY1mhykv01wvwjsp/m23Xr3ApvYq+pxJvyq4
+	 uRvhapGYyXk700NQY3jn3HDDiWsa1ZXdCpuP3YOjwzqvY/QLwlRmdPzp6fo9JRKwL0LH7
+	 nYHnhggZrA9xfVwlhPlpjcR4mEakwbGaYm9apbqz6U4RJ/I2RD9dsWNvAHyRCH9FWZC1t
+	 v1cCOo9Zy2tDRIvqzfWMpPflaAeqyrpmJYWY8RjdhGAo7kKkKmCodRmgMpKCZra3+Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=SCmYyfi3;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWaSstzj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857C7606A321
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 11:32:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 857C7606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7B5606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 11:39:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=SCmYyfi3
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c516a192844so298114766b.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 03:32:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797420724; x=1798025524; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FPu6Aas8q1blRPM4bIkAEMMhhoxYQ5BEn+BDYbAbV6w=;
-        b=SCmYyfi30EvWdfZGqodpiQnmnzb3HRuKVwgoRZx4OIZFNm42jmEQbF2suMICeIoepV
-         XSLmnJ20EDry5bEIm7xueOQ1aRWIJyOl3eV/UgXEvUOu6fyc0Sxeyp0cVPYZ9IHQdRJE
-         cA4ScfaA/YglhDWB4pLNB8+i2kFWdNYPLjlPp/TnYp9hn2rVDlyiDuKES9asqtq7bymF
-         WwigSvkjyPVU9LsCVL9zhsn4THdoKpnOS+/pSWtrN1xDCCJUqkW38fAF2pJ2RVIeJy+s
-         ejKYY8tsruAZA15eaOVkUtMD6RBeKB0AeQTChIMEtTbpmzweXtbrH7zLUcvEmWJ3VT7t
-         2myQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797420724; x=1798025524;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FPu6Aas8q1blRPM4bIkAEMMhhoxYQ5BEn+BDYbAbV6w=;
-        b=jYeBJ9l6EXKn33CC6aQRqF9lGSGhjZqxXBa7ZOyAUZgbpWWs5FgwaUut+uRQZ+UCDO
-         S3+66ym5usqsxrQmsqAIxJXMgx62kcAXWdQj5++aip6HQ/2le+wrmwL3aT+4dOCDiv2t
-         K8T2MRHl0DhgG8qd8A7mGj45C2KNoMGFH5DesrKPtuO4CoZAC7MK0hYZ8ktYvRetcLBd
-         DYUpOO9CjsqxcAxrOWrHhOvqVdUTD3TD2CU3qTWihszoHUeEsh8+rHUPo2QeNa2tw46E
-         iilZXo2SgtpRIrrcsVeGB6+nRVpXnn9BC/KJGxsH6O6w0njyErtvIPhjULaZkS4fFfA9
-         2ghw==
-X-Gm-Message-State: AB4q+uEcwK+BqPAT5wg4zcuRPQ8XQo1YlTNhUy1lmqaoBLwB3bacjhXs
-	UJZydqvVGrQxqf23H5VK+zKPZuE+KSxHQXbiNo9dEEbVCZkIXD/318qXLdsVJAeq8bIJfhoODjQ
-	nRJaIrAY=
-X-Gm-Gg: AZFdTZe9J8bqpezwyPgluz19ZZeUTPZ/lWTLBsoZYZkbM5AI8QB1+XYYyd/GipYMas9
-	uyBrp3sQkeldiY5nE7Ep7LIekyLieFdIY88Ys7JTX6j8smIJXTlOUAZncga2GXscz8cabQHmK/t
-	Ff6Y0R4YRRI5O8pUsrPLhzN53ipAhNlN0YHEg/FvndHZOsPLVwU/huLoPKY2ROf7wv9I9GzsZW5
-	YgyU/Aa03rWaawOKKbNa9AJ/KF96oU2kUfSid1XBIZB4T50W41Af7zx3cbLKpxXOYLlhx4N1u2n
-	i+mrMyXA5fhxAC/i9d+C+rzmFDD8JJlC1cahCjgOL79Y7QPaIPKQVyGI14JV9zGjiutsWGhflvU
-	ylzOAuteudSa6wql+sq8MeZo7EPXvklQ/YPxan6PWMU+OXOuCj8aSVE4Z0NmztFfzTdE/VLOH+Z
-	jDz+RUZIzjs1MbwqpO4fISZ+7tGr/VYzjNlps9a1akjxGeJXwDRTxledgZKG49IuCGcIjwjh17U
-	/an/OYMZhKTEDQzTNArszQ8ruvJG6UgF46uW8oK5XwIzPBseD0s0HmLIc9GigPth8wb1dQPVFE0
-	5u/fEo8NqjYDsJP+hpp6mZB4zX3Qg28fHWsX4b081w==
-X-Received: by 2002:a17:907:960d:b0:c40:80eb:c543 with SMTP id a640c23a62f3a-c566e42b74emr235890166b.4.1797420723871;
-        Wed, 16 Dec 2026 03:32:03 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e6c73sm5061261f8f.53.2026.12.16.03.32.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:32:03 -0800 (PST)
-Date: Wed, 16 Dec 2026 14:31:59 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>,
-	Marc Zyngier <maz@kernel.org>
-Subject: Re: [PATCH v2 3/4] KVM: arm64: vgic-v2: Fix __is_be() for EL0
- accesses
-Message-ID: <ayJ2r2XT8nI60L4p@stanley.mountain>
-References: <20261216-vgic-v2-proxy-v2-0-2f9b7b54a699@pereq.eu>
- <20261216-vgic-v2-proxy-v2-3-2f9b7b54a699@pereq.eu>
- <sashiko-outbox-272708@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWaSstzj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EEE61F00936;
+	Wed, 16 Dec 2026 11:39:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797421158;
+	bh=nEAAs9YLeu2fpMv4KDwg2bHKpkeKmucAjIeu7oP4z/w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SWaSstzjAao8X023afeJFQqW+4UmEni/hZ1F4W737LFyiNzYSjcKPIKTlx44cc8Db
+	 Dd2vEI3BFcflX/yRf2GzT5Bntrr9jxU0TM/yQi2aw4Q3TLR0CtX2PZWxPUVTwQX2mY
+	 DJJ3bUVyRGE9Y2A0X5zpHoRSNFsRcvLgVcklrTnnxZAJ6Y1bZQXRkaCU92EWrDr1lI
+	 UVuM0Os5KyuF6FgXylpB8m7V/QGwMIbELTcobuSQDi2Rpg2ERd5wB06F33pnXqocWk
+	 /NubYUjKdNvBO76XzPIOqaxW56JhQfxyUJEAdXqB35knBtCiQT4hSdU7GHHsn5DzFS
+	 +0Y95jTewYrdA==
+Date: Wed, 16 Dec 2026 11:39:12 +0000
+From: Lee Jones <lee@kernel.org>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: sashiko-bot@kernel.org, Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Hui-Ping Chen <hpchen0nvt@gmail.com>, linux-mtd@lists.infradead.org,
+	sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v2 10/10] mtd: rawnand: nuvoton: Grow controller subpage
+ buffer for larger chips
+Message-ID: <20261216113912.GL87716@kernel.org>
+References: <20261210120417.2190495-1-lee@kernel.org>
+ <20261210120417.2190495-11-lee@kernel.org>
+ <sashiko-outbox-261033@kernel.org>
+ <87pkv2fqeg.fsf@bootlin.com>
+ <20261216091508.GK87716@kernel.org>
+ <875wwtft61.fsf@bootlin.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,25 +67,53 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-272708@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <875wwtft61.fsf@bootlin.com>
 
-On Wed, Dec 16, 2026 at 10:09:20AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] KVM: arm64: wrong Fixes trailer for __is_be() EL0 endianness fix
-> --
+On Wed, 16 Dec 2026, Miquel Raynal wrote:
 
-This is a debate about when someone fixes a bug and the fix is incomplete
-then should the Fixes tag point to their code or the original code.
-Sashiko is correct that we should point to the incomplete fix.  If you
-don't care enough to apply that fix then you don't care enough to apply
-the next fix either.
+> 
+> >> >  *** DEADLOCK ***
+> >> >
+> >> > CPU0: ma35_nand_hwecc_init() -> devm_krealloc(..., GFP_KERNEL)
+> >> > CPU1: pageout() -> swap_writeout() -> ... -> mtd_queue_rq() ->
+> >> >       mtdswap_write_block() -> mtd_write() -> nand_get_device()
+> >> >
+> >> > This triggers a lockdep circular dependency warning, and can deadlock if
+> >> > reclaim writes to an already-registered sibling chip while another chip
+> >> > is being probed under memory pressure.
+> >> >
+> >> > Using GFP_NOIO for devm_krealloc() avoids entering reclaim I/O under
+> >> > nand->controller.lock.
+> >> 
+> >> This deadlock can only happen during probe, after first chip has
+> >> registered and before second chip is registered (tight window) in cases
+> >> where that second chip would be bigger, with an mtdswap configuration
+> >> already set in this short time frame, under heavy memory pressure.
+> >> 
+> >> Said otherwise: not practically reachable.
+> >> 
+> >> One may want to clear that lockdep warning though, but I'll take the
+> >> patch nevertheless.
+> >
+> > Thank you Miquèl.
+> 
+> I actually faced the same issue in my Cadence fixes series. The locking
+> approach proposed by the LLMs (in my case as well) is the wrong one. The
+> good way to handle this situation is to mimic what other drivers do,
+> like the sunxi driver: register all the chips at once after they have
+> all been scanned. This way we no longer have any race with chips
+> starting to being used while controller-wide ressources (such as this
+> buffer) are being modified. No need for the controller lock for that.
+> 
+> If you don't mind, I implemented this approach both for the Cadence and
+> the Nuvoton drivers in my series, so I will drop patch 10/10 from this
+> series and apply the other approach instead. I believe it's a better
+> appproach which also prevents these (unreachable) lockdep warnings.
 
-I have repremanded my AI for this mistake.  But I don't think it's worth
-a resend.
+Sure.  No problem.
 
-regards,
-dan carpenter
-
+-- 
+Lee Jones
