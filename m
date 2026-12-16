@@ -1,98 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.37
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.123
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797435494;
-	b=o4ri/zGIaNJEBAV2j2DsXAnBxCXkUOg5Ja42mfjNN887DaOnPjCLcxXovTPraCauzBTv
-	 hoqOyhY9DI4/0rnmwXzPfU69KR2JIvA6NabxAi56RC5sgmA3RkNEkDpLpo8LzqEeHNfNS
-	 m8z2LHOTsCL6MD6QwLFbDLUjVZt/yWe9wfW1To9XnN4Ivv/Ln37nrBzFV5IaNAZRvdjZO
-	 z5C8ugBc6rQuLEomkhh064tEgjBnrfBOMAC+tFoG1bgYx/vG2lUW47dCO/T2qsJ8IOu64
-	 TdXggJkQhpbYeIc/wGu8ErX/gdIT+i0pqPLv+d6ypB7kr+kOZEo6L9Ikzfuh9ekl2Xg==
+	t=1797437491;
+	b=MgyA0ZY2jRj6WzzrKSKC7H0Qv7CF/ht+g71G4jQ1Fkruqg5wkKtJ6zDF3obkq8ypJLsw
+	 YlckMtBXyMzjhFmRtYyEG/VXiEVp6Lehg7ZhCyBJU9zDju+NJnjzqGtBkji2Mrbx1WZD7
+	 EbOr8CVnv2JaasajOEB6AkS5po+HTO2lDOJW5bB4aa3zUflO6CwEgJwTO4ErU5orgKx+Z
+	 13Sw8P75N8YxPZNAYQJ/ROic4KnqJwr+v/UNfG4mIzV6nZUzPHWVkTkAdXbCPft8sygJe
+	 QPmG2fjE9EF4dY185RDtc8W9Z8xD6hk1HZNQx5lN8effq1zyqIlgetBlquJ4EuHCKCA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435494;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=jmHjtvMvpaYoig6EI5pxyrIibKhPXvWnrGnszGCMsNw=;
-	b=v10vWmrHvzzF0aFF18/i8jr0NjiZwkFgL7L04igWBWHxZArngC3P1FdQtF5/CAH85wFQ
-	 d65GycmU99wws23WpAk04fMHVZ6OwSNsVLRxlgvvuZUFd/3PpNfW4ZZFlJhX5+biMEv84
-	 GrobtUqJAaih4jetN9FfLcmIUF7h3YMjxWD10MzIT13dJ3PcMPgqcboQ49is/bxjKlMON
-	 IsUv3IM8wlRlL7JFw97h6Rzy1GPAGPCA1Hb0SF8/0OtKcVSVm3tqaofsD6eciO+QaMEBK
-	 S5NoNqqSrV7IsAhf8Zd9uIIE1rFcQiuCSaxYuApwNnZtRAtsr/yiz0EYv0d5POhCIhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437491;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=SE+Aj1il7EyG74k8dof0ss2s66mxc36PEkRGRVLuLmY=;
+	b=1JYWiRhymkXK+8ERJWN2R9+G9KF9qnxl0norQOZaP7dj//kG9WmvCsqb/4WAYQXhYT6Q
+	 jwEz7yzPnebgIF0XNeoy7lGQGdwM5n3AW31k1K4416Fbzq8P5Ny//bSN2CJcSZNCDnasO
+	 ZgOttZim0/5QK5y0Xd+kPlBimTu5ELX9Qyps1oHeymeuYjdf2TC5C/LT3keXu1CSmA1Z5
+	 I7WqnkqK2e0iOP9ajnx4OQNQgtUsZzWkGh2G88krvTuUnnx77KBEm+R3J9m1VSrXFmSUI
+	 5bzHUb4cnmNyXxLxlJKfTKJBy6qUgvvcZgSDz42XBZzXsZ7HMgQtKBdmJ6PDSUc7T0A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="f/ambF1l";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.37
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010037.outbound.protection.outlook.com [52.101.61.37])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=XWQCHhr2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.123
+Received: from sender5-pp-g123.zoho.com (sender5-pp-g123.zoho.com [165.173.182.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38629606A320
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 15:38:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38629606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C17606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 16:11:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C17606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=f/ambF1l
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jdfhPKY1bhVE4yQvlVSw7f8HIhO0n4iTKtvjPj3ntgarNxSbTXpgPAlC8A9hM2UhgeNg4KLM6rjJ+s+AEmBcR4HHCr70j4fGW0L1ZyDfJpoCsmSfI+nggmQdPolDhasJTK4+l4JThB1DQWnbRIRR9mgorAcrYcNL2hZaCiuWLtGPlC5N3b7FcA00UXsTfz/teE4WRZYdGfX3DyjZojpyBSSXX5eg88J/lcsKICaaWL1Q12FiRQaQaLU0g/q5j4+uRgi7wDH0XFnNP8kJAuHnvv4nqSyAQPQLg8jSdsYXQEc3I8liU15qJ3XnD0l/40qvRF3syYNut+gqwhnsHHuD8g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jmHjtvMvpaYoig6EI5pxyrIibKhPXvWnrGnszGCMsNw=;
- b=mrvNL2KssK9bal4LrNNG6l/wJCfLuUl5NA34kFMhWaP0fxnv4h0I85GPeu086prUJ5kTJ8zXh4GQ1MWgoV7cGRe7Cdt4WWwiCOpa4y6mkal8e+niliyuogLnoLVW0a2SAGZr/9U6T5JGQ1C1zxD8gOxitJX73GjcIJ45G/DG8/nqZmtn3lDtrt/RVv0sqqUnV4x0Z4srFr+FfuQ7AGLS1vJQHh4APtA4cc1gm8GnrSU27GHv9hFN8J0ls+1CTd7PhmIvuH09WAdEKy249okVtZIIzgoF7e/ktMb8DH1ONUU6VhJAbsYY4QyPzP7XXOZp5SKE0zpFlMSpxO+btgf8vQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jmHjtvMvpaYoig6EI5pxyrIibKhPXvWnrGnszGCMsNw=;
- b=f/ambF1lAL2mQMp6mRIdn9C6xf35Foc9kpaMTCqwuwqnwwvxHEFRH6RpP1PG4aX84U+GXnzIpEWeNGKdpbbF4sZkc0McZ1d+ib7V1TsP26FRh5Qx6v8c4sFJZK9FbozlMBl5sMSIFm3DRZ58s99f6DgkqpgkYne/rBaHrK5BciS9tGFTzWtbTyB4b1/Ln5EwcOAZNPDzPl46dTd2dCU8VN/3YRLFKM1hkf0rbo+yQuEW6BtMaXqTzMikzvURKNhQjQJB0SPyT5tY9/TCqzzf2O5J66oRMD6OjD7WnMIwAEap2vWTQw2F/k/iXdoUwpg9cUqqjOJaaJ6GeUsfJXcyNw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
- by DS0PR12MB7728.namprd12.prod.outlook.com (2603:10b6:8:13a::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 15:37:35 +0000
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 15:37:35 +0000
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: sashiko-reviews@lists.linux.dev,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Kees Cook <kees@kernel.org>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
-	WeiXiong Liao <gmpy.liaowx@gmail.com>,
-	linux-mtd@lists.infradead.org
-Subject: Re: mtd: mtdpstore: dumps corrupted or lost when zones are reused
-Date: Wed, 16 Dec 2026 16:37:31 +0100
-Message-ID: <20261216153730.323489-2-aambrozewicz@nvidia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <87zeu58e3o.fsf@bootlin.com>
-References: <20261216131424.3587061-2-aambrozewicz@nvidia.com> <sashiko-outbox-273072@kernel.org> <20261216142836.712601-2-aambrozewicz@nvidia.com> <87zeu58e3o.fsf@bootlin.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TL0P290CA0013.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:5::20) To PH7PR12MB5974.namprd12.prod.outlook.com
- (2603:10b6:510:1d9::19)
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=XWQCHhr2
+ARC-Seal: i=1; a=rsa-sha256; t=1797437484; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=l3IELvQ72cE6HJt3/yauOpzfyMXiAPNp7yMxgbKspDeBo+Kw17pp42bSZtUToIPtjlWTvst0L8g/UlUhO2fLMG7v+ZUcd17PzDqKwkudX+ha2v2QllaxvR7Q9dBa9bT41Ryv4ShJjSqmePjbVCVpOkbvx/Ebwlvf98D7CDtKHJI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797437484; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=SE+Aj1il7EyG74k8dof0ss2s66mxc36PEkRGRVLuLmY=; 
+	b=KaPVwXljlcw3Odhqaw+JetsAJZr27D3TzFMfzW+YgqzVRwbq+RIJcUgYElEUt7/uA8ksvWEN3TCrjCjbWU6wCfMApNwiCh/OhCDxNQ5sEqlGQBO1vA6mBH5CI4zEdK/sk3qrmRUgEvu5+zpY/TwzwruZiaH3dCT9F4cWFU7Bnd0=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
+	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=XWQCHhr2vGuqKUzv1GN9mFKh/zYi1dhRce5GC5BUJMAEsY4jZdZ4IM91P9Cf1BmZtDx2YZXo2RUFgPmeCM+uGO3nue0vugW99Bat4amUrbjrRBO5l2dh7HhR9iQbSIM0YQhctQS+yF/HGrpfi9ua/F2TxdoSqlhxQk3rFuDpP6c=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=SE+Aj1il7EyG74k8dof0ss2s66mxc36PEkRGRVLuLmY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797437483267108.87033288643329;
+	Wed, 16 Dec 2026 08:11:23 -0800 (PST)
+From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: dri-devel@lists.freedesktop.org, intel-xe@lists.freedesktop.org
+Subject: Re: [PATCH v2 2/2] drm/xe/guc: Replace direct pause_submit access
+Date: Wed, 16 Dec 2026 17:11:20 +0100
+Message-ID: <bfFoXIo2RKKjgylFJvYUWA@collabora.com>
+In-Reply-To: <sashiko-outbox-273407@kernel.org>
+References:
+ <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
+ <20261216-drm-sched-fini-race-v2-2-ca8319d70f99@collabora.com>
+ <sashiko-outbox-273407@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -102,85 +67,136 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|DS0PR12MB7728:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6cc186b2-f2bc-4810-f10e-08df5b8a81f0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|18002099003|22082099003|10067099003|261026121527099003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	MvXNJU0RY0VUmcatSP7HEdpfxclg6ET7RjFKGhwYVhbh/H8yaSI5DJ/m2WzTEuVfPTSJwZUvg4Q3RkRtYwOwsI6RT8+N1l/J3+8+ETNjvSNsQJRnE8X7hgSKv5qHVIQj0kfyfCNw177dfXAZuh1ph9HxIlqMBtTDErluBRzlyt2r5qiN6RvWhlJWZoT3JHHWfdT+p4AqZiG9mJUKyyMNKvQsV6KRucT61bUTF1muaKjUXmFOAZ8Pjx6tKU7qp1SuIYZaFYFT+O3dN46q2m1S75yNysYrI05+kXxImctPImYdxn/dE4J2W0wDRoMfwI/ZHiNRpBWLZ1qaralyYQAtYpIjhqoGwbddcJqdWv0QWBTgtnqK3jjxPh2yfjiFVYAmmY3/K9t3Y+0FOtW5XRyIF3PXoI3rb1jqod3osfn9T1fzJk2faiMUNjOUQCg2X6K6ggJ7fy7KBlwdKOeGE4lKWBVV8oL4gvJPRn332XRAUXbeqm3i25F9TkX4F/NyxJPg75kIqnECJ1kPQCROu6ieUpLDSBK4NAanRXLUVlWBWXxSPovBqopfE44VI0dwYpUG+Gzio2ylkMFxLjWOjYBzM4PbNvg7BSroFvpePuksWyRPyySB9/0G5hluBeVRbctDiDaSQpOOpR/IzOcAmq9gweDYqSO2rsi3cQOB8gssKGo=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(18002099003)(22082099003)(10067099003)(261026121527099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RG9UM3k3ZTNpWElnOUZqeGJYc3ZBM2xvdFpUY1hHL0cwM3JPcE1RREY2M0Fl?=
- =?utf-8?B?ZmtUMER0cEhBRTdaU3Rva1F6Um1OL1VCODZSUzJqT3NoVkc4aGNGeEFPeS9x?=
- =?utf-8?B?SjN4b1pnc1VnallIaUtGMlhTdC9iNTZZVmpSYTlTMVpPZCt5aVlyMUt0dmxZ?=
- =?utf-8?B?YTQ3aS9SWUdVL0trWHE2VDQrOWZIQm0rYnJIaUFibEZwYzJFbHNVV1FwMThG?=
- =?utf-8?B?Zno2VmR1SVFNMWV4bWxDdkliY2J3Ty95ZlRZUWw0RG9JZWhUR2hWNXJnY2V3?=
- =?utf-8?B?NnRJWlZzd1prZ1lRUFQvNytSbGtaeFlFK2FjbWF5U2c0R3VTbEZyaHV3MXEz?=
- =?utf-8?B?Mk1xbzQzdnpURUxzb3hsUndMSlFsZ1MrWlNKdTlKTDcydytrUU9wZ2FkTTdt?=
- =?utf-8?B?dGJXczZDVmFhZmt1aWhMN1RCb0ZEei9mSzhnRmZLWTYyY2ROQVBBazhUNU53?=
- =?utf-8?B?SHhWN3BHd1JiN3pBemFPUllObzY2NTNXQmF5Sk9yblJrVFlTQjlIanhlL0FS?=
- =?utf-8?B?OGJKQk9NODdvT1dUbGdTTEl0cFMwWU8xK2dnOGtBZkhvU3BkZ0FWRFF6NW1s?=
- =?utf-8?B?eXMwY1E4U1pYWVQyVXpBVDlZdVZoNkU1MXRjcm1kYmYwRE9hTU1SQURSRzVF?=
- =?utf-8?B?RnM0bGZNRW96a3ZDVDJ2MU02Z2xsRUdxajZEVWY2Rk9yQnB6Y0djUDVjMWlj?=
- =?utf-8?B?YkV0dUZYa0dVeUZab055bkZRc1lPQkZHMmNtazgvTnRvdG9vUTJER1BvQnlM?=
- =?utf-8?B?bDRSSmRVaWhGVG9YTFVQSzl3b2J1OXpKUnZnSmZCNGFjQlRZU1BRTWdacENh?=
- =?utf-8?B?OEZRMVY5elEzM3NnMDBJd2VWSnBmb1NMS1dZeVlFb3ROY0ZKM2dsNmhmRk1R?=
- =?utf-8?B?dnY4bHI3aTNZQy9iUG5wWlJOZEErNTY1akxHTkc2YXdkTVE1UTVRYmwzNElh?=
- =?utf-8?B?WDg3bnZCaExCWXptd2ZOVEppR3lvOU04YzhYV2lEWkNob3Q5c2xkaFNGbHli?=
- =?utf-8?B?a0VSWjZUbnNJOTQxOGMvbVNxOEMxTFlQaWowT2lVRDR1Mm5KODVvOTl2NjN3?=
- =?utf-8?B?UXVpdmhOUVRnSmw2enNmakwxaW4zbkdOek02Y05tY1VqVlNlbENsMkNnNlhu?=
- =?utf-8?B?YjZzd0FTZHEwNTNra0N1d2I2U1ViRE9LOHNpMzMvdjJUcDRxT0hGWndpd3F3?=
- =?utf-8?B?SGRtRFlVWFZaN24ycnBwa2tHbHptVnNVM0plMkp2WksxYW15WndzWUYzb0NP?=
- =?utf-8?B?NWFvbmlHOVBiSEE0Z1UwN3NMZm82a0ZPcjQxYVJDUHd1a251Rmd6WG0xS3dC?=
- =?utf-8?B?Z1lKbVJXcWdremQrakxRbDdaQk51MlY2YW9YN2poWEFGcit0ZFlYdU5Bemoy?=
- =?utf-8?B?ZWRPRUNyaHRsZTExZnRncXNXNFdOemZqZDJnYUFnT0FzeDdmM0ZTWTFYU2d0?=
- =?utf-8?B?TFJobHVraEhlMlljaGlwbGk4VHk3V2lRNmxaeStRb3VzTE1mTm0vcWlYQ01Q?=
- =?utf-8?B?OVJMa2lmNVVlbUNva0ZGWmJlTjlBYjkyZkNndkNaRFM0bkxlNGFqSlQyL05X?=
- =?utf-8?B?NW9pNXlKS252cWJBMEdYODVKNE5kTXY0RzRxUnl5M2p2MGhpRWRNSEpmcXJZ?=
- =?utf-8?B?bzlRckVaVDBWMm44MCtTbE9ySGk0ZGRGK093QTMxVk9YWGF5K0VkTUpldXhq?=
- =?utf-8?B?YnN2Sk93Rmx4L0lWaXpmb3pZM2p5dHBJVGErL2NmdkpPcTk3V3p0aFRnOXRs?=
- =?utf-8?B?R1ZyRXVwZEh1NmZWNlAwUnFjZzVENk1ZUWt4VDM2UzZDREY2ejlzbVlPSWRk?=
- =?utf-8?B?SndQM0FoSmxvVWtLYU9wMkZPeXA3UjAzcm5FNzgxRnBTOVRIVTBuczhjV3po?=
- =?utf-8?B?WGRuZEZYbko2NUlzMkdFTXJiQTRxeFBMRUVpR2NZQjMyTU5LMUNYQzBnb01i?=
- =?utf-8?B?UFlCdWx6d0JVcDdkaCt0R2NNZVRoNGtTd01La0MvK0hEdUxTS2RBTUdUUUJF?=
- =?utf-8?B?ZGtZRTVVT2Rzb0J4Z1gySm5oUkhrTk9COWMzd0p0dXRVd25QNVNoNmtTUkxC?=
- =?utf-8?B?TXBnY1J6a2ZzT2ZIMkRzRnhsNkVvTjIyNTZHUlVoL3lSVTNQUTNUWjJCVUJI?=
- =?utf-8?B?T0M2OWt1SUNhS0RnbEpWRmMwWXNhSmVwNHVncjdqUVZVRU5LQVRwcmloRW95?=
- =?utf-8?B?MVQ3ampKekhZbGF2NGdMdGQwM0FJMnB6T1RzS0Z6a2hHVWp4Ym05S1RyNmYw?=
- =?utf-8?B?SHJyaUpQazlvSjBzYzk3UWJVSHdMelhBYVM5MGl0enJXdTVxdEVTTGNCaGZP?=
- =?utf-8?B?Y0E3MW5VZVUxbVJIRTczNElJVkM2c2RpYVFmbUJjL2RZYWRUTXdvQT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6cc186b2-f2bc-4810-f10e-08df5b8a81f0
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 15:37:35.5510
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3/QZqaCfWdI5DgSiJNgGKJA8XaMnkJWu6RkKWkSzSveCge1rt/nX3YQsNz4aUoVngvhQylf+tNQF9JywsKurmA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7728
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-Hi Miquèl,
+On Wednesday, 16 December 2026 17:05:32 Central European Standard Time sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [High] drm/xe: direct sched.base.running dec breaks workqueue
+>   stop/start
+> - [High] drm/sched: unsynchronized wqueue_stop()/wqueue_start() race and
+>   UAF
+> - [Medium] drm/xe: patch order after pause_submit removal breaks XE
+>   build/bisect
+> - [Medium] drm/sched: drm_sched_is_stopped() returns false during
+>   teardown
+> --
+> 
+> commit 925c74acfbf835e0eb5efeff3323cb372c0f7ba2
+> Author: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+> 
+> drm/xe/guc: Replace direct pause_submit access
+> 
+> This commit replaces Xe's direct write to sched.base.pause_submit in
+> guc_exec_queue_init() with atomic_dec_if_positive(&q->guc->sched.base.running)
+> after the removal of pause_submit from struct drm_gpu_scheduler.
+> 
+> > diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
+> > index 0b231228bde8b..f968b3e8a056b 100644
+> > --- a/drivers/gpu/drm/xe/xe_guc_submit.c
+> > +++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+> > @@ -2183,7 +2183,7 @@ static int guc_exec_queue_init(struct xe_exec_queue *q)
+> >  		INIT_LIST_HEAD(&q->multi_queue.link);
+> >  		mutex_lock(&group->list_lock);
+> >  		if (group->stopped)
+> > -			WRITE_ONCE(q->guc->sched.base.pause_submit, true);
+> > +			atomic_dec_if_positive(&q->guc->sched.base.running);
+> >  		list_add_tail(&q->multi_queue.link, &group->list);
+> >  		mutex_unlock(&group->list_lock);
+> >  	}
+> 
+> [Severity: High]
+> Does directly decrementing sched.base.running here leave work_run_job and
+> work_free_job enabled while running is 0?
+> 
+> Commit "drm/sched: Prevent wqueue from restarting during teardown" removed
+> the drm_sched_is_stopped() checks from drm_sched_run_job_queue() and
+> drm_sched_run_free_queue(), so stopping submission now relies on
+> drm_sched_wqueue_stop() pairing the 1 -> 0 transition with
+> disable_work_sync() on both work items.
+> 
+> When a secondary queue is created while group->stopped is true (for example
+> during job timeout handling), leaving the work items enabled causes three
+> regressions.  Jobs submitted to the new queue still run and send GuC
+> commands while the group is supposed to be stopped.
+> 
+> Later, xe_guc_exec_queue_group_start() calls drm_sched_wqueue_start(), which
+> transitions running 0 -> 1 and calls enable_and_queue_work() on work items
+> with a disable count of 0, triggering the disable count underflow
+> WARN_ONCE() in work_offqd_enable().
+> 
+> In addition, a subsequent drm_sched_wqueue_stop() such as
+> guc_exec_queue_stop() during a reset observes running == 0 and returns early
+> without draining work_run_job or work_free_job, allowing lockless
+> pending_list traversal via xe_sched_first_pending_job() to race with
+> drm_sched_free_job_work() for a use-after-free.
+> 
+> Should Xe use a DRM scheduler helper that keeps sched->running and the work
+> item disable counts synchronized rather than mutating sched->running
+> directly?
+> 
+> [Severity: Medium]
+> Does updating Xe in a separate commit after commit "drm/sched: Prevent
+> wqueue from restarting during teardown" break CONFIG_DRM_XE builds and
+> bisectability?
+> 
+> That earlier commit removes pause_submit from struct drm_gpu_scheduler
+> without updating guc_exec_queue_init(), so CONFIG_DRM_XE fails to compile at
+> that commit and cannot be backported standalone via its stable tag.
+> 
+> Migrating Xe off direct pause_submit access before removing the field (or
+> combining both changes in one commit) would keep the tree buildable at every
+> step.
+> 
+> [Severity: High]
+> In commit "drm/sched: Prevent wqueue from restarting during teardown" earlier
+> in this series, can concurrent drm_sched_wqueue_stop() and
+> drm_sched_wqueue_start() calls race on sched->running and permanently wedge
+> the scheduler?
+> 
+> In Xe, guc_exec_queue_timedout_job() schedules xe_gt_reset_async() (which
+> runs xe_guc_submit_stop() -> drm_sched_wqueue_stop() on gt->reset.worker)
+> and immediately jumps to rearm calling xe_sched_submission_start() ->
+> drm_sched_wqueue_start() on gt->ordered_wq:
+> 
+> CPU0 (gt->reset.worker)           CPU1 (gt->ordered_wq)
+> drm_sched_wqueue_stop()
+>   cmpxchg(&sched->running, 1, 0)
+>                                   drm_sched_wqueue_start()
+>                                     cmpxchg(&sched->running, 0, 1)
+>                                     enable_and_queue_work(...)
+>                                       <-- WARN_ONCE: disable underflow
+>   disable_work_sync(...)          <-- disable == 1 while running == 1
+> 
+> Because there is no mutual exclusion around the state transition and
+> disable_work_sync() / enable_and_queue_work(), work_run_job and
+> work_free_job end up with a disable count of 1 while sched->running is 1, so
+> subsequent drm_sched_wqueue_start() calls return early and the scheduler
+> stays stalled.
+> 
+> Concurrent drm_sched_wqueue_stop() callers also race: if CPU0 transitions
+> running 1 -> 0 and blocks in disable_work_sync(), a second caller sees
+> cmpxchg return 0 and returns immediately while work_run_job or work_free_job
+> is still executing, allowing guc_exec_queue_stop() to walk pending_list
+> locklessly while drm_sched_free_job_work() frees jobs (use-after-free).
+> 
+> [Severity: Medium]
+> Also in commit "drm/sched: Prevent wqueue from restarting during teardown",
+> should drm_sched_is_stopped() check atomic_read(&sched->running) <= 0
+> instead of !atomic_read(&sched->running)?
+> 
+> During teardown, drm_sched_fini() sets sched->running to -1 and leaves it
+> negative, so !(-1) evaluates to false.  Callers such as
+> xe_sched_process_msg_queue() then treat the tearing-down scheduler as active
+> and can still queue work_process_msg, while drm_sched_job_is_signaled() can
+> trigger a spurious WARN_ON(!drm_sched_is_stopped(job->sched)).
+> 
+> 
 
-On Wed, Dec 16, 2026 at 04:00:43PM +0100, Miquel Raynal wrote:
-> Thanks for the bug report, maybe someone will pick this up, but since
-> this has already been through a number of cycles on your side, why not
-> submitting a proper series? I don't mind if not all issues are resolved,
-> but the ones that you can fix are welcome.
+Note: if any of these are actual problems, then Xe is currently already
+broken because pause_submit wasn't SMP safe. Not sure why Xe needs to
+touch it at all here.
 
-Thank you, that is kind of you, and a partial series makes it much
-easier for me. I plan to turn the fixes I can test into a proper
-series, and the cover letter will list the issues it leaves open.
 
-Please expect a few weeks of silence first, though. The holiday break
-is close and other priorities come first until then, so I expect to
-get back to this in January.
 
-Thanks,
-Adrian
