@@ -1,112 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403282;
-	b=HnSmbw4tGOICNoCkPnG21kIbe/yp+NmAJDPrhZ+xFtKMT+lPKnztwwwI0U8vwcrK7VgT
-	 DIQ2/B0jeaWPv+FWkHoIuz0JszSlWKO+Ruhz2GfDFQvoZN84znTdDQp+h1XPxgghEoCgx
-	 FWGi/OBL1TluJzczhAzOiFeFfO+mPPNwNyZZgQJFOaMXVxCPuSC2PklQzKHCexMQnoYpI
-	 sX/MbELX8k0s4ru5uWz0d7Oeohu7bRbtdqueeMiSZcCEyFgQD9/qniazH4jDxyuGUp2z8
-	 fplCornM7wHQsvOqdckKm8rxq1+rndS3Wel4n3mGWULaxd5JIeYSth0ltwy/VBkXSMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403282;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.61
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797403307;
+	b=eD/6SkrnYbExlleHLKZBwCqBusxIhsQ6rIg6k/X+s1hvusOE5erHLcznmsjtDi1SlNz9
+	 hJwJ4eTdseaAPtxQ+ZaCafy6fSAu/RjO4NPIVoMwJJodAzu5z0C4v9gEpHBIz0hkf2RFa
+	 WoNOY1LcnraOc2nqhaqibfz8T8BF+LBV4ZQB7ZGwkQvRtSGRAPgcSLgxCP+4farFJZqGh
+	 2og87jILF0a4CuNxkqWYipIFpi8AK0oR92SumzeUOcug0QC48Sni9kEn7nHtOBMa1MKid
+	 KZ62GvZLvRj/0jFxyfADsyz0n9ZlywcZL2Vjfva1+nmwCNerFTJ9jhIypaNQFMqG71g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403307;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=5VNDyWHyDcH6qHoPzqW+QuAZKQinGz0sif9KLjotkb0=;
-	b=PiF8J9yqjs3DaBIzKhxKYomsD0IsDjjZ3v6oE2wVBjam/2ulw1B39ZuNKKlNCrhSrqK7
-	 uvRbb440nBXsY9Fhd3GDX4OGg2y/RUo4S7Now8AY8VWfcyG0MngMSJg32VmtA29uMyjcV
-	 IbF21eviZCtDfYR9DqFzFGlxcLs8bnmJYIZGNGAaMel7zLz1+ScfnOeUkfQHQqlhoMJgR
-	 go6gcD/lMVBELLT6mwxLY/AFiVfWCIGp9vOysBachdRnm79wR4oMY5xGCqiOC0I76hKHH
-	 3PfMGZ54LzsP+mDg5V7OOiEoqsyxVsFcutLMt5ZxIq+vOSYhgZsc52c1zAWJtiWDWBg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PTTbh7sd;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=APuwjIII;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=3kAPqEHQoNlofqFA45bK9LBhHdhRouKtsdqzpOFBSys=;
+	b=C1H2VpTrwE69uzM6uYUbUbpAaHWbOY8RAUME83Zw/6uKgnXuk+vxSf6G83rFJ/+L0zDs
+	 okX5i/PPsFs4eEKx/AIr5fKQFlNM5j8JQfrmZ2KklE7HKpKmdiB9SDgJj9rpotFZJO5OZ
+	 PRFsFOMJfgvh9o2AFDtp3FunfI+6KTuUVmjowej6xw/EH7h5yyFSXhVhMvD/DWavEU7mo
+	 YlNjKK2VMEzaxYRHBQcRLGfQY44deXlPUaWCAWHmcsq6Q/TQMxCpxzuGmn+mCvaAFeLQi
+	 JJaEsTe4srsZNL/J53cR//URLcTh3U18m1nsuO2W678opdtKd0sUbhKsVyW3GvN+nzg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=IHFnXfFH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.61
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013061.outbound.protection.outlook.com [40.107.201.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D3D1606A324
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 06:41:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D3D1606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B891606A6A1
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 06:41:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B891606A6A1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PTTbh7sd;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=APuwjIII
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1b336977981
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 06:41:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	5VNDyWHyDcH6qHoPzqW+QuAZKQinGz0sif9KLjotkb0=; b=PTTbh7sdBgu3AD3Q
-	9MDhD++NllEQnxt7D5C+3Ym6EkdaTGZ3YdtBIVE64AWZPY+4RC3gCCJQTtiUxSUn
-	M2vfJRXGS4glwEynzuYX18zY68kmL/7uRE/JSbsIi/QQj4aisUQA+308pH5mZq+2
-	va6LROoAbZeCI81QnBlNdr8M2COjy6ngkWU36VeY72zkmMgsQ9/j+PUZ6waNY6jW
-	g/U7u+L7g1bPkhS204N1J3+/tU4zv5K+uSW5gvKn+TdYpyikmWtK8bWwiD5jnKjL
-	0BlfqK31b/uUEUiHbVvVP3I2TYm/UCZBL/t2zHHN5PXdRes6Lct26/535TVxxUvk
-	Y4BRxA==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbn5266n-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 06:41:20 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e410e4b8adso1229853b3a.3
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 22:41:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797403280; x=1798008080; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5VNDyWHyDcH6qHoPzqW+QuAZKQinGz0sif9KLjotkb0=;
-        b=APuwjIIIn7437sBf275d7LDZ7fJkp6F7J2HsLuq+7u1QNIql29o6oMKDCsT9kv7KtZ
-         ADSFSz6nzvvlZZPWadL8rzeuLuumPIraPzfOMKjSlvE7MbcP7zvYjuqFXujoLbrEv2CM
-         w2risDrsFkKFsId+NDtxn7JyhQmzGGag80XuKMSb1vrEXjf0rB3fSeJ+F/oqXSvgpCLy
-         79RMEHC1fZCJiFcOO4pEPU7KGtYTSF0VrRFZWMbx7Jo/it69kT9xeATO2+d92RJztAsv
-         TdkB+wQ5rFpvEgDflAYpAg1qVTWHRFi/fZJtUXVdHKzqTil5T90+yyqFCCKCMwPTcnwP
-         QF5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797403280; x=1798008080;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5VNDyWHyDcH6qHoPzqW+QuAZKQinGz0sif9KLjotkb0=;
-        b=wZuMNVgPXItXwGv76E2RIPKC4sqiMtOzn6Nffk0dDSE3eWsUGd9ek0kThD2pkZbMnj
-         HU/+mgty2uTdAMICZO1JhdYUenYx7PUCf95SDSGlI2YIcX2HTbqdP+ULG+R9YOP/ynJp
-         fteqqYL/a1d9rgOb+YBSi5Fw1MTk++5C9jbBSJ+9qMfM5v2QPlEExe2vmeGNvlEakyPc
-         YkenWs9emuUqgS9ZWEtsf7B80o796U4ibx9nhgbdYjXDQc1kjoQSwxf6ld6gsGgDOBBV
-         ZCuEplX4iV5afIkb/e+EEtzmDp1YU/zvEmwXLBvuPExG7FauExjxCXBMnjspzJf7KWB1
-         zHig==
-X-Gm-Message-State: AB4q+uHpPhN12kyv8v5jzIG/MSC4UIFGHJwNAnMxaLOOQW8OA3z+Aj5F
-	9WWQl3TJd6DhR+TD5eJ0cF/jf36j5WvacV5IQObeS3gZiTtNBxUvqWLcPtEFh8qqEtAMxI/2/j2
-	NdtzPrUjNxgj5kBNRapD6g5VxNXRK2W9uWUe55w3ob3xzUJ+kxbUZSmuEoBKuzEc8j6/hctqaTO
-	25YIzDOg==
-X-Gm-Gg: AZFdTZf8jecnrxcD0veIRqXwW6swEE0G0DLOM2XYkIS809YS6J+/2eMUkreF/GrBw85
-	iOPB6pRfCxtY98vsTD+CjvDO05YPmPxodM1P5F9unFDyeTQ2UTXe1Oa631Ro+0ZO4K2hQuvpSVv
-	C+xxyys4Xm5yamBhzFXryf3qKfSNnvMwapwq8+H7DhKCeU6n66Ph4a2usM1FR3z8ju39rOe9HgD
-	1TSUVZBVCJe+fRxEIxZFPkEHYKu8nZVu1UUcUwizsKnwoe/rjNU5VtzIQeHVDzIB1eslv1VSGCg
-	jQEwgZ7UXB4hguR1aKheu8U3g1F/R80XP8hU9P/j1Cy/SdUGMczDdJHppJX51QlzN4p7Lb+A5fB
-	TaySsGoQfQC/BYKroBViug1bt1xuuYkrxUaMiTvWBIKaz6lA/Z4lVwdwyzJXUZLXo91rfdj+yiB
-	WjQPfwyYEoQxQyayQ+LzMzmNSISGHDKYxzbfQtJri0gfij2us+v9LeeFdifuKPKZ3cb/dJdPnNU
-	LKZAFHOXD926l8=
-X-Received: by 2002:a05:6a00:2e2a:b0:8b5:9654:d340 with SMTP id d2e1a72fcca58-8f08c734d8amr1256748b3a.33.1797403279875;
-        Tue, 15 Dec 2026 22:41:19 -0800 (PST)
-X-Received: by 2002:a05:6a00:2e2a:b0:8b5:9654:d340 with SMTP id d2e1a72fcca58-8f08c734d8amr1256728b3a.33.1797403279317;
-        Tue, 15 Dec 2026 22:41:19 -0800 (PST)
-Received: from [10.149.108.218] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79be2ff0sm4093438b3a.30.2026.12.15.22.41.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 22:41:19 -0800 (PST)
-Message-ID: <53e4c7e1-1633-441f-8140-6bc8fd5c261f@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 12:11:15 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=IHFnXfFH
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LNMIKg60uz7ZdffNmCSzQP1dyPRZoFUxyXyU6JbizcIBSQnC6WRDASi4isbCu1jh6xZC5w0tW4ZgdQhYZvyNAJuOX/uNfpOf8derRfcAOoRPCwCV3wET0x5U8Emih+uoDvLC20IzsrRuLkDPt1+1rDmvxc9f5aduY3TPE4d7r7oWH3U5NRK1H3qJk3hO5WTxe08ZtbYw1xDxSKje5VvWVkcPWbSoirGxE+6+g0BmYObw2rNENKsySPAj3a+k2S4W76vYIY25H0J97h46eN3AlYVRNVMW/KOvqQb1eBWP2t2jPTWXfWoix3awLOkMvvEsOnftdOC34XwOWX5ZU5GM1A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3kAPqEHQoNlofqFA45bK9LBhHdhRouKtsdqzpOFBSys=;
+ b=XUM+VH9JQEVZAdt8d35ZsKVFqLUYgpbYaw2zFfHwyEWWJmhUzcKLIjnmRTPNUNlqWvkaqEJJFWf1uRWVcZCanxYgMLOrFiCD5CbVEhZlubm9B9w4aJlmFwGhAd5Ur0HocGhZAiGqLyI/yA0qgRfNEQ6kKRbzd/RxB/cYT3TapVDLCdcGYcrzjJTCqOcyIIiyujwuv55zCOvFeIlwyYEF/Ckji81tCLf8uuT1zevqSoVvq8p3v2dQt4EwG6DaRLL82zkQIJNrmDG9BrF2oTsy04VMW1cIwmX5/0C5L23mT4G9C1TBFHRfGA7vl1cPyu1X21GEk4iGqKGwAJYqJcuiKw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3kAPqEHQoNlofqFA45bK9LBhHdhRouKtsdqzpOFBSys=;
+ b=IHFnXfFHVcuLraisOrDzN/xOmgy7fRvh71ixIgJ5Wl4IGclDSPZ8NzD5GddRWcYOao5aJl3yDn6+iCzdJa6iuXwhxoJhVbI14PWC/Cd6JZd7wSd2QAYb08kf4NZYrusrQpybtsyVRLahovba63T+tV+2TkLukHKYOWWR+KiU7pw=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
+ by SA5PPFB1A5CE29A.namprd12.prod.outlook.com (2603:10b6:80f:fc04::8dc) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
+ 2026 06:41:42 +0000
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 06:41:42 +0000
+Message-ID: <e1bc9711-1f6a-4d5c-8751-f37296830794@amd.com>
+Date: Wed, 16 Dec 2026 12:10:09 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 15/24] soundwire: amd: guard IRQ work with
+ interrupt_enabled and clear STATUS
+To: "Liao, Bard" <bard.liao@intel.com>,
+ "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
+Cc: "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+ "vkoul@kernel.org" <vkoul@kernel.org>,
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+ Mario Limonciello <mario.limonciello@amd.com>,
+ "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
+ Venkata prasad Potturu <venkataprasad.potturu@amd.com>,
+ Syed Saba Kareem <Syed.SabaKareem@amd.com>,
+ "Poojitha.N@amd.com" <Poojitha.N@amd.com>,
+ Bard Liao <yung-chuan.liao@linux.intel.com>,
+ "Harsora, Deep" <deep.harsora@dell.com>
+References: <20261124085033.682755-1-Vijendar.Mukunda@amd.com>
+ <20261124085033.682755-16-Vijendar.Mukunda@amd.com>
+ <sashiko-outbox-230818@kernel.org>
+ <76a41227-d450-49a0-919f-156da89c43d1@amd.com>
+ <SJ2PR11MB8424CB448DA14B8864EA4275FF5F2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+ <e839c85b-e8c4-4cd9-b247-8f99fbccac99@amd.com>
+ <SJ2PR11MB842439891E2AF0F8C7BBC724FF5E2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+Content-Language: en-US
+From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
+In-Reply-To: <SJ2PR11MB842439891E2AF0F8C7BBC724FF5E2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: PN3PR01CA0116.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:c01:96::6) To CY5PR12MB6252.namprd12.prod.outlook.com
+ (2603:10b6:930:20::17)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -116,146 +112,156 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: glymur: Add EUD node and route USB
- connector through it
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261215-glymur-eud-support-v1-0-e451f2cf9d09@oss.qualcomm.com>
- <20261215-glymur-eud-support-v1-2-e451f2cf9d09@oss.qualcomm.com>
- <sashiko-outbox-270665@kernel.org>
-Content-Language: en-US
-From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-In-Reply-To: <sashiko-outbox-270665@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: jgtdyuoexqARLGjwittTkjXotimsPQ_b
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyNiBTYWx0ZWRfX3pLlgRAgMdlk
- g5DXPybJLDB/ZkulXveOZo/Z/jWM93MRrPT402hbaUVKl3BhUjeXv2Zg6XafxX9d2CnDjyKpmj+
- b30zC0yzGNRZBccMWNvBdILiCMqCEWs=
-X-Authority-Analysis: v=2.4 cv=YJsKWhGx c=1 sm=1 tr=0 ts=6b223290 cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=E7hjoiygw2cdOyZIwpYA:9 a=QEXdDO2ut3YA:10
- a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyNiBTYWx0ZWRfX7R78a3B8780G
- 3eEno9EAxuqCUrO2qPw5yAJ3QxJqErLHLXGCShBx2Vkn7rYctJrIJnb5bCb63l4FaWX1kUyfQXq
- YxjxXGHzpK35Kln2Px+cBV/GyFD0/xdusMvPOon2PqNyaAyHS7ZTDZn3Gp8468AaV+aLkHsrPty
- JPguDB2TqqCLunYrsi0Qng8A+XwOP1tTGqRJg5vPvx8TWdVhFiExR+hxy2fNNxDGFldCNAgFBiA
- 6NBZvyrU2fkLHcuGkQzzRq+s1XeITMrieSm36N4Rk8GO3UzQgV+6ssVg5GwD/h17pOSCBomjHuJ
- 07lPQ4J5PFH4Fon8uLymfTCDCTO7lQoe/h7r6HBhw73vXSLvg0WkIhFuRPx1mdtb7ueaJK20Gim
- GAda1mgb59A0X/kSVqF0jq9H9tYsrkBwHcLi1szGXlWxgKdh3fqLo0reGh2y4Ccf/7eM7n/YqVY
- ejtui8B0E0mhExBMqcA==
-X-Proofpoint-ORIG-GUID: jgtdyuoexqARLGjwittTkjXotimsPQ_b
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 spamscore=0 suspectscore=0 malwarescore=0
- phishscore=0 bulkscore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160026
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|SA5PPFB1A5CE29A:EE_
+X-MS-Office365-Filtering-Correlation-Id: 08c773ba-8a4e-4e4d-5c20-08df5b3fa4e9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|10067099003|261021121427099003|261021123027099003|261102123227099003|261026140227099003|261026121527099003|261028144727099003|261009223027099003|261022105027099003|6133799003|5023799004|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	7v+LgXw+t/lZ/E75h4azJNJFW/bqfSSrOXnUbbCqpmBM+8inpUyrerrjlwVGsh8uMl27EkovUp22jMBOEws4gxCVr6TzadNwhfn08bvhtFFb5qhDuuKf6jO4R+SUzyZE3L33jpf8CH1Q1tTciPFKx+5C2kp6HgVbYjLXJLnPsW58amxM38qQ4fYkqfmKT3/lo/PvyyjzA0Ok6TCAxhChnGPmT6EBRMH4uMOFNXTDJy2Ba8ICjAeuwCEfDnt+6b7acQu7UsSlnkWPMU//7dEmc50WlQbHjhODRKktVv//z5v1NgUBUC9U1jdLOgKY757JIRbQmEB0dCNeWdZqK+4fb2f934IzDAlYUy3OdAOW5K2MAH6dkgbGFE7r2nbzH0WucNyR0Afk3Xg3SMJGNIlrKDyWEKetc7EJO2cTR6xM9Uny40evpdhZPZoj4lV+eSttgcVXUpuAMHMYZ4sHanBNyCEEcp0K0fzpC7FFJmsPbDliQrSG2TWpBzZNhJYUhMmnduQPGziAYslJxU2UhYpPlsfqKG3rj//pxpMREYMHNu7BC+r9sej4EMMnncnhAWB2zN2sy+RS/OGnY8ydjWEQM+iRUf3HsamsBW1fCDz0VgY7K5Al4XdQq9Wr0qALmbXM+p1sb9c4cOi7N7uv1RcvP7DGNYBci3yqN1zfgDjCUaQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261021121427099003)(261021123027099003)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(261009223027099003)(261022105027099003)(6133799003)(5023799004)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?REJDNjZhem5lU2tUQ0xvSFZPWnVPR0QwUDNDQ3R4TkdjZEM4aU1DYWtsODRY?=
+ =?utf-8?B?aCtIV2lEMHIwdGdrQ0JMRlh5N3lkN1UwU2hKVjhrTEN0aVlhNjlJUi9VaDNq?=
+ =?utf-8?B?T2pXRVEyM0h6cmJHUFBJMUdnME1EV1QyVTYvakc3S3U1YUp2VU1mbG10cXZu?=
+ =?utf-8?B?K2JHUTZWVHVVeklwcXVNVnpsUlM2QlZQamJaMlVOTkpSZUcvYnhGdDZpbytV?=
+ =?utf-8?B?d3YwUll0cWZqQ0FwRUd2VDhkMi9nRjkrSC9UcmFTU0dqWDNSWjhZSDBUVG9L?=
+ =?utf-8?B?aHFqQjZXcERWa25sTzdERU9NZnRjSHE5V3RVd1dCeHFaNjFXc1BPSzlPdG03?=
+ =?utf-8?B?cVpEUS9wbkFrUm03Mng3a0hFcyt1Tm81Q3lodlJsbDJLVWpienEvSndXZ0p0?=
+ =?utf-8?B?NWRRSkpjTDBpZnZtSmZLM2hiSVVLYzhVemdPbk96VnhrTGYvNXFtUlVUZjhG?=
+ =?utf-8?B?S3RKYnA0SGNsb2FIeC84NEJsYUN4V3JGRmZPaURSOG1XN28rN0cvNUovS1M0?=
+ =?utf-8?B?bXFnRUpBdDRxbXBMSER0elprandLZmptaUJLdjVab2RHT2cyKzZiUXFaOU02?=
+ =?utf-8?B?ZmN6cXRXYkpCaHpSdkJQY3RSek5KazZJdU1wSzFuSHRVZkV1S0ZSQTVkZENR?=
+ =?utf-8?B?N0VLcXZHcFFVeUJKOWo2SCtuSXdvVE9iY3hqMlh3NnNQeE9mUjlEbzkxRUdL?=
+ =?utf-8?B?c3BKdW9NVk1GNExRVnVwUXlwSUNMckRralQyQUhTcGFZTEMrVGJkekpoQkFY?=
+ =?utf-8?B?RzV1VkpRTjdoTnRrTi9DQk5CT3NVMUlDQTljLzNuYWtGU2VhdEp3eVJ0Q0Nj?=
+ =?utf-8?B?ZmYxOTd5a2RUUitUeC94WE4xcmpta1psdWgzcGVjRnpFdGxSaHRjYzRhT0dk?=
+ =?utf-8?B?cU5uWkdiZEJXd28zZnNtVGJick9rQ3V5bENUNytBY3dNRXV3WU5LelE1UW1Z?=
+ =?utf-8?B?eVN3T1lwZ3RaVlNzSTE4WERBQWFTWlpndWUwbkN2eENaMkJIL3NHOGFYSW5n?=
+ =?utf-8?B?RjVOSFNNRit0NkxIc0cwUkJRKytXaUNKSkF0Q2luSnl6alBGMndPcS9vWVd5?=
+ =?utf-8?B?YTRTSHdNWUR5WHNaMlFzVTdIQXdZOWoyNG1lQmNjSW1WaWR4TE1odk11MVNk?=
+ =?utf-8?B?dlp6eDFZVjFRbVZXMDE1RWZDcWJVSWxTZWpiMkhqaTV5UFdLbDdPNHJXeTdK?=
+ =?utf-8?B?R3ozejhsTlg4RTN1aExrNU4zMGMzOS9LVC9leWltc1Rhc2o2dFdkU3B4Wm5P?=
+ =?utf-8?B?RVBOQ1kzT29PVGFFdDBBRnMvaDBDYVVsSU5reXBMelluQjZ2YkVlSVIweUdF?=
+ =?utf-8?B?MHJNaUZyOGtrMWVYazVVTEpYOWI3eXBkdi9mVG9vZGU5THFZbitXMGlVRmJV?=
+ =?utf-8?B?QlkwRnZWaHkrUitCS1NadXprdVI2L3lYTzNaYVBrZVBYR08zZHQrd25reTBs?=
+ =?utf-8?B?VHhzNm9oWFduMjAzOEhSZUNJL3lNWHJzQkVRT3R1d0M5SFA3L3ZSNWxoYS9p?=
+ =?utf-8?B?RVZSQ25PSDFUSDQxS1drWndTZCs4eDNkQTNGd0hZU3pycDZpQTlNZC83VjB5?=
+ =?utf-8?B?aGg0SE50ZmxiTGtKMlZ1S2JSUWJZMENFZTBQZTBONWxVOEQ3OEViUThDTmdt?=
+ =?utf-8?B?MVpIVTRpWVRTOUxiQVZodHFDMzJEaVpuZXlsQ21FSzdTYUgydEdNZVlBUEZV?=
+ =?utf-8?B?c0tja1ROVjVaeWxNU0RtNW5VNXoyWjdHK1o2dk52ZENJNEI0MkdXKzRwQ1RR?=
+ =?utf-8?B?bXBNa09rcTBWWFVqZ01HUXYwUW9xRWNvblllR1ZlY2RYL2l3Y25RelJuQlJS?=
+ =?utf-8?B?SSt0OVZ5UnFFbGZDaFVIVHR4cUowR1dhSXh5eHB2ODRKbmRtcEN6S1d3Si9J?=
+ =?utf-8?B?ZEVWMTdwa1NUeVhiQlNpZlJrb1MxUWJmY0NDdWNLa01iZ0VNYnFQajdXWmxy?=
+ =?utf-8?B?SDdHSWlFbnNGYVA1bUg3VFY3QktEZ0tTaVZzOGdQTnRlM1N1ajVwWkFVZ054?=
+ =?utf-8?B?WTgyMHZTeEN5bmxNeWdDeEN5OWVIc3FRSHNCaW4wVWxMQU81M0lWamRLZ21x?=
+ =?utf-8?B?YlM5VVFTeHUyOUM4Q3EvaVhoNmJEVTJpZ25PY0RLcU0reE9vRWNQeW1nS0JH?=
+ =?utf-8?B?TzVRMnBiTHZJMUQ3R0hXU0VtZEdnbEdtSjluWHkxVUQ3SDdLK3VJUlJ3S2U5?=
+ =?utf-8?B?QXdVY2RBbGs1MDRCVWRsN3d5bXNuL1p4N0hQVnJ2dU9RUzh1SjAwWGxTODdV?=
+ =?utf-8?B?anJWKzdpUy9hQWIzY1g4Zmo4QkR1Wm93bmZpQmh0akJ3akRKVnB3YkZVWjls?=
+ =?utf-8?B?RVRkNkY1WEIyYitoOTlLTXM1bkc4Y2t2YUFmd2Vsd0YzekRlazl0Zz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 08c773ba-8a4e-4e4d-5c20-08df5b3fa4e9
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 06:41:42.2486
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: z69wxBAeVufmJhE7jkjWRCK/cdZSU634+fQbP1nxkfS7FeKewiP7P/0A/6PqNo+r5iMmBzkMJZsRIP7ljYpnaQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPFB1A5CE29A
 
-On 12/15/2026 6:57 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] arm64: dts: qcom: routing connector@0 via EUD breaks UCSI
->    without qcom_eud
-> - [Medium] arm64: dts: qcom: eud@fd0000 lacks status disabled, failing
->    probe on QCBs
-> --
-> 
-> commit 247ad1cb2eb3e5e80300950097ed3d9287a96839
-> Author: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-> 
-> arm64: dts: qcom: glymur: Add EUD node and route USB connector through it
-> 
-> This commit adds the Embedded USB Debugger (EUD) node to glymur.dtsi and
-> re-routes the primary USB-C connector high-speed endpoint through it on
-> Glymur and Mahua boards.
-> 
-> [ ... ]
-> 
->> diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
->> index 2e347c7e8f432..23a4372e56fd5 100644
->> --- a/arch/arm64/boot/dts/qcom/glymur.dtsi
->> +++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
->> @@ -2550,6 +2550,41 @@ mdss_dp3_phy: phy@faac00 {
->>   			status = "disabled";
->>   		};
->>   
->> +		eud: eud@fd0000 {
->> +			compatible = "qcom,glymur-eud", "qcom,eud";
->> +			reg = <0x0 0x00fd0000 0x0 0x2000>,
->> +			      <0x0 0x00fd2000 0x0 0x1000>;
->> +			interrupts-extended = <&pdc 15 IRQ_TYPE_LEVEL_HIGH>;
-> 
-> [Severity: Medium]
-> Should eud@fd0000 default to status = "disabled" in glymur.dtsi and be
-> enabled per board alongside usb_0?
-> 
-> Boards such as glymur-qcb and mahua-qcb inherit glymur.dtsi without
-> enabling usb_0 or connecting eud_con.  When eud_probe() runs there,
-> eud_init_path() calls of_graph_get_remote_node() on port@0, which returns
-> NULL because usb_0 is disabled, failing probe with -ENODEV.
-> 
-> [ ... ]
-> 
->> +			eud0: eud-path@0 {
->> +				reg = <0>;
->> +				usb-role-switch;
->> +
->> +				ports {
->> +					#address-cells = <1>;
->> +					#size-cells = <0>;
->> +
->> +					port@0 {
->> +						reg = <0>;
->> +
->> +						eud_usb: endpoint {
->> +							remote-endpoint = <&usb_0_dwc3_hs>;
->> +						};
->> +					};
->> +
->> +					port@1 {
->> +						reg = <1>;
->> +
->> +						eud_con: endpoint {
->> +						};
->> +					};
->> +				};
->> +			};
->> +		};
-> 
-> [Severity: High]
-> Does routing connector@0 through eud_con break all USB Type-C ports on
-> systems where CONFIG_USB_QCOM_EUD is disabled or not loaded in time?
-> 
-> All modified board DTS files move pmic_glink_hs_in from usb_0_dwc3_hs to
-> eud_con, and eud-path@0 declares usb-role-switch.  During UCSI bringup,
-> ucsi_register_port() calls fwnode_usb_role_switch_get(), which matches
-> usb-role-switch on eud0 and returns -EPROBE_DEFER until qcom_eud binds.
-> 
-> If qcom_eud is disabled, or built as a module (as in arm64 defconfig) and
-> not loaded within 10 seconds, ucsi_init_work() stops retrying and aborts
-> UCSI initialization for the entire board, leaving connector@1 and
-> connector@2 uninitialized as well.
-> 
-> CONFIG_USB_QCOM_EUD is an optional debugger driver not selected or implied
-> by UCSI_PMIC_GLINK or USB_DWC3_QCOM.  This adds an undisclosed runtime
-> dependency and breaks DTB backwards compatibility with kernels lacking
-> per-path role switch support in qcom_eud.
-> 
 
-Thanks. The dependency on qcom_eud is intentional and the same as for
-Kodiak: the connector gets its role switch from the EUD path, and
-CONFIG_USB_QCOM_EUD is built as a module in the arm64 defconfig, so it
-is loaded by udev well within the UCSI retry window. I have added a note
-about it to the commit message.
 
-The EUD node is now disabled by default and only enabled on boards that
-route their connector through it, so the QCBs are not affected.
+On 12/16/26 06:36, Liao, Bard wrote:
+> [Some people who received this message don't often get email from bard.liao@intel.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+>> -----Original Message-----
+>> From: Mukunda,Vijendar <vijendar.mukunda@amd.com>
+>> Sent: Tuesday, December 15, 2026 11:30 PM
+>> To: Liao, Bard <bard.liao@intel.com>; sashiko-reviews@lists.linux.dev
+>> Cc: linux-sound@vger.kernel.org; vkoul@kernel.org; Pierre-Louis Bossart <pierre-
+>> louis.bossart@linux.dev>; Mario Limonciello <mario.limonciello@amd.com>;
+>> Dommati, Sunil-kumar <Sunil-kumar.Dommati@amd.com>; Venkata prasad
+>> Potturu <venkataprasad.potturu@amd.com>; Syed Saba Kareem
+>> <Syed.SabaKareem@amd.com>; Poojitha.N@amd.com; Bard Liao <yung-
+>> chuan.liao@linux.intel.com>; Harsora, Deep <deep.harsora@dell.com>
+>> Subject: Re: [PATCH v9 15/24] soundwire: amd: guard IRQ work with
+>> interrupt_enabled and clear STATUS
+>>
+>>
+>>>>    /* ACP6.3 wake reopen: */
+>>>>    writel(0x00, STATUS_8TO11);
+>>>>    writel(0x00, STATUS_0TO7);
+>>>>    WRITE_ONCE(interrupt_enabled, true);
+>>>>    ACP_EXTERNAL_INTR_CNTL |= mask;
+>>>>
+>>>> cancel_work_sync(&amd_sdw_work) at line 1466 waits for any running
+>>>> amd_sdw_update_slave_status_work() to complete and cancels any pending
+>>>> instance. After it returns, no kworker can overwrite the MASK registers.
+>>> That is true, but the problem is what the work does *before*
+>>> cancel_work_sync() returns. If amd_sdw_update_slave_status_work() is
+>>> already running on the status[0] == SDW_SLAVE_ATTACHED path when
+>>> amd_disable_sdw_interrupts() writes 0 to the MASK registers, it can
+>>> still write AMD_SDW_IRQ_MASK_0TO7/_8TO11 back afterwards (in the retry
+>>> loop at the end of the work), and cancel_work_sync() only waits for
+>>> that to finish. The comment this patch adds to
+>>> amd_disable_sdw_interrupts() describes exactly this case.
+>>>
+>>> After that, nothing in the POWER_OFF_MODE path rewrites the MASK
+>>> registers. amd_sdw_wake_enable(true) is a read-modify-write that only
+>>> sets BIT(16), so the state-change masks written by the work are kept.
+>>> On ACP6.3 with wake_en_mask set, the gate in ACP_EXTERNAL_INTR_CNTL is
+>>> then reopened and interrupt_enabled is set back to true, so non-wake
+>>> state-change and PREQ interrupts are unmasked while the manager is
+>>> disabled.
+>>>
+>>> So it doesn't look like a false positive. Either checking
+>>> interrupt_enabled in amd_sdw_update_slave_status_work() before
+>>> unmasking, or explicitly writing MASK_0TO7 = 0 and MASK_8TO11 =
+>>> AMD_SDW_WAKE_INTR_MASK before reopening the gate in the ACP6.3 block,
+>>> would close it.
+>> Thank you for the detailed analysis.  You are correct that
+>> cancel_work_sync() cannot prevent an already-running
+>> amd_sdw_update_slave_status_work() from writing
+>> AMD_SDW_IRQ_MASK_0TO7
+>> and AMD_SDW_IRQ_MASK_8TO11 after amd_disable_sdw_interrupts() clears
+>> them, and that acp_sdw_wake_enable() preserves those bits via RMW.
+>>
+>> However, ACP_SW_STATE_CHANGE_STATUS_0TO7 and _8TO11 are STATUS
+>> registers, not MASK registers.  An interrupt reaches the CPU only when
+>> a STATUS bit is set, the corresponding MASK bit is set, and
+>> ACP_EXTERNAL_INTR_CNTL is open — all three conditions must hold.
+>>
+>> The ACP6.3 wake-reopen block at lines 960-961 explicitly clears
+>> ACP_SW_STATE_CHANGE_STATUS_8TO11 and _0TO7 to zero immediately before
+>> reopening the gate.  Additionally, amd_sdw_clock_stop() at line 949
+>> stops the SoundWire clock before the reopen block executes, so no new
+>> state-change or PREQ events can set STATUS bits after the clear.
+>>
+>> With STATUS = 0 at gate-open time and no new events possible, condition
+>> 1 is never met and no interrupt fires, regardless of the MASK register
+>> values.  Maintaining the false-positive assessment; no code change
+>> required.
+> Thanks for the explanation. Agreed, there is no functional issue if no
+> STATUS bit other than the wake bit can be set once the manager is
+> disabled.
+>
+> If I understand it correctly, in the ACP6.3 POWER_OFF_MODE path the
+> gate is reopened, and what actually keeps it safe is that STATUS is
+> cleared and the manager is disabled before that. However, the comment
+> this patch adds to amd_disable_sdw_interrupts() says the rewritten
+> masks are harmless because "the gate remains closed". Would it be
+> better to update the comment to describe the actual reason?
+You are correct. On the ACP6.3 POWER_OFF_MODE path the gate is
+reopened, so "the gate remains closed" is inaccurate. The actual
+safety comes from STATUS_8TO11 and STATUS_0TO7 being cleared and the
+SoundWire clock being stopped before the gate reopens, ensuring
+STATUS = 0 at gate-open time. Will update the comment in v10 to
+describe this accurately.
 
-Thanks,
-Gopikrishna
