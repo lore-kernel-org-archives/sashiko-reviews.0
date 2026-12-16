@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424272;
-	b=DCp01q/VXAvNHMsBDk3JSckX1izOkRFYp7gHQbP+FXs4u8KXBEba3gWfwZ1D9IpBIySV
-	 ts2Xf6sIt0IJ1BeLcgZCEGmqPO2xrRyEcAxcdmIFEtzO+befe0AqlfAIB18Tzok4IT4SA
-	 qulxXn0dJ2sQOpZNj+qGGGz9AGLPpPuJjSEEWrbk6BwLyPc22U2l3b6gcLnXaWtDZCALt
-	 EKzIY7k81c9uymtI3wmvZ2GsGSw/efjluqUtSws8gvYXUgvUVurkFv+tXeG7KXcmXRyMn
-	 3o+VMAKaFyUumMHAzrCSNL4ptY2vbqCTV4LyJaOtNEOr6LGekk+lkJAWrmd0BFdEgMg==
+	t=1797424280;
+	b=z8pQioDgGNqnrXs/IyQQ8u5bZ3iYW08WsV13sHvcCZr0rrU3ABUFlrBO7DHR45Vqto59
+	 GJz+aQSnX0GvwDvNlM1ZjkUbG5l9tKMlYJdh088iacS64Vwx5AYufRq2KyfdGNw3emyXQ
+	 +Hy/N7Pn5/pKU+p9EEHH0IveO5wzJ2FhSMrMQszmYmOygYU3aRMNJv37St/5g17IOgWMq
+	 X02EewO6SLaYLvIEqRr/tUJkZIUlsQmu7LcvhEtvoDATRt1X+I5vocTEqgsgE1Y5ETQZ+
+	 mtSjKEwtyxJYgHdlIJ6EME+6C+FE0FbYz6CeUF4JUMShRhtuL+nDDqrqo+GzE3vebow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424280;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=AbtCb7RvGNRnpZhf5R6gBplxgmz9Ygsc7uXhQb6tAZA=;
-	b=2G5xYXXcH0q/fepC+xQ9GO/JmbO0dtWt8NS5E3pwoyMRn6wvgOPN0HI4W8D//v0VfKH3
-	 E1/xG2wtP6/kmYMthcqkwOHW2CK6MfOZBBrz85I/PRkRUbi7e7IGX2EBAljJQBf8Ou0Yv
-	 FFHoi+K59V4ul2lrVCPHvr31A3dJ1jWC5ecb9GrbKgijOmibH0bOBXFpFbesoiajAtHeX
-	 HqUGFebPM5YcoCVymCJ0Ymf+y1ZpZS98cH2APIAcOWhfoFdqGh6Q1spd1nGJm+GdfTvWx
-	 FmVy/+OJ2GavW0Z9i8/y8uHIVv75TfadIGAxpg7gffSH38rgeyFUYZfkZ74dU9TqllA==
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HpOxRxCv+0e9RQ4ILmNREt3lv1xBmn+ZKxBlxcOGAmU=;
+	b=bsoJOpZyqwv333gOqeNcpCxgCmIn4U/cjTaY+9HKJKPAwMIJY+2WgXyFwvgoaW8BW60z
+	 CJN5/Daun1/AbvPjU5wjGVORs2vxSkU9NaL7UGWjaKuE1R2ZEE6cEsH5IyOpdoji9QpjP
+	 1n5zbukmk2iJiqRVKVdrTNZ3nex4oNKfEjSp1zGWRUKvvOwoeb0dSGpubJbs0+te6QEsF
+	 +gQc1LT5c/9/SNVBLWz0mMV6PclF6YX3UMNEYNaPtzsc8poVTs/tn9AgWuYXgM1XAtP87
+	 DtQN4h1eqsIpfaKVDR/U/yYv7ehUDS4iHU56FuX2I4oy20gSKmyZabo9VcAR3x0XV2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AvO4mVVI;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NE3ir43s;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA61E606A322
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 12:31:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA61E606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD143606A322
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 12:31:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD143606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AvO4mVVI
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so16208845e9.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 04:31:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NE3ir43s
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5588e01920so395806466b.0
+        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 04:31:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797424270; x=1798029070; darn=lists.linux.dev;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AbtCb7RvGNRnpZhf5R6gBplxgmz9Ygsc7uXhQb6tAZA=;
-        b=AvO4mVVIraO7RQCb2Tj8i0db7fzyheCmNPrfnTI3crC9zVBPGatl65yoH0brMJba9I
-         Xuuim+f7Y9UwYvQTjAlB5vOFSjjqsCaGbzgPHFOXXKzybtW9RQRi5hyTXefi5Qb8ZWKn
-         Urko07ufh0kokCJsFAMaX6w1gzgTXJMMBTO6cMtHwQhsvN7Uh65Oi4ft6pqxKP6UNIdM
-         G5qyPaxZ0k/h5T4YAiVqifGJScciYQJzLtN6gQWnqGrgh5aXOuzKmOG7huqxjXTNAE9W
-         KZyBqsOLfG64H5DAjmSm+F3YGZgyebMtY98aF/dIoMd6YZgAiNPBJl2YJ/bC0icMJ0bU
-         Oung==
+        d=gmail.com; s=20260707; t=1797424278; x=1798029078; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HpOxRxCv+0e9RQ4ILmNREt3lv1xBmn+ZKxBlxcOGAmU=;
+        b=NE3ir43svD41r3oeCY6MbjJGDQxBmAbgLh4Njcbk9Xrphv1Z3+ow2xsKtFQFvRcpxp
+         dH4X5Hm1eMpGZa2R+Iw7JzSBleb6CTYCbR5DMaYNVkywlKXkQs7U2AY14orhA0OZXYA2
+         4xfMZoIjspPxnmbvvVrRqlWAF3vPKwQZYDUVRfnKGBz1uQ10NC1r9iJvos7sXHlPmhk6
+         +SO1VyWcm5nbxf5wmMTVlkPzEm4q6S8AQt2R7ou90CLpRrv+S/Yx8gDN47VyyIoIIQJz
+         U0wcbMHI4upnms6b1/zYiJqy5+Ci8T7g8lF2ZSGfzIoWf2x32vlD1j9BiQBnTDo1tseH
+         3q+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797424270; x=1798029070;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=AbtCb7RvGNRnpZhf5R6gBplxgmz9Ygsc7uXhQb6tAZA=;
-        b=LutDFao8xe4/8/Q78nDRZ/A6b9t69kKICizd3NHnd0xAVIwxGaSHOZOKSlaq4bF/YZ
-         Fvcrd3DVQM7Cw3ZAecMboajjvlX5WAY6njjQxw9CoVdZ/viFNj8sebdkBHPmUztG8OG2
-         jRlVD4Jdk2yQIhZcRg/xNUEEm+T2nFESVyWe/t0pcwvW1aDqY3OOtOaxyFkDvvr7gDBf
-         LHx3J8MJiC3ewalEZMtQDJUcWfWAkNjMWwAiEdZoE4aLbLS79gJaviIhUO0wfhHPf9k7
-         I7bCT6atU9defG4hFaXg23NiIRCzbqPs4JDKg1olPNfnSpoSm7rJ2kH1bvIfRSeJWb/2
-         r9mA==
-X-Gm-Message-State: AB4q+uGsDvT7XTWdaPPasnDZdHvhBmO+/mE9w5aWv6ZrzFaBzR/Nmjxh
-	A8LFDkMURByHTualEjc8Sgm7FUSUWZYCFHi6J6Ti4cYzjmYhukVmwJhxKRzf3VPy
-X-Gm-Gg: AZFdTZdqBQ7Yp9ZVbrzqHE7IJeox6LDZ4E9flt62JUCAeJ1Pb+91UlRYl1OGZIicuZc
-	torm07ydbRtKAT0VPQzJXF94cnB62OrNpjRiw7X5egu/tOXS5SBtzwfySq2CRrDq6GLlfwYpkRv
-	UhDVr5ezEFB8hbPAXzPZYtIUu+B6qYQlOQNPUH2QhnBS33QE+l0oZFiqdZgvJxSOL2gsBJrdt+b
-	h1jQFornV7NzpmI8s/B0tuO5G6JF1/aO5FkHXpdWgWIFhbpnAC/yqQEiDWCzQvyyT9QKcdQMvx9
-	+uvZG1wFmxCBHXtYXlEPuLWSdpINQ+zh3nr6/oVzGN91/H+CFlW6ISS5aQgaNkTJgo8S84i0DiT
-	/LWK5nABvlq4HwsJgYdUQS+X4URi25KmK2aEL9e2jk9UQDIkAv+fgc1Is3x+h2zg5jjW1h3COQD
-	gxJYerRM196M83T4QzCX002qZcPy18NDUaNh6lxZxhAVPDl7SvL8DBLjncS0JElnllTfNhr1fxX
-	/MntpK6sr8eVdL76kZrBvN/exBEwMuOpoNXSedqxS64OCxHAWwGtyfcVScZz0LCtDtKmGUcaQkS
-	RMg9b3Cq1lVEwkTaWgfb4+Y=
-X-Received: by 2002:a05:600c:4f86:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bd936d290fmr45366555e9.31.1797424269946;
-        Wed, 16 Dec 2026 04:31:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797424278; x=1798029078;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HpOxRxCv+0e9RQ4ILmNREt3lv1xBmn+ZKxBlxcOGAmU=;
+        b=QbJGtVoXWn6VTeloaVYW+SW0JPqjTkA+7Bfjdz2KBP9trEAPmEtG2kzgjHSqSW72fH
+         CTRWQUSjhSqUCEu5g9/bFTMd0lVL66Uz6CsUXZE2cwnJ7sstyYNGYg5FTbhdWFuwUEWc
+         /3jbl3B7CgHhR3qvve2ZGWlYL7JaSRXMVk3J584h+I5CwDp3xAxEjftEzOJ8oeiwVyDP
+         ZNYfPW0uV2gyIFsL/LmqSAD5VjMmdRpsBBqJLYclE0ex8JSKsf5toraEf3B8SMXLID6u
+         JmWduqRraoxwQR2T6F4h3wofh1gyS0vyVf4hAtopIPvNWVk4VSC+x3XbJq3TzYHuPS1+
+         PP6w==
+X-Gm-Message-State: AB4q+uHL7V1OVPJMnCiDR1hCo/9d/JSj/WfybuwZg0a5Xq8nwZIwvDwb
+	k4v4yKkgIokixtOiArjVjy3M9kRq6TUDuOXQ7bkE7FAoV1IlTTKwxIEc2GftXq6i
+X-Gm-Gg: AZFdTZebJLIYFNNypUFqQFjDUe6UbA+hdnMqRi9hBLpLVrnwS13xi0axDBdEQ1iASF9
+	ftBN5vZbVJ8FGkR4D4zbnujs7swoO+4Nis12GVRmdtva3itOvAeoPYScrKwrq00pJtVTr5FRhnW
+	pdawGqusQDTXVUwTM1OyM9YkZEDdTZMELg4OvssVOXNnUO8fAiLSkrPOIqPSp9Q5156N8K7PdJl
+	wj4Y0qKarUatdIlF/RDgSaDAGsX+PMVxRJMV198RXcHiYDkIUt41N7cnUHuMoZoQSw61DoJFdSM
+	nNlFTi7u3eayr4mZjSj9+8C2+u7XpAUOn8ZtYwbwon1GzvLXCHC3DzEBQNpoMzN2CVilzX2rkfL
+	ym4g3c/Pa0v5xvKuNYNKHgdPswUOawzzkep7rWezq+3+ywF3e/WTd7oxTQzIRoiDuih3UcQkuPW
+	Kie5joMDq9d3uISyt2t0YMslIqIowEwQUtu82tcBLrRxkBEsgh4ccmlVPJSKcv+2l5lKnLZIBWG
+	EA6ajGnmMR2yVGh4u7+pnS/86IgDxlNizHmv4CkutnsVZSqyrxlpaifksBNItF7M2HtlxrAtvw0
+	yy+svt3nyPof5+IiWzr5UPQ=
+X-Received: by 2002:a17:907:774d:b0:c4c:9abd:7373 with SMTP id a640c23a62f3a-c567500bd0emr118601266b.33.1797424277703;
+        Wed, 16 Dec 2026 04:31:17 -0800 (PST)
 Received: from krava ([2a02:8308:a00c:e200::25dc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e75a6sm5187541f8f.52.2026.12.16.04.31.09
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f2722sm5127541f8f.50.2026.12.16.04.31.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 04:31:09 -0800 (PST)
+        Wed, 16 Dec 2026 04:31:17 -0800 (PST)
 From: Jiri Olsa <olsajiri@gmail.com>
 X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
-Date: Wed, 16 Dec 2026 13:31:07 +0100
+Date: Wed, 16 Dec 2026 13:31:15 +0100
 To: sashiko-reviews@lists.linux.dev
 Cc: bpf@vger.kernel.org
-Subject: Re: [PATCHv2 bpf-next 3/6] libbpf: Add btf__add_loc_param_opts
- function
-Message-ID: <ayKEi-3b2qhk9Mmt@krava>
+Subject: Re: [PATCHv2 bpf-next 4/6] bpftool: Show section of section-relative
+ address location
+Message-ID: <ayKEk-r44z_kXfcU@krava>
 References: <20261216114153.1076562-1-jolsa@kernel.org>
- <20261216114153.1076562-4-jolsa@kernel.org>
- <sashiko-outbox-272932@kernel.org>
+ <20261216114153.1076562-5-jolsa@kernel.org>
+ <sashiko-outbox-272930@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -99,83 +98,55 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-272932@kernel.org>
+In-Reply-To: <sashiko-outbox-272930@kernel.org>
 
-On Wed, Dec 16, 2026 at 11:49:15AM +0000, sashiko-bot@kernel.org wrote:
+On Wed, Dec 16, 2026 at 11:48:44AM +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] libbpf: btf__add_loc_param_opts() sets name_off rejected by
->   kernel
+> - [Low] bpftool: btf_loc_param_str() emits +- for negative signed
+>   section addresses
 > --
 > 
-> commit 5988212d9cb08858db35078b4062bd045352ad83
+> commit 6cf8496b941d6f603b4c1838c2f0d43a42ecb190
 > Author: Jiri Olsa <jolsa@kernel.org>
 > 
-> libbpf: Add btf__add_loc_param_opts function
+> bpftool: Show section of section-relative address location
 > 
-> This commit adds btf__add_loc_param_opts() and struct btf_loc_param_opts
-> to set an optional ELF section name on BTF_LOC_PARAM_ADDR entries, while
-> keeping btf__add_loc_param() unchanged.
+> This commit updates bpftool to include the ELF section name when
+> formatting section-relative BTF_KIND_LOC_PARAM addresses.
 > 
-> > diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
-> > index 189d0496db3b1..b94d9ef8853ef 100644
-> > --- a/tools/lib/bpf/btf.c
-> > +++ b/tools/lib/bpf/btf.c
-> > @@ -3414,25 +3414,41 @@ int btf__add_decl_attr(struct btf *btf, const char *value, int ref_type_id,
+> > diff --git a/tools/bpf/bpftool/btf.c b/tools/bpf/bpftool/btf.c
+> > index 71e8043c1ffc5..5104875831295 100644
+> > --- a/tools/bpf/bpftool/btf.c
+> > +++ b/tools/bpf/bpftool/btf.c
+> 
 > [ ... ]
-> > -int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
-> > +int btf__add_loc_param_opts(struct btf *btf, __u32 byte_sz,
-> > +			    const struct btf_loc_param_opts *opts)
-> >  {
-> [ ... ]
-> > +	/* only the address can have a name */
-> > +	if (!str_is_empty(name) && !(flags & BTF_LOC_PARAM_ADDR))
-> > +		return libbpf_err(-EINVAL);
-> >  
-> >  	err = btf_ensure_modifiable(btf);
-> >  	if (err)
-> >  		return libbpf_err(err);
-> > @@ -3442,7 +3458,13 @@ int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
-> >  	if (!t)
-> >  		return libbpf_err(-ENOMEM);
-> >  
-> > -	t->name_off = 0;
-> > +	if (!str_is_empty(name)) {
-> > +		name_off = btf__add_str(btf, name);
-> > +		if (name_off < 0)
-> > +			return libbpf_err(name_off);
-> > +	}
-> > +
-> > +	t->name_off = name_off;
 > 
-> [Severity: Medium]
-> Does the kernel accept a non-zero t->name_off on BTF_KIND_LOC_PARAM?
+> > @@ -248,9 +253,11 @@ static void btf_loc_param_str(const struct btf_type *t, char *str, size_t sz)
+> >  	if (num[0])
+> >  		op = regs[0] ? (negative ? " - " : " + ") : negative ? "-" : "";
+> >  
+> > -	snprintf(str, sz, "%s%s%s%s%s%s",
+> > +	snprintf(str, sz, "%s%s%s%s%s%s%s%s",
+> >  		 p->flags & BTF_LOC_PARAM_DEREF ? "*(" : "",
+> >  		 prefix,
+> > +		 sec,
+> > +		 sec[0] ? "+" : "",
+> >  		 regs,
+> >  		 op,
+> >  		 num,
+> 
+> [Severity: Low]
+> Can this emit "+-" when formatting a negative section-relative address?
+> 
+> btf_loc_param_check_meta() allows the flag combination
+> BTF_LOC_PARAM_CONST | BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_SIGNED.  When
+> such an entry has a section name and a negative value, op becomes "-"
+> while sec[0] still appends "+", producing output like
+> "address .data+-0x10" instead of "address .data-0x10".
 
-yes, patch 1 allows it
+can't happen, commented in previous version
 
 jirka
-
-> 
-> btf_loc_param_check_meta() currently rejects any non-zero t->name_off
-> before checking p->flags:
-> 
-> kernel/bpf/btf.c:btf_loc_param_check_meta() {
->     ...
-> 	if (t->name_off) {
-> 		btf_verifier_log_type(env, t, "Invalid name");
-> 		return -EINVAL;
-> 	}
->     ...
-> }
-> 
-> Any BTF built with a non-empty opts->name will fail kernel BTF
-> verification with -EINVAL, and Documentation/bpf/btf.rst still requires
-> name_off to be 0 for BTF_KIND_LOC_PARAM.  This also contradicts the
-> commit message statement that the kernel accepts a name for
-> BTF_LOC_PARAM_ADDR.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261216114153.1076562-4-jolsa@kernel.org?part=1
