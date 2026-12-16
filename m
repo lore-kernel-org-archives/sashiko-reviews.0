@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797461696;
-	b=1aB+ivX6VTatjyi40xszVyWD3Jubotz802lHLVjVSAnOWGVwISvqYTF8QCe4gggLkiFM
-	 592TEKBFtEjO5Ih8MUZcNmckuNwdbNR9GsGVRcPvDOUJ+iaq0QTNbFe1wyZk81hbaQJPo
-	 XDAWKFR5oFPMsnrQ1OTuLzNyxlytYpRjVTydub8mpDnrF4J69j08ytbuinhh7utpIzZHM
-	 JbbjCxekCSv6drKPGcX79IV/4u2ySL8uDQwC3ZRrv3e+hZ/IRDlrHRogqEfh6Na47MLBh
-	 uVSvGVnzKO1fU+nsVqQ3MHxAHVUWkMB3rtLhwhV7XUgS4tE1GWfKjMVaPu7/L5ruKFg==
+	t=1797462153;
+	b=PTVwm2o2ZJJKjHwJ+WYvVDA4Mh9vUqeIPHx2aM0nK4DRa106EmVh7F1uRTFbTvtuS6Oe
+	 boNjdT/OoTzreBDbvRLYRfdQSXTGLM66vIyDqoAGqNb+nECn9iCCxKJWVDyMhvVogP4jC
+	 tBmON6l6uNPLdZ16w9YyxOo9jbmsPkiavgjkruuhniu9RjkKSThm1WSrZSkW7y7mD+i6H
+	 ASK++3ulTjGNAxOkP9Pp+iKTZdMNWJC1reuOoMx1UaxHOOPVsFCN/vE+4nCOG/U/3VNEx
+	 hejv+JhivBRNAcVkM1MCEIJ5Hdev6W3tqlDuAcA0PYb2DXylMCC3JkFFBvtkTjCiTcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797461696;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=puVG9ez6UKpvjpTuqOTDvp/qHUOi0kai18TWm3zRsYQ=;
-	b=nUb7H2MH/pHhenUWruxE7V4x1IIDAopgN7ONLlYGDpNQAV6fzWFDc38XYD4YWD6fzlsU
-	 tzcxrPyUg6zcWnAVyr0blaQd4DdmT6khlNdqlYL2RdIdw4XA9T3aj3Q8WvI5Ltn/cAawQ
-	 ng32/88br5cA1OMNFjNlaI3LkuxZZHKdLp4ikO9A4fz2KrEAITLtUZJE02ybSsENwCQa3
-	 U55/3COBb9rmAa8Y+TI5eJ1WbdMeJwPPGT23iJ+9MNjKTXLbb+K6YRrmyKTqPONFU70IH
-	 m0X+44zqhFu8d2Czf+W8daHIVJVh7CBXROkvyNslLbIUNA/GKHvwM3+zokmGQOKBEYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462153;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ThJBaOyNUosvT1MdcTZtEU70rXK6t+PX2Vb2JuiH3po=;
+	b=joV12QrCx30hQ30UewyUiMOg6RqGByBENXb/od7phjL6vBTbt1Z8MUVZJbXf3pB+IZcr
+	 iPq/kE0WBo3NNWthELE3KS1wld/nEQZ/IQ5hFpQztvJ5x4wSbgzOp+EgTW1E/xaN+9yzg
+	 xMn0bpSIZRRsz+rC7MkfddwpW+GJaLBuNr02nTdh1vKFP9OypvmkdQu4NKdeSSVIxg+i6
+	 gFbN1pYlG5g4fzR+HVSErMMww0db4hE/rCTkUqc3dXN+YqTzlFfrY1vqQOtysvWo4hBdS
+	 LLoLRUjHVyYPQsbwkqeFgx8r1axPjEpTdlrlGscxa2TGqOs8eeaSqcU77TfcbKOdcHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=O6qvtljw;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C29606A31D;
-	Wed, 16 Dec 2026 22:54:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C29606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SIAL9VQN;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06904606A327;
+	Wed, 16 Dec 2026 23:02:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06904606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=O6qvtljw
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 1100B53402B8;
-	Wed, 16 Dec 2026 23:54:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797461693;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=puVG9ez6UKpvjpTuqOTDvp/qHUOi0kai18TWm3zRsYQ=;
-	b=O6qvtljw7BnT6oPEn/qxoAgrUJ3aza1D/Ev8C9AaTIMHwNDihCCYGxMKvOuChEOZBNySTC
-	8v1vl2XRFXxEEVVpEP/QkAzMkGs3ckeB+EUkH6DLlpLYsc0ln/tAdAMj3YY73fEyOdGkpi
-	u619C4hZAazfr4TH1WLMouKvZIbaYDY=
-Message-ID: <3a63b9fa-6ef5-4752-af32-ec66ddcdc7b6@ixit.cz>
-Date: Wed, 16 Dec 2026 23:54:52 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SIAL9VQN
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 908A81476;
+	Wed, 16 Dec 2026 15:02:28 -0800 (PST)
+Received: from [10.57.34.6] (unknown [10.57.34.6])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4A1E93F628;
+	Wed, 16 Dec 2026 15:02:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797462151; bh=/4X5njS3Z8B48uPaQ6netgSwlotc4G486+eaaZPlvfM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=SIAL9VQNNlih7CgiUEa7dhifsxML4hJSKq0JKyXDaVohZqY0noVA27LxxAFLelgI+
+	 7fvmh3d4zG66Zdd+2VsU8FHZMFLOf4aYY0mwzIPGNkLt5QV3PRTpIoYA4wKBei9VeA
+	 C73zaVrQ/rv5BpNW9wpIXSrXxH2dxnYwrusc5X8k=
+Message-ID: <3257b71c-c435-46f7-9c9c-0362b57400aa@arm.com>
+Date: Wed, 16 Dec 2026 23:02:28 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -61,113 +54,138 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 05/10] arm64: dts: qcom: pm660: Add fuel gauge node
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, mfd@lists.linux.dev, robh@kernel.org,
- conor+dt@kernel.org, lee@kernel.org
-References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
- <20261209-qcom-ported-fuel-gauge-v1-5-44e9c345ec53@ixit.cz>
- <sashiko-outbox-257802@kernel.org>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <sashiko-outbox-257802@kernel.org>
+Subject: Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs
+Content-Language: en-GB
+To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
+ kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-8-steven.price@arm.com>
+ <sashiko-outbox-273494@kernel.org>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <sashiko-outbox-273494@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 09/12/2026 02:26, sashiko-bot@kernel.org wrote:
+On 16/12/2026 16:39, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] arm64: dts: qcom: pm660: inconsistent dma-grant
->    IRQ_TYPE_EDGE_BOTH trigger
+> - [Low] KVM: arm64: realm_destroy_rtt_level() assumes shared RTT entries
+>    are non-live
 > --
 > 
-> commit 4b08098aecd808e9e871e37a06ffe0e7feafb25b
-> Author: David Heidelberg <david@ixit.cz>
+> commit 364f6a46ccdfa11c9d53bfa856e79c4295d42234
+> Author: Steven Price <steven.price@arm.com>
 > 
-> arm64: dts: qcom: pm660: Add fuel gauge node
+> KVM: arm64: CCA: Destroy RTTs
 > 
-> This commit adds the Gen3 fuel gauge node (fuel-gauge@4000) to the PM660
-> devicetree, including its BATT_SOC, BATT_INFO, and MEM_IF register regions,
-> 16 interrupts, and RRADC IIO channels.
+> This patch unmaps a Realm's protected stage-2 IPA range during teardown and
+> walks the Realm Translation Tables to destroy non-root RTTs before destroying
+> the Realm Descriptor.
 > 
->> diff --git a/arch/arm64/boot/dts/qcom/pm660.dtsi b/arch/arm64/boot/dts/qcom/pm660.dtsi
->> index ef448a87fb26b..e132c2be367da 100644
->> --- a/arch/arm64/boot/dts/qcom/pm660.dtsi
->> +++ b/arch/arm64/boot/dts/qcom/pm660.dtsi
->> @@ -209,6 +209,43 @@ channel@85 {
->>   			};
->>   		};
->>   
->> +		pm660_fg: fuel-gauge@4000 {
->> +			compatible = "qcom,pm660-fg";
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index f9daec04ab1e5..dd518aed5cd06 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
 > 
 > [ ... ]
 > 
->> +				     <0x0 0x44 0x0 IRQ_TYPE_EDGE_BOTH>,
->> +				     <0x0 0x44 0x1 IRQ_TYPE_EDGE_BOTH>,
->> +				     <0x0 0x44 0x2 IRQ_TYPE_EDGE_BOTH>;
+>> @@ -147,6 +171,115 @@ static int realm_create_rtt_levels(struct realm *realm, unsigned long ipa,
+>>   	return ret;
+>>   }
+>>   
+>> +static int realm_destroy_rtt_level(struct realm *realm, int level,
+>> +				   unsigned long start, unsigned long end)
+> 
+> [ ... ]
+> 
+>> +		case RMI_ERROR_RTT: {
+>> +			int err_level = RMI_RESULT_DATA_LEVEL(ret);
+>> +
+>> +			if (next_addr > addr) {
+>> +				/* Missing RTT, skip */
+>> +				break;
+>> +			}
+>> +			if (err_level < level &&
+>> +			    !kvm_realm_is_private_address(realm, addr)) {
+>> +				/* A shared block has no child RTT to destroy. */
+>> +				next_addr = ALIGN(addr + 1,
+>> +						  kvm_granule_size(err_level));
+>> +				break;
+>> +			}
+>> +			/*
+>> +			 * We destroy the RTT range for the full IPA space,
+>> +			 * after protected mappings are unmapped. A block mapping
+>> +			 * in the protected IPA space is unexpected here.
+>> +			 */
+>> +			if (WARN_ON(err_level != level))
+>> +				return -EBUSY;
+>> +			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
+>> +				return -EBUSY;
+>> +
+>> +			/*
+>> +			 * The table has active entries in it, recurse deeper
+>> +			 * and destroy the RTTs.
+>> +			 */
+>> +			next_addr = ALIGN(addr + 1, map_size);
+>> +			ret = realm_destroy_rtt_level(realm, level + 1, addr,
+>> +						      next_addr);
+>> +			if (ret)
+>> +				return ret;
+>> +			/*
+>> +			 * Now that the child RTTs are destroyed, retry at this
+>> +			 * level.
+>> +			 */
+>> +			next_addr = addr;
+>> +			break;
+>> +		}
 > 
 > [Severity: Low]
-> Should the dma-grant interrupt (0x44 0x2) use IRQ_TYPE_EDGE_RISING instead
-> of IRQ_TYPE_EDGE_BOTH?
+> Does the RMI specification consider unprotected (shared) RTT entries to be
+> live for SMC_RMI_RTT_DESTROY?  This rests on an RMI architecture detail that
+> could not be confirmed from the kernel source.
 
-Downstream uses EDGE_BOTH.
+No. This is caleld out in the RMM spec clearly: (RMM-v2.0-beta4)
 
-Feel free to correct me if it's wrong.
+D-YPSLW :
 
-David
+An RTT is live if, for any of its entries, the RTTE state is any of the 
+following:
+• RTTE_DATA
+• RTTE_NARCH_DEV
+• RTTE_TABLE
+• VSMMU
+
+Further it calls out the case you are looking for :
+
+MXJNY  Note that an RTT can be non-live, even if one of its entries is 
+live. This would be the case for example if the RTT
+corresponds to an Unprotected IPA range and the state of one of its 
+entries is RTTE_MAPPED_NS.
+
 
 > 
-> Both pmi8998_fg in arch/arm64/boot/dts/qcom/pmi8998.dtsi and the binding
-> example in Documentation/devicetree/bindings/power/supply/qcom,pmi8998-fg.yaml
-> use IRQ_TYPE_EDGE_RISING for this Gen3 MEM_IF interrupt, while the other
-> 15 interrupts match identically.
+> The kernel-doc for rmi_rtt_destroy() in include/linux/arm-rmi-cmds.h states
+> that no entry may be in ASSIGNED or TABLE state without distinguishing
+> protected from unprotected entries, while kvm_realm_unmap_stage2_all() only
+
+ASSIGNED stands for protected entries, unprotected entries are 
+ASSIGNED_NS state.
+
+
+> unmaps KVM_FILTER_PRIVATE.
 > 
-> Although qcom_fg_gen3 does not currently request dma-grant,
-> IRQ_TYPE_EDGE_BOTH would fire spuriously on falling-edge grant deassertion
-> if a consumer later uses it.
+
+
+Suzuki
+
+> If the RMM does treat shared entries as live, closing a Realm VM with a
+> shared block mapping below KVM_PGTABLE_LAST_LEVEL causes the level + 1 call
+> to skip the block and return 0, after which the parent sets next_addr = addr
+> and spins forever while holding kvm->arch.config_lock.
+> 
+> For a shared page mapping at KVM_PGTABLE_LAST_LEVEL, realm_destroy_rtt_level()
+> would instead hit WARN_ON(level == KVM_PGTABLE_LAST_LEVEL) and return -EBUSY,
+> aborting teardown and leaking the remaining RTTs and root RTT pages.
 > 
 
