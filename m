@@ -1,60 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437506;
-	b=1F/9yuYcN04baNLN5f7TbeSYPMREBhNbIkphKQa7zjKEwXFU2nzMoLqsx85dJapTcacJ
-	 AaV6Mox/syGa1M+1NwpwDJMuuzQlgOFe9VfNj/KxDmma3+oI6DpDN6+hw7qU+wnmqx8xs
-	 AZWM66hpBQ/Nm7mXPJV01Nct9UnMHii1+zmsfjKEdV2+/4sH3NR09W/G2yQURCEUBALzP
-	 AxFaC6YtJ+i+DjzmfTHwhutAe7lYGNTSOlJ2B9yhsbw2XCaUFnZZmu84IcF0zml7KnGVO
-	 8JQy+zKAdrT3dY+pG5UupozzcH4WUIx2EPFnijNXm64Br6894KWqInLdYYUZwMKHBWA==
+	t=1797437760;
+	b=GEiOHEXb1JjuWf9sh5EydpbYWFBA7skA1jOBC7ipobYZCUIG7kCEb/Apz5BP0IoiSmnG
+	 6DwTuWm1DY2DPRNz0dAsgEYX4GcdWKzBl7PCnRuKGhqouL528c+6HNC1muohpk76zqKVk
+	 24bbof9kxPJpmS1nbN/Co3abtdnhO4877kYOvYiHOybhTEwl5OIcddjeiW3pFBQsGkec9
+	 QuXAVyuqtEh/1awiqlK++kJ15IYk+h4odkRY2Yj4V/VzAc4IxCwD7sHAWFDUh2DeQRtrz
+	 A28tHUlLDMBEVqbnnunDPql46/uq+O1Aizknqy8zCsOifJVkSaQlMOO09S+aOz0oYkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437506;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lYHgWeMApqlXk7lu1Bt0APZgM3vTZn4aQ/XEc7wcc3U=;
-	b=vx5PRdksIIlHtZ4FTUR9wOebbpzsYIJKBRmMUC8dG2RZuM0X/MsFisGS2yaTd0kBhkxQ
-	 uvhSYQKpwlvVydY4POxKAiH9cwCROCWnZghjnRFUGRIaaXnkT47nmLxMCFtdmTHjw1o4h
-	 fdYiZzpUuX53MnGcvuGC3/aSoc6woQSPZ7FnViI155/8VV0zquUuiCW3B/37JIu+MQ5uE
-	 fL3GwEO7MxyHxtomhm80rljakSwH36KSq/7Q26jACs9N/v5OuC//QAzW83pv2vuUClD18
-	 eTuNSQbu4fM47dEjA6sj2GNzV4ECGIqPI+9GUax+VOW6oqr/HB4IEbrGmTY9e67UV0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437760;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=sLsy8WPdEgQpEscLgQqRJgqf2muf4RreTo0xJ3zRKhQ=;
+	b=rm5F4fKhi2FDqbcprQg43PpXoXE872+1NUGr9gYvYllhFt451J4OtqqBNHLsWyml3Byp
+	 5FO/DEIobDYX+/yWIoS3/T8rthP16EZMJM0juq4Uh1iQ05QH321VwrFSApuPMty8C2I/k
+	 CTXyxGSMCfo1ikVySrm4Rx7QIaiW9hfxWdzMJ3F0A9RZQOmOfUpZlLZQTMtX6rYAYTMFy
+	 hmXmCZTmlWnTbmpy4+GVxOk5sdL1MG62lkQ1YS5ovF4CIhgYVGHX77yU7fzLXjBXTX9r0
+	 Lxg36CRrdIV0+V0z0eFhhkmVqShRYj5LzVb7clLSLKrrNgQuEk8CWLob4HQEi5AmsIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DQsRqeq4;
-	arc=none smtp.remote-ip=91.218.175.74
-Received: from mta0.migadu.com (out-74.mta0.migadu.com [91.218.175.74])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vCP1e6tS;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E0B606A321
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 16:11:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16E0B606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 110A5606A327
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 16:15:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 110A5606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DQsRqeq4
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=KNgDh3Gtb8dTMV6v54XrP+KIlXv0PcN4jvnwV0X8xv0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797437502; v=1; x=1798042302;
- b=DQsRqeq4/IXyqqcuh4hrUMDRxi1tcjaNqWmSf8eLZFcHkyTCcrx+C3ZsmOKdJYks0YK6KKpY
- YPFIWqR7p/P+o+Ou6nnJuM9/sM6rrB2FK4ywqQMghflb3tLMyUabOgmeKBg/XI8i7jTogwJpQHI
- n9Pb9V50T9MACFgORVwuxmNA=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 4a75c5efcec6cab6;
-	Wed, 16 Dec 2026 16:11:42 +0000
-X-Mizu-Trace-ID: 4a75c5efcec6cab6
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 17 Dec 2026 00:11:37 +0800
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: sashiko-reviews@lists.linux.dev, linux-hwmon@vger.kernel.org
-Subject: Re: [PATCH v3 0/4] Add Raspberry Pi RP1 ADC support
-Message-ID: <20261216235855.9f16@ccyhp.duckdns.org>
-References: <20261214165301.24998-1-cheng-yang.chou@linux.dev>
- <sashiko-outbox-269111@kernel.org>
- <b28c77bd-973f-4f9e-9c16-0e84e3836c15@roeck-us.net>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vCP1e6tS
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 9DB921A1AE1;
+	Wed, 16 Dec 2026 16:15:58 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6B0AA60887;
+	Wed, 16 Dec 2026 16:15:58 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AE751103C1F82;
+	Wed, 16 Dec 2026 17:15:54 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797437757; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=sLsy8WPdEgQpEscLgQqRJgqf2muf4RreTo0xJ3zRKhQ=;
+	b=vCP1e6tS8pMvFsHLmgNoTNy3sALRWouG+0C3DhOgAQzAA74TLBd9X0lcG4jzUX/R90+eMz
+	Uwm2VCdTbVYiHYXaDRQpKTCbPpVtrQIpfM4m3d1yGUoqTTP/VOO9pE2AsoqKgO/8PTINre
+	FgX+FV8SfTmLUifWA8bF6yIPCZcFe+ULDGPaiWspc5Ek+JEbRRJpwEvcxBOg/Q5Lq/9Y6T
+	5WPHz3lMGVT/iZEg2MV1WVfm6ggBTJUO9FBWZLmiogd4FMK4yEyPxXfkUlMLALeHlnuOiw
+	SpgqWdbzjkr6PmxFJavsJGKzP4drS1iJsH2AZ9OfXlHskvAC1dwfsuyYgpbJPQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+Cc: sashiko-reviews@lists.linux.dev,  Richard Weinberger <richard@nod.at>,
+  Vignesh Raghavendra <vigneshr@ti.com>,  Kees Cook <kees@kernel.org>,
+  Tony Luck <tony.luck@intel.com>,  "Guilherme G. Piccoli"
+ <gpiccoli@igalia.com>,  WeiXiong Liao <gmpy.liaowx@gmail.com>,
+  linux-mtd@lists.infradead.org
+Subject: Re: mtd: mtdpstore: dumps corrupted or lost when zones are reused
+In-Reply-To: <20261216153730.323489-2-aambrozewicz@nvidia.com> (Adrian
+	Ambrozewicz's message of "Wed, 16 Dec 2026 16:37:31 +0100")
+References: <20261216131424.3587061-2-aambrozewicz@nvidia.com>
+	<sashiko-outbox-273072@kernel.org>
+	<20261216142836.712601-2-aambrozewicz@nvidia.com>
+	<87zeu58e3o.fsf@bootlin.com>
+	<20261216153730.323489-2-aambrozewicz@nvidia.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 17:15:53 +0100
+Message-ID: <87sdzx6w1y.fsf@bootlin.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -64,35 +78,30 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <b28c77bd-973f-4f9e-9c16-0e84e3836c15@roeck-us.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Guenter,
+On 16/12/2026 at 16:37:31 +01, Adrian Ambrozewicz <aambrozewicz@nvidia.com>=
+ wrote:
 
-On Mon, Dec 14, 2026 at 10:14:03AM -0800, Guenter Roeck wrote:
-> On 12/14/26 09:07, sashiko-bot@kernel.org wrote:
-> > Sashiko has finished reviewing this 4-patch series:
-> > 
-> > - Patches 3 and 4: no issues found.
-> > - Patch 1 ("dt-bindings: hwmon: Add Raspberry Pi RP1 ADC"): 1 potential
-> >    issue (1 Low)
-> > - Patch 2 ("hwmon: Add Raspberry Pi RP1 ADC driver"): 1 potential issue
-> >    (1 Low)
-> > 
-> > Detailed reviews have been sent as separate replies to patches 1 and 2.
-> > 
-> Both issues seem real to me. For the driver concern, if the current
-> divisor is correct, please add a comment into te code explaining it.
+> Hi Miqu=C3=A8l,
+>
+> On Wed, Dec 16, 2026 at 04:00:43PM +0100, Miquel Raynal wrote:
+>> Thanks for the bug report, maybe someone will pick this up, but since
+>> this has already been through a number of cycles on your side, why not
+>> submitting a proper series? I don't mind if not all issues are resolved,
+>> but the ones that you can fix are welcome.
+>
+> Thank you, that is kind of you, and a partial series makes it much
+> easier for me. I plan to turn the fixes I can test into a proper
+> series, and the cover letter will list the issues it leaves open.
+>
+> Please expect a few weeks of silence first, though. The holiday break
+> is close and other priorities come first until then, so I expect to
+> get back to this in January.
 
-Sashiko is right, the divisor is not correct. One LSB of a 12-bit ADC
-is vref / 4096, and the RPi examples for the RP2040 ADC, which has the
-same registers and temperature formula, also scale by 3.3 V / 4096 [1].
+Yes, no problem.
 
-Will fix both in v4, thanks.
-
-[1] https://github.com/raspberrypi/pico-examples/blob/master/adc/onboard_temperature/onboard_temperature.c
-
--- 
 Cheers,
-Cheng-Yang
+Miqu=C3=A8l
