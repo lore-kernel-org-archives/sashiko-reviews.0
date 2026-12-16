@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797450031;
-	b=I2JWdO2PGX8+Si0HtxYWq3EhPrDSIdkS0KqgP3GbFI+DqC57jY8U0ym5IrqAjwafUtDy
-	 Xj/j5SBrdLpr3ylAk1hCsdt/47ee5SDqiRRY8YP/NLVaXEEWW6Iuix3OP2Jbw7oqgvCT/
-	 QCdz0QDPUarKF2OnqZiSiwouWIBXNwrCHlBuMvpJgN0pk0kucVifXKn/sXAKu3uMhtKbC
-	 q22Oa/FWLhoEHfy6JfTNBWSLxe4LyHHZXN67cD+M9GOSuqyp2T5J/c7wDf4HupCY3Ty+D
-	 d8kYA7kY4OEfQdZYNP1n3sQdC5z9urSdPk5hnskyhU5JbAqpC9Kieu8/GOIYPlrucHA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450031;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797451444;
+	b=FqMydqc7QozMzVnEixuH+DxE26LlVh7yHebPt40sdgnxo2BkM6w6mdhsnv+3e/6SZTWe
+	 mlRUwFwQZBYQv9oTg4juxXL8aa1IZa4TQcUq69rVjoKGmQBHuLf6OtQiL9sGxPCVLonEX
+	 hcL2Lvi/hM9wR3gLZjq2a3h/96LJrIryDq/Qk7mkXRtTwrK62NdFOi6b7Lf0sWhyvVB9O
+	 GVibsYtGN8k/aNyjxTeOhIf9C0Ty2TrfX26N+CUceqgeEE252+KlTquCq5qDfGm1U1In9
+	 otXTZlciR6DDJKQdbguqh5RrAJmcN2uqbQwPKsleyy3Cyl52yGRJn5WNOkhHk1RPfQQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451444;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=WqQXx3n0fpxcnxqsbd2kr34QOywYGhfBO0/B2NSJExU=;
-	b=Nbqy1Iis2MFvm6F47CvepCnfIkLKS3NXVfwYGRGWsdc2vO4OXXQ2N0etFQbJJWHPW1kR
-	 FU+UJ/w63kojNH+JI5rC0gk5DAW4Q84uBuG+yO+DxZly9EppsMi2D4u+/9EGOwjuSec9v
-	 f2ntHTkDwnjNwGxAoQtUkWkGI7rotTteUi/8R86YE9GWnxFp8YGup9YLPl1OuluuN2RcK
-	 ZKGGBf72pcC7NHKzZ/Hjd4TB3x5M8+eO65/a5iemtUnXuSbQ+PWY1KxdkTfaUTnygs3N2
-	 WLVOrlFKnDWGVo3M6yjCig7CV2LeKGK1IfW3LV9eiJXguuU+INNwEbpRioXvROpB4bQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ta6+c/Je";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	bh=niorAN+sCrsVX9J9NBCXn53b9T6BEHSUATxZSVj/EQM=;
+	b=yUw5jk3GE/EiOWJ6hl9umwHNDR6cSUMGJVmYC4exgUll+9Tmeg1wJwsr5HjvJ2yP0rGt
+	 cvIMZeOrw2SXAtbp+8VBKHQmrB4rVAuUCF67Upb0ioE8wiFpQkgAcjRa9balNGvJpSzso
+	 qWv5/xzQOKzq13F76ONFs9RuSSC7E5vuux6gr2ooXmTnMbPtP7GHTZtKw8D/yANI//h3N
+	 n3HibHZbEUXSLQixafN9XMH6y+zsdbDPiXZnpp8wDiaEyOnXRApBdwBKOlErlScGLeNQT
+	 rgxq2iAXQr14S12FMsgeaqkLbAoo3eu1G7zDmITt9saNUSdoPjJ53kRz92c2CF15sMw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=2dHpbqK8;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFEF606A31D
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 19:40:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FFEF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1AF1606B7C7
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 20:04:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1AF1606B7C7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ta6+c/Je
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b4ab53a966so336675a91.0
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 11:40:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797450031; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RL6u4GfY2uYL2bWPR3b3jfXMfX4bLNKOUiEly/2U0/zf+YfuAvNpW1IhNZDhfbr5X1
-         icEKt96K3THb/CCyzbbZTZKHj/QVSDlgarFFKE+Dy/xb9+QFtiCMrE/vr1Me6dGRedXM
-         4xiabR2NMjD+HmPS6gWp6WFoccOmYF3jcC2oVSdExGxF+1QX4PdXrdaXz0ByD5ii5Wjg
-         YDB+W/jiyC+BS5Hn1f1MreEIBEOufQStq03Up8xLcEZHPwavfulrKt1ztcGbn6DjdM4b
-         yDcfxfLVdajx7/YMamfkuXBIZTmkmA6XEE6Axu+GCjWZoDLazdt23D/PzvScvLEUoPte
-         qZcg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=WqQXx3n0fpxcnxqsbd2kr34QOywYGhfBO0/B2NSJExU=;
-        fh=bN3WHTlzXcVIr2RkgMpk3NXK/DwXOefqRaFpMbeYf7s=;
-        b=WJ10Bz6l1yQIJNSqY2MkJcOEz5CQTv0Bcg5Fg9DXBoWrfWP/lwiFDb3BVFDwrY6XYb
-         0/Foh0DkbLpUIsXTXEnrJEu0fViUwCgrjD8ZaM3oD4v8ApDcHQbt1jegFBbPsL7cCRTX
-         XjlMVVFkkBvKVuEmmWnoSf9Z5uwBwdpcJ2K7PKzzbpGcsmwXlrNA7rcc0VIZWduD4dfh
-         bPov57Y0HfRS4iqUPGLmp697090JjWM8XV2nyi4N59M3f37rp+NjE2zo57bcAG/lkKCf
-         75UQaiV77PjTvGu1mLyrFYo0a7/RWJUjyBHEjolIf6Ge3y0z2Z95tHN04AgQbwgjJj4U
-         WuUQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797450031; x=1798054831; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WqQXx3n0fpxcnxqsbd2kr34QOywYGhfBO0/B2NSJExU=;
-        b=ta6+c/Je9wSD2mk8itmukj1NWlHg+X908qmgVJUEudP/Jwt9M4myUlC1Ym6O2qqGTn
-         F7ifueJKbkA0755pQx9Oerx1nqeIx4OSDtHfb8metknXWavLE+8SB1je2x89XkUyheVr
-         KPONQy2VyxSTeMdUPn8GG/kZQvtMxKDECGMehBj3QKVPEPCkR1e9kQEHdzFsOkFhj0s+
-         4f9HUNbjJMsiLVqArTh90n9/hFYKNBHO0EQHBFiqZGL6FSwFJCNj9nM5zcCthJOD1712
-         iGLWwAfvzQ/4T2q2KwLyol++T09Prox2gKuhvAztY7QKO2QBNBGX9BDgf3yZB/rx4rmz
-         TKxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797450031; x=1798054831;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WqQXx3n0fpxcnxqsbd2kr34QOywYGhfBO0/B2NSJExU=;
-        b=ONiLdM4WUxI5KGuT4gagi6q8dVLukUQFNNY/lIez2OdEGsgL2HfVyzqKymWHf9+uP+
-         KTGsPmMuTtv0OkrrVNtUk3Vl4sBQoOIVErSSyMCLmLmMQ0BRPZFAgHCVU8i5+AJ7ajWs
-         n1ZinryIafWHYUgg5lf3GVq1UMAzmas8tDIYsJHVjrut+sG41chNF3GrBBCha2W5ulaV
-         /VTlPzvAnZ7v3U+D1Gsk/XGxmiU+gGUPGclKaLGU+zUDbV8q64TmMEn7Y41+xr+03Vpu
-         inFco39DyBGnJU8DDMfiD0PNk6yj4r6R3P/YrDhV/+odMj8yYDc8belBgtMAUvqwJpu6
-         Tf6g==
-X-Gm-Message-State: AB4q+uEj5UntHDV16UmvvTsjWDHBso/LMqvsug5DKwih419TVFxcOKES
-	mWJ4hugl0AhON2rQ9/XunAcYK83wJnarikTrRhegvk2+yPfXr2CRuk+ftb/H0yIjKu75UV8a35+
-	Q6XLh63SDMZrscwzAQETadvLNL/AvsCzTIA==
-X-Gm-Gg: AZFdTZdRvLbTYyxr+IUxyorW+56a3fRGZ2clhQ2weZXXej1ghA1j4CVbBs+s8AnLOki
-	3QSAxlWRS2WPZc4ZqEXxHXDdz/BcXfmvsA3k1ZsqSRVBPtV3mdGZXyfYQXrVCvVKTcAcgTdBZRS
-	8iUPixMHTC7RuhYQps+THquXnF++LVgU+nP/EkyQaJCDP/QcekP6LKQYbUL4HAQAYXI3LNyVedm
-	nsVRJZWW9URz4SSzXwWT2ab25h00ZOTCdjh0qEZPtufhVqhHquNJkn8nq1JJWjmtsvufFnKT+9b
-	8ZRx4AnF6dsiShi6aZAbv0jl4nWF4e88ugbv/zEeCWAVXawtLV6NgutCQjHUl7c51MtCAYqdd//
-	im68O2cr/faZCQ5mZd8Qgcx7ANChh2iyjMlkDae/emLaog1UZmKBkYOKWmwWMSwFatOx0/588pT
-	JfARJVTvaIE6aoQQ4=
-X-Received: by 2002:a17:90b:1646:b0:3b5:dd3e:8fc8 with SMTP id
- 98e67ed59e1d1-3b945e35548mr6381949a91.0.1797450030472; Wed, 16 Dec 2026
- 11:40:30 -0800 (PST)
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=2dHpbqK8
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=From:Cc:To:Date:Message-ID;
+	bh=niorAN+sCrsVX9J9NBCXn53b9T6BEHSUATxZSVj/EQM=; b=2dHpbqK8tcTukkMxKC9/8Kb1k2
+	ZLJO3e+nq75QrSvgrY/Qdvx+xTvN+nSuTIAeKCcWD9s+OqnNiV/hCmkh2RPYCV++4Qauxj/q7fhKt
+	4DJCSkZInj7BgexIHLta+i7QJDlB/spD2gZsi92Tjs5zXCuliniiz7Cq3HPe7ZtufTqVFD6JlHUt4
+	7xx5hgQNBavSBBqIzUC+C5FZNM+zTT88LbULC6WjQaQHhlk21G+lDtQaK5fyqOTvj9k1ojnkpYqmK
+	J057bgT4rpm6iSS3XPYzKLu//19kwd6tcMDN5G9Ptq52gRQurx5/BrVZ0RUwV5X3aYT+rtzZZNviS
+	PndONpBVClXq+Oe00JeTlkyUnpLHGF48RBbs39I7RAzTpoKVpF29Qc9Y0wApjcIxL+pJxRiKYXo5a
+	0SIb53VvsZobW+mvdFQV9UfxfH5sf0YEufQgbcinlnj1j91qOu7w7AQA7cgzPuI/2h1riwhCtEewl
+	oKvjMttVbY7Qb8Vmb2NRf8+O;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xdvEH-00000003oHq-3P7o;
+	Wed, 16 Dec 2026 20:04:01 +0000
+Message-ID: <88835b33-e6bd-4ff4-938b-c2e51b847a4e@samba.org>
+Date: Wed, 16 Dec 2026 21:04:01 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,88 +59,59 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-b4-msm-gmem-base-a7xx-v2-0-2e079d2b7264@gmail.com>
- <20261216-b4-msm-gmem-base-a7xx-v2-2-2e079d2b7264@gmail.com> <sashiko-outbox-273637@kernel.org>
-In-Reply-To: <sashiko-outbox-273637@kernel.org>
-From: Connor Abbott <cwabbott0@gmail.com>
-Date: Wed, 16 Dec 2026 14:40:16 -0500
-X-Gm-Features: Aa3M54rjaUG9jO1dr055NLL_fcQuVCX6ZU2Y-jR0rdwEXus-WvdcZ_mRl8JSKDo
-Message-ID: <CACu1E7FbDJe=opKMfhus08npNiW_FNdVH7ruxVPUYZg4b4BUKQ@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] drm/msm: Add MSM_PARAM_GMEM_BASE_V2
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] RDMA/cma: reject a pending IB/RoCE connect in
+ rdma_disconnect()
+To: Leon Romanovsky <leon@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, linux-rdma@vger.kernel.org
+References: <cover.1796215022.git.metze@samba.org>
+ <sashiko-outbox-245836@kernel.org> <20261215092738.GB32164@unreal>
+Content-Language: en-US
+From: Stefan Metzmacher <metze@samba.org>
+In-Reply-To: <20261215092738.GB32164@unreal>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 1:07=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] drm/msm: MSM_PARAM_GMEM_BASE silently changes from 0x100000
->   to 0 on A702
-> --
->
-> commit 13c987b6369bf6c22826d66c4debc165e2bd438b
-> Author: Connor Abbott <cwabbott0@gmail.com>
->
-> drm/msm: Add MSM_PARAM_GMEM_BASE_V2
->
-> This commit adds the MSM_PARAM_GMEM_BASE_V2 parameter returning
-> adreno_gpu->gmem_base and updates MSM_PARAM_GMEM_BASE to return
-> adreno_gpu->gmem_base for ADRENO_8XX_GEN1 and families older than
-> ADRENO_6XX_GEN3.
->
-> > diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.c b/drivers/gpu/drm/=
-msm/adreno/adreno_gpu.c
-> > index 2c0f4d4dad918..9e31cb88f2b98 100644
-> > --- a/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-> > +++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.c
-> > @@ -383,12 +383,23 @@ int adreno_get_param(struct msm_gpu *gpu, struct =
-msm_context *ctx,
-> >               *value =3D adreno_gpu->gmem;
-> >               return 0;
-> >       case MSM_PARAM_GMEM_BASE:
-> > +             /*
-> > +              * This is wrong! However it is kept for backwards
-> > +              * compatibility with (broken) old userspace. Older Mesa =
-relies
-> > +              * on this being 0 for ADRENO_6XX_GEN3 up to A7xx, but th=
-e
-> > +              * actual value is non-zero for some A7xx. It still relie=
-s on
-> > +              * it being correct up on A6XX_GEN1 through A6XX_GEN2, so=
- still
-> > +              * return the correct value there.
-> > +              */
-> >               if (adreno_gpu->info->family >=3D ADRENO_8XX_GEN1)
-> > -                     *value =3D SZ_64M;
-> > +                     *value =3D adreno_gpu->gmem_base;
-> >               else if (adreno_gpu->info->family >=3D ADRENO_6XX_GEN3)
-> >                       *value =3D 0;
-> >               else
-> > -                     *value =3D 0x100000;
-> > +                     *value =3D adreno_gpu->gmem_base;
->
-> [Severity: Medium]
-> Does this change MSM_PARAM_GMEM_BASE on A702 from 0x100000 to 0?
->
-> In a6xx_catalog.c, A702 has family ADRENO_6XX_GEN1, so it takes the
-> fallback else branch in adreno_get_param().  However, adreno_gpu_init()
-> excludes adreno_is_a702() from the SZ_1M assignment and sets
-> adreno_gpu->gmem_base to 0.
->
-> Previously MSM_PARAM_GMEM_BASE returned 0x100000 on A702, so returning
-> adreno_gpu->gmem_base here silently changes the legacy UAPI value for
-> older userspace on A702.  If A702 needs to keep the old behavior for
-> backwards compatibility, this branch should preserve 0x100000 on A702.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-b4-msm-g=
-mem-base-a7xx-v2-0-2e079d2b7264@gmail.com?part=3D2
+Hi Leon,
 
-From what I can tell, it seems like the old value was broken on A702
-and it happened to work out because the HW ignored the offset. It
-should be safe to change it, even with old mesa, to a more correct
-value.
+Am 15.12.26 um 10:27 schrieb Leon Romanovsky:
+> On Wed, Dec 02, 2026 at 01:02:23PM +0000, sashiko-bot@kernel.org wrote:
+>> Sashiko has finished reviewing this 3-patch series:
+>>
+>> - Patch 1: no issues found.
+>> - Patch 2 ("RDMA/cm: add ib_cm_reject_pending_connect()"): 1 potential
+>>    issue (1 High)
+>> - Patch 3 ("RDMA/cma: reject a pending IB/RoCE connect in rdma_d..."): 4
+>>    potential issues (1 High, 2 Medium, 1 Low)
+>>
+>> Detailed reviews have been sent as separate replies to patches 2 and 3.
+> 
+> Stefan, any feedback?
+sorry for the delay, I just posted v2:
+https://lore.kernel.org/linux-rdma/cover.1797450146.git.metze@samba.org/
 
-Connor
+It has three patches now:
+
+   - Patch 1 reverts ba88a28b47a7 ("RDMA/core: Force disconnect if
+     DREP and DREQ fail"), as Chuck suggested in the linux-nfs thread.
+     It doesn't depend on anything else, so please take it for
+     rdma-rc, then v7.4 doesn't ship the regression RPC/RDMA hit.
+
+   - Patch 2 is for rdma-next: it reports a DREQ that can't be sent as
+     IB_CM_DREQ_ERROR in ib_cm, which rdma_cm turns into
+     RDMA_CM_EVENT_DISCONNECTED, so the event comes in order with the
+     other events of the cm_id and only for a connection that was
+     established in ib_cm. It replaces Ammar's patch.
+
+   - Patch 3 is a cleanup for rdma-next only, split out of patch 2 so
+     that its stable backport stays small.
+
+The v1 patches that let rdma_disconnect() abort a connection that is
+still being set up will come as a separate series after v7.5-rc1,
+with Sashiko's findings for them addressed and with preparations for
+srpt, rtrs and srp. The cma part depends on "xprtrdma: Wake connect
+worker on device removal" from Li Xiasong, which isn't in linux-next
+yet, and I'll post the iWarp part on top of it.
+
+Thanks!
+metze
