@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797460195;
-	b=mEUDiY/X/kkTpHHJrVMg3wdt1vuHwabMy7wp2HROuSSnAXFsu/v7JYmUut3tbtbUfq+U
-	 FNt1WRifhrWAwyXeKmq51ULKpN32eaDtGWzw5MzTCcFf7NsDZV87y1Btphl/vUbY7B7DT
-	 wFLqRK5YJYYYTli1o0fMcdl4Rw7OCiTWf6xdE9smRCZXRsnjOUhtVzWJ6+RvamoOUMTF6
-	 Ssku47kyAokVmGMgDfynUZ2erCzsqPtJYVeXkz7WYl0e6U85ndLBDF1aOacedwHqrKGyS
-	 chGBH5Rjm+KvF5SsL0cwr4ARr7VIsBC6uSC9yscRl7hSHHzU5Xj/HY8vRdUyUbrG4dg==
+	t=1797460592;
+	b=JBTWhrxibCzT9MmKEC73TZ1AAbGby0o6bTGFnx2LK6UqZqHqWTOh8gvjvU6g7CgUrVs1
+	 ++ESXHpSMPJXRG8SkZ9PNYtf9q7x81tedx5DmLL2f7ynGj3UYq2OclHux0Do2gJ6WN2EM
+	 XxhczFl/dhGGNCVVMXgHTaBa8fi4jVYrkyKLHuQusm75SxmKjx5GDKzjjMyOkoXATzm4+
+	 lIzwSP1fpIpVL1E8R2ucSDPkd9AnJDBwBoJTE9BhM5r7a52EMew03G1SoMw6FvxsZN4CZ
+	 +uOU8+HLaslgIbTG4jqML6YgEtJt27eeDJMgS0g5RsywkHtpBe1Wr3HYmESuncUbvHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797460195;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=6xx06sKExy307UDqjJu0+CHE+e73QX3XNrcN0TXXzcU=;
-	b=NnY1GvDlbGNm1hvWLA+t+9hCIcANuYKvmz5O6Rmv1Q5o8LKly8w/5gNDj44gcScbOLW/
-	 LIEv2SZhzwkiEO1c3ZpQPZYRRpzhYUGSILhH3EmPVBb+OtzJP2iZBxGCr65I0VNm6ywnO
-	 DHpEg+fhrp8tberO+4DiEZqJJ9a3kUaudLimrLEC8kb5Tt0ICdmJYHk9FCpCwKMdXYgOM
-	 GNOp5nYpC77QXF79kXOAsqeESrhhTFxqWMhaqQKLBoNnmVBhZyDuA8Gn3AR4gomLVwLqz
-	 Wf61aqZ8Od3gYSlYHyRIaFBorM4SkjCR4R/GCm1qjsqzndRqkBqaQI6T6nZ8MxQpj+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460592;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=oJcCnsVwprwTvEfKNBEDYBr07OkeJ8DWvP6Uz3is18s=;
+	b=DuhHdHlCTIjTV+faqrMpIbmJXFctVizECDFgSS+OfRJ1HK8E1sMrMpUBNRsg4+JXLK+6
+	 T09f4uWyBLJV2gRj+mJYVssUchcuef5hXrC94z+nFQUfVtYR7r18ztgTAv98V4L0+G/h6
+	 9LHaq51wNSRCertiwI9EOY8nZbjpxuuZm95NHXQ17rv1xvlt0TJlFpeJfvJ5LhQcvl2cL
+	 0YawODF3eDULJPMyThdvz3eDeLC2tQfM2F21ngNremrUh8PJxIL2ZXTeyYdsFrNWpU01T
+	 ptCIeNVjd5IFlEtKKrIJzQyps9DRuydAErg7bvrBoUHdDuGjn307S7SrEtouo85Y9BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bUjgQRYd;
-	arc=none smtp.remote-ip=95.215.58.55
-Received: from mta1.migadu.com (out-55.mta1.migadu.com [95.215.58.55])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=sj3wV0Oh;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B46E606A31D
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 22:29:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B46E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDF53606A320
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 22:36:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDF53606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bUjgQRYd
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=hlLLaZY32RK+ylujKYDf0rvr3fGWhU4AQtmq37GltOw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797460191; v=1; x=1798064991;
- b=bUjgQRYdkfpToxGgGsdkrigW4AMceqjhTu+Fp15v0PntOwZsxfvKIGF6AxG7F4WcZhnck6o5
- 9l97yZ266uWMhEbEz3f7Uj968N52usrPQx2WoMdqWSgoG1Lv3yUseIRMZhV+KUzrNiNHBbmJHx5
- BvCRueWVH3JzYvBETr5XZvHc=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id cc1f8c4b992033ba;
-	Wed, 16 Dec 2026 22:29:51 +0000
-X-Mizu-Trace-ID: cc1f8c4b992033ba
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <d260b233-aae9-4fb2-b13f-4f9f8f142496@linux.dev>
-Date: Wed, 16 Dec 2026 14:29:49 -0800
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=sj3wV0Oh
+Received: from eig-obgw-6006b.ext.cloudfilter.net ([10.0.30.211])
+	by cmsmtp with ESMTPS
+	id dvATxzCusV16Idxblx1Tz0; Wed, 16 Dec 2026 22:36:25 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dxbjxSHKxdTimdxbjxwtQL; Wed, 16 Dec 2026 22:36:24 +0000
+X-Authority-Analysis: v=2.4 cv=VbD3PEp9 c=1 sm=1 tr=0 ts=6b231268
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=fmpRZj5W7RirD4coWK0A:9 a=QEXdDO2ut3YA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=oJcCnsVwprwTvEfKNBEDYBr07OkeJ8DWvP6Uz3is18s=; b=sj3wV0OhLTye
+	1wRgiw9LWpYbJfDW85S7FWbAKorYXZSPfOXkl5zELK7YZbteuSAUkFndNqivI9Tgaq6UrSYuM2SM0
+	Fy6nVO0829naYCEvKpOsUcTSwRJW4ZtLyouHYF65FO+fO3dfVMrcTOuGGQLSr3akynkx88wr6hF9y
+	c+dEWrhhCv5zxJtPT7B475002pitj3Z51KGJMCMFAjyRHBNJI/k4WhJKu4WkrJFB5oaLXQhr/UVGR
+	cFGoRioqhV/5uCkhSGhpyIvQ1/Vtk48zSen5qZT6atUckM+BnQ72/28VCoyJUhPCbcCObmVAUmXTL
+	Z99n0+2bEA2z6TJZGPqpFg==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:40006)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdxbi-0000000244j-39re;
+	Thu, 17 Dec 2026 04:06:22 +0530
+Message-ID: <48094146-51f8-48e5-98eb-8dfcfd687058@roeck-us.net>
+Date: Wed, 16 Dec 2026 14:36:21 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -59,121 +77,216 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next 1/2] libbpf: Set map-in-map slots after all maps
- are created
-To: Andrey Grodzovsky <andrey.grodzovsky@crowdstrike.com>
-Cc: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
-References: <20261214212818.2845650-1-vineet.gupta@linux.dev>
- <20261214212818.2845650-2-vineet.gupta@linux.dev>
- <sashiko-outbox-269497@kernel.org>
- <06c1f667-7dea-421c-b743-69c30fa2b547@linux.dev>
- <CAOu3gNii6Q3ccLLO7RdJcR3NZ6mA5kkZczTPf+ZdTFr4CVBvQQ@mail.gmail.com>
-From: Vineet Gupta <vineet.gupta@linux.dev>
+Subject: Re: [PATCH 2/3] hwmon: (nct6683) Register pwm attributes through the
+ hwmon core
+To: sashiko-reviews@lists.linux.dev,
+ Darren Horrocks <killallthehumans@gmail.com>
+Cc: linux-hwmon@vger.kernel.org
+References: <20261216203352.18448-1-killallthehumans@gmail.com>
+ <20261216203352.18448-3-killallthehumans@gmail.com>
+ <sashiko-outbox-273845@kernel.org>
 Content-Language: en-US
-In-Reply-To: <CAOu3gNii6Q3ccLLO7RdJcR3NZ6mA5kkZczTPf+ZdTFr4CVBvQQ@mail.gmail.com>
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <sashiko-outbox-273845@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.linux.dev
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdxbi-0000000244j-39re
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:40006
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 3
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfLioYDQDcuXJPmaBJnawDIhFHgt+U3pzEXWPE158rQwYnDQ84NnXZRww65SyqagOct1Ocep8v6ObOO/TFYPTkqH3B20gXBn7n28PSioz89jvBk7eL2Dz
+ fCL4NNd+ZcYRh3X/syI6/X8zSlG794fC+JSoJAVj6VEFIZiNIXCT3ozyCgYwTTi2TY8YLndkLfuCfCYO5T1trrwqI74RtjdisNwOA+6jOXZ4PTjSHWE6/8mS
 
-Hi Andrey,
+On 12/16/26 12:42, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] hwmon: nct6687dr_auto_channels_temp_read() sign-extends bit 31
+>    on 32-bit
 
-On 12/15/26 7:41 AM, Andrey Grodzovsky wrote:
-> On Mon, Dec 14, 2026 at 5:24 PM Vineet Gupta <vineet.gupta@linux.dev> wrote:
->> On 12/14/26 1:38 PM, sashiko-bot@kernel.org wrote:
->>> Thank you for your contribution! Sashiko AI review found 1 potential
->>> issue to consider:
->>> - [Medium] libbpf: outer map auto-pinned before map-in-map slots are
->>>     populated
->>> --
->>>
->>> commit 48fdbbc50fd5a03d8d27d01cfbee4f740cac68b9
->>> Author: Vineet Gupta <vineet.gupta@linux.dev>
->>>
->>> libbpf: Set map-in-map slots after all maps are created
->>>
->>> This commit moves init_map_in_map_slots() out of the main map-creation
->>> loop in bpf_object__create_maps() into a second pass so that outer maps
->>> can reference inner maps that appear later in .maps.
->>>
->>>> diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
->>>> index 11768129e5dbf..c8739b8013280 100644
->>>> --- a/tools/lib/bpf/libbpf.c
->>>> +++ b/tools/lib/bpf/libbpf.c
->>>> @@ -5959,11 +5959,6 @@ bpf_object__create_maps(struct bpf_object *obj)
->>>>                                       relocate_arena_ptrs(obj, map);
->>>>                               }
->>>>                       }
->>>> -                    if (map->init_slots_sz && map->def.type != BPF_MAP_TYPE_PROG_ARRAY) {
->>>> -                            err = init_map_in_map_slots(obj, map);
->>>> -                            if (err < 0)
->>>> -                                    goto err_out;
->>>> -                    }
->>>>               }
->>>>
->>>>               if (map->pin_path && !map->pinned) {
->>>> @@ -5980,6 +5975,22 @@ bpf_object__create_maps(struct bpf_object *obj)
->>>>               }
->>>>       }
->>>>
->>>> +    /*
->>>> +     * An inner map can come after its outer map in .maps, so set the
->>>> +     * slots only once every map has been created.
->>>> +     */
->>>> +    for (i = 0; i < obj->nr_maps; i++) {
->>>> +            map = &obj->maps[i];
->>>> +            if (!map->autocreate || map->reused || !map->init_slots_sz ||
->>>> +                map->def.type == BPF_MAP_TYPE_PROG_ARRAY)
->>>> +                    continue;
->>>> +            err = init_map_in_map_slots(obj, map);
->>>> +            if (err < 0) {
->>>> +                    i = obj->nr_maps;
->>>> +                    goto err_out;
->>>> +            }
->>>> +    }
->>> [Severity: Medium]
->>> Can this publish an unpopulated outer map to bpffs before its inner-map
->>> slots are initialized?
->>>
->>> Before this patch, init_map_in_map_slots() ran before bpf_map__pin(), so
->>> a pinned outer map was only visible in bpffs once its static slots were
->>> set.  Moving slot initialization to the second loop lets pass 1 pin the
->>> empty outer map while remaining maps are still being created.
->>>
->>> Loader 1                          Loader 2
->>> bpf_object__create_maps()
->>>     bpf_object__create_map()
->>>     bpf_map__pin()
->>>                                     bpf_object__create_maps()
->>>                                       bpf_object__reuse_map()
->>>                                         map->reused = true
->>>                                       /* skips pass 2: map->reused */
->>>                                       <-- uses empty outer map
->>>     init_map_in_map_slots()
->>>
->>> A concurrent loader that opens the pinned map marks map->reused = true
->>> and skips the second pass, running its programs against an empty outer
->>> map.  If the first loader then fails and unpins the path, the reused
->>> map stays permanently unpopulated for the concurrent loader.
->>>
->>> Deferring auto-pinning (and its retry/reuse path) for outer maps with
->>> pending init_slots until after init_map_in_map_slots() succeeds would
->>> preserve the previous ordering.
->> This is valid and it seems this was also posted as part of a different
->> series. This can be dropped if need, although the improvements with
->> BPF_GCC are worth including from here.
-> Hi Vineet,
->
-> Yes, I've already posted a very similar fix as part of my manual maps
-> loading work [1].
+No quick idea how to fix this. Maybe restrict NCT6683_NUM_REG_MON
+to 31 on 32-bit platforms ? It is a bit hacky, but I'd be ok what that.
 
-Sorry I missed those.
+Thanks,
+Guenter
 
-> Since I'm going on vacation for  3 weeks in a few
-> days, there's no point in waiting on my series. It makes sense for you
-> to proceed with reviews on your version, and I will rebase my work on
-> top and drop my patch once yours is accepted.
+> - [Low] hwmon: nct6683_probe() gates curve attr group on have_pwm not
+>    have_curve
+> --
+> 
+> commit 6ab1d568a410bda9675ee2e8815ff917215c332c
+> Author: Darren Horrocks <killallthehumans@gmail.com>
+> 
+> hwmon: (nct6683) Register pwm attributes through the hwmon core
+> 
+> This commit moves pwmN, pwmN_enable and pwmN_auto_channels_temp from the
+> driver's custom sysfs attribute templates into the hwmon core via
+> hwmon_device_register_with_info(), leaving only the NCT6687D-R fan curve
+> points and step times in the extra attribute group.
+> 
+>> diff --git a/drivers/hwmon/nct6683.c b/drivers/hwmon/nct6683.c
+>> index 041d9cc9a866a..29a491abc38a0 100644
+>> --- a/drivers/hwmon/nct6683.c
+>> +++ b/drivers/hwmon/nct6683.c
+> 
+> [ ... ]
+> 
+>> @@ -1227,17 +1153,14 @@ static u32 nct6687dr_src_read(struct nct6683_data *data, int ch)
+>>   	       nct6683_read16(data, reg + 2);
+>>   }
+>>   
+>> -static ssize_t
+>> -show_pwm_auto_channels_temp(struct device *dev, struct device_attribute *attr,
+>> -			    char *buf)
+>> +static int nct6687dr_auto_channels_temp_read(struct nct6683_data *data,
+>> +					     int ch, long *val)
+>>   {
+>> -	struct sensor_device_attribute *sattr = to_sensor_dev_attr(attr);
+>> -	struct nct6683_data *data = dev_get_drvdata(dev);
+>>   	u32 src, channels = 0;
+>>   	int i;
+>>   
+>>   	mutex_lock(&data->update_lock);
+>> -	src = nct6687dr_src_read(data, sattr->index);
+>> +	src = nct6687dr_src_read(data, ch);
+>>   	mutex_unlock(&data->update_lock);
+>>   
+>>   	/* Bit n of the source register selects monitoring channel n */
+>> @@ -1252,7 +1175,8 @@ show_pwm_auto_channels_temp(struct device *dev, struct device_attribute *attr,
+>>   	if (src)
+>>   		return -ENODATA;
+>>   
+>> -	return sysfs_emit(buf, "%u\n", channels);
+>> +	*val = channels;
+>> +	return 0;
+>>   }
+> 
+> [Severity: Low]
+> Can assigning u32 channels to long *val emit a negative value on 32-bit
+> architectures?
+> 
+> nct6683_setup_sensors() allows up to NCT6683_NUM_REG_MON (32) temperature
+> channels, so bit 31 of channels can be set.  Previously
+> show_pwm_auto_channels_temp() formatted channels with "%u\n", whereas
+> hwmon_attr_show() sign-extends long val to s64 and prints "%lld\n".
+> 
+> On 32-bit platforms where long is 32-bit signed, a mask with bit 31 set
+> would be reported as a negative number (for example -2147483648 instead
+> of 2147483648).
+> 
+> [ ... ]
+> 
+>> @@ -1428,29 +1339,11 @@ static umode_t nct6683_pwm_is_visible(struct kobject *kobj,
+>>   	struct device *dev = kobj_to_dev(kobj);
+>>   	struct nct6683_data *data = dev_get_drvdata(dev);
+>>   	int pwm = index / NCT6683_PWM_TEMPLATES;	/* pwm index */
+>> -	int nr = index % NCT6683_PWM_TEMPLATES;		/* attribute index */
+>>   
+>> -	if (!(data->have_pwm & (1 << pwm)))
+>> +	if (!(data->have_pwm & BIT(pwm)) || !(data->have_curve & BIT(pwm)))
+>>   		return 0;
+>>   
+>> -	if (nr >= 2) {	/* fan curve */
+>> -		if (!(data->have_curve & BIT(pwm)))
+>> -			return 0;
+>> -		if (nr == 2)	/* pwm_auto_channels_temp */
+>> -			return (data->src_writable & BIT(pwm)) ? attr->mode : 0444;
+>> -		return (data->curve_writable & BIT(pwm)) ? attr->mode : 0444;
+>> -	}
+>> -
+>> -	if (data->have_fan_ctrl & BIT(pwm))
+>> -		return attr->mode | 0200;
+>> -
+>> -	if (nr == 1)	/* pwm_enable */
+>> -		return 0;
+>> -
+>> -	if (data->customer_id == NCT6683_CUSTOMER_ID_MITAC)
+>> -		return attr->mode | S_IWUSR;
+>> -
+>> -	return attr->mode;
+>> +	return (data->curve_writable & BIT(pwm)) ? attr->mode : 0444;
+>>   }
+> 
+> [Severity: Low]
+> Should nct6683_probe() now gate nct6683_pwm_template_group on
+> data->have_curve instead of data->have_pwm?
+> 
+> Now that every attribute left in nct6683_pwm_template_group is hidden
+> unless data->have_curve has the channel bit set, nct6683_probe() still
+> sizes and registers the group based on data->have_pwm:
+> 
+> drivers/hwmon/nct6683.c:nct6683_probe() {
+> 	...
+> 	if (data->have_pwm) {
+> 		group = nct6683_create_attr_group(dev,
+> 						  &nct6683_pwm_template_group,
+> 						  fls(data->have_pwm));
+> 		if (IS_ERR(group))
+> 			return PTR_ERR(group);
+> 		data->groups[groups++] = group;
+> 	}
+> 	...
+> }
+> 
+> On boards without NCT6687D-R fan curves, this allocates persistent devm
+> memory for 16 template attributes per PWM channel and registers an
+> entirely hidden attribute group.  Checking data->have_curve and passing
+> fls(data->have_curve) would avoid the unused allocations.
+> 
 
-Thanks for the feedback. I'll address them in v2 and post.
-Enjoy the vacation.
-
-Thx,
--Vineet
