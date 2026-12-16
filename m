@@ -1,87 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427415;
-	b=A96KCbrv5T6TafyRqd2ZHbtR5viAeAanI+UHuKl6AqZGLsM5mASnddnbHXN/fbYOPw0x
-	 xVdWC84P6zduU+Kkt09ecOk0rM3cYcp7TdqtbnYqg6IH7BPToFNrr9li3xC2JFknAvWU6
-	 eN6n5I0kqcdBCS7/uMYwVEwZ2Kk7XibmS80t7XOMSxs9IUXfSXLl+uh23pjFSkUuINMTT
-	 SaIL9DZT7UpFn4xfRvIMu4PhRjO2GnynbsUY18eZyqD542fvYDpVUMLknuNX7n2H6BykC
-	 BvaKBGMYKvavEtnfZG6Dg/5vNjmyHK8+LSG2K1GWB5bNmVhl4M3LvDFU7Ro2lP+u4HQ==
+	t=1797428311;
+	b=xOvNeggWLCWDMamLGc2qrnJB8tWxiIE21c8uCm3n7mebhCB/xV2hNtQI1a9b7VdTRw94
+	 MdcaV79YjoRC6kUwZyIdxU7zATlU9LUI1wAIVb8ZN6QbcMUFqRiMAyz0w4yR7lfiMwCcX
+	 vZhTX96CLy4CSGghz2woB7FSUcdrNmSeP6dyo4EendxcdQLMbKbdjoO0PJPeBBVpSUxMm
+	 UNup9HFNSS20NOFr2FYSGZlySuqUWS32TdyaNYvUfOQSAtQ7rtUygtOzXGp0ZTj8eA7NB
+	 Aye/cA3lduHn7MWWLuUBeaTvE9Vx3dBXWs80Nqoah/qBSU3dSauzzHkHd0mtAzb+rmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427415;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KOe3zBzsq+FTm9ft1tIt2EBU4MdtYsPGvCKAG89Pm48=;
-	b=Hvwx1lpo9hiKZLm9OJmge4rSddY8d5gXtqsuPXsrLbhm6Mulj5FxXaheT+vcEp2GaYgK
-	 o97fX/pWSjgC7XUYhwXvphWrYE1G/6H+sGRnNODFN05bj9UxiW1KM8sQRUCBrbT7fPFJl
-	 dvQ2aYWqJDWQqR59Qy3dXQICOJRlSdU8qn9F15qNE0Xc3vsPgKbtdFHvQT6/naxmoxa1v
-	 ptZ0VI5pkYKXxdeNPFRaAbvNIZ2J2iBI3bzJJc87fG3MM72WS/Ca1LYEcjQOiuhO22Dqb
-	 iHne0UOGFxrrcZiUkfE1nU1Fyh6l71j66YDb4BpoxUdL+9n5yr0LJnEstlYv0GxpNjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428311;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Qg5g751nEcppyBkFhtm0DZixYxY+goht5cl4ItREgzw=;
+	b=L6ZTwkgMZC+id9+Pht9gPqVnCpsgYj69oyCd8N8GZtG8X8N8ebN7kNebH4Tc/WKEh6y+
+	 NpTlvBaOKZ8C2GN0xjUgb7IeCPI9AAioqSEcPRXU7/CYiGncO8pKNLKvH1DHeUfR2Wzm6
+	 Ysd11GDUY9bELYVajXx3Q4nDFto2qGFoh/0MUIA+bk+O8q905JlXxr1AhV/EasMOoShXT
+	 KBhoPMpOeL9d6UXS1XlxXn7k/vz+RTJ5g5rRj0YTiOFJHL7CI606iM1fvbIWcw5P/SxKw
+	 qLFJDLSLuqreoDMQBiDGIKUmWgfRJMEpHZZb1fDCDA7eYB7BZBCszmwRwwlqQzSumqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGDbjPYD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UQhp0wRO;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E527606A324;
-	Wed, 16 Dec 2026 13:23:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A70606A338
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 13:38:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8A70606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGDbjPYD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 654E41F01562;
-	Wed, 16 Dec 2026 13:23:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797427414;
-	bh=KOe3zBzsq+FTm9ft1tIt2EBU4MdtYsPGvCKAG89Pm48=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hGDbjPYDOkX/kK1wQWCc9XUWKCj25DD2fD9rDYpsiOSFO3vLWOymgVVdvUUL0oKpK
-	 hvYHMkGMr0Htexg0+rLS0joKqsCsPfsmOzs1C3IhBJKRjoWMqCnwYEboQmDep4pcLH
-	 rOVZ0GLq7releOVDsF25ScnXjN/y8Q/+SCUaWs8pzjlu2fABKLsGS3JD7pd6jy8X8C
-	 fyP3a2RdnIdxBSskRHPDNz0yrQ9j6PKV3QUNSun3l8kPNSD+j4lL1kIDCJg+Ysiwc9
-	 Gn/Zd0KsxE1ksoxr4NFWyZgaZE+31JcD5TUIugZ+YxmQFwMfbPdCzmkcnr/tgycjlU
-	 K7HfR2a2wzCtQ==
-Date: Wed, 16 Dec 2026 13:23:23 +0000
-From: Lee Jones <lee@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
-	Ihor Odainyi <pv4k@odayny.com>,
-	Antoine Sidem <sidemantoine@gmail.com>,
-	Aditya Garg <aditya.garg@linux.dev>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-pci@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-hwmon@vger.kernel.org,
-	linux-leds@vger.kernel.org, mfd@lists.linux.dev,
-	linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 14/14] mfd/macsmc: add ioctl to access smc keys
-Message-ID: <20261216132323.GP87716@kernel.org>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-15-atharvatiwarilinuxdev@gmail.com>
- <sashiko-outbox-250013@kernel.org>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UQhp0wRO
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4eb1151b3easo347638f8f.3
+        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 05:38:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797428309; x=1798033109; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Qg5g751nEcppyBkFhtm0DZixYxY+goht5cl4ItREgzw=;
+        b=UQhp0wROh7dAx/SoP4YuP6SPQKidF2mbnZZpEXoGXFQRDqvqnBOVgBTPbj6UrZ8flw
+         B3CjBTaeoPmSyzGgTUslQ8cv8M6svlLbqwhvswCAUyF8JVFI5OH5EvvC3pHeygUaTBDz
+         x7Jf7aQGhNstV8VrJXFKpkWH+ETjM2oMuzvZdMBY36YGVSNwZYQh5vaehJyoHg9Ofkp4
+         28aIHsrW9CFz48GXpP6Fr/dwDwYtcU1sggkLeKH3tNMjxjPQIqd21uct64XXmXSkhmvU
+         Pv79sSd+SXVZBMATBH/Iw8w1brK71Oesuy4YDZUBm7Avqugrp627dZFgGOXy7y3IV+rC
+         GM5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797428309; x=1798033109;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Qg5g751nEcppyBkFhtm0DZixYxY+goht5cl4ItREgzw=;
+        b=SQ/ijraptQzsT29SIb4/G81tkYxqNsSyu2A01DnlArsof485nIZ/lfDgTUrTU6v7zx
+         JTupqCEO0acMs1MUiJViytUt1GP2gEv7860kwpPO3A723iz1/AMmrp82HG89A46yA+Ef
+         U1Q8vRi06QJX0wBcDlZjH6r+kx6vpRC/AkWzQEw+/GggTYMeYEey5bHZw/S9wWowbxDx
+         YtqSEbED2XSBkeXxcCidzJ4RyXWfaiYIAfl1AgScZlKFoboCMCr/qw3RLPmxUPQE2u2Y
+         yA1HJnD+dy8TYaA8953/Wi3XHW9hgMdJurNYmhwA15iHydbImrR3UxlOqANBjfuhpXdx
+         eCcQ==
+X-Gm-Message-State: AB4q+uGoO0pgtvSqEezSDoL9/deu0Vvdny+E5QjvEnvfK0tK7f6DdJFa
+	Dx8Yv5TYvpOxBjNG4R17cq0QXodUxlpYCI95bnSzDOcWY0PHJcmlObABxaSFNgkjWk0=
+X-Gm-Gg: AZFdTZfODCWR9gRZzR0MKWW3OLPlk/U5ZuLhTh5ZWSv/B6PCRv/NtQlq3ODMI49s9aM
+	1yspPxfz7wLwahTKXDYGNFft6lFlsSlou6tKFeholplKNM6b7Z93qH4wcg4N1QMxjaX9hR63qoI
+	D9RSakTopm0KuxFWuTdz5o+fl/lNMKAeUqeCn75MO7QEDdV2R2dPEc2z4Bo5L8T+6yh1pxVdy9t
+	lx4MwDmBwC8ctSlVUylrg5LquobyUC8dXWBWASgPr9p5beFNdok972pmdel9/YGhHE8vQ5yELlD
+	rtuNt0tBVLyGnxM5NB8iu5NDx/04WsHVLYhNQ6uaoqDF22BOhdfo8m7zJvVAa30OzC23pAgfu6A
+	bjq2paPGvlWueEGcG/7DDyjdch9TmzzAXXlIEsRECKZUJbmkgvC1a1SPmEQ+otuVUncyy60OF42
+	NuqPoX2OKGWEa8qmRVweZ7ZOVsnawSXOgXigQzHSBga+bGj3eGzqN8kGjCoXgC5P7Gi4scAYVn1
+	urI51mJUeGzhbFfgHt24WURgEWvxaf3SZBVKyzJXD5QAAcuFEd0ItqrAGNlq3zKXPQAF1ezt8NA
+	S0S+bqdMyCvbPizqRzj2wb5WQmsFIcMs0rTbqr+AzeqYDxQ9FLZ2
+X-Received: by 2002:a05:6000:2285:b0:4ad:5e91:8fcb with SMTP id ffacd0b85a97d-4ea7f94d287mr3899716f8f.25.1797428309273;
+        Wed, 16 Dec 2026 05:38:29 -0800 (PST)
+Received: from pathway.suse.cz ([176.114.240.130])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ab0csm6285933f8f.7.2026.12.16.05.38.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 05:38:29 -0800 (PST)
+Date: Wed, 16 Dec 2026 14:38:26 +0100
+From: Petr Mladek <pmladek@suse.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: sashiko-reviews@lists.linux.dev,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
+	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
+	Breno Leitao <leitao@debian.org>,
+	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
+Subject: Re: [PATCH v9 07/18] printk: Iterate registered consoles for delay
+ suppression decisions
+Message-ID: <ayKUUv1gra5to67I@pathway.suse.cz>
+References: <cover.1796617059.git.chris@chrisdown.name>
+ <1d31d23ffb33cc05170d84dcc2d688233f86b2d4.1796617059.git.chris@chrisdown.name>
+ <sashiko-outbox-253301@kernel.org>
+ <axtvsVLQbXgNWUZW@chrisdown.name>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,46 +109,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250013@kernel.org>
+In-Reply-To: <axtvsVLQbXgNWUZW@chrisdown.name>
 
-On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
+On Thu 2026-12-10 22:36:17, Chris Down wrote:
+> sashiko-bot@kernel.org writes:
+> >Should this loop skip unusable consoles with console_srcu_read_flags() and
+> >console_is_usable()?
+> 
+> Without this series printk_delay() doesn't look at the consoles at all, so
+> a message is already delayed with console=null or while every console is
+> suspended. This patch only stops delaying a message which every console's
+> loglevel filters out.
 
-> Thank you for your contribution! Sashiko AI review found 17 potential
-> issues to consider:
-> - [High] mfd: macsmc: use-after-free in apple_smc_fops_ioctl() after
->   device unbind
-> - [Medium] mfd: macsmc: IOCTL_SMC_WRITE ignores FMODE_WRITE on /dev/smc
->   fd
-> - [Medium] mfd: macsmc: missing APPLE_SMC_WRITABLE check and late
->   allowlist validation
-> - [Medium] mfd: macsmc: raw /dev/smc ioctl UAPI in MFD core with
->   undocumented allowlist
-> - [Medium] mfd: macsmc: commit message mischaracterizes 6-key write
->   allowlist
-> - [Medium] mfd: macsmc: Missing index bounds check in
->   IOCTL_SMC_GET_KEY_INDEX
-> - [Medium] mfd: macsmc: apple_smc_probe() omits OSWD and NATi for
->   macsmc-wdt
-> - [Medium] mfd: macsmc: kernel-only BIT() macro used in UAPI header
-> - [Medium] mfd: macsmc: UAPI ioctl structs have implicit padding and
->   32-byte key cap
-> - [Medium] mfd: macsmc: unconditional /dev/smc registration and
->   unfiltered key reads
-> - [Low] mfd: macsmc: return -ENOTTY for unknown cmd in
->   apple_smc_fops_ioctl()
-> - [Low] mfd: macsmc: implicit padding holes in new UAPI ioctl structs
-> - [Low] mfd: macsmc: commit subject violates MFD prefix and
->   capitalization rules
-> - [Low] mfd: macsmc: invalid SPDX license expression in UAPI header
-> - [Low] mfd: macsmc: apple_smc_fops_ioctl() returns -EINVAL for unknown
->   commands
-> - [Low] mfd: macsmc: ioctl magic 'S' conflicts and lacks
->   ioctl-number.rst entry
-> - [Low] mfd: macsmc: commit message misdescribes IOCTL_SMC_WRITE key
->   allowlist
-> --
+Fair enough. This is a pre-existing issue and might be fixed separately.
 
-Plenty for you to work through here.
+> I'd like to keep it to that. The plan is to move the delay into the
+> console flush paths [0], where it only happens for a console which is
+> about to print the record, and that takes care of this case as well.
+> 
+> [0]: https://lore.kernel.org/r/aTw-nkRkuzQbFiLm@pathway
 
--- 
-Lee Jones
+This sounds like the best solution. Note that we might still need
+to add some special handling for ttynull. But it is only nice to have.
+
+Best Regards,
+Petr
