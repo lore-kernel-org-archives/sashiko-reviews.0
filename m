@@ -1,49 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400740;
-	b=XwGEYJvT0HgNyxFZeHyRtrexdn+x5fT61tLvZJNfwdi45pWdX6pa5ly3vLy+1JUsqUVa
-	 mkEDHwV5W+yiOEzNhVl5+RbckO6UZPMWkZ7zKo8g0fATf8JterbNcVwo5g9qp+uob3uU8
-	 XVzimej2ZfzIj1omNyNY3ia9lSCtbRZOUgZPvEq8pNkjKZPo8hoU38yWEwkZSsiP9DRvP
-	 /MaSHUjL9bTHkvtuOypLmY+nVeiGWZUcleI647c5ytmqeVfthD7CKC2qPf6t1ktRIya4G
-	 p7CY4nNHK0fNfKBBR3x5uBTJbp4pvdomQpNuj9/4G3q2wCzHgVBpK3WquhtzJOKc1FA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400740;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=wNpWbLim65ynZP5m24kMIewBcR/DS6OG1Nr8yjNC16I=;
-	b=r+ZGUmi2oc/wqYiT1g8vZQnos6wLKt0bWd3Wtp4ldICHUfzx2eNmuoR86S6rQO3J3CCN
-	 ZbUNIi5UVhzIGhtNjRBDTEEP1BnfSgwwO+FSiMJj7x+92CLNBPXY04qQOJp4KH8JyDyIn
-	 GSILvG0AhlozoR21FqU6GNyCm2O0ufdZ9hctD5UfalDR3fzAmityKYSH53a8AJSEEAeJo
-	 Bfvd8pW8H5GzHMK5Sd8qoehXVFQguHy//Bo8hTrh7fhMMX8P4l9IQgnypfvYctum7jbbe
-	 sv4c5K265Vl5O0Op2jdjys16EruKw9Wj3idTdk1+dcpu6rI+1xuD87c29LAqEZRlCLQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=fdyPNgTQ;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797400952;
+	b=aD0N9orXVE3SyxmMaVLPXGzCIfzp6gY3mRW0jhZw4UefVDYIGbcPTd6ZzMuwkz8TDden
+	 5+pTLo6sepE6PZ3MmoslfdGpHNuTxuRoeEhLM4ObHL6vN5aqcbTTi0l3/5aqcaj2YY37c
+	 8FPSjDIwfBmPQfmXevbL5S4GW0wF6nBlhwFrytaZ3RKwT5fIwrH6KosTzwdsD8lZfPvht
+	 K0TA8tC9TzFCYqzf2M4JvMkT70mxJbSlCXPNKkZ+PlH6chOe1EMiyjnYV8+nyeZuKUq6k
+	 rkTYNWhMEohmGmfn0xAjqj/1X2HDTv/zmDv7PlyOWZpwYclbZQVcJnG+Ju3NHnMzgqw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400952;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=xS20rag3NkraQa8bx76RQ3sJV2CU2CSUmyarRYZaX0I=;
+	b=SbAEFK05tC4hLSUMZ4mqlQstqNWwr7f3/KzI1Tk5UpXhR00oqPjRyRH3r8oq62+0BEej
+	 WNsSm71zXqgKNqxSIvxV9RZI7DMBEBi7+syl3JnsVXlWJDkSFwRReHEKFjA7gbJuysI+5
+	 fxb44PZuPTQ6cHEX0FqzdY29Qup96uBmhClVMDu5hmEs/J5aXklxywLfN69dN16XjMi5y
+	 Ah5aQvol7gOpfPkdI4qq5PHNNlaq8wceCJTEj7+4ef0ZyXs1c4sgRvfRgpvNon0dp1cUK
+	 N+RdXKWUqG0TwSxolkAKn5dNPEVpp8bJ1XZIMm+mlAgYiy+T54quBXKP85mk2ZbvN3w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lniHdbYT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C48B606A31D
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 05:58:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C48B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B60F606A31F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 06:02:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B60F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=fdyPNgTQ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797400735; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=wNpWbLim65ynZP5m24kMIewBcR/DS6OG1Nr8yjNC16I=;
-	b=fdyPNgTQ1wjWbX7lAsGpfoS1S3AbVVuuF8jFPEkX4gCFW59BSEHQ39lXbMdHHDcHIKQ6F24kyJM8+pix2ziLBY4Mzaihzrc0eLJM/U7yz43sFN6hYLJP7aPCNyi/ij6y67qHTYj+zFACt0C5YTQqYma8DVjECvr3/uCJPBGm7kg=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=kanie@linux.alibaba.com;NM=1;PH=DS;RN=2;SR=0;TI=SMTPD_---0XHWudw6_1797400733;
-Received: from 30.178.68.239(mailfrom:kanie@linux.alibaba.com fp:SMTPD_---0XHWudw6_1797400733 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 13:58:55 +0800
-Message-ID: <74870af1-825d-42f1-bcc5-2c9a3645034f@linux.alibaba.com>
-Date: Wed, 16 Dec 2026 13:58:52 +0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lniHdbYT
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1a3c08d6928so2426231c88.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 22:02:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797400951; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jsl4c9hkOtPCB7Gt0B+L60V9SRq0QrKL8+FzgJZ93dneq7wYyO98Y1Qe/pRemb4TWg
+         JE+FqkbzYdTEKk4iNMyOJvRJeg7NnvJLtjycmiKmw+cUmYupnJ4hS6625bdW5+Yuu0RU
+         mesJYF/SOuuIWeCnnRBdXKOWiZUiAqJp3fTsZmDj7GBOgNSfT41idseUvc1rShBvgPya
+         O61TVizpkLO8J57Nyv9C5KqKiY6Jk422C1qeSGUeGIN8pljUg2jMeegPX/eEUBcfS7wc
+         qzEHhoUk4YuUF8i/dhfRVHteh5NlyN5N5UIClULNNvVL9pOu88E7bbAtgOK6OikhUXlM
+         GlGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=xS20rag3NkraQa8bx76RQ3sJV2CU2CSUmyarRYZaX0I=;
+        fh=uA360uvxR9S0K/Y4Lovo7aIaGlBwzVBnnb2BKWupr/4=;
+        b=oM6Im6lM9wryCw/Ns8uWN0+UFetrgGxlf28CSPBUOYIzMCi1wAtVxie93z4XTioTwc
+         h8rk/S6yOKg4h+vU5pv6yIhu4/Y1k/DOzTYb9osoRIDQTMBMcQOaZeRI3J5vIwzoe4zm
+         J32tj0RgmDsUK+UERhLG/QOA39eg1ltF8qADIobtt3qMzt7PwLtn3TnAsAG66RYIE57b
+         TGdv9Y2kvLcWiWFhvHvPm/XM0EALFkvuQ+3vnVU4iyaVj1vuHs4CbEYPo1Rv6ZACIrtV
+         f1KYQGCtKeOB53WCyAYOimDL2Iq6qkqzPW07Y2s8wzyqAcaKn1ecXvUQXHDQ496w/idq
+         3XhQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797400951; x=1798005751; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xS20rag3NkraQa8bx76RQ3sJV2CU2CSUmyarRYZaX0I=;
+        b=lniHdbYTmpMA+hK8+Wk1ITIC0Ue9qtW5d850OwbpozuB/EUG6v/C/2vCq8kUebJEHj
+         xmWk7Wl3X2fjtbzu9cvMI74fAzbw3+jhiE95Syi/8DsckxFb0Z/KU+I8Axn1TR/5E3bn
+         h4azCqic2vL8aIFeGTjHR+q3C/au6e7ZEwTnU9wl7HtNNR0dLBjv4U3/Efm8DC+09+Wi
+         lUNoedO6x/pD4Gtq5rN/3rH2dhq73hN3IxtaJGUvgj5GjjESiKeBFoxKz/8roKtJoJKX
+         hd/jsRnKwc7yW6QDd8hi6ccOQVaRDbWLTwL7v4Ba7x/HrMOVpWnR0EflpiIXHgNxacw1
+         6+Cg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797400951; x=1798005751;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xS20rag3NkraQa8bx76RQ3sJV2CU2CSUmyarRYZaX0I=;
+        b=Wpm3c/Gs28hlfZbAF1aTy2bKd1o3Ktcjy0y1lYX2S8xiqkWY520RQpAk9dGpv/l7Ue
+         397LSZ9HU+j02aylE4rifMYF67PjtFjIw4Oy2PczD4pwfggTXnwQGkBgsflRz7Xn/xgf
+         r/88Eh+tw/O2PJigPHJe0Bl7d598YS0ojQgL4IuDy9k2py3m+/rbz3oLRxpXnwZxXIRt
+         Px/t/PtJ//xFe1svm1+SEwvme1z+mqvEGK/9NogGs5xmbTSEOfssoQjUfZx1Pm94Mgv0
+         L2szGHchD2AA5EgXH+sF0h31hWKmfpxtfyhQJdqkMqAb5yE3po9/un+LYtPd2jg8K0Dg
+         GtFQ==
+X-Gm-Message-State: AB4q+uGRVNPC6bRtCWt6sPoLADh4X7x3D1X/spIVN8fa9Y+Km/tKknzz
+	5T7bUPUqap7hz5k+kYexeILDWaZ92D0wr3sXJ67hyhZuSke/xSZsMlEflVMZLq0uq+2WGBJcVPE
+	nbggVhDCYqVYJXBxkYrxkZQ3ZhqwuMdzO3NMiMU6r9uXC+ozn/2yk+Ag7
+X-Gm-Gg: AZFdTZdbyr6kq04xpylzDzjSp1HsA13P34OjgCKharGOV92H6NFgz9x/nsH2go0SoFj
+	ZnYVeaOswq0dF3VinR0HwR9gjbkdXTL6IMQziU8QhyZZHLIqEGMO9hGCbMqdWN60de2MHL2P2Q4
+	IttYd4o8jt/SCvGWR+vEWhqCyddI/MGxPvtpxZi9cdySbQDWMXG5beFLksoLWFewHMwQPXz5IyM
+	SxeFd4uBKMBk+9ZF/8IRL/bZxmSH7YX0HMuYbVMLlDGqTKzatmKMJXEQ/EIrR24ndGRBEqw7u8m
+	u61/+/lZ3BVmizvvYkHZBN7TZ67sn1IHTbh598w+wQMsLDLCtfwplCH6FmRY3Q8Vy5c6Kolqvst
+	K13UaEESvHPSq3hd9nefqcVTWvaQiZVMqdDR+I5k02E1RAtjNpgrt+wBuaM4XWi7fMJK/w5dwnB
+	KRi4H06fsMEZ7U7U6HZGVDsJgVTU2XVSCUyCpbKAc/oRiBtSKVgVBDfn3ynBogeSOceGAnViob+
+	UytcD9GdsZN8//xQhKJJI9MomyG
+X-Received: by 2002:a05:701a:695e:20b0:1b8:fd6c:9cf1 with SMTP id
+ a92af1059eb24-1b8fd6caae2mr1089994c88.6.1797400950477; Tue, 15 Dec 2026
+ 22:02:30 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -53,142 +105,81 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 4/5] nvme: multipath: update the ANA state of a
- namespace path under ana_lock
+References: <20261216054342.1697307-1-kuniyu@google.com> <20261216054342.1697307-2-kuniyu@google.com>
+ <sashiko-outbox-272231@kernel.org>
+In-Reply-To: <sashiko-outbox-272231@kernel.org>
+From: Kuniyuki Iwashima <kuniyu@google.com>
+Date: Tue, 15 Dec 2026 22:02:17 -0800
+X-Gm-Features: Aa3M54r2Ywt-3Fo_UMB3sTN2KdYeKUP_oiOraqtNGvTDB-Poa56CGF10044R4pg
+Message-ID: <CAAVpQUBO6ZTA87qoJOP4fNLUX4mZ8uEVCutPY9iZqxwP_q9atw@mail.gmail.com>
+Subject: Re: [PATCH v1 bpf 1/3] bpf: tcp: Don't skip bpf_skops_parse_hdr() for
+ 3WHS ACK of Passive TFO.
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-nvme@lists.infradead.org
-References: <20261216035925.3972285-1-kanie@linux.alibaba.com>
- <20261216035925.3972285-5-kanie@linux.alibaba.com>
- <sashiko-outbox-272053@kernel.org>
-From: Guixin Liu <kanie@linux.alibaba.com>
-In-Reply-To: <sashiko-outbox-272053@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Cc: bpf@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-在 2026/12/16 12:11, sashiko-bot@kernel.org 写道:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] nvme: unlocked clear_bit(NVME_NS_ANA_PENDING) in
->   nvme_finish_ns_ana_state()
-Fixed in v4.
-> - [Low] nvme: Fixes tag cites 0d0b660f214d instead of 489dd102a2c7
-Changed in v4.
-> - [Low] nvme: Cc stable fix ordered after and dependent on tracepoint
->   commit
-I will change this patch to unmber 3 in v4.
+On Tue, Dec 15, 2026 at 9:59=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] bpf: tcp: bpf_skops_parse_hdr() runs before tcp_ack()
+>   validates TFO ACK
 > --
 >
-> commit 8b9b6289ba33bde74a55d1a3e61d5855ae90dca2
-> Author: Guixin Liu <kanie@linux.alibaba.com>
+> commit fb9615dc425d4343a99b172d0e40c7250cffc5b7
+> Author: Kuniyuki Iwashima <kuniyu@google.com>
 >
->> nvme: multipath: update the ANA state of a namespace path under ana_lock
->>
->> The ANA state of a namespace path is written from two places: by the
->> ANA log update, which runs with ctrl->ana_lock held, and by
->> nvme_mpath_add_disk(), which looks the state up under the lock but
->> applies it after releasing the lock.  When a namespace is added while
->> an ANA log update is in flight, nvme_mpath_add_disk() can overwrite
->> the newer state with the one from its earlier lookup, and the
->> nvme_ana_state event then reports the state from before that update as
->> the old state.
->>
->> Apply the state under ctrl->ana_lock in nvme_mpath_add_disk() too.
->> Only the state itself is written there: nvme_mpath_set_live() can
->> issue I/O to the namespace, so the path is activated for the new state
->> after the lock is released.
->>
->> Fixes: 0d0b660f214d ("nvme: add ANA support")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
-> [Severity: Low]
-> In 0d0b660f214d ("nvme: add ANA support"), nvme_mpath_add_disk() still
-> updated the ANA state while holding ctrl->ana_lock.  The unlocked update
-> was introduced later when nvme_lookup_ana_group_desc() was split out.
-> Should this trailer instead be:
+> bpf: tcp: Don't skip bpf_skops_parse_hdr() for 3WHS ACK of Passive TFO.
 >
->   Fixes: 489dd102a2c7 ("nvme-multipath: fix deadlock between ana_work and scan_work")
+> This commit stops skipping bpf_skops_parse_hdr() in TCP_SYN_RECV when
+> tp->fastopen_rsk is set so that the 3WHS ACK on a passive TFO socket can =
+be
+> parsed by BPF sock_ops programs.
 >
->> diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
->> index 29b659177c251..a907036610b3c 100644
->> --- a/drivers/nvme/host/multipath.c
->> +++ b/drivers/nvme/host/multipath.c
->> @@ -905,7 +905,11 @@ static int nvme_parse_ana_log(struct nvme_ctrl *ctrl, void *data,
->>  	return 0;
->>  }
->>  
->> -static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
->> +/*
->> + * Must be called with ctrl->ana_lock held: the old state read here has to be
->> + * the one this update replaces, even when another ANA log update is in flight.
->> + */
->> +static void nvme_set_ns_ana_state(struct nvme_ana_group_desc *desc,
->>  		struct nvme_ns *ns)
->>  {
->>  	enum nvme_ana_state old_state = ns->ana_state;
->> @@ -916,6 +920,10 @@ static void nvme_update_ns_ana_state(struct nvme_ana_group_desc *desc,
->>  	ns->ana_state = new_state;
->>  	if (old_state && old_state != new_state)
->>  		trace_nvme_ana_state(ns, grpid, old_state, new_state);
->> +}
-> [Severity: Low]
-> This patch carries Cc: stable@vger.kernel.org, but this hunk depends on
-> the trace_nvme_ana_state() and old_state context added by commit
-> "nvme: add a tracepoint for ANA state changes" earlier in the series,
-> which is not marked for stable.  Ordering this fix before the tracepoint
-> patches would let it backport cleanly without conflicts on stable trees.
+> > diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+> > index 61f42203dd296..1c6dfd73d9ec0 100644
+> > --- a/net/ipv4/tcp_input.c
+> > +++ b/net/ipv4/tcp_input.c
+> > @@ -165,6 +165,9 @@ static void bpf_skops_parse_hdr(struct sock *sk, st=
+ruct sk_buff *skb)
+> >        */
+> >       switch (sk->sk_state) {
+> >       case TCP_SYN_RECV:
+> > +             if (rcu_access_pointer(tp->fastopen_rsk))
+> > +                     break;
+> > +             fallthrough;
+> >       case TCP_SYN_SENT:
+> >       case TCP_LISTEN:
+> >               return;
 >
->> +
->> +static void nvme_finish_ns_ana_state(struct nvme_ns *ns)
->> +{
->>  	clear_bit(NVME_NS_ANA_PENDING, &ns->flags);
-> [ ... ]
->
->> @@ -1490,10 +1500,12 @@ void nvme_mpath_add_disk(struct nvme_ns *ns, __le32 anagrpid)
->>  		mutex_lock(&ns->ctrl->ana_lock);
->>  		ns->ana_grpid = le32_to_cpu(anagrpid);
->>  		nvme_parse_ana_log(ns->ctrl, &desc, nvme_lookup_ana_group_desc);
->> +		if (desc.state)
->> +			/* found the group desc: update */
->> +			nvme_set_ns_ana_state(&desc, ns);
->>  		mutex_unlock(&ns->ctrl->ana_lock);
->>  		if (desc.state) {
->> -			/* found the group desc: update */
->> -			nvme_update_ns_ana_state(&desc, ns);
->> +			nvme_finish_ns_ana_state(ns);
->>  		} else {
->>  			/* group desc not found: trigger a re-read */
->>  			set_bit(NVME_NS_ANA_PENDING, &ns->flags);
 > [Severity: Medium]
-> Can nvme_finish_ns_ana_state() clear a NVME_NS_ANA_PENDING flag set by
-> nvme_failover_req() before ana_work has fetched a fresh ANA log?
->
-> By the time nvme_alloc_ns() calls nvme_mpath_add_disk(), ns is already on
-> head->list and has NVME_NS_READY set.  Publishing a live ns->ana_state
-> before dropping ctrl->ana_lock makes ns selectable for multipath I/O on an
-> already-live head->disk right away:
->
-> CPU0                                CPU1
-> nvme_mpath_add_disk()
->   mutex_lock(&ctrl->ana_lock)
->   nvme_set_ns_ana_state(&desc, ns)
->     ns->ana_state = OPTIMIZED
->   mutex_unlock(&ctrl->ana_lock)
->                                     nvme_ns_head_submit_bio()
->                                       selects ns, I/O gets ANA error
->                                     nvme_failover_req()
->                                       set_bit(NVME_NS_ANA_PENDING, ...)
->                                       queue_work(nvme_wq, &ctrl->ana_work)
->   nvme_finish_ns_ana_state(ns)
->     clear_bit(NVME_NS_ANA_PENDING)  <-- clears pending refresh
->     nvme_mpath_set_live(ns)         <-- re-enables failing path
->
-> Clearing NVME_NS_ANA_PENDING and calling nvme_mpath_set_live() with the
-> stale live state re-selects the failing path and dispatches requeued I/O
-> back onto it until ana_work completes.  Since nvme_mpath_add_disk() only
-> reads the cached ctrl->ana_log_buf, should clear_bit(NVME_NS_ANA_PENDING,
-> &ns->flags) stay in nvme_update_ana_state() under ctrl->ana_lock instead?
->
+> Can this invoke BPF_SOCK_OPS_PARSE_HDR_OPT_CB on an unvalidated ACK befor=
+e
+> tcp_ack() rejects it?
 
+This is already the case for other states as well.
+
+We can move hooks in tcp_validate_incoming() after tcp_ack(),
+but this is a separate thing.
+
+
+>
+> For passive TFO, tcp_check_req() skips ack_seq validation, and
+> tcp_rcv_state_process() calls tcp_validate_incoming() ->
+> bpf_skops_parse_hdr() before tcp_ack().  An in-window segment with a bad
+> ack_seq runs the callback before tcp_ack() rejects it with an RST.
+>
+> Programs following test_tcp_hdr_options.c treat BPF_SOCK_OPS_PARSE_HDR_OP=
+T_CB
+> as proof that the SYN-ACK reached the peer and clear their header-option
+> callback flags.  A bogus ACK can then cause retransmitted SYN-ACKs to omi=
+t
+> BPF options and the real 3WHS ACK to go unparsed.
+>
+> Could bpf_skops_parse_hdr() be called after tcp_ack() validates the ACK,
+> such as in tcp_rcv_synrecv_state_fastopen(), instead?
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216054342.16=
+97307-1-kuniyu@google.com?part=3D1
