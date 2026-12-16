@@ -1,106 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438892;
-	b=pxwOCaLu2Jy4W/bM0SsAjM2usFgyqnfuJUeuyep67rHBOm4Ors9OS4XXPx1J0WgwSMui
-	 qQ49LdvDgvTkB2TSwauobvPSpfra3wORmzfJVAe6rWwFQLbF9aMJAmQ5tLwvFLqbn2Oxv
-	 zgfEolg+7oi4o5KQiI9LYSvHSNBuQI5UdA+/FWaZaxD12uSb9kGd+aA5uFGKMbW3LOate
-	 /q53F2JLpT/kV0OQxFyuvaNGicBko4b84frlQyR+ZBAnvv0Y7A/XlKK13TD9D/I7bZpxf
-	 eB76ylPbxe/hQorrFPsYbos6tBifM0+0QIhjkS3elD9DfovFCWjf3YUNmHsP1T4x1FQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438892;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=fcdiOA7AKtJXUDQapDYm4px7xk12lDMQAUclnM75New=;
-	b=y3xufdxPV7u8YiggPNshF9U3dPoUYhlJ+kEWCTx+NxlkA3opzVSbvJyhQu0xRJ7hykUh
-	 Szuma9UESrgT9QEMKT5bkno2tKDRNB/gyOaeQ0naUVH/sBh8IUqnSDW8fEBmajp499Fkm
-	 msfdr4jRhy0zdksEWNRad/onLfqBQ9CdRpsf7VP6nPb97+DY0NYsGpZ4Ic5RpJ5wx5zhn
-	 GHvcHig0zO4MlJiFPdl4avXVIGUuBf73KHarBJKhzq6qGkOqVhPLL+5NW7HxPWbI5ZGvW
-	 1mn73gQSNuSSEa4gHNL13/xIt/iCWmTkRfFfCu6Oa/bXhdDSfuag0li1PVqUhNNRoFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mwtgBm95;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797439189;
+	b=yFkOKClOU6mTp2zlp0WMAosg/EVZYZDZ19+2pGflAGEvqgL/p238jIGpsie4JlsUf1lZ
+	 /h2/J/b3wqAIP5CBbSZJHSg32Z+HNNzBa0a/JawEm3nTXU4CBETAjGUL5YCacFU1aC3LO
+	 JIZJF6+X3aRWwHlH2JeIryFAGSxkPQ4Ve+1osnprW6yNmq4rjm5RYk9OaTcbP4FZVV6LM
+	 0bumgIGHzPCwjXH9PQn5QOW18XWZbuRdz651/k1f165ExfKo+Cqu1flhYPUBZnE3n89Jq
+	 rsJWi/b8t2yAnDrGtzhEKFZYy2CuUR8siNStf6r+K93h/G8btV2AIG/F8D34n9kVlvQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439189;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
+	bh=byQQXMxqMvBMCArQK+WnIclpXDQLRMDbbQ7P8BdRaP8=;
+	b=MThv+LANPwWaGU3zVqbcz9k8zDkepDjq844B89rQTPIYMhkQ5aEH4DwDfOk61M987hsT
+	 D9LXdWsbMH4KvwCGHWGFbG1R8YIGl1J/gtzKT6UQsZs9IgUM7ZdSXrA+6GtI1QAkBzgUA
+	 W3Ewr2+pP/OzNDbeogWXJGL8EYS2Z3eIqk/Zo5wW/xWAkDoe+Rj7kP5MPphcnOMuu9eUA
+	 Y2hYTcoz5EAj/CbxH14kr3baglBDTY0hlvYf+nFNkZ8doWbv+tAkUhN2TCoAkzoJSHt/D
+	 pudQEqbgpedJPgqo5hNBy2Cc3ztF7uiaz0AFKthV5xLPFVjY2C2ncB8qwXrj3nErgCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PGXHLYU4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C04E8606A31D
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 16:34:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C04E8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31707606A322
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 16:39:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31707606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mwtgBm95
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so4230795e9.2
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 08:34:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797438890; x=1798043690; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fcdiOA7AKtJXUDQapDYm4px7xk12lDMQAUclnM75New=;
-        b=mwtgBm9514q72kmY6aP0RvcB8mvaOSEiNlg5OW5MYUlw/gJKv4bJ8EibqG1i5h5o1s
-         eKnHwHsU9loLdMQFrydMjw97gS7/r5YPPdhhLzdZbGeoO19hXK3OWHK2ACQuhTL+f/Fw
-         1m3KWMZgvzWiKy9GutVz3ZkzC6Qpcf7ABlKv8vsO7XrUdkdLaSYYakpSIK81ZmZVGwf+
-         udml6PWfqdC/fgm/nsg2Ha+5jvNIHshDLJ5FZa7VXYmETCYjWE/2J3zuce4BhlejuDts
-         U6lzzn4n83DU3SYxgZvH4Sb4rrXJ2nykgQQhmkhGoA/hBi793rv2t4FZD9jlD3RYXlK2
-         e5/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797438890; x=1798043690;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fcdiOA7AKtJXUDQapDYm4px7xk12lDMQAUclnM75New=;
-        b=1LpE6NYIy0iGi/bKw7w6mPbirD+K48q98wy1c0Kc22MlrkA9qnZ+2C3275Yl7Wa+bc
-         fShiM7S5K7MEiGUBdGC5ggLgc/LNswCDKQJ0KkxDs6V2ePdBe0DtGUARDEFzPq+o78Ad
-         sVKFic3T6AOB15xzMbzd/MC+OCjKLN68U7/tH61liEzibgnLOdzTqFiHWTA9yjaIbElA
-         I32Oix2IOjpZafT6RbvG6dKgVdiUs3hf4QISy1F67hixFTJWZ+F3LLtKduJnMf91QK+5
-         qKUBWsINRG+G0RpZZ4J4EK30MMe912vuo5f7vqIj++tDiNNfVlfANi7GOrKHQZk+btI6
-         3Gaw==
-X-Forwarded-Encrypted: i=1; AL+hErEE6nm3ixPxlHY7PyHUcX8O3i9RgXMmKRjs1gT6aSrtYeXHsozmXdvrEiizhC9gm8Nyign9CZ/zaZf/vJ2/B3Y=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHRlClzIlNjj8ZdmxJPzn0uM31O+uND/YgBcW5y+lQNg36y+iL1
-	W4NINA1x5QD+CG4J2XufbePTILmnvG7PKxXwxwfDkiA+/8Vr9SEDiT63
-X-Gm-Gg: AZFdTZcWMU9UD15pFTUOHnLvcGbVYPPjdNc69+QQbQL0uMh4b40SJBCpUxCzXGZ08gz
-	eFpHkmy5ca98118IqYgYrRG/8OGe+mgr2NSZ21XQWizusTt/VMf0RiYUT6poGEpVCkDIZ9WddCI
-	2fHLr94V9JRpYHF4Co4qCiK/bmm51+jHCRj4TOZ1MF/QwNvdrahtDXkLSUxBkGffaRBnmzE77et
-	a2Bk4WHplceArIWzJ8uBZATOs39i7WyKrv4VpZ0lu/3lDiRrT0TFINGwKwNBPczuSJ1XC9kGlfI
-	mIlUQFsWdCt7oXMCHxq4BVBTFkFR3RI1rCf5Cuy1k1DBMSQN2MlBksWgYpJeBOrQzILCqmJn80b
-	WZ+vFGsBFsu1lmCGEBqzcOM9kpDZbMPKnhXmOf/juvxNRoVwMOQuzB1vCwa+dbvGC+6M/7X7uMO
-	FvApZrmf/yFN3Nnk1XNPB9kvPbnpmRvsokoZJ66xyIMZrl0P37l/tlpX2ld0cxiurlN64HkCyeq
-	m/jRRa/TX3m5wrwCFa09RihuAfaAvFUoV+Q/ThU7swIe+e9o0r/nswsBzdAGCh1Z99KUuHp+z0p
-	Gqv7vO2DGg1/LzYA6YR3S7VOHosbWqSweffnHcoWio5IOM0zM9NwUoJ3PWIp4Y2LtjWKt+CbHPc
-	Lw34DHSflXJw=
-X-Received: by 2002:a05:600c:414c:b0:4bc:2bfe:978c with SMTP id 5b1f17b1804b1-4bd92d3722amr49363015e9.26.1797438889896;
-        Wed, 16 Dec 2026 08:34:49 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd999a7eb4sm2227765e9.1.2026.12.16.08.34.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:34:49 -0800 (PST)
-Date: Wed, 16 Dec 2026 16:34:48 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Petr Mladek <pmladek@suse.com>
-Cc: Chris Down <chris@chrisdown.name>, sashiko-reviews@lists.linux.dev, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, Sergey Senozhatsky
- <senozhatsky@chromium.org>, Steven Rostedt <rostedt@goodmis.org>, John
- Ogness <john.ogness@linutronix.de>, Geert Uytterhoeven
- <geert@linux-m68k.org>, Tony Lindgren <tony.lindgren@linux.intel.com>,
- kernel-team@fb.com, Joel Granados <joel.granados@kernel.org>,
- printk@lists.linux.dev, Breno Leitao <leitao@debian.org>, Xuanqiang Luo
- <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-Subject: Re: [PATCH v9 17/18] printk: Deprecate the kernel.printk sysctl
- interface
-Message-ID: <20261216163448.523dacd7@pumpkin>
-In-Reply-To: <ayKNH7ysjjCKWmzb@pathway.suse.cz>
-References: <cover.1796617059.git.chris@chrisdown.name>
-	<7ab03b2dd9ea37d81c47502b64bbd59c4b6a9eba.1796617059.git.chris@chrisdown.name>
-	<sashiko-outbox-253307@kernel.org>
-	<axtvvtUrDj1iA3eX@chrisdown.name>
-	<ayKNH7ysjjCKWmzb@pathway.suse.cz>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PGXHLYU4
+ARC-Seal: i=1; a=rsa-sha256; t=1797439180; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=jsfI9BTFu5DPw+B6BBCDnFtSUyR7yVIIzxXZj1y/XmjUHpxLeTnVjcTl00nl87fsASI8YWzw90G0tfotati2Wlqp9BjjworXcJwNRk5NihlHxW0iGpPGW7gd/bM7ulfyc2LVpOHTcNjhUfgJ9pSNsnkwsaMLoqaGuBnKDCXC6co=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797439180; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=byQQXMxqMvBMCArQK+WnIclpXDQLRMDbbQ7P8BdRaP8=; 
+	b=XiQYZLWOjGbLIFpTpZJSpvIepEg9XMR5uap86AhkPTFclmZQ8rzMU048f9dClsbg5feNqVh+HXRhv/A1PdmM0fgiLr6byHCPiyvJOCQg8APNIjJeSexcWXGfvX9KC2QFq33mpYsjMuHMLOq/I+xx+PQZnhbCW12sWwKVJ4ahDkI=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=PGXHLYU47R4XJZNGV7zU+WrV2MmxswgVDEa1N7+uG37Cei2YLh+vC6EdcGc/DhnGIcHKfDpGObZLvMOFUTNZu9Plx84EtNvvTtKJ5ZuoXWlMbyrb4opqirPcjT7y1logM6Ioz6WGIikdpPJGkJ5WP5aVOtOGXL1iPp2UCU88Ff/669yLjQlPeoTvA8uJVOb4fgm+OwhpaptY3wEHKIf9mKfguS64HNgXRAcysYhEyzA0FGBm2A1Y+GcnkKn7NAoLa7cGSbX5o8NDabDudou3Eeuhkg8Pcb7F1k13pyHlad/yOzFmONCthq5C+iqJAR0HrWjK+HZDDDgQSJiarOSnPg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=byQQXMxqMvBMCArQK+WnIclpXDQLRMDbbQ7P8BdRaP8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797439176779808.1755888796471;
+	Wed, 16 Dec 2026 08:39:36 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -110,51 +56,55 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 2/5] leds: trigger: Do not attach a trigger to an
+ LED being unregistered
+From: Rong Zhang <i@rong.moe>
+To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, 
+ Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Corentin Chary <corentin.chary@gmail.com>, 
+ "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ David Lee <david.lee@trailofbits.com>, Rong Zhang <i@rong.moe>, 
+ James Ye <jye836@gmail.com>, Armin Wolf <W_Armin@gmx.de>, 
+ Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>, 
+ linux-input@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+ linux-leds@vger.kernel.org, sashiko-reviews@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261215-leds-unregister-v3-2-aambrozewicz@nvidia.com>
+References: <20261215-leds-unregister-v3-0-aambrozewicz@nvidia.com>
+ <20261215-leds-unregister-v3-2-aambrozewicz@nvidia.com>
+Date: Thu, 17 Dec 2026 00:39:24 +0800
+Message-Id: <179743916473.769291.4173192690376603419.b4-review@b4>
+X-Mailer: b4 0.17-dev-a1972
+X-ZohoMailClient: External
 
-On Wed, 16 Dec 2026 14:07:43 +0100
-Petr Mladek <pmladek@suse.com> wrote:
+Hi Adrian,
 
-> On Thu 2026-12-10 22:36:30, Chris Down wrote:
-> > sashiko-bot@kernel.org writes: =20
-> > >Should this warning be guarded with SYSCTL_USER_TO_KERN(dir) so it only
-> > >fires on writes? =20
-> >=20
-> > v8 only warned on writes. v9 warns on reads as well because Joel asked =
-for
-> > that [0] given that the sysctl is meant to go away entirely. It does me=
-an
-> > that the first sysctl -a after boot prints the warning, though, and
-> > 90f3c123247e ("panic: only warn about deprecated panic_print on write
-> > access") went the other way for panic_print a few weeks after that
-> > discussion, for the reason given in the report.
-> >=20
-> > Joel, Petr, would you rather keep the warning on reads, or do the same =
-as
-> > panic_print? I think following panic_print is the safer choice, but it =
-was
-> > your request, so I'd like to hear what you think first. =20
->=20
-> I prefer to keep it even for reads. It will help people to learn about
-> the new interface.
->=20
-> We could always change it later when people complains.
+Thanks for working on this.
 
-You need to give people a chance to update any startup scripts.
-Especially if they need to be able to run old and new kernels
-with the same userspace.
+On Tue, 15 Dec 2026 10:56:36 +0100, Adrian Ambrozewicz <aambrozewicz@nvidia.com> wrote:
+> Registering a trigger can attach it to an LED on leds_list with a
+> matching default. led_classdev_unregister() removes the LED's trigger
+> before taking it off leds_list, so a trigger registered in between stays
+> attached to the freed LED.
+> 
+> Refuse a non-NULL trigger in __led_trigger_set() with -ENODEV once
+> LED_UNREGISTERING is set. Callers hold trigger_lock, under which
+> led_classdev_unregister() sets the flag before removing the trigger, so
+> an earlier attach is removed there and a later one refused. Skip an LED
+> being unregistered in led_match_default_trigger() too, so
+> led_trigger_register() does not write its flags while
+> led_classdev_unregister() reads them unlocked.
+> 
+> [...]
 
-Even a message might be a problem since the level might be being set
-very low very early in order to avoid too much data being sent to a
-serial console.
+Reviewed-by: Rong Zhang <i@rong.moe>
 
-=46rom a point of 'not breaking userspace' can you even remove it?
-
-David
-
->=20
-> Best Regards,
-> Petr
->=20
+-- 
+Thanks,
+Rong
 
