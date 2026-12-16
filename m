@@ -1,75 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455831;
-	b=WDGizayjCIb2QXYHR98BH0B6hjhmzW/oBq4FpvVvVCFriKO7+M23V30iX0N/rjdcNiWD
-	 s/MxPR8U+YT0qmSB7lBB0oh9t6K32hTXOnU4nF0OYqML2xJHtVBTu1P1j7j4AJc/lnWQM
-	 +7IlYdfJoa+FGNvOO/CW7U9bs3/FW2C+wxytN7DknsosmKiLhuf/1Hf8hb+nePx1nT9OS
-	 +6IswYq1YdyEiJlt8MFDwZqFtk81tboaO1VZlONkaQxqaN1p62CIYhWDuvtHyYkBuA7gV
-	 kT9+1RGyse+dOLSq3kX5PV5molE2zMuVThRoL0yMGZ1YpD7iB0ka/CSIjLp4tAP5XRg==
+	t=1797456005;
+	b=1uzlIsEbdYlsxwsax7Ge7wBOXWIKEw0bxEkcIKDEvAlRIr1cA0pxkX5uMa3EdvDy/cvY
+	 /VAIvygcgylVTtGPIgc+1BaCyfcoXuriGSltk1S6a66JGqEomhPaB7ZLeSHvJ3RWMwYAV
+	 6YRm8AQ36nGQybdgL9tjubFSPRelBo+8Z8pf0XbGaqQ7TLkDKsWHjb7w8VmFtdHVTdQlZ
+	 Hxb0b0IeBRRQAz2lf39qJnvvKVS4wEG90t6mUecxWkev/2zFUQFhcQnbry8R9h7xokkj2
+	 8cGEz96p3ieyf3FxsiMfkvugfYk4nctXcTpjtKqRyjRewjhOQw4MrrVU8BNFjY1t5qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456005;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vdc/AhdtVIgc+1hXt7NhuxoyRTl9zTEt2VRnt8WPY9w=;
-	b=MhXTqS8LbE3HDbkStXHQps1d6K/dNvEf+4HHmmnyouj2zItbphKE0/Lk32Yag7UVvVux
-	 clU7DBPjCF4f7T2EhSHTd6mhGikmiCSD+Ahv9KBRMvn38h/iYhosya6hdbXqLjduISmce
-	 XjY5/+0q6U+tIcB/q/hhZQiWqZL9UxoPJyYclf7mvgYjDWW601O2uDPilo246ooBRmZ7H
-	 hZCOt2pS/9NgwT/QuF9ZkTRMzMOwe7u+RChuXCvpuA5E7mZM3jOQkRKkzajMXIdiMrljy
-	 yuAGJS8iVBHnos1/QE05ce1Gqa/6nwzyR/+zlatM51aosaiacbB+GRlbtYr5pJcclvQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=GU44Pv5UuM/z8/d1LTyejf3Gk4Zyr/P96XrH0mIM9Mg=;
+	b=rjJQ8mgqKequCDY4QpJNibvWo53nhkZePtbt6Ihlp6rfn1Z/IKL1fCaM0tDUDog10Y1h
+	 6dHiWS1D/bSGfVK94tXKU0uXEJZuLqjJ33YHJc7ttjKTb5k9w3MbyNHiJrJM3utQ8QPO/
+	 b7K6We9473G38n3CGqA2rJ8LvKZawR/qz4OmzPTBvTfof6kcvw74x7ueTRYdgLg2McXUw
+	 cXZr/7/hopqs1gVgwdOerZT5sqRxo9a9r5lTU3s8zjbukAuJqCk/viu9uVOpYEUpm2cwH
+	 yKLeIfAiHKIpBf80ga1afqF5FHfYob/zzNESdKB7RXdUeCxchJWAUnuNaOZ1uQbXqtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YCC290kA;
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=0Znc2qxC;
+	arc=none smtp.remote-ip=209.85.210.43
+Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACB0606A321
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 21:17:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ACB0606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7992B606A33F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 21:20:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7992B606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YCC290kA
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f4d184de76so258195ad.3
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 13:17:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=0Znc2qxC
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-865799869e1so1731613a34.3
+        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 13:20:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797455830; x=1798060630; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vdc/AhdtVIgc+1hXt7NhuxoyRTl9zTEt2VRnt8WPY9w=;
-        b=YCC290kAUnVWRXgpZFbtVvjJ2LphN2eLVyTll6R0KD7xz2PNHgok/3uzI0a8Oadu6G
-         d/0BFl9sHGPzRX6o9hHAA42dSCJ6CTCrDgoGPnpQ/N8ZuS6ULyQWZYUhUJUb30nSmMLE
-         hQ06jk3LZLppCDxFLgPIIfLNfLGk+o9g3t0pF3pgmP2pR3ubwHiZ070Kw1Hij4oaoxRb
-         J5pLtb12R4tO7pDSmhFpL0tOLWKZR296ViUU+ek06ZGLkhvUQEWBokt18lpHXITcFpnS
-         ozzW+E81IDbMEG262aT+2ygK0szoHW0vpA78/EEMyp74yZ+OJ/OxWxV5PRNNxdMKFYD8
-         9EYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797455830; x=1798060630;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=riscstar.com; s=google; t=1797456000; x=1798060800; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vdc/AhdtVIgc+1hXt7NhuxoyRTl9zTEt2VRnt8WPY9w=;
-        b=yXFqu4TBAyleEM/8su+nG7eo9py4zXBaS8Z7F2FPyOoxhMG07tmYgiAZnWxOlxxN1V
-         cLmZDi3DzvR7XCQX/akHr/YgILqcFR16JkjHIQQVCizIz2a0pFLGvhwZEkCFpZ0vIa2X
-         BzCcT/X4VM2ElWXjRBDktzVMyX4Zq9QHrl78HyKpwqtjUMWAYpb3OH2FcWSqtoP0aBd6
-         ETyDwwBG7IHz1pgNuGfWy0autS8pCo5Wy54HzyPCC297hNz/Xa3beEWOPSh8DfBG7JBK
-         S5iEKpamR64x57Qp6ML9L61gkUBNyF/cOPoUu6O/OHPrA26BjJp+qPcmuzeDDav7NAvi
-         EE5A==
-X-Gm-Message-State: AB4q+uH94zj91vrwA/6OTevK2OJoaYYt7Rz16NkK1Uo+A6maXl2yJDfD
-	zmDc1KjLxytzp7USQ5+GoW1v9EWqd+qUwJPbI96QVW7LAYP+RrBMwSZun+Jk0RA5zJDGuGNdbay
-	wVHgeIw==
-X-Received: from plblb13.prod.google.com ([2002:a17:902:fa4d:b0:2f4:d0fb:e648])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:d485:b0:2f5:3937:e5b5
- with SMTP id d9443c01a7336-2f53937e62bmr16444475ad.28.1797455830287; Wed, 16
- Dec 2026 13:17:10 -0800 (PST)
-Date: Wed, 16 Dec 2026 13:17:09 -0800
-In-Reply-To: <CAO9r8zMCQf6kJO_nUP7YdHmFb+8sWryoo1HFaREQDpDpYEQptA@mail.gmail.com>
+        bh=GU44Pv5UuM/z8/d1LTyejf3Gk4Zyr/P96XrH0mIM9Mg=;
+        b=0Znc2qxCnwO2wXWdm7thclcufic67ccfqI4G1RCRkrC2kIM7wHeFxQx/B6j0oC/M71
+         FTU0KENvbqvP/higC+5yQLWaMVEX7oOU1R1x5c4T6j2x9iteoSLGUs2gMbT4Mkeq87J9
+         rZvePfMEek+IL9MjDem68mhiR+PxTKG6S5PqKJ5Vc6JmiRiqWHIHzhVBhSlZwrCxcL4E
+         eM3V2h/8TB/74B66bBHnRw4TNuMaBsO5DCTqNK20iGyicMoWcCy7OHZ/sNayjh3/igL7
+         WD2Evb9qkI2yKU7FAsG81yrvhXOL/Q1CXQk7guvzLMmV+oCSeAnq+tvtwItjaKs+8yrY
+         qZXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797456000; x=1798060800;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GU44Pv5UuM/z8/d1LTyejf3Gk4Zyr/P96XrH0mIM9Mg=;
+        b=szjkhFv7f1q6dVVa+EaQUgM2iaoSRvFlvWvi6X7si1x8Y7k5zjaJQx7aVV/0FTrytq
+         Hw6hFMdHdkOzwamGKYKGMCRzWhpdAGK5tL25f3rmZz3pjaA9R8wzqgCEWwNHEsQmpvOK
+         VZkUaGgkbMHlbASUfRXf6IaRtRXSAOa75vGG/pKXr3BLBDtAM9qiMRxfb9NWkaq9EM3i
+         FUhdVmFEvY31nn66Vq5mFqlKXe2S5owYZT11Dxp14k01tKe6uHPuq9boEyDgFVAuusBa
+         2A/FIH7lqkZF/4LVEe9NFQj3PEKs4a3rR83hkr5y5MZC8uaC/v2+Di8/91nj8be11DGE
+         +qYQ==
+X-Gm-Message-State: AB4q+uE45psEtoi4qoAmFV9E759qXGzA3wxVfjDVwKYmTWUhTYOiw5KG
+	TzVK2LlV94ZAk504WI/tdfSO4xzknZ8ebYoLlKWNY03AoEyVd3oyilSGbmkEQtFO3C8FfRpl1mT
+	UIp9XVnY=
+X-Gm-Gg: AZFdTZfZukFeo+Q1D3CoOlSAdgwnZwiEUb9WtUso0Ci50nmG9QSpPBbQ1tmgwnuU5n6
+	GWMJUzKiBzwBaW8xpiM2RNYtjrj4Eb3m3IH7T3zl3mG30+/K+DG1nEQHLxN8FZOxbB1QgfaiVs6
+	rWh2m2dklgwYNpyqXamcPAHD0rWK4OJIR8EdjZ4a5FkNwmhMZKh0zpuhV8Q2e/KEYtyshaVWX7c
+	NX9ssYpC1goeV2pPq/xfQ3SyKt619cO8MvRfjtBy73U6IIPSwycfln1gZ30uAAN+REk69ayIQ8M
+	cNFyLYvckqMkijPoPqFp1f4kIOozX74ROYGN6obFuumNeLr/11bGhBBqy+p8B0z4VAC2+YY/gPp
+	g9aBkeI8OppukUpFmM8sgZ0gw5GWvNHE0ouvhxztPfmnCYCSuxbfy4Q8SzZaxvYttD1yXNui/N7
+	Ekt1O+gujBpzH0M9XIIyseORzakkc8FIs/K5UPIOp6hdK/mlWsMJWlTY2i8V+sFLT2Vtxxte6hn
+	zknq/hYNTUJ4xzBZeMuovMvCUcPbVFEjIiTkufyUmVVIerj4eIkMiYy+VR2EmAPcn9/cGkQteWO
+	ALqqxm3oPpMfJOgFSCowYrZyZ1VH7iczb4Z+qthov2uxBg5GKzNZMw==
+X-Received: by 2002:a05:6830:3916:b0:864:4c58:7c97 with SMTP id 46e09a7af769-8661c7f34e2mr3038583a34.0.1797456000400;
+        Wed, 16 Dec 2026 13:20:00 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8659617c87esm6807309a34.11.2026.12.16.13.19.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 13:20:00 -0800 (PST)
+Message-ID: <08675199-6bd7-466d-9671-3664fac5b018@riscstar.com>
+Date: Wed, 16 Dec 2026 15:19:59 -0600
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -78,86 +90,145 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-12-yosry@kernel.org>
- <sashiko-outbox-257772@kernel.org> <CAO9r8zMCQf6kJO_nUP7YdHmFb+8sWryoo1HFaREQDpDpYEQptA@mail.gmail.com>
-Message-ID: <ayL_1axxB46QvtPB@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v4 11/27] KVM: SVM: Only flush the fallback ASID when used
- by a different vCPU
-From: Sean Christopherson <seanjc@google.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 2/2] PCI: of: update PCI function ranges dynamically
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-pci@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
+ conor+dt@kernel.org
+References: <20261216205544.2437831-1-elder@riscstar.com>
+ <20261216205544.2437831-3-elder@riscstar.com>
+ <sashiko-outbox-273897@kernel.org>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <sashiko-outbox-273897@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026, Yosry Ahmed wrote:
-> On Tue, Dec 8, 2026 at 5:14=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
-> >
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Medium] KVM: SVM: unconditional cross-CPU cmpxchg on svm_data in
-> >   svm_vcpu_free()
-> > --
-> >
-> > commit 9c862ff899ccbf8005bd2bb186e30ec2580ffed3
-> > Author: Yosry Ahmed <yosry@kernel.org>
-> >
-> > KVM: SVM: Only flush the fallback ASID when used by a different vCPU
-> >
-> > This commit tracks the last vCPU that used fallback_asid per pCPU in
-> > struct svm_cpu_data so pre_svm_run() only flushes the fallback ASID whe=
-n
-> > a different vCPU uses it, and clears the pointer in svm_vcpu_free().
-> >
-> > > diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-> > > index 8fbd05d101db5..90847188c1de9 100644
-> > > --- a/arch/x86/kvm/svm/svm.c
-> > > +++ b/arch/x86/kvm/svm/svm.c
-> >
-> > [ ... ]
-> >
-> > > @@ -1417,6 +1419,11 @@ static void svm_vcpu_free(struct kvm_vcpu *vcp=
-u)
-> > >       svm_vcpu_free_msrpm(svm->msrpm);
-> > >
-> > >       free_asid(svm->asid);
-> > > +
-> > > +     for_each_possible_cpu(cpu) {
-> > > +             sd =3D per_cpu_ptr(&svm_data, cpu);
-> > > +             cmpxchg(&sd->fallback_asid_vcpu, vcpu, NULL);
-> > > +     }
-> > >  }
-> >
-> > [Severity: Medium]
-> > Can this unconditional cmpxchg() loop cause cross-CPU cacheline bouncin=
-g
-> > against hot VMRUN paths during VM teardown?
-> >
-> > On x86-64, cmpxchg() acquires exclusive ownership of each remote CPU's
-> > svm_data cacheline even when the comparison fails.  Tearing down a
-> > multi-vCPU VM therefore issues O(vCPUs * possible CPUs) remote RFOs eve=
-n
-> > when fallback_asid was never used.
-> >
-> > Because fallback_asid_vcpu shares a cacheline in struct svm_cpu_data wi=
-th
-> > save_area_pa (read in __svm_vcpu_run()), save_area, and sev_vmcbs, thes=
-e
-> > remote writes invalidate svm_data out of the L1/L2 caches of active pCP=
-Us
-> > running other guests.
-> >
-> > Checking READ_ONCE(sd->fallback_asid_vcpu) =3D=3D vcpu before cmpxchg()=
- (or
-> > tracking whether the vCPU ever used fallback_asid to skip the loop) and
-> > keeping fallback_asid_vcpu out of the svm_data cacheline would avoid th=
-is.
->=20
-> I think this is fine, kvm_arch_vcpu_destroy() already has a similar
-> loop in the vCPU destruction path. This should be rare.
+On 12/16/26 3:09 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] PCI: of: commit message contradicts unconditional ranges
+>    overwrite
+> - [Medium] PCI: of: zero usable BARs installs empty 1:1 ranges property
+> - [Medium] PCI: of: of_update_property() leaks deadprops and breaks
+>    node/overlay teardown
 
-svm_cpu_data is much hotter path though.  And "but they were doing it too!"=
- isn't
-a great technical argument :-)
+Summary on this is that I'd prefer respond to all three
+of these reports, but not until *after* this series
+is accepted.
 
-Regardless, the fix is trivial, so I don't see any reason not to fix both.
+The first is a minor update to a patch header (and could be fixed
+by the maintainer).  The second is a scenario I do not expect to
+occur, and the third is likely to not matter.
+
+> --
+> 
+> commit e2a1185fc03225ae76c6bfde36d502530f6b1091
+> Author: Alex Elder <elder@kernel.org>
+> 
+> PCI: of: update PCI function ranges dynamically
+> 
+> This commit updates of_pci_make_dev_node() so that a PCI endpoint with a
+> pre-existing devicetree node and a "pci-ep-bus" child gets its ranges
+> property dynamically populated from the assigned BAR resources.
+> 
+>> The exception is that if a PCI function's ranges property already
+>> specifies a value (i.e., it's not just "ranges;"), that value
+>> is preserved rather than being updated.
+> 
+> [Severity: Medium]
+> Does this paragraph still match the code?
+> 
+> of_pci_make_dev_node() does not check whether ranges already has a value
+> and unconditionally calls of_pci_update_endpoint_node_ranges(),
+> overwriting any existing ranges property.  The leftover "Otherwise" in the
+> comment above that call has the same mismatch.
+
+I agree, this paragraph no longer matches the code and it should
+be removed.
+
+> 
+>> diff --git a/drivers/pci/of.c b/drivers/pci/of.c
+>> index 03181e472f77b..48d2d249af8c9 100644
+>> --- a/drivers/pci/of.c
+>> +++ b/drivers/pci/of.c
+> 
+> [ ... ]
+> 
+>> @@ -742,20 +745,100 @@ void of_pci_remove_node(struct pci_dev *pdev)
+>>   	of_node_put(np);
+>>   }
+>>   
+>> +/* Returns true if the ranges property was added or updated successfully */
+>> +static bool of_pci_update_endpoint_node_ranges(struct pci_dev *pdev)
+>> +{
+>> +	struct device_node *np = pci_device_to_OF_node(pdev);
+>> +	struct property *prop;
+>> +	u32 *value;
+>> +	u32 size;
+>> +
+>> +	prop = kzalloc_obj(*prop);
+>> +	if (!prop)
+>> +		return false;
+>> +
+>> +	value = of_pci_build_prop_ranges(pdev, &size);
+>> +	if (!value)
+>> +		goto err_free_prop;
+>> +
+>> +	prop->name = kstrdup("ranges", GFP_KERNEL);
+>> +	if (!prop->name)
+>> +		goto err_free_value;
+>> +	prop->length = size * sizeof(u32);
+>> +	prop->value = value;
+> 
+> [Severity: Medium]
+> What happens here if the endpoint has no usable BARs (for example, when
+> BAR assignment fails and clears res->flags)?
+
+I honestly did not expect to reach this point if the
+endpoint has no usable BARs.
+
+> of_pci_build_prop_ranges() still returns a non-NULL 192-byte buffer with
+> *count set to 0, so this installs a zero-length ranges property.
+> of_translate_one() treats empty ranges as a 1:1 identity mapping, silently
+> producing bogus addresses for a pci-ep-bus child.
+> 
+> Checking for !size and jumping to err_free_value would avoid both the
+> empty property and the unused allocation.
+
+This is a simple and reasonable workaround for this
+possibility.
+
+>> +
+>> +	/* The property value needs to be in big-endian byte order */
+>> +	while (size--)
+>> +		cpu_to_be32s(value++);
+>> +
+>> +	/* of_update_property() consumes the allocated property */
+>> +	of_update_property(np, prop);
+> 
+> [Severity: Medium]
+> Does calling of_update_property() directly leak the previous ranges
+> property on PCI remove/rescan cycles?
+> 
+> of_pci_remove_node() returns early for static devicetree nodes without
+> OF_DYNAMIC, leaving stale BAR ranges attached.  On each re-enumeration,
+> __of_update_property() moves the prior ranges property onto np->deadprops,
+> where it is never freed since of_node_release() skips static nodes.
+> 
+> If the pre-existing node came from a devicetree overlay, replacing ranges
+> outside the overlay's changeset also breaks of_overlay_remove() (returning
+> -ENODEV in __of_remove_property() if the overlay added ranges, or
+> triggering unexpected-property errors in of_node_release()).
+
+I do not expect this situation to occur on our target
+RB3gen2 system.
+
+I have prototyped wrapping the update to the devicetree
+property in an overlay changeset.  I am prepared to send
+that for review at some point soon, but it intrudes on
+the current series quite a bit, and I didn't want to
+introduce it yet.
+
+					-Alex
