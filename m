@@ -1,74 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.91
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437760;
-	b=GEiOHEXb1JjuWf9sh5EydpbYWFBA7skA1jOBC7ipobYZCUIG7kCEb/Apz5BP0IoiSmnG
-	 6DwTuWm1DY2DPRNz0dAsgEYX4GcdWKzBl7PCnRuKGhqouL528c+6HNC1muohpk76zqKVk
-	 24bbof9kxPJpmS1nbN/Co3abtdnhO4877kYOvYiHOybhTEwl5OIcddjeiW3pFBQsGkec9
-	 QuXAVyuqtEh/1awiqlK++kJ15IYk+h4odkRY2Yj4V/VzAc4IxCwD7sHAWFDUh2DeQRtrz
-	 A28tHUlLDMBEVqbnnunDPql46/uq+O1Aizknqy8zCsOifJVkSaQlMOO09S+aOz0oYkg==
+	t=1797438588;
+	b=3nWYZRyyKG+TA6pqpsW4tq4agdQt3Szz0MVm4e+PCpMx356Th93ZjTnMC5FQoB9louuH
+	 c2Y0WPjbf0ezWQ1HVz6cjPBry6gENldOVoi57qNn8eNrnTsx2TM93ws0jKWXHTI/vUJ0O
+	 8ZPl5b9csxWLxvSKju7pa3nmgAmkA1nSNlJJ7aQehOUzPfBoamEeAc4GXHZS5BU0dbV1t
+	 rb9cXhRTll3L5UwZMnLxizYgd/jxk+SB7U5b4I16g9cIH8RQZVDGLEu+FrSDLyG+7Hpe/
+	 WzocC9p+DLAhZsuxnfg+Mzimb/1K+v56o2/XZ0SEVS1S5Tr41bXRI/FomlLnW5FaNdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437760;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=sLsy8WPdEgQpEscLgQqRJgqf2muf4RreTo0xJ3zRKhQ=;
-	b=rm5F4fKhi2FDqbcprQg43PpXoXE872+1NUGr9gYvYllhFt451J4OtqqBNHLsWyml3Byp
-	 5FO/DEIobDYX+/yWIoS3/T8rthP16EZMJM0juq4Uh1iQ05QH321VwrFSApuPMty8C2I/k
-	 CTXyxGSMCfo1ikVySrm4Rx7QIaiW9hfxWdzMJ3F0A9RZQOmOfUpZlLZQTMtX6rYAYTMFy
-	 hmXmCZTmlWnTbmpy4+GVxOk5sdL1MG62lkQ1YS5ovF4CIhgYVGHX77yU7fzLXjBXTX9r0
-	 Lxg36CRrdIV0+V0z0eFhhkmVqShRYj5LzVb7clLSLKrrNgQuEk8CWLob4HQEi5AmsIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438588;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ejqz0KnNLoCOI1vkJk81po/PwZNzep7eCjjnEg5HB84=;
+	b=ock3+EWN2y/lvBTjkSEwGHEsKkW4I2Nqi1WsEpRGnX4DTnGzT4A7w1EZZtDuSuSrAqWu
+	 TVQXF25Fboh3DudshZZYOhbBFQlRv229Wg86JQ99Lv94JJ+1VqgjNXPT5mCSWAtLa2e4R
+	 meIvFQjdSxEMNt5TR++AXAGHO9VrWhXOn4AOj9Bj7HgYuWfOEgH9tRK8nuCY2tGCUtV72
+	 oLAzztIx5i2+VMCPIeuU7o0UNkDFb8tQGMVoc+zYIImbAjhDjcciC9RdvEEx/Y50W3IQ9
+	 EFJJwAJpRofe8/lR9qK4K8HG9npXbwFpd5ZZr8g1jxd17a9s3x0vL6kb5/k1PjxuTzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vCP1e6tS;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lW2WJB4K;
+	arc=none smtp.remote-ip=91.218.175.91
+Received: from mta0.migadu.com (out-91.mta0.migadu.com [91.218.175.91])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 110A5606A327
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 16:15:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 110A5606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5C4606A33A
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 16:29:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D5C4606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vCP1e6tS
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 9DB921A1AE1;
-	Wed, 16 Dec 2026 16:15:58 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 6B0AA60887;
-	Wed, 16 Dec 2026 16:15:58 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AE751103C1F82;
-	Wed, 16 Dec 2026 17:15:54 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797437757; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=sLsy8WPdEgQpEscLgQqRJgqf2muf4RreTo0xJ3zRKhQ=;
-	b=vCP1e6tS8pMvFsHLmgNoTNy3sALRWouG+0C3DhOgAQzAA74TLBd9X0lcG4jzUX/R90+eMz
-	Uwm2VCdTbVYiHYXaDRQpKTCbPpVtrQIpfM4m3d1yGUoqTTP/VOO9pE2AsoqKgO/8PTINre
-	FgX+FV8SfTmLUifWA8bF6yIPCZcFe+ULDGPaiWspc5Ek+JEbRRJpwEvcxBOg/Q5Lq/9Y6T
-	5WPHz3lMGVT/iZEg2MV1WVfm6ggBTJUO9FBWZLmiogd4FMK4yEyPxXfkUlMLALeHlnuOiw
-	SpgqWdbzjkr6PmxFJavsJGKzP4drS1iJsH2AZ9OfXlHskvAC1dwfsuyYgpbJPQ==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Cc: sashiko-reviews@lists.linux.dev,  Richard Weinberger <richard@nod.at>,
-  Vignesh Raghavendra <vigneshr@ti.com>,  Kees Cook <kees@kernel.org>,
-  Tony Luck <tony.luck@intel.com>,  "Guilherme G. Piccoli"
- <gpiccoli@igalia.com>,  WeiXiong Liao <gmpy.liaowx@gmail.com>,
-  linux-mtd@lists.infradead.org
-Subject: Re: mtd: mtdpstore: dumps corrupted or lost when zones are reused
-In-Reply-To: <20261216153730.323489-2-aambrozewicz@nvidia.com> (Adrian
-	Ambrozewicz's message of "Wed, 16 Dec 2026 16:37:31 +0100")
-References: <20261216131424.3587061-2-aambrozewicz@nvidia.com>
-	<sashiko-outbox-273072@kernel.org>
-	<20261216142836.712601-2-aambrozewicz@nvidia.com>
-	<87zeu58e3o.fsf@bootlin.com>
-	<20261216153730.323489-2-aambrozewicz@nvidia.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 16 Dec 2026 17:15:53 +0100
-Message-ID: <87sdzx6w1y.fsf@bootlin.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lW2WJB4K
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=ejqz0KnNLoCOI1vkJk81po/PwZNzep7eCjjnEg5HB84=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797438586; v=1; x=1798043386;
+ b=lW2WJB4KnYPNsdIW5OrfZgyvgfujQ2Aa1XoISD0M5wj5jA+WQew6N2w+/T8Cbb0dZtsl7kEE
+ epEP0Qdx19kqJXWzxVbPrbD7etYtbiZd2rYLJzcp6aKrw3be7XlVgpVJZyztliPfQgd2O+cuiVH
+ eN5Ts6hTOAe+Oy3GK7sIpnzg=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by mta10.migadu.com with ESMTPS id 96a5d85bdc325305;
+	Wed, 16 Dec 2026 16:29:45 +0000
+X-Mizu-Trace-ID: 96a5d85bdc325305
+X-Migadu-Flow: FLOW_OUT
+From: Andrea Cervesato <andrea.cervesato@linux.dev>
+To: aambrozewicz@nvidia.com
+Cc: lee@kernel.org,
+	pavel@kernel.org,
+	i@rong.moe,
+	jye836@gmail.com,
+	W_Armin@gmx.de,
+	david.lee@trailofbits.com,
+	dominik.czarnota@trailofbits.com,
+	griffin@kroah.com,
+	hansg@kernel.org,
+	jikos@kernel.org,
+	bentiss@kernel.org,
+	corentin.chary@gmail.com,
+	luke@ljones.dev,
+	denis.benato@linux.dev,
+	ilpo.jarvinen@linux.intel.com,
+	linux-leds@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 2/5] leds: trigger: Do not attach a trigger to an LED being unregistered
+Date: Wed, 16 Dec 2026 17:29:43 +0100
+Message-ID: <20261216162943.174482-1-andrea.cervesato@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261215-leds-unregister-v3-2-aambrozewicz@nvidia.com>
+References: <20261215-leds-unregister-v3-2-aambrozewicz@nvidia.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -78,30 +85,17 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-On 16/12/2026 at 16:37:31 +01, Adrian Ambrozewicz <aambrozewicz@nvidia.com>=
- wrote:
+On Tue, Dec 15, 2026 at 10:56:36AM +0100, Adrian Ambrozewicz wrote:
+> Registering a trigger can attach it to an LED on leds_list with a
+> matching default. led_classdev_unregister() removes the LED's trigger
+> before taking it off leds_list, so a trigger registered in between stays
+> attached to the freed LED.
 
-> Hi Miqu=C3=A8l,
->
-> On Wed, Dec 16, 2026 at 04:00:43PM +0100, Miquel Raynal wrote:
->> Thanks for the bug report, maybe someone will pick this up, but since
->> this has already been through a number of cycles on your side, why not
->> submitting a proper series? I don't mind if not all issues are resolved,
->> but the ones that you can fix are welcome.
->
-> Thank you, that is kind of you, and a partial series makes it much
-> easier for me. I plan to turn the fixes I can test into a proper
-> series, and the cover letter will list the issues it leaves open.
->
-> Please expect a few weeks of silence first, though. The holiday break
-> is close and other priorities come first until then, so I expect to
-> get back to this in January.
+I hit the same race independently with a small test module.
 
-Yes, no problem.
+With the whole v3 series applied on for-leds-next 0e99ba6ce299 the
+trigger is no longer attached and no KASAN report is seen.
 
-Cheers,
-Miqu=C3=A8l
+Tested-by: Andrea Cervesato <andrea.cervesato@linux.dev>
