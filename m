@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414815;
-	b=0kiU4u/hVg5nUUDNL3CUrIDJ67BMEs5h8RBKpdLXhBxorkeKWViCdqiP/uFyQ9VWI97t
-	 B2+qQ+2MLRbmalvvzk5vS94tGrhrAsfkjdqIMFQMJcz70Idb4G/T/9VW7BX4Nm1EyZkjn
-	 AuFd38oY5HMgL7fr3pGAUGS21EIbfaSDnDN7iBfICNFypWUqLJdBBh6o1qdXUrzNltErC
-	 6a9R7qtWBP08+xS9X3NsrZG+5E9dlBnoy7RRwyoXOEhLWAOYCqaxiDQ+wqJbLbensuOTW
-	 +N8hw1DVMK0jcEP6enx1xFi1P1hcdeTXcy1G40HRVtZbS6ADxty3QZ6pybL8uDMGn3A==
+	t=1797415551;
+	b=mAaxcGIBP8+wrH98hagQ9H7iZQ8X/z++MAw2hVmhYEVxWQbo5QCQ7jQEsKBHF4hFIAql
+	 yI7aQYiSE/OnhH25+Z/KmHcK06ED89JQFrlaIqO02PG4BcWIoCw/vxPLEeGdfi6M2tT5q
+	 uII4yR4AdPiewDJuWmJ6Xz6FXig6t8rDRf0TPDzf5CAdnhjWif6Gl3UaqDG4NNnJxk53M
+	 9V4yv7OrLTx+9jhMgxMvSVhhiA8TbQroMJ4qFKanCtEUOfUa5hZPWijbpsDnX7GWXnfYA
+	 g3wIGTqlLGXg3p7zQpa2mTxDsyV9bpRW6oiikTEKvezPyC8Yn/agWMHGXiVr1+W6JMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414815;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415551;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
 	 X-Last-TLS-Session-Version;
-	bh=3gerrhQ/TNZ4e3qok5tvtt4a9ZEUP6o/wtYA2W+g9PI=;
-	b=jBQNDGS0Ut/Shu45fMZZEOUhPkNwnEvvFseyxEzVTKo20/+Q4jTifHcpFTIBvIKdj2sa
-	 Q8oFqqDS15vg0XecZMbDED0v+tn2fVAtRCqq+pVJ1UAPOehMCSa+t7Sn9LITucAafg9ig
-	 ovVzQ3ZCVWY6sX3kNAKERcqywc0/9Bptjj1lxOfV2JEHBtiM9X88N60QjzQLE/JYz1eN/
-	 ZCJwL+qT8CXr4zwDFxm+C+vJEsgUrrtpSHFzFhXoJ/GW0lo7XoR5qMCypTT0AxyblRjQH
-	 E6saPvRHagTu5RWWiqkUEa/WXqVhuSDpMHfnu8gBT1WdsPoJ2bVfymmIuulk8r4UzhQ==
+	bh=GhM+o9MJUhwwTt4MaEh1Rf1z3tI2NDy+3rZ1RY0jUlQ=;
+	b=IBh8eHQrxlqhqKTB4Hsp0Ug/cTgWKekR9lp/TajNmxzZgvPwzkuMungGfmi9quaGqJ/i
+	 QlkGKgA1yrvU8ibjifHfa+KOH3K6kyIdsLHyzSwonKRqTl4wC+en+D/hchQee37rptLFu
+	 SN1tgaMGyBoEK8GRw+7Zo8Mea7Fh7YN7LnhMS79QMLTLgIMb80KTguysF5tBy5lzYahJw
+	 UsL7Zoy2Bc2obPjQQVjHlFLZY4Afvcsw/YtQHsCy/NudoB6CK7pFb9ZCOuodeygwzk9Tw
+	 eARhaD0dLelfgvdXkxgNjqPuGunu9NtzuutRzvWftvLQu6Gttlwzlev18DGhWsD+JbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=cXiCk6en;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pg6dZW5k;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9237F606A31F
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 09:53:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9237F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1F9A606A6BC
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 10:05:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1F9A606A6BC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=cXiCk6en
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pg6dZW5k
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id B0BE01A1ADD;
-	Wed, 16 Dec 2026 09:53:32 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 78A824E419E0;
+	Wed, 16 Dec 2026 10:05:49 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8492160887;
-	Wed, 16 Dec 2026 09:53:32 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F387C103C1C5C;
-	Wed, 16 Dec 2026 10:53:26 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 45EBE60887;
+	Wed, 16 Dec 2026 10:05:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D2ABD103C1EFD;
+	Wed, 16 Dec 2026 11:05:47 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797414811; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=3gerrhQ/TNZ4e3qok5tvtt4a9ZEUP6o/wtYA2W+g9PI=;
-	b=cXiCk6enukBdpTyL9Lze2KrZ4JuSy7JB/LRk7Ih1rs5yDCXf8DG9v6I3qYQmdMIDZ5h/r3
-	7Gni4ogEQfSLyuYHQd40z1B4uZpn6T+HP/hur6ka8/wtErYUgDl/tuNAXS1TwuR0uq8a4w
-	dq9iWIYcYEpk5ubtgqTaE4NkZUhz1hZIgf+EHaLiyNLYMLzoxsNRv+p8Jc/WonWA1xLhkg
-	6EmbHaMy9FDmJ4bm3zRu9iXxUlIz8JWOX6SSJ+f3xVACR3Sq0SPcZ1Ato4tZ5b9E1QzDlS
-	K1rzTyKb341BwmeiO+LQ3yONfPV0dcQDUSdKJ4/9Aybinb6yA5zatey2lBubRg==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Lee Jones <lee@kernel.org>
-Cc: sashiko-bot@kernel.org,  Richard Weinberger <richard@nod.at>,  Vignesh
- Raghavendra <vigneshr@ti.com>,  Jacky Huang <ychuang3@nuvoton.com>,
-  Shan-Chun Hung <schung@nuvoton.com>,  Hui-Ping Chen
- <hpchen0nvt@gmail.com>,  linux-mtd@lists.infradead.org,
-  sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v2 10/10] mtd: rawnand: nuvoton: Grow controller subpage
- buffer for larger chips
-In-Reply-To: <20261216091508.GK87716@kernel.org> (Lee Jones's message of "Wed,
-	16 Dec 2026 09:15:08 +0000")
-References: <20261210120417.2190495-1-lee@kernel.org>
-	<20261210120417.2190495-11-lee@kernel.org>
-	<sashiko-outbox-261033@kernel.org> <87pkv2fqeg.fsf@bootlin.com>
-	<20261216091508.GK87716@kernel.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 16 Dec 2026 10:53:26 +0100
-Message-ID: <875wwtft61.fsf@bootlin.com>
+	t=1797415548; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=GhM+o9MJUhwwTt4MaEh1Rf1z3tI2NDy+3rZ1RY0jUlQ=;
+	b=pg6dZW5kuXmm5jT1yosKEbZ4uC20F1TI+wTiG1I8qbv9nmssBNma0uZQS1FTGiOk1eCxh7
+	lS2dYhuHi6M5kzthwIurasAzX66pHHBFL6mkWhls7LUohGaJkndMCqfsBYQS8BYiku1Y6H
+	xZ8gN6xMECG957N9t2wFJRNnr5WIZUDdSOR5SjPKon+i4IMeawzv89r6vwadXzx9qpKF3m
+	f8/6rd4dY6d5H17+tsUiIp+TZz+pgJdbhojmwvyVWpoH3jSa+Ma7D+EeQ65ZiLsPbi0Zn+
+	M4fm5/r4HhaxaATWwpXwdcurs/EV1afqkGqQMKpOFynASFhR6Kt99iu5cp1kCQ==
+Message-ID: <de3619f6-ff76-4716-ab31-9348c22772f2@bootlin.com>
+Date: Wed, 16 Dec 2026 11:05:46 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -78,49 +62,58 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Betterbird (Linux)
+Subject: Re: [PATCH net-next v3 10/10] net: pse-pd: tps23881: Add support for
+ Vdd and Vpwr power supply
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
+ <20261215-feat_tps23861-v3-10-a6c9edeaf9e8@bootlin.com>
+ <sashiko-outbox-272678@kernel.org>
+From: Kory Maincent <kory.maincent@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <sashiko-outbox-272678@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
 
->> >  *** DEADLOCK ***
->> >
->> > CPU0: ma35_nand_hwecc_init() -> devm_krealloc(..., GFP_KERNEL)
->> > CPU1: pageout() -> swap_writeout() -> ... -> mtd_queue_rq() ->
->> >       mtdswap_write_block() -> mtd_write() -> nand_get_device()
->> >
->> > This triggers a lockdep circular dependency warning, and can deadlock =
-if
->> > reclaim writes to an already-registered sibling chip while another chip
->> > is being probed under memory pressure.
->> >
->> > Using GFP_NOIO for devm_krealloc() avoids entering reclaim I/O under
->> > nand->controller.lock.
->>=20
->> This deadlock can only happen during probe, after first chip has
->> registered and before second chip is registered (tight window) in cases
->> where that second chip would be bigger, with an mtdswap configuration
->> already set in this short time frame, under heavy memory pressure.
->>=20
->> Said otherwise: not practically reachable.
->>=20
->> One may want to clear that lockdep warning though, but I'll take the
->> patch nevertheless.
->
-> Thank you Miqu=C3=A8l.
 
-I actually faced the same issue in my Cadence fixes series. The locking
-approach proposed by the LLMs (in my case as well) is the wrong one. The
-good way to handle this situation is to mimic what other drivers do,
-like the sunxi driver: register all the chips at once after they have
-all been scanned. This way we no longer have any race with chips
-starting to being used while controller-wide ressources (such as this
-buffer) are being modified. No need for the controller lock for that.
+On 12/16/26 10:50, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] net: pse-pd: tps23881: regulators enabled before reset GPIO
+>    acquisition
+> - [Medium] net: pse-pd: tps23881: active PIs left on at power-off
+>    without reset-gpios
+> --
+> 
+> commit bc73092c153219e303392cdd0bf6758726acaac7
+> Author: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+> 
+> net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
+> 
 
-If you don't mind, I implemented this approach both for the Cadence and
-the Nuvoton drivers in my series, so I will drop patch 10/10 from this
-series and apply the other approach instead. I believe it's a better
-appproach which also prevents these (unreachable) lockdep warnings.
+...
 
-Thanks,
-Miqu=C3=A8l
+> [Severity: Medium]
+> Should the reset GPIO be acquired before devm_regulator_bulk_get_enable()?>
+> With this order, devres LIFO teardown runs tps23881_reset_assert(), then
+> devm_gpiod_release(), and only then devm_regulator_bulk_disable().  On
+> controllers whose gc->free() releases pin drive, a pull-up can de-assert
+> reset while vdd and vpwr are still on.
+
+I don't think that's an issue.
+
+> [Severity: Medium]
+> What turns off active PIs before powering down the supplies when
+> reset-gpios is not provided?
+
+Nothing, and this is intended. There are cases where we don't want the 
+power of the PSE controller to be powered down. In that case we also 
+don't want it to be reset.
+-- 
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
+
