@@ -1,73 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457360;
-	b=2rheXfsw2/2ulSmuA6xx8ld4vyltbW/zysyJK9JeKPSAZDrAyc6uTXDja4HjZJBUC4J1
-	 bNm8JGMhWR+EClJnsjRU1mG8Kr4mtWyG/C5ZwQcfyhWy/z77hkIZt8XMPce0NHdH5IFbZ
-	 fy2Bpv5NHi7n5bT6wjjA4EvJ3Y3Dt00nk489KTDxaEfgSyuU7KSPhvhJZ5Z7a1xFD7a3e
-	 GixpOFCmmAbCLJbEzPJTf1RusbLiY1aSwE7Dn8aHMzFlGROR6wBVPklP7cg/u1Xr+8EhH
-	 DtzBwSSqoMkKzONi92J1H/+tLm6oElXEMk6NjTZxMMw6FsQzjlCQscC1emP10Ro0Hbg==
+	t=1797458737;
+	b=J6dwUCFy92r7Uq7jY8Q4zRkOaigusM4q50Ux59yvmReAF29YIS+9xHxUDMOH8N8Bh0Iz
+	 DJXbPO49yw5KgIakzstgYGBMUoQ7h0qZChH6KL3tfTdua/jXK3jM1jyzubz6zxdxY+1TB
+	 K3YmVwhwhYsD1HXipy6tOj+hJ1rzbf/udC6HWGlSEEjmqb3a5Cb65tRTNZV90+5YV9TnR
+	 /kbfnsZzTJL5ap02JiM5KX7jmcFQKkIRBdzpQJHTQFirBVF7FFNX75nDtZaM86N6P8WzB
+	 0ZKJUyZOmMsgE32Mx5dk3WwTpBi5qcRmgj6RVDw/7xS+2r9dNigaqt0gf0GiwxMKOSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457360;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=MXX4mOW6D8lDqMvyB0qS821cfHkzq8rBt8EB4QGjSKs=;
-	b=C0TVeqg2jj9K3q9/wRsXKO8NjB+9DqDDDNdqkj2HsClKgPF9AJyZsRCSWeTAFtVxCdKr
-	 J/U0RCJaHKHemMTzp7DyvGUr8Eqrq5NiVmwT2Ez41ljKp2gdVvGrx1yDp70admhp7+GWN
-	 1reqIBWWmx5fc9M7Xye8QYmIw2gA0OpEF9bssmfDXeT4rICQDFeD6hBI6WnL1gdR0WL5J
-	 bkq3qmD0svapTZtDS5KA6GHpT5ny70IbS5bfprzaU9A60bt8uuAOidP+CgyMKwxBT2gUA
-	 VLTZks0Hgn33vHYPEgn6km4wexHoQyBkFqM/oyOJvT2xruk4jaHkwzsIuwWBabD8kDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458737;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Xr9Rk7+qJL2nr9LK2mlnGtUDomLHXGTXcwel5SXcO40=;
+	b=q2iZ3+V48TwHhc2jEOSndyrf+r6VwapXBUpE5flHs54SJk61AFCK3xSeT8Xgdh0nljdw
+	 4UGkyc3wd0pvQHR6wM3jSz4aFQzZRQoIaYAq6Yjd8vWkNgJuzcxRv3pT4IOCcfZY+b+il
+	 hRu1qo4lixZMUg2LFmVxtFVJrPKeU1MjaQ5TWMCHvrRE2FP+GkAKVOhV+8nMtdIXCkoTe
+	 6koyWhGlTprncaEGUfGs/GZLH9nixHq/S/QQugQWND3hyEhvCiJo4y7wpWL56KzqGh8ho
+	 +r4lYSGDVAdiPlWzh8zB34FkY8irv3+hYB9z5s7+ZA7X6GTIgOY38qLtxZAdqfFT8XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezeRWv6X;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T8NypqJu;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13519606A324
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 21:42:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B3E606A320
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 22:05:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0B3E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezeRWv6X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C10291F01565
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 21:42:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797457359;
-	bh=MXX4mOW6D8lDqMvyB0qS821cfHkzq8rBt8EB4QGjSKs=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=ezeRWv6Xnx6GZE3msk2mzL3sdjfbcGjR74RPQfUW9bUHQjehXO4wvck7rjhmqzDZS
-	 Z63zhRGiNsztoKBW0zkH90Om7t2rG7l7NG9A5299EU5Z+08IOtKmwY44yJbVlBNR/3
-	 vBxsyeaVcWCeikYk08Li8Q9Vr0fmVeknebLL27mtFhPeO9GKu1mwuoMJGqXrG2CaOu
-	 qVANrWViNl+UH7r0vQlDYJeIWUHwv31F9Fn7d0oABl7XMRkeDUlMX4+9RKIj5VyhpY
-	 xQX+NDSGFvfEOJgjXQeODcM/s22mBowIz/XMgZgdVIK9+soV5vhKRkS8rk8Wv1DD7V
-	 EL2GxiY7LmVSA==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 2A298780043;
-	Wed, 16 Dec 2026 16:42:39 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 16 Dec 2026 16:42:39 -0500
-X-ME-Sender: <xms:zgUja-yuoDvxb2qs1CLB6EZYg75NSRUyqVXv4qidI14ZkocEkuVLFQ>
-    <xme:zgUja1FWsYUz8FWKx5bNPBLxKfYIuB4wLLcPVsBb9xHHotGNexpITKSUi8PnPnjKJ
-    Su9dyBjt7X1y1BpLCc0kZEWwp5rrQ6upx1nlxzCI1TtcnP57XYcl08>
-X-ME-Proxy-Cause: dmFkZTFud2Fe2FHOqIE/RXDeC/HqbDuA5yyV38205rKF2TT8WlTSJIGYOV52gOBpKhkea/
-    GcWIyOmW8wZjJmgiId7Tz2cz5TFgAC932ZTuqOGE6VAYT2C3Yj4Q5O0P3cw0bYr/zjba74
-    eCJdOfTQfnEqDqIdEs+i4Cwc/NrDQiffuIDfMZsL/Llw+E+hwxXzpCLog7bhzjQ7mmXHB/
-    Y+i4yD9cvnEvgPIKxWqPcwd0fb7vnDAhJUOzcXppHYgAGFgndt2ykU3/LhCoeoIgsp/BCM
-    8mPGwQ3MPMdv8O8T0p81DCh2RjQYPm6Xn9PbIYY/EJSrro+tmnVcZOF3/cjRqNipchgkUw
-    UEfG9saB7pHxtcQ6MgIeG8GZraLvwpqsE3ADm+W6JtIM65eOwp0zGCOPArgpuds9qZjsh8
-    zxT5rok8Y9P8tmUwmwQnuRgwnjpJNBcVh4B5F2YCYebfM4tOOJdMr/t5282blU4fkyUWr8
-    S93a6E5lotQWsyyTZwMXBwfaISs1fo+eibZEpTe/9gOWv3Tm0+5dwLWR3yUksYjCvDt82f
-    +cQP69zWCzVkNTqDAPOMLhwo0EbSI9jVh6IdrRC4hRWTD9dyOzr9G+aqdiZ7DR0krZ2SLK
-    bjgWxZnrPt/jo7udSh7Ty1BWhNLFx2QwSQ7Oo58sjc2EdhI21J9yV1Tpv0NQ
-X-ME-Proxy: <xmx:zwUja0WvZ0iBcoIjakWuCzlqSibryt6WKwmn67vV_fr5zSbgS5G9iQ>
-    <xmx:zwUja_leaMj-sN0YQZIiqJBkbM-47y-J8O3Daw2gPDwKTSbnxYPoNQ>
-    <xmx:zwUja9YzOgPjsKdyoMv1KGq5H-FWLI81I2euQtBfX0gFoNGQ56KKhw>
-    <xmx:zwUjayNkwuAX0r_ssAr5ZHnGVtMNj-Ic6eUsyfSu4kvs7jEp046ioQ>
-    <xmx:zwUja6ZKQbA6LwNLz4AsPzYqpbj4iv9LooB-JEqO9ZwnGw9CATDoe_GG>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id C65E3F6008E; Wed, 16 Dec 2026 16:42:38 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T8NypqJu
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c55ae474103so18540166b.3
+        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 14:05:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797458735; x=1798063535; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Xr9Rk7+qJL2nr9LK2mlnGtUDomLHXGTXcwel5SXcO40=;
+        b=T8NypqJuYffassxY5wCiG94nZBf63KnmSZ60ZT0onmpb89WvFl4iKwloFX2eli5xXc
+         1ChozxwGLvjNSL3PYsh1/XQdAWXex3BBwLSkOCvcyYG/FF56LfYxAAMOTwNTa6ZDxxtw
+         832YF65iMkuueTNBJFvU3WLPYAVR0DwPVTrycaER6Um9SDTjRFzo3396SCTcpRJcj9Z7
+         E8aefairb38xy9BMF6KCRN4h2WSUJ6dnwD1OX45kIDYZPBlPg+j2YVhckWH6O6iOkgF8
+         RGBXsrPRpXaSaOEjySjB94atg74L82HBgzQ1vqij1Rlp9cEy2TUxVi9ihdlhXmPa5FAj
+         VXIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797458735; x=1798063535;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Xr9Rk7+qJL2nr9LK2mlnGtUDomLHXGTXcwel5SXcO40=;
+        b=TXFgNELk0LVtJ4AvYyaCwRZSG382Do4tP7vgbRNC3HsvNqTzd4X/PFdXzrWojXDw/4
+         z5xQE7Mtmjo7hwLNhSCnviFkD28LY+otv5sGZqFUjSMlwoIomaS1X7Qw76p9TvUGBhil
+         YGL3Mwy3ynq3L1nWtnMy8EMxslRU8mObB8/kwkBbxul99T0Y2rR3O2rO+RFB6/5A5Aby
+         gGt5c9I3t+5O7tuPO7y5gR8ivyyfLqZVSsJI0U4c5YNHBezD9VWU13cy3mPuIe84Q1l7
+         OgKzu9+vAk7Inlp/CFbbkzePdYB27S8TJ+UiSkuGtZmt8mVqbSUq45oNjCDIVuIFfkoZ
+         cUig==
+X-Gm-Message-State: AB4q+uEBVR+gVGmj2RbA0+t8jNFsxIIKGtHNIuRv+jAhxxpc22TcFIOr
+	nUtRtx3hXN35AlPfYHQmXSxnYbMmXcCftQNdV/vIl4pJzGYeSNaPwRxW
+X-Gm-Gg: AZFdTZcKUHreS6aCyjXVg2Nsw75+D9+4xhd5qMASpIEoHfBI1ZyyZkXE/+/PXGs9HYr
+	cp1S0dIxI9W11x+h7qvpToJDoRjMn+L0FzfJ1jAbkEJoNfuw2dKFevb33rnnNV0T3s+Y11j0mZf
+	8EEH0ldreqPQzVTEIa4RncuSPh7j4AwoU+sHJx4NqfRqQmG3YiRcKbABIdT940OzD4crkvy251r
+	ExThMmbTbloMtILEg2Le+SHIeMy4HkJfMFB3d4AG6vZn6MQbR88voN9DVFpMbCooSCEVjR8r7GE
+	swKqC5y+sMFMFexSSbp0pXEQJgqlIOwh0fn4EyjPH7CXvg9nvOHubuo1STGdJvLVbfjU5MRtzAd
+	yPXGXs+D9K8jrxzOdSus37PbmEm3xopuF7rU0uL8/Pff1EUUUnPjnLZXjslZxYKlX61WWwlqDFU
+	22dkdwANTByEJW2V9+T3p3L23V5+/6WUiwAMeHDk9Yo3v00d/OvZLzB2TCPI8qQ0LrHyNCHxo1F
+	tlkZV+EYkSZ6B2+eDV8RG8twh0WoUVtNvpdF4kCEMnKXoaDyTZHJwdujtp8HrdrqqaWtGj0yZ0q
+	rr5dWlyEateWRfII8ONezPwx7s4XJsrc9lZeAVril12aIkY=
+X-Received: by 2002:a17:907:72c5:b0:c55:a0c8:f8fa with SMTP id a640c23a62f3a-c5675150bb9mr281326966b.44.1797458734870;
+        Wed, 16 Dec 2026 14:05:34 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c567078191fsm118763766b.0.2026.12.16.14.05.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 14:05:34 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: netdev@vger.kernel.org
+Cc: sashiko-reviews@lists.linux.dev,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>
+Subject: Re: [PATCH net-next v2 2/4] net: dsa: b53: Get reset GPIO from device tree
+Date: Wed, 16 Dec 2026 23:05:33 +0100
+Message-ID: <20261216220533.320183-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179720078859.3136.11340661432064630470@kernel.org>
+References: <20261209213540.409737-1-wafgo01@gmail.com> <20261209213540.409737-3-wafgo01@gmail.com> <179720078859.3136.11340661432064630470@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,35 +99,20 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AeQfIwlc7SuZ
-Date: Wed, 16 Dec 2026 16:42:18 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-xfs@vger.kernel.org, exfat@lists.linux.dev
-Message-Id: <1797455263.1.2.0@kernel.org>
-In-Reply-To: <sashiko-outbox-273874@kernel.org>
-References: <20261216185153.1450-1-mason@kernel.org>
- <20261216185153.1450-3-mason@kernel.org> <sashiko-outbox-273874@kernel.org>
-Subject: Re: [PATCH v2 2/2] iomap, xfs: don't retry unaligned direct writes on -EAGAIN
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026, at 4:00 PM, sashiko-bot@kernel.org wrote:
-> This fixes a data-corruption and livelock bug on blocking unaligned direct
-> writes.  Should it include:
->
->   Fixes: ed1128c2d0c8 ("xfs: reduce exclusive locking on unaligned dio")
->   Fixes: 213f627104da ("iomap: add a IOMAP_DIO_OVERWRITE_ONLY flag")
+> - [Medium] On BCM47xx, b53_switch_get_reset_gpio() hardcodes gpio = 8 for
+>   BCM47XX_BOARD_LINKSYS_WRT310NV1 and requests it with…
 
-v1 had the first one, but Christoph said the real issue is b2a72dff85fa,
-so the Fixes tag is on the gup patch instead.
+Fixed in v3: on BCM47xx only -EPROBE_DEFER is returned, other request
+errors give NULL (no reset GPIO) like before.
 
-> Should the IOMAP_OVERWRITE_ONLY entry under fsdax Writes later in this file
-> also be updated?  It still states that a rejected mapping must fail with
-> -EAGAIN, which contradicts the Direct Writes section above and
-> xfs_direct_write_iomap_begin() (also used by xfs_dax_write_iomap_next()),
-> which now returns -ENOTBLK when IOMAP_NOWAIT is not set.
+> - [Medium] Commit "net: dsa: b53: Get reset GPIO from device tree"
+>   acquires the DT "reset-gpios" line too late in probe.
 
-fsdax never sets IOMAP_OVERWRITE_ONLY, so it can't get the new -ENOTBLK.
-
--chris
+Not changed. The GPIO was always looked up in b53_switch_init() and
+only used for the reset pulse in b53_switch_reset(). reset-gpios is
+for resetting the switch, not for a switch that is held in reset when
+Linux starts; on RT-AX56U the bootloader releases it. A deferral still
+works: the ID reads succeed, then probe is retried with -EPROBE_DEFER.
