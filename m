@@ -1,84 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446334;
-	b=REsYZ08wGPeEJRsOaF2ErD1FbmydP+wTdNl87QGMagjz7JHOZt3oVgaraGNWofecbAZm
-	 dwdfqAUWq7tkHxYwF9JbA+TY7jqYZbehdrfBWCu0SE0B5lq4Kpce53tE3vyo+UDe2Fe3n
-	 OAsd+kd7Xuw29NCulLVdVsVwuPgaOYQi2oQw1g0wCZIKJfRM3Q6Q58NiDE1UykgpdcqrT
-	 uFGROouiaI9H2JC0dPZltFkFay+0/ANoBGnwx+6feLSWtHeVDjhZhyuSDSq0p+P7wzBEo
-	 UOiqsiReVf3W0BBZZloW6QJ9+e1G8AnRYYaQsRyz4jZUsnt28ZCQ6gmWXvwdh1EZapA==
+	t=1797448267;
+	b=MN4/aJvp63pmaDo5+gMKvLcal5P5LOdIZ0eEAgysqbniFkG7GghybrDMXWcnwMVNdO/Y
+	 BXPSJIS0jAQlLeCnW3KpE3+jpWlPRtbXem/FNtKjdjZIZtKWrCQY9Y2iMXkAyMolO9u84
+	 didPm7sHyDTOdTB0xQpi87jHUcRzFBlij7fG+hqD9rxbURtKiKp4Z56dsyrkuaCaj/N1x
+	 zAXYJWWaZjs5yijzxQCPJRy7tKroJIjfG8g6PHiL8UYIV2AzOv4aBmnc8j9LLpVrqvq/n
+	 0JnfWCpXDEy/PCqwUEqa3WSpdsF8olm/ZsQKVZy3IRoNCXC+sp12ME1seBaCz/JB04Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446334;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer;
-	bh=fBKjSv6G0izXEesvB8TIh/xaF8qCdLlsWmd/wdTh92c=;
-	b=11L1tRhsNMt/EdcQAHrfHW5N/sQo5xHmAmHUCYEXM37cW2hgW2Sg7V/V25Yk185nNh5n
-	 NnxtxD4GEMyQ7/TjMbQKwLBAPsV+/pYR3X/PVy7DpavunUQ4Ymosr1LannrLaOSkoH/q3
-	 t4FVG82U9P5kW//2kUTVszq37iwymea0fSyWecnzlLMxIgD8Kwyk12JH/USYFEFWswpPU
-	 cIDaBl7FZmYAVysn5yMQx8H2PGhXKFSYZGF7th+C6x3qCZxYqn3DzbNJvoQsAijjLevOK
-	 NIP0JnzGVB2eeOcr7dgafJR0OQx7qvDNLaTGiS5ORyjTw8x9w9C6veNMBhIF370X6Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797448267;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3UEcIBUxOpRN8SkcGealLKMzLxWAlaTqPZhfdk59SRE=;
+	b=acYCk3vA8mzSQYRS25PiKcu7y/p94T0oAVyR9GUptofhPqUQLYsiD7lXlllCsXsbfqF8
+	 AFAusC2lNc7n9TDOUEToyOqKzf8EzTYmTjbxl9lWBPo0qlSOLPmjwieJ2SJktk+lNR7rK
+	 GQPICaKeAqrwNC2g2jsyGUavFqiRkNFNXXGf2muDUevO8Yqzeifhzxp8Zb9PyQmaf1/at
+	 8TQIcHPZL34dDPI+PM/G884dk/yAjaEyXdD44UmwksjTXPyKF2ZrxVDyedhP5QqOhgfrT
+	 0eI2YNUSKtCUq+V49WaT6pHvsy+G9RYAC0eSUQNcCaRGy4VfT7NwAqRqv7ufmsEhNww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=HQn5mrYM;
-	arc=none smtp.remote-ip=209.85.160.178
-Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=EqJ9REOT;
+	arc=none smtp.remote-ip=109.224.244.16
+Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF68606A320
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 18:38:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEF68606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AF61606A33F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 19:11:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AF61606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=HQn5mrYM
-Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-5365d26ccbdso23070751cf.0
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 10:38:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797446332; x=1798051132; darn=lists.linux.dev;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=fBKjSv6G0izXEesvB8TIh/xaF8qCdLlsWmd/wdTh92c=;
-        b=HQn5mrYMHpt7f2ESURyu6Dt8sriXXMybjN0KJpmirmSsEv2cPWArxjEkcE9lHjnRlz
-         jLSd1KH1EXnvWR5aq+qfwyqYhw3A5ZiQzmlNvrZGGkwkFMR/u+VHq83dREmekTSThQlU
-         ZnfWB/VMU+n4SCd/Nm3gtebCQqcA0jmp2W1vK0vd9/R6hVc/0s4iSQcwvC+sCY5N2Cb0
-         mkyTMznLr1Fc91+cmScYRmR4hkbrD6ZfmaGTvvFk3UEVB1PQmVC6YP0qY1H3BhJk6Lf6
-         3+lo8F7ZbCEBG7QJTxEJQGNDbwAF4HTznvATgc5tFpLbMbmXyqO4FeSA5znNeC7G93/T
-         3cgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797446332; x=1798051132;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fBKjSv6G0izXEesvB8TIh/xaF8qCdLlsWmd/wdTh92c=;
-        b=i9DHS/JXK9Gr8VjD7samfQwBKg+W2gdZhnfBI+/Gb2dOY7YPaCGTVhXxG/2oniB2pe
-         iCJ8QKNODtqTAqiNQ8439rcRjnt/kWRUyJt1GO2FeJUy9GBKmn20ToeXmND8YoekGBGt
-         +aKyRh/5zU6yFTselxaZpMI9SMgeuaCu7oRItFyAwJKs/SDritxRjj3bjAWd1O4XWi1S
-         K1Xivp8Uw4PMwLFaiYU8AgxtCQ5PX7Hboh89j/wmnvyJTiQVJNCi+SBKEVhBPi2CPJ+C
-         7gwlBHMMKnr2IB5ulSMEMGT1z8Ux2FRZ+Kl2J6t6qoEhRZe/SVKhCw5E4gyAyq4S2Zpj
-         CgvQ==
-X-Gm-Message-State: AB4q+uHCCy4wJWCEs5ThmU+3KagZ7btjYZ8oQJSYKiJCULtuo1xijcdH
-	OCJ+sn29U7WDYiVaRRGavZGOoj9KmfHV6ljdgAryQVzijQn5VZM35QQMuLSkDx645tk=
-X-Gm-Gg: AZFdTZeLYrc7Pj6HCu7PNnozAv3byo9wrv9Lq4S4lwJCXrRezmK6Jtp7Gg4KMIWrzz0
-	f5k39IQXMgyoVUpPoQ8c0L0wGTGUtaANC4uiLwCUO9mNYLzfS4sDT9BGdz+296mp1T9+fB6ikOu
-	Y4jl+R0gt7NJzfo8dmxAmlhJRlPWWf3PKrrIO2iYPnQoyfW03vBdCW+v7qa8zfuViOsz/9wO0iG
-	bXy+dKAuNMaIA4thYx4cp9mjMpJfyy32TMJzxIs1DmZouNXkiFShwRFzs5/BO2tZlVnsKUGcsjj
-	QgUcjUQ0sCtSZWGkG/hZluEAOhpeqrZMhucykmkSbtIe7JSVApebuQot0ND/41xfoaTurV7bqoJ
-	wOt3kvlY1TP8sfu6Rl0gbwb6nP094t4ZyPCfrFRci9U9inoAqiD1kmUztrFknd0HZnKGFZZYSAy
-	XahckEaUdLeysbxKJ7iFa+TTa6aCwWeztv2MKYGMvhjia0CNwyufgfazeL4LsPY/Zb4pUOVm9so
-	rYOVs+nT9n+IJJVWI72wKkpSFJxKpR7NxVGQQ1FHxqdow86PSEJVZLg9azcLvfAZ/DoJx3903bz
-	ReTsMEY0mVxxbwY5OKRU18Y3PCSliGqeMtCkw7ff2NVpD3muPjsB8CM5mFwMODvO/LRJe0GVKbb
-	F3BXMRrwn8NIjcwrE6VlCVIlyiQc0UHqa1hVug0PKijO8mcJI
-X-Received: by 2002:a05:622a:191f:b0:55d:876:8691 with SMTP id d75a77b69052e-5603dcf7dd9mr57887371cf.4.1797446332572;
-        Wed, 16 Dec 2026 10:38:52 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0d0a31sm25213971cf.26.2026.12.16.10.38.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:38:52 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=EqJ9REOT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797448262; x=1797707462;
+	bh=3UEcIBUxOpRN8SkcGealLKMzLxWAlaTqPZhfdk59SRE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=EqJ9REOTIjovgT4OVeMpb8xuzhS5mOdwNFnEgi6TgVNg79GLlz/EpchjllB2Tzyn6
+	 g8giCzNWCAk8Ae9vP/3/DDne5d7T45thD7/1tG58ZyCfyTosTsGAS04wFpRmN+iLv3
+	 egxdDJyGD9th0ilF9/xgBFi5Y/kN9cxCX1WJDID66+O/beAxzFVSWje42Z6mAmqGu6
+	 0CRsn9pUJl6EIACxBaVJha8MlZGoPvn1X+FOSzi0yqEriDSPfSJrJWLigvmVHlcy5L
+	 zpfTW9nb1HfQ5u5B3GFYC7jQVtKBa5TcUaiaQT9Wuyh/py680MLBw58H5jfGlnGMaq
+	 VUXS5+Ct0AqLw==
+Date: Wed, 16 Dec 2026 19:10:58 +0000
+To: dri-devel@lists.freedesktop.org
+From: K Frank <og_kbot@proton.me>
+Cc: Min Ma <mamin506@gmail.com>, Lizhi Hou <lizhi.hou@amd.com>, sashiko-reviews@lists.linux.dev
+Subject: [PATCH v4] Documentation: accel/amdxdna: document tracepoints
+Message-ID: <20261216191044.1439104-1-og_kbot@proton.me>
+In-Reply-To: <20261216071254.1221368-1-og_kbot@proton.me>
+References: <20261216071254.1221368-1-og_kbot@proton.me>
+Feedback-ID: 163388990:user:proton
+X-Pm-Message-ID: 078de6c152bbd85e1b46ce198c7d7481270f9a82
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -88,49 +64,308 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 3/8] sched/numa: scan read-only file mappings in
- tiering mode
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: sashiko-reviews@lists.linux.dev
-Cc: "Gregory Price (Meta)" <gourry@gourry.net>, linux-mm@kvack.org, 
- kernel-team@meta.com, david@kernel.org, liam@infradead.org, 
- vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, mingo@redhat.com, 
- peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org, 
- dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, 
- mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
- ziy@nvidia.com, baolin.wang@linux.alibaba.com, nico.pache@linux.dev, 
- ryan.roberts@arm.com, dev.jain@arm.com, baohua@kernel.org, 
- lance.yang@linux.dev, usama.arif@linux.dev, kas@kernel.org, 
- akpm@linux-foundation.org, joshua.hahnjy@gmail.com, rakie.kim@sk.com, 
- ying.huang@linux.alibaba.com, matthew.brost@intel.com, byungchul@sk.com, 
- apopple@nvidia.com, ljs@kernel.org, surenb@google.com, 
- shakeel.butt@linux.dev, pfalcato@suse.de, jannh@google.com, 
- shy828301@gmail.com, hannes@cmpxchg.org, yu.c.chen@intel.com, 
- yujie.liu@intel.com, raghavendra.kt@amd.com
-In-Reply-To: <sashiko-outbox-262374@kernel.org>
-References: <20261210022805.3519876-1-gourry@gourry.net>
- <20261210022805.3519876-4-gourry@gourry.net>
- <sashiko-outbox-262374@kernel.org>
-Date: Wed, 16 Dec 2026 13:38:51 -0500
-Message-Id: <179744633124.1830275.5801495638060469337.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-12-11 02:29 +0000, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Can task_numa_work() reach this loop with both balancing and tiering false?
-> 
-> This happens if kernel.numa_balancing is disabled after task_tick_numa()
-> queues numa_work.  task_numa_work() then still takes mmap_read_trylock(mm),
-> walks every VMA, emits false NUMAB_SKIP_SHARED_RO trace events for writable
-> and anonymous VMAs, and calls reset_ptenuma_scan(p) at the end.
-> 
-> Returning early when !balancing && !tiering right after resetting
-> work->next = work would avoid the extra VMA walk and bogus trace events.
-> 
+I wrote a tracing tool for the amdxdna driver (ftrace/tracefs
+capture of the amdxdna event set, rendered into Perfetto UI) and
+found that the six tracepoints it exports are documented nowhere:
+include/trace/events/amdxdna.h carries no comments and
+Documentation/accel/amdxdna/ does not mention tracing. Using them
+required reading the semantics out of the driver and the DRM GPU
+scheduler: the hardware-context naming scheme, the job lifecycle
+phase order, and the fact that the fence=3D(context, seqno) pair in
+xdna_job events is the job's fence identity and the intended key
+for pairing a job's events.
 
-reproduced and will have a fix for next version
+This patch documents all three in Documentation/accel/amdxdna/:
 
--- 
-Gregory Price (Meta) <gourry@gourry.net>
+- the hardware-context naming scheme (hwctx.<pid>.<fw_ctx_id>),
+  which provides process attribution in shared-NPU use;
+- the job lifecycle phases, with the emitting source location for
+  each, including phases that do not occur on AIE2 hardware and
+  the error-path asymmetries;
+- the pairing contract: xdna_job events carry the fence identity
+  of the DRM scheduler's finished fence (s_fence->finished, per
+  include/trace/events/amdxdna.h); the driver's hardware fence
+  (job->fence) is signaled underneath it and is not traced.
+  Grouping xdna_job events on the pair reconstructs the
+  device-side lifecycle; the amdxdna_debug_point phases carry no
+  fence identity and are joined via the hwctx name and job
+  sequence number (join keys documented per event);
+- the mailbox tracepoints (IRQ, rx worker, ring-buffer head/tail).
+
+Every statement is derived from the source at the base commit;
+nothing is based on observed behavior that the source does not
+show. Tooling I built against these tracepoints was used to
+validate the documented behavior on real hardware, but no claim
+in the document rests on it.
+
+No functional changes: no TP_printk format changes, no new
+tracepoints, no driver code changes. Documentation only.
+
+Based on v7.4-rc6.
+
+Signed-off-by: K Frank <og_kbot@proton.me>
+---
+
+Changes in v4 (addressing the sashiko review of v3):
+
+- separate the lifecycle-phase bullet list from the preceding
+  notes list with a lead-in line; reStructuredText merged the two
+  same-marker lists into one;
+- correct the sentence the other way around: what does not occur
+  on AIE2 is "job returned to user", not xdna_job events (all
+  xdna_job call sites are on AIE2 paths);
+- joining debug_point numbers against the fence seqno silently
+  mis-joins each job to its predecessor's events (off-by-one),
+  not empty results; wording corrected;
+- example: do not imply fw_ctx_id 0 is the "first" hardware
+  context of a client (it is firmware-assigned); completion
+  phases run in the mailbox receive and scheduler free-job
+  workqueues (job free is not on an IRQ path).
+---
+ Documentation/accel/amdxdna/index.rst       |   1 +
+ Documentation/accel/amdxdna/tracepoints.rst | 211 ++++++++++++++++++++
+ 2 files changed, 212 insertions(+)
+ create mode 100644 Documentation/accel/amdxdna/tracepoints.rst
+
+diff --git a/Documentation/accel/amdxdna/index.rst b/Documentation/accel/am=
+dxdna/index.rst
+index 38c16939f..b1922b71e 100644
+--- a/Documentation/accel/amdxdna/index.rst
++++ b/Documentation/accel/amdxdna/index.rst
+@@ -9,3 +9,4 @@ The accel/amdxdna driver supports the AMD NPU (Neural Proce=
+ssing Unit).
+ .. toctree::
+=20
+    amdnpu
++   tracepoints
+diff --git a/Documentation/accel/amdxdna/tracepoints.rst b/Documentation/ac=
+cel/amdxdna/tracepoints.rst
+new file mode 100644
+index 000000000..6ef59de55
+--- /dev/null
++++ b/Documentation/accel/amdxdna/tracepoints.rst
+@@ -0,0 +1,211 @@
++.. SPDX-License-Identifier: GPL-2.0-only
++
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D
++ amdxdna Tracepoints
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D
++
++The amdxdna driver exports tracepoints via the common ftrace
++infrastructure. They are the driver's instrumentation for the NPU
++command path: hardware-context (hwctx) job lifecycle and firmware
++mailbox traffic. The events appear under
++``/sys/kernel/tracing/events/amdxdna/`` and can be consumed with the
++standard ftrace tooling (tracing_on, perf, trace-cmd).
++
++Three families of events exist:
++
++- ``amdxdna_debug_point`` - a generic string-valued marker
++  (name, number, message).
++- ``xdna_job`` - a structured per-job event carrying the DRM
++  scheduler's ``finished``-fence identity of the job.
++- ``mbox_irq_handle``, ``mbox_rx_worker``, ``mbox_set_head``,
++  ``mbox_set_tail`` - firmware mailbox activity.
++
++Hardware context naming
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++
++The driver names each hardware context ``hwctx.<pid>.<fw_ctx_id>``,
++where ``<pid>`` is the client process's PID and ``<fw_ctx_id>`` is
++the firmware-assigned context id
++(``amdxdna_ctx.c``, hwctx->name allocation). Job events therefore
++carry process attribution in the event name itself, which allows
++per-process analysis when several clients share the NPU.
++
++Job lifecycle
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++
++The phases are emitted in the following order under normal
++operation. Note three non-obvious details:
++
++- ``job run`` is emitted at the entry of the scheduler run
++  callback, before the command is submitted to firmware.
++- The phases run in different execution contexts: the submit-side
++  phases (``job received``, ``job pushed``, ``job run``, ``sent to
++  device``) on the submitting task and the scheduler worker, and
++  the completion phases (``signaling fence``, ``job free``, ``job
++  release``) in the mailbox receive and scheduler free-job
++  workqueues. Events from
++  different CPUs are not globally ordered against each other; a
++  fast completion can trace ``signaling fence`` before ``sent to
++  device`` of the same job.
++- Early error returns at the top of the run callback emit ``job
++  run`` without ``sent to device``; a failed submission emits
++  ``sent to device`` but never ``signaling fence``.
++
++The phases themselves:
++
++- ``job received`` - ioctl entry (``amdxdna_debug_point``;
++  ``amdxdna_ctx.c``). The event *name* is the submitting task's
++  ``comm`` and the number is the ioctl request type
++  (``args->type``; e.g. 0 for AMDXDNA_CMD_SUBMIT_EXEC_BUF).
++- ``job pushed`` - emitted after the job has been handed to the DRM
++  scheduler, at the end of the submit ioctl
++  (``amdxdna_debug_point``; ``amdxdna_ctx.c``). Because the
++  scheduler worker can start the job before the submit ioctl
++  returns, ``job run`` may be traced before ``job pushed``.
++- ``job run`` - entry of the driver's ``run_job`` callback
++  (``xdna_job``; ``aie2_ctx.c``).
++- ``sent to device`` - at the end of the run callback, after the
++  submission attempt (``xdna_job``; ``aie2_ctx.c``). The event is
++  emitted even when the submission failed; only the two early
++  error returns at the top of the callback (no mailbox channel,
++  dead ``mm``) skip it.
++- ``signaling fence`` - job completion, immediately before the
++  driver's hardware fence is signaled (``xdna_job``;
++  ``aie2_ctx.c``). Note the distinction: the fence that gets
++  signaled here is the driver's own ``job->fence``; the fence
++  identity carried by ``xdna_job`` events is the DRM scheduler's
++  ``finished`` fence (see "Job pairing contract" below). The
++  scheduler signals its ``finished`` fence separately via its own
++  completion path.
++- ``job free`` - start of the scheduler ``free_job`` callback
++  (``xdna_job``; ``aie2_ctx.c``).
++- ``job release`` - final release of the job object, when its last
++  reference drops (``amdxdna_debug_point``; ``amdxdna_ctx.c``).
++
++One phase does not occur on AIE2 hardware and is listed for
++completeness:
++
++- ``job returned to user`` - emitted only in the wait-command ioctl
++  path, and only when ``ops->cmd_wait`` is implemented
++  (``amdxdna_ctx.c``). ``aie2_ops`` implements ``cmd_submit`` but
++  leaves ``cmd_wait`` unset, so ``job returned to user`` events do
++  not occur on AIE2 devices. On AIE4 VF devices (``aie4_vf_ops``, which
++  implements ``cmd_wait`` without ``cmd_submit``), both ``job
++  received`` (traced at submit-ioctl entry, before the command
++  type check) and ``job returned to user`` fire, but no ``xdna_job``
++  events do; submission fails with ``-EOPNOTSUPP``.
++
++In ``xdna_job`` events, ``op`` is ``DEFAULT_IO`` for normal
++userspace execbuf jobs (their ``drv_cmd`` is NULL); it carries a
++driver command opcode only for driver-internal commands such as
++debug-BO sync. ``job free`` always records ``DEFAULT_IO`` because
++the command object may already have been freed at that point
++(``aie2_ctx.c``). Specific opcode values are driver-private and
++not documented here.
++
++Job pairing contract
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++
++``xdna_job`` events carry ``fence=3D(context:%llu, seqno:%llu)``. This
++pair is the identity of the job and is the intended key for
++reconstructing a job's lifecycle from a trace. The traced fence is
++the DRM scheduler's ``finished`` fence for the job
++(``s_fence->finished``; ``include/trace/events/amdxdna.h``). The
++driver's hardware fence (``job->fence``) is signaled underneath it
++by ``aie2_sched_notify`` and is not traced.
++
++For reference, the DRM GPU scheduler allocates a context pair per
++entity via ``dma_fence_context_alloc(2)`` and guarantees only that
++``finished.context =3D=3D scheduled.context + 1``
++(``drivers/gpu/drm/scheduler/sched_fence.c``). No even/odd parity
++is guaranteed by the allocator, and other kernel callers allocate
++single contexts from the same global counter, so tools must not
++classify events by context parity.
++
++Consequently:
++
++- ``(fence_context, fence_seqno)`` identifies a job among the jobs
++  of its hardware context. Contexts are globally unique and never
++  reused, but they do not disambiguate seqno reuse: all jobs of one
++  entity share the entity's context, so a wrapped seqno collides
++  with an old job of the same context (the scheduler's own live-
++  fence comparison uses the signed half of the seqno space, which
++  is a different mechanism from what a passive tracer sees).
++- The seqno is an unsigned 32-bit counter scoped to one scheduler
++  entity; exact reuse requires 2^32 jobs on a single hardware
++  context. This is theoretical - it requires an extraordinary job
++  volume on one context.
++- Distinguish the two sequence numbers in ``xdna_job`` lines:
++  ``seq#`` is the job's sequence (``job->seq``), ``seqno`` is the
++  finished-fence seqno of the same job. They advance together
++  under the hardware context's I/O lock with an offset of one
++  (``fence_seqno =3D=3D job->seq + 1``); joining ``job pushed`` or
++  ``job release`` numbers against ``seqno`` silently mis-joins
++  each job to its predecessor's events.
++- Grouping ``xdna_job`` events on the pair and ordering by
++  timestamp reconstructs the device-side lifecycle (``job run``
++  through ``job free``). The ``amdxdna_debug_point`` phases carry
++  no fence identity; their keys are:
++
++  - ``job received``: name =3D submitting task's ``comm``, number =3D
++    ioctl request type. Not joinable to a job by itself.
++  - ``job pushed``: name =3D hwctx name, number =3D job sequence
++    (``job->seq``, printed as ``seq#`` in ``xdna_job`` lines).
++    Joinable.
++  - ``job release``: name =3D hwctx name, number =3D job sequence.
++    Joinable.
++  - ``job returned to user``: name =3D the *waiting* task's ``comm``
++    (the caller of the wait-command ioctl, not necessarily the
++    submitter), number =3D the 64-bit command index passed by
++    userspace, which is not a fence seqno. The event is emitted
++    after ``cmd_wait`` returns, whether or not the wait succeeded
++    (it is skipped only when the hardware-context handle is
++    invalid).
++
++  The ``signaling fence`` event marks completion; its trace
++  timestamp is the job's completion time.
++
++Mailbox tracepoints
++=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
++
++Firmware commands travel a mailbox channel managed by the driver:
++
++- ``mbox_irq_handle`` - mailbox IRQ received.
++- ``mbox_rx_worker`` - receive worker processing messages.
++- ``mbox_set_head`` / ``mbox_set_tail`` - ring-buffer head/tail
++  updates on a channel.
++
++The mailbox events all carry the constant mailbox name
++``xdna_mailbox``. ``mbox_set_head``/``mbox_set_tail`` render as
++``xdna_mailbox.<irq> id 0x... opcode 0x...`` where ``<irq>`` is
++the MSI-X IRQ number of the channel passed as an 8-bit field, so
++IRQ numbers >=3D 256 wrap modulo 256 in these two events (the IRQ
++number itself is not truncated in ``mbox_irq_handle`` and
++``mbox_rx_worker``, which carry it as a full integer). These
++events are useful for correlating command submission with firmware
++activity, e.g. when a job stays unusually long between ``job run``
++and ``signaling fence``.
++
++Example
++=3D=3D=3D=3D=3D=3D=3D
++
++The following is a synthetic, abbreviated example - a job of a
++client with PID 1234 (one of that client's hardware contexts),
++request type 0
++(AMDXDNA_CMD_SUBMIT_EXEC_BUF). ``job returned to user`` never
++occurs on AIE2 hardware and is omitted::
++
++        amdxdna_debug_point:    lemond:0 job received
++        amdxdna_debug_point:    hwctx.1234.0:42 job pushed
++        xdna_job: fence=3D(context:101, seqno:43), hwctx.1234.0 seq#:42 jo=
+b run, op=3D0
++        xdna_job: fence=3D(context:101, seqno:43), hwctx.1234.0 seq#:42 se=
+nt to device, op=3D0
++        xdna_job: fence=3D(context:101, seqno:43), hwctx.1234.0 seq#:42 si=
+gnaling fence, op=3D0
++        xdna_job: fence=3D(context:101, seqno:43), hwctx.1234.0 seq#:42 jo=
+b free, op=3D0
++        amdxdna_debug_point:    hwctx.1234.0:42 job release
++
++Note the ``job received`` marker is attributed to the submitting
++task's ``comm`` (here ``lemond``) and carries the ioctl request
++type, while all later events carry the hardware-context name. The
++traced context is the scheduler's ``finished`` fence context for
++the job; the driver's hardware fence and the scheduler's
++``scheduled`` fence are not traced.
+--=20
+2.56.1
+
+
