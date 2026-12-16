@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.3
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.1
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797380335;
-	b=Soj029kZwxX2Phy3sbvxaD+tamFafYtYRg1YGTmixgxE4vpvVdBt2hDLurvn7QvEodgd
-	 7XAsdOenUQZ12c9DXGh/Rx3eBYRVW0iQbkD+HJz6rNX90nu+XBDgtG+Q0pffrXJrYuVW/
-	 2KJDXiZrqclvfwTZRmWswiRPkQmMJd+RHVMgAp+jxAkUMlCrgxuX7Joyp870pwaCzvIDU
-	 F7uphe3Mnru79/SFpOosf8UZcYWRjA6ySilfbqhBVXUpSfywLlQJy2WR+xS38wwGJcLqk
-	 h70mh13+zD5irTX0KjvteVzAbUxOozWUmbyaJkEFX32t6Xd751C16qbUb3TTU1R2f/A==
+	t=1797380340;
+	b=liejHFXgWeep1rtawhJq4vGEHAUJXHbh5xJjPxb+Bh00LZHC0sIDkVS3rXbdHzT0YcEA
+	 7dTdb/WIv3zB0ze/bkESZ8gSEvQOlbAvTudqDKoWAwxZIktbPP38NyGMajYZc7uMgNGW2
+	 3UQBdv+51cT4FiUiptcty+8KdPspZA3pt6TRZFQxxhaG2hwH+y/yBSywiVolGh/eC157D
+	 R+9iwM2s0+mRNtwYs1Bxbz1BgNKVC0r7gb6QcClNFcVSSpiUyl/z3NQd6w6gyRqcSYN3d
+	 Jr5r00dbiuJOGAsZ5qGK718tMr+46QKg93JVEdFGPBgIS36dh6M2aOZzHgBXv5js7yg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380340;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,51 +26,51 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eHbMmHt7RBAOGXVb8lMCY1g7q7Kg/XU1e0oHUFrhW9I=;
-	b=3m7JATncO8bYFqaGzEVxudcqC6Vb/E7NmIVyAZOYb5+J04t9zwIdZZk9AZKqMM3sT/mP
-	 H4IyRkVfFa3u2mQOI+MOd8n688ghISr4+SKvnnCflku+whFzbGXCH+3FWYEzBWgxyk/RB
-	 gQMo4eDBl7vGMj2twtvpgjiNME+po0CzC7YCdXhB2nEkJ2abBaaG3ZQu/XyR5OsjvwWw2
-	 UYjIssdF8kWOKLuTibgCaN31a9tQE35t1JSn6HGaNUD/P9OuQTKViQBDKUIBaV/D0+HDP
-	 msrdwc1kGFrxisWNdVOCRWj6yLXanaBm7kXGo0Vk8koX5yQUwEFTg0fQa6433BI3Exg==
+	bh=gUxQL5Zq/EZd6dqed/VGHfvF1cjEfqYF2/dCejznhAs=;
+	b=3LnLHv4UjW2VcVDD52W6pFjYaGSYv0vw6US9iugQ4/cp9hrxlQzXnEhApyTWMs1R55qP
+	 AwCe1+nizOGcliJzstJgmF5a83XTK1YXES5EDLu1xJxqO5nHO/v9icyf4am96+4lmWnbK
+	 uFR4l91Cy8yst1n00J+pP33czdx//Y1T5MpwsAONNKI5fLbqrp1wdSa7u2JcC8ewo5Nqq
+	 xQiPd3VTGQIzNSJ42xSEO0e0bdJkhg8oeXtbeMQY05F5NLuuxvxLLBmt0DG+RzvOjMHB4
+	 LzbuXKEvuBJcgya12VMJK/9zcZPuMwOXKi75JU5rQb4Hn5qbM3rjck3wchZWz90Oj6w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="VK/1gfCV";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.3
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012003.outbound.protection.outlook.com [52.101.48.3])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VFVLyLUA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.1
+Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012001.outbound.protection.outlook.com [40.107.200.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C4A606A31F
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 00:18:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6C4A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6129606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 00:18:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6129606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VK/1gfCV
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VFVLyLUA
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xFf/YHaQusVFRy1xt1+n6DMmxjUG6+8V8mu8ty02N0/ekM0dZ2m23VwdYpUrN9U+es1TUsACMC8Bz1iA2hq2scCL7TPIndAj60OR5ULcfaMG6MCP7ZCn4ULjTsPGlcdCuMH4EDBwCqA/rdrG8YAlhwqJ6M7WemBo4k5gL2cQiFEcUzCBScF+rTxns+t/pnm/Mmsw0bltqXvVZijNNizNRo82ZoRFgqprLQpq+lshECIZQM492QznJVSKr433UMup0dn4VuYhOFHMgB3NQorr8wDxAU8NOAHrefqxMrArC9HV4Dr0Um1p0mikpX/4HqNt7tOu5PodGqxQS2urpHuOyQ==
+ b=r5nJW1lRwS6UzZk2CI/W5bOHHgJjwtEukegaU2ixb2TlbhQjhkWkjhMWLWJPDIKaeVU1jEsXryEb9nTxk/ldur+r1iJXjjruN5P3vqjEU6C9ISTbqRjQtA9K43DGlPDpIr/wRXsyGosiUXUDEbEQDeSNCvBLzKPifMQCbtl5IDm1/JYXDRnf6mOItQuWTdNF3aNAvI/6nCteclcD5piJxjON7aIS34uGv2QwkRovH1pgRpSdzVpjLI5a+iwqx8HObZcMG4UGq+JBf13xs0/SK6Qmzmbe8ajP85n073WR+LdrKAxLVxKbhq0z+ZxZmqDr6R5r+/CrmPuSFmtPWSvXSg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eHbMmHt7RBAOGXVb8lMCY1g7q7Kg/XU1e0oHUFrhW9I=;
- b=yASTOLSpw2JpVzm/v10RdcvUWsxUqGapZT/dtpyyOEN7FmMtI86/SH5AiLzmJSR+/+ofbA0aUAXFl1JvRqYyFeebwA2PK+YOtrDPqK7SD9lwaGR/PPyBgriurote1oyYJUyxYNTgmL5VKplWJ7L/g8V654BqX4O6jwjz2Yxa+K8s0mMrJdeFRmsU1X0fhKEqpVryr+5ns/kRdwk/DMK1NeGwsNzcav7dnAtw8MdkSMJ3RI7JxPGWaQUmus+hbZWRQ+w+ZimwinQkXL9rF0wACoO81Z3gan0grzfFP3qOJWiNzcnNs1ESG4lUHMilLPOGBPUrtAGneXdZlZvx2A+TZw==
+ bh=gUxQL5Zq/EZd6dqed/VGHfvF1cjEfqYF2/dCejznhAs=;
+ b=AheB7dLbW2TICvhK8/7841wr6idebkco2PMQY3CnASAJpGmhWeyto0OIY97gDrkB9FQLbJCo/YvhtbxPvAmdA4gF/r9QHAvBFthbg2Lr+yG3e3KCQxpEKK4/h/TgZGMgGDVhwB6BT7ojehhQ8gcQwmpEYZam9nSLwMf8Q4GLhshs7dblMtqFVb8+m5e3MukQpn7inbCgobRmM3EpPSfratalpCUd4vv5HWJKduil4PfCay7/bOxFJzJoJuIl0ffdNwPAtUEHPwoGCFCYFbF1601kyFc0gXeBBsVISWTygBTjwRKqv1xxBIyejIBAK7eMJbBABPE3bRcY3Z0AtVdbDQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=amd.com;
  dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
  header.from=amd.com; dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eHbMmHt7RBAOGXVb8lMCY1g7q7Kg/XU1e0oHUFrhW9I=;
- b=VK/1gfCVK0HR+EshPAoL1IR33ArCLxrrZCi1nuXaGHMwgl9oh/TegJEVUjz25p8mjiSh1ixzxdQ9TcIbyet7TiubX5r/FbOJaJtkK2YnEJh2bODaztOHO7CE+BunHRHFNPSohSuITpnIEtbsolrdtGHo4iKIf4WNHDCy/7mrLVU=
-Received: from BN9PR03CA0461.namprd03.prod.outlook.com (2603:10b6:408:139::16)
- by SN7PR12MB6692.namprd12.prod.outlook.com (2603:10b6:806:270::19) with
+ bh=gUxQL5Zq/EZd6dqed/VGHfvF1cjEfqYF2/dCejznhAs=;
+ b=VFVLyLUA9ZWvCr5D+EPs5SoAZ/3Vbb7tE/tflWtxYrEtcPM0MV7NSM1+W/S2ZzQKYzL8eg1etejZGOxaHSymM81e+zHw2Igjbb9Rb+E+9ocfbWAA7TfAwWmddLeKLTOm+Rg1b7u3dRHocx70vHfZNfjoxg4ZEr1q4KH6/HlQF3U=
+Received: from BN9PR03CA0472.namprd03.prod.outlook.com (2603:10b6:408:139::27)
+ by DM4PR12MB7768.namprd12.prod.outlook.com (2603:10b6:8:102::21) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
  2026 00:18:50 +0000
 Received: from LV8PEPF0000005A.namprd02.prod.outlook.com
- (2603:10b6:408:139:cafe::4c) by BN9PR03CA0461.outlook.office365.com
- (2603:10b6:408:139::16) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10b6:408:139:cafe::53) by BN9PR03CA0472.outlook.office365.com
+ (2603:10b6:408:139::27) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed,
  16 Dec 2026 00:18:50 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
@@ -90,12 +90,12 @@ Received: from ruijing-dev0.amd.com (10.180.168.240) by satlexmb10.amd.com
 From: Ruijing Dong <ruijing.dong@amd.com>
 To: <sashiko-reviews@lists.linux.dev>
 CC: <amd-gfx@lists.freedesktop.org>
-Subject: Re: [PATCH v9 4/9] drm/amdgpu: add NVE common layer and firmware loading
-Date: Tue, 15 Dec 2026 19:18:35 -0500
-Message-ID: <20261216001836.3240153-2-ruijing.dong@amd.com>
+Subject: Re: [PATCH v9 6/9] drm/amdgpu: add NVE v0.5 IP block
+Date: Tue, 15 Dec 2026 19:18:36 -0500
+Message-ID: <20261216001836.3240153-3-ruijing.dong@amd.com>
 X-Mailer: git-send-email 2.55.0.193.g27ea71069a
-In-Reply-To: <sashiko-outbox-271487@kernel.org>
-References: <20261215212055.2966004-1-ruijing.dong@amd.com> <20261215212055.2966004-5-ruijing.dong@amd.com> <sashiko-outbox-271487@kernel.org>
+In-Reply-To: <sashiko-outbox-271496@kernel.org>
+References: <20261215212055.2966004-1-ruijing.dong@amd.com> <20261215212055.2966004-7-ruijing.dong@amd.com> <sashiko-outbox-271496@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -111,60 +111,81 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
  (10.181.42.219)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PEPF0000005A:EE_|SN7PR12MB6692:EE_
-X-MS-Office365-Filtering-Correlation-Id: b864262d-4b12-448a-6731-08df5b0a28e1
+X-MS-TrafficTypeDiagnostic: LV8PEPF0000005A:EE_|DM4PR12MB7768:EE_
+X-MS-Office365-Filtering-Correlation-Id: ec10f9cf-8be5-4938-aedf-08df5b0a291e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|1800799024|376014|36860700016|23010399003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261009223027099003|261026121527099003|261026140227099003|4143699003|11063799006|261022105027099003;
+	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|22082099003|18002099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261026121527099003|261026140227099003|261009223027099003|261028144727099003|261102123227099003|6133799003|5023799004|11063799006|56012099006|4143699003;
 X-Microsoft-Antispam-Message-Info:
-	2LAOjU9H9nABGzkS3gGWASBaxXUS5nXhAhQi690me0Zn1qcolqa6JC1Hpt3xWsXLPFQw1KRT/FECWx8G1wvCveFkT582wnMaocjCEDNVyGwnDFQxl8CMLvg5R393m4GyWpRIx+NohtgUbBj8N85fKXXLHHPurg2/X9yZLyrvtMSf75rEFDa5wLWKgu+NK6b2NHCY15fd8VKb5ojYaMduJeq1bz79hILb8iGW5XxDnKT4qv6jJr1EACUnzOZ7aL2pi3kvQf1dAlIQqZs/CF6pJoyaeBFscLcahJk4w94t2ew/Nr37MTdvXZlrvzOqc3APhsqfrlRkHugaTkuFu1i8JXCPtZIWHEtuKLxXuVqy50k9JvbwCxW6d2/9VCEhHe6h92xrnF8X3upokiCyLb3KhbsnEYxlwK2j6OzBxwLk9b14MPRLsQ8ky8XnVhwhWAS3/gPY5IXmlWs4QaBUlIxV/2IwRSXTAhso4Esq4F54z6mI0RFCk4clEwnRl2ZINQroF8gpywlbHq02RhmhUs+j3/3jmvd6lSt9soRETDY/q1EFsmLPASPGScF+JMArGYkaWemC7qTDyyrgpfeGxV6njU/tzRY3bPLJVcZR5RnHk2gpnEXj+zANw1b572g/14DqiAj/qXgUJYyGhbvqqDOLUG8yG6GNILuZWs+19Vw480DQ0Erg1bYkcP5+UZ9xmGJS6DH7ZwDGqojYSmHp6lv7Yw==
+	oK0AopwaTken78bkGg7M5k2/A6y0NSfsLZRhyuBSEg00DNxcLjD/OxkFMirMZDGda+S8WBQP+f97+o+gh/iNq3h0vmTmlhAScDE4+POGScl/1/tbkrXrbqDXixZWQeXKHT7nRARB/oMVBhN+RQ9t4MELWXtV6irqR0gnPpmpDM3xhcS/BZaNxB0Jx2VvOHPAvia5u5apPa4hAvMJxFUUceb1k3i4JLwmRFavvincuUcfZoxAxCMIdHrxathpXE+DMXq+edhlk50Ydtc1dQJn8Gu9IEuaaX3huSW0cL65wcQgSfiA+lnpijSeeQfqvNwOgRD3fD88snaEBC8glpDLsL/PiatdLq+xOGSqrPcLJYnVRPEK/H+OaJ6W7nN/MsSWkxerUvG0IciWO2MM9/jIZcijvSBpZQVSNHxDso97eQTRODwoND5Wai6M8wyCy5UVzxNBy8zQwQOoltKdDxs5xFr6UFPk1bgEkezx5r9piJZ6R5otcQKS841mAExQ7nsvzwrLKUEqzX27bYrxisKM2vZeSeTopn29uK7SxdrISB+eQE82XjteOWxf+4bI4V9G8zyQLHZmEYVsIOgN3L5iWIxEOTC1PYdKddJQxtde9jz1GSBxYPAqi3uDUo1myusMchyjdUm1liHtSWhS79Hxuj0AFhvYG7AJqMPLuNNjc7CipU9yrIzeSYLfj6AYZMznOJU+Ayz1ezoPQXP28tQ5EQ==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(376014)(36860700016)(23010399003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261009223027099003)(261026121527099003)(261026140227099003)(4143699003)(11063799006)(261022105027099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(22082099003)(18002099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261026121527099003)(261026140227099003)(261009223027099003)(261028144727099003)(261102123227099003)(6133799003)(5023799004)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	MxyHgZdv7I0CsU0kqsC2yOtYTno8iaaoLj0CFqsIapOOEskZRQEDTu/o6EUdSJAVnIxOPPjTyG1BeRLils/f1GP+KkwHfdiRSXwdJP2Aup4WOky3wUUo2cDPPk8wOy46eFcF9GwkDUyOaoy4fe4V5z1wXn+pk4u01wMQD2AoHnmri+6Z71Ic8WGSt4Og1YHc7YqpfASZA2mr2NHeQb1uODOSOaMs34VKC0dP/E1fw8mZ5G0h1W9Mo/bgLiIZnS//Nxa8NhdXD3S2+0Tv9IBuPH04zGuhVoOdEUa3FZoPpqjHIZOULefXQbhDKWgYY5FdRYx7UudrFT1ewxHy28X2WLfIOExMq0tH+DZAkxIek8H/NbbQY6nSXEEuO8GDq3vVxHOhoKYbQJsFvN2Dk7tZGHDXimvIr8E+66D9jixTGUAsfp4IMREAIAy0DqwUc0W8
+	KfNijB7c223PkqTRcqMJacI0H5GXuP+xdBoDZDil7GrEI1asCrioy7X+fsXCWt20sjR7PFKzkQY9w80stW13tBfCCD8Ntwtqg4X2j4FEi5oiLbITpJx3LxxQe0vWX1W9cnI0geBZxwvQ7nyFXK8v3N1/oFYv5+mNDVuZ3i2sHx+b43fZg5YAmVZL8N9lhRI9tGLBtbYqM3qMS7cA2HGJ0Eg9tf/dW7bW/QzKCYkJ8AvBkH+XARNKGCK+XrbnVN8MHEG4A4ndy72uSZjH860yNLvguEuL82cugLqQd1kdeZVS/A3lDRsMxV9uinBvPW2f2thOwyzxbFZJ43J4/cxZMH8oUqHPqTmqBuxxH4KJSvSKSq9XaX9kttSxy6EwzvP/LHBCoUGuuZhDgHZQ6/bErcHkOg3TGFn2BQAHYbSzSHFGiTniaDMDce/eSt7M9cZJ
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 00:18:50.3124
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 00:18:50.7156
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b864262d-4b12-448a-6731-08df5b0a28e1
+X-MS-Exchange-CrossTenant-Network-Message-Id: ec10f9cf-8be5-4938-aedf-08df5b0a291e
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
 	LV8PEPF0000005A.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6692
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB7768
 
-On Tue, 15 Dec 2026 21:43:00 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 7 potential
+On Tue, 15 Dec 2026 21:47:53 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 16 potential
 > issues to consider:
-> - [Medium] drm/amdgpu: missing NVE ucode mappings in
->   psp_v15_0_3_get_fw_type()
+> - [Medium] drm/amdgpu: in-flight job and doorbell races in
+>   nve_v0_5_hw_fini() teardown
 
-Right. Fixed in v10: psp_v15_0_3_get_fw_type() maps AMDGPU_UCODE_ID_NVE
-and AMDGPU_UCODE_ID_NVE_POST_LOAD, as psp_get_fw_type() does. Without
-them, PSP 15.0.3 fails the probe when the NVE 0.5.0 firmware file is
-present.
+Right for the doorbell. Fixed in v10: nve_v0_5_full_gate() sets
+cur_state to AMD_PG_STATE_GATE under doorbell_lock before the slice
+power-off, and nve_v0_5_ring_doorbell() checks cur_state under that
+lock, so a late doorbell does no register access. A job that passes the
+sched.ready check while hw_fini() runs, and a hot unplug, can still
+reach begin_use(); that will need some common teardown fixes altogether.
 
-> - [Medium] drm/amdgpu: missing NVE firmware header and payload bounds
->   checks
+> - [Medium] drm/amdgpu: NVE reset races and reset_mutex deadlock with
+>   PCI/debugfs
 
-A cut-short file already fails amdgpu_ucode_validate(), because
-size_bytes no longer matches the file size. The other cases need a
-firmware file with a wrong header, which only root can install. Leaving
-it as is.
+The self-deadlock is fixed in v10: nve_v0_5_resume() takes reset_mutex
+around nve_v0_5_cold_init(), so a resume in PCI error recovery waits
+until an NVE timeout reset ends, and cannot clear queues_up during its
+queue validation. The other races need a debugfs IB test or a PCI error
+recovery during an NVE timeout reset, and amdgpu_job_timedout() runs
+every per-queue reset without reset_domain->sem. This will need some
+common reset fixes altogether.
 
-> - [Medium] drm/amdgpu: failed idle gate strands NVE power slices on idle
->   and suspend
+> - [Medium] drm/amdgpu: missing reset_mutex locking in nve_v0_5_resume()
+>   and hw_init()
 
-Right, on NVE 0.5.1 a failed slice power-off at the idle gate leaves
-cur_state at AMD_PG_STATE_GATE with subsys_up clear, and
-nve_v0_5_full_gate() then returned early. Fixed in v10: it calls the
-slice power-off in that case too, so suspend and hw_fini() retry it;
-amdgpu_nve_pg_power_switch_off() turns off only the slices that are
-still on. While NVE stays idle after that PMFW failure, the slices stay
-on until the next job or suspend.
+Right. Fixed in v10: nve_v0_5_hw_init() and nve_v0_5_resume() take
+reset_mutex around nve_v0_5_start() and nve_v0_5_cold_init(), as the
+wake path in amdgpu_nve_ring_begin_use() does, and both functions now
+check it with lockdep_assert_held().
+
+> - [Medium] drm/amdgpu: psp.mutex in nve_psp_post_load() risks dma_fence
+>   deadlock
+
+Answered on v8: this will need some PSP fixes altogether.
+
+It is a rare case, not a practical one. It needs root to flash the VBIOS
+through psp_vbflash, or to read the SPI ROM through debugfs, while an
+NVE job powers the engine back on. The allocation under psp.mutex must
+then go into reclaim and wait on that NVE fence. Flashing the VBIOS
+while NVE runs jobs is not a reasonable use, even though nothing blocks
+it.
+
+> - [Low] drm/amdgpu: nve_v0_5_start_sss() ignores nve_wait_sss_logging()
+>   return
+
+Right. Fixed in v10: nve_v0_5_start_sss() returns the error from
+nve_wait_sss_logging(), so nve_init_cmd_queue() does not run after an
+-EIO or -ETIMEDOUT.
 
 Thanks,
 Ruijing
