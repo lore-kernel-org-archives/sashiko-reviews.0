@@ -1,102 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423969;
-	b=JJXJwkMDD4HySB2o9Owx6pn/dk/6aDAfFcCRtNUkDoVs45l6pLgvjynpQ/YqjUWV136e
-	 v/mqFXjHUc4BjEfm1Pkty4MXEzHNEQ84HN8G9GSm6CMGxN3Solr0mdqGfrpb9NjnPu65f
-	 XwVij5tO6aduFiTflx/ejVq9Lp/Wx5Ho5k1lJmiExkySepTsWr0Rjya42Og5coh+h8T9P
-	 4F8nnwNpEFPyQhDHJ3H02PxyYlg5MjUZdbkWrI2/mP5QQB76KsOdJBu6Gqk8mjZPu5m0Z
-	 artCLyCkOGFo7RxlyeuHTFr9a2Jlm5IHG8j8+qg2rEzAPp0Rk5dxF5vhqQ/FGWvF44A==
+	t=1797424272;
+	b=DCp01q/VXAvNHMsBDk3JSckX1izOkRFYp7gHQbP+FXs4u8KXBEba3gWfwZ1D9IpBIySV
+	 ts2Xf6sIt0IJ1BeLcgZCEGmqPO2xrRyEcAxcdmIFEtzO+befe0AqlfAIB18Tzok4IT4SA
+	 qulxXn0dJ2sQOpZNj+qGGGz9AGLPpPuJjSEEWrbk6BwLyPc22U2l3b6gcLnXaWtDZCALt
+	 EKzIY7k81c9uymtI3wmvZ2GsGSw/efjluqUtSws8gvYXUgvUVurkFv+tXeG7KXcmXRyMn
+	 3o+VMAKaFyUumMHAzrCSNL4ptY2vbqCTV4LyJaOtNEOr6LGekk+lkJAWrmd0BFdEgMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423969;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:
-	 X-Spam-Flag:X-Spam-Level;
-	bh=gTqH6ozZ8Ikgp3M/YT14uhIdCAWYBbEtldfTf38mouw=;
-	b=OqJG1mCOhywx3PkMvKqqqi9Vo8K2Eg/pJQgkcxJYG/2+8adl9D39LR8oPVAut/NN1BZ9
-	 fzS1uoZ9y961UG6PKKPAkASVrh0WRfBt/a9hQLd/K10pG7S4x0FMGaDKzCtD9sLpkgKX+
-	 tpmvzamFjkkh0KiuF4be787xXI3Z4OyhMVChL+ZkZw8WNC5swU0RMbSQXZqdvWVhoCesY
-	 A7m+ujh6oS2Atm1Y5F9pB4W/lyEk+SwccQ/Onu6qWVh/BElajosFUtLgo1mxmXaLQ7gB0
-	 uWVEzTaN9z1WxibzbWrlXQYBLfyXgGVmrjBBDypULwywLU9EaouUrtWGSNtXrJDE+AQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424272;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=AbtCb7RvGNRnpZhf5R6gBplxgmz9Ygsc7uXhQb6tAZA=;
+	b=2G5xYXXcH0q/fepC+xQ9GO/JmbO0dtWt8NS5E3pwoyMRn6wvgOPN0HI4W8D//v0VfKH3
+	 E1/xG2wtP6/kmYMthcqkwOHW2CK6MfOZBBrz85I/PRkRUbi7e7IGX2EBAljJQBf8Ou0Yv
+	 FFHoi+K59V4ul2lrVCPHvr31A3dJ1jWC5ecb9GrbKgijOmibH0bOBXFpFbesoiajAtHeX
+	 HqUGFebPM5YcoCVymCJ0Ymf+y1ZpZS98cH2APIAcOWhfoFdqGh6Q1spd1nGJm+GdfTvWx
+	 FmVy/+OJ2GavW0Z9i8/y8uHIVv75TfadIGAxpg7gffSH38rgeyFUYZfkZ74dU9TqllA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=NHk2BxcB;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rZb5KPIj;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Tedc8ggp;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JZ3vB4We;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AvO4mVVI;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E9CF606A326
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 12:26:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E9CF606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA61E606A322
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 12:31:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA61E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=NHk2BxcB;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=rZb5KPIj;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Tedc8ggp;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JZ3vB4We
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id A5C7E1F78E;
-	Wed, 16 Dec 2026 12:26:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797423967; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gTqH6ozZ8Ikgp3M/YT14uhIdCAWYBbEtldfTf38mouw=;
-	b=NHk2BxcBuw0/xIda4jhCWd2hs50VCLx+R5Ib5769tPG+ACSCWLzV0hTEt8o3aNWM5JRgBf
-	GU3P3nFHdCSFPvWFimpZHg+ewVuJNP/T1K6XKuoQ1YIGIZyfG/zVgTFywOcSo2hnRYo95E
-	OhTn61oAhFlhsEeeVgKSyaR/4Y+JKIs=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797423967;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gTqH6ozZ8Ikgp3M/YT14uhIdCAWYBbEtldfTf38mouw=;
-	b=rZb5KPIjAXDLUhH626LMMHZ0763gHgtTlCN77zjK3Qe6aQSX3LD26Z8s8iIl/DM/OWpDUv
-	Uk+TMpPdX92feMBw==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797423966; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gTqH6ozZ8Ikgp3M/YT14uhIdCAWYBbEtldfTf38mouw=;
-	b=Tedc8ggpFvsyw7K/HgGkpZwEGJz7305xqcGEr6BHwZQoneSiUolSAOXZH8B407mAp8kY54
-	XGkjRImGnt3v1hTS4UVjHbV4xmVKNbnvZuMc+RhEe4eKU7Ab33Lpf3u69V91S5Uhp4vmG0
-	UXVoym9CgYSytWyM7uPpNTvBhauZdik=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797423966;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=gTqH6ozZ8Ikgp3M/YT14uhIdCAWYBbEtldfTf38mouw=;
-	b=JZ3vB4We9VsPgH5UQYV/Xf9POAZKCO4Qef1Vy+u1TBNryhXatj9WvSS095oL116AJPT6Mz
-	liYcz/3MQ6n9xsAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6E81313505;
-	Wed, 16 Dec 2026 12:26:06 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id NSTdFV6DImt8JgAAD6G6ig
-	(envelope-from <hare@suse.de>); Wed, 16 Dec 2026 12:26:06 +0000
-Message-ID: <d10a2cac-fe9b-449d-abb3-18e0c648ed03@suse.de>
-Date: Wed, 16 Dec 2026 13:26:06 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AvO4mVVI
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so16208845e9.1
+        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 04:31:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797424270; x=1798029070; darn=lists.linux.dev;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:date
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AbtCb7RvGNRnpZhf5R6gBplxgmz9Ygsc7uXhQb6tAZA=;
+        b=AvO4mVVIraO7RQCb2Tj8i0db7fzyheCmNPrfnTI3crC9zVBPGatl65yoH0brMJba9I
+         Xuuim+f7Y9UwYvQTjAlB5vOFSjjqsCaGbzgPHFOXXKzybtW9RQRi5hyTXefi5Qb8ZWKn
+         Urko07ufh0kokCJsFAMaX6w1gzgTXJMMBTO6cMtHwQhsvN7Uh65Oi4ft6pqxKP6UNIdM
+         G5qyPaxZ0k/h5T4YAiVqifGJScciYQJzLtN6gQWnqGrgh5aXOuzKmOG7huqxjXTNAE9W
+         KZyBqsOLfG64H5DAjmSm+F3YGZgyebMtY98aF/dIoMd6YZgAiNPBJl2YJ/bC0icMJ0bU
+         Oung==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797424270; x=1798029070;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:date
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=AbtCb7RvGNRnpZhf5R6gBplxgmz9Ygsc7uXhQb6tAZA=;
+        b=LutDFao8xe4/8/Q78nDRZ/A6b9t69kKICizd3NHnd0xAVIwxGaSHOZOKSlaq4bF/YZ
+         Fvcrd3DVQM7Cw3ZAecMboajjvlX5WAY6njjQxw9CoVdZ/viFNj8sebdkBHPmUztG8OG2
+         jRlVD4Jdk2yQIhZcRg/xNUEEm+T2nFESVyWe/t0pcwvW1aDqY3OOtOaxyFkDvvr7gDBf
+         LHx3J8MJiC3ewalEZMtQDJUcWfWAkNjMWwAiEdZoE4aLbLS79gJaviIhUO0wfhHPf9k7
+         I7bCT6atU9defG4hFaXg23NiIRCzbqPs4JDKg1olPNfnSpoSm7rJ2kH1bvIfRSeJWb/2
+         r9mA==
+X-Gm-Message-State: AB4q+uGsDvT7XTWdaPPasnDZdHvhBmO+/mE9w5aWv6ZrzFaBzR/Nmjxh
+	A8LFDkMURByHTualEjc8Sgm7FUSUWZYCFHi6J6Ti4cYzjmYhukVmwJhxKRzf3VPy
+X-Gm-Gg: AZFdTZdqBQ7Yp9ZVbrzqHE7IJeox6LDZ4E9flt62JUCAeJ1Pb+91UlRYl1OGZIicuZc
+	torm07ydbRtKAT0VPQzJXF94cnB62OrNpjRiw7X5egu/tOXS5SBtzwfySq2CRrDq6GLlfwYpkRv
+	UhDVr5ezEFB8hbPAXzPZYtIUu+B6qYQlOQNPUH2QhnBS33QE+l0oZFiqdZgvJxSOL2gsBJrdt+b
+	h1jQFornV7NzpmI8s/B0tuO5G6JF1/aO5FkHXpdWgWIFhbpnAC/yqQEiDWCzQvyyT9QKcdQMvx9
+	+uvZG1wFmxCBHXtYXlEPuLWSdpINQ+zh3nr6/oVzGN91/H+CFlW6ISS5aQgaNkTJgo8S84i0DiT
+	/LWK5nABvlq4HwsJgYdUQS+X4URi25KmK2aEL9e2jk9UQDIkAv+fgc1Is3x+h2zg5jjW1h3COQD
+	gxJYerRM196M83T4QzCX002qZcPy18NDUaNh6lxZxhAVPDl7SvL8DBLjncS0JElnllTfNhr1fxX
+	/MntpK6sr8eVdL76kZrBvN/exBEwMuOpoNXSedqxS64OCxHAWwGtyfcVScZz0LCtDtKmGUcaQkS
+	RMg9b3Cq1lVEwkTaWgfb4+Y=
+X-Received: by 2002:a05:600c:4f86:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bd936d290fmr45366555e9.31.1797424269946;
+        Wed, 16 Dec 2026 04:31:09 -0800 (PST)
+Received: from krava ([2a02:8308:a00c:e200::25dc])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e75a6sm5187541f8f.52.2026.12.16.04.31.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 04:31:09 -0800 (PST)
+From: Jiri Olsa <olsajiri@gmail.com>
+X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
+Date: Wed, 16 Dec 2026 13:31:07 +0100
+To: sashiko-reviews@lists.linux.dev
+Cc: bpf@vger.kernel.org
+Subject: Re: [PATCHv2 bpf-next 3/6] libbpf: Add btf__add_loc_param_opts
+ function
+Message-ID: <ayKEi-3b2qhk9Mmt@krava>
+References: <20261216114153.1076562-1-jolsa@kernel.org>
+ <20261216114153.1076562-4-jolsa@kernel.org>
+ <sashiko-outbox-272932@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -106,94 +99,83 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 02/11] nvme-keyring: use user_describe()
-To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
- <20261216-dhchap-keyring-v4-v9-2-6fa48550137d@kernel.org>
- <sashiko-outbox-272979@kernel.org>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <sashiko-outbox-272979@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-13.29 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-0.999];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_TWELVE(0.00)[17];
-	ARC_NA(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
-X-Spam-Score: -13.29
-X-Spam-Flag: NO
-X-Spam-Level: 
+In-Reply-To: <sashiko-outbox-272932@kernel.org>
 
-On 12/16/26 1:11 PM, sashiko-bot@kernel.org wrote:
+On Wed, Dec 16, 2026 at 11:49:15AM +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] nvme-keyring: unused linux/seq_file.h include in keyring.c
+> - [Medium] libbpf: btf__add_loc_param_opts() sets name_off rejected by
+>   kernel
 > --
 > 
-> commit 1b762d0a23aa2a50fe409ab24c45491dd66224ca
-> Author: Hannes Reinecke <hare@kernel.org>
+> commit 5988212d9cb08858db35078b4062bd045352ad83
+> Author: Jiri Olsa <jolsa@kernel.org>
 > 
-> nvme-keyring: use user_describe()
+> libbpf: Add btf__add_loc_param_opts function
 > 
-> This commit removes the custom nvme_tls_psk_describe() callback and switches
-> nvme_tls_psk_key_type to use the generic user_describe() function.
+> This commit adds btf__add_loc_param_opts() and struct btf_loc_param_opts
+> to set an optional ELF section name on BTF_LOC_PARAM_ADDR entries, while
+> keeping btf__add_loc_param() unchanged.
 > 
->> diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
->> index 87cb51e1f5a7f..f3b6fb60b312b 100644
->> --- a/drivers/nvme/common/keyring.c
->> +++ b/drivers/nvme/common/keyring.c
->> @@ -42,12 +42,6 @@ struct key *nvme_tls_key_lookup(key_serial_t key_id)
->>   }
->>   EXPORT_SYMBOL_GPL(nvme_tls_key_lookup);
->>   
->> -static void nvme_tls_psk_describe(const struct key *key, struct seq_file *m)
->> -{
->> -	seq_puts(m, key->description);
->> -	seq_printf(m, ": %u", key->datalen);
->> -}
->> -
->>   static bool nvme_tls_psk_match(const struct key *key,
->>   			       const struct key_match_data *match_data)
->>   {
+> > diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
+> > index 189d0496db3b1..b94d9ef8853ef 100644
+> > --- a/tools/lib/bpf/btf.c
+> > +++ b/tools/lib/bpf/btf.c
+> > @@ -3414,25 +3414,41 @@ int btf__add_decl_attr(struct btf *btf, const char *value, int ref_type_id,
+> [ ... ]
+> > -int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
+> > +int btf__add_loc_param_opts(struct btf *btf, __u32 byte_sz,
+> > +			    const struct btf_loc_param_opts *opts)
+> >  {
+> [ ... ]
+> > +	/* only the address can have a name */
+> > +	if (!str_is_empty(name) && !(flags & BTF_LOC_PARAM_ADDR))
+> > +		return libbpf_err(-EINVAL);
+> >  
+> >  	err = btf_ensure_modifiable(btf);
+> >  	if (err)
+> >  		return libbpf_err(err);
+> > @@ -3442,7 +3458,13 @@ int btf__add_loc_param(struct btf *btf, __u32 byte_sz, __u32 flags)
+> >  	if (!t)
+> >  		return libbpf_err(-ENOMEM);
+> >  
+> > -	t->name_off = 0;
+> > +	if (!str_is_empty(name)) {
+> > +		name_off = btf__add_str(btf, name);
+> > +		if (name_off < 0)
+> > +			return libbpf_err(name_off);
+> > +	}
+> > +
+> > +	t->name_off = name_off;
 > 
-> [Severity: Low]
-> Can #include <linux/seq_file.h> also be removed from
-> drivers/nvme/common/keyring.c?  nvme_tls_psk_describe() was the only user of
-> seq_puts() and seq_printf() in this file, and include/linux/key.h already
-> forward-declares struct seq_file for key_type.describe and user_describe().
-> 
-Yeah, we can do that.
+> [Severity: Medium]
+> Does the kernel accept a non-zero t->name_off on BTF_KIND_LOC_PARAM?
 
-Cheers,
+yes, patch 1 allows it
 
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+jirka
+
+> 
+> btf_loc_param_check_meta() currently rejects any non-zero t->name_off
+> before checking p->flags:
+> 
+> kernel/bpf/btf.c:btf_loc_param_check_meta() {
+>     ...
+> 	if (t->name_off) {
+> 		btf_verifier_log_type(env, t, "Invalid name");
+> 		return -EINVAL;
+> 	}
+>     ...
+> }
+> 
+> Any BTF built with a non-empty opts->name will fail kernel BTF
+> verification with -EINVAL, and Documentation/bpf/btf.rst still requires
+> name_off to be 0 for BTF_KIND_LOC_PARAM.  This also contradicts the
+> commit message statement that the kernel accepts a name for
+> BTF_LOC_PARAM_ADDR.
+> 
+> -- 
+> Sashiko AI review � https://sashiko.dev/#/patchset/20261216114153.1076562-4-jolsa@kernel.org?part=1
