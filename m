@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407610;
-	b=nZ5VtTwarr+rt07RTPP0qShBnVVdKDIaXDE4SvT/tihrH82GqMPKCtCHLpxdGOfGlXly
-	 +8Tx4HznOqelKeiypNmHEMhg75vIIBXPv8mv2+zAsHRUFkgHf48vUn2G0isqOQ+3CUvuA
-	 JCLfo//olJl7oGKZevcdqvabPmZMOw3zwt9U9utiIkgO3X/TJI8Z5XQ7tyJH7LKJoOkXM
-	 Flk5M3Pz6eImwYi+bZ0GXfBNCjLVxouwqhr9El1fo663Wslr25ZY6oRJ0KrCRf7enXI+L
-	 VoLH6bavRAtxQRTUT9qCm9BZ+CpQxk5sIzSxJir4g4ywHsCHoGCRJQZMEB4xEyz/3rQ==
+	t=1797407854;
+	b=tzQ7iKVHvxWkQ/D9W0xihMNCxMt3RT7lNV4Bmm0gjaJEZ+Fstxx6S3/d73LFrVIdt8pg
+	 lEzoznPMt2DtpOFxqJFZ5coECaGBybFO1iY/HfnxojNVo4fmWGplcNgZAS8rxLJbazKTI
+	 Bz6p6EDYn7EGkvWsPLqzXOis3a9P9yjKbwIPyn7Cb8hV6BTMR74mef7mr4QQVnkYp2tcB
+	 WlWR5Ijr6ASIgbJ1Pyo0lswWrVtu8fgJbJUZAKXnefo5bCnoOau0ROxxqjpgGBPcxDVtK
+	 iBiUU4dT6ann9PHqFbi5+H1clpVHdi63tdt4E1XF4ACZlyg59D6P3dgBXUaYMmZ7b6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407610;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1xuPV70wweryijx40/hzPY7QbK+rwJ6m4gLhFFZlWQY=;
-	b=nPtdI889v0Sr3oJLX65XPTxdI57QURgMAsjrfP+v0IzJ0aI4Pgv+lgya28qONgr5+9Sq
-	 NBBT8apzpaGMbATepFDpR/VjveNUQI1YK3oHG/f/dhFzHkN379mgZ1wtpR/11HW/9auBR
-	 hlwWyzhop9Dcho+tzmLN8qTPujnCmmFpRsQvI3zAgH+TwGRlvbqQOgBJQpQi3YzUHfsZh
-	 PH8BDSjGE4XYeB+lHM9GzxmO07YMottGBwGjYhjFVWbSpv1OGakg2AtJ3SrbRurtaEZxR
-	 P7swBproL6tKsAG9TWF+28u7cVBYFVHAzj0zCXzHdjax7H3u7PUeG3K6qhq2xouFXvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407854;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=V0KXP5XxpNkb4teizJaTQrwAYPuOseeDTcsPL6uifwE=;
+	b=0TQpwcvT6giiVG9r1k9xyV9OUVXpm5T5eDi20lPI20kGiMTi5EzeUAHSeaYMyjcJ4uhv
+	 gfuPWVYkwNyLtkoTs437v9mMmi+ZIbCvkUFudx37lIcEFSI/GOylVXKdbRgo/YbgdpDQp
+	 azkcloLw8hOgaA/g8BPCVzmmvs4Rj53fOJloD3UbjRJ3cp4Ro06sREOKnvJybBqjXo2wh
+	 rqst2I2NpIFfTGIUG1PmkM7R4Nb9h5Oye9kjwbjXQtOjUj/81pdG3j9qDLkW/YsYtsohA
+	 kXJVZgIO2JYnVTrGOiETuiApnVV/8cbmamA46gJjRU5lJfn3euQ7+aR/xU//wijwsyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jrs3xFIG;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dl/dWFsw";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C2BD606A32D;
-	Wed, 16 Dec 2026 07:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C2BD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B884B606A31D;
+	Wed, 16 Dec 2026 07:57:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jrs3xFIG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797407610; x=1828943610;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=1xuPV70wweryijx40/hzPY7QbK+rwJ6m4gLhFFZlWQY=;
-  b=Jrs3xFIGmgL+Yr9H43IpWJ8fWbVZJ5aZbSOAUqetz96znFAv9XLfWKFO
-   qezK5rllp8/StNEKOprvEqLDUwT8yqkSwxhUw9lfBFYWykfLJ1PVQS3h1
-   cPHHpBJ+3EcI0aGxKuqGOBSIjPRBjW+sa5Le6OYZ99gYZLd/E3i4Ucs7m
-   PSVMZE+lPso31p3iqUgf4L315UMLnn0RKx/BXo5vf37oNReftrAWlAR45
-   EkIw8/+FZoMX8sxZRs5eFM98zq+zHGCEPRdUcylVaJbB1l1wfSHWBXlZP
-   4Pfjz2pJ1sIlE/UPekqO8uKNCirjm0OSdtW8N0/fn3r8cvkO80VODUzWH
-   g==;
-X-CSE-ConnectionGUID: bWix7/RJS+OJTJK4Ks4n3w==
-X-CSE-MsgGUID: pe/ovp2NRm6oMIP7FK19fg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6488739"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6488739"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:53:28 -0800
-X-CSE-ConnectionGUID: GRl1fRncS5+GtZZWFw4UAw==
-X-CSE-MsgGUID: +9TUoE4rSi2KV5BfcPttPA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="19258320"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:53:23 -0800
-Message-ID: <3fbda995-3f70-4a8a-b699-76b9d7ba6a73@linux.intel.com>
-Date: Wed, 16 Dec 2026 15:53:20 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dl/dWFsw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4811F00936;
+	Wed, 16 Dec 2026 07:57:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797407854;
+	bh=V0KXP5XxpNkb4teizJaTQrwAYPuOseeDTcsPL6uifwE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dl/dWFswY5TTArVYFHUz221adLtr9ySjFYsq+L/Yn2U1roNyCePHeN0JIu+5b+ZPw
+	 xKx1mMmx13MBBUCFmGI+OILmlnPYhk3IFVO/hcOS8u+3LliAkZCvdIOGR1RHvhMvsu
+	 d3pFzE5EI+rht0hJR88WifQKEEBtvF/0jygizQtWvJT/ncBt35c/BokELktC4tAw3h
+	 EZZeugZYkipeWoVTlXUI7TEemB50sJS5PdT4lwGBJjlNUHtxclZRFmxZX/Ot9EV7KQ
+	 IHf8BWSvQ3xAZx1nQa3T/dlKrDk78imviioBOn7xnRSn4SvRJsAGm70CrJgIpJp2ij
+	 NhZs2LX9rkguQ==
+Date: Tue, 15 Dec 2026 23:57:33 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v5 27/29] perf symbols: Use dso data cache in
+ dso__load_symbol_names()
+Message-ID: <ayJEbSSxVQSaWbuE@google.com>
+References: <20261216060030.1035826-1-namhyung@kernel.org>
+ <20261216060030.1035826-28-namhyung@kernel.org>
+ <sashiko-outbox-272315@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -72,143 +59,225 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, =?UTF-8?Q?=C5=81ukasz_Sobala?=
- <lsobala1@gmail.com>, Baolu Lu <baolu.lu@linux.dev>,
- linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- sashiko-reviews@lists.linux.dev, Johnathan Chan
- <johnathanc@novasilicon.dev>, =?UTF-8?B?xaBpbW9uIFBvc3DDrWNoYWw=?=
- <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>,
- Bart Van Assche <bvanassche@acm.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>,
- Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>,
- Aigeus <info@aigeus.net>, regressions@lists.linux.dev
-Subject: Re: [PATCH v5] iommu/vt-d: Disable superpages on Haswell when
- integrated
-To: Tobias Laas <tobias.laas@posteo.de>,
- Laurence Oberman <loberman@redhat.com>
-References: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
- <20261211230317.809355-1-lsobala1@gmail.com>
- <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com>
- <691caaea93878178f90805465a34c10e5f0d9538.camel@redhat.com>
- <1D6C3FC3-9A6D-4D4B-A8D9-1FC7F3D0B8A6@posteo.de>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <1D6C3FC3-9A6D-4D4B-A8D9-1FC7F3D0B8A6@posteo.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-272315@kernel.org>
 
-On 12/15/2026 4:46 PM, Tobias Laas wrote:
-> Intel Haswell client processors have two DMAR units, one for the
-> integrated graphics (dmar0) and one for all other devices (dmar1). While
-> the latter supports superpages, they must be disabled when the integrated
-> graphics is enabled to avoid DMAR faults. According to section 3.1 of
-> volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
-> and 329001-007), the BIOS is required to disable superpages in this case,
-> but unfortunately some implementations fail to do so.
+On Wed, Dec 16, 2026 at 06:33:30AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] perf symbols: unbounded DSO cache RSS in
+>   dso__load_symbol_names()
+> - [Medium] perf symbols: dso__load_symbol_names() may open host symtab
+>   in wrong mountns
+> - [Low] perf symbols: dso__data_size_locked() bypassed on EMFILE after
+>   fd eviction
+> - [Low] perf: read_name_at() and data_read_write_offset() overshoot 4
+>   KiB-aligned EOF
+> --
 > 
-> This can result in DMAR faults such as:
-> DMAR: DRHD: handling fault status reg 3
-> DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
-> 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+> commit 9fc4d70fc0ddc9ee8204fe7a8a715888bbbd621b
+> Author: Namhyung Kim <namhyung@kernel.org>
 > 
-> Before v6.13-rc1, the superpage level used was the smallest common
-> denominator across all DMAR units. Since the Haswell graphics DMAR unit
-> reports SLLPS = 0, superpages were not used when the integrated graphics
-> was enabled. In this case, the BIOS exposes two DMAR units; it only
-> exposes one DMAR unit when integrated graphics is disabled.
+> perf symbols: Use dso data cache in dso__load_symbol_names()
 > 
-> Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> changed this by determining the supported superpage level independently
-> for each DMAR unit. So the non-graphics DMAR unit can now use superpage
-> mappings even though the graphics DMAR unit does not support them,
-> resulting in the faults described above.
+> This commit replaces the per-lookup open()/pread()/close() sequence in
+> dso__load_symbol_names() with the locked DSO data cache helpers, checking
+> dso__data_size_locked() once upfront and capping buffer growth in
+> read_name_at() to SSIZE_MAX / 2.
 > 
-> Various non-graphics devices can trigger these when intel_iommu=on,
-> including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
-> an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
+> > diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
+> > index e623fb04cfbac..92f28160c1a1f 100644
+> > --- a/tools/perf/util/symbol-elf.c
+> > +++ b/tools/perf/util/symbol-elf.c
 > 
-> The issue is more easily triggered with commit 9b8b84879d4a ("block:
-> Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the default
-> max_sectors limit from 2560 to 8192. Since a superpage mapping can be used
-> for I/O requests when max_sectors >= 4089, this change uncovers the problem
-> on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
-> connected to the Intel AHCI controller due to DMAR faults.
+> [ ... ]
 > 
-> The issue can also be reproduced with the following commands:
-> echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
->                                                  # v6.17-rc1
-> echo 64 > /proc/sys/vm/nr_hugepages
-> fio --name=sp --filename=/dev/sda --direct=1 --readonly \
->      --rw=read --bs=2M --iomem=mmaphuge --iodepth=8 --ioengine=libaio \
->      --runtime=30 --time_based
+> > @@ -1633,22 +1634,44 @@ static int dso__process_kernel_symbol(struct dso *dso, struct map *map,
+> >  	return 0;
+> >  }
+> >  
+> > -static char *read_name_at(int fd, u64 off)
+> > +typedef ssize_t (*read_name_fn)(struct dso *dso, enum dso_binary_type type,
+> > +				int fd, u64 off, char *buf, size_t size);
+> > +
+> > +static ssize_t read_name_bytes_fd(struct dso *dso __maybe_unused,
+> > +				  enum dso_binary_type type __maybe_unused,
+> > +				  int fd, u64 off, char *buf, size_t size)
+> > +{
+> > +	return pread(fd, buf, size, off);
+> > +}
+> > +
+> > +static ssize_t read_name_bytes_cache(struct dso *dso, enum dso_binary_type type,
+> > +				     int fd __maybe_unused, u64 off,
+> > +				     char *buf, size_t size)
+> > +	__must_hold(dso__lock(dso))
+> > +{
+> > +	return dso__data_read_offset_locked(dso, /*machine=*/NULL, type, off,
+> > +					    (u8 *)buf, size);
+> > +}
 > 
-> Since booting with intel_iommu=on,sp_off avoids the problem, disable
-> superpages early during boot with a PCI class fixup when a Haswell
-> integrated graphics device is present (using INTEL_HSW_IDS from
-> include/drm/intel/pciids.h ).
-> 
-> The issue appears to be limited to Haswell client processors: earlier
-> Intel Core generations do not support superpages in their IOMMUs, while
-> both DMAR units support superpages starting with Broadwell.
-> 
-> Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
-> i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
-> 
-> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
-> Reported-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Closes:https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.dev
-> Reported-by: Šimon Pospíchal<70sp@protonmail.com>
-> Closes:https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.intel.com
-> Reported-by: Aigeus<info@aigeus.net>
-> Closes:https://lore.kernel.org/4jYFZS1pGVz2ScQ9@mailsubfra1001.protonmail.ch
-> Reported-by: Tobias Laas<tobias.laas@posteo.de>
-> Closes:https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
-> Reported-by: Łukasz Sobala<lsobala1@gmail.com>
-> Closes:https://lore.kernel.org/CAMmVqTEg=iT5- 
-> MqKZpr3iKepk3RZH2qAUQJjB6ihbuFLbxAJBQ@mail.gmail.com
-> Suggested-by: Bart Van Assche<bvanassche@acm.org>
-> Suggested-by: Laurence Oberman<loberman@redhat.com>
-> Suggested-by: Łukasz Sobala<lsobala1@gmail.com>
-> Suggested-by: Baolu Lu<baolu.lu@linux.intel.com>
-> Link:https://askubuntu.com/q/1565093
-> Link:https://bugzilla.kernel.org/show_bug.cgi?id=220693
-> Link:https://bugzilla.kernel.org/show_bug.cgi?id=221545
-> Link:https://bugs.debian.org/1112627
-> Link:https://github.com/omacom/omarchy/issues/12550
-> Link:https://github.com/omacom/omarchy/issues/14160
-> Link:https://lore.kernel.org/03b47c34-ba4b-e91a-21a9-086dffdf8dce@yawk.at
-> Signed-off-by: Tobias Laas<tobias.laas@posteo.de>
-> Co-developed-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Signed-off-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Co-developed-by: Šimon Pospíchal<70sp@protonmail.com>
-> Signed-off-by: Šimon Pospíchal<70sp@protonmail.com>
-> Reviewed-by: Laurence Oberman<loberman@redhat.com>
-> Tested-by: Łukasz Sobala<lsobala1@gmail.com>
-> Tested-by: Johnathan Chan<johnathanc@novasilicon.dev>
-> Cc:stable@vger.kernel.org
-> ---
-> Chnages in v5:
-> - Move the early return from the for loop to a separate if statement for
->    better readability (suggested by Baolu Lu)
-> - Skip the quirk if no iommu was detected to avoid a misleading log entry
->    (suggested by Łukasz Sobala)
-> - Add Łukasz Sobala's report
-> Changes in v4:
-> - Resending because my email client broke the lines incorrectly
-> Changes in v3:
-> - Minor update of the loop to only call risky_device when there is a match
->    to avoid warnings for devices where the quirk does not apply
->    (identified by Sashiko AI review)
-> Changes in v2:
-> - Fixed a logical error in the description identified by Sashiko AI review
-> - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
->    DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
->    include/drm/intel/pciids.h as suggested by Sashiko AI review
-> ---
->   drivers/iommu/intel/iommu.c | 32 ++++++++++++++++++++++++++++++++
->   1 file changed, 32 insertions(+)
+> [Severity: Medium]
+> As reported by Alireza Haghdoost on v1 [1], can routing lazy symbol name
+> reads through dso__data_read_offset_locked() cause unbounded private heap
+> RSS growth?
 
-Queued for iommu/next. Thanks!
+Well.. it's bounded to the size of string table.  But with lazy loading,
+we expect most pages are not loaded.
+
+> 
+> Each cache miss in dso_cache__populate() allocates a 4 KiB page in
+> entry->cache with no size cap or eviction policy (and a 256-byte read near
+> a page boundary populates two pages).  Once a name is duplicated into
+> sym->name it is never read from the file again, yet every touched .strtab
+> page remains pinned in heap memory until dso__delete(), which undermines
+> the RSS savings of --lazy-load-symbols on sparse profiles of large
+> binaries.
+> 
+> Later commit "perf dso: Free symtab data cache in dso__named_symbols()"
+> frees the cache after bulk loads, but per-symbol lookups under perf script
+> --lazy-load-symbols (via dso__resolve_symbol_name()) never call it.
+> Caching only the open fd and using pread() (or bounding the page cache)
+> would avoid pinning .strtab pages.
+
+No, that's the purpose of caching.  It can hit adjacent symbol names
+later.
+
+> 
+> > +
+> > +static char *read_name_at(struct dso *dso, enum dso_binary_type type, int fd,
+> > +			  u64 off, read_name_fn read_name)
+> >  {
+> >  	char small[256], *buf = NULL, *tmp;
+> >  	size_t size = sizeof(small);
+> > -	ssize_t n = pread(fd, small, size, off);
+> > +	ssize_t n = read_name(dso, type, fd, off, small, size);
+> >  
+> >  	if (n > 0 && memchr(small, '\0', n))
+> >  		return strdup(small);
+> >  
+> >  	while (n == (ssize_t)size) {
+> > +		if (size > (size_t)SSIZE_MAX / 2)
+> > +			break;
+> >  		size *= 2;
+> >  		tmp = realloc(buf, size);
+> >  		if (!tmp)
+> >  			break;
+> >  		buf = tmp;
+> > -		n = pread(fd, buf, size, off);
+> > +		n = read_name(dso, type, fd, off, buf, size);
+> >  		if (n > 0 && memchr(buf, '\0', n))
+> >  			return buf;
+> >  	}
+> 
+> [Severity: Low]
+> Can read_name_at() overshoot a 4 KiB-aligned EOF and discard already-cached
+> symbol bytes when reading via read_name_bytes_cache()?
+> 
+> read_name_at() requests 256 bytes (doubling on retry) without clamping to
+> the file size, and data_read_write_offset() neither clamps size to
+> entry->file_size - offset nor stops when offset reaches entry->file_size.
+> When a symbol table's size is a multiple of 4096 bytes and a read near EOF
+> crosses entry->file_size, the cached fast path copies up to EOF and then
+> falls through to cached_io() at offset == entry->file_size.
+> 
+> cached_io() then allocates a 4 KiB buffer, reopens an evicted fd if needed,
+> and issues a pread() at EOF that returns 0 and is never cached.  If
+> entry->fd was evicted by close_first_dso() and reopen fails (or allocation
+> fails), data_read_write_offset() returns the negative error instead of the
+> already-copied bytes, permanently turning a resolvable cached symbol into
+> "[unknown]".  Clamping size to entry->file_size - offset in
+> data_read_write_offset() would avoid the overshoot.
+
+Ok, will fix.
+
+> 
+> [ ... ]
+> 
+> > @@ -1683,15 +1708,14 @@ static int read_symbol_names(struct dso *dso, int fd, struct symbol **syms, size
+> >  }
+> >  
+> >  /*
+> > - * A name that cannot be read becomes "[unknown]". The file name is built
+> > - * again and opened in perf's mount namespace, so lazy names must only be
+> > - * created for a symbol table file that perf opened there by that name.
+> > + * A name that cannot be read becomes "[unknown]". Reading via the DSO data
+> > + * cache opens the file in perf's mount namespace unless dso_binary_type
+> > + * requires nsenter, so lazy names must only be created for a symbol table
+> > + * file that perf opened there by that name.
+> >   */
+> >  void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
+> >  {
+> > -	char *filename;
+> > -	bool decomp;
+> > -	int fd = -1;
+> > +	enum dso_binary_type type;
+> >  	size_t i;
+> >  
+> >  	/* Another thread can load the names before the caller takes the lock. */
+> > @@ -1700,17 +1724,11 @@ void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
+> >  	if (i == nr)
+> >  		return;
+> >  
+> > -	filename = dso__get_filename(dso, "", &decomp, dso__symtab_type(dso));
+> > -	if (filename)
+> > -		fd = open(filename, O_RDONLY | O_CLOEXEC);
+> > -	if (fd >= 0) {
+> > -		read_symbol_names(dso, fd, syms, nr);
+> > -		close(fd);
+> > -	} else {
+> > +	type = dso__symtab_type(dso);
+> > +	if (dso__data_size_locked(dso, /*machine=*/NULL, type) < 0)
+> >  		pr_debug("%s: cannot open the symbol table file\n", dso__long_name(dso));
+> > -	}
+> > -	if (filename)
+> > -		dso__put_filename(dso, filename, decomp);
+> > +	else
+> > +		read_symbol_names(dso, type, /*fd=*/-1, syms, nr, read_name_bytes_cache);
+> 
+> [Severity: Low]
+> Does the upfront dso__data_size_locked() check get bypassed after LRU fd
+> eviction?
+> 
+> Because commit "perf dso: Preserve file size on LRU fd eviction" keeps
+> entry->file_size non-zero when close_first_dso() closes entry->fd,
+> __dso__data_file_size() returns 0 immediately without checking entry->fd or
+> reopening the file.  If a bulk dso__load_symbol_names() call (such as
+> dso__named_symbols()) runs while RLIMIT_NOFILE is exhausted, it enters
+> read_symbol_names(), set_open_status() leaves DSO_DATA_STATUS_UNKNOWN on
+> -EMFILE, and every remaining uncached symbol repeats the 4 KiB allocation,
+> dso__data_open_lock acquisition, and failing open().
+
+Will fix.
+
+> 
+> [Severity: Medium]
+> As reported by Alireza Haghdoost on v1 [1], can dso__load_symbol_names()
+> open a host symbol table in the wrong mount namespace?
+
+Yes, we discuss this before and concluded to ignore the issue for now.
+
+Thanks,
+Namhyung
+
+> 
+> dso__can_reopen_symtab() checks dso__nsinfo(dso) only at symbol load time
+> and allows lazy names for host binaries and host separate debuginfo.  If a
+> container process later maps the same binary and __dso_id__cmp() matches
+> the existing host struct dso (for example by build-ID), map__new()
+> overwrites dso->nsinfo with the container's nsinfo.
+> 
+> Because try_to_open_dso_locked() enters dso__nsinfo(dso) whenever
+> dso_binary_type__needs_ns(entry->type) is true, a later
+> dso__load_symbol_names() opens the symtab inside the container's mount
+> namespace.  When host separate debuginfo is absent in the container, open()
+> fails with -ENOENT and set_open_status() permanently marks
+> DSO_DATA_STATUS_ERROR, turning all remaining lazy symbols for that DSO into
+> "[unknown]" (or reading wrong bytes from a stripped container copy that
+> shares the build-ID).
+> 
+> [1] https://lore.kernel.org/r/CA+w=M=QWccO=P+rEXukugtpz3UmJvSDa3hOtNYWjZ4nvJc=xtQ@mail.gmail.com
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261216060030.1035826-1-namhyung@kernel.org?part=27
