@@ -1,100 +1,161 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.148.104
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797408602;
-	b=COxsRDhFjeHJJh88jLmefl8ft8Nx2rcrH5aQe4JHFsSDM4fx+kcIas3yg8sZ0vNFkphB
-	 d5TRIQi145ymPbEMKO37gABehL4qK8tvtlLvxnrBNYmmtNSEaMFNpiJCL8tl01wBNsgyj
-	 BpFLRI7iQaMBpobPsLGPm7KLnKE+5MXyf7PZUruv9OKQ4OMJqkI7clzuVLd43i7/nYQty
-	 rHcVjaKlyeNfoxtl+YvXKjim//SgmP1/cOj4ShP6irGEdIzJ0yZ8bTUKCHm15oPv4k86y
-	 GMf9BZ8MDEv0AJH3FKuJLNVZheFum3QAXZQGnUakDgY9kMmV6bTu2fWtc1bAlfKzVLA==
+	t=1797408718;
+	b=O03b8/SyZGvmOasxYuFpp8pUKw+CTzY1KbNKwGQfkHd8iiOIYDgnY1gBU7FMBz5dfBRW
+	 VouyW7eCpNbSkyJddqLe7B+2/3NhE1vyy5apcetI+aTOxhZMcHAFgA26eI88SS6IOTCKY
+	 OkzWfMbMQjdqE2MbI7Tcvf5UZXAJRIpI0WkXCnSCLqb+h798doj3LZT2+rbCVDi7PF127
+	 i886entQohW/15B2sgzGkCEu0/KKtJ1YBvU/wZjeSNNXLHGf5Vnb7eHC4M068EbCO0y9d
+	 vBq0c+UidpwaiTfqoYH6Ec0MLZZbgYu9FU17FBaqPGqtsw7Nn6rJ7dkOHTCFIN2b/0g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408602;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zgN4TLb6cLash2dlZJKFctd2qsMoH5/UkvHh1bzRoRs=;
-	b=4tNopYrvlINebOWHnFEX+nmXFYYL9uo/e9nM2UmENt+FSZeG2Q1NjCoNlJj38plGg06R
-	 U/Q7PE9DfSDJMjAdV0wyfMLotV0XuVHubNYG3xovAc3498EIi6SmgtjPIRvDOVUb2LP//
-	 i7s/epapAVcV2oUATtTEwIgNxDhTL4EnJV1ZbDOTJvi1X/2aDseH+RNUUepO/FJw9uSg8
-	 n3+TWiYNhvp+AdtIpu+DezhyQ5zCChUZEpcH2CaYB/qr4bPhimztqylOZXdd68t7t5lx/
-	 a3hb90UhjNK0j8V+htWDrX6S/rnUGXznn20eScErRsHcaIS0iTWzBaBRxBsxu4cXAaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408718;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
+	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:msip_labels:x-ms-traffictypediagnostic:
+	 x-ms-publictraffictype:client-request-id:request-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=1nIjt+IHLccz6ldpxieubBvdrQUHCAEL3VxtaTgZFLQ=;
+	b=or4yWuh+XYIer9DprzFvdDcpOLYV4BbCsjApCyAOZzBs9F/+tmDy7f+BulSdFPpIeic3
+	 CD9VC+SYBmz6leNdmIcjFyrzrwb6dqbMsrzPDv1ZQONZY81rjvwXh3OYvCURm93JGolfS
+	 jgm5fkCCTxuGhakiw3UDoYK1nrU5aNMVj7vA9J+/KkqZDlQZ16l94j5LDgNH+bk5HjEof
+	 mtFk04kV3ny+cZRB0J9w1kTFYuqQJmM/zZtd1rfF30kDDYjklu2jXQzUK+ATQhrJot1f8
+	 Dc7KJsTkaAjowDQr4UPI2nKXgpVVtMttl+MmmdwamBbBUFRwbn3mMzHmbR8jmnmeEoA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bLUK+vI5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=lenovo.com;
+	spf=pass smtp.mailfrom=lenovo.com;
+	dkim=pass header.d=lenovo.com header.i=@lenovo.com header.a=rsa-sha256 header.s=DKIM202306 header.b=eVmN6ze6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.148.104
+Received: from mx0a-00823401.pphosted.com (mx0a-00823401.pphosted.com [148.163.148.104])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C94606A31F
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 08:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90C94606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DCC260A5BC0
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 08:11:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DCC260A5BC0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lenovo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lenovo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bLUK+vI5
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55df91cf1e0so169941cf.0
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 00:10:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797408600; cv=none;
-        d=google.com; s=arc-20260327;
-        b=G4Ovd9JPNk7gbzb6lXLXnRjA4/5GV+lk3yCw4dHtU2TH+PEiAYRLc6+Lgk8oeldubj
-         DWfjpmuTWXo5xq1VvfpP2pra1SUsfn8rCrkGNNwzsdH2TEsRA1sAdy2D7/Dd+wc+y24Y
-         L4smcOlSsT8qfbYgRRnFj/E0gYDEy7mr3dINgqZrWO+0rCQIO+dpT8Z6a5Fa28QucKmt
-         RFYdObqerXwRk7KQeeOXTX0ODAVc13PVF4KBrRMa7Xa6O3RwZlxObadKFm4NKEIZfjt8
-         otRXX57MRUlePVhUbqmLIzRyb0y6UshlWivxAuT5BCY7igJEXS7vtCuysFr5QQZQQJjB
-         iw+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zgN4TLb6cLash2dlZJKFctd2qsMoH5/UkvHh1bzRoRs=;
-        fh=5WRQmWey/eNyRfI5g/sWfeAyOoN5rwo1UMEZgJHZ3hQ=;
-        b=bAfUTQ8tRqJeoDgxz/MzmC+JD95BJb0Q5BMAzrq5NIJR00UGyIqBtJuq+HZIuWmYes
-         jUffqcfJE3NPwoWEdE89YDaPmVSiPAauPDD4yhCS1932fp9w025OtrhYvU27BN8Nbo56
-         Uj6FP29BGlh1dQqp5RQ19AYSNj5OvZrLJg4sEuk9umWUBWkjaa/5gy/NAaqczKrD1KWP
-         rA5XF9e+gg3flzE1dXHFXWFmVC1iSPI6lgjaTu5MsUErzKmP06ZANwajy8u1WMEHtSWw
-         vd6jlXx3/H4HVuVNeGAaGlq7K5pX0nQmfXsnIDPXQH5iWnjeYt4Cf+i99AblLjWQZ9cc
-         Rrfw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797408600; x=1798013400; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zgN4TLb6cLash2dlZJKFctd2qsMoH5/UkvHh1bzRoRs=;
-        b=bLUK+vI5UIDZfDtLrjR6Kv0nBEk2Wud6tD42BSx3e58P9LsFqbtQauM6fXVOZbfvQz
-         ZiDJ9bfFFwYTiGDaljfNhqLZdhAdHA6lFI7d+ACC0fwUY6g2J6ZKxzGFe2hso3snz/pm
-         keEd2yew2QmcXC9EpGLy6Pb0Shg0lQTCCRwHGSqYcESzsduERyMO35FbMU0AaApsHbxE
-         ud/uJIbrno6J49pW7WJe2si3EOK9Wv+pHTYdneK7zM64KuTHaq3XMMHqY6n/YGh0l4HZ
-         9xB+IwbmwSwxAkuV21HquIh0LDdHAAVASaxjH/QXAaNblKDBNT6sma4hGYQjvoGZJkDQ
-         zdUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797408600; x=1798013400;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zgN4TLb6cLash2dlZJKFctd2qsMoH5/UkvHh1bzRoRs=;
-        b=TBDrBOmkq8x+ugLrPtesb/t6po6OYPkRc/uJVxyK6lAcUuVWHpQ1VALmjWvgQcATSB
-         aL5XHy+XlmhFYo4kcVkIXiEK4FWe5qSOoxeQ0ufbH3hJefV4qWUn4YEr7nKFyESviCfj
-         Bz9U88sE1d6XO/CHwXnspo6+swlj6GtnaQo7nEPhuxnCq3vV/9LevVs9BehbLohPZjfR
-         wiDTrrlzw+zARJJ5WG0qAhxk06/Zzye6dsYf+27wxNww80uFeOVOUvi0yVPQQZ9Tcrjq
-         kh+TWuviUo67FPTl9OK+cDqt0TTGcMlvflPyUvnZcZua1L5zCAHLYiri5SKT+hEUinwf
-         rl8Q==
-X-Gm-Message-State: AB4q+uFhHOos4ww/3DZddeaw347Tvj6qjQT5Ce5Z3OdK9SveiFyoj9ay
-	u12t391SVC9tMieuVTm5dXKMz0NE43gvpQ97BixopD6l5c5GB+agAkP7jkVmyscwVAgYKj6uGX9
-	oRdRdBVt0X5UA7Qe4qsH9V4xdwTbf5vGVu5a/tl1J
-X-Gm-Gg: AZFdTZc3sVD46wa7dtWUq04pQ5MqV3NYYu++1pOxgodSq06MWXa/5fYmIoaI85lflXf
-	p7EhtSFrAmcKrGDjjFr1chOFXRLIv6bz//i6QN7c4K2cld47xiDdYQ/Iie+is4ibuPpmNNIlMM+
-	SUa+VoadaThiinOC0ULVhSoSsnJaCWQ0ks0qL1jWQFYYafl2gyxlwJCfByU2pNraFYlUST+x6Ug
-	VACfHYfULlYZkytWqm+pcHEH7smWmIOVZdceSg7y/7f/xz8mHXF7y01c+12uTkUwAgbdNIJ3hAI
-	cXHOWVXZy8cQrYZEuA7pOybDwsu8bDaUUFZtUgy5vY30+CDu10e66rHny8v75k6V3GqaZuWxDuP
-	+y78f5oxj/P6bw15vqYY1lBEENkK4j/VlWxxr1jtyEfzzAWpyUG4P6lRVfsGVG0hlWbO2XpDmIm
-	9FAUAk
-X-Received: by 2002:a05:622a:6d02:20b0:560:2907:1a80 with SMTP id
- d75a77b69052e-5603d7d74d2mr8834761cf.8.1797408600077; Wed, 16 Dec 2026
- 00:10:00 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=lenovo.com header.i=@lenovo.com header.a=rsa-sha256 header.s=DKIM202306 header.b=eVmN6ze6
+Received: from pps.filterd (m0355085.ppops.net [127.0.0.1])
+	by mx0a-00823401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8AloV4148663;
+	Wed, 16 Dec 2026 08:11:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lenovo.com; h=
+	content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=DKIM202306;
+	 bh=1nIjt+IHLccz6ldpxieubBvdrQUHCAEL3VxtaTgZFLQ=; b=eVmN6ze6McZT
+	CEU26cWv0Cm1Ltw8YU9cwR7yT5DvlwQMXH54ZIBIHGlMhaWHQsrrurSL+vUbcJT/
+	zOh0ne1acebf/CFy9sa8rar0+jNZvxu38i5m5zXCE9W3xYuMF2LvWDP7SFsv9duK
+	CPuyoEQgq+3nxtvA0+R+Jupf+mFwr1F+05Sx0am8xHw16Kmej8ecgKj2Ta0axWqy
+	P8OxjCOZVJqUOJV/b50ewrkRnzttq/yFRldPwbVNFYiUSxv5g9cRU44Kgo+iLi8U
+	MYGj5GI1a//P2w0jPhic5Yzxykgeht3vq7IuL0F83N0sz6nPSHlwItucM5nf6BqS
+	fPMHQo0CcQ==
+Received: from tydpr03cu002.outbound.protection.outlook.com (mail-japaneastazon11013017.outbound.protection.outlook.com [52.101.127.17])
+	by mx0a-00823401.pphosted.com (PPS) with ESMTPS id 4jhmsddv8p-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 08:11:51 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Gqy1HAkKU4VynnDDLAKza/yh3qpU6eN736RFEN0etgDgOMcyOzK/wvFsolkRdXMl+tImu3Ep+pukhhO2UMF7auW7zgmzCi6JkA2+4cAZVlAyWZQcz+8C7g601zBy+/H4Qk5KWGaI+8acHN3faWC/MoCc80Me8OaR8rHeI6vMQ50i375GpxEldRU4YkUnfMpEhSO8AxOVhVHo3PSUVeSN35ZnqOJv5vsVBYYV7dtfrVui0C0BPT9XJ+qXLyTIWar4JDK072K8H3mQ1TBfp7vuKTe7xCJQn+RfUVogxj1uMNFExMcr7iKSsPXNlz5JyY38diR7MpM5ZVjN6imGg04AJA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=1nIjt+IHLccz6ldpxieubBvdrQUHCAEL3VxtaTgZFLQ=;
+ b=NlvGssnL84ea5UWfU3T2BYqRI3oYWaPFP/XHSb9WLBuJqjmvtl/G5QRBrT6h92zu4LlIJ61+QjoMP4za2KpM/0r8EtJMQJgQodWWLFC0QF2cr502pZ3RQUdr/aVRv1nPmCykDtq0a2rwzcUnAMig6GrSU2RMicCNqy//0CXIfwkzIYZ7osnYDNX2VAz3zi+jw3hpMTI/zz3Y/DRdQDA6TV0D5tc9asGRudA/gS81Fr9S49Iet3DO4LpF/2gvbns7+PM0vGrXQixuwYm8tXPW0LWiDgpW1y7zIGJtkJKEacrfdSdvrqjmUylVohAdPCJKXo2YgkYGNRxfUE88tj59yw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=lenovo.com; dmarc=pass action=none header.from=lenovo.com;
+ dkim=pass header.d=lenovo.com; arc=none
+Received: from JH0PR03MB8637.apcprd03.prod.outlook.com (2603:1096:990:8f::13)
+ by SI2PR03MB6439.apcprd03.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 08:11:48 +0000
+Received: from JH0PR03MB8637.apcprd03.prod.outlook.com
+ ([fe80::699f:723b:4200:763d]) by JH0PR03MB8637.apcprd03.prod.outlook.com
+ ([fe80::699f:723b:4200:763d%5]) with mapi id 15.21.0709.005; Wed, 16 Dec 2026
+ 08:11:48 +0000
+From: Jiqi JQ9 Li <lijq9@lenovo.com>
+To: Guenter Roeck <linux@roeck-us.net>,
+        "sashiko-reviews@lists.linux.dev"
+	<sashiko-reviews@lists.linux.dev>,
+        "linux-hwmon@vger.kernel.org"
+	<linux-hwmon@vger.kernel.org>
+Subject: Re: [External] Re: [PATCH v1 2/2] hwmon: (lenovo-shm-sensors)
+ Document the NCT6692D
+Thread-Topic: [External] Re: [PATCH v1 2/2] hwmon: (lenovo-shm-sensors)
+ Document the NCT6692D
+Thread-Index: AQHdjGH2oL5gTqm6AkmwCw2/bI+vKrddrM4AgAD4poCAAJ0bhw==
+Date: Wed, 16 Dec 2026 08:11:48 +0000
+Message-ID:
+ <JH0PR03MB8637B773F071789EE3371B76835E2@JH0PR03MB8637.apcprd03.prod.outlook.com>
+References: <20261215070019.32490-1-lijq9@lenovo.com>
+ <20261215070019.32490-3-lijq9@lenovo.com> <sashiko-outbox-270101@kernel.org>
+ <546732a5-13af-47a0-931d-a58b6885b898@roeck-us.net>
+In-Reply-To: <546732a5-13af-47a0-931d-a58b6885b898@roeck-us.net>
+Accept-Language: en-US, zh-CN
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+x-ms-traffictypediagnostic: JH0PR03MB8637:EE_|SI2PR03MB6439:EE_
+x-ms-publictraffictype: Email
+client-request-id: 880db96c-ac3e-4c48-b1cf-b9ddc1c4ad14
+request-id: 56e03995-e426-4539-6f25-08df5b4c3bb0
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|1800799024|366016|56012099006|4143699003|11063799006|22082099003|18002099003|261028144727099003|261026140227099003|261022105027099003|261026121527099003|261009223027099003|10067099003;
+x-microsoft-antispam-message-info:
+ DN0PsuZ89HY4guqdjDWFlbccwwxUKO/sEPLZmmVdDnzR1jlqboUO3KJHAgRvShpPxqHuSbP+BPr+OqSd/1OfCj0dOqSjjI20WuDzm3/8xWqEi31IFyu3tSmVZ4/g92Agn/HPOGePfuGyHgjTraKcMQvBgIIkCHkGDqIacZDL2qiPgYWqsN1vLsJaOjJCk0+jsru2DPuTQLAW1E/JMkaKl34mnH7ud7NOt1dFqOzyNCrbjqsF9+i+1BjSA9rwOfwHGvzc4XMCcuban+GxMzoF6F2eAG+1XTWtTYvyxNjCeW9sr3owAq/5saEnuQwq45OA4ONGQRU1iCK5qtWk68SVayj8px43Omj8wZv7mctkqDpnX3g6LJrEzoRPb2CW/FfUwAbGA/yx85Q+OPXtIFroObz9FQLd6DlVjMV5eN2YsTGFC+opCOIsTwKTd+sGljGSYHJ3pSHv6yk9sqImgPe+4H8io2g3Liaxu9jdTzSbssaQv08f1REQZAoXjKOz+l6Y//ScRCCrhEfEoAkUozgN/+VaiViX2K32O1yXYE2qvUhDzvDmTXRKeuOdmEohz6bgmedxwWvFKmKcKyFGdzlApZsAAe6Aim/NwqX40EKfYRweSNB3E4viPRadjARXTWUx9hAWGPqdY5/H+VSuSajVkkZCHW5dcqxIsrhucup1Nfg=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(56012099006)(4143699003)(11063799006)(22082099003)(18002099003)(261028144727099003)(261026140227099003)(261022105027099003)(261026121527099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?Windows-1252?Q?ByhVh7hSbgJLG4Aw+HNzXJBuQ5pJHW3aeWcXD6ift8YN5SNXDgCpiu20?=
+ =?Windows-1252?Q?k44dYIwVRXpWGkM0yZgFiVAk4UqXrtLeZ6ZI45ANhauIPeZ7+dbNFfja?=
+ =?Windows-1252?Q?Wgaz0a9Urp1FkRuY+yvltCWiJ7ZOxb5wzTdfDJnuCCseEd5mpYXyKlc+?=
+ =?Windows-1252?Q?gxF4xucpYH6n7nsuAqK+jB/GRiTWfoSNT04nC9sBg80KeOyePKgIpd5c?=
+ =?Windows-1252?Q?RTK6RJOildsplBnxmsm6rkS3C4SBYcO1ESJOpycrq6GcBbNiIlQAhysq?=
+ =?Windows-1252?Q?/gf7ycBBDXqIK+xIFrRpwQhlaYq7fVQMWyVqVwcxxBbameWn32QxQtr4?=
+ =?Windows-1252?Q?LCawR6BDV/IFMq4PmwofM1c7JMllNoexhVUTelGA5XPtovTvi8kSSrom?=
+ =?Windows-1252?Q?5ocqdZwY0bvVrYeUzE3nilNwzWe3zQYzI0O6uYI+iXx1BKhZI2cOqmuX?=
+ =?Windows-1252?Q?9gBCnoO9HnXGLF86Y4JqnXS5eT4n1pnqoFqddEZTAhdgbbtV1Q83MUhM?=
+ =?Windows-1252?Q?PcQ/ZjASz9W95grD5pIl50QzGyv0ktCh9CZrdOe1huuWURnnU1tHs6Ua?=
+ =?Windows-1252?Q?Z74tbrqpaXtAPmlFTgosNhJcJGiltEKlZVNqtzydDel33EROwIq+958z?=
+ =?Windows-1252?Q?VfLz6iUTue04oqJCNo/7JeKn3jSX/Rt2VhAkDbQQcLEtyS7zJ2AhTSjG?=
+ =?Windows-1252?Q?yg/wjwU1p3OSovsOQneNRrQHLvVYI9ZQfTTQXAbFXzFIE5pHNa56/YEh?=
+ =?Windows-1252?Q?c1TdZAHpHj/GdHFSGnV5NJH1GWOUxdhYMrnxaR+nM1oYWDEiN4crQ+F6?=
+ =?Windows-1252?Q?5ovB3ih+7FWIjImkRaNrSXUrnbHykTgsRfcWnd5YVJVYNVFFT9aN9X0g?=
+ =?Windows-1252?Q?5Z8DHrwUkU9sgP6K52iEv5+MuOdUsWEYRW8jfBhQJnjQeEc5GjLV4v+b?=
+ =?Windows-1252?Q?A86VQ5YWe3/gw7wqbQn7SYtZN68rIGNIYQTDZFQ/W0m/lFjrIp6wbhLL?=
+ =?Windows-1252?Q?0qHdpkoScpPZ93iU98jbXT3G44enXTeUr131laHLyEM9YW/LzTl6m9X2?=
+ =?Windows-1252?Q?+a2aAh4uks6TTsjJHF98SunuiRltiPgTDLastL41EJg2lmFK5fpcWkkZ?=
+ =?Windows-1252?Q?CAJbZqIyhswI4yGlElYv9okRmWVk4GQZr0y95ZdkRzkQMmueZHmXiZmz?=
+ =?Windows-1252?Q?qt3bcJiVXTFB0JhXUHNHEItTCUarSazOOIKDJOwB79Srz6PeQs753+6p?=
+ =?Windows-1252?Q?LY6+ij6oyG93+BApbK9ius6Hdzh6n02O3QdyUXsADK8tVAaNfexhGisn?=
+ =?Windows-1252?Q?Kkke7HcPbrw3ElzVRbCnzRJ3/w+RWtRb0Q7GfWgFgt97rWA38ZaueiDE?=
+ =?Windows-1252?Q?2cbwVXd3bDyigsUW8N6qS9MT5nr8QZwXo8mAfA65dU/eEAI8WN0YPz4t?=
+ =?Windows-1252?Q?r0Ts5XbF0cbJGFgjfSWyeALIsP2fp3HMXCb9Z3EKFH4kg+yXPDETcYVN?=
+ =?Windows-1252?Q?TcYUJnaP+rXjba/Fr5OQhDqDQHt55fZFSvgGk6hTgk4Hqe+LiPjaW55w?=
+ =?Windows-1252?Q?CSPVJoejAZgPS/NgBNHcD8iB2Oy7LofRy6yBSZCCfKFD85Sv7M5gnqWE?=
+ =?Windows-1252?Q?m6egAbWKZNxpgA/3V2f+tQHJY+xIBE9yx6r9yKejzDdstkrxz6JTBYKc?=
+ =?Windows-1252?Q?iNeGzDuwRT3JLWqZmCbTknkwi2wQG5q95Mn+4r5s3r4NMTxjOCfVeZA8?=
+ =?Windows-1252?Q?/BpboRwjZ1zMOU/GHstbqX0G4sBfKPGJw7rDJGYqW+q2UdtFCCkBvEIW?=
+ =?Windows-1252?Q?rfgVtWt1IrYCIwNEJaMa0ZHEvCyYHO0IZQw5MUUyHFF43jiH?=
+Content-Type: text/plain; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,82 +165,125 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216055313.281856-1-irogers@google.com> <20261216055313.281856-12-irogers@google.com>
- <sashiko-outbox-272356@kernel.org> <ayJGEuN2NDvVMWUO@google.com>
-In-Reply-To: <ayJGEuN2NDvVMWUO@google.com>
-From: Ian Rogers <irogers@google.com>
-Date: Wed, 16 Dec 2026 00:09:48 -0800
-X-Gm-Features: Aa3M54rzEhhoxfGOMZK8rUT4EIHuNRjlrKzNbmgB0E6XvwMVi6bc0ugBfgEMA3E
-Message-ID: <CAP-5=fWXy4Xi-GmFQJ03-jiDhrJcFrriQetwLXFFNfw8cdLc1Q@mail.gmail.com>
-Subject: Re: [PATCH v14 11/24] perf config: Add core.lazy-load-symbols config
- and CLI options
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, linux-perf-users@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-Exchange-RoutingPolicyChecked:
+	Xbt3ajv/wCHYP3loCuo9/azcU5KYvEkmkMFb2rUMdKbhtDvUPryRB3SV7PsTVolaGjUr50TKv0vKOyHv7hIWIjX13dCImhG9t0e4Q8NtUNAknwO3aSSNVvztuuA2/zBPWK3CnFCmvvZnRg6LwB4QB39Kdr84ITN0LB+U+9QnckNTz1J+jmj8wVB6z7RRYmJxGvhwVZksHJWjv4eBcKDmD+do76iAisF+gUP49FCSH1W3sXIflKiOAZAznuItPUxmsN/f+WVy0hO4cIwgeEIbz/o8KB6dGJX2OhZSgJhr2Q7TucaTCygJmpv7ielv7+qlUVRN0A9o0GI4ti9DezJBPg==
+X-OriginatorOrg: lenovo.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: JH0PR03MB8637.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 56e03995-e426-4539-6f25-08df5b4c3bb0
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 08:11:48.6648
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 5c7d0b28-bdf8-410c-aa93-4df372b16203
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 3s1dwdR/Ri5XGoxnmVejmZfVLUcuDQRE7TfZVc/8rc4g06s5YWPVE6DvOaJIsbXF4ZcdzjyPTiS2N2sm39ll0Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SI2PR03MB6439
+X-Authority-Analysis: v=2.4 cv=UaPE26SN c=1 sm=1 tr=0 ts=6b2247c7 cx=c_pps
+ a=j/YnF/EyPk0oJuoow9Q1ag==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=N659UExz7-8A:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=2RTuljz969oO5usasWGy:22
+ a=ohM_6DErYqYCNn4jCPz8:22 a=8k6WQxmsAAAA:8 a=s3cGzHCzPq95kQP9JmEA:9
+ a=pILNOxqGKmIA:10
+X-Proofpoint-GUID: KTn9EcOosHYU8pLqVwswMYzM68WkEgxK
+X-Proofpoint-ORIG-GUID: KTn9EcOosHYU8pLqVwswMYzM68WkEgxK
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMiBTYWx0ZWRfX2o0wmt5Tvim7
+ z3QkEDLe1T86qUzYl8Ro5udVJIsUitEBh/WcApqdvTGch4LytpcCm3QzbMwX3E774WzyKaIaQL4
+ Rl2gjYihJk1YwN0VT3Cbu+UHZ4R6Kas=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMiBTYWx0ZWRfX05NXCftKP3LY
+ lnAHgmAHuHliCQnm4uyIGveDdWk5dwhxXh3Dlh6/wX6SrUejBhX63+SkwwPobsv7f5KtNtqUrlL
+ ub3Xblls4zsTPU4FufzPRNROVgeUMRO8V53dWcFxx1cxAkBfF9/kmzbP+r6Eb9uYS3xsG8b2luj
+ sf52kyopXwsNCfON69lIxc++5TI5dtUzTGgMrMvRs7jYGughUhRm06mKDE4lYZuMzi80t/l8nUR
+ MRPHZLa9SXCk1xaDWLy1szF8+ln6iyfPrO8kB5dVgnNruKbqN4vYOo/PZj8T3vR0qkOkG6HmtEd
+ OMPoUQmi9YcShTPwRqwrqevEaEck2xcMg1E6+xeR0w/+luoxAZ1doY31VlxP1oJYZ2QSBGMjmJP
+ QpjFLIFWIdq/bTCziuCgfvTIzQ2QWoX8SkloSSKeOpxN9H24jtPTeNPDhzWpv6/nKogx19eMuaQ
+ 1foJUFTVfJUcYDYASTg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 impostorscore=0 adultscore=0 lowpriorityscore=0
+ spamscore=0 suspectscore=0 priorityscore=1501 clxscore=1011 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=-20
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160032
 
-On Wed, Dec 16, 2026 at 12:04=E2=80=AFAM Namhyung Kim <namhyung@kernel.org>=
- wrote:
->
-> On Wed, Dec 16, 2026 at 07:10:16AM +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Low] perf bench: unreachable lazy_load_symbols restore in
-> >   bench_symbols()
-> > --
-> >
-> > commit 36965c61691284292f8b7443b8370ed60c64e835
-> > Author: Ian Rogers <irogers@google.com>
-> >
-> > perf config: Add core.lazy-load-symbols config and CLI options
-> >
-> > This commit adds the core.lazy-load-symbols configuration option and ex=
-poses
-> > --[no-]lazy-load-symbols on several perf subcommands and the internals/=
-symbols
-> > benchmark.
-> >
-> > > diff --git a/tools/perf/bench/symbols.c b/tools/perf/bench/symbols.c
-> > > index c5043fc081982..0dcdd09762117 100644
-> > > --- a/tools/perf/bench/symbols.c
-> > > +++ b/tools/perf/bench/symbols.c
-> >
-> > [ ... ]
-> >
-> > > @@ -238,17 +240,21 @@ int bench_symbols(int argc, const char **argv)
-> > >     char exe_buf[PATH_MAX];
-> > >     const char *path;
-> > >     bool orig_demangle;
-> > > +   bool orig_lazy =3D symbol_conf.lazy_load_symbols;
-> > >     bool skipped =3D false;
-> > >     int err;
-> > >
-> > >     argc =3D parse_options(argc, argv, options, bench_usage, 0);
-> > >     if (argc) {
-> > >             usage_with_options(bench_usage, options);
-> > > +           symbol_conf.lazy_load_symbols =3D orig_lazy;
-> > >             exit(EXIT_FAILURE);
-> > >     }
-> >
-> > [Severity: Low]
-> > Is the restore of symbol_conf.lazy_load_symbols after usage_with_option=
-s()
-> > unreachable?  usage_with_options() is declared __noreturn in
-> > tools/lib/subcmd/parse-options.h and terminates the process directly, s=
-o
-> > this assignment can never execute.
->
-> Ok, I can delete it while processing the series.
->
-> Ian, I think it's ready up to this patch and the later would conflict
-> with my changes.  I plan to merge 1-11 first and rebase my series on
-> top.  I'll drop the first 4 of the v13 from the tmp branch.
-
-Sgtm. I can rebase the shrinking changes afterwards.
-
-Thanks,
-Ian
-
-> Thanks,
-> Namhyung
->
+>> Thank you for your contribution! Sashiko AI review found 2 potential=0A=
+>> issues to consider:=0A=
+>> - [Low] hwmon: lenovo-shm-sensors doc omits NCT6692D despite commit=0A=
+>>    subject=0A=
+>> - [Low] hwmon: lenovo-shm-sensors sysfs table lists temp[1-5]_label=0A=
+>>    unconditionally=0A=
+>> --=0A=
+>>=0A=
+>> commit 724ce4c52b0660d1f24b32b1d0d39ec9d3139d73=0A=
+>> Author: Jiqi Li <lijq9@lenovo.com>=0A=
+>>=0A=
+>> hwmon: (lenovo-shm-sensors) Document the NCT6692D=0A=
+>>=0A=
+>> This commit adds the Lenovo ThinkStation P3 Tower (board 1064) to the=0A=
+>> supported systems list in lenovo-shm-sensors.rst and notes which=0A=
+>> temperature channels carry labels on that board.=0A=
+>>=0A=
+>>> hwmon: (lenovo-shm-sensors) Document the NCT6692D=0A=
+>>=0A=
+>> [Severity: Low]=0A=
+>> Should Documentation/hwmon/lenovo-shm-sensors.rst mention the NCT6692D?=
+=0A=
+>>=0A=
+>> The subject says to document the NCT6692D, which commit "hwmon:=0A=
+>> (lenovo-shm-sensors) Add support for the NCT6692D" added to=0A=
+>> lenovo_shm_chips[], but NCT6692D does not appear anywhere in the file.=
+=0A=
+>> The Description section still names only the Nuvoton NCT6801D, which=0A=
+>> implies board 1064 uses an NCT6801D and means searches for NCT6692D in=
+=0A=
+>> Documentation/ will miss this driver.=0A=
+>>=0A=
+>>> diff --git a/Documentation/hwmon/lenovo-shm-sensors.rst b/Documentation=
+/hwmon/lenovo-shm-sensors.rst=0A=
+>>> index d4534398ddaaf..917d30a6e027d 100644=0A=
+>>> --- a/Documentation/hwmon/lenovo-shm-sensors.rst=0A=
+>>> +++ b/Documentation/hwmon/lenovo-shm-sensors.rst=0A=
+>>=0A=
+>> [ ... ]=0A=
+>>=0A=
+>>> @@ -27,7 +28,9 @@ than by the controller, and therefore differs between=
+ machines. The=0A=
+>>>   driver selects a layout by DMI and then checks that the candidate win=
+dow=0A=
+>>>   holds plausible sensor data before exposing it, so a machine whose=0A=
+>>>   firmware lays the window out differently reports no sensors rather th=
+an=0A=
+>>> -incorrect ones.=0A=
+>>> +incorrect ones. On the 1064 board the offsets are the same; its firmwa=
+re=0A=
+>>> +describes the CPU, PCH and system temperatures, so those channels carr=
+y=0A=
+>> +labels there, while the remaining ones and the fan headers do not.=0A=
+>>>=0A=
+>>>   Sysfs interface=0A=
+>>>   ---------------=0A=
+>>=0A=
+>> [Severity: Low]=0A=
+>> Should temp[1-5]_label in the Sysfs interface table below also be=0A=
+>> qualified as conditional on the layout?=0A=
+>>=0A=
+>> On board 1064, lenovo_shm_temps_p3twr_g1[] leaves two temperature=0A=
+>> channels with NULL labels and lenovo_shm_is_visible() omits the=0A=
+>> corresponding sysfs attributes.  The table currently qualifies=0A=
+>> fan[1-10]_label as "Fan label, when the layout names it." while still=0A=
+>> listing temp[1-5]_label unconditionally as "Temperature label.".=0A=
+>>=0A=
+>Please make the changes suggested by Sashiko (in both patches).=0A=
+>=0A=
+>Thanks,=0A=
+>Guenter=0A=
+=0A=
+Hi Guenter,=0A=
+=0A=
+Will do =97 v2 applies both Sashiko items (naming the NCT6692D in the=0A=
+description and qualifying temp[1-5]_label) plus the two stale comments=0A=
+in patch 1; the per-patch changelogs list them. I'll send it out a bit=0A=
+later.=0A=
+=0A=
+Thanks,=0A=
+Jiqi=
