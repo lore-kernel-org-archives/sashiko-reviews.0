@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797401005;
-	b=spHbMx5SUf12CV1guDTS5sHt47CXeZ2F+IwTyCAA+HQ/gOYpzTfGcvUqQW542tdDJ4pL
-	 zsJRjgYk3UeSw5lA+mKGjDebeHfF2CJB30YSl+X/ps4TPnXGW9YkScmqrSUT74q8KG92K
-	 MEIFq8dYEIM3pgNcWAm7i5h/cLLl5uaCll5qikRb6DagJt24v2Xg3YtmCEsgrr8RbIvKp
-	 mmGJrvoJQDkNguyhkigaMZBOreTZfGg3WScgtkNoQKDep2KdiuqKLriuz5K2RV5WA90H9
-	 R6NUH4EJNs5zy/se+jtT4UOZwILBD9e9+I66oOegghViiPpANkwnLHSGlm9EMGQ4VxQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401005;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=dQNlJR8+eNg4NIbg2oylZRVuqhCmAE8uUj7hxr/OhSA=;
-	b=Wec2KUHfVq1rB31Xu7gcEkkpfpnnUrqwLyApAYJLr1/bVJqZfl7EYKXc+OFwJ6thLYNE
-	 X6cxO0rkK9FjBvbj5T8V8bFjuOioUWW0fuxvsiJFNqlHMNa1zlx1DQ/xXW9Xr5y4wptyC
-	 3Ipz8Z5cQb3wEW3wq5brawK1Q2RrmqXsrtUcbGwy0RrnJdloo7cJiGFAw/K9RI7p43sRe
-	 tF/1+Zzufvh3dfk32RQme24mxOH6SIHJa9fkp8+dNiF574s4e3yXy3un9eI0T7kZbf/9r
-	 6ky+A6h/RyaGCIdZdfyp9PBLThSk7RjbH0wmRASu2iFqoFkTcUcjP2T4TAG8HC/UKew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=StGRMQFp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797403042;
+	b=C1HXyvOSKa60+YS/vZxHG/YOqpYn3RPYuynE2eH5OxjZhhtDdKrjSBudaOKYxs4hSFVF
+	 VeCcFcb4y/ohe1VJ4iKANeVvW/JjYWyZiBe04rURt+rCcnnSaD+0z+CvUfu6o0dIoeYmp
+	 ZGXCJIQJlSOMdKV1br1FVQ5pNXTDu68XrpMCPs2Iqow1TJnNZ7MZZdVS/mz2JEHPCsKr3
+	 +elCJdraMPEY4hlSHBm2I+olisIxRwNJS3FvnfwHGIEfvJdtt67vsyu8S2E8/CI4nyu9x
+	 XCCntzAtAErlAjTOZrzJ/hhE3fXt41htiw3IU1lp88PGI/E/WAFVFCXBMLJ04TyVohg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403042;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=9oitFPC/eiFc6h3OGOIJhq//XmKrPPmRF2MYBjaBNlw=;
+	b=XMLpvJ462ny+9ocx84DeKN5usu+KIb8Mc2B6NQBakLHP9kl1YXh4M0g7CMO4wHSPpP6P
+	 mjUbGL7nz6Tpp/Geeax/q3I8GX7tT5A8JJRFtxJtec1u8kz4Z0uGO27GrxxFMkM43AcjT
+	 3/YowQ/WBcpKlsWuTNFjARLCFZpvXYcngtJcjFSajy5IQgezFjoCYaGLodKP0wd+I4Evv
+	 sYQGZI63JoLtb03e/hfY3Jm7L7nTas/s7dafGeACMA/F5vnhSXyIqv3itH2qLImZBWCWX
+	 e7XJTzK9va09uKUkDAa9ADRa3BOzzx82MrIdGiRvtBZhoWMlE3P3NOsNDErvWcGIHqw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Cy1qI46k;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fUst81QL;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF3E8606A31D
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 06:03:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF3E8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD1F4606A31F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 06:37:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD1F4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=StGRMQFp
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386ab9ab619so2571415eec.1
-        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 22:03:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797401004; cv=none;
-        d=google.com; s=arc-20260327;
-        b=S3+McQTu+56lfI9shnAILS6SW5iEvBIhWWUB+lAuwMdGSn+JVo5CrvjS49Bl8R05SW
-         TC7z0RAAZVQb5VSFIgdqdziIO2ABXkx7Y3i4ihYXO+x3rpsXpFX3ffGZ3SZ7EHoxTa8c
-         AO8zn+pVsNs81mdbxDjoNXpdI0ClOgZVZMfLBUvDKl7yUDQ1dbxhC5Dgb8iqUQ8PXZMv
-         J9RlLmY9VBUYTw70cqV8TT+MZJfvp0Jkdd2ziYBMI+AuPEehGAAYUhr9thqPrA74uT71
-         2sxohscH+j+EOab1LsKXDsNb3/TA3J3tBGrzBH+74EHaHFLB7BsBHAqAvbU8SbyfLB5g
-         0o9w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dQNlJR8+eNg4NIbg2oylZRVuqhCmAE8uUj7hxr/OhSA=;
-        fh=uA360uvxR9S0K/Y4Lovo7aIaGlBwzVBnnb2BKWupr/4=;
-        b=iUdWsRm93lsaG1fHPggARoGZcC8umGMhJ3BVqnQb3M14IbQDdS5bMFJuBOf+HwXhyL
-         S/Use4eUBvBZ9vbukSKfbaKokC806o8phyY0/uovVHzj4IwNeNxy8vYCYQ0BAujRib0s
-         D7ESJId9mHVavgYfI1TJ3Xhvpx8V3OUpKldxOpm915qEmnl6JRFRa4PDTy9Z/K+qVRST
-         2hd8e5dJLSHfpconbRy2Hh4gyPUbJrFmcOuylbbYgzWYGydBWi0ubB6VtVEHEsBOv6Ki
-         mzgS4aCc4mIUa9DarWqk6Du0EhuuQYw0jSR/oPC8VHfchRGDVTdLSOkLfWNMfBMdNZiV
-         QTjg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Cy1qI46k;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fUst81QL
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1bDZi2147776
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 06:37:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	9oitFPC/eiFc6h3OGOIJhq//XmKrPPmRF2MYBjaBNlw=; b=Cy1qI46kiLhBrNdu
+	AYTuD316caOOTGBRdOZAUqtZ04tcsBsxKLiXemmsBxU97snGroqym2q2pDP2H+M1
+	CtuMLyuXfij638n0fb3/GI1ECCOJFlzDBUPUpQEOFhigvENRDYEaOaKVDZeXa9zL
+	WBodzmE6oX8CZsrn0NtoIhyrw5JQ4s7XNT98ecrt1HAIUD1oYx8C8F6pEe7UmgpI
+	/eX68DlvMDB5zBmxZ7jJltJesVOvYUpXOXxZgv6Ru9sQnr0D/DU8dpDpvkFVRjfP
+	x3Eu1NhjiAPyLWN5D0POoa1LBBH9Gq/yAV/KlGHLaFWQOrmci9d75zyODOrjS6gc
+	NPx3Dg==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkfx7sa7v-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 06:37:20 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-ce0e35f71c4so1124445a12.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 22:37:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797401004; x=1798005804; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dQNlJR8+eNg4NIbg2oylZRVuqhCmAE8uUj7hxr/OhSA=;
-        b=StGRMQFpOfMFQAlqZJtBAYXmYKJ621JG7AimhxtBqDZ6nBT7WcCeNYzK9cwVVL1Gh6
-         QwUw27jhOJp5ywaWLhprBeDK/nAQxqb5MdnLAiqWwW7lPwLEc/9wMDsUE7+/4vPkBAzT
-         Y0dTWPDb+l5TLkCQRmSFmvYHACPI4LTWH93ApXLxxTx0yNbXGVV2qa1+0pOMp7imLaFO
-         dwMYoM1VDEot+OfleqfN5ejmSz47Ycv6sjeN7hM8pcfqPxedpUTQplamTIy5oB46DCSr
-         uWK5m0WcCT0t4V5BpJZWYURO/RS83LpLunb9Y+pC2S6txMihbpx96voZcitDQSuLvBPZ
-         svbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797401004; x=1798005804;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797403039; x=1798007839; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dQNlJR8+eNg4NIbg2oylZRVuqhCmAE8uUj7hxr/OhSA=;
-        b=rh7n8JPUUzcFZuz0d5YI1F7rU2OKnMTrlQPGg/lQl6KLDHza7IWI+yJ3AJNDuBvO5i
-         EjgHNJJykr2NNZNkSDRM0x+WlpdlwYKx8sUdvOBf74OXgJF0ZdC6/UuTWfrCBYdjdpEi
-         /QFsOU7X7RuD0Gg3Ron9AmjkhwgRwQlaWXo3CT0UC5PcVJ631jL0onlGem3V/crqshvV
-         KZqmcIdXh68RyykFBmKgqqZMpemeG/IFqJM062yvuCSB6X3z6QhFzhRuDPXSgYYQQeFJ
-         MybsDKP9jicyG5ITfXAfFPV65Nx/XiUQTIekvftRDOjzgHWzlpP1o8wa6GcNmmz5h7HC
-         sMeQ==
-X-Gm-Message-State: AB4q+uF9U5ISAl7ufBot/moIkQ1gn/i+7lYxKYdNJRHoLNP4Kp82lEa5
-	ROtWxRKrC/Nj3wzeMYicgF4yaVcqRM5xAkSPwZaB3fEWNTJnXHnETVMnf6gvXQYqhcJ+UszW2rL
-	z7hg8cz1hGWQG7P9QC0+syp2EHnGDJ1xo03psEGGuahJqFZVkAMhWbPea
-X-Gm-Gg: AZFdTZcso5i7OOCMzrI1SBfd6JBmjzQoo/hrCxiNo9pBKyXYgLwPPko4oi0mpWHX9JN
-	VQR3XvoWzROsdz9EXpqm9/DhCHNgt/vLMzMcmVTt0miBL3YB5YDPg4G9QIHKM3iZ0hsfhv8Ul0K
-	03tslfwiXeLne/+YiOz/dDO7SEmekLE3OcAGx1KXFY7Ifo3dkXSHX3/yCymoCBgSeuzR/8zu3VX
-	CSnoUOQF2+32HFPTzHCMov+EDmCl/b84ykJBf642mMyZOXSf1px0+G2KTtCPYdXO+dhVbD7/nKc
-	ohPP+TufGTvGsK9m+QqRDKB3westkPh2GF6kX4Q/CnUL+8SCJjdU6w/ZqIuYLmc3RgJ8hQ0pyrv
-	NUe5U3384WHeImjiN9G8N2MZqHfvzFc+LeuVtSyBC8c2dE/ud2peV7eZEA4F02+Z5oOQvO5kGWI
-	uDzQnEP/fYTCYdLqgDe6NKTyWWfoisMKSkDsAxbXhSe0H6tAS4z/XDakmZXzTsmRJJMV49jZTck
-	gwpflPga1L6aao2ItGS+b11okDe
-X-Received: by 2002:a05:7300:d13:b0:389:aca0:ed41 with SMTP id
- 5a478bee46e88-38a54445c54mr2232484eec.27.1797401003199; Tue, 15 Dec 2026
- 22:03:23 -0800 (PST)
+        bh=9oitFPC/eiFc6h3OGOIJhq//XmKrPPmRF2MYBjaBNlw=;
+        b=fUst81QLyxQZTB769A9QLuhTtR2UjgbcktUZHqyexD78a3A/CJWV9hhAGyQKxIMF2J
+         dzPS27hcudl6MkXQOOMTjI5wJiuG69Ku36ccfpA8JLkc9uHiAxGkrgJmg4Y7fnxJltVQ
+         q/yJucovRmlSUAT1LcpXmnldyNj4DqaQ0SLCtXGwGOjJpsGONU6W2oXY5a0ECrToUKQz
+         jeKu+4hsI11Fu+GNVUsKUKvh40iE4BCGstDWF77wJUIVICKrG1RyQAtZIvF+p28iOc+Q
+         c1tgKjUEXOwrUg+xJUFujp2A2k5SL5bufZtAStvPrESIKwPRROfF3fy3THY+3Glj3Kp4
+         2llA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797403039; x=1798007839;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9oitFPC/eiFc6h3OGOIJhq//XmKrPPmRF2MYBjaBNlw=;
+        b=jlr/yBi3Nk93srAhy6PZvudi8e6HmavGBRKRFS/JiQrZw3BDOXyp+dNZLb8VFNLk05
+         L7PGJkoDnJJc4reka8FDjYDY0OraLbQGHFxoajuKDdGxGJCkyISXhYflzV46fkzHGpwS
+         QqQOJiVmJ0hchPaUqRHndfdDziN+i7/vYD1kbwkv9XWTgUwutGhSCzXzKXiyxZIIkWJe
+         aQUGaTZi+2WEzeQBcH97yKLzxpAPzypWOtLQYDbNAUjRiGfbHzch8LM5a3NxnOHBdBLn
+         3hkCydELo9yeaV6mW4Lw486Kshauq82WKVZBDaLB0d74XkWuS/d8OKQKoT4QeIz0kT/k
+         IsRQ==
+X-Gm-Message-State: AB4q+uGbinpSpadjZKL/TCSvcmeRj06Vs9eCduWH3orER6oUbBHjdD6A
+	gw7WXfUDcanxT9MX+1QWzC1hSQQwGXGzr7dwKi529C+Cqqy55nML8Fztzbk+AQD7bq2QQJSYYfs
+	+bo8j3vOHIqI7ptsu+QbdVOLUiiKeqkDZDIM01af1oDJwovoWjvHYuQ0wb/IC2HsfUXXtWuZW0W
+	GAMPY=
+X-Gm-Gg: AZFdTZefjA/zD5mkIw94YvIfguUYLaLkbr7PB1bW61jq500dvY8bUSpF+Fa6bDKOTZM
+	M5eixg296w0irb3ho9gAl7nF7zJM79n0a4pAQojNsUlC4ni9pW4LiG1RQFBWmKHhbicNSfjtVfE
+	JZPaj6ZycMb3YG5vDZRxQCBPsbkWhrv8r00AMATuEyMlj5pMvuUxOh4cBJWwqFf1pV3klMhyigj
+	8pxE+YBO/LD9/0V2V8ihZ2EPvw61NZ3vDNDz5w9iC6zlfOXgZRwmIf168gqCecs8HsqpfnyMF4G
+	nbb4ewG5dUmLzld68thRlkgaMWfpzSzYJ15dZ52wdemrd6C4iEytd1kFD0FayDlErdCcRui7oUb
+	Mjj5xosaHVhMdCQL5VY8Ne3tAImXI0ilsJcWvxnLlvLtVCOsXxrGSVL/hzvmpfG89YS5K8zOHRq
+	b2Bflajp2mto1V
+X-Received: by 2002:a05:6a00:408f:b0:8e3:c5fc:8de1 with SMTP id d2e1a72fcca58-8f08cb1aad4mr1204709b3a.21.1797403039466;
+        Tue, 15 Dec 2026 22:37:19 -0800 (PST)
+X-Received: by 2002:a05:6a00:408f:b0:8e3:c5fc:8de1 with SMTP id d2e1a72fcca58-8f08cb1aad4mr1204701b3a.21.1797403038939;
+        Tue, 15 Dec 2026 22:37:18 -0800 (PST)
+Received: from [10.204.78.119] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970363csm4137588b3a.10.2026.12.15.22.37.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 22:37:18 -0800 (PST)
+Message-ID: <9d6e21ad-38e6-4dc3-ad7f-91c38ba4215e@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 12:07:15 +0530
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -105,79 +115,101 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216054342.1697307-1-kuniyu@google.com> <20261216054342.1697307-3-kuniyu@google.com>
- <sashiko-outbox-272232@kernel.org>
-In-Reply-To: <sashiko-outbox-272232@kernel.org>
-From: Kuniyuki Iwashima <kuniyu@google.com>
-Date: Tue, 15 Dec 2026 22:03:11 -0800
-X-Gm-Features: Aa3M54rzmtnt70mgk6PZeoOFDyPZBFyE6ztQlUyTMHVDaCw66XGZkgfoEG0PE-g
-Message-ID: <CAAVpQUCQ9hBiJ6eKDAAa8r7+i=4Q8Jq0yMUAWYONwD==m0xj6Q@mail.gmail.com>
-Subject: Re: [PATCH v1 bpf 2/3] bpf: tcp: Don't skip bpf_tcp_ops_parse_hdr()
- for 3WHS ACK of Passive TFO.
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 07/11] phy: qualcomm: qmp-combo: Extract common DP PHY
+ init sequence
 To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Cc: linux-phy@lists.infradead.org, vkoul@kernel.org, neil.armstrong@linaro.org,
+        olteanv@gmail.com
+References: <20261209-glymur-phy-v3-v7-0-f4fbde8755a0@oss.qualcomm.com>
+ <20261209-glymur-phy-v3-v7-7-f4fbde8755a0@oss.qualcomm.com>
+ <sashiko-outbox-258520@kernel.org>
+Content-Language: en-GB
+From: Nabige Aala <nabige.aala@oss.qualcomm.com>
+In-Reply-To: <sashiko-outbox-258520@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyNiBTYWx0ZWRfXxpXJcDUi4wfi
+ JjQwPwytnNs7dtMedMJsBqb1Q+0ygrIMPN46JWGTtV4ywWL7BDDaQwI+6Je1TTL6Uu4J9/7Lrf0
+ W0KjxusJkULl3NlapnLiAIc6GzNT341eswM32GOwafY1JHHZ3sgj1aGhYWNmHjGEblAnc4PBTqN
+ tE7FhnxKS168qqC+eiQ3Yzyd4PhHfL8NjAKFXyfQKLPf+2j7XEqdJitX4wW1MwxI1ZBngdinKdn
+ HHgxe0iffFrTa10bA9BvYLzPrUSjo8f+L6GKLGyzqJAyja0pGiwJvmKbSfn5DshgKs4l0NB20xr
+ Dh7x6mMR2vBdOUhGg71JWWnmc30a18BjrI34VgAaUlqtxUT/fPEJAKHKD6LkvNU3tmuUTlglQs9
+ 7dj7x3Gf9TPMBXWcTCmFAfcFVO3UO9oK/xS3jJ7vzujmFpM/aeRquYkyR0lPMcyO0NW6UOgoxD5
+ WTJcJxjP+Cy4Qx+Lo4Q==
+X-Authority-Analysis: v=2.4 cv=K6m3jCWI c=1 sm=1 tr=0 ts=6b2231a0 cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=gzLnNH_8mKbfO9uZ4OYA:9 a=QEXdDO2ut3YA:10
+ a=x9snwWr2DeNwDh03kgHS:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyNiBTYWx0ZWRfX3GfsOVL/Rg5F
+ kni06DQh1Lsy0Chc//rWiv/peOuBSgG570cmS0jqmRgrfPM3xLLHBrmHckN1VRPq0RdVjtbznE5
+ 0XjlCQmLpYFHg/Pihdm89QfJHiQChRM=
+X-Proofpoint-ORIG-GUID: I76rFi2rrtZYOxkIjbzI3saemdchcVa8
+X-Proofpoint-GUID: I76rFi2rrtZYOxkIjbzI3saemdchcVa8
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
+ clxscore=1015 priorityscore=1501 suspectscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160026
 
-On Tue, Dec 15, 2026 at 9:59=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
+
+On 12/9/2026 4:04 PM, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] bpf: tcp: parse_hdr() runs before tcp_ack() on passive TFO
+> - [High] phy: qualcomm: qmp-combo: wrong caller updated in
+>    qmp_v4_configure_dp_phy()
 > --
 >
-> commit cb58dd1832564d7dfc5293e8d70dd3c51cdf58b0
-> Author: Kuniyuki Iwashima <kuniyu@google.com>
+> commit 31204863396b3992c88e538fc84f6cd7d348212f
+> Author: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
 >
-> bpf: tcp: Don't skip bpf_tcp_ops_parse_hdr() for 3WHS ACK of Passive TFO.
+> phy: qualcomm: qmp-combo: Extract common DP PHY init sequence
 >
-> This commit updates bpf_tcp_ops_parse_hdr() so that it does not return
-> early in TCP_SYN_RECV when tp->fastopen_rsk is set, allowing the
-> parse_hdr hook to run for Passive TFO connections.
+> This commit extracts the shared DisplayPort PHY initialization sequence
+> into qmp_combo_configure_dp_phy_common() and refactors
+> qmp_v456_configure_dp_phy() to call it.
 >
-> > diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-> > index 1c6dfd73d9ec0..1041f6bbee2da 100644
-> > --- a/net/ipv4/tcp_input.c
-> > +++ b/net/ipv4/tcp_input.c
-> > @@ -224,15 +224,18 @@ static void bpf_tcp_ops_parse_hdr(struct sock *sk=
-, struct sk_buff *skb)
-> >       if (!cgroup_bpf_enabled(CGROUP_TCP_SOCK_OPS))
-> >               return;
-> >
-> > +     tp =3D tcp_sk(sk);
-> > +
-> >       switch (sk->sk_state) {
-> >       case TCP_SYN_RECV:
-> > +             if (rcu_access_pointer(tp->fastopen_rsk))
-> > +                     break;
-> > +             fallthrough;
-> >       case TCP_SYN_SENT:
-> >       case TCP_LISTEN:
-> >               return;
-> >       }
+>> diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+>> index 2e109b59f0094..8d6d1f6a1440d 100644
+>> --- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+>> +++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+> [ ... ]
 >
-> [Severity: Medium]
-> Can this invoke bpf_tcp_ops.parse_hdr on an ACK with an invalid ack_seq
-> before the 3WHS completes?
+>> @@ -4019,7 +4037,7 @@ static int qmp_v4_configure_dp_phy(struct qmp_combo *qmp)
+>>   	u32 status;
+>>   	int ret;
+>>   
+>> -	ret = qmp_v456_configure_dp_phy(qmp);
+>> +	ret = qmp_combo_configure_dp_phy_common(qmp);
+>>   	if (ret < 0)
+>>   		return ret;
+> [Severity: High]
+> Was this change meant for qmp_v8_configure_dp_phy() instead of
+> qmp_v4_configure_dp_phy()?
+>
+> Calling qmp_combo_configure_dp_phy_common() here skips
+> qmp_v456_configure_dp_phy(), so v4/v5/v6 platforms no longer write 0x19
+> to QSERDES_DP_PHY_CFG or poll QPHY_DP_PHY_STATUS BIT(0) and BIT(1)
+> before configuring the TX driver and bias registers.
+>
+> Meanwhile, qmp_v8_configure_dp_phy() still calls
+> qmp_v456_configure_dp_phy(), leaving v8 platforms executing the
+> v4/v5/v6-specific write and status polls instead of calling
+> qmp_combo_configure_dp_phy_common() directly.
 
-Same comment from the previous patch applies here.
+No, The change is correct only. qmp_v8_configure_dp_phy() => 
+qmp_v456_configure_dp_phy() => qmp_combo_configure_dp_phy_common()
 
+That is just a refactor. Polling behaviour is same for all the v4/v5/v6/ 
+and v8.
+
+Thanks,
+
+Nabige Aala
 
 >
-> For a Passive TFO socket in TCP_SYN_RECV, tcp_check_req() skips ack_seq
-> validation when fastopen is true and returns sk for any in-window ACK.
-> tcp_rcv_state_process() then calls tcp_validate_incoming(), which runs
-> bpf_tcp_ops_parse_hdr(), before calling tcp_ack().
->
-> If tcp_ack() then rejects that packet with an RST, the socket stays in
-> TCP_SYN_RECV after parse_hdr has already run.  A BPF program that clears
-> WRITE_HDR_OPT or PARSE_HDR_OPT_ALL in parse_hdr will stop writing
-> options on SYN-ACK retransmissions and miss the real 3WHS ACK.
->
-> Calling bpf_tcp_ops_parse_hdr() only after tcp_ack() succeeds in the
-> TCP_SYN_RECV fastopen path (around tcp_rcv_synrecv_state_fastopen())
-> would avoid running it on rejected packets.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216054342.16=
-97307-1-kuniyu@google.com?part=3D2
