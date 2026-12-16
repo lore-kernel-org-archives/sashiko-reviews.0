@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797460004;
-	b=tq/zjXmK+lStyWSc4+JBbA8RbMPSfDFrmI85Iyi7QXKDpB3tvDxIKWdJTq4EX6l7Eyp1
-	 8rOLBL+vuJOFMNh0ScupaeDv5ZZQehRN/P980M9/fKoqvv5GxRkycd6hu1haeUNCNq/yK
-	 h57moemlBsq3iOeNveRHHDo+h2oVZdfMA2FJSP7C/CC75wrRPZfYrcjG111r2xsQawHJl
-	 hrLSzMIlK5GaYJuUchbLAB/OEvBjIxJm+ppQTwtNJ4H+t6sQzN7+CSdbmmXop2gmviA/g
-	 jpDbbdZc2ITVWXD52qI1jdsljutg3w7aEM18rO5jwHmk6kZQ+kjA6+Q1BDHBAfkbspg==
+	t=1797460001;
+	b=Mue36Y8/srnZrJvaJNGWqqzjXe7JDHf/pq294j/yH8TdGdRsM+zFWksxFXxT8YTTpoh/
+	 lT8WEnoHdqYFJ2s3Y32sdyldwsSL8j9siWwVcbCIRXHuT/d7aT4WMfHsASZAMvok6I8lL
+	 ZTXB8o4MhBSk+iySxptSl5UHlaICRmDp2avzagjWN1ku+RNsG+Irxoipj/kmdDFAdgTOE
+	 hva5mrtZX3vp4qwUnccoABiQC1AFj2pMijFMA6AgSoxMKRLA8YSFNZxqasGx6mdA/Maae
+	 DpX0/RzE45bM2x5WjkPieZ1+vtjo/+Q2Nn8TboWLd9COsdTn+X9q2e9/UkUQzS7RMpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797460004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460001;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mp5FCMeb1YDBuzSBf6xSu8WJb3KYUWdGujLLLL5URdI=;
-	b=4l2Jdq6wBHPAG3im6rpKsp5GiNd6yQUFKMYB0J79cPu4PUPqOViOisoFDhLgccbm4E6f
-	 8CKadLYIcEqIBwLenRACjuJgp2IGlnooeheBZcI2v+2EmJzdU7hOsW2g9RxwVraEG5b4s
-	 6a4IDt9iB47czJDWA6xwd63iAUe5SDYWv7vWoWs93d8JtNubOA2WYA+nLvKqwPe7f8A/w
-	 Ju+wo5adol9LaG4PbJtqcJEbGxnQyHcBVKKG3jNkhQarA8F51dvNRjrwGwEu0p818p+ax
-	 tJQX2rVAxASOuyj9gQfC5YVA1lAiovZl9NJnVY6BAabExG3OukJbxyD3H32TJWHxVzg==
+	bh=Yp82EEnYoYCmHirpHf7XaWvFKBsKpn0R6bRtsuah6po=;
+	b=OkAiLh8yuYrrKlgiIgsZv6P3qRUptcJbSyFAOJax4fE/Xr5rERS0dx2tnczjpDtpXXgF
+	 nHXvQNrw2zmY0KZrrvKZ8vmruwRm2YqOeEdRgsXgUrZRDX5SEpSB3nKT+LKhlFsd8ndKT
+	 XxRELF8EBRrj9tLk9lFwC4AfJJmMZMGbg1baD8aS1gRMNm0f2uFvtzEHZU4N6g0bhxlTG
+	 C9VgY6887H/oUedDaL1UBGR6LVPG5iKBCskxW/wKZFzBJJ2DlvRgYFtvIY2D2hStRloP8
+	 HH/o4CdeSWBuruj/U3k5HCIZMSzbnhaCIsK/8lJlpMt4GOY1GaQwCYQPyLfxX6yOPKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="FFid/3iE";
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=S9UXmwnx;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C36CA60A261A;
-	Wed, 16 Dec 2026 22:26:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C36CA60A261A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA61606A329;
+	Wed, 16 Dec 2026 22:26:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA61606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=FFid/3iE
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=S9UXmwnx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1797459997;
-	bh=mp5FCMeb1YDBuzSBf6xSu8WJb3KYUWdGujLLLL5URdI=;
+	s=smtpout1; t=1797459993;
+	bh=Yp82EEnYoYCmHirpHf7XaWvFKBsKpn0R6bRtsuah6po=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=FFid/3iEzEcovEvy1OVuuhEqyt/u3RjNHPtXGOVWTAA8mn0MimIwgGKLWGq+r0285
-	 58VNgXjzCl5YQK/5seXDWciNvm1zaFqv0/LS+9HhUXUewROIjGlhGByH+a4Ra55xfE
-	 I9rbkOgNeYkm4y+2coWju7QcoX/Ide1PPZmEZSa5GvT1QOmjwSBjCL5WBeNxGp4+lp
-	 Rs0zj6eyeakHbAMCXUgHcGzx8sNR9CE/RIn7RPoQH46Yu4aF508nWBLTANcJLUuhLI
-	 GjvW4C4jxuWcQ0MRw0F5R14i7EknEIubnBp8dT7zrlHOVoQ84xOWLZBjgVV0ICIB8i
-	 /WQA/OIymQYgw==
+	b=S9UXmwnxK7r//FcNRrUDS/1frIjQOKKcdmcd1dP1MrZ1IMp9yTdXCpFcJa823E5q+
+	 jX47CtDSz6vcv8Eej1ZbubR/fjllHsqK5cQPkm1A9LZ3ENq2NXRIEll9Cy5ftMAYed
+	 sVBQg+zaUZUWRXHLvCCtfiHjzwgL7Bv/kFrHJHwQSwySKtS8e+2WBqA4+kTRkFvuI9
+	 AMRDqzVPKrnIp8iyEzVGH9J3VgX/7ryZBpcQoHK6lyY49ZAoEZGkfeJI7AEd/T821e
+	 UBV4DSWcrBfVBy5a27kMFG2FWEsEhih4Pm+1kAWbGIfsxOsEDEhabH04V2fOe8/0Im
+	 0oVV1kRWD6Eww==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6P2VBWzhfC;
-	Wed, 16 Dec 2026 17:26:37 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6K61VszhMK;
+	Wed, 16 Dec 2026 17:26:33 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v16 56/58] selftests/sched: Test a deboost during a rebuild in deadline_bw_test
-Date: Wed, 16 Dec 2026 17:26:27 -0500
-Message-ID: <20261216222630.904622-33-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v16 02/58] sched/deadline: Hold a reference on the deadline donor of a boosted task
+Date: Wed, 16 Dec 2026 17:25:56 -0500
+Message-ID: <20261216222630.904622-2-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-269168@kernel.org>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <c3c7d0d0087493527cdf0cea36f09e543727c770.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-269168@kernel.org>
+In-Reply-To: <sashiko-outbox-268797@kernel.org>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <bc7a9cfb2d6661aac7873435e2377f0f8096603c.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-268797@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -71,23 +71,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can spin_ns() leave more than 2ms of scaled dl_se->runtime on systems
-> with frequency or CPU capacity scaling?
+> Can dl_set_donor() leave a non-SCHED_DEADLINE task unboosted when
+> pi_task->dl.pi_se points back to dl_se?
 
-The reply to this question on v15 still holds. Below full CPU speed,
-18ms of CPU time uses less than 18ms of runtime, and the 0-lag time of T
-comes earlier than the case assumes. The cover letter lists it under
-Known limits. The next version keeps the fixed bound.
+Yes, by reading. The reply to this question on v15 was wrong: no
+deadlock is needed. tip has the same outcome:
+rt_mutex_setprio() copies the donor of Q, which is P itself.
+dl_set_donor() keeps that, because it sees no change. P then has a
+deadline priority, a SCHED_OTHER policy and no donor, and
+enqueue_task_dl() does not queue it. This lasts until the walk on CPU0
+resumes. That walk deboosts Q, then P, and P goes back to the fair
+class.
 
-> Should dmax be capped or decayed so a single slow toggle_q() call does
-> not poison the rest of the 25s run?
-
-The reply to this question on v15 still holds. A long stall keeps dmax
-large for the rest of the loop. The later rounds then come after the
-0-lag time of T, and are skipped. With dmax above 100ms, a write can
-also start at once and end before the timeout of W. That round passes
-without the race. If no round was checked, the case skips. The next
-version keeps it.
+The next version will state it in the message of this patch.
 
 Thanks,
 
