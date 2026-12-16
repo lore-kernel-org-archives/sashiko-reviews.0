@@ -1,119 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797422046;
-	b=taTs25SEpRmDZo1gnK5FDc1bIlI4cqAV5SP6ohY2w6omkOUf1jSC3Zzj7jI3o1t4hYKj
-	 8L+mIA2jLuTSHit51TefVkYftDhjv/yzJlvFS0TwTqItIZLrCiniKO3xtcOKGVqUFHL2W
-	 TfW4XlxObFjqI/otC5HYfAuh9Uc9TV9ygfys1DVRaRGGTLaG/Ycu3ZVZlFKjYP3NiA48V
-	 dWbxfsu8rY+FPTB+W6rRWQBSP2To6FJHCfG1QMDQlN3d28ce9ljVn2H9zGuQwJy2gKblc
-	 UCEuLMzQzEtt56u6y+kBX59pgun0Aexs4QM1HWCE8OA8fKpTU1GsP9G3D+HDoKODUnA==
+	t=1797422672;
+	b=rMc9zUVRCBGeccYJvR8C1CEA5owgCaQvb+t1F5KxH38GFJctOSIBkELEXdRePesKG8fz
+	 RBVXYoXrXxvYxZEKwkZrh3toVBBfkDKhLhbf3aCfatk8UxmJZmkTzLMOn3mO8fGwT7GZi
+	 sFgQIfkp3YxhZNxBeAQiwjdfheyb1SCSbhjIczGWXjBJ17ujoV5+IeCQgtU0JwEZNaUtx
+	 em39kvaYmXNFfQdaSj+lJStvXE4JaofJpYuvJPXOk5AK+/80UhnXVFmuHoDUO93E2ULmG
+	 5eb5F1Qeqlxly9QQVpmOkJP1FiB0rF/IrneCgSExf+Nun2P4moco5fBzzOS4BhAU89Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422046;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 Content-Type:Content-Disposition:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=J/EzWkQsLA1vQw2D6prTvWra5nxCkcJYvVD1+wa5ZgI=;
-	b=3JneGZr2/xPQxGZD7vGs2Af4AlH7q7MyuvOmCKU42OcAAIqtbp2IQd4moWaWhcwAqmG/
-	 26nf7usMgtuHi2Ptnm3aa/HL8XYjnEF64F6FDjMPxPxY1tWgSC4e8FhndgA+A1YLfDmFu
-	 WLAI62VH528O3ZKVRHaHmMDcZJQoMeqCoBfEy4xBHPvJIxEigBm+jDk5xvACzVGkwX43p
-	 q11Vsh1zRTgIPVFoEPm5cj/mvMmr6I1m5km63b4fivOrujOk+TsTsGMaiIELf9NNX3XsX
-	 hJ9/c9dlBgH4W8i5+nuk1nthWxTcGNps9nezk6iRQD9iueoKf2D7Oz4dX+6JKwsmgyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422672;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=MhXW7ZFHLj9vbFWnlld4rYHqITkBauIeocjp+ZeTKY8=;
+	b=Yt0qRCNcltc0kwyO6dHgGFXyexJH/mfutJEGyD5pTBylsEVD0oiBSm5S0AZzEVG91eXr
+	 P8LWcSmblu7w0H/kjn1/6HSSE9S0rf+TFv0o5EwfiuX0GUTz9aQmQWfyZrHYjBKM4EBtm
+	 LUE9qkgFu/pFa+wLQ+leyW0AYJ+7fhscPEOfVd4FUsX+nw2+Mx6L01OoXa8cU8mJCWOsW
+	 +WOb4GKO4IvKH7NvKeP19lIYaPLEDMA6+bgA/Lsve79BSUJvO8BnP2mphVSdnOT4OqoZl
+	 /INfu7zsUqLmrfHuBa1xhARDEAcMf7K+sSku4C3RNd+87fr2d7AHuCuQXBevoeS51pw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=analog.com;
-	spf=pass smtp.mailfrom=analog.com;
-	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=Y8f8qFhO;
-	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=wFF58lpR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.139.77
-Received: from mx0b-00128a01.pphosted.com (mx0b-00128a01.pphosted.com [148.163.139.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=cloud.ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=cloud.ionos.com header.i=@cloud.ionos.com header.a=rsa-sha256 header.s=google header.b=IZAQTGNB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93EA606A31D
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 11:54:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D93EA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC6E2606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 12:04:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC6E2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cloud.ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=Y8f8qFhO;
-	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=wFF58lpR
-Received: from pps.filterd (m0167090.ppops.net [127.0.0.1])
-	by mx0b-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBd2GK2214821;
-	Wed, 16 Dec 2026 06:53:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
-	 h=cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=DKIM; bh=J/EzWkQsLA1vQw2D6prTvWra5nxCk
-	cJYvVD1+wa5ZgI=; b=Y8f8qFhOTvHd/54U7wY5dTXoQwFZwTc5Z1A6Q7iyk/WVV
-	hP8dYA+gNNQ71kKihSHgyojjEz78gOW1auJocvjDKl3lgKXL6wUO3AP9wgOCTZBV
-	I6/dawLTOBxC0Y44DTmfea2s7tIp3vJ3pw6tn9iSPpxtTO017J5XejGYsbdbzFRc
-	d9KdAfwNcUes7FECppfHGzcqxTQXYZhEweVm3qUrRfo7EUyCBJt44jHAjRh/AB7q
-	INpR7vj7mbKelxqgahYpGon+UMWEVlSufcAS9F2JtnKxBO2beFqG3oAvqT9Q0Fi8
-	yfSnj8Lthxx2WtCcBIfda72yVFNEvILcWeVQetc4Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=DKIM; bh=J/EzWkQsLA1vQw2D6prTvWra5nxCk
-	cJYvVD1+wa5ZgI=; b=wFF58lpRapkdzvQIRotrw88HonlWMswDBDXqjatpPmRE8
-	8Rvo8gZw0/EQtoC7zC0bCPxz6Yos5uFwoOJWspqhms/2gelWB/bbLatjsfmt6vhQ
-	UgxLcpgMy6GdFNr+Ij8bNrv3pCVGdMd1uVSRIdpeFeaV5te0u5whvTnwM4pllbl9
-	CGMRhIqmnF2m7M/CoegowSf+CWgdGSxoSgHoPETep2tSGY0YqP405zF50BrrU236
-	QkC1+b4/0EgZzikGHB4msvjYMlSV0AbFetqduyMlj98GKD8cfMfrGzo0dQ1xg5jA
-	u+80JC+f5OfKFduPRoP5HLlSSecuhM9Sp81k6l1Ig==
-Received: from cy3pr05cu001.outbound.protection.outlook.com (mail-westcentralusazon11013029.outbound.protection.outlook.com [40.93.201.29])
-	by mx0b-00128a01.pphosted.com (PPS) with ESMTPS id 4jkenvu2ba-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 06:53:58 -0500 (EST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TBh6vHuZBm6XhSSyBr0UPansE+rvLoD/6H4jLeO7+DTxNkwDf4Q8jivudTEvk2RxjzXH+VHEfB/UIq12y+2CsulyaEhLH+wqbun3hMY34MIQnQBbrKo51/AmBnaFzii0GEDT57ZqksCTNXoQmB2EHnA4iGrQY5EMZ8sAhKZOlg6pnPxzmqxzkQPvt0mUSj/QXwe7KRd1oS1vMxmzt8+KgZ7UJXRvjYAGx9M1XIn0G/B0Z0l2dZgQmPpAgP3q9tTsmUXgvq9zHeTgN8dfbNQcHphpoehxv/GwNDIrrj/BHuH6kU08x0DMebXICcZLHYMT6GdnkEPppew4JOc1cpoRzA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=J/EzWkQsLA1vQw2D6prTvWra5nxCkcJYvVD1+wa5ZgI=;
- b=kvjVw0bc7YMJG5JY6vWelVNOOScwMmQccMQToiQq+OmgfvQ8Mb6SwrgHYe8JMpSPs4ozVhF/udXx1KNHaloH9HBKnJ16jETqpCw6e0IJAyNWnfNrbk2bP53ZA6eae1ycw74Kbsi8g01KGFce6Og9tZIpS8mzh3XHblJPw9mjQ2UKMKQK86gZcnwQXHi6dyQrbsEHbnWtaOcbacMbIxCnaYxS4/wJVHlljZYb7Nm3sHxZBgKihHpKKM6Sm9NUlCR+aqDXkMzCnUR4XMrnwLksOcTbKvIsSQueD0ByfeiL+P3i0Nrgyo/3TRTXAHRAqKafujwNfU1iU1Kk0JKbygDMyw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=analog.com; dmarc=pass action=none header.from=analog.com;
- dkim=pass header.d=analog.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=analog.com;
-Received: from BN9PR03MB5977.namprd03.prod.outlook.com (2603:10b6:408:132::11)
- by LV3PR03MB7636.namprd03.prod.outlook.com (2603:10b6:408:28d::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
- 2026 11:53:57 +0000
-Received: from BN9PR03MB5977.namprd03.prod.outlook.com
- ([fe80::9687:b756:5de3:28f3]) by BN9PR03MB5977.namprd03.prod.outlook.com
- ([fe80::9687:b756:5de3:28f3%6]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
- 11:53:56 +0000
-Date: Wed, 16 Dec 2026 12:53:53 +0100
-From: Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-        linux-sound@vger.kernel.org
-Subject: Re: [PATCH 11/26] ASoC: soc-card: add struct snd_soc_card_driver
-Message-ID: <ayJ5DxLQRka3Joxq@analog.com>
-References: <87v74tzwjs.wl-kuninori.morimoto.gx@renesas.com>
- <87fqvxzwhz.wl-kuninori.morimoto.gx@renesas.com>
- <sashiko-outbox-272074@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-272074@kernel.org>
-X-ClientProxiedBy: AS4PR10CA0007.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:5dc::9) To BN9PR03MB5977.namprd03.prod.outlook.com
- (2603:10b6:408:132::11)
+	dkim=pass (2048-bit key) header.d=cloud.ionos.com header.i=@cloud.ionos.com header.a=rsa-sha256 header.s=google header.b=IZAQTGNB
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c565af87cffso21367466b.0
+        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 04:04:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797422670; cv=none;
+        d=google.com; s=arc-20260327;
+        b=X8ImggM6q1A/THsg5qot68FVc8Lqw9mhWpLzyVbpBeXJPwee7A+n7xIdbBlswWIhGK
+         iWlcxrakcAu+ped3AkslfncwBjttvcQOwCHvkpGl6VIh3KdVDTgsCzxQaloZDtGgg0hd
+         APWukXqC/H90AxW3H6kdh4yOyZs0cPLydWKiVnVveapaPd2ahe0mdHX3nFg2o5QoIiow
+         jX0WPlqWFHkCporVzb7MWHV8Al8zR953i1n68HhAdQlX1Du8mzPGvo+KbuK3D7fpBz4Z
+         LO5lf91JUM9GfWO5/4PATlKzsbITzSHm+6SrMu6FtBIgKwzlWPd7M8FFHICFhlNp6GD3
+         ttMQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=MhXW7ZFHLj9vbFWnlld4rYHqITkBauIeocjp+ZeTKY8=;
+        fh=mTP6TkWV1IhQRgyhsEpYqIpiXvhDlZKdHAfNRdOTDjk=;
+        b=TuidugpXUEUVGmno59RY44omub30F7W/4xyDXSUSRrDTrAguRC7WXSXLT2qJUTGSVA
+         N3OIEZ6/lAwMbeai8onc9PSPUZ/FV4OOwNnRDy05JHBPKu6Uv+lgaKU/k9EKz1GqJd2+
+         wM0h3RhUaG9rLmKPtGulcKUT3JPHg9EnlH3eh6CkwRCC9MgAXMvxakZSE0Os3MyDLJW+
+         SmQtui6hiKPPm1qnxX2d8/GjzVeNMfvVFHrT7L+KgoMag0n/DxDYlY3o9kFoLVOgNVVq
+         Jh5tkb5a+SZt4iNVU+RqLIzL6jg0qtTITbTF5XuSA7hSkWujCW2xteKJnab1/8YTcZ31
+         pbsg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloud.ionos.com; s=google; t=1797422670; x=1798027470; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MhXW7ZFHLj9vbFWnlld4rYHqITkBauIeocjp+ZeTKY8=;
+        b=IZAQTGNBGtps6jmdP3IqxOc8BLWI1tB43cA9KmI2siKU9GyA8O2x92fJAAZhxLtwuz
+         ckcyzkO/hYxZ1lyCM/WTQUurlwXEf0xt4PJZ02ccOpcC4fHMOiYNNSKE4teEcRFeFjHK
+         YRv43vPLyJvAifP3lY7s8TdMW4/vxkWw/32YBm3+PzNS6OWMhCiHXdUbRZ9Uzkx5W8BE
+         m3t6g3IAv8+z/3TJv4VBWuyhxxpdVKAacw0/jitmoxy9iq9oNAXJQ6MY74HnDHNOBCG8
+         /uBpFxK4LIIsOeZeypbP9w0Ye9NRlDBl5k7mV3ro73YVJZyzk9LFj02UAVKS0HLOaC63
+         VIhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797422670; x=1798027470;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MhXW7ZFHLj9vbFWnlld4rYHqITkBauIeocjp+ZeTKY8=;
+        b=bEXgswFwHwR5fnDw+8QRLaYlNnTBkXtl2Ry4bRt7DSlXfZYrOSvUBcD1Tarj35XJhA
+         aB7C3JmYrOFdSwcKbIy+S6yKUa+LoKv9h3khOKoBiP79jmfa/Smhv2i6+CwcdXETOqrh
+         L5ZM6ivUVCog+8ArptvTzHKyFUkQAuJWpbEzJ/Q18M15MSYb30+CAKZttyLrf+2U6hbn
+         dVvJvhas2aZdcb8rmnviQ+JsDn+htAHS/fTqK9Uwb82fkg+BzDHeP/dGVfjWnMfOrUbq
+         A1URZwKXTM4znhyxShoJk6QOzG3LioS3Ui/h51CcOv6BQqwBCpNJdTTF3L9kkQXxvfU9
+         Xcnw==
+X-Gm-Message-State: AB4q+uHwnzeYwWX241F1/8B6bkEMMheALe3nQKpqq5XIhG9VK6Dw1fls
+	hwJaHqAfYhUZdUtBWWMeIQKkHjSFN5hQ+Jv0bnckX5KlynsZQeVKhtMtRMOVD+Vgkhy+Mp3ZqDf
+	hJiPm3eq5BQmXnhdwt9P+9Gus/GR4VE71/X6YXPNRMZ8m5jk5473YgIk=
+X-Gm-Gg: AZFdTZd+bSFnPYLWU7Ubw4WwEZ6ByQ7nZ9WiiY8S2QHQ+6UjHYgSkkUral5FletAS6b
+	GxGo18JSw99CeCPi0Dlpr7hKYT42Tz4eQ4Vb43G925wAizmPQ7B59zbyIO8HE/8syXQoI8NzGZZ
+	A+UcPR4NJRxwiT1LjTJpVRFOyNKzPnbg1YRzXSZvE7HNirJMKj6mtVLa7zFhUghGJW24hAoe6PS
+	o6oCi8U/2lH37F+9EMmG+uIZJ+D+pa5TBPVR5jg0IAubNy9YqxHu14pqlmAXpAKRhwBa2eAuZjL
+	ByF4cn4rNAPjL+8Q1kNz5/AFI5lO1e4w7K6Zla5zyJXnB1r4oPejkuJWUVaizH78aZWr8OpEiJ3
+	zUcf4NWRkcPtXFapzTUS1K8mh8Pl1LmdDb5yYtbMCJ1L6BzkAplf5QtrCmA==
+X-Received: by 2002:a17:907:c96:b0:c55:8557:5a7d with SMTP id
+ a640c23a62f3a-c566e41c76bmr222642466b.1.1797422669876; Wed, 16 Dec 2026
+ 04:04:29 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -123,149 +103,134 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN9PR03MB5977:EE_|LV3PR03MB7636:EE_
-X-MS-Office365-Filtering-Correlation-Id: 47b8800e-66c5-4956-3a66-08df5b6b43b0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|1800799024|366016|56012099006|11063799006|4143699003|261009223027099003|6133799003|18002099003|22082099003|261022075727099003|261102123227099003|261022105027099003|261021121427099003|261026121527099003|261026140227099003|10067099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	4aMuc/W5++HKBHkPN9trNQjfmHgD+ENEIMpexzZ+wUgdyIzf3bJ8MfCUq+wmoluiyxU6CNhjv+FJOuW6EXk1ew3bDacHq2n6WtjG9HWBTi9szZlUeiJ4EUEGVhVdGrU0JMSNzvcTAng4q7/iWias7hd88fWFzqshKtQIIfn+4FI7A4HvzZzAwuRH6Cneksbvg4JTIzHoyo+Ox+z5UtzqBMfET2Z6gDwjxBrg0vfOi2DLT38unjXGYDgLvWwAYIMaFOkCDJKVRU0zadCZcZ12LL9gij2pv6UKg6emltoLJCzyVP7JBCCmFCO+BNxTuNMzIlTnKNCRjrRe1x9/4hoExrz0FS62as2P19wA392WSaiWZ3w9/utDEp7YvkWPNF0zeFqLDpZ7x9EDB3dmcHpNK5g71Ahd+hCCMAkXbqv4sCxtwKhYcygRWx2m2zGIQ1uuYGB9txCDXAcTGtCWUx6hbZsm6UhhK8K2aK2ZEEQLiVdi8OoZrj++gb1vWU26CLW+Qgz0GxZ9vhkYBz5HA16c7fMpAn8pouEtRJrzPMkOnnBiD/l1qGhyrSN+zDtvakV/luWab5b+AqfMgjKHb2yonDBleb6WIRsmgd342G7fmj/av1gHEAJpJWaAJamRQ+4ukN9y//JVzwnES/dDjjhIWtm8CRImSzZqLI09kt1sVOg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN9PR03MB5977.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(18002099003)(22082099003)(261022075727099003)(261102123227099003)(261022105027099003)(261021121427099003)(261026121527099003)(261026140227099003)(10067099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?b2lLNmZTbXk4aWtTZ0lBQzJpcWJERUpyOHJJRmVZT1BsQVMwV0hYQldFbmg4?=
- =?utf-8?B?KzJnMy80ZTRoUjlhTDFTYUFxRE5pU1piYnhWRDdveHlPWTFzUVpMMG5TcG5Z?=
- =?utf-8?B?M3FmR29iRVFQdFNocExmU2E0WUtQNnA5dXdKN2JkWEFXMXEyQ08wQzJ1elRH?=
- =?utf-8?B?dWUyNk82MzB2STZ0M3UvMmRBaC9GbDZaRlNWQ3Q3QzJCb0FZNlcxWkZQaGpJ?=
- =?utf-8?B?bVRZL3d2clQ2SFNiR2lvUU5VWGtCTVd4T29xZEkrRDJZbUhTNEVGYWlXMWU2?=
- =?utf-8?B?dXFSYjZCMzJubVJsZHRmd1dPYThvdW56R2IxeC9rSGpPT256bUN5QWJmWXFK?=
- =?utf-8?B?YUZLRGlEL1ZCdVNWNEZiQkxDN1duVDRlbDRDbER0Mnh6dk9TM0NsZkUvMkhM?=
- =?utf-8?B?S2tBaGtjcnlwenV3STVvYkJ3UEQ1ZDNtcDAvRXpUczAzYllzb2pDNXRVWndh?=
- =?utf-8?B?bjhSdWlYMWpJVWY0NnJxMk9sek02cWRpUnIrWkl1T1l2aVpxVW1kMDBxM3lv?=
- =?utf-8?B?ZjJSRHB6aWUzRldhWUFSR3RRR25rS3Y5c1drS1lLUGR1VlhKVzhUaXFwTXlR?=
- =?utf-8?B?RVFQYSt2enUveWloOU9VamdNUVF6NXpyK293VzdqZmF2WXVjTlNRbldDd3NS?=
- =?utf-8?B?WG9KaG1zUGRxMTlsdGRMYTZPSlYxcFBrSjBJZGJCOTdtd0tzSjQzRVJmanIy?=
- =?utf-8?B?d1BrZ1dBRy9BTmE5MWRwd2drZFFGNmRtMlJuY0tlTWQ1Z25hKzRUZUwxbGRV?=
- =?utf-8?B?cDJXZlFpRzFXRUdnUXVscktzZEMrbFd3ZmNTZWNtNlJ1MDlka1dBckIrMjls?=
- =?utf-8?B?ZVNXQ2lpWFY0a1J0L2Z5MkVHMlNBVVJ6a1RLNE9uMjhmRklHajVTa042emRE?=
- =?utf-8?B?TmZqVWZRU2t4NGFXdUtacjIvQk02YkVpbGpZNm5FOHQ5TWpKeENYQWJRSGIy?=
- =?utf-8?B?SXlPcmh2YzJ0dC9oSFcwREtCRGxkVm9BT0VKMXc5cHo5RjZLN2xnZGhwZmpT?=
- =?utf-8?B?dFNmZExhUGIvOFJ2WW5EZkp4QnFubWtWZFZIaW03RS9OL2NTT0ZjQVNhRUVP?=
- =?utf-8?B?MjYrbmZhWkh6RmxBb3FxM080OXFKNlV6aUFicXZsKzZUYW9IQTNWYmdYV0tU?=
- =?utf-8?B?NnY1Q0p0azJBYlBUVmFZWWhnVTVQanVDR1I3N2VteU81dmxZZ200MWIzOWJZ?=
- =?utf-8?B?b3N1cDVjRUc3L01XQ0RlaW9iOWVTSXV5Q2ZocDlieTJxaWw4akl1RVpUeEZ1?=
- =?utf-8?B?VzlrL2FFbHZMOHFFbVhQVU9abVYyM1F4TXd5elNVakhWOVdmeVc0dHhBeVV3?=
- =?utf-8?B?SGp1d1BCMkJHc1RQVVBRdmhhK081NTljRlJsd20zNm1LUUtMbGg1M3VhRE9P?=
- =?utf-8?B?Y0VoNy8vTHZOV2xCd05tTVhwY29KZTJZcFdZV3gxeTN0UHh2eUdFM00yTU9a?=
- =?utf-8?B?ZHlaMzJ2alljY1R5K0x1N2g5enVtRXc3Zk9JNUtyb0t5WGx3UDFQUnVKWVVH?=
- =?utf-8?B?bS9yejhHZkVhQ285NnhrYVU0dFh2L1B1VFFuYk1hS2doWmUyRHVDNUxWMjI1?=
- =?utf-8?B?bWl5Ym5OZ21UNUI1TzlkTzZ6WGEzVHUwTk9LbWRvK2YxQXlZd01ncVlFWG1K?=
- =?utf-8?B?S2ZCdjE3OWl5UFN2QjFNWUoxaHE3ckJ0L2o0WkNJOUxZTGZreG82bWdpSWlw?=
- =?utf-8?B?b0JhWlR1YjdBNUpMSjYrRGQwLzFTR0JFSjE5elBOd1pNVnRWMysxYmNkaHhr?=
- =?utf-8?B?TDFHWUNxWE45aUovWEV3MGt2UHRNaWtPLzQ4RDMrcG9HOXFPWlJXS1YyeXJp?=
- =?utf-8?B?SEhwTlZXTThBMUlvRkR4c3UxeEFZbjRLTE51TVM3ZnE2Qk5aUkk4dXhtVUor?=
- =?utf-8?B?bHhUSE5GM3JFZFE5TUhkNDFwa1diSnU4eXIvZGhHRDZ2UGF4UkY5TTNlQ1BJ?=
- =?utf-8?B?WlUrT0RZSUlVOHhqaWpWWWt0UGpDQ1hTOTZSUzA1UklmaXcya0ZzbUx4RHlD?=
- =?utf-8?B?QVV2d2VCMUN5RE9lMFgwcXhPME9DSEJ1TGRaVjN2dnRqRDVEQUtNRWd0aHVR?=
- =?utf-8?B?eFpmQ2tLRlUzSHB6KzdBSVYzdTQvK2Q0NEVxN3oya3FhenZIZXV2QVQ3UWR1?=
- =?utf-8?B?MFJtbDk4WG42Z0VWWUFtdE11SHZvYmNPSGVxRzN6MUxqcW1NWUVqVXE4V2pD?=
- =?utf-8?B?MmdobGQrdk15ZGRkQ2JhRUZTZFdjeEVxVFVlajFFQzl5T1Jlb3VGbmxYMlUw?=
- =?utf-8?B?MW5yeVBKOUtTa202M1haRDdOWW9uazlLVjJjSGZSdjI4RDhQVFgrY0ZEYTZq?=
- =?utf-8?B?WlNhTG1Xck1XOWRYdXl2ZWpXWXg4Y3JTajlCaTVoZG43TktYVi9yZz09?=
-X-Exchange-RoutingPolicyChecked:
-	SlCCLpYz4wnl+es37e4hPc40XkH7hGcs2KimAHlCG3eCOIXhg6JdQt+rSaXX7dC/M+oc+zp1655u0A09GftCPXsWE8F5sBLk16mbfirSFf5ve/ppS09F9Hhhx82rPI3rZe9KkoroOnoFaNbEARzlc8pMtl1qLXl/3g04K3R/2hGxcbPiC2lZzautWI3SYLrDJQzvGzpp7zOJ3MBMMS2WHgc9HE2lqfh+gvLhGGu4ObBdDUL3Tj83mMSN8pJ5TzB+eFaX31EaDbLp0APX38mxVPM2lfWIQZgRYcUPn0Y+FP9pG2Ribf2OrmdXdozlF6DJusmgoh1+C0XKdG0BBkh8hQ==
-X-OriginatorOrg: analog.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 47b8800e-66c5-4956-3a66-08df5b6b43b0
-X-MS-Exchange-CrossTenant-AuthSource: BN9PR03MB5977.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 11:53:56.8055
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: eaa689b4-8f87-40e0-9c6f-7228de4d754a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 4DcRnzWCoSzgy6LaEv6kKK/jDoH8UiYLOUNhx9MQ8xJ2bDStqaiF/NCtD+hCyCwaiMae+c8TQ6oGGOjmLlZq+07b+EvtSe4byf0RL4fP+7o=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR03MB7636
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NyBTYWx0ZWRfXyBhenO3kpSrk
- pS0fuqRS/aZXxj+2R+PBRoJUYSZR//0X2gjPlygc8invs2r1r3IqV1T/PIJ2J7bzLHZZWlICkgy
- 63oJgaxBDKiHBian1sWFFYGdqXE/xVSsNjyBnDrTerVvetOfJYFK
-X-Proofpoint-GUID: APXlZe04fprBZYtwWwUW-nD6Yln107fZ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NyBTYWx0ZWRfX9qCtUNytoyOY
- 6s+y9QWb8HaaU0eQAbkf93ppiGXqX+GZ1ZiDmSHhY65Ul6s6Q8kEyoG3O+YnNaX5hwWPJjIQFWU
- F/uhCHxvG11iOua4d7yy8ngqxUl/+QN5/wjQtd1fJQMd/MdMj1sAs0F9DT0QRUGq0/+FIQcN3m3
- /y5OPY+tbiSzBFD7VjjCKLh29UlJAGS9Yks6lpL3Pix3qO9ek9Xnt2M4BpW/6rfOv9QoH83eap4
- 1go0mgbdhxAEJPFgvad2MNtJOOmZcdFx9OLMokfiip7LXsyYjN+ffxIqAvGo2svlbL0kFNP32sh
- elH191d3k6t5UujiLGPKwRWVeqe/Yqn2CuyW4AB9KJa46jiN2wCbijivZmkIC8cZ8dLjyf43sF0
- xZEBgYKjcsmvZXPbx7k2YROKpq/fydnzImGcMb6sW6syVq3Pu2XYGjrmoSARmRvRx7po8AdRYt7
- UZNPsKJbvJBjWUOtWjQ==
-X-Authority-Analysis: v=2.4 cv=CbOdd7rl c=1 sm=1 tr=0 ts=6b227bd6 cx=c_pps
- a=jY48VJWlCesAGUsWasdw0A==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22 a=_jAD5XSDOtq9-5Nde2OG:22
- a=VwQbUJbxAAAA:8 a=s8xQ4R3QXCTqVC8StKYA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: APXlZe04fprBZYtwWwUW-nD6Yln107fZ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 malwarescore=0
- impostorscore=0 adultscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160047
+References: <20261216104908.609655-1-jinpu.wang@ionos.com> <20261216104908.609655-2-jinpu.wang@ionos.com>
+ <sashiko-outbox-272842@kernel.org>
+In-Reply-To: <sashiko-outbox-272842@kernel.org>
+From: Jinpu Wang <jinpu.wang@cloud.ionos.com>
+Date: Wed, 16 Dec 2026 13:04:18 +0100
+X-Gm-Features: Aa3M54pGb02MzHoD2o7p-_5xFnnK1CQygeiWQXl88TGQNDkxl7XdHZJPEqFYsz4
+Message-ID: <CAMGffEnnH59DtiGcM69VOmq9NsNa3BZUrHduBfvFw_e07S9u_g@mail.gmail.com>
+Subject: Re: [PATCH v5 1/2] block: suspend bio based disks around queue limits updates
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-raid@vger.kernel.org, yukuai@fygo.io
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 04:32:45AM +0000, sashiko-bot@kernel.org wrote:
-> > +	/* CPU <--> Codec DAI links  */
-> > +	struct snd_soc_dai_link *dai_link;	/* predefined links only */
-> > +	int num_links;				/* predefined links only */
-> > +
-> > +	/* optional codec specific configuration */
-> > +	struct snd_soc_codec_conf *codec_conf;
-> > +	int num_configs;
-> > +
+Hi,
 
-[...]
+Thanks for the feedback, both points are valid. I'll work on the race
+condition and documentation in the next version.
 
-> > +	const struct snd_soc_dapm_route *of_dapm_routes;
-> > +	int num_of_dapm_routes;
-> > +	const char **of_ignore_suspend_widgets;
-> > +	int num_of_ignore_suspend_widgets;
-> 
+Thanks,
+
+On Wed, Dec 16, 2026 at 12:06=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] block: blk_disk_commit_limits() races with bio submission on
+>   q->limits
+> - [Low] block: undocumented concurrency and lock rules for
+>   fops->suspend/resume
+> --
+>
+> commit 23902af691304d6ce418b815b16a6911da546f54
+> Author: Jack Wang <jinpu.wang@cloud.ionos.com>
+>
+> block: suspend bio based disks around queue limits updates
+>
+> This commit adds optional ->suspend() and ->resume() callbacks to
+> block_device_operations so sysfs queue limit updates can suspend
+> bio-based disks before taking q->limits_lock instead of freezing the
+> queue under q->limits_lock.
+>
+> > diff --git a/block/blk.h b/block/blk.h
+> > index ed21724726223..980abf56078a9 100644
+> > --- a/block/blk.h
+> > +++ b/block/blk.h
+> > @@ -661,6 +661,27 @@ void bdev_set_nr_sectors(struct block_device *bdev=
+, sector_t sectors);
+>
+> [ ... ]
+>
+> > +static inline int blk_disk_commit_limits(struct gendisk *disk,
+> > +                                      struct queue_limits *lim)
+> > +     __releases(&disk->queue->limits_lock)
+> > +{
+> > +     if (disk->fops->suspend)
+> > +             return queue_limits_commit_update(disk->queue, lim);
+> > +     return queue_limits_commit_update_frozen(disk->queue, lim);
+> > +}
+>
+> [Severity: Medium]
+> Can calling queue_limits_commit_update() without freezing the queue race
+> with concurrent bio submissions reading q->limits?
+>
+> Without blk_mq_freeze_queue(), bio_queue_enter() still succeeds while the
+> disk is suspended, so __submit_bio() reads disk->queue->limits.features
+> and enters disk->fops->submit_bio() concurrently with the plain struct
+> assignment q->limits =3D *lim in queue_limits_commit_update():
+>
+> CPU0 (sysfs store)                CPU1 (bio submission)
+> blk_disk_suspend(disk)
+> queue_limits_start_update(q)
+>                                   __submit_bio()
+>                                     bio_queue_enter(bio) (succeeds)
+>                                     read limits.features
+>                                     md_submit_bio()
+> blk_disk_commit_limits()
+>   queue_limits_commit_update()
+>     q->limits =3D *lim                bio_split_to_limits(bio)  <-- data =
+race
+>
+> In md, md_submit_bio() calls bio_split_to_limits() before
+> md_handle_request() checks for array suspension.  A concurrent store can
+> cause torn or inconsistent reads of q->limits, such as max_sectors tearin=
+g
+> to 0 and failing valid I/O with -EINVAL in bio_split_io_at().
+>
+> Bios already split under old limits and parked at the driver suspend poin=
+t
+> can also execute after blk_disk_resume() violating the newly committed
+> limits.
+>
+> > diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+> > index 0c20102306329..0011b7c0740fc 100644
+> > --- a/include/linux/blkdev.h
+> > +++ b/include/linux/blkdev.h
+> > @@ -1601,6 +1601,13 @@ struct block_device_operations {
+> >                       enum blk_unique_id id_type);
+> >       int (*init_dma_buf_io_ctx)(struct block_device *,
+> >                                  struct dma_buf_io_ctx *);
+> > +     /*
+> > +      * Optional, for bio based drivers that cannot be frozen under
+> > +      * q->limits_lock: stop I/O around a sysfs limits update.  Called
+> > +      * before q->limits_lock is taken, with no queue frozen.
+> > +      */
+> > +     int (*suspend)(struct gendisk *disk);
+> > +     void (*resume)(struct gendisk *disk);
+> >       struct module *owner;
+> >       const struct pr_ops *pr_ops;
+>
 > [Severity: Low]
-> Should per-instance Device Tree and mutable fields such as
-> of_dapm_widgets, of_dapm_routes, and of_ignore_suspend_widgets live in
-> struct snd_soc_card_driver?
-> 
-> No machine driver accesses the six of_* fields directly.  They are
-> core-internal state allocated with devm_* against card->dev in soc-card.c
-> (e.g. snd_soc_card_of_parse_simple_widgets()), so moving them into the
-> public driver struct works against encapsulating struct snd_soc_card.
-> 
-> The core also overwrites controls and aux_dev with per-device devm
-> allocations (e.g. snd_soc_card_of_parse_aux_devs()) and mutates dai_link
-> entries in place during bind.  Unlike struct snd_soc_component_driver,
-> this prevents struct snd_soc_card_driver from being const or shared.
-
-sashiko has a good point here. Unfortunately there are tons of machine
-drivers which are mutating a static struct snd_soc_card{}. Since they
-will have to get converted to use the new snd_soc_card_alloc() function
-anyway, it would also be a good opportunity to constify the driver
-struct.
-
-So it seems better to me that the parser functions keep operating on the
-mutable snd_soc_card. Does that fit your plan?
-
-> 
-> Because this lifetime contract is undocumented, a future driver sharing a
-> static struct snd_soc_card_driver across multiple cards would overwrite
-> the first card's devm pointers on a second probe and hit a use-after-free
-> when one card unbinds.
-> 
-> Consider keeping the core-internal of_* fields private to struct
-> snd_soc_card, and separating or documenting the per-instance lifetime
-> requirements for struct snd_soc_card_driver and its mutable arrays.
-
-Kind regards,
-Alvin
+> Should this comment document the concurrency, lock ordering, and return
+> value contracts for ->suspend() and ->resume()?
+>
+> queue_attr_store() and flag_store() call blk_disk_suspend() and
+> blk_disk_resume() with no outer lock held, so concurrent sysfs writes can
+> overlap.  Implementations must be thread-safe and refcount nested suspend=
+s
+> so one ->resume() does not unblock I/O while another update is in flight.
+>
+> Both callers also run under kernfs active protection, which del_gendisk()
+> waits on, so ->suspend() and ->resume() must not acquire locks held acros=
+s
+> del_gendisk() or q->limits_lock.
+>
+> Both callbacks must also be set together, and ->suspend() must return 0 o=
+r
+> a negative errno since non-zero values are returned directly as the sysfs
+> store result without calling ->resume().
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216104908.60=
+9655-1-jinpu.wang@ionos.com?part=3D1
