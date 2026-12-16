@@ -1,68 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797380232;
-	b=DI1FnDtteziCcSYmhS0qyIH8oEuP2Zgb9HwFe+EAE6neztdDhEJ7gedvgb5ntCF0Miym
-	 +LdudlGsoatjOFK79bF3IyHw71oJj58W/MC4A9GMZ6M5OxsiXsQszKmJwbOsQgvy3ld9s
-	 8FsshmC+n+aP1PUuunoN5LbiloYw7KPfSgcpgCSlJ12UxPl//5PhBtrK6MzsxYOjONDhR
-	 u7BUo6MH/RkVMtAhFQrg6SFJOi/lRO24M3cVuPAqXC7XyoeWBL/I+DUyios6XjeJkf6Ye
-	 QcbZ/aXzoX1TLxzC9rQCQ3prj4RomHgzQOmB0EoGL8YR7b5uZ/+UXgG/V9VUH41vg0w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380232;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ivesytxXgyoeP0QAHOlzSN0XAdOzpZyDl5MfAVJ4sXM=;
-	b=ZCMgeAoiDNlT2i47XPgJvXzm50BJpbLT7G+zVtzmyTBsuggqBfD6hFBaagXuy9pAmaMP
-	 drTGaSwrFZppiz4gyPOXcVdGFR6K1UrqN3tjOL1BY0vFbQU1J31kguDntJVdAxflZGL7L
-	 bxsLJtBGYE9lWvX7mXWXF7tIdKNhI4PWF6hlt1lm/mvbA3MofW6eFZCw0vnXu8WhL4upl
-	 WQmZeBVxMjbT2hg7Yj4eYHCs3h5rpyKmUkKJbCdEpd4afG/KZreowVo8dqhcWXMxfHGwh
-	 muZ78fCSmx8UP/b1kzMGKLjNZTNOHbW29WZ40v6E1B14WC4XJTPtMKaI62XPxeo9hxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Jf93/gIL";
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.56
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797380334;
+	b=x7Kuht9OSne70QohYn0c2pjxqN049cFp5r53Z0oAb6SNX4849kz0ykcRCTzwT88a4/cL
+	 4yFFIXvJPIOZNgKGYoT6dY+1TyW56lbnprwsdG4iYr7ViEqBWpHDLdsafDdL/Nd8TeOMN
+	 NExcBPtfGvDGkBPMl6a+YnRe9HpldeoiQiK2bkb9mng0fR+9sraohQBB+Au1D8DvJOOgs
+	 sAYW5UPr9S+aQT6mI57SfK9PaFuJgUkQMSkouvyhN48xvPY+SZqgVr3zrQt718OfsfNFO
+	 OODN0sBDoUkTlMxUO7s8WG6ltV39hRB8GQ+6FaEEMW1EX5tZNZKgiDAtJ79hHSs8I7Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380334;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=hreohw2qIxDuf0Iq4elwbdDiu/2ej1s5MMciZ9IMCCI=;
+	b=pBwrFU/bpNsZCfZ7mvwVx7sm7m1pviPzPtMZW9UmPc0ungw9k6cNHmHC6sUbjpaWxd+B
+	 S0vM5RMFxrJOzaJ8xFiswH+fHlGPDppD1nk8Pk7jBrwZiHmGGF+ZnCwGeW52CoVaGGz4F
+	 gi48zJVkrXrWTmMOsop6o+wFoMDvw+v5SMtNCfmHKbvKcYrXg4mthnzdTPuUFGGk1oN/S
+	 J5sEejX0Nwo65to3LgMRlR9tetuXT6kHS/tszTBiPHm+3jHrGjMCg+lkH+2sj73hx8Lgk
+	 WKQqDNAqG2qAKOFerjkeOO2chC/muOy++q/lUNEKma4r8kgL6zJrzjocSris40t44bw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zFxcKdnQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.56
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011056.outbound.protection.outlook.com [52.101.52.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F243606A31F
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 00:17:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F243606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ACF6606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 00:18:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ACF6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jf93/gIL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797380231; x=1828916231;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=ivesytxXgyoeP0QAHOlzSN0XAdOzpZyDl5MfAVJ4sXM=;
-  b=Jf93/gILFunjewTev6pHnO/lSMov0+lkS2jzGzL1BBM74oYkSVRv3tRt
-   bRqfhhKN4P3/zWBXA+2g0xIubWCpGUT0c84ikNor9fvQB4+19Mt5JMwzu
-   5OxfTnE1yJhWLUCkdlx8iodD7gxzgJ2GbvnYkKQkdnZp1FZSveXVJOEXT
-   YTF5pistl51WAF6NWLvxTRGDKHTJtiaQKf7L7zBdxG/hxMtw0Qjg2sxsC
-   YStqbNUJGHr0ELilExamL4grIRQGOpHtYyW1dPbc6n5oNcKkA0zfGHj86
-   33ZAydP4UAIXomrLQQt/xjrB/Hy7PFFIwVhQWpSIsPUTHVyqldufoGKZb
-   g==;
-X-CSE-ConnectionGUID: RHUmxlQ5RNO48fGDuXLrjA==
-X-CSE-MsgGUID: CSL6VisoQmyN9PoQeu/nAg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6401397"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6401397"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:17:11 -0800
-X-CSE-ConnectionGUID: DdhUUQn3TbCJctV0zPJCKw==
-X-CSE-MsgGUID: y7QsG255Rf2as0aXG7hg2w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17415014"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:17:09 -0800
-Message-ID: <c34d8196-4ece-48d0-b6b0-78345bd74604@linux.intel.com>
-Date: Wed, 16 Dec 2026 08:17:07 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zFxcKdnQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Z1Vp3sblQ+KKnedP6qxL9ySOusouQ+KJnIkmpJwksiT9wV2kDxVcpAz2VU7OjXPcXOYSsMBxLEo8hvFRcsgmprFli91XmESs3cIa4mP42VF1YmOWKka/5u+j+tXg2FOrSGCnn+vHI52rpIaAd8er/Yd/n7utX5uu4/J2qjc5Bt4BeRL/UmVjzXZV1ZK3HN6J8jlbNj4b0Aq8EX6H3gD9q6sP/z6DEHJzQOPuMvAQRZLREQRK0kSGGvPOE0l0fDc/ld1AlXgPFq99NBEqbvjtoU+qb51OJmHb9UXJeJZ8+fN1L1ZNhtIkVXMy9JrpmCVGZY3uAdUvrNa85yZyyF6wuA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=hreohw2qIxDuf0Iq4elwbdDiu/2ej1s5MMciZ9IMCCI=;
+ b=ppIXBk1JZfRHTWq6hcQccU0gVYgIAptug3smG+dfQIWDkmNEWIHtdmfkyRZFodg9cglzeQ6AASWVZBQxluqRwX4lnzBHBGZcffWpiGyRMIAot0olw+Z2z2sJZMZIPAt1EKsI9ojFz3xbNRpIwBg17hPK6oAfTGQ2wCCZT7vLCuiYKn5OKz86cl6W8xajoFHSzzDgQstGhXHNnrLBpM0dvnqzqRb3GgpCB82KsbRb/yhq0uk82PgrxV4RW+963bf50mjHf2jQCxstiv2Q68PUdIfEsmE4lYDxBiY/gRFwSNpaL0M7x85aRds4LG8BJjQ8AMjTZ4nfhzLZRygcJGeuBQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=hreohw2qIxDuf0Iq4elwbdDiu/2ej1s5MMciZ9IMCCI=;
+ b=zFxcKdnQd29K5ZcohkJ6CFGUuuXPCaFN04WA2EOjESso4JVImAUf2BXuJEeFP1W8/I/Y/aG4WhcubqPU0Pa5QAdX4dR5TdJFphVxzH9bFMHekIYABcciXafSYDv/jhU98BmFTykXMv0NcXE/BH7/quAQczqgm8dog13ZdYfZ4DE=
+Received: from BN9PR03CA0476.namprd03.prod.outlook.com (2603:10b6:408:139::31)
+ by PH7PR12MB8122.namprd12.prod.outlook.com (2603:10b6:510:2b7::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Wed, 16 Dec
+ 2026 00:18:50 +0000
+Received: from LV8PEPF0000005A.namprd02.prod.outlook.com
+ (2603:10b6:408:139:cafe::71) by BN9PR03CA0476.outlook.office365.com
+ (2603:10b6:408:139::31) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed,
+ 16 Dec 2026 00:18:49 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ LV8PEPF0000005A.mail.protection.outlook.com (10.167.245.135) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 00:18:49 +0000
+Received: from ruijing-dev0.amd.com (10.180.168.240) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 15 Dec
+ 2026 18:18:49 -0600
+From: Ruijing Dong <ruijing.dong@amd.com>
+To: <sashiko-reviews@lists.linux.dev>
+CC: <amd-gfx@lists.freedesktop.org>
+Subject: Re: [PATCH v9 1/9] drm/amd/pm: add NVE slice power control
+Date: Tue, 15 Dec 2026 19:18:34 -0500
+Message-ID: <20261216001836.3240153-1-ruijing.dong@amd.com>
+X-Mailer: git-send-email 2.55.0.193.g27ea71069a
+In-Reply-To: <sashiko-outbox-271483@kernel.org>
+References: <20261215212055.2966004-1-ruijing.dong@amd.com> <20261215212055.2966004-2-ruijing.dong@amd.com> <sashiko-outbox-271483@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -72,76 +105,48 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 05/11] perf vendor events intel: Update diamondrapids
- events to 1.03 and add metrics v1.0
-To: sashiko-reviews@lists.linux.dev, Ian Rogers <irogers@google.com>,
- "Chen, Zide" <zide.chen@intel.com>
-Cc: linux-perf-users@vger.kernel.org
-References: <cover.1797367001.git.irogers@google.com>
- <8c98118864f162d6f24a0a99d88541ba0f7e5006.1797367001.git.irogers@google.com>
- <sashiko-outbox-271488@kernel.org>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <sashiko-outbox-271488@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
+ (10.181.42.219)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PEPF0000005A:EE_|PH7PR12MB8122:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2135c9ee-8d1f-4fdf-685f-08df5b0a2870
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|82310400026|23010399003|1800799024|376014|4143699003|11063799006|261022075727099003|261022105027099003|261026140227099003|22082099003|18002099003|56012099006|261028144727099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	3BXLuZ5c8F5Ug8kdYRnYJfcFnJDZTR7Usv4u4i2lS1DXAZluxEfpvGcuEHrGYaw958B5s0tN2q/npvi/+nmYy1x5IQ4zYsUGyjhMPHYiW1fd0jaCSV9T3L/hfr7sQxTqhOJruNFIlbgVbVPsLDauheJ9swrmB37GdjzsKZWJ1zLW1Ii+N6MlLk5sgAHw65tGT5vf7Yf7wyG9U7oAllQHESmmhn4/NVaSEpPA4ZMCpvJZu46wyvdaYc+eX8pR1KA+DqGfoI+uSzv6w+iqfrAiIXflD6C1JobF+IFHtCLQwSKO4VmeM77rAvgO7g6IYefqopXP3lMYfJR+T4UH57umJDrrUh+kosE1daLhieYk7KuCosiJCmgpGZ3GH6FE8looH9ex1DVViS2OpbcJ9tF2oU+8rIG592a3rSMIOgPoGfuyYk6g9maFF3aIjXTFi+WAmV1AposXqXByUIC0Jeb36OORetiXwnNt/K5MNwtpxTqUK3rZLLSQ4K9XrsnBvm+etNdTmrFhtJZf9a7didxKgceaD+eKTMzImAXYH2sIZ/Hlt4j/6Qfxu/dsZS2hL2IkeESG9IaTHUaYVBXHSd+Gm7nFSGtteLlV5bI2UOkYNFR+Ug7QwoQx/lRYbuEwPrY2MnfMeRGXd6/7u8zcA3u9uZnyfuvju0GwSw+w3trnYpHsJ6zxAlht4k5QaSgerfvw
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(23010399003)(1800799024)(376014)(4143699003)(11063799006)(261022075727099003)(261022105027099003)(261026140227099003)(22082099003)(18002099003)(56012099006)(261028144727099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	AI55PrUgU7fDKKp2s/1IYqE26yBMaNcjNdtHLA0W7cXdKmTgpCq9NvDyAgWPAJJ7UtHFmDpvIklxAFYW1YT7+ZBPl7oEn7o4USEfuv4e29cHRjbJZXP+w57dIQy4Lkp6k8tzMAneVYKJsD0DWimXeilvSt7yx9blDOeurlOboAWaAuBBfAPN0K4PFSOcZ028AMj9gHajNOTw3nmv5byOB9Z8f3M99uv1g/isY4OY+xU/vlr70w+juEQIA92X2DJr/cSXqIjdJIh1CQKrlkr1xoq4fPHkDl2ha31kjyOgm/F+pg/ysJGd8aoESKLhURYQGJrAQ7OJ5sPAjsef60vcM08FKUqdv+ubIZ1/jE4/B4vI8aOIFIehGcTwjb8MeTuFA+uv8lbX3DqzaAMqGFXHsVwi53Kpm1nOrHoLNuEZGXIcrT7IX5kyFaMfODYDEHIB
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 00:18:49.5726
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2135c9ee-8d1f-4fdf-685f-08df5b0a2870
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	LV8PEPF0000005A.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB8122
 
+On Tue, 15 Dec 2026 21:40:20 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 6 potential
+> issues to consider:
+> - [Medium] drm/amd/pm: unlocked smu->nve_slices accesses race with sysfs
+>   during reset
 
-On 12/16/2026 5:43 AM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] perf: diamondrapids UNC_SNCU_MSG_RCV.VCR_WR UMask 0x100
->   exceeds 8-bit format
-> --
->
-> commit b4f1d4e2e50b5fac6f6903bf480cb2fc87bed3dc
-> Author: Ian Rogers <irogers@google.com>
->
-> perf vendor events intel: Update diamondrapids events to 1.03 and add metrics v1.0
->
-> This commit updates the Intel Diamond Rapids PMU event tables to v1.03,
-> adding uncore events and counter definitions across several PMUs as well
-> as v1.0 platform metrics.
->
->> diff --git a/tools/perf/pmu-events/arch/x86/diamondrapids/uncore-interconnect.json b/tools/perf/pmu-events/arch/x86/diamondrapids/uncore-interconnect.json
->> index b5723a69725a9..31601565a120b 100644
->> --- a/tools/perf/pmu-events/arch/x86/diamondrapids/uncore-interconnect.json
->> +++ b/tools/perf/pmu-events/arch/x86/diamondrapids/uncore-interconnect.json
-> [ ... ]
->
->> @@ -117,6 +932,125 @@
-> [ ... ]
->
->> +    {
->> +        "BriefDescription": "Message received by SNCU: VCR writes",
->> +        "Counter": "0,1,2,3",
->> +        "EventCode": "0x02",
->> +        "EventName": "UNC_SNCU_MSG_RCV.VCR_WR",
->> +        "Experimental": "1",
->> +        "PerPkg": "1",
->> +        "PublicDescription": "UNC_SNCU_MSG_RCV.VCR_WR",
->> +        "UMask": "0x100",
->> +        "Unit": "SNCU"
->> +    },
-> [Severity: Medium]
-> Can perf parse or program UNC_SNCU_MSG_RCV.VCR_WR with a 9-bit UMask of
-> 0x100?
->
-> dmr_uncore_sncu in arch/x86/events/intel/uncore_snbep.c leaves
-> .format_group unset and .event_mask_ext at 0, so uncore_sncu inherits
-> generic_uncore_format_group where umask is config:8-15 (max 0xff).
->
-> When perf parses this event, pmu_config_term() rejects umask=0x100 with
-> -EINVAL (or silently truncates bit 8 to 0x00 when err is NULL).  Even if
-> bit 8 were encoded in the upper config bits, uncore_pmu_event_init()
-> would mask it out while event_mask_ext is 0.
+It needs a sysfs write that passes the amdgpu_in_reset() check in
+amdgpu_pm_dev_state_check() just before a full GPU reset starts, and
+that then gets adev->pm.mutex just while smu_resume() rebuilds the NVE
+clock table. At worst that one write reads a 0 MHz level, so it fails or
+sets no limit. This will need some pm fixes altogether.
 
-Zide, I see your 64-bit patchset adds the extra event_mask_ext for IMC, but
-I didn't see there is similar event_mask_ext for SNCU (maybe I missed it in
-somewhere). Could you please double check?
-
-Thanks.
-
-
->
+Thanks,
+Ruijing
