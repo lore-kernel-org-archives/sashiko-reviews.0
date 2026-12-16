@@ -1,71 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.33
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435427;
-	b=VUoSlseVHbaL5pFNeat/VhKe/MYOKePI57zvfAnzCFWIeNQ8046rLWlRapovO8X8eYWu
-	 Va4eH7CcUhCXBcS0eE4HRJv+iKu11bA/8CFrdik17hnPDxDN00sQCdlYfXIzKEMvHfYs/
-	 j6ENWml0f76b+ONOTrHf4jtYBVQJh+i18Lgxl7MCagiakkxIsWG5d7A1kOTfZ+yaT7NHL
-	 PaUf9e3yrQuLTRr5PHtInETZ3vE0rkwAAh3BbmZq7un9WvPYAA9+QJdQMpWUL/BhANxid
-	 A8tC3dsD4VIHfXDLCP4EFR2sgroPKGRvI+HgSCo/2Nn5FE6jUiln2SaWf5n8NIgWiQg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435427;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=16x9uWiCryUp90hvaHFyzy285qzpBVNOToqfDPDYToI=;
-	b=usNGsGgYuLVGHPrUJ0T6RAGsch4iDRj96x5ogGGH3EDDPsN5weGj1BhDRB5MX7BHkfSE
-	 aIWHavh4E0bAldZK2AIKKHRUwjXxDO9fRQqv2h1ffTVM//2Fen2XFHS1anYZQv8QuF0ms
-	 mj+FD2vttjGxO4j5fgzQgfohpmwarvzMjUfcUarh56MUEsEbu2AnlBKq78z0o7i9Xcrkw
-	 rWcx+uA0hmLi3Nm7EfEcm6mzT0VEv5RqfcwlU0EYDTWfK1dj5T9cPQ2Nc4zgkvdQDGoOf
-	 mEJ8zjAhVo+a/sAmqKEn4gWtSL2hBKO3PyuHDkHBN2I5zL7+EquiA2cPBnvD1xIXh/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=LI7WvCoQ;
-	arc=none smtp.remote-ip=35.89.44.33
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.37
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797435494;
+	b=o4ri/zGIaNJEBAV2j2DsXAnBxCXkUOg5Ja42mfjNN887DaOnPjCLcxXovTPraCauzBTv
+	 hoqOyhY9DI4/0rnmwXzPfU69KR2JIvA6NabxAi56RC5sgmA3RkNEkDpLpo8LzqEeHNfNS
+	 m8z2LHOTsCL6MD6QwLFbDLUjVZt/yWe9wfW1To9XnN4Ivv/Ln37nrBzFV5IaNAZRvdjZO
+	 z5C8ugBc6rQuLEomkhh064tEgjBnrfBOMAC+tFoG1bgYx/vG2lUW47dCO/T2qsJ8IOu64
+	 TdXggJkQhpbYeIc/wGu8ErX/gdIT+i0pqPLv+d6ypB7kr+kOZEo6L9Ikzfuh9ekl2Xg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435494;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=jmHjtvMvpaYoig6EI5pxyrIibKhPXvWnrGnszGCMsNw=;
+	b=v10vWmrHvzzF0aFF18/i8jr0NjiZwkFgL7L04igWBWHxZArngC3P1FdQtF5/CAH85wFQ
+	 d65GycmU99wws23WpAk04fMHVZ6OwSNsVLRxlgvvuZUFd/3PpNfW4ZZFlJhX5+biMEv84
+	 GrobtUqJAaih4jetN9FfLcmIUF7h3YMjxWD10MzIT13dJ3PcMPgqcboQ49is/bxjKlMON
+	 IsUv3IM8wlRlL7JFw97h6Rzy1GPAGPCA1Hb0SF8/0OtKcVSVm3tqaofsD6eciO+QaMEBK
+	 S5NoNqqSrV7IsAhf8Zd9uIIE1rFcQiuCSaxYuApwNnZtRAtsr/yiz0EYv0d5POhCIhQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="f/ambF1l";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.37
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010037.outbound.protection.outlook.com [52.101.61.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36705606A326
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 15:37:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36705606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38629606A320
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 15:38:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38629606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=LI7WvCoQ
-Received: from eig-obgw-5003b.ext.cloudfilter.net ([10.0.29.155])
-	by cmsmtp with ESMTPS
-	id dlnpxBkKNAR1idr3xxh4PI; Wed, 16 Dec 2026 15:37:06 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dr3wxR07fhDA5dr3xxtSDv; Wed, 16 Dec 2026 15:37:05 +0000
-X-Authority-Analysis: v=2.4 cv=DLaP4zNb c=1 sm=1 tr=0 ts=6b22b021
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=0UgWu4uczyRcPy-FCtsA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=16x9uWiCryUp90hvaHFyzy285qzpBVNOToqfDPDYToI=; b=LI7WvCoQLusQ
-	nnog+2Ao5FIdNidf+EwY5+HWOZeKke+q86o5pXaJlyfEp+FKqlqW+64KKNuTihQoIvnX8uUzkQp4Y
-	mo8l2WmqwK5WWD4Q+zVRRuXv39BVMcZEeUN7sM8IIBJgKdoOvO4iIif1yFvjHK03HxA0iN5n5RKmv
-	pAu2bI19pKa+haV7z7fineJmmI93yUNsYSibCgKruYsvyo0UXv3SCUMZ+kN07vUdRikL+a4/+HS0W
-	EwKdxaXfhNvmUXSabcXzWdVCWLL8IJaKCm7WCy/h+JkGI9aF/W83abjWWhZ1X4+IIoHjEsGdWMipL
-	w9suXH/9lYszuMtCyjicUg==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:57016)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdr3v-00000002y7F-2YEt;
-	Wed, 16 Dec 2026 21:07:03 +0530
-Message-ID: <23731d20-c205-40c5-b0d4-e166c04f52db@roeck-us.net>
-Date: Wed, 16 Dec 2026 07:37:01 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=f/ambF1l
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jdfhPKY1bhVE4yQvlVSw7f8HIhO0n4iTKtvjPj3ntgarNxSbTXpgPAlC8A9hM2UhgeNg4KLM6rjJ+s+AEmBcR4HHCr70j4fGW0L1ZyDfJpoCsmSfI+nggmQdPolDhasJTK4+l4JThB1DQWnbRIRR9mgorAcrYcNL2hZaCiuWLtGPlC5N3b7FcA00UXsTfz/teE4WRZYdGfX3DyjZojpyBSSXX5eg88J/lcsKICaaWL1Q12FiRQaQaLU0g/q5j4+uRgi7wDH0XFnNP8kJAuHnvv4nqSyAQPQLg8jSdsYXQEc3I8liU15qJ3XnD0l/40qvRF3syYNut+gqwhnsHHuD8g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jmHjtvMvpaYoig6EI5pxyrIibKhPXvWnrGnszGCMsNw=;
+ b=mrvNL2KssK9bal4LrNNG6l/wJCfLuUl5NA34kFMhWaP0fxnv4h0I85GPeu086prUJ5kTJ8zXh4GQ1MWgoV7cGRe7Cdt4WWwiCOpa4y6mkal8e+niliyuogLnoLVW0a2SAGZr/9U6T5JGQ1C1zxD8gOxitJX73GjcIJ45G/DG8/nqZmtn3lDtrt/RVv0sqqUnV4x0Z4srFr+FfuQ7AGLS1vJQHh4APtA4cc1gm8GnrSU27GHv9hFN8J0ls+1CTd7PhmIvuH09WAdEKy249okVtZIIzgoF7e/ktMb8DH1ONUU6VhJAbsYY4QyPzP7XXOZp5SKE0zpFlMSpxO+btgf8vQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jmHjtvMvpaYoig6EI5pxyrIibKhPXvWnrGnszGCMsNw=;
+ b=f/ambF1lAL2mQMp6mRIdn9C6xf35Foc9kpaMTCqwuwqnwwvxHEFRH6RpP1PG4aX84U+GXnzIpEWeNGKdpbbF4sZkc0McZ1d+ib7V1TsP26FRh5Qx6v8c4sFJZK9FbozlMBl5sMSIFm3DRZ58s99f6DgkqpgkYne/rBaHrK5BciS9tGFTzWtbTyB4b1/Ln5EwcOAZNPDzPl46dTd2dCU8VN/3YRLFKM1hkf0rbo+yQuEW6BtMaXqTzMikzvURKNhQjQJB0SPyT5tY9/TCqzzf2O5J66oRMD6OjD7WnMIwAEap2vWTQw2F/k/iXdoUwpg9cUqqjOJaaJ6GeUsfJXcyNw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
+ by DS0PR12MB7728.namprd12.prod.outlook.com (2603:10b6:8:13a::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 15:37:35 +0000
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 15:37:35 +0000
+From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: sashiko-reviews@lists.linux.dev,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Kees Cook <kees@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	WeiXiong Liao <gmpy.liaowx@gmail.com>,
+	linux-mtd@lists.infradead.org
+Subject: Re: mtd: mtdpstore: dumps corrupted or lost when zones are reused
+Date: Wed, 16 Dec 2026 16:37:31 +0100
+Message-ID: <20261216153730.323489-2-aambrozewicz@nvidia.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <87zeu58e3o.fsf@bootlin.com>
+References: <20261216131424.3587061-2-aambrozewicz@nvidia.com> <sashiko-outbox-273072@kernel.org> <20261216142836.712601-2-aambrozewicz@nvidia.com> <87zeu58e3o.fsf@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TL0P290CA0013.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::20) To PH7PR12MB5974.namprd12.prod.outlook.com
+ (2603:10b6:510:1d9::19)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -75,254 +102,85 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] watchdog: gpio: Support enable GPIOs
-To: sashiko-reviews@lists.linux.dev, Anatoliy Oleinikov <admin@wizle.tech>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-watchdog@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261215-gpio-wdt-enable-gpios-v4-0-864dc3536a14@wizle.tech>
- <20261215-gpio-wdt-enable-gpios-v4-2-864dc3536a14@wizle.tech>
- <sashiko-outbox-269993@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-269993@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdr3v-00000002y7F-2YEt
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:57016
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 35
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfA2tiLzNI3yB3W6ie2/I4TBonjs7kMpQhra9gvARVTJHjC1eG4dr9cui5RBIEYyDPz1ALOOBCyCFnI3bEycnkndnPKONSw5Nu40zbU5E753ZNaFM0jiP
- 4neWLR9z7HGLaUEFEDaPeeBbDVhC65B3cvbXz0QTddtRztriuYdDAsdGvxIKrJGad4BxjmsahNgs07P4dzycNgUMydeeey9OkVanC0KmKpSHxQTsqdeb0g4x
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|DS0PR12MB7728:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6cc186b2-f2bc-4810-f10e-08df5b8a81f0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|18002099003|22082099003|10067099003|261026121527099003|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	MvXNJU0RY0VUmcatSP7HEdpfxclg6ET7RjFKGhwYVhbh/H8yaSI5DJ/m2WzTEuVfPTSJwZUvg4Q3RkRtYwOwsI6RT8+N1l/J3+8+ETNjvSNsQJRnE8X7hgSKv5qHVIQj0kfyfCNw177dfXAZuh1ph9HxIlqMBtTDErluBRzlyt2r5qiN6RvWhlJWZoT3JHHWfdT+p4AqZiG9mJUKyyMNKvQsV6KRucT61bUTF1muaKjUXmFOAZ8Pjx6tKU7qp1SuIYZaFYFT+O3dN46q2m1S75yNysYrI05+kXxImctPImYdxn/dE4J2W0wDRoMfwI/ZHiNRpBWLZ1qaralyYQAtYpIjhqoGwbddcJqdWv0QWBTgtnqK3jjxPh2yfjiFVYAmmY3/K9t3Y+0FOtW5XRyIF3PXoI3rb1jqod3osfn9T1fzJk2faiMUNjOUQCg2X6K6ggJ7fy7KBlwdKOeGE4lKWBVV8oL4gvJPRn332XRAUXbeqm3i25F9TkX4F/NyxJPg75kIqnECJ1kPQCROu6ieUpLDSBK4NAanRXLUVlWBWXxSPovBqopfE44VI0dwYpUG+Gzio2ylkMFxLjWOjYBzM4PbNvg7BSroFvpePuksWyRPyySB9/0G5hluBeVRbctDiDaSQpOOpR/IzOcAmq9gweDYqSO2rsi3cQOB8gssKGo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(18002099003)(22082099003)(10067099003)(261026121527099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?RG9UM3k3ZTNpWElnOUZqeGJYc3ZBM2xvdFpUY1hHL0cwM3JPcE1RREY2M0Fl?=
+ =?utf-8?B?ZmtUMER0cEhBRTdaU3Rva1F6Um1OL1VCODZSUzJqT3NoVkc4aGNGeEFPeS9x?=
+ =?utf-8?B?SjN4b1pnc1VnallIaUtGMlhTdC9iNTZZVmpSYTlTMVpPZCt5aVlyMUt0dmxZ?=
+ =?utf-8?B?YTQ3aS9SWUdVL0trWHE2VDQrOWZIQm0rYnJIaUFibEZwYzJFbHNVV1FwMThG?=
+ =?utf-8?B?Zno2VmR1SVFNMWV4bWxDdkliY2J3Ty95ZlRZUWw0RG9JZWhUR2hWNXJnY2V3?=
+ =?utf-8?B?NnRJWlZzd1prZ1lRUFQvNytSbGtaeFlFK2FjbWF5U2c0R3VTbEZyaHV3MXEz?=
+ =?utf-8?B?Mk1xbzQzdnpURUxzb3hsUndMSlFsZ1MrWlNKdTlKTDcydytrUU9wZ2FkTTdt?=
+ =?utf-8?B?dGJXczZDVmFhZmt1aWhMN1RCb0ZEei9mSzhnRmZLWTYyY2ROQVBBazhUNU53?=
+ =?utf-8?B?SHhWN3BHd1JiN3pBemFPUllObzY2NTNXQmF5Sk9yblJrVFlTQjlIanhlL0FS?=
+ =?utf-8?B?OGJKQk9NODdvT1dUbGdTTEl0cFMwWU8xK2dnOGtBZkhvU3BkZ0FWRFF6NW1s?=
+ =?utf-8?B?eXMwY1E4U1pYWVQyVXpBVDlZdVZoNkU1MXRjcm1kYmYwRE9hTU1SQURSRzVF?=
+ =?utf-8?B?RnM0bGZNRW96a3ZDVDJ2MU02Z2xsRUdxajZEVWY2Rk9yQnB6Y0djUDVjMWlj?=
+ =?utf-8?B?YkV0dUZYa0dVeUZab055bkZRc1lPQkZHMmNtazgvTnRvdG9vUTJER1BvQnlM?=
+ =?utf-8?B?bDRSSmRVaWhGVG9YTFVQSzl3b2J1OXpKUnZnSmZCNGFjQlRZU1BRTWdacENh?=
+ =?utf-8?B?OEZRMVY5elEzM3NnMDBJd2VWSnBmb1NMS1dZeVlFb3ROY0ZKM2dsNmhmRk1R?=
+ =?utf-8?B?dnY4bHI3aTNZQy9iUG5wWlJOZEErNTY1akxHTkc2YXdkTVE1UTVRYmwzNElh?=
+ =?utf-8?B?WDg3bnZCaExCWXptd2ZOVEppR3lvOU04YzhYV2lEWkNob3Q5c2xkaFNGbHli?=
+ =?utf-8?B?a0VSWjZUbnNJOTQxOGMvbVNxOEMxTFlQaWowT2lVRDR1Mm5KODVvOTl2NjN3?=
+ =?utf-8?B?UXVpdmhOUVRnSmw2enNmakwxaW4zbkdOek02Y05tY1VqVlNlbENsMkNnNlhu?=
+ =?utf-8?B?YjZzd0FTZHEwNTNra0N1d2I2U1ViRE9LOHNpMzMvdjJUcDRxT0hGWndpd3F3?=
+ =?utf-8?B?SGRtRFlVWFZaN24ycnBwa2tHbHptVnNVM0plMkp2WksxYW15WndzWUYzb0NP?=
+ =?utf-8?B?NWFvbmlHOVBiSEE0Z1UwN3NMZm82a0ZPcjQxYVJDUHd1a251Rmd6WG0xS3dC?=
+ =?utf-8?B?Z1lKbVJXcWdremQrakxRbDdaQk51MlY2YW9YN2poWEFGcit0ZFlYdU5Bemoy?=
+ =?utf-8?B?ZWRPRUNyaHRsZTExZnRncXNXNFdOemZqZDJnYUFnT0FzeDdmM0ZTWTFYU2d0?=
+ =?utf-8?B?TFJobHVraEhlMlljaGlwbGk4VHk3V2lRNmxaeStRb3VzTE1mTm0vcWlYQ01Q?=
+ =?utf-8?B?OVJMa2lmNVVlbUNva0ZGWmJlTjlBYjkyZkNndkNaRFM0bkxlNGFqSlQyL05X?=
+ =?utf-8?B?NW9pNXlKS252cWJBMEdYODVKNE5kTXY0RzRxUnl5M2p2MGhpRWRNSEpmcXJZ?=
+ =?utf-8?B?bzlRckVaVDBWMm44MCtTbE9ySGk0ZGRGK093QTMxVk9YWGF5K0VkTUpldXhq?=
+ =?utf-8?B?YnN2Sk93Rmx4L0lWaXpmb3pZM2p5dHBJVGErL2NmdkpPcTk3V3p0aFRnOXRs?=
+ =?utf-8?B?R1ZyRXVwZEh1NmZWNlAwUnFjZzVENk1ZUWt4VDM2UzZDREY2ejlzbVlPSWRk?=
+ =?utf-8?B?SndQM0FoSmxvVWtLYU9wMkZPeXA3UjAzcm5FNzgxRnBTOVRIVTBuczhjV3po?=
+ =?utf-8?B?WGRuZEZYbko2NUlzMkdFTXJiQTRxeFBMRUVpR2NZQjMyTU5LMUNYQzBnb01i?=
+ =?utf-8?B?UFlCdWx6d0JVcDdkaCt0R2NNZVRoNGtTd01La0MvK0hEdUxTS2RBTUdUUUJF?=
+ =?utf-8?B?ZGtZRTVVT2Rzb0J4Z1gySm5oUkhrTk9COWMzd0p0dXRVd25QNVNoNmtTUkxC?=
+ =?utf-8?B?TXBnY1J6a2ZzT2ZIMkRzRnhsNkVvTjIyNTZHUlVoL3lSVTNQUTNUWjJCVUJI?=
+ =?utf-8?B?T0M2OWt1SUNhS0RnbEpWRmMwWXNhSmVwNHVncjdqUVZVRU5LQVRwcmloRW95?=
+ =?utf-8?B?MVQ3ampKekhZbGF2NGdMdGQwM0FJMnB6T1RzS0Z6a2hHVWp4Ym05S1RyNmYw?=
+ =?utf-8?B?SHJyaUpQazlvSjBzYzk3UWJVSHdMelhBYVM5MGl0enJXdTVxdEVTTGNCaGZP?=
+ =?utf-8?B?Y0E3MW5VZVUxbVJIRTczNElJVkM2c2RpYVFmbUJjL2RZYWRUTXdvQT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6cc186b2-f2bc-4810-f10e-08df5b8a81f0
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 15:37:35.5510
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3/QZqaCfWdI5DgSiJNgGKJA8XaMnkJWu6RkKWkSzSveCge1rt/nX3YQsNz4aUoVngvhQylf+tNQF9JywsKurmA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7728
 
-On 12/14/26 20:45, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] watchdog: gpio: gpio_wdt_start() leaks WDOG_HW_RUNNING on
->    enable error
-> - [Medium] watchdog: gpio: stale priv->enabled after partial
->    gpio_wdt_stop() error
-> - [Low] watchdog: gpio: unchecked feed GPIO errors before asserting
->    enable-gpios
-> --
+Hi Miquèl,
 
-Please fix.
+On Wed, Dec 16, 2026 at 04:00:43PM +0100, Miquel Raynal wrote:
+> Thanks for the bug report, maybe someone will pick this up, but since
+> this has already been through a number of cycles on your side, why not
+> submitting a proper series? I don't mind if not all issues are resolved,
+> but the ones that you can fix are welcome.
+
+Thank you, that is kind of you, and a partial series makes it much
+easier for me. I plan to turn the fixes I can test into a proper
+series, and the cover letter will list the issues it leaves open.
+
+Please expect a few weeks of silence first, though. The holiday break
+is close and other priorities come first until then, so I expect to
+get back to this in January.
 
 Thanks,
-Guenter
-
-> 
-> commit 674ef42d116d6dfab99d22d9fed7381e9e3d7a36
-> Author: Anatoliy Oleinikov <admin@wizle.tech>
-> 
-> watchdog: gpio: Support enable GPIOs
-> 
-> This patch adds optional enable-gpios support to the GPIO watchdog driver,
-> asserting the enable lines after feeding the watchdog and deasserting them
-> before stopping it, serialized with a driver mutex.
-> 
->> diff --git a/drivers/watchdog/gpio_wdt.c b/drivers/watchdog/gpio_wdt.c
->> index 4f4f9e9a70312..ba0ef84df98d5 100644
->> --- a/drivers/watchdog/gpio_wdt.c
->> +++ b/drivers/watchdog/gpio_wdt.c
-> 
-> [ ... ]
-> 
->> +static int gpio_wdt_set_enable(struct gpio_wdt_priv *priv, bool value)
->> +{
->> +	int err, ret = 0;
->> +
->> +	if (!priv->enable)
->> +		return 0;
->> +
->> +	/* Drive all lines even if one fails, and report the first error */
->> +	for (unsigned int i = 0; i < priv->enable->ndescs; i++) {
->> +		err = gpiod_direction_output(priv->enable->desc[i], value);
->> +		if (err && !ret)
->> +			ret = err;
->> +	}
->> +
->> +	if (!ret)
->> +		priv->enabled = value;
->> +
->> +	return ret;
->> +}
-> 
-> [Severity: Medium]
-> Can priv->enabled stay true after a partial failure in gpio_wdt_stop()?
-> 
-> With two enable-gpios, if gpio_wdt_set_enable(priv, false) succeeds on one
-> line and fails on the other, that line is deasserted in hardware while
-> priv->enabled remains true.  Since the watchdog only resets the system
-> when all enable lines are asserted, the reset output is now disarmed.
-> 
-> gpio_wdt_stop() still returns the error so the core keeps WDOG_ACTIVE and
-> WDOG_HW_RUNNING set, and later gpio_wdt_ping() calls skip
-> gpio_wdt_set_enable(priv, true).  Clearing priv->enabled whenever value is
-> false would let the next ping re-assert all enable lines.
-> 
-> [ ... ]
-> 
->> -static int gpio_wdt_ping(struct watchdog_device *wdd)
->> +static void gpio_wdt_feed(struct gpio_wdt_priv *priv)
->>   {
->> -	struct gpio_wdt_priv *priv = watchdog_get_drvdata(wdd);
->> -
->>   	switch (priv->hw_algo) {
->>   	case HW_ALGO_TOGGLE:
->>   		/* Toggle output pin */
->> @@ -64,19 +87,46 @@ static int gpio_wdt_ping(struct watchdog_device *wdd)
->>   		gpiod_set_value_cansleep(priv->gpiod, 0);
->>   		break;
->>   	}
->> -	return 0;
->>   }
->>   
->> -static int gpio_wdt_start(struct watchdog_device *wdd)
->> +static int gpio_wdt_ping(struct watchdog_device *wdd)
->>   {
->>   	struct gpio_wdt_priv *priv = watchdog_get_drvdata(wdd);
->>   
->> +	guard(mutex)(&priv->lock);
->> +
->> +	/* The reboot notifier may have stopped the watchdog under a pending ping */
->> +	if (!priv->running)
->> +		return 0;
->> +
->> +	gpio_wdt_feed(priv);
->> +
->> +	/* A watchdog running since probe is enabled once the core feeds it */
->> +	if (!priv->enabled)
->> +		return gpio_wdt_set_enable(priv, true);
->> +
->> +	return 0;
->> +}
-> 
-> [Severity: Low]
-> Should gpio_wdt_feed() and gpio_wdt_run() check the return values of
-> gpiod_set_value_cansleep() and gpiod_direction_output() before
-> gpio_wdt_set_enable(priv, true) is called?
-> 
-> If driving priv->gpiod fails (for example on an I2C or SPI GPIO expander),
-> both gpio_wdt_ping() and gpio_wdt_start() still assert enable-gpios,
-> arming the reset gate of an unfed watchdog and risking an immediate board
-> reset.
-> 
->> +static void gpio_wdt_run(struct gpio_wdt_priv *priv)
->> +{
->>   	priv->state = 0;
->>   	gpiod_direction_output(priv->gpiod, priv->state);
->> +	gpio_wdt_feed(priv);
->> +	priv->running = true;
->> +
->> +	set_bit(WDOG_HW_RUNNING, &priv->wdd.status);
->> +}
->> +
->> +static int gpio_wdt_start(struct watchdog_device *wdd)
->> +{
->> +	struct gpio_wdt_priv *priv = watchdog_get_drvdata(wdd);
->>   
->> -	set_bit(WDOG_HW_RUNNING, &wdd->status);
->> +	guard(mutex)(&priv->lock);
->>   
->> -	return gpio_wdt_ping(wdd);
->> +	gpio_wdt_run(priv);
->> +
->> +	return gpio_wdt_set_enable(priv, true);
->>   }
-> 
-> [Severity: High]
-> Does gpio_wdt_start() leak WDOG_HW_RUNNING when gpio_wdt_set_enable(priv,
-> true) fails?
-> 
-> gpio_wdt_run() sets WDOG_HW_RUNNING, sets priv->running, and drives
-> priv->gpiod before gpio_wdt_set_enable(priv, true) is called.  On error,
-> watchdog_open() sees the failure after snapshotting hw_running as false,
-> drops its module reference, and skips get_device(&wd_data->dev).
-> 
-> WDOG_HW_RUNNING is then left set with _WDOG_DEV_OPEN clear and no extra
-> references held.  When the device is later unregistered,
-> watchdog_cdev_unregister() performs an unbalanced module_put() and
-> put_device(&wd_data->dev):
-> 
-> drivers/watchdog/watchdog_dev.c:watchdog_cdev_unregister() {
->      ...
-> 	if (hw_running && !test_bit(_WDOG_DEV_OPEN, &wd_data->status)) {
-> 		module_put(wdd->ops->owner);
-> 		put_device(&wd_data->dev);
-> 	}
-> 	wd_data->wdd = NULL;
-> 	wdd->wd_data = NULL;
-> 	mutex_unlock(&wd_data->lock);
->      ...
-> 	put_device(&wd_data->dev);
-> }
-> 
-> That underflows the module refcount and frees wd_data while wd_data->lock
-> is still held, causing a use-after-free and double put_device().  Hardware
-> is also left partially started with priv->running true, priv->gpiod
-> driven, and any earlier enable line still asserted.
-> 
-> Since watchdog_start() already sets WDOG_HW_RUNNING when ops->start()
-> succeeds, setting WDOG_HW_RUNNING only on the probe always_running path
-> and rolling back priv->running, priv->gpiod, and any asserted enable lines
-> on error would avoid this.
-> 
-
+Adrian
