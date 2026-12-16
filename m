@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407854;
-	b=tzQ7iKVHvxWkQ/D9W0xihMNCxMt3RT7lNV4Bmm0gjaJEZ+Fstxx6S3/d73LFrVIdt8pg
-	 lEzoznPMt2DtpOFxqJFZ5coECaGBybFO1iY/HfnxojNVo4fmWGplcNgZAS8rxLJbazKTI
-	 Bz6p6EDYn7EGkvWsPLqzXOis3a9P9yjKbwIPyn7Cb8hV6BTMR74mef7mr4QQVnkYp2tcB
-	 WlWR5Ijr6ASIgbJ1Pyo0lswWrVtu8fgJbJUZAKXnefo5bCnoOau0ROxxqjpgGBPcxDVtK
-	 iBiUU4dT6ann9PHqFbi5+H1clpVHdi63tdt4E1XF4ACZlyg59D6P3dgBXUaYMmZ7b6g==
+	t=1797408276;
+	b=f0JrRPprg7kCKecTtVnvnOXBmytpmgLg8qQdKzELSE05WssMB2O6dDEVbxHsp7SKcdZO
+	 6Z7Sqw+Dwb458nbyAtrpRf+UZNL5xHrgKVEbU+0PMP18jeHmXfZyK/SE5JQ4+aybFSGZh
+	 g0u8AN5TUXGADCu9kqT9phORSlL04l0ASUgdrlHAYsfki3DIXbY2wy27SQcAS6VsBrRac
+	 gAs3eYMfcGuvgXHyoJwJyOKs8qojCw0FaO1v1WvNVZVX1yyF9g+ksjejz11Wan/Rd2s8m
+	 kIPhQfKjvnmILmo5+btbXczFxV37V9VikC0Nj0zdkoIJ9lKMsyfKv/slXw31FyaevVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408276;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=V0KXP5XxpNkb4teizJaTQrwAYPuOseeDTcsPL6uifwE=;
-	b=0TQpwcvT6giiVG9r1k9xyV9OUVXpm5T5eDi20lPI20kGiMTi5EzeUAHSeaYMyjcJ4uhv
-	 gfuPWVYkwNyLtkoTs437v9mMmi+ZIbCvkUFudx37lIcEFSI/GOylVXKdbRgo/YbgdpDQp
-	 azkcloLw8hOgaA/g8BPCVzmmvs4Rj53fOJloD3UbjRJ3cp4Ro06sREOKnvJybBqjXo2wh
-	 rqst2I2NpIFfTGIUG1PmkM7R4Nb9h5Oye9kjwbjXQtOjUj/81pdG3j9qDLkW/YsYtsohA
-	 kXJVZgIO2JYnVTrGOiETuiApnVV/8cbmamA46gJjRU5lJfn3euQ7+aR/xU//wijwsyA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oZjwZWeg75W6+OwuNvefIokr6AxCWe4pcm5f8Hsq3Bg=;
+	b=VneSrIXv0/rpnHco4Z1+/y2s0cTp5LDnZ9ozE1c255tMvIJa7ecXBOTLBTa+Paw//f7X
+	 /tNJSUL+WVBpTsmAlSou8F/0jN938Z+GbT91KGd76VM4Rrf+ocdPqFo+aZX6IzGxzaZ80
+	 C0uOxWGf9qAXJPshwyupfTKC1DsipNNA63Yq34ulRRgJ80I6CzkRcjYDmxBeKF+kQCFZ+
+	 YUP8vQaqlpxQY0NLFm1ko1Slxo/fzu2Bt9Vl5qNbkadjQ41xzVVvf8e4D0YP2mCJmtC1x
+	 exBtvUFNeiXkx1aJJIU4nYeWkE4qF8YrI8pzOcfHsT2ODR9ElMeARxr90jocXlrvfVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dl/dWFsw";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpcPv4YA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B884B606A31D;
-	Wed, 16 Dec 2026 07:57:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDAA8606A326;
+	Wed, 16 Dec 2026 08:04:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dl/dWFsw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4811F00936;
-	Wed, 16 Dec 2026 07:57:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VpcPv4YA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F8CA1F0156B;
+	Wed, 16 Dec 2026 08:04:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797407854;
-	bh=V0KXP5XxpNkb4teizJaTQrwAYPuOseeDTcsPL6uifwE=;
+	s=k20260515; t=1797408276;
+	bh=oZjwZWeg75W6+OwuNvefIokr6AxCWe4pcm5f8Hsq3Bg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dl/dWFswY5TTArVYFHUz221adLtr9ySjFYsq+L/Yn2U1roNyCePHeN0JIu+5b+ZPw
-	 xKx1mMmx13MBBUCFmGI+OILmlnPYhk3IFVO/hcOS8u+3LliAkZCvdIOGR1RHvhMvsu
-	 d3pFzE5EI+rht0hJR88WifQKEEBtvF/0jygizQtWvJT/ncBt35c/BokELktC4tAw3h
-	 EZZeugZYkipeWoVTlXUI7TEemB50sJS5PdT4lwGBJjlNUHtxclZRFmxZX/Ot9EV7KQ
-	 IHf8BWSvQ3xAZx1nQa3T/dlKrDk78imviioBOn7xnRSn4SvRJsAGm70CrJgIpJp2ij
-	 NhZs2LX9rkguQ==
-Date: Tue, 15 Dec 2026 23:57:33 -0800
+	b=VpcPv4YAXnekYeZJh5jXFQj9dMJaYBxCZxZXeAJSQ0NC4M+1xlyzIwCkesi6blSwJ
+	 0haTv4SXp8PZYZh7QOmqW7ugpPmjYHhtCKMb7COxoIxMWe+lXuXvtHIbdPAlvZgIWk
+	 4UlfJg1I7tRvAXJFzzSMSCJ9nkOxX9ONM2X8cVp2+YDsjtSe/07qAmTGqRZCe+1CT9
+	 1KEbp2bETLH738u21prDQ57pn5HCnMqOArJ2PcnnXWfjukN3DISipOnMm5oHa51JfZ
+	 Ko0uYe6JOhG8iykTTT1tqj8H6QPKM6mVJPq27hasjiqWqW7WiQoouX+mGg7xeAsVBP
+	 3DvnAdAgP7IqA==
+Date: Wed, 16 Dec 2026 00:04:34 -0800
 From: Namhyung Kim <namhyung@kernel.org>
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-perf-users@vger.kernel.org
-Subject: Re: [PATCH v5 27/29] perf symbols: Use dso data cache in
- dso__load_symbol_names()
-Message-ID: <ayJEbSSxVQSaWbuE@google.com>
-References: <20261216060030.1035826-1-namhyung@kernel.org>
- <20261216060030.1035826-28-namhyung@kernel.org>
- <sashiko-outbox-272315@kernel.org>
+Cc: Ian Rogers <irogers@google.com>, linux-perf-users@vger.kernel.org
+Subject: Re: [PATCH v14 11/24] perf config: Add core.lazy-load-symbols config
+ and CLI options
+Message-ID: <ayJGEuN2NDvVMWUO@google.com>
+References: <20261216055313.281856-1-irogers@google.com>
+ <20261216055313.281856-12-irogers@google.com>
+ <sashiko-outbox-272356@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -61,223 +60,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-272315@kernel.org>
+In-Reply-To: <sashiko-outbox-272356@kernel.org>
 
-On Wed, Dec 16, 2026 at 06:33:30AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] perf symbols: unbounded DSO cache RSS in
->   dso__load_symbol_names()
-> - [Medium] perf symbols: dso__load_symbol_names() may open host symtab
->   in wrong mountns
-> - [Low] perf symbols: dso__data_size_locked() bypassed on EMFILE after
->   fd eviction
-> - [Low] perf: read_name_at() and data_read_write_offset() overshoot 4
->   KiB-aligned EOF
+On Wed, Dec 16, 2026 at 07:10:16AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] perf bench: unreachable lazy_load_symbols restore in
+>   bench_symbols()
 > --
 > 
-> commit 9fc4d70fc0ddc9ee8204fe7a8a715888bbbd621b
-> Author: Namhyung Kim <namhyung@kernel.org>
+> commit 36965c61691284292f8b7443b8370ed60c64e835
+> Author: Ian Rogers <irogers@google.com>
 > 
-> perf symbols: Use dso data cache in dso__load_symbol_names()
+> perf config: Add core.lazy-load-symbols config and CLI options
 > 
-> This commit replaces the per-lookup open()/pread()/close() sequence in
-> dso__load_symbol_names() with the locked DSO data cache helpers, checking
-> dso__data_size_locked() once upfront and capping buffer growth in
-> read_name_at() to SSIZE_MAX / 2.
+> This commit adds the core.lazy-load-symbols configuration option and exposes
+> --[no-]lazy-load-symbols on several perf subcommands and the internals/symbols
+> benchmark.
 > 
-> > diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
-> > index e623fb04cfbac..92f28160c1a1f 100644
-> > --- a/tools/perf/util/symbol-elf.c
-> > +++ b/tools/perf/util/symbol-elf.c
+> > diff --git a/tools/perf/bench/symbols.c b/tools/perf/bench/symbols.c
+> > index c5043fc081982..0dcdd09762117 100644
+> > --- a/tools/perf/bench/symbols.c
+> > +++ b/tools/perf/bench/symbols.c
 > 
 > [ ... ]
 > 
-> > @@ -1633,22 +1634,44 @@ static int dso__process_kernel_symbol(struct dso *dso, struct map *map,
-> >  	return 0;
-> >  }
+> > @@ -238,17 +240,21 @@ int bench_symbols(int argc, const char **argv)
+> >  	char exe_buf[PATH_MAX];
+> >  	const char *path;
+> >  	bool orig_demangle;
+> > +	bool orig_lazy = symbol_conf.lazy_load_symbols;
+> >  	bool skipped = false;
+> >  	int err;
 > >  
-> > -static char *read_name_at(int fd, u64 off)
-> > +typedef ssize_t (*read_name_fn)(struct dso *dso, enum dso_binary_type type,
-> > +				int fd, u64 off, char *buf, size_t size);
-> > +
-> > +static ssize_t read_name_bytes_fd(struct dso *dso __maybe_unused,
-> > +				  enum dso_binary_type type __maybe_unused,
-> > +				  int fd, u64 off, char *buf, size_t size)
-> > +{
-> > +	return pread(fd, buf, size, off);
-> > +}
-> > +
-> > +static ssize_t read_name_bytes_cache(struct dso *dso, enum dso_binary_type type,
-> > +				     int fd __maybe_unused, u64 off,
-> > +				     char *buf, size_t size)
-> > +	__must_hold(dso__lock(dso))
-> > +{
-> > +	return dso__data_read_offset_locked(dso, /*machine=*/NULL, type, off,
-> > +					    (u8 *)buf, size);
-> > +}
-> 
-> [Severity: Medium]
-> As reported by Alireza Haghdoost on v1 [1], can routing lazy symbol name
-> reads through dso__data_read_offset_locked() cause unbounded private heap
-> RSS growth?
-
-Well.. it's bounded to the size of string table.  But with lazy loading,
-we expect most pages are not loaded.
-
-> 
-> Each cache miss in dso_cache__populate() allocates a 4 KiB page in
-> entry->cache with no size cap or eviction policy (and a 256-byte read near
-> a page boundary populates two pages).  Once a name is duplicated into
-> sym->name it is never read from the file again, yet every touched .strtab
-> page remains pinned in heap memory until dso__delete(), which undermines
-> the RSS savings of --lazy-load-symbols on sparse profiles of large
-> binaries.
-> 
-> Later commit "perf dso: Free symtab data cache in dso__named_symbols()"
-> frees the cache after bulk loads, but per-symbol lookups under perf script
-> --lazy-load-symbols (via dso__resolve_symbol_name()) never call it.
-> Caching only the open fd and using pread() (or bounding the page cache)
-> would avoid pinning .strtab pages.
-
-No, that's the purpose of caching.  It can hit adjacent symbol names
-later.
-
-> 
-> > +
-> > +static char *read_name_at(struct dso *dso, enum dso_binary_type type, int fd,
-> > +			  u64 off, read_name_fn read_name)
-> >  {
-> >  	char small[256], *buf = NULL, *tmp;
-> >  	size_t size = sizeof(small);
-> > -	ssize_t n = pread(fd, small, size, off);
-> > +	ssize_t n = read_name(dso, type, fd, off, small, size);
-> >  
-> >  	if (n > 0 && memchr(small, '\0', n))
-> >  		return strdup(small);
-> >  
-> >  	while (n == (ssize_t)size) {
-> > +		if (size > (size_t)SSIZE_MAX / 2)
-> > +			break;
-> >  		size *= 2;
-> >  		tmp = realloc(buf, size);
-> >  		if (!tmp)
-> >  			break;
-> >  		buf = tmp;
-> > -		n = pread(fd, buf, size, off);
-> > +		n = read_name(dso, type, fd, off, buf, size);
-> >  		if (n > 0 && memchr(buf, '\0', n))
-> >  			return buf;
+> >  	argc = parse_options(argc, argv, options, bench_usage, 0);
+> >  	if (argc) {
+> >  		usage_with_options(bench_usage, options);
+> > +		symbol_conf.lazy_load_symbols = orig_lazy;
+> >  		exit(EXIT_FAILURE);
 > >  	}
 > 
 > [Severity: Low]
-> Can read_name_at() overshoot a 4 KiB-aligned EOF and discard already-cached
-> symbol bytes when reading via read_name_bytes_cache()?
-> 
-> read_name_at() requests 256 bytes (doubling on retry) without clamping to
-> the file size, and data_read_write_offset() neither clamps size to
-> entry->file_size - offset nor stops when offset reaches entry->file_size.
-> When a symbol table's size is a multiple of 4096 bytes and a read near EOF
-> crosses entry->file_size, the cached fast path copies up to EOF and then
-> falls through to cached_io() at offset == entry->file_size.
-> 
-> cached_io() then allocates a 4 KiB buffer, reopens an evicted fd if needed,
-> and issues a pread() at EOF that returns 0 and is never cached.  If
-> entry->fd was evicted by close_first_dso() and reopen fails (or allocation
-> fails), data_read_write_offset() returns the negative error instead of the
-> already-copied bytes, permanently turning a resolvable cached symbol into
-> "[unknown]".  Clamping size to entry->file_size - offset in
-> data_read_write_offset() would avoid the overshoot.
+> Is the restore of symbol_conf.lazy_load_symbols after usage_with_options()
+> unreachable?  usage_with_options() is declared __noreturn in
+> tools/lib/subcmd/parse-options.h and terminates the process directly, so
+> this assignment can never execute.
 
-Ok, will fix.
+Ok, I can delete it while processing the series.
 
-> 
-> [ ... ]
-> 
-> > @@ -1683,15 +1708,14 @@ static int read_symbol_names(struct dso *dso, int fd, struct symbol **syms, size
-> >  }
-> >  
-> >  /*
-> > - * A name that cannot be read becomes "[unknown]". The file name is built
-> > - * again and opened in perf's mount namespace, so lazy names must only be
-> > - * created for a symbol table file that perf opened there by that name.
-> > + * A name that cannot be read becomes "[unknown]". Reading via the DSO data
-> > + * cache opens the file in perf's mount namespace unless dso_binary_type
-> > + * requires nsenter, so lazy names must only be created for a symbol table
-> > + * file that perf opened there by that name.
-> >   */
-> >  void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
-> >  {
-> > -	char *filename;
-> > -	bool decomp;
-> > -	int fd = -1;
-> > +	enum dso_binary_type type;
-> >  	size_t i;
-> >  
-> >  	/* Another thread can load the names before the caller takes the lock. */
-> > @@ -1700,17 +1724,11 @@ void dso__load_symbol_names(struct dso *dso, struct symbol **syms, size_t nr)
-> >  	if (i == nr)
-> >  		return;
-> >  
-> > -	filename = dso__get_filename(dso, "", &decomp, dso__symtab_type(dso));
-> > -	if (filename)
-> > -		fd = open(filename, O_RDONLY | O_CLOEXEC);
-> > -	if (fd >= 0) {
-> > -		read_symbol_names(dso, fd, syms, nr);
-> > -		close(fd);
-> > -	} else {
-> > +	type = dso__symtab_type(dso);
-> > +	if (dso__data_size_locked(dso, /*machine=*/NULL, type) < 0)
-> >  		pr_debug("%s: cannot open the symbol table file\n", dso__long_name(dso));
-> > -	}
-> > -	if (filename)
-> > -		dso__put_filename(dso, filename, decomp);
-> > +	else
-> > +		read_symbol_names(dso, type, /*fd=*/-1, syms, nr, read_name_bytes_cache);
-> 
-> [Severity: Low]
-> Does the upfront dso__data_size_locked() check get bypassed after LRU fd
-> eviction?
-> 
-> Because commit "perf dso: Preserve file size on LRU fd eviction" keeps
-> entry->file_size non-zero when close_first_dso() closes entry->fd,
-> __dso__data_file_size() returns 0 immediately without checking entry->fd or
-> reopening the file.  If a bulk dso__load_symbol_names() call (such as
-> dso__named_symbols()) runs while RLIMIT_NOFILE is exhausted, it enters
-> read_symbol_names(), set_open_status() leaves DSO_DATA_STATUS_UNKNOWN on
-> -EMFILE, and every remaining uncached symbol repeats the 4 KiB allocation,
-> dso__data_open_lock acquisition, and failing open().
-
-Will fix.
-
-> 
-> [Severity: Medium]
-> As reported by Alireza Haghdoost on v1 [1], can dso__load_symbol_names()
-> open a host symbol table in the wrong mount namespace?
-
-Yes, we discuss this before and concluded to ignore the issue for now.
+Ian, I think it's ready up to this patch and the later would conflict
+with my changes.  I plan to merge 1-11 first and rebase my series on
+top.  I'll drop the first 4 of the v13 from the tmp branch.
 
 Thanks,
 Namhyung
 
-> 
-> dso__can_reopen_symtab() checks dso__nsinfo(dso) only at symbol load time
-> and allows lazy names for host binaries and host separate debuginfo.  If a
-> container process later maps the same binary and __dso_id__cmp() matches
-> the existing host struct dso (for example by build-ID), map__new()
-> overwrites dso->nsinfo with the container's nsinfo.
-> 
-> Because try_to_open_dso_locked() enters dso__nsinfo(dso) whenever
-> dso_binary_type__needs_ns(entry->type) is true, a later
-> dso__load_symbol_names() opens the symtab inside the container's mount
-> namespace.  When host separate debuginfo is absent in the container, open()
-> fails with -ENOENT and set_open_status() permanently marks
-> DSO_DATA_STATUS_ERROR, turning all remaining lazy symbols for that DSO into
-> "[unknown]" (or reading wrong bytes from a stripped container copy that
-> shares the build-ID).
-> 
-> [1] https://lore.kernel.org/r/CA+w=M=QWccO=P+rEXukugtpz3UmJvSDa3hOtNYWjZ4nvJc=xtQ@mail.gmail.com
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261216060030.1035826-1-namhyung@kernel.org?part=27
