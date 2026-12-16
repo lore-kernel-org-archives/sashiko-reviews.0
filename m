@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797414109;
-	b=G5E2adidch3UKPA+biB/EcvnJDsiwNPwqkZL2xF2XLcK6wljDysnvmsn8Yg8aQWbuEY1
-	 AoSLRyxo91n7bSZVFSbk5+5hbJxicTCSHUgFRNRKv/TPkRrpE/LdtXBMHVWeh3lFm9JYf
-	 TZhRjPuqnvUuyfee5ongSrXGeJarjYW3CXtaOqg1z6vyiN0HaEXyBM8cY85UyWLDqIHUa
-	 wcHlTAFXvjZ8JeiW6N/vK65duRxrmJNncrU0/g8JPfb/AgR4ZNaQcAlpdHbyCAWVZHyY1
-	 A/pcxJChT5bxBauvPr1vPm5F+nNKQyyV/4Q0IQg2+Yi1YLbhvCdfu4CtZ9RSBH17Wxw==
+	t=1797414231;
+	b=fYqxXYVFbY5n62ynnyUD9c30+LeBRhE7Dqgr2UFeFbOaPaiMndwcLnE47FYX9SlWpI1c
+	 uDz0pLZ+U8B715i5kTwF//FJuy3qxK8G7jUbQE7Hxe+fkekM1d58h14bS4MvymH3cn8qX
+	 YgRiR2krqfeW+Q36AaPorQ0lJCLNWSQfLqVM2xzTT5MLsZhJ4lwN7opqI152znCURzahY
+	 4EIYVSlv4SJZOrou6HxUliGhLWMacpPUxOEtNX3pk0bICWoo6RUrE2Zg+0ceXPSE1ejgq
+	 fVmR1Eb6AfTFn3g1QJ61xKjfYENU4HTA2X0RUA6AZ0cggoqpetXnB+qem97bMy2nyzg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414231;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type;
-	bh=qTGZ0D0B90Y1Molfw0UtgfD+GhF9NaM30adcdOhHy/A=;
-	b=1DS+e1OUdV5M2v5d1G2nbYW7WBsSLQxpcfqdWGDLVgsUZbuNfMadEwaY18ixm/qZyQ+x
-	 o7UXX0VwDLM3WFSqMJamHjdNa/yrhR1kJFEng5IGj6NZWTwPEiMAIYNBqfPEo0WEnfm25
-	 FQwzoyGe2K96hmbiv7sY/3FbyVWWMD2v4Unph/G0CeSqGyLcE+XSwqwTY2/UqukXD2J3w
-	 K9uYRa984Ux32OogcvR5ViuqrySIYGdz5VF3dPb9c0ycoZEAEF1kstbkq4EGF9p8BOoni
-	 eTt24aZPcePxOiBe9qT27qWHRQUpo3VRVuGEOJQYzZvBknUfd2a+0oq+k+p+9uXGJ4Q==
+	bh=UXjxZHSazFlWe+yCmWCU9E+aOg3w++tWS/WHOP5yw8c=;
+	b=Llv/XsMDW1XzRt8ss5wjFwG/iXD4ZrLOhl8UOSRGh5I54ZaVGFDxwkxKiuSeyp/FgGPv
+	 /KXckJJJEiLY7fYArm0BVBqfiuWtAp+J3jBv6lFGSDLPtoMTjLaNOxyaUxwjks5q/Ivrc
+	 uz5w53ajXhKy86RZgFcuhbxe9yawJllHhg3PYnmOAKANvUtAhqZ4L0j1JBOI+MdGjmOBf
+	 pOuGqKN4ViQ2HZVgLDu6xIJ5fzS+S3HAokbPvBIm8dtFDxV0OTsgGXgmA//ra0fYkhxkk
+	 ZrqjUrz2qvA7YhlxwkFDvIpRkqFzetQzl8ke+wBarAEvBskWZBn47krSefqwBbBWJSw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OQqOmVJJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J9WGIg97;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3177606A31F
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 09:41:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3177606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA53606A31F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 09:43:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACA53606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OQqOmVJJ
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f429e7f22eso34775ad.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 01:41:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797414108; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J9WGIg97
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so47285ad.1
+        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 01:43:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797414230; cv=none;
         d=google.com; s=arc-20260327;
-        b=KuDw6aeUOz8ZxNC0UZEnn9Pno/MI11yDS1WTalf671JoaWRye7umsbQ6HYHlbgrKjq
-         rCFikpxwajR8e4AQet2xMm1mw+wv9CiYW9b5EPWArUjx/AQmLjrGrINmHcmzP0hoy5kD
-         Yjncf983wmFB1QwadzCePRBfwK1ZIdyNbMKY1OOc+caRaH9NOxYYXpV9qCIw0BBNJuXA
-         anRBx2iajFdr3O2mNulBjWYNIOBvBvXmcOCqp4NqwDQhrkwPXo4GTnC/NfxzYuMoCS4l
-         b5FLyM5469nrsYgVkbe7HP5Nvrkwp4zOl7LER9wrHSd24ZFI8XmzzD3xPDmrFPDax/Fn
-         Dx/A==
+        b=URcKreUl7x8yE+5oVyH8Zst7Q64S0uJ3mAoa3eKXKTt1OnwM0wS+nuIi9CEFF0hBOC
+         CqebGk7jM6CxSah4oLnrmLaYGbUD387WXTLe6zvET9f1tZ/CoEUDHOEAvLsCVCaqbs/G
+         UnJmFb/kfRbYA4uk/liCd20sNqriOiWz/gouT2otsAMrmz6W6dQHaXBTEeNEm3LBYrGn
+         a4VzaTGpCsragcQJe7GtGELkjEZJ+krFGnXCkK6fU8s+kgEHsWw0PB8/WlFScpOPOSaq
+         plUEEVu1Ow/XBvf+TsYkmHE0J/lqnUl8NI2HjgUdD5ZB4VeHa4DBBGqkVDcvSMttLU9I
+         S3Gg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=qTGZ0D0B90Y1Molfw0UtgfD+GhF9NaM30adcdOhHy/A=;
+        bh=UXjxZHSazFlWe+yCmWCU9E+aOg3w++tWS/WHOP5yw8c=;
         fh=Ut8PbJpHzCycCc6i/3l829KxmPIN5jzD4LJpTN5Thxk=;
-        b=XoAsYRD3HQXvVc5u5FjmNXNWxiyhWtJZyaAHa9Wt6U/ExL3uApb8O+1BpNkP6nrcQC
-         wBwVl1QZs6HGmXBLJGeE5RT5RbNl8w8kRJUBl6PzCnfdwJIfj77MRXyWaMeXkG7srR9u
-         5zLA3TrCZZzg3E0o1mAbCQM/5nhwnf/UYORW5nJK8B6q9X7p3+r2HGckj7vGIy2sYxr2
-         x16XfCP6L1zOxTD6dte9/HqMMQ9urBjezPpw2nULOfgyfHJq5rEeEvZCzSyJ2CqFDj2l
-         WCF4Kv4M+rUvKguIun2JZFVnrJbQvfStqyOrTAHjA4ZFZ0oJD2DTRtzwCC93dtJ57mwV
-         8+3w==;
+        b=MMyLNUVVWRyrUsFmEqKx08Od4sJ9foa95XVqL+WIu5c4/T3O/Ho+KazOSz5lo3M52o
+         TxquyWZ5c/UI4sTrgjBLWbsoh+xOjKya1wmSlPQiSsRQsSrExVc5bd0RdyP7Vd5sbnlC
+         W0zOcoaeo4+l0J2v6urVqiVLfY4djAf84cvom+jQJRkQiTbV3frC79rHW+fuZvmCeLw0
+         8lHr/OcOWT0SLd82BohSRJoNlAcS6ACeW+ZRsqMVsorvvK/Laa/gB5Uf4J7uudq2OHsh
+         GAAvAMJ9Q1MEn4koPCPWtv/R7g/jk/JmH0mW4j0UI3x07VUf1qSJljKbH1m16yO1DERw
+         wCmw==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797414108; x=1798018908; darn=lists.linux.dev;
+        d=google.com; s=20260707; t=1797414230; x=1798019030; darn=lists.linux.dev;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qTGZ0D0B90Y1Molfw0UtgfD+GhF9NaM30adcdOhHy/A=;
-        b=OQqOmVJJ2TS/vWgx0hlCQnKrvv8szYjzUqZfHFAU6shtaeB7Fd4NB7wXrK/jouMieM
-         cHcQXBmga43+vSSgTHUjzc9TbFYTuQ6HD4ugptrpAN3BNl/fdjPOVWJjthg+f+hLDRC5
-         EhofN9clDXhX3O580j2xmRDV9oyelJ6x5gn7TCYvbaDPpugm5e7WPcAOEBkZg1WrUlgs
-         +H3Z5EBhhM1KeRwDMmLRDRNJ8QRW9c+J89GvRe+MxWqttPcRNIjDtasLATo+bo26+KzJ
-         nY5CNp1zkoaYfHXaBkwRQIQbwbcQBGwZ6VXCDhpB5fKIl2nE/qmPuCFYFMwGnKpffKLu
-         BQ8A==
+        bh=UXjxZHSazFlWe+yCmWCU9E+aOg3w++tWS/WHOP5yw8c=;
+        b=J9WGIg97fNeDdnOYHj85BVEZog7V4bFUtD8BxYt1Vei3T+g21o1mosGCA5IshQHC9W
+         MwZ2QJiGRl4/e/zvvJi3VY79KmPHhHMlmBY/Xf32joR61o4ez2G99d0EAQXNevfjckLK
+         jCRVzNyLoxWsfiaPew+FiDgr2ERmF7/IlEHi53227GnuqESlg44jLsHexbgkRWeEu+y+
+         UmCwHKkZPEuVh9aVtErFzqM2cIyXemF8b39ge6U5LNEEs4wecVxnawrAGfMm06M3VkBX
+         xtC8TSIQdQ/XbRBqdtj2danvfZVMIp2lYJkCV8sSs4jxV09jEoqqCtkKKnX6daRqPNrc
+         NhOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797414108; x=1798018908;
+        d=1e100.net; s=20260707; t=1797414230; x=1798019030;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=qTGZ0D0B90Y1Molfw0UtgfD+GhF9NaM30adcdOhHy/A=;
-        b=WpZXeHRidpOFcyPTDLhFM+IldX2iww1sp/UE/k5fVJgRzdRqJRpIfqUSpcmAnGXQsV
-         VRnBxzbPdPTRHQ+pdvp9x1ZSdUVTjoxoSNDgHybMxEJL0IGr1ZA5r40EQQAW//RenYF5
-         Om0HFRE+lw9W6l1Ydl2MQh8IjGxOw2Gelmj5jhrWtWCkuPbjfOXXREvlJ4w5QKJ2vo8S
-         gFNoJu1n9c0DEGdDhFkKbhYukIEAiqKRFF2fzPk1x8Xr5a44hxk7qrUr0uMbt+1FlJze
-         Z/YUbfzITwhenzJ9NKvRMh/BBgqMytKD46h0dsjPysaPDN7IkVL0+q903aq9JWAtpRsr
-         NbZw==
-X-Gm-Message-State: AB4q+uEBYlR8sP59JJ5SCBoup1TmV4DFvlBBhtbBmNep0hQJx5IaxLlm
-	eGhOYnIKqw4Iv9cIBXW8Nny95yWGItN7UHqeUy2NUil34K+xWMU01Wdh/ctYn0QXJ7r6F0O0f0N
-	+IaC3cfWCHifGSHHlDzonyj2wjGA/qB0OqaHkirDhqECu8EVgSImN6lRiDBEzXQ==
-X-Gm-Gg: AZFdTZeqUK9K3nCl6wIu0PTeHogS2TTZ4DwcydIJ5+C8zwO5nenJ93xUNpaQYC6+Bsq
-	h/3vPntQEfd6mXcwsh/+4N8/yYC6Hlr6s3doMQDZ0qY5QfAtAxapi7aQ8TBTHYlevXrbpji/cwl
-	Z08dOcZySwkSPo1XQX9DyzV3L8pjrAzjO6R3lBkBJJTvsUAaIAdxJ6tlJmADOBUAWzIOdwWom6o
-	nuvP+CSG7Ng73NJLtuUecBoGxCxf24KiNuXSp/GmUlbilUJayEHVBcrg2oAojjGCfzd9NfYEVmP
-	gFWkmHqS4a0fpnnc+X/WQ+xUvCSvIKERNpTJwawF0Tue7ZctwQKuFRfuCZqMVvyGcNwXiBOVpdf
-	eeWRNks9EVdhJG4pGokrld7x+OKL4VKIqkf0KluWx9WFwXiIugMZPpGHe0X6a0fPlRxSih/hbGa
-	piuKkjESkNm9Ldo/l3vw==
-X-Received: by 2002:a17:903:26c3:b0:2f1:b898:8833 with SMTP id
- d9443c01a7336-2f5207c6995mr2408895ad.35.1797414107810; Wed, 16 Dec 2026
- 01:41:47 -0800 (PST)
+        bh=UXjxZHSazFlWe+yCmWCU9E+aOg3w++tWS/WHOP5yw8c=;
+        b=aoqA6AoS5dy2D5kztAn8eI5UNu+ACZ/GgMJ+A9H+C2/QC8xhHO40PSdWhOr9ttTp6s
+         pgKZW/JM0E4ChZkKkVfN/yVkx1KToNsrvrLxXxEIkFDxTljFvo5iHbAF64rq3Ze6BT5n
+         C/hkdGJdJ7diRdwEgICSyVMYMJqEzkf3Ya0AHPuwoCIT1SrW9wWomjPKbtTOBrh06ixT
+         u0eV9J12Lfq4qrA3d99Hsrz1EonVDmPXcJsVYWsENwEAfHAhYpND9qPsBrfmVRfxFRIk
+         kh24uchQxN2NCNqKt4jIGinbhIrRKQr7Y1PCkj6Bno46rEPTkDnq7Y7lbQM7uSUAcmeL
+         gExQ==
+X-Gm-Message-State: AB4q+uFgCMXv1wxWkwIasVWgHGv+YiNz6aneqD839K1YW17+deSLCwEN
+	6g3q8/PZ1/9Szjh1fdrtZAuj9+01pj/yodoHQsna7OHaHA7X3RXmp0aviHJRW+c4B6Fcy3JSI4i
+	k85uJBxl/rjKJzrsePeKbHw7eZ9eCsa4sMk9afx5ZBaxcVcGUImvMsg8Il4fY/g==
+X-Gm-Gg: AZFdTZcRZ1KkBh7bBAqKZA9DyWVdfNSpDjmfG374sGTWysCebeS2/Pu6yiKWFGWiCTH
+	ei+BvOjggnLFt7ROrc08rzDKjNiX8OoSuJRb1tpHr9XGJSCQxFy+Crvg8Hk4AI0YNygZEAUUhBp
+	QRfcDdJ4ogQLYWGOXkfLL5Wsox7DNDtae0EPahanCKGP1qHPB+vdiEqKONi/dFpcMxDC8C/OIQl
+	1oI/NGmp2oKsKDm5j+QXb5uMrMPUTOBCecyI0vwFzvN/3GnRE3CyiqdWgh9JDHcZNKnsro5YWsN
+	T2etBEyMBzftBo9AkpCoWOxklQ2apAFZ7q5vZ6ddXwEpqkTWjK7eG8MQaroNosMNz+Pj6d7tSQC
+	6XMsWlOHKt7Nw3WZwRc8+EzkQx6C2I032Wk+1ACq6GQ8W1resb+9vrBrfgZF21K0vc8ZpXMIDIY
+	I2tz5FC0PX/jl+nxZ8FA==
+X-Received: by 2002:a17:902:dad1:b0:2dd:8958:f8d5 with SMTP id
+ d9443c01a7336-2f51ec7cbe1mr2577545ad.6.1797414229385; Wed, 16 Dec 2026
+ 01:43:49 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,41 +103,30 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117145522.1910636-1-stani@google.com> <20261117145522.1910636-9-stani@google.com>
- <sashiko-outbox-221486@kernel.org>
-In-Reply-To: <sashiko-outbox-221486@kernel.org>
+References: <20261117145522.1910636-1-stani@google.com> <20261117145522.1910636-13-stani@google.com>
+ <sashiko-outbox-221490@kernel.org>
+In-Reply-To: <sashiko-outbox-221490@kernel.org>
 From: Stan Iliev <stani@google.com>
-Date: Wed, 16 Dec 2026 04:41:36 -0500
-X-Gm-Features: Aa3M54oAsE8yl8hdZQkt-B8vSGV6ntFOz8AHBt7G-3R1rJgkbPO51xG-NVZrrJU
-Message-ID: <CAMGmCKer+0Gw5FWDp4EnhkEN9M-vqGQeE3shx2txcmx1imF8nQ@mail.gmail.com>
-Subject: Re: [PATCH iwl-next 08/15] idpf: psp: add support for psp rx key allocation
+Date: Wed, 16 Dec 2026 04:43:38 -0500
+X-Gm-Features: Aa3M54qmROjOItY9_kmWMVWhEKQxRKzeG5xJA-7bnn7Ce8ppGZBde63nYvsrASU
+Message-ID: <CAMGmCKcf9ns5PuCSrO+5fycuojRzK=DPmuo55ks_tScN9SBKoA@mail.gmail.com>
+Subject: Re: [PATCH iwl-next 12/15] idpf: psp: add support for psp tx key deletion
 To: sashiko-reviews@lists.linux.dev
 Cc: intel-wired-lan@lists.osuosl.org
 Content-Type: text/plain; charset="UTF-8"
 
 On Wed, Nov 18, 2026 at 4:29 PM UTC, sashiko-bot@kernel.org wrote:
-> Can idpf_psp_rx_spi_alloc() race with a hard reset and trigger a
-> use-after-free or NULL pointer dereference on the default mailbox queues?
+> Can idpf_psp_recv_late_reply() read adapter->psp.keys_lost before
+> idpf_send_delete_psp_keys() adds the timed-out request's keys to it?
 
-No: the PSP core only calls the PSP device ops while the PSP device is
-registered, and on a hard reset the patch that registers the device
-(part 2, not posted yet) unregisters it before idpf_vc_core_deinit() and
-idpf_deinit_dflt_mbx() tear down the mailbox. psp_dev_unregister() takes
-psd->lock, which the core holds while it calls an op, so it waits for an
-op in progress, and no op is called after it. That ordering is also why
-the ops don't check idpf_is_psp_ena(): the device is only registered
-once PSP was negotiated, and is unregistered before the next
-negotiation. v2 will document this in idpf_psp_unregister().
-
-> This isn't a bug, but vports are freed and reallocated via
-> idpf_vport_alloc() during a hard reset rather than a soft reset
-
-Right, the comment will be fixed in v2.
-
-> This problem wasn't introduced by this patch, but does idpf_vport_alloc()
-> leak vport->tx_tstamp_caps [1] if RSS initialization fails before
-> adapter->vports[idx] is assigned?
-
-That one is independent of this series, I'll look at it separately.
+Yes, thanks. The SA indexes deleted by such a reply were also never
+given back to the SADB accounting, until the next core init. In v2, the
+SA indexes a late deletion reply reports deleted are moved from
+keys_lost to keys_removed at once, up to the ones counted as lost, and
+the rest is held back while a deletion request is in flight: it is
+counted once the request timed out, after its SA indexes were counted
+as lost, and discarded if the request got its own reply. All of it is
+done under del_lock, which also serializes it with the reset of the
+counters on core init.
 
 Stan
