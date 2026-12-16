@@ -1,61 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412513;
-	b=XrjOs0frRKXC03BTqT93hGYFJis67EtK92OhyvJLHhXRHPMm65qV8vBf6FuOHEjPJEd2
-	 4H+RN88/PT+7dQqCYgTIPX+bTmhLx7l5LQiHFPUqE5D2KKiJCjwy70yKLTFLcEBWqiFXt
-	 12BkB7EG6aZYFVbvqSU18DXxVvmYxop8FwhZzRRUPHrvI+mLO8B7qnabybECvfNJ5pxd5
-	 wRiKHxwMuHNw9xxpI8cyrGWWgbM3Pe8UcAuxxh4IFv3/01HcR3Yikl3iEOKRU4q9sZ+C/
-	 qkim2AYaon2yIUZHL33If3M+XzpomueBn9T9sATftUg5eS739oVH2vqKatyHKWtRJ6A==
+	t=1797412650;
+	b=FvwObobw9BciSkHfkffGuz9Gj1/FxRiyJAd3BPKRMIf0Co+jzNoP/RcYLXN+gZJTdk7Y
+	 DmGGwRm6e8IwdzkCzHYRksafQXK5mqeovV/mdfSiv9Uks14QIHUuHPiMi+tErLgm/aVCU
+	 5o81Lyv5RnjmNISgfNga4YtdSbngL0iLxXyrcVrLhVtujYJdYRfmp+HksLhpVxC12dsTe
+	 cEQ3BxGd5au26LC5SDdGcsahpfU8QND0SLYboiG/zfm8d61eFALucnvgZ8i2nuy9Vz0oP
+	 HZtVgTkk9TM1L/+NVsVBFMpNyxSG0eGH4EgbIXJ3wiWoPwGIVMqkRxzqyATh+EWUbiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412513;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=9nF8FQUKaSJZEzIuSZZ5cNIfyNPhBKW8C+8z3P6kVG4=;
-	b=5qErrZC/CbaMZnUD06Qq/ZRraxz9/WuAm71KQmf28uVs4pPW3WINgitPXDhxVrB9Is/5
-	 FzROdhzwMJS644aAVPDS/nQHLpPqeZZcNAPmM2gI/V1MEI82uaTaiJ5MTzqX4m13avXZm
-	 ozw8fplnnIay5AmfBitV1y4o8KtMUDmILfaqq9liXBQLpQ+ArgJNbhDr649oWG3w5IB8X
-	 edon3h3raAPeJlAr5j+48tLfoZ/caHykKgNPYitrfh0HERmdg1YjO2BYPzwsv1xfijTok
-	 4E/JbGhx5QTVqlR3cj32qGvPJi0+Zy/qAeBM4kJGbRphphfCwd/+wkORxAConVbe34w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412650;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=Ee0VoMY3T3T+nryh0427Ngd8Yzon8mdgNCueDajBQ6s=;
+	b=SHGR0VpAvv2LwrYvsOVE3Y9ji8DLSvdehb0xKa1GTOpix4+8ANqi7SsvLyS4UY+Rjp+H
+	 G5RrtwPP26eZrSPy81suWYEaYZ+DtuIKeRaUp7gMY6lbb88CLfu113j6eGQUVTsVFotLq
+	 tXV1msumcy13j/37n2AzLiGY2WAdPF0/yVhltFfIvfiIADOo305zLYJ3pOEvLysSEStxV
+	 tbXvHbpN7ENpR0nFdZn+l5ky19VOLiTPuu2XGOOXJUNnsvXiCisCbQEbCOXs1YyQSjJAR
+	 Lt1FIRy/v5jgRWPLfZ2wFBHssLJKB6UmuQXbWnYjbFzhGq7XpnNC02NHOtkqYetuUoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGlrLGl4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jThKCuAs;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C199606A320
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 09:15:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15840606A31F
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 09:17:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15840606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGlrLGl4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 461AA1F01565;
-	Wed, 16 Dec 2026 09:15:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412513;
-	bh=9nF8FQUKaSJZEzIuSZZ5cNIfyNPhBKW8C+8z3P6kVG4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nGlrLGl4/b3h6uA0wg/mXtOPoafOjdzRQFwgKyDbncAexOXorPoWQT30fmIVN+IWg
-	 7+xgxhPgHJQOlF9ivXl0Wip8a7cQoCLrowYlmASYtavHVCbWQCeuzfy/EQA00DQyQ2
-	 adgZXiUx0aP2/s5pteiLYtj5x6jeXafaWEtlhzDUHVw0GGTdHMzFDU73kkQKKa7i+b
-	 bEywSFRtevXVQBtS06BVVdQS9K6d7zDLkVA8jyqprZiyhBYpGCIGJhJzH5SYDLphN9
-	 eBzKwVL+UilLi+jtLNEPG02W39j0C2Kkv/cbnfxnyTAAQ8wVoPVR7aNU02dUd5M8b9
-	 wun3czTXQgujQ==
-Date: Wed, 16 Dec 2026 09:15:08 +0000
-From: Lee Jones <lee@kernel.org>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: sashiko-bot@kernel.org, Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
-	Hui-Ping Chen <hpchen0nvt@gmail.com>, linux-mtd@lists.infradead.org,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v2 10/10] mtd: rawnand: nuvoton: Grow controller subpage
- buffer for larger chips
-Message-ID: <20261216091508.GK87716@kernel.org>
-References: <20261210120417.2190495-1-lee@kernel.org>
- <20261210120417.2190495-11-lee@kernel.org>
- <sashiko-outbox-261033@kernel.org>
- <87pkv2fqeg.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jThKCuAs
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 43A191A1AD3;
+	Wed, 16 Dec 2026 09:17:28 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1049860887;
+	Wed, 16 Dec 2026 09:17:28 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 457E0103C1ED1;
+	Wed, 16 Dec 2026 10:17:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797412647; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=Ee0VoMY3T3T+nryh0427Ngd8Yzon8mdgNCueDajBQ6s=;
+	b=jThKCuAsgK8L2T0LUeKcEjUs220QZdd+A9IZP5XhiJAvCyVy6/+J2XKrhkeezI7MrHFOrb
+	Mkw+b+zcY2uEoQX953cTtI4Ruo825MJ/8e3uY7l3fD0NoFqtjodYrQuURO6WcXyVBvxGrk
+	hPqIpDiRaBbq8kJhHhukG7lX49YDec3JrFB4JjA1KXuZGwZO6RQD1dG44ytFJbYBPz/nVU
+	L/4LtcaSEDFd17SD4VSr0i7+KlJiIZKcJkQloRX/iB3Jo72ndbqH9eOGeQLSyqu2NoMmXj
+	sPK52RpDiToNi+w4+HSSTDE7ewiItOivDwrPPg4NCI+cKdcjDwRIGOb1niy7qg==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: sashiko-bot@kernel.org
+Cc: "Richard Weinberger" <richard@nod.at>,  "Vignesh Raghavendra"
+ <vigneshr@ti.com>,  "Niravkumar L Rabara"
+ <niravkumarlaxmidas.rabara@altera.com>,  "Piotr Sroka"
+ <piotrs@cadence.com>,  sashiko-reviews@lists.linux.dev,  "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>,  linux-mtd@lists.infradead.org
+Subject: Re: [PATCH v4 3/4] mtd: rawnand: cadence: Size the bounce buffer
+ correctly
+In-Reply-To: <sashiko-outbox-260957@kernel.org> (sashiko-bot@kernel.org's
+	message of "Thu, 10 Dec 2026 11:55:45 +0000")
+References: <20261210-perso-upstreaming-rawnand-fixes-v4-0-242fb5974d29@bootlin.com>
+	<20261210-perso-upstreaming-rawnand-fixes-v4-3-242fb5974d29@bootlin.com>
+	<sashiko-outbox-260957@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 10:17:22 +0100
+Message-ID: <87ecbhfuu5.fsf@bootlin.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -65,98 +77,110 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <87pkv2fqeg.fsf@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, 15 Dec 2026, Miquel Raynal wrote:
+On 10/12/2026 at 11:55:45 GMT, sashiko-bot@kernel.org wrote:
 
-> On 10/12/2026 at 12:27:48 GMT, sashiko-bot@kernel.org wrote:
-> 
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Medium] mtd: rawnand: nuvoton: GFP_KERNEL under controller lock
-> >   inverts fs_reclaim
-> > --
-> >
-> > commit ffe48388e93b5a611502ca00e434741b73ba0e12
-> > Author: Lee Jones <lee@kernel.org>
-> >
-> > mtd: rawnand: nuvoton: Grow controller subpage buffer for larger chips
-> >
-> > This commit replaces the unconditional per-chip devm_kzalloc() of
-> > nand->buffer in ma35_nand_hwecc_init() with a size-tracked
-> > devm_krealloc() under nand->controller.lock so the shared buffer only
-> > grows when a larger-page chip is attached.
-> >
-> >> diff --git a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
-> >> index 1a36b227ddeb2..b11833638e9d1 100644
-> >> --- a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
-> >> +++ b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
-> >
-> > [ ... ]
-> >
-> >> @@ -238,9 +239,19 @@ static int ma35_nand_hwecc_init(struct nand_chip *chip, struct ma35_nand_info *n
-> >>  	struct device *dev = mtd->dev.parent;
-> >>  	u32 reg;
-> >>  
-> >> -	nand->buffer = devm_kzalloc(dev, mtd->writesize, GFP_KERNEL);
-> >> -	if (!nand->buffer)
-> >> -		return -ENOMEM;
-> >> +	mutex_lock(&nand->controller.lock);
-> >> +	if (mtd->writesize > nand->buffer_size) {
-> >> +		u8 *buf;
-> >> +
-> >> +		buf = devm_krealloc(dev, nand->buffer, mtd->writesize, GFP_KERNEL);
-> >> +		if (!buf) {
-> >> +			mutex_unlock(&nand->controller.lock);
-> >> +			return -ENOMEM;
-> >> +		}
-> >> +		nand->buffer = buf;
-> >> +		nand->buffer_size = mtd->writesize;
-> >> +	}
-> >> +	mutex_unlock(&nand->controller.lock);
-> >
-> > [Severity: Medium]
-> > Can calling devm_krealloc() with GFP_KERNEL while holding
-> > nand->controller.lock invert locking order with fs_reclaim?
-> >
-> > When swap is enabled on an mtdswap device backed by this controller,
-> > reclaim synchronously writes out pages through mtd_queue_rq(), which
-> > takes chip->controller->lock in nand_get_device():
-> >
-> > CPU0                                CPU1
-> > ----                                ----
-> > lock(&nand->controller.lock)
-> >                                     lock(fs_reclaim)
-> > lock(fs_reclaim)
-> >                                     lock(&nand->controller.lock)
-> >
-> >  *** DEADLOCK ***
-> >
-> > CPU0: ma35_nand_hwecc_init() -> devm_krealloc(..., GFP_KERNEL)
-> > CPU1: pageout() -> swap_writeout() -> ... -> mtd_queue_rq() ->
-> >       mtdswap_write_block() -> mtd_write() -> nand_get_device()
-> >
-> > This triggers a lockdep circular dependency warning, and can deadlock if
-> > reclaim writes to an already-registered sibling chip while another chip
-> > is being probed under memory pressure.
-> >
-> > Using GFP_NOIO for devm_krealloc() avoids entering reclaim I/O under
-> > nand->controller.lock.
-> 
-> This deadlock can only happen during probe, after first chip has
-> registered and before second chip is registered (tight window) in cases
-> where that second chip would be bigger, with an mtdswap configuration
-> already set in this short time frame, under heavy memory pressure.
-> 
-> Said otherwise: not practically reachable.
-> 
-> One may want to clear that lockdep warning though, but I'll take the
-> patch nevertheless.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mtd: cadence: unzeroed bounce buffer from kmalloc() and
+>   krealloc()
+> --
+>
+> commit 686f327e0aa0852d6da6601e7d733f0a012b4498
+> Author: Miquel Raynal <miquel.raynal@bootlin.com>
+>
+> mtd: rawnand: cadence: Size the bounce buffer correctly
+>
+> This commit reduces the initial bounce buffer allocation in
+> cadence_nand_init() from 16kiB to 2kiB + 64B and resizes it via krealloc()
+> in cadence_nand_attach_chip() before BBT scanning, removing the post-init
+> kzalloc() reallocation.
+>
+>> diff --git a/drivers/mtd/nand/raw/cadence-nand-controller.c b/drivers/mt=
+d/nand/raw/cadence-nand-controller.c
+>> index 346d4775f6ef5..49c500118819e 100644
+>> --- a/drivers/mtd/nand/raw/cadence-nand-controller.c
+>> +++ b/drivers/mtd/nand/raw/cadence-nand-controller.c
+>> @@ -2973,8 +2973,17 @@ static int cadence_nand_attach_chip(struct nand_c=
+hip *chip)
+>>  	chip->ecc.read_oob_raw =3D cadence_nand_read_oob_raw;
+>>  	chip->ecc.write_oob_raw =3D cadence_nand_write_oob_raw;
+>>=20=20
+>> -	if ((mtd->writesize + mtd->oobsize) > cdns_ctrl->buf_size)
+>> +	if ((mtd->writesize + mtd->oobsize) > cdns_ctrl->buf_size) {
+>> +		u8 *buf;
+>> +
+>> +		buf =3D krealloc(cdns_ctrl->buf, mtd->writesize + mtd->oobsize,
+>> +			       GFP_KERNEL);
+>> +		if (!buf)
+>> +			return -ENOMEM;
+>> +
+>> +		cdns_ctrl->buf =3D buf;
+>>  		cdns_ctrl->buf_size =3D mtd->writesize + mtd->oobsize;
+>> +	}
+>>=20=20
+>>  	/* Is 32-bit DMA supported? */
+>>  	ret =3D dma_set_mask(cdns_ctrl->dev, DMA_BIT_MASK(32));
+>> @@ -3139,7 +3148,12 @@ static int cadence_nand_init(struct cdns_nand_ctr=
+l *cdns_ctrl)
+>>  	if (!cdns_ctrl->cdma_desc)
+>>  		return -ENOMEM;
+>>=20=20
+>> -	cdns_ctrl->buf_size =3D SZ_16K;
+>> +	/*
+>> +	 * Allocate a scratch buffer for the identification phase which already
+>> +	 * covers the typical case of a 2kiB pages chip. This buffer can (only)
+>> +	 * grow when chips with a bigger geometry are attached.
+>> +	 */
+>> +	cdns_ctrl->buf_size =3D SZ_2K + SZ_64;
+>>  	cdns_ctrl->buf =3D kmalloc(cdns_ctrl->buf_size, GFP_KERNEL);
+>>  	if (!cdns_ctrl->buf) {
+>>  		ret =3D -ENOMEM;
+>> @@ -3197,13 +3211,6 @@ static int cadence_nand_init(struct cdns_nand_ctr=
+l *cdns_ctrl)
+>>  		goto unmap_dma_resource;
+>>  	}
+>>=20=20
+>> -	kfree(cdns_ctrl->buf);
+>> -	cdns_ctrl->buf =3D kzalloc(cdns_ctrl->buf_size, GFP_KERNEL);
+>> -	if (!cdns_ctrl->buf) {
+>> -		ret =3D -ENOMEM;
+>> -		goto unmap_dma_resource;
+>> -	}
+>
+> [Severity: Medium]
+> Does removing this kzalloc() leave uninitialized kernel memory in
+> cdns_ctrl->buf?
+>
+> With cadence_nand_init() using kmalloc() and cadence_nand_attach_chip()
+> growing the buffer with krealloc(..., GFP_KERNEL), bytes that are never
+> overwritten remain uninitialized.
+>
+> On a raw page+OOB write in cadence_nand_write_page_raw(), memset() is
+> skipped when both buf and oob_required are set.  Since trailing OOB bytes
+> past writesize + ecc_size + avail_oob_size + bbm_len are never populated,
+> cadence_nand_cdma_transfer() DMAs uninitialized slab bytes to NAND flash.
+>
+> Switching the initial allocation to kzalloc() and passing
+> GFP_KERNEL | __GFP_ZERO to krealloc() would preserve zero-initialization.
 
-Thank you Miquèl.
+This is hallucinated.
 
--- 
-Lee Jones
+First of all, if there was a problem with uninitialized bytes, we would
+face it at runtime every now and then, zeroing at probe time would only
+cover a single case.
+
+But more importantly, the bytes that are not covered are not covered
+because they are ECC bytes, and those are written by the ECC engine and
+not by the NAND controller. Bytes beyond the writesize+oobsize boundary
+do not matter anyway since the callbacks are page oriented.
+
+This analysis is therefore incorrect and I will ignore it. There may be
+issues in the callbacks, but if there are, they are completely
+orthogonal to those fixes and are not even uncovered by these fixes.
+
+Thanks,
+Miqu=C3=A8l
