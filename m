@@ -1,159 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.39
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797385195;
-	b=qUai1EFizVVd1maW3DZno7v+KZ8CcoucuXjGgO5n5Kp/fKsYTFG0BiK6r9p/V2deioTy
-	 8VwSVdgGibuw0uVJf1uJgD17yYhjMzekuav4wlGwYn3GR52f27y9FHcdq65U+aUcFo4x2
-	 ct8qLzHRnSbQExnd90SNMNcZtu9umv5ZrnH8skDZf584zYeTDhcsvsF2rwlLTdZvYCwmT
-	 CMF8l0G06QJkXFxaBx+qf/PfPMxWZRiWEhAY6cZ+tvUi+Ys31E0qenn3tMUIWhfsJwvoP
-	 lchAurukZ4+z+x9w0ETV5+1/Oo6oDQlUXFn4QpvnVJfqRu7nMCQbSZdW9EsVxi8mxuA==
+	t=1797387308;
+	b=O76vO/pEzJCtdLK+2E/PrFtqrCsP9SuAI24y67uIjrqu+VG5YgJ/it2+7OvWctsYUaeJ
+	 D9MywbGUn1hgX5KETB4tV647S1eh6/mYGlvbT/yGZmUedJ4UZSI9nAxZrPAITztw9j1B/
+	 PI08+GRqlLHzEy7O6/5Uc30e4o0GT7JlrmSutgvGnXirNGk+kI62LytVO7A8HaX6pQhF4
+	 FwduGI+UTAh3ve3uto2FCb2isQgulJV1Kuv2mY5IW7kg6BV+LPGmY7hsPjzyuuV7fjmzN
+	 x8Vqv0QSArJXSa7LEg24VPbGaqVI4nTCnhmLm7jxntCJb6AT5ypIF7nFSyE0uqCFv1Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385195;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=xR100SKIaBwrd2a2ise9cHDT5LJSPKTXpG7dQJ1GNPs=;
-	b=J8YTE2wlDPlUl4hCw11KnDQsv0sylhK51KhHppLIYsqKn1pCzrUXnetsAG8XJg2gqkXC
-	 dNVL2qCOw96SlDtnnENS42T7/s0dOP0ShN9gWJVnN64IIGHd7S+ylKQMPBXAWp12qUwgk
-	 Z41KonWBnW2UBrMc043dIMoHscJYlPWOMZhdxEHdvjsm8eL/KMbxoeRrK6ZmiXPBXG8Hf
-	 ChsdlF3jVlggYH0LuC2LzM5BM4bknB9+XLF6eU4d52cR3a7GaWGFWna9BJxemouLYkBtn
-	 fx1JY2y+Tf94ERVRyhSviQcKfVhDdvRt1Q/FizySNt5MD13P4BQRC95iv0ArokUh4kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797387308;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Q6MTHSKBok/bmiFfiuGsJglKSLHo952rPVrtAjI3IjE=;
+	b=QcKzm7FA94SBYbOM50dco3N0hhmF3cqSUE+OCpUNoF/e1OKDYsfz8Qg+6pLH3B5wyxhJ
+	 WbQu40yzbCXkrn4E19nPROq6y312ADIT3T/mNNj6IgK42vTeIQnUUBhfQSS6nBV+VEvNq
+	 gIiK7ms39orzOUuuywDRoS6CI79Ik/azbt/8Lg8rky1yEZjyZT0jH3xJZ6usVtFlRLCJ7
+	 kOY2K+3n2eSgJvF+SKR3juKWTc5QYZ3ZxN6VDoy+MxOz9QyoIntMlqbHc1emEPa6TI4Sz
+	 gPks8djep/XTsoWzZa/iz4/50Wa2tjRtgg4Qbt15oJuh5Ir0IVuYlS4SzikLUn9GAjg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xlrjAJ35;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.39
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010039.outbound.protection.outlook.com [52.101.56.39])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jPpGAZOY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2BED606A31F
-	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 01:39:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2BED606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBAF9606A693
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 02:15:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBAF9606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xlrjAJ35
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZympHhpUiScVpYlzvt67c6/J5EQwNAyKk3KWDIndT9KVlQy4Iy5DH///uxKDMEEX4tHTxS9faEGXVYZU/3pIhJsqXo48odQuzKDW0OYQ29q8wuafp4DOvdfOaoBYDjjls0eG5StD7DbYK/j4b65rhxJF1qg/5rNWIwOryNTBv3RvkcFGh9NNcP0yV9Rc98NhpdFRu8kR6ijr1ivJIAxPhhPt0nSsXGonkcD2IwyN47xHpO8MHZkH8/4sjtad14kil8NtGzTF9CvCxS6TgnlS+wnCbCpsW6VKq8hCErpP6Ap/nTZXXB2wuD6BC9NGJoPA0RNmJJdTx5O+Z+JykgSO3w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xR100SKIaBwrd2a2ise9cHDT5LJSPKTXpG7dQJ1GNPs=;
- b=jgljrlyVnShqt+m6Ldt2N1xEEcvaeqTZpjr6xXnRRi96MGhkpeiUxgmVtiCrjIrSBUU+btRn3KSNVP+hSvNWO9T+3j2MxukkMZvBvxLq+PWaYUpeN1obpp/9MIjV16oVkoqnbYZQ6rOfqfEf7xLZu5wCC9VzIW4OV8oP0uSEsKc2AZ4MBqWj/12uMta2qkYzaB0RIBhl74IKB9Mfjsb/RlxuFk94O6jOVR0ebxVQiLnKbG0Vx9dYICLeuSMtJKhRRadwfiGsEHi8C0x0NMrDvpDBqJCujoTnC3jYM9EzwM/Ax9dX/BbxIax8zY78aMGhlgf1dlRf61ujbFdTrbpC0A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=xR100SKIaBwrd2a2ise9cHDT5LJSPKTXpG7dQJ1GNPs=;
- b=xlrjAJ35wTHVXWCBAU7/+ez8y8RAR9kY+TuIeqiovh3yzUs6/b3FowlSb9dowSIxUVOGFd23Fwh+oxNr2vMI+NPSDAU3/VZlFtci9UlGAzI6Da+p2NYrcirJsgkpf/p3PPt/A+hruZw1F4xzaqporUQsi2h4aeJt1H6ECA0DBxI=
-Received: from DM4PR12MB5152.namprd12.prod.outlook.com (2603:10b6:5:393::16)
- by SN7PR12MB6741.namprd12.prod.outlook.com (2603:10b6:806:26f::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Wed, 16 Dec
- 2026 01:39:50 +0000
-Received: from DM4PR12MB5152.namprd12.prod.outlook.com
- ([fe80::8874:ea43:ba4a:e73d]) by DM4PR12MB5152.namprd12.prod.outlook.com
- ([fe80::8874:ea43:ba4a:e73d%3]) with mapi id 15.21.0688.018; Wed, 16 Dec 2026
- 01:39:50 +0000
-From: "Zhang, Jesse(Jie)" <Jesse.Zhang@amd.com>
-To: Alex Deucher <alexdeucher@gmail.com>, "sashiko-reviews@lists.linux.dev"
-	<sashiko-reviews@lists.linux.dev>, =?utf-8?B?VGltdXIgS3Jpc3TDs2Y=?=
-	<timur.kristof@gmail.com>
-CC: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>
-Subject: RE: [PATCH v5 02/15] drm/amdgpu/ring: During multi-queue reset, only
- call begin helper if needed
-Thread-Topic: [PATCH v5 02/15] drm/amdgpu/ring: During multi-queue reset, only
- call begin helper if needed
-Thread-Index: AQHdfYlZPnI36lDwMEqkELNaUjFrqLdAHJuAgB4urwCAAABmAIAAtY4w
-Date: Wed, 16 Dec 2026 01:39:50 +0000
-Message-ID:
- <DM4PR12MB51526CE31406A86F64E007E5E35E2@DM4PR12MB5152.namprd12.prod.outlook.com>
-References: <20261126093417.192538-1-Jesse.Zhang@amd.com>
- <20261126093417.192538-2-Jesse.Zhang@amd.com>
- <sashiko-outbox-235187@kernel.org>
- <CADnq5_PLjisR_34szOrmeg3fCQb-AZMwfLD0z0XaLZQrgUQw4w@mail.gmail.com>
- <CADnq5_Nc5vyP4vaoyyGTdG8wBmjN07FOzTmJL=qMg80OFygiSg@mail.gmail.com>
-In-Reply-To:
- <CADnq5_Nc5vyP4vaoyyGTdG8wBmjN07FOzTmJL=qMg80OFygiSg@mail.gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-12-16T01:38:32.0000000Z;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD
- General
- v26;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DM4PR12MB5152:EE_|SN7PR12MB6741:EE_
-x-ms-office365-filtering-correlation-id: 8787a0a1-de42-47f6-f5b4-08df5b1579c3
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|56012099006|4143699003|11063799006|6133799003|3023799007|38070700021|18002099003|22082099003|261022075727099003|261026121527099003|261021121427099003|261028144727099003|261026140227099003|261022105027099003|261009221727099003|261009223027099003|261009223327099003|261102123227099003|261009220027099003|261009221227099003|10067099003;
-x-microsoft-antispam-message-info:
- MGtB50b86B5vDBjaBSEBLAo2NPGIKp4ftpCqgOB19lFMB4ipLQYdQvgJ8r0WtEko4Ok9mFUntyL1vpnvnk0G9ZANv2CivFIDQ76WsjfhWbxp4Sk0FNRxMsVyYnzN0axqViIYIJ7WvXbyvOhiCtp8kNgYI89u6TgBem5LIFi8q09hSqPAM6fZqUhciKhRxyNCFQsgApn3LGKSwZbu1/1DyVteoUSoH43nauIFlKDpzksLoUuZ2Oj31P9vQcV34sXeYX/LV0ZgrSLGdalatOULjUj2NxJCvlExJLXn+5imlFCuPen626/EnSqabl/4yqiLbQ2IAXt+FvzOmyIJVy8OuNP29aWmC9je4dGQKoWJrLHVguy0iTYxNMdJ0x8qBvcqNFnT22AM97MZ+MAQ4LfoGHHuCDIVLPamEAZYu0SmLb5Di+oYZ9R5/cnL9dszkV9ngk3yEJwcckSdffefO2WmilSRYkRZVlTasI7by90rT2iaSIn81RcWeaB3ZqoMbHbfxenZHF0pH9OFohvTygslAwk2IC0XbIGad/0s0DPlHbg1X3QyYuJCxtdl+0Ig03balrm18vel/Yvp9p7vKTYz6+OCIk46mAVs+iHhCpBsHmkikuouYEXuM5O5ScrkIQrQ+lA2DmIsL4x0q0ecQMtAwJZ0RZivHYOeSF0BBAlAXQ8=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5152.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(56012099006)(4143699003)(11063799006)(6133799003)(3023799007)(38070700021)(18002099003)(22082099003)(261022075727099003)(261026121527099003)(261021121427099003)(261028144727099003)(261026140227099003)(261022105027099003)(261009221727099003)(261009223027099003)(261009223327099003)(261102123227099003)(261009220027099003)(261009221227099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?TFhnQXNGcDQ3YzNLQmxSYlRVR1NibVJvUWNrS0J4bVpVSUdPUGxSU1lEcnJJ?=
- =?utf-8?B?cStDc003dEdMZ29GUnBrQTZmQ05lY3dqMnl1ZGpyS0RoUjBEVkJlSExTaVJI?=
- =?utf-8?B?TGQ3aGxYQ3YydzhzMC95OEUxMHdpRFFVUnNyVFBxUDVKUnBLM3Z5c3ZUZGZY?=
- =?utf-8?B?TW1ONHVwY2VVa1lqalhNS0dhc2ZoM1ZWMTM3ZjRCOGdyZWxDZTZIamZHYy83?=
- =?utf-8?B?WHlQK25WdlJQeXAyRUpsVXZVY3h5UkovRmhMdjQ5c1A2cjdEbUk2S1ZtTnNM?=
- =?utf-8?B?SXhKSVFEUy9aSmVkZTA3L04wMVRqUUM0eEt3QWo1eU5nRS9NZmppRDZiR1Qv?=
- =?utf-8?B?a2RZSWRvVHA3QXFNM011Mll1dnd4eHAvMUlZaDMwQ3FlaDQwaHNad3M3YVNQ?=
- =?utf-8?B?dmJTMFh5MWpUZjdJNzEwREhoN3RWUEdQSDcyV2Vaci9Yc1JtV1RBTWhhajVK?=
- =?utf-8?B?dW5HL1ZReFBLNVA3d3ZGZmZNV1QrMThZN3BsRmdSSE1xTlhiUU9hZG9Qc05t?=
- =?utf-8?B?UVRUZS9ROGRTS1ZwNU81elZNRU5QTysvbDd4d3ZFaUY4Vy9DV1M4Tm5mR0NS?=
- =?utf-8?B?SHpWaDh6R1lXVG83S1dvSWpTaXBQQWlJYVFtYWdQN2FIZFMvYW5YdTZONnVk?=
- =?utf-8?B?dFJsdWU3QytjalJXQW1WVmxtdll5WUdmOHNBVzZSL0FkTENrWTd2azQwUzIy?=
- =?utf-8?B?dnJieWFFbm5jK3dINndzQVNkTHFkREM4bmM0NU1zZjYzeHUzMk1WQmVJUDFB?=
- =?utf-8?B?VWk3STU5bkU4NzVFWElmVnphM0NTNUNuOVJ0U0VyVnZoQ2VWYk1STzZER3Nq?=
- =?utf-8?B?U2pJNnNkY0M4SXVhSWhkc1h6c1l4SDNXa3pvbEU0a2JSZFM5NzFEbE5uSG1U?=
- =?utf-8?B?bTgzVCtqWSs4aGZpR0U5c2YyZmhqN3BIenEyZkNkSUVSU2h2WHlvS2FreVdB?=
- =?utf-8?B?bE1PeU5RKzR0V1RINVQyOVVuMWloaVZKeTRNUk1pa1ZaSkN6S1l6YjQzOGUw?=
- =?utf-8?B?MHhRSlloUzFacklqclNQMmFmN01HOThiNlp3S0dFTjRrR1JYTFNKRTM5MzNi?=
- =?utf-8?B?RmZZUno0d1JyR0pRanNYYjdUT0s1N0poS29JbU4wak9BUjNESHVMWVlhS2FC?=
- =?utf-8?B?UnliNEdjZzl3d2ZsYXdtVzRPbE5lcTB6aUV2SXpDTG5BalFNYmNyMlFsSXBy?=
- =?utf-8?B?a0U1eWxqS3d4cGRFeTFiWldIdEdrWEZLTDR1L3F5YklSNGRnemlSZ25VVFBu?=
- =?utf-8?B?dUlpRkNvaURVZ09hbXB4aXpvN2tCSlZtNndUTGFFSlVLREtUUkhORXFqeGp4?=
- =?utf-8?B?YnVIc1QvSkp3U3Zid05UVFRCS0g0UTJPcWpyZjV6S2ZKRkphdFgrbTRuUDly?=
- =?utf-8?B?d0dMNklQaU1YSzZla0FkN1MyT01qUGdhNFlzQXBlWFNxc3ZaMllpL04wOXgw?=
- =?utf-8?B?TzZnZVd4Y1RBcUE4YXg3SE4vN2dWbjVyQ09uVzdxK2N6Q0I3RGx5OUtlUVRM?=
- =?utf-8?B?aGNaUHhwOTl0YnI3SDhoWDhoNG4zQ1J1TGw4Vk15aG5XcDdkRHlNcHdlWDd6?=
- =?utf-8?B?QXlGbDBhMU9CZ2Nib09kZWdKVjQ5YzhMa0QvNkRmdThKbDFXSVZOUkxCM3pl?=
- =?utf-8?B?aWdSd1VWVERLdHNIRDJsR2UwYUFRTkVpOEVCU0RlblV0Zkl4aEN5UlRLdjF5?=
- =?utf-8?B?UWZNdWYxYzE5bFU0QUR3THdMbmVDWGVEUGYxZmRwVWNvbU5uQ2NkNGlMWWU3?=
- =?utf-8?B?WXUyZmc0VEFyZVF2aEx2N1lIdUJTSXJQUElWSFdZMFlEZHl2MHpXM0p3V2xR?=
- =?utf-8?B?L3ZWOFVadFBMRGhvZkNpM0o1dUFWeFQyWXdWL0Jycm5EbUpPK0oyK3NiQWNm?=
- =?utf-8?B?c2pGeFc3WkdPTXYzdCszelBMV2I0cVMybGpmQVBuUTkzOVZlb09EQmhadHdz?=
- =?utf-8?B?cDJIN25XbEtyOW4ybHQ0WjdGcFc4dkYvYnlhTnpiQThpK1ZhZ2poSVV6bmNp?=
- =?utf-8?B?eTIydEJqS0xobnRoMHFaUm5UaS9VZnpzNHo3eWxzSGZLWWNYUmNWRktiNzJk?=
- =?utf-8?B?TW05UlZPMFZ0ak5jSTRnTDkveGM3SzZpNFlVd3F5VDZEQWs3THJZQVJPMDcx?=
- =?utf-8?B?WFJmQ0ZyMldtZ0d0TDhWcFB5TDNkR2ZlL25LNDFlLytOZ2wyLzJ5Rjl5Y2hD?=
- =?utf-8?B?dVd6ZmdHRjFCek1zL25QbDkrOWt4ajNCSWZUUlRWYVJrOW1IcVJKZFF0QVJY?=
- =?utf-8?B?YmRIUkxXK3FsWkgvZ1M4eGs5WXVWZWJKd2NqYWlkb3pSNkhVL1dscUs4cUti?=
- =?utf-8?Q?FNWddL3BNtfWBM67AQ?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jPpGAZOY
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso10083965ad.0
+        for <sashiko-reviews@lists.linux.dev>; Tue, 15 Dec 2026 18:15:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797387305; cv=none;
+        d=google.com; s=arc-20260327;
+        b=L8qHvfiLFM85aE4Yym31ON1WDNLj3NsAcl8huiVAX4/eKLIkLpZJK7GlJY1Zfp4pRW
+         l549XrROn8vKM6xEDZ28SjtKR+YTuGXl8Fs2VhUtRcPFf5hrA1XemW8RlYQ37hbW5B85
+         39IzMVHrU2OeO4imtby97X5ZWa+TlSbfJiJlP4Xu4ZIGLr/8SGyfwmrBZDWhb07BK4ON
+         eB9PTUSaPEqXWJF8INFqEmfpcZ3tXrNDDkvRm3GKfQyqCss+LW/RAGFnHJiImQr187sD
+         YjMMxrHCzUEMGlXXuQEZLuVoCIJFgCdtjlh8eKmOtDHQnVLNlEFVcMapaG8Q5C743NCu
+         BzRQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Q6MTHSKBok/bmiFfiuGsJglKSLHo952rPVrtAjI3IjE=;
+        fh=uDB+HVCHfO53kiNhpOqSNBAfKoe1bUPeVuC0R8uUW38=;
+        b=jJ1WkJQoM7a+IXi8M5LcIYTHN63w9kv3oG23G6plL3uCMoSiqf+9Z71FDU3NtQzOjL
+         GxeMJOtkwZabkD4/JIw5XfUaifE9UsfeYGUHt7Q+kpIvOVXig8ncmV749/1q11rVYuXS
+         hne5MiKIrrH8XFi16A3YiA8X/hbuHuoFOeVVZUFJ3gku2tcxy0uxdfCbTjbcvlEBmB9N
+         U9PCETNq70boNPyapALjTYOPEb4oAgj3zfHu1pB3LM6hJmHnUmv2mMVZU/qtNrZJFkf/
+         ro4SXY5VRkhur/14jHy5aHVBir3OY0c/b3n9dIikePf3+2HoBvHeOk+aqoO3eVPWj+iy
+         3JWQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797387305; x=1797992105; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Q6MTHSKBok/bmiFfiuGsJglKSLHo952rPVrtAjI3IjE=;
+        b=jPpGAZOYNHD8+/yEX2Pd6E+lmfEid/S6KfQr94UIlQL1fnGt4YYOMFhgcBvAEBPNgw
+         r38dWMu36NzzgRGKMp4nO38YYJP9DMjt05FpWXDyElUQytoxTixFiIwyP/gkmNAoZeR5
+         ofxjwQsgrHZ2NlzX/YRqew8lK+pdPJL3dSYdDKkWteYuiClrq3DeWzUr1q+OFHDijmFa
+         mMAZck0qZPdv8sNtFD4806I6nTSHKi1jiF7w/ZtdUjD7+pD5Ol6fkycdrJvP1KQFDlvy
+         LIvU7ROGB6/gdijj7J0e/2NcnFYLx0Zj0oCz242o14QiOokbziyyXs+6C1uUxLTOFSu9
+         /9bQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797387305; x=1797992105;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Q6MTHSKBok/bmiFfiuGsJglKSLHo952rPVrtAjI3IjE=;
+        b=UdFW5qwqVKD5hyUpb9v0Iee2AzxyhGsq1ScGP+gOWO8tKOlUS0CGdwa99J/goBQF8k
+         hlyTSwkhnb5Y00gDHmKUxvrQGdaoaMWE12ZzalDZM4na79pz7Nl/VDE+6/zppBPMsB0I
+         SvqOfjy6GgIGiHCEuRHlu9S+7w7QKhESmiNUQiQrlhTpOvNobaXVrbMXIfLKMxSG5MC6
+         9qgIWkE881R+v5XrR9U6B8cKqo9bEbl9ydcchjcI59wH6+4akNJxxyNh+fD6IsNOiPgi
+         1NNVKyhqBNYXXXZRwRc2iX31Mg4Mor9TgOMSC5gev8J/Rdlhdki80hqEcegeAMlnwM30
+         0VQA==
+X-Gm-Message-State: AB4q+uE67rEiN137M3ClxKsKFHi4sewVS9q9vFfmgEMzXG8lvo5QAX3K
+	oFtFV+aJb3shRdXMPJE2mZVUrz1vo/UKCzZGBYb3dcoHa+UaE8/uqznnV6t/Pc4dDzEtDAOWrt1
+	uMDKqoVWlM75h0kFYf5LF+2AU0FG3i7dybMC5
+X-Gm-Gg: AZFdTZdhVXVh/SDSafF0u5T7IV1DVFmqlnzbh3rtqNxZFvHQafK24qenWW3T9CU5GLe
+	5uQeTSTuxWcr9xVD/5kFjgcTbR/zCcqGjm7m77UWp4aPLkghMbhj3RtCO4vDRoG7w+IhDhuQOfu
+	eyNrnHRNAvAAbI0FhdELD/JeGERbvXDAWY7Ju2KWNjq6L/26r7YmsMTdarKtyUjZ0lfRWpObWbQ
+	Li9rIst9rtszV1aCqRU+Hk0OKoBjYKUWaTSF0PCvZGlGMCPEHrBBajIgrPvAkuD0Hrjs5sImGC5
+	x5k6FQ4mfBEv1EWxyKfTrL1IfAAfWsRk0NRChan9k/wpRBb8yXTWszYqZ0J3RNYkdmCvQiW+CuD
+	eRjm//BKR6rlbBHEwOyY+F44q3tTXBrtTPa64NutvdwZzDs7S3I8O+/MMXlc=
+X-Received: by 2002:a17:903:110c:b0:2ef:db5d:59a6 with SMTP id
+ d9443c01a7336-2f5213a9928mr5772815ad.23.1797387305188; Tue, 15 Dec 2026
+ 18:15:05 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -163,115 +103,336 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5152.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8787a0a1-de42-47f6-f5b4-08df5b1579c3
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 01:39:50.5031
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: seQXyEC+s5bU7Chivy2QWFw6YVtDkMOczYMF8DzAfGylBT1bMK1tDGxkMHVd1Z9TxQeh0+kzoun5Pexb7lDCkQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6741
+References: <20261215233634.1433248-1-derekjohn.clark@gmail.com>
+ <20261215233634.1433248-6-derekjohn.clark@gmail.com> <sashiko-outbox-271638@kernel.org>
+In-Reply-To: <sashiko-outbox-271638@kernel.org>
+From: Derek John Clark <derekjohn.clark@gmail.com>
+Date: Tue, 15 Dec 2026 18:14:53 -0800
+X-Gm-Features: Aa3M54pTnVw6czkNd1m_-hXh1a20wSYcWRN5R1s4SOKsZfdgi4mZaXs-UOdLZkI
+Message-ID: <CAFqHKTkLRp3ebacho_xorXKt6kgGVYG_+-L9-9YS+VvY8G=-mA@mail.gmail.com>
+Subject: Re: [PATCH v2 5/6] HID: hid-lenovo-go-s: Use brightness_set_blocking
+ for the RGB LED
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-input@vger.kernel.org, linux-usb@vger.kernel.org, 
+	dmitry.torokhov@gmail.com, Jiri Kosina <jikos@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-QU1EIEdlbmVyYWwNCg0KPiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBBbGV4
-IERldWNoZXIgPGFsZXhkZXVjaGVyQGdtYWlsLmNvbT4NCj4gU2VudDogVHVlc2RheSwgRGVjZW1i
-ZXIgMTUsIDIwMjYgMTA6NDkgUE0NCj4gVG86IHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5k
-ZXY7IFRpbXVyIEtyaXN0w7NmIDx0aW11ci5rcmlzdG9mQGdtYWlsLmNvbT4NCj4gQ2M6IFpoYW5n
-LCBKZXNzZShKaWUpIDxKZXNzZS5aaGFuZ0BhbWQuY29tPjsgYW1kLQ0KPiBnZnhAbGlzdHMuZnJl
-ZWRlc2t0b3Aub3JnDQo+IFN1YmplY3Q6IFJlOiBbUEFUQ0ggdjUgMDIvMTVdIGRybS9hbWRncHUv
-cmluZzogRHVyaW5nIG11bHRpLXF1ZXVlIHJlc2V0LA0KPiBvbmx5IGNhbGwgYmVnaW4gaGVscGVy
-IGlmIG5lZWRlZA0KPg0KPiArIFRpbXVyDQo+DQo+IE9uIFR1ZSwgRGVjIDE1LCAyMDI2IGF0IDk6
-NDfigK9BTSBBbGV4IERldWNoZXIgPGFsZXhkZXVjaGVyQGdtYWlsLmNvbT4NCj4gd3JvdGU6DQo+
-ID4NCj4gPiBPbiBUaHUsIE5vdiAyNiwgMjAyNiBhdCA1OjE24oCvQU0gPHNhc2hpa28tYm90QGtl
-cm5lbC5vcmc+IHdyb3RlOg0KPiA+ID4NCj4gPiA+IFRoYW5rIHlvdSBmb3IgeW91ciBjb250cmli
-dXRpb24hIFNhc2hpa28gQUkgcmV2aWV3IGZvdW5kIDEgcG90ZW50aWFsDQo+ID4gPiBpc3N1ZSB0
-byBjb25zaWRlcjoNCj4gPiA+IC0gW0hpZ2hdIGRybS9hbWRncHU6IHJpbmctPmd1aWx0eV9mZW5j
-ZSBjaGVjayBpbg0KPiA+ID4gICBhbWRncHVfbXVsdGlfcmluZ19yZXNldF9oZWxwZXJfYmVnaW4o
-KQ0KPiA+ID4gLS0NCj4gPiA+DQo+ID4gPiBjb21taXQgMTQyNzI5ZWZhMmU2ZGIwOWVhNDVlMTAx
-NDdlZTA3ZjJlZTEzMWM4OA0KPiA+ID4gQXV0aG9yOiBUaW11ciBLcmlzdMOzZiA8dGltdXIua3Jp
-c3RvZkBnbWFpbC5jb20+DQo+ID4gPg0KPiA+ID4gZHJtL2FtZGdwdS9yaW5nOiBEdXJpbmcgbXVs
-dGktcXVldWUgcmVzZXQsIG9ubHkgY2FsbCBiZWdpbiBoZWxwZXIgaWYNCj4gPiA+IG5lZWRlZA0K
-PiA+ID4NCj4gPiA+IFRoaXMgY29tbWl0IHNraXBzIGNhbGxpbmcgYW1kZ3B1X3JpbmdfcmVzZXRf
-aGVscGVyX2JlZ2luKCkgaW4NCj4gPiA+IGFtZGdwdV9tdWx0aV9yaW5nX3Jlc2V0X2hlbHBlcl9i
-ZWdpbigpIHdoZW4gcmluZyA9PSBndWlsdHlfcmluZyBhbmQNCj4gPiA+IHJpbmctPmd1aWx0eV9m
-ZW5jZSA9PSBndWlsdHlfZmVuY2UsIHRvIHByZXNlcnZlIHRoZSByaW5nIGJhY2t1cCBmcm9tDQo+
-ID4gPiByaW5nLT5hDQo+ID4gPiBwcmlvciBmYWlsZWQgcGVyLXF1ZXVlIHJlc2V0Lg0KPiA+ID4N
-Cj4gPiA+ID4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvZ3B1L2RybS9hbWQvYW1kZ3B1L2FtZGdwdV9y
-aW5nLmMNCj4gPiA+ID4gYi9kcml2ZXJzL2dwdS9kcm0vYW1kL2FtZGdwdS9hbWRncHVfcmluZy5j
-DQo+ID4gPiA+IGluZGV4IGVkYWU3NjRlYjBjNDIuLmM3MWUxYzNiNmQ3YmIgMTAwNjQ0DQo+ID4g
-PiA+IC0tLSBhL2RyaXZlcnMvZ3B1L2RybS9hbWQvYW1kZ3B1L2FtZGdwdV9yaW5nLmMNCj4gPiA+
-ID4gKysrIGIvZHJpdmVycy9ncHUvZHJtL2FtZC9hbWRncHUvYW1kZ3B1X3JpbmcuYw0KPiA+ID4g
-PiBAQCAtMTAyNyw4ICsxMDI3LDEwIEBAIHZvaWQNCj4gYW1kZ3B1X211bHRpX3JpbmdfcmVzZXRf
-aGVscGVyX2JlZ2luKHN0cnVjdCBhbWRncHVfZGV2aWNlICphZGV2LA0KPiA+ID4gPiAgICAgICAg
-ICAgICAgICAqIEJhY2t1cCBjdXJyZW50IGNvbnRlbnRzIG9mIHRoZSByaW5nLg0KPiA+ID4gPiAg
-ICAgICAgICAgICAgICAqIFRoZSBoZWxwZXIgdGFrZXMgY2FyZSB0byBvbmx5IHJlZW1pdCB1bnNp
-Z25hbGxlZCBmZW5jZXMNCj4gPiA+ID4gICAgICAgICAgICAgICAgKiBzbyB3ZSBkb24ndCBoYXZl
-IHRvIHdvcnJ5IGFib3V0IHRoYXQgaGVyZS4NCj4gPiA+ID4gKyAgICAgICAgICAgICAgKiBBIGZh
-aWxlZCByaW5nIHJlc2V0IG9mIHRoZSBzYW1lIGpvYiBhbHJlYWR5IGJhY2tlZCBpdCB1cC4NCj4g
-PiA+ID4gICAgICAgICAgICAgICAgKi8NCj4gPiA+ID4gLSAgICAgICAgICAgICBhbWRncHVfcmlu
-Z19yZXNldF9oZWxwZXJfYmVnaW4ocmluZywgcmluZ19ndWlsdHlfZmVuY2UpOw0KPiA+ID4gPiAr
-ICAgICAgICAgICAgIGlmIChyaW5nICE9IGd1aWx0eV9yaW5nIHx8IHJpbmctPmd1aWx0eV9mZW5j
-ZSAhPSBndWlsdHlfZmVuY2UpDQo+ID4gPiA+ICsgICAgICAgICAgICAgICAgICAgICBhbWRncHVf
-cmluZ19yZXNldF9oZWxwZXJfYmVnaW4ocmluZywNCj4gPiA+ID4gKyByaW5nX2d1aWx0eV9mZW5j
-ZSk7DQo+ID4gPiA+ICAgICAgIH0NCj4gPiA+ID4gIH0NCj4gPiA+DQo+ID4gPiBbU2V2ZXJpdHk6
-IEhpZ2hdDQo+ID4gPiBDYW4gY2hlY2tpbmcgcmluZy0+Z3VpbHR5X2ZlbmNlID09IGd1aWx0eV9m
-ZW5jZSBkaXN0aW5ndWlzaCBhbg0KPiA+ID4gdW5jb25zdW1lZCBiYWNrdXAgZnJvbSBhIGZhaWxl
-ZCBxdWV1ZSByZXNldCBpbiB0aGUgY3VycmVudCB0aW1lb3V0DQo+ID4gPiBmcm9tIGEgcHJpb3Ig
-cmVzZXQgb2YgdGhlIHNhbWUgZmVuY2UgdGhhdCBhbHJlYWR5IGNvbXBsZXRlZD8NCj4gPg0KPiA+
-IEBaaGFuZywgSmVzc2UoSmllKSBDYW4geW91IGRvdWJsZSBjaGVjayB0aGlzPyAgSXQgbG9va3Mg
-bGlrZSBpdCBjb3VsZCBoYXBwZW4uDQpZZXMsIHRoaXMgaXMgYSB2YWxpZCBpc3N1ZS4gcmluZy0+
-Z3VpbHR5X2ZlbmNlIHRyYWNrcyByZXBsYXkgaGlzdG9yeSwgc28gaXQgY2Fubm90IHJlbGlhYmx5
-IGlkZW50aWZ5IGEgcGVuZGluZyBiYWNrdXAgZnJvbSB0aGUgY3VycmVudCBmYWlsZWQgcXVldWUg
-cmVzZXQuDQpJ4oCZbGwgdXBkYXRlIHRoZSBwYXRjaCB0byB0cmFjayBiYWNrdXAgcHJlcGFyYXRp
-b24gZXhwbGljaXRseSBwZXIgcmluZywgcHJlc2VydmluZyBpdCBhY3Jvc3MgZmFsbGJhY2sgYW5k
-IGNsZWFyaW5nIGl0IHdoZW4gY29uc3VtZWQgb3IgZGlzY2FyZGVkLg0KDQpUaGFua3MNCkplc3Nl
-DQo+ID4NCj4gPiBUaGFua3MsDQo+ID4NCj4gPiBBbGV4DQo+ID4NCj4gPiA+DQo+ID4gPiBhbWRn
-cHVfcmluZ19zZXRfZmVuY2VfZXJyb3JzX2FuZF9yZWVtaXQoKSBsZWF2ZXMgcmluZy0+Z3VpbHR5
-X2ZlbmNlDQo+ID4gPiBhbmQNCj4gPiA+IHJpbmctPnJpbmdfYmFja3VwX2VudHJpZXNfdG9fY29w
-eSB1bmNoYW5nZWQgYWZ0ZXIgcmUtZW1pdHRpbmcgYSByaW5nDQo+ID4gPiByaW5nLT5zbw0KPiA+
-ID4gdGhhdCBhbWRncHVfcmluZ19iYWNrdXBfdW5wcm9jZXNzZWRfY29tbWFuZHMoKSBjYW4gZGV0
-ZWN0IGEgc2Vjb25kDQo+ID4gPiB0aW1lb3V0IG9mIHRoZSBzYW1lIGZlbmNlIGFuZCBzdG9wIHJl
-cGxheWluZzoNCj4gPiA+DQo+ID4gPg0KPiBkcml2ZXJzL2dwdS9kcm0vYW1kL2FtZGdwdS9hbWRn
-cHVfZmVuY2UuYzphbWRncHVfcmluZ19iYWNrdXBfdW5wcg0KPiBvY2Vzc2VkX2NvbW1hbmRzKCkg
-ew0KPiA+ID4gICAgICAgICAuLi4NCj4gPiA+ICAgICAgICAgcmluZy0+cmluZ19iYWNrdXBfZW50
-cmllc190b19jb3B5ID0gMDsNCj4gPiA+DQo+ID4gPiAgICAgICAgIGlmIChndWlsdHlfZmVuY2Ug
-JiYgcmluZy0+Z3VpbHR5X2ZlbmNlID09IGd1aWx0eV9mZW5jZSkgew0KPiA+ID4gICAgICAgICAg
-ICAgICAgIHJpbmctPmd1aWx0eV9mZW5jZSA9IE5VTEw7DQo+ID4gPiAgICAgICAgICAgICAgICAg
-cmV0dXJuOw0KPiA+ID4gICAgICAgICB9DQo+ID4gPiAgICAgICAgIHJpbmctPmd1aWx0eV9mZW5j
-ZSA9IGd1aWx0eV9mZW5jZTsNCj4gPiA+ICAgICAgICAgLi4uDQo+ID4gPiB9DQo+ID4gPg0KPiA+
-ID4gV2hlbiBhIHNvZnQgcmVzZXQgc3VjY2VlZHMgYW5kIHRoZSByZS1lbWl0dGVkIGNvbW1hbmQg
-c3RyZWFtIHRpbWVzDQo+ID4gPiBvdXQgYWdhaW4gYmVmb3JlIGd1aWx0eV9mZW5jZSBzaWduYWxz
-LCByaW5nLT5ndWlsdHlfZmVuY2UgaXMgc3RpbGwNCj4gPiA+IGd1aWx0eV9mZW5jZS4gU2tpcHBp
-bmcgYW1kZ3B1X3JpbmdfcmVzZXRfaGVscGVyX2JlZ2luKCkgYnlwYXNzZXMNCj4gPiA+IHRoYXQg
-Y2hlY2sgYW5kIGxlYXZlcyByaW5nLT5yaW5nX2JhY2t1cF9lbnRyaWVzX3RvX2NvcHkgYXQgaXRz
-DQo+ID4gPiBwcmV2aW91cyBub24temVybyBjb3VudCwgc28gYW1kZ3B1X211bHRpX3JpbmdfcmVz
-ZXRfaGVscGVyX2VuZCgpDQo+ID4gPiBrZWVwcyByZS1lbWl0dGluZyB0aGUgc3RhbGUgYmFja3Vw
-IGluIGFuIGluZmluaXRlIHNvZnQtcmVzZXQgbG9vcC4NCj4gPiA+IElmIG5ldyBqb2JzIHdlcmUg
-c3VibWl0dGVkIGFmdGVyDQo+ID4gPiBkcm1fc2NoZWRfd3F1ZXVlX3N0YXJ0KCkgYXQgdGhlIGVu
-ZCBvZiB0aGUgZmlyc3QgcmVzZXQsIHRoZWlyIGZlbmNlcw0KPiA+ID4gYWR2YW5jZSByaW5nLT5m
-ZW5jZV9kcnYuc3luY19zZXEgd2l0aG91dCBiZWluZyBiYWNrZWQgdXA7DQo+ID4gPiBhbWRncHVf
-cmluZ19zZXRfZmVuY2VfZXJyb3JzX2FuZF9yZWVtaXQoKSB0aGVuIGFsbG9jYXRlcyB0aGUgc21h
-bGxlcg0KPiA+ID4gc3RhbGUgcmluZ19iYWNrdXBfZW50cmllc190b19jb3B5IERXb3JkIGNvdW50
-IHdoaWxlIHJlLWVtaXR0aW5nIGFsbA0KPiA+ID4gdW5zaWduYWxlZCBmZW5jZXMgdXAgdG8gc3lu
-Y19zZXEsIHVuZGVyZmxvd2luZyByaW5nLT5jb3VudF9kdyBhbmQNCj4gPiA+IHJlLWVtaXR0aW5n
-IHN0YWxlIGNvbW1hbmRzIGZyb20gcmluZy0+cmluZ19iYWNrdXBbMC4uXSBmb3IgdGhlIG5ldyBq
-b2JzLg0KPiA+ID4NCj4gPiA+IENvbnZlcnNlbHksIGlmIGEgc2Vjb25kIHRpbWVvdXQgcnVucyBh
-IHBlci1xdWV1ZSByZXNldCBmaXJzdCwNCj4gPiA+IGFtZGdwdV9yaW5nX2JhY2t1cF91bnByb2Nl
-c3NlZF9jb21tYW5kcygpIHNlZXMgcmluZy0+Z3VpbHR5X2ZlbmNlDQo+ID09DQo+ID4gPiBndWls
-dHlfZmVuY2UgYW5kIGNsZWFycyByaW5nLT5ndWlsdHlfZmVuY2UgdG8gTlVMTDsgaWYgdGhhdA0K
-PiA+ID4gcGVyLXF1ZXVlIHJlc2V0IHRoZW4gZmFpbHMgYW5kIGZhbGxzIGJhY2sgdG8NCj4gPiA+
-IGFtZGdwdV9kZXZpY2VfaXBfc29mdF9yZXNldCgpLCB0aGlzIGNvbmRpdGlvbiBzZWVzDQo+ID4g
-PiByaW5nLT5ndWlsdHlfZmVuY2UgIT0gZ3VpbHR5X2ZlbmNlIGFuZCBiYWNrcyB1cCB0aGUgcmlu
-ZyBhZ2Fpbg0KPiA+ID4gaW5zdGVhZCBvZiB0ZXJtaW5hdGluZyB0aGUgcmVwbGF5IGxvb3AuIEFs
-c28sIGlmIGFuIGVuZ2luZS13aWRlDQo+ID4gPiBwZXItcmluZyByZXNldCBjYWxsYmFjayAoc3Vj
-aCBhcyBhbWRncHVfc2RtYV9yZXNldF9xdWV1ZV9sZWdhY3koKSBvcg0KPiA+ID4gYW1kZ3B1X3Zj
-bl9yaW5nX3Jlc2V0KCkpIGZhaWxzIGFmdGVyIGNhbGxpbmcNCj4gPiA+IGFtZGdwdV9yaW5nX3Jl
-c2V0X2hlbHBlcl9iZWdpbigpIG9uIGEgY29sbGF0ZXJhbCByaW5nIHdpdGggYQ0KPiA+ID4gbm9u
-LU5VTEwgcmluZ19ndWlsdHlfZmVuY2UsIHRoaXMgY29uZGl0aW9uIHN0aWxsIGNhbGxzDQo+ID4g
-PiBhbWRncHVfcmluZ19yZXNldF9oZWxwZXJfYmVnaW4oKSBmb3IgcmluZyAhPSBndWlsdHlfcmlu
-ZyBhbmQgY2xlYXJzDQo+ID4gPiB0aGF0IGNvbGxhdGVyYWwgcmluZydzIGJhY2t1cC4NCj4gPiA+
-DQo+ID4gPiAtLQ0KPiA+ID4gU2FzaGlrbyBBSSByZXZpZXcgwrcNCj4gPiA+IGh0dHBzOi8vc2Fz
-aGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTEyNjA5MzQxNy4xOTI1MzgtMS0NCj4gSmVzc2UuWmhh
-bmdAYQ0KPiA+ID4gbWQuY29tP3BhcnQ9Mg0K
+On Tue, Dec 15, 2026 at 3:50=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 6 potential
+> issues to consider:
+> - [High] HID: hid-lenovo-go-s: deadlock on led_access in
+>   brightness_set_blocking()
+> - [Medium] HID: hid-lenovo-go-s: UAF on set_brightness_work during
+>   hid_gos_cfg_remove()
+> - [Medium] HID: hid-lenovo-go-s: hid_gos_cfg_suspend() bypasses LED
+>   suspend API
+> - [Medium] HID: hid-lenovo-go-s: TOCTOU race on suspended in
+>   mcu_property_out()
+> - [Medium] HID: hid-lenovo-go-s: unlocked RGB state races with
+>   brightness_set_blocking()
+> - [Low] HID: hid-lenovo-go-s: -EBUSY on suspend causes LED dev_err()
+>   spam
+> --
+
+Jiri,
+
+I'll tackle these first thing tomorrow and send a v3. Should have
+caught the deadlock. Sorry about the churn
+
+- Derek
+>
+> commit 13194ab7504ef4d6314272ecb619f3754676208f
+> Author: Derek J. Clark <derekjohn.clark@gmail.com>
+>
+> HID: hid-lenovo-go-s: Use brightness_set_blocking for the RGB LED
+>
+> This patch switches the RGB LED callback from brightness_set to
+> brightness_set_blocking, guards profile updates with led_access, blocks
+> MCU writes while suspended, and unregisters the LED classdev before
+> closing HID on removal.
+>
+> > diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-=
+s.c
+> > index 3692d6d5d23b8..70b94649f7db3 100644
+> > --- a/drivers/hid/hid-lenovo-go-s.c
+> > +++ b/drivers/hid/hid-lenovo-go-s.c
+>
+> [ ... ]
+>
+> > @@ -472,6 +473,12 @@ static int mcu_property_out(struct hid_device *hde=
+v, u8 command, u8 index,
+> >       if (header_size + len > GO_S_PACKET_SIZE)
+> >               return -EINVAL;
+> >
+> > +     /* The transport is closed while suspended and writes are not rep=
+layed.
+> > +      * Pairs with smp_store_release from hid_gos_cfg_suspend
+> > +      */
+> > +     if (smp_load_acquire(&drvdata->suspended))
+> > +             return -EBUSY;
+> > +
+> >       guard(mutex)(&drvdata->cfg_mutex);
+>
+> [Severity: Medium]
+> Can a sysfs caller slip past this suspended check and send a USB output
+> report after hid_gos_cfg_suspend() returns?
+>
+> mcu_property_out() reads drvdata->suspended before taking cfg_mutex, and
+> hid_gos_cfg_suspend() sets drvdata->suspended without taking cfg_mutex
+> either.  Because suspend only drains gos_cfg_setup and
+> set_brightness_work, a direct sysfs caller can still be in flight:
+>
+> CPU0                              CPU1
+> rgb_effect_show()
+>   mcu_property_out()
+>     load(drvdata->suspended) =3D=3D 0
+>                                   hid_gos_cfg_suspend()
+>                                     store(drvdata->suspended, true)
+>                                     cancel/flush works
+>                                   hid_cease_io(usbhid)
+>     lock(&drvdata->cfg_mutex)
+>     hid_hw_output_report()
+>       usb_interrupt_msg()  <-- I/O on suspended interface
+>
+> usbhid_output_report() does not check HID_SUSPENDED, so this submits a
+> URB to a suspended interface after urbin is stopped, causing transfer
+> errors or timeouts that arm orphan_ack_pending.  Checking and updating
+> drvdata->suspended under cfg_mutex would close the window and drain
+> in-flight sysfs calls before suspend returns.
+>
+> [ ... ]
+>
+> > @@ -1256,8 +1270,8 @@ static ssize_t rgb_profile_range_show(struct devi=
+ce *dev,
+> >       return sysfs_emit(buf, "1-3\n");
+> >  }
+> >
+> > -static void hid_gos_brightness_set(struct led_classdev *led_cdev,
+> > -                                enum led_brightness brightness)
+> > +static int hid_gos_brightness_set_blocking(struct led_classdev *led_cd=
+ev,
+> > +                                        enum led_brightness brightness=
+)
+> >  {
+> >       struct led_classdev_mc *led_mc =3D lcdev_to_mccdev(led_cdev);
+> >       struct gos_cfg_drvdata *drvdata =3D container_of(led_mc, struct g=
+os_cfg_drvdata, led_mc);
+> > @@ -1268,34 +1282,34 @@ static void hid_gos_brightness_set(struct led_c=
+lassdev *led_cdev,
+> >  /* Pairs with smp_store_release from gos_cfg_setup */
+> >       rgb_registered =3D smp_load_acquire(&drvdata->rgb_registered);
+> >       if (!rgb_registered)
+> > -             return;
+> > -
+> > -     if (brightness > led_cdev->max_brightness) {
+> > -             dev_err(led_cdev->dev, "Invalid argument\n");
+> > -             return;
+> > -     }
+> > +             return 0;
+> >
+> > -     index =3D drvdata->rgb_profile + 2;
+> > -     u8 rgb_profile[6] =3D { drvdata->rgb_effect,
+> > -                           led_mc->subled_info[0].intensity,
+> > -                           led_mc->subled_info[1].intensity,
+> > -                           led_mc->subled_info[2].intensity,
+> > -                           brightness,
+> > -                           drvdata->rgb_speed };
+> > -
+> > -     ret =3D rgb_cfg_call(drvdata->hdev, SET_RGB_CFG, index, rgb_profi=
+le, 6);
+> > -     switch (ret) {
+> > -     case 0:
+> > -             led_cdev->brightness =3D brightness;
+> > -             break;
+> > -     case -ENODEV: /* during switch to IAP -ENODEV is expected */
+> > -     case -ENOSYS: /* during rmmod -ENOSYS is expected */
+> > -             dev_dbg(led_cdev->dev, "Failed to write RGB profile: %i\n=
+",
+> > -                     ret);
+> > -             break;
+> > -     default:
+> > -             dev_err(led_cdev->dev, "Failed to write RGB profile: %i\n=
+",
+> > -                     ret);
+> > +     /* The early-return path of led_set_brightness queues an unclampe=
+d value. */
+> > +     brightness =3D min_t(enum led_brightness, brightness,
+> > +                        led_cdev->max_brightness);
+> > +
+> > +     /* Compose and write as one step against multi_intensity stores. =
+*/
+> > +     scoped_guard(mutex, &led_cdev->led_access) {
+>
+> [Severity: High]
+> Does taking led_cdev->led_access inside hid_gos_brightness_set_blocking()
+> cause an ABBA deadlock with the LED core?
+>
+> Because brightness_set_blocking runs asynchronously from
+> set_brightness_work on leds_wq, acquiring led_access here inverts the
+> LED core's lock order whenever trigger_write() or brightness_store()
+> flushes or cancels set_brightness_work while holding led_access:
+>
+> CPU0                              kworker (leds_wq)
+> ----                              -----------------
+> lock(&led_cdev->led_access)
+>                                   set_brightness_delayed()
+>                                     hid_gos_brightness_set_blocking()
+> flush_work(&set_brightness_work)
+>                                       lock(&led_cdev->led_access)
+>
+>  *** DEADLOCK ***
+>
+> CPU0: trigger_write() -> led_trigger_set() -> __led_trigger_set()
+> kworker: set_brightness_delayed() -> hid_gos_brightness_set_blocking()
+>
+> Switching from one active trigger to another queues LED_OFF and
+> immediately calls flush_work() under led_access, deterministically
+> wedging both the caller and the ordered leds_wq workqueue system-wide.
+>
+> > +             index =3D drvdata->rgb_profile + 2;
+> > +             u8 rgb_profile[6] =3D { drvdata->rgb_effect,
+> > +                                   led_mc->subled_info[0].intensity,
+> > +                                   led_mc->subled_info[1].intensity,
+> > +                                   led_mc->subled_info[2].intensity,
+> > +                                   brightness,
+> > +                                   drvdata->rgb_speed };
+>
+> [Severity: Medium]
+> Does composing rgb_profile here still race with rgb_profile_store() and
+> hid_gos_light_event()?
+>
+> Now that brightness_store() and multi_intensity_store() return
+> immediately after queuing set_brightness_work, a sequential userspace
+> write followed by a profile change or attribute read runs concurrently
+> with hid_gos_brightness_set_blocking() on leds_wq:
+>
+> CPU0                              kworker (leds_wq)
+> rgb_effect_show()
+>   rgb_cfg_call(GET_RGB_CFG, ...)
+>                                   hid_gos_brightness_set_blocking()
+>                                     read drvdata->rgb_effect
+>   <irq> hid_gos_light_event()
+>     overwrite all 6 RGB fields
+>                                     read subled_info[] / rgb_speed
+>                                     rgb_cfg_call(SET_RGB_CFG, ...)  <-- t=
+orn
+>
+> Similarly, rgb_profile_store() updates drvdata->rgb_profile without
+> synchronization against the profile writers.  Either race can send a
+> torn 6-byte tuple or wrong profile slot index to the MCU and leave the
+> driver's cached state out of sync with the device.
+>
+> > +             ret =3D rgb_cfg_call(drvdata->hdev, SET_RGB_CFG, index, r=
+gb_profile, 6);
+> > +             switch (ret) {
+> > +             case -ENODEV: /* during switch to IAP -ENODEV is expected=
+ */
+> > +             case -ENOSYS: /* during rmmod -ENOSYS is expected */
+> > +                     dev_dbg(led_cdev->dev, "Failed to write RGB profi=
+le: %i\n",
+> > +                             ret);
+> > +                     return 0;
+> > +             default:
+> > +                     if (!ret)
+> > +                             led_cdev->brightness =3D brightness;
+> > +                     return ret;
+> > +             }
+> >       }
+> >  }
+>
+> [Severity: Low]
+> Will returning -EBUSY from mcu_property_out() while suspended cause the
+> LED core to log errors for intentionally dropped writes?
+>
+> hid_gos_cfg_suspend() sets drvdata->suspended before flushing
+> set_brightness_work, so any drained write returns -EBUSY here and
+> triggers dev_err() in set_brightness_delayed_set_brightness().  -EBUSY
+> also collides with the MCU reply timeout return in mcu_property_out(),
+> so the two cases cannot be told apart here.
+>
+> [ ... ]
+>
+> > @@ -1673,6 +1687,12 @@ static void hid_gos_cfg_remove(struct hid_device=
+ *hdev)
+> >
+> >       disable_delayed_work_sync(&drvdata->gos_cfg_setup);
+> >       sysfs_remove_groups(&hdev->dev.kobj, top_level_attr_groups);
+> > +     /* Drain queued LED work while the transport is still open. */
+> > +     if (smp_load_acquire(&drvdata->rgb_registered)) {
+> > +             /* Pairs with smp_load_acquire in hid_gos_brightness_set_=
+blocking */
+> > +             smp_store_release(&drvdata->rgb_registered, false);
+> > +             devm_led_classdev_multicolor_unregister(&hdev->dev, &drvd=
+ata->led_mc);
+> > +     }
+> >       hid_hw_close(hdev);
+> >       hid_hw_stop(hdev);
+> >       hid_set_drvdata(hdev, NULL);
+>
+> [Severity: Medium]
+> Can a concurrent sysfs write re-queue set_brightness_work during
+> devm_led_classdev_multicolor_unregister() and cause a use-after-free on
+> drvdata?
+>
+> In led_classdev_unregister(), flush_work(&led_cdev->set_brightness_work)
+> runs before device_unregister(led_cdev->dev), and multi_intensity_store()
+> does not check LED_UNREGISTERING:
+>
+> CPU0                              CPU1
+> hid_gos_cfg_remove()
+>   led_classdev_unregister()
+>     flush_work(set_brightness_work)
+>                                   multi_intensity_store()
+>                                     led_set_brightness()
+>                                       queue_work(set_brightness_work)
+>     device_unregister()
+> hid_device_remove()
+>   devres_release_group()  /* frees drvdata */
+>                                   set_brightness_delayed()
+>                                     test_and_clear_bit(work_flags)
+>                                       <-- use-after-free
+>
+> Because brightness_set_blocking now queues work asynchronously,
+> multi_intensity_store() returns immediately and devres frees drvdata
+> before leds_wq executes set_brightness_delayed().
+>
+> [ ... ]
+>
+> > @@ -1830,7 +1856,17 @@ static int hid_gos_cfg_suspend(struct hid_device=
+ *hdev)
+> >       if (!drvdata)
+> >               return -ENODEV;
+> >
+> > +     /* Drop queued LED writes before the USB core ceases I/O. There i=
+s no
+> > +      * replay protocol, so a write lost here stays out of the MCU unt=
+il
+> > +      * userspace writes it again.
+> > +      */
+> > +     smp_store_release(&drvdata->suspended, true);
+> >       cancel_delayed_work_sync(&drvdata->gos_cfg_setup);
+> > +     /* Not initialized until the LED is registered. Pairs with
+> > +      * smp_store_release in cfg_setup.
+> > +      */
+> > +     if (smp_load_acquire(&drvdata->rgb_registered))
+> > +             flush_work(&drvdata->led_mc.led_cdev.set_brightness_work)=
+;
+> >
+> >       return 0;
+> >  }
+>
+> [Severity: Medium]
+> Should hid_gos_cfg_suspend() use led_classdev_suspend() (or set
+> LED_CORE_SUSPENDRESUME) instead of flushing the private
+> set_brightness_work field directly?
+>
+> Because LED_SUSPENDED is never set on led_cdev->flags, active software
+> blinking via led_timer_function() or an attached LED trigger keeps
+> re-queuing set_brightness_work after flush_work() returns, defeating the
+> drain and causing repeated -EBUSY wakeups throughout suspend.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215233634.14=
+33248-1-derekjohn.clark@gmail.com?part=3D5
