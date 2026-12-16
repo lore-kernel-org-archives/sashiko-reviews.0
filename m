@@ -1,81 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797398578;
-	b=zAHG3FAdLILJtGOf76NGBiW8wdGm3lct/EV0yLpGvPd242XktraZN+oGOLNRpKMaHC45
-	 IcYU79r+GA0tvdntSl7y6hiku+k7RDB3ZHMnQbVpimm4dMFCNg3QMMPia+V+JQKxu/YCc
-	 Apl2ZaisgX/2BehGsD/wlvJHdYyr/80iHV7YM1gRQma7+BooU8VQ23vbL7GmLgjGPavOR
-	 JlnW7BL/IR0XQMjTuopGRO/ClavPI6Ie4BHBsZD0rwqdP9lQ1KCQCepXUz0CzhxuEhlPp
-	 GyIP+fooQj/YDkwLiQ5e1wlYiVr/JiQXuoI6aYQxtcysRDIC/tEPaL2WI5YQM0utcNw==
+	t=1797400169;
+	b=Z2OePQXvrO2ZlnKobArZp+6iqulPTTU9njhwicM9zGm45UiTqyOgwm3n3sFA9OhOBpDp
+	 haARFpdI6PKrA6xngiG6Lz3XvidzN3ud3cUefjlEsA7GrqU0W3DvTr0QU3Qhyw/8FzkVp
+	 zY6VDTyu3zgmpuj3VYe3PuMCShNM7UxW5t+LOyVThWgGsi5UCkwAwqvaCoPdjFZ1kmSTE
+	 NjwHBnlRd2NxUvuEcL1Z3FEy2uwuy89mxLNrKnvaLQ2g645+k6xjuhUIx/DW+7dt1ntTH
+	 lwyPIioiZ/sJ/8XTS9k7tnaGRUcfQBmPMYaZJs70fQHPPIFnp9Od/AOG4+3FExrXYeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398578;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=63AXymBQp6oTXu8I0sNT9PW2rMwsKgY0cG5ysD5Qygo=;
-	b=jebrHoVOpx0PCqKUdnyL6TL2Vngmeod4nj08IZ+fdxnDctpAZDvQFx28M63mMAvE/50Y
-	 XSVXc6qqm625qYk3GzdCa5OxaZrO8D1J32j4K5Z0VCMc2dPLdf2uz5QHoh83j7aN7HSTL
-	 Cpcckfm8a4u9A1IZFZImU9vykm78OmWeyHs9N2y/qQxzkw9onoDNZiBmk8+mkvYQD0nJR
-	 Z8DYpB/R4LDyyTPXgtk+8cd74RiRkJGTu88gLaH5eueyJNmsOmF+ZVj0iGY8sG33Lnkke
-	 7kXANCp+pcxr6OMKgmBXOAqO8akm6HVf/9tTFUy+LkO60uz9AcCDKh1unjjAT2xUnvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400169;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=Ardt3n8HlUeApMhNSgWRKvJk1BGjE1l9qo+rbMVbH5A=;
+	b=hXcT7VBSFDofHdBRZwmSuttNDXZSN1oDo9XP9JtcK4A990R3G5EirLllAV2PNl1ThfZP
+	 ohsg/2rQ+hnGY5MlKvRvX8OA8+Ok9Qn2Ys0qQL6Okau45tHj4bVROQumUzXF0WOvKC6VN
+	 ySrNjDyoz6udVP8k4g96dRgOXSQun75R0GslJC6hxofdHrfeOnUYPU1+/n2wDPG0YiBZQ
+	 +M5CrD+E1EoEkbLkrmS28SxbBJ0RYRmwP4w8RgvDn3g9w7BxqnQ4HQkqyW4vZkCcnyYME
+	 FUpzN08rTJDnodyeygvT4jnyICXmYtEU4Q68Xa4O4ZkW/5aMvwO4xTAlUe4IHQkrrzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=aYmrF49J;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 879B7606A31D;
-	Wed, 16 Dec 2026 05:22:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 879B7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dJVT48xn;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C1BB606A31D
+	for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 05:49:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C1BB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=aYmrF49J
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20Of12395883;
-	Wed, 16 Dec 2026 05:22:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=63AXym
-	BQp6oTXu8I0sNT9PW2rMwsKgY0cG5ysD5Qygo=; b=aYmrF49JrXNGDJa6ZgBsJr
-	WrF/JgkfOSRvPsuI5HnoHbfnU+uLjwVo62zQvsH3PbbWXaL35zU6MX9uSxDM2nX4
-	BiMPm1fTDhvHcVm9LDwoO5OyZvRKzLeSC7yeM8ukMcagopq05KpCaSexN8C3mmz8
-	5XutYrXOdc/EaHYyFkp22l9Fr1xhlI1ejnzPX2ZxZc3sm2PTdZHHuMqhAZg+pExl
-	fcSDGlV2BiZtatMtRwYfv0/Fyvi0giiqlFzALtATOQ4CbKwkMuCwMB6urP3PsxLe
-	LQDxtZLCzor+yovbqLcLt11m7rdzVabw6861a9YFqdJ0rjt03ULgYEFcegGW2EkA
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmknfd-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 05:22:54 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1nXbC2257625;
-	Wed, 16 Dec 2026 05:22:53 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcb9d35-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 05:22:53 +0000 (GMT)
-Received: from smtpav05.wdc07v.mail.ibm.com (smtpav05.wdc07v.mail.ibm.com [10.39.53.232])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG5MrJE36045562
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 05:22:53 GMT
-Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1EE5858059;
-	Wed, 16 Dec 2026 05:22:53 +0000 (GMT)
-Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DB03658043;
-	Wed, 16 Dec 2026 05:22:51 +0000 (GMT)
-Received: from [9.123.8.4] (unknown [9.123.8.4])
-	by smtpav05.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 05:22:51 +0000 (GMT)
-Message-ID: <367f96df-cf4b-4f64-8132-e62174609631@linux.ibm.com>
-Date: Wed, 16 Dec 2026 10:52:50 +0530
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=dJVT48xn
+Received: by linux.microsoft.com (Postfix, from userid 1134)
+	id 1CA4620B716D; Tue, 15 Dec 2026 21:49:28 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 1CA4620B716D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797400168;
+	bh=Ardt3n8HlUeApMhNSgWRKvJk1BGjE1l9qo+rbMVbH5A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=dJVT48xnSPwHjyJifMDE5tLjZRCzPjm72zl4jsJCANVOD19G5ziN9VsgUIsVybt2I
+	 /Oi0oqDwfoZP+fxXG6X75A4xYuOLpJ1P/Opfq9VTeSYtL25P4bL2somXI19VMWz1uP
+	 ndo6UJOqfVF1a2ZNXWH5NQezvj14bcPeWm5SXEIE=
+Date: Tue, 15 Dec 2026 21:49:28 -0800
+From: Shradha Gupta <shradhagupta@linux.microsoft.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-hyperv@vger.kernel.org, linux-scsi@vger.kernel.org
+Subject: Re: [PATCH 2/2] Drivers: hv: vmbus: Reject oversized packets and cap
+ storvsc transfers
+Message-ID: <ayImaC++mlqAPrAw@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20261208061221.755016-1-shradhagupta@linux.microsoft.com>
+ <20261208061254.755309-1-shradhagupta@linux.microsoft.com>
+ <sashiko-outbox-255872@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -85,53 +59,82 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-next] RDMA/rxe: serialize the request queue peek in
- get_req()
-To: Leon Romanovsky <leon@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, linux-rdma@vger.kernel.org
-References: <20261209083010.315263-1-mjambigi@linux.ibm.com>
- <sashiko-outbox-258321@kernel.org>
- <723b86b6-59c1-4cf6-a40e-5594e9b946a8@linux.ibm.com>
- <20261215192548.GF32164@unreal>
-Content-Language: en-US
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-In-Reply-To: <20261215192548.GF32164@unreal>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b22202e cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=4oujgZHn7FTNyxmC4QIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=Y2HcGSf1Kh4A:10
-X-Proofpoint-ORIG-GUID: NU8YoYD4XoZkcoLrumgbxMIg684vcAkE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAxOSBTYWx0ZWRfXwp/zMyoWHAbc
- +N9joNs4nCtJxKr5mO7S8KfHrNWXBe/cTFXcqYmvCF5YsS4biC5J7p4q4/vJccrqnN5fQ4oLwAs
- txt0e1xL6J7c/p1z6aogWfJ4s/ymBXE=
-X-Proofpoint-GUID: NU8YoYD4XoZkcoLrumgbxMIg684vcAkE
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAxOSBTYWx0ZWRfXxHetGQl32LQi
- PWD6opYKiNuIRhH35TsF+F93x5hWy7OmhgcaNW4RO+H7bJ74ij/SIVw4eFF+0ONesZk99//GuDv
- M7jf/sTyWU2ks2w+bGI/LpHuQ7b/o8F7vS2F6MoZPAjHd4IOpKICDEqdarO0zEyKcWfQywb5K05
- McqI3ke631G7raPONWhmfhN82Td5AT6K/zuo6ieF/6+rK8fgwzMEbhWx7huh3hHyE7A3OEdaxT9
- aLIsNfHhvCeEJ5YlmVen/tlMhAgbqgxoumKWvOSvgNvuuv6Y35PyuKgA8ExDnF+wt1EzoArrebL
- n2gkF93yXFxIrC0tin/WAojIvjUNK8u5iHUOkD/018+GTplPAA6e7uCxxloy4zoHAIgZOXRKSup
- z+y8F6IUK7bq+qP+6ty/oHTY9K43TuR89IpAE90Yj9TP0F2Ae3tQM3ZcjsFIyVf4C1jHt9uThWH
- RBqf9z7wu3ySPr7Kdmw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160019
+In-Reply-To: <sashiko-outbox-255872@kernel.org>
+
+On Tue, Dec 08, 2026 at 06:34:54AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] scsi: storvsc: missing lower bound on max_xfer_bytes in
+>   storvsc_probe()
+> --
+> 
+> commit 29b26f8f0b5d8af3e913d7fe7089c6a96db973d4
+> Author: Shradha Gupta <shradhagupta@linux.microsoft.com>
+> 
+> Drivers: hv: vmbus: Reject oversized packets and cap storvsc transfers
+> 
+> This commit rejects VMBus packets whose length overflows or exceeds
+> VMBUS_MAX_PACKET_LEN in vmbus_sendpacket_getid() and
+> vmbus_sendpacket_mpb_desc(), and caps max_xfer_bytes in storvsc_probe()
+> so storvsc requests fit within that limit.
+> 
+> > diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
+> > index 58b6ae96d03ff..3ee526788f7a5 100644
+> > --- a/drivers/scsi/storvsc_drv.c
+> > +++ b/drivers/scsi/storvsc_drv.c
+> 
+> [ ... ]
+> 
+> > @@ -2063,6 +2075,7 @@ static int storvsc_probe(struct hv_device *device,
+> >  	 * protecting it from any weird value.
+> >  	 */
+> >  	max_xfer_bytes = round_down(stor_device->max_transfer_bytes, HV_HYP_PAGE_SIZE);
+> > +	max_xfer_bytes = min(max_xfer_bytes, STORVSC_MAX_XFER_SIZE);
+> >  	if (is_fc)
+> >  		max_xfer_bytes = min(max_xfer_bytes, STORVSC_FC_MAX_XFER_SIZE);
+> 
+> [Severity: Medium]
+> Can max_xfer_bytes still bypass the STORVSC_MAX_XFER_SIZE cap when the
+> host reports max_transfer_bytes smaller than HV_HYP_PAGE_SIZE?
+> 
+> In that case round_down() produces 0, leaving host->max_sectors set to 0
+> and host->sg_tablesize set to 1.  When scsi_add_host() runs,
+> scsi_add_host_with_dma() overwrites a zero max_sectors:
+> 
+> drivers/scsi/hosts.c:scsi_add_host_with_dma() {
+>     ...
+> 	shost->max_sectors = min_not_zero(shost->max_sectors,
+> 			dma_max_mapping_size(dma_dev) >> SECTOR_SHIFT);
+>     ...
+> }
+> 
+> Because vmbus_device_register() sets a 64-bit DMA mask on VMBus child
+> devices, dma_max_mapping_size() returns SIZE_MAX on non-SWIOTLB
+> direct-DMA guests, turning shost->max_sectors into UINT_MAX.
+> 
+> Since storvsc sets virt_boundary_mask, scsi_host_alloc() also sets
+> shost->max_segment_size to UINT_MAX, letting a single-segment I/O larger
+> than STORVSC_MAX_XFER_SIZE (such as a >256 MiB hugetlb slice registered
+> as an io_uring fixed buffer) reach storvsc_queuecommand().
+> 
+> vmbus_sendpacket_mpb_desc() then returns -EINVAL.  Since
+> storvsc_queuecommand() only handles -EAGAIN, it leaks the kzalloc()
+> payload buffer and returns 0 without completing the command, hanging the
+> request because storvsc_eh_timed_out() always returns SCSI_EH_RESET_TIMER.
+> 
+> Enforcing a non-zero lower bound on max_xfer_bytes (such as
+> HV_HYP_PAGE_SIZE, or failing probe) would prevent host->max_sectors from
+> being left at 0.
+> 
+> -- 
+> Sashiko AI review � https://sashiko.dev/#/patchset/20261208061221.755016-1-shradhagupta@linux.microsoft.com?part=2
 
 
-> There is same patch in the ML.
-> https://lore.kernel.org/all/20261209131052.1265957-1-omermetekaya0@gmail.com/
+This problem already exists before this patch, but I will fix it in this
+patchset after some confirmations from the StorVSP team.
 
-Thanks, Leon. Same one-line fix — please drop mine; Ömer's version is
-fine and I see it's applied. Nothing further from me.
+Regards,
+Shradha
