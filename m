@@ -1,52 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525382;
-	b=ue3GdkgVPjNNrvBTAFz9avwN4bAnv2zL2kddaCts7MejPNeuBUCyUX9E7/a90fFijQA9
-	 HrZMD8oq5cRQP75FTdd1AKLaPABYgyWIAnZS+hqrTUQfmlKRWlXG21ZPr7VEphogYZx8b
-	 idtE47r9memPa0u4nkimb1ytfahbRVFu1PfjC/S6XW6qQpnLhIyylyA4mIIYqOUB7EU8r
-	 2b9utkpRPjk9TiF6m4PfUjT2te3jKY6l/K7M8t71TIXGCrnZIuYqB0kIvCzmgthWenFKK
-	 RobnugpZFOfCxxl5a9epxvNcuq8EYcqGUwTsengaGg2+7kk7EbxicUrHg3qiti5lXIw==
+	t=1797525897;
+	b=fnknqdoX+h8qD1fr6mVQeGmKKNFD/z4jkTmJifnezOrzC4EKY8fDWPe/VTLNbeioTns8
+	 PQwvywAXD5XijKhHK9IasUovDkKGD8dhnhOsi46l7Pm9X5v8tD7f2e/qt4X5L6DPe2BSz
+	 PtU8S8CqsL3RROBENfPi4IWEpRRQ6ZLlbm+bma+auo7vHWBcQogKc/nfyXnfonuO0q0b6
+	 E6gWWm4wV1unDj6id1Eg+2gdtCWBS6WrYd6NccVMzfTPQxX1hA5DMGB7gkcdZLCX7iB0T
+	 CuiECpmsmI72p+vHw8BZH/zmPiWff12srZX0csOcezH9dwPh5XQ8rXr5CfIV6l7yPDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525382;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To;
-	bh=h8TzqmNnf+u2LKFJJXXQtUN/cv1EZLd6Z5HQpwMztqw=;
-	b=VD07eATOyCdTiRt467IWB4DoKu2HCmjaqbvvBzO9Vt4Qr0YkgwuHktGdgrPKBrEW8de5
-	 TbQBoPwoSgOZDPhxU6rBdAl+cqbY5ahjELPf1UD+nzloSLj0kH1HOPDoMYM2kvAToPJRS
-	 aOURAs+VR5U9hxCdCyKic9KS6beUYaEw5emtKg4ufU6L8bXhKLS5ETLsxi5XE3T8eQJ7P
-	 A2+AKPOVOgM1bEtzhZ6Px8h01as8RMDslb4i2AhiLLcnsa8rkR9Wb4CTau/ckuW3ttYMn
-	 jIBC1sOjJ3Jaof6YH0ayhIudEDHRcRCY4WnstejDQiJV07b8VVBtyAV0rEdXeXAORjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525897;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=gCLoVX81c+xXhum766crJkSL2ni9BtcZSJ4OU5kXpXk=;
+	b=ZL3WFkI6rE9leMEx4okYNyjhkbK4dDbxLWbV/QG53i2I0Nc6Wf4h6GvnYqg7JPAmGwBh
+	 U42wsd3y/pueDudMpVC5BMcEi4B/yKh+TWQmJ1MkpkB98g2Bt4xAO9jqIOwYWBjBAXMc+
+	 QllX8a8ze5ucClhwgj8d00+cwVNfVo5LT7uu31drq+AlUtk3puZHRj2m9lNXNke5vWGiD
+	 QqeFIAARCPWXQat+10AufmedI5naH1KzJDv1xycu6RxS2YxG0lID7S9slpiuQ2sOFx5ns
+	 7LEmAlu7UGDI9Y/bInQsVRI8A2mT6+ZQL2tjoFk+CSjLP2sr0H89Rh6f37QCA7irfPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AH1HFVRZ;
-	arc=none smtp.remote-ip=91.218.175.141
-Received: from mta0.migadu.com (out-141.mta0.migadu.com [91.218.175.141])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E501606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 16:36:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E501606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q6Vl9G4k;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1DB06606A31D;
+	Thu, 17 Dec 2026 16:44:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DB06606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AH1HFVRZ
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=noWHeSNKGxwVh3J9Ek/nfEzkHrzSnwPA2oNDGdpBtZQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797525379; v=1; x=1798130179;
- b=AH1HFVRZphl5OwQFVKACCb68TViLqYk6WVaMohBATyY5I3Be8RI0i0q8vLzEeMAb0Q+cA6ex
- 6elAZwDiQim31lIdvE+rxPLQES1Wx6cDgpn0GyCIWvsJRCzGgcpjkrlSqLn++0jZe54B6X1m9bx
- D1r95IGirUX+iU3WUyFEH7Fw=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 43e9ee7edc57dc6d;
-	Thu, 17 Dec 2026 16:36:19 +0000
-X-Mizu-Trace-ID: 43e9ee7edc57dc6d
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q6Vl9G4k
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9840E143D;
+	Thu, 17 Dec 2026 08:44:52 -0800 (PST)
+Received: from [10.0.128.178] (e122027.cambridge.arm.com [10.0.128.178])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2A11A3F628;
+	Thu, 17 Dec 2026 08:44:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797525895; bh=Jd0nfazd6DHbPA9kkKGOKeqmMh4fnKyg5YZhYFmGgdQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Q6Vl9G4kptjfTR+0utMPMk6UiR0k5XAk0CiqimR371piLpbEe8/ZJe4AcFuUJ1Zmk
+	 HA7Eb8fYJsHHLXljonQHBGdMe4N3IzgLjF7Ma1JdRg0LPFISSzWBICtRxvufCwagce
+	 4ZK0ueibb4Ji1Yrr4VUhA8TEZKftruaSdDpC3/jk=
+Message-ID: <2998c2a2-c728-44d5-96bd-243cadc1e490@arm.com>
+Date: Thu, 17 Dec 2026 16:44:51 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -55,103 +52,113 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 12/12] KVM: arm64: CCA: Add Realm stage-2 MMU
+ operations
+To: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-13-steven.price@arm.com>
+ <sashiko-outbox-273530@kernel.org>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <sashiko-outbox-273530@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Date: Fri, 18 Dec 2026 00:35:40 +0800
-Message-Id: <DNN5JXKYN2F2.1UT4BZ38XW2H5@linux.dev>
-Cc: <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <robh@kernel.org>, <conor+dt@kernel.org>
-Subject: Re: [PATCH v2 1/4] dt-bindings: pinctrl: canaan,k230: Require the
- APB clock
-From: "Ze Huang" <huang.ze@linux.dev>
-To: <sashiko-reviews@lists.linux.dev>, "Ze Huang" <huang.ze@linux.dev>
-X-Mailer: aerc 0.22.1.r2.gd81c772c
-References: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-0-c22810a91272@linux.dev> <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-1-c22810a91272@linux.dev> <sashiko-outbox-273571@kernel.org>
-In-Reply-To: <sashiko-outbox-273571@kernel.org>
+Content-Transfer-Encoding: 7bit
 
-On Thu Dec 17, 2026 at 1:10 AM CST, sashiko-bot wrote:
+On 16/12/2026 16:48, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Medium] dt-bindings: pinctrl: requiring clocks breaks K230 DT ABI
->   compatibility
-> - [Low] dt-bindings: pinctrl: Fixes tag predates canaan,k230-clk.h
->   header
+> - [Medium] KVM: arm64: realm_map_protected() discards
+>   rmi_delegate_range() status
+> - [Low] KVM: arm64: Does realm_s2_fault_map() need sanitise_mte_tags()?
 > --
->
-> commit 3fa2da2e8188f6ae70f3903a698d033849b71c28
-> Author: Ze Huang <huang.ze@linux.dev>
->
->> dt-bindings: pinctrl: canaan,k230: Require the APB clock
->>
->> The K230 IOMUX registers cannot be accessed with the APB clock gated.
->> Require the clock in the binding so DTs describe the hardware
->> dependency.
->>
->> Fixes: 561f3e9d21a1 ("dt-bindings: pinctrl: Add support for canaan,k230 =
-SoC")
->> Signed-off-by: Ze Huang <huang.ze@linux.dev>
->
-> [Severity: Low]
-> Should the Fixes tag pointing to 561f3e9d21a1 ("dt-bindings: pinctrl: Add
-> support for canaan,k230 SoC") be dropped?
->
-
-I'd keep the Fixes tag. It points to the binding that omitted the APB
-clock. A backport would also need the clock binding header introduced
-by 44730eac1778.
-
-> The updated example includes dt-bindings/clock/canaan,k230-clk.h and
-> K230_SYSCTL_IOMUX_APB_GATE, added in 44730eac1778 ("dt-bindings: clock: A=
-dd
-> Canaan K230 clock controller").  Backporting this patch to trees without
-> that commit will fail make dt_binding_check on the missing header.
->
->> diff --git a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinct=
-rl.yaml b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yam=
-l
->> index 0b462eb6dfe16..ffc3a8e148b67 100644
->> --- a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
->> +++ b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
->
+> 
+> commit 4ba4f1ea4ebeb8dbe21fc01f32eaf442928d0872
+> Author: Suzuki K Poulose <suzuki.poulose@arm.com>
+> 
+> KVM: arm64: CCA: Add Realm stage-2 MMU operations
+> 
+> This commit defines and registers realm_vm_s2_ops for VM_REALM, wiring up
+> Realm stage-2 teardown, no-op TLB flushes, RMM-backed range unmapping, and
+> realm_mem_abort() as the stage-2 fault handler.
+> 
+>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+>> index 997d4001ca841..35fc3e54f842b 100644
+>> --- a/arch/arm64/kvm/mmu.c
+>> +++ b/arch/arm64/kvm/mmu.c
+> 
 > [ ... ]
->
->> @@ -103,14 +107,18 @@ patternProperties:
->>  required:
->>    - compatible
->>    - reg
->> +  - clocks
->
+> 
+>> @@ -3363,6 +3396,16 @@ static const struct kvm_vm_s2_ops kvm_default_vm_s2_ops = {
+>>  	.vm_mem_abort			= kvm_vm_mem_abort,
+>>  };
+>>  
+>> +static const struct kvm_vm_s2_ops realm_vm_s2_ops = {
+>> +	.vm_stage2_destroy		= realm_stage2_destroy,
+>> +	.vm_flush_remote_tlbs		= realm_flush_remote_tlbs,
+>> +	.vm_flush_remote_tlbs_range	= realm_flush_remote_tlbs_range,
+>> +	.vm_age_gfn			= no_age_gfn,
+>> +	.vm_test_age_gfn		= no_age_gfn,
+>> +	.vm_stage2_unmap_range		= realm_stage2_unmap_range,
+>> +	.vm_mem_abort			= realm_mem_abort,
+>> +};
+> 
 > [Severity: Medium]
-> Does adding clocks to required break DT ABI compatibility for existing K2=
-30
-> DTBs?
->
+> Can registering realm_mem_abort() turn a transient RMI_BLOCKED during
+> granule delegation into a fatal -ENXIO exit from KVM_RUN?
 
-Older DTBs without clocks will fail validation against the updated
-schema. The driver still accepts a missing clock specifier.
+This was covered in my reply to the previous email from Sashiko.
 
-As discussed in v1, the APB clock is required for IOMUX register access.
-I'd keep it required in the binding.
+> On a private fault, realm_gmem_abort() -> realm_map_ipa() ->
+> realm_map_protected() discards the return value of rmi_delegate_range():
+> 
+> arch/arm64/kvm/rmi.c:realm_map_protected() {
+>     ...
+> 	if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
+> 		if (delegated_phys == phys) {
+> 			...
+> 			map_size = PAGE_SIZE;
+> 		} else {
+> 			/* Partial delegation - map as much as we can */
+> 			map_size = delegated_phys - phys;
+> 		}
+> 	}
+>     ...
+> }
+> 
+> If rmi_delegate_range() fails on the first granule with RMI_BLOCKED (after
+> rmi_smccc_invoke() exhausts its retries) or a negative errno,
+> delegated_phys remains equal to phys.  realm_map_protected() then assumes
+> the granule is already delegated and calls rmi_rtt_data_map() with
+> RMI_OP_MEM_DELEGATED on an undelegated granule.
+> 
+> rmi_rtt_data_map() fails with a non-RMI_BLOCKED error, which
+> realm_map_protected() converts to -ENXIO instead of -EAGAIN, aborting
+> KVM_RUN rather than retrying the fault in realm_gmem_abort().  Checking
+> for RMI_BLOCKED (returning -EAGAIN) or a negative errno when
+> delegated_phys == phys would avoid this.
+> 
+> [Severity: Low]
+> This question rests on an RMM architectural detail that could not be
+> confirmed from the kernel source: can a Realm guest access MTE allocation
+> tags on unprotected Normal Cacheable (MT_S2_FWB_NORMAL) stage-2 mappings,
+> and is KVM_CAP_ARM_MTE intended to be permitted for VM_REALM?
 
-Thanks,
-Ze
+MTE is not permitted in realms and the VMM can't enable it.
 
-> The canaan,k230-pinctrl binding has been published since 561f3e9d21a1
-> ("dt-bindings: pinctrl: Add support for canaan,k230 SoC") without clocks,
-> and pinctrl@91105000 in arch/riscv/boot/dts/canaan/k230.dtsi omits clocks=
- at
-> this commit, causing make dtbs_check to fail.
->
-> Later in this series, commit "riscv: dts: canaan: Supply the K230 IOMUX A=
-PB
-> clock" updates k230.dtsi and commit "pinctrl: k230: Enable the IOMUX APB
-> clock" uses devm_clk_get_optional_enabled() for older DTBs, but deployed
-> DTBs remain invalid against this schema.
->
-> Keeping clocks optional under properties would preserve backwards
-> compatibility and avoid breaking make dtbs_check if binding and DTS patch=
-es
-> merge separately.
+Steve
 
+> If yes, realm_mem_abort() dispatches shared non-guest_memfd faults to
+> user_mem_abort() with realm_s2_fault_map(), which unlike
+> kvm_s2_fault_map() never calls sanitise_mte_tags() before installing
+> Normal Cacheable mappings.  That would expose stale host allocation tags
+> to the Realm.
+> 
+> Conversely, if Realms do not support MTE, kvm_vm_ioctl_enable_cap() in
+> arch/arm64/kvm/arm.c does not currently reject KVM_CAP_ARM_MTE for
+> VM_REALM when no guest_memfd memslot is present.
+> 
 
