@@ -1,100 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.57
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797510236;
-	b=mggf8oFd5GBOkxprEkZgRItftKrELrzHtzK1GzNrZ4wkLsyO+J3COAn0+Pon5O9Yl2+i
-	 w5I4hWJ/rNcinXuxJoPZAvIZpzla/ZSL2/VkGU/0s9D5DEfzvs4TtUMq40QOMQdKBCcAY
-	 q39B6p5keyf11wFr4rf14DF8a3NljUgnog6bv/z2jsuvun68R8p9wy0oa/fy37iaNOLxr
-	 utyLEA8shgXjsK2/ZT4S8/kf/aFbQ2PNSWeyd+Q1c9Zett3yfzGrYZNoksWMjuFb3j0Lc
-	 VfXbek2ZVEbqm4jNg548puUpl0qFQ6HPBkyr6ZtPMMprPeNKWqSsyf6wzhszK8i27Ew==
+	t=1797510510;
+	b=nAw2dCOkLiWtvgUUo9r8oV4E72Rj6TplYaOqCXKS+o6rosFJHEG4WTH6vfxzQ1V3Tx1P
+	 cJarzaySE0z/E+JeozK4WuN42faVUr8zWxmSH0FqBW1zlKTZjvtXxqmjfehT9Ny1JdI/3
+	 +ALLIoKpcI9OxdmBqVU6kaYzFElsAq6vZGu3SzIRoHN0GQ8sYal7+LmDndSpWvhfJit/p
+	 opP0L++2b19CQgzMBIWBXptDEhrm1G21A0J7R2SflCsVDfSpsnCIiEpoi5vw2FZxLMf7B
+	 oRXQ96if75yYZi0La4z4cZNulcQ5ODTDhoyLQVp3fvOXoRXzbYFPJos0Xz11Z+mXkCg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510236;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510510;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:Organization:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=QxceBn0ZXgcdNu61MKo9d7QHMBHHACqkzNqzDDdkU0A=;
-	b=oscslMPvCV5zGPdkzQbOl9UN2ckVPmCW3MPyRqbZru+46w7+3wLWgt14BsoXjgxG3ohL
-	 M+T8ZZogr86S9EfwpRF98tioHTi1YrqoNvdiM8yCH0n9iBU+Lc+jYwuGwy41/yvAz7FYW
-	 TTTxoCzjjCF5U08g5ypjaehteDnQjpvoWovUGRetkZy2CaLfF4AIM+qggJQK7E9qD3zNk
-	 ZLM1nSh4T8uGGB4C1R+Mcd5Ez1r2h90irTijpLnBwmpdVYCZpAZiXzxXINIrEva9Df+4Z
-	 mJhR+rKkFMRcSxpKwSM9jc5wN5r0FCmdEPEJSBhf84DJztam9H/rGz+SC86zRT7t3ig==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=cuWWGGyWB3dOXhNWg/rjLKrBL0d9uyUixgwzuhzdE9M=;
+	b=fGDyeXaeyQwbI8mG5kSdxin05R7ylIvenL1GlaJ2UOKnhryfHohTKViE7ySWzOcWflfB
+	 MqSydRC4nisfpUsVsKaAxGPSZHyEPBJcrGqWHzTSlTXGqnAdQeBgoWXOoymcCv+S+ApRB
+	 8a8MRoje0C5U28OLkyoxG2y+OAMgzcRW7obVfJAU1aJEp4ZCm38RDdR1f+knSeAscqHU9
+	 uM9oQd6Ka11bBKVomHdPyLX9QJYbSlvPmJu0q/3bXRBSujvJs4yDnPTK2NG9J6Cy/DVfS
+	 qz2RIZvpDzi48SFxnhttzRP+uTC7EC84XqCW2JNaEnS9ViyMZB/FCf6TS70wMboBw/g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=d+QnYLAD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.57
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010057.outbound.protection.outlook.com [52.101.85.57])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ba6eaolC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23B05606A323
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 12:23:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23B05606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F02606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 12:28:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73F02606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=d+QnYLAD
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ba6eaolC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797510509; x=1829046509;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=cuWWGGyWB3dOXhNWg/rjLKrBL0d9uyUixgwzuhzdE9M=;
+  b=Ba6eaolC299PRaFSEDD4odikj611/6oNc6J+4+guNPW6EcXSI447PuQi
+   1lBIrHySspOGYsAeVRUuFHXTcmrZbFE3vanrqhEYrn1aWdzg5EOeMMr0N
+   8VS3usJW7aWDRpKTiUMyqTUc2IL0IrqEFKERXeLSrSL0NJ2suaKGy5fsi
+   3dc+Q1Wb+av2NbxyRHYAuYQFR+TwWhG9BOPnt7bBlHcszSPPOa9MPf1tb
+   C10JT/abdCSxc5kh9SBwoO/Z46m4qPe1oeSomFF5nmWsJd6jzLKryoPqA
+   vGHL55LTxDRW4rDzXWYgWQwt8Tt8soyRc/scbAqIxI3YmYl+DiYMONwtw
+   w==;
+X-CSE-ConnectionGUID: iqNbNWBFRdaGEUH996G92A==
+X-CSE-MsgGUID: WS9AFm3HRQ+F/Y1rq6NgFw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6535620"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6535620"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 04:28:28 -0800
+X-CSE-ConnectionGUID: WJ+8tzRcSnGnkbRPxo4WUQ==
+X-CSE-MsgGUID: jvpg4xPjSmC4di0TzorTTw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17897499"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 04:28:29 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 04:28:28 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 04:28:28 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.20) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 04:28:27 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=U5ZHVTCZZUAyXGopEe9dVENNwfTYvEnngiiBX6YAMB9sAGmUpANMFAs6tBXI8dLn8S805CN79zQYA6YrGA+n1Horn4IBJ6qoCBcnpVx0GZFrF8d1GkmT6CQBVCXeVYWsx7BIGPRmTSfM5SVzOPzwa/wQeYH2UqDD0A8/bg10f/IHyxBcRrpU1Qwl4mb7POPkSc6byj65HUIRpl5b10VFyG2ZKPfxx2QIeUxHLEsxwaQV03lz3T7Pqebs8OM3svQD3++T3OZUqT6Gbl0GmEJAqFuR8VxAJ1T9yKGw0myAiGLBUUYz3s/CnzPIdnPw466KiarmVWRGiUx7f7/AXAmC2Q==
+ b=LlJ08ubVICcsHlz7cN+u3gDbdinjkopUpJ59Of1Dz8we0GGXwI1QJKAo5JMOfNjOOIbvDYve0L1qKXWrJU+Qzv5B3xhZmsDv77wY3WhMTXGY/RQYVtRl+tRbDF1tc/EIyOPRUi1c10FZpY7HgptE73admrj48NnMQLJbJVFUrlMtUchYZvJm466Xcmbg4bhzfY3AzYP/6f0pIARI5QLpMjDMahYqos1FoHobqkic45o3tQrlXJ+4azE0dqxWBCAOVt/8xLphsoa/zQM0MAZrz5a8jXnNgRPmdYdkKRCDqeFSbfMo4ti42hi6nIP+czNbMwhAq7QHm8eCnko8Kzi8ow==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QxceBn0ZXgcdNu61MKo9d7QHMBHHACqkzNqzDDdkU0A=;
- b=tMjeOpgVJg/QLEJf2+8CSy2Yn2O33c5PQIYmQ5cPnbPmR4/Di82xpIGSRbJPMYeaL5DL/0LtlV4vmtqXtGN29lGaGs/QrsEy4yQlqILwVAyvSYVcMM6zeZqPd+Nl43Fr0dOTEHUV2Zw1f7vI/bnkPAai53hR/nozpQos/B+BAnPB2edIKF5Rzd7Lg9gWZJEQyjDv2kr+UIXHdKWyvB/Bxqv25cmwAfoIEKviApZjIpt9cSVCdEMSIzCPSWULrXn2DK9/NxAvB2FXAjgxwCn1PY+oNbO8OZgDXbEJz3BcTC76pA350xq8wKZOHoOIzC/tBBobdLsuE/EXjMXI4wYcwQ==
+ bh=cuWWGGyWB3dOXhNWg/rjLKrBL0d9uyUixgwzuhzdE9M=;
+ b=UD3RY8pjYsXWF8vwvkFOV5Vq+w2gpcfATshP3jTFCnZgqzRGTGUdXjbvF4bM1BY++gk/s1tv/5crVRUYiplB1+qOZ+QJL94DdFUa+wLuBfVRc8tcCxbqvYvtGju5UWblblJan2YcMGJGcPSOtDL4gwvb4Kx0BjdTPzWMZdXWGfp5nT0fbAHSkP/ipZn2NXcAwqJxODtQbHkds2zwUeRQmYt7XdN8QfHchlHgYjbN9WSjf1UQ3MCnMjlIaRodTYczNrmgwTKfxk+icsUlYDJU5+hZywnK/SGkwikcWnmUQRtwDqXjve0rMGSISxWDI5FfNynFePpBEmXYEpCG1HbgNQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QxceBn0ZXgcdNu61MKo9d7QHMBHHACqkzNqzDDdkU0A=;
- b=d+QnYLADxzDBfD0CJyHjY3wI/UdmWLeIxHRFzG1EO5vCjRjpcMK2l7jSoVlXXiXwOKnUIsYY6ve5DR+WbQAKD9Yp0MliW73/taKc3VJWG2Z3wj6tW3kP+CvpKKXBPFxDbKFk080BIyRbjacAdODze2YNdSStAORDlz/HCASc6B0=
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
- by DM4PR12MB6472.namprd12.prod.outlook.com (2603:10b6:8:bc::7) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.9; Thu, 17 Dec 2026 12:23:51 +0000
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
- 12:23:51 +0000
-Message-ID: <9b22f91c-7e07-4a95-8390-f0956e16e141@amd.com>
-Date: Thu, 17 Dec 2026 17:52:18 +0530
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
+ by DM3PR11MB8758.namprd11.prod.outlook.com (2603:10b6:0:47::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Thu, 17 Dec
+ 2026 12:28:24 +0000
+Received: from IA1PR11MB7198.namprd11.prod.outlook.com
+ ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
+ ([fe80::2c4e:e92a:4fa:a456%2]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
+ 12:28:20 +0000
+Message-ID: <071fef89-4523-4cb4-a3d1-f6246724b6e2@intel.com>
+Date: Thu, 17 Dec 2026 14:28:17 +0200
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 05/23] soundwire: amd: fix missing wake interrupt and
- group wake-arming calls in runtime suspend
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
- Bard Liao <yung-chuan.liao@linux.intel.com>,
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
- Mario Limonciello <Mario.Limonciello@amd.com>,
- "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
- "Harsora, Deep" <Deep.Harsora@Dell.com>,
- "Prasad, Prasad" <venkataprasad.potturu@amd.com>,
- Syed Saba Kareem <syed.sabakareem@amd.com>
-References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
- <20261217110108.3531886-6-Vijendar.Mukunda@amd.com>
- <sashiko-outbox-275120@kernel.org>
+Subject: Re: [PATCH V2 14/14] perf/core: Stop task events at reboot
+To: <sashiko-reviews@lists.linux.dev>
+CC: <linux-perf-users@vger.kernel.org>
+References: <20261216173958.102826-1-adrian.hunter@intel.com>
+ <20261216173958.102826-15-adrian.hunter@intel.com>
+ <sashiko-outbox-273639@kernel.org>
 Content-Language: en-US
-From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-In-Reply-To: <sashiko-outbox-275120@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Adrian Hunter <adrian.hunter@intel.com>
+Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
+ 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
+ Domiciled in Helsinki
+In-Reply-To: <sashiko-outbox-273639@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5PR01CA0018.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:177::7) To CY5PR12MB6252.namprd12.prod.outlook.com
- (2603:10b6:930:20::17)
+X-ClientProxiedBy: DUZPR01CA0143.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4bd::8) To IA1PR11MB7198.namprd11.prod.outlook.com
+ (2603:10b6:208:419::15)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -105,138 +138,206 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|DM4PR12MB6472:EE_
-X-MS-Office365-Filtering-Correlation-Id: eeaf90e3-28ea-4d5a-0065-08df5c389bbc
+X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|DM3PR11MB8758:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0f6fee05-bb5f-49cc-b859-08df5c393c3f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|22082099003|18002099003|10067099003|261009223027099003|261022075727099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	tvZPDtefutN6OymWxrp1SMHQOIq1Gpj65aCOJYxLQKjyv7xhhzO7eQbhoOd8y4C4bTEgYc67vddsabVRCO8bMu8j2tdJYFPixCe5G70AbmpUTHex5HN/Mhsj0BZgyW2kaoZo4X1AVLWep4ys4UgpTpq/Q6R8D1ZAUV4oEDUr6Q7OJKI/ltb/RkVjbbdwZpsPhcpzmZ6PWP6OiDoo1dFEPe4htVrEKKdccjExAzJm9WGkRpc3uQFDNc+JRJvfVD1ogQ9xz8jGIHnB9TztlSEbRYXQ/0hq4BHI69/rTIkkcpuVQA1N3wgZjFgV9Y4Jhqwx0FVpaKdka48KusjRLKBx7ZfLBgBnWuTkG6qT/mTWDxGCCps86JkhiB0DrNlYpx1ZHBneb6lzT0+C56lAbOrbz2giElgPqCkYtouw3/9Y3Cx5mNaKA/VJh7owgIJMnag5i3mRYbfEMpK10OdU59+MAm0wJLZVQtmZMhDo34R0HMt8qADdMtoRLTN/r0Ldx6IeJpdZPhLkJ6UIVaIBw7YT7Kh1xe+QemwBY5sYs8bsm/Z4GJXYoh8BZYRKFFXi5fZix5FPKWgBZI9k+6Uiq1OoS4Ww0Kd2QDaomppZQtD3Fu/p7zU3nvAPMddcIZOpnQXUfDYFulr8nba03X29Buj9GqPO+XWc+ruHlMFdC30qrO0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(22082099003)(18002099003)(10067099003)(261009223027099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|376014|366016|1800799024|22082099003|18002099003|10067099003|260925022911599003|260925021911599003|260925021311599003|261028144727099003|261021121427099003|261102123227099003|261026121527099003|261022105027099003|261026140227099003|261022075727099003|261021123027099003|261009223027099003|6133799003|4143699003|56012099006|5023799004|11063799006;
+X-Microsoft-Antispam-Message-Info: 5w6xj347A0+5EvWbnn3SIUWbc//9vvmDRAxqNtBNDnv66BcmZQJeDLoQjwdKgo04Ln2j9fcsR+dAD2XAsgnxvk9n0gFfdkkAlpw50NMqVt8L0Ed6Vk1rji+kkYsgQYgHp80ceAdEyovEnPYribhVMOPL8FSvgGItxS1u/i7fYF34NbdzjrqvwytwUjMCzwe8iifbraKqU5QzbNIqPKu4I1RwiRt42qsj3eFBiHsdN2Ch6gTbyVJs2U0172i9E0LBCgyO9buk/SfuELaYgW/Bq1xcoNQxaDfyHq901gvSCCY67CkUFc1XTuMQVMZglBjbw5uDFlxO2hnUSIQovjHL7LbON1Ziu1u8yiYz11e4tOgAlIRNCj/fyKJYpQxwjXveXbOxnV8MLCn5lAzvxsc2/2VRmjI6E4Jw3MtMOG+5JuyMhMV3XsJ19LPs9Y9MWESiV5/pGVFQ7bmPLOHIP6q+z35Qa24WmC8OVjXipTsdfLZYxTCeYfsEPayQhHZPX+kdJM9yaHhjLBipIM/rCA801yTJDhLwBN6iLcfiZK2MXyZyJCh8qfvRmyzW8GMY19WlGsqUY0Rexs1zcOVUp3sW3CMaF5zFppOzM/52Y3y4QqUlG/ZJPJmZbaYeEEy+wBN6e/uvr/bo6WzJvU91dQV3yIG+CXxkGw1hylCxPzBKIm8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(1800799024)(22082099003)(18002099003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(261028144727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261022105027099003)(261026140227099003)(261022075727099003)(261021123027099003)(261009223027099003)(6133799003)(4143699003)(56012099006)(5023799004)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VmVyT1BJYlBEVW5reWF2SjZKKzBUZTd0RThDc1Q4Q0RXVC90TzJ2a0R1UlJU?=
- =?utf-8?B?d3RTcjF2ZG5TWXJJdjM0SXMrL3Naa1NkY2VqS2FZQU5YQnZtSitKUWg3VDdv?=
- =?utf-8?B?RXNSMmtzbFU5U2FFQWo0SkhpaEpTdXZXdkR2WHZuZllzZ2l2aUxzdGJCNWhz?=
- =?utf-8?B?d1BzTUNhN3crZTkxb3Bybzd1VTVOZm43S0hFVUt3SERRNWhFOEpKWnFwQzVS?=
- =?utf-8?B?MjQrNkM1bWpoMlFEZHZ4YnozV29Ua1RHVUpoWlR6RTViMGl0MlBPTmVtRFpU?=
- =?utf-8?B?MFhUMEVMUGNRY1BNUWZ4UkJ2M1lrRmpSbG5CUEF0NXoreE9NR3dvK09pdER6?=
- =?utf-8?B?Z1dodEdVOWpCM3FMd1pTTi9DYmQrUDdZcEMyaURRSEEvdUROSEpzZUM5NFR3?=
- =?utf-8?B?QWJpaUg5K3NYZlNIcFhkVmtkODZhWU82WWlobVcyQWVaaGgzYUhQaUE3WldZ?=
- =?utf-8?B?Y1lqczVwYUpJeVdmN29OVnZxcnU1eWlEL3hvTDRPU3l5em5NNmR1SVBOR01i?=
- =?utf-8?B?TXRya3dVZm1XOFBKRmVpZTk0TXk2eVpoWm1UTVNFTlhDbEc2b1l6U0Nia1Vu?=
- =?utf-8?B?Tm5MY1hKT05rUjBVUGpqSHFFemtJYTZvZnNKODFWNllYWWoxWkhLNFRiVTVr?=
- =?utf-8?B?NlFjNGpzekliWVJMS1YwZWJpQisxUXJQOG9OOURseTEyaFhFRk1ST1pGS2Qx?=
- =?utf-8?B?enhDUE5ISmwxckpkOUo5UEtlV1dTaldKaWU4Z2JMSG4wdHdDSUhuQlF3dngv?=
- =?utf-8?B?SEhzZGdseFJGWlBoMnVCekFpemwvOVBxeWIvY1E5SEFTL2RwNW94bXpjcjJV?=
- =?utf-8?B?MGE0T09MTURMNzNuZXVvdUQxdHpPUW92QUs3QVdWWVVCa0s4YmQybDRCT3NI?=
- =?utf-8?B?ekdXSVU0UkNPYWhZK3FESTFEbSt6aVhMRG1aMVNDNFNLRDBObzhmc0R1M0tN?=
- =?utf-8?B?N2dBZ2lUeGx5RmtNSG1UTlZuMXc4V3NlZ3krUVBEZGs5b294WmxvS2F0eHJ0?=
- =?utf-8?B?K3p0ak9QaVJWamphVmhSc1BiTTR5V2hDWFRvZjZtQTlXS251SHhUZ2M2akZG?=
- =?utf-8?B?Q3dQRHdPQWdOV0J5bXdVRmRVeUp5QjFCM2dhWnRhZ3M2U3hWUzJJdzJZSTc2?=
- =?utf-8?B?Nkk5TGlUa0V3U1QrUTRLUjdDdGV6QjRZRnZUS1NaRG5yNkQ3M0xDcmE1b0hl?=
- =?utf-8?B?SWhPc2tVcWNFK0pvekhRMzMwbkkwUmVTcjNCSldSVFA4aGZmU002Qk51NmNm?=
- =?utf-8?B?ejZoNjdoTysybjY0d0pXalNBZkFVZ0kvbFNqbmlON3lscVlmZG11RDMvWFFS?=
- =?utf-8?B?eXgvQWhnbzF0TkkzSWpuUFFrWGZqUndUdTd2SjR6R2NOYVg1TXRMcFl3MGZs?=
- =?utf-8?B?cG5yYk1yZURodTk5TFJ0MnlUY3ZTemZTT3RCNGxvSnd6aExEeXpwWElrN2ds?=
- =?utf-8?B?K2ZrMkRseUxobjZPQy85Q1NYWG5FY0I1M29sTld0SjJhZlVINzBaeDFLVnNB?=
- =?utf-8?B?M0FaT215RitnRk1HT1ptMmIxV3k1MGdyRnRjRGpTck8vNWl0ME4zcktEMXl5?=
- =?utf-8?B?bG1XaW1zN2ZnbFZrZmFoNTFEWFFsWWFHUUxVN2NnOEtOclhhdUo4c0Vva0JK?=
- =?utf-8?B?WFZjN0NKSmRmc2ZJK3UyS2c1ZWUxNENKMS9yUENRZ1ZMeUYrQnlzUTJPcURS?=
- =?utf-8?B?VVpIa3Y3T3pqVDJ2R1FaeW9SRVIwRkRrT09iZGpwVzBaWE41QXd5RWw1ajlj?=
- =?utf-8?B?b1JWTklsbzFNZ1ZVNnRSb0ZrMzY2WlhKdjF2ZExkTFRtVU1KQ2VYbU5xaEVm?=
- =?utf-8?B?RjZKSCtTeDBiRG9qSlo3MGErVGYvN0cvekhRTHI0b2ViQ1VYdHd5RE1FZVRk?=
- =?utf-8?B?cTlGSTc1bmtVQUc5RDR0ZFZRa2FPdTVJZ0ZNanFNaWdOd3N3SExUOFJYY3lr?=
- =?utf-8?B?bWYwcTdEcVFuRVgxQkUrNEVCS2FCcHdtSVQ5SHN0aDF0RUNxR3JNVmVISlVp?=
- =?utf-8?B?UXlsS1kyWkhXbkxXVmJtTWlGbmJIN3NxZ25QVWpjbERKYzdGaVRmcTVOR1hs?=
- =?utf-8?B?bWtVN0FCNFNkemxzY2JpUTBKR1I1bm5tOWtXWVI1Rmw2MDlZcGhFSXU2cHNS?=
- =?utf-8?B?Ym5zTFJZMlRic1dNOW9YQThGYjY2dWN4YVhHTHVheHV5MGFFbFRna1ovaldK?=
- =?utf-8?B?djVRUTB6dGx4Y0tJdU42My9sOVNWWDF5bWVEaTBZdVRmZHBoTTlTdVM4d0RO?=
- =?utf-8?B?aHJWU1pTRlNxaW9HNS9XZlFPU3dBN1NFdFJSTDRsd25ZaE00NkF5ZXYvTlVa?=
- =?utf-8?B?UHN6T01sT3p4WjF1aGYvU3lYM2NkL0Y5cTBveUIrZzhuV1pWMGx3Zz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: eeaf90e3-28ea-4d5a-0065-08df5c389bbc
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dVpaZG1VMWpnTGw0amRWejJmRW5WVENzaENhLzM2N2ZLWHk5Mk8vZFc3ZWt0?=
+ =?utf-8?B?S2tHRUs3M0l3VHovRlhGdWxVM25oeUJvaVVQVGRtMGR0TUhFRHRLMkhVTmhq?=
+ =?utf-8?B?UUZoTm9FZWp4RTM5WDRnT1p1V2hXbTR6UVR5RjFielZMczZtR3F4N1pDV2Jl?=
+ =?utf-8?B?RUVYeCtTdExJelVUcVF1VjhXT2MxRWp1VWNkQ3M1S0JxTVZxUGRIbEQzSXlL?=
+ =?utf-8?B?U2RPcEVrNjBtVHZZS1ViVEYyWGFPVFdvQkdnUjh5c0xNS1E5RFJ5djY0WlJ0?=
+ =?utf-8?B?R3dIU1VmY1lBWDI0THZVSTNvZ2lyVjFQWC9ncFZSek1RMEg2OW5LMDRmRHFq?=
+ =?utf-8?B?YVlrYWwvOVlSd2cvak1FbGpwM1l3eUlWMTFrNWhIMGV2R0ZMVUltYm1tK3hB?=
+ =?utf-8?B?UTZFeTh5b1EyWFlnUzhMNG9VSXNyYTZURjZjc0JzRnU2QjNwVEtjZEI1dnhC?=
+ =?utf-8?B?bHdUSHd2SEI3RU53QXI0WmlEYVQrUzhxOTFlZ1h0Vi8rSGNBMjZGd3FHcU5P?=
+ =?utf-8?B?akt3VWphMEJaZWwxbG1RVzZCNWlRdkU5bVFjdkhualA5OGRpQnpvRHFXa1ZC?=
+ =?utf-8?B?VXQ5clRyWHFNZEJaZjVKVGJ4N0Z6UCt6RVpHb1RKcGpRMFk2ODhTUkxLUVR4?=
+ =?utf-8?B?dFI0eFN6dFhGZmZWV1ZKUzBDbnRlc3FoU1A2UWowU0tITTVlbTlEbER5ZnZM?=
+ =?utf-8?B?L0UzYmNYWFJiemVGbGRsV2tTUDJCTXRVb0l4ZTNiSHdxOGNJU09ScWE2K1cr?=
+ =?utf-8?B?cTJqU2tkZ0s4L0lRcndGaDd2TWg0TFkxMldPNkV1RDJaN0tUME5KOVhIbDAw?=
+ =?utf-8?B?ZVdLaW4wbk94bWpJQ3d2M1JKRjY1bnFZTWpndEJRZ3U5WkdQeXBTamJGNm01?=
+ =?utf-8?B?STVpcjVRQnVjYkpSaVZOdVBQdFZkTzlQME15M0QwOGZVTmM0UTZjUXRYVk1L?=
+ =?utf-8?B?NHNXYldLU2xjZW1uOEw0NjNtMWFYek4yU1FIZkhiMGRlaGw0dUdnVjc2VU8w?=
+ =?utf-8?B?SEx6d0p1Rmt5Vkk5cGIzMXd5RkRRUUo0UjFMMGxTNENyVDRjc2NSZTJOeVZj?=
+ =?utf-8?B?WFVaS0tjY0NvbitOWlFkc2hxb01oRGtPb0VkTUFBckFEODdZaysrWkZWZ0Zm?=
+ =?utf-8?B?bVBQTy9DYkRoaXdhVFVlZTZhWmxJZjZnMzdVbzdpMWMraEE1a1ROSWNydUFu?=
+ =?utf-8?B?cW9vREZna1NGR09hNlhLcTNkZndoMUdBYTAxVnhpMGthVmg1R2NHbkNNOUMy?=
+ =?utf-8?B?ZEtrNitwZklHTUhSUHpYOUUyZXFaTHdFSnM4YWplaThPUGd1WXlkOVpHK29X?=
+ =?utf-8?B?WktVTlBtUWJhRDB6Y3ZITUNlcStBZnFyUlZVdk9PWXFWRXEyS3pUSy9LZm9s?=
+ =?utf-8?B?bEY1QVNWSm1uUlRtajd4N0pyckpsUGg5dHI2OUpHRmM3MExlMy8weVhYeUdJ?=
+ =?utf-8?B?cTBDdEhheUdVUXU4Y2M3MlZzZG9xZDVJcWFycVJBY1FBdjFYRzZvTEtwWVJw?=
+ =?utf-8?B?MVlnNkFySWlDcWdCRUtuUXFUbWh4WEZROHc2Z0NYcjRSWFNQaWtLL29jNmxV?=
+ =?utf-8?B?TTdJWmpiWkZ1ZG9hSlE1QzJWVGJ6VXF3cUZLb2h2QWVlR2RVa1JtTEVmTXAw?=
+ =?utf-8?B?ME5yVkMxV0ZYYjhCY1p5T2kwNUw1UHRUVDN6eEkzU3hmRnF1SXNHSllMQjl6?=
+ =?utf-8?B?dnhVOXJ2OWJWNjd5TTZpTEVLTTY5Mkx1ZXJtMVNXL3EzSFRDYzhScDgzRHU5?=
+ =?utf-8?B?djQ4R3JZcEhkbG1wVTM1dHZsL21USThQRExodCtYaXdqWGtudzVrZnVmYVBn?=
+ =?utf-8?B?UU1FYmRyU25KeWR4VGU0bGhnNFJmK3g0QUxCcTNXa2FTV2pxYVpEVmdINHZo?=
+ =?utf-8?B?dVFKQThJbjlvYmpFWFFwME5Fd1dZMWE2Sm55UXAwb3JsdEZ2RlhvRHVBcGs2?=
+ =?utf-8?B?SDV2aEtwWDEyZTJLN2M0T2RNQ3JlRjRhdnEzTXJ1Ly9oV25tWGozeUE4Ti9Q?=
+ =?utf-8?B?RFhxUHppUHpjeWpQNUl1M240VXZLVjI4b0VKMmlvNWdLQXFiMEFCTXEzbk9r?=
+ =?utf-8?B?dklKa0hsWVd2eDlPODFLUlBMdVdqaU5HYUcvUkcveVlVRnROSjNTYzgzdjh0?=
+ =?utf-8?B?aW15YThneDMwM2JNcXkra241QmtLSnByTTBvNmtVNW5hUVdWZ044V2ZnZlY1?=
+ =?utf-8?B?TUg1dThaSHJBcTQ1dVk0RnNTNkJrUG9rbHc3MnlRVU9hOTg5WUtyVmpNSzg5?=
+ =?utf-8?B?U29BV29vN1hhVW1LK1p1cTZkc2pPcDl6VysyUVY2QklaWno4NWpYNzBYenFR?=
+ =?utf-8?B?NVlCeGpxSy91VjFzQkp2Qmd1b0lueFM0YWxwQzduSmhveCt6blpZTmhmMjl0?=
+ =?utf-8?Q?2LicRUSDCBq7N8Zo=3D?=
+X-Exchange-RoutingPolicyChecked: JBQMGzjOrqMN24vOhshu6jVGY4/6EUo4UxBd+0FtjPxNe+8xi9C1C/gcwZwvgzhlrNCmu+uwPDvu034OcdUCosiabJb8K8+L9bZirXD9M/dqyHtfSTMXizuMkRaBG2z9NiezpVDBGtASDMEfiti55GIl98FZ57lFr1I0/A78+j+BLvg+AqKFKShkVKtBkDWZf9h6m+h+l/c1Nc0AC3mi1ltLzkfNg2LQGrze4qSs0o67SNsw4JnKMHHXq0AlwebXur64Rd15yTuVKmjun6gN1rO/ml9kaNLCdhEzRs/Zb69NXkmkLd3dppeO0QbUYeJZHRKOinMuMzlgUnmgZyYxoQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0f6fee05-bb5f-49cc-b859-08df5c393c3f
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:23:51.3841
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:28:20.5549
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: OBT9EYTepzLfMSYf2dcABmTAfq4iJhie7QAU51efFi473OValTN43gJrjNpzHkl8o0zKdzXd8EwqNgduiFYQ/Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB6472
+X-MS-Exchange-CrossTenant-UserPrincipalName: DGz8RMUw5Vd0EP/byADR/1jPmg1/ZcapnXY9pe0CCtD1afwVlKjHozzKNPZgZLPZBU3E0e5bCI91xlM2Z/EvFQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PR11MB8758
+X-OriginatorOrg: intel.com
 
-
-
-On 12/17/26 16:49, sashiko-bot@kernel.org wrote:
+On 16/12/2026 20:09, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] soundwire: amd: amd_sdw_wake_enable() ignores wake_en_mask
+> - [Medium] perf/core: missing cpus_read_lock() or smp_mb() in
+>   perf_reboot()
 > --
->
-> commit edd63d74b64beacbc9e6106791b98b1c9481a855
-> Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
->
-> soundwire: amd: fix missing wake interrupt and group wake-arming calls in runtime suspend
->
-> This commit moves amd_sdw_wake_enable() and amd_sdw_host_wake_enable()
-> after amd_deinit_sdw_manager() in the AMD_SDW_POWER_OFF_MODE path of
-> amd_suspend_runtime() so the interrupt-disable sequence does not clear
-> AMD_SDW_WAKE_INTR_MASK.
->
->> diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_manager.c
->> index 971ddb69dd78e..75ad4b597d608 100644
->> --- a/drivers/soundwire/amd_manager.c
->> +++ b/drivers/soundwire/amd_manager.c
->> @@ -1454,18 +1454,18 @@ static int __maybe_unused amd_suspend_runtime(struct device *dev)
->>   		if (ret)
->>   			return ret;
->>   	} else if (amd_manager->power_mode_mask & AMD_SDW_POWER_OFF_MODE) {
->> -		amd_sdw_wake_enable(amd_manager, true);
->> -		if (amd_manager->acp_rev >= ACP70_PCI_REV_ID) {
->> -			ret = amd_sdw_host_wake_enable(amd_manager, true);
->> -			if (ret)
->> -				return ret;
->> -		}
->>   		ret = amd_sdw_clock_stop(amd_manager);
->>   		if (ret)
->>   			return ret;
->>   		ret = amd_deinit_sdw_manager(amd_manager);
->>   		if (ret)
->>   			return ret;
->> +		amd_sdw_wake_enable(amd_manager, true);
->> +		if (amd_manager->acp_rev >= ACP70_PCI_REV_ID) {
->> +			ret = amd_sdw_host_wake_enable(amd_manager, true);
->> +			if (ret)
->> +				return ret;
->> +		}
-> [Severity: Medium]
-> Should amd_sdw_wake_enable() check amd_manager->wake_en_mask before setting
-> AMD_SDW_WAKE_INTR_MASK?
->
-> Unlike amd_sdw_host_wake_enable(), amd_sdw_wake_enable() sets
-> AMD_SDW_WAKE_INTR_MASK unconditionally.  Previously, amd_deinit_sdw_manager()
-> cleared it afterwards, so moving the call here now leaves it armed in
-> AMD_SDW_POWER_OFF_MODE even when wake_en_mask is 0.
->
-> On dual-link ACP 7.x systems where only one link has wake enabled,
-> acp70_enable_interrupts() in sound/soc/amd/ps/ps-common.c enables host-wake
-> masks for both links if either ACP_SWx_WAKE_EN is set.  A wake signal on the
-> wake-disabled link can then cause spurious wakes and runtime resumes.
-++
+> 
+> commit b29eb758ebd87d9177552410f1bd749f422a906b
+> Author: Adrian Hunter <adrian.hunter@intel.com>
+> 
+> perf/core: Stop task events at reboot
+> 
+> This commit sets a perf_shutting_down flag in perf_reboot() so
+> ctx_sched_in() stops scheduling events onto the hardware, then sends an
+> IPI to each online CPU to reschedule its contexts and take active task
+> events off the hardware before exiting CPU contexts.
+> 
+>> diff --git a/kernel/events/core.c b/kernel/events/core.c
+>> index 3f66e3184d809..7af1f8ef92d0d 100644
+>> --- a/kernel/events/core.c
+>> +++ b/kernel/events/core.c
+> 
+> [ ... ]
+> 
+>> @@ -15582,11 +15589,32 @@ int perf_event_exit_cpu(unsigned int cpu)
+>>  	return 0;
+>>  }
+>>  
+>> +/*
+>> + * Reschedule this CPU's CPU context and current task context, for all PMUs.
+>> + * With perf_shutting_down set, this takes all their events off the hardware,
+>> + * but still leaves the contexts scheduled in, so their state stays as usual:
+>> + * the contexts are active and the task context is cpuctx->task_ctx.
+>> + */
+>> +static void __perf_reboot_resched(void *info)
+>> +{
+>> +	perf_pmu_resched(NULL);
+>> +}
+>> +
+>>  static int
+>>  perf_reboot(struct notifier_block *notifier, unsigned long val, void *v)
+>>  {
+>>  	int cpu;
+>>  
+>> +	/*
+>> +	 * Tasks keep running until the end, so removing CPU events is not
+>> +	 * enough. Stop all events from being scheduled in, then reschedule
+>> +	 * every CPU, which takes whatever is active off the hardware, including
+>> +	 * task events. A sched-in already in progress on a CPU completes before
+>> +	 * the IPI there, and any later one sees the flag.
+>> +	 */
+>> +	WRITE_ONCE(perf_shutting_down, true);
+>> +	on_each_cpu(__perf_reboot_resched, NULL, 1);
+>> +
+>>  	for_each_online_cpu(cpu)
+>>  		perf_event_exit_cpu(cpu);
+> > [Severity: Medium]
+> Can a concurrently onlining CPU miss the __perf_reboot_resched IPI and
+> still see perf_shutting_down as false in ctx_sched_in()?
 
-Marking as false positive.
+[...]
 
-For ACP 7.0/7.1/7.2, wake IRQ assertion requires both the wake enable
-registers and ACP_PME_EN to be set. ACP_PME_EN is programmed only when
-wake_en_mask is non-zero (further down in the same suspend path), so
-setting AMD_SDW_WAKE_INTR_MASK unconditionally does not assert a wake
-IRQ on a wake-disabled link when the device enters D3.
+> Wrapping perf_reboot() in cpus_read_lock()/cpus_read_unlock() would
+> serialize both on_each_cpu() and for_each_online_cpu() against CPU
+> hotplug and order the perf_shutting_down store before any later bringup.
 
-For ACP 6.3, the interrupt re-enable block is already safeguarded with
-an explicit wake_en_mask check, so no spurious IRQ can be armed there
-either.
->
+By the memory model that is right, but it cannot happen on real
+hardware, so it does not justify a new version by itself.  If there is
+another version, I will add an smp_mb() after setting the flag.
+
+AI Overview:
+
+perf_reboot() sets a flag and then sends an IPI to every online CPU.
+A CPU that comes online at that moment could, in theory, be missed by
+the IPI and still not see the flag, because nothing orders the store
+of the flag before the read of the online mask.
+
+What matters for the importance:
+
+ - A CPU has to be brought online while the reboot notifiers run.
+
+ - The new CPU reads the flag when it first schedules in a perf
+   context, which is microseconds after it marks itself online.  The
+   flag would have to stay invisible to it for all that time, and a
+   store becomes visible to other CPUs within nanoseconds.
+
+ - If it did happen, that one CPU would keep its task events on the
+   hardware, as all CPUs do without this patch.
+
+AI Analysis:
+
+The window:
+
+  CPU0                                CPU1 (coming online)
+  perf_reboot()
+    WRITE_ONCE(perf_shutting_down, true)
+    on_each_cpu()
+      reads cpu_online_mask           CPU1 not set
+                                      set_cpu_online(cpu1, true)
+                                      ...
+                                      ctx_sched_in()
+                                        reads perf_shutting_down
+
+  CPU hotplug is still possible here: the reboot notifiers run before
+  migrate_to_reboot_cpu() calls cpu_hotplug_disable().
+
+Why the bad outcome needs an impossible delay:
+
+  - For CPU0 to miss CPU1, CPU0 must read cpu_online_mask before
+    CPU1's online bit is visible.  CPU0 has already executed the store
+    to perf_shutting_down by then.
+
+  - Between set_cpu_online() and its first ctx_sched_in(), CPU1
+    finishes start_secondary(), runs its CPU hotplug callbacks,
+    becomes active in the scheduler, and switches to a task that has
+    events.  That path contains many locked operations.
+
+  - So for CPU1 to read the flag as false, CPU0's store would have to
+    remain in its store buffer from before CPU1's online bit became
+    visible until CPU1's first sched-in.  A store buffer drains in
+    nanoseconds, and taking an interrupt drains it too.
+
+The memory model does not bound that delay, which is why a barrier is
+formally needed on CPU0.
+
+Fix, if there is another version:
+
+            WRITE_ONCE(perf_shutting_down, true);
+            smp_mb();
+
+  With the barriers that CPU1 already executes between going online
+  and its first sched-in, at least one side then sees the other's
+  store: either CPU0 sees CPU1 online and sends it the IPI, or CPU1
+  sees the flag.
+
+cpus_read_lock(), as suggested, would also work and would also cover
+the existing for_each_online_cpu() loop.  perf_reboot() may sleep, and
+perf_event_exit_cpu() does not take the CPU hotplug lock itself.  It
+adds a lock dependency from the reboot notifier chain to the CPU
+hotplug lock, for which iucv_reboot_event() is a precedent, but it is
+more than is needed for this.
 
