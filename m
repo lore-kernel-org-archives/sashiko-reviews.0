@@ -1,66 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518138;
-	b=mCser6SABJu7VZeNe+pQJIfO1bGh4MmSHopoSZB1jo0twmaSLBqoHqJxZFb84KWZcS34
-	 UKHQ8W4S9EqqsScpakkMpJyr+46Axppe0WOEyJipGdsHk7FN5qXkcF0iKt8/jStgDt4MT
-	 VRPyCOq9bIvJO5IPnwqzzGgYU0VcnN23xCy0NJiBTOc9x6MvOIqyCxERLtQF3GgPVlC0a
-	 yHMOxe2KAyj88vu+0aJx3ISmjb4D+YMVYKdF2AvjMuggO9fb3ytyKfzLNiEZnG4HN3Tnn
-	 rVzyy1eQ3VnhlACEux9Q7ojNAlXwUE5mcx8GwhbzfE8Ft2MM4gOF+6hbUKcJUeEsZUQ==
+	t=1797518270;
+	b=ZgPMylV+IQ9IWihSUWOTJilwYqqxMiZ2ZJtbYD53nZB8do6es44fJwEnxzDIGidQfF15
+	 DtE1fBKJikgSmvOtbofyTkYiC1DJyEkraWgUh0t8fJhk9U5UU5WIy2klLGlviV2UmQmnO
+	 6z6o8k7Wd+dXilGeUnxR+dq+3l93qjFV1pO6EBmqjZkqIWFTZeMf/bDmKlgMNQK6yJKDP
+	 meLqY2yx6dAxbmWS3Oy1w23/B/V2i+29g9cZD+5KF7Z1oklvRLw9zK+QNIo+uGQENy+I7
+	 ZhGg3rxOyW06IdtmlobQsMb5jt0T++qZw7XKGtySM23f7cb2fRefkQX/fJqKJX87Avg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518138;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3naCSE7BmLKphZWs9MRX74mLys33qD1bpYyBVtYmYdk=;
-	b=IjbT7jQ3PKrV8A5e6oAdjN9cXSQqqqYTda6bM/79xux4T2WiBnpOF9OMLkcp9eWZ49I/
-	 xBBpIK8RMKB0iWr60lulKNpqxdt/xnyubmL2Z/VLz/JLwR5G2znemZPjm85SfuqmyWa2f
-	 UI/TawZyHJhmc+unYv9nzECoRjZjEUErnRcl1GAM46bdQx4e5JXFYt6fKPf729w6+ugqm
-	 31weYiFmcmNUjrrcXvFBtzxmA3s6lzDTcGmQsW3UIGA5nKCxZRDUUxJZ4inKAd0ZSZXR/
-	 rM1LrGuO1lK1L+KlwdSl/q+0brhS7EmyR58Vxw7cJ/gpwnBojV5MeCdoLHF18Kx1zkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518270;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=1k1H8Jj7eEJUUv4NdDixTSl5qe/2GVdeUp9yPloFQn0=;
+	b=Wf55DrKK8d4aqd+m4hcJDHGtO3kS3EmBzCOrA21BXFc4nZ1zHmbPrD2mSdwoXyZ48ANj
+	 wQoIUJwLrvlkYpblAkg5rJ643Rmpub/Bc1iMtyvZYByM2RZsVs572JXdw5BFdCCNO+0VQ
+	 vPQHQ1ToQj5rYKK0FjeIRxWPmM/W6O4L058EhyUWsmGZLFHneO9jLwvAj62tbndoz4b0I
+	 /o5SiQE29pcFXDin33m9ih/WLD+RxnZqJqmiBl7wNZplpJMevnnsByxDKfuaR0hHSEJI+
+	 h+rL2CbojVHPj+p9pvasmaPceamrf+Iu7gxFc4xcoDXUcO09bYqn0fbh7yaVrSXmykQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=ZNcXrKwN;
-	arc=none smtp.remote-ip=212.27.42.5
-Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [212.27.42.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eVMw0/rL";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A743F606A323
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 14:35:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A743F606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FF6606A32E;
+	Thu, 17 Dec 2026 14:37:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=ZNcXrKwN
-Received: from stf-laptop.peak-system.com (unknown [IPv6:2a02:8424:8fef:6e01:4eab:56c7:78de:7f5e])
-	(Authenticated sender: stephane.grosjean@free.fr)
-	by smtp5-g21.free.fr (Postfix) with ESMTPSA id BBAB55FF88;
-	Thu, 17 Dec 2026 15:35:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1797518136;
-	bh=czcmEDgxiNbdgX7kmnphiFEFYwghHA2dCsaiyh75H3s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ZNcXrKwNcU1HCQ3sK5vKkok6ON7zq2CgJAIfnbb19aBHV0Y3SQVJE1oYZmKbLPBy0
-	 EQEfWYK3Ew7hnfHe/K9rJUEx09gfW/kNqFOrsXyqWghg+ToR6R7hPijV7AAdgVSTu+
-	 tO3/2Kl+l62WJX1bJrB3tPDnkr/A3lb0EP6rJlDDue6lXO354aCozyM2MRNBw/2DlF
-	 L3/WN3pt8FAXuj966iP9r3g7+BRL0mN+AD59Y2CvtkGR0T4IT9Uxc5hQ3oesuxfPDm
-	 JXFExdF3JCBWtX/u/4qXdur/l0B7IsZlLhBrudH5zPCoWRfPO3eGmSjDWryTCkivOe
-	 EhOZkIObyc91w==
-From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
-To: sashiko-reviews@lists.linux.dev
-Cc: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <s.grosjean@peak-system.fr>,
-	linux-can@vger.kernel.org,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Subject: Re: [PATCH v11 12/15] can: peak_usb: don't return an uninitialized PCAN-USB CAN channel ID
-Date: Thu, 17 Dec 2026 15:35:01 +0100
-Message-ID: <20261217143506.80808-3-stephane.grosjean@free.fr>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-270981@kernel.org>
-References: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr> <20261215-canfd_check_channel_idx-v11-12-f90986b7ff65@peak-system.fr> <sashiko-outbox-270981@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVMw0/rL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50C801F01566;
+	Thu, 17 Dec 2026 14:37:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797518270;
+	bh=1k1H8Jj7eEJUUv4NdDixTSl5qe/2GVdeUp9yPloFQn0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eVMw0/rL7S8sWR5mKG4LNulV9JIr/6hVkNUK7f6i1ZrlHC/WNZWwoSko+N/5g3DLW
+	 RWy3zBGv3pi6+NWJ6RxfZw5HYtwSV8vI7TviCgXvUQxzef2urSVKJSMCS+QgEUlg9x
+	 sctumBuCOJxenH2qcT/mzG74t43Yj8BPHpwUMr/Jo7P5pHoxAf8wb8yfokaLgmIrul
+	 6YIPdT+OklCfYxsjS1Qize813laN0Ex+HOoOn93VC4RSf9QmjQrreah5YffsuWrl+f
+	 4atANeHYcKa/GcSJfQPhou1/zMLg4IZtCTV+zEp0Jbpp6ptnVa/k6V2KxS3pwnRnUX
+	 FqDEpXXUriaMA==
+Date: Thu, 17 Dec 2026 16:37:45 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>
+Cc: sashiko-reviews@lists.linux.dev, linux-rdma@vger.kernel.org
+Subject: Re: [PATCH rdma-rc] RDMA/counter: fix a double unbind of a QP counter
+Message-ID: <20261217143745.GA32164@unreal>
+References: <20261216063236.83899-2-mjambigi@linux.ibm.com>
+ <sashiko-outbox-272332@kernel.org>
+ <a968577c-3e50-4248-b7e1-d46aa0709486@linux.ibm.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -70,33 +58,111 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <a968577c-3e50-4248-b7e1-d46aa0709486@linux.ibm.com>
 
-On 15/12/2026 16:37, sashiko-bot@kernel.org wrote:
-> [Severity: Medium]
-> Should this return -ENODEV on disconnect instead of fabricating a zero
-> channel ID?
->
-> When PCAN_USB_STATE_CONNECTED is cleared during peak_usb_disconnect(),
-> pcan_usb_wait_rsp() returns 0 without querying hardware.  Because 0x00 is
-> a valid 8-bit channel ID, peak_usb_get_eeprom() returns a fabricated 0 to
-> userspace with status 0 and overwrites dev->can_channel_id.
-[...]
-> Checking PCAN_USB_STATE_CONNECTED and
-> returning -ENODEV in peak_usb_get_eeprom() and peak_usb_set_eeprom(), as
-> peak_usb_ndo_open() does under rtnl_lock(), would cover both operations.
+On Wed, Dec 16, 2026 at 01:06:45PM +0530, Mahanta Jambigi wrote:
+> 
+> 
+> On 16/12/26 12:16 pm, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [Low] RDMA/counter: KCSAN data races on qp->counter and
+> >   port_counter->mode.mode
+> > --
+> > 
+> > commit 24705141e1face98dc1e3a9e06ffab6558944882
+> > Author: Mahanta Jambigi <mjambigi@linux.ibm.com>
+> > 
+> > RDMA/counter: fix a double unbind of a QP counter
+> > 
+> > This patch looks up the counter by id in rdma_counter_unbind_qpn() and
+> > revalidates qp->counter under counter->lock in __rdma_counter_unbind_qp()
+> > before running the driver unbind and dropping the binding reference.
+> > 
+> >> diff --git a/drivers/infiniband/core/counters.c b/drivers/infiniband/core/counters.c
+> >> index a2c85840c501a..0d148e11190f4 100644
+> >> --- a/drivers/infiniband/core/counters.c
+> >> +++ b/drivers/infiniband/core/counters.c
+> > 
+> > [ ... ]
+> > 
+> >> @@ -616,15 +628,25 @@ int rdma_counter_unbind_qpn(struct ib_device *dev, u32 port,
+> >>  		goto out;
+> >>  	}
+> >>  
+> >> +	counter = rdma_get_counter_by_id(dev, counter_id);
+> >> +	if (!counter) {
+> >> +		ret = -EINVAL;
+> >> +		goto out;
+> >> +	}
+> >> +
+> >>  	port_counter = &dev->port_data[port].port_counter;
+> >> -	if (!qp->counter || qp->counter->id != counter_id ||
+> >> +	if (qp->counter != counter ||
+> >>  	    port_counter->mode.mode != RDMA_COUNTER_MODE_MANUAL) {
+> >>  		ret = -EINVAL;
+> >> -		goto out;
+> >> +		goto out_counter;
+> >>  	}
+> > 
+> > [Severity: Low]
+> > Does this unlocked read of qp->counter trigger a KCSAN data race when two
+> > STAT_DEL requests run concurrently? While one request checks qp->counter
+> > here without counter->lock, the other can be clearing qp->counter with a
+> > plain store in the driver's counter_unbind_qp() callback.
+> > 
+> > The new qp->counter != counter check in __rdma_counter_unbind_qp() also
+> > races with a concurrent bind to a different counter under that second
+> > counter's lock, and port_counter->mode.mode is read here without
+> > port_counter->lock while paths like rdma_counter_set_auto_mode() update it.
+> > 
+> > Using READ_ONCE()/WRITE_ONCE() for qp->counter (and reading
+> > port_counter->mode.mode under port_counter->lock or with READ_ONCE())
+> > would avoid these data races.
+> 
+> Subject: Re: [PATCH rdma-rc] RDMA/counter: fix a double unbind of a QP
+> counter
+> 
+> Hi,
+> 
+> Thanks for the review. These are hint reads, not the authoritative check
+> for the unbind.
+> 
+> The same-counter case is serialized by `counter->lock`:
+> `__rdma_counter_unbind_qp()` revalidates `qp->counter == counter` under
+> that lock, and the driver re-reads `qp->counter` under its own lock
+> (`mqp->mutex` in mlx5). A stale value observed before the lock either
+> returns `-EINVAL` or makes the driver call re-check the pointer, so the
+> race cannot corrupt the refcount.
+> 
+> The remaining case — a concurrent bind to a different counter writing
+> `qp->counter` under that counter's lock — is the separate bind-vs-unbind
+> gap. This patch only serializes unbind-vs-unbind for the same counter
+> and does not claim to close that one.
+> 
+> `port_counter->mode.mode` is a policy check: a concurrent mode change
+> only decides whether this manual-mode request is accepted, and it was
+> read unlocked before this patch as well.
+> 
+> All three accesses predate the change: the old code read `qp->counter`
+> twice and `mode.mode` unlocked in `rdma_counter_unbind_qpn()`, and
+> `__rdma_counter_unbind_qp()` read `qp->counter` before taking the lock.
+> The patch passes the counter in and moves the recheck under
+> `counter->lock`; it does not add a new race class.
+> 
+> `READ_ONCE()`/`WRITE_ONCE()` would be reasonable hygiene, but the stores
+> are in mlx5 and ionic, so it would spread this stable fix across
+> drivers. I can send a separate cleanup adding the annotations (or
+> `data_race()` for the hint reads) if wanted.
 
-This is how the PCAN-USB command helpers have always behaved: once the
-device is disconnected they return 0 without talking to it. This patch
-only makes the value returned in that window deterministic (0 instead
-of uninitialized stack bytes), which is what a stable fix needs.
+I’d prefer a correct solution backed by an actual stack trace in the
+commit message.
 
-Returning -ENODEV from the ethtool EEPROM operations in that case makes
-sense, but it changes their behaviour and goes beyond this fix, so I'll
-send it as a separate linux-can-next patch. Not changed in v12:
+Let’s drop this patch for now.
 
-https://lore.kernel.org/r/20261217-canfd_check_channel_idx-v12-0-adc1da3ca7b8@peak-system.fr
+Thanks
 
-Thanks,
-Stéphane
+> 
