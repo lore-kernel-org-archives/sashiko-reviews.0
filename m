@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501024;
-	b=p4t21JuB7bArll5NTHkIKsRD7voqQfKswnzncPhd3jzLX8Lc1tVjJZVsDOkrdfQUMGJh
-	 XIdG2ahVbvYDmQRTuf/HKTj+wNByeW+61oGI0/xlfPqWcIbm73K4wp6orDEfe10uNcTaD
-	 6waxEQA8EsKvoA1WoQmmNjXZRnB3SS4N8kpgTDkVhSr0o6qqXpEYzRmjjADYsb7AT0QFT
-	 irGDCf1/QsaGNW0M3M+MYL1IFFV2iiQhTmWgSXLeBFu5qANThaf33eBJGEMR36yTWFlgm
-	 2YRx5pF7ZxQubTWKFwgpnohys4sr1Ha522ee0wg5HtkHkd02EjkcAlypJl+x9VCQj+A==
+	t=1797501029;
+	b=M8G7OZeEN6GNZPawU/Ow/hnvDTOxwvCIrlracaEFeXY5fidQGtfh+2ZsZlF32CmkHXJr
+	 dS0AMAjSJ+H03+HOQpyu0o+HETnj+jDH6+KGgj2xGfRRwWtXZ8N74Y2qjpJnpjhV1/GMI
+	 HPOnVfQEM9gikSUb91JK/3qrVKE1kw9vFkDO8vOiGTwoPWEswLQgsheWQuF+p98yuDbRZ
+	 AR9HFqoEcF8t8X+b0msLK7BRIxhriCV2SJqwqpzY7FxaFb0GfkT5d3KTSw3nf8sxCz9dx
+	 xLEb+zJFAlBnGWftQr1epNqtpdyXcC5l1Ga2QGKGtv/43Wm8+VmlPYEAjnjSuet7pvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501024;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501029;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:References:
-	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ECuDUoh4Cyal3FTWYtxWWc8kTabUkoZ+Ivojyst+X/4=;
-	b=Q06SGVCnepTpzcn0IkKVquq0fG9KoIASrs9vyw8LFGHX9k3Kv3k+Npx2qDklZHDt+opt
-	 6hGga9zcOHBChoDPYOzQ8aqEt1rNJIG+BsFca5J+5H+uF4stvSUM09t3hr7qhMQwhqfgl
-	 6H36hIYQyfOf+06mt5fh4Rg+s0pVivE378/Z/nOCeZpUfyDpyN4n+ShWaNqU38sGr3aux
-	 artpcd9+68MorqMa7RgfzVlC2ZsUnHdFiOjDo636SROWFPAwglAKG/rQDPsUIks/IlkfY
-	 ym+Rl4DTprOC/naeP+IqwFRdmRYCc9NVf5E/aAeS4ut5erHFx4d6MIBzOIin8OiEo8w==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=uzMsUtRTihZgfBlXElW6D/IS+1C2sAulJQfj04MBOjE=;
+	b=aDlE1/+auwK8hgb2uuAxEalhSJXHtTAL8Ov21RJ9wCekd+S9J4bq5KXmGFx8JhOlcPnu
+	 7a6XVAXvFtXDmMGgeFRIMcAt6SgHmeSM93WffPypbOcTWjxLW0L5ephooA+siiOfiDLUz
+	 lM6FEPxiDfTzTzJsJPQr87Sejy71ASX+JUv10Pg78oKSISMJQZ9iEodjN5AIlmTLZear8
+	 o+Djpz+JXa4IIWczeRqt2F7YmRcJ5i1J2hGwkxVpKajZZHar6baSC1Cf35/74kKu7qybI
+	 LD+hmprb8oPKY4oJlHnYAfgO0QnRqtt8lmN500XIA+tS+MGbbV+QTgsXSk/szVoTrfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XFV5nRhp;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NLYCfVv1;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4B8606A331
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 09:50:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD4B8606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D4A3606A329
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 09:50:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D4A3606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XFV5nRhp
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so2991915e9.1
-        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 01:50:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NLYCfVv1
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso621526f8f.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 01:50:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797501022; x=1798105822; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ECuDUoh4Cyal3FTWYtxWWc8kTabUkoZ+Ivojyst+X/4=;
-        b=XFV5nRhplS9Ynm5bWgS6TK3aXXqV6Y9i8X+d/BjT6BK2tt3s1sw0/omW2NOaMS4ska
-         hhOFqESjD/J1fPABWJHUiRXceepqR0vlDWVEHOmf/frtiipAvzHHNnYxU185ouzIzLFa
-         8FaC3x760P7x8O2xdIsftXRZTSR0O4XxWqcDfOlHimXzgMwNJ5m8EHwzP5EuGNTl1wPD
-         hy8/jPEILllxvVNZktRkVKyzkkwKCQOgu8IZ55vpUBcOCEobw1MW9xABMiKXuAAsApf0
-         W+n2f8ltc5BUtIcHUsJmYEGyx7SvT8BuHvbuatEyjD/ZaMhNyyGFimBczC5dqiXg2CX7
-         QKIw==
+        d=linaro.org; s=google; t=1797501026; x=1798105826; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uzMsUtRTihZgfBlXElW6D/IS+1C2sAulJQfj04MBOjE=;
+        b=NLYCfVv1gIIhfl3rRHfqjgB4uGrh+RRxGsCd7SlW9Mf8A4WhmVS0gfgLj8MMMk9sMj
+         xrmLJSm5JSE22SM6Jsqm5CLHxS9CfkPMegwL6eoGgVUwlV5xryT+kYbLeMONwSQc8THc
+         MTIC6blTrJTqa1iv1+wzY2zuwtZ/5dxPcwS+L1p3smd14x0VD7onU0KirXB2aq8djn5m
+         l/1uDKNC2UwlYTvIADsbAsfaFHZQFjdz1M6p7s5ynn/CAZRHb7xXM3Uu6v26DdL3ZxWd
+         SneaDOaljINIJrlNjk+RAFbQcyAwF+98cYoRtRQcOSDRK5Ezhp8iM9Nbl2Sdm4o1VPDi
+         GIsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797501022; x=1798105822;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ECuDUoh4Cyal3FTWYtxWWc8kTabUkoZ+Ivojyst+X/4=;
-        b=BtyWhRwJcU5xdtjmLXpaUmSxvm63C68/G3R61OmaT4VAVU7n/yVCfWGPWGOMmKyqEs
-         y8hqBDC0qTpLX7vCPbOBrHZnVxlqwWTp4OvX90Y86PNiLDyXsAAtItjhcpnArU0jKhxE
-         5u5668fDO6tgI9QqTHlvpnruygrAMmPczPlU86d8ACnlK60M9fT/spJdpAF0mkJTAKWt
-         Y2hsbSHAJqD8Bj31tCPg10L20UT0fH75xelI1f8tSLRiQq7aGjQt3VDflwnvVLx5lOaw
-         hkAPexi/hXJ742IT0FKJm80EBWlXKPkn4IKaJ0QDMegM1ZI6DKROB2jtsTiL8/DxJS6R
-         GU7w==
-X-Gm-Message-State: AB4q+uHBz0H8U8v4lxHTvfxceEl7iym5xR+IzzOT6r+NoFSaCQhtWNAz
-	lq9fli8W6SftJUv/QSVu7Gy5umx7ulFSCr/VDudTsu8V9oWLJm06hGn5IWqVTfcBpTOM3BD0Dv5
-	s3D0O
-X-Gm-Gg: AZFdTZcPl+csVKP0Npbn2j+U3h6ipPIjo0aXamm2Md7oPmS2htsDoRzxY0sXZdfxh9I
-	k66VTa/QdmCzGPqv+l7LNZaVJi+96qD3pC7/it/CtLE6DrdilgqeUkbdVItAiIg3pbZenNTdn+R
-	k5LD4Aeg5LXZC/hLiSO/K5QnKglDYgyWu37J0fAG2sd0ffkpGDejv5peW8plyr2BmzEVq2P2geg
-	XCA4sX+mCbfSeeTY0KbS+Pw78KbbM9LKuKvhkM19ZFx6TJ77uSTErQYrHpf7unD31R5aXHWk4Rz
-	SwizMfWrf8pkVGjO3w9yGWRztKX1+1xeE9r3Wmn3rDGzlKHJZO3/xGxCmtz+3DpKgssD24vrRPK
-	xFM6Uv6okBDFYxBw+mknN9jx9oEQVU2L1aPTlJqUMLgh4szqxRahsRFMXcr2e6SUXGTTE45h0h+
-	in1/gWhuHWuzHKu6MsvprPdsQtHjW6au5p1pCH59ZQcvXAQpJUHfT41R+/sgpHsMT82isV41dZP
-	mX24V4W4Dt8dJ1rEiLguCnd4KVbAFLo+0i8M22lBx0tMErAbFLZWPlRqkFilEyFN0vL2ULhgYCi
-	cvQ81aitPuphuheAVyB5yhA1Al/oO63qlDlJkOMLiQ70uA5rybcsWceLRvSi5GG/Vc9YV5niKtZ
-	PTh7y9FvTdID6vN72yn/0nCNFcZyUB5fLz2V7/SUGzfN2NA/RxLI=
-X-Received: by 2002:a05:600c:3107:b0:4bd:971f:b858 with SMTP id 5b1f17b1804b1-4bd9e0dd1a2mr22402205e9.26.1797501022004;
-        Thu, 17 Dec 2026 01:50:22 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:67fa:886d:f506:99b3? ([2a01:e0a:106d:1080:67fa:886d:f506:99b3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8a50d642sm188715165e9.5.2026.12.17.01.50.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 01:50:21 -0800 (PST)
-Message-ID: <a0b096f1-255a-46b1-880d-36596b0f6070@linaro.org>
-Date: Thu, 17 Dec 2026 10:50:21 +0100
+        d=1e100.net; s=20260707; t=1797501026; x=1798105826;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uzMsUtRTihZgfBlXElW6D/IS+1C2sAulJQfj04MBOjE=;
+        b=E7SE+5wn2tuz9YqT4XJUSMzEq8iU/R92/+OJueNb7lGvNQF1pRaI3vJex53lf4x3Rh
+         dSgJxfX9qTMzoCX0ibxKpYg8WiZX5K6TpSZNpVbFQy8I1Pm5sc8ATwnjla3QYnhsrL7L
+         k5ky5Qe4erBFE5Y8XQauP3cQx9+Havnd6/gULEDUYiakivlnh84hIq8wA8rdUKrXiKkx
+         Sg9BINE+osrE1BKH7BweRO393L/+CQYpySKUdRMLF2Fz9gykcq6/4lxp5XDV/WhJrMO8
+         cYwjseWu5z8qA1rNcKYZmWjgCrj1Aa6Y1WcOjkugkkgRcykKf569K8xXIBcffzQv3mS9
+         L3dA==
+X-Gm-Message-State: AB4q+uGftiJWxnwBHBHLPct2mLTbg6ZY1napuplKBPbPdfj7S8leI/sH
+	umMm+ERUR7LCbdlKx6rAy+whYfP8OFh8mITy7IutwXhlzFXUDez9lKUIutq/2WbqixpKAcoPRvN
+	3obQ9HoA=
+X-Gm-Gg: AZFdTZfuZqrAXDL1ZeYmry8p8A5yBUNySUC20kJgF1UDzzGVGkcxs8PZr6kbGfnb3DM
+	qfa+LGoBgLnIzaFu6QGWDxp3DFhki91v1URQuo2IPS7+RO8l+IFSScJMx3rNko+RaU81nfhiKH+
+	vUHyTlzUwSfH+fQuwvyoNrFD26RA5rRau3VbFDBVKhpD0ifm51xqbVdVG4A0U5ODSM5J9cn025A
+	t+sZbAV8a6XiDYir9nDblPDYKQJspvIGL1kpoBF+KXNXrFED/Ago8EyO+oII02+P7OzGAcdhzoj
+	gRupbAr1lZgVIcWo7sTHtPcHraN+DuYWNeezrui65qZ/Iqjm/FNBvGUg8tAeEvny8MED86clVxm
+	Ye5bjErEJatCf3CUQ/3uk/qSMIv4R2xU+PDRjWVxaJNwOCr7RyadD1i4Zhg907lHmTtSqNWap4v
+	Nh6tCQu7BYaYMAl9oZOHrSxiDe2h1QyR6oWCN1hu4Ti2WNMwgHl++/Mynue+/QopKnEpI5XKRUg
+	//u/zeOLx1cbhNunqvTawMJOLi4FGbaHOhlOhnopfByGogHCqUJ4svHD64xp7lwGBBu3QboWCzV
+	dshIi7q9THlXfHs23jE0k3rkFA1ooSKJJTHrj4z9f3P/s1+oUK3SA3y4NEexkg==
+X-Received: by 2002:a05:6000:2613:b0:492:aff5:da4d with SMTP id ffacd0b85a97d-4eb83cae129mr5659291f8f.7.1797501026525;
+        Thu, 17 Dec 2026 01:50:26 -0800 (PST)
+Received: from linaro.org ([2a02:2454:ff25:4f10:43a9:ca72:f45c:1602])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41cf49sm10830969f8f.43.2026.12.17.01.50.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 01:50:26 -0800 (PST)
+Date: Thu, 17 Dec 2026 10:50:11 +0100
+From: Stephan Gerhold <stephan.gerhold@linaro.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
+	Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, Jack Matthews <jack@jackmatthe.ws>
+Subject: Re: [PATCH v2 2/3] dt-bindings: timer: arm,arch_timer: Allow ARMv7
+ timer without interrupt
+Message-ID: <ayOvyILqoa710rGH@linaro.org>
+References: <20261217-arm-arch-timer-mmio-early-v2-0-2e3365a99012@linaro.org>
+ <20261217-arm-arch-timer-mmio-early-v2-2-2e3365a99012@linaro.org>
+ <sashiko-outbox-274884@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -93,115 +104,102 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v2 07/15] ASoC: qcom: lpass: only map the RXTX & VA LPAIFs
- when used
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org
-References: <20261217-topic-sm8650-lpass-cpu-fixes-v2-0-e7923adc2ccc@linaro.org>
- <20261217-topic-sm8650-lpass-cpu-fixes-v2-7-e7923adc2ccc@linaro.org>
- <sashiko-outbox-274896@kernel.org>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <sashiko-outbox-274896@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-274884@kernel.org>
 
-On 12/17/26 10:34, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] ASoC: qcom: lpass: missing probe guard for unenabled CDC DMA
->    DAIs
+On Thu, Dec 17, 2026 at 09:26:37AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] dt-bindings: timer: generic arm,armv7-timer allows missing
+>   interrupts
+> - [Low] dt-bindings: timer: interrupt-less branch omits interrupt-names:
+>   false
 > --
 > 
-> commit 1396e6037c09538ce159794be3455ef3b987e605
-> Author: Neil Armstrong <neil.armstrong@linaro.org>
+> commit 7c0c52f65871d380e893ca37c4e491dbed520e50
+> Author: Stephan Gerhold <stephan.gerhold@linaro.org>
 > 
-> ASoC: qcom: lpass: only map the RXTX & VA LPAIFs when used
+> dt-bindings: timer: arm,arch_timer: Allow ARMv7 timer without interrupt
 > 
-> This commit adds an rxtx_enable flag and only maps registers, requests
-> interrupts, allocates dmactl fields, and reserves LPM buffers for the RXTX
-> and VA LPAIFs when one of their DAIs is described in DT.
+> This commit adds a oneOf branch to the ARM architected timer binding schema
+> so that nodes with the standalone arm,armv7-timer compatible are allowed to
+> omit both interrupts and interrupts-extended.
 > 
->> diff --git a/sound/soc/qcom/lpass-cpu.c b/sound/soc/qcom/lpass-cpu.c
->> index a68ca4d4d63c7..a49ffdbca0b9a 100644
->> --- a/sound/soc/qcom/lpass-cpu.c
->> +++ b/sound/soc/qcom/lpass-cpu.c
+> Link: https://lore.kernel.org/r/akKN8EKAOT7GTzdV@linaro.org/
 > 
-> [ ... ]
-> 
->> @@ -1342,14 +1344,19 @@ int asoc_qcom_lpass_cpu_platform_probe(struct platform_device *pdev)
->>   	of_lpass_cpu_parse_dai_data(dev, drvdata);
->>   
->>   	if (drvdata->codec_dma_enable) {
->> -		drvdata->rxtx_lpaif =
->> +		if (drvdata->rxtx_enable) {
->> +			drvdata->rxtx_lpaif =
->>   				devm_platform_ioremap_resource_byname(pdev, "lpass-rxtx-lpaif");
->> -		if (IS_ERR(drvdata->rxtx_lpaif))
->> -			return PTR_ERR(drvdata->rxtx_lpaif);
->> +			if (IS_ERR(drvdata->rxtx_lpaif))
->> +				return PTR_ERR(drvdata->rxtx_lpaif);
->> +		}
->>   
->> -		drvdata->va_lpaif = devm_platform_ioremap_resource_byname(pdev, "lpass-va-lpaif");
->> -		if (IS_ERR(drvdata->va_lpaif))
->> -			return PTR_ERR(drvdata->va_lpaif);
->> +		if (drvdata->va_enable) {
->> +			drvdata->va_lpaif =
->> +				devm_platform_ioremap_resource_byname(pdev, "lpass-va-lpaif");
->> +			if (IS_ERR(drvdata->va_lpaif))
->> +				return PTR_ERR(drvdata->va_lpaif);
->> +		}
+> > diff --git a/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml b/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml
+> > index c65e48a155ab6..34364b78fa184 100644
+> > --- a/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml
+> > +++ b/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml
+> > @@ -108,6 +108,15 @@ oneOf:
+> >    - required:
+> >        - interrupts-extended
+> >
+> > +  # Some ARMv7 SoCs (e.g. Qualcomm MDM9607) have a functional architected timer,
+> > +  # but there is no visible interrupt in the GIC. The timer can be only used as
+> > +  # a counter, so the SoC must have another working timer to function properly.
+> > +  - properties:
+> > +      compatible:
+> > +        const: arm,armv7-timer
+> > +      interrupts: false
+> > +      interrupts-extended: false
 > 
 > [Severity: Medium]
-> Does asoc_qcom_lpass_cdc_dma_dai_ops need a .probe callback to reject
-> unenabled RXTX, VA, and WSA DAIs?
+> Should the interrupt-less exception be gated on an SoC-specific compatible
+> rather than the generic arm,armv7-timer?
 > 
-> asoc_qcom_lpass_cpu_platform_probe() still registers every codec DMA DAI in
-> variant->dai_driver, even when rxtx_enable or va_enable is unset and its
-> regmap, dmactl fields, and LPM offset are left uninitialized.  Unlike MI2S
-> with lpass_cpu_daiops_probe(), CDC DMA has no probe or open guard.
+> Allowing missing interrupts on standalone arm,armv7-timer weakens dtbs_check
+> for 76 in-tree ARMv7 DTS files using that compatible, letting omitted
+> interrupts pass silently.  It also conflicts with the binding's top-level
+> description, which states the per-core timer delivers per-CPU interrupts.
 > 
-> If a machine driver references a codec DMA DAI omitted from the lpass DT
-> child nodes, lpass_platform_prealloc_cdc_dma_buffer() runs memremap() at
-> LPM offset 0 (aliasing another LPM user or physical address 0), and PCM
-> open succeeds with NULL regmap and dmactl pointers.
+> Existing kernels and other OSes matching arm,armv7-timer fail
+> arch_timer_of_init() with -EINVAL without an interrupt, while older kernels
+> still enable vDSO clock symbols in cntvct_functional().
 > 
-> At this commit, lpass_cdc_dma_daiops_hw_params() fails with -EINVAL.  After
-> commit "ASoC: qcom: lpass-platform: restore the codec DMA registers on
-> resume", the hw_params error path calls lpass_platform_pcmops_hw_free() and
-> hits a NULL pointer dereference on dmactl->enable.
-> 
-> Adding a .probe callback to asoc_qcom_lpass_cdc_dma_dai_ops that checks
-> rxtx_enable, va_enable, and wsa_enable would reject unenabled DAIs cleanly.
+> Scoping this mode to an SoC-specific compatible such as
+> qcom,mdm9607-armv7-timer (without an arm,armv7-timer fallback) would keep
+> strict validation and backwards compatibility intact.
 > 
 
-No, the configuration in DT is supposed to be correct
+Yes, this is a valid question. I justified my choice in the patch notes,
+but also mentioned I'm happy to change it:
+
+> My thought to make interrupts optional for arm,armv7-timer instead of
+> a custom compatible was that the timer itself works as intended, only
+> the integration in the SoC omits the interrupt. This is somewhat
+> comparable to a generic I2C touchscreen or sensor without the
+> interrupt line connected where we need to fall back to polling.
+>
+> I'm happy to make this conditional to a qcom,mdm9607-armv7-timer
+> compatible though if you prefer.
+
+I don't think we guarantee compatibility of newer DTBs with older
+kernels though, questioning that seems strange to me. Taking the I2C
+touchscreen/sensor example again, if I modify an existing binding to
+make the interrupt optional, I wouldn't expect having to add a new
+"myvendor,i2c-sensor-polled" compatible. It's still the same sensor that
+can be alternatively used with polling, even if that's suboptimal.
+
+> [Severity: Low]
+> Should this branch also set interrupt-names: false?
+> 
+> interrupt-names is declared in the top-level properties without a dependency
+> on interrupts or interrupts-extended, so an interrupt-less node with an
+> orphaned interrupt-names property would still pass schema validation.
+> 
+
+This is a false-positive as far as I can tell. The core interrupt schema
+already covers this. When interrupt-names is present, it requires either
+interrupts or interrupts-extended:
+
+  timer (arm,armv7-timer): 'oneOf' conditional failed, one must be fixed:
+      'interrupts' is a required property
+      'interrupts-extended' is a required property
+      from schema $id: http://devicetree.org/schemas/interrupts.yaml
+
+Adding interrupt-names: false would duplicate the common check.
+
+Thanks,
+Stephan
