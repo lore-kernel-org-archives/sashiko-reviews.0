@@ -1,52 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514937;
-	b=0eKn9jYXrMIpDXQXVbQYeYTOTflcM7nvf2RGSGvG59VoExbY+jx6fw4HU9rJ/XeATRkf
-	 o2mVbTY3PcV/c3FvJnrFMOyXU3g1CerVUzJ3dtIrI1Mjq/Sw7B1kP+Bb6SNeuZ/qy86CX
-	 Jdg2OOXSWe44W+3pid11S3I34jOiOIeXJyT8IwDOX9oaakkueQNfmQgiFe6/H4jD9pCNR
-	 bMivgZFCb6u1/5HL4dNUouoV+yfVIQ7kSzlZQX/KgBKx3Zp1eMmqWfoM0QxKJBpMeddgh
-	 zD48wjZnJwi6kR2uD93T2y/Wq4n5NblT0bCf+raxxKHimM0svFmzAftpDTod4tQl3Rw==
+	t=1797515269;
+	b=TE6ykpscANS7vmT5epolMoK8FtY4OJJgqI5yCu5zWqnn31edSfPbM6k3dGV203RqG3TB
+	 S5UFU08SZHhLQKu16iEmdLTTTErbKDKseWSEvamnFfFwL2l+gDO9FI/VGLWlek4hpKRb1
+	 uFcEPinU2zR47vkxxaQZ+EvGDggLH6HOqKMXZKYPt7VRnGkBlFYpgtxEuR0wd/VoPHxmN
+	 I/zvh+r0z8RdvkPYK7oxn31CZpPLrjzQCdQWan87twGuCyWSf5F6WjdEJrouvDjAWz7XN
+	 +OpUKhrdhDPLYdTMPlQ6OdWigt5GRnGLa9NOaH5W5+fDxTdzeWO5EQpmxTIdr5aWb0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514937;
-	h=Received:DKIM-Signature:From:To:Subject:In-Reply-To:References:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=h6DEdui2zfuRDoJtKwFrMVncBNtX8bWFVyezmOCLoP0=;
-	b=N5Y4YV4nHGqZ6m3ugJ45QU09I8m+N6LPUe4F8cNtpZol6qMU/aGlkgxYgVNm3tlnq3wp
-	 koxb0ZMLZRsagyJAaWoQjq+oTeQaC1lCnWbsH2q2P4U0getvNYzwTDi5k1izSspsKh1rP
-	 53vF1V6ntCFykr0njHrh36wHs1CfF4BMKvJ+ir90BZa5YIP2zhlJw8LVvrifgMLOaQR6l
-	 lHlNm15SFJOrAWH+616FbwNPPVjIrTteLmndb2jPMR15nw9xw3sR7XekrDHVuERd1v6y6
-	 UTayWBGAWCSU88jCZ4xdshEZKCzkrwiy9fCiX0Q9nh6s66SNoY3dCOED8PK6TYqt4UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515269;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SD1x0JdZ4Ve8eq7ZyzSbbfl4yStiIongJ7tiJlitLNs=;
+	b=PWJKkVnlrRccLgYtM7T2miRwG3o27niIKSAV1luO6RuX0aXRNoGDKGieSBxFEszXBoLq
+	 9FfHInSfDMkzhkfR7NPAaxRLTCh4dfUAlvcurHS/wVkJmWPeDsRkhXup+4YeotDDLGnzK
+	 6Qkt9fDRsaPrlXKwe2xdNHCgRWZVPR40u42Be5bMMGy0nvCg0yurrmygNjWgxgYvoHcGo
+	 D5282EnD81v6RCKpx0S/jL2rmfcggBctcgSMS9roDJlRNAtBnWtc8HfUZuDcsP0TtaRy8
+	 Ims+iBOf9Yy1SG7bTZwx3Fe3WhUEwT2thwtHMJB3kIOpnG9Gr/6EcGZYS1qWSyX8oPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zt81P1vB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=strlen.de;
+	spf=pass smtp.mailfrom=strlen.de;
+	arc=none smtp.remote-ip=91.216.245.30
+Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15B8606A68D;
-	Thu, 17 Dec 2026 13:42:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zt81P1vB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC0C01F01565;
-	Thu, 17 Dec 2026 13:42:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514937;
-	bh=h6DEdui2zfuRDoJtKwFrMVncBNtX8bWFVyezmOCLoP0=;
-	h=From:To:Subject:In-Reply-To:References:Date;
-	b=Zt81P1vBZfF3SxOypzPpMjIdz7lWl2lGe6Tz0oQvwJwysXGoPm9NCfyhHvFJ7iuLz
-	 CpERKYGpR3hFlUH+WVfU9MPBJfm0tqCSC1ib9xlm8ZFWnDNrzlWDwuPk7nfsgbef5e
-	 lycmtDVwdBp9yS10duzV1xaC2DkcVw96wRJBpSYJAv37vw4dub2ocrjwt0C6DbuP3E
-	 AGy1312RvxpZHAWWdYXZos7S81Xmxy1rnHy8YqyhdPKxjC9fJemh4p6rL5Wr0P/WYJ
-	 /ZSvA5AlMaLxF6CwlfouIdLwUydDlQQMSMK+TGk9FVf/dz5GKL+mmeevSIoi2o3W/p
-	 W1e2ZmvCmnqng==
-From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
-Subject: Re: [PATCH net v2] xsk: use pinned UMEM pages for zero-copy Rx frags
-In-Reply-To: <sashiko-outbox-275045@kernel.org>
-References: <20261216102400.1409776-1-bjorn@kernel.org>
- <sashiko-outbox-275045@kernel.org>
-Date: Thu, 17 Dec 2026 14:42:14 +0100
-Message-ID: <87o6akowg9.fsf@all.your.base.are.belong.to.us>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BFD6606A329
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 13:47:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BFD6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=strlen.de
+Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
+	id CEE5260344; Thu, 17 Dec 2026 14:47:39 +0100 (CET)
+Date: Thu, 17 Dec 2026 14:47:39 +0100
+From: Florian Westphal <fw@strlen.de>
+To: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "Paul E. McKenney" <paulmck@kernel.org>,
+	sashiko-reviews@lists.linux.dev,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	NeilBrown <neil@brown.name>, mt4022@columbia.edu,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	linux-crypto@vger.kernel.org, tz2294@columbia.edu,
+	"David S. Miller" <davem@davemloft.net>
+Subject: Re: netfilter: nf_tables: Illegal reinsertion into hashtable without
+ RCU grace period
+Message-ID: <ayPn-1yuQsbZpXAl@strlen.de>
+References: <179685458474.34864.12946282341720380272@noble.neil.brown.name>
+ <ayDa6MPH1bHBJ05h@gondor.apana.org.au>
+ <ayDgAKDznx-wGogi@gondor.apana.org.au>
+ <ayD6e6pN6vv1jyGS@gondor.apana.org.au>
+ <sashiko-outbox-270234@kernel.org>
+ <ayEDZ35tX7MUB-3q@gondor.apana.org.au>
+ <ayFT6yHcVClppNif@strlen.de>
+ <8a824877-1e18-4995-80ea-5a9ee602eafd@paulmck-laptop>
+ <ayGAasH-MOW2J7Oq@strlen.de>
+ <ayINQS9Q65DTLA0G@gondor.apana.org.au>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -56,39 +75,47 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayINQS9Q65DTLA0G@gondor.apana.org.au>
 
-sashiko-bot@kernel.org writes:
+Herbert Xu <herbert@gondor.apana.org.au> wrote:
+> On Tue, Dec 15, 2026 at 07:01:14PM +0100, Florian Westphal wrote:
+> >
+> > I see, so it narrows the problem down (can't find C_rename while it
+> > hasn't been re-added yet, while as-is we could also miss a lookup for
+> > 'foo' when 'bar' is relinked to the 'baz' location.
+> 
+> So in general rhashtable has never supported SLAB_TYPESAFE_BY_RCU.
+>
+> IOW we have always required the users of rhashtable to ensure that
+> there is at least one RCU grace period between removing an entry
+> from an rhashtable and re-inserting that same pointer address (it
+> could be a totally different entry) into the *same* rhashtable.
+> 
+> We did have some support for re-inserting the same pointer into
+> a *different* rhashtable but that apparently was never used.
+> 
+> Also, even if SLAB_TYPESAFE_BY_RCU worked for rhashtable, for
+> rhltable it simply does not work due to the embedded inner list.
+> 
+> Since this rhashtable feature was unused, I was trying to remove
+> all the complexity for it (nulls lists), which led Sashiko to
+> find these two existing users that were using rhltable in this way.
 
-[...]
+I will remove this code, the delete and re-insert after swap
+will happen on a DEFINE_HASHTABLE(), not on an rhltable in
+the near future.
 
-> [Severity: Low]
-> Can this unlocked read of pool->umem->flags race with xp_assign_dev() whe=
-n a
-> second socket shares the UMEM?
+I will take a bit because LLM reviews pointed out older,
+unrelated issues that need to be resolved first.
 
-Yes. This patch adds two new readers, but we already have the same race
-in xsk_pool_get_rx_frame_size(). E.g., virtio_net calls it from NAPI,
-and a failed bind on another queue can write back the saved UMEM flags
-even when SG is off.
+> To re-iterate, you must not remove an entry from rhltable and
+> then reinsert the same pointer address into the same rhltable
+> without waiting for an RCU grace period.  The inner list used
+> by rhltable simply cannot support this because it does not have
+> a nulls marker.
 
-We can fix all the races in a separate patch.
-
-[...]
-
-> [Severity: Medium]
-> Does chasing pool->umem and umem->pgs[] in xp_check_rx_frag() regress
-> cache and dTLB locality on the fill-ring refill hot path?
-
-With !CONFIG_HIGHMEM, the extra fill check compiles out for aligned
-chunks. For unaligned chunks, we only touch umem->pgs[] on refill for
-multi-buffer ZC when the buffer spans two pages after skipping headroom.
-
-That lookup can cost cache misses. I'd keep the fix small for net and
-leave precomputing CPU contiguity for net-next if the numbers warrant
-it.
-
-
-Thanks!
-Bj=C3=B6rn
+This only used an rhltable because of automatic sizing, this
+never needed paralell insertions or even async grow/shrink, all
+adds/deletes happen under the same mutex.
