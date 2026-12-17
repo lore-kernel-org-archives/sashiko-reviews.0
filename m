@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494118;
-	b=omINi0FitJkSdV1eQ1zezf7kRmITSIqRKj8DLllCubnBiP+4+6jUlUGUNhqiY4aqjL54
-	 ZTKFXg12aujQnJBbY6tLOjrIyo2EE9PfDJXeQ8XByspD8FaZr4kj13A9gUQgzGqQ7Kh1O
-	 daBJfIQnxlhnUnT+DGHow6MfEjpaWoGom44cLL/ojE2btUW9iYMoKQPLD/Kk9sI4ieBSI
-	 EDFQObSDSAFYMasA2k90rA+3nFI6jZwWtry4p40tT3gvhxGT1UVOxxihlvjDvoq2hkNd6
-	 4AoDCaIElXMk3Mx3oOKxSqIiZoyKj3Chsy45rgBKnDYi29XhumuJGOVoNqSf6eVcTWQ==
+	t=1797494536;
+	b=RAHc6btOrMH8HskAdZa2i4l0Zf5nGScpxgycwN8X1LTvTfxjPOhakasbi3MaiDaChgP2
+	 9/B/fkW39MFleKb+J4J3Hf4hUtF8Vdv1uZwZYi4/pDEMZlJmccjwUFr++fxz0cWdIfzO+
+	 VAR3l7XqRhuFASEbGGOTYvgqhlfsVM3l3ghSV+68JZkjkwNDC9TeTS042kStX7i6Hiw61
+	 Z2DzIRXEW/XrfkbO1iOSM0d+SmaB7hDx0diR1NJWwUHFn/DPyrRLjfWvE2Be9PMjVd8/q
+	 tFWOLTslomP2XZuLKeJPVCs3Sqp9GOJZIQKTL28lSzlGqTPdRdNzL9eiTtZ8D54Nj/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494536;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
 	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=sSxn0Qs4MPR4R0AeIagk6i4nYb4cnzNXnxOD/Oujp5c=;
-	b=J6OUfNIBfVc7diDsgqHDuqRXLRPTqqJp6JlmFW4ZygRfcSWpzeC49/kPm7YRH/AvwiMJ
-	 AYqivd7Z6EHqe2EMN29lDj9v2aOBBpy2UG+72h4FN4I6ckU7RLCVPrxowKlnQAG0z4nYe
-	 unL31FIovzSsliLRXDdTja9fkRyV1qwxaBsUXM28bU2C7z83OOxnZ9YOsgIxo6hwHI7hz
-	 8IXAvnOCHlHGcenrwHIJDhdmFwzDcz8X0eWZFORtRNXzx6Ck18NPiDOsJ54UdnPqLltVY
-	 2OsLry/yoPTLE4Koax88GGQIQ9VcjRNeDn+DA1RmeOSXK3WQ4tnSokp0rczmrLLZSig==
+	bh=7ebKMRjEcF1wJr+61ogFohQl5SqX2SDwphll5RJAwws=;
+	b=zUbP8JggC2H1S3y9vxeufj8bMMlt4+af3pzFXZ9sMlzJuXI6bWrG6dwrpwhst0Vqs+2K
+	 eDgA5PYtJUgRAAGdCt6/dobresqVSOEn1qW3zHbe3HzQt4tQfezL7d8yU/UQdg/hUuX8w
+	 9F4sARu7NI1LHIowp9bhuK0/VumN63mIyHtZwTy6o6aN1Rsf3uOBVySLrdEeHeM/pZZGG
+	 RLLITyouGIC3+OSjFm5RGwgbj3mFynRdtwStL6Etm7+vquPlgaZJH7oQ2aG9/g4lb/R7Y
+	 c6/5IvWdglkPRuPoSIOcut0Ycb9NIDUOEvrOlhcw4rlF0Fv5Uo0FXWssHrYERDRsT3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qToFwsqs;
-	arc=none smtp.remote-ip=91.218.175.181
-Received: from mta0.migadu.com (out-181.mta0.migadu.com [91.218.175.181])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EHiKhcPQ;
+	arc=none smtp.remote-ip=95.215.58.148
+Received: from mta1.migadu.com (out-148.mta1.migadu.com [95.215.58.148])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1EF606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 07:55:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E1EF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2789E606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 08:02:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2789E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qToFwsqs
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EHiKhcPQ
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=2m+k4/KVNfqT92Wt8LqVmfjACsV+dFfoFZMdm3ZwI+M=;
+DKIM-Signature: a=rsa-sha256; bh=24QhpWvum6DPOHsxi4P0+VkkeSCAmIJOtX6an49BR0U=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797494115; v=1; x=1798098915;
- b=qToFwsqsOgHJkhdAXn6dqyZ5gsyrwpiqNiVLXslZMeAXUacgdRhqw7JOWPZQKSX36r4JAb+A
- 7J1dLtUAKSYpz3GRhP/jS2dAvl/8C1ImlThua1p6JpLdocON4/YYpfWir8t4iPWf5miA2I821x6
- eQagMIsBSbDfsrYoUeveGuWc=
+ t=1797494533; v=1; x=1798099333;
+ b=EHiKhcPQF1sjzp77ZDDEVpD/ls5L77JI/qfEsSNMtksBYOYBl+h5XMYhK+PXQJtSR58XxXDj
+ Gm2KlPxrgj0S+X9m1UwPqmBqgNXHavUcp85eEknwCiTjS03ypjrEQKdL/JM18w/IjqOcQ840L1V
+ pW6eZlVZo1TBkrF2i3HsFDtE=
 X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 97a9cc899d2b8fd8;
-	Thu, 17 Dec 2026 07:55:15 +0000
-X-Mizu-Trace-ID: 97a9cc899d2b8fd8
+Received: by smtp.migadu.com with ESMTPS id b5b61dad513a4685;
+	Thu, 17 Dec 2026 08:02:12 +0000
+X-Mizu-Trace-ID: b5b61dad513a4685
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <b3f96316-d571-4e17-a5ee-2365d222c135@linux.dev>
-Date: Thu, 17 Dec 2026 15:55:06 +0800
+Message-ID: <ced5c32e-2d5f-4bf9-b97c-0e063fea38ad@linux.dev>
+Date: Thu, 17 Dec 2026 16:02:04 +0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -62,8 +62,8 @@ User-Agent: Mozilla Thunderbird
 Cc: hongfu.li@linux.dev, dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
  kexec@lists.infradead.org, Hongfu Li <lihongfu@kylinos.cn>,
  media-ci@linuxtv.org
-Subject: Re: [PATCH 1/3] iommufd: charge memfd folios to the mapping owner's
- cgroups
+Subject: Re: [PATCH 3/3] mm/hugetlb_cgroup: fall back to root when the mm has
+ no owner
 To: sashiko-reviews@lists.linux.dev, Gerd Hoffmann <kraxel@redhat.com>,
  Vivek Kasireddy <vivek.kasireddy@intel.com>,
  Sumit Semwal <sumit.semwal@linaro.org>,
@@ -82,10 +82,10 @@ To: sashiko-reviews@lists.linux.dev, Gerd Hoffmann <kraxel@redhat.com>,
  Pratyush Yadav <pratyush@kernel.org>,
  "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie <airlied@redhat.com>
 References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <20261215-b4-for-memfd-cgroup-v1-1-124d43ed4e63@kylinos.cn>
- <sashiko-outbox-272768@kernel.org>
+ <20261215-b4-for-memfd-cgroup-v1-3-124d43ed4e63@kylinos.cn>
+ <sashiko-outbox-272770@kernel.org>
 From: Hongfu Li <hongfu.li@linux.dev>
-In-Reply-To: <sashiko-outbox-272768@kernel.org>
+In-Reply-To: <sashiko-outbox-272770@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
@@ -93,56 +93,69 @@ Content-Transfer-Encoding: 8bit
 在 12/16/26 18:37, sashiko-bot@kernel.org 写道:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [High] iommufd: exited source_mm in pin_memfd_pages() breaks or
->    bypasses cgroups
+> - [High] mm: root_h_cgroup fallback in hugetlb_cgroup_from_mm() bypasses
+>    limits
 > --
 >
-> commit 4b7f48a1559f9d97d9f8ce4e6ddae05c0bf28d0a
+> commit 0e8b7876cefb8cc561d577cf657073e58370e6df
 > Author: Hongfu Li <lihongfu@kylinos.cn>
 >
-> iommufd: charge memfd folios to the mapping owner's cgroups
+> mm/hugetlb_cgroup: fall back to root when the mm has no owner
 >
-> This commit threads an mm_struct pointer through memfd_pin_folios(),
-> memfd_alloc_folio(), hugetlb_reserve_pages(), and
-> alloc_hugetlb_folio_reserve() so iommufd can charge hugetlb memfd
-> allocations to pages->source_mm rather than current->mm.
+> This commit changes hugetlb_cgroup_from_mm() to return root_h_cgroup instead
+> of NULL when mm->owner is NULL, and removes the resulting NULL check in
+> __hugetlb_cgroup_charge_cgroup().
 >
->> diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
->> index fcdbde007a9ab..2ecf30917823e 100644
->> --- a/drivers/iommu/iommufd/pages.c
->> +++ b/drivers/iommu/iommufd/pages.c
-> [ ... ]
->> @@ -838,8 +839,8 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
->>   	 * we can compute npages pinned, and avoid looping over folios here
->>   	 * if upages == NULL.
->>   	 */
->> -	nfolios = memfd_pin_folios(user->file, start, end, user->ufolios,
->> -				   nfolios, &offset);
->> +	nfolios = memfd_pin_folios(user->file, pages->source_mm, start, end,
->> +				   user->ufolios, nfolios, &offset);
->>   	if (nfolios <= 0)
->>   		return nfolios;
+>> diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
+>> index 67446ad417571..51a62f4c4f09b 100644
+>> --- a/mm/hugetlb_cgroup.c
+>> +++ b/mm/hugetlb_cgroup.c
+>> @@ -292,7 +292,7 @@ static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(struct mm_struct *mm)
+>>   	if (mm)
+>>   		task = rcu_dereference(mm->owner);
+>>   #endif
+>> -	return task ? hugetlb_cgroup_from_task(task) : NULL;
+>> +	return task ? hugetlb_cgroup_from_task(task) : root_h_cgroup;
+>>   }
+>>   
+>>   static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+>> @@ -307,11 +307,6 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+>>   again:
+>>   	rcu_read_lock();
+>>   	h_cg = hugetlb_cgroup_from_mm(mm);
+>> -	if (!h_cg) {
+>> -		rcu_read_unlock();
+>> -		ret = -ENOMEM;
+>> -		goto done;
+>> -	}
+>>   	if (!css_tryget(&h_cg->css)) {
+>>   		rcu_read_unlock();
+>>   		goto again;
 > [Severity: High]
-> Can pin_memfd_pages() pass an exited pages->source_mm here and either fail
-> pinning with -ENOMEM or charge root_mem_cgroup instead of the confined
-> cgroup?
+> Does falling back to root_h_cgroup allow an unprivileged process to bypass
+> hugetlb cgroup limits?
 >
-> iopt_alloc_pages() only holds mmgrab() on pages->source_mm, and
-> pfn_reader_user_pin() skips mmget_not_zero(pages->source_mm) when user->file
-> is set.  If a confined child maps an unpopulated memfd and exits,
-> mm_update_next_owner() clears pages->source_mm->owner to NULL.
+> Commit 5e8c440eea2e ("mm/hugetlb_cgroup: charge faults to mm->owner")
+> deliberately failed the charge when mm->owner is NULL because root_h_cgroup
+> cannot have limits set (hugetlb_cgroup_write() rejects root with -EINVAL).
 >
-> On later pinning, get_mem_cgroup_from_mm() sees a non-NULL mm with a NULL
-> owner and charges root_mem_cgroup instead of falling back to current->mm,
-> bypassing memory.max.  With CONFIG_CGROUP_HUGETLB and CONFIG_MEMCG enabled,
-> hugetlb_cgroup_from_mm() returns NULL and fails pinning with -ENOMEM.
+> A confined process can create a hugetlb memfd, fork a child that maps it
+> with MAP_SHARED | MAP_NORESERVE, and hold the child's mm_users across
+> process_vm_writev() while the child exits.  mm_update_next_owner() then
+> clears mm->owner to NULL while the mm and VMA remain alive.
 >
-> The later commit "mm/hugetlb_cgroup: fall back to root when the mm has no
-> owner" avoids the -ENOMEM by charging root_h_cgroup, which leaves the
-> root_mem_cgroup bypass unfixed and extends the same bypass to
-> hugetlb.<size>.max and hugetlb.<size>.rsvd.max.
+> Subsequent remote faults (pin_user_pages_remote() -> hugetlb_no_page() ->
+> alloc_hugetlb_folio()) charge root_h_cgroup and populate the shared memfd
+> page cache, letting the parent use those hugepages with zero charge to its
+> cgroup and exhaust the global hugetlb pool.
+>
+> For the iommufd case described in the commit message, userspace can already
+> transfer pages->source_mm across exec or fd handoff via
+> IOMMU_IOAS_CHANGE_PROCESS instead of falling back to root_h_cgroup globally.
 
-The analysis is correct, and I will fix this in v2.
+Patch 3/3 does not match the behavior introduced by commit 5e8c440eea2e
+("mm/hugetlb_cgroup: charge faults to mm->owner"), which deliberately
+fails the charge when mm->owner is NULL. I will drop patch 3/3 in v2.
 
 -- 
 Best regards,
