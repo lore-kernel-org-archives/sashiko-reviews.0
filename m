@@ -1,70 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516285;
-	b=Fc9QyO58rZ7U0bHsyatreI34S/ZPRng//qBFWjCTvdIC994uNqqg8rNlOHaNC8qzpQ5J
-	 svSfbAyYvCLg7ihj0MOHR3JxpMEpO8ozZdSzadwiGfPqJ3eYprPJnG2q7xoeUwTWia9QR
-	 91CCx+O0VrIGeJ8krjGf6VlAkVA2EoPVlmI834VdOOwihs98ICwFbQa7pFCuNjCdXvzef
-	 7nqIrtPoh81+ApcAAP1mrrEhuloX06RPYB20gXUfJarXykFuvRO8rPZnb/yVGxAHXq/nM
-	 9mgbek/H7+W/3KO8F0rAHE0wjCWUYwzJ61+CresR4wh3nxlUU2ZhkK4FS37eBJg8O1A==
+	t=1797516644;
+	b=18/5ZB7jEtN5pdLM+DxbpUiq0628FfMIesnUwzdmKHwNkHUJngqjulAt0/J19x/sReUC
+	 uO+6NIalfpJwABAcN90wx55WQdW2/M3/28VnayYfH2mOn475qiMWYnDGxGxDl0go/6CAm
+	 S64Ap/St+K0xt1qfLx8Y4IqHxaGsh7xWKUY3vpA4HhUwXhDeT960mJ/fXB+xvzl3FMqip
+	 PfD9pUxcFCIm1CCbH8zB9BareIqFqgOk3SGY1CTUc1ckvUGJ6LRmw6rUNh9ufjsslVg5R
+	 mp6+rXDqrwlq0+O6kOKmErG2ke09uEzznBHFDy3GP1Mc+XnWVYEseO+FtvF4pVo9BQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516285;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=Sq5j9bbw0xbXm61zE3XPfvkP6zoO7WtUX+H3RDREQOE=;
-	b=zMhwXbzjP3FUMxvXNUzFRGtx7epEq+JPyqcQwODOvzMODpMHh3a3PnfbbN3IEZPZ8Hk8
-	 vER7o9bAgb1yzcqaYAvqhkKgLoXr1Iwzjvl8KgZtjiNVHbi/EhZ1hexhS+5Ht1BUE9cO6
-	 tUaiSbIXvDh3Rk6fQ2xnotaFm8h1ZqjELPlq/Y+HNGH+giOv8pLs9S1NtvT73WeRRDHCQ
-	 DKpMgAkh94OZvOi3IsRM8TXFoaJ3B6Oh9iEM4dcCJNLxb5mA/A+sAgfDcleZean0bbkIZ
-	 cKL8SrAVxTZcy0AYelAXFSneYxJVZov0EbFivdpoEN7yIiNzuCRY3L5fvni46UkjDMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516644;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=oheUwSB/CTvRbMShpwKTGjceF/RoJ4ZQmRCFqlVPBr8=;
+	b=iUbNOBNrv0ntEZS3GmJFMhFwqQUTXK6acyAa5fwnkdR3v2ZNIOCzuPxtB7ef1QDfS/EU
+	 YllCBpqQJEexsIMNYOF7y69Le0WDrxPW4mRFiTEEC3KlJavO95+tHt2vMn2U0tIFrl76G
+	 TWzs7PyLgPIYbwoHOCSqleAFwCrAQPveHS+Rm2DltJFtGOAyPBrI/8MfRwCpq66PxZ+zY
+	 Wwwsh+LiGuZL1tFY8PoOy040sPYRWUv5GHeMIQBxvUvWZ9ZWhrXiq4MGjkA6IzdU5XLAh
+	 yNpup25EMVB3xQGpDBsabOwb+28VBGYqzQTrnUKWzY1RhdbYA2mHtYhDPT+g73Y+sBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=FDh2u4mz;
-	arc=none smtp.remote-ip=195.10.208.55
-Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=NM2OrEB3;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E30606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 14:04:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7E30606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80952606A31D;
+	Thu, 17 Dec 2026 14:10:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80952606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=FDh2u4mz
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jqswf5K6LzNlMK;
-	Thu, 17 Dec 2026 15:04:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797516274;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Sq5j9bbw0xbXm61zE3XPfvkP6zoO7WtUX+H3RDREQOE=;
-	b=FDh2u4mzlXpRKzLCRJCSpaoOu7ZahG/klJLNOfNsiccwNHX0OQIq1zQzYw27Kl9kubPO9f
-	VNSkQYv4Y1rCqTB1x/vaL0VkcRvj6sXYIKT1I6So5sVad8FBScOQEe2mtQv4hS8DaBgBVM
-	TaGUgwdyCyf95hcK+TCyObhpJBlpU8+d2Ina/7g250ch014N8qWfWE+9XdXVNHVE1lJQVL
-	fhNRkTmfvqai0KYls/VyHkrY++4BYteJjPn2wqdHLpmikDq6csbEDHhx0d7Gd8+/8ZAf7u
-	4iAAR/A6upqfj+2H9hty2kwq8RoKMmDf1w9S1NNY/+vaBmlAecE8yui55W7nPQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	intel-wired-lan@lists.osuosl.org,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH net v9 4/6] igb: fix RTNL assertions when resuming from runtime suspend
-Date: Thu, 17 Dec 2026 15:04:27 +0100
-Message-ID: <20261217140428.2215580-2-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-275042@kernel.org>
-References: <20261216102346.2580138-1-antonio@mandelbit.com> <20261216102346.2580138-5-antonio@mandelbit.com> <sashiko-outbox-275042@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=NM2OrEB3
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=oheUwSB/CTvRbMShpwKTGjceF/RoJ4ZQmRCFqlVPBr8=; 
+	b=NM2OrEB3PK+E5+8voevG3nzEpUM7iHGIJWQ5I763x2HAF6ErbBvEnQv0QUKmFGDxKULCFtk9+Py
+	ObQiNNOZTX7VB/xf7lCGpvTZbNQA98wMP+b+QuAPDNqul9jOAgWFK/93YAMRlWTiygZtaBhn4kHkc
+	IXA9GFy0h2kVUATmgrYD1q9BkSLaW5lAyFqhDlzltER48gFtEpY9YWPUAiWfrEMe0mztr/66GuLrw
+	TscbOs7Ta4BaA7welj1AkhDe0eDcSVpTkZzvjsIey+uIjRj3yFWj6dzjPUqidFKASRc2il8roWZl+
+	RAbIg0nyv58fjnmJ4vdB6cVvaDN0Wtc8/6QQ==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xeCBl-0000000AMPa-1LTH;
+	Thu, 17 Dec 2026 22:10:34 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 22:10:33 +0800
+Date: Thu, 17 Dec 2026 22:10:33 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Florian Westphal <fw@strlen.de>
+Cc: "Paul E. McKenney" <paulmck@kernel.org>,
+	sashiko-reviews@lists.linux.dev,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	NeilBrown <neil@brown.name>, mt4022@columbia.edu,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	linux-crypto@vger.kernel.org, tz2294@columbia.edu,
+	"David S. Miller" <davem@davemloft.net>
+Subject: Re: netfilter: nf_tables: Illegal reinsertion into hashtable without
+ RCU grace period
+Message-ID: <ayPtWfZQ14hGuCpL@gondor.apana.org.au>
+References: <ayDa6MPH1bHBJ05h@gondor.apana.org.au>
+ <ayDgAKDznx-wGogi@gondor.apana.org.au>
+ <ayD6e6pN6vv1jyGS@gondor.apana.org.au>
+ <sashiko-outbox-270234@kernel.org>
+ <ayEDZ35tX7MUB-3q@gondor.apana.org.au>
+ <ayFT6yHcVClppNif@strlen.de>
+ <8a824877-1e18-4995-80ea-5a9ee602eafd@paulmck-laptop>
+ <ayGAasH-MOW2J7Oq@strlen.de>
+ <ayINQS9Q65DTLA0G@gondor.apana.org.au>
+ <ayPn-1yuQsbZpXAl@strlen.de>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -74,13 +91,24 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jqswf5K6LzNlMK
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayPn-1yuQsbZpXAl@strlen.de>
 
-> Can igb_link_queue_napis() leave dangling rxq->napi and txq->napi pointers
-> when __IGB_DOWN is set?
+On Thu, Dec 17, 2026 at 02:47:39PM +0100, Florian Westphal wrote:
+>
+> I will remove this code, the delete and re-insert after swap
+> will happen on a DEFINE_HASHTABLE(), not on an rhltable in
+> the near future.
+> 
+> I will take a bit because LLM reviews pointed out older,
+> unrelated issues that need to be resolved first.
 
-Right, fixed in v10 as you suggest: the counts are still set, but the
-queues are only linked to the NAPIs if __IGB_DOWN is clear.
+Perfect.  Please add a cc to me for this patch, so I can repost
+my patch when this (and the other user) hits mainline.
 
-pw-bot: cr
+Thanks,
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
