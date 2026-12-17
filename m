@@ -1,111 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492835;
-	b=maJNZuKL4uu8r8s8pipbgSHpXL9ileE9umCLblvuaeU/kAm8rY2C48bq4RZrWAcq67oe
-	 SBoCmjo2suD/CHBRiedvVUQZYDm9gQkhff3k/NlYC8YR3h7AKd2OucyKmvvRwWieu0RGo
-	 i/YKlq+Iij28SUnpureMlzNzzWY6bn1qfA56rcKQeBRvlVZo92CNo5ZLGw9mFHuxLoA7m
-	 frSkgB8rjEo1NFPkTMNBVbKOtS+SRSun0Ules4IICKo6GXvCmAXXF0Db/EiOScLkHNjgn
-	 zknwF/JO6Q4A/ifNYTfP1oR/0FAtlHdU1nZFRGQiAHUlcHX+afIkVvBrdmLjXwNRbtA==
+	t=1797493324;
+	b=Xbw+vpeYatL1LwK2e2ZzlEHGkadbCtFCe4VdLvCLJMS8LNOsJi3r1pNH1lV5cvlfGC4L
+	 +PqXptrfHTscbmY9+mHph2VcaLT7mXYe9oP35tGyijZGofy/Xs6M8JufHlCyq9nhoS5UF
+	 Nv5c0v0E3tMxHb0bgtZOD0glQ9iXIdkxkEPfc9QxSvtJF/ZA7Ufw2PaYWfEiXebR0ie/F
+	 E0ym0fPX/Wei7+AeKCyyyE7WLee9e6WYL/5RzD2xwBFGXDEK+z3uDuounysPvh9Z7tf3M
+	 XcNIwfIrrVEiZNGnKM4XFZydWPDKlGw+vwGIGAt5Rp4AcgdsMyOCeQI8NWE579rrHLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492835;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=vGBXSyMAeSl5J9x4I1LN5K1/vLMCy5nRI/HAzcgfFv4=;
-	b=S9FkMu5HR6QmH+xx6SxT2/D9JEHtriHXaRXJwfA5TGs1jWbhjKd3hRMIC2fDCRsgZEKR
-	 INmL4dARal7ljaYcvrg2ltZVUYyixtyB7ug/N1tIY7l7pjM+Owr4f+hf7BZQq/zi6UF6R
-	 iKokpMjfAAWdZwbTrh73Pf8vLkGJCEooeYudzY+v3q52aMq/Tye+KH0vQffEAoS4c/aFb
-	 i41aWeIoRXTHd4Mq9lqWNhnJLpSPc+8lOUmvXD0VK5U9TZzdcShh6byNdTqBMv63ELoKe
-	 y1bvG6nezQq2lRV/7cYY86fBaCnKBrKSdIg1EsnR9okKiIPtB2kZw40CoMXxjm/3bVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493324;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:
+	 X-Rspamd-Action:X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:
+	 X-Spam-Level:X-Spam-Score;
+	bh=X4qrhq66kM1Pu1zk8uhol2LbWshmsOp9Az810xzSmyw=;
+	b=En03HEe3A9giaDNgYAK6n24+/S4D5VEOkJCl8fE1Xg/4rchrYRUDqaKGCfGWolmWpsLM
+	 bo5MWL1RSJGXN0GYNdVEeunmsB4lYywahpqruFtK9CAzZEA67wi/pUJxyLNqX29CIBrhA
+	 fKA1ybftRBjPM1VoKU/k19YTv6iTh/ohvvmJJNERke6pUNNtoi60h4MeAWB0BTdfjo+Tl
+	 +hEdsrYCu8hWw2c0V5/J9v8q0uvuRM1J1+ZCecYMCvUAF7hE2NU7ViZHfLQPCrthiAsne
+	 5k37eHQHuRIylw3UfAy9ZgVSKWPrQgvrLC/hTmGrxqvxJ4EyCLHZtBif9HpE7QTS14A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YblHhrjX;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bfGCWeB8;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ozBWB22e;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=mzLLlBOH;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZKkDsuGJ;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DVveVShy;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B867606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 07:33:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B867606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DA76606A31D;
+	Thu, 17 Dec 2026 07:42:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DA76606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YblHhrjX;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bfGCWeB8
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH3b4Vt264584
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 07:33:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	vGBXSyMAeSl5J9x4I1LN5K1/vLMCy5nRI/HAzcgfFv4=; b=YblHhrjXGyNRQveS
-	eSTPbDCQPEPg5rDy+CLm2p17PASxZiVo6T9wLBlfyxSTeb7EmVx8Q0IkgqCY+UL7
-	IrQANma7iXNtBGKkQrV1VSDxDzw9oGdze5fQk8+e8+JKxLXD++ej/tCfHNOb+0xw
-	i1dvQsp/0oMI2VsEIMROXg2s4ZTIsN7BEUoLirnpSQc03p2Qel9CKsmVoFsCY2O1
-	d5+30MFD1Iw1X8e8D2VuWC6qAlsi69LPIhuIyoo0X4xjHBcjtYT4XMXS3Z/M3I/B
-	OrGtPT1B+ZrThWwDFDzJOfYPV0hLNqLWtqL5Jf3aoaF9rTWLG2zJcEXL6m1Yfnt1
-	SDOEqQ==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9cuvsf-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 07:33:53 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b92ffca1d0so443385a91.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 23:33:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797492833; x=1798097633; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vGBXSyMAeSl5J9x4I1LN5K1/vLMCy5nRI/HAzcgfFv4=;
-        b=bfGCWeB8OJsghoMs2qoGsEnmDO9L23aSEFZkYVjm+VCz++xT7CRLOQJRzc9hpYi+Bm
-         fNNi9fSLCvWtLPhW2pG8vyAUIgDHGIhMaKSFs/QYG44z9OgsH0SyNwD97GL0fLAvFrTh
-         Diisxblz1YEEW2uN87v6SriVtsjmrE0tmown95UTgiIxT1+X185iSfOsU0wkggubExlH
-         UvzFgbErzEfdpQFScBEU0290LeMQkgDicP+nTV/MqqYn1QhuFBZrbA4r0W6r4YY1Dil3
-         pWAIMFAIw35SVunIr6z1s59Wd/lnnobNGozTi53vJIv7XLKbr05nU4mkF6O1Fs/2xwxx
-         x+2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797492833; x=1798097633;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vGBXSyMAeSl5J9x4I1LN5K1/vLMCy5nRI/HAzcgfFv4=;
-        b=FcItxoup7rSvf4+1C3kildZqF6mwG1FkmpAP/K2UtOYWvIEwQkunArG9sl0wNxrP94
-         kG7RcdOdlXCC3T6X69cSE5xbnorzJCDxnc+f/c1WzEi+YZkRShJA0ZVQIreDQosaofYC
-         Isem1fzkK45MgJx0cGwFjOZcAiAYSTxHCr2CgsOQqlo9Mz+IjQbWULCZsvSAnNLue2yj
-         CDuZa+AV5L8yut2sGQZmJ4nWBTJ7D3pngx+76Nuu6rH6nu24rRcm1NzCA5dJ74du0olm
-         42BbTs9whiWvJU78qN8sRM1Lx7gwwjkCzeZI4zkhqp+7vVd3X1ejX+wb0evtxIWrHzHv
-         fEKg==
-X-Gm-Message-State: AB4q+uFImQmTVXlRBds4OBv5gFMgBZvR68hEViw5TPylR4D8EHRDI2Gi
-	fi3Z0jwiCTYHoPfy+K0DW+BRpifACykY0ExKkqbvEuaXo+TUlrmAkaZwkdUjIorVsbjeCYLeyx6
-	YcUExw5XPSjAbi92TkG7ob26aFpUCNz/rPA4Phyem8LJ3fuwIS39hrkD8ySFKQTp+XzrBlYhFAM
-	RHClA=
-X-Gm-Gg: AZFdTZey8q+4JhPExYPpOTOapzgBXK/yhazXpNYLeRn9mvnuNK7ehEYbUhqb30s2v9O
-	TuXSWHofuPmzKd8maBmDTgQku+R55SRZCrPAE3xQMYmUMtgEDR1kM0YdxYVxaZov/L/mYvKnCRF
-	l9I+yhKTPsTyer9tJ3MWvXZ2vT7XBK70gtHsAaZJZSYASPhO9aESKPkq3D7FxPXbBkEPX9fKESY
-	W4TnvJblhLGkfkZSx6CPz/N4IzAmNWV/BV62j1fuozLEpINPSPcx01/WMyZsiFcMM0S0YUbceba
-	xZBLP/3iic/hGGGOuL20jhP08ESzdGdHGTaOGdtq+3HIGbsvxCvjvw0mcjSkZ/QmVYnRzL2Gvdc
-	fIhHow6k5TTTZj2CFaTbFbiG2WB6CaplVtw2YHuR5/FtcKeOtuVZAbLHDTLuqZFxmB2acajUku9
-	MePzleyOoKsw1I
-X-Received: by 2002:a17:90b:442c:b0:3a8:c0cd:57f3 with SMTP id 98e67ed59e1d1-3b9701cf0e3mr721550a91.18.1797492832951;
-        Wed, 16 Dec 2026 23:33:52 -0800 (PST)
-X-Received: by 2002:a17:90b:442c:b0:3a8:c0cd:57f3 with SMTP id 98e67ed59e1d1-3b9701cf0e3mr721532a91.18.1797492832404;
-        Wed, 16 Dec 2026 23:33:52 -0800 (PST)
-Received: from [10.204.78.119] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351edd6csm14927633a91.10.2026.12.16.23.33.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 23:33:52 -0800 (PST)
-Message-ID: <dbd6c402-81d6-44c8-9fab-f8439b3fb2cc@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 13:03:49 +0530
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ozBWB22e;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=mzLLlBOH;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ZKkDsuGJ;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DVveVShy
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 4767B21C73;
+	Thu, 17 Dec 2026 07:42:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797493321; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=X4qrhq66kM1Pu1zk8uhol2LbWshmsOp9Az810xzSmyw=;
+	b=ozBWB22eS3sZlmYgHcxY7z/9+sUvlpikr2ny7ehd7ZkGqi3FK6IDJ0pMQqpz2jKrYbCUaD
+	iqrcJhguNfHi4FFbRYmuncsr63Cd5pjJ1TP4hfa1sXRx0/8FdKH/SYVKpu8m9D/zM2Iikc
+	a7d9RMKZUx678xNLA3UzMkU/kTk34Hw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797493321;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=X4qrhq66kM1Pu1zk8uhol2LbWshmsOp9Az810xzSmyw=;
+	b=mzLLlBOHDZctiF6uYZwCxtO/zJnmqE0qvQnkpWj/iTqRZJrtffGpOyoU3jawqkOcH0wNXB
+	8Yt1NSvt2SqHaqAA==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=ZKkDsuGJ;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=DVveVShy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797493320; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=X4qrhq66kM1Pu1zk8uhol2LbWshmsOp9Az810xzSmyw=;
+	b=ZKkDsuGJuoL4cUDLADcIWDyzXfUUM5x1NWhtQ0v5qTFRv4Ia9jZoK0w1nQT+aTt2pRT0Rw
+	edQbzG+IwEwI353618ea0GcRbl2I8za3kPW9uThMUza40blLles7CRZmMnV1SWjB7S2TAR
+	LWd4M6PbNlALl4S+Wb1nLytP8d9n4go=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797493320;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=X4qrhq66kM1Pu1zk8uhol2LbWshmsOp9Az810xzSmyw=;
+	b=DVveVShybatnHZiWhwsT/4DMfc59U6YpLVWBNp2SmeAjotLOsJrL71ZyhODT2ZInpwkOV5
+	fAfharsgPE2XtgAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E53671348F;
+	Thu, 17 Dec 2026 07:41:59 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id zZS3M0eSI2tHawAAD6G6ig
+	(envelope-from <tzimmermann@suse.de>); Thu, 17 Dec 2026 07:41:59 +0000
+Message-ID: <a117c75b-76c6-4b6d-bb48-db86964e739f@suse.de>
+Date: Thu, 17 Dec 2026 08:41:59 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -116,99 +109,205 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 07/10] phy: qualcomm: qmp-combo: Extract common DP PHY
- init sequence
+Subject: Re: [PATCH 3/8] drm/damage: Add framebuffer damage iterator
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-phy@lists.infradead.org, vkoul@kernel.org, neil.armstrong@linaro.org,
-        olteanv@gmail.com
-References: <20261217-glymur-phy-v3-v8-0-404b959b4d03@oss.qualcomm.com>
- <20261217-glymur-phy-v3-v8-7-404b959b4d03@oss.qualcomm.com>
- <sashiko-outbox-274620@kernel.org>
-Content-Language: en-GB
-From: Nabige Aala <nabige.aala@oss.qualcomm.com>
-In-Reply-To: <sashiko-outbox-274620@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, virtualization@lists.linux.dev,
+ "Michael S. Tsirkin" <mst@redhat.com>, Eugenio Perez <eperezma@redhat.com>
+References: <20261216160334.63561-1-tzimmermann@suse.de>
+ <20261216160334.63561-4-tzimmermann@suse.de>
+ <sashiko-outbox-273443@kernel.org>
+Content-Language: en-US
+From: Thomas Zimmermann <tzimmermann@suse.de>
+Autocrypt: addr=tzimmermann@suse.de; keydata=
+ xsBNBFs50uABCADEHPidWt974CaxBVbrIBwqcq/WURinJ3+2WlIrKWspiP83vfZKaXhFYsdg
+ XH47fDVbPPj+d6tQrw5lPQCyqjwrCPYnq3WlIBnGPJ4/jreTL6V+qfKRDlGLWFjZcsrPJGE0
+ BeB5BbqP5erN1qylK9i3gPoQjXGhpBpQYwRrEyQyjuvk+Ev0K1Jc5tVDeJAuau3TGNgah4Yc
+ hdHm3bkPjz9EErV85RwvImQ1dptvx6s7xzwXTgGAsaYZsL8WCwDaTuqFa1d1jjlaxg6+tZsB
+ 9GluwvIhSezPgnEmimZDkGnZRRSFiGP8yjqTjjWuf0bSj5rUnTGiyLyRZRNGcXmu6hjlABEB
+ AAHNJ1Rob21hcyBaaW1tZXJtYW5uIDx0emltbWVybWFubkBzdXNlLmRlPsLAjgQTAQgAOAIb
+ AwULCQgHAgYVCgkICwIEFgIDAQIeAQIXgBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftODH
+ AAoJEGgNwR1TC3ojx1wH/0hKGWugiqDgLNXLRD/4TfHBEKmxIrmfu9Z5t7vwUKfwhFL6hqvo
+ lXPJJKQpQ2z8+X2vZm/slsLn7J1yjrOsoJhKABDi+3QWWSGkaGwRJAdPVVyJMfJRNNNIKwVb
+ U6B1BkX2XDKDGffF4TxlOpSQzdtNI/9gleOoUA8+jy8knnDYzjBNOZqLG2FuTdicBXblz0Mf
+ vg41gd9kCwYXDnD91rJU8tzylXv03E75NCaTxTM+FBXPmsAVYQ4GYhhgFt8S2UWMoaaABLDe
+ 7l5FdnLdDEcbmd8uLU2CaG4W2cLrUaI4jz2XbkcPQkqTQ3EB67hYkjiEE6Zy3ggOitiQGcqp
+ j//OwE0EWznS4AEIAMYmP4M/V+T5RY5at/g7rUdNsLhWv1APYrh9RQefODYHrNRHUE9eosYb
+ T6XMryR9hT8XlGOYRwKWwiQBoWSDiTMo/Xi29jUnn4BXfI2px2DTXwc22LKtLAgTRjP+qbU6
+ 3Y0xnQN29UGDbYgyyK51DW3H0If2a3JNsheAAK+Xc9baj0LGIc8T9uiEWHBnCH+RdhgATnWW
+ GKdDegUR5BkDfDg5O/FISymJBHx2Dyoklv5g4BzkgqTqwmaYzsl8UxZKvbaxq0zbehDda8lv
+ hFXodNFMAgTLJlLuDYOGLK2AwbrS3Sp0AEbkpdJBb44qVlGm5bApZouHeJ/+n+7r12+lqdsA
+ EQEAAcLAdgQYAQgAIAIbDBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftOH6AAoJEGgNwR1T
+ C3ojVSkIALpAPkIJPQoURPb1VWjh34l0HlglmYHvZszJWTXYwavHR8+k6Baa6H7ufXNQtThR
+ yIxJrQLW6rV5lm7TjhffEhxVCn37+cg0zZ3j7zIsSS0rx/aMwi6VhFJA5hfn3T0TtrijKP4A
+ SAQO9xD1Zk9/61JWk8OysuIh7MXkl0fxbRKWE93XeQBhIJHQfnc+YBLprdnxR446Sh8Wn/2D
+ Ya8cavuWf2zrB6cZurs048xe0UbSW5AOSo4V9M0jzYI4nZqTmPxYyXbm30Kvmz0rYVRaitYJ
+ 4kyYYMhuULvrJDMjZRvaNe52tkKAvMevcGdt38H4KSVXAylqyQOW5zvPc4/sq9c=
+In-Reply-To: <sashiko-outbox-273443@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=G+aJgNk5 c=1 sm=1 tr=0 ts=6b239061 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=TuBwO0AiZLMkUGfzqYMA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAyOSBTYWx0ZWRfX19mamqKIbzmN
- o+hSMM2zzpozND0MosVx2vV3MstNJvqLEJbKOxqJ5l5xhqgI7l5G5j/zaLCVmRjvizeu0syDeOA
- sP0fy12AosxZ/v9Hwy1OqwvRmHUZ1mc=
-X-Proofpoint-ORIG-GUID: iXaIHNlgjfVgOScfWYDdlPh0d5bsVLFG
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAyOSBTYWx0ZWRfX0gKwzWhxrtDd
- M13zSUhSwPddoeYg1/i6Q14fcbwMEi8IjyR1Uwi8PzSxOP8KFQzwKEtOwstOEkMr5qLiJuty3LD
- x03j/xvRBpsXqPCvLnkt4ihGtKhlUodUlZ17Q2L1pMHcBL73wcs4Vo7u2o++Htgs7QCGC5jjs2a
- lvmWKF8iFjSL0Xw3wXOVNHmwhYRBEvPprRrIFs+hVfdwm2ioluFNBvoIlHcfNktJpcmHZxvijhc
- G5YmXKKFieoP3fjWHNncUtTJcdnj+fyRHeFfajFIu3XwX456+igMlm1mUXj4wrTg+n/q7hEEB55
- hjjQNNww3/K7gePbc1tgLE4X5SWPiDAI5BQpipqMkPNh0FbRiqW6ETDcvnPKf/COpQEX9x+jqqj
- R3U9FF2y+KZr/wVYx0HNkVVUsmyM2an6PwJJf9QoSsW7ASwebACXtX0lUTkG/Vwr1V49ZzCe0hT
- 0hqcZR9rvk4iKMCYHDA==
-X-Proofpoint-GUID: iXaIHNlgjfVgOScfWYDdlPh0d5bsVLFG
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 adultscore=0 priorityscore=1501
- lowpriorityscore=0 phishscore=0 impostorscore=0 bulkscore=0 suspectscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170029
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4767B21C73
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-14.50 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	DWL_DNSWL_LOW(-1.00)[suse.de:dkim];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	MX_GOOD(-0.01)[];
+	MIME_TRACE(0.00)[0:+];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[5];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	URIBL_BLOCKED(0.00)[suse.de:email,suse.de:dkim,suse.com:url,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:url,suse.de:email,suse.de:dkim];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Spam-Level: 
+X-Spam-Score: -14.50
 
 
-On 12/17/2026 12:17 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] phy: qcom: qmp-combo: wrong caller updated in
->    qmp_v4_configure_dp_phy()
+
+Am 16.12.26 um 17:16 schrieb sashiko-bot@kernel.org:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] drm: userspace cannot pass empty damage for zero-upload
+>    panning
+
+That would be another patch to enable empty damage clipping lists.
+
+> - [Low] drm: drm_atomic_helper_fb_damage_iter_init() ignores
+>    ignore_damage_clips
+
+That's intentional.
+
+> - [Low] drm/tests: zero-area clip in outside-fb damage KUnit tests
 > --
 >
-> commit a7d96aed1f29b23b7aea5a5faa447831bc203dce
-> Author: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
+> commit 146010ec898862f0e39d205f3b38bd3876ccdf3b
+> Author: Thomas Zimmermann <tzimmermann@suse.de>
 >
-> phy: qualcomm: qmp-combo: Extract common DP PHY init sequence
+> drm/damage: Add framebuffer damage iterator
 >
-> This commit extracts the shared DisplayPort PHY initialization sequence
-> into qmp_combo_configure_dp_phy_common() and refactors
-> qmp_v456_configure_dp_phy() to call it.
+> This commit adds struct drm_atomic_helper_fb_damage_iter and its helper
+> functions to iterate over framebuffer damage without considering plane
+> state, reimplements drm_atomic_helper_damage_iter on top of it, and adds
+> KUnit tests for the new iterator.
 >
->> diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
->> index 954272a598084..5604aba711446 100644
->> --- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
->> +++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+>> diff --git a/drivers/gpu/drm/drm_damage_helper.c b/drivers/gpu/drm/drm_damage_helper.c
+>> index 557a4bcd7c31a..ded73dbd49ab1 100644
+>> --- a/drivers/gpu/drm/drm_damage_helper.c
+>> +++ b/drivers/gpu/drm/drm_damage_helper.c
 > [ ... ]
 >
->> @@ -3998,7 +4016,7 @@ static int qmp_v4_configure_dp_phy(struct qmp_combo *qmp)
->>   	u32 status;
->>   	int ret;
+>> +void drm_atomic_helper_fb_damage_iter_init(struct drm_atomic_helper_fb_damage_iter *iter,
+>> +					   const struct drm_plane_state *plane_state)
+>> +{
+>> +	memset(iter, 0, sizeof(*iter));
+>> +
+>> +	if (!plane_state || !plane_state->fb)
+>> +		return;
+>> +
+>> +	iter->fb = plane_state->fb;
+>> +
+>> +	iter->clips = (struct drm_rect *)drm_plane_get_damage_clips(plane_state);
+>> +	iter->num_clips = drm_plane_get_damage_clips_count(plane_state);
+>> +
+>> +	if (!iter->clips)
+>> +		iter->full_update = true;
+>> +}
+> [Severity: Medium]
+> How can userspace pass empty damage to skip uploads during panning?
+>
+> The commit message says compatible userspace should set empty damage when
+> framebuffer data did not change.  Omitting FB_DAMAGE_CLIPS or passing blob
+> ID 0 leaves fb_damage_clips NULL (reset on every commit in
+> __drm_atomic_helper_plane_duplicate_state()), which sets full_update here.
+>
+> Creating a zero-length blob also fails with -EINVAL in
+> drm_property_create_blob(), and passing a zero-area drm_mode_rect fails
+> with -EINVAL in drm_atomic_plane_check().  Every panning commit therefore
+> either triggers a full framebuffer upload or fails with -EINVAL.
+>
+> [ ... ]
+>
+>> @@ -247,11 +345,10 @@ drm_atomic_helper_damage_iter_init(struct drm_atomic_helper_damage_iter *iter,
+>>   	iter->plane_src.x2 = (src.x2 >> 16) + !!(src.x2 & 0xFFFF);
+>>   	iter->plane_src.y2 = (src.y2 >> 16) + !!(src.y2 & 0xFFFF);
 >>   
->> -	ret = qmp_v456_configure_dp_phy(qmp);
->> +	ret = qmp_combo_configure_dp_phy_common(qmp);
->>   	if (ret < 0)
->>   		return ret;
-> [Severity: High]
-> Was this meant to update qmp_v8_configure_dp_phy() instead of
-> qmp_v4_configure_dp_phy()?
+>> -	if (!iter->clips || state->ignore_damage_clips ||
+>> -	    !drm_rect_equals(&state->src, &old_state->src)) {
+>> -		iter->clips = NULL;
+>> -		iter->num_clips = 0;
+>> -		iter->full_update = true;
+>> +	if (state->ignore_damage_clips || !drm_rect_equals(&state->src, &old_state->src)) {
+>> +		iter->iter.clips = NULL;
+>> +		iter->iter.num_clips = 0;
+>> +		iter->iter.full_update = true;
+>>   	}
+>>   }
+> [Severity: Low]
+> Should plane_state->ignore_damage_clips be handled in
+> drm_atomic_helper_fb_damage_iter_init() instead of only here?
 >
-> Bypassing qmp_v456_configure_dp_phy() skips writing 0x19 to
-> QSERDES_DP_PHY_CFG and polling QPHY_DP_PHY_STATUS for BIT(0) and BIT(1).
-> On v4/v5/v6 platforms, that programs QPHY_TX_HIGHZ_DRVR_EN and
-> QPHY_TX_TRANSCEIVER_BIAS_EN before enabling the link clock.
+> Callers of drm_atomic_helper_fb_damage_iter_init() or
+> drm_atomic_helper_fb_damage_merged() currently ignore ignore_damage_clips
+> and get partial clips instead of a full framebuffer update.  Checking it in
+> drm_atomic_helper_fb_damage_iter_init() keeps both helpers consistent.
 >
-> Meanwhile, qmp_v8_configure_dp_phy() still calls
-> qmp_v456_configure_dp_phy() instead of qmp_combo_configure_dp_phy_common()
-> as the commit message describes, running the v4/v5/v6 0x19 write and
-> status polls before its own 0x08/0x09 sequence.
-No, The change is correct only. qmp_v8_configure_dp_phy() =>
-qmp_v456_configure_dp_phy() => qmp_combo_configure_dp_phy_common()
+> [ ... ]
+>
+>> diff --git a/drivers/gpu/drm/tests/drm_damage_helper_test.c b/drivers/gpu/drm/tests/drm_damage_helper_test.c
+>> index 0df2e1a54b0df..1da26d401d5ae 100644
+>> --- a/drivers/gpu/drm/tests/drm_damage_helper_test.c
+>> +++ b/drivers/gpu/drm/tests/drm_damage_helper_test.c
+> [ ... ]
+>
+>> +static void drm_test_fb_damage_iter_single_damage_outside_fb(struct kunit *test)
+>> +{
+>> +	struct drm_damage_mock *mock = test->priv;
+>> +	struct drm_atomic_helper_fb_damage_iter iter;
+>> +	struct drm_property_blob damage_blob;
+>> +	struct drm_mode_rect damage;
+>> +	struct drm_rect clip;
+>> +	u32 num_hits = 0;
+>> +
+>> +	/* Damage clip outside framebuffer geometry */
+>> +	set_damage_clip(&damage,
+>> +			mock->fb.width, mock->fb.height,
+>> +			mock->fb.width, mock->fb.height);
+> [Severity: Low]
+> Does this clip actually test rejecting damage outside the framebuffer?
+>
+> Because x1 == x2 and y1 == y2, the rectangle has zero area and fails
+> drm_rect_visible() on its own, so the test passes even if
+> drm_atomic_helper_fb_damage_iter_next() does not clip against the
+> framebuffer dimensions.
+>
+> The same zero-area clip is used in
+> drm_test_fb_damage_iter_damage_one_outside() below.  Passing a non-empty
+> rectangle outside the framebuffer (such as mock->fb.width + 20 and
+> mock->fb.height + 20) would test bounds clipping properly.
+>
 
-That is just a refactor. Polling behaviour is preserved for all the 
-v4/v5/v6/
-and v8.
+-- 
+--
+Thomas Zimmermann
+Graphics Driver Developer
+SUSE Software Solutions Germany GmbH
+Frankenstr. 146, 90461 Nürnberg, Germany, www.suse.com
+GF: Stefan Gaiser, Jochen Jaser, Abhinav Puri, (HRB 36809, AG Nürnberg)
 
-Thanks,
-Nabige Aala
->
+
