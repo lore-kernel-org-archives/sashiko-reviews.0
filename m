@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797545438;
-	b=Fqk8zbt3G5WtP0OBEubq1LRKTiIevzqVCKaqjhWIkYZjpKMoIh7aGM2lpn8kso0ffTyj
-	 C303sQDaoyais9Fo50Vllko/lMxFb3Qwa/jvXgW3B3N65q2nywshI1Apu726gVtiOz00X
-	 rAydbCNQBFJca+3FeVxaUfvvmZIoJkG5a7N+KuJa/dI5OI6cE/Y/Y79muxRlwRhSwQvJ+
-	 m0Q4d0l2ukRpZx5NxjYJ6rmyxPxb0AJXmBQL/RYo6X/nhLbILHF36y8PAUpfTSIqMzj+l
-	 adcvwUkramnciHss6FFrwhm8tOOvFycMwRTnvPkYQ9uW+HBqwv2pvZWcOuxVXc7W2SQ==
+	t=1797545440;
+	b=b6hOOKYq63v3xt75ttgQLUkhbT1JD7ehgZ9kWVgupyMcaWy7HlIYhKoLowHFoCeiCWYl
+	 Z2B9kCZWi6wAjIM2m886nqw6Pm9sVd81nEt9pkIU6MMXjaAh6QW23WFuOoppRygdSkgqL
+	 0eq+i3rLzS3V2Jdqw5AkERsGGWLpYBwEfpyKaIlsQ+4wotFFAZLZ0LHlfmcUQwX/IpN6l
+	 sRZo6SWNFwySnfSH3nsIDgD2hPz4NtIqVLqYI5McT44fGRWIhVQhfxGB2rGOQfFMd84ic
+	 4Dvy/lZcGuW7LlApm2MomI0NeCDB5fDiLXR7NhRp7O8+wlDDB7YCNwLiuSiOfFaKLuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797545438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797545440;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=b9iy9F5I5jNytHSEMhXqegmG7JkEssIHBd3d2loXnbY=;
-	b=BlKHA4PV/3fk1x7DKX8jMscQTHLxK8SDvyWjCeQJ/EI9liC57VIGCvzNNRvJerBZYAXw
-	 ZfIXZVLgzeK6T1Uey3dZJzhSCuQfwYb7X8SNvXo2PM2371S6eUZVl7/Hh2Osp51j/oCXA
-	 gSsisrb/AeKiWcgn2vYVEF9sbFoe+4wSEII37t+PbtMgEh1CRsnxVam7C2B9m7Xb44xN6
-	 gN4S83tWNe0DAec8Zlsp6kHw4k4fLWqWz4iMKn/vi1kfAmq/5qeGPzvKaw5qR54LrFYQ1
-	 QDWdI8Zv8RGEj7eM2CrqcZDv4zTlgm/dQRodq/Izeens8njv0jsXHPhqr7ljNUC4i5g==
+	bh=4b7inFfnAAWgxZuZz+hTavqamBDVfN/hii5StfYm8P0=;
+	b=XRh1wwl1oAaLZxGqedlwM4jofnffpfiyfU98SuxSR0tvq5fKapR8eC7NCuE90AAQE1Uy
+	 0ebqERfLFPR7NhGjaRz1gcZ0EL1NsKnIvpHFpf4z+5REMGvISBvqpJV24eTza2lYyf2P4
+	 WXJB4GTAD0SvUTt4Zh1EXQnY+u64/xY70IrnH8zmDll0ZI0DU2szJSJQrr+/tQs1WcjdI
+	 5hiH9nBB8unSOzG86I9s0ExLxNNaBgFvwUiXnWjCj0ouNgK4KcaQupg/zRYQ1t0zo7I7C
+	 6vHMvVtLDvsgwonJOmXpvY9c5BHVXqdmb857Ld98T5CkjCWjPaz42biMZi3wIAwXaxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riscstar.com;
 	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b="5TlD28/d";
-	arc=none smtp.remote-ip=209.85.161.54
-Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=0xbgFg4A;
+	arc=none smtp.remote-ip=209.85.161.47
+Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C91CB606A32C
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 22:10:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C91CB606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89690606A329
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 22:10:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89690606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=5TlD28/d
-Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-71e022635e7so712007eaf.2
-        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 14:10:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=0xbgFg4A
+Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-717080a2d50so1302724eaf.0
+        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 14:10:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797545437; x=1798150237; darn=lists.linux.dev;
+        d=riscstar.com; s=google; t=1797545439; x=1798150239; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=b9iy9F5I5jNytHSEMhXqegmG7JkEssIHBd3d2loXnbY=;
-        b=5TlD28/dTIbHa9rYqWFDCKJY6BXfqezhxUCYoua2L3LjgOX4Yqj3HTOpTP1qlrlLfX
-         OZfDj7U4kZt0jEeH4DqQSSmgpeOkLV1a04H/S5EuNgGugZszYU62aRKOUvCzPAuqlWKQ
-         P4cXLOpm/AeDaChRPW1JWWcQY4/GcWAS0JaWkz32/cw4XLumZ2SPaalmPyQcpPkPs4Oa
-         0F73XCSPSVvnNMWmk9cPWG8fvuaspCbimwbURAN9W5lawvbq97L38r1LJytbB83tGwxb
-         PMNE8EnnHvEE382eiq4MuybeU8QZfGxXulSKIW6FQ0qUxzPNRRbPvKMHsYtpd1e6odmo
-         O5NQ==
+        bh=4b7inFfnAAWgxZuZz+hTavqamBDVfN/hii5StfYm8P0=;
+        b=0xbgFg4A6RY6vYsQCibQKpholoGcmKU8EmtgzfmG2gf4s0oX12h17qJA2uOheAAaX2
+         kB7BmenSz1qERL3v9NqK7bXFs8NdyGgsdAy5h2hUMiMgNpWHZSiDAin7P528y9+YO5SR
+         q5mq5WoixqMIdeNctxkPnHaXGVyzriA7p2qVnVhL1Dq2IcZLfl0l0uhBlNe6kUewmERM
+         dXqhE2tP9vsr7yFa5yQsgr9PFRqubX9h3wi1VldEsNnlqo5RQFkhi7KG4voxZ/5w4dMu
+         xjv/+XDRG1cAYhy3vk3UvwT2d2wQwZr8C6otTR82kEYVCyKJvdJnpYyuchRdduue6MnZ
+         IQwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797545437; x=1798150237;
+        d=1e100.net; s=20260707; t=1797545439; x=1798150239;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=b9iy9F5I5jNytHSEMhXqegmG7JkEssIHBd3d2loXnbY=;
-        b=JDF9DmUsULl3sT51vqkomN7khQw30wmFerZMYVZ18SXYgVWWwMTH5+vQPo+KidL1Rb
-         WWSndKszvuTHH7IUEvElKKCe7WOULUWkqH2hVu0UWWaIgrtlSq3dfRcvle2wly5ZK/7N
-         sFdpkzoVtf6YTF9qOFSzK2ed70kFyUhGgyaQOXD1wCC9D70lakU1E8X+G05iw+sUDMFz
-         z15owQtglxCgeJrIpRdU6VCkY7wOkqBSprlFgAhqsG0pw06hy4wfJHGS/+wJncHeUzww
-         WpGQTXnRD/Itn73iTB0pgEIqwrOMt/NMc3qSJi7LP1V2BdzMVZJf0zMTnVohPjbFxSs0
-         XeTw==
-X-Gm-Message-State: AB4q+uE5DYcMb52I9cIJBWh2sQEHrc/41DS3n6ovYwjRmzGUP3rwuEqy
-	AbvH/o6cYAD1chjRMqHxo//1m9esJHtms/SbFtR8RIleIOMi2h1dQVW7pdMr/y/5mB5xBKBbm3U
-	P5tUPfmY=
-X-Gm-Gg: AZFdTZc5+R4l7wRz5sEt0qBVWykx6ZitjmPtdkf6zRFAghbo8bPztMaSh87/xJix5HZ
-	58TOHatGIKEITaKuK3zjqY7axfM18hXNBSaSYlximL9GDqxCH3ol5Xa9GYG09f9opFlBXOSPTr+
-	mMFIJj1dg28yIkJ0K2Jkih1PLlduoisVdFhqQbQuKwEDO6S0RMXyibDqDbSOL69Bd47LiUqcrnC
-	TGQZuxCGIczFVeqY/WPsg6SLG+1Scff70/sOJ3AIr+Pd5pwpmJtWwWGcCed9bMOohuz8YRy3jeP
-	+MsGXtitHu5peUIPtS8s7ODKy6pTUnfaG1L+fSqsgK9MgUcpAE5M3iB1ZAYVEEFcnu+4R2tToEb
-	jdsJsUpjYduU724tAvBklfY6uXc9Rc/yZ7v8XBVdlxn6ryDL58CQz+Sfc/mSuamJPpyV7sJHazI
-	CdAxxVR4W0ZEEuW2XKj7drlvkWvxX6U1LjFX9pjLmqSSR5O+zWGK9yAlo17UPI/t604Z1Rl/pcv
-	js+7tl1+g4oifbVJlHwuqBUxZh+vYQoyQHXDqqrRXHjwbtJHHYhLEcVYwXFy1FfFNM89rLgrk7G
-	tzmKna14r7sxj5TPHdgN45recTmcpj3jXpoh8AJZBEmq8ytgBZ6qT8Q=
-X-Received: by 2002:a05:6820:c90:b0:70a:598b:12a9 with SMTP id 006d021491bc7-725d9741aa3mr2378372eaf.53.1797545436599;
-        Thu, 17 Dec 2026 14:10:36 -0800 (PST)
+        bh=4b7inFfnAAWgxZuZz+hTavqamBDVfN/hii5StfYm8P0=;
+        b=Cc5lLh1YzQ8mx65TIan4QcSbH8JzKu2OjocFLzfZmk50BLkmQAsG7BwMZS9FZibY9s
+         juoAGhsVmPAgzXwD9XDsQ83Q6ENJz17dE7nSyz+vEkOLkYMEjTIzQoThCuzDUYna92Ym
+         W4TWz4RiP6R8GCj6zL/wOZ9rx8XSClIWIl/vAEBWnKDKG7erXt0ZBz1T6/fwRUUjiGsx
+         vG2Yr5mOTDON7IvnvVruh3SC0UzSNRcGgSA8T/FOVZ2DtrjXI9YtF9u90q+Qz0xrxeVV
+         YZQ6RQrSZ9nw6XffNVO4LvtLBoYZp/mlPc+iUt6+MkbC7qD/3kajPNAYCdWTMPfgNFsu
+         vuCQ==
+X-Gm-Message-State: AB4q+uFuHWVRpSZ82XRcYdlC/HIYe7871C6pqzTjEqTlZLY/GUnUGCDQ
+	oN2mm6+oz2pR6+4aNaN+Yp6zlLX8GZX6OPjdM7NQhwoJYsL77AOnQhr9bLn61fNf+VXRBDhx3SD
+	E1yXAaIQ=
+X-Gm-Gg: AZFdTZcPMOdCaKH6xT1gQT1nM9w7XAhABP+sCy42Ua5FyqSwj90ErFmoSXgbmWEihGX
+	amwkPkv2y59sx5UenmH0+ZSIaN7imxjxsLSaG9+zlQeDmmh5rzE9WcJqatjDEEgzOmpmBuSvBTh
+	LeJBBFODbAnTigPyd8TD/1DoUYIBqU+9nwjeXeZ08TF97e26LKSH2FQcOgVLNdrmZo3zMiDp3Kj
+	kwzVTYFS/WhwPrbg2kHEVP0OHqFHTQzPS7USV0TyxtJtZMiyAA2PyaQdoLuCcqOc/n2HRZupxLw
+	tplrho5N17fzMEXy94cFjvMPFAp6gjvZ6mF52mIb0wpWLQOGlT17559KyIWbWLQ6vmavAYm6Sp8
+	gUc5NgzjAz6C+0H/MuY8ONeaJM+EAYlHAMcIHYMh9kJx9MnyqdzHjc6nz3aV5UcAYTwhbtdfRVD
+	D7Ni27WZtEdRZ2UJQLFwtrADD63QWgUAryhQuop+dbaDmHtNwDc2LFBP8kwh5DVxbGsAmySqxmA
+	Rq/bV1foir1NDP9W3ppxSeGF+Ua7m+5Lims0EO18vS5Zj1xnKGRPO6SyUmZ+30TXmSNR7CjRShP
+	xr1ZfYvIaW0vo3Sp0jgTmdVrDDXQOeLcy0SN0FQJrEIa0PbDwUarsr0=
+X-Received: by 2002:a05:6820:c83:b0:71b:187f:1d05 with SMTP id 006d021491bc7-725da69b9bamr2430190eaf.68.1797545439450;
+        Thu, 17 Dec 2026 14:10:39 -0800 (PST)
 Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8659614672dsm9468947a34.4.2026.12.17.14.10.36
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8659614672dsm9468947a34.4.2026.12.17.14.10.38
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 14:10:36 -0800 (PST)
-Message-ID: <fa99796f-f48d-4bae-b2cd-98ac536ce31d@riscstar.com>
-Date: Thu, 17 Dec 2026 16:10:35 -0600
+        Thu, 17 Dec 2026 14:10:39 -0800 (PST)
+Message-ID: <ff8d1f99-17fe-46e3-b725-fa7cc92529ac@riscstar.com>
+Date: Thu, 17 Dec 2026 16:10:38 -0600
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -92,177 +92,117 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 1/5] dt-bindings: net: add support for Toshiba
- TC9564
+Subject: Re: [PATCH net-next 2/5] net: pcs: pcs-xpcs-regmap: support XPCS
+ memory-mapped MDIO bus via regmap
 To: sashiko-reviews@lists.linux.dev
 Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
 References: <20261019030129.1470307-1-elder@riscstar.com>
- <20261019030129.1470307-2-elder@riscstar.com>
- <sashiko-outbox-178426@kernel.org>
+ <20261019030129.1470307-3-elder@riscstar.com>
+ <sashiko-outbox-178427@kernel.org>
 Content-Language: en-US
 From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <sashiko-outbox-178426@kernel.org>
+In-Reply-To: <sashiko-outbox-178427@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
 On 10/19/26 10:01 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential issue(s) to consider:
-> - [Medium] dt-bindings: net: snps,dwmac: invalid items list under reset-names
-> - [Medium] dt-bindings: net: snps,dwmac: missing toshiba,tc9564-xgmac in snps,tso rule
-> - [Low] MAINTAINERS: wrong filename for toshiba,tc9564-xgmac.yaml binding
+> Thank you for your contribution! Sashiko AI review found 1 potential issue(s) to consider:
+> - [Medium] net: pcs: MDIO bus ID collision in devm_xpcs_regmap_register()
 > --
-
-Finally getting back to updating this series...
-
-> commit a79ac6443d5804b83846d7672a48631fcd49b078
-> Author: Alex Elder <elder@riscstar.com>
 > 
-> dt-bindings: net: add support for Toshiba TC9564
+> commit f4103deca1c1d0d48e4d0e095369247a1ba3779b
+> Author: Daniel Thompson <daniel@riscstar.com>
 > 
-> This commit adds the devicetree binding for the Toshiba TC9564 XGMAC
-> Ethernet controller and updates snps,dwmac.yaml to allow up to three
-> resets.
+> net: pcs: pcs-xpcs-regmap: support XPCS memory-mapped MDIO bus via regmap
 > 
->> diff --git a/Documentation/devicetree/bindings/net/snps,dwmac.yaml b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
->> index 2218a492817fd..ace827ee4eb6c 100644
->> --- a/Documentation/devicetree/bindings/net/snps,dwmac.yaml
->> +++ b/Documentation/devicetree/bindings/net/snps,dwmac.yaml
->> @@ -120,6 +120,7 @@ properties:
->>           - starfive,jh7110-dwmac
->>           - tesla,fsd-ethqos
->>           - thead,th1520-gmac
->> +        - toshiba,tc9564-xgmac
->>           - ultrarisc,dp1000-gmac
+> This commit introduces devm_xpcs_regmap_register() and indirect MDIO CSR
+> access helpers so drivers can register a DesignWare XPCS instance backed by a
+> regmap.
 > 
-> [Severity: Medium]
-> Should toshiba,tc9564-xgmac also be added to the compatible list under
-> allOf in snps,dwmac.yaml that guards snps,tso?
-
-Yes, this is why I was seeing errors when trying to include "snps,tso",
-and adding "toshiba,tc9564-xgmac" to that list in "snps,dwmac.yaml"
-makes that problem go away.
-
+>> diff --git a/drivers/net/pcs/pcs-xpcs-regmap.c b/drivers/net/pcs/pcs-xpcs-regmap.c
+>> new file mode 100644
+>> index 0000000000000..f3f3aaaf0b75a
+>> --- /dev/null
+>> +++ b/drivers/net/pcs/pcs-xpcs-regmap.c
+>> @@ -0,0 +1,169 @@
 > 
-> In Documentation/devicetree/bindings/net/snps,dwmac.yaml:
+> [ ... ]
 > 
-> allOf:
->    - $ref: ethernet-controller.yaml#
->    - $ref: snps,dwmac-common.yaml#
->    - if:
->        properties:
->          compatible:
->            not:
->              contains:
->                enum:
->                  ...
->                  - snps,dwxgmac
->                  - snps,dwxgmac-2.10
->                  - st,spear600-gmac
-> 
->      then:
->        properties:
->          snps,tso: false
-> 
-> Because toshiba,tc9564-xgmac.yaml references snps,dwmac.yaml# and
-> defines compatible solely as const: toshiba,tc9564-xgmac, omitting
-> toshiba,tc9564-xgmac from that list causes snps,tso: false to be applied
-> and rejects snps,tso in the new binding and its example during
-> dt_binding_check.
-
-I will implement this fix in version 2 of the series.
-
->>     reg:
->> @@ -174,17 +175,24 @@ properties:
->>   
->>     resets:
->>       minItems: 1
->> -    items:
->> -      - description: GMAC stmmaceth reset
->> -      - description: AHB or OCP reset
->> +    maxItems: 3
->>   
->>     reset-names:
->> -    oneOf:
->> -      - items:
->> -          - enum: [stmmaceth, ahb]
->> -      - items:
->> -          - const: stmmaceth
->> -          - enum: [ahb, stmmaceth-ocp]
->> +    maxItems: 3
->> +    items:
->> +      - oneOf:
->> +          - description: GMAC stmmaceth reset
->> +            const: stmmaceth
->> +          - description: AHB reset
->> +            const: ahb
->> +          - description: MAC reset
->> +            const: mac-reset
->> +          - description: PMA (Physical Medium Attachment) reset
->> +            const: pma-reset
->> +          - description: XPCS reset
->> +            const: xpcs-reset
->> +          - description: OCP reset (deprecated)
->> +            const: stmmaceth-ocp
->>   
->>     power-domains:
->>       maxItems: 1
-> 
-> [Severity: Medium]
-> Does writing - oneOf: as a list item under reset-names:items cause
-> dt_binding_check to fail?
-
-Why yes it does!  I neglected to actually include "snps,dwmac.yaml"
-in my DT_SCHEMA_FILES variable when testing...  I will do so for
-version 2 of this series.
-
-
-> In interrupt-names earlier in snps,dwmac.yaml, items is a mapping:
-> 
->    interrupt-names:
->      minItems: 1
->      maxItems: 19
->      items:
->        oneOf:
->          ...
-> 
-> With the leading hyphen in - oneOf: and without minItems: 1, items is
-> treated as a 1-element list rather than a schema applied to each entry
-> up to maxItems: 3. This conflicts with maxItems: 3 in the meta-schema
-> and rejects multi-entry reset-names such as the three resets in
-> toshiba,tc9564-xgmac.yaml.
-
-On this particular report, I will correct this by adding
-"minItems: 1", dropping the "- " before the "oneOf:", and
-reducing the indent level of everything under the "oneOf".
-
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index 149bc44003bda..55ead3d1007a8 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -28305,6 +28305,13 @@ S:	Maintained
->>   F:	Documentation/devicetree/bindings/misc/pci1179,0220.yaml
->>   F:	drivers/misc/tc9564-pci.c
->>   
->> +TOSHIBA TC9564 DWMAC ETHERNET DRIVER
->> +M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
->> +M:	Alex Elder <elder@kernel.org>
->> +M:	Daniel Thompson <danielt@kernel.org>
->> +S:	Maintained
->> +F:	Documentation/devicetree/bindings/net/toshiba,tc9564-dwmac.yaml
+>> +struct dw_xpcs *devm_xpcs_regmap_register(struct device *dev,
+>> +					  struct regmap *regmap)
+>> +{
+>> +	static atomic_t id = ATOMIC_INIT(-1);
+>> +	struct dw_xpcs *xpcs;
+>> +	struct mii_bus *bus;
+>> +	int ret;
 >> +
->>   TOSHIBA WMI HOTKEYS DRIVER
->>   M:	Azael Avalos <coproscefalo@gmail.com>
->>   L:	platform-driver-x86@vger.kernel.org
+>> +	bus = devm_mdiobus_alloc_size(dev, 0);
+>> +	if (!bus)
+>> +		return ERR_PTR(-ENOMEM);
+>> +
+>> +	bus->name = "DW XPCS MCI/APB3";
+>> +	bus->read = xpcs_regmap_read_c22;
+>> +	bus->write = xpcs_regmap_write_c22;
+>> +	bus->read_c45 = xpcs_regmap_read_c45;
+>> +	bus->write_c45 = xpcs_regmap_write_c45;
+>> +	bus->phy_mask = ~0;
+>> +	bus->parent = dev;
+>> +	bus->priv = regmap;
+>> +
+>> +	snprintf(bus->id, sizeof(bus->id), "dwxpcs-%x", atomic_inc_return(&id));
 > 
-> [Severity: Low]
-> Should this file entry reference toshiba,tc9564-xgmac.yaml instead of
-> toshiba,tc9564-dwmac.yaml to match the file created by this patch?
+> [Severity: Medium]
+> Can bus->id collide with an existing platform DW XPCS bus here?
+> 
+> In drivers/net/pcs/pcs-xpcs-plat.c, xpcs_plat_init_bus() defines its own
+> separate static atomic counter and uses the identical "dwxpcs-%x" format
+> string:
+> 
+> drivers/net/pcs/pcs-xpcs-plat.c:xpcs_plat_init_bus() {
+> 	static atomic_t id = ATOMIC_INIT(-1);
+> 	...
+> 	snprintf(pxpcs->bus->id, MII_BUS_ID_SIZE,
+> 		 "dwxpcs-%x", atomic_inc_return(&id));
+> }
+> 
+> If a system probes both a platform DW XPCS via xpcs_plat_probe() ->
+> xpcs_plat_init_bus() and a regmap DW XPCS via devm_xpcs_regmap_register()
+> (for example, an SoC with a platform XPCS and a PCIe Toshiba TC9564 card),
+> both counters start at -1 and format their first bus->id as "dwxpcs-0".
+> 
+> When devm_mdiobus_register() calls __mdiobus_register() -> device_register(),
+> device_add_class_symlinks() tries to create the class symlink under
+> /sys/class/mdio_bus/dwxpcs-0, which fails with -EEXIST and causes
+> __mdiobus_register() to fail with -EINVAL.
+> 
+> Should devm_xpcs_regmap_register() use a distinct prefix (such as
+> "dwxpcs-regmap-%x") or share a common counter or IDA with
+> xpcs_plat_init_bus()?
 
-Yes, this is a mistake and I will fix it in version 2.
+Yes, it probably should.
+
+The easiest fix is to define the regmap bus name with a distinct
+prefix, and "dwxpcs-regmap-%x" as suggested seems reasonable.
+
+I will make this change for version 2 of this series.  I will also
+add "REGMAP" to the name of the bus:
+         bus->name = "DW XPCS REGMAP MCI/APB3";
 
 					-Alex
 
 > 
-> お伝え
+>> +
+>> +	/* MDIO-bus here serves as just a back-end engine abstracting out
+>> +	 * the MDIO and MCI/APB3 IO interfaces utilized for the DW XPCS CSRs
+>> +	 * access.
+>> +	 */
+>> +	ret = devm_mdiobus_register(dev, bus);
+> 
+> [ ... ]
+> 
+>> +}
+>> +EXPORT_SYMBOL_GPL(devm_xpcs_regmap_register);
+> 
+> [ ... ]
 > 
 
