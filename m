@@ -1,102 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498549;
-	b=V52WfKjGguCBFXk4sgEqlR+mIv45VS35NHsYQ7fwnYo932ADSdSUpvRhmkTVDUaJBOc9
-	 rLpLu/pisOaUFqNUXSQAzm+W8k/viq00lV0IMytU9ofPqMU9Ynu0+5YwSLjtycpLRFQCM
-	 V8Vd2UrvjZxjM8kLhIthBnukQt4vikQpP2owIoJG8ZI3jYwnumscyzJ2TPxE4Ifccn676
-	 KHfqDJBCNN5CzQc4nUIuNIBWNR5c8r26g6H/NPPFxq/tr4fQoNZRbEFed1i9V8m0pkyy+
-	 RE1CnNpuDLUc1xGdxFz7YKOJdfkkpQpScROp06DI596vFsjJcaglIDzisXdMb4pZvcA==
+	t=1797498776;
+	b=M6j0jq9FOQtggJgdxgt5dTIG22HEow35s2TQgS1hUzhWHNLCKm30OhwdJgOsXQNVglCM
+	 09zrzJoTcRxW5AhtGZtsY60+KXBI2Jl+3e1mkrt78XYOZuexOgc3Y4gKbzKBmZ+9Cj8Rb
+	 uPL2FRhaBBuqpKDcHNjtp/py/OEtk3Wxg9nL+ZDGxfx3GE0UqetqqVR9pvkoObJTVwSgv
+	 vWZRxAmPZ1TWB4ySRkrx9Gw4QkPbJnYfTNnvgsixl2jXcPAbLWskGwNdlYc0KB7lWTuFH
+	 1ZmkYTiHJH3TCV7qU3xzmWe6zb+U9RaWSCpmEM+oV/pPRO5MTZO57sLXeC09bBr1PZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498549;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:
-	 X-Spam-Flag:X-Spam-Level;
-	bh=htM3tPO6ZF6xeJuAl8eBub11Zj1LRCt3VRosZ4KunrU=;
-	b=nm6QtIwd6m9EqbykI8Z5dY1pHAa2d5+aY4E4yHJQR29BM5B4xQPbz//vSsc6dWWBZJ7x
-	 84lcn6/TFAFTncLWqD9Glr9t16kTEZE2tM8Kk5X0UUpeIEZZTsPsbFRRdkVzODIc6lDnA
-	 Q6lo8adZ9//JywIQGEVFIGwGlQXJZ7G0ySnrd/NmwKrndKSlDQiv+vXzhoUn/y5ihyR68
-	 OyEjxnWHFcFB15Ti+mx3GusUjsssMVyxRriYfvqukV1Q+o0zDv1ao2Jq4ql4BP2GvjUfL
-	 89mnCuLkuoEUAhHhu+sKCI5/cn57q5mRNodZb7uvLCL9GtUVpH9f2927SnsfeSR8wYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498776;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=jd1UrwQojBo8yAwtRkBjd/lN1Jjx8WTCtomx7/pPBPs=;
+	b=fkWfIktCvl69eOJsOoOd04/zhtYdKKhS1sDi7s2DiewvJK1kiYJdoaMTK7iXXDERQFEw
+	 wMxGt/tjVXm5RlupgP0TQdy5z92O3kG4yIDh0QGAPg9q4e+j36swAoMJWObGtye7srbB5
+	 t5xWJXVdae0Y61Dqi9xmKtbdCYa6DzJW1aO9aU2X+aGavlybJcQw5xIWvUU5DdWJBnt1V
+	 Z0a5sEuJf7M8a1RUstKur4b65YE+ot4+XDC3vFqTvPdPf5BSbro8iiCBC8MMddXZR0vsI
+	 LLCvgxAumKUJ1ymDpt4XWIZvjEdSNqTPjDCGjWC8PbQLAhbkmDmFPiqri+Wur4nKa2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kVZRtcZC;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="VEk2f/E7";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kVZRtcZC;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="VEk2f/E7";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R3pQ2WSf;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB615606A337
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 09:09:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB615606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 217E6606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 09:12:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 217E6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kVZRtcZC;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VEk2f/E7;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=kVZRtcZC;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VEk2f/E7
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id A9C9521ED3;
-	Thu, 17 Dec 2026 09:09:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797498546; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=htM3tPO6ZF6xeJuAl8eBub11Zj1LRCt3VRosZ4KunrU=;
-	b=kVZRtcZCTptUgyMOX4sVUUlfFl/cdLEKdSbHT+7te9YLDrJC+bB6gsv9/B8n0UpiLMsKzX
-	YbCW1lkqi/e4W/kC6yoKMsicEYMp7DJ3hacLVsbvHPYm6R/aLVaa47NpsddL21vVYyvgRY
-	A7uEKXayaNYxbOE4qLeSKJLe6De+uSM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797498546;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=htM3tPO6ZF6xeJuAl8eBub11Zj1LRCt3VRosZ4KunrU=;
-	b=VEk2f/E7/vL3JqIisdNNVRPpjfDAWhgkOlC6lwqWCgbPV6q7g4ORLktOAIalgpNL1FzeMS
-	B8dESvc4rmOwXDBQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797498546; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=htM3tPO6ZF6xeJuAl8eBub11Zj1LRCt3VRosZ4KunrU=;
-	b=kVZRtcZCTptUgyMOX4sVUUlfFl/cdLEKdSbHT+7te9YLDrJC+bB6gsv9/B8n0UpiLMsKzX
-	YbCW1lkqi/e4W/kC6yoKMsicEYMp7DJ3hacLVsbvHPYm6R/aLVaa47NpsddL21vVYyvgRY
-	A7uEKXayaNYxbOE4qLeSKJLe6De+uSM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797498546;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=htM3tPO6ZF6xeJuAl8eBub11Zj1LRCt3VRosZ4KunrU=;
-	b=VEk2f/E7/vL3JqIisdNNVRPpjfDAWhgkOlC6lwqWCgbPV6q7g4ORLktOAIalgpNL1FzeMS
-	B8dESvc4rmOwXDBQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EDFF813408;
-	Thu, 17 Dec 2026 09:09:05 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id q9TEMrGmI2utSAAAD6G6ig
-	(envelope-from <hare@suse.de>); Thu, 17 Dec 2026 09:09:05 +0000
-Message-ID: <da447ace-f405-492b-b9ac-7a81e3161ac9@suse.de>
-Date: Thu, 17 Dec 2026 10:08:57 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R3pQ2WSf
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f066274caeso3079375ad.2
+        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 01:12:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797498775; x=1798103575; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jd1UrwQojBo8yAwtRkBjd/lN1Jjx8WTCtomx7/pPBPs=;
+        b=R3pQ2WSfx/yglW3VsUPpDb3enFjryAEXKd80cQi7ZMd3a8cN/edpzukJigFvUnGcLS
+         ui2V7yWYMp2TXAStquTyQFLM2Ic8e9kCeJJ4UUwFnK7DPVA5cVgajFmY9cRmWj7cizy0
+         JwN8yBZaFlqHUM849B9iZa89pHTn9gdmdzBGSVheX/JjCvLEkpc8TBfbsh8OuUL2n9+2
+         444+2rq1JjeU/+mA0sGguTfN1578sZ/oGaMyw6fmcyxewKnEgbbArCujnmW8dscJiblT
+         yM5Jg5uRzrhkB5D87QgZBYLKokNhZYXC5/M+CeDF7y4hUi5YokbSpvRjaNTeiWA4OA5J
+         Jp+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797498775; x=1798103575;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jd1UrwQojBo8yAwtRkBjd/lN1Jjx8WTCtomx7/pPBPs=;
+        b=GhWmBX710WWAkbgB6pNlquwqbCHWdR38AH2plWsBPt9hyFVPRjcM8h0Ix57YVg67BX
+         esKnuZqkRxQ9/yUCWlHBBLTA93S5ywOnQ+xucbXHfnb+iKMcCuPG4nsfBdTxp5rwHVk1
+         v/bXWNHXIvAl1ClD5pVZ/+nu0DdY7f4yeOOqPgRCFntL5+u9VXeDPu+lYt8H44NVt/lu
+         8luyvJBc7oyWsacegkFZuyz//L7ph0fpkLyN8L1Wmwym8QRG2LGm7v3Rwg3B1P+CBsyZ
+         hHcx8UL8tUWkFf0xIgSSYuntvnc48NAusoHevgIk3Ca0JszkL6ceAJlL5pBgTx/DUvJw
+         0HpA==
+X-Gm-Message-State: AB4q+uEeJjfUAGexBqVGYC4UjnuOi+lM31DTbHzZbkZzGlX1gAfGHS08
+	pkc1crqSb6x+t9TQ2B+5HJcEJAJ/TXfzRRsbqPc31/aQqS7+MkHoa9HxRUAutiyESyg=
+X-Gm-Gg: AZFdTZfaKDtE6PmVgBTCHFfJCERMSKKa1/S2NxasMKGgeTnjztmtWAjrXZWHADT+mfF
+	YDm9VW2q2IfQWdGBz93YBMsyB8V+KsagEEn1KfUDt2ntgUgo0MLmLVF55OiWODq2/zwU71T7x7o
+	FyBZ3NW2CZ8/3ABGkN0NOKc/WXOPbXFSigiFV3pZnWyf8sbkfehPgTrDLYO1oY8yCPk+f+mwLXn
+	BrJbMsqmlp579cqVlaesXo0sl6jYcZbZ8KdsZiZA72no4sGPG2yIpej6ECPLaWljRWr4d09n4o+
+	LEIWUYqifSMJmJ5Za9d2Z0Aq5SbHS93nsaZGovHr3YhOx9wdLU20++LAu0mbQ7P2LYXQdDWJmJJ
+	LtyC0OBRNR2HH5cH8IsCkZJMT/CNeV2dHTvbyxSF9XpaKu5u2pRW/ErcKPxPlKSg7hawcf/Aci7
+	2DMseBfMC4FjHrf3QyHeCNL6XY6cefX3KEXx3iQx4VxHvKimxeMuUCbeT0DX1TwCeYtkAn6ZVi0
+	IirrFKxdSOLUS+AnH/JbsaVFwHyXfXdivw/m3Y5JjQTjCAEU4q9HGeWeenIdraw7GxdQpXMKh4d
+	5ybW0nAUeK+7F1xpuoi5A9Zk26b0NYi7fxwG9B4KxFUjk9dMJNw2lHRPzoePPCNYteO+z7cpNF6
+	zjo9M4Y/g+POc2buEyYGs2ycSfURNBPjLIzAeaVi2LYE=
+X-Received: by 2002:a17:90a:e7cc:b0:3b3:cb3b:1965 with SMTP id 98e67ed59e1d1-3b9701f85fbmr861994a91.16.1797498775343;
+        Thu, 17 Dec 2026 01:12:55 -0800 (PST)
+Received: from ?IPV6:2001:fb1:d9:ff42:b9fb:663b:514f:bfcf? ([2001:fb1:d9:ff42:b9fb:663b:514f:bfcf])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d79cdsm15203840a91.4.2026.12.17.01.12.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 01:12:54 -0800 (PST)
+Message-ID: <5bca3fb8-d1da-44d5-a895-fa9fc2660cc9@gmail.com>
+Date: Thu, 17 Dec 2026 16:12:50 +0700
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -107,167 +92,172 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 06/11] nvme-common: Separate out keytype 'psk'
-To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
- <20261216-dhchap-keyring-v4-v10-6-2aa8028e00fa@kernel.org>
- <sashiko-outbox-273520@kernel.org>
+Subject: Re: [PATCH 4/4] crypto: sun8i-ce - enable hmac(sha256) on H6/H616
+To: sashiko-reviews@lists.linux.dev,
+ Corentin Labbe <clabbe.montjoie@gmail.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>
+Cc: linux-crypto@vger.kernel.org, linux-sunxi@lists.linux.dev
+References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
+ <20261216-hmac-v1-4-c8228105579b@gmail.com>
+ <sashiko-outbox-272922@kernel.org>
 Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <sashiko-outbox-273520@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-13.29 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-0.999];
-	NEURAL_HAM_SHORT(-0.20)[-0.999];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_TWELVE(0.00)[17];
-	ARC_NA(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -13.29
-X-Spam-Flag: NO
-X-Spam-Level: 
+From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+In-Reply-To: <sashiko-outbox-272922@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 12/16/26 5:47 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
+On 16/12/2569 BE 18:47, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
 > issues to consider:
-> - [High] nvme-common: NVME_KEYRING=y with NVME_KEYTYPE_PSK=m breaks
->    vmlinux link
-> - [High] nvmet: dropping NVME_KEYRING select breaks vmlinux link and
->    target TLS
-> - [Medium] nvme-common: missing inline on nvme_keyring_validate() stub
->    breaks WERROR
+> - [Medium] crypto: sun8i-ce: hmac(sha256) priority 300 shadows SIMD
+>   hmac-sha256-lib
+> - [Low] crypto: sun8i-ce: commit message compares HMAC-SHA256 to itself
+> - [Low] crypto: sun8i-ce: missing HMAC_SHA256 case in
+>   sun8i_ce_hash_prepare()
+> - [Low] crypto: sun8i-ce: unzeroed HMAC key on DMA error in
+>   sun8i_ce_hash_prepare()
 > --
 > 
-> commit 8415b10331445be06305f022c28542a9fb6adbfd
-> Author: Hannes Reinecke <hare@kernel.org>
+> commit 463861702cec7e7fd1e0b851062a952ff53f44f6
+> Author: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
 > 
-> nvme-common: Separate out keytype 'psk'
+> crypto: sun8i-ce - enable hmac(sha256) on H6/H616
 > 
-> This commit moves the 'psk' keytype definition and its lookup and validation
-> helpers out of drivers/nvme/common/keyring.c into a separate nvme-keytype-psk
-> module selected via CONFIG_NVME_KEYTYPE_PSK.
+> This commit enables hardware-accelerated hmac(sha256) support for the
+> Allwinner H6 and H616 Crypto Engine variants.
 > 
->> diff --git a/drivers/nvme/common/Kconfig b/drivers/nvme/common/Kconfig
->> index f1639db65fd38..f62b0080d8ab5 100644
->> --- a/drivers/nvme/common/Kconfig
->> +++ b/drivers/nvme/common/Kconfig
->> @@ -3,6 +3,11 @@
->>   config NVME_KEYRING
->>          tristate
->>          select KEYS
->> +       select NVME_KEYTYPE_PSK if NVME_TCP_TLS
->> +
->> +config NVME_KEYTYPE_PSK
->> +       tristate
->> +       select KEYS
+>> The H6/H616 CE computes HMAC-SHA256 using the same hardware pipeline as
+>> HMAC-SHA256.
 > 
-> [Severity: High]
-> Can this break vmlinux linkage when CONFIG_NVME_KEYRING=y and
-> CONFIG_NVME_KEYTYPE_PSK=m?
-> 
-> With CONFIG_NVME_HOST_AUTH=y, CONFIG_NVME_TCP_TLS=n, CONFIG_NVME_TARGET=m,
-> and CONFIG_NVME_TARGET_TCP_TLS=y, NVME_HOST_AUTH forces CONFIG_NVME_KEYRING=y
-> while NVME_TARGET selects CONFIG_NVME_KEYTYPE_PSK=m.  Because
-> IS_ENABLED(CONFIG_NVME_KEYTYPE_PSK) is true for m, built-in
-> nvme_tls_psk_default() calls nvme_tls_psk_lookup() in modular
-> nvme-keytype-psk.ko, failing the vmlinux link with an undefined reference.
-> 
-> Selecting NVME_KEYTYPE_PSK if NVME_TCP_TLS || NVME_TARGET_TCP_TLS under
-> config NVME_KEYRING avoids the mismatch.
-> 
-Fixed for the next version.
+> [Severity: Low]
+> This sentence compares HMAC-SHA256 to itself; should the second
+> occurrence be HMAC-SHA1?
 
-> [ ... ]
 > 
->> diff --git a/drivers/nvme/target/Kconfig b/drivers/nvme/target/Kconfig
->> index 69bde270115e2..c0cb0dbc4ff47 100644
->> --- a/drivers/nvme/target/Kconfig
->> +++ b/drivers/nvme/target/Kconfig
->> @@ -4,8 +4,7 @@ config NVME_TARGET
->>   	tristate "NVMe Target support"
->>   	depends on BLOCK
->>   	select CONFIGFS_FS
->> -	select NVME_KEYRING if NVME_TARGET_TCP_TLS
->> -	select KEYS if NVME_TARGET_TCP_TLS
->> +	select NVME_KEYTYPE_PSK if NVME_TARGET_TCP_TLS
->>   	select SGL_ALLOC
-> 
-> [Severity: High]
-> Does dropping "select NVME_KEYRING if NVME_TARGET_TCP_TLS" break both vmlinux
-> linkage and standalone target TLS?
-> 
-> When CONFIG_NVME_TARGET=y and CONFIG_NVME_KEYRING=m (for example with
-> CONFIG_NVME_TCP=m and CONFIG_NVME_TCP_TLS=y), built-in nvmet_ports_make() and
-> nvmet_auth_insert_psk() call nvme_keyring_id() and nvme_tls_psk_refresh() in
-> modular nvme-keyring.ko, failing the vmlinux link.
-> 
-> In a target-only TLS build (CONFIG_NVME_TARGET_TCP_TLS=y with
-> CONFIG_NVME_KEYRING=n), nvme_keyring_id() resolves to the stub returning 0,
-> leaving port->keyring NULL so nvmet_addr_tsas_store() rejects enabling TLS
-> 1.3 with -EINVAL; nvmet_auth_insert_psk() also fails with -ENOTSUPP.
-> 
-> Keeping "select NVME_KEYRING if NVME_TARGET_TCP_TLS" alongside
-> NVME_KEYTYPE_PSK fixes both problems.
-> 
-Fixed for the next version.
-
->> diff --git a/include/linux/nvme-keyring.h b/include/linux/nvme-keyring.h
->> index 5db12c4de1b07..79fc37c2d43e2 100644
->> --- a/include/linux/nvme-keyring.h
->> +++ b/include/linux/nvme-keyring.h
+>> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
+>> index 41d58982e03f2..380a6a2deb344 100644
+>> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
+>> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
 > 
 > [ ... ]
 > 
->> @@ -35,10 +51,6 @@ static inline key_serial_t nvme_keyring_id(void)
->>   {
->>   	return 0;
->>   }
->> -static inline int nvme_tls_psk_validate_key(struct key *key)
->> -{
->> -	return -EKEYREJECTED;
->> -}
->>   static int nvme_keyring_validate(struct key *keyring)
->>   {
->>   	return -EKEYREJECTED;
+>> @@ -638,6 +638,39 @@ static struct sun8i_ce_alg_template ce_algs[] = {
+>>  		.do_one_request = sun8i_ce_hash_run,
+>>  	},
+>>  },
+>> +{	.type = CRYPTO_ALG_TYPE_AHASH,
+>> +	.ce_algo_id = CE_ID_HASH_HMAC_SHA256,
+>> +	.alg.hash.base = {
+>> +		.init = sun8i_ce_hash_init,
+>> +		.update = sun8i_ce_hash_update,
+>> +		.final = sun8i_ce_hash_final,
+>> +		.finup = sun8i_ce_hash_finup,
+>> +		.digest = sun8i_ce_hash_digest,
+>> +		.export = sun8i_ce_hash_export,
+>> +		.import = sun8i_ce_hash_import,
+>> +		.init_tfm = sun8i_ce_hash_init_tfm,
+>> +		.exit_tfm = sun8i_ce_hash_exit_tfm,
+>> +		.setkey = sun8i_ce_hmac_setkey,
+>> +		.halg = {
+>> +			.digestsize = SHA256_DIGEST_SIZE,
+>> +			.statesize = sizeof(struct sha256_state),
+>> +			.base = {
+>> +				.cra_name = "hmac(sha256)",
+>> +				.cra_driver_name = "hmac-sha256-sun8i-ce",
+>> +				.cra_priority = 300,
 > 
 > [Severity: Medium]
-> Should nvme_keyring_validate() be marked inline like the other stubs in this
-> #else block?
+> Does setting cra_priority to 300 shadow the arch-accelerated
+> hmac-sha256-lib implementation from crypto/sha256.c?
 > 
-> Without inline, compiling a translation unit that includes
-> include/linux/nvme-keyring.h without calling nvme_keyring_validate() (such as
-> the new drivers/nvme/common/keytype-psk.c) with CONFIG_NVME_KEYRING=n triggers
-> -Wunused-function and fails the build under CONFIG_WERROR=y.
+> Because CONFIG_CRYPTO_DEV_SUN8I_CE_HASH selects CRYPTO_SHA256,
+> hmac-sha256-lib (also priority 300) registers first.
+> __crypto_register_alg() prepends newer entries and __crypto_alg_lookup()
+> requires a strictly higher priority, so hmac-sha256-sun8i-ce wins the tie.
 > 
-Already fixed with a previous patch.
 
-Cheers,
+Yes, /proc/crypto reports that both hmac-sha256-lib and hmac-sha256-sun8i-ce 
+have the same priority (300), and since hmac-sha256-sun8i-ce register later
+it would shadow hmac-sha256-lib for ahash callers. I tested it by running
+tcrypt (mode=400 alg="hmac(sha256)" klen=64). The result showed that sun8i-ce 
+was selected.
 
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Given that benchmark results showing hmac-sha256-sun8i-ce is slower than
+hmac-sha256-lib, I plan to drop this.
+
+Just curious, do the algorithm already supports by sun8i-ce (such as md5, sha1, 
+sha256, etc) face the same priority shadowing issue against the *-lib 
+implementations? If so, would it make sense to look to adjust its cra_priority 
+in a separate patch?
+> On H6/H616 this demotes ahash hmac(sha256) callers such as IPsec from
+> inline ARM64 SIMD.  Incremental callers fall back to hmac-sha256-lib
+> while paying a full memset() per init and holding CE runtime PM active,
+> and digest() calls incur kthread wakeup, ce->mlock, DMA mapping, and IRQ.
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
+>> index c438cdb6af71b..b8311f24744bc 100644
+>> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
+>> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
+> 
+> [ ... ]
+> 
+>> @@ -76,7 +77,8 @@
+>>  #define CE_ID_HASH_SHA384	4
+>>  #define CE_ID_HASH_SHA512	5
+>>  #define CE_ID_HASH_HMAC_SHA1	6
+>> -#define CE_ID_HASH_MAX		7
+>> +#define CE_ID_HASH_HMAC_SHA256	7
+>> +#define CE_ID_HASH_MAX		8
+> 
+> [Severity: Low]
+> Should CE_ID_HASH_HMAC_SHA256 also be handled in the software-padding
+> switch in sun8i_ce_hash_prepare()?
+> 
+> drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c:sun8i_ce_hash_prepare() {
+> 	...
+> 		case CE_ID_HASH_SHA256:
+> 		case CE_ID_HASH_HMAC_SHA1:
+> 			j = hash_pad(bf, 2 * bs, j, byte_count, false, bs);
+> 			break;
+> 	...
+> }
+> 
+> Current H6 and H616 variants set hash_hardware_padding, so this path is
+> not hit today, but sun8i_ce_register_algs() only rejects software-padded
+> HMAC on ESR_H6.  Any other variant without hardware padding enabling
+> CE_ALG_HMAC_SHA256 would leave j at 0 and fail every request with -EINVAL.
+> 
+> [ ... ]
+> 
+>> @@ -384,6 +386,7 @@ static inline bool sun8i_ce_hash_is_hmac(u32 ce_algo_id)
+>>  {
+>>  	switch (ce_algo_id) {
+>>  	case CE_ID_HASH_HMAC_SHA1:
+>> +	case CE_ID_HASH_HMAC_SHA256:
+>>  		return true;
+>>  	default:
+>>  		return false;
+> 
+> [Severity: Low]
+> Can sun8i_ce_hash_prepare() leave HMAC key material unzeroed in rctx on
+> DMA mapping failure?
+> 
+> When sun8i_ce_hash_is_hmac() is true, sun8i_ce_hash_prepare() copies
+> tfmctx->ipad and tfmctx->key into rctx before dma_map_single().  If
+> mapping ipad fails it jumps to err_unmap_result, skipping memzero_explicit()
+> on both; if mapping key fails it jumps to err_unmap_ipad, skipping key.
+>
+
+I think it is the same as https://sashiko.dev/#/patchset/20261216-hmac-v1-0-c8228105579b@gmail.com?part=3.
+
+> Callers such as algif_hash free the request via sock_kfree_s() without
+> zeroing it, leaving up to 64 bytes of copied key material in freed slab
+> memory.  Zeroing rctx->key and rctx->ipad unconditionally on the error
+> path would close this gap.
+> 
+
