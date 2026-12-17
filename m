@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518487;
-	b=M3wU91+1ksITvq6SPrIrjayGCtqsUEMafMMNBoLuYptDe9p3TdLyrvryEw/DrU6EF1mT
-	 oGQnj/OHYFo3tC0QFCJeYI02OfUUhHot1cIjvweOPuewxQXm9ZiwpUYSLdTQ/g6UZKjtX
-	 x/0o6wmEg17/t9Q+jt8Iz4fRwSdQVSu8+faPMkIbWhkIYaTe5gtup29Tka59WT0maVaxp
-	 QvJ2kIPkDebVeEWGx0SYN5JMQjphRrqeMq7ubWk05If9bgQi7pj2QeQ7VXzOOyRk/Av3O
-	 crHWLgciBZjMahESHk3v2DKrg5eo2I5lTy8gtg536e/T5oaCMem/EJoG8AFB0uWq5eg==
+	t=1797518494;
+	b=DVBMAtw8T00rKHnU6OIOCPJQlKd0eyk2+g8rgnIY/WzlXZHXXXTmSyBEHdNjTDOXJaNv
+	 g4RAVr5JFDWmRlwrHC9d2i7ULrw67VoceMoTw/vrOohHGeEkhiC2nMotWmnkbyzNCvZ8i
+	 nm0Ji3BhW3ocZLo0it+TP+w34/+ayPAqOCoDYginX9engppTNClXG1bauMQLJzLX3VsvL
+	 t6cq97G7Zaw5Ekxoi0kcuOqrVNwD97NKUwU7QDiOLBzbIj8CJyGnE2DkWxoPpkqWI/YtS
+	 ZKtUrhWC6zAJh8++Mh0xipPvUGzkI/0O0MHQ/JLpm0NNxscl4L2ctYkLWpqO3+oC1EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518494;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=20uL1XoqjW12SZxco04EhuXnh6fyc+bFyK9aq9rVRHA=;
-	b=t44bPy2wCFcTnLqD9O8/PZRo1r7wKLEMzfKh5mDM6iBhBkLTCzlp0v0dcvLQ7IMm0UAk
-	 7FlKSGZr2nmuEVnK3tJjJHx4+vBVVL7y0Zd9tgVixAaNNZ9NS1Zuh61Zt842OyLf7oPIg
-	 ySYn7hsjWfGEkBMzRiD1814pcC1PgXQEdTEUJoqiAnxGy1477Dq0CfEE3mkYNYiVfraRb
-	 PwqPK8jBOGCd0AgRvugkmbJaRXMfGdjXXa6UNRZCdd0xBd3MA3WxvLfWWIEWQID2jknkQ
-	 4VeADLDsBlE/soyCtg1MLC5MqnspMVDGBURKsHxng5e8suwvzkwwl4Bt3q/ymkY6KBQ==
+	bh=Oclul+iupe6CCqNl3rGkHSVwD5SU0NsUVmLXnBAyNCs=;
+	b=GduqqkDyvu3egRJ4Ul4USQi7yQCApKq/d19MOSHbFATxFN9YgwN6IUT7v8f/p4MUqWlI
+	 V1vwMpxzei4uS5LGdw3Fvs6YGgIcviwlEoErhjC4NbIWyLrXcYcxZWxCOUAFeRj82awO5
+	 vH4t3wt4aiSt/WWIvnAlzpwmqKXjhaH9BnKJSShOFBElGMoe+9no8TXVwL1my0NDg9RVZ
+	 M9ycTCv4TmUTxrU9ULx7ToNFdTDEdSfYj8OS3d8A12ndM/1M6YUC7/DAviT8hd4ULBbRU
+	 BIZvaJ1uNt7pvhK9i+2AOJhc+wnmTS+CYKAPw48O47P/0O/wFpUUZjXg8/Oq/js+MPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=free.fr;
 	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Tjk6CgPY;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=sG03nyDK;
 	arc=none smtp.remote-ip=212.27.42.5
 Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [212.27.42.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 663DE606A329
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 14:41:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 663DE606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8CD606A32E
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 14:41:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A8CD606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Tjk6CgPY
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=sG03nyDK
 Received: from stf-laptop.peak-system.com (unknown [IPv6:2a02:8424:8fef:6e01:4eab:56c7:78de:7f5e])
 	(Authenticated sender: stephane.grosjean@free.fr)
-	by smtp5-g21.free.fr (Postfix) with ESMTPSA id D16F55FFB1;
-	Thu, 17 Dec 2026 15:41:18 +0100 (CET)
+	by smtp5-g21.free.fr (Postfix) with ESMTPSA id 80C625FF88;
+	Thu, 17 Dec 2026 15:41:25 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1797518485;
-	bh=WYrdS9OW1nsZ9X4EHsIVMj7GeiKaFTGGs+NoeSe7CFg=;
+	s=smtp-20201208; t=1797518492;
+	bh=7Cbcj/RWypEVURSuqQ8Ite2rNypkQU2sppDiTFVqhdE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Tjk6CgPY9gHAQ8xRjItMJhYZ2/YuW0cKwK3hOtd+kd6uiDP0gmgETwdUAbq2A7DZc
-	 ElQtyDMK3eLEGSYAIMaqp61TPDAimKNJ1JsaOGq3hdBt/htheyyeqQmE0zmPaIjiws
-	 ary52iNX+D0M0U5Q30XU3UbvCJPD+qQd+9kuOXn6WHHEUnOjFUQEQ1FpzCIsYUHRQh
-	 QO5e2nZPIGEuMiVelZcjVytEV9oooYBc19jM5x3zvmA3yqM+RDlEPA5vJRsLMlRoCK
-	 3MUmf9KETPGoUICYVT68vo2zMdr7aRj9+aZ0bTLMRgWOvipsqU2ag5Nm5Sfe1ghBKP
-	 hjQhNHXx+YzOg==
+	b=sG03nyDKEr/GkfsXfYyrEzI6WubYz+XXBDTpvROjCI4eKCw8txifd4uPsJpwtVfqj
+	 ptNkdtTsTcIOTha9S0VtpvMdjcwD+jCeGUMY+va2vgPEmlzIiLsY/+Pe4WHX9T++4B
+	 gpPQdRc6P9VVqjgBZL76sIWZKL/JhUURIqZfZgioLsm4auxC/U4PaVz0PuKiGCRsn4
+	 LBvkvqVOpeKQ8RpNgU+FkOGOje6hmTWT6kwEuTuEl2MkDiHsWw/VBG68zAbgXVVzlf
+	 hEyi4HKzpiqSIG98NCo92Tnr6+EN+eHEB2fmgSoQrRvr/9mVsfjxcaOfUZ3gvXCYmL
+	 wLHUsye+RQPVQ==
 From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
 To: sashiko-reviews@lists.linux.dev
 Cc: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <s.grosjean@peak-system.fr>,
@@ -55,12 +55,12 @@ Cc: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <s.grosjean@peak-system.fr>,
 	Oliver Hartkopp <socketcan@hartkopp.net>,
 	Vincent Mailhol <mailhol@kernel.org>,
 	Oleksij Rempel <o.rempel@pengutronix.de>
-Subject: Re: [PATCH v12 07/15] can: peak_usb: reject records for unset channels in PCAN-USB Pro
-Date: Thu, 17 Dec 2026 15:41:08 +0100
-Message-ID: <20261217144111.81182-1-stephane.grosjean@free.fr>
+Subject: Re: [PATCH v12 08/15] can: peak_usb: register the netdevs only once all channels are set up
+Date: Thu, 17 Dec 2026 15:41:09 +0100
+Message-ID: <20261217144111.81182-2-stephane.grosjean@free.fr>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-275456@kernel.org>
-References: <20261217-canfd_check_channel_idx-v12-0-adc1da3ca7b8@peak-system.fr> <20261217-canfd_check_channel_idx-v12-7-adc1da3ca7b8@peak-system.fr> <sashiko-outbox-275456@kernel.org>
+In-Reply-To: <sashiko-outbox-275465@kernel.org>
+References: <20261217-canfd_check_channel_idx-v12-0-adc1da3ca7b8@peak-system.fr> <20261217-canfd_check_channel_idx-v12-8-adc1da3ca7b8@peak-system.fr> <sashiko-outbox-275465@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -73,24 +73,29 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 17/12/2026 15:13, sashiko-bot@kernel.org wrote:
+On 17/12/2026 15:17, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Does deferring PCAN_USB_STATE_STARTED past dev_set_bus(dev, 1) widen silent
+> RX packet loss for already-open sibling channels?
+[...]
 > [Severity: Low]
-> Should these two paragraphs reflect that commit "can: peak_usb: harden
-> channel handling in PCAN-USB FD" was applied earlier in this series
-> rather than later?
->
-> That earlier commit already calls peak_usb_stop_rx() before dev_free() in
-> both peak_usb_create_dev() and peak_usb_disconnect().  This contradicts
-> both "later in this series" in the first paragraph and attributing the
-> disconnect RX poisoning to the later netdev registration patch.
+> Can this synchronize_net() be skipped when no sibling channel has active RX
+> URBs?
 
-Right, "harden channel handling in PCAN-USB FD" is patch 5, before this
-one, and it is the patch that stops the RX URBs of all the channels
-before dev_free(), on probe failure as on disconnect. "register the
-netdevs only once all channels are set up" (patch 8) only closes the
-probe window, by registering the netdevs once every channel is set up.
+These are the two points reported on v11, answered in the v11 thread
+and listed in the v12 changelog. In short:
 
-I'll fix both paragraphs in v13 (commit message only).
+- the RX URBs of a channel being opened already dropped what they
+  received until the end of dev_start() before this series; the window
+  now also covers dev_set_bus(dev, 1), which is what keeps the records
+  of a channel whose open fails from ever being decoded. Submitting the
+  RX URBs only once the bus is on would close both windows, but it
+  reorders peak_usb_start(), so it is left for a separate linux-can-next
+  patch;
+- closing a CAN interface is a slow path, so synchronize_net() stays
+  unconditional rather than depending on a sibling scan.
+
+Not changed.
 
 Thanks,
 Stéphane
