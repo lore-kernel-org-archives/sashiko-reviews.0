@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797509396;
-	b=tplEmq/Zg5qR25zr0YQcXEMMQ+ENdlKdtz8h6d0ikLKKpE51XzEkLtwmOuEbZNl25s4w
-	 w7qxqWuLBK99qHsxcfP84zJhVB7tYYOIMhQvxak/NOFzlUyLB1QngFToKlNC8AYq7lQzS
-	 3ejWHdciu127pkAHpV1B6xvWJfA7K4n7mAwbAN0rBp57hy3O9v4Z3xC+qvIdhpNfDHvYy
-	 GuBiZsfycwyE0xZdnhFRv6CVDA+ByHa1WhnzfEIeAYtXCAcL0FBmDPLe0SNfCpgXGVICG
-	 YfN/L6/ps/Y1CVp9rfzHS8qQw55myIEQTsk89MAlI1+TDBpRPtvUKphd2/zwxU1pwGg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509396;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=dzWXH+iRTZohgWdTedyemF8ZLvRos/4pr3YzLFRDRW0=;
-	b=UmKzFfAFCGd9Dat6TUF6K7omJIzJ9kioXjZ0d1tWOHcEjdAdGx0JHiSJwAiBCMhmphTL
-	 /kZkN/ImqazlsfvGen6mCWHXc5JAv6oCW9wmLx6sv7uA+HoHDaJHivMfPIxz338S9aX2a
-	 19OXyj7517wpt/sqPw023koaPLzxezrKzqKyV9cQGKaZQqsaUH9xnLqBvtIXhqUynAIEj
-	 lDfMnqmsjWS2RSYRrnWhfNdUarQteIqax8tl+VZ4nFCtaY2MBXD9rO+q/a10rvE57er0J
-	 OIK+Y3wkj1b99EXFeEN7nDEOPBu7TbLCMuwFrTWaOOjsLzKP55qGBwm15SqrLuJDYAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zE31Woq4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.51
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011051.outbound.protection.outlook.com [52.101.52.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69301606A329
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 12:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69301606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797510084;
+	b=IUuVTOY3CLwbpwl6jCwGt2lMtbG87O24tNNWGVfmfn0tv3BPC5nqxRAC8pvig0aX6nIW
+	 ve31+PGyysV6JokuCCHBwkUNMfZZK1yQhEZ5jL5WvnRWhoC9ZUFJHsD0JAykOatiefBQe
+	 zG0eV8SU1/8M0u2wwy6o0SqzoZpTBg/ugSdwqP8x+BKS7JyuYLbhTEDreRE10j8eRYt3o
+	 GdZqn8MCzFtWKbMIE85Rvl1T1qlBS6ZJhdqM/njuzeA8C2gwx6jhwLdMnahJgxJh4sFKm
+	 /4JPRI3qyAqcfpr0eaZ623TdmQtUpHUWDlNEBUHJ3A4fRkijUkenbM9RCdSB7C0ZOfg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510084;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=HjQuhAL4XViaU1fzyc+aGe05jMzhy3ay5Df5mKonAHI=;
+	b=iZF/m6lLnakGDmwBhlHojX0tdU78dz8/QmMQbLNszji3ZLFKNSEyxhvqibT3CZ2EDd2q
+	 6SISHjnAWo6plGoHQqljKZemZ39mRPvPvIlreF4+s8DnV7Mk6oPnTqalhJcASbtU6E3ug
+	 OOsrd16zl/k2U5t8RzTE2hNBoz9iwvJWPpTXDicDJLIvHCiCNlCEkjTOLIMo9wtvyIqYn
+	 dEsM1ZK5abVbLDavDZF7g3g1rjyGx1bojTfc86QCsTPyCnHbT3mUUvqTz43w1k3KtGdgX
+	 vrtwviTXc1ANQWo0oIy3HaQelLC3HiIxyvZdRuHAeh1AvJxwsshnCxTgr+85RxcDSSA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GkBpwB9+;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 86BDE606A33E;
+	Thu, 17 Dec 2026 12:21:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86BDE606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zE31Woq4
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UxTFkQHvk/25e4gGAEu0r2f8Tl+RaAm0cY4DQuKaQbkEcsQwThV3N7CvxCxMrsHwJ5iG/HYsF3aGw1Hfi7X82f23KBOWhkZLPc4whJb0ZSzmisbZckuujdyYBNl7bbyuEx2X1W87kiMtkFppC2i8JaB2CbTde5NHIpNxROtG1S5c2Y+CIY1Cfmt/LT/gG6sTPVKMTD8Zw42RTgV2SE4qtxlr6imAOGcOuYtk+FsoWJYebWjMKzRdjw0URxjhyHrLVrc0dDiCaO4Y2T97TLjMdHR8k0fWa/hW/wGyOnA5DxEBuqAOM4q6aDlULkEwa4sYU2+MLB6z16vhEwe8Zq4GCw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dzWXH+iRTZohgWdTedyemF8ZLvRos/4pr3YzLFRDRW0=;
- b=mP1XuvJ46VQSagIB0vKnQdPZCSetyCuBnXXH1A9R7wA7TtAp+kTJF8EGfNXA5I4MX23fdJzeC6lkF4FCEBSG+wzW0PTl0jCbVD7LV/DuB3Anf3o+pT1pky0Godoz07HpkpVpFsYy2iCIwgeRS/i7gF2SoGNkq3vSYzfYWfUw9V54NMVQ4jdqwFeNTuk5B62+kO40lZsv6+18hgmZH4WEFDy7Qidhua2m8FhkaszS2xMdArzuCvqrJ343aju2qqMw8sNePLfuy1mGdANG/noT1A1yPs+wCULKVoflWPxZwUIQoKUVgTr8tX5/FXGD5vEFtCIwb6nTqBvvk2gJrN5Hkw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dzWXH+iRTZohgWdTedyemF8ZLvRos/4pr3YzLFRDRW0=;
- b=zE31Woq46pcVHipqfSP8OnvVlZLj7vYmRlqEucDdCDmBlkwWHyRu0mQ23KIcRJ6b18Gphgw8HSMkmdv4M/916FuehmCdiAoSQoBjw21hzzzZV0TVrgxADRtZdP2jLSK55rHbndngJ2dWDHvdC35B2275TDNNNxQGLlqKzgYAub0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
- by DS0PR12MB7945.namprd12.prod.outlook.com (2603:10b6:8:153::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 17 Dec
- 2026 12:09:53 +0000
-Received: from CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
- ([fe80::ab00:d77:6014:64a2%5]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
- 12:09:52 +0000
-Message-ID: <9986331b-3248-4222-84be-8473687aa0c3@amd.com>
-Date: Thu, 17 Dec 2026 17:38:19 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 03/23] soundwire: amd: add pad ctrl helpers for D0/D3
- PM transitions
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
- Bard Liao <yung-chuan.liao@linux.intel.com>,
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
- Mario Limonciello <Mario.Limonciello@amd.com>,
- "Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
- "Prasad, Prasad" <venkataprasad.potturu@amd.com>,
- Syed Saba Kareem <syed.sabakareem@amd.com>
-References: <20261217110108.3531886-1-Vijendar.Mukunda@amd.com>
- <20261217110108.3531886-4-Vijendar.Mukunda@amd.com>
- <sashiko-outbox-275123@kernel.org>
-Content-Language: en-US
-From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-In-Reply-To: <sashiko-outbox-275123@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA5P287CA0244.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1ae::10) To CY5PR12MB6252.namprd12.prod.outlook.com
- (2603:10b6:930:20::17)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GkBpwB9+
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4024A19F6;
+	Thu, 17 Dec 2026 04:21:20 -0800 (PST)
+Received: from [10.57.34.6] (unknown [10.57.34.6])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EAFE83F628;
+	Thu, 17 Dec 2026 04:21:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797510082; bh=JeE9XAcbEHOVgvPc7UcbdnahhwqHcUuPfbMo8WprGNA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=GkBpwB9+AlREcj6FeKdYN0oEQKwPFZS6P0FjtnuOyYBsceCSSGBqXo5ucHVysby4Y
+	 QxDeT2knqoqE6ZTuASN0fQ0j+AbG/MH1z85IbQ/1DfOW4q1cbVX8/EKUL+PaG4jz8O
+	 /EjufgANDgSe7EGYMmzomarRAWuiLl0CXB1iUd+k=
+Message-ID: <9091b366-b5ba-4ded-916c-b9e2e86b176b@arm.com>
+Date: Thu, 17 Dec 2026 12:21:20 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,116 +53,163 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|DS0PR12MB7945:EE_
-X-MS-Office365-Filtering-Correlation-Id: 802e212a-d9a7-4a76-92dc-08df5c36a7d5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|56012099006|4143699003|11063799006|261009223027099003|22082099003|18002099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	zm9AUDomDHQ0Z5g0vsfypPMpp0OhyoLiVEjDk06P5GgMJGE+rnrDC+Ios2giT2uXfT/RUmb+pjgRBKSJs5c598MtAaUr+yPFd+8ZR/rJAS3bVFQMe0g+HFpFqhCuGklxt8emrst5iWJJtirBrrn4knwtpShpKk3oBPd/Sw5QpML4wqtbEHSpXRvJThBzqbeOEcrQ4ZbxvMBCLDckrX/mlujjyL40+KDSmy7P0WW1fYh5Lmhf1TQUcXnr5xtpWpvsswKlBJ19m1dW6uZYFLcv7kPt3EvgmXnFnDFlEWOjlUDC4HtlmoDY/n6UPoRKe7daGOrHbgR+bUdJ7OxAva9kM6DT3IZpwvL0AEQVES2aYxYYpP75d5E44VN3HsDx0wqPUmGZfKdwF1e0z8Gq1+KMtJagGrdA1YAZ3A3zCwhAx53UCXf8b6f286FWBFZC/FbHOOmtfDqxcwqai2h0zKjIabJM+XeYn54cf+Hd+5nEo2PXT4jqG2+v5bNr0LCT2CNuAw+bMg7bEUDj51ze5dAxj0T/my05A2pkkpsDTz1Bw1gLgZtEO1UQwyIEHV+/Fuevt6j6xeZtqoJ3t2xuK6rurSPsSFpwqGzAWbKsC6HwAP+E7dWXM1edigOvBdXCxDDZgf3F0yrJXXM7CmohfKrPhGqURBL4x5fcEilmaiSkvnI=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(56012099006)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SXZ6WUQ4Y21QUzdCNDdka0dBVm40dWM0VGRWS0xtRi9uUkJsdWUrb0ZLbVhN?=
- =?utf-8?B?SnhHR2NqNllMVTdRK1I3TGFmNjI1eDdFWDByQ1ExU3kyN096Y2d2RS9CaSt4?=
- =?utf-8?B?MWxadks2dmdmUDd5OWtrdllEbU5HS3c4UVhwcWNPZ3Qwc0dvYThGMjJ6OTVw?=
- =?utf-8?B?VjlUMmV2SUliak4xSGJ0NXpBVFl5UUVWQ2VkSy9wNUtKRUtUVTl1ZnNCSEg1?=
- =?utf-8?B?Z3YybEh3d1JZUXFGMzNVdnhGT2ZKSk1jblFiSjVadjFmdVlsaDRUd3lVNElh?=
- =?utf-8?B?N3g5QWpSNTF2bEd3MldGaUN2WUQ1ZmMvT0o1dnN2QXRuN0xjQi96ak9CL3Zs?=
- =?utf-8?B?VHcwQXd4bkpLRXJtN0xFYnc5MSt4L21MYklRQ2krTzRyVGRySi9HQkR2anVS?=
- =?utf-8?B?dS9GL0dWazJzWmtKWFh1QmMrZXoyVlpHellwa29iUFo5cWpUdTRXY2RVTEcr?=
- =?utf-8?B?TFA3K0wvekcvcGFFQlJKWlVWOTdoOXMyYUdrdHhadWdQWngxWEc3QVNKbEsw?=
- =?utf-8?B?M2lZbEt1SkJRY3FoempvWnNlWnAyMUhYSW1Jb0RMNUh5YzllaFFKeDFWNnNI?=
- =?utf-8?B?SkIzWkZlR0k5M3oyTDZTdXluWTJMaENiaWlZVEpyTjNpMU1pSk1ScXJHSHNj?=
- =?utf-8?B?UHBWdzFZQ1NWTWd5WTk3KzdUOHdOOVVFZjlEa00rOTFFdTNRUmxxYzJ6bGdN?=
- =?utf-8?B?RWtTVW1QMmlYemtxOHpJWWI1OWZFRXBNUkliSlBwRnFZYzZxUTZWclU5czJh?=
- =?utf-8?B?ai9FMTdnaG5EbHJVMkhPMkR3K0FsbTR3RExuTXF6SUhRRUg3ei9tempvNmZC?=
- =?utf-8?B?QUlVMkVGMFpFRTduUnlCaTJ6S0pqVnJzUld1MXlLZ2ZzRzdQMHczTXpSTmt4?=
- =?utf-8?B?Z0lnQWQ5RitxbVk5dWNpaDlMSm1paHNNSm4wWG9zd2JqdmhyenFVSHhDKzNw?=
- =?utf-8?B?VU5ZL1lHbnAydnpjWmVCNW9zVlF6aFV5dkNHVDJxK09welUxWktETW9RT0FQ?=
- =?utf-8?B?SnRDTHQrbW1sQkNhY28xZUY5YU1tbHBvTnl5ZzhROTBuVEhtMGVRUG9kNFhj?=
- =?utf-8?B?NzVMTTFPZXF5MnRJNURTRFZOc2FNWGNFUXowTVlPVHlBUTgwdlFHQ1BmWG5I?=
- =?utf-8?B?emF4T2ZBUzE2dy81YU00cmxIYmo0S1F4OXM3T2RtcHpDK3JuWmQ4ZVdzRVdt?=
- =?utf-8?B?aXNZUk5hcnNlbkg4aUJCWnFpellLOW5kelorb09HSzFJQ1Q0Y1UrMURwa2dt?=
- =?utf-8?B?OVY4bWtjL3RaUmNMc1BYcWNZQ1VoYm1XSEVncnVJT1FYbi9FVlpQZ2JzaFM0?=
- =?utf-8?B?SlcvZnNHdi80M0dQOUFrdFhnWUIxdlhraU5jSkhVOTNJc2N4ZEZUdXNYdHYw?=
- =?utf-8?B?YVo5Q05WR1F0aTNvK3h6NDUxOGY1NUp1MmdaT0hWZGZRTDlSMVc0bmpzT0VR?=
- =?utf-8?B?ZW1BTGt0WWkvKy8vMk1QenBFVTZNa29oZ1pLZm80STdVT0pvT0Q0Uk0rTStn?=
- =?utf-8?B?cXhWQzArNkVtSnVRQWFJZ2RHZUpEV0xBUmFGbndtSGxtMlk5ZEw2MGoxVjg0?=
- =?utf-8?B?bG8yYm5MQThiS2tPa2ZpcnorOXhSM3NvQnNsSHNLVGZVaGMzQWo2dzVYUFNK?=
- =?utf-8?B?anpQRXQ2enI5aS9lK0NDd2Z2UUxQWWU3bEgrOHdnMUNKMFlFV3Y1UjZBYUtN?=
- =?utf-8?B?bUtOTi9xbFFMU3NQaUcrUHpJbXg0elhxUlhwQlYwdnBkVnBJOVdzS2J3bXNB?=
- =?utf-8?B?THJLUEZaTWFyWXlMZDlybXpkQ1p2SlpUTmRKRUJkbUdQUDBzVk5mU2VwNTlv?=
- =?utf-8?B?bjNvMEV2aGlxVktONUxGQmJxTGhEaVl5M2RwKzVtcDdLdGFGR1k3TGdyRGla?=
- =?utf-8?B?bzQzUTYrb0hCTVd0Si9oVmdOMG95K2xrKzVZQlVVMENnOVNSYXBoT3hPSzhN?=
- =?utf-8?B?TTdIcURVNGhLbnJvNUtQK096SWpBL3BsT3pMRUswT3ZHd3d4cnZLWk5ybmdp?=
- =?utf-8?B?ZU9wbmF1R1FaUm9tWEh4UHIyLytvM01Ha3R0dk53UEY4MkF1VExtNEFCK1J1?=
- =?utf-8?B?UVpWQU9XUjA0SGJZK3I5WTQ3bENXakt2SnF6aERwVXZIYkE2VTUyV2hFSUlT?=
- =?utf-8?B?RXJ1N2RvdXR1c2lWQmtDQk05U2VxNmp4c2NaRXBFU3QvMkxpNitMMG0zQUdN?=
- =?utf-8?B?UFh0TS9aYVlFN0ZaVGZFL29aZFF2TzdPUGFObE45ODhLNjdjN24vMlF6OU5X?=
- =?utf-8?B?Nmd6NG5Wa1Bha0NoNlRidVJMZU5EbHB6TEJrVk5SM1ZFQlJobi81WGIzbGgy?=
- =?utf-8?B?N1Vtem9HcUU0L3l0TUE1S0VESEszQmd2TFZiUWtYb1ZuL2FPK0ZFQT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 802e212a-d9a7-4a76-92dc-08df5c36a7d5
-X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:09:52.7673
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: oeZTO9qbiVNYK9Q+NgwtQpxensS4RH91ZVwwd/AcXSvYZvH1K6RVhHrHD4DgAOPj0I5tL8lyrbUnf5mvh6HfEA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7945
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory
+Content-Language: en-GB
+To: Kohei Enju <enju.kohei@fujitsu.com>
+Cc: Steven Price <steven.price@arm.com>, sashiko-reviews@lists.linux.dev,
+ kvm@vger.kernel.org, kvmarm@lists.linux.dev, Oliver Upton
+ <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-11-steven.price@arm.com>
+ <sashiko-outbox-260928@kernel.org>
+ <axqkM0kkCn7dYNfJ@FCCLS0092175.localdomain>
+ <7ac0e7eb-41c2-4699-8a88-9c125390b8cb@arm.com>
+ <axtMARp_JffnfwSk@FCCLS0092175.localdomain>
+ <978a0435-9b68-4b83-b9b1-689b4b508dcd@arm.com>
+ <axvQfRDKtqaI9q7n@FCCLS0092175.localdomain>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <axvQfRDKtqaI9q7n@FCCLS0092175.localdomain>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+
+Hi Kohei
+
+On 11/12/2026 10:40, Kohei Enju wrote:
+> On 12/11 10:19, Suzuki K Poulose wrote:
+>> On 11/12/2026 01:34, Kohei Enju wrote:
+>>> On 12/10 15:34, Suzuki K Poulose wrote:
+>>>> On 10/12/2026 13:28, Kohei Enju wrote:
+>>>>> On 12/10 11:39, sashiko-bot@kernel.org wrote:
+>>>>>> Thank you for your contribution! Sashiko AI review found 3 potential
+>>>>>> issues to consider:
+>>>>>> - [High] KVM: arm64: realm_map_protected() undelegates granules it did
+>>>>>>      not delegate
+>>>>>
+>>>>> Hi Steve,
+>>>>>
+>>>>> I tested this series on our hardware and believe this issue reported by
+>>>>> sashiko is valid.
+>>>>>
+>>>>> Please see the details below.
+>>>>>
+>>>>>> [ ... ]
+>>>>>>> +err_undelegate:
+>>>>>>> +	/*
+>>>>>>> +	 * Keep completed mappings: unmapping them would destroy their RIPAS.
+>>>>>>> +	 * A range which cannot be undelegated remains owned by the RMM.
+>>>>>>> +	 */
+>>>>>>> +	phys_top = phys + ipa_top - ipa;
+>>>>>>> +	if (WARN_ON(rmi_undelegate_range(phys, phys_top - phys))) {
+>>>>>>> +		/* Progress is unknown, so pin the whole range. */
+>>>>>>> +		for (; phys < phys_top; phys += PAGE_SIZE)
+>>>>>>> +			get_page(phys_to_page(phys));
+>>>>>>> +	}
+>>>>>>> +	return ret < 0 ? ret : -ENXIO;
+>>>>>>> +}
+>>>>>>
+>>>>>> [Severity: High]
+>>>>>> Can err_undelegate try to undelegate a live granule that this call did not
+>>>>>> delegate, firing a guest-drivable WARN_ON and leaking a folio reference?
+>>>>>
+>>>>> [Linux/KVM]
+>>>>>      [  563.866697] ------------[ cut here ]------------
+>>>>>      [  563.866726] WARNING: arch/arm64/kvm/rmi.c:838 at realm_map_ipa+0x464/0x598, CPU#49: CPU 35/KVM/5009
+>>>>>      [...]
+>>>>>      [  563.866965] pstate: 61402009 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
+>>>>>      [  563.866970] pc : realm_map_ipa+0x464/0x598
+>>>>>      [  563.866975] lr : realm_map_ipa+0x1dc/0x598
+>>>>>      [  563.866979] sp : ffff8000f4ddb550
+>>>>>      [  563.866982] x29: ffff8000f4ddb590 x28: fffffffffffffff5 x27: 0000086057fd8000
+>>>>>      [  563.866989] x26: ffff082f95330ec8 x25: 0000000000000000 x24: ffff082f95330000
+>>>>>      [  563.866995] x23: 0000000000000000 x22: 0000000107204000 x21: ffff8000f4ddb5f8
+>>>>>      [  563.867001] x20: 0000086057fd9000 x19: 0000000107205000 x18: ffff8000a4b69060
+>>>>>      [  563.867007] x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+>>>>>      [  563.867012] x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
+>>>>>      [  563.867018] x11: 0000000000000000 x10: 0000000000000000 x9 : 0000000000000000
+>>>>>      [  563.867024] x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
+>>>>>      [  563.867029] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
+>>>>>      [  563.867035] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000001
+>>>>>      [  563.867042] Call trace:
+>>>>>      [  563.867046]  realm_map_ipa+0x464/0x598 (P)
+>>>>>      [  563.867052]  realm_mem_abort+0x284/0x3e0
+>>>>>      [  563.867080]  kvm_handle_guest_abort+0x484/0x708
+>>>>>      [  563.867085]  handle_exit+0xb8/0x208
+>>>>>      [  563.867095]  kvm_arch_vcpu_ioctl_run+0x274/0xcc8
+>>>>>      [  563.867100]  kvm_vcpu_ioctl+0x304/0x9d8
+>>>>>      [  563.867128]  __arm64_sys_ioctl+0xd4/0x168
+>>>>>      [  563.867146]  invoke_syscall+0xa8/0x130
+>>>>>      [  563.867160]  el0_svc_common.constprop.0+0x4c/0x140
+>>>>>      [  563.867164]  do_el0_svc+0x28/0x58
+>>>>>      [  563.867168]  el0_svc+0x48/0x310
+>>>>>      [  563.867186]  el0t_64_sync_handler+0xc0/0x108
+>>>>>      [  563.867191]  el0t_64_sync+0x1b8/0x1c0
+>>>>>      [  563.867199] ---[ end trace 0000000000000000 ]---
+>>>>>
+>>>>> [RMM]
+>>>>>      SMC_RMI_GRANULE_RANGE_DELEGATE    86057fd8000 86057fd9000 > RMI_ERROR_INPUT
+>>>>>      SMC_RMI_GRANULE_RANGE_UNDELEGATE  86057fd8000 86057fd9000 > RMI_ERROR_INPUT
+>>>>
+>>>> No, this is an RMM bug. RMI_GRANULE_RANGE_DELEGATE is supposed to skip
+>>>> granules in the UNDELEGATED state. See Failure condition `state`, which
+>>>> says:
+>>>>
+>>>> "While processing the target range, the RMM encountered a Granule whose
+>>>> state is neither GRAN_DELEGATED nor GRAN_UNDELEGATED."
+>>>
+>>> I'm not sure why we would expect the granule state to be in the
+>>> GRAN_UNDELEGATED (or GRAN_DELEGATED) here.
+>>>
+>>> If another vCPU has already completed RMI_RTT_DATA_MAP for the same IPA
+>>> using the same PA, wouldn't the granule be in GRAN_DATA state, in which
+>>> case RMI_ERROR_INPUT from RMI_GRANULE_RANGE_DELEGATE is expected?
+>>>
+>>>>
+>>>> The interesting question is, did RMI_RTT_DATA_MAP also fail ?
+>>>
+>>> I didn't see RMI_RTT_DATA_MAP return an error for that IPA range.
+>>>
+>>> However, realm_map_protected() explicitly handles RMI_SUCCESS with
+>>> out_top == ipa by setting ret = -EAGAIN and jumping to err_undelegate.
+>>
+>> There are two things here :
+>>
+>> 1. RMM must not return out_top == ipa if there already exists a mapping, it
+>> should report the ranges that it matched.
+>>
+>> 2. Lets say the first CPU succeeded in the Granule delegate and is in
+>> the DATA_MAP. Since we use the write lock for faults, only one should
+>> proceed with the DATA_MAP and complete it before the lock is released.
+>> So, definitely the second CPU must not see the partial progress and
+>> hit a RMI_BLOCKED or RMI_BUSY. So the second CPU must observe GRAN_DATA
+>> like you said, but the RMM must behave as (1).
+> 
+> I agree with (2).
+> 
+> On (1), I agree that out_top must advance once the RMM has matched the
+> entry. But TF-RMM checks for a pending IRQ **before** checking whether the
+> first leaf entry matches the requested PA, so it can return RMI_SUCCESS
+> with out_top == ipa even if the mapping already exists. My log doesn't
+> show out_top, so I can't confirm that this was the path taken.
+
+Just an update on this one. We had a discussion on this w.r.t the RMM
+spec angle and confirmed that the behavior of the tf-RMM needs to be
+fixed. i.e., tf-RMM must return RMI_BUSY instead of RMI_SUCCESS, when
+it yields without making any "meaningful progress".
+
+Section B4.2 RMI command return codes (RMM-v2.0-beta4) :
+
+"
+The command failed to make progress, for an IMPDEF reason.
+The reason for the lack of progress may be temporary, and may be 
+resolved without requiring any action to be taken by the Host.
+The command did not result in any changes of system state.
+"
+
+Steven has addressed this in the series, but wanted to update you
+on the RMM behavioral change.
 
 
-
-On 12/17/26 16:50, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] soundwire: amd: missing pad rollback on error in
->    amd_resume_runtime()
-> --
->
-> commit 59f760a97660ab8573a9e97940326102a9cac0bc
-> Author: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
->
-> soundwire: amd: add pad ctrl helpers for D0/D3 PM transitions
->
-> This commit adds pad control helpers (amd_sdw_pad_ctrl() and
-> amd_sdw_oe_ctrl()) for ACP 7.0/7.1/7.2 platforms and wires them into
-> amd_suspend(), amd_suspend_runtime(), and amd_resume_runtime() under
-> AMD_SDW_POWER_OFF_MODE.
->
->> diff --git a/drivers/soundwire/amd_manager.c b/drivers/soundwire/amd_manager.c
->> index c80efcadfc6c9..3350541ede7b6 100644
->> --- a/drivers/soundwire/amd_manager.c
->> +++ b/drivers/soundwire/amd_manager.c
-> [ ... ]
->
->> @@ -1403,6 +1510,7 @@ static int __maybe_unused amd_resume_runtime(struct device *dev)
->>   				return ret;
->>   		}
->>   	} else if (amd_manager->power_mode_mask & AMD_SDW_POWER_OFF_MODE) {
->> +		amd_sdw_pad_ctrl(amd_manager, true);
->>   		writel(0x00, amd_manager->acp_mmio + ACP_SW_WAKE_EN(amd_manager->instance));
->>   		if (amd_manager->acp_rev >= ACP70_PCI_REV_ID) {
->>   			ret = amd_sdw_host_wake_enable(amd_manager, false);
-> [Severity: Medium]
-> Should the error paths in amd_resume_runtime() roll back the pad state
-> enabled by amd_sdw_pad_ctrl()?
->
-> If a subsequent step such as amd_enable_sdw_manager() times out,
-> amd_resume_runtime() returns early before transitioning
-> AMD_SDW_DEVICE_STATE to D0.  That leaves the pads actively driven in D0
-> state with OE enabled and pulldown cleared while the manager stays
-> disabled in D3.
-No rollback is needed. amd_sdw_pad_ctrl(true) only enables electrical
-drive on the pads; with the manager disabled on a timeout, the SoundWire
-bus is inactive and pads held at OE-enabled idle do not cause bus
-contention or spurious signalling. The next suspend cycle restores pads
-to D3 state through the normal path. Marking as false positive.
->
-
+Cheers
+Suzuki
