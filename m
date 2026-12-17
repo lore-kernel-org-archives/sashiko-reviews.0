@@ -1,101 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797548934;
-	b=HMKr3l7ObcKiRLy9ciQdOQEWAC3H+R9cjQnd8gQ4HP8IJ7XOzSv//tcMR2LsQ6gdh3tE
-	 bd6om99KA6O4c6hIZ2BnLr2QruV8Wzbf+77vb/Gwh/c2RIb58rgULC/4Q588/UMLVqQvf
-	 gBUJoyFVDwYdpyELAamLHonOx3+Kik+9bQ4hSqXwUPWCkN6FJ1KoTzqHMW9GgqjDJSsKC
-	 wOfAXjQD62pzBAhFWxMKvkTJx/MkWiFOVc2ei5+kJ3MqX6rUon8b5F5tnRrE6Jj/mckz7
-	 dOIUswhARsvt08b4zB2VV6YneD07NkoFnuCXs7d0ox5PtrrkHOqqvA7W/dzYskGyEpw==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797549201;
+	b=PbISE0U+RhjcbIj8vUE0TsgCxKSp9VrVWNGRM1Plk/jkxZ+84jpZlNGtpDQrCVPCMGwe
+	 lfqOOQmJiCzwu5Lcu8KesFHcNBwPR8oqm6ceZGEeXfubGbWLPDmk9eigKFmUjSwshJJPG
+	 kmOu3w5f+M5d6RuX2ilK70Iqb6CTCX2FlH4+cYS8uLaZrP75ghY+zJLlBHnieYOg3fjC7
+	 zK9IjtzcjtI2rc36kjPyXSQvthOJDFyaY6D4f9myb3NUHFmG7yCLxcf0PRTYIeaPamPci
+	 kZBjG28MkV9XU/olILJQyzwh8zst0Y44XN3gLRr4Yn1bA109LMfmT8A6ji+SadBzWSA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797548934;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kzPwUPHrTq5U9FJx23xxLQPd1CBVfrK72bp8otzjlgM=;
-	b=e2TjAt77wlicTc+SKpSQellirdhBYmRMQofDITPU5gOlIvN/xGBbMG8I/FY13OqMUmdW
-	 Q1ppHKnfkp0RuBq9jqTmTb5vOQtoe7RaQcFi3evl+aPI8Swb5WbmpOmA+AH8Wu/i58ZNK
-	 TZS/n50VMHtlBoMIw+AVBmDWq45G6uJ8RNkxdbMI8FVa5Qf6Rh2/YAYNPyobQmWFD88YE
-	 zEY+wylbbI8muMpGnWPMpsBE+PhC3WM+bPvABXNoss2H+FToFXg8VVVsdRAyEQz84X1ot
-	 +InB7YgxWdQn8LtUPMlwRuiYQetQIVKqVJLtiJ1KgkQ7E7ii1Cr36UzKpndgG4R2F3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797549201;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=KHJNRKDgkzahS0M/1Ht/XVbspeuwxeyo+F+U2T0D5B4=;
+	b=BpZMCeTSHPOZtcZ447pMErAxqSwWX6+qg1AkWjY71emvnkQdyhHzgOifpgj4i0VgarFY
+	 Fa/hc5mT+/LiJjY73gXECObnhwLoAN8K5+XMaxFg3qmzXDs8YmmcmhvzPUeL1unOT2Snn
+	 L3StuChOnXAoZnyjgC9eu1NFoOxrjHR5p/eywFzktAJ2VCMTJliZWnzKz4exMaTw8PaPQ
+	 DxuchLvJbYXgz+Pz3pZLsbgoS2p07oI1vS9p1G4d8yUzPBAMFGQhDxPnCHH+KNYaL30lm
+	 EWzWWJlwwy67nf0R2h2eF/rg2CPH7iY9JuEX4rHtdq2swIxMCv4lNPzx8l2FggN2z+w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Z/cV3cgH";
-	arc=fail smtp.remote-ip=209.85.208.170
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I8XDsKvj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B35A606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 23:08:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B35A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0768E606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 23:13:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0768E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z/cV3cgH
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso12783241fa.1
-        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 15:08:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797548932; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QgksY0QctDgqdolWq02VzIcgxZMKCEQmy73zzI6KCSlOW44YYywuulJDO/90JfzQwF
-         qUKjT/UtBzEgUmJXQWOdcDYhyH1N/UrHf0WXbvXi7W+IiooYpB3CIUr/Q+QFe4xosRhu
-         EUS69QwK5xx6JZdus8VTrxd+/tPPCa8f4alhXiQWLRzMfON2L0mrWbdtAamXYxBx0wfX
-         EhJJj1dK5qfSSph7H+Ua9Rpfi9D1Gc7WL5MqM/rmBg2EfCb+JEiabJhIkPlPf099TroC
-         bU0MoVmHxsDtm3ZK2jZmQ4TvocEPE99NQaUjeXQ0HIANO/e1kADbfdeF/EKxXGZWg6ak
-         kuuA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kzPwUPHrTq5U9FJx23xxLQPd1CBVfrK72bp8otzjlgM=;
-        fh=abUwbh60MNqKEYhny2Pce+Z7A4G+aw3sxAGw3ftoZFE=;
-        b=bQsNDbC0NVA3mFG62Q/xpd9OmOcLuMpsNOgjOC3iXwTGJtKVRVyPqe1tieR3Pli8hK
-         8rGbTvNCObgxVOmqKQDzbHa3/i+y8AI6zPTxdd3atoYi1GUP+tGAEN+O9T8qDfAwxkZo
-         L+aAvIFU7sMeG5/7vAEF6n1u2+ay+vkOQ8skOnbEo1f3mZZzaziFkmhHy/YioYuM+ejl
-         nka4z+AY8w+5SgTzxwH/AZo8uPhs+mLYpkW1YBE2OXEZB0/Jf9CGmREypiqJZN2y1aIg
-         rSPP4xZXpUYSFW4J+mvPXnYem43oQLwmcxZN+yxwZYb47XI7Cf/4gKAWQrJIrN0WYOh2
-         3nXg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I8XDsKvj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797548932; x=1798153732; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kzPwUPHrTq5U9FJx23xxLQPd1CBVfrK72bp8otzjlgM=;
-        b=Z/cV3cgHcnizZR7a9YosipJvfn2fVmX5Tu3A/tTZmHHPk/IEBL97ODjHM1EhIpCLCQ
-         YsIZPA4rC5MIfANizqGRJJpurTFJM5v6+sfoF7c1VYtXKQQHLwwmY7RMt05ajpFxJ24P
-         7pTSrw695PPZjZzR9+VoSLS/9x7FklQdRVzYxzJoOu9ypAdibv3hyC3DpKJ03rhzjaZX
-         Z8g+g8LdLOroUb3DcqtUfr0xabVjrW6L/0jSqn/8EDe4In6BTZ50h4msD+Vpb9A4UWiZ
-         tO1X743q9R8ElabI/hgLYQ1fhaf7YFa1R5vrq0w8bE3VHMPhoyA1oTWqtH94tSyhmsR3
-         C7LQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797548932; x=1798153732;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kzPwUPHrTq5U9FJx23xxLQPd1CBVfrK72bp8otzjlgM=;
-        b=XMmNN2C2HNUrq9whmJqLYUcAmKOwO96sYWqtlzif/yWq6tJeZ4rlLMTubTQCHJ1t9b
-         NIUURiOA8wkJcGtAgfQ4vobqq+lspwksosgkPJ96sxmL+v5EjlyEOBBGG1sTijMAz4aJ
-         l1RPkFRi5wvAsCI/AtSlBt/rzddGwbphO0ByDDlJ6h+Gi0IfzBkaTItE3sSBrhlMTPDR
-         /yR1zgukzUljnyBmtWMnEQtDfGLRIjmzJ103ZekrlY2LtAOJ9yfHMeoC46w2GEVCg4xX
-         Hn6x2PBB+54dTwGnbwxZqHiX0jmngBNgTxtHfJtvBdKLp/NiyrVRP1Sepyj++fkVCtG1
-         KMCA==
-X-Gm-Message-State: AB4q+uEOsLCa3XyalQBx2eIEd6HVdZAbds1MOhXC5hCb1ySPay6AXSE1
-	x5jJD6qT4gsJ3lADz2HgmdXRzznED4B32P5jRA3+fvbLLl923mq0Y7HSJQNMgqvaHbQtPf6k4oV
-	cVMKtPTqIV+IpCmraKAnnKwBNU61yYeAoLeHxslYPNQ==
-X-Gm-Gg: AZFdTZcU8E06newwpZtbxhOIt36Od69cggLP5mZZZRlYfwMd+Yk8eN0dS0YZK9Sltud
-	h3C1Ust0fcxsDCAlsgMmJYdsoZzrT5K7tKrR7EuzzgWDpapNPuQ5MtoMXKLdtrINy8Oia85Jf1G
-	GGAsSEtE40No3qqZl/a5qUPNf5717jyPk9jRaP4OzhgOeLHDDLxRiFD/PAYkSrIFXxqe8huTRFE
-	eYP43CnH+QQ+N2x4wZRySN2+6Q8U9tG9BD0MwlGsoknT1O9D1+4kz6VOm319Sn7Lnv95JYLgj5J
-	XlISEOIjs84euerCS+RHAN5fBgURWNOFT+TVTIoCa4yXXgc2axAjF38J58SBPuXtemefES+oMqe
-	Hp7FvXBOI+Ll37K/rM/x1pJjgSTqmCY65WKLqBYXmTCRIcSYa2ATYF7uFZZNhMqf6r1p/FvSmta
-	zyW/D6L/Dm+iJyOvMbdFLDK8GDzhVEGm9cx4o8Q7qKGDkmGjoMieH+fR51HAw9j0YsPxnkq97ko
-	VwolStA
-X-Received: by 2002:a05:651c:a32c:b0:3b9:ccae:4284 with SMTP id
- 38308e7fff4ca-3bba50266c4mr8119281fa.7.1797548931966; Thu, 17 Dec 2026
- 15:08:51 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797549202; x=1829085202;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=KHJNRKDgkzahS0M/1Ht/XVbspeuwxeyo+F+U2T0D5B4=;
+  b=I8XDsKvjz0Up2JW4qZzuY4kUkul3jzYTGRkID+RpDFHGQXmsTR/dHET9
+   PmESRF15OQX8EDt6MkcMQjJuyXe9/0yz8M8LuNFt8WnXVx0zVxtc5k9iu
+   p2/Tpm0iyKq097IeLHkzT0rwlRaK/CgaVYd26cL9a+VKODDlG2yKy71x0
+   sVZ4S4skFtL88PditCBHs6M81Y1Xq7cO15+9tK1Sz3v38Q8FjOJ6sZcw7
+   xlupjvtjuyg7TPBjEfcInC3a2s+DCBFVm1RGYzK/L6nHcFyj8iP5nQQNI
+   MUpze3Hb5Z+DbP8i6ilVlcRMQl3G3uMzOVe/K4Wms26/WpNZrdMLGCdH+
+   w==;
+X-CSE-ConnectionGUID: ueFd+YOpRs2Ez/qkU3KcmQ==
+X-CSE-MsgGUID: I7fpSTtBTsWnBtqvhbN25w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6566100"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6566100"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 15:13:21 -0800
+X-CSE-ConnectionGUID: NKVNz2IfTVmKVRVS4Cc06A==
+X-CSE-MsgGUID: YfqckFBzTveGb/94oQkQrw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17815811"
+Received: from orsmsx903.amr.corp.intel.com ([10.22.229.25])
+  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 15:13:20 -0800
+Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 15:13:19 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 15:13:19 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.13) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 15:13:19 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=eZF2uEEvp7bt0hw59jWVMq/G/HDZ0MicKP0g4MYqfLFDKSd+OlBFUDcmkJD9AC/ffILI8dnXGurO6UwtpKdapRnclJ/qYX+fS9PfeEqrEM23s0o6DhyOzmbg9xrhtccKp7TVs2Bjnz5Fl4zDS0qYYO0wEILIf9BmVt6+0CD6sRnQwWK0RBTluv3zD1739C5XsmOuVtTCJ5YzXJPvVqxlXkr1B5bmtjvFVFkZzdNkkeGv6X2FjR88oS4sb1F2wHfqMhhCupw4ve3qazcLl32Dhv9zp1js2MNrwJPygRA870yMZfpQR+PVbgJi7JqaE1Fk5/cba1iMJIqN90AxUrouxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KHJNRKDgkzahS0M/1Ht/XVbspeuwxeyo+F+U2T0D5B4=;
+ b=ODfhpy2xcPBkkWx7kM8eHXX19mDWA20fUP5/MWyhZ3gmB92ZxB4huCWCq8qXWzeLSH6FQ4RYqPbccgl0OOzbMxXtupa0+IOjmfHzmj80TcRksjaQ2uOH4gNRsdYDU5+oz+JHvKl9RYSfpCMeN8I79/xgzI61hNkg47bIKEI+1VJJZ6P0B12DL5zwshSFJnRn6pcEwa7sFVl9CAPwNbJzOGdJJqBiBsrP09p2qidVvoZ/j1w0ZIvfUE5YDCi3gAcSesUsIipGRQJgjhD5yJyENb5UHQXBnYOk1cqaw4VZQDZICc157+1axRtXI4POK9WwvH+oWqR7IRdLZhJ9Zz72Kw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from PH0PR11MB7710.namprd11.prod.outlook.com (2603:10b6:510:298::9)
+ by MN0PR11MB6278.namprd11.prod.outlook.com (2603:10b6:208:3c2::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 23:13:15 +0000
+Received: from PH0PR11MB7710.namprd11.prod.outlook.com
+ ([fe80::dc6:ac78:d884:137b]) by PH0PR11MB7710.namprd11.prod.outlook.com
+ ([fe80::dc6:ac78:d884:137b%3]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 23:13:14 +0000
+Message-ID: <debe9ea2-a13e-4083-907b-44d274804fc1@intel.com>
+Date: Thu, 17 Dec 2026 15:13:13 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH iwl-next v2] igb: report the EEE LPI counters in the
+ ethtool statistics
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	<sashiko-reviews@lists.linux.dev>
+CC: <intel-wired-lan@lists.osuosl.org>
+References: <20261209081232.54935-1-maxime.chevallier@bootlin.com>
+ <sashiko-outbox-260497@kernel.org>
+ <a7afba88-2c2b-4a83-b8cd-47c1a7ef06de@bootlin.com>
+Content-Language: en-US
+From: Tony Nguyen <anthony.l.nguyen@intel.com>
+In-Reply-To: <a7afba88-2c2b-4a83-b8cd-47c1a7ef06de@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MW4PR03CA0316.namprd03.prod.outlook.com
+ (2603:10b6:303:dd::21) To PH0PR11MB7710.namprd11.prod.outlook.com
+ (2603:10b6:510:298::9)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -105,267 +136,143 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217194131.6491-1-christophm30@gmail.com> <sashiko-outbox-276099@kernel.org>
-In-Reply-To: <sashiko-outbox-276099@kernel.org>
-From: =?UTF-8?Q?Christoph_M=C3=BCllner?= <christophm30@gmail.com>
-Date: Fri, 18 Dec 2026 00:08:39 +0100
-X-Gm-Features: Aa3M54oM3CQS5FGZt52oHGdNINJrx1XEvblqK2FX3-aBGI0fw99zE2kKO8DWgOs
-Message-ID: <CAHB2gtQnjLqx+s2PTAu4CEnw_8y5QJm=hO6f+rFa4mEcpygJBQ@mail.gmail.com>
-Subject: Re: [PATCH v2] ALSA: hda/conexant: Fix speaker and headphone on
- Huawei MateBook 16s
-To: sashiko-reviews@lists.linux.dev, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH0PR11MB7710:EE_|MN0PR11MB6278:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3b700779-bdbe-48a3-5f3f-08df5c9353b9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|376014|1800799024|366016|22082099003|18002099003|10067099003|261028144727099003|261102123227099003|261021121427099003|261009223027099003|261026140227099003|261022105027099003|261026121527099003|261022075727099003|6133799003|4143699003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: wZNKyhYD8W63xSEYbTCogEJgoIfxHexCKsR7VbHtYZLLNSC+Sz6SO7cwI8YXie1C6hOVxQS+XHNtA9ByB3xvkZeaRDKAFFtfC5O96dyYDZw2AsV9rAyHUUP13JwAdfoWbhqI5IHA3Lk0yEmtzRpSomwPmkq2a4QWq0B33wHEn9pjf4Y5/6YFAg9Tli0qbphr7+ufEnEMj+fYz9ShnjWPU0KJPvfEqgRWglj5QXXWHWbqOyUW2ax+4A5WJey2GLB/DZVNw2fgfEuyI547UP1EfZ/6EaGdx+MxhdpzXDqiIuU2Zc/gY6bm8qJGZyGy/a7NeJO4Wmnb2Svwwg6fm4QbgvaP5GHqe03f/dz1oT0C4p7FEhk6RtIyxjvbWUt33vjejCV9Iii2Xb3mk5l/vSlYwzkcmOrP06ys4NAG3YnapRUiafMnA1RPoYgVRaSYJWGMtnHr4WY2OmLEwhb4kPSZqhK0z0lsK7ozA2zt0dK1/n2fs/SGFfkyb838dgWN3Gtp3eqi/KMVVKC5G+BqGSKF334epDLJpM6rsxzwVQjbpZP330wa+AhUVA/NRfjFACVeHbe7o/p0+px1Mx9Mlw2iWNYN6ZU6Fo4f3egZtnIU9ZvAGW1sfIvzvlqFvX89CA9L8cgRMv/sLjXcz2KKbo3dpry7AsWXWtLv9MpHNAEDUw0=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR11MB7710.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(22082099003)(18002099003)(10067099003)(261028144727099003)(261102123227099003)(261021121427099003)(261009223027099003)(261026140227099003)(261022105027099003)(261026121527099003)(261022075727099003)(6133799003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZW50VXFoYkxXUSthS3N1d1VUVGMwZEpzTGRSZ05HZTliV3lkZHJDeGtWK2Z0?=
+ =?utf-8?B?YStKdnU5cjQ1aVdTQWJXdklEY2VMSXZ2eS9ZQTNieEg0b0VXMFpvRG9uQVFQ?=
+ =?utf-8?B?ckpZNnAvMElOSlg1VXFEaGx1WE5rZ1FUM3RRTVVHNzJkRDlibXlyNTNPbUpB?=
+ =?utf-8?B?UEpPK05qK0lDUFVnOS9KcTMxQTFqdG9HNFYvb256T01YenoxSXk2YzE5dTdF?=
+ =?utf-8?B?NndPb2poSEJFYnZrZEpKSDFGRlh0dzg0WEE4YzliUURTUk9WSG9NQXVWME9y?=
+ =?utf-8?B?NC9wRmZ6YnF5aU90aFZEaUJ2YW8vVnRndWhWRk90cktGMVZMM1o5eXh2N2ZP?=
+ =?utf-8?B?MExMZlRCZGhFOUt2UDRSWTNKczlHTG5MT1hLbmp0OTQwY05jSnFKY3c4cWlm?=
+ =?utf-8?B?VUluOHlFWHVMYytqenB6UWYzTmN4R2VqR2E4amZndVV1QU9SSTN0R3YxbHE5?=
+ =?utf-8?B?SnVlTjhicVJSTExYeS84YkdNR3ZSZ1pnUXFxVXV6dFBMalFKQUxhWWUvTzhK?=
+ =?utf-8?B?Wk1vYkNBanZGRFpKRzhxaFJQc2pOWHdUSlpiOWFKTVF0bENHZ0lpY29HMmR4?=
+ =?utf-8?B?RUlvODNLbEZ0SERqdS9mSGx3LzFvK1paU3pYZFR0cFdSSDJ6MzluOHlvdXF6?=
+ =?utf-8?B?eHcvdUtNNS9RbkdlWFZpSjc1YXhETW8xTWVCY3l6MVNhTW8wRHlzRmtnQld6?=
+ =?utf-8?B?Mk96c2YwVDVkNUx0cGh1S05meWhtS0g5L2Z3SVpEUDRQUGFUWTJZWDBDcWIx?=
+ =?utf-8?B?dmNIOUYyTFpTelVuYnNuZDM4bUd2MWNnWGQrRlNueHlpMjZBU2ViT085R2ti?=
+ =?utf-8?B?a2lDUUFLSGJIeTV2V1BDc0hnOUIyR3NtN0I5eWgrWUJOTmpicVBCNitpcFJm?=
+ =?utf-8?B?czdFc2tBN0dDWmpiVlo1V1FjckJ2MjZDVTB1NVFRREVVbGc3d2drZm1XWnVD?=
+ =?utf-8?B?WjY1ZEdLKzdHTFBwVDZZcUJNVGpQYk1KSWhVbHk3dGU3dUo3alhmaGhQVFd3?=
+ =?utf-8?B?TU4yM2lrNnpmZlBxM0RpL2VnN01sNG8rMXJJL05VdlNtL0pZZjlLanJZNGt4?=
+ =?utf-8?B?ZHU1SDJ4SCtqak4vMW5pMFg2b0ZXSnhVQ1YvWGsxcThma1M0ZGdYZW55VEdz?=
+ =?utf-8?B?WlNGL1VmcjhnUFJOOGJuRVQ3dE5hZUpuWHhGNGNPZGN2ZlpGc0FzS1gwNVg3?=
+ =?utf-8?B?dWZzdHRORkpPOTl2TGc2eDBtZExOQk03dW1wM2hsTzRDOW9sRTJOak1VcFJy?=
+ =?utf-8?B?d29FVzFWTFhMTWpqaklxdjlSSkNzbWtlWGhLWDF0c3lMdEZFZHRtU0dOSk5O?=
+ =?utf-8?B?T0JrSkVyTG1iZjFyTXBVUVB6SnRFTUwwcHFndy83YjVWYnlSTnVIWmxSZzZh?=
+ =?utf-8?B?MnROUGpTSHFveTdyR0RQMnQvc1FyVFEvdDU2QWtWcFM0aDhJY1NwdzFkQm1H?=
+ =?utf-8?B?V0l2c1VkN1JCY2dqVG1zUkdXV2Ywd3QzYzhJbXZ2Z2hyU0J0OUdYRklMVzBG?=
+ =?utf-8?B?ZFZMTFZWMzRZK0RjZ09uL1BjRVpaS2h3Q2xRYkZ1YnJXMkJ2T1AzOTJmc0xw?=
+ =?utf-8?B?UHIrQVRFVkY3NzBHM3JFZUxtM3V4OXVWWldHYWlzRjVmK0dadFl2anpyazl5?=
+ =?utf-8?B?R3Q3UG94VlQwREJMWURZZzN6UlBLZWxrVVBhd2w0OURFNUlEb29MS1NhbDB1?=
+ =?utf-8?B?aldzS3ByKzIwbG1tTkZQOFhKNWZMY2cvR0U2Tmp2MWtiMG9EYjNRNzNZeXZx?=
+ =?utf-8?B?R014dThSbldJZkVxK09lMjNEMzBLOXE3WEJabEticHV0L1FnKzhpN2NuSHZk?=
+ =?utf-8?B?QXhqUkhkM29kdmlINkRSNWZ6NFdVMW1IUzJzTVNrUkNZa2JIakVkRk9BdzJx?=
+ =?utf-8?B?VDAveGJkQmo5Z2c5eFRscU53eFVqZTl4M2VYbnFxV1lQOE1neXJJcFU5L0V1?=
+ =?utf-8?B?ZHRpTEVuT0wwZHZ6bHM2dkxSWmRlZWk4L2ZpTm1xRC9zdFBzeGRzYzVCbndD?=
+ =?utf-8?B?UjVnR21SN01LejZ4aHBEV2pBWDN4cTNyYXprMks1R3RHL2RMOGhMOWtWY3Rx?=
+ =?utf-8?B?TkJaY3FTZExBaHZrdlZlT0RtV3ZEYW1xRjFhY2NSUzNMUFpsMHVtcisyb1c2?=
+ =?utf-8?B?eUwyb1BFNTdMcDI2UnFGNU1BVjRaYmtlSm85K0tDcE1zTTVYenlybzA2UUti?=
+ =?utf-8?B?bDRFZityQVV4K1huQlB1Nlpvb0Q5dkV1emp3K3JYdnVVRHZ0a1NQOGxBanhS?=
+ =?utf-8?B?eFJISWJPbzlvTXVyaHdldm1PMjlMQUN1YVZIOHBjQnpiV3U5Sm8rQ3JMMjlt?=
+ =?utf-8?B?eFU0RmNuK09MUmxoNzhTdzZDemdkWkR2YktRVmRIV0lkWjRmN243bGMwNWpx?=
+ =?utf-8?Q?GXrktxv9Gr3TRoNc=3D?=
+X-Exchange-RoutingPolicyChecked: om+DJyZ+Eo/vb/n7oIopB1HQK+TmopYdsVfVqZ27W/x7hRkLDNADORu3gQmC/gEvV0HuE/Xpe2Wjtv/FsqTtPKBV1BgESoJeW+p5HZgWzJT51J+4JadDkUu4rP3V3QERzjK8G5TvxsQqRiCvVcuIJHqhEEoIepG6zkNIehsp5nL65UMIgOcV6zBNxCDBuPvBGiNToBQKLVfGLL7CsNe8VOwQXV6leXSBsNCP/KSRZTqYsTzG2/Xd1ESjlmIdkJXRnAh4aN1rkxkwJwxBWP1zY3KLywJaV+6bGcn2BEvXTJR0qxJfczMiZlqL0EpbM3hV1I1hIdaER6e2ueD1MpDMbQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3b700779-bdbe-48a3-5f3f-08df5c9353b9
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB7710.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 23:13:14.5847
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: m3f9S4iUpNRzcup5+H1H+cujHOOX2Lb4uQJAyv2YCPV0raXoW3J1xdI8t/K8Zh1vwoA1uy6GHbqXR1xVkb5oIMD0wy1Xq8pl7AhoATeKPxM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR11MB6278
+X-OriginatorOrg: intel.com
 
-On Thu, Dec 17, 2026 at 8:57=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [Medium] ALSA: hda/conexant: snd_hda_power_up_pm() races with runtime
->   suspend/resume
-> - [Low] ALSA: hda/conexant: duplicate cxt_mb16s_update_output() on
->   auto-mute
-> - [Low] ALSA: hda/conexant: follow_jack overrides disabled auto-mute and
->   switches
-> - [Low] ALSA: hda/conexant: unlocked bitfield reads in
->   cxt_mb16s_update_output()
-> - [Low] ALSA: hda/conexant: pin 0x16 mux switched before GPIO1 disables
->   HP amp
-> --
->
-> commit 21ce1acf2d3d64baaf7aba4645610fb5ae81a34e
-> Author: Christoph M=C3=BCllner <christophm30@gmail.com>
->
-> ALSA: hda/conexant: Fix speaker and headphone on Huawei MateBook 16s
->
-> This commit adds a quirk for the Huawei MateBook 16s (SN6140, PCI SSID
-> 19e5:3e5f) that switches pin 0x16's connection select, GPIO1, and the
-> speaker/headphone EAPDs in response to jack events, Auto-Mute Mode
-> changes, and playback switch changes, serialized by a new mutex.
->
-> > diff --git a/sound/hda/codecs/conexant.c b/sound/hda/codecs/conexant.c
-> > index 5f2b0b55ab6ea..89a1f6305c9db 100644
-> > --- a/sound/hda/codecs/conexant.c
-> > +++ b/sound/hda/codecs/conexant.c
->
-> [ ... ]
->
-> > @@ -888,6 +894,121 @@ static void cxt_fixup_matebook14_sn6140(struct hd=
-a_codec *codec,
-> >       cxt_mb14_route_unmute(codec);
-> >  }
-> >
-> > +/*
-> > + * Huawei MateBook 16s (SN6140): the speaker pin 0x17 ignores its own
-> > + * connection select and follows the one of the headphone pin 0x16, so=
- only one
-> > + * of them can be used at a time.  The headphone amp works only while =
-GPIO1 is
-> > + * driven low.
-> > + */
-> > +static void cxt_mb16s_select_output(struct hda_codec *codec, bool hp)
-> > +{
-> > +     /* The pin control doesn't silence the speaker, only the EAPD doe=
-s */
-> > +     if (hp)
-> > +             snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_EAPD_BTLE=
-NABLE, 0);
-> > +
-> > +     /* DAC 0x10 for the headphone, DAC 0x11 for the speaker */
-> > +     snd_hda_codec_write_cache(codec, 0x16, 0, AC_VERB_SET_CONNECT_SEL=
-,
-> > +                               hp ? 0 : 1);
-> > +     snd_hda_codec_set_gpio(codec, 0x02, 0x02, hp ? 0 : 0x02, 0);
-> > +
-> > +     /* Turned off by cx_suspend(), and not turned on by cx_init() */
-> > +     snd_hda_codec_write(codec, 0x16, 0, AC_VERB_SET_EAPD_BTLENABLE, 0=
-x02);
-> > +     if (!hp)
-> > +             snd_hda_codec_write(codec, 0x17, 0, AC_VERB_SET_EAPD_BTLE=
-NABLE, 0x02);
-> > +}
->
-> [Severity: Low]
-> When switching from headphone to speaker (hp =3D=3D false), should GPIO1 =
-be
-> driven high before changing pin 0x16's connection select?
 
-That is the better order. As it is, the headphone amp gets the signal of
-the speaker DAC for the time of three verbs. I'll swap the two for the
-speaker case.
 
->
-> cxt_mb16s_switch_put() unmutes speaker DAC 0x11 before calling
-> cxt_mb16s_update_output(), so switching pin 0x16 to DAC 0x11 first briefl=
-y
-> feeds speaker audio into the still-enabled headphone amp across the three
-> synchronous verbs of snd_hda_codec_set_gpio().  Disabling GPIO1 before
-> AC_VERB_SET_CONNECT_SEL when !hp would keep break-before-make ordering in
-> both directions.
->
-> [ ... ]
->
-> > +/* Select the output that is switched on, or let the jack decide */
-> > +static void cxt_mb16s_update_output(struct hda_codec *codec, bool foll=
-ow_jack)
-> > +{
-> > +     struct conexant_spec *spec =3D codec->spec;
-> > +     bool hp_muted, spk_muted;
-> > +
-> > +     /*
-> > +      * This is called from the jack work and from the controls.  Powe=
-r up
-> > +      * before taking the mutex, because resuming the codec ends up he=
-re
-> > +      * again, see coef_mutex_lock() of the Realtek codecs.
-> > +      */
-> > +     snd_hda_power_up_pm(codec);
-> > +     mutex_lock(&spec->output_mutex);
->
-> [Severity: Medium]
-> Can snd_hda_power_up_pm() slip past an in-progress runtime suspend or
-> resume here?
+On 12/10/2026 12:35 AM, Maxime Chevallier wrote:
+> 
+> 
+> On 12/10/26 09:13, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue to consider:
+>> - [Medium] igb: E1000_TLPIC and E1000_RLPIC not cleared in
+>>    igb_clear_hw_cntrs_82575()
+>> --
+>>
+>> commit 505a54dd1e0772009c8583f8d8cdb7a05a636ce8
+>> Author: Maxime Chevallier <maxime.chevallier@bootlin.com>
+>>
+>> igb: report the EEE LPI counters in the ethtool statistics
+>>
+>> This commit adds the clear-on-read EEE Tx and Rx LPI counter registers
+>> (E1000_TLPIC and E1000_RLPIC) for i350, i210, and i211 devices,
+>> accumulates them in igb_update_stats(), and exposes them via ethtool
+>> statistics as tx_lpi_count and rx_lpi_count.
+>>
+>>> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+>>> index 140013b96a833..32a5a532d5c2f 100644
+>>> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+>>> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+>>> @@ -7076,6 +7076,17 @@ void igb_update_stats(struct igb_adapter *adapter)
+>>>   		adapter->stats.b2ospc += rd32(E1000_B2OSPC);
+>>>   		adapter->stats.b2ogprc += rd32(E1000_B2OGPRC);
+>>>   	}
+>>> +
+>>> +	switch (hw->mac.type) {
+>>> +	case e1000_i350:
+>>> +	case e1000_i210:
+>>> +	case e1000_i211:
+>>> +		adapter->stats.tlpic += rd32(E1000_TLPIC);
+>>> +		adapter->stats.rlpic += rd32(E1000_RLPIC);
+>>> +		break;
+>>> +	default:
+>>> +		break;
+>>> +	}
+>>>   }
+>>
+>> [Severity: Medium]
+>> Should E1000_TLPIC and E1000_RLPIC also be cleared in
+>> igb_clear_hw_cntrs_82575() for e1000_i350, e1000_i210, and e1000_i211?
+>>
+>> Because MAC software reset does not zero statistics registers,
+>> igb_init_hw_82575() calls igb_clear_hw_cntrs_82575() on probe, resume,
+>> and reset to flush all clear-on-read counters, including the
+>> device-specific registers through E1000_LENERRS and E1000_SCVPC.
+>>
+>> Without clearing E1000_TLPIC and E1000_RLPIC there, stale LPI counts
+>> latched before probe (for example across a module reload or kexec) are
+>> folded into adapter->stats.tlpic and adapter->stats.rlpic on the first
+>> igb_update_stats() call, giving inaccurate ethtool LPI statistics.
+>>
+>> Since igb_down() calls igb_update_stats() before igb_reset(), flushing
+>> both registers in igb_clear_hw_cntrs_82575() under the same MAC type
+>> check avoids losing active-link counts and matches
+>> igc_clear_hw_cntrs_base().
+> 
+> Yes this is on purpose. Other i350-specific counters aren't cleared,
+> if more needs clearing we should likely address that separately no ?
+> 
+> for these LPI counters, that would mean adding MAC type checks to know
+> which counters to clear or not...
+> 
+> I'll let the maintainers be the judge on that :)
 
-snd_hda_power_up_pm() is what codec_exec_verb() calls for every verb, and
-what coef_mutex_lock() of the Realtek codecs calls. So a control that
-writes a verb while the codec is being suspended has the same window
-without this patch. I'd rather not handle this differently in one quirk.
-
->
-> Unlike snd_hda_power_up(), snd_hdac_power_up_pm() skips
-> pm_runtime_get_sync() whenever codec->core.in_pm is non-zero.  Because
-> cxt_mb16s_switch_put(), cxt_mb16s_automute(), and cxt_mb16s_hp_automute()
-> do not hold a runtime PM reference from snd_hda_power_up(), a switch writ=
-e
-> or jack event can race with hda_call_codec_suspend():
->
-> CPU0                                CPU1
-> hda_call_codec_suspend()
->   snd_hdac_enter_pm() /* in_pm=3D1 */
->   cx_suspend()
->     cx_auto_turn_eapd(..., false)
->                                     cxt_mb16s_switch_put()
->                                       cxt_mb16s_update_output()
->                                         snd_hda_power_up_pm() /* in_pm=3D=
-2 */
->                                         mutex_lock(&spec->output_mutex)
->   hda_set_power_state(..., D3)
->   snd_hdac_leave_pm() /* in_pm=3D1 */
->   snd_hdac_codec_link_down()
->                                         cxt_mb16s_select_output()
->                                           /* verbs to D3/link-down codec =
-*/
->
-> This can re-enable EAPD on pins 0x16 and 0x17 after cx_suspend() turns
-> them off, or send uncached verbs to a codec already in D3 with its link
-> down.  A similar window exists during hda_call_codec_resume() before D0
-> power-up finishes.
->
-> Taking a runtime PM reference with snd_hda_power_up() and
-> snd_hda_power_down() in the non-PM callers (or serializing cx_suspend()
-> against output_mutex) would close this race.
->
-> > +
-> > +     hp_muted =3D cxt_mb16s_dac_muted(codec, 0x10);
-> > +     spk_muted =3D cxt_mb16s_dac_muted(codec, 0x11);
-> > +
-> > +     if (follow_jack || hp_muted =3D=3D spk_muted ||
-> > +         (spec->gen.automute_speaker && spec->gen.hp_jack_present))
-> > +             cxt_mb16s_select_output(codec, spec->gen.hp_jack_present)=
-;
-> > +     else
-> > +             cxt_mb16s_select_output(codec, spk_muted);
-> > +
-> > +     mutex_unlock(&spec->output_mutex);
-> > +     snd_hda_power_down_pm(codec);
-> > +}
->
-> [Severity: Low]
-> Are spec->gen.hp_jack_present and spec->gen.automute_speaker safely read
-> here under output_mutex?
-
-They are read in the same way as in snd_hda_gen_update_outputs(). If the
-jack state changes in between, the jack work selects the output again
-right afterwards.
-
->
-> Both fields are bitfields in the same word of struct hda_gen_spec, but
-> snd_hda_gen_hp_automute() updates hp_jack_present outside output_mutex
-> and automute_mode_put() updates automute_speaker under controls_rwsem.
-> Besides the KCSAN data race, reading spec->gen.hp_jack_present twice can
-> see it drop from 1 to 0 between the condition and the
-> cxt_mb16s_select_output() call when a switch write races with an unplug,
-> transiently selecting the speaker instead of the headphone.
->
-> > +
-> > +/* Called when the auto-mute mode is changed */
-> > +static void cxt_mb16s_automute(struct hda_codec *codec)
-> > +{
-> > +     snd_hda_gen_update_outputs(codec);
-> > +     cxt_mb16s_update_output(codec, false);
-> > +}
-> > +
-> > +static void cxt_mb16s_hp_automute(struct hda_codec *codec,
-> > +                               struct hda_jack_callback *jack)
-> > +{
-> > +     snd_hda_gen_hp_automute(codec, jack);
-> > +
-> > +     /* Don't wait for user space to change the switches on jack event=
-s */
-> > +     cxt_mb16s_update_output(codec, !!jack);
-> > +}
->
-> [Severity: Low]
-> When auto-mute is enabled, doesn't cxt_mb16s_hp_automute() run
-> cxt_mb16s_update_output() twice on every boot, resume, and jack event?
-
-Yes, with auto-mute enabled the output is selected twice. The second call
-is needed for the case that auto-mute is disabled, where
-snd_hda_gen_hp_automute() returns before calling the hook. The comment
-above cxt_mb16s_automute() is wrong about this, I'll correct it.
-
->
-> snd_hda_gen_hp_automute() calls call_update_outputs(), which invokes
-> cxt_mb16s_automute() -> cxt_mb16s_update_output(codec, false) before
-> cxt_mb16s_hp_automute() calls cxt_mb16s_update_output(codec, !!jack) a
-> second time.  On headphone unplug with Headphone Playback Switch unmuted
-> and Speaker Playback Switch muted, the first call transiently switches
-> the hardware to Headphone before the second call flips it back to
-> Speaker.  The comment above cxt_mb16s_automute() is also inaccurate, as
-> automute_hook runs on jack automute updates as well as mode changes.
->
-> [Severity: Low]
-> Should follow_jack override disabled Auto-Mute Mode and the playback
-> switches on every non-NULL jack callback?
-
-On a plug or unplug, yes, as explained for v1. A jack event without a
-change of the jack state should not do this. I haven't seen one on this
-machine, but I can limit it to real changes of hp_jack_present.
-
-Takashi, these are three small changes (order of GPIO1, the comment, jack
-events without a change). I can send them as v3, or on top if you prefer
-that.
+FWIW, I agree that a broader effort to normalize counter clearing should 
+be handled separately.
 
 Thanks,
-Christoph
+Tony
 
->
-> When Auto-Mute Mode is disabled with Speaker unmuted and Headphone muted,
-> plugging in headphones passes follow_jack =3D true, turning off speaker
-> EAPD 0x17 and routing pin 0x16 to the muted DAC 0x10; if userspace does
-> not toggle the switches, audio goes silent until a resume calls
-> cxt_mb16s_hp_automute(codec, NULL) with follow_jack =3D false and flips
-> routing back to Speaker for the same mixer and jack state.
->
-> Even under UCM when the user manually selects Speaker with headphones
-> plugged in, a spurious unsolicited event on pin 0x16 invokes
-> cxt_mb16s_hp_automute() with a non-NULL jack before
-> snd_hda_jack_report_sync() filters unchanged state, silencing the speaker
-> without notifying userspace.  In the v1 discussion this override on
-> plug-in was noted as an intentional tradeoff for UCM switchover latency,
-> though the resume divergence and spurious-event silence remain.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217194131.64=
-91-1-christophm30@gmail.com?part=3D1
+> Maxime
+
