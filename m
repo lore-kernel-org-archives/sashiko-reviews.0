@@ -1,91 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.36.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512186;
-	b=TgGBNrLlF94GOFhnlrVSPBJpX5eX60u2f06Ql67Bo2NtJOjG1G8qRG77fgVg1xRha2h0
-	 N30E0AZb+pMVOcsSKPSKCpyWfQKN0bO/P4OGuEYeQ1O4gAYPLBnXtrU6GbnFZFUPis3k3
-	 iNiYjuj9srS3mIsBQYjhTD6++Pau/m2mW3LeXOYvhQ7dHQAW8hhIcr44b3za4VUaLM2CZ
-	 TM0UClFBbYyg81otFwSuJsG+y2qfFup6ZOj2u36KK8xvWDpXqkqK4ph/tKttb9a9kEPx6
-	 UlvGBujHW/BTEDDE/a9YeBDLtQI+j7LCQQdjn+PvBm9Y04XP4WpOqV358tm4l81GVtA==
+	t=1797512797;
+	b=43OS+u4xNCi4KwgwibM2styql9o2XqjJiPMbiVAx8vHreP1pjYcTlKucGSw1R4/nK+xo
+	 Bp25l7ztNz5JKE8Ay8AiYqqLU7eoPjVD3ULNKpmY2j/y6fR075tNYcFeml4vy/WyyV9Z0
+	 QeBWg+NF9uKeq93hYvUQtlR/XRg+YWjNNanCdJPqfdyrcAkNLFZQx+VR/EEuZbcnKK+wo
+	 JwF2YBYblnKz00yuDCXoGx85wcHNnmvpRjMRIM0gwwZJbGXOuROulkPeQlbmtWwP9QtYj
+	 h5pjKV8iXy1lppAuWvw+M1goJc6uVnpxusUqzACCzab4R5v99wDxvHPDYVAQN2cQP8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512186;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512797;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
 	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=GtJoOxvwA/8yogMm2thY6gjK8ITV8jRJVuvyfwyterQ=;
-	b=5ZN+xvEJslKkHbFdMF2MEPDEEPPnsFrF1S/CswGHU8m0vUkee8RFQa7/xwafO4Jyal2j
-	 aCFW9JuI/akkjaUdPE1sKbIRZriyIf3wtjF9LkO2wf4T2tp9+u1zOaRe3nl1HiYhFLIT/
-	 MeBfDY+BOtHFzYMKFboqfE102AJjmHSaWzhDIbLfETDxSsqnNQ0C/hZuIeHSbBEUIW0VA
-	 /Aa2W5McRzR1HdxVnscnO+eKm2mq/YGD8aBC/yNXUrG8menKunRsR1ux2l6JNMFu8d8VS
-	 uO9ZWPZz9dd7Ee6m67eE5Pc65lXD/xUkPAdd/vmX5UtT+t7CmvPZJvkqgutG+G9618w==
+	bh=xm0ieyDMhzDwGTuQ9Egb6f8nBwuaz3xv45nOz/+8skk=;
+	b=waN7s/EnVd75wFx9Qc+dBiOi0EXr2hEx9hZKb3XyGFC2Vy3weisW/1c5XHpkASBuvjE7
+	 VNDbrFPjijeYRsl3gio0N1qBxvEuLORVBV5Ql/HVHycGG9Y5B7bzlu9tP5vtZD+2WCrST
+	 YRUf57hpxA6VFOqPREkchKyvMuiW/SuuGcb21Hh/AlRZ3ZdIBNztVgda3RnIUk7Q+ihpX
+	 Gu9f3p9GD4DAAiN4ytVNbRijDtQH8m2F4gI3ASGKcsgBucbTGFg87n0aAnVzesu97dk2W
+	 SPn+xv5ZvkkRi9AOkFjqZyN8L2f8wLUNd9W4rvy3g6lycBXQeQVm3shxJqeHN3wQ/Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=GRmGXD7O;
-	arc=none smtp.remote-ip=139.138.36.223
-Received: from esa9.hc1455-7.c3s2.iphmx.com (esa9.hc1455-7.c3s2.iphmx.com [139.138.36.223])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=hlWlmhgH;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50842606A31D;
-	Thu, 17 Dec 2026 12:56:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50842606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46DA1606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 13:06:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46DA1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=GRmGXD7O
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1797512185; x=1829048185;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=+F+EixSBAxDEIjmQNKfhh0VZkIOOK/tkKuFy44+t3GM=;
-  b=GRmGXD7O2VIxer/Jdk8m7YZZzpFnIJxStG89+/XYsseJTWEiuJ9DaaZM
-   zxB5oOlgODtw0ebXIYse5oZRBsQtfoERM4BjWOMjIVCdMmoy3rlBdGKc9
-   SqO51nfZQzA8jOojjzKeK1U+9cjDPEuGWYI7B2wxqRwZGsJAdHG4bpZAz
-   9Ycam+bJyGtGmTcI2PIvDf0aIcvUha7AMLZsNgzqxRqebZl3Lq2usIfNB
-   k6pfDFVmMD3+yNBuKXXzP8zW/he/ZibhLAoQgxm+HsNTf+tvpaUY/uSKH
-   2sxrBy7CKJ46nw04mxm+LJYtuZsu8KpDpmO/Y62i8dlZQocDamYyI4MtA
-   w==;
-X-CSE-ConnectionGUID: sdnHm5KLSdSl09JJ1E6q2Q==
-X-CSE-MsgGUID: DKdTgtcpR7K6QXwB12XONA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="253367622"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794841200"; 
-   d="scan'208";a="253367622"
-Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
-  by esa9.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 21:56:23 +0900
-Received: from az2nlsmgm1.o.css.fujitsu.com (unknown [10.150.26.203])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id AD9C342A301;
-	Thu, 17 Dec 2026 12:56:23 +0000 (UTC)
-Received: from az2nlsmom1.o.css.fujitsu.com (unknown [10.150.26.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2nlsmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id 60871C00D40;
-	Thu, 17 Dec 2026 12:56:23 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.239.116])
-	by az2nlsmom1.o.css.fujitsu.com (Postfix) with SMTP id 588D9821731;
-	Thu, 17 Dec 2026 12:56:20 +0000 (UTC)
-Date: Thu, 17 Dec 2026 21:56:08 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>
-Cc: Steven Price <steven.price@arm.com>, sashiko-reviews@lists.linux.dev, 
-	kvm@vger.kernel.org, kvmarm@lists.linux.dev, Oliver Upton <oupton@kernel.org>, 
-	Marc Zyngier <maz@kernel.org>
-Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-Message-ID: <ayPbbNw7ZxseK0xc@FCCLS0092175.localdomain>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-11-steven.price@arm.com>
- <sashiko-outbox-260928@kernel.org>
- <axqkM0kkCn7dYNfJ@FCCLS0092175.localdomain>
- <7ac0e7eb-41c2-4699-8a88-9c125390b8cb@arm.com>
- <axtMARp_JffnfwSk@FCCLS0092175.localdomain>
- <978a0435-9b68-4b83-b9b1-689b4b508dcd@arm.com>
- <axvQfRDKtqaI9q7n@FCCLS0092175.localdomain>
- <9091b366-b5ba-4ded-916c-b9e2e86b176b@arm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=hlWlmhgH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=xm0i
+	eyDMhzDwGTuQ9Egb6f8nBwuaz3xv45nOz/+8skk=; b=hlWlmhgHwxAuZjh2UD7I
+	JDYUQXTuk/G7A/HZPZ1zUTmAODHtA+c+lQifhKsZnMqHsIlBJuTWZ0bdjMtZYWV3
+	LcSlNNS+WvuPmtYgk+LbA6XLq3PuN/kxFX53MFCWLarXO5XzRcQ9t2Y2LCYECQfK
+	j4RXkWfvhyIkIJEtZp1QmnHgqTGxQ4BgC0MLOubOHGWzMfzpFBR1KGfz7UIbROYk
+	tDzFuo/QLLCJqh9MfNeUPvZ72q1BO7taB5y6zVjmTuHYbxTYf+L6LAhFoWKxzyaG
+	5+J2pwYBawsGjfeLchNTYj7Q1kuw6ZuG2/u5qczGkg6HE1Jnqn3oLx8ktGJ+ejC+
+	AQ==
+Received: (qmail 2042357 invoked from network); 17 Dec 2026 14:06:31 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 17 Dec 2026 14:06:31 +0100
+X-UD-Smtp-Session: l3s3148p1@fYxgD9Riyq8ujnuN
+Date: Thu, 17 Dec 2026 14:06:30 +0100
+From: wsa+renesas <wsa+renesas@sang-engineering.com>
+To: Biju Das <biju.das.jz@bp.renesas.com>
+Cc: "biju.das.au" <biju.das.au@gmail.com>,
+	"sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>
+Subject: Re: [PATCH v6 3/3] mmc: renesas_sdhi: Add RZ/G3L HS400 support
+Message-ID: <ayPeUt6w3HJqk28b@shikoro>
+References: <20261214-sdhi_hs400-v6-0-03c8ec67199b@bp.renesas.com>
+ <20261214-sdhi_hs400-v6-3-03c8ec67199b@bp.renesas.com>
+ <sashiko-outbox-269267@kernel.org>
+ <CADT+UeAB_p5uaj9fTC1DFJycGEavNpF+K7pPviNDEoAqRBBwgQ@mail.gmail.com>
+ <TYYPR01MB6603E25C4B6FD13D2B5E7A0A865D2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -95,57 +68,49 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="PHyuARV/40h7ehON"
 Content-Disposition: inline
-In-Reply-To: <9091b366-b5ba-4ded-916c-b9e2e86b176b@arm.com>
+In-Reply-To: <TYYPR01MB6603E25C4B6FD13D2B5E7A0A865D2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
 
-On 12/17 12:21, Suzuki K Poulose wrote:
-> Hi Kohei
-> [...]
-> > > > 
-> > > > I didn't see RMI_RTT_DATA_MAP return an error for that IPA range.
-> > > > 
-> > > > However, realm_map_protected() explicitly handles RMI_SUCCESS with
-> > > > out_top == ipa by setting ret = -EAGAIN and jumping to err_undelegate.
-> > > 
-> > > There are two things here :
-> > > 
-> > > 1. RMM must not return out_top == ipa if there already exists a mapping, it
-> > > should report the ranges that it matched.
-> > > 
-> > > 2. Lets say the first CPU succeeded in the Granule delegate and is in
-> > > the DATA_MAP. Since we use the write lock for faults, only one should
-> > > proceed with the DATA_MAP and complete it before the lock is released.
-> > > So, definitely the second CPU must not see the partial progress and
-> > > hit a RMI_BLOCKED or RMI_BUSY. So the second CPU must observe GRAN_DATA
-> > > like you said, but the RMM must behave as (1).
-> > 
-> > I agree with (2).
-> > 
-> > On (1), I agree that out_top must advance once the RMM has matched the
-> > entry. But TF-RMM checks for a pending IRQ **before** checking whether the
-> > first leaf entry matches the requested PA, so it can return RMI_SUCCESS
-> > with out_top == ipa even if the mapping already exists. My log doesn't
-> > show out_top, so I can't confirm that this was the path taken.
-> 
-> Just an update on this one. We had a discussion on this w.r.t the RMM
-> spec angle and confirmed that the behavior of the tf-RMM needs to be
-> fixed. i.e., tf-RMM must return RMI_BUSY instead of RMI_SUCCESS, when
-> it yields without making any "meaningful progress".
-> 
-> Section B4.2 RMI command return codes (RMM-v2.0-beta4) :
-> 
-> "
-> The command failed to make progress, for an IMPDEF reason.
-> The reason for the lack of progress may be temporary, and may be resolved
-> without requiring any action to be taken by the Host.
-> The command did not result in any changes of system state.
-> "
-> 
-> Steven has addressed this in the series, but wanted to update you
-> on the RMM behavioral change.
+--PHyuARV/40h7ehON
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Understood. Thanks for the update!
+Hi Biju,
 
-Thanks,
-Kohei
+> I have found a way to trigger the issue using debugfs.
+>=20
+> Also confirms the bug: HS200 retuning ran at 25 MHz instead of 150 MHz.
+> That's even lower than the 50 MHz the sashiko review predicted.
+
+Really thanks for the heads up. I wanted to review this series today.
+Will wait for v7 now.
+
+Happy hacking,
+
+   Wolfram
+
+
+--PHyuARV/40h7ehON
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsj3lIACgkQFA3kzBSg
+Kbb3/w//QPlovQg9Z3qVh/XvDV1cwuE8Q883wUgLY9xdFevh+ucCw/5rNNS5MZd8
+eN9R3xC32XiC8iWoJ1PQS/bG/kRMdiOwVt+j2j4c3/1TRBgLkIcfYtql934G0L7t
+u56SgEmEjtH8oAMSL1e80PZnjLeC9tfI0VXdGGN1krpHsm3mK5yi6Epq1dfB0TLp
+Hf0+TQm3gUJ8tlvwr1dYylt0JQ9KZZ0Ei7PWML7k6Qm6RQTb0iXbFT6GOX48ENGI
+UpvaydPzbPAAEGWaNC23rEljciCUXDeKPWP7eXAROhbVx2mkk3GYM62WsLrSF0PP
+5GgYUSap3PmwbCxygj4ivqxBY7UwBaiUgFWIqUoFYtGa6BhD7xbha2x1U0n4obC6
+qmuT6EO5MT1J6lfQNBxGXdbog+47pMN8svvAtDuoiYxEbl2PLoEkjRSw6H9ZVwCp
+cXUFoSxdjEKuvX+yLliASe98wc46nztEajWFKHzbED4Z6aHh3+F2OoOPn4gV0UZ2
+VxIG8IGcyS4qw3/vIHOjtbbn0OYlXoZDOnpux2b2j71riYQaW6zs9C9XhS1cP73t
+0nbK39NctbNmf643kWwRtiUlSCFRo/Eo4GfEmczJDe7hVg8pbIC3Ai3Rw11xB0tm
+4ldH8fUdjdHjCualR/Y0nak+teHvM9CwP1sIbIuzBk8QCGohR00=
+=EhDh
+-----END PGP SIGNATURE-----
+
+--PHyuARV/40h7ehON--
