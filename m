@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.192
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531438;
-	b=QXounVF8e88IA1lLogDySxestL+hE19/d1pQJXSjlPPs1RUVW1g/N9B0DKCo0gky75X8
-	 rmb7KGwcUVNpTMc09Xtm8+vc3vljZauRFGh+C/J0dqr5WMl+A/OgM5tJocWYmGBi2V7IN
-	 yp/QHs2BiFBdm7IndVdQ1YBzZqeOYDPhjdPS3Sge39E5oM00JdDGHIXJLboxg2SxsQp2I
-	 MXB5zGO3O0xxGTup5djrZdnk3MDwN783KLWJl7fqjKcmLWCGwjv7++ivoIhaTE5boAiqM
-	 yQwJ1OYkedB0IfaL1/M8Vy9nxYvJ7rhWew5lh4Z4SJHa1w66ncFQp318iwHWJTWaPbw==
+	t=1797531989;
+	b=PHwkvzyGPBXD7PHT0rH6V4DXFirc7E9F4F9Qb2sBynI6qN1zWuuABWMqVrEKMXzsJog1
+	 Ei4M9GIeqaHnOL3221Ln0j3yi4cI0DZ10fjZwwT8NlpVPgGDEO9gb1XLDyHJyAm/3kG8v
+	 pzEQIzJ/yzjEFWCdaChTFzlo6UIvuR8wPrFJWJ2m/w7qlSozOZYNfpdnLJYlkcl41MMO7
+	 3XJMdR+vm/DKmcm11oADfPvJY9PJROxCinYTtHZhrSTtsC0U7A9tDbXttJhtXmebnRYfm
+	 2nzkm/nxO0zVVNNrmyGpuTOMlWyIxK4kflhvZCWeGGqIl9nPi/ZsnORqQZBOU7ibC1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531989;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=G/Xd+EoyEKaP4YuvW+ITTsFbhINf51GSV8wQUG8evXg=;
-	b=Zx/Xul4OQEbR/tiy1NF+MqHxrKpv79VMPDRGy3UKFtruO41yFAw6kWSpdbbPwUcbUhXH
-	 EffDdcvUSdBTWkJY2DwBnZXdDjTbf76NYkeJMfUnWMqohga+FX6Ig//rNJFCgNsJouqWL
-	 XS4qTu38izMeHFX6jq3kq7CL/zso46hhnM2t6A9jTsIwnxUS8lqtg1lUOT0n16rvTzpVi
-	 tFiAP9QdYQFcXsoHQ6hox8AnBSlJhi/vVNNLGJUr4bbK+SGhEwIrcJwIRMnqHkimj7eir
-	 wUcXILngwWPhFF08Ez+MOQDFqNtPTd0wtZWbZdcAiQblI1OyCGqP8Ekl0edbphvD/JA==
+	bh=o7/n8sp6XONQmFz0IeEhep1YWK1/HUmLfiBkUCMAkM8=;
+	b=sBmPZRbbrrMc5nYnlP/XmIOo63deNr4TtVWpp5LkIPZElswDpwBzJSvp9aNX8c3i9OGB
+	 CMB8taXqzjip9bPDnJt7SOgVrSFhH+VA21MEeEVZCkrNZ4GbfyHKskwUhCQNmTb8XSvHV
+	 6Ftqf8RWFHMC5FUMxgVv4p2QbYsINAUh+0hjKraJxeZiBE8dovKYg0M+h0PguLW3dvFg5
+	 l0mjnNkCUBnomZalyukOcXiJV7eiZ9F+D8ciVXwA0yeP63UpO8pFRZlYwL7O9v2XkEF2E
+	 X9Owff3pylBOJj4rBpcNPZBBn0x05ei6JGE1+IVgK+fZqvIsML2GiBXJOP05kmRbAQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oVj1bv40;
-	arc=none smtp.remote-ip=74.125.230.201
-Received: from mail-qk2-f9.google.com (mail-qk2-f9.google.com [74.125.230.201])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w2yUYxji;
+	arc=none smtp.remote-ip=74.125.230.192
+Received: from mail-qk2-f0.google.com (mail-qk2-f0.google.com [74.125.230.192])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDAAE606A323
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 18:17:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDAAE606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CDD0606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 18:26:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CDD0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oVj1bv40
-Received: by mail-qk2-f9.google.com with SMTP id af79cd13be357-934956d1044so81221485a.0
-        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 10:17:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w2yUYxji
+Received: by mail-qk2-f0.google.com with SMTP id af79cd13be357-945bb0d6defso39442685a.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 10:26:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797531437; x=1798136237; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797531988; x=1798136788; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=G/Xd+EoyEKaP4YuvW+ITTsFbhINf51GSV8wQUG8evXg=;
-        b=oVj1bv40yKfy9ZdGa26kMhcG9pmWncisrT+tqxfx8NifsBizRuQxVnRNKva9Qc3TjJ
-         4iU2DnVXy3BUrz3SMUp3kK/bQhEwu8dcZ16VBOv6HGqPChNbt0JQ2QztaR2cGGjIV7Ql
-         dwL8Y69wtZdo3s8nHVudkBES2+aHwiLNHeuLvzy55njAiBBhCCgfAwZX1xR7aQQ5f9GY
-         dMsKDT8PH9nhHC8IoOxKLXlzIDPo7Gfz2mMLN5R0DudqVSJcPsrMC6jlRyTKeAsPkkHv
-         m41ENaa04L+T/sCA3aEp1GH7laR/lvzeyla1OQUaCT28z9lgJtk8TLIyFLsDQ/kU2bUS
-         G3ZA==
+        bh=o7/n8sp6XONQmFz0IeEhep1YWK1/HUmLfiBkUCMAkM8=;
+        b=w2yUYxjiFGqdRRU29xacV9FlmNzI2549BJMw3uNSNUi/4+Le2Rz4cldkje2P1T01ow
+         C3JJe/i9CZ1XuC42plNQuPla03uu1/eGGupqUgg9E889agracMuQkoequY4B5BheDX78
+         mT2PeP+S9RTBT4+udsv9bemYU4RenTL+723MSUGWXvyWICm1uACSIJpBvnzjevcnMQOh
+         dGKA88votersmEiiWHJSDXK543naGM0EJaBcI5H9Gc1zkZfF2kDtvFLPk744IL2V9MQB
+         eYBUa9DjX3wFMLkiXqhooVzG5ABuHVi8oRO2CJW4M5Wo5Ni8DaOUSOv48GgoLR3s2Kwj
+         WgxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531437; x=1798136237;
+        d=1e100.net; s=20260707; t=1797531988; x=1798136788;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=G/Xd+EoyEKaP4YuvW+ITTsFbhINf51GSV8wQUG8evXg=;
-        b=xFbtMHUjSMYOQUTN3AZ74AARzT0XJ+jfLxhxpr5WHhHAQj4cybTcpYv4xiyGbdENr4
-         Qd1YS5hOfyX5bKxUEUDEF4DTPH7j/FqI1ovDlQb3hxropWN3Ey5mL/6AxKxM/n/AGobr
-         EpM6I8QdU493kAMcHO1VdpWesr1yhAx2MDeYh2P+GoedcTKDhy6r4tm9WXNQ4CkoV0U+
-         V9mNuYxIQu3ZoRuVRqbhZ6OFU0jDodJkKiAeA0qoJgsjbDpEMH2061XYP7FQtHpwnV7E
-         WLa2gI+KRoLs0obbk2BtfPNF2nvD+UEGDjA5ZUpL1oqUow7mhaV9p5ck7XcpQQIzNYGm
-         qO8A==
-X-Gm-Message-State: AB4q+uE9ClPwcuapIkuwZbKBNuPH5wY8RF+NtX71dkloiiIhoXimnj89
-	B9i4lZHRXRQrIZR3oj4H3hWHLz5Ltg6froTNV6QQSJ0ruNYeaQqkhuVYmViS4RFXPtw=
-X-Gm-Gg: AZFdTZfIKv7JY0tReynVfV4DPFqRkLs3HksSa6aXEgLd1XMoUjp1RjIptSzNrWzKQvu
-	hQoOYIaPHqb55pPM6pQ0IdOnq7SpDoC7j71E4QfKr0h2pIdO2GI2ZhpZtLytNGLz7LwpJBcp2PC
-	88HZ2Me3oFxgKJUUC9uAJxTwrZog74zBNupq/o/eApTUn27db1vbZEJlL1+J2nSxfTGM6pNzJl5
-	zEb3Zx9Dds2wRX8fRpBSC5SDf6f488gmgIDKwOf2v4vEK+UgNZjLoFCusTDGNgY2OfFAF4qnbsg
-	J+ekm21pkp8fxh5w9SEosxFzLB5DvLD+zNEPBnDDg4r+8QbCKtZaxwRDP7wCXyHURXbazEGQmw6
-	1locSmRz92SH9/FA+KuQVRfCnEOeoIBHpJ4X/q9RRg4pb4RntQYIfSlemgr7xVZSu5ZYaFWlydD
-	UnWFfvVBZWGzw54ViWn5H3WFIfVNc2X1Y0UV7ZhK9LBBxrzpfADXXGtHFU2tRNdobaxveohC4PH
-	+94wy4L5ofyPwdnST4ozE7iTicpSBWsPo2RIvmJk5bfqW+wKMv37u5pilZ9fYPnKwukYFyZ0vIi
-	mnPoP64F2afeO1gCtg3MLn2nMU253dZNqzV4T9o0lLtMxb9CAoViNeTxNMl9Wua2ggbLU2Jvzqj
-	KuFiMq2KUwYS4cTMdi+RDKG3zS//pcLbMis+AYjLDTfDqIvV2ZhvU6i0uRpwpx7KPhsbojjwpz1
-	84Oes=
-X-Received: by 2002:a05:620a:a902:b0:945:dd80:75d7 with SMTP id af79cd13be357-94f120f3388mr397819085a.41.1797531436869;
-        Thu, 17 Dec 2026 10:17:16 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:52::])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3ab75e19sm467034685a.4.2026.12.17.10.17.15
+        bh=o7/n8sp6XONQmFz0IeEhep1YWK1/HUmLfiBkUCMAkM8=;
+        b=jfQ2RMEBnh4Zw34HkTfDVtFSzym+mAaXaiXC/Y/qLaCEuZPlhlFPOLujf24BiZ8i49
+         BalcBu0Xom7gKb7ZFhKQ/Bn3maNtQLXnIq0payn471PgW4IPQD+DcjfTjIbb700KwEKa
+         DTpgEAR89MMX0EsmOfaSsmDYcz95sLOqFZ3sLTWuWXxg5U162oHJIP5DVoGGoYXRkNe2
+         cVhZUBAKLmKVAaE8LE3ffiaUV7GRE77x3KXRUEzAx4QbAIqIElRN2T5jDXWBWh6Yny8t
+         FBmBOIXz2gSPSIy3lnhX5sDgbwLzrbrbhZgIB3qeA7cYhftpFutjTlN0DeSEKyr3juNq
+         pIrw==
+X-Gm-Message-State: AB4q+uEpPngVEAozE2v6RBme9ZgA971PndNZHpoW36UxX2FxSQKEm62P
+	VawQMmcIjcZjHwcmyYmUSMDq7cYL02/mL20yTyGOoe21IRlSYjGa3z1VngifJzGCKWM=
+X-Gm-Gg: AZFdTZcdN24euP42vh2LEPNPYVsXzsQcav91LHLtiyk4vA8ONt8sl9kIi14QGCRJgiS
+	DzBmQwhleHbX+DRhaxceJWDYQSPzwFjP/iNrIA22sUAFhhnGRfzmnxSPFB+XUpENa8Ra6U8LCvY
+	10GiW48W003m1Bv4HfN3X6Q3ZL2doMn4ybtwP2reFuqxVLU1lXCUTmJyy81ZBtQ9U+wzPdMKao3
+	tX2Df4zV68PZQ8AGDd1xAYrOZEc8NR5dBrK9eWxOZRux1J9/PXjSoxrHI/kn4/NIdua9llE8dvA
+	X2gPqouSMeLV9m8K/njtxgcLmli84qo4AUKybDqL8byBabJFZTYYPtJ5Wvn3No4MCzCufkbgHC4
+	kFBIDnrtbi4/vtHwXnMuYSX9wiXbeOCieY0Bz62b10SMdF1ofqz5VTRQc4z0oFLfNjk6nPDxWIG
+	ORpFHBDG8K6Hw/NVQ0l/W+lVW2MtQahyk3txzj297Rxlv9vOgws7i7IcW3qppohrpnx/Z0+Ud+q
+	2LVuh0jTy3ANEHZPoBJEQ9Y3v9lugj5d3NWfz3kHRQtGuhAvAEqgNlz0tWNGb0e69qmid8aVJZC
+	BVEskk9iGFwBDzKXoVNsWIyg3VqD8/8Cu40lVilArmQ9dRWYHvKMCJufUyNJ2d3JJ7aXiAyNwhV
+	2trdYR3s3n9xhrpMRpY27V4XMiQo/PwgWKumYx7vxMc5wu52+PEiAcst1kw==
+X-Received: by 2002:a05:620a:c42:b0:949:74d8:470e with SMTP id af79cd13be357-94f0ea77cfamr492414285a.5.1797531988369;
+        Thu, 17 Dec 2026 10:26:28 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:73::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f7a35b1sm466151085a.43.2026.12.17.10.26.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:17:15 -0800 (PST)
+        Thu, 17 Dec 2026 10:26:27 -0800 (PST)
 From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: bpf@vger.kernel.org
-Subject: Re: [PATCH bpf-next v1 02/36] selftests/bpf: Exchange a task kptr with the atomic instruction
-Date: Thu, 17 Dec 2026 19:17:14 +0100
-Message-ID: <20261217181714.4065116-4-memxor@gmail.com>
+Subject: Re: [PATCH bpf-next v1 35/36] selftests/bpf: Test typed arena objects
+Date: Thu, 17 Dec 2026 19:26:26 +0100
+Message-ID: <20261217182626.306128-7-memxor@gmail.com>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <sashiko-outbox-275763@kernel.org>
-References: <cover.1797527075.git.memxor@gmail.com> <c0add5f483eac3e541c8e60639cd85cef77a57e7.1797527075.git.memxor@gmail.com> <sashiko-outbox-275763@kernel.org>
+In-Reply-To: <sashiko-outbox-275806@kernel.org>
+References: <cover.1797527075.git.memxor@gmail.com> <327eeffb9fc0fa1599387562ed8bd1f25b4ec185.1797527076.git.memxor@gmail.com> <sashiko-outbox-275806@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -101,13 +100,12 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Thu Dec 17, 2026 at 6:25 PM CET, sashiko-bot wrote:
+On Thu Dec 17, 2026 at 6:44 PM CET, sashiko-bot wrote:
 > [...]
-> Disabling hidden slots for non-call instructions in bpf_pad_note_acquire(),
-> matching bpf_pad_note_release(), would close this.
+> Does calling bpf_kfunc_call_test_acquire() here break typed_arena_setup()
+> when bpf_testmod.ko is not loaded?
 
-Yes. This is the problem from the report on patch 1, see my reply there.
-v2 does this, and adds a test that reaches one exchange instruction with
-a kptr field on one path and a u64 on another.
+Yes. In v2 typed_arena_setup() skips when bpf_testmod is not loaded.
+verifier_typed_arena skips then too, since it shares the probe.
 
 > [...]
