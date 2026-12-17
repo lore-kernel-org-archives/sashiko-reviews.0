@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797488573;
-	b=n2YNN8ob1VPpMUBQ8wFiOEHQzydIdgB0ul4Gw98Qp5WH7CyP1qUEITufK92z0gyIADOo
-	 D83oXHYPxsTSRI3/U1APRoEVEcClCVlkuzRoiU2225mkymoP+RRnrlVwZ6SSxyrseSAnn
-	 spRVUXrxrdbr8bgQbSj+SZBS4SEoTdcR32BRnJAADTAIW6zRuo/6lKNWBL52lHW6TC749
-	 Tn/72O8fOzME2Z2w8LfsTJjSiVyiREuGg4EYgSVqLFuBFVdEhVbks5YDG1j/FHPB5s/oN
-	 ozNu+bn7LAdHrFVtFMmcJkTFEHFFRNHxj7YH8BIoqVvpkG3/Ichv+BQ+QmZVY66CykA==
+	t=1797488843;
+	b=bWKzp5uUmB60TvoXFY4Ea/jLqpgPOuIZz+7PPhxLGrNKDfYRc8PQaKHZNYl0yHVruj4v
+	 IWhiRM48dTQX/gJYKxr7brfByC+vKdkoc6Y+xVRTQSetRwQ3OaGuR672T2DqyK9+NgWIP
+	 6TSbl3GiUYNMjmrjP/GsOBF1p6KYr6AJSAzNnaWIqN/vvPu1PfsLgJEBBG3qXk8JYaKMt
+	 ob7MqEFIX6VzEUCKbxzovCQ1hvsNPn2g1YgfJmH4REx41XpwXOiamwY+f+IhL+f+xT8Zh
+	 vNpM8igd4xFXvB/r9QeIrznh444Eto25WXf8iK27CLp5h+TK3Ks2c6YUt3XdRIyvT5A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797488843;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=04UrjnlKXUiZnSwBn0U7lLiDkSdLmQm9h+NdAZa5KFA=;
-	b=qYnMTTAwIb2nVIoG8YRCytlMdZI5F+gVS6fL/zuu7WutfPgsnCOIzXRii7NNqCYQrYzJ
-	 fON8B2rQSxOMoj8FC88qPaNqNmxnC4xmH51761xZBzYSS7kfZJTtbGoWIDRNrimERoHEu
-	 h5SjdOqmZg094lrWm8hVpsg0xQz2bIhTL1tOtzUnIeWQ8QmRUxgbt7rp3jCrs+Bnwz5Rv
-	 ARFv/Dc90SXkH09EyT+BlW6NkRsrrKtn+Ls4st1W4zXB2l6d1mBPM3aFqT8eWyDdBhNfp
-	 4CaDvTIcoBb0YcZWYcEFKD29gR+IjDARGUuc8L/+G2GvczUWR678DvFwP2HbPQXORWg==
+	bh=bg9NoiAgbY8CIPbfKEi1g1JvyqjNtW+eoKCPIvJn0W8=;
+	b=XveYxEy7x8QP2Fxr7wqUck1Bdb/0ZhtWsWOT+wD+obaWs/8VTz3UcNhDLqR5KLx7p8vp
+	 MjuyH4z5HetdP+L2Tucy8oCpppV3oehhVMzwqiwXSkqI1xtf6cfhZazOF20HYhtCPExKS
+	 PHY+5d1r80KVEaCpoMGIBpF4CdOKKmmmkIuRariklA6YaqN3euih/HpLip0e+mGhKAe6C
+	 +spAaBCykQm4btIXhRJZ/VEVe4btrBwKem9XABSGPjGEbbmrXBEzcbrh4gH5DN3SB8KRs
+	 WI9uOyht2ZQC5NldmwAn48j7FZ8OuUNsU/+Gj3C9qZ5RiDN861kPBuEnd87wkbfm8uQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=py7bGlNv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
-Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KNgxmr2m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E265606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 06:22:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E265606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F09D606A321
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 06:27:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F09D606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=py7bGlNv
-Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-56020306a65so168411cf.1
-        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 22:22:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797488572; cv=none;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KNgxmr2m
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-56020306a65so169411cf.1
+        for <sashiko-reviews@lists.linux.dev>; Wed, 16 Dec 2026 22:27:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797488842; cv=none;
         d=google.com; s=arc-20260327;
-        b=f6X7rBlu/WilFQxduV40OJMFZAGpm3GpxpPBYH0skIDJxeCPqQHDwzJiyThcwODc/9
-         pIL9WpyYYeNX2QOH5wY2/Tw6ED1tWLU95Lua3BjYX+hAfB8IfbwTup9bpS+jtV7ZHacj
-         TkSaWmnuLmnYyoBbIqaFwpbBNLV/8fA+673nJyTn0jyD/2lplznuiunMvPgl/+Vi1ibb
-         3tQ5yUlPaEIWC13qJ1s0WrDiOmcNmdixc8CmKrq0akfS4NGOAsnltClHSmselHGr4fFO
-         oB9IBso3CxhzLz+UgNrIqYKXsZnCLar5CooWoWg6Fa6s1qzlrC69unfn/+SIwqKMbqal
-         KuKw==
+        b=W4evT5XnWPkvLOmn2DJzFCrDZ3DoKUs13cGoNU48nFUMCvFhz6OFZDxG/MY7fSNswm
+         kFYtFLI5QebUNpKqLnJPvVFbh2yo94zwHbKEnfRAnmOZB7HznFK3FdL5y68P4hpVhspX
+         Olli8+ZakUeN93mtzUS3xKx/DT590UZTBLK5rdjHKErioLLOc7n2RTgRrOpGOMVLpANv
+         vj1mw76ZOp9YdzsN0Wpe3Bo1NUhq7/Yff//douJWL3fE+i5ma/nYzR3k9bn0TK2qoA1m
+         L+nkslCvgYgpcoc402gfsa0rLlTzzPSEFGaukEuXbFlPdp+kpSRQb8KeoDSHKn4iKFXd
+         n0/A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=04UrjnlKXUiZnSwBn0U7lLiDkSdLmQm9h+NdAZa5KFA=;
-        fh=UuEIBvKRIq7mzKoTdrHfg8oBqEUwLmUXvEdzs9U2/e8=;
-        b=Z0n9lrQM5IEw0ivMfvhGlB+tXLL5JtULQ+yv8uY01SiXj6V6SwM7DoT9s3/RClr90n
-         uuATPTPsd6ek1H/cQ69FDgsGIeXWpOddi491+Mq8h49X6URhu/eQANJFDjjtaBqZyKRF
-         qr0+3D/B/MFzCB2XS27pzdy/F69MjYHcqwK0YrGcmzfSyrT17egc4qZQNgMCbknySGCO
-         3ZPBMokBvZ4F9pYbFRSxACPdteAtlahl1qtMGZSQOTOE54IaeSAlhdT/BaxyMGsg3TEG
-         4/gG5JHvD7FOTTSxgYKuTHskxWxKIw3StNKaMOgmS+QTe+ihRml6yownRuyw7+4DEcgM
-         EXgg==;
+        bh=bg9NoiAgbY8CIPbfKEi1g1JvyqjNtW+eoKCPIvJn0W8=;
+        fh=jdJfVoS70Pvhmu+rXVWKGF4gxu/QBETTKJsBQ+f4+8Y=;
+        b=qhPMvtX6/LExuuHeVZtFSB+fks6YmELS58Lw7HhtzeL2iFeioRgii8GR4RHDPQR7Ae
+         kgOpgHo4GGmywq8/m610eKft2UKyIYyvg5RwYqrF8wLG0Jqq7I+KUKCMWOqDADp4H0H4
+         5O/kx74shodvXUhsH9L42qtIEHhUh9ulvCs9ndoQeilPX2styQ2EeF9nce9WlTfD4afd
+         VvsGCOwQsDULlln7NcOl3MoaUcZX77yNDVRbAyu/cCPiiN5a3PguVG428w5nIhjjMepb
+         21zNUAGUqePGqcDjCKquHuylShcXmO1qidQ18AWbKE9G3rneBtuHF+msZioDSK1UPSii
+         o1Iw==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797488572; x=1798093372; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:in-reply-to:references:mime-version:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=04UrjnlKXUiZnSwBn0U7lLiDkSdLmQm9h+NdAZa5KFA=;
-        b=py7bGlNvp5x0sxifwYA9wS5ZclNF5bDjXfiwEacUOolhMME/UhdWVKvcgNCnBRp95y
-         0Hh0wszzOuBpOs7WV9cgC7VUo55dOS7cI00cS09bumQdb4ti8HfkEENLM+YaCtI3ak2y
-         E79a4XuxF6PD14ftSbheARdV3iM9ss3Y8M+N7R4XezdDlLZ6NPdcRTdM3yzX6XX303MP
-         5+4OjoLPUw9FIZVYHbswnEaoXPoEuJ0wSIXKo5azPgVKguHaK4zaUUbYCu01oUkCigY7
-         QcUAxspedFIK2om3uGnQWSzA+N+25edE5twd3CknIB4pNbfeOXxS5pZDBewA8hI9//FC
-         x5Zg==
+        d=google.com; s=20260707; t=1797488842; x=1798093642; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=bg9NoiAgbY8CIPbfKEi1g1JvyqjNtW+eoKCPIvJn0W8=;
+        b=KNgxmr2mQa0mlRXtOLgEbdfvYKW37Kqykctb/FIss0gWrnL2MlEGq4Zr6uVaZ8TvOy
+         v/kaxXNImuNZXmu2c3BspbBsnipS2vMaLbZxAANX8AyN4iLE9V9Q3DiZBBA077v8THuJ
+         CHsUPktmAdi6vfZtIPuaf5Xbk651lMOq6xDNiB7+D2VdvYh2Lut2s+igehCiM/3z6ILq
+         +SpLD9cdRwNzHT/p/NFZHuowIPLotOJp38Z4K0yEo+I3eZUl2Bq3/7IMLSoogYX1J3pD
+         s2Ex1NGL/vTPesM3QMi3S9sosF2jMsHpbgwy8vd7sAbGeHnUYXFmA9nVU/DmuVFoo3gZ
+         4Tyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797488572; x=1798093372;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:in-reply-to:references:mime-version:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=04UrjnlKXUiZnSwBn0U7lLiDkSdLmQm9h+NdAZa5KFA=;
-        b=L8WM67spW73P8YLCCTOafQCSkkWNMSoDVzvVFEsCxxshjuUcDnBkvQMq7z777tY3vl
-         XNjuMjLnf0JVTvooM6muRlURz0wVvKlL8bnYcuxcRgSk1p14Lxxop5ORp7Su1db9uG6K
-         qd/iaBQgQiwhnTMSqpahRvqHpHmoxbq4KCN6m+MMOGe6tjAK+E4ZnTC+mvzfqVZ6n/4+
-         PnNatlB8xc0Ip3x9YKeRJDIco9D/tzUf/FqnF+YVpAdROXYlcMJKG8qvkht+EAXs4vYt
-         B5CvsgVP7zqsXfhdhbYtHFTzD9xksju2PvfmIXxO9kQZipRoUrmzwuM4PBiFnvDWnYLK
-         O7SQ==
-X-Gm-Message-State: AB4q+uHQJ/gnjgZUpeQQ0mukBl64Tro+RT3637GKlz+wuuUgCmnDc/mZ
-	gGZSt7i3wnuPhXOPhiCz2JkFGDk2bp9GSOPSugyextTH1lSTRhMVEKkCHtRHTgDDlzzGCZN1sHU
-	GMfBr+SL3Vhdo1cXrfWe9T0MBU6B9YNAi64dvlxxxQor44W6Ep6Vf0W/a4+U=
-X-Gm-Gg: AZFdTZeeburK5b0hg+ULHIMfqUPfGAosZQMGd3GFZQNv1hPO9w5HS5Qbye/zhW+1Cqf
-	JQCJoLFZLlcZE6FR06xMhmNcm4dILyDg/qJ+08I3+bSZVAfvnlj83non7cswDqt8A3T6B8nUacg
-	N8DGY4PWxUcp4EudSJT94IAm8gp8013kO+qnFns/s9MPqoqLK0IlMRXLVcYUzHEeogSw5+t2lIA
-	Dz9jgBCw7IOJtxCa0VJxl6Rh52QGneEV3IMO7EVXIKjrKD01b4z/S3JiAAxk5d0+iTnLHWiSFZT
-	+kPTGdicNVAZC5lpCPe/L09eDIRZrU7XRgXb+d3kYzqRxrvKWMwOfpGvj3YUuwltHb//JtFVHxQ
-	jM6EnVIQ2HewqnHp+ldNZJzfzWPi6vQzj6Eb+yE2Qyd3lmyGSlxPBNSyh7m2yEKEdB3dTvHDAUA
-	hEIxcESF0K+kD2CcN+E32C/gKJ7Kxttfyeh038s5Qd7cKaI04=
-X-Received: by 2002:a05:622a:1f0d:b0:55e:369e:5cd9 with SMTP id
- d75a77b69052e-5604aecf5d5mr7295381cf.16.1797488571636; Wed, 16 Dec 2026
- 22:22:51 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797488842; x=1798093642;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bg9NoiAgbY8CIPbfKEi1g1JvyqjNtW+eoKCPIvJn0W8=;
+        b=nuuT5Xy7LfQ4kcdPo2qxs9am7uQ5MSJhVrMI1BD6+xx2fIudeQ+kMnkt+N8Ly3JS96
+         DKNW4TfPSGN+uHNkyLSSJ/a6Du8LSQhYl5UV+gFlvlKUrDKG3+e83CPj+g4mgReM27n8
+         PLuDRxEHBIaBZ+mQ/yu9C7VznNbOYcpT0fRxSW7nHxwY3cNAJbAwYBGUU+4gl2dwsiuU
+         o3jbyld/t3gH19qm0Yx0XTLkeuJ/NItpi1cYuVSHpku873dDr1Jm6uYzI15MiiHJd/aK
+         rGLWzBW9J88yxsO/hrjlJo4jpdmJ6uX44V53V0w0thna1/RHZaDOyupSVUv+1gpziUXU
+         Vv8g==
+X-Gm-Message-State: AB4q+uGAGTS//C0aPR/rFmKLapN2BLP+xZZiPFiqNF8AS7QA4oItpGWa
+	Q3tZqmgUpmImQCocwCxNxOA1rMrDzTLDT5QTWwnQA7thhm7msiF7VYlOnIdV8qWSVRC/dm/yRCG
+	uniKlKJPODCTrkb5Ws4/WL/PmfY5ColzMpZJA84BmnQuCqALzegIMouLec7eAJg==
+X-Gm-Gg: AZFdTZc9x9hHw9hUL85GO5Ir5cJwKfMr/Hubz7T9QhNY3IJjyl6w4efMQYzP73azUpn
+	8jGxMVyOO1yoPtiUj4OGOF2YIoN7IBGblfgrbhbr+3O2BuqB1k3kdXR2Aj20ma0MFd0O2HRNbQn
+	sXFb7PrQGT1JOD4VZpwypetEvstlLILQHQOzCdzqZQ7ht7NC3Uz+Uu1D5PEa0bP9hCLS/aQrobl
+	Y+1eZteyIwJTlYErO+STSyOi1Uu0s1aosG9gDpVOYT49MN+221CvcQmwlkxG/AK+pJUwXzdkxyy
+	xYZ0tCKb2mU0PxsXc94Nm8qVoEQeIjx+YpGmEZoPjg9+TRjYzWWgLatJ9mhD+K3Yc1kZpAsKURu
+	bc3rY1hlIvsfxTXtaie2fgpjsGGaHF2M55bADg4FhEpiiGxUpzckjq3kJ+tB6htI+zfN/fuotWw
+	/LvUovPdWLJK3qn0KJ17jvfIRe3dms8NW+Heb9VCUKj21sKzqMJEr5qRyt+ZF5zA6ysmQQ
+X-Received: by 2002:a05:622a:5592:b0:560:2907:1a80 with SMTP id
+ d75a77b69052e-5604a1c03d2mr7489861cf.8.1797488841892; Wed, 16 Dec 2026
+ 22:27:21 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -104,14 +105,21 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 References: <20261214030448.2826328-1-souravpanda@google.com>
- <20261214030448.2826328-5-souravpanda@google.com> <sashiko-outbox-269888@kernel.org>
-In-Reply-To: <sashiko-outbox-269888@kernel.org>
+ <20261214030448.2826328-6-souravpanda@google.com> <sashiko-outbox-269889@kernel.org>
+In-Reply-To: <sashiko-outbox-269889@kernel.org>
 From: Sourav Panda <souravpanda@google.com>
-Date: Wed, 16 Dec 2026 22:22:40 -0800
-X-Gm-Features: Aa3M54pCD65sxohDSy2aTsZNrcnPU6Pl_nioGZpnpI7RCykQbdQSATJIw8LZ9YY
-Message-ID: <CANruzcSP1Gi9GqJGXoNPtR9xJUznOR0gn+rnAbZbhq5mEEjbjA@mail.gmail.com>
-Subject: Re: [PATCH 4/7] virtio_pmem: add VIRTIO_PMEM_F_DISCARD
+Date: Wed, 16 Dec 2026 22:27:10 -0800
+X-Gm-Features: Aa3M54orp5QOt8cXYMSLfbyz80qV50ZkBHz-7r9iUZnkxdxb27Geko1w64Ont68
+Message-ID: <CANruzcQFt3U5emrAM5fDN840sO7Jdp6iR5A4uJrJO7TysKSnYQ@mail.gmail.com>
+Subject: Re: [PATCH 5/7] vfs: allow fallocate() on character devices
 To: sashiko-reviews@lists.linux.dev
+Cc: djbw@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com, 
+	alison.schofield@intel.com, pankaj.gupta.linux@gmail.com, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, viro@zeniv.linux.org.uk, 
+	brauner@kernel.org, iweiny@kernel.org, jack@suse.cz, 
+	xuanzhuo@linux.alibaba.com, shuah@kernel.org, david@kernel.org, 
+	nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	virtualization@lists.linux.dev, linux-mm@kvack.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -119,58 +127,68 @@ On Mon, Dec 14, 2026 at 7:05=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] virtio_pmem: direct GFP_NOIO allocation in virtio_pmem_discard()
+> - [Medium] vfs: vfs_fallocate() enforces hosting fs s_maxbytes on
+>   character devices
 > --
 >
-> commit fee4db29d1a67c19d11f140c375d37b6e073cc20
+> commit 6d13bf4529f92542a200a3e47ccb0d1a3df67cb7
 > Author: Sourav Panda <souravpanda@google.com>
 >
-> virtio_pmem: add VIRTIO_PMEM_F_DISCARD
+> vfs: allow fallocate() on character devices
 >
-> This commit adds the VIRTIO_PMEM_F_DISCARD feature and a
-> virtio_pmem_discard() callback to release backing store for physical rang=
-es
-> in a virtio-pmem region.
+> This commit allows character devices to pass the file type check in
+> vfs_fallocate() so drivers such as device-dax can implement ->fallocate()=
+.
 >
-> > diff --git a/drivers/nvdimm/nd_virtio.c b/drivers/nvdimm/nd_virtio.c
-> > index b99679611f5c8..1b13d68f2ca0c 100644
-> > --- a/drivers/nvdimm/nd_virtio.c
-> > +++ b/drivers/nvdimm/nd_virtio.c
+> > diff --git a/fs/open.c b/fs/open.c
+> > index bb484b07390ac..95ae2d2c1f075 100644
+> > --- a/fs/open.c
+> > +++ b/fs/open.c
+> > @@ -321,7 +321,8 @@ int vfs_fallocate(struct file *file, int mode, loff=
+_t offset, loff_t len)
+> >       if (S_ISDIR(inode->i_mode))
+> >               return -EISDIR;
+> >
+> > -     if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode))
+> > +     if (!S_ISREG(inode->i_mode) && !S_ISBLK(inode->i_mode) &&
+> > +         !S_ISCHR(inode->i_mode))
+> >               return -ENODEV;
+> >
+> >       /* Check for wraparound */
 >
-> [ ... ]
+> [Severity: Medium]
+> Should vfs_fallocate() enforce inode->i_sb->s_maxbytes on character
+> devices?
 >
-> > @@ -282,6 +298,67 @@ static int virtio_pmem_flush(struct nd_region *nd_=
-region)
+> Right after this check, vfs_fallocate() rejects requests where offset + l=
+en
+> exceeds inode->i_sb->s_maxbytes with -EFBIG.  For a character device node=
+,
+> file_inode(file)->i_sb is the hosting filesystem's superblock rather than
+> the device itself, even in drivers like dax_open() that redirect f_mappin=
+g.
 >
-> [ ... ]
+> If a device-dax node lives on a filesystem with a smaller s_maxbytes (suc=
+h
+> as 1 KiB-block ext2), mmap() still allows mapping above that limit via
+> file_mmap_size_max(), but madvise(MADV_REMOVE) or fallocate() on those
+> ranges will fail with -EFBIG before reaching the driver.
 >
-> > +int virtio_pmem_discard(struct nd_region *nd_region, const struct rang=
-e *ranges,
-> > +                     unsigned int nr)
-> > +{
-> > +     struct virtio_device *vdev =3D nd_region->provider_data;
-> > +     struct virtio_pmem *vpmem =3D vdev->priv;
-> > +     struct virtio_pmem_discard_request *vreq;
-> > +     unsigned int i, chunk;
-> > +     u32 status;
-> > +     int err;
-> > +
-> > +     for (; nr; ranges +=3D chunk, nr -=3D chunk) {
-> > +             chunk =3D min(nr, vpmem->max_discard_extents);
-> > +             vreq =3D kzalloc(struct_size(vreq, dreq.extents, chunk),
-> > +                            GFP_NOIO);
+> Character devices without ->fallocate() will also return -EFBIG instead o=
+f
+> -EOPNOTSUPP for offsets past the hosting filesystem's s_maxbytes.
 >
-> [Severity: Low]
-> Can this use GFP_KERNEL instead of passing GFP_NOIO directly?
->
+> Restricting the s_maxbytes check to regular files would leave device
+> capacity checks to the driver.
 
-ack will fix in v2.
+That no longer applies in upcoming v2.  Following Christian's review
+it goes back to letting through only character devices that implement
+fallocate(), so the others get -ENODEV before this check. See:
 
-> Scoped memalloc_noio_save() and memalloc_noio_restore() are preferred ove=
-r
-> direct GFP_NOIO flags, as used in drivers/nvdimm/bus.c.  If no-IO reclaim
-> is needed here, wrapping that scope lets kzalloc() use GFP_KERNEL.
+https://lore.kernel.org/linux-mm/20261214-punkrock-befruchten-wahlgang-bd0d=
+71b822a2@brauner/
+
 >
 > --
 > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214030448.28=
-26328-1-souravpanda@google.com?part=3D4
+26328-1-souravpanda@google.com?part=3D5
