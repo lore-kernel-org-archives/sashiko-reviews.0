@@ -1,68 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519809;
-	b=EOr5GBVVg95x81siFIkS37g/d7LDpWYgCk+zzhbtBr3UMKTppEiIrAH/yhYrBd1y4j3A
-	 CQ/Y7aMCB6dqbZOSa4U0N72aIjrLYolM9x6uYafaJYjskkhhxTc1rTYoHig4iamLtByMn
-	 yoE3ODMfKxoBtk/71TTk/1O+DERUPjTIL21Lo+I4onU6YENuI7qpC6+W6bwSo/f1pYnov
-	 rkRDP73xgli6/fytQDwIgWJRhm05e4YuELqhqJkS+RCkPSKK8PfWtKpCSxsZTYHRirEz3
-	 OSppKKGynuc1uRg+Ivx+IbJcgjZBRD0EN8tPOy8rKzkW/9nXw+aKTaC7ztiaR2/jqyg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519809;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2xV4fcXBBuZNl/b4wyDsMB22CInOadNo2OxsNU4L1Qw=;
-	b=XP8SL+8BL00ok6iM5A4wEr+Y72rL/MDknfjUdd2CUhabTKMHjfPuX16/578Oby29XIFD
-	 Lc2UJwcpBpHhvIoxyFndNRhKRXUK+371pctgpm4Pai/E3ga19+8+uzX3XclJmxu6X3WhR
-	 K97aL9DOvZIAecApC6BBCAn7RNCl63fNtmAnA6Tr/rnTB3j3LYCNNdGTc+aMusGO6KLcH
-	 pzdvK/fwPvvyisMhk7KQg+sIS7hRnGBsyTdmPuoGCYduWjlTz2NU567Ig2ZIU0QjH99e5
-	 LS8sAeiHgCQRkvgWhh3w2hzdpeL91J9QeYoyLTf7DnjQ65cLsgPbKsZQ5DiH6BPDRuA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S0Y2ttVX;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797519881;
+	b=SkQkp6RR2gyntfjyp9RsD/1ODxVmI5RzaFNFLi3Zm13k5FEB1ZlFO+Gay+Ur48lPYh7c
+	 3EDzYmmX8dM+GdJyl9BtyAeLh0qXEx/qw0pDTESqqsgDnO2wRtMGxQfg6lG/FaoDb+Qyr
+	 2WqD55ApBA1XqHHSo3w9d9HxsnjSMRrpoZo/VbpnhnRiMOrnLr17X15mNVSZE4ImTWkOV
+	 mFWJRm9MQWqVvvn0yiKcM+rScAJryr0LjCo8UhWu2Zfb5EgOUpmOFqfBfmHnUNZVERfoA
+	 LfwS6kxqwx5KlJT6Oblcacq1y2X7nEhuAMR6Kh9T6VQjVheM2BkvmgCh2x22b8rf1qg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519881;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
+	b=c7ebilZrzOM4ar/CoRsk59vqX0CBVnSJiCAbHmZuSMitFY6q92X6SJWaQLWv4EBt9Seg
+	 YgGrOk+IIC40tSekIoZPkDcAZKg1kV9DPazMBBEvrP2mk+lyLBwoucXc3WhwpqfJIeMmQ
+	 IJsd+50CwcS/RED1dfnVDpNjhxKAnNkXk+UIrvl1S2O/2BzmmNitQraCU47Fp2abjw2cs
+	 +5k+h9aqID/FONvR1DnO658KKt7sjJACiCTVIFG8o4bDRZXrmO0IKS76Wr+Kgyl1yNo/M
+	 fFtEw/0nBkcpNUE70oPfWQJPL5kDllvuE3uG+/eBzSTLaliXuA8hMidT6MRXumZmCow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=northecho.dev;
+	spf=none smtp.mailfrom=northecho.dev;
+	dkim=pass header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DaTx9UPx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.47
+Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA3F7606A323
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 15:03:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA3F7606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A0A606A323
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 15:04:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A0A606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=northecho.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=northecho.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S0Y2ttVX
+	dkim=pass (2048-bit key, unprotected) header.d=northecho-dev.20260707.gappssmtp.com header.i=@northecho-dev.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DaTx9UPx
+Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-4a7d3b51156so16465fac.0
+        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 07:04:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797519880; cv=none;
+        d=google.com; s=arc-20260327;
+        b=P8KlVeO5ekjQM2XPMmFHflY9DdGqXY+ObwNuNux9h+cYXcZPD01qH3JSAfi16OH0X5
+         xRKAyCK5Ls7+DcfiuLgj8wHsq3Uh3b/aMiqRl65k5JLiPDqoNUU6ukmZjOTnD2ju/3lz
+         d3NFAf+/EcyMbpngNRd0cjSIPVatKdBk95UzheCz6xQNWUgB9Qd6Y8mc5LANjEeC5XSO
+         hNxebnYxhW84uMW5IjVqGK+ABL3sKnQs4JzAsGJNRcmiVvQPW5++qnjjHM4KY5A3fEt5
+         02YEV2dtbuzEEc4pKqjOabet7WCz0qgXploG8eGGJufXlrdTr0W9DQCoiaCAX/hBBzdK
+         mBYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
+        fh=NffGspn/MXCeYHykTCXuOjb95stCr8+eFc0xHXfWB+Q=;
+        b=HtKYOoHGbqqKRmAziSTDFdWMJugq5Ai0pgvfOs20SJYK3lt0p4/HKJw9pYH4aPjdBn
+         ZzylS4PLhUHRiaGXACt9UF8xEV8jQaEIgYE1ErZuNGRTu1+S8PvQQfr5G+uVRC5u0chv
+         DkftFhRryx5QnqGwjlbXqmNMrhmScsMTAdo7ShYUfiNuQQxsGKm/vqlF4je0XXzJuxK7
+         o1qZgmyFyLVE4F35+ki6Mec7fjdV0f7a90BPNZK6z4gr2yeOf0bXLfyWIunIWehlnRXh
+         NeRD7NF+9O90zksoFCCsvuSlDnI7rCV29DSlNfxIsU1CV/kbeMNEd+sxZCGh8ZF2qyu1
+         wM/A==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797519809; x=1829055809;
-  h=message-id:date:mime-version:subject:to:references:from:
-   in-reply-to:content-transfer-encoding;
-  bh=2xV4fcXBBuZNl/b4wyDsMB22CInOadNo2OxsNU4L1Qw=;
-  b=S0Y2ttVXb84+swVKDZ9nm5cJapzVLiW6nSYQnRZF2nSyzxU8E4xuuNaG
-   B0esPn9TeEw2NtaYvRKByJvjECZ7MN5KappdzTaBUdt89LQZ1lvZt+H+h
-   X9qEfb6rBLntZ681aucbD2Rnc+TcSdd23FpFbC6Sr6HphIhnPLTT5SiTo
-   op/q9SNRa12NdJr69AI82Z/013GFg6E5wu+f+/JgtVRL66Ilb+OsTXRSN
-   dvRmo9vDB10uogvZyrVYfQDUFTle1n9l8DOk6spkyXvJynNiKzbeePdq8
-   t1IhSjp4f1LOkSQ27gHuNBJV6T/1CqVTRCQsfpkAr+QZ2s6bazyCRhLPF
-   Q==;
-X-CSE-ConnectionGUID: y0LBEkOhTBSpb9rCo2d3Ew==
-X-CSE-MsgGUID: D0Gf6/moRn2DKdrNZQu3TQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6652135"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6652135"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 07:03:27 -0800
-X-CSE-ConnectionGUID: HG030lf0T2CQqaHT0QoehA==
-X-CSE-MsgGUID: phuDvNT5QS61RE2YPYON+Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17628827"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO [10.245.245.233]) ([10.245.245.233])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 07:03:26 -0800
-Message-ID: <3a32c245-e26a-47f2-aea0-a9fe7ef28de8@intel.com>
-Date: Thu, 17 Dec 2026 15:03:23 +0000
+        d=northecho-dev.20260707.gappssmtp.com; s=20260707; t=1797519880; x=1798124680; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
+        b=DaTx9UPx0XizK0Ydt4/uYMhqdtxGDEutdwhZ8V3TC/sIY6YfiLg8Wqv2I3Dog6BkLr
+         h1hvWqBeFh204vWaKWsqQjqPgzzjo2vKPw0ztcgwlZHQlqPY8kaC6c1NyFTs1QdUqdjI
+         w30h1JiRWHLt2ll6yFAQ6GOaURFRx/ZYChDv5CXBwIshDe7Eh2HaarMVzWL+XfN/T4ez
+         JcU613OckZ1HigczsBHryfHv0NFO/Mz789xEV5eND6TX5pw0DLKolxg+GSbkpdc0EJ6d
+         frrtu6V5baC5WJGNjDBxq7UCBG+Jz/6N0j2BrycRek0V7f/56RvNc5LawZ9SGWaHS31D
+         X/Cg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797519880; x=1798124680;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zbOFGCsr2WeC/x9C6jiXMbmGsHf9qH5dB7KxPhP3r3M=;
+        b=y6JU/KidfTokhGVnRa2p0A2wjGH84T5mH0dx7jQGZwWq5AALld/JbVeieC/E7dd+6f
+         unyixuL3XTVxhWZqsM37hFpZfWQ/a/yU0Iqz+lDjN/YKyLQTjEev/3dhOuYJxhVgNrEY
+         PaxbDhLZIqt3MGo7AVJ9o0KbprNB013/XPoFdCTFzR8RxNidX32jyBp5vrJqOlcKiZA7
+         62Ek1TsIUHS+bmKCNwMq7G6YKB1sJpE56Y0waj94Q37a4mFF2k+dd02EFTktBTfS90s4
+         Sr4Bt+fChZqcuAjvNhHuPZirr58oiz4jjfNM3YdTK1XiPY4wAgmcrmdokFyF7fhJuQI6
+         Hlrg==
+X-Gm-Message-State: AB4q+uG0jZTIUmCZiFykmdkuRIy86zXaM7r6rYtLvYpU+oytm1XMhU9l
+	mX4hLU1IuniewG/t+9SdLh4fj77yEFl/xjtzOwH6OZsKJOxBWqyZlxFwhZwpC1eLn4OG37Uvk8P
+	TQe1jN+P2VxG11ZGI+WgYZkOesw6P9wfDKZ5TqeeiqxuU1SGUHPeTruHoZg4VKPjp
+X-Gm-Gg: AZFdTZfDjcoDizQ/TqJijl4hby+NYRP4eyq0qTcnndhXgFlvhDuAG2KIbwk6vmVVlL+
+	FH4fpPsX5EiEQanuv92ir7aG3qS8GLExwq2zp66PWHX9gGQIvjM5QJ1y82rutTsrHGfgviP4+yy
+	tcpcL9MNpxorBlDpVCnUsJ9P0kWVRDdJKWc0K3AND9jpdgOtRekslYob9ai4OvQhNPWnDijnya0
+	UJEr6cG7oGoGX8FjIj1qphei1OicvrqkZdn5bmt7bChOSidpdInq12nfoxfRax5QrOnR6x+m1B8
+	Wnq+ApuETDIvwLDtNvBj/K1peQo7bZxD2+MoL8GqV+mB6b0PffYta1iRmI1Y655El++wEenbxqF
+	W4ELSJ4TmiRsF/lUmH4hDCnHWYyOb6oOlwhD5/msbxESLOtO1tpzO2Q/oL4c+NXqdS/AhbTOLpO
+	KBTX4=
+X-Received: by 2002:a05:6870:b295:b0:46f:5b3c:90f1 with SMTP id
+ 586e51a60fabf-50c8d857b27mr2222250fac.3.1797519880145; Thu, 17 Dec 2026
+ 07:04:40 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -72,115 +103,34 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/6] drm/xe/dma-buf: keep non-p2p imported buffers in
- system memory
-To: sashiko-reviews@lists.linux.dev, intel-xe@lists.freedesktop.org
-References: <20261217-drm-tip-v2-0-4a3602c36d82@intel.com>
- <20261217-drm-tip-v2-2-4a3602c36d82@intel.com>
- <sashiko-outbox-275430@kernel.org>
-Content-Language: en-GB
-From: Matthew Auld <matthew.auld@intel.com>
-In-Reply-To: <sashiko-outbox-275430@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261217-generic-kill-zeroing-v2-1-8e36ac7899f5@northecho.dev> <sashiko-outbox-275443@kernel.org>
+In-Reply-To: <sashiko-outbox-275443@kernel.org>
+From: Christopher Lusk <clusk@northecho.dev>
+Date: Thu, 17 Dec 2026 10:04:29 -0500
+X-Gm-Features: Aa3M54pi5J5X5IGYmE0pEGir7DCiCYl5L_DvDeaTp5yvFi03BCaBjTjNfQDURNg
+Message-ID: <CALgo1C9C-xbC_WpyS-MJpiftJ3R5CYXa5HBrKd6j-mMO-S3fDA@mail.gmail.com>
+Subject: Re: [PATCH v2] generic: kill a truncate just before it zeroes the EOF block
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-ext4@vger.kernel.org, linux-xfs@vger.kernel.org, tytso@mit.edu, 
+	zlang@kernel.org, fstests@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 17/12/2026 14:00, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] drm/xe: BO stranded in TT after sticky reset while pinned
-> - [Medium] drm/xe: xe_bo_reset_sticky_placement() fails to trigger
->    LR/fault rebind
-> --
-> 
-> commit 864d42a034140563fa9cd489ab855944cca19b80
-> Author: Matthew Auld <matthew.auld@intel.com>
-> 
-> drm/xe/dma-buf: keep non-p2p imported buffers in system memory
-> 
-> This commit adds a sticky XE_PL_TT placement bitmask to xe_bo so that
-> buffers migrated to system memory for non-p2p dma-buf attachments stay in
-> TT across subsequent validations until the last non-p2p attachment detaches.
-> 
-> Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9415
-> 
->> diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
->> index 82a32259a7316..e9d1368ea118d 100644
->> --- a/drivers/gpu/drm/xe/xe_bo.c
->> +++ b/drivers/gpu/drm/xe/xe_bo.c
-> 
-> [ ... ]
-> 
->> @@ -4150,7 +4187,70 @@ int xe_bo_migrate(struct xe_bo *bo, u32 mem_type, struct ttm_operation_ctx *tctx
-> 
-> [ ... ]
-> 
->> +void xe_bo_reset_sticky_placement(struct xe_bo *bo, u8 mask)
->> +{
->> +	xe_bo_assert_held(bo);
->> +
->> +	if (!bo->sticky_tt)
->> +		return;
->> +
->> +	bo->sticky_tt &= ~mask;
->> +	if (!bo->sticky_tt && !xe_bo_is_pinned(bo) && bo->ttm.resource &&
->> +	    xe_bo_is_mem_type(bo, XE_PL_TT)) {
-> 
-> [Severity: Medium]
-> Can gating drm_gpuvm_bo_evict() on !xe_bo_is_pinned(bo) leave a
-> VRAM-preferred BO stranded in XE_PL_TT after a pin is released?
-> 
-> If a non-p2p importer maps the buffer and sets XE_BO_STICKY_TT_DMABUF,
-> exporter submissions validate it in XE_PL_TT and clear vm_bo->evicted.
-> If a P2P importer then pins the same dma-buf while the non-p2p attachment
-> is still present, xe_dma_buf_pin() pins it in XE_PL_TT.  When the non-p2p
-> importer later detaches, xe_bo_reset_sticky_placement() clears bo->sticky_tt
-> to 0 but skips drm_gpuvm_bo_evict() because xe_bo_is_pinned(bo) is true.
-> 
-> When the P2P importer later unpins via xe_dma_buf_unpin() ->
-> xe_bo_unpin_external(), pin_count drops to 0 without marking any
-> drm_gpuvm_bo evicted, so the BO remains in system memory instead of
-> migrating back to VRAM until an unrelated eviction occurs.  Marking
-> non-fault-mode bindings evicted in xe_bo_unpin_external() when the last
-> pin is dropped on a non-sticky VRAM-capable BO in XE_PL_TT would avoid
-> this.
-> 
+On Thu, Dec 17, 2026 at 2:07 PM <sashiko-bot@kernel.org> wrote:
+> - [Medium] fstests: foreground sync_range -w can deadlock on suspended
+>   dm-delay
+> - [Low] generic/816: missing sync mount option exclusion causes spurious
+>   failure
+> - [Low] fstests: stale PID kill in _cleanup() and polling timeout in
+>   generic/816
+> - [Low] fstests: writeback race between pwrite and dmsetup suspend in
+>   generic/816
+> - [Low] fstests: generic D-state poll and unchecked wait allow false
+>   pass
 
-Not sure if someone is really ever going to be live mixing dma-buf P2P 
-(server CPU) and non-P2P usage with the same buffer, but also this is 
-more of a pre-existing issue, where buffer moved to tt could be moved 
-back. But okay, this should be easy enough to fix.
+Ack. I'll run sync_range in the background with a timeout, exclude
+the sync mount option, kill before resuming in _cleanup(), and check
+that the truncate was blocked for two polls and died from SIGKILL. v3
+early next week.
 
->> +		struct drm_gpuvm_bo *vm_bo;
->> +
->> +		drm_gem_for_each_gpuvm_bo(vm_bo, &bo->ttm.base) {
->> +			if (!xe_vm_in_fault_mode(gpuvm_to_vm(vm_bo->vm)))
->> +				drm_gpuvm_bo_evict(vm_bo, true);
->> +		}
->> +	}
->> +}
-> 
-> [Severity: Medium]
-> Does this loop fail to migrate the BO back to VRAM for long-running
-> preempt-fence and fault-mode VMs?
-> 
-> For LR preempt-fence VMs, xe_exec_ioctl() skips drm_gpuvm validation and
-> xe_preempt_work_begin() returns early unless preempt fences are waiting.
-> Because xe_bo_reset_sticky_placement() does not enable signaling on
-> DMA_RESV_USAGE_BOOKKEEP fences like xe_bo_trigger_rebind() does, marking
-> vm_bo->evicted alone does not wake preempt_rebind_work_func() to revalidate
-> the BO back to VRAM.
-> 
-> Fault-mode VMs are also skipped here without invalidating their VMAs, so
-> valid GPU PTEs pointing to XE_PL_TT installed while sticky_tt was set will
-> not fault again and the BO stays in system memory indefinitely.
-
-So I think this is saying there is maybe some edgcase where dma-buf 
-becomes unattached but LR job was already running so there is no place 
-to re-validate to more optimal VRAM. But it was already like that before 
-AFAICT, since buffer would have also been moved to tt, even if not 
-sticky. And trying to fix that up once the LR job is already running 
-would have trade-offs. I think this is out-of-scope here.
-
-> 
-
+Thanks,
+Christopher
