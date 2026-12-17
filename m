@@ -1,76 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503717;
-	b=sskZR82Xi5mSPn5u+pQ7fW0lgjf9Gt22iCDiqcTXlUw31qSK8CyF3G8P0f5gFDmKv3ft
-	 lFT8bzTikpFWBXMNVrU2yGbBEjQEIpiFsSHFnw2kS5KBTywFt9QtyxoZyPS0MMylt1rPH
-	 8CxwsQp3UbkmczqmEnh2n4kqDQuppRc5KyXpsh3USi/W7ZuBpXvDAubq+OiGIzlT5i7ny
-	 UZhAr8FpLu1suw9PgUUgSENU1oeGhYDIzS+8tN1FF0lRq7B/nlloYoO5jWGjFBhltVkQE
-	 pBSixdWTQdJqL0NIeRWzU1TPlh4ofHURo8UzDLaq9SOhJ83Zjq9IunXVCF7Q2dhtpdQ==
+	t=1797504047;
+	b=RxZBGpf/p3LDv0fJHM5PEcVnePzsW3U1gzcjsbnMC0DD/QzrHGrPdg1M1LHGjAm/s/fZ
+	 9tBb8L8H5joOhBnuwCPuOi1uwsi0Z9qGHsnBLHEXVEOezoGttsRyo1v2LLvr99ujvcK/N
+	 B/Jpkdj5vWJIdigLLxaMoLIkhtIFl4AeZWshe6BsbHVTRthxa8snymMWdz3n+xQSU6aJ/
+	 qg6hLQb7cqwAriZG1YpZix1wPEt/XifCuiPDTrNIKT3t59grfNaHl23w2oSDFZYWCpk1c
+	 Zt91Dk8PtVgTFvZKeg81iXZb8AHO9mcwFtd/T2ET1ysHcsO08b7+aMS6/qWwUlaYHUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503717;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=mCTUnlV75DUj4HN5cp0cMn3lckqvqnPR+wRLPUvIlZI=;
-	b=CUZqYDCAnhlQvOP+qfOGmjWzoMEYmd4k2ezNwEsxIcWgbqK5petUOsBDKAQhfdiWOaiL
-	 B1PrLtOdatzavCkWlgsJ6JzfwDLhzsQVyO/RsC9QN32SQ4vRZ+P+/gePaGV0vi4Bl2m6Q
-	 uJ/LeYle36locXWLa3UMcyhtsDiZ9pApM2zpDkZzrZ0Kph+QarXIIeQuS4/Ji2X0T+Xnx
-	 Gf2V16dPr8Bw5c3db7Sx24fD/LQPNd+qnauxLYXabgTYL7OGo+8SbzRCFTbJclhs21MrS
-	 AAE3vIrj5G+KcFrfqwCIZ792EW93mkBglMAdETMqXafvqRfM/Gh0LyiJReRglhQY2lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504047;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=WPIz7kzWfLZ5nqD7SUmO3zYbvBzjSxApkFG374kYmc8=;
+	b=4CUsmNAiP0BEOP7aHykDtgoNMIyRWtyGBPVuJp9KmmLQkPIcHarHdsJgAiWRaBz92IO4
+	 u1iAMMcHKlzAn9cdt4N45VjzUvf/KcaWFucX629+gZffKB2p8KfV/fxYtV9CGZiw5Eyll
+	 h7s8Z6zHRXYHwibzhuY955A/cks6Zfo3UmohQHnbCt65cGPqV4WZfL+gx1EmWv0Op6fQk
+	 AAHA5dhLGy9567I6GmUPkuLWtCVwoSl35GFpR7tQE1R7xHxCP/t8efNw99lhd8VIUl+pc
+	 p1yeylFYcIJzh93uYuDnUrfyXarQJ/2F0WKAxltb5TQhMLSdywV4IXW4E5Gs1LtPmRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=N5+UmxO1;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C65F1606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 10:35:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C65F1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vv7zkf3W;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 77E92606A329;
+	Thu, 17 Dec 2026 10:40:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77E92606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=N5+UmxO1
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id D60A0C072A0;
-	Thu, 17 Dec 2026 10:35:31 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 48059604ED;
-	Thu, 17 Dec 2026 10:35:14 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B68EB103C1F6A;
-	Thu, 17 Dec 2026 11:35:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797503709; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=mCTUnlV75DUj4HN5cp0cMn3lckqvqnPR+wRLPUvIlZI=;
-	b=N5+UmxO1ebmsY93OK2JLem3ahj60od/1GLVJ7Oi6U2qp2ljldN4HDK3Dp6sFySxDUAOCV9
-	98Z5RhOxSDN9PZTZHb2BDb/K0ls2uKzW9hO8FjrOuat3SdOf/FRYSiSh5/iutAU7MbD7iY
-	1TDubeHijsSOml1IOucgCbQckqtyqzekbjQ2O1Z54/KnlLs2cZlxTJITMO9NA4k/T7vdBO
-	Wp2S0mMRBVIOI6UkBljshGQ316JI1CBic8NaqvYZCT+iuVbhex99jyVoRjiCF9DCFeeUDT
-	3S6asn3SW8pWyBcP+hWg6Q+5cDLDKbvQTUqPjQV3jxrReRHbCGvnceTXlKUbWA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: sashiko-bot@kernel.org
-Cc: "Richard Weinberger" <richard@nod.at>,  "Vignesh Raghavendra"
- <vigneshr@ti.com>,  "Niravkumar L Rabara"
- <niravkumarlaxmidas.rabara@altera.com>,  "Piotr Sroka"
- <piotrs@cadence.com>,  "Jacky Huang" <ychuang3@nuvoton.com>,  "Shan-Chun
- Hung" <schung@nuvoton.com>,  "Hui-Ping Chen" <hpchen0nvt@gmail.com>,
-  sashiko-reviews@lists.linux.dev,  "Thomas Petazzoni"
- <thomas.petazzoni@bootlin.com>,  "Lee Jones" <lee@kernel.org>,
-  linux-mtd@lists.infradead.org
-Subject: Re: [PATCH v5 3/5] mtd: rawnand: cadence: Size the bounce buffer
- correctly
-In-Reply-To: <sashiko-outbox-272728@kernel.org> (sashiko-bot@kernel.org's
-	message of "Wed, 16 Dec 2026 10:17:31 +0000")
-References: <20261216-perso-upstreaming-rawnand-fixes-v5-0-bf3743f7ce32@bootlin.com>
-	<20261216-perso-upstreaming-rawnand-fixes-v5-3-bf3743f7ce32@bootlin.com>
-	<sashiko-outbox-272728@kernel.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 11:35:03 +0100
-Message-ID: <87pkv0fb54.fsf@bootlin.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vv7zkf3W
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B51A31476;
+	Thu, 17 Dec 2026 02:40:42 -0800 (PST)
+Received: from [10.0.128.178] (e122027.cambridge.arm.com [10.0.128.178])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 50E693F628;
+	Thu, 17 Dec 2026 02:40:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797504045; bh=KcOhe8NztrQlKy8OXrwghPs7A9PnRw8FUR+LY81/bgM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=vv7zkf3WvXnzZT7+3ZKp9Hu7GmR4XbrxUL+nRo1L5u3KuN6BjXpgc3nuZXxLxBqU4
+	 n6xqIuoL80diLbLpbgDjbqG6BFAMhFM3GpBtXKUD0Gz7EJKn35J3nwmduUaJSKEJje
+	 Qy6YBTMDxPE2UuMaDroLJkq+fTHllgWx8i5EtNww=
+Message-ID: <145562fd-01d5-45c0-b616-86fd74cdb918@arm.com>
+Date: Thu, 17 Dec 2026 10:40:42 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -80,126 +53,91 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 05/12] KVM: arm64: CCA: Add basic infrastructure for
+ creating a realm
+To: Suzuki K Poulose <suzuki.poulose@arm.com>,
+ sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org, kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-6-steven.price@arm.com>
+ <sashiko-outbox-273479@kernel.org>
+ <1dedbcd7-7bfe-48b7-90e4-1f1ebfd82dc8@arm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <1dedbcd7-7bfe-48b7-90e4-1f1ebfd82dc8@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 16/12/2026 at 10:17:31 GMT, sashiko-bot@kernel.org wrote:
+On 17/12/2026 10:14, Suzuki K Poulose wrote:
+> On 16/12/2026 16:30, sashiko-bot@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue to consider:
+>> - [Low] KVM: arm64: CCA: kvm_rmm_ipa_limit() omits
+>>    RMI_FEATURE_REGISTER_0_LPA2 check
+>> -- 
+>>
+>> commit 322fe6b1d9b3048e6843ae46490eff24494a8922
+>> Author: Steven Price <steven.price@arm.com>
+>>
+>> KVM: arm64: CCA: Add basic infrastructure for creating a realm
+>>
+>> This commit introduces skeleton functions for initializing and
+>> destroying a
+>> Realm VM, selects ARM_RMM_RMI in KVM Kconfig, and bounds Realm IPA sizes
+>> against both the KVM and RMM limits.
+>>
+>>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>>> new file mode 100644
+>>> index 0000000000000..a75f4c2512c0c
+>>> --- /dev/null
+>>> +++ b/arch/arm64/kvm/rmi.c
+>>> @@ -0,0 +1,56 @@
+>> [ ... ]
+>>> +u32 kvm_rmm_ipa_limit(void)
+>>> +{
+>>> +    return u64_get_bits(rmi_feat_reg(0), RMI_FEATURE_REGISTER_0_S2SZ);
+>>> +}
+>>
+>> [Severity: Low]
+>> Can RMM report RMI_FEATURE_REGISTER_0_S2SZ above 48 while
+>> RMI_FEATURE_REGISTER_0_LPA2 is clear?  This rests on an RMM specification
+>> detail that could not be confirmed from the kernel source, since
+>> arm64_init_rmi() reads RmiFeatureRegister0 before selecting the
+>> granule size.
+> 
+> We should trust the value returned by the RMM. The RMM must not
+> advertise the ipa limit it cannot honor with different configuration
+> from the host.
 
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] mtd: rawnand: cadence: unzeroed kmalloc()/krealloc() bounce
->   buffer
-> - [Low] mtd: rawnand: cadence: unchecked bounce buffer length in
->   cadence_nand_read_buf()
-> --
->
-> commit e8cfbcff992afee372c7e885acb90e3fa22668be
-> Author: Miquel Raynal <miquel.raynal@bootlin.com>
->
-> mtd: rawnand: cadence: Size the bounce buffer correctly
->
-> This commit shrinks the initial bounce buffer in cadence_nand_init() from
-> 16kiB to 2kiB + 64B, resizes it with krealloc() in cadence_nand_attach_ch=
-ip()
-> before BBT scanning, and drops the post-init kzalloc() reallocation.
->
->> diff --git a/drivers/mtd/nand/raw/cadence-nand-controller.c b/drivers/mt=
-d/nand/raw/cadence-nand-controller.c
->> index 346d4775f6ef5..49c500118819e 100644
->> --- a/drivers/mtd/nand/raw/cadence-nand-controller.c
->> +++ b/drivers/mtd/nand/raw/cadence-nand-controller.c
->
-> [ ... ]
->
->> @@ -3139,7 +3148,12 @@ static int cadence_nand_init(struct cdns_nand_ctr=
-l *cdns_ctrl)
->>  	if (!cdns_ctrl->cdma_desc)
->>  		return -ENOMEM;
->>=20=20
->> -	cdns_ctrl->buf_size =3D SZ_16K;
->> +	/*
->> +	 * Allocate a scratch buffer for the identification phase which already
->> +	 * covers the typical case of a 2kiB pages chip. This buffer can (only)
->> +	 * grow when chips with a bigger geometry are attached.
->> +	 */
->> +	cdns_ctrl->buf_size =3D SZ_2K + SZ_64;
->>  	cdns_ctrl->buf =3D kmalloc(cdns_ctrl->buf_size, GFP_KERNEL);
->>  	if (!cdns_ctrl->buf) {
->>  		ret =3D -ENOMEM;
->
-> [Severity: Low]
-> Can shrinking cdns_ctrl->buf here widen a heap buffer overflow in
-> cadence_nand_read_buf()?
->
-> cadence_nand_op_parser still allows DATA_IN and DATA_OUT sub-operations u=
-p to
-> MAX_DATA_SIZE (65532 bytes), and cadence_nand_read_buf() and
-> cadence_nand_write_buf() never check sdma_size or len against
-> cdns_ctrl->buf_size before DMAing into cdns_ctrl->buf and calling memcpy(=
-).
->
-> During nand_scan_ident(), before cadence_nand_attach_chip() grows the buf=
-fer,
-> nand_flash_detect_ext_param_page() reads ext_param_page_length * 16 bytes=
- via
-> nand_change_read_column_op().  If direct slave DMA falls back to
-> cdns_ctrl->buf for > 2112 bytes (previously > 16384), it overflows the bu=
-ffer.
->
-> Checking sdma_size <=3D cdns_ctrl->buf_size in the bounce-buffer fallback=
- paths
-> (or capping the parser's max data length) would prevent this.
+Agreed.
 
-No, that's stupid and useless. Sashiko does not understand the concept
-of param page which is by far lower than 2kiB in any device today.
+> i.e., on an LPA only system (i.e., 52bit with 64K, but otherwise 48bit),
+> the RMM should, either:
+> 
+>  Advertise 52bit IPA, and advertise RMI GRanule support 4K=0, 16K=0 OR
+>  Advertise 48bit IPA if 4K, 16K are supported.
+> 
+> For reference, the tf-RMM uses 4K for stage1, so it will stick to 48bit.
+> 
+> Suzuki
+> 
+> 
+>>
+>> If so, on a 4KB or 16KB host with CPU LPA2 support,
+>> get_kvm_ipa_limit() can
+>> return up to 52 while kvm_rmm_ipa_limit() returns the uncapped S2SZ
+>> value.
+>> Unlike kvm_set_ipa_limit(), it does not cap to 48 bits without LPA2, so
+>> kvm_init_ipa_range() would accept an IPA size above 48 that RMM cannot
+>> back.
 
-> [ ... ]
->
->> @@ -3197,13 +3211,6 @@ static int cadence_nand_init(struct cdns_nand_ctr=
-l *cdns_ctrl)
->>  		goto unmap_dma_resource;
->>  	}
->>=20=20
->> -	kfree(cdns_ctrl->buf);
->> -	cdns_ctrl->buf =3D kzalloc(cdns_ctrl->buf_size, GFP_KERNEL);
->> -	if (!cdns_ctrl->buf) {
->> -		ret =3D -ENOMEM;
->> -		goto unmap_dma_resource;
->> -	}
->> -
->>  	return 0;
->
-> [Severity: Medium]
-> Does dropping kzalloc() here leave uninitialized slab memory in
-> cdns_ctrl->buf that can be DMA'd to NAND flash?
->
-> With kmalloc() in cadence_nand_init() and krealloc(..., GFP_KERNEL) in
-> cadence_nand_attach_chip(), cdns_ctrl->buf is no longer zero-initialized.
-> When cadence_nand_write_page_raw() has both buf and oob_required set, it
-> skips memset() and DMAs the full writesize + oobsize buffer with ECC
-> off.
-
-This is also totally stupid since this buffer will be used over and over
-again. Expecting the initial buffer to be zeroed, if there was a problem
-with this, would only work a single time. But that's anyway truly
-useless to do because the page helpers (users of this buffer) are
-responsible of only syncing bytes that have been written in the buffer
-by the controller or the ECC engine. Sashiko also misses the point that
-ECC bytes will be produced and consumed by the ECC engine that is
-pipelined on the fly, so it sometimes warns about those unwritten bytes,
-which are not unwritten at all.
-
-> Any trailing unused OOB bytes are then written to flash and trigger KMSAN
-> DMA_TO_DEVICE checks.  Similarly, cadence_nand_write_buf() copies only len
-> bytes into cdns_ctrl->buf before sending sdma_size bytes when sdma_size >=
- len,
-> leaking uninitialized padding over DMA or PIO.
->
-> Using kzalloc() in cadence_nand_init() and GFP_KERNEL | __GFP_ZERO in
-> krealloc() would preserve the previous zero-initialization.
-
-NACK for both comments. I will therefore apply these changes.
+Sashiko is also wrong here if you look at the full branch.
+rmm_check_features() ensures that if the host supports LPA2 then the RMM
+must support it (otherwise we don't enable realm support). If LPA2 is
+disabled then kvm_init_ipa_range() will limit the reported IPA size to
+that of the host (i.e. the non-LPA2 size).
 
 Thanks,
-Miqu=C3=A8l
+Steve
+
