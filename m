@@ -1,87 +1,157 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498776;
-	b=M6j0jq9FOQtggJgdxgt5dTIG22HEow35s2TQgS1hUzhWHNLCKm30OhwdJgOsXQNVglCM
-	 09zrzJoTcRxW5AhtGZtsY60+KXBI2Jl+3e1mkrt78XYOZuexOgc3Y4gKbzKBmZ+9Cj8Rb
-	 uPL2FRhaBBuqpKDcHNjtp/py/OEtk3Wxg9nL+ZDGxfx3GE0UqetqqVR9pvkoObJTVwSgv
-	 vWZRxAmPZ1TWB4ySRkrx9Gw4QkPbJnYfTNnvgsixl2jXcPAbLWskGwNdlYc0KB7lWTuFH
-	 1ZmkYTiHJH3TCV7qU3xzmWe6zb+U9RaWSCpmEM+oV/pPRO5MTZO57sLXeC09bBr1PZg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498776;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=jd1UrwQojBo8yAwtRkBjd/lN1Jjx8WTCtomx7/pPBPs=;
-	b=fkWfIktCvl69eOJsOoOd04/zhtYdKKhS1sDi7s2DiewvJK1kiYJdoaMTK7iXXDERQFEw
-	 wMxGt/tjVXm5RlupgP0TQdy5z92O3kG4yIDh0QGAPg9q4e+j36swAoMJWObGtye7srbB5
-	 t5xWJXVdae0Y61Dqi9xmKtbdCYa6DzJW1aO9aU2X+aGavlybJcQw5xIWvUU5DdWJBnt1V
-	 Z0a5sEuJf7M8a1RUstKur4b65YE+ot4+XDC3vFqTvPdPf5BSbro8iiCBC8MMddXZR0vsI
-	 LLCvgxAumKUJ1ymDpt4XWIZvjEdSNqTPjDCGjWC8PbQLAhbkmDmFPiqri+Wur4nKa2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R3pQ2WSf;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.26
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797498780;
+	b=Yt1TPLq+HdaGxkWycX2OovVnFMBhb5WEd/K77yGstx6lmJbL88gWAHs2ufsH8lbCy1de
+	 QrGJGH8oXaEqfh+sjcheydxIloiKLAZjKHbWUR/UJ/RW+TsUa2rjsXNdcYRRse+jdYZDJ
+	 CcxhXzXYjLAPgWIbowadxDspn22gB1ZJROdGCNTc//hOUne16BVDDkJu23QZlruB2xI6g
+	 TQeb8Dr8vrBeG5oaKpX0B8UO8KqIZnM8Bu4kgn4oghjeFVog40hlfnpBK+91kc13i/M06
+	 f+Qbv9g6NFMFhxUlPIR2f9qGCjOo+Xb6Ato3QkZmr/aJZxcal9YBtK68zBEtsMwbB9g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498780;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-exchange-messagesentrepresentingtype:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-sharedmailbox-routingagent-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ICaDSBJ0gNuuXg58tLNHRT/+tYGA+m3CwfTb5R4dLRs=;
+	b=IOH/evz9tki4ka+YyxRMlkmdnGxYUgciHHB5MqBnIb0oZOB+HtH1oMrcGRQlvcqoYf8V
+	 qa4/DJ8vIn+ZLzoo+yLW5oahieEE+2ClH453BvAxzDCOWwPmW+V2lueQw5bGGsdw7LUjL
+	 wYDasFBkQcuVCud3rWLksJZjpwfO435Gct0t6k97o7tAGCvq7XL0aixFOo1CvPAah1xIL
+	 ZakFpXwPddYpgFHI1HsGutiO1LOfa3KzAfOZGsqK/xxKWmSo25WJEg51WxIAKEA8NwBVU
+	 ntgSMQ9t+rUk7wHEdRrUQCEmg7DkNHsqb4nEnzFFxQ6lRzjMh7bfYDufTXjwbDYfQoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=NmsHWmui;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.26
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010026.outbound.protection.outlook.com [52.101.69.26])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 217E6606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 09:12:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 217E6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58307606A32C;
+	Thu, 17 Dec 2026 09:12:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58307606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R3pQ2WSf
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f066274caeso3079375ad.2
-        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 01:12:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797498775; x=1798103575; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jd1UrwQojBo8yAwtRkBjd/lN1Jjx8WTCtomx7/pPBPs=;
-        b=R3pQ2WSfx/yglW3VsUPpDb3enFjryAEXKd80cQi7ZMd3a8cN/edpzukJigFvUnGcLS
-         ui2V7yWYMp2TXAStquTyQFLM2Ic8e9kCeJJ4UUwFnK7DPVA5cVgajFmY9cRmWj7cizy0
-         JwN8yBZaFlqHUM849B9iZa89pHTn9gdmdzBGSVheX/JjCvLEkpc8TBfbsh8OuUL2n9+2
-         444+2rq1JjeU/+mA0sGguTfN1578sZ/oGaMyw6fmcyxewKnEgbbArCujnmW8dscJiblT
-         yM5Jg5uRzrhkB5D87QgZBYLKokNhZYXC5/M+CeDF7y4hUi5YokbSpvRjaNTeiWA4OA5J
-         Jp+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797498775; x=1798103575;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jd1UrwQojBo8yAwtRkBjd/lN1Jjx8WTCtomx7/pPBPs=;
-        b=GhWmBX710WWAkbgB6pNlquwqbCHWdR38AH2plWsBPt9hyFVPRjcM8h0Ix57YVg67BX
-         esKnuZqkRxQ9/yUCWlHBBLTA93S5ywOnQ+xucbXHfnb+iKMcCuPG4nsfBdTxp5rwHVk1
-         v/bXWNHXIvAl1ClD5pVZ/+nu0DdY7f4yeOOqPgRCFntL5+u9VXeDPu+lYt8H44NVt/lu
-         8luyvJBc7oyWsacegkFZuyz//L7ph0fpkLyN8L1Wmwym8QRG2LGm7v3Rwg3B1P+CBsyZ
-         hHcx8UL8tUWkFf0xIgSSYuntvnc48NAusoHevgIk3Ca0JszkL6ceAJlL5pBgTx/DUvJw
-         0HpA==
-X-Gm-Message-State: AB4q+uEeJjfUAGexBqVGYC4UjnuOi+lM31DTbHzZbkZzGlX1gAfGHS08
-	pkc1crqSb6x+t9TQ2B+5HJcEJAJ/TXfzRRsbqPc31/aQqS7+MkHoa9HxRUAutiyESyg=
-X-Gm-Gg: AZFdTZfaKDtE6PmVgBTCHFfJCERMSKKa1/S2NxasMKGgeTnjztmtWAjrXZWHADT+mfF
-	YDm9VW2q2IfQWdGBz93YBMsyB8V+KsagEEn1KfUDt2ntgUgo0MLmLVF55OiWODq2/zwU71T7x7o
-	FyBZ3NW2CZ8/3ABGkN0NOKc/WXOPbXFSigiFV3pZnWyf8sbkfehPgTrDLYO1oY8yCPk+f+mwLXn
-	BrJbMsqmlp579cqVlaesXo0sl6jYcZbZ8KdsZiZA72no4sGPG2yIpej6ECPLaWljRWr4d09n4o+
-	LEIWUYqifSMJmJ5Za9d2Z0Aq5SbHS93nsaZGovHr3YhOx9wdLU20++LAu0mbQ7P2LYXQdDWJmJJ
-	LtyC0OBRNR2HH5cH8IsCkZJMT/CNeV2dHTvbyxSF9XpaKu5u2pRW/ErcKPxPlKSg7hawcf/Aci7
-	2DMseBfMC4FjHrf3QyHeCNL6XY6cefX3KEXx3iQx4VxHvKimxeMuUCbeT0DX1TwCeYtkAn6ZVi0
-	IirrFKxdSOLUS+AnH/JbsaVFwHyXfXdivw/m3Y5JjQTjCAEU4q9HGeWeenIdraw7GxdQpXMKh4d
-	5ybW0nAUeK+7F1xpuoi5A9Zk26b0NYi7fxwG9B4KxFUjk9dMJNw2lHRPzoePPCNYteO+z7cpNF6
-	zjo9M4Y/g+POc2buEyYGs2ycSfURNBPjLIzAeaVi2LYE=
-X-Received: by 2002:a17:90a:e7cc:b0:3b3:cb3b:1965 with SMTP id 98e67ed59e1d1-3b9701f85fbmr861994a91.16.1797498775343;
-        Thu, 17 Dec 2026 01:12:55 -0800 (PST)
-Received: from ?IPV6:2001:fb1:d9:ff42:b9fb:663b:514f:bfcf? ([2001:fb1:d9:ff42:b9fb:663b:514f:bfcf])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d79cdsm15203840a91.4.2026.12.17.01.12.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 01:12:54 -0800 (PST)
-Message-ID: <5bca3fb8-d1da-44d5-a895-fa9fc2660cc9@gmail.com>
-Date: Thu, 17 Dec 2026 16:12:50 +0700
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=NmsHWmui
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Rbh15SLhSySIxZpmPrtt2u0TEVFWoComLnXuzMzGwnYK00xND9HwCdVx3rhjy8KWAEMelP8O0898AXMZCB1P1OnpILGeptbCF/i0UP5ZTRQmOcY2ZABN6CH546eJekrS67dyPe2NWAlmvA9YbO3wSDX3FIz8tOG6eZ4srLv8LTky1noXyZLAUd0aiEXlPdVOfAwUKFONJVbGXEGu3uBdkd30DMdCI5cQVVCQ4yatQ0iZiPvQeb0jNCu7l57WrtBy/GdL/cHG2secfNLIOg/+Wb+p5bt4jAL1gVjYjBm1UsToTc70VvrdRPp3UYWu69DGWiTqaMrMDBT4nxP6S3MZfA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ICaDSBJ0gNuuXg58tLNHRT/+tYGA+m3CwfTb5R4dLRs=;
+ b=LW5NnObb/7yJDTH+FsU77F/2RHsaTSU86lgQxN+A9ivCjxz9Cp3zmU8iddfl6sJuJ8F/LWvON0Bzpx1kJUi84slDbpIUIgFmrWxbIml/tYeQ9vp7k/ycVIa3gds+qHKfyq19ZZSzFa4cDT3NpIGWY3OGd8ve8OXqj/FnVSWdIOdBrPciLdylDlnErqKD6N/2fhLDKBtffDXCLckiSAV1aD4HQ75M03E/Vd6bgW33/V+E+Jyo/uIIdAvWf7E34jTCuJJ2yXIebM7pbOS8DNS/GCONGuO7B2cxSW7iXinDB+5BwX7HdRvF1eYpVXrsk7d2DWjytRcn1lC5Hwvmti4jEw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ICaDSBJ0gNuuXg58tLNHRT/+tYGA+m3CwfTb5R4dLRs=;
+ b=NmsHWmuierSmet7wQ1VC2Njf+c8XhpEbc1ECD1tr/fL76wnz4fZCtHOiJB6zQLeMEHYJVK00AmGbeLQycSYI4FzjW8NiVEdDzvXyYnoTBAH5x4CUDlswdZaJIdH3JnK8GY/JGFISWM6Qzixrs71cABy3sg4Fu5axfcQhmCLIPyJTAPszegiXvvs2ze79z0iSE6RExxHMKgaOvrzz2nrWZpQ3Ca2ZrIGKsnbSwvg52czNdck26VEAOX8H0TMahlesC8ndsbnbnGRxAeqK9e34e67jMxjDEdX/HX/l5TR4nOXX0qjwWZ8DtyhpdSmcvNY898Z2Xg4eW6yZMxPlEvLj2g==
+Received: from GV2PR04MB12019.eurprd04.prod.outlook.com
+ (2603:10a6:150:30c::14) by AM7PR04MB7079.eurprd04.prod.outlook.com with HTTP
+ via P2P; Thu, 17 Dec 2026 09:12:52 +0000
+Received: from GV2PR04MB12019.eurprd04.prod.outlook.com
+ ([fe80::ed75:bac1:2554:5cbe]) by GV2PR04MB12019.eurprd04.prod.outlook.com
+ ([fe80::ed75:bac1:2554:5cbe%5]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
+ 09:12:52 +0000
+From: "Hongxing Zhu (OSS)" <hongxing.zhu@oss.nxp.com>
+To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
+	"Hongxing Zhu (OSS)" <hongxing.zhu@oss.nxp.com>
+CC: "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"imx@lists.linux.dev" <imx@lists.linux.dev>, "Frank.Li@kernel.org"
+	<Frank.Li@kernel.org>
+Subject: RE: [PATCH v1] PCI: imx6: Enable clocks before COLD reset on i.MX95
+Thread-Topic: [PATCH v1] PCI: imx6: Enable clocks before COLD reset on i.MX95
+Thread-Index: AQHdjTi6xZBCX5/zpESCigONSJtinbdfWfoAgAFnrMA=
+Date: Thu, 17 Dec 2026 09:12:52 +0000
+Message-ID:
+ <GV2PR04MB120199DE59644BDFCD66364E08C5D2@GV2PR04MB12019.eurprd04.prod.outlook.com>
+References: <20261216084252.888661-1-hongxing.zhu@oss.nxp.com>
+ <sashiko-outbox-272564@kernel.org>
+In-Reply-To: <sashiko-outbox-272564@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+x-ms-exchange-messagesentrepresentingtype: 1
+x-ms-traffictypediagnostic: GV2PR04MB12019:EE_|AM7PR04MB7079:EE_
+x-ms-publictraffictype: Email
+client-request-id: 88ffe633-380c-468a-9ec5-c4532fc197f7
+request-id: f0021bd1-186e-4649-012d-08df5c1dee03
+x-ms-office365-filtering-correlation-id: f0021bd1-186e-4649-012d-08df5c1dee03
+x-ms-exchange-sharedmailbox-routingagent-processed: True
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|23010399003|1800799024|366016|19092799006|38070700021|18002099003|22082099003|10067099003|261026140227099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|261009223027099003|6133799003|56012099006|11063799006|4143699003;
+x-microsoft-antispam-message-info:
+ m6OxlpFMLw5pwJcvDKUX3bMI56fZh1mc6hDVU1Rpsn2MDf2nDmiyPqZoe2k39Uzd6T8tDwlxxcedaVYCBEf/59CNpJsbyhZCnfJ2qADl8b4hW8GUseVM8Hl/vZomDHsjP5QSqqQie69Y3lwYc2jtjEdO94bmLb/x3zaEe60xCnQYnSY7zhAErk9+9eSRIrrHSVfxn4P5MBtNmNAx1B/9VdB/QSjgjiQmdwBIoGsyZZNyCC60eEb2Q51L1tN0SkPj9sPSldW71OlKAei8B0hAEG8SKHE1frAC6PdNmMyuRd4q8HH5jqDN+jIoRnpHChki5tx00IXc2sy1Dlh66U5sRQ3CP5+6gVd9P3/ZeZ8rrsFPJvx9xmZ4CM1BgRB1ygcLzBJiQmUCtM6eM5a77pcwFQYttm7I8yVaqVTQR76qKUXjSRYnTIFDoeKz+0i4YQCvCMXCOR81qMkgCkPtAOwkDSbVLcN9uONRWqKNkSJlExwTN+0HSvsfeZ7mpkK+6X5I5pZI35T18dZgAA2F4cupDu8ftioQke1+MR/ExljgL7u+vxYrIqgxy8czq8pfh2A4eWsqQ42TufL7Faqyf/z1T/zAZh18yI4IZkESqUhBXa8iwuSa0qmYEB7KX2gpTOpqpwJNMLOgvy4mnrcPbuCiVHmJXde+qfXPhBiO9BEN57A=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(19092799006)(38070700021)(18002099003)(22082099003)(10067099003)(261026140227099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?M2ZmTmt3S0xFNzNtUWliaFpvTDZnSFdtSHFiMGM5T3Nla1hRcFlRQ3ZKU2tn?=
+ =?utf-8?B?bFBjWk1BRFRVa1BFWVdQSGc3dFhpZnJYV3FZcUtjbGhKY3BKVzJYb0Zaa2tu?=
+ =?utf-8?B?RkQzbEF4YUx0YnlPRWE2bk1kV1NaR3kvemtNOFRQY3N6bHpuWDYxb24yUWdT?=
+ =?utf-8?B?QWdoWjdBc0hjMmF3ZmlFNitFUUVPUGhiRitVSXhLSTZmK1Q3WXZkQXZ2SHpK?=
+ =?utf-8?B?cCtFYzVqSktQZVJMYzcvd3owZXRWUFVscXRxOHhvOTFNb1M5TmFXOHNISGJa?=
+ =?utf-8?B?QUhySmZncU9YTVJLcURta0ZSaE81Tks3NzZPU0l1b0xTWmJOWnV5VmhxQ05X?=
+ =?utf-8?B?MWJHeVFMcXBWZmF3REg0WndNMmtrSkdSK2YyRzU2WkE0RzhDQ0FjZk8vNnhK?=
+ =?utf-8?B?b3dJUGJDU1VVNzVRU2wyaURZOXVZYi9YcisrMGhoOUFrMGdZWDd6NTlSQ1o0?=
+ =?utf-8?B?dE03T2VVK2w5NDIxRy9DcW5nZGsrelZxVXNvdWhJWTJNY2N1ekdSZUE5cm9P?=
+ =?utf-8?B?TElsTW5GRWxETHJCTHFmVDArMkpXZ2pDQ1B6dlFCSVRVQ1c5V1c1eEQzQmhJ?=
+ =?utf-8?B?T29PVXdtU3RLUjRWNkhFWDloVXVCSjcwZEVTRklDUTZjOUtiaTBZMUhmbkI2?=
+ =?utf-8?B?WnpiUHlIVCtCZWMrbkR6aXZwcy9WYm1rQlN2Q2NNby9icGROcVF2U2RBdE04?=
+ =?utf-8?B?UXgzRmhhcEJrMUNSbWg5a1dtQWJnQ3BGNS81a2pQMXljeEQzRTRvZklycHBB?=
+ =?utf-8?B?UFVLMHhaRlI3SkFxU3R6NFpyblU1RU9McHBJeCtPd0RxVlpqUDE2Z1RYYm80?=
+ =?utf-8?B?UkNwa3NZNHNkZzBmOUNnOVg3ZnFFSTYrOHNVODhqK053NEE5bTZhcFBjaTBt?=
+ =?utf-8?B?QkRHNlBRSTd2ejk3R1JKT1YxYnB4R1pSR2VHNmZvYUdLbWhFU2lMcjQxN2pp?=
+ =?utf-8?B?MUlheG5RaERYU3VkcHdoUjhidVVQbThVNGtMdXlvb1JSVm1NNE5vS3hHRlJL?=
+ =?utf-8?B?dGJJN1hJQk5qQmp6alE5Ymt2ejZRNVBzN29XVis5eHJQdkhoenZNTXdONnBz?=
+ =?utf-8?B?enhGdGV6Y21sMWRnMGcxVEpRVzJIb3hCL1FPaGV0SmNqTnI4ZEtVMmZKMERO?=
+ =?utf-8?B?bGVsNU1QNHdrZnNheFdPcGozeHhINkk2UEZHWmVzUnoyUGQzL2VnOTRmbXoz?=
+ =?utf-8?B?Q1pXUitDeW1teGM5RDZCUS9hUEt1Y0g1RldoV0k5V2FoNHRiWm5DbW8vL3hq?=
+ =?utf-8?B?bUpya244OWd2UWFOMEJscVNMVlI3bFdWWUR5d1BtLyt4a2Njb1NRNXZXdXBM?=
+ =?utf-8?B?QzhZNGhPMGtjbEtZdGxJSitybFBTQTArL3JOeFBVVDZFbnJjN1hQTXZGOFlw?=
+ =?utf-8?B?SzBDQ2F0UGF6Ym5BOGJ1S2dqUHVjNmREaWFhaU1IcG9sL1Jua3gxUFZvWnFw?=
+ =?utf-8?B?UHE3MUFUQWh1NVM5UHE4THVBS2l6NmN2MHBpWTZTYU16QWRWMm9NOGZ2QTV0?=
+ =?utf-8?B?bjlDbEtEcDNpUUtNMnFKWmdtSWtwQ2RFTUlOTk1la1JtTXFGalB0Rk5xR1F5?=
+ =?utf-8?B?cXpORlY2bjVaMXprZlBuTmRBQm44dXFQZGQ4ZTM1VjJmcENpOFZxbVp5RFli?=
+ =?utf-8?B?QzczWDA5ZWVrZVpPWERkbGRQZkoxb2NBTWpEVS96cDZpQXlXblFkTnRRMm40?=
+ =?utf-8?B?cWo0TkIzWUZZdHNLOE9mU1ZmVjZTd1o5bTF3QWJCL0NpZGdjTFV0MGlGRWU0?=
+ =?utf-8?B?cGdGYU9FSVRFdFNja0hNNTRpN3p6YzI2enl1VUo0VG44TnRBdUdTYVpIdGFy?=
+ =?utf-8?B?OWNKaExYVHlxeWZjKzRydnd0d3NzNUl0ZlgvYjB0QVhaMmF2KzhRUkJSS0dp?=
+ =?utf-8?B?OWJZSmF1K3Zkd1Ruc1I0cXp0b0Q1R09nYm16dm1FU3hQUCtiejNWeHgvQk5E?=
+ =?utf-8?B?d2ppNU40bzlkaXo2YWdCWWNKa09rbUExWlI2NWRWRXdZM2YxbzRKMDJmQTB4?=
+ =?utf-8?B?eGZqNFRHcVBMUElIOFhJRmtrVW9Bamtoa1F6VURlT2t5UWZHWmh6T2NIdit2?=
+ =?utf-8?B?VHdqRHBpeVl1OWdCQlFuSkRKODdldXhNWkpPTWxUNmtub2tLNlBBVFdGeXN3?=
+ =?utf-8?B?QXYwbFJRZGJYVlhyQS83aUJ4T1lxeW1BQU5leUU5aWEyTWk5UUlrUUZuQ0I0?=
+ =?utf-8?B?Vi9xTVpwVWhkZzJkRTRsOWZsRTI1b1VodnN1dVkxd0xYdFRGRmk1S3dwL0F1?=
+ =?utf-8?B?c2R1djZzK1dtb0Fwc1lVcFpraWJlREpwMFFQSnZ5MVd5SHhaNWR2L3ladHdX?=
+ =?utf-8?B?YTN1OHc0TWdBeTdkZ2N4RjFma294ek9WeE5pTGRZS2RhcWs5eGlUUT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,173 +161,89 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] crypto: sun8i-ce - enable hmac(sha256) on H6/H616
-To: sashiko-reviews@lists.linux.dev,
- Corentin Labbe <clabbe.montjoie@gmail.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>
-Cc: linux-crypto@vger.kernel.org, linux-sunxi@lists.linux.dev
-References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
- <20261216-hmac-v1-4-c8228105579b@gmail.com>
- <sashiko-outbox-272922@kernel.org>
-Content-Language: en-US
-From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
-In-Reply-To: <sashiko-outbox-272922@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: GV2PR04MB12019.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f0021bd1-186e-4649-012d-08df5c1dee03
+X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 09:12:52.6296
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: lzMdBnQVHwgwMr0Et2fGW64RuYgxnUOH/YnAYynNufzfhihbky/0E52gUK3pLO3TIm0Hz2KLKZ8CmOe9yupFrA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM7PR04MB7079
 
-On 16/12/2569 BE 18:47, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] crypto: sun8i-ce: hmac(sha256) priority 300 shadows SIMD
->   hmac-sha256-lib
-> - [Low] crypto: sun8i-ce: commit message compares HMAC-SHA256 to itself
-> - [Low] crypto: sun8i-ce: missing HMAC_SHA256 case in
->   sun8i_ce_hash_prepare()
-> - [Low] crypto: sun8i-ce: unzeroed HMAC key on DMA error in
->   sun8i_ce_hash_prepare()
-> --
-> 
-> commit 463861702cec7e7fd1e0b851062a952ff53f44f6
-> Author: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
-> 
-> crypto: sun8i-ce - enable hmac(sha256) on H6/H616
-> 
-> This commit enables hardware-accelerated hmac(sha256) support for the
-> Allwinner H6 and H616 Crypto Engine variants.
-> 
->> The H6/H616 CE computes HMAC-SHA256 using the same hardware pipeline as
->> HMAC-SHA256.
-> 
-> [Severity: Low]
-> This sentence compares HMAC-SHA256 to itself; should the second
-> occurrence be HMAC-SHA1?
-
-> 
->> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
->> index 41d58982e03f2..380a6a2deb344 100644
->> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
->> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
-> 
-> [ ... ]
-> 
->> @@ -638,6 +638,39 @@ static struct sun8i_ce_alg_template ce_algs[] = {
->>  		.do_one_request = sun8i_ce_hash_run,
->>  	},
->>  },
->> +{	.type = CRYPTO_ALG_TYPE_AHASH,
->> +	.ce_algo_id = CE_ID_HASH_HMAC_SHA256,
->> +	.alg.hash.base = {
->> +		.init = sun8i_ce_hash_init,
->> +		.update = sun8i_ce_hash_update,
->> +		.final = sun8i_ce_hash_final,
->> +		.finup = sun8i_ce_hash_finup,
->> +		.digest = sun8i_ce_hash_digest,
->> +		.export = sun8i_ce_hash_export,
->> +		.import = sun8i_ce_hash_import,
->> +		.init_tfm = sun8i_ce_hash_init_tfm,
->> +		.exit_tfm = sun8i_ce_hash_exit_tfm,
->> +		.setkey = sun8i_ce_hmac_setkey,
->> +		.halg = {
->> +			.digestsize = SHA256_DIGEST_SIZE,
->> +			.statesize = sizeof(struct sha256_state),
->> +			.base = {
->> +				.cra_name = "hmac(sha256)",
->> +				.cra_driver_name = "hmac-sha256-sun8i-ce",
->> +				.cra_priority = 300,
-> 
-> [Severity: Medium]
-> Does setting cra_priority to 300 shadow the arch-accelerated
-> hmac-sha256-lib implementation from crypto/sha256.c?
-> 
-> Because CONFIG_CRYPTO_DEV_SUN8I_CE_HASH selects CRYPTO_SHA256,
-> hmac-sha256-lib (also priority 300) registers first.
-> __crypto_register_alg() prepends newer entries and __crypto_alg_lookup()
-> requires a strictly higher priority, so hmac-sha256-sun8i-ce wins the tie.
-> 
-
-Yes, /proc/crypto reports that both hmac-sha256-lib and hmac-sha256-sun8i-ce 
-have the same priority (300), and since hmac-sha256-sun8i-ce register later
-it would shadow hmac-sha256-lib for ahash callers. I tested it by running
-tcrypt (mode=400 alg="hmac(sha256)" klen=64). The result showed that sun8i-ce 
-was selected.
-
-Given that benchmark results showing hmac-sha256-sun8i-ce is slower than
-hmac-sha256-lib, I plan to drop this.
-
-Just curious, do the algorithm already supports by sun8i-ce (such as md5, sha1, 
-sha256, etc) face the same priority shadowing issue against the *-lib 
-implementations? If so, would it make sense to look to adjust its cra_priority 
-in a separate patch?
-> On H6/H616 this demotes ahash hmac(sha256) callers such as IPsec from
-> inline ARM64 SIMD.  Incremental callers fall back to hmac-sha256-lib
-> while paying a full memset() per init and holding CE runtime PM active,
-> and digest() calls incur kthread wakeup, ce->mlock, DMA mapping, and IRQ.
-> 
-> [ ... ]
-> 
->> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
->> index c438cdb6af71b..b8311f24744bc 100644
->> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
->> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-> 
-> [ ... ]
-> 
->> @@ -76,7 +77,8 @@
->>  #define CE_ID_HASH_SHA384	4
->>  #define CE_ID_HASH_SHA512	5
->>  #define CE_ID_HASH_HMAC_SHA1	6
->> -#define CE_ID_HASH_MAX		7
->> +#define CE_ID_HASH_HMAC_SHA256	7
->> +#define CE_ID_HASH_MAX		8
-> 
-> [Severity: Low]
-> Should CE_ID_HASH_HMAC_SHA256 also be handled in the software-padding
-> switch in sun8i_ce_hash_prepare()?
-> 
-> drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c:sun8i_ce_hash_prepare() {
-> 	...
-> 		case CE_ID_HASH_SHA256:
-> 		case CE_ID_HASH_HMAC_SHA1:
-> 			j = hash_pad(bf, 2 * bs, j, byte_count, false, bs);
-> 			break;
-> 	...
-> }
-> 
-> Current H6 and H616 variants set hash_hardware_padding, so this path is
-> not hit today, but sun8i_ce_register_algs() only rejects software-padded
-> HMAC on ESR_H6.  Any other variant without hardware padding enabling
-> CE_ALG_HMAC_SHA256 would leave j at 0 and fail every request with -EINVAL.
-> 
-> [ ... ]
-> 
->> @@ -384,6 +386,7 @@ static inline bool sun8i_ce_hash_is_hmac(u32 ce_algo_id)
->>  {
->>  	switch (ce_algo_id) {
->>  	case CE_ID_HASH_HMAC_SHA1:
->> +	case CE_ID_HASH_HMAC_SHA256:
->>  		return true;
->>  	default:
->>  		return false;
-> 
-> [Severity: Low]
-> Can sun8i_ce_hash_prepare() leave HMAC key material unzeroed in rctx on
-> DMA mapping failure?
-> 
-> When sun8i_ce_hash_is_hmac() is true, sun8i_ce_hash_prepare() copies
-> tfmctx->ipad and tfmctx->key into rctx before dma_map_single().  If
-> mapping ipad fails it jumps to err_unmap_result, skipping memzero_explicit()
-> on both; if mapping key fails it jumps to err_unmap_ipad, skipping key.
->
-
-I think it is the same as https://sashiko.dev/#/patchset/20261216-hmac-v1-0-c8228105579b@gmail.com?part=3.
-
-> Callers such as algif_hash free the request via sock_kfree_s() without
-> zeroing it, leaving up to 64 bytes of copied key material in freed slab
-> memory.  Zeroing rctx->key and rctx->ipad unconditionally on the error
-> path would close this gap.
-> 
-
+PiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBzYXNoaWtvLWJvdEBrZXJuZWwu
+b3JnIDxzYXNoaWtvLWJvdEBrZXJuZWwub3JnPg0KPiBTZW50OiBXZWRuZXNkYXksIERlY2VtYmVy
+IDE2LCAyMDI2IDQ6NDggUE0NCj4gVG86IEhvbmd4aW5nIFpodSAoT1NTKSA8aG9uZ3hpbmcuemh1
+QG9zcy5ueHAuY29tPg0KPiBDYzogbGludXgtcGNpQHZnZXIua2VybmVsLm9yZzsgaW14QGxpc3Rz
+LmxpbnV4LmRldjsgRnJhbmsuTGlAa2VybmVsLm9yZw0KPiBTdWJqZWN0OiBSZTogW1BBVENIIHYx
+XSBQQ0k6IGlteDY6IEVuYWJsZSBjbG9ja3MgYmVmb3JlIENPTEQgcmVzZXQgb24gaS5NWDk1DQo+
+IA0KPiBUaGFuayB5b3UgZm9yIHlvdXIgY29udHJpYnV0aW9uISBTYXNoaWtvIEFJIHJldmlldyBm
+b3VuZCAyIHBvdGVudGlhbCBpc3N1ZXMNCj4gdG8gY29uc2lkZXI6DQo+IC0gW01lZGl1bV0gUENJ
+OiBpbXg2OiBlYXJseSBpbXhfcGNpZV9jbGtfZW5hYmxlKCkgYXNzZXJ0cyByZWZfY2xrX2VuDQo+
+ICAgYmVmb3JlIENPTEQgcmVzZXQNCj4gLSBbTG93XSBQQ0k6IGlteDY6IG1pc3NpbmcgRml4ZXMg
+dHJhaWxlciBmb3IgaS5NWDk1IGVhcmx5IGNsb2NrDQo+ICAgZW5hYmxlbWVudCBidWcgZml4DQo+
+IC0tDQo+IA0KPiBjb21taXQgZmY1ODM3NjMzM2Y2NjRhYTkzZmI3ZTdjNWUyNmNjN2M3ZjEwMmI4
+Mw0KPiBBdXRob3I6IFJpY2hhcmQgWmh1IDxob25neGluZy56aHVAbnhwLmNvbT4NCj4gDQo+ID4g
+UENJOiBpbXg2OiBFbmFibGUgY2xvY2tzIGJlZm9yZSBDT0xEIHJlc2V0IG9uIGkuTVg5NQ0KPiA+
+DQo+ID4gVGhlIGkuTVg5NSBQQ0llIGNvbnRyb2xsZXIgbXVzdCBoYXZlIGl0cyByZWZlcmVuY2Ug
+Y2xvY2tzIHJ1bm5pbmcNCj4gPiBiZWZvcmUgdGhlIENPTEQgcmVzZXQgaXMgYXNzZXJ0ZWQgYW5k
+IGJlZm9yZSB0aGUgUkVGX1VTRV9QQUQgYml0IGlzDQo+ID4gY29uZmlndXJlZCAoc2VlIHRoZSDi
+gJxQQ0llIGluaXRpYWxpemF0aW9uIHNlcXVlbmNl4oCdIGNoYXB0ZXIgb2YgdGhlDQo+ID4gaS5N
+WDk1IFJlZmVyZW5jZSBNYW51YWwpLg0KPiA+DQo+ID4gTW92ZSBjbG9jayBlbmFibGVtZW50IGVh
+cmxpZXIgaW4gdGhlIGluaXRpYWxpemF0aW9uIGZsb3cgZm9yIGkuTVg5NSB0bw0KPiA+IGNvbXBs
+eSB3aXRoIHRoaXMgaGFyZHdhcmUgcmVxdWlyZW1lbnQuIE90aGVyIGkuTVggdmFyaWFudHMgY29u
+dGludWUgdG8NCj4gPiBlbmFibGUgY2xvY2tzIGFmdGVyIHJlc2V0IGNvbmZpZ3VyYXRpb24gYXMg
+YmVmb3JlLg0KPiA+DQo+ID4gU2lnbmVkLW9mZi1ieTogUmljaGFyZCBaaHUgPGhvbmd4aW5nLnpo
+dUBueHAuY29tPg0KPiANCj4gW1NldmVyaXR5OiBMb3ddDQo+IFRoaXMgZml4ZXMgYW4gaS5NWDk1
+IGluaXRpYWxpemF0aW9uIG9yZGVyaW5nIGJ1ZyBpbnRyb2R1Y2VkIGJ5IGNvbW1pdA0KPiA0N2Y1
+NGE5MDJkY2QgKCJQQ0k6IGlteDY6IFRvZ2dsZSB0aGUgY29yZSByZXNldCBmb3IgaS5NWDk1IFBD
+SWUiKSBhbmQgcmUtDQo+IGV4cG9zZWQgYnkgY29tbWl0IGM5ZGM3ZDczMDMxOSAoIlBDSTogaW14
+NjogTW92ZSBjbG9jayBlbmFibGUgYWZ0ZXIgY29yZQ0KPiByZXNldCBhc3NlcnRpb24iKS4gIFNo
+b3VsZCB0aGlzIGluY2x1ZGU6DQo+IA0KPiAgIEZpeGVzOiA0N2Y1NGE5MDJkY2QgKCJQQ0k6IGlt
+eDY6IFRvZ2dsZSB0aGUgY29yZSByZXNldCBmb3IgaS5NWDk1IFBDSWUiKQ0KT2theS4NCj4gDQo+
+ID4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvcGNpL2NvbnRyb2xsZXIvZHdjL3BjaS1pbXg2LmMNCj4g
+PiBiL2RyaXZlcnMvcGNpL2NvbnRyb2xsZXIvZHdjL3BjaS1pbXg2LmMNCj4gPiBpbmRleCAzMWQz
+ODZhZDkxOWE2Li43MzdkZmU0ZWI0NWQ0IDEwMDY0NA0KPiA+IC0tLSBhL2RyaXZlcnMvcGNpL2Nv
+bnRyb2xsZXIvZHdjL3BjaS1pbXg2LmMNCj4gPiArKysgYi9kcml2ZXJzL3BjaS9jb250cm9sbGVy
+L2R3Yy9wY2ktaW14Ni5jDQo+IA0KPiBbIC4uLiBdDQo+IA0KPiA+IEBAIC0xNDY0LDYgKzE0NjUs
+MTQgQEAgc3RhdGljIGludCBpbXhfcGNpZV9ob3N0X2luaXQoc3RydWN0IGR3X3BjaWVfcnANCj4g
+KnBwKQ0KPiA+ICAJCXBwLT5icmlkZ2UtPmRpc2FibGVfZGV2aWNlID0gaW14X3BjaWVfZGlzYWJs
+ZV9kZXZpY2U7DQo+ID4gIAl9DQo+ID4NCj4gPiArCWlmIChpbXhfY2hlY2tfZmxhZyhpbXhfcGNp
+ZSwgSU1YX1BDSUVfRkxBR19FTl9DTEtfRUFSTFkpKSB7DQo+ID4gKwkJcmV0ID0gaW14X3BjaWVf
+Y2xrX2VuYWJsZShpbXhfcGNpZSk7DQo+ID4gKwkJaWYgKHJldCkgew0KPiA+ICsJCQlkZXZfZXJy
+KGRldiwgInVuYWJsZSB0byBlbmFibGUgcGNpZSBjbG9ja3M6ICVkXG4iLA0KPiByZXQpOw0KPiA+
+ICsJCQlnb3RvIGVycl9wd3JjdHJsX3Bvd2VyX29mZjsNCj4gPiArCQl9DQo+ID4gKwl9DQo+ID4g
+Kw0KPiA+ICAJaWYgKGlteF9wY2llLT5kcnZkYXRhLT5zZWxlY3RfcmVmX2Nsa19zcmMpDQo+ID4g
+IAkJaW14X3BjaWUtPmRydmRhdGEtPnNlbGVjdF9yZWZfY2xrX3NyYyhpbXhfcGNpZSk7DQo+ID4N
+Cj4gDQo+IFtTZXZlcml0eTogTWVkaXVtXQ0KPiBEb2VzIG1vdmluZyB0aGUgZnVsbCBpbXhfcGNp
+ZV9jbGtfZW5hYmxlKCkgY2FsbCBoZXJlIGFzc2VydA0KPiBJTVg5NV9QQ0lFX1JFRl9DTEtFTiB0
+b28gZWFybHkgb24gaS5NWDk1Pw0KPiANCj4gV2hlbiBlbmFibGVfZXh0X3JlZmNsayBpcyBmYWxz
+ZSwgaW14X3BjaWVfY2xrX2VuYWJsZSgpIGNhbGxzDQo+IGlteDk1X3BjaWVfZW5hYmxlX3JlZl9j
+bGsoKSBhbmQgc2V0cyBJTVg5NV9QQ0lFX1JFRl9DTEtFTi4gIFRoYXQgbm93DQo+IGhhcHBlbnMg
+YmVmb3JlIHNlbGVjdF9yZWZfY2xrX3NyYygpIHNldHMgSU1YOTVfUENJRV9SRUZfVVNFX1BBRCBh
+bmQNCj4gYmVmb3JlIGlteF9wY2llX2Fzc2VydF9jb3JlX3Jlc2V0KCkgdG9nZ2xlcyBJTVg5NV9Q
+Q0lFX0NPTERfUlNUOg0KPiANCj4gZHJpdmVycy9wY2kvY29udHJvbGxlci9kd2MvcGNpLWlteDYu
+YzppbXg5NV9wY2llX2NvcmVfcmVzZXQoKSB7DQo+IAkuLi4NCj4gCQkgKiAgICAgICAgICAgICAg
+ICBfX19fX19fX19fX19fXw0KPiAJCSAqIHBoeV9yZXNldCBfX19fLyAgICAgICAgICAgICAgXF9f
+X19fX19fX19fX19fX18NCj4gCQkgKiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+X19fX19fX19fX19fDQo+IAkJICogcmVmX2Nsa19lbl9fX19fX19fX19fX19fX19fX19fX19fLw0K
+PiAJCSAqIFRvZ2dsZSBDT0xEIHJlc2V0IGFsaWduZWQgd2l0aCB0aGlzIHNlcXVlbmNlIGZvciBp
+Lk1YOTUNCj4gUENJZS4NCj4gCQkgKi8NCj4gCQlyZWdtYXBfc2V0X2JpdHMoaW14X3BjaWUtPmlv
+bXV4Y19ncHIsDQo+IElNWDk1X1BDSUVfUlNUX0NUUkwsDQo+IAkJCQlJTVg5NV9QQ0lFX0NPTERf
+UlNUKTsNCj4gCS4uLg0KPiB9DQo+IA0KPiBIb2xkaW5nIHJlZl9jbGtfZW4gaGlnaCBhY3Jvc3Mg
+dGhlIENPTEQgcmVzZXQgcHVsc2UgdmlvbGF0ZXMgdGhpcyBQSFkgcG93ZXItDQo+IHVwIHNlcXVl
+bmNlIGFuZCByaXNrcyBQSFkgaW5pdGlhbGl6YXRpb24gb3IgUExMIGxvY2sgaW5zdGFiaWxpdHku
+DQo+IERlY291cGxpbmcgY2xrX2J1bGtfcHJlcGFyZV9lbmFibGUoKSBmcm9tIGVuYWJsZV9yZWZf
+Y2xrKCkgd291bGQgc3RhcnQgdGhlDQo+IGNsb2NrcyBlYXJseSB3aGlsZSBrZWVwaW5nIHJlZl9j
+bGtfZW4gbG93IHVudGlsIGFmdGVyIENPTEQgcmVzZXQuDQpZZXMsIHlvdSdyZSByaWdodC4gSG9s
+ZGluZyByZWZfY2xrX2VuIGhpZ2ggYWNyb3NzIHRoZSBDT0xEIHJlc2V0IGRvZXMgZGV2aWF0ZQ0K
+ZnJvbSB0aGlzIHJlY29tbWVuZGVkIHNlcXVlbmNlLiBJbiBteSBsb2NhbCBzdHJlc3MgdGVzdHMs
+IEkgZGlkbid0IG9iYXNlcnZlDQphbnkgaXNzdWVzIHdoZW4ga2VlcGluZyByZWZfY2xrX2VuIGhp
+Z2ggYmVmb3JlIHRoZSBDT0xEIHJlc2V0Lg0KTGV0IG1lIHRyeSB0byBkZWNvdXBsZSBjbG9jayBl
+bmFibGUgZm9yIGkuTVg5NSBQQ0llIG9ubHksIGFuZCBtaW5pbWl6ZSB0aGUNCmFkZGl0aW9uYWwg
+Y29tcGxleGl0eSBpbiBlcnJvciBoYW5kbGluZyBhbmQgY2xvY2sgY29udHJvbCBhcyBtdWNoIGFz
+IHBvc3NpYmxlLg0KDQpCZXN0IFJlZ2FyZHMNClJpY2hhcmQgWmh1DQo+IA0KPiAtLQ0KPiBTYXNo
+aWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMTYw
+ODQyNTIuODg4NjYxLQ0KPiAxLWhvbmd4aW5nLnpodUBvc3MubnhwLmNvbT9wYXJ0PTENCg==
