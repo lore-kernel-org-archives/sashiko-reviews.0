@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.185
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797469504;
-	b=sTykoU5kx+BAUaw8+mVndTlGg0OYW7XlvebXAzDRShN20DcA6Zf6ac92+WIoXzSA36mE
-	 xY8d3nMyFSIjYpekNm573Ox5b3GYpLsxBXOsLijveZXj96GnaWtZdlctKu4MCLqihTH/i
-	 y8K1esYli3+qvDCauCUrJSWG/S+bbb8lincPxoy7jFtE5+sOlnSJgC9aynniHcs6icgoC
-	 MCwodHvyXinYCnJTCg2aORaI18Wk8haLNmQhtvrn5Mb7D+4faclJL82oIkwqqtM6A6ZYW
-	 TknNAnsiQsPnCt8ewPjSOWJqTPwLQDHgkUNpmfZB6Ta5atQEy7lUWNYhftOWkDPaElw==
+	t=1797469806;
+	b=eNOibFM+vprJjoVqBP6xwo7PZ85At/s9MDkqgUA4ZolnmPREvEFt8ve5z/L1zqJmhLLD
+	 3xIbP56A4MngO6BpgqM//gs7JXeBIPuYjpz/MicW4GRlsVDKb9fEuuvE2hFsD1tBATymr
+	 G+nJX0C1UqZejqBAUmaiDb0tvQNKughMVHiSuXejGcu9HtNYVqqnK3pQc+ekWVrfuskL0
+	 QrLet1h98l1JKb58a4/06q8CKGjLaSsaXxkllG0aKVPw8h7UwjpPvgFG4fSU6pDdIRKSE
+	 PKQcjkDOWfWSXu4vKVqshRBKnk02B3iEHl1Yngy467+Zq7iD6JoYx+r4qpgG4KK5duA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797469504;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aKplhHbRuEkV6wUTMpVl8YbuVsphxt2raNH51L2kraw=;
-	b=doPI4JzuFYKFnnSZ+9nCNqAB1chrL84A6zACU7m814vNeWoqJDdR/AO2g2Uz3cTv1o/L
-	 oEx+bRIqRWy1IFX10gD2pEltDElRY52y6YsgyfTMNT2+l57Ct6LQ2M5puoskUolp0fYvn
-	 5Rv/wnsuyG9/CvzakDyRF3A6CzHMi9ajr6Zf/lxiXRJwGYAZKNbsYrax0v/N0LLstXtQF
-	 AYYTLsxyDY3QUVFj81/9+D/XFBpj6sRh8JHLFJdSAnVXjb+Vt7h2LOBssf9AFPFqOHkXx
-	 RxhwSG5LQ3QOOtbcWUBrBl2GccM/3VY1/RDQcHPbckA2BSTpA/WVM22GqSVspdjpRbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797469806;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uPXT6Njm3QXXSNJ5+bg+OLR3cF3znYqcw20zUbKk4C8=;
+	b=yDNqx/kKvmTei0/IuY3z8Fdf7RvHHnKpDS+W/YRx6zG7g052j0j+cBtWSKUaGIN0U+Oj
+	 0rEoLopZ5+qivYRcWpxcPhn13oD7ijd1a8uTCMl1MpB82ReDsFyTj69edDlKqc/wcwV8K
+	 oGXGGz9oPX2lXV9mC6r101R4I3v3GrtsM3sEnVvEqQ+2XNpro9gdQ7NfhzkdmryAW22la
+	 QfVbaCzxDGmI6GxADrPKcQjwWDGT93z4rH2efc3x0QGS7JKBE9n/CfRfrzviWS7YedTj3
+	 LF+krVKphHnJew3fQQoGMKVAppVkA5INMV1r5vT17TeEGllYP4Vd7ULk8bTbMMA9cfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7P9l9GL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AKTh3sml;
+	arc=none smtp.remote-ip=95.215.58.185
+Received: from mta1.migadu.com (out-185.mta1.migadu.com [95.215.58.185])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2BD3D606A31D;
-	Thu, 17 Dec 2026 01:05:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B70E606A321
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 01:10:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B70E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7P9l9GL
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1AD1A1F00936;
-	Thu, 17 Dec 2026 01:05:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797469503;
-	bh=aKplhHbRuEkV6wUTMpVl8YbuVsphxt2raNH51L2kraw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=I7P9l9GLJoz/q3gET5JrsDrfmcAS0Hzdv2sQWeNhUu9Y6wXEBgprFOmTU0HBhI1OB
-	 rXutNdsGRaM5zGLXI6BX7X6NyyOaK5pzC00a8j2M3tWszFcFAxut8TapwBCIKNq4xp
-	 nWvT3rPJCeKvEn7FNB2O+p6nimgVDMCOyP+pK2/iG7+4X2c8XMGC3r4CAFyB47MtMa
-	 HFbVzVo4U4QT4DDmF97zXL6/dCHiw5+uQ1l86ikjF+rltudq9+ANtucOnCiih5N+f+
-	 C4O2Wenv1pEwxM9ufSBngRX6Xz4+YjIEsPYYdXQLOFpyHxJyg2+Z0dWk3VPR633kgZ
-	 hWr0pHC8cOgVA==
-Date: Thu, 17 Dec 2026 03:05:00 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: keyrings@vger.kernel.org, Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
-	linux-crypto@vger.kernel.org, linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v4 37/37] selftests: trusted-keys: Exercise TPMKey
- policies and key recovery
-Message-ID: <ayM1PIftC5UehwQb@kernel.org>
-References: <20261217000802.3450604-1-jarkko@kernel.org>
- <20261217000802.3450604-38-jarkko@kernel.org>
- <sashiko-outbox-274265@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AKTh3sml
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=PUvbaH+o6craQeas5cnjKDXGV0jpPhFqhrZcX0zjfUI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797469803; v=1; x=1798074603;
+ b=AKTh3smla7Ba0vH8Xo2snsFBj1wl9OwZs7jLXdc/AD9HskwAiIcVj5VZe7jPA1qHc0xkCBy3
+ mPjUxWiRi6djm2UNxPBLRj50/wvjucXazmbs6gb4qUgqKajTVWUQQZOIC6YlVaH9AH+PzqFXwxU
+ Ag37olPUqZHg2xe5cfL336/4=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 61581805eb1f9589;
+	Thu, 17 Dec 2026 01:10:03 +0000
+X-Mizu-Trace-ID: 61581805eb1f9589
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <046a8963-2006-4a90-89db-329028be6b37@linux.dev>
+Date: Wed, 16 Dec 2026 17:10:01 -0800
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -81,29 +58,71 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-274265@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v2 3/3] selftests/bpf: Link an outer map ahead of
+ its inner map
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <20261216223623.1795514-1-vineet.gupta@linux.dev>
+ <20261216223623.1795514-4-vineet.gupta@linux.dev>
+ <sashiko-outbox-274128@kernel.org>
+From: Vineet Gupta <vineet.gupta@linux.dev>
+Content-Language: en-US
+In-Reply-To: <sashiko-outbox-274128@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 12:34:24AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 5 potential
-> issues to consider:
-> - [Medium] selftests/trusted-keys: HAVE_OPENSSL3 probe omits link check
->   against libcrypto
-> - [Medium] selftests: trusted-keys: dm_crypt fixture pins trusted.ko
->   before lifecycle
-> - [Low] selftests/trusted-keys: config enables DM_CRYPT without
->   CONFIG_MD
-> - [Low] selftests: trusted-keys: recover_key() fails on preloaded
->   non-TPM source
-> - [Low] selftests: trusted-keys: hardcoded tpm0 paths break after
->   rebind_tpm()
+On 12/16/26 2:44 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] selftests/bpf: pointer-to-int-cast in ASSERT_EQ() in
+>    test_linked_maps()
+> --
+>
+> commit cd50f8e4a0cfb48bde3f76de4a3e45a7c948dc3a
+> Author: Vineet Gupta <vineet.gupta@linux.dev>
+>
+> selftests/bpf: Link an outer map ahead of its inner map
+>
+> This commit adds an outer array-of-maps to linked_maps1.c referencing
+> map2 from linked_maps2.c, and updates test_linked_maps() to verify that
+> the outer map appears before map2 and that slot 0 holds map2.
+>
+>> diff --git a/tools/testing/selftests/bpf/prog_tests/linked_maps.c b/tools/testing/selftests/bpf/prog_tests/linked_maps.c
+>> index 85dcaaaf27750..76de0a597891d 100644
+>> --- a/tools/testing/selftests/bpf/prog_tests/linked_maps.c
+>> +++ b/tools/testing/selftests/bpf/prog_tests/linked_maps.c
+>> @@ -7,13 +7,30 @@
+>>   
+>>   void test_linked_maps(void)
+>>   {
+>> -	int err;
+>> +	struct bpf_map_info info = {};
+>> +	__u32 len = sizeof(info), id;
+>> +	int err, key = 0;
+>>   	struct linked_maps *skel;
+>> +	struct bpf_map *map;
+>>   
+>>   	skel = linked_maps__open_and_load();
+>>   	if (!ASSERT_OK_PTR(skel, "skel_open"))
+>>   		return;
+>>   
+>> +	bpf_object__for_each_map(map, skel->obj)
+>> +		if (map == skel->maps.outer_map || map == skel->maps.map2)
+>> +			break;
+>> +	if (!ASSERT_EQ(map, skel->maps.outer_map, "outer_map_first"))
+>> +		goto cleanup;
+> [Severity: Medium]
+> Does passing struct bpf_map * pointers directly to ASSERT_EQ() break
+> 32-bit GCC builds?
+>
+> ASSERT_EQ() in test_progs.h casts both operands to long long for %lld
+> formatting. On 32-bit architectures, GCC emits -Wpointer-to-int-cast,
+> which fails the build because BPF selftests compile with -Wall -Werror.
+>
+> Using ASSERT_TRUE(map == skel->maps.outer_map, "outer_map_first") avoids
+> the pointer-to-integer cast.
 
-This is good stuff because it is shows that emulating also application
-alike semantics with recovery etc. gets Sashiko hits. I.e., I consider
-these Sashiko comments in that sense as plusses for the QA side of this
-patch set.
+Agree. This will be fixed in v3.
 
-No rush to fix them.
-
-Br, Jarkko
+Thx,
+-Vineet
