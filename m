@@ -1,87 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536491;
-	b=3VIqVv+CEiKkGasIHQSPJTPTRwW16M/kx6yh4VFZh7u/L66BRwDiiSIrW+DnK43tNffq
-	 fnOHATYvhAA4K+fSqjJVEHo9uK8PBjTXq0QomHvjA0wO64ubhOkYAEgAlXaUZTFYArQd/
-	 c5gcMMF2mRoEg24rIM6z58JqUuF96zZa5XcYwLJ7c9hEoLQo9Q3bCD7j++sLWCnPy02W9
-	 ldoT4jczD4a7fVkVl3LDjxzWtCEqIsNXUlBFnqoz/81aWd39hrXzf0pGwoYMYpgmPw16w
-	 VgaKhnYnmU6G4JoYI2km8kZsSGaDEGtZ+72BXbyaeHg0YDAx1ztmkLyROUjowXAOpPA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536491;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797538247;
+	b=P1AVYe6BCcJanahdK8phh+NYYGF7lcYsPFiagzJDEd1ObShijUjIhs7mNV5Wx1ny6aiR
+	 EhoxJOdrgpPG88i85FX4h+7JtuCbNJqIO1zhEx4MKCCUrxduIgbV6tgssNpeunud+RAdl
+	 Gw7WurL91h/P8ig5qBZ1slykHFIBVTNo4ltQ92cUboi2NMD0065XCkh+3VIo5xaggq5Jb
+	 uuaXK89szAU6egXZRW0eER9cZAgaQ2hzyvdFnTdCIsCt90PYLvK89fd6X2mYV8r622kVQ
+	 pEaGw2fFVjP3i+TiZb9FQJVvCHgX4GPXW806mbhbT3dtl2eThrYZLjZWRkZg13qBCRg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797538247;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2F+7m2c3IQdhyf8jHpox4NHpUOCXBgQrR/kAMxS2rbE=;
-	b=QLPhO9KU62eOZLL2TR7Dddqag+AYVeNPqB3EL5HFVSwBev53uiVmlwy8IexYcXyzhBGv
-	 UKgRYzszChIUYXZW2UEAM3u0NBDbadBFUgjLHskvimjcUhU8falFMUu2ghv3wccclT3j3
-	 qOvZbottJm8JD1gA+KSCM7BnOZ9tyWpBfYeEgvhEVO8icFB8c6qm5cjOoSq6KSzPo+Iim
-	 plzMU+xRVDuQemnqaGpOv84c0AhVRkvC7jHBWGps7443kOSlTSsLQM8sJ7I9Rdxf8vsNU
-	 l+SBrD49jap9q1fE3q2gZjhNfUE2i5SdHYf2eIbCIRXovckuaHSIdDQffvt4KFExdBg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=+Mmb+rOOlvc+3HSiLjhpzT8FH4QF397jIC3plYMA1f4=;
+	b=L6YLumrM5mO7WT/nN61MCC03PBbrsg3e95qJn2GHnPXT2O/Yy120yW8iMS4If98H+8CU
+	 JNOu2mbPAUk3GJsvld0byZOAnhiYUjn1T6pqF2LNScC/PgKdzsNdQopR3OFZUdZX+7/Lz
+	 FtoucVGyupDmaHe9WV6UXzxcI8lqe/8wNk+rPafVOKLJ9MdM1Z3txm/TkCmriDx+lMOuk
+	 bePHUZN1ynWFyS159luG9kj/PYPrvvYEL9jPSLGBvxk+THwZECiy03nZZNEuDy3LJmU9U
+	 SaS9tPLgpt+3wnvV7GKvTviubtycFH3eb2z3BtmPbhSqiLMhLSPuZYLrv5DLGJ43s6A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0Von96S;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mWyJ89Cx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CFD606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 19:41:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77CFD606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 574CA606A323
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 20:10:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 574CA606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0Von96S
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-48e09aa5264so725078f8f.2
-        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 11:41:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mWyJ89Cx
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c3a76cd7f5so944002e87.2
+        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 12:10:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797538245; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gGIcBLSyI5itATyE3vmcXTIXcEVGXAj9YIDQ8KySHPgmbVD8P85gk0y519CO1pp9bq
+         Z7+Jv8M1W9yAxQYPizQSKyZcKMV8b32tCwt/nSmIzFefsAR6n0HaL4pRa5kMb2ze9c6b
+         DBwCBLXnUG2IaKBqqVa5pIOIf1mGO4yKN4sI/oBdraqvJx4AQxjny0lNuY5SnLscsTAD
+         XH5L/i0c6LhEAw6wudZU4EOAjGQz/BpFo7ku37gsMUKrl9AAkULU0XzPE8z2Mw9sHgWM
+         bEmHnXCWFVNbVFRON0bg0sfKaMvY2BvG+iqk6bCjjLpQoqIz6QWePEwUrlxaem3VeVNH
+         r4hA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=+Mmb+rOOlvc+3HSiLjhpzT8FH4QF397jIC3plYMA1f4=;
+        fh=lREKCon0M+dDDn6DAuNj1KIcXWYYTatyh/xvZzeuBFk=;
+        b=FyOj9EUCbN0Dc6LOg+pcZ2T1SXk3FyIn1gV6zRTfMkLTS7fiUVsryYPScHhBwB3FwZ
+         jCQREaAaWM4UtZ+/9Cw2VyjfsDcxr1STxiQBLRbE9ac8BovEeN/fXEi7vuayn/voWv1Q
+         FB7ASnDh1kQ1J0B9CJWFiZzrrFPd7BXtNSEIdNAsBU/VzUbTFjqh9jvGta2MRK1ar92O
+         u2i8Px66jB3U9TItUxYIUIce812C8oATyugqkIZ91/+zbcjm+diNRZAPZxqVs//VDv3e
+         /A1wq6Qsn5VSwpo7wFiuEL7Amtu3rhs+w09HxpNwhzba//v4aOz+3hqy0QQ/OklJFuKB
+         wXAQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797536490; x=1798141290; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797538245; x=1798143045; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2F+7m2c3IQdhyf8jHpox4NHpUOCXBgQrR/kAMxS2rbE=;
-        b=h0Von96SyMdgzZ75M4tnIYheCFA6j6Z+qAMnuxs2dEcH2OA+/ek6VZY5AobQKY8jgW
-         wJsVGs4472X/IUAIje6WjTrkoVX9B/FXsiOxrhZfpPiz4IN+LI4KVk34cISxoCbl4T7U
-         kcCadbUj3FaJdfWk9V4EZpghrU0Uhf10m0kxjiUPq6wiSHT1R2sWoLXt6j0YmZkuGflv
-         yJ1ABhR3j3D2ZVuqYx/8w6uGpJkA64jWGJPXJcjfv5Yerf5AlZ05lHPrT+hKI9feCpSX
-         3osbnA3VTrTXdYWqUZ096RrRrcOviuQrMoI4JzgaHX0eIp1FK4yuQ9O7GdpoYzo5Y9qk
-         rMqg==
+        bh=+Mmb+rOOlvc+3HSiLjhpzT8FH4QF397jIC3plYMA1f4=;
+        b=mWyJ89CxmK4qLFYDXN8EG24aTd8JjuWmyny5VC/5sp0Vc7V2ndfLcAW4yzXaOOtRVb
+         Rk7BzS7wjiB0FtHDm4v5/BqA+CCHuDVQ03vVE2BmEgy5tbzTcPiC2xYaoFHPHFMG+ULU
+         r2N0Vb7dJPyh3QTSm9ZI6uxjo2USj2dwx1MVVoIC7C70im2mPbDDBhUnt6CoNgM+4O3c
+         LFdjkKqSznmnPBP1C6oRIb4imiWt22LdzWd3CyFEuLZ/Y/nilt9Ra6Kat34PnMNCaLIu
+         5v0z3zoeTyGC8d3ZDt64mPUbgQoR2xXq7f2QjMZroeTwYoRCz7jNjwGuioPM8NUiizn7
+         e3lw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797536490; x=1798141290;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2F+7m2c3IQdhyf8jHpox4NHpUOCXBgQrR/kAMxS2rbE=;
-        b=DdkOcomqHMmGfDNARZfeip/WQnWQVDvLcQmuEQ619XJ/Tk6uya91D9xGgxRpMTxGgB
-         XLKZntdPWHQgU+E/EOx+bhl5/RZW1WwPSXZA21vC6muKgLoXns1nzKjyP8QaItH+28WT
-         7QKWDf4l3U2KfHGJZXf4lmkllPwCyTYdF84DgaQ8apgUDsemVh2c3fmxb+a/xmBkhcNE
-         jU6mIAL5+9WCxaskwDnG7bOyibzzs6tEygVte0ZjtCBNKwbkm7PE9l5m1M+ifxxcahaw
-         anRE0Pu/wjJn4WAJezpDVjUQA0bCrQXSFWOR5F3wLnglKnZX9+P4aEVPCVrb+jjch/OK
-         5HhA==
-X-Gm-Message-State: AB4q+uHl8akqfwksdhq1r4NOiGEjTPF3fEK2cwWhryGuz+ywOGc5VBBa
-	VtSq3alhiVV7yVO+QQMtTWfOXfDpUoi97WYmOPoxMEOWybFFo65cpgagi8vcVuLyYU8=
-X-Gm-Gg: AZFdTZfxVWFUXXvlkARJFkqwiE4HkUxdunpHk4JrPY/v5VI6NkKI/Ypmyp2SRavUNJF
-	IE36GM1oO7EPndsodUxTYsZUSgGSxSMfXtr5thLOPCOEMVlgq+9RsklnL1l2CAyvVEW0S+o5DBQ
-	n7pm2AMmn2x7FeqYJgprbjoSCkgQEn0GJmwg04GWy44J6JfpGGfDmU9BLp8vwXFXEQk31OO15xC
-	CEmtIleuwd05PaccJAYAzM1Q70/w6abRJl5g7omF1gePxmIeGLrnSs/qM1YXANX8SS/WG2BRa1i
-	xrSXuB1ck2g3QnJyHey9im3NPE+tkiKRgfTjlBG+6+XHxM1sV0OtxlOYP9/pgDuIP5R1FBWuLPr
-	LlUM6Msj+A7QqI5KOGHWGu2om5RaAsvHOAtBJ8YK3C4PqRy003AHdTOBayrnHfw2i3ErL//Vw5z
-	qjW15/oru6RMWKuoi+om3A1VLxeT0M8nmwW4H7RXvfjt8no85o34D+159UynrG99UNUnLfwwuhC
-	bPpZodcWz7IHFe/aC77DP4zQMmrCbfOR1Ebnq8QoEK+ZTFFVGDGuc/tbFhWl9Da8uC0j5LftfDb
-	cDI7MjkR2UUy4lRFq/wQDfyjJVxN9AOfeOFX8C6a4dXQmfueJY5Q+GRfJkDFQT1+FoZBjbi6H5+
-	NUMfPZ1QQBOTr917QXom+xd+/KBzXJmFVgA==
-X-Received: by 2002:a5d:5f48:0:b0:4ec:afe8:b04 with SMTP id ffacd0b85a97d-4ecafe80bcfmr3308796f8f.45.1797536489786;
-        Thu, 17 Dec 2026 11:41:29 -0800 (PST)
-Received: from ?IPV6:2a02:8109:a307:d900:b770:388e:dc46:de13? ([2a02:8109:a307:d900:b770:388e:dc46:de13])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41d11dsm17651726f8f.44.2026.12.17.11.41.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 11:41:29 -0800 (PST)
-Message-ID: <f3995464-8bbc-400c-bd1f-5402a90f309d@gmail.com>
-Date: Thu, 17 Dec 2026 19:41:27 +0000
+        d=1e100.net; s=20260707; t=1797538245; x=1798143045;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+Mmb+rOOlvc+3HSiLjhpzT8FH4QF397jIC3plYMA1f4=;
+        b=eRgdhdqOtrSVUTodwGCNYwL9JIIz+77yxydSYIlSlBQWjk0aTid/iRVsLoviyZSCey
+         UlGhGx+xJhmuYhljSJqJhqcEheO0cCRTFshcAJdQou8l+sFqsFyLp1TUmdAijivEg/sU
+         nAHGD1n9YLXvPGHUF1r724zpeBkPkwWQK9egEWLaPHv+07yF5UsflJRsJ/noZ7/y/+l7
+         DeA+zKZ/XzFM0OJFrZAz2YATlrobJflPYTq+a/2rPf2bwS2i1BiZnM7K6EQ90R6htjSL
+         JOpd+k61vEV+fezrY4LtUPFGXyWw+ap4eW5d8d2M2gvLka71MeE3BTy3S+KFq1UrC4GQ
+         uzsQ==
+X-Gm-Message-State: AB4q+uGQhOBauXhyjZBOiCL3jv9tQx2NNyfRcdGBxwHYmZN9LydGbYFD
+	R4kci/W/C+uxKBztnvFYBADFwSW6GKuExbYPSPN/1tqBJjtoeOaRlqfa8sAMZvA8KiasMkFLeH+
+	YcjQDhDOltQz7WBqytRulPXR9A0pGYEJesUb1
+X-Gm-Gg: AZFdTZe4llA900E3rqLf2wT3aTvumGqAYVv5iYh+MSi3dI1DZB4kNtiubQngYiAmQ8I
+	vXJGtORgkS2fI2v7QF4MvFS03qeVP36xnOOy1P5rRrysmdn7+AB7mmash/PAKFE/4gw02rCNMYQ
+	FxNzZq/v4TsnHRjlyAMbqqqus5rEEdk66LR3VFVT17GRQQeos7Tuu4JdG4dQ1aKRG2Qf8xzp4c2
+	+jhabm5wLznllfnwt4mky4NOMuNSZo4CxVTLlZGkKsa4H9iYCAKj7954aYTT76+W/7hEyaQKdJ5
+	v+PTIDIwSRipXPfH58uPYFUYKFjTn406BGVJvDC8yqd8GfOVMgvd+TEAkpR2z0Elnb9il8iqZLr
+	6NSjT2NVh+IfduUEKJVhv7NA/AGzzSh/hjgmba3Rao81hlIJVsHEeyGvBI40QxMPF2MyNinxu5P
+	48stMj7YH+XDLCuIMNGJEAxZCHk4VHNkUYDiCf7rrbAKiljC9dIi5nZkEGusT9zQzdiTR2cMG9o
+	kIBiqNNvDdBAkTtSJCa1JADfURe8V82+pKOHGXmALCJYfViuhBh28cIQgkj0nEK1L0gjcYjD0h+
+	Ig==
+X-Received: by 2002:a05:6512:6191:b0:5be:3c86:f24a with SMTP id
+ 2adb3069b0e04-5c55af19dbamr891421e87.53.1797538245261; Thu, 17 Dec 2026
+ 12:10:45 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,130 +105,46 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 5/6] bpf: tcp: Prefetch values of hot sk
- storage maps before transmit
-To: sashiko-reviews@lists.linux.dev
-Cc: bpf@vger.kernel.org
-References: <20261217-sk_storage_prefetch-v2-0-20d342ea2f4f@meta.com>
- <20261217-sk_storage_prefetch-v2-5-20d342ea2f4f@meta.com>
- <sashiko-outbox-275796@kernel.org>
-Content-Language: en-US
-From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
-In-Reply-To: <sashiko-outbox-275796@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261218-c1-rwx0-prefetch-v1-1-b52fdaeda8c5@gmail.com> <sashiko-outbox-276051@kernel.org>
+In-Reply-To: <sashiko-outbox-276051@kernel.org>
+From: Shanay Soni <shanaysoni12@gmail.com>
+Date: Fri, 18 Dec 2026 01:40:26 +0530
+X-Gm-Features: Aa3M54o87lZG2Cw3P22yfrqoWDqaSCXd0egMuo-_7-QXQTYtVlxSimTd_K4tW8k
+Message-ID: <CAGzeZ4agYPm2uZL2EVbZxVUknb4oMn6=MWbHnqXdfxKz7HBVvQ@mail.gmail.com>
+Subject: Re: [PATCH] KVM: x86/mmu: Don't prefetch gPTEs that would create
+ RWX=0 shadow EPT SPTEs
+To: sashiko-reviews@lists.linux.dev, seanjc@google.com, pbonzini@redhat.com
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+On Fri, Dec 18, 2026 at 00:57, sashiko-bot@kernel.org wrote:
+> - [Low] KVM: x86/mmu: RWX=0 prefetch check always false on CONFIG_X86_32
+> - [Low] KVM: x86/mmu: ignored EPT bit 10 bypasses RWX=0 prefetch check
+> without MBEC
 
+Thanks for the review. Both points are correct, but they apply equally
+to the two existing users of the same expression, FNAME(sync_spte)() and
+the WARN in make_spte():
 
-On 12/17/26 5:40 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] bpf: RFO prefetchw() in TCP sk_storage prefetch hooks bounces
->   shared lines
-> - [Medium] bpf: unfiltered sk_storage marking adds per-TX overhead for
->   non-egress progs
-> --
-> 
-> commit 703e34748a6b72167d861da9d8f09b0969bedf3d
-> Author: Mykyta Yatsenko <yatsenko@meta.com>
-> 
-> bpf: tcp: Prefetch values of hot sk storage maps before transmit
-> 
-> This commit tracks per-CPU sk_storage cache[] slots accessed by
-> bpf_sk_storage_get() and prefetches the corresponding storage elements in
-> __tcp_transmit_skb() before ->queue_xmit(), clearing the per-CPU marks
-> every 256 transmits.
-> 
-> Link: https://lore.kernel.org/bpf/DN8A36W906WG.1BTUYRC2FIIR@gmail.com/
-> 
->> diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
->> index 875fff681869e..a98445e191e7f 100644
->> --- a/net/core/bpf_sk_storage.c
->> +++ b/net/core/bpf_sk_storage.c
->> @@ -39,6 +39,45 @@ static void bpf_sk_storage_key_fn(struct work_struct *work)
-> 
-> [ ... ]
-> 
->> +/* As in a lookup, the RCU read lock keeps the storage and the elements */
->> +void bpf_sk_storage_prefetch_hot(const struct sock *sk, unsigned long hot)
->> +{
->> +	struct bpf_local_storage_data *sdata;
->> +	struct bpf_local_storage *storage;
->> +	int i;
->> +
->> +	guard(rcu)();
->> +	storage = rcu_dereference(sk->sk_bpf_storage);
->> +	if (!storage)
->> +		return;
->> +	for_each_set_bit(i, &hot, BPF_LOCAL_STORAGE_CACHE_SIZE) {
->> +		sdata = rcu_dereference(storage->cache[i]);
->> +		if (sdata)
->> +			prefetchw(sdata);
->> +	}
->> +}
-> 
-> [Severity: Medium]
-> Can prefetchw() here cause cross-CPU cacheline bouncing on read-only or
-> RX-only sk_storage elements?
-> 
-> On x86-64 with X86_FEATURE_3DNOWPREFETCH and on arm64 (prfm pstl1keep),
-> prefetchw() issues a write-intent RFO that invalidates shared copies on
-> other CPUs.  The same applies to prefetchw() on storage->cache[] in
-> bpf_sk_storage_prefetch_cache(), which is read-only in steady state.
-> 
-> In full-duplex multi-core TCP workloads where RX and TX run on different
-> CPUs, every TCP transmit steals exclusive ownership of these cachelines
-> from the RX CPU, defeating the prefetch and adding coherency traffic even
-> for maps that egress programs never modify or never read.
-> 
-> [ ... ]
-> 
->> @@ -270,6 +309,7 @@ BPF_CALL_4(bpf_sk_storage_get, struct bpf_map *, map, struct sock *, sk,
->>  	if (!sk || !sk_fullsock(sk) || flags > BPF_SK_STORAGE_GET_F_CREATE)
->>  		return (unsigned long)NULL;
->>  
->> +	bpf_sk_storage_xmit_mark(map);
->>  	sdata = bpf_sk_storage_lookup(sk, map, true);
->>  	if (sdata)
->>  		return (unsigned long)sdata->data;
-> 
-> [Severity: Medium]
-> Does unconditionally calling bpf_sk_storage_xmit_mark() from
-> bpf_sk_storage_get() add per-packet overhead to __tcp_transmit_skb() when
-> no egress BPF program uses sk_storage?
-> 
-> For example, a sock_ops program called from bpf_skops_write_hdr_opt()
-> just before bpf_sk_storage_prefetch_values() in __tcp_transmit_skb() keeps
-> bpf_sk_storage_xmit.seen permanently non-zero on that CPU even when no
-> egress program runs downstream of ->queue_xmit().
+  if ((pte_access | shadow_present_mask) == SHADOW_NONPRESENT_VALUE)
 
-This is the limitation of the design at the moment. Potentially we can
-set a different helper for the programs running on the transmit path.
+This patch deliberately mirrors what sync_spte() already does.
 
-> 
-> While seen is non-zero, every TCP transmit executes
-> this_cpu_inc_return(bpf_sk_storage_xmit.round) even on sockets without
-> sk_bpf_storage.  That disables and re-enables hard IRQs on architectures
-> using the generic per-CPU fallback (all except x86, arm64, and s390).
+On 32-bit hosts, SHADOW_NONPRESENT_VALUE is 0 while the EPT
+shadow_present_mask is VMX_EPT_SUPPRESS_VE_BIT, so the comparison can
+never be true. That holds for sync_spte() and the WARN as well.
 
-this problem can be fixed:
- 	seen = this_cpu_read(bpf_sk_storage_xmit.seen);
--	if (!seen)
-+	if (!seen || !rcu_access_pointer(sk->sk_bpf_storage))
- 		return;
- 	if (unlikely(!this_cpu_inc_return(bpf_sk_storage_xmit.round)))
- 		this_cpu_write(bpf_sk_storage_xmit.seen, 0);
--	if (rcu_access_pointer(sk->sk_bpf_storage))
--		bpf_sk_storage_prefetch_hot(sk, seen);
-+	bpf_sk_storage_prefetch_hot(sk, seen);
+On bit 10, FNAME(gpte_access)() sets ACC_USER_EXEC_MASK from bit 10 even
+when MBEC is disabled. So an R+XU non-leaf entry over an X+XU leaf
+gives pte_access == ACC_USER_EXEC_MASK: the new check is skipped and the
+WARN doesn't fire, but the SPTE is still not present from the CPU's
+perspective.
 
-> 
-> When sk_bpf_storage is present, every transmit also makes an out-of-line
-> call to bpf_sk_storage_prefetch_hot(), enters an RCU read-side critical
-> section, and synchronously loads storage->cache[i], which stalls transmit
-> when storage is cold rather than costing just one prefetch.
+I can send a v2 that adds a helper testing for "no hardware permission
+bits", which takes MBEC into account and doesn't depend on
+SHADOW_NONPRESENT_VALUE, and uses it in prefetch_gpte(), sync_spte() and
+make_spte(). Sean, Paolo, would you prefer that, or keep this patch
+minimal and do the helper as a follow-up?
 
-storage->cache[i] should be prefetched by that time, so not cold.
-> 
-
+Thanks,
+Shanay
