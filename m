@@ -1,32 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514803;
-	b=m/9Ir1CinSHeAGmQ4H5WHBHYksE4CBKGVwrZtAQ59Khnum977skJTOaUJF77g+GlDiAL
-	 q9CFQ4E6hlzJgdCfht46PLzAA5aYNaoPOA0W0i+2NoFEmepuFZbjq25/XFfeotOcrJSyq
-	 m7Y5AjtjutWhaBaozxIR98UsTyz7vCJ0cHEoCbMk2BhY/cxl34HtSm4S/ffgoVQYRaEAj
-	 8iXDW+m4rZT0vwSaSuwr4fEe5LeV0rB7moXVCWVRUCW+iJsUaWgB/RbRBSd09o/YQUR9D
-	 6TaCwG+YE1AjKBEn99R8739npMdfw9iNWtLikI89NLCWoBtPwwU2ISeORrccISoDDdw==
+	t=1797514937;
+	b=0eKn9jYXrMIpDXQXVbQYeYTOTflcM7nvf2RGSGvG59VoExbY+jx6fw4HU9rJ/XeATRkf
+	 o2mVbTY3PcV/c3FvJnrFMOyXU3g1CerVUzJ3dtIrI1Mjq/Sw7B1kP+Bb6SNeuZ/qy86CX
+	 Jdg2OOXSWe44W+3pid11S3I34jOiOIeXJyT8IwDOX9oaakkueQNfmQgiFe6/H4jD9pCNR
+	 bMivgZFCb6u1/5HL4dNUouoV+yfVIQ7kSzlZQX/KgBKx3Zp1eMmqWfoM0QxKJBpMeddgh
+	 zD48wjZnJwi6kR2uD93T2y/Wq4n5NblT0bCf+raxxKHimM0svFmzAftpDTod4tQl3Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514803;
-	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
-	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=y2H1wuqXffTgwauBJCzgmlXcMnwrMgv4LyXzc1v4jro=;
-	b=spwZ+BueZVwWBEDX4Bg0oai7JxXkKFd+v8AGBmfwn0w7/55Lc7eyaP1Uo7LXUxEecYQE
-	 BVGNft0A2tf61P1HmmF0/S33MISpR/5qyDM9NB4RtJGV3kqsxx5QhKpfy/6/5ZVvtaqjy
-	 yoU++uwaURTZzRsTv3WuLEi64ZhJa7sncWBakzvU8J2324J0Ni5eHqswud+hdZMOLN/IQ
-	 bT5sfYUMdWmABpqbymRTeoN3bQ/CpfvN/DxICZMj+KFV593fGl2oW0j55CXtoi7enkDhv
-	 mzeimUbMxADTYbtClBK2q+BEnJXzwmWTIIaWO1sasJ/teYBE3GwpkDKAiSSH4Mkkbfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514937;
+	h=Received:DKIM-Signature:From:To:Subject:In-Reply-To:References:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=h6DEdui2zfuRDoJtKwFrMVncBNtX8bWFVyezmOCLoP0=;
+	b=N5Y4YV4nHGqZ6m3ugJ45QU09I8m+N6LPUe4F8cNtpZol6qMU/aGlkgxYgVNm3tlnq3wp
+	 koxb0ZMLZRsagyJAaWoQjq+oTeQaC1lCnWbsH2q2P4U0getvNYzwTDi5k1izSspsKh1rP
+	 53vF1V6ntCFykr0njHrh36wHs1CfF4BMKvJ+ir90BZa5YIP2zhlJw8LVvrifgMLOaQR6l
+	 lHlNm15SFJOrAWH+616FbwNPPVjIrTteLmndb2jPMR15nw9xw3sR7XekrDHVuERd1v6y6
+	 UTayWBGAWCSU88jCZ4xdshEZKCzkrwiy9fCiX0Q9nh6s66SNoY3dCOED8PK6TYqt4UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zt81P1vB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 957F7606A31D;
-	Thu, 17 Dec 2026 13:40:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F89F1F00936;
-	Thu, 17 Dec 2026 13:40:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15B8606A68D;
+	Thu, 17 Dec 2026 13:42:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zt81P1vB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC0C01F01565;
+	Thu, 17 Dec 2026 13:42:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797514937;
+	bh=h6DEdui2zfuRDoJtKwFrMVncBNtX8bWFVyezmOCLoP0=;
+	h=From:To:Subject:In-Reply-To:References:Date;
+	b=Zt81P1vBZfF3SxOypzPpMjIdz7lWl2lGe6Tz0oQvwJwysXGoPm9NCfyhHvFJ7iuLz
+	 CpERKYGpR3hFlUH+WVfU9MPBJfm0tqCSC1ib9xlm8ZFWnDNrzlWDwuPk7nfsgbef5e
+	 lycmtDVwdBp9yS10duzV1xaC2DkcVw96wRJBpSYJAv37vw4dub2ocrjwt0C6DbuP3E
+	 AGy1312RvxpZHAWWdYXZos7S81Xmxy1rnHy8YqyhdPKxjC9fJemh4p6rL5Wr0P/WYJ
+	 /ZSvA5AlMaLxF6CwlfouIdLwUydDlQQMSMK+TGk9FVf/dz5GKL+mmeevSIoi2o3W/p
+	 W1e2ZmvCmnqng==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+Subject: Re: [PATCH net v2] xsk: use pinned UMEM pages for zero-copy Rx frags
+In-Reply-To: <sashiko-outbox-275045@kernel.org>
+References: <20261216102400.1409776-1-bjorn@kernel.org>
+ <sashiko-outbox-275045@kernel.org>
+Date: Thu, 17 Dec 2026 14:42:14 +0100
+Message-ID: <87o6akowg9.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -36,46 +56,39 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 10/12] PCI: apple: Remove MSI parent IRQ domain on
- probe failure or removal
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Lee Jones <lee@kernel.org>, linux-pci@vger.kernel.org
-In-Reply-To: <sashiko-outbox-264086@kernel.org>
-References: <20261211162734.32596-1-lee@kernel.org>
- <20261211162734.32596-11-lee@kernel.org>
- <sashiko-outbox-264086@kernel.org>
-Date: Thu, 17 Dec 2026 19:09:58 +0530
-Message-Id: <179751479855.62896.5026221456733061566.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=555;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=lWHJLeczuOyPPFZtivBC5htNwPhEkpGC4oLbl7iAcxg=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrI+YxPiWI5rM71fQRLfZcPJKxDM5XFj4HkPSxG
- UbzkME3q9iJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCayPmMQAKCRBVnxHm/pHO
- 9YzNB/40HAVyLCNVi/uZbnVDqqOJrwlYcTtGnH6vMsEb9oiNdYPqiXL1LN6GpIoe90W5XWqUtYG
- FEq1FWeWo6iH/ZJjNW2PRC6HC/knK0aVI4QwLo8fi3fsOQBHNvHMMrCRTu9IQ6cPNZFwS9qkwDx
- isvCLCpZRNrmIe0sZKmDvkGd/uXhNH3EroH0WlyLANLCWpm8Ejuamjt0vtbCvPjkjq1AMcMTpY0
- 22IsW6ujN85+8slvfCDKKpuiOXGLaN6962b+Vy+6BM0YYX+ye6I5/9nTGO+crKHO0jTVjQE1uam
- m1ho4O8H2nQ/E+57Iu+ZiTS/rMokrA4Gw1ZZAcyVlMu5YNYV
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-12-11 17:15 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [High] PCI: apple: module unload removes active MSI domain without
->   remove callback
-> - [Medium] PCI: apple: irq_domain_remove() runs on rmmod before PCI bus
->   teardown
+sashiko-bot@kernel.org writes:
 
-This driver is not unloadable anymore:
-https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git/commit/?h=controller/apple&id=352567057850fed58b5a430fa119ee20641cf5a2
+[...]
 
-So these concerns are not valid.
+> [Severity: Low]
+> Can this unlocked read of pool->umem->flags race with xp_assign_dev() whe=
+n a
+> second socket shares the UMEM?
 
-- Mani
+Yes. This patch adds two new readers, but we already have the same race
+in xsk_pool_get_rx_frame_size(). E.g., virtio_net calls it from NAPI,
+and a failed bind on another queue can write back the saved UMEM flags
+even when SG is off.
+
+We can fix all the races in a separate patch.
+
+[...]
+
+> [Severity: Medium]
+> Does chasing pool->umem and umem->pgs[] in xp_check_rx_frag() regress
+> cache and dTLB locality on the fill-ring refill hot path?
+
+With !CONFIG_HIGHMEM, the extra fill check compiles out for aligned
+chunks. For unaligned chunks, we only touch umem->pgs[] on refill for
+multi-buffer ZC when the buffer spans two pages after skipping headroom.
+
+That lookup can cost cache misses. I'd keep the fix small for net and
+leave precomputing CPU contiguity for net-next if the numbers warrant
+it.
 
 
+Thanks!
+Bj=C3=B6rn
