@@ -1,49 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510084;
-	b=IUuVTOY3CLwbpwl6jCwGt2lMtbG87O24tNNWGVfmfn0tv3BPC5nqxRAC8pvig0aX6nIW
-	 ve31+PGyysV6JokuCCHBwkUNMfZZK1yQhEZ5jL5WvnRWhoC9ZUFJHsD0JAykOatiefBQe
-	 zG0eV8SU1/8M0u2wwy6o0SqzoZpTBg/ugSdwqP8x+BKS7JyuYLbhTEDreRE10j8eRYt3o
-	 GdZqn8MCzFtWKbMIE85Rvl1T1qlBS6ZJhdqM/njuzeA8C2gwx6jhwLdMnahJgxJh4sFKm
-	 /4JPRI3qyAqcfpr0eaZ623TdmQtUpHUWDlNEBUHJ3A4fRkijUkenbM9RCdSB7C0ZOfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510084;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=HjQuhAL4XViaU1fzyc+aGe05jMzhy3ay5Df5mKonAHI=;
-	b=iZF/m6lLnakGDmwBhlHojX0tdU78dz8/QmMQbLNszji3ZLFKNSEyxhvqibT3CZ2EDd2q
-	 6SISHjnAWo6plGoHQqljKZemZ39mRPvPvIlreF4+s8DnV7Mk6oPnTqalhJcASbtU6E3ug
-	 OOsrd16zl/k2U5t8RzTE2hNBoz9iwvJWPpTXDicDJLIvHCiCNlCEkjTOLIMo9wtvyIqYn
-	 dEsM1ZK5abVbLDavDZF7g3g1rjyGx1bojTfc86QCsTPyCnHbT3mUUvqTz43w1k3KtGdgX
-	 vrtwviTXc1ANQWo0oIy3HaQelLC3HiIxyvZdRuHAeh1AvJxwsshnCxTgr+85RxcDSSA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GkBpwB9+;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 86BDE606A33E;
-	Thu, 17 Dec 2026 12:21:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86BDE606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797510106;
+	b=l/5cALxkup540426JyO1bmUJyXvUez0b7/GVSUO4g4T5UpkObJuulRg1/CBOerJWaHOO
+	 N0SA71h9VhttbTA9lhX55//TiAfnHUXuadDnX6zFBrecpcUNkRrRx/vsW3s9rOA5Ccgs/
+	 p4LyXt4EKLzA+Dq/hvYdzyakp+qEIRDQBnQ5+K9zRISR5bfOxx6LfvywQ0pSs0OqS0IaP
+	 5EKv/wS53i1tCMRMETlibrhhIjEiIPcRbAzkhAtyTwsLb90NH7U6lKT5XMzU4tNuCVau+
+	 1uKhoh5ZxjlBIeDnuDOkiHx1poKbDaegor3WVkNreVADi1GcwcVA88x6gqGv0YrFqOw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510106;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=C9u5Go3ptSH5V55jqchMb6/tiOKWlAc7pHM4HcR1lFo=;
+	b=QcNB4Ioj+pgZceGZBqg1IgjrfgyZhXJEkEy42UzuCFyuFcju9s74S02WT5wOltXeAabg
+	 dqRjVOUOxLSRsyI7ZI+ZuPRqCoVTBMsANkoQBBTYbQYVZHsBuwxaVGppacngYefeid86y
+	 o3yNdRxw2z1us+l+am0gDkeZpNddcwSRs9PclovMzy89Lt1y+V6KbCkPqTslCuKlQjVUZ
+	 HgnF6tQD6Y4kfiMxjU4SKSyhrWeO+eLuXpzLSzs0XPOqjSY98wEdEwJFK5YdbmbixNbeK
+	 sf5YvrHzkLN4PdZan3V5pZcLTgYinhd+JWeCXfLXlYnZFpqw47iOI+vW0ywk41581VQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VRbGZq8B;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E765F606A323
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 12:21:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E765F606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GkBpwB9+
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4024A19F6;
-	Thu, 17 Dec 2026 04:21:20 -0800 (PST)
-Received: from [10.57.34.6] (unknown [10.57.34.6])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EAFE83F628;
-	Thu, 17 Dec 2026 04:21:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797510082; bh=JeE9XAcbEHOVgvPc7UcbdnahhwqHcUuPfbMo8WprGNA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=GkBpwB9+AlREcj6FeKdYN0oEQKwPFZS6P0FjtnuOyYBsceCSSGBqXo5ucHVysby4Y
-	 QxDeT2knqoqE6ZTuASN0fQ0j+AbG/MH1z85IbQ/1DfOW4q1cbVX8/EKUL+PaG4jz8O
-	 /EjufgANDgSe7EGYMmzomarRAWuiLl0CXB1iUd+k=
-Message-ID: <9091b366-b5ba-4ded-916c-b9e2e86b176b@arm.com>
-Date: Thu, 17 Dec 2026 12:21:20 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VRbGZq8B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797510104; x=1829046104;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=C9u5Go3ptSH5V55jqchMb6/tiOKWlAc7pHM4HcR1lFo=;
+  b=VRbGZq8B2HN3kVuOLEs2ZGUtSt7W5DuMjAfVkJSY4by/ID5DByLRP1d9
+   wP/OAaPDZqYm+xK9mW1PWGdC44+hYGmwkXyYChjt7z8pA67TQAKf23MRb
+   3XWp2TMjl63y4YdDi5nIXEqA87bYF3iSNSfUP3Hu8hTnNUEMqgSf22PKw
+   0SjMDssbNXYc2HFMg4aUhcGCyZ/R19L6ElrGpz2mQNcrjCAazbVIg5ykK
+   cdrAhziK6FX+sroFyKHvl3I749K7rdxkSVL1Ohkrs8DZqGgr6Ma4sCmwl
+   gv9K0loQ+D3BieMp7Jn5MajThz+H4R9zbrquaA6kgubMjCMkTTpemLbEW
+   w==;
+X-CSE-ConnectionGUID: rOK3lrbhTJWPuwweJG1Hbw==
+X-CSE-MsgGUID: o30vrusgR7aw6Tk1JbiW4w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6657670"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6657670"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 04:21:43 -0800
+X-CSE-ConnectionGUID: faXfGT3yTzacWzxNb2d7JQ==
+X-CSE-MsgGUID: 0NCKIPuwRJ270PlHFEj/xA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17907306"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 04:21:43 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 04:21:42 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 04:21:42 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.26) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 04:21:42 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sFXjd1OBhMfNsvQChu9dH1ArmetmayDwBWMpU9AmgQlTJnXkgMvVwVmLecDmTsniEVN/mZdLPUDBM7RFMJDywbHhcSirCBKr2PacrDC8uL2iSiBZ29rVVvqqRpdhGUJSN7kq4QS9sOFndn64o1GUfiQIWbop9wVx8uPNyVvDIbz7UxLBpxSwmYDAeZBg9m1qQyanJd7r3JNUb8hIy4/dX6VNht/Mre9b5ic4t1ftEf8MGQ6FLSBaJ6Y5tYNdds16mg+g0wfJ499eC9cZlBm7MwrzXMcE3uQLfGoDQ0sSK+fH5aRdNmfn1dShNH37wTddBdek0Q0L7BF/H2Yr9D5zwA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=C9u5Go3ptSH5V55jqchMb6/tiOKWlAc7pHM4HcR1lFo=;
+ b=NAp7nsrs7t5AdwP/LDDJK7zq4P1FydzmjDGBiCCknPAcGxP7wto0FFP+ej826UFL2lu+k7oPxZNRdKSoP2zoQSueuD0l3q4fGm0dR/jD3LQPJ/Wdb8B56YiMPFCj633fcYz7ov5bHtiyAYTmbcgEWJbBFQw2XNLB3ZTdKnJEN+DqUkaDIq7cl4NXsznX8fRn6kq24KnkZNHYWquscBWXFm1/uWSOpUCXoPuby6z43bV7fgOEfvHCZBIzc1TLkRutil6mZTAzNaQkjs9A59G/PUSawj+ia2aOSdf9I2xO+8SDPNM8kujZG8+lHh1fGm4cnEFmEcnMDEeyB53OtkzhAA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
+ by CH3PR11MB677380.namprd11.prod.outlook.com (2603:10b6:610:363::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 12:21:40 +0000
+Received: from IA1PR11MB7198.namprd11.prod.outlook.com
+ ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
+ ([fe80::2c4e:e92a:4fa:a456%2]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
+ 12:21:39 +0000
+Message-ID: <f634fc56-8b40-4d84-a53c-68577cd20301@intel.com>
+Date: Thu, 17 Dec 2026 14:21:35 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH V2 13/14] perf/x86/intel/pt: Stop and restart the event
+ across syscore suspend
+To: <sashiko-reviews@lists.linux.dev>
+CC: <linux-perf-users@vger.kernel.org>
+References: <20261216173958.102826-1-adrian.hunter@intel.com>
+ <20261216173958.102826-14-adrian.hunter@intel.com>
+ <sashiko-outbox-273640@kernel.org>
+Content-Language: en-US
+From: Adrian Hunter <adrian.hunter@intel.com>
+Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
+ 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
+ Domiciled in Helsinki
+In-Reply-To: <sashiko-outbox-273640@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: DUZPR01CA0140.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4bd::23) To IA1PR11MB7198.namprd11.prod.outlook.com
+ (2603:10b6:208:419::15)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -53,163 +138,316 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 10/11] KVM: arm64: CCA: Support runtime faulting of
- memory
-Content-Language: en-GB
-To: Kohei Enju <enju.kohei@fujitsu.com>
-Cc: Steven Price <steven.price@arm.com>, sashiko-reviews@lists.linux.dev,
- kvm@vger.kernel.org, kvmarm@lists.linux.dev, Oliver Upton
- <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261210110722.31693-1-steven.price@arm.com>
- <20261210110722.31693-11-steven.price@arm.com>
- <sashiko-outbox-260928@kernel.org>
- <axqkM0kkCn7dYNfJ@FCCLS0092175.localdomain>
- <7ac0e7eb-41c2-4699-8a88-9c125390b8cb@arm.com>
- <axtMARp_JffnfwSk@FCCLS0092175.localdomain>
- <978a0435-9b68-4b83-b9b1-689b4b508dcd@arm.com>
- <axvQfRDKtqaI9q7n@FCCLS0092175.localdomain>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <axvQfRDKtqaI9q7n@FCCLS0092175.localdomain>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|CH3PR11MB677380:EE_
+X-MS-Office365-Filtering-Correlation-Id: db608842-9351-4270-dc48-08df5c384d6e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|22082099003|18002099003|10067099003|261026140227099003|261028144727099003|261026121527099003|261009223027099003|261022075727099003|261022105027099003|261021121427099003|261102123227099003|261022115727099003|11063799006|56012099006|4143699003|5023799004|3023799007;
+X-Microsoft-Antispam-Message-Info: xv6fE9uCoLQrt4WYaX4kAsqvTUPyeTY89UYPJtlm3z6K9SZa9bBAHxmVy/8dd0/AaOFh1i8f0iFTTiDW1SZ2gdXh/6r/vL3zzCPmOCO0iZTEZLxEI9DYjhTlsv4/jbjQp8a/gkc9L2a0r4FpcjA0dRzf0a3d0Cf/5vny0CKQsAP7dXfoRN0Droyf3e0urlNZvlrpmde7rW095L2HgVanWMb2FEYK2MlQ6wDHmKE9jjMvzlQz9xSnfTpXhjInaHv9MTaWKy+qU295t9+FdxrbysN0cCFxluBwSHDnEdz8hLYvxBqr2SXzfylVlAMrQ1l6KeQwaa5MLbSHXepZ2d9HteAAwTqf9tZATCiaai9wYHlrm0YQHLORx2LB+KHwzU27fI9smGw7mHv2nHzjqJ2Rh8KkT3dun9R8PS4PamLZK4TvORKJEO7zFmduDino31uwS6rpvtCLZa8Fwoz7n3GDupDBMNpJR1dt0eXbPG8u60ZwVLflnPN1mGyltUYHpxiUO6g6n6phRfy+QMKQjCRiAcjtSHN0mkjGJFDRH+DeBjmxIhwZoQg1YuLLn5OCB9sygt+bPDIPIyFR/XGzzu1XedrOGNyfh68feIQtWgJQYSI=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(22082099003)(18002099003)(10067099003)(261026140227099003)(261028144727099003)(261026121527099003)(261009223027099003)(261022075727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261022115727099003)(11063799006)(56012099006)(4143699003)(5023799004)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?a3QrYUkrVWdJdldwTlBGY20wODd4YVR4SlloY2wreGQxRS9pVG90amVHbVRQ?=
+ =?utf-8?B?YjB0SUNCN1ZZa085QmlqY3Z0RFUxeDA5SEF5VTV3Z0YzZzRaVGZMQWFpbDNC?=
+ =?utf-8?B?ZkRFaGc5NTc3YXZ5UnpIbk5VVVQ2YzNkZjk2NTRkTmVqYWhvOFNTNTlOWU96?=
+ =?utf-8?B?ZnZndmlzM3dqQUJuRXlZV3FNOGQ1aDRDaDVEVVYvdzdDT0JlUVp3WE9wQmRq?=
+ =?utf-8?B?cGZERFl1YUJLbjFOdnFKL0kwazVvVElVSTFGQkFDVVN5RjhQaVdvUmFTTkJC?=
+ =?utf-8?B?Q2VObGpnT0NBQnhBcGNidmY5SDlQR0VaaFN4ZDM5cDhrSkIxUjZGZlFEYk5j?=
+ =?utf-8?B?K1FlOU9jOW5rb1dKdlAveEVBMXFnb080a1hRd3FXVjZnRVhmMHljM3JQNW1l?=
+ =?utf-8?B?MFJlWTVOUzRmcFRkdHNoQWtwRW9ocnVDWGJRZGhUSGF1Z09RUDdGYVdVUUZF?=
+ =?utf-8?B?Y2tUd0ZseEsvNENWak1McEpEdno5TTdya2lpeklWZ1VqejV0TXExYWorVE9h?=
+ =?utf-8?B?UEVSc0I0WWRRTy9OUWFhcys0R2g2UURGYUU5emNzKzVaQWN6UXc0NlJFTkNN?=
+ =?utf-8?B?emVXRGhIOTVTN3Z0UTQ5eDg4MmFSbktEUWlnUS9WOUFYbFJ4b2o3WjljV0Ny?=
+ =?utf-8?B?WGROWGdRRDh3dWJINVlhOE4yZjhxYmhZNWhNVUNQaE9VeGlZUWRXKzJ3Wnlr?=
+ =?utf-8?B?LzMwSUVFNVpsMFE4a0R4ZEZ1ZlRqbzBDNWR2d3hTQkVzdTlZakFaM3ZQdEJO?=
+ =?utf-8?B?cC9JQkZBYVFoMHdIRVV5UHBDYTJsWGJtMzFKS1pCQ3FJcTRaWWFvRzljeFpG?=
+ =?utf-8?B?S3ZIYm1aQzltOXJkZGdNc2RMb1R3eHJsbTFiSjM0T1JVWWF5SmZZUEErTTZB?=
+ =?utf-8?B?YXBuYVRTbHF5QnBwOGt5TTJxNjZtSU5PMVBjRElvQ3VFSnc3UW1HbE1XVW1n?=
+ =?utf-8?B?bUpYMW1NNEd0UDN1M1h2RkovOVhrOXQ3aFllY210NS8rYkFpVnlqVExOUElR?=
+ =?utf-8?B?ZVErSmFkdnpDWnJhcDYvNUxPZ0dQOW11RXRSRXZYR1p5cHkyeDhaNW5jV1h3?=
+ =?utf-8?B?WGViYis3dHZ2QkowWTVFK0VaSWtYbERjZjlGZmVzTWk3cHYrblpQRFRWdHpP?=
+ =?utf-8?B?RUxiMWR5ZVlxODRDSlVubzFNNE13ckM4OFFGZmFNSjdBSDN4ZzBBaUVySDdw?=
+ =?utf-8?B?T3lxYnhEZ3lDc2JNKzhnS3pxK1RZay9QdEt6ekRlR0xLOWcyVFg5Zi9rRnZO?=
+ =?utf-8?B?bTVEZDIwOHFjWUhJQlZpVU5pUHJ0NUhEM016OE9OZnhENngrL3JjK3ZSd2V5?=
+ =?utf-8?B?aTZwbjloQlJhTEZzVy9LWVRaZTF2VU55NTlSWkVMWDlhbEpVc29kMUpLdWlp?=
+ =?utf-8?B?OXNrVUsxRHlGaUZOc3ZvZkZCRUphbzYvMlFObCtETFdzK0JtYXM4eEt3K0lK?=
+ =?utf-8?B?dWZUWjNTeE1iZVloZmUxWU90cTRVRy8vY25HMWt0OERIWkkzRExnN3J2WFBj?=
+ =?utf-8?B?Y09JYmZsenlDODhabm1lc2piR0p1YXY0WmVpREIwaWJ4ekhGaERoSHVWWUZy?=
+ =?utf-8?B?Rm1jTFY3K0twQ3lwUkRRbks3Z0NVc2FwNzgrbkJMNHAxdkxoL245bFJTdjJK?=
+ =?utf-8?B?ZEJlSkFpVnNramF1ZEhNV3hhdjFRR0dXM1hmdmNKTkNKWmhVUFJNQjFHRHZk?=
+ =?utf-8?B?OUVaQWNyejBkU01CcW9zRlNjT3h3Ylhxb1hrMFd6WUE0NFhjc0RpOW8raVd6?=
+ =?utf-8?B?dUI3WmYvd2xhNWlaRENYMllnVi9zbXFlOXE4akRZaUtZaE5zOEFkZVdCRTlW?=
+ =?utf-8?B?d2RRREVZOHpCQVZ6dld6a1J0UUMxV2gxaVlybmxlTm0zcWNMRWtjRWJmRVB4?=
+ =?utf-8?B?UTFsMXhzWXdPRkkveWRoNVFoT2wwdDV0clZmUjRZcGhWUG1PNGN2QThzczR2?=
+ =?utf-8?B?N3dmL2F5eExRM0JDM1RqM05Lb0UrbE1FMW12YUxHU3VYT2hvNkNoRnAvMHh6?=
+ =?utf-8?B?YnF2cVg5VmpxbnVuTjNYNUFyeDhhUVdBdmhQQWxSVHA5dXVwWkRsdVU3VzJT?=
+ =?utf-8?B?K3FWUUtvVTZ5aEsxaDR0WXJFTUI2WWhwejVRbG9Ld1dyNDJYeURYY2ZLUlc0?=
+ =?utf-8?B?cGpEL3Vob29ob0pwYzBUWTBCa1RuZlR3WlRwTkZ2VTNHTW9MeEY4cTMwNEhH?=
+ =?utf-8?B?R3kyVHdyTEdoTHRmVWNsUVNRbTRnSGhhY1NSQ1NsWjNpc241SFdyYTNYVEZv?=
+ =?utf-8?B?UEJobE01UFliZUhSajJuUjZxazNQU052MG5lSDRIRFhTYThRTUZBdHNMK01L?=
+ =?utf-8?B?Sm1iNjNvczhpQ1RERWJnWHFWMDFEM3cxOHlBeXNBcy9LN0dTNmJCbThPdDRF?=
+ =?utf-8?Q?BpAvRN+ArJaWPeoc=3D?=
+X-Exchange-RoutingPolicyChecked: QfB7PVZSZY4VYV4zdDPwUPq8/XgkqS7Tx/usCh/v6pY+2mA2l5g1DaB9SnYBKTocAjJsW5BxWN4DV2PNfsd0n3GqzvH3JjroEHCoHMI9dP3+l0a7kcxw25kFrQhQz9nQvZppQle/7gAz4LkgGcE+AA/CzmixYSnVJb3TfjdxAKtBtUFLcRlXuXSjvOc8/vqrcoxxezwFbJdHNEtdGuN8e83eK/O7XWa2bgHJt4XgbjV45t0xX+mr+Ln+ip3c+M6gB3dCfm8bzw24DfdB1Mvizy5/QIkgfzVJ0yCuvqY1KdhqRgGu/HjqWCfNoy3LsKltEhaIXOt5AKwIVFfumw693w==
+X-MS-Exchange-CrossTenant-Network-Message-Id: db608842-9351-4270-dc48-08df5c384d6e
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:21:39.8705
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: LPaT8AvEW0a8cGG0UiPpHzCnGC82q9HNw2vvAKr8HTXUa60HqtU3Tf6fynTmx2IHPgfwH+kZI9PeL68M2CbAdA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB677380
+X-OriginatorOrg: intel.com
 
-Hi Kohei
-
-On 11/12/2026 10:40, Kohei Enju wrote:
-> On 12/11 10:19, Suzuki K Poulose wrote:
->> On 11/12/2026 01:34, Kohei Enju wrote:
->>> On 12/10 15:34, Suzuki K Poulose wrote:
->>>> On 10/12/2026 13:28, Kohei Enju wrote:
->>>>> On 12/10 11:39, sashiko-bot@kernel.org wrote:
->>>>>> Thank you for your contribution! Sashiko AI review found 3 potential
->>>>>> issues to consider:
->>>>>> - [High] KVM: arm64: realm_map_protected() undelegates granules it did
->>>>>>      not delegate
->>>>>
->>>>> Hi Steve,
->>>>>
->>>>> I tested this series on our hardware and believe this issue reported by
->>>>> sashiko is valid.
->>>>>
->>>>> Please see the details below.
->>>>>
->>>>>> [ ... ]
->>>>>>> +err_undelegate:
->>>>>>> +	/*
->>>>>>> +	 * Keep completed mappings: unmapping them would destroy their RIPAS.
->>>>>>> +	 * A range which cannot be undelegated remains owned by the RMM.
->>>>>>> +	 */
->>>>>>> +	phys_top = phys + ipa_top - ipa;
->>>>>>> +	if (WARN_ON(rmi_undelegate_range(phys, phys_top - phys))) {
->>>>>>> +		/* Progress is unknown, so pin the whole range. */
->>>>>>> +		for (; phys < phys_top; phys += PAGE_SIZE)
->>>>>>> +			get_page(phys_to_page(phys));
->>>>>>> +	}
->>>>>>> +	return ret < 0 ? ret : -ENXIO;
->>>>>>> +}
->>>>>>
->>>>>> [Severity: High]
->>>>>> Can err_undelegate try to undelegate a live granule that this call did not
->>>>>> delegate, firing a guest-drivable WARN_ON and leaking a folio reference?
->>>>>
->>>>> [Linux/KVM]
->>>>>      [  563.866697] ------------[ cut here ]------------
->>>>>      [  563.866726] WARNING: arch/arm64/kvm/rmi.c:838 at realm_map_ipa+0x464/0x598, CPU#49: CPU 35/KVM/5009
->>>>>      [...]
->>>>>      [  563.866965] pstate: 61402009 (nZCv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
->>>>>      [  563.866970] pc : realm_map_ipa+0x464/0x598
->>>>>      [  563.866975] lr : realm_map_ipa+0x1dc/0x598
->>>>>      [  563.866979] sp : ffff8000f4ddb550
->>>>>      [  563.866982] x29: ffff8000f4ddb590 x28: fffffffffffffff5 x27: 0000086057fd8000
->>>>>      [  563.866989] x26: ffff082f95330ec8 x25: 0000000000000000 x24: ffff082f95330000
->>>>>      [  563.866995] x23: 0000000000000000 x22: 0000000107204000 x21: ffff8000f4ddb5f8
->>>>>      [  563.867001] x20: 0000086057fd9000 x19: 0000000107205000 x18: ffff8000a4b69060
->>>>>      [  563.867007] x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
->>>>>      [  563.867012] x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
->>>>>      [  563.867018] x11: 0000000000000000 x10: 0000000000000000 x9 : 0000000000000000
->>>>>      [  563.867024] x8 : 0000000000000000 x7 : 0000000000000000 x6 : 0000000000000000
->>>>>      [  563.867029] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
->>>>>      [  563.867035] x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000001
->>>>>      [  563.867042] Call trace:
->>>>>      [  563.867046]  realm_map_ipa+0x464/0x598 (P)
->>>>>      [  563.867052]  realm_mem_abort+0x284/0x3e0
->>>>>      [  563.867080]  kvm_handle_guest_abort+0x484/0x708
->>>>>      [  563.867085]  handle_exit+0xb8/0x208
->>>>>      [  563.867095]  kvm_arch_vcpu_ioctl_run+0x274/0xcc8
->>>>>      [  563.867100]  kvm_vcpu_ioctl+0x304/0x9d8
->>>>>      [  563.867128]  __arm64_sys_ioctl+0xd4/0x168
->>>>>      [  563.867146]  invoke_syscall+0xa8/0x130
->>>>>      [  563.867160]  el0_svc_common.constprop.0+0x4c/0x140
->>>>>      [  563.867164]  do_el0_svc+0x28/0x58
->>>>>      [  563.867168]  el0_svc+0x48/0x310
->>>>>      [  563.867186]  el0t_64_sync_handler+0xc0/0x108
->>>>>      [  563.867191]  el0t_64_sync+0x1b8/0x1c0
->>>>>      [  563.867199] ---[ end trace 0000000000000000 ]---
->>>>>
->>>>> [RMM]
->>>>>      SMC_RMI_GRANULE_RANGE_DELEGATE    86057fd8000 86057fd9000 > RMI_ERROR_INPUT
->>>>>      SMC_RMI_GRANULE_RANGE_UNDELEGATE  86057fd8000 86057fd9000 > RMI_ERROR_INPUT
->>>>
->>>> No, this is an RMM bug. RMI_GRANULE_RANGE_DELEGATE is supposed to skip
->>>> granules in the UNDELEGATED state. See Failure condition `state`, which
->>>> says:
->>>>
->>>> "While processing the target range, the RMM encountered a Granule whose
->>>> state is neither GRAN_DELEGATED nor GRAN_UNDELEGATED."
->>>
->>> I'm not sure why we would expect the granule state to be in the
->>> GRAN_UNDELEGATED (or GRAN_DELEGATED) here.
->>>
->>> If another vCPU has already completed RMI_RTT_DATA_MAP for the same IPA
->>> using the same PA, wouldn't the granule be in GRAN_DATA state, in which
->>> case RMI_ERROR_INPUT from RMI_GRANULE_RANGE_DELEGATE is expected?
->>>
->>>>
->>>> The interesting question is, did RMI_RTT_DATA_MAP also fail ?
->>>
->>> I didn't see RMI_RTT_DATA_MAP return an error for that IPA range.
->>>
->>> However, realm_map_protected() explicitly handles RMI_SUCCESS with
->>> out_top == ipa by setting ret = -EAGAIN and jumping to err_undelegate.
->>
->> There are two things here :
->>
->> 1. RMM must not return out_top == ipa if there already exists a mapping, it
->> should report the ranges that it matched.
->>
->> 2. Lets say the first CPU succeeded in the Granule delegate and is in
->> the DATA_MAP. Since we use the write lock for faults, only one should
->> proceed with the DATA_MAP and complete it before the lock is released.
->> So, definitely the second CPU must not see the partial progress and
->> hit a RMI_BLOCKED or RMI_BUSY. So the second CPU must observe GRAN_DATA
->> like you said, but the RMM must behave as (1).
+On 16/12/2026 20:11, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] perf/x86/intel/pt: NMI PMI and throttle race across
+>   pt_syscore suspend/resume
+> - [Medium] perf/x86/intel/pt: stale cached MSRs in pt_syscore_resume()
+>   without reset
+> --
 > 
-> I agree with (2).
+> commit 7e4de7f1e74fea5d6124d851c48ef65772b4616b
+> Author: Adrian Hunter <adrian.hunter@intel.com>
 > 
-> On (1), I agree that out_top must advance once the RMM has matched the
-> entry. But TF-RMM checks for a pending IRQ **before** checking whether the
-> first leaf entry matches the requested PA, so it can return RMI_SUCCESS
-> with out_top == ipa even if the mapping already exists. My log doesn't
-> show out_top, so I can't confirm that this was the path taken.
+> perf/x86/intel/pt: Stop and restart the event across syscore suspend
+> 
+> This commit adds syscore suspend and resume callbacks to stop an active
+> Intel PT event on the remaining online CPU before suspend and restart it
+> on resume so its MSRs are reprogrammed.
+> 
+>> diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
+>> index 41ef215ca4cbe..9e1311828ae9d 100644
+>> --- a/arch/x86/events/intel/pt.c
+>> +++ b/arch/x86/events/intel/pt.c
+> 
+> [ ... ]
+> 
+>> @@ -1978,6 +1979,54 @@ void intel_pt_reset_cpu_state(void)
+>>  	}
+>>  }
+>>  
+>> +static struct perf_event *pt_suspended_event;
+>> +
+>> +/*
+>> + * For S3, hibernation and kexec jump, the CPU that stays online may lose its
+>> + * Intel PT MSRs. Stop its event while they are still valid, and start it again
+>> + * on resume, after perf_restore_processor_state() has invalidated the cached
+>> + * MSR values, so that the MSRs are reprogrammed.
+>> + */
+>> +static int pt_syscore_suspend(void *data)
+>> +{
+>> +	struct pt *pt = this_cpu_ptr(&pt_ctx);
+>> +	struct perf_event *event = READ_ONCE(pt->handle.event);
+>> +
+>> +	if (!event)
+>> +		return 0;
+>> +
+>> +	/*
+>> +	 * Restart only a running event. A throttled snapshot-mode event is
+>> +	 * stopped but still has its AUX transaction open, so end that too, and
+>> +	 * leave the restart to the unthrottle, which then does a full start.
+>> +	 */
+>> +	if (!(READ_ONCE(event->hw.state) & PERF_HES_STOPPED))
+>> +		pt_suspended_event = event;
+>> +
+>> +	pt_event_stop(event, PERF_EF_UPDATE);
+>> +
+>> +	return 0;
+>> +}
+> > [Severity: Medium]
+> Can an NMI race with pt_syscore_suspend() and leave pt_suspended_event
+> pointing to an event that should stay stopped or throttled?
 
-Just an update on this one. We had a discussion on this w.r.t the RMM
-spec angle and confirmed that the behavior of the tf-RMM needs to be
-fixed. i.e., tf-RMM must return RMI_BUSY instead of RMI_SUCCESS, when
-it yields without making any "meaningful progress".
+[...]
 
-Section B4.2 RMI command return codes (RMM-v2.0-beta4) :
+> Clearing pt->handle_nmi with a barrier() before checking event->hw.state
+> in pt_syscore_suspend(), and skipping the restart in pt_syscore_resume()
+> when event->hw.interrupts == MAX_INTERRUPTS, would close both windows.
 
-"
-The command failed to make progress, for an IMPDEF reason.
-The reason for the lack of progress may be temporary, and may be 
-resolved without requiring any action to be taken by the Host.
-The command did not result in any changes of system state.
-"
+The windows are there, but the outcome is harmless, so this does not
+justify a new version by itself.  If there is another version, I will
+clear handle_nmi before checking the state, but I do not plan to check
+hw.interrupts.
 
-Steven has addressed this in the series, but wanted to update you
-on the RMM behavioral change.
+AI Overview:
+
+pt_syscore_suspend() notes that the event is running, and then stops
+it.  An NMI in between can stop the event first, so the event is
+started on resume although it was stopped by something else.
+
+What matters for the importance:
+
+ - The window is about ten instructions, once per suspend.
+
+ - Starting such an event is harmless.  If a PT PMI stopped it
+   because there was no room in the buffer, the start fails again for
+   the same reason and the event stays stopped.  If a throttle
+   stopped it, the event traces for up to a tick while its group is
+   throttled, which is extra trace only.
+
+ - The driver already copes with both: an address filter update
+   restarts an event in the same way, whatever stopped it.
+
+ - With the proposal to throttle a group from an irq_work:
+
+   https://lore.kernel.org/all/20261215064712.2176-1-john3@mailbox.org/
+
+   the throttle cases go away, because an irq_work cannot run while
+   the syscore callbacks run.
+
+AI Analysis:
+
+The window in pt_syscore_suspend():
+
+  pt_syscore_suspend()
+    PERF_HES_STOPPED is clear
+    pt_suspended_event = event
+    <NMI>                                  PMI or throttle
+      hw.state |= PERF_HES_STOPPED
+    </NMI>
+    pt_event_stop(event, PERF_EF_UPDATE)
+      WRITE_ONCE(pt->handle_nmi, 0)
+  ...
+  pt_syscore_resume()
+    pt_event_start(event, 0)
+
+PT PMI that cannot open a new AUX transaction:
+
+  pt_event_start() calls perf_aux_output_begin() again.  Nothing has
+  consumed the buffer since the suspend, because user space is
+  frozen, so it most likely fails again and the event stays
+  PERF_HES_STOPPED | PERF_HES_UPTODATE.  If it succeeds, tracing
+  continues with a valid AUX transaction.
+
+Throttle from a hardware event in the group:
+
+  - In the window above: the event is stopped by the NMI, recorded
+    as running, and started on resume with hw.interrupts at
+    MAX_INTERRUPTS.
+
+  - After pt_event_stop(), until lapic_suspend(), and after
+    lapic_resume(), until pt_syscore_resume(): the throttle is
+    ignored because handle_nmi is clear, and the event is likewise
+    started on resume.
+
+  In both cases the event traces while the core considers the group
+  throttled, until the unthrottle at the next tick calls
+  pt_event_start() again.
+
+The same state already arises without suspend:
+
+  __perf_event_stop() with restart set, used when address filters
+  change, calls ->stop(event, PERF_EF_UPDATE) and then
+  ->start(event, 0), whether the event was stopped by a failed PMI
+  or its group is throttled.
+
+The suggested fix, in two parts:
+
+  - Clear handle_nmi, with a barrier(), before reading hw.state.  A
+    PMI or a throttle after that does nothing, so the state that is
+    recorded cannot change before the stop.  pt_event_stop() with
+    PERF_EF_UPDATE does not depend on handle_nmi and still calls
+    pt_handle_status().  That closes the window above.
+
+  - Skip the restart if hw.interrupts == MAX_INTERRUPTS.  That makes
+    the driver depend on how the core marks a throttled event, which
+    patch 1 of the throttle series changes, and what it prevents is
+    harmless.
 
 
-Cheers
-Suzuki
+>> +
+>> +static void pt_syscore_resume(void *data)
+>> +{
+>> +	struct perf_event *event = pt_suspended_event;
+>> +
+>> +	pt_suspended_event = NULL;
+>> +
+>> +	if (event)
+>> +		pt_event_start(event, 0);
+>> +}
+> > [Severity: Medium]
+> What if syscore_resume() runs without perf_restore_processor_state()
+> having invalidated the cached PT MSR values?
+>
+> Callers like xen_suspend() in drivers/xen/manage.c call syscore_suspend()
+> and syscore_resume() without restore_processor_state().  If the hypervisor
+> resets the PT MSRs across suspend, pt_config_buffer() sees matching cached
+> pt->output_base and pt->output_mask values and skips wrmsrq().
+
+[...]
+
+> Calling intel_pt_reset_cpu_state() before pt_event_start() here would
+> cover all syscore callers.
+
+That cannot be reproduced, because Xen does not offer Intel PT to
+guests, so it is out of scope for this patch set and I do not plan to
+change this.
+
+AI Overview:
+
+The concern needs a caller of syscore_suspend() and syscore_resume()
+that does not call restore_processor_state(), on a system where the
+Intel PT MSRs are lost in between.
+
+What matters for the importance:
+
+ - xen_suspend() is the only caller where that could apply.  The
+   others either call restore_processor_state(), or keep the CPU
+   state, so the MSRs and the cached values still match.
+
+ - Xen does not offer Intel PT to guests.  In a Xen guest the feature
+   bit is clear, pt_init() fails, and the syscore callbacks are not
+   registered.
+
+AI Analysis:
+
+Callers of syscore_suspend() / syscore_resume() on x86:
+
+  - S3: do_suspend_lowlevel() calls save_processor_state() and
+    restore_processor_state().
+
+  - Hibernation, creating and restoring the image: both are called
+    in create_image() and resume_target_kernel().
+
+  - Kexec jump: both are called in machine_kexec().
+
+  - APM suspend (32-bit): both are called.
+
+  - ACPI S1 and APM standby: neither is called, but the CPU state is
+    kept.
+
+  - A suspend or hibernation that is aborted, or a platform enter
+    that fails: the MSRs are not lost.
+
+  - xen_suspend(): neither is called.
+
+  Where the MSRs are not lost, the cached values match them, because
+  pt_event_stop() reads the output MSRs back into the cache at
+  suspend.
+
+Xen, checked in its current master branch:
+
+  - xen/include/public/arch-x86/cpufeatureset.h:
+
+      XEN_CPUFEATURE(PROC_TRACE,    5*32+25) /*   Processor Trace */
+
+    The feature has none of the attributes 'A', 'S' or 'H' that make
+    a feature available to guests, in upper case by default or in
+    lower case by opting in.
+
+  - xen/arch/x86/msr.c: in guest_rdmsr() and guest_wrmsr(),
+    MSR_RTIT_OUTPUT_BASE ... MSR_RTIT_ADDR_B(7) are listed under
+    "Not offered to guests", which ends in a #GP.
+
+  - xen/arch/x86/hvm/vmx/vmx.c: Xen uses Intel PT itself, for
+    vmtrace, where an agent outside the guest traces it.  The guest
+    does not see that.
+
+Also, under xen_suspend() the other CPUs stay online, and neither
+intel_pmu_cpu_starting() nor the syscore callbacks run on them.  So
+if a hypervisor did offer Intel PT and reset the MSRs, the suggested
+call would cover only the CPU that runs the syscore callbacks.
+
