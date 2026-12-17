@@ -1,87 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466302;
-	b=aV1ViD1mLtywp+laLlU6qt+AXBdCbQY9ZB2769EIsRW9wmvLRCKAJ9ILkD81R9H3dB8v
-	 FhCCvdo10DAMKG7Mk26WDApq2nQWXd3t/61oetvf0WS9OAb9e1xuqDI4RsUmIiMubUOZE
-	 qYhFzGzB5VXO4MyY7A87gUBzkXutXQ4hsDjzQ8waN6/1euVkoSgMeavh5+5C5X4eVn0YF
-	 R/fhBwOX2uXLeqN7xJ2BuvCNEoiA6jMeXlpCIVN3JpQ4W/RjcFIWR6gRmh12EiCnoU7fX
-	 0K13sAZ1sv5QxIefQUZC6/9IBfYZBzM934J4vYhF2ZS4QwZwPSKvXiLkJFp21FU2FIQ==
+	t=1797467135;
+	b=Zc4yExuneaGAl8lkFS38XLU715Gv9A+td/FjG1ls08wUy3zsuM3PRKlrAiCfi2gNG9wj
+	 pJHmyQxhbm2HgKgn2O0hTCuRXQPu/d2BdEjBsz64cbiCN8hEe6L42ZEQJYZjop0DPxH6S
+	 Y6cCQu0q2r4TD6Hy+y436fszf79yDpl/jjAf1YTa5c08PyRdW1t7K63hgc8FmhitxDFAU
+	 h7+yYVAGyzUexTm9XzrkyE/QPqzeuV16VlflHhZCZzHTWaqdTChmgLtQmiiA8kHMJ5/wb
+	 9jNp06zK4VMM8ZjqigKuzONrFkrusETc7HWMQA5VAgD9kjOxvBEnokY5GF0tmAb6DIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466302;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=TZP+WWkwYsjnNjNtEXNfv7iDfNyge3qQMl7ZPxYTpFE=;
-	b=EaHZSRmtIt7wfaiaYs2DfXX2LT9g77/1NqDIYuFGHNaApP6ZhU//qBAOHtXbPWlai7zp
-	 bQ6Jex+fvYnTYLiQ9IIj2bhK4zBER9ATxdX1H9zMgsUIvDyXJdHGNVPIdmK/oNyl0hIi7
-	 rYQdbsPBCdITsE/tPYwHV7mnnjHV3+lMU1NUJzBfcgUvHqoEkklQ5mmWiJ5sRLo8F7QdE
-	 J55IB+SAYvICvYx3ZQpR+CjoqMGClE2vckQKB5fIRilL7RQ+Y4oDeGxq4z+1cBp8lUHH3
-	 YVqKp21S3C9MGQvcTC3X2dh0mC616uOGMMJ0tZs2UTAI0OeCo9mFNpIcH8d2b6wH5jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797467135;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ah1dLDI++NhHxvR8YoPDDA+9XAkRp8baVdUwfyrjY+8=;
+	b=O1hENoldGLOiTM762hKsJSM63IiUS0mjOAFtDHiXF905KmBaQYN+vD6gCjTuX7VQ2OxO
+	 KMYyahBSNKp0Xnyr85Xov9l6fHH9Gshk0EJol87JsctkOD9URIiuJQXZSMkShEq43rjD1
+	 G8RwJXG0zU0A+D7wh4Em0yMfhjysGmjOGapBwm0uW0ImOxHE76gEqqlmq1j92jkhQS5xB
+	 Y1AgDr3+CVB+HVsodj24Wh1WnTk7RToEqmLPU9TTJVvdbRgr0HNw/spu3CpO+TH/4cif+
+	 5TMo1qcvMoaU8Sk2C9wPPA7FzIiQderecOod+e00ZZcrNLCWQXLLqKhcpxPNCzA+sHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3li52xd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbUXUt6E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74FAE606A321
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 00:11:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF01606A31D;
+	Thu, 17 Dec 2026 00:25:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S3li52xd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41E901F01565;
-	Thu, 17 Dec 2026 00:11:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbUXUt6E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BD801F00936;
+	Thu, 17 Dec 2026 00:25:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797466302;
-	bh=TZP+WWkwYsjnNjNtEXNfv7iDfNyge3qQMl7ZPxYTpFE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=S3li52xd5kuTa3N6HwTBbaoHZsDiWSoFVz47V63eJF0zDsR+pAfPP8MsFbi89SDQ5
-	 smgk6gLVC0NsV0l1XVVyJHVIsl1LqjRwxx4nWgupthoJFr+yILUyT4OudnsrqxU8yS
-	 xkmwViborMduM5iFxzgZfiZ8h/lqjAnw7L1TjKsV624MLxeS2rIAIGU9b2cC50wA9U
-	 HF/GkXcKGM37XOIQpppKey0x5ZXE3SCdxucDY8WWf6H8p8gd1OjvlMt/54x7k6s2Uu
-	 XuLro6ZO6nVTeRg647CKUFT5iIl53KAGRcYoQHfvS2eW6yh1PCwU31vA8QIYwS57u/
-	 lXew3Gg3fIyEg==
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 0150A198004A;
-	Wed, 16 Dec 2026 19:11:37 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 19:11:39 -0500
-X-ME-Sender: <xms:uSgja0lzUMxf70WP6N0z8XSS7ez52fVxdZvQMZ4YCoVdLqIQGQVMkw>
-    <xme:uSgja0RzjfaCXuPRW1Ae_AUjNsTwchsBt1LEgBoeaUwxF_Nl0cYhYokZ9tr-5m-LR
-    G35wF9DnU549GPXwzLugg4hRflym-NwRdPxkYk-AsgxBMCv3dmrscpm7g>
-X-ME-Received: <xmr:uSgja4FvNx8zUhwO59QN2gm6ilm6n5gcvrNqKSVgSIH6niZ_oe6kC5YLUw>
-X-ME-Proxy-Cause: dmFkZTGKYM0tyjU8bZmCUKioxJY/JlDSsZCGQLdS8qE8PGZ0WZxC/pppE6dXruM633ftm2
-    qww5PXrh++D0XLlgLEfRj/6+hzjXwoqLxRmE8ykQhx+8LPTK9utA4f3FE4M9sWBt7mB4Iy
-    FNoGvsSVybOv4RxJ3QLWc6tCiUTj4g4SUsA1QYKtBcu+8/rrhXMVIc1RX0sjqQ7Qw+gysB
-    eKSYpF72iy63DiAnJ9kY5VOZeYcoM6mv7QvYdkLiWVVsE3scyijACImcR90u52A/6aSXFa
-    oCVze++1sSp/wlwr7cXm1ruL5EJLog2HuD1rbogmmLlgY2V4XmurSeAPYfpVnALRntWyp6
-    ALpnixJIYCBCCMcuSDY0WfMUKyWk40jwIuoXShvNUEMU9u2rdgtWJXJqaol0mnbo/r82E+
-    AcAmVocUxdD8Dqa1y/wnjD2Caqa0bt5TZ22fcODJDs0tWGPBV4ORGkVJThd+IyNN5ovty9
-    O4gAXTVQ9meie9Tbt6LVBCCcO3UItIbOIkZMAxyWgeBl5LkP6SeYGelSnRxCa6RgQvKy8v
-    CVocj/IzDjJ2RSpc6U4tidoLJD+cI96fXr3fGfH/XeSfYC0DnZF1yUTh4768K0tG+mxkht
-    6Tey9S4dyH2hn0nJpuQwCzBYf6d1aSVqbnDELKKhH68rzyXXCaVupw9E5tGw
-X-ME-Proxy: <xmx:uSgja-i27Ne5HNP2nJsrw0tvD6XLmcMl-ysmNFGeODUApYQzGjvU6g>
-    <xmx:uSgja2rJtWHpB3ZbCLAPSuAZS1u3rNfFLqmrZVkThaSVmQjI9g_xcA>
-    <xmx:uSgja2QF3Zy7llgBQcXgJ6P3v33MibSWV0aiAPP_y-Aojo1K1oA57A>
-    <xmx:uSgja_QI5XNlWT0jZqPgAb623grM5dwZ4pJAgcA7XVHCP04CMPPAOQ>
-    <xmx:uSgja8Wukb1nq2CSG1B3sSk5VeSu9Gm30dzPyT4i47FvFgheM15mIHhm>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 19:11:37 -0500 (EST)
-Date: Wed, 16 Dec 2026 16:11:36 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Song Liu <song@kernel.org>, 
-	Nick Desaulniers <ndesaulniers@google.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Joe Lawrence <joe.lawrence@redhat.com>, Nathan Chancellor <nathan@kernel.org>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	live-patching@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v2 2/3] objtool/klp: Demangle Clang .cold subfunction
- names
-Message-ID: <ayMomfFbCYBdM9F_@shutemov.name>
-References: <20261215193314.676198-1-kas@kernel.org>
- <20261215193314.676198-3-kas@kernel.org>
- <sashiko-outbox-271374@kernel.org>
+	s=k20260515; t=1797467135;
+	bh=Ah1dLDI++NhHxvR8YoPDDA+9XAkRp8baVdUwfyrjY+8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LbUXUt6EmlOGjoZSIJh11TUrxvJ0gcOLVGsNER1O9nFH9Ueg9xyxzwO6TfatTU/4s
+	 dEw/4tWchl4zRdHhGIHh0RObLHrkUvH5R+EyoUHVE+2AWhmvT0v5S/+yBWzvDaLGZV
+	 h8YM5VTubxj4gnYF+YTcdU3ctpr5C+1//ZcUJKrwmnrdt3I+EYhALJ0f7lYGP2VASm
+	 bCtTlmlPeDcuUD7skQbV43i5A3Nr3LiImzNIFpAIHgTvFEwSP5RsMDZnlaHh2ZpnQP
+	 52rP1cZTUGGnETpdq7gqbVRuyTN7RdMUFBjbqNm7LFUVB6fHfm9y2DxbMprwH4DT5Z
+	 mAZEzCSt6n8Ag==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 2/6] tracing: Publish trace_buffered_event with release barrier
+Date: Thu, 17 Dec 2026 09:25:32 +0900
+Message-ID: <undine-1797467132460941557-93e39676705facdb@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261216171034.6e43057a@gandalf.local.home>
+References: <20261216144524.46878-1-mhiramat@kernel.org> <20261216144524.46878-3-mhiramat@kernel.org> <sashiko-outbox-273464@kernel.org> <20261216171034.6e43057a@gandalf.local.home>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,19 +58,78 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-271374@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 07:49:42PM +0000, sashiko-bot@kernel.org wrote:
-> Commit 020b71dcafee ("objtool/klp: Remove .llvm suffix in demangle_name()")
-> only changed demangled_name_len() and did not touch elf_add_symbol().  The
-> ordering bug was introduced when demangle_name() was moved ahead of the
-> .cold check that sets sym->type = STT_FUNC.
+On Wed, 16 Dec 2026 17:10:34 -0500, Steven Rostedt <rostedt@goodmis.org> wrote:
+> On Wed, 16 Dec 2026 16:25:07 +0000
+> sashiko-bot@kernel.org wrote:
+> 
+> > [ ... ]
+> > 
+> > > @@ -6613,7 +6619,7 @@ static int tracing_time_stamp_mode_open(struct inode *inode, struct file *file)
+> > >  
+> > >  u64 tracing_event_time_stamp(struct trace_buffer *buffer, struct ring_buffer_event *rbe)
+> > >  {
+> > > -	if (rbe == this_cpu_read(trace_buffered_event))
+> > > +	if (rbe == READ_ONCE(*this_cpu_ptr(&trace_buffered_event)))
+> > >  		return ring_buffer_time_stamp(buffer);
+> > >  
+> > >  	return ring_buffer_event_time_stamp(buffer, rbe);
+> > > diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
+> > > index 0211db62d6a12..f01ffe4e5fd4d 100644
+> > > --- a/kernel/trace/trace.h
+> > > +++ b/kernel/trace/trace.h
+> > > @@ -1693,7 +1693,7 @@ __buffer_unlock_commit(struct trace_buffer *buffer, struct ring_buffer_event *ev
+> > >  	__this_cpu_write(trace_taskinfo_save, true);
+> > >  
+> > >  	/* If this is the temp buffer, we need to commit fully */
+> > > -	if (this_cpu_read(trace_buffered_event) == event) {
+> > > +	if (READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) == event) {
+> > >  		/* Length is in event->array[0] */
+> > >  		ring_buffer_write(buffer, event->array[0], &event->array[1]);
+> > >  		/* Release the temp buffer */
+> > > @@ -1708,7 +1708,7 @@ static inline void
+> > >  __trace_event_discard_commit(struct trace_buffer *buffer,
+> > >  			     struct ring_buffer_event *event)
+> > >  {
+> > > -	if (this_cpu_read(trace_buffered_event) == event) {
+> > > +	if (READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) == event) {
+> > >  		/* Simply release the temp buffer and enable preemption */
+> > >  		this_cpu_dec(trace_buffered_event_cnt);
+> > >  		preempt_enable_notrace();  
+> > 
+> > [Severity: Medium]
+> > Does replacing this_cpu_read(trace_buffered_event) with
+> > READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) add unnecessary hot-path
+> > overhead on these comparison-only paths?
+> > 
+> > __buffer_unlock_commit() is inlined into trace_function() and every
+> > tracepoint commit, even when no filters or buffered events are active.  On
+> > x86_64, *this_cpu_ptr() replaces a single %gs-relative load with two
+> > dependent loads (this_cpu_off plus dereference).
+> > 
+> > On arm64 with CONFIG_LTO, READ_ONCE() emits an ldar/ldapr acquire load with
+> > a memory clobber, and on CONFIG_DEBUG_PREEMPT kernels, this_cpu_ptr() adds
+> > an out-of-line debug_smp_processor_id() call.
+> > 
+> > Only trace_event_buffer_lock_reserve() dereferences the loaded pointer in
+> > trace_event_setup(), so only that site needs an address-dependency chain
+> > paired with smp_store_release().  The three comparison-only sites never
+> > dereference the pointer, and this_cpu_read() is already single-copy-atomic.
+> > 
+> > Can these three sites keep using this_cpu_read(trace_buffered_event), and
+> > trace_event_buffer_lock_reserve() use raw_cpu_ptr() since preemption is
+> > already disabled there?
+> 
+> I agree with Sashiko here. These are called at every event and is a hot path.
+> 
+> Can we do as Sashiko suggests?
 
-The order made no difference at that point: a name ending in .cold
-demangled to itself either way.  It matters since 020b71dcafee, which
-strips .llvm.<hash>.
+Yes, agreed. Let me drop those READ_ONCE() and only update the
+trace_event_buffer_lock_reserve().
+
+Thank you,
 
 -- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
