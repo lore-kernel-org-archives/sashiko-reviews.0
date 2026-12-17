@@ -1,107 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797546544;
-	b=KP2Ll0sDtrolYSB3QsGKdLigZHRkv2sVmOfEwN3aB6ygbown+LbgCD9ytecEAsn+9pfG
-	 3gBuAk5CJ/9MbieDKzFD70Kj97gicLY/gT3VpDtgsWgkJ65Fo0W/wxhyRGQgPGK1D7E2o
-	 NSC9KMRuerXu21/3zR+lxHfMVLqLKCDy7PqVt2qtSl8s21Jyv9xtKx1/M/abcnPqCVZXy
-	 7wJwrvFHxz1ONu2hQowsdYbCehz6BjrfMC6pqKWMEusVuQwsCR0VS9RvJDAUV47+nqqAP
-	 oR2C0bkrdtL5xEztbNg3Ss1Vx54dNeED4ouvCvcvMBIyMqFnC+LjNLC4q92OsHX/5Ww==
+	t=1797546734;
+	b=yH80tcfwSxqML2tPjEElwF5+Ws3nrj7k8stmBdfVfR2JSF9sj+8eiNyhBdtMdnig1nht
+	 lU3DufSCE6BMApRniN/3/w3uYhUgNQASDRjemZ+ekDuhOSaM4srx1JJVSZSv89q1SmAPr
+	 /uO/z8ijFyWJEpw3bZT584hF9OXAlJA2X21DlYZPQhin2SqIJjY7Ttyvxhe3wEP53ohxi
+	 /3v4boHgYromlka/V3K8IUXgu3loB2cbFY9fY9erlkWyzICl6R4gAOMg9sly+ifLuT6Od
+	 tqSToeU0esrhmpMMoGYEfsnpdKIG6824gTNHai4HNsXOiMlHIYeXR5gZ2QG8QdzpYtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797546544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797546734;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=rFVkqDaoMU7QelZBBFZRU1GdJ/4xD4HK7OsIgU/ZatU=;
-	b=MzDD6pgsxl2MikiTHnGB9r7YMGRPAkNIGZgDbTWHSCXmpxjaO99n0f6sMIH6JoWzcYoZ
-	 SAaNEV24bNRGzcklxfHrklsxk7WjXm6CQoXK3aXHZjGy1fi2rVQpV34Pokk9sh8gh7c3J
-	 LxB9Bf8WdkHYhw06CSTJ2f+fk353Ux+LIExLFbQxUgGEW6hs6yss3jIlO979icBmRQNNQ
-	 hSg4d6wg74BXH7Ij+6hTC8o3s2+SnPKaiJrI0YLYGJQ9QdCrvI8nm0BvU70VM8iFH16QA
-	 wKh2Qm18NCkXWUH0Oeu6xNr4KbDsO/4ay0nZ9gz3iYY6W1TLUIhz6pxCMTrXjFEq/Hw==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=8zMDjem6/hytRYEzTMuCkGL9/U1poKHZr1ByQWLPMFQ=;
+	b=zKYj7J2X5LNGbp5Vx6mA/jeBZQbjfyQFbIDOzTGYiO2UB8iykaT90m8/GCfEBZksr7cM
+	 5WsYQSf4jTomdSde1X9fu5U7dWpzkjsU6HMrr1vSIHYtstAIQCDLghVhgA/PlFBCSCazM
+	 f+EMVxU4GIfpINfeg2KPEXtVPkc6mdNV1wQhzsszwJBMvufwe2+4rHFsY9ATO8xnJ0fef
+	 4FWQJZfGJSfO3oOGNZv2lLAbMT3FFqilfqSmJeBp8RGS/goiiMUbF9DG8aaorXtVH5F56
+	 VsLeGzzD2SoFZlNOqpqD6YFCOC08E7DV1NF/E0FoXu3bphJq0FTUdkTVwQ06Bqdi0mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=JZ5c44tp;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RvcTPifF;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A578F606A32D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 22:29:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A578F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA7C606A323
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 22:32:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCA7C606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=JZ5c44tp
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a9be758734so775785f8f.1
-        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 14:29:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RvcTPifF
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ecce8cff9aso511399f8f.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 14:32:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797546542; x=1798151342; darn=lists.linux.dev;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797546732; x=1798151532; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=rFVkqDaoMU7QelZBBFZRU1GdJ/4xD4HK7OsIgU/ZatU=;
-        b=JZ5c44tpAQbzyCjurxyvuWJ7z0Y1zB5SxSYw2mmMmLPyBOTbzSaLqFypmpfOwOLhMp
-         0acApDwM385uScpMicqnj+/8JsOHmj0DtVEz+SwJhiNipSq34bgqVr30XEMnA2VU3c/c
-         WHRiPxs2ZiYOY5NYw6AnRcp4T73/hgft/0OkE=
+        bh=8zMDjem6/hytRYEzTMuCkGL9/U1poKHZr1ByQWLPMFQ=;
+        b=RvcTPifFKzwa7Q5x1ixiT3hyFYZ5AKi7KabUIk5CkVP6akxfzLCuqW59jJcEq+0PY6
+         /r1iUIQLrypN0Rq6VnE7yHspbe4nv1Z6sEqSpq8pXUiD2ZfBkW/0iXctwhsBwlaGZlEg
+         vI4cGhqdflXQ7rX++CBTgvfbSZwfLeflNumSx3ilytX5xRTxMjdFrZXIXWmIZsyBPs48
+         FQBINvqAv+ybcIxuFSxuV2cK80SnPA1+PL+g+DKYgPO4r1HvEC0ntB+rzwlwa/b2Kcvz
+         6rj3raCdz9pRxaoMRxSKVFNVxdfnBeI/fAggQ62onitaYX2k1w7eYPxDYKyLT3oAN/OF
+         MAsg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797546542; x=1798151342;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797546732; x=1798151532;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rFVkqDaoMU7QelZBBFZRU1GdJ/4xD4HK7OsIgU/ZatU=;
-        b=1frsKuToP+3ditnLLunO8JVbuBnbzqd+d61MKm68mJe2vcDkCSHwVTvrN+AajJZF0y
-         Z32pdqQvjczE1KpkGKES1Y3zQyA+ty04TukGDnjMvlnwJQT6zUSJV0+TlNIibqRmGyK4
-         LRChyqsbbCyBrxE+5yOSuLDVM/f1N9CtdvRd4zdpjBXVuyikCK4S+hoUo5ofpKtV9UUg
-         kW58h4OqP4CBCdYdRgHkIFfhoy+4980wDCZP9MZ930xY2CX++h08b7bs7bJ2LugvQMpf
-         a1XmX09ghimDrf0yz9vU7d3Pjzcdbwjci5S/zzpVoyfyHVJVZkDyH/9hFILC6cEEVl2T
-         8mfQ==
-X-Forwarded-Encrypted: i=1; AL+hErGW6CEXlVq2zNa7HE8guhovcJNj/FKu/Pj2pXbXGZU9iWoyO1yzuHu2xe56H57Gza3+FMqonB85HNDFGVW/PGA=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFx96pLUtJJC+uBOvzIsJ2eFlwzVnbGgxYunKxLTSpExAimLZJG
-	oafVjqn0rZMDcrTsfRgrJ2pQ0L9WWjGH0I2RHAkFwUPkdD32fXU9Jkwp/BePkG8nmWs=
-X-Gm-Gg: AZFdTZcsrEm17m/Q2xQ/VE/qRtSjfyNqPd6MRmLKNIaOtvxOURkZQ4QnF5nW+aLQTqy
-	71J+QA8Cr4MNHwVhe9LTTGJMsYb0sDbNXtUDYWNFJBR5ZCths9kkqwSvo5mM722SaiST2yl3f91
-	lJKLVBWWLFLXa8N8yuWC2Cfzv6lWpqt1h8YypFAPIAp/ZtTF9Cj+5uABUSZN8MkYltz54FghlPR
-	NHDqEpDlfj+gt+yi8ZnoxCTCNbagYv084w01T+ankQZDGIMXIBKhY4tql4+BZ7gmboLEYi61GGY
-	TIONMFyUZGCCMGoojNOsBJEcvggyZlNx6twyOpw1d0H0jRQTJB+DGhCMsARkYQSxjG5DfeJOTVd
-	ZdpK9nEbZLjXYdBe3tEF19igo7lP+gsO83APHIjM99VB8fKjZlJuflt+x6cX8fsCvzwbMa0WP+d
-	H8bMZkHGIROr7Gx9t6v5dYdrg/tasUNbtK+TXaNKaz4RMZpZY0TX0gb292vbaABGcwOrgQDc5ED
-	VxBNdcY5/HCd5xc52EDGHp8ElktNvDTq/yBl2+yE6VEY2hyDQcOuD2JiO/5hu7Fd2C8GJfoBEUz
-	BNbhe6eRft0I1c0fhvKRxwbB8b/5Ca339fyIYj+oJXL3Mt9WTCBc7ywlPPOLGQKBFSUYpqVeX9s
-	IPReTkH7htZCCK8JK6m7qatm1Gq1PUc441bZqxvZEvPqy/kv6VhPLU1mLgXViVeMQhU/GfawJpE
-	hpYqptZz8O5+8tto4kYRIFzmBEuumweCcgJje1JnTqtgAiMiLnEis225MQiq8guMBFYohxOHKg/
-	nWUt0pqiZ0QZlN5csGbXHIL6yv73TFaXF3Go/3yXqwh/kjH
-X-Received: by 2002:a05:6000:3109:b0:48e:66d0:664c with SMTP id ffacd0b85a97d-4ec1d79d241mr5838217f8f.15.1797546542075;
-        Thu, 17 Dec 2026 14:29:02 -0800 (PST)
-Received: from localhost (host-79-32-238-46.retail.telecomitalia.it. [79.32.238.46])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327725sm15504827f8f.33.2026.12.17.14.29.00
+        bh=8zMDjem6/hytRYEzTMuCkGL9/U1poKHZr1ByQWLPMFQ=;
+        b=s3s0iMNhyW8wF8ONjW61plZs3ez9UPx9bPwafvORUBwcDLUYJzUsCpuiaCY3teh1Lb
+         4xqQ7Rk2SbGdUcokr6kusE1m57gZH1xIMqZW3w0AgtpF9MeHNihXjrWjVHg7QQ3qYfix
+         3bxVzF+gJjmjx9OxhQUFY8GwkuNNrwJ92T3kHyCUWqJMZi786uuB007HZntpwjFJTBSG
+         0UIf7Qm+mAN/CdDcNA4r5UzCTX/rTLm0CJrSlM8uS6um75tNEkmElozDYoEaVxSvP/cm
+         ddFrxJ2h8O9Z3t9G3OHnD7Pe7yh0K2FB1tyeFwTGtR3qzlvsvIR/hTfvHfAUQVO02/Vv
+         HTsw==
+X-Forwarded-Encrypted: i=1; AL+hErFGZqk2w32cQjd/4DRIJkRd42qj4q1jguBbi9VJhsNYMhHaqOddQkL21vLsQjHmiTb1wk2SWtw8mlGtsRYxXfw=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGjLomUNpzbG3C4EZrMRZsgFIYfnmEaLemuVXFfyPMJgSO+JKa5
+	IjDxZOLGxtsJoBqJ6NIOlN1nPQp4q75+DTuHpBCGwmlhlbuMgvEMcUQ7
+X-Gm-Gg: AZFdTZeWCyT2iVx8Dj0mRYGovMg5TKLksptYlHj/iWYpOgSyWbj8uNJWyJMwNhNDNBC
+	MkZvh6dfj0QvPf7BHmExhOzPEkWFI7aNC5HM9yNXsBFLhR+fdhg6c2HxLQfU95QWAOKzt+qxx2l
+	Gb+/COCYLWZAP/Yf9Py28Udc87xkF8BP0VM/ITn2OejFGzEGsHlDDHAXB59FuCaq7OHQYqnJH1L
+	VQTeXU2ryaLgYFV7/JDBvsT3c9jZANMhSB8sxh9gqOCQIvSqGPIDWWZHTCYwHcrh2fTQ/87TlFs
+	PL0AFKZOf/lJ51Mxu/UfbhrREPbg1GVrg35PUlpEwC2eE00ubAknWDnxoeluOOisx8P+YeALKrv
+	F01pvzNecQ+jVUNMKr6DWcRFp+j6WwZ7go0f9tuDpI8UNHhrgNDplG9xYnv+AUuZ4TsUeOXnruM
+	qCHCr09Sr40h/+Of6spHjpx3kG9S3vs9myeDqlKmi0V4izxH05NvGqOEYsgtC6ib+aLwUli1+Yh
+	W1YgMhywJTjGakVvHYXCQxGkflkzbeuT83YmPHTvIDeoCGnN/109us+BgRXkg5lGxLzO+T9SZ1d
+	Y8J/rDaGxn8FeVothXrsi29U0O5E13UbOUsXJTb0DfkBCDp0eHnmUkswamZ6Qz6BlJXc22Ea8Cv
+	CsAroUkiIlLTXjFPS1qgsUPrszYdl+VMq
+X-Received: by 2002:a05:600c:8b74:b0:4bc:366c:3a34 with SMTP id 5b1f17b1804b1-4bd9e0be438mr54974945e9.14.1797546732104;
+        Thu, 17 Dec 2026 14:32:12 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ed325d63a4sm1247670f8f.29.2026.12.17.14.32.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 14:29:01 -0800 (PST)
-Date: Thu, 17 Dec 2026 22:28:59 +0000
-From: Chris Down <chris@chrisdown.name>
+        Thu, 17 Dec 2026 14:32:11 -0800 (PST)
+Date: Thu, 17 Dec 2026 22:32:10 +0000
+From: David Laight <david.laight.linux@gmail.com>
 To: Petr Mladek <pmladek@suse.com>
-Cc: David Laight <david.laight.linux@gmail.com>,
- sashiko-reviews@lists.linux.dev,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Sergey Senozhatsky <senozhatsky@chromium.org>,
- Steven Rostedt <rostedt@goodmis.org>,
- John Ogness <john.ogness@linutronix.de>,
- Geert Uytterhoeven <geert@linux-m68k.org>,
- Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
- Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
- Breno Leitao <leitao@debian.org>, Xuanqiang Luo <xuanqiang.luo@linux.dev>,
- kernel-team@meta.com
+Cc: Chris Down <chris@chrisdown.name>, sashiko-reviews@lists.linux.dev, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, Sergey Senozhatsky
+ <senozhatsky@chromium.org>, Steven Rostedt <rostedt@goodmis.org>, John
+ Ogness <john.ogness@linutronix.de>, Geert Uytterhoeven
+ <geert@linux-m68k.org>, Tony Lindgren <tony.lindgren@linux.intel.com>,
+ kernel-team@fb.com, Joel Granados <joel.granados@kernel.org>,
+ printk@lists.linux.dev, Breno Leitao <leitao@debian.org>, Xuanqiang Luo
+ <xuanqiang.luo@linux.dev>, kernel-team@meta.com
 Subject: Re: [PATCH v9 17/18] printk: Deprecate the kernel.printk sysctl
  interface
+Message-ID: <20261217223210.35aeaa5e@pumpkin>
 In-Reply-To: <ayP0iyF0WFnGkmYj@pathway.suse.cz>
 References: <cover.1796617059.git.chris@chrisdown.name>
- <7ab03b2dd9ea37d81c47502b64bbd59c4b6a9eba.1796617059.git.chris@chrisdown.name>
- <sashiko-outbox-253307@kernel.org> <axtvvtUrDj1iA3eX@chrisdown.name>
- <ayKNH7ysjjCKWmzb@pathway.suse.cz> <20261216163448.523dacd7@pumpkin>
- <ayP0iyF0WFnGkmYj@pathway.suse.cz>
-Message-ID: <ayRiK1_xa-8Frjlp@chrisdown.name>
+	<7ab03b2dd9ea37d81c47502b64bbd59c4b6a9eba.1796617059.git.chris@chrisdown.name>
+	<sashiko-outbox-253307@kernel.org>
+	<axtvvtUrDj1iA3eX@chrisdown.name>
+	<ayKNH7ysjjCKWmzb@pathway.suse.cz>
+	<20261216163448.523dacd7@pumpkin>
+	<ayP0iyF0WFnGkmYj@pathway.suse.cz>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -111,55 +112,70 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi David, Petr,
+On Thu, 17 Dec 2026 15:41:15 +0100
+Petr Mladek <pmladek@suse.com> wrote:
 
-Petr Mladek writes:
->> You need to give people a chance to update any startup scripts.
->> Especially if they need to be able to run old and new kernels
->> with the same userspace.
+> On Wed 2026-12-16 16:34:48, David Laight wrote:
+> > On Wed, 16 Dec 2026 14:07:43 +0100
+> > Petr Mladek <pmladek@suse.com> wrote:
+> >   
+> > > On Thu 2026-12-10 22:36:30, Chris Down wrote:  
+> > > > sashiko-bot@kernel.org writes:    
+> > > > >Should this warning be guarded with SYSCTL_USER_TO_KERN(dir) so it only
+> > > > >fires on writes?    
+> > > > 
+> > > > v8 only warned on writes. v9 warns on reads as well because Joel asked for
+> > > > that [0] given that the sysctl is meant to go away entirely. It does mean
+> > > > that the first sysctl -a after boot prints the warning, though, and
+> > > > 90f3c123247e ("panic: only warn about deprecated panic_print on write
+> > > > access") went the other way for panic_print a few weeks after that
+> > > > discussion, for the reason given in the report.
+> > > > 
+> > > > Joel, Petr, would you rather keep the warning on reads, or do the same as
+> > > > panic_print? I think following panic_print is the safer choice, but it was
+> > > > your request, so I'd like to hear what you think first.    
+> > > 
+> > > I prefer to keep it even for reads. It will help people to learn about
+> > > the new interface.
+> > > 
+> > > We could always change it later when people complains.  
+> > 
+> > You need to give people a chance to update any startup scripts.
+> > Especially if they need to be able to run old and new kernels
+> > with the same userspace.
+> > 
+> > Even a message might be a problem since the level might be being set
+> > very low very early in order to avoid too much data being sent to a
+> > serial console.
+> > 
+> > From a point of 'not breaking userspace' can you even remove it?  
+> 
+> Honestly, I am not sure. But the /etc/sys/kernel/printk interface
+> is really horrible. I believe that only few people know what the 4
+> numbers mean and how to set them.
 
-Nothing stops working with this patch. It only adds a line to dmesg the
-first time kernel.printk is used, so scripts shared with older kernels can
-keep writing it. We don't need to have all the answers about deprecation
-now, years away from doing it.
+I found a sysctl.conf that I think I wrote that changes the first
+value to suppress INFO messages.
+(They were taking too long on a serial console.)
+But I might have looked at the kernel sources...
+OTOH that is an embedded kernel that will probably never get updated.
 
->> Even a message might be a problem since the level might be being set
->> very low very early in order to avoid too much data being sent to a
->> serial console.
+Is that one of the few places that passes a 'vec' to dointvec?
+Having a wrapper function that actually validates the numbers and,
+at least initially, only generates a messages if anything other than
+the first value is changed might be more sensible.
 
-Perhaps we should override the loglevel. I also note I mistakenly printed
-before the new value is applied, let me fix that in v10.
+You definitely don't want sysctl -a to log anything.
 
->> From a point of 'not breaking userspace' can you even remove it?
->
->Honestly, I am not sure. But the /etc/sys/kernel/printk interface
->is really horrible. I believe that only few people know what the 4
->numbers mean and how to set them.
+David
+ 
+> 
+> Also it won't be sufficient when people start using per-console
+> loglevel, ...
+> 
+> Best Regards,
+> Petr
 
-There's a fair amount of precedent for removing a sysctl after years of
-warning about it:
-
-- fs.xfs.speculative_cow_prealloc_lifetime, an alias for
-  fs.xfs.speculative_prealloc_lifetime, warned from 89e0eb8c13bb ("xfs:
-  restore speculative_cow_prealloc_lifetime sysctl") in 5.12 until
-  21d59d00221e ("xfs: remove deprecated sysctl knobs") in 6.18.
-
-- vm.nr_pdflush_threads warned on access, reads included, from
-  3965c9ae47d6 ("mm: prepare for removal of obsolete
-  /proc/sys/vm/nr_pdflush_threads") in 3.6 until b35bd0d9f8a8 ("sysctl:
-  remove /proc/sys/vm/nr_pdflush_threads") in 4.15.
-
-- sysctl(2), which could also set these four values through KERN_PRINTK,
-  warned from 7058cb02ddab ("sysctl: deprecate sys_sysctl in a user space
-  visible fashion") in 2.6.24 until 61a47c1ad3a4 ("sysctl: Remove the
-  sysctl system call") in 5.5.
-
-Removing it will take a while for sure, but at least speaking in my
-capacity as one of systemd maintainers, we will certainly help as much as
-we can.
-
-Chris
