@@ -1,111 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797496003;
-	b=RruMeS6V0cuXSPuc/xAV+IR0MWS3L0kA8ilCdd99CjANWtdvoXFFpyeCURnZc/18o7gc
-	 CgTCin9mvQAsxqlirPYwoQ+/LlASQ8IBJEU+Oo+nk/fjiWraJWbfPmhUOuOeQRIzwKk81
-	 WFslonpNdU3pb90t6IWeptYq6NZlC2/l0W3JnBdAQwBfYxIPHKtEbsSw3F+pJCOMJRzjU
-	 D1LMDLAqD7AlyB0cTHq+akFt4n76XSBYurdtw00tdYVvS/SEaL7UFy5qIDKuQCCNonA8v
-	 kv3brQDwwxe2QQTs08Y53GE9oH4XSFdWfRm7Z6ZpyvK88WjxS2+cQFqEPuJyXgroD0Q==
+	t=1797496228;
+	b=ny9n2QnZFpv8EDZmKHtE+mCemUKE/Gdum7MfS/icMzRjv9/XhQjtfbSjAYwY83RiZudd
+	 OBX6zRLE7QyvS7JiqHciED5aokJGkoxOtwS9jV9Gx4FEPJWBAFB9Jgt/AI8oHazoD6N4V
+	 0EJBvhciqJpWxCIGW9hAySD1o49L87TS5mijw/RtHQQ63Es5w73GeQtV7b2n+D4oOfgwc
+	 QAVIc1dI17e/hrA5bqkbaVsRB95n/1KCB9pT+XeSqKXc7DhX4ZQVGM3ayY7vPbsCAn2lK
+	 Oz2JKJVwRL3nJC82x0zYOcy7XAWeDFZqwBEf/vyrmWdS9qFZOhRsxYBrKKCkP4GltGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496003;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=xsn/eblPd6oPdfRXe1RD6Wbebuot320yhy3+MjwM538=;
-	b=QQBii/JVrsKNnXwVE/o1vfe3C5M2tRJe+PAuumzu2hUjzs/7LkZaBwWunPlBIfHQ6yXI
-	 P5EsEGG9v9S4ASmQYqXzgO7aHaCL9cxt6g/cKiCQE6STik0PmQvJyxc6ypoD+uMB81xmu
-	 ZLmFUfGGU/kzkNnU3wJm9PJqPrR8qD+uFohV0HyLZOCQf5g6Hs3QSXH/h4IK1iZ5RcXbp
-	 bN/jEjxh012jR3d4mxDa0ocexbD5h3H1BkLtcJZ7ow9WQP5aMYhQE2/C0Ef+scDpYP6Nt
-	 mfdhaqjHzqWQNcnTDcqTgcYpyOY4/THaomUIdjfA4cNOrZx8ckLJYLr1vTslZCSj0Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496228;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=SrU7ZLGL+E2k7KfK284sO623QYE8gt4Pwk78DHtMLoE=;
+	b=wgzG8ucninaND3eskiufmS9r8yKlVDyLXfarxvNz1t2IM6+emKZhDdr5LaMFKjlGgGuA
+	 LIqUOr2EjNC6PoKGTA6OvTh5AeAMd6yfYrq2C56f8OIllfJ6/2E2pkZbz23NFOCVo2DGZ
+	 7R/Sqyzn7ukHGt/dMMKleNapOQV1VYaByxZyLDDEkQcUUc0F3+HwDNh1xWc3FT5oMU1Lh
+	 nka1M6jn/HPDQuu7D4dC6+qo54yKmaRP5St+9tmvi75DIcAMylWPgY/qpiZ6FXG7fn5yS
+	 Q7jDT0cyEWxMLDV8o+jmX5NBgYBlrazZaRTyRTlMko3XXUrhDY6ljxqlluVDBYuiXrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ye4UrA3S;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=P5m3dk1l;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U+vFyqXc;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B31606A329
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 08:26:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8B31606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BFFA606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 08:30:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BFFA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ye4UrA3S;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=P5m3dk1l
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7c65H4071363
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 08:26:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	xsn/eblPd6oPdfRXe1RD6Wbebuot320yhy3+MjwM538=; b=Ye4UrA3SxiGiAlfT
-	vECJbij6JeMTtqTv7WO8TNfWducmR/jnQ5fCFbs0itANRQ80DK9N1rxiqCfVHIoU
-	8YvLA0L0ApRxTroebRYz+tUfGRKXQ8iNiOs1YZY4U0G3IR1jLujp5s93ZV3SD5rt
-	Y9yeRYbgZP8e7R2QR9aOhPMDrs9S04o4Cc4fHuH+AZIJmEghHIAczVlkEtJcF2h4
-	Aee37hSAMaWuM5xg+fv8vd+DOKObvFxKbK3rmgwvW9fhsysPgs9XmbN9QGC7ATKX
-	K2iMxFjRNOZAhatAuf5fo5v9kRzDs71dy3E04rhxUFPiKV2Sbwx2MQ1h8gN2Cg8s
-	2y8zBA==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9h42gh-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 08:26:41 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f08491d837so3976285ad.0
-        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 00:26:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U+vFyqXc
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1d4b727daso513310a12.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 00:30:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797496001; x=1798100801; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797496227; x=1798101027; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xsn/eblPd6oPdfRXe1RD6Wbebuot320yhy3+MjwM538=;
-        b=P5m3dk1lyZsFn07Z49qNi6UyHJh0tJKPBXldDRNEFY0yExh/C2h/hElyGFJf9NOy3f
-         r3vib9PAMsO7d+aEMqzXcrFiZCPvJmw8UCZjroMCh+vTs0+TL5UqWDVpQOR8MuVZy7VH
-         6tVGax+g78Ejcvc342x37LPzFJqu20lSj+AeQrhmUPs03UQW1mJaILiB1c1peFsKMetv
-         uTJ9BgzMj7RVPxobN3kCUFfSlAmr5CGPCxGdMhVDnGT2tGSkTGJKQrWOD6yZTENpCHdf
-         KavbuQP9HjIPZERHR39qyk1KdpC0pN2l5D2fczSmjBDlIN8PB+C3t5m6YbJcQ+r6EHN3
-         HWyA==
+        bh=SrU7ZLGL+E2k7KfK284sO623QYE8gt4Pwk78DHtMLoE=;
+        b=U+vFyqXcYnBJeEBbTBDFpSHXQwxhASrsl9E9PW1f9n5tM7hQytRF/LEqQ4sIxddd1U
+         OmtrLyOJSZRuPAZUKdcvh7rd3tea2/BbGLEdTfNuFrsbibllcPyy5QgY/co1nOvjlCRt
+         mhazPHh6CptBaeGzqMjRsnqGTpSQvlHTPAMRoEkTLBiDETifzi/klTALg5ZWMMX6CRFS
+         nWZOZw5qXSdqwjKzGQL4J+q9xgIt3vHUNBlnFHvYZvlDyCXduR52jiREHaMYOCqWmDTC
+         MREXQszRfpNFiWO0XpuocToWT6+wYa3eN1d7tOpKGS3xYy9DNvgkXsT8h+Lp/jXXkCGt
+         Wu+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797496001; x=1798100801;
+        d=1e100.net; s=20260707; t=1797496227; x=1798101027;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xsn/eblPd6oPdfRXe1RD6Wbebuot320yhy3+MjwM538=;
-        b=JXj7RugOQ+IVGLK4NOgTSG2/IUhGJHnwDwEDJLApZIFCYWLyf1aHzuMY/7LtPeNfJs
-         1eFGOM1dR0KOLhghJg6IqVG0tVpXuqtPhaG9bJjYLQKxsH964RSCkixjU7NOhVsFFwfd
-         d/KLPHnra4Rru6Q14S3HgSgwVVBTU/u2ecTBEZmw/STvW/96QAsS/V6e1kAL46Mq8P4c
-         CnORc8HwWQCg0RsrE0OdpVdBO5axTHY8icesVknl5ZosMTfXLMP9V1Q8+X/RA1pegRc9
-         NHe/OlbTBhzqYMP/3gnXj2lI4tK9EmfMGn1oEfRXrF07rbdkTzlmWC5mDpTFaWny5r7h
-         CpVg==
-X-Gm-Message-State: AB4q+uGUHsMKLWIqrZ7YZWw+V8gDiF4tCKLCWumvJJjapVljZbRIfn7y
-	GbtyJeiana/FKitP7DlIpXUStoi2bcc8j2l5OEH0IWEbMS4z+4nRJIJ38JeVPuWRSUKXMO0Y41A
-	3HQuO5/6d6dXPy2Gs+iqavWaxRu8bql1Yn826pfoyyWu/lR7+WWXCiWcjbkE/raD9KI9sz4nmYr
-	XNbjA=
-X-Gm-Gg: AZFdTZeR/z2hV83bvcWYbrP2hKOD5yjFgM9iuJXFF/S2rDpT+POJQxpY2YZ/vY32D/g
-	z6MUoVymjac14lmHDoR3O847iBzzb9ghcOmu8BbWkU/Ux1kdcpRn782DLWxxru+ylyt9uh3viVu
-	X3+IPCwpd69iVGO5PI2AQNRMbEfhs3ETmEVKxGYsiikre7FR2lXnTQukuQUaUfeZ6COJYQ1Th0f
-	MtksqfzEdt+d7i2p54MQEwm428gw9T9gbogZopIvCib7NpqMlTXlLVh6XswzzCg7WnSkwE1z7LW
-	M9xCI0nsG8s1GhITtny/80fPpQ016CvpQN01gqi6+DvyA7OvBg/pcoku5o/hFZy9WOvMQ9IZuUA
-	KsMS2WkK93SwUlOJajEHGdosEJ3ffJCXnG++pBHjm0N1voxKLzYka58afeneApWH3kqvHSl/UeE
-	5D4gHGpSAn9zpHxZHxIfdKtTb4dx2oIBZWrW5TaBARotCLO6KHmdsuQQ==
-X-Received: by 2002:a17:903:2289:b0:2ed:218:6043 with SMTP id d9443c01a7336-2f548ca462fmr10483635ad.59.1797496001205;
-        Thu, 17 Dec 2026 00:26:41 -0800 (PST)
-X-Received: by 2002:a17:903:2289:b0:2ed:218:6043 with SMTP id d9443c01a7336-2f548ca462fmr10483445ad.59.1797496000697;
-        Thu, 17 Dec 2026 00:26:40 -0800 (PST)
-Received: from ?IPV6:2405:9800:b661:3f9:b526:2b7c:876d:edc6? ([2405:9800:b661:3f9:b526:2b7c:876d:edc6])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e389csm70267365ad.6.2026.12.17.00.26.37
+        bh=SrU7ZLGL+E2k7KfK284sO623QYE8gt4Pwk78DHtMLoE=;
+        b=axiIZy63N8zxA4IExsuoP8LlQkUKCDW50Nmt8JKgMDxKiw+m/3/2IJ6b5DLBkyCP4m
+         wdz6229SNDU0Fplt4lsQoA3B0g/gfoKw3RaRou/hw/N66mQ4mDL3J5j6S2379MZDXK81
+         4y+RPodzMYzLUMGJnlCofFRG2jmMiSmgUdLrmVw/WZ8EuNuOXLFqfzzcN8M9WL1t2x4+
+         o18oQKDbPdEa7BwyVGa+C8DYHyDarLOsQ9xY/KgHQOsh1y6GN1jo7tZ+dqX0joM2Y9gO
+         ZkRCfzg/JpkEqg78uCzAp/w/HWqDDQpzDHW6MTQCgY4HQ2IuHRVcQUkIexvIImjNEHZD
+         VCUQ==
+X-Gm-Message-State: AB4q+uFSXVUYmeMj0McLTYmi3d79vWbDPzNLoS9hqgmv7PIwB0X9+bLP
+	b7kygLBk1D1l/3iP0tmBKa46hoWDY4sWPIGhneKvu7z9hCit9OPXdVwx+yE3XpyIoms=
+X-Gm-Gg: AZFdTZdbp/dNRtTAUwQNCDTIk6NIylSEyR2ffobZb5t4qt9qe/T6N2i6a1TtbfyGaPt
+	yNZ5GSmDYOY62YKJBkRc0BJAtGuCd/0W/DB8hXQ8B17bk5yWbSxPZUGt9mDormaWPSSEK0icAZ3
+	bUvRsNoG3RrpcbUnkx4duWZXmQuPSSblhjZQEOpYMiM7Uckemhd50U1V6qQEI/nEwrFpJcX9m0O
+	07z4yRceku6Hqsg1QAqSay2WyfFZWGhT9NeOs5bExfWi3agNhuYGayVyzLv3Pd0pIIJTSqeJR25
+	ZNQN30j6Rh72W+gaPmPPoH+33TPMr33SGiAR8GE+EyrNR7pQ63P75/KcmBU1It/SxXex3Q0F3U9
+	sq5drs1dEQZkLPIJrZr2mwc/Xg+a6KlseHTIjiSB0UTJyaM57LotlPC8Yw21sYU1DNuL3Vu1PFv
+	0Z11m7Gfbu3t5FT5fEWzwMXsxsUsDRh3VN4082B7z9KVtFe/6gChhBTETPr6S5IknbiqN4Dl+PR
+	NCIC/+fMl+l6noFjJoQDnKdJx128LSKtNJ7eT1A0kZAj6Agc/WcJV3JmasRbscDSUfJtxUjlMqP
+	KMtZib6zfKts5kfI6dDbG34CrFIm0aV3zrgt/Z/Li8AYZtsMy9lXHrHHnbnwmrcZhXXofw/vCnB
+	+3wdwiXDJKyFmqBFFPdTibahTHol/lk8SNGKkz+ES17Q=
+X-Received: by 2002:a05:6a20:c914:b0:3de:71c4:a22b with SMTP id adf61e73a8af0-429e5fd5972mr981222637.1.1797496226714;
+        Thu, 17 Dec 2026 00:30:26 -0800 (PST)
+Received: from ?IPV6:2001:fb1:d9:ff42:b9fb:663b:514f:bfcf? ([2001:fb1:d9:ff42:b9fb:663b:514f:bfcf])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3e6d5786dsm3974407a12.6.2026.12.17.00.30.23
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 00:26:40 -0800 (PST)
-Message-ID: <6935beb0-6004-4e41-9946-8896a21db61b@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 09:26:35 +0100
+        Thu, 17 Dec 2026 00:30:26 -0800 (PST)
+Message-ID: <dcb33d4f-b541-46a6-887d-a12c0fd89ec2@gmail.com>
+Date: Thu, 17 Dec 2026 15:30:21 +0700
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -116,138 +92,108 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 7/8] arm64: dts: qcom: eliza: Add HDMI display with
- HDMI PHY
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
-        linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
-        vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
- <20261207-drm-msm-hdmi-eliza-v2-7-844fad3d958d@oss.qualcomm.com>
- <sashiko-outbox-253366@kernel.org>
+Subject: Re: [PATCH 3/4] crypto: sun8i-ce - enable hmac(sha1) on H6/H616
+To: sashiko-reviews@lists.linux.dev,
+ Corentin Labbe <clabbe.montjoie@gmail.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>
+Cc: linux-crypto@vger.kernel.org, linux-sunxi@lists.linux.dev
+References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
+ <20261216-hmac-v1-3-c8228105579b@gmail.com>
+ <sashiko-outbox-272921@kernel.org>
 Content-Language: en-US
-From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-In-Reply-To: <sashiko-outbox-253366@kernel.org>
+From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+In-Reply-To: <sashiko-outbox-272921@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzMyBTYWx0ZWRfX7fO/hzJ3MdHh
- vMVu3F0h4joPCmYfrYfM3YJaVsBEVuAVZbbHyKKi1FjuDSG5PtQK4fl9FLZUr91erCgNEVv1VSm
- 0wd1HMJvgdzYcqD0w3H5Nrx18xcFAbl127pUWNP6CCxHsACNIem6bl4sBA+M9qWcrb9Hwv8Cwn5
- VHeKue3Ys8FSqm2uUcUhZ3P+QAYRdUIubtMhhuenNk1r7PrP5oZgfTxVs8qriVsRvUIgqmd1lMj
- 000sFzBpr/EqZ9ykeQp8MVGs6bZgVMSHU9xoK0pKYw12WM2nGaRbY/wFlGzjtn06o3rZB8lFpCf
- L/8ZteZSRL2C213xnYxPA3MWEn/TivJUKoIhEB97/ea9IQzfPp0nTvUyLczz9Ck//Rs9awd4gta
- RYzZmaxIs7kZLv4LoQQWzdEozCs13jTxfLoSD3OE1zN/NvIAMP+jVxts8s/IVVyfBy+HLxUQz1I
- YLs3j/ry5TQdV92C2QQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzMyBTYWx0ZWRfXwZ9bOnXL3etc
- WiZDThDluAGihfJRYmj7VHZtyGLOXoNvr5j5LeDdK/OHWaUq8+0inJ4aFZ5WpGn0m8QTxgg3wap
- m4zKMledvaUQ6hdRxv9A6thIZ2RP+SY=
-X-Authority-Analysis: v=2.4 cv=Xv5vqlF9 c=1 sm=1 tr=0 ts=6b239cc1 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=wUVXLBlNjAIUu31doAsA:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-ORIG-GUID: UOhAJC2MJ-2xNmO7qL6IUvC7ykXGsajJ
-X-Proofpoint-GUID: UOhAJC2MJ-2xNmO7qL6IUvC7ykXGsajJ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 clxscore=1015 impostorscore=0 malwarescore=0
- adultscore=0 suspectscore=0 bulkscore=0 lowpriorityscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170033
 
-On 07/12/2026 06:32, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] arm64: dts: qcom: eliza: mdss_hdmi_opp_table caps HDMI modes
->   at 300 MHz
-> - [Low] arm64: dts: qcom: eliza: misnamed dpu_intf4_out label for
->   INTF_11 HDMI
+On 16/12/2569 BE 18:47, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] crypto: sun8i-ce: uncleared HMAC key on DMA error in
+>   sun8i_ce_hash_prepare()
 > --
 > 
-> commit 2018c36248afd5c5402a7884f9c72af46e52ccb1
-> Author: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> commit 462249e006569ecb47b915c67c434a9063694f60
+> Author: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
 > 
-> arm64: dts: qcom: eliza: Add HDMI display with HDMI PHY
+> crypto: sun8i-ce - enable hmac(sha1) on H6/H616
 > 
-> This commit adds the HDMI controller and HDMI PHY device nodes to
-> eliza.dtsi, connects the DPU output endpoint to the HDMI input, and
-> wires the HDMI PHY clock to dispcc.
+> This commit adds hardware-accelerated hmac(sha1) support for the Allwinner
+> H6 and H616 Crypto Engine, passing the inner padded key in the first SG
+> entry and the block-sized key via t_ctr.
 > 
->> diff --git a/arch/arm64/boot/dts/qcom/eliza.dtsi b/arch/arm64/boot/dts/qcom/eliza.dtsi
->> index 4a125ef386c02..289212c01c017 100644
->> --- a/arch/arm64/boot/dts/qcom/eliza.dtsi
->> +++ b/arch/arm64/boot/dts/qcom/eliza.dtsi
->> @@ -3051,7 +3051,14 @@ dpu_intf0_out: endpoint {
->>  							remote-endpoint = <&mdss_dp0_in>;
->>  						};
->>  					};
->> -					/* TODO: HDMI */
->> +
->> +					port@3 {
->> +						reg = <3>;
->> +
->> +						dpu_intf4_out: endpoint {
->> +							remote-endpoint = <&mdss_hdmi_in>;
->> +						};
->> +					};
-> 
-> [Severity: Low]
-> Should this label be dpu_intf11_out instead of dpu_intf4_out?
-> 
-> In drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h, eliza_intf[]
-
-ack
-
-> has no INTF_4 and maps INTF_HDMI to INTF_11, while the sibling mdss_mdp
-> output endpoints (dpu_intf1_out, dpu_intf2_out, dpu_intf0_out) follow
-> the hardware INTF_<N> numbering.
-> 
-> This does not affect runtime binding, since the driver matches by
-> phandle and INTF_HDMI, but it misidentifies the hardware interface
-> block.
+>> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
+>> index e7f8cbbd6d867..af14445410880 100644
+>> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
+>> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
 > 
 > [ ... ]
 > 
->> +				mdss_hdmi_opp_table: opp-table {
->> +					compatible = "operating-points-v2";
+>> @@ -403,6 +438,34 @@ static int sun8i_ce_hash_prepare(struct ahash_request *areq, struct ce_task *cet
+>>  	byte_count = areq->nbytes;
+>>  	j = 0;
+>>  
+>> +	if (hmac) {
+>> +		memcpy(rctx->ipad, tfmctx->ipad, bs);
+>> +		memcpy(rctx->key, tfmctx->key, bs);
 >> +
->> +					opp-150000000 {
->> +						opp-hz = /bits/ 64 <150000000>;
->> +						required-opps = <&rpmhpd_opp_low_svs_d1>;
->> +					};
+>> +		rctx->ipad_len = bs;
+>> +		rctx->addr_ipad = dma_map_single(ce->dev, rctx->ipad, rctx->ipad_len,
+>> +						DMA_TO_DEVICE);
+>> +		cet->t_src[0].addr = desc_addr_val_le32(ce, rctx->addr_ipad);
+>> +		cet->t_src[0].len = cpu_to_le32(rctx->ipad_len / 4);
+>> +		if (dma_mapping_error(ce->dev, rctx->addr_ipad)) {
+>> +			dev_err(ce->dev, "DMA error on ipad\n");
+>> +			err = -EINVAL;
+>> +			goto err_unmap_result;
+>> +		}
 >> +
->> +					opp-300000000 {
->> +						opp-hz = /bits/ 64 <300000000>;
->> +						required-opps = <&rpmhpd_opp_svs>;
->> +					};
->> +				};
+>> +		byte_count += rctx->ipad_len;
+>> +
+>> +		rctx->key_len = bs;
+>> +		rctx->addr_key = dma_map_single(ce->dev, rctx->key, rctx->key_len,
+>> +						DMA_TO_DEVICE);
+>> +		cet->t_ctr = desc_addr_val_le32(ce, rctx->addr_key);
+>> +		if (dma_mapping_error(ce->dev, rctx->addr_key)) {
+>> +			dev_err(ce->dev, "DMA error on key\n");
+>> +			err = -EINVAL;
+>> +			goto err_unmap_ipad;
+>> +		}
+>> +	}
 > 
-> [Severity: Medium]
-> Does capping mdss_hdmi_opp_table at 300 MHz block all HDMI modes above
-> 300 MHz, including 4K@60Hz at 594 MHz?
-
-No, OPP does not block higher frequencies, but indeed we need NOM OPP
-level for 600 MHz.
-
+> [ ... ]
 > 
-> msm_hdmi_dev_probe() binds this OPP table to the extp clock
-> (DISP_CC_MDSS_HDMI_PCLK_CLK).  msm_hdmi_bridge_tmds_char_rate_valid()
-> validates the full TMDS rate up to 600 MHz with
-> dev_pm_opp_find_freq_ceil() and returns MODE_CLOCK_RANGE on -ERANGE.
+>> +err_unmap_key:
+>> +	if (hmac) {
+>> +		dma_unmap_single(ce->dev, rctx->addr_key, rctx->key_len,
+>> +			DMA_TO_DEVICE);
+>> +		memzero_explicit(rctx->key, rctx->key_len);
+>> +	}
+>> +
+>> +err_unmap_ipad:
+>> +	if (hmac) {
+>> +		dma_unmap_single(ce->dev, rctx->addr_ipad, rctx->ipad_len,
+>> +			DMA_TO_DEVICE);
+>> +		memzero_explicit(rctx->ipad, rctx->ipad_len);
+>> +	}
+>> +
+>>  err_unmap_result:
 > 
-> msm_hdmi_clk_prepare() also passes the full pixclock to
-> dev_pm_opp_set_rate() while dividing phy_iface by 2.  In
-> drivers/gpu/drm/msm/hdmi/hdmi_phy_eliza.c, HDMI_PLL_MAX_FREQ is 600 MHz
-> and mpll_lut[] goes up to 594 MHz, making those modes unreachable.
+> [Severity: Low]
+> Can rctx->ipad or rctx->key be left uncleared on a DMA mapping error?
 > 
-> Since 150 MHz and 300 MHz match the divided phy_iface rates
-> (pixclock / 2), should this table list the full extp rates up to
-> 600 MHz instead?
+> Both buffers are copied from tfmctx before either is mapped.  If
+> dma_map_single() fails for rctx->ipad, the jump to err_unmap_result
+> skips memzero_explicit() on both buffers; if it fails for rctx->key,
+> err_unmap_ipad leaves rctx->key uncleared.
 > 
-
-
-Best regards,
-Krzysztof
+> Since sun8i_ce_hash_run() returns immediately on prepare errors and
+> ahash_request_free() frees the request with kfree(), the key material
+> remains in the freed buffer.  Moving the memzero_explicit() calls to
+> err_unmap_result would cover both error paths.
+> 
+I think moving the memzero_explicit() calls to err_unmap_result make sense.
+It still needs to check hmac flag.
