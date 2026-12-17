@@ -1,87 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797545440;
-	b=b6hOOKYq63v3xt75ttgQLUkhbT1JD7ehgZ9kWVgupyMcaWy7HlIYhKoLowHFoCeiCWYl
-	 Z2B9kCZWi6wAjIM2m886nqw6Pm9sVd81nEt9pkIU6MMXjaAh6QW23WFuOoppRygdSkgqL
-	 0eq+i3rLzS3V2Jdqw5AkERsGGWLpYBwEfpyKaIlsQ+4wotFFAZLZ0LHlfmcUQwX/IpN6l
-	 sRZo6SWNFwySnfSH3nsIDgD2hPz4NtIqVLqYI5McT44fGRWIhVQhfxGB2rGOQfFMd84ic
-	 4Dvy/lZcGuW7LlApm2MomI0NeCDB5fDiLXR7NhRp7O8+wlDDB7YCNwLiuSiOfFaKLuQ==
+	t=1797546544;
+	b=KP2Ll0sDtrolYSB3QsGKdLigZHRkv2sVmOfEwN3aB6ygbown+LbgCD9ytecEAsn+9pfG
+	 3gBuAk5CJ/9MbieDKzFD70Kj97gicLY/gT3VpDtgsWgkJ65Fo0W/wxhyRGQgPGK1D7E2o
+	 NSC9KMRuerXu21/3zR+lxHfMVLqLKCDy7PqVt2qtSl8s21Jyv9xtKx1/M/abcnPqCVZXy
+	 7wJwrvFHxz1ONu2hQowsdYbCehz6BjrfMC6pqKWMEusVuQwsCR0VS9RvJDAUV47+nqqAP
+	 oR2C0bkrdtL5xEztbNg3Ss1Vx54dNeED4ouvCvcvMBIyMqFnC+LjNLC4q92OsHX/5Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797545440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797546544;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4b7inFfnAAWgxZuZz+hTavqamBDVfN/hii5StfYm8P0=;
-	b=XRh1wwl1oAaLZxGqedlwM4jofnffpfiyfU98SuxSR0tvq5fKapR8eC7NCuE90AAQE1Uy
-	 0ebqERfLFPR7NhGjaRz1gcZ0EL1NsKnIvpHFpf4z+5REMGvISBvqpJV24eTza2lYyf2P4
-	 WXJB4GTAD0SvUTt4Zh1EXQnY+u64/xY70IrnH8zmDll0ZI0DU2szJSJQrr+/tQs1WcjdI
-	 5hiH9nBB8unSOzG86I9s0ExLxNNaBgFvwUiXnWjCj0ouNgK4KcaQupg/zRYQ1t0zo7I7C
-	 6vHMvVtLDvsgwonJOmXpvY9c5BHVXqdmb857Ld98T5CkjCWjPaz42biMZi3wIAwXaxg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=rFVkqDaoMU7QelZBBFZRU1GdJ/4xD4HK7OsIgU/ZatU=;
+	b=MzDD6pgsxl2MikiTHnGB9r7YMGRPAkNIGZgDbTWHSCXmpxjaO99n0f6sMIH6JoWzcYoZ
+	 SAaNEV24bNRGzcklxfHrklsxk7WjXm6CQoXK3aXHZjGy1fi2rVQpV34Pokk9sh8gh7c3J
+	 LxB9Bf8WdkHYhw06CSTJ2f+fk353Ux+LIExLFbQxUgGEW6hs6yss3jIlO979icBmRQNNQ
+	 hSg4d6wg74BXH7Ij+6hTC8o3s2+SnPKaiJrI0YLYGJQ9QdCrvI8nm0BvU70VM8iFH16QA
+	 wKh2Qm18NCkXWUH0Oeu6xNr4KbDsO/4ay0nZ9gz3iYY6W1TLUIhz6pxCMTrXjFEq/Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=0xbgFg4A;
-	arc=none smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=JZ5c44tp;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89690606A329
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 22:10:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89690606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A578F606A32D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 22:29:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A578F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=0xbgFg4A
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-717080a2d50so1302724eaf.0
-        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 14:10:40 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=JZ5c44tp
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a9be758734so775785f8f.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 14:29:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797545439; x=1798150239; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4b7inFfnAAWgxZuZz+hTavqamBDVfN/hii5StfYm8P0=;
-        b=0xbgFg4A6RY6vYsQCibQKpholoGcmKU8EmtgzfmG2gf4s0oX12h17qJA2uOheAAaX2
-         kB7BmenSz1qERL3v9NqK7bXFs8NdyGgsdAy5h2hUMiMgNpWHZSiDAin7P528y9+YO5SR
-         q5mq5WoixqMIdeNctxkPnHaXGVyzriA7p2qVnVhL1Dq2IcZLfl0l0uhBlNe6kUewmERM
-         dXqhE2tP9vsr7yFa5yQsgr9PFRqubX9h3wi1VldEsNnlqo5RQFkhi7KG4voxZ/5w4dMu
-         xjv/+XDRG1cAYhy3vk3UvwT2d2wQwZr8C6otTR82kEYVCyKJvdJnpYyuchRdduue6MnZ
-         IQwA==
+        d=chrisdown.name; s=google; t=1797546542; x=1798151342; darn=lists.linux.dev;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rFVkqDaoMU7QelZBBFZRU1GdJ/4xD4HK7OsIgU/ZatU=;
+        b=JZ5c44tpAQbzyCjurxyvuWJ7z0Y1zB5SxSYw2mmMmLPyBOTbzSaLqFypmpfOwOLhMp
+         0acApDwM385uScpMicqnj+/8JsOHmj0DtVEz+SwJhiNipSq34bgqVr30XEMnA2VU3c/c
+         WHRiPxs2ZiYOY5NYw6AnRcp4T73/hgft/0OkE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797545439; x=1798150239;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4b7inFfnAAWgxZuZz+hTavqamBDVfN/hii5StfYm8P0=;
-        b=Cc5lLh1YzQ8mx65TIan4QcSbH8JzKu2OjocFLzfZmk50BLkmQAsG7BwMZS9FZibY9s
-         juoAGhsVmPAgzXwD9XDsQ83Q6ENJz17dE7nSyz+vEkOLkYMEjTIzQoThCuzDUYna92Ym
-         W4TWz4RiP6R8GCj6zL/wOZ9rx8XSClIWIl/vAEBWnKDKG7erXt0ZBz1T6/fwRUUjiGsx
-         vG2Yr5mOTDON7IvnvVruh3SC0UzSNRcGgSA8T/FOVZ2DtrjXI9YtF9u90q+Qz0xrxeVV
-         YZQ6RQrSZ9nw6XffNVO4LvtLBoYZp/mlPc+iUt6+MkbC7qD/3kajPNAYCdWTMPfgNFsu
-         vuCQ==
-X-Gm-Message-State: AB4q+uFuHWVRpSZ82XRcYdlC/HIYe7871C6pqzTjEqTlZLY/GUnUGCDQ
-	oN2mm6+oz2pR6+4aNaN+Yp6zlLX8GZX6OPjdM7NQhwoJYsL77AOnQhr9bLn61fNf+VXRBDhx3SD
-	E1yXAaIQ=
-X-Gm-Gg: AZFdTZcPMOdCaKH6xT1gQT1nM9w7XAhABP+sCy42Ua5FyqSwj90ErFmoSXgbmWEihGX
-	amwkPkv2y59sx5UenmH0+ZSIaN7imxjxsLSaG9+zlQeDmmh5rzE9WcJqatjDEEgzOmpmBuSvBTh
-	LeJBBFODbAnTigPyd8TD/1DoUYIBqU+9nwjeXeZ08TF97e26LKSH2FQcOgVLNdrmZo3zMiDp3Kj
-	kwzVTYFS/WhwPrbg2kHEVP0OHqFHTQzPS7USV0TyxtJtZMiyAA2PyaQdoLuCcqOc/n2HRZupxLw
-	tplrho5N17fzMEXy94cFjvMPFAp6gjvZ6mF52mIb0wpWLQOGlT17559KyIWbWLQ6vmavAYm6Sp8
-	gUc5NgzjAz6C+0H/MuY8ONeaJM+EAYlHAMcIHYMh9kJx9MnyqdzHjc6nz3aV5UcAYTwhbtdfRVD
-	D7Ni27WZtEdRZ2UJQLFwtrADD63QWgUAryhQuop+dbaDmHtNwDc2LFBP8kwh5DVxbGsAmySqxmA
-	Rq/bV1foir1NDP9W3ppxSeGF+Ua7m+5Lims0EO18vS5Zj1xnKGRPO6SyUmZ+30TXmSNR7CjRShP
-	xr1ZfYvIaW0vo3Sp0jgTmdVrDDXQOeLcy0SN0FQJrEIa0PbDwUarsr0=
-X-Received: by 2002:a05:6820:c83:b0:71b:187f:1d05 with SMTP id 006d021491bc7-725da69b9bamr2430190eaf.68.1797545439450;
-        Thu, 17 Dec 2026 14:10:39 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8659614672dsm9468947a34.4.2026.12.17.14.10.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 14:10:39 -0800 (PST)
-Message-ID: <ff8d1f99-17fe-46e3-b725-fa7cc92529ac@riscstar.com>
-Date: Thu, 17 Dec 2026 16:10:38 -0600
+        d=1e100.net; s=20260707; t=1797546542; x=1798151342;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rFVkqDaoMU7QelZBBFZRU1GdJ/4xD4HK7OsIgU/ZatU=;
+        b=1frsKuToP+3ditnLLunO8JVbuBnbzqd+d61MKm68mJe2vcDkCSHwVTvrN+AajJZF0y
+         Z32pdqQvjczE1KpkGKES1Y3zQyA+ty04TukGDnjMvlnwJQT6zUSJV0+TlNIibqRmGyK4
+         LRChyqsbbCyBrxE+5yOSuLDVM/f1N9CtdvRd4zdpjBXVuyikCK4S+hoUo5ofpKtV9UUg
+         kW58h4OqP4CBCdYdRgHkIFfhoy+4980wDCZP9MZ930xY2CX++h08b7bs7bJ2LugvQMpf
+         a1XmX09ghimDrf0yz9vU7d3Pjzcdbwjci5S/zzpVoyfyHVJVZkDyH/9hFILC6cEEVl2T
+         8mfQ==
+X-Forwarded-Encrypted: i=1; AL+hErGW6CEXlVq2zNa7HE8guhovcJNj/FKu/Pj2pXbXGZU9iWoyO1yzuHu2xe56H57Gza3+FMqonB85HNDFGVW/PGA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFx96pLUtJJC+uBOvzIsJ2eFlwzVnbGgxYunKxLTSpExAimLZJG
+	oafVjqn0rZMDcrTsfRgrJ2pQ0L9WWjGH0I2RHAkFwUPkdD32fXU9Jkwp/BePkG8nmWs=
+X-Gm-Gg: AZFdTZcsrEm17m/Q2xQ/VE/qRtSjfyNqPd6MRmLKNIaOtvxOURkZQ4QnF5nW+aLQTqy
+	71J+QA8Cr4MNHwVhe9LTTGJMsYb0sDbNXtUDYWNFJBR5ZCths9kkqwSvo5mM722SaiST2yl3f91
+	lJKLVBWWLFLXa8N8yuWC2Cfzv6lWpqt1h8YypFAPIAp/ZtTF9Cj+5uABUSZN8MkYltz54FghlPR
+	NHDqEpDlfj+gt+yi8ZnoxCTCNbagYv084w01T+ankQZDGIMXIBKhY4tql4+BZ7gmboLEYi61GGY
+	TIONMFyUZGCCMGoojNOsBJEcvggyZlNx6twyOpw1d0H0jRQTJB+DGhCMsARkYQSxjG5DfeJOTVd
+	ZdpK9nEbZLjXYdBe3tEF19igo7lP+gsO83APHIjM99VB8fKjZlJuflt+x6cX8fsCvzwbMa0WP+d
+	H8bMZkHGIROr7Gx9t6v5dYdrg/tasUNbtK+TXaNKaz4RMZpZY0TX0gb292vbaABGcwOrgQDc5ED
+	VxBNdcY5/HCd5xc52EDGHp8ElktNvDTq/yBl2+yE6VEY2hyDQcOuD2JiO/5hu7Fd2C8GJfoBEUz
+	BNbhe6eRft0I1c0fhvKRxwbB8b/5Ca339fyIYj+oJXL3Mt9WTCBc7ywlPPOLGQKBFSUYpqVeX9s
+	IPReTkH7htZCCK8JK6m7qatm1Gq1PUc441bZqxvZEvPqy/kv6VhPLU1mLgXViVeMQhU/GfawJpE
+	hpYqptZz8O5+8tto4kYRIFzmBEuumweCcgJje1JnTqtgAiMiLnEis225MQiq8guMBFYohxOHKg/
+	nWUt0pqiZ0QZlN5csGbXHIL6yv73TFaXF3Go/3yXqwh/kjH
+X-Received: by 2002:a05:6000:3109:b0:48e:66d0:664c with SMTP id ffacd0b85a97d-4ec1d79d241mr5838217f8f.15.1797546542075;
+        Thu, 17 Dec 2026 14:29:02 -0800 (PST)
+Received: from localhost (host-79-32-238-46.retail.telecomitalia.it. [79.32.238.46])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327725sm15504827f8f.33.2026.12.17.14.29.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 14:29:01 -0800 (PST)
+Date: Thu, 17 Dec 2026 22:28:59 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Petr Mladek <pmladek@suse.com>
+Cc: David Laight <david.laight.linux@gmail.com>,
+ sashiko-reviews@lists.linux.dev,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Sergey Senozhatsky <senozhatsky@chromium.org>,
+ Steven Rostedt <rostedt@goodmis.org>,
+ John Ogness <john.ogness@linutronix.de>,
+ Geert Uytterhoeven <geert@linux-m68k.org>,
+ Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
+ Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
+ Breno Leitao <leitao@debian.org>, Xuanqiang Luo <xuanqiang.luo@linux.dev>,
+ kernel-team@meta.com
+Subject: Re: [PATCH v9 17/18] printk: Deprecate the kernel.printk sysctl
+ interface
+In-Reply-To: <ayP0iyF0WFnGkmYj@pathway.suse.cz>
+References: <cover.1796617059.git.chris@chrisdown.name>
+ <7ab03b2dd9ea37d81c47502b64bbd59c4b6a9eba.1796617059.git.chris@chrisdown.name>
+ <sashiko-outbox-253307@kernel.org> <axtvvtUrDj1iA3eX@chrisdown.name>
+ <ayKNH7ysjjCKWmzb@pathway.suse.cz> <20261216163448.523dacd7@pumpkin>
+ <ayP0iyF0WFnGkmYj@pathway.suse.cz>
+Message-ID: <ayRiK1_xa-8Frjlp@chrisdown.name>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,118 +111,55 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 2/5] net: pcs: pcs-xpcs-regmap: support XPCS
- memory-mapped MDIO bus via regmap
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-References: <20261019030129.1470307-1-elder@riscstar.com>
- <20261019030129.1470307-3-elder@riscstar.com>
- <sashiko-outbox-178427@kernel.org>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <sashiko-outbox-178427@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On 10/19/26 10:01 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential issue(s) to consider:
-> - [Medium] net: pcs: MDIO bus ID collision in devm_xpcs_regmap_register()
-> --
-> 
-> commit f4103deca1c1d0d48e4d0e095369247a1ba3779b
-> Author: Daniel Thompson <daniel@riscstar.com>
-> 
-> net: pcs: pcs-xpcs-regmap: support XPCS memory-mapped MDIO bus via regmap
-> 
-> This commit introduces devm_xpcs_regmap_register() and indirect MDIO CSR
-> access helpers so drivers can register a DesignWare XPCS instance backed by a
-> regmap.
-> 
->> diff --git a/drivers/net/pcs/pcs-xpcs-regmap.c b/drivers/net/pcs/pcs-xpcs-regmap.c
->> new file mode 100644
->> index 0000000000000..f3f3aaaf0b75a
->> --- /dev/null
->> +++ b/drivers/net/pcs/pcs-xpcs-regmap.c
->> @@ -0,0 +1,169 @@
-> 
-> [ ... ]
-> 
->> +struct dw_xpcs *devm_xpcs_regmap_register(struct device *dev,
->> +					  struct regmap *regmap)
->> +{
->> +	static atomic_t id = ATOMIC_INIT(-1);
->> +	struct dw_xpcs *xpcs;
->> +	struct mii_bus *bus;
->> +	int ret;
->> +
->> +	bus = devm_mdiobus_alloc_size(dev, 0);
->> +	if (!bus)
->> +		return ERR_PTR(-ENOMEM);
->> +
->> +	bus->name = "DW XPCS MCI/APB3";
->> +	bus->read = xpcs_regmap_read_c22;
->> +	bus->write = xpcs_regmap_write_c22;
->> +	bus->read_c45 = xpcs_regmap_read_c45;
->> +	bus->write_c45 = xpcs_regmap_write_c45;
->> +	bus->phy_mask = ~0;
->> +	bus->parent = dev;
->> +	bus->priv = regmap;
->> +
->> +	snprintf(bus->id, sizeof(bus->id), "dwxpcs-%x", atomic_inc_return(&id));
-> 
-> [Severity: Medium]
-> Can bus->id collide with an existing platform DW XPCS bus here?
-> 
-> In drivers/net/pcs/pcs-xpcs-plat.c, xpcs_plat_init_bus() defines its own
-> separate static atomic counter and uses the identical "dwxpcs-%x" format
-> string:
-> 
-> drivers/net/pcs/pcs-xpcs-plat.c:xpcs_plat_init_bus() {
-> 	static atomic_t id = ATOMIC_INIT(-1);
-> 	...
-> 	snprintf(pxpcs->bus->id, MII_BUS_ID_SIZE,
-> 		 "dwxpcs-%x", atomic_inc_return(&id));
-> }
-> 
-> If a system probes both a platform DW XPCS via xpcs_plat_probe() ->
-> xpcs_plat_init_bus() and a regmap DW XPCS via devm_xpcs_regmap_register()
-> (for example, an SoC with a platform XPCS and a PCIe Toshiba TC9564 card),
-> both counters start at -1 and format their first bus->id as "dwxpcs-0".
-> 
-> When devm_mdiobus_register() calls __mdiobus_register() -> device_register(),
-> device_add_class_symlinks() tries to create the class symlink under
-> /sys/class/mdio_bus/dwxpcs-0, which fails with -EEXIST and causes
-> __mdiobus_register() to fail with -EINVAL.
-> 
-> Should devm_xpcs_regmap_register() use a distinct prefix (such as
-> "dwxpcs-regmap-%x") or share a common counter or IDA with
-> xpcs_plat_init_bus()?
+Hi David, Petr,
 
-Yes, it probably should.
+Petr Mladek writes:
+>> You need to give people a chance to update any startup scripts.
+>> Especially if they need to be able to run old and new kernels
+>> with the same userspace.
 
-The easiest fix is to define the regmap bus name with a distinct
-prefix, and "dwxpcs-regmap-%x" as suggested seems reasonable.
+Nothing stops working with this patch. It only adds a line to dmesg the
+first time kernel.printk is used, so scripts shared with older kernels can
+keep writing it. We don't need to have all the answers about deprecation
+now, years away from doing it.
 
-I will make this change for version 2 of this series.  I will also
-add "REGMAP" to the name of the bus:
-         bus->name = "DW XPCS REGMAP MCI/APB3";
+>> Even a message might be a problem since the level might be being set
+>> very low very early in order to avoid too much data being sent to a
+>> serial console.
 
-					-Alex
+Perhaps we should override the loglevel. I also note I mistakenly printed
+before the new value is applied, let me fix that in v10.
 
-> 
->> +
->> +	/* MDIO-bus here serves as just a back-end engine abstracting out
->> +	 * the MDIO and MCI/APB3 IO interfaces utilized for the DW XPCS CSRs
->> +	 * access.
->> +	 */
->> +	ret = devm_mdiobus_register(dev, bus);
-> 
-> [ ... ]
-> 
->> +}
->> +EXPORT_SYMBOL_GPL(devm_xpcs_regmap_register);
-> 
-> [ ... ]
-> 
+>> From a point of 'not breaking userspace' can you even remove it?
+>
+>Honestly, I am not sure. But the /etc/sys/kernel/printk interface
+>is really horrible. I believe that only few people know what the 4
+>numbers mean and how to set them.
 
+There's a fair amount of precedent for removing a sysctl after years of
+warning about it:
+
+- fs.xfs.speculative_cow_prealloc_lifetime, an alias for
+  fs.xfs.speculative_prealloc_lifetime, warned from 89e0eb8c13bb ("xfs:
+  restore speculative_cow_prealloc_lifetime sysctl") in 5.12 until
+  21d59d00221e ("xfs: remove deprecated sysctl knobs") in 6.18.
+
+- vm.nr_pdflush_threads warned on access, reads included, from
+  3965c9ae47d6 ("mm: prepare for removal of obsolete
+  /proc/sys/vm/nr_pdflush_threads") in 3.6 until b35bd0d9f8a8 ("sysctl:
+  remove /proc/sys/vm/nr_pdflush_threads") in 4.15.
+
+- sysctl(2), which could also set these four values through KERN_PRINTK,
+  warned from 7058cb02ddab ("sysctl: deprecate sys_sysctl in a user space
+  visible fashion") in 2.6.24 until 61a47c1ad3a4 ("sysctl: Remove the
+  sysctl system call") in 5.5.
+
+Removing it will take a while for sure, but at least speaking in my
+capacity as one of systemd maintainers, we will certainly help as much as
+we can.
+
+Chris
