@@ -1,75 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517722;
-	b=ZSfufdPt756xHkunb056rhHMFhEESdBUgJx5qx/GGb2raeIHCuJDhK1PJqNZVoc6VXCS
-	 eSePc7vRPfk4yADggGrQJIwHMAPMOTZxDagmYBBWeQNuI4we/n7jgUwtcOKYWAZGCCOWY
-	 l39UXeNytO0zir0I8wGvNE6AaKC66qrHifhg55oeIkZYtcT7ew/5Jdbd3SVkshVgpm/yb
-	 I/5DnlDt/5EtMHwFirWYs6MiDMIBKA13UcYIdckh5U5R/0sMPnl0m0FSRN7GrytQ9nQuk
-	 c8og5m1ps2ZF/Xc0b6IE4fuz/m1BoDVUm1gXRXS94jZNs1wSTGU9yB83eYV2aD85+Rw==
+	t=1797518130;
+	b=yK/Sp3iW392kmMb78IJkgK0CkfwRG+BN0+B36DIUIePNkro0V8OqcIBYECi5qYMrWtZp
+	 CDnNZMMoVGwNLFIAXE3j/Li8XHzKkHwzeh1Esdb9UOVaqnUoLX3shGQYsTJ3t55drkH0W
+	 8zp1S4bNnOs2wXmHLpla4BBNnxVELIedLIZaG+B0tBiwCTT+SyVVGoCn39LCFs6Q5RKNW
+	 9yanuidnFfTvZTXXpRpWu1PwD/qahT43gMNcm1WXDpAeQMjdMuShkILvXVvTPZ3vTfMJG
+	 pxY7TJJkSIWYtQl542J6lXwvdZKAXPWXLEkFT2lQkq4XSl6gM5tY0bclwovFexVAnHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517722;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Type:Content-Disposition;
-	bh=rHbMv+7sHlfwMrSkwVG8AAYd1AwxYnnkY67p5O6Mxnc=;
-	b=c6qB+hzR8Oa6j0QqV/0QskNecz6sYldlGO2tRfgm2/xjGHxi6Tq4XED4uSkUnNbf+KEx
-	 ix3VmYKIaczpFQlcb5P/q2985cOQZiaN66Z0TGwhH4XxxHTUGHhg+SXJGBSAhJNwfNctF
-	 D8VdqXXCnP1C2dM/LfAzGAPFaQNhowg89mCrzxrrcTfF2vTfygq4+v29zTSMGuUKRg1rf
-	 aRNBLkRgksGShNkqUunH91w3IK6cyz+4MRuNiWMEL5YCFtRNvZ6q7v/yO32/uujRisaPB
-	 o7cSHm5HEZMDB9b/ZsMCFUKR8rDoL7CXigt9Ue2VJLActJMPkwD/KdM5CBD9bYQ+zsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518130;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=YKFWBlYvO5zOzSJqY/7swpngftHlBYYMu03GGmgnAlo=;
+	b=5jV1rnJZTVqQ+Jh+MkJ/wLRKMuj5eUVZdvkUb+ks+JefFyMGzrZ7A0vJ4kAiKaXSRVJ6
+	 fwlQaZC+6p0kXNqtB3RojTtrThxgX9N+mJ1kjnkTgEvCmb2XZyL2VLSl8WpcvD5axG99m
+	 9arFm5exe2sXgaED8YhHbIjPxdz8d5/+U/GEErLLznmq9x58XLuMDNf6pKIDFnvy52B5Z
+	 Za14JBWjK7MgXs2RqohbV7Gow6QZM/edjbRYB9ekLa6gnHl8irXS5n2QheABEhuCSSdN7
+	 QXU52bahoMgN16FpW02Ac9vuxLaYR0aayIcqKma8TRqkT+NdORYX5SEx64TkiK+OIYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Aj6bnt/M";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=RsWx+232;
+	arc=none smtp.remote-ip=212.27.42.5
+Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [212.27.42.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0F5606A33C
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 14:28:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD0F5606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EAE4606A329
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 14:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EAE4606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Aj6bnt/M
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797517720;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rHbMv+7sHlfwMrSkwVG8AAYd1AwxYnnkY67p5O6Mxnc=;
-	b=Aj6bnt/MT0uGjOyPmA0t3WiS82KILHw6RM7cvNjpQeqTeo6D0z/2RaZwhue1Hd1la4hX+K
-	vuQI+CQeRuLqlhFBDcD8eUvcw9KoxbPQVRVnK9Bod70lrP0XBC7u7CKpTAwsrqoZdmF7p/
-	KfJ13uylD3A4xG/lo0x6YeO4s53HiKA=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-552-64tUnBBWPFOiRy1wXEagYw-1; Thu,
- 17 Dec 2026 14:28:38 +0000
-X-MC-Unique: 64tUnBBWPFOiRy1wXEagYw-1
-X-Mimecast-MFC-AGG-ID: 64tUnBBWPFOiRy1wXEagYw_1797517717
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7BBDF1800544;
-	Thu, 17 Dec 2026 14:28:37 +0000 (UTC)
-Received: from redhat.com (unknown [10.44.32.31])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E6346180034F;
-	Thu, 17 Dec 2026 14:28:35 +0000 (UTC)
-Date: Thu, 17 Dec 2026 15:28:33 +0100
-From: Kevin Wolf <kwolf@redhat.com>
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=RsWx+232
+Received: from stf-laptop.peak-system.com (unknown [IPv6:2a02:8424:8fef:6e01:4eab:56c7:78de:7f5e])
+	(Authenticated sender: stephane.grosjean@free.fr)
+	by smtp5-g21.free.fr (Postfix) with ESMTPSA id 508EF60128;
+	Thu, 17 Dec 2026 15:35:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1797518128;
+	bh=YKFWBlYvO5zOzSJqY/7swpngftHlBYYMu03GGmgnAlo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=RsWx+2321zGm5u/4jB0fb5QxaK3eENX3aBt56lvZphmb+z8f5zpEkMp9Bm2z49PXq
+	 TXlAbk7U9Y7E5zjcWOQfo/xuoy6Z6OVFrz3ml+kn8UGC8tldqC3q64RyrJTEisjzSo
+	 fpRaUtszsjzEn2B4dPsYR9qV/gljfZox8sAA/d4cYmygTVPsAJ3zZuMMrmXO3AD/6l
+	 Kv3KUyg+EZ8H+S7tMlxZ5x5Mq8LYZ9zOAndT7n7Zd9U4bOExnvxjlA5zTB0xYKWgna
+	 +dpwEDV7I1/E9gquxQ9VmSaiDOQdogI2XWGOxM6yiMtZv74ar6qdPTXbKjLJ4wGI70
+	 4TGsFszRSq/1Q==
+From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
 To: sashiko-reviews@lists.linux.dev
-Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>,
-	Eugenio Perez <eperezma@redhat.com>
-Subject: Re: [RFC PATCH 3/3] virtio-blk: Support device_id and scsi_name
-Message-ID: <ayPxkUraWh7LOViu@redhat.com>
-References: <20261216220002.165095-1-kwolf@redhat.com>
- <20261216220002.165095-4-kwolf@redhat.com>
- <sashiko-outbox-274091@kernel.org>
+Cc: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <s.grosjean@peak-system.fr>,
+	linux-can@vger.kernel.org,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>
+Subject: Re: [PATCH v11 08/15] can: peak_usb: register the netdevs only once all channels are set up
+Date: Thu, 17 Dec 2026 15:35:00 +0100
+Message-ID: <20261217143506.80808-2-stephane.grosjean@free.fr>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-270978@kernel.org>
+References: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr> <20261215-canfd_check_channel_idx-v11-8-f90986b7ff65@peak-system.fr> <sashiko-outbox-270978@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -79,97 +70,53 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <sashiko-outbox-274091@kernel.org>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: j2UDv8zUEWg80e7kAsgjIrRM0Dw9tbwOn1p5Sz2joHw_1797517717
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Am 16.12.2026 um 23:09 hat sashiko-bot@kernel.org geschrieben:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Critical] virtio-blk: virtblk_attrs_are_visible() reads config before
->   feature check
-> - [Low] virtio-blk: missing Documentation/ABI entries for device_id and
->   scsi_name
-> --
-> 
-> commit df1adb10c4e21510df78d95eb168732b7eeca767
-> Author: Kevin Wolf <kwolf@redhat.com>
-> 
-> virtio-blk: Support device_id and scsi_name
-> 
-> This commit generalizes virtblk_get_id() to take an identifier type and
-> exposes device_id and scsi_name sysfs attributes when
-> VIRTIO_BLK_F_EXT_GET_ID is negotiated and the corresponding length is
-> non-zero.
-> 
-> > diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-> > index 5eefd2ee7df2d..8d55bb8ed9ec6 100644
-> > --- a/drivers/block/virtio_blk.c
-> > +++ b/drivers/block/virtio_blk.c
-> 
-> [ ... ]
-> 
-> > @@ -1220,6 +1254,8 @@ static DEVICE_ATTR_RW(cache_type);
-> >  static struct attribute *virtblk_attrs[] = {
-> >  	&dev_attr_serial.attr,
-> >  	&dev_attr_cache_type.attr,
-> > +	&dev_attr_device_id.attr,
-> > +	&dev_attr_scsi_name.attr,
-> >  	NULL,
-> >  };
-> 
+On 15/12/2026 16:35, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Does deferring PCAN_USB_STATE_STARTED past dev_set_bus(dev, 1) widen the
+> window where already-submitted RX URBs silently drop sibling channel
+> packets?
+[...]
+> Submitting the RX URBs only after dev_set_bus(dev, 1) succeeds would avoid
+> pulling sibling packets off the shared endpoint while unstarted.
+
+Yes, it widens it by the duration of dev_set_bus(dev, 1), i.e. one
+command. The window itself is not new: before this series, the RX URBs
+of a channel being opened already dropped what they received until the
+end of dev_start(). Moving set_bit() after dev_set_bus(dev, 1) is what
+fixes the issue reported on v10 (a channel whose open fails must never
+have its records decoded), and on hardware the cost is small: with a
+PCAN-USB Pro FD channel 1 opened and closed 30 times while channel 0
+receives 3000 frames, none was lost; in the v11 tests, over 120
+open/close cycles of the channels 1 of a PCAN-USB X6 and a PCAN-USB Pro
+FD, their channels 0 lost 3 frames with v10 and 7 with v11.
+
+On the single-channel PCAN-USB, only the channel's own frames received
+before its open returns are concerned, like the ones received before
+the open.
+
+I agree that submitting the RX URBs once the bus is on would close
+both windows. But it reorders peak_usb_start() and its error unwinding,
+so I'd rather do it in a separate linux-can-next patch than in this
+series of fixes. v12 is unchanged on this point:
+
+https://lore.kernel.org/r/20261217-canfd_check_channel_idx-v12-0-adc1da3ca7b8@peak-system.fr
+
 > [Severity: Low]
-> Should these new sysfs attributes (device_id and scsi_name) be documented
-> under Documentation/ABI?  Documentation/filesystems/sysfs.rst requires
-> all new sysfs attributes to have ABI documentation covering their format
-> and visibility.
+> Should synchronize_net() be skipped when no connected, started sibling
+> channel exists?
+[...]
+> Gating synchronize_net() on a sibling having both PCAN_USB_STATE_CONNECTED
+> and PCAN_USB_STATE_STARTED set would avoid these redundant expedited grace
+> periods.
 
-I skipped this because none of the existing sysfs attributes in
-virtio-blk are documented there. If documentation is desired, it should
-probably be added for all of them.
+Such a test would be correct, since every sibling opens and closes
+under RTNL too, but closing a CAN interface is a slow path: the
+slowest close measured was 16 ms (the expedited grace period
+included). I prefer to keep synchronize_net() unconditional rather than
+add a sibling scan to it. Not changed in v12.
 
-> > @@ -1230,11 +1266,25 @@ static umode_t virtblk_attrs_are_visible(struct kobject *kobj,
-> >  	struct gendisk *disk = dev_to_disk(dev);
-> >  	struct virtio_blk *vblk = disk->private_data;
-> >  	struct virtio_device *vdev = vblk->vdev;
-> > +	u8 len;
-> >  
-> >  	if (a == &dev_attr_cache_type.attr &&
-> >  	    !virtio_has_feature(vdev, VIRTIO_BLK_F_CONFIG_WCE))
-> >  		return S_IRUGO;
-> >  
-> > +	if (a == &dev_attr_device_id.attr) {
-> > +		virtio_cread(vdev, struct virtio_blk_config, device_id_len,
-> > +			     &len);
-> > +		if (!virtio_has_feature(vdev, VIRTIO_BLK_F_EXT_GET_ID) || !len)
-> > +			return 0;
-> > +	}
-> > +	if (a == &dev_attr_scsi_name.attr) {
-> > +		virtio_cread(vdev, struct virtio_blk_config, scsi_name_len,
-> > +			     &len);
-> > +		if (!virtio_has_feature(vdev, VIRTIO_BLK_F_EXT_GET_ID) || !len)
-> > +			return 0;
-> > +	}
-> 
-> [Severity: Critical]
-> Can this call virtio_cread() past the end of the device's config space
-> when VIRTIO_BLK_F_EXT_GET_ID is not negotiated?
-> 
-> virtblk_probe() calls device_add_disk() with virtblk_attr_groups for every
-> device, so virtblk_attrs_are_visible() runs regardless of negotiated
-> features.  Devices without VIRTIO_BLK_F_EXT_GET_ID (or later config
-> fields) can legitimately expose a config space smaller than 60 bytes.
-> 
-> On modern virtio-pci, vp_get() hits BUG_ON(offset + len > mdev->device_len)
-> and crashes the kernel during probe.  Checking virtio_has_feature(vdev,
-> VIRTIO_BLK_F_EXT_GET_ID) before virtio_cread(), or using
-> virtio_cread_feature(), avoids reading past the config space.
-
-Will fix.
-
-Kevin
-
+Thanks,
+Stéphane
