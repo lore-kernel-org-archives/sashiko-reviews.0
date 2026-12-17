@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514655;
-	b=0QMu/ak9NNgb0Y7uG+L/2kTmTY9WyORxWYu/KBcm6O11AzL2PjwqWC58nwIRFWzMgZsD
-	 gvltcXhOCwi/DcL7xGjVTiVD992SkFRTeAMXv7CxWbJpfEpnLEB7kbBPiqF2CkMzpY67Q
-	 3jykccuNvIv72PGEqZD/7+x0hDa+GzXhRFZpBjkssLtuKoClI80OyIWJ4L6RD4F0Gg03a
-	 hIAJB/OWV6QwLMPcSKzdf9GjUK3/eYIl1HEfTLYDVa3zg74ckWcgfjEZV24dmkvGch2cm
-	 WcOdiXhq0XINs72F4FygxK/oppN0Ian3zuMUAKAc6Tqn6oZoi54jWKohq567N3OUUMg==
+	t=1797514751;
+	b=l2r1nnnoPoImfPxUv6NFGwolHh3HTM+sUluGfy8/nG0tmxnL+/0BwTu/SanFlsTxZtkP
+	 tNSR/w9m44XEePuY0MZAeTPnMRD6BjY2ux/zy8qXr3MdPa7ObvnZUnNvjziOBmWrRZuvM
+	 vpAMtkBU+I3z3i0wqp9WBd8QI/yHAkNq/qTIkPrtgTq8vdn6Rw+MHOQmFdGEX1adbFLjX
+	 VIir/3fm12m2QN+ltJS/tjF2KvD27J8/fB2es5P7rCZ3wG8MYvmqkEOclXSZue2haTRXr
+	 zjV3EIXHuSI0kcIMsIq0WRS4//BHk8Osclfjo8VaXnKmS4KmBfJuey+sAswSmQMHzFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514655;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=VfYZwZi8SjwVG6P8CzergN5Ua9iQfdt76eEzFS8DekY=;
-	b=k4636vhsc5Y04/hr3LDnhRoZ6ps1VJr0BL1Xt7mkK4mYOBAX1cUVFJYBP655JHDDmXgT
-	 l4414yb/8GKGc6XJnzRqGT81aFMHDibAopkStgfWex3CZ+/ivw1u7qv+rPlpaFjGfOZz+
-	 FcQ1ATCb5TAWjhMcEb9N4qBgXFzgHKUav1WJ+MlLgrQ04Bl3xC5k5tA5gGa6YdvBwAU3A
-	 RvRZmN7vVNu+pCWpXEzW8CVr3Dq+YNBa2LVlKD/8aaHQJKUnaXm9fCgK2a3WL1fYYbN9V
-	 iG2DUOtrlFpX2yo6qv059owZYZ8TRAptkqaZL+3kHsM7If5s6vHQcN+0rcgL3kERnCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514751;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=yWInA3ZWFCmA1BQdqFZntpVAQH4u41fsFd4b5h240Qo=;
+	b=G1xSkXIphV85m0FYz6hppFaj+KdOGVPz4CuVAgIFmEKGDB9rNOxqv4EWwP6ka3FV7ClP
+	 5aZTKyxoIW5N47v4Pm737vMvaKMwI8PPz5vb8gxR1WJ9lsSdeMFGrW9oWVLe+JZSTUYex
+	 +YBjRe4bx6e+QQM/mY+Uzgt/kthQW6eHAq+t+PgZU/obwLbcjikHDPxoa9dYJSDCIbi1B
+	 5hR0rOGagG3kTGUBjjLTERWTk/uTba5AdRChJ1qlcPxK38GM8F8L52VQPrTE7nQSx2ZTv
+	 LJ4H4ikKPWOnlqPqE/tZYp8pxzHej4xnMLOjy3G2ueJF3rMyn2T6FUOj8DegCX/UNqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=i0Aval5W;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bOpeqbtg;
-	arc=none smtp.remote-ip=103.168.172.136
-Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bjg8dwTH;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AesFhPMK;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1447F606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 13:37:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1447F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B5D9606A33A
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 13:39:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B5D9606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=i0Aval5W;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bOpeqbtg
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id CB95E138070E
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 08:37:33 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Thu, 17 Dec 2026 08:37:33 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797514651;
-	 x=1797518251; bh=VfYZwZi8SjwVG6P8CzergN5Ua9iQfdt76eEzFS8DekY=; b=
-	i0Aval5WfLaqVDwthNDKD41/NBFRnpw+ICSJfma1fgQ3TLsR/yBpADyenm3UXbL2
-	IgVJ84luyNMcgoQ/QpfJdz8BU5TIb2pVQZn6A+nq9YQixgxm/+f8yRsiNZ5pEftp
-	9ONQMeL7pntBEintZOrqsEoEcekoTttPnSLz0UuRTwzJJBfnoXXK6lbv3H292pIs
-	MPFJ4pHOCT2zGS92DuViV1KMB5BxAKr0y1IKWqo4PyBNUi/BqvPBPjUiC7Wu4SVS
-	RpB4Q8Dqfat79q2wGOmDH9qmPVUBu0CHwLiz5pAEorxmdQmCBqX0iC++5pZHKHJm
-	GJ09RlyP1dIwzOa+uq3tvg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797514651; x=
-	1797518251; bh=VfYZwZi8SjwVG6P8CzergN5Ua9iQfdt76eEzFS8DekY=; b=b
-	Opeqbtgn//XYXgKlhc4+RJZxXslNmpBkJiLe6QkhUy9eciOMigtRKxKzFbpDZ2Yv
-	5Apl1nmlsItvdva13YgBmsSO0eTbXd21lwOUf1+mx/r/Y/erY2iAtsPUydEBgn9g
-	SEjCPQO79SSs+L6nNBAYx/G4uXuuDyLMWmzMfNSklO0G1TgD01JSDPsgwY+xOkqA
-	MAiBY4uz5actOVpdKd58unKaBs5GV3jzvBfpzM3vdjN5IQgHHlsmqsPpbNY5Mz7B
-	OP5Xx56im3qb6ibTAH1laES32pjwRySB5a4gzf0W7VsrfZrEwH9mwuUeeQ774AyV
-	3wuY4WPao0sXj4hqcjyUw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797514651; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5kZXY+;
-	s=fm1:rsa-sha256:ivFRuh6B9QA7bEZWtwOjidthqoWN8j7Tu36dDNyUpqbVxoK
-	WlL6pF6nF0BzfhfIipA646axzeCPZ50On9F5TzuVTnUFSjP87KvtMwYJgrwMCbP7
-	saPk8GP/kkMbZQX0/Xy0Y0Uzkd53tA01nKy6NnfuPrEY+TmqHcVbjjn8w1LaHUiM
-	s5/VrTAPiDe8MiOzQL9PBDwbV1/Mo5d8QdbrxzOhvyZvM6/9+bSEbQLp0e6HZ6gX
-	WDwjKXue1Fn46yhpUhnXOMXrZvOiTEQ2LfgyZvsv6UNOy6e+rVXJuEbZ2PVGja4T
-	ZLl9Gxiu5EE/IKfzaubYwHd1rGa3GLg2nYYOqoA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:+YfaBGDq5JbjwxJ1ZZRkttKKeRdl8z03gmmBrnVmoo0=:5aLsNmztDSYPLIupBDFQgPqXJYewnvAaPsp7SG74wIo=;
-X-ME-Sender: <xms:mOUja7fgQBlO6XMaYVCg9Cv_XaTkQxQtthWBmxT9Mq5esSznotS_dA>
-    <xme:mOUja8DrxsAhi87-DPPegfIkHgl54sfoozSOBG-esFcZxp76HOl9Cvjkvby_iWOc0
-    Nux40AlhBESePeLHAH79OVay4sjOrutGoumwRlxnyGYmF6fkNXhSnti>
-X-ME-Proxy-Cause: dmFkZTGKrmqedlJOnAfZUzO4iW+OHfe2NjbO9jEW5X/knvmzbLNeHhkEf/RqRedEtwcQG1
-    dIQmclLVSLHYTTI0T52/t1z1vW7ymJGC7z5yKbPMFIhy8rx+8OVyjIcwnODmY3anm66Hto
-    6nhzr5gecxTCzfp8XYX3VSyaZ1o5lr6DIQ7EcxAa4bH0ved/90v4IW2iDMMOrvuNPJQ9SZ
-    Cyjfu+2p3orvqy3F2a7eefkxZlgI+xpAD9abNZKgpzwEKC6xqDkY9GBn2dmgotz8xtvQAj
-    w7rEIPxMD1Y1mFwrIvgQ+chzX/yDX7Ic2AfV/dw1mbZR7/xcTGjX96HMUOaEuH3TeHb1Qg
-    MIQMpIHDS01FoJ542QEsVQ7pnUwWweuM2yZHL6A6FsBkD21YaYrWm9WFEEGqR3uojK7x0a
-    t52I78fuUSpBnPinQ7pogLHmJIfBDLfSFqWHg2GNnpAwS8f4cDzFSUTK2OWzzGtSrGRF5d
-    7MPRRLh49LrRlBXnaTpB+LzU3Lt6Agaj3fz8LhdtMJePOjA/Y4tBZ5cuRs6rnhgcISwyq+
-    DJ678SOLxFmZ2Hy8wr68qB85IzNNLmeh1W7k0vy+aMvut87gon/8Xtj/YI5vdNlo1DeN12
-    y00E1xI4StWkn0wHa2uEabIkiGaLivmyQq0Q+QlzqvyM9CKBbiJ0sbNUlYUQ
-X-ME-Proxy: <xmx:muUjay4VPx8nfAqDkNPIWKaIf5wQj5xBs52DAvjzDgg2-AqlC3OayQ>
-    <xmx:muUjaw0O2HKF1Ps_IcZoWlGnHALvygwr9NWWeuQq989OsvjaIJgXKg>
-    <xmx:muUja1vZGb6SFNPR6m1G_OjLpOFKQdvr9U_dZ5fOcg6KpvZLePNFcQ>
-    <xmx:muUja-4Dz4VpXjgnvVv5DUNdDnQPS4V84dcfAzyrnMSOo4ANVxpKUA>
-    <xmx:m-Uja33q3QMYcB_fXRsdoueIZciXEKaPDBnZO9ew6PqLVN7Lfe2vOq_N>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 5A6E8F8009C; Thu, 17 Dec 2026 08:37:28 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bjg8dwTH;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AesFhPMK
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBQMxW1322285
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 13:39:05 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	yWInA3ZWFCmA1BQdqFZntpVAQH4u41fsFd4b5h240Qo=; b=bjg8dwTHx3JXpB57
+	HlhGqVzNp7mVG4oEAD8NZemI0hocpSxUtZ7OfuaN/gieCd0UrZjkjRFCUDoEU0in
+	YFIkfBc/eWWDvCaKAkLLT/+UoMzOfM4qCWw8ieKnmSvirtacxSE3hAGOMmuYKz17
+	9R3GiIHDqtjUpOk04MPFQYfPPm30sQhP0kZO8p1qJvg3K9JTqPJS6nFTpQ0kG+Z3
+	W8GscTLNaPzvhBQL4FhSrelSOxH9yUBESvWdFq1mDjYRd+LAlVLTJZV9LIWJhKQh
+	m4qCXhV+PmzUqHdoZxciiqMRtToEwLZbtT5+DC7KLl5BrHBx+s8ADb672Kn7jQ0o
+	M8aQuQ==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmcvegxft-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 13:39:05 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd652c0385bso574103a12.2
+        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 05:39:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797514745; x=1798119545; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yWInA3ZWFCmA1BQdqFZntpVAQH4u41fsFd4b5h240Qo=;
+        b=AesFhPMKuDWO26CGF/FndjcO/tO2Lu7EOvgIwt+WNJ+IzKvhJK3PCypQfBa9Sez09w
+         17iqhz/NYqd0GGRFNJWUbn3BpayFFR5kA/RWtuEHc+hGPG0zFn4xY4ULFl51owray+72
+         tzUaQuwLliS6Zqu7ZA0sins8zzwL2ahF8drpqVZu5D9e5ecWYugwsPeXCjqJLvEt/VI0
+         HbpED4C+sgkZD3M6jajVqFPxOiDY8RgmmfbYLywBX5mub4mHNF4squcXjPGf4MJFE4K0
+         u73zlfvC5PJBSlSgY/ScBg7+70095qv4WjFC9hzkBO9Xme43eAeb1U0h2D6IIFIBUXcl
+         AV9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797514745; x=1798119545;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yWInA3ZWFCmA1BQdqFZntpVAQH4u41fsFd4b5h240Qo=;
+        b=xrArizafxPw+L7ha3cDSQGVyOKyeMBKV5DyySDw4jdrFUTw7fQvcdMRI2HTX1qdlbc
+         1aEnqe2QFeOiAKdlBCrS066TFQZJ450iD9dnErGwqbDdlHf05RZZTK+REAfa+EY8TK7Y
+         vzgaOrlb2s/yV/0FpqhtSCk6W+GAAB6lsIRhcnnuD/rcG79N5z/x+Ac5saa6qOlY4ET3
+         DGh4XEHBBJVAjD2LFsPeUlfXr4t3CLUYrdJb+hxxhKS0eoSe9P2T/bE4i+Z6aRTbOo5t
+         NgAV4pE8zOsa2T0uV8RnUIRRckzVy/hh5MoIIwSuZMg34/ydPwM2oJ3Bc8xI5Ap9NxKq
+         CZew==
+X-Gm-Message-State: AB4q+uHPNRI78sfUezz/f8ay3Q8XYF+/Nk8NXN+5mMbKMeDZ/4v0g0By
+	JnNlCCS8Qrukm/hG9g4te7Cbp7wNWBNNkTUvVs74z/XroKgpSQNYwxIxjbpdJkm3P6/1yyLwXeU
+	JNntqhymIthsGU3nIZF5RJIEAwuazXAubq91Nlcc40mL0JRYxmkruLcju0LDj+rfYU+b0oJxHn4
+	Nybco=
+X-Gm-Gg: AZFdTZeN7vCB2/1SyVTu1oCEMhddAGfCHJwK0+5mWQ9oOaiZTUdfnAR+oVmxZVsyW7r
+	c7HnzyqLCJznou25hcb8zwwMF36f5/nfQMugOKtEjE9Lrt+OOgxnDBzeFvp9KavK1oToJ7dpBKY
+	IjVruYxZWZdNsAmScMOtnAIht5TASB0Vkibvy+YcxpwR0LflQLqtNV0A8t2Vg5L1yUV60IKRyFa
+	nqJOARhEgBp1QRlrCq3qDtPnbYfJuyaBF2TqiiNwP+HdOpylklY2+xLe1TyD9cWxb9I347/hXOK
+	Pbqn7vjJjKR+uWX2z3erE9cawhZV+Myx6Kk1rk/NCAnPdtku07BxTifDdi71EMvAp1oANx11ptk
+	eadq7KTeMZIAhTxZUcx2/Pl7AvVA91F64WUzrAavJnfrdihFxt4+flxpMoXFusCT30X5nP70xDH
+	6kNoeNAeBSqY9a
+X-Received: by 2002:a05:6a20:3d05:b0:41d:f8f2:3b1 with SMTP id adf61e73a8af0-429e80aab9amr1946220637.34.1797514744672;
+        Thu, 17 Dec 2026 05:39:04 -0800 (PST)
+X-Received: by 2002:a05:6a20:3d05:b0:41d:f8f2:3b1 with SMTP id adf61e73a8af0-429e80aab9amr1946192637.34.1797514744138;
+        Thu, 17 Dec 2026 05:39:04 -0800 (PST)
+Received: from [10.204.78.119] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3fbd512dfsm909225a12.25.2026.12.17.05.39.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 05:39:03 -0800 (PST)
+Message-ID: <b77552fc-2e84-4ba5-8c61-2f15473ab1c9@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 19:09:00 +0530
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -115,130 +115,110 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: APN8NE9fMq4R
-Date: Thu, 17 Dec 2026 14:37:07 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Biju Das" <biju.das.au@gmail.com>
-Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
- "Rob Herring" <robh@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
- "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
- linux-renesas-soc@vger.kernel.org, sashiko-reviews@lists.linux.dev
-Message-Id: <7d82402e-1b29-4155-9bc8-22334b3a3b7b@app.fastmail.com>
-In-Reply-To: 
- <CADT+UeCphkpndxSFsvLbOFxqJEfj5sK-u=ttLaaM2+gPD2d-jw@mail.gmail.com>
-References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
- <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com>
- <sashiko-outbox-251754@kernel.org>
- <CADT+UeCphkpndxSFsvLbOFxqJEfj5sK-u=ttLaaM2+gPD2d-jw@mail.gmail.com>
-Subject: Re: [PATCH 1/2] dt-bindings: serial: renesas,rsci: Document RZ/T2N support
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 10/10] phy: qualcomm: qmp-combo: Fix Glymur v8 DP PHY
+ init and configure sequences
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-phy@lists.infradead.org, vkoul@kernel.org, neil.armstrong@linaro.org,
+        olteanv@gmail.com
+References: <20261217-glymur-phy-v3-v9-0-d3562462dfc1@oss.qualcomm.com>
+ <20261217-glymur-phy-v3-v9-10-d3562462dfc1@oss.qualcomm.com>
+ <sashiko-outbox-275328@kernel.org>
+Content-Language: en-GB
+From: Nabige Aala <nabige.aala@oss.qualcomm.com>
+In-Reply-To: <sashiko-outbox-275328@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1NCBTYWx0ZWRfX8RqYu1uhk9vm
+ Vx/FWx1JhE0jk0SvthAPlwv+Qnmu/321RMPE0FFStovSzqofIyjGVodl5M+QBE7KNU/E+my8yIm
+ MDiQw4hAMxWcbF4U8sGSl0EmUa/Be4Y=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1NCBTYWx0ZWRfX2KwdMd/ZrrOa
+ AplSNInTcU0zFQddsIP+FMEVa6qEhA4r6SI0VdE1/woiKZo6/Ik2UREWNueb0JbZBC9P0rqIbks
+ GMk30FMqUvo6+vip3xn78uSBKpZd+Io++mIJJm5iZWB8jW0uRXWsaWB5Dycl7MhC7rPbozD2dwj
+ ARFA3z8+dq/iPOmy1RwDUe1CzvgGlqyGk9KFDCp2FFvgpwV4R8YiWucVnVtjZnwWWGAuIz/JSF7
+ ICsmsS0oGWB7T7kuEbevwKsexyh826jvmw7lk7XIu5W2tIM+uKGtXl1LY8J2Oyhsw1vknj0gVz6
+ pFj4OlkEQwx5h/JVdZ3Iu2TWA/Cx/fhN4S+1FpJEGbjVHrubVcYl3AoGHvsAqOmOqO6idtBnzMT
+ y260T46xkITq7y5sIFvpIT2f6cTAHb1TvaPHbwi4hk9A5pCGvifkcGl/6d8Qs6LY1e8BdODjhZX
+ z/RS48fKrxh3v38C1yQ==
+X-Authority-Analysis: v=2.4 cv=TpNzFzXh c=1 sm=1 tr=0 ts=6b23e5f9 cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=56bUSE8IkXhx668snaMA:9 a=QEXdDO2ut3YA:10
+ a=x9snwWr2DeNwDh03kgHS:22
+X-Proofpoint-GUID: jp3x1OT0MdT-an-nrCY3vJWzhSEw02kh
+X-Proofpoint-ORIG-GUID: jp3x1OT0MdT-an-nrCY3vJWzhSEw02kh
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 spamscore=0 suspectscore=0
+ impostorscore=0 malwarescore=0 adultscore=0 phishscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170054
 
-Hi Biju,
 
-On Sat, Dec 5, 2026, at 19:34, Biju Das wrote:
-> On Sat, Dec 5, 2026 at 5:10=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->> Thank you for your contribution! Sashiko AI review found 1 potential
->> issue to consider:
->> - [Medium] dt-bindings: serial: RZ/T2N compatible rationale contradic=
-ts
->>   RZ/T2H schema
->> --
->>
->> commit 6726688cff01b759b63a07dc6671eeb693fb433f
->> Author: Biju Das <biju.das.jz@bp.renesas.com>
->>
->> dt-bindings: serial: renesas,rsci: Document RZ/T2N support
->>
->> This commit adds the renesas,r9a07g076-rsci compatible string for the
->> Renesas RZ/T2N SoC to the RSCI serial binding and applies the existing
->> RZ/T2H property constraints to it.
->>
->> > diff --git a/Documentation/devicetree/bindings/serial/renesas,rsci.=
-yaml b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
->> > index 85ebb3056066f..4fc9a7b0a9e89 100644
->> > --- a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
->> > +++ b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
->> > @@ -14,6 +14,7 @@ properties:
->> >    compatible:
->> >      oneOf:
->> >        - enum:
->> > +          - renesas,r9a07g076-rsci # RZ/T2N
->> >            - renesas,r9a08g046-rsci # RZ/G3L
->> >            - renesas,r9a09g047-rsci # RZ/G3E
->> >            - renesas,r9a09g077-rsci # RZ/T2H
->> > @@ -102,7 +103,9 @@ allOf:
->> >        properties:
->> >          compatible:
->> >            contains:
->> > -            const: renesas,r9a09g077-rsci
->> > +            enum:
->> > +              - renesas,r9a07g076-rsci
->> > +              - renesas,r9a09g077-rsci
->> >      then:
->> >        properties:
->> >          interrupts:
->>
->> [Severity: Medium]
->> Should renesas,r9a07g076-rsci declare renesas,r9a09g077-rsci as a fal=
-lback
->> compatible like renesas,r9a09g087-rsci (RZ/N2H), or are RZ/T2N's clock
->> differences missing from the schema?
->>
->> The commit message justifies a standalone compatible by claiming SCK =
-on
-
-I believe SCK should be PCLKSCIn?
-
->> RZ/T2N is fed by a CPG mux rather than a fixed bus clock as on RZ/T2H.
->> In fact, RZ/T2H already defines operation, bus, and optional external=
- sck,
-
-... to avoid confusion with the external clock input SCKn?
-
->> with r9a09g077-cpg.c driving sci0fck from CLK_SCI0ASYNC and bus from =
-PCLKM.
->>
->> Meanwhile, this allOf block applies the exact same interrupts, clocks,
->> clock-names, and resets constraints to RZ/T2N as to RZ/T2H.  The foll=
-ow-up
->> commit "serial: sh-sci: Add support for RZ/T2N RSCI" also binds
->> renesas,r9a07g076-rsci directly to of_rsci_rzt2h_data with no clock c=
-hanges.
->>
->> Because Devicetree bindings define a permanent ABI, omitting a fallba=
-ck
->> breaks compatibility with existing RZ/T2H drivers if only the upstrea=
-m CPG
->> mux differs.  If RZ/T2N instead has distinct RSCI clock inputs or IP
->> differences, the schema should constrain them and the changelog expla=
-in why.
+On 12/17/2026 6:49 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] phy: qcom-qmp-combo: swapped v456/common calls in
+>    configure_dp_phy()
+> --
 >
-> RZ/T2H hardware manual does not mention about External clk connected t=
-o CPG.
+> commit d1d8e2d2ff8943a847cb976a1388fb0a9934984b
+> Author: Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>
 >
-> From the clk frequency driver needs to distinguish External serial clk
-> for RZ/T2N
-> and program the  serial register. Currently the driver does not suppor=
-t external
-> clock as we don't have a board with external serial clk to validate
-> the  feature.
+> phy: qualcomm: qmp-combo: Fix Glymur v8 DP PHY init and configure sequences
+>
+> This commit updates the Glymur v8 DisplayPort PHY AUX initialization and
+> configuration sequences, including lane power-down, bias, driver enable,
+> TSYNC override, and PHY status polling.
+>
+>> diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+>> index f00ef2db23703..e609815019dcc 100644
+>> --- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+>> +++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+> [ ... ]
+>
+>> @@ -4145,39 +4148,52 @@ static int qmp_v8_configure_dp_phy(struct qmp_combo *qmp)
+> [ ... ]
+>
+>> -	if (readl_poll_timeout(qmp->dp_dp_phy + cfg->regs[QPHY_DP_PHY_STATUS],
+>> +	ret = readl_poll_timeout(qmp->dp_dp_phy + cfg->regs[QPHY_DP_PHY_STATUS],
+>>   			status,
+>> -			((status & BIT(1)) > 0),
+>> +			((status & BIT(0)) > 0),
+>>   			500,
+>> -			10000))
+>> -		return -ETIMEDOUT;
+>> +			10000);
+>> +	if (ret)
+>> +		return ret;
+> [Severity: High]
+> Can qmp_v8_configure_dp_phy() reach this updated sequence while it still
+> calls qmp_v456_configure_dp_phy()?
+>
+> Earlier in this series, commit "phy: qualcomm: qmp-combo: Extract common
+> DP PHY init sequence" changed qmp_v4_configure_dp_phy() to call
+> qmp_combo_configure_dp_phy_common() instead of updating
+> qmp_v8_configure_dp_phy().
+>
+> On Glymur v8, qmp_v456_configure_dp_phy() writes 0x19 to
+> QSERDES_DP_PHY_CFG and polls QPHY_DP_PHY_STATUS for BIT(1), which times
+> out with -ETIMEDOUT and aborts qmp_v8_configure_dp_phy() before the new
+> v8 programming or this BIT(0) poll can run.
+>
+> At the same time, platforms using qmp_v4_configure_dp_phy() skip that
+> 0x19 write and both initial QPHY_DP_PHY_STATUS polls.
+>
+> Should qmp_v8_configure_dp_phy() call qmp_combo_configure_dp_phy_common()
+> and qmp_v4_configure_dp_phy() call qmp_v456_configure_dp_phy()?
 
-SCK0 is available on P09_2, and SCK1 becomes available on P04_4 if
-you disable eMMC and NAND first (SW7-7 and SW7-8), so you can feed an
-external clock to these clock inputs?
+This comment is almost same as in patch7. The code was refactored in the 
+patch7 and polling behaviour is preserved for different versions.
 
-Gr{oetje,eeting}s,
+Thanks,
 
-                                                Geert
+Nabige Aala
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m=
-68k.org
-
-In personal conversations with technical people, I call myself a hacker.=
- But
-when I'm talking to journalists I just say "programmer" or something lik=
-e that.
-                                                            -- Linus Tor=
-valds
+>
