@@ -1,87 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514640;
-	b=n2/91Q5TeBelQ4v8+nNmQTeZE0lsQM92qMUto57JuESNgvIVNhiXqSIoTVeg2WyGSHRe
-	 V2Y3r0sf3xtNI9RzHk5cpfKJPpKkIRr/MWjYOqxn08Iwr8si7POv6DEaOfOhwSq1ZNWVq
-	 0GjT6JMAJ2lO2/Nn6qoPnRUKHnPe8g4mOxyYFAcnPTkfUO12818GmTdzlSvbE6xI9eCYX
-	 /+8oJyx0wh6pfZ4jAz+pCL1yiR0eLDY0X1/TpahEkg3iKVwtJ+LtGh3M1pBhwn7rq9Tja
-	 7b8JC7G7YEUuUxosk0TW15OKdYbEMCkcfEdLmU3Lhu2/CGn0ocRfQo0WAKuCRwxp7Kw==
+	t=1797514655;
+	b=0QMu/ak9NNgb0Y7uG+L/2kTmTY9WyORxWYu/KBcm6O11AzL2PjwqWC58nwIRFWzMgZsD
+	 gvltcXhOCwi/DcL7xGjVTiVD992SkFRTeAMXv7CxWbJpfEpnLEB7kbBPiqF2CkMzpY67Q
+	 3jykccuNvIv72PGEqZD/7+x0hDa+GzXhRFZpBjkssLtuKoClI80OyIWJ4L6RD4F0Gg03a
+	 hIAJB/OWV6QwLMPcSKzdf9GjUK3/eYIl1HEfTLYDVa3zg74ckWcgfjEZV24dmkvGch2cm
+	 WcOdiXhq0XINs72F4FygxK/oppN0Ian3zuMUAKAc6Tqn6oZoi54jWKohq567N3OUUMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514640;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=puLofQCM2v/b+FCw337rimhkUID24lD+LWZm7H0YGew=;
-	b=2sJnKplutLWTP2q9jfnT2lAD2hIxVPatqxhCQJOn6YND9ij9R3tDGEHt/5VCXH4kkSW8
-	 2YwPT+xvDu5m5gb6b0hC0QKoHOGnPFzNPVq5E1nZG9gEv3/OiB+qztJd3LQHYTzre27Ys
-	 /JBsofN8UPK8RHV6UC/R3i3/DsWKr8/d/f6BydplQ7nc3Bm7SSJt1Ishesq+I9hId8pdp
-	 jrtbJH1jp7wmkl+eqdxBZghKknSRuVbWjGPu1PahdXcGKwAr5zORaIo64NsWYRW4+cWaR
-	 sBBMXtdpRrUr4d/4FVvKdFzmSYRZN6ex+ejTAkvZRVQE5J0keCCaZxU0Sjdst/zw1CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514655;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=VfYZwZi8SjwVG6P8CzergN5Ua9iQfdt76eEzFS8DekY=;
+	b=k4636vhsc5Y04/hr3LDnhRoZ6ps1VJr0BL1Xt7mkK4mYOBAX1cUVFJYBP655JHDDmXgT
+	 l4414yb/8GKGc6XJnzRqGT81aFMHDibAopkStgfWex3CZ+/ivw1u7qv+rPlpaFjGfOZz+
+	 FcQ1ATCb5TAWjhMcEb9N4qBgXFzgHKUav1WJ+MlLgrQ04Bl3xC5k5tA5gGa6YdvBwAU3A
+	 RvRZmN7vVNu+pCWpXEzW8CVr3Dq+YNBa2LVlKD/8aaHQJKUnaXm9fCgK2a3WL1fYYbN9V
+	 iG2DUOtrlFpX2yo6qv059owZYZ8TRAptkqaZL+3kHsM7If5s6vHQcN+0rcgL3kERnCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HZ3OhW73;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=i0Aval5W;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bOpeqbtg;
+	arc=none smtp.remote-ip=103.168.172.136
+Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 113B0606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 13:37:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 113B0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1447F606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 13:37:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1447F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HZ3OhW73
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso368508f8f.2
-        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 05:37:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797514637; x=1798119437; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=puLofQCM2v/b+FCw337rimhkUID24lD+LWZm7H0YGew=;
-        b=HZ3OhW73y7XB6z/Is1AJQfGsfYCK6KefCBmDsljF3Fa2AOwsFNcQG51rxH+IRUaGAe
-         lTzdCSXvOXdvHPZAkK7ZFBJM6ZbMd55I2ErMwGsvW7nQGBMYV2XqGVv9IFiBftI087zV
-         mDvo5nzaKVO01s3SOUzrgdhnHWWVyBQCo0vqyNzsJ8HSlf1g6uRbR2UI6f6oMlZqu5tM
-         pM5epg8H3zmmbqQCWJIjVz3QPDG+40m2P/DaQC6c+uwcDLaB9aol117NYJORMJ+kRNpN
-         CPtd0TWLCXcAI1ZI/CxJ9eKh7bIT0G22ZWb+ym/mf8PtZ4eg8uGQvgFJMDpopSMQd+Jn
-         ZIkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797514637; x=1798119437;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=puLofQCM2v/b+FCw337rimhkUID24lD+LWZm7H0YGew=;
-        b=rYPJyWCfPZyA9JkifVOxhaV+kpRzlNBAzQ8i5nvsisznkbmHjI4VnT87qklb5Fp7KL
-         kq/cp3RfSSXURKpC+mlNo1lI/77cCwd0UMDVjhBEk6HalIDbdIIJdTZlLLlA/AWjsZnH
-         DNIBEptDHKKNXMPLjoBxEIECEU9un4FHUL+4IdOepMVeUaLTcvx8ceWbueOGiRbYUobg
-         P30PtawwI7d1gXsgj63GdGoZYVPVtKVyDuDlYfFwydMNNzQJweV95QtTHAMaCSR4SDnN
-         nzHOts6ODLBExGNwcTKeLzX8cRQ0H1A+BsA1LdFS2YwKpqGQZzabaaoJJDQFGZ7VGVHb
-         RjpQ==
-X-Gm-Message-State: AB4q+uEVx+8WhI0/U+h8VoQkivhew/pxT8z7/YTLSEgQUU4h47L7/iOG
-	fbzSn58XLQxpZ59zLd8bID7cb8woYgMPwp30SDqY1W0Mw2NdQ0hpM+Wsz6hMiDmfB4mxR5+HW8J
-	M+4Uzvf4=
-X-Gm-Gg: AZFdTZe40MMD1W3lu8DTXkLP0sJ74/y4PU/xLiE+RE0qr4YqlH7DP7h4ZDzDpnCnOX1
-	zBuAfsrKvshYODgdOLeaOQ2XBGhsBWfWF0UlJSI0g79VH+h2AHe6DvXMzIyMxpdwaS8J4wIN3vG
-	f/kAqFbvOV8NxpDSHnHbdiiPDqbE22kf9ks3diMW+vYaOcnA5qmMXQ3ULEAPQbpfFwm0pq45I82
-	M5r/QjvEzQOoueckJZwnWzU5+4Tiqv77kbjMC7j7YPmq2gNOf4w+Z3d8c9em3K7dIvsOU66b2QE
-	atjhv5NBcLEddkLxHgUSGkWFG1pfKBnog09Gj7kc3M2Knpbf/BqB9IEW0GJKu+U2j3E66mJOv5X
-	r1kr9joevWlwWAANLk34WbMbKxjOIrabLEynOPs+3s8TBWIY4tIobQjjei6THD1UWcMEbZMdixT
-	16aXFhvHTCC6r+TOxzOjNq+VFBNbBdr93d9QIQXfDpjhetY5PuhlBOjqy6hPl+8+RBjPRxPs6mt
-	PV3d77d2SNfRpQbb2+NQEiO4rCPlzq89YeRSQfsm1etp2oHcQkI74aNRHzEW57AMvmb9PTIXAyN
-	w/eLg4D73W7bHeLxXBPCgDl9Fe+1mA6HMBlVSXrwzUQEeVUDt5fL
-X-Received: by 2002:a5d:6f0d:0:b0:4ec:4dad:e43a with SMTP id ffacd0b85a97d-4ec4dade5ebmr2820883f8f.49.1797514636523;
-        Thu, 17 Dec 2026 05:37:16 -0800 (PST)
-Received: from [192.168.3.100] ([151.42.79.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ab0csm13584455f8f.7.2026.12.17.05.37.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 05:37:16 -0800 (PST)
-Message-ID: <29601a3a-487c-4239-bc2b-9cc707a7c9ab@baylibre.com>
-Date: Thu, 17 Dec 2026 14:37:15 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=i0Aval5W;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bOpeqbtg
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id CB95E138070E
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 08:37:33 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Thu, 17 Dec 2026 08:37:33 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797514651;
+	 x=1797518251; bh=VfYZwZi8SjwVG6P8CzergN5Ua9iQfdt76eEzFS8DekY=; b=
+	i0Aval5WfLaqVDwthNDKD41/NBFRnpw+ICSJfma1fgQ3TLsR/yBpADyenm3UXbL2
+	IgVJ84luyNMcgoQ/QpfJdz8BU5TIb2pVQZn6A+nq9YQixgxm/+f8yRsiNZ5pEftp
+	9ONQMeL7pntBEintZOrqsEoEcekoTttPnSLz0UuRTwzJJBfnoXXK6lbv3H292pIs
+	MPFJ4pHOCT2zGS92DuViV1KMB5BxAKr0y1IKWqo4PyBNUi/BqvPBPjUiC7Wu4SVS
+	RpB4Q8Dqfat79q2wGOmDH9qmPVUBu0CHwLiz5pAEorxmdQmCBqX0iC++5pZHKHJm
+	GJ09RlyP1dIwzOa+uq3tvg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797514651; x=
+	1797518251; bh=VfYZwZi8SjwVG6P8CzergN5Ua9iQfdt76eEzFS8DekY=; b=b
+	Opeqbtgn//XYXgKlhc4+RJZxXslNmpBkJiLe6QkhUy9eciOMigtRKxKzFbpDZ2Yv
+	5Apl1nmlsItvdva13YgBmsSO0eTbXd21lwOUf1+mx/r/Y/erY2iAtsPUydEBgn9g
+	SEjCPQO79SSs+L6nNBAYx/G4uXuuDyLMWmzMfNSklO0G1TgD01JSDPsgwY+xOkqA
+	MAiBY4uz5actOVpdKd58unKaBs5GV3jzvBfpzM3vdjN5IQgHHlsmqsPpbNY5Mz7B
+	OP5Xx56im3qb6ibTAH1laES32pjwRySB5a4gzf0W7VsrfZrEwH9mwuUeeQ774AyV
+	3wuY4WPao0sXj4hqcjyUw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797514651; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PHNhc2hpa28tcmV2aWV3c0BsaXN0cy5saW51eC5kZXY+;
+	s=fm1:rsa-sha256:ivFRuh6B9QA7bEZWtwOjidthqoWN8j7Tu36dDNyUpqbVxoK
+	WlL6pF6nF0BzfhfIipA646axzeCPZ50On9F5TzuVTnUFSjP87KvtMwYJgrwMCbP7
+	saPk8GP/kkMbZQX0/Xy0Y0Uzkd53tA01nKy6NnfuPrEY+TmqHcVbjjn8w1LaHUiM
+	s5/VrTAPiDe8MiOzQL9PBDwbV1/Mo5d8QdbrxzOhvyZvM6/9+bSEbQLp0e6HZ6gX
+	WDwjKXue1Fn46yhpUhnXOMXrZvOiTEQ2LfgyZvsv6UNOy6e+rVXJuEbZ2PVGja4T
+	ZLl9Gxiu5EE/IKfzaubYwHd1rGa3GLg2nYYOqoA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:+YfaBGDq5JbjwxJ1ZZRkttKKeRdl8z03gmmBrnVmoo0=:5aLsNmztDSYPLIupBDFQgPqXJYewnvAaPsp7SG74wIo=;
+X-ME-Sender: <xms:mOUja7fgQBlO6XMaYVCg9Cv_XaTkQxQtthWBmxT9Mq5esSznotS_dA>
+    <xme:mOUja8DrxsAhi87-DPPegfIkHgl54sfoozSOBG-esFcZxp76HOl9Cvjkvby_iWOc0
+    Nux40AlhBESePeLHAH79OVay4sjOrutGoumwRlxnyGYmF6fkNXhSnti>
+X-ME-Proxy-Cause: dmFkZTGKrmqedlJOnAfZUzO4iW+OHfe2NjbO9jEW5X/knvmzbLNeHhkEf/RqRedEtwcQG1
+    dIQmclLVSLHYTTI0T52/t1z1vW7ymJGC7z5yKbPMFIhy8rx+8OVyjIcwnODmY3anm66Hto
+    6nhzr5gecxTCzfp8XYX3VSyaZ1o5lr6DIQ7EcxAa4bH0ved/90v4IW2iDMMOrvuNPJQ9SZ
+    Cyjfu+2p3orvqy3F2a7eefkxZlgI+xpAD9abNZKgpzwEKC6xqDkY9GBn2dmgotz8xtvQAj
+    w7rEIPxMD1Y1mFwrIvgQ+chzX/yDX7Ic2AfV/dw1mbZR7/xcTGjX96HMUOaEuH3TeHb1Qg
+    MIQMpIHDS01FoJ542QEsVQ7pnUwWweuM2yZHL6A6FsBkD21YaYrWm9WFEEGqR3uojK7x0a
+    t52I78fuUSpBnPinQ7pogLHmJIfBDLfSFqWHg2GNnpAwS8f4cDzFSUTK2OWzzGtSrGRF5d
+    7MPRRLh49LrRlBXnaTpB+LzU3Lt6Agaj3fz8LhdtMJePOjA/Y4tBZ5cuRs6rnhgcISwyq+
+    DJ678SOLxFmZ2Hy8wr68qB85IzNNLmeh1W7k0vy+aMvut87gon/8Xtj/YI5vdNlo1DeN12
+    y00E1xI4StWkn0wHa2uEabIkiGaLivmyQq0Q+QlzqvyM9CKBbiJ0sbNUlYUQ
+X-ME-Proxy: <xmx:muUjay4VPx8nfAqDkNPIWKaIf5wQj5xBs52DAvjzDgg2-AqlC3OayQ>
+    <xmx:muUjaw0O2HKF1Ps_IcZoWlGnHALvygwr9NWWeuQq989OsvjaIJgXKg>
+    <xmx:muUja1vZGb6SFNPR6m1G_OjLpOFKQdvr9U_dZ5fOcg6KpvZLePNFcQ>
+    <xmx:muUja-4Dz4VpXjgnvVv5DUNdDnQPS4V84dcfAzyrnMSOo4ANVxpKUA>
+    <xmx:m-Uja33q3QMYcB_fXRsdoueIZciXEKaPDBnZO9ew6PqLVN7Lfe2vOq_N>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 5A6E8F8009C; Thu, 17 Dec 2026 08:37:28 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -91,71 +115,130 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ASoC: meson: audin-fifo: use regmap on trigger to prevent
- sleeping
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org, linux-amlogic@lists.infradead.org,
- neil.armstrong@linaro.org
-References: <20261217-audin-use-regmap-v1-1-42ea7493f57a@baylibre.com>
- <sashiko-outbox-274941@kernel.org>
-Content-Language: en-US
-From: Valerio Setti <vsetti@baylibre.com>
-In-Reply-To: <sashiko-outbox-274941@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-ThreadId: APN8NE9fMq4R
+Date: Thu, 17 Dec 2026 14:37:07 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Biju Das" <biju.das.au@gmail.com>
+Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+ "Rob Herring" <robh@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
+ linux-renesas-soc@vger.kernel.org, sashiko-reviews@lists.linux.dev
+Message-Id: <7d82402e-1b29-4155-9bc8-22334b3a3b7b@app.fastmail.com>
+In-Reply-To: 
+ <CADT+UeCphkpndxSFsvLbOFxqJEfj5sK-u=ttLaaM2+gPD2d-jw@mail.gmail.com>
+References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
+ <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com>
+ <sashiko-outbox-251754@kernel.org>
+ <CADT+UeCphkpndxSFsvLbOFxqJEfj5sK-u=ttLaaM2+gPD2d-jw@mail.gmail.com>
+Subject: Re: [PATCH 1/2] dt-bindings: serial: renesas,rsci: Document RZ/T2N support
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/17/26 10:55 AM, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Does snd_soc_component_update_bits() actually acquire component->io_mutex
-> here?
-> 
-> In sound/soc/soc-component.c, snd_soc_component_update_bits() only takes
-> io_mutex in the non-regmap fallback snd_soc_component_update_bits_legacy():
-> 
-> sound/soc/soc-component.c:snd_soc_component_update_bits() {
->      ...
-> 	if (component->regmap)
-> 		ret = regmap_update_bits_check(component->regmap, reg, mask,
-> 					       val, &change);
-> 	else
-> 		ret = snd_soc_component_update_bits_legacy(component, reg,
-> 							   mask, val, &change);
->      ...
-> }
-> 
-> Since audin_probe() always initializes an MMIO regmap via
-> devm_regmap_init_mmio() and audin_component has no .read or .write
-> callbacks, snd_soc_component_register() always populates component->regmap
-> (which uses a spinlock via fast_io).
+Hi Biju,
 
-That's a valid point indeed. However, as far as I can tell, there is 
-currently an asymmetry in how 'snd_soc_component_' functions manage the 
-'io_mutex': 'read()'/'write()' take the 'io_mutex' also when calling 
-regmap APIs, whereas 'update_bits()' only take the mutex on the legacy 
-path.
-There are likely good reasons for this that I ignore, but since we don't 
-know if in the future 'update_bits()' will be aligned to 
-'read()'/'write()' or viceversa, isn't it safer to keep the proposed fix 
-anyway?
+On Sat, Dec 5, 2026, at 19:34, Biju Das wrote:
+> On Sat, Dec 5, 2026 at 5:10=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue to consider:
+>> - [Medium] dt-bindings: serial: RZ/T2N compatible rationale contradic=
+ts
+>>   RZ/T2H schema
+>> --
+>>
+>> commit 6726688cff01b759b63a07dc6671eeb693fb433f
+>> Author: Biju Das <biju.das.jz@bp.renesas.com>
+>>
+>> dt-bindings: serial: renesas,rsci: Document RZ/T2N support
+>>
+>> This commit adds the renesas,r9a07g076-rsci compatible string for the
+>> Renesas RZ/T2N SoC to the RSCI serial binding and applies the existing
+>> RZ/T2H property constraints to it.
+>>
+>> > diff --git a/Documentation/devicetree/bindings/serial/renesas,rsci.=
+yaml b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+>> > index 85ebb3056066f..4fc9a7b0a9e89 100644
+>> > --- a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+>> > +++ b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+>> > @@ -14,6 +14,7 @@ properties:
+>> >    compatible:
+>> >      oneOf:
+>> >        - enum:
+>> > +          - renesas,r9a07g076-rsci # RZ/T2N
+>> >            - renesas,r9a08g046-rsci # RZ/G3L
+>> >            - renesas,r9a09g047-rsci # RZ/G3E
+>> >            - renesas,r9a09g077-rsci # RZ/T2H
+>> > @@ -102,7 +103,9 @@ allOf:
+>> >        properties:
+>> >          compatible:
+>> >            contains:
+>> > -            const: renesas,r9a09g077-rsci
+>> > +            enum:
+>> > +              - renesas,r9a07g076-rsci
+>> > +              - renesas,r9a09g077-rsci
+>> >      then:
+>> >        properties:
+>> >          interrupts:
+>>
+>> [Severity: Medium]
+>> Should renesas,r9a07g076-rsci declare renesas,r9a09g077-rsci as a fal=
+lback
+>> compatible like renesas,r9a09g087-rsci (RZ/N2H), or are RZ/T2N's clock
+>> differences missing from the schema?
+>>
+>> The commit message justifies a standalone compatible by claiming SCK =
+on
 
-> 
-> Commit c8874647313b ("ASoC: meson: add AUDIN driver") therefore does not
-> sleep in atomic context in audin_fifo_dai_trigger(), so both the new inline
-> comment and the Fixes: tag are inaccurate and could trigger an unnecessary
-> stable backport.
-As far as I can tell this shouldn't cause unnecessary backports because 
-the AUDIN driver has never reached an official release. So far it's only 
-in the 'for-7.5' branch.
+I believe SCK should be PCLKSCIn?
 
-> 
-> The only behavioral change here is propagating regmap_update_bits() errors
-> via snd_soc_ret(), which is not mentioned in the commit message.  If
-> switching to regmap_update_bits() is still wanted for explicitness or error
-> checking, the commit message and comment should reflect that and the Fixes:
-> tag should be dropped.
-> 
+>> RZ/T2N is fed by a CPG mux rather than a fixed bus clock as on RZ/T2H.
+>> In fact, RZ/T2H already defines operation, bus, and optional external=
+ sck,
 
--- 
-Valerio
+... to avoid confusion with the external clock input SCKn?
 
+>> with r9a09g077-cpg.c driving sci0fck from CLK_SCI0ASYNC and bus from =
+PCLKM.
+>>
+>> Meanwhile, this allOf block applies the exact same interrupts, clocks,
+>> clock-names, and resets constraints to RZ/T2N as to RZ/T2H.  The foll=
+ow-up
+>> commit "serial: sh-sci: Add support for RZ/T2N RSCI" also binds
+>> renesas,r9a07g076-rsci directly to of_rsci_rzt2h_data with no clock c=
+hanges.
+>>
+>> Because Devicetree bindings define a permanent ABI, omitting a fallba=
+ck
+>> breaks compatibility with existing RZ/T2H drivers if only the upstrea=
+m CPG
+>> mux differs.  If RZ/T2N instead has distinct RSCI clock inputs or IP
+>> differences, the schema should constrain them and the changelog expla=
+in why.
+>
+> RZ/T2H hardware manual does not mention about External clk connected t=
+o CPG.
+>
+> From the clk frequency driver needs to distinguish External serial clk
+> for RZ/T2N
+> and program the  serial register. Currently the driver does not suppor=
+t external
+> clock as we don't have a board with external serial clk to validate
+> the  feature.
+
+SCK0 is available on P09_2, and SCK1 becomes available on P04_4 if
+you disable eMMC and NAND first (SW7-7 and SW7-8), so you can feed an
+external clock to these clock inputs?
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m=
+68k.org
+
+In personal conversations with technical people, I call myself a hacker.=
+ But
+when I'm talking to journalists I just say "programmer" or something lik=
+e that.
+                                                            -- Linus Tor=
+valds
