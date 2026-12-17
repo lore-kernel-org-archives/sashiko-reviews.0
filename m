@@ -1,72 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521725;
-	b=kaQHZXIy+IRvfS+MUKNJnZnx/Un+qCPFN7V/KjKXSOqeXV46bKp1ruYvWN3C9LB8/ICJ
-	 nSNkF/teSSyVXTVEfEfzrXNYy8HrIfkOtnWcqiyv/OcyVjAnqbap1/hde7jS1nKY3vDYu
-	 SQcoR9WLajniF0dPUDN4//PC+GuGIZ2uVurAzR3GFP/B1WDmqksia2m9EIHjoX77IKClM
-	 gus4VjbCsDOcym2gJwh4iFXBBm4UyvDjAMhX+HIcP8/dtkeSjbtX01AxjM0GJxlNKq+vZ
-	 OPAFFobTAr4FTecOgWPgVoamFVogfSLfoJGV5ozoa8FiqoMtr+E5H5HZWgvKhlU1YTw==
+	t=1797522893;
+	b=4WJKICr0DeCWZ5zrFKOmxlOjOX4+JkGZU4BP0MgE1lV+hjuVC2UA1JvOQcFileyglk0O
+	 ZgCM3Blm7pjQwVC8TOEo9WnAvjgGSo0A9v1NA1bnEUDevR82YvkC4vTrKozIWXRAGZPUU
+	 f34vmvmzz1pPCKrgo4HFj8QcRRuFm6iRqzvXTS50pV5qHr8o5ocpDy3+XkjURMKeBmTYq
+	 jbzvp9mNGdph7/S7UVqCdjT6XRCsf1koOSq6zlX1Z3ytPlWd/hFCzwTPhpmhc6N67TX60
+	 Ul82VHC8dnfHv3K/9fJLgatZV5xH1Xc8XUybA9m3Ueowb4dYrBViPxbKdOzM0zmJ73Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521725;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=LIRAVwcvCi/W7Z9Y5RSaP0t2Ifok42Wwfaur1etFhm0=;
-	b=r2L9jc4uETeBP3oNClqbpKgMdX6zF9gABFRyRTJTEL5dBYtpwQdiecCt8RW9u/S9/l4A
-	 c1HLT8X79MVSTvJ1cJZotNp1uSw6AXVSbaSpZaw7p84/kfbIOQVMnC6XZ1zFK3HVVxwpE
-	 uhLN07DFQ8aPE9394a58xBJtIQjwlJIpjp8l4IMELhODubqDDHheOxzKdV9vUOdKQea7K
-	 7/G2KgubhR/0QKcV/kJIHEtbnfGu+v33jLubBttRJ67+MvisTmwX3fxJEtRK2Ldk+yt5+
-	 4sl3D8CknSsI/dsDyCLZ2HyQIX2sZQaC903RiclDMxiM0C0CmvR5lPuSErjbwTeJOzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522893;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9L9hBtx4eG/2WrktIVip53N8fDZIuANFQHNafJIHTmc=;
+	b=uhlYI9XF6ki+i5I9qVfSJ5eqG3n7gQlUtEUnqtHLbOZv8SC6doNxh8gWtT6nqKqRKdXa
+	 Fncj4Htp4IHBOSCwwWR+H5XFOxl0mfziMCtDkf+VG+59WJUaHZegwBBB++SdK4MMUeJZX
+	 nT9EoJb6ImTgpaqe8ZSO1Z5CzF/GM6jKJEpWTHh+iS66GLwMGYYbqe43vRYRqCOIFPj+7
+	 W+EBJ9lP8qchcGNr/xC/q1rJxKkKvC1mV3N14YFilJEUp6823OVMST3K5FDZ9aJQcMv5G
+	 XEqvFP9cJO/CBGNmeSiB95EZq+TecMwPgd5kvmcOa+InStWfOjXrhv98laJgS7H9D6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=VTVge5Qw;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5EA9606A323
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 15:35:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5EA9606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Jd979LPr;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 68350606A31D;
+	Thu, 17 Dec 2026 15:54:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68350606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=VTVge5Qw
-Received: from eig-obgw-5006b.ext.cloudfilter.net ([10.0.29.217])
-	by cmsmtp with ESMTPS
-	id eCIGx3RUu4vCDeDVrxSy1r; Thu, 17 Dec 2026 15:35:23 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id eDVqxHg5HZHbueDVrxxZcD; Thu, 17 Dec 2026 15:35:23 +0000
-X-Authority-Analysis: v=2.4 cv=ML1gmNZl c=1 sm=1 tr=0 ts=6b24013b
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=e3ZOyXrU5lCs-SRDBOsA:9 a=QEXdDO2ut3YA:10
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=LIRAVwcvCi/W7Z9Y5RSaP0t2Ifok42Wwfaur1etFhm0=; b=VTVge5Qwaaew
-	zJzwgKjLWjYlBPCzcHkc4pe8X4LjRMcBBdafL0Gsg+IU2ghon4xEE+zWeBTQykMPXbllT7zFqHBHW
-	v+ss00mMtJqFbhUD6PKpNuj8JdudJg0ELKAucZ8lvL6gk7zmlqeWbY7PEdLLfZmbWdAEdhpcWkbS7
-	8HpAvEsHRLHDkEFqt/FR9W3/58phXTcY+ettfF6sYuilMbDCL4RJxbmzItIdPp7hgaLtjed+M3QEI
-	qFlKdtV34UFKuccaSRvEty7JtoPavcw2mDv0yFGBG2uAn5BIDj2FiSdFraE7YegtUz8DWNu9iXbcc
-	jQVuomWLLfyF4QvJkDMjOw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:38820)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xeDVq-000000026ue-2gyu;
-	Thu, 17 Dec 2026 21:05:22 +0530
-Message-ID: <3535d392-0cfd-4149-949e-4f7730798a9d@roeck-us.net>
-Date: Thu, 17 Dec 2026 07:35:21 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Jd979LPr
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 240F7143D;
+	Thu, 17 Dec 2026 07:54:50 -0800 (PST)
+Received: from [10.0.128.178] (e122027.cambridge.arm.com [10.0.128.178])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 017D93F632;
+	Thu, 17 Dec 2026 07:54:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797522892; bh=wpDfuujEEI86Peh6OCn7Q745j62u79/Ae/LPMYIagAg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Jd979LPrmBBvFRQaYiI2oSaOmI8nw26UrXj+oS3KqTa2jt2b6uFZH1Y2d+WF9B/lF
+	 1w+oXz5G7qfGeTPJ6b4bp1DpjwXxBmYh7QWGwclkOf6Dbt3axK6ka48eb6N38JyTQL
+	 Pgy1Mx/sSiQWzmzp+YIXPxGfAX0pbU0KeMJ6lzKg=
+Message-ID: <75b6351a-5b0a-4f18-bc5a-b009d6f05ec0@arm.com>
+Date: Thu, 17 Dec 2026 15:54:49 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -77,126 +54,217 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] hwmon: (xgene) fix teardown race in xgene_hwmon_remove()
-To: sashiko-reviews@lists.linux.dev, Yaohan Li <shunsheng1218@gmail.com>
-Cc: linux-hwmon@vger.kernel.org
-References: <20261217142621.2183503-1-shunsheng1218@gmail.com>
- <sashiko-outbox-275495@kernel.org>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <sashiko-outbox-275495@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH v8 11/12] KVM: arm64: CCA: Support runtime faulting of
+ memory
+To: sashiko-reviews@lists.linux.dev, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-12-steven.price@arm.com>
+ <sashiko-outbox-273515@kernel.org>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <sashiko-outbox-273515@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xeDVq-000000026ue-2gyu
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:38820
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 14
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfK1P4xaExaW5Xk0WKfSWThArArNE5nVMjyS0BFW6BXijhTfxoCE/kwZg8jknImm2nbMIvd4rpWDx66yTpB2XUw4Hp5eSHuTWdA7eQ/JC9Vd4fDiWymey
- kmXvhSb/bJcA3NGbl1NDiWyKlHZBq/OovQW+Ek9wOcS2lxUuSWwKJDbrzlAE7il+xt6yUgWtZHc27PAKWGeFLtBHysDkg42kuMnprbjrA1TCPcKsExtCv11X
 
-On 12/17/26 06:36, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] hwmon: xgene: Fixes tag cites wrong commit 2ca492e22cb7
+On 16/12/2026 16:45, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 6 potential
+> issues to consider:
+> - [Medium] KVM: arm64: realm_map_protected() discards
+>   rmi_delegate_range() error code
+> - [Medium] KVM: arm64: realm_map_unprotected() ignores
+>   realm_unmap_shared_range() failures
+> - [Medium] KVM: arm64: realm_create_rtt_levels() turns RMI_BLOCKED into
+>   WARN + fatal error
+> - [Low] KVM: arm64: does realm_gmem_abort() miss exclusive/atomic fault
+>   handling?
+> - [Low] KVM: arm64: can private perm faults hit VM_WARN_ON_ONCE in
+>   realm_gmem_abort()?
+> - [Low] KVM: arm64: realm_map_unprotected() may unmap live shared
+>   mappings on races
 > --
 > 
-> commit d96da24b85debb9c074d947e3a4778f278df6dbd
-> Author: Yaohan Li <shunsheng1218@gmail.com>
+> commit 48a2373de69488995d7b81011d0018c024accaf2
+> Author: Steven Price <steven.price@arm.com>
 > 
->> hwmon: (xgene) fix teardown race in xgene_hwmon_remove()
->>
->> Commit cb090e64cf25 ("hwmon: (xgene) Fix use after free bug in
->> xgene_hwmon_remove due to race condition") added cancel_work_sync() to
->> xgene_hwmon_remove(), but async_msg_fifo is still freed before the
->> mailbox channel. An RX callback (xgene_hwmon_rx_cb() or
->> xgene_hwmon_pcc_rx_cb()) firing before mbox_free_channel() or
->> pcc_mbox_free_channel() can push into the freed FIFO and queue
->> ctx->workq again right before devres frees ctx.
->>
->> Moving cancel_work_sync() after freeing the channel is not enough on its
->> own, since in ACPI PCC mode xgene_hwmon_evt_work() reads
->> ctx->pcc_chan->shmem, which pcc_mbox_free_channel() unmaps.
->>
->> Unregister the hwmon device first, use disable_work_sync() to drain
->> ctx->workq and block further queueing while the channel and PCC shared
->> memory are still valid, then free the mailbox channel, and free
->> async_msg_fifo last.
->>
->> Fixes: 2ca492e22cb7 ("hwmon: (xgene) Fix crash when alarm occurs before driver probe")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+> KVM: arm64: CCA: Support runtime faulting of memory
+> 
+> This commit adds runtime stage-2 fault handling for Realm VMs, delegating
+> and mapping private guest_memfd pages via the RMM and mapping shared pages
+> as unprotected memory.
+> 
+>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+>> index 655e021ed8516..997d4001ca841 100644
+>> --- a/arch/arm64/kvm/mmu.c
+> 
+> [ ... ]
+> 
+>> @@ -1889,6 +1897,64 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
+>>  	return ret;
+>>  }
+>>  
+>> +static int realm_gmem_abort(const struct kvm_s2_fault_desc *s2fd)
+>> +{
+> 
+> [ ... ]
+> 
+>> +	gfn = kvm_gfn_from_fault(kvm, s2fd->fault_ipa);
+>> +	is_private = kvm_realm_is_private_address(&kvm->arch.realm,
+>> +						  s2fd->fault_ipa);
+>> +	VM_WARN_ON_ONCE(write_fault && exec_fault);
+>> +	VM_WARN_ON_ONCE(is_private && kvm_s2_fault_is_perm(s2fd));
 > 
 > [Severity: Low]
-> Does the Fixes tag point to the right commit?  Commit 2ca492e22cb7
-> ("hwmon: (xgene) Fix crash when alarm occurs before driver probe") did not
-> touch xgene_hwmon_remove() or introduce the async_msg_fifo and ctx->workq
-> use in xgene_hwmon_rx_cb() and xgene_hwmon_pcc_rx_cb().
-> 
-> The teardown ordering bug has been present since the driver was added, and
-> commit cb090e64cf25 ("hwmon: (xgene) Fix use after free bug in
-> xgene_hwmon_remove due to race condition") left it incomplete.  Should this
-> tag be:
-> 
->    Fixes: ed42cfa881e1 ("hwmon: Add xgene hwmon driver")
-> 
-I agree.
+> Can the RMM ever deliver a stage-2 permission fault (ESR_ELx_FSC_PERM) to
+> the host for a protected IPA, for example with RMI S2AP permission controls?
+> This rests on an RMM architectural detail that this review could not confirm.
 
-Guenter
+No, the RMM should never deliver such a fault. Rules CYRMT and MTZMC
+cover the situations when a REC exit can occur. Stage 2 permission
+faults only cause a REC-exit for an Unprotected IPA.
+
+> If the RMM can report such a fault, a Realm guest can trigger this
+> VM_WARN_ON_ONCE() (panicking a host with CONFIG_DEBUG_VM and
+> panic_on_warn=1), and execution then falls through to realm_map_protected()
+> on the already-mapped page.
+> 
+> [ ... ]
+> 
+>> +	kvm_fault_lock(kvm);
+>> +	if (mmu_invalidate_retry(kvm, mmu_seq)) {
+>> +		ret = -EAGAIN;
+>> +	} else {
+>> +		ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, PAGE_SIZE,
+>> +				    prot, memcache, &mapped_top);
+>> +		if (mapped_top > s2fd->fault_ipa)
+>> +			ret = 0;
+>> +	}
+>> +	kvm_fault_unlock(kvm);
+> 
+> [Severity: Low]
+> Does the RMM forward a stage-2 unsupported exclusive or atomic access fault
+> (ESR_ELx_FSC_EXCL_ATOMIC) to the host in rec_exit.esr rather than handling
+> it internally?  This rests on an RMM architectural detail that this review
+> could not confirm.
+
+As above, no the RMM should not forward these.
+
+> kvm_handle_guest_abort() lets esr_fsc_is_excl_atomic_fault() reach
+> vm_mem_abort().  Unlike user_mem_abort() -> kvm_s2_fault_compute_prot(),
+> which calls kvm_inject_dabt_excl_atomic(), realm_gmem_abort() falls through
+> to realm_map_ipa() on an already-mapped page.
+> 
+> If reachable, a shared guest_memfd fault would unmap and remap the page in
+> an infinite loop under write_lock(&kvm->mmu_lock), while a private fault
+> would fail with -ENXIO or loop.
+> 
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index dd518aed5cd06..42fef721d3a9f 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+>> @@ -480,6 +480,291 @@ void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
+>>  	}
+>>  }
+>>  
+> 
+> [ ... ]
+> 
+>> +	if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
+>> +		if (delegated_phys == phys) {
+>> +			/*
+>> +			 * Another vCPU likely raced to delegate and map the page, but
+>> +			 * it may also be delegated without a mapping after an error.
+>> +			 * Try to map the page rather than assume it is already mapped.
+>> +			 */
+>> +			map_size = PAGE_SIZE;
+>> +		} else {
+>> +			/* Partial delegation - map as much as we can */
+>> +			map_size = delegated_phys - phys;
+>> +		}
+>> +	}
+> 
+> [Severity: Medium]
+> Should realm_map_protected() inspect the return value of
+> rmi_delegate_range() when delegated_phys == phys?
+> 
+> rmi_delegate_range() can fail on the first granule with transient
+> RMI_BLOCKED (after rmi_smccc_invoke() exhausts its retries) or a negative
+> error such as -ECANCELED, leaving the granule undelegated.
+> 
+> Discarding the error proceeds to rmi_rtt_data_map() on an undelegated
+> granule and fails KVM_RUN with -ENXIO, instead of returning -EAGAIN so
+> realm_gmem_abort() can drop mmu_lock and retry (or propagating the negative
+> error).
+
+These are unlikely conditions, but I guess we could handle them by
+returning -EAGAIN (in the case of RMI_BLOCKED). -ECANCELED shouldn't
+happen - the only case is a buggy RMM which requests memory for a
+non-memory transferring operation. So I think just bubbling up the
+result code is fine in those situations.
+
+> [ ... ]
+> 
+>> +			ret = realm_create_rtt_levels(realm, ipa, level,
+>> +						      req_level,
+>> +						      memcache);
+>> +			if (ret)
+>> +				goto err_undelegate;
+> 
+> [Severity: Medium]
+> Can transient RMI_BLOCKED during RTT creation here (and in
+> realm_map_unprotected()) fail KVM_RUN instead of retrying?
+> 
+> In realm_create_rtt_levels(), RMI_BLOCKED from rmi_rtt_create() triggers
+> WARN(1) and returns -ENXIO, and RMI_BLOCKED from rmi_delegate_page() in
+> alloc_delegated_granule() returns PHYS_ADDR_MAX, which becomes -ENOMEM.
+> 
+> Because realm_gmem_abort() and realm_s2_fault_map() only retry on -EAGAIN,
+> propagating -ENXIO or -ENOMEM aborts KVM_RUN instead of dropping mmu_lock
+> and retrying.
+
+Again, this is unlikely - RMI_BLOCKED is already retried (up to a
+limit). But I guess I can plumb this through to return -EAGAIN.
+
+> [ ... ]
+> 
+>> +			/* Replace an existing mapping to update its permissions. */
+>> +			if (level >= req_level) {
+>> +				realm_unmap_shared_range(kvm, ipa, ipa_top, false,
+>> +							 memcache);
+>> +				continue;
+>> +			}
+> 
+> [Severity: Medium]
+> What happens here if realm_unmap_shared_range() fails on RMI_BLOCKED or a
+> negative SRO error?
+> 
+> realm_unmap_shared_range() returns void, fires WARN_ON, and exits without
+> unmapping the conflicting entry.  realm_map_unprotected() then retries
+> rmi_rtt_unprot_map() until retries exceed REALM_MAP_MAX_RETRIES, firing
+> WARN_ON each time and failing KVM_RUN with -ENXIO instead of -EAGAIN.
+
+Yep, again I can update the code to handle a RMI_BLOCKED and return -EAGAIN.
+
+> [Severity: Low]
+> Does SMC_RMI_RTT_UNPROT_MAP return RMI_ERROR_RTT with level >= req_level
+> when an identical unprotected mapping already exists at ipa, rather than
+> succeeding idempotently?  This rests on an RMM architectural detail that
+> this review could not confirm.
+> 
+> Neither realm_gmem_abort() nor realm_s2_fault_map() tells
+> realm_map_unprotected() whether the fault is a permission fault or a
+> translation fault, and installing a mapping does not bump
+> kvm->mmu_invalidate_seq.
+> 
+> If the RMM returns RMI_ERROR_RTT on an existing identical mapping, two
+> vCPUs racing on a translation fault for the same shared IPA will cause the
+> second vCPU to unmap the live shared mapping under write_lock(&kvm->mmu_lock)
+> and invalidate stage-2 TLBs only to reinstall the identical entry.
+> 
+
+This isn't a bug - it's a potential optimisation. But as far as I can
+see it would be a rare situation so I don't think it's worth optimising for.
+
+Steve
 
