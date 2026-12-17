@@ -1,104 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498145;
-	b=gPqhupwc10nhmieom+eAtWNnoV69D/quc+jSo0qjwm/5Ve074yxA2NxhU9uBIkihVPli
-	 UumAAd8jKTrTyAO7yuj0JZddLuxEkn+9YsKOJlgHqHhhZm1adudTJ2Mog6ZxfS/jdKuPl
-	 CRwXGkNvuS87hFUTz2pLjS1WuNAb70ECwY18I/JMgIyzh5iqbvqkrlpAxsmC07dm7HOEk
-	 KDhdmXvNF0jKOEhu9Po0Sl3/pE6n7Kb7gxonK52OWulyWqyHDginG0/0aclBdVOlXzSFS
-	 oom+f+mVIScZdGAWVpA6zuP2TDt+QOt7gCx1+UfbbmgrbSw6Z0YXBXAOjyDRX38ltlg==
+	t=1797498163;
+	b=KKjCU81RF0hueUVBvJYcyl1R/B0ybS4aNa9n5bNK2rulhdH+UFwQUyIYIs6LTalhWwv8
+	 wsUryP18w0RXIj9QEYgHeSDdGw0GthTyU+8yjRgpzZISlYajbRnPW5CUiEnJ1JxUwyonp
+	 2rLZZahkFDwTkC2/KQXemhcbsMKBC5XlNN6PR85O6HADXCKJgL7xg7FT1pBrad4Cwb9xj
+	 E5mldQCWKcAJBl5aLNaGPHyBlZ378TW4IO/VGKcIwO3Ot9jq+GwfU4Xsd637r4zvoAb0n
+	 0t8h2Rm8K3FoTJzD6aReB3XWXwwiqMIa8XnTa3ExalR9FRttFQ9FY51ScoxUcmpzCDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498145;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498163;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
-	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
-	 X-Spam-Flag;
-	bh=H3S9dSricXWXBm2o9D4GKvAhI0NtVGcrvxcqbuNPjKo=;
-	b=lS5EFACtGvpkdxKYNnnaZgOf+VjiYuZYJtJMfBYD5iLLtMj5zmhwqRFdCHUMeH9k9uMJ
-	 xd8Skktzs5luMxFOfB2UpK3PxEtw4XyrWHXPqyIx/MF17nYLN8k02uFGo3i9yJegDFuZ1
-	 SSNx8ixZ5T9r5YkO6QcSWk6kO9ZrUMhmizY5pcBS+aky04Dbi1Z9tfVOX0LJxJ+5heneQ
-	 1pMCcxp1ZHBrM7B9g4zqyPQV+zgUE3+sRTNh5rqYxEi25WZ1r9aU++qaNCwRgF44JS2ey
-	 ocfZpMZQ+564gZukaoSb359gH9m/f8dIoZnDE8vkgVU6eJ8GhW/iE5aNcK305x33Ayw==
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=Ie3ZKooL22n5hjgoYw0IBTSVtrWkSz0kgevjN2WtqIE=;
+	b=HCpWKWsFCZw1Yq/Ku/JO3+AskWHhCB4x1+6UPhbDXon7A/9jzQjnMdGBbrYDkhf5mb4a
+	 c4ZRyyGKoxFR6pGGZaIJkt388pUwRYwnM26Q45UhBm75J6Sk+is6HCvDueDvVr0wKa+Mi
+	 09XFOYndViHHKeHNlUad+O0pzPmFA8NdHcaTmSwyMXKmoK7ZzT2XWVyusJIdRyeubIFSr
+	 8ahcHSiixiDNDEWbeoBZ+/7TYXPIdkPidyIla/tAW7pN2ahl6Hja7uRDKRcNmRjOqbwJj
+	 u0es9Xf4AFK1NKjgGH7USE4Ie98zWvgo8PykeM0ypTl5WgMyupZy+iaFr5vOtoxclKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="0/FyKAOs";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=i6uozr6S;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="0/FyKAOs";
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=i6uozr6S;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jU6I+955;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Q/+ZuNfM";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAB8606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 09:02:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DAB8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14E9606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 09:02:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E14E9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0/FyKAOs;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=i6uozr6S;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=0/FyKAOs;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=i6uozr6S
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 3380221FBB;
-	Thu, 17 Dec 2026 09:02:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797498138; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=H3S9dSricXWXBm2o9D4GKvAhI0NtVGcrvxcqbuNPjKo=;
-	b=0/FyKAOsPGlI7fuTF7hIKZNbPgyZ76U+p2JC19d3iAqxwnjIgsepcPPIE1G6jjGWC0Nx+b
-	ZNbM7Xb4jzNYtky8y0M17PMOMsH3Ylrftst5DvmygFLiYG7PDsjNXQm+CW4a9TTeZt8ETo
-	BdZdRrsgKCZayWWxDXWzx/y8kf/EQrM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797498138;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=H3S9dSricXWXBm2o9D4GKvAhI0NtVGcrvxcqbuNPjKo=;
-	b=i6uozr6Sjs+duflvzsXb/ot3zr03CZ579l4MuPZUAdwzT8oKQJsN+FRmFOJ7OGryrWwy0I
-	1XSIr1ZLadqF18Cw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b="0/FyKAOs";
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=i6uozr6S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797498138; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=H3S9dSricXWXBm2o9D4GKvAhI0NtVGcrvxcqbuNPjKo=;
-	b=0/FyKAOsPGlI7fuTF7hIKZNbPgyZ76U+p2JC19d3iAqxwnjIgsepcPPIE1G6jjGWC0Nx+b
-	ZNbM7Xb4jzNYtky8y0M17PMOMsH3Ylrftst5DvmygFLiYG7PDsjNXQm+CW4a9TTeZt8ETo
-	BdZdRrsgKCZayWWxDXWzx/y8kf/EQrM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797498138;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=H3S9dSricXWXBm2o9D4GKvAhI0NtVGcrvxcqbuNPjKo=;
-	b=i6uozr6Sjs+duflvzsXb/ot3zr03CZ579l4MuPZUAdwzT8oKQJsN+FRmFOJ7OGryrWwy0I
-	1XSIr1ZLadqF18Cw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id ACA9313408;
-	Thu, 17 Dec 2026 09:02:15 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id cskkIhelI2u7QQAAD6G6ig
-	(envelope-from <hare@suse.de>); Thu, 17 Dec 2026 09:02:15 +0000
-Message-ID: <1d6f2a37-7088-4652-9e15-eb557cfa039e@suse.de>
-Date: Thu, 17 Dec 2026 10:02:11 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jU6I+955;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q/+ZuNfM
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7c3Jd2772848
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 09:02:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Ie3ZKooL22n5hjgoYw0IBTSVtrWkSz0kgevjN2WtqIE=; b=jU6I+955oBqhHTXn
+	A3vMHhRJJJetqXCCWvMNVu96N1IkaHQYVPNLh/td+mvyeB8yCF5Z+NOVx2HIhvlv
+	vV1MOkX9zBYHfGumdv8PbM+jItWqsnhQb3nonvQo8qptYFPfVXSwDl2XRleCIZvK
+	rKXZhE2Yk7DKvSF1NI+elVZxlF6ygxr8+BpZyuysREPKwfAW+l7O02oA+Uusu09B
+	xaM2CkddcRWpamD/Q1wXuafY5kyMYETB7XymVylx1fdsTLOfNtU+NXl90JFUqczU
+	7r9QiZ7tG/d4lYusfJu8fEOAmlXoOfICpifPwCmSPys/4zus/5aVDszcs+zcOyjg
+	3j6mJQ==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm01e32t9-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 09:02:41 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e052d513b9so435557b3a.2
+        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 01:02:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797498161; x=1798102961; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ie3ZKooL22n5hjgoYw0IBTSVtrWkSz0kgevjN2WtqIE=;
+        b=Q/+ZuNfMFwt5i8kgAAQczowZsGQ123Ry3neRQ+WPseCkB1YxIoSm4Gz7Ux2TkMPsn2
+         NttQKCp8C2Onwp4LWOmLyxKNdx3CUXayixIermJXXP/H8J1zH1IW/+xtOJn+N0RUEC9K
+         d6tfpkDzwg3rDrPsuKhVRBH7CDcwCGIU1kr0Gzg4WdnVI0SwcEMtHv5LCLQsqooUtKAm
+         I7cRDqLy1ALEqcgAwBplaNd86akymFg9cCxrjU+cQKIVw/wFoDQdQDlyMnR+F+bHaPcC
+         CjwqNjWZfzZVG8ewBFlDKvMoiWZF8oWyBUrgkEvhrVE2PSZBpJYfdngchfiwsfqe4sNq
+         yVAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797498161; x=1798102961;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ie3ZKooL22n5hjgoYw0IBTSVtrWkSz0kgevjN2WtqIE=;
+        b=x/pXzRPGRcpxX+0+QtEXKGvOD5yr7DpGsjOfaEsB3NFQLZIdM8oPJ0AKcvokBm4sF3
+         qOYAKr7ovvjGvx0paEUYI9wGhyDlZQM8BvShfbgi7ypB3jhONM/VN08J2FQAeOrzXn1A
+         7yYf5mu5RTUhnb2S7+3u2Pmcwr+qot6HDTfBXHk6RKx8bhbB/63XEE6W6cBDlHF8AhPh
+         qvHssrJh/cklTS4r2j12GJb8rxWVGd9c3+o6U390T5E9oYNt6GB5tqxQQkSWBG7j+iuO
+         FrB5rWHolRqCQD/Dma3br8EwNxL5C8Q7wAtAMLXcux877nxwrEgG/IS6ivArjh/514j8
+         FY8Q==
+X-Gm-Message-State: AB4q+uGy5jNORIiFWLN4eUYI/9X+LKnBXZNH04dZhnN6RqOscbczEuLN
+	JXKqd1IvUT9tQ/nwld2dMNQcdWfHzT+CP3ss5FqcJHbsZ1EMaNWn8aPZ7Xysw4e15Vac/w7Uekg
+	685tPbx9s2Frm8V6Ot8qKf/13AlyNjRPBGVRcEOvC1oX8FViKkpFiXD4oEnMWgFxk7IdjLxx5ek
+	kpJXM=
+X-Gm-Gg: AZFdTZeRaYUDQbKDNOo13k5xToKCXBjAJcg7kNQNALWIY9NHrwgheWwvFn5Ja/UqLlA
+	vlY3Z9d9dZmS0AsEuV++G2g3B4ALr2XERoHdk78DWTlp9a05C08/if742rIzsXJr5jOII880vLs
+	9o44XMLITn/r4ft9cvnMlBvjFAbAzGPVIpHUvuIjzs05hX5EMCa9LcK97G/kGELgOWhdCeZfc6f
+	q1p71HCiPqTvsEAUPIMwO35DcnCnAgsDcrSoS9tp+zz6/Wspseb38ckegFRACRzwrocPx7R/xzn
+	VBmWABtJlH/MXs8gN64Ycnw2ZQu0OmHR3uGaqriPutpuwGRm8iUYL+/q2NJ9vOeEUGiSItpY/vc
+	MR1G8IXopXTcbU1roG1wLH4YXzI12OL2qgc4bR7KsHS9DPvOfSZvuOeJqxIP2wzp3Bsn2JxdIlb
+	T1ZBXCYJhe3kV6z5D53tnJWBckAQYXOIF8ZLMy2C+WWp/A11eEyGEZbgiIBAAsJnqevivsLLZAF
+	/KRKwHX1FVCeQ==
+X-Received: by 2002:a05:6a00:2e03:b0:8df:b7c9:8405 with SMTP id d2e1a72fcca58-8f210609597mr1152184b3a.26.1797498160504;
+        Thu, 17 Dec 2026 01:02:40 -0800 (PST)
+X-Received: by 2002:a05:6a00:2e03:b0:8df:b7c9:8405 with SMTP id d2e1a72fcca58-8f210609597mr1152141b3a.26.1797498159958;
+        Thu, 17 Dec 2026 01:02:39 -0800 (PST)
+Received: from [10.149.81.110] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c0b2sm7380139b3a.4.2026.12.17.01.02.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 01:02:39 -0800 (PST)
+Message-ID: <99dbd251-e7e6-4fc2-8f46-527bb2a5f1f3@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 14:32:36 +0530
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -109,136 +117,142 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 05/11] nvme-auth: wait for authentication to finish
- when changing keys
-To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
-References: <20261216-dhchap-keyring-v4-v10-0-2aa8028e00fa@kernel.org>
- <20261216-dhchap-keyring-v4-v10-5-2aa8028e00fa@kernel.org>
- <sashiko-outbox-273534@kernel.org>
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: glymur: Add EUD node and route
+ USB connector through it
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+References: <20261215-glymur-eud-support-v2-0-74c7dcad717c@oss.qualcomm.com>
+ <20261215-glymur-eud-support-v2-2-74c7dcad717c@oss.qualcomm.com>
+ <sashiko-outbox-272366@kernel.org>
 Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <sashiko-outbox-273534@kernel.org>
+From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+In-Reply-To: <sashiko-outbox-272366@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-13.50 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	MX_GOOD(-0.01)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	RCPT_COUNT_TWELVE(0.00)[17];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim,suse.de:email];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -13.50
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 3380221FBB
-X-Spam-Flag: NO
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=NbFzRGD4 c=1 sm=1 tr=0 ts=6b23a531 cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=vDOcSIIOjpO8EeLAapoA:9 a=QEXdDO2ut3YA:10
+ a=zc0IvFSfCIW2DFIPzwfm:22
+X-Proofpoint-GUID: f6TdJJlzbdNYbhXPZlL63kMw9XpqaPPm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzNSBTYWx0ZWRfX7LESWKoIsjIB
+ PqpPzJzv+Cglq/odgkSQU78KFAohRCPaYkNajZbCkOPkoQNJr862hEE6EUufsn2Oa679wwxr/e2
+ HwNw/JYdrjAfaI4nW59k3mhT4s5Ig2E=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzNSBTYWx0ZWRfXyvD8BWXClDRk
+ Jjr+tq+wrSq1wNOqvqTXgesbnmOrulzQKkMiyErkFhPDuZf7aSzfnRavZIwW4fAgBR1E+GXXSHc
+ 89ma/jFSmj6dVw0ngQA+3dD0DZ258Q5Ymj0EgM+Eb7CVyEbPaYBqVHfDfpjI4v1XSouYV5MXisq
+ lUyMf5PI0d964tBwxqE+Jii5HUTqwQumZKujCOuIOdcWn6WjWxo9o/F6AYLuNNVApC6mw0omZ1j
+ C6rhFhpiSMmHBB3pSTnqa9VD01O1DHpWcWSMJa4L/SODHW2ei/WLmZpwuAsxMJ+6Nm273ioZaLK
+ tPkMyvwwy2QwRPAYJsELw5ztgbTxqy2LzeLgYyNgvlobbXF4iietnox0w58ESeNJBAukOTggC4v
+ 47wNVAs5OoTKlJLuJp1hSjz/CovJ8uZ4M62ORKEf6z2NpqOTjE9naYY8wnGnbiUwjcqRm7I30iC
+ eoyD2lAcsIkGdgIrCEQ==
+X-Proofpoint-ORIG-GUID: f6TdJJlzbdNYbhXPZlL63kMw9XpqaPPm
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 malwarescore=0 bulkscore=0 adultscore=0 phishscore=0
+ suspectscore=0 clxscore=1015 spamscore=0 impostorscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170035
 
-On 12/16/26 5:49 PM, sashiko-bot@kernel.org wrote:
+
+
+On 12/16/2026 12:52 PM, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] nvme-auth: unsynchronized key update and flush_work() in
->    sysfs secret stores
+> - [High] arm64: dts: qcom: routing connector@0 via EUD breaks UCSI
+>    without qcom_eud
 > --
 > 
-> commit 94a1423f249b596dc83ba53b78d4ac2631b4af67
-> Author: Hannes Reinecke <hare@kernel.org>
+> commit 4b21518dffbc4018c80ce403793cb580a3df0bd6
+> Author: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
 > 
-> nvme-auth: wait for authentication to finish when changing keys
+> arm64: dts: qcom: glymur: Add EUD node and route USB connector through it
 > 
-> This commit adds flush_work(&ctrl->dhchap_auth_work) to
-> dhchap_secret_store() and dhchap_ctrl_secret_store() so sysfs key
-> updates wait for the queued authentication work to finish.
+> This commit adds the Embedded USB Debugger (EUD) node to glymur.dtsi,
+> enables it across the Glymur and Mahua board devicetrees, and re-routes
+> each board's primary USB Type-C connector high-speed endpoint through EUD
+> instead of directly to usb_0_dwc3_hs.
 > 
->> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
->> index 35f871e3e0c0a..45aeb858bb23a 100644
->> --- a/drivers/nvme/host/sysfs.c
->> +++ b/drivers/nvme/host/sysfs.c
->> @@ -865,6 +865,7 @@ static ssize_t dhchap_secret_store(struct device *dev,
->>   	/* Start re-authentication */
->>   	dev_info(ctrl->device, "re-authenticating controller\n");
->>   	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
->> +	flush_work(&ctrl->dhchap_auth_work);
+> [ ... ]
+> 
+>> diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
+>> index 2e347c7e8f432..357457ac20645 100644
+>> --- a/arch/arm64/boot/dts/qcom/glymur.dtsi
+>> +++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
+>> @@ -2550,6 +2550,43 @@ mdss_dp3_phy: phy@faac00 {
+>>   			status = "disabled";
+>>   		};
 >>   
->>   	return count;
->>   }
->> @@ -922,6 +923,7 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
->>   	/* Start re-authentication */
->>   	dev_info(ctrl->device, "re-authenticating controller\n");
->>   	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
->> +	flush_work(&ctrl->dhchap_auth_work);
->>   
->>   	return count;
->>   }
+>> +		eud: eud@fd0000 {
+>> +			compatible = "qcom,glymur-eud", "qcom,eud";
+>> +			reg = <0x0 0x00fd0000 0x0 0x2000>,
+>> +			      <0x0 0x00fd2000 0x0 0x1000>;
+>> +			interrupts-extended = <&pdc 15 IRQ_TYPE_LEVEL_HIGH>;
+>> +
+>> +			#address-cells = <1>;
+>> +			#size-cells = <0>;
+>> +
+>> +			status = "disabled";
+>> +
+>> +			eud-path@0 {
+>> +				reg = <0>;
+>> +				usb-role-switch;
+>> +
+>> +				ports {
+>> +					#address-cells = <1>;
+>> +					#size-cells = <0>;
+>> +
+>> +					port@0 {
+>> +						reg = <0>;
+>> +
+>> +						eud_usb: endpoint {
+>> +							remote-endpoint = <&usb_0_dwc3_hs>;
+>> +						};
+>> +					};
+>> +
+>> +					port@1 {
+>> +						reg = <1>;
+>> +
+>> +						eud_con: endpoint {
+>> +						};
+>> +					};
+>> +				};
+>> +			};
+>> +		};
 > 
-> [Severity: Medium]
-> Can concurrent writes to dhchap_secret and dhchap_ctrl_secret still
-> mutate keys mid-authentication or cause flush_work() to return before
-> authentication runs?
+> [Severity: High]
+> Does routing connector@0 through eud-path@0 regress all USB Type-C
+> connectors on these boards when qcom_eud is disabled or not loaded in time?
 > 
-> kernfs only serializes writes per open file descriptor, and
-> ctrl->dhchap_auth_mutex is only held around the key pointer update and
-> briefly inside nvme_queue_auth_work().  Nothing serializes the full
-> nvme_auth_stop(), key update, queue_work(), and flush_work() sequence:
+> Previously, pmic_glink_hs_in pointed directly to usb_0_dwc3_hs, which is
+> backed by built-in CONFIG_USB_DWC3=y.  With usb-role-switch on eud-path@0,
+> ucsi_register_port() -> fwnode_usb_role_switch_get() resolves to eud-path@0
+> and returns -EPROBE_DEFER until qcom_eud binds.
 > 
-> CPU0                              CPU1
-> dhchap_secret_store()
->    update ctrl->host_key
->    queue_work(..., &ctrl->dhchap_auth_work)
->                                    dhchap_ctrl_secret_store()
->                                      nvme_auth_stop(ctrl)
->                                        cancel_work_sync(...)  <-- cancels
->    flush_work(&ctrl->dhchap_auth_work)  <-- returns early
+> CONFIG_USB_QCOM_EUD is an optional tristate debugger driver (=m in arm64
+> defconfig) not selected or implied by UCSI_PMIC_GLINK or USB_DWC3_QCOM.
+> Because pmic-glink and eud mutually reference each other via
+> remote-endpoint, __fw_devlink_relax_cycles() relaxes the fw_devlink order.
 > 
-> If CPU1 then fails nvme_auth_parse_key(), re-authentication never runs.
-> Even if both writers pass nvme_auth_stop() (or __nvme_complete_rq()
-> queues ctrl->dhchap_auth_work on NVME_SC_AUTH_REQUIRED), one store can
-> swap a key mid-authentication, failing auth and interrupting I/O.
+> On -EPROBE_DEFER from connector@0, ucsi_init() aborts registration for all
+> connectors on the board, including unrelated connector@1 and connector@2.
+> After 10 seconds (UCSI_ROLE_SWITCH_WAIT_COUNT retries in ucsi_init_work()),
+> UCSI permanently gives up and leaves every Type-C port non-functional.
 > 
-> Later commit "nvme: parse dhchap keys during option parsing" drops
-> nvme_auth_stop() from both handlers, removing the cancellation race, but
-> still allows concurrent key updates during active authentication.
-> 
-> Serializing key replacement, queue_work(), and flush_work() with a
-> dedicated mutex (distinct from ctrl->dhchap_auth_mutex to avoid
-> deadlocking with nvme_queue_auth_work()) would close this race.
+> This also breaks booting the updated DTB on kernels predating b18b71f3f5f8
+> ("usb: misc: qcom_eud: add per-path role switch support").  Would it be
+> better to keep EUD disabled on boards by default, or avoid making UCSI
+> depend on an optional debugger module?
 > 
 
-Moved the 'nvme_auth_stop()' to after the key parsing as then
-no error can occur between 'nvme_auth_stop()' and 'flush_work'.
+Thanks. The EUD node is already disabled by default in glymur.dtsi and
+only enabled on boards that route their connector through it. The
+dependency of UCSI on qcom_eud is intentional and the same as on Kodiak
+(CONFIG_USB_QCOM_EUD=m in the arm64 defconfig, noted in the commit
+message), so I would like to keep it as is.
 
-Cheers,
-
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Thanks,
+Gopikrishna
