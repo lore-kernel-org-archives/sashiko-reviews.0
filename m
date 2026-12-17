@@ -1,70 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520457;
-	b=M7PjKpzM32pCYY/IEhdXSN2QuV8A+9tYEdQr1QonSV1DpCPlu/miaSB7YyxiyvdvLYVc
-	 apN7YXePoLHQRj3EGUpYFW81luGlkJ/w00uhadVvDLsmmHxtpmNrgiw/bByRDwfTU+Xy3
-	 /S70OXEAfJVTeGhdAUz1Pfjae41DZ2FsJ5OLBLFvGtbZP26Zz72MzUh0zKWPg1o8TKkt6
-	 Null9bEYIZV8dTWBFPNyFnqA/ILV1Tf/+BbR/iuC8kJwAx1u+wzhWNpuSky6ag1kD42ZI
-	 FpJ33QlSFpG67/5XkFTEs4l+oDLHS5hjm+DorCivneI57n35oajG6UPAuKvUhD+Nwxg==
+	t=1797520515;
+	b=3M9FJ7+YizmFxGIEbx0f2aLKEtLhoNw4w+hnUZR1Yydptcu3+cNTSuSl/6LRr7JaHa7Y
+	 zXXyOw6Mq6tS34N/+v0Ujuh65liIOuMeYKnWU0YHTPyMDy2Fubn9RZ1i1b1X2jE9uKPi6
+	 6M6TAwM6dpJmfkKbPBLGse6gVXRey5Ey4Mg3KhvxdOREnXzwh5eZW/w8TVZHce/VxhC0d
+	 m3NvnPT0YI9HDr+GFBqZKqfVsVgBDhChaWnG84oVwE5sjqTFX1EW5S3mCnLbLuMZngo+q
+	 elbFw4tnkbr5z2jPtgl6BKD09DKNhutYYl6dYoPkMvO7Uqo85qBT6uEInj9OsyeW5dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520457;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=2a4NqL0tox6XRSX7/EFxUu4qid0zj4TzzPmzp/e4w8Y=;
-	b=cdNlSiyiITZbTvTeEx+S91VVj/jxN6WmxHjIXaaZo9j3Wu/nQKqUi2pBpFHILILja52Q
-	 Wd/comtFW14ePu1QBpMqBBh5++59fZMlPHT7fmn/1F53xDAa2Bxdk9cCwXhL+VHPIxfIz
-	 AQg4kOSJPzuQMTS1mh8/emO2U0Zje3QsnwedyjgQtJfs6nqb1rhFlhT7zAm8lb6n1ITHy
-	 ghFmg9WvDUapxewcy6/70wawu+Uwc1phC9XwArTR2E884DhMQ75SlZvFTTDpinxPMmgMR
-	 0K1/K4MZ6o20oyWyZ4THSMlBKerwD1Qc4NAiQmA8j69zP0n9yd1GrlgAGcd9xbtdfbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520515;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=0puQzez49Zl5Nc5fKEHgGIbCnqbA2z0k4YxmfW228H8=;
+	b=JVTku/FaWPBq4axPZuawCSr69IVHBItKGK0sH9oKnbKFIw0OwrcjvhHclQ+4/yo0hQDm
+	 pFriue60PZb5CkTL+rApnEQJojzCNmoJ9nxkaUGYzru0wyTsWaH46zSPOaLMN73/CaJ+V
+	 CS6z8FDtZKokhYjp67kpeVqC4y5057o5EhNqAlV3hwnn9jLTYSeszp7LFbMe/o4EpWqEx
+	 S1/yZDmyKQEkMtqFCM0zV5Kc/eFRvqkewLNWAdiGWAaKVRh6IrJGLgP037jBMPx0pTeB8
+	 mixy6LqcMwxE2vssvgrP9nngByQEbcldwU7UQXwFRdKumnQz2sI6qnmG94DT5+9qimw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=VnZXjRK5;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xEOA9+1a;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3C8606A32E
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 15:14:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E3C8606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9346606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 15:15:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9346606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=VnZXjRK5
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 8B9E61A1AF7;
-	Thu, 17 Dec 2026 15:14:14 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 5E670604ED;
-	Thu, 17 Dec 2026 15:14:14 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 945B1103C1F34;
-	Thu, 17 Dec 2026 16:14:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797520449; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=2a4NqL0tox6XRSX7/EFxUu4qid0zj4TzzPmzp/e4w8Y=;
-	b=VnZXjRK5xT/s76enV67ukx+G9MX3XuP3dfT/WX7MTDJBgjAKys41tMHEf58/E388uGbSg4
-	qCFr9HrnQ3TWSAgLAbRIt+3BFV5QjYrwHJGEwO5MlRShYr/VWs6TmxYODcn8fvuXr5Ss/+
-	oja7vecxfOQA9hYWb7vcd2R+dk5x5ExxK3C7ab+oWcBUm+CcQ0lpEhdzRkZIRMlsuCn/iR
-	wXee7JMNph0kuL6ZQnYDuAaUmrmosdZegXsCq+FrqbInBTAtbx2DqEN45BdlFZk1z9IOID
-	TEc+AZFWu4ijBfaGjSNOBdBtikUerACZyikkg6R+XE1YOBtwE2ntxH+tq139Og==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org,
- vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-Subject:
- Re: [PATCH v3 16/21] phy: cadence-torrent: allow config on an
- already-configured DP link
-Date: Thu, 17 Dec 2026 16:14:06 +0100
-Message-ID: <kArCUN7XTVqGfo0caBNO4w@bootlin.com>
-In-Reply-To: <sashiko-outbox-261830@kernel.org>
-References:
- <20261210-phy-cadence-torrent-ng-v3-0-2ccdd4be45dd@bootlin.com>
- <20261210-phy-cadence-torrent-ng-v3-16-2ccdd4be45dd@bootlin.com>
- <sashiko-outbox-261830@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xEOA9+1a
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5578d07096so193371666b.1
+        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 07:15:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797520513; x=1798125313; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0puQzez49Zl5Nc5fKEHgGIbCnqbA2z0k4YxmfW228H8=;
+        b=xEOA9+1aTlOqiBuWMW+cpjYiQgL9chbdUOgsGWve0nlrEu1OflYZRvqqz2RZR8gWcy
+         1a/SrEXRjpe9jRY0jhjKNNiVO1YjuROKV9DVYHpFVrT26lg8f+bJqGiXsTNKH+bhI3df
+         O9rTeI0qEamdhy4wNKI5iCjEIJS6OihpUmueVkdzKSRN7HN+tbJM23vXKbwCl2824pb1
+         COm4pucsqUXy6UazrKirBrhdXbyFUr0EbSTX8Vw55EPG++NoIgwz2K8hUWAGZ6PJaOnq
+         hkUvlaDWX52zSUjiL2o5omI5UOUPMsXfWoqCQaOUem35IqettK5CvEEO6Ey95Wbt/Wx5
+         +iqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797520513; x=1798125313;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0puQzez49Zl5Nc5fKEHgGIbCnqbA2z0k4YxmfW228H8=;
+        b=wOB5VNPTfh2ojfULZR/jQuj6vqfU3iS+sJwOhPh88iWvgRMajyqyjEtj2tS7ZXLvP5
+         0SgLivQ96t6JIy55DNg7KItp3Fe1eLNuFfsfznGjZpdBtpvhRvFHd74imCW9QoH5wYrr
+         1fsuIYD78XmRYw27ztaYNALRqt0NKtYNjYp2AHZa5z5kLrwaZ7I9InK55oghtXWe2fDe
+         x6wqYrkNZkRZ2N8GtA8Ygh7QaZZFrjJ4D5cSxeE8LlMO+/Li+vrkOjjtAP6ev25V5SVx
+         DSx6V4BSBYNKOid8BrbNgGupFmbh1i5xp2EufcyMhfZWXTGOAjdlG3yHvWI/KW0miGlx
+         CC6A==
+X-Gm-Message-State: AB4q+uEN+9DeRZ/AQwq7N1AXPGXWNp4Dlf6InvDUVzE5RZSZShA72FWo
+	sbVcH6wVku3LRVCnY73q6Gy2D75CETUgj3a4JKPWslToBUeyetkEgkcoGue/RFI4KCM=
+X-Gm-Gg: AZFdTZdnFXn8CbDygjJ6GRPMDqvYQWyCvgwjQjTf8VJrSocFP5EynFXwqo1yISbUhht
+	FyyvOx1rOeDj66rm0CdjxPoAHsL16lZnTHRrm2FNH7odvgY7k7G4vjwb8Ej8Ruk+bo77iz+jqmt
+	WzZnyu2JCTDHzT4vnhPnvl/h+luhoy4jCSIGVbPMtMp2pmIjdMR9ilslrrzc9BylNDT1GtQ6mBU
+	kPbMVmdy6v6XctEu8JK3LtmwE7G7ntjmqIJqfjElRmXJBEAr3JFLHgAfrOwX1CkjiSACH6amEP7
+	PTBw7FHZYc6iu7nYt9OcEnSl+BLRi57HIgAUJ31UtIoDjFdrx0b3wkxnYcZPsHIOaZMrFJhGLCX
+	Nge2RsaFfZghfSKQAvNgSQpZ1AvBW6jJYtrRFQrU0WfKxPGDKIOQ+4R8aMZREMUGQj5Nl+bNjmH
+	QucR4r3q9spA26FM5QtWODzVYhGXxOLcDrRUDSe08mH6JmzX/6ZGr6bmKPXpaCzjKqIkww71AAT
+	4/tXaBaotlN5evSKAzT14z69aWzZsc0qNdoGe8flWXrwcMOC01bQHqu0VbjerqcLCGTGQqzcOTA
+	1g1Mg98uTt1igNS/NZnuxnBlqtn4N9Fq2BEjnRU7KyahKWknkAx5hCbMt6ZbL2NkJfoAbmtshrK
+	W7wNZMW856jHNarrVznI534Rx+4S28mQ9HJNmCSgUOwDitH2DdViSMXc=
+X-Received: by 2002:a17:907:3cd2:b0:c55:64aa:921a with SMTP id a640c23a62f3a-c5690fbff8fmr272250666b.3.1797520512684;
+        Thu, 17 Dec 2026 07:15:12 -0800 (PST)
+Received: from ?IPV6:2a02:8109:a307:d900:b770:388e:dc46:de13? ([2a02:8109:a307:d900:b770:388e:dc46:de13])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e90830sm186746966b.14.2026.12.17.07.15.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 07:15:12 -0800 (PST)
+Message-ID: <47494ee8-e5b7-45d6-b2d5-2226e9477843@gmail.com>
+Date: Thu, 17 Dec 2026 15:15:11 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -74,137 +90,107 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v3 2/3] libbpf: Find fd_array_cnt and per-CPU
+ data with a narrow BPF token
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <20261217-token_narrow-v3-0-1a0032f1df47@meta.com>
+ <20261217-token_narrow-v3-2-1a0032f1df47@meta.com>
+ <sashiko-outbox-275101@kernel.org>
+Content-Language: en-US
+From: Mykyta Yatsenko <mykyta.yatsenko5@gmail.com>
+In-Reply-To: <sashiko-outbox-275101@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thursday, December 10, 2026 at 7:21=E2=80=AFPM, sashiko-bot@kernel.org w=
-rote:
+
+
+On 12/17/26 11:08 AM, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [High] phy: cadence-torrent: unpowered DPTX PHY_RESET read during
->   probe
-> - [Medium] phy: cadence-torrent: tp_dp_find_used_lanes() can store
->   invalid num_lanes
+> - [Medium] libbpf: false positive FEAT_FD_ARRAY_CNT on security_bpf()
+>   -EPERM
+> - [Low] libbpf: probe_percpu_datasec() fails on narrow token without
+>   BTF_LOAD
 > --
->=20
-> commit bb1430d76586f3c3bcfa50cb993fa295bcbd3d24
-> Author: Benjamin Robin <benjamin.robin@bootlin.com>
->=20
-> phy: cadence-torrent: allow config on an already-configured DP link
->=20
-> This commit allows DisplayPort phy_configure() calls when the PHY was
-> already configured by the bootloader, and recovers the active DP lane
-> count from PHY_RESET during probe.
->=20
-> > diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/ca=
-dence/phy-cadence-torrent.c
-> > index 40ebddcce821a..f9ca0d1f6699d 100644
-> > --- a/drivers/phy/cadence/phy-cadence-torrent.c
-> > +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-> > @@ -1338,6 +1338,27 @@ static int tp_dp_verify_config(const struct tp_l=
-ink *link,
-> >  	return 0;
-> >  }
-> > =20
-> > +static void tp_dp_find_used_lanes(const struct tp_data *tp_data, struc=
-t tp_link *link)
-> > +{
-> > +	u32 mlane =3D link->mlane;
-> > +	u32 used_lanes_mask;
-> > +	u32 all_lane_mask;
-> > +	u32 value;
-> > +
-> > +	all_lane_mask =3D ((1U << link->max_lanes) - 1) << mlane;
-> > +	value =3D tp_reg_dptx_read(tp_data, PHY_RESET);
-> > +
-> > +	/* only keep the lanes not in reset */
-> > +	used_lanes_mask =3D value & all_lane_mask;
-> > +
-> > +	/* only keep the lanes with Tx differential output not into electrica=
-l idle */
-> > +	used_lanes_mask &=3D (~(value >> PMA_TX_ELEC_IDLE_SHIFT)) & all_lane_=
-mask;
-> > +
-> > +	/* update the number of used lanes */
-> > +	used_lanes_mask >>=3D mlane;
-> > +	link->num_lanes =3D __ffs(~used_lanes_mask);
-> > +}
->=20
+> 
+> commit 3765bcffcdfc61c50e54479e43edf01cbcad1265
+> Author: Mykyta Yatsenko <yatsenko@meta.com>
+> 
+> libbpf: Find fd_array_cnt and per-CPU data with a narrow BPF token
+> 
+> This commit updates the fd_array_cnt and per-CPU data feature probes in
+> libbpf to handle -EPERM from bpf_prog_load() when using a BPF token that
+> does not allow BPF_PROG_TYPE_SOCKET_FILTER.
+> 
+>> diff --git a/tools/lib/bpf/features.c b/tools/lib/bpf/features.c
+>> index 0367fe520a74a..f94a493c01c76 100644
+>> --- a/tools/lib/bpf/features.c
+>> +++ b/tools/lib/bpf/features.c
+>> @@ -111,6 +111,9 @@ static int probe_kern_fd_array_cnt(int token_fd)
+>>  	prog_opts.fd_array = &map;
+>>  	ret = bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER, NULL, "GPL", insns, insn_cnt, &prog_opts);
+>>  	close(map);
+>> +	/* the kernel rejects an unknown attribute before it checks the token */
+>> +	if (token_fd && ret == -EPERM)
+>> +		return 1;
+>>  	return probe_fd(ret);
+>>  }
+> 
 > [Severity: Medium]
-> Can tp_dp_find_used_lanes() store an invalid lane count in link->num_lane=
-s?
->=20
-> tp_is_already_configured() checks the controller-wide PHY_PMA_CMN_CTRL1[0]
-> bit, so a multilink SERDES where the bootloader only brought up a non-DP
-> link leaves all DP lanes in reset or electrical idle.  __ffs(~0U) then
-> overwrites link->num_lanes with 0 (or 3 for partial masks).
->=20
-> If the system suspends and resumes before phy_configure() sets lanes,
-> tp_dp_phy_init() calls tp_dp_set_lanes(tp_data, link, 0), leaving all DP
-> lanes in electrical idle, and tp_dp_run() enables 0 lanes while returning=
- 0.
+> Can security_bpf() return -EPERM here before CHECK_ATTR(BPF_PROG_LOAD)
+> runs?
 
-If the bootloader has not configured the DisplayPort link in a multilink
-SERDES case, the detected num_lanes will indeed be 0, and the DisplayPort
-will remain non-operational after suspend/resume until someone sets the
-lane count via phy_configure().
-This is expected: if neither the bootloader nor any consumer configured
-the link, it cannot work, which is normal.
+This requires a custom LSM BPF program that chooses to returns -EPERM.
+I suggest to keep as is for simplicity.
 
-> In that same multilink case, tp_phy_init() also skips tp_dp_phy_init() wh=
-en
-> already_configured is true, so PHY_AUX_CTRL and PHY_RESET bit 8 (0x0100) =
-are
-> never programmed before tp_phy_configure() runs.
+> 
+> On kernels before commit 4d3ae294f900 ("bpf: Add fd_array_cnt attribute
+> for prog_load"), fd_array_cnt sits in union bpf_attr's tail padding, so
+> bpf_check_uarg_tail_zero() passes.  __sys_bpf() then calls security_bpf()
+> before bpf_prog_load() runs CHECK_ATTR(BPF_PROG_LOAD).
+> 
+> If an LSM hook denies BPF_PROG_TYPE_SOCKET_FILTER with -EPERM while
+> allowing the object's actual program type, FEAT_FD_ARRAY_CNT is falsely
+> cached as supported.  bpf_object__bind_arena() then sets a non-zero
+> fd_array_cnt on allowed program loads, causing them to fail with -EINVAL.
+> 
+> [ ... ]
+> 
+>> @@ -696,6 +699,32 @@ static int probe_bpf_syscall_common_attrs(int token_fd)
+>>  	return probe_sys_bpf_ext();
+>>  }
+>>  
+>> +/* PERCPU_ARRAY takes DATASEC as the value only in a kernel with per-CPU data */
+>> +static int probe_percpu_datasec(int token_fd)
+>> +{
+>> +	static const char strs[] = "\0.percpu";
+>> +	__u32 types[] = {
+>> +		/* .percpu DATASEC with no variables */
+>> +		BTF_TYPE_ENC(1, BTF_INFO_ENC(BTF_KIND_DATASEC, 0, 0), 8),
+>> +	};
+>> +	LIBBPF_OPTS(bpf_map_create_opts, opts,
+>> +		.token_fd = token_fd,
+>> +		.map_flags = token_fd ? BPF_F_TOKEN_FD : 0,
+>> +		.btf_value_type_id = 1,
+>> +	);
+>> +	int btf_fd, map;
+>> +
+>> +	btf_fd = libbpf__load_raw_btf((char *)types, sizeof(types),
+>> +				      strs, sizeof(strs), token_fd);
+>> +	if (btf_fd < 0)
+>> +		return 0;
+> 
+> [Severity: Low]
+> What happens if the narrow BPF token does not delegate BPF_BTF_LOAD?
+> 
 
-There is currently no use case for that. Still, it could become an issue in
-the multilink SERDES case where the bootloader configured the other link but
-not the DisplayPort one. This series is not going to add support for this
-use case to keep it as simple as possible.
+BTF is hard dependency here, for the sake of simplicity, let's
+keep this.
 
-> > @@ -2803,6 +2831,9 @@ static int cdns_torrent_phy_probe(struct platform=
-_device *pdev)
-> >  		ret =3D tp_configure_links(tp_data);
-> >  		if (ret)
-> >  			goto cleanup;
-> > +	} else {
-> > +		dev_dbg(dev, "already configured\n");
-> > +		tp_init_already_configured_links_opts(tp_data);
-> >  	}
->=20
-> [Severity: High]
-> Is it safe to read PHY_RESET from tp_data->base during
-> cdns_torrent_phy_probe()?
->=20
-> On TI K3 J721E (arch/arm64/boot/dts/ti/k3-j721e-main.dtsi), dptx_phy at
-> 0x0a030a00 sits inside the mhdp/DSS_EDP0 block under exclusive power doma=
-in
-> k3_pds 151 and clock k3_clks 151 36, separate from serdes_wiz4 (k3_pds 29=
-7).
->=20
-> cdns_mhdp_probe() calls devm_of_phy_get_by_index() before
-> pm_runtime_enable() and pm_runtime_resume_and_get(), so Torrent PHY probe
-> must finish while MHDP is still powered off.
->=20
-> When tp_is_already_configured() is true because the bootloader initialize=
-d a
-> sibling non-DP link without powering on MHDP,
-> tp_init_already_configured_links_opts() -> tp_dp_find_used_lanes() reads
-> PHY_RESET unpowered and unclocked, risking an external abort or bus hang.
->=20
-> Deferring the PHY_RESET read to a phy_ops callback, after cdns-mhdp8546 h=
-as
-> powered on MHDP, would avoid touching the register window during probe.
-
-Indeed this might be an issue. In v4 tp_dp_find_used_lanes() will be called
-from tp_phy_init().
-
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
-
+> libbpf__load_raw_btf() fails with -EPERM in bpf_btf_load(), causing
+> probe_percpu_datasec() to return 0 and cache FEAT_PERCPU_DATA as missing.
+> bpf_object__create_maps() then disables autocreate on .percpu maps, even
+> though neither libbpf nor the kernel requires BTF for them.
+> 
 
