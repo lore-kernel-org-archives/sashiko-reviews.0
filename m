@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493903;
-	b=bDSal8SSPQvIFA/IgF6FJZZNMGze2m+350zY9U2OCxvV51PN3PCYFWZeSuEpBwu0ve4k
-	 jWvPxnTB6fjUppf2BcP4Hpy7pGfBKbR+BQKtIvOc57WASqRF9J2YklcrJgWL9vXcDUfpZ
-	 P/fIm/VebbVGGtyUGMnGTBtPerhXjO5J7+Fo6tVsDfO4vdd/Pq67mbFUHEYFNA5F6Kn2t
-	 TI8MuaW/BsqBxEeMlLHAsnf6RmP0at4/0RGK9kdshXDDJ+NncHrn9iGC6XSmkH+Hyz047
-	 BkIzJSPaboOrgN45IAZp/eZ+CdClbfHfX1IiYyt16fDBEDOcdEDWMXbuFEFU+gwOVHA==
+	t=1797493999;
+	b=MnMuwhscXqAK1oVE6k6M98Xi5JMQ2nqzxpuZW90ypsG/68F+MOGRj8tYFmNL4QyXT0vU
+	 mkROVOzCZeTXaq0NhfZJCYYuVZVpr1hqprlWzFIuyHZX/ctarybigN+AzT7iOuxbxAwbi
+	 eiJADTLikGoeYt5FxH87Ouura2G9oZBBBFb8eA9EHVhiMd+T+CJ22nOtJ5jnO/d6LQX4B
+	 3qjYhGJy5vgoYftX8vJL/now3RIHw8C0gCTuctUSjHDIXoOLrxUjTDXJ8jRRkN6O2DZWa
+	 37257iNwHROydwXCHyWvjJRgMc9s6XmkWGBGGqoVp2wkBCALauLhM4WH4XEYs3USy7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493903;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493999;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=wb3+GiF2+1qMcgdAqve6BUpdPuSuOKQoi8+FnukREQQ=;
-	b=c9elxMiIJD+fsEKfYFCFyuYGMKvhezHDcpcQnxxDmPpi6HKx8cAjbFkwQzQNxGFMv1HC
-	 UzQDAquk0DgF23J03JfCr/BZMarvfyoI8SEkKaSOHI0NrccTxVQIWjFitF5yzec63Akdh
-	 8HjIOfVUL5P2UohkqkGOi+gOSchUDUQSf63L54qqv3D3YOo+WBvblh5XVxOBsL+lvKklc
-	 nofTZC3KlCGRD1y9e0T3w/ByVYcOOrdk3kLBzgu3wlpqNFRlI65Ynf1FIVdR7WaDuwX5U
-	 /NbcLoWqcMo/CCZ614jqir1lVoFwqCVcLhv0sN7Y1EiAP23lJHK92hg3sviHzglBa9A==
+	bh=+p0RsrGqu6WFSoHf+4wHii9+qlF/wL0UQbMKZmzGaBM=;
+	b=hEcaPhxHUnOoQK4xlPLzg0ZCOXZ4nOG137gMm+BeUMqlQ77x1+TA+mRWJylqMy43Ess+
+	 8yA2b6U3nQhrAE1ua02scleo9gTuKCZmfiL0WtskayHH3LmHDDXTo6DCX8gjVLlLEUzyo
+	 IBbuFceZfat8OVGajqCZ93pMBPUxH8fTdjPCoUOR4i8elIIIkcSg0Se/S+/8vln8HwjzH
+	 DOTMvKigmRne+aNtWUT5cIQuB43tStXAI897QXKgxze3QKhtjrLI0EqZFIGp5ZWQ9LTLc
+	 j8YrQY0+jtOmdYepU4AKY7dYNvh1gJPOVcPa9xiZb1IYkoEGekYe5IJuyKfEUV5Qecg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qrv7prsW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoiCB4KN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6D71606A329;
-	Thu, 17 Dec 2026 07:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0617606A329;
+	Thu, 17 Dec 2026 07:53:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qrv7prsW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B65161F00936;
-	Thu, 17 Dec 2026 07:51:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IoiCB4KN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFC191F00936;
+	Thu, 17 Dec 2026 07:52:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493903;
-	bh=wb3+GiF2+1qMcgdAqve6BUpdPuSuOKQoi8+FnukREQQ=;
+	s=k20260515; t=1797493998;
+	bh=+p0RsrGqu6WFSoHf+4wHii9+qlF/wL0UQbMKZmzGaBM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Qrv7prsWJPvTJA9RAX6qhTFGhZFKwJP4PNxKYfNiDN4o3Ikk6se0IIsFpAcawTcYH
-	 YWLHSmkPPsKwu4Cqb6q1sv1LjhPCBe2gUTOxIfSteEXB2UAo6vQGosZzL3mUUm+0lk
-	 Hs6OIssPoRBtoLiNvohjji9YJSYPWyKVUmG2XvbPC/85LQbYIOb1+NeNYfm+7ueSKy
-	 Tj+16vN6KGTUMMOQdunYWgWd+3QJBc2aarYn1/k6UrwpyXKiqZ2ux0vi6gIk9EKc5C
-	 0vOA1WrebNfgB2ichOGV+QSREABqLDZDhHPPKN3e11HehGTmkyJnhhqx+iOydTD6V4
-	 q8ApA5YFFFvSA==
-Message-ID: <887ede06-ae72-48aa-9928-7e9b0287093c@kernel.org>
-Date: Thu, 17 Dec 2026 08:51:16 +0100
+	b=IoiCB4KN51t2YMJFFCfzI5mxH0+MH24bPdo9uVHfkzOnvqD7DZ3UjFmBGu6EGOnyX
+	 TygL0PX11YuinIHgij5+p8k+Xr6/Leqse4D7DrufVY7NNqgcvEa6Cvg/zZgmhG64TZ
+	 j3bieik9vvs+DUx1McF4nsbkmYsFwFE0LPNIggXFu1nqRqo4VMayYAykFZMBOXRSXQ
+	 TnC35wwwV7utT1teTv+7DS4TfvoIcA3Ldl5eD+IQotfeuvPmjzRXRXIv3zdIUnM5Rf
+	 HbxltqZGdu8ctysauaqnJcND3/dL4fH7033l6uFUckZIJk6BzJtijxCdZf2um3OHA4
+	 YE26V5c+ztFUg==
+Message-ID: <e952192e-ba21-4715-8dee-168a14e4423b@kernel.org>
+Date: Thu, 17 Dec 2026 08:52:56 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -52,8 +52,7 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 16/28] mm/huge_memory: read i_size after unmap in file
- splits
+Subject: Re: [PATCH 03/28] mm/migrate_device: fix splitting the fault folio
 To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
  Matthew Brost <matthew.brost@intel.com>,
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
@@ -88,11 +87,10 @@ To: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>,
  Kemeng Shi <shikemeng@huaweicloud.com>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
- <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
- Chris Mason <mason@kernel.org>
+ <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-16-294d43c772ab@kernel.org>
- <sashiko-outbox-274708@kernel.org>
+ <20261216-fixes_core_4-v1-3-294d43c772ab@kernel.org>
+ <sashiko-outbox-274695@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -139,80 +137,63 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <sashiko-outbox-274708@kernel.org>
+In-Reply-To: <sashiko-outbox-274695@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/17/26 08:39, sashiko-bot@kernel.org wrote:
+On 12/17/26 08:38, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Medium] mm: __folio_freeze_split_file() freezes folio before
->   acquiring xa_lock
+> - [Low] mm: unnecessary folio unlock-trylock in
+>   migrate_vma_collect_huge_pmd()
 > --
 > 
-> commit 87742be97cdec0982a7a293620d842cb7d93906f
-> Author: Chris Mason <mason@kernel.org>
+> commit 265b7eda9660bdf5ef14986ae1d2616c35813527
+> Author: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> mm/huge_memory: read i_size after unmap in file splits
+> mm/migrate_device: fix splitting the fault folio
 > 
-> This commit moves i_size_read() after unmap_folio() and folio_ref_freeze()
-> in __folio_freeze_split_file() so that EOF trimming cannot drop pages
-> written after an ftruncate() growth.
+> This commit fixes splitting the fault folio during device migration by
+> using migrate_vma_split_folio() in migrate_vma_collect_huge_pmd() and
+> temporarily dropping the extra reference in
+> migrate_vma_split_unmapped_folio().  It also factors out
+> fault_page_folio() for looking up the fault folio.
 > 
->> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
->> index 49660d86b7df2..cd79003e8e7b8 100644
->> --- a/mm/huge_memory.c
->> +++ b/mm/huge_memory.c
->> @@ -4340,33 +4340,41 @@ static int __folio_freeze_split_file(struct folio *folio,
->>  	/* Currently device private folios can only back anonymous memory. */
->>  	VM_WARN_ON_ONCE_FOLIO(folio_is_device_private(folio), folio);
->>  
->> +	ret = unmap_folio(folio);
->> +	if (ret)
->> +		goto fail_mmap_unlock;
->> +
+>> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+>> index c7c7752657298..4f2f9f5576005 100644
+>> --- a/mm/migrate_device.c
+>> +++ b/mm/migrate_device.c
+> 
+> [ ... ]
+> 
+>> @@ -222,14 +227,17 @@ static int migrate_vma_collect_huge_pmd(pmd_t *pmdp, unsigned long start,
+>>  	spin_unlock(ptl);
+>>  	if (!folio_test_large(folio))
+>>  		goto done;
+>> -	ret = split_folio(folio);
+>> -	if (fault_folio != folio)
 >> +	/*
->> +	 * Page cache lookups spin on a frozen folio, so we must not get
->> +	 * preempted while the folio is frozen. Disable IRQs, which the
->> +	 * i_pages lock below keeps disabled until we unfreeze the folio.
+>> +	 * migrate_vma_split_folio() expects folios other than the fault folio
+>> +	 * to be referenced and unlocked.
 >> +	 */
->> +	local_irq_disable();
->> +
->> +	if (!folio_ref_freeze(folio, old_nr_pages + 1)) {
->> +		local_irq_enable();
->> +		ret = -EAGAIN;
->> +		goto fail_mmap_unlock;
->> +	}
->> +
->>  	/*
->> -	 * The loop below may need to trim off pages beyond
->> -	 * EOF: but on 32-bit, i_size_read() takes an irq-unsafe
->> -	 * seqlock, which cannot be nested inside the page tree lock.
->> -	 * So note end now: i_size itself may be changed at any moment,
->> -	 * but folio lock is good enough to serialize the trimming.
->> +	 * Read i_size only once nobody can write to the folio anymore, as
->> +	 * i_size can grow without the folio lock (e.g., shmem). On 32-bit,
->> +	 * i_size_read() cannot nest inside the i_pages lock, so read it
->> +	 * before taking the i_pages lock.
->>  	 */
->>  	end = DIV_ROUND_UP(i_size_read(mapping->host), PAGE_SIZE);
->>  	if (shmem_mapping(mapping))
->>  		end = shmem_fallocend(mapping->host, end);
->>  
->> -	ret = unmap_folio(folio);
+>> +	if (folio == fault_folio)
+>> +		folio_put(folio);
+>> +	else
+>>  		folio_unlock(folio);
+>> -	folio_put(folio);
 >> -	if (ret)
->> -		goto fail_mmap_unlock;
->> -
->> -	xas_lock_irq(&xas);
->> +	xas_lock(&xas);
+>> +	if (migrate_vma_split_folio(folio, migrate->fault_page))
+>>  		return migrate_vma_collect_skip(start, end, walk);
+>> -	if (pmd_none(pmdp_get_lockless(pmdp)))
+>> -		return migrate_vma_collect_hole(start, end, -1, walk);
+>> +	return -EAGAIN;
 > 
-> [Severity: Medium]
-> Can freezing the folio before taking xas_lock(&xas) cause lockless
-> page-cache lookups to spin while splitters queue on
-> mapping->i_pages.xa_lock?
+> [Severity: Low]
+> Can unlocking folio here cause a spurious 2MB migration skip for
+> non-fault folios?
 
-We indeed want to minimze the time we freeze folios. Let me see if we can
-improve that without making the code a mess.
+Who cares? We don't care unless it's problem in practice. Migration is
+best-effort either way.
 
 -- 
 Cheers,
