@@ -1,98 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797509082;
-	b=mRX5/F9qxCnoLpCuXiFuffWEt2LvfzSfAQ0CBhzm8pw09bH3qqQriTzH+WuKQ0HkeP5F
-	 XjLV/d+huIEKhQi507BcpCTi5XzO+tXhHCjTd0YamFzevb7ne5/6qJfPMbW7yA3NVQpSf
-	 9cvWWgFPW7Ty0S2oHPgQFFlAsLIzy6x+hfBtFITg47+O27EemVsQXaDNbuBJWHdWpvGzw
-	 TtJNyMFhU9UMX3FAsyKF5UoOZ/YoYFefn/wIDl4CMOaWXrTgfp23NOzyihtDkAUQICwln
-	 uCvH1lTmmPuy3g0PIkGtyXbCFy5RGgJs/nf5qElJq3x3s9qM5u+mkM6ZmypGikle1Iw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509082;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=mJm/30FgncwP9i5J7naTPF+16Ty/hboSyRrRKC63rNw=;
-	b=J0eWMKzDBUtcIachPiqaqPof5hjLQF4c6Goq0Wwh+nMOqyLUct5wee1E2qOb3T1SWH2E
-	 MFDTOl2ZrDmFUhdBvkOqnCm1KRL00P2rfn7rjNtFlDjLcJBIYCJm5yqMHi9rSTr99IUXf
-	 nyXekw37i3YT2e0YCUrZXTZaxu5Gk0VOWSHz+5scWG8V9rdErcwsnG2najZAsuQCW5Ncb
-	 uZBPG2n56QrLazJnsKT31PncSp8L6MV1Fw02LzaG+pcPsGh0Q+a2Lbv08Z0yigtRUjcjR
-	 O7iYqj7AjDkmCfiKpFw9HWiW9S1ASXvokAx2S2u0kUm/7ixPQgr4YAsiNe8MWBhy2cw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eSWc9akr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797509196;
+	b=QGD0c4j5BfZ6mqyNWm0lDVf+TfdzpFFnB2CZD+TA3Qo8FwToIL5sAzGAJA/5zpAQeJZI
+	 J6CHe5O5CQ6hcmgTERzt9P2ElRhhdcp8qYZJ+Du/tuvnI523P8JYsd1xoYmXcVFZW6q+5
+	 APmd/Q2z7TL3KmjlBUECbwa2wpcXiv/5uHfUYtSIsmrJQV0sz+0lKLMerpf9xGyGR4bN3
+	 Mpc1jvdFgvDZNN4eHC7ecNp0DtWWU8I6Hh5hQ4p7Fkjvg+RAdJqYHc5/jo+xLNZa18hZf
+	 BBdYLYMi3g77nCrdMkQqw/EG/JhWKW4J28aU8FozbiwCoWho9bVpg+IwpqKJmIeW+PA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509196;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=dY8He5EwdweOsTT5pUmDSzIANTKSpk3FFr/btGG3PXk=;
+	b=CPXEOWN90B3pixU8j82rs137SuPk9lEuNSmxios/HutIE3W6KjEIaePnw5Ng0B+aB8ya
+	 VVsInt0WfxSctW1iYOPjhS/0YRbiCv06y0/VZhtkBsXayn+ZH0GivMTA4YWiQjbYsnNgN
+	 xOU5tpFrG0XoTzhLTYJ4t04EXAbNA38zJMIl2BUAaeXvwtY35Kmi9fLrz5y2K6WI+Cra3
+	 wJ5os3KLyaPQ56I6e88akCneNJIFRrNW8GRC/bcmvczzpEGXKliBUKqlkoRS54QdNbzS3
+	 HByfyyEWAOJOnFw3iZ6JfXh7qlg40Uf1MTHKBDRIwXUyUF5GmzNTOPmNNxTixJeam4A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CN9goIS8;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB86606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 12:04:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CB86606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E5F6606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 12:06:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E5F6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eSWc9akr
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6c3c149c535so11052a12.1
-        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 04:04:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797509081; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LJLy2SsxEp5XM76FLt6i3WhprmeRd6zmvHkMxUP2CxXsSavID+Wvtht8VuX7X27/b2
-         pU8ITI2ojZPTfrcVrEeEuaCllTWA2wJkA8o2bpxvNJdMjYZbLCRYF6SNVRmWD97DIstZ
-         1NVk7zM/vypr5v/z/KrzebMQj+JcyKDE+BwtRHHeOipW8FWgKrgKtygH07iFXJp6AZju
-         xO7GKlDTO5+wx65q0m0fBjDMAbDfj542YTiS480Ukbddys85ZVcNlm3Om8bRcndeiAgZ
-         eMDvVmYeu2p/tYVmrCDJiFdwTTY2Zr61a3hCAEn2q8ffuKMNkSBLUoxakKy43l+Czzk7
-         1SQw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=mJm/30FgncwP9i5J7naTPF+16Ty/hboSyRrRKC63rNw=;
-        fh=gUfsL9ppqjROwdjOOpA7gVU01au1qshFQ+BhECdF0Kg=;
-        b=AGdSSCDUKO8D9QEWHduvXVsdJnob2V8NV3kM9OvuYVGU8p9+oUTajUIx/Wb/SrFe/y
-         Q2DIBd/fT9p+rss0cjbZBixtBz/o+rMwZ6AzCv43r7fC3hfEoXwqZIj33Y3SqktN8zp6
-         upzaJq+i/aSLbrMkHayKrmrR+Dco/FJg1ajT/tVCMuL9gtP91V+Znzcn5kgMT2tTeL0v
-         mBa9M3LpSCnkk9JItXAqnwf6R/akMm3flsNPigpqLni098E6bQttFWYWX+EnBnuXrgz3
-         e5PV7/0iAC7z6/5C8KP6uWWxCZEiad3TG9B1O1lWsuPfu8dsi4VLPptXLw1ZBRx5VIJX
-         yxJw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CN9goIS8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797509081; x=1798113881; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mJm/30FgncwP9i5J7naTPF+16Ty/hboSyRrRKC63rNw=;
-        b=eSWc9akrGaZLJzxs1e1BFU3VkEAmzFQxNmJnZuTicczMPQMa84SNqoLZuxW25ozjlo
-         TblYiov725tr2w9Oz4rQ+ds3eVXjxNUXn6j9rGTDAxdvSy6aVraWYrICOj4RpVZUAAl6
-         dHk9iYoa6kNUsb23q4nxeqWKx17g2kvXtsAFcLFRtAArwL91jHpZabFFS7d9/tQh2g0m
-         lA9yTf5O/7mjGjUyVOzRu3CpjcIfcjROAFkr3ZSnZnzHaLZNpoZSakx3+P6tIMGc7/B+
-         hQ4yM6YWGLGes/vYiLx5FS+W1aqbbGKZoZ/YecszBkBRwBAkzRorFCZEGRFNu1ZPUk3r
-         u0Ew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797509081; x=1798113881;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mJm/30FgncwP9i5J7naTPF+16Ty/hboSyRrRKC63rNw=;
-        b=uMto7sks0Czagk4y/2spv0Z86z+DxjjBxMeaA/SUpEGOq1CqT26RmEFsKA7GjcvzH4
-         wxelmzmwKFlgjLc6JJBc3DAtL6ACyUzKY86/tcRJh59ttHgCBPpPLcm0t3tpTsklJwgj
-         dNY0O6xJ0Rh+bf+qt1mwLiJGQULb5EEN0G8b02EhaNrVr08P1OZcAh+2K9PmFBO4wIaH
-         IbfGijpuO7+8yGQazQ6NeLlWoytOmVSo/SQvNBd6iDGJ8tlVixy5K9q+dF+GlNauAVf+
-         0w6DrXhQT0NUYVHuxJtuMJnBsb2L2FqtWBPbpp4H6j+SH2ys4kqNzk3h/XmS2cTLlzyV
-         PUoA==
-X-Gm-Message-State: AB4q+uHlrUGjoqXZMvzACtf1V/n6X+N7RGgD4TZkWmPngSxusy+hAUt1
-	C340uEYyOQD71sZFBkB9CWMrPHj6JQSZHcV7z9zbmiqzrSXUanzS4Unm2V9IkBuuQ8AFsel9fzx
-	ZyjYpywWLoCxet+JnnqQhhHCyIFR0OKsLCB91+BIAlBaLcbVMo6dz9Hcg
-X-Gm-Gg: AZFdTZeVdsKGqzv1tB2Aq7SRgPCVl+3CqK/OOiaVTcITSd2Yi4BuHAVNnfRbdioZEb9
-	w6UF6sd8auWNo24dGUcZuSvBBf3wI+ZaibbAd3NYbi5JIerAaF7T0xq821DxORak0YWqclGxlZe
-	L0Zcdxggn8u47tdLPhDAC/gZeIfdgKSLkbkA1o/BmnWOw+cua1Q96OjPUx+2kCAP3NXCFt+Pi0R
-	eKp9hwZb2WD1vKCno+0V4dpxA1L0fhOnP8bfE1aXg+W63ElAek1wc5H6lYCuUmb+dOM8+knaGRQ
-	zhKaqiQ6IhKpp5jbW44mm6wl6wVKcwVIXGvdP1lJrV6sJ443mtA+QbOMqsF39kSGold7kJpp09a
-	fZog4dMtzTGGY8CYBw9RupB5KEKGJXv3xRPdtbs22i76ruWcijzM+gu1L
-X-Received: by 2002:aa7:ccc2:0:b0:6b5:70a4:c77c with SMTP id
- 4fb4d7f45d1cf-6cac52db4f5mr62795a12.11.1797509080075; Thu, 17 Dec 2026
- 04:04:40 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797509195; x=1829045195;
+  h=message-id:date:mime-version:subject:to:references:from:
+   in-reply-to:content-transfer-encoding;
+  bh=dY8He5EwdweOsTT5pUmDSzIANTKSpk3FFr/btGG3PXk=;
+  b=CN9goIS8KHRit3Jf2iWfWD5N9Pqe8BoTbNpGXjT5Oq4JlxYIRvxg7pnf
+   +eKMzVe9lj5M7D3mnsWa6sE+isVOb8TmdZ5OGluXt/PtuBCMiJK6v2H4p
+   /0t6JFQpa7cejaWBwE1H7aFad2vac8IJJAHmAQ9dmD4o+3hXwcfBR6p3H
+   gF73GOhuM98j7JGO/eWQvRuJo1JoWo5rHupQYXLWdjDY/rjS6jBD3nc+M
+   LPYc0lk4H6XwpqWZ1+zFMUXjThqI3G7YMlDpqxz4ILhdqBuKATJ4H9YyI
+   ylPtPpdmu4oVr4mwscvAOIQh5bsoUyBETNTqfd0xSOPaIlBMGra1Yg28i
+   A==;
+X-CSE-ConnectionGUID: p9vOJpIYRLS/swUh9HJfZg==
+X-CSE-MsgGUID: oLJZg0IuTueRNcNPNugf8Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6492343"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6492343"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 04:06:34 -0800
+X-CSE-ConnectionGUID: pdfLl0nTRiSueBfDCCEPPw==
+X-CSE-MsgGUID: buUXnayNR/uf9iSz8IkG4g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17594853"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO [10.245.245.233]) ([10.245.245.233])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 04:06:33 -0800
+Message-ID: <d6d0864c-c235-4fe6-96e9-4d75d732cea0@intel.com>
+Date: Thu, 17 Dec 2026 12:06:31 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -102,68 +72,111 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1797408126.git.powenkao@google.com> <ab594db50c69d7c66cda68d35c026b8c289bac6a.1797408126.git.powenkao@google.com>
- <sashiko-outbox-274868@kernel.org>
-In-Reply-To: <sashiko-outbox-274868@kernel.org>
-From: Brian Kao <powenkao@google.com>
-Date: Thu, 17 Dec 2026 20:04:27 +0800
-X-Gm-Features: Aa3M54oSXlLPMzsXoGkCrUVILyPNph9S5JCFUq6szg7xNJSrE3_L9kydQ1i9B5A
-Message-ID: <CA+=0d2bCWVwXNK3=5te-GZKcvWKrOTnm+fyKrhqqwsiJsF2bXQ@mail.gmail.com>
-Subject: Re: [PATCH 5/5] scsi: ufs: core: Fix PM recovery after failed runtime resume
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-scsi@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/6] drm/xe/vm: make PREFETCH to TT sticky
+To: sashiko-reviews@lists.linux.dev, intel-xe@lists.freedesktop.org
+References: <20261216-drm-tip-v1-0-0c580467a11d@intel.com>
+ <20261216-drm-tip-v1-3-0c580467a11d@intel.com>
+ <sashiko-outbox-274079@kernel.org>
+Content-Language: en-GB
+From: Matthew Auld <matthew.auld@intel.com>
+In-Reply-To: <sashiko-outbox-274079@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, 2026-12-17 at 17:11 +0800, sashiko-bot@kernel.org wrote:
-> - [High] scsi: ufs: __ufshcd_wl_resume() misses UFSHCD_STATE_ERROR in
->   guard and EH
+On 16/12/2026 22:02, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] drm/xe: shared bo->sticky_tt clobbered by xe_dma_buf_detach()
+>    after TT prefetch
+> - [Medium] drm/xe/vm: bo->sticky_tt not rolled back on VM_BIND error
+>    unwind
+> It also noticed 1 related pre-existing issue this patch does not
+> introduce:
+> - [Critical] drm/xe: out-of-bounds array access in op_lock_and_prep()
+>    [1]
+> --
+> 
+> commit bfbdfc6a3d764444fc1d4ec2f91fda988539da95
+> Author: Matthew Auld <matthew.auld@intel.com>
+> 
+> drm/xe/vm: make PREFETCH to TT sticky
+> 
+> This commit updates op_lock_and_prep() to call xe_bo_migrate_tt_sticky()
+> when handling DRM_GPUVA_OP_PREFETCH targeting XE_PL_TT, so prefetched
+> buffers remain in system memory across subsequent validations.
+> 
+>> diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+>> index c774804ca5567..01f61bd863369 100644
+>> --- a/drivers/gpu/drm/xe/xe_vm.c
+>> +++ b/drivers/gpu/drm/xe/xe_vm.c
+>> @@ -3517,7 +3517,10 @@ static int op_lock_and_prep(struct drm_exec *exec, struct xe_vm *vm,
+>>   				mem_type = region_to_mem_type[region];
+>>   			}
+> 
+> [Severity: Critical]
+> This problem wasn't introduced by this patch, but can
+> region_to_mem_type[region] read out of bounds [1]?
+> 
+> Earlier in op_lock_and_prep(), the assertion checks
+> region <= ARRAY_SIZE(region_to_mem_type) instead of using strict less-than.
+> If userspace passes a region equal to ARRAY_SIZE(region_to_mem_type), the
+> check passes and region_to_mem_type[region] reads one element past the end
+> of the array, passing a garbage mem_type to xe_bo_migrate().
 
-Agreed. UFSHCD_STATE_ERROR is meant to be terminal in ufshcd (just
-like runtime_error before eef1d74bf88f), so we shouldn't keep retrying
-resume in that state. Will include UFSHCD_STATE_ERROR in the guard in
-v2. Dropping the single-shot inline ufshcd_link_recovery() on Hibern8
-exit is a separate change planned for a follow-up series.
+This is fixed in patch 6. Will try to address the below issues.
 
-> - [High] scsi: ufs: W-LUN runtime resume retry underflows request_queue
->   pm_only
+> 
+>>   
+>> -			err = xe_bo_migrate(bo, mem_type, NULL, exec);
+>> +			if (mem_type == XE_PL_TT)
+>> +				err = xe_bo_migrate_tt_sticky(bo, NULL, exec);
+>> +			else
+>> +				err = xe_bo_migrate(bo, mem_type, NULL, exec);
+> 
+> [Severity: Medium]
+> Can xe_dma_buf_detach() clobber bo->sticky_tt after a PREFETCH to XE_PL_TT?
+> 
+> bo->sticky_tt is a single boolean now shared between non-p2p dma-buf
+> attachments and DRM_XE_VM_BIND_OP_PREFETCH.  If an exported VRAM+TT BO is
+> prefetched to XE_PL_TT and a non-p2p dma-buf importer later detaches,
+> xe_dma_buf_detach() sees no remaining non-p2p attachments and calls
+> xe_bo_reset_sticky_placement(bo), clearing bo->sticky_tt.
+> 
+> This can also race when the detach happens concurrently, because
+> dma_buf_detach() drops dmabuf->resv before calling xe_dma_buf_detach():
+> 
+> CPU0                              CPU1
+> dma_buf_detach()
+>    dma_resv_lock(dmabuf->resv)
+>    list_del(&attach->node)
+>    dma_resv_unlock(dmabuf->resv)
+>                                    op_lock_and_prep()
+>                                      ...
+>                                      xe_bo_migrate_tt_sticky(bo, ...)
+>                                        bo->sticky_tt = true
+>    xe_dma_buf_detach()
+>      dma_resv_lock(dmabuf->resv)
+>      xe_bo_reset_sticky_placement(bo)  <-- clears bo->sticky_tt
+> 
+> On the next xe_bo_validate(), TTM falls back to bo->placement and migrates
+> the BO back to VRAM, undoing the prefetch.  Tracking dma-buf and prefetch
+> sticky ownership with separate flags, so xe_dma_buf_detach() clears only
+> its own bit, would avoid this.
+> 
+> [Severity: Medium]
+> Is bo->sticky_tt left set if the VM_BIND ioctl fails and unwinds?
+> 
+> op_lock_and_prep() sets bo->sticky_tt before later ops in vops->list and
+> ops_execute() have succeeded.  If a subsequent op in an array of binds fails
+> or ops_execute() returns an error, xe_vma_op_unwind() does nothing for
+> DRM_GPUVA_OP_PREFETCH and never restores bo->sticky_tt.
+> 
+> A failed DRM_IOCTL_XE_VM_BIND then leaves bo->sticky_tt set on earlier BOs,
+> keeping them in system memory across future exec validations instead of
+> returning to VRAM.  Setting bo->sticky_tt at commit time (e.g. in
+> vm_bind_ioctl_ops_fini()) or rolling it back on unwind would avoid this.
+> 
+> [1] https://sashiko.dev/#/bug/linux-154f4d89-4be6-49da-8a41-d8c96b12998b
+> 
 
-Commit 657d7c48b84f is already in v7.4-rc4 (Cc: stable # v7.3+), as
-noted below ---; it just isn't in the base tree yet.
-
-> - [Medium] scsi: ufs: host_sem vs device_lock AB-BA deadlock in
->   ufshcd_remove()
-
-Agreed. Will stop taking host_sem in ufshcd_remove() in v2 to avoid
-inverting the lock order with device_lock() during system resume.
-
-> - [Low] scsi: ufs: unlocked plain read of ufshcd_state in
->   __ufshcd_wl_resume()
-
-Can switch to READ_ONCE() in v2.
-
-> - [Medium] scsi: ufs: shutting_down race in __ufshcd_wl_resume() causes
->   W-LUN UAF
-> - [Medium] scsi: ufs: shutdown and remove do not flush eh_work before
->   W-LUN resume
-
-Not cancelling eh_work before scsi_remove_host() is pre-existing, so I
-plan to handle ufshcd_remove() cleanup in a separate patch. Flushing
-eh_work before ufshcd_rpm_get_sync() only helps if a just-failed resume
-recovers on the very next try, though I can add it if preferred.
-
-> - [Medium] scsi: ufs: disabling W-LUN RPM in EH breaks
->   __ufshcd_suspend_prepare()
-
-Agreed. If reset fails and leaves UFSHCD_STATE_ERROR, we shouldn't
-return 0 with EH's resumed resources still active. In v2 I'll have
-ufshcd_wl_system_suspend() release host_sem and return -EIO when
-pm_runtime_suspended(dev) is true in UFSHCD_STATE_ERROR.
-
-> - [Medium] scsi: ufs: ufshcd_recover_pm_error() bypasses genpd and host
->   runtime_resume
-
-This is pre-existing: it matches what the runtime_error path did before
-eef1d74bf88f (since c72e79c0ad2b), so I'm leaving it out of scope here.
-
-I'll hold off on v2 until there's review feedback on the rest of the
-series.
