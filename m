@@ -1,59 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525342;
-	b=Tkfb1mWnppkme5Di3nyMysqBA5ZxQqU9UOByIG7bZUiWrK4hu9hodIjsIYv6JQ6tgSVw
-	 G/ngxkZtDcf/LZNTxjDOV4Y1yyyB57Jkej/mBqmHvY19MmnES4Y2Y1NOUQsj0tqb1oKJE
-	 NcuitnXHOccjipkTT9PRq6la9D0ruCG8sD9aNo2H+yegydhlpYUPLfDXgLNSPKw/7/mkH
-	 ubkXlBzSp9/T0o/5mrM7fk4G/vuebVmF3LdEVDl+pY4xQVuJorojU3UdC+lLN08X3xrNC
-	 zWEpGg5G4ovhmJvlHXGFvCiFoZh5/60kWrhefkbAcmbCMyG3LfYck7J87plloAPyhrg==
+	t=1797525382;
+	b=ue3GdkgVPjNNrvBTAFz9avwN4bAnv2zL2kddaCts7MejPNeuBUCyUX9E7/a90fFijQA9
+	 HrZMD8oq5cRQP75FTdd1AKLaPABYgyWIAnZS+hqrTUQfmlKRWlXG21ZPr7VEphogYZx8b
+	 idtE47r9memPa0u4nkimb1ytfahbRVFu1PfjC/S6XW6qQpnLhIyylyA4mIIYqOUB7EU8r
+	 2b9utkpRPjk9TiF6m4PfUjT2te3jKY6l/K7M8t71TIXGCrnZIuYqB0kIvCzmgthWenFKK
+	 RobnugpZFOfCxxl5a9epxvNcuq8EYcqGUwTsengaGg2+7kk7EbxicUrHg3qiti5lXIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525342;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Uz2F59m0+VYn206t5ks9QAHz1q/ZVO08WvWR4CbT0QQ=;
-	b=RMY/VZ75Z5pFgjZCFiIg0zuc/G8yI8NrdSZoMMy2RgkchTnj0yv11eyCHCUAfPqGmJxa
-	 Scv3EfqUKR7TMxYIUDIyN02WK0qKasGkCtdo1Nj+GUsofqRPKUMY+igOM18JsgECRkYyR
-	 QDK/J/HuKRVdl28mdBJyj6ud4m/kfTPZ14M1K7LpRDjTPBhSseJ5vEURIvuk4wSX9AgQJ
-	 IRh2FywzofyA7wgCpmNx5mdGaW5GB84tcfg07D3lku6qyIkMyjUncJ6s6jr6fN3xNcVIU
-	 XwE31EDr08jihMAfVd4POeWP5humvt3YTC8B3ufSRLBcXYT0ytOBFEpYe7ibyJxLyqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525382;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To;
+	bh=h8TzqmNnf+u2LKFJJXXQtUN/cv1EZLd6Z5HQpwMztqw=;
+	b=VD07eATOyCdTiRt467IWB4DoKu2HCmjaqbvvBzO9Vt4Qr0YkgwuHktGdgrPKBrEW8de5
+	 TbQBoPwoSgOZDPhxU6rBdAl+cqbY5ahjELPf1UD+nzloSLj0kH1HOPDoMYM2kvAToPJRS
+	 aOURAs+VR5U9hxCdCyKic9KS6beUYaEw5emtKg4ufU6L8bXhKLS5ETLsxi5XE3T8eQJ7P
+	 A2+AKPOVOgM1bEtzhZ6Px8h01as8RMDslb4i2AhiLLcnsa8rkR9Wb4CTau/ckuW3ttYMn
+	 jIBC1sOjJ3Jaof6YH0ayhIudEDHRcRCY4WnstejDQiJV07b8VVBtyAV0rEdXeXAORjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfHyUHSB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AH1HFVRZ;
+	arc=none smtp.remote-ip=91.218.175.141
+Received: from mta0.migadu.com (out-141.mta0.migadu.com [91.218.175.141])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF32606A329
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 16:35:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E501606A31D
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 16:36:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E501606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfHyUHSB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E4B71F000D9;
-	Thu, 17 Dec 2026 16:35:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797525342;
-	bh=Uz2F59m0+VYn206t5ks9QAHz1q/ZVO08WvWR4CbT0QQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DfHyUHSBBJroHMKr7Tp8U3twBWH+8yvdaZ2upsIfW1vc3AwXBtSQciPnYyMzcl+33
-	 ybtX3Bp54kMnyEe6TaT/csX8Dx+rI6/5GFOJLKh7FjrfCLceJfuZUhOPS7sjrZOSKv
-	 eCe0Xn6ezuf0IuTzAz75oRb12NXHMl46hq2+T8NOBtZVRKN+3tMeLPfimghOyCXuDu
-	 vPv9oDRT5pCSX3uhard4hrXGyvzw9pcFHWoYVnmgwZQEiva+Ht6YSFQ5rUhxIVeGF9
-	 ubzklilCZjAMsGoIhwSFM3IEJMoXg+Wzuld2gMBRGeXG11T1K3IExyRjMq8unGxOcs
-	 ZFHBySB2i9uQQ==
-Date: Thu, 17 Dec 2026 16:35:37 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: "Liam R. Howlett" <liam@infradead.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Gregory Price <gourry@gourry.net>, linux-mm@kvack.org, 
-	Manas <manas@hacktron.ai>
-Subject: Re: [PATCH] mm/mmap: reset page offsets of MADV_WIPEONFORK VMAs on
- fork
-Message-ID: <ayQO6l2_dwN-_ppe@gremlin>
-References: <20261216-fix-dup-mmap-pgoff-v1-1-3d7c14aa1340@kernel.org>
- <sashiko-outbox-275650@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AH1HFVRZ
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=noWHeSNKGxwVh3J9Ek/nfEzkHrzSnwPA2oNDGdpBtZQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797525379; v=1; x=1798130179;
+ b=AH1HFVRZphl5OwQFVKACCb68TViLqYk6WVaMohBATyY5I3Be8RI0i0q8vLzEeMAb0Q+cA6ex
+ 6elAZwDiQim31lIdvE+rxPLQES1Wx6cDgpn0GyCIWvsJRCzGgcpjkrlSqLn++0jZe54B6X1m9bx
+ D1r95IGirUX+iU3WUyFEH7Fw=
+X-Envelope-To: sashiko-reviews@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 43e9ee7edc57dc6d;
+	Thu, 17 Dec 2026 16:36:19 +0000
+X-Mizu-Trace-ID: 43e9ee7edc57dc6d
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -62,70 +55,103 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-275650@kernel.org>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 18 Dec 2026 00:35:40 +0800
+Message-Id: <DNN5JXKYN2F2.1UT4BZ38XW2H5@linux.dev>
+Cc: <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <robh@kernel.org>, <conor+dt@kernel.org>
+Subject: Re: [PATCH v2 1/4] dt-bindings: pinctrl: canaan,k230: Require the
+ APB clock
+From: "Ze Huang" <huang.ze@linux.dev>
+To: <sashiko-reviews@lists.linux.dev>, "Ze Huang" <huang.ze@linux.dev>
+X-Mailer: aerc 0.22.1.r2.gd81c772c
+References: <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-0-c22810a91272@linux.dev> <20261217-zehuang-k230-b4-pinctrl-iomux-clk-v2-1-c22810a91272@linux.dev> <sashiko-outbox-273571@kernel.org>
+In-Reply-To: <sashiko-outbox-273571@kernel.org>
 
-On Thu, Dec 17, 2026 at 04:27:06PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Critical] mm/mmap: dup_mmap() corrupts vm_pgoff on non-anonymous
->   wipeonfork VMAs
+On Thu Dec 17, 2026 at 1:10 AM CST, sashiko-bot wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] dt-bindings: pinctrl: requiring clocks breaks K230 DT ABI
+>   compatibility
+> - [Low] dt-bindings: pinctrl: Fixes tag predates canaan,k230-clk.h
+>   header
 > --
 >
-> commit 1952c993644e8c9ac375abb73e72731cd6249df0
-> Author: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> commit 3fa2da2e8188f6ae70f3903a698d033849b71c28
+> Author: Ze Huang <huang.ze@linux.dev>
 >
-> mm/mmap: reset page offsets of MADV_WIPEONFORK VMAs on fork
+>> dt-bindings: pinctrl: canaan,k230: Require the APB clock
+>>
+>> The K230 IOMUX registers cannot be accessed with the APB clock gated.
+>> Require the clock in the binding so DTs describe the hardware
+>> dependency.
+>>
+>> Fixes: 561f3e9d21a1 ("dt-bindings: pinctrl: Add support for canaan,k230 =
+SoC")
+>> Signed-off-by: Ze Huang <huang.ze@linux.dev>
 >
-> This commit resets vm_pgoff and the anonymous page offset to
-> tmp->vm_start >> PAGE_SHIFT for VMA_WIPEONFORK_BIT VMAs in dup_mmap().
->
-> > diff --git a/mm/mmap.c b/mm/mmap.c
-> > index 7618e72766a52..0471c8d41b713 100644
-> > --- a/mm/mmap.c
-> > +++ b/mm/mmap.c
-> > @@ -1772,6 +1772,8 @@ __latent_entropy int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm)
-> >  			 * don't copy pages for the current vma.
-> >  			 */
-> >  			tmp->anon_vma = NULL;
-> > +			vma_set_pgoff(tmp, tmp->vm_start >> PAGE_SHIFT);
-> > +			vma_set_anon_pgoff(tmp, tmp->vm_start >> PAGE_SHIFT);
-> >  		} else if (anon_vma_fork(tmp, mpnt))
-> >  			goto fail_nomem_anon_vma_fork;
->
-> [Severity: Critical]
-> Can calling vma_set_pgoff() unconditionally here corrupt vm_pgoff on
-> non-anonymous special mappings?
->
-> madvise_vma_behavior() only checks vma->vm_file and VM_SHARED for
-> MADV_WIPEONFORK, not vma_is_anonymous(vma).  An unprivileged user can
-> therefore set VM_WIPEONFORK on special mappings like [vdso] (installed
-> with vm_pgoff == 0 and non-NULL vm_ops), even when sealed.
->
-> On fork, dup_mmap() then overwrites tmp->vm_pgoff with
-> tmp->vm_start >> PAGE_SHIFT and skips copy_page_range().  When the child
-> faults on the mapping, special_mapping_fault() walks sm->pages for
-> vmf->pgoff entries.
->
-> On architectures where sm->pages is not NULL-terminated (such as arm64's
-> vdso_pagelist in __vdso_init()), this walks out of bounds into adjacent
-> kernel memory and can pass an arbitrary kernel word to get_page(),
-> causing kernel memory corruption or a crash.
->
-> Guarding vma_set_pgoff() with if (vma_is_anonymous(tmp)), matching
-> dontunmap_complete() in mm/mremap.c, would avoid corrupting non-anonymous
-> VMAs here.
+> [Severity: Low]
+> Should the Fixes tag pointing to 561f3e9d21a1 ("dt-bindings: pinctrl: Add
+> support for canaan,k230 SoC") be dropped?
 >
 
-Sigh we will never be rid of 'special' mappings :) (this time VDSO, et al.)
+I'd keep the Fixes tag. It points to the binding that omitted the APB
+clock. A backport would also need the clock binding header introduced
+by 44730eac1778.
 
-Will respin with something like this.
+> The updated example includes dt-bindings/clock/canaan,k230-clk.h and
+> K230_SYSCTL_IOMUX_APB_GATE, added in 44730eac1778 ("dt-bindings: clock: A=
+dd
+> Canaan K230 clock controller").  Backporting this patch to trees without
+> that commit will fail make dt_binding_check on the missing header.
+>
+>> diff --git a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinct=
+rl.yaml b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yam=
+l
+>> index 0b462eb6dfe16..ffc3a8e148b67 100644
+>> --- a/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
+>> +++ b/Documentation/devicetree/bindings/pinctrl/canaan,k230-pinctrl.yaml
+>
+> [ ... ]
+>
+>> @@ -103,14 +107,18 @@ patternProperties:
+>>  required:
+>>    - compatible
+>>    - reg
+>> +  - clocks
+>
+> [Severity: Medium]
+> Does adding clocks to required break DT ABI compatibility for existing K2=
+30
+> DTBs?
+>
 
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261216-fix-dup-mmap-pgoff-v1-1-3d7c14aa1340@kernel.org?part=1
+Older DTBs without clocks will fail validation against the updated
+schema. The driver still accepts a missing clock specifier.
 
---
-Cheers, Lorenzo
+As discussed in v1, the APB clock is required for IOMUX register access.
+I'd keep it required in the binding.
+
+Thanks,
+Ze
+
+> The canaan,k230-pinctrl binding has been published since 561f3e9d21a1
+> ("dt-bindings: pinctrl: Add support for canaan,k230 SoC") without clocks,
+> and pinctrl@91105000 in arch/riscv/boot/dts/canaan/k230.dtsi omits clocks=
+ at
+> this commit, causing make dtbs_check to fail.
+>
+> Later in this series, commit "riscv: dts: canaan: Supply the K230 IOMUX A=
+PB
+> clock" updates k230.dtsi and commit "pinctrl: k230: Enable the IOMUX APB
+> clock" uses devm_clk_get_optional_enabled() for older DTBs, but deployed
+> DTBs remain invalid against this schema.
+>
+> Keeping clocks optional under properties would preserve backwards
+> compatibility and avoid breaking make dtbs_check if binding and DTS patch=
+es
+> merge separately.
+
+
