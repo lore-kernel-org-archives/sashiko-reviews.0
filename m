@@ -1,54 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531142;
-	b=dii3IvKkiP1+m0mcfeqHS5rVjytSov9eMkr2q9ck0zR1gxtLTq3S1W7Pgky/+FjdyoUG
-	 Fcrecg0+JkCf7Qw2lTS9z/SVRhl5D1jvht7JjQlQQhOmNtGWyH2QZio7FUOzTOeLXg5tu
-	 J0dx/TX0Hi+1DsNfz005IaWqQt/T2Cwn5nIE97eJa6T1CD1rGLA27r0JZ6oQTFRDsvNeC
-	 0FMhNnOqORMTT9D7u2VUCYPa7KqqS89IhpFFyllQ/43Z+W94mKVSubXw85oPfjpjJ7Cz1
-	 o59kIKR9NP4kMzz6yuDdlkSJOyHXACeobSe6J8JE0/4SQYosl8XtOBWAg5g9MF8WaGA==
+	t=1797531436;
+	b=3h9F9obL3BNTeS3teWxfaES+IfPH+9mkBxq+aeGYEp//f+EjOToyU1hTatQzAQkJ7evj
+	 XnrLwIm1xNrT63TYWJLtmyYLIWU4fEPUtXrg1nY+drRz9Obr+Zk9urQIqR0SGjxmZPLNc
+	 V0m3YnyZEx4x0zC3ZkpYeQGYGIB1ZBwXVmkFCDkzc21wibfZWqmpvSLW6gWAmED610qWT
+	 L5rc8SI8WPq4jQTR9SxjX4VSJsMl9KZ3RA8z/lyeoBds7xXX53LRTozMjMOmCCC92IfDr
+	 /7MuhdxLKFB/XBSf5Y/n62I2Hyh3UMiBNimn2jU2bjH9415nmPEefRNj5WpmZTrFwtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531142;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=BKb1aNDVPCuWwGk0Y6LBf2ikqYG6UC7nWG9dbrz6vH4=;
-	b=JSTyqfXuB9EYAofP5Wz/sI/q48a1Ht1LYsdVoHTSVa9aFpzWUtri1luuhiZb0dPuKiGD
-	 gdWdZu9YRzx7HJN6tm/CbLsQI1QXq1Yes65a2E+zCIFkktCDcamel/ueH8qP45ByXIL7w
-	 uTsufM9k14jHdaG/MFNisw3vMVkxQ7cKgc7Q7zt2ehY3eOeJVk0ISUagvAe1HV+Xle8e/
-	 C8tRpghelqukY6sKBidPSC6A9Xir+eRpAdvA3kffWxrQLdXBnwTnXMJyRzhgsPC1POfsg
-	 yQQ8yo7llsdIJEHpFE2FVUcR5ORWLgzLUyvr0o3ePUbEn/mO6K4NqdZ/F5il8nip9/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531436;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=2ilzhr4IqZVWBEW1sJB/Azthdg6RiTAXloRVFRKeMI0=;
+	b=1YKoTnvVcHraaqVA0+u9WdIRCgMmx0lDraBSRz7K3XZwzNpq5xZZRksaUEjotfhhj7rK
+	 cF5kLA5v+z8goFPLJlm+hgscfoPAkhcJjnDgiMnV76daal5+dVzlHSZiPVXC3p/19SeGS
+	 vDiq5N+gtUIKhQaEf0Gzmp1Sdjf4ICIcvdMKUid7kpstnf0X4aNgX7qQBh2me5hAGiwpt
+	 dNPzlEepZ8RGF3baHKRhoUC15VmRWsoW2eLvECROkVsWTN021yoQZaafbvrbwf6aLwfwI
+	 6U5+13klXmHtary1ijYayBBecATnb6I3ImISNOMmxoaqe3sbSpcyUMaiaK7YR9WdPbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ23FjeT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k4A8hy5F;
+	arc=none smtp.remote-ip=74.125.230.203
+Received: from mail-qk2-f11.google.com (mail-qk2-f11.google.com [74.125.230.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7DA46606A323;
-	Thu, 17 Dec 2026 18:12:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2CC1606A329
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 18:17:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2CC1606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ23FjeT
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D07311F000D9;
-	Thu, 17 Dec 2026 18:12:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531142;
-	bh=BKb1aNDVPCuWwGk0Y6LBf2ikqYG6UC7nWG9dbrz6vH4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oQ23FjeTI1fAwhbAtUdYbQ6yMY6gUxwv7k64f1NPFQagCLmKngWPpAtF1QmOlZIVa
-	 DhafFwuOE3ZTajzYfOdAdxsptjJF7jef8bZrhoNHzgWtF57sQRp5p63V1Lrvm0VzPG
-	 3W6v/tZkzwLr8Mos9Ll7wKS50j5VTfS+1JxmgMemw0lgWBX4k68NK7JhRhKk1o0Pfo
-	 MBdQXnuPNajwoO3bf51EPu0FEVlDCoQbmeP0EZd+vlg55du5DHo/I3NeDmFABA4hMt
-	 h9VV3pZCXd3R7XkFv6ETfOADXdru6xjbxygRHHrKMVASDWBTuL1+xm6ie42+muwGay
-	 QkAKaIBarcdMw==
-Date: Thu, 17 Dec 2026 20:12:18 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: James Bottomley <James.Bottomley@hansenpartnership.com>
-Cc: sashiko-reviews@lists.linux.dev, keyrings@vger.kernel.org
-Subject: Re: [PATCH] selftests: tpm2: fix wrong output directory
-Message-ID: <ayQmAsn1ibN4qgmE@kernel.org>
-References: <19188b11e2eb233e1c82ffc257677492403c1ff1.camel@HansenPartnership.com>
- <sashiko-outbox-275769@kernel.org>
- <5932d49d7bfb99fa6c4f85af6044fd5a3e8a9ed6.camel@HansenPartnership.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k4A8hy5F
+Received: by mail-qk2-f11.google.com with SMTP id d75a77b69052e-5364605e711so3004481cf.0
+        for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 10:17:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797531435; x=1798136235; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2ilzhr4IqZVWBEW1sJB/Azthdg6RiTAXloRVFRKeMI0=;
+        b=k4A8hy5FOLESMgGNVbusa4Ybe5DuNELh+/lsEYwOnm9cMmrH6Fsev4+I6O6TiB7Ig7
+         k0E72u+scTxIjILP7SQ3ZRJI3aDleEQT1XL8zEprYZhQKibLxtfqLTruwxjnuUA2cCn5
+         GH5INp1uGQhMe4oTJlubHyAq+Ri3ilR4ujsrPuFdPnP9NwOlMwIiQ1a8eFLPjXU6FnLb
+         V7cemreHR6oNvxBavtrRQRf1xylT6whrlERmzUsTp5K0lViCjL9ms8VXHokP1NzVwDgT
+         XbFThN6vt5+uuCOnRWomQpykXS/Rg4lRJnenCk4vFcVanhigGuUTJ6IySQxoxKSFO0lc
+         gEvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797531435; x=1798136235;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2ilzhr4IqZVWBEW1sJB/Azthdg6RiTAXloRVFRKeMI0=;
+        b=v2D8YHI8VU9DFgPn1VK+BQjrrx5xTcm9Nxw3ynX9jZHEP3/5Sls0K7UcA/+Lb3M+RD
+         I83gBKPFh2O0EdMvrpH9WccAlqbcNJi2R70mFSYy95bWBdJ6d2Lj6UpC+BJUUrxFjJNZ
+         6p1RtZVKYdduWGSfVXKq2mDxcu0KIPQYzZsjJYyzDRGk/PChGx3adw1iqnOEwSXYVmcJ
+         kRBRxMGBNFeI+us2rTwkbWREnqEBGu47b3OP/pywoxWFIBDXuMGkqJHgA3ItooV0d3tX
+         udjoFrnIwgHJFoLX6QMU38n2CGXE3Ey+9QoJYitVTTbZth+YKaXkEImCpI9ZDc9GfX7L
+         4r5Q==
+X-Gm-Message-State: AB4q+uHheMe4+S+PiBuphR+F6s80KrX5z1rjjypLjAlBT71Sr13LRyZa
+	vpP+ZTmVoFOBILAlG+dF/ixGFePfVgMx91kUnynOk/fjeOk37/xDNEr1aZRMf8JIicA=
+X-Gm-Gg: AZFdTZd91ZSURhc1lJEXQxSZwJqu1zv2uGdm1epFihzj0T1QaAR6r0ZXr+RxcPLreq8
+	wvbjYCNWPBiopSP78v5PrRmpLp3zXXkI/AoisL1aucbF6YS51wHxoyV8J5Ibhg/bJyznNbYmtB7
+	u35fTogILFHJFwt19dnemic09rYGKQfy+aWmtS87ZJep9ZzNCBfniE6BL7KCqtQu0JlQgCtGAMi
+	26gWhdLe0J7vhhvupxSOMzDpTEeQ3xVzx0k4YnkM5Bx97tC2Gh+hZ2lCC0l12GTnuvDMNU0Ifb0
+	k21zCe4L2hFgp/l7fwo5H5p242fd1hLuzS8BERhyOalUq4Q2Qcwugep9Ow/L4ejKfsOIMwQei83
+	GvCYLD534qjun1HJka45XtFbhJXhJtQLSy8WUg471qR/HeMB2YsWs7cC2v6JHVwlmwjwOn71+ab
+	Mm6GKUFTxKcpDVcTumj+tl6u/yJZqCVFhc6XsIFbYKct+MYf8NV8L3gdAIbTOvV4/aF5wW0lV2l
+	1IxaBB9YL5CcD0xuIyA6X4wYU+yRheVB+HNtjWVEGe+q3w00A4UbrLcU8Iy/kjheakKyERoWNTQ
+	VSH6id0CkjxfhtHXXrvGsDH8Ewx+8jdLXbhVZE6vzXIPLNbVFwSQ0ay/PLq2evZxsl7MHxIGo0q
+	cYps57PtU6IcX5aL1r3L5ZinI/4bAwA8cI45ftkUjlftUPmvN1eQElbx7MA==
+X-Received: by 2002:ac8:5d52:0:b0:55d:b673:cbbb with SMTP id d75a77b69052e-56050aef1e9mr43390761cf.54.1797531434675;
+        Thu, 17 Dec 2026 10:17:14 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:47::])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0b1e3fsm50199041cf.20.2026.12.17.10.17.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:17:14 -0800 (PST)
+From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: bpf@vger.kernel.org
+Subject: Re: [PATCH bpf-next v1 01/36] bpf: Allow the atomic exchange instruction on kptr fields
+Date: Thu, 17 Dec 2026 19:17:13 +0100
+Message-ID: <20261217181713.4065116-3-memxor@gmail.com>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <sashiko-outbox-275770@kernel.org>
+References: <cover.1797527075.git.memxor@gmail.com> <0da9d8cf37b6a7b18b6836bfd5936ccefd08273c.1797527075.git.memxor@gmail.com> <sashiko-outbox-275770@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,27 +97,25 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <5932d49d7bfb99fa6c4f85af6044fd5a3e8a9ed6.camel@HansenPartnership.com>
 
-On Thu, Dec 17, 2026 at 12:36:11PM -0500, James Bottomley wrote:
-> On Thu, 2026-12-17 at 17:29 +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issues to consider:
-> > - [Medium] selftests: tpm2: SpaceTest/AsyncTest setUp() fail when
-> > OUTPUT   unset or empty
-> 
-> It can't be unset or empty in kbuild.  I don't think we support running
-> selftests tests outside of the kbuild environment without setting the
-> necessary environment variables.
+On Thu Dec 17, 2026 at 6:29 PM CET, sashiko-bot wrote:
+> [...]
+> Should bpf_pad_note_acquire() disable hidden slots for non-call instructions
+> like bpf_pad_note_release() does, or should check_atomic_rmw() reject mixing
+> kptr and scalar accesses at the same instruction?
 
-Agreed.
+This is a real bug. With a plain u64 at the destination on one path and
+a kptr field on another, the store after the instruction puts the u64 in
+the hidden slot, and a landing pad passes it to the release kfunc. It
+reproduces: with a non-canonical value in the u64, the kernel faults in
+put_task_struct_rcu_user().
 
-> 
-> Regards,
-> 
-> James
+In v2 bpf_pad_note_acquire() gives the function no hidden slots when the
+instruction that acquires is not a call, as it does for
+bpf_map_lookup_elem(): the instruction acquires only where it accesses a
+kptr field, but the store that fills the slot runs on every path. A new
+test, task_kfunc_xchg_insn_kptr_or_u64, covers it.
 
-Br, Jarkko
+> [...]
