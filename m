@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494536;
-	b=RAHc6btOrMH8HskAdZa2i4l0Zf5nGScpxgycwN8X1LTvTfxjPOhakasbi3MaiDaChgP2
-	 9/B/fkW39MFleKb+J4J3Hf4hUtF8Vdv1uZwZYi4/pDEMZlJmccjwUFr++fxz0cWdIfzO+
-	 VAR3l7XqRhuFASEbGGOTYvgqhlfsVM3l3ghSV+68JZkjkwNDC9TeTS042kStX7i6Hiw61
-	 Z2DzIRXEW/XrfkbO1iOSM0d+SmaB7hDx0diR1NJWwUHFn/DPyrRLjfWvE2Be9PMjVd8/q
-	 tFWOLTslomP2XZuLKeJPVCs3Sqp9GOJZIQKTL28lSzlGqTPdRdNzL9eiTtZ8D54Nj/Q==
+	t=1797494863;
+	b=3ytopm22aSJvfpkwy309Rx3ysNL22de7wmDdReopncywS72jm7EtoW0Hi7hO5II7hYJu
+	 BODpEOKFw/SKyx1pFNnKDt+s+spp7azkTKtrv8js9Cf2GcqRC5XCHW64YzsmNh29E95ip
+	 yl2JwphKPMRexfOel2GO6okV+9BuCJ74zTwm0rM77LlSzVdt8cBJrMH8XktGqUB1aQHVR
+	 cUMFYwGnoO1YLmPIxmKdOslP44bTZtY42iLZLFm3m4pCfUZ1hJcFkKUJvTys93Dm1wXVa
+	 t9zF4dgQgyM4sihfNoO9XBZiPg3Ok49jPJQQcSoOJTqCdAkWq1G9vocE8T3uLnxwZSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494536;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7ebKMRjEcF1wJr+61ogFohQl5SqX2SDwphll5RJAwws=;
-	b=zUbP8JggC2H1S3y9vxeufj8bMMlt4+af3pzFXZ9sMlzJuXI6bWrG6dwrpwhst0Vqs+2K
-	 eDgA5PYtJUgRAAGdCt6/dobresqVSOEn1qW3zHbe3HzQt4tQfezL7d8yU/UQdg/hUuX8w
-	 9F4sARu7NI1LHIowp9bhuK0/VumN63mIyHtZwTy6o6aN1Rsf3uOBVySLrdEeHeM/pZZGG
-	 RLLITyouGIC3+OSjFm5RGwgbj3mFynRdtwStL6Etm7+vquPlgaZJH7oQ2aG9/g4lb/R7Y
-	 c6/5IvWdglkPRuPoSIOcut0Ycb9NIDUOEvrOlhcw4rlF0Fv5Uo0FXWssHrYERDRsT3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494863;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=HHNacLNpz+6Vgia+yPNolognabBbaX2af0VfdIdnpy0=;
+	b=GLm8Y+pjkK9KM1B6qxlNh9dkdCyd2gz3Eqc1JBzt3REJwGbG/asy0KCXdvqF9Y+qOR1e
+	 8CPlpiNJPLuimt7gf9AHtez6nn4W5eFERjRAhGcQoyg8/pQlWt5u8v4wXYPwfY/sItrpR
+	 PKr2QJ/WsDjQ372y6TNvD327UoF/VVebhk/g8mHzL39thz/m6pUsJrRiwyQeuTP5ol+Ef
+	 /CiILlGjpd1435gvbqNCc/VlGnTZz+0gfP/TnKuv6OjuhhyOomGYCncw3a7V7jw73Gh0H
+	 cEvNjgDBxMS0FoF2H1znxJqzrVmZr8thfyjKlWhTWSGP8s+CN+4rPbJQDKRrQCSHmVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EHiKhcPQ;
-	arc=none smtp.remote-ip=95.215.58.148
-Received: from mta1.migadu.com (out-148.mta1.migadu.com [95.215.58.148])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=EVBVcLuO;
+	arc=none smtp.remote-ip=115.124.28.172
+Received: from out28-172.mail.aliyun.com (out28-172.mail.aliyun.com [115.124.28.172])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2789E606A31D
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 08:02:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2789E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE33606A33C
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 08:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CE33606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EHiKhcPQ
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=24QhpWvum6DPOHsxi4P0+VkkeSCAmIJOtX6an49BR0U=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797494533; v=1; x=1798099333;
- b=EHiKhcPQF1sjzp77ZDDEVpD/ls5L77JI/qfEsSNMtksBYOYBl+h5XMYhK+PXQJtSR58XxXDj
- Gm2KlPxrgj0S+X9m1UwPqmBqgNXHavUcp85eEknwCiTjS03ypjrEQKdL/JM18w/IjqOcQ840L1V
- pW6eZlVZo1TBkrF2i3HsFDtE=
-X-Envelope-To: sashiko-reviews@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id b5b61dad513a4685;
-	Thu, 17 Dec 2026 08:02:12 +0000
-X-Mizu-Trace-ID: b5b61dad513a4685
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <ced5c32e-2d5f-4bf9-b97c-0e063fea38ad@linux.dev>
-Date: Thu, 17 Dec 2026 16:02:04 +0800
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=EVBVcLuO
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797494854; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=HHNacLNpz+6Vgia+yPNolognabBbaX2af0VfdIdnpy0=;
+	b=EVBVcLuO9R/8gwSRCIltblyvSSXACtAYSMLKzYWNM5zwtPk6vk+w6/lhJMkRDjx6GHiYUy7YFf7IiD8q71pgi4d+wp5RN5Sjg9N+iaZ5jLgMOXBX87Pys6nm9u6YwBBoOt60vRc/r6OJZ8VAwz1juC2wLmmLwpzSkV9tlLHfzys=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2605285|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_social|0.000526483-4.1177e-05-0.999432;FP=14874116499331818935|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kQ3s.GK_1797494852;
+Received: from 127.0.0.1(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kQ3s.GK_1797494852 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 16:07:33 +0800
+From: Guo Zihao <guozh23@xiaopeng.com>
+To: Geert Uytterhoeven <geert+renesas@glider.be>,
+ Linus Walleij <linusw@kernel.org>
+Cc: linux-gpio@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, sashiko-bot@kernel.org,
+ sashiko-reviews@lists.linux.dev, wsa+renesas@sang-engineering.com
+Subject: Re: [PATCH] pinctrl: rzn1: count a group only when it has pins
+Date: Thu, 17 Dec 2026 16:07:32 +0800
+Message-ID: <179749485270.2814839.6809265415818065538@xiaopeng.com>
+In-Reply-To: <sashiko-outbox-274686@kernel.org>
+References: <20261217072123.2323163-1-guozh23@xiaopeng.com>
+ <sashiko-outbox-274686@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -58,106 +63,30 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: hongfu.li@linux.dev, dri-devel@lists.freedesktop.org, linux-mm@kvack.org,
- kexec@lists.infradead.org, Hongfu Li <lihongfu@kylinos.cn>,
- media-ci@linuxtv.org
-Subject: Re: [PATCH 3/3] mm/hugetlb_cgroup: fall back to root when the mm has
- no owner
-To: sashiko-reviews@lists.linux.dev, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Pratyush Yadav <pratyush@kernel.org>,
- "Gregory Price (Meta)" <gourry@gourry.net>, Dave Airlie <airlied@redhat.com>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
- <20261215-b4-for-memfd-cgroup-v1-3-124d43ed4e63@kylinos.cn>
- <sashiko-outbox-272770@kernel.org>
-From: Hongfu Li <hongfu.li@linux.dev>
-In-Reply-To: <sashiko-outbox-272770@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
+Hi,
 
-在 12/16/26 18:37, sashiko-bot@kernel.org 写道:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] mm: root_h_cgroup fallback in hugetlb_cgroup_from_mm() bypasses
->    limits
-> --
->
-> commit 0e8b7876cefb8cc561d577cf657073e58370e6df
-> Author: Hongfu Li <lihongfu@kylinos.cn>
->
-> mm/hugetlb_cgroup: fall back to root when the mm has no owner
->
-> This commit changes hugetlb_cgroup_from_mm() to return root_h_cgroup instead
-> of NULL when mm->owner is NULL, and removes the resulting NULL check in
-> __hugetlb_cgroup_charge_cgroup().
->
->> diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
->> index 67446ad417571..51a62f4c4f09b 100644
->> --- a/mm/hugetlb_cgroup.c
->> +++ b/mm/hugetlb_cgroup.c
->> @@ -292,7 +292,7 @@ static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(struct mm_struct *mm)
->>   	if (mm)
->>   		task = rcu_dereference(mm->owner);
->>   #endif
->> -	return task ? hugetlb_cgroup_from_task(task) : NULL;
->> +	return task ? hugetlb_cgroup_from_task(task) : root_h_cgroup;
->>   }
->>   
->>   static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
->> @@ -307,11 +307,6 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
->>   again:
->>   	rcu_read_lock();
->>   	h_cg = hugetlb_cgroup_from_mm(mm);
->> -	if (!h_cg) {
->> -		rcu_read_unlock();
->> -		ret = -ENOMEM;
->> -		goto done;
->> -	}
->>   	if (!css_tryget(&h_cg->css)) {
->>   		rcu_read_unlock();
->>   		goto again;
-> [Severity: High]
-> Does falling back to root_h_cgroup allow an unprivileged process to bypass
-> hugetlb cgroup limits?
->
-> Commit 5e8c440eea2e ("mm/hugetlb_cgroup: charge faults to mm->owner")
-> deliberately failed the charge when mm->owner is NULL because root_h_cgroup
-> cannot have limits set (hugetlb_cgroup_write() rejects root with -EINVAL).
->
-> A confined process can create a hugetlb memfd, fork a child that maps it
-> with MAP_SHARED | MAP_NORESERVE, and hold the child's mm_users across
-> process_vm_writev() while the child exits.  mm_update_next_owner() then
-> clears mm->owner to NULL while the mm and VMA remain alive.
->
-> Subsequent remote faults (pin_user_pages_remote() -> hugetlb_no_page() ->
-> alloc_hugetlb_folio()) charge root_h_cgroup and populate the shared memfd
-> page cache, letting the parent use those hugepages with zero charge to its
-> cgroup and exhaust the global hugetlb pool.
->
-> For the iommufd case described in the commit message, userspace can already
-> transfer pages->source_mm across exec or fd handoff via
-> IOMMU_IOAS_CHANGE_PROCESS instead of falling back to root_h_cgroup globally.
+Thanks for the review.
 
-Patch 3/3 does not match the behavior introduced by commit 5e8c440eea2e
-("mm/hugetlb_cgroup: charge faults to mm->owner"), which deliberately
-fails the charge when mm->owner is NULL. I will drop patch 3/3 in v2.
+A function child node without a pinmux property is not a valid device
+tree: the binding (renesas,rzn1-pinctrl.yaml) requires pinmux on every
+group sub-node.
 
--- 
-Best regards,
-Hongfu
+Before this change, such a node made the probe fail: the filling loop in
+rzn1_pinctrl_parse_functions() stored the name of the child past the end
+of func->groups[]/ipctl->groups[], and then
+rzn1_pinctrl_parse_groups() returned -EINVAL, which aborted the probe.
 
+After this change the malformed child is skipped while the groups are
+built, so the probe succeeds.  rzn1_dt_node_to_map() still looks up
+every child, so if a consumer pinctrl state references the node that had
+no pinmux, the mapping still fails with -EINVAL, which seems the right
+outcome for an invalid DT.  Silently skipping the node there would lose
+the mapping without an error.
+
+So I'd prefer to leave rzn1_dt_node_to_map() as it is.
+
+Thanks,
+Guo Zihao
