@@ -1,133 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.85
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797511191;
-	b=JzHk8nrzvKS21dmjQZHN4E2Axfl2nveslzHPi9haVUKjMwqGdDy01Q8PrESA0xb5V+Qa
-	 taQ9cI+M+5y250dIhViB99fqpkwtn2ouUGusO9uB9yeIkIdayEr+ekcUOA31gueCl0KQ5
-	 x6XxwzsOyNbWZLEO4lGAIM7AdvmHTUNE9qYBr5UcoHsh0QA/Gks+DNjF/7LbM+C54WRPf
-	 5pIBKYXKtT5Kbfc2N0MFsaGKkaG44pBV6dZAQb/lDT+ml48GbC+B2PVsKhsTv0dl0y9u9
-	 gHGNF05wX0spCqgGrQWHOQKJ2VNY9tK48AAFkJnwMze1D3j/8AsRa/QzfSYWBoO8w+Q==
+	t=1797512158;
+	b=d8OVxj4L5rVDAa/o2LIdjpTS/aVH72wljX6gZMfAQA92OCvSfPPqh1jWxmd7gpFbNxec
+	 HnME/xZk5Q4KEyj8EFGkl+jEDX1gTkHMTsOSW5f4itC0FHP9uwhory+OtJ1wFxAcGNk12
+	 7gGcaQGHPx1yUVRakGdIx9DQP7b2q4HYHXG0O8NilbyNemW05iijd/bAHTiS5zn/XJ3xz
+	 bKEoQWlVnQDhvSdTKMCG29ivX/eLXq6xqj/pYLtd6m8YvZlLY5jVO1lgdWSutZFth+Emb
+	 PWoMqSf3PMc9RxinWTnIF9ULomxxhgFGufmIks7Mo7V/H1GqeQaN6M5Af83vp24nlNQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511191;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512158;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=Cto8aKDf/bnE0QnB3+DWu4SIrEnuUU5bu1Y8Tu5aC7k=;
-	b=l8+/t/KmuX6EoZBhsq2vNNVB/NquOAjF5s1PP9/DkSvL4vcbJw2su8zQge/ywizSG21G
-	 FzW9jiJi5GRpU9tPaN2q2Tb/x7Y5QHILNppSLyoufPUHui3/YEJLu96LSHTDfblqUvjNs
-	 w7AciiLTWwmbTR37vnfgYg6JYtSN2klr3mdpFJlBwSorHkkGdSXDX/VLBqfE+EYiOhAzP
-	 /A/g7D83qPHW2aL83NmewXFcKbCCm7wG/6OeTpbtw52J0WyUh+8JUIr2pzk+ep2gKl29i
-	 iWzkHJLI0QE+D2X3dYlvKMm1d1hFtuFWDhUuTD+A8YBwkBNfXLR88fcAe2j4YndkxqA==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=fvzuK/Peqfyp2W70xbWuQI3yOLdNluaVGb4+1vTnJo4=;
+	b=DxFlXge914iKne7SC5LezzFpZYCaio/QO/6HeqCu8dQDfIguztia8E+B07G/Yr0w9nvJ
+	 +LJjVL+7ILWeKYlkaYH3E3SxqRvguffv39hyXZTGKEfog++VilJ28ve4VreOXJj6pINF0
+	 z+jQyrgGHes1jdwuRp47Pk+Lq4iMc7QVoUPi3T+Jhxma2Zr19TiOAoVMnbqhQQtVHfQlN
+	 pVzD683Fmw2AJXhbgsv/D5LZDaqtR9MexJBTBizM7iGT0R5wizqdSB9xWRC7j2E03nJlu
+	 Gl8uswOEtMGNTXVZpeaqmBKpd0GZqDISFT9cAuutT6MDPzPfrPSLlZEWt8SanXeXLJA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZDgkRZGM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=InAst9BY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.85
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023085.outbound.protection.outlook.com [52.101.127.85])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C33606A32C
-	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 12:39:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51C33606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1210606A337
+	for <sashiko-reviews@lists.linux.dev>; Thu, 17 Dec 2026 12:55:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1210606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZDgkRZGM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797511191; x=1829047191;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=Cto8aKDf/bnE0QnB3+DWu4SIrEnuUU5bu1Y8Tu5aC7k=;
-  b=ZDgkRZGMJJVbdHbZD8j2WLRURop2XMjtriHRDU9DQWLdrFPoEnq/E6CX
-   Vm3eJ5uFudfJj6NaE9i0oDAlUNUQ85J8FjTRG5vqrFSi/kZ+85OHWk5Fv
-   +dhy+tZPSvSTzNELoZgi+la78zBRqg3KfJPifOfuWfcKodNv+gvqQwKTl
-   K3zkWmwp1zo2uCqAy6SXp3dfxb54H47v+TtQPuUap/jdDmkvDCWKEdKyo
-   2C3zK5NQOXOwJOW2CkEdK/sy038J0sKwHmS/GyU7zOZ7hWPtMcQPAvQ5Y
-   w2yX+C0XyUsb5x5zLOvdUms9DexzLaaoE7ezNCiEHXO0h6awyfh6XUmao
-   w==;
-X-CSE-ConnectionGUID: M3pwBQbkTFCu0PhFXpEgEw==
-X-CSE-MsgGUID: GVvbztFMS8CY7ugBH18c4w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6625476"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6625476"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 04:39:50 -0800
-X-CSE-ConnectionGUID: zaCZ3XMrSOmVucM6b8tvvA==
-X-CSE-MsgGUID: R3GF9hsISUCgX/skeM1hNw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17642875"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 04:39:49 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 04:39:48 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 04:39:48 -0800
-Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.57) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 04:39:48 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=InAst9BY
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fa4VmutuHY9xVZWKiytsQ9DYBPo0SIm0gw4GswtTLzbGhhxyk3Wy0dfSMUxxwdVtPKEMdZ+ayyu8GPi5Ik85KYupNOsgBHazv/baxYDkLmiV5BLCd3xpmaCilLDvhZBMJBcsA561IjLv7FOs0qQfW8OeSw75GmZGHEa6ZfncxHsoohluC4Miq/KdnI2rz8/CUPjxRGaL6m2L3Wxq28YYbU/DwEhxRLXPlSTtmuaFQzIUFMVXdwQLeoxekwYEi3vSisd4KWt30J1N3HLM2rGL0tmkkUTwyrFvOw1jzq3yO3Ca53gcW8WBXaS1zUuuURMpffHmbC8cGtUtAxciItJe7w==
+ b=PJ/HarbLuWxcAZzXcN5/DZi0aJh5aiptgWOGaZl+gXzUfenjq5z+P07drZA+Vv1cq6lzEe1rhjk78gZJH4E79w3iG6VC1YzxOKVMNN8Hf7gBoLxFN9GwVh950h/7HdBf3E1jzqaqkEd1U+HjDZ1TFJjIiX892Q400iAShsrYhTtV9Rq/y6/Ybn01my7gEEA4+6Vh7buCuF/z94UyprhTUWmWyuoef9Ng2AcaUZG+yH9BBgarsJJEuzKaQqdae0h38zNkXgjgm5I2ylBrB0oe7j15JUkvuM6Y1JLArgwxOmywHUGWe4X1DG0rVChzTmNeCS7EUFF37GbmVfIJdqsLYA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Cto8aKDf/bnE0QnB3+DWu4SIrEnuUU5bu1Y8Tu5aC7k=;
- b=cjjy3zIeC9lSPKErml0RWlzK/x7PUo9VIs2aYxEWzUNlhTlKlyJ2hxaRrTewWSc+OiUIPUnLWnGgDUp4euY+dqfiRDUZRpYGUPI73bTn4gJhNoIzjqPH+qMT2zkeqXM9SD1B8Bvss41Jns8fbc2SCyKxFOR/TA5WrVV81GYR7VOCe6WWfzw/CRNfju8AXCdsLleij6L6PXNI6BLdB3CKyCBDgxtvzmgoeZhwIXdJ/SCjFnqXpc1+Ug5tSMSYlj1u9s6Odb5Zla5fN7FXysDexcvQgMnv21a7EbLy08SUs+PbqEnwYXg9erUoUgSN4ohAwIywyGtxLoSEDIeasQHXIA==
+ bh=fvzuK/Peqfyp2W70xbWuQI3yOLdNluaVGb4+1vTnJo4=;
+ b=fYn3FkxUnl85DWZGlyAb5RSXaTE2gIMpzQinGAiis/8gqIlTZ2b0fp8ohq1lNlilNcOa5Wg+FCZrX23Xy1XoxdJAimJlsee3br4tCHj9Xqfwpa8a3utov8pdKLzzujSx1jukWr6XRpEzPk70kIOwqnoYR0H43Amj9pw9h/4PZs/FGtt5r/7MUFlmAL9rzL3eq2AKHFl/4TMgx9JQIlvI4n2hwsQrb5nf9ZYgraM78oqIszUGKNAb+saju5rWEIfp0Z7uAYx/WD2Mq+y5B8gXHzGS+70SvVtrPQvSl8dpU2uoZxeaiJD6aCWgfcZRek+EByE/OcuPG5aXbSL30Os7IA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
- by SJ5PPF183C9380E.namprd11.prod.outlook.com (2603:10b6:a0f:fc02::815) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
- 2026 12:39:44 +0000
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456%2]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
- 12:39:44 +0000
-Message-ID: <733b3411-83db-4ac9-869f-c301115b2961@intel.com>
-Date: Thu, 17 Dec 2026 14:39:41 +0200
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=fvzuK/Peqfyp2W70xbWuQI3yOLdNluaVGb4+1vTnJo4=;
+ b=InAst9BYvoIflCaQxXtTGRZjQSjJPKOPsoXtS5q42U31MmcqOydWzQwg/dmIRsTkl/m3Q2p6n3d3ZSwAbV5jg7WZgqXmckazEPKLmJQrbodn2bW8lJa7/pGpyORQHW6DlmY3rgI9YeYlHJiEKlKMFdrBv/8UwGZGTDKUYlNswCY21OW4xyDaXCjd/Kvw2OT86tV5EciWEDXQNfIQpLg8QnZMVKpsYA6nAB8Llubq+LkbBurGXI/Qn88qs9iR60Hr1QQv2ROLW/IGi95W+p9ZvDQmQXD45J/M7XBrAFrlFiuhLQnxmi2Z2V5SHimoz0n+dCOtRtyxI5VDrcF7YrbwQw==
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
+ by KUXPR03MB9715.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 17 Dec
+ 2026 12:55:52 +0000
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506%4]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
+ 12:55:51 +0000
+Message-ID: <7931a0ae-0da0-471a-bc56-81d541622f21@amlogic.com>
+Date: Thu, 17 Dec 2026 20:55:48 +0800
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH V2 00/14] perf/x86/intel/pt: Fix tracing across kexec,
- kdump and suspend
-To: <sashiko-reviews@lists.linux.dev>
-CC: <linux-perf-users@vger.kernel.org>
-References: <20261216173958.102826-1-adrian.hunter@intel.com>
- <sashiko-outbox-273642@kernel.org>
-Content-Language: en-US
-From: Adrian Hunter <adrian.hunter@intel.com>
-Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
- 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
- Domiciled in Helsinki
-In-Reply-To: <sashiko-outbox-273642@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DU7P189CA0019.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:10:552::19) To IA1PR11MB7198.namprd11.prod.outlook.com
- (2603:10b6:208:419::15)
+Subject: Re: [PATCH RFT v4 14/14] clk: meson: pll: Remove the dedicated n
+ parameter
+To: sashiko-reviews@lists.linux.dev, Jerome Brunet <jbrunet@baylibre.com>
+Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org,
+ devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org,
+ neil.armstrong@linaro.org
+References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
+ <20261210-meson_refactor_n-v4-14-c9c808b4a7ad@amlogic.com>
+ <sashiko-outbox-260980@kernel.org>
+From: Jian Hu <jian.hu@amlogic.com>
+In-Reply-To: <sashiko-outbox-260980@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SE2P216CA0137.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2c8::12) To KL1PR03MB7149.apcprd03.prod.outlook.com
+ (2603:1096:820:ca::7)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -137,104 +96,417 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|KUXPR03MB9715:EE_
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|SJ5PPF183C9380E:EE_
-X-MS-Office365-Filtering-Correlation-Id: b8b74fa6-93b0-4195-88e2-08df5c3ad40a
+client-request-id: 36496920-9ab5-4557-bc46-32616f040ff9
+request-id: 91e7fc7d-49e7-4560-6b30-08df5c3d146b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|22082099003|18002099003|10067099003|261028144727099003|261022075727099003|261026140227099003|261022105027099003|261026121527099003|4143699003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: 2uPixH2MJmuKmGnnEDjh7CXe9MXaM9mCXMWsK4ihbRvP6ekjiNl+vJ7plw+NRHKPMY9GFSwLwvn5O+x5pOi8QACOWKYSuml2oNnIdOW+6H1z6rVetDiQkihUXa/HvkQq807aCSRXIO3FcahIRSjXLaZbUN86H6sfyLbF8cB+XOXe6d36ODEbDH6vh87/vDw8m3MsEyv5mFt4SUZmXEmoQ2ZgmhS2G6yuCTX4jXcewlh1oR1zSYBS6XgZ4K3kr0kEgx8mcsjOPUMyEfPCsV+sVKjBno5dwU23FpsigWAPsi8EI3fvQpp6vB13IBF3gnUDTcw+PUO8NcacCayYyI07/PBxgndm9Y/Lpr5WJDv4fXlG2oyGXTEOlx7OcihYTMFjLQWnCpF9sjHJnObnFUDJDHkVHOYrCschaQQAIHRploZwkcNDuX0yEW5Wl+8I4F9UZkKTmaJ3ZuiW8q6yXJPbIgWlBnCb5R6RvqKwuSqLxRuy9Dml4fklTDI6cPiLgZaP+8FSG7suqev/5VBTF38zXp9eW7jCO6wYmrXUpDnRLvw+//psIUX3h9gDksN8K1bg8MzjvHpHeiiZmOGDvWVO9d4sKnjaibvyavLxJVlztWk7m5gLFufCmCNRjS3QKXlJ0RcdFTmBdWoibA7RmpMjsXFHR9Lt1DMwIDMkt8kq7RI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(22082099003)(18002099003)(10067099003)(261028144727099003)(261022075727099003)(261026140227099003)(261022105027099003)(261026121527099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|1800799024|56012099006|4143699003|5023799004|11063799006|261009223027099003|18002099003|22082099003|261026121527099003|261026140227099003|261022075727099003|261028144727099003|261102123227099003|261022105027099003|261021123027099003|10067099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	oGLjqWekrr5R988ePKAC2UKTlFkWPS3fwAHrKggMVxAVQ/1+kv0t4Ov+1o6XlO+Zi38uAvxeg0lkO7fqIOQhR/Ya+j5tsilaiznmB3jE6q/l8n3On1ScOrnW7pNd5EqZmjB9JfHtoEAMydAglSaaXyJTL3Hb+ut/ciUFFDfajpqncApSiBJIeuFfsKPSBHegfs++scdS+WqcAJkByiqCn6BRlCAemecayS6CsDAeY+joi+nwim636dul3BTbWFivvi4+e9KySwfb/w5MWPY5AgzV3aHUKgJo8phrs/9CFIfmrk5QvoyA2PcvkB3ngnOohGqlegBB90ypZSW6GPAnOZ32CIzSBLNa2p97/K2LHWtuq2eVfGRIsTMRkD1fvDJ7nzwcJxmN8Ga5MkR2fSNiZ+Rp8N2Z4tVL6s2vNXOnvr3fVirZHeWl9ydmA3k1at6b5QhM6A2fvsjttFJ1U6mQYVxkT7DRXdgIkuma/Nxhz29H4XQn2lPvr3EIPP4K9bSMfOuO0CuI9He1Jbk1XDztbhTrgif0qACLeAd+e5Ktwepji4apK4S7ZeluSsLp5YWdZlCzrq/e+WKwQaPZOc7/cQRU2I/Ldwaa6OSepIS6tI8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(56012099006)(4143699003)(5023799004)(11063799006)(261009223027099003)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261022075727099003)(261028144727099003)(261102123227099003)(261022105027099003)(261021123027099003)(10067099003)(261021121427099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RkVuY01aVXBmMDN5ejJralZ2ZHI1QkxEVi9RR1BoNllZUWlHWnJhTERJUS82?=
- =?utf-8?B?WUJEZnB2MFZrVGM4SlFPczlPbWlickg3NW1sVnZYTzkzbXVXZm90T0Y0N0ZC?=
- =?utf-8?B?c3JGN3JyTUZ0dnVEbkJzS2NsaEVVWWlrOEkxbUc1MzhlbjgzYk5Ea2VRWlg1?=
- =?utf-8?B?SFYwZHdZQy9YQTlncHlZeGVIa0tnTjBHMUR5UXhPOTFEYWdySWU4ZWxzcGdF?=
- =?utf-8?B?S29TYjNtdDUzbWxiVVhtNStVdWhnUDk5dnl6ZnRRU1d0MzVHSmNlVXBMREdE?=
- =?utf-8?B?dkJQdzIyT0NQSzJDTmltMEhESGhqNXdickxaZzJSWjdhWm0rMkxxUlptMG9w?=
- =?utf-8?B?MWFXZHVqdjlrS3dzWEVVdWNqSm04YVNXRFY3Q1BWbjJVTjBPeGRCRENBdXQ4?=
- =?utf-8?B?WXBVMjBQdVNaWktTdktsY2ovbHVjQzhnN1MzbzBNcjZOdXQ1YWE0azBQeFU2?=
- =?utf-8?B?ZzVjMHl1Vy9IYzBFbndSdHZMWXlJcEN5QlZBbjNsdUFUUTFVdDZ5OUJKVy8z?=
- =?utf-8?B?bi9qNlhvM2I3MzRQeCt5QkR5MWRlNTFsZGJFa1BDLzgxSFZQOTlvZHdyWDVC?=
- =?utf-8?B?T3lEU3BqLzJ4UExzSW1IeTJqR0ZWSW1uMnVwbmFDYjByN3hodm9yZG9aK2ZV?=
- =?utf-8?B?enF4QXRsdzlYUVFTd3J4WVVpd2lmM1FmU1oxalB3MjgxSXh6dzRVQTY3WWVq?=
- =?utf-8?B?ZDNDQXpWYUp1QVU3b25JVWN1NURweE84akZHWVdMSktoTkkxY2JUb3p5Yy9E?=
- =?utf-8?B?UWUwU2FnQ2tNdW51RHgzWjB5dnovQWNVczFkN1F6cTQ4bnNXbW93ZHhZVUhW?=
- =?utf-8?B?aGI4QXNSQVBxM0kzQ3lETEVJRVlrTElNZGFPc2gyOG12U0h0d3FFNzU4YkQw?=
- =?utf-8?B?cVdRaUxJdXAzUlhLYjFrdjBkamZYV05JQ0xRMzJVR2xVc3VpcHZaSTg2My95?=
- =?utf-8?B?RS9jRlJSV21peDAvTXBlSFZ1dU54YWs4UWRlUjdjT2dXTkh6R1ZhOGNoR1VZ?=
- =?utf-8?B?aGdUMFlhZVgxRUcyT0MvcFZkUm53S0M4TFNSNndTZjhDNkJCRDlMbkxnaVRU?=
- =?utf-8?B?UGhBZXZsYzE1WE1kUVA5UFJWVzdZTGRicWhrOTBaa2dLSjJ4ZHpFTzh6djEx?=
- =?utf-8?B?dnpITHdTbEFkRWNjeG5JQ1A0aDB0akdFUGoxY056ZzlyTWFoWmRFUkI1MVRH?=
- =?utf-8?B?Um9iTERpMFJMUnNzT3g0cDJlcllENzVqSUFNV1FVQW9rV2lETTdMQm1MMWx3?=
- =?utf-8?B?R1l4Q0NKUERVcytYSDRPVEVYVDZNMlZ6VThBNlJuM2VGRGp2cTJKVVhSSkZs?=
- =?utf-8?B?SHU3RjRmZ2pUL0pEZ29kYzh0ZFJ0aTJHZWo5ekVMVXNrMjBLZXBZbHlBMnVS?=
- =?utf-8?B?ZVMrY1l1UXRTR09QQzZ2bURITGVydFBQbnlaRFRHZHRSMjZOd2hCQmRQRHEr?=
- =?utf-8?B?Ukt5VXZzS2Q4YjV4VHVVM3lYWmZNOUY4anExRlpRU2drTlJUQktNN0RmZjFZ?=
- =?utf-8?B?RDd3YUF3L1F6cHMyaFNNMUwxakxPb1VTOW45U0pUTkxqNXpXVDZVdytMVStm?=
- =?utf-8?B?dDF4VUdqSk1XMHhtMldPOFhFUGxNdmMxSW5vS2tGdjVXbnNQVlRYbEord3Qv?=
- =?utf-8?B?ZXkrVGxjUDF0OFFubDVrcUV1VXpTaXorbFozZ3JBbEwyYUZQSlVLSW5KRVAv?=
- =?utf-8?B?UW8wdWdkSjlxZzdIUE1aNmZtSlpNVlZHVDBNOVMrRTNOSjR2U3MxRDhrdmc4?=
- =?utf-8?B?SldtVDlKTjV0SWdNMWdiMnJVN0llRzhJUlRVOFQxRFpBdWZma0I2cTZaOW9K?=
- =?utf-8?B?RmNsalBGTjZ5djRhSytWektzUEVZOUxUUmxFYjlUQkd0aGJlVUcwSW5KYzc0?=
- =?utf-8?B?M2FodkJYRmVxK3AwLzliV1BwU2RHOVRVSUxXdkIxb0FENFlqdWNyTjc1K25V?=
- =?utf-8?B?QnV4c0ZScTRtMFlRNXo4K2JGNExGc3lOcE1iQ0lDb1NBOVV6MmJOMHR5MmVG?=
- =?utf-8?B?TFkwR0RTTGxuQnhVQTRGVnowbXVMNjFybTFvbnpZazl6TW5zWjZ4MWkrd2hN?=
- =?utf-8?B?NURxVE90cXltVElFNnlGaVkrSG03NVhubVRkS3VJOHk2WWx4T0NKS0NuLzlw?=
- =?utf-8?B?dkYxa05VVGwyUjd3cC9PemJYandXY2xiZEsyYlFNMm84Z1B6SUxObTZGRTIx?=
- =?utf-8?B?L3pBWmdxSTdBc2xZV1FwdDVlL09yWll4UjNrNERabGVmZm9BL3pmeWFTZkpM?=
- =?utf-8?B?MDIwemd3VU5zc2ZyMTBWRmU4ajJvZEFDTWxNUlhONHowMFN4NTZuMnpNZDVB?=
- =?utf-8?B?aDJGLzdHMzdmaTg2M0RDcGY1R2l6Z0pzUHV4Wm45d05tSGp5S2hvaWJpUm1H?=
- =?utf-8?Q?Cgy96A46ukzJKzLg=3D?=
-X-Exchange-RoutingPolicyChecked: hp7hads7F0nPPgPw30xPLd2p8pIWzDdSuiK3aWx3uLGxZUJyhNA2V0T1tKfC5Tifh3I1St8Ic2VCReRLb9Z0E1KGzLLOs88jvQxCKRidhzAehUwLab5Ji2lvM+u/bnGbqNo2O81q3vWWeYRdyGXU7o25BmOoqhSDB5VeOTRJ6IM5900ljWWf2tyKz/DIXAA5IkVZePTgWe9tq2SnkRDpcPz9yoWL5qa91a7RApfLmx8LNYsJsJwmB/cJJu+xaD1ofVAQ2p0C6jzL1fY86GJkCbNe9c8jlCyv+nc5TS3StVEpM7wIXH8fg53BQEv5qnhl2xMxIs4H4iI72T2B6y5/SQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: b8b74fa6-93b0-4195-88e2-08df5c3ad40a
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OHVIZmtVSm9lcmhNWXk3NDY1M3p1cmhCWSsxd09BKzlrclNzZm9NU251RnZu?=
+ =?utf-8?B?b0pQNjBPRkdsTXY2QWgxYW95MHo2ektxeTM0VWZleFdSeXRpU1Q1RDMzeURJ?=
+ =?utf-8?B?ZVJ5cEhiK25HbXVwaUVFS1htWXRaMWR0M2pZb2pacGRhTURyODd4UEU3SXV6?=
+ =?utf-8?B?VnhjcFZwY08zRXVBSXlWT1loWVdDVzhoMW1kNzBqR3BkL2lBZjhCekg5UFJw?=
+ =?utf-8?B?VEM5OC9WWWRIYXlhejZ6aDd3Um0zSWlYT3lxUE11N1I0ZFJrcW9wMy9QVXpL?=
+ =?utf-8?B?dDNpWEpEOUk3aHhReCtkdXJ6aUVGaE5nSlR5aEhOb3h4d0YxNFdpK0NKNGla?=
+ =?utf-8?B?RFA2RGdFZjBXdXZoaHRJVlkwOWtReGY0djJXOGRuVytZMU54YVl3K3E0bTh6?=
+ =?utf-8?B?d2dBMjVXWHRvZlpiYmVPT2krT3NBZHprNTJMdUlTTy9kNFZTUnJPdU5TdDV4?=
+ =?utf-8?B?QTZnZVc1UFJtUnh0Um9SeFVaaXdiNHk2eWJsemxNellCWnZ5dHg0MHAxSGxJ?=
+ =?utf-8?B?K3pxbkV4RnBGaHhuMk5tYVdNRkYvNnhwbTZKZnFsNnp1eWF4eFFMWUsyS1Qw?=
+ =?utf-8?B?ZFBPSWQ1aGl5OVkwSVRrV3VpUHc4M0UrdUpST3hhL0dDSnN5Z0hoVHpMU0Rk?=
+ =?utf-8?B?YktDNWFFRm11S3oyQkU0enV3Nk1XeWhmaDBicC92SjNFN0E5NmcyYWxoOHBq?=
+ =?utf-8?B?WGJKSE9qOHNQS1VvUnFsMjNYaVhjT1RGdU9QMUJ3R1laWjhPbWVIcktTa29p?=
+ =?utf-8?B?bVp1TzhiWVJRTzJ5RXppTG1DbXV2ZWZxWUJ0a0QvelJxTkNXcnhlaWxBSEhH?=
+ =?utf-8?B?TkZMMjBHVnl6L3E2bjZDajNyeVc5Rld3eHlyaGZZK2lxUjBzbFE4c0hkalRT?=
+ =?utf-8?B?eE15bWpxdVk3Wi9RV2VIMjZybk9iSEtqTlB0THliMDh6UjJjWW1kdnJhOWVz?=
+ =?utf-8?B?Qk96VWdaWkZ1WFRiVUZWdFg4STZ4VHg1RWdiS1YrRXdob3B3YUI1OTltYlJt?=
+ =?utf-8?B?cWFrdzRMd0xJVTREU0FRVTRGblRndFg1VHZIWmtzNmQzVUFGallkOUg4OTVF?=
+ =?utf-8?B?MFpLT0pnMVArVkY5Znl2bFpQbEtRd2V1NmY3MEkvaThnRTB2NWpvYnpESzZ5?=
+ =?utf-8?B?cUJxSS9WbWE5dCtWWXZHUDIvZ0dpZVJ4OVRLb3liMDV0R0lFdm5zUDFzalJh?=
+ =?utf-8?B?YU5keElBOXl5TWtTd25HazQzUEN3aGlkb3VRZVNPNFhZRnI3WU93cEhhZTdP?=
+ =?utf-8?B?S1hTOS9QcTFnM0pKMUE4blNsOExmQUJWMXFNM3pzc3JUNkhUNWs0V1gzRjI2?=
+ =?utf-8?B?b043NWY4ZU95a0x6czkyQWdtRGhRNzZVbU1SbTFKaHhLbkwyb0JzdHNsa3Ir?=
+ =?utf-8?B?Z3EraXl3eVROZW9DRFRnVEJ2KzNWWUhNdmM2V2pObi9wZmdMODRjSHdQRUNN?=
+ =?utf-8?B?cWdHOC9LQU9xaG9hbVRTZlJiMEdXY2YvaVUrV1BSNW12K1pvaDdGR2JpcEND?=
+ =?utf-8?B?WW85MWFobkxrNHM3eEpzMmt5YldmQjZ2THB0UlUwcmdvM0dqY1RQWU9acXRB?=
+ =?utf-8?B?ZDU4VFRhYlBPWmFsVFp2VDZrVjZtU05sM0lZZWpoS0NNT3BtZHl5bHU2alB4?=
+ =?utf-8?B?NzZtYlN0L3BKbk1hQU0zTXZaQTVvZmdNWXVjc20vczRZMVN1KzBHOFVjdGdx?=
+ =?utf-8?B?YTQ3T1NOTnJ5VTNRSGhqNWNGS2prdDZWdGZ1ZVlwbDB4bi96NHlsaXhpL2NX?=
+ =?utf-8?B?RUlSd1dmWTBXNDRtUHNoL1JUMCt2MHdRZWoyT1lzL0dzakZUcXVsY3p1cW1M?=
+ =?utf-8?B?QTRhTlJoREI4blRrN0Y1eVhsd2tTcDIyTWEzaTd6QlNYaG42YlFxYndJYVV5?=
+ =?utf-8?B?ZUo0Tlh6SEVyRCtvZlkzS2l6WFRvalpvSzEwelkwL2hpcW9pZ1VtR1BlNTV0?=
+ =?utf-8?B?dU02THd5MzZjMEhFdmlScnhUMXgyZE5DNStwTTVCNnNpbUdUcHZkT1AvZERI?=
+ =?utf-8?B?VjdNK2ZuL0dwR1BaTGplVHkxZE5WdkZ0bzFiV3E1ejFtWVpxNWRIeDBpTS8y?=
+ =?utf-8?B?VjlNTERTS1UzOG5hcEplc282WGpBelZLRkdxMi9TaDZxQ0Vpc1FKT1V3c3VS?=
+ =?utf-8?B?RjNLdVNFSU5YSWVCYnRaVitNWUszN3pNLzZxZWpOS29zUjhNL2VPczJKMWNO?=
+ =?utf-8?B?WXgzMHc2R2ZMbGJvK3Z2WVBhb0hteGJiRUltOXhOYSt5aGdTVXB4OGVrZDlq?=
+ =?utf-8?B?ZERYUW5YdWU1M2l5d1RiMExmWG5wSXlpMnJ5emJCdWpiZno0Z2xjamd6WU5o?=
+ =?utf-8?B?dnNWZzRTcTgxL3BZYXZoeVdiVjZvdXlpUHQvK0gycndia2gwVENNZz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 91e7fc7d-49e7-4560-6b30-08df5c3d146b
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:39:44.7294
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:55:51.6710
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8iuKpIEj/JjrXv9chVR41eEzG7CuAb/A3ssGZf41eUxLttlgN0YZNl0ARfYQqHpPvYgs3GSK5p6KnVRieFcDjQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPF183C9380E
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-UserPrincipalName: hbHkAJZNkXqe1lKtpmO3QYHZ4PKJmsFobns0fvC9NuBTgYNbGZPDBduVKuIC5SsxGvkAi4UHX81kCOaQPEcQVw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR03MB9715
 
-On 16/12/2026 20:12, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 14-patch series:
 
-[...]
+On 12/10/2026 8:04 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 6 potential
+> issues to consider:
+> - [Medium] clk: meson: 64-bit overflow and 32-bit truncation in PLL
+>    parent negotiation
+> - [Medium] clk: meson: t7: missing CLK_GET_RATE_NOCACHE on
+>    t7_pcie_prediv
+> - [Medium] clk: meson: pll: below-min -EINVAL breaks best-effort
+>    determine_rate()
+> - [Medium] clk: meson: pll: parent pre-divider N updated while PLL is
+>    still enabled
+> - [Low] clk: meson: pll: meson_clk_pll_determine_rate() ignores
+>    CLK_SET_RATE_PARENT
+> - [Low] clk: meson: meson_clk_pll_determine_rate() drops valid parent on
+>    retry
+> --
+>
+> commit a5e9c4ffcfe19703e5960dac97a7ef79aa73c86a
+> Author: Jian Hu <jian.hu@amlogic.com>
+>
+> clk: meson: pll: Remove the dedicated n parameter
+>
+> This commit removes the dedicated pre-divider (n) field from
+> struct meson_clk_pll_data, replaces pll_params_table arrays with
+> 0-terminated multiplier arrays, and updates meson_clk_pll_determine_rate()
+> to negotiate the parent rate on every rate request.
+>
+>> diff --git a/drivers/clk/meson/clk-pll.c b/drivers/clk/meson/clk-pll.c
+>> index 29b5222983df4..c7ef84c8a23f7 100644
+>> --- a/drivers/clk/meson/clk-pll.c
+>> +++ b/drivers/clk/meson/clk-pll.c
+> [ ... ]
+>
+>> @@ -139,58 +126,77 @@ static bool meson_clk_pll_is_better(unsigned long rate,
+> [ ... ]
+>
+>> +static unsigned int meson_clk_pll_rate_to_mult(unsigned long rate,
+>> +                                            unsigned long parent_rate,
+>> +                                            struct meson_clk_pll_data *pll)
+>> +{
+>>        if (__pll_round_closest_mult(pll))
+>> -             return DIV_ROUND_CLOSEST_ULL(val, parent_rate);
+>> +             return DIV_ROUND_CLOSEST_ULL(rate, parent_rate);
+>>
+>> -     return div_u64(val,  parent_rate);
+>> +     return div_u64(rate, parent_rate);
+>>   }
+>>
+>> -static int meson_clk_get_pll_range_index(unsigned long rate,
+>> -                                      unsigned long parent_rate,
+>> -                                      unsigned int index,
+>> +/* m_hint must be non-zero */
+>> +static int meson_clk_get_pll_parent_rate(struct clk_rate_request *req,
+>> +                                      unsigned int m_hint,
+>> +                                      unsigned long *parent_rate,
+>>                                         unsigned int *m,
+>> -                                      unsigned int *n,
+>>                                         struct meson_clk_pll_data *pll)
+>>   {
+>> -     *n = index + 1;
+>> +     unsigned long pr;
+>>
+>> -     /* Check the predivider range */
+>> -     if (*n >= (MESON_PARM_APPLICABLE(&pll->n) ? 1 << pll->n.width : 2))
+>> +     pr = clk_hw_round_rate(req->best_parent_hw,
+>> +                            DIV_ROUND_UP_ULL(req->rate, m_hint));
+>> +     if (!pr)
+>>                return -EINVAL;
+>>
+>> -     if (*n == 1) {
+>> -             /* Get the boundaries out the way */
+>> -             if (rate <= pll->range->min * parent_rate) {
+>> -                     *m = pll->range->min;
+>> -                     return -ENODATA;
+>> -             } else if (rate >= pll->range->max * parent_rate) {
+>> -                     *m = pll->range->max;
+>> -                     return -ENODATA;
+>> -             }
+>> +     *parent_rate = pr;
+>> +     *m = meson_clk_pll_rate_to_mult(req->rate, pr, pll);
+>> +
+>> +     return 0;
+>> +}
+> [Severity: Medium]
+> Can DIV_ROUND_UP_ULL() and meson_clk_pll_rate_to_mult() overflow or
+> truncate on 64-bit platforms when req->rate is large?
+>
+> Child post-dividers in clk_divider_bestdiv() clamp target_parent_rate to
+> ULONG_MAX on multiplication overflow and pass it here.  On 64-bit
+> platforms, DIV_ROUND_UP_ULL(ULONG_MAX, m_hint) overflows the 64-bit
+> addition (ll) + (d) - 1 and wraps to 0, asking the parent for 0 Hz.
+>
+> In addition, meson_clk_pll_rate_to_mult() truncates the 64-bit quotient
+> to unsigned int before meson_clk_get_pll_mult() can clamp to m_max, and
+> DIV_ROUND_CLOSEST_ULL() overflows for rates near ULONG_MAX.  If the
+> truncated or overflowed value lands below m_min (for example
+> req->rate = (1ULL << 32) * parent_rate), meson_clk_pll_determine_rate()
+> fails with -EINVAL instead of clamping to m_max.
 
-> Detailed reviews have been sent as separate replies to patches 1, 2,
-> 4-6, 9, 13, and 14.
 
-I have replied to each of the 14 points.  None of them needs a new
-version of the series.
+Hi Jerome,
 
-AI Overview:
+I found two overflow spots. They predate the
+series (the old code used the same DIV_ROUND_UP_ULL /
+DIV_ROUND_CLOSEST_ULL helpers).
 
-Outcome per patch:
+1. DIV_ROUND_UP_ULL() wraps in __meson_clk_get_pll_parent_rate()
+The macro computes (ll) + (d) - 1 in the u64 domain before dividing
+(include/linux/math.h:54). For req->rate close to ULONG_MAX the addition
+wraps and ceil(rate / m_hint) collapses to a small value or 0, asking the
+parent for 0 Hz.
 
- - Patch 1: both points (ipi-mux, LoongArch paravirt IPIs) are not
-   caused by the patch, and need fixing in that code.
- - Patch 2: keep the RDMSR.  Broadwell only, and easier to see that
-   it is correct.
- - Patch 4: extremely unlikely, affects trace data only.
- - Patch 5: no extra Fixes tag.  The other three points are
-   extremely unlikely, affects trace data only.
- - Patch 6: both points are extremely unlikely, affects trace data only.
- - Patch 9: extremely unlikely, affects trace data only, corrects itself.
- - Patch 13: the NMI window is harmless.  The Xen case cannot be
-   reproduced, because Xen does not offer Intel PT to guests.
- - Patch 14: cannot happen on real hardware.
+Fix: compute the ceiling by hand, rate / m_hint + !!(rate % m_hint).
+The quotient of a division can never exceed its input, so there is
+nothing to wrap.
 
-Small fixes to consider picking up if there is another version:
+2.DIV_ROUND_CLOSEST_ULL() wraps too
+The macro adds divisor / 2 to the dividend in the u64 domain
+(include/linux/math.h:97), which wraps for rates near ULONG_MAX.
 
- - Patch 5: write ctl | RTIT_CTL_TRACEEN in intel_pt_handle_vmx(0).
- - Patch 6: return early from pt_event_start() if the event is
-   already running.
- - Patch 9: clear snapshot_allowed with handle_nmi, and set it at
-   the end of pt_config_enable().
- - Patch 13: clear handle_nmi before reading hw.state in
-   pt_syscore_suspend().
- - Patch 14: smp_mb() after setting perf_shutting_down.
+Fix: do this by hand.express round-closest as q + (r >= d - d/2) using 
+the division
+remainder. It is bit-identical to (x + d/2) / d and involves no addition.
 
+The Amlogic PLL frequency will not approach `ULONG_MAX`.
+
+Is it necessary to fix it? What do you think?
+
+
+another is truncation:
+3.The quotient is truncated to 32 bits in meson_clk_pll_rate_to_mult()
+The function returned unsigned int while the true range of
+rate / parent_rate is 64-bit.
+
+Fix: compute the quotient in unsigned long and saturate with
+min_t(unsigned long, mult, UINT_MAX) on return.
+
+
+The code after fix is:
+
+static unsigned int meson_clk_pll_rate_to_mult(unsigned long rate,
+                                                unsigned long parent_rate,
+                                                struct 
+meson_clk_pll_data *pll)
+{
+         unsigned long mult = rate / parent_rate;
+
+         if (__pll_round_closest_mult(pll) &&
+             rate % parent_rate >= parent_rate - parent_rate / 2)
+                 mult++;
+
+         return min_t(unsigned long, mult, UINT_MAX);
+}
+
+/* m_hint must be non-zero */
+static int __meson_clk_get_pll_parent_rate(struct clk_rate_request *req,
+                                            unsigned int m_hint,
+                                            unsigned long *parent_rate,
+                                            unsigned int *m,
+                                            struct meson_clk_pll_data *pll)
+{
+         unsigned long pr;
+
+         pr = clk_hw_round_rate(req->best_parent_hw,
+                                req->rate / m_hint + !!(req->rate % 
+m_hint));
+         if (!pr)
+                 return -EINVAL;
+
+         *parent_rate = pr;
+         *m = meson_clk_pll_rate_to_mult(req->rate, pr, pll);
+
+         return 0;
+}
+
+> [ ... ]
+>
+>> @@ -199,67 +205,89 @@ static int meson_clk_get_pll_range_index(unsigned long rate,
+> [ ... ]
+>
+>>   static int meson_clk_pll_determine_rate(struct clk_hw *hw,
+>>                                        struct clk_rate_request *req)
+>>   {
+>>        struct clk_regmap *clk = to_clk_regmap(hw);
+>>        struct meson_clk_pll_data *pll = meson_clk_pll_data(clk);
+>> -     unsigned int m, n, frac;
+>> -     unsigned long round;
+>> +     unsigned int m, m_min, m_max, frac;
+>> +     unsigned long parent_rate, round;
+>>        int ret;
+>>
+>> -     ret = meson_clk_get_pll_settings(req->rate, req->best_parent_rate,
+>> -                                      &m, &n, pll);
+>> +     if (!req->best_parent_hw)
+>> +             return -EINVAL;
+>> +
+>> +     m_min = meson_clk_pll_min_mult(pll);
+>> +     m_max = meson_clk_pll_max_mult(pll);
+>> +     if (!m_min || !m_max)
+>> +             return -EINVAL;
+> [Severity: Medium]
+> Does this leave t7_pcie_prediv stuck at a cached 0 Hz rate on Amlogic T7?
+>
+> In commit "clk: meson: t7: Model the PLL pre-divider as a divider clock",
+> t7_pcie_prediv omits CLK_GET_RATE_NOCACHE, so if PCIEPLL_CTRL0 has N = 0
+> at probe time CCF caches 0 Hz.  Because t7_pcie_pll_dco defines neither
+> .range nor .table, meson_clk_pll_determine_rate() now returns -EINVAL and
+> clk_set_rate() can never update t7_pcie_prediv, while
+> meson_clk_pcie_pll_enable() writes N = 1 directly to PCIEPLL_CTRL0
+> without refreshing the cached parent rate.
+>
+> Adding CLK_GET_RATE_NOCACHE to t7_pcie_prediv would prevent stale 0 Hz
+> rate reporting after the PCIe PLL is enabled.
+
+
+CLK_GET_RATE_NOCACHE will be added back to the PCIe pre-dividers.
+
+>> +     /*
+>> +      * The pre-divider is a regular clock now, so the parent rate must be
+>> +      * negotiated. Aim for the middle of the multiplier range first, so a
+>> +      * divider parent, which can only round down, still leaves the
+>> +      * multiplier within [m_min, m_max].
+>> +      */
+>> +     ret = meson_clk_get_pll_parent_rate(req,
+>> +                                         DIV_ROUND_UP(m_min + m_max, 2),
+>> +                                         &parent_rate, &m, pll);
+>> +     if (ret)
+>> +             return ret;
+> [Severity: Low]
+> Should parent-rate negotiation be skipped when CLK_SET_RATE_PARENT is not
+> set on the PLL?
+>
+> clk_calc_new_rates() only propagates req->best_parent_rate when
+> CLK_SET_RATE_PARENT is set, so negotiating a new parent rate without it
+> would compute req->rate against a parent rate CCF will not apply.  On S7,
+> where the four s7_*_pll_vco clocks omit CLK_SET_RATE_PARENT, this also
+> causes unnecessary clk_hw_round_rate() calls into
+> clk_regmap_div_ro_determine_rate(), adding hundreds of redundant regmap
+> spinlock acquisitions and MMIO reads during s7_hdmi_pll rate searches.
+>
+> Checking clk_hw_get_flags(hw) & CLK_SET_RATE_PARENT and otherwise using
+> req->best_parent_rate directly would match other CCF providers such as
+> sclk_div_bestdiv().
+
+
+determine_rate() only negotiates the parent when the PLL has
+CLK_SET_RATE_PARENT, and uses req->best_parent_rate otherwise.
+
+Add the flag check in v5.
+
+>> +     /* Parent rounded too far: retry from the other end of the range */
+>> +     if (m > m_max)
+>> +             ret = meson_clk_get_pll_parent_rate(req, m_min, &parent_rate,
+>> +                                                 &m, pll);
+>> +     else if (!m || m < m_min)
+>> +             ret = meson_clk_get_pll_parent_rate(req, m_max, &parent_rate,
+>> +                                                 &m, pll);
+>> +     if (ret)
+>> +             return ret;
+> [Severity: Low]
+> Can the m > m_max retry discard a valid clampable parent rate from the
+> first attempt?
+>
+> When req->rate is not divisible by m_min, DIV_ROUND_UP_ULL(req->rate,
+> m_min) rounds up above req->rate / m_min.  With a round-down multi-rate
+> parent offering 12 MHz and 24 MHz and a PLL with m_min = 40 and
+> m_max = 68, req->rate = 959999999 first gets 12 MHz (m = 79 > m_max),
+> then retries with 24 MHz and gets m = 39 < m_min.
+>
+> Because parent_rate and m were overwritten in place, the check below
+> returns -EINVAL instead of falling back to the 12 MHz parent clamped to
+> m_max.  Storing the retry result in temporary variables and keeping the
+> first attempt when the retry fails or undershoots m_min would avoid this.
+
+
+On the retry discarding the first parent: in this series every DCO PLL 
+parent
+is a fixed-rate pre-divider (a read-only divider, or a divider with a
+single-entry table), fed by the xtal (or a fixed factor). 
+clk_hw_round_rate()
+therefore returns the same rate for the mid, m_min and m_max hints, so the
+retry can never select a different, undershooting parent. The scenario
+requires a multi-rate parent, which does not exist in this series.
+
+>> +     if (!m || m < m_min)
+>> +             return -EINVAL;
+> [Severity: Medium]
+> As reported by Jerome Brunet on RFC v3 [1], should below-minimum rate
+> requests be clamped instead of returning -EINVAL?
+>
+> CCF determine_rate() is a best-effort operation; returning -EINVAL here
+> (and in meson_clk_get_pll_table() on round-down PLLs) breaks
+> clk_divider_bestdiv()'s fallback clk_hw_round_rate(parent, 1), causing
+> child post-dividers to round below-minimum requests to 0 Hz instead of
+> the minimum achievable rate.
+>
+> This also leaves range-based PLLs inconsistent: meson_clk_get_pll_range()
+> clamps rate <= pll->range->min * parent_rate to pll->range->min when
+> called directly from meson_clk_pll_set_rate(), whereas
+> meson_clk_pll_determine_rate() rejects those same rates with -EINVAL.
+
+
+I will follow carlo. Maintain the same logic as before the refactoring.
+
+Rejects a multiplier below the minimum.
+
+(For the S7 DCO clock, a request for 1 GHz will be rejected rather than 
+being set to 1.6 GHz.)
+
+> [ ... ]
+>
+>> @@ -457,12 +485,10 @@ static int meson_clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
+>>        if (enabled)
+>>                meson_clk_pll_disable(hw);
+>>
+>> -     if (MESON_PARM_APPLICABLE(&pll->n))
+>> -             meson_parm_write(clk->map, &pll->n, n);
+>>        meson_parm_write(clk->map, &pll->m, m);
+> [Severity: Medium]
+> As reported by Jerome Brunet on RFC v2 [2], can the parent pre-divider
+> now change N while the PLL is still enabled and out of reset?
+>
+> None of the Meson pre-divider or PLL clocks set CLK_SET_RATE_GATE, so
+> clk_change_rate() runs clk_regmap_div_set_rate() on the parent before
+> recursing into meson_clk_pll_set_rate().  When N changes on a running PLL
+> (such as a bootloader-enabled g12a_sys_pll_dco left with a non-table N,
+> or any future multi-entry pre-divider), the new N is written into the PLL
+> control register with the old M still active before meson_clk_pll_disable()
+> is called.
+>
+> On lock failure, the recursive rollback meson_clk_pll_set_rate(hw,
+> old_rate, parent_rate) also runs with the already-changed parent_rate and
+> cannot restore N, or fails immediately with -EINVAL if old_rate was 0.
+
+
+The bootloader and the kernel pll follow the same rule: the valid value
+for N is fixed at 1.
+
+So the bootloader will not use other value.
+
+The scenario does not exist.
+
+>
+> [1] https://lore.kernel.org/r/179631186464.3767986.17231959955084064873.b4-review@b4
+> [2] https://lore.kernel.org/r/179390104085.2573818.48733523079260500.b4-review@b4
+>
+> --
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com?part=14
