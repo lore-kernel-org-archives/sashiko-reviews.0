@@ -1,102 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604966;
-	b=iakxGXGMuD0OH9D2Ys6lyuklgW24ROa/0fvYZD0r8wMQz9aGwj//IFIdexlLkZ+C+64f
-	 GpVQKc1skOLiY7om70p8ecYELuDZfuJIVir9OrgZhfOn9Z74EYbHXH17wee8Ej2Aa0qbc
-	 v8A/vP0lac9Ub0JcCUEJeJkumAJ60vl6PZIUVyxPBoLx7UhxdwTgF4mDcOhqNZJG9dZ73
-	 0Hlx8Ocudq2r+fCvAsGjwUGRcVgx22d6UqhvbMtjEdELJfaV+DHTegWGHhU0rWjv5Q6sw
-	 Z82T1XsFYF98JIoRNoRuyS0YFkXNBdjEGM0DoTeFwDOC/Mn+pukVUvVHfrkMOgD2Qxg==
+	t=1797605447;
+	b=LerMGuqarDqrwIRcgsTDarP77oplwqyKC4OalfW4BGekTF+OCgZFzZIPbGe3TMh56nb5
+	 ewg0uS67tp9uBTNUwaHdHHzf4izwdhCq6S/V/ONMgHraxfaCJpdPRbbDIMn5EC5xD5tth
+	 pKmfhMlKAhT7z9hrQHnVbJMOSUIPrYu8uSKA/oPyr63/qGZsW6ZfnSEVlVKdjNfHcyKHX
+	 8zvS8c/STV44cOf2HShV2B1sIHYwIe9EpdjEXy1pIJFkZa53Gf5F5Q7tSvst4WI7PjHG/
+	 RAvnKabOkb4opy3c5jTBE9LAdEC/S1sdBEU7949iIZQzlN4TX1dJ5JPWa8/ZI58fQZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604966;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:
-	 X-Spam-Flag:X-Spam-Level;
-	bh=aT+synpmBLlDYKZ0NS0uzQGHMBjE0ja33K4j3ah7AGg=;
-	b=z4MaGIm8102lOrAPT4Unjtn8XZRl3blTzGw+ot6CwYcsOFw6msATGtjrxjT5f1BJnUFG
-	 wIkcmF+7HwRtDpTpDUBsBPAAffkx7HjIcBylR6YC2rxrtU6YfVFF49RewyTlV+h45jAgP
-	 593Sm/949Jir7fjWv1dGn4Hqf58uTTHh8/zjMMZiOh/I/O4JaYTb+1uCktYURxWwvw3QJ
-	 dCmXJOpF07mjJkd6zlvAzN52oHa93G0NhGII2rm40hSMAslr+QwMdSAnP918hJnfaio1j
-	 3+KO3tcvgKex9ibfoIdX2BMnx9nH7iMqGxCnHlv56jMBYXbG0qgSu4o31DnlSErb+kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605447;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=6m3Q/hK/V5oBlu8w+5EYL5QjDMiDxZhRsBSAWrP56d8=;
+	b=jmnnGOG/VHW/dSvPRe8qr4X8eg0O8uQVctw6n0CZv8Z2GTpkqrbY9Gi3AEGT5bPLicMz
+	 WAImEM8zrTe2BzZWgkSL9A27bjVc2zhXRI20nNXjkwScPZgSpDPAXFFek/GYurMIu3gMi
+	 IPm0upHNgkNT/8WVdaPHBkuDs2BICHV06A2QCP1HyC+KIh4tmmQcIwf6rihaEPuE9SBPf
+	 ms1B17tTfccmHgVNRcA/Pcao8LTypFU0o9szWIPqF4n+r/tLr3VupcvnVrZCbunATBwH6
+	 ljaHRj982UpN33BwDERWAeVIMEHtuy+bqdE7BHs7RVk9BrnahjHTTmYDK3gKmQYefgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="ErU/9YbN";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ctKgvRNv;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=A4e3E+AF;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=vA7Wt411;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66815606A32D
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 14:42:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66815606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rIZAZ16g;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9F5DC606A32D;
+	Fri, 18 Dec 2026 14:50:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F5DC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ErU/9YbN;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ctKgvRNv;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=A4e3E+AF;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=vA7Wt411
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id D2C2B2241C;
-	Fri, 18 Dec 2026 14:42:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797604956; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aT+synpmBLlDYKZ0NS0uzQGHMBjE0ja33K4j3ah7AGg=;
-	b=ErU/9YbNvm0KR+sWMfivWNIjcc1g2fZHD9+zG2d3MKjq26LziWwE7lbNbPJ9Qgg0fdwxei
-	2HDa/EORMpFcz4NzoiZm/eduTps4J8OfGuatM/KxPwi+YF6335VPvZ/1MJXskIgfml5FXC
-	ToE71VTI9mAsF+A8IIyV54zDsE/SvVE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797604956;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aT+synpmBLlDYKZ0NS0uzQGHMBjE0ja33K4j3ah7AGg=;
-	b=ctKgvRNv7frWteLbRp0lam/hkVSteb11cSCOc0deuJddiq/Yuu8Px5x1Mive9eNGRiFeZP
-	3HUdOggdAmhC+nDw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797604955; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aT+synpmBLlDYKZ0NS0uzQGHMBjE0ja33K4j3ah7AGg=;
-	b=A4e3E+AFKndMF8wLSMXL30S+7WH8C6fLj1IylkyGCvQUbpgSrAAQCJxEex2dfLLhDyJLJm
-	MPlTjGooMmbaJCbQUj0WuyJMLIwMHkjVpXU7At+HHL58wvxAzNN+iEqSp9hKyCQR50/fMw
-	/5e32yZecC3Nr+84reH6DvYtyOVjdrU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797604955;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aT+synpmBLlDYKZ0NS0uzQGHMBjE0ja33K4j3ah7AGg=;
-	b=vA7Wt411rWIezrB+fEqAiBUyT1W/5jRPAe8m2621XOUrIVVtOAA0PjyomnAxHmgeqfXGzK
-	a0B9vMOGtlybvEDg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5EEB9134F4;
-	Fri, 18 Dec 2026 14:42:33 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id j/QgFFlGJWtGCQAAD6G6ig
-	(envelope-from <hare@suse.de>); Fri, 18 Dec 2026 14:42:33 +0000
-Message-ID: <d623e5cb-cabf-47df-af00-c5b2af247fff@suse.de>
-Date: Fri, 18 Dec 2026 15:42:33 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rIZAZ16g
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0C9D21476;
+	Fri, 18 Dec 2026 06:50:43 -0800 (PST)
+Received: from [10.0.136.87] (M0PRX50XMG.cambridge.arm.com [10.0.136.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E6D2B3F628;
+	Fri, 18 Dec 2026 06:50:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797605445; bh=qa5nPqu3z+dinYfskLZ1m1/90pgX+sX09UjYrYM8eB8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=rIZAZ16gB15UUuaF+6CNkUux/1ine/Etj9S2ekB0lyNXV3ym7Jx4EJ/f5pYE8fr2d
+	 wvLT0mgRm5bCE6DPJuO0lHmhtrkXhvnoG96ey9lch3Ly5Ahsjif08dzvhcEkIUXF0A
+	 KRwq9AycbNR4td/5pTzua7rc0KF1ZJXEF0oeBfPk=
+Message-ID: <12b41606-5ca2-4c15-a3e2-2633a547448a@arm.com>
+Date: Fri, 18 Dec 2026 14:50:43 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -107,211 +54,124 @@ List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 10/11] nvmet-auth: parse dhchap key from configfs
- attribute
-To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org,
- Martin Belanger <martin.belanger@dell.com>
-References: <20261218-dhchap-keyring-v4-v11-0-4f55c49de35a@kernel.org>
- <20261218-dhchap-keyring-v4-v11-10-4f55c49de35a@kernel.org>
- <sashiko-outbox-277799@kernel.org>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <sashiko-outbox-277799@kernel.org>
+Subject: Re: [PATCH 09/10] KVM: arm64: vgic-v5: Report irqfd resampling as
+ unsupported
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
+ Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261217-kvm-vgicv5-fixes-v1-0-4e187e919e8f@arm.com>
+ <20261217-kvm-vgicv5-fixes-v1-9-4e187e919e8f@arm.com>
+ <sashiko-outbox-275166@kernel.org>
+Content-Language: en-GB
+From: Sascha Bischoff <sascha.bischoff@arm.com>
+In-Reply-To: <sashiko-outbox-275166@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-13.29 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-0.999];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_TWELVE(0.00)[18];
-	ARC_NA(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
-X-Spam-Score: -13.29
-X-Spam-Flag: NO
-X-Spam-Level: 
+Content-Transfer-Encoding: 7bit
 
-On 12/18/26 2:36 PM, sashiko-bot@kernel.org wrote:
+On 17/12/2026 11:52, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 3 potential
 > issues to consider:
-> - [Low] nvmet-auth: commit message falsely claims old key is invalidated
->    on update
-> - [Low] nvmet-auth: strcspn() breaks keys without trailing colon and
->    trailing space
-> - [Low] nvmet: duplicated key show logic in nvmet_host_dhchap_key_show()
->    and ctrl_key
+> - [Medium] KVM: arm64: KVM_IRQFD still allows KVM_IRQFD_FLAG_RESAMPLE on
+>    VGICv5 VMs
+> - [Medium] KVM: arm64: KVM_CAP_IRQFD_RESAMPLE advertised on GICv5-only
+>    and no-VGIC hosts
+> - [Low] KVM: arm64: data race on no_irqfd_resample in
+>    kvm_vm_ioctl_check_extension()
 > --
 > 
-> commit 5cc7859bc5e2c4e5783729322c2733656e6eb602
-> Author: Hannes Reinecke <hare@kernel.org>
+> commit d36217b4fefaa911db8d7b06c9412f9bbce8936f
+> Author: Sascha Bischoff <sascha.bischoff@arm.com>
 > 
-> nvmet-auth: parse dhchap key from configfs attribute
+> KVM: arm64: vgic-v5: Report irqfd resampling as unsupported
 > 
-> This commit parses DH-HMAC-CHAP keys into struct key when written via
-> configfs instead of storing the raw secret strings on nvmet_host, and
-> drops the now unused nvme_auth_extract_key() helper.
+> This commit adds a no_irqfd_resample flag to struct vgic_dist, sets it
+> during VGICv5 creation, and uses it to report KVM_CAP_IRQFD_RESAMPLE as
+> unsupported on VGICv5 VMs.
 > 
->> When a new key is written into the configfs interfaces the old
->> key gets invalidated such that it'll be cleared out by garbage collection
->> once the last reference is dropped.
+>> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+>> index 6db64bf201feb..5aee0280561a1 100644
+>> --- a/arch/arm64/kvm/arm.c
+>> +++ b/arch/arm64/kvm/arm.c
+>> @@ -410,6 +410,9 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
+>>   	case KVM_CAP_IRQCHIP:
+>>   		r = vgic_present;
+>>   		break;
+>> +	case KVM_CAP_IRQFD_RESAMPLE:
+>> +		r = !kvm || !kvm->arch.vgic.no_irqfd_resample;
+>> +		break;
 > 
-> [Severity: Low]
-> Is this description accurate about invalidating the old key?
+> [Severity: Medium]
+> Should arm64 also override kvm_arch_irqfd_allowed() to reject
+> KVM_IRQFD_FLAG_RESAMPLE when kvm->arch.vgic.no_irqfd_resample is set?
 > 
-> nvmet_auth_update_key() only drops the host's reference with
-> key_put(old_key) and does not call key_invalidate().  Invalidating the
-> key would cause nvme_dhchap_validate_key() to fail for existing
-> controllers still using it, whereas nvmet_host_dhchap_key_store() keeps
-> existing authentication valid until the host re-authenticates.
+> Without an arm64 override, kvm_irqfd_assign() falls back to the weak
+> default in virt/kvm/eventfd.c and still accepts KVM_IRQFD_FLAG_RESAMPLE on
+> a VGICv5 VM when userspace probes KVM_IRQFD directly.
+> 
+> Because VGICv5 never calls kvm_notify_acked_irq(), a level-triggered SPI
+> asserted through that irqfd stays permanently asserted and resamplefd is
+> never signaled.
+
+Yes, kvm_arch_irqfd_allowed() should be overridden to reject any 
+attempts to use resamplefd. I've added an override for it.
+
+> 
+> [Severity: Medium]
+> Can this still advertise KVM_CAP_IRQFD_RESAMPLE on a GICv5-only host or a
+> host without an in-kernel VGIC?
+> 
+> When userspace queries /dev/kvm (kvm == NULL) or queries a VM fd before
+> KVM_CREATE_DEVICE, this returns 1 even if vgic_present is false or
+> vgic_v5_probe() only registered KVM_DEV_TYPE_ARM_VGIC_V5 because
+> ARM64_HAS_GICV5_LEGACY is absent.
+> 
+> Userspace then assumes irqfd resampling is available even though no VM on
+> the host can support it.  Gating this on vgic_present &&
+> (kvm_vgic_global_state.type == VGIC_V2 || vgic_host_has_gicv3()) in
+> addition to the per-VM check would report 0 on those hosts.
+
+No, that's overcomplicated and not needed. The existing behaviour is 
+that we always report it as being supported. Now, once GICv5 is created 
+we mark it as unsupported. There's no need to overcomplicate this - it 
+is supported by the arm64 KVM implementation in general, but not with GICv5.
+
 > 
 > [ ... ]
 > 
->> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
->> index 669b2b4588c6b..02467180fabc1 100644
->> --- a/drivers/nvme/target/auth.c
->> +++ b/drivers/nvme/target/auth.c
->> @@ -19,53 +19,61 @@
-> 
-> [ ... ]
-> 
->>   int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
->>   		       bool set_ctrl)
->>   {
-> 
-> [ ... ]
-> 
->> +	len = strcspn(secret, "\n");
->> +	key = nvme_dhchap_psk_create(secret, len);
->> +	if (IS_ERR(key)) {
->> +		pr_debug("%s: invalid key specification\n", __func__);
->> +		return PTR_ERR(key);
+>> diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-init.c
+>> index 7050e274b7420..0ae1ed7cd210f 100644
+>> --- a/arch/arm64/kvm/vgic/vgic-init.c
+>> +++ b/arch/arm64/kvm/vgic/vgic-init.c
+>> @@ -217,6 +217,9 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
+>>   		 * time they will be correct.
+>>   		 */
+>>   		kvm_timer_init_vm(kvm);
+>> +
+>> +		/* VGICv5 doesn't notify KVM when an interrupt is deactivated. */
+>> +		kvm->arch.vgic.no_irqfd_resample = true;
 >>   	}
 > 
 > [Severity: Low]
-> Can replacing strim() with strcspn(secret, "\n") cause a regression for
-> keys that have trailing spaces or CR before the newline?
+> Is there a data race between this plain write to
+> kvm->arch.vgic.no_irqfd_resample and the lockless read in
+> kvm_vm_ioctl_check_extension()?
 > 
-> nvme_dhchap_psk_preparse() treats the trailing ':' delimiter as
-> optional.  When it is omitted, any trailing whitespace left before '\n'
-> stays in datalen and causes base64_decode() to fail with -EINVAL,
-> rejecting inputs that strim() previously accepted.
+> CPU0                                 CPU1
+> KVM_CREATE_DEVICE                    KVM_CHECK_EXTENSION
+>    ...                                  kvm_vm_ioctl_check_extension()
+>    kvm_vgic_create()
+>      no_irqfd_resample = true             !kvm->arch.vgic.no_irqfd_resample
+>                                             <-- data race (no locks held)
 > 
-Extended the pattern to ' \r\n' to cover whitespaces, too.
+> kvm_vgic_create() runs under kvm->lock and kvm->arch.config_lock, while
+> kvm_vm_ioctl() dispatches KVM_CHECK_EXTENSION with no locks held, so
+> concurrent calls on the same VM fd trigger a KCSAN data race.
+> 
+> Pairing WRITE_ONCE() here with READ_ONCE() in
+> kvm_vm_ioctl_check_extension() eliminates the race.
+> 
+This really isn't needed unless userspace is actively trying to break 
+things for itself. It gains us nothing real by doing this.
 
-> [ ... ]
-> 
->> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
->> index ff3a8d74de599..dc99478f8c0d1 100644
->> --- a/drivers/nvme/target/configfs.c
->> +++ b/drivers/nvme/target/configfs.c
-> 
-> [ ... ]
-> 
->> @@ -2234,15 +2235,28 @@ static struct config_group nvmet_ports_group;
->>   static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
->>   		char *page)
->>   {
->> -	char *dhchap_secret;
->> +	struct nvmet_host *host = to_host(item);
->> +	struct key *key;
->>   	ssize_t ret;
->>   
->>   	down_read(&nvmet_config_sem);
->> -	dhchap_secret = to_host(item)->dhchap_secret;
->> -	if (!dhchap_secret)
->> -		ret = sprintf(page, "\n");
->> -	else
->> -		ret = sprintf(page, "%s\n", dhchap_secret);
->> +	if (!host->dhchap_key) {
->> +		ret = snprintf(page, PAGE_SIZE, "\n");
->> +		goto out;
->> +	}
->> +	key = key_get(host->dhchap_key);
->> +	down_read(&key->sem);
->> +	ret = nvme_dhchap_validate_key(key);
->> +	if (!ret) {
->> +		ret = key->type->read(key, page, PAGE_SIZE);
->> +		if (ret > 0) {
->> +			page[ret] = '\n';
->> +			ret++;
->> +		}
->> +	}
->> +	up_read(&key->sem);
->> +	key_put(key);
->> +out:
->>   	up_read(&nvmet_config_sem);
->>   	return ret;
->>   }
->> @@ -2267,15 +2281,28 @@ CONFIGFS_ATTR(nvmet_host_, dhchap_key);
->>   static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
->>   		char *page)
->>   {
->> -	char *dhchap_secret = to_host(item)->dhchap_ctrl_secret;
->> +	struct nvmet_host *host = to_host(item);
->> +	struct key *key;
->>   	ssize_t ret;
->>   
->>   	down_read(&nvmet_config_sem);
->> -	dhchap_secret = to_host(item)->dhchap_ctrl_secret;
->> -	if (!dhchap_secret)
->> -		ret = sprintf(page, "\n");
->> -	else
->> -		ret = sprintf(page, "%s\n", dhchap_secret);
->> +	if (!host->dhchap_ctrl_key) {
->> +		ret = snprintf(page, PAGE_SIZE, "\n");
->> +		goto out;
->> +	}
->> +	key = key_get(host->dhchap_ctrl_key);
->> +	down_read(&key->sem);
->> +	ret = nvme_dhchap_validate_key(key);
->> +	if (!ret) {
->> +		ret = key->type->read(key, page, PAGE_SIZE);
->> +		if (ret > 0) {
->> +			page[ret] = '\n';
->> +			ret++;
->> +		}
->> +	}
->> +	up_read(&key->sem);
->> +	key_put(key);
->> +out:
->>   	up_read(&nvmet_config_sem);
->>   	return ret;
->>   }
-> 
-> [Severity: Low]
-> This isn't a bug, but nvmet_host_dhchap_key_show() and
-> nvmet_host_dhchap_ctrl_key_show() now duplicate the same locking,
-> validation, and read logic, differing only in host->dhchap_key versus
-> host->dhchap_ctrl_key.  Could both callbacks share a helper, similar to
-> how the store callbacks share nvmet_auth_set_key()?
-> 
-Possibly. But not for this patchset.
-
-Cheers,
-
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Thanks,
+Sascha
