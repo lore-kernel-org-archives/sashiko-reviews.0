@@ -1,49 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612481;
-	b=3jag/ptmS+4Mv2hut8qF3MnAuaqpBrkCOeHLuuFe0+r1F/dTxQssKE1tgu8nFZ/D5Kdo
-	 HpGm6L42jw8OPY/XMRkVLMfCO1083qWGNa78cg5iL/IhTxohfnaof5syQV/vOe4jA5ODB
-	 zOcU2XI4BdmsRhOtA8YPmaJXywSqhJzSPdqUzG2mtuy1odlg73EokZUH2W8gafEvKPtMI
-	 Pl7rxCTgYU78VWxvlhLXr0pTQCPsuxsOu64E2pQRG7X9emCJzptcdMe2+AImdevcAYFTU
-	 Nyhs0VRfMJ0ghakrDk3YmRhBpGq9m4s5fbnAH+dxayXk9JvtAix7ZJAr4MkqrYg3ejQ==
+	t=1797612592;
+	b=QUcdSf+aQthBkSbgfMrSJxr+Dmk1SmHkmKcmGbqS02oy0m4DYJl+P+hzF7EacLbAbcan
+	 CoawejeSOlfjtni1CaJJqFomXQWjJJvQ1FWu2i/eboVVi+ylAPys7qp0RUfIkpkWfz3Kj
+	 2Ys14tEWFq+5DGHWCd5YQPyHcrcK5GEq82WDvEybf1zgSfLdMSr+zAScgpUScehAXyF8+
+	 4FV27DZ2tX37DDMLa2NRJVe4VNPfH0cdjsUA2EG9vJWcukUgkz8FHA2eJEIyz1X35YX8m
+	 GsWJsSCuDo0zvxSMiYPf2yH650rtldz8bvAAB4OKXjXkUlg2F49P2IdQh215PB0AFUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612481;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=3ckJVWcGY+mDVkMsCyiFGPCUANvdSe98BYPWbdAmbas=;
-	b=M2DerI0PcRLka/nk1krDneJ7pKKndhB3wkh0nafbBaF15jEVXVAA+OkcLvNs0UpMlnUP
-	 kVeAqtcj/F/J4YvaCf5vR4nYTuotcKpOuZMcEl/zX0WrZ2M8KbQLtU11bfVYlP8LRu9qw
-	 q5EfiS1mdfnjMwu9rqkOLWHYZDU2eHw+69u6SRhqmcujtMdZE2EknQTlNI4t/8GMxozMt
-	 Iy2RHk5zp2Ef2CBj+DQ/FOUgckFXZP4kkAYVG9D1DQaDroS8Pp0Y25L78QjHCcyLIxyla
-	 23Amq4G6coDpggSo6MYwSIbNhsASZP24j8Dw1OUKcSsntOK4iSoBBqKsWwxC7cmtDIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612592;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=EDd3drPDZyDbWF7RccU6yM0xgMsQR2AsCEcotYmjbUQ=;
+	b=FnoRchsGul/vBR2XJtTvgnD5vUGPpWnJIh0d96S8ZXtVbW1I4LqLNtwkPze6RMVGrMTt
+	 NVqmS0G9jBYfFSa/4w4edcK9zUeD+uQQuCNqzYjvJXjTnbr57CB6emh1qBr1m5KgpevMe
+	 iGn6Be18ZemZX7ZrxNi61G+oZx6iFgneXyNTiqlwzmYSZwHCcL2u7NSvkZql84+ereq2K
+	 JnfInsv6jQ3MDMFn1phnM3KND1RcY62l+GWtHQBPWxtXJC5dE8iq6G62HGJ7jzhHvKNEZ
+	 cLqWulfDXml9RpP5HAcj72PFLm317Q16h+wW16+5ORAqV/vLY+1u5gdVz5L8ilXU+JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uhly3myq;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11B79606A68C;
-	Fri, 18 Dec 2026 16:47:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11B79606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o+9VGcWI;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29852606A683
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 16:49:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29852606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uhly3myq
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B7BAA1476;
-	Fri, 18 Dec 2026 08:47:56 -0800 (PST)
-Received: from [10.0.136.87] (M0PRX50XMG.cambridge.arm.com [10.0.136.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B0EF63F86F;
-	Fri, 18 Dec 2026 08:47:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797612479; bh=GfnBec1ju9XqZo23q2K4AnvTbxOpEZYos68go4Bdopo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=uhly3myqthuFhi+0Qf9LA1KTQm4BfiugNmroIxknD3/iB9+YEnpvWWtxwI7waXwwW
-	 J2oSSVvdD2o4m0M3sJCcMorSmxoIYIUcfsuCUkTR8Yc9H0+7qMzwpHjB5v9XkEpwlH
-	 wvxG+408pMXUSWChURlp40ZiYcQ0/SzHHrA8zS50=
-Message-ID: <a5c09326-d587-4b5a-9be2-bdf03ad3079b@arm.com>
-Date: Fri, 18 Dec 2026 16:47:57 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o+9VGcWI
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b44bcdb096so2052641a91.2
+        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 08:49:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797612591; x=1798217391; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EDd3drPDZyDbWF7RccU6yM0xgMsQR2AsCEcotYmjbUQ=;
+        b=o+9VGcWIpSsfVM2//g6z+17nRgUgk1bjo1SgyoIgPPFuVe/nl29T1Lt1rYqfIU8wEO
+         fprlppiqvMgDAzo3WfE7U4jfOsyTvUMhsiMT9Vp7N9VWDeWzdZq5NAk/LSQWLeCRbDHH
+         gEqGqE90x8iuSOckMBO5uuAWCAtQsWehowT7Li+dQUfETfbM/pV6+ZcSIaxQkHfOVG8B
+         qQKCshoKBAxb9TQXg0S9Jz2Kg3hEaKGVD+NYj9/931HAc+uI6GGaeSxco0mcnTzJDY4i
+         Z0wMrqhyuz8p2D7QcIO+s/KH8uFBEO+tiMZYWRc8aeywm5XlIrOkQ22ZMm9uSsgZlsMu
+         2RoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797612591; x=1798217391;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EDd3drPDZyDbWF7RccU6yM0xgMsQR2AsCEcotYmjbUQ=;
+        b=f4OJb/kByjzOIAZ/PM4sdeLq+W/6b0YR6dq7Ff1/ueLNoRVB66o7uZ+s4SJw4gRLc+
+         PtbMv8NcWoN8YwIpsEQKFsI34tkEzIfDZvTy0cL31RzjVUr6bWIkZg1ASaOf5KlrI5wk
+         fIk8XPbTUP0XhWVKHpbvNbNNZopYF8YT3IW7CrvMTqpVQ1LgiXUdaz6ygbGh44cdyUdW
+         v9Up0yETAONV+m21hslTK+TzasrA2ycaHqjV+O+43XH5nyg833OXynw0YiKgdrj2Ssgv
+         +G/Hj+4kWrlenM8HDa2G2BabeppTbDuC9uj7Mm8C1P/gvxIbm8g38I+yCTjOh7aaqTsC
+         9lTA==
+X-Gm-Message-State: AB4q+uFpZ3MevWOBinDGje3Nxz52nTezF9unG2ePGQU6R5eCaGKsxu8a
+	ayE/BgZcG7rSwACdIVV7hK8PfPKtG7D4eXEIdOHqwUoEcfOP9ARgd608zT3yZdk/AGIbgj5H/01
+	X9EG0BagIlUkhEiSJCGIQDmMdiXj7HwwoYxJlkEVIgcccGwqiGaMBS3CBAb6DPNLN/Wypw/i44K
+	tLgbn14QX17AjvkbXmC5cVUKFlJMe7og5Lu5IFX6yc8PbZqEj7
+X-Received: from pjut1.prod.google.com ([2002:a17:90a:d501:b0:3b4:d6a5:d3c1])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:1fc8:b0:3b9:48dd:29b7
+ with SMTP id 98e67ed59e1d1-3b96fad11f8mr5078905a91.5.1797612591359; Fri, 18
+ Dec 2026 08:49:51 -0800 (PST)
+Date: Fri, 18 Dec 2026 08:49:49 -0800
+In-Reply-To: <sashiko-outbox-278201@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -52,179 +77,96 @@ List-Subscribe: <mailto:sashiko-reviews+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 09/10] KVM: arm64: vgic-v5: Report irqfd resampling as
- unsupported
+Mime-Version: 1.0
+References: <20261218163505.93385-1-nanx95726@gmail.com> <sashiko-outbox-278201@kernel.org>
+Message-ID: <ayVkLbGe0N3z7dFs@seanjc-mac.roam.internal>
+Subject: Re: [PATCH] KVM: x86/mmu: Wait for lockless SPTE walkers before
+ freeing shadow pages
+From: Sean Christopherson <seanjc@google.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
- Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261218-kvm-vgicv5-fixes-v2-0-99358ca7fa6b@arm.com>
- <20261218-kvm-vgicv5-fixes-v2-9-99358ca7fa6b@arm.com>
- <sashiko-outbox-278117@kernel.org>
-Content-Language: en-GB
-From: Sascha Bischoff <sascha.bischoff@arm.com>
-In-Reply-To: <sashiko-outbox-278117@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Cc: nanx95726@gmail.com, kvm@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-On 18/12/2026 15:57, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
+On Fri, Dec 18, 2026, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
 > issues to consider:
-> - [Medium] KVM: arm64: KVM_CAP_IRQFD_RESAMPLE advertised on GICv5-only
->    and no-VGIC hosts
-> - [Low] KVM: arm64: missing read ordering in kvm_arch_irqfd_allowed()
-> - [Low] KVM: arm64: data race on no_irqfd_resample in
->    kvm_vm_ioctl_check_extension()
-> - [Low] KVM: arm64: missing load ordering in kvm_arch_irqfd_allowed()
+> - [Medium] KVM: x86/mmu: kvm_mmu_commit_zap_page() kicks running vCPUs with IPI
+> - [Low] KVM: x86/mmu: kvm_mmu_may_use_lockless_walk() is redundant and duplicated
 > --
+
+...
+
+> [Severity: Low]
+> Is kvm_mmu_may_use_lockless_walk() needed at all?  It duplicates
+> kvm_memslots_have_rmaps() in arch/x86/kvm/mmu.h, and its predicate is
+> already guaranteed true at its only call site in kvm_mmu_commit_zap_page().
 > 
-> commit 4e746b820e056bce49d6fc8f7316c3cecf811725
-> Author: Sascha Bischoff <sascha.bischoff@arm.com>
+> Shadow MMU pages are only allocated when !tdp_mmu_enabled or after
+> mmu_first_shadow_root_alloc() sets shadow_root_allocated, while TDP MMU
+> pages are never placed on invalid_list.  Once kvm_mmu_commit_zap_page()
+> gets past list_empty(invalid_list), the check is always true.
 > 
-> KVM: arm64: vgic-v5: Report irqfd resampling as unsupported
-> 
-> This commit records no_irqfd_resample on VGICv5 creation, uses it to report
-> KVM_CAP_IRQFD_RESAMPLE per VM, and rejects resampling irqfds in
-> kvm_arch_irqfd_allowed().
-> 
->> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
->> index 6db64bf201feb..1c748492a4bbd 100644
->> --- a/arch/arm64/kvm/arm.c
->> +++ b/arch/arm64/kvm/arm.c
->> @@ -410,6 +410,9 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
->>   	case KVM_CAP_IRQCHIP:
->>   		r = vgic_present;
->>   		break;
->> +	case KVM_CAP_IRQFD_RESAMPLE:
->> +		r = !kvm || !kvm->arch.vgic.no_irqfd_resample;
->> +		break;
+> > @@ -2832,6 +2842,10 @@ static void kvm_mmu_commit_zap_page(struct kvm *kvm,
+> >  	 */
+> >  	kvm_flush_remote_tlbs(kvm);
+> >  
+> > +	/* Wait for lockless SPTE walkers, as arch TLB flushes don't. */
+> > +	if (kvm_x86_ops.flush_remote_tlbs && kvm_mmu_may_use_lockless_walk(kvm))
+> > +		kvm_make_all_cpus_request(kvm, KVM_REQ_OUTSIDE_GUEST_MODE);
+> > +
+> >  	list_for_each_entry_safe(sp, nsp, invalid_list, link) {
+> >  		WARN_ON_ONCE(!sp->role.invalid || sp->root_count);
+> >  		kvm_mmu_free_shadow_page(sp);
 > 
 > [Severity: Medium]
-> Should KVM_CAP_IRQFD_RESAMPLE return 1 on hosts that cannot create a
-> resampling-capable VGIC?
+> Does KVM_REQ_OUTSIDE_GUEST_MODE kick every running IN_GUEST_MODE vCPU with
+> a synchronous IPI here?
+> 
+> KVM_REQ_OUTSIDE_GUEST_MODE sets KVM_REQUEST_WAIT, so
+> kvm_request_needs_ipi() transitions every IN_GUEST_MODE vCPU to
+> EXITING_GUEST_MODE and sends a synchronous broadcast IPI while mmu_lock is
+> held for write.
+> 
+> Lockless walkers only run in READING_SHADOW_PAGE_TABLES, while
+> IN_GUEST_MODE vCPUs already had their TLBs flushed.  On Hyper-V L1 hosts
+> (VMX and SVM), hot zap paths like kvm_mmu_track_write() now pay both the
+> hypercall and a broadcast IPI, negating the enlightened TLB flush.
+> 
+> Also, checking kvm_x86_ops.flush_remote_tlbs does not show whether
+> kvm_arch_flush_remote_tlbs() succeeded, contrary to the commit message.
+> When kvm_flush_remote_tlbs() falls back to KVM_REQ_TLB_FLUSH, this still
+> runs and can send a second IPI to vCPUs that re-entered guest mode.
+> 
+> Finally, the comment above kvm_flush_remote_tlbs() still says it waits for
+> vCPUs to exit guest mode and lockless shadow page table walks, which
+> contradicts the new comment below it.
+> 
+> Could this wait only on vCPUs in READING_SHADOW_PAGE_TABLES after a
+> successful arch remote TLB flush, and skip the extra wait when
+> kvm_flush_remote_tlbs() fell back to KVM_REQ_TLB_FLUSH?
 
-This adds in complexity that isn't needed. KVM supports resample on 
-arm64, so until a vgic is created that remains true. After creating a 
-vgic it might be unsupported. Why add this pointless complexity?
+Heh, Sashiko beat me to the punch.  +1 to everything Sashiko said.  And I would
+much rather fix this in __hv_flush_remote_tlbs_range() anyways, e.g.
 
-> 
-> On a native-only GICv5 host without ARM64_HAS_GICV5_LEGACY, vgic_v5_probe()
-> registers only KVM_DEV_TYPE_ARM_VGIC_V5, and on hosts with !vgic_present no
-> in-kernel VGIC can be created at all.  In both cases, querying
-> KVM_CAP_IRQFD_RESAMPLE on /dev/kvm (where kvm is NULL) or on a VM fd before
-> KVM_CREATE_DEVICE returns 1 even though KVM_IRQFD with
-> KVM_IRQFD_FLAG_RESAMPLE statically fails for every VM.
-> 
-> Gating the capability on host support for a resampling-capable VGIC (such as
-> vgic_present and VGIC_V2 or vgic_host_has_gicv3()) in addition to
-> (!kvm || !kvm->arch.vgic.no_irqfd_resample) would avoid advertising a
-> statically unsupported mode.  Commit "KVM: selftests: Check irqfd resampling
-> capability on VGICv5" also asserts that the /dev/kvm and pre-VGIC VM queries
-> return 1 and would need adjusting for GICv5-only hosts.
-> 
-> [Severity: Low]
-> Can this unlocked read of kvm->arch.vgic.no_irqfd_resample race with
-> kvm_vgic_create()?
-> 
-> kvm_vm_ioctl() handles KVM_CHECK_EXTENSION without holding kvm->lock or
-> kvm->arch.config_lock, while another thread running
-> KVM_CREATE_DEVICE(KVM_DEV_TYPE_ARM_VGIC_V5) writes no_irqfd_resample = true
-> in kvm_vgic_create().  Under CONFIG_KCSAN, these concurrent unmarked accesses
-> trigger a data race report.
-> 
-> Pairing WRITE_ONCE() in kvm_vgic_create() with READ_ONCE() here avoids the
-> data race.
+diff --git a/arch/x86/kvm/kvm_onhyperv.c b/arch/x86/kvm/kvm_onhyperv.c
+index ee53e75a60cb..f906fea19b0c 100644
+--- a/arch/x86/kvm/kvm_onhyperv.c
++++ b/arch/x86/kvm/kvm_onhyperv.c
+@@ -9,6 +9,7 @@
 
-A previously discussed, this is pointless. If userspace wants to shoot 
-itself in a foot by racing with itself, then so be it.
+ #include "hyperv.h"
+ #include "kvm_onhyperv.h"
++#include "mmu.h"
 
-> 
-> [ ... ]
-> 
->> @@ -1131,6 +1133,19 @@ bool kvm_arch_intc_initialized(struct kvm *kvm)
->>   	return vgic_initialized(kvm);
->>   }
->>   
->> +bool kvm_arch_irqfd_allowed(struct kvm *kvm, struct kvm_irqfd *args)
->> +{
->> +	/*
->> +	 * Plain irqfds work with all VGIC models. Resampling needs an
->> +	 * interrupt deactivation notification, which VGICv5 cannot
->> +	 * readily provide.
->> +	 */
->> +	if (!(args->flags & KVM_IRQFD_FLAG_RESAMPLE))
->> +		return true;
->> +
->> +	return !kvm->arch.vgic.no_irqfd_resample;
->> +}
-> 
-> [Severity: Low]
-> Does kvm_arch_irqfd_allowed() need read ordering against
-> kvm_arch_intc_initialized()?
-> 
-> kvm_irqfd_assign() calls kvm_arch_intc_initialized() and then
-> kvm_arch_irqfd_allowed() with no locks held and before entering irq_srcu:
-> 
-> CPU0                            CPU1
-> kvm_vgic_create()
->    no_irqfd_resample = true
-> vgic_init()
->    dist->initialized = true
->                                  kvm_irqfd_assign()
->                                    kvm_arch_intc_initialized()
->                                      reads initialized == true
->                                    kvm_arch_irqfd_allowed()
->                                      reads no_irqfd_resample == false
->                                      <-- bypasses -EINVAL
-> 
-> On arm64, the conditional branch between reading initialized and reading
-> no_irqfd_resample does not enforce load-load ordering, and LTO can also
-> reorder plain loads.  A racing thread can therefore register a resampling
-> irqfd on a VGICv5 VM whose resamplefd will never be signaled.
-> 
-> Pairing smp_store_release(&dist->initialized, true) in vgic_init() with
-> smp_load_acquire() in vgic_initialized() (along with WRITE_ONCE()/READ_ONCE()
-> on no_irqfd_resample) closes this ordering gap.
+ struct kvm_hv_tlb_range {
+ 	u64 start_gfn;
+@@ -89,6 +90,10 @@ static int __hv_flush_remote_tlbs_range(struct kvm *kvm,
+ 	}
 
-As above, this would be the result of userspace racing against things it 
-is doing itself. This would be bad software.
-
-> 
-> [ ... ]
-> 
->> diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-init.c
->> index 7050e274b7420..0ae1ed7cd210f 100644
->> --- a/arch/arm64/kvm/vgic/vgic-init.c
->> +++ b/arch/arm64/kvm/vgic/vgic-init.c
->> @@ -217,6 +217,9 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
->>   		 * time they will be correct.
->>   		 */
->>   		kvm_timer_init_vm(kvm);
->> +
->> +		/* VGICv5 doesn't notify KVM when an interrupt is deactivated. */
->> +		kvm->arch.vgic.no_irqfd_resample = true;
->>   	}
-> 
-> [Severity: Low]
-> Is this plain store to no_irqfd_resample, together with the plain store
-> dist->initialized = true in vgic_init(), properly ordered for lockless
-> KVM_IRQFD callers?
-> 
-> synchronize_srcu_expedited(&kvm->irq_srcu) during VGIC initialization does
-> not order kvm_irqfd_assign() because the irqfd path does not enter irq_srcu
-> until after kvm_arch_intc_initialized() and kvm_arch_irqfd_allowed().  As a
-> result, a concurrent KVM_IRQFD(KVM_IRQFD_FLAG_RESAMPLE) call can observe
-> initialized == true with a stale no_irqfd_resample == false on arm64,
-> allowing a resampling irqfd to attach to a VGICv5 VM, and the unmarked
-> accesses also trigger KCSAN data races.
-> 
-> Publishing dist->initialized with smp_store_release() (similar to
-> dist->ready) paired with smp_load_acquire() on readers, and using
-> WRITE_ONCE()/READ_ONCE() on no_irqfd_resample, would ensure ordering.
-> 
-Again, this isn't really needed IMO.
-
-Thanks,
-Sascha
-
+ 	spin_unlock(&kvm_arch->hv_root_tdp_lock);
++
++	if (!ret && kvm_memslots_have_rmaps(kvm))
++		<do something here>
++
+ 	return ret;
+ }
