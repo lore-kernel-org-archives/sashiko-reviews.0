@@ -1,176 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=91.207.212.86
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797612378;
-	b=xNuDHOlmV07lOC7dY/Ox5pqm1q8VEO407MD1fkElnDidL+dPg9ZUqeFmt2+TnK5qE9Ea
-	 2hheWJ4ptsvvzebAkWcs37AlkHPl7V80yEHrDDGHBiC/ChmHBJux6el4iUnamZOZ6d8S+
-	 K7T2kyB3BCvnnQtGxoJIAPtrGEN6z/OzKTa/wVcKlnVfSyVzpaW/M903lRt2N6ClXRFR+
-	 6k/au6W5BZceIZOFbT5Ruva22ZKB6jOYR0JWtfkJsETdqCd10//QLGLXbIX95OS1M8zZg
-	 Didp+svJ86vyGI+W7C7X2Y0FcDNqb2Hg/DQQG1QZ8T4CTc7CNDn1jDfQtTU7Mzld8NQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612378;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info;
-	bh=A3XJ8tqq9T+Wtyzh3l2LG0b7ckS2yc1ax8k6rufFKcQ=;
-	b=BGLcHrWM/i224Xkl/UWR3H8dHffcPSnsuXkjN0LuSw0MeQhSr+5w329t6Okni7BdbLR/
-	 uk8pBDyphuWbLZrMWHsgxTVoqoF1TaywGu666bmuEGp2qTYvKIbdOuhGWzn5xeCK9XP+H
-	 lGkJtH0dq6fVZL2iUGyYhKwlcJZ6nAxQLKiwGsp0i3DgM9RUXwWu/PShiZeRg41xA1MPc
-	 0SOZcTX9sMkR3p1aRKX7XLEWgsJOg5YahE7ICASqQcwF5srIvOxQRxcVLBgk4bgIc2Oz2
-	 mRT9i82ukxByclakW01cF+7Di/3ez0WP/OpG7PpEpPGIXNx6rbx8SIP9ls3N1WCLE+A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=imgtec.com;
-	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=bMhkhXNz;
-	dkim=pass header.d=IMGTecCRM.onmicrosoft.com header.i=@IMGTecCRM.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-IMGTecCRM-onmicrosoft-com header.b=QHoe4NXT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=91.207.212.86
-Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0543C606A682
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 16:46:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0543C606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797612481;
+	b=3jag/ptmS+4Mv2hut8qF3MnAuaqpBrkCOeHLuuFe0+r1F/dTxQssKE1tgu8nFZ/D5Kdo
+	 HpGm6L42jw8OPY/XMRkVLMfCO1083qWGNa78cg5iL/IhTxohfnaof5syQV/vOe4jA5ODB
+	 zOcU2XI4BdmsRhOtA8YPmaJXywSqhJzSPdqUzG2mtuy1odlg73EokZUH2W8gafEvKPtMI
+	 Pl7rxCTgYU78VWxvlhLXr0pTQCPsuxsOu64E2pQRG7X9emCJzptcdMe2+AImdevcAYFTU
+	 Nyhs0VRfMJ0ghakrDk3YmRhBpGq9m4s5fbnAH+dxayXk9JvtAix7ZJAr4MkqrYg3ejQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612481;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=3ckJVWcGY+mDVkMsCyiFGPCUANvdSe98BYPWbdAmbas=;
+	b=M2DerI0PcRLka/nk1krDneJ7pKKndhB3wkh0nafbBaF15jEVXVAA+OkcLvNs0UpMlnUP
+	 kVeAqtcj/F/J4YvaCf5vR4nYTuotcKpOuZMcEl/zX0WrZ2M8KbQLtU11bfVYlP8LRu9qw
+	 q5EfiS1mdfnjMwu9rqkOLWHYZDU2eHw+69u6SRhqmcujtMdZE2EknQTlNI4t/8GMxozMt
+	 Iy2RHk5zp2Ef2CBj+DQ/FOUgckFXZP4kkAYVG9D1DQaDroS8Pp0Y25L78QjHCcyLIxyla
+	 23Amq4G6coDpggSo6MYwSIbNhsASZP24j8Dw1OUKcSsntOK4iSoBBqKsWwxC7cmtDIA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uhly3myq;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11B79606A68C;
+	Fri, 18 Dec 2026 16:47:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11B79606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=bMhkhXNz;
-	dkim=pass (1024-bit key) header.d=IMGTecCRM.onmicrosoft.com header.i=@IMGTecCRM.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-IMGTecCRM-onmicrosoft-com header.b=QHoe4NXT
-Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
-	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BIEMmKt439798;
-	Fri, 18 Dec 2026 16:45:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-id:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	dk201812; bh=A3XJ8tqq9T+Wtyzh3l2LG0b7ckS2yc1ax8k6rufFKcQ=; b=bMh
-	khXNzUc76okzTpnOw3O74EsKt+MxS1wWduLNq+g8bQKyqHt7h2bU39mkw7rYNWA7
-	56vEgx1QDPdlWrPsJQ4t/+JZVhusO+ueuDQTiTV4Y7HFTX4lxoR4e4qZAEFZ0uRC
-	8qKejgmYt8TA37MQ2FVJH7clq3l99luPSsxTmU/7/ofDmKbRE9/z6V6RYiGbw1ui
-	Gn9v8FENochKkA2v6N4pe02SE6YHRZVyuot5W0j4T+LJi1ju6OQZw8YN6Bs/3pMB
-	8GU+SBT0dK4kAF+IwaiOnbQ5xKZmSIvd4n3Scz9dDHbTAR4LbYoCigK1WycpqjRn
-	h7rUhIqybYLYctw6HZQ==
-Received: from lo3p265cu004.outbound.protection.outlook.com (mail-uksouthazon11020107.outbound.protection.outlook.com [52.101.196.107])
-	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jgwdwn8hm-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT key_exchange=secp256r1);
-	Fri, 18 Dec 2026 16:45:56 +0000 (GMT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uoXtKANEgFFrMizf/yjzvowWS0RvEE8LwzTDdJvezy15QeVKuq1j8d0rUsrIKL9+gHdIA3pzckVnrma1hMb5aQkHfGoiCJexxq7oBaEhL5Fxn/X+J0g9zekYlx7qRVDVUcjpggFPf32ONuc6ao7Scm2nw01ydB/7rk05Lf/9nUzMdpmoHR87EMJUsFk4s53C/yeVtXbxMMSlMilrPy6HKgjKKIG/NWzJ25KCgjBhoLLidZ5RD3/8n6cKZwPc3WOUWv/fUp6dlAFOsZwn7RTY7SMoY6xWSryJWeeX4Ywz+lV2HTsqUEzjljRCawoea351xS3AHDl4X3a/DoOAe8UCaw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=A3XJ8tqq9T+Wtyzh3l2LG0b7ckS2yc1ax8k6rufFKcQ=;
- b=DdKO1GilBroY8R5DVNkJ5OddIibPJXCJTMLRvOtw7+RFDSrhnp6UMQCWp+jhr3rlpaAborMYEZruAVm0GqZMNyAljLK/FaA1uvpXVd2DdHI4RCrClhyU1XvEsG+6hvmy+pGXk1OIacQRUVUl7xEvZT62bDOJ3MsYR1d8pAmy1Mhtt3BvC1Qvt910MaaKSkwro43X73CUsZ90HUKNUYbMWxdhzQU8KBmLYDqeZjk6nh4CSWMRLa/suYorsyYe5s15nl6H+zfqNayftXk/IEBGxMXWoH1+lv+vtaOkcVp0LK752aFzOPeaQV1q21ymqawd8aseuyg2jpLQiTKhcISMBQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=imgtec.com; dmarc=pass action=none header.from=imgtec.com;
- dkim=pass header.d=imgtec.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=IMGTecCRM.onmicrosoft.com; s=selector2-IMGTecCRM-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=A3XJ8tqq9T+Wtyzh3l2LG0b7ckS2yc1ax8k6rufFKcQ=;
- b=QHoe4NXTQKwwz8NmQxF+1TOO1u8FAvdHXKw3cRTEiUTDN4ycG7iTkwjs/tfBmGnmPUMSuAMvFjEPxaTQJ9JmbiVkHdOP4ATefO8GL+82uXV8WU03S+DxhrXwKKZMcWSS2p8FZ/fqFpOxspJj9hDCpeswFOWxlJ/8bFbr5Iqtho0=
-Received: from CWLP265MB7087.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1fc::8)
- by CWLP265MB1763.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:5e::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.7; Fri, 18 Dec
- 2026 16:45:54 +0000
-Received: from CWLP265MB7087.GBRP265.PROD.OUTLOOK.COM
- ([fe80::a05d:838f:e345:fae4]) by CWLP265MB7087.GBRP265.PROD.OUTLOOK.COM
- ([fe80::a05d:838f:e345:fae4%5]) with mapi id 15.21.0755.006; Fri, 18 Dec 2026
- 16:45:54 +0000
-From: Alessio Belle <Alessio.Belle@imgtec.com>
-To: "ipedrosa@redhat.com" <ipedrosa@redhat.com>
-CC: "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-        "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
-        "sashiko-bot@kernel.org" <sashiko-bot@kernel.org>
-Subject: Re: [PATCH] drm/imagination: Add IMG BXE-2-32 as EXPERIMENTAL
-Thread-Topic: [PATCH] drm/imagination: Add IMG BXE-2-32 as EXPERIMENTAL
-Thread-Index: AQHdjttXQmo2PNlSW0Cj/73wknlreLdi4uGAgAAd5YA=
-Date: Fri, 18 Dec 2026 16:45:54 +0000
-Message-ID: <efa9f832b1e5b54f7e7c22ae3a9c548e9ff4729e.camel@imgtec.com>
-References:
- <20261218-b4-powervr-rogue-experimental-v1-1-9139831c19e9@redhat.com>
-	 <sashiko-outbox-277330@kernel.org>
-	 <afd7a230-05fc-4ffc-9fc0-c5c0b8f6ca75@redhat.com>
-In-Reply-To: <afd7a230-05fc-4ffc-9fc0-c5c0b8f6ca75@redhat.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=imgtec.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CWLP265MB7087:EE_|CWLP265MB1763:EE_
-x-ms-office365-filtering-correlation-id: 01b10b69-7f2b-4427-5200-08df5d2661f3
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|56012099006|4143699003|261009223027099003|38070700021|18002099003|22082099003|261028144727099003|261026140227099003|261022075727099003|261022105027099003|10067099003;
-x-microsoft-antispam-message-info:
- trHXh5R5lYHdVS5rs7+oN0KoWMxUN2YtFnauAlhL3g3u03frVuahqfiqgvJSKd17T4b4uw6wf22BnsAqH751tuqSdbq8L4tmDx8jpPy4CAave8R6N6BV7rOsMW2Ldm9Zi9/ojBhxOfRpQGQUXl7JXEcN9cblINqSnHyaMxIMUeiSexXb3iWxR4uL8i9bMvePXkWi1W8B7WRxyyg+wX0+vZoqJUjGaY74a0f7p2MESGkzE5KGOYR2Q6OHcE1T3MoHmIe+Ssjh1LeARuyUd8dW3bMdtcLaOyUmcwXufe3rrGXRwIvxVr71Ttkp+Khy6nomxdkWtIDdoTohjSkNaYJjohrD+O87Tr+xSn/1CgNDwJ6G+CTSe+Xb2dygTVbqtJYGv4Nv6xewHEVquKmdsVEVuaLLFntQSYE7N6zfVHWn9UH9lmYNipZ8mCJHZWl0A0KT4mBW1sbp45+bXeBv0keGBQNgvNbKQxhkc9l8Ym0PDolvWTuHa7VD8zsjiMcc6B/1hUFcllDk5b6qJqQhrkM7Rp3esi2wr3yRVlcZJRker4h57IGsdibE8b62IqM5tmyuuQZex7eOEh2SsrauQ6RP5+VXBbUh0xmYQAi4VqGPT2xbCiGrWd7bHp27CG1m8R6TPrH3MmSTSzy8ayVUWOWvqaduQAXpUuVEM/3ey0lPMFpgaJaTOLjM5fPomp0blIUAfCwjpIJ78kj7V2/FdrtaeTSt7OUVQizddDYFrj/Kklc=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB7087.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(56012099006)(4143699003)(261009223027099003)(38070700021)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261022075727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?TGlYN2F6VlMxLzVPUithcERHd3hzbjlmWmpMZEh1dFUzRFFzZnNwM1BiaHYv?=
- =?utf-8?B?ZHVGbGZOU1l6dVZIaXRxOEh6TDRZU3JWdUt1bUtqQVVQcVpJd2tWamIvOXBE?=
- =?utf-8?B?d3grZWlYSmJtVlFNMzNjZlQrNTlWRGVhUTcxT09OZGtGUkx6bDRDVThxRzBy?=
- =?utf-8?B?MEJzM200MkVaVHc0U3RHNEp3clk0REJhUERRWUJvb2Y4ZlYwL0tZRzZJS3Z6?=
- =?utf-8?B?djJBZHNXT1JveC95UTZnekY4b3NaVWE4LzNrTkhvREUvUWw3aUhySitIL0pi?=
- =?utf-8?B?Ty9oQjYxOGIwNFdGQjlMS3JlcklOMGhVSWltcGM4aHg2cHh2cnJSNVBsTFc3?=
- =?utf-8?B?NkVOYjZ5RFY1R0dtQW1OY3h1dmUyOCsxbmxtZitWbEprdFU3OHVhc0tNY1Az?=
- =?utf-8?B?Tmo0SDR1NXhQa2Z6QlVnUGFaYjFhRGZwOGs3MEFLeXkzMC83UjlVM3gyZUhp?=
- =?utf-8?B?aEZzVk4weFpvZXAzeHMrYTQ5VXZMMGdPWFBVWUYybWZXeWd5MjFhY3VRRlhR?=
- =?utf-8?B?NVRscHo5bHYzMGkxMW9acXFGMlBXck1kQzNXMWVzcTVUblNnUTYzQ1J5L2Ez?=
- =?utf-8?B?dkZWRy9kcVZrb0Vsam9XUWszcEduUFd5SjdLT2FVOGJETUZmS3pPRmR0ZWtU?=
- =?utf-8?B?VHpNWnBBajg0RU1JeEdEdHRiUUJ5TjlDTFhXcU1NUWZkV1VCZGRKUDZKUU1Q?=
- =?utf-8?B?Qmo2YUdhZTl2eU9jUlY4NXZoSUNQY2t5dG1vZlhYWm13RmFMeHhrWklUcEJZ?=
- =?utf-8?B?b0h4aGxDYjBJYStucEJ5SnpqTTZBQUhiM1A2R1k5UVY2T0Z5RmIzN0Z2enJH?=
- =?utf-8?B?UUNHYzdYd0hzdWYyd281VnZPMHo3YkcwYnlReHBacVNsWUlhZXJUYU5jL3Mw?=
- =?utf-8?B?U1NkZlIwcUZtMk00cWxxK00yR1NSSGplWEQzdVl3eWd0b0hsNVBkV1VqaFc2?=
- =?utf-8?B?cG5ybzNKVnJjZ3E0Vko2ZHVXUUx4RlQxZmpDUysxUjFnYTdyQ2lvOWlubjlE?=
- =?utf-8?B?emJISVplaXhubEZqZDNoMmpxazRDY1R6bDQ0K21qaWZ2dlhBS0ZSdWlHYmtR?=
- =?utf-8?B?b0hQekpWOHgwbjhIYXVZQlI4V3Y2N1lIUmF4bU5mU0w5Y09LNmlRR1pyTzBv?=
- =?utf-8?B?dXlBYVZyeWZCVXNQRzJmc3VHcWhVdDNnTUZRbGVYQU1VbkFuU21uZUFmMlRO?=
- =?utf-8?B?R3AwT0NTM3g1L2pZVlhzTWxzZlUzR0cwaHZOU2JwVUNTdWx2dzg1NVkxejZP?=
- =?utf-8?B?dlVhY0FldUVOT0UrRlpJWlFDRUhwSVRjVzZMNFZZeHFhVDlnL3dVdm5WN0la?=
- =?utf-8?B?Y1lmRTZsK2NQK05Jcy9IMTdmK2RYUjc2cEdPZWM2YkJneTBIbjYrbFdkWlNu?=
- =?utf-8?B?ejlSQUtocTRDVlVQRkRicDNTenF4bDlkR3QvUGhwWFY5M3I1aHJqOHdlU3ZD?=
- =?utf-8?B?ejVVRkJBNDUrVVR4UkVXbnRnOENhRGFPNTExZGhBcTUyZ3ZmaW5sYVRFQjBn?=
- =?utf-8?B?RG1mWmtEMHFsVEdrT1ZqL2hXbk83ZVp3MUdhRi9ac2gwazA0bjE3YWh5bHdu?=
- =?utf-8?B?ZTk0VSs0RmdCazZod0RLbG82YVp0TkRKcTd4NFdqc0NpL1RibkI5K1FaNVA3?=
- =?utf-8?B?NUpadnhUMmtiZGU3T1ZVaXVoSi9IVlpQdkJseXFqN3IrdC9Oc2QzUFNkODJO?=
- =?utf-8?B?WWtsTFdBb1l6aThTQkxyRnI2cmlGaTlZK3pESk5pNnFxTFZvYjQ3UE9kcEZi?=
- =?utf-8?B?cTdRM1hMRktxUDMxZmZyQUZ0ZnlWZGFMc3JkellsSTB2QnhKUlY0TXBqOW4v?=
- =?utf-8?B?cHIvenlDODQ1S1lYVVdzTTMvMXIvdWlWSXZ0dlBFanVmbnI1SlpBS0lDUXlB?=
- =?utf-8?B?ckdSVVBaOEUvNmlDWGU1ZEttSEoxWWZDWXpISTdDM0E4aWEwMFdOUGUvR05O?=
- =?utf-8?B?ZE52c2NvaXlKckhaUEt0QzA5bGJDWmxzNEtpbS9Za2sxdlMxLzZXeDh6ZDF1?=
- =?utf-8?B?UHR6UWtMV2J5M3VSZTNsNGJtVSt3Z2xBeWtIaVdlNVZiUUFTaVFVY2JWdmRl?=
- =?utf-8?B?MUNGMlV1MjFkSU9XU29EZ3dPK2d5d0VOdmZ3TUJYZUY1bVhkK1dYaStTbHJa?=
- =?utf-8?B?RjRpZDJnOTJzYzV5anRET3FTb2s4cjFscFdFWG0rMXZ6RjNsTDNIV0JPNjE0?=
- =?utf-8?B?Q2dKYUFyRW9RRmE4UVJzWG5ZNTZkQjZVMTE2MjN1cXNnUmVNZndhTGdQRmdJ?=
- =?utf-8?B?cEJIWkIwKzJOcG1nVmpLUGRwcmg1S2lFc1UwQXJkb3k1dFloOFRXMTFlTE15?=
- =?utf-8?B?UTBLUnJxMGUwTS9ObU1lY01lczhUME5Calpta0lnMGxzeDlzclU3VjRwLzNZ?=
- =?utf-8?Q?FRsCXhpZEu+Dfuy8=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <CD1B82436F6936458637D0A001C7A8E8@GBRP265.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uhly3myq
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B7BAA1476;
+	Fri, 18 Dec 2026 08:47:56 -0800 (PST)
+Received: from [10.0.136.87] (M0PRX50XMG.cambridge.arm.com [10.0.136.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B0EF63F86F;
+	Fri, 18 Dec 2026 08:47:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797612479; bh=GfnBec1ju9XqZo23q2K4AnvTbxOpEZYos68go4Bdopo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=uhly3myqthuFhi+0Qf9LA1KTQm4BfiugNmroIxknD3/iB9+YEnpvWWtxwI7waXwwW
+	 J2oSSVvdD2o4m0M3sJCcMorSmxoIYIUcfsuCUkTR8Yc9H0+7qMzwpHjB5v9XkEpwlH
+	 wvxG+408pMXUSWChURlp40ZiYcQ0/SzHHrA8zS50=
+Message-ID: <a5c09326-d587-4b5a-9be2-bdf03ad3079b@arm.com>
+Date: Fri, 18 Dec 2026 16:47:57 +0000
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -180,54 +53,178 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
-	JfZHgC8PWQGJz9c1PsWn8FVfTzatE53DwSV4Ycm3VYRY8IOUVL/9ZbWNv8gVVqeark8j3ssHvbvrk6U9f4OdSQymxzOoDUwn5a8/Olww4nOVeJlcxnxeeDpmOfUio4ZymgYPRulVRN+DcgQNx8FredlbCwRWEZrS88YIVdGVSvFsTuS/7Yue6d2DnC0SNjuH7AQ8J2AKwKRpHFOTsXUY6/bM+xLoc8DSLinbfZx18FhGg+J08oL3WmjW0zlG423hpupT6SzuKaiuffHxoRnIsVU5cgCKvlVsGTCzubBwJ8IMTXrmM9+8YI3Ca/7oxBEM56tnErcM6eYX7Aeug07Y7w==
-X-OriginatorOrg: imgtec.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB7087.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 01b10b69-7f2b-4427-5200-08df5d2661f3
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 16:45:54.3212
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 0d5fd8bb-e8c2-4e0a-8dd5-2c264f7140fe
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: +qb8Xtv43pagcbPSR1gMoqggNdw+sQ9V0i/0TKkgXSBWvWbdbSIFo4UAg2a3ZHYcrpgtYC6M5coIzA0W9oAmahAqYqe/TJX24lkqxyDAmdw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWLP265MB1763
-X-Authority-Analysis: v=2.4 cv=W6+txhWk c=1 sm=1 tr=0 ts=6b256344 cx=c_pps
- a=k03N3sm8qWlSgGeJ0GcUtQ==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=NgoYpvdbvlAA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22 a=20KFwNOVAAAA:8
- a=VwQbUJbxAAAA:8 a=WaxHBEQvZCq9onI4VjUA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: zVIAzzkx1OvnF8WB7D4zery8KCJT3V_N
-X-Proofpoint-GUID: zVIAzzkx1OvnF8WB7D4zery8KCJT3V_N
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2NiBTYWx0ZWRfX50tu1gGYgCrg
- g3eGZCWqkk7MK4VnoajPqWUYQOoR/UVbKGPpTG39upxK3jqOZg8vTv6ge218PlxoaRSllHWEdp2
- k+Gojdi0NgsEIeQqsh8JyOZA+NQQV6Mt6y++NvjEmL94DZWz0Mcxyz5fUfo1eiJojCCx3NW3CE2
- o1kfbOrrhl1unyyW+YIkly6M+PAqrpd8Uu/zUZKmCANKP+XQ/LWuJztvpVC8kVejhB+5Jq3BmFC
- hsTBuqZFkzgPU/bgSXQbjVtUuKU9ZfAlT4pA1eg3a86riq+JLehXs6etNGqcyyBmvcVNqoRyhkR
- ao+5+uTD7GAMprMXtxMREG9lVuRr+1iRAx7un99ehhBm4a7vHN6QcuV+QKM4KWgpkmtBFfag0C0
- +fS5HtbDpk1rGC7PpceZ4PuDXkP7phwmOw52x+dav+3CotcXSsHA3TbNhR6NoKncaMWYJg4/mbA
- 99dTt72mow7nlrfW/tA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2NiBTYWx0ZWRfX3Ac+pZ0llaXw
- tEC251dj0bwaMPYlLbC9iKU+9+S7qvs/ncP70Z3lL2/oqAdSWvWeMrXk8/331D5c+Iec9wvl3lL
- 2DrxRA4BZUV5E8asp98DdcfLLjtYFVI=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 09/10] KVM: arm64: vgic-v5: Report irqfd resampling as
+ unsupported
+To: sashiko-reviews@lists.linux.dev
+Cc: kvmarm@lists.linux.dev, kvm@vger.kernel.org,
+ Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
+References: <20261218-kvm-vgicv5-fixes-v2-0-99358ca7fa6b@arm.com>
+ <20261218-kvm-vgicv5-fixes-v2-9-99358ca7fa6b@arm.com>
+ <sashiko-outbox-278117@kernel.org>
+Content-Language: en-GB
+From: Sascha Bischoff <sascha.bischoff@arm.com>
+In-Reply-To: <sashiko-outbox-278117@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-SGkgSWtlciwNCg0KT24gRnJpLCAyMDI2LTEyLTE4IGF0IDE1OjU4ICswMTAwLCBpcGVkcm9zYUBy
-ZWRoYXQuY29tIHdyb3RlOg0KPiBPbiAxOC8xMi8yNiAxMTozMywgc2FzaGlrby1ib3RAa2VybmVs
-Lm9yZyB3cm90ZToNCj4gPiBXaGVuIGV4cF9od19zdXBwb3J0IGlzIGVuYWJsZWQsIHB2cl9yZXF1
-ZXN0X2Zpcm13YXJlKCkgcmVxdWVzdHMNCj4gPiBwb3dlcnZyL3JvZ3VlXzM2LjI5LjUyLjE4Ml92
-MS5mdyB2aWEgcHZyX2J1aWxkX2Zpcm13YXJlX2ZpbGVuYW1lKCkuIEV2ZXJ5DQo+ID4gb3RoZXIg
-QlZOQyBsaXN0ZWQgaW4gcHZyX2dwdV9zdXBwb3J0X2xldmVsKCkgaGFzIGEgbWF0Y2hpbmcNCj4g
-PiBNT0RVTEVfRklSTVdBUkUoKSBlbnRyeSBpbiBwdnJfZHJ2LmMuDQo+ID4gDQo+ID4gV2l0aG91
-dCBpdCwgbW9kaW5mbyBvbWl0cyB0aGUgZmlybXdhcmUgcGF0aCwgc28gaW5pdHJhbWZzIGdlbmVy
-YXRvcnMgd2lsbA0KPiA+IG5vdCBidW5kbGUgdGhlIGJsb2IgYW5kIHByb2JpbmcgZnJvbSBhbiBp
-bml0cmFtZnMgZmFpbHMgaW4NCj4gPiBwdnJfcmVxdWVzdF9maXJtd2FyZSgpIHdpdGggLUVOT0VO
-VC4NCj4gDQo+IFlvdSdyZSBhYnNvbHV0ZWx5IHJpZ2h0LCBJJ3ZlIGFkZGVkIHRoZSBtaXNzaW5n
-IE1PRFVMRV9GSVJNV0FSRSBkZWNsYXJhdGlvbiBmb3IgdGhlIEJYRS0yLTMyIEdQVSAoMzYuMjku
-NTIuMTgyKSB0byBwdnJfZHJ2LmMuIFRoZSB1cGRhdGVkIHBhdGNoIG5vdyBpbmNsdWRlczoNCj4g
-DQo+IE1PRFVMRV9GSVJNV0FSRSgicG93ZXJ2ci9yb2d1ZV8zNi4yOS41Mi4xODJfdjEuZnciKTsN
-Cj4gDQo+IEknbGwgaW5jbHVkZSB0aGlzIGluIHRoZSBuZXh0IHJldmlzaW9uIG9mIHRoZSBwYXRj
-aCBzZXJpZXMuDQoNClRoZXJlJ3Mgbm8gbmVlZCB5ZXQgLSB0aGF0IHdpbGwgYmUgcGFydCBvZiBt
-b3ZpbmcgdGhlIGNvcmUgdG8gZnVsbHkgc3VwcG9ydGVkLg0KVGhlIHBhdGNoIGxvb2tzIGdvb2Qg
-YWxyZWFkeSBhcyBpdCBpcy4NCg0KVGhhbmtzLA0KQWxlc3Npbw0KDQo=
+On 18/12/2026 15:57, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] KVM: arm64: KVM_CAP_IRQFD_RESAMPLE advertised on GICv5-only
+>    and no-VGIC hosts
+> - [Low] KVM: arm64: missing read ordering in kvm_arch_irqfd_allowed()
+> - [Low] KVM: arm64: data race on no_irqfd_resample in
+>    kvm_vm_ioctl_check_extension()
+> - [Low] KVM: arm64: missing load ordering in kvm_arch_irqfd_allowed()
+> --
+> 
+> commit 4e746b820e056bce49d6fc8f7316c3cecf811725
+> Author: Sascha Bischoff <sascha.bischoff@arm.com>
+> 
+> KVM: arm64: vgic-v5: Report irqfd resampling as unsupported
+> 
+> This commit records no_irqfd_resample on VGICv5 creation, uses it to report
+> KVM_CAP_IRQFD_RESAMPLE per VM, and rejects resampling irqfds in
+> kvm_arch_irqfd_allowed().
+> 
+>> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+>> index 6db64bf201feb..1c748492a4bbd 100644
+>> --- a/arch/arm64/kvm/arm.c
+>> +++ b/arch/arm64/kvm/arm.c
+>> @@ -410,6 +410,9 @@ int kvm_vm_ioctl_check_extension(struct kvm *kvm, long ext)
+>>   	case KVM_CAP_IRQCHIP:
+>>   		r = vgic_present;
+>>   		break;
+>> +	case KVM_CAP_IRQFD_RESAMPLE:
+>> +		r = !kvm || !kvm->arch.vgic.no_irqfd_resample;
+>> +		break;
+> 
+> [Severity: Medium]
+> Should KVM_CAP_IRQFD_RESAMPLE return 1 on hosts that cannot create a
+> resampling-capable VGIC?
+
+This adds in complexity that isn't needed. KVM supports resample on 
+arm64, so until a vgic is created that remains true. After creating a 
+vgic it might be unsupported. Why add this pointless complexity?
+
+> 
+> On a native-only GICv5 host without ARM64_HAS_GICV5_LEGACY, vgic_v5_probe()
+> registers only KVM_DEV_TYPE_ARM_VGIC_V5, and on hosts with !vgic_present no
+> in-kernel VGIC can be created at all.  In both cases, querying
+> KVM_CAP_IRQFD_RESAMPLE on /dev/kvm (where kvm is NULL) or on a VM fd before
+> KVM_CREATE_DEVICE returns 1 even though KVM_IRQFD with
+> KVM_IRQFD_FLAG_RESAMPLE statically fails for every VM.
+> 
+> Gating the capability on host support for a resampling-capable VGIC (such as
+> vgic_present and VGIC_V2 or vgic_host_has_gicv3()) in addition to
+> (!kvm || !kvm->arch.vgic.no_irqfd_resample) would avoid advertising a
+> statically unsupported mode.  Commit "KVM: selftests: Check irqfd resampling
+> capability on VGICv5" also asserts that the /dev/kvm and pre-VGIC VM queries
+> return 1 and would need adjusting for GICv5-only hosts.
+> 
+> [Severity: Low]
+> Can this unlocked read of kvm->arch.vgic.no_irqfd_resample race with
+> kvm_vgic_create()?
+> 
+> kvm_vm_ioctl() handles KVM_CHECK_EXTENSION without holding kvm->lock or
+> kvm->arch.config_lock, while another thread running
+> KVM_CREATE_DEVICE(KVM_DEV_TYPE_ARM_VGIC_V5) writes no_irqfd_resample = true
+> in kvm_vgic_create().  Under CONFIG_KCSAN, these concurrent unmarked accesses
+> trigger a data race report.
+> 
+> Pairing WRITE_ONCE() in kvm_vgic_create() with READ_ONCE() here avoids the
+> data race.
+
+A previously discussed, this is pointless. If userspace wants to shoot 
+itself in a foot by racing with itself, then so be it.
+
+> 
+> [ ... ]
+> 
+>> @@ -1131,6 +1133,19 @@ bool kvm_arch_intc_initialized(struct kvm *kvm)
+>>   	return vgic_initialized(kvm);
+>>   }
+>>   
+>> +bool kvm_arch_irqfd_allowed(struct kvm *kvm, struct kvm_irqfd *args)
+>> +{
+>> +	/*
+>> +	 * Plain irqfds work with all VGIC models. Resampling needs an
+>> +	 * interrupt deactivation notification, which VGICv5 cannot
+>> +	 * readily provide.
+>> +	 */
+>> +	if (!(args->flags & KVM_IRQFD_FLAG_RESAMPLE))
+>> +		return true;
+>> +
+>> +	return !kvm->arch.vgic.no_irqfd_resample;
+>> +}
+> 
+> [Severity: Low]
+> Does kvm_arch_irqfd_allowed() need read ordering against
+> kvm_arch_intc_initialized()?
+> 
+> kvm_irqfd_assign() calls kvm_arch_intc_initialized() and then
+> kvm_arch_irqfd_allowed() with no locks held and before entering irq_srcu:
+> 
+> CPU0                            CPU1
+> kvm_vgic_create()
+>    no_irqfd_resample = true
+> vgic_init()
+>    dist->initialized = true
+>                                  kvm_irqfd_assign()
+>                                    kvm_arch_intc_initialized()
+>                                      reads initialized == true
+>                                    kvm_arch_irqfd_allowed()
+>                                      reads no_irqfd_resample == false
+>                                      <-- bypasses -EINVAL
+> 
+> On arm64, the conditional branch between reading initialized and reading
+> no_irqfd_resample does not enforce load-load ordering, and LTO can also
+> reorder plain loads.  A racing thread can therefore register a resampling
+> irqfd on a VGICv5 VM whose resamplefd will never be signaled.
+> 
+> Pairing smp_store_release(&dist->initialized, true) in vgic_init() with
+> smp_load_acquire() in vgic_initialized() (along with WRITE_ONCE()/READ_ONCE()
+> on no_irqfd_resample) closes this ordering gap.
+
+As above, this would be the result of userspace racing against things it 
+is doing itself. This would be bad software.
+
+> 
+> [ ... ]
+> 
+>> diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-init.c
+>> index 7050e274b7420..0ae1ed7cd210f 100644
+>> --- a/arch/arm64/kvm/vgic/vgic-init.c
+>> +++ b/arch/arm64/kvm/vgic/vgic-init.c
+>> @@ -217,6 +217,9 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
+>>   		 * time they will be correct.
+>>   		 */
+>>   		kvm_timer_init_vm(kvm);
+>> +
+>> +		/* VGICv5 doesn't notify KVM when an interrupt is deactivated. */
+>> +		kvm->arch.vgic.no_irqfd_resample = true;
+>>   	}
+> 
+> [Severity: Low]
+> Is this plain store to no_irqfd_resample, together with the plain store
+> dist->initialized = true in vgic_init(), properly ordered for lockless
+> KVM_IRQFD callers?
+> 
+> synchronize_srcu_expedited(&kvm->irq_srcu) during VGIC initialization does
+> not order kvm_irqfd_assign() because the irqfd path does not enter irq_srcu
+> until after kvm_arch_intc_initialized() and kvm_arch_irqfd_allowed().  As a
+> result, a concurrent KVM_IRQFD(KVM_IRQFD_FLAG_RESAMPLE) call can observe
+> initialized == true with a stale no_irqfd_resample == false on arm64,
+> allowing a resampling irqfd to attach to a VGICv5 VM, and the unmarked
+> accesses also trigger KCSAN data races.
+> 
+> Publishing dist->initialized with smp_store_release() (similar to
+> dist->ready) paired with smp_load_acquire() on readers, and using
+> WRITE_ONCE()/READ_ONCE() on no_irqfd_resample, would ensure ordering.
+> 
+Again, this isn't really needed IMO.
+
+Thanks,
+Sascha
+
