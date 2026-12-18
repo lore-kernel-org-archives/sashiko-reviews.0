@@ -1,50 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598991;
-	b=V32G9B99FvvvNrGINvgJfsrFD9nCnSISKKLrbt2p13/gG+saoFaFk4DcLWrF2E0WIlSB
-	 vHrfYl/EVsmeQ0NEjm1Xt/jjQIBsV+k+WUSZRfyIEvxGpe1DAf9ihU7xaLD6CymvajSbC
-	 OHI6Qb5a1+EchO2ioj6Ryz/dKJE64kTq4YHqqWzpcQssbbCZKRcOZ39c3qDCK928kLuz/
-	 Jai++oyE90ZOFHTMdqyWibP0etT/V5UywuoaTWgeszNwf1CpqsrJdKmSr4AxLiMJBUXCi
-	 QsdWXWem4GTqb5DNA9SHBC5bGtQfBVmkrGo7Oq49tGUPxTGkZczKnmTAHOt7STSn4hw==
+	t=1797599634;
+	b=SW4WFvptNvhZUwf3yDGM2iCavrpAaSi/Dl61VG37A71OMSnedLozRU6R/5orgEF12hlT
+	 mWE2J+Zfg1dmuYnv5HfPXfsWBpcph70U7ofG4DJu2kevJl3WboR/Zl2DEfqaNW2CTuC2e
+	 ATAjTSBRRFTHe/5C/hmaCj5x3sXVT+jSyTHtzvMr3iYo7lclCCMjegplOE2L/lEkeB9Hi
+	 BggNp5lM9WHPnVPi+3EjKefckcE3XE9lg85MIlJ4G9x8SV6WR+QW4bwFo7r2IeMcyiA5Y
+	 WUnVrXZQE53jI8J9tWf0MV1M1jS29LWcagtJbUuXib65MizAk08wkO6GLkH9B3oe1Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598991;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=blnQuBnBS251tlXJi7pNnYH6zjn2UsrFuBGKUkjBguo=;
-	b=xDZgWRy2SV9ER5ly76RvS83acGihbYCdo513WAK/GJMEuNWnArP+yY53AWoOvL4yP8P7
-	 HtzhrDmvpCQygZMF66vWrFAtt0kP9skjSU9fc/96JTQYDAeBu/Ey5+TaGqYENAFxfkst3
-	 c7dSyvdb/DbLAxSx9kRYX9TjwTAmOuWTyvVOZPdYFt54esigmQmKko4O4ceyBIMW/HLoz
-	 YgpGsxV9KhCraz7WBLXBA+J2TgT8uyBS0v9Q16ta3spCZ+RiN1dXXPVHROsE0LVkgfbdY
-	 9ox9a62xljO094PtYecMINqmnLQ12K6NJwWkLwxH5S/uf+RCUuBwJDrGnlghUGTIziw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599634;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
+	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Type:Content-Disposition;
+	bh=mFaK84efU0hSnJ/03Ag4H0P2Raw7r1GxXzbYCJAZibo=;
+	b=mJpypbW5Cx93cghan7frg+w6Jt65mHM6xIxFQtBB1hD12HOb1WBbQgprTzzrqw08R+IX
+	 7hI7D2D1K7+cJkLnby1nky0CL5+yBoj/PY6ho2YkAd8/CLl46enWO1UzjxJMx9A1nQ3O/
+	 o4rX31WlGa4youaQh1qdRKSaJgSRgs6n+Mwb5W3EUxGeQ3CiN3BO3HrPHOETC/bqSj4op
+	 7x/FJIcoh2IErFYUSniREfJtBic7WfT16kI3yYlYJFD9JHBVCG+Ez/J/OnQYSXDPOEp1L
+	 vptOnNFckoox5pA9zWNdQ12myVKrzveYq7g/4OCWjJ17ZZwgUg6v6jCmTNg9+8FdmNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Vokgutna;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Uo9l84/M";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 538A6606A6A8;
-	Fri, 18 Dec 2026 13:02:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 538A6606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29802606A32D
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 13:13:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29802606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Vokgutna
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=blnQuBnBS251tlXJi7pNnYH6zjn2UsrFuBGKUkjBguo=;
-	b=Vokgutnas9YKF36jonvwv29KhtF7TZ0zn0A2CzDJsSQjMCWhzrC/0PqV/d8cby
-	bUK9hovIDg/sEUlJ95XHCixkoqNJ0Hht5t9DlRYx2ZwueaVSbeU/2YPS8aJupLvH
-	4Uwow3SRA3MuDICYUHVBn3uFLUGkJ2zV7CXyQg/Uvka4k=
-Received: from [IPV6:2409:8951:5e1a:701:3fcf:3aae:9640:4cbe] (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgCX1pD_LiVru8NfMg--.21146S2;
-	Fri, 18 Dec 2026 21:02:55 +0800 (CST)
-Message-ID: <d3ad237d-4d5f-43c7-b283-b007b56cd15b@163.com>
-Date: Fri, 18 Dec 2026 21:02:55 +0800
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Uo9l84/M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797599631;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=mFaK84efU0hSnJ/03Ag4H0P2Raw7r1GxXzbYCJAZibo=;
+	b=Uo9l84/MK6ikCqz8fbK4KBgux8WiQhS3ST20W/bE5XM3w8BBuDUj5FWGP0xgiIu9BnKN+o
+	4oc0DmE9aq7bal/XxIdazLT7peHiW5fRPNesqF1smsLIOObzVWPWVdSIAiGPr5DL4b7uSm
+	ReKhArGEHz7XEb7EA4MwVDAG+zGUY1o=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-375-QtKfNNSIPAirPiRw2ol5qQ-1; Fri,
+ 18 Dec 2026 13:13:49 +0000
+X-MC-Unique: QtKfNNSIPAirPiRw2ol5qQ-1
+X-Mimecast-MFC-AGG-ID: QtKfNNSIPAirPiRw2ol5qQ_1797599628
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 0A41019541A8;
+	Fri, 18 Dec 2026 13:13:48 +0000 (UTC)
+Received: from redhat.com (unknown [10.44.48.34])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 82B791801978;
+	Fri, 18 Dec 2026 13:13:45 +0000 (UTC)
+Date: Fri, 18 Dec 2026 14:13:43 +0100
+From: Kevin Wolf <kwolf@redhat.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: virtualization@lists.linux.dev, "Michael S. Tsirkin" <mst@redhat.com>,
+	Eugenio Perez <eperezma@redhat.com>, jasowangio@gmail.com,
+	pbonzini@redhat.com, stefanha@redhat.com
+Subject: Re: [RFC PATCH 2/3] virtio-blk: Support long serials
+Message-ID: <ayUxhyICmABbpr36@redhat.com>
+References: <20261216220002.165095-1-kwolf@redhat.com>
+ <20261216220002.165095-3-kwolf@redhat.com>
+ <sashiko-outbox-274093@kernel.org>
+ <ayPus0DFTi_IPNCG@redhat.com>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -54,79 +81,141 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ntfs: remove unused ntfs_pidx_to_cluster()
-To: sashiko-reviews@lists.linux.dev, Kyungjae Lee <holyting07@gmail.com>
-Cc: ntfs@lists.linux.dev
-References: <20261217145211.213495-1-holyting07@gmail.com>
- <20261218115541.390088-1-holyting07@gmail.com>
- <sashiko-outbox-277533@kernel.org>
-Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <sashiko-outbox-277533@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgCX1pD_LiVru8NfMg--.21146S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw48GFWUWw4kXr1rAF1xuFg_yoW8ur4UpF
-	n2yF13Ga1UXr9FgrZrKr4DZ34fC3yxG3yDJw1Utw1xCanYqrn2qFnFq34S9r1xKay8J3yD
-	JF4Uu34Ygw1rZF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pKQ6HiUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6R-uuWslLv88ngAA3c
+In-Reply-To: <ayPus0DFTi_IPNCG@redhat.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: D4IF4U8WNk5MvmCUOOA5mMP2tXoH39syD_xgWHpP3RU_1797599628
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
+Am 17.12.2026 um 15:16 hat Kevin Wolf geschrieben:
+> Am 16.12.2026 um 23:10 hat sashiko-bot@kernel.org geschrieben:
+> > Thank you for your contribution! Sashiko AI review found 1 potential
+> > issue to consider:
+> > - [Medium] virtio_blk: serial_show() virtio_cread() races with PCI
+> >   device reset
+> > --
+> > 
+> > commit 8df581e75a803775d21691cc567f1a78aa91422f
+> > Author: Kevin Wolf <kwolf@redhat.com>
+> > 
+> > virtio-blk: Support long serials
+> > 
+> > This commit enables VIRTIO_BLK_F_EXT_GET_ID and reads serial_len from
+> > virtio config space in serial_show() so virtio-blk can retrieve serial
+> > numbers longer than 20 bytes.
+> > 
+> > > diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
+> > > index 9b51806489cd4..5eefd2ee7df2d 100644
+> > > --- a/drivers/block/virtio_blk.c
+> > > +++ b/drivers/block/virtio_blk.c
+> > 
+> > [ ... ]
+> > 
+> > > @@ -932,13 +932,25 @@ static ssize_t serial_show(struct device *dev,
+> > >  			   struct device_attribute *attr, char *buf)
+> > >  {
+> > >  	struct gendisk *disk = dev_to_disk(dev);
+> > > +	struct virtio_blk *vblk = disk->private_data;
+> > > +	struct virtio_device *vdev = vblk->vdev;
+> > > +	u8 len;
+> > >  	int err;
+> > >  
+> > >  	/* sysfs gives us a PAGE_SIZE buffer */
+> > > -	BUILD_BUG_ON(PAGE_SIZE < VIRTIO_BLK_ID_BYTES);
+> > > +	if (virtio_has_feature(vdev, VIRTIO_BLK_F_EXT_GET_ID))
+> > > +		virtio_cread(vdev, struct virtio_blk_config, serial_len,
+> > > +			     &len);
+> > > +	else
+> > > +		len = VIRTIO_BLK_ID_BYTES;
+> > > +	BUILD_BUG_ON(type_max(len) >= PAGE_SIZE);
+> > > +
+> > > +	/* Unsupported? Make it empty. */
+> > > +	if (!len)
+> > > +		return 0;
+> > >  
+> > > -	buf[VIRTIO_BLK_ID_BYTES] = '\0';
+> > > -	err = virtblk_get_id(disk, buf);
+> > > +	buf[len] = '\0';
+> > > +	err = virtblk_get_id(disk, buf, len);
+> > 
+> > [Severity: Medium]
+> > Can this virtio_cread() race with a PCI device reset?
+> > 
+> > During a PCI Function Level Reset, virtblk_freeze_priv() leaves the queue
+> > unfrozen (only quiesced) and resets the virtio device, after which
+> > pci_dev_save_and_disable() disables MMIO BAR decoding.  Without reset
+> > synchronization, a concurrent serial_show() reads the disabled BAR:
+> > 
+> > CPU0                             CPU1
+> > pci_reset_function()
+> >   pci_dev_save_and_disable()
+> >     virtio_pci_reset_prepare()
+> >       virtblk_freeze_priv()
+> >         blk_mq_quiesce_queue(q)
+> >         virtio_reset_device()
+> >       pci_disable_device()
+> >     pci_write_config_word(...)
+> >                                  serial_show()
+> >                                    virtio_cread(..., serial_len, &len)
+> >                                      vp_get() -> ioread8()  <-- reads 0xff
+> >                                    virtblk_get_id(disk, buf, 255)
+> > 
+> > Reading the disabled BAR violates PCI reset quiescing, can trigger PCIe
+> > Unsupported Request errors, and returns 0xff (255).  serial_show() then
+> > skips the !len check and queues a 255-byte VIRTIO_BLK_T_GET_ID request
+> > that fails once the queue unquiesces instead of returning an empty string.
+> 
+> This is not the only place that reads the config space from a sysfs
+> attribute function without synchronisation: The same pattern is
+> pre-existing for cache_type_show/store().
+> 
+> If reading 0xff is the only effect of an invalid access, serial_show()
+> still does the right thing. Requesting 255 bytes is allowed and a
+> correct device will supply a NUL terminator, too, that ensures that we
+> don't read garbage up to the 255 bytes limit where we put the NUL
+> ourselves.
+> 
+> It's worse in cache_type_show(), which will run into a BUG_ON(). I
+> suppose an ignored config space write in cache_type_store() could even
+> lead to an inconsistent state between device and driver/queue and
+> eventually data corruption on power loss.
 
+After looking a bit at the reset mechanism (to see if there is already
+some kind of synchronisation mechanism that could be reused), it becomes
+apparent that getting such a cache mode inconsistency doesn't actually
+take a race condition - the reset itself will change the cache mode back
+to the default and nothing in the driver reset code brings it back in
+sync with the queue:
 
-在 2026/12/18 20:01, sashiko-bot@kernel.org 写道:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] ntfs: removing ntfs_pidx_to_cluster() breaks fs/ntfs/inode.c
->    build
-> --
-> 
-> commit 24a3a6da881fa2355ecac2d582982fb8827ed4ff
-> Author: Kyungjae Lee <holyting07@gmail.com>
-> 
-> ntfs: remove unused ntfs_pidx_to_cluster()
-> 
-> This commit removes the ntfs_pidx_to_cluster() helper from fs/ntfs/ntfs.h.
-> 
->> diff --git a/fs/ntfs/ntfs.h b/fs/ntfs/ntfs.h
->> index f33df986f5eea..6de2bdc22f25b 100644
->> --- a/fs/ntfs/ntfs.h
->> +++ b/fs/ntfs/ntfs.h
->> @@ -134,13 +134,6 @@ static inline u64 ntfs_mft_no_to_poff(const struct ntfs_volume *vol,
->>   	return ((u64)mft_no << vol->mft_record_size_bits) & ~PAGE_MASK;
->>   }
->>   
->> -/* Convert folio index to cluster number. */
->> -static inline u64 ntfs_pidx_to_cluster(const struct ntfs_volume *vol,
->> -		pgoff_t idx)
->> -{
->> -	return ((u64)idx << PAGE_SHIFT) >> vol->cluster_size_bits;
->> -}
->> -
->>   /* Convert cluster number to folio index. */
->>   static inline pgoff_t ntfs_cluster_to_pidx(const struct ntfs_volume *vol,
->>   		u64 clu)
-> 
-> [Severity: High]
-> Does removing ntfs_pidx_to_cluster() break the build?
-> 
-> __ntfs_inode_non_resident_attr_pwrite() in fs/ntfs/inode.c still calls
-> ntfs_pidx_to_cluster(), because commit "ntfs: fix bio sector and length for
-> unaligned synchronous attribute writes" is not in this tree.  With
-> CONFIG_NTFS_FS enabled, fs/ntfs/inode.c fails to compile.  That prerequisite
-> commit needs to precede this change.
-> 
+# cat /sys/block/vda/{cache_type,queue/write_cache}
+write back
+write back
+# echo write through > /sys/block/vda/cache_type
+# cat /sys/block/vda/{cache_type,queue/write_cache}
+write through
+write through
+# echo 1 > /sys/block/vda/device/../reset
+# cat /sys/block/vda/{cache_type,queue/write_cache}
+write back
+write through
 
-Hi Kyungjae,
-    Thanks for the patch.
-    This one is a false positive.  The patch is based on ntfs-next, where
-that commit, d09d4ebdcab9, is the current HEAD, and the index line of
-fs/ntfs/ntfs.h in the diff (f33df986f5ee) matches that tree.  On it
-ntfs_pidx_to_cluster() has no users left, so the build is fine.  It
-only breaks on trees that do not have d09d4ebdcab9 yet, such as 7.4-rc4.
+Looks like the number of pre-existing bugs with reset is growing. :-/
 
-Looks good to me, thanks.
+Kevin
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+> > Caching serial_len during virtblk_probe() or synchronizing config reads
+> > with reset would avoid this race.
+> 
+> Caching serial_len would indeed be the easy solution here. Considering
+> that cache_type is affected, too, and it has a write side, for which
+> caching doesn't help, I suspect that we'll need a solution that actually
+> properly synchronises things and lets sysfs handlers wait until the
+> device is ready again. It feels a bit out of scope for this series,
+> though.
+> 
+> What is the preferred way forward here?
+> 
+> Kevin
 
