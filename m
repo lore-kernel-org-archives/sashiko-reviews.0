@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.218.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797582385;
-	b=w9uLpDoOqOLaKvGnjr4sdWcEd5mfMiAoHAGtIx7ri+QCHbD1HrurUjLpgee42W0dhKOA
-	 PGVikAgcnAv8QaScbl7ksAONNPQrUUJi3KYxh6/PzSYnR/+e7VtqoGcphOj8c8SjbTZEJ
-	 As57pGX5aWm1g0zK9vHcwup81H7tbs4FCJ7ZBlXLXTHst8JoV15feCbvVLoesCjahmP4N
-	 JjGlw84d6sD8uU/TeTxF0f9UimSjURvC8jvZsGcoeD5SC2G147BBBV7Y41NZtgsUU+WaJ
-	 EuEdBJFaCT9MVk2DJArFPQCpjraWkIdbmpWYoSqTihIhQKQ7DKtdUTO6siOmBOt2nlQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797582397;
+	b=FiOC2pptoptUQMouupmMfqG+PUJWFsZYs2Mf6s2zaYf47nVhIxxFFFPXOwh7aejTjjTK
+	 9dTswmfaWQYerdBtLtDMVakK+5SEJvngNK2grec3rHteq4mosrBlgpV7+kiZZffGWDENb
+	 2V2/hzV1Dp/+4X2dBKY7IHz+lkzpNxgSWHmcjgf1XnY19ei8iTN6Ktfl40lU0qmfFfP8x
+	 aaoXJFFoLIqyT+erb1lQ2T41yn9AxXBwS/OLGbitkiNjKDWHV9mAYJybvPgIrMvqXnD1r
+	 aSZCPLiUctlDM/DndG0Uqd7AF2gUckDt86tZR9gjtI42gAXMjZN4XSpNYQGtLDOKKHg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582385;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582397;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=/zt+lfvMOhJ4dvU+uOtk0oqADQB0fjP7/fdxSVX6Y9o=;
-	b=zgi2BaBomsKc2KxvfdUVAV5vBOeQPuhwBMRncEDT7mO3VELzizcKpti2hTwFXwJwCAU8
-	 JwGzrBYoTvSYTPR2textmshsN3s6BsLHVpaW/4zUWH5topgkJVdMoEJi+XcNB8TDcMHeR
-	 +ge7LRY2raa6H6rJf9qYHEWwfJpsSN8TyLblRzAGXt5a7rHKmclEx0JrJ8oFE6NFx86lz
-	 i13xXQMfLCoyY9hERgj1dTq3BTJbZphiEaJzcBuYAzAy+wI6/FO1UwZLLnLtyaQ5XIyxP
-	 un4dUSE9vVBFnojGT4iXn2q+ZBum0qvR6CBELhN9jHzh1RyeEGg607V6l2TvP1p5PNg==
+	bh=TV9aWvLc0JyQCCrhpZ2IkTu3NUfJ77wMKSr/JfNVcd0=;
+	b=xrZeQ8DYFw2qwpcnmnY5kecJ0dKLqr9PqM0LuALRyiWdqJJwVe3+cYqFJEUacMkmtV5s
+	 IXCayRhgVeubqaRdlL18lUVtDTkTgFA5aVjU4luwF4Os5NvIzFht8bajBoSexptpbbtAG
+	 A+TEwM9R94nNLkTZDoGVBQ1y5wYd0u8gN9YykAcrljq1u8V6MNpdfc/1hVc+yXGAh/6i9
+	 X888CCdRqOTfBMVCn9Dr+bKyXKzVbI0S81DpUzx0Tx1XKamLeGn9HngQgRty7A19lJiqc
+	 Dc6Ja6DSJ1ChkQBP6JCkerswotgsFGOZkSRhstrUzVfrKdmzi/xH4k+3WtRYtI3W9zg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uBF9Gwlj;
-	arc=fail smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LjmxZtwS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A118A606A32E
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 08:26:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A118A606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6623606A32D
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 08:26:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6623606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uBF9Gwlj
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c566b9e2899so302997666b.0
-        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 00:26:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797582383; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LjmxZtwS
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c559930c761so238510366b.2
+        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 00:26:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797582395; cv=none;
         d=google.com; s=arc-20260327;
-        b=IJ93aXK6glKlF+8Z78EZESvJ7mHXYzfW61ZyyCC8SwD3xHZDf9Pn1AiT5z+dboqMJV
-         SJFskU2hiYevfKBwL6vDP8EchlKkVzC9FMboHyh7fvJ/WRHkwbu3/nDktqc5m2I5OAc2
-         MW71fNttfmH7L1T725uU6aoX165slLXb6hKMftsKlL0lppi3AoqKhm6gvYAxnXWrYLdW
-         aJisEL/nlAWVaxsVac5elegPiqC8vEskhh85oTq6xXTBQu3Hf/kiPa77v1lbUAwCNLQf
-         7j4HXGI1Hn5v6zKgCx8piftx2Kl+fdpXK7G6dO1a0xW4KmLRYX01cgjXZkUl+lJENr9y
-         uMmA==
+        b=nEjJU8fUs89uAdQzZblaZWAYb8cwd3cnmg2P3JiWmNxbk+jOzSVuxGSCyu7L7LY5kb
+         poR2qn5agtBBIGPIfSoDc9hoIACOnggGMRpTMfJgJwQnqwyOdI6Ng0D/lX7D0qI+crCP
+         LpNkAJvfWZB/W6tJq+Cf7yJ1GpOqEDwjUVpcJiGg8csnqgSm3eW1uXpEJQvTEzXLlzG6
+         6iDs+M/rrmw2pq3G7+7Mtl24vMyuiECn+Ycf7qISJitElA5HZhAlsZSfMj5SHzuC/5jq
+         lBxlHtaKGKUkC7owUkSH8GGVWVqSkMJ3IdfmlsHqQ9ywHdVBdIMiSd+ODyVltorN1nRn
+         aQQw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=/zt+lfvMOhJ4dvU+uOtk0oqADQB0fjP7/fdxSVX6Y9o=;
+        bh=TV9aWvLc0JyQCCrhpZ2IkTu3NUfJ77wMKSr/JfNVcd0=;
         fh=7lqQcz6y0EDsM1HyHbHmqra/gUr01WQ3al67POPqCxs=;
-        b=rgQKBxrDSaiNAOYgceTEACF/PWoFWAISGgCy2K4RUoGQ4kfC5OQiNchvVnkxQcmBQt
-         vQBqWxAZEIDbANQoQHMVELZl/PgSYrKdxAGyIjMb4AR2BvpdA2sFUhdhCNfBtEcWvxQK
-         8sowWMIQujRfSerqF2Ek5d4rOooHfgWco7GmNeF9nXV3NJPYysuHw8zaDSdH8jA+f6Or
-         /dvIPznVP83ipbOb2RZ3klVRQ7GtA3Oib5BtzcQQXDHiGQKlhNKhA/LyhWTydaisYSie
-         7GA3cQ3u5TmiX35hKJ7JvaNT3gTxSZcBoirL0WWwuc1bNgLM84nj6CKaHYEnJD6yuj2W
-         KsbQ==;
+        b=DHdZeiDHb4nr4rR/Nsieq2PsLHHC/EFsre854fk3OruYTZCze9RKF1RChCPRjBbcY2
+         dEcXEv89bFWiI7LA6x7Gwrigaq/SMGjEBAICKncory4P7MLXyJ1Av2Mas4Ai3UYAvDdn
+         LKubqna78RDCLx9aG83b+6H/3K8KXmBFX0cLvGN9F6S3OLOkeqDXzO6qSKdI9NrXPYvT
+         DTYc8gwgHrU84fO9NhirdaXV1WlZkWsK2PfirGPjGZnyvjYoNl/nRVJJb8yN9R1t958D
+         L5weWOPtinZdNHetqTWHt/Cq1m/hGI/3oyNujbamtEYTN3zs7xMcxTBV3YwvFOeUdXu/
+         rJsw==;
         darn=lists.linux.dev
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797582383; x=1798187183; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797582395; x=1798187195; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=/zt+lfvMOhJ4dvU+uOtk0oqADQB0fjP7/fdxSVX6Y9o=;
-        b=uBF9GwljDg7w7HePSApHqsVc1OG5n2oj/CkaYNR5Ygwk0ih76qcVP/U2mtnM+4YeJO
-         FC5frTGi6AfiIEYoRF+Az7OQxWHrHbYUsKLhcNCPUQB2+KpKLHmxsRE6KiQ8Qh3uG/9h
-         ZmwB+5QuH8yHqosCH4lEaBZGV3Av4sgv6OSeS1tGBVF7FYVQR7K4bMqC/MqKJ4snIMH9
-         zmBirqmRlOUMk1Rv16RJwBS+JOs3cKtSOwQ9ha+/u0vdQBj9EMB/u926wdkNcV/X4BGR
-         yaZVLR9EY018xbWymJJxZs7yCMVkz1oBo2YANLeLG0gj1pwMLYDxiOP3ds76uidxQX1w
-         9gtw==
+        bh=TV9aWvLc0JyQCCrhpZ2IkTu3NUfJ77wMKSr/JfNVcd0=;
+        b=LjmxZtwS+sxhFHjkTF1bjAp0nHuWW12zQ4sI9xIzxNYXpESrBGvjiNmeTOYMXWnZHd
+         n0OaEZepvYd4Vgh27qiomViNZB2I6OCl8NxB7GsdbOcpETyMYYdHB2mlS/r3nvi6Q1o3
+         py09Bu0FLIBqakmGGtSs1u64EL1ka4jiMf2CyS17fg+zJTjFkEUgSRIpDj2pw2Gmz6d0
+         Gdm39uCv6u5v7KarIY7DYp5YNoIU+imHdkoTKUle8ZCRrLKw4usKSzwj/llr0zddBZp1
+         m3v13hpc9jtW0FoGK++vSKePdk/K41BiDjZD67cbRjEk48JEo20uAX1cGIgvZwMyf+Zx
+         Fpuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797582383; x=1798187183;
+        d=1e100.net; s=20260707; t=1797582395; x=1798187195;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/zt+lfvMOhJ4dvU+uOtk0oqADQB0fjP7/fdxSVX6Y9o=;
-        b=V0XK4ERT1M69a9vwAPxRV84clXM77pnFcmebTiyjJfUFw4i9vmYddw5ElMnjWOaSgW
-         fJklv9XtdWhnZqFfkZF4DDzGF2iUpEjYxrnPdcDfKpRMUgHFihoyiuNcWmShJDswFewb
-         kEXgwZ4v/oBxYykeH3KZi3SOv6KXaRER4NZP/OuwGEQTC5vH+lVmtrkW1XsdkkWxFh0R
-         l6UhQrzyYQ0NN5lAfKxICI+bUNrZPib6KR5hYpeEigoji6DYQsMUR14Mw/N/Q24dY6f6
-         JSFSewgoHns8eojjRgDlSuS1WUrDQ3g4Vi5RjBBrqywng+pWpxXSLTfrB2sQlBMfCIdd
-         oOEA==
-X-Gm-Message-State: AB4q+uHBYiQMAgga8zst3vFNXBVyDppzrh2Fio32s18xJA6gbPAU/qgR
-	hxe3HNSwxaqhgzELrmq7iX2Qjxgy/UexpTyIExeHGdlryr0Vyvpuxr/Ia2yg8oeFAR/SVuv3LjO
-	N2+ksnYZn4iotmK57ugzxyLyqgNMc68KH+Eql8+hoRw==
-X-Gm-Gg: AZFdTZfCn6vXgb7IjSG4x5u2BU+IQgt4Knh3uRr0P2CqkQ2TkzO4Bq399dmWclCjQLQ
-	0PSIlLZh94lSSzH7QYKsYISf9f+uvRXToGRQyMzwC8CkVssT8j/ipVqpU1qZ4TlOJL8L8I7bOt3
-	K00isQtWVbKCDP6HpEjIQ39mg6N/Do2c9PYxpbXjBlzkCJzWKXJ7cpPWk4Fddm90ohPqB2hA6ZK
-	u3H0P1za6ICXv8iv6Fxj6pCzYq4kfUfw0od62YjED6oqrSwqTQLNiXApsp1t6YD3024YYqiGxR6
-	VM/H/ywXZMC06Cm9eZFQm6tPdp1PY7JLOU3tp9MngJt4Lu3GAmUcPdwxahfnDcaQ3kzurGW3nUX
-	2KL5xY/+jmtCi7bKIJb5UbzCeRdUTbTesujvVUvQyC2XiLes5v4MO4OLP+Q==
-X-Received: by 2002:a17:907:9447:b0:c55:8953:a755 with SMTP id
- a640c23a62f3a-c56a376939dmr342135366b.44.1797582382635; Fri, 18 Dec 2026
- 00:26:22 -0800 (PST)
+        bh=TV9aWvLc0JyQCCrhpZ2IkTu3NUfJ77wMKSr/JfNVcd0=;
+        b=nHx/f5sISrTNChK6CRjWz+L4svSfG+ZxpDp+REdbfUfOwHrk0hqdVoE+8TL3mFBdJ/
+         YAWA8vL5dAUIBwSLI8LnvxY9vr4Q6GsZYm70ANDkydaICS+71hjt6C0VBNdRb3wmj4T8
+         e9L2fzEUwp94yuKFnCTDnRjgsB45gkw44cPvtk5cE33Lct8gDH+kmXbv1aCVcr8WQmfF
+         WjCp3YDt6YqxoHBOfja1E69guhFtFnB7+ge81VSAgG7Q3jm5M06xlblSM1pQEYruC5hr
+         3SA6g4r2Z7PsODm53FEkCigSJVeZaCjfjpzwGpE3wORo1KOjbRMy/7iiu32ZSQrjs6Zv
+         ZauQ==
+X-Gm-Message-State: AB4q+uFXbWhT38nkOWGb8F0sgVQHpZLfge9ghpX+JchsTmQQsXBirVt0
+	g63shLmTevgi7hvXPXy90OGv8umYfkyC84f3nAGbfQ8nf6bmPKqMP6eQ6Wqs5gch7rVzk/5EuRS
+	DmlhGkvkaCpZxRF5GOPvoV8J5pyMT74/aTvLz2iyS5Q==
+X-Gm-Gg: AZFdTZfEekzPuf5b+f+6OFb/ZsDQhTey+oXDfkJChu3vY+gq/TtepLvdINy2Pxt/8wQ
+	l+POKiEZRoZ07l9PnQYsYTXpYHS6Spv7SVQas8rHr/E3PZa95m2FlcSdSUvYSUccg7NIG2a8YUO
+	jl8rX1oSrSX4ry9nUlM0ovGS85X1aYvZkAuMTy9MHx6h/O9KLILcK45RxlmS88EMfEoDGGq6Zeb
+	56sG3XdP65N667fTHVODHwltiCkIDv9n2obYD0l+oOowPTeVg7bwvGOB+XiiBi4Dg5M4uFuH7ov
+	cqInezWaedECXVtQSwUeh7lTCbZ1uXiXg9ATJfFNXMU2R6XDF560eBRODT7W43w7XKddiSxsSzV
+	Rp3axyC2guQyHyNJOT/lJHBZQdxYsBJzbe6z6P5nln4NxFVCd7hYdoP5ZQLh1wsvbRJnKpgLRcS
+	yFzNw=
+X-Received: by 2002:a17:907:c1b:b0:c55:9f2c:c345 with SMTP id
+ a640c23a62f3a-c56a35bfe37mr291638566b.19.1797582394748; Fri, 18 Dec 2026
+ 00:26:34 -0800 (PST)
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -103,110 +104,161 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218054520.84792-1-r772577952@gmail.com> <20261218054520.84792-3-r772577952@gmail.com>
- <sashiko-outbox-276798@kernel.org>
-In-Reply-To: <sashiko-outbox-276798@kernel.org>
+References: <20261218054520.84792-1-r772577952@gmail.com> <20261218054520.84792-2-r772577952@gmail.com>
+ <sashiko-outbox-276799@kernel.org>
+In-Reply-To: <sashiko-outbox-276799@kernel.org>
 From: Jiaming Zhang <r772577952@gmail.com>
-Date: Fri, 18 Dec 2026 16:25:45 +0800
-X-Gm-Features: Aa3M54r13nA3efQGprMA_RAkSBhYogtPlz-dKWwyualnbE1tJ3ZFzkoXI1Ed900
-Message-ID: <CANypQFbuC0Q3RekEhMef0hHrh9z=i-YRcPUOsVQST=91yTp7YA@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] gfs2: discard mismatched I_NEW inode in gfs2_inode_lookup
+Date: Fri, 18 Dec 2026 16:25:56 +0800
+X-Gm-Features: Aa3M54pqC5coVsF3kPsDmYwxKVurlvUTvhL7Drpc_ZBPaAkmm6kqDdp-pixrlrE
+Message-ID: <CANypQFamzu5taxO=vyaH4_0fSV=KMm_-hxhkN6eqDJv9JbFj9A@mail.gmail.com>
+Subject: Re: [PATCH v3 1/2] gfs2: avoid infinite retry on inode hash collision
+ in gfs2_create_inode
 To: sashiko-reviews@lists.linux.dev
 Cc: Andreas Gruenbacher <agruenba@redhat.com>, gfs2@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 <sashiko-bot@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=8818=E6=97=A5=E5=91=
-=A8=E4=BA=94 13:59=E5=86=99=E9=81=93=EF=BC=9A
+=A8=E4=BA=94 14:01=E5=86=99=E9=81=93=EF=BC=9A
 >
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] gfs2: gfs2_inode_lookup() check leaves alloc_dinode() race
->   window open
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] gfs2: gfs2_inode_in_cache() TOCTOU and I_NEW skip leave -EBUSY
+>   livelock
+> - [Medium] gfs2: find_inode_nowait() in gfs2_alloc_blocks() adds global
+>   hash lock
 > --
 >
-> commit 86b330557cdbeead56237f22c8ad33e618e11185
+> commit 188e57453d3603946f14521989171c158264e2e6
 > Author: Jiaming Zhang <r772577952@gmail.com>
 >
-> gfs2: discard mismatched I_NEW inode in gfs2_inode_lookup
+> gfs2: avoid infinite retry on inode hash collision in gfs2_create_inode
 >
-> This commit checks for a no_formal_ino mismatch inside the DT_UNKNOWN
-> instantiation path of gfs2_inode_lookup() before calling unlock_new_inode=
-().
-> On mismatch, it clears the glock object and unwinds through iget_failed()=
- so
-> the inode is unhashed.
+> This commit checks the inode hash table via find_inode_nowait() in
+> gfs2_alloc_blocks() before allocating a dinode block, yields with
+> cond_resched() on -EBUSY retries in gfs2_create_inode(), and defers
+> canceling delete work and setting gl_no_formal_ino on the iopen glock
+> until insert_inode_locked4() succeeds.
 >
 > > diff --git a/fs/gfs2/inode.c b/fs/gfs2/inode.c
-> > index b8a06007e62e4..bfa30b1fa06a1 100644
+> > index 75fb1a0c91425..b8a06007e62e4 100644
 > > --- a/fs/gfs2/inode.c
 > > +++ b/fs/gfs2/inode.c
-> > @@ -215,6 +215,12 @@ struct inode *gfs2_inode_lookup(struct super_block=
- *sb, unsigned int type,
-> >                               glock_clear_object(gl, ip);
-> >                               goto fail;
-> >                       }
-> > +                     if (no_formal_ino && ip->i_no_formal_ino &&
-> > +                         no_formal_ino !=3D ip->i_no_formal_ino) {
-> > +                             error =3D -ESTALE;
-> > +                             glock_clear_object(gl, ip);
-> > +                             goto fail;
-> > +                     }
-> >               } else {
-> >                       ip->i_no_formal_ino =3D no_formal_ino;
-> >                       inode->i_mode =3D DT2IF(type);
+>
+> [ ... ]
+>
+> > @@ -845,16 +846,19 @@ static int gfs2_create_inode(struct inode *dir, s=
+truct dentry *dentry,
+> >       error =3D gfs2_glock_get(sdp, ip->i_no_addr, &gfs2_iopen_glops, C=
+REATE, &io_gl);
+> >       if (error)
+> >               goto fail_dealloc_inode;
+> > -     gfs2_cancel_delete_work(io_gl);
+> > -     io_gl->gl_no_formal_ino =3D ip->i_no_formal_ino;
+> >
+> >  retry:
+> >       error =3D insert_inode_locked4(inode, ip->i_no_addr, iget_test, &=
+ip->i_no_addr);
+> > -     if (error =3D=3D -EBUSY)
+> > +     if (error =3D=3D -EBUSY) {
+> > +             cond_resched();
+> >               goto retry;
+> > +     }
 >
 > [Severity: High]
-> Does checking no_formal_ino after gfs2_instantiate() close the race with
-> alloc_dinode() when a stale lookup carries the same generation as the
-> on-disk dinode?
+> Can gfs2_create_inode() still spin forever on -EBUSY despite the
+> gfs2_inode_in_cache() check in gfs2_alloc_blocks()?
 >
-> In gfs2_create_inode(), alloc_dinode() marks the newly allocated block as
-> GFS2_BLKST_DINODE and drops rgd->rd_gl before insert_inode_locked4() and
-> init_dinode().  When the glock LVB is cold, gfs2_inode_already_deleted()
-> returns false and a stale NFS handle for the old inode F_old can race in:
+> gfs2_inode_in_cache() runs before gfs2_alloc_extent() marks the block
+> GFS2_BLKST_DINODE and before alloc_dinode() drops the resource group
+> glock, leaving a window before insert_inode_locked4() runs:
 >
 > CPU0                              CPU1
 > gfs2_create_inode()
 >   alloc_dinode()
 >     gfs2_alloc_blocks()
+>       gfs2_inode_in_cache()
+>       gfs2_alloc_extent()
 >     gfs2_inplace_release()
 >                                   gfs2_get_dentry()
->                                     ...
->                                       gfs2_inode_lookup(..., F_old, ...)
->                                         gfs2_check_blk_type(...)
->                                         gfs2_instantiate(&i_gh)
->                                         unlock_new_inode(inode)
->   insert_inode_locked4()  <-- -EBUSY loop forever
+>                                     gfs2_lookup_by_inum(...)
+>                                       unlock_new_inode()
+>   insert_inode_locked4()          <-- -EBUSY, spins forever
 >
-> Because the on-disk dinode still holds F_old with di_nlink !=3D 0, the ne=
-w
-> no_formal_ino !=3D ip->i_no_formal_ino check is bypassed.  The resurrecte=
-d
-> stale inode stays cached and traps gfs2_create_inode() in the same infini=
-te
-> -EBUSY retry loop while holding the parent directory's i_rwsem and glock.
+> Even on a healthy NFS-exported filesystem, a stale filehandle for a
+> previously unlinked dinode (whose unzeroed block still holds the old
+> formal inode number and non-zero link count after glock eviction or
+> remount) can win this race and leave a live cached inode at ip->i_no_addr=
+.
 >
-> If alloc_dinode() allocates a block without a valid GFS2_METATYPE_DI head=
-er,
-> gfs2_instantiate() calls gfs2_metatype_check() and withdraws the filesyst=
-em
-> via gfs2_withdraw() before the new check runs.
+> gfs2_inode_in_cache_match() also skips inodes already hashed with I_NEW
+> set, so an in-progress lookup can pass the check and unlock a live inode.
 >
-> Even on a generation mismatch, gfs2_instantiate() runs inode_go_held()
-> under the exclusive glock, which can call gfs2_truncatei_resume() on stal=
-e
-> metadata pointers if GFS2_DIF_TRUNC_IN_PROG is set.
+> Because gfs2_create_inode() holds inode_lock(dir) and the exclusive
+> directory glock across the loop, operations on the parent directory hang
+> indefinitely, while each retry's find_inode() and iput(old) keep
+> I_REFERENCED set and prevent LRU reclaim.
 >
-> Closing this race requires synchronizing the window in gfs2_create_inode(=
-)
-> and alloc_dinode() rather than relying on a post-instantiate check in
-> gfs2_inode_lookup().
+> Since inode_insert5() already waits on I_NEW and I_FREEING | I_WILL_FREE
+> and retries internally when a colliding lookup fails, could
+> gfs2_create_inode() detect or bound persistent -EBUSY collisions and
+> abort instead of looping forever?
 >
 
-Checking no_formal_ino before unlock_new_inode() only avoids caching
-and retaining a newly instantiated I_NEW inode when its generation
-does not match. It does not close the broader preexisting window
-between alloc_dinode() dropping rgd->rd_gl and init_dinode()
-initializing the block. However, I think the latter is out of the
-scope for this patch.
+v2 attempted to inspect and bound -EBUSY retries inside
+gfs2_create_inode() after alloc_dinode(), but that led to other issues
+such as false-positive withdraws on stale lookup races. So I think the
+current approach is appropriate.
+
+Eliminating the window between alloc_dinode() and
+insert_inode_locked4() looks like a broader locking/ordering change in
+GFS2 rather than a retry-loop workaround, which is out of scope for
+this patch.
+
+> > diff --git a/fs/gfs2/rgrp.c b/fs/gfs2/rgrp.c
+> > index 3ac751eea0550..a775d7fdac5bb 100644
+> > --- a/fs/gfs2/rgrp.c
+> > +++ b/fs/gfs2/rgrp.c
+>
+> [ ... ]
+>
+> > +static bool gfs2_inode_in_cache(struct super_block *sb, u64 no_addr)
+> > +{
+> > +     bool found =3D false;
+> > +
+> > +     find_inode_nowait(sb, no_addr, gfs2_inode_in_cache_match, &found)=
+;
+> > +     return found;
+> > +}
+>
+> [ ... ]
+>
+> > @@ -2451,8 +2478,14 @@ int gfs2_alloc_blocks(struct gfs2_inode *ip, u64=
+ *bn, unsigned int *nblocks,
+> >               goto rgrp_error;
+> >       }
+> >
+> > -     gfs2_alloc_extent(&rbm, dinode, nblocks);
+> >       block =3D gfs2_rbm_to_block(&rbm);
+> > +     if (dinode && gfs2_inode_in_cache(sdp->sd_vfs, block)) {
+> > +             fs_warn(sdp, "dinode block %llu already in inode cache\n"=
+,
+> > +                     (unsigned long long)block);
+> > +             goto rgrp_error;
+> > +     }
+>
+> [Severity: Medium]
+> Does calling find_inode_nowait() in gfs2_alloc_blocks() introduce
+> unnecessary contention on the global inode_hash_lock?
+>
+> Every dinode creation now takes the kernel-wide inode_hash_lock twice
+> (here and in insert_inode_locked4()), and takes it here while holding
+> rgrp_lock_local(rbm.rgd) and an active journal transaction, extending
+> resource group mutex hold times and delaying log flushes.
+>
+> Because gfs2_inode_in_cache() only probes for existence and GFS2 inodes
+> are RCU-freed, could it use lockless find_inode_rcu() under
+> rcu_read_lock() instead?
+>
+
+Sounds reasonable, I will change it in v4.
