@@ -1,69 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.92.40.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797587414;
-	b=ebXN7ScUf81GuGFRBU0xkRXNxXsYOyDqhxd7BxL6MAw0TczOOAZE49Ggaden9iaLbReL
-	 EW4jbMGSi+QamLDSoX3AiuYPrSa3JgJz1CVMd9GYgc9AGEuZLTM+40cU/16jTtWz9l5BZ
-	 2E9W54i4qpsAe1z5AAicUG0tqarUJkuwRWW/Z6UwztjkDYH+FmS5zoc6oBUZXGMydaTHk
-	 Stkh3Chm3HIBjcN1L8yw1tOWAseXQ/NaL6Y3lUINWhJvkG34SGtLLXiN9SzGDerTgYBPP
-	 aOqVDek8lcUdFOCrvDQFUeeBR1uJmTXLcjwS11xsLx4ybMZXw+LhhABu1SoywmTlZqw==
+	t=1797587644;
+	b=rnMdZXK8DOQSFezUZ7srzXJHpwMvS8TAp2p3cuBygpMgW2sCkRZYOn7J6DG2WVMOyyb9
+	 uJc8y/T+YzSNi9aSB+kdQkSytl4n+Qb/tV2ro+HHkbj8nJy4vG6ZjPB+O5SKkzbDAfDIB
+	 hXmA04793DNzkRsT8JVAd3rlOff4J0yYKIJuraodFF4OVvt5R7CwpzFbatmGesX3kQZ5x
+	 4WFSZLNQ/QQQJ2Wo+ivWnpLhLv3mPRxF/EXyJAcPJbv5wZIck+t37rwzxfM5qD7HUjcAm
+	 dKDK7lN4xCTHOiGm594mxBrSCIVX2/fdOVp/ZrV8CKW40ZZvvmTIoJr6FaCRpNnxU5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797587414;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:User-Agent:
-	 X-Last-TLS-Session-Version;
-	bh=7LWIM0O8k0mV+WhuOOf8LSm2xtJ42YFWTo7/G6VEL/U=;
-	b=tRuURYlUEEqvOIVfoW1aKguYQ0afFNSHeGM5iDVM1In/U9vYUwz2QFsFHISHBW+p/ZWf
-	 oIVZCh3YyqIFccfWj5vKMdDyngyUUkHntAxOawRH2Oq9wCobXVCfAoIjc7CeL3AcnR8Xd
-	 xk6/2pVblnmpZVkXB1t34UizP8j5koifADKSTsjgDcFGV1opSJSzEzhTngdAGLnjJuUy+
-	 HhrhaQ1/W5FaS1CLdTzpVk9opw4ad5pWSnDmakY/KcH8d8naHk/Yq2rlwYWKIN/bQBISc
-	 5RRb4LDvbOCWxDW2hL298I/9mCJYuLDpC1vrLLKIrarYHXSOlALdqxg+ll8zzNHzRBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797587644;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
+	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Language:Content-Type:Content-Transfer-Encoding;
+	bh=EyC8QmQeHjfmP0UWjJN7L6QJU7C1gQW5OtEDDT9oMic=;
+	b=zo/pIUJq7M9Zgt36gRRagHvT1/V1Ys2H3kmQl+uMbLUrZIjJvNdEMrYZk3i4A5M3AwB8
+	 H8cQSXYlvnHoNlRM0c7A//+zVl8+ozROR3SkjLigvvg6ZgfiWsOnRVlX9Yee/q26S2Wgq
+	 yzKCkYNyEAtyjfmGw/ZW6ECxjhs4qr7aehbXhFad30/AYiYBN+Gak8sadehfckyn9UiTM
+	 9aIDPGs4D4uaADiAc6k3vAvf1fh1q4Tg/B1gr+3puaZuhPkfiXswiijpjnlg01Cluyn9o
+	 3KAFzK37NUmROZBnrbMWC2NPtq28dT5VlUjSnNGfcZSvXqDePwV9m4sUCi08f+6JlWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=thorsis.com;
-	spf=pass smtp.mailfrom=thorsis.com;
-	dkim=pass header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b="NUvR/kDH";
-	arc=none smtp.remote-ip=217.92.40.78
-Received: from mail.thorsis.com (mail.thorsis.com [217.92.40.78])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BgVYWibW;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03A07606A331
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 09:50:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03A07606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=thorsis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thorsis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0AC3606A32F
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 09:54:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0AC3606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=thorsis.com header.i=@thorsis.com header.a=rsa-sha256 header.s=dkim header.b=NUvR/kDH
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F361E148DA27;
-	Fri, 18 Dec 2026 10:50:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=thorsis.com; s=dkim;
-	t=1797587427; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=7LWIM0O8k0mV+WhuOOf8LSm2xtJ42YFWTo7/G6VEL/U=;
-	b=NUvR/kDH82S6y6P/ktzGsSONLhRYVNusCJD13E1HV5R5GvtdNC2cRkn85gxXFRrqZxu7wB
-	2nwYVZA7Vm/TYgfZAiXBu6Gv4cgNd+UGnHKus8HDOILMKRvyqx3tLnbr9KNqdNHwV2YW+U
-	1fguFlnYSxyIFrbCBPzN7OUxkaM6NQGRqfEuJW/n8AXoBAvbw33rKbr/IdhohO46E4jW5N
-	qzUimFnBsHSpcPNlZ0bcZaYr5F8xi2JZgVSuJ+AILKSdDu98l7s3ZCIbipm0zz4S6jtBcw
-	07C35zzaxxw2c0bnKscKrRV+68oEAaXYeTCjPC0dxmbv5JE1Nx6ap47IOVMwCw==
-Date: Fri, 18 Dec 2026 10:49:58 +0100
-From: Alexander Dahl <ada@thorsis.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Alexander Dahl <ada@thorsis.com>,
-	"open list:COMMON CLK FRAMEWORK" <linux-clk@vger.kernel.org>,
-	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>,
-	robh@kernel.org, conor+dt@kernel.org,
-	claudiu beznea <claudiu.beznea@tuxon.dev>
-Subject: Re: [PATCH v5 03/16] dt-bindings: clock: at91: Allow referencing
- main rc oscillator in DT
-Message-ID: <20261218-penny-tweed-2dbf1b4990e7@thorsis.com>
-Mail-Followup-To: sashiko-reviews@lists.linux.dev,
-	"open list:COMMON CLK FRAMEWORK" <linux-clk@vger.kernel.org>,
-	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>,
-	robh@kernel.org, conor+dt@kernel.org,
-	claudiu beznea <claudiu.beznea@tuxon.dev>
-References: <20261207091603.37152-1-ada@thorsis.com>
- <20261207091603.37152-4-ada@thorsis.com>
- <sashiko-outbox-254054@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BgVYWibW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797587642;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EyC8QmQeHjfmP0UWjJN7L6QJU7C1gQW5OtEDDT9oMic=;
+	b=BgVYWibWPLi1tSgCrnQlx32fIltgqjGfLWRDtxe1GYcOvTxc3/3I+bO2A6MydY9EkqkVcY
+	M35KGRVA//6/1FVPbd0tpAp9Z+7tuvkUJEpsjQfGxjvPQwqFT1/A9eyyTA4F1Vaa4fpAAC
+	ZbOdDmdSK4v9tbTlapdYzPOg14Suklw=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-267-y0Nhl86dN4eMRbG7RKLodw-1; Fri, 18 Dec 2026 09:54:00 +0000
+X-MC-Unique: y0Nhl86dN4eMRbG7RKLodw-1
+X-Mimecast-MFC-AGG-ID: y0Nhl86dN4eMRbG7RKLodw_1797587639
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bc1c59895aso14174085e9.1
+        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 01:54:00 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797587639; x=1798192439;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:to:subject:user-agent:mime-version:date:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=EyC8QmQeHjfmP0UWjJN7L6QJU7C1gQW5OtEDDT9oMic=;
+        b=yLuUs0EeTHeWq1DA6SiElQqXWVTPz6MOSy49LP7U9usrNW7KDEdo0RjhMee6nO75zd
+         X0IFbNDUSbcHTsf93VnlF6faIvf5iwG8U7g4sgrZSS3/QmTUwv7ZcSddaR6Com6Uwwhv
+         rMFzhEEd44WgwXQOkGiCivKdOSNDavH72PHkzZx1B90DTISnM7iXklrZPQXq10Wb1q0O
+         2IFKnVg5YW4WafkZFSGvr1DqHMhavA56IQ9ACn22rPUa9fEwUNbuLlSFRUjqKqCwGTFG
+         +aZc94Mk+oBTHSu65dTBR13CH4L5nWChbnw0pzjHeyPTMOUWtIamUmDZism8ubzAElI5
+         okEQ==
+X-Gm-Message-State: AB4q+uEVOpAif15atqvw/2zFIR3MRWl9kylNARwwoc0dQvIVvONedXgm
+	oYctrLc5c7EVrw1xsIPOGkYx1ZHtLrtobJATm/T9M9s1mMGCmnUT1NOsRCallGac/xrhN2MniKt
+	xCgjffzCtEuZfZ7WoDMPLikAc46BYdT5Z+81zTLI3ZsMx4TTDmRBVc03OQD+jjPCorRSZkc5Ipo
+	dbieRG/WTSUSaRPSiv5LLyWyG4sXPDvGoWPgQx7OnZzu1/RF14tw==
+X-Gm-Gg: AZFdTZf0QFOISHBlqq25DQYf2fMFCUXW5IbQYwdaPgFBvASyczEENqJ0LJ6EA+rsIWF
+	EE/6dggn1PEGfQJzlKFFFKW4IhZzpGGBca4JFEVh624XhcTbz/sJ3P4XtaCEZaqZj5FOKzRsqYk
+	DUNm6Dzn5w3/ef51VGL1lJ2H+trTMHTZdi/2tNI24MrbVyvEhXXlnsJbvBkWHli+TLT24lvZHXk
+	ij7M7mouEw39nu61WgPhiDFGHgy9kcV2pHfLjMmG7AQanht1Ex6d7UpqrUOdWDTnScwZR7kzwxx
+	74Zhh1sBGjWYnDF1mQE2k5amnxb0w6KMpWtExVyCFWsq4HZsfIsDvREma1l9szfVVAd0w49yKt4
+	tKeyjIeLT+JF1cS26SfWoX92z+5+iaN7yxwBPSE2x+Xl8y5swTfw7Ae+zK57CNL/5XbFcMXWMXq
+	dPMwktKeFoon+eMZm6Ag==
+X-Received: by 2002:a05:600d:8408:b0:4bb:db77:2a5f with SMTP id 5b1f17b1804b1-4bda5f67b23mr19836195e9.28.1797587639099;
+        Fri, 18 Dec 2026 01:53:59 -0800 (PST)
+X-Received: by 2002:a05:600d:8408:b0:4bb:db77:2a5f with SMTP id 5b1f17b1804b1-4bda5f67b23mr19835975e9.28.1797587638721;
+        Fri, 18 Dec 2026 01:53:58 -0800 (PST)
+Received: from [192.168.0.101] (185-219-167-205-static.vivo.cz. [185.219.167.205])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd95e5dfbesm160534775e9.8.2026.12.18.01.53.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 01:53:58 -0800 (PST)
+Message-ID: <90da8db0-2861-4314-89aa-7874df9a463d@redhat.com>
+Date: Fri, 18 Dec 2026 10:53:57 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -73,82 +97,115 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-254054@kernel.org>
-User-Agent: Mutt/2.2.13 (2024-03-09)
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next v3 1/3] bpf: Put unprivileged cBPF in separate
+ packs for JIT-spraying mitigation
+To: sashiko-reviews@lists.linux.dev, bpf@vger.kernel.org
+References: <cover.1797585110.git.vmalik@redhat.com>
+ <2b9f75664390005e32a36e5705f86801beaa8ebd.1797585110.git.vmalik@redhat.com>
+ <sashiko-outbox-277185@kernel.org>
+From: Viktor Malik <vmalik@redhat.com>
+In-Reply-To: <sashiko-outbox-277185@kernel.org>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: ms7CA_-ypf0YRQJESCrsJW5AJ6G3_LYvAmG48DnGZqM_1797587639
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hello Claudiu,
-
-Am Mon, Dec 07, 2026 at 12:51:25PM +0000 schrieb sashiko-bot@kernel.org:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] dt-bindings: clock: at91: SAMA7G5_PMC_MAIN_RC reuses PMC_CPU
->   clock ID 12
+On 12/18/26 10:34, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] bpf: unpriv_cbpf pack segregation causes empty-pack thrashing
+>   and IPI storms
+> - [Low] bpf: bpf_prog_pack_alloc() refreshes unused dirty_map on
+>   privileged packs
 > --
 > 
-> commit 5446a5867e8ff2cc95472bbe66ba5a36dfef8b3d
-> Author: Alexander Dahl <ada@thorsis.com>
+> commit aad2a27235c41c1e62e09a20e381cb593756b703
+> Author: Viktor Malik <vmalik@redhat.com>
 > 
-> dt-bindings: clock: at91: Allow referencing main rc oscillator in DT
+> bpf: Put unprivileged cBPF in separate packs for JIT-spraying mitigation
 > 
-> This commit adds DT binding clock IDs for the main RC oscillator on
-> SAM9X60, SAM9X7, SAMA7D65, and SAMA7G5.
+> This commit places unprivileged classic BPF programs into dedicated
+> bpf_prog_pack instances when the JIT-spraying mitigation is armed, and
+> restricts branch predictor flushes to unprivileged cBPF allocations.
 > 
-> Link: https://lore.kernel.org/linux-devicetree/20250207-jailbird-circus-bcc04ee90e05@thorsis.com/T/#u
+>> diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+>> index dc000a6e137f3..2a35b34d0adcb 100644
+>> --- a/kernel/bpf/core.c
+>> +++ b/kernel/bpf/core.c
 > 
 > [ ... ]
 > 
-> > diff --git a/include/dt-bindings/clock/microchip,sama7g5-pmc.h b/include/dt-bindings/clock/microchip,sama7g5-pmc.h
-> > index 27668634b0a2b..d0cf7d521bf0a 100644
-> > --- a/include/dt-bindings/clock/microchip,sama7g5-pmc.h
-> > +++ b/include/dt-bindings/clock/microchip,sama7g5-pmc.h
-> > @@ -18,6 +18,7 @@
-> >  #define SAMA7G5_PMC_AUDIOPMCPLL	9
-> >  #define SAMA7G5_PMC_AUDIOIOPLL	10
-> >  #define SAMA7G5_PMC_ETHPLL	11
-> > +#define SAMA7G5_PMC_MAIN_RC	12
-> >  #define SAMA7G5_PMC_MCK1	13
-> >  
-> >  #endif
+>> @@ -1353,6 +1357,8 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
+>>  	}
+>>  
+>>  	list_for_each_entry(pack, &pack_list, list) {
+>> +		if (pack->unpriv_cbpf != unpriv_cbpf)
+>> +			continue;
+>>  		pos = bitmap_find_next_zero_area(pack->bitmap, BPF_PROG_CHUNK_COUNT, 0, nbits, 0);
+>>  		if (pos < BPF_PROG_CHUNK_COUNT)
+>>  			goto found_free_area;
 > 
 > [Severity: Medium]
-> Does assigning ID 12 to SAMA7G5_PMC_MAIN_RC break DT ABI by reusing the
-> retired PMC_CPU clock ID?
+> Can isolating unprivileged cBPF into separate packs cause pack thrashing
+> and IPI storms when no unprivileged cBPF program stays resident?
 > 
-> The commit message states PMC_CPU was never used in code, but commit
-> 91f3bf0d5315 ("clk: at91: sama7g5: register cpu clock") defined it as 12
-> and exported sama7g5_pmc->chws[PMC_CPU] (cpuck) in sama7g5.c until commit
-> facb87ad7560 ("clk: at91: sama7g5: remove prescaler part of master clock").
+> Before this patch, resident privileged BPF programs kept shared packs
+> pinned in pack_list so short-lived unprivileged cBPF loads reused clean
+> chunks.  With separate packs, bpf_prog_pack_free() immediately frees an
+> unpriv_cbpf pack whenever its last program is released, since classic BPF
+> skips RCU deferral in bpf_prog_free_deferred().
 > 
-> Booting a new SAMA7G5 DTB referencing SAMA7G5_PMC_MAIN_RC on a v5.11-v5.15
-> kernel resolves index 12 to cpuck instead of failing, and an older DTB
-> referencing PMC_CPU on a new kernel resolves it to the 12 MHz main_rc_osc.
+> An unprivileged user can hit this in a loop with
+> setsockopt(SO_ATTACH_REUSEPORT_CBPF) on a socket without SO_REUSEPORT,
+> where sk_reuseport_attach_filter() JIT-allocates before failing and
+> releasing the program.
 > 
-> Using an unused index such as 14 (and passing SAMA7G5_PMC_MAIN_RC + 1 to
-> pmc_data_allocate() in sama7g5_pmc_setup()) avoids reusing the retired ID.
+> Each cycle then allocates and frees a full BPF_PROG_PACK_SIZE execmem
+> area with global TLB shootdowns and triggers a synchronous all-CPU IBPB
+> IPI.
+> 
+> The later commit "bpf: Keep one cBPF pack allocated for systems with
+> nohz_full CPUs" only pins a pack when nohz_full housekeeping is enabled,
+> leaving default systems affected.  Keeping one unprivileged cBPF pack
+> cached unconditionally would avoid this regression.
 
-Despite discussed otherwise on v4 of the series [1], apparently that
-value PMC_CPU = 12 was actually used in code, at least between v5.11
-and v5.15 of the kernel.  If we re-use it now, we would break dt-ABI,
-but given we break it anyway with the new clock requirement later in
-the series, what should we do here now?  Use a save value here and
-document why 12 should be skipped, or re-use 12 because patch series
-breaks dt-ABI for sama7 anyways?
+This is a good point. Originally, I limited the last commit to nohz_full
+CPUs only not to introduce an unconditional 2MB memory overhead but it's
+true that cBPF programs are typically short-lived and the unprivileged
+cBPF pack may be freed often, introducing yet another IPI storm.
 
-I'm not sure how much sama7g5 based devices using old kernels are out
-there at all?  According to [2] the chip series was released to the
-general public in May 2022, while kernel v5.16 not containing PMC_CPU
-anymore was already released in January 2022.
-
-Greets
-Alex
-
-[1] https://lore.kernel.org/linux-devicetree/f73334a2-17e9-4ffb-8f54-e3db224be282@kernel.org/
-[2] https://www.microchip.com/en-us/about/news-releases/products/new-1ghz-sama7g54-is-the-first-single-core-mpu-with-mipi-csi-2
+I'll merge patch #3 into patch #1 and will make it always keep one pack
+for unprivileged cBPF programs allocated.
 
 > 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261207091603.37152-1-ada@thorsis.com?part=3
+>> @@ -1363,9 +1369,11 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
+>>  		goto out;
+>>  
+>>  	pos = 0;
+>> +	if (unpriv_cbpf)
+>> +		pack->unpriv_cbpf = true;
+>>  
+>>  found_free_area:
+>> -	if (need_clean) {
+>> +	if (unpriv_cbpf) {
+>>  		/*
+>>  		 * The flush below covers all chunks that are free now. Chunks in
+>>  		 * use stay dirty, the rest become clean.
+> 
+> [Severity: Low]
+> Should the pack_list loop under found_free_area skip packs where
+> !p->unpriv_cbpf?
+> 
+> pack->dirty_map is now only consulted for unpriv_cbpf packs, so calling
+> bitmap_copy(p->dirty_map, p->bitmap, BPF_PROG_CHUNK_COUNT) on privileged
+> packs copies unused bitmaps while holding the global pack_mutex.
+> Similarly, bitmap_set(pack->dirty_map, pos, nbits) at found_clean_area
+> only needs to run when unpriv_cbpf is true.
+
+Good catch, we can now limit the bitmap_copy and bitmap_set operations
+to the case when unpriv_cbpf is true. I'll update the patch in the next
+version.
+
