@@ -1,74 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797621792;
-	b=RTNfK7U9S8WSKSdO8rmp54vWN3pWy5zH+tUpBD7WZ+JRL5mw99X2J3pg776tBNf9GIHh
-	 4v4JeW3hZ6WPqGHKjxvZ2P5HUnv1kb7SZzBrToiJ5l6bw6odm+FRT3n8F7oNtFumiPQbD
-	 qZ7ujpjJkxFUBe4taZUqROfsIuvHC3F6ltypv+6h/loX8/GJc6ThRJ6CBWq5t2jrAmveB
-	 a/KHc7PD4apnUelLxThZZXOiz3S2kA3tH8LIGCfwsIgrTMKgBJ+lsDWxZo6I3cdPqvkXQ
-	 3CpPD3XOIMDN2+NXthVlfH92JrLDgWMySZiSHA+XYfT8sLE9WblHa63suKD2Cs4HI9Q==
+	t=1797622516;
+	b=1He3QHmRA0DKt+g+1FgDY9IR4VNQQ3/X1jva8PV6ETV5d1awxnonn4+nRLpwfxFMHbi9
+	 ctU58IRjNX9Gos/yUwNDWw2Vg4f8eREYW8W17gPz2o3E1JlrkphoDeTUjK757Sgstf8n6
+	 wE+2zRKiVv/x8asUd3LIZxy8eo2vNM7PvnJuyJ/zTHnBGbr1C96vCPwHgbCCtIRrSEEzQ
+	 MGjcZtEbfObRqpmhFQXavU5aSClsY49a1zJLVUCdn9h/vYtrxUJLfxU2CoiWA/LDknXq+
+	 Yv4Z9GyawGC48ngBCsw5si1c7b8O5B8jBWrizayPy7hTzSU9kuw2WpH2KQZvG42HU0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621792;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:X-Scanned-By:
-	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Transfer-Encoding:content-type;
-	bh=Bt9cMs+av6X1zUnhRGBFDKX/5Sg2FqB8ai9OWb+yN6s=;
-	b=XcNbAfQhQUJ3hxdgCwLmn4j2K2ZXBZEScJM4ARXSyOaKpgJGZcACfQJTVH48dp/a9kZD
-	 Gq1AHEvBgzL836Fzl1OglP+wU1vAm/7i8uNcPtvwrZgmbsF5agH6DvMGwJms4SJ68xrh8
-	 JqjhdfL0T6W+9/VQcdazr7K/ieXSwaOpP4EdtoBse1y26gnFNmNxH9Rq250OHnqr1hfeh
-	 3PdhTUQBx55UN01MDPvKQWLryK0HwpVTiNXHDqj3Pp+wBhOvoY3lZrYP2S5x2n6fUpMq4
-	 7DQhDkJik9ZkzUzUdpeYVYN/O1kUYZ/dLSorXnp5xvQJiCBr0RXlaivVB59cNbbJH3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797622516;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xqG7Q4nvwo8fb+Hze+ZM808AUDNy4wcgWlt30oEIRC4=;
+	b=Em2KbSwZVUvx204T8CNDfyqeIc3z1/Pl9IEXC9/nj/GUQrQMAHfXWHz1vF5+XqUxtOR7
+	 rCcNEz0UplafOsJrxpcizRgjVoRambwtQTM/l0/DJCwNaeGzX4dWj5YW5r2UDwczLRdKf
+	 AH/vhXYXZiDRs6RXQXw/Gv2KSqtGgXy8D8S12Z/0Vh6gd/DDAm0mVPvS6MPGbzDmK0xoV
+	 YAlsWa7cYDOLI+FjV2e0Cf7ZQ+IuIxGGOktXBkbUdCWDE+PAp89YRJm9hgi7XBo3M9HzL
+	 0b62tW4pkosgHDkezZbmmbScNyXsOf047X5QEcZ0zg2Tpbztkp7qysn2J5swLhDnrQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DnIXVDs+;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3+HUSF+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D06AA606EFE3
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 19:23:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D06AA606EFE3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FD12606A686;
+	Fri, 18 Dec 2026 19:35:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DnIXVDs+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797621790;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Bt9cMs+av6X1zUnhRGBFDKX/5Sg2FqB8ai9OWb+yN6s=;
-	b=DnIXVDs+c1KfCVfqj02bDFwkhp8ElxKZV0D7oSYMPU1X5LUWHdo2nuCJkwz3hZuh/4rV7E
-	w1np07LEGrjafNhNk9vj1I+7OLziEvkl2tuZSfocvwopEmygMjV2whTZyqkwiyq/UdWChX
-	TKC38h1kcY4DhzSlZCVougjx0iSMeew=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-564-1NPbJ8MYMEeisaWxxCllLA-1; Fri,
- 18 Dec 2026 19:23:06 +0000
-X-MC-Unique: 1NPbJ8MYMEeisaWxxCllLA-1
-X-Mimecast-MFC-AGG-ID: 1NPbJ8MYMEeisaWxxCllLA_1797621785
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 902F11965629;
-	Fri, 18 Dec 2026 19:23:05 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5D8251956086;
-	Fri, 18 Dec 2026 19:23:04 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3+HUSF+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC3F01F000DD;
+	Fri, 18 Dec 2026 19:35:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797622515;
+	bh=xqG7Q4nvwo8fb+Hze+ZM808AUDNy4wcgWlt30oEIRC4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=f3+HUSF+lsc86tY+90qxrbPHHLJ67DvMlmh1iU/wY2tIipBz4tea+pPFx4lw0uK6i
+	 gPvNLgjhgIoVWRm5vPVUypja1mYQJmW4L8OIJBXyQQFha49qy0uX7cO9nKQxGO52Lk
+	 wQVqkfFUJpzFFMX7G5wOXV56jQvrpdgVnQg4YV9UuP6u7jxfcjRQJqm9XKH1jAwQAw
+	 27onAzlT3Fk1TAy0G0kiFXPrfjbPyVJFUpMrfOdWovSJSHKV7qby00T/FqtpCb+0RL
+	 p4dwgmxsMOOZzQc6jwob6JiC4UQCchcLtevkv4x/nRFzz567stXBdCRAvSGwLNT8ua
+	 MuXirC1J8jNVw==
+Date: Fri, 18 Dec 2026 11:35:14 -0800
+From: Oliver Upton <oupton@kernel.org>
 To: sashiko-reviews@lists.linux.dev
-Cc: kvm@vger.kernel.org
-Subject: Re: [PATCH v3 5/6] KVM: x86: register asynchronous page fault waits with interrupts disabled
-Date: Fri, 18 Dec 2026 20:23:02 +0100
-Message-ID: <20261218192302.379167-1-pbonzini@redhat.com>
-In-Reply-To: <sashiko-outbox-278453@kernel.org>
-References: <20261218183818.345789-1-pbonzini@redhat.com> <20261218183818.345789-6-pbonzini@redhat.com> <sashiko-outbox-278453@kernel.org>
+Cc: Kajetan Puchalski <kajetan.puchalski@arm.com>, kvmarm@lists.linux.dev,
+	Marc Zyngier <maz@kernel.org>
+Subject: Re: [PATCH v2] KVM: arm64: nv: Sanitize CPTR_EL2
+Message-ID: <ayWK8rUNdPBqKyCb@kernel.org>
+References: <20261218161620.1059050-2-kajetan.puchalski@arm.com>
+ <sashiko-outbox-278177@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -78,60 +57,126 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
-X-Mimecast-MFC-PROC-ID: HHkl4GX8ULy3F7HcV8sENU7oKCXvmLn1mJMYpLbXeD8_1797621785
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-content-type: text/plain; charset="US-ASCII"; x-default=true
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-278177@kernel.org>
 
-On Fri, 18 Dec 2026 18:52:37 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
+On Fri, Dec 18, 2026 at 04:33:11PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
 > issues to consider:
-> - [High] KVM: SVM: deferred apf_reason.flags reset panics on
->   trace_kvm_exit() faults
-> - [Low] KVM: x86: unconditional stack zero-init of host_apf_node in
->   vcpu_enter_guest()
+> - [High] KVM: arm64: nv: undefined FEAT_SVE macro breaks config.c
+>   compilation
+> - [High] KVM: arm64: nv: handle_sve() forwards EC_SVE to vEL2 when SVE
+>   is unexposed
+> - [Low] KVM: arm64: nv: unconfirmed RESx status of CPTR_EL2 TFP/FPEN
+>   without FP
 > --
->
-> commit 1c8dabef697a6e74b4aeb9d47e8b698fbec3116c
-> Author: Paolo Bonzini <pbonzini@redhat.com>
->
-> KVM: x86: register asynchronous page fault waits with interrupts disabled
->
-> This commit moves host asynchronous page fault detection and waiter queuing
-> into the IRQ-disabled exit path (handle_exit_irqoff) via a new
-> EXIT_FASTPATH_APF fastpath, and removes vcpu->arch.apf.host_apf_flags.
->
-> Link: https://patch.msgid.link/auqAsEk9o6buPNiR@google.com
->
-> [ ... ]
->
->> diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
->> index cfb529a76d1f0..f4d3e5f2a4884 100644
->> --- a/arch/x86/kvm/svm/svm.c
->> +++ b/arch/x86/kvm/svm/svm.c
->
-> [ ... ]
->
->> @@ -4752,11 +4751,6 @@ static __no_kcsan fastpath_t svm_vcpu_run(struct kvm_vcpu *vcpu, u64 run_flags)
->>  	 */
->>  	sync_cr8_to_lapic(vcpu);
->>  
->> -	/* if exit due to PF check for async PF */
->> -	if (svm->vmcb->control.exit_code == SVM_EXIT_EXCP_BASE + PF_VECTOR)
->> -		vcpu->arch.apf.host_apf_flags =
->> -			kvm_read_and_reset_apf_flags();
->> -
->>  	kvm_clear_available_registers(vcpu, SVM_REGS_LAZY_LOAD_SET);
->>  
->>  	trace_kvm_exit(vcpu, KVM_ISA_SVM);
->
+> 
+> commit 9b19517cba02d7a6176a93d58fee4ed1f52b32f9
+> Author: Kajetan Puchalski <kajetan.puchalski@arm.com>
+> 
+> KVM: arm64: nv: Sanitize CPTR_EL2
+> 
+> This commit moves CPTR_EL2 into the sanitised system register range,
+> defines feature maps for its VHE and nVHE layouts, and applies the
+> resulting RES0/RES1 masks in the vcpu_read_sys_reg() and
+> vcpu_write_sys_reg() fast paths.
+> 
+> > diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
+> > index adaf26ab93b85..f7a07119e481e 100644
+> > --- a/arch/arm64/kvm/config.c
+> > +++ b/arch/arm64/kvm/config.c
+> > @@ -1295,6 +1295,33 @@ static const struct reg_bits_to_feat_map mdcr_el2_feat_map[] = {
+> >  static const DECLARE_FEAT_MAP(mdcr_el2_desc, MDCR_EL2,
+> >  			      mdcr_el2_feat_map, FEAT_AA64EL2);
+> >  
+> > +static const struct reg_bits_to_feat_map vhe_cptr_el2_feat_map[] = {
+> > +	NEEDS_FEAT(CPTR_EL2_TCPAC | CPACR_EL1_FPEN, FEAT_AA64EL2),
+> 
+> [Severity: Low]
+> This question rests on an architecture detail that could not be confirmed
+> from the kernel source: when neither FEAT_FP nor FEAT_AdvSIMD is
+> implemented on the system, are CPTR_EL2.FPEN (when E2H=1) and CPTR_EL2.TFP
+> (when E2H=0) architecturally fixed as RES0/RES1 rather than writable?
+> 
+> If so, gating CPACR_EL1_FPEN here and CPTR_EL2_TFP in cptr_el2_feat_map[]
+> only on FEAT_AA64EL2 lets an NV guest on a non-FP/AdvSIMD host write
+> non-RESx values to them (and sanitising them to trap-enabled values would
+> also require gating kvm_handle_fpasimd() on system_supports_fpsimd()).
+
+Outside of fast model and QEMU incantations these implementations simply
+do not exist. FEAT_FP + FEAT_AdvSIMD are mandatory for doing nested.
+Next!
+
+> > +	FORCE_RES0(CPTR_VHE_EL2_RES0),
+> > +	FORCE_RES1(CPTR_VHE_EL2_RES1),
+> > +};
+> > +
+> > +static const DECLARE_FEAT_MAP(vhe_cptr_el2_desc, CPTR_VHE_EL2,
+> > +			      vhe_cptr_el2_feat_map, FEAT_AA64EL2);
+> > +
+> > +static const struct reg_bits_to_feat_map cptr_el2_feat_map[] = {
+> > +	NEEDS_FEAT(CPTR_EL2_TCPAC | CPTR_EL2_TFP, FEAT_AA64EL2),
+> > +	NEEDS_FEAT(CPTR_EL2_TAM, FEAT_AMUv1),
+> > +	NEEDS_FEAT(CPTR_EL2_TTA, FEAT_TRC_SR),
+> > +	NEEDS_FEAT_FLAG(CPTR_EL2_TSM, AS_RES1, FEAT_SME),
+> > +	NEEDS_FEAT_FLAG(CPTR_EL2_TZ, AS_RES1, FEAT_SVE),
+> 
 > [Severity: High]
-> Can deferring kvm_read_and_reset_apf_flags() past trace_kvm_exit() panic an
-> L1 SVM host?
+> Can forcing CPTR_EL2.TZ to RES1 here (and CPACR_EL1_ZEN to RES0 in
+> vhe_cptr_el2_feat_map[]) cause handle_sve() to forward ESR_ELx_EC_SVE to
+> vEL2 when SVE is not exposed to the guest?
+> 
+> Unlike CPTR_EL2.TAM, TZ=1 (which translate_cptr_el2_to_cpacr_el1() maps to
+> ZEN=0b00) and ZEN=0b00 have trap-enabled polarity, so
+> ____cptr_xen_trap_enabled() unconditionally returns true.
+> 
+> On an SVE-capable host running an NV guest without KVM_ARM_VCPU_SVE, an SVE
+> instruction exits to handle_sve(), which calls
+> guest_hyp_sve_traps_enabled() without checking vcpu_has_sve(vcpu).
+> 
+> handle_sve() then injects ESR_ELx_EC_SVE into vEL2 instead of UNDEF,
+> regressing nVHE NV guests (where TZ previously reset to 0) and leaking host
+> SVE presence.  Gating trap forwarding in handle_sve() or
+> guest_hyp_sve_traps_enabled() on vcpu_has_sve(vcpu) should prevent this.
 
-For better or worse, this has always been true for VMX, which does the
-reset in handle_exception_irqoff(), called from vt_handle_exit_irqoff().
+This is a pre-existing issue, which I've addressed below:
 
-Paolo
+Thanks,
+Oliver
+
+From 009fb0b8cfe822750c7ac0949c5db4dc486f4952 Mon Sep 17 00:00:00 2001
+From: Oliver Upton <oupton@kernel.org>
+Date: Fri, 18 Dec 2026 11:05:13 -0800
+Subject: [PATCH] KVM: arm64: nv: Only forward SVE traps when vCPU has SVE
+
+Almost all SVE traps are handled early outside of nested, as
+kvm_hyp_handle_sve() actually loads the guest context without taking a
+full exit to the host. As such, handle_sve()'s main purpose is to UNDEF
+guests that do not have SVE exposed.
+
+Make the trap forwarding consistent and only forward SVE traps to the L1
+if SVE was enabled for the VM.
+
+Fixes: 399debfc9749 ("KVM: arm64: nv: Forward SVE traps to guest hypervisor")
+Signed-off-by: Oliver Upton <oupton@kernel.org>
+---
+ arch/arm64/kvm/handle_exit.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/kvm/handle_exit.c b/arch/arm64/kvm/handle_exit.c
+index 9931192735d4..5161a3ccd218 100644
+--- a/arch/arm64/kvm/handle_exit.c
++++ b/arch/arm64/kvm/handle_exit.c
+@@ -230,7 +230,7 @@ static int kvm_handle_unknown_ec(struct kvm_vcpu *vcpu)
+  */
+ static int handle_sve(struct kvm_vcpu *vcpu)
+ {
+-	if (guest_hyp_sve_traps_enabled(vcpu))
++	if (vcpu_has_sve(vcpu) && guest_hyp_sve_traps_enabled(vcpu))
+ 		return kvm_inject_nested_sync(vcpu, kvm_vcpu_get_esr(vcpu));
+ 
+ 	kvm_inject_undefined(vcpu);
+-- 
+2.47.3
 
