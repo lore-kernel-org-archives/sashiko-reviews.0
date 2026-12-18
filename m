@@ -1,61 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.51.188.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594563;
-	b=phUFdOpp2NaTShdp/MbguhzUPM5RthmmVga4bRh7BQcXc5+ZraLCfABEkpNkQ775N8QN
-	 cHsSQTLVXkdXbIGdVBK2lSJvADfs7uFbRv9OH/CbjsQgsZwybYH+4BUanzpMuowwUCy0y
-	 j6D/saXlfN60nfZgkqdj/18kLtIM8RZ/i9hjRFqw8V/H0qWy6/saXliYycS6fXMrL56fk
-	 e6J4+exRqqMvlWtmFfT9+sXaI5yHah4HZTxifL4cAaisN0hCPlgu3MFH/TvJRDEdiAL3e
-	 XiLfhjnssDJYVXsXfSI1XQhKD9dGBtAZ4+GlvoLJ0YZYN6fQerWMGtybZqLzJM7H1Tw==
+	t=1797594725;
+	b=jpqZqGPrHtLfD0MJk28X/cyeJW34qM1H5BPagClVhm5CbaxRlUq0uL6GHDXcJUn6rqhq
+	 dkelTC6DVV2NOxg24hf2j9NrydJXtnM2pZDNltOKMRThcqS81I6GHKsmLN7889UiNSdF3
+	 QDuD3v0z38W5jlp24p+PA9R5JvtR0fR3yTUOtJ11JfK6vL54G4ifUDc3Pn7rEXRNGCLSD
+	 ZMFMSnoNG9V6KrTxsAtllqshd9s7Yvb3FIjTcVYtuLfA0r9w8xUXK4dLvZq0EGjN96YtM
+	 uXBqPlCrYGSYDV21tl1D27DhaJ9yE7eUyGG/BwinDVqzl4UgPgNFUv8wRjR4YC4+rSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594563;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 Date:Message-ID:References:User-Agent:MIME-Version:Content-Type;
-	bh=InB0ZLMZ4770ji8UMNJq5JIWWkCGGojI2A7ryYQ8ymY=;
-	b=pWe2kjFUep1OCAMTGYe9QDO608JmxlFtLKiEzgmqFiCde0HoOP0snnwOsxM4K4CGum4+
-	 259DvTh9XssEkqg3zo589kHAizpMmNxV18lo4DZ+vsFcAE1UBrSoMDtaw5k7zKi6bVvr0
-	 1O42G9YWKs/wSSZNf4oho8RkC5u42pte4+d3JI4YyAuLUFRZNc4Ab64Mk+Hp0DZKlME3C
-	 fq7mgD0vNcAttXQ/aeQaCBWfoxXK5GBGypw7rRSccnNy/pxwrcg95qc9XM4qbTkjBs2cS
-	 qoNrsUr/a/p9eBDJbnOWljnFAvSTPar6wHpF0RrzRnWz72q1nGdx2m4puYXucrsEwVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594725;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
+	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
+	 X-Spam-Flag;
+	bh=YrH01OkV2GafZbIKhyCncr9jPQxlzTuH8jNhypHts3k=;
+	b=LcaDtBYdCdsODnhLlWTS7amHxJE7GOk9F+VRy6UCtvp6GZSHzcSsZ9WthB+R12EXCKw3
+	 bsXCVF1T7zsvHvEc/vy6YYgjOtXw7TitBKSOZa8pPgkv63EC3qyVUApAmRd5GRcwm9aMr
+	 Ev+4yoC/redR7qcWz0TbVpL6l1tVAoV+Y+YcN7h4Bx1fpR92KzzfQSreTMc0vxMg+vTeO
+	 4GraOqvo8b8jaQHWvuaytjHp4VMHyA+m6f01pDQOXdZZxVQO9Td8c+8NC1bjaBnS+oHZz
+	 2r1BK0Mav7OQlnpQJFC7GBkbPBgQM5qWCrsnHAKsH5wBq2DvUZe/8O86XFuxn8JA0Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gnu.org;
-	spf=pass smtp.mailfrom=gnu.org;
-	dkim=pass header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=F53HSI1G;
-	arc=none smtp.remote-ip=209.51.188.92
-Received: from eggs.gnu.org (eggs.gnu.org [209.51.188.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jL5DI72s;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JvZQFJgg;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=VmXcrdTK;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=+qJBn71i;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3914606A32D
-	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 11:49:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3914606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gnu.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gnu.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1867606A32E
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 11:52:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1867606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gnu.org header.i=@gnu.org header.a=rsa-sha256 header.s=fencepost-gnu-org header.b=F53HSI1G
-Received: from fencepost.gnu.org ([2001:470:142:3::e])
-	by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.90_1)
-	(envelope-from <j@gnu.org>)
-	id 1xeWSe-0006NU-OJ; Fri, 18 Dec 2026 06:49:20 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=gnu.org;
-	s=fencepost-gnu-org; h=MIME-Version:References:Date:In-Reply-To:Subject:To:
-	From; bh=InB0ZLMZ4770ji8UMNJq5JIWWkCGGojI2A7ryYQ8ymY=; b=F53HSI1Gkxmh1W0HrUK0
-	tErNBGbdSungX+6Ta3A6reslJyYWvEKNodOXMxgEQigNSZMBUcSFdHy3HawCtPD7oIqILxDUxjOly
-	9SCEVjlsXDAeCGHhikR+q/h8+E/KlLVK08hc8ztWkuzVU43B4OHcgwEuMGR6q+KPATtL3G6Yfb6Xw
-	jaX5qI/rGV5c0OtGvTEO4y+GxM9FWE+X0HmnSP5lVBXulEGh4UOuckMbApdse6aZpjc54q1LZkRA2
-	XL2Af9yK6wf9dqK0ePcKAOubJ7Y4QMjVlBdlB81UzBNAv9EJLf0vnTTsFbFz73NhNW6qZA39EVG/F
-	q81YUfzmcisWnw==;
-From: Anush V <j@gnu.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v5 1/3] fbcon: Keep a framebuffer's blank state in step
- with the console
-In-Reply-To: <sashiko-outbox-277414@kernel.org>
-Date: Fri, 18 Dec 2026 17:18:45 +0530
-Message-ID: <874icaajxe.fsf@gnu.org>
-References: <cover.1797587418.git.j@gnu.org>
-	<70c1e3d40cb8a88a1df81b41bd9b3366c6242e62.1797587418.git.j@gnu.org>
-	<sashiko-outbox-277414@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=jL5DI72s;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JvZQFJgg;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=VmXcrdTK;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=+qJBn71i
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id C14E31F460;
+	Fri, 18 Dec 2026 11:52:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797594722; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YrH01OkV2GafZbIKhyCncr9jPQxlzTuH8jNhypHts3k=;
+	b=jL5DI72sQCaKPgn8OQlKMUhiRQ5B0VThRvgkXq9v+nFU9zkbzDro2JvSwWRDAd1qqyuM67
+	Vod8CGGbdKtqpc60VAETcOjhQBJy1tKMzYYDXdpKqm/FNJQSVrymrhRAjwHLOgxOhzL4HS
+	mLVmz7KNl6ZpmVdWDFXHkFi5+7EBcf4=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797594722;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YrH01OkV2GafZbIKhyCncr9jPQxlzTuH8jNhypHts3k=;
+	b=JvZQFJgg3bJ+4X0d4ahhmM+/ln1v18X2sZnSthnIEQHwwKASy8zEY9j9b7QuUKpLeHZ3+N
+	gLKPPc5ekmAX8/DA==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=VmXcrdTK;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=+qJBn71i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797594720; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YrH01OkV2GafZbIKhyCncr9jPQxlzTuH8jNhypHts3k=;
+	b=VmXcrdTKlOA4Q9O/vKDkFfb1qhH7ebhI/e7Msk76gDhwjVRMoRidyHVmXeKonT6weL6nPf
+	Q6dghbsFaGTogC30bbggpqemQ9iLQWO7MV39YKBmHqwdJ5lMMZ5RFU5ulsS6I+hiH1AL7+
+	bvzCHGyjfsNH4jzj9kTeQEEe9e2lS2c=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797594720;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YrH01OkV2GafZbIKhyCncr9jPQxlzTuH8jNhypHts3k=;
+	b=+qJBn71il9/NYhVHxCy9G+jeAuZxsaSzW/uAlHKKJah06ULP8Xeeldz+clYFyDa+/XN/01
+	vHv/Nk0Tdx7mL3Ag==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5E0EF1348F;
+	Fri, 18 Dec 2026 11:52:00 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id D9RfEmAeJWt7XwAAD6G6ig
+	(envelope-from <hare@suse.de>); Fri, 18 Dec 2026 11:52:00 +0000
+Message-ID: <e5c9dcc1-47a3-405b-a06d-fd83c110437e@suse.de>
+Date: Fri, 18 Dec 2026 12:51:59 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -65,23 +108,176 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 08/11] nvme-auth: switch to use 'struct key'
+To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
+References: <20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org>
+ <20261218-dhchap-keyring-v4-v10-8-12bb3090bc9a@kernel.org>
+ <sashiko-outbox-277223@kernel.org>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <sashiko-outbox-277223@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-13.50 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	MX_GOOD(-0.01)[];
+	RCPT_COUNT_TWELVE(0.00)[17];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.50
+X-Spam-Level: 
+X-Rspamd-Queue-Id: C14E31F460
+X-Spam-Flag: NO
 
-> From: sashiko-bot@kernel.org
-> Date: Fri, 18 Dec 2026 11:10:01 +0000
->
-> [Severity: High]
-> Can this leak backlight_device.use_count across framebuffer
-> unregistration?
+On 12/18/26 10:44 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] nvme-keyring: uninitialized keyref used in
+>    nvme_dhchap_psk_create()
+> - [Medium] nvme-auth: key_invalidate() on unlinked dhchap keys triggers
+>    global keyring GC
+> --
+> 
+> commit 87c0fca8ea1805b06a05b052738205eee1dfa812
+> Author: Hannes Reinecke <hare@kernel.org>
+> 
+> nvme-auth: switch to use 'struct key'
+> 
+> This commit replaces the internal struct nvme_dhchap_key representation with
+> kernel struct key objects of the 'dhchap' key type across the common, host,
+> and target NVMe authentication paths.
+> 
+>> diff --git a/drivers/nvme/common/keytype-dhchap.c b/drivers/nvme/common/keytype-dhchap.c
+>> index d282d327091a9..04162c913d341 100644
+>> --- a/drivers/nvme/common/keytype-dhchap.c
+>> +++ b/drivers/nvme/common/keytype-dhchap.c
+> 
+> [ ... ]
+> 
+>> +struct key *nvme_dhchap_psk_create(const char *data, size_t data_len)
+>> +{
+>> +	struct key *key = ERR_PTR(-ENOKEY);
+>> +	const struct cred *cred = current_cred();
+>> +	char *description;
+>> +	key_ref_t keyref;
+>> +	uuid_t key_uuid;
+>> +	int ret;
+>> +
+>> +	if (data == NULL || !data_len)
+>> +		return ERR_PTR(-EINVAL);
+>> +
+>> +	generate_random_uuid(key_uuid.b);
+>> +	description = kasprintf(GFP_KERNEL, "%pU", &key_uuid);
+>> +	if (!description)
+>> +		return ERR_PTR(-ENOMEM);
+>> +
+>> +	key = key_alloc(&nvme_dhchap_psk_key_type, description,
+>> +			GLOBAL_ROOT_UID, GLOBAL_ROOT_GID, cred, 0,
+>> +			KEY_ALLOC_NOT_IN_QUOTA, NULL);
+>> +	if (IS_ERR(key)) {
+>> +		pr_warn("failed to create dhchap psk '%s', error %ld\n",
+>> +			description, PTR_ERR(keyref));
+>> +		goto out_free;
+>> +	}
+>> +
+>> +	/* instantiate it and link it into the target keyring */
+>> +	ret = key_instantiate_and_link(key, data, data_len, NULL, NULL);
+>> +	if (ret < 0) {
+>> +		pr_warn("instantiate dhchap psk '%s' failed, error %ld\n",
+>> +			description, PTR_ERR(keyref));
+>> +		key_put(key);
+>> +		key = ERR_PTR(ret);
+>> +	} else {
+>> +		pr_debug("generated dhchap psk %08x\n", key_serial(key));
+>> +	}
+> 
+> [Severity: Medium]
+> Does this pass an uninitialized keyref to PTR_ERR() in both error paths?
+> 
+> keyref is never assigned, which breaks CONFIG_WERROR=y builds with
+> -Wuninitialized and logs uninitialized stack data when key_alloc() or
+> key_instantiate_and_link() fails (e.g., on a malformed DHHC-1 secret).
+> Dropping keyref and logging PTR_ERR(key) and ret (with %d) fixes both.
+> 
+Fixed for the next version.
 
-Yes, and it comes from reading fb_info's blank: register_framebuffer()
-marks a framebuffer with an fb_blank powered down, so fbcon_switch()
-unblanks it when fbcon takes it over, which fbcon didn't do before. The
-ep93xx-fb, ssd1307fb and au1200fb findings and the extra commit come from
-the same call, and recording the unblank before fb_blank() succeeds
-leaves the two states out of step when it fails.
+> [ ... ]
+> 
+>> diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
+>> index 295e0a9533c89..bec593cba7cd7 100644
+>> --- a/drivers/nvme/host/auth.c
+>> +++ b/drivers/nvme/host/auth.c
+> 
+> [ ... ]
+> 
+>> @@ -1090,11 +1108,13 @@ void nvme_auth_free(struct nvme_ctrl *ctrl)
+>>   		kvfree(ctrl->dhchap_ctxs);
+>>   	}
+>>   	if (ctrl->host_key) {
+>> -		nvme_auth_free_key(ctrl->host_key);
+>> +		key_invalidate(ctrl->host_key);
+>> +		key_put(ctrl->host_key);
+>>   		ctrl->host_key = NULL;
+>>   	}
+>>   	if (ctrl->ctrl_key) {
+>> -		nvme_auth_free_key(ctrl->ctrl_key);
+>> +		key_invalidate(ctrl->ctrl_key);
+>> +		key_put(ctrl->ctrl_key);
+>>   		ctrl->ctrl_key = NULL;
+>>   	}
+>>   }
+> 
+> [Severity: Medium]
+> Is key_invalidate() needed here when keys created by
+> nvme_dhchap_psk_create() are never linked into a keyring?
+> 
+> nvme_dhchap_psk_create() calls key_instantiate_and_link() with a NULL
+> keyring, so no keyring holds a link to these keys.  key_invalidate()
+> still calls key_schedule_gc_links(), forcing key_garbage_collector() to
+> walk key_serial_tree and run keyring_gc() on every keyring in the kernel.
+> 
+> Using key_put() alone still destroys the unreferenced key on controller
+> teardown or secret rotation without scanning all keyrings.  The same
+> pattern also appears in nvme_auth_init_ctrl(), dhchap_secret_store(),
+> dhchap_ctrl_secret_store(), nvmet_setup_auth(), and nvmet_destroy_auth().
+> 
+Dropped calls to key_invalidate() for the next version.
 
-I'll rework this patch for v6 so that a takeover calls no fb_blank(), and
-fbcon's state follows fb_blank()'s result.
+Cheers,
 
-Anush
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
