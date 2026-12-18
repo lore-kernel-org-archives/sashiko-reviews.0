@@ -1,49 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612918;
-	b=haLbF2yYV456duwriKyXkn9PaoXZVuBsFGyyasyMVcma1lyJc5twuWpXsY7TTpyF7tCv
-	 0k8YGO+5lk6038xx0Dl/wt1hY+nqCxI88LeprBA7BY5D8M7gnUTFKTaZAOPUKTd2Vo4SE
-	 xCLm1lMF4RhME7m0kRfkq0gp6ToTNy719aPaEvRtksm01DEb+/sRUzcgWFY7l1MrT1wdC
-	 8tirWpryu5SCEUy+ltIqmUfbxReXSxLMma7ZyZrtD5pDKZk6nzYj+z/6hF/kiXfN3FQ5J
-	 bYkcp2uidGZdkuxTvTiEDdbzqzlop8EBc3m6gZ3mUH0Ezij+ICMWnqZXLBPuC6vAIBQ==
+	t=1797612973;
+	b=ulfMB+qDkUXZIIQbnwmOqp8CqNhjLgbUtFOB4r9XDXCJNKED2M0L2tPnkwprlTjUYYis
+	 /q1FYJ+aK3DJHUQbgxmjk3qtrQOPJlYWKMCNlct34dk20cFlstERWcYEqcppfnkyIVB8r
+	 v5pVTVkfQdPtJZzQbFJjz6bQ5s57BcHYeLnZbvcBp2cJuhJN6UuP3Gbol8xjpiBYjZgaL
+	 3G97qwb6Tqt2Un5gct6cVOFJjx3gzhblWvdBKJmH1wwHxTH8QF/ENw60FxzXTxUTeSDkj
+	 9UauJ6pvbpmr1D21uDYkYfXjrJPYb5SpjpJWx0NYkBht1Bm2x1gtMkfLw/DmEDX97+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612918;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=MSRthOg+12ZFzotIDW4q7Adt9x8PMHtfpKGyisiSwas=;
-	b=VY/9RRchZ7S1QwO+eRCi+vbgWh1efcawpS8JOT14ixepjcd5+D8FfdRJRnOak0hzFY9A
-	 lHn9cgAM4+GN1TknFdpEyuLnOxaHHi3g8YzjX+jQwFGasgZYlHvOz9sMZHjxorvHF5iFU
-	 XvG/KdPeLfqL2P6u6khbuFnpYm+rDnFfHROlgjKxPeVaJKWOvwAtdiN44gZLCwbV7bIjM
-	 l57+dSOhNwABr2TVPbnIQXxd8loY4Ks5W9w8pnaNpJxZeO7d871U7zo7TGKqDFO/k88OZ
-	 Hfn+J+9hAlYApDeFM9z3Dz2yF0GD/LLJGvi69eo97jVPEI/uyFrfs81vFil6s7xmbkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612973;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=f7dEQYcpEFNyMgKKTikhGPHIFN5Sjf393hY56gEwyVs=;
+	b=INfwjeht1Z5KSG9JZ8SeUWyCp7UdcQ8mCwziwMkQ1IRetew680iRQzojuolMWCleHlQw
+	 EQpN5umb+Md1MrwhRambCTqP2Mtlt039c5HsREa+kI+xsM6lbFkDzGyLatR7jS+kWCqIh
+	 O36uAQT3aYgnUJxrzDz/sujK+1Fzr8rGLBgzythZHpTUAYNnTnwQJs/1hgFMIa1vUlmI1
+	 kkA8Rdtf5AHl6pLSCiv7XVLAGht+nqjV3SuTtasAtQL7moicY28X0d9XOYXu+UnJhUsu/
+	 95/EEkfQo0csu3laCF3voyU1ShXDG2yWcilKzKc5ncAENu4ZAF0t7TkIfoa87PtnGmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JdJwl1On;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 14879606A686;
-	Fri, 18 Dec 2026 16:55:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14879606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Rx+0vkHe;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9008F606A332
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 16:56:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9008F606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=JdJwl1On
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AA83F1476;
-	Fri, 18 Dec 2026 08:55:14 -0800 (PST)
-Received: from [10.57.32.195] (unknown [10.57.32.195])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8592E3F86F;
-	Fri, 18 Dec 2026 08:55:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797612917; bh=WIFUHPAwci6bYW51rXQYgmnWlFYzr3r0ijM14ARxHU4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=JdJwl1OnrANS1JB3NWiVeUY7UoHR8fC8WXg/TCluQ/83x+5KA997Mzco7y67beb9v
-	 +JuLbPig+qB6CJFVaqDZCD++CEkV/jqyKEV/kOOfsrPIvIZPbNr/co0oufW/gG9CEU
-	 54Mh0kn5SF7rKz+2vCKSq4gw4+mjhqHUDBlkpIBQ=
-Message-ID: <30b3324f-dfa8-40bf-b179-e33e5129f284@arm.com>
-Date: Fri, 18 Dec 2026 16:55:14 +0000
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Rx+0vkHe
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so11363925e9.1
+        for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 08:56:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797612971; x=1798217771; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=f7dEQYcpEFNyMgKKTikhGPHIFN5Sjf393hY56gEwyVs=;
+        b=Rx+0vkHeGiW7cUMdJLjnZz0DbvdafdoC31tznAcfFogeUSB7ICUx/1uK6qttst488R
+         CLHfeREH3Eznts21NUSOaXAipZ4KiLuFSo2MxbE1vBnz9haqt/+KfDx8tAomkM1YBhpa
+         QJi8YC4cieCxaGJYoLf8mShQ/KnPebKL41AzCpvuDXQRZOvVr0cxrILdz5eu9ILY4Fa/
+         +LO/GdMELbdKjkzzgYAIc0GG5WObaOC27bq37EH9bfc6EiWpKsT+2xBgY92/Rj5a9yWZ
+         vwEAtZCTfDvR2d4uPW6tQqLG2QOXF4wccEOeWX4VeeKDnF0bLlYCnwuGhSv5iWtjgi1H
+         zF/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797612971; x=1798217771;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=f7dEQYcpEFNyMgKKTikhGPHIFN5Sjf393hY56gEwyVs=;
+        b=EOO4u0dpmb9wmqSzEqiEwgH2GiNgpaE60zKLpLwg+5LJJK1dUnS7flcYrWiaOx4Pd7
+         zjPm6UwPFb2KEx62Sq5lgk89V4yexF7mjSo+iEIlldE15g0I9DbAzqAgUEGc6PQnpInk
+         nCQg4TjwmOvo4TTHn7L2x0UaM5NkuNyybE1Ay+wHqIGbNVJ2ApXE8V6l2diomopbEaNu
+         o1TjSzaIytp0moB2gU88RcXATei6zOA+Ig6clUGJAyW+5GYIIyfUCO2cZltolIlMxzCD
+         EZrgj8RchjvjcNjsfTCQL4+ds5nI24lXUKdOyB3ujnAmLgx/OBkhWmho+S+2PspVpZYh
+         liMQ==
+X-Gm-Message-State: AB4q+uHXi6ePaDYKKKvP/DbTWi6itckdeYGUMk/6qSSretrH1DWAppnP
+	DPtScXbMlxmrB8qkWVazyKpGtSFbAXJwEzIA1lXKZ8LS+wmx0ykU/O0ZelmumwVgHV0oK/dQVBL
+	fAzoB0l4=
+X-Gm-Gg: AZFdTZdi8wEdKj2JyERROjeetslovoHfw15E+3apEowHw2kMbm2t3H6sbf+8sfuiyGL
+	snwGqJI6Q/W9TLZPLFzJygdCCwDBft/H85jqIWWmm/qQ5YsbFgfNY96/Ttl1/aBVv0Be8U5w/7m
+	ajByIC28C62fwSUSEgIcJ35t/VMyGRqtal4ZugiUcn/Xu9z+YWSeMqD47OSftx4YibDD89+H0Yq
+	I2KL2SNZZdSulMvNxHOJXKYYi042uH6mvRIGglwotwGX97Rm8s1s5FdYoejCT+oje3dSiT1C/sR
+	iZrfXBJobUYrXryxDjpx0Zt1LPKuqk3mmTQ/RPZ4XBx8dJqF4Zp81X1ghTs/q726WfqVc6aIU0I
+	VWVLP8JQmg29qqee9Oc1cK41Vy0qADWexpPzIrgbZ7/30PnfWkvs9QceL6fbSS5evX1CF/K3U+G
+	P7T9I/cdKd73VR54HtIb18xVw0wXZBxnjzvkCtVj7zXyN+IQeK6Xiv2Qem/4/hYQN1a4FD8kAac
+	OPyIhiOt7ADwA/QCI8UbUrTMWj3j92C0D4Hj1nLLlhX07bhErWLofphFuA1MqhP+3uz+Fw11TDV
+	lfZ/wsJTG2ldhT0pd1Q4KPFZvTiQnl5l+ZtAzuME0qgyeOPOb3h5tNRpvc2oNS6mbNN+89iCLOM
+	/t5qTkz8wXIl4+uBCDGp9CRjHwrm6BisM4/YDgQ==
+X-Received: by 2002:a05:600c:a00f:b0:4bc:3399:c9a6 with SMTP id 5b1f17b1804b1-4bda5f4f632mr59474005e9.16.1797612970903;
+        Fri, 18 Dec 2026 08:56:10 -0800 (PST)
+Received: from localhost (p200300f65f125a0810b4c1c0c6828348.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:10b4:c1c0:c682:8348])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2c323fsm8970285e9.10.2026.12.18.08.56.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 08:56:10 -0800 (PST)
+Date: Fri, 18 Dec 2026 17:56:07 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-hwmon@vger.kernel.org
+Subject: Re: [PATCH 03/20] hwmon: (pmbus/max20751) Unconditionally reference
+ of_device_id array
+Message-ID: <ayVlBdWsdALPe8MR@monoceros>
+References: <cover.1797606280.git.u.kleine-koenig@baylibre.com>
+ <2ae9f7d56c598661367e9af104704591ce0d6c75.1797606280.git.u.kleine-koenig@baylibre.com>
+ <sashiko-outbox-278044@kernel.org>
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -53,229 +99,66 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 11/12] KVM: arm64: CCA: Support runtime faulting of
- memory
-Content-Language: en-GB
-To: sashiko-reviews@lists.linux.dev, Steven Price <steven.price@arm.com>,
- kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-References: <20261216161749.161009-1-steven.price@arm.com>
- <20261216161749.161009-12-steven.price@arm.com>
- <sashiko-outbox-273515@kernel.org>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <sashiko-outbox-273515@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="o5f4ecgivdvke34x"
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-278044@kernel.org>
 
-On 16/12/2026 16:45, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 6 potential
-> issues to consider:
-> - [Medium] KVM: arm64: realm_map_protected() discards
->    rmi_delegate_range() error code
-> - [Medium] KVM: arm64: realm_map_unprotected() ignores
->    realm_unmap_shared_range() failures
-> - [Medium] KVM: arm64: realm_create_rtt_levels() turns RMI_BLOCKED into
->    WARN + fatal error
-> - [Low] KVM: arm64: does realm_gmem_abort() miss exclusive/atomic fault
->    handling?
-> - [Low] KVM: arm64: can private perm faults hit VM_WARN_ON_ONCE in
->    realm_gmem_abort()?
-> - [Low] KVM: arm64: realm_map_unprotected() may unmap live shared
->    mappings on races
+
+--o5f4ecgivdvke34x
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 03/20] hwmon: (pmbus/max20751) Unconditionally reference
+ of_device_id array
+MIME-Version: 1.0
+
+On Fri, Dec 18, 2026 at 03:34:48PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] hwmon: commit message references stale rebased commit SHA
+>   bbb8f767c345
 > --
-> 
-> commit 48a2373de69488995d7b81011d0018c024accaf2
-> Author: Steven Price <steven.price@arm.com>
-> 
-> KVM: arm64: CCA: Support runtime faulting of memory
-> 
-> This commit adds runtime stage-2 fault handling for Realm VMs, delegating
-> and mapping private guest_memfd pages via the RMM and mapping shared pages
-> as unprotected memory.
-> 
->> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
->> index 655e021ed8516..997d4001ca841 100644
->> --- a/arch/arm64/kvm/mmu.c
-> 
-> [ ... ]
-> 
->> @@ -1889,6 +1897,64 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
->>   	return ret;
->>   }
->>   
->> +static int realm_gmem_abort(const struct kvm_s2_fault_desc *s2fd)
->> +{
-> 
-> [ ... ]
-> 
->> +	gfn = kvm_gfn_from_fault(kvm, s2fd->fault_ipa);
->> +	is_private = kvm_realm_is_private_address(&kvm->arch.realm,
->> +						  s2fd->fault_ipa);
->> +	VM_WARN_ON_ONCE(write_fault && exec_fault);
->> +	VM_WARN_ON_ONCE(is_private && kvm_s2_fault_is_perm(s2fd));
-> 
+>=20
+> commit 3de37bbeb756a86a362c690ff4c3d54c5d4b56f8
+> Author: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
+>=20
+> hwmon: (pmbus/max20751) Unconditionally reference of_device_id array
+>=20
+> This commit drops of_match_ptr() around max20751_of_match in
+> max20751_driver so the OF device ID table is always referenced.
+>=20
+> > Commit bbb8f767c345 ("hwmon: (max20751): Add OF device ID table") added
+>=20
 > [Severity: Low]
-> Can the RMM ever deliver a stage-2 permission fault (ESR_ELx_FSC_PERM) to
-> the host for a protected IPA, for example with RMI S2AP permission controls?
-> This rests on an RMM architectural detail that this review could not confirm.
+> Should this reference 517ea86ac675 ("hwmon: (max20751): Add OF device ID
+> table") instead?  Commit bbb8f767c345 ("hwmon: (max20751): Add OF device
+> ID table") is from a rebased branch and is not in the ancestry of this
+> tree.
 
-NO. All protected IPA permissions are controlled by RMM and is contained
-within RMM. Only the Unprotected IPA permission faults cause REC Exit.
+Oh indeed. I initially started to create this series on top of
+next-20261216 and failed to notice this change when rebasing to
+next-20261217.
 
-See: CYRMT and MTZMC in RMM-v2.0-beta4
+I will wait with a resend until the offending commit makes it into
+Linus's tree and fix accordingly.
 
+Best regards
+Uwe
 
-> 
-> If the RMM can report such a fault, a Realm guest can trigger this
-> VM_WARN_ON_ONCE() (panicking a host with CONFIG_DEBUG_VM and
-> panic_on_warn=1), and execution then falls through to realm_map_protected()
-> on the already-mapped page.
-> 
-> [ ... ]
-> 
->> +	kvm_fault_lock(kvm);
->> +	if (mmu_invalidate_retry(kvm, mmu_seq)) {
->> +		ret = -EAGAIN;
->> +	} else {
->> +		ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, PAGE_SIZE,
->> +				    prot, memcache, &mapped_top);
->> +		if (mapped_top > s2fd->fault_ipa)
->> +			ret = 0;
->> +	}
->> +	kvm_fault_unlock(kvm);
-> 
-> [Severity: Low]
-> Does the RMM forward a stage-2 unsupported exclusive or atomic access fault
-> (ESR_ELx_FSC_EXCL_ATOMIC) to the host in rec_exit.esr rather than handling
-> it internally?  This rests on an RMM architectural detail that this review
-> could not confirm.
+--o5f4ecgivdvke34x
+Content-Type: application/pgp-signature; name="signature.asc"
 
-RMM should inject this back to the Realm, as the Host cannot do anything
-further and is not allowed to inject anything other than SEA, that too
-only for the Unprotected IPA.
+-----BEGIN PGP SIGNATURE-----
 
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmslZaQACgkQj4D7WH0S
+/k5OmAf9ETpL9M294Y6+nRRSzS9fPo90/C4BtLPhfL92jdXTZYxeD3BkBihXqpUB
+3BDRuaAOoFcVqXSeL/QJHv3ckhxprBYReXjScRbecSMAv17l4QFHkEzqQQwYRXTj
+hEnFNI1ioCE2QKS3hWBlZrzymyUHtWheDZSYBgfdA14E4IJW7vmAKkyY9xzy1VAG
+I4ttrhTe4ZYezLNijGVEzOkSVIor+zGrCfo7Qp3HxlL+GSaZGeF0a52BHKWsrQ7Y
+gJWQPOoJ+6cBJv8zo91t3XpzQrMkbUS9uTiWj0LiI+tbuMiNvLDX/Y24uwNn2ZES
+pt8kK1M0gUhiUX5/GLj1o0oFsnxB5w==
+=J/C1
+-----END PGP SIGNATURE-----
 
-> kvm_handle_guest_abort() lets esr_fsc_is_excl_atomic_fault() reach
-> vm_mem_abort().  Unlike user_mem_abort() -> kvm_s2_fault_compute_prot(),
-> which calls kvm_inject_dabt_excl_atomic(), realm_gmem_abort() falls through
-> to realm_map_ipa() on an already-mapped page.
-> 
-> If reachable, a shared guest_memfd fault would unmap and remap the page in
-> an infinite loop under write_lock(&kvm->mmu_lock), while a private fault
-> would fail with -ENXIO or loop.
-> 
->> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->> index dd518aed5cd06..42fef721d3a9f 100644
->> --- a/arch/arm64/kvm/rmi.c
->> +++ b/arch/arm64/kvm/rmi.c
->> @@ -480,6 +480,291 @@ void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
->>   	}
->>   }
->>   
-> 
-> [ ... ]
-> 
->> +	if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
->> +		if (delegated_phys == phys) {
->> +			/*
->> +			 * Another vCPU likely raced to delegate and map the page, but
->> +			 * it may also be delegated without a mapping after an error.
->> +			 * Try to map the page rather than assume it is already mapped.
->> +			 */
->> +			map_size = PAGE_SIZE;
->> +		} else {
->> +			/* Partial delegation - map as much as we can */
->> +			map_size = delegated_phys - phys;
->> +		}
->> +	}
-> 
-> [Severity: Medium]
-> Should realm_map_protected() inspect the return value of
-> rmi_delegate_range() when delegated_phys == phys?
-> 
-> rmi_delegate_range() can fail on the first granule with transient
-> RMI_BLOCKED (after rmi_smccc_invoke() exhausts its retries) or a negative
-> error such as -ECANCELED, leaving the granule undelegated.
-> 
-> Discarding the error proceeds to rmi_rtt_data_map() on an undelegated
-> granule and fails KVM_RUN with -ENXIO, instead of returning -EAGAIN so
-> realm_gmem_abort() can drop mmu_lock and retry (or propagating the negative
-> error).
-
-That sounds plausible to me. We could return -EAGAIN on RMI_BLOCKED
-if none was delegated. I guess I asked this behavior to be reverted.
-Sorry Steven
-
-
-> 
-> [ ... ]
-> 
->> +			ret = realm_create_rtt_levels(realm, ipa, level,
->> +						      req_level,
->> +						      memcache);
->> +			if (ret)
->> +				goto err_undelegate;
-> 
-> [Severity: Medium]
-> Can transient RMI_BLOCKED during RTT creation here (and in
-> realm_map_unprotected()) fail KVM_RUN instead of retrying?
-
-RMI_RTT_CREATE cannot return RMI_BLOCKED, especially when
-we serialise map/unmap operations using write_lock().
-
-> 
-> In realm_create_rtt_levels(), RMI_BLOCKED from rmi_rtt_create() triggers
-> WARN(1) and returns -ENXIO, and RMI_BLOCKED from rmi_delegate_page() in
-> alloc_delegated_granule() returns PHYS_ADDR_MAX, which becomes -ENOMEM.
-> 
-> Because realm_gmem_abort() and realm_s2_fault_map() only retry on -EAGAIN,
-> propagating -ENXIO or -ENOMEM aborts KVM_RUN instead of dropping mmu_lock
-> and retrying.
-> 
-> [ ... ]
-> 
->> +			/* Replace an existing mapping to update its permissions. */
->> +			if (level >= req_level) {
->> +				realm_unmap_shared_range(kvm, ipa, ipa_top, false,
->> +							 memcache);
->> +				continue;
->> +			}
-> 
-> [Severity: Medium]
-> What happens here if realm_unmap_shared_range() fails on RMI_BLOCKED or a
-> negative SRO error?
-
-As above, we use write_lock() to serialise the MAP/UNMAP operations.
-Also, these operations are not memory transferring. So, they must
-complete without failure. So RMI_BLOCKED cannot be hit here.
-
-> 
-> realm_unmap_shared_range() returns void, fires WARN_ON, and exits without
-> unmapping the conflicting entry.  realm_map_unprotected() then retries
-> rmi_rtt_unprot_map() until retries exceed REALM_MAP_MAX_RETRIES, firing
-> WARN_ON each time and failing KVM_RUN with -ENXIO instead of -EAGAIN.
-> 
-> [Severity: Low]
-> Does SMC_RMI_RTT_UNPROT_MAP return RMI_ERROR_RTT with level >= req_level
-> when an identical unprotected mapping already exists at ipa, rather than
-> succeeding idempotently?  This rests on an RMM architectural detail that
-> this review could not confirm.
-
-As indicated in the previous review, RMI_RTT_UNPROT/DATA_MAP operations
-succeed as long as the PA (and Attributes for UNPROT) matches.
-
-Suzuki
-
-> 
-> Neither realm_gmem_abort() nor realm_s2_fault_map() tells
-> realm_map_unprotected() whether the fault is a permission fault or a
-> translation fault, and installing a mapping does not bump
-> kvm->mmu_invalidate_seq.
-> 
-> If the RMM returns RMI_ERROR_RTT on an existing identical mapping, two
-> vCPUs racing on a translation fault for the same shared IPA will cause the
-> second vCPU to unmap the live shared mapping under write_lock(&kvm->mmu_lock)
-> and invalidate stage-2 TLBs only to reinstall the identical entry.
-> 
-
+--o5f4ecgivdvke34x--
