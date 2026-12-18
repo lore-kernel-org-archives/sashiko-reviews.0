@@ -1,80 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595148;
-	b=uZNmKgs4aIQJmyooBLueIy1yA3LSY3Mc0LE9jFos+qfbVrHL8mgqdfOa5nf9ISrk9DHZ
-	 OCdAF8qdwBfKJ67TrjXdqp0sbWkHG+iGf6bh3Zp1X4u9a/JHPHfaYn+Dr1oDMgitUVsXD
-	 zPZRERf41TqGqD/6Xp4Fbtg7UuhsY2crXJgb2ucuPXK6myDIOgs/ClAW+GnCziFz2E7Wt
-	 mcelz4lf2QU5ENCbGaWeY7z9RwPT/MIaLpyENsxARnO2gC9PSoMCrm5vE+3p+O/UlJ0jF
-	 lZGXfPNm8sDkSCy2IYOPkhXeNZK/l0c4EZe5/4+03ZSRoH4tDpsxE7s03z9qweFDsKQ==
+	t=1797596110;
+	b=bsvbNK+aRxWQTqPHqtvZioaDn+JK21G4wken6eUO7LHb3tBCxo/mx5zvSXNVqapwJHDL
+	 /J28+tpxLDtep72A/7Lv8JiqcxQkOVm8OJQQ+8fXfZrwjsgOFRt+/XNDw4ayrmny6z+8X
+	 F97sh0ZWxroUmwEiQvBefbz7RNz3MP2RyTanYRyoxOQjyEMKEpPYOqffcQamBj62xxHxs
+	 85xHjItvxsgqdTy7kOCWjqHGg4Q/X0gS7hHYjJiSPnh704zoHVSxVThLhL9Zw4QKOW/Du
+	 vzFhFE/FQwOlXihXWgbNyVvXvWsjyxX/BjFnkgAs4ah6vxtob4NZmG4/w7WqUMQ6OUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595148;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kP0CQrDT1d4ykj4w+oO3PhcHiSLugy0bVPafZWVf4m8=;
-	b=dMK6Pl2HIkt3AmlQ4mgtC4RrVdodtDeIrn2TGtK8Kc/UJWTmb2naTk81/gC1g0ZjFkcc
-	 U5Eu/vpfKpBd4kdi15tzThZ6APX7w9qFnQ8wC5ZUYmtbl0hFNWcM8pee8bYjQQndsbPma
-	 gz/wKpNKOJNd8k3CJz9goopu4uD5cSTHEvrr7Gfii73l/DtRW5jRIuYOwCBrEZhcDDq61
-	 EKoce3SR9TNr/XTu3+Yr63wrgfIocUfXayIbx+E8zUzPdtGBfOgK48aI5jk+/afqG22I/
-	 C4sohEftLTxGVT6RCgItBQt3gxm01pw5acnsNfcgm9NUt7I3WBIx8cfivKSLJ2i8LDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596110;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:
+	 X-Spamd-Result:X-Spam-Level;
+	bh=HUKv3e/0CHldUm+NwwY9jwdlE+TMZGO1uUfkHbfywzg=;
+	b=GFucEp9UkW8QHK1GwTD4pV3pEolmuL2AM1odLC9yGniw88ED5knQJPf4ewJnziP6az7D
+	 j5I+TSYvFLgNTc/yYp7X89uuMlOK+YVC9Ah6PgWtDe99qkgomzDTvI+9vdji72HFHTnBX
+	 YOFLlWVECymHEEMQ6UcTAEfgPiIxiefj48zQSH+iyEpX3xRTlGiDjWNFV0ejBGqNmrYBl
+	 xo+yK0DJNAgIpImSwqr+26GTRmW0wWHH6DnfjI49+Qu/dVDRlfvmx5gCo41EzjbD7I0QD
+	 OmLBI+cVKboUJH7VLm2d/ta+8FsF0fKkTkbAng1cTURjxEU1oCVpfIZKgFjzSz2KydA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CH0lskrD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rlQtfOLy;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FlXpfAQH;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rlQtfOLy;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FlXpfAQH;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2F3606A32E;
-	Fri, 18 Dec 2026 11:59:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5057606A333
+	for <sashiko-reviews@lists.linux.dev>; Fri, 18 Dec 2026 12:15:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5057606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CH0lskrD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED0301F000E8;
-	Fri, 18 Dec 2026 11:58:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797595147;
-	bh=kP0CQrDT1d4ykj4w+oO3PhcHiSLugy0bVPafZWVf4m8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CH0lskrDQSgU3muYazuSl/ojOxeK3o17g2++s6h1tedfEKqrxYlq2UApiN/GaVf7U
-	 rcWzSLZtAG/c416LIqidT+GoUQEIqgLYP6M9PIkFubnaOegf7E/nTrx26ZVwkmpIfT
-	 LTj5TKxN/EXYVKroRPs4sQKhpLXQONbtlUIPjgw9REMUl0lhnOFIw+NriKke7d6Vti
-	 LbwgoO0Bj4X5C9RNUFNzPD1p0ZxuNYsYnEpaXEq/jKGOgRGChDAX+mbQxlB6Z0gtzH
-	 /OToJ2xuuA5dHJzi77PczadyG0mTBmLGCzGzUT0ix34MtCaM/OzCslYDH6VnOxbNRj
-	 3iwvGCz+6x6eQ==
-Date: Fri, 18 Dec 2026 11:58:55 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, Zi Yan <ziy@nvidia.com>, 
-	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Balbir Singh <balbirs@nvidia.com>, 
-	Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
-	Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	John Hubbard <jhubbard@nvidia.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
-	Wei Liu <wei.liu@kernel.org>, Naman Jain <namjain@linux.microsoft.com>, 
-	Michael Kelley <mhklinux@outlook.com>, Roman Kisel <romank@linux.microsoft.com>, 
-	Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Howells <dhowells@redhat.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Jan Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>, 
-	Dave Jiang <dave.jiang@intel.com>, Steven Price <steven.price@arm.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Mel Gorman <mgorman@suse.de>, 
-	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Wei Yang <richard.weiyang@gmail.com>
-Subject: Re: [PATCH 03/28] mm/migrate_device: fix splitting the fault folio
-Message-ID: <ayUf8s2MurSd6C5E@gremlin>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-3-294d43c772ab@kernel.org>
- <sashiko-outbox-274695@kernel.org>
- <e952192e-ba21-4715-8dee-168a14e4423b@kernel.org>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rlQtfOLy;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FlXpfAQH;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=rlQtfOLy;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=FlXpfAQH
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id DCDB321DC8;
+	Fri, 18 Dec 2026 12:15:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797596106; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HUKv3e/0CHldUm+NwwY9jwdlE+TMZGO1uUfkHbfywzg=;
+	b=rlQtfOLyTUiDx4p2WSHFh1u8TInyciqffBg93Wx8SeTAvcBNBuL5C/V2fvsRlL1nC8ggrW
+	nLo6120rrJKbOkN9LUB7scxpV11LOlNpHPWh+aD+zD4Ub1hZzWoPTS698aFf+jh0lR0CTD
+	oUP+zSlVthCsa8b0thaqGV7qLR/Vc0I=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797596106;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HUKv3e/0CHldUm+NwwY9jwdlE+TMZGO1uUfkHbfywzg=;
+	b=FlXpfAQH6jSYeauTVzLln1QnqcO+8VOeXz9G47OJMtDs9lRs42qYW089RCS0RkK+wK0cHI
+	toDd5G9odwsNm3CA==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797596106; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HUKv3e/0CHldUm+NwwY9jwdlE+TMZGO1uUfkHbfywzg=;
+	b=rlQtfOLyTUiDx4p2WSHFh1u8TInyciqffBg93Wx8SeTAvcBNBuL5C/V2fvsRlL1nC8ggrW
+	nLo6120rrJKbOkN9LUB7scxpV11LOlNpHPWh+aD+zD4Ub1hZzWoPTS698aFf+jh0lR0CTD
+	oUP+zSlVthCsa8b0thaqGV7qLR/Vc0I=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797596106;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HUKv3e/0CHldUm+NwwY9jwdlE+TMZGO1uUfkHbfywzg=;
+	b=FlXpfAQH6jSYeauTVzLln1QnqcO+8VOeXz9G47OJMtDs9lRs42qYW089RCS0RkK+wK0cHI
+	toDd5G9odwsNm3CA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 834A51348F;
+	Fri, 18 Dec 2026 12:15:06 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id LVokHcojJWvpdQAAD6G6ig
+	(envelope-from <hare@suse.de>); Fri, 18 Dec 2026 12:15:06 +0000
+Message-ID: <4e6f1d9b-0c32-44a2-9130-04421b9e9fab@suse.de>
+Date: Fri, 18 Dec 2026 13:15:06 +0100
 X-Mailing-List: sashiko-reviews@lists.linux.dev
 List-Id: <sashiko-reviews.lists.linux.dev>
 List-Post: <mailto:sashiko-reviews@lists.linux.dev>
@@ -84,66 +106,174 @@ List-Unsubscribe: <mailto:sashiko-reviews+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:sashiko-reviews+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e952192e-ba21-4715-8dee-168a14e4423b@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 09/11] nvme: parse dhchap keys during option parsing
+To: sashiko-reviews@lists.linux.dev, Hannes Reinecke <hare@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, keyrings@vger.kernel.org
+References: <20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org>
+ <20261218-dhchap-keyring-v4-v10-9-12bb3090bc9a@kernel.org>
+ <sashiko-outbox-277238@kernel.org>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <sashiko-outbox-277238@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -13.29
+X-Spamd-Result: default: False [-13.29 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-0.999];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_TWELVE(0.00)[17];
+	ARC_NA(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Level: 
 
-On Thu, Dec 17, 2026 at 08:52:56AM +0100, David Hildenbrand (Arm) wrote:
-> On 12/17/26 08:38, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 1 potential
-> > issue to consider:
-> > - [Low] mm: unnecessary folio unlock-trylock in
-> >   migrate_vma_collect_huge_pmd()
-> > --
-> >
-> > commit 265b7eda9660bdf5ef14986ae1d2616c35813527
-> > Author: David Hildenbrand (Arm) <david@kernel.org>
-> >
-> > mm/migrate_device: fix splitting the fault folio
-> >
-> > This commit fixes splitting the fault folio during device migration by
-> > using migrate_vma_split_folio() in migrate_vma_collect_huge_pmd() and
-> > temporarily dropping the extra reference in
-> > migrate_vma_split_unmapped_folio().  It also factors out
-> > fault_page_folio() for looking up the fault folio.
-> >
-> >> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-> >> index c7c7752657298..4f2f9f5576005 100644
-> >> --- a/mm/migrate_device.c
-> >> +++ b/mm/migrate_device.c
-> >
-> > [ ... ]
-> >
-> >> @@ -222,14 +227,17 @@ static int migrate_vma_collect_huge_pmd(pmd_t *pmdp, unsigned long start,
-> >>  	spin_unlock(ptl);
-> >>  	if (!folio_test_large(folio))
-> >>  		goto done;
-> >> -	ret = split_folio(folio);
-> >> -	if (fault_folio != folio)
-> >> +	/*
-> >> +	 * migrate_vma_split_folio() expects folios other than the fault folio
-> >> +	 * to be referenced and unlocked.
-> >> +	 */
-> >> +	if (folio == fault_folio)
-> >> +		folio_put(folio);
-> >> +	else
-> >>  		folio_unlock(folio);
-> >> -	folio_put(folio);
-> >> -	if (ret)
-> >> +	if (migrate_vma_split_folio(folio, migrate->fault_page))
-> >>  		return migrate_vma_collect_skip(start, end, walk);
-> >> -	if (pmd_none(pmdp_get_lockless(pmdp)))
-> >> -		return migrate_vma_collect_hole(start, end, -1, walk);
-> >> +	return -EAGAIN;
-> >
-> > [Severity: Low]
-> > Can unlocking folio here cause a spurious 2MB migration skip for
-> > non-fault folios?
->
-> Who cares? We don't care unless it's problem in practice. Migration is
-> best-effort either way.
+On 12/18/26 10:53 AM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] nvme-auth: uninitialized keyref logged in
+>    nvme_dhchap_psk_create()
+> - [Low] nvme: initial DH-HMAC-CHAP key retained in opts after sysfs
+>    secret rotation
+> --
+> 
+> commit a334131da554c5d433bfdfd4389f77b7d9d3aea5
+> Author: Hannes Reinecke <hare@kernel.org>
+> 
+> nvme: parse dhchap keys during option parsing
+> 
+> This commit parses DH-HMAC-CHAP secrets into dhchap keys during fabrics
+> option parsing and stores key references in struct nvmf_ctrl_options
+> instead of plain secret strings.  It also adds kxchap_host_key and
+> kxchap_ctrl_key sysfs attributes to display the key serials.
+> 
+>> diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
+>> index 54c52043663d3..e14c6b828fac3 100644
+>> --- a/drivers/nvme/host/fabrics.c
+>> +++ b/drivers/nvme/host/fabrics.c
+> 
+> [ ... ]
+> 
+>> @@ -1121,6 +1114,41 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
+>>   			pr_warn("failfast tmo (%d) larger than controller loss tmo (%d)\n",
+>>   				opts->fast_io_fail_tmo, ctrl_loss_tmo);
+>>   	}
+>> +
+>> +	opts->host = nvmf_host_add(hostnqn, &hostid);
+>> +	if (IS_ERR(opts->host)) {
+>> +		ret = PTR_ERR(opts->host);
+>> +		opts->host = NULL;
+>> +		goto out;
+>> +	}
+>> +
+>> +	if (host_secret) {
+>> +#ifdef CONFIG_NVME_HOST_AUTH
+>> +		key = nvme_dhchap_psk_create(host_secret, strlen(host_secret));
+>> +		if (IS_ERR(key)) {
+>> +			ret = PTR_ERR(key);
+>> +			goto out;
+>> +		}
+>> +		pr_debug("using dhchap host key %08x\n", key_serial(key));
+>> +		opts->dhchap_key = key;
+>> +#endif
+>> +	}
+> 
+> [Severity: Medium]
+> Does calling nvme_dhchap_psk_create() here (and in dhchap_secret_store() /
+> dhchap_ctrl_secret_store()) log an uninitialized stack value on error?
+> 
+Already fixed.
 
-ALERT! ALERT! Migration skip! :P
 
---
-Cheers, Lorenzo
+> [ ... ]
+> 
+>> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+>> index 76692a000023b..dcc7b657af4e6 100644
+>> --- a/drivers/nvme/host/sysfs.c
+>> +++ b/drivers/nvme/host/sysfs.c
+> 
+> [ ... ]
+> 
+>>   static ssize_t dhchap_secret_store(struct device *dev,
+>>   		struct device_attribute *attr, const char *buf, size_t count)
+> 
+> [ ... ]
+> 
+>> +	nvme_auth_stop(ctrl);
+>> +	mutex_lock(&ctrl->dhchap_auth_mutex);
+>> +	old_key = ctrl->host_key;
+>> +	if (old_key) {
+>> +		/* invalidate old per-controller key */
+>> +		if (key_serial(old_key) != key_serial(ctrl->opts->dhchap_key)) {
+>> +			dev_dbg(ctrl->device, "invalidate host key %08x\n",
+>> +				key_serial(old_key));
+>> +			do_invalidate = true;
+>> +		}
+>> +	}
+>> +	ctrl->host_key = key;
+>> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
+>> +	kfree_sensitive(dhchap_secret);
+>>   	/* Start re-authentication */
+>>   	dev_info(ctrl->device, "re-authenticating controller\n");
+>>   	queue_work(nvme_wq, &ctrl->dhchap_auth_work);
+>>   	flush_work(&ctrl->dhchap_auth_work);
+>>   
+>> -	if (host_key) {
+>> -		key_invalidate(host_key);
+>> -		key_put(host_key);
+>> +	if (old_key) {
+>> +		if (do_invalidate)
+>> +			key_invalidate(old_key);
+>> +		key_put(old_key);
+>>   	}
+>>   	return count;
+>>   }
+> 
+> [Severity: Low]
+> When rotating the secret for the first time via dhchap_secret_store(),
+> should the initial key in ctrl->opts->dhchap_key also be invalidated and
+> released (and similarly for ctrl->opts->dhchap_ctrl_key in
+> dhchap_ctrl_secret_store())?
+> 
+> On the first rotation, old_key matches ctrl->opts->dhchap_key, so
+> do_invalidate stays false and key_put(old_key) only drops the refcount
+> from 2 to 1.
+> 
+> Because opts->dhchap_key is never replaced or used again after
+> nvme_auth_init_ctrl(), the superseded initial secret stays valid and
+> un-wiped in kernel memory until nvmf_free_options(), whereas previously
+> it was wiped immediately with kfree_sensitive() and invalidated.
+> 
+Yes, that is by design. The lifetime of 'opts->dhchap_key' and 
+'opts->dhchap_ctrl_key' is bounded by 'opts', and is different from the
+lifetime of the keys generated for ctrl->host_key and ctrl->ctrl_key.
+
+Cheers,
+
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
